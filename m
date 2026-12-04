@@ -1,88 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796412675;
-	b=kqC4xggCJLMcfSjPy/fO4gdGDXv/1qkkderbO20ddvM+ndmWkVJ/VAqBVq6WBvBW7Mox
-	 WNHAuNxw37oXAt+V2i18Ip5Z6YQHQjmYGDP6oPfgNNT2Aj+rH42skIXc+ErTK0wGKlNM1
-	 SrhsRw+buTG9H6695EZVKCoKTRsK6K/qdWRU6J6bDUuDtwl+EUQHpbsFqavkrHkaIrPP+
-	 zeri2/gHw7RctbzaLnM6GbZdMK0L/KxNEg0LKLsNAqzubLashVGgqP6f6fv12PU0SqobT
-	 2rygbMgm8jzWp8C5vCxTjLRRv0yuM9avhnbjbsoM6PlYvOWxERYkRUu5cLR7Ultmi/A==
+	t=1796412720;
+	b=zDR+YGkGUlMgBZKfFxSP0WNZv62frHwZcaWAjBVmELYbLPj8r953nmr2Rxbob6+gv5mi
+	 sowqrjYM9EXZ8etCQX8qapOVNfTJ0/DM4aML6JXQ1fF/eYpOiIbPfm/xidzZ+pbrzLk4Z
+	 d9QSZwEgqJDQh8HzcB7nFz0/La06Fn+fzfMbD5/DQBvwqhDi3pB4DKMh6ijtWtPBeXhth
+	 rrDrRF2/l1MGyxZz9QcCS65vhGEjYDKg2ewMxNILbcanKFLN1ZW/s0lP3CuqciglGptU6
+	 7XziJvXsqQY958n2YbnvDDGObsg2cwmCIcDKjzMhtaIh4XrKaUY/AhMI1Tk53OyxwCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796412675;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=SjWj1N0QYLzjlo8Mt8v8mIMwnyDjU6Z7ZV6EIlC/2so=;
-	b=xgyMufcIcpPDfdWwlqVh4J4/DOI97KdmnKxmP3ZOTcFOPF9j2iZpBBqT9StNLNJLw9Qs
-	 BGx0ylC0qPF5qaEs6XUHY8d8KoallDS+ZG+rv+OjJ4w9cRAlxF6EycuWmQPD2LdduciI+
-	 JELIYWvqvWevB8jJBZHWCIWFnzS2l6v+exjh1xTEDNFNlyyIlDs0o1OpNukLFuZr5MM1o
-	 MMZEGQ81MtshcL1BAwfSp1DTVDK2CuKRatgzddPWKhLrbpZP5RYp6qpwkZaPkS3dAZ0wG
-	 IH++r5IwtEIPV4kjxof7jzZYmjSlH3HMo99DlTwO+GqWME85O8ThHK8irkfSTrPXhuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796412720;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=bdoStnQHy+xo8tGqm/ElRhrGW02a82tRruKDNM3Apjg=;
+	b=W+BYddzr415q56yRuRdGYZrMamvg4VMOC8f8OgVPSrIu8CFxRbZNUUEnuniaPTPoZWst
+	 tKvxxEVlWLHX9WEavWoWFOLaP7TIPnHcV6oIpXSVnISJQpW91NyG7P7qzDS/XfcuyfVlE
+	 +wkVrxkbi5aU4fSXbMzPlssKLJPUxS/MuxHunN+/zYDHDhvWXZW3n1GosOZgsdMYdwhiU
+	 2NAV2/vB/ZMKHTyU0v1g9ZcqPMBtDX1PX1MQk3eFPe3I5tNwiL5mNa8PMAsYvlkpGQWLO
+	 fr9+iyf4PPyKSCe3nF4adtTuMEy2XAOc2+9LK4JAkawy+3iy3IUPk4h6Ux6zQLbUWlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=DjIle3ng;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MtOWTJnu;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4950F606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:31:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4950F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF375606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF375606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=DjIle3ng
-Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id D0BC3404CA;
-	Fri,  4 Dec 2026 19:31:08 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id 8F22F20012;
-	Fri,  4 Dec 2026 19:30:56 +0000 (UTC)
-Date: Fri, 4 Dec 2026 14:30:55 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Andy Lutomirski" <luto@kernel.org>
-Cc: "Valentin Schneider" <vschneid@redhat.com>, "Linux Kernel Mailing List"
- <linux-kernel@vger.kernel.org>, linux-mm@kvack.org, "the arch/x86
- maintainers" <x86@kernel.org>, "Thomas Gleixner" <tglx@linutronix.de>,
- "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave
- Hansen" <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>, "Arnaldo Carvalho de Melo"
- <acme@kernel.org>, "Josh Poimboeuf" <jpoimboe@kernel.org>, "Paolo Bonzini"
- <pbonzini@redhat.com>, "Arnd Bergmann" <arnd@arndb.de>, "Frederic
- Weisbecker" <frederic@kernel.org>, "Paul E. McKenney" <paulmck@kernel.org>,
- "Jason Baron" <jbaron@akamai.com>, "Ard Biesheuvel" <ardb@kernel.org>,
- "Sami Tolvanen" <samitolvanen@google.com>, "David S. Miller"
- <davem@davemloft.net>, "Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>,
- "Joel Fernandes" <joelagnelf@nvidia.com>, "Josh Triplett"
- <josh@joshtriplett.org>, "Boqun Feng" <boqun.feng@gmail.com>, "Uladzislau
- Rezki" <urezki@gmail.com>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Mel Gorman" <mgorman@suse.de>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Masahiro Yamada"
- <masahiroy@kernel.org>, "Han Shen" <shenhan@google.com>, "Rik van Riel"
- <riel@surriel.com>, "Jann Horn" <jannh@google.com>, "Dan Carpenter"
- <dan.carpenter@linaro.org>, "Oleg Nesterov" <oleg@redhat.com>, "Juri Lelli"
- <juri.lelli@redhat.com>, "Clark Williams" <williams@redhat.com>, "Tomas
- Glozar" <tglozar@redhat.com>, "Yair Podemsky" <ypodemsk@redhat.com>,
- "Marcelo Tosatti" <mtosatti@redhat.com>, "Daniel Wagner" <dwagner@suse.de>,
- "Petr Tesarik" <ptesarik@suse.com>, "Shrikanth Hegde"
- <sshegde@linux.ibm.com>, "Dan Beimborn" <Dan.Beimborn@qube-rt.com>, "Pak
- Hung Vincent Chiu" <pak-hung.chiu@qube-rt.com>, "Linus Torvalds"
- <torvalds@linuxfoundation.org>
-Subject: Re: Exact context tracking (Re: [PATCH v10 00/10] x86: Quiesce
- text_poke() IPIs)
-Message-ID: <20261204143055.0662f835@gandalf.local.home>
-In-Reply-To: <901aa103-9b95-4de8-beeb-097eaa27bc18@app.fastmail.com>
-References: <20261127201221.434876-1-vschneid@redhat.com>
-	<0ec10a62-c496-431c-a6e4-158b2c9a9a6b@app.fastmail.com>
-	<xhsmhecc1ntib.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
-	<35f7bf0d-651a-4d90-b0af-b4daa53f1f8a@app.fastmail.com>
-	<xhsmh5wxcnetm.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
-	<f41e27af-8db1-4ac9-a4e9-d25c5daa3b33@app.fastmail.com>
-	<306681de-7c6b-4a04-bbf8-5a1e2d30cf6f@app.fastmail.com>
-	<901aa103-9b95-4de8-beeb-097eaa27bc18@app.fastmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MtOWTJnu
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b32daac9d7so10037607b3.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:31:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796412719; x=1797017519; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bdoStnQHy+xo8tGqm/ElRhrGW02a82tRruKDNM3Apjg=;
+        b=MtOWTJnufHdAaxdWAxA/DujuDEpDHYYAf5yaOk3rLBnTfhXGQRJrlpZLiHdnVS5C4d
+         BEWIwgtZZPQ5b6jZSQf0ZudGZfFPLHu8iabpG+2PzJnqD8eJN9qAp6Tr+x/hki3897ec
+         Mz5TzvcPW/xgx+efQlgEGZjnHOaMDwMBu0udD9AqWI07mOKgrpzrIRo3t+9YN7vJpubb
+         cUOQTU1hNhs0tGvy0NiPISF0CfDfMoX5Ojefj3sYRFJY6Va9nzmnTwhoWC0BL4BbA9pC
+         u0eXZFo80kuUOGlRJu5knRkcD6vfH/0xvwCOxB/HI6rX5VhFhI0voUpaYEd0LM0W1QCR
+         V08Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796412719; x=1797017519;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bdoStnQHy+xo8tGqm/ElRhrGW02a82tRruKDNM3Apjg=;
+        b=kbVWazs6BfGYsOTPvk3k4pl/re2Lirne7XFWsWm85clmRJEEFLfPycGAuDx5MzSFSO
+         PzHCcxGRx0Me7dI7q7QcAcD6LBeHlQGhPbkXfo9xKewmvWI7cpisLh4XOmaxkAzAAccW
+         g21stnWceSws5bif/U4rJ+yoafzOGgo4Zng1pRmheoZXFyVMOladveXfwWguwYA1zrJr
+         ShHpNJPXg04Ga4RZ9RkyX8///li2xs9hK7aoxilDpN+7nA7BSSn3VC5chZdS6hMPL6uc
+         pVH8Hr7dLPxEjDZUac4uU0GgKUmqmKNVFSVUbjLfwi1P3sNbYCVg3YfNPfTPysM0rZ89
+         iDDg==
+X-Forwarded-Encrypted: i=1; AL+hErHLbDEMRk6oRnAu8Wj/VyNPrMWchSGPZaEz+PFgbGl55DPEbcV30kwF+h7+tkGlf1ngNNbESrQlgokeG3k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjVpAmt/OvAgi8Bv8hG/H0fhaKwHKqW79CWfT5nK4TEZwiobot
+	h1Ofgf23SI3nqHx/gT/caNHVNQvZPT9DPSJpRcwq7AkDRog2QAPsEBkCTfVi9u/qJwE=
+X-Gm-Gg: AZFdTZdJsctk/n9sTT6q3OqbPr/jw6lG1fx6vgaOEbr6ZAcL9b4X33G48rf+irwSyHX
+	HxO6flSTgF74oWUNb4Z1HAA8YcdWYPXXH+vur72SzfTRCWgJ/XIIu6EhQgqgiXBP/VkQSKLAVyV
+	ZPx4kuARvaMiUbzilHc6K+y8P1PalAGt4xHNnC7UxhlWeyluknQgzCzIFvr2/WU/tPhBiYmmBtz
+	wj9gylrJo5jQhYrsvah7gdrYt/30NHyR1R8OPdrctTgd8/1R/iD10DXVs5vDJH1dqK6F/qAd16Y
+	Lfqkaj8bzPdegQCFGjWDzZT6j70r63+OFJ81iwbpNBF97RjqnRmN+GMpswIQfBoeH+3N8ihmbuv
+	j2VK5X+zWOgulwZs2mY0uPauY+4eQMwjnZ2Nx0T2kYayErododTprKuN6SxxLE6ABMfseYL05Ye
+	SAcDLM5OoiWMHCImobqYkiUhyu3qv/YSQgvMSF7fvKhrfWNb2S5TNwpJuGPjtch64MUVvPbEOMa
+	1VCk+4Oqwx15O9dMng4Uq/xhsZOrJb9fwd9BjD8w8wV3qlgbr6qKCpTpzVghojEQh+5sRo0a9Xc
+	4yCyhPf1wX1qJUuEAlIbW4KC7oBPqzwKUOvAnnLxFUPqOLwZu4a4a1CVlCg1r1r7dgdIBzohoRW
+	doMwJWudpw6ogKhAtKFKRGK/RzvjFaHYqByI9/hunUUeb6ubOgPwVTfJAWu/I67i0XmNCCIM3vM
+	I1/uYTH72io8nCyztxYuA=
+X-Received: by 2002:a05:690c:7286:b0:8b3:8d86:3ecb with SMTP id 00721157ae682-8b660dd866emr14976577b3.30.1796412718743;
+        Fri, 04 Dec 2026 11:31:58 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:8a82:9efd:4df6:308d? ([2600:1700:6476:1430:8a82:9efd:4df6:308d])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660ddc487sm14180387b3.35.2026.12.04.11.31.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 11:31:58 -0800 (PST)
+Message-ID: <e2914a3111777fbc7cabd6e4aa9ddb68f0418017.camel@dubeyko.com>
+Subject: Re: [PATCH 0/3] hfs: fix writes to b-tree nodes larger than a page
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Mar Dominguez <mar@talkjune.com>, John Paul Adrian Glaubitz
+	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 11:31:56 -0800
+In-Reply-To: <MNEd8Lar2cPfPtaOkVL2PispJ3ysmgFipjnu@talkjune.com>
+References: <MNEd8Lar2cPfPtaOkVL2PispJ3ysmgFipjnu@talkjune.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,33 +135,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: 8F22F20012
-X-Stat-Signature: p16wg51jy7zji1dnt8scc44ao5cfh3zm
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19IzNOyi8IhJ90RSXigw/0NIh21M8kFQOE=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=SjWj1N0QYLzjlo8Mt8v8mIMwnyDjU6Z7ZV6EIlC/2so=; b=DjIle3ngjkioJsb2vZUKqyfuHRvX5sQn8F/FtsBGXZ7uSI4T1M1PmRapT9ZOUhb1b/jadqHXZOCQEEXMe1+8DD76JwydqtQCTpiwiVgdC339DnficUrbo3V6i2qovfFgAOsqYNQcwcnamhtsV2rF7ZTc5iMHfnRP0v6jbLpUqpk=
-X-HE-Tag: 1796412656-564476
-X-HE-Meta: U2FsdGVkX1/gpvyy5Jbr74jUejHeHeB3RshwZ9GolMZ0KeKxeEr1vxrewMKmvI1bkwfvEge2QgnNpGjR2TJYYhHC6sAbsj+lHIQBWVVBWX+7Y6QuRcYxw4F4zM/zY3sjsnSo/ZcpLeNB9fLv3fvGoUMjhperXPlEikwd8xilQOogdR3wjiAT3QcKX4/4itFUbOpkeHEMkxQUApTWb5o/zsXlzqF9ygdPNJliQCJQM+xb/oT+98aT20zX/6PzrMvjqG92lU0al3BPQRuk08aZXenuSA28iPYIqcI639lz9z7pT5bashhuOELGkXJ+dJl2iW8rBKi8Xi70z48RP10ZkoZQDYi5itob
 
-On Fri, 04 Dec 2026 11:10:08 -0800
-"Andy Lutomirski" <luto@kernel.org> wrote:
+On Fri, 2026-12-04 at 05:36 +0000, Mar Dominguez wrote:
+> hfs_btree_open() accepts b-tree node sizes up to 32 KiB, and the read
+> side handles nodes that span several pages, but hfs_bnode_write(),
+> hfs_bnode_clear(), hfs_bnode_copy() and hfs_bnode_move() only use the
+> node's first page.=C2=A0 Any change to a catalog or extents tree whose
+> nodes
+> are larger than PAGE_SIZE then writes past that page.
+>=20
+> Patch 1 makes the four helpers walk the node's pages.=C2=A0 Patch 2
+> rejects
+> node sizes below 512 bytes, as hfsplus does.=C2=A0 Patch 3 adds KUnit
+> tests
+> for the four helpers.
+>=20
+> Patch 1 fixes the write helpers instead of refusing nodes larger than
+> 512 bytes: hfs_btree_open() has accepted them since 2.6.12, and the
+> read
+> and node creation paths already support them.=C2=A0 With patch 1 the writ=
+e
+> helpers do too, as the hfsplus ones do.
+>=20
+> Tested with x86_64 KASAN builds under QEMU: hfs/for-next
+> (a2c27efbbd43)
+> with CONFIG_DEBUG_VM, and mainline (007722b8211f) without it.=C2=A0 The
+> test
+> volumes were made with hformat, with the catalog tree rewritten to
+> use
+> 8 KiB or 32 KiB nodes.=C2=A0 Without the series, mkdir and rmdir on them
 
-> For the record, lest I confuse someone...
-> 
-> On Thu, Dec 3, 2026, at 9:11 PM, Andy Lutomirski wrote:
-> >
-> > So all this discussion of whether it's safe to run, say, the idle code 
-> > while we may have stale TLB entries is 8 years out of date.  We already 
-> > do!  
-> 
-> I typed this, realized it was obvious nonsense, and I thought I deleted it but did not.
-> 
-> We may run the idle code with stale userspace leaf entries in the TLB, but that doesn't mean it's safe to run with stale *kernel* leaf entries in the TLB.
+Please, correct me if I wrong. Have you implemented support of node
+size bigger than 512 bytes in HFS?
 
-BTW, your emails would be a lot easier to read if you had an email client
-that line wraps your text ;-)
+Inside Macintosh: Files (the original HFS spec)
 
--- Steve
+Chapter 2, "Data Organization on Volumes", in the B*-Trees section
+(Files-104):
+
+- Under Nodes:
+=E2=96=8E "A B*-tree file consists entirely of objects called nodes, each o=
+f
+which is 512 bytes long."
+- Under Header Nodes, describing the BTHdrRec field bthNodeSize:
+Integer; {size of a node}:
+=E2=96=8E "The size (in bytes) of a node. Currently, this is always 512."
+- Under Map Nodes, the map record size is worked out from the 512-byte
+node:
+=E2=96=8E "occupies 494 bytes (512 bytes in the node, less 14 bytes for the
+node descriptor and 2 bytes for each of the two record offsets at the
+end of the node)."
+
+TN1150 "HFS Plus Volume Format"
+
+TN1150 is Apple's HFS+ spec, and it also restates the HFS rule
+(tn1150).
+
+- In B-Trees =E2=80=BA HFS and HFS Plus B-Trees Compared =E2=80=BA Node Siz=
+es:
+=E2=96=8E "In an HFS B-tree, nodes always have a fixed size of 512 bytes."
+
+=E2=96=8E "In an HFS Plus B-tree, the node size is determined by a field
+(nodeSize) in the header node. The node size must be a power from 512
+through 32,768. An implementation must use the nodeSize field to
+determine the actual node size."
+- Table 1, "HFS and HFS Plus Compared", lists the catalog node size as
+512 bytes (HFS) against 4 KB (HFS Plus).
+- In the Header Record section, nodeSize is described as "a power of
+two, from 512 through 32,768, inclusive". That describes the HFS+
+header.
+
+- The format has one valid node size for HFS:=C2=A0512. TN1150 says it
+without any qualifier.
+- bthNodeSize is still a field in the header, and Inside Macintosh says
+"currently" always=C2=A0512. So the format left room for other sizes, but n=
+o
+Apple HFS implementation ever used them.
+
+So, we should support only 512 bytes node size. This a difference
+between HFS and HFS+. HFS supports only 512 bytes b-tree nodes and
+nodes share memory page. For the case of HFS+, b-tree node cannot be
+smaller than 4K, if I remember correctly. I assume that we could have
+issue in HFS b-tree nodes management code. But node size should be 512
+bytes always for the case of HFS.
+
+Thanks,
+Slava.
+
+
+> hit
+> the VM_BUG_ON in memcpy_to_page() with CONFIG_DEBUG_VM.=C2=A0 Without
+> CONFIG_DEBUG_VM, the volume can't be mounted again after mkdir (8 KiB
+> nodes), and rmdir (32 KiB nodes) crashes init through corrupted
+> memory.=C2=A0 With the series, both work and the volume mounts again with
+> the expected directories.=C2=A0 A volume with the usual 512-byte nodes
+> behaves the same with and without the series.=C2=A0 The hfs KUnit suites
+> pass on UML with KASAN; without patch 1 the four new cases fail.
+>=20
+> I have not tested on 32-bit HIGHMEM, on architectures with pages
+> larger
+> than 4 KiB, or with volumes written by Mac OS, and I have not run
+> xfstests.=C2=A0 Patches 1 and 2 also apply to mainline; patch 3 needs the
+> KUnit setup in hfs/for-next.=C2=A0 I can send the test images privately.
+>=20
+> Found and written with an LLM coding assistant.
+>=20
+> Mar Dominguez (3):
+> =C2=A0 hfs: fix b-tree node writes past the first page
+> =C2=A0 hfs: check the b-tree node size range in hfs_btree_open()
+> =C2=A0 hfs: add KUnit tests for b-tree node operations
+>=20
+> =C2=A0fs/hfs/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 2 +-
+> =C2=A0fs/hfs/bnode.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 | 132 ++++++++++++++---
+> =C2=A0fs/hfs/bnode_test.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 293
+> +++++++++++++++++++++++++++++++++++++
+> =C2=A0fs/hfs/btree.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 5 +-
+> =C2=A0include/linux/hfs_common.h |=C2=A0=C2=A0 6 +-
+> =C2=A05 files changed, 416 insertions(+), 22 deletions(-)
+> =C2=A0create mode 100644 fs/hfs/bnode_test.c
+>=20
+>=20
+> base-commit: a2c27efbbd43d2e3756860ebd1bf891d7481f2c5
