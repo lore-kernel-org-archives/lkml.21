@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796371866;
-	b=141mS+jdUQXQAckcZ74TZIValuiQVt1OjdInC6XKB/Z0ST8p5aKLkuiBhBG24Wgik25m
-	 fv/TRhTi1m0YZ8YmI4BdswyhPmQrp34M1yCuB1U9r6/WhDbG0g/8iv3OMicZWI2rSx+9N
-	 DqC6yHdSzKPFU9M8fvYUa746cVJNnDk94t4wX5AAm3PSoeXjQqsW8m5lMzsenmDnGQErc
-	 g1jz0Iv8TSHgbNVi67uvqemrPjhno1iPRHZNOhLY6mb2483M8W16dcV8CAaQ7l78FLphA
-	 Q8yUVOYjOG9D8Pwr9E8P/0hulzq/LXLrfi7NC24qGFcp5k7r4XlxgYTPj1MWCOewptA==
+	t=1796371867;
+	b=KjXH3MMa73Y4jeV8JnX109upFlq+zcbXxX3Zo0vn1+Vsm+Rr79BUgqx8GFwxburkTmQY
+	 cMgoWHlSCYjtexS7UCAfcWY+WPnVds4tBNMiGPlGd+OJgS9Q90Yw0PtJO4d1SiFZIZIp4
+	 1WcWHe4Yl+nhZ01ykQ/m+RmVjreQ/cnWqTYZ29WxWrsKdxspzR71IEfzvqhNvkwVxXHIQ
+	 EPkRYnGVaFWemWUjhrHkNOr2lxmfEtJ+rH8WUkSTNA/gZUrMt2JhH650ji/MoY6Rom43K
+	 UhmGCAN4DIGSLL+HM7QoV1Rb7I33atIMz7rPDS/v3CCVNHPZ0ExWI9jDYe3eOH80qxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796371866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371867;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=x6xFtZVO4uJw/SAo7PiL2YIOxM2d2Bps7aCrIUympPc=;
-	b=zyxzMdjT0SWxD79QqRQ11QWmkfrUpwilfOzXKHkoyr2bkP6FM362tiXFGr+93sOs5xAH
-	 XOaEkeLB6qROgwwo13xouLIpMMm043zE6UcA2YhHsM+RfMNl1DtNakCORNXL3wz5ssRAs
-	 3yZKh/gvwbkTjgprHFQ7OSHUxqMRS5wKlTa/PbF6AXhFuIGtKPgYo5NwyCdFpuU5BHXCR
-	 sT4irpRylglgWmA00/J2w6cYx385EjXkwTvvC/RT9tbi9fn8id/h8V/rlEaj+7BHeN6T8
-	 OF/rVQRxGCQEajzmIGldEDk186C+QH95TZe/Muqw60B0+AYlaur+rrZPUNBTYBfw7LQ==
+	bh=rW5re7TR6sLcPRoWGmQuJn+quJoeQNNPbtVzCZMbwTY=;
+	b=PoyK+zCmDhe0nQUyUBp2raefBLxr6fHNbUUKvKp9DybQOdpovkipu0Cz3qNpBcpA/E0+
+	 NBgcg3/nOCNIL7Rfvq9HKngHBMjSa/RYyfTua212NHCQxaSyA93niYAMx1hIrq4zSUAD1
+	 umD+DSWwmC+jfc7dquYqti+GBX32WkRfn2Nx2IYmqlqkK4vl94p152/DM/AH2OBirlxTo
+	 pck6HfY2E3iiK33dreIKsx67mG5L5GQ04eXtqvaKOEuSVna0p42Y9iRAJOChg09FxXHnz
+	 d3crATlv8TcPf0HEDJnS9qV5ZoTT8vYDvxo0QSImzk3W7z8/ebxvl26RFt0uJ2nzyNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nfGza4Pk;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=CdAE9XMt;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6304606A689
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6304606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA55606A697
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:11:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA55606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nfGza4Pk
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso5757535e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:11:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=CdAE9XMt
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so722082a12.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:11:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796371864; x=1796976664; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796371866; x=1796976666; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x6xFtZVO4uJw/SAo7PiL2YIOxM2d2Bps7aCrIUympPc=;
-        b=nfGza4PkH+p3m3qZTvCNFqsOLsa/Iv+0SVvA30Op8uoUVpDUoRibefs5an6hH2XAar
-         SBFDIdJ4CGDyucsO+RyNQu1vqpdzCb9Y8UKt0nhlcXFif2qFm+kHE108oHvKr8IhSMyr
-         hJQMz/KsmnbXduGivrn1vom1WC75hkjZrkzaMnQkTQwszs4JrR6wsbRrfTKqqVFhBa0v
-         YQazxA/1+jgzD2eTfIqhbWzR1NyX1PMi5KlDwjJ1ivDGqjEopoUxSKMqpy48S4FTCqC+
-         bKmOeCtuP5yUXQFSb1/tNieTJBRAJQV9To5BMrjtrb6LprH5b9oxAuGsojnFxZPxIfYg
-         U9mg==
+        bh=rW5re7TR6sLcPRoWGmQuJn+quJoeQNNPbtVzCZMbwTY=;
+        b=CdAE9XMtm7gpvDLgKzhFQiyWqJGNd4zgfKIe4sOn2PJm5WsIp6wcfqWSAb2NrJIIoL
+         JRWQfKyT/ZEeOtkHeZKCeXk16HMRlnrZ7pfXCIWY+ZV5ps482SWpHoPQmeDwuH8bXCII
+         G2JKAegDREsmANzoRRj+4xSrTwtSamkaWzPn6oS5CaL/T5m/jMRUFQcIInnBYYaWCkxm
+         nwprV3BZ6Uak1GRb0qR8Uk7myyPu8ef3PbPZHHz88MYt4JiDd2PLZWCJr+Eon8mGrB8O
+         /IYkqZ6TuMh9df/xSUvIRz6+qr6jr8ehzzlsUkbnu7OHiSF+t5nywUnBBoofnrzCvHXw
+         C3Dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796371864; x=1796976664;
+        d=1e100.net; s=20260707; t=1796371866; x=1796976666;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x6xFtZVO4uJw/SAo7PiL2YIOxM2d2Bps7aCrIUympPc=;
-        b=sslbSI9D8i+dijhNRwO4nFMoQlYyiPLKlPmWYxjh9X8Hq3oUbGeJvNBizqBJoNznlU
-         d3kjZtSxsgl/3lqddmMeTe0ZnwD3GLzag1Gy7Qc0vL1IljX8Ww5MuwqlHztaPS5NUtCB
-         9yPFsFRClm9AM/9S+1Ya6FoayjmadJAUO0zvfXZWOZ9mlZlaxP/x7iv+li0gGdbDpr7+
-         w4IRTpdwwVQQfpUpxRw081MWwXkAmwkzwz8U3KEs8UVUALU4lTNGL2tybjzeJij5nU+T
-         gyRYoA3utlRl3aAlg/de0cApuLex7jIcw5vwNwo+lA02bhymtui6smdSG3Jh9oEyXtkJ
-         l1Eg==
-X-Forwarded-Encrypted: i=1; AL+hErHZlX6VXCyngB4QHPjIUFUjkbqCkjQ19bDmgJQifgZ4wDoe4NOAnvKXQN76dgw59PgLfRLJQFHJIbiuIGE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8uqX1c2YIeg1qw5ASV/HIOcH7aaMnh6b6Vsin4X2546LiZSyzw
-	DlagnK1gh/UE7vcV3xlops044/GupxClyQykkTZqsTI1ujPk55H1+QKqvkSCnxaxEAU=
-X-Gm-Gg: AZFdTZcMLVH5C2dj3TyqD+W5f+sjlQ6gmsktsq8rIOG9GH0pZ9nOVoX+v6EvgkLC5+G
-	v9gBzOdEGM0kYAneFa3Veyn9u09Hwnld1W14BArmgQ0LoOvN+k4mMnxn4zeWuM5WGdFcHTQw9fY
-	TUTimF4IIrij5WETgw/pYSs3AurPQa4YgTzz2AaknSjq7WnBeWYz3D5d8kKv9TeWVHAcDTGEcbF
-	0gsGI0laRTcbIs0i9N6G2LVvnDcGLitosH6XdicmDMw5n/j5tw6PKKxZDMxyIBVIBqc3V2vSsbu
-	PVO9EKG3wQ/jO47FspAoYLU9G8xZbjCCxJeSIaKJMiqgOMvY/15EC89pR929Q4ezM/KBycxndD+
-	RULO7E2DsXmzjC2eSRiP+JGzTpTP7A1KVQJ+ObNj2H/1TIyvssg0ajDezS3SopSF8pnb1NmlIGj
-	ikzXXUWvFOsb+2s6ZiSs9kzLe9kgG3BWiXaiklCJ+MINHsdQSWdRbTIqEnnNf00MqsyChBfBIu2
-	VlGM9cJ0rSAUjirkuyau3/Tk80m4bqku0GKFTeanesTcg9YLckCcoErS7lVKSNN1JlxIaL3ZkU1
-	RGFGckQf0cdbZ6cu70r4iFLW0AJom2H0wFWZFjt909hk5/nS2D0=
-X-Received: by 2002:a05:600c:8b4b:b0:4b8:4af2:88b3 with SMTP id 5b1f17b1804b1-4bbeb8bf232mr20493835e9.22.1796371864534;
-        Fri, 04 Dec 2026 00:11:04 -0800 (PST)
+        bh=rW5re7TR6sLcPRoWGmQuJn+quJoeQNNPbtVzCZMbwTY=;
+        b=EHwPhfYdHMGBlzNS2hPtsvKYCryEkAwJ4pRuzY5OWXOzpaLQKdf8UIwStCN6FZ8D5N
+         DCDM/hikufzFrBGfZcpFtHEGgI0SP+D0/93Cf4SzmRdDlGxM8xuoIi3pGi7rzI9ID0/D
+         2u0Uv1hJcW20wCrHhhdkHqsy8NO6CKg0wwy4B0903Gymu8IHCPDDjXJqz5LF3xZcOZfG
+         WVwubxFnezWOuP3nB+zCBUH79V2nrc530GVKrdgkyUP9wvgVEt338Zd4AFcwCv5KH7OG
+         00qTBmQsBlwbh9CQ7ki946syW7BBvX+cBq5dhoOf7wdqgYXX4bcvpDfuch4HmcfYY2GZ
+         oB1A==
+X-Forwarded-Encrypted: i=1; AL+hErHQ+8UeUj1GZ7v5f4FFExpcZMdSEApP7013XJBfo6cUF10TepGsC4fIc58uC7rNGdgvMJqQ4fnwj6+drX4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5c1Vr0pKyLoHoggtsPLGDwSNlNEybmNuBvabqpDlORw/PzuWE
+	FnoDe+txihWReHIMFUcyHBRbO8SSbfZ9SFd9DnfdLm0AWDqjbUMI5BAlLgwVn7GwWY4=
+X-Gm-Gg: AZFdTZe5gmMfJKjXK6k9fOZnlOlmL11luhsVxqWiyLbhZp4NSVXBJfL9m+flLS7oXf7
+	0fRgrz6jW30n93YQ1nEgveyV2EXLksTbQiJtFIdBxzVu+GXliFjTJYL8z6nRmyXHX6ndpVA6oNY
+	q+qBD6BYgZKpuIJdyhPyZ0wh4dYwPjHU7oP03qgJq9am2TXKYUPMyLzpqoJVhzfmaCWDrQcih4j
+	FeP8eXaz+IabHb1GlcWyaZC5YjgqszvIc/L7aVHUExsdTUKTQzuQi7owMCbtSg+BLZqphnksa5r
+	oc9uWXMXo9EwXawndkVwSBidqpDAtL6ZUs5zbX31kADiWDolT0UTTGo0/Z0Kc7HiB+E2N4jw+fS
+	B7mcR3CxQ6QcGUlmT+N5KPiWpP5nWG01OTR+6477v3/kh+KKF5esF5dX7CaGPxuYy/vQFQa/gq0
+	pyx3O61lc9YoxBYoFxKWdUpjABF63+6UYd7M4JObR9ZnOg5XxiSTO/ezLLcSFkKaHd/BAl/fwfT
+	SKgZ/1TkEJhSSpjpRlYiE4giXehMCHZ8Qn0j2RWl0xsArz9qiqheNKF5IEVQZMJZk+mRJgQ83uo
+	c8vv9PEXm7kMFuYI8OUswA/MjzodjOUZjOUs7swis3uLSZx7fcM=
+X-Received: by 2002:a05:6402:eaa:b0:6ba:9b13:1726 with SMTP id 4fb4d7f45d1cf-6bcc164155fmr732145a12.16.1796371865661;
+        Fri, 04 Dec 2026 00:11:05 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17445284esm4107729f8f.44.2026.12.04.00.11.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17445284esm4107729f8f.44.2026.12.04.00.11.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:11:04 -0800 (PST)
+        Fri, 04 Dec 2026 00:11:05 -0800 (PST)
 From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Fri, 04 Dec 2026 09:08:05 +0100
-Subject: [PATCH v4 4/9] drm/meson: parameterize the G12A OSD color matrix
- setup
+Date: Fri, 04 Dec 2026 09:08:06 +0100
+Subject: [PATCH v4 5/9] drm/meson: handle primary plane zpos allocation
+ failure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-meson-g12a-osd2-v4-4-ad356340dbd6@baylibre.com>
+Message-Id: <20261204-meson-g12a-osd2-v4-5-ad356340dbd6@baylibre.com>
 References: <20261204-meson-g12a-osd2-v4-0-ad356340dbd6@baylibre.com>
 In-Reply-To: <20261204-meson-g12a-osd2-v4-0-ad356340dbd6@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -109,85 +109,42 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  Simona Vetter <simona.vetter@ffwll.ch>, linux-kernel@vger.kernel.org, 
  Guillaume La Roque <glaroque@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796371859; l=3454;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796371859; l=1177;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=CSk6fkUMQbzZ+tyHMEaxDS4cwS6wCf8N/BsIr7ZcG/g=;
- b=oAbWnxKPpn75UdC0k5SVBYZMWnYW9MxquXw5ECiUMWhETMRnLYpaQP36F2Xek5uA3gYj9oXdj
- chL9YwR1lRxCf0eDHiexWZy/akKHn5gBi+2QPnkwuKhbynLa6alLOGX
+ bh=21NZInHuXqWsn/Rvw0qxha9Q2FarZ7bKoTIV30vMhHg=;
+ b=1Dj2uQeg0DyXJJelppJpzAHyWd7ZTY8tK5aeVGJ8a4GSGpc7K7Whpk5lgcilZ947DvH2gjpdD
+ vzI7tkjL5pYDBFvq4vJEhlDXpzom/h4dsm20sxUCTg/JRI/UnRklfzZ
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 
-The OSD wrap matrices have the same register layout at different bases.
-Select the base by OSD index so both RGB planes can share the CSC setup.
+Return the allocation error and clean up the primary plane if its zpos
+property cannot be created. Otherwise probe succeeds without the property
+that describes the plane's fixed stacking order.
 
+Fixes: fd311d880c76 ("drm/meson: Add zpos immutable property to planes")
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- drivers/gpu/drm/meson/meson_viu.c | 32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/meson/meson_plane.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_viu.c b/drivers/gpu/drm/meson/meson_viu.c
-index 2716d970fe8c..f618e6ba4731 100644
---- a/drivers/gpu/drm/meson/meson_viu.c
-+++ b/drivers/gpu/drm/meson/meson_viu.c
-@@ -78,32 +78,33 @@ static int eotf_bypass_coeff[EOTF_COEFF_SIZE] = {
- 	EOTF_COEFF_RIGHTSHIFT /* right shift */
- };
+diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
+index 06b326bfd007..466be9b2d169 100644
+--- a/drivers/gpu/drm/meson/meson_plane.c
++++ b/drivers/gpu/drm/meson/meson_plane.c
+@@ -588,7 +588,11 @@ int meson_plane_create(struct meson_drm *priv)
+ 	drm_plane_helper_add(plane, &meson_plane_helper_funcs);
  
--static void meson_viu_set_g12a_osd1_matrix(struct meson_drm *priv,
--					   int *m, bool csc_on)
-+static void meson_viu_set_g12a_osd_matrix(struct meson_drm *priv,
-+					  unsigned int index, int *m)
- {
--	/* VPP WRAP OSD1 matrix */
-+	u32 offset = index ? VPP_WRAP_OSD2_MATRIX_COEF00_01 -
-+			     VPP_WRAP_OSD1_MATRIX_COEF00_01 : 0;
- 	writel(((m[0] & 0xfff) << 16) | (m[1] & 0xfff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET0_1));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET0_1 + offset));
- 	writel(m[2] & 0xfff,
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET2));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET2 + offset));
- 	writel(((m[3] & 0x1fff) << 16) | (m[4] & 0x1fff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF00_01));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF00_01 + offset));
- 	writel(((m[5] & 0x1fff) << 16) | (m[6] & 0x1fff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF02_10));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF02_10 + offset));
- 	writel(((m[7] & 0x1fff) << 16) | (m[8] & 0x1fff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF11_12));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF11_12 + offset));
- 	writel(((m[9] & 0x1fff) << 16) | (m[10] & 0x1fff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF20_21));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF20_21 + offset));
- 	writel((m[11] & 0x1fff),
--		priv->io_base +	_REG(VPP_WRAP_OSD1_MATRIX_COEF22));
-+		priv->io_base +	_REG(VPP_WRAP_OSD1_MATRIX_COEF22 + offset));
+ 	/* For now, OSD Primary plane is always on the front */
+-	drm_plane_create_zpos_immutable_property(plane, 1);
++	ret = drm_plane_create_zpos_immutable_property(plane, 1);
++	if (ret) {
++		drm_plane_cleanup(plane);
++		return ret;
++	}
  
- 	writel(((m[18] & 0xfff) << 16) | (m[19] & 0xfff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET0_1));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET0_1 + offset));
- 	writel(m[20] & 0xfff,
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET2));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET2 + offset));
- 
--	writel_bits_relaxed(BIT(0), csc_on ? BIT(0) : 0,
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_EN_CTRL));
-+	writel_bits_relaxed(BIT(0), BIT(0),
-+			    priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_EN_CTRL + offset));
- }
- 
- static void meson_viu_set_osd_matrix(struct meson_drm *priv,
-@@ -426,8 +427,7 @@ void meson_viu_init(struct meson_drm *priv)
- 	    meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL))
- 		meson_viu_load_matrix(priv);
- 	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
--		meson_viu_set_g12a_osd1_matrix(priv, RGB709_to_YUV709l_coeff,
--					       true);
-+		meson_viu_set_g12a_osd_matrix(priv, 0, RGB709_to_YUV709l_coeff);
- 		/* fix green/pink color distortion from vendor u-boot */
- 		writel_bits_relaxed(OSD1_HDR2_CTRL_REG_ONLY_MAT |
- 				OSD1_HDR2_CTRL_VDIN0_HDR2_TOP_EN, 0,
+ 	ret = drm_plane_create_blend_mode_property(plane, blend_modes);
+ 	if (ret)
 
 -- 
 2.34.1
