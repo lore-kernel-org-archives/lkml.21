@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796410020;
-	b=RpSWYQESUkroW7+c+vF4buPmMXqCt/aSHyKMGhUzwMYf9f8Z4eC9l+biOTMFzD0TMRXL
-	 sbeoey2ARNSQ1+57/hn95MeQdjJQPku0cVvLqoGNxt6wxlhVyAVIJXtzS1BNC4W7rOGbL
-	 TA/52vP9WShLbQ23zf8rZBC1Cj8/edvYv8mTM5oOi3eNsDQJcU8LT193nyw4zDa/NcJxp
-	 m1SBhGFaZIgCeADw/RqfKkDgs67d6jtHqXa2oxabR4WqvQEMp9tiMMWlDwzVvGPJ/JSxI
-	 /fgxiXmrQanxVy0CHev8WBizkkIYXSoXY3qaK9euwpbKyYG4/6/DnxXOPL81+5259yQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410020;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=tB3VN5a+JuxumH9tXLszLXaNmUvB9KN3pEt7iUvvrfY=;
-	b=KTwG92T+cvDPR6RoktIDJO++FL1oQVis1PUBC7chdLWK1ZFiqOwKAJ7VYPEJNPnPWppC
-	 OrFNLnAIVJ0iYzBK9SYxdG4OwxPz/IY1bzUPHnwgWNzWJCWZAIj/cL28TGuuU9ZGiaE4q
-	 80J5g6/vYjNQ5DCXzet/Z73JFWhb8WN7WhIutfTtj4R0AdfSlvA019ReX+dqdSvd18skp
-	 kcAUac+QMcMcGBPZY0XOCv10JDjTCpt5/PEn0MqXHt6rm85+OW+RnVPkNvEyjEmmlA0GJ
-	 vQkqNEeB6JM14UUCjt7JLzfyZ70uRaDxoKqFCNQ8KRdfolaVtQg1UmC5HdirP/EptQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H7xs8hvA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796410050;
+	b=T13nyW59Xt2DMOEJAQhy/V2RWHscVydSWC/uHpTUlkrZtaCWNr14nluQ2S6ZkHxczJ/n
+	 NV9CkkCeNzGvJ/p0WLnYsDgrtxErlXXyiFWGiodOBmy5WE/2bYnBCrFxRE+CKsKwn/KYJ
+	 CzWozpVLsVfEnx5BRRb8PZgaV3KBDz6ItYUCAJoFYIYF4zhBbgOycTvOSj+Tvuo77oSvN
+	 hjVTgRLplV+g9xrR4Z1I7qPvpdigtk6d/M4iJHhG9+Zx0xZatg5GmUr/7mLX18uAoOTte
+	 XazjWVopJ/haBB6kxZbL28QiOkcuJyi6DYiH2OLy4SaY/TW8qNC6K5pyW/vBoA6UX9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410050;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=qWxPgm51AMeNnS/qOG5i6vz33PoTi/P5HiTiY7SzMrU=;
+	b=L18fLmvgbTZuE1/TIanzU8xJUU5WzkBruHww3SabCC1pabnqwfio+7LFzPI4LX95eEh+
+	 PkQrmDopuwqQ4Af48BJ9ej31NuxLqR8Btsbr1AiZCrYUfEi/gcbwX7Bzh6qIN8NbIW3Do
+	 VEi4QjCyDj/BTuzrkKQFZA052uM53fl9MifxrUUmUhdyluFwKzfxkeNAcMNctQSpD0ydN
+	 b1wM685EAortV9xTtF+EWRfbTFvVT8zILOZyN9IvxZkdIsflpjCSGkwhVOY4uye/GRBW8
+	 BifWie2+Z8PlDthy92790OOCEYC8iujeYitq/9ZWiwqtGpRdOAqg/9haRI2xIL56nsw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dyIcN2Br;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D40606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:46:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D40606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87022606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:47:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87022606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H7xs8hvA
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so12050051fa.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:46:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796410018; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TNY7wtgGKJB/Mo3Zg5qVyH+wX5soxd+grvIgI9/HEHa4EAR2zuyT0SqVVUNzbJr+bw
-         6F0/afpM7OCpYycb4d32vmSjfVXWH31ZEg3OXtObqK5b9hTSxhGnT00/ZOQ/9ZmW3p+W
-         TsLgw2X2/30sFtjOx/5iUtQAIAaDzrAT2IyvUK/JHjVD1xKn9pkbFV094G9PhN2Fg6N9
-         d+Q2i/IwRgsjNzbC51qA9dkC0VhT+IiFYrUpoWq3gvRLTICrb78kMC4iIFIZGxCIB3MP
-         fyxHud9Mr1P9J1OS+FHELda8dn+BJ5uzxgTBD6UqvkubsPp0f2LC3/gAj37uYdL70Mii
-         W4dg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=tB3VN5a+JuxumH9tXLszLXaNmUvB9KN3pEt7iUvvrfY=;
-        fh=pfIZP59W2xO3QRJvxPMsrlgWY6kCC2nYR18SocoU4qk=;
-        b=M6u3MjeKGui2/zz/VfWK/Uab586WwT0cJrNzflBeRt2FKQf1AgrEC7HmZQDox0nqaJ
-         QTwMd73WwklttfT/H8BDDCLZPQbhljRE9xALYVBNFXyRC+I+a82V2lOnILbHPyDTq87x
-         wS0LfrVCeOhZ/W0dkVjatqdQfMTAVDiezYcU9+wt47r/Xz5xl7TSlHWa0b+JBivE+dlN
-         Fu1wmrarzO3vTz/7yesh/Eat+OLRx307YJLpP7fgFhzauhweNPvljR8/sa5d3BZFwRGT
-         Pe6tvJfwPv61zFc8wUR5UFxZ1O+60vpzEJMwmnf/16ILBPHyphX1+i/YJKNii8WaiPR9
-         MJMw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410018; x=1797014818; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tB3VN5a+JuxumH9tXLszLXaNmUvB9KN3pEt7iUvvrfY=;
-        b=H7xs8hvALhtWKFPrDr+7Jjtw1ETEzcVdbaBMLsPYlx8pijZdbhoXBBC323+R0r1nwm
-         1nOdmeuCchDho0bFfyc/KCCmvra1koI1D+GspY63mxm21tH51jw4+AwNFBDCaygsftKc
-         NwmX62A6lXLkLA8wNLZ0hPajI+1VPWSnoYLNCW4bdSSQkSjz/ssF9GMYmkH2mPC0c/5d
-         RAmopaMppYqs+1odY/IBr5NcSCcIZk5f3cRsURhe1lJmzLWXvfx97Hp5i6sDFqfn7N0i
-         71wBsbZOtCYI2ZnLEmHgT4b18aGXkMdqV9A5tEQzWRv99HBN1hwf5Hc8Cu79Twk7nJEd
-         Lidw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410018; x=1797014818;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tB3VN5a+JuxumH9tXLszLXaNmUvB9KN3pEt7iUvvrfY=;
-        b=p9PmtUuR5HoeqJu8YoEpYZYyqaVbUuZiozdJw5uU5HFq0mmLSEeT9LvfdcyOO0Ibbq
-         BuCc/4/hBJufDzEL1kKBbr/3T/EahwA2hvUN4vqDMtoWOuBxM0XTuogheH1xyROUTfkh
-         sbkTeIz1c3/sjp4TWVY7Juws+pl9nb6OiDWxRtVSJhSXyYm+HTVQk3dBa91SFiHZIHbt
-         kC6B9tXrsFzsdmDrmzjFkwluUDJgx0P7/02jK4cPKm5EGvQtCrBxu0D3f/uPOUWeREhS
-         Sl+fcNoWpTwmcs1yElwALxnM3HI57coI9vKHnPKF6qmGjrQaifNTXMX8MjOo32TPT4e9
-         4rog==
-X-Forwarded-Encrypted: i=1; AL+hErE/U/SsbXWmu7Fcj66KWYM6CrhmseLR+i4T5LijZ1Oq3jmnnl95Hpb+rsmdxGacCGlmGR515Y97rzd8wSk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8xXPl/De9grcz4NyVPhtJ+YEa80InG+NwKHEff0cpMHiiNeh4u
-	zpBdvnhZSCUKs41NlNP7PixRhHRw1ENVr/9INTK5htKNjeHg9SbVOPrdUlXeZy5J/xZ8XIO+6x6
-	I3a4goLtIweXwsixdy1C1Yz9WuU91keU=
-X-Gm-Gg: AZFdTZexe+WIsFMCh3oT2+kQY0kFfv2IOs0lMughuhh4f+xjk6qulwy1xSD3Su1cBZL
-	c9rZopgWTVPhX+e7ebNwhgeIERZ9emu37pM1mHsv5ppTvYFNX9GmofgbsSRxPDCWDk8qXmuk29z
-	jUcVtKat4usFSRk36q63AoDsIIvT5IAq5Bk9OQG6/hbAYYhyw0hfA0IIb9N5jN4oUFS1bwdnQx+
-	N9I0/wYtKLEb4mm+jJdoZUt/MsencnVY/wFY6z9eEXOLv+/3bk7LAERAqcgfeyjxq+0LMxMfiws
-	IDfgKfRHMKGwajGLkGKLF6HN4WCAZONQm//ZiZuNJoVvaOXxRcZ+EuTqWCFHaYGyRjhjsLK0hpE
-	mVfi3JKXBbwNBAfsH6xXYIuLARr6OLvk7/J5rzQ4=
-X-Received: by 2002:a05:6512:2310:b0:5c1:4bcd:c31b with SMTP id
- 2adb3069b0e04-5c386165ac2mr728679e87.23.1796410017801; Fri, 04 Dec 2026
- 10:46:57 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dyIcN2Br
+Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 50847A807C;
+	Fri,  4 Dec 2026 18:47:27 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id B273F2000E;
+	Fri,  4 Dec 2026 18:47:24 +0000 (UTC)
+Date: Fri, 4 Dec 2026 13:47:23 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev, Tejun
+ Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi
+ <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Peter Zijlstra
+ <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, Thomas Gleixner
+ <tglx@linutronix.de>, Jonathan Corbet <corbet@lwn.net>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
+Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after
+ renice under SCX
+Message-ID: <20261204134723.235e373b@gandalf.local.home>
+In-Reply-To: <CAHk-=whBjwnL5VtQHQaS3t9B4=zH0To1S=rG3jwOzz7FVHYwTA@mail.gmail.com>
+References: <20261204093507.424049cf@gandalf.local.home>
+	<CAHk-=whBjwnL5VtQHQaS3t9B4=zH0To1S=rG3jwOzz7FVHYwTA@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,63 +65,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-u-serial-console-dequeue-v3-0-b47f6e401dc1@gmail.com>
- <20261125-u-serial-console-dequeue-v3-2-b47f6e401dc1@gmail.com> <2026120341-trifle-eardrum-2a1e@gregkh>
-In-Reply-To: <2026120341-trifle-eardrum-2a1e@gregkh>
-From: Fabricio Akio <fabricioakio@gmail.com>
-Date: Fri, 4 Dec 2026 15:46:20 -0300
-X-Gm-Features: Aa3M54oHRUNAmjT4aedhRLtHe4HKS79iejQb--6YgnU9l1auq3FrigtmlVQU794
-Message-ID: <CANxzQdHfL_8N43-zsoRuWe5Qzgyx1S7k7VZefmZDHbMMxJgUWg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] usb: gadget: u_serial: Free the console request
- only once it is back
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Neill Kapron <nkapron@google.com>, Krystian Kaniewski <krystianmkaniewski@gmail.com>, 
-	Brian Ellis <brianellis@gotenna.com>, Ai Chao <aichao@kylinos.cn>, 
-	=?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, 
-	Prashanth K <prashanth.k@oss.qualcomm.com>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: dt5f8ijbojy5bytqwrns7nsi4um3xd65
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: B273F2000E
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18w1BEA84fhE06NEjEbgbreARmwmcPCJWE=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=qWxPgm51AMeNnS/qOG5i6vz33PoTi/P5HiTiY7SzMrU=; b=dyIcN2BrODvrf4C8l2DUhcZntuAaRQK8KClUGxAIbOmvt64I98+TbIqxHy1PpwJXPAPWt/wt8KR8V+Mc3fRBn2fO+rvERHD3V7twDpZd4IlfszSEJKLGYC4aQ8qT5z9xmVjbM+/5AAnFqKHlCEs0JmLJ4J1LGIgY1titPqJw1ys=
+X-HE-Tag: 1796410044-583722
+X-HE-Meta: U2FsdGVkX18NsmspJ8SRmxmjR1DFwPh6icwOba0GAuH5KS/G9hXsRoI54jYgNcPJdyDmp9oflFVch6HKUlROdjDGF5M8jKarJX9P57jPT8UMoUEWufZlSz4Ed13SQUWLiU30/lAUHd/FPYKHxtROhiHzw7mPQlevW8n+Y4Xd2nb+jYyxYrjujDzxeZvpKu7kc2h+IkfhgeFQo1a/qV6di3rd39FcRpQrbCSnNzbWCznZhRyX/2JLPqzDpOzvYxmneXRlHLBAnyAzvCi2lxLdNoVraGjwn3uShL9RaMqqSHimS1XCdy9wHwxpEcCtGemtd39krDD67aBuawt/n/U8bopQBxI4Hv3oiZlz3gUrknL2NaTKQwDdK2T1sPHDaxAzQzsGFXCBO6L+mECy5DIgXdOcjdtLCKPKfnfokZg2jsX7NfRTLIN96tLanDJIZKL6
 
-On Thu, Dec 03, 2026 at 07:36:34PM +0100, Greg Kroah-Hartman wrote:
-> > +   /*
-> > +    * Held across usb_ep_queue(), so that gs_console_disconnect() can wait
-[...]
-> What is held?  This lock?  Please use normal kernel doc formatting to be
-> explicit.
+On Fri, 4 Dec 2026 10:06:07 -0800
+Linus Torvalds <torvalds@linux-foundation.org> wrote:
 
-Yes, tx_lock. I will say so in v4 and use kernel-doc.
+> On Fri, 4 Dec 2026 at 06:35, Steven Rostedt <rostedt@goodmis.org> wrote:
+> >
+> > I didn't write this patch. Putting my name on it is exactly the same as
+> > going to ChatGPT and having it create a picture and say that I drew it.  
+> 
+> Not exactly. I think the real issue is: "who takes responsibility"
 
-> > +   bool                    busy;
->
-> Why place a bool here in the middle of these?  You now have a hole in
-> this structure, right?
+But isn't that what the Signed-off-by is for? I've taken patches from
+junior engineers before where they get the credit in the From (and
+signed-off-by as well) but I have to add the Signed-off-by myself if I'm to
+push it.  That's exactly how I see this here. I'm taking responsibility and
+sign off on it, but I still feel it's lying if the commit has:
 
-Right, this creates a 7-byte hole. I will move it to the end in v4.
+  Author: Steven Rostedt <rostedt@goodmis.org>
 
-> And you have a lock, a state, and a kref.  Are you sure you need them
-> all?  Why can't the reference count work on its own?
+> 
+> When you paint a picture, there's no "responsibility" involved. It is
+> what it is. It has no other function than being pretty, and there's no
+> "maintenance" of the end result.
 
-I could not drop any of them:
+But Author is (to me anyway) about credit. I've even done major changes to
+a patch someone submitted and kept their From line because I want them to
+have credit for the original idea. I make sure the change log is very clear
+on what changes I have done, so yes, the responsibility is still on me for
+the changes I make.
 
-- The kref only keeps the console allocated. A request still queued at
-  a disconnect is freed by its completion, which takes cons->lock and
-  can run after gs_console_exit().
-- busy is not new state: it is what req->length != 0 said before, moved
-  out of the request, which may not be examined while it is queued.
-  The count is not that, for example a disconnect in progress holds a
-  reference too.
-- tx_lock makes a disconnect wait for a usb_ep_queue() in progress.
-  cons->lock cannot be held there, since the controller may print from
-  inside usb_ep_queue(), and a reference does not keep the work from
-  queueing a request the disconnect has given up.
+> 
+> That's very different with kernel patches.
+> 
+> When you send out a patch, I think the important part is not how you
+> generated it, but whether you take responsibility for it.
+> 
+> Maybe you generated it with claude. Maybe you used 'sed' or
+> 'coccinelle'. Or maybe you craftyed it carefully by hand and it's an
+> all-natural and organic human-made patch. But regardless, it's your
+> work.
 
-> guard() please.  Everywhere.  llms don't know about them, but you do :)
+What made me see this as different than the few times I used Coccinelle was
+how little work I did. My interactions were pretty much exactly like what I
+do for an engineer I mentor. I simply told it do something and then I
+reviewed the result.
 
-I will use guard() in v4 for every lock the console code takes.
+With Coccinelle or even a sed script, I have to write the commands just
+like I write code for. If I'm off a little, it screws up. I can't say, "Oh
+Coccinelle, I didn't mean that, could you try this way instead?". No, when
+the output from Coccinelle is wrong, I usually spend a few hours on how to
+debug the script.
 
-The problem is that llms and myself can take the patterns already in
-the file as the safe thing to follow when we don't know better, so these
-were mostly keeping to the file's style.
+That is, Coccinelle and sed are just extensions of coding. I do not see AI
+as the same. You do not need to be nearly exact with AI as you do when creating
+a Coccinelle script. The work with Coccinelle and sed requires about the
+same amount of skill as programming itself.
 
-Thanks,
-Fabricio
+Also, Coccinelle and sed are both just pattern matching and replacing. It's
+not saying "hey I found a bug, let me write it, let me test it, let me
+create the change log with the test results". 
+
+That's a HUGE difference.
+
+> 
+> And yes, I can find patches from you that were generated with either
+> sed and coccinelle, and you verified the end result, and you sent them
+> out as you.
+> 
+> There was no 'Steven Rostedt (Coccinelle)' on those patches. You took
+> ownership of them, and responsibility for them.
+
+I would be happy to add that to give credit to Coccinelle ;-)
+
+But it didn't bother me as much because of the amount of work I put in to
+write the Coccinelle script. And even after running it, I still had to
+check every location and even fix where it missed.
+
+Yeah, I need to check AI too, but it's more likely to find more locations
+that were missed then I would have.
+
+> 
+> And that's exactly how it should be.
+> 
+> Saying so in the commit message is obviously fine - particularly if
+> you don't necessarily know the code and cannot vouch for the patch as
+> much as if it was code you actually know intimately.
+> 
+> But I don't think you should try to foist off authorship on a tool.
+> 
+> Tool-assisted or not, you are the author, and you hopefully take
+> responsibility for the patches you send out (or commit directly).
+
+Yes, I 100% agree about responsibility of submissions and that's exactly
+what I would do. What I take issue with, is the assumption that I did the
+work. I honestly feel like I'm plagiarizing even if I give credit in the
+change log.
+
+When I submit it, I take 100% responsibility for it just like I do when I
+submit a patch from someone I'm mentoring and add my Signed-off-by. I just
+hate that it looks like I was the one with the talent to write the patch.
+It really gives me a bad taste and I truly feel I'm doing something wrong.
+
+It also doesn't help that I've been dealing with a lot of incoming patches
+from people who are obviously not writing the code and just sending out
+what their AI agents are creating.
+
+I take pride in what I create, and I want it very much known (even in git
+blame) what I created and what I took from somebody/something else.
+
+-- Steve
