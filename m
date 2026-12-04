@@ -1,67 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354323;
-	b=kqOVXa6zKEyn6AKH6NCr7ijIDMeIMmLuE2CZKFR7cwPMW1zVcwSmiRUxX5Vr6NkQaPUW
-	 UrzNp6hI2B8fCwFSv28ahUwPHBmCHl1EGo0wearhEjMOIY1/7TcukoxFQ0I8a/L9/3jRg
-	 cYA21FpuSeHJdHVhUPWIwG+S6xGGgzwLr/8Igj9eM0aa+GJG34/jY/7oKMXMZ9UAMdRer
-	 ZBL4CknfWzdtmEbuV+d5RyJjnnoNlZw1SfrprMHRtwV2hvOas0Qb9b0cA1WBV+thLcD2Y
-	 mHbC5hIb6LjKEaJV8k3T2HDcXWrnbS1vWhFUkPyta0vag8fPdsf0IBBYEDROH8JJTXA==
+	t=1796354317;
+	b=gtQq9qume2zanWRuDHN4cIfFtDMijB301AZWBlDUPel/SVla5P2LMHjvlOHG/OHX1tjo
+	 3pMULcSu14bjZsk9x1p9s+zRc/qFPkuaeqn8HaQ7NFLbdQPSuSA03Fc/9b/qR5R8hccwR
+	 9i5TtYQdBJhimID86HMJ0xUTQL/c1v2Yr4xt4bHQICAOeN5K3gJ/DsiNiEQm+vh1jpGsD
+	 KMMGUpUbdk3/fAJtl7yipgoa1FDe6TGpQr+K213s83QszOsURCfBpUw0IrB3LELY4Dks+
+	 iI559UbZc4V1bLbNrAbKyO3b+T9M5fuCFlhte54ljv4PIPW/5c/rIZ5ham/P/NcU2JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354323;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=VF2S2bWX8T5ZEAifkkDf1y1JXWJYzBUKdbx7xC9hEqI=;
-	b=AHKAWdi/BWois9cHzqRy7FQ9OexV5IsTEzBNUKthc2iqgAk4jYKGBXeYvvZIC/S787Uk
-	 KRFo5lN2INbRQLwN/rDwRZWJeD2GCu1gSqTs+g8RM75Oe6fhdTY+4LSfXOdUh7uVqqSla
-	 dHU6LP3YzmBGbdE1CrNjcpBVwxUWe6NUJZsuam5ArbYXQwzl9ZsrqlupV8pxGhlyNLqf8
-	 YT9eYFsrEc787vlqj/OBv5m+xtNyAKu6R0gcuuP2v2at8z9UO1NnB+1+qmYJxx/lNRypj
-	 EuNQwoN85EGs8vBQBMARkajwEUl/n/WUuE376AtuH0claYYC0f3z/DqleRcjue6V3rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354317;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=52XaNikf3sL2r6vrl2p9s1l3Z9gBnWl/RorbdKPVsxE=;
+	b=fp8suqtQCFvvZUdLxhtrpQPd1Z08Yw+wtKoLVeibvBV2sAzZgTP1ydxuQBC/ru3bhcg5
+	 SVLbpcaMzRiRbt0diBfYSqBer6bmSTldLs9cE3lcFrMHpy3Xo5LwwFQr0jtEbF/LL6fVC
+	 7KfKOoT7b9GHKWvrT88eeNQYWVaKCprlpuqwLFyAyvvKjoKhTRkFGtW9bgiNqh3lHGTnw
+	 KEqji16f7KIPC+nYEU8rimVc0wRLS0SErma3PKmWbcd9T7E8XsyTp2jlpQwLmCN00nfTj
+	 ivMkXMqkYjLeqIFZESmQAdvA0dsq9kCMVTMlzkJpzol6HKrNMHZx8efk1T9WcUVTCIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=YrvLJprI;
-	arc=none smtp.remote-ip=54.207.19.206
-Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGXbEewM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB44606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:18:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CB44606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86FC606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=YrvLJprI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1796354292;
-	bh=VF2S2bWX8T5ZEAifkkDf1y1JXWJYzBUKdbx7xC9hEqI=;
-	h=From:To:Subject:Date:Message-Id:MIME-Version;
-	b=YrvLJprI5hXIgjrgNsrPCwiHaU9y2GDdP6ZhhZCNKwTx95Gq+rNGi5NvitmX0SPR7
-	 n1PxhoqExDEwteuG2K/fRdWGSN2EBJC6cTpw7DvoPIelHlrs90Ghnw+Vl14ZQZfKca
-	 bQwOtVgnKNwb5MKkyrTIRvHS6DX4zqxr4iDcpsZY=
-X-QQ-mid: esmtpgz10t1796354174t8a8470eb
-X-QQ-Originating-IP: kzoy+lokdV/U8GqtU3VMVkYQSTr9auHqZiqtCvr/cR4=
-Received: from localhost.localdomain ( [1.202.39.170])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 04 Dec 2026 11:16:12 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 7318438507993101653
-EX-QQ-RecipientCnt: 5
-From: xuehaolin@uniontech.com
-To: aahringo@redhat.com,
-	teigland@redhat.com
-Cc: gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	xuehaolin <xuehaolin@uniontech.com>
-Subject: [PATCH v3] dlm: fix out-of-bounds read triggered by short rcom messages
-Date: Fri,  4 Dec 2026 11:16:08 +0800
-Message-Id: <20261204031608.719430-1-xuehaolin@uniontech.com>
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <20261204021910.706512-1-xuehaolin@uniontech.com>
-References: <20261204021910.706512-1-xuehaolin@uniontech.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGXbEewM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F56F1F00936
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:18:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796354317;
+	bh=52XaNikf3sL2r6vrl2p9s1l3Z9gBnWl/RorbdKPVsxE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=iGXbEewMjCfl9cDQePEEBAtgnFwhO3uauM44fU7HFZyCD3TYL7gPTDet6XNBx5lUa
+	 BxeYEGJYAt82YCpOYv6/oRdt/bMnvZXUafoNH6AVNNGmsY6Oh1rlnsF22nkRznlVbt
+	 RywGE2UAiRgFLygELkVOEWRwH7M9gr325CwgIdk4yMiQQxUXsiD8Fp0GUJq9StP5NL
+	 0z7l38R/eoZqxH1CzRc1QbfdOj2Qii/cwkoQ7BwwhkUw82cNn7F/HFY5NInok+O8PN
+	 WvZkAcilVLicoIiFD2uY9fCpE/+UBGJekeIiJ1e51OJlh9BxqmI5gptkXMV1SomZTa
+	 CYKzywxhT0Kvw==
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so610490a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 19:18:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFHOlrYd6n1ylFpxpe9FFysAxK93hzBuOxsx/4v0BtWTrajnq2TkGHabuattI2XBEWw+PvcEurm3EwLitY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+9KtE5fADTgE/iQkH12nlFaSgJmuXA259geXLqNVRJOG+LbASV
+	ewLGH7A4bSzpwLm1qk6Zxc5pE5Yfe06Jn6XcU95Z3eeLo6DNiaTQEDZAESa+aUllIt6Z+hmHx6y
+	FRerQs5sIsi4W/bj69SO4tICO8S8N/Hs=
+X-Received: by 2002:a05:6402:c751:b0:6ba:a799:d9b2 with SMTP id
+ 4fb4d7f45d1cf-6bcc2139c94mr410649a12.25.1796354315875; Thu, 03 Dec 2026
+ 19:18:35 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,164 +59,513 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: MOE+vapm9804An7gPgPK/kXUZPanAlNleHCue1+M7omEhE5m3br4Yv7E
-	yU0K7h7vZZkETs1ynRsLxw6XDk9PADhHuA8824PJc6FZc8POj8vMXt0UbVYMTMAsl1l1uFh
-	VL53QJ6dGXGdMXKDCq38NiYFvHEd2vRbekn4hI9jpAhTX8SZMvgHIhQwU2pA0rPWf0XGTCC
-	+7llB0KkpCDBOHXjGBY7rBhsVJIFQMy8l57yeRBuHVbCzGWOOTOUjQVASQ0M5FQmJsrgzjf
-	HN6w9jdBQ+9hqklBTOWCACPPFWaiKWnL0uIJi3lYP4dQJ7HGh1LvS9hP/EjdGLJHtFhi1Oo
-	k9eWa7Hox9CUQfwLFBk3uz+y2NvRP5060EWm+ZfK2IQXeC4xCFSB5jdEFzwmf3TcYv3earE
-	yIh6bYnVaszP+t4ziNKJtC5dNGM+2FN+8rq/8VyiPdAHb5h7df3LjfglPqJa9J5yi6PM35X
-	J0VuBZx0Wt7Xld00d7C2v2ZIK7q+BUL6a2I7vulHiuBA5fRGiXomD70RFQjCShLKnMZFSRg
-	qklKk/rmdhtAuUI6Q+a3UXc1POGTUq7mPtnJkgBmxdzOrEIhw/UPpdZlyVpQCTaS4+jY/UG
-	6K9pvU9QNumQmnAWzi0KiDwU0FsPZZqC/WP6w7HnvBgGhpelqPwFWrWpN0ntjDQerLHtAqy
-	xzyH72HxDsUhIPjMw5rwKt7WRxOsAwodK/Obgeq8nHQqR/UFHMROGh/iyY5TXGkLXbH0z8n
-	3Lgn7r7f6mHxnVCXmz3V2i4WCZA5/fNVJ5PuyrGgzvXaj06yVFw0+uWqUhaSgmU9skQKyeW
-	I87QksYagCddLaYXrQviU6kzKpC//YlwhoGb94PZaOXRZ9Bap+KOflUkGAQhLLaYod30uFc
-	D0hsNQmZhqXmApGB5nvoz15ctPExliRY6UL0hcNzpblUUJxHS5P3gD4E6B/HqBcNyNdubF1
-	/AWGMRc49UUb/w5Dnf5CP3ljV5JuZU84kLVF3hshY+NGF+ecS5K7l76wbv9FpTGN+72yt3e
-	RqX9HxBw2ndgr/963/rXMvjHqsiG5osCJHzKCzCJnBkOFYSEgozxmlJXsN1Jk=
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-X-QQ-RECHKSPAM: 0
+References: <20261027055545.381445-1-haoran.jiang@linux.dev> <6c46aae6dac0d2fbcf27cad76a8cc34256998a26@linux.dev>
+In-Reply-To: <6c46aae6dac0d2fbcf27cad76a8cc34256998a26@linux.dev>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 4 Dec 2026 11:18:24 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H51fRo-VfLCtDVPmQE-Wh6dmY+D5vC1rb1AXNXyJ89wgQ@mail.gmail.com>
+X-Gm-Features: Aa3M54p5o14zPO5vMd_zzlsrMJJqinNbLt1HIZd66mfw7xAlCV1Yckz1trlvkFM
+Message-ID: <CAAhV-H51fRo-VfLCtDVPmQE-Wh6dmY+D5vC1rb1AXNXyJ89wgQ@mail.gmail.com>
+Subject: Re: [PATCH v2] LoongArch: add KASAN_VMALLOC support
+To: haoran.jiang@linux.dev
+Cc: loongarch@lists.linux.dev, kasan-dev@googlegroups.com, 
+	linux-kernel@vger.kernel.org, kernel@xen0n.name, 
+	Haoran Jiang <jianghaoran@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: xuehaolin <xuehaolin@uniontech.com>
+On Mon, Nov 9, 2026 at 2:27=E2=80=AFPM <haoran.jiang@linux.dev> wrote:
+>
+> Gentle ping :)
+>
+> Any review or feedback would be appreciated, thanks.
+>
+Your commit message is completely a disaster, I rewrote it and applied
+the patch but with some modifications, please double check.
 
-The dlm_validate_incoming_buffer() in midcomms.c only checks that
-received messages are at least sizeof(struct dlm_header) (16 bytes).
-It does not verify that rcom messages meet the sizeof(struct dlm_rcom)
-(48 bytes) minimum.  A malicious cluster member can send a DLM_RCOM_LOOKUP
-or DLM_RCOM_NAMES message with h_length set to 16, causing the payload
-length calculation in receive_rcom_lookup() / receive_rcom_names():
+https://git.kernel.org/pub/scm/linux/kernel/git/chenhuacai/linux-loongson.g=
+it/log/?h=3Dloongarch-next
 
-  len = le16_to_cpu(rc_in->rc_header.h_length) - sizeof(struct dlm_rcom);
 
-to produce a negative value (16 - 48 = -32).  In the LOOKUP path, the
-negative len is passed to dlm_master_lookup() -> _dlm_master_lookup(),
-where the signed comparison "len > DLM_RESNAME_MAXLEN" (-32 > 64)
-evaluates to false, allowing the negative length to reach
-jhash(name, len, 0); promoted to unsigned for jhash it becomes
-approximately 4 GB, triggering an out-of-bounds read and kernel
-oops/panic (CWE-125, remote DoS).  In the NAMES path, the negative
-inlen reaches dlm_copy_master_names(), where the signed "inlen > 1"
-check misroutes it — a logic bug rather than an out-of-bounds access.
+Huacai
 
-Fix this by restoring the sizeof(struct dlm_rcom) length check in
-dlm_midcomms_receive_buffer_3_1() and adding it to the DLM_RCOM case of
-dlm_midcomms_receive_buffer_3_2() before the rcom type is read: the
-DLM_MSG case validates its message size, but the DLM_RCOM cases lost
-this check when the midcomms receive path was restructured, leaving
-only a stale "length already checked" comment.  Without it, short rcom
-messages reach dlm_receive_buffer() and the recovery layer, where
-fields beyond the validated header are read and, in the lockspace
-not-ready path, echoed back to the peer.  Additionally, guard the
-entry of dlm_receive_rcom() with the same check as defense-in-depth
-covering all rcom entry paths, using a rejection log that references
-only the validated header fields, and harden _dlm_master_lookup() in
-lock.c by adding a "len < 0" guard to the existing bounds check, in
-case other call paths bypass the rcom dispatch validation.
-
-Found by an internal automated security research pipeline (static
-analysis scan with automated triage and audit).  The fix was drafted
-within the same pipeline and is submitted after review by the human
-signer.  Reproduction was confirmed on a test VM with a kernel module
-demonstrating the out-of-bounds read.
-
-Fixes: 63e711b08160 ("fs: dlm: create midcomms nodes when configure")
-Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
----
- fs/dlm/lock.c     |  2 +-
- fs/dlm/midcomms.c | 15 ++++++++++++---
- fs/dlm/rcom.c     |  6 ++++++
- 3 files changed, 19 insertions(+), 4 deletions(-)
-
-Changes in v3:
- - also restore the sizeof(struct dlm_rcom) check in the DLM_RCOM case
-   of dlm_midcomms_receive_buffer_3_2(): 63e711b08160 dropped the check
-   for both protocol versions, and a short 3.2 rcom message reaches the
-   same stale-commented rc_type read; it can also reach the lockspace
-   not-ready path in dlm_send_ls_not_ready(), which reads rc_id/rc_seq
-   past the packet and echoes them back to the peer
- - drop the stale "length already checked" comment it replaced
-
-Changes in v2:
- - restore the sizeof(struct dlm_rcom) length check in
-   dlm_midcomms_receive_buffer_3_1(); the DLM_MSG case kept its check
-   when the midcomms receive path was restructured, the DLM_RCOM case
-   lost it, leaving a stale "length already checked" comment
- - stop dereferencing rc->rc_type in the short-message rejection path
-   of dlm_receive_rcom(); the guard now logs the validated h_length
-   only, since rc_type sits beyond the 16 bytes that
-   dlm_validate_incoming_buffer() guarantees
- - point Fixes at 63e711b08160, the commit that dropped the midcomms
-   length check, instead of the original DLM import
-
-diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
-index c715e171bab7..56ec68e28f93 100644
---- a/fs/dlm/lock.c
-+++ b/fs/dlm/lock.c
-@@ -1270,7 +1270,7 @@ static int _dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *na
- 	int our_nodeid = dlm_our_nodeid();
- 	int dir_nodeid, error;
- 
--	if (len > DLM_RESNAME_MAXLEN)
-+	if (len < 0 || len > DLM_RESNAME_MAXLEN)
- 		return -EINVAL;
- 
- 	if (from_nodeid == our_nodeid) {
-diff --git a/fs/dlm/midcomms.c b/fs/dlm/midcomms.c
-index 045431524494..bc52c43b0700 100644
---- a/fs/dlm/midcomms.c
-+++ b/fs/dlm/midcomms.c
-@@ -700,9 +700,13 @@ static void dlm_midcomms_receive_buffer_3_2(const union dlm_packet *p, int nodei
- 		/* these rcom message we use to determine version.
- 		 * they have their own retransmission handling and
- 		 * are the first messages of dlm.
--		 *
--		 * length already checked.
- 		 */
-+		if (msglen < sizeof(struct dlm_rcom)) {
-+			log_print("rcom msg too small: %u, will skip this message from node %d",
-+				  msglen, nodeid);
-+			goto out;
-+		}
-+
- 		switch (p->rcom.rc_type) {
- 		case cpu_to_le32(DLM_RCOM_NAMES):
- 			fallthrough;
-@@ -815,7 +819,12 @@ static void dlm_midcomms_receive_buffer_3_1(const union dlm_packet *p, int nodei
- 
- 	switch (p->header.h_cmd) {
- 	case DLM_RCOM:
--		/* length already checked */
-+		if (msglen < sizeof(struct dlm_rcom)) {
-+			log_print("rcom msg too small: %u, will skip this message from node %d",
-+				  msglen, nodeid);
-+			return;
-+		}
-+
- 		break;
- 	case DLM_MSG:
- 		if (msglen < sizeof(struct dlm_message)) {
-diff --git a/fs/dlm/rcom.c b/fs/dlm/rcom.c
-index be1a71a6303a..fe23b92a3faf 100644
---- a/fs/dlm/rcom.c
-+++ b/fs/dlm/rcom.c
-@@ -586,6 +586,12 @@ void dlm_receive_rcom(struct dlm_ls *ls, const struct dlm_rcom *rc, int nodeid)
- 	uint32_t status;
- 	uint64_t seq;
- 
-+	if (le16_to_cpu(rc->rc_header.h_length) < sizeof(struct dlm_rcom)) {
-+		log_error(ls, "rcom message from %d is too short (%u bytes)",
-+			  nodeid, le16_to_cpu(rc->rc_header.h_length));
-+		return;
-+	}
-+
- 	switch (rc->rc_type) {
- 	case cpu_to_le32(DLM_RCOM_STATUS_REPLY):
- 		reply = 1;
--- 
-2.43.0
-
+>
+>
+>
+> 2026=E5=B9=B410=E6=9C=8827=E6=97=A5 13:55, haoran.jiang@linux.dev mailto:=
+haoran.jiang@linux.dev  =E5=86=99=E5=88=B0:
+>
+>
+> >
+> > From: Haoran Jiang <jianghaoran@kylinos.cn>
+> >
+> > For the page table of the VMALLOC and MODULES
+> > shadow regions, only partial page table needs
+> > to be established, allowing the complete page
+> > table entries to be populated on demand during use.
+> >
+> > ---
+> > 1,Add shallow parameter to kasan_pgd/p4d/pud/pmd/pte_populate,
+> > page tables are established for the modules and vmalloc regions,
+> > but the page tables are not fully populated; the complete page
+> > tables are established automatically when vmalloc is used.
+> > If the address is pgd-aligned, the page table is established
+> > down to the pgd level; if it is pud-aligned, it is established
+> > down to the pud level, and so on. While establishing the
+> > /pgd/pud/pmd/pte levels, the page table entries must be initialized
+> > to none. For example, a pmd entry of none is an invalid_pte_table.
+> > Only in this way can the correct page tables be established at
+> > use time. At the same time, boundary issues must be considered.
+> > For example, mem_to_shadow(MALLOC_END) and mem_to_shadow(vmemmap)
+> > are in the same pte, and the region [mem_to_shadow(vmemmap), mem_to_sha=
+dow(VMEMMAP_END)]
+> > needs to be mapped to page 0. To avoid affecting the mem_to_shadow(vmem=
+map) region,
+> > only the pte entries for [mem_to_shadow(MALLOC_END) & PMD_MASK, mem_to_=
+shadow(MALLOC_END)]
+> > need to be initialized to none. The remaining pte entries are left as t=
+hey are.
+> >
+> > 2,The removal of kasan_populate_early_shadow(mem_to_shadow((void *)VMAL=
+LOC_START),
+> > mem_to_shadow((void *)KFENCE_AREA_END)) achieves the same effect as
+> > kasan_pgd_populate(KASAN_SHADOW_START, KASAN_SHADOW_END, NUMA_NO_NODE, =
+true);
+> >  both map this region to a shared zero page. (KASAN_SHADOW_START, KASAN=
+_SHADOW_END)
+> > already covers (mem_to_shadow((void *)VMALLOC_START), mem_to_shadow((vo=
+id *)KFENCE_AREA_END)).
+> > Other architectures such as arm64/riscv need kasan_populate_early_shado=
+w
+> > because clear_shadow(KASAN_SHADOW_START, KASAN_SHADOW_END) is performed=
+ before
+> >  kasan_populate_early_shadow, so the reserved region must be mapped to =
+the zero
+> > page again. On LoongArch, however, the entire shadow space is first map=
+ped to
+> > page 0 via kasan_pgd_populate, and then page tables are established for=
+ the
+> > required regions, which is simpler and clearer.
+> >
+> > 3,pgd_none/p4d_none/pmd_none/pte_none were added to the definitions of
+> > __pgd_none/__p4d_none/__pud_none/__pmd_none/__pte_none respectively
+> > because kasan_populate_early_vm_area_shadow requires them.
+> > kasan_populate_early_vm_area_shadow establishes complete KASAN shadow
+> > page table mappings for the early vmalloc regions before vmalloc_init.
+> > At this point, complete page tables need to be established, but
+> > kasan_populate_early_vm_area_shadow is called after kasan_shallow_popul=
+ate,
+> > at which time only incomplete page tables have been established for the
+> > vmalloc region.The condition for a page table entry to be none requires=
+ the
+> > pgd_none/p4d_none/pmd_none/pte_none checks. Only by correctly determini=
+ng
+> > whether an entry is none can the complete page tables be established pr=
+operly.
+> >
+> > Test=EF=BC=9A
+> >
+> > https://git.kernel.org/pub/scm/linux/kernel/git/chenhuacai/linux-loongs=
+on.git
+> >
+> > CONFIG_KUNIT=3Dy
+> >
+> > CONFIG_KASAN_KUNIT_TEST=3Dm
+> >
+> > Add `kunit.enable=3D1 kasan_multi_shot` to the cmdline.
+> >
+> > Test with 3-level 16K pages and 4-level 4K pages respectively.
+> >
+> > before this patch:
+> >
+> > ...
+> >
+> > [ 502.760009] ok 68 vmalloc_oob # SKIP Test requires CONFIG_KASAN_VMALL=
+OC=3Dy
+> >
+> > ...
+> >
+> > [ 504.016000] # kasan: pass:49 fail:0 skip:26 total:75
+> > [ 504.016092] # Totals: pass:49 fail:0 skip:26 total:75
+> > [ 504.016171] ok 1 kasan
+> >
+> > after this patch:
+> >
+> > ...
+> >
+> > [ 531.630760] ok 68 vmalloc_oob
+> >
+> > ...
+> >
+> > [ 532.891057] # kasan: pass:50 fail:0 skip:25 total:75
+> > [ 532.891142] # Totals: pass:50 fail:0 skip:25 total:75
+> > [ 532.891219] ok 1 kasan
+> >
+> > V2:
+> >
+> > 1, Add a shallow parameter to kasan_pgd/p4d/pud/pmd/pte_populate to cre=
+ate incomplete page tables.
+> >
+> > 2=EF=BC=8Cselect HAVE_ARCH_KASAN_VMALLOC -> select HAVE_ARCH_KASAN_VMAL=
+LOC if 64BIT.
+> >
+> > Signed-off-by: Haoran Jiang <jianghaoran@kylinos.cn>
+> >
+> > ---
+> >  arch/loongarch/Kconfig | 2 +
+> >  arch/loongarch/mm/kasan_init.c | 132 ++++++++++++++++++++++++---------
+> >  2 files changed, 101 insertions(+), 33 deletions(-)
+> >
+> > diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
+> > index 2067d1f2ad7a..9cdb80ee58a1 100644
+> > --- a/arch/loongarch/Kconfig
+> > +++ b/arch/loongarch/Kconfig
+> > @@ -119,6 +119,7 @@ config LOONGARCH
+> >  select HAVE_ARCH_JUMP_LABEL
+> >  select HAVE_ARCH_JUMP_LABEL_RELATIVE
+> >  select HAVE_ARCH_KASAN if 64BIT
+> > + select HAVE_ARCH_KASAN_VMALLOC if 64BIT
+> >  select HAVE_ARCH_KFENCE if 64BIT
+> >  select HAVE_ARCH_KGDB if PERF_EVENTS
+> >  select HAVE_ARCH_KSTACK_ERASE
+> > @@ -187,6 +188,7 @@ config LOONGARCH
+> >  select HOTPLUG_SMT if HOTPLUG_CPU
+> >  select IRQ_FORCED_THREADING
+> >  select IRQ_LOONGARCH_CPU
+> > + select KASAN_VMALLOC if KASAN
+> >  select LOCK_MM_AND_FIND_VMA
+> >  select MMU_GATHER_MERGE_VMAS if MMU
+> >  select MMU_GATHER_RCU_TABLE_FREE
+> > diff --git a/arch/loongarch/mm/kasan_init.c b/arch/loongarch/mm/kasan_i=
+nit.c
+> > index 92ca0ba86406..08fbdc9aafb4 100644
+> > --- a/arch/loongarch/mm/kasan_init.c
+> > +++ b/arch/loongarch/mm/kasan_init.c
+> > @@ -17,28 +17,28 @@ static pgd_t kasan_pg_dir[PTRS_PER_PGD] __initdata =
+__aligned(PAGE_SIZE);
+> >  #define __pgd_none(early, pgd) (0)
+> >  #else
+> >  #define __pgd_none(early, pgd) (early ? (pgd_val(pgd) =3D=3D 0) : \
+> > -(__pa(pgd_val(pgd)) =3D=3D (unsigned long)__pa(kasan_early_shadow_p4d)=
+))
+> > +((__pa(pgd_val(pgd)) =3D=3D (unsigned long)__pa(kasan_early_shadow_p4d=
+)) || pgd_none(pgd)))
+> >  #endif
+> >
+> >  #ifdef __PAGETABLE_PUD_FOLDED
+> >  #define __p4d_none(early, p4d) (0)
+> >  #else
+> >  #define __p4d_none(early, p4d) (early ? (p4d_val(p4d) =3D=3D 0) : \
+> > -(__pa(p4d_val(p4d)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pud)=
+))
+> > +((__pa(p4d_val(p4d)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pud=
+)) || p4d_none(p4d)))
+> >  #endif
+> >
+> >  #ifdef __PAGETABLE_PMD_FOLDED
+> >  #define __pud_none(early, pud) (0)
+> >  #else
+> >  #define __pud_none(early, pud) (early ? (pud_val(pud) =3D=3D 0) : \
+> > -(__pa(pud_val(pud)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pmd)=
+))
+> > +((__pa(pud_val(pud)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pmd=
+)) || pud_none(pud)))
+> >  #endif
+> >
+> >  #define __pmd_none(early, pmd) (early ? (pmd_val(pmd) =3D=3D 0) : \
+> > -(__pa(pmd_val(pmd)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pte)=
+))
+> > +((__pa(pmd_val(pmd)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pte=
+)) || pmd_none(pmd)))
+> >
+> >  #define __pte_none(early, pte) (early ? pte_none(pte) : \
+> > -((pte_val(pte) & _PFN_MASK) =3D=3D (unsigned long)__pa(kasan_early_sha=
+dow_page)))
+> > +(((pte_val(pte) & _PFN_MASK) =3D=3D (unsigned long)__pa(kasan_early_sh=
+adow_page)) || pte_none(pte)))
+> >
+> >  static void *mem_to_shadow(const void *addr)
+> >  {
+> > @@ -117,52 +117,78 @@ static phys_addr_t __init kasan_alloc_zeroed_page=
+(int node)
+> >  return __pa(p);
+> >  }
+> >
+> > -static pte_t *__init kasan_pte_offset(pmd_t *pmdp, unsigned long addr,=
+ int node, bool early)
+> > +static pte_t *__init kasan_pte_offset(pmd_t *pmdp, unsigned long addr,
+> > + unsigned long end, int node, bool early, bool shallow)
+> >  {
+> >  if (__pmd_none(early, pmdp_get(pmdp))) {
+> >  phys_addr_t pte_phys =3D early ?
+> >  __pa_symbol(kasan_early_shadow_pte) : kasan_alloc_zeroed_page(node);
+> >  if (!early)
+> >  memcpy(__va(pte_phys), kasan_early_shadow_pte, sizeof(kasan_early_shad=
+ow_pte));
+> > +
+> > + if (IS_ALIGNED(addr, PMD_SIZE) && end - addr >=3D PMD_SIZE && shallow=
+)
+> > + kernel_pte_init(__va(pte_phys));
+> > +
+> >  pmd_populate_kernel(NULL, pmdp, (pte_t *)__va(pte_phys));
+> >  }
+> >
+> >  return pte_offset_kernel(pmdp, addr);
+> >  }
+> >
+> > -static pmd_t *__init kasan_pmd_offset(pud_t *pudp, unsigned long addr,=
+ int node, bool early)
+> > +static pmd_t *__init kasan_pmd_offset(pud_t *pudp, unsigned long addr,
+> > + unsigned long end, int node, bool early, bool shallow)
+> >  {
+> >  if (__pud_none(early, pudp_get(pudp))) {
+> >  phys_addr_t pmd_phys =3D early ?
+> >  __pa_symbol(kasan_early_shadow_pmd) : kasan_alloc_zeroed_page(node);
+> >  if (!early)
+> >  memcpy(__va(pmd_phys), kasan_early_shadow_pmd, sizeof(kasan_early_shad=
+ow_pmd));
+> > +
+> > + if (IS_ALIGNED(addr, PUD_SIZE) && end - addr >=3D PUD_SIZE && shallow=
+) {
+> > +#ifndef __PAGETABLE_PMD_FOLDED
+> > + pmd_init(__va(pmd_phys));
+> > +#endif
+> > + }
+> > +
+> >  pud_populate(&init_mm, pudp, (pmd_t *)__va(pmd_phys));
+> >  }
+> >
+> >  return pmd_offset(pudp, addr);
+> >  }
+> >
+> > -static pud_t *__init kasan_pud_offset(p4d_t *p4dp, unsigned long addr,=
+ int node, bool early)
+> > +static pud_t *__init kasan_pud_offset(p4d_t *p4dp, unsigned long addr,
+> > + unsigned long end, int node, bool early, bool shallow)
+> >  {
+> >  if (__p4d_none(early, p4dp_get(p4dp))) {
+> >  phys_addr_t pud_phys =3D early ?
+> >  __pa_symbol(kasan_early_shadow_pud) : kasan_alloc_zeroed_page(node);
+> >  if (!early)
+> >  memcpy(__va(pud_phys), kasan_early_shadow_pud, sizeof(kasan_early_shad=
+ow_pud));
+> > +
+> > + if (IS_ALIGNED(addr, P4D_SIZE) && end - addr >=3D P4D_SIZE && shallow=
+) {
+> > +#ifndef __PAGETABLE_PUD_FOLDED
+> > + pud_init(__va(pud_phys));
+> > +#endif
+> > + }
+> > +
+> >  p4d_populate(&init_mm, p4dp, (pud_t *)__va(pud_phys));
+> >  }
+> >
+> >  return pud_offset(p4dp, addr);
+> >  }
+> >
+> > -static p4d_t *__init kasan_p4d_offset(pgd_t *pgdp, unsigned long addr,=
+ int node, bool early)
+> > +static p4d_t *__init kasan_p4d_offset(pgd_t *pgdp, unsigned long addr,
+> > + unsigned long end, int node, bool early, bool shallow)
+> >  {
+> >  if (__pgd_none(early, pgdp_get(pgdp))) {
+> >  phys_addr_t p4d_phys =3D early ?
+> >  __pa_symbol(kasan_early_shadow_p4d) : kasan_alloc_zeroed_page(node);
+> > +
+> >  if (!early)
+> >  memcpy(__va(p4d_phys), kasan_early_shadow_p4d, sizeof(kasan_early_shad=
+ow_p4d));
+> > +
+> > + if (IS_ALIGNED(addr, PGDIR_SIZE) && end - addr >=3D PGDIR_SIZE && sha=
+llow)
+> > + pgd_init(__va(p4d_phys));
+> >  pgd_populate(&init_mm, pgdp, (p4d_t *)__va(p4d_phys));
+> >  }
+> >
+> > @@ -170,58 +196,77 @@ static p4d_t *__init kasan_p4d_offset(pgd_t *pgdp=
+, unsigned long addr, int node,
+> >  }
+> >
+> >  static void __init kasan_pte_populate(pmd_t *pmdp, unsigned long addr,
+> > - unsigned long end, int node, bool early)
+> > + unsigned long end, int node, bool early, bool shallow)
+> >  {
+> >  unsigned long next;
+> > - pte_t *ptep =3D kasan_pte_offset(pmdp, addr, node, early);
+> > + pte_t *ptep =3D kasan_pte_offset(pmdp, addr, end, node, early, shallo=
+w);
+> > +
+> > + if (pte_none(ptep_get(ptep)) && shallow)
+> > + return;
+> > +
+> >
+> >  do {
+> > - phys_addr_t page_phys =3D early ?
+> > + if (shallow) {
+> > + next =3D addr + PAGE_SIZE;
+> > + if (__pte_none(early, ptep_get(ptep)))
+> > + pte_clear(&init_mm, addr, ptep);
+> > + } else {
+> > + phys_addr_t page_phys =3D early ?
+> >  __pa_symbol(kasan_early_shadow_page)
+> >  : kasan_alloc_zeroed_page(node);
+> > - next =3D addr + PAGE_SIZE;
+> > - set_pte(ptep, pfn_pte(__phys_to_pfn(page_phys), PAGE_KERNEL));
+> > + next =3D addr + PAGE_SIZE;
+> > + set_pte(ptep, pfn_pte(__phys_to_pfn(page_phys), PAGE_KERNEL));
+> > + }
+> >  } while (ptep++, addr =3D next, addr !=3D end && __pte_none(early, pte=
+p_get(ptep)));
+> >  }
+> >
+> >  static void __init kasan_pmd_populate(pud_t *pudp, unsigned long addr,
+> > - unsigned long end, int node, bool early)
+> > + unsigned long end, int node, bool early, bool shallow)
+> >  {
+> >  unsigned long next;
+> > - pmd_t *pmdp =3D kasan_pmd_offset(pudp, addr, node, early);
+> > + pmd_t *pmdp =3D kasan_pmd_offset(pudp, addr, end, node, early, shallo=
+w);
+> > +
+> > + if (pmd_none(pmdp_get(pmdp)) && shallow)
+> > + return;
+> >
+> >  do {
+> >  next =3D pmd_addr_end(addr, end);
+> > - kasan_pte_populate(pmdp, addr, next, node, early);
+> > + kasan_pte_populate(pmdp, addr, next, node, early, shallow);
+> >  } while (pmdp++, addr =3D next, addr !=3D end && __pmd_none(early, pmd=
+p_get(pmdp)));
+> >  }
+> >
+> >  static void __init kasan_pud_populate(p4d_t *p4dp, unsigned long addr,
+> > - unsigned long end, int node, bool early)
+> > + unsigned long end, int node, bool early, bool shallow)
+> >  {
+> >  unsigned long next;
+> > - pud_t *pudp =3D kasan_pud_offset(p4dp, addr, node, early);
+> > + pud_t *pudp =3D kasan_pud_offset(p4dp, addr, end, node, early, shallo=
+w);
+> > +
+> > + if (pud_none(pudp_get(pudp)) && shallow)
+> > + return;
+> >
+> >  do {
+> >  next =3D pud_addr_end(addr, end);
+> > - kasan_pmd_populate(pudp, addr, next, node, early);
+> > + kasan_pmd_populate(pudp, addr, next, node, early, shallow);
+> >  } while (pudp++, addr =3D next, addr !=3D end && __pud_none(early, REA=
+D_ONCE(*pudp)));
+> >  }
+> >
+> >  static void __init kasan_p4d_populate(pgd_t *pgdp, unsigned long addr,
+> > - unsigned long end, int node, bool early)
+> > + unsigned long end, int node, bool early, bool shallow)
+> >  {
+> >  unsigned long next;
+> > - p4d_t *p4dp =3D kasan_p4d_offset(pgdp, addr, node, early);
+> > + p4d_t *p4dp =3D kasan_p4d_offset(pgdp, addr, end, node, early, shallo=
+w);
+> > +
+> > + if (p4d_none(p4dp_get(p4dp)) && shallow)
+> > + return;
+> >
+> >  do {
+> >  next =3D p4d_addr_end(addr, end);
+> > - kasan_pud_populate(p4dp, addr, next, node, early);
+> > + kasan_pud_populate(p4dp, addr, next, node, early, shallow);
+> >  } while (p4dp++, addr =3D next, addr !=3D end && __p4d_none(early, REA=
+D_ONCE(*p4dp)));
+> >  }
+> >
+> >  static void __init kasan_pgd_populate(unsigned long addr, unsigned lon=
+g end,
+> > - int node, bool early)
+> > + int node, bool early, bool shallow)
+> >  {
+> >  unsigned long next;
+> >  pgd_t *pgdp;
+> > @@ -230,7 +275,7 @@ static void __init kasan_pgd_populate(unsigned long=
+ addr, unsigned long end,
+> >
+> >  do {
+> >  next =3D pgd_addr_end(addr, end);
+> > - kasan_p4d_populate(pgdp, addr, next, node, early);
+> > + kasan_p4d_populate(pgdp, addr, next, node, early, shallow);
+> >  } while (pgdp++, addr =3D next, addr !=3D end);
+> >
+> >  }
+> > @@ -239,9 +284,34 @@ static void __init kasan_pgd_populate(unsigned lon=
+g addr, unsigned long end,
+> >  static void __init kasan_map_populate(unsigned long start, unsigned lo=
+ng end,
+> >  int node)
+> >  {
+> > - kasan_pgd_populate(start & PAGE_MASK, PAGE_ALIGN(end), node, false);
+> > + kasan_pgd_populate(start & PAGE_MASK, PAGE_ALIGN(end), node, false, f=
+alse);
+> >  }
+> >
+> > +
+> > +static void __init kasan_shallow_populate(unsigned long start, unsigne=
+d long end, int node)
+> > +{
+> > +
+> > + kasan_pgd_populate(start & PAGE_MASK, PAGE_ALIGN(end), node, false, t=
+rue);
+> > +
+> > +}
+> > +
+> > +#ifdef CONFIG_KASAN_VMALLOC
+> > +void __init kasan_populate_early_vm_area_shadow(void *start, unsigned =
+long size)
+> > +{
+> > + unsigned long shadow_start, shadow_end;
+> > +
+> > + if (!is_vmalloc_or_module_addr(start))
+> > + return;
+> > +
+> > + shadow_start =3D (unsigned long)mem_to_shadow(start);
+> > + shadow_start =3D ALIGN_DOWN(shadow_start, PAGE_SIZE);
+> > + shadow_end =3D (unsigned long)mem_to_shadow(start + size);
+> > + shadow_end =3D ALIGN(shadow_end, PAGE_SIZE);
+> > +
+> > + kasan_map_populate(shadow_start, shadow_end, NUMA_NO_NODE);
+> > +}
+> > +#endif
+> > +
+> >  asmlinkage void __init kasan_early_init(void)
+> >  {
+> >  BUILD_BUG_ON(!IS_ALIGNED(KASAN_SHADOW_START, PGDIR_SIZE));
+> > @@ -295,10 +365,7 @@ void __init kasan_init(void)
+> >  clear_pgds(KASAN_SHADOW_START, KASAN_SHADOW_END);
+> >
+> >  /* Maps everything to a single page of zeroes */
+> > - kasan_pgd_populate(KASAN_SHADOW_START, KASAN_SHADOW_END, NUMA_NO_NODE=
+, true);
+> > -
+> > - kasan_populate_early_shadow(mem_to_shadow((void *)VMALLOC_START),
+> > - mem_to_shadow((void *)KFENCE_AREA_END));
+> > + kasan_pgd_populate(KASAN_SHADOW_START, KASAN_SHADOW_END, NUMA_NO_NODE=
+, true, false);
+> >
+> >  /* Populate the linear mapping */
+> >  for_each_mem_range(i, &pa_start, &pa_end) {
+> > @@ -309,9 +376,8 @@ void __init kasan_init(void)
+> >  (unsigned long)mem_to_shadow(end), NUMA_NO_NODE);
+> >  }
+> >
+> > - /* Populate modules mapping */
+> > - kasan_map_populate((unsigned long)mem_to_shadow((void *)MODULES_VADDR=
+),
+> > - (unsigned long)mem_to_shadow((void *)MODULES_END), NUMA_NO_NODE);
+> > + kasan_shallow_populate((unsigned long)mem_to_shadow((void *)MODULES_V=
+ADDR),
+> > + (unsigned long)mem_to_shadow((void *)VMALLOC_END), NUMA_NO_NODE);
+> >  /*
+> >  * KAsan may reuse the contents of kasan_early_shadow_pte directly, so =
+we
+> >  * should make sure that it maps the zero page read-only.
+> > --
+> > 2.43.0
+> >
