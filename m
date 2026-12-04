@@ -1,96 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382468;
-	b=pxXLGl50vJuG3zrdpBdNrsQZzSw6MM2hVvFpXYywo0JpYfNnU0JlNlgESxcAaT0yQG7Z
-	 erXQUY+KDILERhgL6FqbnLMeNWNKBK7SMg8UiZlhK1FUQrGmgid5xMO5uTNOsRmsXQ8b9
-	 z0q4MsOwws0Xsen8KYeKv498ynpXgn+EJzE+ihj51BWT1tKx7l56A9iKY9Eo+eruBcn62
-	 2WzXeuGmQaopRRVbeCVHVYkub9b6sDe3i4p3Xk3GhvwsWeyfC8e3OgHq8z/eBbH4L/v29
-	 AuhmEamsWlwaTITnXpRt4kPZR8rGyHOfayLmLkuzagzALhWHM6jkVdVUndx4vaGSO6A==
+	t=1796382472;
+	b=ZvxBj8ETVyx4rCbXaG8HK7d84otLnQOD4np+GaEcT2alyPaMt4ODY57wSp+7Ix5eFJRu
+	 6QaNsdbXXApttkfK4bSzhY/4XnG7hQdNGPQtlVBaG+lInPOL+dAowK2lCJK3KBoHs7esY
+	 0jzrPIo4+Lt3WM9dGphoX/9qNMwSzsvU81pS9M3MkCeQZVIyKRJW95IxQau/IZNZl9Qgp
+	 lHVbM7DEqcpiV0xdY8Pkz8rAKKLHgoV+4hOozErkHI7M0kIJ5YhoBcCSqkYDV/fM30vw6
+	 sBj2z1ngITUKcrt+wKfn3mhGwIbvJXlA4ClbGvJO6fW4FE9Loz8qMizJOqa9pGgIMhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382468;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=Uorag8LR926WUddDcJuXFFJReErbubNSLxk26Lf9W+Y=;
-	b=K6uSCcewhkMOAo4R+rjD57e8UfasuxfUCQx/XI/y/5tuPgjq8ejxnd4iPG0+RJoJMsLk
-	 YjU3kewsQolY6W+JgAdzhXz3FsEEqnpKYrZZT10lebL5IXPXsNJ/v+PJQef+yIiJzOj7/
-	 Jly9/R1MjO8rLMhDbcVz6fL/s5pEbRkGYRvjwUPtErEv0Ts/5nxswFvNVgHdeZdDPbzQh
-	 E4xGKb+8c2xdv8F8FT9c2TMJufXFBYAFkubOML69b6jFLrrcaKsi+eB3ivw+Z/6b7QZbE
-	 BYWpMzxLn/5B8vUgIAiBEkyVtUbIIQM7337iq4f/4ftGe0nPnnjkFtsQ1zDxWSm1HIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382472;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=S5UvHN/j0C0rQhFmgUXtnoUoSM+OOsxiGHrq/FphHkg=;
+	b=s8YnfTuQL2NMmKjL/I8ifwag3Y2PhZOtxW6CVJZt6iHQzIK+5g0sTID+k/r8T5XLd6+/
+	 dCzD0dfwBncNand2kQtntdtv+AdJc8AZWUlspwww+x2nDQdhUR6Nh8CVQ91/fQ4Wi6eKl
+	 VDA4o6qym7iJIXMsX0dWeum9ZCGoHtpC93LTGMeiwN0jUMBgg1wH8Ug8mFQ25w+6XDmRf
+	 QaXveqJI1BoxF4OFBae+i7jtSVOaYdobchk4f7a8S/F7lVtpRGW3bqCbj24Uc2cEh2Fia
+	 PndsxIBxG24VeTZ7aKP7bGrdh2gdrbQ+HRciefyym4Y+MeCvVCOo3WJOqh0gV/TYA1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EWggkElF;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UhHH6NkB;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FF8606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:07:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81FF8606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B007A606A338
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B007A606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EWggkElF
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UhHH6NkB
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 401FF4E4185D;
-	Fri,  4 Dec 2026 11:07:46 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 03B3EC026D7;
+	Fri,  4 Dec 2026 11:08:02 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E2DCE6088A;
-	Fri,  4 Dec 2026 11:07:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6861111EA18ED;
-	Fri, 04 Dec 2026 12:07:35 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 25F16603C4;
+	Fri,  4 Dec 2026 11:07:50 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 450F711EA18F3;
+	Fri, 04 Dec 2026 12:07:38 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796382462; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Uorag8LR926WUddDcJuXFFJReErbubNSLxk26Lf9W+Y=;
-	b=EWggkElF65/1tPNjummAkcf975EPXxgVixG6uhGnLrVYPs8GEwAsJBkNnVnksx5pevKNWf
-	4/1+plwe2zh+jwhr68Ln2vXXUC66q+J+iWz5wkHr/QiXWck++SmdteQSoYfZF7F+EUJhz3
-	fv/v2kzfvA7tWFjcbEkcUKiPg/T3H9yEJ0/4EH8+XytSCmHnOTCEfQIhgfYjNy21FQ850i
-	NjZ1/J63mFDIL8KzhW/KVDfq6534M5eOpNlyZ31u4VjgICwEANxuDJVx90JCG2zuhVNZ+K
-	5enSn8aEXwUTT3fhn3NTSmhX/P+lU7xkYALIHUPbmkToLEsLlYIn5q9W7pwgdw==
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-To: davem@davemloft.net,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	thomas.petazzoni@bootlin.com,
-	devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Christophe Leroy <christophe.leroy@csgroup.eu>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	=?UTF-8?q?K=C3=B6ry=20Maincent?= <kory.maincent@bootlin.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	=?UTF-8?q?Nicol=C3=B2=20Veronese?= <nicveronese@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	marcin.s.wojtas@gmail.com,
-	Daniel Golle <daniel@makrotopia.org>,
-	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
-	Frank Wunderlich <frank.wunderlich@linux.dev>,
-	Pietro Ameruoso <p.ameruoso@live.it>,
-	Aleksei Sviridkin <f@lex.la>
-Subject: [PATCH net-next 08/12] net: phy: phy_mux: Add phy_mux_set_mac_managed_pm()
-Date: Fri,  4 Dec 2026 12:06:17 +0100
-Message-ID: <20261204110622.1106492-9-maxime.chevallier@bootlin.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+	t=1796382464; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=S5UvHN/j0C0rQhFmgUXtnoUoSM+OOsxiGHrq/FphHkg=;
+	b=UhHH6NkBFycjTYCyvNoNlVG76O+QbvQLkeldvPGTS5mPDCN4E0kEh9Cj365IvjAqhje94q
+	xPz+ca6JCOEsMh1uoG9Nb0PIV96Z5LLDhUQfI4ITnK38mobIPKppxYrstvGEwHOJCJ/EN4
+	w+k8zRRaQPhtLUqgjoI55VEk2VCEYFU4dy1UofbXILAMPTqBOtCF8gpLlcKbYMNIdENZZ5
+	OvX0flWt7V4epXofc/hT3eMCDvJ4qPkq/NsH60ONMdS2gdjwABn66XbaRKa8tNYmjr9lg9
+	3AH0A93IBsPtO/iNFdCplFGr/JFiiOD+K5jekzK9Pq3rpE5AlNyfK/JEgVn+1g==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Date: Fri, 04 Dec 2026 12:07:36 +0100
+Subject: [PATCH] drm/probe-helper: reschedule output poll immediately if a
+ delayed event is pending
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,75 +63,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-drm-output-poll-10s-fix-v1-1-46fa0816517b@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDswScRKr1K6qDraEWtCJikF8
+ e6Ndfk9eP8GylFY4VZtEPkjKn4tMJcK+tdznRhlKAZLtjGWahziG31OIScMflnQkOIoX+S6JR4
+ 75xxdobxD5DL/y/fHac3dzH06crDvP42rDJR7AAAA
+X-Change-ID: 20261204-drm-output-poll-10s-fix-e480efb33307
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Daniel Stone <daniels@collabora.com>, 
+ Marius Vlad <marius.vlad@collabora.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>
+X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-MAC drivers that deal with the suspend/resume of their PHY on their own
-say so with the mac_managed_pm flag, that ends-up being set on the PHY
-when the MAC connects to it.
+Before commit 9499d3bc41a2 ("drm: Send per-connector hotplug events"),
+output_poll_execute() used to always send connector hotplug events when
+mode_config.delayed_event == true (which was good), without taking
+mode_config.mutex (which was bad).
 
-With a mux, the PHYs are attached by the mux and the parent only gets to
-see the PHY of the selected port. The flag is needed on all of them
-though, as they are all attached to the netdev.
+Since that commit, it always takes mode_config.mutex before checking
+mode_config.delayed_event (which is good, because delayed event needs to be
+read-and-updated) but at the cost of having to reschedule when the lock
+cannot be taken.
 
-Add a helper for the mux's parent to set the flag on all the PHYs behind
-the mux.
+So now a delayed event could be missed for up to DRM_OUTPUT_POLL_PERIOD,
+i.e. 10 seconds. This happens frequently (10~20% of the cases in my tests)
+when writing the 'status' sysfs attribute, as in:
 
-Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+  echo on  >/sys/class/drm/card*/status
+  #or
+  echo off >/sys/class/drm/card*/status
+
+This is because:
+
+  CPU0                                   CPU1
+
+  status_store() in drm_sysfs.c:
+   * takes mode_config.mutex
+   * calls connector->funcs->fill_modes()
+   .   -> drm_helper_probe_single_connector_modes()
+   .      -> dev->mode_config.delayed_event = true
+   .      -> mod_delayed_work() // with zero delay
+   .                    `-> wakes -----> output_poll_execute()
+   .                                     -> tries taking mode_config.mutex
+   * releases mode_config.mutex
+
+The CPU1 code sometimes runs before mode_config.mutex is released, and in
+that case output_poll_execute() reschedules 10 seconds later. When this
+happens, a display or panel will react exactly 10 seconds later.
+
+Avoid the 10 seconds delay by rescheduling almost immediately when a
+delayed event is known to be present, so it will be picked up very soon.
+
+Fixes: 9499d3bc41a2 ("drm: Send per-connector hotplug events")
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 ---
- drivers/net/phy/phy_mux.c | 15 +++++++++++++++
- include/linux/phy_mux.h   |  5 +++++
- 2 files changed, 20 insertions(+)
+ drivers/gpu/drm/drm_probe_helper.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/phy/phy_mux.c b/drivers/net/phy/phy_mux.c
-index de3336970bd9..ed0bb8a3f429 100644
---- a/drivers/net/phy/phy_mux.c
-+++ b/drivers/net/phy/phy_mux.c
-@@ -413,6 +413,21 @@ void phy_mux_detach(struct phy_mux *mux)
- }
- EXPORT_SYMBOL_GPL(phy_mux_detach);
+diff --git a/drivers/gpu/drm/drm_probe_helper.c b/drivers/gpu/drm/drm_probe_helper.c
+index 856b40fdaac4..fb93ae6f70e9 100644
+--- a/drivers/gpu/drm/drm_probe_helper.c
++++ b/drivers/gpu/drm/drm_probe_helper.c
+@@ -797,7 +797,13 @@ static void output_poll_execute(struct work_struct *work)
+ 	}
  
-+/**
-+ * phy_mux_set_mac_managed_pm() - Leave the PM of the PHYs to the MAC driver
-+ * @mux: The mux, attached
-+ */
-+void phy_mux_set_mac_managed_pm(struct phy_mux *mux)
-+{
-+	struct phy_mux_port *port;
-+	unsigned long id;
-+
-+	xa_for_each(&mux->ports, id, port)
-+		if (port->attached)
-+			port->phydev->mac_managed_pm = true;
-+}
-+EXPORT_SYMBOL_GPL(phy_mux_set_mac_managed_pm);
-+
- /**
-  * phy_mux_start() - Start selecting ports
-  * @mux: The mux, attached
-diff --git a/include/linux/phy_mux.h b/include/linux/phy_mux.h
-index 77cf389b8c77..00703371eea8 100644
---- a/include/linux/phy_mux.h
-+++ b/include/linux/phy_mux.h
-@@ -94,6 +94,7 @@ int fwnode_phy_mux_attach(const struct fwnode_handle *fwnode,
- void phy_mux_detach(struct phy_mux *mux);
- void phy_mux_start(struct phy_mux *mux);
- void phy_mux_stop(struct phy_mux *mux);
-+void phy_mux_set_mac_managed_pm(struct phy_mux *mux);
- struct fwnode_handle *
- fwnode_phy_mux_find_sfp_port(const struct fwnode_handle *fwnode);
- struct phy_mux_port *phy_mux_get_sfp_port(struct phy_mux *mux);
-@@ -121,6 +122,10 @@ static inline void phy_mux_stop(struct phy_mux *mux)
- {
- }
+ 	if (!mutex_trylock(&dev->mode_config.mutex)) {
+-		schedule_delayed_work(delayed_work, DRM_OUTPUT_POLL_PERIOD);
++		/*
++		 * Cannot get the lock: reschedule after the default
++		 * interval, or "very soon" if a delayed event is pending
++		 */
++		schedule_delayed_work(delayed_work,
++				      dev->mode_config.delayed_event ?
++				      msecs_to_jiffies(10) : DRM_OUTPUT_POLL_PERIOD);
+ 		return;
+ 	}
  
-+static inline void phy_mux_set_mac_managed_pm(struct phy_mux *mux)
-+{
-+}
-+
- static inline struct fwnode_handle *
- fwnode_phy_mux_find_sfp_port(const struct fwnode_handle *fwnode)
- {
--- 
-2.56.1
+
+---
+base-commit: ae720e1e682846a3c23ba572d96a38f46709bef0
+change-id: 20261204-drm-output-poll-10s-fix-e480efb33307
+
+Best regards,
+--  
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
