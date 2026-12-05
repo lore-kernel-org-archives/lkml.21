@@ -1,154 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.89
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796451696;
-	b=tJ+JPsUYb6x9dEPyP0GEdiZWd2BKMSKEgmaUQSGXw1vcZ4Vtn3cMM+FcQD4Njg3I2POT
-	 y4tKVkEiBWny1ogaxUw6scfqGEn9Q5axzwikBrVC/B2WjjG2rvR6O+Va/mXIYcS1YwYXW
-	 6YOaVjAtYPrK0NBs5MVaCYQ+92aAuglgn1GkVqRADQ+xOL0o/tZvDMerS7fEt4ruhRmve
-	 eUCw1bXDxHS2tLaw4e2+4zLWsK00tycMZSxXh35mmFDrL+O5A/hfLOJbTa1YoT6IZh0XR
-	 tkRPP6Qa6Ct38V27bb/2CsxZLU2g5fTVScoFOzOleO3mNFO7hmEDvdCFcp3sx7ZAs1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796451696;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4ed6zBiOWOo64sh4uDOqxB3Kl7KSPMcrjj9MJ/9yKEo=;
-	b=azxIczv6dyfzq81JklYhnrXPoiKgCI8678B/XHeaYqH19mRc4ZZWV+ZypHzg1sayiElz
-	 qqMoVhiQ/i50o8InqMX6kB6RpCnYfi8CpGIC/9TY51HW9muaM00REsGy25RUfWTNrLJTp
-	 iO0TQYjZP91om2D7pa13sDHhXiqKD8yJb1DQ2LzVrTuMyHkaXKV8qhWgWSQS+TF4xJrkD
-	 1vcnbujANgcjge4lEeS2G529xyk4QjSoUk2Y76Iw83mEz44ouk2BR0QRzqeIo04cNOBXY
-	 MD9r1BB7ohAAHANw00GrWhMaTkLQ+GYyVb2tEmYTOZH9mWdSJYW60h6NzXdqOio3qeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=JLs3n2T+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.89
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazolkn19013089.outbound.protection.outlook.com [52.103.20.89])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796451775;
+	b=v3t0usGiHz2SG03cW901FTXtAZZw3VgSgt6Wgqe+R088e95rxgr4YsvvJxIc7LTP1dPK
+	 DHU93Ovn2CIG8utdOWLsGtp9HHFVyw3bv1/6s60XW4uzE4y3QYBwMq7tqytL7U22rkGtw
+	 8boEmsDoZZpnhXwiv9upCAAam+X1QjcrBE8BlrNxBr2h5/ArGjaMoW4snl8Ii7auWHaHP
+	 vkzkum0Im6H6q48RLp8q3OyFfVcv5KsQUAenWaHbdMiUD2Izub05En/whPzpND0mE62oX
+	 vxT/kDMi9GLCEnUMpSmdpNNIiMySSlQjX9W2qR/2E4nrdJNRHFgqZXb6BAJyemXrLYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796451775;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=eC7LWW67HI7MWsyKOiYSqUxK/lsJEZvtdcUhNs2k6Kk=;
+	b=F3Xb0btUVOEZXJOCnSH5dtHrdhejyNIlHAlGIyCLeRCSCfcvx1Lc4NZjV3+fYLCs1/ZU
+	 xm2QH+CzkV5cnlb6nMym1Kmi6pNxnjhbBFF4NY+0lfv/WFXi7SbyWIJ80oaDuvtI21ux0
+	 QVE+GaameWfb2Tp/EhPJ8YkOHO77bHniMf3enR232bixEkkp4DVHxdwcj0ch3fl0GU5TX
+	 8ZlLe4JPViC3UyGQfSNvkJIqpWdKW3TA88sy0NTaxgn2peHEWPxiPHc5hTxWJjKcyPlC0
+	 xLDO09t+14GEq6z7zD0ouvWBCLhhIz4ChhlyxyUIbf3utAxGMKHabis8PnyOoLNwk4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhFmN7wa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6741606A322;
-	Sat,  5 Dec 2026 06:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6741606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21734606A322;
+	Sat,  5 Dec 2026 06:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=JLs3n2T+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wIP7s25XNuog1ucKKh0i2uVmqW5Yd3aqkH7vU8eh8t8Omz7/BqCdl4/l/PjqwB7aCdV3sXy3C0AOf92guBtUGhhr4ZEvC9SDkALpUQHxuWFCzIVS4wYcXNwPUJ2WautcJwc7UQhbhiJvYaUw3MZpC77S7ug2YUNsgQP9vn4odlbQy99JdXiZPjxmwNoHIuy9QoUK2hjrz24kJqhQktUK+chLTXo4/uXTUg9S3+0R/3XOTM5aZKhulMFU8P6IsmSpKjonoc4rWvSgF5GkVn7G5rmsBpvJGL7W6OjMsrTMrHjG7NcpcHpNHsm00kMhq2zO77HhqblOqBTGuG87mSKyjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=4ed6zBiOWOo64sh4uDOqxB3Kl7KSPMcrjj9MJ/9yKEo=;
- b=jx3c4aAk1p0bHowC/sq8IUpiBG7Gj0/Q7fRvO3mMHO+jbN1fiaJoR6ks275/FOrYTn8P8KEYoM17KXTUyJrwCSlSv27tvMHA/QgKzdAPKGKKycaWY3YWeB9D7OQVbg3M1DJhB8kxaEfELRwaOIrrRx+sYoY0K3KBcrfI35VOv6cYCN8lVjvcbL72R28ruZW44+ajz/izTDsd7qHR8/1sRwYLcDdYSxDZ3dRrHNGKS+mlg5oKcVhq0RjQ8+EfOajFIuunEAJFQSr3KTi6mg2aCkayHgQHNp5FrMWeQPNrRl0dIj2jy3iabCghLGX5RfsOIIWa2DHp7rwcIY83qOy20Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4ed6zBiOWOo64sh4uDOqxB3Kl7KSPMcrjj9MJ/9yKEo=;
- b=JLs3n2T+MKqCMb43RudsX4eKh3DN85FHiFgN7ev05tWM5DlnVMtL3/XmqMgFPg1t32/mrTAGpEAQ0s8ZnY6M3wxnCrq1NeavLqtTm1Euh/l+kMlzZow8l7i05l9Fv1/3iB1acX2tQZzZWKMCPRi2cgQ+ZjbYwAJEgvjcndSQKc2G1U4AZnzXm+Y8rRywb30Aea7L3LDIYe0ChN3BvHBDYsPNv1MWPU1x0Fo9Bvxx/EouNFgtUjoL9L3XwKyQ6ylscyT3poUx6Ezc/O61381zuOgelnpLSl1EEFJ7bAEcXFTfcMY6j857KZh7KtvQZZi6AnAICkPexLtPw5m/gK5NQA==
-Received: from BN6PR05MB3281.namprd05.prod.outlook.com (2603:10b6:405:40::35)
- by DS0PR05MB11002.namprd05.prod.outlook.com (2603:10b6:8:204::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Sat, 5 Dec
- 2026 06:21:33 +0000
-Received: from BN6PR05MB3281.namprd05.prod.outlook.com
- ([fe80::5b9b:67c7:5397:c42]) by BN6PR05MB3281.namprd05.prod.outlook.com
- ([fe80::5b9b:67c7:5397:c42%5]) with mapi id 15.21.0688.010; Sat, 5 Dec 2026
- 06:21:33 +0000
-From: Yingjie Wang <x-professor@outlook.com>
-To: Damien Le Moal <dlemoal@kernel.org>, Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-CC: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Hannes
- Reinecke <hare@suse.de>, "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [PATCH v2 3/3] dm zoned: handle labels that are not
- NUL-terminated
-Thread-Topic: [PATCH v2 3/3] dm zoned: handle labels that are not
- NUL-terminated
-Thread-Index: AQHdgwUcVPUK6fkOTkauBm2QfOucgA==
-Date: Sat, 5 Dec 2026 06:21:33 +0000
-Message-ID: <20261205062130.2080494-1-x-professor@outlook.com>
-References: <20261203090240.1180833-1-x-professor@outlook.com>
- <20261203090306.1181043-1-x-professor@outlook.com>
- <68eb8bee-1ab7-483d-a589-8dbd65ef3e64@kernel.org>
-In-Reply-To: <68eb8bee-1ab7-483d-a589-8dbd65ef3e64@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BN6PR05MB3281:EE_|DS0PR05MB11002:EE_
-x-ms-office365-filtering-correlation-id: b453ea31-f295-4399-d438-08df52980237
-x-ms-exchange-slblob-mailprops:
- Cq7lScuPrnrlC5lHdFGci+YUsdS3F/CI9fKLv4Y6cRT58bzM02vj9OxEsMdjfPZo1Dspip6iw/ibTYY0LgKEmzWJysGhUjJ31M2ibUxEgAMTNEL5xr/B3HCsmLRfBBz4hVAhnrmZYZdicphO2ZEB0c8xU+3yKHDPJsAmxPAJyWn3H8fmm5w3f76FT6JeBgrAvSzGsMcSELFxmszQKNxHG7FzFHOY+9hA+9OJ6gfv2hWzKLcpWo/4AXEKrIsZ4fTaSeYYZqYA7SrP9dh7x6p0W8WrD+VRk0g56xHqQhNklymIntmu0Fr8xAjws+Ay7OdLgOqa0N/ZlJ2pXQHd/yyTr6jB6NPPvLpOOgHlO0f6xmv2Bk1DmzIxyi80BooxJcHbWKDMKWtaHe9zIYBCixq8IcI4GOp8oS6ciVZgRjlNdT1gOuuOXP4neOc6ScuOvSK63GWrbAPSzA6kT8xdfWdzCcsFsMdB1r+qDgGUzb9gSBy3WH2yc8pa5hQlLCPeWZ8/gMHBoesrExEM1GRFVlrtfG6SjgyOGbTSmtwiaIGCBhvkr2DOxm3XHMBjFCZ2xnytpqH4r0HjE5qvO8E5+BNm/IfOvZqsbKfDxzCnDbNG/nCT6LM8UpibuuhC5JhLQox844tRTOkd/Oq4K4FWw7gv1pQWILJaxxNkGVAHvxJqKzE9LNv0siRQ8fORYDfBvE0qryTcgsQoCUur2sblH1J1lwLqS8qCjcMREYx5ohgwdf/mEiAUquZ36VrG5IaCVuYHqXwpKQihXg8=
-x-microsoft-antispam:
- BCL:0;ARA:14566002|24021099003|4140399003|25010399006|51005399006|22091999003|24121999003|38102599003|41001999006|31061999003|8062599012|19110799012|8060799015|15080799012|40105399003|26121999007|102099032|440099028|3412199025;
-x-microsoft-antispam-message-info:
- =?iso-8859-1?Q?epWfGA4sWVePh3TPoCPaTeVZVJ5ytoSPUJYk1vjPnaQlfSXXXA2FG8o4L8?=
- =?iso-8859-1?Q?elioWjcW1hHfqDzzhpqvvHJ1OLjlNRsTQgGPCJ3kT9E1ezur72SGowlkUI?=
- =?iso-8859-1?Q?WBI9Uo+YOHd6XluY0ai+31uxNNgjExsCTGLOnmGTCqVN2rR2eslSUPeh43?=
- =?iso-8859-1?Q?+DM1E8ncrCgooUvAY+CmEl0GEsTXmtNNNpjwxGL73+bz7f951hsINRIqSb?=
- =?iso-8859-1?Q?tOOOxzJXpTv48kR/X0u/j1Cy5cERuq2NyTEj3vL1Is/jmfsagVc//O9gTZ?=
- =?iso-8859-1?Q?U6tpg9RZWJDTZxYQ6liF46ub5btrV2OlyHx5eciYQWZRzCsWSNVKxr1CXh?=
- =?iso-8859-1?Q?onDkprh8bopk7RS0h1PfzW9WbBjI8jpSgeQ8uUqepdYTF7p3RMGG8RAmg0?=
- =?iso-8859-1?Q?Vk7+KHNHdhZih+k8QrfXQXSMqI7or35biRy7H5WXBzy6aOmzMRw9tfWoxw?=
- =?iso-8859-1?Q?YXD9Zj2zY9Mo2520REk3OQ/RLHrjWB6Zgjk+dBdtDTx4eI6G5ZskF32I2J?=
- =?iso-8859-1?Q?OyQ2575wu2JzZHB23lj3foAicjNbAT5QR/P6a7K6RxQq7ilcTas+M/NdIq?=
- =?iso-8859-1?Q?M7PvdURT9M9VEsEFzNXxjGp9P7Hwh2MvAx/mc3EKD5ZULSVN1cwJwjQMkF?=
- =?iso-8859-1?Q?v3GAFbpv+T56Kr6h51NrykG9qLSPWM34V+7AGTS7tk+fQ3YZnhEoRXf7cT?=
- =?iso-8859-1?Q?nhhGrNDmn7cZ3y/mddBtVquVOGRqTP1PiTYYsyoq5uKOOUQt1fIvFi5x7Z?=
- =?iso-8859-1?Q?nIx7KsaTgs0/P3Qxe/uIz6M44Uz/IXCnjT+/2rxFz89Vr13vs4YZKUcYLn?=
- =?iso-8859-1?Q?+MIi7Jr57SOknOoXdzBq0zNCyYueEDyEMw0g0Go+hgJdQ+QvIPffEFSuem?=
- =?iso-8859-1?Q?cxdc9giIbDV1zuOf2NHfmH8//PZV0534VcjI/1NIpCGSlCijffQ+ifsRbk?=
- =?iso-8859-1?Q?CHFa2BxNUU89zh+K9+zvf1TqLlrjKgbA57r11NmA9I/1TUGQP8tM8edc37?=
- =?iso-8859-1?Q?Yr+t1zsue66XGKk9SyE7dTcVHIvjtAEdQ662hcfBl1XkWcYmiBCCxcI3qP?=
- =?iso-8859-1?Q?oktrV/e4BDx/i+ql0R+aKPOW/F3jYNyn+KqrbJexCGwlkWGGCnt26H4GT7?=
- =?iso-8859-1?Q?1We5oDyw=3D=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?5Qw7v+sjPx3j3yAFZt1D5jhIkSzzM8znpdBMu+Xitl36pS5Hz3pfPLNEqD?=
- =?iso-8859-1?Q?GuCs8ykHEFkVhZ9l5Go+mVPCEVDYL0mqj28Jp0aj3q2BNcGPF4MrTP5+kz?=
- =?iso-8859-1?Q?ppRgR6ckOIJUDtdFHwCM2ktnC917q00sLqj4WeqBTQJCOSdQfyxVCCRjVi?=
- =?iso-8859-1?Q?L0v0TTXxg4DmXAOFYTkIBf9L+B8IfUoik/HfdUtAf4pfQ6iJfEr3sqt+Wf?=
- =?iso-8859-1?Q?/7zSEyYqsIl6mICDUPG1dsrPJMBT55tpVSCCGbh+zzHFIHnuYeD9Rp2mNp?=
- =?iso-8859-1?Q?C4HTopTGBlmCyRbdo0ucCt/+SLfi3O1NJvePhmRFFicWnCBYBra5PxR4Oe?=
- =?iso-8859-1?Q?9rMJmXs1AYbXqJu25WQCdlK0r+bPtc9uso3tLJo9jmhBg9ZL0zTbtcE1jl?=
- =?iso-8859-1?Q?LLwCzTwK2Zqrp1jFOJWMv3fhG+KydEIkKRE/mpMJd3hh6vhOVE5GAKS81g?=
- =?iso-8859-1?Q?FDO2aoKAaGBGmR+8wacJL9ek0CSggmRGFKPpZLZxgoMVMUOA3vTFFYgwiQ?=
- =?iso-8859-1?Q?59ovlyNu8voo/9L1CK31RWU/IxPn4suPKW9TsfHbK/0HEIolYypJ6Uv1YS?=
- =?iso-8859-1?Q?SiMlQRUPpptzYFvsTzOjj848bSUNbuF8GW7UJcokD3Vlst72NbHSfaAgM2?=
- =?iso-8859-1?Q?qgfsIp51l8QbycRocuu8d+Og54DllP57Frhe7e6nqu6jrlurmDCiRPDnXh?=
- =?iso-8859-1?Q?gHmu8yoCg1DZ2tyoF+sh/17obmZAr2xB6K+OWZ2GdW/TL1P0fV+54DWd/z?=
- =?iso-8859-1?Q?nMgGHQ7ohouY4kBSqB3p9auHhO4PLZprOM2Nki+gvnzagj7P63x7vX9QE1?=
- =?iso-8859-1?Q?GuusGSzaoJehht65dgtVvQCxP3lWzfLA8EiT1oZa0L/kCzq9dMA6g89c32?=
- =?iso-8859-1?Q?w1OOW6QrMLLtl3R990PZ12d0N/A2/YdfxzLHY4ZdGiugEHfEqdSAXCnoOt?=
- =?iso-8859-1?Q?zcpnWke8TcOcqtVgk8J9+0WuheUbr0XNTj38QbVUYsvHTp3qgeyJqxGBPo?=
- =?iso-8859-1?Q?Z8f6Vwgq4Zu/tSnMSvmZfBL8EpBl8moU+mxp80Gv/Nz1nO7IfSpxxmYWUZ?=
- =?iso-8859-1?Q?25NQdCUxamuZBZ2gMY1R9vu9JnzA9VehkAedjSxcwUultQE+LTSy8tWvli?=
- =?iso-8859-1?Q?64fIzIgCSUZRgVE5Z/pOq4hSVPO7Jr18D84bj++HtuNNjd2JgJ3cAX+t/X?=
- =?iso-8859-1?Q?CvmPCnVFxy5u3LqRDqLqYYI1kuiXF9Uu3zvKKKEFIvlYGHRttyXKSVN0rT?=
- =?iso-8859-1?Q?pkuMUsEjx5RlB0agKLWx2xyo6nol4cuHWXO3gnfmvyv2GtzIcWv4p5AaOI?=
- =?iso-8859-1?Q?1HUyzZIBuLz5IcLrtv9LlX1yIPTKnWClvgvEHJMJ6A8Sc9MEbz0r/RC6NL?=
- =?iso-8859-1?Q?LMELNNizxA1q6iq+P1Z8N4XeTO0A78pwteKz96PgH5v66WzBn6eq3+r6Nj?=
- =?iso-8859-1?Q?ukF+PQfmbUWNtk3S?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhFmN7wa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73FC1F00936;
+	Sat,  5 Dec 2026 06:22:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796451774;
+	bh=eC7LWW67HI7MWsyKOiYSqUxK/lsJEZvtdcUhNs2k6Kk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HhFmN7waQzkcYwqBZBDmplF50E7q8ZVd0govqEhQ2FJZDfzxkuj7N2+f65ufdw2o9
+	 mXgOUzbetiIXAmICEh6Idn2KdYmWGAgT73J0e91b68475M9ble2Nw9yVEYWqY60zrJ
+	 XJzfgUcoE4nAfdk6l5iVK0U+B0xcGcQZ2fyjUHHWLmTeYpl6SkfWDOKUX646Qoy31F
+	 txVqdixDWK1pCKerF0qoDY1b/w2dqgRKdtbHm0g1Vb0x4/ttvd0Tw6Y8DBiQTxplCh
+	 Sz1s52YQlmhTvvu8QoiOS4prFocBm4FJRd+FDTpdqMbaxCUgSbmxAhSFsZX25LJ26Y
+	 5u9uPnJm2fcJw==
+Subject: Re: [PATCH net v2] net/rds: do not leave ic->i_cm_id pointing at a
+ freed cm_id
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: achender@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ rds-devel@oss.oracle.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ ssantosh@kernel.org, avinash.repaka@oracle.com, linux-kernel@vger.kernel.org,
+ kapil@presceralabs.ai
+Date: Sat, 05 Dec 2026 06:22:53 +0000
+Message-ID: <179645177348.3146.7485409361187588099@kernel.org>
+In-Reply-To: <20261201120335.3527546-1-piyus@iiitd.ac.in>
+References: <20261201120335.3527546-1-piyus@iiitd.ac.in>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -158,42 +65,294 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BN6PR05MB3281.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: b453ea31-f295-4399-d438-08df52980237
-X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Dec 2026 06:21:33.4517
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR05MB11002
 
-Hi Damien,=0A=
-=0A=
-On 12/4/26 16:42, Damien Le Moal wrote:=0A=
->>  		if (strlen(zmd->label) &&=0A=
->>  		    memcmp(zmd->label, sb->dmz_label, BDEVNAME_SIZE)) {=0A=
->> -			dmz_dev_err(dev, "mismatching DM-Zoned label, is %s expected %s",=0A=
->> +			dmz_dev_err(dev, "mismatching DM-Zoned label, is %.32s expected %s",=
-=0A=
-> =0A=
-> The copy of the label is at most BDEVNAME_SIZE, so the +1 char is always =
-NUL and=0A=
-> this change is not needed.=0A=
-> =0A=
->>  				    sb->dmz_label, zmd->label);=0A=
-=0A=
-The %.32s is for sb->dmz_label, the label in the superblock being=0A=
-checked, not for the copy in zmd->label.  sb->dmz_label is the 32-byte=0A=
-field in the metadata block, so if the label on disk uses all 32 bytes,=0A=
-%s reads on into the UUIDs and reserved bytes after it, and past the end=0A=
-of the block if none of them is zero.  That is the second report in the=0A=
-commit message.=0A=
-=0A=
-zmd->label is NUL-terminated thanks to the extra byte, so it is still=0A=
-printed with %s.=0A=
-=0A=
-Thanks,=0A=
-Yingjie=0A=
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
+
+Critical: 0 · High: 2 (1) · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The patch shrinks the use-after-free it carries Fixes:/Cc:
+  stable for, but does not close it.
+- [High] The new guard in rds_ib_post_reg_frmr() treats a non-NULL
+  i_cm_id->qp as a live send queue, but teardown destroys the QP while…
+- [Medium] rds_ib_conn_path_connect() still lets lockless readers see an
+  error pointer in ic->i_cm_id.
+- [Low] The new comments describe the lockless readers inconsistently.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  rds_ib_conn_info_visitor() and rds6_ib_conn_info_visitor()…
+
+--
+
+net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
+
+This patch changes the shutdown and connect failure paths so that
+ic->i_cm_id is cleared with WRITE_ONCE() before rdma_destroy_id() frees
+it. It switches the FRMR readers to a single READ_ONCE() snapshot. It also
+adds a NULL check in rds_ib_post_reg_frmr() that returns -ENODEV.
+
+Link: https://lore.kernel.org/all/20261128033737.467966-1-piyus@iiitd.ac.in/
+
+> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> index 16bfeaaf3b974..1de3866b1ab62 100644
+> --- a/net/rds/ib_cm.c
+> +++ b/net/rds/ib_cm.c
+
+[ ... ]
+
+> @@ -994,7 +995,7 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
+>  				     RDMA_PS_TCP, IB_QPT_RC);
+>  	if (IS_ERR(ic->i_cm_id)) {
+>  		ret = PTR_ERR(ic->i_cm_id);
+> -		ic->i_cm_id = NULL;
+> +		WRITE_ONCE(ic->i_cm_id, NULL);
+
+[Severity: Medium]
+Can a lockless reader see an error pointer in ic->i_cm_id here? The
+assignment just above this hunk is a plain store of the raw return value
+of rdma_create_id(), made before the IS_ERR() test:
+
+	ic->i_cm_id = rdma_create_id(&init_net, handler, conn,
+				     RDMA_PS_TCP, IB_QPT_RC);
+	if (IS_ERR(ic->i_cm_id)) {
+
+Until the WRITE_ONCE(ic->i_cm_id, NULL) runs, the field holds a value such
+as ERR_PTR(-ENOMEM).
+
+Every reader this patch touches tests only for NULL before it
+dereferences ->qp:
+
+rds_ib_get_mr():
+	i_cm_id = ic ? READ_ONCE(ic->i_cm_id) : NULL;
+	if (!i_cm_id || !i_cm_id->qp) {
+
+rds_ib_post_reg_frmr():
+	i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
+	if (!i_cm_id || !i_cm_id->qp) {
+
+rds_ib_post_inv():
+	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
+
+__rds_rdma_map() passes cp->cp_conn to rds_ib_get_mr() whatever state the
+connection is in. So sendmsg(RDS_CMSG_RDMA_MAP) can run while the connect
+worker is inside rds_ib_conn_path_connect().
+
+Suppose rdma_create_id() fails with -ENOMEM in that window. Would the
+reader pass the NULL test and then load i_cm_id->qp from
+ERR_PTR(-ENOMEM) + 0x10, which is address 0x4?
+
+Could rdma_create_id() be assigned to the local cm_id instead, with
+IS_ERR() checked on the local, so that only a valid pointer is ever
+published with WRITE_ONCE()?
+
+On the passive side, rds_ib_cm_handle_connect() still publishes the field
+with a plain store:
+
+	ic->i_cm_id = cm_id;
+	cm_id->context = conn;
+
+Should that store also be a WRITE_ONCE(), to pair with the new READ_ONCE()
+readers?
+
+[ ... ]
+
+> @@ -1006,8 +1007,12 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
+>  	ret = rdma_restrict_node_type(ic->i_cm_id, RDMA_NODE_IB_CA);
+>  	if (ret) {
+>  		rdsdebug("rdma_restrict_node_type() failed: %d\n", ret);
+> -		rdma_destroy_id(ic->i_cm_id);
+> -		ic->i_cm_id = NULL;
+> +		/* Clear it before the free, as rds_ib_conn_path_shutdown()
+> +		 * does: the readers below take no lock.
+> +		 */
+
+[Severity: Low]
+This isn't a bug, but which readers does "the readers below" mean? In this
+function only rdma_resolve_addr() and rdsdebug() follow. The lockless
+readers live in ib_rdma.c and ib_frmr.c.
+
+The comment added in rds_ib_conn_path_shutdown() is also incomplete. It
+names only rds_ib_post_inv() and rds_ib_get_mr() as lockless readers. This
+same patch makes rds_ib_post_reg_frmr() a READ_ONCE() reader, and the new
+comment there says "nothing here excludes it".
+
+[ ... ]
+
+> @@ -1178,7 +1185,14 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
+>  		if (ic->i_recvs)
+>  			rds_ib_recv_clear_ring(ic);
+>  
+> -		rdma_destroy_id(ic->i_cm_id);
+> +		/* Clear the pointer before freeing what it points at, so a
+> +		 * racing reader sees NULL instead of a dangling pointer.
+> +		 * rds_ib_post_inv() and rds_ib_get_mr() read ic->i_cm_id
+> +		 * without holding anything that excludes this teardown.
+> +		 */
+> +		cm_id = ic->i_cm_id;
+> +		WRITE_ONCE(ic->i_cm_id, NULL);
+> +		rdma_destroy_id(cm_id);
+
+[Severity: High]
+Does this close the use-after-free in the KASAN report, or does it only
+narrow the window? Nothing here waits for a reader that took its snapshot
+of ic->i_cm_id before the WRITE_ONCE().
+
+In rds_ib_post_inv(), the snapshot is followed directly by the ->qp load
+that KASAN flagged:
+
+	struct rdma_cm_id *i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
+	...
+	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
+
+That code runs in preemptible process context:
+
+  rds_release()->rds_ib_flush_mrs()->rds_ib_flush_mr_pool()->
+    rds_ib_unreg_frmr()->rds_ib_post_inv()
+
+Suppose the task is preempted between the READ_ONCE() and the ->qp load,
+and meanwhile rds_conn_shutdown()->rds_ib_conn_path_shutdown() reaches
+rdma_destroy_id(). Would the ->qp read still land on the freed cm_id?
+
+rds_ib_post_reg_frmr() takes its snapshot after
+atomic_inc(&ibmr->ic->i_fastreg_inuse_count). That increment can happen
+after rds_ib_conn_path_shutdown_check_wait() has already seen
+i_fastreg_inuse_count == 0. If so, nothing seems to order the gap between
+the snapshot and ib_post_send(i_cm_id->qp, ...) against rdma_destroy_id().
+
+rds_ib_get_mr() follows the same snapshot-then-dereference pattern on the
+sendmsg(RDS_CMSG_RDMA_MAP) path.
+
+The commit message acknowledges this:
+
+    This does not serialise the two sides: a reader that has already loaded a
+    non-NULL pointer can still be preempted before using it.
+
+The patch carries Fixes: and Cc: stable tags, and the subject says the
+pointer no longer dangles. Should the FRMR paths get real exclusion
+against teardown instead of only a reordered clear? Options include a
+reference that keeps the cm_id alive across the posts, or quiescing FRMR
+users before rdma_destroy_id().
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the comment above names
+only rds_ib_post_inv() and rds_ib_get_mr(). The info visitors in
+net/rds/ib.c also read ic->i_cm_id and ic->rds_ibdev without excluding
+this teardown:
+
+net/rds/ib.c:rds_ib_conn_info_visitor() {
+    ...
+	if (rds_conn_state(conn) == RDS_CONN_UP) {
+		struct rds_ib_device *rds_ibdev;
+
+		rdma_read_gids(ic->i_cm_id, (union ib_gid *)&iinfo->src_gid,
+			       (union ib_gid *)&iinfo->dst_gid);
+
+		rds_ibdev = ic->rds_ibdev;
+		...
+		iinfo->max_send_sge = rds_ibdev->max_sge;
+		rds_ib_get_mr_info(rds_ibdev, iinfo);
+    ...
+}
+
+rds6_ib_conn_info_visitor() does the same. Both are reached through:
+
+  getsockopt(SOL_RDS, RDS_INFO_IB_CONNECTIONS)->rds_info_getsockopt()->
+    rds_ib_ic_info()->rds_for_each_conn_info()
+
+rds_for_each_conn_info() holds only rcu_read_lock(), and carries the
+comment "XXX no c_lock usage..". rdma_destroy_id() frees the cm_id
+synchronously, and rds_ib_remove_conn() sets ic->rds_ibdev = NULL.
+
+Suppose a visitor sees RDS_CONN_UP and is then delayed while
+rds_conn_shutdown()->rds_ib_conn_path_shutdown() runs. Can rdma_read_gids()
+then dereference cm_id->device through a freed or NULL cm_id? Can the
+rds_ibdev->max_sge read become a NULL dereference?
+
+[ ... ]
+
+> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+> index 8397aa4a17ac8..1fd7837dd53b0 100644
+> --- a/net/rds/ib_frmr.c
+> +++ b/net/rds/ib_frmr.c
+
+[ ... ]
+
+> @@ -164,7 +165,21 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
+>  			IB_ACCESS_REMOTE_WRITE;
+>  	reg_wr.wr.send_flags = IB_SEND_SIGNALED;
+>  
+> -	ret = ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
+> +	/* Test it the way rds_ib_post_inv() does: the teardown clears
+> +	 * ic->i_cm_id and nothing here excludes it.  -ENODEV is what
+> +	 * rds_ib_get_mr() reports for the same condition, and
+> +	 * __rds_rdma_map() turns that into rds_conn_connect_if_down() and
+> +	 * rds_sendmsg() into -EAGAIN, so the caller retries once the
+> +	 * connection is back.
+> +	 */
+> +	i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
+> +	if (!i_cm_id || !i_cm_id->qp) {
+> +		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+> +		ret = -ENODEV;
+> +		goto out_inc;
+> +	}
+> +
+> +	ret = ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
+
+[Severity: High]
+Can this check pass while the QP is being destroyed?
+rds_ib_conn_path_shutdown() destroys the QP long before the new
+WRITE_ONCE(ic->i_cm_id, NULL):
+
+	if (ic->i_cm_id->qp)
+		rdma_destroy_qp(ic->i_cm_id);
+
+rdma_destroy_qp() also frees the QP before it clears id.qp:
+
+drivers/infiniband/core/cma.c:rdma_destroy_qp() {
+    ...
+	mutex_lock(&id_priv->qp_mutex);
+	ib_destroy_qp(id_priv->id.qp);
+	id_priv->id.qp = NULL;
+	mutex_unlock(&id_priv->qp_mutex);
+}
+
+Take a registration that starts after
+rds_ib_conn_path_shutdown_check_wait() has passed:
+
+  rds_ib_get_mr()->rds_ib_reg_frmr()->rds_ib_map_frmr()->
+    rds_ib_post_reg_frmr()
+
+It would see a non-NULL i_cm_id and a non-NULL ->qp. It would then call
+ib_post_send(), and so qp->device->ops.post_send, on a QP that is being or
+has been freed.
+
+->qp is also loaded twice without READ_ONCE(): once for the test and once
+for the ib_post_send() argument. If the second load sees the
+id.qp = NULL written by rdma_destroy_qp(), does ib_post_send(NULL, ...)
+dereference qp->device?
+
+What if the post instead succeeds after
+disable_work_sync(&ic->i_send_work) but before the CQs are destroyed? Is
+the REG_MR completion ever processed, or does the sender block forever
+here:
+
+	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
+
+rds_ib_post_inv(), which this check copies, does the same test and later
+reload of ->qp across its i_fastreg_wrs spin.
+
+The v2 changelog says the destroyed-QP crash needs its own fix. The new
+in-tree comment, though, reads as if this test makes the site safe
+against teardown. Should the comment, or the check, reflect that gap?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201120335.3527546-1-piyus%40iiitd.ac.in
