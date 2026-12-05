@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796475557;
-	b=q+0HO7EQq5hfITZ/88xU28jBDOmNb4nbTNIl6VzMBsLMjCfn76aWdN8DB+bGucZStu5x
-	 EfIvrv9NKL6LUBBm0kU9iN35p8o1ZQbtb4bAu8Go10z0KAcX9C0j3CSEUN63+eFlVv6mr
-	 15U3/RpX4myeWdVq00302CnFY/3OMANQgKFzIq2eA36HTfNwFd6AJF5l1+fgxciUqc9S9
-	 02DuNRZBU1c+I/rJ7ukUYO7gqlvNUjZDnEdpebP1M86evIZ+HNW7UbLk0J/a1Chm2XzZ4
-	 ulNdyAKD5eMHYcwMu83FcwTCZ4Pg4yPqhzutfmg8OPRBWvKuoIxPr9o7vwsBP+WM2Pw==
+	t=1796475590;
+	b=BaK6Fr7CgiYm3IuIo9fDqHzp/NO2diQrLaeJIgo995IyBRxqyH7cQpDlzYTvRes9w6Fb
+	 SbS5Q1MUL1HeaMBo3+Ft8sk//SeDrJs5nDZurQoH3BwiuNqMiaZQDTJYqh2R4upIg2gsx
+	 +uqFaEQTYDFC8BMH5rM66uCJp8vHr/TPoWM5Gg32NlnhS2VSr5jfAiFbYg0hbo/tTWj2R
+	 d3zgopGeLm2vmhhguZKXfBYYjPYYl/8ikM64LafXZlnJyzUP0mCSBnj05Tfj630nHCkbA
+	 2ZagOh1B3qMCo+xv6aBvykMpCR1enApQfo7eDKzjZymVjy0oKt8lTjO7ysyewTC7/bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796475557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796475590;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=9E0DZify3CbXPwVWSH4Rpyl8loJvEWURbfKIKxE5lMI=;
-	b=lFZdYbPV582VYKz7TeK0RkJpHzDad/OjINe90NPllPoUeiN0h3byiDPGEne6UuptGftq
-	 foRtgcOv68uNKkYNKTKhg3i/Bnmkdcsoy4SJJj7IHi1AH5yMtLsObsaJGuw2iKtmdEUH5
-	 W+fCGR3WVjmwEjgJQcJhmlEWSt6NTqUs+hNQbNkHlej32unJXRj9g5KInasUFPJblPIDh
-	 MMOQEbsph53pCY75IzS6xJDgpg/w7cYFJHN6PpvqnR7rgSFZKk2QeCDH6MryzzzXYur8S
-	 EaDpAiAG5DyLYSsJ3EO9ZPPkcNH09OdPkIb04Wn8s44GgUmPthfFoX5Jmn8fy5CrJrw==
+	bh=WSsCmiFge9G+3HQlncNwJWDApFeyJYe00OfOQik/ea8=;
+	b=zAXKMnZOyqRZG4MpqWKsBRw+MXkqoYOnAd4AG5+iACbmxyqK3bdev9bQQH7lPchNMBJD
+	 zqq/nv56MfywetypXDaG6SWzUMhmxVW1JwdqbrEQo0B76GPMXpEhbqChhmLOeUk6UziGR
+	 0pkPqkNvDNxl3iQf7ziYMt86dX1/UYGH5UnhlhYD4H13G4oTfA2hPWTgl450rTd22rCoU
+	 VsTO67oa8Ug6MMMtANFzVz7aHDO79AKd5WfUxXO57IipxOc6l6+D3uw6qHGfit7gr6/pb
+	 In0sB2uriNnsveh8FLOoPGDu6Dndxa+3ZBNgi0ZKXrfe6kM9hZy6GyxKJJfPCB5hSqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OU8Pu882;
-	arc=none smtp.remote-ip=91.218.175.45
-Received: from mta0.migadu.com (out-45.mta0.migadu.com [91.218.175.45])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ikazRTob;
+	arc=none smtp.remote-ip=91.218.175.49
+Received: from mta0.migadu.com (out-49.mta0.migadu.com [91.218.175.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0472A606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:59:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0472A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E651606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:59:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E651606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OU8Pu882
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ikazRTob
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GD4pmXIdwltwS2o/YSqnHqWb2wpy8Co5bN7pyBEFWfE=;
+DKIM-Signature: a=rsa-sha256; bh=Opp32pZxa/Pizdk7FGIOJXdJlSQ2diiLi9oL5JReuLs=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796475555; v=1; x=1797080355;
- b=OU8Pu882Ns7laBT+uLeLs9rQcSYpKp5oT9yT/bu+ClUmXg1UpwecFZ2XDfDse/IRX5FNOSMa
- r3PzA7FCKXrsU0Y99Ps3f5I5JLOJ5xxP4IDa7ARnPH/Rl6FTsGw7+uK670ufL+z8NDJDsNGIHhF
- idRoOLIJHtoEf8otCc6KhRfw=
+ t=1796475587; v=1; x=1797080387;
+ b=ikazRTobPfKWbKKQ0a2m+F7ww9bmUGy4P60tl4AJPEo7DR0QytZGJXT3CEvw6IUsXyou7qtI
+ h8mbRJCcgbntKbv9rAaWZO11eReydLziS27HN//WfyxVnY3YB13twb3Az0+tdW5EYTnTXPaHSAl
+ eyI09G4uu9GzChjUOTFDZCTI=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0230c1defdfe60ab;
-	Sat, 05 Dec 2026 12:59:15 +0000
-X-Mizu-Trace-ID: 0230c1defdfe60ab
+Received: by smtp.migadu.com with ESMTPS id 528d8c4497a4d6a9;
+	Sat, 05 Dec 2026 12:59:47 +0000
+X-Mizu-Trace-ID: 528d8c4497a4d6a9
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <f974c5a6-bdd0-4818-9e36-1071d825aedd@linux.dev>
-Date: Sat, 5 Dec 2026 13:59:14 +0100
+Message-ID: <5e198c61-2984-4dcf-9127-a24c62c09d5f@linux.dev>
+Date: Sat, 5 Dec 2026 13:59:46 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,115 +59,52 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] block: hold the disk while error injection delays a
- bio
+Subject: Re: [PATCH 2/2] block: copy BIO_ERROR_INJECTED to the split in
+ bio_split()
 To: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
  Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
 References: <20261205125510.29717-1-haris.iqbal@linux.dev>
- <20261205125510.29717-3-haris.iqbal@linux.dev>
+ <20261205125510.29717-5-haris.iqbal@linux.dev>
 Content-Language: en-US
 From: Haris Iqbal <haris.iqbal@linux.dev>
-In-Reply-To: <20261205125510.29717-3-haris.iqbal@linux.dev>
+In-Reply-To: <20261205125510.29717-5-haris.iqbal@linux.dev>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/5/26 13:55, Md Haris Iqbal wrote:
-> A bio delayed by an error injection rule is resubmitted from a
-> workqueue, up to 600 seconds later.  Nothing holds the disk during that
-> time: the bio has not entered the queue yet, so it holds no queue usage
-> counter and del_gendisk() does not wait for it.  The comment claiming
-> that the submitter holds the bdev open is wrong: nvme multipath remaps
-> bios to the hidden namespace disk without opening it, so the disk can be
-> freed while the bio waits.  For disks that don't own their queue, such
-> as sd and sr, the queue is no longer dying after del_gendisk(), and the
-> resubmitted bio reaches the driver after the device was removed.
+> BIO_ERROR_INJECTED keeps a bio that was delayed by an error injection
+> rule from being evaluated again when it is resubmitted.  bio_split()
+> does not copy the flag to the split.  raid10_handle_discard() resubmits
+> the front split of an unaligned discard to the md device, so a discard
+> delayed by a rule on that device has its front part evaluated, and
+> delayed, a second time.
 > 
-> Take a reference to the bdev and the driver module when delaying a bio,
-> and fail the bio instead of resubmitting it if the disk is dead by then.
-> The module reference is needed because dropping the last disk reference
-> can call the driver's ->free_disk().
+> Copy the flag in bio_split(), as is already done for
+> BIO_TRACE_COMPLETION.
 > 
 > Fixes: 6bd856cc9996 ("block: allow error injection rules to delay bios")
 > Signed-off-by: Md Haris Iqbal <haris.iqbal@linux.dev>
 
-
-Ugh. Apologies for the mixup.
-
-Please drop the patches marked */2 (this one, and another one), as they 
-were an older batch and they got sent because I mistakenly used 
-"send-email 000*"
+This is the other one to drop.
 
 > ---
->   block/error-injection.c | 32 ++++++++++++++++++++++----------
->   1 file changed, 22 insertions(+), 10 deletions(-)
+>   block/bio.c | 2 ++
+>   1 file changed, 2 insertions(+)
 > 
-> diff --git a/block/error-injection.c b/block/error-injection.c
-> index a6de52229ef3..51fba46990b2 100644
-> --- a/block/error-injection.c
-> +++ b/block/error-injection.c
-> @@ -33,10 +33,11 @@ struct blk_error_inject {
+> diff --git a/block/bio.c b/block/bio.c
+> index b0fcc69de653..0bf72f7b9f4d 100644
+> --- a/block/bio.c
+> +++ b/block/bio.c
+> @@ -1962,6 +1962,8 @@ struct bio *bio_split(struct bio *bio, int sectors,
 >   
->   /*
->    * A bio held by a delay rule.  It does not point back at the rule, so rules
-> - * can be removed while delayed bios are outstanding.  The submitter holds the
-> - * bdev open until the bio completes, so the disk and queue stay allocated.
-> - * A delayed bio holds no queue usage counter reference, so it does not hold
-> - * up a queue freeze either.
-> + * can be removed while delayed bios are outstanding.  Not every submitter holds
-> + * the bdev open, so a delayed bio holds a reference to its bdev and to the
-> + * driver module, and is failed instead of resubmitted if the disk is dead by
-> + * then.  A delayed bio holds no queue usage counter reference, so it does not
-> + * hold up a queue freeze either.
->    */
->   struct blk_error_inject_delay {
->   	struct delayed_work		dwork;
-> @@ -62,21 +63,26 @@ static void blk_error_inject_delay_work(struct work_struct *work)
->   	struct blk_error_inject_delay *d = container_of(to_delayed_work(work),
->   			struct blk_error_inject_delay, dwork);
->   	struct bio *bio = d->bio;
-> +	struct block_device *bdev = bio->bi_bdev;
-> +	struct module *owner = bdev->bd_disk->fops->owner;
->   	blk_status_t status = d->status;
+>   	if (bio_flagged(bio, BIO_TRACE_COMPLETION))
+>   		bio_set_flag(split, BIO_TRACE_COMPLETION);
+> +	if (bio_flagged(bio, BIO_ERROR_INJECTED))
+> +		bio_set_flag(split, BIO_ERROR_INJECTED);
 >   
->   	kfree(d);
->   
-> -	if (status != BLK_STS_OK) {
-> -		blk_error_inject_fail(bio, status);
-> -		return;
-> -	}
-> -
->   	/*
->   	 * Resubmit.  The BIO_ERROR_INJECTED flag ensures that a bio that was
->   	 * delayed once skips error injection entirely from here on, including
->   	 * any other rule that covers it.
->   	 */
-> -	submit_bio_noacct_nocheck(bio, false);
-> +	if (test_bit(GD_DEAD, &bdev->bd_disk->state))
-> +		bio_io_error(bio);
-> +	else if (status != BLK_STS_OK)
-> +		blk_error_inject_fail(bio, status);
-> +	else
-> +		submit_bio_noacct_nocheck(bio, false);
-> +
-> +	put_device(&bdev->bd_device);
-> +	module_put(owner);
+>   	return split;
 >   }
->   
->   static bool blk_error_inject_delay(struct gendisk *disk, struct bio *bio,
-> @@ -98,6 +104,12 @@ static bool blk_error_inject_delay(struct gendisk *disk, struct bio *bio,
->   		return false;
->   	}
->   
-> +	if (!try_module_get(disk->fops->owner)) {
-> +		kfree(d);
-> +		return false;
-> +	}
-> +	get_device(&bio->bi_bdev->bd_device);
-> +
->   	pr_info_ratelimited("%pg: delaying %s at sector %llu:%u by %uus\n",
->   			disk->part0, blk_op_str(bio_op(bio)),
->   			bio->bi_iter.bi_sector, bio_sectors(bio), delay_us);
 
