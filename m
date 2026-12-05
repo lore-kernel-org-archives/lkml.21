@@ -1,49 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796494190;
-	b=V9Rl1v1r0HOiz2Fh80kwyNQlAVAMIvCNsQdYIfmmr3ZfEUzYQgIqwAicn1QNoplhOVQU
-	 ZNZ+GiuT7zhSDMbjGEKM8O1X8SkjuEODBRNdAyypmb6gTNN7pPqNKVFFU3dj43iXol+KM
-	 AanOamDB26r5xL25RJ1mENnERPJpK1kq7/NOJE7FRJeEbLjGoMDQFCrkBfEJMaxo5YLug
-	 77XVIqoXN5HmiEOM5w45hNjkLXWeL9GhYEqHylDrOCVFfkDa4qTsuDBX3Gre+oq84VpmD
-	 +3Vxt5OpVbhNQE9XekIY/Zznbk4fhGMRR/Q/si5/BMSGiDhGUk3MDk/2tYiZytv+sNQ==
+	t=1796494645;
+	b=cYxexmh5cEpocwEsQN1V2CAKfQYkJoqbS+wYEI3jCinmBaEYNj+g063fOc/bYhRAISEo
+	 NmtBx5MirVkF4BayoxOFD5LU7TpO8mTvMwgYgWPTyfB9rZQP+QqNBj57uR/3gegAID5MM
+	 t+fnuPJbgrGgPd+gFI92tV57dzl0HlFI76dMhrwzi6+Uyms6fPS3U1tfmcwPnHNyZZJiB
+	 7OT+K86hFaFTTWxFBSBC97BBuN3UNU4Eo6pAOovjuCUCPAIT8OOTbyCS5+8z77mcDPxKu
+	 G7nyiHjnBdw9eqZB3d+Hgb77TgUg6qdTQgbl6KPo9y8kM6wvgFOwgfzUknyWd+WOT1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796494190;
-	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=8ymEc9WFQZuKXTeTGgWlkYd55XftlYa8zAl2iCU22n0=;
-	b=gWk3lL8NciFKgx/Imnvhod3i0sopgnJAiR9InV+FZElPyX1PT6A4v6cI3Xim2MVeUuh0
-	 3SXPRefxoBCXRbYwi9gtSSLNaQOJsaozcu831CsxqrBc56GJDf5S8+UdU7pYQMcKvE/tl
-	 gHpRbk+6MCPUo9EbgwA6NGMr76vSGWWo/fwaSKzqXqksduGfy2Ho2fzE1ncciojb6ymBi
-	 mj4FD+nECqrvi7F8zYXM7lyleQVep0BNT5YW77Y57h72AliI/bDgOvfdMW8Dvc4et0vIs
-	 idcIYu2eXIsPb8pl0m21xX9BDT6FInCxoPeI+aVvkQoVQ0pHMwjehQg1TUA670fSovQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796494645;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=b46Nu2LpA+i4SN0yvmDZrPnLQRKkeD6BfmAr3UkHCF4=;
+	b=iwv4WcDh3pOkUwdLgLmyzYpalAonsC+bRarQWMS8nrkJT34Rk0OXEhTHKpJaj3UxBs6u
+	 54MRKMihkjiH3rzmJVpLY5HBoOrGKqLV4x1auomfxn8TY/snX6q7mp5c33mM3paswqt4Y
+	 b5jvV01xPZHgXvTCNAUlKcil6TwduEF3r32YnwXkyptUwkXdtRsTrNUTnF/HIEJEjVGLI
+	 a9yYC1OOyshsTzChz79JlLV9Wk8BlkruoOff0lgWS4GmaodDv7rWHES73h+iMeyg2ZOB3
+	 ZNaRRY7zWxFvEo23lAi1eozcFTx/LzvwDrpmewsykUW/S/tBbYs4lpK2v8aHGMlRDqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VpkrmycU;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDB7606A31F;
-	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED311F00A07;
-	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
-Received: by venus (Postfix, from userid 1000)
-	id 9A76718205E; Sat, 05 Dec 2026 19:09:48 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Sebastian Reichel <sre@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- =?utf-8?q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
-References: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
-Subject: Re: (subset) [PATCH 0/3] power: supply: qcom_battmgr: fix
- SM8350/SM8550 units, acks, and negative temp
-Message-Id: <179649418861.224255.8535524055285202851.b4-ty@b4>
-Date: Sat, 05 Dec 2026 19:09:48 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B21CF606A33A
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 18:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B21CF606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VpkrmycU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796494643;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b46Nu2LpA+i4SN0yvmDZrPnLQRKkeD6BfmAr3UkHCF4=;
+	b=VpkrmycUEoN4pPQib+0G1+EZGtfy36cmJzrHgG29mz+nRUT9w2+puVYh/JsosS8U5tq/w6
+	Do1jAfWIOF7sFk+hi8zLx1mVWVEP5yLVux/3YbZYE31HsE/O2ScEZPh1JcfeDs5z6MGggr
+	pLfp2hU412sJ/otDVWpRYNMqFrERIdE=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-593-eJr1IYbSM8W53RaiaHyHsA-1; Sat,
+ 5 Dec 2026 18:17:17 +0000
+X-MC-Unique: eJr1IYbSM8W53RaiaHyHsA-1
+X-Mimecast-MFC-AGG-ID: eJr1IYbSM8W53RaiaHyHsA_1796494633
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1D8D6180055B;
+	Sat,  5 Dec 2026 18:17:11 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 271DDC1A;
+	Sat,  5 Dec 2026 18:17:01 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sat,  5 Dec 2026 19:17:10 +0100 (CET)
+Date: Sat, 5 Dec 2026 19:17:00 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>, brauner@kernel.org,
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH] change next_thread() to use list_next_entry_circular()
+Message-ID: <axRVHMxacbVWuY86@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <axQ02FJTsnV-P6jA@redhat.com>
+ <1796489438.1.353697.0@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,34 +91,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1796489438.1.353697.0@kernel.org>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
+On 12/05, Chris Mason wrote:
+>
+> On Sat, Dec 5, 2026, at 10:59 AM, Oleg Nesterov wrote:
+> > TODO: we actually need an list_next_entry_circular_rcu() which we
+> > don't have yet.
+>
+> It looks like we don't need it if check_unsafe_exec() uses for_each_thread(),
+> like in patch 2 of my series.  With your change, everything else that calls
+> next_thread() holds siglock or tasklist_lock.
 
-On Thu, 19 Nov 2026 00:16:49 +0100, Alexandru Andrieș wrote:
-> Fix three issues in qcom_battmgr encountered while bringing up PMIC GLINK
-> battery reporting on a Xiaomi MIX 4 (xiaomi-odin, SM8350):
-> 
-> 1. Set battmgr->unit to QCOM_BATTMGR_UNIT_mAh on SM8350 and SM8550 so
->    charge_full and charge_full_design stop returning -ENODATA.
-> 2. Complete &battmgr->ack on invalid payload length errors in both
->    callbacks so callers receive -ENODATA immediately instead of stalling
->    for 1s with -ETIMEDOUT and aborting power_supply_uevent().
-> 3. Change status.temperature and qcom_battmgr_sc8280xp_convert_temp() to
->    int and cast SM8350 BATT_TEMP values to s32 before dividing by 10 so
->    sub-zero temperatures do not wrap into large positive values.
-> 
-> [...]
+Yes (although I need to recheck just in case).
 
-Applied, thanks!
+But OTOH, if we add a simpler _rcu variant we don't need to change
+check_unsafe_exec() ;)
 
-[2/3] power: supply: qcom_battmgr: complete ack on callback payload errors
-      commit: cfbb37e60332cc8e47f13f0c63de4c0243874540
-[3/3] power: supply: qcom_battmgr: fix negative temperature values
-      commit: 1deea85dbbee9604bb17297178832399c43530b8
+And in general this makes more sense to me, this way
+for_other_threads/next_thread/while_each_thread can have other
+rcu-protected users.
 
-Best regards,
--- 
-Sebastian Reichel <sebastian.reichel@collabora.com>
+Oleg.
 
