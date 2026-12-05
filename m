@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508383;
-	b=kzjNxpb+lrOlGViG9s0cLlbwQ8Wbf4o4a/MOhBfYZEZjeg4J+46rrQhHlou9cm3CiFrD
-	 HiMq2+z1JmX27NildG8Hms1GxMMVZeiE8+gyTsQd/zk1oUdbwBLX06mYU5PnOwp4DCTFx
-	 MVh9AM0bpCpma0OzxdmW/mqo7UeuMTCXxE/GutHxcusRYM+DPI+wg5ehHyxSbK4stV+k1
-	 irUYcuKn9lnU4cs57NzL6pIA5hpk+J0w2rASfezXu2tJI7X2qjlZO2jvVcK5ZkqAENc8P
-	 /3YCRsv+rRkrsOwxJ8TpydgRrxirOl4iTXgshn8zrLIKz1Q/R8DHFcMRdwo3E6kCDGw==
+	t=1796508423;
+	b=Vrx9/wo7HsS4RFmVGjFtssDCDKHz/tUgJE4pnQAc8AOqEGVT3W141DgDB/6Te0ak9sji
+	 ZqzCzO7Z9Y2DkV90gPEAiwtEHlnETMYHEPPsz1IX37Q+OMcsiWbHidp98qEgFwY2eltr9
+	 uv7siL0UR9llLYKeqEj+fT3nbMvugQgwDXtUM7XLlPn/ArXagztIT0Sbv/vBlyAVE52Oc
+	 kX+1EqhybvLh/qKGEQPrFNvycM/jM+IpZPE9PTmW8PJaCdw2FAKvtocO86Lxd9Sryo1Iw
+	 z7TI2h3SxVm97j4TT+mbDVvAIHUBKSDt3y46Js7niZrpRnussJZNsuBfxiL/vZoR4hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508383;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MPsFk7nAK4fX6rwVXbUrQTd2tQ5+5TvbNoHFrD7iumI=;
-	b=SY1mbz9sHwjhHSu2g7yUf6m5Oi7PbNA8xRA77Cob5M08Jj2wAlXSiWXcPp+vCw/iFz94
-	 8ht3XjK3wLAvfRVK1pf71anKGkLxfORUh+b2d4qZ+CHzr2QBx0STApVw0i3Gt9mO0eMTC
-	 XWtGY/TLkPyX0F9a6sV5ejSas2XoWJFR1owZ7pa2Hb3EUM3BDx4A3QIMn+1+yFhTSQah7
-	 rlbPDYihGVdfcxj6T4JWa88R0ptKh+UY7xhZXLwEdnjQgwg8U4vDavZlmrT35+TBfuAQv
-	 JimDUH4XBXwUdgoZs/A67m3lb9Ho7nx9MDTSUAo4OZnKGj+9Al08UltvNbgPGWnMs1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508423;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
+	bh=bbF0B21p08QsWoOunMPoC3X8xwGluS7U3enxZzOzB6E=;
+	b=BY+FdF9OBNIUko69LMDkwhH39pCAzumxMAxUSN/T42jFm4N+P8xAa+SLnKa3DZ+V4ViJ
+	 UbwHjsbhM7X0EbJBrYJ00ZDbXGLf2Pd7BhqVrmg5/jpWToPvvJOwj9v6vfc6bR3Zr+MlO
+	 ZnhPDUFu5PTg0F/a/X42ZyrzVhQZ1zvvBOozqcZDj/YgGTDQi60zyYaZX/LEOMXINVYkf
+	 cEE0GUaBv0fqZslLkaZAaPzFFnVeYKCAM+HWUY99WcRC0kYUl+N512TJDf8qIiq+7yoGO
+	 UnaDN6x4WdhIdKPogq/ansB+KWIq2OjYwhOiAY8oxWLYzsCmk4C3LJIpjFFu8escimw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHw0ghzP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=LSbY3od4;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=NkfEbKvH;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7A1606A334
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:06:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B862606A335
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:07:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B862606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHw0ghzP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCFD61F00A1B
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:06:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796508382;
-	bh=MPsFk7nAK4fX6rwVXbUrQTd2tQ5+5TvbNoHFrD7iumI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZHw0ghzP/4w0wmBZ2r3Qx+P+QNVGfppv6w+n+EZAqZsqKJrhwrmD43NEryHK4l9Za
-	 kIU+vaExKMFfdQh3AFxi0gBuVROmoVqUM0X6K+2XS1N4SyjxmZCWh0Xn57VbgyrXX0
-	 zGxaIFkjN420SwjKPqHT5xflfHD+lnpmWuSb85VNmczaBD38p9/nyJJXHv/IT4Cmex
-	 nlS2tBtV3vDdTbeT7yHLJd04eZsvj+2DssRItEggWfe0btamd+uXytc9PgeDw/7E4u
-	 ysc8KZYFc/SNmTUQIgPNr/NBkEtXydQFUMCYwqG3xORYzqfmJYPnOSWEyoFj2T/6V6
-	 pJkr9Nssvb8xg==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so2438674e87.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 14:06:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGlmwoEPB9+25mFMHI9QuIIyi4oTkf7QZ6dru52jVWN9WEFWqC0gogzl+x4Oy+ifx1EWE6goa9+mQ96xoA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNBi5C/rk2Va2q1dFubmuAxNZGV8yS9mNSSdSRutv3nB3VVxmG
-	fioKwjp0FIvLL9BdBc+DaGQYffWI9CQKhT+2difrs1czNKXAHFk5jl/xreqLafO4qa6Rfsw+M41
-	+tYndeTgF7v3NdjoTCY6uL2CqdmIKmUk=
-X-Received: by 2002:a05:6512:3e1c:b0:5c1:5976:1d30 with SMTP id
- 2adb3069b0e04-5c38619f285mr1492914e87.57.1796508381673; Sat, 05 Dec 2026
- 14:06:21 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=LSbY3od4;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=NkfEbKvH
+DKIM-Signature: a=rsa-sha256; b=LSbY3od4FxrHxzmPydMRwsHc2q08OSHOE/vLgEoQ495kQHiQDr18hTTfDXJWioJVSLXzFRpri46JoU9Ca51WzCRICkLjiXi7JWdxgoW3f5atcjkOw/UuUKIOQ6ycl7H8ve4z1XtQ4OtSeE4YCjQPA8PFe3LnbUgleab9N3NLgj2q5g/oI+xRnvzGshQNzQlDUP1R1hj0oWsu6FsM9veEHPGcUoCPcGQcCj4PTFuKpPUuTRKb5T76Zces0etNc8ptatXS7fZ/Mw3BfDXba9zk2Vwl/DKVBdZj8vxgM6mK4cZBsuFYI4kwvkSpsu36v91nl3tI/6c0gTE5YpxRvvtofg==; s=purelymail1; d=atomlin.com; v=1; bh=bbF0B21p08QsWoOunMPoC3X8xwGluS7U3enxZzOzB6E=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=NkfEbKvHR5zCe545a4d6KhL84rC0wwYN8RHxyM+8m+ttb0Ik+UsJCdtw0mB9d0+en/h+CZBj+Osl/Fr4M3elz6nmm/OtZoBYBLIcA2ur30MnNq5vFUmD/f0nrfQiqcU8lKmWB6Q+N6SKX3t8FrPEdJh4f6IjzyvDeX1BYyrY7cRMPndMLVIlZ1HfrlvpcgKAeBeBNlIWarAyJB5Il4GMAYJ4sAlMKc2+59/gU40vhfCNENWJr6KC5HQxZwc6HRKLdAcSzdQ5lbAVP4xRleSWkE3ZFk3VbJuPu6iQ/4nInpswdk+WHrahtjC0b5zagDODxsz+ocUnpBCKfGfzTII2Wg==; s=purelymail1; d=purelymail.com; v=1; bh=bbF0B21p08QsWoOunMPoC3X8xwGluS7U3enxZzOzB6E=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1097824853;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sat, 05 Dec 2026 22:06:26 +0000 (UTC)
+Date: Sat, 5 Dec 2026 17:06:25 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: jpoimboe@kernel.org, arnd@arndb.de, mcgrof@kernel.org, 
+	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
+	peterz@infradead.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
+	akpm@linux-foundation.org, gregkh@linuxfoundation.org, mhiramat@kernel.org, neelx@suse.com, 
+	da.anzani@gmail.com, sean@ashe.io, chjohnst@gmail.com, mproche@gmail.com, 
+	nick.lane@gmail.com, linux-arch@vger.kernel.org, linux-modules@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v14 0/3] module: Extend module_blacklist parameter to
+ built-in modules
+Message-ID: <w5c4657xatem337iz7biehhedspr3kdatk4dm6vqhivrmcwa6g@fj44zbcgubb2>
+References: <20261106164521.116168-1-atomlin@atomlin.com>
+ <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
+ <CANiq72k_fYQXEHT_dtTYz4P6ooA=6DTSbdqqrOeQQBeqA-tZvg@mail.gmail.com>
+ <CANiq72mBXcRsO7eS8XugniQxH9cZcMDGD2iMFXgh81t5ErrABg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,31 +70,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-v861-pinctrl-v2-0-b1875a6a9bb8@iscas.ac.cn>
-In-Reply-To: <20261126-v861-pinctrl-v2-0-b1875a6a9bb8@iscas.ac.cn>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 5 Dec 2026 23:06:09 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkDDbt1KkZp6VWGWZzdp9PxzF2hmdcxtzLtBwpFm4Jvhw@mail.gmail.com>
-X-Gm-Features: Aa3M54oJ6_LEC7C9-qat3qlR65p2dOthUnF3a73Nw_zzFl2ZX3vaGSR74ZUGKrk
-Message-ID: <CAD++jLkDDbt1KkZp6VWGWZzdp9PxzF2hmdcxtzLtBwpFm4Jvhw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] pinctrl: sunxi: add support for the Allwinner V861
-To: gaohan@iscas.ac.cn
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Han Gao <rabenda.cn@gmail.com>, Conor Dooley <conor.dooley@microchip.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <CANiq72mBXcRsO7eS8XugniQxH9cZcMDGD2iMFXgh81t5ErrABg@mail.gmail.com>
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 
-On Thu, Nov 26, 2026 at 2:41=E2=80=AFPM Han Gao via B4 Relay
-<devnull+gaohan.iscas.ac.cn@kernel.org> wrote:
+On Sat, Dec 05, 2026 at 04:45:38PM +0100, Miguel Ojeda wrote:
+> On Sat, Dec 5, 2026 at 4:42=E2=80=AFPM Miguel Ojeda
+> <miguel.ojeda.sandonis@gmail.com> wrote:
+> >
+> > Thanks!
+>=20
+> I just got a few email bounces -- is the Cc up to date?
 
-> Add the pin controller bindings and drivers for the Allwinner V861.
 
-Patches applied!
+Hi Miguel,
 
-Yours,
-Linus Walleij
+Sorry about that. I have updated the Cc list accordingly.
+
+> By the way, if you send a new version, please also take the chance to
+> send it to all the people mentioned in the "RUST" list.
+
+Will do.
+
+Kind regards,
+--=20
+Aaron Tomlin
