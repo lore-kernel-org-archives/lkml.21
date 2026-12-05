@@ -1,93 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452550;
-	b=ZCc3VRcaccH9h7D381RykHf/ExCzPs/FKa7w63eH7TF4jK+S/MFwlV9kXo+trfrMADmI
-	 +t3UBTR7LnKefzSnV+Ds9WmHxhb4ZJjY+usxG1jS9fUdSgYREVv0PbbuHjGbcc9R2Zkm4
-	 QSPUOOKWR/gltS4GEZFVnrQ3K+Ys9d0Gu9jVW96A/Tf0mXA/sjb0pLXsEF+U6+h8het34
-	 /Rxe8OBnJDwtncu+mVT0aKyfpvTD2JGmiCTWy2MHIVuteJ+LO4N4svLqAkRgSJwCy2wcm
-	 As47B0umErGZOWZ9g+XFonVxxOdJHQadn4j/i+ZD3TK5g+jEv25asefMDAEtL3sIAsQ==
+	t=1796452551;
+	b=b7DKbO82VuRRqXHWiINE2rFw/rhkJ/pTC4xASYuDx9aY1x9AzAhLSpR4xlNhEnpg4YwD
+	 BHCRZ5E2Qi+lFsrT8t/YkorV9R5YL8DzYAZDny+7jxySihLC3h/MiZICNxxS1RF66xiJA
+	 jKwwYIjAAEcycAR0JAHZKkZCQ1Ky8nbNlJiPgyIiWTvhSbrjvJ6UYkjSBPe288uSz/yzG
+	 AM5knTTODTl2PmTRbyOAWUquin3pT5NW2nVkZxnLpOCuVgdRNSZXaC9bLSVrXTybokRDf
+	 z3Yn1wNGnEv1MK8Dz2E0s73+BWWW0F3PmjwE7jN+WImmDnVLTnMgBBCQxf28e1b2Lqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452551;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lZUlYd7YyiD/wKS4w368ZIa5X+NqIyKMXH1K2QF1Hhg=;
-	b=1P457Y6tpqwqVK6p7I7pfzcH6EM8ly3h9PtZpF1Yq5BM/csQwlkWM7uxDBA+5fe0xhK8
-	 vsFtFy4LlbtWUbaV7WYsZDwxUX9V+xfLKBfcfKLnhlT1lOeQmDF+LAoAP68lhJfzYZM5k
-	 9P21Mk7LuXvcQ5Po1zbHEhzoL5SXT4qxXH4A1G8B3Wand8Kz/3GjxeNF+yV87odB2n46M
-	 AtqzyMGcBtSjna9sh0InfDQJS1kl8WxenPBfStPecwCLF5z32Jq/63xTXTU8fUBvztBTh
-	 /cJ+cl9X1H5kZSkzHAEIUBdEUxhnREzFPH6ExIY+3RDMRG7EzFmLrNNr3bIRzS8iuVQ==
+	bh=2qUgm3mLqogWOOXE6EFh4JUZ2Lpbw+wSILMCe/Sj0ek=;
+	b=KgyEw06I4w/vmR3pD0vCtNjrqRVAFgaJCvLrDKyKGFwBv0Grm9p8+z6odD/GnRDxy895
+	 P2vEkJqdH29YSxD8CuRNGEI/JZyI4Gq0XUmpHvRhCMQanQ5lZJO4ZfTWCjq+AYaa52NiT
+	 N9z4i56LgUqXP0nzYdFjQG6as9GNWgNl0GTLc+UKAvnD/KbbZ2J1x51WBplum3OsUhh6S
+	 lXsg6bjsZ78QyGC6Xh0QSEM8vQRVCytRrfMmTtMKLxab41rX0TDGWJ6t3cj7VjOCltoxD
+	 zIfHc/PDarfM5HboEYF35s9A5ZmzLl5lHjPCuVsEI6w/G7mUoDO2ULN+BeGde4Mha8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDknOfx4;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbKn7m7P;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B06606A338
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B06606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B19D606A691
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:35:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B19D606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDknOfx4
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3874cf36e63so2351657eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:35:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbKn7m7P
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3282db206d3so8755eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:35:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796452549; x=1797057349; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lZUlYd7YyiD/wKS4w368ZIa5X+NqIyKMXH1K2QF1Hhg=;
-        b=IDknOfx4y9GiBFrMg/If0ODkCuMRyTifVD9oF/NDSOGoL9XqLkypFScwak4R0zm60d
-         3cy4y01iShuYLR0MeBlLB+kXNPN+WeWai3l8thEKjDVyfPhTcKRqsizLjUraQl8SIgJB
-         aq7+gX3lEtq2XqeuWP8HytIJmYCQxHffC3kAjmYRkQsW3IU4CVPj/HjRJYH7REJd09vk
-         fN7e9GrAWqDk2gMe62c2yzoNfj9+CgL2AjEFnUyRk6QymzWzVJaGc03YL4hK0Hc/yH6Y
-         dXtVgPSulJixiY8AWiZUEeFyXZ7oGkR5C+Bgl01DbpkL7ZEw1k5ULkuFs3oxOicqSd/R
-         V79Q==
+        bh=2qUgm3mLqogWOOXE6EFh4JUZ2Lpbw+wSILMCe/Sj0ek=;
+        b=xbKn7m7P37RQp+riPw7BBw9AUPJnjXcijmX02azEEGZvLEYkgGTbX1FYHHw9UT8DSz
+         MSg9wuskNKq+WSoPEH1UNnky53zjRZRXCmgBrNbMrsLvonO2BNuo2rI/1JY1aDmx0UB0
+         VMyppNJmIMR7pY+TrmPtjQg9F9NF9txcsJHfMw0RSnPTyDyXK5UK0hT4YFvQOKlPLknM
+         4+NZYhZHb4NbfwkQ7aBnvdc5McFkS2skXJmsJV3cRAQVrC0FtJh+/pRJt8G8tW+nJP9l
+         L7sb9qw+JMOfkkH3E/v402BS5rXMMk7/y6WysExm1NyIHQn8qW68o98rhiJNVDLOmnf/
+         ZI6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796452549; x=1797057349;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lZUlYd7YyiD/wKS4w368ZIa5X+NqIyKMXH1K2QF1Hhg=;
-        b=G6j2E6XAKZLxGdM3NjDkqu/CgyAh5OFqOg5xTikJeZCJyHvIEH8cUFqnmHB9ihW4av
-         Fdfl7b0fh2Hr8FstTotMIHRjgpMxYufvGtQcaFPKygitB8sgX/SaYRvas6z7g1Fih2DM
-         4gfXYVudioDHJDZSRE3woU6C5XHqakJTl17aCdxCAWkgC5DoNTo+9VUNX4QVJz47JG+r
-         NuHgPLAanre9fFDcx0XcPKnnfE/cvzQ1KCZX9YFF2oe+8js6CrpZY1Y9ufXHjrb30dPM
-         XouDQXoEjSbsDpAdHoe+vKfShR1PLPytbL8lrb1EQHRYwGCH+L3UgLq1PHIdqLF+s7sY
-         D33Q==
-X-Forwarded-Encrypted: i=1; AL+hErGeIDDV/V2TA0nAXObkhtqCFziyoMPMOJT7KhKq+DdhwlumI9Ldr7sXq8aPLT1xUIp3+k3cOmYQLLiVjOQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhwZjWVZxsCvPmaQUx5MKskljYMojTWH+7pdzLMleaVq0DeEYd
-	2sml39AdLSTJmVwTAuiYGcgZZmu5i6iGF9ydQTF9HI11NjyI0SwZOwnB
-X-Gm-Gg: AZFdTZcd+0XlzhbzDCJo4pm2n65fLlMrU74VknuG1C5NnucCahM6AbjbtWa5IK79Xrt
-	2zLxh5W4Rv4IO7MQaxDH7KHdReFSz7oiaHT3yRJ0aQyV91JoE38dHTkFhc8H1riQ4oVzx6OOBIO
-	ccb8+RTWvcs+ftnrldNXranlLjIRBcuinxB3BTYrHUjNbFm4QH5oltF0aab/AHl4Ueg23//RkJA
-	9QSTy2j5apcNFKeTmbupFixIrt1FzjXGgEdygIFxFmxm5ENth0mC0od7+EdfYMFOAnntN5wjhT0
-	YKEljK73gRKeD9WoBpwSKr/YVrIysyqbdYRoXtvmbRdmZT87ZmIEf0Yw72gsFD4+gtFF1M0o/vr
-	TZDnsaYIF64m8A//DAL3ZT5lIk0zbAtWemMV1G3EBfD+KRbp3pCWDoG8TGxtkdSHZRzufLpIu+c
-	DlKOa7A4hA2Ej7kNBkmqfuY9ol1hRvoF7Sr8XLJjOkEcUlMHIP/EZlHtQB8H53Gv2bF6O2sFa02
-	mR1rTcxIqM+pXsNLU6HHFFqOOhnRB2F/12XpaOACSS4f7oIKTiYgEletSK37ZXXpxL7qOjBFG12
-	a2jkGsOo3r3eAH/V8Nxp+GHpaGzrlh086YuJ21Lw90e3HXHBc/BURcReuW5nfvBkYVE=
-X-Received: by 2002:a05:7301:d196:b0:386:b526:251e with SMTP id 5a478bee46e88-387520ee565mr3869950eec.10.1796452548647;
-        Fri, 04 Dec 2026 22:35:48 -0800 (PST)
+        bh=2qUgm3mLqogWOOXE6EFh4JUZ2Lpbw+wSILMCe/Sj0ek=;
+        b=UK5RlVJJrgzM6mKyC8s4jmfUoJTc1ty4AsnZyliCKG1fXKwtjM2b6wnmLRykUHkqhu
+         7nj+3oe+M4S8LR5fS/eqawtWu9NGl9c7vLEHgzTx31c4OW/fUx0ZBNZ5pj8hGUoYwM8p
+         rdLS0qe1IhZ6Qg/t+F+lrA0KsMqkBhEq7HPwnr07pI0EcN+fR6ysze2xHfj2ssdfbHCV
+         i9jU4NKHBXnJhjmKNipj28jYEtJfeB9Piy4aehKEz7Ug1SyW+S2mr+w+hFcvFcDgrDqt
+         SZwINeIrzaK2kC1fK7r7WeCnZbxTL8Fxkj/rcAE05dfKziwLM+aoiUFUkbgqo1g31kOz
+         E00w==
+X-Forwarded-Encrypted: i=1; AL+hErHDTgn2D9zfm5RqnIcTRMblJ8oZ8T0XdoSjNEu/OWGOe8QjT7rOxN2/uHaS0ygmQcCmOCKBP66wanzZJXk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYEW1VmrZCpGUSNVcULX99hfanr94bZ5zIv/E4GZWaeIYMM5VI
+	CTmIVzG41BkEU8pdne0s2W4ITxxsj/6Pp7vVH/T74GLCfrERLkDleAKB
+X-Gm-Gg: AZFdTZcH8zIz5OLHYgAwZZ/eADJzNN60kIIFyWXb/8EOX7kqZ0mg2rPMlPPIVqSal5+
+	IUCMEGwVarEjLJRu6jGJjzKeHq9L8PffBCZQ+XJSnDXbA0x9ly89XMSy2rB9Jl83FVzIG+Doei/
+	lEAvPiJG7SYyH19ESy77A7tvnjWDHREH0LXXSrEIN5NFCWC8pR0nLbR0L5CgzAyfVz4Fy0/Aq0U
+	iGfl9ZOpnC5y1xfC1spimEDeN2CdumDk3xXVwoEnQwyi1bfyqkuU67D11TusRLLKQveU0ucbpWM
+	f0ySVuhwkCShGL1Mfe3XG0Jw3XLxVvDSEqrcirzXwvj2Hf1jT+pPKvJGPbqUcGJsqho4lDGl81v
+	bXns4ytrFDC5P9JvTZbsAyrlM40PHBrzgKM1zSJH3wVs9z6iPiv2QYFVYfNqNzjwRn62ESP+sx7
+	Vaw7rEauuXedED/eQHPDEls2/0iMruQm+lcv9OmL/FCxrtJ7K+AjHn0FJijJA1d7zXT0Csmnf6U
+	ngrX8hiCIEzzEnFdWF66lZs3OMtWlsdzgPnODBej71kN9Dzf6lgc8aJG7P5xkl9AvIVqZ6EkIdK
+	4pJ5otnK0zHomZh1xFJ7nqeyxCXTNZv71tk3ckqX9zIX8JFGhDCrfG5aywVuJUA0fvU=
+X-Received: by 2002:a05:7300:33a8:b0:386:cf0c:8482 with SMTP id 5a478bee46e88-387521448d8mr4072244eec.24.1796452549507;
+        Fri, 04 Dec 2026 22:35:49 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
         by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm20884183eec.7.2026.12.04.22.35.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:35:48 -0800 (PST)
+        Fri, 04 Dec 2026 22:35:49 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
+To: Richard Genoud <richard.genoud@bootlin.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: [PATCH 2/4] serial: men_z135_uart: do not release an unrequested memory region
-Date: Fri,  4 Dec 2026 22:35:34 -0800
-Message-Id: <20261205063536.2519566-3-praneethb2002@gmail.com>
+	linux-serial@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH 3/4] tty: atmel_serial: take the port lock in console write
+Date: Fri,  4 Dec 2026 22:35:35 -0800
+Message-Id: <20261205063536.2519566-4-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261205063536.2519566-1-praneethb2002@gmail.com>
 References: <20261205063536.2519566-1-praneethb2002@gmail.com>
@@ -102,27 +107,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-men_z135_config_port() sets the port type and ignores the return value
-of men_z135_request_port(). The port type is also set in probe. So the
-port stays registered even when the memory request fails, for example
-when mcb_request_mem() returns -EBUSY because the region is already
-claimed.
+atmel_console_write() touches the PDC and USART TX control registers and
+the tx_stopped flag without holding the port lock. atmel_stop_tx() and
+atmel_start_tx() run under the lock. So the console can race with a
+TCXONC ioctl or another path that stops the transmitter. The comment
+that says interrupts are disabled on entry does not hold on PREEMPT_RT.
+There legacy consoles are printed from a kthread, and con->write runs in
+task context with interrupts enabled.
 
-serial core calls release_port for any port with a known type. After
-a failed request uart->mem is still NULL, and men_z135_release_port()
-passes it to mcb_release_mem(), which dereferences it. When ioremap()
-fails instead, men_z135_request_port() releases the region itself but
-leaves uart->mem set. A later release_port then releases the same
-region a second time.
+If atmel_stop_tx() runs while the console is between its PDC_TXTEN
+snapshot and the TXTEN restore, the console re-enables a transmitter that
+was just stopped and writes back a stale PDC_TXTEN value. The port ends up
+in an inconsistent state and serial output can stall.
 
-Set uart->mem only once the region is requested and mapped. In
-men_z135_release_port(), release the region only if uart->mem is set,
-and clear it afterwards.
+Take the port lock for the whole callback so the register accesses are
+serialized against the other paths. Drop the stale comment. Follow the
+pl011 pattern: skip the lock when a sysrq is being handled on the port,
+since atmel_rx_chars() calls uart_handle_sysrq_char() under the port lock,
+and use a trylock when an oops is in progress.
 
 This was found by an LLM-based audit that checks code against the rules
 stated in kernel comments.
 
-Fixes: 37f0679964fa ("tty: serial: men_z135_uart.c: use mcb memory region size instead of hardcoded one")
+Fixes: 39d4c922b596 ("atmel_serial: fix uart/console concurrent access")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -137,41 +144,53 @@ Notes:
     Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
     clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
     reproducer. I do not have this hardware.
+    
+    James Hilliard's serial port lock series (v14, 2026-12-04) changes other
+    functions in atmel_serial.c, not atmel_console_write(). The two may need
+    a rebase against each other.
 
- drivers/tty/serial/men_z135_uart.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/tty/serial/atmel_serial.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/tty/serial/men_z135_uart.c b/drivers/tty/serial/men_z135_uart.c
-index 861b783cec3d..2eddac1da37e 100644
---- a/drivers/tty/serial/men_z135_uart.c
-+++ b/drivers/tty/serial/men_z135_uart.c
-@@ -726,7 +726,10 @@ static void men_z135_release_port(struct uart_port *port)
- 	iounmap(port->membase);
- 	port->membase = NULL;
- 
--	mcb_release_mem(uart->mem);
-+	if (uart->mem) {
-+		mcb_release_mem(uart->mem);
-+		uart->mem = NULL;
-+	}
+diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel_serial.c
+index c3880259e3bc..7446c956262a 100644
+--- a/drivers/tty/serial/atmel_serial.c
++++ b/drivers/tty/serial/atmel_serial.c
+@@ -2560,15 +2560,21 @@ static void atmel_console_putchar(struct uart_port *port, unsigned char ch)
+ 	atmel_uart_write_char(port, ch);
  }
  
- static int men_z135_request_port(struct uart_port *port)
-@@ -740,13 +743,13 @@ static int men_z135_request_port(struct uart_port *port)
- 		return PTR_ERR(mem);
+-/*
+- * Interrupts are disabled on entering
+- */
+ static void atmel_console_write(struct console *co, const char *s, u_int count)
+ {
+ 	struct uart_port *port = &atmel_ports[co->index].uart;
+ 	struct atmel_uart_port *atmel_port = to_atmel_uart_port(port);
+ 	unsigned int status, imr;
+ 	unsigned int pdc_tx;
++	unsigned long flags;
++	int locked = 1;
++
++	if (port->sysrq)
++		locked = 0;
++	else if (oops_in_progress)
++		locked = uart_port_trylock_irqsave(port, &flags);
++	else
++		uart_port_lock_irqsave(port, &flags);
  
- 	port->mapbase = mem->start;
--	uart->mem = mem;
+ 	/*
+ 	 * First, save IMR and then disable interrupts
+@@ -2601,6 +2607,9 @@ static void atmel_console_write(struct console *co, const char *s, u_int count)
  
- 	port->membase = ioremap(mem->start, resource_size(mem));
- 	if (port->membase == NULL) {
- 		mcb_release_mem(mem);
- 		return -ENOMEM;
- 	}
-+	uart->mem = mem;
- 
- 	return 0;
+ 	/* set interrupts back the way they were */
+ 	atmel_uart_writel(port, ATMEL_US_IER, imr);
++
++	if (locked)
++		uart_port_unlock_irqrestore(port, flags);
  }
+ 
+ /*
 -- 
 2.25.1
 
