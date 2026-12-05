@@ -1,104 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493850;
-	b=uw1HuxlrVF6ELjKP8tY7T76GqwnyWRnjQtANXllS1Jzecb7rbcwNxtzh2Vcoe48uxsOF
-	 79auNlZ8epeRlLncf11pVIByMcVuXlz3hG8rL8Ml80x9hjonvmctYUeS2zumBenZMU9dy
-	 6nG8SQjJpczDagJ8PMzj5cFF3AaJaXXyCypsclHgboaWcP2yErVor+golgjO1JiqyZFoo
-	 0qagCCW4k3icnPxx8loDXQDo3vofxDHG1Oj86WBSPFZQtwF37z/4TG+uZ79hbOB/qgoO/
-	 heaOXBItVqWZsnLvp11HG+hHVFlOGrt3XgpAbWL5XSP4h3lCIG/3U9sMmgpfqY0uZvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493850;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=PULJ6ylnP6HpxRy8V+Dcw6bm4fAHVCXF9u00rGwzEyc=;
-	b=IaH49kDDyYGM6YVkd0qticB8T0S03zXBqinyOvjz46a9yoYl4ToFLXy/3Y4kojR1+jpp
-	 IGWKrA0lt7A8BOhlXuA4FUQRpt1ZtJYE7qPTAtX1GCSh2KfP+l2nFAN5Yhh3lm9wREcEt
-	 sgrlfemDAnbG3NGKOu4JQEVqMwNf7QxSj96ohJYlj/goN2q/rrpAYAgYgESvIoSpAcIMO
-	 m2JJ3KaATaVFBBcVh8SiGddTlSYXCZxCvS8abo5cfGMog4S87fVUBfU+s7MUSy35llOrT
-	 RaaSDs6ZEa3z0K60yXq7xTCX0ThXLtKPhQ4zkrzDHbf8PEL7iPgV+iWBiXMTbAMn9Kw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A0UOBbi2;
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796494158;
+	b=wbLbOWKpHNgpikN1ws9P0JB/YXsnh8CrSD09sasYclwEv1QGHfVMccrkbUz0UN7iVRz5
+	 ExQeR1xM9eg6HcklIFtyqGyGTYlGcoMA6UmWGXZzN/3BHaTOiL4Cc7pwmHFQP5h3ze/dG
+	 lB1t18FFeMce/TCqR2xLsdCC3FpcuNI5KLGlGylEqNGDl6KomW0LLilthmMJcVYNiS/ly
+	 yl4wH1xI3IytGA42RTiQHhttbeLr0IBuivvCxWnWpkqucfmDhxyAvKKbVbn3iDk6OmpZm
+	 9MpLnfDVmRYISE0RwFGU8cZcmZCtlABiAH+06sFGmF3DNw6Po1JffI+s4P+/r6O82vQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796494158;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aXAOc9lq4OSt+fuHfFT2hYCch8fOIzA0zNeG0KMeidY=;
+	b=opyalC5jwsGOFDPT1iQzzZeM90xsxgI5o0XbjqSjydpJmOFXl209bFZgCA5kdeFFLAGW
+	 vW8p+DEdO9ESERKBjX8il18cbvkGvFaXrS+PCVllMp1FFNYeBEmI5gjpsr9bw2yL1rwpd
+	 lj41vh7pd9mKEePWyYltM6U5X0GI9Bk32z6SBEDa+DrA4LshGSUTf06pKt1LciEMEjHP7
+	 63etGZEJRYmkSS3u5fLyi/2RnDrmXk0kscDLbrEVYhD0NInC0FhaSZf7F/zSN/lxv/M8b
+	 Jv5LqHxgVZxcvQMY5LdjQRW+Tqtc9Yh6Jlq4+AkrL40a0mHmdRFq1xRJ2YX6dqrUM+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Msy2hx5F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1E5606A31F;
+	Sat,  5 Dec 2026 18:09:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Msy2hx5F
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796494158;
+	b=f1p8lfT+17rBHhV4DP5zBtieUbUbanFXw126ZLltJU//wQUJyokjlsFqcF5u2a1K1iKn
+	 xmLFauEPuGGj9p8PjdDaKHpxZJ8Xf+CFC5bE/PEJd0ZBud4QP+0+wh268giSEghpq8XPY
+	 6hZzHrZf+ilTGtmiHsvza5SuVcfz3868q3BU8kP2PDNNS+/xdqHHBfahkFWuUDmiziA2b
+	 kcWMGK6CfZ+0DRntrS82ebUxXoK/IFM4xK3Cz7vA1Xcb6F4vEnStv4C3rie92J7bjUwtm
+	 s9yTx/aOJLxfsNhGAhyov4Zu5mH20F7w1k/BQ639Fi6cvgyjc6XX3VUMbiJDYaZewng==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796494158;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aXAOc9lq4OSt+fuHfFT2hYCch8fOIzA0zNeG0KMeidY=;
+	b=fmmBRVNyYK65OP9oSu9D5AmLQgQOr9I3IDSZ3UHcWzKC1XDconLQgJfR8ltSWAAl2cp5
+	 O23LcIlrUATmANaz8PDxegB1voTbK7kFQye8l2ZHJQstjE4EdjHL0bkNrFdSajuB5ax8z
+	 FKiwu3bvZIcxSC0c9RrdHlFY9x5seNfOu2iNPdUyh0mS8QFzC/xAM6KxHliiNfX5huAnX
+	 rRRjKV6h4k1WcDuE4AN0XeFcTaaTAftL7Xpfwn62yptbpI/+VTRYOWT3EltvRZx45StSt
+	 k6l6zVpTQJSRbpVgsg9sPzzeizcDx/iJT2KUAK+Fp8XhMKgFBqcZCAw2RH4cOqQkNlA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 121B4606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 18:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 121B4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A0UOBbi2
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3afebb70b8dso16494441fa.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 10:04:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796493848; x=1797098648; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PULJ6ylnP6HpxRy8V+Dcw6bm4fAHVCXF9u00rGwzEyc=;
-        b=A0UOBbi2hZEyI1w0tWnKCji1epVqdpmnFrvL/aX2gJhzf09FifzNTTqYs7KuzdUlom
-         sb2yXZ8G6pQ0W/8mGx/u/z7P3A4V5RVsqcpybpw4C5ERSitu6nvUeqGBK5uXc7K9+77T
-         +KD3/XBnk9NkVsaUq2Npqib8lF+IcBw1cdefNHfytjGpcXZsRhb5CxBVR4b34f2+Imo0
-         /mI0uDxqqCUskhvKJgeRRSLpAk2ZEkOhCBXE/r3YQieaC/ja/wcTkE34shuI/xIhUl8O
-         l1Kfq5o2/8mGTkJQH1eqNpcUwMu1XnPQAVqSC1GznaEZb/6i0N2sEJgVsCSSePi1jZyV
-         no+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796493848; x=1797098648;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PULJ6ylnP6HpxRy8V+Dcw6bm4fAHVCXF9u00rGwzEyc=;
-        b=Sd6ZDYk6bZSP5wOUpG3CcGIGTT9gGd1foyDisYqwmzS9mg+YGfScoTSJM+7Nw2S+bF
-         wb/eJ1DeMMYezCbGe2uNtcT/6DvG8TV64QL58RvErw2Psa1AcJZ+fkmxzpoXhyMTvVff
-         SfhzXm+enRkx114iJm+h/kE+/pGRc45xCRxjv0Uuy384PYN7Y2EXQt/iM9CdfWpiYAv0
-         Q6bCT6EGyQhMX/gs9PMxuxBBMROii3gnwgojv+n8/77/zyonE+ZusUnnzvbXhzQcvvjr
-         2KlP11LneW5MnE4Wz4uBcxKxHi1uSsKDyR9qf1sB/4as84s/GsiFoJVrEsJ14RFa7i9t
-         mKYA==
-X-Forwarded-Encrypted: i=1; AL+hErHV8QGuzr7dGuy4lKBPC33yE1wUrmYg4GwRRNLzSAgMur5UNxkfr+giVe/uQ4uLG16aFKsVvsXAYECKCk4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdlHRfao/lBTPAH24kmDpIsMU6f0mx/QO0FqbHxRBxP1qc7iad
-	FQC9SjjJTxHxf3ojDn0SHPOQhKlZkkhjtQ6RF1k+N8nTjmVS1w2UnoqKTMbyz/F/
-X-Gm-Gg: AZFdTZezfGj9LWsquApcndB+XiD8YmicJwOQutJW3g9Zw/uJd4g92pyoYoHPnxTvcct
-	YhdxfDpXqUKWz44Ow+6T4doKx3yygXvsD8FoZ++ivpVL3U84/UjPFs6qvslPQqNFAg8CrITuHv4
-	JgA28QADhU8b5ZFA7jH6S22rDaUoRK6B0hreXvTvWebQqAIU1E/o2vW4EwlxVwMPcuBMhLVS3Ni
-	RhInNrbVAitOHV4jtx5pwPK5fjv1hPMzNW9+U3IsCTbrioyjd/E5v8Th1Gx30oQvnpX0JwukBa3
-	8y31IidcDhEcuYipX/7YyUDPeANG6izpRGMxaWP3uwsu8gbMYyumxljOOso+K8XCTD14Mi2FGm6
-	4qOzd3A/BsCFvyOC4i4zw6rHA1Y2LLfyX0zyIFRbcPHGIRgggidixK61/CfBtEFS3hERGiAqc75
-	+IH3dV5aInizfFqmm7aS4i3a085L/D5dWaVV3QFOBqL1iP1st4W6nuRrb6gQtPRveFq9vYyfPOX
-	QDkP1iL5lPvF8/9IwVlkkHAvsgAxz8do9GGOnp4uKHzbbM3yhx+owYmEoMDWsIkhzG5mbP/Ozm+
-	TuVszx/c/xDteTRzp16kAt7dqG9iHvMU3NMFZa+hNuluvOyHmcZ6m3Nh94sDGxtjM+ujoqz5vFi
-	zowoTbAAx57/MXuK8GlLiznM4QBSTKl3M1GFUe6kkCXpfHLELC1/Eu/RACbhx0XuHOHUpQAtzwW
-	Nbtn+g0NXw+f6ekIe/0/5JEqbsQ1KIDxszluneqj4FXpK1OO8XKNLR
-X-Received: by 2002:a05:6512:1256:b0:5c1:b29a:1ba3 with SMTP id 2adb3069b0e04-5c3861d4c89mr1489287e87.29.1796493847951;
-        Sat, 05 Dec 2026 10:04:07 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0036cb9f9sm20906591fa.5.2026.12.05.10.04.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 10:04:07 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Stanimir Varbanov <stanimir.varbanov@linaro.org>,
-	Mauro Carvalho Chehab <mchehab+samsung@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] media: venus: vdec: signal EOS with a real buffer
-Date: Sat,  5 Dec 2026 20:03:52 +0200
-Message-ID: <20261205180353.1404720-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260928-venus-vdec-eos-v1-1-6e9eb3ce9849@ixit.cz>
-References: <20260928-venus-vdec-eos-v1-0-6e9eb3ce9849@ixit.cz> <20260928-venus-vdec-eos-v1-1-6e9eb3ce9849@ixit.cz>
-Content-Type: text/plain; charset="us-ascii"
+	by smtp.kernel.org (Postfix) with ESMTPS id 3D8E21F00A07;
+	Sat,  5 Dec 2026 18:09:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796494158;
+	bh=aXAOc9lq4OSt+fuHfFT2hYCch8fOIzA0zNeG0KMeidY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Msy2hx5FzIqj/HuIKxmWnfJ1tpOqRGOqwIrMcCiUYolCqBRi9BelOnTEsD2krVHwK
+	 sWlb5u/TnhuOD7h+IJ2OgJZYAUbvVnRp8wxE7sERw9o4xo/kDVBJsCq1cGc7fHw4fe
+	 OHx5L9HCls2n9UA7eQEJfYpSSdOhOcGj5YRZq6Vp8f6YYOF5oBwZLgesRq8Ef7Hj2A
+	 W7Pl7do/ssABogHpg8ztE4mkJvisWJvr2Vqkr4S1dkaa12QiinZsYudXq+mcmZ906x
+	 aExYaDreqnD2xSji18cIIIOfz08IE10WnCnogz0GD4hkQSCQQ5B25/zBqDOfHcc2zT
+	 vgaAjppjLYOUg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BF17E50417;
+	Sat,  5 Dec 2026 18:09:16 +0000 (UTC)
+From: Binoy Ravindran via B4 Relay <devnull+binoy.vt.edu@kernel.org>
+Date: Sat, 05 Dec 2026 13:08:50 -0500
+Subject: [PATCH v5 3/4] livepatch: Select TASKS_RCU
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,31 +82,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-klp-series-v3-v5-3-3d60c8ea9316@vt.edu>
+References: <20261205-klp-series-v3-v5-0-3d60c8ea9316@vt.edu>
+In-Reply-To: <20261205-klp-series-v3-v5-0-3d60c8ea9316@vt.edu>
+To: "Paul E. McKenney" <paulmck@kernel.org>, 
+ Frederic Weisbecker <frederic@kernel.org>, 
+ Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
+ Joel Fernandes <joelagnelf@nvidia.com>, 
+ Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, 
+ Uladzislau Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, 
+ Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, 
+ Petr Mladek <pmladek@suse.com>, Joe Lawrence <joe.lawrence@redhat.com>, 
+ Song Liu <song@kernel.org>, Ingo Molnar <mingo@kernel.org>, 
+ Jiri Kosina <jikos@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+ Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: rcu@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ live-patching@vger.kernel.org, Yafang Shao <laoar.shao@gmail.com>, 
+ Jaidev Shastri <jaidevshastri@vt.edu>, Binoy Ravindran <binoy@vt.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796494155; l=1416;
+ i=binoy@vt.edu; s=20261123; h=from:subject:message-id;
+ bh=DMnHXbuHIi3R7KUsokhb3bYOI/XWDhO3d/tPZFxIgYs=;
+ b=Bi1bLxTY+XhHWaMmDe5YG8w+G95xFp7XTFfBIcVL+v01KVgG8hanCDDOL4vN2GFYkyfOuI5BB
+ 2oKiBcWZwRvBudcStK0X0r3Lp2uPtOJUUGtiZd0z6ju7L9G8t28FCwv
+X-Developer-Key: i=binoy@vt.edu; a=ed25519;
+ pk=4cNdKPHP0InmhK/9bb7Tm2ZMUXUvLGfw1pmVt5b98fA=
+X-Endpoint-Received: by B4 Relay for binoy@vt.edu/20261123 with
+ auth_id=1622
+X-Original-From: Binoy Ravindran <binoy@vt.edu>
+Reply-To: binoy@vt.edu
+Content-Transfer-Encoding: 7bit
 
-On Mon, Sep 28, 2026 at 11:40:14PM +0200, David Heidelberg wrote:
-> Allocate a small buffer the first time a decoder instance is drained and
-> use its device address for the EOS command, so the firmware gets an
-> address that is mapped and outside the protected regions. The firmware
-> then drains normally: all frames are returned and the last capture
-> buffer carries V4L2_BUF_FLAG_LAST.
+From: Binoy Ravindran <binoy@vt.edu>
 
-Tested on a Xiaomi Mi 9 SE (SDM712, sdm845-venus-v2, firmware
-VIDEO.VE.5.0-00084), on the sdm670-mainline 7.3.7 tree with the phone's
-device tree, which is not upstream yet. That tree sends address 0 for
-the decoder EOS on HFI 4xx; I reverted that first, so the patch was
-tested against the upstream EOS path.
+The transition waits for exiting tasks through the SRCU read side of
+exit_tasks_rcu_start() and exit_tasks_rcu_finish(), which exists only
+with CONFIG_TASKS_RCU. Every kernel that can enable
+LIVEPATCH already builds TASKS_RCU. TASKS_RCU defaults to
+NEED_TASKS_RCU && PREEMPTION. LIVEPATCH depends on dynamic ftrace, so
+FUNCTION_TRACER is set, and it selects NEED_TASKS_RCU. Every
+architecture that selects HAVE_LIVEPATCH also selects
+ARCH_HAS_PREEMPT_LAZY, which rules out PREEMPT_VOLUNTARY, and none
+selects ARCH_NO_PREEMPT, which PREEMPT_NONE requires, so PREEMPTION is
+always set.
 
-With ffmpeg's h264_v4l2m2m, hevc_v4l2m2m and vp9_v4l2m2m decoders, a
-1080p30 clip of 900 frames decodes to the end in each format, and every
-frame, the last one included, matches ffmpeg's software decoder. No
-driver or firmware errors are logged. With address 0, the HEVC drain
-never finished and the end of a VP9 session crashed the firmware.
+Select TASKS_RCU explicitly, so that the dependency is documented and
+holds even if those defaults change. This changes no configuration
+today.
 
-Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (SDM712)
+Suggested-by: Yafang Shao <laoar.shao@gmail.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Binoy Ravindran <binoy@vt.edu>
+---
+ kernel/livepatch/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-The encoder has the same problem on this firmware: V4L2_ENC_CMD_STOP
-queues 0xdeadb000, the firmware rejects it with session error 1001, and
-an SMMU fault and a firmware crash follow. Giving the encoder a buffer
-the same way fixes it here: H.264, HEVC and VP8 encodes drain cleanly.
-I can send that as a patch on top of this series.
+diff --git a/kernel/livepatch/Kconfig b/kernel/livepatch/Kconfig
+index 4c0a9c18d0b25..683d6993e207c 100644
+--- a/kernel/livepatch/Kconfig
++++ b/kernel/livepatch/Kconfig
+@@ -12,6 +12,7 @@ config LIVEPATCH
+ 	depends on KALLSYMS_ALL
+ 	depends on HAVE_LIVEPATCH
+ 	depends on !TRIM_UNUSED_KSYMS
++	select TASKS_RCU
+ 	help
+ 	  Say Y here if you want to support kernel live patching.
+ 	  This option has no runtime impact until a kernel "patch"
+
+-- 
+2.39.5
+
+
