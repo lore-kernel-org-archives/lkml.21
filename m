@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796456590;
-	b=CMckXmTSxi0jVC2Hsctgb1ZN8Nt5G2xF3D/GV1RYowezxRSf6WdOP+VV0iLUXSeVUBZl
-	 W8P0iOj7sdqta/f7sJQ0R4QaVeZ6XzuzmfbiAbe+PVrMotjvOfl1qJnq8x+OM/CBjZxbZ
-	 H31mnONEgM/LsZj7a+F99ceYjswIsf0gyEvbBjOCc+w8ficw/yR0Xac3JS2m5NcakiXl5
-	 YCeeGd+tAnzJTUGPQ8GDxbuLyAOb90x7TTLTCW5qY7vbZnT6MgDJIGggnWk7K4IUlvTdI
-	 RnJPDs93Vltb7bYjz9W7uXq9JwtDNLnZfQ/ZGx8wjsLN5hq2MdYLJtWtv3zDeQrHQVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796456590;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lfn+t4RUm3NyjiIeg3P1Z0st1ECcUWJnixtDiutiEDs=;
-	b=4kUMwEEsBN6y5FBUxg01iwcq+XvcEsDZDxrTgVs32H0kWcOd9Bjyy9ec4fCagyNN0PGc
-	 fhkg4kOYN63ZLok0QS35iqs4Bh1YE8IVhPgspmFpZjtRsAudLSWMV4NsGuuqx5RjQGteT
-	 /KYH77dGXsPgakhi2ZXklwqCpma0BYH3xyY6GDpmI6Iuh/gJIz3mYm2ux/kbT+ycHaQs/
-	 nsW9YYFejc9weUqeGFFtvlrd12oe9svrWxNpuxoVViJA1vlupSPLUfY0izVQnhLf4pe3R
-	 J0tTuVsHYrupOd9MkMbKge3qkT9KqFs5xABYHBWg6NPErPJSjrbNg4EBGz7qkc6vRmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuYGrtNf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796456594;
+	b=vZ5o3EAX45FcUwj8vnMYqLr/96Z9UQ4m8NrasliZP32wBnuKojZrmiu4PCjGjX2FG8O8
+	 vwVFVNpUUvFx2IsgQ9wFxyt7pMdODsUdzvi4MBTGTa7MCTKxWgbmaW1PIO2njH6jeQjDP
+	 L5z1JIjYCx5Zy53TScu1PCqEfkomSlDBhfohapOc5ViAFMR/C0j5mGXXisDngXbnX4jwE
+	 Vmjwqy6dTjBjPfQWnD1nl6z+m/22YWjTW7NnfKlZKCXRtnBh8B392UF13h2LlkGaTTPYu
+	 ZDMvqclKloDZX66UvAku8fUTNt1Gg0EdpUXq/14TiUADMkIlbzHOGoWbzS6LUwPGG/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796456594;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Q8gqQEAnKYJmFVMoZLk72+Q5oF/lN+ujab1yFLEGYB0=;
+	b=kKqnNfghpg44Pp+zuBRaq8aMJCDOEqyCek3LgyVNrU6UBeanFAcpy+RyeHCVMy/H9YUv
+	 Moiyw1pz0yRUI+PavzG+iZ78s8AygjnPOAhsCRyrPE5LZZLDIrvZHmIadEh84HIvXiq/4
+	 O5sFClZv4UjK3nE8gXfJZRlJ29vPyTKQH8rWbh5s6D6q2vmb9hvio9X72BXpX/Kl6dte6
+	 t17VWt+qXDqoiXhLR8jlHojTdcRrgaIhasuxLNkSOlrD6WBC9VwYAeyOolvNY3zeTjfSf
+	 nA3zCQhWy+cxXGQr89GZ+VtjN0Cu4Xgl8Hg+ey7cfv3PW+4tqZP3vwHm+9v2Z1mGQFw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdUFjBbs;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF0A606A322;
-	Sat,  5 Dec 2026 07:43:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CF0606A32F;
+	Sat,  5 Dec 2026 07:43:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuYGrtNf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796456590;
-	b=tgfn20sfNCggUNAyrQVxlzHRU2ZV4iCR1r6QkJgGerc/MSeijeMuAAWjeg+nMe+qabwI
-	 PWeFWZnuQUNUBO7tDcOQJkTqNQ8FbXXv0jkJferH0cq2IBys1ylvashBcW0RWtD4r75EC
-	 kfSiLrvJewYlS1GxvK0wDhQXg0zELWT74wuD9qYl3xJ0mgPGLBhpDLJ+exj6TSXkXSCJX
-	 tvJfuDCEyffwLAmqwhGweIGEMMGBKqkW1xZ2R5yaGDgHTPcaKLdw+Qt1LM5T+xBdpxYn/
-	 SOCOfyBIOP92o/QBArLZiPz5ppulCtrdGZjF0A8dG/0i9C7VtGlXxku+JQfn6Pr9LiQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796456590;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lfn+t4RUm3NyjiIeg3P1Z0st1ECcUWJnixtDiutiEDs=;
-	b=Vvh9Zt27xDeDesyZjJUvEULgztS8soFNrtL+lmFiw38AjvZGHg4osDgKOu+nE/J25ECV
-	 ZU9GMRwFIB/LhxRm4q3BErOEKMKH18OjeO3HjA8FhuBWd9zFbvYMo08v9gm2iuOaETdzt
-	 XZrBQ3Jb72hOSl2eKMxkfUYgtkwa8OHD55T8W7nC4+sfsGV5yO6qcBem7HcUIVyNMvGfA
-	 y15+ihjf7qntSuawjpvWKTRCh43YJprAG+3GtiWEisdGqLQ3aHKNyrGg/v+iXPhwjjzqX
-	 ClS/oYWm+GT8o/rNbKPke1vXj9TuIyzc1tK5LZA9AZ+Obsx9SQjIdBKHuLwE9EhFSwA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 579971F0092B;
-	Sat,  5 Dec 2026 07:43:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdUFjBbs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 189461F0092B;
+	Sat,  5 Dec 2026 07:43:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796456590;
-	bh=Lfn+t4RUm3NyjiIeg3P1Z0st1ECcUWJnixtDiutiEDs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fuYGrtNfUJwNp3VowazFGnXO60PQsF/WjByL9VDKV62EyQKgB+Iye2wOfWOR+Ce1f
-	 Nj7zqPdjVQz/5uhkZMKif5zm5eD8pcJiymbhBEnocOzGMKw/Hycggae+ci/UVl8Y41
-	 QdoTsuMz7leavf8W/0f0rfZxKLLOQbBN4QOJD9qNP7MvpRCp2MgxocCQPI9yB3TJcH
-	 xgWXkGa5bqCHxmJw5zmWORRAXeRWXJYh21z1M3B3wc2k2dPLXXgmqdoUXmlN0IZVxr
-	 1g7irHgBNEV6tDUqzF3sflKODemAc/dGScpP7fvAvStkCCZkEpJu4ZjWz11oRMDHBu
-	 KdqAZWl9v815Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CB27F501ED;
-	Sat,  5 Dec 2026 07:43:08 +0000 (UTC)
-From: Alireza Asgari via B4 Relay <devnull+alireza.asgari.net@kernel.org>
-Date: Sat, 05 Dec 2026 07:43:00 +0000
-Subject: [PATCH] mm: memcg: add KUnit coverage for memory.high delay
- calculation
+	s=k20260515; t=1796456593;
+	bh=Q8gqQEAnKYJmFVMoZLk72+Q5oF/lN+ujab1yFLEGYB0=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=gdUFjBbsVsKvzRrHzyG0HFJKpGx6w0iz+kS8yNThos0uYYp0uLKlJgdvti1/rRpLS
+	 K64Rfj7XyTmgEIG2yENP1Zz1bkHEHat60zqzJhnAUjWyX4amv/qt9o27ZuYA6/QeXn
+	 hshUbq7s6lsJf6bg/KmrUKQSVLx20tA2wWDMvEug7he3nGGZJX+70uc3XqjEP/o2k6
+	 Y4WuVS0tx6pHgF3yb4fZxtbSCo+RGt+Cy/uQ3kMa+CnJss5udQQfRH4G8P2MAM+SzF
+	 NTfVKfrgx/R6CKm+J+ZCAcqTcIMN+P0MwPVRr2EprpsxtDymyU6pW7DWV2bSpvN1/7
+	 06eZUb1bhTx6g==
+Message-ID: <54fce779-4920-4ece-b5fa-de97c7713689@kernel.org>
+Date: Sat, 5 Dec 2026 15:43:10 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,229 +51,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-memcg-high-delay-kunit-v1-1-b0601c52e713@asgari.net>
-X-B4-Tracking: v=1; b=H4sIAIPAE2sC/1WPSW7DMAxFr2JoXQEiPUjOVYosKJKK1dZO6yFoE
- eTuletsuvwk3wP/3Sw6Z13MqbqbWW95ydepBHipDA80XdRmKdmgww7QtXbUkS92yJfBin7Qj33
- fprxaUPEdASq2rSnw56wpf/+JX89HXrb4przutv0i0qI2zjTxsI+GLT/dN7T77mmZ9WsrX62H6
- qD4Oo55PVXSBI+1B4ikfQws3HYeem6aEKnBpAkDRz1UtPJQypwq7kOIGAjrPkp0EcRBnRJ6V9h
- SMWDHNTT9f0rqBsgzhdQmV3vxTljVs4/QehSgjgQgiDk/Hr8Wta9SVgEAAA==
-X-Change-ID: 20261205-memcg-high-delay-kunit-1ed76a12e255
-To: Hui Zhu <hui.zhu@linux.dev>, linux-mm@kvack.org, 
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>
-Cc: Zhang Jiao <zhangjiao2@cmss.chinamobile.com>, 
- Song Hu <husong@kylinos.cn>, Chris Down <chris@chrisdown.name>, 
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
- Alireza Asgari <alireza@asgari.net>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796456585; l=6631;
- i=alireza@asgari.net; s=alireza-kernel; h=from:subject:message-id;
- bh=vB5FIIUh3c5UpiRkikqTLv5dKZIehmlq8gw6u4YnUvo=;
- b=KZn60R3hOHKnyDH6MSJIc0dowqXqnPV8Y4ArFyBsJj3/fhsuoHDiaDNf+aSqvYLk/Pv0NQf+L
- DuhKJZ3NPupCL1H1Kay1lMt/Heu3Ij9wVoUcT3m9/mMd7HNc+VhDzdC
-X-Developer-Key: i=alireza@asgari.net; a=ed25519;
- pk=wuQ0/M69FqoVnrCMUJ13EQCwrCwVjCrtz75k15vW8tw=
-X-Endpoint-Received: by B4 Relay for alireza@asgari.net/alireza-kernel with
- auth_id=1055
-X-Original-From: Alireza Asgari <alireza@asgari.net>
-Reply-To: alireza@asgari.net
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, jaegeuk@kernel.org, Daeho Jeong <daehojeong@google.com>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
+Subject: Re: [f2fs-dev] [PATCH 4/6] f2fs: atomic: fix to keep committed data
+ of atomic file in f2fs_write_failed()
+To: Daeho Jeong <daeho43@gmail.com>
+References: <20261201110842.1825797-7-chao@kernel.org>
+ <20261201110842.1825797-10-chao@kernel.org>
+ <CACOAw_zPhEtLM7B2zdWK=5gEE--qZUjm_uT1bnx1zjQvjwB0ow@mail.gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <CACOAw_zPhEtLM7B2zdWK=5gEE--qZUjm_uT1bnx1zjQvjwB0ow@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Alireza Asgari <alireza@asgari.net>
+On 12/4/26 02:07, Daeho Jeong wrote:
+> On Tue, Dec 1, 2026 at 3:10 AM Chao Yu via Linux-f2fs-devel
+> <linux-f2fs-devel@lists.sourceforge.net> wrote:
+>>
+>> From: Chao Yu <chao@kernel.org>
+>>
+>> With F2FS_IOC_START_ATOMIC_REPLACE, i_size of the original inode is set
+>> to zero, and the old i_size is saved in fi->original_i_size. If a later
+>> write past i_size fails in f2fs_write_begin(), f2fs_write_failed() will
+>> truncate blocks of the original inode beyond i_size, i.e. committed data:
+>>
+>> f2fs_ioc_start_atomic_write(truncate=true)
+>>   original_i_size = 512KB, i_size = 0
+>> pwrite(0, 100000)
+>>   i_size = 100000, blocks are reserved in COW inode
+>> pwrite(300000, 4096)
+>>   f2fs_write_begin
+>>    f2fs_filemap_get_folio                -ENOMEM
+>>    f2fs_write_failed(inode, 304096)
+>>     f2fs_truncate_blocks(inode, 100000)  frees committed blocks 25..127
+>> f2fs_ioc_abort_atomic_write
+>>   i_size = original_i_size (512KB)
+>>
+>> Then, aborting the atomic write, or a crash before commit, leaves holes
+>> in the original file, or loses the whole file if the failing write comes
+>> first, while fsck.f2fs reports nothing.
+>>
+>> Reproducer (4KB blocks):
+>>    write 512KB to a file, fsync
+>>    ioctl(fd, F2FS_IOC_START_ATOMIC_REPLACE)
+>>    pwrite(fd, buf, 100000, 0)
+>>    pwrite(fd, buf, 4096, 300000)  -> -ENOMEM w/ FAULT_PAGE_GET injected
+>>    ioctl(fd, F2FS_IOC_ABORT_ATOMIC_WRITE)
+>>
+>> Before: 103 of 128 blocks are zeroed, and freed on disk
+>> After:  original data is intact
+>>
+>> Fix it by never truncating an atomic file below original_i_size in
+>> f2fs_write_failed(), so that only blocks preallocated w/
+>> FALLOC_FL_KEEP_SIZE beyond it are freed, as for a regular file.
+>>
+>> Also round it up to the block size, otherwise truncate_partial_data_block()
+>> zeroes and dirties the partial block via the original inode, while the
+>> folio may hold uncommitted data and have lost its atomic flag after it
+>> was written back to the COW inode, then the uncommitted data would be
+>> written to the original inode.
+>>
+>> For non-replace atomic write, i_size never goes below original_i_size,
+>> so only the round up applies. Regular files are not affected.
+>>
+>> Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
+>> Cc: stable@vger.kernel.org
+>> Cc: Daeho Jeong <daehojeong@google.com>
+>> Signed-off-by: Chao Yu <chao@kernel.org>
+>> ---
+>>   fs/f2fs/data.c | 11 +++++++++++
+>>   1 file changed, 11 insertions(+)
+>>
+>> diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+>> index aecedd3a4298..5f6ad38c0de1 100644
+>> --- a/fs/f2fs/data.c
+>> +++ b/fs/f2fs/data.c
+>> @@ -5168,6 +5168,17 @@ void f2fs_write_failed(struct inode *inode, loff_t to)
+>>                  filemap_invalidate_lock(inode->i_mapping);
+>>
+>>                  truncate_pagecache(inode, i_size);
+>> +               /*
+>> +                * The original inode of an atomic file holds committed data
+>> +                * below original_i_size, don't truncate it, as i_size can be
+>> +                * smaller in atomic replace mode. Round it up as well, so the
+>> +                * partial block, which may hold uncommitted data, won't be
+>> +                * dirtied via the original inode.
+>> +                */
+>> +               if (f2fs_is_atomic_file(inode))
+>> +                       i_size = round_up(max_t(loff_t, i_size,
+>> +                                       F2FS_I(inode)->original_i_size),
+>> +                                       F2FS_BLKSIZE(F2FS_I_SB(inode)));
+>>                  f2fs_truncate_blocks(inode, i_size, true);
+>>
+> 
+> Hi Chao,
+> 
+> The analysis looks right to me, and the change covers both cases.
 
-Add KUnit tests for memory.high delay arithmetic on top of the 32-bit
-and u64 overflow fixes without allocating large amounts of memory or
-sleeping.
+Daeho, thanks for the review!
 
-Factor the caller's memory plus swap sum and final clamp out of
-__mem_cgroup_handle_over_high() into calculate_total_high_delay() so
-the test exercises the production clamp rather than duplicating min()
-locally.
+> 
+> One thought. ->write_begin() of an atomic write reserves blocks only in the
+> COW inode (prepare_atomic_write_begin() -> __reserve_data_block(cow_inode)),
+> and w/ 5/6 f2fs_preallocate_blocks() doesn't touch the original inode
+> either. So a failed atomic write leaves nothing for f2fs_truncate_blocks()
+> to free in the original inode. The only thing it can still do there is to
+> free the blocks preallocated w/ FALLOC_FL_KEEP_SIZE, and that is a change
+> to the original inode which abort can't roll back, like the ones 5/6 and
+> 6/6 remove.
+> 
+> How about skipping f2fs_truncate_blocks() for an atomic file instead?
 
-Cover two arithmetic cases:
-- memcg_high_test_delay_clamp: 3x high (usage=300, high=100, nr_pages=1)
-  yields 4 * HZ from calculate_high_delay() and clamps to
-  MEMCG_MAX_HIGH_DELAY_JIFFIES via calculate_total_high_delay() with no
-  swap overage.
-- memcg_high_test_delay_overflow: usage=2049, high=1, nr_pages=1 yields
-  max_overage = 2^31 via calculate_overage() and saturates at
-  MEMCG_MAX_HIGH_DELAY_JIFFIES inside calculate_high_delay().
+Actually, I kept extend truncation intentionally, as I investigated that SQLITE w/
+atomic write will do this during commit phase, I don't want to break this to cause
+any regression.
 
-Signed-off-by: Alireza Asgari <alireza@asgari.net>
----
-This follow-up applies on top of Hui Zhu's v2:
-https://lore.kernel.org/r/cover.1796367145.git.zhuhui@kylinos.cn
+And previously, I noticed the post eof issue, and fixed in another 'post eof' patchset,
+which was in my tree below, I have not yet had time to send them to mailing list, sorry.
 
-Both KUnit cases passed on 32-bit x86 with HZ=250 and on 64-bit x86
-with HZ=1000.
----
- MAINTAINERS                 |  1 +
- mm/Kconfig                  | 13 +++++++++++++
- mm/memcontrol.c             | 40 +++++++++++++++++++++++++++-------------
- mm/tests/memcg_high_kunit.c | 35 +++++++++++++++++++++++++++++++++++
- 4 files changed, 76 insertions(+), 13 deletions(-)
+https://git.kernel.org/pub/scm/linux/kernel/git/chao/linux.git/commit/?h=bugfix/common&id=2ecf6804d6b58b01402260c140115a6a357ca6f5
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index b2eaee98852f..12ff6b02aba9 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6876,6 +6876,7 @@ F:	mm/memcontrol-v1.c
- F:	mm/memcontrol-v1.h
- F:	mm/memcontrol.c
- F:	mm/page_counter.c
-+F:	mm/tests/memcg_high_kunit.c
- F:	samples/cgroup/*
- F:	tools/testing/selftests/cgroup/memcg_protection.m
- F:	tools/testing/selftests/cgroup/test_hugetlb_memcg.c
-diff --git a/mm/Kconfig b/mm/Kconfig
-index afff1b25b543..d674604f664f 100644
---- a/mm/Kconfig
-+++ b/mm/Kconfig
-@@ -1530,6 +1530,19 @@ config ARCH_HAS_PTDUMP
- config PTDUMP
- 	bool
- 
-+config MEMCG_HIGH_KUNIT_TEST
-+	bool "KUnit tests for memory.high delay calculation" if !KUNIT_ALL_TESTS
-+	depends on MEMCG && KUNIT=y
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This builds KUnit tests for memory.high delay calculation in
-+	  memcontrol.c, covering clamping of ordinary overage delays and
-+	  u64 overflow saturation.
-+
-+	  For more information on KUnit and unit tests in general, please
-+	  refer to the KUnit documentation in Documentation/dev-tools/kunit/.
-+
-+	  If unsure, say N.
- 
- source "mm/damon/Kconfig"
- 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 85b6654e254f..9dea5566bc43 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -2608,6 +2608,23 @@ static u64 calculate_high_delay(unsigned int nr_pages,
- 	return penalty_jiffies * nr_pages / MEMCG_CHARGE_BATCH;
- }
- 
-+static unsigned long calculate_total_high_delay(unsigned int nr_pages,
-+						u64 mem_overage,
-+						u64 swap_overage)
-+{
-+	u64 penalty_jiffies;
-+
-+	penalty_jiffies = calculate_high_delay(nr_pages, mem_overage);
-+	penalty_jiffies += calculate_high_delay(nr_pages, swap_overage);
-+
-+	/*
-+	 * Clamp the max delay per usermode return so as to still keep the
-+	 * application moving forwards and also permit diagnostics, albeit
-+	 * extremely slowly.
-+	 */
-+	return min(penalty_jiffies, MEMCG_MAX_HIGH_DELAY_JIFFIES);
-+}
-+
- /*
-  * Reclaims memory over the high limit. Called directly from
-  * try_charge() (context permitting), as well as from the userland
-@@ -2615,7 +2632,8 @@ static u64 calculate_high_delay(unsigned int nr_pages,
-  */
- void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
- {
--	u64 penalty_jiffies;
-+	u64 mem_overage, swap_overage;
-+	unsigned long penalty_jiffies;
- 	unsigned long pflags;
- 	unsigned long nr_reclaimed;
- 	unsigned int nr_pages = current->memcg_nr_pages_over_high;
-@@ -2655,18 +2673,10 @@ void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
- 	 * memory.high is breached and reclaim is unable to keep up. Throttle
- 	 * allocators proactively to slow down excessive growth.
- 	 */
--	penalty_jiffies = calculate_high_delay(nr_pages,
--					       mem_find_max_overage(memcg));
--
--	penalty_jiffies += calculate_high_delay(nr_pages,
--						swap_find_max_overage(memcg));
--
--	/*
--	 * Clamp the max delay per usermode return so as to still keep the
--	 * application moving forwards and also permit diagnostics, albeit
--	 * extremely slowly.
--	 */
--	penalty_jiffies = min(penalty_jiffies, MEMCG_MAX_HIGH_DELAY_JIFFIES);
-+	mem_overage = mem_find_max_overage(memcg);
-+	swap_overage = swap_find_max_overage(memcg);
-+	penalty_jiffies = calculate_total_high_delay(nr_pages, mem_overage,
-+						     swap_overage);
- 
- 	/*
- 	 * Don't sleep if the amount of jiffies this memcg owes us is so low
-@@ -6515,3 +6525,7 @@ void mem_cgroup_show_protected_memory(struct mem_cgroup *memcg)
- 		K(atomic_long_read(&memcg->memory.children_min_usage)),
- 		K(atomic_long_read(&memcg->memory.children_low_usage)));
- }
-+
-+#if IS_ENABLED(CONFIG_MEMCG_HIGH_KUNIT_TEST)
-+#include "tests/memcg_high_kunit.c"
-+#endif
-diff --git a/mm/tests/memcg_high_kunit.c b/mm/tests/memcg_high_kunit.c
-new file mode 100644
-index 000000000000..404504471bb2
---- /dev/null
-+++ b/mm/tests/memcg_high_kunit.c
-@@ -0,0 +1,35 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+
-+#include <kunit/test.h>
-+
-+static void memcg_high_test_delay_clamp(struct kunit *test)
-+{
-+	u64 overage = calculate_overage(300, 100);
-+
-+	/* 3x high with 1 page of debt gives 4 * HZ before the final clamp. */
-+	KUNIT_EXPECT_EQ(test, calculate_high_delay(1, overage), 4ULL * HZ);
-+	KUNIT_EXPECT_EQ(test, calculate_total_high_delay(1, overage, 0),
-+			MEMCG_MAX_HIGH_DELAY_JIFFIES);
-+}
-+
-+static void memcg_high_test_delay_overflow(struct kunit *test)
-+{
-+	/* max_overage = 2^31 overflows u64 when squared and scaled by HZ. */
-+	u64 overage = calculate_overage(2049, 1);
-+
-+	KUNIT_EXPECT_EQ(test, calculate_high_delay(1, overage),
-+			MEMCG_MAX_HIGH_DELAY_JIFFIES);
-+}
-+
-+static struct kunit_case memcg_high_test_cases[] = {
-+	KUNIT_CASE(memcg_high_test_delay_clamp),
-+	KUNIT_CASE(memcg_high_test_delay_overflow),
-+	{}
-+};
-+
-+static struct kunit_suite memcg_high_test_suite = {
-+	.name = "memcg_high",
-+	.test_cases = memcg_high_test_cases,
-+};
-+
-+kunit_test_suite(memcg_high_test_suite);
+Thanks,
 
----
-base-commit: d48723711bae9b8cdc56719c448ba42fef28cbee
-change-id: 20261205-memcg-high-delay-kunit-1ed76a12e255
-prerequisite-patch-id: c988b28a239bdb0b1d013ff270719205826c3149
-prerequisite-patch-id: d341a7ca8f5f037d70dcee7c7b1572d1a6ad118d
-
-Best regards,
---  
-Alireza Asgari <alireza@asgari.net>
-
+> 
+> Then it needs neither original_i_size nor the round up, as
+> truncate_partial_data_block() is not called at all. It would be better
+> to put 5/6
+> before this one in that case.
+> 
+> Thanks,
+> 
+>>                  filemap_invalidate_unlock(inode->i_mapping);
+>> --
+>> 2.49.0
+>>
+>>
+>>
+>> _______________________________________________
+>> Linux-f2fs-devel mailing list
+>> Linux-f2fs-devel@lists.sourceforge.net
+>> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
 
