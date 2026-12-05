@@ -1,97 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452002;
-	b=uO8pa7ZY7/sXaBYEeOvD70wukDJH5WxM6LZDnpHyfRr/J1Zg8MAdDEYaunYBBIYyKWdP
-	 qwBe81UXgRRb/iVe+tBktFHuFQ7SBiiPi9JOVMQFsdcvU7EB63zt+EnRk+PZWFlUHxAZS
-	 /YUmFr085qr861zp2fGPEJLYPyNIoJ83HbYzfMvXqwHntvsKH+hdnYmSFyY+KPtRwzbyx
-	 HkwshyKRiFwGhbeE46R5vfZXhROdvhkzZqmxKan7YUOEJzTVJKgekryD/AMkwNhZMt7QO
-	 /4uaDVi2NMwomRwuMklL2T2H1iWRlDHokYkemPw3dwboux6WzDVZQymyTlFQUJ506rg==
+	t=1796452145;
+	b=Hbuabn/su3jMCVKBx8Q1xRhpaPtdgybgNlKfj85+Mf1q24xP5l2l4m+Kyq+7St2uoSu7
+	 T/5QEFPgnWQIlTLOiXYm1F5SqjXU0uROgdbMJN0XaF31rm3NYDytDLoXmVFfSmWeKFN+I
+	 nkTJ3H420UoY+1mko9I9eNLDWrs44fdCQxtRCbcTMrs8bNtXZegZGi4rxeHtY84AqQnkr
+	 jS83v94hCbunP22UOhaRiJsgfkZeEWy+umbB08zwQ5gEcb6cGmgH6njWj1KNne352q+Tx
+	 sgvFMKL+vW+rLnF9IYwMoT2FjnvWghW068M5wjJiQk0HlhMtVlNtaWNmC9e53hDj+ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452002;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QupY2lGoIlFnAYpRze7plpQyd6dkpy56gxnJKNW5FqA=;
-	b=Iu05bc6TjSGLp5d0zF0cqzntkH9TlAOT9L6dlpH68yGCydFy6z8PemaX3bS07tm3xMUW
-	 7/Z+QPt7S9lmaRjp4GguLoH1YU+B5GH8y4RnTBXNUgbiqrifk4AaEdkq6T3aEm4DkUhMt
-	 Wq4f0SVI8Yg4zXfEgIOEUhdDeb/D/TNsz2X8LwLfumTZXGaYmGSnWP5baz87FXd88l4rK
-	 3lDi+LVJSIzMhuZzY9Cv/1fayOz9Orowrk93qzMqKF/epG+ssr1PFGjZ5nCJjUKIPmq+l
-	 ksIl5WGBcCOQITJFXsvgB0yA5ECYJsibYFBqWx+cdGu9ntz2giO9z+Aq+WWX8iVkflQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452145;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=1rZMi813NG4h7cuOi/jyHFzCkS+kNHE+JtYDJS1yMLA=;
+	b=im/RQWJudpggONXuorxUyUxaLxKe1NwU9hMs6IHRi847dDHBoQGPldqrtyblM/UyJT5Y
+	 AIDnLbWUe3qDsH8N4ViyghpJ/ucUp7PAHVZ5f3MnZru956vjjQQiHGSpdwqpmq5cz+iPG
+	 zZvuIBj1emxpoE5kKbwSo86mH8u94weQGpyFSsEegjEUFZCiIrI6hrBX3mAhGJ/KQ2KCJ
+	 w30ZrboE8nENqDNJC3e9NE9zisOhwVykT2e2HzOaQWuJLPx+plcjNO5TGx5dNJDFFNdsc
+	 XVxDnw8RlRzCRd+neIXnJRlKXyO1p/X+zKdl/aCoBEeK/aCJBLnc4PBejFIQmXDdnBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kenhou.net;
-	spf=none smtp.mailfrom=kenhou.net;
-	dkim=pass header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tTFQD5DR;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA1F606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:26:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA1F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kenhou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=kenhou.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tTFQD5DR
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f11b4d6484so1924565ad.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:26:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kenhou-net.20260707.gappssmtp.com; s=20260707; t=1796452001; x=1797056801; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QupY2lGoIlFnAYpRze7plpQyd6dkpy56gxnJKNW5FqA=;
-        b=tTFQD5DR11vfDhnUQoaIQoF3qls2jJmDINhMcXA3ekfqh9C5LYN5oSL8pbdbK9ajYl
-         cZt/v99Dbsow8Kr5SoCXbx/QdoNoELiE3iReGZ7HI7VKd8G4zDQFBVhOKMup4Hf8+CPq
-         zFdpwYcCd4ONAdY2ayYW0Y4w/Cno3MhqlOOhxF8+olLjnumnOBoSJgVJmHeTy5GtjIpk
-         w3xGpWhkZwV8K/BRJf0suFiClUrMqd/pwRklzoq7+2nT+Wra0DkccovlrusrK1s3gnBB
-         32tQIecFjCznm3bSjwcV1SgCG3Em1SMtSY6s08ZVx5kRH9BcWxArG+emMfvhymsEtStd
-         YVMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452001; x=1797056801;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QupY2lGoIlFnAYpRze7plpQyd6dkpy56gxnJKNW5FqA=;
-        b=xyrPI+KsBknJGPEQyYiRuW+21F1XIt+mJxFwhVXkvK3ise2cUIFHU6InLDPRaPLOPz
-         9OeH6fVsRWNbdz2cXhkGDvnh2FoLYhG+J6vab6Pe0kyxp1A/9F/Xr49YAF3TJK94/bL0
-         3tzVoc6diddZyA6D8Tn41jy1uRmb7eOhnmDRx9CYyY14h8M4Q2Zd5/4GPKtqza0+mX6R
-         urKS8ek0YOildWtshdeoJfXgNQuhMpz+kzhMqDsRNddhvRdSmtwIks2z4kXP1QEK/ait
-         /JfJi6HQfFHbXkVXn8XShaul07525dIrKrakU7YRUVMWstSuGiHGkShxK+bQzsyaraSS
-         gTiQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0AC3/2BhupWUhUZy1fN4hBFVAO/SP9QAONrLLTIXMaOLUxBKx5QKkcf6Ov39orvx3UURGd5mSbqJdD4o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmc6bd11RK4B+F7Vr00mOTLjIcCS05vr50Z98hCnxHG5Uc6mMF
-	RyP8IV+wlab/FxwRhPQ59puTOSPWyQaORnNvh+kzRT401FoC2i/abj5Hx/gFKXm6RP0=
-X-Gm-Gg: AZFdTZehNP2y0HLmL/J7vx+BZzglHcqSzD6wB1oNRmDTjSzsV74K3/rXMm+gGpPzbLO
-	2nPMmP6kv5FQXivscM6yc8mn+J6k0sn2sMGs2yYNb2HrlE4QzFXhZsx1JnRb7dVZV7Wr4z3btdP
-	x7vqG7MIk5X0bS+tefxPtpmTIfZVINiHaWEBUaK2WynMn1XVo4OZWhs5dKKeQ7bOenJHqjb8S9r
-	/47vUsvqONqk+7LyE6IXoWFwj/c9JT25+aQC+jzE+IEpIDg1koy14vGSK5so0lrZWnkx+7sHNv+
-	M4Nx4t8IB5eYj6lIgcID/PF6/U+GvKSYllzzKcpgHtFqdkaK3T46vZSVUiYmZO4/WN2C17xTz4K
-	M2/o8o1bHdwrO8UqNjSxCyVsyqgtRvB8ypP3d+u8HXipofIwhuEYGRJXSJ6CpcMZl9UM/ulW7xv
-	/qtASYWXg03k5Z3941CzfaPB1LZpo4kVJ/vRqom2NU3X30Az9M9ON2BwjVXk2Ekp6EVR3dHouFn
-	tD3LzAxyjCkKuo6rxI2lLPC0aXBPNSMW00DQJq4lEOGkE5c8qPiNfijnAFzKKN9+ss35DymGMua
-	5a0d1oQdkWUz5vY5b0Vw4VZluTZU0GvUXd1DeLCHYIoF8CjhBLnWolyezwJXKJTh9P6wfipHocg
-	KmAACZqelPYjnDW9IS4PFH+OsAjldSmg1TelQkdZeXdegM6LwgkTLKdUNraisgVKv1KOXTaAtUm
-	GVq2v8
-X-Received: by 2002:a17:90b:2711:b0:3b4:22d:e072 with SMTP id 98e67ed59e1d1-3b612489f37mr2588010a91.5.1796452000618;
-        Fri, 04 Dec 2026 22:26:40 -0800 (PST)
-Received: from kenhou-claw.tailf09bb7.ts.net (p1571063-ipxg05601hiraide.tochigi.ocn.ne.jp. [153.185.50.63])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm12957993a91.6.2026.12.04.22.26.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:26:40 -0800 (PST)
-From: Kenhou Iijima <kenhou@kenhou.net>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	"Derek J . Clark" <derekjohn.clark@gmail.com>
-Cc: Denis Benato <denis.benato@linux.dev>,
-	Zhouwang Huang <honjow311@gmail.com>,
-	Ana Veto <green.koala2979@fastmail.com>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5] HID: hid-msi: Guard against delayed 0x06 MCU ACKs
-Date: Sat,  5 Dec 2026 15:26:37 +0900
-Message-ID: <20261205062637.84074-1-kenhou@kenhou.net>
-X-Mailer: git-send-email 2.56.0
+	dmarc=pass header.from=hygon.cn;
+	spf=pass smtp.mailfrom=hygon.cn;
+	arc=none smtp.remote-ip=101.204.27.37
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9FD1F606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:29:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FD1F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
+Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jhJNR0ZGbzVcBC;
+	Sat,  5 Dec 2026 14:28:55 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jhJNN4gcKzVcB7;
+	Sat,  5 Dec 2026 14:28:52 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 64C5B30D4E93;
+	Sat,  5 Dec 2026 14:27:22 +0800 (CST)
+Received: from qiuzhiteng-2U-Workstation.hygon.cn (172.25.64.90) by
+ cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.1544.36; Sat, 5 Dec 2026 14:28:52 +0800
+From: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>
+CC: Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn
+	<joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, Gregory Price
+	<gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>, Xin Hao
+	<xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, Yuan
+ Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>, Jianyong Wu
+	<wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>, Yibin Liu
+	<liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>, <linux-mm@kvack.org>,
+	<linux-kernel@vger.kernel.org>, Zhiteng Qiu <qiuzhiteng@hygon.cn>
+Subject: [PATCH v6] mm/migrate: don't batch the TLB flush when there is nothing to batch
+Date: Sat, 5 Dec 2026 14:28:46 +0800
+Message-ID: <20261205062847.2517357-1-qiuzhiteng@hygon.cn>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,456 +66,278 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: cncheex05.Hygon.cn (172.23.18.115) To cncheex04.Hygon.cn
+ (172.23.18.114)
 
-On the MSI Claw handhelds (e.g. 0db0:1901, Claw 8 AI+ fw 2.30 and Claw
-A8 fw 3.13), some timeout-0 commands answer with generic 0x06 ACKs whose
-count and timing vary across commands and firmware versions:
-- SYNC_TO_ROM (0x22) emits an immediate ACK (~4 ms) plus a flash
-  commit ACK ~515-566 ms later on firmware 2.30, or only a single
-  commit ACK at the same offset (observed intermittently on 2.30 and
-  consistently on 3.13); back-to-back SYNC_TO_ROMs within a single
-  commit window can also coalesce into one reply.
-- SWITCH_MODE (0x24) can answer with a second ACK ~13.5-21.5 ms after
-  the command (~4-8 ms after the first), though a follow-up command
-  such as READ_GAMEPAD_MODE or another SWITCH_MODE immediately
-  afterwards suppresses that second ACK.
-- If a timeout-0 command such as SWITCH_MODE is issued while
-  SYNC_TO_ROM is committing to flash, the MCU queues its 0x06 ACKs
-  behind the flash commit and emits them in a ~16 ms burst right after
-  the commit ACK.
+NUMA balancing migrates one folio at a time, but since commit
+7e12beb8ca2a ("migrate_pages: batch flushing TLB") it still unmaps with
+TTU_BATCH_FLUSH like any other MIGRATE_ASYNC migration.  When the batch
+holds one small folio mapped only once, there is nothing to batch, and
+the batched unmap can leave mm->tlb_flush_batched pending, so the NUMA
+scanner's next change_pte_range() can call flush_tlb_mm() before
+changing the PTE table.  With migrations running concurrently, that
+state keeps being refilled, and on this workload the scanner often
+flushes the whole mm as it walks the PTE tables.
 
-Two bugs occur in CLAW_COMMAND_TYPE_ACK when these delayed 0x06 packets
-arrive after timeout-0 returns:
-1. waiting_cmd only ignores 0x06 when it equals CLAW_COMMAND_TYPE_NONE.
-   If a delayed 0x06 arrives during a read command (e.g.
-   READ_GAMEPAD_MODE after an RGB update), it completes send_cmd_complete
-   early without parsing the read reply, returning stale cached data.
-   Expected delayed ACKs also emit "Got unexpected ACK from MCU" at
-   dev_warn level.
-2. If a subsequent WRITE_PROFILE_DATA (0x21) executes inside the delayed
-   ACK window of an earlier SYNC_TO_ROM, SWITCH_MODE, or post-commit
-   queued ACK burst, the leftover 0x06 matches waiting_cmd ==
-   WRITE_PROFILE_DATA and completes the new write prematurely.
+This slows scanning and keeps mm->tlb_flush_pending raised longer.  On
+x86, a migration that unmaps a PROT_NONE PTE while mm->tlb_flush_pending
+is set gets true from pte_accessible() and needs a flush too.  Without
+INVLPGB, the resulting arch_tlbbatch_flush() is a full flush.  The two
+feed each other.  In one run, 33% of the migrations overlapped a scan
+pass, although passes covered only 9% of the time.
 
-Fix both parts without relying on fragile ACK counting:
-- Complete send_cmd_complete on a generic 0x06 ACK only while
-  waiting_cmd == CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA, and downgrade
-  leftover 0x06 messages to dev_dbg including waiting_cmd.
-- Track a 35 ms 0x06 quiet window (ack_quiet_until) for non-SYNC_TO_ROM
-  timeout-0 commands and track the SYNC_TO_ROM commit window (700 ms
-  fallback, 100 ms minimum commit threshold) via rom_sync_until,
-  waking waiters through a shared waitqueue (ack_waitq). Wait for
-  active windows only before issuing WRITE_PROFILE_DATA (serialized
-  with SYNC_TO_ROM by rom_mutex) so reads and SWITCH_MODE stay
-  unblocked.
-- Run both waits outside cfg_mutex first so uncontended profile writes
-  never delay concurrent readers; bound each wait to the remainder
-  observed on entry and re-check ack_quiet_until once after acquiring
-  cfg_mutex so a concurrent SWITCH_MODE or RESET_DEVICE can neither
-  race past the quiet window nor starve WRITE_PROFILE_DATA. When a
-  commit-window 0x06 arrives outside an active TX quiet window, mark
-  the ROM sync settled, open a 35 ms quiet window to absorb any queued
-  timeout-0 ACK burst, and wake ack_waitq.
-- Clear and wake both windows via claw_clear_ack_windows() (taking only
-  cmd_lock): in claw_remove(), clear before removing sysfs/LED
-  attributes and before and after cancelling rgb_queue; in
-  claw_suspend(), clear after cancelling delayed work, both before and
-  under cfg_mutex.
+The bare-metal benchmark compared the baseline with v5 on a two-socket
+Hygon 7447V (384 logical CPUs, 12 NUMA nodes).  Both kernels used the
+same v7.4-rc4-based mm-unstable tree and the same two Hygon die and LLC
+topology fixes.  The benchmark combined pointer chasing and allocations
+across 384 threads on a 120 GiB anonymous working set backed by 4 KiB
+pages.  For each seed, both kernels ran for 180 seconds with NUMA
+balancing on and 180 seconds with it off.  The throughput and interrupt
+counts below were measured with v5.  Validation of v6 used a two-node
+KVM guest.
 
-Since every 0x06 packet is identical on the wire, a delayed reply that
-lands after the 100 ms commit threshold is indistinguishable from the
-real commit ACK. The 35 ms quiet window opened on such a reply covers
-the observed queued-ACK burst, though this remains a heuristic without
-firmware support.
+             Throughput (million operations/s)       TLB IRQs/migrated page
+             balancing on       balancing off           balancing on
+  seed       base        v5      base        v5          base        v5
+  1013      17.41     27.88     26.85     26.98         207.5      29.8
+  1019      18.46     29.12     26.60     27.08         199.7      26.1
+  1021      25.57     28.33     27.08     26.85         181.0      29.1
 
-Note that back-to-back WRITE_PROFILE_DATA stores after SYNC_TO_ROM now
-wait typically ~515-566 ms (up to the 700 ms fallback if no commit ACK
-is seen) for the flash commit window to settle instead of risking
-premature completion; reads and mode switches do not queue behind
-uncontended writes and no writes are dropped.
+With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
+across the three seeds.  With balancing off, the changes were +0.5%,
++1.8% and -0.8%.  The last two columns divide the system-wide increase
+in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
+in numa_pages_migrated in /proc/vmstat over the same run.
 
-Fixes: a9517958e828 ("HID: hid-msi: Add MSI Claw configuration driver")
-Reported-by: Derek J. Clark <derekjohn.clark@gmail.com>
-Link: https://lore.kernel.org/r/20261201012506.2313913-1-derekjohn.clark@gmail.com
-Signed-off-by: Kenhou Iijima <kenhou@kenhou.net>
+Let migrate_pages_batch() choose the unmap flags for asynchronous
+migration.  If the current task already has a pending batched unmap
+flush, keep TTU_BATCH_FLUSH for the tail so it can merge with that flush.
+The pending state belongs to the task and may cover another mm.  Rmap
+sets current->tlb_ubc.flush_required after arch_tlbbatch_add_pending(),
+and try_to_unmap_flush() clears it after completing the batch.  When
+nothing is pending and only one small folio remains, omit TTU_BATCH_FLUSH
+if folio_maybe_mapped_shared() is false.  In that case,
+try_to_migrate_one() uses ptep_clear_flush() for a present PTE.
+Large folios keep their existing behavior.  For PMD-mapped THPs,
+set_pmd_migration_entry() flushes regardless of TTU_BATCH_FLUSH.
+
+Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
+Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
 ---
-Changes in v5 (since v4):
-- Snapshot jiffies into a single `now` value and pass it into
-  claw_ack_window_remaining() so the expiry check and remainder
-  subtraction cannot observe two different volatile reads (Derek).
-- Replace rom_sync_complete and the cfg_mutex-held msleep_interruptible()
-  quiet-window loop with a shared waitqueue (ack_waitq) and run both
-  waits in claw_hw_output_report() before acquiring cfg_mutex so
-  uncontended profile writes never delay concurrent readers; bound each
-  claw_wait_ack_window() call to the remainder observed on entry and
-  re-check ack_quiet_until once under cfg_mutex so concurrent
-  SWITCH_MODE or RESET_DEVICE commands can neither race past the quiet
-  window, race with completion reinitialization, nor starve
-  WRITE_PROFILE_DATA (Derek).
-- Call claw_clear_ack_windows() (taking only cmd_lock and waking
-  ack_waitq) before removing sysfs/LED attributes and before and after
-  cancelling rgb_queue in claw_remove(), and both before and under
-  cfg_mutex after cancelling delayed work in claw_suspend(), so active
-  window waiters wake without holding rom_mutex or cfg_mutex (Derek).
-- On a failed timeout-0 transmission, restore any still-live inherited
-  ROM-sync or quiet window without clobbering a concurrent clear or
-  newer IRQ-armed window, comment the "+1 jiffy" deadline rounding, and
-  include <linux/lockdep.h> and <linux/wait.h> explicitly.
-- Update the commit message with Derek's firmware 3.13 measurements on
-  the Claw A8 and rapid SWITCH_MODE behavior, switch Closes: to Link:,
-  and note the post-100 ms stray-reply heuristic limitation.
-- Link to v4: https://lore.kernel.org/r/20261201164931.12935-1-kenhou@kenhou.net
+Changes in v6:
+ - Indent the continuation lines of folio_migrate_ttu_flags() with two
+   tabs, as David requested.
+ - Sashiko's review of v5 pointed out that writeback can stop migration
+   after flush_deferred has been set but before rmap registers a flush.
+   Follow its suggestion to query current->tlb_ubc.flush_required.
+   https://lore.kernel.org/r/sashiko-outbox-250401@kernel.org
+ - The final comparison used a two-node, 8-vCPU KVM guest.  Each case
+   below compares one v5 trace with one v6 trace.
+   * Writeback: each kernel ran 200 attempts.  The verdict uses the
+     first asynchronous batch (seq=1) from each kernel.  Its first
+     folio returned -EBUSY without registering a flush.  v5 deferred
+     the PTE flush for the second, privately mapped 4 KiB page.  v6
+     flushed it directly and left no task flush pending.  The second
+     page reached node 1 with its contents intact on both kernels.
+     move_pages() later retried the first page synchronously, so its
+     final per-page status includes that retry.
+   * Eight-page batch: each kernel ran one batch.  At least one of the
+     first seven pages registered a flush.  When only the eighth page
+     remained, both kernels still had a flush pending, deferred that
+     page's PTE flush, and cleared the pending state at batch end.
+     All eight pages reached node 1 with their contents intact.
+ - v5: https://lore.kernel.org/r/20261203181741.2318590-1-qiuzhiteng@hygon.cn
 
- drivers/hid/hid-msi.c | 227 +++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 225 insertions(+), 2 deletions(-)
+Changes in v5:
+ - Incorporated Andrew Morton's fix to v4, following David
+   Hildenbrand's review. Pass the current list to folio_migrate_ttu_flags()
+   and explain each batching condition next to its check.
+ - Rebased on mm-unstable e685fdf67323. migrate_pages_batch() now moves
+   source folios from the input list to pending_folios as it allocates
+   destinations. The unmap loop walks new_folios, so check that list
+   when deciding whether the current folio is the last one.
+ - Track flush_deferred throughout the batch, including retry passes.
+   A singular new_folios list says nothing about earlier folios. If a
+   mapped folio was selected for a batched flush, keep batching the
+   tail so it can share any flush the earlier unmap queued. Unmapped
+   folios do not set the flag, so the sole mapped tail of a split THP
+   can still take the direct path.
+ - The batching decision changed since v4, so please review it afresh.
 
-diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-index 23d731f700..611cd224f3 100644
---- a/drivers/hid/hid-msi.c
-+++ b/drivers/hid/hid-msi.c
-@@ -21,9 +21,11 @@
- #include <linux/delay.h>
- #include <linux/device.h>
- #include <linux/hid.h>
-+#include <linux/jiffies.h>
- #include <linux/kobject.h>
- #include <linux/led-class-multicolor.h>
- #include <linux/leds.h>
-+#include <linux/lockdep.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/pm.h>
-@@ -32,6 +34,7 @@
- #include <linux/types.h>
- #include <linux/unaligned.h>
- #include <linux/usb.h>
-+#include <linux/wait.h>
- #include <linux/workqueue.h>
+Changes in v4:
+ - Compute the try_to_migrate() flags in migrate_pages_batch() with a
+   helper and pass them to migrate_folio_unmap() instead of a bool, as
+   suggested by David.
+ - Go back to v2's check, limited to small folios, using
+   folio_maybe_mapped_shared() as Zi suggested.  folio_mapcount() would
+   stop being a good hint for large folios once try_to_unmap() batches
+   them better (David).
+ - Shorter comment (Zi).
+
+Changes in v3:
+ - Use folio_mapcount() for the check, as Ying suggested.
+ - Cut the changelog down.
+
+Changes in v2:
+ - Pass the try_to_migrate() flags directly and use single_folio in
+   the VM_WARN_ON_ONCE(), as suggested by Ying.
+ - Rewrote the changelog after looking into why b99a342d4f11 does not
+   avoid the flush here.
+
+v4: https://lore.kernel.org/r/20261112010357.2739389-1-qiuzhiteng@hygon.cn
+v3: https://lore.kernel.org/r/20261109122915.2150586-1-qiuzhiteng@hygon.cn
+v2: https://lore.kernel.org/r/20261107143456.1590658-1-qiuzhiteng@hygon.cn
+v1: https://lore.kernel.org/r/20261106041628.1177963-1-qiuzhiteng@hygon.cn
+
+Earlier measurements on v7.3, on x86 without INVLPGB, used the v4 check:
+
+                                     v7.3          patched
+  throughput loss from balancing     13.0-16.5%    0.5-6.3%
+  TLB interrupts per migrated page   202-210       12.7-13.6
+  average scanner mmu_gather time    ~90 ms        ~6.7 ms
+
+The mmu_gather times were measured in separate instrumented runs.
+
+On mm-new with v4, three balancing on/off pairs gave a 1.9-2.9%
+loss and 13.2-14.6 TLB interrupts per migrated page.
+
+In a KVM guest with 192 vCPUs and a 60 GiB working set, v5 throughput
+with balancing on changed by -6.6%, -0.1% and +5.5% for the same
+three seeds.  The median change was -0.1%.  In the baseline pilot,
+the two runs with balancing on differed by 4.5% of their mean.
+
+The baseline and v5 were also tested with identical instrumentation
+in an 8-vCPU, 8 GiB KVM guest with two NUMA nodes.
+
+ - When move_pages() migrated one private 4 KiB page, the baseline
+   deferred the PTE flush.  Later, flush_tlb_batched_pending() flushed
+   the whole mm.  The trace identified the mm but did not record the
+   caller.  The patched kernel used ptep_clear_flush() on that PTE.
+ - After a forced 2 MiB THP split, only the last of 512 sub-folios was
+   still mapped.  The baseline deferred its PTE flush, while the
+   patched kernel flushed it directly.
+ - Both kernels selected TTU_BATCH_FLUSH for all eight privately
+   mapped folios in one batch, including the last folio.
+ - Both kernels selected TTU_BATCH_FLUSH for an intact 2 MiB THP.
+   The PTE-level probe did not fire in this test.
+
+During v5 testing, a 60-second CONFIG_DEBUG_VM stress test raced NUMA
+balancing with fork(), MADV_DONTNEED and move_pages().  Its data
+checks passed on the baseline and v5.
+
+In separate two-node guest tests, the baseline and v5 each passed all
+six mm migration selftests and all 14 available LTP move_pages and
+migrate_pages test programs.  On v6, the uninstrumented kernel passed
+the custom single-page smoke test (p13a_single) and all six mm migration
+selftests.
+
+No Fixes: tag, as this is a performance trade-off that has been there
+since v6.3 and nobody has reported it as a regression.  Happy to add
+one if you think it should have one.
+
+ mm/internal.h | 10 ++++++++++
+ mm/migrate.c  | 40 +++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 47 insertions(+), 3 deletions(-)
+
+diff --git a/mm/internal.h b/mm/internal.h
+index 8942e5774..6969b8796 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -1241,6 +1241,16 @@ static inline void flush_tlb_batched_pending(struct mm_struct *mm)
+ }
+ #endif /* CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH */
  
- #include "hid-ids.h"
-@@ -332,6 +335,12 @@ struct claw_drvdata {
- 	enum claw_profile_ack_pending profile_pending;
- 	struct completion orphan_ack_complete;
- 	struct completion send_cmd_complete;
-+	wait_queue_head_t ack_waitq;
-+	unsigned long rom_sync_min_ack; /* earliest jiffies for commit ACK */
-+	unsigned long rom_sync_until; /* SYNC_TO_ROM delayed ACK deadline */
-+	unsigned long ack_quiet_until; /* quiet deadline before profile write */
-+	bool rom_sync_pending; /* guarded by cmd_lock */
-+	bool ack_quiet_pending; /* guarded by cmd_lock */
- 	struct delayed_work cfg_resume;
- 	struct delayed_work cfg_setup;
- 	spinlock_t registration_lock; /* Lock for registration read/write */
-@@ -486,10 +495,36 @@ static int claw_profile_event(struct claw_drvdata *drvdata, struct claw_command_
- 	return 0;
++/* Does the current task have a batched unmap flush to complete? */
++static inline bool try_to_unmap_flush_pending(void)
++{
++#ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
++	return current->tlb_ubc.flush_required;
++#else
++	return false;
++#endif
++}
++
+ extern const struct trace_print_flags pageflag_names[];
+ extern const struct trace_print_flags vmaflag_names[];
+ extern const struct trace_print_flags gfpflag_names[];
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 96b66a272..89a0892d0 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1229,9 +1229,39 @@ static void migrate_folio_done(struct folio *src,
+ 		folio_put(src);
  }
  
-+static unsigned long claw_ack_window_remaining(struct claw_drvdata *drvdata,
-+					       bool *pending, unsigned long until,
-+					       unsigned long now)
++static enum ttu_flags folio_migrate_ttu_flags(struct folio *folio,
++		enum migrate_mode mode,
++		struct list_head *new_folios)
 +{
-+	lockdep_assert_held(&drvdata->cmd_lock);
-+
-+	if (!*pending)
++	if (mode != MIGRATE_ASYNC)
 +		return 0;
 +
-+	if (time_before(now, until))
-+		return until - now;
++	/*
++	 * Keep batching the tail if the current task already has a batched
++	 * unmap flush to complete, possibly for another mm.
++	 */
++	if (try_to_unmap_flush_pending())
++		return TTU_BATCH_FLUSH;
 +
-+	*pending = false;
-+	return 0;
-+}
++	/* A batch with multiple folios can benefit from a batched flush. */
++	if (!list_is_singular(new_folios))
++		return TTU_BATCH_FLUSH;
 +
-+static void claw_clear_ack_windows(struct claw_drvdata *drvdata)
-+{
-+	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock) {
-+		drvdata->rom_sync_pending = false;
-+		drvdata->ack_quiet_pending = false;
-+		wake_up_all(&drvdata->ack_waitq);
-+	}
-+}
++	/* Keep the existing flush behavior for large folios. */
++	if (folio_test_large(folio))
++		return TTU_BATCH_FLUSH;
 +
- static int claw_raw_event(struct claw_drvdata *drvdata, struct hid_report *report,
- 			  u8 *data, int size)
- {
- 	struct claw_command_report *cmd_rep;
-+	unsigned long now;
- 	int ret = 0;
- 
- 	if (size != CLAW_PACKET_SIZE)
-@@ -525,14 +560,45 @@ static int claw_raw_event(struct claw_drvdata *drvdata, struct hid_report *repor
- 
- 		break;
- 	case CLAW_COMMAND_TYPE_ACK:
-+		/*
-+		 * SYNC_TO_ROM can emit an immediate ACK (~4 ms) and a flash
-+		 * commit ACK (~515-566 ms), or only the commit ACK. Once a
-+		 * commit-window 0x06 arrives outside an active TX quiet
-+		 * window, mark the ROM sync settled and open a 35 ms quiet
-+		 * window to absorb any timeout-0 ACKs (e.g. SWITCH_MODE)
-+		 * that the MCU queued behind the flash commit.
-+		 */
-+		now = jiffies;
-+		if (!claw_ack_window_remaining(drvdata,
-+					       &drvdata->ack_quiet_pending,
-+					       drvdata->ack_quiet_until, now) &&
-+		    drvdata->rom_sync_pending &&
-+		    time_after_eq(now, drvdata->rom_sync_min_ack)) {
-+			drvdata->rom_sync_pending = false;
-+			/* +1 jiffy so the window never expires early */
-+			drvdata->ack_quiet_until = now + msecs_to_jiffies(35) + 1;
-+			drvdata->ack_quiet_pending = true;
-+			wake_up_all(&drvdata->ack_waitq);
-+		}
-+
- 		if (drvdata->orphan_ack_pending) {
- 			drvdata->orphan_ack_pending = false;
- 			complete(&drvdata->orphan_ack_complete);
- 			break;
- 		}
- 
--		if (drvdata->waiting_cmd == CLAW_COMMAND_TYPE_NONE) {
--			dev_warn(&drvdata->hdev->dev, "Got unexpected ACK from MCU, ignoring\n");
-+		if (drvdata->waiting_cmd != CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA) {
-+			/*
-+			 * Only WRITE_PROFILE_DATA waits for a generic 0x06 ACK;
-+			 * reads wait for their own ACK command type. Delayed
-+			 * 0x06 ACKs from SYNC_TO_ROM (~515-566 ms) or
-+			 * SWITCH_MODE (~13.5-21.5 ms) arrive after timeout-0
-+			 * returns and must not complete an in-flight read
-+			 * early.
-+			 */
-+			dev_dbg(&drvdata->hdev->dev,
-+				"Got unexpected ACK from MCU, ignoring (waiting CMD: %x)\n",
-+				drvdata->waiting_cmd);
- 			break;
- 		}
- 
-@@ -562,6 +628,44 @@ static int msi_raw_event(struct hid_device *hdev, struct hid_report *report,
- 	return claw_raw_event(drvdata, report, data, size);
- }
- 
-+static bool claw_ack_window_done(struct claw_drvdata *drvdata,
-+				 bool *pending, unsigned long *until)
-+{
-+	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
-+		return !claw_ack_window_remaining(drvdata, pending,
-+						  *until, jiffies);
-+}
-+
-+/*
-+ * Wait at most once for the window remainder observed on entry. Callers
-+ * holding the serializing mutex (rom_mutex for rom_sync, cfg_mutex +
-+ * rom_mutex for the final ack_quiet check) cannot see the window re-armed
-+ * while sleeping; the opportunistic pre-cfg_mutex ack_quiet check must not
-+ * chase re-arms or continuous SWITCH_MODE stores could starve the writer.
-+ */
-+static int claw_wait_ack_window(struct claw_drvdata *drvdata,
-+				bool *pending, unsigned long *until)
-+{
-+	unsigned long remaining;
-+	long wret;
-+
-+	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
-+		remaining = claw_ack_window_remaining(drvdata, pending,
-+						      *until, jiffies);
-+	if (!remaining)
-+		return 0;
-+
-+	wret = wait_event_interruptible_timeout(drvdata->ack_waitq,
-+						claw_ack_window_done(drvdata,
-+								     pending,
-+								     until),
-+						remaining);
-+	if (wret < 0)
-+		return wret;
++	/* A shared mapping can have more than one PTE to flush. */
++	if (folio_maybe_mapped_shared(folio))
++		return TTU_BATCH_FLUSH;
 +
 +	return 0;
 +}
 +
- /* Caller must hold drvdata->cfg_mutex. */
- static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- 				   size_t len, unsigned int timeout)
-@@ -569,7 +673,12 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- 	unsigned char *dmabuf __free(kfree) = NULL;
- 	u8 header[] = { CLAW_OUTPUT_REPORT_ID, 0, 0, 0x3c, index };
- 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
-+	unsigned long prev_rom_min_ack = 0, prev_rom_until = 0;
-+	unsigned long prev_quiet_until = 0, quiet_deadline = 0;
- 	size_t header_size = ARRAY_SIZE(header);
-+	unsigned long rom_deadline = 0;
-+	bool prev_quiet_pending = false;
-+	bool prev_rom_pending = false;
- 	bool orphaned;
- 	int ret;
- 
-@@ -604,9 +713,40 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- 			drvdata->waiting_cmd = index;
- 			drvdata->cmd_status = -ETIMEDOUT;
- 		} else {
-+			unsigned long now = jiffies;
-+
- 			reinit_completion(&drvdata->orphan_ack_complete);
- 			drvdata->waiting_cmd = CLAW_COMMAND_TYPE_NONE;
- 			drvdata->orphan_ack_pending = true;
-+			if (index == CLAW_COMMAND_TYPE_SYNC_TO_ROM) {
-+				bool *rp = &drvdata->rom_sync_pending;
-+
-+				prev_rom_pending =
-+					claw_ack_window_remaining(drvdata, rp,
-+								  drvdata->rom_sync_until,
-+								  now) != 0;
-+				prev_rom_min_ack = drvdata->rom_sync_min_ack;
-+				prev_rom_until = drvdata->rom_sync_until;
-+				/* +1 jiffy so the window never expires early */
-+				rom_deadline = now + msecs_to_jiffies(700) + 1;
-+				drvdata->rom_sync_min_ack = now + msecs_to_jiffies(100);
-+				drvdata->rom_sync_until = rom_deadline;
-+				drvdata->rom_sync_pending = true;
-+			} else {
-+				/* +1 jiffy so the window never expires early */
-+				unsigned long deadline = now + msecs_to_jiffies(35) + 1;
-+				bool *qp = &drvdata->ack_quiet_pending;
-+
-+				prev_quiet_pending =
-+					claw_ack_window_remaining(drvdata, qp,
-+								  drvdata->ack_quiet_until,
-+								  now) != 0;
-+				prev_quiet_until = drvdata->ack_quiet_until;
-+				if (!prev_quiet_pending || time_after(deadline, prev_quiet_until))
-+					drvdata->ack_quiet_until = deadline;
-+				quiet_deadline = drvdata->ack_quiet_until;
-+				drvdata->ack_quiet_pending = true;
-+			}
- 		}
- 	}
- 
-@@ -640,6 +780,33 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- 	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock) {
- 		drvdata->waiting_cmd = CLAW_COMMAND_TYPE_NONE;
- 		drvdata->orphan_ack_pending = false;
-+		if (!timeout) {
-+			if (index == CLAW_COMMAND_TYPE_SYNC_TO_ROM) {
-+				if (drvdata->rom_sync_pending &&
-+				    drvdata->rom_sync_until == rom_deadline) {
-+					drvdata->rom_sync_min_ack = prev_rom_min_ack;
-+					drvdata->rom_sync_until = prev_rom_until;
-+					if (!claw_ack_window_remaining(drvdata,
-+								       &prev_rom_pending,
-+								       prev_rom_until,
-+								       jiffies)) {
-+						drvdata->rom_sync_pending = false;
-+						wake_up_all(&drvdata->ack_waitq);
-+					}
-+				}
-+			} else if (drvdata->ack_quiet_pending &&
-+				   drvdata->ack_quiet_until == quiet_deadline) {
-+				/* Restore the quiet window this command inherited. */
-+				drvdata->ack_quiet_until = prev_quiet_until;
-+				if (!claw_ack_window_remaining(drvdata,
-+							       &prev_quiet_pending,
-+							       prev_quiet_until,
-+							       jiffies)) {
-+					drvdata->ack_quiet_pending = false;
-+					wake_up_all(&drvdata->ack_waitq);
-+				}
-+			}
-+		}
- 	}
- 	return ret;
- }
-@@ -648,6 +815,46 @@ static int claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- 				 size_t len, unsigned int timeout)
+ /* Obtain the lock on page, remove all ptes. */
+ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
+-		enum migrate_mode mode, struct list_head *ret)
++		enum migrate_mode mode, enum ttu_flags ttu,
++		struct list_head *ret)
  {
- 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
-+	int ret;
-+
-+	if (index == CLAW_COMMAND_TYPE_SYNC_TO_ROM)
-+		lockdep_assert_held(&drvdata->rom_mutex);
-+
-+	/*
-+	 * Drain any pending SYNC_TO_ROM flash-commit ACK window (~515-566 ms)
-+	 * outside cfg_mutex before issuing WRITE_PROFILE_DATA, so reads and
-+	 * mode switches never queue behind the flash commit. Callers of
-+	 * WRITE_PROFILE_DATA and SYNC_TO_ROM hold rom_mutex, so no new
-+	 * SYNC_TO_ROM can re-arm rom_sync_until while waiting here.
-+	 *
-+	 * Then wait for any 35 ms 0x06 quiet window (from SWITCH_MODE,
-+	 * RESET_DEVICE, or a post-commit queued ACK burst) outside cfg_mutex
-+	 * first so uncontended writes never delay concurrent readers; if
-+	 * another command armed a fresh quiet window before we acquired
-+	 * cfg_mutex, finish that bounded <= 35 ms wait under cfg_mutex so
-+	 * continuous mode switches cannot starve WRITE_PROFILE_DATA.
-+	 */
-+	if (index == CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA) {
-+		lockdep_assert_held(&drvdata->rom_mutex);
-+
-+		ret = claw_wait_ack_window(drvdata, &drvdata->rom_sync_pending,
-+					   &drvdata->rom_sync_until);
-+		if (ret)
-+			return ret;
-+
-+		ret = claw_wait_ack_window(drvdata, &drvdata->ack_quiet_pending,
-+					   &drvdata->ack_quiet_until);
-+		if (ret)
-+			return ret;
-+
-+		guard(mutex)(&drvdata->cfg_mutex);
-+		ret = claw_wait_ack_window(drvdata, &drvdata->ack_quiet_pending,
-+					   &drvdata->ack_quiet_until);
-+		if (ret)
-+			return ret;
-+
-+		return __claw_hw_output_report(hdev, index, data, len, timeout);
-+	}
- 
- 	guard(mutex)(&drvdata->cfg_mutex);
- 	return __claw_hw_output_report(hdev, index, data, len, timeout);
-@@ -1868,6 +2075,7 @@ static int claw_probe(struct hid_device *hdev, u8 ep)
- 	spin_lock_init(&drvdata->rumble_lock);
- 	init_completion(&drvdata->orphan_ack_complete);
- 	init_completion(&drvdata->send_cmd_complete);
-+	init_waitqueue_head(&drvdata->ack_waitq);
- 	INIT_DELAYED_WORK(&drvdata->cfg_resume, &cfg_resume_fn);
- 	INIT_DELAYED_WORK(&drvdata->cfg_setup, &cfg_setup_fn);
- 	INIT_DELAYED_WORK(&drvdata->rgb_queue, &claw_rgb_queue_fn);
-@@ -1946,6 +2154,8 @@ static void claw_remove(struct hid_device *hdev)
- 		smp_store_release(&drvdata->rgb_registered, false);
+ 	int rc = -EAGAIN;
+ 	int old_folio_state = 0;
+@@ -1345,7 +1375,7 @@ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
+ 		/* Establish migration ptes */
+ 		VM_BUG_ON_FOLIO(folio_test_anon(src) &&
+ 			       !folio_test_ksm(src) && !anon_vma, src);
+-		try_to_migrate(src, mode == MIGRATE_ASYNC ? TTU_BATCH_FLUSH : 0);
++		try_to_migrate(src, ttu);
+ 		old_folio_state |= FOLIO_WAS_MAPPED;
  	}
  
-+	claw_clear_ack_windows(drvdata);
-+
- 	if (gp_registered)
- 		device_remove_group(&hdev->dev, &claw_gamepad_attr_group);
+@@ -1858,6 +1888,7 @@ static int migrate_pages_batch(struct list_head *from,
+ 	LIST_HEAD(unmap_folios);
+ 	LIST_HEAD(dst_folios);
+ 	bool nosplit = (reason == MR_NUMA_MISPLACED);
++	enum ttu_flags ttu;
  
-@@ -1953,7 +2163,11 @@ static void claw_remove(struct hid_device *hdev)
- 		device_remove_group(drvdata->led_mc.led_cdev.dev, &claw_rgb_attr_group);
- 		led_classdev_multicolor_unregister(&drvdata->led_mc);
- 	}
-+
-+	/* Wake rgb_queue as well if a draining sysfs store re-armed a window. */
-+	claw_clear_ack_windows(drvdata);
- 	cancel_delayed_work_sync(&drvdata->rgb_queue);
-+	claw_clear_ack_windows(drvdata);
+ 	VM_WARN_ON_ONCE(mode != MIGRATE_ASYNC &&
+ 			!list_empty(from) && !list_is_singular(from));
+@@ -2020,7 +2051,10 @@ static int migrate_pages_batch(struct list_head *from,
  
- 	hid_hw_close(hdev);
- }
-@@ -2016,6 +2230,15 @@ static int claw_suspend(struct hid_device *hdev)
- 	cancel_delayed_work_sync(&drvdata->cfg_setup);
- 	cancel_delayed_work_sync(&drvdata->rgb_queue);
+ 			cond_resched_tasks_rcu_qs();
  
-+	/*
-+	 * Delayed ACKs across suspend will not arrive after resume. Clear
-+	 * windows before taking cfg_mutex so any active window waiter wakes
-+	 * first, then clear again under cfg_mutex.
-+	 */
-+	claw_clear_ack_windows(drvdata);
-+	scoped_guard(mutex, &drvdata->cfg_mutex)
-+		claw_clear_ack_windows(drvdata);
-+
- 	return 0;
- }
- 
+-			rc = migrate_folio_unmap(folio, dst, mode, ret_folios);
++			ttu = folio_migrate_ttu_flags(folio, mode,
++						      &new_folios);
++			rc = migrate_folio_unmap(folio, dst, mode, ttu,
++						 ret_folios);
+ 			/*
+ 			 * The rules are:
+ 			 *	0: folio will be put on unmap_folios list,
+
+base-commit: e685fdf67323bade713c5f81015eda5094b3261b
 -- 
-2.56.0
+2.51.0
+
 
