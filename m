@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453245;
-	b=zgwROLbBYkQv7/KwPYy5i/H+m4x6ZpuqJbXP2eB9hdagck9riWthoVOqbSCSsTNNamhP
-	 6AZyA7HLNHJ2U3JgkU2WRHP+uld3WJBFs0YgaeoMgoo27fMratJhNG0os8jC//V6TmkD2
-	 lN+7a9GNkBL8O5BKLtH+nrxkL82DyzTRKBCr1noq0Gfp206VIAuOZPQiJaK08chBrQwIJ
-	 jnRwO5Mbn88eHolAu3Yb8qZh9dXAnSKDq81zkJmUeZ1ADBiU64yWlz+QWfou0ezW6WUl0
-	 2MFdcdf+FcB4zpr4bGDWa0DP8PoDvMprcsFUVqK0E/4Y3dK8PEC5xGAF5xMQboNaf9w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453245;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=3XSM1CaHDmDl/3Tew0fwFNyfKb6+WP891wQP8mS8jLw=;
-	b=OUwhkqAY9hwlVMX173PoD/vItbFDF4/6KXq455Qneiy1oWRgysSNb+ABpX0hc/1QwBgs
-	 JSQP6TYBesqG2vN/bCA9srGo93hDpl1hwNVrc8SWTjFQLPe/0JpYKzMmlQUItUe10sePh
-	 E3E7nG75/9fYaXCcNo1w0PS7eXOcp0f5olW+IBfRxfR8wxPS4iv6qRQwTTvNExMBthpat
-	 hi+hQ7e7V3ahk8Yil4fQr93G+DBdkN6vylpkb8E/F/4V46I4Kosz9YdsgTM9cx8ev62AU
-	 WjI0PQfnXac9HPLm8r98MK898kUU2e2+jn02mhqIJTJ4k5xCSWOg63Tvkp8gN+1fhew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=iEZTL70Y;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796453467;
+	b=rTSicgJOkOAdIcjZ14wblrNgJEmyunTUAB6AMgQHBMkc1nXcE9T0WTREEAyBFaYsLO/a
+	 R/KpN9rrppXP+CzTmdyqf6VTlhRRNAP/DKhNN29YU8J2TMBg/IU8goDiGMb1VuPAy8Uk2
+	 CLk2kUuWHWcEqdnY1xSod8A4/sk0OLdaZxaxtZo9qbrHHwDRXEikAZwEQIRU1N/NZ8+kc
+	 Z51LK3pRl4yMn+/yl/HW4xSjxJWwu2lmxypT3+05gjO1Zi76ZMj8krR9YdE0pFUiXrIaN
+	 hwFzJbIxCYlhC1PVsqZ6WMZ7GA7edHbnNBG/rWN7Y/5vWO5GKioeKeBArmsWS8m8Qiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453467;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yJKHmugBLq/fPNCx4zdSCCgaRhnEiWM4VJ8FKmeNjTo=;
+	b=tjByVV5SWOA5cNxTJfV/MyDSrBoCgmLm/WuUbuwjhQp2Kh48P8Zmxwl4wv35G9e/6EPZ
+	 XCAQtp271NyV2vlFWntPkR201HJlJ47EQAi12XMZZhnxV1xATtONlYJW5lD2WC+E+XfyM
+	 4x0bMwAQPON4E/pKF018kPfX+eoGwbSVXvAsHTtl2vW5iNDf/FvafGgiMqDbF9s7POUUt
+	 t0050hokhoj1QV4pWkSBoaGqJvEfIr5rf+n1366KRceWCslPBuXxC10tFZs3ZT/TJtFXr
+	 nLB4IPs29roE+ioZV0/bFrkdBbohNI0+XKua59GUtBBLQIpP6GFFAXw7vGKyfzi+zhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQ9tuSrK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CDF606A336;
+	Sat,  5 Dec 2026 06:51:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQ9tuSrK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796453467;
+	b=cNFSXS1b9cYjT0Y2r3V5QecGoA7SgM6VLq+ofzZNynp8U8YjpgQ/uR7jzcc42c8Zf1/Z
+	 WViVU6vr24f2dxMGnr3/Ea03Zn3T+bcZNs40zumlmJAe6rNK2GLLAKQQ8ESOoORwRy1Y1
+	 NwKWCuGb2zsOclQVOps4KUKboaXOzOGpKwbtTEy6KAfj3GEH+TAG/khqu4D9vB6IC1W4z
+	 D3ptujawRr/1x0In/WFbH9BMI8hcKR0rOLmordQh31RZzDRIHjZ9muBcdCtVF5UhtSnBV
+	 Zcn30ghmlJ513eyZozC05BbwmEkyL9nwYvJtlPHCfo3cxjRbRq9ZPHiU7bh9/Cg2+Mg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796453467;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yJKHmugBLq/fPNCx4zdSCCgaRhnEiWM4VJ8FKmeNjTo=;
+	b=ACloylmmcbCLQjECzZ3KouvFwREU9faQBWHDcz5yJFz512pDsB1LISc/e5krv1dlANji
+	 wuSjZ236Rger/LDPUmNgPGvNGG++pp5rz+ttUQUns8jUffbWGnNy5Z9udrQDrGE+J21Vu
+	 4+tKbI76wvCSqXCT1kOBjEtQSQF5NDRFwC14C6QxTlfJPKhuP+Tiz/5+qkxE2jX44TAY8
+	 2LtfVZXEhIemLGj7bKKd9o84pA7SGjDniioam5eobU3L7x9iDkYJccJUGwkd+vc5AO9VJ
+	 ZihKo0AP4OAb67nnVlqhMLQNrYY16oPayMIgAhtFOmnGHaOzul19sH8eUWgJnmSkONA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0830606A322;
-	Sat,  5 Dec 2026 06:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0830606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=iEZTL70Y
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=3XSM1CaHDmDl/3Tew0fwFNyfKb6+WP891wQP8mS8jLw=;
-	b=iEZTL70Yw2jb08hPjKIa7E4yCAcVc9VCIT1u4CTQr6R+Z03I8AKT+P3/ifyxSP0YojlNyddyW
-	r2rFb0o2XsdKlg8DechY+4bhwNHvUZrA2ZL+dWpfku/wEvg81x8zR4l558f+QiCwjuOwP2X700A
-	MgUWBEJh4hDF1tHeE2sPbW0=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jhJlz0TZdzcZyJ;
-	Sat,  5 Dec 2026 14:45:51 +0800 (CST)
-Received: from dggpemr100003.china.huawei.com (unknown [7.185.36.150])
-	by mail.maildlp.com (Postfix) with ESMTPS id C4F3E40538;
-	Sat,  5 Dec 2026 14:47:14 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr100003.china.huawei.com (7.185.36.150) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 14:47:14 +0800
-Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 14:47:12 +0800
-From: Fan Gong <gongfan1@huawei.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>,
-	<dimitri.daskalakis1@gmail.com>, <edumazet@google.com>,
-	<gongfan1@huawei.com>, <horms@kernel.org>, <hramamurthy@google.com>,
-	<ioana.ciornei@nxp.com>, <kuba@kernel.org>, <larysa.zaremba@intel.com>,
-	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<maxime.chevallier@bootlin.com>, <mohsin.bashr@gmail.com>,
-	<netdev@vger.kernel.org>, <pabeni@redhat.com>, <tengpeisen@huawei.com>,
-	<vadim.fedorenko@linux.dev>, <wudi234@huawei.com>, <wulike1@huawei.com>,
-	<zhoushuai28@huawei.com>
-Subject: Re: [PATCH net-next v19 1/4] hinic3: Add ethtool statistic ops part(1/2)
-Date: Sat, 5 Dec 2026 14:47:06 +0800
-Message-ID: <20261205064707.19205-1-gongfan1@huawei.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <179644427340.3146.10918636683400261151@kernel.org>
-References: <179644427340.3146.10918636683400261151@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id BF4DB1F00A11;
+	Sat,  5 Dec 2026 06:51:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453467;
+	bh=yJKHmugBLq/fPNCx4zdSCCgaRhnEiWM4VJ8FKmeNjTo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GQ9tuSrKlt19FVyeZuPRreRlNKhsVMsvRQW+FGAWma7y/BoAYvJFSzBl18I4l+pVS
+	 HxILC9AT5uRZ5QOpd4ggehoTLvXg+rSXXtSrGyOSC8ogJIQhTu2pIrIt4n+i/d7v2i
+	 0m3tT/LQiixSnxF4QbRTMJEZuMRm2AeEtTMM5+9j/Nz+b9vbGiLrK+Y2UNxgM2IX33
+	 H52Kqk22TAq0ihY1kOHZrPFLqtjScKuYZkmAVYyBNNGlJPqIeYmYpZbYhoJFDrMmOK
+	 jLrEjyK0KzUe683xTLeGlUa0qOZnoGqrGLvmxZPw82SUvxM2dHthqVJgvmvqDlCBXs
+	 YFYFezh6Su5FQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4D626501D5;
+	Sat,  5 Dec 2026 06:51:06 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 06:51:07 +0000
+Subject: [PATCH v3 3/7] accel/rocket: Stop the scheduler before releasing
+ the IOMMU group
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,11 +83,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemq100015.china.huawei.com (7.152.185.230)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-rocket-fixes-v3-3-e5032fa408a3@gmail.com>
+References: <20261205-rocket-fixes-v3-0-e5032fa408a3@gmail.com>
+In-Reply-To: <20261205-rocket-fixes-v3-0-e5032fa408a3@gmail.com>
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ Igor Paunovic <royalnet026@gmail.com>, Midgy BALON <midgy971@gmail.com>, 
+ Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796453465; l=1124;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=i7Xfg0zWal1dPfJL3gRqdysN3DcbX4kdYv4hnZpnvME=;
+ b=mDtJ70t/R0AAkGpaMiopToYEzs589jChcm9fCNz95NUrrBG0K5fbwloTbYb1tIlF+YmiaEfa+
+ rbmnQcSFQfKDdI2n17mAGn+oPX/RWBfeCBUCXFDOk2DjWRfYwHhf6hg
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thanks for the review. These issues will be fixed in next version.=0D
-=0D
-pw-bot: cr=
+From: Arun Iyengar <aiyengar1990@gmail.com>
+
+rocket_core_fini() disables runtime PM and drops the IOMMU group before
+it stops the scheduler. A job that times out in between runs
+rocket_reset(), which detaches a NULL group and drops a runtime PM
+reference of a disabled device.
+
+Stop the scheduler first.
+
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/accel/rocket/rocket_core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
+index d4c06ad4ba95..e51b64845a8b 100644
+--- a/drivers/accel/rocket/rocket_core.c
++++ b/drivers/accel/rocket/rocket_core.c
+@@ -100,11 +100,11 @@ int rocket_core_init(struct rocket_core *core)
+ 
+ void rocket_core_fini(struct rocket_core *core)
+ {
++	rocket_job_fini(core);
+ 	pm_runtime_dont_use_autosuspend(core->dev);
+ 	pm_runtime_disable(core->dev);
+ 	iommu_group_put(core->iommu_group);
+ 	core->iommu_group = NULL;
+-	rocket_job_fini(core);
+ }
+ 
+ void rocket_core_reset(struct rocket_core *core)
+
+-- 
+2.55.0
+
+
