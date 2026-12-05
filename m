@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796480746;
-	b=sZrdRC9Ue8GU8ZNiTWx1qcC8ARBaTUv1vt/PdXwjLEEYrzAFf9w+IS4BGOr9O3KGnVII
-	 G8dl7SMioOkWG5DOsNiL3wuTPGFAcDz+5xICCvKeBYPCxoJZuTKmNQx+XV+SkfG+s+v/l
-	 nl+VEdscHB0Tulhs7wzcCUo4gpj9nWVChdGYWE1//84Ldt8aV/Tv+feMlAkfOJ1llk4wS
-	 0yC7w8pIq24SqhRhqx0LF1dSffBKu6IF8Uqw7ejykWLhqfrz/jpAqMi9PesPxG4MWTDXV
-	 AZ0Zxrw1qzaIIgDGq6uGwPQyOdxjKPBgl3TaqQGYqknY8PEYD8/AdwO8OZoN4hiFzZg==
+	t=1796480791;
+	b=EFmaqBnLBDqoCW6Pa7hcR7N5KY/ND9/Nz8tFeMkQJzcTPfB52DSLLSu7XU653vgfYWFw
+	 AEiROoPYbEnUYgg+bO0hpBpnI9y3FzVQd9DU0KKhJTK4nrYnVYib5dtB8pBDE9OfXVvDk
+	 0Q1QYkBb+Mcs+0adrzOK1JTc/6ze30rIzUjzS48wk6pOxDKrWK2SpSwqccqzsTZzRF1OQ
+	 LggT96/fQgo28LLUamVUiB3aBxq+v69q1eJ8y5VRUhFkPKGYrXU4AHfWFQ7ixWcs1gjRo
+	 4RdIlJ3On344BZVRfq9plh1OhblQfAkkbHBEMLPV5WZfJ3HezXLR6QFExrGxOTL+a7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796480746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480791;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=P4MnDHkja970bhPLcR7iNNbseqGr48kjQ0GOb7z/PrU=;
-	b=ZApgZ9rMT5AXi1akjkiGOGuUUza39x8tE0aU/nr9pPhOP7wSDKJ8ar6fHiLB+W6p9IQS
-	 7Nq93YkPN5LbLjwnTrFd5gLQVZwWYm585+UUvEpV3IhiREuXaK5pLCIgs78HHVRQqjlqr
-	 LXVNgw5uwyBiBBIbMmegy6XnyZWARY+XnTK9WNZ75CC3qugI6XfDJnm+qpDRYW23PwAOg
-	 fOqa7oAFxkrUsx3801PHsRlm6lr50X30N3tse1p0cjdLzI593QYNEv+kZkQFvkQI7z/mA
-	 HXtjzEooKvaolzL78A5OWtbtIFUWru4kaJXc2HlAtFzkch/d4V/H5G0Ne3sshaPEgDg==
+	bh=kwc+HwzCrXLfBnuey6mW/Nod5//p0wd8KmXZWp/wxNk=;
+	b=wydxentO7VOUumA19BHNmzo4UUAR74jMQ+/kPTxqrQ2PbAm+cv0YVTmx+Kxj9NpAF+8n
+	 6IgSyZkQDj59/ltbiZ/71XmFpRnaCG9CEYxf0gMagRNFpM2YYPe2PenUmiukLoy9Jx6/7
+	 O7CNkr85mSicfSfAPDlnRPaHLL62IPAu1K4gzxvqDsXPx1kpaOP4gpKDr0n69GUH3ABHC
+	 p0gP19CwTjpyHfMqqJUkSk2L63CwrOpLcyl3a75feui5St+HPQnEN2NoHJeOuaF2U/i/U
+	 OtDtDYE00juM3JrJmG5nxkyB3zfA5tQXbJV5VgZ6SI1+CZq+4dj+SUB7ABaPfwgbCCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=1wt.eu;
 	spf=pass smtp.mailfrom=1wt.eu;
-	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=pJmTBTJs;
+	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=nsfcGzUQ;
 	arc=none smtp.remote-ip=51.159.59.229
 Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0FA606A334
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:25:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B0FA606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A5B606A333
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:26:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82A5B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=pJmTBTJs
+	dkim=pass (1024-bit key) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=nsfcGzUQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
-	t=1796480736; bh=P4MnDHkja970bhPLcR7iNNbseqGr48kjQ0GOb7z/PrU=;
+	t=1796480789; bh=kwc+HwzCrXLfBnuey6mW/Nod5//p0wd8KmXZWp/wxNk=;
 	h=From:Message-ID:From;
-	b=pJmTBTJsENcXiCbi60MR80fzjp3pL7uFAFOrwz1S+LBLjFLcET2PTbq+Jl9Suo7tp
-	 VX6wBtQhjQtmkki9w2bH4alnaTQzAfxP/2febHzKBQ+52oKyfNvdVkOXILfxrgjOuq
-	 uZlrF7EmLdAPAucOmXF8YCbvWPl7PyABCYXGthAM=
+	b=nsfcGzUQr6o6yzlhLgbwM1C+ug8WtIAspwtZqrJRadjlMbPRu/v1elwEjK790340K
+	 TKv2CxcZ4X/jaU8NrLUkyMcW4ogvHOetv+6wEnRdNJ0t2kqYT6mi8fTUf1YSVH2zrC
+	 dr8k4PkHIELWablflTvfBw1UrA/9JZh/JMQw3ixU=
 Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
-	by mta1.formilux.org (Postfix) with ESMTP id 79A02C000B;
-	Sat, 05 Dec 2026 15:25:36 +0100 (CET)
-Date: Sat, 5 Dec 2026 15:25:36 +0100
+	by mta1.formilux.org (Postfix) with ESMTP id BEC92C000B;
+	Sat, 05 Dec 2026 15:26:28 +0100 (CET)
+Date: Sat, 5 Dec 2026 15:26:28 +0100
 From: Willy Tarreau <w@1wt.eu>
 To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>
 Cc: linux-kernel@vger.kernel.org, Danish Khateeb <danishkhateeb03@gmail.com>
-Subject: Re: [PATCH v2 3/4] tools/nolibc: add support for fcntl()
-Message-ID: <axQe4K48XpLYKP66@1wt.eu>
+Subject: Re: [PATCH v2 4/4] tools/nolibc: remove the open-coded fcntl() in
+ dup2()
+Message-ID: <axQfFBxGoJI4zNI2@1wt.eu>
 References: <20261202-nolibc-fcntl-v2-0-651ff5781baa@weissschuh.net>
- <20261202-nolibc-fcntl-v2-3-651ff5781baa@weissschuh.net>
+ <20261202-nolibc-fcntl-v2-4-651ff5781baa@weissschuh.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,59 +63,55 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202-nolibc-fcntl-v2-3-651ff5781baa@weissschuh.net>
+In-Reply-To: <20261202-nolibc-fcntl-v2-4-651ff5781baa@weissschuh.net>
 
-Hi Thomas!
-
-On Wed, Dec 02, 2026 at 08:29:48AM +0100, Thomas Weiﬂschuh wrote:
-> Add the fcntl() function.
-> 
-> Special handling is necessary for 'struct flock'.
-> The definition from the UAPI headers is not large-file capable.
-> Provide a custom definition which is compatible with 'struct flock64'
-> on 32-bit systems and 'struct flock' on 64-bit ones.
+On Wed, Dec 02, 2026 at 08:29:49AM +0100, Thomas Weiﬂschuh wrote:
+> Now that nolibc has a proper fctnl() wrapper use that in the dup2()
+> implementation instead of the open-coded logic.
 > 
 > Signed-off-by: Thomas Weiﬂschuh <linux@weissschuh.net>
-(...)
-> --- a/tools/include/nolibc/types.h
-> +++ b/tools/include/nolibc/types.h
-> @@ -32,6 +32,21 @@ struct timeval {
->  #include <linux/time.h>
->  #undef timeval
->  
-> +struct flock {
-> +	short l_type;
-> +	short l_whence;
-> +	__kernel_loff_t l_start;
-> +	__kernel_loff_t l_len;
-> +	__kernel_pid_t l_pid;
-> +#if defined(__sparc__)
-> +	short __pad;
-> +#endif
-> +};
 
-The commit message makes no mention of this pad and nothing here explains
-why it is necessary nor if other architectures might need it in the
-future. I suspect it might be that __kernel_pid_t would be 16-bit there,
-but I really don't know. I think a comment here in front of__pad to say
-why/when it's needed would help.
+Yeah much cleaner, thanks!
 
-Also I must confess I'm a bit confused because the same patch seems to mix
-fcntl() and flock(), and even _sys_fcntl() relies on flock definition.
-There might be a trick there but again it's not explained and the commit
-message only says that special handling is required for struct flock,
-which makes one wonder if this is a single feature or two distinct features
-with one depending on the other.
+Reviewed-by: Willy Tarreau <w@1wt.eu>
 
-My impression is that this is mostly flock-centric and that it required to
-fix fcntl() first. If that is the case, I think that the fcntl() call should
-first do just that with a test on its own that for example does GETFD/SETFD
-or GETFL/SETFL, and another one specific to advisory locking because even
-the test_fcntl() function actually essentially tests locking from what I
-can see. This would also clarify small builds that drop CONFIG_FILE_LOCKING
-but which still have a properly working fcntl() implementation (which is
-already not trivial to get right especially in compat mode from what I seem
-to remember).
-
-Thanks,
 Willy
+
+> ---
+>  tools/include/nolibc/sys.h | 11 +++--------
+>  1 file changed, 3 insertions(+), 8 deletions(-)
+> 
+> diff --git a/tools/include/nolibc/sys.h b/tools/include/nolibc/sys.h
+> index b63fa6c618c5..5cd1c3ea9013 100644
+> --- a/tools/include/nolibc/sys.h
+> +++ b/tools/include/nolibc/sys.h
+> @@ -29,6 +29,7 @@
+>  #include "stdarg.h"
+>  #include "types.h"
+>  
+> +static int _sys_fcntl(int fd, int cmd, unsigned long arg);
+>  
+>  /* Syscall return helper: takes the syscall value in argument and checks for an
+>   * error in it. This may only be used with signed returns (int or long), but
+> @@ -262,16 +263,10 @@ static __attribute__((unused))
+>  int _sys_dup2(int old, int new)
+>  {
+>  #if defined(__NR_dup3)
+> -	int ret, nr_fcntl;
+> -
+> -#ifdef __NR_fcntl64
+> -	nr_fcntl = __NR_fcntl64;
+> -#else
+> -	nr_fcntl = __NR_fcntl;
+> -#endif
+> +	int ret;
+>  
+>  	if (old == new) {
+> -		ret = __nolibc_syscall2(nr_fcntl, old, F_GETFD);
+> +		ret = _sys_fcntl(old, F_GETFD, 0);
+>  		return ret < 0 ? ret : old;
+>  	}
+>  
+> 
+> -- 
+> 2.56.1
