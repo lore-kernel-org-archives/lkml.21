@@ -1,55 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443607;
-	b=V5gji5zaZOZnUvpg8nPjga1UnBaKcqRjCBkHVABZu9B+KdjeFDE4Ddr7nxH7+q1b1P1a
-	 dE862JFoH2GKCA03Ts/LyKViMg5e/1IjtV7NYmGthJs/v6MpGfZfyIZZqaEZiwb90qg5n
-	 3jeA+gLvvfdVQ+2HYegdjqlbH24XEVFDFWnPiIkUx6Mwbi8XyjyzcIns6YZKLD3kwnQHo
-	 DkF3SBr4mXwbMbRjfu5mWIim+1Y3KMJ/hFhCX23bpsycEqR0cMMfW3BZ8YZNwnzQ2uYEH
-	 BZLnIdv7bNogvzV9NSlb63loO7wGQHoWmNRI7NututnCUX6VpNXgTRRjdLT0WGn582Q==
+	t=1796443613;
+	b=exID4sPQOUekpMqY4sBTYPSBOALrt4wvUMhiLygMr3lJ87ruCT3iB4jigXvbDfSYiv9R
+	 OCnGBXTZ9lx+3CknPKVZ5AfB/H9uYzbtbxp0mK6S618oQFNLkMKXGcW06cRi3eFGdBlKT
+	 /MgD702SnBEx781sbyF/WvwPGdLt6bLf9yfb1IB2faeafYWjTB+Ya4Ii6OC0WfFbtLjax
+	 a5pUT/HNV3fD5fR8s60mOsdfIrbT+Pm9BiGbydRQpVGF+l7Isz7rU68v11DE7awlXDNWT
+	 RfPjhWCiSraC7mOE4t2zQIGYd/E2OuDh9ElMSsXXonmNVKWRnCi3Q39sFKNv7ntiCTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443607;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Njvh9hyv7fZf+g48ehcWsIZ8+mECUNCoElqUmBa+GnA=;
-	b=vunxI460oEdbIQ3tegp2watB5P2C01IkiOc6M1NF8gVGL2SB01GhktOxokGZoooiZ0aO
-	 ai2Q6pJaYdD0J2r3B5r56LTONSV5jXQZ4zgBwScJ8uW7PaJT+K3iMudPucB90RqA7M+bJ
-	 JiSNXgrBmXMspdofZ9leVxnOuyUke/AjrNrX1ZKjrjbbCv3/vHZj5R8DHa26eiWsoN1WL
-	 bAm55wEFFUEeyYRfcvwHCN21g8vJaHmvZqkmkNeveJJWLS3sSkPwHdSlpMe7IDaHDGTnK
-	 iphPVdrJTJ/na+PNxBeWsluciWjIbsQgILGdqpWlWKqds8tHXQam3pgo84nZqH3VKrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443613;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pWvwEB7/4j6g6jHQVJzIuehGthaTqwlKZDMQWUCNPz4=;
+	b=k4V4pK/RTjmAOOXZeEXsci/TZkrhiu3Bu58jlivnmK5LFzWhAfEYSOky/Wa3fq70WryP
+	 jCxkj9M60TowauvsZqF4N1rtqWqUiCFf2qWTxszdjMFm4ofwxEePTdGaa2lHt1rByAh+e
+	 5/O3Fq6jDtpvACZDp7y4qhcc+vzfYp3Lk8HsYq++HDJSoX4zwGEWABdEkqmbiAYfs28vW
+	 RfM5DvNRO5Y8aBkiE8FvBdZopExLWMbx3jvhfwDY5VC13GD/YGAUEihUATDjrn1K26vfq
+	 tiLO5NKOCYOuM+U3Sqw5gdutmOaNxtSD0xBbz9cC/tBfU8bbR5NYP4NUNoUzU3H59sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FA73606A690;
-	Sat,  5 Dec 2026 04:06:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA73606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Njvh9hyv7fZf+g48ehcWsIZ8+mECUNCoElqUmBa+GnA=; b=P2SSakkhWxX0V
-	p+/p6qgTh0jvt0Bl+TdGBDyMmSZXscFoNLWH3F6Wh4touO0tkFKCCppOKaCo2Ivs
-	JiRjMcKNGIWwajI95F9O8uhDGTij5vpNwyw3gx+fiIDNr2er0fmtgBCrHbRr9lN/
-	43j8NTwId4Rx/MOHoeS6wwGytBgTbM=
-Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:8411:b67:b89f:b740:9ffc:43e])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkCWtfvEjRNrj4eRAg--.8942S2;
-	Sat, 05 Dec 2026 12:06:29 +0800 (CST)
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-To: dsterba@suse.com,
-	mason@kernel.org
-Cc: linux-btrfs@vger.kernel.org,
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gP6xd+3m;
+	arc=none smtp.remote-ip=91.218.175.171
+Received: from mta0.migadu.com (out-171.mta0.migadu.com [91.218.175.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE6E606A33F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:06:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE6E606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gP6xd+3m
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ZMMEf4YuR74i+ObrxBpWieBAJdPhJEETpD7gluptCc8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796443608; v=1; x=1797048408;
+ b=gP6xd+3mjGLOh8peVMX1W7mqdgvQZQsHYr19SN5+qnzHl+PEXaeTNlsMpvvKjzvKUvb/QQOl
+ 9s2wjkjSOtVQpZXMtybP3g1yhotAOYQCXtrQzeF3wp2JanBu2GbeszGUSycFiXfarXdUNDb+rTH
+ Ne5umDlZb6+lF9drWrJfBtUg=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e6d18f8230e7b0c4;
+	Sat, 05 Dec 2026 04:06:48 +0000
+X-Mizu-Trace-ID: e6d18f8230e7b0c4
+X-Migadu-Flow: FLOW_OUT
+From: Lance Yang <lance.yang@linux.dev>
+To: ziy@nvidia.com
+Cc: david@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	liam@infradead.org,
+	nico.pache@linux.dev,
+	ryan.roberts@arm.com,
+	dev.jain@arm.com,
+	baohua@kernel.org,
+	lance.yang@linux.dev,
+	usama.arif@linux.dev,
+	kas@kernel.org,
+	ljs@kernel.org,
+	riel@surriel.com,
+	vbabka@kernel.org,
+	harry@kernel.org,
+	jannh@google.com,
+	kylebot@openai.com,
+	akpm@linux-foundation.org,
+	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	syzbot+9b287ab048073bea5a2c@syzkaller.appspotmail.com,
-	25031212117@stu.xidian.edu.cn,
-	byu@xidian.edu.cn
-Subject: [PATCH] btrfs: grab delalloc inode before dropping lock
-Date: Sat,  5 Dec 2026 12:06:25 +0800
-Message-Id: <20261205040625.15636-1-26031212468@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	stable@vger.kernel.org,
+	balbirs@nvidia.com,
+	apopple@nvidia.com
+Subject: Re: [PATCH v2 1/9] mm/migrate: do not clear device private entry in set_pmd_migration_entry()
+Date: Sat,  5 Dec 2026 12:06:42 +0800
+Message-ID: <20261205040642.59485-1-lance.yang@linux.dev>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261203-anon_vma_uaf_fix-v2-1-3d4c746e8839@nvidia.com>
+References: <20261203-anon_vma_uaf_fix-v2-1-3d4c746e8839@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,63 +88,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkCWtfvEjRNrj4eRAg--.8942S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7tFyrKF1kXrWDAw1UGFW8Crg_yoW8ArW3pF
-	WxWryDKa95tr1qgF4v93y2gw4093Z2g3y7A398ZF4vvws3Aw1ayrs7tr1UZasIkryIyF1j
-	qF45A3WUXa98Cw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9G14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j
-	6r4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr
-	0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
-	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
-	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI2
-	0VAGYxC7MxkF7I0En4kS14v26r126r1DMxkIecxEwVCI4VW8XwCF04k20xvY0x0EwIxGrw
-	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
-	14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2
-	IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxK
-	x2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI
-	0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7sRifHU3UUUUU==
-X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUSEWsS2c1VWAAAsk
 
-During transaction cleanup, btrfs_destroy_delalloc_inodes() removes an
-inode from the delalloc list while holding root->delalloc_lock, but drops
-the lock before calling igrab(). Inode eviction can then clear the
-delalloc state and free the inode before igrab() has acquired a reference.
 
-Call igrab() before releasing root->delalloc_lock. This serializes the
-reference acquisition with the delalloc cleanup performed during
-eviction. Keep page invalidation and iput() after unlocking, as they may
-sleep.
+On Thu, Dec 03, 2026 at 11:17:49PM -0500, Zi Yan wrote:
+>A device private entry is never followed by GUP-fast, so there is no need
+>to clear the entry to avoid it. Furthermore, clearing the entry creates a
+>none PMD and a concurrent zap skips it. set_pmd_migration_entry() might not
 
-Fixes: fe816d0f1d4c ("btrfs: Fix delalloc inodes invalidation during transaction abort")
-Reported-by: syzbot+9b287ab048073bea5a2c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9b287ab048073bea5a2c
-Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
----
- fs/btrfs/disk-io.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+Nit: maybe "a concurrent zap or mremap" here :)
 
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -4470,10 +4470,10 @@ static void btrfs_destroy_delalloc_inodes(struct btrfs_root *root)
- 		btrfs_del_delalloc_inode(btrfs_inode);
--		spin_unlock(&root->delalloc_lock);
+>hold a VMA lock nor a mmap lock. As a result:
+>
+>1. When racing with munmap(), a "bad pmd" can appear, deposited page table
+>   can be lost, and RSS stats can be off.
+>2. When racing with mremap(), the PMD is not moved, so the new address
+>   faults and sees zeros instead of the original data.
+>
+>Fix it by not clearing device private entry.
 
- 		/*
- 		 * Make sure we get a live inode and that it'll not disappear
- 		 * meanwhile.
- 		 */
- 		inode = igrab(&btrfs_inode->vfs_inode);
-+		spin_unlock(&root->delalloc_lock);
- 		if (inode) {
- 			unsigned int nofs_flag;
--- 
-2.43.0
+Right. Going straight to the migration entry without that none PMD in
+between:
 
+before: device-private PMD -> none PMD -> migration PMD
+after:  device-private PMD -------------> migration PMD
+
+And, took a quick look at GUP-fast and folio_try_share_anon_rmap_pmd()
+too, and neither cares about keeping the entry around :D
+
+>Fixes: 65edfda6f3f2e ("mm/rmap: extend rmap and migration support device-private entries")
+>Cc: stable@vger.kernel.org
+>Signed-off-by: Zi Yan <ziy@nvidia.com>
+>To: David Hildenbrand <david@kernel.org>
+>To: Zi Yan <ziy@nvidia.com>
+>To: Andrew Morton <akpm@linux-foundation.org>
+>Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+>Cc: "Liam R. Howlett" <liam@infradead.org>
+>Cc: Nico Pache <nico.pache@linux.dev>
+>Cc: Ryan Roberts <ryan.roberts@arm.com>
+>Cc: Dev Jain <dev.jain@arm.com>
+>Cc: Barry Song <baohua@kernel.org>
+>Cc: Lance Yang <lance.yang@linux.dev>
+>Cc: Usama Arif <usama.arif@linux.dev>
+>Cc: Kiryl Shutsemau <kas@kernel.org>
+>Cc: Balbir Singh <balbirs@nvidia.com>
+>Cc: Alistair Popple <apopple@nvidia.com>
+>Cc: linux-mm@kvack.org
+>Cc: linux-kernel@vger.kernel.org
+>---
+> mm/huge_memory.c | 7 ++++++-
+> 1 file changed, 6 insertions(+), 1 deletion(-)
+>
+>diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+>index 6305b4e2a6b68..91f3c7e7a044a 100644
+>--- a/mm/huge_memory.c
+>+++ b/mm/huge_memory.c
+>@@ -5223,7 +5223,12 @@ int set_pmd_migration_entry(struct page_vma_mapped_walk *pvmw,
+> 	} else {
+> 		softleaf_t old_entry;
+> 
+>-		pmdval = pmdp_huge_get_and_clear(vma->vm_mm, address, pvmw->pmd);
+>+		/*
+>+		 * The device private entry stays as is since GUP-fast
+>+		 * never follows it and folio_try_share_anon_rmap_pmd()
+>+		 * below never fails for it.
+>+		 */
+>+		pmdval = pmdp_get(pvmw->pmd);
+
+LGTM!
+
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
