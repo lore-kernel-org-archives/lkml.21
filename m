@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796506081;
-	b=lKS0serDQXC14dVuXfSajLHsH/NrHpNw5JsAoizswPviUNrMtfV2pw7riUhH8wdIqf4H
-	 RnU2lTCcmiomrpCkjab22o3HN0eyenInTrkA/E2reDkWR2mGKvi4fD7VJ77H0cyniRtQA
-	 ie4Xu+i8H6kI10nex4pKSlRGV+BeW/6ouCeqvNK/olZUjOs/4UaSpEw0e1IM8w0aivZoV
-	 xKOIUfI8q/BwDY0duo+z+elGFFvoJ82Ii34YWnMgbSkIxlGoH2eG3Ru9GwuS0kV2Ny3WO
-	 yNermmXShfzXSZcOyuNgW2Qn7OrvdEfggbbIXoRVON7+w7e9WQs3o+2B2QRDnJduY5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796506081;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cBDbnC/A7ZcqK8PLQEByUMGZEBw23hkioWaHrsph8vo=;
-	b=39fIsRx88Ctn22S7fsz4V4ShyBxq4RCG6tusGWnx1cXEiryy/KRHFULKnP7C/oAHrpBo
-	 52Yucsu0Z6kM8oOF9qxNniYCGeMR9tnIsVTIuNT47kNIyoryROpKV/C9qP97D1RdXJQvh
-	 niIaRdNHN4H1OmFaMmjOnrdeJ8H+H0wGoCmGGRtWLNcVZCnQnOvf4g5edl0/uGgkR2i8G
-	 XKr4WAiHn9G7Vi51QXCww1MvuZ3qwK/p2DnxexC5QGpHGtnl8GfVThmPeaRxw8Qjxz6jB
-	 nm/sYRL+vvh6Dj17byeQRhcGfecutx9L8vq3IyxSl7Jghr9h+4muRsrKemsjpWo+pXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=efZx7MUt;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796506093;
+	b=L2mDvTD/KKCTB/ElxbDzGiqz5IJlmoDp03QfNocAW7bYr8lVFZz/YFgGqKb0zS9SjCLb
+	 DvDI7CyZmXZLNa9gn43D3iva8Q0IKCvLGPd+g+GpTXV4FzHVrpdct+q2eyuip4YXX84/z
+	 d1nFge/fFIgcPjMw1Kyv3I2osWEqdTbWDWuoSaSU0rpJB8AZxuQFBPVqyIaP3VGoFRclA
+	 TCREhFp/28KSS8hSC3OanAEZk5+ESz8R0mF23IZFOMaL4QOT7aQPD62yD1Kf5o0GXfYbJ
+	 iQPIEeg62aHk411oKP2iDNMcpQifLB27LXPvm3DgSIbG0LPVrBkdwSCojBOqpBtZARQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796506093;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gOHpcb4B87kP1dn77AzSYCWRHO4/4MtMLPXUK96QKJk=;
+	b=BG012/2LNnA9xTUBtNiWQy8QVePgf/EdO+MqGernOv6S51snqgaMdC6n8S6eEljUQHwJ
+	 pGHB8bJfHQyljfsjSf3yq4ygaslW0sFPk+O7HG7xvctBVVbJSDqk/6uxjlgsqjeIn264d
+	 Mok0zZAN2VN8kGP+DD6Fy9C9hYytySwpz7s8DExIIqS55PH7naZ7+EwsN7YiPq7oWoqH0
+	 xqivnDdWu+gCVt+37Sh1x6FW7p7lVMcPFHEzpO0ydiL+hE/F2FgeLrny3Nyu1Vdfo0its
+	 bsbZXQV20jUqSKvWnPTW9vQgB7uLMujlzM0nCtRw8mHHyLxzhqbQTrAyIqzMxvQfbow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hp3wCoaT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A76606A31F;
+	Sat,  5 Dec 2026 21:28:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hp3wCoaT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796506093;
+	b=l+ZjEIA/F4jRqbIrgwU5/sblOdSXSTPVQHUU0Ldzbs1oVRWB1mo87wYGQC/jzNmZ+L1o
+	 xYRJYnrrji/hcUws4iL2Shgpl/OLadg1SMJ9NOYcZ41ajMX3RRyRIg3exBFZa21aZ31q+
+	 +TQBHINniWPNNeaapBlGCN3K6RreEFB0aXS3NmzV6HFx5xZEwcmM3kd2Tt+K6mXZhDk3R
+	 ySJmo/sZ3pMwtFMZpAvqj3Gp2ZzzHdlYK44rr6E885BXv0CDdF2abpfQH9Cq0YPNMCBPF
+	 J/ivxJ7XXua42S4QHERQIWBsDlroCLt2g3BneAgm/xkjUzw8dJv7G3pLPEEO2A83uOQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796506093;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gOHpcb4B87kP1dn77AzSYCWRHO4/4MtMLPXUK96QKJk=;
+	b=W8smoyZ/pQkNw8zkcMYIk/aPaPTZbS4/LlB2VBHcSZ4214sdu9L3eoni7zFccvawGSwM
+	 v5r9FxE8co0dDSuKkokN4srN71BLb0VGdJQhTxphkzR0Mk/yDvaqieZbZAtXhnhzJpDQV
+	 TTfhDER2y0MigeRuK7gW4DJqe6etKtowa/8iAtRA/d65dW/HOYv5PN1AwYw/7ZmWhD3Hc
+	 P0ou2lT6PIo1gvYQ+amleXebjRwH1knlL8GWZapu4cKGU3t/zfe6Amhi/ctrDa3uppPnO
+	 3cRRVyOy16vSpwblptFL+zHVHcYB2duS+Ncfp9ygmBQqZWBLw9KxnzRTEkgzyTNI8cw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91BC606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 21:28:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91BC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=efZx7MUt
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so23342965e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 13:28:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796506079; x=1797110879; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cBDbnC/A7ZcqK8PLQEByUMGZEBw23hkioWaHrsph8vo=;
-        b=efZx7MUtuWUQMjKTmspmdL+MdXK5XCllK4x8IUl+aqNO8DvBJyj8quJmVSxVYdgxI+
-         MxuCXrjUy9N4fDhG7xt/vOGRitDNwJF8ChUtooMGnzmQb2o1uGzPaf2qD5QkGJb+H7d0
-         pu5VFpH/bSjoAtKxppllVlwkZM5dTExt2T0yBGcpfdyQfrJGUJbnQqpu7DfWz5z2dy8/
-         sjX9MbIwajf97su1cDy431yGZ5kzBgYlEYoz2FEuoLLRqKULDHf9aDPptVI2PcGCoetr
-         uemt3s8H0QC1Yu4NkxjVKQqCEgGCRLT52i+jD/ECs0UUCE3v9MCyMjidtukP3noZxB5v
-         U79A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796506079; x=1797110879;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cBDbnC/A7ZcqK8PLQEByUMGZEBw23hkioWaHrsph8vo=;
-        b=qxdBqd7nuim+5PCfcs+XaU8MnPt4SoRTWjRE5W0WG3L3bBjuYIBIz1zW7XN9rWd/0h
-         Shw4+3r52RTS3UWDrZuOs7Rzb6qUrPDjYyCDua8A76XXueaJolZBfCN9jL9h/sJg2VkI
-         ajRgu81jvEU4dYmD8VVpb0+9nYdDeLAfJDphRheCA16/kbcMZkGWEvVr2eXVrnXZRzU0
-         xSi4JIUsls1jKPumEM4X/Q+UidtPAp8jUgaTRs4zEnAfSpUrXUUXbwD+FmB3DE6Q1RJp
-         hGd4SmPC8VSbYiNjUnquDUJHfvlUBg4xOerp16AX/d7piofpVCWU1HVL34x71uME5oZg
-         CgTg==
-X-Forwarded-Encrypted: i=1; AL+hErER6eAbqIZqKpm+KLYxK79MUe/f3IUjUP7Sdx759WleIMnl7INJb3b07pRMTca1VnM3maKSCkrbeGOl2lY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/P2kbzVn9AG2yonjM51FImmeTso0GgqeRhnjKswGOXA3KcKBZp
-	L9G9xqVbYNd2HmFCYOeme39QQ1xlQbM+3kfkNo8Z8RzRQJkOwydxu4ngeIqf+A==
-X-Gm-Gg: AZFdTZeH2q6DbqeCmL8qS/TAv2WfNLKD8Lt4ZY5vtn5CF4/RVLFQFTt6XB6Gfai1GTx
-	1vqaaewEWQ33VONn6UIY6XKPzjflENjS7WGSGJ7DTRfbPEKhr5JZkhjqK2MGUsr3+QyJhYLEFnr
-	7FgeiSCc2r6EdO8JYJKAMyFguKTIjjuJxNm4xu3FQLL5aPBmoeohuWopjSgu6csNgdofn/By8Bw
-	VPBgB8eF6/tMA/4CpjX5h9p2xaWYsLkxIBECpmOUZUWmMOs8g7cjJQeFefGHNd+u/Cl4KoeON5H
-	J2UFMsRmtBlRJqlCTJXwZFXBYzCQHnaFaAXiAAcFK5czvkvUasHbufRLxn3Veoxa/GhCtNjmNW1
-	yIotQgI/4KqtPiGMf9/21JgAnNtpaTWJvqTXj/DVMXM92cEoYUcEDdiQuhsCOfTYv+6EiZMerN6
-	GzkiCNPWTAwceVLyVehkkRuPwKLbpZ7AmnSc0iHBmz2PD3w6LtYvggNhCAncu/RPYgaq7rJJOfr
-	p9XTXAMkhydJ2qI1h/rJkdTFkEl+QJcb3nJdDltS4DKlRN6VFU0bxP0sEBq/WcjMq5GHpVFHKUZ
-	wIVwR8G1drYeYrrg1el7meV4JyFY9bNhFeeudvQdKFag6PaiawL6IOkMqZnogC4X7bnqYN+kQmc
-	YFW+IZs+pIo0t4to=
-X-Received: by 2002:a05:600c:1f8c:b0:4a1:88df:8a2a with SMTP id 5b1f17b1804b1-4bbeb8ae8cemr139770125e9.13.1796506079049;
-        Sat, 05 Dec 2026 13:27:59 -0800 (PST)
-Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2d6aa8sm127255985e9.15.2026.12.05.13.27.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 13:27:58 -0800 (PST)
-From: David Carlier <devnexen@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: Daniel Scally <dan.scally@ideasonboard.com>,
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] media: mali-c55: Fix the resizer source code for RGB bypass
-Date: Sat,  5 Dec 2026 21:27:55 +0000
-Message-ID: <20261205212756.16953-1-devnexen@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 9A1141F00A11;
+	Sat,  5 Dec 2026 21:28:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796506093;
+	bh=gOHpcb4B87kP1dn77AzSYCWRHO4/4MtMLPXUK96QKJk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Hp3wCoaTyMHsEf0qgJcrX2PhqmITMc842e/WB3usb/EqW+pCd5phNX41IZum6bAf/
+	 FRwdBBnsI/3wXKxHFEVf1dGfNf2qaZzr7BNp6gG7oR3GhXBqpPCKHge3l58Z1JFT5T
+	 HNOqlxEgV3joHSbes01pffUOA/vN88V1VWbf7aCM0X9jTWyvsLbZnmE/YheE9gdmrN
+	 TnUOyNbCAT72MuIFtVIDc+XMiL0iFrUwnf7Y8ooNdtYDqbz0GfzznQfC5ABckyn18s
+	 TpbPl2FRfYwKOJ/3xdSaHWPN98LtBgFQ5sPpmYWtrx/2hEA/Dgl37w84Yk7CUdxhHr
+	 qvjbb1XCFPDVQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 266B05048F;
+	Sat,  5 Dec 2026 21:28:12 +0000 (UTC)
+From: =?utf-8?q?Geyslan_Greg=C3=B3rio_via_B4_Relay?= <devnull+gg.condado.dev@kernel.org>
+Date: Sat, 05 Dec 2026 18:28:09 -0300
+Subject: [PATCH bpf-next 1/3] libbpf: Do not resolve typed ksyms through
+ kallsyms
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,38 +83,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-1-77cc642f7d4b@condado.dev>
+References: <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-0-77cc642f7d4b@condado.dev>
+In-Reply-To: <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-0-77cc642f7d4b@condado.dev>
+To: bpf@vger.kernel.org
+Cc: Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, Samuel Wu <wusamuel@google.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796506091; l=2080;
+ i=gg@condado.dev; s=20261205; h=from:subject:message-id;
+ bh=tTDO1Ks/LOphCAkEEuMv3O19rsyLIL6DG4BMGXt746A=;
+ b=lL7YRo0cU+bW+P6Z94/Xco46sI02m+CjdUoy+LsYUzVqCSyNZRJQLaFzU8GCa5kZTPINQ4e7V
+ 70zHldLdvdBACxKnTXNILr/fna9PhQeNx33/OLFJBYMXyPYai18Gbhc
+X-Developer-Key: i=gg@condado.dev; a=ed25519;
+ pk=iqdtnNU73f31AFToNb/1HhaWgNZlFWKaIzcm7iTVwI4=
+X-Endpoint-Received: by B4 Relay for gg@condado.dev/20261205 with
+ auth_id=1757
+X-Original-From: =?utf-8?q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
+Reply-To: gg@condado.dev
 Content-Transfer-Encoding: 8bit
 
-On the bypass route, the resizer derives its source pad code from the
-shifted_code of the ISP format table. That field is zero for
-MEDIA_BUS_FMT_RGB202020_1X60, so the capture device fails link
-validation with -EPIPE and the documented RGB bypass cannot stream.
+From: Geyslan Gregório <gg@condado.dev>
 
-RGB data is not downshifted, so report the same code on the source pad.
+libbpf reads /proc/kallsyms when an object has a typeless ksym, and
+kallsyms_cb() marks every variable ksym it finds there as set, typed
+ones too. Typed ksyms are resolved through kernel BTF, and the
+relocation of a typed ksym that is set uses its BTF id only.
 
-The issue was found by code inspection with an LLM, build tested only.
+A weak typed variable that kernel BTF does not have is left unresolved
+by bpf_object__resolve_ksym_var_btf_id(). If kallsyms has a symbol of
+that name, the extern is set all the same, and it is relocated as
+BPF_PSEUDO_BTF_ID with id 0. The verifier rejects the program:
 
-Fixes: d5f281f3dd29 ("media: mali-c55: Add Mali-C55 ISP driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: David Carlier <devnexen@gmail.com>
+  pseudo btf_id 0 in ldimm64 isn't KIND_VAR or KIND_FUNC
+
+For example, on a kernel whose BTF describes per-CPU variables only:
+
+  extern const struct file_operations bpf_link_fops __ksym __weak;
+  extern const void bpf_prog_active __ksym;
+
+Have kallsyms_cb() skip typed ksyms. A function ksym always has a type,
+so this replaces the check that skipped functions. A weak typed
+variable missing from kernel BTF now reads as absent, as it already
+does in an object with no typeless ksym.
+
+Fixes: 2211c825e7b6 ("libbpf: Support weak typed ksyms.")
+Signed-off-by: Geyslan Gregório <gg@condado.dev>
 ---
- drivers/media/platform/arm/mali-c55/mali-c55-isp.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ tools/lib/bpf/libbpf.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-isp.c b/drivers/media/platform/arm/mali-c55/mali-c55-isp.c
-index 8e5175581cfc..da79d9c85f29 100644
---- a/drivers/media/platform/arm/mali-c55/mali-c55-isp.c
-+++ b/drivers/media/platform/arm/mali-c55/mali-c55-isp.c
-@@ -51,7 +51,8 @@ static const struct mali_c55_isp_format_info mali_c55_isp_fmts[] = {
- 	},
- 	{
- 		.code = MEDIA_BUS_FMT_RGB202020_1X60,
--		.shifted_code = 0, /* Not relevant for this format */
-+		/* RGB data is not downshifted on the bypass path */
-+		.shifted_code = MEDIA_BUS_FMT_RGB202020_1X60,
- 		.order = 0, /* Not relevant for this format */
- 		.bypass = true,
- 	}
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index 2b188e64e356..6fe0143ea959 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -9769,7 +9769,6 @@ static int kallsyms_cb(unsigned long long sym_addr, char sym_type,
+ 		       const char *sym_name, void *ctx)
+ {
+ 	struct bpf_object *obj = ctx;
+-	const struct btf_type *t;
+ 	struct extern_desc *ext;
+ 	const char *res;
+ 
+@@ -9781,8 +9780,10 @@ static int kallsyms_cb(unsigned long long sym_addr, char sym_type,
+ 	if (!ext || ext->type != EXT_KSYM)
+ 		return 0;
+ 
+-	t = btf__type_by_id(obj->btf, ext->btf_id);
+-	if (!btf_is_var(t))
++	/* Typed ksyms, variables and functions, are resolved through kernel
++	 * BTF only.
++	 */
++	if (ext->ksym.type_id)
+ 		return 0;
+ 
+ 	if (ext->is_set && ext->ksym.addr != sym_addr) {
+
 -- 
-2.55.0
+2.56.1
+
 
