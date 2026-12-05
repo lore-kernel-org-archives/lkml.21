@@ -1,94 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796490275;
-	b=rCjk77AcVul+rnWPyJiuF6A1dtBO4pcwjCa9YeskF2PmzEFMmp6SeSXjfxAyi5zrIx+s
-	 vF0ffp+1h7rU6BhHKbdgzzcp8rg5MT/A/mijKVjBV4hV7H13ybt/N9Z5oJMisdkVZ8SJj
-	 5C8QKrY22ob8O9fMMtDnkbyGc9f3EztlNNB/Oh2HXN/rxmSQDb4+dVoOkatdFCwvEucHp
-	 PBTNTdStXZgVIEAlJLAbiDhuarLKU3AhkFyb2PI0LCrFor/9geGW/7w62DEDsdlcFF4RV
-	 Y6znIS5/kV8FhjMjRd2i6kAK9xDZT68adt5LuXR/j2Ttw+ifkHcVjGWXq4xvFScB2kg==
+	t=1796490556;
+	b=t368J1diifa7qjjhMEA+8Y6DCcylb8Qt2pQaTrbV2RBR304n5PI9CK6GKAXH+CQiDr+N
+	 Vm1gq9Im+FnUTtQHXhKIEzLdHJ9CmiTEjiy3EA+q+JlICCRRHb9+aPK4odOk27N1guz1J
+	 hzKz76Qca/tp8/gqmvd4d4sZzovLokW6kiPsHuhG1vdtTu0xDqmlwSRZHiLMcWJTX7zWU
+	 4DJthk3NtJ62VASKiAJJQQFwZgqkz/osEn00I3eVjj0lBLY6AjIHNDmqfpIqN3dfqwcuB
+	 V84QXYBeKsJbr4okZuBBVGNczzcXV8oUKppchX5ZGHi9mCLMg5ipxypRLbTJKLAC8ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796490556;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4AGUHyy6TPKB3+3yBE5vT/PrOQUd0LlsqdUM+XxfJUc=;
-	b=cYa3jWti8TOuojF4whIsgb4BUM1kzPVU88Cga2bctx/p0Rvao2Yx9JNxEn9CQFh4uaLY
-	 zHlEk/eqGzzytoO9zJX+/0B0fO8I5eTwcLIXWaez3oc33tvZe+fT8m6c8HqfD43imFEYP
-	 nf27xPS+YREEH9zWgVZy260zpIL+3INL5HTB31RZLsCdIOHzSUnXPHduM9muR6rKjxM8w
-	 QYO1bA4umcZ94TQ3ZDKXwoSFmL0E9jric1ZW8OC8n2oHMX7YUP9iogBZ3JQH6PDNPNlne
-	 8ozRMIfNgORdeIzkLsHtHh3vnAZOfN6r11PPwHV04KFPAz3pef526dHSDeI9rK/4Gfg==
+	bh=2rnriBf1jWYtp29RUL3KuhlLj4+xKmOMU7e9oMMLF84=;
+	b=Z6TrrVHC1e+SY8kkTKSvxsNhLc7tVG0lIK4gJeESgzY+Ucor1yRecdGYhtqHKJmurEMM
+	 UK7tfD1dUkJ1DhrzsF6S2dJ98H/JDPPUXOwJy/f9eHEZzu+l0KoHQ1aCuXYAo4XRDpSXN
+	 DhbTCusBdNkxmPUhziujOWDJBdZSjxm3jsI36QqQkCZ8EP8ZqrXdHHTAyluIGiyeMD89l
+	 3NH3XK2ztKe4FBV+YkCXl8Tl//O+m6SWvNAxWOya2dhm6u8VAfHzJKhPjYWX6eaHf6z8g
+	 H5MGqxgYvlUV3vr65Pk4MnXpLddiIsVjRPBpK3MICUFOTXsV/l3fWGRs2DOcWo5H1Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaKgnP2y;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QHig2H8w;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFBA606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DFBA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D5E606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:09:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D5E606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaKgnP2y
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0213202fdso11668425ad.3
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 09:04:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QHig2H8w
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so670690eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 09:09:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796490275; x=1797095075; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796490555; x=1797095355; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4AGUHyy6TPKB3+3yBE5vT/PrOQUd0LlsqdUM+XxfJUc=;
-        b=IaKgnP2ybAjXbwtVHzztZcMrH34TScWGRETusgMLd7EWdVfrL7vqE1ZrphNL3la+iJ
-         g4defbrhVGn6nzpHQM81WEFAihmd8FvJXDaZAkEegrMXnWTWV7U/oZrtzqdgbv7Ised0
-         Od/XDE5biI/GjzUR4OVobeA8lfieJuZxprrfHMCIxEorKLJyFCYJgeJ49k54OO3ibgSw
-         MkBkVo94msp6DPyobdkt6ochl9Plgo+zneOBGXlQGruY4ZhLohX0v3tevRyaQVipamJr
-         hP7O2CXdfLrTgxQHLjOznsz7UEfxXMoboTZik7vN5RZ5Bs1loBJuxW8D+uZ8dpdKLqbH
-         FW4w==
+        bh=2rnriBf1jWYtp29RUL3KuhlLj4+xKmOMU7e9oMMLF84=;
+        b=QHig2H8wymXZ+pNlK8C/1S/5YDdBlARF4NfSMAhhp4ksimwfMWOe8xWZUSqK8f7MIs
+         gCRYg4xu50ohE6T8cVsv+opAAtZPzGgjOGvFWudUlZqpUwfrtNdUJwr9Z7vtfC/CmxfU
+         iRxpJZPPGzeOeFM/nzRn9AfAmQlnJxqs8pXXE8yNqy19ZJ4n6syl21JytzJwFDfScoOa
+         F7BDe0cqK8r9HEa5vTvwXS84jf5zkWQeLFgNah17bOc6qGiG20BBT5SyS/wwbnMr/Ih+
+         fzCJJQFpCr1YKHx+B1AMx+LItw7ZHhspuggwXxoqXgwiqt87YknxY31hYSKyamSIw2fi
+         HIyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796490275; x=1797095075;
+        d=1e100.net; s=20260707; t=1796490555; x=1797095355;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4AGUHyy6TPKB3+3yBE5vT/PrOQUd0LlsqdUM+XxfJUc=;
-        b=Szl329SeNUPUSFUvNku1eAlgeS9gJvvD8uzsi9tysa+Ic8j+ugtu2Px4Vc6FS6gcNL
-         O1/aabtfiZvW4UJs+5qvG/U4G2B4P5E/BwS6ieZDVRz2x74GMhfaeDNvkdNyuugqNHlb
-         HosfOI8dghS7sbgrRrjtEZNTHWGtShY7yOHQL2nbEfv+x6gEihi6QHxRJHRO/TZ9bnKF
-         Or1WXbl+fo+Dipln3IO1GE+/5PAv9atb7vZi0zaV6VJcjToNN5dcS0H11BMJd6WWDieJ
-         rB/ymv1S0DGxSOpxtWWOREGDbTA19OS4AfUISliztGKx9h6j9Sk67eeL00DMcHfXj4/q
-         Nh1g==
-X-Forwarded-Encrypted: i=1; AL+hErGTpt+mERms77DJVqy9/SFCtClaZ2cdkGPAtEatCT20Ydp2i/uecPGP+0o2VeNA8Ke9cCR27pWaoEijGYs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGIpeDrgx3gqsbg2fu9Z9vnFb6RbgMAcfe6khxk+6JbMPPRyLP
-	P688sUXy4ebJPHQPavfGe+4ShKnZQndHjeVmfIyDKdJb19nPWv2O6Ygi
-X-Gm-Gg: AZFdTZfZBhFBcUsxeSL+W+QjW89++9Gzy0CvgmnKAqzIW8rCGMiYld+yEogrW5VOxeJ
-	mOwKSFeloneuQxVdrgseIyYQ2vR/vKuwB8bIICvJ6HOsdLKsOz2a91cc11E0XWEeKFvD1TdO3PS
-	Y7IKkCzpSlCAlG7w/I9h7bNx46/uQ34cfIeh6ksJ9EZUeJgjbyzS4lXwOVZPhRknKAS3yLMLCMI
-	g3Z7Pj5gLpB61vviAFOIP1FnRI3VnmXKueRjIGBHFetj6xWkYOFMYqtha4FUZsvUFBsye4xaagu
-	nES1RTmlL8tdIp7XkvsuOTPd/EvV1+rzSJ4fGmihW8FDO0WFWPB1HlHM3hlGGAgHIP8I+UUQ7sX
-	dfVoepRpFYpMp793nbbvVJbohnYXzBe6z5/4JQ7auw59pET/QqIpIvH2vwRlB+KZkJnEyXyuKbr
-	b/KS7Kf5pdXU/z4i0A2bXh1jpDW1t8JVbjzV+FjeELrafXA0srB80pzR3uh40Dmn+T/jI/VTR0y
-	h7WuE1iOO2B8SkHM0BIgna+Svc0XFSk7x5LPHqwnnAI8jp3o5W4zte2hrS1IxzI1sfhShWp1ijC
-	ToRyuMazshHTNLme+8u3j9UttLp0b2kJI8QoN63tkA==
-X-Received: by 2002:a17:90b:2b4d:b0:3b3:a6b0:8991 with SMTP id 98e67ed59e1d1-3b5e06ef022mr5093811a91.60.1796490274508;
-        Sat, 05 Dec 2026 09:04:34 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881b3sm9270490a91.2.2026.12.05.09.04.30
+        bh=2rnriBf1jWYtp29RUL3KuhlLj4+xKmOMU7e9oMMLF84=;
+        b=cgVEoKf3E8dde1hi1vkbTkpFvaeJbnTp8jZtfnDJw2K7EivB+Arc9SDKF5rKnkgbgu
+         luCDKwYmsftdJllPdL2AcZr83ztp5aZ4rFoEwzQNoE6VXt1E/PvPxIHmD5mUlQT+5CFy
+         UMUgC+j58iTsmSp6EPfwly/SDGonfVCAFRApz4XiT4+Nr3o5pcYvXgWneWcSTnBapxRs
+         /3+j/gO1w2LA0qMTV9i9eA4/kvjrZoWKezvKGpazldyvK0hPBmR2kaa0tjywPTP3X8j9
+         XIhDyu17i1/5vPm5crIsDGeYumhASYRUwNIFkIALN8Sl0t0hnrm4E45PZUhIOy7P/LJ6
+         Y2Yw==
+X-Forwarded-Encrypted: i=1; AL+hErFScfOVKZPrG9PTDOHLDJ+bMyPrQvcML526y56G0zKRoV3PLIIxpZxVTSIX3VD3TaBhPAtlx8lUkmB/tG4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUmPAvTfxoSWC15BzRrVVtU1RPe5mp+oUoivTOyymhNHdwksHf
+	0K0OILb7YASiCNnUoKpgQz2VtCpue0D96EBEukrL4A3tFWuxCSGTnjEq
+X-Gm-Gg: AZFdTZevgZgI3ob0yGJ9k9mnOcd0T2qtNYgfuv1698W0NIcOBzitAtTggFD8Ly63dW2
+	3L9KARt2cglrWs2axHZHaacHf2yC4xlmGE0eYGIb7JdOBeZTKWIZkDEBCKghY/AzcM7yL8NT6KO
+	mGOzgMHWdGAWG0vhQIpGXJEOt0s6c6IwzSErnxFPfTN21RN+5z7/W699ERZv4NCmS+pbCf6IDWP
+	YEhBPk6h8Vj0zFphA3wKpMhuh8prfirMwEm8vHxuaLUYZ3SK0RYqqhN9X7D0wfG6uQibL5bm3jU
+	P7ZTarBmvGBzY7fPxn9TPsxZwoFWh7Tfu68Yg+M3qKxhMko0/E9GFdhPAPdMoqrkexkvvCmNpkv
+	yqpN/grV7T5D4TntHHh3rkXzRdD1gUfPxZRMg9WcOOnnhQM6z+669mfH1y9gIDU+aXcVF98KSTS
+	CSW9J0z9I2BD0YyX9gBxjYemPtUr6MsQitboYPpCjhfgT3+opKUzYejjrd5zHRjsZ11nrwPVU24
+	jl0PcEKsDCmXooslsKakwi+C98pHPlGZYGtqPbwUp7RALJYFO5jId3Xc/Cu2JTrwOe4EpRoz2v9
+	XevZgzQc9qb7/sGGG4lMTHvQP8rREdtQQtaoP+1ICmhHqYCinrI3KR+7onKv8y0XinQmf0JDOCF
+	B0A==
+X-Received: by 2002:a05:693c:8206:b0:382:8358:9e03 with SMTP id 5a478bee46e88-38752127cacmr6163533eec.17.1796490555151;
+        Sat, 05 Dec 2026 09:09:15 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm29414768eec.7.2026.12.05.09.09.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:04:34 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>,
-	gfs2@lists.linux.dev
-Cc: Theodore Ts'o <tytso@mit.edu>,
-	Al Viro <viro@zeniv.linux.org.uk>,
+        Sat, 05 Dec 2026 09:09:14 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>
+Cc: linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
+	Markus Metzger <markus.t.metzger@intel.com>,
+	co+a3fa2401636b2e85@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] gfs2: skip gfs2_dirty_inode in PF_MEMALLOC context
-Date: Sun,  6 Dec 2026 01:04:24 +0800
-Message-ID: <20261205170424.3686244-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH perf/core] perf: Save callchain->nr in perf_sample_data
+Date: Sat,  5 Dec 2026 09:09:04 -0800
+Message-ID: <20261205170903.4178905-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,67 +111,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When VFS marks an inode dirty, gfs2_dirty_inode() writes updated inode
-fields to the GFS2 journal by locking the inode's cluster lock (glock),
-starting a transaction, and reading the inode metadata buffer, assuming
-the caller is not running memory reclaim:
+get_perf_callchain() releases the per-CPU recursion slot via
+put_callchain_entry() before returning, so a same-context callchain taker
+(e.g. a kprobe or BPF tracing program) on the same CPU can reuse the
+entry and overwrite entry->nr.
 
-	if (gfs2_withdrawn(sdp))
-		return;
-	if (!gfs2_glock_is_locked_by_me(gl)) {
-		ret = gfs2_glock_nq_init(gl, LM_ST_EXCLUSIVE, 0, &gh);
+perf_sample_save_callchain() folds data->callchain->nr into data->dyn_size
+for ring-buffer reservation and discards the count, while
+perf_output_sample() re-reads data->callchain->nr without READ_ONCE() to
+size __output_copy(). A rewrite between the two reads either writes past
+header->size into neighboring ring-buffer records or under-writes and
+corrupts record framing. For example, with a kprobe perf event on
+perf_output_copy() taking a callchain in the same hardirq context:
 
-When a filesystem is mounted with MS_LAZYTIME, timestamp updates only
-set I_DIRTY_TIME on the in-memory inode instead of writing metadata
-right away.  Since commit 0ae45f63d4ef ("vfs: add support for a lazytime
-mount option"), dropping the last reference to a linked inode in iput()
-flushes I_DIRTY_TIME via mark_inode_dirty_sync() into ->dirty_inode().
+  header->size = 48 bytes (reserved nr = 2)
+  copied       = 120 bytes (copied nr = 11, +72 bytes past header->size)
 
-During memory reclaim, tasks run with PF_MEMALLOC set and shrink cached
-dentries via shrink_dentry_list(), calling iput() and gfs2_dirty_inode()
-under PF_MEMALLOC.  When the inode's metadata folio is no longer cached
-in the glock address space, refreshing the glock or reading the inode
-buffer calls gfs2_getbuf(), passing __GFP_NOFAIL to __filemap_get_folio().
+Read data->callchain->nr once with READ_ONCE() in
+perf_sample_save_callchain(), store it in data->callchain_nr (which fits
+in existing trailing padding of struct perf_sample_data), and use that
+cached count in perf_output_sample() to emit nr and copy
+data->callchain->ip.
 
-A PF_MEMALLOC task cannot enter direct reclaim to free pages for itself.
-When free memory sits below watermarks, that __GFP_NOFAIL request hits
-WARN_ON_ONCE(current->flags & PF_MEMALLOC) in __alloc_pages_slowpath()
-and can loop forever once reserves run out, while locking glocks under
-PF_MEMALLOC can also deadlock with the distributed lock manager (DLM).
-
-Triggering this requires a GFS2 filesystem mounted with MS_LAZYTIME
-(CAP_SYS_ADMIN to mount an image, or unprivileged file access and memory
-pressure once such a filesystem is mounted).
-
-Return early from gfs2_dirty_inode() when PF_MEMALLOC is set on
-current->flags, matching GFS2's existing PF_MEMALLOC guards in
-fs/gfs2/super.c so opportunistic lazytime flushes during dcache reclaim
-neither block on glocks nor issue __GFP_NOFAIL metadata allocations.
-
-Fixes: 0ae45f63d4ef ("vfs: add support for a lazytime mount option")
-Closes: https://lore.kernel.org/lkml/CANypQFYMFA8zM_PE+0omF7neUmXFJ+iHJLxpkAhWgsx_6ObCcg@mail.gmail.com/T/#u
+Fixes: 5622f295b53f ("x86, perf_counter, bts: Optimize BTS overflow handling")
 Cc: stable@vger.kernel.org
-Assisted-by: Antigravity:Gemini
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+Reported-by: <co+a3fa2401636b2e85@bugs.sh>
+Assisted-by: LLM
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 ---
- fs/gfs2/super.c | 2 ++
- 1 file changed, 2 insertions(+)
+ include/linux/perf_event.h | 8 +++++---
+ kernel/events/core.c       | 9 +++++----
+ 2 files changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/fs/gfs2/super.c b/fs/gfs2/super.c
-index 04bb4cf787d4..3ec6599a36e6 100644
---- a/fs/gfs2/super.c
-+++ b/fs/gfs2/super.c
-@@ -497,6 +497,8 @@ static void gfs2_dirty_inode(struct inode *inode, int flags)
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index b52348eca6ef..db9a8fa947cd 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -1330,6 +1330,7 @@ struct perf_sample_data {
+ 	 */
+ 	u64				ip;
+ 	struct perf_callchain_entry	*callchain;
++	u64				callchain_nr;
+ 	struct perf_raw_record		*raw;
+ 	struct perf_branch_stack	*br_stack;
+ 	u64				*br_stack_cntr;
+@@ -1376,7 +1377,7 @@ static inline void perf_sample_save_callchain(struct perf_sample_data *data,
+ 					      struct perf_event *event,
+ 					      struct pt_regs *regs)
+ {
+-	int size = 1;
++	u64 nr;
  
- 	if (gfs2_withdrawn(sdp))
+ 	if (!(event->attr.sample_type & PERF_SAMPLE_CALLCHAIN))
  		return;
-+	if (current->flags & PF_MEMALLOC)
-+		return;
- 	if (!gfs2_glock_is_locked_by_me(gl)) {
- 		ret = gfs2_glock_nq_init(gl, LM_ST_EXCLUSIVE, 0, &gh);
- 		if (ret) {
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+@@ -1384,9 +1385,10 @@ static inline void perf_sample_save_callchain(struct perf_sample_data *data,
+ 		return;
+ 
+ 	data->callchain = perf_callchain(event, regs);
+-	size += data->callchain->nr;
++	nr = READ_ONCE(data->callchain->nr);
++	data->callchain_nr = nr;
+ 
+-	data->dyn_size += size * sizeof(u64);
++	data->dyn_size += (1 + nr) * sizeof(u64);
+ 	data->sample_flags |= PERF_SAMPLE_CALLCHAIN;
+ }
+ 
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 4ab3919ac78e..f2e8d1e60720 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -8451,11 +8451,12 @@ void perf_output_sample(struct perf_output_handle *handle,
+ 		perf_output_read(handle, event);
+ 
+ 	if (sample_type & PERF_SAMPLE_CALLCHAIN) {
+-		int size = 1;
++		u64 nr = data->callchain_nr;
+ 
+-		size += data->callchain->nr;
+-		size *= sizeof(u64);
+-		__output_copy(handle, data->callchain, size);
++		__output_copy(handle, &nr, sizeof(nr));
++		if (nr)
++			__output_copy(handle, data->callchain->ip,
++				      nr * sizeof(u64));
+ 	}
+ 
+ 	if (sample_type & PERF_SAMPLE_RAW) {
 -- 
-2.43.0
+2.56.1
 
