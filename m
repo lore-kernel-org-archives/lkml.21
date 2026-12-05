@@ -1,54 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796494720;
-	b=LNKN6yKHTQknHMMP0STSNcd53EUM70dhaMbX4hH9bcj5y5KLpAHz3o+dNoWjl2XXIVL4
-	 7vIrw5NZZfO57ZVXafCm8R5g40XPTVAf/wb8/F3RnX3fYJV+cEUTibzhImIKoTBS9plRX
-	 S0BvbJTfWAyKen8Y6gcrphMiDzrXVD2J7v6qadW8/5OuKS0/Eet0l4WeMTmOVGoghsCMJ
-	 2vrsdBgBKdHy+yQGxWVTyfPRAdt0Lf7SDnyWxYo3V9MjhgSbmvoJ71C9GV9a1VIjP+jwM
-	 gKfdS1dUV5E3EKeKtdBh8l4CCQaB3GsU+4JSR5Njib9OYahYX4femT7VuE3+8f7t0aQ==
+	t=1796494781;
+	b=gYe+oG8D4Jmes0g0FLvOSH3hWvb+2Ze58jTnr5JoHaCZFVvBhYPUAZ1in0CZvbaY7cz+
+	 jeUhstFVO0u4cIw41+IYAu2L/ZYm4U4/ncNRDEZ5Q2fRU5j0ey/jVgO7vvwAQnxHkgn3j
+	 XQA4PIbum2mThuhjzS97MFasPf/Fp+hSzl3nC9n9r+k+mbH+GlxW4uLF/tfd09VE7sYuz
+	 JcBaOygeYW9IsCiZHKEbdKlhVr5bbcR+v9jlPlnW2UYkyCdgAm06Q8y6TlMlZry7XI2Qa
+	 Wvu1mbgdTFgckJRmTqRELOBU3clJwuRNCp5/h8yLU33sRp19s0Hi6IewJAB+CLHq01A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796494720;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SKQrHE5jcTU7v7o7nvjbVK4YOV2VsMLj8QsDBrGv/ms=;
-	b=cTM4PXZmUZJp+k7dNAOK9pXRZMKZTp4vEOAn5dQY/lAVwK/u9cN6Y/jLXSPJX0+kLU+W
-	 RLl7g21pfA3XT7EIVj7GJsXYIcGOZeZT840m2eBbG5WF8D1U7v/ZJoDFPQ6pY5pRatX/f
-	 LxKKTWcHnC6nreJW4IBtn2HApgTIi6CDiFp+hlj3Rqv5J/D/hfMPyJfc+SEwqmEfPP5vB
-	 L5O3fzbgPxk42rTL3YahdK+I8WeQvUMDkOAOX86ZhvtEKb4CMflFJ9IhNf8z4myIHNTAm
-	 ppOxCgatOFsiF5OXUW/D2ueLkYIezLUInSYZC/uYZKCplqeQpWriAzpoz8HsReGNhrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796494781;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Em0V4hkcEk85O5shSlvwiaCD8y84kmGiVm98PJCHyck=;
+	b=MH3mxCULG1sgsP1i1NU4N1RllW++hAgMNhQhALEuySItLBKshOFJU9lhbslsasVWr9iY
+	 OmxfQVdqsQSX3F73FkFquUm8PwFQesULv1n3l1sn0Iu0xNPUWqglJkjgCWw0EZu4S+SmA
+	 GuFZ5XxzbAQwD6uniI3BvvadV0dPg9WiQ3jXOXSgTLujXVPby3CW9GILI2MJAafDsAPvf
+	 XkTzVRrtzkGHXDhKRJMmYutoXSo0LQgtAd7m+SPnfcH4fOWZiUq0eeMl+zMVUTGKowrEn
+	 k0glAjNRygp4orGvkiVD/bGpXd6rmHfKzhPyo+TJPR85EtE+XbTRKsc7B+f6AnzUPGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NBSCdbgf;
-	arc=none smtp.remote-ip=95.215.58.35
-Received: from mta1.migadu.com (out-35.mta1.migadu.com [95.215.58.35])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="CBjcTs/K";
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58943606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 18:18:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58943606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD649606A322;
+	Sat,  5 Dec 2026 18:19:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD649606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NBSCdbgf
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5aExNy1DrtTHJa+P2rYB+4iE0pQ3JujTDBDG03Um3hA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796494717; v=1; x=1797099517;
- b=NBSCdbgfLX6RBsODyuXIBFijJRB51kA8lHqS9TZzPbprou9/t++BMySUbrydlJQyfv+ojRFz
- ECD67rQG2b8PW+1bSPaP6ovoaATuSuMM5VjY0v7d8l4+IJl+bZbkyKry8hLF3dU506Pz8cDbz/4
- iZ1fa9Ckckwm13YVuH73PJFY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e8b4f77efc420cec;
-	Sat, 05 Dec 2026 18:18:37 +0000
-X-Mizu-Trace-ID: e8b4f77efc420cec
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <7cca69a6-7e73-451c-b585-370c37f3de2e@linux.dev>
-Date: Sat, 5 Dec 2026 19:18:31 +0100
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=CBjcTs/K
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id EC85840E0222;
+	Sat,  5 Dec 2026 18:19:36 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id BNf5r6yvH0In; Sat,  5 Dec 2026 18:19:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796494774; bh=Em0V4hkcEk85O5shSlvwiaCD8y84kmGiVm98PJCHyck=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=CBjcTs/KcepjgzglGB9hyAGbl0OIbg71oMjqCPlDP7UDc6YeYk24NYa9ExDsp6FpT
+	 oYIycg/n5sH04Pip/VjcBdR15hoaiR6Qm4kmPlsJLb4Q7F4Ko0YIJxDKOUFxbSdeH8
+	 /stu8dXnojZdYLRuJCHlJYMpsGOKlwUV+n4WU5IDrr9O08jxya3Gm9hZfycOmn7LeT
+	 8CO13ewttO9q2/9lN0ou7YUT2WB7hfaJ4mTl++0x68fD+V7H2Po8TNs2A5IufXTaYJ
+	 B/shP0wHV8MB8UV0lCFapxc/gjGNBecnQiFMffiRGr3BomTU1vhHQNv/SG50mb2x95
+	 G6BldZeZjLq/qfwKMN8vdVCXtiLGGI33R6hEF3PIuPPhT03a5L3yR7zTi17i/Lksk2
+	 ziNc60rwtlfLOxALkAK8K9PieL8/qKlBVitVAaoCjbe7OHaKW9fHP1TP2o7lZgZIVJ
+	 nUK2UHmLTfx9qUwNHXBsNcPRNRYULEpcvvo+REeONAW1TIVgpnzceCvLa5/OVe3aYf
+	 lI5E6GxrebV7jGKNW4G27jcPUvD3jXI2ycQtTwyHeqLifnljgfDZ9sjQ4E1ATXfZC2
+	 SOLCBx6g51ntr90umiyyoviGf98aGbuEtyRHWy1hG+Jnm9XJ1ws77yKWOO4XJaDkx0
+	 e1RIbM86J8x0PNxKGvOc1ib0=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 6B42E40E021A;
+	Sat,  5 Dec 2026 18:19:27 +0000 (UTC)
+Date: Sat, 5 Dec 2026 10:19:24 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Aibing Chen <chenaibing@cmss.chinamobile.com>,
+	Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] EDAC/octeon: enlarge the L2C error message buffer
+Message-ID: <20261205181924.GAaxRVrOE5VXIlb8n1@fat_crate.local>
+References: <20261114121516.1306-1-chenaibing@cmss.chinamobile.com>
+ <axP2Vz4eg87Tybol@alpha.franken.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,139 +81,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-next v2] RDMA/siw: Fix overflow in inline SGE length
- check
-To: Andrew Stellman <bugs@stellman-greene.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261205150402.97273-1-bugs@stellman-greene.com>
-From: Bernard Metzler <bernard.metzler@linux.dev>
-In-Reply-To: <20261205150402.97273-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axP2Vz4eg87Tybol@alpha.franken.de>
 
-On 05.12.2026 16:04, Andrew Stellman wrote:
-> From: Andrew Stellman <astellman@stellman-greene.com>
-> 
-> siw_copy_inline_sgl() adds each u32 SGE length to the int running total
-> 'bytes' before checking the total against SIW_MAX_INLINE, so lengths that
-> add up to 2^32 or more can wrap the total to a small value, and memcpy()
-> then copies the full SGE length into the inline area of the send queue
-> entry. With inline SGE lengths of 16 and 0xfffffff8 from a kernel
-> caller, siw_post_send() returns 0 and KASAN reports:
-> 
-> [   45.087395] ==================================================================
-> [   45.087402] BUG: KASAN: vmalloc-out-of-bounds in siw_copy_inline_sgl.isra.0+0xdc/0x1e0
-> [   45.087432] Write of size 4294967288 at addr ffff800080069038 by task insmod/418
-> 
-> [   45.087439] CPU: 4 UID: 0 PID: 418 Comm: insmod Tainted: G           O        7.4.0-rc5 #1 PREEMPT(full)
-> [   45.087442] Tainted: [O]=OOT_MODULE
-> [   45.087443] Hardware name: linux,dummy-virt (DT)
-> [   45.087445] Call trace:
-> [   45.087449]  show_stack+0x18/0x24 (C)
-> [   45.087458]  dump_stack_lvl+0x60/0x80
-> [   45.087461]  print_report+0x17c/0x4d8
-> [   45.087464]  kasan_report+0xbc/0x124
-> [   45.087473]  kasan_check_range+0x100/0x1a8
-> [   45.087475]  __asan_memcpy+0x54/0xa0
-> [   45.087477]  siw_copy_inline_sgl.isra.0+0xdc/0x1e0
-> [   45.087480]  siw_post_send+0x8cc/0x1900
-> [   45.087483]  siw050_init+0x2a0/0x1000 [siw050_kclient]
-> [   45.087487]  do_one_initcall+0xd0/0x320
-> [   45.087490]  do_init_module+0x22c/0x6d0
-> [   45.087495]  load_module+0x3ac4/0x4dec
-> [   45.087496]  init_module_from_file+0x164/0x180
-> [   45.087498]  __arm64_sys_finit_module+0x334/0x740
-> [   45.087500]  invoke_syscall+0x74/0x2c0
-> [   45.087505]  el0_svc_common.constprop.0+0xac/0x230
-> [   45.087507]  do_el0_svc+0x40/0x58
-> [   45.087509]  el0_svc+0x38/0xa0
-> [   45.087522]  el0t_64_sync_handler+0xa0/0xe4
-> [   45.087524]  el0t_64_sync+0x198/0x19c
-> 
-> [   45.087527] The buggy address belongs to a 1-page vmalloc region starting at 0xffff800080069000 allocated at vcalloc_noprof+0x20/0x40
-> [   45.087539] The buggy address belongs to the physical page:
-> [   45.087541] page: refcount:1 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1270e8
-> [   45.087545] flags: 0xbfffe0000000000(node=0|zone=2|lastcpupid=0x1ffff)
-> [   45.087549] raw: 0bfffe0000000000 0000000000000000 dead000000000122 0000000000000000
-> [   45.087550] raw: 0000000000000000 0000000000000000 00000001ffffffff 0000000000000000
-> [   45.087551] page dumped because: kasan: bad access detected
-> 
-> [   45.087552] Memory state around the buggy address:
-> [   45.087553]  ffff800080069280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-> [   45.087554]  ffff800080069300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-> [   45.087555] >ffff800080069380: 00 00 00 00 00 00 00 00 f8 f8 f8 f8 f8 f8 f8 f8
-> [   45.087555]                                            ^
-> [   45.087556]  ffff800080069400: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
-> [   45.087559]  ffff800080069480: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
-> [   45.087560] ==================================================================
-> 
-> Make the running total a u64 so it can't wrap; such a work request now
-> fails with -EINVAL instead of being posted.
-> 
-> The issue was found by Claude Opus 5.5 running Quality Playbook, an
-> LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with OpenAI GPT-6 (Codex), this changelog with
-> OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
-> 
-> Fixes: 303ae1cdfdf7 ("rdma/siw: application interface")
-> Suggested-by: Bernard Metzler <bernard.metzler@linux.dev>
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-> ---
-> v2: Make 'bytes' a u64 instead of checking before the addition, as
-> Bernard Metzler suggested.
-> v1: https://lore.kernel.org/r/20261202165018.50109-1-bugs@stellman-greene.com
-> 
-> Tested on mainline 19cc08c1a6a6 (7.4.0-rc5) in arm64 QEMU with KASAN
-> and CONFIG_RDMA_SIW=y, using an out-of-tree module that posts an inline
-> IB_WR_SEND: SGE lengths 16 and 0xfffffff8 got -EINVAL with bad_wr set
-> and no KASAN report, and a 16 + 8 byte inline send returned 0.
-> 
-> A reproducer is available on request.
-> 
->   drivers/infiniband/sw/siw/siw_verbs.c | 11 +++++------
->   1 file changed, 5 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/infiniband/sw/siw/siw_verbs.c b/drivers/infiniband/sw/siw/siw_verbs.c
-> index 80ef4cb95f..1a650f5f91 100644
-> --- a/drivers/infiniband/sw/siw/siw_verbs.c
-> +++ b/drivers/infiniband/sw/siw/siw_verbs.c
-> @@ -657,7 +657,8 @@ static int siw_copy_inline_sgl(const struct ib_send_wr *core_wr,
->   {
->   	struct ib_sge *core_sge = core_wr->sg_list;
->   	void *kbuf = &sqe->sge[1];
-> -	int num_sge = core_wr->num_sge, bytes = 0;
-> +	int num_sge = core_wr->num_sge;
-> +	u64 bytes = 0;
->   
->   	sqe->sge[0].laddr = (uintptr_t)kbuf;
->   	sqe->sge[0].lkey = 0;
-> @@ -668,17 +669,15 @@ static int siw_copy_inline_sgl(const struct ib_send_wr *core_wr,
->   			continue;
->   		}
->   		bytes += core_sge->length;
-> -		if (bytes > SIW_MAX_INLINE) {
-> -			bytes = -EINVAL;
-> -			break;
-> -		}
-> +		if (bytes > SIW_MAX_INLINE)
-> +			return -EINVAL;
-makes sense.
+On Sat, Dec 05, 2026 at 12:32:39PM +0100, Thomas Bogendoerfer wrote:
+> applied to mips-next
 
+Please unapply it:
 
->   		memcpy(kbuf, ib_virt_dma_to_ptr(core_sge->addr),
->   		       core_sge->length);
->   
->   		kbuf += core_sge->length;
->   		core_sge++;
->   	}
-> -	sqe->sge[0].length = max(bytes, 0);
-> +	sqe->sge[0].length = bytes;
->   	sqe->num_sge = bytes > 0 ? 1 : 0;
->   
->   	return bytes;
-better cast it to (int)bytes to show we know what we are doing :)
-thanks!
+https://lore.kernel.org/all/20261202211435.GAaxCKO984UgP1llg5@fat_crate.local
 
+And for the future, it is enough if you ack the EDAC patch but not take it
+through your tree so that we avoid cross-tree interactions. I.e., imagine
+we're doing some tree-wide changes in EDAC-land and so on.
+
+Thx.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
