@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433923;
-	b=U1F6xqWFq6bJq79Xaktu05rQFo7wmoq4p4DPVILAExb7V8D6czybqj+TFjO9a34s/G/g
-	 hMryUHLuISZ20InWIQGd2QBllB4jwm/s8asDjaqMAjq02eY8scFWmoyptF+rHuVb5ojGG
-	 FMMzzc1iF/j5bz6ZFdVF9ukURVlT1B4HzQAI2QgtxK8InHe420kBcpUX2H9ww7cFp8qPw
-	 TuLIgjO2RxJVitznaybJ4KaI5p/BNvSMIvVVWY5KB1/ss9BGmMvEdrq3O3+7BguyFq7iv
-	 /RT2z+MLNp18/HuDGQxoaHIdxD1vOwQPR12j+ygJ2bAGme7n1YNUD/MAr16nce//rYQ==
+	t=1796433932;
+	b=vgGUekTBCtb3Gu0CYWX9P7HasCQqiLoNIa67t2D/jIWnJQSqC1s15WH2VVRJlSzVAD9H
+	 yniElAw1/loLTjxXehuhZQyqvG0RxoqaBG2oCodvJnqZ5/1fSFPdCuarGCWEhockPdE2/
+	 XquV7lYpgbDSdcBVcZwOhzsqfa/JsebSOz+54jHngdI0I8Fs1+BlM3cDmKgNpDLCwGuXK
+	 bnl36NyVsOSvBqroZUl1kwaj47oQniDe1fq3UubZXj5rQkVpYfhd6Fb2JZQHRYl25mR15
+	 +lvuNXDMslwcwuTreBk0eGYX5UxVbv8MsP4Wh4NScxW6gVw0H85DFJZjcVFLn6eAtSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433932;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/7U0hgxARFnE+H27qw8JNzb4/AFjqkuuXPs0ldlv+XU=;
-	b=SOnz58Dswsiam4vZ9i0kHA/JBsW8opInGdt76gfwsoL9uUtKON9Y1tnwhY4gZDN95jVs
-	 d7tK95z7jWaajaxXkWlQMSg/DGtSmf2m+ERADwLACnsewCGFSfZyJzclvRQWynWcE8rr9
-	 1X7bqSPhScoHRv/4cdWV9Pbp3IVJmHWakjL4VNLOHDDpDEnU0gO9rmv+QHpdzhhnhNi0v
-	 53pOXZE8iTas5/+INfx4eXHvPr8d2LZxqTqIJlsEHJG7J5jrAT0gpG3riLj7EOZ97TuIX
-	 FhVrpIIhl/1afW5XuAb7SQsigI94igl6Mu5vlZSEObNIuKZmFXErftV3PB1V2tKid4Q==
+	bh=UWgiLqqAPatviLU+Wz1bFVfUtjEdJPHO11EZX7Iq/mY=;
+	b=DodUZO9gq9jeCu2wmafFVW7dAKBB3X6Wd+9NT+5CQ39RvNfX8NKgBPUgffJR4hUu/1W7
+	 GgP4tSKt1QDhqkmGeXq5SejQi4OPwesoUajSxm1EvVgMafkdWlzRE5NVSSows/5VeYvLT
+	 ugEKdNP9kquUBo668F5/xYgspUhevZRRf1N5muA8Qu3E7382VK7ROK7XAUuy6gSTQKvtI
+	 9CLLFexkGA08UVbOqHJwmSr5EfNeMPjam4UG7ZKTEl33vlaUhUJUPpX3bKmpWs+a1EGuh
+	 l63UNCudo+tf78kWQeyeacv5J9ing3hXiEZ7YG7CsU+P82KnAmKGI0o+OSERObGKAYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=lzjOmoxZ;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="WTut37/m";
+	arc=none smtp.remote-ip=115.124.30.101
+Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12E0606A32F;
-	Sat,  5 Dec 2026 01:25:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D12E0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E212606A322;
+	Sat,  5 Dec 2026 01:25:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E212606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=lzjOmoxZ
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WTut37/m
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796433914; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=/7U0hgxARFnE+H27qw8JNzb4/AFjqkuuXPs0ldlv+XU=;
-	b=lzjOmoxZlk6EcfbnhQEIZSSA3EkaSUbQqkPhUHF1ikvPN/9HBh8Zoia1Ig/gOJvOWtXwNNP5rdxiC6mgomSDlNIQePsL+Dfaqg/gFit2W3Vv59u5+fIlG7On+SXigrvXIVH4S9nFYZLyL1HsDcftFWSdHn+f6Pz+91sqN4nLSFw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISF7Q_1796433908;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISF7Q_1796433908 cluster:ay36)
+	t=1796433922; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=UWgiLqqAPatviLU+Wz1bFVfUtjEdJPHO11EZX7Iq/mY=;
+	b=WTut37/mVwGshfTOmigSEWty3hukhhsE266KOOKaznQXhkGE/Cxn27WxGkoJhn4fdeOmz63AnefcoE/jC6PEHE2jnWPi5zukQQhsgdg6XtUNOPTcKDzDUJEy9yZtrgcBDwnKV+acgkZeW5evj4aqgNU7wQBYfzpgfCgiae4RpMU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISF9w_1796433916;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISF9w_1796433916 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 09:25:10 +0800
+          Sat, 05 Dec 2026 09:25:18 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: catalin.marinas@arm.com,
 	will@kernel.org,
@@ -116,9 +116,9 @@ Cc: mark.rutland@arm.com,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v16 4/9] arm64: enable recover from synchronous external abort in kernel context
-Date: Sat,  5 Dec 2026 09:24:29 +0800
-Message-ID: <20261205012435.1406255-5-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v16 6/9] arm64: support copy_mc_[user]_highpage()
+Date: Sat,  5 Dec 2026 09:24:31 +0800
+Message-ID: <20261205012435.1406255-7-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
 References: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
@@ -133,344 +133,554 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ruidong Tian <tianruidong@linux.alibaba.com>
+From: Tong Tiangen <tongtiangen@huawei.com>
 
-For the arm64 kernel, when it processes hardware memory errors for
-synchronize notifications(do_sea()), if the errors is consumed within the
-kernel, the current processing is panic. However, it is not optimal.
+Currently, many scenarios that can tolerate memory errors when copying page
+have been supported in the kernel[1~9], all of which are implemented by
+copy_mc_[user]_highpage(). arm64 should also support this mechanism.
 
-Take copy_from/to_user for example, If ld* triggers a memory error, even in
-kernel mode, only the associated process is affected. Killing the user
-process and isolating the corrupt page is a better choice.
+Due to mte, arm64 needs to have its own copy_mc_[user]_highpage()
+architecture implementation, macros __HAVE_ARCH_COPY_MC_HIGHPAGE and
+__HAVE_ARCH_COPY_MC_USER_HIGHPAGE have been added to control it.
 
-Add new fixup type EX_TYPE_KACCESS_SEA to identify insn that can recover
-from memory errors triggered by access to kernel memory, and this fixup
-type is used in __arch_copy_to_user(), This make the regular copy_to_user()
-will handle kernel memory errors.
+Add new helper copy_mc_page() which provide a page copy implementation with
+hardware memory error safe. The code logic of copy_mc_page() is the same as
+copy_page(), and the main logic is extracted to copy_page_template.S. Both
+the ldp and MOPS source operations in the MC variant carry
+EX_TYPE_KACCESS_SEA fixups and return -EFAULT when a recoverable SEA is
+consumed.
 
-[Ruidong: modify subject and rename EX_TYPE_KACCESS_ERR_ZERO_MEM_ERR to
-EX_TYPE_KACCESS_SEA]
+[Ruidong: add FEAT_MOPS support]
 
-Also reject EX_TYPE_KACCESS_SEA in insn_may_access_user(). These entries
-mark kernel source accesses, not user accesses. Treating them as uaccess
-could route a TTBR0/PAN fault through user fault handling instead of
-preserving the kernel-access checks.
+[1] commit d302c2398ba2 ("mm, hwpoison: when copy-on-write hits poison, take page offline")
+[2] commit 1cb9dc4b475c ("mm: hwpoison: support recovery from HugePage copy-on-write faults")
+[3] commit 6b970599e807 ("mm: hwpoison: support recovery from ksm_might_need_to_copy()")
+[4] commit 98c76c9f1ef7 ("mm/khugepaged: recover from poisoned anonymous memory")
+[5] commit 12904d953364 ("mm/khugepaged: recover from poisoned file-backed memory")
+[6] commit 658be46520ce ("mm: support poison recovery from copy_present_page()")
+[7] commit aa549f923f5e ("mm: support poison recovery from do_cow_fault()")
+[8] commit f00b295b9b61 ("fs: hugetlbfs: support poisoned recover from hugetlbfs_migrate_folio()")
+[9] commit 060913999d7a ("mm: migrate: support poisoned recover from migrate folio")
 
-A successful GHES claim is not sufficient to skip a kernel instruction.
-Only an exact EL1 data abort with FSC_EXTABT, no S1PTW and SET=0 is
-eligible for an explicit SEA fixup. SET=0 means UER on RAS systems and is
-RES0 on non-RAS systems; UC, UEO and other encodings are rejected. UEO
-support is left for a separate RAS-version-aware change with
-fault-injection coverage. Instruction aborts, table-walk/parity errors and
-faults without a suitable handler continue through the existing failure
-path. Do not use the SError-only AET encoding for this decision.
+Select ARCH_HAS_COPY_MC when ACPI_APEI_SEA is enabled, since the recovery
+relies on the in-kernel SEA claim path rather than merely on GHES.
 
-Pass the real ESR to fixup_exception_me() and handle EX_TYPE_UACCESS_CPY
-with the existing direction-aware handler. The SEA-only path additionally
-accepts copy_to_user's kernel source read, matching its scalar path;
-copy_from_user's kernel destination and all ordinary translation faults
-remain unchanged. MOPS usercopy faults bypass the single-byte try-harder
-path so a zero-progress fault cannot repeat the same access.
+Use the existing dstin register alias for the MOPS template invocation.
 
-This bypass applies to ordinary MOPS faults as well: a zero-progress fault
-may return the full residual instead of first retrying one byte. This is an
-intentional conservative change to avoid repeating an SEA. Scalar faults
-retain the existing try-harder behavior.
+When MTE tag copying fails, current callers do not publish the destination
+page and eventually free it. The existing buddy and hugetlb free paths clear
+the tag/lock state, so a tag-only rollback would be insufficient and is not
+attempted here.
 
-EX_TYPE_KACCESS_SEA accepts source reads only. In particular, a MOPS
-destination write is not implicitly recovered by annotating the whole copy
-instruction.
+Match copy_highpage() when the tagging helpers report an already-tagged
+destination. Folio migration can legitimately reuse such a page, so the MC
+path must not emit a spurious WARN for that case.
 
-Qoder, an AI coding assistant, helped review the extable type usage and
-TTBR0/PAN negative path, restrict the recoverable SEA/SET conditions, and
-review the MOPS uaccess direction and repeated-fault paths.
+Queue the actual source page with flags=0 on each data or tag-copy failure,
+matching the generic highpage fallback. A hugetlb tag failure queues the
+failing subpage rather than always using the head page. GHES may already
+have queued the same PFN; supported RAM callers rely on MM's already-poisoned
+handling to avoid a second substantive isolation. Duplicate FIFO entries,
+trace events and logs are still possible. This is not a strict exactly-once
+or final-recovery guarantee and does not establish dev_pagemap idempotency.
+
+Qoder, an AI coding assistant, helped analyze the MOPS/MTE review feedback,
+the destination-page lifecycle, source-page recovery queueing and the
+7.4-rc5 integration, and drafted the corresponding description updates.
 
 Signed-off-by: Tong Tiangen <tongtiangen@huawei.com>
 Signed-off-by: Ruidong Tian <tianruidong@linux.alibaba.com>
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- arch/arm64/include/asm/asm-extable.h |  5 +++
- arch/arm64/include/asm/asm-uaccess.h |  4 +++
- arch/arm64/include/asm/extable.h     |  1 +
- arch/arm64/lib/copy_from_user.S      |  6 ++--
- arch/arm64/lib/copy_to_user.S        | 16 +++++-----
- arch/arm64/mm/extable.c              | 47 +++++++++++++++++++++++++---
- arch/arm64/mm/fault.c                | 38 +++++++++++++++++-----
- 7 files changed, 96 insertions(+), 21 deletions(-)
+ arch/arm64/Kconfig                   |  1 +
+ arch/arm64/include/asm/asm-extable.h |  1 +
+ arch/arm64/include/asm/mte.h         |  9 +++
+ arch/arm64/include/asm/page.h        | 12 ++++
+ arch/arm64/lib/Makefile              |  2 +
+ arch/arm64/lib/copy_mc_page.S        | 43 ++++++++++++++
+ arch/arm64/lib/copy_page.S           | 67 ++++------------------
+ arch/arm64/lib/copy_page_template.S  | 70 +++++++++++++++++++++++
+ arch/arm64/lib/mte.S                 | 29 ++++++++++
+ arch/arm64/mm/copypage.c             | 85 ++++++++++++++++++++++++++++
+ include/linux/highmem.h              |  8 +++
+ 11 files changed, 271 insertions(+), 56 deletions(-)
+ create mode 100644 arch/arm64/lib/copy_mc_page.S
+ create mode 100644 arch/arm64/lib/copy_page_template.S
 
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 9b08b2457a55..0c017bdc7759 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -21,6 +21,7 @@ config ARM64
+ 	select ARCH_HAS_CACHE_LINE_SIZE
+ 	select ARCH_HAS_CC_PLATFORM
+ 	select ARCH_HAS_CPU_CACHE_INVALIDATE_MEMREGION
++	select ARCH_HAS_COPY_MC if ACPI_APEI_SEA
+ 	select ARCH_HAS_CURRENT_STACK_POINTER
+ 	select ARCH_HAS_DEBUG_VIRTUAL
+ 	select ARCH_HAS_DEBUG_VM_PGTABLE
 diff --git a/arch/arm64/include/asm/asm-extable.h b/arch/arm64/include/asm/asm-extable.h
-index 06b19023939b..8450ec5a3af6 100644
+index 8450ec5a3af6..cf4af0a1e8cd 100644
 --- a/arch/arm64/include/asm/asm-extable.h
 +++ b/arch/arm64/include/asm/asm-extable.h
 @@ -10,6 +10,7 @@
  #define EX_TYPE_ACCESS_ERR_ZERO		2
  #define EX_TYPE_UACCESS_CPY		3
  #define EX_TYPE_LOAD_UNALIGNED_ZEROPAD	4
-+#define EX_TYPE_KACCESS_SEA		5
++/* Kernel source reads eligible for SEA recovery, including MOPS copies. */
+ #define EX_TYPE_KACCESS_SEA		5
  
  /* Data fields for EX_TYPE_ACCESS_ERR_ZERO */
- #define EX_DATA_REG_ERR_SHIFT	0
-@@ -76,6 +77,10 @@
- 	__ASM_EXTABLE_RAW(\insn, \fixup, EX_TYPE_UACCESS_CPY, \uaccess_is_write)
- 	.endm
+diff --git a/arch/arm64/include/asm/mte.h b/arch/arm64/include/asm/mte.h
+index ff3d78329be0..4ed248a388aa 100644
+--- a/arch/arm64/include/asm/mte.h
++++ b/arch/arm64/include/asm/mte.h
+@@ -97,6 +97,11 @@ void mte_zero_clear_page_tags(void *addr);
+ void mte_clear_folio_tags(struct folio *folio);
+ void mte_sync_tags(pte_t pte, unsigned int nr_pages);
+ void mte_copy_page_tags(void *kto, const void *kfrom);
++
++#ifdef CONFIG_ARCH_HAS_COPY_MC
++int mte_copy_mc_page_tags(void *kto, const void *kfrom);
++#endif
++
+ void mte_thread_init_user(void);
+ void mte_thread_switch(struct task_struct *next);
+ void mte_cpu_setup(void);
+@@ -136,6 +141,10 @@ static inline void mte_sync_tags(pte_t pte, unsigned int nr_pages)
+ static inline void mte_copy_page_tags(void *kto, const void *kfrom)
+ {
+ }
++static inline int mte_copy_mc_page_tags(void *kto, const void *kfrom)
++{
++	return 0;
++}
+ static inline void mte_thread_init_user(void)
+ {
+ }
+diff --git a/arch/arm64/include/asm/page.h b/arch/arm64/include/asm/page.h
+index b2eaa63d9056..c74292da41a3 100644
+--- a/arch/arm64/include/asm/page.h
++++ b/arch/arm64/include/asm/page.h
+@@ -40,6 +40,18 @@ void copy_user_highpage(struct page *to, struct page *from,
+ void copy_highpage(struct page *to, struct page *from);
+ #define __HAVE_ARCH_COPY_HIGHPAGE
  
-+	.macro          _asm_extable_kaccess_sea, insn, fixup
-+	__ASM_EXTABLE_RAW(\insn, \fixup, EX_TYPE_KACCESS_SEA, 0)
++#ifdef CONFIG_ARCH_HAS_COPY_MC
++int copy_mc_page(void *to, const void *from);
++#define __HAVE_ARCH_COPY_MC_PAGE
++
++int copy_mc_highpage(struct page *to, struct page *from);
++#define __HAVE_ARCH_COPY_MC_HIGHPAGE
++
++int copy_mc_user_highpage(struct page *to, struct page *from,
++		unsigned long vaddr, struct vm_area_struct *vma);
++#define __HAVE_ARCH_COPY_MC_USER_HIGHPAGE
++#endif
++
+ struct folio *vma_alloc_zeroed_movable_folio(struct vm_area_struct *vma,
+ 						unsigned long vaddr);
+ #define vma_alloc_zeroed_movable_folio vma_alloc_zeroed_movable_folio
+diff --git a/arch/arm64/lib/Makefile b/arch/arm64/lib/Makefile
+index 38ffd359123c..f7952eb7fb8c 100644
+--- a/arch/arm64/lib/Makefile
++++ b/arch/arm64/lib/Makefile
+@@ -11,6 +11,8 @@ lib-y		:= clear_user.o delay.o copy_from_user.o		\
+ 
+ lib-$(CONFIG_ARCH_HAS_UACCESS_FLUSHCACHE) += uaccess_flushcache.o
+ 
++lib-$(CONFIG_ARCH_HAS_COPY_MC) += copy_mc_page.o
++
+ obj-$(CONFIG_FUNCTION_ERROR_INJECTION) += error-inject.o
+ 
+ obj-$(CONFIG_ARM64_MTE) += mte.o
+diff --git a/arch/arm64/lib/copy_mc_page.S b/arch/arm64/lib/copy_mc_page.S
+new file mode 100644
+index 000000000000..542a083e2fd8
+--- /dev/null
++++ b/arch/arm64/lib/copy_mc_page.S
+@@ -0,0 +1,43 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++
++#include <linux/linkage.h>
++#include <linux/const.h>
++#include <asm/assembler.h>
++#include <asm/page.h>
++#include <asm/cpufeature.h>
++#include <asm/alternative.h>
++#include <asm/asm-extable.h>
++#include <asm/asm-uaccess.h>
++
++/*
++ * Copy a page from src to dest (both are page aligned) with memory error safe
++ *
++ * Parameters:
++ *	x0 - dest
++ *	x1 - src
++ * Returns:
++ *	x0 - Return 0 on success, or -EFAULT for a supported source SEA.
++ */
++	.macro ldp1 reg1, reg2, ptr, val
++	KERNEL_SEA(9998f, ldp \reg1, \reg2, [\ptr, \val])
 +	.endm
 +
- #else /* __ASSEMBLER__ */
- 
- #include <linux/stringify.h>
-diff --git a/arch/arm64/include/asm/asm-uaccess.h b/arch/arm64/include/asm/asm-uaccess.h
-index 12aa6a283249..27bf8edbf597 100644
---- a/arch/arm64/include/asm/asm-uaccess.h
-+++ b/arch/arm64/include/asm/asm-uaccess.h
-@@ -57,6 +57,10 @@ alternative_else_nop_endif
- 	.endm
- #endif
- 
-+#define KERNEL_SEA(l, x...)			\
-+9999:	x;					\
-+	_asm_extable_kaccess_sea	9999b, l
++	.macro cpy1 dst, src, count
++	.arch_extension mops
++	KERNEL_SEA(9998f, cpypwn [\dst]!, [\src]!, \count!)
++	KERNEL_SEA(9998f, cpymwn [\dst]!, [\src]!, \count!)
++	KERNEL_SEA(9998f, cpyewn [\dst]!, [\src]!, \count!)
++	.endm
 +
- #define USER(l, x...)				\
- 9999:	x;					\
- 	_asm_extable_uaccess	9999b, l
-diff --git a/arch/arm64/include/asm/extable.h b/arch/arm64/include/asm/extable.h
-index 9dc39612bdf5..87fba582b5a7 100644
---- a/arch/arm64/include/asm/extable.h
-+++ b/arch/arm64/include/asm/extable.h
-@@ -48,4 +48,5 @@ bool ex_handler_bpf(const struct exception_table_entry *ex,
- #endif /* !CONFIG_BPF_JIT */
- 
- bool fixup_exception(struct pt_regs *regs, unsigned long esr);
-+bool fixup_exception_me(struct pt_regs *regs, unsigned long esr);
- #endif
-diff --git a/arch/arm64/lib/copy_from_user.S b/arch/arm64/lib/copy_from_user.S
-index 400057d607ec..04f152ff5b03 100644
---- a/arch/arm64/lib/copy_from_user.S
-+++ b/arch/arm64/lib/copy_from_user.S
-@@ -54,7 +54,7 @@
- 
- 	.macro cpy1 dst, src, count
- 	.arch_extension mops
--	USER_CPY(9997f, 0, cpyfprt [\dst]!, [\src]!, \count!)
-+	USER_CPY(9998f, 0, cpyfprt [\dst]!, [\src]!, \count!)
- 	USER_CPY(9996f, 0, cpyfmrt [\dst]!, [\src]!, \count!)
- 	USER_CPY(9996f, 0, cpyfert [\dst]!, [\src]!, \count!)
- 	.endm
-@@ -69,9 +69,11 @@ SYM_FUNC_START(__arch_copy_from_user)
- 	ret
- 
- 	// Exception fixups
--9996:	b.cs	9997f
-+	// MOPS faults skip the zero-progress retry to avoid repeating an SEA.
-+9996:	b.cs	9998f
- 	// Registers are in Option A format
- 	add	dst, dst, count
-+	b	9998f
- 9997:	cmp	dst, dstin
- 	b.ne	9998f
- 	// Before being absolutely sure we couldn't copy anything, try harder
-diff --git a/arch/arm64/lib/copy_to_user.S b/arch/arm64/lib/copy_to_user.S
-index 819f2e3fc7a9..451bfeb0143b 100644
---- a/arch/arm64/lib/copy_to_user.S
-+++ b/arch/arm64/lib/copy_to_user.S
-@@ -20,7 +20,7 @@
-  *	x0 - bytes not copied
++SYM_FUNC_START(__pi_copy_mc_page)
++#include "copy_page_template.S"
++
++	mov x0, #0
++	ret
++
++9998:	mov x0, #-EFAULT
++	ret
++
++SYM_FUNC_END(__pi_copy_mc_page)
++SYM_FUNC_ALIAS(copy_mc_page, __pi_copy_mc_page)
++EXPORT_SYMBOL(copy_mc_page)
+diff --git a/arch/arm64/lib/copy_page.S b/arch/arm64/lib/copy_page.S
+index e6374e7e5511..e520777b5150 100644
+--- a/arch/arm64/lib/copy_page.S
++++ b/arch/arm64/lib/copy_page.S
+@@ -17,65 +17,20 @@
+  *	x0 - dest
+  *	x1 - src
   */
- 	.macro ldrb1 reg, ptr, val
--	ldrb  \reg, [\ptr], \val
-+	KERNEL_SEA(9998f, ldrb  \reg, [\ptr], \val)
- 	.endm
+-SYM_FUNC_START(__pi_copy_page)
+-#ifdef CONFIG_AS_HAS_MOPS
+-	.arch_extension mops
+-alternative_if_not ARM64_HAS_MOPS
+-	b	.Lno_mops
+-alternative_else_nop_endif
+-
+-	mov	x2, #PAGE_SIZE
+-	cpypwn	[x0]!, [x1]!, x2!
+-	cpymwn	[x0]!, [x1]!, x2!
+-	cpyewn	[x0]!, [x1]!, x2!
+-	ret
+-.Lno_mops:
+-#endif
+-	ldp	x2, x3, [x1]
+-	ldp	x4, x5, [x1, #16]
+-	ldp	x6, x7, [x1, #32]
+-	ldp	x8, x9, [x1, #48]
+-	ldp	x10, x11, [x1, #64]
+-	ldp	x12, x13, [x1, #80]
+-	ldp	x14, x15, [x1, #96]
+-	ldp	x16, x17, [x1, #112]
+-
+-	add	x0, x0, #256
+-	add	x1, x1, #128
+-1:
+-	tst	x0, #(PAGE_SIZE - 1)
  
- 	.macro strb1 reg, ptr, val
-@@ -28,7 +28,7 @@
- 	.endm
+-	stnp	x2, x3, [x0, #-256]
+-	ldp	x2, x3, [x1]
+-	stnp	x4, x5, [x0, #16 - 256]
+-	ldp	x4, x5, [x1, #16]
+-	stnp	x6, x7, [x0, #32 - 256]
+-	ldp	x6, x7, [x1, #32]
+-	stnp	x8, x9, [x0, #48 - 256]
+-	ldp	x8, x9, [x1, #48]
+-	stnp	x10, x11, [x0, #64 - 256]
+-	ldp	x10, x11, [x1, #64]
+-	stnp	x12, x13, [x0, #80 - 256]
+-	ldp	x12, x13, [x1, #80]
+-	stnp	x14, x15, [x0, #96 - 256]
+-	ldp	x14, x15, [x1, #96]
+-	stnp	x16, x17, [x0, #112 - 256]
+-	ldp	x16, x17, [x1, #112]
++	.macro ldp1 reg1, reg2, ptr, val
++	ldp \reg1, \reg2, [\ptr, \val]
++	.endm
  
- 	.macro ldrh1 reg, ptr, val
--	ldrh  \reg, [\ptr], \val
-+	KERNEL_SEA(9998f, ldrh  \reg, [\ptr], \val)
- 	.endm
+-	add	x0, x0, #128
+-	add	x1, x1, #128
+-
+-	b.ne	1b
+-
+-	stnp	x2, x3, [x0, #-256]
+-	stnp	x4, x5, [x0, #16 - 256]
+-	stnp	x6, x7, [x0, #32 - 256]
+-	stnp	x8, x9, [x0, #48 - 256]
+-	stnp	x10, x11, [x0, #64 - 256]
+-	stnp	x12, x13, [x0, #80 - 256]
+-	stnp	x14, x15, [x0, #96 - 256]
+-	stnp	x16, x17, [x0, #112 - 256]
++	.macro cpy1 dst, src, count
++	.arch_extension mops
++	cpypwn [\dst]!, [\src]!, \count!
++	cpymwn [\dst]!, [\src]!, \count!
++	cpyewn [\dst]!, [\src]!, \count!
++	.endm
  
- 	.macro strh1 reg, ptr, val
-@@ -36,7 +36,7 @@
- 	.endm
- 
- 	.macro ldr1 reg, ptr, val
--	ldr \reg, [\ptr], \val
-+	KERNEL_SEA(9998f, ldr \reg, [\ptr], \val)
- 	.endm
- 
- 	.macro str1 reg, ptr, val
-@@ -44,7 +44,7 @@
- 	.endm
- 
- 	.macro ldp1 reg1, reg2, ptr, val
--	ldp \reg1, \reg2, [\ptr], \val
-+	KERNEL_SEA(9998f, ldp \reg1, \reg2, [\ptr], \val)
- 	.endm
- 
- 	.macro stp1 reg1, reg2, ptr, val
-@@ -53,7 +53,7 @@
- 
- 	.macro cpy1 dst, src, count
- 	.arch_extension mops
--	USER_CPY(9997f, 1, cpyfpwt [\dst]!, [\src]!, \count!)
-+	USER_CPY(9998f, 1, cpyfpwt [\dst]!, [\src]!, \count!)
- 	USER_CPY(9996f, 1, cpyfmwt [\dst]!, [\src]!, \count!)
- 	USER_CPY(9996f, 1, cpyfewt [\dst]!, [\src]!, \count!)
- 	.endm
-@@ -68,13 +68,15 @@ SYM_FUNC_START(__arch_copy_to_user)
++SYM_FUNC_START(__pi_copy_page)
++#include "copy_page_template.S"
  	ret
- 
- 	// Exception fixups
--9996:	b.cs	9997f
-+	// MOPS faults skip the zero-progress retry to avoid repeating an SEA.
-+9996:	b.cs	9998f
- 	// Registers are in Option A format
- 	add	dst, dst, count
-+	b	9998f
- 9997:	cmp	dst, dstin
- 	b.ne	9998f
- 	// Before being absolutely sure we couldn't copy anything, try harder
--	ldrb	tmp1w, [srcin]
-+KERNEL_SEA(9998f, ldrb	tmp1w, [srcin])
- USER(9998f, sttrb tmp1w, [dst])
- 	add	dst, dst, #1
- 9998:	sub	x0, end, dst			// bytes not copied
-diff --git a/arch/arm64/mm/extable.c b/arch/arm64/mm/extable.c
-index 402c5db692ff..5ea013a3247c 100644
---- a/arch/arm64/mm/extable.c
-+++ b/arch/arm64/mm/extable.c
-@@ -30,6 +30,9 @@ bool insn_may_access_user(unsigned long addr, unsigned long esr)
- 	switch (ex->type) {
- 	case EX_TYPE_UACCESS_CPY:
- 		return cpy_faulted_on_uaccess(ex, esr);
-+	case EX_TYPE_KACCESS_SEA:
-+		/* These entries mark kernel source accesses, not uaccess. */
-+		return false;
- 	default:
- 		return true;
- 	}
-@@ -55,10 +58,14 @@ static bool ex_handler_access_err_zero(const struct exception_table_entry *ex,
- }
- 
- static bool ex_handler_uaccess_cpy(const struct exception_table_entry *ex,
--				   struct pt_regs *regs, unsigned long esr)
-+				   struct pt_regs *regs, unsigned long esr,
-+				   bool allow_kernel_source)
- {
--	/* Do not fix up faults on kernel memory accesses */
--	if (!cpy_faulted_on_uaccess(ex, esr))
-+	/* Only SEA may also accept copy_to_user's kernel source read. */
-+	if (!cpy_faulted_on_uaccess(ex, esr) &&
-+	    !(allow_kernel_source &&
-+	      FIELD_GET(EX_DATA_UACCESS_WRITE, ex->data) &&
-+	      !(esr & ESR_ELx_WNR)))
- 		return false;
- 
- 	regs->pc = get_ex_fixup(ex);
-@@ -101,10 +108,42 @@ bool fixup_exception(struct pt_regs *regs, unsigned long esr)
- 	case EX_TYPE_ACCESS_ERR_ZERO:
- 		return ex_handler_access_err_zero(ex, regs);
- 	case EX_TYPE_UACCESS_CPY:
--		return ex_handler_uaccess_cpy(ex, regs, esr);
-+		return ex_handler_uaccess_cpy(ex, regs, esr, false);
- 	case EX_TYPE_LOAD_UNALIGNED_ZEROPAD:
- 		return ex_handler_load_unaligned_zeropad(ex, regs);
-+	/*
-+	 * Kernel address faults (e.g. copy_to_user reading from kernel src).
-+	 * Do not fixup here: a translation fault on a kernel address is a
-+	 * kernel bug (e.g. NULL pointer dereference) and must oops.
-+	 * Only SEA (hardware memory error) should be fixed up, which is
-+	 * handled by fixup_exception_me() through the do_sea path.
-+	 */
-+	case EX_TYPE_KACCESS_SEA:
-+		return false;
- 	}
- 
- 	BUG();
- }
+ SYM_FUNC_END(__pi_copy_page)
+ SYM_FUNC_ALIAS(copy_page, __pi_copy_page)
+diff --git a/arch/arm64/lib/copy_page_template.S b/arch/arm64/lib/copy_page_template.S
+new file mode 100644
+index 000000000000..ad931c37dcec
+--- /dev/null
++++ b/arch/arm64/lib/copy_page_template.S
+@@ -0,0 +1,70 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2012 ARM Ltd.
++ */
 +
-+bool fixup_exception_me(struct pt_regs *regs, unsigned long esr)
++/*
++ * Copy a page from src to dest (both are page aligned)
++ *
++ * Parameters:
++ *	x0 - dest
++ *	x1 - src
++ */
++dstin	.req	x0
++src	.req	x1
++
++#ifdef CONFIG_AS_HAS_MOPS
++alternative_if_not ARM64_HAS_MOPS
++	b	.Lno_mops
++alternative_else_nop_endif
++	mov	x2, #PAGE_SIZE
++	cpy1	dstin, src, x2
++	b	.Lexitfunc
++.Lno_mops:
++#endif
++
++	ldp1	x2, x3, x1, #0
++	ldp1	x4, x5, x1, #16
++	ldp1	x6, x7, x1, #32
++	ldp1	x8, x9, x1, #48
++	ldp1	x10, x11, x1, #64
++	ldp1	x12, x13, x1, #80
++	ldp1	x14, x15, x1, #96
++	ldp1	x16, x17, x1, #112
++
++	add	x0, x0, #256
++	add	x1, x1, #128
++1:
++	tst	x0, #(PAGE_SIZE - 1)
++
++	stnp	x2, x3, [x0, #-256]
++	ldp1	x2, x3, x1, #0
++	stnp	x4, x5, [x0, #16 - 256]
++	ldp1	x4, x5, x1, #16
++	stnp	x6, x7, [x0, #32 - 256]
++	ldp1	x6, x7, x1, #32
++	stnp	x8, x9, [x0, #48 - 256]
++	ldp1	x8, x9, x1, #48
++	stnp	x10, x11, [x0, #64 - 256]
++	ldp1	x10, x11, x1, #64
++	stnp	x12, x13, [x0, #80 - 256]
++	ldp1	x12, x13, x1, #80
++	stnp	x14, x15, [x0, #96 - 256]
++	ldp1	x14, x15, x1, #96
++	stnp	x16, x17, [x0, #112 - 256]
++	ldp1	x16, x17, x1, #112
++
++	add	x0, x0, #128
++	add	x1, x1, #128
++
++	b.ne	1b
++
++	stnp	x2, x3, [x0, #-256]
++	stnp	x4, x5, [x0, #16 - 256]
++	stnp	x6, x7, [x0, #32 - 256]
++	stnp	x8, x9, [x0, #48 - 256]
++	stnp	x10, x11, [x0, #64 - 256]
++	stnp	x12, x13, [x0, #80 - 256]
++	stnp	x14, x15, [x0, #96 - 256]
++	stnp	x16, x17, [x0, #112 - 256]
++.Lexitfunc:
+diff --git a/arch/arm64/lib/mte.S b/arch/arm64/lib/mte.S
+index 5018ac03b6bf..1afe3ef1502c 100644
+--- a/arch/arm64/lib/mte.S
++++ b/arch/arm64/lib/mte.S
+@@ -80,6 +80,35 @@ SYM_FUNC_START(mte_copy_page_tags)
+ 	ret
+ SYM_FUNC_END(mte_copy_page_tags)
+ 
++#ifdef CONFIG_ARCH_HAS_COPY_MC
++/*
++ * Copy the tags from the source page to the destination one with memory error safe
++ *   x0 - address of the destination page
++ *   x1 - address of the source page
++ * Returns:
++ *   x0 - Return 0 if copy success, or
++ *        -EFAULT if anything goes wrong while copying.
++ */
++SYM_FUNC_START(mte_copy_mc_page_tags)
++	mov	x2, x0
++	mov	x3, x1
++	multitag_transfer_size x5, x6
++1:
++KERNEL_SEA(2f, ldgm	x4, [x3])
++	stgm	x4, [x2]
++	add	x2, x2, x5
++	add	x3, x3, x5
++	tst	x2, #(PAGE_SIZE - 1)
++	b.ne	1b
++
++	mov x0, #0
++	ret
++
++2:	mov x0, #-EFAULT
++	ret
++SYM_FUNC_END(mte_copy_mc_page_tags)
++#endif
++
+ /*
+  * Read tags from a user buffer (one tag per byte) and set the corresponding
+  * tags at the given kernel address. Used by PTRACE_POKEMTETAGS.
+diff --git a/arch/arm64/mm/copypage.c b/arch/arm64/mm/copypage.c
+index cd5912ba617b..611024fca6d4 100644
+--- a/arch/arm64/mm/copypage.c
++++ b/arch/arm64/mm/copypage.c
+@@ -72,3 +72,88 @@ void copy_user_highpage(struct page *to, struct page *from,
+ 	flush_dcache_page(to);
+ }
+ EXPORT_SYMBOL_GPL(copy_user_highpage);
++
++#ifdef CONFIG_ARCH_HAS_COPY_MC
++/*
++ * Return -EFAULT if anything goes wrong while copying page or mte.
++ */
++int copy_mc_highpage(struct page *to, struct page *from)
 +{
-+	const struct exception_table_entry *ex;
++	void *kto = page_address(to);
++	void *kfrom = page_address(from);
++	struct folio *src = page_folio(from);
++	struct folio *dst = page_folio(to);
++	unsigned int i, nr_pages;
++	int ret;
 +
-+	ex = search_exception_tables(instruction_pointer(regs));
-+	if (!ex)
-+		return false;
-+
-+	switch (ex->type) {
-+	case EX_TYPE_ACCESS_ERR_ZERO:
-+		return ex_handler_access_err_zero(ex, regs);
-+	case EX_TYPE_UACCESS_CPY:
-+		return ex_handler_uaccess_cpy(ex, regs, esr, true);
-+	case EX_TYPE_KACCESS_SEA:
-+		if (esr & ESR_ELx_WNR)
-+			return false;
-+		regs->pc = get_ex_fixup(ex);
-+		return true;
++	ret = copy_mc_page(kto, kfrom);
++	if (ret) {
++		memory_failure_queue(page_to_pfn(from), 0);
++		return -EFAULT;
 +	}
 +
-+	return false;
++	if (kasan_hw_tags_enabled())
++		page_kasan_tag_reset(to);
++
++	if (!system_supports_mte())
++		return 0;
++
++	if (folio_test_hugetlb(src)) {
++		if (!folio_test_hugetlb_mte_tagged(src) ||
++		    from != folio_page(src, 0))
++			return 0;
++
++		folio_try_hugetlb_mte_tagging(dst);
++
++		/*
++		 * Populate tags for all subpages.
++		 *
++		 * Don't assume the first page is head page since
++		 * huge page copy may start from any subpage.
++		 */
++		nr_pages = folio_nr_pages(src);
++		for (i = 0; i < nr_pages; i++) {
++			kfrom = page_address(folio_page(src, i));
++			kto = page_address(folio_page(dst, i));
++			ret = mte_copy_mc_page_tags(kto, kfrom);
++			if (ret) {
++				memory_failure_queue(page_to_pfn(folio_page(src, i)), 0);
++				return -EFAULT;
++			}
++		}
++		folio_set_hugetlb_mte_tagged(dst);
++	} else if (page_mte_tagged(from)) {
++		/* Migration may reuse an already tagged destination page. */
++		try_page_mte_tagging(to);
++
++		ret = mte_copy_mc_page_tags(kto, kfrom);
++		if (ret) {
++			memory_failure_queue(page_to_pfn(from), 0);
++			return -EFAULT;
++		}
++		set_page_mte_tagged(to);
++	}
++	/*
++	 * Failure paths above queue the actual source. GHES may already have
++	 * queued it; supported RAM callers rely on flags=0 duplicate requests
++	 * collapsing to already-poisoned handling, not repeated isolation.
++	 */
++	return 0;
 +}
-diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
-index b22736853fcd..d8ff65c86728 100644
---- a/arch/arm64/mm/fault.c
-+++ b/arch/arm64/mm/fault.c
-@@ -874,21 +874,43 @@ static int do_bad(unsigned long far, unsigned long esr, struct pt_regs *regs)
- 	return 1; /* "fault" */
- }
- 
-+/*
-+ * APEI claimed this as a firmware-first notification.
-+ * Some processing deferred to task_work before ret_to_user().
-+ */
-+static int do_apei_claim_sea(struct pt_regs *regs, unsigned long esr)
++EXPORT_SYMBOL(copy_mc_highpage);
++
++int copy_mc_user_highpage(struct page *to, struct page *from,
++			unsigned long vaddr, struct vm_area_struct *vma)
 +{
 +	int ret;
 +
-+	ret = apei_claim_sea(regs);
++	ret = copy_mc_highpage(to, from);
 +	if (ret)
 +		return ret;
 +
-+	if (user_mode(regs))
-+		return 0;
-+
-+	/* A GHES claim alone does not make a kernel exception safe to skip. */
-+	if (!is_el1_data_abort(esr) ||
-+	    (esr & ESR_ELx_FSC) != ESR_ELx_FSC_EXTABT ||
-+	    (esr & ESR_ELx_S1PTW) ||
-+	    (esr & ESR_ELx_SET_MASK))
-+		return -ENOENT;
-+
-+	if (!fixup_exception_me(regs, esr))
-+		return -ENOENT;
++	flush_dcache_page(to);
 +
 +	return 0;
 +}
-+
- static int do_sea(unsigned long far, unsigned long esr, struct pt_regs *regs)
++EXPORT_SYMBOL_GPL(copy_mc_user_highpage);
++#endif
+diff --git a/include/linux/highmem.h b/include/linux/highmem.h
+index 685c62c10408..f65d6ef3e991 100644
+--- a/include/linux/highmem.h
++++ b/include/linux/highmem.h
+@@ -425,6 +425,7 @@ static inline void copy_highpage(struct page *to, struct page *from)
+ #endif
+ 
+ #ifdef copy_mc_to_kernel
++#ifndef __HAVE_ARCH_COPY_MC_USER_HIGHPAGE
+ /*
+  * If architecture supports machine check exception handling, define the
+  * #MC versions of copy_user_highpage and copy_highpage. They copy a memory
+@@ -450,7 +451,9 @@ static inline int copy_mc_user_highpage(struct page *to, struct page *from,
+ 
+ 	return ret ? -EFAULT : 0;
+ }
++#endif
+ 
++#ifndef __HAVE_ARCH_COPY_MC_HIGHPAGE
+ static inline int copy_mc_highpage(struct page *to, struct page *from)
  {
- 	const struct fault_info *inf;
- 	unsigned long siaddr;
+ 	unsigned long ret;
+@@ -469,20 +472,25 @@ static inline int copy_mc_highpage(struct page *to, struct page *from)
  
--	inf = esr_to_fault_info(esr);
--
--	if (user_mode(regs) && apei_claim_sea(regs) == 0) {
--		/*
--		 * APEI claimed this as a firmware-first notification.
--		 * Some processing deferred to task_work before ret_to_user().
--		 */
-+	if (do_apei_claim_sea(regs, esr) == 0)
- 		return 0;
--	}
+ 	return ret ? -EFAULT : 0;
+ }
++#endif
+ #else
++#ifndef __HAVE_ARCH_COPY_MC_USER_HIGHPAGE
+ static inline int copy_mc_user_highpage(struct page *to, struct page *from,
+ 					unsigned long vaddr, struct vm_area_struct *vma)
+ {
+ 	copy_user_highpage(to, from, vaddr, vma);
+ 	return 0;
+ }
++#endif
  
-+	inf = esr_to_fault_info(esr);
- 	if (esr & ESR_ELx_FnV) {
- 		siaddr = 0;
- 	} else {
++#ifndef __HAVE_ARCH_COPY_MC_HIGHPAGE
+ static inline int copy_mc_highpage(struct page *to, struct page *from)
+ {
+ 	copy_highpage(to, from);
+ 	return 0;
+ }
+ #endif
++#endif
+ 
+ static inline void memcpy_page(struct page *dst_page, size_t dst_off,
+ 			       struct page *src_page, size_t src_off,
 -- 
 2.47.3
 
