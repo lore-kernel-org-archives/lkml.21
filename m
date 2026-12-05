@@ -1,103 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796445540;
-	b=bYFT3qvYAaY5uJJde949W6u9uqO2ivzO7fQE3J0j9LCjERirPjbsfVb3DVmBJwfTVeYR
-	 NqB72U3/0cGHKZb6z4/Cly7HgOIDd3gZOcd2BCGHFJKXjvO5inbNasYBISIEzZdaaDfYV
-	 aP9qB2QQPZL4b/Be7KeVYtSeD6TUC0+MmkFtgozY9trlb6jKGIQvaRRrRgJIEZdDent5k
-	 +SNnxRwQ2wzuSFnc6eVAWyrZn/YjTVA1cmgR5XiXfktPiXMtmuL8UzgLOgaXV4vQ1CHUP
-	 nQvmJGrD6xE8//h7a/QtdpRWYxAKgyp70NIQJAJMgdYU9invSHPtfSzjQXz78pd/ZAw==
+	t=1796445557;
+	b=BVxT3zjA5Zit/4vwNcAksDKoleNTFfcHxbASNe2aTmecBjCf+hc5noKYfC/hexJ0YfhB
+	 mppVABcjxGnjobtNnbkVAlGcoqqJgPxNkVewgUItkmB8OXx2QINsEqWhgUKR32Bc+DG1d
+	 G7IdtG5sFWa6+KLlvaklJ3VdBb6WQsPoKVARSSX4gi25pnwAceECxEFimTrn7mwATMCY9
+	 QyjLppdFHJTJdizqMD3j+tAyg1og3Ve1c6sDnnYDJ/d8v2Irp+qr9T1LNQz1l88y8xcrZ
+	 YoOPY8cxDkSRVsAZ7XZzwXzt2HoqhoV5E+dlUEGULJGvW8LXSk/Md5Za1w/S3NMweDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796445540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=dl+nc17p0ogm+udo8qdpTSC4jEgkxfyHbgR2wavd1rk=;
-	b=tC4QflPHMPr1u+LEs+oSt1d1GDzdTT9mi3L1gcTdXlNaoR2GhkSnuzRU1egQ2/4f3QRb
-	 HmZ4kJgTtzFTqo1c+JkPYgDoJLsvsnXVDcIOFHd5IKtixwKfWrr6aB6LE11qSnMpdUcTM
-	 EdWQOM8182iEKasuX5bQkyFX67TdDoapXFwQtX51+Y3rThmytXVKzsYvZYDMRZ6wIeGp8
-	 JSE39RyOhiERubkrT8trx6Y7W68tDVX81IGst23FbtVM/oSOjkU3+ZP9fh9oXhLTTWZ7Z
-	 sfJQpqhZp9NHE/y9CPNcrzuj6foz2a88yab2S6QfSTlOI4hg4UM6Z8BKrlhwjm6us7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796445557;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UQJush2NVEgGqIB4IZiDnRLAR1v29kKG4h0Io3bwQM4=;
+	b=LxsQZxHr+jPpoyrRoEGac9gt1txVz8UGcfH1jG+KTEKpA9Q8CBpamYk75Y7Ci7IMW9o+
+	 s/AsUjX/nmatwAg/lToKpUFyLoKmPR/PZBCAWAvPF0+XFOLkonqs1LhsYVJRPLmHnDnJG
+	 PsVS5v3b4lI5S24l2YhJuy+JwRMwTm3gz7FA9+EVSQCLa50wg+WEWUDIuRG6zbWlDGjBV
+	 rpYYQdPuXVXDv5x5TOsXyY4re1G2N3OuJp8K7MJgqzn8qzZA8ol40q8ZRQ/zlHoqfXPaK
+	 jjpLwCvWJ9EclB7cw/EvyRpw2Cxavjh5p0zdXBmzJvxdmQX90xEKDA8yHCZ/rpYspkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ucf0rGvZ;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nywWmkft;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C884606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C884606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCE1606A330
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:39:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ucf0rGvZ
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-89d6bd67045so952395b3a.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 20:38:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796445539; x=1797050339; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dl+nc17p0ogm+udo8qdpTSC4jEgkxfyHbgR2wavd1rk=;
-        b=Ucf0rGvZS3KKT+EwIE4pNWitcDwdbGQs8YQktjCcEQhRERUOjLjAKgsW4AUrJqGYkB
-         O+bfQyaT7BHMtTffDPiLgg8un6RPVPZLVYtDrZx9UFH3mwv3EN2MHPYNc74lIo893cGZ
-         z71jqdcxnccFITBlU9sV37/4b5zufO2IJN4l9efqFMJtIsi/q50hcHs4uX7q5Oce4jC2
-         l2UzamS5sN+Nw3uIDdcIAwPwR9ao8ky+Rq15gnu8pc9Bx51WY9zKbmViyoAXBOHFfrRD
-         Z/bKQqi9390q9l575u3ENdOmu4KANo9rDwqEF1bCwef75zubCH/Ptarf3paPYFaoKok3
-         Q7hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796445539; x=1797050339;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dl+nc17p0ogm+udo8qdpTSC4jEgkxfyHbgR2wavd1rk=;
-        b=AAIaIyonViHKxiG3ZBUyl71+gok66WIxLi9iQX3ZNH4LYHkZzOPJRyznpCOqsnz3MM
-         mprSrfXWDsJJDVUMVBwbXxCFY5+hYjqhyNyEGLEhYzv5Gc/wToJK3cukvSYd8u2YnoNx
-         toybYi2GIGXGILY0qkIYS7Pil/uSxzv0Sm/2eZxaVpbPOJjLfTqz37vO+QAf71i54+gz
-         i78c+VpNNRLhifkmVzf4dtBRawj5qipmOsP5N2C+sx5vP40ZeGybuKkao9n0Pw9U5Ez5
-         3dga2A1EmmOQUX9656MJoy7qh8IyRwg1lPdkx0jSiWFIuZz+CgOoOVRxeySmyd5To+IK
-         QULw==
-X-Forwarded-Encrypted: i=1; AL+hErEqa1go0gaz7s60fkJ7CanSDQotdJy/NJ99lHCnuQ1a3c/SpOdULy8vP3P9u8isVRTe/W8Ee6GzdVJwncg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8wz4eA2gUGtAF64oXJdQAduNA1UwZYV7fygRMRSsxlDZvl7C2g
-	hdYgtEafDdrO+vmNfujQvnaunEWJJ8SuchiWcpivhRD8+w0k6w/gfgUt
-X-Gm-Gg: AZFdTZf5xtRXRq1NzwLuu0MTNUj+eezvWLKKiWkGTYBY1OaIV6mslyWgwwYfS5YL12E
-	ZxRvsWQdyGH0vEfCO71TUe33440e2uCwxPiRM1JW173aYD7UtPA/xXfrcASGh37jdD8pbjEq1GX
-	I/thHF5JFHqMCqTOxGCpl8Vnhk+VUr2PPeOF9f1+zLA8VxfykCJwizV+b11vyhQVhhrhKWmKBnU
-	oFXvjwns0fvzaUPkfAmmC/NOyCbmgFUEx4w47u6czpxbHqobThgQ2bJaNhQlPP/QsuuLhHTqnZX
-	nXi96dyZYtNHTupiiIObFNj/mdnyvtnM/bWEPTyVuOlD2tTIZWOs/cPKc+AFaUXPaoct7IkCE/n
-	pe5wSBYWQCWwJJSsDrGEef1fmZzfiYZ3V63Fsa1PfttNe1yucBpMH4K6LEOlOBMNUqsUN90qX7S
-	iUz0r0J3weHgXWdJ4ZTLtk8xhwOxF/6VABNxX0SSVuuVJi2jVp3MSujpaWYIJJo3vm10paORGnv
-	Sj1RxeTut5jLcBM3MGZXQxtUH50Ie9HVOeXAjGS0IlEtz5rLmsey0FtJmXkoI2blJOD714w6i/X
-	DB+NmHwLG5aXNUAcZWxZOd77J0Jmeg5qaS92coJQOgVrdWEADyHHhyzUC2x1pzcsnCtvkVwbks3
-	aPf7Jjdf0AQdXXXpelc5LslymitCEy4Sung==
-X-Received: by 2002:a05:6a00:2d1f:b0:8a0:3617:b53a with SMTP id d2e1a72fcca58-8de2d81b197mr2709395b3a.18.1796445538538;
-        Fri, 04 Dec 2026 20:38:58 -0800 (PST)
-Received: from localhost ([153.61.198.242])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1397c685sm2793311b3a.55.2026.12.04.20.38.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 20:38:58 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 04:38:57 +0000
-Message-Id: <DNCISMX8XG7N.2D5929H777Y2E@gmail.com>
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Andrii Nakryiko" <andrii@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>
-Cc: "Alan Maguire" <alan.maguire@oracle.com>, "Emil Tsalapatis"
- <emil@etsalapatis.com>, "Jiri Olsa" <jolsa@kernel.org>, "Song Liu"
- <song@kernel.org>, "Tejun Heo" <tj@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <sched-ext@lists.linux.dev>
-Subject: Re: [PATCH bpf-next v3 3/6] libbpf: Resolve kfunc variants by
- prototype
-In-Reply-To: <fe08250b-fd33-4bca-91de-f5307da63e01@linux.dev>
-References: <20261124224811.16134-1-ihor.solodrai@linux.dev> <20261124224811.16134-4-ihor.solodrai@linux.dev> <a5ece3a1e01d2557b4b39fc89670df677e4f3b0f.camel@gmail.com> <fe08250b-fd33-4bca-91de-f5307da63e01@linux.dev>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nywWmkft
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE2301F00936
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:39:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796445556;
+	bh=UQJush2NVEgGqIB4IZiDnRLAR1v29kKG4h0Io3bwQM4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=nywWmkft9BQGg7qwWu3MiFqtaeePflVPZvxRG04ZK5JmPZYaYhk5cKjcui2lncd8N
+	 QMYnrYWRsXm2yp9h0ukJfNMEFV7e2RrbkT6nmdo7NXjsrtWt4SzfrC61aT0BQ2Pr+H
+	 hi3A261ufQwnU6fmQh1BeEHxGCmY4a0h8C/9DFyV8a7kwsp+MzLRz1HrMqLk069dX3
+	 DFOwktqRf6zsYpnIwLjo0b7ZY4oNFaS2iSWS2z6QomXNlTPSlZhyjrah6iv+CHVdD/
+	 jru2HiLSuWraoBe+tmw7GVfiDo/3iJHOJq4wWYa7Lty4ir6j7nuLQFXT/T7pbFoqeR
+	 +P5UxVgcMCMSQ==
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-949657a20d7so147453285a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 20:39:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHMZEZBg8twXMk2Ow27DkjQm8OHZjMZMme/f7M4zSpsdtN9Br4P9g7uZjtSyG+Ixex6Z2Q9BQH7/luoTrA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/96QY++rxIYnw77D/ioeqtimcCyqRj54Uyh+2TxvoRNbLHhY5K
+	78fX65vl0xLd5bQI5s/rcqfQYDIpZvo18+iQQ72yAGSEkr62Z3O+MdmPNGTD/R70WA+u3YnHhTh
+	TW5nnxWj+0MdDegi2PPqKMVcJdtx5/hc=
+X-Received: by 2002:a05:620a:880c:b0:947:1d0a:c8b2 with SMTP id
+ af79cd13be357-94a82e01369mr653099185a.45.1796445556094; Fri, 04 Dec 2026
+ 20:39:16 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,48 +59,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261205031449.319131-1-albin_yang@163.com>
+In-Reply-To: <20261205031449.319131-1-albin_yang@163.com>
+From: Barry Song <baohua@kernel.org>
+Date: Sat, 5 Dec 2026 12:39:05 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4xTKF3v2d2Cq5EXOwtBBZHF1josShYa4OG93ZJRQwCKuQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qVvBOXdvKsoS_svFCpYTZixUQTN4zGqEfx45fRHeTSik5XpGV1LSfSzxc
+Message-ID: <CAGsJ_4xTKF3v2d2Cq5EXOwtBBZHF1josShYa4OG93ZJRQwCKuQ@mail.gmail.com>
+Subject: Re: [PATCH v3] mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
+To: albin_yang@163.com
+Cc: akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com, 
+	nphamcs@gmail.com, baoquan.he@linux.dev, youngjun.park@lge.com, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, albinwyang@tencent.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 08:51 PM Ihor Solodrai <ihor.solodrai@linux.dev> wrote:
-> IMO TL;DR given our prior discussions is that we can accept the
-> breakages. An updated (or additional, depending on what kernels BPF
-> program tries to cover) kfunc declaration on BPF side fixes them.
+On Sat, Dec 5, 2026 at 11:15=E2=80=AFAM <albin_yang@163.com> wrote:
+>
+> From: Wei Yang <albinwyang@tencent.com>
+>
+> swap_sync_discard() walks swap_active_head and, for every device, drops
+> and re-takes the global swap_lock and does a get/put_swap_device()
+> round trip.  A device without SWP_PAGE_DISCARD can never make this
+> function return true, because swap_do_scheduled_discard() is only
+> reached under that flag.  For such devices all of that work is pure
+> overhead.
+>
+> Skip them without dropping swap_lock.  A skipped device cannot affect
+> ret or any global state, so folio_alloc_swap() behaves identically.
+> Holding the lock keeps 'next' on the list (plist_del() takes the same
+> lock), so the plist_node_empty() re-check below is unnecessary here;
+> visited devices still unlock/relock and re-validate as before.
+> The inner check after spin_unlock() is redundant, so drop it as well.
+>
+> We backported the upstream swap sync-discard changes into our 6.6-based
+> kernel.  LTP/stress-ng swap stress testing then drove swap 100% full
+> and triggered a hung_task panic: the vmcore showed 17 of 256 CPUs
+> spinning on swap_lock here, with 25 active devices and none carrying
+> SWP_PAGE_DISCARD, while the mmap_read_lock holder starved on block
+> tags.
+>
+> With swap full, each failed folio_alloc_swap() on an order-0,
+> non-swapcache folio walks all N devices, costing 1+N+N+1 global
+> swap_lock operations plus N get/put round trips.  The walk is over
+> swap_active_head, so an empty avail list no longer lets it exit early.
+> The same code is present in current mainline.
+>
+> Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB
+> swap devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap
+> 100% full), unpatched vs patched:
+>
+>   folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
+>   allocations in 30s         916,734   ->  6,216,609  (6.8x)
+>   per-page                   30.2 us   ->  4.0 us     (7.6x)
+>   spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
+>
+> The per-allocation cost used to grow linearly with the device count
+> and is now independent of it.
+>
+> Semantics are unchanged: swap stayed 100% full in both runs, so
+> allocation outcomes were identical, and swap_do_scheduled_discard()
+> had 0 hits.  A separate test with 25 no-flag devices plus one enabled
+> with --discard=3Dpages confirmed that flag-bearing devices still take
+> the original path: swap_do_scheduled_discard() was called once per
+> folio_alloc_swap() call, with no hung tasks or regression.
+>
+> Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is r=
+emoved during discard")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wei Yang <albinwyang@tencent.com>
+> ---
+> Changes in v3:
+>   - Drop the now-redundant inner SWP_PAGE_DISCARD check (Youngjun Park)
+>
+> v2: https://lore.kernel.org/r/20261204024446.3612318-1-albin_yang@163.com
+> v1: https://lore.kernel.org/r/20261128134810.3203203-1-albin_yang@163.com
+>
+>  mm/swapfile.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+>
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 226230dda0aa..89abc9e09b27 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -1509,10 +1509,11 @@ static bool swap_sync_discard(void)
+>         spin_lock(&swap_lock);
+>  start_over:
+>         plist_for_each_entry_safe(si, next, &swap_active_head, list) {
+> +               if (!(si->flags & SWP_PAGE_DISCARD))
+> +                       continue;
+>                 spin_unlock(&swap_lock);
+>                 if (get_swap_device_info(si)) {
+> -                       if (si->flags & SWP_PAGE_DISCARD)
+> -                               ret =3D swap_do_scheduled_discard(si);
 
-Thanks for the analysis.
-The breakage is kinda bad.
-In the past we beat the drum that libbpf is backward compatible.
-Ask Andrii about systemd ...
-I don't think we want to repeat that story.
-Let's find a way to do it without breaking?
+We drop swap_lock here, so in theory, a concurrent swapoff could
+clear si->flags:
 
-> With this series, such a declaration doesn't resolve on v6.1 to
-> v6.10. No single declaration resolves on both sides of v6.11. A
-> program that has to run on both sides can declare both prototypes and
-> choose in the prog:
+SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
+{
+        ...
+        spin_lock(&swap_lock);
+        p->flags =3D 0;
+        spin_unlock(&swap_lock);
+        ...
+}
 
-bpf_kfuncs.h in v6.6 has 'struct __sk_buff *' and 'struct bpf_dynptr *'
-too, and no __weak.
-commit cce4c40b9606 changed the kernel side in place. That was safe only
-because bpf_core_types_are_compat() accepts any two structs.
-v6.1-v6.10 have no variants. There is one candidate and nothing to select.
+A subsequent swapon could then reuse the same si through
+alloc_swap_info(), with a different SWP_PAGE_DISCARD setting.
 
-can we use the struct names only as a tie-break ?
-No candidate passes kfunc_type_match() and exactly one passes
-bpf_core_types_are_compat(): take that one. libbpf does the same today.
-foo(struct a *) next to foo___v1(struct b *) still resolves by the name.
-bpf_cpumask_populate() keeps working on both sides too.
+However, this should still be safe. Even if we end up making an
+unnecessary call to swap_do_scheduled_discard(), the discard list
+should be empty, and list_empty(&si->discard_clusters) should
+prevent any actual discard operation.
 
-> With this series its essential name is scx_bpf_dsq_insert___v2, while
-> the kernel's scx_bpf_dsq_insert___v2 is a variant of
-> scx_bpf_dsq_insert. So it stays unresolved, and compat.bpf.h falls
-> back to scx_bpf_dsq_insert(). Patch 2 makes compat.bpf.h try
-> scx_bpf_dsq_insert___v2 first; the scx repo needs the same change.
+Overall, the patch looks good to me.
 
-can we cut the func name at the first ___ instead of the last ?
-Then scx_bpf_dsq_insert___v2___compat gets the candidates of
-scx_bpf_dsq_insert, and the bool return type selects
-scx_bpf_dsq_insert___v2().
-The existing scx binaries keep working.
-No need for patch 2 and for the change in the scx repo.
+Reviewed-by: Barry Song <baohua@kernel.org>
 
-I haven't actually tested this idea, but sounds plausible.
-
+> +                       ret =3D swap_do_scheduled_discard(si);
+>                         put_swap_device(si);
+>                 }
+>                 if (ret)
+> --
+> 2.43.7
+>
