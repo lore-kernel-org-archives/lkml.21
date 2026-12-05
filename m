@@ -1,64 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796470049;
-	b=lC5/eZWn/wttwO/0zCtm4s1+oLWOncFqNd0lF3zhWVFvU1q1ne6dzCmITfM6xuBD1gk0
-	 Tktpslcsa+gsSoWvrS4A63So7pXTp1jY19qKQ1RHYUoeydSwzBpEv06fyrJa8yQTe5Bpi
-	 l492jjjFil7Riz4zaLepSzvqv5n3oS9/KG1H/0SROr3vTOUiQbqx3PFExiPE0lFaDT8pF
-	 7qVcuyHEQ9WLr1J4XzSRQiJjry4WIub8KcfiRCSPeD6TiaT6tSOmxlNTywAIEC3WdrjoR
-	 Eh8TteZiLt7OFH2oaXhzgVC5vVUSd5XbCBeBOOwhu+0mZi4PpwYsIUSepSk7r+XQvXA==
+	t=1796470455;
+	b=ZlYDvJw6tnfIVgW0fEbS7JPnJPmFfh40deGTxHUH38T0VnkVcskEsUqrUwgqW4jpPc+/
+	 kuYcdUdPQV7Q4Htkji+JcGx2dnppo8sY1dogytVGjGQENmSUMlGApyvmztUAP3mzr/2RS
+	 yXmNwkDkyJGGpRjGoMZeln48ylBVMJvRJbT+NUSHLXLxWIXDj9meb9C0oXddiasGUlPO+
+	 z1UkmFV8bIswCyHkWEaLjiE1qKu852jxtlubK/4ueLqShNdGr2aPiAS8nK3Ac8T8w7Bin
+	 lI93m0rt3mAHms/+wbwNdAPsRbBfXNH3hcNekejYetwOdLdQHU8FvnBL4u/ZJmbawVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796470049;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kS9Xj9H0yi9oGWTb83d/+yoroSkcD2L+iw0eXYmDZNo=;
-	b=xxevoK4qiXYGO0j5GPBwChLULyz8GztxclhlEx6Q/Sg/VMiDM70oH9CSNPrT36YAWFiS
-	 BXeccvmQhLm2OwKSIJ8CT7aEvN/PypVSisVn7Qk5boujM6Zot3vL7JG3Bnu65+wODpb0J
-	 5JIM8tqG5DI0mNcaOoYJ6S6YJ6rEg7TmmNjV4FCdL3euJ/y9uvGdhJktZQDtf9c3E0Hc0
-	 Qsil+4Kp0OgxyAJYlseb7tFndFJNKk56iNCkkwnUWhYKCzHthgavjUZMuAJG9eqUNRZg8
-	 WFXDOx7nYeuQgbDqKBmoSbjuCPtDsUNaAoPyXi4yqtqCf3XEyYv/S/W9DVNCMj1oCBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796470455;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Tmjf2OD8rZHg4bY4gLtB4Z/JbwYPB89VuVsQnxPijs0=;
+	b=HkzS+OWQKXXnU+tZJFVN1lbiWbm1MkBtHYgKFcNSQrkr0qoRwpdWu+7Wyxl5FfOsxJqE
+	 R7L+pePUSz2l+9hnM8ehelvVy/fN/6fVVAqUFhS0zVtrHxv3vE/NrAxV+u9Wjd3teKUnQ
+	 j0ySHcRJItcFQXsm4NcBYKULNVcBCzG4TiWR2w+9eGLWgoRLr+cCixz9+3n/jVuBmQjke
+	 OaUoEwr65kI2GsZfZJghzsgwnCcwryO1yGQ8TKKyicyVFpc4PP2qJ6S2Nk1hVp+13w3KE
+	 1/aLZsEjbX9sGd2zFFSmEMfL2u2z5ADRFjMHB+Y4QoBzFDiYSXniQLjwJ0UNUTfLnfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4OiYrbu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sudmix.de;
+	spf=none smtp.mailfrom=sudmix.de;
+	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa1 header.b=O7qPkBXY;
+	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed1 header.b=pitBwbbG;
+	arc=none smtp.remote-ip=46.30.211.176
+Received: from mailrelay-egress1.pub.mailoutpod2-cph3.one.com (mailrelay-egress1.pub.mailoutpod2-cph3.one.com [46.30.211.176])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551D2606A332;
-	Sat,  5 Dec 2026 11:27:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2A4606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 11:34:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA2A4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sudmix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=sudmix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4OiYrbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029AA1F0092B;
-	Sat,  5 Dec 2026 11:27:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796470048;
-	bh=kS9Xj9H0yi9oGWTb83d/+yoroSkcD2L+iw0eXYmDZNo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b4OiYrbudFYTt+2SPVebtrVN7HliTO6JoC27EvGGap5CNw3P0Zs+GFXokF52jxuRj
-	 7GFfBmD416JKXYMp/jtgRgXp3XQARU4IdXTCbIN45sTM6begwhX26dhu+8FyyKLRzL
-	 CoOAEEUpwLmZ3V6YnJroTb+Pb/gLDjMwHeNhubcd9E4KpiPDil/MEuucUjdNIQK3qt
-	 hNp+hqrU0iQBdnqujltDOUpYzsCATKwtBcRcL1xZV/31ulrOsI4KneywQ1UCK0qL/u
-	 34Zb3iXVW/I6goPh61FTZMFE38vhQCAJyS2lbEQ1G7eXQwbFEUzgJ5bRB3IhZ8IBec
-	 S5Qi5mroTmMNA==
-Date: Sat, 5 Dec 2026 12:27:21 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Kees Cook <kees@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Chris Mason <mason@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Joey Gouly <joey.gouly@arm.com>, 
-	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jan Kara <jack@suse.cz>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Shuah Khan <shuah@kernel.org>, Gregory Price <gourry@gourry.net>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Florent Revest <revest@chromium.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] selftests/mm: test exec of a PT_GNU_STACK PF_X
- program under MDWE
-Message-ID: <axPydJlTl_J6f7qS@devuan>
-References: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
- <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa1 header.b=O7qPkBXY;
+	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed1 header.b=pitBwbbG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796470439; x=1797075239;
+	d=sudmix.de; s=rsa1;
+	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
+	 subject:mime-version:date:message-id:from;
+	bh=Tmjf2OD8rZHg4bY4gLtB4Z/JbwYPB89VuVsQnxPijs0=;
+	b=O7qPkBXYbKKI6hK2m8uyev4xWP6V1rfvnJdCKjTELc7x8DrHIF/iLCQM5+B0o0FFgz8NmVDjUZaIl
+	 7p/a5LLDnV+MdTaHgC+g7dCHXrXoKktKV4dVX0iaIHxCqyPLPpgZQWSKWH2WQTCjv6FR5Kf47rB37w
+	 90Ckq6UUDc/e3HVhjBZtD+xQL7V4gucWOhPSy71XN8H7fp2S4qS1IE6OnWW3AQtOR+p9R8n+PydYEr
+	 qKkbcWSqaCBDllVY1VP1FbRyiRQ7xCHbSBytCku18ikSbn6kjM4QyC7rUzcVlnZ3vfTmk7GP3Luk7g
+	 wWR3wgct86PvE8nIJTI27Wnsiwuxjog==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796470439; x=1797075239;
+	d=sudmix.de; s=ed1;
+	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
+	 subject:mime-version:date:message-id:from;
+	bh=Tmjf2OD8rZHg4bY4gLtB4Z/JbwYPB89VuVsQnxPijs0=;
+	b=pitBwbbG+J3zphmpBouC8vI9DjhKY7LOkwDPRfKPb4OdiFsTvG3mHUgORjbidNRs17lh0S/OI9arC
+	 ZEsvmX4Cg==
+X-HalOne-ID: c293db0b-f09f-11f1-9ed5-fd361d09a561
+Received: from [192.168.0.225] (unknown [94.31.108.188])
+	by mailrelay1.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
+	id c293db0b-f09f-11f1-9ed5-fd361d09a561;
+	Sat, 05 Dec 2026 11:33:59 +0000 (UTC)
+Message-ID: <233bbbd1-a5ed-4737-89e1-6d69b210c0a0@sudmix.de>
+Date: Sat, 5 Dec 2026 12:34:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,258 +69,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="jpuq5u37aeqguatp"
-Content-Disposition: inline
-In-Reply-To: <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] usb: core: sysfs: show product, manufacturer and
+ serial without the device lock
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261014-usb-string-attrs-v2-1-c5cacdad7094@sudmix.de>
+ <2026120355-dropkick-owl-c480@gregkh>
+Content-Language: en-US
+From: Joe Finzel <joe@sudmix.de>
+In-Reply-To: <2026120355-dropkick-owl-c480@gregkh>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
+On Thu, Dec 03, 2026 at 07:06:11PM +0100, Greg Kroah-Hartman wrote:
+ > On Wed, Oct 14, 2026 at 11:01:51PM +0200, Joe Finzel via B4 Relay wrote:
+ > > is done -- seconds on a hub with several devices.
+ >
+ > "seconds"?  USB isn't that slow.
 
---jpuq5u37aeqguatp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Kees Cook <kees@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Chris Mason <mason@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Joey Gouly <joey.gouly@arm.com>, 
-	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jan Kara <jack@suse.cz>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Shuah Khan <shuah@kernel.org>, Gregory Price <gourry@gourry.net>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Florent Revest <revest@chromium.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] selftests/mm: test exec of a PT_GNU_STACK PF_X
- program under MDWE
-Message-ID: <axPydJlTl_J6f7qS@devuan>
-References: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
- <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
+Not per device, but it adds up because hub_event() keeps the hub locked
+for the whole port loop. This is the root hub of the Z790 board from the
+commit message, real hardware, 7.3.6:
 
-Hi Hang,
+   [2.419] usb 1-2: new high-speed USB device number 2 using xhci_hcd
+   [4.295] hid-generic 0003:0B05:1A52.0001: ... [Generic USB Audio]
+   [4.408] usb 1-3: new full-speed USB device number 3 using xhci_hcd
+   [4.704] usb 1-4: new full-speed USB device number 4 using xhci_hcd
+   [4.950] usb 1-10: new high-speed USB device number 5 using xhci_hcd
+   [5.194] usb 1-11: new high-speed USB device number 6 using xhci_hcd
+   [5.600] usb 1-13: new high-speed USB device number 8 using xhci_hcd
+   [6.009] usb 1-14: new full-speed USB device number 10 using xhci_hcd
 
-> Date: 2026-12-05 10:55:47+0000
-> From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
->
-> Add mdwe_execstack, a helper linked with -z execstack. It exits 1 if
-> its stack is writable and executable, and 0 if not. Add an exec_stack
-> test that runs it in each mdwe variant. Where MDWE is inherited across
-> exec ("enabled" and "inherited"), the stack must not be writable and
-> executable. In the other variants it must be, as the marking asks.
->=20
-> The helper checks that its own PT_GNU_STACK has PF_X, and the test is
-> skipped if not. So a build that loses -z execstack can't pass the test.
->=20
-> Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> ---
->  tools/testing/selftests/mm/Makefile         |  3 ++
->  tools/testing/selftests/mm/mdwe_execstack.c | 44 +++++++++++++++++++++
->  tools/testing/selftests/mm/mdwe_test.c      | 43 ++++++++++++++++++++
->  3 files changed, 90 insertions(+)
->  create mode 100644 tools/testing/selftests/mm/mdwe_execstack.c
->=20
-> diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftest=
-s/mm/Makefile
-> index 675ec57d47de..5e0de1666e2f 100644
-> --- a/tools/testing/selftests/mm/Makefile
-> +++ b/tools/testing/selftests/mm/Makefile
-> @@ -98,6 +98,7 @@ TEST_GEN_FILES +=3D split_huge_page_test
->  TEST_GEN_FILES +=3D ksm_tests
->  TEST_GEN_FILES +=3D ksm_functional_tests
->  TEST_GEN_FILES +=3D mdwe_test
-> +TEST_GEN_FILES +=3D mdwe_execstack
->  TEST_GEN_FILES +=3D hugetlb_fault_after_madv
->  TEST_GEN_FILES +=3D hugetlb_madv_vs_map
->  TEST_GEN_FILES +=3D hugetlb_dio
-> @@ -267,6 +268,8 @@ $(OUTPUT)/migration: LDLIBS +=3D -lnuma
-> =20
->  $(OUTPUT)/rmap: LDLIBS +=3D -lnuma
-> =20
-> +$(OUTPUT)/mdwe_execstack: LDFLAGS +=3D -z execstack
-> +
->  local_config.mk local_config.h_gen: check_config.sh
->  	@{ $(patsubst @%,%,$(call msg,CHK,config,$@)) :; } >&2
->  	$(Q)CC=3D"$(CC)" CFLAGS=3D"$(CFLAGS)" ./check_config.sh
-> diff --git a/tools/testing/selftests/mm/mdwe_execstack.c b/tools/testing/=
-selftests/mm/mdwe_execstack.c
-> new file mode 100644
-> index 000000000000..820d8821d650
-> --- /dev/null
-> +++ b/tools/testing/selftests/mm/mdwe_execstack.c
-> @@ -0,0 +1,44 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Helper for mdwe_test, linked with -z execstack so that its PT_GNU_STA=
-CK
-> + * asks for an executable stack. Exits 1 if its stack is writable and
-> + * executable, 0 if not, 2 if it can't tell, and 4 (KSFT_SKIP) if it was=
-n't
-> + * linked with -z execstack after all.
-> + */
-> +#include <link.h>
-> +#include <stdio.h>
-> +#include <string.h>
-> +#include <sys/auxv.h>
-> +
-> +static int asks_for_exec_stack(void)
-> +{
-> +	const ElfW(Phdr) *phdr =3D (const void *)getauxval(AT_PHDR);
-> +	unsigned long i, n =3D getauxval(AT_PHNUM);
-> +
-> +	for (i =3D 0; phdr && i < n; i++)
-> +		if (phdr[i].p_type =3D=3D PT_GNU_STACK)
-> +			return !!(phdr[i].p_flags & PF_X);
-> +	return 0;
-> +}
-> +
-> +int main(void)
-> +{
-> +	char line[256], perms[5];
-> +	FILE *f;
-> +
-> +	if (!asks_for_exec_stack())
-> +		return 4;
-> +	f =3D fopen("/proc/self/maps", "r");
-> +	if (!f)
-> +		return 2;
-> +	while (fgets(line, sizeof(line), f)) {
+Most of it is the on-board audio device on port 2, which takes 1.9 s from
+getting its address to its HID interface being bound (I haven't looked
+into why yet); the other ports take 0.1-0.3 s each.
 
-Lines returned by fgets(3) should almost always be verified.  If you end
-up with a truncated line, you might end up in a weird situation.  This
-should do it:
+systemd stops udevd at 4.14 s and it exits at 6.15 s. In the last 40
+boots of this machine the stop took 1.6-2.3 s, and every time it ended
+141-152 ms after the "usb 1-14: new" line, so udevd waits for the root
+hub's port loop to finish.
 
-		if (!strchr(line, '\n'))
-			return 2;
+ > qemu is "fake", so it can't provide real numbers, sorry.  Use real
+ > hardware for testing this type of thing.
 
-> +		if (!strstr(line, "[stack]"))
-> +			continue;
-> +		fclose(f);
-> +		if (sscanf(line, "%*s %4s", perms) !=3D 1)
-> +			return 2;
+Fair enough. The numbers above are from the real machine; I only used
+QEMU to show the effect of the patch reproducibly. I can run the same
+board with the patch applied and send before/after numbers from it.
 
-sscanf(3) is rather complex, and easy to misuse.  How about using simple
-string functions?:
+ > They can still change.
 
-		const char  *p;
+The device can change them, but the kernel reads them only once:
+usb_enumerate_device() sets udev->product, ->manufacturer and ->serial,
+and nothing writes them again until usb_release_dev() frees them. If a
+device comes back from a reset with different descriptors,
+usb_reset_and_verify_device() re-enumerates it as a new device.
 
-		p =3D strpbrk(line, " \t");
-		if (p =3D=3D NULL)
-			return 2;
-		p +=3D strspn(line, " \t");
+ > What happens if the device goes away when this is called?
 
-This should also result in faster tests, since sscanf(3) is slower than
-<string.h> functions.
+device_del() removes the attribute, and kernfs waits for any show() that
+is already running (kernfs_drain()). The strings are only freed in
+usb_release_dev(), after that.
 
-> +		return perms[1] =3D=3D 'w' && perms[2] =3D=3D 'x';
+ > How is usb_lock_device() so slow?  Is it because you are racing and
+ > trying to read the same device all at once and grabbing the lock and
+ > hitting the sleep in usb_lock_device() somehow?  Why not turn that value
+ > down if that's the real issue?
 
-And how about this to avoid manual byte operations?:
+There is no sleep in it, usb_lock_device() is device_lock(). It only
+waits because hub_event() holds the same lock while it enumerates every
+port, as above.
 
-		return strstr(p, "wx") =3D=3D p+1;
+If you still prefer to keep the lock, I can drop the patch.
 
+thanks,
+Joe
 
-Have a lovely day!
-Alex
-
-> +	}
-> +	fclose(f);
-> +	return 2;
-> +}
-> diff --git a/tools/testing/selftests/mm/mdwe_test.c b/tools/testing/selft=
-ests/mm/mdwe_test.c
-> index 647779653da0..3d79d370d702 100644
-> --- a/tools/testing/selftests/mm/mdwe_test.c
-> +++ b/tools/testing/selftests/mm/mdwe_test.c
-> @@ -7,8 +7,10 @@
->  #include <linux/mman.h>
->  #include <linux/prctl.h>
-> =20
-> +#include <limits.h>
->  #include <stdio.h>
->  #include <stdlib.h>
-> +#include <string.h>
->  #include <sys/auxv.h>
->  #include <sys/prctl.h>
->  #include <sys/wait.h>
-> @@ -284,6 +286,47 @@ TEST_F(mdwe, mmap_FIXED)
->  	EXPECT_EQ(p, self->p);
->  }
-> =20
-> +TEST_F(mdwe, exec_stack)
-> +{
-> +	/* Without MDWE after exec, the marking gives a writable executable sta=
-ck */
-> +	int expect_wx =3D !(variant->enabled && variant->inherit);
-> +	char helper[PATH_MAX], *slash;
-> +	ssize_t len;
-> +	pid_t pid;
-> +	int status;
-> +
-> +	len =3D readlink("/proc/self/exe", helper, sizeof(helper) - sizeof("mdw=
-e_execstack"));
-> +	if (len <=3D 0)
-> +		SKIP(return, "can't read /proc/self/exe");
-> +	helper[len] =3D '\0';
-> +	slash =3D strrchr(helper, '/');
-> +	ASSERT_NE(slash, NULL);
-> +	strcpy(slash + 1, "mdwe_execstack");
-> +	if (access(helper, X_OK))
-> +		SKIP(return, "mdwe_execstack not found");
-> +
-> +	pid =3D fork();
-> +	ASSERT_GE(pid, 0);
-> +	if (pid =3D=3D 0) {
-> +		execl(helper, helper, (char *)NULL);
-> +		perror("execl mdwe_execstack");
-> +		_exit(126);
-> +	}
-> +	ASSERT_EQ(waitpid(pid, &status, 0), pid);
-> +	ASSERT_TRUE(WIFEXITED(status)) {
-> +		TH_LOG("mdwe_execstack killed by signal %d", WTERMSIG(status));
-> +	}
-> +	if (WEXITSTATUS(status) =3D=3D KSFT_SKIP)
-> +		SKIP(return, "mdwe_execstack wasn't linked with -z execstack");
-> +	ASSERT_LT(WEXITSTATUS(status), 2) {
-> +		TH_LOG("mdwe_execstack failed with %d", WEXITSTATUS(status));
-> +	}
-> +	EXPECT_EQ(WEXITSTATUS(status), expect_wx) {
-> +		TH_LOG("the stack is %swritable and executable after exec",
-> +		       WEXITSTATUS(status) ? "" : "not ");
-> +	}
-> +}
-> +
->  TEST_F(mdwe, arm64_BTI)
->  {
->  	int ret;
-> --=20
-> 2.53.0
->=20
->=20
-
---=20
-<https://www.alejandro-colomar.es>
-
---jpuq5u37aeqguatp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsT9RMACgkQ64mZXMKQ
-wqnbLBAAhv5LDEApWNiU0l2swrr7F/cteU6+MB5SST3OtqzXCX+H1hjH+LYXCPfp
-EiCaqTWyjsIYgAo6nqIPPhgvDBEibvFRg2xTSmObbYf5RSH+LpwtBrETk/c9Woid
-mb7gBseW7yLUKAkI8K6K9Lnj4CElwgsi63BG6S0ZAPZatAJrAzx/XPXTCvjwPtxP
-Jpdp/+sjdq2gFNlwBho65u8hdJeppDmr/87NhrGjrWz+pTuR2c2i8c5cfYvTf77M
-WNMYJ3b7DObHp9pnqldPf0sHo1qKDIAtHDgZjaSZrwrdrtvlGxLswDdPnkg6sFlK
-D9T35R6BpUkS5cVpwgJze3yzQt65pmCm/V+Onamic0vGcbPjoLTJGYaaG1oGF5U8
-0/B3IEnKO7oouYygDK2QV9CHoFeYyVAUrtDz0ZFheDtrFcjDILyZNxw35u3OZrfU
-AMunGCl9S7E9Br2fq/yVYT8tUfU2wUXT7QdegaZi1AKyKOS5qP54cyUn/5mwHEic
-q6RfaHSoJEk2h5LNJneqmiA6OHZWaUMVvCiYERmoTm0t8WVbGdvAull3pOofZw6V
-L+QsxWCXjmwPPqBh6Skyw7fdFIi2K1RaafYUI98uZYc7x0Uouws+USU9jBRLdniN
-PpmW+7M6pMQWex1XNxFPmxx+gLYRp6HCDnCBv5c29vXfAYGHyQk=
-=OyJw
------END PGP SIGNATURE-----
-
---jpuq5u37aeqguatp--
