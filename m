@@ -1,98 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796505750;
-	b=hr15rTBAbmvWI0K5gA5+udHy2xSiD+Irb/vBMhbHHRPlfUbJGrjT+GYxI5GZHNdo0/sk
-	 GwekFuyqo17HOprjep04hNMMO1ujqa0YX5pKoLbK5UsxBnXQaQLsUnAgnPUjDtQdtItV+
-	 wnGLICLwuKHgs9pMAQi1PAe68GI+eKhJYLa31j5C6RUm++BzeWANuvlroNqLBAl5utnrQ
-	 cWUgNQ+C4M0ltNNQGVasoAlJ53t6iNq+MfggFLO+iJb6rZl3wj8diTNIWPl4PuDazJ1uk
-	 HHR4W7kXj15lJHZRe8850Ef8CO1pnBRipF8L4gGfuqP79rxE2WL04rgAkDfQOsnBqYg==
+	t=1796505788;
+	b=RMpckFrfK+tASpH0y/wikx7EXsd1zsxvVOsNL5fS2sRxgs3ORATtB9DR7xBTh7xpHGQD
+	 EEkmhF4I5wcZkqZ8g7KBDB2GzVGGugPj53FBviTNxCn8hhl+WkCuV5zs604OEbv6YF52a
+	 meXylbCjULS0c2z20j3bHgKL/zQagT18QJ6XvZwPg/Rev+SLCRWCMg5sQSGL2+AyhxNpE
+	 TRZ0idYxU1CbVzlg18RlDZigGsmz30cbRyif2ps9IemH9mxWnFmb2Gk/vxiqSLOcm+9ep
+	 A2dfWlOI3havHMGGeDQkLyulX83y/Hyv5ZT0A+afcT1kWdY1TVNLZVYbKya0MxvSzbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796505750;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=MrI36Ddkg+pnCfg6rbzMlpc0MjoN/9tQ/P2Z8hQJ/sw=;
-	b=dJqzWFTz8yeHiH3tT+06T3VFPo4RDiMPR3ePusbXZuKxPdMLlTvGa4Z0VykJeY8UPT7X
-	 Gct6tD2+G9a2E+tejS3U74vj1uHkNxr48rLRNxCpmGpIItOe9xZLdmRtFFF3GmATtgfz3
-	 6h9j9JXbujdLwWB3Znk3g1G/WRqsq7NhlNQ5KnJ67zeKx4NxM50I1/dC0PtyfS7prBE6X
-	 m9RcVIch8CjiVKrNFpyi/In5ExUBZYz6dvDXNi1cFYXNR70jNNNU5zkxhfILEXMgYMSNK
-	 k8xbNED9+DbdhjX4e7xC0VqQqDcBW4dU1uXeMV9vYM+j65V3mibXp/pWNrPG3EMjvxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796505788;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qDo+XyOX7XeNlBnkIuGp67YTov2fCVcIaVArAHDHB38=;
+	b=k805mhBzRNw38qWb4mO69BBTWn7oyQFkp9cdtLBXSTWYphIXZwIHXlvEo7OnyM9SLL8l
+	 OWZ1yPoyE/AouXLt1G9p5xxKBKJ/r3VE9bcycMZCJabgs3VXIsjhemD59MHiRcCTJsZPu
+	 oG0AT+khise3J2KvWA5AifuhNfx1zJ6cXR2ihvPZDu2qqf2O4FoPdE9hxUfcDGqxswRB4
+	 tHvfZhe+sEYyviXFQuW5HQkvnzWybc8HuohicnaM+d57yG/kFOHWUuWWphygcyOI2G30I
+	 XHxXQhMEM0XO67iVODQhXKiDeKVW4B8cg51l++sD+4hKShHegJYKcq3Fk1wlb9sasaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j8kjBHf0;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924C1606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 21:22:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 924C1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j8kjBHf0
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so2331609a12.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 13:22:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796505749; x=1797110549; darn=vger.kernel.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MrI36Ddkg+pnCfg6rbzMlpc0MjoN/9tQ/P2Z8hQJ/sw=;
-        b=j8kjBHf0r4CyFeuQbMOuY4zekZSZ38CDOvRpsCiRUf2nZ18ZtmVEMf40ibwoMVnEqd
-         PEPmuLLBxI+5MMAIb8ov3/QzU06Ns1Ytl5/Y5Ctua6zxKhDitNs8JTkP0l1JzFnk6opl
-         FjLy47odj8VVRA6SDElse0o3mEnCV3ZhaEcf10W++LALPQW1BdpRh1uupWr1uIUIBspn
-         lIvKKiEARTyxOjObYl7ZtuYqzJqC3l9++YAWku6uS1Qg8pl40OAzJisXYP/9SeD7N8e3
-         tEDCF62p4wt9oD2LlCDTx6v0Z8Ac5cq0oiy77/6+pEkQNrN2NK88h0g1Uq5aTUpqGgDB
-         WNcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796505749; x=1797110549;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MrI36Ddkg+pnCfg6rbzMlpc0MjoN/9tQ/P2Z8hQJ/sw=;
-        b=1ydVQGOtqMlSFAb4Az5LJgwkLlofMmloFjM9YVIGDfAhCS635/ArPSKDAxnfUbx3Qp
-         /nc5LVH2/aMTkNu0zZNk25IazT2X0qJaD0vISSCbz3WHlMSC0fue9CthJfHnRgb0n/dk
-         KP6JmXp0AuDj32UJkPFq/YnapgXQTxFGyk8KBoBPp8/sw1y5vpst8VFjY1+JruFganjj
-         Jp72mANvS0mWrmh85PzfBxbEwYdGsS756ChZshCLCVjzSEiVAtdN3U20TNqGeK8Lu2FV
-         nVOW7kt+uIiFmDwAYTXCiBOegOdJGqdh9uialGudl9SDolGwDWFAgBGvBAd2zF8Nqu0D
-         26qA==
-X-Forwarded-Encrypted: i=1; AL+hErEnSEL94Aa9wYXaj+AedZeugLtTlUSZOa24syY3KDLFT4vUZl6f/F9vWPPmCXlMqAJqUd6GZUWjjTyAd+Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvbWgLlQgSSYf3MJ+pqlAF+CD53JaICnKjq9F2pnfsP/4jJ8g1
-	4rmOBMFDgQ8iDXavN6FlfeVoIvitOFimQSYJZFpS62hRNAaRJUMt5uCF
-X-Gm-Gg: AZFdTZcmAvEe/zTtAknShwRKoMfE0UibKb+YnSeU9p2joN8sw9IE/w7Qg78nKdNSHqp
-	nH8hzEff+EBPv3vF7pTMan9BJEYszehO1v0M+8zKAdrUJNGQ3j6xC8qhofU3Gr0O0OjrJeAs3p4
-	XcWNtYK9tctewi84U6vadP/f1y9LPtXeGTTw0DXV65PaW242bBW2Q/dpCC83Rb9NACyRcLFJY2j
-	7c+kG3QxA9ng6RN6lYtZiRSrqUKmNiow5vIsllBtwd2DeuGMo7Kx/hh0ckmYu0X4PKUZGiKYGCz
-	y/1rf/WD7nq+7KgOi0iHZ9LrAsewYhMT7R8/bmxG1DA/KcIkMjo6cF9BIrcQXVExkJWFWL6zTUt
-	r8T1/jDMq/DQdInyEZujwGMHWAvwW5DNuEIp9s2lyStQSADMMhDAbkTKhVn2vImTCFnD5VqpPLp
-	HHL+VUkmYwJFPEjePawe4DWX7QjCfZ0PvWrOpG//MUD6gF3hlBE3L0fd7hPWMZkWrV9r3zG9OTa
-	vJjlPAAbXWtGQvbhTrPQcv9yE61zuTPOnvRm0IXorFKXeiwELIAYNUSMTQ6+Wm8gpII8KcMA6Q3
-	5y+7JQZCqSwJSfgZk/DRbgc/xjmMz6KteNphBDx3t80lxVJti3g/+bOwGFfFprjfKmkVVImJKw=
-	=
-X-Received: by 2002:a05:6402:3719:b0:6ba:b1cc:a16b with SMTP id 4fb4d7f45d1cf-6bcc1f2b538mr3176414a12.19.1796505748665;
-        Sat, 05 Dec 2026 13:22:28 -0800 (PST)
-Received: from fedora.localnet (81-224-151-184-no600.tbcn.telia.com. [81.224.151.184])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa1eb9sm2030853a12.12.2026.12.05.13.22.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 13:22:27 -0800 (PST)
-From: Erik =?UTF-8?B?SMOla2Fuc3Nvbg==?= <erikhakan@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- martin.oberleiter@netixx.it
-Cc: Michal Pecio <michal.pecio@gmail.com>, linux-input@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Martin Oberleiter <martin.oberleiter@netixx.it>
-Subject:
- Re: [PATCH v2] HID: steelseries: Fix Arctis 7 battery reading 3% on
- overlapping requests
-Date: Sat, 05 Dec 2026 22:22:25 +0100
-Message-ID: <npYpZnmtQLKdTiiymy9qeQ@gmail.com>
-In-Reply-To: <20261203-arctis7-battery-v2-1-5ea29f516329@netixx.it>
-References: <20261203-arctis7-battery-v2-1-5ea29f516329@netixx.it>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D8D606A31F;
+	Sat,  5 Dec 2026 21:23:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17D8D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id 1ACD434E;
+	Sat, 05 Dec 2026 22:22:59 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id EB8DC606FACF; Sat,  5 Dec 2026 22:22:58 +0100 (CET)
+Date: Sat, 5 Dec 2026 22:22:58 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	Alexander Graf <graf@amazon.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+	Josh Hilke <jrhilke@google.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Vipin Sharma <vipinsh@google.com>
+Subject: Re: [PATCH v2 04/17] PCI: Save PCIe state in the saved capability
+ store
+Message-ID: <axSAst7RrbhjpzKg@wunner.de>
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-5-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,24 +72,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261106004218.604799-5-dmatlack@google.com>
 
-On Thursday, 3 December 2026 19:23:07 Central European Standard Time Martin 
-Oberleiter via B4 Relay wrote:
-> 
-> Erik, I missed your "[PATCH] HID: steelseries: space Arctis 7 status
-> requests" from 24 October when I sent v1, sorry about that. Both patches
-> target the same overlap. Yours spaces the two requests by 10 ms; this one
-> waits for the connection reply and does not ask for the battery while
-> the headset is off. I'm happy to go with whichever you and the
-> maintainers prefer. The testers in bug 222298 ran this one.
-> 
+On Fri, Nov 06, 2026 at 12:42:05AM +0000, David Matlack wrote:
+> +static void pci_reserve_pcie_state(struct pci_dev *dev)
+> +{
+> +	unsigned int i;
+> +	int rc;
+> +
+> +	if (!pci_is_pcie(dev))
+> +		return;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
+> +		unsigned int off = dev->pcie_cap + pcie_saved_regs[i];
+> +
+> +		rc = pci_reserve_saved_cap(dev, off, sizeof(u16));
+> +		if (rc) {
+> +			pci_err(dev, "unable to reserve PCI Express save state (%pe)\n",
+> +				ERR_PTR(rc));
+> +			return;
+> +		}
+> +	}
+>  }
 
-No worries, good that you missed mine as I prefer your solution over mine. :) 
+The code comment in pci_reserve_saved_cap() says that in the
+"off + len > PCI_CFG_SPACE_EXP_SIZE" case, the function fails
+"silently", but here it fails with an error message?
 
-Cheers!
-Erik
+The other two error cases in pci_reserve_saved_cap() are both
+caused by programming errors which result in a WARN splat.
+An additional error message probably doesn't add much value.
 
+So maybe get rid of the error message?
 
+> @@ -1873,14 +1891,13 @@ static void pci_restore_pcie_state(struct pci_dev *dev)
+>  	 */
+>  	pci_bridge_reconfigure_ltr(dev);
+>  
+> -	cap = (u16 *)&save_state->cap.data[0];
+> -	pcie_capability_write_word(dev, PCI_EXP_DEVCTL, cap[i++]);
+> -	pcie_capability_write_word(dev, PCI_EXP_LNKCTL, cap[i++]);
+> -	pcie_capability_write_word(dev, PCI_EXP_SLTCTL, cap[i++]);
+> -	pcie_capability_write_word(dev, PCI_EXP_RTCTL, cap[i++]);
+> -	pcie_capability_write_word(dev, PCI_EXP_DEVCTL2, cap[i++]);
+> -	pcie_capability_write_word(dev, PCI_EXP_LNKCTL2, cap[i++]);
+> -	pcie_capability_write_word(dev, PCI_EXP_SLTCTL2, cap[i++]);
+> +	for (i = 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
+> +		u16 reg = pcie_saved_regs[i];
+> +		u16 val;
+> +
+> +		if (pci_read_saved_cap_word(dev, dev->pcie_cap + reg, &val))
+> +			pcie_capability_write_word(dev, reg, val);
+> +	}
+>  }
 
+The API would be more fun to use if the return value wouldn't have
+to be checked, e.g. if the following was possible:
+
+	pcie_capability_write_word(dev, reg,
+				   pci_read_saved_cap_word(dev,
+							   dev->pcie_cap + reg);
+
+Or alternatively:
+
+	val = pci_read_saved_cap_word(dev, dev->pcie_cap + reg);
+	pcie_capability_write_word(dev, reg, val);
+
+Naively, one would assume that the purpose of the if-condition is to
+check whether the word has actually been saved before.  But that's
+not what the if-condition does.  It once again checks for programming
+errors or a nonsensical location of the PCIe Capability.  Perhaps
+it's okay to just return 0 in that case and emit a WARN splat
+(or fail silently for the nonsensical location).
+
+> +++ b/drivers/pci/quirks.c
+> @@ -5561,27 +5556,6 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
+>  		ret = pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
+>  		if ((ret != PCIBIOS_SUCCESSFUL) || (PCI_POSSIBLE_ERROR(status)))
+>  			pdev->cfg_size = PCI_CFG_SPACE_SIZE;
+> -
+> -		if (pci_find_saved_cap(pdev, PCI_CAP_ID_EXP))
+> -			return;
+> -
+> -		/* Save PCIe cap */
+> -		state = kzalloc(sizeof(*state) + size, GFP_KERNEL);
+> -		if (!state)
+> -			return;
+> -
+> -		state->cap.cap_nr = PCI_CAP_ID_EXP;
+> -		state->cap.cap_extended = 0;
+> -		state->cap.size = size;
+> -		cap = (u16 *)&state->cap.data[0];
+> -		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL, &cap[i++]);
+> -		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &cap[i++]);
+> -		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &cap[i++]);
+> -		pcie_capability_read_word(pdev, PCI_EXP_RTCTL,  &cap[i++]);
+> -		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL2, &cap[i++]);
+> -		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL2, &cap[i++]);
+> -		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL2, &cap[i++]);
+> -		hlist_add_head(&state->next, &pdev->saved_cap_space);
+>  	}
+>  }
+
+Took me a while to understand why these lines are no longer needed
+(the explanation is buried in the commit message) but this is a neat
+simplification.  Same for the ASPM changes.
+
+Thanks,
+
+Lukas
