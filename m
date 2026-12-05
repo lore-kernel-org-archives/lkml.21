@@ -1,45 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.150.92.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478229;
-	b=ozHyI2xgcWozX7lKHfNEiHP696LF7s0o7Pz8Lv5a0J9Zbz4U8wHe6DPQUmDLfvV98iHl
-	 RHj1Xsq/UcvovJHqJyaVcDd9sjdc3cXsS2ssM6V41zfNEEFWx68AixiFxB6FcO6L8wV91
-	 e0QJAUEMWiOul0lTJTdGCE0cd37ZhESe3Il/YLi7pCN8shOenyrVQ6n71HXu+wmY0opmi
-	 D77wXLdAOb4/ZjYBPeAOfDQvA/3ybv23bkgi5318M22ISeETU3JoLvlzGYou9tJXl6EZ5
-	 hGBIyFpECtwtDEupoWMC51fajIcNxwMClSEcdcPGxla0c8swnSB9oiBN3JVxQwD2xMw==
+	t=1796478232;
+	b=JyI8/iIZuQb4mFV5PLa/gkEJSdr0cOoeB3hDFePEw0DEv324Q7wowMyZx1Pj5Ku9bJVh
+	 nwB/MsTI0Ti5E+koGA27HIDtfJJcgVq5WPxSx7/Z2aehXAQaIqxZHbe4mB2/qeUU0LD2o
+	 IYKryaUtqPlL0Gw3V7tWla+Eomkl8ucEohmWpTFZPbDxSnlcG5nxX4JqBzjBfY4EEQI6l
+	 jbjorWMXj+emnPob+65nEYsrN7LbjiyYqepZfA8XS2sgHb9osg0aKgXL5nO/GSEzGtKp6
+	 7Sr0KSSALYOz476jFDDIgVAj/cXCnqwJqRi7UebvVpfGHDSZRLvCyGdsQ6ykvmbAzBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478229;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=kcG6z3NPhpjocrpMyOq4HJtFQkCsMC4TrIfhKHcXPV8=;
-	b=UAJha0kAh1gtaRMiWA0wDQe7D7aY4v5hs+3qsHnB8D2K5u1b+MUtQzlCXRIsOlcQTbgt
-	 e4ilAOJ17McYmXekll0kwvY3l0DZJbbxDfIrGmkP0d2N53T9AZw178Jb3ICeKalTzLayt
-	 Q/WZBYHn8TG+bYx29XXi6MSNUj69mlqWRdYtwd9+U7dQ+BE9xcdc7gJ2ovVBQoEzDY4LI
-	 OqWPFDMmYVHdu7gUPYZ5ANJzLJLAMGmPX2Ph4a9qRA27NFrmWTXvbEKexnuEpHqY05wxt
-	 pbr/lJyE8ULenj7SrF5mRuCItutB+9Lrg+8X3mPBOQWkWvyeDhiHSx5ErXjTootdWFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478232;
+	h=DMARC-Filter:Received:Received:Received:X-Authinfo:
+	 X-Hiworks-Remote-IP:X-Hiworks-User:X-MailFrom-INFO:Received:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Aw2Nfbs+ntbeEMmDaafL8ehnzABOKGM77IezV3lfuQI=;
+	b=Dt+T3CEQNl9Kw/WIi+1UuVbdLaRncL5mYsAd50HUgiFgfmrxI5kyLqkjoyQnBQdxk12t
+	 HDZzkpEIbLknVwehQbMKACvraxMoDhkcsac2+mm1xpLhr9TYM0u0Met+sma1kW2iW0hUW
+	 HNfs7ZI6aZu1ZcRaCuhCjxJJwawOZs64Dos2Aua6goDWDcW8RTruppl9TOVxa76Mq/Wtn
+	 Y7Zt1HKggGrhxb+a+UkkzosOHZp7zUswSd/FTfI2tLdkN6QckmpQ/3s4B1p5W5XM1U1zm
+	 nOE+F1wZ9YqRpG1cv9GWs8r2dl5KEWpUyKXxWvbj55mGZm77Kkhf8gMTUl42r3iXtGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxdDsa7I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=nirvanahyj.com;
+	spf=pass smtp.mailfrom=nirvanahyj.com;
+	arc=none smtp.remote-ip=139.150.92.17
+Received: from smtp92-17.hiworks.co.kr (smtp92-17.hiworks.co.kr [139.150.92.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A94606A322;
-	Sat,  5 Dec 2026 13:43:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxdDsa7I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 044351F00936;
-	Sat,  5 Dec 2026 13:43:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478228;
-	bh=kcG6z3NPhpjocrpMyOq4HJtFQkCsMC4TrIfhKHcXPV8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=TxdDsa7IRyYISrzTcloa6ZP0rcAXH94pXKLMF4tietCfr4i3Fo3FT8J4v79JI48Xz
-	 O8mdS3mfZIbyxp7NjeGLxSXbdaWUuTSlisUCSDmLBQuwJJr/nbH14/W2fFVaBRvtMu
-	 Q0yQNeoRKj1zNsM7nSsPeK/ecM5UAGqbrIzQCCnIqtdPReBvnDfiMh7O52lpLJapdT
-	 o641ALuXL3CKAAYn7n0It+E9OjmXCvsO5r/AuzCjpin8WVMpg/3rbdeMdthkhwHLm8
-	 qx+dApBz9s/cORwXVSo6cMj+5X266kiCi1cPvrh8CLj/4m9qMWkx0h6zKNQ4SpVDBE
-	 5Uxvej/6RdVGQ==
-Content-Type: multipart/mixed; boundary="===============0484382179714864383=="
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A2C606A33A
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:43:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2A2C606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nirvanahyj.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nirvanahyj.com
+Received: from hi-smtp-node1 (unknown [172.18.0.2])
+	by smtp92-17.hiworks.co.kr (Postfix) with ESMTPS id 4jhV266xCzzkTq1J
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:43:42 +0900 (KST)
+Received: from hi-smtp-node1 (unknown [192.168.71.54])
+	by hi-smtp-node1 (Postfix) with ESMTP id 4jhV266rHwzQJWlg
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:43:42 +0900 (KST)
+Received: from hi-total-node2 (amphora-3294b420-308a-4b9e-8a1d-bf25580dae1f.openstack.gabia.io)
+ 	by hi-smtp-node1 with ESMTP id ngfvp4jbqyze4nav;
+ 	Sat, 05 Dec 2026 22:43:42 +0900 (KST)
+X-Authinfo: HIWORKS SMTP authenticated <nirvanah@nirvanahyj.com|114.203.237.180|nirvanah@nirvanahyj.com|261205224342_6643571495>
+X-Hiworks-Remote-IP: 114.203.237.180
+X-Hiworks-User: (SASL_USER) nirvanah@nirvanahyj.com
+X-MailFrom-INFO: <country_code:KR|rbl_level:0>
+Received: from localhost.localdomain (unknown [114.203.237.180])
+	(Authenticated sender: nirvanah@nirvanahyj.com)
+	by hi-total-node2 (Postfix) with ESMTPSA id 4jhV2535WfzSqQry;
+	Sat,  5 Dec 2026 22:43:41 +0900 (KST)
+From: Young-Jun Hong <nirvanah@nirvanahyj.com>
+To: Henrik Grimler <henrik@grimler.se>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-samsung-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for 650, 700 and 750 MHz
+Date: Sat,  5 Dec 2026 22:43:40 +0900
+Message-ID: <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201094226.GA817@localhost>
+References: <20261201094226.GA817@localhost>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,71 +77,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <d80fbbfc884f95ac93a7aee04ea64285d1d2389eae710581b100f0445960c379@mail.kernel.org>
-In-Reply-To: <20261205131119.105160-2-blum@kernel.org>
-References: <20261205131119.105160-2-blum@kernel.org>
-Subject: Re: [PATCH bpf-next v2] lib/buildid: Avoid wraparound when aligning ELF note sizes
-From: bot+bpf-ci@kernel.org
-To: blum@kernel.org,akpm@linux-foundation.org,song@kernel.org,jolsa@kernel.org,ihor.solodrai@linux.dev,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,yonghong.song@linux.dev,emil@etsalapatis.com
-Cc: blum@kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 13:43:46 +0000 (UTC)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
---===============0484382179714864383==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+From: Young-Jun Hong <young.j.hong@kaist.ac.kr>
 
-> lib/buildid: Avoid wraparound when aligning ELF note sizes
+Hi Henrik,
 
-TL;DR: Commit message only: it claims note sizes 0xfffffffd-0xffffffff
-wrapping to 0 is a problem, but the review finds no real behaviour change, and
-asks what this u64 patch actually fixes.
+Thanks for the feedback.
 
-> lib/buildid: Avoid wraparound when aligning ELF note sizes
->
-> For u32 note sizes, ALIGN() wraps the values 0xfffffffd through
-> 0xffffffff to 0 before check_add_overflow() runs. Parsing can then
-> continue as if the affected size were 0.
-> Use u64 for name_sz and desc_sz to avoid alignment wraparound, allowing
-> check_add_overflow() to reject these malformed notes early.
->
-> Signed-off-by: Thorsten Blum <blum@kernel.org>
+You asked for either a reference or a Samsung ACK for the divider and
+multiplier choices.
 
-> diff --git a/lib/buildid.c b/lib/buildid.c
-> --- a/lib/buildid.c
-> +++ b/lib/buildid.c
-> @@ -161,7 +161,8 @@ static int parse_build_id(struct freader *r, unsigned char *build_id, __u32 *siz
->  {
->  	const char note_name[] = "GNU";
->  	const size_t note_name_sz = sizeof(note_name);
-> -	u32 build_id_off, new_off, note_end, name_sz, desc_sz;
-> +	u32 build_id_off, new_off, note_end;
-> +	u64 name_sz, desc_sz;
->  	const Elf32_Nhdr *nhdr;
->  	const char *data;
+I do not have access to an Exynos5420/5422 user manual that documents
+the valid VPLL operating range, and I do not currently have a Samsung
+ACK for these settings.
 
-An earlier version of this patch drew a review comment that only
-0xfffffffd, 0xfffffffe and 0xffffffff wrap, that they behave like size 0,
-and that size 0 is valid in n_namesz and n_descsz and gives the same
-new_off.  The thread is at:
+The values are not new numbers. Each M/P pair comes from an existing
+Samsung PLL row already present in the same file, with only the divider
+stage being adjusted where needed (the 700 MHz row is identical).
 
-https://lore.kernel.org/all/DN8ARGULOD13.2ES34FRWS1M2B@gmail.com/
+Specifically:
 
-The commit message still says "Parsing can then continue as if the affected
-size were 0."  Is that an actual problem?
+- 650 MHz uses the same M/P pair as the existing 1300 MHz PLL entry
+  (325, 6, 0), changing only S from 0 to 1.
+- 700 MHz uses the same values as the existing 700 MHz entry
+  (175, 3, 1).
+- 750 MHz uses the same M/P pair as the existing 1500 MHz PLL entry
+  (250, 4, 0), again changing only S from 0 to 1.
 
-In parse_build_id(), new_off still advances by at least
-sizeof(Elf32_Nhdr) and stays within note_end for such a note.  A note with
-those sizes can never match, since a match needs name_sz == note_name_sz
-and desc_sz <= BUILD_ID_SIZE_MAX.
+Like the APLL and KPLL that use `exynos5420_pll2550x_24mhz_tbl`,
+the VPLL is also registered as a `pll_2550` PLL, so the output rate
+is derived from the same formula:
 
-Could the commit message explain what behavior changes with this patch,
-given that analysis?
+    Fout = 24 MHz * M / (P * 2^S)
 
+The registers were also rechecked on my ARTIK 10 board. The VPLL
+register values matched the table entries (325,6,1 / 175,3,1 /
+250,4,1), all three configurations reported PLL lock, and 1200 GPU
+OPP transitions under load completed without a lock loss or GPU fault.
+I reviewed these results, but I agree that this is still evidence from
+a single board.
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+For context, I previously worked on products based on the ARTIK 10
+platform, although I was not involved in Exynos clock or PLL design
+and I do not have access to internal documentation today. The
+references above are therefore limited to the public kernel sources
+and measurements from my board.
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47525085165
---===============0484382179714864383==--
+LinkedIn:
+https://www.linkedin.com/in/young-jun-hong-09101922/
+
+Given the lack of a public user manual, I would appreciate input from
+the Samsung maintainers on whether VCO frequencies of 1300, 1400 and
+1500 MHz with these settings are considered valid for VPLL on
+Exynos5420/5422.
+
+I will hold v2 until there is feedback from the Samsung side.
+
+Best Regards,
+YJ
