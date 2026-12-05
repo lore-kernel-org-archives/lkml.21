@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441669;
-	b=zue/daK91TuVAnUjpHb84vCHrWlSTBahr8Sq8wHFQKztPXRinXZ+hVEHGy232sy+TvP7
-	 HGxTjNZm+/4Rdd2mgSKA0pkld1NtcAnbJ84rXs+Y3v2zlWEJi2Cn0cDbQVPFNCWTntMET
-	 TrEWI6dAK+O0RlpYpJF07+Tott1Kj3i5pB9zWiXI4AeW6Xm1CJTdhL+nm4ew7tdTGGI2+
-	 HZJx8FfneHsevP7GbQB1uegvqnYmKj/lRjOsmmitrfFHsS4o7R6sQH4R+WeJGWZa1GfAG
-	 AU5eAyzb+0+3wvv+E6hTuZ2JvPHzGAUF2YZC9TewQznD9QF3P5eem45muAzQQjNCCig==
+	t=1796441671;
+	b=iW2z3FtkDzUaguanTo4smdMj7xUTcVun3MIi4m7yth1tp8JWRQxz/n4hq2WdgaTXoe+L
+	 XpFsXFmAyq3cU9kH0BZPXDQF5eyG02RXD1uZRrNi9gRR7GuH2o3CS/w0xhGfm0E0fBZNx
+	 QeR9Ezvz0z35cKFzqeyhLhl01PyQkemkUskV5qxUFD+cppsaZDNuScigpFfOnF4z/kV1x
+	 hyalE6YzD2ignm4OEtdbcnQgRYDV6paJU27VAkSBD8lwcXvts4UGvS2/7A76eTexU3nPo
+	 6Z6/h43BDFTjfarAtulx96kpr3q1UMeB4tGiYFgNrZypnJwLzMuxIB+PqSF0oGP7f6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441671;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Z4dzy/bbshSZ605rrx+mFWiMta9d0oCJZIGw69g4oe8=;
-	b=hD5zITBRnQLcOj/elhsJGTn9h98MXZnhc8YocsDfNbJsS2RN+yDnGnwNSL4jkmcLYH/Q
-	 mRqpHeqhnE/iL2/XdNfaFUVlrZYtXFc/cXiC97e1zNWrPgpyDAhcgZbDAM7SSlz4ZGWIr
-	 WkpTgo8c4bkyWhBeIYxNAvaUXAtmQ1D17EB0UJAzrF0W1+4qZzYrxUw/IiVel7IxOA4Um
-	 My8qnLmt71sH4wq/TVnRCxGCNrFzoPfDF5Nd9ZHvHCDX5XVVKzGzuwcZN1RPgoX9/mNLD
-	 SH1hSUuH4D4hsvtNkVW7K7JMcfnvbmj8+UP1f09qaQ1rKBmsb+XjmVpRpexTOOJCxoA==
+	bh=wyB2Q22c9MW+gYktgR3Iu8kyS9inTORSDKWGHzXeIxw=;
+	b=M1qCsBLLAuI+eozVSXxVQe4YYy395BR4T0o4o10sPVf/6giqnqmSnKTb+Kuf2tLHvJT6
+	 3NLM0vdnYVmu1AqZfc/2SEoM2oyNIx9NFkDOi2nv8e1phvQayVjg4e7zpmTmvNK6aPAfL
+	 9MiQbD0NyMuCUnMVYgMRXZZycVvy47cinw1ol6SO+EBRR/q9ydSlRmVUo4eI3VNBG9WsW
+	 UWDmzsFs9wHGiM/ycOhDH680uQLn7f4n+dcXSy8fIApoKKkW0/sDQoiYIj89Gg292bJAx
+	 SLydXtHNYj4+OAFFwo7yQCwssE9pTKQOSb+M4oj8I9wWtzgm8K6uJDQfEXb1wBpTsNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e3dwzldg;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZPoGelz4;
 	arc=none smtp.remote-ip=192.198.163.17
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15184606A332;
-	Sat,  5 Dec 2026 03:34:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15184606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59DC606A32F;
+	Sat,  5 Dec 2026 03:34:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B59DC606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e3dwzldg
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZPoGelz4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796441669; x=1827977669;
+  t=1796441671; x=1827977671;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Z4dzy/bbshSZ605rrx+mFWiMta9d0oCJZIGw69g4oe8=;
-  b=e3dwzldgshsV0COH0umq30kAKskVl9FoZARY46/fYywP/dHx/CjBN6Om
-   jiMAbvL+TluxxC7dNt9WsccImI/zes1W/wDLAml1jSsfz5wPPXhfbcI3t
-   bnd8w8yNx1Py8slYXWh0mNY5fLC5R687vBXl5bPFeXfMVOuYM9Tl7vPvn
-   ovgAHT4J+28yWxM0hJzns8jAwq86tjH18J1ho+LTmJOpUcqfizCdnYEFX
-   72ydHfFbzukzn7tC0D2cd9rh9Bo7v9bSHSQvVXFtIBma+VWVIfeIcp8sL
-   UYlQADfY9PzQh5mdYk3pwuc2EzAywH0WV1PguvVB/p5t5ECFTwzbCWbe1
-   Q==;
-X-CSE-ConnectionGUID: dnkMs76JRBuGL4+wMr2pqA==
-X-CSE-MsgGUID: mA/+0q2CSbCysUpvUF4EcQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5439696"
+  bh=wyB2Q22c9MW+gYktgR3Iu8kyS9inTORSDKWGHzXeIxw=;
+  b=ZPoGelz4E2qnzlujB6RM9PLD2OJ/B0LrAZmk/oKcbR/Dh22zBN04S2e/
+   xHPDgSIqbOWMXq/Q4eek/NoIG1LvsuO/lW80Cyn+5HgIQ4jFQU0AoQYBo
+   DkiNLxKKIJFFfJ6/kOVnaf9fw49shxP+PNEV2ytf/QzlbSLAVmIeaLhrP
+   3UlVq8nKMN100qp2C2hOpAWzkZMksZXl+pKbpZlb7bjUZEhI78M0QTBCu
+   3aognn2LmSYBQa+XRE6yDPMacN71BYCxnN9J2wlq8JXEdEhoNGBcjUsbe
+   YKJskV3iQv46fPiaZCeiVHexn7RoFZ87jETgeGQbEUbNX9fnaWyQYsIkP
+   w==;
+X-CSE-ConnectionGUID: 3mMUOn1DRoOaHaZ3pfm86w==
+X-CSE-MsgGUID: oQvDcCSWT1KOFnP36zN56g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5439732"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5439696"
+   d="scan'208";a="5439732"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 19:34:28 -0800
-X-CSE-ConnectionGUID: oC1RQrRuSZqU9eIzhJVeMQ==
-X-CSE-MsgGUID: xR6OU4VFQti82BBt3rNrTQ==
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 19:34:30 -0800
+X-CSE-ConnectionGUID: p0Yihi69QUmWfpTIzrbLAg==
+X-CSE-MsgGUID: /rAnYtJ3QNKZC2og0ZDGhg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14787682"
+   d="scan'208";a="14787705"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 19:34:27 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 19:34:29 -0800
 From: Zide Chen <zide.chen@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -76,9 +76,9 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH 02/12] perf/x86/intel/uncore: Fix ICX UPI and M3UPI box control offset
-Date: Fri,  4 Dec 2026 20:22:43 -0700
-Message-ID: <20261205032253.258646-3-zide.chen@intel.com>
+Subject: [PATCH 09/12] perf/x86/intel/uncore: Fix SKX/SNR/ICX PCI extended umask truncation
+Date: Fri,  4 Dec 2026 20:22:50 -0700
+Message-ID: <20261205032253.258646-10-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261205032253.258646-1-zide.chen@intel.com>
 References: <20261205032253.258646-1-zide.chen@intel.com>
@@ -93,47 +93,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-skx_upi_uncore_pci_init_box() and ivbep_uncore_pci_init_box() hardcoded
-SKX_UPI_PCI_PMON_BOX_CTL (0x378) and SNBEP_PCI_PMON_BOX_CTL (0xf4).
-When shared with ICX (icx_uncore_upi and icx_uncore_m3upi), these
-hardcoded offsets caused init writes to hit unrelated PCI configuration
-space instead of the ICX-specific box control registers at 0x318 and
-0xa0.
+{icx,skx}_uncore_upi and {icx,snr}_uncore_m2m set event_mask_ext, but
+the callbacks snbep_uncore_pci_{enable,disable}_event() only write the
+lower config dword. As a result, extended umask bits are silently
+dropped on enable and left uncleared on disable.
 
-Use uncore_pci_box_ctl() to get the box control offset from the uncore
-type. Existing IVB-EP and SKX users of ivbep_uncore_pci_init_box() are
-unaffected because their box_ctl already equals
-SNBEP_PCI_PMON_BOX_CTL (0xf4). skx_uncore_upi is likewise unaffected
-because its box_ctl is SKX_UPI_PCI_PMON_BOX_CTL (0x378).
+For example, on Ice Lake Server, the UNC_M2M_IMC_READS.TO_PMM event
+(event=0x37, umask=0x0720) loses its filter, and the hardware counts
+all reads instead of only PMM reads:
 
+  # perf stat -a -e uncore_m2m_0/event=0x37,umask=0x0720/ -- sleep 1
+
+Use uncore_pci_{write,clear}_event_ctl() to program and clear the upper
+dword at config_base + 4.
+
+Writing 0 to the lower dword on disable stops the counter by clearing
+the enable bit (bit 22), matching generic discovery and other uncore
+disable callbacks.
+
+Fixes: cd34cd97b7b4 ("perf/x86/intel/uncore: Add Skylake server uncore support")
+Fixes: 210cc5f9db7a ("perf/x86/intel/uncore: Add uncore support for Snow Ridge server")
 Fixes: 2b3b76b5ec67 ("perf/x86/intel/uncore: Add Ice Lake server uncore support")
 Signed-off-by: Zide Chen <zide.chen@intel.com>
 ---
- arch/x86/events/intel/uncore_snbep.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/x86/events/intel/uncore_snbep.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-index 36f56163e07e..35212195b379 100644
+index 0b8057d142c1..3f6fd636829a 100644
 --- a/arch/x86/events/intel/uncore_snbep.c
 +++ b/arch/x86/events/intel/uncore_snbep.c
-@@ -1525,7 +1525,7 @@ static int ivbep_uncore_pci_init_box(struct intel_uncore_box *box)
+@@ -604,18 +604,14 @@ static void snbep_uncore_pci_enable_box(struct intel_uncore_box *box)
+ 
+ static void snbep_uncore_pci_enable_event(struct intel_uncore_box *box, struct perf_event *event)
  {
- 	struct pci_dev *pdev = box->pci_dev;
+-	struct pci_dev *pdev = box->pci_dev;
+ 	struct hw_perf_event *hwc = &event->hw;
  
--	return pci_write_config_dword(pdev, SNBEP_PCI_PMON_BOX_CTL,
-+	return pci_write_config_dword(pdev, uncore_pci_box_ctl(box),
- 				      IVBEP_PMON_BOX_CTL_INT);
+-	pci_write_config_dword(pdev, hwc->config_base, hwc->config | SNBEP_PMON_CTL_EN);
++	uncore_pci_write_event_ctl(box, hwc, hwc->config | SNBEP_PMON_CTL_EN);
  }
  
-@@ -4177,7 +4177,7 @@ static int skx_upi_uncore_pci_init_box(struct intel_uncore_box *box)
- 	struct pci_dev *pdev = box->pci_dev;
- 
- 	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
--	return pci_write_config_dword(pdev, SKX_UPI_PCI_PMON_BOX_CTL,
-+	return pci_write_config_dword(pdev, uncore_pci_box_ctl(box),
- 				      IVBEP_PMON_BOX_CTL_INT);
+ static void snbep_uncore_pci_disable_event(struct intel_uncore_box *box, struct perf_event *event)
+ {
+-	struct pci_dev *pdev = box->pci_dev;
+-	struct hw_perf_event *hwc = &event->hw;
+-
+-	pci_write_config_dword(pdev, hwc->config_base, hwc->config);
++	uncore_pci_clear_event_ctl(box, &event->hw);
  }
  
+ static u64 snbep_uncore_pci_read_counter(struct intel_uncore_box *box, struct perf_event *event)
 -- 
 2.56.1
 
