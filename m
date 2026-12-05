@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796469782;
-	b=BeYtRqaxRpdKiizaZLAtuK+mPDa+xHcaab5Eaq4rmaP+WwxTMnQQlZD+PT7pDaQnDLtd
-	 qgU898IMwNkWDDzLAO7+/5lzUDTqdwOvMWAxJYFLn9s4uLp2kKvsf5XeoihWdJL7T/9ix
-	 Ih//tar/OqS0WlF6No/1aqrV/1Ohro9vBTEzVj5K4wpdJzVpJx6uYg9kw8DbiZNBkpVBD
-	 v28t5xZD+gyYzeoNCDbPF5KwPOEFRDiETu8mEpu6BUQ07jLKXLbVnsL3dEaJ+RGlezHKG
-	 9ucVAiGCgk2ym2bKgKvAt5dlxABSFArnEBufGNGxjdIIvATYhsvu+KXcoavMuuFSbkQ==
+	t=1796469786;
+	b=Vf+1j1Z1ZDg4QYQCDlSIMdLJic+nVob7QG2Xm0vkfORh7pBK1yCRPYMhzqv7cn1pwu2P
+	 KDb43opMX95gu1WIfcCYhDi17KGH87oCIH2/IN7ILOtcpS0Lp2my1zyrufUXwIJJFWVT9
+	 nw50IclO8kBK4Pk4O+hziOKKGlyqVlRvCgRlL5u6Qvq98JEwNmXd3qmlOFefKLfKh/Qpt
+	 9LRq2vZnormwVwK4ZJbfKzrd9vYEBuvq48q5cggYlnIZmvHbgQ2iSQrLfbxD8Nr6/bUA1
+	 /2FncBYum4MDSlfw7kipJrKQuJY700sAecRRDB226lOxpurwTt5fpbvUrTJeI8cjYtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796469782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796469786;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
 	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
 	 Subject:From:To:Cc:Content-Type;
 	bh=rtIb5b6cd8rEqU8pmyfhuZWycznA3q/ZGgskh9PXPh4=;
-	b=hAEDa76kbZ8TQxzOKzOBPopMx2UJQUr+sP57s8ckBoUQi3k2SAzhH23L+102eO5GE2tH
-	 DbGNAR/w5fL9h+PNZoH2hhW8UsbZmh6luMqoB0heIH/eBShB9vzF4Nj/VbLPvP6fT2qIM
-	 Ef+a0skm3JVXW/8Nb6S+3ns4Jvse9a5sDn/eDPTD5EcLvoWqTbKHT8oSYyBTXnIAawVKB
-	 tebrP2eUCb//epRaDe/tm7MwHQ5/+rruWYxcCtNeL+/U0FaH/ucI9lR5EdKqPoRXabnZq
-	 edDuXl9v8W+TyK0gg+owbsPKD+CQvPS1UdCtK2c4wOfnMpaIlBF4tH/fRQdUm08Yx7g==
+	b=OyEAklU9x46SUx6MmYWcCGPC/zTmGlUYpfkvkLccBVJfJ7pTPTWWBPFVh7Q2qCc5h2Un
+	 vhL2NiulkQkVm/N2310537b1552u3byk/N/v80CAsjCNLKK+4MdF2GzsL5dAQFAIk1uQq
+	 mLmNgiss698vrKiigZLgL0n+Lvjhu1jjWEo631DG0d8dcIqVjQNcYKe0hufQXFRkCGEZr
+	 zx/H+kblnHu6bHfn4wB0DznwkvlMBaYCmdWmCMToJc7IkLfP+rXGJQVe94oZx/0eGDYEK
+	 nnx6VnP0SG+smI2Ioc/JK5Lakzb4FKojzjnogDhuBdauiinM7HHpsdxKrUGQPon8QGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8A9606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 11:23:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8A9606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 603F9606A336
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 11:23:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 603F9606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-702a9029845so1497768eaf.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 03:23:02 -0800 (PST)
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8634b4bb1f7so1314272a34.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 03:23:06 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796469781; x=1797074581;
+        d=1e100.net; s=20260707; t=1796469785; x=1797074585;
         h=content-type:cc:to:from:subject:message-id:in-reply-to:date
          :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
         bh=rtIb5b6cd8rEqU8pmyfhuZWycznA3q/ZGgskh9PXPh4=;
-        b=K3qMIJvRBPprW2mAgl1Ea/9ozAfODChMXuHCihz4pdzW9fz0PnKgtWH1DxABmIqh6a
-         z555/h72KJ/cU3xrFOszD51hpB9fQgM5YzWiVHV47BRPOxBsv7X5nG91IG2Ruk0xbe+m
-         ewXhm3e0m01ytug00zFKNDFKGq1VJ/kMVUAE4nAUJ0KI4a4cPDwHf6e0VOQj7jbRiQv0
-         Hr87cdpndJAsOflTqes5UmXQejaC41kfkwVHVnf+JPpSRoDQYntzk48dRMbFZ2nb5MHc
-         PgjWWhxwzZmw/pRNbpEEmV1YoH7FQn/9UufFEITNgFjJ4ziyWx/G6Fbp9cRBeIp3QGD+
-         KZQQ==
-X-Forwarded-Encrypted: i=1; AL+hErFbaZ9KQyWTBy019tNdPsyOFfXX7OQU7qQO+9XBvWH58anTzMEGvxQf5u4FiNPVXFe9A/2m48HSWl+zk6I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BLw9IVKsP8khLYQ865EkAKdFj52+6f34F4AvXWd7CPNGL90zS
-	Pqi1SfCjvJ/O0J4sVxT8vdfPNnRPc31AvlEs01fhb81maMlTtfXg9T/QIq+kR39oc8KzeKy21s3
-	OgkC9ksG2ZyoP88F4LXpBH26S3V9T4KxkfMzSRkel1uECV1wuW/CiGLgbHkw=
+        b=CARxLBZJI+dsb+81KzWGz03DfAgfN/Pb50rc4vrIVTzFeAHJcfF9Ta8w4uX+SXcH63
+         f+zzcPvVJHzlqfM8n4kZcpC1eI+Y3GwSVnMyf8CsCvyAWCHmiUCF3Sihe5i583jBQAch
+         z/PVL8HHmCE8jz68XvPwS4+7Gkc3e2K9N+0NjmWZ3n1XzqZjTZ5XbRwHJOGD2DuuY7XH
+         asa8TkZIk671l//jlc3974UC0SFVTk2Ih2bO+VJLzGkZBUJgznRCAHqrLDZvPOisGWxG
+         iIu7IokCmdE13pfz4N5a5befYxNQ2536CuDD71WDLWzNgIWFHABL/fGbvPJRH4Z3O5pL
+         D+Yg==
+X-Forwarded-Encrypted: i=1; AL+hErHe/FmxIVAd4BHsdlbP0JFyMSx12Tl2k1Ly/0lIzeBH0CHCs1Yo+6lzxICOHS1JTRnaiZsmW92GcvwOBbs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9es9UXcaF/CByUmf/G3VegTxNHUNhav+4zySfXc4s5Px+UQ8Bv
+	UeBFyNunZSH0w0JJHxwjhXIpa6LkmXLzfpXHWQWotSoX0zcNyS+MfAZNMewgBfZ3wB1sjwoi/vt
+	nBB7IQX3+02MnDvkCQa54+UnvJ6oP7hCW+Xs0jbnA7GizOT2PLz2Krr7nKJg=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,16 +58,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:809:b0:71b:3fec:38a6 with SMTP id
- 006d021491bc7-71bf1acf690mr4725271eaf.12.1796469781281; Sat, 05 Dec 2026
- 03:23:01 -0800 (PST)
-Date: Sat, 05 Dec 2026 03:23:01 -0800
-In-Reply-To: <CAJR9_XR9VNtmVPMFv0sjrp7TEe0gH4=jYvq-eono-nrXY+exwQ@mail.gmail.com>
+X-Received: by 2002:a05:6820:1518:b0:71b:ad61:fa56 with SMTP id
+ 006d021491bc7-71bf22d3401mr4337235eaf.78.1796469785472; Sat, 05 Dec 2026
+ 03:23:05 -0800 (PST)
+Date: Sat, 05 Dec 2026 03:23:05 -0800
+In-Reply-To: <CAJR9_XTrzT+2s-jZaBBqh--WUY4mU6xVc8BdBiWgxkdATERGqw@mail.gmail.com>
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b13f415.5bcce40b.3b9993.0082.GAE@google.com>
-Subject: Re: [syzbot] [usb?] KASAN: slab-use-after-free Read in atkbd_event_work
-From: syzbot <syzbot+f8a0f50ead274d8516d3@syzkaller.appspotmail.com>
+Message-ID: <6b13f419.7375a9b9.1d867b.10fc.GAE@google.com>
+Subject: Re: [syzbot] [input?] KASAN: slab-use-after-free Read in atkbd_set_repeat_rate
+From: syzbot <syzbot+1e2ef9bcb29af666b2e6@syzkaller.appspotmail.com>
 To: ammarnegm2023@gmail.com
 Cc: ammarnegm2023@gmail.com, syzkaller-bugs@googlegroups.com, 
 	linux-kernel@vger.kernel.org
