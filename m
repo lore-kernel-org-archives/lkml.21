@@ -1,45 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796429356;
-	b=aMAMCD/Cx9Bng7QYAb6RvqFCKA1AI+nvf58vg5bvqO2zp9Xq5dbLJ+DTolpWa9D1n+It
-	 iDpsekvXcCePNNtO7MidIff/tJdocwUp6MKq1RoZTpgCZZSl7cobgVyVdZ/Ny04NKFg86
-	 kBHYeoKsOAxz/YWuH6uPOpJ+8f5zoEdF4HjBxfIpeyX3tYg/1MofqtOWClPS4o1aGZ72h
-	 oCTNE1/o9r4DVQocOuS3+yQstPSaf3mRjBvsfg+G1mWOPv+5alSR4BBOj+24HsaypuBWl
-	 Vdu7b5E9SxEVWJy36XoU6AiWHiu5m9JFOFAqr1HSDa8ULYkLN7gX/HreY/D/J/mNu4A==
+	t=1796429412;
+	b=GlMXnaQnmycn8tB+hlO3DfkHVE3gMwG+th2pK2wwR407/XhXBJg7aCULkRKhvuycQVAC
+	 IIgxNTjyovObOA8AEd1yYyFqnp/jWxHNxYeJtmZDjeF9QdJ57bDAmOEJ6HFWBxeJK7Jhp
+	 PBYy06Ssnbs4H1yAQsO5tl6eD0WBLiWcdowF/l0CJFyqCC6cJEHRoeDGsdrC7gs/hPBqq
+	 TQJEf6/0iqZ0y6E1Dw4k7KbcoekFEapl6wbsRaV0CWSN2NAC0zbUKcp66r2D+Ql1oynWl
+	 OP6E2xgHLm8XSoub4zKOelMJ+iXmtxJFmmWLqkiJ7phYd1h/nJOVGCHMSXbDzV/8k+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796429356;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=uF/2pYpCyg+9GqLX/ja7tkjIEMSGXcyCO7rbZZNK7m4=;
-	b=vzEbC2lWvhh2ByoWvLOSWwWEaa+6Y+e8dkQgJe48OVvol+Tki1Sh+Iimx2sCyzXhCJhP
-	 pvKNjYYU6UvV7q8+H8kVRu7F/WhYmAdBQnpV52ecECr8k3p22js14WWHZxZuwYzcKS3Mj
-	 i7D0gFXJ+eVlbU2n7q0oKWa5302Ki088jOgBaSLlmWloApzYBTxsUi5nyKmWB5erjdC3V
-	 G4GrKpv5JX4vDt638wA078N1pF3S8xQX6pjygjkOW8SAbV8RuGctFkau2O/ixeupwITMX
-	 tBNi+2ZdCap1JQVMHTJVEvu4KbpVnk5juavfHl6sLIkgBuTtiEbN/o8YKOCYxSkckQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796429412;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EBXaa28wgnfJ3VU2ddqDGNhhYgW2UzqMN6emYD8irTc=;
+	b=GGzfsjguwtHfcz3BIG67a7GoYyzpWp19DYJMC2E6mqAXIpk1/YWZbhJLaWh0biUEtJsy
+	 1XSBmV/20GfoZCGbMvpG9HnX5z+GOyXW4weecLueQPqxiDqxeUHbT2Ke+6JtYqogyccfK
+	 big1vidlY5KivgYHaQTPsVnllvEJY0HAZQ0z9XcrFKx17DArkEEne6Cb5vQm5w9wpnj2W
+	 Q5pNlCJWaHWsUGvd3ZYyAPtKAInrzIKzPnJhi6SXNgy/PxlLiChAxtLRLIHmT3PLN8gKH
+	 uisd6nXuzOZka2ykB7AYXA8HSsrXf/hp9jfQvMETF8aVT2uM/5YA7T6fLF8BVm6u5vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dIh/9L/E";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esDw1coR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C19C606A322;
-	Sat,  5 Dec 2026 00:09:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2AB606A322;
+	Sat,  5 Dec 2026 00:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIh/9L/E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46671F0092B;
-	Sat,  5 Dec 2026 00:09:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esDw1coR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4495F1F0092B;
+	Sat,  5 Dec 2026 00:10:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796429356;
-	bh=uF/2pYpCyg+9GqLX/ja7tkjIEMSGXcyCO7rbZZNK7m4=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=dIh/9L/EUMvHeAncLZokYxre0Py2OWDS8p1Vhn2Ccjo1rdKy84M1znz1adftnmgdn
-	 WsgvywfeSJPVM4F5rTxNtpLB1sPy2DwkobCyBPuJUb6d9LVc20R9vZOh46GrZbTYMh
-	 0UFeBq/0EAJh2PHBRmMe3yxlhML5PjaAWMSq16hLRwPb60AI2n6XzE9P0WJ8mwr3r0
-	 6/dpKIKctfuBz5lpyI7pPZdHuGATkVuScQ+yaOM7S1EXdtoXnajCqu+2byxoTpdw6c
-	 Xf2+Op8sMDP+zmTnAhYv1kwo2xlIeRsYC4SnDR1wR3gXg/mMoIIXLzgxxqC1Qzcrvj
-	 QnBD70BScsp9g==
+	s=k20260515; t=1796429412;
+	bh=EBXaa28wgnfJ3VU2ddqDGNhhYgW2UzqMN6emYD8irTc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=esDw1coR7wzO4rvZs7dLf8VEiB5Rf5EkSZHCdE3CXXmdktfcDRnygklXNUW+qt/vL
+	 R444oaRDGT6Vi+GntvAWtfUF4Vy0LH8oFPhq7oQAxyQ9QBObY8j50eNhM2+anuupNM
+	 BXQ/B5HpC+T2kb4Mf6FAo1qdDITGVgDCypGNU4Nv6pnp15/eGdUGA2WfyOQoaCITDb
+	 T9TVuGoU0dpKZNK1gDg3fu3ahxJyVg/r+6HTvw0OozCj5AaPBjnS1Be4pm3Wp7XfOE
+	 Ps8HUa/MB/kP6QfQQ+XBSmScaOCWx1A0P7Tqdcue3ff1+nDHh54mdjEO7A9PB4ltiw
+	 2gw7EIbg8JWYA==
+Message-ID: <2f0f7621-3f38-4836-82a1-1340f59224ec@kernel.org>
+Date: Sat, 5 Dec 2026 00:10:08 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,123 +50,99 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 01:09:05 +0100
-Message-Id: <DNCD20ALVCNJ.154U4LAFILO72@kernel.org>
-Subject: Re: [PATCH v5 2/2] vfio/nova-vgpu: add the Rust VFIO variant driver
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Manish Honap"
- <mhonap@nvidia.com>
-To: "Alex Williamson" <alex@shazbot.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261204144900.286240-1-xinmengs@nvidia.com>
- <20261204144900.286240-3-xinmengs@nvidia.com>
- <20261204161200.59447621@shazbot.org>
- <DNCC79MFJ5XJ.1SSP2B0CI7AYK@kernel.org>
- <20261204163753.4b4a9df8@shazbot.org>
-In-Reply-To: <20261204163753.4b4a9df8@shazbot.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] media: iris: Skip the IOVA reservation when the range
+ is already reserved
+To: Kel Modderman <kelvmod@gmail.com>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261204235141.1264368-1-kelvmod@gmail.com>
+ <p0Y8QxcKC-gxVlneR1jKaKMPDog5OPuZQ2r653WspVHIiwH01XYPNyReG_nC-4u7BLxCC85vUf41d-5UMYdBdg==@protonmail.internalid>
+ <20261204235141.1264368-2-kelvmod@gmail.com>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <20261204235141.1264368-2-kelvmod@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Sat Dec 5, 2026 at 12:37 AM CET, Alex Williamson wrote:
-> On Sat, 05 Dec 2026 00:28:56 +0100
-> "Danilo Krummrich" <dakr@kernel.org> wrote:
->
->> On Sat Dec 5, 2026 at 12:12 AM CET, Alex Williamson wrote:
->> > Why do we require VFIO_PCI_CORE is builtin?  This is not really an
->> > acceptable requirement. =20
->>=20
->> This requirement does not come from the driver, but from the VFIO Rust c=
-ore
->> code. It is an existing build system limitation that exists for all subs=
-ystems
->> that have Rust code in the kernel.
->
-> Suggestions for where we can make a RUST_VFIO_PCI_ABSTRACTIONS Kconfig
-> that depends on VFIO_PCI_CORE=3Dy, allowing NOVA_VGPU_VFIO_PCI to depend
-> on that and moving the requirement into Rust space?  Thanks,
+On 04/12/2026 23:51, Kel Modderman wrote:
+> "iommu-addresses" reserved-memory node, as the firmware device tree of
+> the Radxa Dragon Q6A does. 
 
-I think something like this would be needed if you prefer a separate Kconfi=
-g for
-this.
+Not in upstream.
 
-diff --git a/drivers/vfio/Kconfig b/drivers/vfio/Kconfig
-index b9d6e1c22aed..3b8a647d8ba4 100644
---- a/drivers/vfio/Kconfig
-+++ b/drivers/vfio/Kconfig
-@@ -14,6 +14,14 @@ menuconfig VFIO
-          If you don't know what to do here, say N.
+grep iommu-addresses * -r
 
- if VFIO
-+
-+config RUST_VFIO_ABSTRACTIONS
-+       bool "Rust VFIO abstractions"
-+       depends on RUST && VFIO=3Dy
-+       help
-+         This enables the Rust abstractions for the VFIO API, used by Rust
-+         drivers that expose devices to userspace through VFIO.
-+
- config VFIO_DEVICE_CDEV
-        bool "Support for the VFIO cdev /dev/vfio/devices/vfioX"
-        depends on IOMMUFD && !SPAPR_TCE_IOMMU
-diff --git a/drivers/vfio/pci/Kconfig b/drivers/vfio/pci/Kconfig
-index dd9b755262a4..02d7c1eebf98 100644
---- a/drivers/vfio/pci/Kconfig
-+++ b/drivers/vfio/pci/Kconfig
-@@ -7,6 +7,13 @@ config VFIO_PCI_CORE
-        select VFIO_VIRQFD
-        select IRQ_BYPASS_MANAGER
+arch/arm64/boot/dts/exynos/exynos7870-on7xelte.dts:			iommu-addresses = 
+<&decon 0x67000000 (1080 * 1920 * 4)>;
+arch/arm64/boot/dts/exynos/exynos7870-a2corelte.dts:			iommu-addresses = 
+<&decon 0x67000000 (540 * 960 * 4)>;
+arch/arm64/boot/dts/exynos/exynos7870-j6lte.dts:			iommu-addresses = 
+<&decon 0x67000000 (720 * 1480 * 4)>;
+drivers/iommu/of_iommu.c:		maps = of_get_property(it.node, 
+"iommu-addresses", &size);
 
-+config RUST_VFIO_PCI_ABSTRACTIONS
-+       bool "Rust VFIO PCI abstractions"
-+       depends on RUST_VFIO_ABSTRACTIONS && VFIO_PCI_CORE=3Dy
-+       help
-+         This enables the Rust abstractions for writing VFIO PCI variant
-+         drivers using the VFIO PCI core API.
-+
- config VFIO_PCI_INTX
-        def_bool y if !S390
-        depends on VFIO_PCI_CORE
-diff --git a/drivers/vfio/pci/nova-vgpu/Kconfig b/drivers/vfio/pci/nova-vgp=
-u/Kconfig
-index 29fad96340ce..ec1ab3528f69 100644
---- a/drivers/vfio/pci/nova-vgpu/Kconfig
-+++ b/drivers/vfio/pci/nova-vgpu/Kconfig
-@@ -1,8 +1,8 @@
- # SPDX-License-Identifier: GPL-2.0-only
- config NOVA_VGPU_VFIO_PCI
-        tristate "VFIO support for the NVIDIA vGPU"
-        depends on NOVA_CORE && PCI_IOV && RUST
--       depends on VFIO_PCI_CORE=3Dy
-+       depends on RUST_VFIO_PCI_ABSTRACTIONS
-        help
-          This option enables VFIO (Virtual Function I/O) support for
-          NVIDIA virtual GPUs (vGPU). It allows the assignment of a virtual
-diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
-index 061e22fb09cf..6cb471b386b4 100644
---- a/rust/kernel/lib.rs
-+++ b/rust/kernel/lib.rs
-@@ -147,7 +147,7 @@
- pub mod uaccess;
- #[cfg(CONFIG_USB =3D "y")]
- pub mod usb;
--#[cfg(CONFIG_VFIO =3D "y")]
-+#[cfg(CONFIG_RUST_VFIO_ABSTRACTIONS)]
- pub mod vfio;
- pub mod workqueue;
- pub mod xarray;
+#( 12/05/26@12:08 )( deckard@sagittarius-a 
+):~/Development/qualcomm/qlt-kernel@linux-7.4-rc1-ife-v2✗✗✗
+    git show HEAD~9
+commit fd568e1139cc43b39fad1108463d1f7681d82ce2 (media-committers/next, 
+media-committers/HEAD, bod-media-committers/next, bod-media-committers/HEAD)
+Author: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+Date:   Thu Dec 3 21:51:50 2026 +0530
+
+     media: qcom: camss: Add Glymur-specific resources
+
+Fix your downstream DTS
+
+---
+bod
