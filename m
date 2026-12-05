@@ -1,93 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481235;
-	b=P2HMg8UzyqySsRcQnBGHkmC40xmtPWniXqqRlhcv15opHsW2PUSsfu86CmyDRlST9M4v
-	 Q/zBUScUl/dzehQf0mjPvKAPkrF58c/K3S/biazS1APebQiJcBkFPvdtyF0M/ojet00MR
-	 E+CarYI+KFsUIdwmGzaNke6nSGmrk5oHy3AVI1oxxXt1nVVVyN63HbJWlgwNdyw9nEiEU
-	 stVmqc3Gk2p4NEZmMOhEF5U5ym+ftVOgTBdYgKS7Cha3TIj1KZSkSZbjD1jXi/noMUe1D
-	 h6fIiQQr8lNxv2xNYnZsQL1Zl2ywPp7lxxRqWc1kB4WZL0cv1vqdEutBW2wNcGMfsXg==
+	t=1796481276;
+	b=ICjOEud9MjCjwwfFz3hCBEdDvrUVPkKWwqX9jBWEQNrqi4EmTTgWai61fj7AzQUgixKJ
+	 baBpNvDj+4HQB1CdJy+AI7T6f2tH7NXXxyeM5kJdXsHJd0q11/D5BdbJgiYqnieEGZDHl
+	 ZS3JWvIK9kxpGTQHNIBEmgPSG2vhtO8mNC/nmBduWlRLw+V7QL1pRjb0+tresDPOmv9SC
+	 l6YfG1NszndxMc4GKqFEtKql3CYsH7+TSWMjmHXFqzehdhoW3FUA8gqVJVV5MUhB4dMhc
+	 kXTx0g3oxNIGSWKeRkxNndixrgLGezlCn6huAjx2W89MLblgJ5aU97KDSJNvH5GVtKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481235;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=wycuq+WNLQEInZ/KFhPzTup6pIfCQLDPifW8ILAIY7c=;
-	b=YwXtw5WdE2PBeqp4s6wXPfmLtMzuJpsqcksG4ZBwS6meoQ77gkIM38kE4Uo21f1KMUTB
-	 yCI4wsLIT5CaOB7aq0OMzQ9oAmw1GuijY2YUcHDQS0zYn3X2WlzQFc28xRKLg2fa+I4BL
-	 sGbd+kpRPtixO10usVwpjE27QN0FCu7ewRUw3+GWfDLsS0+1AQbc/mQiDxWCb6SSeOBPn
-	 YZ93BvhZFB43EK6yfkZgBfh3LJrQcE5hYpWqcQsqz+Bl2KIwi1spxqjSqqtwdBXhVF1LG
-	 lYGvSvm4+kk+BVa0nqFZpq8iWxXmJffimdUZIflwuib8GsBytImBCe6YS6z7HZBd2BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481276;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=uPWZq2ZlrCDcbxZFCfS0o4P94uWLJQbdAzmi2UZ4yzQ=;
+	b=QaCwspoevnVwNH5RRIHxzGW91FpgGFWZNuTR61z6XXiH2k5j6oqRxlaAi9oktwBaAXu+
+	 6CON4HTyrFUvEqWHFf/vdNoLiMa4ez/z4sAxg9+9GwhMMOZXzfPLVZccLQMhxk+MNSZ6N
+	 xKZ3QtcSwbU1ISPf7b1XiDBsEkXrW2hlEjyJRbS/Q5z6VdF2V05ADX/vxX+CTcYkPuK2F
+	 XxH6OK0AFOntqnt5GjgLVbRtKeN3i2PgWObgkZ76thIMlucP6YQ4W3JxlrnWnit2g86IU
+	 gsmYTTKaJs24tSD9L1yagsNQ0Wuv5zOKgwNZ1RBB1HTJva5xB9Agl8Kvm9ApANRooow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tYFZXpGn;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=AWQa+ijX;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 879E1606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:33:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 879E1606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8EE606A332;
+	Sat,  5 Dec 2026 14:34:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE8EE606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tYFZXpGn
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so2683099eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 06:33:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796481233; x=1797086033; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wycuq+WNLQEInZ/KFhPzTup6pIfCQLDPifW8ILAIY7c=;
-        b=tYFZXpGnCFjQyJzg9QPjJKzi5nkyEAMgcrLxvDkZ8NM3x7lU6JgHNkMgG31Uva2He8
-         Rm3DIq0il9QT4JnLthRWDDdXR13QIEQigizd39bp0qtPOJmj6RfF3egO1WZqjE9ltUYa
-         ok+yDOrKlUBhxUtFSutl+QLxUZafKhwtZQ8vXPPK6rrhfhQPICx039pQJ6xdIX+tOyEH
-         KEQm8hJlYfdN4CRNy9UW+oiTBXHg+KkUnVkChDjRCnqoZ3EPld0UfZV+rEhCSWMsIpAe
-         o9Vx8ek+Mv8VU/f/QpSU3EpzKj1QoVreUM1pCde6MkxhNKaxmbFdVIcc8B4teJGk2I9r
-         VQgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796481233; x=1797086033;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wycuq+WNLQEInZ/KFhPzTup6pIfCQLDPifW8ILAIY7c=;
-        b=FZN4FSXlLxL7yXjR7w6rXAqQlUhVHJyViexBn3NAMii+UeCYwUP33oC1aiCaakblUy
-         LKrgGZAn0qcSplPSRy4m6kkxeAAtGA1LSJ/qZ6wG0s8QsgfwAcI4A+0UpIWhB/ckfab9
-         f8iF815dii0FihnzD174bhv6Hbv+nnwuFODAGkAo/BpS3CICvogWCx+PdfNnKrHKptKi
-         S0NNpcciGFOe5LrhaaZghqGVimPzDHBZRHuB24ykKakTyTzSfPsSgoBBQVxn8hrEoWvS
-         BV1YktLiNP9bX3PkiUvetNwLlXCN0rzDYy869oD3GDqvqXuKIsLX+CYkFUtAFWMFm0GH
-         Nx+A==
-X-Gm-Message-State: AB4q+uE7aoU7dC883HVMS+fvwHnQ+5FHu9GZdwjbtwzyhvbO2nz/ISCy
-	mKGJPUUvZXYTuAGTDsHy9VmX7pOYuTO+622uWAbsPBFwYckAFaFNByR1VBPK72/1ODY=
-X-Gm-Gg: AZFdTZevPZejoGZMFtFjWE7meDxw4pWmRNA3h02AIoHBvYbAo0ylFQFsoBM8syd3Bdd
-	iDdMY30AIC1oxUe4mcKZ8RnvJbG6lTNrckR3zmWMeWOD0RMU2I/dJosAh5HZIkIagEAI7Id3Q5u
-	hT5e3Ag3i1nfTsFqSQQpXFsKrphAg1ogTInXlKr6yrtQpWlIDo8h1kNBJnkEJzyDFoSrzXRQ/Vd
-	t7m6xaMZh7NrbVgee/dsTH1hK1VscqYEqhK2t4VuCWRqJvdMNWTMLfwxI7bLHVjnLEa2l6ZQU1i
-	5CDK/z6mxpKtUXWsKGOVHzklWJOOfHFgGPm46Oiof9El1vULUnMZDbLubkDZsE4gGToFqz84VIt
-	9Cwp1j+gz+KmkaqBSHbkORY8zcm1tfnh09omsl7HhExMUF/K2CJ0G188e5H9HfSGwjJBHoq5ubx
-	RKDZgU5SDs37Mh0ZaojUDLwN72WjLTVN+9lZMMxK7ttge1WU2EEw8BZpfaWUzqVXw97YcU93HBK
-	BqWycpTxQ76g30B7xMF2USbnxcGJgff8oMnAci5z1JlzS2/dgGnVzRBHGUE7WsuqdRHmnNOFTSE
-	7rK7Utz1B1LRfTnXt4uvdQ3EqER/BlTactaRo6KPTf0N7PcwQRcfrgvkgYU68Eci2fNzFUlsNZd
-	O+wn56jbLmSlIjENBzm5HiCTkz1b2BR+cV5o23suNdLNMtCqU
-X-Received: by 2002:a05:7301:6405:b0:387:58bf:9f57 with SMTP id 5a478bee46e88-38758bfa222mr4168019eec.17.1796481233514;
-        Sat, 05 Dec 2026 06:33:53 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm19616460eec.15.2026.12.05.06.33.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:33:53 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: linux-block@vger.kernel.org, Md Haris Iqbal <haris.iqbal@linux.dev>
-Cc: linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
- Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
-In-Reply-To: <20261205141912.37608-1-haris.iqbal@linux.dev>
-References: <20261205141912.37608-1-haris.iqbal@linux.dev>
-Subject: Re: [PATCH for-rc 0/3] block: error injection delay fixes
-Message-Id: <179648123285.22506.7832315391234199419.b4-ty@b4>
-Date: Sat, 05 Dec 2026 07:33:52 -0700
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=AWQa+ijX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1796481273;
+	bh=jJachvAcknJMUCEmNa+NkPQs+rf3IHVWzNHK0FZfwa8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=AWQa+ijX92NiyE7Z86KkqBblvArGrLnB/zSPP69Ihw8GOZFZ3rlFFDlE3WlqPRJbS
+	 DCaq9jdsUDsrswjaNQbel1+pGjAcrnvMRi3WC/8Xj+E59ezHEWw55C6TWkE9XQcs7m
+	 5hbq4crryHAI6HRpCk6GIQ36ND5gJVt1os3HzgNU=
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Date: Sat, 05 Dec 2026 15:34:31 +0100
+Subject: [PATCH 4/5] selftests: vDSO: vdso_test_abi: Handle unavailable
+ alarmclocks in clock_getres()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,36 +54,69 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261205-vdso-selftests-alarmtimer-v1-4-da2313f7e6b3@weissschuh.net>
+References: <20261205-vdso-selftests-alarmtimer-v1-0-da2313f7e6b3@weissschuh.net>
+In-Reply-To: <20261205-vdso-selftests-alarmtimer-v1-0-da2313f7e6b3@weissschuh.net>
+To: Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Mark Brown <broonie@kernel.org>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
 X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796481273; l=1734;
+ i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
+ bh=jJachvAcknJMUCEmNa+NkPQs+rf3IHVWzNHK0FZfwa8=;
+ b=v1b/756LDkm3VkqDG9QDJyPir5bfO0y88t9oXRYnErBo/LwV1EMCIhw1LEI+A46pp/sgpvEL8
+ Pshh5htTqTrACTCbqCHw/wEV0yrOcO7OuG8RlPyzLCpedTUrf1wnvJ+
+X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
+ pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
+An unavailable alarmclock will return EINVAL. Use the test result helper
+to skip the tests in this case.
 
-On Sat, 05 Dec 2026 15:19:09 +0100, Md Haris Iqbal wrote:
-> Please consider these for the current rc.  They fix the error injection
-> delay_us option added in 6bd856cc9996 ("block: allow error injection
-> rules to delay bios").
-> 
-> 1: fail a delayed bio if its disk was removed; unbinding sd while a bio
->    is delayed oopses without it.
-> 2: clear BIO_ERROR_INJECTED in bio_set_dev(), so it only covers the
->    device the bio was delayed on.
-> 3: copy the flag to bio_split() splits, so raid10's discard split isn't
->    checked twice.
-> 
-> [...]
+Fixes: befb4225588c ("selftests: vDSO: vdso_test_abi: Also test ALARM clocks")
+Reported-by: Mark Brown <broonie@kernel.org>
+Closes: https://lore.kernel.org/lkml/d786c1fc-b987-456f-8de2-a28e3f1df8e0@sirena.org.uk/
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+---
+ tools/testing/selftests/vDSO/vdso_test_abi.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Applied, thanks!
+diff --git a/tools/testing/selftests/vDSO/vdso_test_abi.c b/tools/testing/selftests/vDSO/vdso_test_abi.c
+index 7c0f79f64733..02e8436a8ed2 100644
+--- a/tools/testing/selftests/vDSO/vdso_test_abi.c
++++ b/tools/testing/selftests/vDSO/vdso_test_abi.c
+@@ -195,10 +195,10 @@ static void vdso_test_clock_getres(clockid_t clk_id)
+ 			       (long long)ts.tv_sec, (long long)ts.tv_nsec);
+ 		ksft_test_result_pass("%s %s\n", name[3],
+ 				      vdso_clock_name[clk_id]);
+-	} else {
+-		ksft_test_result_fail("%s %s\n", name[3],
+-				      vdso_clock_name[clk_id]);
++		return;
+ 	}
++
++	vdso_test_fail_skip(name[3], clk_id, vdso_clock_name[clk_id], ret);
+ }
+ 
+ #ifdef __NR_clock_getres_time64
+@@ -223,10 +223,10 @@ static void vdso_test_clock_getres_time64(clockid_t clk_id)
+ 			       (long long)ts.tv_sec, (long long)ts.tv_nsec);
+ 		ksft_test_result_pass("%s %s\n", name[7],
+ 				      vdso_clock_name[clk_id]);
+-	} else {
+-		ksft_test_result_fail("%s %s\n", name[7],
+-				      vdso_clock_name[clk_id]);
++		return;
+ 	}
++
++	vdso_test_fail_skip(name[7], clk_id, vdso_clock_name[clk_id], ret);
+ }
+ #else /* !__NR_clock_getres_time64 */
+ static void vdso_test_clock_getres_time64(clockid_t clk_id)
 
-[1/3] block: fail a delayed bio if its disk was removed
-      (no commit info)
-[2/3] block: clear BIO_ERROR_INJECTED when a bio changes device
-      (no commit info)
-[3/3] block: copy BIO_ERROR_INJECTED to the split in bio_split()
-      (no commit info)
-
-Best regards,
 -- 
-Jens Axboe
-
-
+2.56.1
 
