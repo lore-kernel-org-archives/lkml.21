@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796499214;
-	b=oZCyZbv1fvEbWtFcLaWI1XArifnDp+kASYjUOpbwlRqXPZnY2SBoCjkzlgAvED6mkFHk
-	 SXbQdCCtgOjFyXTxulAv3mWeyFtAMSNr6/jNm5Z+IK8kClTMxitCIeBB31pVNcliWIFom
-	 WVfQ1qOgTLvDZb2yVIyjuO2uja8o6q1Zn1gy+fxPa0j8VHwuGdDq3nQcv23ys1JbLIFw0
-	 MfK5nTte6I10C2oLN3Q/KyjhEwJP6cOK6E62KBN9+LphL15ECTlPlsVATExGS0mtobsZD
-	 cJVDXu1AzP+mscflcIR5ujWaVX7IQeB6oK7A3lQqRZod85ZzKQvtXEGJn2HBuEc2Zbg==
+	t=1796499219;
+	b=trS9nG+W58LbPn7yUPfiR/WdLjvp6kGMEy/X4UJ3KaUSOlhbDpxdxTxRRZS6odzvsVt1
+	 Ljzef/AGoAlqCyOGjrMKsBT2itX+OzVCEW6jbK4NFFq5EnLyD3csi3wGe6MPcdLS1JImr
+	 E6qYD5YztTKPCp2ZNOIZ6w0j89aLppXm5KAT6yc7xReRT/ddOpYaZHn6AkKikIQGZex1r
+	 u/XxOmKG2jrQSyr+nw7XQY2KFVObO+zC6QtaH+NvezO5FXhJegt0XIAcZjINmUzlpJV8f
+	 pFMXAoDDBZwNiGQ5A4/iLVDfvCclRQhhhCOhAXiyVDQAJ5RxKIMF6zgd+/prKfTDllg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796499214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796499219;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IXXS5SXjPUr9RoLXjTkHtNQsSaTnQ9JLmSQc/BRecx0=;
-	b=hWUYVDPs2VenCqDoQQ3gS54fNTdXRSOVc9wiHiNuEinb+ljZg2XUrILmouFsEb/5ti5S
-	 21KWgSBpp2k+to2LJKJpc2GqtRab8wPlolOWpfmjnq0Fv16xeFrT1ijiNcMyF04DUUQiM
-	 G3LBsrpjPWDwWaI6MHdb8x4s5gYVJiXFkcDBKb2U9wTGZFmbhFdfvU70W+iacSrl2vZg2
-	 90BDs4NLzu8HsKJjp8rrqpTu5Z4TdrFzy7Ij6USZNdRkYDGqvzKwl1a02Km4j2hPqzMX5
-	 TLoRNvlFkXB5ty3kRBzhvmI0M8/AUP8j9LzRpxqmJzNnRYi1GdkGO4AOZX1IxI4Qg3g==
+	bh=lxPo49P1ArrViMR+OgPc9iF6pFe/T1jHnuRhCCtfUb8=;
+	b=Fl6vnz132CnHKO6Hu7t+JAGrUNqND0A8xTWmWmX2q/1RJykBidp99+vk5oDO/O1IfrmB
+	 P1iuEb7Dqtc4vRt0JMZydpeoo8g8NOTEU1c6Nc0H0CbVTmosveytlzg5YPRHE62GUdUmS
+	 PW9jvKWnxPR2o34S/YbYWW8Y1XyfVNFxp6q8CmFimnqmZ/J1Txl4dfwR5aawaCemI53BM
+	 pYsgopL0EuqAFpkuo7zyKO2AEz4y7fJcRnAvGIOSn/L5Yfryk0DWzmKdNoI/VdW3ZiqgA
+	 1j/uJXzP7Alt6UzQVAGh/iVvx73EwR4r6pzhfT8YB6RO/g9PTM5bBMHQByle9egEDhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XfNFhuOf;
-	arc=none smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U3CPrlLr;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2590C606A334
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 19:33:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2590C606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26064606A337
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 19:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26064606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XfNFhuOf
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c1a947b4adso1476656e87.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 11:33:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U3CPrlLr
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so18250671fa.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 11:33:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796499212; x=1797104012; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796499216; x=1797104016; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IXXS5SXjPUr9RoLXjTkHtNQsSaTnQ9JLmSQc/BRecx0=;
-        b=XfNFhuOfCjps1K3ufpN3jlWcIIZ4bS96hy2/rzhdjFkp8indjUf805RLPoLl0iJT4W
-         Z/6+gTZPk2iCq+fo0FFeEgf7Nq++1y5trdoYBwL+hbatNCWvBYN8CnDvcQyBQCfmc0y/
-         96LO83JdiCIfKToD0wIC7lhNyHhXAqbktvBczGHFdk1uyi4Y1ZgkKz4SKbJqVzQY4Pc/
-         nTRGS9vWfzvMDuhC3nYsjeJ/FWlMgCZOhQq7e545zdq2gPxCNEm0eMVvjfxj21hSNOf6
-         FrRL/0RSXbaJof/dboL1su0w6RSqFZmELNawVH+dwZckF78pFi7F0a209MkI9d1jsgUx
-         eOmQ==
+        bh=lxPo49P1ArrViMR+OgPc9iF6pFe/T1jHnuRhCCtfUb8=;
+        b=U3CPrlLr2fJJmVSSngRWfttv8nZlXxumsouY22tmqAvo2O5hm0xgSS73v7lUc3Rq15
+         1nZVlynD/R/S8vhxcZf1TX+qJzN1GrvcExobGWxwMVG9dApeMf5Wbr7EAIHl5jHUOu41
+         HPjd7LWvGq0AT7QWfKH/KXhRCeXyrihoKE50R699SPuuStsyxXy5g3/EQOhNsuz+hC40
+         J3mxde2EzdI/OTOXrfprsBjUtUlDZlbO++veoR1eCK1SOSgrMM4IEGm/f3DHvMoHs3Lx
+         DW6RYhiNoUee35cnwyfXvlwr4S+1I0YrdSaMS95cfLuG6ltq/zX/dHrQLg7yutr1pZ1j
+         VM1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796499212; x=1797104012;
+        d=1e100.net; s=20260707; t=1796499216; x=1797104016;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IXXS5SXjPUr9RoLXjTkHtNQsSaTnQ9JLmSQc/BRecx0=;
-        b=jYaFY43WttHKRGo5+x0U6X8BRFWP4h+iIfBZvBITX8w+eMxlg7n8iijumXJZBrFDfs
-         9V0DgL8YLu+opqlSynu37+90XaW8frhytnIvCRsS3kiML5z58dxy6jyT8oKL3HzfF+OP
-         K4M/pI445g2twzwBTkshkDP5Wa65g7EJOGVQKLpyeQE9wXsBf5JDtYxPc8NtP43tj4nv
-         HmnlvpGnXtapndrtMWSEw8lcxaR3rv3gQKB9X4fH2lLu/iKIq+n7XEo4zzYQj8Nab4Xn
-         lmO8NCel94s/hvxUX8MNRizagmSh80duiT/S+UTrFk4A3HiGX5Cy1equGvPZmUylU7eY
-         H/WA==
-X-Forwarded-Encrypted: i=1; AL+hErG7dnYbNqwUuKevW1EyKj3OiFpSworp1LzadPYbEp/a9uWtCDG+X9TwrDh8WilcplRne7yV3u4SHErw25Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVwiH9yvwZnnqsox/hFST01kTC+WhRkAku8WPsxMo8rvangOed
-	rc8qZ1fth8l1pfiECo4ot5rAGwonLddvd1CsCTLf/DaPClc9MI/ZXCK9
-X-Gm-Gg: AZFdTZdOHw/1fpSs5BlqNLqLYrnLJZGYwHYHXuWVCyzEgZs9ea4vkkX+rOSQ6YnVveJ
-	1DuTnzTdeC32zwAHEkzAORh0+pJvjzYUMaA94PXsFGjNDn2JHSF6RywnNe91HYcTrt99Ya7c4BO
-	leVFB4/UlGhWk+AVXhuZ1BA/4/xNheTv3yJHM3Et3sV7xn5U7CqUB1sEiAuJG6gj30ECxrHr63a
-	LUlngMHKvz2pRSCkn59vFQOEy/GhLBue1F+RWQxQwzDfKwz/ynB2QaxxmbPSdU8Jeo8slrfgfm0
-	wn37hWy2ZudfHUnSDkJ21fX85HDHcxB+43k3fPElpU+gtoZugucZERLGptmmNr19RTKmyzcVJrk
-	rmzKFnFzMx7CQswMTyGVUiSFy3GmlU7da4cJ/mea9baULptFkIvenV2dLZ21wlw6WzIPLrf8o5U
-	xQbEe2WtAmMo7V5031ITaJOQ+sZlG3WJQGgZeYMQXCSY3nj06h8Ta293fzACJNjj926kJ+cgjsg
-	ziANj51G9tIJEE3UvhhfScQA4IkIdz025luYldMzWWsrYN8ls3L49770eVlxDskBzhk0TqSHnzn
-	cqCcbcYZZgD6IuT42L/XgipHRjKTyTxpSfdkA/bvtHWHzcPjbIj7d4BYlX0zHOBW7AjbMrxGufy
-	ssf1HKSb5TJk=
-X-Received: by 2002:a05:6512:3088:b0:5c1:57d3:9f06 with SMTP id 2adb3069b0e04-5c3861858a6mr1392526e87.31.1796499212176;
-        Sat, 05 Dec 2026 11:33:32 -0800 (PST)
+        bh=lxPo49P1ArrViMR+OgPc9iF6pFe/T1jHnuRhCCtfUb8=;
+        b=Rh4ImhYzXaBzZpeWORjsnpaCYjJNEaZsrcgf40uREY0MMGoYP3NbjF2e7JCi7tu3ti
+         uWPVwQmEMRDf19peTD32Nls7kozIWpGvLlGuh59TM/zrQcatP0h98viHPLnyg7mR8LKu
+         sMuH67rEqLOsBJwJSL+EO0gAxBEbaFE9tOp4Owvi1VfuO+vS9lP7baBE7s3EtUGOSzm5
+         gZHlZyuDxpFDaaX3d2Mw31SVqMdCH//c6aIyttn0DiNyYnnLy7C19jQi+jL3AaqeK5Bu
+         di4Wss00dxgjT3OMp8P1i7bxZFZTNDlm8haLvEM86UesadBd9VGNnVkOrBBSgPwJ+tgP
+         393Q==
+X-Forwarded-Encrypted: i=1; AL+hErGxHPItK1ILHT8mDhlcaCIL1bKQfiB1sJlPodNx42W/jjCuen4jOU9JYvcDEYO7IOV1SjyLXoMP+xyqF3k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEb7pNGVhySApsxlldAHI82qzawS+1IO0PDuh7BUEAwySUDSSgp
+	i2v4R02J+KGvDPOUufvFO88ZBjtgvTD0dKRMS5LwjHkR/PnH8OIbnrVe
+X-Gm-Gg: AZFdTZcqYEUI6uV2hpQcG72rQKrDo51vjfpJK6BNy3ZdIVALhyIEtRqcjf949NlEmj6
+	8N/3Ukx9G76g6RPEPRtxGH+Sq54Ta/KJoyfUA5e83gQEa7e3rkQz+XKN0+jmZyYoFF5k+3lJfrP
+	1w6CxUCBxoZu0k8/hyiJ71dpD82UhA9luZcy87N6QWTpeRaj21aqxvQ1Wyy8RK7PEbc/Mn/jP58
+	17FeRSSgGRVF01+bFcTdXoDGhVVCFUh5xoYhxp/WOO5qu9wKqnFMQHtSRPD8SLIUJn8IRWTr5kM
+	Pg3b87/ugurOqg8REwmbldSQYIdNjRaP+StfJIpF95hJerQNQUxriWplG7l3Veo7ZI/MpD68Smq
+	WuBEiB8bNpFKFMgq5H92VWgW4WsvyJ075CeCFwWUncImhost2OeFH6um4JSXKO55V+P+ez1DyNA
+	cG+oh/5KAm5YE8XnJsx4amDLqxcSDnBpeXuSMpFnyNhHYQFdId5Dab5ggAyDNB3vOkQ+/Iph+Ue
+	lhqFzwSygbjaKUoY514j1jACzOU4mmD+gbH8M0FDw99JsXtIA4evpmh00lZ0sPESbeFGvxR43No
+	gAa9Q5vqkJzdz+5Ctd6Z3yrxeA/li5sCPqoGmm7KgoOZ+9X+MJEkJY/YAO8h0NiQZg==
+X-Received: by 2002:a05:651c:c006:20b0:3b0:bc6:da4 with SMTP id 38308e7fff4ca-3b00bc610dcmr7282141fa.27.1796499216268;
+        Sat, 05 Dec 2026 11:33:36 -0800 (PST)
 Received: from v-nix (static.209.21.27.37.clients.your-server.de. [37.27.21.209])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0035cd9cfsm19865031fa.0.2026.12.05.11.33.31
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0035cd9cfsm19865031fa.0.2026.12.05.11.33.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 11:33:31 -0800 (PST)
+        Sat, 05 Dec 2026 11:33:35 -0800 (PST)
 From: Lee Volkov <voilthuman@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>
@@ -86,9 +85,9 @@ Cc: linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Lee Volkov <voilthuman@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] ALSA: usb-audio: Filter invalid capture rates on Solid State Logic SSL 12
-Date: Sat,  5 Dec 2026 22:29:27 +0300
-Message-ID: <20261205192928.27775-2-voilthuman@gmail.com>
+Subject: [PATCH v2 2/2] ALSA: usb-audio: Reuse active sync endpoint format for implicit feedback
+Date: Sat,  5 Dec 2026 22:29:28 +0300
+Message-ID: <20261205192928.27775-3-voilthuman@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205192928.27775-1-voilthuman@gmail.com>
 References: <20261205192928.27775-1-voilthuman@gmail.com>
@@ -103,82 +102,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Solid State Logic SSL 12 (USB ID 31e9:0005) exposes three capture
-altsettings on interface 2 (EP 0x81 IN, bInterval 1, 32-bit PCM), all
-sharing the same UAC2 clock source that advertises sample rates up to
-192 kHz:
+On devices where implicit feedback shares a capture endpoint with
+multiple altsettings (such as Solid State Logic SSL 12, where 16/12ch
+capture altsets support up to 96 kHz and 10ch Altset 3 supports up to
+192 kHz), opening capture on a non-first altsetting (e.g. Altset 3 at
+48 or 96 kHz) and then starting playback triggers a failure:
 
-  Altset 1: 16 channels, wMaxPacketSize 0x0400 (1x 1024 bytes)
-  Altset 2: 12 channels, wMaxPacketSize 0x0400 (1x 1024 bytes)
-  Altset 3: 10 channels, wMaxPacketSize 0x03e8 (1x 1000 bytes)
+snd_usb_find_implicit_fb_sync_format() scans subs->fmt_list from the
+first entry and picks Altset 1 because it also matches the rate and
+channel-agnostic check, ignoring that the shared sync endpoint is
+already open in Altset 3. snd_usb_endpoint_open() then rejects the
+mismatch in endpoint_compatible() and fails playback with -EINVAL
+("Incompatible EP setup for 0x81").
 
-On a 125 us high-speed microframe, 176.4/192 kHz requires 22-25 frames
-per microframe. At 4 bytes per sample, 16 channels need 1408-1600 bytes
-and 12 channels need 1056-1200 bytes, exceeding wMaxPacketSize (1024 B)
-and causing xHCI buffer overruns and stream failures when Altset 1 or 2
-is opened above 96 kHz. Only Altset 3 (10 channels, up to 1000 bytes at
-25 frames) fits 176.4/192 kHz. Playback (interface 1, Altset 1, EP 0x01
-OUT, 8 channels, wMaxPacketSize 800 bytes) supports all rates up to
-192 kHz.
+Pass the caller's current subs->sync_endpoint (ref_ep) so we look up the
+live sync endpoint with snd_usb_get_endpoint() under chip->mutex and
+only reuse ep->cur_audiofmt when it is in use by another stream
+(ep != ref_ep || ep->opened > 1). This prevents a repeated hw_params()
+call without hw_free() from pinning the sync endpoint to the caller's
+own about-to-be-closed format.
 
-Filter out sample rates above 96 kHz for capture Altsets 1 and 2 on SSL 12
-using the existing skip_rate path, leaving Altset 3 and playback able to
-use the full rate range up to 192 kHz.
-
+Fixes: 5d15f1eb4560 ("ALSA: usb-audio: Choose audioformat of a counter-part substream")
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Volkov <voilthuman@gmail.com>
 ---
- sound/usb/format.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+Changes in v2:
+- Drop superfluous #include <linux/cleanup.h> (Takashi Iwai).
+- Pass subs->sync_endpoint as ref_ep from snd_usb_hw_params() and check
+  (ep != ref_ep || ep->opened > 1) before reusing ep->cur_audiofmt so a
+  repeated hw_params() call without hw_free() does not reuse the caller's
+  own about-to-be-closed sync format (Sashiko AI review).
 
-diff --git a/sound/usb/format.c b/sound/usb/format.c
-index e2219aeb9..51e60928f 100644
---- a/sound/usb/format.c
-+++ b/sound/usb/format.c
-@@ -309,6 +309,31 @@ static bool s1810c_valid_sample_rate(struct audioformat *fp,
- 	return false;
- }
+ sound/usb/implicit.c | 25 ++++++++++++++++++++++++-
+ sound/usb/implicit.h |  6 +++++-
+ sound/usb/pcm.c      |  1 +
+ 3 files changed, 30 insertions(+), 2 deletions(-)
+
+diff --git a/sound/usb/implicit.c b/sound/usb/implicit.c
+index bd4d569a8..755df2b1d 100644
+--- a/sound/usb/implicit.c
++++ b/sound/usb/implicit.c
+@@ -16,6 +16,7 @@
+ #include "card.h"
+ #include "helper.h"
+ #include "pcm.h"
++#include "endpoint.h"
+ #include "implicit.h"
  
-+/*
-+ * Solid State Logic SSL 12 reports all sample rates (up to 192 kHz) for every
-+ * capture altsetting, even though Altset 1 (16 ch, wMaxPacketSize 1024) and
-+ * Altset 2 (12 ch, wMaxPacketSize 1024) exceed their 125 us microframe packet
-+ * limit above 96 kHz. Only Altset 3 (10 ch, wMaxPacketSize 1000) fits
-+ * 176.4/192 kHz. Playback (EP 0x01, 8 ch, wMaxPacketSize 800) supports all
-+ * rates up to 192 kHz.
-+ */
-+static bool ssl12_valid_sample_rate(const struct audioformat *fp,
-+				    unsigned int rate)
-+{
-+	if (fp->endpoint != (USB_DIR_IN | 1))
-+		return true;
-+
-+	switch (fp->altsetting) {
-+	case 1:
-+	case 2:
-+		return rate <= 96000;
-+	case 3:
-+		return true;
-+	default:
-+		return false;
+ enum {
+@@ -459,10 +460,12 @@ snd_usb_find_implicit_fb_sync_format(struct snd_usb_audio *chip,
+ 				     const struct audioformat *target,
+ 				     const struct snd_pcm_hw_params *params,
+ 				     int stream,
++				     const struct snd_usb_endpoint *ref_ep,
+ 				     bool *fixed_rate)
+ {
+ 	struct snd_usb_substream *subs;
+-	const struct audioformat *fp, *sync_fmt = NULL;
++	struct snd_usb_endpoint *ep;
++	const struct audioformat *fp, *sync_fmt = NULL, *active_fmt = NULL;
+ 	int score, high_score;
+ 
+ 	/* Use the original audioformat as fallback for the shared altset */
+@@ -475,6 +478,26 @@ snd_usb_find_implicit_fb_sync_format(struct snd_usb_audio *chip,
+ 	if (!subs)
+ 		goto end;
+ 
++	/*
++	 * If the shared sync endpoint is already open by another stream in a
++	 * compatible format, reuse that active audioformat instead of picking
++	 * another altsetting and failing endpoint_compatible() later.
++	 */
++	scoped_guard(mutex, &chip->mutex) {
++		ep = snd_usb_get_endpoint(chip, target->sync_ep);
++		if (ep && ep->opened && ep->cur_audiofmt &&
++		    (ep != ref_ep || ep->opened > 1) &&
++		    match_endpoint_audioformats(subs, ep->cur_audiofmt,
++						params_rate(params),
++						params_channels(params),
++						params_format(params)))
++			active_fmt = ep->cur_audiofmt;
 +	}
-+}
++	if (active_fmt) {
++		sync_fmt = active_fmt;
++		goto end;
++	}
 +
- /*
-  * Focusrite devices use rate pairs: 44100/48000, 88200/96000, and
-  * 176400/192000. Return true if rate is in the pair for max_rate.
-@@ -470,6 +495,11 @@ static int parse_uac2_sample_rate_range(struct snd_usb_audio *chip,
- 			    !focusrite_valid_sample_rate(chip, fp, rate))
- 				goto skip_rate;
+ 	high_score = 0;
+ 	list_for_each_entry(fp, &subs->fmt_list, list) {
+ 		score = match_endpoint_audioformats(subs, fp,
+diff --git a/sound/usb/implicit.h b/sound/usb/implicit.h
+index 7f1577b6c..554f70a77 100644
+--- a/sound/usb/implicit.h
++++ b/sound/usb/implicit.h
+@@ -5,10 +5,14 @@
+ int snd_usb_parse_implicit_fb_quirk(struct snd_usb_audio *chip,
+ 				    struct audioformat *fmt,
+ 				    struct usb_host_interface *alts);
++struct snd_usb_endpoint;
++
+ const struct audioformat *
+ snd_usb_find_implicit_fb_sync_format(struct snd_usb_audio *chip,
+ 				     const struct audioformat *target,
+ 				     const struct snd_pcm_hw_params *params,
+-				     int stream, bool *fixed_rate);
++				     int stream,
++				     const struct snd_usb_endpoint *ref_ep,
++				     bool *fixed_rate);
  
-+			/* Filter out invalid rates on Solid State Logic SSL 12 */
-+			if (chip->usb_id == USB_ID(0x31e9, 0x0005) &&
-+			    !ssl12_valid_sample_rate(fp, rate))
-+				goto skip_rate;
-+
- 			if (fp->rate_table)
- 				fp->rate_table[nr_rates] = rate;
- 			nr_rates++;
+ #endif /* __USBAUDIO_IMPLICIT_H */
+diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
+index 57a26492d..5f19cbf25 100644
+--- a/sound/usb/pcm.c
++++ b/sound/usb/pcm.c
+@@ -507,6 +507,7 @@ int snd_usb_hw_params(struct snd_usb_substream *subs,
+ 		sync_fmt = snd_usb_find_implicit_fb_sync_format(chip, fmt,
+ 								hw_params,
+ 								!subs->direction,
++								subs->sync_endpoint,
+ 								&sync_fixed_rate);
+ 		if (!sync_fmt) {
+ 			usb_audio_dbg(chip,
 -- 
 2.55.0
 
