@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796501910;
-	b=o7saFnAzqawVqX+MNXEb+5mE1UW0H171QSa82z9N0dVe2cBG5J2w+C6B9XPZoJ+n7Uho
-	 dcr4YpEuaAiNOJFCezE5FAefi00215tAFVLPlJeua17V24oKkB5AVUgXyF+sNe1wWKLAd
-	 8naSp46qzXoN4a/V0d98ymkKpuT3e6xyy4sTqGTiD1I6vQTDmlOBxeUb0NWSokwNpmmJg
-	 jpTH/y96n2ZAQCOBuM7Bwug5eHjc/OSJk9vbyUPpUk8CezlkGHzHdHPYMtrFW9crlXLxZ
-	 HI1UHHdSC74Q0wozvVXnl3yEcc/ipMHLILZNXktwdOcd1W14JVVcoPHRIsnGdkTy22g==
+	t=1796502100;
+	b=JqL9LotPTGardTs3uTdM23muboMS3R+BnSgYHvcwBwClgNDZNIkS2rUyQq48DRHFmlfU
+	 GQGf/8GKrsCBDKgF5Zcf10fSroLmEdF+X0t6GdahHGiAFypB8agxtHgZY/MFaYPUpAvqX
+	 GGzOO/w43NmZHPtHsnKfOWLpV9hO7qsm9R6ogJDIOxvjjnCzT/5RNcv8kH6kMOGJajiye
+	 VTNZlrY2QUyZobLqD0g7EzVJ5SsW9c69wb+Ta25Rp8jHsLTKnFKmDCR3jWJnGjxL9mYeS
+	 No0aVnbrtrEAMN6SzevKnbr5XkhrwFwoQSG00gS5pVMMshJjehCOkI7uquIZXx6XyKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796501910;
-	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=916YZJWeJ3+jC5JN9fJqfXM1v1iQtKfibcb5dX9zbBU=;
-	b=V3GKhO9Njp89Qg04irx/wbOM+t8/ZKHpj24u818Kzl5HRldQ+bm9JlnrN5ukkXV6CozW
-	 uClnayJhaYJi8T47qhBjCvGi4YMP3E+fhdJdTALnbyd90/fB14VAt6RXmAeV2eEy0ep++
-	 NFhYIW3p53lezu7Sd72s5oNGD/pyKT6IyaonWSg6pmcrar6Rf2sIDvcPEVkrdvgGeIST5
-	 Lkz8iILS1aHuZqdE/vVST3PSfyCttcM2JcazQBqwdZxYM3x1NO17EmiiEk5OqwQ0RPb2m
-	 +pm6tMrCu+5OaDviE3x7tAfV0Wrx/qMWHHxrHOv4BAY1xtsbnYLz6UEP8VsErvqmKkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796502100;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3CR7lUDb97Eyahh/SSiMqNVIZGukynMI+M8lK1xZP74=;
+	b=B2y13wPU6HonHBjrMuLa/njdFjJlOYMxLpRJnSv2nIhWsxjVXK/gMkrVSka50IBQZBf0
+	 gPNARlYddZ9lRinfkKU9Xw64fD0KVoWf6KFls91qQuxpRZ/qaYRMhGUme/uCbBigk8foP
+	 TSQ1Thz+QvIPxRf8r5gFyjIutMedZFCO7eWazWaWSNKzK/yQQYJociUYTAS3PHHXRIW5H
+	 FUAYrX16Bj47CMFRwZTicbtDESVtbp+Lg4n+Zg15ApC869wiX7DBw5kWDG3HsQgHIAQsX
+	 S4w5V+YvJDj9i+Ajn4qZrF4OFBW7v3VqVocKkEn6yBkJEk2fSWscy9ZcvT+fNvUF1Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OzKlNn7L;
+	arc=none smtp.remote-ip=95.215.58.25
+Received: from mta1.migadu.com (out-25.mta1.migadu.com [95.215.58.25])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D7D606A322;
-	Sat,  5 Dec 2026 20:18:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EB721F00936;
-	Sat,  5 Dec 2026 20:18:30 +0000 (UTC)
-Received: by venus (Postfix, from userid 1000)
-	id 965C818205E; Sat, 05 Dec 2026 21:18:28 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Francesco Dolcini <francesco@dolcini.it>, 
- Sebastian Reichel <sre@kernel.org>, 
- Emanuele Ghidoli <ghidoliemanuele@gmail.com>
-Cc: Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261127145216.2058830-1-ghidoliemanuele@gmail.com>
-References: <20261127145216.2058830-1-ghidoliemanuele@gmail.com>
-Subject: Re: [PATCH] power: reset: tdx-ec-poweroff: fix return value on
- command failure
-Message-Id: <179650190859.266375.17341966148341457862.b4-ty@b4>
-Date: Sat, 05 Dec 2026 21:18:28 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CBA606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 20:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97CBA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OzKlNn7L
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Y1jmlrra4BpTCTN/z8xcfM0K2YTkSvoyhNQNPw82wxA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796502097; v=1; x=1797106897;
+ b=OzKlNn7L3KQNIhGapbv/24/hiiEzzlfc9Dw4ipg79chNYox0Gt3tMoa8o2JSCJOiOKlBlMQ6
+ n+RpGM6lwBsj8irVYSeDNUAE/VF1eNRgIRxd2NrcNGZMxhjwcv65pSwm0Yzi7KSasQZxw4o3CGy
+ XvpyjxMFNZJiEfOCMeqz27R8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 0c9c9a7d42c6004f;
+	Sat, 05 Dec 2026 20:21:37 +0000
+X-Mizu-Trace-ID: 0c9c9a7d42c6004f
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <36ac1348-f487-451b-b983-c360b0772042@linux.dev>
+Date: Sat, 5 Dec 2026 20:21:34 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,29 +58,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] xfs: don't reset max_atomic_write on a remount without
+ the option
+To: Yifan Feng <evanfengff@gmail.com>, Carlos Maiolino <cem@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>,
+ linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261205012232.34935-1-evanfengff@gmail.com>
+Content-Language: en-US
+From: John Garry <john.garry@linux.dev>
+In-Reply-To: <20261205012232.34935-1-evanfengff@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
 
-
-On Fri, 27 Nov 2026 15:52:12 +0100, Emanuele Ghidoli wrote:
-> When the power-off or restart command cannot be sent to the embedded
-> controller, the handlers return NOTIFY_BAD. NOTIFY_BAD includes
-> NOTIFY_STOP_MASK, so the sys-off notifier chain stops and lower priority
-> handlers are never called. The system then halts instead of powering off
-> or restarting.
+On 12/5/26 01:22, Yifan Feng wrote:
+> xfs_fs_reconfigure() applies the max_atomic_write value of the remount
+> options whenever it differs from the mounted one, and without the
+> option that value is 0, the default.  So a remount that does not name
+> max_atomic_write resets the limit:
 > 
-> Fix this by returning NOTIFY_DONE in the error path too, so the next
-> handler can take over.
+>    # mount -o max_atomic_write=64k /dev/vda /mnt
+>    # findmnt -no OPTIONS /mnt
+>    rw,relatime,inode64,logbufs=8,logbsize=32k,noquota,max_atomic_write=64k
+>    # mount -o remount,noatime /dev/vda /mnt
+>    # findmnt -no OPTIONS /mnt
+>    rw,noatime,inode64,logbufs=8,logbsize=32k,noquota
 > 
-> [...]
+> Start the options of a remount from the value in use, in one block
+> with the inode32 setting.  A remount with max_atomic_write=0 still goes
+> back to the default.
+> 
+> Fixes: 4528b9052731 ("xfs: allow sysadmins to specify a maximum atomic write limit at mount time")
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> Reviewed-by: Christoph Hellwig <hch@lst.de>
 
-Applied, thanks!
+This looks ok to me, so FWIW:
 
-[1/1] power: reset: tdx-ec-poweroff: fix return value on command failure
-      commit: 3af5d3a4e5708b95c5fcad4f8d40f4f639d60e0e
+Reviewed-by: John Garry <john.garry@linux.dev>
 
-Best regards,
--- 
-Sebastian Reichel <sebastian.reichel@collabora.com>
+> ---
+> v3: rebased on the for-next branch of xfs-linux (ab1a77ab136c), which has the inode32 patch. No code change. Added the Reviewed-by.
+> v2: https://lore.kernel.org/r/20261203225201.52120-1-evanfengff@gmail.com
+> 
+> Built and tested on that branch in QEMU with mount(2), mount(8) and fspick()/fsconfig().
+> Found and written with the help of an AI coding assistant.
+> 
+>   fs/xfs/xfs_super.c | 11 +++++++----
+>   1 file changed, 7 insertions(+), 4 deletions(-)
+> 
+> diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
+> index bdab50bce3c9..808be1bafe3e 100644
+> --- a/fs/xfs/xfs_super.c
+> +++ b/fs/xfs/xfs_super.c
+> @@ -2319,10 +2319,13 @@ xfs_init_fs_context(
+>   	mp->m_allocsize_log = 16; /* 64k */
+>   	mp->m_read_bounce = XFS_READ_BOUNCE_LAZY;
+>   
+> -	/* A remount without inode32 or inode64 keeps what is in use. */
+> -	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
+> -	    xfs_has_small_inums(XFS_M(fc->root->d_sb)))
+> -		mp->m_features |= XFS_FEAT_SMALL_INUMS;
+> +	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
+> +		struct xfs_mount	*cur = XFS_M(fc->root->d_sb);
+> +
+> +		if (xfs_has_small_inums(cur))
+> +			mp->m_features |= XFS_FEAT_SMALL_INUMS;
+> +		mp->m_awu_max_bytes = cur->m_awu_max_bytes;
+> +	}
+>   
+>   	xfs_hooks_init(&mp->m_dir_update_hooks);
+>   
+> 
+> base-commit: ab1a77ab136c24fdbc81291530963d2be5d482d9
 
