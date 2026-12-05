@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472546;
-	b=GteMkd+DmUDiJogktg2UpiVdGudUy41EVRrFk7U9E4VVl9IMWKbDAZjTyw+AMdSt1b/B
-	 Ea1x5R9Z92+7fhx1+ldbyI/E3VYOmXN4yJbW1OIKlysezwxGobpNZIjUR8hXD4cji913L
-	 quTk79B8vSESBJiw4upBDG+fRdLV9x9qTID3fyvDxe4B9L2u9IMxgs3Bk/jCTSwYnYbjV
-	 E57068R+8H/234vXWWqY+uhT+gQlJPSAWy5O6M3Re4xeNphipykAmaY6cLM7FfpafVHHM
-	 lBo6j5nxhMkmb+3tPPwWWO992NLGgU9pPdKk95lKQbw5BA5zJwkpz0snj2LKX5h59Jg==
+	t=1796472545;
+	b=W4THPKq3bPqtgH28Vs9iQgiA+7j4pij+A7hpzeHNYjGeJMsBsRXNwTmgLx2bs7PPaiZ8
+	 7ZFrA2ZYkKXolgNlkkkRJY6JGOzaWoTlvPaeAl9nOiZkBrKiyFTbTIZVocJ0KuFEx5kwc
+	 VcocSusi5irphu2PyJWv79h8bjrMcJ3AkRhnCr9s5MIjj9mry0k7WabjJEp+X82ooaCzQ
+	 n0yettd3U7r9kqTLbFnVOyx96mNRSvx2ksMOIDc8KKDKJFcDJeUvuO5C4Gxj27nBDXWZ+
+	 C6zw2nunwLmtl9MyUNQS3DOVbAS3p0M25QWgyrZ7KzI4IVsArjrAOl7YaMYVMaePCTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472545;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
-	bh=EqLkBcRU7A9emXTm+ZfGC3lJqLPkhOutmcNrglrIMzg=;
-	b=C/O3bEt6Pg5VuTGyxEvOCs1uAlvrYk1hIK2WQtcrUKZmh3209wfcp8ZtsUN8GBCuByA3
-	 F1ShqGR7y1Z0BGD/xQ7QgNZDD4LlhlshgGOtX8rfEtlVRWUVrYwCmW233jumNc+ohp6ne
-	 KwCfISW4nG6TAuDYtSNODETt+sFgr6947RbDEBfiTrup1pU8V+JJtcQcVvVISVWagaMt/
-	 umUpzClxPyxEukFgh3d1v8Zz7zA4UXvWdUl42Kh0COKCjL35PAoSXtKh4v6fI1gYtlLLR
-	 aHI/rcaRJy3fR4LOqhlhCx8zkAjtSHanS8CTO1tJ35Hd/5N7DdzjIBBs+5E5hXUTzJw==
+	bh=dgEJC5IlWcwEgqGnDqYmpYbe0XJhII+fC6N0XxONleE=;
+	b=nGisUGVcdc1RH9NqfzxzOhD0024yBZqmG7C0Z3WB5x18ptPqKIlLE4UR3SUcskjkXQrV
+	 zm9vWq43zrqh4n7oJW52jLa6IgsC983eVVy+z1sbdTh/z/lXSJn+ZE0sk8Tdyf4C3gbO9
+	 6LLKkEbNq8L01+8TKKAEgIXv+/VXqA+yJZMNbL4MTiFhbLXiKbNr4A38Po7HfKrv8tdPg
+	 n9STRU0Hgs6rlllzK/BSE4hMpXXLtFsTC0Z9l616VCChT4BkOPHXYnFPsoPHY+bbkeXxs
+	 Nt/Bg6RoEyFQp1EMrI3vKEI5L1m0mUL6bOTwH+jKk1Uj4g20rQ9t7jW6tZvnK9nhfew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tipi-net.de;
 	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=c6yoUU6h;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=i5Yi63Zz;
 	arc=none smtp.remote-ip=194.13.80.246
 Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C674360A260B;
-	Sat,  5 Dec 2026 12:09:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C674360A260B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BED1606A69F;
+	Sat,  5 Dec 2026 12:09:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BED1606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=c6yoUU6h
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D93DCA1BD7;
-	Sat, 05 Dec 2026 13:09:03 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=i5Yi63Zz
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F0844A50D9;
+	Sat, 05 Dec 2026 13:09:01 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796472544; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796472542; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=EqLkBcRU7A9emXTm+ZfGC3lJqLPkhOutmcNrglrIMzg=;
-	b=c6yoUU6hO7Ar+gMUXHTxetvM/Kuggbnp4VImbdWpk+gSsTqNg0nADr772lYVd7aLfODX3Z
-	9pX4igZj+eweQP4AoJnwrTOW/hkCKE2u2gNyA3TWysgoklHvBM0tEx5jv4+WnTqst0qd+G
-	aavXOj/Ui6weJTqo3HOrMOBarfgF5SfhKZ25j/VzAk7dxIaJ8Mafz7vmvUGeURZ0dXyGw8
-	OOHst3f19mD8P7vkIOv+9DPaeTFhEALPC6ph7tnv3tCU+htWKAwbD+H8satGOom3cW9iAs
-	T9h3UGogRmCP6f0j9TNDfOFrEeEevcYQIiEYZ7VsXYNc7BkY1lySGST4F/xTIQ==
+	bh=dgEJC5IlWcwEgqGnDqYmpYbe0XJhII+fC6N0XxONleE=;
+	b=i5Yi63ZzSO659Luvqds+ebP2Dl1NrCfSKjikH+FU9xyWGyjIZLjA7FO8uHGNR9am+zUoh5
+	1rmNWtR1y3tnbZqBEW2kVgLVhD5JHdpKdkMUuOvwegt4rtMQ/FdAP9Dddpjw9obZsfYU1z
+	uwooJgtbj1wfWwIHrPn64QciJK7marNuL9hqJeNXeQaibYevyX1SKkJB8KitPWWBfden4q
+	801rJhA9M5YEdvOwAh3X8Dg0T04VHr3dtxGcnLSQWJAfM2SUbF+4gZgco/A2gZTSRpC7nj
+	vjk+wmEi29aUi3lTrOZgStQBY600kEMhHKjYkG3iUlzfZ5o+ClkuHEWCs1CVwA==
 From: Nicolai Buchwitz <nb@tipi-net.de>
-Date: Sat, 05 Dec 2026 13:08:48 +0100
-Subject: [PATCH net-next v11 6/8] net: bcmgenet: build the DMA rings before
- giving up the running ones
+Date: Sat, 05 Dec 2026 13:08:46 +0100
+Subject: [PATCH net-next v11 4/8] net: bcmgenet: derive the receive buffer
+ length from the MTU
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,7 +59,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-nb-genet-mtu-nn-v2-v11-6-57ae833f16fa@tipi-net.de>
+Message-Id: <20261205-nb-genet-mtu-nn-v2-v11-4-57ae833f16fa@tipi-net.de>
 References: <20261205-nb-genet-mtu-nn-v2-v11-0-57ae833f16fa@tipi-net.de>
 In-Reply-To: <20261205-nb-genet-mtu-nn-v2-v11-0-57ae833f16fa@tipi-net.de>
 To: Doug Berger <opendmb@gmail.com>, 
@@ -71,471 +71,269 @@ To: Doug Berger <opendmb@gmail.com>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
 Cc: Florian Fainelli <f.fainelli@gmail.com>, 
  Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org
+ linux-kernel@vger.kernel.org, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-bcmgenet_init_dma() allocates the new rings only after its callers have
-torn the running ones down, so a failure under memory pressure leaves the
-interface with no datapath at all. The MTU change in the next patch runs
-the same path on a live interface, where that takes a working link down.
+The receive buffer length is a fixed 2048 bytes. The packet ready
+thresholds keep whatever value the reset left. Neither follows the MTU.
 
-Allocate into a set of its own first and install it only once it is
-complete, so a failed allocation costs the running datapath nothing.
+Compute the receive threshold from the MTU and program it into RBUF. The
+buffer length follows from it, with the status block on top. Only a v5 is
+known to hold 0x80 in that register out of reset, and only a v5 will get a
+larger MTU, so skip the write on the older parts. The MTU is still fixed at
+ETH_DATA_LEN, so the threshold comes out at 0x80 and the buffer only grows
+by the status block the hardware already wrote. Derive UMAC_MAX_FRAME_LEN
+and the flow period from the MTU too, with a floor at ETH_DATA_LEN so a
+lower MTU does not stop the MAC accepting a standard frame.
 
-The receive buffers can only reach the hardware at install time, the
-descriptors of a running ring must not be rewritten.
-
+Suggested-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
 Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
 ---
- drivers/net/ethernet/broadcom/genet/bcmgenet.c | 248 +++++++++++++++----------
- drivers/net/ethernet/broadcom/genet/bcmgenet.h |   9 +
- 2 files changed, 158 insertions(+), 99 deletions(-)
+ drivers/net/ethernet/broadcom/genet/bcmgenet.c | 91 +++++++++++++++++++++-----
+ drivers/net/ethernet/broadcom/genet/bcmgenet.h | 18 ++++-
+ 2 files changed, 91 insertions(+), 18 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-index 59cf2d7d774c..588322a33877 100644
+index 8cca528e5ecd..2963d17b6b3e 100644
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-@@ -2377,16 +2377,15 @@ static netdev_tx_t bcmgenet_xmit(struct sk_buff *skb, struct net_device *dev)
- 	goto out;
- }
+@@ -48,18 +48,42 @@
+ #define GENET_Q0_TX_BD_CNT	\
+ 	(TOTAL_DESC - priv->hw_params->tx_queues * priv->hw_params->tx_bds_per_q)
  
--static int bcmgenet_rx_refill(struct bcmgenet_rx_ring *ring,
--			      struct enet_cb *cb)
-+static int bcmgenet_rx_alloc_cb(struct bcmgenet_priv *priv,
-+				struct page_pool *pool, unsigned int buf_len,
-+				struct enet_cb *cb)
+-#define RX_BUF_LENGTH		2048
+ #define SKB_ALIGNMENT		32
+ 
++/* The transmit descriptors carry their own lengths, so this is unused and
++ * keeps the reset value.
++ */
++#define TX_RING_BUF_SIZE	2048
++
++/* Once the threshold is reached RBUF hands a frame to the receive DMA and
++ * TBUF hands one to the MAC. Both registers are 8 bit in units of 16 bytes
++ * and want a multiple of the 256 byte burst size, so 0xf0 is the largest
++ * usable value.
++ */
++#define ENET_THLD_UNIT		16
++#define ENET_THLD_BURST		256
++#define ENET_THLD_DEFAULT	0x80
++#define ENET_THLD_MAX		0xf0
++
+ /* Page pool RX buffer layout:
+  * RSB(64) + pad(2) | frame data | skb_shared_info
+  * The HW writes the 64B RSB before every descriptor of a frame. Only the
+  * first one also gets the 2B alignment padding.
+  */
+-#define GENET_RSB_PAD		(sizeof(struct status_64) + 2)
++#define GENET_RBUF_ALIGN	2
++#define GENET_RSB_PAD		(sizeof(struct status_64) + GENET_RBUF_ALIGN)
+ 
+-/* RX buffer plus the skb_shared_info napi_build_skb() places behind it */
+-#define GENET_RX_BUF_SIZE	SKB_HEAD_ALIGN(RX_BUF_LENGTH)
++/* A descriptor never spans more than one page, which also holds
++ * skb_shared_info behind the frame, so on 4K pages the page bounds the
++ * threshold before the register does. Larger pages fit several descriptors.
++ */
++#define ENET_SHINFO_LEN		SKB_DATA_ALIGN(sizeof(struct skb_shared_info))
++#define ENET_THLD_PAGE_LEN	round_down(PAGE_SIZE - ENET_SHINFO_LEN - \
++					   sizeof(struct status_64), \
++					   ENET_THLD_BURST)
++#define ENET_THLD_MAX_LEN	min_t(unsigned int, \
++				      ENET_THLD_MAX * ENET_THLD_UNIT, \
++				      ENET_THLD_PAGE_LEN)
+ 
+ /* Tx/Rx DMA register offset, skip 256 descriptors */
+ #define WORDS_PER_BD(p)		(p->hw_params->words_per_bd)
+@@ -2284,7 +2308,7 @@ static int bcmgenet_rx_refill(struct bcmgenet_rx_ring *ring,
+ 			      struct enet_cb *cb)
  {
--	struct bcmgenet_priv *priv = ring->priv;
--	unsigned int size = SKB_HEAD_ALIGN(priv->rx_buf_len);
-+	unsigned int size = SKB_HEAD_ALIGN(buf_len);
+ 	struct bcmgenet_priv *priv = ring->priv;
+-	unsigned int size = GENET_RX_BUF_SIZE;
++	unsigned int size = SKB_HEAD_ALIGN(priv->rx_buf_len);
  	unsigned int offset;
--	dma_addr_t mapping;
+ 	dma_addr_t mapping;
  	struct page *page;
+@@ -2299,7 +2323,7 @@ static int bcmgenet_rx_refill(struct bcmgenet_rx_ring *ring,
  
--	page = page_pool_dev_alloc(ring->page_pool, &offset, &size);
-+	page = page_pool_dev_alloc(pool, &offset, &size);
- 	if (!page) {
- 		priv->mib.alloc_rx_buff_failed++;
- 		netif_err(priv, rx_err, priv->dev,
-@@ -2394,15 +2393,36 @@ static int bcmgenet_rx_refill(struct bcmgenet_rx_ring *ring,
- 		return -ENOMEM;
- 	}
- 
-+	cb->rx_page = page;
-+	cb->rx_offset = offset;
-+	cb->rx_size = size;
-+
-+	return 0;
-+}
-+
-+static void bcmgenet_rx_arm_cb(struct bcmgenet_priv *priv, struct enet_cb *cb)
-+{
-+	dma_addr_t mapping;
-+
  	/* page_pool handles DMA mapping via PP_FLAG_DMA_MAP */
--	mapping = page_pool_get_dma_addr(page) + offset;
-+	mapping = page_pool_get_dma_addr(cb->rx_page) + cb->rx_offset;
- 	dma_sync_single_for_device(&priv->pdev->dev, mapping, priv->rx_buf_len,
+ 	mapping = page_pool_get_dma_addr(page) + offset;
+-	dma_sync_single_for_device(&priv->pdev->dev, mapping, RX_BUF_LENGTH,
++	dma_sync_single_for_device(&priv->pdev->dev, mapping, priv->rx_buf_len,
  				   DMA_FROM_DEVICE);
  
--	cb->rx_page = page;
--	cb->rx_offset = offset;
--	cb->rx_size = size;
- 	dmadesc_set_addr(priv, cb->bd_addr, mapping);
+ 	cb->rx_page = page;
+@@ -2378,10 +2402,10 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+ 		}
+ 
+ 		/* Sync the full buffer; the HW may have written anywhere
+-		 * up to RX_BUF_LENGTH.
++		 * up to priv->rx_buf_len.
+ 		 */
+ 		page_pool_dma_sync_for_cpu(ring->page_pool, rx_page, rx_offset,
+-					   RX_BUF_LENGTH);
++					   priv->rx_buf_len);
+ 
+ 		hard_start = page_address(rx_page) + rx_offset;
+ 		status = (struct status_64 *)hard_start;
+@@ -2403,7 +2427,7 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+ 					     : sizeof(struct status_64);
+ 
+ 		/* Reject lengths that would underflow the SKB build path. */
+-		if (unlikely(len > RX_BUF_LENGTH || len < min_len)) {
++		if (unlikely(len > priv->rx_buf_len || len < min_len)) {
+ 			netif_err(priv, rx_status, dev,
+ 				  "invalid packet length %d\n", len);
+ 			BCMGENET_STATS64_INC(stats, length_errors);
+@@ -2655,6 +2679,41 @@ static void bcmgenet_link_intr_enable(struct bcmgenet_priv *priv)
+ 	bcmgenet_intrl2_0_writel(priv, int0_enable, INTRL2_CPU_MASK_CLEAR);
+ }
+ 
++/* Receive threshold in register units. Covers the alignment bytes and the
++ * frame, but not the status block, which the hardware adds on top.
++ */
++static unsigned int bcmgenet_pkt_rdy_thld(unsigned int mtu)
++{
++	unsigned int len = GENET_RBUF_ALIGN + mtu + ETH_HLEN + VLAN_HLEN;
++
++	len = round_up(len, ENET_THLD_BURST) / ENET_THLD_UNIT;
++
++	/* Keep the reset default for the common MTUs */
++	return clamp_t(unsigned int, len, ENET_THLD_DEFAULT,
++		       ENET_THLD_MAX_LEN / ENET_THLD_UNIT);
 +}
 +
-+static int bcmgenet_rx_refill(struct bcmgenet_rx_ring *ring,
-+			      struct enet_cb *cb)
++/* A buffer has to hold everything the threshold lets the hardware deliver */
++static unsigned int bcmgenet_rx_buf_len(unsigned int mtu)
 +{
-+	struct bcmgenet_priv *priv = ring->priv;
-+	int ret;
++	return sizeof(struct status_64) +
++	       bcmgenet_pkt_rdy_thld(mtu) * ENET_THLD_UNIT;
++}
 +
-+	ret = bcmgenet_rx_alloc_cb(priv, ring->page_pool, priv->rx_buf_len, cb);
-+	if (ret)
-+		return ret;
++/* Call with the MAC disabled */
++static void bcmgenet_set_mtu_regs(struct bcmgenet_priv *priv, unsigned int mtu)
++{
++	u32 thld = bcmgenet_pkt_rdy_thld(mtu);
 +
-+	bcmgenet_rx_arm_cb(priv, cb);
- 
- 	return 0;
- }
-@@ -2651,22 +2671,15 @@ static void bcmgenet_dim_work(struct work_struct *work)
- }
- 
- /* Assign page_pool pages to RX DMA descriptors. */
--static int bcmgenet_alloc_rx_buffers(struct bcmgenet_priv *priv,
--				     struct bcmgenet_rx_ring *ring)
-+static void bcmgenet_arm_rx_buffers(struct bcmgenet_priv *priv,
-+				    struct bcmgenet_rx_ring *ring)
++	bcmgenet_umac_writel(priv, ENET_MAC_FRAME_LEN(mtu), UMAC_MAX_FRAME_LEN);
++
++	/* Only a v5 is known to hold the reset value these writes assume */
++	if (!GENET_IS_V5(priv))
++		return;
++
++	bcmgenet_rbuf_writel(priv, thld, RBUF_PKT_RDY_THLD);
++}
++
+ static void init_umac(struct bcmgenet_priv *priv)
  {
--	struct enet_cb *cb;
- 	int i;
+ 	struct device *kdev = &priv->pdev->dev;
+@@ -2671,7 +2730,7 @@ static void init_umac(struct bcmgenet_priv *priv)
+ 			     UMAC_MIB_CTRL);
+ 	bcmgenet_umac_writel(priv, 0, UMAC_MIB_CTRL);
  
- 	netif_dbg(priv, hw, priv->dev, "%s\n", __func__);
+-	bcmgenet_umac_writel(priv, ENET_MAX_FRAME_LEN, UMAC_MAX_FRAME_LEN);
++	bcmgenet_set_mtu_regs(priv, priv->dev->mtu);
  
--	/* loop here for each buffer needing assign */
--	for (i = 0; i < ring->size; i++) {
--		cb = ring->cbs + i;
--		if (bcmgenet_rx_refill(ring, cb))
--			return -ENOMEM;
--	}
--
--	return 0;
-+	for (i = 0; i < ring->size; i++)
-+		bcmgenet_rx_arm_cb(priv, ring->cbs + i);
- }
+ 	/* init tx registers, enable TSB */
+ 	reg = bcmgenet_tbuf_ctrl_get(priv);
+@@ -2782,7 +2841,7 @@ static void bcmgenet_init_tx_ring(struct bcmgenet_priv *priv,
  
- static void bcmgenet_free_rx_buffers(struct bcmgenet_priv *priv)
-@@ -2959,41 +2972,33 @@ static void bcmgenet_init_tx_ring(struct bcmgenet_priv *priv,
- 	netif_napi_add_tx(priv->dev, &ring->napi, bcmgenet_tx_poll);
- }
+ 	/* Set flow period for ring != 0 */
+ 	if (index)
+-		flow_period_val = ENET_MAX_FRAME_LEN << 16;
++		flow_period_val = ENET_MAC_FRAME_LEN(priv->dev->mtu) << 16;
  
--static int bcmgenet_rx_ring_create_pool(struct bcmgenet_priv *priv,
--					struct bcmgenet_rx_ring *ring)
-+static struct page_pool *bcmgenet_create_rx_pool(struct bcmgenet_priv *priv,
-+						 unsigned int size)
+ 	bcmgenet_tdma_ring_writel(priv, index, 0, TDMA_PROD_INDEX);
+ 	bcmgenet_tdma_ring_writel(priv, index, 0, TDMA_CONS_INDEX);
+@@ -2793,7 +2852,7 @@ static void bcmgenet_init_tx_ring(struct bcmgenet_priv *priv,
+ 				  TDMA_FLOW_PERIOD);
+ 	bcmgenet_tdma_ring_writel(priv, index,
+ 				  ((size << DMA_RING_SIZE_SHIFT) |
+-				   RX_BUF_LENGTH), DMA_RING_BUF_SIZE);
++				   TX_RING_BUF_SIZE), DMA_RING_BUF_SIZE);
+ 
+ 	/* Set start and end address, read and write pointers */
+ 	bcmgenet_tdma_ring_writel(priv, index, start_ptr * words_per_bd,
+@@ -2812,8 +2871,9 @@ static void bcmgenet_init_tx_ring(struct bcmgenet_priv *priv,
+ static int bcmgenet_rx_ring_create_pool(struct bcmgenet_priv *priv,
+ 					struct bcmgenet_rx_ring *ring)
  {
- 	/* Buffers may share a page, depending on PAGE_SIZE and the MTU.
--	 * bcmgenet_rx_refill() syncs each one for the device,
-+	 * bcmgenet_rx_arm_cb() syncs each one for the device,
- 	 * PP_FLAG_DMA_SYNC_DEV would sync the whole page.
+-	/* Buffers share a page. bcmgenet_rx_refill() syncs each one for the
+-	 * device, PP_FLAG_DMA_SYNC_DEV would sync the whole page.
++	/* Buffers may share a page, depending on PAGE_SIZE and the MTU.
++	 * bcmgenet_rx_refill() syncs each one for the device,
++	 * PP_FLAG_DMA_SYNC_DEV would sync the whole page.
  	 */
  	struct page_pool_params pp_params = {
  		.order = 0,
- 		.flags = PP_FLAG_DMA_MAP,
--		.pool_size = ring->size,
-+		.pool_size = size,
- 		.nid = NUMA_NO_NODE,
- 		.dev = &priv->pdev->dev,
- 		.dma_dir = DMA_FROM_DEVICE,
- 	};
--	int err;
--
--	ring->page_pool = page_pool_create(&pp_params);
--	if (IS_ERR(ring->page_pool)) {
--		err = PTR_ERR(ring->page_pool);
--		ring->page_pool = NULL;
--		return err;
--	}
+@@ -2878,7 +2938,7 @@ static int bcmgenet_init_rx_ring(struct bcmgenet_priv *priv,
+ 	bcmgenet_rdma_ring_writel(priv, index, 0, RDMA_CONS_INDEX);
+ 	bcmgenet_rdma_ring_writel(priv, index,
+ 				  ((size << DMA_RING_SIZE_SHIFT) |
+-				   RX_BUF_LENGTH), DMA_RING_BUF_SIZE);
++				   priv->rx_buf_len), DMA_RING_BUF_SIZE);
+ 	bcmgenet_rdma_ring_writel(priv, index,
+ 				  (DMA_FC_THRESH_LO <<
+ 				   DMA_XOFF_THRESHOLD_SHIFT) |
+@@ -4158,6 +4218,7 @@ static int bcmgenet_probe(struct platform_device *pdev)
+ 	/* Mii wait queue */
+ 	init_waitqueue_head(&priv->wq);
+ 	bcmgenet_hfb_init(priv);
++	priv->rx_buf_len = bcmgenet_rx_buf_len(dev->mtu);
+ 	INIT_WORK(&priv->bcmgenet_irq_work, bcmgenet_irq_task);
  
--	return 0;
-+	return page_pool_create(&pp_params);
- }
- 
- /* Initialize a RDMA ring */
--static int bcmgenet_init_rx_ring(struct bcmgenet_priv *priv,
--				 unsigned int index, unsigned int size,
--				 unsigned int start_ptr, unsigned int end_ptr)
-+static void bcmgenet_init_rx_ring(struct bcmgenet_priv *priv,
-+				  unsigned int index, unsigned int size,
-+				  unsigned int start_ptr, unsigned int end_ptr,
-+				  struct page_pool *pool)
- {
- 	struct bcmgenet_rx_ring *ring = &priv->rx_rings[index];
- 	u32 words_per_bd = WORDS_PER_BD(priv);
--	int ret, i;
- 
- 	ring->priv = priv;
- 	ring->index = index;
-@@ -3003,21 +3008,11 @@ static int bcmgenet_init_rx_ring(struct bcmgenet_priv *priv,
- 	ring->read_ptr = start_ptr;
- 	ring->cb_ptr = start_ptr;
- 	ring->end_ptr = end_ptr - 1;
-+	ring->page_pool = pool;
- 	/* Zeroing RDMA_PROD_INDEX below also clears the discard counter */
- 	ring->old_discards = 0;
- 
--	ret = bcmgenet_rx_ring_create_pool(priv, ring);
--	if (ret)
--		return ret;
--
--	ret = bcmgenet_alloc_rx_buffers(priv, ring);
--	if (ret) {
--		for (i = 0; i < ring->size; i++)
--			bcmgenet_free_rx_cb(ring->cbs + i, ring->page_pool);
--		page_pool_destroy(ring->page_pool);
--		ring->page_pool = NULL;
--		return ret;
--	}
-+	bcmgenet_arm_rx_buffers(priv, ring);
- 
- 	bcmgenet_init_dim(ring, bcmgenet_dim_work);
- 	bcmgenet_init_rx_coalesce(ring);
-@@ -3044,8 +3039,6 @@ static int bcmgenet_init_rx_ring(struct bcmgenet_priv *priv,
- 				  RDMA_WRITE_PTR);
- 	bcmgenet_rdma_ring_writel(priv, index, end_ptr * words_per_bd - 1,
- 				  DMA_END_ADDR);
--
--	return ret;
- }
- 
- static void bcmgenet_enable_tx_napi(struct bcmgenet_priv *priv)
-@@ -3234,18 +3227,17 @@ static void bcmgenet_destroy_rx_page_pools(struct bcmgenet_priv *priv)
-  *
-  * Queue 0 is also the default Rx queue with GENET_Q0_RX_BD_CNT descriptors.
-  */
--static int bcmgenet_init_rx_queues(struct net_device *dev)
-+static void bcmgenet_init_rx_queues(struct net_device *dev,
-+				    struct bcmgenet_dma_set *set)
- {
- 	struct bcmgenet_priv *priv = netdev_priv(dev);
- 	unsigned int start = 0, end = GENET_Q0_RX_BD_CNT;
- 	u32 i, ring_mask;
--	int ret;
- 
- 	/* Initialize Rx priority queues */
- 	for (i = 0; i <= priv->hw_params->rx_queues; i++) {
--		ret = bcmgenet_init_rx_ring(priv, i, end - start, start, end);
--		if (ret)
--			return ret;
-+		bcmgenet_init_rx_ring(priv, i, end - start, start, end,
-+				      set->page_pool[i]);
- 
- 		start = end;
- 		end += priv->hw_params->rx_bds_per_q;
-@@ -3258,8 +3250,6 @@ static int bcmgenet_init_rx_queues(struct net_device *dev)
- 	/* Enable Rx rings */
- 	ring_mask <<= DMA_RING_BUF_EN_SHIFT;
- 	bcmgenet_rdma_writel(priv, ring_mask, DMA_CTRL);
--
--	return 0;
- }
- 
- static int bcmgenet_dma_teardown(struct bcmgenet_priv *priv)
-@@ -3305,11 +3295,86 @@ static void bcmgenet_fini_dma(struct bcmgenet_priv *priv)
- 	priv->tx_cbs = NULL;
- }
- 
--/* init_edma: Initialize DMA control register */
--static int bcmgenet_init_dma(struct bcmgenet_priv *priv, bool flush_rx)
-+/* Hand back a set that was never installed */
-+static void bcmgenet_free_dma_set(struct bcmgenet_priv *priv,
-+				  struct bcmgenet_dma_set *set)
-+{
-+	unsigned int start = 0, end = GENET_Q0_RX_BD_CNT;
-+	unsigned int i, q;
-+
-+	for (q = 0; q <= priv->hw_params->rx_queues; q++) {
-+		if (set->page_pool[q]) {
-+			for (i = start; i < end; i++)
-+				bcmgenet_free_rx_cb(set->rx_cbs + i,
-+						    set->page_pool[q]);
-+			page_pool_destroy(set->page_pool[q]);
-+		}
-+
-+		start = end;
-+		end += priv->hw_params->rx_bds_per_q;
-+	}
-+
-+	kfree(set->rx_cbs);
-+	kfree(set->tx_cbs);
-+	memset(set, 0, sizeof(*set));
-+}
-+
-+/* Build everything a datapath of this buffer length needs. The running one
-+ * keeps its own until the caller installs this set, so a failure here costs
-+ * nothing.
-+ */
-+static int bcmgenet_alloc_dma(struct bcmgenet_priv *priv, unsigned int buf_len,
-+			      struct bcmgenet_dma_set *set)
-+{
-+	unsigned int start = 0, end = GENET_Q0_RX_BD_CNT;
-+	unsigned int i, q;
-+
-+	memset(set, 0, sizeof(*set));
-+
-+	set->rx_cbs = kzalloc_objs(struct enet_cb, TOTAL_DESC);
-+	set->tx_cbs = kzalloc_objs(struct enet_cb, TOTAL_DESC);
-+	if (!set->rx_cbs || !set->tx_cbs)
-+		goto err;
-+
-+	for (i = 0; i < TOTAL_DESC; i++) {
-+		set->rx_cbs[i].bd_addr = priv->base +
-+					 priv->hw_params->rdma_offset +
-+					 i * DMA_DESC_SIZE;
-+		set->tx_cbs[i].bd_addr = priv->base +
-+					 priv->hw_params->tdma_offset +
-+					 i * DMA_DESC_SIZE;
-+	}
-+
-+	for (q = 0; q <= priv->hw_params->rx_queues; q++) {
-+		set->page_pool[q] = bcmgenet_create_rx_pool(priv, end - start);
-+		if (IS_ERR(set->page_pool[q])) {
-+			set->page_pool[q] = NULL;
-+			goto err;
-+		}
-+
-+		for (i = start; i < end; i++)
-+			if (bcmgenet_rx_alloc_cb(priv, set->page_pool[q],
-+						 buf_len, set->rx_cbs + i))
-+				goto err;
-+
-+		start = end;
-+		end += priv->hw_params->rx_bds_per_q;
-+	}
-+
-+	return 0;
-+
-+err:
-+	bcmgenet_free_dma_set(priv, set);
-+
-+	return -ENOMEM;
-+}
-+
-+/* Install a set built by bcmgenet_alloc_dma() and start the engines. The set
-+ * is consumed either way, a failure frees it and leaves no datapath behind.
-+ */
-+static int bcmgenet_init_dma(struct bcmgenet_priv *priv, bool flush_rx,
-+			     struct bcmgenet_dma_set *set)
- {
--	struct enet_cb *cb;
--	unsigned int i;
- 	int ret;
- 	u32 reg;
- 
-@@ -3319,14 +3384,14 @@ static int bcmgenet_init_dma(struct bcmgenet_priv *priv, bool flush_rx)
- 	ret = bcmgenet_tdma_disable(priv);
- 	if (ret) {
- 		netdev_err(priv->dev, "failed to halt Tx DMA\n");
--		return ret;
-+		goto err;
- 	}
- 
- 	/* Disable RX DMA */
- 	ret = bcmgenet_rdma_disable(priv);
- 	if (ret) {
- 		netdev_err(priv->dev, "failed to halt Rx DMA\n");
--		return ret;
-+		goto err;
- 	}
- 
- 	/* Flush TX queues */
-@@ -3342,49 +3407,21 @@ static int bcmgenet_init_dma(struct bcmgenet_priv *priv, bool flush_rx)
- 		udelay(10);
- 	}
- 
--	/* Initialize common Rx ring structures */
-+	/* The set belongs to the datapath from here on */
- 	priv->rx_bds = priv->base + priv->hw_params->rdma_offset;
- 	priv->num_rx_bds = TOTAL_DESC;
--	priv->rx_cbs = kzalloc_objs(struct enet_cb, priv->num_rx_bds);
--	if (!priv->rx_cbs)
--		return -ENOMEM;
-+	priv->rx_cbs = set->rx_cbs;
- 
--	for (i = 0; i < priv->num_rx_bds; i++) {
--		cb = priv->rx_cbs + i;
--		cb->bd_addr = priv->rx_bds + i * DMA_DESC_SIZE;
--	}
--
--	/* Initialize common TX ring structures */
- 	priv->tx_bds = priv->base + priv->hw_params->tdma_offset;
- 	priv->num_tx_bds = TOTAL_DESC;
--	priv->tx_cbs = kzalloc_objs(struct enet_cb, priv->num_tx_bds);
--	if (!priv->tx_cbs) {
--		kfree(priv->rx_cbs);
--		priv->rx_cbs = NULL;
--		return -ENOMEM;
--	}
--
--	for (i = 0; i < priv->num_tx_bds; i++) {
--		cb = priv->tx_cbs + i;
--		cb->bd_addr = priv->tx_bds + i * DMA_DESC_SIZE;
--	}
-+	priv->tx_cbs = set->tx_cbs;
- 
- 	/* Init rDma */
- 	bcmgenet_rdma_writel(priv, priv->dma_max_burst_length,
- 			     DMA_SCB_BURST_SIZE);
- 
- 	/* Initialize Rx queues */
--	ret = bcmgenet_init_rx_queues(priv->dev);
--	if (ret) {
--		netdev_err(priv->dev, "failed to initialize Rx queues\n");
--		bcmgenet_free_rx_buffers(priv);
--		bcmgenet_destroy_rx_page_pools(priv);
--		kfree(priv->rx_cbs);
--		priv->rx_cbs = NULL;
--		kfree(priv->tx_cbs);
--		priv->tx_cbs = NULL;
--		return ret;
--	}
-+	bcmgenet_init_rx_queues(priv->dev, set);
- 
- 	/* Init tDma */
- 	bcmgenet_tdma_writel(priv, priv->dma_max_burst_length,
-@@ -3403,6 +3440,11 @@ static int bcmgenet_init_dma(struct bcmgenet_priv *priv, bool flush_rx)
- 	bcmgenet_tdma_writel(priv, reg, DMA_CTRL);
- 
- 	return 0;
-+
-+err:
-+	bcmgenet_free_dma_set(priv, set);
-+
-+	return ret;
- }
- 
- /* Interrupt bottom half */
-@@ -3575,6 +3617,7 @@ static void bcmgenet_netif_start(struct net_device *dev, bool start_phy)
- static int bcmgenet_open(struct net_device *dev)
- {
- 	struct bcmgenet_priv *priv = netdev_priv(dev);
-+	struct bcmgenet_dma_set set;
- 	int ret;
- 
- 	netif_dbg(priv, ifup, dev, "bcmgenet_open\n");
-@@ -3604,7 +3647,11 @@ static int bcmgenet_open(struct net_device *dev)
- 	bcmgenet_hfb_restore(priv);
- 
- 	/* Reinitialize TDMA and RDMA and SW housekeeping */
--	ret = bcmgenet_init_dma(priv, true);
-+	ret = bcmgenet_alloc_dma(priv, priv->rx_buf_len, &set);
-+	if (ret)
-+		goto err_clk_disable;
-+
-+	ret = bcmgenet_init_dma(priv, true, &set);
- 	if (ret) {
- 		netdev_err(dev, "failed to initialize DMA\n");
- 		goto err_clk_disable;
-@@ -4458,6 +4505,7 @@ static int bcmgenet_resume(struct device *d)
- 	struct net_device *dev = dev_get_drvdata(d);
- 	struct bcmgenet_priv *priv = netdev_priv(dev);
- 	struct bcmgenet_rxnfc_rule *rule;
-+	struct bcmgenet_dma_set set;
- 	int ret;
- 	u32 reg;
- 
-@@ -4523,7 +4571,9 @@ static int bcmgenet_resume(struct device *d)
- 	bcmgenet_hfb_restore(priv);
- 
- 	/* Reinitialize TDMA and RDMA and SW housekeeping */
--	ret = bcmgenet_init_dma(priv, false);
-+	ret = bcmgenet_alloc_dma(priv, priv->rx_buf_len, &set);
-+	if (!ret)
-+		ret = bcmgenet_init_dma(priv, false, &set);
- 	if (ret) {
- 		/* Leave the block clocked, close and suspend tear it down */
- 		netdev_err(dev, "failed to initialize DMA\n");
+ 	priv->clk_wol = devm_clk_get_optional(&priv->pdev->dev, "enet-wol");
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.h b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
-index 94e4291c4c67..73ea2434ebee 100644
+index afaccb769933..b40e56872132 100644
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.h
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
-@@ -541,6 +541,15 @@ struct bcmgenet_hw_params {
- 	u32		words_per_bd;
- };
+@@ -31,9 +31,17 @@
+ #define ENET_BRCM_TAG_LEN	6
+ #define ENET_PAD		8
  
-+/* Everything an open datapath needs that can fail to be allocated. Built
-+ * before the running one is given up, so a failure changes nothing.
+-/* Longest frame the MAC must accept for the default MTU */
+-#define ENET_MAX_FRAME_LEN	(ETH_DATA_LEN + ETH_HLEN + VLAN_HLEN + \
+-				 ENET_BRCM_TAG_LEN + ETH_FCS_LEN + ENET_PAD)
++/* Longest frame the MAC must accept for a given MTU. ENET_PAD is slack the
++ * driver has always carried, it rounded the default up to 1536 from 1528.
 + */
-+struct bcmgenet_dma_set {
-+	struct enet_cb *rx_cbs;
-+	struct enet_cb *tx_cbs;
-+	struct page_pool *page_pool[GENET_MAX_MQ_CNT + 1];
-+};
++#define ENET_FRAME_OVERHEAD	(ETH_HLEN + VLAN_HLEN + ENET_BRCM_TAG_LEN + \
++				 ETH_FCS_LEN + ENET_PAD)
++#define ENET_MAX_FRAME_LEN(mtu)	((mtu) + ENET_FRAME_OVERHEAD)
 +
- struct bcmgenet_skb_cb {
- 	struct enet_cb *first_cb;	/* First control block of SKB */
- 	struct enet_cb *head_cb;	/* Owns the head mapping */
++/* The MAC keeps accepting a standard frame below the default MTU */
++#define ENET_MAC_FRAME_LEN(mtu)	ENET_MAX_FRAME_LEN(max_t(unsigned int, (mtu), \
++							ETH_DATA_LEN))
++
+ #define DMA_MAX_BURST_LENGTH    0x10
+ 
+ /* misc. configuration */
+@@ -218,6 +226,8 @@ struct bcmgenet_rx_stats64 {
+ #define  RBUF_ALIGN_2B			(1 << 1)
+ #define  RBUF_BAD_DIS			(1 << 2)
+ 
++#define RBUF_PKT_RDY_THLD		0x08
++
+ #define RBUF_STATUS			0x0C
+ #define  RBUF_STATUS_WOL		(1 << 0)
+ #define  RBUF_STATUS_MPD_INTR_ACTIVE	(1 << 1)
+@@ -248,6 +258,7 @@ struct bcmgenet_rx_stats64 {
+ #define TBUF_CTRL			0x00
+ #define  TBUF_64B_EN			(1 << 0)
+ #define TBUF_BP_MC			0x0C
++#define TBUF_PKT_RDY_THLD		0x10
+ #define TBUF_ENERGY_CTRL		0x14
+ #define  TBUF_EEE_EN			(1 << 0)
+ #define  TBUF_PM_EN			(1 << 1)
+@@ -614,6 +625,7 @@ struct bcmgenet_priv {
+ 	void __iomem *rx_bds;
+ 	struct enet_cb *rx_cbs;
+ 	unsigned int num_rx_bds;
++	unsigned int rx_buf_len;
+ 	struct bcmgenet_rxnfc_rule rxnfc_rules[MAX_NUM_OF_FS_RULES];
+ 	struct list_head rxnfc_list;
+ 
 
 -- 
 2.53.0
