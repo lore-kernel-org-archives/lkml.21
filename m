@@ -1,53 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796432239;
-	b=IgRr8sWPYUDANn+8FgQtKCmvBBehlR/fKzdIPA53QlzNZaOn/CzDH9jvRws91e2N2Pf2
-	 gK8qbsKzqxV5eMsH/MnHtjSCoBelX3ddDxeodYT6S4tzXSrX8ccHE9727prg2US7dCyHe
-	 qPUXsmlbWkf8mVvgxOHtE8BMqQrwNPzlaNx3TBLpD+laQsYjKzqX5mOfUb2pZoVFk3Cr4
-	 x9hx3ce+60rNDFWnWZ8Crp2aLaWPe+Kezvv1WFKT8M3PyLxBDon1hvRd0n/9siy40O/Wo
-	 83JgatmNgwJ1i+gjjJJJ3SCmb8CSyfQJN9TmUQMNFm7ndSlfGdIFHZVqU8e9+J2+oiQ==
+	t=1796432739;
+	b=mfStiOlO2NFtd7GpyHqQXrNUkPUK6OZa3biioFK0QS8aN6ULZBBennZeO0PAn/gPVkKC
+	 bcGuaQKbD6fmXMQGZxxNukMJKwyYh0pJuN7puzoK/B7dM4Lia4/xfBUe5x0FbdhFV+fcP
+	 zfjRxngCf352+ToStoWto36vpgvTXhW7arqeEfg5YlY70UrhIn3U31yPWnw8y51jOa+rI
+	 JG1ZBFe4iOBk/I7aZ4elXmsawKPOVswjXGOoGlTUqGisHnjg4wFxUEdJ54ofPB3UvFljo
+	 VLh0+IZPyx3S7zZl7SXu0llYGaRsFlaAE4/8kOZZ/KQ1qerUr3MNrwaFfbKyu8MGPQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432239;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IhtrnTiGQnODxmez5wzk5pu1ltqnCOjyIywK665zc/8=;
-	b=gS8wZ9gXg+cQTSM33SxYBSRU6/cL6C74wx7vFIOV5AsU51Rvqx0P8waOwgLI6gSIUJBH
-	 E0U2ZpxGirG8RYhMq3yA2tzWplV9Ii1tP+kesBalRsnblTpjXS1lQAlD1kQO25772cZQ5
-	 MQDBTTH2bJ4LgSG5XXdKbkjMXeBIuDxd0bRIRZWro0cGQRZnsHwoTTnD2PwCWsZUvmL7y
-	 72wNqx0pAvl8/YFbs3niims5iPR7JCRn8HQef3jF5uVqEsj6RqLm5b9tQcqguwhygNEgQ
-	 iAwZeNRAy7UI3GhW4853NSLrl3OQhl6EonpinffXY9F5K4clxIPmzzx1L5s1+tTxmtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432739;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=wI6AbDnIl1cY6OeEk530FyeUraBaCuRR4erKWKQdRqY=;
+	b=PUviDb2DVHkPY2qbNKxuI3CkbFHyC6sJx+mLtFuaIV/ZPil11I6+kIXRZhjoFQQ4ZOlE
+	 XR1HyVASigwlXYOSNMmlnHxcOzNAns5kjNu4XoEOkLB3Y0Z1IFNhIpHkvONUb50focfKw
+	 /VAdAko2qEpHZ8B+8ZfyKtOQNrcwJJ9os+5/t4wgKSPqjfWM0yZBxzwJ7zE89FrMYkjgV
+	 oEXzFOi9GLTJz6dHbdvkNSz7qFXUE+3lkhin1qQN8ERl9rW1BIaHWemqro1Jvnt6ncSxj
+	 zLc3cr9GSvJpNUw5EOYPFm12OoOaPKpE5bsJkPl4yjQZl7Ixtk1I4LLdMgE5RUyuHHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ox887vcW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ml4XvDXJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C29606A322;
-	Sat,  5 Dec 2026 00:57:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561A0606A322;
+	Sat,  5 Dec 2026 01:05:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ox887vcW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B46E1F0092B;
-	Sat,  5 Dec 2026 00:57:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ml4XvDXJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B95DE1F0092B;
+	Sat,  5 Dec 2026 01:05:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796432239;
-	bh=IhtrnTiGQnODxmez5wzk5pu1ltqnCOjyIywK665zc/8=;
-	h=From:To:Cc:Subject:Date;
-	b=ox887vcWCrwuc98lQjPii7stlfunPkCtu3hcFnNd3LGc8uFh0HefVSxlJ4UnDcyx9
-	 bhCw7mD3dk8oe2QKVJ3vwDF57ClW3WjolUgHvEg8v+kLFUzWMu/lZKkcMQPjdgVjxP
-	 rv0+T1mDyAGAGFr4HyHZfx61Ug6K4sZWSTHQH74p2SdyWvu7XG/lSbPUuuIhCJjgqZ
-	 56c+LuFHGfTbhsrqAYz5oqt2KsFKMIfsVxGnRcD8EdxeYtvhpxJayxYWbFTiSMPNiR
-	 50jv8BKi0R7LhdbW2SkfISTOv7Uq6/82n2Y+pU5a/Y26/JwDyee/jmbGc2Tl3j4bx2
-	 TUNPjaO7ZBC3g==
-From: SJ Park <sj@kernel.org>
-To: damon@lists.linux.dev
-Cc: SJ Park <sj@kernel.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: DAMON Beer/Coffee/Tea chat reminder for the week of 2026-12-07
-Date: Fri,  4 Dec 2026 16:57:06 -0800
-Message-ID: <20261205005707.95416-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	s=k20260515; t=1796432739;
+	bh=wI6AbDnIl1cY6OeEk530FyeUraBaCuRR4erKWKQdRqY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Ml4XvDXJP3uyqEGI+JIYkLz6wyduaFp0joapFs9J3kuFnfdPLcr3Xk4LHcbrDE8sd
+	 u/LBhPusaHi+IL6P/Bzs9uSHRiLh5yYPjmc5tRoeABiQyNKIBfE1bj2wQXEByzNX5I
+	 4usccFSxOUeBb1XbQOEei73NBS1wmD8Ml49yisoZJyDPPa7APlZ8zZjHMax/7tpAh9
+	 z2JF2jDf+JKt0AdyG8BdKGpgcvbqYOyJkk8cWOMgylXHoQDTUAeQGfhy3YyStt3AO4
+	 e2lKD1WjwoGXLduBAy09TgYGtp97a30Ihu9PMgE9QCwnVOyhBej9f6LrGKqrYU51jz
+	 1iuayK7t2zdoA==
+Date: Sat, 5 Dec 2026 01:05:32 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
+Cc: <linux-iio@vger.kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Michal Simek <michal.simek@amd.com>, Sai Krishna Potthuri
+ <sai.krishna.potthuri@amd.com>, Prasanna Kumar T S M
+ <ptsm@linux.microsoft.com>, <linux-kernel@vger.kernel.org>, <git@amd.com>,
+ <amitrkcian2002@gmail.com>
+Subject: Re: [PATCH v2 0/3] iio: adc: versal-sysmon: Fix interrupt teardown
+ and hysteresis, update maintainers
+Message-ID: <20261205010519.3ebe3627@jic23-hlaptop>
+In-Reply-To: <20261130101937.1022383-1-amit.kumar-mahapatra@amd.com>
+References: <20261130101937.1022383-1-amit.kumar-mahapatra@amd.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,38 +64,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello,
+On Mon, 30 Nov 2026 15:49:34 +0530
+Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com> wrote:
 
+> This patch series:
+> - Fixes a race between the interrupt teardown and the interrupt handler
+> - Validates the temperature hysteresis written by userspace and read
+>   from hardware at probe
+> - Updates the Versal SysMon maintainers: removes Salih Erim, who is no
+>   longer with AMD, and adds myself
 
-This is yet another reminder of upcoming DAMON Beer/Coffee/Tea chats
-(https://docs.google.com/document/d/1v43Kcj3ly4CYqmAkMaZzLiM2GEnWfgdGbZAH3mi2vpM/edit?usp=sharing)
-for the week of 2026-12-07.
+The fixes branch of iio is more or less closed given where we are the
+cycle and approaching holiday season.
 
-As usual, we have two time slots for meetings in the week.  Next six time slots
-are as below.
+As such I've queued this on testing branch of iio.git for the next
+merge windows + marked for stable so it gets backported after that.
 
-2026-12-07 (Mon) 18:00 PT (not yet reserved)
-2026-12-08 (Tue) 09:30 PT (not yet reserved)
-2026-12-21 (Mon) 18:00 PT (not yet reserved)
-2026-12-22 (Tue) 09:30 PT (not yet reserved)
-2027-01-04 (Mon) 18:00 PT (not yet reserved)
-2027-01-05 (Tue) 09:30 PT (not yet reserved)
+Thanks
 
-Please reach out to me (sj@kernel.org or whatever) to reserve the
-not-yet-reserved time slots for your topics.  The reservation is made in a
-First-Come First-Served way, and I will send a Google Meet link to
-reservation-confirmed attendees.
+Jonathan
 
-Please note that other time slots are also available on demands.
+> 
+> Changes in v2:
+> - 1/3: Mask all interrupts and clear masked_temp under irq_lock before
+>   cancelling the worker, instead of using disable_irq() (Jonathan)
+> - 2/3: Explain where the probe-time thresholds come from (Andy)
+> - 3/3: Collect Acked-by from Michal and Sai
+> - Drop "disable interrupts on shutdown": no concrete failure without it,
+>   as the next kernel's probe masks all interrupts before requesting the
+>   IRQ (Jonathan)
+> - Drop "add over-temperature alarm events" while the userspace interface
+>   is still under discussion on the v1 thread
+> - Drop "arm64: versal-net: Add SysMon and thermal zone", sent separately
+>   to go through Michal's tree
+> 
+> v1: https://lore.kernel.org/all/20261102122112.1723130-1-amit.kumar-mahapatra@amd.com/
+> 
+> Amit Kumar Mahapatra (3):
+>   iio: adc: versal-sysmon: fix race in interrupt teardown
+>   iio: adc: versal-sysmon: validate temperature hysteresis
+>   MAINTAINERS: update Versal SysMon maintainers
+> 
+>  MAINTAINERS                          |  2 +-
+>  drivers/iio/adc/versal-sysmon-core.c | 19 +++++++++++--------
+>  drivers/iio/adc/versal-sysmon.h      |  4 ++++
+>  3 files changed, 16 insertions(+), 9 deletions(-)
+> 
+> 
+> base-commit: 92c9d64c0cf749c8369403a32630562f0e855a6c
 
-Shared Calendar
----------------
-
-You can get the schedule via this shared Google Calendar:
-https://calendar.google.com/calendar/u/0?cid=ZDIwOTA4YTMxNjc2MDQ3NTIyMmUzYTM5ZmQyM2U4NDA0ZGIwZjBiYmJlZGQxNDM0MmY4ZTRjOTE0NjdhZDRiY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t
-
-
-Thanks,
-SJ
