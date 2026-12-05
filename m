@@ -1,92 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796513117;
-	b=ljxyFO+vd1r2bQOULoNXDZB5qEpkOoRgnYAGs/C/RiSlF07Jw4URStXrhQR8T1nZuXQa
-	 LCznrKwMT/DtnzfZrU2kFc3EQthsR+HCffXXyFagtDXJoqzH3sobusZDQhd0gvfljFQc0
-	 a6yRY5hNTtT0YfMBtWV75N5feJ0V4YxYkJbSy9MzWZSqZYym9/gJTPf25IoGZQggnNgK0
-	 K+HdKWvETELrz3iNPtibCMef09cESNKykCxPJmGmj+ln/ZXwV4YZoXO3JiQg/WFd/G1Aw
-	 rN1MlLL4qRSw/Dr+zNqRvp8n6/hJl03v2fC2R89rULfEOJxxdn2k+7ECuy5jxjchEDA==
+	t=1796513213;
+	b=hJwgIwv6eMtQWf3yNT6sLwznAyrHIMqLaipghPGmfe3aLv4oEwfFMbWrzzXnC7yur3/K
+	 HnZ8t1n7hPoGojwugwkOlwlJaMnsYOXjb7z6ZR5IV7GFuxde8DlhvcvLgYD7NnB6BeNQl
+	 PYM9HfT1KVB/9HL1b/a6KtcXXM18c7DL6xj4YK6Z2E7XWN1bHXFp7aeEMG1t6je+iaLJ0
+	 Zd3YphKQyaej8Q9HGcpYChzDX8mz+BloESopUvrPvjl4KpcodcHIcF/Ib3V8mYPxbPndM
+	 i/aThZ0XN1IHW6e8aSHTcqR8YXASqpoTsyGFc0NWp438aqtLawClPFWkRl+hkVl+BPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796513117;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:User-Agent;
-	bh=h1GGWBKiRK8k/8yS8I/Ebmgiy0mLTgZ25avWy3Tmj30=;
-	b=1A98NXQz5BmFlTUOguj666W2XDsPlhmHww29lpYdvXUQqIi+4X9fa5cUNGb3AUiJgMiM
-	 7mFI7kRgFUgxuEeD9w1ro6iX+v/skGPWES27US3nDeOSW0gDvUbXvzqYU5vqLotghCmD5
-	 J6mflwRkQuIHOsKLssT9t0DKn4Xz3l/++YkIZ8/+h4TfO2gRN9DKoFPft4uwlpMNmxAxS
-	 o7JRc6+CZjO1MdaRYOyvdNmaNS2bxHhkLRUT2zW2OwIG5G1KhGUCa7Cpexpi+d63lXGEu
-	 M2Y5NZarSgMXnz7l/e7dELRoUVumX1cA3u1LYisrlQqLLn0nPBhAH/c5hcL2GTXxA1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796513213;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Fps/sOJTD1FNteE1k2m+qlpyA0XdfaUKs5oQBv8P4Pw=;
+	b=T/7hKV2AgVwicCEJeWvzL/uCTsn6Osjuzapn57W63OTNSV0YLE/BbIm+dpdFFerojojr
+	 xf1TurXTjnojm6c+jgk9Z3+sFTHoxXhboC6mAgXVBww+wx3e62QR4Pw42JB551oou7g5m
+	 80dZFS1mdPhB5oCUIYPokIZmwaYmunABveN7ORpwhXgZP1aNFeVjQsn9yjF8MWnBdvr9/
+	 /P3V+kinAh3cQqQqNS9LrdjMO/4JuYjfvbpCod7JnN2vxE2/QZrBDf1UZ5csErmPv4RJL
+	 pltPnuS1rb/tRupYTYpQ1BxCZ1Hvy8JdU0X3gaCiMjNQdJGhNh7M5c6sJe3rSxjZ61A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uAZZX67W;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=temperror header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=Bfpx8mlH;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=KfunYzCO;
+	arc=none smtp.remote-ip=104.30.16.97
+Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F52606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:25:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F52606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4979E606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:26:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4979E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uAZZX67W
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso1170755a91.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 15:25:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796513117; x=1797117917; darn=vger.kernel.org;
-        h=user-agent:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=h1GGWBKiRK8k/8yS8I/Ebmgiy0mLTgZ25avWy3Tmj30=;
-        b=uAZZX67W0D7ZfR3JSO11nyY6MgWlgKzYbuKQ9YHXfRpGTTdFAhwlqn3f/1Lfd0xyJH
-         E7sUAGOlQb0O3PjeeTQ6g0T3rD+T2Y+CdRjeBczlyAVE2Dex9YM3ImX2QCxcuBbtLruv
-         IesMaPNiwwNJ3JvjFs/JLTmgPMXQW+7ydgx9FFvd1NGjG27TAwOljveqNf50czHKTWjM
-         l1oox5/ZQt/yTWIoFDVYYxUMf80cGnpXtpuZtPisk5L4fgFOpCSgBKr2dH4oJEK72Vlz
-         memdvmbXc/OHQOh40Bu/9mLUuKmZexX7/85mGzrNB2MEzrXzlmFgCAiPlu63P45pndwt
-         MQGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796513117; x=1797117917;
-        h=user-agent:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h1GGWBKiRK8k/8yS8I/Ebmgiy0mLTgZ25avWy3Tmj30=;
-        b=VQgIVXi5Kh3XrT/kWH28fnH/ar1+1H2xxi4goczCCe3udfasrcl0STOTDIALl3Bjy5
-         aGfDb4qqrZuXahBVWxkT1EeH2NAs7zUpz6+2nd/rRTjdSLW248IiX+WhBITOP9WIwpiO
-         Sfy0UHT6ToZ07v10rKkeUR5GjOpNe3oGzcuQww66/2QS4T2WClkdzs+6CbMkX7YAwFLN
-         qfzIhgN4RtfIMBpQRA7TOy0YBuJU786YL/oXaOdK5TjlzvUbhI6iqDRyOynNCUHwhpNa
-         tyXJ17hbkGU6r3gWZD8s46mQRTtYmNQuPn7heo5XTE1a0iD1sUCpq2uC3u9oB/jnOgVC
-         0DOQ==
-X-Forwarded-Encrypted: i=1; AL+hErHgVKjx/G//WkJ2vp9nUzFs8frM+whx0rILPKuW31Y6PHAjZKdvgjC5x56K8gc4GPeH57jNlJWqDT5SAMY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3tgZ8uYSawltkudduAqFogPN9N6bo0hPWHQPJAo4bvLIb9HqY
-	PMS/37TWWtanvEIHgEPw3OlPZKStgZecCAeYzf1DWeduGIyKnBzfAY3g
-X-Gm-Gg: AZFdTZeY8CkuVD6M0wXvIrle6qoujJ57iJdRwH88aMvA5EOow2ASY1q4blmvH/Use1a
-	+2e/sd8PDroRNFZqC/aLOWlKQXXPMiNFWgP+vSys3waXqiGGro08wmefoXsKT42l3tg6YCDXWoG
-	FfLJTGwxGKkVnWFiaOxpLcBVflVKV8RGuaMhzRdM2u8es0G6p3XS3OSYsvPNxi0lHr4FGIUxcVC
-	G8RcdkyJ7tB0JpmE1XtgMTKe3QAP9p/ta7yqowC9ev8Kg3PswU21bYjS7C/mMMPX29Oi9qoa04T
-	FBSMZ8uUtGwbhsRfoGGGU9gLnyJXiGniEg/1KLqpfux9ejQvkPMionFk5mEUM1FHp8wUwoS6prL
-	pekWIYd0KCudIW+fpjHQaFaGj7C9YRMIYazjXzkphwbBcBYlVfivKg9J/awaejbEubA1j6/+AqD
-	bdtzo9hrRfhaMZlw4ouwI+SiNoTZ4R8LlGkVGllY34nlJcpDGqPyci2R+zI4SRNSrgWmdBWTYkt
-	9tZ7+jsWNZ3MxdpHxVMGUnSpekJa/4q8/Obo2BabqCQNckIKsPcd0XuiHNNmPSgcNCWzrD8Hk+k
-	DTAiGVEwui+Zf8+igJlJXk7RGa2izblqxEPpONV40MqUziA8JFzE/+hjm27/DcmSJpHlcyuneYG
-	UK7O3SsVs7aRbZomIIA==
-X-Received: by 2002:a17:90b:5306:b0:3a4:7195:ecba with SMTP id 98e67ed59e1d1-3b5e063169cmr3678152a91.20.1796513116615;
-        Sat, 05 Dec 2026 15:25:16 -0800 (PST)
-Received: from asus-ux3405ca ([2400:9800:1b2:7178:4a34:8170:1f5d:d8ac])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc732b1sm10181768a91.16.2026.12.05.15.25.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:25:15 -0800 (PST)
-Date: Sun, 06 Dec 2026 06:25:10 +0700
-From: Muhammad Huda Nugroho <mhudan21@gmail.com>
-To: stevemeek82@gmail.com
-Cc: manivannan.sadhasivam@oss.qualcomm.com, jeff.hugo@oss.qualcomm.com,
- mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] bus: mhi: host: pci_generic: Disable doorbell burst
- mode for Quectel RM500Q-AE
-Message-ID: <20261205232510.MxJpT%mhudan21@gmail.com>
-User-Agent: mail v14.9.25
+	dkim=temperror header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=Bfpx8mlH;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=KfunYzCO
+DKIM2-Signature: i=1; m=1; t=1796513207; d=talkjune.com; mf=PGIxYXVqeXZi
+	ankzNmtybWxqN3YyNHBlM2htdWtyNHdxY2w0aHFvYmJzNm80Y3ZhbHF6ZGFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:OR4sg7cXvqrp+RKkM7lhloZofjvx1mIui2fmxioOTHTIn4N8PNPd
+	kPS74JlbeP84hW/w2Iia0K3sayEEuy4HZIO6CXQ0KQVmGQ0mU+f6sHrSVSomdQLuD4T0UwfE
+	SFrH5kgS/mPtg5cExKTmu6vYJ6z8jb/RwVo0Z+s9jyoosa3gunR9ICXFuBsrOnM3Kb8UASXn
+	kYC72JhaHt5KLEZZu+M5V2XDshcH3aoNc9VOuf1HI/UyP/gxS7T3xvrg9bYbzDpZf3+/c6Fi
+	Tuc7MeritFAa1ydKtKu+HOWRYiQ5nA6MfPMENvTWkF8XId6JsxEovuVWYPExl6iZI9kgO+n9
+	+g==;
+Message-Instance: m=1; h=sha256:nUhZoZjwTsqYQoePVhJlXbPUXU6MvSOzqdAHVfQT
+	FC4=:P5rE5YbEy66g2Mp3AVAVBWhUnQsD1R6zGnBLOIw+Kt0=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796513207; x=1797118007; bh=
+	Fps/sOJTD1FNteE1k2m+qlpyA0XdfaUKs5oQBv8P4Pw=; b=Bfpx8mlHsd0VwN5w8IbdVLo3z47
+	dQJDsxL683F3gGnyOIuvPOIJ2H7tUbKeYI2vQZ5LXSep5Qt1E0ONuwW2keLcy9QdZ/f8bIC27KO
+	fMUfAdhdcLyAkrHhMstMhK0klgd7I2MPsGhj02HImkQkb6KXGtshFZivkig8EheXom2EV4Vmz7r
+	kgn6vXoVp8xiKEmYCm0qo0n65HLjGJ2u6J87VIUtWUa4HyQBTjFwLVIsofpZlVUjPV22XqZW9BG
+	3Fw8GRRGjtWbQOVVk2pgkRzn22W5BkeRDGPdhRBlgOXmp/T7b+at4V1XKh8MDraXpDqSzeQA0z6
+	HmIerHG7fXkEaeQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796513207; x=1797118007; bh=
+	Fps/sOJTD1FNteE1k2m+qlpyA0XdfaUKs5oQBv8P4Pw=; b=KfunYzCOivgXm0hMUE4T9GX0dXX
+	GQaLSpJT8FcPMm9NzEgoOQ0XzEW5+jE2RBJnvI59Y0ZaP6wBWNbIO4LBhR3MqFYlyRwL8IOOGw0
+	YqKY/3wIN/ncB0TvzCDVppGAH783AZYIi2/3PDLq5qtfbieQcjovTujh5y0UX+A72tJedtpKiuH
+	Fznv3uNtxj4luNiFMf/lS+zRbgM8f93TgluzE5XxSkaURbg5NlUwBWlaIHCf6RWovWUWd6vyHkU
+	+LpXJM3FRFoEH1sZQb9/TmZTZ1DgvNAfHXdgwtJP7C0WckIiqxObvdtu5sUqCo2z26HlPFfjbX3
+	iIkX0icSdLVftfw==;
+Feedback-ID: talkjune.com:5:5:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <nm3jUvJ9U7WV1h7pVtfQiSQ2fqS6LivuHHpH@talkjune.com>
+Date: Sat, 05 Dec 2026 23:26:42 +0000
+Subject: Re: [PATCH 0/3] coda: check and serialize Venus replies
+To: "Jan Harkes" <jaharkes@cs.cmu.edu>, "Christian Brauner" <brauner@kernel.org>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261205232047.fpt2h26fsn4oamli@cs.cmu.edu>
+References: <4tunabGBgBhPxJPJjae4oObi5JWoQRidatkh@talkjune.com>
+ <20261205232047.fpt2h26fsn4oamli@cs.cmu.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,62 +87,25 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-Hi Steve,
+Hi Jan,
 
-A datapoint from another IPQ5018 board with a different Quectel modem,
-because the signature you describe is the one I spent a while chasing.
+Thanks for the review and the details on both points.
 
-The board is a whitelabel IPQ5018 CPE (QDM530) with a Quectel RG520N-EB
-(SDX6x) on PCIe/MHI. It enumerates as the plain 17cb:0308, so it falls
-through to the generic modem_qcom_v1 table rather than em1xx, and it runs
-mhi_net + rmnet/QMAP on 6.18.60 (OpenWrt/ImmortalWrt), two Cortex-A53 at
-1 GHz doing NAT, routing and Wi-Fi at the same time.
+I will send a v2 that:
+- Reframes patches 1 and 2 as defensive checks against a buggy or short
+  reply from Venus and drops the security and Cc: stable language from
+  both.
+- Fixes patch 3's changelog to describe the actual signal-interrupt
+  window (after the request is unlinked from vc_processing and before
+  CODA_REQ_WRITE is set, leading to a double list_del() oops or a UAF
+  when list debugging is enabled with BUG_ON_DATA_CORRUPTION=n), drops
+  the inaccurate timeout/post-CODA_REQ_WRITE wording, and notes the
+  vc_mutex/mmap_lock lockdep relationship with copy_from_user().
 
-The failure reads the same as yours: under sustained downlink the rmnet
-rx counter freezes mid-transfer while tx keeps rising, the link and the
-registration stay up, the MHI state stays M0, nothing appears in the log,
-and only a modem reset or a reboot brings the downlink back. It wedged
-after 30-43k rmnet packets, a few tens of MB.
+Best,
+Mar
 
-Where my evidence differs from yours is the doorbell. At the stall,
-debugfs showed that the host's doorbell had been rung and did cover the
-queued buffers: on IP_HW0(101) the write pointer was ~56 elements ahead
-of the read pointer with db >= wp, while the dedicated DL event ring had
-its read pointer caught up to its write pointer and the MSI for it had
-gone silent. That does not match a cleared db_mode the device never asked
-to leave - unless the doorbell I was looking at was written after the
-device had already stopped. It is a single sample taken after the fact, so
-I cannot time the two against each other, and I would not claim it rules
-your mechanism out.
-
-What fixed it here was ring depth: IP_HW0 UL/DL 128 -> 512 in
-modem_qcom_v1, which Mani applied as cc3a63ee69b3. With doorbell burst
-mode left enabled, that alone carried 648 MB of sustained downlink,
-450,768 rmnet packets at ~2.0k packets/s, with rx_err, rx_drop and
-rx_fifo all zero, where the unpatched driver wedged an order of magnitude
-earlier.
-
-I also ran your knob, since I had suspected the same thing you found:
-burst mode disabled on the two hardware channels, on top of the 512-entry
-ring, same load script. 648 MB and zero freeze as well - indistinguishable
-from the ring change on its own. With the deeper ring I was never able to
-reproduce the wedge with burst mode either on or off, so this board cannot
-separate the two mechanisms. It only says the deeper ring was sufficient at
-the rate I can reach.
-
-That rate is the caveat. This cell gives me 25-35 Mbps, with QMAP
-aggregating ~13 rmnet packets per MHI transfer. Your 16-stream, 135 Mbps
-regime is well past anything I have measured, so if the lost handshake is
-driven by how fast the ring drains, my runs would not have seen it.
-
-If it would help decide whether the generic modem_qcom_v1 table wants
-burst mode off as well, I am happy to run whatever you would like on this
-board: burst on/off against a 128 or 512 ring in any combination, plus the
-debugfs snapshot at the stall. The combination I never tried is the
-interesting one - 128-entry ring with burst mode disabled - because that is
-what would show whether turning burst mode off is enough on its own, or
-whether the two are the same window seen from different sides.
-
-Thanks,
-Muhammad Huda Nugroho
