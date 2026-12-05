@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796477561;
-	b=mPJOuYj3umV+g9Z8yp4Myxg4Cifhcr53dsA4QXeNDkq0scMaL1LZwfc+kSXKU2yaK0vj
-	 qNaA3paMe7jRqfXu52QG8SC5oyrABlrcmmuzbBPnXTronS3FyhepvP9nWlDUAW41o3/Ao
-	 B5qOZ6ycFuMXaC8ttktdswy4BhwvmyEO7kvlV9pFIxZmooqWCld7XadNlxwfY6Luh4H4K
-	 5QIlsR22jErGFUrp9MN8JqKxKcQ/xLbiKX+FTeefOBg1T6ZezVArFXQ0bs/WryMKvEL5+
-	 cXrqO/BGheB0VpZizum4JBrS7DepYbNX01sO3kRIVl+b8axaquCsTJtGa8Agwm0SGMA==
+	t=1796477566;
+	b=XWjRVvukprEjbBGhE1aBM/RCUWC4t0luzIEzMF7NBmWJzC2HK/nl5UWGWFuWqZZpatWQ
+	 0eld8vYlAzixj95UYyvln6YGsiBwpSJdR7cdevNtUsYGqBrz0oWiVpn3b37JyISdxv4p+
+	 o3m1bKBhjiqGYcfO5zNE/P29RB5qZemHL2L5cllMD9VXA4D0xnkuwurNSXPxU+l284VjT
+	 CPkrrK9rf1BXtn+4eWVZCtzqt+Z6adfhxkxF2QTtIoRo6bA8BCn+wSFJNSWjS+UlWblFp
+	 VNsSMUGsBlEVdjWnwjhYRaXHL+GGY38L/9A/ULo64heaKBeLq2PKi8hWuOSm7jZudng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796477561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477566;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=CJBu6nhiWFDXQ65ANWrwsXzjp2jnreQua11fuKzeY3U=;
-	b=PELilGbCjUOr7tTSwISSGS4dq/pV0teVLrNMcIV4PpIy5mOO063NoSahp/PO9LSspdvz
-	 XVPZhVaL4BxyMuZL9DaEq+G+fU6e1xF7iBsQtoK9BKzSRssCpYvB8GbjLFdAoSBMpyPdV
-	 GImRsrKmJtWBmkaIrDgIQXTw6wgreJyYGl/smwuf0FqWXmUcMppdVr+KEUhhzQJxAC7bY
-	 LTCqfvIw4+VXl3uvDkQOD+J0b3MxSr+J0mzU80447xzBiFc/zibKohfNYrLAu0VDmTIEr
-	 0pm8c1q/MQCjbx3Il+xGSlAqDUjRHCY3Q56WsCi1cOY62SANt6x50iGMLpGogumoD7g==
+	bh=IJpBjoMbiwt44vKPhcASDlWtHhODv6jPOvHtO5OfXnI=;
+	b=DAiXV2w6RxXUKLJLGtai5Ldp6uWJ+OyTqu1Yk3ujvXfBlQ/MsVYkQHo6MqDzhMIkwhuJ
+	 hI9jmm+Hz3/oy14WY9l8XRUAoL7qknJJFs/0xd2jN6UgDz09jEOjXzCqecfn3xG8vY+uv
+	 PmtqXTXjmscx+mStGouyk9OqhlbhOLSA4sJDj7jJImB+vzt3FcaxQxmc0x6eGhv1DoHwM
+	 g85pYOX0Ji01qlJyZtTN1zuxv0M1RjoZHRCajRGMnne/sbeEJr5BhbZSud8nVCkHmwcAG
+	 kMOVjo1S0Cg14NtSVDYJfBocakv7oefZrDnDVRe9wBKS0ozmA7Cyy6h7W9fWTcv4BUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=qOzrtpQJ;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=QPeoqjX0;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE8F606A69D;
-	Sat,  5 Dec 2026 13:32:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BE8F606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F139F606A33E;
+	Sat,  5 Dec 2026 13:32:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F139F606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=qOzrtpQJ
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=QPeoqjX0
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jhTnK6PDMzMltm;
-	Sat, 05 Dec 2026 14:32:37 +0100 (CET)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jhTnQ3R6NzMllT;
+	Sat, 05 Dec 2026 14:32:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796477557;
+	t=1796477562;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=CJBu6nhiWFDXQ65ANWrwsXzjp2jnreQua11fuKzeY3U=;
-	b=qOzrtpQJAQuzw3eweMkROfqWL3t4q9AWKEL8dbL07uv+cs3SdGBYrKYgpH63RHW+Cm/ju3
-	SlDijDzU/ROzisBxoIsb1g/jbJpFJsc9O694tgrndaPp6b1TKu1SQAphB/S972cs1fo6R1
-	XHpDY2mByFe/LXWImqEJdPGzY2FAX5C2b0AScUoH5HWTwIC/OT9Az5jX4afIbFbTRYc4Rt
-	nScpkksdXerQ0zFVsbDz0XBBbzf7R8pnmu7aYisYlx59ZrQB70+WWolzm6DeCjGiL4V7JZ
-	W4roL8lDFEcRJNeCJkQahN9qsBA0TUb0aF3TtLKnW3G00B4lPGcRa9k3voopbg==
+	bh=IJpBjoMbiwt44vKPhcASDlWtHhODv6jPOvHtO5OfXnI=;
+	b=QPeoqjX0fJ94yUR9kkhIVBUbCUa3zYlf/+qMQ342O9sa7+tc8Lh+Xi+4NOMaSuX5eyse9Z
+	Vrb5rPgcRsFMYJoz9i+sw5rPeMjGxltLyJlBEqvmpaOXCmozzfoW9TNJOkTBvSv3jKFe0p
+	+8J3X7WNVCgqoP4XiIWrA9wrdVGuQfEjPzqGi+cUhmRl8GPSVslGaV5hQuX/ctfz7/HhOX
+	MKxzMBDv+hQcJPZ6+ylyL372uZpUtTFJADVpsH0QyY3XVeZqHMyFUxPR3S9bNBC2vb3zHB
+	bdOmtS8qnltUzow4Z6IcIQsIJgy0zMouVKvXkuCEeWhnP5FBSbZjhEZYCdW6dw==
 From: Oancea Catalin <john3@mailbox.org>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -73,9 +73,9 @@ Cc: Kan Liang <kan.liang@linux.intel.com>,
 	shicenci@gmail.com,
 	Ravi Bangoria <ravi.bangoria@amd.com>,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>
-Subject: [PATCH v5 5/8] perf/x86/intel: Handle overflows of counters stopped by a throttle
-Date: Sat,  5 Dec 2026 15:32:18 +0200
-Message-ID: <20261205133221.3294-6-john3@mailbox.org>
+Subject: [PATCH v5 7/8] perf/core: Throttle an event only once
+Date: Sat,  5 Dec 2026 15:32:20 +0200
+Message-ID: <20261205133221.3294-8-john3@mailbox.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261205133221.3294-1-john3@mailbox.org>
 References: <20261205133221.3294-1-john3@mailbox.org>
@@ -89,101 +89,101 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: wuqdat8sgbbnn3od7aeuani83jixrcky
-X-MBO-RS-ID: 203f9336472209fadc8
+X-MBO-RS-META: eimxed1kaatuzxbco8oebmempw5cp79p
+X-MBO-RS-ID: 8d89b81a2ddd040d110
 
-handle_pmi_common() tests cpuc->active_mask while it walks the status
-bits. When perf_event_overflow() throttles a group, in the loop or in
-the PEBS drain before it, the other events of the group are stopped
-and the loop skips them, also when they have overflowed in the same
-PMI.
+A software event throttles its group with NMIs enabled. If the NMI of
+a hardware event of the group arrives while
+perf_event_throttle_group() is on its way through the group, and that
+event is at its limit too, the NMI throttles the group a second time.
+The leader gets two THROTTLE records, and an event whose stop was
+interrupted is stopped again from inside it:
 
-The status bit of such a counter is acked, but its period is not set
-up again, and the counter is restarted as it is when the group is
-unthrottled. The event then delivers no samples until it is scheduled
-in again. Two identical events in one group, on a Core i7-14700T:
+  WARNING: arch/x86/events/core.c:1787 at x86_pmu_stop+0x266/0x280
+   perf_event_throttle_group
+   __perf_event_overflow
+   perf_swevent_event
+   perf_tp_event
+   perf_trace_sched_stat_runtime
 
-  $ perf record -c 20000 -e '{cpu_core/cycles/u,cpu_core/cycles/u}' \
-        -- taskset -c 4 ./spin
+Set the mark with xchg() and leave an event alone which has it
+already. Each event is then stopped and logged by one throttle only.
 
-  cpu_core/cycles/u  389471 samples
-  cpu_core/cycles/u  333850 samples
-
-Take a copy of active_mask on entry, before the PEBS drain, and walk
-the counters which were active then, as in the AMD and the generic
-handler.
-
-With the change both events deliver 317204 samples.
+Tested in a KVM guest on a Ryzen 9 7945HX with two kernel cycles
+events and a sched_stat_runtime tracepoint event in a group and
+kernel.perf_event_max_sample_rate=100, in 20 runs of 10 seconds:
+without the fix 882 of 203286 throttles were logged twice and the
+warning showed; with it, none of 202494 and no warning.
 
 An AI coding assistant (Claude Code) was used in the analysis and in
 writing the patch.
 
 Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
 Signed-off-by: Oancea Catalin <john3@mailbox.org>
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-Cc: stable@vger.kernel.org # needs adjustments for <= 7.1
+Cc: stable@vger.kernel.org
 ---
-./spin is a loop in user space. Debug prints in the handler (not part
-of this patch) show what happens to a skipped counter without the
-change: it is started again without a reload at every unthrottle and
-only gets a new period when the event is scheduled in again, up to 0.9
-seconds later.
+New in v5. Found while testing patch 6 with groups of three events,
+and it needs the field of patch 6. swloop3 is swloop.c from the notes
+of patch 2 with a second kernel cycles event between the leader and
+the tracepoint event:
 
-The PEBS case: group of cycles (period 20000) and a PEBS instructions
-event which interrupts for every record. The PEBS drain throttles the
-group and the cycles event's pending overflow is skipped. It delivered
-11370 to 22454 samples per second without the change and 25449 to
-26074 with it, which is what its counter says.
+ 	fh = ev_open(&h, -1);
+ 	...
++	h.sample_period += 7;
++	h.disabled = 0;
++	fh2 = ev_open(&h, fh);
+ 	...
++	ioctl(fh2, PERF_EVENT_IOC_SET_OUTPUT, fh);
 
-On the Fixes: tag: the skip needs the group stop which 9734e25fbf5a
-added. The sample numbers were not better before it, though. On its
-parent the sibling delivers about 2000 samples per second in the same
-test, as far as I can read because a throttled sibling was only
-unthrottled when it was scheduled in.
+It needs root, or perf_event_paranoid at 1 or lower. With the default
+limit the events have to reach it at the same moment, which happens
+here with periods of 8000 to 12000: as uid 65534 with
+perf_event_paranoid at 1, mainline warns in the first run of 10
+seconds. With kernel.perf_event_max_sample_rate=100 every overflow
+throttles.
 
-On stable: 7.2 and later take the series as it is. In 6.18.y the first
-hunk of this patch has a different context line. I ran v4 with that
-one change on 6.18.66 on the same machine (same tests, same result)
-and v5 in a KVM guest on the AMD machine, and will send the backport
-once this is in mainline.
+"Without the fix" in the changelog is patches 1 to 6. Mainline
+(d06ce6f1eb5e) gives the same warning in the same test, also on a
+Core i7-14700T, and so does 6.18.66.
 
- arch/x86/events/intel/core.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+On bare metal (Ryzen 9 7945HX, three runs of 10 seconds, one sample
+per tick) mainline logs 313 of 8094 throttles twice with the
+PerfMonV2 handler and 204 of 7957 with the generic one, and warns
+with both. With the series it is none of 7635 with each handler, and
+no warning.
 
-diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index 88a60d3e4eeb..ea109b262a21 100644
---- a/arch/x86/events/intel/core.c
-+++ b/arch/x86/events/intel/core.c
-@@ -3821,11 +3821,20 @@ static int handle_pmi_common(struct pt_regs *regs, u64 status)
- {
- 	struct perf_sample_data data;
- 	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
-+	DECLARE_BITMAP(active, X86_PMC_IDX_MAX);
- 	int bit;
- 	int handled = 0;
+The same warning with the same call chain was reported in February,
+for 6.19-rc7, and not explained then:
+https://lore.kernel.org/all/PS1PPF7E1D7501F6302C4D63E37AB0D5FC5AB98A@PS1PPF7E1D7501F.apcprd02.prod.outlook.com/
+I have not run that reproducer, so I can not say that it is this
+case.
+
+The tick disables the PMU for the unthrottle. That is not an option
+for the throttle: its walk also runs inside the PMU's own interrupt
+handler.
+
+ kernel/events/core.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 59ea05f9594e..fdc7335c7321 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -2806,7 +2806,13 @@ static void perf_event_throttle(struct perf_event *event)
+ 	if (event->state != PERF_EVENT_STATE_ACTIVE)
+ 		return;
  
- 	inc_perf_irq_stat();
- 
+-	event->hw.throttled = 1;
 +	/*
-+	 * perf_event_overflow() can throttle and thereby stop the whole group,
-+	 * from the PEBS drain as well as from the loop below. Remember which
-+	 * counters are active now, so that a pending overflow of a sibling
-+	 * stopped that way is still handled.
++	 * An NMI can throttle the group while a throttle from another context
++	 * is half way through it. Each event is stopped by one of them only.
 +	 */
-+	bitmap_copy(active, cpuc->active_mask, X86_PMC_IDX_MAX);
++	if (xchg(&event->hw.throttled, 1))
++		return;
 +
- 	/*
- 	 * Ignore a range of extra bits in status that do not indicate
- 	 * overflow by themselves.
-@@ -3936,7 +3945,7 @@ static int handle_pmi_common(struct pt_regs *regs, u64 status)
- 
- 		handled++;
- 
--		if (!test_bit(bit, cpuc->active_mask))
-+		if (!test_bit(bit, active))
- 			continue;
- 		/* Event may have already been cleared: */
- 		if (!event)
+ 	event->pmu->stop(event, 0);
+ 	if (event == event->group_leader)
+ 		perf_log_throttle(event, 0);
 -- 
 2.56.1
 
