@@ -1,92 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796482449;
-	b=qubcx/xZgmSlZvrwAThuVdcBJibYvWdy/JJrdfMc1pRfOPfpjouEp/NW8pvg60PLeXJb
-	 PO76XHioLVk4KD1mEqm20e5oavJu6jGOaJ0aPgkcsRGWS++FZapi318BaHnuBAbaj8Tvo
-	 eDeLF7Vv7nmpZYvzskR9Vul32Q1jp1UcTtsQlkcU+tuDiVe8RfrcuCd+vuEMPIx1c/oz2
-	 cEVAr4EbQnUwAT2k1NzHptWezCFuGyWt5wtL/vCkdrI0vkPzIITH774D8ehlqUPy2eXs4
-	 ErewuyQHSahBA8+E1BP6mgKRszNYdPi/WEH0yXqsmr+EMka/a1E41zL12eVAZPq4Yng==
+	t=1796482620;
+	b=tAMdKaYsHj87xbCSS78erCkXe4GaADOfRe+YM/KbD+RJPJUYNbVk9UJ3SnYhvZYt5woE
+	 69LNXpDgxDmDcf272HsosGwzVBJ4aZUQezmNGkJjuiD8lJ0EyWXJn3LcyeLLcO9EYMTtV
+	 GQHD4WIPelAhNAz5amvz+GYUW/CmZ3WR07IOEepN0WcNJDHZaIseSI6HN2qMDXVk2V1ES
+	 PJEMk1vBigvY7HvqLsnp+rElL57vZKtxSQvmSBoimJG+WlLvmHscTbSIjKuwDYjI5HPYx
+	 SU6958ULHPriSg22HNBzj4EiZuIyhLQcQNsatcKFlDCJhZQWrLJI/OQu4UqE7KguVkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796482449;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
-	b=rDRtWY6sjxn7FqDO0gpWCT0j8ypYG2QpcwIaELzs5qGBS0uAGH23UWBBXqlGbrcbR0uy
-	 6P3Ri27vW3KlEwnit5MaSVbDOLnpmKogyCxUM10adymncnp6v0uWTWpb0nJFhs9dKwUTJ
-	 me+uN3gFnVMW+ZGkQCETvrSG2VQh5ivRxjppEyMrnM9DuCvOEF1DzLttCbegpqwn6hv1C
-	 +WesI6PA8u5lQym4KNmYBRmqAoNo7i50EwzWBVMSDG1b2KFHhOvN8PPxNzfhLBddEGDUZ
-	 F++8gLV7SCXdj+I7a3cTzyYQBoTsaHtKBp6W3vF+nz5CC+UAmKyFPRGJB20D9BMBv5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482620;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=3Qz52iV25p5KquqZDvu52Ud2H6nU7Thy/IzBhmNP//4=;
+	b=wNfJz1YRHMvj4Lamr1195MDfsI9jtrOt/MyyN0gGHaAVwrha5vxDWOieGlSVbFeirmJZ
+	 C9PGBin1Vf2u1qp3S4B3N7Gj3Faos9tWkRgrv4+p1RkNGzZPVd2iN3yOcYjmOlda8uW/R
+	 srzIz9ptQ/uNetWSj/e7XpHTf0miDvFv3EplXlEG752Ma764Cqn5ZlbvcXM10+6TQpNrB
+	 +6P+TWjohLroZk0FUW6WCwUgAJs4FBnextmURigdoTLx6eY/ZdthU6cpsC92FWoM//AcM
+	 xrxWAt3KhYX/z8i9eqBKJz59YQh7J3gJ6+y8x6rI5ekzyGMa7QcqjaUQTqcDWbEgb6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5uoFmDJ;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=j0lJO+fC;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440FA606A332
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:54:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 440FA606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C5B606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:56:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90C5B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5uoFmDJ
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-15ea896ddc8so2503247c88.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 06:54:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796482447; x=1797087247; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
-        b=m5uoFmDJ7NpMqSM15jVtzOUijMXv+w/pZny2zbSmI4Cb3XODCkighUNnTOeNOYHrjr
-         qK0SB8ohiT8NP/bOfOxTL/Lqs/x3u5004k1s/XPnep4debaPLufHq9jxZ60GfePju6gr
-         aehtIWnTmXHgXQyCE3yDbi0TC6PwCKdINdr7vQWmdU8NS+1B/SfruKta23FX3UOf7RDV
-         kdtsZj21Z90Htw8wbJvPW/ZtsiE+JgaslicbOgTwTZ+iJQy/AMk3LSaP39YDA5JRBews
-         UViyb5akIZzDAuCmflLgjbTRMpq62cHp9BmO6ETHaMtmZFq8a/KT4eK6MIt23v4K3LyG
-         Eyfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796482447; x=1797087247;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
-        b=2yLHW3IjEnQN6gmw00XP72z5Nh0uSMVP5CXWxPn3Cl8VxaPalc32f6cbSpX4F0qDg2
-         n0vCZ64ChCu0RFDbEBhwJczouCPh5YqUbLd6m8jElUTE2ehUklpohT9YY0H8YY+GoepR
-         7bGSOvknpUayr3l0DZ45E4ZihG2cBPRfZxgcSBMq4wLXzE48aQ+p+/qtlvo/g4JPRYOI
-         W8xiHWwzcJ/IdQeSVrY/d4fMeMQo938qbeH/qtMAiT1r3KJuj8uXlRbun7p4pQr9LiVT
-         vNZyVeuho/9plnfxr3qNH2X3mvtxi4refrlapnvKUdbPomMDD6DGrXoo8f0weuWqnc3N
-         sIjw==
-X-Forwarded-Encrypted: i=1; AL+hErGRhJVTKhkIONf37IeYO9Zbab4Ubpp4PmsyMhmM8Bc6Tj8Zax8ZtLDOSa0p9nOnnUP6GVGMBbr1i5aX4+8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+d6/VupLg1f0woKS28syslUU1fqdUk97DSpggOQBn8vkPfGgaV
-	3v23O4z3z8jUzzSvx/hw/uNnCwdgqByslk8Jzg2xKBuxvuKfg47YSWPh
-X-Gm-Gg: AZFdTZcKdVuUmrH1po5veHEH2lNjIKjG3bVgAA+IiqVc6gofDSZgh8C1FV1Au9fWntJ
-	xv/RqzkmnBndrWSFFqjay+VEGWiMV2zy1OzwcRWVduSQ3ZXSmuXyXIeg+BwWohZ3GrTUxagfNH7
-	RH0vEmY8bzPVpKQnlNlNEXiqp5bwfqgqrR7YTK27/S3Re5brjTT4BUkLplabBBJT+Wa95OcXwEh
-	6oFOlSCSvqtEymiKWARXMlq4mem+hiFYDlKO8v1AnuFtKgPgLuhd15YlMHJ4I9hMX5XPqITuM08
-	06Ksp6XJqCooHuvwvTQIsMOgXG8aBINJ7H1uUDucl11kcwtEgtB6nSLAxohwyDIW1vwkaSj/Tls
-	Pyb7jFrYSEaPJ+aiqwHUxY/2StakKPQNsfDYzKqkOaBlUZC82H/NjcgigVdP3gVa+a583gAozmU
-	vkuqcFX0aTHRmDwmaEadehyjA0u80Z5gVrIfT5jr0GGTQeSjklAshkizDyDarqqtAp3Pycs0UeO
-	ClMLRf5HNVk3GIfzsl9ftyweM6qDvEe3Zqtj0eZqlBkFHZqFjKcV8+Nwvss1jiqujZOMjw3twPR
-	LgAkLiWi4eGZKJlyVwGn1Q2w0g2mi6Yq7hW1fHPuP8GlKO9/MWBAnw==
-X-Received: by 2002:a05:7300:d0a1:b0:387:490c:a366 with SMTP id 5a478bee46e88-387521e4fedmr5455647eec.41.1796482447315;
-        Sat, 05 Dec 2026 06:54:07 -0800 (PST)
-Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm20256292eec.12.2026.12.05.06.54.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:54:06 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Clemens Ladisch <clemens@ladisch.de>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: firewire-lib: clear protocol pointer in amdtp_stream_destroy()
-Date: Sat,  5 Dec 2026 22:53:51 +0800
-Message-ID: <20261205145351.1712358-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=j0lJO+fC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1796482617;
+	bh=UzRrmh5FXVxFdIRGgq5rBMMB5hmNxSU0xXbOLVY5LlQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=j0lJO+fCOikglK9itDBE/3D09xNuDizu3WN2NTFLfumdQicGsGjM0Nlr93g5NhD73
+	 MuAYF2bRv9ijUR/rbpBEGwnBD8KngW1bEj3FT6g03n8PcW8mTGxBb1PLNwp8SLWxZ1
+	 IhU54yrTME4kFfMkVBWstD5oIvBLxhDEJHdgx+ck=
+Date: Sat, 5 Dec 2026 15:56:56 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: Willy Tarreau <w@1wt.eu>
+Cc: linux-kernel@vger.kernel.org, 
+	Danish Khateeb <danishkhateeb03@gmail.com>
+Subject: Re: [PATCH v2 3/4] tools/nolibc: add support for fcntl()
+Message-ID: <dd586655-474b-4963-afb4-cf83caf51cde@message-id.t-8ch.de>
+References: <20261202-nolibc-fcntl-v2-0-651ff5781baa@weissschuh.net>
+ <20261202-nolibc-fcntl-v2-3-651ff5781baa@weissschuh.net>
+ <axQe4K48XpLYKP66@1wt.eu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,62 +59,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <axQe4K48XpLYKP66@1wt.eu>
 
-amdtp_stream_destroy() guards against destroying an uninitialized or
-already-destroyed stream by checking if s->protocol is NULL, then frees
-s->protocol via kfree() without resetting s->protocol to NULL.
+Hi!
 
-All ALSA FireWire drivers using snd_*_stream_init_duplex() (bebob, dice,
-digi00x, fireface, fireworks, motu, oxfw, and tascam) register
-card->private_free (which invokes snd_*_stream_destroy_duplex() ->
-amdtp_stream_destroy()) before calling snd_*_stream_init_duplex(). When
-snd_*_stream_init_duplex() fails after initializing at least one stream
-(for example, when snd_efw_command_set_tx_mode() fails after tx_stream
-and rx_stream have been initialized in snd_efw_stream_init_duplex(), or
-on any mid-duplex stream or domain initialization error),
-snd_*_stream_init_duplex() calls amdtp_stream_destroy() internally and
-leaves s->protocol dangling. The driver's probe error path then calls
-snd_card_free(), invoking amdtp_stream_destroy() a second time on the
-already-freed pointer:
+On 2026-12-05 15:25:36+0100, Willy Tarreau wrote:
+> On Wed, Dec 02, 2026 at 08:29:48AM +0100, Thomas Weißschuh wrote:
+> > Add the fcntl() function.
+> > 
+> > Special handling is necessary for 'struct flock'.
+> > The definition from the UAPI headers is not large-file capable.
+> > Provide a custom definition which is compatible with 'struct flock64'
+> > on 32-bit systems and 'struct flock' on 64-bit ones.
+> > 
+> > Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+> (...)
+> > --- a/tools/include/nolibc/types.h
+> > +++ b/tools/include/nolibc/types.h
+> > @@ -32,6 +32,21 @@ struct timeval {
+> >  #include <linux/time.h>
+> >  #undef timeval
+> >  
+> > +struct flock {
+> > +	short l_type;
+> > +	short l_whence;
+> > +	__kernel_loff_t l_start;
+> > +	__kernel_loff_t l_len;
+> > +	__kernel_pid_t l_pid;
+> > +#if defined(__sparc__)
+> > +	short __pad;
+> > +#endif
+> > +};
+> 
+> The commit message makes no mention of this pad and nothing here explains
+> why it is necessary nor if other architectures might need it in the
+> future. I suspect it might be that __kernel_pid_t would be 16-bit there,
+> but I really don't know. I think a comment here in front of__pad to say
+> why/when it's needed would help.
 
-  BUG: KASAN: double-free in amdtp_stream_destroy
-  Call Trace:
-   kfree
-   amdtp_stream_destroy
-   snd_efw_stream_destroy_duplex
-   release_card_device
-   snd_card_free
+The pad member is necessary to match the UAPI definition. If we leave it
+out the kernel will overwrite unrelated data. None of the existing
+architectures will require this padding in the future as it would break
+the ABI and I don't think new architectures will require it either.
+As far as I can see this is unrelated to __kernel_pid_t.
+I'll add a comment.
 
-Clear s->protocol to NULL after kfree(s->protocol) in
-amdtp_stream_destroy() so a second call returns early at the NULL check,
-avoiding both the double kfree() and destroying s->mutex twice.
+> Also I must confess I'm a bit confused because the same patch seems to mix
+> fcntl() and flock(), and even _sys_fcntl() relies on flock definition.
+> There might be a trick there but again it's not explained and the commit
+> message only says that special handling is required for struct flock,
+> which makes one wonder if this is a single feature or two distinct features
+> with one depending on the other.
 
-Fixes: 44c376b9596c ("ALSA: firewire-lib: suppress kernel warnings when releasing uninitialized stream data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Compiled sound/firewire/amdtp-stream.o with W=1 on x86_64 (0 warnings,
-0 errors) and verified on v7.4-rc5 in an x86_64 KASAN QEMU guest by
-triggering snd_efw_stream_init_duplex() failure followed by
-snd_card_free(): before this fix, KASAN reports a double-free in
-amdtp_stream_destroy(); after this fix, 10/10 iterations unwind cleanly
-with 0 KASAN, BUG, or WARNING diagnostics.
+This is completely unrelated to flock().
 
- sound/firewire/amdtp-stream.c | 1 +
- 1 file changed, 1 insertion(+)
+> My impression is that this is mostly flock-centric and that it required to
+> fix fcntl() first. If that is the case, I think that the fcntl() call should
+> first do just that with a test on its own that for example does GETFD/SETFD
+> or GETFL/SETFL, and another one specific to advisory locking because even
+> the test_fcntl() function actually essentially tests locking from what I
+> can see. This would also clarify small builds that drop CONFIG_FILE_LOCKING
+> but which still have a properly working fcntl() implementation (which is
+> already not trivial to get right especially in compat mode from what I seem
+> to remember).
 
-diff --git a/sound/firewire/amdtp-stream.c b/sound/firewire/amdtp-stream.c
-index 8e70da850..fd6d070cf 100644
---- a/sound/firewire/amdtp-stream.c
-+++ b/sound/firewire/amdtp-stream.c
-@@ -131,6 +131,7 @@ void amdtp_stream_destroy(struct amdtp_stream *s)
- 
- 	WARN_ON(amdtp_stream_running(s));
- 	kfree(s->protocol);
-+	s->protocol = NULL;
- 	mutex_destroy(&s->mutex);
- }
- EXPORT_SYMBOL(amdtp_stream_destroy);
--- 
-2.53.0
+GETFD/GETFL are trivial and I did not deem it necessary to have a
+testcase for them. My goal with the GETLK/SETLK test was not to verify
+that the locking works but that the types line up correctly with what
+the kernel expect.  If we have a simpler fcntl() which does not handle
+'struct flock' then that version is effectively broken if anyone uses
+the locking operations. I can however split the commit up, the first
+commit introduces the 64-bit 'struct flock' and the second adds fcntl().
+
+
+Thomas
