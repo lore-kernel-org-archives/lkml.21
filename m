@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796429730;
-	b=ZyDiiAc0b+ujoQmja75ZvDkKCy7sWmBV2THOlGRolVF+2PqcG8WyqdQNz3SaZTRqzeH1
-	 FwZ0IRn+2LzHF7Qgb+bZSPTpJxw3Vy6LSQmgHJD/bZQJvCV2mdPXwX2nDaAHyb0SY4mse
-	 GbMyhapjZxHb7HQ0y71kwu4+nlajFSZOrmUQ+mk4fpB8Ay8Sl824u/3I3/KEcW6XreY+h
-	 V2oMa34riRSHeuLbdditBlfkOtPE0MMnU44cHOq1kJrTZmAfVFQ84nFjTz9c6OwoZk0iE
-	 gHn46SvDt7HTyh7D5O4uPAEi7kDVavhjgxoopkStURsZUW6yT5mxhvV7l1r0W2KTtrw==
+	t=1796429738;
+	b=xn6Ukptps3tyAsZMTZ7UUtyPsU7W0h2gHI11e+ei9OwYB8yWJGavlSwjQ9T5kQCR49OW
+	 OeXZ/ndsDGRptcYD6/Gun6wKC7DFBThqry21RY2IgPtFeZSOwsVKqKcX78FxZrkGN1W7N
+	 U5w6J0V9zrZeDSEs3S3Rb8m3/OCh2PJjXrZ6aArQTncOudY2gzlGXNiEspQPjSAf8FA1C
+	 wmg1g+NDMkQRp4cF7vLrdBhKljRRsWEzpqKllzkPhV3AetHHUxtnB5uk12onzlho4LTpq
+	 DJPfuzizbOE3ju7l4WKcRevvrvbMI8ItZUyFTJEbnYMz2Ku7m0oNEVdCX+QhixMV+WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796429730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796429738;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=58kGy+aOmpg0qvU0u5tICrP0CcX8FnYQbxji9ExnV3w=;
-	b=0rATW3lxhBprhY3ClcftoJjJm43slR0zI6ASjRCztgsN+TRYJ0c9CG0h6qAwPpzpOtEr
-	 crSKV1mYg/pSSp0bKiPRq7gmzJ4e5T/97kvnwleUk749wjZk2GS91KJC5XSTcheimPypH
-	 kjxYde1+FDNfDzzbKXD7UZ3T4XCfdSGs4Mu4humKikmyA9PFW9MEtJzc2ftFcpY4rCTEn
-	 p9jHkU/fcm8pI/g542Ybun0+QApecXC3twxdtbUkh+BX9a7v7GtcZUDdLQiWJygndeRBW
-	 dfAQen3mSXJ4aAR+Ho2DOP6bRbv1kBBWG5nlu2rhcqUaLZeB7GPzJ2S2tiQn1c7jY4Q==
+	bh=VRWr9aXA053F2XPX4PqutsZjRjrrDPy+o5hK3aXy4VU=;
+	b=ZJ7M66vdJ9Yp+Uqo2Nv4KI1p/vm76heXMQlWT0M4I2paSuLWJEVwZx8QisMo8jXF2tuk
+	 amEFE5Fz/C6A+TF2ogLNQep0eOGacTGdEQP4CeXHcoZjoVz4oh9uTIA729pxijWFSWHKn
+	 jF+xGPD2ad9SRvcViECxDJv7bxjf8Pe5XuQas7AMthGxia99aUiUEMbJYQq50ARmnJzv0
+	 k7EdyCSJZrUoqYnIAo3I2ITLGHycJ0Xlh9dG2W0YQOZ9Li/uxUAJTxyA8grVKFzdRD9XE
+	 JT4rghfC50GWLr4ONX4XJuPP5B0nm3X2EBqx4NKvIXN+GsjPsP7OR6mm/Au+V0W2cwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCUQtYKZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEJCiHj8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504C8606A68A;
-	Sat,  5 Dec 2026 00:15:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2932960A2635;
+	Sat,  5 Dec 2026 00:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCUQtYKZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6511F1F00A1A;
-	Sat,  5 Dec 2026 00:15:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEJCiHj8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DE271F00ACB;
+	Sat,  5 Dec 2026 00:15:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796429730;
-	bh=58kGy+aOmpg0qvU0u5tICrP0CcX8FnYQbxji9ExnV3w=;
+	s=k20260515; t=1796429738;
+	bh=VRWr9aXA053F2XPX4PqutsZjRjrrDPy+o5hK3aXy4VU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PCUQtYKZTx2ZTl4WSAVYmmCGDyJe7jYIxiFhGyUOsu2mc2Hfm8DSyIPETwhrUwPaj
-	 TWZictupxh6JL8BZMezs/VKUXqOzljPGsnngZ7f5UrKmIjt/HruRio2rw1+lLPpNGc
-	 o3VBURmKN7KDW36IYDW1zkE/rgoP/fxzRiCOjsTscK0xyjSDuqakaESq0wERiJJIry
-	 PsiJcJ8kDrh4MLSc+MlWRxeH68Qn3u9GiLWvrz1XKT2b93lCZnbbtKU1SnUHtAUmxx
-	 7kW8Cf0dNa8uhUxxGVEZVdNxML946TNHAWHbpEFnbpsCPc3JUoK4Wqc/RwoglSqdcl
-	 jC4tkf0Beyrjg==
-Subject: Re: [PATCH net-next 04/11] selftests: drv-net: tc_flower_police: Test
- the policed rate and its scope
+	b=LEJCiHj8tdKQZmDLxmuAUwgfEjdTCFa5esYmHfgLB4b3YNrvhEIbzhkr70Nb8Vn47
+	 qc4sUXs1z01BY1qsr00YnzBCXeQESW5ELVv/UAmckbbzydliD7WwPScH4XNQxle3Pb
+	 HYesyrMRc8sSUN/nl/jwBuutNTnhBSMxFifrSVm4m+3qe4zFn5MgWs5eQeKvEq733X
+	 2JJMTBREua5xS8B+quoWzPXq0DVt0HuxwD/72Z3hGkpyRR10KkBZkXZPCIRnlZr/zE
+	 2TlslFOlS9yCzdwJ93mmqfZt/GzO2ThKbqjR6FYbDQZUKv1yyWe1vriYrP4yG/z67k
+	 rn/QElbZ8Z3Jg==
+Subject: Re: [PATCH net-next 11/11] selftests: drv-net: tc_flower_police: Test
+ policing with RSS contexts
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 05 Dec 2026 00:15:28 +0000
-Message-ID: <179642972895.3146.2755836031252797072@kernel.org>
-In-Reply-To: <20261204000521.3396802-5-mohsin.bashr@gmail.com>
-References: <20261204000521.3396802-5-mohsin.bashr@gmail.com>
+Date: Sat, 05 Dec 2026 00:15:37 +0000
+Message-ID: <179642973700.3146.764045162902780472@kernel.org>
+In-Reply-To: <20261204000521.3396802-12-mohsin.bashr@gmail.com>
+References: <20261204000521.3396802-12-mohsin.bashr@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,234 +70,201 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit author (From:) is Mohsin Bashir, but the trailers are
-  'Signed-off-by: Jakub Kicinski' followed by 'Signed-off-by: Mohsin…
-- [Low] In this patch, _add_secondary_addr() gains a `want` filter
-  callback that no caller uses (_dst_ip_rule() calls it with no…
-- [Low] selftests: drv-net: _iperf3() leaks iperf3 server on
-  TimeoutExpired
+- [Low] The docstring of police_rss_ctx() in
+  tools/testing/selftests/drivers/net/hw/tc_flower_police.py says each…
+- [Low] selftests: drv-net: duplicated channel setup in police_rss_ctx()
+- [Low] selftests: drv-net: police_rss_ctx() queues defer() before
+  channels_set()
 
 --
 
-selftests: drv-net: tc_flower_police: Test the policed rate and its scope
+selftests: drv-net: tc_flower_police: Test policing with RSS contexts
 
-This commit adds three tests to tc_flower_police.py: link_baseline,
-police_rate and police_isolation. police_rate checks that UDP sent at twice
-the police rate to a rule's destination address arrives at the police rate,
-within 10%. police_isolation checks that traffic to another address of the
-device is not limited, and link_baseline measures the unpoliced rate so the
-policing tests can skip on slow links.
-
-> Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-> Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
-
-[Severity: Low]
-This isn't a bug, but should there be a Co-developed-by: tag for Jakub
-here?
-
-The patch author is Mohsin Bashir, but the first Signed-off-by: is
-Jakub's. Documentation/process/submitting-patches.rst describes the SoB
-chain "with the first SoB entry signalling primary authorship of a single
-author". It also says co-authors should be credited with Co-developed-by:,
-followed immediately by their Signed-off-by:.
-
-As written, the trailers suggest Jakub is the primary author, and that
-doesn't match the From: line. The other patches in this series have the
-same trailers, from "selftests: drv-net: Iperf3Runner: Support UDP and
-server side results" through "selftests: drv-net: tc_flower_police: Test
-policing with RSS contexts".
-
-Could "Co-developed-by: Jakub Kicinski <kuba@kernel.org>" be added right
-before his Signed-off-by:? If Jakub wrote the patch, the From: author
-could be changed to him instead.
+This adds police_rss_ctx() to tc_flower_police.py. The test steers two
+secondary addresses into their own RSS contexts with ntuple rules and
+checks that a flower policer on each flow limits it to its own rate. It
+needs 6 combined channels, ntuple filters and RSS contexts, and skips
+otherwise.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> index b03a00ad0c0ba..b42ed22419ad1 100755
+> index d0315e8bf2b2d..d3051dda49ed9 100755
 > --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-
-[ ... ]
-
-> @@ -36,6 +47,27 @@ def _local_prefix(cfg):
->      return net
+> @@ -683,6 +683,70 @@ def police_with_ntuple(cfg, ntuple_first):
+>      ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
 >  
 >  
-> +def _dev_addrs(cfg):
-> +    addrs = ip(f"-6 addr show dev {cfg.ifname}", json=True)[0]
-> +    return {a["local"] for a in addrs.get("addr_info", [])}
-> +
-> +
-> +def _add_secondary_addr(cfg, want=None):
-> +    net = _local_prefix(cfg)
-> +
-> +    taken = _dev_addrs(cfg)
-> +    hosts = range(1, min(net.num_addresses, 1 << 16))
-> +    for i in random.sample(hosts, len(hosts)):
-> +        addr = str(net[i])
-> +        if addr not in taken and (want is None or want(addr)):
-> +            break
-
-[ ... ]
-
-> @@ -79,6 +111,81 @@ def _ctrl_rule(cfg, i=0):
-
-[ ... ]
-
-> +def _check_rate(got, expect, what):
-> +    low, high = expect * (1 - TOLERANCE), expect * (1 + TOLERANCE)
-> +    ksft_ge(high, got, f"{what} above the expected {expect:.0f} Mbit/s")
-> +    ksft_ge(got, low, f"{what} below the expected {expect:.0f} Mbit/s")
-> +    return low <= got <= high
-
-[ ... ]
-
-> +def _dst_ip_rule(cfg):
-> +    dst = _add_secondary_addr(cfg)
-> +    return f"protocol ipv6 flower dst_ip {dst}", dst
-
-[ ... ]
-
-> @@ -152,11 +259,54 @@ def police_no_leak(cfg):
-
-[ ... ]
-
-> +def police_rate(cfg):
+> +def police_rss_ctx(cfg):
 > +    """
-> +    Check that UDP sent at twice the police rate to the destination IP of
-> +    a rule is limited to that rate.
+> +    Check policing of flows steered to RSS contexts: each flow is limited
+> +    to its own rate and stays on the queues of its context.
+> +    """
+
+[ ... ]
+
+> +    cnt = channels.get("combined-count", 0)
+> +    if cnt < 6:
+
+[ ... ]
+
+> +    for i, (_, dst, limit, queues) in enumerate(flows):
+> +        other = flows[1 - i][3]
+> +        before = _rx_queue_pkts(cfg)
+> +        got = _iperf3(cfg, dst, OFFERED_MBIT)
+> +        after = _rx_queue_pkts(cfg)
+> +        delta = {q: after[q] - before.get(q, 0) for q in after}
+> +        expected = _expected_pkts(got)
+> +        _check_rate(got, limit, f"context {i}")
+> +        ksft_ge(sum(delta.get(q, 0) for q in queues), expected * 0.9,
+> +                f"Context {i} traffic not on queues {queues}: {delta}")
+> +        ksft_eq(sum(delta.get(q, 0) for q in other), 0,
+> +                f"Context {i} traffic on the other context: {delta}")
+
+[Severity: Low]
+Do these checks fully cover what the docstring says, that each flow
+"stays on the queues of its context"?
+
+Only two sets of queues are checked. The flow's own context queues must
+see at least 90% of the expected packets, and the other context's queues
+must see zero. Queues 0/1 and any queue numbered 6 or higher are not
+checked.
+
+The channel count is only changed when cnt < 6. On a device that already
+has more than 6 combined channels, queues 6 and up exist. With the main
+indirection table set to [0, 1] and the contexts using 2-5, those queues
+should get nothing. Nothing checks that they don't.
+
+Suppose a driver programs part of a context's indirection table with the
+wrong queue base. If it sends part of a flow back to queues 0/1 or to a
+queue >= 6, would the test still pass as long as the leak stays under
+about 10%?
+
+The peer test police_with_ntuple() in the same file requires every
+non-target queue to be idle:
+
+    idle = sum(delta.values()) - delta.get(0, 0) - delta.get(queue, 0)
+    ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
+
+Could police_rss_ctx() do the same, and require zero traffic on every
+queue outside {0, 1} and the flow's own context queues?
+
+[ ... ]
+
+> @@ -683,6 +683,70 @@ def police_with_ntuple(cfg, ntuple_first):
+>      ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
+>  
+>  
+> +def police_rss_ctx(cfg):
+> +    """
+> +    Check policing of flows steered to RSS contexts: each flow is limited
+> +    to its own rate and stays on the queues of its context.
 > +    """
 > +    _setup_clsact(cfg)
-> +    rule, dst = _dst_ip_rule(cfg)
+> +    _require_ntuple(cfg)
+> +    _rx_queue_pkts(cfg)
+> +
+> +    ehdr = {"header": {"dev-index": cfg.ifindex}}
+> +    try:
+> +        channels = cfg.ethnl.channels_get(ehdr)
+> +    except NlError as ex:
+> +        raise KsftSkipEx("channel-get not supported by device") from ex
+> +    cnt = channels.get("combined-count", 0)
+> +    if cnt < 6:
+> +        if channels.get("combined-max", 0) < 6:
+> +            raise KsftSkipEx("Need 6 combined channels")
+> +        defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
+> +              lambda x: x.strip() == "1", deadline=30)
+> +        defer(cfg.ethnl.channels_set, ehdr | {"combined-count": cnt})
+
+[Severity: Low]
+Two cleanups are queued with defer() before channels_set() to 6
+has succeeded: the restore of the original channel count and the
+carrier wait. If channels_set() raises NlError, the test raises
+KsftSkipEx, but ksft_flush_defer() still runs both callbacks.
+
+Take a driver that has get_channels but no set_channels.
+ethnl_default_set_doit() calls ethnl_set_channels_validate() first,
+and that returns -EOPNOTSUPP. So ethnl_set_channels() never reaches
+its no-change early return, and the deferred restore to cnt fails
+just like the first call did.
+
+ksft_flush_defer() then sets KSFT_RESULT to False. The intended
+SKIP is reported as not ok, and ksft_exit() returns 1. The same
+happens if netdev_reconfig_start() or ethnl_ops_begin() fails.
+
+In-tree drivers that pass the earlier checks probably all implement
+set_channels, so this is unlikely to trigger today. But even when
+the restore succeeds, it is a needless channel set plus an extra
+carrier wait, after a change that never happened.
+
+Elsewhere in this function, the defer() for rss_create_act() is
+only registered after the create succeeds, and _set_rss_indir()
+does the same. Could the two defer() calls be moved after the
+try/except around channels_set()? police_with_ntuple() has the same
+ordering and might want the same change.
+
+> +        try:
+> +            cfg.ethnl.channels_set(ehdr | {"combined-count": 6})
+> +        except NlError as ex:
+> +            raise KsftSkipEx("Cannot set 6 combined channels") from ex
+> +        wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
+> +                  lambda x: x.strip() == "1", deadline=30)
+> +
+> +    # Steer all other traffic to the default queues 0 and 1
+> +    _set_rss_indir(cfg, ehdr, [0, 1])
+> +    flows = []
+> +    for i in range(2):
+> +        queues = [2 + 2 * i, 3 + 2 * i]
+> +        try:
+> +            ctx = cfg.ethnl.rss_create_act(ehdr | {"indir": queues})["context"]
+> +        except NlError as ex:
+> +            raise KsftSkipEx("RSS context not created") from ex
+> +        defer(cfg.ethnl.rss_delete_act, ehdr | {"context": ctx})
+> +
+> +        dst = _add_secondary_addr(cfg)
+> +        _add_ntuple(cfg, f"flow-type ip6 dst-ip {dst} context {ctx}")
+> +
+> +        rule = f"protocol ipv6 flower dst_ip {dst}"
+> +        limit = RATE_MBIT // 2 * (i + 1)
+> +        flows.append((rule, dst, limit, queues))
 > +
 > +    _check_baseline_rate(cfg)
-> +    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10)
-> +    _check_in_hw(cfg, 10)
+> +    for i, (rule, _, limit, _) in enumerate(flows):
+> +        _add_filter(cfg, rule, _police(limit), pref=10 + i)
 > +
-> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
-> +    _check_rate(got, RATE_MBIT, "matching flow")
+> +    for i, (_, dst, limit, queues) in enumerate(flows):
+> +        other = flows[1 - i][3]
+> +        before = _rx_queue_pkts(cfg)
+> +        got = _iperf3(cfg, dst, OFFERED_MBIT)
+> +        after = _rx_queue_pkts(cfg)
+> +        delta = {q: after[q] - before.get(q, 0) for q in after}
+> +        expected = _expected_pkts(got)
+> +        _check_rate(got, limit, f"context {i}")
+> +        ksft_ge(sum(delta.get(q, 0) for q in queues), expected * 0.9,
+> +                f"Context {i} traffic not on queues {queues}: {delta}")
+> +        ksft_eq(sum(delta.get(q, 0) for q in other), 0,
+> +                f"Context {i} traffic on the other context: {delta}")
+> +
+> +
+>  def _link_down(cfg):
+>      ctl_file_write("/proc/sys/net/ipv6/conf/all/keep_addr_on_down", 1)
+>      ip(f"link set dev {cfg.ifname} down")
 
 [Severity: Low]
-This isn't a bug, but in this patch nothing uses the want argument of
-_add_secondary_addr(). Its only caller, _dst_ip_rule(), calls
-_add_secondary_addr(cfg) without one. Similarly, police_rate() is the only
-caller of _check_rate() and ignores the boolean it returns.
+This block copies the channel setup from police_with_ntuple(). The
+only change is that the required count goes from 2 to 6. Both copies
+do the same steps: the channels_get() call, the combined-max skip
+check, the deferred carrier wait and channel restore, the
+channels_set() call and the final carrier wait.
 
-Both get users later in the series. In "selftests: drv-net:
-tc_flower_police: Test destination prefix rules", police_dst_prefix()
-passes a want lambda. In "selftests: drv-net: tc_flower_police: Test
-police parameters", _add_filter(..., dst=...) raises KsftFailEx based on
-the return value of _check_rate().
+The other setup steps these tests share are already helpers:
+_require_ntuple(), _set_rss_indir(), _rx_queue_pkts() and
+_add_ntuple(). Could this be pulled into something like
+_require_channels(cfg, ehdr, count) and called from both tests?
 
-Would it be cleaner to add the want argument and the return value in the
-patches that use them?
-
-[ ... ]
-
-> @@ -79,6 +111,81 @@ def _ctrl_rule(cfg, i=0):
->      return f"protocol ipv6 flower dst_ip {net[i + 1]}"
->  
->  
-> +def _payload_mbit(mbit):
-> +    # iperf3 rates only count the UDP payload
-> +    return round(mbit * UDP_PAYLOAD / IP6_PKT_LEN, 3)
-> +
-> +
-> +def _iperf3(cfg, dst_addr, bw_mbit):
-> +    runner = Iperf3Runner(cfg, port=rand_port(), server_ip=dst_addr)
-> +    server = runner.start_server(json=True)
-> +    done = False
-> +    try:
-> +        runner.start_client(duration=MEASURE_SEC, omit=1,
-> +                            udp_mbit=_payload_mbit(bw_mbit),
-> +                            length=UDP_PAYLOAD)
-> +        done = True
-> +    except CmdExitFailure as ex:
-> +        out = f"{ex.cmd.stderr} {ex.cmd.stdout}"
-> +        raise KsftFailEx(f"iperf3 failed: {out}") from ex
-> +    finally:
-> +        server.process(terminate=not done, fail=False, timeout=5)
-> +    return _rx_mbit(server.stdout)
-> +
-> +
-> +def _rx_ivals(out):
-> +    try:
-> +        res = json.loads(out)
-> +        if "error" in res:
-> +            raise KsftFailEx(f"iperf3 server: {res['error']}")
-> +        return [(i["sum"]["seconds"],
-> +                 i["sum"]["bytes"] * IP6_PKT_LEN / UDP_PAYLOAD)
-> +                for i in res["intervals"]
-> +                if not i["sum"].get("omitted")]
-> +    except (ValueError, KeyError) as ex:
-> +        raise KsftFailEx(f"iperf3 server output: {out}") from ex
-> +
-> +
-> +def _rx_mbit(out):
-> +    ivals = _rx_ivals(out)
-> +    secs = sum(secs for secs, _ in ivals)
-> +    rx_bytes = sum(rx_bytes for _, rx_bytes in ivals)
-> +    return rx_bytes * 8 / secs / 1e6 if secs else 0
-> +
-> +
-> +def _check_rate(got, expect, what):
-> +    low, high = expect * (1 - TOLERANCE), expect * (1 + TOLERANCE)
-> +    ksft_ge(high, got, f"{what} above the expected {expect:.0f} Mbit/s")
-> +    ksft_ge(got, low, f"{what} below the expected {expect:.0f} Mbit/s")
-> +    return low <= got <= high
-> +
-> +
-> +def _check_unpoliced(got, rate_mbit, what):
-> +    ksft_ge(got, rate_mbit * (1 + TOLERANCE), f"{what} looks policed")
-> +
-> +
-> +def _get_baseline(cfg):
-> +    if cfg.baseline is None:
-> +        cfg.require_ipver("6")
-> +        cfg.require_cmd("iperf3", local=True, remote=True)
-> +        cfg.baseline = _iperf3(cfg, cfg.addr_v["6"], OFFERED_MBIT)
-> +        ksft_pr(f"Unpoliced UDP rate {cfg.baseline:.0f} Mbit/s")
-> +    return cfg.baseline
-> +
-> +
-> +def _check_baseline_rate(cfg):
-> +    want = OFFERED_MBIT * (1 - TOLERANCE)
-> +    baseline = _get_baseline(cfg)
-> +    if baseline < want:
-> +        raise KsftSkipEx(f"Baseline rate {baseline:.0f} Mbit/s too low, "
-> +                         f"need {want:.0f} Mbit/s")
-> +
-> +
-> +def _dst_ip_rule(cfg):
-> +    dst = _add_secondary_addr(cfg)
-> +    return f"protocol ipv6 flower dst_ip {dst}", dst
-> +
-> +
->  def offload_flags(cfg):
->      """
->      Check that a skip_sw police rule is offloaded and reported in_hw, and
-
-[Severity: Low]
-What cleans up the local iperf3 server if it doesn't exit within
-5 seconds here?
-
-When the client succeeds, done is True, so server.process() is called
-with terminate=False and no signal is sent to the server. If
-communicate(timeout=5) in cmd._process_terminate() then expires,
-subprocess.TimeoutExpired propagates out of _iperf3(). The server is
-not terminated, killed or reaped, and its stdout and stderr pipes are
-not closed. The terminate=True path has the same problem if iperf3 is
-slow to act on SIGTERM.
-
-ksft_run() catches the exception, runs the deferred cleanups and moves
-on to the next test case. The orphaned iperf3 server can then keep
-running through police_isolation and the tests added later in the
-series, and possibly after the script exits.
-
-The _iperf3_flows() helper added in "selftests: drv-net:
-tc_flower_police: Test multiple policers" already handles this. On
-TimeoutExpired it retries with terminate=True and then calls kill().
-Could _iperf3() use the same fallback, or could the two helpers share
-that logic?
+That keeps the reconfiguration and restore logic in one place. Any
+fix to it, such as where the defer() calls sit relative to
+channels_set(), would then only have to be made once.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204000521.3396802-1-mohsin.bashr%40gmail.com
