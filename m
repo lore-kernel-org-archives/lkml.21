@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796485067;
-	b=ULqg1cye01e0HiComT+XlSgYUoc9eFlHnD3uVYVaZ13l74SOO+xVOakwnRyL5Qg9Y7FW
-	 E3pThddCJpErH+CP7P4eKLatV938WdJwWFbxh8VVb2tvu+CTMW9egtiJz002qj7AyV7Wy
-	 pFhLHJLAo/Qkzp3rG4yNgn8nE7bs2uG78nSzB6AHa9woqr6itqbpR7Bp4/tmSaHSTgB8e
-	 DJiWOrk6n4FBT5kAEIyAZxA4NH5mIo3Oypn5t4VkyIh5RA+e1kJ22M1KChRsWz2zZm80F
-	 H4ILEAYAws6H3rX0kOtl01aEDyT9jW3CAKw8QMEbGAYNa2GciCFQ63lzu02lhBGF+5Q==
+	t=1796485068;
+	b=1zgC9bCsSqfgzAJUEBqAEPm3vDe7JEMkXbvatI7IQT5EdIvJwuNskgDOnngS1Z4Q4Abn
+	 oDgBkMqvdZenJ9X4Rce7lb8Ko3unulPw4Vj4pP3r7c0xqvjIiaiWR8vvsVgTAPLg9tBaR
+	 Yr299gLvk9MKo+4hSPyxSIUgNhW7IFAzUPFXKyEF/kP8tkNi7FZodO1gBl+T9hERmDgay
+	 WmCcPDOaSVrnuY17wTaXiLSfNnc2oDseNY+Z/rWOMI1QO5D+P/SToPz++/8O38tpIYyXH
+	 +8PQ/RvK5DwvVhhnxF8BXhTxj51dEBL5rzk5YgYCivvBGIUz9Et0O6q564Rt9j13OJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796485067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796485068;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HnhUjCEjcKhvhO+NQCkY1gWG3OcpMr5BgBLECpuZtTQ=;
-	b=Cgeg8loOTB5XYu+8lYydUviq2NHJu1T5yb6B/pJwzGv7JQWklHQt7us7ZcT26XXYT+58
-	 QraBB6aJLFPPB/61NFXyw9LMi6/tV6KPQLcd3lYLrgJBujNwNx94WvKfu2+7k5cDv7SaJ
-	 oBhBGrJaSc0cXnJH0LK33AdC/VAK75SV8hD9dMxk3ezyfnfbOMT2K5NIsJURLivjjvLCw
-	 dIk8QcO8gSdNQj5xzbA9VrcTAz9q1mtR3sSv1RMBGrn4s7GX4+GYXyeEwW8uqYKL/JaD0
-	 JZ2NkkHDTfIoRntiM9Ea1i8hJbcOuGNQRCvOMcbWLnkv8HdL6VqivJY/HHV6j0alDUA==
+	bh=bOJccE6S0m+ZdkVBxu3F3u/5OpQtxtttZ8NdJ08mdj4=;
+	b=Fnn1G1ANdWHFEB17ygtKH90F13NRr0W/XJyiGky6gdQPSSmcAxJdfDEiBMhoBlgS4w1z
+	 f3C4vbl0IL2o9J2lxqlor2R5wQ0H1+fpl4SBsRTmFRYOk81KTzfJP6wRMD5jSl/UhCXjv
+	 aY0+w3SmoRMfTohPUVylwpm2kFPRosIaPoXvaIbTv5LxtBrrAZG3ieNM/OKyK3wqBhOcN
+	 bisgQoq5lRFtAYciWaP1tWXyHWZm8AbnQRedORKHIFZAlMuRexp2N29AAtQNZSvWtZ8C6
+	 6i+0Q6wIcnla+RFEyjikYI/IHXeb13ehDPztAAkfdFqb6JnWrmd+RURFLFipZ322QHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mgcrea.io;
 	spf=pass smtp.mailfrom=mg-crea.com;
-	dkim=pass header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b=pSjvMciJ;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b=NG9O91Ia;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B8260A2601
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDF4560A260C
 	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 15:37:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70B8260A2601
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDF4560A260C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mgcrea.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mg-crea.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b=pSjvMciJ
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so1613178f8f.0
+	dkim=pass (2048-bit key) header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b=NG9O91Ia
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1202568f8f.3
         for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 07:37:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=mgcrea.io; s=google; t=1796485066; x=1797089866; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HnhUjCEjcKhvhO+NQCkY1gWG3OcpMr5BgBLECpuZtTQ=;
-        b=pSjvMciJrf1icRSprhDXJjsGGImcNJc446I0ii1IOlT8hSC/mZ58RXVUl/zgCwplD2
-         f+bRwf0KgSrQVlZByCQm6cpAhLp6qyOG1dXO3C5Vp6ipxPwveoXsXnT6yHLvexbxZH+a
-         vk/cNtGDiDN+yNmVorKnWTjlbi9i1zyb0v83WUk0SIInjDFidfxWjCQxjIXED3JIB2dq
-         U8IW0aS4EQqOYx/0TsQxVjz/S6g/LCO/ttLqQDPMyYj3ofYMiEjAhYGEVXA3WvhUoH06
-         /FKqorBhTg3nq3O33ltd7d2Dg+HiuxpKTYoRokxYaj2WhIt4WdpGEhvDTPrj/VL+tfTK
-         A1gw==
+        bh=bOJccE6S0m+ZdkVBxu3F3u/5OpQtxtttZ8NdJ08mdj4=;
+        b=NG9O91Ia2a5ZfG4xrp/x6UIbqq0fEElbrQC66WEfPjYqOzuO0wyApFTFRGi/OGQab8
+         poev2Y9JP/MW+zTPBHSPOdqDrHa64pS7GIuUmFTwzYrX1IQgAsq+huEgJrye2wwOS8bL
+         g63p4jH6bob3IEzQ6caI7pGIAc3oUXMJRU1wbhbMiQvdwBfa7vR0r+Cwg9UgXS3m1XdJ
+         asyGp2M7NXpYOBwlHsoT2+p+tQT1d9enrJRxjQmb7Feb5D2KayZ3AUYKGe1HMHYD2U5s
+         xJQz1t8b54rW010nZbJMuFNGtwy0nF82t1NIKIlSsm91uJzuHts1vUr5KmyWrVqcIPw1
+         D3lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796485066; x=1797089866;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HnhUjCEjcKhvhO+NQCkY1gWG3OcpMr5BgBLECpuZtTQ=;
-        b=iA7jIzOfGsEe0ZXY+mahhCDwHbgWc9u9xgnq4PLuuJx4J2EKsWoyPksqmC87ZsK3ot
-         4K01OzdpX9ZuDcFdZSlkKZL9R8myXq1ui8+N6tx7sgWSHbmbY2/9itLAxlkPEzsaxB73
-         AxUmP7aeMkls36E5aWtNx63cyD8Q54VY33NnoocSjweiWugm3K3UaVKGmZT/xJrPb1MK
-         5xgFGj+DAcZi1dFuou5khKscs1s3cwLlMhg6Lcfb235Av3yeWfzAkmFGHKiK9YVCF3N5
-         tiqrtknXUfWZDK53WQ8nEx0GVCsrf1nkhPqIG01GcVmzn6Pb0G9nT9NAhYzDt9ZpHc/W
-         BGmg==
-X-Forwarded-Encrypted: i=1; AL+hErGXis+brcNQbpG3NUYAPae8GY0IUBXjl+tAW/R2mURiMgfD/E3WR0GimKcOVoCC1oXko6LSiEFaGs+MAt4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHF2IL2z/aHOTd2r6pVoFq6cvrMLPpoelXEXwv7LR1kMgSwx1A3
-	aCm6R6mA89bE3g8sZhQzPnIRSTXwyi7w9mflMxZJTHDfNl/cissX9qAbms4ySrUX2+lMUXZjJ/H
-	APlpIJGw=
-X-Gm-Gg: AZFdTZdc6ByJh11txGOGM/43UyeWsEzHgQe95Ru/WnSvohYYpUnARqsC5I1PsWgm6dD
-	gdQXJdD554d29MUkxJBm3gCoAu+UzGGAqn0d+mtEy2+Ys+R/Di+5ZSRc4/QhsnIX1gLNvJUJomk
-	FZCAH3feOYijIuQiDYMGWXypsRKNkW3y8tv4EBsa28PGmVGJqQ+v9XdYr4SEU1s+iQ8A4JrCxc/
-	npVUwyinRN8KrRw5ZvO/EacKmU8/Uvo632Lpii1pldQc2HBwQYocW91Y7yNoCoakOtxn3sZanCC
-	xwETHvByMHU0n4GrHrb65iDnVBLArafpmsE4Ez7vQ4jMvPO64xw3aNrmrm3XgxQCGe2Y/kk1fL4
-	SCZno+8Bm7Epw40odvngMlonO3sGEHY1C2CkLAiTCw6MJEGtCWCiOcMDt/yKNzRHwLIv0TLc1T6
-	ppQS1Oj0ksydUEXWkQzID+qomWEsZnOhJd1ZADwBkldS8FC0n0wGetMrLCu1tXIw8Dq5d2MUfmh
-	UXvu+RHT8OkYhtCXoiZnbUTp92NQ3Nhp/+CrG4pW2usPpvKrqcxOpFlOzw9wg3jpAKAyvbPofbZ
-	V5wPD5pe6lq/AQx9JcFvBx0O4D7O1gcLRG1DQzPBqRds/baD/SCU0FYTL3Tme7Q=
-X-Received: by 2002:a05:6000:290c:b0:4ce:4963:cbdc with SMTP id ffacd0b85a97d-4d1e8db79f9mr12327731f8f.17.1796485065846;
-        Sat, 05 Dec 2026 07:37:45 -0800 (PST)
+        bh=bOJccE6S0m+ZdkVBxu3F3u/5OpQtxtttZ8NdJ08mdj4=;
+        b=EYcWrrii3SYuthur2OSqt5d+0u/Yq9KiMx4vhTcuQCWi7O+s4ph3ZRobDicSF2t2es
+         1fiHWdsYZ59Jjy0L/OSkTWoUgW3S2zmMGKPTpyDzroRrrP2o/iLPnCo70tHWSkWQNOTf
+         vkVHhO0ls4zu3MLVTtIyNflLXJcQ1X+BETYyk78P8M5TNA2qYFuK9fEYISpl5Jjw+5wm
+         GIdf0IkgsS1PFsNS+r+uLvPutRNrleg6E8I7s/JZWBQ16OilOKOniibykND2w+QeclOq
+         9nOq/371Sb/drbJCCaMSGDNnxS9j2MBs/rfPm8KNLbUd8SHWehc518vkZ8M+0R6wrcwY
+         HMuA==
+X-Forwarded-Encrypted: i=1; AL+hErGmNCGTxP6035Rnjd48r4D2YQ5Cpffq1ckS5oouVOvDLvKd7c6udUjjTJAaP8R3FsgG3C4E/3BsYFQDc0k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJUecNPCDMNnzHdN86mJ1rX+noPO94WBVAlCoR46uIPHRcmqrz
+	3xQX9bRR2OpkGCq5ce5Jx+BQwC+P6JDjqGnPpYz+tBwBaMYNqPZMQoqdeyP/hTpDQ/xvBrHkYtD
+	1CRsduiw=
+X-Gm-Gg: AZFdTZd/8yHyuV2PlVuhc0MKFiGLHczCDBUbLY4kvU3MbbAWckJ9l/hI0PUOSjT6/be
+	DbpE77ue4PH9teHyZEstq+6W/q408CsT34Pfns+1G+BR+i80PADrfhtK2/m9rAvvN0hWcBfGwDN
+	4S4bJ9xMwfbG/OT5PcqWi+9DPi68lqLVwg1R/S3hBWJdehK95J1629Qt5uOUS7vEm69sqxfdgwY
+	1i+hlE8lxMjYLP+45wcJDNzbPb3e2mLpKmTJQFvPOyNFkEjTltVg3rxK+CQ0TRR25HD9mbPOnN1
+	HO+cr4CMhQKF56GAoc54tBQZ6+yBstTrFTqKNFP76wMLTYzHC1a857gy9p15fabNI20G5/HN7Fx
+	/jrzoeCttvpeBDg+OrCiaeNJsarsl8YSUMpqzozqXsl6zRrnMa8Amu4aski9jVUQcdH67/wczvO
+	Ta6V4Fxj6EyW3urTG8fW+RaEj98NsvBWUt2EYP4d3LR7QaHQ470YW12/PNY0WmG+XWV6lvUBlhR
+	8reQvVPOO12NcU4i7fH5+v3ZJlkh5CPvuPhk+6Igw9DTdK24g4n+vX1+bJc6c2kX/MMXtwLOO6r
+	XNzHOuthemNb+l7X11ELb2SXoXzmh3MHPL6rbVIQciGksgYRzhqQLhT28fV1oKM=
+X-Received: by 2002:a05:6000:258a:b0:4a4:c39a:1d51 with SMTP id ffacd0b85a97d-4d1ec44b089mr11511777f8f.44.1796485066488;
+        Sat, 05 Dec 2026 07:37:46 -0800 (PST)
 Received: from localhost.localdomain ([2a01:e0a:9d2:5a71:51b0:ac1f:5c10:21da])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174ef2372sm12196506f8f.59.2026.12.05.07.37.45
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 07:37:45 -0800 (PST)
+        Sat, 05 Dec 2026 07:37:46 -0800 (PST)
 From: Olivier Louvignes <olivier@mgcrea.io>
 To: Lee Jones <lee@kernel.org>,
 	Chen-Yu Tsai <wens@kernel.org>
 Cc: Olivier Louvignes <olivier@mgcrea.io>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
 	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Sebastian Reichel <sre@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
 	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 6/7] dt-bindings: power: supply: axp20x-battery: Add the AXP2101
-Date: Sat,  5 Dec 2026 16:36:23 +0100
-Message-ID: <20261205153625.21329-7-olivier@mgcrea.io>
+Subject: [PATCH v3 7/7] power: supply: axp20x_battery: Add support for the AXP2101
+Date: Sat,  5 Dec 2026 16:36:24 +0100
+Message-ID: <20261205153625.21329-8-olivier@mgcrea.io>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261205153625.21329-1-olivier@mgcrea.io>
 References: <20261205153625.21329-1-olivier@mgcrea.io>
@@ -109,28 +104,309 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The AXP2101's charger is programmed from the monitored battery and its
-registers differ from the other models', so it gets its own compatible.
+Program the AXP2101's charger from the monitored battery: the end of
+charge voltage (CV_CHG_SET, 4.0 to 4.4 V), the constant charge current
+(ICC_CHG_SET, 25 mA steps to 200 mA then 100 mA steps to 1 A), and the
+termination and precharge currents (25 mA steps to 200 mA). Report
+whether the battery is present, the charge state (precharge, constant
+current or constant voltage charging, done, or by the current direction)
+and the settings.
+
+The supply is read-only and reports no capacity: the AXP2101's own fuel
+gauge needs a battery model, and the HiBy R1 uses a CW2015 for that.
+
+Tested on a HiBy R1: the charger registers read back as the stock
+firmware's values after boot, and the status is Full on USB,
+Discharging unplugged and Charging after a replug.
 
 Signed-off-by: Olivier Louvignes <olivier@mgcrea.io>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Acked-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- .../power/supply/x-powers,axp20x-battery-power-supply.yaml       | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/power/supply/axp20x_battery.c | 222 ++++++++++++++++++++++++++
+ 1 file changed, 222 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-battery-power-supply.yaml b/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-battery-power-supply.yaml
-index a90d558e7..6a0a0c3f0 100644
---- a/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-battery-power-supply.yaml
-+++ b/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-battery-power-supply.yaml
-@@ -21,6 +21,7 @@ properties:
-       - const: x-powers,axp209-battery-power-supply
-       - const: x-powers,axp221-battery-power-supply
-       - const: x-powers,axp717-battery-power-supply
-+      - const: x-powers,axp2101-battery-power-supply
-       - items:
-           - const: x-powers,axp803-battery-power-supply
-           - const: x-powers,axp813-battery-power-supply
+diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply/axp20x_battery.c
+index 4af1a209c..9a4568b14 100644
+--- a/drivers/power/supply/axp20x_battery.c
++++ b/drivers/power/supply/axp20x_battery.c
+@@ -91,6 +91,27 @@
+ 
+ #define AXP717_TS_PIN_DISABLE		BIT(4)
+ 
++#define AXP2101_PWR_OP_BATT_PRESENT	BIT(3)
++#define AXP2101_PWR_STATUS_MASK		GENMASK(6, 5)
++#define AXP2101_PWR_STATUS_BAT_STANDBY	0
++#define AXP2101_PWR_STATUS_BAT_CHRG	1
++#define AXP2101_PWR_STATUS_BAT_DISCHRG	2
++#define AXP2101_CHRG_STATE_MASK		GENMASK(2, 0)
++#define AXP2101_CHRG_STATE_TRICKLE	0
++#define AXP2101_CHRG_STATE_PRECHARGE	1
++#define AXP2101_CHRG_STATE_CC		2
++#define AXP2101_CHRG_STATE_CV		3
++#define AXP2101_CHRG_STATE_DONE		4
++/* CV_CHG_SET: end of charge voltage selector, 1 to 5 for 4.0 to 4.4 V. */
++#define AXP2101_CHRG_CV_VOLT_MASK	GENMASK(2, 0)
++#define AXP2101_ICC_MASK		GENMASK(4, 0)
++#define AXP2101_ICC_MAX_SEL		16	/* 1 A; 17 to 31 are reserved */
++#define AXP2101_ITERM_MASK		GENMASK(3, 0)
++#define AXP2101_ITERM_ENABLE		BIT(4)
++#define AXP2101_IPRECHG_MASK		GENMASK(3, 0)
++#define AXP2101_CURRENT_STEP		25000
++#define AXP2101_ITERM_IPRECHG_MAX_SEL	8	/* 200 mA; 9 to 15 are reserved */
++
+ struct axp20x_batt_ps;
+ 
+ struct axp_data {
+@@ -213,6 +234,44 @@ static int axp717_battery_get_max_voltage(struct axp20x_batt_ps *axp20x_batt,
+ 	}
+ }
+ 
++/* End of charge voltages of CV_CHG_SET selectors 0 to 7; 0, 6 and 7 are reserved. */
++static const int axp2101_cv_uv[] = {
++	0, 4000000, 4100000, 4200000, 4350000, 4400000, 0, 0,
++};
++
++static int axp2101_battery_get_max_voltage(struct axp20x_batt_ps *axp20x_batt,
++					   int *val)
++{
++	int ret, reg;
++
++	ret = regmap_read(axp20x_batt->regmap, AXP2101_CV_CHG_SET, &reg);
++	if (ret)
++		return ret;
++
++	*val = axp2101_cv_uv[reg & AXP2101_CHRG_CV_VOLT_MASK];
++	return *val ? 0 : -EINVAL;
++}
++
++static int axp2101_battery_set_max_voltage(struct axp20x_batt_ps *axp20x_batt,
++					   int val)
++{
++	int sel;
++
++	for (sel = 0; sel < ARRAY_SIZE(axp2101_cv_uv); sel++)
++		if (axp2101_cv_uv[sel] && axp2101_cv_uv[sel] == val)
++			return regmap_update_bits(axp20x_batt->regmap,
++						  AXP2101_CV_CHG_SET,
++						  AXP2101_CHRG_CV_VOLT_MASK, sel);
++
++	return -EINVAL;
++}
++
++/* CONSTANT_CHARGE_CURRENT: 25 mA steps up to 200 mA, then 100 mA steps. */
++static int axp2101_ccc_from_sel(unsigned int sel)
++{
++	return sel <= 8 ? sel * 25000 : 200000 + (sel - 8) * 100000;
++}
++
+ static int axp813_battery_get_max_voltage(struct axp20x_batt_ps *axp20x_batt,
+ 					  int *val)
+ {
+@@ -425,6 +484,89 @@ static int axp20x_battery_get_prop(struct power_supply *psy,
+ 	return 0;
+ }
+ 
++static int axp2101_battery_get_prop(struct power_supply *psy,
++				    enum power_supply_property psp,
++				    union power_supply_propval *val)
++{
++	struct axp20x_batt_ps *axp20x_batt = power_supply_get_drvdata(psy);
++	int ret, reg;
++
++	switch (psp) {
++	case POWER_SUPPLY_PROP_PRESENT:
++	case POWER_SUPPLY_PROP_ONLINE:
++		ret = regmap_read(axp20x_batt->regmap, AXP2101_PMU_STATUS_1,
++				  &reg);
++		if (ret)
++			return ret;
++
++		val->intval = !!(reg & AXP2101_PWR_OP_BATT_PRESENT);
++		return 0;
++
++	case POWER_SUPPLY_PROP_STATUS:
++		ret = regmap_read(axp20x_batt->regmap, AXP2101_PMU_STATUS_2,
++				  &reg);
++		if (ret)
++			return ret;
++
++		switch (FIELD_GET(AXP2101_CHRG_STATE_MASK, reg)) {
++		case AXP2101_CHRG_STATE_PRECHARGE:
++		case AXP2101_CHRG_STATE_CC:
++		case AXP2101_CHRG_STATE_CV:
++			val->intval = POWER_SUPPLY_STATUS_CHARGING;
++			return 0;
++		case AXP2101_CHRG_STATE_DONE:
++			val->intval = POWER_SUPPLY_STATUS_FULL;
++			return 0;
++		}
++
++		/* Trickle charging or not charging: by the current direction. */
++		switch (FIELD_GET(AXP2101_PWR_STATUS_MASK, reg)) {
++		case AXP2101_PWR_STATUS_BAT_STANDBY:
++			val->intval = POWER_SUPPLY_STATUS_NOT_CHARGING;
++			return 0;
++		case AXP2101_PWR_STATUS_BAT_CHRG:
++			val->intval = POWER_SUPPLY_STATUS_CHARGING;
++			return 0;
++		case AXP2101_PWR_STATUS_BAT_DISCHRG:
++			val->intval = POWER_SUPPLY_STATUS_DISCHARGING;
++			return 0;
++		default:
++			val->intval = POWER_SUPPLY_STATUS_UNKNOWN;
++			return 0;
++		}
++
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX:
++		ret = regmap_read(axp20x_batt->regmap, AXP2101_ICC_CHG_SET,
++				  &reg);
++		if (ret)
++			return ret;
++
++		val->intval = axp2101_ccc_from_sel(FIELD_GET(AXP2101_ICC_MASK,
++							     reg));
++		return 0;
++
++	case POWER_SUPPLY_PROP_VOLTAGE_MAX:
++		return axp2101_battery_get_max_voltage(axp20x_batt,
++						       &val->intval);
++
++	case POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT:
++		ret = regmap_read(axp20x_batt->regmap, AXP2101_ITERM_CHG_SET,
++				  &reg);
++		if (ret)
++			return ret;
++
++		if (!(reg & AXP2101_ITERM_ENABLE))
++			val->intval = 0;
++		else
++			val->intval = FIELD_GET(AXP2101_ITERM_MASK, reg) *
++				      AXP2101_CURRENT_STEP;
++		return 0;
++
++	default:
++		return -EINVAL;
++	}
++}
++
+ static int axp717_battery_get_prop(struct power_supply *psy,
+ 				   enum power_supply_property psp,
+ 				   union power_supply_propval *val)
+@@ -852,6 +994,15 @@ static enum power_supply_property axp20x_battery_props[] = {
+ 	POWER_SUPPLY_PROP_CAPACITY,
+ };
+ 
++static enum power_supply_property axp2101_battery_props[] = {
++	POWER_SUPPLY_PROP_PRESENT,
++	POWER_SUPPLY_PROP_ONLINE,
++	POWER_SUPPLY_PROP_STATUS,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX,
++	POWER_SUPPLY_PROP_VOLTAGE_MAX,
++	POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT,
++};
++
+ static enum power_supply_property axp717_battery_props[] = {
+ 	POWER_SUPPLY_PROP_PRESENT,
+ 	POWER_SUPPLY_PROP_ONLINE,
+@@ -895,6 +1046,15 @@ static const struct power_supply_desc axp209_batt_ps_desc = {
+ 	.set_property = axp20x_battery_set_prop,
+ };
+ 
++/* Read-only: the charge settings come from the monitored battery. */
++static const struct power_supply_desc axp2101_batt_ps_desc = {
++	.name = "axp20x-battery",
++	.type = POWER_SUPPLY_TYPE_BATTERY,
++	.properties = axp2101_battery_props,
++	.num_properties = ARRAY_SIZE(axp2101_battery_props),
++	.get_property = axp2101_battery_get_prop,
++};
++
+ static const struct power_supply_desc axp717_batt_ps_desc = {
+ 	.name = "axp20x-battery",
+ 	.type = POWER_SUPPLY_TYPE_BATTERY,
+@@ -978,6 +1138,57 @@ static void axp209_set_battery_info(struct platform_device *pdev,
+ 	}
+ }
+ 
++static int axp2101_bat_cfg_iio_channels(struct platform_device *pdev,
++					struct axp20x_batt_ps *axp_batt)
++{
++	return 0;
++}
++
++/*
++ * Programs the charger from the monitored battery: end of charge voltage,
++ * constant charge current, termination and precharge currents. What the
++ * battery doesn't give is left as it is.
++ */
++static void axp2101_set_battery_info(struct platform_device *pdev,
++				     struct axp20x_batt_ps *axp_batt,
++				     struct power_supply_battery_info *info)
++{
++	int cv = info->constant_charge_voltage_max_uv;
++	int ccc = info->constant_charge_current_max_ua;
++	int iterm = info->charge_term_current_ua;
++	int iprechg = info->precharge_current_ua;
++	unsigned int sel;
++
++	if (cv > 0 && axp2101_battery_set_max_voltage(axp_batt, cv))
++		dev_err(&pdev->dev, "unsupported charge voltage %d uV\n", cv);
++
++	if (ccc > 0) {
++		if (ccc <= 200000)
++			sel = ccc / AXP2101_CURRENT_STEP;
++		else
++			sel = min((ccc - 200000) / 100000 + 8,
++				  AXP2101_ICC_MAX_SEL);
++		axp_batt->max_ccc = axp2101_ccc_from_sel(sel);
++		regmap_update_bits(axp_batt->regmap, AXP2101_ICC_CHG_SET,
++				   AXP2101_ICC_MASK, sel);
++	}
++
++	if (iterm > 0) {
++		sel = min(iterm / AXP2101_CURRENT_STEP,
++			  AXP2101_ITERM_IPRECHG_MAX_SEL);
++		regmap_update_bits(axp_batt->regmap, AXP2101_ITERM_CHG_SET,
++				   AXP2101_ITERM_MASK | AXP2101_ITERM_ENABLE,
++				   sel | AXP2101_ITERM_ENABLE);
++	}
++
++	if (iprechg > 0) {
++		sel = min(iprechg / AXP2101_CURRENT_STEP,
++			  AXP2101_ITERM_IPRECHG_MAX_SEL);
++		regmap_update_bits(axp_batt->regmap, AXP2101_IPRECHG_SET,
++				   AXP2101_IPRECHG_MASK, sel);
++	}
++}
++
+ static void axp717_set_battery_info(struct platform_device *pdev,
+ 				    struct axp20x_batt_ps *axp_batt,
+ 				    struct power_supply_battery_info *info)
+@@ -1047,6 +1258,14 @@ static const struct axp_data axp221_data = {
+ 	.set_bat_info = axp209_set_battery_info,
+ };
+ 
++static const struct axp_data axp2101_data = {
++	.bat_ps_desc = &axp2101_batt_ps_desc,
++	.get_max_voltage = axp2101_battery_get_max_voltage,
++	.set_max_voltage = axp2101_battery_set_max_voltage,
++	.cfg_iio_chan = axp2101_bat_cfg_iio_channels,
++	.set_bat_info = axp2101_set_battery_info,
++};
++
+ static const struct axp_data axp717_data = {
+ 	.ccc_scale = 64000,
+ 	.ccc_offset = 0,
+@@ -1082,6 +1301,9 @@ static const struct of_device_id axp20x_battery_ps_id[] = {
+ 	}, {
+ 		.compatible = "x-powers,axp717-battery-power-supply",
+ 		.data = (void *)&axp717_data,
++	}, {
++		.compatible = "x-powers,axp2101-battery-power-supply",
++		.data = (void *)&axp2101_data,
+ 	}, {
+ 		.compatible = "x-powers,axp813-battery-power-supply",
+ 		.data = (void *)&axp813_data,
 -- 
 2.39.5
 
