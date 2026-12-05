@@ -1,97 +1,155 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.17
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796447939;
-	b=fHxxpzyHZiJy6nOvT6/dfp5iUbmIK7RPerSCf6YZLSZE7LfrVlS5QaXaM63Y27NSzf8V
-	 3FCGZQR1D6Mykbh0CTSl/rrETnqDPASmQlSdlPM+7EPtD+wFwuzTaqvGdzbD0karbwjtV
-	 Q8rXVhA0Y1Pca4dNRl7h4ZocOT4QdZHZlHzj5f+nHKZ4s9I2BHGacqOe1DroHxVyW4t+Q
-	 dsmWBh4RRkKmLPK6Jcv5dkhD6TLRKSBSt7637YEbXQWifSZ7nJ3bSe9U9qNEPlWwdDr1d
-	 //NA2KVlSlq5RplL5xq7dZdDplyFNy7PyyZjvJdGNryp3tXfLbKiZbc3JUcZzMnt9Pw==
+	t=1796448039;
+	b=T/8RKs+mtQgQT2pyQxpu+ETL5CTnDKqHA0jZCImMrYUEkIwCsKZVkgwGgIuwXTR21J8s
+	 RMy5ROX/xs4wzjCmMA7J1ExTRhOKT+eklKq1OnnM3w424aQcohEgtVoEMOjtpwevDesSZ
+	 Gj3yXqAYQao/4m/GaewF2pxs6oocZ7Jui92kpdJsM6AeuwlAKZA1gm1zrSrJly3jAwcj3
+	 hYrdM0YnwR80nizr9UTBXNZrHLJDHJ5TGL5Rp12F5aT2ESCVtemPedjAr45thc6knSGGc
+	 EycvbbqcBDELRCkeFyErAemrP6sQ1kuJdFqOHAzWnLlfInLqQpJrf3Mj1upF+c4B5wg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796447939;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=x0Me8JZ8P6syWheHtPSbuuLxwgvbiy0VQHXlvPM24Tw=;
-	b=yHE+JZOXXkf5WD7JWdF6UPvdURqcG21zgyq1Oh4pDEt+vv2053zqz7j4sb757Ze9mHuz
-	 1YumlOrlzYBLplTYd6ff5JsTQK0Av3PlqHzMzkyWk3N15pE1vUvdJyXwVVD3nBmDP+K9A
-	 40iykXuI6t1qo+Yty8rvarZ+/AdnzcRFidtp6eDeHrGb9cslT+PdNHgnbxHy8cTF/SsOj
-	 Qa1ELhII9LEqQPJvOXko8701QY1Y+wN5nOaQBPOJl8IbAD/J2Pxl8IgCAqwVEDprcZ5aC
-	 hn1VpwsdSOqvFoxr7yNIhxU0TuZPNIdKbIDi3NgY0dLhutLLHqJyCZ9fNRm05qf02Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796448039;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DwMPQB0kxZMJ1LlO6a6jgZuUZg/UZribeL1EJm68Qxw=;
+	b=WTcovGUagXJxqgrEmcW9iUBKkcraqeUQmm9JaNEZPjRVKovsSGlZAWhwL3bMb2HRhK1W
+	 199uamRv3UKzGe8T0/U9l4PTpMD4eGCZgmvXAkqEEkkRSSEHqBpK2XKyVl3AmviMHd2K3
+	 EsTVwdJJ/DpuVbUqQcKgNR8k/WwPviV2T61DVRzwgJRuAvfGhE6UhVWu1udxa0bRDzAWB
+	 HX52BfZeHu9moaTHjx4RWjnpU8dsoLwq4ASaPO2Cdn0chVyuW34q6qYjB6vUMwA/mgJie
+	 m2kp4ybxN5ppWJTar73MVC5BCsVx2xT7UCJw2fKgJ2nt/+GlOwRaOruqEO8mh+fNvuw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1BiXdfd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=TkEbHR8V;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.17
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010017.outbound.protection.outlook.com [52.103.43.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1B5606A32D
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 05:18:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D1B5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BF4606A322;
+	Sat,  5 Dec 2026 05:20:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1BF4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1BiXdfd
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c4d581da0aaso221098166b.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 21:18:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796447938; cv=none;
-        d=google.com; s=arc-20260327;
-        b=j4jHswV+Gu44LsgQsREukzhAqQrtvkY1ZYf9xDv4kmr1V7z8rLGJ1mvyGAsRU1zFgY
-         3sA1Sf0t7r9svPei+Wz1jAS0IT8RDbDhl1wReb6L+6Cc/dKpg+pyKt0P3iRq7Jx6GzRw
-         ko+tLhtIiZoMRdf070nRoPCWHPj2vnVgKx0gL1NLZud9zrFASvOe+DlUI0/HwfbWOdxQ
-         iDwHOAFyQc+lHJwAgVyxGewglBaXWttRXCkjJGqasZLoibeUKQxiJ60j3upR1BW71rxZ
-         1T7oqXF1yrQDDn4XAUcwXrp71qQHQzf9GVug6a69nIvScGEq97YRaBayoJWgQJcWcgZA
-         /h4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=x0Me8JZ8P6syWheHtPSbuuLxwgvbiy0VQHXlvPM24Tw=;
-        fh=QvJKItMa6Orj2vjGjQiiSRD8kzLcME+JlOatPuWf3H0=;
-        b=egn8txVByuhj6QkFRjEW9c7TSxmHYrSdnR5YkjfpVCiJ42CJgAx1wl4Co+9gASbdJy
-         rhaXFnEG3mwN1m1ltvn7hNNrJdpgO2zBvGaphudE/0C02ZQZ08z+OuVSuigqbIRvDYvI
-         /glVni20QzEZhU47era5RT/F2m2a7AWLsnTA4bgq82RWeVR6Xqk+EOBWdKrT8lWaANge
-         OY+zaQv4w+JmMbnCyfbtoj9DQl8jrvt3A3jhdQGFN49H5cHVHh6116U8runGL7g/UGoF
-         EETKJBwr5xAzmVisMzUSFB+uN2igsSanHgS9zrh35w2kNYnTincGmo32eHtb84oXxbj+
-         bXQQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796447938; x=1797052738; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x0Me8JZ8P6syWheHtPSbuuLxwgvbiy0VQHXlvPM24Tw=;
-        b=k1BiXdfdHwTNE98W0PwZfNjyGKzXnF3oBTPGs8mRcJNAZJNpBTVC5nnWD1YYxfv3ZW
-         YOyRzoKZ+Ho50aMWaFDLUH7qLcxHE3sfOtPmwX6XrNSolTPo5Mu+cTtYcAFbwnKJbYGp
-         RitmTQg/b7IIYN28xtssKpu1qrphfq28H0kjtLLrHzjKZAYKyGbXaFNEwPN2Gcyt3dx3
-         ZMn1Wh4uh2zOtwUrmZSd6TeFcM8eHB5ECQbmS11HBPSQqEgjKkHeZ3dM91QzS+JtWebm
-         Tlxlu0FBd1uT7So6LQXmusG+bsWYwJugJWgsVaWR7XR7xT+3apZZyGk+92axYkp6t/80
-         Fx/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796447938; x=1797052738;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=x0Me8JZ8P6syWheHtPSbuuLxwgvbiy0VQHXlvPM24Tw=;
-        b=BysqE9j/o7bG3n42TqSUqs93wA4crDSjj0zXVK9XJGWrGgnTY6RZX6qS1mRzUwV8fp
-         /d6kcGrJn7eEDMek8pfJr6EsJeTen37NAgFxk5+aG0pGgrdd+KsVGeca+oE8FTyHsDO1
-         OhWiARAO0MByqcVqQkLInXm1NjY8wy9wbxjE9WPijK/Nqkx5zlJuLUHB3cHAU8zHMUtE
-         o+lCEBy8i2r/e6AhdKI5Tc3/bH5AOFIhx/Zr9AQ3AFLo6HKl3HB+HDrK6TfybG/fUWuM
-         FJpMjF9MHSoz5khQ7eeQ3r3BwvTawrVWoWp5dxtNdrDBIlyQzf/IB1HcE5XxXpFfV+HM
-         jmTA==
-X-Forwarded-Encrypted: i=1; AL+hErEBUYvGdIMm4gN2LKC2iQnikHk0YNcnQYQyTHBcIBpDawG47VRvyzQpwRUeBe5X9GVKwfqzMulmMtc4crc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++sVrbNrtabuMDYpMywKh7g5qTcf+ZYQNiiUoosoKxxRpJO3bX
-	JVPxwKBYNgFR5G3qEtKoUJN45GdSRVGCnLzekwHg854ErVc46p4UGjBQsWbzw9RXdlq6wQshqSM
-	q0dO9YlYR4WsSNnLcDVF5UVBQTLk7UYc=
-X-Gm-Gg: AZFdTZfRlEbrhh3FoMTLp7aG4QnWpXG9w9OBmNwh4gGBlds6nj3rvER62RZP4iZ9+2p
-	w7xwmMqVhBHunJ/bq8hMvQP5jfapampH24G4hTwtgcnsnr9T7f57IhiYGFA4cOxEqzR6ipaE6JT
-	M+bjFfTMJJDCUcBSbA19hubg0uWsotwIE7a6UCXICVRIroKNiV4mZF9rlRh8zRlD3UuM1gmB9IC
-	9NRdD/VHmlKjXA9K0lxv7WUjT9RxImwy8nUOIBNXJt1LToxOOjsWh3EJzki8n993jp8/qoL2PKe
-	b+53BbjgGyIrw/Htv5hFRwlvLqPopSbR3ThcyHkNNzZmtavqwv7K10PoiiRlj6Ynd0O8ZzjJBnH
-	zTDON4ppKRKFu0b2ZHhh909MY2K125tYnEbzNImg=
-X-Received: by 2002:a17:907:5c2:b0:c4c:d6a3:f4bb with SMTP id
- a640c23a62f3a-c52621cb988mr282716766b.10.1796447937332; Fri, 04 Dec 2026
- 21:18:57 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=TkEbHR8V
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bVAA4QSOfL47EjtKimAJpIKvCgepzi+QOlY3S4dYYaRgduL7auBWoOK02rhvaFrE92axzAiKPcraRXvTvDDBmo3n7VmCgFnv9kJFP6bQQ6Sw3Ti+cPu/9CR4eyRttk7ZAqpQzqL6q1G12+mWneJWXoundEVSANzwKlU0zpcUVMvQU0kFYrpSUHmfzwZGSeRKUAnOtq+xfP1jrWH7vgg5byGYs7KIhtGsx/lh6eG2cK5F5IWVFvSrWh9EO0XuMrC3x6l0x6utkJkvoc7EOEgOVXZ1qrJIG3ak8W2ONwUJRSmUZXVvPHcf4k6yRQ6h5y+vBaqeHe30Vp8XtDJ4luReqQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DwMPQB0kxZMJ1LlO6a6jgZuUZg/UZribeL1EJm68Qxw=;
+ b=QTIrSfOmpLSBZ0USigLXH0oImxaEL4HK4AfaizgDNEHqgNu9ubnRNbMy7PTECWWeFAC8f17WAGDl9TMWZ6O9p4NXVhGFd0vUA3VOer8KB/873hccJg98BG/Z0U/Ud1VHU5xmu1ujgqgqXSiCcEH81MPA3NzRw8+vo0TQzIzhTUN7TzVDZbsSaYHW8GfYLI9JWoHk+kmJk/ohBhZaGRUu7EWCRALi1l1YdrshjQx0+uHt3bkKLfZ1ZmvRkxIZU75FnhgA7NrmCCmmoyjJssc6kPsMSaJDZ8YRDmogo0FkWa/DNe9Kk+6SwbKWV+203i8O0MyY5FqQJ6quNJ+271nZDw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DwMPQB0kxZMJ1LlO6a6jgZuUZg/UZribeL1EJm68Qxw=;
+ b=TkEbHR8VIX/l9YN6Y87NmQCiFFHcdz6XilvwhQeg3jZn+7EwDEHfzjW7oRV23AP0r/6OFsdCdkMYKmiGpld+wlF9JubrTFd0xd3LYQEM1J3Lxfx7FQWh8zoif0q+imYIA+Jsy4GFWfiaCqhu9tyCjvQ76Vonl0vChVONcN4o1fTj++Wo0+QGzHftSJl2oQgNNiE/l9OyoUi4jM2FoQtQ/ukY0AKn0U0h0p5bVpm7DCxnUpEIiYN7fBkk7e1+8Q3lW9AyOl4kvcI+R+iufviy9qLyXU9AEUUha+ze8I+vdFHUOUo2NCg/qi15uWlV0s1hwgbjjECvdH0DkCyWfiOtsQ==
+Received: from TYCPR01MB11607.jpnprd01.prod.outlook.com
+ (2603:1096:400:37f::12) by TYRPR01MB12806.jpnprd01.prod.outlook.com
+ (2603:1096:405:1b3::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 05:20:35 +0000
+Received: from TYCPR01MB11607.jpnprd01.prod.outlook.com
+ ([fe80::def3:5bc0:3bf5:6e64]) by TYCPR01MB11607.jpnprd01.prod.outlook.com
+ ([fe80::def3:5bc0:3bf5:6e64%3]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
+ 05:20:35 +0000
+From: Zou Jianqiang <jq.zou@outlook.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+CC: "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"byu@xidian.edu.cn" <byu@xidian.edu.cn>, "25181214217@stu.xidian.edu.cn"
+	<25181214217@stu.xidian.edu.cn>
+Subject: [PATCH] media: dm1105: guard zero-length I2C writes
+Thread-Topic: [PATCH] media: dm1105: guard zero-length I2C writes
+Thread-Index: AQHdhHhbJVLAenZ9r0WdAdKQuFQOHQ==
+Date: Sat, 5 Dec 2026 05:20:35 +0000
+Message-ID: <20261205051421.22330-1-jq.zou@outlook.com>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYCPR01MB11607:EE_|TYRPR01MB12806:EE_
+x-ms-office365-filtering-correlation-id: 53c0e505-7a4c-494a-a13f-08df528f7dfd
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|5062599005|51005399006|15080799012|24021099003|12121999013|19110799012|8060799015|38102599003|25010399006|8062599012|31061999003|26104999009|102099032|3412199025|440099028|40105399003;
+x-microsoft-antispam-message-info:
+ =?utf-8?B?WWtvNG1MU2paNmNmT1RSbUtqZHhEeEhqNGFZcmQrTEdMcVlJYkVIeGRnYm5m?=
+ =?utf-8?B?ZmdnRXFZc090bHBPK0VYNEN6WUFxV1NCZTR4L3lhU0FTYkNiUG9RMmc0VHo0?=
+ =?utf-8?B?cWNzUStsQTJ0N29WR1BJbHBhdnNuYVFKTjkxMkhyQkdVMTY1dGFRb09OMWlx?=
+ =?utf-8?B?TnBEZk5Fd2pRM2hVU1pldlorV3NoK2h6bnNPU21LWE5OaGZSQURNQ2pOcnhX?=
+ =?utf-8?B?cHNsY1NSa04xbEE0bVZOeG8xTGtBdjUwYUtnTEZHbVM0bFh4NlA2a3NkNzVx?=
+ =?utf-8?B?Z1VSNHFmVC9TOXJTZ1k3WVZOSmppYVJuRFZpeUgrUjg0WUE5ZDJRVUcwRnQy?=
+ =?utf-8?B?UDl3eDNkL3BUTEdMY0ZFeU9senUwR2psaEhzeG8wVVA4ellPaXNsQm1iOFE2?=
+ =?utf-8?B?VlptbWZQMHIybWxnYmo5UUx3Qk5JNUVMSDVMaXo5RjUwYXQrY0ZOSmVGTzM1?=
+ =?utf-8?B?Z2x5UktvSTNyQUN3Y0V0OC9lTVB2WStPdTNTcTVkUGluMDlqMkt3TDZ6N29z?=
+ =?utf-8?B?dXlLVmlIYXhERXZJTXoraWpIUGs2VzU0RWZWVGhBdXBlKy91djdlQS9kS1Vj?=
+ =?utf-8?B?WThBRUpROXVrNW5vQ2JuT05hWXcvankveExYRWdvZHU3TlZnRC9jS05qTU9v?=
+ =?utf-8?B?NWd6TjRaQzk4ZWY4VERYb0c3ZHdhTGdCODl5aS9PeXE4aXdKdS9ZVnltbnZI?=
+ =?utf-8?B?MGtjVXBSMU1DQVBOR2w5TnJtYXRGNEZKZkxQWGxhQ1Fpa3dnMkJLbWs3aHMv?=
+ =?utf-8?B?cmEzbTJXRjhkR0VOVUtoVDhwU1p0ZXpuaWpWVE9aVXROYUppQThPY1BnOVVC?=
+ =?utf-8?B?eUdBekx0a1F3cFBsYy9XckltYXpnZm5VYTgzVkNYR2hPeG1DZUhGOFZIb3kz?=
+ =?utf-8?B?LzZXK2g1QnBTbmdTaHVWcXVhVVpTQ0VGdWREKzdQZUsxeFhvcnhEemdZQzMr?=
+ =?utf-8?B?ajQ4T2c0VlpjV2FJK0xkeEVGc1dCdGROVXBhcDdCY3kyejRJMExlMDJ1YTgv?=
+ =?utf-8?B?WGEvc1dDWGIxK0dDMGVXbDVUM2lqN2xSK25GbUtRVE9udmFRcTlWYjg5UENo?=
+ =?utf-8?B?WVN6RDVVcFVpL1Q0YU9CemUvTkJoVEtTZGVHOFAydUdWUzFhZWFmQXo1TXA4?=
+ =?utf-8?B?cnE3YlFqbjV3NTJCTFhTY0tkajFmdW9OcXE0ZU50RG0velBTNFVYcmY2SnQ1?=
+ =?utf-8?B?b2lpZEFqV2diVHJvd3MzOXMrOU8zd3JEb0YyZktzMHgxb1A1dkVKd3UwNFhC?=
+ =?utf-8?B?eERxNU5odEVkcHhzcGtnMCtNZW5rODRnOHRjUDBnRWtuZEw5U3dDSzZyODFn?=
+ =?utf-8?B?OHMzUERVanoxT1pyOTlKcW0xTW9HY21vOUpyRXBxTVVxUEM0cWRaNE93MnI5?=
+ =?utf-8?B?SEVPSlh4VmdYSkE9PQ==?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?U2tOVVhBK2oyTW10QS9RWE5CZi9IYlVUdGRKc3Z1akhFZjR6MmZOS2ZQMVF2?=
+ =?utf-8?B?TTl4b3ZyZXUwNW43ZDRNZW56c3hCbW1oQXJaWDBzZjRxdEx6ZlA1WlFIUGVw?=
+ =?utf-8?B?a3lPMENtbVRkR3pSVjluSDhzUkRLMWZYb3lwQkU0cklsTFJLMzd3NFEyY0RC?=
+ =?utf-8?B?UEVOcDBxMFZiRjBRWHdTS2pPWkRxa3ErSXo3dDVSSTJsWUVSNTJMdWxkMXRW?=
+ =?utf-8?B?NHQrUHN3ayttcXhPR2ZIT0h4dXlHcncwOVZpdU1NK1F2UCs4RUtGTEdKL3p6?=
+ =?utf-8?B?YlkrNFFwVk5qaVJkRkVFZVduemtLUjJYcm1QRVN4Zm9DM2JxK3k3akRrNUtU?=
+ =?utf-8?B?NGNjSWFsdk9WeGFKR1ZNekRxbGxmNjRBK0hmQVBLSkh3a1pnUWVCb01wS2hY?=
+ =?utf-8?B?TSswK2JCN3FPUUc2MEVmckpDbWY3YzUzdldGNkJURXV0WS8rUjdjNGpsT2hI?=
+ =?utf-8?B?ZG5NNTBNQ3FmK1NUaitDZDUxZHhzQ004VW5HdlZkU1pIMzl4UE9FT25idjls?=
+ =?utf-8?B?T1FnbWkwOXZST01pZHhSOGMxYWVtWkt5VzBUSml4VEIxUEpQKzlzcDA0Nys2?=
+ =?utf-8?B?TjRHQ08rcVk2ei9BVTJlVFBhYnBIUWNIdklNMzVtQU9LdXdoVGVPMnFWb0h2?=
+ =?utf-8?B?cFV1Z0ZvWDNlQllNL2lISENOWHhiVXcvQjdEek9sZFNRSGI1NTJUUmFib2Fp?=
+ =?utf-8?B?RFNOMUZDMFZTdmVFR1NBanBRYnRMeUhkaUdxRTdiOHRCMk5zSWV5aitOUlI4?=
+ =?utf-8?B?SUhrUGFIcVFCR1Qzdm1Db1dTb3pjYWZVU0tDUXdtK0ZxaEgxVkx6MGszaGUv?=
+ =?utf-8?B?ajdncGJwdTR5a3pqWFlHdlZ5OWZJVmgweHIyVFgvWktoYm5Sb2FBUE9FVnF2?=
+ =?utf-8?B?RmdNbEtpQnozcSt5dTJLcG1GUjdDT3pGR0JEVkI4ZjIwRy8vK0xUNUVzQXY5?=
+ =?utf-8?B?NXZaRmJoUGQwMjJnbGRoWXJSVTdaL0QrM1c3NXBxa0twWllNWDlOM1pXbTRi?=
+ =?utf-8?B?REdMT3p5bjJIOENDQ2RYWVRaYTFlZFo4V1cyVzBES2VoZjcvclJ6V1lqY3lx?=
+ =?utf-8?B?MVh5UlFZcjVZMWhOMXpIb2d6YlN5WVpmc2dMalpmdTl6STlEV3grWEFRYy9K?=
+ =?utf-8?B?VmV6QktuRHZnbytlOWkrQXY3M0loeExxVWovVmVQc2YwZmJpaVF4YlEwbTBq?=
+ =?utf-8?B?SjI2dm9iajdpRWdjODYwOXk0aS9xeHhmakxETE9WbWFMTEhPelhJaTVHdWhq?=
+ =?utf-8?B?cC9qNGRHbTYzc0RubDNMQWh4cXUvSzBSdXltZlZKSGh3L3o2R2RMdUE4NHZG?=
+ =?utf-8?B?WnFpZkdrWXQ5d0dVWDY2UVdWZDJjQ2pVNzgzUWVYQ1NNeFpXelRQK1FiKyt5?=
+ =?utf-8?B?RW9qMi9BczVrUzVlVE0rOUUrZ1h0NTVFajNwYUJkUW8yRC95VVNqQ1Mvc0tY?=
+ =?utf-8?B?WitwUjh1SHh6WWNyK0pua1dOSFFBbkZqMWt1Wmg4NElNVDIzOEF0TyszMzZq?=
+ =?utf-8?B?dE9CaWdDYzJDVVdTejQydTlpUFpyaVV2K2JTVjR0U21DOEZLTGpqMFd1QTg4?=
+ =?utf-8?B?YTBqM1g5RFdmaXJHR2lSc0VVUnZ4TnA2Vi9qVUY4VnNYZTE0ZjI2UTlHUk1I?=
+ =?utf-8?B?TlE2ZjNKM3g5YnpEb1l3N2hveG44RG12WVJ3d3c1cS9PQnhGcnNVQUtmSmgr?=
+ =?utf-8?B?TldrKzVUdlVhbWpVUS9aRlFLKytOZ05Wbnk3MDFhSGhxSjNOUXF4L0NGdmhy?=
+ =?utf-8?B?WnRaWlRtbUIxdGp4aHk5NjUza3RyUUtIanBHb3RoSmwwa1pPeEd2NmVVVUth?=
+ =?utf-8?Q?paW9rTC4DVK+ojTk2NZgO76Txx2k6s21DcGEE=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,180 +159,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jiaming Zhang <r772577952@gmail.com>
-Date: Sat, 5 Dec 2026 13:18:21 +0800
-X-Gm-Features: Aa3M54rQZWAnixDUb48tQd3WLu5SLm7Z_ecACAA_BFCOor_ZcUOc6xnL6t6oSVE
-Message-ID: <CANypQFYgKv3Gs-sR1bO7W241rknGqx1byaP+sXQNiKMjQ6s=Sw@mail.gmail.com>
-Subject: [Linux Kernel Bug] INFO: task hung in lookup_open
-To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
-Cc: "Darrick J. Wong" <djwong@kernel.org>, Eric Sandeen <sandeen@redhat.com>, linux-kernel@vger.kernel.org, 
-	Jiaming Zhang <r772577952@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYCPR01MB11607.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 53c0e505-7a4c-494a-a13f-08df528f7dfd
+X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Dec 2026 05:20:35.7409
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB12806
 
-Hi Linux kernel developers and maintainers,
-
-We are writing to report a hung-task issue on the XFS subsystem,
-reproducible on the latest version of Linux (v7.4-rc5, commit
-fe6ff8d5d675).
-
-It is triggered by mounting a small-block XFS image whose journal is
-sized near the minimum log size (requiring CAP_SYS_ADMIN to mount) and
-calling setxattr() with a large extended attribute on a directory while
-concurrently opening a file inside it.  Below is the kernel report:
-
-INFO: task repro.out:9432 blocked for more than 15 seconds.
-      Not tainted 7.4.0-rc5 #62
-Call Trace:
- <TASK>
- __schedule+0x17c5/0x5b30 kernel/sched/core.c:7437
- schedule+0x165/0x2b0 kernel/sched/core.c:7529
- schedule_preempt_disabled+0x13/0x30 kernel/sched/core.c:7586
- rwsem_down_read_slowpath+0x708/0x9c0 kernel/locking/rwsem.c:1114
- down_read+0x97/0x320 kernel/locking/rwsem.c:1576
- inode_lock_shared include/linux/fs.h:1042 [inline]
- lookup_open+0x201/0x1760 fs/namei.c:4466
- path_openat+0x6cd/0x1f80 fs/namei.c:5013
- do_file_open+0x203/0x440 fs/namei.c:5045
- do_sys_openat2+0x107/0x1e0 fs/open.c:1443
- __x64_sys_openat+0x138/0x170 fs/open.c:1460
- do_syscall_64+0x17b/0x560 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
- </TASK>
-INFO: task repro.out:9442 blocked for more than 15 seconds.
-      Not tainted 7.4.0-rc5 #62
-Call Trace:
- <TASK>
- __schedule+0x17c5/0x5b30 kernel/sched/core.c:7437
- schedule+0x165/0x2b0 kernel/sched/core.c:7529
- xlog_grant_head_wait+0x443/0xa10 fs/xfs/xfs_log.c:217
- xlog_grant_head_check+0x289/0x420 fs/xfs/xfs_log.c:-1
- xfs_log_reserve+0x2bc/0x780 fs/xfs/xfs_log.c:387
- xfs_trans_reserve fs/xfs/xfs_trans.c:174 [inline]
- xfs_trans_alloc+0x29c/0x980 fs/xfs/xfs_trans.c:260
- xfs_trans_alloc_inode+0x13c/0x4a0 fs/xfs/xfs_trans.c:1088
- xfs_attr_set+0x808/0x13a0 fs/xfs/libxfs/xfs_attr.c:1183
- xfs_xattr_set+0x14d/0x250 fs/xfs/xfs_xattr.c:186
- __vfs_setxattr+0x43c/0x480 fs/xattr.c:223
- __vfs_setxattr_noperm+0x12d/0x660 fs/xattr.c:257
- vfs_setxattr+0x155/0x370 fs/xattr.c:344
- filename_setxattr+0x286/0x610 fs/xattr.c:690
- path_setxattrat+0x367/0x3b0 fs/xattr.c:734
- __x64_sys_setxattr+0xbc/0xe0 fs/xattr.c:764
- do_syscall_64+0x17b/0x560 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
- </TASK>
-
-Showing all locks held in the system:
-locks held by repro.out/9432: 2, last CPU#0:
- #0: ffff8880005c6478 (sb_writers#11){.+.+}-{0:0}, at:
-mnt_want_write+0x41/0x90 fs/namespace.c:531
- #1: ffff88802994d2d0
-(&inode->i_sb->s_type->i_mutex_dir_key){++++}-{4:4}, at:
-lookup_open+0x201/0x1760 fs/namei.c:4466
-locks held by repro.out/9442: 3, last CPU#1:
- #0: ffff8880005c6478 (sb_writers#11){.+.+}-{0:0}, at:
-mnt_want_write+0x41/0x90 fs/namespace.c:531
- #1: ffff88802994d2d0
-(&inode->i_sb->s_type->i_mutex_dir_key){++++}-{4:4}, at:
-vfs_setxattr+0x12e/0x370 fs/xattr.c:343
- #2: ffff8880005c6668 (sb_internal#2){.+.+}-{0:0}, at:
-xfs_trans_alloc+0xd7/0x980 fs/xfs/xfs_trans.c:258
-
-Following is the root cause analysis for this issue.  Note that the
-analysis was performed with the assistance of an LLM, and we have tried
-our best to ensure its accuracy.
-
-The hung-task triggers because lookup_open() is waiting for a shared
-lock on the directory's i_rwsem while a concurrent setxattr() on the
-same directory holds that i_rwsem exclusively.  The setxattr() task
-sleeps forever in xlog_grant_head_wait() to wait for XFS journal space.
-
-That sleep never finishes because its runtime log reservation disagrees
-with the mount-time minimum journal size check.  In XFS, small extended
-attributes fit in a logged btree leaf block, whereas large values live
-in separate remote blocks written synchronously to disk without being
-logged (unless experimental log-assisted xattrs are enabled).
-
-At mount time, xfs_log_calc_max_attrsetm_res() estimates the worst-case
-attribute log reservation based on the maximum local size and omits
-remote value blocks.  Meanwhile, at runtime, xfs_attr_calc_size() counts
-those remote blocks toward disk-space reservation, and
-xfs_attr_set_resv() reserves log space for every block in that total.
-
-On a small-block filesystem whose journal was sized near the mount-time
-minimum, charging per-block journal space against unlogged remote value
-blocks pushes the log reservation above the size of the entire journal.
-
-Since the journal cannot provide more space than its total size, log
-flushes cannot satisfy the reservation and xlog_grant_head_wait() never
-wakes up.  The setxattr() task sleeps uninterruptibly while holding
-i_rwsem and filesystem freeze protection, preventing directory access,
-freeze, and unmount, and triggering a hung-task report.
-
-To fix this issue, we can subtract the unlogged remote attribute value
-blocks in xfs_attr_set_resv() when log-assisted xattrs are not active,
-which keeps the disk block reservation unchanged while matching the
-mount-time log reservation model:
-
-diff --git a/fs/xfs/libxfs/xfs_attr.c b/fs/xfs/libxfs/xfs_attr.c
-index c4bb59633ce8..ef51158a1948 100644
---- a/fs/xfs/libxfs/xfs_attr.c
-+++ b/fs/xfs/libxfs/xfs_attr.c
-@@ -332,12 +332,19 @@ xfs_attr_set_resv(
-  const struct xfs_da_args *args)
- {
-  struct xfs_mount *mp = args->dp->i_mount;
-+ unsigned int nblks = args->total;
-  struct xfs_trans_res ret = {
-- .tr_logres = M_RES(mp)->tr_attrsetm.tr_logres +
--    M_RES(mp)->tr_attrsetrt.tr_logres * args->total,
-  .tr_logcount = XFS_ATTRSET_LOG_COUNT,
-  .tr_logflags = XFS_TRANS_PERM_LOG_RES,
-  };
-+ int local;
-+
-+ xfs_attr_leaf_newentsize(args, &local);
-+ if (!local && !(args->op_flags & XFS_DA_OP_LOGGED))
-+ nblks -= xfs_attr3_rmt_blocks(mp, args->valuelen);
-+
-+ ret.tr_logres = M_RES(mp)->tr_attrsetm.tr_logres +
-+ M_RES(mp)->tr_attrsetrt.tr_logres * nblks;
-
-  return ret;
- }
-diff --git a/fs/xfs/libxfs/xfs_attr_leaf.c b/fs/xfs/libxfs/xfs_attr_leaf.c
-index 82932b5c02fd..a0ef5c557ef2 100644
---- a/fs/xfs/libxfs/xfs_attr_leaf.c
-+++ b/fs/xfs/libxfs/xfs_attr_leaf.c
-@@ -2920,8 +2920,8 @@ xfs_attr_leaf_entsize(xfs_attr_leafblock_t
-*leaf, int index)
-  */
- int
- xfs_attr_leaf_newentsize(
-- struct xfs_da_args *args,
-- int *local)
-+ const struct xfs_da_args *args,
-+ int *local)
- {
-  int size;
-
-diff --git a/fs/xfs/libxfs/xfs_attr_leaf.h b/fs/xfs/libxfs/xfs_attr_leaf.h
-index 72639efe6ac3..b74fcf3a3041 100644
---- a/fs/xfs/libxfs/xfs_attr_leaf.h
-+++ b/fs/xfs/libxfs/xfs_attr_leaf.h
-@@ -100,7 +100,7 @@ void xfs_attr3_leaf_unbalance(struct xfs_da_state *state,
- xfs_dahash_t xfs_attr_leaf_lasthash(struct xfs_buf *bp, int *count);
- int xfs_attr_leaf_order(struct xfs_buf *leaf1_bp,
-    struct xfs_buf *leaf2_bp);
--int xfs_attr_leaf_newentsize(struct xfs_da_args *args, int *local);
-+int xfs_attr_leaf_newentsize(const struct xfs_da_args *args, int *local);
- int xfs_attr3_leaf_read(struct xfs_trans *tp, struct xfs_inode *dp,
-  xfs_ino_t owner, xfs_dablk_t bno, struct xfs_buf **bpp);
- void xfs_attr3_leaf_hdr_from_disk(struct xfs_da_geometry *geo,
-
-The kernel console output, kernel config, and C
-reproducer are available on Google Drive:
-https://drive.google.com/drive/folders/1nUNZj2FTnUvwAS8FkvgN8WdznOhC20S4?usp=sharing
-
-Best regards,
-Jiaming Zhang
+RnJvbTogSmlhbnFpYW5nIFpvdSA8anEuem91QG91dGxvb2suY29tPgoKZG0xMTA1X2kyY194ZmVy
+KCkgcmVhZHMgbXNnc1tpXS5idWZbMF0gYmVmb3JlIHZlcmlmeWluZyB0aGUgbWVzc2FnZQpsZW5n
+dGggdG8gc2VsZWN0IHRoZSBDWDI0MTE2IGZpcm13YXJlIHBhdGguIEEgemVyby1sZW5ndGggd3Jp
+dGUgY2FuCmNhcnJ5IFpFUk9fU0laRV9QVFIgZnJvbSBpMmMtZGV2LCBtYWtpbmcgdGhhdCByZWFk
+IGludmFsaWQuCgpDaGVjayB0aGUgbWVzc2FnZSBsZW5ndGggYmVmb3JlIGFjY2Vzc2luZyB0aGUg
+YnVmZmVyLiBUaGUgZ2VuZXJpYyB3cml0ZQpwYXRoIGFscmVhZHkgaGFuZGxlcyBhIHplcm8tbGVu
+Z3RoIG1lc3NhZ2Ugd2l0aG91dCBkZXJlZmVyZW5jaW5nIGl0LApwcmVzZXJ2aW5nIHRoZSBhZGFw
+dGVyJ3MgZXhpc3RpbmcgdHJhbnNmZXIgYmVoYXZpb3IuCgpBIG1pbmltYWwgcmVwcm9kdWNlciBv
+biAvZGV2L2kyYy0wIGlzOgogICAgc3RydWN0IGkyY19tc2cgbXNnID0geyAuYWRkciA9IDB4NTUs
+IC5mbGFncyA9IDAsIC5sZW4gPSAwIH07CiAgICBzdHJ1Y3QgaTJjX3Jkd3JfaW9jdGxfZGF0YSB4
+ZmVyID0geyAubXNncyA9ICZtc2csIC5ubXNncyA9IDEgfTsKICAgIGlvY3RsKGZkLCBJMkNfUkRX
+UiwgJnhmZXIpOwoKVGhlIGJhc2UgZHJpdmVyIHRyaWdnZXJzIGEgS0FTQU4gbnVsbC1wb2ludGVy
+IHJlYWQ7IHRoZSBmaXhlZCBkcml2ZXIKdHJhbnNmZXJzIG9uZSBtZXNzYWdlIHdpdGggdGhlIHNh
+bWUgcmVxdWVzdC4KCkZpeGVzOiBhNjExZDBjYTAwNmYgKCJWNEwvRFZCICg5MDEwKTogQWRkIHN1
+cHBvcnQgZm9yIFNETUMgRE0xMTA1IFBDSSBjaGlwIikKVGVzdDogUUVNVS9LVk0gd2l0aCBkbTEx
+MDVfcGNpOiBiYXNlIEtBU0FOcyBpbiBkbTExMDVfaTJjX3hmZXIoKTsgZml4ZWQKICAgICAgZHJp
+dmVyIGNvbXBsZXRlcyBJMkNfUkRXUiB3aXRoIG9uZSB6ZXJvLWxlbmd0aCBtZXNzYWdlCgpDby1k
+ZXZlbG9wZWQtYnk6IEJpbiBZdSA8Ynl1QHhpZGlhbi5lZHUuY24+ClNpZ25lZC1vZmYtYnk6IEJp
+biBZdSA8Ynl1QHhpZGlhbi5lZHUuY24+CkNvLWRldmVsb3BlZC1ieTogTWluZ3l1IFdhbmcgPDI1
+MTgxMjE0MjE3QHN0dS54aWRpYW4uZWR1LmNuPgpTaWduZWQtb2ZmLWJ5OiBNaW5neXUgV2FuZyA8
+MjUxODEyMTQyMTdAc3R1LnhpZGlhbi5lZHUuY24+ClNpZ25lZC1vZmYtYnk6IEppYW5xaWFuZyBa
+b3UgPGpxLnpvdUBvdXRsb29rLmNvbT4KLS0tCiBkcml2ZXJzL21lZGlhL3BjaS9kbTExMDUvZG0x
+MTA1LmMgfCAzICsrLQogMSBmaWxlIGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygrKSwgMSBkZWxldGlv
+bigtKQoKZGlmZiAtLWdpdCBhL2RyaXZlcnMvbWVkaWEvcGNpL2RtMTEwNS9kbTExMDUuYyBiL2Ry
+aXZlcnMvbWVkaWEvcGNpL2RtMTEwNS9kbTExMDUuYwppbmRleCBhZTQ1NDQwNDIuLjE5NzQzMDcz
+MCAxMDA2NDQKLS0tIGEvZHJpdmVycy9tZWRpYS9wY2kvZG0xMTA1L2RtMTEwNS5jCisrKyBiL2Ry
+aXZlcnMvbWVkaWEvcGNpL2RtMTEwNS9kbTExMDUuYwpAQCAtNTA1LDcgKzUwNSw4IEBAIHN0YXRp
+YyBpbnQgZG0xMTA1X2kyY194ZmVyKHN0cnVjdCBpMmNfYWRhcHRlciAqaTJjX2FkYXAsCiAJCQkJ
+CWdvdG8gZXJyOwogCQkJCW1zZ3NbaV0uYnVmW2J5dGVdID0gcmM7CiAJCQl9Ci0JCX0gZWxzZSBp
+ZiAoKG1zZ3NbaV0uYnVmWzBdID09IDB4ZjcpICYmIChtc2dzW2ldLmFkZHIgPT0gMHg1NSkpIHsK
+KwkJfSBlbHNlIGlmIChtc2dzW2ldLmxlbiAmJiBtc2dzW2ldLmJ1ZlswXSA9PSAweGY3ICYmCisJ
+CQkgICBtc2dzW2ldLmFkZHIgPT0gMHg1NSkgewogCQkJLyogcHJlcGFyZWQgZm9yIGN4MjQxMTYg
+ZmlybXdhcmUgKi8KIAkJCS8qIFdyaXRlIGluIHNtYWxsIGJsb2NrcyAqLwogCQkJbGVuID0gbXNn
+c1tpXS5sZW4gLSAxOwotLSAKMi40My4wCgo=
