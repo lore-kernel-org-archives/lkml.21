@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453059;
-	b=47ire9z7BfnUlk7JDawBT5HTeazBn9NNs9z6Q19RtIYkmX+Ejs2NICL40ld6nIX1ov64
-	 bIvEbdZT0b4gQCWCNNyZSd+9EJsCLNFOSJCAeeIcguz0CFdCCYMPorZU0gLOJxN+sGq3m
-	 72NdVPY0+j9CG9lL6lcr5BvtUuRuyZNtItkQKtSoqzWBIuAo28772ujSgVjhoWNCXDJlp
-	 HPJAW8NMBpxCAu3akM+amjD8bQ19R2fCNVxb+gLz6TTi4Mcoym13ofOlQ0fpH9k1uNKMp
-	 xD0Mbnat2qnR5SeKfMNz16DuOpMVQRwsyyJh0N+CgCT8bKRB253mbsMfckyqsU93cAQ==
+	t=1796453063;
+	b=nV/js+E1uH1kvlomYEHQsyUjnDGKMQPSAdNAnCrO2e8U8ixxrTQO1/oeZs9S2+Q/Kwdc
+	 GEpgdWPvIrxUvncgMwodAS7gNWLOWLcrHCnKtS5g3a3XxK8bW1Z1SmsqZ9L/hZsIECPsf
+	 JerBm4WvBZPxM8wWnNcxLwBsR8/nirN/mbATCZ3NruzbRG6P9hAsVA+7QoDdPuBBTg9IT
+	 cVUEv9kxdzbmU6NzHOYQuojq2Ve+AP/j7Qahj7oDAbIpf9Kt3Iee7S4MdE376O7BKeEIS
+	 RYTMMo4q3n3SHZx38fB13BpmnxMKgrDf7nN5byWhgEGz/kj7s/2tYEhPwatQFuoxpCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453063;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YrfRtXIkwl5+6NMdVgXF42nNcxIh1JawTrvxr2MHpBc=;
-	b=3d1/nyP0rmdY5C56w7tNrWxFDiWOn2mRTh7z0X++B4pgU8pNGc/z2Xn63MgBs80w8Vwd
-	 lbq0IoDK3HfITx6Z67mlFWHfrf/brJ/idU6ekxSARVjH2MjJsDJhg3xPvGL6Qsv1tMTPz
-	 gHeD1MAlJwDnoMFp9Pqbdn1IMkqXBxi0BYrMWFkwNNkt9CGqtXVkUOT/hT+2LXH+h1jIz
-	 cQpSJQ2lG7tLmlLBd6laXC6P4LFtR2wFP30vhv7KPg4bkHQbkcLE3x4DoHB54IIMv0ccC
-	 BrHV1QzsG/eeacCRqAKHJhlP/Fzt/CNP6kBjHz3he7Br581GMIWyfJmLK+j7beu4LmA==
+	bh=DgNN7ABhDTwNcOFZoFqtPDRaAES6H78QdSw7h57mMQw=;
+	b=RZYWPgjG/bjpzzYQHstm0vEApgpRGznvgq3ZtMxOKkFLwkaZ6XqkiUl5J3QuPJhsMCPy
+	 mgrgLuWPhfbahdyjZwKElXhDL4nnj++rmNwdOvrecFRFWZVe85kZU7HV43VxQDDlTfyhS
+	 SlVDwCPahk0bC6NqUEJEyU+0U1TkP3L+zpMhv9p5wmkOZFphcgFYvCVpIXqd9AuRzuZSO
+	 bnOcObYMeeVa+8WZION0tS2/fZfKeCMj3uCEiw98H5ZM985IWQGuOeYVRXDGy2gPRW/9k
+	 CvW3r4tPaGiNUxmekp6ezA95IrscNNhW74atyn0BzCB2cKke6SUsO75phrxbB9GMlQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nrLUQ1VW;
-	arc=none smtp.remote-ip=74.125.227.138
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyU0pZoa;
+	arc=none smtp.remote-ip=209.85.214.196
+Received: from mail-pl1-f196.google.com (mail-pl1-f196.google.com [209.85.214.196])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4B8606A334
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:44:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F4B8606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3864A606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:44:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3864A606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nrLUQ1VW
-Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2effa00323fso6741685ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:44:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyU0pZoa
+Received: by mail-pl1-f196.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso12052575ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:44:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796453059; x=1797057859; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796453062; x=1797057862; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YrfRtXIkwl5+6NMdVgXF42nNcxIh1JawTrvxr2MHpBc=;
-        b=nrLUQ1VW9D6CHsVaZ7pDBDujBGyllsxtG5LWWPYr3gU02af6CB+hLyT2cG8/DV9Z9u
-         GZZmplTgGS/23ToU6zheyCRxyYOlDSZreoOAsdG2AB0OTMKghwx79Wc4u5pgL6kPLZnm
-         tvZ7i+LX/W0yzQQAzaxJjzsfXhgyV7OehN+J/s883vPus6iKc3kJzXLNsC0JM4jv/ePI
-         VvJRah4+QZW4fF0SeVT5fcf2646vUr8I5j80TQ6HH0Qjm12mhfCXWFCVl24upLS0wNiI
-         fn9kS+1zhtBVZd1u6wO1d9u75xWmdoipOGpF9wvpkQJH2lZK09IYIF0kPUj8IX0duZoy
-         rlqw==
+        bh=DgNN7ABhDTwNcOFZoFqtPDRaAES6H78QdSw7h57mMQw=;
+        b=uyU0pZoa3i5cqoVVfTMko007bRVWE3mAuwJYPi8n7wbL366Gem1OI9PuevUAoNwnsn
+         A5FugFcceGY4BNEMc87lUBFiJHDLNrDtZLVCanrllApcIEYvgW6AM2VDkDIuk1nmjafE
+         RyZWmrEnD35jJRXxeqEqcIDRbOyRkp4d1NxkUrJEEO1gCTwQVtyOO1zWcrmD51AIzb4z
+         ++dwBSIG6k14By1MVcOGJZLArb3xMvI5X8uShhjbYR8j8xaClqOwocslrRQsvshdmmoW
+         D/EFubi15G/IFGlu7L6x9rQwNCMdgXQ1M+Hi2PKuZmOsGNuxJlgXZ8zKK/zCgF32v1mY
+         LJfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796453059; x=1797057859;
+        d=1e100.net; s=20260707; t=1796453062; x=1797057862;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YrfRtXIkwl5+6NMdVgXF42nNcxIh1JawTrvxr2MHpBc=;
-        b=C9yba5nDvab7uEK4hlSs0EzQudnG5FM7L0yww5too4aa10XrlqXAgB+0WIK7zUokly
-         M6EvV9RvrjTQ6XsvJCOYlctH/HsXIKmvaiZM7QQuMaNEYEnVL0SrJ7xYXpCL+HyhvnAX
-         EXZ00//wwxmpBF7QSiL9t14P1/Aa+4nEDDcLCEHT6QC4trn0+zc57lpgEkdUKo/Upb+b
-         SrNH4wff1OoGAizabN/kC5Z2kMbryPyFNJsvandCzpSBj0kSYV/kWYvuUz+iusQCaRur
-         A4YXYAi1c40jCTG0vIvp20aVL12XlhadmPU7oeAzc3IiLp6sjUXGRJxvqCgGu+H3XFmW
-         UewQ==
-X-Forwarded-Encrypted: i=1; AL+hErEGuCpAt5W4hSK/2XUXp19FpQzHPWyZ7IOT9KBgs07ka3nCOv3KIjzzmOuSlITpGHz2vZgaTvUvdWLAJSg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9hhInRe/o3bZPU5Afw84rA7SOR5obbHABR32K/jW0ynEa4tqPw
-	qmeF+wJacqtIaMtU/f+e2m6k9t2UrTKeTa2Gno3HBWsbO2kQxtswaIok
-X-Gm-Gg: AZFdTZec26o/dJbe7w0F+iPJXYPIpjhmAI3Sy9TKcEjfglWMoYPdQ01eRbfvSHYSi7d
-	Fz04a3VU4xzuFh23YrCCqCXzw1d/d17UFURjEoit2eXXR8cNUnu47CJFf/NbxhXLVzsrrRI57Rx
-	Nwo3qeKkGx0vVKiHrx71EaAHrNPPZ+fey4i4p6x32bhqo1FWwmWCGTyYhGT9Zgltqo+2tK0ak0m
-	KhUnUVStAUPjUyRDYWni2aTQ8M0P9uKKilFn+ljNHXMiFNC6fS8B3KmyqaVIwKc4b2iSlWeytBr
-	uFvKKvePNEtF9QnP4RZfdYFI0ENyZRnMMdsx+y8FCmd1wLLdJa/2PX2UceBJreIGuFC3oTDcEYl
-	LFtn+CW/6gJvOglOJmSKOWVkAB3zlzdMDTBenlnm7h9FpdPyMHZjsTaB89ep/NLasDKbR6pWQaa
-	BTE2cW5lrRHvzOzP3tJvBij/mas1xwTuYfFwz4kiWO6ve0kivZfmUszgIRRcXHP/98QbLaFv9Xf
-	VnvpJflH0iug4ml/b7M7c6KTWDALSn/CmGDV9XZoJ+pcsEYaYd77oEYDdl0TT+TDwpPagiwZ0to
-	HGMrY+7Ulgwnbj184Ooe0aRSv8vtKtGKBqdBfJS+U94HA0HhN8w=
-X-Received: by 2002:a17:902:e752:b0:2f0:22b2:bfe2 with SMTP id d9443c01a7336-2f1ba10967cmr39156875ad.31.1796453058735;
-        Fri, 04 Dec 2026 22:44:18 -0800 (PST)
+        bh=DgNN7ABhDTwNcOFZoFqtPDRaAES6H78QdSw7h57mMQw=;
+        b=yGkMrnYQkarfJ9Dx3MEhj9dt4871MUUVNR3grEcf5gNL+m8alPOlgrDS6kkD95GkTX
+         stoqQP0exMy9w3xKMRyqkosn4na7A0xpjEPrDzlsRDZnnLw6rNzBS7mIp4GJCJIqEvXI
+         BLpQt/pOXIlPxAykvwW9xFxUHEBOOy4IPEP7KvnIdbBaBaUnIAawpy/0v3Zz8lhD6NiC
+         HBYzq8SL3aQF66OPfFEWRdgQQqcrA3QCLn0uE22hXFSNrvnA9CHlWFbgFNYJElqhx1oD
+         9ILjVL4BTATVEyBuFukSg9eycQiIsVRlkaUSfJtijQs238b8yMobaeJ4TZe9Y9NHdIzD
+         ngQQ==
+X-Forwarded-Encrypted: i=1; AL+hErEc1AxNpIyJ9NbbBE/NRilPA9BVof8o//DPgG84csdlpIzGQ/0TRpWhJ6uWgPIQQjdIPhFGQHJVYiA2h24=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ku87NJVeefKhvLxhLgf44S5Sk4ampneWY01CZvGKjdX9C5t62
+	rvnET1QQMn9o78IWera4l/R+4pTDHTbf6XlNKvk5TiX8uP/IkpDO6jtr
+X-Gm-Gg: AZFdTZd0ICw3kke0hSD/5BS3mFccgaxVooMohpIun0cUGO+M6n/CGA+DXLN1Zhqiozq
+	gjocyu+vNdV2iG38NhUUoiysf4oi2KYbGGETWSbroVIOeQQmyN4fK9RUzeAXF1RFXhs6gKQGfnO
+	esWhe+EB//ZGXpG6rrC6ZE6/dTR5mp3pPDA5BDa8RHfPH7bzCHyi5P5lnV/Df7tjywm5L2vCBwV
+	YnKwgoDVggUiHtnO9HPojAR8vxXVE9b0sxAw3fAgoX+UhC64ZeW+gB4VW11xFx/QBOKERlxOtmx
+	TS8VqJ0ZnrI8Ym8OIXioJYXwM5XoCW5Y3ksWBL0CuSsUVmIiflKNAV/apIfpQTla16Jni0hhpds
+	vOqNsnfXAdwomz0ChNn9jiAuhz2wzyL6jhE4Evfngwa1pdU1Rcsw0DYlA9dGHmzmQe70JeC3MgI
+	Xk6pFGF5jilXSHBqa+UjSFF8ATiRRSnnm/blvJkc3wQFyryJhsK9GO8YnMXU50msf2lKoCDTD+d
+	AQ5fpfvj3D9wj8N81bxKKbgBdk/mXWbYLNIRd+1EN3nj+/R9tUl6qcCBvLxAeZGLJT0xQIcnCLl
+	ZuQonQbm83Q517of/prbC/LgxzysEuwpdPhlwJlSEDR04cgEzts=
+X-Received: by 2002:a17:903:4b30:b0:2f0:eea8:bc05 with SMTP id d9443c01a7336-2f1971ba255mr46734705ad.41.1796453062412;
+        Fri, 04 Dec 2026 22:44:22 -0800 (PST)
 Received: from AERO17.orionisli.com ([2001:49f0:d142:0:1fa4::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9d99sm23235125ad.16.2026.12.04.22.44.15
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9d99sm23235125ad.16.2026.12.04.22.44.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:44:18 -0800 (PST)
+        Fri, 04 Dec 2026 22:44:22 -0800 (PST)
 From: Pufan Jin <cyan2254650260@gmail.com>
 To: Bartosz Golaszewski <brgl@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
@@ -86,9 +86,9 @@ To: Bartosz Golaszewski <brgl@kernel.org>,
 Cc: Krzysztof Kozlowski <krzk@kernel.org>,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 4/5] reset: gpio: derive fwnode_reset_n_cells from platform data
-Date: Sat,  5 Dec 2026 14:43:54 +0800
-Message-ID: <20261205064355.137581-5-cyan2254650260@gmail.com>
+Subject: [PATCH v2 5/5] reset: core: translate GPIO specifier via gpio_device_find_by_fwnode_args()
+Date: Sat,  5 Dec 2026 14:43:55 +0800
+Message-ID: <20261205064355.137581-6-cyan2254650260@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261205064355.137581-1-cyan2254650260@gmail.com>
 References: <20261205064355.137581-1-cyan2254650260@gmail.com>
@@ -103,57 +103,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-reset_gpio_probe() sets priv->rc.fwnode_reset_n_cells = 2. When
-drivers/reset/core.c supports devicetree GPIO controllers with cell
-counts other than 2, __fwnode_reset_control_get() hits
-WARN_ON(args.nargs != rcdev->fwnode_reset_n_cells).
+__reset_add_reset_gpio_device() reads the GPIO offset and flags from
+args->args[0] and args->args[1], rejecting args->nargs != 2 and
+flags > GPIO_ACTIVE_LOW.
 
-__reset_add_reset_gpio_device() passes &rgpio_dev->ref_args via
-adev->dev.platform_data. Set fwnode_reset_n_cells from platdata->nargs,
-falling back to 2 if platform_data is NULL, and guard
-reset_gpio_fwnode_xlate() when nargs is 0.
+This fails on devicetree GPIO controllers with a custom of_xlate()
+callback such as tegra186-gpio. It also rejects devicetree controllers
+with #gpio-cells != 2 and does not translate other devicetree GPIO
+flags such as open-drain or transitory.
 
+Use gpio_device_find_by_fwnode_args() to resolve the gpio_device,
+hardware offset, and lookup flags. This removes the #gpio-cells == 2
+restriction for devicetree providers and the flag check in
+drivers/reset/core.c. Software node references remain 2-cell per
+swnode_gpio_get_reference() and return -EINVAL instead of -ENOENT when
+nargs != 2.
+
+Fixes: c721f189e89c ("reset: Instantiate reset GPIO controller for shared reset-gpios")
 Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
 ---
- drivers/reset/reset-gpio.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/reset/core.c | 37 +++++--------------------------------
+ 1 file changed, 5 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/reset/reset-gpio.c b/drivers/reset/reset-gpio.c
-index d11d1d6de4..661ab672b1 100644
---- a/drivers/reset/reset-gpio.c
-+++ b/drivers/reset/reset-gpio.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- 
- #include <linux/auxiliary_bus.h>
-+#include <linux/fwnode.h>
- #include <linux/gpio/consumer.h>
- #include <linux/module.h>
- #include <linux/property.h>
-@@ -48,12 +49,13 @@ static const struct reset_control_ops reset_gpio_ops = {
- static int reset_gpio_fwnode_xlate(struct reset_controller_dev *rcdev,
- 				   const struct fwnode_reference_args *reset_spec)
+diff --git a/drivers/reset/core.c b/drivers/reset/core.c
+index 1ae7ca1e85..35e0050f7e 100644
+--- a/drivers/reset/core.c
++++ b/drivers/reset/core.c
+@@ -14,7 +14,6 @@
+ #include <linux/export.h>
+ #include <linux/fwnode.h>
+ #include <linux/gpio/driver.h>
+-#include <linux/gpio/machine.h>
+ #include <linux/gpio/property.h>
+ #include <linux/idr.h>
+ #include <linux/kernel.h>
+@@ -1048,20 +1047,12 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
+ 					 const struct fwnode_reference_args *args)
  {
--	return reset_spec->args[0];
-+	return reset_spec->nargs ? reset_spec->args[0] : 0;
- }
+ 	struct property_entry properties[3] = { };
+-	unsigned int offset, flags, lflags;
+ 	struct reset_gpio_lookup *rgpio_dev;
++	unsigned long lflags;
+ 	struct device *parent;
++	unsigned int offset;
+ 	int ret, prop = 0;
  
- static int reset_gpio_probe(struct auxiliary_device *adev,
- 			    const struct auxiliary_device_id *id)
- {
-+	struct fwnode_reference_args *platdata = dev_get_platdata(&adev->dev);
- 	struct device *dev = &adev->dev;
- 	struct reset_gpio_priv *priv;
+-	/*
+-	 * Currently only #gpio-cells=2 is supported with the meaning of:
+-	 * args[0]: GPIO number
+-	 * args[1]: GPIO flags
+-	 * TODO: Handle other cases.
+-	 */
+-	if (args->nargs != 2)
+-		return -ENOENT;
+-
+ 	/*
+ 	 * Registering reset-gpio device might cause immediate
+ 	 * bind, resulting in its probe() registering new reset controller thus
+@@ -1069,27 +1060,10 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
+ 	 */
+ 	lockdep_assert_not_held(&reset_list_mutex);
  
-@@ -71,7 +73,7 @@ static int reset_gpio_probe(struct auxiliary_device *adev,
- 	priv->rc.dev = dev;
+-	offset = args->args[0];
+-	flags = args->args[1];
+-
+-	/*
+-	 * Later we map GPIO flags between OF and Linux, however not all
+-	 * constants from include/dt-bindings/gpio/gpio.h and
+-	 * include/linux/gpio/machine.h match each other.
+-	 *
+-	 * FIXME: Find a better way of translating OF flags to GPIO lookup
+-	 * flags.
+-	 */
+-	if (flags > GPIO_ACTIVE_LOW) {
+-		pr_err("reset-gpio code does not support GPIO flags %u for GPIO %u\n",
+-		       flags, offset);
+-		return -EINVAL;
+-	}
+-
+ 	struct gpio_device *gdev __free(gpio_device_put) =
+-			gpio_device_find_by_fwnode(args->fwnode);
+-	if (!gdev)
+-		return -EPROBE_DEFER;
++		gpio_device_find_by_fwnode_args(args, &offset, &lflags);
++	if (IS_ERR(gdev))
++		return PTR_ERR(gdev);
  
- 	/* Cells to match GPIO specifier, but it's not really used */
--	priv->rc.fwnode_reset_n_cells = 2;
-+	priv->rc.fwnode_reset_n_cells = platdata ? platdata->nargs : 2;
- 	priv->rc.fwnode_xlate = reset_gpio_fwnode_xlate;
- 	priv->rc.nr_resets = 1;
+ 	guard(mutex)(&reset_gpio_lookup_mutex);
  
+@@ -1104,7 +1078,6 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
+ 		}
+ 	}
+ 
+-	lflags = GPIO_PERSISTENT | (flags & GPIO_ACTIVE_LOW);
+ 	parent = gpio_device_to_device(gdev);
+ 	properties[prop++] = PROPERTY_ENTRY_STRING("compatible", "reset-gpio");
+ 	properties[prop++] = PROPERTY_ENTRY_GPIO("reset-gpios", parent->fwnode, offset, lflags);
 -- 
 2.56.1
 
