@@ -1,93 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796460023;
-	b=rYgSTIgwKQ4jB/Em6p/0OU7RaheCRTBug2BX4NRMy+UFByhTW68CpBSQczfuD/rnjJ8X
-	 dMEaXgnjsnGr6Nil1RuFRyfC6c0BYxfCUnoJfIn7mESCxof8+KK8SBQmkZkL2IVhaOZYI
-	 UTr32PPO1J8a2+foCBoUfgX71yeA/zfSJwCaIbjRlznyiCwpR1RogSFCRhQtoGDYF5CDH
-	 Q9EUBbkljIRK5KdgDDKU0M1/896AR0XcrnDT546y0bqvuS1CT8vzDOuL4HGte+kZlAP6C
-	 Gx82SIzWDMhNE88gL8oHdXsOWhItHsan24Di341p5UaJMf4e2ymksD7OLJPSpx7rUCA==
+	t=1796460156;
+	b=WP2baGRuWdAXRrZqofzUhdJ1dK5v5HcjYj9F1JtyQw88KbQHiN7AHaXhykx66NPXmwqm
+	 ZfyujpEjPdUvZivkgJP0Jt1oeR4ZGxEdvAEGbwBDVhO7rnNGrFOX2/4PFzQyloZFND5Px
+	 WslFVJWrc45ZCI095fZnNKS5aZn4mGVjiY2RXxbd+ghpU6rjsGHlWmv+yMc4ZX8JTHz2Q
+	 u7eDI5/uDid/oOLt13+kQWB256eNGJ4JmnOVxCxk1KYeVj9em3Y2nwGvCPbssrLBnFZ8k
+	 xfJNTPzecWBgLlD1Ci/pswvoZwozonUCBOv4aAKAVF5VlpsGa4VdECFX95tTvhzkAGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796460156;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8Lnu0qVBvcAMxMixSbWJqzK7qIZ/Cfi+9qTit14pF70=;
-	b=fumz06A8lh30BDEV8EF/gGdeoRylVIZRBZm+ZODm2Ip4oELFqY5RbxhjvkQML6htEU9m
-	 RFF/kSnn43vZHar6r8Y03pORxepGRpVX7reg9IJRDwN6PUCVi8xuDcwCbUCQfSajvo2ce
-	 rRsp91TseMCOwiUbSLVoOYr8dg9gerQlbxagOAxIdJJGGi4wXsq+Yj9sQ6gTyf++GbYuC
-	 cfExEoN9rM7poNTIr+38fqx2hpVqqL+x4tP00h0hBfd4Aj21sto5QjBVmRWKZm0ZR9iO7
-	 8ozcUlMVhiprxxDSAuLTj0iNR+wa3nUdy2jsZvBMqTwZpJaJGPjPjA1gIxeH0AmjZFg==
+	bh=v9kmEUOA5T51gtZRUvDcdKwW/rGVB0TUIj+yJFL2GNU=;
+	b=Wh49hgZt0LpmAnsi5Qq+kOXvC3VivKlhfYnvkv8bqbCyZGDzX7Xp/nwAIG3Fh5KSHztg
+	 oJm93CdJRc6Np5BLh8EgpZlfbqXBtS28Bf2IC4q8GsWuldsayXpWezkv03QaWy/xOs7ys
+	 5hIVNUywxOyr6xoVA43rF3oyXsbtuiZCZ3+m0xOGkWK2jeB0kKhBK668F2K9yChw2shjL
+	 ItF5HFVgnRacxNoEs0d895pViS2A+tpLJjofzdsnf6QC/V4pGT4k6e6vfYiSlOziUQETL
+	 tbdDshY0UgrxWyWjnfQIbs9QQ1touCsDwqf2944p0G5JX+ZC2tHNOBnNxjnH6g2OBJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qWUqXoE;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E0uvigj6;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDD6606A333
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:40:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBDD6606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E23606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:42:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2E23606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qWUqXoE
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-385d8a00598so2408337eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:40:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E0uvigj6
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0481b35c9so12750195ad.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:42:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796460022; x=1797064822; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796460155; x=1797064955; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8Lnu0qVBvcAMxMixSbWJqzK7qIZ/Cfi+9qTit14pF70=;
-        b=0qWUqXoEelGI7qxuo6fc0b6BeUUi4O7N5xKEJYKQ60TvmIoEqxs+/32TI5aSf8zmeo
-         OKMiQVT/APy0hZ2enHnadN6rdzXUW+2Xxkk63Qse+YSz2xduqz6VACwsYRcsRQTFA8jw
-         lKwUk9ZCnbTMYnJ7ND5huYfIks1CGY03dxg3Sc184+PbeOjNbO8iMzQk4YYZNmBtjNPj
-         Wk5u7h61ofKtuHYd7iBkp296h7p1Pe6xrHG6SvsSKv9rpJ9XPf/+dJApcPGSDC2vqM0T
-         7pzAkR8RMw8H9/IgW7VMO+Svk03tsgauW3co1+vFLNLKbSGiN1s1lLbRsYSpg5ldvDwu
-         EReg==
+        bh=v9kmEUOA5T51gtZRUvDcdKwW/rGVB0TUIj+yJFL2GNU=;
+        b=E0uvigj61ILvUQ02OCTFAX+ZwkT0HyowwXByZ6u1jGM61a0UImY+yCMHtG09dhdKpV
+         s4FUqu/Zvylmb88L55d+pXRa4IG/m93goV1eq4F0KaG5dndjo22/cv3i2Ht3G6heBlzj
+         eQVrvhA1ys3xUzV3AyurEL8e/iONa4nXuQ/wZOvCC696/Mk/GvuBacP1aLd9zqj+4nPX
+         OsHLImPuSnd/VO6Kb+LGUndjgU4PUY/aVBJlnG+n4NnTiejyFlP6GV60dJWguFiR3NRr
+         XuLCPLk4H00llKaCWbLyYfp/Il/CGonxoBrOcpPlwm7yHc9ZnuvVCbYmUPw1qczw2UVb
+         XKQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796460022; x=1797064822;
+        d=1e100.net; s=20260707; t=1796460155; x=1797064955;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8Lnu0qVBvcAMxMixSbWJqzK7qIZ/Cfi+9qTit14pF70=;
-        b=V9uamVTz26zW1pqWnc1nS/sN4t2mX5tgHCiGosKnSDKj2YYaxfKLP2Nv+9pP3AZ0xE
-         PULYMFK7RB9zPzyvU3YNzAmHUj/wbclk1Lef688+MBw+vUyHjehpb/8B56gzrMOFADa7
-         ORDKTPqc8Qcsn4yAJ9kRojYzmSuYCj50s6l7BaxhKJHSUEuJMoqvj3mxbmny8kAK5DLQ
-         C47JAyu9ax+PjRrWwcARk5HxU7MGOcU2hahWnHvjaVZ+xV7kAy2piTJiJTN1Yjn1ihUt
-         oFyepHHcanl9QpG8D/+IqEiU12fP4i3vg1On4kModCiaDKaSbIuWOZYj74GfeEkU4SkF
-         yunQ==
-X-Forwarded-Encrypted: i=1; AL+hErHrfWF6M1+Wn9d/zFY7E/DZFYCPTH6KVWyCqzu83cb2JkwWjd/99ua1lvjozD33RDuBhJthbnrMmYT4Vfg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLgtqNulanJBfmVxbOO1b3FxRJGgIASyxdA95luHvkJ1vriknL
-	uIOngpUzVGCNiT5xmAYAZkzSEEwG+M+eWt0uoKmi378sLdGwD578nZEk
-X-Gm-Gg: AZFdTZcQVrMo4PyvBMbEybmp/rGX6upbynaoYyp02Pd9hXA3DXomZJ2sRp7FzxE9Tc8
-	5Qhhe1aJhecf0KbPcj2Ex9Bgb9DeWNb/0r6j6V+YaKDfpELJVXQzyDtGZ9B/atYuHGzpEtarHso
-	h3VlvEJL1DIJKt/ev0Jz2fn5vTJl1JJbxo0nd4kWf7b/A7G8Th5vEGaxAsQeM0aCNtyLUCe7Sig
-	OS2EYsuXinaCdqtQf1KX5dXK5pjp5y4XfRivGgdtYFZuERmsQSFyF/2oGL7HI+C/S4m7YGFAnhG
-	lAU5qXXyN5XoVuhkDtjPuYKc//as9KMqC8/6p/vz4SZDLZjlPBnMYV1s6HcM5DdubEbKCQczbfB
-	7uKIGrhXdqbG40/6EpbLzmXKpjQ3ZqV/LOyS9QehAsN8On3jmT2UhzlCaxibI1OaLVSDxQbVDBP
-	S+XWspS2S3BYC4awKsgM505iFWwGZrbkPXojKjnGRhfuOYkE2r/4T5SOdi4QJ5IdGvqETzHpNtd
-	Iq39iD7gH0WREFiUR1cgpbALojnpA+M6grMR5ft/WCs15pYw0M2IPnJpdfTIfVAOnZqw/uC7oVy
-	7Rou5cWZuXayp/HVCggb+IWTDgCpn+yX/RaioxyJxRsrr5bt2unao4YQ8Q==
-X-Received: by 2002:a05:693c:881b:10b0:381:6ac8:ef2e with SMTP id 5a478bee46e88-3875219ff2fmr4449557eec.25.1796460021752;
-        Sat, 05 Dec 2026 00:40:21 -0800 (PST)
-Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm18375254eec.2.2026.12.05.00.40.19
+        bh=v9kmEUOA5T51gtZRUvDcdKwW/rGVB0TUIj+yJFL2GNU=;
+        b=LBeSlDiV0pZxZmhAw+auyw/ppzwT5TyCuGyqD8wWXDKwJhY9N0YVOHj9bgYISMBcog
+         p5SdN/B6QMsrgNN/4fSukb1r5/MmJ3MLoF3sngJ8WgQnSj0Znz3S7ZgNV52u53T0zL/E
+         F3HzBORvFTwEPQK8PesgmfxUpdD1jHWaUoZbWRr5oygXSuFT4DTAMYLTGHBRq/1eC9OZ
+         ZnumHuJgB8aGNcF/qp5+dgX+5PqbSLadc2WJ08iMWIAyWck9hdsOFXkHO0CGk5gCmwea
+         6bd5fTfATSYIOgXHIwdxN9paFUkSUZV8/tCGmzf7obYXbrVIN1S67veEvJZrXU0OskkK
+         CeLA==
+X-Forwarded-Encrypted: i=1; AL+hErGqMvBLTQKahRApo9bNq06fdOAfmROTBlPS+tJJCO305TnJCyyZmWwkMDfOa2vYfJNe+2FaBMp2i+cnYuI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIjekulKcLqKDRYoQn6Ufur08v5/DOR6HEyBYVqL3vyKZJnydE
+	o77kU6I/03LZ2s9LpZ+yvrETsLVdgjknNkblVlgBuvdflq9Jr2HFEp9l
+X-Gm-Gg: AZFdTZdUq+Px7TYZd4BTwjB91eCNdCribrNePbqjwQh7IaiDK5PW3MTBM/gEV6qaYky
+	P5arbXZYuj+eQiyIbI0G9xVDCARLA1vRTsyqeDsxzWmgzsVvUpaWpXmeDBe9MfOlWuZbtGsIa3a
+	50kKJASy73a6Q6StN4OjQQZpDcm7S7LNwkLc5H4XpTFAsAENMCOCE2ipl1oP/sux4DRngmTYq9Y
+	J/eF6volczrKcodCFEDJHU0nObGdjC6AfZoxBKCgFzHniTlOxfevnvrKPkfcfVISi0P0q3QHgxS
+	KlYmqjwlwirGSo4J9XiV0lpYk2jMqFi8ucWdavt/y1ZEjbxzuoZEKl14JRcEqa5k49zqPHPGl6M
+	mbu7QnPb6tdnxXkcCQ6b3js2VRG2KMMJ1Bs/kSw7TYnP71cE97R6V3CfqqPtcMjzrn7JmIdYtKn
+	DMgnPzTJXE6Wi+8dlPaEgtJvdM420Kc/uNUjheHziO9ExqTsCl7MmU8dqyNXssCMI7l//PUhela
+	obTfaY/FMP1B4NXAJRA4C/GTDIIG8CzGsTLpo1OVgEhkCfIdm8YcwJHxhmJw0ZvaXhNsI8cZae0
+	EoJ9TI0uEPYrIMJIEvmb3gTsG/aQjM+4MxssUKRArERKBuepm0suGHbDSdOa4S0KjA+HBv+163H
+	o06ron4Wv3xqZdw2+9u3WB+m+b9h/9tjJhrn1cpbeaIA=
+X-Received: by 2002:a17:90b:274b:b0:3b4:d22:85fa with SMTP id 98e67ed59e1d1-3b5e0600e4dmr3648468a91.14.1796460155302;
+        Sat, 05 Dec 2026 00:42:35 -0800 (PST)
+Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:4635:cacc:386:30e9])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc15f49sm7753670a91.5.2026.12.05.00.42.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:40:21 -0800 (PST)
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: Ondrej Mosnacek <omosnacek@gmail.com>,
-	selinux@vger.kernel.org,
+        Sat, 05 Dec 2026 00:42:34 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Cc: devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	syzbot+3857e9743aa17a4cd369@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: [PATCH] selinux: read the inode SID once in selinux_inode_permission()
-Date: Sat,  5 Dec 2026 08:40:09 +0000
-Message-ID: <20261205084009.3099383-1-zhangjiayi1014@gmail.com>
+	Ho Jie Feng <hjf3108@gmail.com>
+Subject: [PATCH 0/5] ARM: dts: bcm47622: Add RNG, GPIO, I2C, DMA and crypto blocks
+Date: Sat,  5 Dec 2026 16:42:16 +0800
+Message-ID: <20261205084221.1564842-1-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -100,290 +107,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-selinux_inode_permission() reads isec->sid without isec->lock. On an
-AVD cache miss it reads it three times: in task_avdcache_search(), for
-avc_has_perm_noaudit(), and in task_avdcache_update(), which stores it
-as the key of the new cache entry. If the SID changes between the
-second and the third read, the new entry pairs the new SID with the
-decision computed for the old SID.
+This series adds the blocks of the BCM47622 SoC family that existing
+bindings already describe to bcm47622.dtsi:
+- iProc RNG200 random number generator
+- MMIO GPIO banks
+- BSC I2C controller
+- ARM PL081 DMA controller
+- SPU-M crypto engine and PDC mailbox
 
-The SID of an inode in use changes when selinux_task_to_inode() stores
-the task's current SID in its /proc/<pid> inodes, which pid_revalidate()
-does on every lookup; when a directory is relabeled through setxattr;
-and when an invalidated label is reloaded. For example, task A walks
-through /proc/<pid> of task B while B executes a program with a domain
-transition, and a lookup of /proc/<pid> by another thread stores B's
-new SID between A's two reads. A's cache then holds the decision for
-B's old SID under B's new SID. /proc/<pid> is a directory, the only
-class the cache holds, so A's later checks on directories with B's new
-SID use that decision until newer entries replace it, the policy
-sequence number changes, or A's own SID changes. Children that A forks
-in the meantime inherit the entry.
+Not included:
+- WLAN
 
-KCSAN reports the unlocked accesses:
+Note that on CFE-booted SoCs, the RNG may be locked to the secure world
+and every read register returns 0xdeadbeef, so boards booted by CFE
+should disable it.
 
-  BUG: KCSAN: data-race in selinux_inode_permission / selinux_task_to_inode
+PDC mailbox and SPU drivers does not build on ARCH_BCMBCA for now,
+since bug fixes are needed for it to work correctly.
 
-  write to 0xffff88810d82b7d4 of 4 bytes by task 4030 on cpu 0:
-   selinux_task_to_inode+0x160/0x1a0 security/selinux/hooks.c:4740
-   security_task_to_inode+0x39/0x50 security/security.c:3374
-   pid_update_inode fs/proc/base.c:2035 [inline]
-   pid_revalidate+0x82/0xb0 fs/proc/base.c:2057
-   ...
+Tested on an ASUS RT-AX55 (BCM6755)
 
-  read to 0xffff88810d82b7d4 of 4 bytes by task 4029 on cpu 1:
-   selinux_inode_permission+0x3e6/0x740 security/selinux/hooks.c
-   security_inode_permission+0x73/0xb0 security/security.c:1865
-   inode_permission+0x1e3/0x3c0 fs/namei.c:661
-   ...
+This serves as a complement to this patch:
+[1] https://lore.kernel.org/linux-arm-kernel/20261204151052.393800-1-wafgo01@gmail.com/
 
-Read isec->sid and isec->sclass once, with READ_ONCE(), and pass the
-values to the cache search, the AVC check, the cache update and the
-audit record. Mark the stores of the SID and the class on inodes that
-may be in use with WRITE_ONCE(). The two values do not need to be read
-together under isec->lock: only directories are cached, and the class
-of a directory is SECCLASS_DIR once its label is initialized.
+Ho Jie Feng (5):
+  ARM: dts: bcm47622: Add iproc rng
+  ARM: dts: bcm47622: Add GPIO blocks
+  ARM: dts: bcm47622: Add I2C bus block
+  ARM: dts: bcm47622: Add ARM PL081 DMA block
+  ARM: dts: bcm47622: Add SPU-M crypto engine and PDC mailbox
 
-Fixes: 5d7ddc59b3d8 ("selinux: reduce path walk overhead")
-Reported-by: syzbot+3857e9743aa17a4cd369@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b118362.8e3793c5.1bab8b.1377.GAE@google.com/
-Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
----
-Other lockless readers of isec->sid in hooks.c (inode_has_perm(),
-selinux_inode_follow_link(), ioctl_has_perm(), ...) are not changed;
-they do not put the SID into the per-task cache. KCSAN can still
-report them against the stores marked here (syzbot extid
-8619c7745c88e275aab7 is one); I can mark them in a follow-up.
+ arch/arm/boot/dts/broadcom/bcm47622.dtsi | 84 ++++++++++++++++++++++++
+ 1 file changed, 84 insertions(+)
 
-The patch applies to selinux/dev as well (offsets only).
 
-syzbot has no reproducer. Tested in QEMU (2 CPUs, kernel 693c2e04e3f1
-with the syzbot config, built with GCC 12.2; syzbot uses clang; the
-image's policy in permissive mode) with a test program in which 16
-threads in 4 processes keep opening files under /proc/<pid> of one
-sleeping child, so that the revalidation of /proc/<pid> in one thread
-meets the permission check on it in another. The SID stored there does
-not change in this test, so it shows the unmarked accesses, not a
-wrong cache entry. KCSAN was switched on at run time with a report
-filter for selinux_task_to_inode() and selinux_inode_permission().
-Without the patch all 5 instances reported this race within a second;
-with the patch none of 5 did. One of the 5 patched instances was
-stopped by the test harness after about 6 minutes for lack of console
-output, with no kernel message; the same happened to 1 of 5 instances
-of the unpatched kernel with the same load and KCSAN reporting nothing,
-so it comes from the test setup.
-
-Build tested with GCC 8.5.0 and W=1 (security/selinux/hooks.o): no new
-warnings.
-
-AI tools assisted with the analysis, the code and the changelog.
-
- security/selinux/hooks.c |   66 +++++++++++++++++++++++++++-------------------
- 1 file changed, 39 insertions(+), 27 deletions(-)
-
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 5f6a818..c7b4093 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -1456,7 +1456,8 @@ static int inode_doinit_with_dentry(struct inode *inode, struct dentry *opt_dent
- 		goto out_unlock;
- 
- 	if (isec->sclass == SECCLASS_FILE)
--		isec->sclass = inode_mode_to_security_class(inode->i_mode);
-+		WRITE_ONCE(isec->sclass,
-+			   inode_mode_to_security_class(inode->i_mode));
- 
- 	sbsec = selinux_superblock(inode->i_sb);
- 	if (!(sbsec->flags & SE_SBINITIALIZED)) {
-@@ -1600,7 +1601,7 @@ out:
- 			goto out_unlock;
- 		}
- 		isec->initialized = LABEL_INITIALIZED;
--		isec->sid = sid;
-+		WRITE_ONCE(isec->sid, sid);
- 	}
- 
- out_unlock:
-@@ -1611,7 +1612,7 @@ out_invalid:
- 	spin_lock(&isec->lock);
- 	if (isec->initialized == LABEL_PENDING) {
- 		isec->initialized = LABEL_INVALID;
--		isec->sid = sid;
-+		WRITE_ONCE(isec->sid, sid);
- 	}
- 	spin_unlock(&isec->lock);
- 	return 0;
-@@ -3159,16 +3160,16 @@ static int selinux_inode_follow_link(struct dentry *dentry, struct inode *inode,
- }
- 
- static noinline int audit_inode_permission(struct inode *inode,
-+					   u32 isid, u16 sclass,
- 					   u32 perms, u32 audited, u32 denied,
- 					   int result)
- {
- 	struct common_audit_data ad;
--	struct inode_security_struct *isec = selinux_inode(inode);
- 
- 	ad.type = LSM_AUDIT_DATA_INODE;
- 	ad.u.inode = inode;
- 
--	return slow_avc_audit(current_sid(), isec->sid, isec->sclass, perms,
-+	return slow_avc_audit(current_sid(), isid, sclass, perms,
- 			    audited, denied, result, &ad);
- }
- 
-@@ -3190,20 +3191,21 @@ static inline void task_avdcache_reset(struct task_security_struct *tsec)
- /**
-  * task_avdcache_search - Search the task's AVD cache
-  * @tsec: the task's security state
-- * @isec: the inode to search for in the cache
-+ * @isid: the inode SID to search for in the cache
-+ * @sclass: the inode security class, only SECCLASS_DIR is cached
-  * @avdc: matching avd cache entry returned to the caller
-  *
-- * Search @tsec for a AVD cache entry that matches @isec and return it to the
-+ * Search @tsec for an AVD cache entry that matches @isid and return it to the
-  * caller via @avdc.  Returns 0 if a match is found, negative values otherwise.
-  */
- static inline int task_avdcache_search(struct task_security_struct *tsec,
--				       struct inode_security_struct *isec,
-+				       u32 isid, u16 sclass,
- 				       struct avdc_entry **avdc)
- {
- 	int orig, iter;
- 
- 	/* focused on path walk optimization, only cache directories */
--	if (isec->sclass != SECCLASS_DIR)
-+	if (sclass != SECCLASS_DIR)
- 		return -ENOENT;
- 
- 	if (unlikely(current_sid() != tsec->avdcache.sid ||
-@@ -3214,7 +3216,7 @@ static inline int task_avdcache_search(struct task_security_struct *tsec,
- 
- 	orig = iter = tsec->avdcache.dir_spot;
- 	do {
--		if (tsec->avdcache.dir[iter].isid == isec->sid) {
-+		if (tsec->avdcache.dir[iter].isid == isid) {
- 			/* cache hit */
- 			tsec->avdcache.dir_spot = iter;
- 			*avdc = &tsec->avdcache.dir[iter];
-@@ -3229,26 +3231,27 @@ static inline int task_avdcache_search(struct task_security_struct *tsec,
- /**
-  * task_avdcache_update - Update the task's AVD cache
-  * @tsec: the task's security state
-- * @isec: the inode associated with the cache entry
-+ * @isid: the inode SID associated with the cache entry
-+ * @sclass: the inode security class
-  * @avd: the AVD to cache
-  *
-  * Update the AVD cache in @tsec with the @avd info associated
-- * with @isec.
-+ * with @isid and @sclass.
-  */
- static inline void task_avdcache_update(struct task_security_struct *tsec,
--					struct inode_security_struct *isec,
-+					u32 isid, u16 sclass,
- 					struct av_decision *avd)
- {
- 	int spot;
- 
- 	/* focused on path walk optimization, only cache directories */
--	if (isec->sclass != SECCLASS_DIR)
-+	if (sclass != SECCLASS_DIR)
- 		return;
- 
- 	/* update cache */
- 	spot = (tsec->avdcache.dir_spot + 1) & (TSEC_AVDC_DIR_SIZE - 1);
- 	tsec->avdcache.dir_spot = spot;
--	tsec->avdcache.dir[spot].isid = isec->sid;
-+	tsec->avdcache.dir[spot].isid = isid;
- 	tsec->avdcache.dir[spot].avd = *avd;
- 	tsec->avdcache.permissive_neveraudit =
- 		(avd->flags == (AVD_FLAGS_PERMISSIVE|AVD_FLAGS_NEVERAUDIT));
-@@ -3267,7 +3270,8 @@ static int selinux_inode_permission(const struct mnt_idmap *idmap,
- 				    struct inode *inode, int requested)
- {
- 	int mask;
--	u32 perms;
-+	u32 perms, isid;
-+	u16 sclass;
- 	u32 sid = current_sid();
- 	struct task_security_struct *tsec;
- 	struct inode_security_struct *isec;
-@@ -3289,9 +3293,17 @@ static int selinux_inode_permission(const struct mnt_idmap *idmap,
- 	isec = inode_security_rcu(inode, requested & MAY_NOT_BLOCK);
- 	if (IS_ERR(isec))
- 		return PTR_ERR(isec);
-+
-+	/*
-+	 * isec->sid can change under us (relabel, /proc/<pid> revalidation);
-+	 * read it once so the AVC check, the cache and the audit record
-+	 * all use the same SID.
-+	 */
-+	isid = READ_ONCE(isec->sid);
-+	sclass = READ_ONCE(isec->sclass);
- 	perms = file_mask_to_av(inode->i_mode, mask);
- 
--	rc = task_avdcache_search(tsec, isec, &avdc);
-+	rc = task_avdcache_search(tsec, isid, sclass, &avdc);
- 	if (likely(!rc)) {
- 		/* Cache hit. */
- 		avdp = &avdc->avd;
-@@ -3301,9 +3313,8 @@ static int selinux_inode_permission(const struct mnt_idmap *idmap,
- 			rc = -EACCES;
- 	} else {
- 		/* Cache miss. */
--		rc = avc_has_perm_noaudit(sid, isec->sid, isec->sclass,
--					  perms, 0, avdp);
--		task_avdcache_update(tsec, isec, avdp);
-+		rc = avc_has_perm_noaudit(sid, isid, sclass, perms, 0, avdp);
-+		task_avdcache_update(tsec, isid, sclass, avdp);
- 	}
- 
- 	audited = avc_audit_required(perms, avdp, rc,
-@@ -3312,7 +3323,8 @@ static int selinux_inode_permission(const struct mnt_idmap *idmap,
- 	if (likely(!audited))
- 		return rc;
- 
--	rc2 = audit_inode_permission(inode, perms, audited, denied, rc);
-+	rc2 = audit_inode_permission(inode, isid, sclass, perms, audited,
-+				     denied, rc);
- 	if (rc2)
- 		return rc2;
- 
-@@ -3528,8 +3540,8 @@ static void selinux_inode_post_setxattr(struct dentry *dentry, const char *name,
- 
- 	isec = backing_inode_security(dentry);
- 	spin_lock(&isec->lock);
--	isec->sclass = inode_mode_to_security_class(inode->i_mode);
--	isec->sid = newsid;
-+	WRITE_ONCE(isec->sclass, inode_mode_to_security_class(inode->i_mode));
-+	WRITE_ONCE(isec->sid, newsid);
- 	isec->initialized = LABEL_INITIALIZED;
- 	spin_unlock(&isec->lock);
- }
-@@ -3697,8 +3709,8 @@ static int selinux_inode_setsecurity(struct inode *inode, const char *name,
- 		return rc;
- 
- 	spin_lock(&isec->lock);
--	isec->sclass = inode_mode_to_security_class(inode->i_mode);
--	isec->sid = newsid;
-+	WRITE_ONCE(isec->sclass, inode_mode_to_security_class(inode->i_mode));
-+	WRITE_ONCE(isec->sid, newsid);
- 	isec->initialized = LABEL_INITIALIZED;
- 	spin_unlock(&isec->lock);
- 	return 0;
-@@ -4736,8 +4748,8 @@ static void selinux_task_to_inode(struct task_struct *p,
- 	u32 sid = task_sid_obj(p);
- 
- 	spin_lock(&isec->lock);
--	isec->sclass = inode_mode_to_security_class(inode->i_mode);
--	isec->sid = sid;
-+	WRITE_ONCE(isec->sclass, inode_mode_to_security_class(inode->i_mode));
-+	WRITE_ONCE(isec->sid, sid);
- 	isec->initialized = LABEL_INITIALIZED;
- 	spin_unlock(&isec->lock);
- }
+base-commit: 32c2ae169607225211092a0cfa58eb84e6fa0778
 -- 
 2.53.0
 
