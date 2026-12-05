@@ -1,84 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458947;
-	b=h/oV/Y12fK1VpxcLWP1rz3kaHsrWGjlMLFgD1rlixDqcmlfpzSGlY5Ixl6+564PSdREF
-	 Xck7nzoJ2BFJCpkfPjhdruAjybY1SqbPWQpcV3SFYFDXRX6uBktBejY5J8G5lzV1Cmpm8
-	 p9fyPB5hGozGplx5YkmKX3guHBnX5HTRNWCiHoFPVK2Ff6+PMPBklj6soOWiE6Px4xmP8
-	 WNby4hoWJNLWLc7ghS4eFlWwVvW8Qm7Uiy5KnpBkkUxHSfdFgtUlbTKQjYSaESnS0i5bX
-	 s36c4TFWhG8tzxKQh4rm577H4v4oTRF4KCMEBmMRZpOnn4ZhxXbJzHZhrkpoBjhgVEw==
+	t=1796459130;
+	b=ImhqgdatFzd/wZBrdBuNc0hy92tsgJmcEGYenGMqS/dxnIDMF2QV+WL4tc26jaEGwXGY
+	 miKoljJJRSRqbnxKhEEshYqrxkeyoLgw23PkCNVQL5Upqh0i2+6aJhmRNlAO16/bqb7TB
+	 gFXoDyxLjvyZ8nTi+6W4E94YI1XoG2yOV5Acbrl9q+MehiHOE4VHK/nC9hlQYnVMNW1TU
+	 IytsR7xlNNkBYIFM7IuNMMvpBtCwg0TmCQEONlW3QVNtF/GJNFqC0qS8Osetq+Cdij7V7
+	 vgknisK8ACHfh5ne2/EKZPmlIlE8DP1PAcHlVPRYKJ7TplnBR7qa/ZBfK57FbvBuw+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458947;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SclkB2SPIx2PiGWlQxpVCXcSt7l86AGGPu9VtrlZ8TQ=;
-	b=oGZlio+OEkmaq+zVpWwacYEeC3mL7RYWQIWpfdKSuEig5vl373kd3RlOh9papU6m5WLb
-	 d7c3CCGGR0IfSgmEIUwb+mZxQrpJ+U8dgt/H+O3OVga9guoeufEo3r+fJB4fdsR/RB8Id
-	 Nwr6xUPjgp+ll1JzfN7SFPJJt+83dr0knykBn9ybFDt3gjPU+dtNstAHnge82LAJNUABv
-	 B11nT7n2nMbRGHvBk3LhwZqZuTnmhsyh7cmlInr+PBD+dM60e7ZDzceL7bKHOS/rAvikE
-	 KUdlD4ji82vAKW6dHb+w02e5cntpWXpj751WxJUfGbBlcXVrGeEMqZXVO4nTjARiH5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796459130;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=5TRRiuvu/VKIY4TM4gH+0wwh+62FbNJQBAlIyYLCC58=;
+	b=ovwMPZ5NRPo1Bg9PmqokH0XdoVeH0FSbIsagY9z0649oBMx3k8H5StoTkvIA0WjEFjA5
+	 JG3xgi9LL3bn8r/k4wdYbJ3j7jHUnmt7bkDjmkuy5PNKBOdJQhDRH6GR31hN+WyWDEK89
+	 4plhikXD89MRNA1k4Tso+GJvD5vXZirz43uI/JEFddyKr0zY/+Tzkz73+u9BoulB3tWtz
+	 SLn26w3Ty/HGEPyBm6oLCylkTNZuy87p3Mb2O3Hm2S4bOyJjTAuI6drXhDnbgwnS8GcNv
+	 CGu+muuOx1VHh/EIpOgv+U31DgKnCekf8OLj9dhWK9SPPuTTzxCUCwe7bb98+yC7m0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=wCy1iQKN;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=rM+pZlk4;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=LdeqHdoj;
+	arc=none smtp.remote-ip=115.124.30.101
+Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5D3606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:22:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F5D3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5E0606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:25:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D5E0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=wCy1iQKN;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=rM+pZlk4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796458944;
-	bh=lGyo2fBBVmuV4eDbVrobyqeV5L1dA4AQywLI6gRsB5A=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=wCy1iQKNY+4gJNR+TaefAEY2U81+eTGTeZ2C8cqdcrDyDKYgh3Gw7EeGwFSM3jgSC
-	 I16OyGufwQGkzrMpwTkhGfqk0hxQhc+rUNDhI/d46tXlwMnsKOtvi0jQdyiOm1TRyy
-	 u07Gulm3Qm2pGnpGPnSPueP1KBBHwFTONIjXXK5i1AzsuERZlc7Aw8J0VRZZoBB5rb
-	 OYfLWWR8XtCoL+T9a1GJQ9N4nYg+YKQzsSbLNgqLLsg1/uNOvsRIkGr/HpOQ9mtFzJ
-	 WepWDzoqCUoZSXEBUGe8OynnEM7zzj/wmUApg/BL8GSsC5Oc7NVsIySvLYfyFF7NW2
-	 0VxwPZ6+uWkXw==
-Received: from kr1-hmac-real-2 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id s2fFEfTJTiS2-LVGgPWfJw
-  for <linux-kernel@vger.kernel.org>;
-  Sat, 05 Dec 2026 08:22:24 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796458944; bh=lGyo2fBBVmuV4eDbVrobyqeV5L1dA4AQywLI6gRsB5A=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=rM+pZlk4uL4G2nvbk89BJnG9vdwz+AMWa4heKFpGDGAw/CL02pc0wReQJm/k/zyvS
-	 n9zd37DU0QTjIPq/ezhHYK3WMFgFKu153efWG++UJB5xAddoTAm1MMomrAs6PqcoO/
-	 Wh/AtxWLMt7IjoPaPzzFarvp8Cq7kz9SdiJJWhBCzdjXHE1Go30mmOKjv7b2CHxzQ3
-	 0svcFjKt2LDeRzATJkY7+SB9hL80M94Whbwwb1HU1OyuuQLHS077WcxoSZJuE0vOXW
-	 JhjfSCyBYqE2RX49KaIKHWXj8Qk1bC8uBYQpEY2k+ZrYmkLb4SJX15EbeKlg4ZArgf
-	 ONgR5pMHI9iEQ==
-X-Session-ID: ZJdpygCjRxSS0qpY6CBrnA
-X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: eqYZFAMlFqJZ+HmdFAEr+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp104.wmail.worksmobile.com with ESMTP id ZJdpygCjRxSS0qpY6CBrnA
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sat, 05 Dec 2026 08:22:24 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Andreas Gruenbacher <agruenba@redhat.com>
-Cc: David Teigland <teigland@redhat.com>,
-	Steven Whitehouse <swhiteho@redhat.com>,
-	sashiko-reviews@lists.linux.dev,
-	gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4] gfs2: validate log descriptor tag counts during replay
-Date: Sat,  5 Dec 2026 17:22:23 +0900
-Message-ID: <179637501339.1425433.12125703467334955836@skku.edu>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=LdeqHdoj
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796459126; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=5TRRiuvu/VKIY4TM4gH+0wwh+62FbNJQBAlIyYLCC58=;
+	b=LdeqHdojtwyi6L9Tcyq06tgeczOt1KiBCCJZSsYIDmx+CRH03u0U7dYcQgInpEQFBoo1RH0AU3g0PLONWQgL3UqHRhErLmfQAz3sZmJtNmOwVAxkRoiFc5dWk9Is91LjLinPT+GdrvCUsFQtO3GdFgTIVF84IpYMeXYkw+ZRg7Y=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R731e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGJCoAd_1796459124;
+Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGJCoAd_1796459124 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 05 Dec 2026 16:25:25 +0800
+Message-ID: <2ba59a19-0b04-49ad-b7db-333075983532@linux.alibaba.com>
+Date: Sat, 5 Dec 2026 16:25:24 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,110 +53,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v16 01/10] ocfs2: Add new ocfs2_map_blocks() to introduce
+ iomap feature
+To: Heming Zhao <heming.zhao@suse.com>,
+ Andrew Morton <akpm@linux-foundation.org>, hch@lst.de
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
+ <20261203124037.4112319-2-joseph.qi@linux.alibaba.com>
+ <f1c990be-4a77-48d7-bb21-f21c1d708f4c@suse.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <f1c990be-4a77-48d7-bb21-f21c1d708f4c@suse.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Journal replay trusts ld_data1 as the number of metadata or journaled-data
-tags stored after a log descriptor. A corrupt journal can advertise more
-tags than fit in the descriptor block, making the replay scanners read
-beyond the buffer.
 
-Validate the format-specific tag capacity and the exact descriptor length
-before the replay-pass check. Besides protecting the tag scan in pass 1,
-this prevents pass 0 from advancing with an invalid or zero ld_length.
 
-Apply equivalent consistency checks to revoke descriptors. A zero revoke
-count underflows while scanning, and a count that does not match ld_length
-makes replay consume the wrong number of log blocks. Compute the number of
-revoke blocks without overflowing the rounded-up numerator so an on-disk
-count near U32_MAX cannot appear to fit in one block.
+On 12/4/26 9:53 PM, Heming Zhao wrote:
+> On 12/3/26 20:40, Joseph Qi wrote:
+>> From: Heming Zhao <heming.zhao@suse.com>
+>>
+>> As part of migrating OCFS2 DIO read/write code paths towards the modern
+>> and performant iomap framework, here introduces ocfs2_map_blocks() to
+>> replace the legacy, high-overhead buffer_head based block mapping
+>> routines.
+>>
+>> In addition, OCFS2_MAP_* flags are defined to bridge OCFS2 internal block
+>> mapping flags with the iomap API requirements.
+>>
+>> Subsequent iomap integration patches will build on this core block mapping
+>> routine. The implementation draws inspiration from ext4_map_blocks().
+>>
+>> Signed-off-by: Heming Zhao <heming.zhao@suse.com>
+>> Reviewed-by: Christoph Hellwig <hch@lst.de>
+>> Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+>> ---
+>>   fs/ocfs2/aops.c  | 70 ++++++++++++++++++++++++++++++++++++++++++++++++
+>>   fs/ocfs2/aops.h  |  2 ++
+>>   fs/ocfs2/ocfs2.h | 25 ++++++++++++++++-
+>>   3 files changed, 96 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
+>> index 4acdbb70882cd..64fcf6eb3d89b 100644
+>> --- a/fs/ocfs2/aops.c
+>> +++ b/fs/ocfs2/aops.c
+>> @@ -126,6 +126,76 @@ static int ocfs2_lock_get_block(struct inode *inode, sector_t iblock,
+>>       return ret;
+>>   }
+>>   +/* ocfs2 never allocates in this function */
+>> +int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
+>> +            int flags)
+>> +{
+>> +    int err = 0;
+>> +    unsigned int ext_flags;
+>> +    u64 max_blocks = map->len;
+>> +    u64 p_blkno, count, past_eof;
+>> +    struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+>> +    int create = flags & OCFS2_GET_BLOCKS_CREATE;
+>> +
+>> +    if (OCFS2_I(inode)->ip_flags & OCFS2_INODE_SYSTEM_FILE)
+>> +        mlog(ML_NOTICE, "map_block on system inode 0x%p (%llu)\n",
+>> +             inode, inode->i_ino);
+>> +
+>> +    err = ocfs2_extent_map_get_blocks(inode, map->lblk, &p_blkno, &count,
+>> +                      &ext_flags);
+>> +    if (err) {
+>> +        mlog(ML_ERROR, "get_blocks() failed, inode: 0x%p, "
+>> +             "block: %llu\n", inode, map->lblk);
+>> +        goto bail;
+>> +    }
+>> +
+>> +    if (max_blocks < count)
+>> +        count = max_blocks;
+>> +
+>> +    map->pblk = p_blkno;
+>> +    map->len = count;
+>> +
+>> +    /*
+>> +     * If we see this on a sparse file system, then a truncate has
+>> +     * raced us and removed the cluster. We treat this as a hole
+>> +     * and skip setting the iomap flags. The caller will set
+>> +     * iomap->type to IOMAP_HOLE.
+>> +     */
+>> +    if (create && map->pblk == 0 && ocfs2_sparse_alloc(osb))
+>> +        goto bail;
+>> +
+>> +    if (p_blkno) {
+>> +        if (ext_flags & OCFS2_EXT_UNWRITTEN)
+>> +            map->flags |= OCFS2_MAP_UNWRITTEN;
+>> +        else
+>> +            map->flags |= OCFS2_MAP_MAPPED;
+>> +    }
+>> +
+>> +    if (!ocfs2_sparse_alloc(osb)) {
+>> +        if (map->pblk == 0) {
+>> +            err = -EIO;
+>> +            mlog(ML_ERROR,
+>> +                 "iblock = %llu p_blkno = %llu blkno=(%llu)\n",
+>> +                 (unsigned long long)map->lblk,
+>> +                 (unsigned long long)map->pblk,
+>> +                 (unsigned long long)OCFS2_I(inode)->ip_blkno);
+>> +            mlog(ML_ERROR, "Size %llu, clusters %u\n",
+>> +                 (unsigned long long)i_size_read(inode),
+>> +                 OCFS2_I(inode)->ip_clusters);
+>> +            dump_stack();
+>> +            goto bail;
+>> +        }
+>> +    }
+>> +
+>> +    past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
+>> +
+>> +    if (create && (map->lblk >= past_eof))
+>> +        map->flags |= OCFS2_MAP_NEW;
+>> +
+>> +bail:
+>> +    return err;
+>> +}
+>> +
+>>   int ocfs2_get_block(struct inode *inode, sector_t iblock,
+>>               struct buffer_head *bh_result, int create)
+>>   {
+>> diff --git a/fs/ocfs2/aops.h b/fs/ocfs2/aops.h
+>> index 114efc9111e43..8dd6edd7c1a13 100644
+>> --- a/fs/ocfs2/aops.h
+>> +++ b/fs/ocfs2/aops.h
+>> @@ -42,6 +42,8 @@ int ocfs2_size_fits_inline_data(struct buffer_head *di_bh, u64 new_size);
+>>     int ocfs2_get_block(struct inode *inode, sector_t iblock,
+>>               struct buffer_head *bh_result, int create);
+>> +int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
+>> +            int flags);
+>>   /* all ocfs2_dio_end_io()'s fault */
+>>   #define ocfs2_iocb_is_rw_locked(iocb) \
+>>       test_bit(0, (unsigned long *)&iocb->private)
+>> diff --git a/fs/ocfs2/ocfs2.h b/fs/ocfs2/ocfs2.h
+>> index 8bee145e48887..0c2674615c3d6 100644
+>> --- a/fs/ocfs2/ocfs2.h
+>> +++ b/fs/ocfs2/ocfs2.h
+>> @@ -515,7 +515,30 @@ struct ocfs2_super
+>>       struct ocfs2_filecheck_sysfs_entry osb_fc_ent;
+>>   };
+>>   -#define OCFS2_SB(sb)        ((struct ocfs2_super *)(sb)->s_fs_info)
+>> +/*
+>> + * Logical to physical block mapping, used by ocfs2_map_blocks()
+>> + *
+>> + * This structure is used to pass requests into ocfs2_map_blocks()
+>> + * as well as to store the information returned by ocfs2_map_blocks().
+>> + * It takes less room on the stack than a struct buffer_head.
+>> + */
+>> +#define OCFS2_MAP_NEW            BIT(BH_New)
+>> +#define OCFS2_MAP_MAPPED        BIT(BH_Mapped)
+>> +#define OCFS2_MAP_UNWRITTEN        BIT(BH_Unwritten)
+>> +#define OCFS2_MAP_FLAGS        (OCFS2_MAP_NEW | OCFS2_MAP_MAPPED |\
+>> +                 OCFS2_MAP_UNWRITTEN)
+>> +
+> 
+> sashiko didn't send review result to list/me, so I past them here:
+> ```
+> Do OCFS2_MAP_NEW, OCFS2_MAP_MAPPED, and OCFS2_MAP_UNWRITTEN need to be
+> tied to BH_* bit positions?
+> In ext4, EXT4_MAP_* mirrors BH_* because ext4_update_bh_state() copies
+> map.m_flags directly into bh->b_state using EXT4_MAP_FLAGS.  Here,
+> map->flags is never copied to or from bh->b_state, and OCFS2_MAP_FLAGS
+> has no users anywhere in the series.
+> Similarly, ocfs2_map_blocks() duplicates the bulk of ocfs2_get_block()
+> right above it without refactoring ocfs2_get_block() to share the common
+> mapping logic.
+> Either share the mapping core between ocfs2_get_block() and
+> ocfs2_map_blocks(), or define OCFS2_MAP_* with standalone bit positions
+> and drop OCFS2_MAP_FLAGS.
+> ```
+> 
+> I suggest keeping the current define style. Migrating direct IO to iomap
+> is the first step, and we should plan to migrate buffered IO later. These
+> BH_* defines may be useful at that time. If all the IO paths have been
+> switched to iomap and the BH_* are no longer used, it won't be late to
+> remove them.
+> 
+You can check the review result in:
+https://sashiko.dev/#/?list=dev.linux.lists.ocfs2-devel
 
-Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
-Fixes: 18ec7d5c3f43 ("[GFS2] Make journaled data files identical to normal files on disk")
-Suggested-by: Andreas Gruenbacher <agruenba@redhat.com>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v4:
-- Use an overflow-free block-count formula and validate the revoke case near
-  U32_MAX. This addresses the Sashiko AI review:
-  https://lore.kernel.org/all/sashiko-outbox-249266@kernel.org/
-- Keep the revoke descriptor checks added in v3 at Andreas Gruenbacher's
-  suggestion.
+It seems sashiko updates so some unchanged commits now has new findinds.
+I've sent out the v17 sereis to fix some of them. And the rest I'd like
+to just leave them out of this series.
 
-v3: https://lore.kernel.org/all/179636379461.1106205.14894674361180500595@skku.edu/
-v2: https://lore.kernel.org/all/179632380570.3852104.9882872917590234700@skku.edu/
-v1: https://lore.kernel.org/all/179620509057.2012504.1338760759852960966@skku.edu/
+Thanks,
+Joseph
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-A reproducer is available on request.
-
- fs/gfs2/log.c  |  2 +-
- fs/gfs2/lops.c | 21 ++++++++++++++++++---
- 2 files changed, 19 insertions(+), 4 deletions(-)
-
-diff --git a/fs/gfs2/log.c b/fs/gfs2/log.c
-index d6876d2091c9..8dbebb432ac2 100644
---- a/fs/gfs2/log.c
-+++ b/fs/gfs2/log.c
-@@ -58,7 +58,7 @@ unsigned int gfs2_struct2blk(struct gfs2_sbd *sdp, unsigned int nstruct)
- 	if (nstruct > first) {
- 		/* Subsequent struct gfs2_meta_header blocks */
- 		second = sdp->sd_inptrs;
--		blks += DIV_ROUND_UP(nstruct - first, second);
-+		blks += 1 + (nstruct - first - 1) / second;
- 	}
- 
- 	return blks;
-diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
-index 657edd406dd1..e08d221f038c 100644
---- a/fs/gfs2/lops.c
-+++ b/fs/gfs2/lops.c
-@@ -790,7 +790,12 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
- 	u64 blkno;
- 	int error = 0;
- 
--	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
-+	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
-+		return 0;
-+	if (blks > buf_limit(sdp) ||
-+	    be32_to_cpu(ld->ld_length) != blks + 1)
-+		return -EIO;
-+	if (pass != 1)
- 		return 0;
- 
- 	gfs2_replay_incr_blk(jd, &start);
-@@ -925,7 +930,11 @@ static int revoke_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
- 	int first = 1;
- 	int error;
- 
--	if (pass != 0 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
-+	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
-+		return 0;
-+	if (!revokes || blks != gfs2_struct2blk(sdp, revokes))
-+		return -EIO;
-+	if (pass != 0)
- 		return 0;
- 
- 	offset = sizeof(struct gfs2_log_descriptor);
-@@ -1000,13 +1009,19 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
- 				    __be64 *ptr, int pass)
- {
- 	struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
-+	struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
- 	unsigned int blks = be32_to_cpu(ld->ld_data1);
- 	struct buffer_head *bh_log, *bh_ip;
- 	u64 blkno;
- 	u64 esc;
- 	int error = 0;
- 
--	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
-+	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
-+		return 0;
-+	if (blks > databuf_limit(sdp) ||
-+	    be32_to_cpu(ld->ld_length) != blks + 1)
-+		return -EIO;
-+	if (pass != 1)
- 		return 0;
- 
- 	gfs2_replay_incr_blk(jd, &start);
