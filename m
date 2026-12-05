@@ -1,113 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796474113;
-	b=TOpasjfbM2sVsoKL6G61LpT1b+ndbMVTmE6gQNNtfLiIWQVa/CuyDodWTh/PRQMHzaho
-	 EH16cSokaxL5cut0Mv6J9uv+uoMXhLfzExrZac3Ca1jvD91aXUu0xU0O2xgifOQ/JHOgz
-	 3YQCsFDpSeB6FEsssYO1+YAx5u9Id9P0GB6KCcz4iOqiOUJ/6UaI7x/GKzwf81avOA9fc
-	 0TXF1CxVdqFdMvZh4Oy5J9sGXbYPUpYs+atUn8zPgdmdqlSMypO3MVhTXr6EqB0E3iWBE
-	 hRhHy/EtvV4Fc+1K++0QHFxQH2E2YLhGBAiB0fr+OXy4NCvYz9Ptjp8jY68Nd/Eufaw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796474113;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796474439;
+	b=LGizmFWc0ykXGKx3M6o7PUw0BrfyG/4WZ0sKk6L4KAGNYVESPN6A7gC47YzbolEd/Miw
+	 UArHBED9NJggCLIbD0WR1JjdCa5o6TUw3k8Y5pxOJuNjLvxx2k+wlOOeGqkIDmgvrpIc0
+	 8EakrTuUF+Bp9Gf5JOuGR97+y1RuoD8IorCR37Qgbqe1s3jw+Rayn24fq4YMVtEUgOstC
+	 6xXKE8D2jhDmzfFE3F8QrFmxfoMnAEfoonw2jjyZp0ZNC5UJ551VtWk+8Ds/qn9seVb/Z
+	 8LhYABPgekY5ig6Jr020wjapVtX6G+SXXIxjPRPXu/lACMi62ngsxTPox/tc/3pYPIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796474439;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zewzjsG51vXBnDDEA1mXRMxbl2g3CW2fSn1qSXJRNW8=;
-	b=HbZWlwOwumJVDW61NSAW3q/1TGqke8gkZcIJ3RRvdNi+lfItOk/tlYTJajLBf24JYphS
-	 1xF3ZyEFGlf9dFXkaLVy1sQ2QJbfjaRW7M022Drxbwoj7C+XC6LwqK2CwF77N0qwzj2fR
-	 cn2Va9KrQfs39QR8eYbfURKUvI8rQW/8eQP1tUWoCPD7jgq0s5dTyMJuAbqDuAvQKMWBF
-	 0FdoI6vOyQvIhjUqHiYNF0lGg9ACXX3ahCxHPH1nmKzSNGQg/AsiM1+/pTBXSpM4xpsfP
-	 I09KvAVzLjV7avEvdeh19T6BIulMnrbx+7mChBdrRbG0vZkY+lrEtGoMqWAFKkb8Xkg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="BsWeb7r/";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pOjeHV04;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
+	b=BpGZijliKNmZZOHy6BSU/7bK8V1SlFNG4IvYfem7BU+vBHCQB5GCjeQIZ7B8C85ZVtRs
+	 DC89MXPEGX6Crqwz5HrWWKyKa2A759Ksr4USU/kPmrEKwRwDe1zWPqoO1CJmRjN2X5X5r
+	 c0skIsAa4TMooLbnAXNXFWEUA06iBUOiEO0r8p/6w5WXjqjsCbZ49GOiGCPmXtWkAIOwE
+	 UR3yWfncR8556W9LJ1VpoXClaqvgThKtyLSldAu7qKFDiyXdr/8/KhycGgp8eBZ80TGuY
+	 cG/obEZHkNBoif9M0p1a4aWOSveokeFIex7g6EInoIgZUwH+E/OS0qZN1cFN9g8sfAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxeW52Qb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1188606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:35:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1188606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F9EC606A332
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:40:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F9EC606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BsWeb7r/;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pOjeHV04
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796474111;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zewzjsG51vXBnDDEA1mXRMxbl2g3CW2fSn1qSXJRNW8=;
-	b=BsWeb7r/e0ae3FRciJgXyAADgJQTngQG1Ug8XcigMmfT+2bWLBotp6YmhfZCCi/rz+pYeo
-	ETllZpim0w+BsAUs4t8QegqE0+vBKKMqr7iASCw2IZEhtJQTC+dA1XJJmrKC0Hrg/x4X7U
-	x7nYo5c5dQpcvKWRjNHoBiIn3HxPuQM=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-438-AT7oHDJLOG2KpZ7yV0LiUA-1; Sat, 5 Dec 2026 12:35:09 +0000
-X-MC-Unique: AT7oHDJLOG2KpZ7yV0LiUA-1
-X-Mimecast-MFC-AGG-ID: AT7oHDJLOG2KpZ7yV0LiUA_1796474108
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a20e41008cso13008465e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 04:35:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxeW52Qb
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so1830174a12.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 04:40:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796474437; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NT7bhCEVcNzn3QyPuWguI+7NzJYQ5UHz/adaa2oqW+wd+6RZSZoIz/LWZ00eR1p9vI
+         XoVF6zDK6VQnDEGnJgpMGFR9goXOGFKRl7ZWGqrtULJMIgJ+Umlep+ZGvMTRvYfk5Dm3
+         mI8DADaRt8kI+XknPTGudnIE/tZqMfDOsxQATZL1S90Br2rl02xYHvnPK5FjmOJZtoYi
+         ZdiapsBl9AoNpj90136mpyBzTA4qtnfDT30ordFy7ez0KtZbMVehWv6IdVrHRz07/nXu
+         0ciSmlJOcG+P60q1FPsnXzAQ+FeZRBsE+KrVU+VPwdtBS03zbFBYH8MS0FDvlVbBl/sB
+         V0Jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
+        fh=lAqQU7YE8D419UxRXErIKNlgh6ppJN/QwDoFLZSEjfQ=;
+        b=BMtmGj9kWWctdqrVO7f9Q80GFHY7PErGYptdijkG5M8/oGhhYZG2TtLv7nPKLeyoQc
+         z1mT8o7OWlBX+clC+r/ITHjSfmEu8ciLzWBESRBJDAgctk+YO8dwPRFSIAY+qxZfnoln
+         FD4B+zB44LtSIWMrur3rLXbmkMayEPvWdiEJjckZjMAOwZ0lT/NEaHIPMwLsKLyfR4+r
+         u0Pi7LNJdd32aZwTchL3rEPg16lunfc5CKiA77ZnEvG6o8S7uD+TPpDAgOMG+aKd5rCp
+         Rrgq+YY9PVe8nqlUZLYpeGGQefsg1M5AYNIkMOFIbE6Gz+yzS1zodyIXrAQJozQsRkhG
+         yVxQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796474108; x=1797078908; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796474437; x=1797079237; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zewzjsG51vXBnDDEA1mXRMxbl2g3CW2fSn1qSXJRNW8=;
-        b=pOjeHV049Q/paFthImfxr26wKwUVGSWAF1vrUUQNawZUxFTLrqw3Eveh19MflD7+I3
-         WiGW4dEJw9odGMUPe7fXIWsB+czEUzQ7I8B0a3iKAJUzW6vdLP/2wkY73MClGB7I/LfJ
-         TiV3IKhzu08C1XsnRtX9Z9cFgrFO/t63fC5ZNUn1yDACWrioGhoC/GAFec+4zVY3JrnJ
-         b0HxGZbFgPdmnbqv5pi+rxeqKVavwfNrKutmqH0v2cyzk15kN/WUcaZ35Ukp3CHDjRX9
-         tVtHNRbYVKZjqdNqsJt6Uv7y3zJ9HclX7z1AdtezVLM5kdc4kET1EooqqXwZ8ZapqZiR
-         t+TQ==
+        bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
+        b=lxeW52QbudEBZCxWn20AWR5vdPqOOqrniL0Sk2AVBp5haBexToWblpQrl5cVL617Fo
+         GjpxeV5LHKCijkSnGMTCnYa2GwEPqdBsdp4zSM8Dir41myKlVwkJzWtWDU+fTWtl9X5s
+         cnGPJZ79R1JV9dv94DFh2gO9cSkLCeYGjWO31L9I5RfI/yE9N0TYgBbmihQYkJOA4Avi
+         CD/u8Y6gzIuRPopKJr5KzhxBFeeTZY3H0AkSafUbN8tcnYAKu1SnXz71pjesiTzpFebp
+         FLvu4ezcrroSGy+5rE8+m3U6R1F9J+0iSV4WGXgshl+0bU7ek0hvFSvjqXMQvSHwVHWY
+         1EDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796474108; x=1797078908;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796474437; x=1797079237;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zewzjsG51vXBnDDEA1mXRMxbl2g3CW2fSn1qSXJRNW8=;
-        b=xLprrgW1f3o3XnELQn/tQbPlTOgSKAxilFy3GeiDHq2YwBgNahAPi+ryY4m101cbNZ
-         tCgz1/E2cjNpFzHiRqctsvdgyC69QeavqCl3On4GqSb4a3Xd9NiNi6npK7Nvxy+xejNa
-         G+Q8H+UBrcB4NncnO087cZxb3N8OBQgp8KqnY7YzhxwmnDGaPdIqQY9ugohTThCq0HEe
-         Ox2pt2sMepmvW+hL92Cb8E50758pIGy20+TyjfwdWYDBiuYizVDs758E6ku3ho2Qwf4b
-         IvOwLtLo1cMpHOPwzk9aikpiTVlsbdOeQgRX9r5JaPtVvnp0tRRZo9pYiuS3lK4IzBYm
-         eyeg==
-X-Forwarded-Encrypted: i=1; AL+hErEWFolXmAJ7AMZr1Tb3QlppN3NZmTlEk/6PpH1qm6Tl5cnZ9Mmps5Y04Af3Vkf3b2wnjo6Ctkr8tPLGlEw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8BboAn9gHOhDIONqHZORxGXmAjTRfaIn835dM5DwfhwL/c8wgD
-	QbeUqFo4UCPPG7tvcJf7ZjtYHQOQ6e/OYDmNp0xDZVs/sKeA0iMcINJNLrlxMiZpukX721v8GlJ
-	jE61aD6VIKxXaYKF330CPHE434+o5dZQEKbUwbmYsQXkUv0xRBHPy91sjlEb76+fyFQ==
-X-Gm-Gg: AZFdTZdCmZy0GUy4efWDcurnnOpSTSPm/L0en+U7ibHKkX/oPanQb/EFmEpkR+TAYZ+
-	JcKTlftaiy71pdEJqOCTab7gi0lUHFXQV3ExhgX78/RKdhjVq6Ug18w8OJudTpUKX4kaam18JDD
-	zqKas1xcEACZhr/RDhJdSiZ3Tspc5JwvoHoTFXmNnZOZZWsC9nHRXX/BFquPUYL0XHO+thm4Rqe
-	VaTjiyyeOPKWiCkCqUXAZQX2EWnOZvoQ1PwsvsIjDh+qmq1B2ksKuXjCkGdBeEYQMgOFUzH9b0F
-	wbHZ4zr01lEukQCsjTAtfu5u8DWXFY3Q5P0RblFS5o0+OwDlOh+7RnYwKNEmZoSxZ2j5PBbDgTj
-	EOBDsma/GDTPuqvYLal1ikTqK376/YMnc0vs+wPNRJAE=
-X-Received: by 2002:a05:600c:314a:b0:4b7:6aac:7406 with SMTP id 5b1f17b1804b1-4bbeb6ecd1emr87626635e9.3.1796474108136;
-        Sat, 05 Dec 2026 04:35:08 -0800 (PST)
-X-Received: by 2002:a05:600c:314a:b0:4b7:6aac:7406 with SMTP id 5b1f17b1804b1-4bbeb6ecd1emr87625905e9.3.1796474107539;
-        Sat, 05 Dec 2026 04:35:07 -0800 (PST)
-Received: from redhat.com ([2a06:c701:73fa:9a00:793e:eac1:d749:dcc7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm10676773f8f.34.2026.12.05.04.35.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 04:35:06 -0800 (PST)
-Date: Sat, 5 Dec 2026 07:35:04 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Peng Fan <peng.fan@linux.dev>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH] virtio: reset the device when probe fails
-Message-ID: <20261205073228-mutt-send-email-mst@kernel.org>
-References: <20261205-virtio-reset-v1-1-c2203390b005@nxp.com>
+        bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
+        b=a3lo/0hwiN08g5D+n7CHUx/H3/fCYf5WLeDzyzfHW7mfR6gHnTnomjinucH6W1f1Dq
+         FB+33ffP/hWsHdZBRNdMs7gv5uBQlAVIlnjzdGrrDiwGUfy/KkdpG1eWbrVlLEY8LSYX
+         cBsTIyIrL7V6UfvhuO6VgCI4PSV++gDASpx2bpeBcdM4e5VnKC06lxP28YxP3vbes3uq
+         EeL33rishvrjNWWNKUBRasIMPKN3TZPf0Sr6/RrUhep2MjdezxpjgRBzjrJwM7Zu90hO
+         5Bf0Nlh7eGln2SQ1mWVn4A1F3gkdzJYTNIQAaePkv5PXFr2Qn22Bv5nuzam9RlRl0zWs
+         EqVQ==
+X-Forwarded-Encrypted: i=1; AL+hErHq1+QOv4AKVm1nB+K+wDk8mFc04YhC35HO+nuKff/FoZkdrncYrinyrbaJi9mTuRzoyVAHaCHNCvO7um8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQMft0GHgwQdPzaGogdXdriN2RwaDnxvpJOTaEdmMHaXPrNmSm
+	cwyJxn2clDiPAXEmuGHtg/sMESWX8WjJSouYFUJUhnf0EscJaQefHdApy0OadHcI3+6xj4ekyPz
+	yU10v/zi333twY979dVF4fJgabhfohak=
+X-Gm-Gg: AZFdTZe6D1p4kxUht7xw2c34T5o9nEtbWcrehr5iyD37BzHyYKIvBaeq1bub92ojqsU
+	8qAFOOjgCYXAeqaj1HvYITEeZblcKKy8AJOhtenRuG7L77H2s+GLEj5wy1m3uaNrrEurh0R05rl
+	awp1rZ8RcKG1AWh3RLuppYv8Z76nznxngX1xubyhGvdeWz1tUYdAOODxbChdrY6vAtqlZ+bS/z2
+	ke4euytLBYTAfXKUdzOkNNDCCa3d+1Tj/CIXP20djHIbL0XrTn+uKRUvohufvyIyG2ZeTsKasgJ
+	S3nc/A3EYu/jAOEcIjN4UO78l3hyIYva1FoMKAoiXu3J0DX5ljaKB/0n8dD7Z53gPETiue1onCg
+	VGO7ZCNBxhFmPvfjVX1V0mKjQ/iSqS1z1s4LH+RIYnx01/twcp3Ce4r6yhsjYnuTn1xofXQ==
+X-Received: by 2002:a05:6402:c746:b0:6bc:2470:e2f3 with SMTP id
+ 4fb4d7f45d1cf-6bcc1c0cdebmr2992368a12.31.1796474436771; Sat, 05 Dec 2026
+ 04:40:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,167 +104,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205-virtio-reset-v1-1-c2203390b005@nxp.com>
+References: <20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com>
+In-Reply-To: <20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 5 Dec 2026 13:40:24 +0100
+X-Gm-Features: Aa3M54pVNq_02UNnD7x1kXoytcRVPb7eD7gpRdoDvdsWwnKpYt_gXjG0L4xVTAA
+Message-ID: <CAOQ4uxgKFzFpNTCJFCfXmCa+TEw6_HNkDtM05LeX06HzSfG9kQ@mail.gmail.com>
+Subject: Re: [PATCH v2] ovl: do not revalidate disconnected real dentries
+To: imeoer@gmail.com, Christian Brauner <brauner@kernel.org>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, linux-unionfs@vger.kernel.org, 
+	fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 05, 2026 at 06:27:26PM +0800, Peng Fan wrote:
-> From: Peng Fan <peng.fan@nxp.com>
-> 
-> A driver probe can fail after the transport has already enabled the
-> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
-> modern delete path does not clear it, so a failed probe leaves the queues
-> enabled. Because register_virtio_device()'s reset is not repeated on a
-> later sysfs bind,
+On Sat, Dec 5, 2026 at 12:14=E2=80=AFAM Song Yan via B4 Relay
+<devnull+imeoer.gmail.com@kernel.org> wrote:
+>
+> From: Song Yan <imeoer@gmail.com>
+>
+> When looking up a copied-up non-directory file with a lower origin
+> after dcache eviction (e.g. drop_caches=3D2), ovl_lookup() decodes
+> trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
+> stores the resulting disconnected dentry (d_parent =3D=3D d, d_name =3D=
+=3D "/")
+> in oe->lowerstack[0].dentry.
+>
+> On the next cached lookup, ovl_revalidate_real() invokes
+> d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
+> dentry, passing d's own non-directory inode as dir and "/" as name.
+> VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
+> lowerdir this fails persistently with -ESTALE: since v7.1 (commits
+> 2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
+> while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
+> immediately; on older kernels fuse_get_dentry() invalidates the entry
+> timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
+> which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
+> -ESTALE without dropping the overlay dentry, subsequent accesses keep
+> failing until the overlay dentry is evicted.
+>
+> Reproducer with a FUSE lowerdir (index=3Don ensures origin decoding is
+> enabled for FUSE's null s_uuid even when redirect_dir/xino are off):
+>
+>   mount -t overlay ovl \
+>     -o lowerdir=3Dlower,upperdir=3Dupper,workdir=3Dwork,index=3Don merged
+>   echo copied >> merged/f
+>   sync && echo 2 > /proc/sys/vm/drop_caches
+>   stat merged/f   # ok
+>   cat merged/f    # ESTALE
+>
+> Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
+> and return 1, matching VFS behavior.  The upper dentry is still
+> revalidated as usual, and a root or disconnected lower origin dentry
+> has no parent-child name binding to revalidate.
+>
+> Fixes: a9d019573e88 ("ovl: lookup non-dir copy-up-origin by file handle")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Song Yan <imeoer@gmail.com>
 
-what is a sysfs bind?
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
 
-> setup_vq() then rejects the still-enabled queue and the
-> device can never be bound again.
-> 
-> Reset the device in virtio_dev_probe()'s error path before marking it
-> FAILED, so a failed probe leaves the device in a clean state for rebind.
-> 
-> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+Christian,
+
+Would you mind picking this one through vfs.fixes?
+
+Thanks,
+Amir.
+
 > ---
-> A driver probe can fail after the transport has already enabled the
-> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
-> modern delete path does not clear it, so a failed probe leaves the queues
-> enabled. Because register_virtio_device()'s reset is not repeated on a
-> later sysfs bind,
-> setup_vq() then rejects the still-enabled queue and the
-> device can never be bound again.
-> Reset the device in virtio_dev_probe()'s error path before marking it
-> FAILED, so a failed probe leaves the device in a clean state for rebind.
-
-why is this repeated?
-
-> 
-> My test code as below, two parts: a test ko, and a userspace program.
-> 
-> ---------------Driver-------------------------
-> // SPDX-License-Identifier: GPL-2.0
-> 
-> static bool fail_first = true;
-> 
-> static int vpt_probe(struct virtio_device *vdev)
-> {
-> 	struct virtqueue_info info = {
-> 		.name = "vptest",
-> 		.callback = NULL,
-> 	};
-> 	struct virtqueue *vq;
-> 	int ret;
-> 
-> 	ret = virtio_find_vqs(vdev, 1, &vq, &info, NULL);
-> 	if (ret) {
-> 		pr_err("VTTEST find_vqs failed: %d\n", ret);
-> 		return ret;
-> 	}
-> 
-> 	virtio_device_ready(vdev);
-
-This is the bug, is it not?  If you call virtio_device_ready you must
-reset?
-
-
-> 
-> 	if (fail_first) {
-> 		fail_first = false;
-> 		pr_info("VTTEST injected probe failure after device_ready\n");
-> 		vdev->config->del_vqs(vdev);
-> 		return -EIO;
-> 	}
-> 
-> 	pr_info("VTTEST probe succeeded\n");
-> 	return 0;
-> }
-> 
-> static void vpt_remove(struct virtio_device *vdev)
-> {
-> 	vdev->config->del_vqs(vdev);
-> }
-> 
-> static const struct virtio_device_id vpt_id_table[] = {
-> 	{ VIRTIO_ID_INPUT, VIRTIO_DEV_ANY_ID },
-> 	{ 0 },
-> };
-> MODULE_DEVICE_TABLE(virtio, vpt_id_table);
-> 
-> static struct virtio_driver vpt_driver = {
-> 	.driver.name = "virtio_probe_test",
-> 	.id_table = vpt_id_table,
-> 	.probe = vpt_probe,
-> 	.remove = vpt_remove,
-> };
-> module_virtio_driver(vpt_driver);
-> 
-> MODULE_DESCRIPTION("virtio probe-failure rebind test");
-> MODULE_LICENSE("GPL");
-> 
-> -----------------Userspace code snippet------------------------
-> static int scenario_probe_rebind(void)
-> {
-> 	char dev[128];
-> 	int ret;
-> 
-> 	if (find_virtio("virtio_input", dev, sizeof(dev))) {
-> 		vlog("VTTEST probe_rebind SKIP: no bound virtio_input\n");
-> 		return 0;
-> 	}
-> 	vlog("VTTEST probe_rebind device=%s\n", dev);
-> 
-> 	ret = writef("/sys/bus/virtio/drivers/virtio_input/unbind", "%s\n", dev);
-> 	vlog("VTTEST probe_rebind unbind rc=%d\n", ret);
-> 	usleep(200000);
-> 
-> 	ret = insmod_file("/test/virtio_probe_test.ko");
-> 	vlog("VTTEST probe_rebind insmod rc=%d\n", ret);
-> 	usleep(500000);
-> 
-> 	if (has_driver(dev, "virtio_probe_test")) {
-> 		vlog("VTTEST probe_rebind FAIL: first probe unexpectedly bound\n");
-> 		return 0;
-> 	}
-> 
-> 	ret = writef("/sys/bus/virtio/drivers/virtio_probe_test/bind",
-> 		     "%s\n", dev);
-> 	vlog("VTTEST probe_rebind rebind rc=%d\n", ret);
-> 	usleep(500000);
-> 
-> 	if (has_driver(dev, "virtio_probe_test"))
-> 		vlog("VTTEST probe_rebind PASS\n");
-> 	else
-> 		vlog("VTTEST probe_rebind FAIL: rebind did not bind\n");
-> 
-> 	return 0;
-> }
+> Changes in v2:
+> - Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
+>   as suggested by Amir Goldstein.
+> - Update Fixes tag to a9d019573e88 ("ovl: lookup non-dir copy-up-origin
+>   by file handle").
+> - Update the FUSE epoch regression version from 6.16 to v7.1.
+> - Keep index=3Don in the reproducer (FUSE leaves sb->s_uuid null, so
+>   ovl_lower_uuid_ok() disables origin decoding when
+>   ovl_allow_offline_changes() is true).
+> - Link to v1: https://patch.msgid.link/20261204-b4-ovl-disconnected-reval=
+idate-v1-1-f9bf277d1a43@gmail.com
 > ---
->  drivers/virtio/virtio.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/virtio/virtio.c b/drivers/virtio/virtio.c
-> index c8be1a3f479d..bf3ae7210456 100644
-> --- a/drivers/virtio/virtio.c
-> +++ b/drivers/virtio/virtio.c
-> @@ -362,6 +362,12 @@ static int virtio_dev_probe(struct device *_d)
->  	return 0;
->  
->  err:
-> +	/*
-> +	 * Reset the device so a failed probe does not leave enabled queues
-> +	 * behind (virtio-pci queue_enable can only be cleared by reset), which
-> +	 * would otherwise make a later rebind fail in setup_vq().
-> +	 */
-> +	virtio_reset_device(dev);
->  	virtio_add_status(dev, VIRTIO_CONFIG_S_FAILED);
->  	return err;
->  
-> 
+>  fs/overlayfs/super.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+> index e61aab199..94e1d00ce 100644
+> --- a/fs/overlayfs/super.c
+> +++ b/fs/overlayfs/super.c
+> @@ -95,6 +95,10 @@ static int ovl_revalidate_real(struct dentry *d, unsig=
+ned int flags, bool weak)
+>                 struct inode *dir;
+>                 struct name_snapshot n;
+>
+> +               /* Like the VFS, do not revalidate a root or disconnected=
+ dentry */
+> +               if (IS_ROOT(d))
+> +                       return 1;
+> +
+>                 if (flags & LOOKUP_RCU) {
+>                         parent =3D READ_ONCE(d->d_parent);
+>                         dir =3D d_inode_rcu(parent);
+>
 > ---
-> base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-> change-id: 20261205-virtio-reset-20cdadf66a6f
-> 
+> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+> change-id: 20261204-b4-ovl-disconnected-revalidate-58343ebb61ce
+>
 > Best regards,
-> -- 
-> Peng Fan <peng.fan@nxp.com>
+> --
+> Song Yan <imeoer@gmail.com>
+>
+>
