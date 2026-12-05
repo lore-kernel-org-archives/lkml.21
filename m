@@ -1,45 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442785;
-	b=x2DC+sbw4ejscw6CdLDOA3g2R4XK8A5vBgbGvmPj8dZjXHgx3u/Q917yVB/o2/0G2bd4
-	 a+uSBnrxo2SYT4ibFG9/ZI4YQbRa1Ru99KO12SP7MUdWvN6yzjlLTXvYw99ITiEmxGi3r
-	 8lwFnPdJKXamWQC3iGrodOQd8MrZJ1c8MA9smk2kUW3Nzi4r9Ug2X/6/cpzaHD3BxDpHw
-	 2TAWbDjZCRiDWZ0z+PIZ88Pqn8O791Tpy6IdgOAxsOrrkv+uCtzzx+6soFAiDWKgn3N8z
-	 4IAHOMZ7Z7o3Xqf3ZTpmlv2pCMpyg441Jyu8IDSyhr93hwK4DX1XJY9TN9hlZDpDHgQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442785;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=lAH189zvweuQFybAfrqLHL+FxPL3WvHbqYrp9/delAU=;
-	b=zdbCZe6sdUACGPgjDe7z1BGbRUm23d5fKwOGTw612BaTeXxekEVH+yDVPcJRT3wVcfOK
-	 qRvlCXhTWi1JkFLcj16etCKeyIQ11W5P3ufYmmF4zEPKtNwrxPUyB04xeoLOJEYxUY826
-	 zdvB0pLo5l0cl7NFj6UiBDKdsoyNAjqhm3Y53CGtoOebfr3lzqeMuBTQ8RIMf8UdfJRma
-	 UijmKbHl6K3BB/fXCipBDPD25sTwGLDJ/fOcBIXDtgxKRGmCOvwm4+/dm/r0eQHAiED8I
-	 Ll7QFdaEHstzxns8OxBpjOA9OxweIy8GDnHyNTzdmEM7MHFuqzTPJDW/2aywPGyHCqA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcitjWlg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796442914;
+	b=xG0dT1BZPd2Tq2BRuU+WQ0iduQLhoF2dFUVsGKJ6a8B1FStwnzSt0uRSMyUcxjz0zBBa
+	 2if2RPaJWDpFh+frOCL0UWu/aVM7BhXVONv0saabH4bMyZPIhroseYChkgMD5J8xcaiPF
+	 +SEkkSJlK3l8kKnp5DHwYXCIUxJeWAEyRNmFV4Nnsi83dYbxKJ3PFcSyiiQrNrQktOy4t
+	 Xs/fIry77845R9+//EcY4pGLpgeWms4TCsjkA8qBWg6SfYDQkoJNrCv+rkfHlw6hlUOso
+	 L3yM7cGOA3SccEvU+gNH1hbFWIaIODMaoHHHWdy4DIUCAiSRK7ek4uSJM+PbnMMvRog==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442914;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=TSC8t2IinID/S1rJYlxSRy/QsBJ73UQPZN1waZrncb8=;
+	b=oOmOKEQ1PFQJD7kVsxEYCvZX6OKbEcnht/kssux18L7H4Gf+qXNWqcLuCfl4Dmv4aqtQ
+	 wVq0iQtum5NA5uTzNvETSJfjDSilUVNYALZ9a7wyDl+7TiBivHyA8xLenivhhpehlNi7r
+	 BBzrVtH8a4rTffx7X9QiR79aiCNdgeX0mEuit/4Jwqv44T/ZCOnrMo0X6IwWYY3SES0Bq
+	 6sv/2L4+ZFsgmEVJgHIYFnPh4tsPAWs6fUt36FTPjiV83EGzuW/zE+loLN3yM9tSFBk1q
+	 S9zMNMTqspUyJsj6ACnzU4VPzzWQU5VKezZUAerSR06FCz7mwYfbZ91kb4565GvaC1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YtQcu1mx;
+	arc=fail smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C59D0606A322;
-	Sat,  5 Dec 2026 03:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFDE9606A32D
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 03:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFDE9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcitjWlg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E49C1F00936;
-	Sat,  5 Dec 2026 03:52:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796442785;
-	bh=lAH189zvweuQFybAfrqLHL+FxPL3WvHbqYrp9/delAU=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=UcitjWlgDTpSBeIOitb095u2vu+KcMtAwYEtpRrDgdMLEKdb8GqgG1gTA1/pbzKKH
-	 VKF/Qp6xQgzjA7ga9sAGLcz2t2wvpUvn8sQsFIGPw3inEZJxC1sqyM4kpIAWRX9ycd
-	 o6vaEDBY2C6cUi2+rZIAnr4jmbnJ7IL0rcNnpU90HLnhg5DeFaVkK09uwDHQRIvS1s
-	 7wEJr0/prYpHVUO+9RB2trEfMXnjYKcYTBHQvos4xF8R/7MslFn7xnGz5fV7fvvIZF
-	 EFm0i7D/S21o6e+68/fZl4468gluy7g2YqgEQwEvpeekmIrlMrWXE+AhNzCP3AJWkK
-	 2lOgZ+ZmfqTMw==
-Content-Type: multipart/mixed; boundary="===============1338737120893096628=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YtQcu1mx
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5be4fea434bso2536255e87.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 19:55:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796442912; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GTBCd7n1ivSVyNvSSLPpxFnEN+N+O5E6gMIvs0jteIclKj3+xsra8bR7/nM/DSEMul
+         jKVwPCQxLCR7TfjNgqsS5jzMFToHUyKdbD13l/EFVGQ2/Muy7Lx9W/s60H3nnGbz250F
+         GdnCJzqvFY1BfWwwPfTHp3B1b3V66SKIJ5+KBCetwEh3rm1IMnLEP9RNe//WU6ZnJqIK
+         07ENn3tV7QIBgDBKNlacoJcRjnzudLvxZ2J/SBwIdnKoO3Xh1HoZh2sWNjxJlxwBz8yR
+         xvi8f0ax5Xr7ruupTHSgJL3BlEZszpLx/lnHOKIsDZFA2KI/rEzt9ZbMBC7Gd2PcMq5U
+         T8Zw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=TSC8t2IinID/S1rJYlxSRy/QsBJ73UQPZN1waZrncb8=;
+        fh=wa1DQoz8I8aK2pynqlDMN/zPLBlMRDn5w4r1/wLnXR8=;
+        b=X5yoEndOopDG7ySdXceqea4OjsPnbPykT17zBEKmm9oCVm0Xqvnt5AGAll4AB9Nw/Q
+         uUbc3R+yjQDinTU3jngrcHJ4/AIpGpfPK2Tl8efAxOJ/JTJo44TcUzvnGCC9guSGsF1B
+         ojuEd1nfy7BFtysWRPL8WjResfMgmNg0PaPeIMXcWzDJPxHGgVjLqg67B7/bquFMBexu
+         MH8XM9D9QBqReD/nVJzVuEzv79AE9r1u9m1tq/qhiF6gYZNdu915RKWlSNFcytY1a0HD
+         Ujp+UIISuK6VguVKCW701I6BY+MlcIJfxgYqGxc13B4Q65DlBjcK4pQZrsC3+sRmDwFD
+         Y+nw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796442912; x=1797047712; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TSC8t2IinID/S1rJYlxSRy/QsBJ73UQPZN1waZrncb8=;
+        b=YtQcu1mx8p+SoQhXEpMgQOisqpXP3LyAt07cJ0oxXB1CSCYTfRXK84ncsFigjcsqox
+         HDa4GWN9vinde++TOsm8yjaR7mu5jQbn0mpNOW9thu3ZsL0DXrYoUo8JmTgYqc0AUJSN
+         L3Qt6oartZZj1v5eb9bg+5iTmtUBlQAmRUBreBbJBc+UKWmtJybuWyuyTOJxfuNujypF
+         HK2bfmvBCS9AuvN/gNpQv1jPL44cUFugAgluwiWaysdIM+uic91NaMh7vCxR/AJL0eNG
+         1eAh1sH12raRTgLApVm3jBem7WumohB7bw4sUP/0oyN3XDsk9wpXFAW6k5gcnQpr/zKq
+         N1OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796442912; x=1797047712;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TSC8t2IinID/S1rJYlxSRy/QsBJ73UQPZN1waZrncb8=;
+        b=d02uHHYw1GBas5F87LKstfbJsHVoIDqA/FSOv5Dl0CUJsRz1AVCcMqLh2z24Mqk0lY
+         NxEWz7yZnB4WEDy7vMpPFDUzOapKLCphc2/gDH8GuVHEoA//hwZV4xPpDdGbRFYdr0Zm
+         Fu2aWr95PIGKNm0z55XakogrdgZFX1eUU05Cr/ct7Pin2qvBFhA3TGOdXwBW3XG2Jchm
+         JKSEFhrXcqQEv1xzAmVkfFEEzZgEVr3Qm7/ITzsFJ3xk55E2/P7S2GYUs1jCOSM3OarQ
+         n6F8Uqs2WKle7UMsw1IhuwqHnjYrh4AGW222HBiGQPNfa2rpSDcWvu2iheqH0t/fCG1V
+         ctwA==
+X-Forwarded-Encrypted: i=1; AL+hErGIhGXzrI/aVYaY94YzhLm8H7N/FNPbOFW2t8cLA6gCJoJ4BGGJZ5qaC368/F4L3JSfDZAuVgUw84opE9I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQIGqaEUwUCe7OOVGk1hJLPfRnpp9YRFeR10pKLo/j5UbmFiu2
+	8xbdoga3zpu44fG4B6LcBt9vOj8qx5xAt43+z9mTaqKkG13vKFa4OVnUZ+cqLTuHEOIe6+029Iv
+	WgF0kOVXk0BntJXPIkmnJYcFpCaeNwK4=
+X-Gm-Gg: AZFdTZdmgZXu5ewZr36eLkT/3+7RLcoWzqn66N+rTko94Nm0pTaF0kxWvUEZOPuAO+U
+	YRlXkiu4D6R2FK7txOUT8gCOAlLZGDeRMKhYMyD2A48n0+fCNSfzoZ+TdkWxeN7FWjPOC6i37Xu
+	pFssqZ9llhyMCCm3HTMZgtSfRyiVzce58bkOePVAqbrTyzrjpyfAD896iEgAEWKYYR6X8YPiKu+
+	jsvY3ehpTTA/KazDeLlad+jR2bDp0YZcwzogMli5oCzn+26rfrp7Fw3aYGfW13gujrj+tR3NiBb
+	PXHbwLauprS9RTJb3HdrzW/Z2sPreaBylCi7656T/8jnqmljSdToQMcvWdGxu91ljW4SsbEzds7
+	vTTW9/oZxWTvSeokF0V+3Re+7RAjfwlChZ28n3w==
+X-Received: by 2002:a05:6512:b86:b0:5c1:a96d:9120 with SMTP id
+ 2adb3069b0e04-5c3861c6ad7mr869110e87.19.1796442911738; Fri, 04 Dec 2026
+ 19:55:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,70 +103,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <a679d457866ff79e81c4e12b19c7994d98604fef846acef678ffee3c2e6fa0ca@mail.kernel.org>
-In-Reply-To: <20261205032633.1702772-27-jarkko@kernel.org>
-References: <20261205032633.1702772-27-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v10 26/28] ioctl: Register the runfd ioctl range
-From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 03:52:59 +0000 (UTC)
+References: <20261126141137.1261866-1-graypanda.inzag@gmail.com> <31bc4b3f-5ffc-4a31-861a-48e00051a0e0@redhat.com>
+In-Reply-To: <31bc4b3f-5ffc-4a31-861a-48e00051a0e0@redhat.com>
+From: Junyoung Jang <graypanda.inzag@gmail.com>
+Date: Sat, 5 Dec 2026 12:55:00 +0900
+X-Gm-Features: Aa3M54oKqasCvPNe2gwEcHjBntnoXsQQ6n_TzvHq_lABNQ8YIlzKfQIrzCmYV1I
+Message-ID: <CAO7ntTSoMDCs3kBHTv56q=Vsq8+vLjQjUQCM9BiN6Np2MHwabA@mail.gmail.com>
+Subject: Re: [PATCH net] net/sched: sch_choke: fix skb leak on packet ring wrap
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Gwanhyun Lee <gwanhyunlee@gmail.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
---===============1338737120893096628==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-> ioctl: Register the runfd ioctl range
-
-TL;DR:
-- Possible misaligned ioctl-number.rst row may trigger a Sphinx docs build
-  warning or error
-- Commit message ioctl names don't match the header (RUNFS_GET_NFSD vs
-  RUNFD_GET_NSFD)
-
->     ioctl: Register the runfd ioctl range
+On 11/26/26 20:19, Paolo Abeni wrote:
+> On 11/26/26 15:11, Junyoung Jang wrote:
+...
+> Sashiko noted the above causes a behavior change:
 >
->     Reserve ioctl magic 0xB9, sequence numbers 0x00 through 0x0F, for
->     RUNFS_GET_NFSD and RUNFS_SHARE_NFSD.
+> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261126141137.1261866-1-graypanda.inzag@gmail.com
 >
->     Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> and I think we should avoid it.
 
-This isn't a bug, but the ioctl names look wrong here.
-include/uapi/linux/runfd.h defines RUNFD_GET_NSFD and RUNFD_SHARE_NSFD, not
-RUNFS_GET_NFSD and RUNFS_SHARE_NFSD.  Could the commit message use the
-names from the header?
+Thanks for pointing this out. I just sent v2, which sizes the ring for
+holes and compacts live entries before wrap so admissions below
+q->limit are preserved:
 
-> diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
-> --- a/Documentation/userspace-api/ioctl/ioctl-number.rst
-> +++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-
-[ ... ]
-
-> @@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
->  0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
->  0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
->                                                                         <mailto:linux-hyperv@vger.kernel.org>
-> +0xB9  00-0F  uapi/linux/runfd.h                                       runfd uAPI
-
-Is the Comments column aligned here?  "runfd uAPI" starts one column to the
-left of the Comments text in the neighbouring rows, which puts it in the
-blank margin between the columns of this simple table.
-
-docutils can report "Text in column margin" for such a row, which would
-turn into a warning or error in the Sphinx documentation build.
-
-Could one space be added before "runfd uAPI" so it lines up with the
-other rows?
-
->  0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
->                                                                         <mailto:pasha.tatashin@soleen.com>
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
---===============1338737120893096628==--
+https://lore.kernel.org/netdev/20261205035232.2243251-1-graypanda.inzag@gmail.com/
