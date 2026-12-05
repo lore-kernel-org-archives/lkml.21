@@ -1,87 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796446331;
-	b=N2AkHH1t37oYzUzCIBVsuWgckUEgE24qk+/paFpvrUT6ok7dLLTwmQXHGJS8C2G5gD1+
-	 VQ5dgYPugkZ+K+DBoX/VWlFpji37Aq8q/vC+eVvdy2vMS4CLLOPdq2EEvYaGugnNHlMfa
-	 AcbtOflYPzU/lzMKt86DBye4UJmL9N5sefcOrerrAitN4ibnuIor9m+Cd/qmJD9QP8pvr
-	 IJLD+QCgIaRauhqTRfSJTwvTQg4KJWT7b4BiQg8bd2WGr+SlVwYnV+2FcDeac6zsEdj+Y
-	 z2T+6NNmKoQIqyE18GMUyf2J4XL5U0OZgu4XoEJhOiO4JYtJsHNim7BbirD1YNaeAgw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796446331;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=MxPI+nXNqy3nTLBjF2v0LbXfU9GpVI59sEsL/J5J7t8=;
-	b=z81or84/Ub88gVvsTZR67f8x7k+tPFrHJi6xHjSzmwP9hUGuHTzQy99Mz0+iRcKmzUju
-	 lFC2IStsWaer7gPUQKGjAS0Cyp/N5QPnahYuYsExNet61v07InjU0ssraTUYxzq85Aeos
-	 E6uyZGbMW1s388GTIerYVqPgRHYr38MDAel5D8AZFmofx/bM+7GzLKJbc3KTTWcZKF2jN
-	 m65cH6xy9AifUpxWQwq+1ZLOFb7rHQrIjj1UhkOekxmtTfWdINhTrruXwzl5Pr+1hfvp9
-	 BcyTpktJpoh/iGeBbjZLkDl08XTIWgZ/q8+Gx+BEyueWGDd2zpyxNkjpzDuKTa29wIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C55FzbRK;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.40
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796446340;
+	b=kYH7aYmxZp68HSsXZ8OS5Nk5AbGh5F8W25E1yq3XSk5ghxR/OErpjMHvSgmzi8TjjWyX
+	 r+2g8eewTajfOBV+6T8hj0ow8rjTbXmF2I9dEjtlA2jONRXXzQAJ4vpTfVnoBXy+eBFOO
+	 qiAEMMLbl6DGTx/5KpO99eLikJ69tu8lU4emlNhbAy95ovcgKlbjaAjoas21H6f0N4SYc
+	 7xyN7Q6WfLoBwrf5DI5XVssTUDzpy5KNNSk3CkzI/QqTf6HGDmRWfXimx0iSLMFx+NKXP
+	 MpHLxArz38WqbQ03s/cju1YOgJAV9vcJpJbV4BTo1xYdGswXopSuBe0t7WGx0WtQm5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796446340;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=nIQMiiP01+XHAaE+rbRigEv+1D+0SKZwPpAH/b4kiaU=;
+	b=nmz7OYxY0DzfduVXrJ5HjarywSO0UClgDHDy7ibf6MF8y6feVAF2Hieay2PgiCpGzdtb
+	 iV83SV7y1/bWEwaCvuwoklvgEfU98+FH3baVMtyDbLNFFUH0x/WR5EMmjNyIFQsZlFNWk
+	 59C5RRnII4WZ5xUUhifatKAdYwz+G51I3yLfKfUUDOpF+g34PWwxYk5SOXo0P/mRbNX7B
+	 eIU9fHk2TRIyqbW6HvpK8z/3ZLejJzB2pJHsV4u3rSyLnBHFkVqEt8OldGnJ0xy0pOj/p
+	 HCH1XIEwHzbzWobTmyu3ajFon/SvVXCJ0FqpX28QY9AKwH3EvBmWscQmYmP6oKVkN1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BCWmrzC2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.40
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010040.outbound.protection.outlook.com [52.101.46.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7DD606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:52:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B7DD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A67F606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:52:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A67F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C55FzbRK
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-15ea896ddc8so2174810c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 20:52:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796446330; x=1797051130; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MxPI+nXNqy3nTLBjF2v0LbXfU9GpVI59sEsL/J5J7t8=;
-        b=C55FzbRKUZPtA/QddY9SVHP/fn2JhitMO5S6v8/g+NO/MEeuUTh+CparA8ky2Oi7zQ
-         EORV5w0Gi91PlAVf+1j6dRC3rA1zTj9x7Vrbwya9fs8YiT0bawUSM9qdYfna+zjX2nvz
-         S40RWKUqBJHIP67KA1aZXif0OTIQY8EqFpdR3/ZckIX3cOg9+vkQWnk/eBkiZkhaFQDB
-         IgzSfbV8Ft8proVW8Lzd4YN/Bdwo4xPZiV7z78mJikUKiFGlsD5SO8DncTrQIlC9NSjc
-         ndkxDn43hcvnN0RE632xHF7J0wklVEa/64PXZiI/iEasoUldgY5If15nI6Fw14hYmZjw
-         6eAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796446330; x=1797051130;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MxPI+nXNqy3nTLBjF2v0LbXfU9GpVI59sEsL/J5J7t8=;
-        b=1RDJKpQIE2soSN84Ym1feYjo385vGHPrrDqgDXIDOZ459eVBy/DFQW3wQMRj6YRQk9
-         9VaISh0N1PW2ZBpFja+z7yNOXVCph2oevnLCt6J3EsCkh3iKxHp/CPf3fZrDcoAnNszI
-         LthWFCaIdya99WnO8TWUQxho4yCuZiW9pjIT5go7h5CFTz0gmZ8J9SPSjyYRYsQbiR6g
-         NGwaZ+dWVSrJHjYfwSivItWGOPPGMl5wrBX4JPxy66e+TzwJtnsDN1ghVtrSyEe6kB/f
-         Tg7NQo7MX/SDXHJ72JwHbFhotic4O3U1sXwDtuSYSgoO9Vdoh1XgH0Nr+CDVQ4kLYnYE
-         mRUQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7/YePj2aBVtNql1ui9Q0cXAXJsBF2Jwp3qb6N8f7GPb0weZDwgdAX6vN9zZbcjPRWh7OE+Xx9bW4Ryn0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+t2yduZTB4LQmLE+40yd35xk/i4YEoDLqdbDv9KhpPCwXTQT4s
-	aSamrDDp7tlNyZIj9cYlGX+mPLu4RhbnrfA0kLJf5FmAVsHnccSthkm8
-X-Gm-Gg: AZFdTZcJIgusp+JSd+S721w2UGWnvQ+6gdmCR5n1pmB81G0nYuPy9is2w+pnEGC5CO8
-	55d02sLyQR1uavLD3E6fW/s3JwEHsP1y4xcTF0abYemgNVa1RFzkGd7Im4mZTQvIr3beZQOomvp
-	+SRkb90jCFV8XPcjNq5Y3cGrNWjSt7Xg7oUzamVMcO5XJuIZBVZ+fmHHEdZrKvW9bC1A+c8h/C8
-	WNg627qVMwSKlWps7ra1Ie00n0FQQANwzCCIvYknqFjn+s6Vsspr1y2lnR0r8h3xEZwayUCMRA5
-	nl/ijwDhSK0nhEVBlboSdH835Gcn+oQuye0pQwuJqL6freCM7NaC2grOxi3Aik3RkYQb03LfSY0
-	WthAHXNhTEcnuQzNjeinmXkV35RvZnNS9KZ/e//MnSfNUW2MnObzPtc1WfQZnnh/9E4DX5L3gPK
-	Zo2jD/UwbvEShvkk8E5EyAN9vBqiKNyVo9u2vUVZ5q/b6naDCxPrS9PkXlO+LxyH5oMWl0PvToX
-	H0XJsCISNekG2hWzN5xkF2XvrB8kPvElSdCqP4Q7aJmxTfgnpRhZZ+Ffk2o4rRDfpOqrD5MYNZ3
-	Ce39r6N3CdwcL4ge5HYAYOCz2jK728vBwL7zOvAx5gHFH2ObQ/GKs73ePTwgXpkl9rKVHSKyOI/
-	bbqpXHqBg81nxH28XKYu6
-X-Received: by 2002:a05:701b:4213:20b0:1b5:888a:a1a4 with SMTP id a92af1059eb24-1b5d70e42b3mr3846233c88.19.1796446329977;
-        Fri, 04 Dec 2026 20:52:09 -0800 (PST)
-Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm21803863eec.18.2026.12.04.20.52.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 20:52:09 -0800 (PST)
-Message-ID: <baa6ecee-6574-4a48-9a25-152bd060dae1@gmail.com>
-Date: Fri, 4 Dec 2026 20:52:09 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BCWmrzC2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Kqzlu+hryp7FFSpbqSle2r3f4L0WI9d9Ihwkg3JE5rWx/yZZL/XOQtojNOnvKW5mprtqZpBpKnt22G5FySWmbetUIinnNXx9t8oQNXs+T3rIyc8oHw8dXvWsQjr9rX8rl663frC0c60An/26NPjc5VpL4Q8sY9Wn53QROGsOxOId6EKE1ZnM0ghYovr3p98Dv6aiH8um6W2eqvOYTitRne8jSlaeDN25IlbD+3FsN/7Alq4U3WkQ5aDkwcm9UiCW9U2anyiN5zn/89D4YTJDKJG70V6B8ym/rXVmxBXGKm++SEug0+4VHA9d9ZPLiXuNy8sEtKqHPuX/YOlHN5QuvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nIQMiiP01+XHAaE+rbRigEv+1D+0SKZwPpAH/b4kiaU=;
+ b=JyfYkjXEilOvC56XmnXHBz2lW55sdmZVfGPWq4RJXXNBmLaEy7NFPyjhYCZwS/TNa4apMRpBnhG8QxU0/USY+pnkRBTjGpVWR6n14VSqBd5rVpveB0Q+gDnePcNRssi9VgZ1t/RhRowpHen5sRpN0mnxp7NUBscqPylgeWQiusstVcPd0nxK4wc4UwHju/H/z82FsjTWwsN8+JVNJXg0cXSwjY066JWpoEu69K2KexeMW9JzP00rDYa5Rq3PSYIjYoY5nL7I1nDXxKG4U0Bqhivl+q23nX7Oci9iLHske3qiS09Ai9eXTl13CBAcBjgDW9lKzhZMt1gXDcC7xpWMpQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nIQMiiP01+XHAaE+rbRigEv+1D+0SKZwPpAH/b4kiaU=;
+ b=BCWmrzC2X9M2lBJBmPPM4Ia+7pm+qpGWxtP2aTkwJ12nfoNEphoAgX1O/ayeHiNYRirlb8cc/YVYG1R2jo+R5DUPS9EBcbMJcTwVnReCuD/lrcJimm/gvmFLitfQywBWfnmN+UdDtx2hgifCw4NzDpHaul8o4ii51aWIgcvcuoCdkDQT4YxPBJxGSPlnciI2ELgR/cbHv/RKf7fshcQY7SAbpCiWkNSfG8dWKwc3ypi8lf6r7eHpYfCRW+Tg3cBCIesHRKD+CHXddMJyuCfwkv5x5TopEuI7kc4zK48mkmxGp5+X02C7I3iC4pNgDjoHVN8dano3raw6zPDy6+RNbQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by CY8PR12MB8265.namprd12.prod.outlook.com (2603:10b6:930:72::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Sat, 5 Dec
+ 2026 04:52:15 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0688.010; Sat, 5 Dec 2026
+ 04:52:15 +0000
+Date: Fri, 4 Dec 2026 23:52:13 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: Arnav Kapoor <kapoorarnav43@gmail.com>
+Cc: Yury Norov <yury.norov@gmail.com>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] bitfield: fix FIELD_FIT() for values that overflow
+ the shift
+Message-ID: <axOYfelI5jJgCIMX@yury>
+References: <20261204163317.924658-1-kapoorarnav43@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204163317.924658-1-kapoorarnav43@gmail.com>
+X-ClientProxiedBy: BN0PR04CA0027.namprd04.prod.outlook.com
+ (2603:10b6:408:ee::32) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,45 +99,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Florian Fainelli <f.fainelli@gmail.com>
-Subject: Re: [PATCH 6.18 000/703] 6.18.67-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
- hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
- sr@sladewatkins.com
-References: <20261204100627.522266145@linuxfoundation.org>
-Content-Language: en-US
-In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|CY8PR12MB8265:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7a6344ff-b433-43fb-d753-08df528b8858
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|1800799024|366016|376014|23010399003|11063799006|6133799003|261009223027099003|3023799007|18002099003|22082099003|56012099006|10067099003|261022075727099003|261026140227099003|261102123227099003|261021121427099003|261026121527099003|261021123027099003|261022105027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	p11qO5xkRGN62xt41IFO0aiY3S9qymZ/d6e0MMUk5PgnV5rz8dq8d5ebs10uWaF1m9yuGchCguPVT2cMdob3hJ3zBMKPEdsKo2d2YUn/8NSGlj2AP+U1vsnNminpPlSfPpsdTUETvRUU8mbFUMDi9SKOvyw09qVl/llDAwGcS5b40gP3tNn+UyHS2zBNbaQ9xa+q40zfokvw90cLVjMeDR3aI80xAmBwAkz74+vBDro+yRDXCpu4pk9H27+IsQj5Ep8+TGv72JV+dXblZw39o1+cgHF+ZiUFqkXZgMJCsGpaRl9Auo7aRaZyS7d/QqcMAbn3PiDLvyXtW+itxsZq74/XNCUd9Jz7Q0f6Ndxv1nlBloo5Vtm8moeYPhIbge9fYgWCSY1AbYrSnaXCDLO0kw9zugRRicI8UvCF/iKy3LsVG2LlIvbLm+o381MC5/HvTn/AgIbCDAhJvpae4ZTRza5QOyFs1LvR3yfiVTdDgGLwQbBf+ID3OeiR4xdjj7CXNx2P6oPNtZHLxoINskTXR2iaBpG5qu5QyKzih2pU+z3kntEMrOi7CGDZnl15w17I0+ruQ3Tic0+DJWTKD0WUZ/9ZIB7i3j6jY3+02yq1XgYgCQTUfRKC6ziD/WmnkDoT3A69RH4yPsXSj2WAdRz7vSN6ja1Ac2xqz2/Y+l06GVk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(376014)(23010399003)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(56012099006)(10067099003)(261022075727099003)(261026140227099003)(261102123227099003)(261021121427099003)(261026121527099003)(261021123027099003)(261022105027099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?5o9s9bKmm3wqDfg+Lrrdf8ishL4NHABQgg7VqXctZZGASwzkFWOS1qb+CZyJ?=
+ =?us-ascii?Q?ADpw52+3u0NT9MNIKzd415QiV7+hMS8nYbpiTGTIGuNa5Jl2uCHHMCobTTvk?=
+ =?us-ascii?Q?NiKXfUBXtN3Ol7GtH496yk3+V3tyH1iPIWalsXrv6VO3qsu3X/xcU4wSzJ45?=
+ =?us-ascii?Q?RtZzBbdi3YneHSy6vPD4DuX0OmlwhtH/ankChtcp4/OF3yh7jRqWrFPscH8O?=
+ =?us-ascii?Q?clmbbMnj3pgRFm6u53C0LkRBLAuKv71dd6FI2MQxvUjeEkCfhYXO1CnS54TA?=
+ =?us-ascii?Q?yFutfwrfIozPInhj5ymgM7SFd1Hrz98EQBULPnKLBQbWXcakA5uE//qa6ozs?=
+ =?us-ascii?Q?o5oFuLXUHFo5niR/0Qabai+AC5152wdmNOx1S844qCzdqHge2WPV/7hIMxWK?=
+ =?us-ascii?Q?Lk14X6ZAJJfl0FAoSX4LL02YaZ5BX1uS00uiYPPC25WyE7yoSOjoDVW97UXL?=
+ =?us-ascii?Q?qbfVDeBIYlNuVSxTF7OToNihlBJQymOksHa+kmA1CEhWh61FLlq/dCUNnILc?=
+ =?us-ascii?Q?Ez3QpPfJSQIQHGA5WLX/XIn1Ch09qL0coc5447FTQTIHNensPwRZkfgCxhAk?=
+ =?us-ascii?Q?Robfzng6UvQm5j2HlQ9/VIzY8tWSNd+qXXva7i5v/QcM+oryU4oKNawOjgr/?=
+ =?us-ascii?Q?6ETgP9pmdj1wmzxZZbEZmqUAIabhUd2ga9oE25gvQ+2tTbo38Ufw/OzsqgFj?=
+ =?us-ascii?Q?r9NaApApkd/j4ZxsPvnYnwxuOpkjqZOoyjpjlN6cwpmjKDOhLrJJO/DL7YdR?=
+ =?us-ascii?Q?q6BdKCDcn/9ZV5WBVeKttiCIz1Syb3SPQCUguL+LWmHlt0iMgHv86X86uIAv?=
+ =?us-ascii?Q?8wFbVIwYUaLk6RimOcGr48TGlrvI4+00nGlf8YPnfj4M4gQuN3o0PjMO48qk?=
+ =?us-ascii?Q?UDbS2GszuThgGGCGehJo2GJVbVshHsLI9dshtvcoyxuHmwT9hm9PFRMo/fZP?=
+ =?us-ascii?Q?L2UNQtH8klZYnhGbQy8hHTsdUOmhiJ0BWxSf3XmeDMA5hb88y6u7v0k0GCxz?=
+ =?us-ascii?Q?hUhR5aVGkDs+1kKhnM/mgpJJsaenKjS37DSmdQ7xpXseeSu2+inJ1OFCX/eU?=
+ =?us-ascii?Q?vVuyEQwH5Ak5koFiRYVXfJOaOFE5N+e0kYfVBRtx/wpJj/SHI03kzOpNxf3k?=
+ =?us-ascii?Q?R2o6i1iQX6Xiq6x5xO95Bt+DpYka6QL3Gpe/DmScSrCBmzQNRapEZbHWfF19?=
+ =?us-ascii?Q?qzPy9E53cKAo74SNdo3XDrLc25s1GgckU22GIgQr26MSMoDkFTMYyXhr3gVK?=
+ =?us-ascii?Q?rhAOmGU1XRO2NDt3xbaIi5T3R1SJRzxKJn/A/gsBsIHNi2CWazbWTe4cBkuZ?=
+ =?us-ascii?Q?VjAlkQefPlmXfH1UL3LOOgK5qoCXv6YzZ3QUmoly58W8DjXH0jU7ciNScSZL?=
+ =?us-ascii?Q?yZucvgx8MXFOQy+4IwyC8Xz59lqKFoABXnp1X9v7MBN5bcdxDjIQfX5Tykvu?=
+ =?us-ascii?Q?AilnaMMzqZsXWrwxSP+Xcwhyk7cn2CNOOeff9RByvZgq0x4rvo6RVhuXuPZX?=
+ =?us-ascii?Q?WgUxSvV9LrIsU/pVeSjkjlTHgmFid+dI00+O6hJe9l8ikLe4+RaXJExdlxmB?=
+ =?us-ascii?Q?sxMQ5KsnFCN61z90B22tl3nNA3kEMbAaUtd/Cs6bdgNe5ul0PVVSY10vdI1P?=
+ =?us-ascii?Q?g5vsHhx+4nIXUrKlSFYr+64FlgImrkWN2ygao4/Ek2tZ8g8iLtXy/2Xy3DAJ?=
+ =?us-ascii?Q?n4akAcwOQzbtEGc6eHKuxqdHzuxUE2jwNm65nasjLssp6ClYgXgdTH5cU9xz?=
+ =?us-ascii?Q?B1koxPMD4E0+xdhIM6THV89N6Br/oJeJgfgf4yf9EgaTSKnqBezQ?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7a6344ff-b433-43fb-d753-08df528b8858
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 04:52:15.4660
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: imtEOhH+XBuqvStDEnsW7jDMSLn90sO4pZx3gxXmqElXqB/318FXMk/deChuCziFyI2QZ0cvTayySVpgc9brvQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8265
 
-On 12/4/26 01:58, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.67 release.
-> There are 703 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+On Fri, Dec 04, 2026 at 10:03:10PM +0530, Arnav Kapoor wrote:
+> FIELD_FIT() shifts the value up into the field before checking it, so
+> high bits that fall off the top of the mask's type are lost and a value
+> that is too big passes. On 32-bit, FIELD_FIT(GENMASK(9, 8), BIT(24)) and
+> FIELD_FIT(GENMASK(9, 8), INT_MIN) are true; on 64-bit the same happens
+> with a u32 mask. This came up in the aw96103 v2 review on linux-iio,
+> where Jonathan suggested shifting the mask down instead and asked
+> whether the compiler still produces good code.
 > 
-> Responses should be made by Sun, 06 Dec 2026 10:04:59 +0000.
-> Anything received after that time might be too late.
+> 1: shift the mask down and compare, as FIELD_MAX() does.
+> 2: kunit cases that fail before patch 1 (on um and i386) and pass after.
 > 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.67-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> and the diffstat can be found below.
+> Code generation, FIELD_FIT(GENMASK(9, 8), int):
+> - gcc -m32 -O2: cmpl $3 + setbe (was a test against 0x00fffffc, which
+>   is the bug)
+> - clang ARMv7 -O2: cmp #4 + movwlo
+> - gcc x86-64 -O2: one instruction shorter than before
 > 
-> thanks,
+> Not changed: the value is still cast to the mask's type first, so with
+> a u8 or u16 mask a wider value is still truncated (FIELD_FIT((u8)0xf0,
+> 0x100) is true). Casting to u64 instead fixes that as well, but gcc -m32
+> then emits 12 instructions instead of 4 for an int value, so I left it
+> out; happy to add it if you prefer.
 > 
-> greg k-h
+> Tested with kunit (bitfields suite) on um and i386, and W=1 builds of
+> every non-arch FIELD_FIT() user (allmodconfig, x86_64) with no new
+> warnings.
 
-On ARCH_BRCMSTB using 32-bit and 64-bit ARM kernels, build tested on 
-BMIPS_GENERIC:
-
-Tested-by: Florian Fainelli <florian.fainelli@broadcom.com>
--- 
-Florian
+Added in bitmap-for-next, thanks!
+ 
+> Arnav Kapoor (2):
+>   bitfield: make FIELD_FIT() check the value, not the shifted value
+>   bitfield: kunit: test FIELD_FIT() with values that overflow the shift
+> 
+>  include/linux/bitfield.h   |  2 +-
+>  lib/tests/bitfield_kunit.c | 25 +++++++++++++++++++++++++
+>  2 files changed, 26 insertions(+), 1 deletion(-)
+> 
+> 
+> base-commit: 209e46e8890d3618ed883eaf816625d9f22df52f
+> -- 
+> 2.53.0
