@@ -1,90 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453625;
-	b=Ey2vo6awUrII4u5OvxOe8YAiwMH77ujvFYIDNTtURqKf51I0qh6xlYM9txC1rz5UmKD6
-	 KBIaO7YAhqk2cXC3RqI5Oyhs0IJd60gzSQRXfcOQBDYxyVmDdywBkSkMNyJkh5LDp3sOZ
-	 TbauOyuIbFOhnXmwJ3iFKRLy46q+pW1tM34lrTz8K+Jc2IY9uKKJzDBPxdihvsV5enosQ
-	 hxrLuhx+DwpGeDMNjdira2N4wiEb7BxesOckMvjV5f7McPDua56aL0LusXBJcVF/7OrRO
-	 XZTrhROPXh6wZbrLccGtUiCd61CUfv1iXknn8+jSQWG3HYj7ecqpmoWJ06t+EzcZ/6Q==
+	t=1796453666;
+	b=Si/Ci3Y6evCiq//pY//mo2xlTGOZn/NOPHzRX3nKjDcsvudpBREg7C/dLRP8jb2zBuXW
+	 TVuUPe25xeXETF6OqOcKjXx78xa9ZfzQfc+iccEqp0r3qJ5UGUrbBREYaqgDQ3FnPggak
+	 YjNk/0JJe/nSNpbUVE5GpRqfcT9Q/ohGAMxvaxg+gwPE8R+5SSgznKA0OnA41OUX/ytzT
+	 eXvOWczg2B5zr2BpvP//gsjn7zd1kTdFTzMdsv1qf8/IjZ3hqIDQzf0FK7NgWjz0u2vpX
+	 cY6oIABZRcsQL8B6srnkIN9FDYyw0WDavoOtPmBZl2PfselAFZRsBoRSa0N+sAld2VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453625;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=n2Yx7vcDn/FT5s3Nw7QdK48m77ih/odroaZng2tYFOA=;
-	b=4XdtP+lzuWUFB4EhuT/G03DfnDrIyqEcZvAZky6C3ruUt/kZeelhO9LFXcKZg7D+QKoD
-	 qAtTFHMdaCr1MJwiAlgyCWo1NOg3FThMbUatJruCDzAmFixup8gTLOeOPFVeMZhtPBKui
-	 j02NIglxzvdghIrtBJ6Mhb7AhIo3iz7S8uAI8dsy4h+ThTxcbrrYbHzekxBo7zKBSa4GV
-	 6tMLGgqBVjt9BX83fN5ZuH62gPiMVTIm8VYUHP4mpsgSzjq8F/dh11uwVDzXayqFPk0fk
-	 MyR05hSfqeg3AMf56IvnDNYBGhFGqBTt6SFkvQh3XLXwEo/uC958036C/N9X2OGrsgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453666;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	b=lOeaH8y6Ax4a4Kmo8lhDTo99y40fwqWZoijr8wYd59bHIpxpzjzTROQgY3Do7x0Zp1Uv
+	 09gPbBwJ7sgs9FVq+iQ43JBWUNTOY01qrnyJdO75KPTbJ6VZpDzti2/PAEu2RO1Gnu2hC
+	 oDX79DbFVPrr0XVsqpu2AMI2LF7FRDfeNOzEdPKU9Xd1vawTpc5FuHnebuZ2PgnyOW8jm
+	 2vBb2dEYrYFh/Y4p0sAdaCmolOenqY4NmQL9gIpiZsDWXp0DGFr32TBUbqUBlizjZgws/
+	 TuJZ3fTI34mCEB8cPmjOTb9a4ypdxJcZjvA4hKJkvb5XU6pRf+Znm8Ribv0NDCQsvsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5j60Z3v;
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65E8606A335
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D65E8606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068C0606A322;
+	Sat,  5 Dec 2026 06:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5j60Z3v
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-57309bd40b1so732677b6e.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:53:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796453624; x=1797058424; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n2Yx7vcDn/FT5s3Nw7QdK48m77ih/odroaZng2tYFOA=;
-        b=w5j60Z3vFBzDg7pyOZlByUmRLRftiGzyPVRrWi8uJwg2Pt9jxU8n6ZCxP5svhN709R
-         9YjLY+PGrw9FSTX5O6miLZQ3yIC0pBKT9yzeCHkUUt+KAT5aRqjGj48i/EdbrS2iJ4zg
-         zUt+n408GglKg+a6hvJpQLqZo84BucGHlfF+ddXRoqSYADQVHgY6Z7yajGBwF0XGcy36
-         DQ9mq8J+hcTgDKpbBIWRCuF4yAuO7sQgEEVoFnZxtOR/pMs/BkqOXk8GKFd6sZmgM7h6
-         pOU4cH5EZfmqe4NeNVB+vdhHrsJFDh7gLiCHJjvQuNGLhbifVjWLoIQ9RbGG66khyrs5
-         lYRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796453624; x=1797058424;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=n2Yx7vcDn/FT5s3Nw7QdK48m77ih/odroaZng2tYFOA=;
-        b=GsY9PNifP4pbnyF+LMgqGu1MdAgGzj0oqmV1pla0d1Yw5dgIsayhzUy3nnLePM99Ef
-         vuupjDOdLpv1mRXeL+ZqmDEE4TmqOYJA+4XrORTBub9Fr87RhSNjgk8csD5JwrkImLBK
-         gEB5e6P7UIFj7yzLBxe1b03SJOzxBP3zugALP+jY3ojSSvkvq3M+QgB0M5boBXIoDtys
-         QAuSw+il9pEh06WJJqIVXI0ELT5M46F+r2wdgV67376hmCyx4LbHoopMChWHaebioMXE
-         81l+H7pYbAXQXXXCzDKsR1yeaRxOJdvaCReSowlTolpRV+0H1CGfz9tFk0EoKnyMOJza
-         SNLQ==
-X-Forwarded-Encrypted: i=1; AL+hErHP/EeVqDoNKTAfra1TpK7CYsii9NryJnDGu9HmC4mk25vAyeGAOXkBFejD3WR4PFYyR6D2NrA1IgwZR4s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+d24A5S2Fi/eewjm9TOVVPn5j3IQge9e/LHJBSGuXJzj67xwnf
-	wBvjCd+FS1dBywX4dOncz/gXR56DE5sA2kKx/JEvpE5IF2PQe9HWhoN+
-X-Gm-Gg: AZFdTZcIyOKorQmn+LTtb/6fTeWYtQEN0qFZOjkXFGE08Pnu6ae5Iuhpjty3uPZ1WAz
-	8CJUV3Zb7meGJ7hrl7LHLtqeM/LsRv5usAB3ff8f0ZqBIO4M33yEtcVZuhHfXS7xqNjGhc1I3MM
-	sl5QSC3PBXuxrtdio2AqNDRe7s59PLvDYSbRIsE2euZj4m6r4WQMOdbfgy7zWh4+jc7OB6wvuXg
-	E6ORZguvCQOCCaJLjQV5GRPLPe6mm4Jt5QkZ7YSbpVJIJSzhr+EovlhQ4UMjlh9DhhfGFmpSbtk
-	q35IX9i5CJ2CkMt9J+KSEZIHtlLVcHuM2Fac0RduN5ij5keuTwm4U3u4rmlOjMQZXDXidgBCLKB
-	Ph7Fz8296ZDiwa2rYR2Xb7Zw1b+UFbVlo7bOY7XgaF6pPcMBciiNDoQ62vrtGc1LkdV9LeWK/0U
-	kdLnx9vsb7GY2eUYNKOOVzN4NPqLy+ECvMlQ+CMPOxGgIjhsfCO6YhqkK5c7vAu5kFEklsEva09
-	dZsGGu+8Yu9PWD7OmNGFgOyCkOuMA0SNzysVJQO9CIKe5T6U9WIc7lWJM4o0X3XvnSVJ8pYY4Tj
-	9+fWcsBg7gNTzSdFugoV4brOZjN9uc3IRfJ5cAJuAy1qhZwjUleQyQSvIXWu2hH/DwcSyGamtU1
-	N8V0PU3rQU16woKmLonL9eRlBfj+rJs7knEKDVCI75kE5RO308stOc8CpLuAdLnMMCZjvmrStPS
-	f80bY7AyG4YVhG2hIbGf3ACrgglU+i0Dze2tKOX2I5eTUB+vPManariKc=
-X-Received: by 2002:a05:6808:4fca:b0:57e:78df:c210 with SMTP id 5614622812f47-57f2071beaamr5136363b6e.29.1796453623954;
-        Fri, 04 Dec 2026 22:53:43 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e39ef2b990sm3049259fac.0.2026.12.04.22.53.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:53:43 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 23:53:33 -0700
-Subject: [PATCH 1/2] mtd: onenand: limit the last spare-area read to the
- remaining bytes
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BBA1F00A07;
+	Sat,  5 Dec 2026 06:54:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453665;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lBuoA43mSb1FIboHk10oXfzn8dzB7BfEvSV3VKwzffUPkIrqNMZitK+d1Nqk7FKrs
+	 p6jqSo5Zr37potoKRTbPFAgLnKXP6+nuWB93myQzqW7v1GpaccRQ4hposcHCwMIjuJ
+	 B+LHWJhO0dWQ/KQiE0NqsQ//QLgW+nHBVUuCBwlJgnNebHy9zK/dinUydRKD6BLPVH
+	 KEwiiYLoh5FQesa5GTVh/MQ4DoVlVRE/yFgzzHN77lwLCew4zfO7lBScAYccfOV0M1
+	 qJQP4IXAzVb4WslZbMM9HChEBhFTVuedpYB0wn35rOJd7yILM3xzu2b2qJbUbIbFA7
+	 X1GpKO+1Q1+Qg==
+Date: Sat, 5 Dec 2026 08:54:17 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
+ driver binding
+Message-ID: <20261205065417.GC31440@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <2026120528-unsigned-carnage-fa75@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,59 +102,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-onenand-oob-fixes-v1-v1-1-6c68634d239b@gmail.com>
-References: <20261204-submit-onenand-oob-fixes-v1-v1-0-6c68634d239b@gmail.com>
-In-Reply-To: <20261204-submit-onenand-oob-fixes-v1-v1-0-6c68634d239b@gmail.com>
-To: Kyungmin Park <kyungmin.park@samsung.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Thomas Gleixner <tglx@kernel.org>, 
- Thomas Gleixner <tglx@cruncher.tec.linutronix.de>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2026120528-unsigned-carnage-fa75@gregkh>
 
-An OOB-only read spanning pages can copy and report a full spare area
-for a final partial page. Each iteration limits the transfer by the
-original request length rather than the bytes still outstanding.
+On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
+> On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
+> > Device trust policies need to precede driver setup, including manual
+> > attachment, so userspace can authorize devices before they operate.
+> > 
+> > This series introduces device trust policy, authorization, and lifetime
+> > commitment. Authorization does not reconfigure ATS capabilities or replace
+> > IOMMU domains selected during discovery and further ATS and IOMMU integration
+> > will follow in a separate series.
+> > 
+> > The table below tries to summarize the possible kernel command line
+> > options and system behavior after that:
+> 
+> <snip>
+> 
+> As many/most of these patches (or at least the start of the series),
+> deal with USB locking issues, let me go take those patches now, through
+> the USB tree, so that you can build on top of them for later releases.
+> That way we can get this work into 7.5-rc1 and then we can go and argue
+> policy and naming and the like for the rest of the series, and you
+> aren't having to juggle USB stuff around.
+> 
+> Sound good?  I can make you a named/tagged branch for this as well
+> (which I probably should anyway...)
 
-Track the total in size_t and bound each copy by the remaining length.
+Sounds good. I'll need a named branch so I can rebase the series and resend it
+before then. We are still at v7.4-rc5, with approximately four weeks until
+v7.5-rc1. I'm sure we'll receive comments by then.
 
-Fixes: cd5f6346bc28 ("[MTD] Add initial support for OneNAND flash chips")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/mtd/nand/onenand/onenand_base.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+It would be great if you could take patches 1 through 20, excluding patch 19:
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
 
-diff --git a/drivers/mtd/nand/onenand/onenand_base.c b/drivers/mtd/nand/onenand/onenand_base.c
-index bca5a3bebd41..810966b75aa4 100644
---- a/drivers/mtd/nand/onenand/onenand_base.c
-+++ b/drivers/mtd/nand/onenand/onenand_base.c
-@@ -1346,8 +1346,8 @@ static int onenand_read_oob_nolock(struct mtd_info *mtd, loff_t from,
- {
- 	struct onenand_chip *this = mtd->priv;
- 	struct mtd_ecc_stats stats;
--	int read = 0, thislen, column, oobsize;
--	size_t len = ops->ooblen;
-+	int thislen, column, oobsize;
-+	size_t read = 0, len = ops->ooblen;
- 	unsigned int mode = ops->mode;
- 	u_char *buf = ops->oobbuf;
- 	int ret = 0, readcmd;
-@@ -1380,8 +1380,7 @@ static int onenand_read_oob_nolock(struct mtd_info *mtd, loff_t from,
- 	while (read < len) {
- 		cond_resched();
- 
--		thislen = oobsize - column;
--		thislen = min_t(int, thislen, len);
-+		thislen = min_t(size_t, oobsize - column, len - read);
- 
- 		this->command(mtd, readcmd, from, mtd->oobsize);
- 
+Note that patch 19 is excluded from this list. I’ll need to send it separately
+to trigger netdev CI, as PHY has many corner cases:
+      net: phy: Use the compatibility driver attachment API
 
--- 
-2.53.0
+If it helps, I can prepare a proper PR for you.
 
+Thanks a lot.
+
+> 
+> thanks,
+> 
+> greg k-h
