@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472750;
-	b=SrnYAMk0Xhzn9f58hlDZNyQYZGhAt87evk22Z4zRllPvr9rrjtwxeZfq9s2xR5q+8IVz
-	 G/MLf81ph3lY6CPHGNanXAAjcVBJRLTO7oyJJyPVDUGDbx4+TZZeKKp30ciPKL1mJ1D3p
-	 t7ICD/YCEdwR1DIwjzemPCnlsyPHiBWiNMYO5pSjdTswYlQlsbmLj03oRBE421oGyC15o
-	 Hn/mCRejmZtoHJ9z0CZISmZxMEK0bfSeRsErZmBI1D13MOUR5P2k1yoyZhhnsAwbqIdfD
-	 a0sNsX+LWGC6cZI4zJZjDz60Eh4nKST/v65yddefmu5hcPlIasMZsVaD+i5XioPEHvw==
+	t=1796472916;
+	b=wh8wzxos7xkJSUHS4M7CBRSJgMC7nGdrmq/nDcC9uXIEdTUE0tsiAZiw0Zk/+Wevlkgk
+	 W9VQAP7JgKldbjkGVjhgMrhU2pOIw7IE4g4xq9otLOkwCF901ud1wUUSBvqoYnOqo+AWk
+	 IFpzAteUgZCuHUPbRLYsG3WMnoSRfQVMxFuuf/E9lXu9hiEzQ0Tu9J0dfkFEe/XXS9l90
+	 9p0KNkRRUy520vBSCp2QHhNvNE638Eb9XuYUMM8X+bkG9dd7Qz2HzbnBBTqViUNR3vMbs
+	 Dwuzj1FUml+DaYcIy+qaFBBiDKCJwTC7KXarUpeQityQ0Sfm3guj5zScRjTpiaXJNsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472750;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=u1gslz3VYqjc94ogGKh9tz5lZsYEyzPBM61dZkhBmgE=;
-	b=cUIGzSU9BxLRFYRQVIt9FC9ndGifEhQSMq2awtJgLGct8+vhD6Qsu47ZTmBcvN1y+GkO
-	 wgcqEFtzIxdf5dAUxGUomM0aehq2Js1MtZW5byeFh+iOYAnxDNyiKjkUaRfKUlfvlrT0L
-	 PZHylGm7ywDxXjNNIc784okksDDS2JX2H/KAom8m9gQjtrZgUdwYCJW1uii3akMjv7eIa
-	 L1+4RfcMFbvvcjtiE1wqYYu7NYghx58t1lPC1I9Kdo9HsDz5uSeFSoa+fNWUrv2XaZi3n
-	 T89mmXrBo5hL9TQzoFi/sGAfZfZAWgxW5uhoLyC94x/DD5oY5C/f7CHKFDajecoWmhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472916;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=d5h20Jz65kf3ag8HEPfLO1Ob/0JSbhx/iF5iqsZRPhg=;
+	b=MUq0RnTk/h7rhdj2EDtF/XKjug54PgUqX0jFEf5BKBxfa2NQeyX/rznfjLH2EIQZXnvj
+	 2eNcRsutvajEc9FblEZP60FxX6TBwMzNrhMZlSreIzNi9o33zc1AwopDkiE9lRtXCVejr
+	 PHe3xtJqtNWYVyx3C6aIg3nLX6k5oDKhbVHR3NRP2scDI85vJv18HJn4SX8s9cmxR+5Gd
+	 0V4WHl5mZ0+cSjAmhyXjwkniruKYLX7hFiYBK9cr9Z3heP2rOmkTpEozwDausW0r/egiL
+	 rUcVpvQJw/mQbgOjJqJzpjwa5kN0Rjfl5a9xPKXUHKgdJWGzfCbX7Dpkbpq190IBJfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=g11T4ru9;
-	arc=none smtp.remote-ip=109.224.244.25
-Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scEkfK5x;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC9A606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC9A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34813606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34813606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=g11T4ru9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796472745; x=1796731945;
-	bh=u1gslz3VYqjc94ogGKh9tz5lZsYEyzPBM61dZkhBmgE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=g11T4ru9JCcZdlPlQg0cwpbWidDsZ8o61prRmecer/sNxT/7oeVtnQcVIw+6GvQ7C
-	 nmvzZnggDPwCayuoeP10ngiwo5t++qgNjMzoUc/gWIV8+ZQvdqXOSf/SVWDadbOfuJ
-	 253dM18SjFsBCPpcp7lDsGs+ISh1YgiUWdwgxY/LmaaJy4lH66ntAVUiON9N6NaHHd
-	 fsu9U7vq5BVXG51MNWW01deJsWRJEE7qLAw+NeOtoXGy7+7cKC8fWtY7+ia8Gcqyia
-	 /g4BiS4KhB7UHLU8HhqoW2Vq3laeI1732TF7owPig0UOSGztaTo0YjVcjmmWhOoyEi
-	 drjyvlXEDFz5A==
-Date: Sat, 05 Dec 2026 12:12:19 +0000
-To: Laurence Oberman <loberman@redhat.com>
-From: 70sp <70sp@protonmail.com>
-Cc: Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis <regressions@leemhuis.info>, Tobias Laas <tobias.laas@posteo.de>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-Message-ID: <0Fo0X0ZiGX46GnFyYjv0tHPnkSnYbA-mgSd7NaLk-FRqf2Qm5hjzXXU03DmrkV7D8bs5wwx94kiBQhsCug6jyU55_E67FmolcnGcfVe_mm0=@protonmail.com>
-In-Reply-To: <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com> <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com> <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com> <0318408a-20b8-4237-85b2-e522883f5436@acm.org> <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com>
-Feedback-ID: 144929603:user:proton
-X-Pm-Message-ID: cc0e2c46b49ca4b01e57734c4436a1d0f105b220
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scEkfK5x
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cddac941ed1so812107a12.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 04:15:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796472915; x=1797077715; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d5h20Jz65kf3ag8HEPfLO1Ob/0JSbhx/iF5iqsZRPhg=;
+        b=scEkfK5xdS3S79a9VBmjaLMFhFssalIy7xsXI+8mJ5HJKr59rOdfZzMCVbFiPFMr5K
+         RKgWVPH0u1RtgQq44KOmimVrLFrsCoi8UmOWyUJCYUolpPVg7WvxZs0My0WSDbKCjjbY
+         HYhaHAp6uG9RPWZLPB18uJ4v6XU5CKG0s4d6aUoCW33hGNfqIzFneRjmWYqPe3KpIVUd
+         JLbJqiaOxyNOymhvoLZi+8XvA997yOs+f9RcGnByzqfPcm0VOfXy/ZaHL2KmWd4cHKeK
+         zVSdVqdHPbiN7dRv0i+oqCmsXrXIs4k+2CnE0EztPx2rje6RTOW4zKM9IvYc1nXpfqiM
+         SmMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796472915; x=1797077715;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d5h20Jz65kf3ag8HEPfLO1Ob/0JSbhx/iF5iqsZRPhg=;
+        b=Ug0NDG8Xipe86g65UrlwI0TSAM14/VjFQUDRX+N2C9MTb/xgOfnYb+eAXm53EHTSVV
+         Xe4hj0qr9+/1koZqGF5RFzbiNS1Vvx+LylstAgQKE8Md9JKZfShjV0+myPmIZr2iih5B
+         uBHbq399CO7Xj5NpCE4UXGFhus2dNV4GX8FJBMVN1XYEPsL4crMMh7xPvPXDUhNa4rsu
+         M0jNdkT747v2HJNMclL102dp4ApzEgHTqocY3HjQ5AidBXxtmD/faIfrAk90jyYWEJsT
+         0GMa+Xos7OOI7o7NSpbjradTXnJ39Bhgb79GCbe2x6v75gAg4vxiLEj5YOrSfc2idKpM
+         K9eA==
+X-Forwarded-Encrypted: i=1; AL+hErFFiER5ZSChcPxxLD/AxQoyhTdHwcjuLGPgbL9o6dU3eJrQQELE79LCpbCaliANHNw3zCNI1iNzKcFCfOY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/TQ02OtCNn0OGdtoNAuP3yiTVrW86wcE2v/yWFzlw+ypuuEahe
+	4XpzkLHGks1vMXMFzxR3cvKiVawJGhXqKQVUVKtlwqygBWZePfQ8vCbS
+X-Gm-Gg: AZFdTZfX3hUYKOA6792mVUS8rQsG6zGgdGv54e6JUkj9n8/xX1AEkz3b+WLYvrGmHgE
+	ri9a1o+/VP/hQG7L7YhsiOCUSJgRCijo1JxtFi69oy/jtZtM0mmQeUSO8T75xMrGuZ3W/wRWjVH
+	zCxivbK2w91Bko2gMyXtY1QZHAv7HW3TA53ziU7MoesT8jeMMetV/zLChpPdjc6GFEMEA88R6r6
+	qJBXm/KIluc6gu9L3ji7oLOWmsPaEeEtDaLIs3pjUz8g0jNH1gvaMut4jNLNpAPfDSHmuiib957
+	xB/c9h5LpXaw+FnOFUHI38hEo46GqgdXdui3O29FDOTrYB3cFDgojWXLaWX/P7LDMY91LXAbaoV
+	2lhprGQ/+jSm9+kJ5HLOKWRk7NzF1ARDJNAwlVMnHXhrrUvl3BxnD5GWo1FdWrGhfJj5iqTepxx
+	9U3xn8PnX34EWxD5W+o243m11w1+tPA3e9sd0gRyqAIVmmstdM8Paqm9IGmy1Jpei9NMUWW+sFn
+	24DaflsWl5yLo8q/wKSWgs85NeXNjKti4LGmwaXSDj8hKI2bnaj3mk9ZLdL4KO6iSUxOWbjZ0ZH
+	I+nOEXG0oJmyZRn1psFd15T4VUcyOwoLZhpF3Fs=
+X-Received: by 2002:a05:6a20:431a:b0:3fb:a69:848c with SMTP id adf61e73a8af0-41562919195mr5188344637.63.1796472915474;
+        Sat, 05 Dec 2026 04:15:15 -0800 (PST)
+Received: from arch.localdomain ([152.175.35.13])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e81c0sm2769609a12.26.2026.12.05.04.15.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 04:15:14 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH 0/3] arm64: dts: rockchip: Add Meibeike BeikeYun P1 support
+Date: Sat,  5 Dec 2026 20:15:04 +0800
+Message-ID: <20261205121507.52434-1-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,26 +100,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hello,
+This series adds support for the BeikeYun P1, an RK3328 based set-top
+box from Shenzhen Meibeike Technology Co., Ltd.
 
-Just a quick update from me. Broadwell might also be affected. It has some =
-sort of workaround for iGPUs and I'll try to dig up more information about =
-it.
+The first two patches add the Meibeike vendor prefix and the board
+compatible string, the last one adds a device tree based on unifreq's
+out-of-tree Linux v6.18 tree, reworked to follow mainline bindings and
+conventions.
 
-I found the completely same paragraph in both documentations:
-Intel VT-d superpage: support of Intel VT-d superpage (2 MB, 1 GB) for the =
-default Intel VT-d engine (that covers all devices except IGD)
-IGD Intel VT-d engine does not support superpage and BIOS should disable su=
-perpage in default Intel VT-d engine when iGFX is enabled.
+Jun Yan (3):
+  dt-bindings: vendor-prefixes: Add Meibeike
+  dt-bindings: arm: rockchip: Add Meibeike BeikeYun P1
+  arm64: dts: rockchip: rk3328: Add Meibeike BeikeYun P1
 
-Haswell:
-Page 43
-https://cdrdv2-public.intel.com/328897/4th-gen-core-family-desktop-vol-1-da=
-tasheet.pdf
+ .../devicetree/bindings/arm/rockchip.yaml     |   5 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ .../boot/dts/rockchip/rk3328-beikeyun-p1.dts  | 257 ++++++++++++++++++
+ 3 files changed, 264 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
 
-Broadwell:
-Page 43
-https://m.media-amazon.com/images/I/B1coNJwn%2BlS.pdf
