@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796489710;
-	b=uk18emFDnc7uOx8DGGElogSfynVKCjhJBWYZ5bxbIPvyqTjo4dRdOMGNIUDuKlYtoxPX
-	 EE0FV68Uv40M6YXY9ZkP0NKvbS8EBwDeQKkpkdFMhNbWredZpY1hrgHWi70vnNmRQyuGC
-	 tHc4TWl5ekfU/5CL7hMCevLHlfC9zv6PkS1sg5PivfajTf84wgBkh53huFU6sHsGzmKaa
-	 OJoN6f8A120VucWMi1KAizUAwKKibawh4FZKXdhCvMb3QSjrZ8aevNBy+9PudxMsxJWQn
-	 r7nchyV3Gwd37+VmFecuL7lCn0PPDbNWZUtSOLU9hK+MaWsTafLG6o/Cj5BGbli8wYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796489710;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=f2h1UJqwBSVqXinQnc/kT3etKU3TCT1tmr7W8N7CiJc=;
-	b=teWts1haL2MMvNyc+AWh95iogCApzP/nD3Vfg6Vo9qp39hACnmik0zgYbFmyoIpkChK4
-	 AIq0sAgHeN0ym+MJKd98oUQSYrGWD1jv7NoL4D7dNRBLhuxILO1jSucjBOXBfDWxyGvMa
-	 8NFnz7jEBFbcEHQL0sQLcDQjPwtFm/p9VjVJYU+bBnNDYlWqThvllXWUWaPs71jVBuh8V
-	 qesTq9zBDaWOwEHzBoUkZ5mrbSOfIhzUx68Uvw8iRuIhDHjF78eEbVK0lp25pE/ZVYzSN
-	 eeR7TX4QkBTydcR0zYtc6VN5Orr6xf5ypUAWwR+7D0Fw/JpavWs9cCcAc46ZNqSWvZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBAF4606A31F;
-	Sat,  5 Dec 2026 16:55:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBAF4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796489723;
+	b=ICT5fosGO9eQRklS48DgipRnCCyzlDdUeasNsN4qSKZgI3rURqxeqocrYbg8kjzWE/dx
+	 LIBBy8f8guEnhUK7whKBqAx2h/NWmwDMY9jOM2rkg5hfW0TOvwHrnxydkQ7e1mHIdehBr
+	 /DwpjuOog0/hxvjQ5+hjLMyb9MkRFFPUdEfJ9q5zVWMpwqV7l6WzXvj87u/ndhe/iHrL5
+	 BqN899BGnILsCQGFijUWsg55GXIMUtDjVzksErmUdkIjVS5K+pWfBoRVslEkA9yK+FlGk
+	 cBU9Aj3zyNUsgfC3+WxdfVy30Fz+IAj8zHlSo23wHAjTLXMaN1M7vD3cg3Z5ODCvOnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489723;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qxPlr0QI4XNOoQjeK9gSf6QtbPmiRmEbYM/FpILRbeg=;
+	b=M6MqN3EaBzo/9J5SrrhhnID2iVxeY4jSb9C0qH7jGZ+vFeEhXO713wQmxt+0wtzOb3sX
+	 2dZ1uW1hi3ghUeFGtJAtTNQRvPXM8524YuhyURFgKo7/Vt++4gsURgCgYGeDHs5qSAB3l
+	 jkCPejcf8AAUVtXZmoAtw6rlLi7LbiwZOUid5UNxezpKajpei2/ICxxhUlhBmfD9OvKfB
+	 CtGNULqnazX4Cpn+7odRy6hFX78oe9btUbpvSRrtNMmR5lLvE/V4wGrOKlgTp1v9Jd86E
+	 gMFo1PI8wejyLc7WWaTlWKOx1VRL+pZOJ6cfGd5L2ihYwhhNgg+AhJkRJmmSZGFaHRg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zJysSvA4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300A0606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:55:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300A0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zJysSvA4
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1241235f8f.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 08:55:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796489721; cv=none;
+        d=google.com; s=arc-20260327;
+        b=J2iAirvIoSWWkxpwV5lBIXTdNM4KpelmG+9OiGQbo60E77WAaxWEAFdDURRy9Hid2O
+         WxGMUlAWNEbHlutCQANDxc3Ot1xddIGd9Au14dP5pQjb0R0y3yq2hx7GIxMvNVqKl1yT
+         1l/r9SRtz4bqb7nspC/0Bmciy5rO678b8LWt3zAAz7WC1vTumfWbA5nhDldjLeBxOeRg
+         NM1O5VSmwb+x1HJ11zstpl+umEL/APU5H6ADJBbxPqY/Tp2ysU8h33DycuLOQktVZfbn
+         NZNaKHf40F0s3faE5rYdHdz/2Z97+4IQSxDb/gfg1OwLf77t3ksM8dsjni/R4/RGJR5X
+         +7qA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qxPlr0QI4XNOoQjeK9gSf6QtbPmiRmEbYM/FpILRbeg=;
+        fh=Ta4uxOjXmBGsUxBJc0xUQVA/zwx7+VF6x3JefckieOY=;
+        b=jKXERfXrkazrBySXKVtL5L2OkoqWeJcGzmWenaUVwcqTYo9+ZuqSOVii5khrqXpnL+
+         JPCNZ2J5D3QcHqMDSHLuoTuAS+dGmydoRCfPU+GSFiksWZqR9dqUXoMiXAxt5GjoC3ei
+         thh1T+BO20e8CtYIxDahzqwO7G1XMFydKmrCbf6Mx38GKb4AvOGEFUASEHRO+nqNLMHO
+         EVZ2eocycmS6i8qQZwarAl3DB7Q8E+ACt/xAaSIIJlzc7HNmxHwTEq9f3r1kviNUedlY
+         ZJ6JrbGLhgGj9U97e+w2abv5ESjCzYGZomIFFJqUuZukN3TbtpOj720P9vwestb7efbK
+         YaQw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=f2h1UJqwBS
-	VqXinQnc/kT3etKU3TCT1tmr7W8N7CiJc=; b=HM8nkgt8/+CuiyI4mAOAYcf5T/
-	d8CT40DZ4tOuepz3k/EP41tMQX6kKXPMg1uojE2JPjLBw3Dv9G8XEBWL+9AgeYnk
-	AMsC6gOs8M289M6kq9dF9L24n8IkKIx97Mkh4nlpyXnna/Ccd6SpBMq80ydKt3Vt
-	JJ2MCqA7b7tF7OgaM=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkAmSgDqQRRrWQyVAg--.11864S2;
-	Sun, 06 Dec 2026 00:55:07 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
-Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] media: stk1160: clamp the payload to the buffer size
-Date: Sun,  6 Dec 2026 00:55:06 +0800
-Message-Id: <20261205165506.4525-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1796489721; x=1797094521; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qxPlr0QI4XNOoQjeK9gSf6QtbPmiRmEbYM/FpILRbeg=;
+        b=zJysSvA4NoITitMhhfBDcvb0P+5JJKtNcznwljljqYnWfnpMlzZq0Wt8/Q5SPG7GzC
+         w3X7gCMC1m2ieKGgDgZ7antXy5ZbRP8E6JR7DJy+nyX5aaRJwwyrkrJnBAbjEDACr25G
+         o+7hUti2TkvR0HMKtMl65TIcR2MgEovBWE/axTM0SwQIjM842/7AjoKpfobZVIFhBzrQ
+         qBKw6TEiPSnTPcxThQQ9hcdYGGnSvNTJ7rtpvFsiMrNGkB9dFZBxpAoZbqS0c8h3hCK0
+         Uzz+hUcZiuQ+G8WTcSDRCkOMQ3mBpdRT5pPmn7cZQQDiIcW3JRsaKpZaDNgexaNVJV7b
+         KBgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796489721; x=1797094521;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qxPlr0QI4XNOoQjeK9gSf6QtbPmiRmEbYM/FpILRbeg=;
+        b=UfnMmfMs3KsuS6/1Mr7tlQLhQdHAwQjYGuxdwdss4MSJte+Gb9xyDAB+EVDOQgOojl
+         nbl7gywzvtmd23ok8REKF0zph9/akc9zr0K6BM9zbQ8irHscbdTGTnNb2pbuzwhs2oSW
+         PFtOOx/Blxbjbzv3RAUpS1B43rgNxY4Zf7PMT76ivRI/ey9+TplypG+ATsSMSARy8IKR
+         m3oPuO/zwnAP441qg115oQyZpq7eb5B+5OH4RlXNgrDwAzXtfQ11EW25g6HDFyyIjCrT
+         F8vNhwDvOqufuMTQqSEX3xezhBMDtiswzKHk3zRxNQQ1qOJFgnyskGvfClMQzUclVeFf
+         WmlA==
+X-Forwarded-Encrypted: i=1; AL+hErFRIc2lcgy8ZQXCS9MnENLyCt1XMoLFhJGquzAfJQMahd2IStBVAYKOVtZKQoK2SjoDdxD1znR/uNLIhtk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFokTpvZIn6+4lUQgmUXbb5AgipzgsTpxWpA45QkcA5+wxSzkUE
+	cGkUrRJIDePDVliaSUua3U85LpECg8YJwDpzpjQhdO9qZ4S+ND7eBjg/Z+t1ifgaaEBc2cnPnwo
+	7B41cHgt9nMFoRakk1KhNjBS3GTzH+4Q=
+X-Gm-Gg: AZFdTZdglbVhAgYT02gbke+xBhNGEeXjWiMew5ixqJap7kpHcwQ1rgnWMaFDy7je3Ef
+	DhGmEq9h+tDrqSrJj+7hUR33Uv03mcDEawSD1rUF1WQ5MC7PQle6A3kPt/eT4c+fOx3fjbtvE3h
+	bsh7n832NM4pcau8/QnlIMq+TFioWOsS+Whvh9P2H1ljMrsJ9GVbhqm4mGIPlWPi11BL3SvwwUX
+	Eof3Vb/v5loZeYGt32llUtVaFPyXdGzDa71RCXdwmLd7aejk5+75eztL2CBW8Ps24QyT4XcCpqY
+	Gue/Y2RzW0Xn99eZg1ST3yzRkQ3+PCuNY+AovL0e+Pv/Vuxc+BxTBvvTa2EDSCpgyFijIP3Tk4b
+	jtFuOxVGlaHanqTAJvhRrU/OklUD8/gumCeQj4Q==
+X-Received: by 2002:a05:6000:40c7:b0:4d3:8d53:3309 with SMTP id
+ ffacd0b85a97d-4d38d5333eamr7865515f8f.31.1796489721279; Sat, 05 Dec 2026
+ 08:55:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,64 +104,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkAmSgDqQRRrWQyVAg--.11864S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uw4rZF13uF4xtr1xXrWfuFg_yoW8Cry7pF
-	4akrWjkFWDJF47G3W7Aa13Ca1rZa1kXry7Gr4xZwn5Zr15JFs3ZFyrt34Ivr1UJryqyasr
-	tFyvy3s3uFWYgF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
-	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUs8nYUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUSD2sUK00ISgAAsB
+References: <20261205032840.96219-1-evanfengff@gmail.com>
+In-Reply-To: <20261205032840.96219-1-evanfengff@gmail.com>
+From: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+Date: Sun, 6 Dec 2026 01:55:03 +0900
+X-Gm-Features: Aa3M54qJMLGlmhukVMlpCst-J5ZyHSCqfU1tbaQ5w8QVril47wZ6WL6nZ7rZSF8
+Message-ID: <CAKFNMonUvNxL1x+ESDAk4j9J5hH7QQC3eni4gvbhP-E+yZvQTw@mail.gmail.com>
+Subject: Re: [PATCH] nilfs2: keep the current mount options on remount
+To: Yifan Feng <evanfengff@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Eric Sandeen <sandeen@redhat.com>, linux-nilfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-stk1160_buffer_done() passes buf->bytesused to vb2_set_plane_payload()
-without checking that it fits in the plane.  bytesused is only cleared
-when a buffer is queued, while pos is reset every time a new field
-starts.  A stream that contains an extra 0x80 marker therefore makes
-the driver copy three field segments into the same buffer.  Each
-segment can fill half of the buffer, so bytesused reaches 1.5 times
-the plane size and the WARN_ON_ONCE() in vb2_set_plane_payload() is
-triggered.
+On Sat, Dec 5, 2026 at 12:28=E2=80=AFPM Yifan Feng wrote:
+>
+> nilfs_init_fs_context() fills every new context with the default
+> options, and nilfs_reconfigure() installs them as they are.  So a
+> remount that does not repeat nobarrier, errors=3D, order=3Dstrict and
+> discard resets them:
+>
+>   # mount -t nilfs2 -o nobarrier,discard /dev/vda /mnt
+>   # findmnt -no OPTIONS /mnt
+>   rw,relatime,nobarrier,discard
+>   # mount -o remount,noatime /dev/vda /mnt
+>   # findmnt -no OPTIONS /mnt
+>   rw,noatime
+>
+> mount(8) hides this when it is given the mount point only, because it
+> then passes the current options again.  Before the conversion to the
+> mount API a remount changed only the options that it named.
+>
+> For a remount, start from the options in use.
+>
+> Fixes: 36defdd9d7c6 ("nilfs2: convert to use the new mount API")
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> ---
+> On the for-next branch of nilfs2.git. Tested in QEMU with mount(2), mount=
+(8) and fspick()/fsconfig(); with nobarrier the flush requests were counted=
+ before and after each remount.
+> Found and written with the help of an AI coding assistant.
+>
+>  fs/nilfs2/super.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+>
+> diff --git a/fs/nilfs2/super.c b/fs/nilfs2/super.c
+> index ddad1e4f55ce..a4e17d6ee8d7 100644
+> --- a/fs/nilfs2/super.c
+> +++ b/fs/nilfs2/super.c
+> @@ -1286,12 +1286,18 @@ static const struct fs_context_operations nilfs_c=
+ontext_ops =3D {
+>  static int nilfs_init_fs_context(struct fs_context *fc)
+>  {
+>         struct nilfs_fs_context *ctx;
+> +       struct the_nilfs *nilfs;
+>
+>         ctx =3D kzalloc_obj(*ctx);
+>         if (!ctx)
+>                 return -ENOMEM;
+>
+> -       ctx->ns_mount_opt =3D NILFS_MOUNT_ERRORS_RO | NILFS_MOUNT_BARRIER=
+;
+> +       if (fc->purpose =3D=3D FS_CONTEXT_FOR_RECONFIGURE) {
+> +               nilfs =3D fc->root->d_sb->s_fs_info;
+> +               ctx->ns_mount_opt =3D nilfs->ns_mount_opt;
+> +       } else {
+> +               ctx->ns_mount_opt =3D NILFS_MOUNT_ERRORS_RO | NILFS_MOUNT=
+_BARRIER;
+> +       }
+>         fc->fs_private =3D ctx;
+>         fc->ops =3D &nilfs_context_ops;
+>
+>
+> base-commit: 499a46e4a0f0ff642d5fe2a53bb04a0de64cfe74
+> --
+> 2.39.3 (Apple Git-146)
+>
 
-Clamp bytesused to buf->length before reporting the payload, in the
-same way gspca_frame_add() limits a frame that overflows its image
-buffer.
+Hi Yifan,
 
-Fixes: 9cb2173e6ea8 ("[media] media: Add stk1160 new driver (easycap replacement)")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- drivers/media/usb/stk1160/stk1160-video.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Thank you for catching this regression and sending the fix!  It was a
+bit surprising to realize that this behavior had been broken since the
+mount API conversion.
 
-diff --git a/drivers/media/usb/stk1160/stk1160-video.c b/drivers/media/usb/stk1160/stk1160-video.c
-index 020b75fc5b2d..0543239b9172 100644
---- a/drivers/media/usb/stk1160/stk1160-video.c
-+++ b/drivers/media/usb/stk1160/stk1160-video.c
-@@ -93,7 +93,8 @@ void stk1160_buffer_done(struct stk1160 *dev)
- 	buf->vb.field = V4L2_FIELD_INTERLACED;
- 	buf->vb.vb2_buf.timestamp = ktime_get_ns();
- 
--	vb2_set_plane_payload(&buf->vb.vb2_buf, 0, buf->bytesused);
-+	vb2_set_plane_payload(&buf->vb.vb2_buf, 0,
-+			      min(buf->bytesused, buf->length));
- 	vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
- 
- 	dev->isoc_ctl.buf = NULL;
--- 
-2.34.1
+I also ran tests across several kernel versions to see what was
+happening, and confirmed both the regression after the mount API
+conversion and that this patch restores the original mount option
+behavior on remount.
 
+Acked-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+
+Viacheslav, could you please apply this patch directly to your tree
+with Cc: stable@vger.kernel.org added?
+
+Thanks,
+Ryusuke Konishi
