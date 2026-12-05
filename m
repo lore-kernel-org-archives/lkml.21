@@ -1,101 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796466947;
-	b=RwNhDe+zLmlHxTD7eNVooux+XJ/XzpC/wMhU2xMxAmN3+BD7TO8/4+CAnLVKCXUA/nGR
-	 45Id8JLWiF1FSCzE2iQUSjI/++5e0NL9/h1DpwmHhnRO0ESXKKIbzib4kukyBqMiaOYBn
-	 0z2CbbcDiDxBjIsLxmzT5PgthKUN5NLJNLGZVRdXsRCV+oZsZJSw2kBCJUsS7ezavYujo
-	 CDZNNa77laJK3Vq1ue0EbKe6lDuoPHAP/3PQCelsyvvQkwbqLCW91zZnsdgHjvmZfKinf
-	 /fP85VNBtNFdr9EiUSGRCRnw6e9tZnwC/FkZxAxx5UdVJfQWFa88YHJHGGP87HSfkKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466947;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
-	b=JFTOSm95VJYBaeYjAWvsbhZHuFuNQDxXJRqiKE4AwcvFeHpRGF39Gjg2enTJWjPYnMGz
-	 jq93LT/DvArpD1wqruIx3360/giItIkXgnK0wAH37EaOVriP5G1mQBKaEDhCQ41K9mTz4
-	 A/0ocD38aylF8wxLbx9vU5ORFBvgTdzfMbMdM9EFtphnuyL0/fPzWZhx9ANfyyi/w8Leh
-	 NEuhYKShUWYjMV1UdsOHIxxQ3gunOb5YInrkTiWCJ2mROm6eWXSt1agyUfDJlAlkRPTaO
-	 DnXF4ezqJimE0r+prRqhY4T0s4P4vvkDjeAmCzv4pey4UZLLbpnaxJeC6fKeEmatHdw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avTAEQFf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746BC606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:35:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 746BC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796467139;
+	b=p+6X7uHaubkB6/7Aaw2BYaCAtbvGW5VVjPTdnM0BEKRvaPMQRs23WF2zE3D6RrQJ2TaC
+	 QYYKhX/6UegIkiMn2jOSHNPpyGlZCRDxiXcJ3CbJX0Db0OWYhDRmtHSshw2Kf3LVdFmgy
+	 bA/3Uz4TShYutx2KKyEaHjg46iopYeolY6qjx6SAQy01SJr2W6AGT2RkArOm+2TSh0NI1
+	 2bYmdUXWPef0S9668nw6iTgrXq857h9rdBAODtFItCoN8reyOLFF+PlXfob+VXC2czs7f
+	 gVNjENPJDV6O8leOtMEGtGuFx1EEtDxrYGTdSELKVb1IkGm9QMTjR41y/5vBbC/Ddlg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796467139;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MEpeC8NCJ9fVy+HaB1xzyZ5GvJ24sizxxJ2uyN4dqZc=;
+	b=FhjW9HtiCF9DukQSrULFJqwAI4k0/XUUwH+rlwLEr4cZz1y0+71Yq0emn29bQX/LwUpf
+	 5Dioz2G1qsDZlBXpEM6OO6OEwXT6/qqGBiDVO7klCIW3+KZhrNjjFJk/rkduvoNazN3TP
+	 JdQe8kN9RsX0d/uPfMUeTU1NEGAaC+3emiyRwjMbIS0O11w++gcObwATdbJjKHuCIm6Bs
+	 aBlHRJ95b0F8pkTFBRl+FiRiicVXMzmxahvnJAN2nyHSrC5bYooJv7tb67/G3ektQ2m41
+	 +txKNaOAmDrJ9Z1aBkoh47ie25uQB9ot+/wN+fXlU7hYr6x8/2HmRVgrhKXcOvPCs/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=D4qMa7km;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0C8D606A322;
+	Sat,  5 Dec 2026 10:38:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C8D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avTAEQFf
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so926394b3a.3
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 02:35:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796466947; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cjhmegKNHZkCJBBtPaUtDpXryUkJhsUVS0vLbGNfJix5xKzg9bf9e0Enm4J3UZxOlL
-         KfPkc9KMXYcBcBMlJgVwg76m11JWxXHEydHlt89qfIeWrKr3sOTwmx34fpWAOwzcOcqE
-         YthczqFTxQHHnuGdz7U/Xk9wZfmUiI4tJoDAx1Iy9WoD1Lwh/92qN84mtHYSp9DVoBDc
-         ofWnd/5K/bM5u+xbW1mjdMY/FsisVFwF9djd6yhM0dBAXcPi8NB5lgxYg1l2SvTUb+x4
-         cPGuVUcfc+PvDDMjjX5ThoeCgIHWgpX6iyBLay9NcGMCrrI104Q/n3Iy+SWL2WJggUNu
-         MAjw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
-        fh=cejb0unhYvQRnh2UQuFbbW2mbJAQj09SFrgsBdFvGZQ=;
-        b=DXbGlpBhkvTpfqXvu6UY30DIyw7YKxG62WTa+ZTkjUJ0ROKYg8ztKtietl++6rNVWR
-         Ovrwf00oxxF8l0sdx/6zg0ss7NolbuI4zWitTk4DBmaq0cE2xGnzs9cShIRY7KvDLhj2
-         lVClyNCXA8JZKZZ6WankyN8NYmC+8Khl/R4AYj3GkH/ftiGbwjtEN3ScTd6BVrm/WYBd
-         zThUFLkSoidJY9TVY9a+52JvDInkPlZh+9ab9FmAQSH5VFx6YyyoXC6FXRZ9tNIuzoDW
-         mt2VgSKVIc7ekGJE1A3+WEjy7UBue7EDniVDa9U97c4NX4SYXURJxe7LwKv3sR00vPVo
-         +r2Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796466947; x=1797071747; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
-        b=avTAEQFfCsWCPlTOUHauapTxuVQBRlcmxCUcfJLol9cOvheJhpo5h67k157afjgmNe
-         gFQKwYQ2+pqYUs/qmBTBV6qPdu7CqcDzRkp7OP43LQjI7WFElOKMM0zdsLjS9/5kRDg6
-         wPAjAVR6XTSGOLzoTHTHSRxQnU8YnwKyhxW85l2F93KNNoZK0RwYiR4sOo3Zc2BDruGz
-         Hio5sJAFOM+Jstufb2eYT/BTlmEy3MFvA9lNW5HlbdfjdCokqNnod7Tr3hAmhs1UIcD0
-         Ipmr+looz0IE8Rtb+/Y1ds4WZcGsE1bKkNrOSBzWg/Q5p7JEk8quF6jjDlhlZDZV+L7h
-         qGSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796466947; x=1797071747;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
-        b=WBikpqETicTPpHsLiAPmUhyL/eBSUxwcBW4l2MvNhdRkq3dwU5T6qmpTYFyEtntmmH
-         UXOET4WqFgPIHrVUuy/vYUdyckJtZ1Ohjaf1YVfR3D1CsurgGr0bK3Uh9qi2HbSG2uJk
-         RO34IzOrC+2ZLDrZN3zxUTGGCtzzwjRL3X4W0lp+OVu6Z07HkLnYdONxekGPwJsuz0u5
-         F1eDVyUin5XE+ZSCbnvFEQJu4vNn41/LZ7/AZ6LkIJUe6N4AxT7WH57g6yL0Abz+EsWf
-         K2mYcP99dsYoMGEeoiJTeAR2/5ifbCWTrTNK1OiAusEBEcHbQP4NzzJoUDDjfNBd88QM
-         lfeA==
-X-Forwarded-Encrypted: i=1; AL+hErHcBSgsqB6fCVkVoVJqVivYtJp6fncyNuKFDkznyJ6Hyz6EnmpzRU/NSHkbUVgWp9DhFWIrb6U9UGD6zlk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9URhJ2ErXEEJhq5LPEE5NRePUY2lSN15LzLeyCCciR6v8cBBiL
-	ABRkkMZv9OW9BCUmGP+1Lefaa5jStsdhsBHHCAMnBn3LXomf7ndtoZ/q5gNBbg7z6aDTJAZNxuf
-	VFvrCgncIH+U6y5FUpc2cizhnAkeEUa0=
-X-Gm-Gg: AZFdTZeV7312kmmxZY8KQEioVQ80Ytp/MWqGSRnnITc5Gh0xO3nxPUF5aEZPcpGqx9X
-	Zdpk9UjzjiBUrY8z0/mFUMNV3g9Tp5zzDOwV6GnybHMJYg64682hZna6rQO5glttMLXH0TQo9Us
-	EYwf5tjE79ELBSjPY/Hn1d2mxqJg6XTsMe0JpU0UVJSTXC5gwLrv2wCr4DA5kCd2aCgclNsY36U
-	ET6OvoTsvXJvXeuOieBKABlDbKQg/kIpYMKJwuZpBCkN4S6WoNZBVKoBmP8B+DjEJlq7goPKOH1
-	kllVO/HBklcic4gwR8gbQ4rVR+6pjRe6s/J6IlojpAn3/uHvqWxjiZHunXQPPYIX5yOkIAJktry
-	DIARuX2YvShEXnPoX5dL8ZZfsVWlnBuZ50fkVf0c2rRkQDcGzZ14klo9dSQxOf6Eg2kvj9JSk5J
-	qvvGwaS1hk5kV14TrXXZHeaQM43Wi7HHO5BQS/B+FsBTHU+Qh3Ck2MQVmojGu2OWkfpevfzQUMN
-	Q==
-X-Received: by 2002:a05:6a00:3005:b0:8a0:f375:d1c0 with SMTP id
- d2e1a72fcca58-8de2dd04a4bmr3400395b3a.33.1796466946822; Sat, 05 Dec 2026
- 02:35:46 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=D4qMa7km
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 687CC1655;
+	Sat,  5 Dec 2026 02:38:55 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B3F203F632;
+	Sat,  5 Dec 2026 02:38:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796467138; bh=j8iFJNvZdv+8Jj/Q4SQE6+vNRW7a24r50SfAKmAiL/s=;
+	h=From:To:Cc:Subject:Date:From;
+	b=D4qMa7kmtOAubJjS3nlIURWqiJuJIFdd41FXL1qMEGe+h5s42fiQKcOxKidZyf3m5
+	 8nXsk0i1GS9yRQ7RRCwK4rJ/CcIuSHqq1aO0/4wKsg5wbqBGIklRbdWnxPbAQb6H9z
+	 h9q3kOqY5OH9EupAbiJnA5z2duwujbCNh46suD3M=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Jia He <justin.he@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/3] KVM: arm64: nv: VNCR page mapping fixes
+Date: Sat,  5 Dec 2026 10:38:41 +0000
+Message-Id: <20261205103844.3405166-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,29 +74,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204111644.63432-1-phucduc.bui@gmail.com> <22187d85-6d93-4ed6-ae57-93690688de50@amd.com>
-In-Reply-To: <22187d85-6d93-4ed6-ae57-93690688de50@amd.com>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Sat, 5 Dec 2026 17:35:35 +0700
-X-Gm-Features: Aa3M54pB5Mx0FnTP-I46Vz8HJTZXcwiUICyYop7sIFGi33jfBOP2jhTqyFB_GdM
-Message-ID: <CAABR9nFR-HK=CvxKHGtY-3gUnJWf6WDcy9RkjrSj79jVhW=gJw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/9] ASoC: amd: Use devm_pm_runtime_enable()
-To: Syed Saba Kareem <syed.sabakareem@amd.com>
-Cc: Mark Brown <broonie@kernel.org>, Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Kees Cook <kees+treewide@kernel.org>, 
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, wangdicheng <wangdicheng@kylinos.cn>, 
-	Chris Bainbridge <chris.bainbridge@gmail.com>, linux-sound@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Syed,
+Fix the VNCR fixmap offset on hosts with 16K or 64K pages and inject
+the fault recorded by the stage-1 walker when an AF update fails.
+Add a selftest for both fixes.
 
-> Please address the comments from Sashiko and post a new revision.
-> We'll revision the updated patch from the AMD side.
+Changes since v4:
+- Drop patch 4 (cacheable PFNMAP VNCR support) per Marc's feedback.
+- Patch 3: check EL2/vGICv3 support via test_supports_el2(), save errno
+  before calling vcpu_get_stat(), track SIGALRM with a flag and
+  setitimer(), and report results with kselftest TAP helpers (Sashiko).
+  Verified on Neoverse-N2 with 4K host pages (3/3 TAP pass, clean SKIP
+  under NV=0).
 
-Thanks, I'll go through the Sashiko comments carefully and send a new
-revision.
+v4:  https://lore.kernel.org/kvmarm/20261203105805.165749-1-justin.he@arm.com/T/#m136fd391ce4c11dd408083036e10be742279e493
 
-Best regards,
-Phuc
+Changes since v3:
+- Rebase onto v7.4-rc4.
+- Patch 1: use the cached HPA in __compute_hcr(), align the address
+  passed to __set_fixmap(), and clarify the granule requirements (Marc).
+- Patch 3: document the 16K and 64K test results and that the test runs
+  with nested stage-2 disabled (Marc).
+
+v3: https://lore.kernel.org/r/20261128011447.3588988-1-justin.he@arm.com
+
+Changes since v2:
+- New patch 1 (Sashiko).
+- Patch 3: size the read-only memslot to whole host pages, and map the
+  VNCR page at a VA whose bits [15:12] differ from those of its PA
+  (Sashiko).
+
+v2: https://lore.kernel.org/r/20261125024426.3464050-1-justin.he@arm.com
+
+Changes since v1:
+- New patches 2 and 3 (Sashiko).
+
+v1: https://lore.kernel.org/r/20261124025336.4107575-1-justin.he@arm.com
+
+Jia He (3):
+  KVM: arm64: nv: Locate the VNCR page in the host page from its PA
+  KVM: arm64: nv: Inject an SEA when the VNCR walk cannot set the AF
+  KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
+
+ arch/arm64/include/asm/kvm_nested.h               |  20 ++
+ arch/arm64/kvm/hyp/vhe/switch.c                   |   7 +-
+ arch/arm64/kvm/nested.c                           |  25 +--
+ tools/testing/selftests/kvm/Makefile.kvm          |   1 +
+ tools/testing/selftests/kvm/arm64/nv_vncr_abort.c | 260 ++++++++++++++++++++++
+ 5 files changed, 290 insertions(+), 23 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.34.1
