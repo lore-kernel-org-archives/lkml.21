@@ -1,68 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.171.160.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796456549;
-	b=IM1k8Fy+KvWV6ZPgtBnAFjAEKSNFXkZMj++xLrMwRpj4RV7QEo6sAvPSqxsBKNn9/IBr
-	 7LTNyFjZOJqBK4bChQ62Z99dshCeZH7fp0oxWAccRVS56Ndn7wXaHArYEKTDk6nko4ku7
-	 g62HARyNX2qWDOAbBrZlMApGfXH2LMZVcSlF2Fo9jGUW1h60vyK0qIUffo60Zyw1h9PBV
-	 x7bzTRGD7dCbjcB9jOIN4DwK/PoO0IgIedGPcUeu4dK9jyS1KAbyAt8KmfALahDq89KDj
-	 TZ8694I161CEowwBZMMiQoZAhX1GIoy1zvjrH0bxOja7cmswtS3G4gSyoM0qpq/afLQ==
+	t=1796456576;
+	b=Yd8npJokgjcmwHKw8vtMhcg6zfX7YkTTxPhDz982sRnuFcaBjZ6g91AnRq9e1WAUvRUs
+	 6D0Z8M3zNSnmCqWUroV/iUYVUvClpW+kHtT0E47fVAcyUyMQ3KmTSKrCLP5/eq+0q08Bl
+	 M7zil4rmRrJlwOmEhZ8YEyG7BFO1WvfxMzNNus+1n7pjGdJoC+SIaCGPi3UA804R+uOIq
+	 Yl2Hgk14scaTSjJPjsov5VstGI3kzHYQahqrT0pBLikYgCyMKjrDKEAHNDdh6Y97kxPfJ
+	 X2EvhSM68YNGfvCcEhfCTv0+CLQ7rc0NObX7KiSOSyzjfLfVRDAbwAEGj3edpBL2Yow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796456549;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=HUH/xiy3ujTmXLrrhPWKnCzz4sU5x5kr3u9DO9r9MHc=;
-	b=uoxREYtc27EpW4x0pDXGay8RgPKr/PLUa+RPld8TimpkQENcLnceGz+mCpWX7igwx2V3
-	 +Zsa7aXIWv1iHE29WvHL82iPkN4AZC1Mbh+JuSKc5VeejiFoOY+lhFIBFg70tT0NQcKce
-	 CUSr43xqC0t5opPGZMHOojLsQSeStm7T5a/DVMpMEZI4czWFcwhmYpPMJ1Wpt4vFLjOpq
-	 /CO2EOag9F5dbvaD60Owe5tGcZLj1YJn7TfIyEWVPN+BzHC1bS5efwHqXZ8njJR7LptIK
-	 /YjJS1EFA/XQiCx20Q8UF+1gmuOey+9zBw/TNwNYigJ2+ExuZ4nS8LBIyURi4Pnt2XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796456576;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=q+1bgV2Qmc+kG30iAAC0vnw8oRZrNjIqa0Rhd8oZgGw=;
+	b=cNOAPly3Fpia6IJG8/rGGxHBEMQhTqvNDxZsYZL5wCbtt9m3p2viTSZrruM60wXL2E4s
+	 2RpD7k/aWaXmLwphtvOYzekNzcB32td9QP80MU0dlNDyT2Y0IXG0BPTzeb3U0Qz1Pk6Vm
+	 gkY3N+i4Acu6UsRpbDft7rKzUsYKy0rpu2Oa05n1zixxOBJTZ/qIg9jqsuZxBrSW7lz4E
+	 o0MjqDKsVD0ss/5Rp/C7tp+eaIoz02A1MKtgXNoHIucYfBl7V92g08oDIGQOsDwaEBbzs
+	 pCX4KxIUVuDG0+ZNVy0ingGRddTDaMZXWkqiEEsfUfuXbILMelp/NYBaA0GdzyqGQIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lPqdB6xO;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dmarc=pass header.from=mail.parknet.co.jp;
+	spf=pass smtp.mailfrom=parknet.co.jp;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=dwVMa7j8;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b="7xy8/aqx";
+	arc=none smtp.remote-ip=210.171.160.6
+Received: from mail.parknet.co.jp (mail.parknet.co.jp [210.171.160.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F849606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 07:42:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F849606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB48B606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 07:42:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB48B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.parknet.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parknet.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lPqdB6xO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796456548; x=1827992548;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=HUH/xiy3ujTmXLrrhPWKnCzz4sU5x5kr3u9DO9r9MHc=;
-  b=lPqdB6xONOt82bdvi+3REaJMbFzfIg/SSrMi5DUmp/9YhC3APOmP97iw
-   5cmdjT4TD4LI5eRZXcx+/d7jWFNj3vIKHELWIej4DvroUthO8qWvL6l7b
-   aVop5DtKdoVKNwLDScVJ9y8ij7qkbtYok5Qf3vG3eEw4hGv16EIuE9Xf3
-   BnipK1676n2fNwqVYNbM7EcRRNnRvfQQyfSPgWGn5apv1lwTkFQFBxd+v
-   cAGE0hWepuZgYJnN7niAeJhKyYuJWZPREe9nUIGRVKQQ5z31acXx59//S
-   Q0QZ4e8gJ/N4JrBsz0gsU/dvwlFhDcD05Z8tIk5VnuqlQkgpZpEd60xOF
-   A==;
-X-CSE-ConnectionGUID: RN8QZ9UFTQylcgXabB7kMg==
-X-CSE-MsgGUID: a0poPl4/TbyJ0EUi8y1p+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5453528"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5453528"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 23:42:27 -0800
-X-CSE-ConnectionGUID: y6ckf4pIRBW/mRq0x9SCmw==
-X-CSE-MsgGUID: SaFyA9+ATqaXpFW0FtkEOg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14076951"
-Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 23:42:24 -0800
-Message-ID: <538b7bd3-8c4d-4054-b7d2-61635d82d616@linux.intel.com>
-Date: Sat, 5 Dec 2026 15:42:21 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=dwVMa7j8;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=7xy8/aqx
+Received: from ibmpc.myhome.or.jp (server.parknet.ne.jp [210.171.168.39])
+	by mail.parknet.co.jp (Postfix) with ESMTPSA id 7A3C020BD280;
+	Sat,  5 Dec 2026 16:42:46 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parknet.co.jp;
+	s=20250114; t=1796456566;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=q+1bgV2Qmc+kG30iAAC0vnw8oRZrNjIqa0Rhd8oZgGw=;
+	b=dwVMa7j8MujFkv648iiSd/Adjcm+AjIPMLY0GId2eyz0Y3a+vv3x1ejgPx8iO+ncCoayv/
+	1blN/h12Cmzorsc8FqabqJ4u4XG6E604enSF5sa7iLh1/93ZcEhEa4kYCPUdAAbL9wodQZ
+	UjnSCntwJaEQ2jOD6A+Ovmij1Ojsh4Tp1fT7gke9IMRPwig85+N3WTQK8avTM0BnQcX0MP
+	TaELCCcqob7IjSeJsPWNWHq7xaFKEoH/o8FkljChE2CtBZhv5rzgrifbsBmUBcefHOhuj9
+	0eLr6HcWmCWg7K1Ln8Uq+4xiT3Y6H3hPjhpAjKDywtSxxu+4ruH8voTXIk+6YQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=parknet.co.jp;
+	s=20250114-ed25519; t=1796456566;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=q+1bgV2Qmc+kG30iAAC0vnw8oRZrNjIqa0Rhd8oZgGw=;
+	b=7xy8/aqxzl8Fu9K3FpTCgD7hKtajyzWQbSoH6aM5dAqMs9Iy3fGPuQPOwHQyTBzsl/aKUD
+	rIqrBb7n2hXdVGDQ==
+Received: from devron.myhome.or.jp (devron.myhome.or.jp [192.168.0.3])
+	by ibmpc.myhome.or.jp (Postfix) with ESMTPS id 00CA7E000AA;
+	Sat, 05 Dec 2026 16:42:46 +0900 (JST)
+Received: by devron.myhome.or.jp (Postfix, from userid 1000)
+	id E70EB2200167; Sat, 05 Dec 2026 16:42:45 +0900 (JST)
+From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Ryan Roberts <ryan.roberts@arm.com>
+Subject: Re: [RFC PATCH v2 22/22] fat: Use MAX_BUF_PER_PAGE_SIZE_MAX to size
+ buffer_head arrays
+In-Reply-To: <20261202031533.1665444-23-ericcurtin17@gmail.com>
+References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+	<20261202031533.1665444-23-ericcurtin17@gmail.com>
+Date: Sat, 05 Dec 2026 16:42:45 +0900
+Message-ID: <87ik182mx6.fsf@mail.parknet.co.jp>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,59 +81,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, robin.murphy@arm.com, joro@8bytes.org,
- praan@google.com, kevin.tian@intel.com, smostafa@google.com,
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, jamien@nvidia.com, kas@kernel.org,
- Cristian Prundeanu <cpru@amazon.com>, Breno Leitao <leitao@kernel.org>,
- xueshuai@linux.alibaba.com, john.garry@arm.com
-Subject: Re: [PATCH v13 01/12] iommu: Pass in NULL old_domain when attaching a
- deferred device
-To: Nicolin Chen <nicolinc@nvidia.com>, will@kernel.org, jgg@nvidia.com
-References: <cover.1794942324.git.nicolinc@nvidia.com>
- <d38f0479995fe866a56bfcedb55368816622f9fa.1794942324.git.nicolinc@nvidia.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <d38f0479995fe866a56bfcedb55368816622f9fa.1794942324.git.nicolinc@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 11/18/2026 3:21 AM, Nicolin Chen wrote:
-> When a driver defers the default domain attachment of a device, the IOMMU
-> core skips the attachment in __iommu_device_set_domain() but still sets the
-> group->domain to the group->default_domain. Since the driver has not seen
-> this attachment, iommu_deferred_attach() later finalizes it by passing in a
-> NULL old_domain.
-> 
-> However, two other paths pass in the group->domain as the old_domain for a
-> deferred device:
->   - __iommu_device_set_domain(), when attaching a non-default domain
->   - pci_dev_reset_iommu_prepare(), when attaching the group->blocking_domain
-> 
-> A driver uses the given old_domain to clean up the device's state in that
-> domain. However, a deferred device has no state in the group->domain, since
-> the driver has never attached the device to it. So, the driver would end up
-> cleaning up a state that does not exist.
-> 
-> In practice, the first path is unlikely, since it requires the device to be
-> attached to a non-default domain before its first DMA mapping. The second
-> path is reachable when an ATS supported device gets reset before its first
-> DMA mapping.
-> 
-> Pass in a NULL old_domain on both paths for a deferred device.
-> 
-> Note that pci_dev_reset_iommu_done() can keep using the group->domain for
-> recovering the device, because pci_dev_reset_iommu_prepare() has unset the
-> attach_deferred flag.
-> 
-> This will be needed for the SMMUv3 driver to support the kdump mode, where
-> it relies on the given old_domain to unreference the invalidation entries
-> of a master.
-> 
-> Signed-off-by: Nicolin Chen<nicolinc@nvidia.com>
+Eric Curtin <ericcurtin17@gmail.com> writes:
+
+> From: Ryan Roberts <ryan.roberts@arm.com>
+>
+> MAX_BUF_PER_PAGE is derived from PAGE_SIZE, so with boot-time page size
+> selection it cannot be used to size an on-stack array.
+>
+> Add MAX_BUF_PER_PAGE_SIZE_MAX, the value of MAX_BUF_PER_PAGE at
+> PAGE_SIZE_MAX, and use it for the bhs[] arrays in fat_alloc_new_dir(),
+> fat_add_new_entries(), __fat_alloc_clusters() and fat_free_clusters().
+>
+> No functional change for compile-time page sizes.
+>
+> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+> Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+
+Hm, this usage was to prevent stack overflow. So it should not use
+possible maximum value.
+
+Looks like no other users than fatfs anymore. So instead, could you copy
+it to fs/fat/fat.h as FAT_BUF_ON_STACK or such? (and MAX_BUF_PER_PAGE
+can change to it or remove)
+
+#define FAT_BUF_ON_STACK	8
+
+Thanks.
+
 > ---
->   drivers/iommu/iommu.c | 9 ++++++++-
->   1 file changed, 8 insertions(+), 1 deletion(-)
+>  fs/fat/dir.c                | 4 ++--
+>  fs/fat/fatent.c             | 4 ++--
+>  include/linux/buffer_head.h | 1 +
+>  3 files changed, 5 insertions(+), 4 deletions(-)
+>
+> diff --git a/fs/fat/dir.c b/fs/fat/dir.c
+> index 0cebcaf82426..3923d68153dd 100644
+> --- a/fs/fat/dir.c
+> +++ b/fs/fat/dir.c
+> @@ -1184,7 +1184,7 @@ int fat_alloc_new_dir(struct inode *dir, struct timespec64 *ts)
+>  {
+>  	struct super_block *sb = dir->i_sb;
+>  	struct msdos_sb_info *sbi = MSDOS_SB(sb);
+> -	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
+> +	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
+>  	struct msdos_dir_entry *de;
+>  	sector_t blknr;
+>  	__le16 date, time;
+> @@ -1251,7 +1251,7 @@ static int fat_add_new_entries(struct inode *dir, void *slots, int nr_slots,
+>  {
+>  	struct super_block *sb = dir->i_sb;
+>  	struct msdos_sb_info *sbi = MSDOS_SB(sb);
+> -	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
+> +	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
+>  	sector_t blknr, start_blknr, last_blknr;
+>  	unsigned long size, copy;
+>  	int err, i, n, offset, cluster[2];
+> diff --git a/fs/fat/fatent.c b/fs/fat/fatent.c
+> index 2d10a815a579..1b2d925656fb 100644
+> --- a/fs/fat/fatent.c
+> +++ b/fs/fat/fatent.c
+> @@ -510,7 +510,7 @@ static int __fat_alloc_clusters(struct inode *inode, int *cluster, int nr_cluste
+>  	struct msdos_sb_info *sbi = MSDOS_SB(sb);
+>  	const struct fatent_operations *ops = sbi->fatent_ops;
+>  	struct fat_entry fatent, prev_ent;
+> -	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
+> +	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
+>  	int i, count, err, nr_bhs, idx_clus;
+>  
+>  	lock_fat(sbi);
+> @@ -616,7 +616,7 @@ int fat_free_clusters(struct inode *inode, int cluster)
+>  	struct msdos_sb_info *sbi = MSDOS_SB(sb);
+>  	const struct fatent_operations *ops = sbi->fatent_ops;
+>  	struct fat_entry fatent;
+> -	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
+> +	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
+>  	int i, err, nr_bhs;
+>  	int first_cl = cluster, dirty_fsinfo = 0;
+>  
+> diff --git a/include/linux/buffer_head.h b/include/linux/buffer_head.h
+> index f8782b719026..dbf1948950af 100644
+> --- a/include/linux/buffer_head.h
+> +++ b/include/linux/buffer_head.h
+> @@ -42,6 +42,7 @@ enum bh_state_bits {
+>  };
+>  
+>  #define MAX_BUF_PER_PAGE (PAGE_SIZE / 512)
+> +#define MAX_BUF_PER_PAGE_SIZE_MAX (PAGE_SIZE_MAX / 512)
+>  
+>  struct page;
+>  struct buffer_head;
+>
 
-Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+-- 
+OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
