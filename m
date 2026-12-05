@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796513473;
-	b=u9IA0CTnXMd701MAf6JjUDRKQCOmQHmoXRPA9uz5qEg4T1XMzO5DPbEcMsKIkYXDljCy
-	 M/x4+U97/ojvAy+eWmtm+BGmI4zD1CVFu2iIHIcfaVMrhb5gndEP/Fw51xd5Fk/YbJSTQ
-	 obHeq22YTEnzrRhxJXryG4n1OODeCi8OM2veAh0xefBEa+XBG2V8WUwNvvJdt2O8rq5Jc
-	 g34viksDGEEfBRs8uPUwzNngCliHyVsJ9A6f+kxDcnIKCPoHW/PWQGjOmS4ayqWN+Lh3y
-	 y0Zt4WmIIZ2uKlWq5PnD8hU+AgyzNfNr/CflcKuz8fh4LEmzlTSkIQ/a5Fi1gXx6e4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796513473;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lvbGgRlZfwk/vr+aqH/To8G/8PTLGqy+c9iqJb4vuPA=;
-	b=z8nUzbMCymr53dCouitb8PmJdakOIV3GrSys8XR7QXtZ20MeTKk0h+FTjBajaaUiRj49
-	 kEb4PnivEOwRfNgm+oOVidEO+N2kTWATol4w9tiDZ1DzHekA02HGR3rlA4fnUXGydN4On
-	 k6kufMUDc/3imSw+FkWRc13xSnf/uiPy2LEi4bMKXsyYUvlDjK84eU/s6jVNyS0+901kZ
-	 usqXYFI5qywrSPlriIPCMe53kmFXumTVEzMw05tp+Qu7HwYPhIWVBItB99O91fekqAGoB
-	 82JwX7k54NMFU6bI5xR3AHr6BYQiDmgUTsP34U58mqsmsUEgaGYQpNs0n8tRV3DPACg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b="V/zmu1Hi";
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=d09E0rL2;
-	arc=none smtp.remote-ip=104.30.16.97
-Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796513508;
+	b=Ulcg/v3L8UtTKCsDsrpCRTFY6ObD42FeOqzmYnxCxabE2H2Xd0zhgPAtdvY7iObv6cXQ
+	 GytXP016sghHXmEAVIdxhLL9BBQI7y4aQ6ouCajMH9nJQKdZe4SlbBxufgRXjFBjspxR4
+	 c7gtUZgwdrwORaolFatJDiBApLsug8CJYqmZs6dRcu2DuncSFOU7nzjZP/eAHi4bCVJM/
+	 CxpqWukEfPESsPMIOzUD03bDjNNmaCqyVYshdyoc6yTYVkqRFCEiKNq4EgEDvtRSAiaWD
+	 Xk1byGbdMZGaFeKYbe8WO2teQTT/fENdCf6JxjOrhE/zpO/ehmFq0doZoHj5xL29Y6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796513508;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BHrW8+vRwsHYQAlvmobcJ0sU1XU8/SyWfNnaeUuk8hU=;
+	b=RI0X2L3QA+CkN0ATe+QX1IsRwrxaKVsqq1f3AQbPxmLBmspZyhA4CVHgPYCNbRMnL3Cw
+	 tCuaTM8x2IrVW4x4sn/ubacBdyy9/D4oLaCa0E2NTX5UFrNt3Nwso5l/kpylynZc2+0Wu
+	 +26FTdyrbriGgzOQ/ivWMX/xsFCngyh7PzJ7PEReLTajzESGAchlWJbvXLWksGuh5pdB9
+	 3D7s3rwqJy9GLTp/re3ZyNSK08idoKrfbWlLqpEWTZPO9VhZrJlBH9mlEtPHXGnq3AZ12
+	 L5L9/ouYlgB6xZGhefxKSXWzMpUyGBrOc2lSSRSLwfdGEKzAW68YspZdpJOtEjlvl7g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIqHkqBb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A03F4606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:31:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A03F4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CD9606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:31:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71CD9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=V/zmu1Hi;
-	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=d09E0rL2
-DKIM2-Signature: i=1; m=1; t=1796513472; d=talkjune.com; mf=PGIxYXVqeTRn
-	b294ZXRmYXBjbnB5a3QyN2t2NnlkZ3hpaGRsamxjamVpYnJ4M3RlYXl0NGFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:IyW5wuMY81DkTZFznHp166wKrhFNd8hR2KwIbwOU/iXUabucmfGx
-	uz8mL39svDGOz1CgyCLsVNinvIJ7ZkI3isv8rwXIDZvmtv0CcPwGE7NbZtoQwY+4RlnucqQ2
-	K2IPtnNBfT+ifiQeF4wYiO8f6OtA8IE2nWN+3JDJ9dJjj2TP+J5q7H41RPxB+jAVOOBBfqDv
-	yhyhqHsPjGXR2XnOXDFiiI0yEUEstxe39gv+Kyq6MNAE1/nLG3Xw2pYLN5tajRjrTNiBZzWV
-	+tNGRVNqYcwx3Yh+8eIlz6rPHOTOJVB1UlD9T1jLN9akuuRFm+9d4UHf+vu7hQ3a9dRBeQE1
-	SQ==;
-Message-Instance: m=1; h=sha256:GQo5s4hruZvFc5ouBpyapVSUD/dF7UN5VXzk1kWE
-	5mU=:8wzSHgsjlmeKtRZ1rZeRuE0LXeRWpCGrtQO5NcK1jb4=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796513472; x=1797118272; bh=
-	lvbGgRlZfwk/vr+aqH/To8G/8PTLGqy+c9iqJb4vuPA=; b=V/zmu1HiAQGtH72PNcDYixTReRn
-	GiaCtzfNfKfkjWHD06GPc/D5yPKGyMm8aPpLSHKuxvU8SFpSrcceEQQc2hmnip23arUuP75GLHS
-	gQ/vzINIZjwxuCtlarMlWFBixVVVGXD/VOBEbvlFxJhnWVXyx+ZKrZN7Gz7Z3O+jtQWgBJMqkbF
-	mzww+gtG7fOP5KJfkEu29VoiesawkD37yzQK9Hqs0ufaDQfJerE0KWEnpj52edmLph3fWcBtGMU
-	3SEe0Z1S5NpEf0tK4oeIx9VUfhCX3I/eyqOUsGF6Isg+prY1z/Z5YIyMjGMXjJFCMbYErEyy+Ez
-	cWjKn/m7Dz5Dxzw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796513472; x=1797118272; bh=
-	lvbGgRlZfwk/vr+aqH/To8G/8PTLGqy+c9iqJb4vuPA=; b=d09E0rL2iSpvwJnBGevHECOBBSz
-	QyIYsIhAUmLjdHuPrvzELZ0eU5jtNbDCWYTmB781pt+T2NcA0E/3sC6oUS2wZHT3UDjlYZOsEB7
-	UZk8/NaSPFi/ry29wIeWvSN9O7qc3aalDeWINNyRURgYh4ynln2cUkkkipSYdKiRFgIHywMuiyQ
-	fmuEuk98QgA87PErXBTbVtGmioB88UDOonzcZoVzGLQlHRSUNia8jWKPhYL/57z8tOuAl4hYsms
-	jx05n8y2rJ+ZOuR3CdTpKVtdjwdhoawXZR2OjUIFvXuXsSIKn1fmFOm1ToS6djS1aQ4B55HuP3q
-	08KT/9Vq4xuc96g==;
-Feedback-ID: talkjune.com:5:5:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <tfLBlXSsENrGOxG5HdN3biVX0fkwN2YcNSzr@talkjune.com>
-Date: Sat, 05 Dec 2026 23:31:09 +0000
-Subject: [PATCH v2 0/3] coda: check and serialize Venus replies
-To: "Jan Harkes" <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, codalist@coda.cs.cmu.edu, "Christian
- Brauner" <brauner@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIqHkqBb
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-385d8a00598so2983062eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 15:31:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796513506; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ys2/MDVnZejsHc18fgn3jybqF0ELa42I2ax5bhDKC6IkKxz8hbLSvMCV+3VsZWlOIR
+         KkNUXUGRVQ74C++yd3J/UpWc/dSleHluhEOEpNrtJfx2S7UeCuYa5FYBuGWH97oMDWmN
+         d8W6aJCRA7G0QrOjqawXEHFBn3YcsgdljzqN0iX6tXMRv+3oBOyaIFqeTsrdkHT9NyqZ
+         lTPU8ZcgIv6J/VSyFOG2H8jYMiuA9LeXVkRquDiu9Y6M4fFxttYuA38pASOnV/1S5xy3
+         G305fw7W2J0Hi7nH9Zn3Mee6RCqzrYjsjVVYFKQokZMv1fh4C/W+7apMPGdeLcx98HfI
+         Q+KQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BHrW8+vRwsHYQAlvmobcJ0sU1XU8/SyWfNnaeUuk8hU=;
+        fh=gDu+InEVTAFvjZak0Byq827lzaLeBNgSUDBYoWK/HSQ=;
+        b=D7DegIDmKmxmsGBThM4hZq2U93Wo1mVqYEXYxAAV0cGzGIXq574aP6rKRnKUjKeC8h
+         5XQZ5t5LKU6VU8LXqQRvOqkuAjIOAliuv3OeADKDdu54CFdlAwmPckCFItMBq5/IZ7Qb
+         y17uRqgCjORUeVky0/iuaGr+HnRsdRqFNfWsd81DRnKulyTrReGWZcLxA7tK6qRT1oXH
+         4Kf6Qe5FiteguB7u0Ed0e4xoh+beYLBy3Yar/Hewi5oPhybSpF6jncbUQ4fhaVa+XeHg
+         R+Vq5sLnfJjYStV7nKPiTAICk9afukwDjBb/1R2m7IiIk2ymiaJEwC9aUJ53vJhlZ5Jb
+         D91Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796513506; x=1797118306; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BHrW8+vRwsHYQAlvmobcJ0sU1XU8/SyWfNnaeUuk8hU=;
+        b=QIqHkqBb7H1OUI12tBJNn8ddBG8xw6M0pWeaygnApkwYWPmz73AZMj88iHPO0LkhSq
+         bKR1D4PVwAW1cimoupkkMFTPmtAuO6UcF0YEKQOCWnSiNAVB5j4meWPfvQP+t0h6Exxt
+         mL4yo0gHbCeTn2WC05UQ0JT2TOotUC/rHh6wQqOIp3ssGzD7lmaYkIaZ93VPB1KWsUx4
+         sQ0yzORagn2loXWfB8FODgeiwAlRzvCqI7IDMGbxYjt7gfNcciz3g5oGc3d2RKApddwX
+         fDbNbC/pMgJh1ilXNPp9PfqXtywdcu8tzJXHBrhDYWk1WBftDOUz4YqpA02ctzKL/9iu
+         AIoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796513506; x=1797118306;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BHrW8+vRwsHYQAlvmobcJ0sU1XU8/SyWfNnaeUuk8hU=;
+        b=tDfZSyjKWYr7WejZ8KX+mKvk6+DjYqaKN+NaXqVDCKJgnuFlRX5I6UofvB4xLjabr0
+         5EcFlw5D5ogPTNsAD8vW7kIY+we6IGQqLBTp00SLKuR4fF3BBSU1G+5fE/likoeemDsq
+         WpBQh0/2uJO8mZYRxf3XdFvDlmNMYfp5hxUwH9kGM5A3pJ7LYMgLb8ruNJhuJm3lJcEB
+         skyjhHCqwHbtcQp58Iwplfk55wQ9Wf1JKEz8nJkiCRnJSzv4CfiVdGcbGNaqm7q4I79h
+         LEk+wKZMiMkSvJfC2hYGcQ80YuDQ2TZc0wSFejKBejYhiSMOdTNmP0duDU8lKDS9kYyL
+         nbVQ==
+X-Gm-Message-State: AB4q+uFjafE0xEDMAefKqKpx/wF5HvKOHkmJLuxLBrANaqNAv6BjGoPo
+	CyIZh5fE2eQEYDFfikX1gWSeXbhwbFA74/Nwqc3l7T0k/CxRivngPd7cUDXkriFYpIBXBO+stCS
+	FQzNsNgdOfeB2OflpMwL23+pDaxU+fkAN5aBC
+X-Gm-Gg: AZFdTZf0j6tdUUSa2mV/xEsFUoN3IwRDtWiColp1dnN6zeqaxNshqQeiMPSrs/lj0/F
+	Wq91OSzdqq0W7x32k3gGllatw+Xw/lF6BSVaQqsUc2q2+LtnpQFEPM86geDZXGDq2lOJsSZAdrb
+	TSjatGYQOplEqU5eJhGRZ6P59SEC8MCBLUncz5dnvpmM41F0vVQTUk1z0kFIph1xEWkZqszLBmS
+	MQBvbGko3ib6qCt78NtQJjcbv/wHUrOkxOhLDTZ87pKoYEGuplE8D3Hw0YfAPczn8vNEVvs0yEk
+	qo38LHGY2mKU37LeUme1jpAWKC6dgV/pqUF39kBJPd8qjgcy+zTYDcUHKM1NDRLr+j8q4kZQqkP
+	wqDQOlSsRJwPHVkCsdQQRdBW9KBZkfJnja9fs4jwi5OXZJiIV7bMG7QOnu8drQzSWLzke+sUqRg
+	MkINcUyPvrzt1Jx4ZOJZ0=
+X-Received: by 2002:a05:693c:8951:10b0:387:702a:f166 with SMTP id
+ 5a478bee46e88-387702af275mr1440205eec.18.1796513506336; Sat, 05 Dec 2026
+ 15:31:46 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,60 +104,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261123210554.3357528-1-renan.biegel@gmail.com> <11d93fba-fa2a-4526-ab57-c2af38917235@gmx.de>
+In-Reply-To: <11d93fba-fa2a-4526-ab57-c2af38917235@gmx.de>
+From: Renan <renan.biegel@gmail.com>
+Date: Sat, 5 Dec 2026 20:31:35 -0300
+X-Gm-Features: Aa3M54oKL1wdFJ7a7_f-PJeVs0nWR3caTcF0yAkKqk02QQtnNCFG-RV3AtIybn0
+Message-ID: <CAEg6t6fg=PrcVvOyzd+L0pS3ei=CaHNqkgSn1XdM+f1anG7qbg@mail.gmail.com>
+Subject: Re: [PATCH 0/2] platform/x86: uniwill: add read-only WMI EC backend
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+	Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Three changes for the Coda upcall path.
-
-Patches 1 and 2 add defensive bounds checks on the symlink target in
-venus_readlink() and the pioctl output in venus_pioctl() against the
-size of the reply from Venus, instead of using the offset and length
-in the reply as given.
-
-Patch 3 fixes a race in coda_psdev_write() by holding vc_mutex until
-the reply has been copied, any CODA_OPEN_BY_FD file lookup has
-finished, the request is marked done, and the waiter has been woken.
-Until now a waiter interrupted by a signal after the request was
-unlinked from vc_processing and before CODA_REQ_WRITE was set could
-call list_del() a second time (causing an oops, or a use-after-free
-when list debugging is enabled with BUG_ON_DATA_CORRUPTION=3Dn).
-
-Tested on x86_64 with KASAN under QEMU using a minimal stand-in Venus
-that sends the malformed replies and, for patch 3, interrupts the
-waiting process while the reply is copied: KASAN and list-debug reports
-before, none after.  Not tested with the real Venus userspace, on other
-architectures or on a kernel without KASAN.  A reproducer is available
-privately on request.
-
-Found and written with an LLM coding assistant.
-
----
-Changes in v2:
-- Patches 1 and 2: Reframed as defensive hardening against a buggy or
-  short reply from Venus; dropped security wording, Fixes, and
-  stable-backport tags (per Jan Harkes).
-- Patch 3: Corrected the commit description to reflect the actual
-  signal-interrupt trigger between unlink and CODA_REQ_WRITE, dropped
-  the inaccurate timeout/post-CODA_REQ_WRITE wording, and noted the
-  vc_mutex/mmap_lock lockdep relationship with copy_from_user() (per
-  Jan Harkes).
-- Rebased onto current mainline (0fbf78feb38a); no code changes from v1.
-
-v1: https://lore.kernel.org/linux-fsdevel/4tunabGBgBhPxJPJjae4oObi5JWoQRida=
-tkh@talkjune.com/
-
-Mar Dominguez (3):
-  coda: bound the symlink target in venus_readlink()
-  coda: bound the pioctl output in venus_pioctl()
-  coda: hold vc_mutex while completing a Venus reply
-
- fs/coda/psdev.c  | 21 +++++++++++++++------
- fs/coda/upcall.c | 23 +++++++++++++++++++----
- 2 files changed, 34 insertions(+), 10 deletions(-)
+Hi Armin,
+Understood =E2=80=94 dropping the series, I'll mark both patches as superse=
+ded
+on Patchwork.
+One thing that may be useful for Werner: my A62 LIV has no INOU0000
+ACPI device, the EC is only reachable through the AcpiTest_MULong WMI
+interface. If his series targets that path, I can test it and send
+back the readings. I also have a working read-only regmap over that
+interface plus the DSDT/SSDT details =E2=80=94 happy to hand them over as
+reference if it saves time.
+I'll keep an eye on the list.
+Thanks,
+Renan
 
 
-base-commit: 0fbf78feb38a18c9eb49f67ad3d3095d11c46295
---=20
-2.53.0
-
-
+On Fri, Dec 4, 2026 at 5:40=E2=80=AFPM Armin Wolf <W_Armin@gmx.de> wrote:
+>
+> Am 23.11.26 um 22:05 schrieb Renan Biegelmeyer:
+> > Some Uniwill-based devices do not expose the INOU0000 ACPI device, so t=
+he
+> > in-tree driver cannot bind even though the EC is still reachable throug=
+h the
+> > AcpiTest_MULong WMI interface. This is the case on the Avell A62 LIV us=
+ed for
+> > testing.
+> >
+> > Patch 1 adds a read-only regmap backend over that WMI interface, makes =
+the WMI
+> > driver instantiate the platform device when INOU0000 is absent and the =
+EC
+> > answers a test read, and restricts the WMI path to the hwmon sensors (C=
+PU/GPU
+> > temperature, fan speed and PWM). All write-oriented features are skippe=
+d; the
+> > WMI backend intentionally has no write callback.
+> >
+> > Patch 2 documents the fallback.
+> >
+> > The series is based on platform-drivers-x86/for-next at 2268d837d and i=
+s
+> > compile-tested with W=3D1 and checkpatch --strict. Runtime-tested on an=
+ Avell
+> > A62 LIV (i7-10750H, BIOS N.1.02) with the same change backported to 7.3=
+.5:
+> > the driver exposes fan1/fan2, temp1/temp2 and pwm1/pwm2, with values ma=
+tching
+> > coretemp/nvidia-smi (3157/3084 RPM, 60/56 =C2=B0C, PWM 102).
+> >
+> > Tested-by: Renan Biegelmeyer <renan.biegel@gmail.com>
+>
+> Hi,
+>
+> Werner Sembach from Tuxedo is already working for full support for the
+> WMI EC backend, so i suggest you drop this series and instead wait till
+> Werners series appears on the mailing list. This way we can enable full
+> support for your device.
+>
+> Thanks,
+> Armin Wolf
+>
+> > Renan Biegelmeyer (2):
+> >    platform/x86: uniwill: add read-only WMI EC backend
+> >    platform/x86: uniwill: document the WMI EC fallback
+> >
+> >   Documentation/wmi/devices/uniwill-laptop.rst |   8 ++
+> >   drivers/platform/x86/uniwill/uniwill-acpi.c  | 138 +++++++++++++++++-=
+-
+> >   drivers/platform/x86/uniwill/uniwill-wmi.c   |  76 ++++++++++
+> >   drivers/platform/x86/uniwill/uniwill-wmi.h   |  12 ++
+> >   4 files changed, 225 insertions(+), 9 deletions(-)
+> >
+> >
+> > base-commit: 2268d837dea13a78639fa3dad60472bb67478709
+>
