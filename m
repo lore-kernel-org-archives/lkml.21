@@ -1,139 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796477173;
-	b=1Fw5+R4XwZ7jJO2/iwYgAA4tKiro8NkkwtPa1f+VfV51eUdv/GIsdCPwNsts8Z5VUtjA
-	 B+XqX3rYMqQ9Hx8qV0qeDVb+EzfsfUNwJ5ph4qeO3lafaXRqd9dTdcPJu7ATLvePYp5OM
-	 vrW+ondJ6UJkRh8fnsOOa93RKPHFZl0tnA0IJlWkIYFL9iAndVzUzW76m4YsWIYzmDCZP
-	 9TaQmhTg9qphl+Gvam+0ffXmRVn7dtQ3adUWJH94E6z8cQnfiFV9thGgYmoznQRftoUP3
-	 ZOqwCbSsV6Rn+BstjVq+j+ubuhTCQ0v+QCqjh4kOkVKYSjvYAw7D6GivKvyXZ0gZWYA==
+	t=1796477223;
+	b=5m0eZfi37+9v4303l7WDjzHP/ehK03oskV47h/j3jhiRBUUKYEQfSQBn6w+kKtPWb2qb
+	 BhGubmp3cbSVfl2PnHosqH/BL3TgpN4os5OJPoYnGcYqa9srya4+4RxlKACzvMFQjCH1X
+	 aPxKa6DV97STPn4C04qlapshvZFb5SdnmhjQjLnuBpgiV7O5y7RagirAFAvWv3qFe+rI1
+	 wUhYfRxvTxsjVA9gBRHM6bZW9Gi8PLprJvLlHgQwV4Nk/r/yP03U8dZqXNzcfB+EC8NKK
+	 eH1yhS6s0PTP31uNs8VEigxHGb04yq/TjZPvaf2JOY0JUdO6/hqv6H2Mw/0Vml9Qzng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796477173;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Scanned-By;
-	bh=/lvHgXiV8tcNc3mlqVXkc2ih0MGoIS0L1VE7Z3U6gAw=;
-	b=e/lQe4XMid92aAThepPfkhVsDXoHoVMbhxe42Pwa76eAnr1V6ngBOzaKz6MDShPlblYR
-	 +4TrOz2QcXCBakO+o2qGKwGtNfvYYt08Tl7x1Xrxwy6kvPAj2c7R+/tud0XoxjCiwDdyV
-	 9EAPo380I22QN3jK063PMKsGxmNWzckNUwW6UfP1c+MPSSmwGLEd9RAj1u4TK21uAyooN
-	 9ZokN8lprlMWndvg4wjlPr5j57HDq1k6ZHQQ9j9Wi9RrdxqRo/lz+IqnRcSlH4FO0qldh
-	 tXcXt3aWzMvNevMVn6YtjGjeSbzysZCbxyv9hq3yGaz5aASlqmaPe9RSz/zUC9AXtQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477223;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=4R58PJhJxBX4qZijDsNQGlM2QMci1qJ1LRZtbZw0WwY=;
+	b=feRcX0DI3SwUMlFnnzPabgj8XTSI5opjd84hd1SC5frjznA7cHid0gQtWVDnUCKSTown
+	 YQVGulprZ3V71VcrtomIVjniUVRvHKGLvWUwrNSUXCmuO+Rr4hOHJOuaDpNnF8C6QTDVI
+	 wDvOJfE9neA7SiYWumgR7UV198AZQsSOYd5fsJcK9A5XebQu6scgcY2T3ultAT/n5lX7N
+	 0KFcd8w3FuhFQIn751i0vDgxutE0P75AHlZRwIfStBRX/NX/7RxJEogisT8+f1SpqAg/B
+	 4lBq/mrV+h9PLMJBvO1xesJ4ZpwSSfbj8Zkzs0cVh6gTNGzKT/t3Qot1EjNCJmETp3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KE+eNrUp;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="BwKMcam/";
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A18606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:26:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A18606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FD4606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:27:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00FD4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KE+eNrUp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796477172;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/lvHgXiV8tcNc3mlqVXkc2ih0MGoIS0L1VE7Z3U6gAw=;
-	b=KE+eNrUpzXmjY8emrZQBQVYhmiBHfrique8MEq6LZUjGeCq83eGpJCpZfYzt0rsGiC+pEy
-	DvC4qc0KzynPYkUs+COKnYeJmxyU94azLx7KOPjfAPXHLjjwLoz3rWL9YW6SWbgnRWvSr5
-	35sMqEqyJUJHi1fZP3ktvjS8szKVu2o=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-427-OpiqzlHDPC6y3zMJRypCLQ-1; Sat,
- 5 Dec 2026 13:26:05 +0000
-X-MC-Unique: OpiqzlHDPC6y3zMJRypCLQ-1
-X-Mimecast-MFC-AGG-ID: OpiqzlHDPC6y3zMJRypCLQ_1796477161
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6DF831955F38;
-	Sat,  5 Dec 2026 13:26:00 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id D10B618023DD;
-	Sat,  5 Dec 2026 13:25:38 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sat,  5 Dec 2026 14:26:00 +0100 (CET)
-Date: Sat, 5 Dec 2026 14:25:37 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: sashiko-bot@kernel.org,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
-	Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
-	Rik van Riel <riel@surriel.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
-	Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
-	David Stevens <stevensd@chromium.org>,
-	Kefeng Wang <wangkefeng.wang@huawei.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Miaohe Lin <linmiaohe@huawei.com>,
-	David Rientjes <rientjes@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
-	Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Dave Airlie <airlied@redhat.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Hagen Paul Pfeifer <hagen@jauu.net>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	Alex Sierra <alex.sierra@amd.com>,
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
-	Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 23/31] mm/mempolicy: check access under
- exec_update_lock
-Message-ID: <axQQ0c2_O6IfIMKI@redhat.com>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-23-9aad65727632@kernel.org>
- <sashiko-outbox-251536@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BwKMcam/
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-83edc5c5ae9so2325048a34.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 05:27:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796477222; x=1797082022; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4R58PJhJxBX4qZijDsNQGlM2QMci1qJ1LRZtbZw0WwY=;
+        b=BwKMcam/iriJWHYmGekHsB0jqof1d2nwh/9WX2F5v0tusDgn3rAu3Z2RIEcf/1R0qt
+         E57kNdfSgh9GidUiUA9tL9f5MlDgkaCdMOa8SSylcAAYFJczph9WNn5sGA6NfNJ+drsz
+         0Husxa1uUx6uZUMnU0V3JvWfxcrm2EKYyWE+R1pq+fNICd/GNCfGJY8KkJrYS8cR+++y
+         F/7xLbAALOnGCdtXpfrI2v0cF5iMii2EYczikETMX2iB4Vo5z6tRqaAlRV4TtYsKIbJ1
+         flwztYwbQmvb4f/EOwZvzuMqYX4BktxhSQrRRQMb3gj8atL5rmdBlKdK7Rt8oqiFacxQ
+         DDyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796477222; x=1797082022;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4R58PJhJxBX4qZijDsNQGlM2QMci1qJ1LRZtbZw0WwY=;
+        b=aqV6ZlNZOQW2K4XelFQa1mNP8vl2TQuQgT0Z87o8jZn8WGZ6NCKQ5xK3q+D7TW4Dn0
+         vpR0QpWkyRv91HjHtGej8HXt0ez1xFs2A7Kra/5lRA8DbumTvC6v4V3knLZl7Hp+aRWa
+         SksnaMNrGajsz8Ox+2MGS93KIk/u5syrDZATGraV0KhK7JPodPrITTfa3Hz7zjvXGShV
+         UoazAO22AgUCacNV/FfBrqTu2u34vegkYWYysSHKAQow4hwLtaSB7xJBUmh1MX2hWjWs
+         4V+BO6NJpCZQruDMp1ZOz+kq5JsycBDCGEDc8Qjpkd7A4+dm/MEO8GulsxF3woLgG8So
+         9zKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFL1E17qAOxIAQNtv6Q4jz3gDwgEChusOxmhsVCpd6NDzyOSSiZsUEKHIQnuqNy4clbpntWzqo/bLfdqok=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1p9jthXWWy0RMwg0iroJagMwREewZOpKnH7/4ciVpXqQfYqP2
+	pQwL96twkh/u6sURoaTG+FJjZRcaKlgoBXKl5MLZtAcFdEV0k5LC7sqRhLgkaHzpaleNdTFhEk9
+	bGhkPzDyS6BerLM80MLGKspn/wsfOLg==
+X-Received: from ilbdx28-n2.prod.google.com ([2002:a05:6e02:421c:20b0:522:f1fe:e456])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:615:b0:6f8:a519:d930 with SMTP id 006d021491bc7-71bf2049532mr4750781eaf.34.1796477221706;
+ Sat, 05 Dec 2026 05:27:01 -0800 (PST)
+Date: Sat,  5 Dec 2026 13:27:00 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -142,39 +75,52 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-251536@kernel.org>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261205132700.3482493-1-zhenwenliang@google.com>
+Subject: [PATCH] fs: order the i_readcount increment before the break_lease() check
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	linux-fsdevel@vger.kernel.org
+Cc: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+	Mateusz Guzik <mjguzik@gmail.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/05, sashiko-bot@kernel.org wrote:
->
-> > --- a/mm/mempolicy.c
-> > +++ b/mm/mempolicy.c
-> > @@ -1981,6 +1981,12 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
-> >  		goto out;
-> >  	}
-> >  	get_task_struct(task);
-> > +	rcu_read_unlock();
-> > +
-> > +	/* Exclude execve() until we have grabbed the MM from this task. */
-> > +	err = down_read_killable(&task->signal->exec_update_lock);
-> > +	if (err)
-> > +		goto out_put;
->
-> [Severity: High]
-> Can taking task->signal->exec_update_lock unconditionally here deadlock with
-> Landlock thread synchronization when migrating the calling process or a
-> sibling thread?
+A read-only open increments i_readcount and then calls break_lease(),
+which returns before its smp_mb() when the inode has no lock context;
+that check is an acquire load, which orders only later accesses, not the
+earlier increment. So on weakly ordered CPUs a racing
+generic_add_lease() can miss the new reader while the opener misses the
+new context: a write lease is granted although a read-only open is in
+progress. The lease side is already ordered by its smp_mb().
 
-Another reason to avoid exec_update_lock in landlock_restrict_sibling_threads().
+The window is narrow: the first lease or lock on the inode, a read-only
+open on a built-in filesystem, and no barrier from LSM or fanotify hooks
+(not audited). Add smp_mb__after_atomic() after the increment.
 
-Mickaël is working on the patch:
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-	[PATCH v3] landlock: Do not hold exec_update_lock across the TSYNC wait
-	https://lore.kernel.org/all/20261204111754.1452982-1-mic@digikod.net/
+Fixes: 087adb4f0f91 ("vfs: dodge smp_mb in break_lease and break_deleg in the common case")
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+Compile-tested only (arm64, W=1). smp_mb__after_atomic() emits no code
+on x86, so only weakly ordered architectures pay for the barrier.
 
-Oleg.
+ fs/open.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
+diff --git a/fs/open.c b/fs/open.c
+index bb484b0..f3a7596 100644
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -957,6 +957,8 @@ static int do_dentry_open(struct file *f,
+ 
+ 	if ((f->f_mode & (FMODE_READ | FMODE_WRITE)) == FMODE_READ) {
+ 		i_readcount_inc(inode);
++		/* Order before break_lease(); pairs with generic_add_lease() */
++		smp_mb__after_atomic();
+ 	} else if (f->f_mode & FMODE_WRITE && !special_file(inode->i_mode)) {
+ 		error = file_get_write_access(f);
+ 		if (unlikely(error))
