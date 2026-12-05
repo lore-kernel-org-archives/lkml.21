@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796435755;
-	b=x/m+L5SdfsFeebBNyWCgMPpDD5pF1vmXzwZWpx0pNHfo/6YuphESMPqMz64Mnuc7oFoo
-	 XYBEuAvYLDsUq/ASXLr4YxhUB6+CXcbADVmRIKq0MWoENMyzJOB10YQy5toqkfiG0cXfq
-	 MVg1yOAs+FAtQNESqfFaUeuJAd4+X3xEkGtlAW/UjOp4DkFxFOBnUpa0SJL0bdV5bDCNx
-	 MwLULgzM1GXaoCERgKJnedrPASDOUxe82OpEY3n5xdZ6tm0DKN51xgzoGJE48Jd4pYJFO
-	 Rj/SViAPPZcuL3lHMxWQnlEDW1TErowkmD13yKXB4lh7qjjA/mCyQWLnuWc3TfnvgBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796435755;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xrw0U2yUTrfAEYFE+pKcmECbC6MwUIFz12/r3yj9eNw=;
-	b=n/So5gQx7xt72BZEPPbUePecEdQXirgPRbre/ufygHUpmvwc3AkhhS7udBD7uf8j/sjQ
-	 fcHjRu3f7R3GXITQw3kley5/q5hnvt9mKuWBu6+PpBwcUmAXa9rO/M/7sctR5uo3unEVn
-	 vzfwmedaD8LXr5oYG4Tm8c6YZXZvgeH7weeTX6rBl+fxeoDEgiM4H6BZAayTvQKkb7/0F
-	 xFRlZChJDSO7GLRHuNVtebis8wr3wK7Wywbq6ba9+glkeaQyfCF3TgEUfGYzHOP4BN9cX
-	 I0Dm/+Zfv9GxWbLBj3SVPz9CyMpHQpdyPzB0Vvh7or7ijD2DM/Y/89CmVSDXY9+SNIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hw5MqRWD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5146F606A322;
-	Sat,  5 Dec 2026 01:55:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hw5MqRWD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796435755;
-	b=r8YMIHmgR3Bv/WTTl1nWomxgUcvdP7rB5iS+uRYvuJIwXk6W1/zVxaUZmcMmyP6QOKEk
-	 asmJfCvXcojITN7JToJYxhduOZtvYpeNvMwNDmZhwwcv5qA9lUXoPVlewgmYyHxjgJTL0
-	 l8FCnNBx873b8oLUvqBTRAGh1FajdIJ86eQtrZjFaCCASczA3GJTMgO+ujCGNmKqE/mw4
-	 AQiydcJCgBu/MsWq7UL70QNdh829psJFJJdVikVjtdoZ2LVqmQ6sj72XxxLsbL+YoY9d4
-	 sFyQTxJHQ9hZdB6pHIEGetb6rY3mKBMmTWJBFNfQFC+rkQr7f8HmN5jBf+oEXbhPODg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796435755;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796435800;
+	b=HrhsWdkSchkk6HObATzuCtxq3AOtmRjoBB6FtiK/Ia5i4w+VJDHIym+DJjJ3XDgHzImR
+	 paBeQVzl3tDxDsuWakzkec5OYlv9AIppwfB+b/p6EPtaDduF9ZGRtE1SK+jpSHSKNEVor
+	 hQ6noOe+xZFKZHb2ftaz6hr/d+srV+vzq2FamKM1ufotfx6yvgvcZavvkmdao57AxfNdN
+	 I6jm/rNUjdE9yyhqQ/KuKBD5+ACCIg71JiayEXiiO1TS/CaXgGglwWpSHrDkPocmhB8v1
+	 1PX7A0Tub7OszqPbIYln63Dy6/ReN4QG1BbPSrDuxndkRhZYc6jE+5bVEkhRxZWIYyw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796435800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Xrw0U2yUTrfAEYFE+pKcmECbC6MwUIFz12/r3yj9eNw=;
-	b=PPu06UuJS+LS2w+QrebF/uLSTkJcJNtFwsK76wCTtKZcmSxqkV4bepaO4/xfbt+ZWx7Z
-	 oM4W6WUGGl/YwrWi016y40+311kcIsnuH2q9QpcL5eeCGStZffhCHnt5cjs31z8F/zWSy
-	 NJ73s/0pjnUCsEwsn8zd6tTsbMvW3lfyueoLeXZfcAymtwpGL8qk9TWNAx8KLN17k54D8
-	 ffPzVyRqSl221c0Y2k+UPZZ4QRrFUGsTo6rBnshidcZimXd0m6SQNxmbxvXvh1iRqkvxV
-	 sFUDTihTVuwZioU20SNIVdbVtzLegcaIpoIOKdECqVaI+CD6WCE5tFzuWHvjpJeLJew==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=E5xL6f8cEPskyReXLV7UpVCsM/OWROtXCD2SJXmC/yQ=;
+	b=F9ff/4hg1qka0nThah8+Kumtkmojxt8+3X8eL83m7ilhNHMhW91LNmHoxQ+wh3JdAFjd
+	 8WbqNDEYAU51Y8NEvcA6xzj4VsEMuQvrOaMDiD17vgwvIcRWD8DcP3YLDCK6uBWKr7CUl
+	 UA1erflhy/LCr/OKmgvmvrCsNGIW0zWR4GH6p9u/oAPI630dIUqrmwgqxV/3OjDR/zl2r
+	 Z5t41bdTqcy8B6fBPxwsFEf9NotIWl8bqkRmGyiuPR0KCrMHF5frtM/39RWNGi3MOzJFz
+	 bpBxUYMQRqSkErRHc+FmA+CycenhFRc742JDl5liBRnUzB5TSVkOq6gBNQgiKJlyFjg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E01L9pjs;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 79F521F0092B;
-	Sat,  5 Dec 2026 01:55:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796435755;
-	bh=Xrw0U2yUTrfAEYFE+pKcmECbC6MwUIFz12/r3yj9eNw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=hw5MqRWDGBu6ZBc8LAVZhFD4ugeWeqY+BW/sEuC8QDeI0PyuC5/jW+u/lGcns0FJ6
-	 WzL1VxQ/Fz8ZiKha31gldb+X4nO2fTac9jG0MWbQpC6uGvHPOEP6xjkB6k/R4KrtyC
-	 +QintYp+F3xrOuhTm3dZUSv1g4ZppLgIlMCQjn9Y/7T+58pBUSc2XwortWVvQGfRX2
-	 X9D21871joftfxeSne1SsMKgggpMXj68BFbgmu4l4Pv2bFm6o6cQ/GrXiNIctOBO+X
-	 S1mI7eGsaBxo6ivW5VFhdR5KXTU0MOAiZzTBgLeK2ZmLkQ3kMFun3a/PkqFHD7Lm1V
-	 aerID2gTqKJ+g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0056E500DA;
-	Sat,  5 Dec 2026 01:55:53 +0000 (UTC)
-From: Mostafa Amin via B4 Relay <devnull+mostafa.amin.windriver.com@kernel.org>
-Date: Fri, 04 Dec 2026 20:55:53 -0500
-Subject: [PATCH] configfs: avoid root inode lock in
- configfs_depend_item_unlocked()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7102D606A32C
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 01:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7102D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E01L9pjs
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f048476ab9so12880875ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 17:56:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796435799; x=1797040599; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E5xL6f8cEPskyReXLV7UpVCsM/OWROtXCD2SJXmC/yQ=;
+        b=E01L9pjsJo3oF5Gf8qHRjbHYhrmlhwjG2H1KghfCTJKzeBkw9C0mD4Qcd+YiIdBqep
+         wMN1I+zKsUfmRvrOU1x+jkoUB/AeGaDizq4HbrUOHjdqfGRODi2aUrin8QpJHDwYELRM
+         kGV6n1+hr7P+DUDC5yLH46vHnMVJd2Y14tBOIO/VPv46+BKubA5L8dXe5uduOOLE+Z7R
+         hvmhkSVPZb87cc6jD6rvEeMRScWUAWnmONaRXnCyIHkle/V5P/tDyApwFgNBpaLqu/Xq
+         GtVghLdVZuez8dvHCAxJ1r3i/xHSBeVDvZTtVCU2FJd4l16LRUJtEkGyLodHqgwegZaa
+         uyag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796435799; x=1797040599;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E5xL6f8cEPskyReXLV7UpVCsM/OWROtXCD2SJXmC/yQ=;
+        b=pNlQCxOTkMN/5hXGW19crwC/9kAAzJWeD4XUIB/wFfSRUtfIa1ODaAUD6yPXtNB1aE
+         oBt5nxkjYV4wMDtwmf+yVfbJr/+XdzPBvNvKhxh33BMRNaaJHIrC4BblNnWlzSB21uo7
+         XC1vch0s6zQcyGruCjSxdC2Rhv96s3aI/bMrfn84Pbu/fIgJGhS2jDfQYBxHNSGqbECR
+         M4uRMl6mkRM8EfXvHE3i4STVLZ2Yy7mQeXDN4SaKHHQdsOIOt5xAAj8PfNXtbxYBW3TN
+         pEKt6GlWXUaaYLXAu3KnbAz4bzYj5pCWsWwuK+wY/WvH2MqIzYHf2b+NNEr/ARJ/H38V
+         xIzA==
+X-Forwarded-Encrypted: i=1; AL+hErH6q+zwKmLApjO9tTIHXZZO5Xh7zAidggHECYMiaiQMNydEySM4tHCK0DKrZ/VcDswmPro4VU40F1vbyc4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgIqJN0Ty5s/nNGE6LC38Izk+7FneajVMQs2PePDCznGDdr2lW
+	YHn99WpdAgu+LcwW1KptnS3ALex2FGszHonGnJfhSuyb8/mR7kaw0sdc
+X-Gm-Gg: AZFdTZfzJcUaPVitbQBIVmUO3dLqcBj5/UWHfcMJqOturyWysdoXQYCpfA9ZSyz+8tU
+	ad/9PfwbvYvMVt7i90j/9tM5d9WYCZ2kj3bJ/c12PNfxy4bvRzRUo2JiSpa2JsExP1lD0+1DJIZ
+	H04mfvgcTBuioYrp7yJCia3NX6QW8OA6hpdFv3JDtok/zAn2XMhuYw1bIS9qsTyla9F0ndxIYNv
+	VdlkBk20xFAwkQg/vStjBmCoAVuryYyUbgGO2hdqUW0SFLVxGwVUK38Z9Ubdlya807ZYfAHur/d
+	N8Hc2cS6pJsqc2c1RIm6w/nHsX8r0Ko0A6DXHNM8KLnCuwI3Bu5gTfmws7gY+Il972wPTxYEfhN
+	r2tUpgLOCPhrGU7Veo4yl0MY3BFO8LLqIRPK0c6pfi9f0DTUhrqTuFK/MwqQQPZ3A9wnEBDSIU7
+	E90ErABWHHxrJvqAe5aPRGbovemtbixMXt0w8bM1/HXxct0CI2B1dtjm05dzPA3ZI1f2zfuaool
+	uUkZXOdsIVk5ckKi5xwPXnXCuDKveeYV8Vxo8Ur9xEAXxzitB3Ffql+ig8WxOBw33Uzs85Z/ewj
+	RNO8GvzVPANZY+iYzwwLtLsNPjt8bR8exiZ2tWW5uOdDUAG77oPkEw==
+X-Received: by 2002:a17:90b:4c4d:b0:3a8:59d3:5317 with SMTP id 98e67ed59e1d1-3b5e067af58mr3229544a91.32.1796435798468;
+        Fri, 04 Dec 2026 17:56:38 -0800 (PST)
+Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm12056097a91.0.2026.12.04.17.56.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 17:56:38 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: crypto4xx - fix double-free in crypto4xx_destroy_pdr()
+Date: Sat,  5 Dec 2026 09:56:33 +0800
+Message-ID: <20261205015633.1478657-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,236 +96,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-fix-krn-2026-0008-v1-1-6dabad0e1a40@windriver.com>
-X-B4-Tracking: v=1; b=H4sIAChvE2sC/x2MSwqAMAwFryJZG0iL1M9VxEWxUYNQJQURpHe3u
- pzHvHkgsQonGKoHlC9JcsQCpq5g3nxcGSUUBkvWGUsNLnLjrhG/AYmoQ8/euDbMoe8tlN+pXKS
- /OU45v7Qp9vdjAAAA
-To: Breno Leitao <leitao@debian.org>, 
- Andreas Hindborg <a.hindborg@kernel.org>, 
- Krzysztof Opasiak <k.opasiak@samsung.com>, 
- Nicholas Bellinger <nab@linux-iscsi.org>
-Cc: linux-kernel@vger.kernel.org, target-devel@vger.kernel.org, 
- linux-usb@vger.kernel.org, 
- syzbot+8277294f653f005e64d8@syzkaller.appspotmail.com, 
- stable@vger.kernel.org, Mostafa Amin <mostafa.amin@windriver.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796435753; l=8550;
- i=mostafa.amin@windriver.com; s=20261126; h=from:subject:message-id;
- bh=IvE9y2JzfuCBGtC2+0LsBTLDYMT9syKmm7IVi/rWzL8=;
- b=R2LNau0LMGNhTD2qaP58HO//INQ+4xE7BTFNOzabIRmmhg3EqCbrTIvtpos1Dn5eYUFh7in9I
- 9TVzq7fkA9ZDhRhbkoLDLq2OpZvWIBQt+/HNRgbBO8CZXJhUokB2UXw
-X-Developer-Key: i=mostafa.amin@windriver.com; a=ed25519;
- pk=miyC6GYBn9SqytJ6Cgwe1MLT98rhnwuFEIO8ErmAetY=
-X-Endpoint-Received: by B4 Relay for mostafa.amin@windriver.com/20261126
- with auth_id=1656
-X-Original-From: Mostafa Amin <mostafa.amin@windriver.com>
-Reply-To: mostafa.amin@windriver.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Mostafa Amin <mostafa.amin@windriver.com>
+In crypto4xx_build_pdr(), if kzalloc_objs() fails for dev->pdr_uinfo,
+the error path frees dev->pdr via dma_free_coherent() and returns
+-ENOMEM without clearing dev->pdr to NULL.
 
-syzbot reported a circular locking dependency when unlinking a UVC
-gadget configfs symlink after creating a USB gadget TCM target portal
-group (tpgt_1):
+Its sole caller, crypto4xx_probe(), jumps to err_build_sdr: on error
+and invokes crypto4xx_destroy_pdr(), which checks if (dev->pdr) and
+frees the same coherent DMA buffer a second time:
 
-  CPU0 (vfs_unlink / vfs_rmdir)      CPU1 (configfs_mkdir tpgt_1)
-  -----------------------------      ----------------------------
-  inode_lock(target) [i_mutex_key]
-                                     mutex_lock(&target_subsys->su_mutex)
-                                     usbg_make_tpg()
-                                       mutex_lock(&tpg_instances_lock)
-                                       configfs_depend_item_unlocked()
-                                         inode_lock(configfs_root)
-                                           [i_mutex_key]
-  uvcg_streaming_class_drop_link()
-    mutex_lock(&gadget_subsys.su_mutex)
-      [-> func_lock -> tpg_instances_lock]
+  DMA-API: crypto4xx: device driver tries to free DMA memory it has not allocated
+  Call Trace:
+   check_unmap
+   debug_dma_free_coherent
+   dma_free_attrs
+   crypto4xx_destroy_pdr
+   crypto4xx_probe
 
-configfs_depend_item_unlocked() was added specifically for configfs
-callbacks where VFS inode locks and caller_subsys->su_mutex are already
-held. However, when target belongs to a different configfs subsystem
-than caller_subsys (as in f_tcm's usbg_make_tpg() depending on a
-usb_gadget function item), it still acquires the configfs root directory
-inode_lock(). That inverts the VFS/configfs lock order (inode_lock ->
-su_mutex -> driver locks), triggering lockdep cycles both across
-subsystems (via tpg_instances_lock into gadget_subsys.su_mutex) and
-within caller_subsys itself on a subsequent configfs_rmdir(). In
-addition, walking target->ci_group without target's su_mutex races with
-concurrent mkdir()/rmdir() of target in the other subsystem, where
-ci_group can be NULL and cause a NULL-pointer dereference.
+  Trying to vunmap() nonexistent vm area
+  Call Trace:
+   vunmap
+   dma_direct_free
+   crypto4xx_destroy_pdr
+   crypto4xx_probe
 
-Since caller_subsys is pinned by the active VFS callback, configfs is
-guaranteed mounted and caller_subsys's dentry gives direct access to
-both caller_sd and root_sd. Perform the subsystem lookup,
-CONFIGFS_USET_CREATING / CONFIGFS_USET_DROPPING validation,
-configfs_depend_prep() traversal, and s_dependent_count increment
-atomically under configfs_dirent_lock without taking the root inode_lock
-or dereferencing target->ci_group.
+Remove the redundant dma_free_coherent() call in crypto4xx_build_pdr()
+so all PDR cleanup is handled uniformly by crypto4xx_destroy_pdr() on
+probe error, matching commit 746c908c4d72 ("crypto: crypto4xx - fix
+double-free in crypto4xx_destroy_sdr").
 
-Fixes: d79d75b5c518 ("fs: configfs: Add unlocked version of configfs_depend_item()")
-Reported-by: syzbot+8277294f653f005e64d8@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8277294f653f005e64d8
+Fixes: 5d59ad6eea82 ("crypto: crypto4xx - fix crypto4xx_build_pdr, crypto4xx_build_sdr leak")
 Cc: stable@vger.kernel.org
-Signed-off-by: Mostafa Amin <mostafa.amin@windriver.com>
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-Tested on v7.4-rc4 (x86_64 QEMU/KVM, 4 vCPUs, CONFIG_PROVE_LOCKING=y,
-CONFIG_KASAN=y, CONFIG_UBSAN=y, CONFIG_DEBUG_ATOMIC_SLEEP=y,
-CONFIG_DEBUG_KMEMLEAK=y, panic_on_warn=1):
-  - Unmodified syzbot C reproducer (f_tcm tpgt_1 + f_uvc symlink unlink):
-    3/3 crashes before fix, 0/3 crashes (~1,609 iterations) after fix.
-  - Bounded C reproducer with full configfs teardown: 3/3 crashes before
-    fix, 0/10 crashes (10 boots x 50 cycles) after fix, 3/3 crashes with
-    fix reverted.
-  - Cross-subsystem regression & 4-thread SMP race suite (verifying
-    tcm.usb0 -EBUSY while depended upon by tpgt_1, UVC-free rmdir(tpgt_1)
-    + rmdir(tcm.usb0), and concurrent mkdir/rmdir/symlink/unlink across
-    usb_gadget and target): crashes before fix (lockdep + ci_group
-    null-ptr-deref), 0/5 crashes (x3 iterations) after fix.
-  - W=1 build of fs/configfs/ on x86_64 debug (CONFIG_CONFIGFS_FS=y),
-    x86_64 allmodconfig (CONFIG_CONFIGFS_FS=m), and arm64 Clang: 0
-    warnings.
+Cross-compiled for PowerPC 44x (ARCH=powerpc) with W=1 (0 warnings) and
+verified on v7.4-rc5 in QEMU sam460ex (canyonlands.dtb) with
+CONFIG_KASAN=y, CONFIG_DMA_API_DEBUG=y, and fail_page_alloc injected on
+dev->pdr_uinfo allocation: before the fix, probing fails with DMA-API
+and vunmap double-free warnings in crypto4xx_destroy_pdr(); after the
+fix, 10/10 failed probe iterations return -ENOMEM cleanly with 0 errors
+or warnings.
 
-Not tested: sparse/smatch/coccinelle (not installed on test host),
-non-x86_64 runtime.
----
- fs/configfs/dir.c | 101 ++++++++++++++++++++++++++----------------------------
- 1 file changed, 49 insertions(+), 52 deletions(-)
+ drivers/crypto/amcc/crypto4xx_core.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/fs/configfs/dir.c b/fs/configfs/dir.c
-index 0c80feec5926..582c43929c00 100644
---- a/fs/configfs/dir.c
-+++ b/fs/configfs/dir.c
-@@ -1223,73 +1223,70 @@ void configfs_undepend_item(struct config_item *target)
- EXPORT_SYMBOL(configfs_undepend_item);
+diff --git a/drivers/crypto/amcc/crypto4xx_core.c b/drivers/crypto/amcc/crypto4xx_core.c
+index 5b5b76882..83f9938e7 100644
+--- a/drivers/crypto/amcc/crypto4xx_core.c
++++ b/drivers/crypto/amcc/crypto4xx_core.c
+@@ -172,13 +172,8 @@ static u32 crypto4xx_build_pdr(struct crypto4xx_device *dev)
+ 		return -ENOMEM;
  
- /*
-- * caller_subsys is a caller's subsystem not target's. This is used to
-- * determine if we should lock root and check subsys or not. When we are
-- * in the same subsystem as our target there is no need to do locking as
-- * we know that subsys is valid and is not unregistered during this function
-- * as we are called from callback of one of his children and VFS holds a lock
-- * on some inode. Otherwise we have to lock our root to  ensure that target's
-- * subsystem it is not unregistered during this function.
-+ * caller_subsys is a caller's subsystem, not target's. Since this helper is
-+ * meant for configfs callbacks of caller_subsys, the VFS already holds an
-+ * inode lock (and possibly caller_subsys->su_mutex), keeping configfs pinned
-+ * and preventing caller_subsys from being unregistered.
-+ *
-+ * Do not acquire the configfs root inode lock here: taking it under
-+ * caller_subsys->su_mutex or a child directory's inode lock inverts the
-+ * VFS/configfs lock hierarchy (inode_lock -> su_mutex). Also avoid chasing
-+ * target->ci_group, which is only serialized by target's su_mutex and may be
-+ * NULL while target is being attached or detached in another subsystem.
-+ *
-+ * Instead, hold configfs_dirent_lock across the subsystem lookup, tree scan
-+ * and s_dependent_count update; configfs_dirent_lock serializes against
-+ * subsystem registration/unregistration (CONFIGFS_USET_CREATING /
-+ * CONFIGFS_USET_DROPPING) as well as mkdir() and rmdir().
-  */
- int configfs_depend_item_unlocked(struct configfs_subsystem *caller_subsys,
- 				  struct config_item *target)
- {
--	struct configfs_subsystem *target_subsys;
--	struct config_group *root, *parent;
--	struct configfs_dirent *subsys_sd;
-+	struct configfs_dirent *root_sd, *caller_sd, *subsys_sd, *p;
-+	struct dentry *subsys_dentry;
- 	int ret = -ENOENT;
- 
- 	/* Disallow this function for configfs root */
- 	if (configfs_is_root(target))
- 		return -EINVAL;
- 
--	parent = target->ci_group;
--	/*
--	 * This may happen when someone is trying to depend root
--	 * directory of some subsystem
--	 */
--	if (configfs_is_root(&parent->cg_item)) {
--		target_subsys = to_configfs_subsystem(to_config_group(target));
--		root = parent;
--	} else {
--		target_subsys = parent->cg_subsys;
--		/* Find a cofnigfs root as we may need it for locking */
--		for (root = parent; !configfs_is_root(&root->cg_item);
--		     root = root->cg_item.ci_group)
--			;
+ 	dev->pdr_uinfo = kzalloc_objs(struct pd_uinfo, PPC4XX_NUM_PD);
+-	if (!dev->pdr_uinfo) {
+-		dma_free_coherent(dev->core_dev->device,
+-				  sizeof(struct ce_pd) * PPC4XX_NUM_PD,
+-				  dev->pdr,
+-				  dev->pdr_pa);
++	if (!dev->pdr_uinfo)
+ 		return -ENOMEM;
 -	}
-+	if (WARN_ON_ONCE(!caller_subsys))
-+		return -EINVAL;
- 
--	if (target_subsys != caller_subsys) {
--		/*
--		 * We are in other configfs subsystem, so we have to do
--		 * additional locking to prevent other subsystem from being
--		 * unregistered
--		 */
--		inode_lock(d_inode(root->cg_item.ci_dentry));
-+	subsys_dentry = caller_subsys->su_group.cg_item.ci_dentry;
-+	if (WARN_ON_ONCE(!subsys_dentry))
-+		return -EINVAL;
- 
--		/*
--		 * As we are trying to depend item from other subsystem
--		 * we have to check if this subsystem is still registered
--		 */
--		subsys_sd = configfs_find_subsys_dentry(
--				root->cg_item.ci_dentry->d_fsdata,
--				&target_subsys->su_group.cg_item);
--		if (!subsys_sd)
--			goto out_root_unlock;
--	} else {
--		subsys_sd = target_subsys->su_group.cg_item.ci_dentry->d_fsdata;
-+	caller_sd = subsys_dentry->d_fsdata;
-+	root_sd = subsys_dentry->d_parent->d_fsdata;
-+
-+	spin_lock(&configfs_dirent_lock);
-+
-+	if (!(caller_sd->s_type & (CONFIGFS_USET_DROPPING |
-+				   CONFIGFS_USET_CREATING)))
-+		ret = configfs_depend_prep(caller_sd, target);
-+
-+	if (ret) {
-+		list_for_each_entry(subsys_sd, &root_sd->s_children,
-+				    s_sibling) {
-+			if (subsys_sd == caller_sd)
-+				continue;
-+			if ((subsys_sd->s_type & CONFIGFS_DIR) &&
-+			    !(subsys_sd->s_type & (CONFIGFS_USET_DROPPING |
-+						   CONFIGFS_USET_CREATING))) {
-+				ret = configfs_depend_prep(subsys_sd, target);
-+				if (!ret)
-+					break;
-+			}
-+		}
- 	}
- 
--	/* Now we can execute core of depend item */
--	ret = configfs_do_depend_item(subsys_sd, target);
-+	if (!ret) {
-+		p = target->ci_dentry->d_fsdata;
-+		p->s_dependent_count += 1;
-+	}
- 
--	if (target_subsys != caller_subsys)
--out_root_unlock:
--		/*
--		 * We were called from subsystem other than our target so we
--		 * took some locks so now it's time to release them
--		 */
--		inode_unlock(d_inode(root->cg_item.ci_dentry));
-+	spin_unlock(&configfs_dirent_lock);
- 
- 	return ret;
- }
-
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20261204-fix-krn-2026-0008-aea167dcd992
-
-Best regards,
+ 	dev->shadow_sa_pool = dma_alloc_coherent(dev->core_dev->device,
+ 				   sizeof(union shadow_sa_buf) * PPC4XX_NUM_PD,
+ 				   &dev->shadow_sa_pool_pa,
 -- 
-Mostafa Amin <mostafa.amin@windriver.com>
-
-
+2.53.0
