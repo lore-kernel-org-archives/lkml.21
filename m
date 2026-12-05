@@ -1,58 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458788;
-	b=d++lhLZwcCwcW5h3jd1Xr0xmBKpVFcM2t5mwN92xFRPY8e/wuf+6O3ZRuTxFYNtVZ1rA
-	 iaRtErER8phTYep2V/b+keLo1P8QSF9jM1ORLGtpTXxHQXWTQ9umpwgyCuzS37OMS0cuk
-	 tJ+Pvkjtks5Zfg8cjZi/UNu50BBTfpY77jr/k4W6glV/3X5jQ60hVqVz+4uzQbtz2rx33
-	 jUPADNbdxmE5cQQcyy0BY6Ku1Z82esDYq65bcsBJHqln2h3eymF/YW+aY7rz0D/zb3zL0
-	 Z+BxL7bSAPkNVrEENnldOCtqk0y7BH5Ob7/cyPYdLQe3XIJYMmoMgSYk5UIai1l5q0Q==
+	t=1796458815;
+	b=0fhr3tdbYEe4nM6UD2embLo9T+Vr62QECFqzMTPtbyRaM6qOQ9Qd599Lx5W22NDcDAnd
+	 F4+eEF3Thiqcc/3jcOZnC4SRrqO5MXAxA7IGVIasXiUstus8q8QZuuKP71E+cnfnyFkxA
+	 /dj3lmXLPsdIQPA0PNtGchTxPD3kUAlr8jIWiPvRUPdAK/hI3NwL8I7TZuIcRzqTRRSOU
+	 UM4QA5j3M8/FS88MBHLg7MTTsEvXQoQW2IZp2VcWgwo/xYoEwpHRTQ7wtHmz75lErYOo4
+	 xCszT2X3uQDjKS6ASsaQioBzFGAeQkP9JmwOs1YDDw6BZvHdpeFa5P/UQvC8iHB5s6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458788;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=R//JuJfPEt3gFXG3Qr4A+HsaP1rWI2cYbAD7FBdEOwY=;
-	b=MwMweFHadXZJSQ1kYJ5XCtEZig0BRQOvdyrI7XV8LPklx9LmInzaFN20pqz9A23PwEaO
-	 Yj8caq9mvEdgOrFUdtvqGqS3R6b6jawvj5Ee8/QfFr1411JStNr9ZIJ8hTwincUp/Teol
-	 tFxqt5y/QsI7vRobNwA5sTHmp13s7kKpole41sMyfYyMMF8euUY7q0w2tw9y03KLvEXt9
-	 ttWJMDtxfkOq424xG6mo0kzaWmVzesdT202I04DMAQ2LFxN4cFzWThznZKg7hXqD2oJ0r
-	 VhnhOdper/iBZ6f1extXLn52Z78kVCNoI6K1r+os5qVIFgL3r80GqThdlVBWmA12zPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458815;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aWBWbFkBCy/g6CBbiujTAQ8f893rVYorypRQE3PR4XY=;
+	b=qmP5fYTlmtDqUKTB0XzNi2dwZL/1DT9reurtSRiZ+1gmfGtMT99a3IHLs49p571JgKF+
+	 LgXc/pgRsFREjLKszzSXnUfmHnP8snekQzmd9IvcYp+s9HI5TUmXFnOI0d4YfB2AW9vL3
+	 RgqHeqiiP/ZfENRzX3xeyBCPWD+2C6eGCAuNBwq0fQFKDbHHRVA4smNpUY8pO3PY9rLMt
+	 9RsV1yUgDKZGqEehZANYF2tY7uejYOxtWLe4xOr1Qdlo4lP8H86BjmWlWTOIvZyVv6ppr
+	 7AUdy6zYZ7LA7Z+J72TFve81GWPE7YVqRUnZsTnKhVsHJw2K/yZBLvzRK3LbadPZhnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OnE2AQ5g;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tl95jeD9;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48E5606A6B4
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:19:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D48E5606A6B4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF6C606A333
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:20:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DF6C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OnE2AQ5g
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 9E3FB1A1979;
-	Sat,  5 Dec 2026 08:19:46 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 736FE60766;
-	Sat,  5 Dec 2026 08:19:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9AE1D11EA00CC;
-	Sat, 05 Dec 2026 09:19:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796458785; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=R//JuJfPEt3gFXG3Qr4A+HsaP1rWI2cYbAD7FBdEOwY=;
-	b=OnE2AQ5g4tkSzm+iKQfjpn0Zn4cWa7Xdxn6o9OYVBmHeyeTRHZ3rJZ3uxZY/9tk0r4WIZ5
-	hF/5nlECJ40BqjQkPyWbITyfjJa/ba2vHt2tuneUocRsvVmTqS83Htm6vtEyfb9LcUNeUD
-	fFHITg4/0b8mTTHwJzCk8jyt94As6+5JqYVQriX2BYU7iO6aC5et50u7TA1pk7gDMk/6Z/
-	FHcProEF2oU/slpS06bh0Ohp2NPP5KkaxuylUmrQUzUlGAQvkrSkheD30/ri/t+Y6RHtwO
-	VGL63WhOhtgce8BNGcvsPbzrdqLynDRBP+m5eaHms/hvgcxVCpsPcXkPjmrmGA==
-Message-ID: <3e912124-c7a0-41a5-b859-b5225384050b@bootlin.com>
-Date: Sat, 5 Dec 2026 09:19:41 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tl95jeD9
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38431138772so2448931eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:20:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796458814; x=1797063614; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aWBWbFkBCy/g6CBbiujTAQ8f893rVYorypRQE3PR4XY=;
+        b=tl95jeD9LyXzLemvs9WEHIXQCdP0AsDd/hH+IVZuEoLwFfGOLdojwmfUr9iQatkQV2
+         qyzWWAZCuAHP62wz+PezNGMGw9KJo1vNZZW9583+A83sYltNN1ltVcqjadsbq0MUAtJE
+         gqXzx+wOxp1JhHqOrXQ4Qm5QY98fxNXa7tzvtXrSaREUlEeZKAlCflPpCTYCWMg7bmL7
+         GHVZphYuESFPLPM+s/n0fsg+XFB+DuvNiMc1Kd8PyUo+liEE180vayKClkjOLR2ysc2n
+         5X/+e7Pa3nVPGWIA3d3vSALHhgXpyTQEXdXgt+gZurxaagU0ep3eWy2Sd15g12tsHNa8
+         QfcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796458814; x=1797063614;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aWBWbFkBCy/g6CBbiujTAQ8f893rVYorypRQE3PR4XY=;
+        b=Qx4LgipdjmVGFoGxgVnydODW38AeXjo5dIeMubYvw5go/esVP1y483uSfQEF3y0Qfl
+         wRKPKmWnuMAl34TEVSjytaTruxTX7o4LD6OnZMvOUSq7h9aXjuKzgRODwxR8QF4+6b0v
+         XkwyaqT6IiYHtFx/1AON3yOeyxn7Yj17lx4I3cxp6BIpYQub4EoIs39zk2e0xYWU6rgX
+         +QLMZJge5qvlj1jtST9KSsShdzOKKscb80LwCbFnU4+zqYGnJI7dMJjGHkVuUcmIMUoz
+         DC0a7BDSLqpFUsMPgvjsp5WIpDto8Ub9VRN5lxCNdSW3sU5ReVRuYDJHfZQalecaErmd
+         sWQA==
+X-Forwarded-Encrypted: i=1; AL+hErGCwfXLJNBV7gihi1ACzuMoWgOYydDmmLfeKD8QndWhbN4xeC7n2a6SY9xuU/1g6/u0ltaS5NEXqM0pvo0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFp6iB56CPs0OtoTYO5phj3+8HnFDqu4oBPyBqCr4iOumHjzi+B
+	Sni9IR4zIL2vahbV2j+Ydph8q7NRjGn0Vj1ULUu8RT3aBjcxAEYMBW3mdXO7jrrp
+X-Gm-Gg: AZFdTZfpQqzqmyarh3kw86BfVvN0Fxra8nh9ARsSTCNKxVpIxc5+tB9eDJanymJvC/l
+	VuYn1dBy6bOjukHbbDeR5UKCzULuDYrm1nYA43f7UZDdQjbv6yk8lzFenEAQVF0QQN8Uymr6DL1
+	/re+bpyeNc3eW5yR4EeSWb1/UTvocTaxK9qh4IxOudaPa0weIZOjPI4AY4C7OvpvnDLWgrMesea
+	eKq/7E/dArVriB1OuTZ1TiTMsbIic7Gap5kobAtHXvXHarxfyq8YOOTPy8MqqWbqtT66b0cT5DG
+	jMB6B9GbGM+weQ+4ZrCDCEESghTllbM5y8HCVXdI8AOAnG0xnmhYcn9gIgUiQvlKixbw+opMuJQ
+	tV+vTJUU9PEL/LsRMADEaDmAqKT56sprwEzxpDzQ7C/9+EEYl4DN/8MNHWdQvINrBnSaYYZIK5b
+	zLmrby2LuRfvDHwxC+LIFxIurU9oNuQqbnAv0fRdZBYZPluplsTLMI7ou8QrfQipJqLzrYxDN5z
+	fMSabcSgfKsb5DVy32FxG6fL5R9NVwGCjy8j96SZuIVlvutzxvc52NVWxiaX83PqR9MCl+OlPVN
+	Db9MzbJ4R7ljHxE1iV+DIemhK6EhOm3lSa2AeRdmw7x22PDx98CWkn8bx9K7vsKogCo=
+X-Received: by 2002:a05:7300:f797:b0:376:b957:c08 with SMTP id 5a478bee46e88-387521559d6mr4337074eec.9.1796458814176;
+        Sat, 05 Dec 2026 00:20:14 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm17556621eec.19.2026.12.05.00.20.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 00:20:13 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: "Martin K. Petersen" <mkp@kernel.org>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/9] scsi: pmcraid: Take host_lock around scsi_report_bus_reset()
+Date: Sat,  5 Dec 2026 00:20:02 -0800
+Message-Id: <20261205082002.2596378-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <sashiko-outbox-251140@kernel.org>
+References: <20261205063229.2518424-1-praneethb2002@gmail.com> <20261205063229.2518424-4-praneethb2002@gmail.com> <sashiko-outbox-251140@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,97 +99,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 2/4] net: phylink: add MAC_500FD
-To: Hee-Suk Kim <hskim@dilluti0n.com>, netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Daniel Golle <daniel@makrotopia.org>, nic_swsd@realtek.com,
- Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org,
- javen <javen_xu@realsil.com.cn>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>
-References: <20261205-giga-lite-v2-0-5b84410edb9f@dilluti0n.com>
- <20261205-giga-lite-v2-2-5b84410edb9f@dilluti0n.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261205-giga-lite-v2-2-5b84410edb9f@dilluti0n.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On Sat, 05 Dec 2026 06:43:45 +0000, sashiko-bot@kernel.org wrote:
+>> Add spin_lock_irqsave()/spin_unlock_irqrestore() around
+>> scsi_report_bus_reset() in both pmcraid_handle_error_log() and
+>> pmcraid_error_handler(). The other callers of scsi_report_bus_reset()
+>> in this driver already hold host_lock and are unchanged.
+>
+> [Severity: Low]
+> Are there any other callers of scsi_report_bus_reset() in this driver?
+>
+> pmcraid_handle_error_log() and pmcraid_error_handler() appear to be the only
+> two call sites in drivers/scsi/pmcraid.c; the only other mention is a comment
+> in pmcraid_ioa_reset().
 
-On 12/5/26 05:00, Hee-Suk Kim wrote:
-> Add a MAC capability for 500 Mbps full duplex. It is placed between
-> MAC_100FD and MAC_1000HD because the capability bits are expected to be
-> ordered by speed.
-> 
-> Signed-off-by: Hee-Suk Kim <hskim@dilluti0n.com>
-> ---
+Right, these are the only two callers. The last sentence of that
+paragraph is wrong and should go. The code change is not affected.
+Both call sites run from the completion tasklet, which calls cmd_done
+without host_lock for these commands, so taking the lock there does not
+nest.
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-
-Maxime
-
->  drivers/net/phy/phylink.c |  1 +
->  include/linux/phylink.h   | 29 +++++++++++++++--------------
->  2 files changed, 16 insertions(+), 14 deletions(-)
-> 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index 6f5af388210d..c6aef11f544e 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
-> @@ -327,6 +327,7 @@ static struct {
->  	{ MAC_2500FD,   SPEED_2500,   DUPLEX_FULL, BIT(LINK_CAPA_2500FD) },
->  	{ MAC_1000FD,   SPEED_1000,   DUPLEX_FULL, BIT(LINK_CAPA_1000FD) },
->  	{ MAC_1000HD,   SPEED_1000,   DUPLEX_HALF, BIT(LINK_CAPA_1000HD) },
-> +	{ MAC_500FD,    SPEED_500,    DUPLEX_FULL, BIT(LINK_CAPA_500FD) },
->  	{ MAC_100FD,    SPEED_100,    DUPLEX_FULL, BIT(LINK_CAPA_100FD) },
->  	{ MAC_100HD,    SPEED_100,    DUPLEX_HALF, BIT(LINK_CAPA_100HD) },
->  	{ MAC_10FD,     SPEED_10,     DUPLEX_FULL, BIT(LINK_CAPA_10FD) },
-> diff --git a/include/linux/phylink.h b/include/linux/phylink.h
-> index a7b6294cc4a0..d03634d8ab70 100644
-> --- a/include/linux/phylink.h
-> +++ b/include/linux/phylink.h
-> @@ -79,21 +79,22 @@ enum {
->  	MAC_100HD	= BIT(4),
->  	MAC_100FD	= BIT(5),
->  	MAC_100		= MAC_100HD | MAC_100FD,
-> -	MAC_1000HD	= BIT(6),
-> -	MAC_1000FD	= BIT(7),
-> +	MAC_500FD	= BIT(6),
-> +	MAC_1000HD	= BIT(7),
-> +	MAC_1000FD	= BIT(8),
->  	MAC_1000	= MAC_1000HD | MAC_1000FD,
-> -	MAC_2500FD	= BIT(8),
-> -	MAC_5000FD	= BIT(9),
-> -	MAC_10000FD	= BIT(10),
-> -	MAC_20000FD	= BIT(11),
-> -	MAC_25000FD	= BIT(12),
-> -	MAC_40000FD	= BIT(13),
-> -	MAC_50000FD	= BIT(14),
-> -	MAC_56000FD	= BIT(15),
-> -	MAC_80000FD	= BIT(16),
-> -	MAC_100000FD	= BIT(17),
-> -	MAC_200000FD	= BIT(18),
-> -	MAC_400000FD	= BIT(19),
-> +	MAC_2500FD	= BIT(9),
-> +	MAC_5000FD	= BIT(10),
-> +	MAC_10000FD	= BIT(11),
-> +	MAC_20000FD	= BIT(12),
-> +	MAC_25000FD	= BIT(13),
-> +	MAC_40000FD	= BIT(14),
-> +	MAC_50000FD	= BIT(15),
-> +	MAC_56000FD	= BIT(16),
-> +	MAC_80000FD	= BIT(17),
-> +	MAC_100000FD	= BIT(18),
-> +	MAC_200000FD	= BIT(19),
-> +	MAC_400000FD	= BIT(20),
->  };
->  
->  static inline bool phylink_autoneg_inband(unsigned int mode)
-> 
-
+I will fix the changelog in v2. I will wait a few days for other
+comments on the series first.
