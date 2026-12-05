@@ -1,85 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458817;
-	b=SK16XC9PP5eioXF+8OZ24LZlKHPk3Klr5/HeWKnTxmYyPB4VcOTVizVgD+D3sPSN6cQy
-	 kTWFbJoEZgWP43V9kHDQtT+AZs1cWPszxdRcrRNXqxBuGU3K0T+6PToTOzd2Kn6M1aixa
-	 s3QSe981xz4UgNsc2/6MVEqcDQX1C1tjoGqhSJjda81A5LN5fyROvigoy2xnr6Z05aonh
-	 9RiWIW9yc1V4yOOcdmn/xf7bRvplv97sRTDmfoDYBlxYC9ag81NAercCnhl4Xagp5PXvv
-	 MO5fpF1VB/mh/MVIrv+sorUVDYGnUdPwj0x1cf9W4Io9e7c6ZoJxHiE/SDRN/TmroPg==
+	t=1796458828;
+	b=4Bz+eNiI0QuNW+29ymvnhHSkbENrzKUT5MmVkOFQawV4nG/eGt5OrgpJWnburpDQF7St
+	 WTBfNp4yXIRvDs4OSJM6+3BuAn1MPcCobxVLFAIfQtOK+lIKIxalA5qEtrOfjxcOd33PY
+	 ujsakPPhghwQmRNYy0KGx6Y4jilDx6Np59Pr0Kw4BfsARCI/0s9fhViHjdJdpW/Si3VLt
+	 iiGWZkwDhR5znGS0XOsLWzuQZhPL0Xh+52gIdi0i71+Pactj8hUVUi8Lz/hKsIdf7NKZM
+	 jTlgP2aPM6D2W0BbMyeF3GOwFcxyv9etrrlnseNs8REObfsxMGbkBOZzts6OJH67iGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458817;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3BquiLrxTeCEZvxSti0zLkUMb+9CRSZN2aLNbUZdj+Q=;
-	b=GPEhwUpoZ8IAxaCTrcWpix2bj/WoQISVKCcOvtAVYpCAQBe+tTZ84MBoVHhQGeppVccB
-	 I2J3XVIpSum/0RJWMJlC6VwDhH0f+xajpO08hpTr4Q51nS6o++cx5+WsnzRdn8F3P1zIE
-	 eNi9r+6ZtFVgH7+bE2/P0x2GVQaqOQvoj36DolJVy3Lg52/OEP46D7+84GNqe2NaYHX9w
-	 C4VZupL62GGQ8rwn7vhI7A/LiwId6TuBnf8qGy9k3AHxMnVrkOdMvYT/kmb2ukIoiy2sR
-	 3oftSA2RUoDqkky2htaub5hgN/xlkqH26AnAUHlVBupoyGnqJ4VcI/3LDrW3P1NQk/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458828;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tGdQmM7x3vVzLE1O9Nl5/iExfzE8fVM5D8EHlzrsNyA=;
+	b=w8GmDr4qeBcLXKkvviBRAH5GCLJjQbLhXnn3CDzjVrGA8ycRpgE8BmRjMrsj4Dqsj+GO
+	 gRIwBcVV2WZNsqWLFz+FjEIf/hzQfpWkkkY2lguNkPCXIV7SRoqlzofBGSG3u3CIjYBx0
+	 aVOoOsqzJsQyKWmprWWS7W3ajI7xSsOKePFdfS7XD0hQKWX7JIG522Eqn8i+fJl7vbkpZ
+	 iXe+HWxx3bSm8hPDGYth2PTLR/PbJOvVz7PQhfhLIsq9gBHc1c7V1d4ff+dqQQSJNMlJd
+	 cwVQWYotm9L8D0DDEejzhd0TywfD6aouYEBksbWdJ9n98QloEuByQEjTU7aHa/RHPUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=dwGMW4l9;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=GGEx769I;
-	arc=none smtp.remote-ip=125.209.209.76
-Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.76])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J8YHQD4L;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B97B606A332
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:20:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B97B606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E425606A330
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:20:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E425606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=dwGMW4l9;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=GGEx769I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796458809;
-	bh=LhceG3vA2bmMoer7O0+OEzhLZ6wXKP9ZUtifLYfrHBQ=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=dwGMW4l9Uf8J1ki/2us8n5eFLpjzmCgm20crz/XV2RAytrS1aqiAVfBGLKCMYplZ5
-	 DXQ4ye0G5vIDg/LcPBYv4brCnLuktL/YAWg7oG/kj78f2WyphPORc2K6C+KV8ld6GP
-	 GRKCvPus1BRsXxvPAoTjK1O7Ys7sU5bQHE7QsacXVBcdjcihZEQ795cMoLjhhodGmG
-	 QWewU/jniv+cocMlS1Pn0Y1epxTi2OPNsxxHjF+9dxkRm/cVLHE2x9fvVzEPwlHTVb
-	 Vqi3u6cfXjikMK9BAzHP8M80IXpdTg+mWD8z2Hze8u5toe+STNGSFExIbOD6m8Tm4b
-	 jzdSfQQW7CphA==
-Received: from kr1-hmac-real-8 ([10.174.201.129])
-  by cvsmtppost105.wmail.worksmobile.com with ESMTP id f+JkQ2+tTzCmwfFRBtZGKw
-  for <linux-kernel@vger.kernel.org>;
-  Sat, 05 Dec 2026 08:20:09 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796458809; bh=LhceG3vA2bmMoer7O0+OEzhLZ6wXKP9ZUtifLYfrHBQ=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=GGEx769ImBBsJknaXEWd8x8SFBl6JB9VFOXDVrpQbD2sdqtpl34wcGFdADfuVh/JV
-	 AH2pz3W/HWSVlmEl2AqTWClk7xlI/eLSFcCyvtIh+dWB5EKMUNKu3+nRrOuy59YNRk
-	 giHo6w2H7pHFFjGhZO96Gw6ExDQEWQD2qcek/231wdP1O+zUWQbne7bCWLfhla7v2v
-	 Xk49Q0Q99stXsxvzej7hYIXYWMESMQUyWI3ioywGomH0rJfLKFkKZWQ/8/H4ssbnXb
-	 dFQrnepreEWZy6EEx1ilkDQ6noxGX22axTbXfCfaNk7O/iMtPskogaXGXHKozf4zGD
-	 LWq2IyO47ehOA==
-X-Session-ID: HL6JeqKLQQWTAm4V3gnA9g
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: eqnZFAMlFqJZ+Hm/KAtr+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id HL6JeqKLQQWTAm4V3gnA9g
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sat, 05 Dec 2026 08:20:08 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Daniel Bristot de Oliveira <bristot@redhat.com>,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v4] tracing/osnoise: validate and safely print sample runtime
-Date: Sat,  5 Dec 2026 17:20:08 +0900
-Message-ID: <179637501340.1425433.1290377557373648463@skku.edu>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J8YHQD4L
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a3c08d6928so2582805c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:20:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796458827; x=1797063627; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tGdQmM7x3vVzLE1O9Nl5/iExfzE8fVM5D8EHlzrsNyA=;
+        b=J8YHQD4L/ACex2Gn3+XEeHK4dFOGoSaEExpepnDFDqrWCC64cwEcTv2Hf7dt7cg+xO
+         9ZGwR6j+mBsksnz6X3Uz19axXTT8UDab1FITkdmNqU/GqCm+T+fePhKhjbHRnDHj+RJL
+         wlNXHv24lpLIkT+2rDY+3b5kJqQZ+XhMUby9UTRJaYlWO/43NgrBWmuRX61W8UENqbYJ
+         x4Noe6EPfm5upWMgbe3x7asHbseBotbeuMblwcysGHVM8KH/zmKsVED9fWS1cg6ghPn7
+         jUjBkLEIYg4/ulxtIl0MXC7DnFEgbgntK90ToEn1fSbS/qADChK67ZhwCtDagOqRv+xd
+         oY3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796458827; x=1797063627;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tGdQmM7x3vVzLE1O9Nl5/iExfzE8fVM5D8EHlzrsNyA=;
+        b=ponY2fDqiAvNH1Q1V91rovV8l2wmFEje7roBuxslJ+DS0p9Zmgy5cCMMMWuXH2IYxH
+         ky0dGk5JrCOgh4HtISzI6zO6pT/Vl/wL9XGr/Wihc+UMFfYjVBcrkel0iUfhIuFJB/UC
+         vj8OeuxSMa4tEu/oumto1FllUT1v3VtfMNVuqg08la1Qw4c2TKh+IRJRY30xyK99pg/G
+         Dc8cpH8uaDXRRl9wIheCBJSywRk0OHmEsML7MrP6eiB+TtzuS4Q35dEYyRToHesoiea1
+         1D5hdjSKozXX8te6ejxM0MVSHw2a/HfD8dvSkHYcd7cdyag5gScL9E6QvWvY613SlC56
+         1FFg==
+X-Forwarded-Encrypted: i=1; AL+hErHSaK+UBj4CvQAOScxSBJabD32VHADsfo5QPV8ItEC8k+5lsc6hfxnKOxDg+tRj0rPWZUom8hxQV89DM4c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ojyNDRjtEOYF6pzmPKvr/sCBz/x5ByahdBC6l6KGJVmHDyJW2
+	hzapzn7p/sGmtLDoL8YjK1Au92N7ui3WlJdff5byctrBQHf06tpf1eEn
+X-Gm-Gg: AZFdTZdy7mSqnNYRMZpk9SWMZ12xk+jMSapu9pRKgRQr2Jd+eLKQ9cMOivwbiUXnJxt
+	fKUm7uozCxhXHM8Q0ahDWL3AlGmvbj+lCUwrGZWmdh6PWNmhx9teM3UmRxnoBiN8c6efHMBX+gY
+	7LLmPfyTUj4Qh9t2oZJDsZuojAuChxjZBPwqnB/1NpNiPHxnjwaIxIIZ+AeePnNysJqTTD8s/bZ
+	AA5FkZ3Bfps6rH9ZV6EUIYNq0k+EblYVO/aV0lSiyA06EsaOB/QxrRatqoexVHBPDbzjeL9aojr
+	LAUt9GwSFsNqOKBjSaY0nF3MoKzCYqZGk9DnumsdC2mvT6NHUufOwqRLwGV+60PcHxwpST/9WTp
+	mCqWJZEQ9pEpmKkFB8yyvTrlf6DaYSC56+8PSbSR/fNQCHt32eqhQcCtS5gfc8x8vCETEiqmUfQ
+	U8NJUkJ/3SxPqK2heODBB8TFYa1vwfmy7O52RcbVfSEfb+5rHK4I3aQFPQDpI8KPfD4tO+TnL2E
+	FAu5Hey35jAEGUeb/KUedkJVocwSh0rMiCzV0WcUz+C9qv+dyhVSF9dub5xiKpm3jH/9AXPkpVk
+	mQFwJyxvqOJl6xcItEagOC+DUtMZE7+3KS9WI/Joq8v9XnfEBQO8BGML8RmDPoy0MTvTwHgUHuX
+	VbsWauj7EaTueVg==
+X-Received: by 2002:a05:701a:844e:20b0:149:1b5b:1f25 with SMTP id a92af1059eb24-1b5d711253amr4624858c88.15.1796458827053;
+        Sat, 05 Dec 2026 00:20:27 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm17560789eec.19.2026.12.05.00.20.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 00:20:26 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Russell King <linux@armlinux.org.uk>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 5/9] scsi: arm: Fix eh_abort race against the interrupt handler
+Date: Sat,  5 Dec 2026 00:20:23 -0800
+Message-Id: <20261205082023.2596563-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <sashiko-outbox-251150@kernel.org>
+References: <20261205063229.2518424-1-praneethb2002@gmail.com> <20261205063229.2518424-6-praneethb2002@gmail.com> <sashiko-outbox-251150@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,127 +104,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-osnoise accepts a zero sample runtime.  run_osnoise() then records a
-zero-duration sample, and trace_osnoise_print() divides by that runtime
-while formatting the trace.
+On Sat, 05 Dec 2026 06:50:47 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Should the Fixes tag reference 8fa728a26886 ("[SCSI] allow sleeping in
+> ->eh_abort_handler()") instead of 1da177e4c3f4 ("Linux-2.6.12-rc2")?
 
-Reject a zero runtime and cap the period so its microsecond-to-nanosecond
-conversion fits in ktime_t.  Use ktime_add_safe() when forming the
-absolute sleep deadline because adding ktime_get() can still overflow at
-the conversion limit.
+Yes. Before that commit the midlayer called eh_abort_handler with
+host_lock held and irqs off. v2 uses that Fixes tag.
 
-Also drop any zero-duration sample that races with configuration and use
-mul_u64_u64_div_u64() to scale the availability ratio without overflowing
-its multiplication.  Only perform the subtraction and division when the
-recorded runtime exceeds its noise, so a malformed or inconsistent sample
-cannot underflow the numerator and trap in the division helper.
+> [Severity: Low]
+> Could this comment name info->host_lock explicitly?
 
-Fixes: bce29ac9ce0b ("trace: Add osnoise tracer")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v4:
-- Compute availability only when runtime exceeds noise, so an underflowed
-  numerator never reaches mul_u64_u64_div_u64(). This addresses the Sashiko
-  AI review:
-  https://lore.kernel.org/all/sashiko-outbox-249139@kernel.org/
+Yes. v2 names info->host_lock in the comment and the changelog. It also
+says that fas216_eh_device_reset() and fas216_eh_bus_reset() take that
+lock, and that fas216_intr() itself takes none, while some of its callees
+take it around fas216_kick().
 
-v3: https://lore.kernel.org/all/179633331752.64245.15271121236897350387@skku.edu/
-v2: https://lore.kernel.org/all/179632406628.3855633.16468487680690267787@skku.edu/
-v1: https://lore.kernel.org/all/179620722295.2187910.14090340832228644346@skku.edu/
+> [Severity: Medium]
+> Does spin_lock_irqsave(&info->host_lock, flags) still race with
+> fas216_intr() under CONFIG_PREEMPT_RT?
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-A reproducer is available on request.
-
- kernel/trace/trace_osnoise.c | 13 ++++++++++---
- kernel/trace/trace_output.c  | 13 +++++++++----
- 2 files changed, 19 insertions(+), 7 deletions(-)
-
-diff --git a/kernel/trace/trace_osnoise.c b/kernel/trace/trace_osnoise.c
-index fbba42286747..6eef4dc431e7 100644
---- a/kernel/trace/trace_osnoise.c
-+++ b/kernel/trace/trace_osnoise.c
-@@ -17,6 +17,7 @@
-  */
- 
- #include <linux/kthread.h>
-+#include <linux/limits.h>
- #include <linux/tracefs.h>
- #include <linux/uaccess.h>
- #include <linux/cpumask.h>
-@@ -1608,6 +1609,8 @@ static int run_osnoise(void)
- 	s.runtime = time_to_us(total);
- 	s.max_sample = time_to_us(max_noise);
- 	s.hw_count = hw_count;
-+	if (!s.runtime)
-+		return 0;
- 
- 	/* Save interference stats info */
- 	diff_osn_sample_stats(osn_var, &s);
-@@ -1654,7 +1657,8 @@ static void osnoise_sleep(bool skip_period)
- 		return;
- 	}
- 
--	wake_time = ktime_add_us(ktime_get(), interval);
-+	wake_time = ktime_add_safe(ktime_get(),
-+				   ns_to_ktime(interval * NSEC_PER_USEC));
- 	__set_current_state(TASK_INTERRUPTIBLE);
- 
- 	while (schedule_hrtimeout(&wake_time, HRTIMER_MODE_ABS)) {
-@@ -2648,11 +2652,14 @@ static int timerlat_fd_release(struct inode *inode, struct file *file)
- /*
-  * osnoise/runtime_us: cannot be greater than the period.
-  */
-+static u64 osnoise_min_runtime = 1;
-+static u64 osnoise_max_period = S64_MAX / NSEC_PER_USEC;
-+
- static struct trace_min_max_param osnoise_runtime = {
- 	.lock	= &interface_lock,
- 	.val	= &osnoise_data.sample_runtime,
- 	.max	= &osnoise_data.sample_period,
--	.min	= NULL,
-+	.min	= &osnoise_min_runtime,
- };
- 
- /*
-@@ -2661,7 +2668,7 @@ static struct trace_min_max_param osnoise_runtime = {
- static struct trace_min_max_param osnoise_period = {
- 	.lock	= &interface_lock,
- 	.val	= &osnoise_data.sample_period,
--	.max	= NULL,
-+	.max	= &osnoise_max_period,
- 	.min	= &osnoise_data.sample_runtime,
- };
- 
-diff --git a/kernel/trace/trace_output.c b/kernel/trace/trace_output.c
-index 0850b3ad5707..b337e038f8a6 100644
---- a/kernel/trace/trace_output.c
-+++ b/kernel/trace/trace_output.c
-@@ -10,6 +10,7 @@
- #include <linux/mutex.h>
- #include <linux/ftrace.h>
- #include <linux/kprobes.h>
-+#include <linux/math64.h>
- #include <linux/sched/clock.h>
- #include <linux/sched/mm.h>
- #include <linux/idr.h>
-@@ -1642,10 +1643,14 @@ trace_osnoise_print(struct trace_iterator *iter, int flags,
- 	/*
- 	 * compute the available % of cpu time.
- 	 */
--	net_runtime = field->runtime - field->noise;
--	ratio = net_runtime * 10000000;
--	do_div(ratio, field->runtime);
--	ratio_dec = do_div(ratio, 100000);
-+	ratio = 0;
-+	ratio_dec = 0;
-+	if (field->runtime > field->noise) {
-+		net_runtime = field->runtime - field->noise;
-+		ratio = mul_u64_u64_div_u64(net_runtime, 10000000,
-+					    field->runtime);
-+		ratio_dec = do_div(ratio, 100000);
-+	}
- 
- 	trace_seq_printf(s, "%llu %10llu %3llu.%05llu %7llu",
- 			 field->runtime,
+It does. On PREEMPT_RT the lock leaves interrupts on, and the handler
+runs in a thread. The device and bus reset handlers have the same limit
+today. Closing it needs the interrupt path to take info->host_lock, and
+its callees already take it around fas216_kick(), so that is a larger
+rework. These are single processor RiscPC boards, so I kept v2 to the
+non-RT case and said so below the --- of the patch.
