@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796486076;
-	b=qQxLy0EvLmm+SJG8dkqcWwvKp3N6kz/VC1YFDpFronYMtgIU0cSIIzCzbIKhsPaEfckl
-	 ULLaT/OOYskA9OXwi4L0KWyWEehrDRkS/E4Y2P+OK31xHUQH25z3RqNsMB9/p0Ku7N3t/
-	 wtEnXPMQJIBYKNg6NUMOR/j0ixuoxisp3BK+avFb274XnSH7cTJIlEKHA0QQhQ+Jh/VGV
-	 gLxRkSYOFeDrXvzgiac2gPG+pM2kZMM5I+i+548UGTCA8YoCeVqqhbIsljb1TuOetcV13
-	 CN8JDSwt9eWxnRBMrApRfv9Z+ho8WJiLSgLRHPAndiVLX5dwtwwAmLNusMfXJeKCuZw==
+	t=1796486249;
+	b=mwejnyc2zR5/cueGnvOks6DDMDhEJj4B1GjSV44c4n3/xFVtMV0mmiEobdSxt9IDPKiG
+	 7/5VTFG5jovkUBcXS/Ni1Sce5edQfazyzd7MY8H7WARqIZhk0dUr3wm+Wfhv6ouwumxHK
+	 YKq3Bd2Emfh5o+Zd8eZMbzCKj2PZkDuEi8zCwWDZ6FEOM6FjpcoFL3vyc7WJ45Gdtn16j
+	 PouJb+akPgoObH0iOyS1aQcvIWj+cJVsijWSA2jAJliNzKJ0fsDEdYppgPP/JtTfejEwe
+	 /vuS0WhLPhHGV7WLSQuFta1iE7q8iLpEwRXOtCfMAUIn8WCBc40TtNJIKAyV6K6tAVg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796486076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796486249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LyqfUHXuRHygGJmN2QpifvbPRjSVjcRP5X0kdPtD8pA=;
-	b=r/2JXZctMCQWqFsxiKuOXjzE4n4W1SL7fiuMnb8pSvT3aukcpomRC2w5yOm0VRg8AUA+
-	 jFOjazVAQFCpBWi8m1Z67lcAqabTnch/VQt/xxPAKG5+X40KbMoyu3s+4gm5mVl0ywc5/
-	 0xMQyKE8Mvw5IOPnPMCGxojOJ38/QOzQh7sfGWxyWzq98wsDg6K+eLtdQ2WMSi1+yKRsl
-	 qnsc+l0yOKz60W4rY1gp9Or09L8KKaBneA+65xwc6bdZCeeMSyBTh/Y+CKRQm5zYu+yso
-	 /NqJv5zBBesWKQst79aueZ6VCKD0O1y4MQdR1UE7fvM5qjOR+uuNx5PmyCa216jF38w==
+	bh=GqNhnOZCDu27b5lrHGXE+mtJ8lv478DC/fGY8C29Qzc=;
+	b=3zAV5I3Pidthp8MoBFlkettouD7qBkcQHQaV4o93XTIj7KQ5snRQi44AC4RXLmvctuu3
+	 rDQZ8A395L9hb4ZE34OfvqU7eDo9ubvHS9vgxgR0YXlH1QdjiXQ+iHRaMWdNjSKDQOh1i
+	 r3klLPnKWLK/5d34mhF1x0h1McMAPJKdOyVXop43r09GKj7IlA6NO6ZURJORYkK/EF43+
+	 ivM+dexXzgqFAQTYvuXC/v/48+Kefm89IYlDEXh7Rh5gifZHNCCpDVmaPLfnzg/8dNg79
+	 ZglGz74I5uEVz+RJiNJUujyrJHW5gdnpog9pAIXSLh/PWYx4ThnV/MElfKX7lc4nvRw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="hoAI/bl3";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=boiLBJUe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD30606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 15:54:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD30606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124AE606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 15:57:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 124AE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hoAI/bl3
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55c7445cf85so123601cf.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 07:54:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796486074; cv=none;
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=boiLBJUe
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so2366354a12.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 07:57:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796486246; cv=none;
         d=google.com; s=arc-20260327;
-        b=l6RSxntjeqFPruXjV+vKIMxSvZZV9YeUjErie0+sqxWA8kpnhb1G9KMvIABJqD+yxe
-         ZbScxaVMu1WkohzuaHBlw94+H7PTzb20j2/0BqWR1PZP1DkyTlitMiWS4h3TB1FCmKCJ
-         8gk9oGXIj15jXyw5oXydY/8i0hpKYk8KiaNCfsHKnBgD/X5jXPiEjfoG+J9Z7lixFGw3
-         /pJ/dm8CSLkio5gZk9ykRIWcSav50K/M783NyaYoMFdk4IOuH/UtbGTM2IAF3ATRXmE5
-         0TgTkcrJsKgD5lqRCcCuhLBshtz3YIM01KdNLpU+apRydVeqXWYZL3TVOykh9PSyd2gn
-         ML9Q==
+        b=auTRfFSVWtCEJrSF4q4/CUTIcsGbiFMqT9bkC+bleeHygYG3eXCZE2jZF7O3YRlX+r
+         fcOXr/F+rS5GFTeZTNUwX8Gh6lbNMyLaKPsgA1bqktyBlrtD6lIOm87uicfktBi8LBFK
+         muHH7rnQup4uUrJA5aOZIyfBO5gHGJwjvQxJXmbMjGV7P/UfkFSBxZXxg3+Tc9emc+JT
+         DroJGEedVoPavwfJcLeOdytD1xvvny8epGvESawBB7OeO0Q7CGsIz42GQML743cZtcEb
+         W3waL9xUpbaP8YaaMIsD29tzBOeq4smw3wprZweLvCkATvVTZcGiwGhfNrlFFIw0v36y
+         3OIA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=LyqfUHXuRHygGJmN2QpifvbPRjSVjcRP5X0kdPtD8pA=;
-        fh=KWRVT7p2t4mryM0XiO2rlRi0+VOp9kG1PCERLyFC/f8=;
-        b=EwdrCoRwt7/Y8LQY6jgSPOYU39E96PH0FgXm59/D3izI7KSIgkEU04iJzc4vxMn6NE
-         TvvN7HWSEOr0Qpwh4C+3Pqiv6OOIxTvsRWrfbMT0tIqC0H7TaPx7Mklgon7oQQoNZXeH
-         xyqWnGgccnlDApdiBzhwlO7J5Q86t8B1SSg555qgkf6v4MlWNG8b6weWTOLz9A3nDL8S
-         zva3TNpbEdsxnBCtBuSYjFm95BBfnKROOO1Oi9tD/GOC1cH2LJwiWg9unwRX+N1pbgLH
-         gf+x5PGVn32ktFrSB91HiuJNe4yvLgisxTPHCo84gCIYvngBVks+uJacc4ZyNY5pC55A
-         lLMg==;
+        bh=GqNhnOZCDu27b5lrHGXE+mtJ8lv478DC/fGY8C29Qzc=;
+        fh=p8i95VGZh4XfCzkC+h2DWnufIok8JmRkl0iOBbbvXSw=;
+        b=XHDegBkAJUHSs9QehTSR8M8C+c8Q3LYQgdbB0e8hxJCEEvRjasOtEtnu+ZcgMWZoog
+         kxrAnmHT1PJEb8RaI0moVggL8UOO15gUSt/m4taL0bUe8EmEDzSxyS7eDK6B26bzw9aw
+         9pmT55OTXWkrg9MSFm10ybjfOs2M8NsIBExLK0I2Wuh7rowTBDg+BwOKnKcGzPrmdL00
+         Hj5dq1oIALaxDFjBHf9Hvmw4fPiiXFqIjl595gzuVtUvy4iWMNjR7ROBK5QnUwWOc2NH
+         ProhZFYSKIfV5Maqw1FVCEYf1mt5ABDnpm8knhTIC+RGrAogSFRAwRJt0HPecBNBpQKK
+         Sz7g==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796486074; x=1797090874; darn=vger.kernel.org;
+        d=iiitd.ac.in; s=google; t=1796486246; x=1797091046; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=LyqfUHXuRHygGJmN2QpifvbPRjSVjcRP5X0kdPtD8pA=;
-        b=hoAI/bl30CtioTexSed+7A9GWXzOIPMqyO+wJlA18ChKqRzDR585Nva6YavXdtgNtV
-         SpwQRY5tlNNKL+13prfSj0oBo3IHijvfnMpgyBBS3hyfv3QPNHvkHX5lCH+nYttOV4mv
-         R8j7PN0UPXoIgd3NVPLQH4fTquEveKnJIWnWAmKUUlnnYCculQUus3iLy8ri98jr0sya
-         H10UVgkyVmiK0wh5+fN8VgoyswR9avu+quNj+YHnFW8HIalh+eakqO8cFq4C0JYQEUBu
-         agIuJO1Qnht3QC8AjSGA8kraGsm+HiNy9kmxfVW80O2XkJVG6JLR2eQp5CO1UKhPB57F
-         5Oxw==
+        bh=GqNhnOZCDu27b5lrHGXE+mtJ8lv478DC/fGY8C29Qzc=;
+        b=boiLBJUeN5zlQNN4t6hzmjhiT4OsXS4gpCOGPcNPZR7atvzOYZk4phiFGIq0LGlgqv
+         3Au7nm78n/h1KipbmIGttw1luP+2rUD2v3BbigFPZlJt85Qx76K9XkhM/3pb+M2Yy8x+
+         mP3e0LJHDQAVGCbuumqc4QKWIxNr6rJhfsHLc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796486074; x=1797090874;
+        d=1e100.net; s=20260707; t=1796486246; x=1797091046;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LyqfUHXuRHygGJmN2QpifvbPRjSVjcRP5X0kdPtD8pA=;
-        b=Z//EcoMn8GhFi1gAiFOYSxlut7z0hfUBTRtv5zlFXu9k0bJGwHTprIXqOVL8u4+4aB
-         y+S25czv8kfc5PptUaOP/ZXmsIRJoyCip+LPdbQqU5YQGzPMf/bLIDNkmhZX3Endioej
-         DCAx+wDpsHjgQ5SAj0PhnxWj8oYPiY+9XIOxfMTA2tqnAZcSGtw90HcyzjdzZZCi2JUi
-         708cVmbryIB7JWjyoQUeUMPfHWWjfjH+2GxrPfa8gVbtP4I8MVRONuZr/YT4QTtPTmsg
-         qAWSTp9zfV+Anb/2lQwtsdgQEtDkFyNsxUREyv2Lfouuzj35DpgutaZQfpZKfhZ4cRcD
-         QK8g==
-X-Forwarded-Encrypted: i=1; AL+hErFvuhdNrHthU6JfwlPsBfVHp+ilZ3RyUwI4dtJJ6YP//ZPgq55soxI2I0zN5ZqlaRwAY2fAv0AMSq6Q7yo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/PAIbc7Zj8qEri1TQ0p/6raoYOUhvYvT0xrCCY+h+KBLzZ++Kk
-	kHXTGnDgjQKzgg1B8nJljAJmTXNp0Q7Ld2TNSbd7GAzjO2KObSx1g9jN3Ih5S2ejuW4J+1B0ykL
-	IypZ940MMUHpZncU0BZhsZKFHoI4FHnE94yjTO3A4
-X-Gm-Gg: AZFdTZfYQR2WhGBYnljSUKCqsAyjWvYf5kgxd1de2xrdhU/ez2oCZDjuTS1RZvzVt+l
-	CmR3e4/C6COkE3tJsXuwbRuXiA5z1h+o9LFSfhOJPw1HySk9USpjoQVOKYSddH0JuXiSJ0ZUIGF
-	vEwKTG6AFxLhA89jV0oGaxEo77vlnucmbGVS6iW4fuO0OR8UeoVF59XHXfzNgrHLRYsEyFoz/LR
-	WpMjZFucTn8uKx916FOTqRA3IYfUTxlgvezzQsjMqXIDK4ZBMBAVUgWMXZPK62KjbVCkxYZO0sV
-	KQnJZ7XvG0eoiEe772HWjhoRjvfAApGmyxlQvzL0YqpNLuQJjQOlPmaU8SQm7lRE78qofIstIBe
-	kWEdlJmQa4rGQRyicrUpCepoUuOcBBUIJL7sBsz2yaF7tMaPFB1qkJBEY0A==
-X-Received: by 2002:a05:622a:2303:b0:52f:9ed4:8d76 with SMTP id
- d75a77b69052e-55e4874dd00mr6080481cf.14.1796486073596; Sat, 05 Dec 2026
- 07:54:33 -0800 (PST)
+        bh=GqNhnOZCDu27b5lrHGXE+mtJ8lv478DC/fGY8C29Qzc=;
+        b=xjqg1RoF4hr8aq3EWAegza40cbwb7PRRmFVgIOIX5VGeLtQZ5NkNxJHnzuepJHW4Po
+         +M0kQ7Xn9iXLoz/AgswVrImPuxB2WJtETN+n3DrrnTsHs3mIw6Wemuqb/+Nzza6i8R58
+         ML6S3OyKajgo8tWkvRthOpn66CuWN8rkxSMV+FiSMf1COkK4af2Pr8q7kKuCdSx9rTVo
+         +sbTSDVPyzEDnt82FDk8l1/ff2Lf9LJhmfwJLsSFlA/ikVZ31nDEBwT2j3bunTF15dK3
+         CrVkn0LGVpoxezqhw62O5RW4lXzmPUv+HL47HZDzJKH7CJwpU8SibPv2Ds15ylS+V2ZP
+         R9sA==
+X-Forwarded-Encrypted: i=1; AL+hErHWWlCb45aTi2WCP7hYeLsqa+YVhTNmMcAjfX9ER074UH6ECUY9GIyyGUh11TgvzahM0Yw2hHAIUn5Jul0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTPFh8bvbP7XXiBsIOFBArTHcVKTs8tRkP3hgYi6Zh4CZbnvZX
+	lQnpMvmfEChpaff1AacgbAWSmhfEviHr6CNNiNQO1aTtM0lQ5++fB9FgQOW4f+QWY0MHVEOdfCu
+	9o+B0g3fCHG8gFGkRl+Elx1WBn/lxLYPhMTrvFfA3EA==
+X-Gm-Gg: AZFdTZfBf6RYWANhxVbW0+XAVgXDMV/jMEJniBzPos+to3Rn2GP1pIrWDexiTmVBX2K
+	ATH0fj45DhOak/nNkIuUlkF3AJbrb8HcPfoQdgKiC1C5mR5XRm7QGbIaodaGr3KA6iIcXvMWjkl
+	IPHQPnc+kkRwDgdYawsXgHk8nak33NTTueOwrxB1k7w1e2ZEZ6iEWVwiaIsL9iTYcKlKF4okTEx
+	GT86hHdBpJcoN7HMX/fvDXpo3Jltm6+CdsSfCF+b4mD/zVzyjA7G4zVALPi+QeHpH0HWcRgdUQW
+	AUz413s3Tyy5D6aIghRF9BUVfSnSAgUP3+VFXfw5IpFsqq1K3B4KC6duvcyHkfWa5RB98oxsffU
+	qgBLrYY3w7zkpg84DYckbTORT+MJVqUfOU6uSHIMpvdfRfRSdwPy4BrCCJR9Jy06BAj2YdqHbyS
+	UtdJ6h4tP2u1pINJQGaZ6kEHE0+J11tckE9i2q0rRsEU/j3g2t+wKDps2oEayHbx5GU40IOKAVh
+	ibO
+X-Received: by 2002:a05:6402:2350:b0:6ba:6f67:b56a with SMTP id
+ 4fb4d7f45d1cf-6bcc1f2b435mr2718491a12.16.1796486246420; Sat, 05 Dec 2026
+ 07:57:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,311 +103,518 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204011619.1955782-1-irogers@google.com> <axO9dKDMajQkON36@google.com>
-In-Reply-To: <axO9dKDMajQkON36@google.com>
-From: Ian Rogers <irogers@google.com>
-Date: Sat, 5 Dec 2026 07:54:22 -0800
-X-Gm-Features: Aa3M54og1jXNb3PAgpCQsDjhBVf07lZmm7mszHCF_NZLzFN-7bhfWs791MtehNk
-Message-ID: <CAP-5=fWcuZdEsWJX4=kxqA-7j+NyaOMMK05QTn6dZFvmrM9UQg@mail.gmail.com>
-Subject: Re: [PATCH v2] perf build: Fix bpf-gcc skeleton codegen and CO-RE relocations
-To: Namhyung Kim <namhyung@kernel.org>, Jiayuan Chen <jiayuan.chen@linux.dev>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	bpf@vger.kernel.org
+References: <20261119133557.3214802-1-piyus@iiitd.ac.in> <willemb.186fd6e73558@google.com>
+ <CADq=QSzh7SpcvsebW8Qxs-9WajWafeAt28FOA1jYCQHHHnSikg@mail.gmail.com>
+In-Reply-To: <CADq=QSzh7SpcvsebW8Qxs-9WajWafeAt28FOA1jYCQHHHnSikg@mail.gmail.com>
+From: Piyus Kedia <piyus@iiitd.ac.in>
+Date: Sat, 5 Dec 2026 21:27:14 +0530
+X-Gm-Features: Aa3M54oyhCu2gDjW761bT8U3b_31dTHszLOHPojcAd3xrfPSzW61gf0Y_i1mWjU
+Message-ID: <CADq=QSxmPFdnWPAudC+cBqLkT9vRVPqX_arA4G3Hsh=ZFW49Bg@mail.gmail.com>
+Subject: Re: [PATCH net v3] net/sched: act_csum: bound the IPv6 jumbo payload length
+To: willemb@google.com
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Cong Wang <xiyou.wangcong@gmail.com>, 
+	Jiri Pirko <jiri@resnulli.us>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	netdev-bot+sashiko@kernel.org, kapil@presceralabs.ai
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 11:29=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
-wrote:
->
-> On Thu, Dec 03, 2026 at 05:16:19PM -0800, Ian Rogers wrote:
-> > When building perf with CC=3Dgcc and bpf-gcc installed, commit
-> > 63bdd143c589 ("perf build: Support building BPF skeletons with bpf-gcc"=
-)
-> > selects bpf-gcc -O2 by default for tools/perf BPF skeletons. Several
-> > BPF skeletons compile with bpf-gcc -O2 yet fail at runtime during
-> > libbpf relocation or kernel BPF verification:
-> >
-> > 1. -fivopts strength-reduces bounded array loops over BPF map values
-> >    (such as bperf_cgroup.bpf.c) into PTR_TO_MAP_VALUE !=3D PTR_TO_MAP_V=
-ALUE
-> >    end-pointer comparisons. In kernel/bpf/verifier.c, is_branch_taken()
-> >    returns unknown for non-packet pointer comparisons, causing the
-> >    verifier to explore one iteration past the map value end and reject
-> >    the program with -EACCES. Pass -fno-ivopts so bpf-gcc preserves
-> >    scalar loop induction variables.
-> >
-> > 2. -fipa-sra and -fpartial-inlining outline cold tails of static BPF
-> >    functions into .isra/.part subprogram clones (such as
-> >    task_traced.part.0 in augmented_raw_syscalls.bpf.c and do_exit.part.=
-0
-> >    in syscall_summary.bpf.c) without .BTF.ext func_info entries, causin=
-g
-> >    libbpf call relocation to fail with -ENOENT. Pass -fno-ipa-sra and
-> >    -fno-partial-inlining.
-> >
-> > 3. -ftree-loop-im and -fmove-loop-invariants treat CO-RE LDIMM64
-> >    relocation builtins as pure loop-invariant constants and hoist them
-> >    out of bpf_core_field_exists() conditional blocks into enclosing loo=
-p
-> >    preheaders (such as cgrp_old->ancestor_ids in bperf_cgroup.bpf.c).
-> >    When the guarded field is absent on the running kernel, libbpf
-> >    poisons the hoisted LDIMM64 with call 195896080 on an unconditionall=
-y
-> >    reachable path. Pass -fno-tree-loop-im and -fno-move-loop-invariants=
-.
-> >
-> > 4. In sample_filter.bpf.c, accessing members inside the anonymous inner
-> >    structs of union perf_sample_weight and union perf_mem_data_src
-> >    through preserve_access_index kctx->data causes bpf-gcc to emit CO-R=
-E
-> >    relocations rooted at anonymous struct types, which libbpf rejects
-> >    with -EINVAL. Read the named union words (.full and .val) into local
-> >    union variables before extracting the subfields, and drop the
-> >    redundant __builtin_preserve_field_info(data->mem_hops,
-> >    BPF_FIELD_EXISTS) check (mem_hops landed in v5.16, whereas
-> >    perf_sample_filter() already requires data->sample_flags from v6.1
-> >    and bpf_cast_to_kern_ctx() from v6.2).
-> >
-> > 5. In lock_contention.bpf.c, collect_zone_lock() and collect_lock_syms(=
-)
-> >    use C offsetof() on preserve_access_index structs (pglist_data, zone=
-,
-> >    rq___new, and rq___old), which bpf-gcc evaluates to compile-time
-> >    offsets without emitting CO-RE field offset relocations (computing
-> >    offset 0 for struct rq___new.__lock). Use the 1-argument
-> >    bpf_core_field_offset(ptr->field) and bpf_core_field_exists(ptr->fie=
-ld)
-> >    forms via typed NULL pointers so bpf-gcc emits BTF CO-RE relocations=
-.
-> >
-> > 6. -fif-conversion, -fif-conversion2, -fssa-phiopt, -fschedule-insns,
-> >    and -fschedule-insns2 convert pointer NULL checks into branchless
-> >    (-ptr | ptr) >> 63 pointer ALU (rejected with "pointer |=3D pointer
-> >    prohibited") or schedule non-trapping pointer offsets (such as
-> >    rq + lock_off in collect_lock_syms) ahead of their NULL or bounds
-> >    checks (rejected with "pointer arithmetic on ptr_or_null_
-> >    prohibited"). Disable those passes for bpf-gcc builds.
->
-> It's annoying that we have to pass all these options to make it work.
-> Is there any hope in GCC to fix them all?  I think it's hard to say it's
-> working.  Maybe we need to wait more until it's fixed..
+Hi Willem,
 
-I agree it is annoying. We carry some flags for clang:
-https://web.git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools-next.gi=
-t/tree/tools/perf/bpf_skel.mak?h=3Dperf-tools-next#n44
-```
-  BPF_OPTIONS =3D -Wall -mcpu=3Dv3 -fno-stack-protector --target=3Dbpf
--Wno-microsoft-anon-tag
-```
-but it would be good if the GCC options could just be automatically
-implied by BPF being the target.
+Thank you for the review of v3.  This v4 is no longer needed: the bug
+has been fixed in net by
 
-+Jiayuan and Ihor, perhaps they have thoughts as I see them
-contributing/acking similar fixes in tools/testing/selftests/bpf/.
+f544de87c3ee ("net/sched: act_csum: reject over-long packets before
+adding the offset")
+
+from Jun Yang, which is the same root cause: the jumbo payload length
+wraps when ntkoff is added, so pskb_may_pull() passes without pulling.
+I have checked that it also closes the header stores discussed in the
+v2 review, not only the UDP-Lite over-read: with ipl <=3D skb->len -
+ntkoff and ipl >=3D hl, hl + ntkoff is within skb->len before
+skb_try_make_writable().  So please drop this patch.
+
+For whoever handles the stable backport and the CVE: the commit
+message describes a read from a short skb.  As we reported on
+2026-11-12, the read is reachable by an unprivileged user in a user
+namespace, and because the checksum is written into the transmitted
+packet, it can be turned into an exact read of kernel memory beyond
+the skb.  On a bridge or a mirred redirect, the sender need not be
+local.
+
+Details: https://lore.kernel.org/r/20261112075159.3552470-1-piyus@iiitd.ac.=
+in
 
 Thanks,
-Ian
+Piyus
 
 
-
-> Thanks,
-> Namhyung
+On Sun, Nov 29, 2026 at 11:14=E2=80=AFPM Piyus Kedia <piyus@iiitd.ac.in> wr=
+ote:
 >
+> Hi Willem,
+>
+> Sorry for the delay. We have submitted another patch by condensing the
+> commit message and incorporating your suggested changes. The link to
+> the patch is as follows:
+> https://lore.kernel.org/all/20261129173755.1896739-1-piyus@iiitd.ac.in/
+>
+> Please let us know if this is OK.
+>
+> Thanks and regards,
+> Piyus Kedia
+> Kapil Vaswani
+>
+> On Thu, Nov 26, 2026 at 7:06=E2=80=AFAM <willemb@google.com> wrote:
 > >
-> > Fixes: 63bdd143c589 ("perf build: Support building BPF skeletons with b=
-pf-gcc")
-> > Signed-off-by: Ian Rogers <irogers@google.com>
-> > ---
-> > Changes in v2:
-> > - Drop the redundant __builtin_preserve_field_info(data->mem_hops,
-> >   BPF_FIELD_EXISTS) check for both compilers instead of guarding it wit=
-h
-> >   #ifdef __clang__, and document why in the commit message (Sashiko).
-> > - Drop the redundant barrier_var(rq) in collect_lock_syms(), already
-> >   handled by -fno-schedule-insns{,2} (Sashiko).
-> > - v1: https://lore.kernel.org/linux-perf-users/20261203221459.1567050-1=
--irogers@google.com/
+> > Piyus Kedia wrote:
+> > > tcf_csum_ipv6_hopopts() takes the payload length out of a hop-by-hop
+> > > jumbo option and stores it unchecked:
 > >
-> >  tools/perf/bpf_skel.mak                       | 19 ++++++-
-> >  .../perf/util/bpf_skel/lock_contention.bpf.c  | 14 ++++--
-> >  tools/perf/util/bpf_skel/sample_filter.bpf.c  | 49 +++++++++++--------
-> >  3 files changed, 56 insertions(+), 26 deletions(-)
+> > >       case IPV6_TLV_JUMBO:
+> > >               optlen =3D xh[off + 1] + 2;
+> > >               if (optlen !=3D 6 || len < 6 || (off & 3) !=3D 2)
+> > >                       /* wrong jumbo option length/alignment */
+> > >                       return 0;
+> > >               *pl =3D ntohl(*(__be32 *)(xh + off + 2));
 > >
-> > diff --git a/tools/perf/bpf_skel.mak b/tools/perf/bpf_skel.mak
-> > index 7b7edf506509..400e84c4fd34 100644
-> > --- a/tools/perf/bpf_skel.mak
-> > +++ b/tools/perf/bpf_skel.mak
-> > @@ -32,7 +32,24 @@ ifeq ($(CONFIG_PERF_BPF_SKEL_BPF_GCC),y)
-> >    QUIET_BPF_CC =3D $(QUIET_BPF_GCC)
-> >    IS_LITTLE_ENDIAN :=3D $(shell $(CC) -dM -E - </dev/null | \
-> >                       grep 'define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN=
-__')
-> > -  BPF_OPTIONS =3D -Wall -mcpu=3Dv3 -fno-ident -DBPF_NO_PRESERVE_ACCESS=
-_INDEX -Wno-attributes \
-> > +  # Disable GCC passes that emit BPF code rejected by libbpf or the ve=
-rifier:
-> > +  # - -fno-ivopts: keep scalar loop counters instead of PTR_TO_MAP_VAL=
-UE
-> > +  #   pointer-equality latches that is_branch_taken() cannot bound.
-> > +  # - -fno-ipa-sra -fno-partial-inlining: avoid .isra/.part subprogram=
- clones
-> > +  #   that omit .BTF.ext func_info records.
-> > +  # - -fno-tree-loop-im -fno-move-loop-invariants: keep CO-RE relocati=
-ons
-> > +  #   inside bpf_core_field_exists() guards instead of hoisting them i=
-nto loop
-> > +  #   preheaders where libbpf poisons missing-field relocations.
-> > +  # - -fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt
-> > +  #   -fno-schedule-insns -fno-schedule-insns2: prevent converting poi=
-nter
-> > +  #   NULL checks into branchless (-ptr | ptr) >> 63 pointer ALU or ho=
-isting
-> > +  #   pointer arithmetic above NULL / bounds checks.
-> > +  BPF_OPTIONS =3D -Wall -mcpu=3Dv3 -fno-ident \
-> > +             -fno-ivopts -fno-ipa-sra -fno-partial-inlining \
-> > +             -fno-tree-loop-im -fno-move-loop-invariants \
-> > +             -fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt \
-> > +             -fno-schedule-insns -fno-schedule-insns2 \
-> > +             -DBPF_NO_PRESERVE_ACCESS_INDEX -Wno-attributes \
-> >               -D__TARGET_ARCH_$(SRCARCH) $(if $(IS_LITTLE_ENDIAN),-mlit=
-tle-endian,-mbig-endian)
-> >    BPF_SYS_INCLUDES =3D $(call get_sys_includes,$(CC),)
-> >  else
-> > diff --git a/tools/perf/util/bpf_skel/lock_contention.bpf.c b/tools/per=
-f/util/bpf_skel/lock_contention.bpf.c
-> > index 0d9c6f55050e..03456e292f31 100644
-> > --- a/tools/perf/util/bpf_skel/lock_contention.bpf.c
-> > +++ b/tools/perf/util/bpf_skel/lock_contention.bpf.c
-> > @@ -925,12 +925,14 @@ struct rq___new {
+> > > tcf_csum_ipv6() then hands ipl =3D *pl + sizeof(struct ipv6hdr) to th=
+e
+> > > per-protocol handlers as the extent of the packet, so a 32-bit value
+> > > chosen by whoever built the header reaches the length they read.
 > >
-> >  static void collect_zone_lock(void)
-> >  {
-> > +     struct pglist_data *pgd_null =3D NULL;
-> > +     struct zone *zone_null =3D NULL;
-> >       __u64 nr_zones, zone_off;
-> >       __u64 lock_addr, lock_off;
-> >       __u32 lock_flag =3D LOCK_CLASS_ZONE_LOCK;
+> > > Both guards downstream fail on such a value.  In
+> > > tcf_csum_skb_nextlayer(), ipl + ntkoff is an unsigned int plus an int=
+, so
+> > > an ipl just under 2^32 wraps to a small number and pskb_may_pull()
+> > > succeeds without pulling anything, while ipl < hl stays false precise=
+ly
+> > > because ipl is huge.  tcf_csum_ipv6_udp()'s UDPLITE arm then admits a=
+ny
+> > > 16-bit length, since ul <=3D ipl - ihl compares against ~4.29e9, and
+> > > csum_partial() reads that many bytes off the end of the skb.
 > >
-> > -     zone_off =3D offsetof(struct pglist_data, node_zones);
-> > -     lock_off =3D offsetof(struct zone, lock);
-> > +     zone_off =3D bpf_core_field_offset(pgd_null->node_zones);
-> > +     lock_off =3D bpf_core_field_offset(zone_null->lock);
+> > > The same wrapped ipl also admits out-of-bounds WRITES, and the plain =
+UDP
+> > > arm is not exempt from those.  Nothing downstream establishes that th=
+e
+> > > transport header is present: skb_try_make_writable() only copies a cl=
+oned
+> > > skb and returns 0 without consulting its length,
 > >
-> >       if (contig_page_data_addr) {
-> >               struct pglist_data *contig_page_data;
-> > @@ -979,13 +981,15 @@ static void collect_zone_lock(void)
-> >  SEC("raw_tp/bpf_test_finish")
-> >  int BPF_PROG(collect_lock_syms)
-> >  {
-> > +     struct rq___new *rq_new =3D NULL;
-> > +     struct rq___old *rq_old =3D NULL;
-> >       __u64 lock_addr, lock_off;
-> >       __u32 lock_flag;
+> > >       return skb_cloned(skb) && !skb_clone_writable(skb, write_len) &=
+&
+> > >              pskb_expand_head(skb, 0, 0, GFP_ATOMIC);
 > >
-> > -     if (bpf_core_field_exists(struct rq___new, __lock))
-> > -             lock_off =3D offsetof(struct rq___new, __lock);
-> > +     if (bpf_core_field_exists(rq_new->__lock))
-> > +             lock_off =3D bpf_core_field_offset(rq_new->__lock);
-> >       else
-> > -             lock_off =3D offsetof(struct rq___old, lock);
-> > +             lock_off =3D bpf_core_field_offset(rq_old->lock);
+> > > so inside tcf_csum_skb_nextlayer() the pskb_may_pull(skb, ipl + ntkof=
+f)
+> > > that wrapped is the only length check there was.  The one remaining
+> > > guarantee is the loop condition in tcf_csum_ipv6(),
 > >
-> >       for (int i =3D 0; i < MAX_CPUS; i++) {
-> >               struct rq *rq =3D bpf_per_cpu_ptr(&runqueues, i);
-> > diff --git a/tools/perf/util/bpf_skel/sample_filter.bpf.c b/tools/perf/=
-util/bpf_skel/sample_filter.bpf.c
-> > index e5666d4c1722..cc77eb20503e 100644
-> > --- a/tools/perf/util/bpf_skel/sample_filter.bpf.c
-> > +++ b/tools/perf/util/bpf_skel/sample_filter.bpf.c
-> > @@ -124,14 +124,19 @@ static inline __u64 perf_get_sample(struct bpf_pe=
-rf_event_data_kern *kctx,
-> >               return kctx->data->period;
-> >       case PBF_TERM_TRANSACTION:
-> >               return kctx->data->txn;
-> > -     case PBF_TERM_WEIGHT_STRUCT:
-> > +     case PBF_TERM_WEIGHT_STRUCT: {
-> > +             union perf_sample_weight weight =3D {
-> > +                     .full =3D kctx->data->weight.full,
-> > +             };
-> > +
-> >               if (entry->part =3D=3D 1)
-> > -                     return kctx->data->weight.var1_dw;
-> > +                     return weight.var1_dw;
-> >               if (entry->part =3D=3D 2)
-> > -                     return kctx->data->weight.var2_w;
-> > +                     return weight.var2_w;
-> >               if (entry->part =3D=3D 3)
-> > -                     return kctx->data->weight.var3_w;
-> > -             /* fall through */
-> > +                     return weight.var3_w;
-> > +             return weight.full;
-> > +     }
-> >       case PBF_TERM_WEIGHT:
-> >               return kctx->data->weight.full;
-> >       case PBF_TERM_PHYS_ADDR:
-> > @@ -142,35 +147,39 @@ static inline __u64 perf_get_sample(struct bpf_pe=
-rf_event_data_kern *kctx,
-> >               return kctx->data->code_page_size;
-> >       case PBF_TERM_DATA_PAGE_SIZE:
-> >               return kctx->data->data_page_size;
-> > -     case PBF_TERM_DATA_SRC:
-> > +     case PBF_TERM_DATA_SRC: {
-> > +             union perf_mem_data_src src =3D {
-> > +                     .val =3D kctx->data->data_src.val,
-> > +             };
-> > +
-> >               if (entry->part =3D=3D 1)
-> > -                     return kctx->data->data_src.mem_op;
-> > +                     return src.mem_op;
-> >               if (entry->part =3D=3D 2)
-> > -                     return kctx->data->data_src.mem_lvl_num;
-> > +                     return src.mem_lvl_num;
-> >               if (entry->part =3D=3D 3) {
-> > -                     __u32 snoop =3D kctx->data->data_src.mem_snoop;
-> > -                     __u32 snoopx =3D kctx->data->data_src.mem_snoopx;
-> > +                     __u32 snoop =3D src.mem_snoop;
-> > +                     __u32 snoopx =3D src.mem_snoopx;
+> > >       } while (pskb_may_pull(skb, hl + 1 + ntkoff));
 > >
-> >                       return (snoopx << 5) | snoop;
-> >               }
-> >               if (entry->part =3D=3D 4)
-> > -                     return kctx->data->data_src.mem_remote;
-> > +                     return src.mem_remote;
-> >               if (entry->part =3D=3D 5)
-> > -                     return kctx->data->data_src.mem_lock;
-> > +                     return src.mem_lock;
-> >               if (entry->part =3D=3D 6)
-> > -                     return kctx->data->data_src.mem_dtlb;
-> > +                     return src.mem_dtlb;
-> >               if (entry->part =3D=3D 7)
-> > -                     return kctx->data->data_src.mem_blk;
-> > +                     return src.mem_blk;
-> >               if (entry->part =3D=3D 8) {
-> > -                     union perf_mem_data_src___new *data =3D (void *)&=
-kctx->data->data_src;
-> > -
-> > -                     if (__builtin_preserve_field_info(data->mem_hops,=
- BPF_FIELD_EXISTS))
-> > -                             return data->mem_hops;
-> > +                     union perf_mem_data_src___new src_new =3D {
-> > +                             .val =3D src.val,
-> > +                     };
+> > > which covers a single byte past the option chain.  The handlers then =
+store
+> > > through the returned pointer at offsets that byte does not cover:
 > >
-> > -                     return 0;
-> > +                     return src_new.mem_hops;
-> >               }
-> >               /* return the whole word */
-> > -             return kctx->data->data_src.val;
-> > +             return src.val;
-> > +     }
-> >       case PBF_TERM_UID:
-> >               return bpf_get_current_uid_gid() & 0xFFFFFFFF;
-> >       case PBF_TERM_GID:
+> > >       tcf_csum_ipv6_tcp():   tcph->check =3D 0;          /* bytes 16-=
+17 */
+> > >       tcf_csum_ipv6_icmp():  icmp6h->icmp6_cksum =3D 0;  /* bytes 2-3=
+   */
+> > >       tcf_csum_ipv6_udp():   udph->check =3D 0;          /* bytes 6-7=
+   */
+> >
+> > > In tcf_csum_ipv6_udp() that store precedes the ul tests, so the plain=
+ UDP
+> > > arm performs it and only then returns on ul !=3D ipl - ihl.  It canno=
+t do
+> > > the long read, but it does write at an offset nothing checked, and th=
+e
+> > > udph->len it compares is read from the same unchecked header.
+> >
+> > > Measured on 7.3.1 with a print added to tcf_csum_skb_nextlayer() for =
+the
+> > > purpose, driving one 49-byte packet (40 + 8 hop-by-hop + 1) through a
+> > > clsact csum action with TCA_CSUM_UPDATE_FLAG_TCP:
+> >
+> > >    ihl=3D48 jhl=3D20 hl=3D68 ntkoff=3D14 ipl=3D4294967282 skb_len=3D6=
+3 data_len=3D0
+> > >    headlen=3D63 hdr_end=3D82 oob=3D1
+> >
+> > > ipl is 0xFFFFFFF2, so ipl + ntkoff is 0 and pskb_may_pull() passes wi=
+thout
+> > > pulling; ipl < hl is false because ipl is huge; and the 20-byte heade=
+r the
+> > > function hands back ends 19 bytes past the 63 bytes of linear data.
+> > > data_len is 0, so there is no paged data for the store to land in.
+> >
+> > > These writes do not produce a KASAN report, which is why the harness =
+that
+> > > found the read above never reported them.  The overshoot is at most 1=
+7
+> > > bytes past the end of the linear data, rawv6_send_hdrinc() allocates
+> > > length + hlen + tlen + 15 so there are at least 15 spare bytes, and
+> > > __alloc_skb() puts skb_shared_info "exactly at the end of allocated z=
+one"
+> > > - inside the same object, immediately after skb->end.  The store ther=
+efore
+> > > lands in the tailroom or in skb_shared_info, where no redzone is pois=
+oned,
+> > > and corrupts shinfo silently instead of faulting.  With a one-byte TC=
+P
+> > > header a 49-byte packet (40 + 8 hop-by-hop + 1) gives skb->len =3D 63=
+ at
+> > > clsact egress, exactly what the loop condition establishes, while
+> > > tcph->check is stored at offsets 78-79.
+> >
+> > > Three more paths take the same unbounded ipl.  tcf_csum_ipv6_tcp(),
+> > > tcf_csum_ipv6_icmp() and the ul =3D=3D 0 arm of tcf_csum_ipv6_udp() e=
+ach do
+> >
+> > >       skb->csum =3D csum_partial(hdr, ipl - ihl, 0);
+> >
+> > > with only tcf_csum_skb_nextlayer() in front of them.  When ipl lies i=
+n
+> > > [2^32 - ntkoff, 2^32 - 1] the sum there wraps to a v in [0, ntkoff - =
+1],
+> > > pskb_may_pull() succeeds and ipl < hl is false, so ipl - ihl arrives =
+at
+> > > csum_partial()'s int len as the negative v - ntkoff - ihl.
+> >
+> > > Whether a negative length reads anything depends on the configuration=
+,
+> > > and that is also why a KASAN fuzzer does not reach these three.  x86 =
+has
+> > > two implementations of csum_partial() and the config chooses:
+> >
+> > >       arch/x86/Kconfig
+> > >               config GENERIC_CSUM
+> > >                       bool
+> > >                       default y if KMSAN || KASAN
+> >
+> > > With KASAN the kernel gets lib/checksum.c, whose do_csum() opens with
+> > > "if (len <=3D 0) goto out;" and reads nothing.  Without KASAN it gets
+> > > arch/x86/lib/csum-partial_64.c, which has no such test:
+> >
+> > >       if (likely(len >=3D 80)) { ... }  /* signed, false when negativ=
+e */
+> > >       if (len >=3D 40) { ... }          /* signed, false */
+> > >       if (len & 32) { ... }           /* bitwise, runs */
+> > >       if (len & 16) { ... }
+> > >       if (len & 8)  { ... }
+> > >       if (len & 7)  { ... }
+> >
+> > > The first two tests are signed comparisons and the last four are bitw=
+ise,
+> > > so a negative length sums whatever its low six bits say, up to
+> > > 32+16+8+7 =3D 63 bytes from the transport header.  With the payload_l=
+en
+> > > 0xFFFFFFCA used above, a 16-byte hop-by-hop header (ihl =3D 56) and
+> > > ntkoff =3D 14, len is -70, whose low byte is 1011 1010, so the 32, 16=
+, 8
+> > > and 2 blocks run and 58 bytes are read past a 20-byte TCP header.  Th=
+e
+> > > folded result is written into tcph->check or icmp6_cksum and transmit=
+ted.
+> >
+> > > So "action csum tcp" and "action csum icmp" setups were exposed to a
+> > > bounded over-read of up to 63 bytes on kernels built without KASAN, w=
+hile
+> > > the 65535-byte read reported below is the UDP-Lite case specifically.
+> >
+> > > With payload_len 0xFFFFFFCA, a UDPLITE header claiming 60000 bytes an=
+d a
+> > > 704-byte skb, KASAN reports:
+> >
+> > >    BUG: KASAN: slab-out-of-bounds in csum_partial+0x103/0x1f0
+> > > lib/checksum.c:119
+> > >    Read of size 4 at addr ffff8880259642c0 by task syz-executor/13111
+> > >     tcf_csum_ipv6_udp+0x19e/0x250 net/sched/act_csum.c
+> > >     tcf_csum_ipv6+0x63c/0x780 net/sched/act_csum.c:549
+> > >     tcf_csum_act+0x34d/0x480 net/sched/act_csum.c:601
+> > >     tcf_action_exec+0x109/0x390 net/sched/act_api.c:1161
+> > >     tcf_classify+0x13d/0x440 net/sched/cls_api.c:1875
+> > >     tc_run+0x31a/0x460 net/core/dev.c:4491
+> > >     __dev_queue_xmit+0x1a7e/0x2390 net/core/dev.c:4890
+> > >     ip6_output+0x280/0x400 net/ipv6/ip6_output.c:248
+> > >     rawv6_send_hdrinc+0xb90/0x1170 net/ipv6/raw.c:663
+> > >     rawv6_sendmsg+0x10d3/0x1260 net/ipv6/raw.c:908
+> > >    The buggy address belongs to the object at ffff888025964000
+> > >     which belongs to the cache skbuff_small_head of size 704
+> > >    The buggy address is located 0 bytes to the right of
+> > >     allocated 704-byte region [ffff888025964000, ffff8880259642c0)
+> >
+> > > The packet above is generated locally through a raw AF_INET6 socket w=
+ith
+> > > IPV6_HDRINCL and leaves an Ethernet device, so skb_network_offset() i=
+s
+> > > non-zero and the sum wraps.  Installing the action needs CAP_NET_ADMI=
+N in
+> > > the network namespace - reachable by an unprivileged user through a u=
+ser
+> > > namespace - but SENDING the packet that reaches it needs no privilege=
+ at
+> > > all, and the sender need not be local.  A bridged IPv6 frame arrives =
+at tc
+> > > egress with skb_network_offset() equal to 14 as well:
+> >
+> > >       __netif_receive_skb_core()              /* skb_reset_network_he=
+ader() */
+> > >         -> bridge rx_handler -> forward
+> > >       br_dev_queue_push_xmit()                /* skb_push(skb, ETH_HL=
+EN) */
+> > >         -> dev_queue_xmit() -> tc egress
+> > >         -> tcf_csum_act() -> tcf_csum_ipv6() -> tcf_csum_ipv6_hopopts=
+()
+> >
+> > > Such a frame never passes ipv6_rcv() or its jumbo checks.  The only
+> > > bridge-side check of this option is br_validate_ipv6(), which calls
+> > > nf_ip6_check_hbh_len() and runs only when br_netfilter is loaded.
+> > > act_mirred redirecting ingress to egress pushes the MAC header back t=
+he
+> > > same way (skb_push_rcsum(skb_to_send, mac_len)), so ntkoff is mac_len=
+ at
+> > > the target device's egress there too.
+> >
+> > > So on a bridge, a VM tap or a container veth whose port egress carrie=
+s
+> > > "action csum", a remote host, guest or container with no privilege on=
+ the
+> > > host can send a jumbo length of 0xFFFFFFCA and reach the UDP-Lite rea=
+d,
+> > > the TCP/ICMP over-read, or the header writes above.  The folded check=
+sum
+> > > of the out-of-bounds bytes is written into the packet and transmitted=
+.
+> >
+> > > Fix both ends.  tcf_csum_skb_nextlayer() now checks that the header i=
+t is
+> > > about to hand out is itself pullable, rather than inferring it from a
+> > > caller-supplied ipl that can wrap; that check cannot reject a valid
+> > > packet,
+> > > since ipl >=3D hl and ipl + ntkoff <=3D skb->len together give
+> > > hl + ntkoff <=3D skb->len.  With it, the same packet is refused befor=
+e any
+> > > store: the print above does not appear and the action drops the skb, =
+while
+> > > ordinary traffic is unaffected.
+> >
+> > > And bound the length the way nf_ip6_check_hbh_len() already does for =
+the
+> > > same
+> > > option: a jumbogram carries payload_len 0 and more than IPV6_MAXPLEN
+> > > bytes, and the length it claims must be backed by the skb.  Once *pl =
+is
+> > > bounded, ipl cannot exceed skb->len, the sum in
+> > > tcf_csum_skb_nextlayer() no longer wraps, and the UDPLITE comparison =
+is a
+> > > real bound again.  The bound is skb->len - skb_network_offset(skb), s=
+o it
+> > > holds for the bridged and redirected cases as well as the local one, =
+and
+> > > it closes the writes with the reads: with ipl + ntkoff back inside
+> > > skb->len, the pskb_may_pull() in tcf_csum_skb_nextlayer() is again wh=
+at
+> > > establishes that the transport header is there before anything stores=
+ to
+> > > it.  That subtraction cannot itself wrap, because hopopts is only rea=
+ched
+> > > after the pskb_may_pull(skb, sizeof(*ip6h) + ntkoff) at the top of
+> > > tcf_csum_ipv6() has succeeded.
+> >
+> > > The [BUG] report for this, with the KASAN trace, the reproduction
+> > > conditions and the impact, went to the list as a separate mail and wa=
+s not
+> > > threaded with v1.  Both are linked below: the report first, then v1 a=
+nd
+> > > the
+> > > review of it.
+> >
+> > > Per Documentation/process/generated-content.rst: the out-of-bounds re=
+ad
+> > > was found by an AI-driven fuzzing harness, developed
+> > > jointly by Kapil Vaswani and myself, which exercised the csum action
+> > > under KASAN on x86_64.  The root-cause analysis, this changelog and t=
+he
+> > > patch were written with the assistance of a large language model,
+> > > and reviewed by hand; the before/after testing below
+> > > the --- was run by us.  The analysis of the TCP, ICMP and ul =3D=3D 0=
+ paths
+> > > added in v2 came from addressing an AI-generated review of v1 on the =
+list;
+> > > the Kconfig and Makefile behaviour it rests on was checked against th=
+e
+> > > tree by hand.  The out-of-bounds writes and the bridged and redirecte=
+d
+> > > sender paths described in this version came from addressing a further
+> > > AI-generated review of v2; skb_try_make_writable(), the loop conditio=
+n,
+> > > the store ordering in tcf_csum_ipv6_udp(), br_dev_queue_push_xmit(),
+> > > br_validate_ipv6() and act_mirred's mac_len push were each read in th=
+e
+> > > tree to confirm them.  v3 adds the pskb_may_pull() check in
+> > > tcf_csum_skb_nextlayer() that the write analysis called for; the jumb=
+o
+> > > bound
+> > > is unchanged from v2.  The before/after above was measured by us.
+> >
+> > > Link: https://lore.kernel.org/r/20261112075159.3552470-1-piyus@iiitd.=
+ac.in
+> > > Link: https://lore.kernel.org/r/20261112075445.3555341-1-piyus@iiitd.=
+ac.in
+> > > Fixes: eb4d40654505 ("net/sched: add ACT_CSUM action to update packet=
+s
+> > > checksums")
+> > > Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> > > Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+> >
+> > Please reduce commit message size.
+> >
+> > > ---
+> > > v2: changelog only; the code change is unchanged.
+> >
+> > >      v1 said the handlers passing ipl - ihl were protected because
+> > >      csum_partial() takes an int.  That was true of the kernel it was
+> > >      tested on and not of a kernel without KASAN, which links a
+> > >      csum_partial() with no len <=3D 0 test.  v2 states the exposure =
+of
+> > >      tcf_csum_ipv6_tcp(), tcf_csum_ipv6_icmp() and the ul =3D=3D 0 UD=
+P-Lite
+> > >      arm, bounded at 63 bytes, and why the sanitiser hides it.
+> >
+> > >      Bounding *pl in tcf_csum_ipv6_hopopts() already closed all four
+> > >      paths in v1, so the diff is byte-for-byte the same.
+> >
+> > > Tested on 7.3.1 with KASAN, in a single-VM qemu rig, same .config and
+> > > same image before and after; only net/sched/act_csum.o and the relink
+> > > differ
+> > > (kernel build #2 unpatched, #3 patched):
+> >
+> > >                jumbo length  payload_len   before            after
+> > >    variant A   0xFFFFFFCA    16            KASAN, VM lost    ok, exit=
+ 0
+> > >    variant B   0xFFFFFFCA    0             KASAN, VM lost    ok, exit=
+ 0
+> > >    control     none (PadN)   16            not run           ok
+> >
+> > >    before, variant A: Read of size 4 at addr ffff888024cb6340, task 1=
+1851
+> > >    before, variant B: Read of size 4 at addr ffff88805fe8e9c0, task 9=
+555
+> >
+> > > Both faulting runs reach csum_partial() through the trace above.  Aft=
+er
+> > > the
+> > > patch both programs run to completion with every setup step succeedin=
+g and
+> > > all four sendto() calls accepted, so the packets do travel the egress=
+ path
+> > > and the action simply refuses the length:
+> >
+> > >    ntkoff=3D14 pl=3D0xffffffca ipl=3D0xfffffff2 ipl+ntkoff=3D0x000000=
+00 \
+> > >        ipl-ihl=3D0xffffffc2 ul=3D60000
+> >
+> > > The control is the same program with the jumbo option replaced by a P=
+adN
+> > > and
+> > > a UDP-Lite length of 8, which is inside the packet.  It was run on th=
+e
+> > > patched kernel only, since what it is there to show is that the patch=
+ did
+> > > not break the path: the walker still accepts an ordinary hop-by-hop o=
+ption
+> > > and csum_partial() still runs over the 8 bytes the packet really has.
+> > > Only
+> > > an unbacked jumbo length is rejected.
+> >
+> > > Reproducer: not included here.  This bug was found with AI assistance=
+,
+> > > which
+> > > Documentation/process/security-bugs.rst says to treat as public; the =
+same
+> > > paragraph says not to post the reproducer publicly.  It is a short sh=
+ell
+> > > script plus a ~40-line C sender, tested, and available on request.
+> >
+> > > Conditions it needs: a clsact qdisc with a csum action carrying
+> > > TCA_CSUM_UPDATE_FLAG_UDPLITE, on an Ethernet-type device, with the pa=
+cket
+> > > locally generated so that skb_network_offset() is 14 and the sum in
+> > > tcf_csum_skb_nextlayer() can wrap.  CAP_NET_ADMIN in the network
+> > > namespace,
+> > > which CONFIG_USER_NS makes reachable by an unprivileged user.
+> >
+> > >   net/sched/act_csum.c | 25 +++++++++++++++++++++----
+> > >   1 file changed, 21 insertions(+), 4 deletions(-)
+> >
+> > > diff --git a/net/sched/act_csum.c b/net/sched/act_csum.c
+> > > index 5fff52a8ca90..eab8cdf6745b 100644
+> > > --- a/net/sched/act_csum.c
+> > > +++ b/net/sched/act_csum.c
+> > > @@ -138,7 +138,17 @@
+> > >       int ntkoff =3D skb_network_offset(skb);
+> > >       int hl =3D ihl + jhl;
+> >
+> > > +     /* Three distinct requirements, and each needs its own test.  i=
+pl is the
+> > > +      * extent the callers read to, so it has to be pullable; it has=
+ to cover
+> > > +      * the jhl-byte header; and that header has to be pullable in i=
+ts own
+> > > +      * right, because ipl + ntkoff is an unsigned int plus an int a=
+nd a
+> > > +      * caller that has not bounded ipl can wrap it, after which the=
+ first
+> > > +      * test passes without pulling anything.  skb_try_make_writable=
+() does
+> > > +      * not stand in for that: it copies a cloned skb and ignores it=
+s length
+> > > +      * argument otherwise.
+> > > +      */
+> >
+> > Same for code comments
+> >
+> >      [severity: medium, confidence: high]
+> >      Checking !pskb_may_pull(skb, hl + ntkoff) does not actually protec=
+t
+> > against
+> >      an unbounded caller wrapping ipl + ntkoff: whenever skb->len >=3D =
+hl +
+> > ntkoff
+> >      (for example, a 70-byte UDP-Lite packet with hl =3D 56 and ntkoff =
+=3D 14),
+> > both
+> >      pskb_may_pull() calls pass and tcf_csum_skb_nextlayer() still retu=
+rns a
+> >      non-NULL pointer with the wrapped ipl, allowing csum_partial() to =
+read
+> > out
+> >      of bounds. Conversely, when ipl + ntkoff cannot wrap, the second
+> >      pskb_may_pull() is redundant because ipl >=3D hl already implies
+> >      hl + ntkoff <=3D ipl + ntkoff <=3D skb_headlen(skb).
+> >
+> >      Instead of a second pskb_may_pull() and a 9-line comment, check th=
+e
+> >      arithmetic directly (also making hl unsigned int to match ihl/ipl/=
+jhl):
+> >
+> >          int ntkoff =3D skb_network_offset(skb);
+> >          unsigned int hl, total;
+> >
+> >          if (ntkoff < 0 || check_add_overflow(ihl, jhl, &hl) ||
+> >              ipl < hl || check_add_overflow(ipl, (unsigned int)ntkoff,
+> > &total) ||
+> >              !pskb_may_pull(skb, total) ||
+> >              skb_try_make_writable(skb, hl + ntkoff))
+> >              return NULL;
+> >
+> > >       if (!pskb_may_pull(skb, ipl + ntkoff) || (ipl < hl) ||
+> > > +         !pskb_may_pull(skb, hl + ntkoff) ||
+> > >           skb_try_make_writable(skb, hl + ntkoff))
+> > >               return NULL;
+> >
 > > --
-> > 2.56.1.915.g69d5ec7298-goog
 > >
+> > pw-bot: cr
