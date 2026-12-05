@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796501855;
-	b=n9HaKMcOt8lp+CuLy1x4d491RBxz3nIDKIQ+E8nMEGw6bhALWr8pdoZ+Fr7AvEb3nOQU
-	 7CwtmSm1IjdLP7uK0wyWsPquU3h5HPaR0XUeKVeI5tP4MA1vPC30Q9x0tVOrw47/ry33y
-	 jaJDRto25YOK0Lm430uZnhOteJNWkfOqwPNgAv9iAuxV3jt5sy8EloNIQ86KGxNwGxDh8
-	 Kmpm7TKRNe6OfCk75SgeQDv1eqem5UgqaG3CGzAhqLJ5gpPInau5VzJiSt5SDIc+Pu/75
-	 YFcAcl/HziLXfOPF80PlTd88aR0IKDwB1TGlFC/sn4ZL1t7Wr5+wvspTuQ/AhIrNwKg==
+	t=1796501910;
+	b=SiCa+dGtVy9sefKgvC2gB3mzvge2njDsgkEXRSb6b6ngKWpwCn+yN6EPU+VvNTLv6iVJ
+	 7Q5lbieCr+Lm9Q5Sdh6USiJRXrImuskn6a7xR4VIMYxNv7KZDR901745Ntk2mikwcwPTS
+	 mD8eYBLBU7Z4xpYM6e0GBUj46LmWFPc4eCwVUlgCJy1C9qmJM+ue302y0LpNMwsPXUQyt
+	 f6WLzup935FrL19Z1kpt1vDIJNoNXu5s3TJ416miNMVB/smfmzAPGpYZJ7pgvEF8I1Hfs
+	 bhPZ9Ox6ArhBq2uMGGio5xUt/bzEIz+G9OStO0KmJlZnsI2Bu4sUgijMdjDDSoULOYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796501855;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zszHGLlgPsq8SNNOjBnsxYVQZA4JEVL/R3q5mLIjzJ8=;
-	b=QT0tD2CqKc5oBQQcXfraUQ4Gv+InSyp+05mkqkDUCjMtPfduqJscofEEspKHpTK2T+rl
-	 zLYsg89FMFulrm1Gio6XmgSPX/t3/uNDZhygEZi6xa5GcDlmxZyJbVGdLBL/Z9Zw5W6kd
-	 zJTapJW5uyNUgsRgJqU+ywwi3jqi8KNRIccUuFGxNWkP+Xeh9/y+elUCxscsDe95xRXwI
-	 5rGynFbVQ7+MgDMFSQwtRhw+6BMgyybfi/YR2DZAWFATAj23a/Fvtr977XqMqfZgmAXjp
-	 BBiL2wsAmVox9W+NHHaub/feBAWgbtzZs1+Pg7A4uA0xtmM9fLvohWumdkgTDOdR7vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796501910;
+	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=erXW8EpjdXVcWjqrCa2C53dYt+ixogaD7eMIqNzPmTk=;
+	b=xx1DROI0Z4iRFVsk5ZnXZQVdMozULUEwNhr817kUDiKK6drCJVC3CemQH73QrTXhvr6o
+	 hx45wTMXZgupDWUnwFinF/L4hH6yomPXggs/RQOP10mvW83Ka0AhK7WTTFpfNfSStZJUK
+	 CfVjRv1AEXKhGZ1pUmCF6bUL4npaw07OuN49FZjpLvbll5boZmCtbO7X4RM/bJj+iubwg
+	 kLt9+geBey3IKHsWcyi+BRArLkgxRGbXOKqGy/u7dr6LononGo3RiDOg0noQioHWIByWt
+	 13l/8e8SwQI3NzVVDqWX4EaQCBrCntVRBMCQKuuK7rxfiA5XllhOofqEG0srHzdREeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d9Z8xbEl;
-	arc=none smtp.remote-ip=91.218.175.187
-Received: from mta0.migadu.com (out-187.mta0.migadu.com [91.218.175.187])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED387606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 20:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED387606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d9Z8xbEl
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LZB7JElgh+KDLgaZK04Q6kV3ExahsDkjkRHtX7/dZco=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796501852; v=1; x=1797106652;
- b=d9Z8xbElVceYWvv6+OPhkCj5nmpK9xp3P97EtSzb3mKTpjg/MSUDfnvZzzDry6FpTlIMvV/8
- m63TuqLvs7imjuuZSdVDIG1+dVF3Itqydj45yBaXQstQDbxemtURXgyGDsSvPmp8pqqoEj3LxkO
- U5AM0o8SrSrvYbnMn2tP42CE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d7000a0507a83f7e;
-	Sat, 05 Dec 2026 20:17:32 +0000
-X-Mizu-Trace-ID: d7000a0507a83f7e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8015da3a-3f7e-4945-a26b-240df4a960e4@linux.dev>
-Date: Sat, 5 Dec 2026 12:17:22 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CF8606A31F;
+	Sat,  5 Dec 2026 20:18:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 384FB1F00A10;
+	Sat,  5 Dec 2026 20:18:30 +0000 (UTC)
+Received: by venus (Postfix, from userid 1000)
+	id AAC2D182060; Sat, 05 Dec 2026 21:18:28 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: lkp@intel.com, linux-pm@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Sebastian Reichel <sre@kernel.org>, Markus Elfring <Markus.Elfring@web.de>
+Cc: sashiko-reviews@lists.linux.dev, llvm@lists.linux.dev, 
+ oe-kbuild-all@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>, 
+ kernel-janitors@vger.kernel.org, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Christophe Jaillet <christophe.jaillet@wanadoo.fr>, 
+ Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+In-Reply-To: <ac17f1db-e8db-41d7-922b-6cb32c7096ec@web.de>
+References: <ac17f1db-e8db-41d7-922b-6cb32c7096ec@web.de>
+Subject: Re: [PATCH v2] power: reset: at91: Use devm_clk_get_enabled() in
+ three probe functions
+Message-Id: <179650190868.266375.5596099422710117334.b4-ty@b4>
+Date: Sat, 05 Dec 2026 21:18:28 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,122 +58,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: KHO bootmem without pre-reservation
-To: Chris Down <chris@chrisdown.name>, Samiullah Khawaja
- <skhawaja@google.com>, Pratyush Yadav <pratyush@kernel.org>,
- Tarun Sahu <tarunsahu@google.com>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
- Mike Rapoport <rppt@kernel.org>, Alexander Graf <graf@amazon.com>,
- "Andersen, Tycho" <Tycho.Andersen@amd.com>,
- Anthony Yznaga <anthony.yznaga@oracle.com>,
- Baolu Lu <baolu.lu@linux.intel.com>, David Hildenbrand <david@kernel.org>,
- David Matlack <dmatlack@google.com>, "Heyne, Maximillian"
- <mheyne@amazon.de>, James Gowans <jgowans@amazon.com>,
- Jason Gunthorpe <jgg@nvidia.com>, Pankaj Gupta
- <pankaj.gupta.linux@gmail.com>, Praveen Kumar <kpraveen.lkml@gmail.com>,
- Sagi Shahar <sagis@google.com>, Vipin Sharma <vipinsh@google.com>,
- Vishal Annapurve <vannapurve@google.com>,
- "Woodhouse, David" <dwmw@amazon.co.uk>,
- Luca Boccassi <luca.boccassi@gmail.com>,
- Jork Loeser <jloeser@linux.microsoft.com>,
- Chenghao Duan <duanchenghao@kylinos.cn>,
- Sourabh Jain <sourabhjain@linux.ibm.com>, linux-mm@kvack.org,
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-References: <20261124205808.4097419-1-pasha.tatashin@soleen.com>
- <axB_E-nx98Y57s8q@chrisdown.name>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <axB_E-nx98Y57s8q@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
 
-在 2026/12/2 12:26, Chris Down 写道:
-> Hi Samiullah, Pratyush, Tarun,
->
-> At Meta, the size of the bootmem reservation is currently the main thing
-> stopping us from enabling KHO more widely, so I'd like to spend some time
-> on reducing it. Before I start, I want to make sure that I don't duplicate
-> or get in the way of what's already planned or in motion.
-Hi, Chris
+On Wed, 25 Nov 2026 11:36:12 +0100, Markus Elfring wrote:
+> * Reuse existing functionality from devm_clk_get_enabled() instead of
+>   keeping duplicate source code.
+> 
+> * Delete a clk_disable_unprepare() call on error handling paths
+>   and in the implementation of three remove functions.
+> 
+> * Omit the label “clk_disable”.
+> 
+> [...]
 
-I have a question about the motivation for reducing the KHO bootmem 
-reservation.
+Applied, thanks!
 
- From my understanding, KHO bootmem regions are declared as CMA when the 
-page allocator is initialized. This means that, during normal host 
-operation, these regions can still be used for movable allocations, 
-while unmovable allocations are excluded to ensure that the memory 
-remains available for future kexec operations.
+[1/1] power: reset: at91: Use devm_clk_get_enabled() in three probe functions
+      commit: 5b631acaccd3de1a9250f9bef44d3ae92161b4e1
 
-This seems somewhat similar to the CMA approach. For example, 
-CMA-reserved memory can still participate in normal page allocation 
-through MIGRATE_CMA pageblocks, and pages can be migrated out when 
-contiguous memory is needed.
-
-Given this, I'm curious about the actual limitation you are encountering 
-at Meta.
-
-Is the main concern that a large KHO bootmem reservation reduces the 
-amount of memory available for unmovable allocations, potentially 
-causing allocation failures or memory pressure during normal host operation?
-
-Or are there other concerns, such as memory fragmentation, NUMA 
-constraints, or the overall memory footprint?
-
-I'm trying to understand whether the issue is primarily the amount of 
-physically reserved memory, or rather the restrictions on how that 
-memory can be used by the running kernel.
-
-Thanks!
-
-Yanjun Zhu
-
->
-> Here is my understanding of the situation as it is right now. Please let me
-> know if I have anything muddled!
->
-> - On 21 Sep [0] there was discussion about dropping the pre-reserved
->    areas and relying on dynamically extended bootmem instead, perhaps with
->    a small bootstrap region. Samiullah wrote up the initial ideas.
-> - On 19 Oct [1] there was discussion about the report about CMA pinning,
->    and Tarun's work with David on migrating movable pages into CMA.
-> - Mike's sizing fixes are now in the liveupdate tree, and the notes in
->    this thread say that the bootmem layout is still expected to change.
->
-> I have a few questions:
->
-> 1. Samiullah, is the design doc public, or could you share it? I couldn't
->     find a link to it on the list. I also saw there's a mention of a Google
->     Doc attached to the calendar invite, but I didn't find a link to that,
->     only to the Meet link itself.
->
-> 2. Is anyone working on an implementation at the moment? If not, I'm
->     happy to take this on.
->
-> 3. Is the main open problem still how to guarantee that the next kernel
->     can boot when the preserved memory is badly fragmented, or has the
->     thinking moved on since LPC?
->
-> 4. Would smaller reductions to the current scheme be welcome in the
->     meantime? I haven't measured anything yet, so please tell me if I'm
->     missing something. :-)
->
-> Either way, I can measure on top of Mike's fixes and test with our
-> workloads, and I'm glad to pick up whichever pieces are useful.
->
-> I'd also like to propose that as a topic for the next call if that sounds
-> good? Is that scheduled yet, by the way?
->
-> Thanks,
->
-> Chris
->
-> [0]: https://lore.kernel.org/r/20260925143000.2729890-1-pasha.tatashin@soleen.com
-> [1]: https://lore.kernel.org/r/20261025143601.2564170-1-pasha.tatashin@soleen.com
-
+Best regards,
 -- 
-Best Regards,
-Yanjun.Zhu
+Sebastian Reichel <sebastian.reichel@collabora.com>
 
