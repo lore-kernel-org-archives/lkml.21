@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483726;
-	b=PBOQ8pQh1awrU7NSC7Nsj+YsCybhjfyN+wWCNrVXwYHWUHBOD//Jy9CuTT6AZLS16RNo
-	 LvVErdSyq5XXL7R0ZNsrUyKEWCS3gkETPTGtbojQ7B7ohUuTOnpzS3DdYWxwqzKGxCwtc
-	 WRJLbe+qeXazbdDdaTt1I1hrSLGah4VZYWzarTY/YjQRv9HNW/fIaqp28z56aJcrtPqIK
-	 VGUk/oWQMqExdPvl8vIv9FO/qh4ATX0RAXoyT12PXr4/9NC1JZKUKUragzdmGJXDN2Vsi
-	 F87d+coasRMSBZe56zOhceAoLjfrsvKfPjz6s5CdUWFLnlkuBGGnY2XvMjNfA1o/IJQ==
+	t=1796483779;
+	b=vREDWJhUHC33Riq5YaIBoTyTLD+MzxrWFXajL7fsKsYYfD3jOf34KmOllMTR3ztJGkzR
+	 YRz+RIT6md2QcANZkFod6aCrHMmoKtfHZ38/4gQHn2VwjcqA0+oQVOHao8YTaWFpCYaOs
+	 r/Or6embF88F6lRXJAHgmdm0V4KKV/iIalsGn9Y/WE6zfP7Rh+D+ER5qzBpjj/EKSFEOg
+	 3Cyhkee5lwyMemmtvkNiPmlNudI1lzVAFJBN/cDQa6/ozPkBl7G6zkXcENpPe5Vbh1Qom
+	 zHHw11gbICtrpiuyfhbntJrmdZN3Yv/frG7uVYYtr7Y25MWvc63LA4zjRM5fouf4QOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483726;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
-	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=pSThMsBNnN3wOY95twUODF/TB7mAAOSSyBD4wlNbv4A=;
-	b=TQS9PlC/RtCQLgmsi+OipsKvGl8XJEgZY5dpDymAgRkGZm6/3+8qHczokGxnhX6Vj7Be
-	 SxPZ50qIkvY41K7hYvXJAEhyLQ6feCPqKLckQqTOUrSyqVGLwE5sTjaLZz+bdC9iGxMqL
-	 k2wtqyzk4T+dR2fAUhD9GH4YQtlTh7r0wnieu41lo6FKBjOBAbfjaF+gWkWLvW6qDMFOB
-	 b8bBVk+sFA5UHxyWQzvAXP/nvI1fYtEo0UsNq8JgqtpMZPl8MmS+xaERFgdfVukXC69Ck
-	 9Y4A/IbNQILDWXK3XfwifGWijPKFxYWrcvQXqz3rnuxDF+3JI9a9RT2i2MgE7OI9lfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483779;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=lChHTd7jaClHKG6u4ZCqNBnPdzTPxOzl6S2pzzCS1AQ=;
+	b=hHXf9wS7tOFKo4mnIs47Wa5KL149vkfQNCirciEWFrIAvkCkBHHLmjjndrUbz6FZ4d8T
+	 +BEPx+iNx1P/DHzROjuOha+UZnVlrPOEjY3o4DLHnzkQI/QtUmeAoAYUFjvK2qhGi9TA3
+	 lHPCup0r0tCPb4S5WtMVCjilrkpoBD4SxHao6ZdWQ/mGnhRo0DKDVmcUBf32ZmEuX+IV2
+	 MWt5xtVlz3dkMO+VnNqLGwmsbu2plUhiOhGVmw6inwRA8yCOz0rfFlrXQ3a1peFOqrhgR
+	 iHg1drhHXtuL74V7HIc7BumqgBHnbsFch2t+eoY6pxX9SW1tdjGTM7LNjrN7eNkkVfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=fail reason="signature verification failed" header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WQ6T4qVM;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEF61606A322;
-	Sat,  5 Dec 2026 15:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF61606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JMAOXWpA;
+	arc=none smtp.remote-ip=95.215.58.177
+Received: from mta1.migadu.com (out-177.mta1.migadu.com [95.215.58.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD80606A330
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 15:16:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BD80606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WQ6T4qVM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Message-ID; bh=8zVfKN3U1RrPw1ODFQbF/LH8Tq7shPqC0hSm
-	6hSAkjQ=; b=WQ6T4qVMWIMiTkMapyZ2hMSpI7+7rwGWNGYgUSdp16e2Nb91KgXD
-	u4MenVeTUBi63s2IljaiCGc1s/Gc+tnpYefSTMQ68jywrCahnYbxdkpWrUDGdxUf
-	q0G1LXwy8QqVw2nwYm0J9hYdgIKjMTOZHdNBL7vcm6o1Q1PPejDdr98=
-Received: from xiaqinghuan$mail.ustc.edu.cn ( [114.214.178.189] ) by
- ajax-webmail-mailweb2024 (Coremail) ; Sat, 5 Dec 2026 23:15:21 +0800
- (GMT+08:00)
-Date: Sat, 5 Dec 2026 23:15:21 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: xiaqinghuan@mail.ustc.edu.cn
-To: "Krzysztof Kozlowski" <krzk@kernel.org>
-Cc: "Marcel Holtmann" <marcel@holtmann.org>,
-	"Luiz Augusto von Dentz" <luiz.dentz@gmail.com>,
-	linux-bluetooth@vger.kernel.org,
-	"Bartosz Golaszewski" <brgl@kernel.org>,
-	"Rob Herring" <robh@kernel.org>,
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
-	"Conor Dooley" <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: Re: [PATCH v2 2/2] Bluetooth: hci_qca: add WCN7861
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2024.3-cmXT6 build
- 20250609(354f7833) Copyright (c) 2002-2026 www.mailtech.cn ustccn
-In-Reply-To: <aaf06f08-845e-4db1-b73d-cfa853d456c8@kernel.org>
-References: <20261205050048.2994538-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261205050048.2994538-3-xiaqinghuan@mail.ustc.edu.cn>
- <aaf06f08-845e-4db1-b73d-cfa853d456c8@kernel.org>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JMAOXWpA
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zqjelodzrvDRvU+DLRFHeSBq1EsWJv2prZ5PQrXS5pc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796483775; v=1; x=1797088575;
+ b=JMAOXWpAbyc4H5rlwHkRXk2q+KZry9VavrVtVp3/1IMIYtWv8OhQvsWQNMck3rALpO4pD7Uo
+ WkfwzBmldxfrY4NKLM9sFcr3aj9hpkPBBeVkmK3JzyXGf/JJvgCabd1O1sxNo3hHm8QKPOxk1WE
+ l9w+PRnHuzsl7K04xDOqFmao=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e726e42cd1ef8c6c;
+	Sat, 05 Dec 2026 15:16:15 +0000
+X-Mizu-Trace-ID: e726e42cd1ef8c6c
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Subject: [PATCH v4 0/3] udmabuf: speed up mmap() of huge page backed
+ buffers
+Date: Sat, 05 Dec 2026 10:16:06 -0500
+Message-Id: <20261205-feat-udmabuf-huge-pfnmap-v4-0-c1e1a1d22e27@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,32 +61,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <678ca3bd.84fb7.1a246c62a6e.Coremail.xiaqinghuan@mail.ustc.edu.cn>
-X-Coremail-Locale: zh_TW
-X-CM-TRANSID:3ZYKCgD3tJmJKhRrDtAUAA--.33381W
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREMB2sTTSIzpQ
-	ABsb
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIALYqFGsC/33PSwrCMBAG4KtI1kaSSWxSV95DXKR52IB90DahU
+ np304JYBLv8h5lvZibU287bHl0OE+ps9L1v6hT48YB0qeqHxd6kjIBARilQ7KwacDCVKoLDZUg
+ Nrasr1WIGZwkCDBHCojTedtb5caVv95RL3w9N91o3RbpUPyj8RyPFBBtdKCllzomG69PXYTwZG
+ 9GCRthCbAeCBKUTuZOEOs2yX4h9ISA7b0aWIMq51kJx6Ui+heZ5fgMeZjtJUgEAAA==
+To: Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Shuah Khan <shuah@kernel.org>
+Cc: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ "T.J. Mercier" <tjmercier@google.com>, Philip Yang <Philip.Yang@amd.com>, 
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>, 
+ Natalie Vock <nat@pixelcluster.dev>
+X-Mailer: b4 0.13.0
 
-YXBvbG9neSBhZ2FpbiBmb3IgdGhlIHRyb3VibGUuSSd2ZSBwdXQgYSBoYXJkIGdhdGUgb24gb3Vy
-IHNlbmQgcGF0aDogb25lIHNlbmQgcGVyIGxpc3QgYW5kIHBlciBzZXJpZXMKcGVyIFVUQyBkYXks
-IGFuZCBhIHNhbWUtZGF5IHJlc3BpbiBvZiBhbiBhbHJlYWR5LXNlbnQgc2VyaWVzIGlzIGJsb2Nr
-ZWQKYmVmb3JlIGl0IGxlYXZlcy5JJ2xsIG9ubHkgcmVzZW5kIHdoZW4gdGhlcmUncyBzb21ldGhp
-bmcgc3Vic3RhbnRpdmUsCmFuZCBhZnRlciBhIHByb3BlciBpbnRlcnZhbC4KCjIwMjYtMTItMDUg
-MjI6NTA6NTggIktyenlzenRvZiBLb3psb3dza2kiIDxrcnprQGtlcm5lbC5vcmc+IOWvq+mBk++8
-mgo+IE9uIDA1LzEyLzIwMjYgMDY6MDAsIFFpYW5odWkgWHUgd3JvdGU6DQo+ID4gV0NONzg2MSBp
-cyBhIFVBUlQtYXR0YWNoZWQgY29udHJvbGxlciB0aGF0IHVzZXMgdGhlIHNhbWUgc2V0dXAgYW5k
-DQo+ID4gZmlybXdhcmUgZG93bmxvYWQgc2VxdWVuY2UgYXMgdGhlIFdDTjc4NTAuICBJdCBzaGlw
-cyBpdHMgb3duIGZpcm13YXJlDQo+ID4gaW1hZ2VzIGFuZCBQTVUgcmFpbHMsIHNvIGJvYXJkcyBk
-ZXNjcmliZSBpdCB3aXRoIGEgZGVkaWNhdGVkIGNvbXBhdGlibGU7DQo+ID4gd2l0aG91dCBhIG1h
-dGNoIGVudHJ5IHRoZSBzZXJkZXYgZHJpdmVyIG5ldmVyIHByb2JlcyBhbmQgdGhlIGNvbnRyb2xs
-ZXINCj4gPiBzdGF5cyB1bmNvbmZpZ3VyZWQuDQo+ID4gDQo+ID4gUmV1c2UgcWNhX3NvY19kYXRh
-X3djbjc4NTAgZm9yIGl0LiAgVGhlIGZpcm13YXJlIGZpbGVzIGFyZSB0YWtlbiBmcm9tIHRoZQ0K
-PiA+IGZpcm13YXJlLW5hbWUgcHJvcGVydHkgaW4gdGhlIGRldmljZSB0cmVlLCB3aGljaCBib2Fy
-ZHMgYWxyZWFkeSBwcm92aWRlLA0KPiA+IHNvIG5vIG5ldyBzb2NfdHlwZSBpcyByZXF1aXJlZCBo
-ZXJlLg0KPiANCj4gdjEgd2FzIHNlbnQgdGhyZWUgaG91cnMgYmVmb3JlLiBJIHRoaW5rIHlvdSBq
-dXN0IGtlZXAgaWdub3Jpbmcgb3VyDQo+IGZlZWRiYWNrIC0geW91IHdlcmUgdG9sZCBtdWx0aXBs
-ZSB0aW1lcyB5b3Ugc2VuZCB0b28gbWFueSB2ZXJzaW9ucyB0aGUNCj4gc2FtZSBkYXkuDQo+IA0K
-PiBCZXN0IHJlZ2FyZHMsDQo+IEtyenlzenRvZg0K
+QEMU and crosvm export virtio-gpu blob resources from guest memory as
+udmabufs, which the host renderer and display mmap(). The guest memory is
+often backed by 2 MiB huge pages, yet udmabuf maps it 4 KiB at a time:
+mapping and touching a 4 GiB buffer inserts a million PTEs and takes over
+200 ms.
+
+Patch 1 has mmap() of a dma-buf align large mappings to PMD boundaries,
+which any exporter mapping contiguous memory with PMDs needs, such as the
+proposed VFIO dma-buf mmap() [1]. Patch 2 maps the huge page backed
+ranges of a udmabuf with PMDs, which cuts the time to map and touch it
+by 93% for hugetlb and shmem THP backed buffers and adds under 1 ms
+per GiB for 4 KiB backed ones. It depends on Lorenzo's series in mm/core
+[2]. Patch 3 adds selftests.
+
+[1] https://lore.kernel.org/r/20260527102319.100128-1-mattev@meta.com
+[2] https://lore.kernel.org/r/20261117-huge-pfnmap-fault-races-v2-0-276007e73bcb@kernel.org
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V3 -> V4:
+- 2/3: Bound the pre-fault range with PMD_SIZE rather than
+  pmd_addr_end(), which doesn't clamp it when the PMD is folded
+  (Sashiko review).
+- 2/3: Guard the PMD code with CONFIG_ARCH_SUPPORTS_PMD_PFNMAP and use
+  linear_page_index() (T.J. Mercier).
+- 3/3: Add Reviewed-by (T.J. Mercier).
+
+V2 -> V3:
+- 1/3: Add Reviewed-by (T.J. Mercier).
+- 2/3: Pre-fault only the PMD-sized range of the fault in all cases and
+  drop the THP check before it (T.J. Mercier).
+- 2/3: Say in the commit message that it depends on Lorenzo's series and
+  that 4 KiB backed buffers now take a fault per PMD-sized range, with
+  numbers for them under PR_SET_THP_DISABLE (T.J. Mercier).
+- 2/3: Comment that the THP sysfs settings don't apply to the mapping
+  (T.J. Mercier).
+- 3/3: Size the buffer from hpage_pmd_size and Hugepagesize, use 8 huge
+  pages, and test a buffer at a one page offset and a fault next to a
+  PMD after THP was disabled (T.J. Mercier).
+
+V1 -> V2:
+- 1/3: Add Reviewed-by (Christian König).
+- 2/3: Pre-fault only the faulting PMD range when the VMA can't have
+  PMDs, so that disabling THP after a PMD was mapped no longer has
+  vmf_insert_pfn() walk into that PMD (Sashiko review).
+- 3/3: Give each huge page its own data pattern, skip the alignment
+  check for 32-bit tasks and read the inherited mapping in the forked
+  child (Sashiko review).
+
+v3: https://lore.kernel.org/r/20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev
+v2: https://lore.kernel.org/r/20261123-feat-udmabuf-huge-pfnmap-v2-0-3254f801fc36@linux.dev
+v1: https://lore.kernel.org/r/20261122-feat-udmabuf-huge-pfnmap-v1-0-dcba888940c2@linux.dev
+
+---
+Qiliang Yuan (3):
+      dma-buf: align large mappings to PMD boundaries
+      udmabuf: map huge page backed ranges with PMDs
+      selftests/udmabuf: test mapping a huge page backed udmabuf
+
+ drivers/dma-buf/dma-buf.c                         |   1 +
+ drivers/dma-buf/udmabuf.c                         |  71 ++++++++-
+ tools/testing/selftests/drivers/dma-buf/udmabuf.c | 171 +++++++++++++++++++++-
+ 3 files changed, 237 insertions(+), 6 deletions(-)
+---
+base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+change-id: 20261121-feat-udmabuf-huge-pfnmap-3258272d077e
+
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
