@@ -1,105 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796456084;
-	b=CdZ2yWXX6LMtaQruxZjuAhejZlahA8lEancZQvUaR2qrUrTjRIzqoR3HhTS72Huqfmwc
-	 RpTyj7iNM8bAYEax2WAr6uBAzaSZY4VIn69s1UKN9MwjsMHPcr027raWzzQHS7NzFSbni
-	 3oN9NUcoc1kPWDQpZYIZP3Od/a/qJZMZDqFL9HaEaZwPZNC5siLrYuSV3iY+D3bHskJHf
-	 Svui9jpePO0Qb5QFaVKJ7KY4BlG3OgEYqJBJ9IYtSykqy4Dk/OOrfIVyIWG8BgTM+PsFL
-	 6UoOJDK/HB+XZPMLmPALrc8N28E/ukuFjv9KuoYypLGZoAmP1hqCXuHwziWaljI4pxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796456084;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=VQJmxEsBZWhEJA9/XxL+VmnS7Ukr8DB7KV7UyihykII=;
-	b=AS61lfusBeNpzjppPDVStdSUFb4ngYCBgawswLy7R7ygX7XAtpT84UYxfsuwjaGNT4OZ
-	 LIxkpmm4Tq7Q1UymmrA0G8AFDpRJ59r49GXjzqNYdCkzQuqnui/sCWJf7FE2F40VTinN6
-	 nGX1+eMHpEnZY4T0K3RAmLWqr1WjZNn8Ow9RtUyX+3D2UfszKzzkaZiiUqidS7oGuEWsw
-	 +AKS0vdZ9fDCzfLamtU+LfYx2x/zm1qN79XgWF+SRMJL9LQsEAlBVSx9LIJowdps1Mc1U
-	 hH1YCPK1bsqXnbB+8weaTOEZfV+LScr2mllwoSt3xVaJy5ZRraiCKH35VEiSqdNnnVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsI2iqbG;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796456089;
+	b=f0zBu+UXv783oQIUIDraKhePyjkeaOlJZw6XoxNkD9RjaKgMiN/aP/tSL29FFCaPkIFk
+	 MrjS/X8z3CV9gFHEg8abBHiER7cZz6ObTMTrj6IgayB4uDbYqWPCutKGFMAZo8qCDh0sn
+	 qEq+cr53TFcxQYIpJXMP16sXFUOiaPXAnRVLl1K2+815HN2Ih3Sd7LrLzMdTFSybRCVli
+	 sWAA5kUjbiJbN3LGbPRRXYlu6NuhazGYncApPA8/LEfy7S5oKbWBLk6dTAFRW0FcZ478W
+	 E6g7KdfGu6m43zX7QbKRu+UejlsbEFCvaRpiNtMRLPcUxHgNngXWA10t9xW1VqAR7gw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796456089;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mKaXGpKQlE06WW54wmNJLqXXaGw2uTrI6HiigvS1X7w=;
+	b=1cgn5Mki+VyZOfejUVtsVkh4GNVLukYdnmMtAMwRJsgZ7CSJ01E5PqmxG5ZDbtZhyA9D
+	 LhPNMOoVPqu4w78Q/hiqbYgaET0qnxh5v6K/YClUiK/JCJkpYAcz7bw5/NUcjjrQidlYU
+	 qOsUE0WgOgyb3G1ziMCh12O6VGdfpegA/nLHmlTyr8DMvPhOSsCIFfMS9qqfSnc0hNd2e
+	 kK1Cd55+NUYqrf9J/pPMB/nfdz9JV5gHF9XMcxtCHKffDb10pmn/8TdxonZoBEf1Y/1do
+	 ztrDx78QzmPwL1mfMwn30HMfInSbGdApCXnpePGe3yORz8wzYrfMggIOOltz4GCiobA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oOvW/2Tk";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD6F606A322;
+	Sat,  5 Dec 2026 07:34:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOvW/2Tk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796456089;
+	b=dw2nxbKg8TxWq6AQFT00zU/zwB7/xljj0/wLhafM1V6OlX2JaDi8GWnq3/pGOF1y21Sc
+	 3OkSMCWo4Lm8nFhPbfSYrIrbTj6xu9BnlPNI2xZ5unFJlv/nnD5xH/H4vrtWjlXkiwD5d
+	 cvJfBvjPyKY9UuLPzpX4rmafDhhyaqPvypUo4prUl1II1wO9Z7xa2vJEglRBrftNydBrw
+	 57f/Sh2YGZh/vxWFTKMTTUKCCkVC47QyHb/c3ohcslrFpfHIG/4a9MOefBLfOwv6yIYOf
+	 11fJQyuE1fbAt0hXpYg+ZPAn//B+sfrSV9OujytJEi+KCFVtTl9GyVImENZ8BaTQaiw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796456089;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mKaXGpKQlE06WW54wmNJLqXXaGw2uTrI6HiigvS1X7w=;
+	b=HWh9DTwMSRDdwHb8bCa4du6vvzOJy829UGo/aC+lRI4wg8shAYYlDs+Q3p6be0PRD44m
+	 Iqvb9no3Uhy8mTSlq9pbzTHsQ/3W4sfikxrVVz5QrI0kD3NbnxXwcTjQKDQRe/dogc/Xv
+	 1n8crO+R7mgOy28BSL/YYM+BXHETihuF4eOtMzm3MwO66e8AL7WVyh+/g+lWc7yIuLFIM
+	 1KQO4GJV5hO4GS69lFZMY9oOzv5ZtoXxh5qqiKOmXgwxtVwqYY9n83rhCemOxsRw7rlwy
+	 8BnM6y8PywFyDjXMWQGjCfqA75kS0CBnHjQeew9Vyt0ISXLOBBTsp4EfT1RyU993PPg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 906AD606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 07:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 906AD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsI2iqbG
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f05bc71e01so11557885ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 23:34:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796456084; x=1797060884; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VQJmxEsBZWhEJA9/XxL+VmnS7Ukr8DB7KV7UyihykII=;
-        b=jsI2iqbG4IOU3c895kRDZIYR6vMV8NI2cIlIEc/iHVhdkG5cWjKrcNc7fC4PVNok1h
-         qO9aWjR9HG3mc6E9r/dEBNavxq6UPBhQUIPUDMYC4jRR8ugVp9+it9wUa7zp6PPhnFw4
-         oqnNG9N1+KlidUsk9sUaRdWbi2iNkYErxg+WiGpcitC+aNwGgqNJN1WkBokZcHcen6NU
-         ZXodbit2pjvBLTxCG4RUKPX4Lii+tbRjXeevsDU2+R5Zd4v+iFEMP3L5vhEqX4/aQazr
-         x66kGIHZri5I3EgGxRuvU07KfgYPGjs4f/EFMx308X5fvBYlCF++0bpQsKKwoi1qiWAz
-         +baA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796456084; x=1797060884;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VQJmxEsBZWhEJA9/XxL+VmnS7Ukr8DB7KV7UyihykII=;
-        b=FG/ndSMyj1uJvftKKZGDRY+MJ/YbJIPnW2VM6GzOx3k8FU8XJ4QdxtmLvStOiIfI3x
-         prE4ePX3m5KxVnhxFPLFuJBATfCqPMutZ+8WWzWrmTYBWXo3ZQ7kNlXhcI/hFMq/ACDc
-         JUSY6DmzbFlBJClYXgH5/yKC7t71ScjA3uhSJDrnmSWfnFiptAqhcFKVF9AX6DzkmsGt
-         2zXqwY2CjFoNcEg0Qn203piT6S7gYkxunoEYhyQ/UMovrUgS96RRoCy05KlSRHce153Q
-         un3IddoZBuWf1UNyzBG80miXsBV2qGcQeE2hriFY8v4xxzOV0MCXL/EcjHSsfqCmeTf4
-         mRTA==
-X-Forwarded-Encrypted: i=1; AL+hErH+38DASdZ6/ptlmzxOBF42vaqjAX3h4L990bLJcQYAylfsOtvYBfw8EsAFbWWeOoZ0IE3paCQi1VWQ5Xc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJLstkC5aAvxSjHt14hxg1c6oQQQH6MAF10jmeOoXNoGNYjYGt
-	yItS0q2m6Ik/MSasHoMdbSdNQ4GXadAf9aLKaljXY/uuXdECr3+fUpv7
-X-Gm-Gg: AZFdTZcqxtTkqQADRVLAFa6WAW5f8k3Rn3+YnbIEt4jrYkSu7WUOM+6KgY+g8zJc6xm
-	kosQBpoQstaIa+tetCDLwzNvT62vpO1NdJQ2dVclbRcZEJKlxvmh5IqgCtYUyOvR9gCdrUVTEJ0
-	JP72rONSUdWVfJu09mb1VLyh4Wtor5m+aM2q65cIaRPIkj5NsOhF/BJUoUE/z5wwtYEo1cZLETs
-	NJ/LVW07cHfJC5jEK9ZSYJDD/RLROuZpUtCZ6n6j5Ll8LgB/FfqAYJrOhCedsfjq99GelUsG0ql
-	tnqADGO+8Xnm69h0kBvXu5dBbCD9tKUFm790xAI6g2BQZUMxkizEIbXvpEWYxEy7u6WSJnRO08t
-	xkRGw5IReXDBvu4MSxvvKKdrTH3X2m0ZtMFxMfd+Xu/5p+xKnnKRmADN8shpndpLs25RlWJvM7E
-	Gtn9NPnnYK5Kf88Q4zzx2jHa9Ryxs7XjL+kLhMOM1LHytXwMBL/qBNs6NJYTzFYtBOxbuvlxms0
-	IDEBGk06T5QB2VmPnYJ/1LlkbofXq+SIn4aCoWl3MXVLT++45jALjaDAYAo6Tgmc4GTDpWVleuR
-	Er+CecY=
-X-Received: by 2002:a17:90b:55c8:b0:3b0:92b2:2e74 with SMTP id 98e67ed59e1d1-3b5e064d8b5mr3517314a91.62.1796456083943;
-        Fri, 04 Dec 2026 23:34:43 -0800 (PST)
-Received: from localhost.localdomain ([125.81.164.105])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc37998sm7774054a91.10.2026.12.04.23.34.39
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 23:34:43 -0800 (PST)
-From: Jack Wang <163wangjack@gmail.com>
-To: vinicius.gomes@intel.com,
-	jhs@mojatatu.com,
-	xiyou.wangcong@gmail.com,
-	jiri@resnulli.us,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: horms@kernel.org,
-	victor@mojatatu.com,
-	mhm.dawod@gmail.com,
-	esalomatkina@ispras.ru,
-	andriy.shevchenko@linux.intel.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v5 2/2] net/sched: cbs: use atomic64_t for idleslope and sendslope
-Date: Sat,  5 Dec 2026 15:33:04 +0800
-Message-ID: <20261205073304.86227-3-163wangjack@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205073304.86227-1-163wangjack@gmail.com>
-References: <20261205073304.86227-1-163wangjack@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id DD1BE1F00A13;
+	Sat,  5 Dec 2026 07:34:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796456089;
+	bh=mKaXGpKQlE06WW54wmNJLqXXaGw2uTrI6HiigvS1X7w=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=oOvW/2Tk9rcLUMlvIqAJC9u6N/tVBswrBPhnqKXOy7jvuvSeQhnm/O+KnMq+bshnr
+	 JaACL78GtiNlthVOUBzesn4sUvsfFl8UHQUJhLYrP2xyooVoRQLL1vklc9TQirz66/
+	 oWONqTwRS4B0DMSHMJnjiVN4Gv53z5fbkg3Bqr12NdaOr4850RcTbM4VTFfAVraznx
+	 KrToujaXDL2H4KoDKy89VQceITTpayRtb/mflYjaGfccHSOPJilIFyyprWtq02oWCJ
+	 r1JeU/hVU2kQWLYQdkyO2s9exm/oQUJgp/LiDo2nGEmSm9NO13etegjCkK5/QAn6MY
+	 clT1mktioDKQg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6CED5501F1;
+	Sat,  5 Dec 2026 07:34:48 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 10:34:47 +0300
+Subject: [PATCH v8 1/3] dt-bindings: rtc: Add Cortina Systems CS7542 RTC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,87 +82,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-b4-cs7542-rtc-v8-1-b3ee34c6cac8@gmail.com>
+References: <20261205-b4-cs7542-rtc-v8-0-b3ee34c6cac8@gmail.com>
+In-Reply-To: <20261205-b4-cs7542-rtc-v8-0-b3ee34c6cac8@gmail.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796456087; l=1801;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=CBYnw+ri14QKq+zM9m7ntb+EdpkEpptrPaCWKN6GUOs=;
+ b=PbtCzFZjOjXyvmwedhlDosTfE+HsNy9SFW94VbFewC9kJMELqBisPrHtbjkznheHju5A8hka1
+ 9gKATOxcgdVCjfyFCdx+1OXoQZuMdQisR/TBGDzUWVaVVPHCtLdJDIL
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-q->idleslope and q->sendslope are s64 written locklessly in
-cbs_change() and read concurrently in cbs_dequeue_soft() and cbs_dump().
-On 32-bit kernels, plain 64-bit accesses can tear, especially for
-negative sendslope values.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Convert both fields to atomic64_t, matching q->port_rate.
+Describe the RTC register block and its optional alarm and periodic
+interrupt lines. The initial driver supports the calendar without
+requiring those interrupts.
 
-Fixes: 8eb54a421a62 ("net_sched: sch_cbs: implement lockless cbs_dump()")
-Signed-off-by: Jack Wang <163wangjack@gmail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- net/sched/sch_cbs.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ .../bindings/rtc/cortina,cs7542-rtc.yaml           | 48 ++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
-diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
-index cb14500a1f7c..27d08ce07ecf 100644
---- a/net/sched/sch_cbs.c
-+++ b/net/sched/sch_cbs.c
-@@ -75,8 +75,8 @@ struct cbs_sched_data {
- 	s64 credits; /* in bytes */
- 	s32 locredit; /* in bytes */
- 	s32 hicredit; /* in bytes */
--	s64 sendslope; /* in bytes/s */
--	s64 idleslope; /* in bytes/s */
-+	atomic64_t sendslope; /* in bytes/s */
-+	atomic64_t idleslope; /* in bytes/s */
- 	struct qdisc_watchdog watchdog;
- 	int (*enqueue)(struct sk_buff *skb, struct Qdisc *sch,
- 		       struct sk_buff **to_free);
-@@ -188,7 +188,9 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
- 		return NULL;
- 	}
- 	if (q->credits < 0) {
--		credits = timediff_to_credits(now - q->last, q->idleslope);
-+		s64 idleslope = atomic64_read(&q->idleslope);
+diff --git a/Documentation/devicetree/bindings/rtc/cortina,cs7542-rtc.yaml b/Documentation/devicetree/bindings/rtc/cortina,cs7542-rtc.yaml
+new file mode 100644
+index 0000000000..5caabb2080
+--- /dev/null
++++ b/Documentation/devicetree/bindings/rtc/cortina,cs7542-rtc.yaml
+@@ -0,0 +1,48 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/rtc/cortina,cs7542-rtc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+		credits = timediff_to_credits(now - q->last, idleslope);
- 
- 		credits = q->credits + credits;
- 		q->credits = min_t(s64, credits, q->hicredit);
-@@ -196,7 +198,7 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
- 		if (q->credits < 0) {
- 			s64 delay;
- 
--			delay = delay_from_credits(q->credits, q->idleslope);
-+			delay = delay_from_credits(q->credits, idleslope);
- 			qdisc_watchdog_schedule_ns(&q->watchdog, now + delay);
- 
- 			q->last = now;
-@@ -213,7 +215,7 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
- 	/* As sendslope is a negative number, this will decrease the
- 	 * amount of q->credits.
- 	 */
--	credits = credits_from_len(len, q->sendslope,
-+	credits = credits_from_len(len, atomic64_read(&q->sendslope),
- 				   atomic64_read(&q->port_rate));
- 	credits += q->credits;
- 
-@@ -405,8 +407,8 @@ static int cbs_change(struct Qdisc *sch, struct nlattr *opt,
- 	/* Everything went OK, save the parameters used. */
- 	WRITE_ONCE(q->hicredit, qopt->hicredit);
- 	WRITE_ONCE(q->locredit, qopt->locredit);
--	WRITE_ONCE(q->idleslope, qopt->idleslope * (s64)BYTES_PER_KBIT);
--	WRITE_ONCE(q->sendslope, qopt->sendslope * (s64)BYTES_PER_KBIT);
-+	atomic64_set(&q->idleslope, qopt->idleslope * (s64)BYTES_PER_KBIT);
-+	atomic64_set(&q->sendslope, qopt->sendslope * (s64)BYTES_PER_KBIT);
- 	WRITE_ONCE(q->offload, qopt->offload);
- 
- 	return 0;
-@@ -475,8 +477,8 @@ static int cbs_dump(struct Qdisc *sch, struct sk_buff *skb)
- 
- 	opt.hicredit = READ_ONCE(q->hicredit);
- 	opt.locredit = READ_ONCE(q->locredit);
--	opt.sendslope = div64_s64(READ_ONCE(q->sendslope), (s64)BYTES_PER_KBIT);
--	opt.idleslope = div64_s64(READ_ONCE(q->idleslope), (s64)BYTES_PER_KBIT);
-+	opt.sendslope = div64_s64(atomic64_read(&q->sendslope), (s64)BYTES_PER_KBIT);
-+	opt.idleslope = div64_s64(atomic64_read(&q->idleslope), (s64)BYTES_PER_KBIT);
- 	opt.offload = READ_ONCE(q->offload);
- 
- 	if (nla_put(skb, TCA_CBS_PARMS, sizeof(opt), &opt))
++title: Cortina Systems CS7542 real-time clock
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++allOf:
++  - $ref: rtc.yaml#
++
++properties:
++  compatible:
++    const: cortina,cs7542-rtc
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    items:
++      - description: Alarm interrupt
++      - description: Periodic interrupt
++
++  interrupt-names:
++    items:
++      - const: alarm
++      - const: periodic
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    rtc@f4920000 {
++        compatible = "cortina,cs7542-rtc";
++        reg = <0xf4920000 0x50>;
++        interrupts = <GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "alarm", "periodic";
++    };
+
 -- 
 2.53.0
+
 
