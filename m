@@ -1,71 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796461130;
-	b=xMSq4qYANntygzLtr7M7Ypq+pLUcmzOYgSztfjuwlyIdmn1y9awE5gQnTC2W1dGcE9Ha
-	 Fw1sYwARwdESAb9vLzAhPW/yMbwZXa/8E0TzSIcg0pUzj3O2fm48VKHX30T44zg8VpVpT
-	 PsVTO/XYDgu7lNKfcUVex/juVa/w6KmRd1NS1wRgOLVe1yPUkYarGY0GQAut5zT1iYQ0I
-	 jw+DGoLCV0tJTlX1KH+TROcExjQuc/Q3hgi9YIpPLO7Amd5QebFLUbTeo0ZquMv7MEa43
-	 RAHgHM/frztr4dxreTiFEyayb5sHCvQs2M5w5AESoJ0SGlundrDO8iRHgINOx/3Fpbg==
+	t=1796461159;
+	b=tYvR5GSfWaQrK4xldMIV7sDswEjMryUokTqVPCHJWT19FB4nEFQHZ4HPHLfTicTcOJD4
+	 iaFaRJZK6WnteWihDwl4IjjNbBtZskqrUG+GIjlo4oVizMyLGD5a9Nj7net5xHIXA9Jau
+	 1EjXAQxvEsjtkx2ME1s8CQjCYEyDGm44blDmiapim43tb+1xt3yyQc2PUrZafun8wyNzv
+	 Yyvocu4q0bUa82OoCFk6ao5ouEAJNPtmLrgGBCWlw2r1O+1H3NnzDO50QDeGu8Tvycl0x
+	 ayLdVZJh1Cj+Hr2Uuiq2IgndelLqHJkj+Y0D/mPTC9IeZ5u3Ch17Su7Oui0xQpLGvqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796461130;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:Sender:
-	 X-CM-SenderInfo;
-	bh=6rngEAvw+6snxrBxk62ZMY45mXV3i7SMOLc3ke9vnvQ=;
-	b=j8zQRf7xVp8UApL7hd/r8TxJU80egSpeuBzvKngqn0BUF7zi1cDoN1R9W5Dh13gN/mVC
-	 eOjsQD72/FnSty8EPL1zxNA4mLnLv/NRyd5AVxEgXoaUCnz1kiNGJ3zrmiGN1lbv+oU5p
-	 B3wuJOC7znZo8w0RULAsnQXT9mUQaBvuzAo/1l+GCrIAmEWJkmwpz1rF+65/G2WEki1Gw
-	 OsxrSsuTnNAiFT9IR4J4NqBHrrEZwrdYeAz3UbjWtFrPrfok5WTN7wrKQJAiSjMXiWP5M
-	 6lsKsYpmQA3fudUlkwPbt0gr8+16GwEyFeNPDzpSjO9Jy1yS93jGtR5JmbeHq7xamNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796461159;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=agcXenA3WQkAklD3Y3bzBipOip2lPc+pJDXXsMiPiik=;
+	b=4QbOKgwlwBLcvv95A4r9neHY/0xEUc8F7rtig4YONKEH57uZyX3V9xOyvgBeCY+M+CBH
+	 6QApt5VlxcK0K2yUv4LXVfCzO/xP+IF3BODaEHCFQh+QSDNEETWHqvLvU389hC5PpO+dt
+	 TcCuUX/TGprovbl0r4j7whvChdG/LQ7ogAw9+NJsIagYA/Hut+kTYr5w9bkqUo102YzTo
+	 pSMJNEwGlvZPnK6zbKagOamP6DOyEVW741uZOQ3CxcF1eEJs+/uD420/KGwlT+BFowU0e
+	 lxDsmVZYQdrc13/W0ID67h6uH9vLehFZ5Md/BvQFmdWUuEejHWGLRocWR1U3MpxILbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=xiaomi.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="Fa/bBoEq";
-	arc=none smtp.remote-ip=117.135.210.9
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.78.233
+Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE15606A330;
-	Sat,  5 Dec 2026 08:58:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEE15606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=xiaomi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Fa/bBoEq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=6rngEAvw+6snxrBxk62ZMY45mXV3i7SMOLc3ke9vnvQ=;
-	b=Fa/bBoEq39IN/f1jg5otHbBpGCdoCTVBxVBMbigavUR+77TRrad8LNBrS4nXNi
-	J3EglRb8bWpYn/7Zrgw/rFHi55mKEQdsS3I3Gpw+vM0qEDS0ILHzO/UYAOf70JxU
-	zkb7oc/lKmFecXb8rXW7xSB9Z6oyeRwtzhhtf0GdtAYGY=
-Received: from nzzhao-ThinkCentre-M760t.mioffice.cn (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCkvCgD3X_wK0hNrFmXgEg--.34645S2;
-	Sat, 05 Dec 2026 16:57:47 +0800 (CST)
-From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Barry Song <baohua@kernel.org>,
-	Brian Geffon <bgeffon@google.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Richard Chang <richardycc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Xueyuan Chen <xueyuan.chen21@gmail.com>,
-	Xueyuan Chen <xueyuan.chen@vivo.com>,
-	Nanzhe Zhao <nzzhao@126.com>,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [RFC PATCH 0/4] zsmalloc: replace shrinker with deferred compaction
-Date: Sat,  5 Dec 2026 16:57:45 +0800
-Message-ID: <20261205085745.12736-1-zhaonanzhe@xiaomi.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axI4Om3xVmMSG9R7@google.com>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org> <axI4Om3xVmMSG9R7@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 505E8606A322;
+	Sat,  5 Dec 2026 08:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 505E8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout2.hostsharing.net (Postfix) with ESMTPS id 0FEEC10610;
+	Sat, 05 Dec 2026 09:59:17 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id ECD68602D623; Sat,  5 Dec 2026 09:59:16 +0100 (CET)
+Date: Sat, 5 Dec 2026 09:59:16 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	Alexander Graf <graf@amazon.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+	Josh Hilke <jrhilke@google.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Vipin Sharma <vipinsh@google.com>
+Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
+ capability registers
+Message-ID: <axPSZBcskpnb6LxA@wunner.de>
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-3-dmatlack@google.com>
+ <axL-e_DkBm68Osg4@wunner.de>
+ <DNCC2J72O3PV.1QZM3C8BV4RFQ@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,73 +74,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCkvCgD3X_wK0hNrFmXgEg--.34645S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFWktFW3Xr4xtr15CFyxGrg_yoW5Jr18pr
-	Waqryqya98XF4xGr1UtF1xXF1fuFs7KF4Y9rn2yF4FyrW3CF1rtr17KFWUJFyUXws3X34F
-	qFZ8XwnxAFn0qaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRm2N_UUUUU=
-Sender: nzzhao@126.com
-X-CM-SenderInfo: xq22xtbr6rjloofrz/xtbBsQtWJmsT0gu98gAA3k
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNCC2J72O3PV.1QZM3C8BV4RFQ@google.com>
 
->	pages_to_free = zs_pool_can_compact(pool);
->	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
->		goto backoff;
-...
->backoff:
->	if (shift < ZS_COMPACT_MAX_DEFER_SHIFT)
->		WRITE_ONCE(pool->compact_defer_shift, shift + 1);
+On Fri, Dec 04, 2026 at 03:22:45PM -0800, David Matlack wrote:
+> On Fri Dec 4, 2026 at 9:55 AM PST, Lukas Wunner wrote:
+> > On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
+> >> +/**
+> >> + * pci_write_saved_cap_word - change the saved value of a 16-bit register
+> >> + * @dev: the PCI device
+> >> + * @off: offset of the register in configuration space
+> >> + * @val: value to save
+> >> + */
+> >> +void pci_write_saved_cap_word(struct pci_dev *dev, unsigned int off, u16 val)
+> >
+> > Another naming issue:  "write" sounds like something is written to
+> > config space.  You're actually updating the saved config store.
+> >
+> > Same for pci_read_saved_cap_word().  Maybe "store" / "retrieve"?
+> 
+> How about get/set?
+> 
+> I'd like to avoid "retrieve" since patch 17 already uses it for Live
+> Update, where it means something else
+> (pci_liveupdate_retrieve_saved_state()).
 
-Is increasing the delay every time the threshold is not met a bit too
-aggressive?
-
-I tested this on Pixel 6 with a shorter workload. Sampling the wasted memory
-(mem_used_total - compr_data_size) time series, the dynamic delay (5s-80s)
-gave a median waste of ~33 MB and P90 of ~127 MB (P99 ~217 MB). With a fixed
-5s delay, the median stayed at ~18 MB with a P90 of ~47 MB (P99 ~109 MB), and
-with 1s it was ~15 MB with a P90 of ~31 MB.
-
-What happened was that in about 62% of the executions, the work ran when pool
-fragmentation was still below the 5% threshold, taking the backoff branch.
-Because so many checks found the pool below threshold, the delay quickly
-climbed to the 80s ceiling (about a quarter of all queues were at 40s-80s).
-As a result of staying at 80s, waste above 100 MB lingered for 15.4% of the
-run time on average (ranging 9% to 27%, lasting 14-71s). By contrast, under
-fixed 5s waste above 100 MB only lasted 1.1% of the time (2-3s episodes), and
-under 1s it was 0.3%.
-
-Looking at the queueing side:
-
->static void maybe_schedule_compact(struct zs_pool *pool,
->				   struct size_class *class)
->{
->	if (!READ_ONCE(pool->compact_threshold))
->		return;
->	if (delayed_work_pending(&pool->compact_work))
->		return;
->	if (!zs_class_can_compact(class))
->		return;
->
->	delay = ZS_COMPACT_DELAY << READ_ONCE(pool->compact_defer_shift);
->	queue_delayed_work(system_dfl_long_wq, &pool->compact_work, delay);
->}
-
-Could we also check the pool fragmentation threshold at queue time before
-queueing the work, and only queue when the threshold is reached?
-
-In our data, about 75% of the works were queued when pool-wide fragmentation
-was actually below 5%. Under active churn, zs_class_can_compact(class) almost
-always passes for some class. These premature queues are the direct source
-of why the queued works repeatedly run, find the threshold not met, and
-rapidly push the delay to 80s.
-
-Perhaps we could consider a dual-watermark design? For example, check against
-a lower watermark at queue time to avoid scheduling premature work, and check
-against a higher watermark when the work runs before actually compacting.
-
-What do you think?
+get/set seems fine.  My thesaurus otherwise only lists "fetch" (for
+"retrieve") and "stash", "cache" (for "store") as viable alternatives.
 
 Thanks,
-Nanzhe
 
+Lukas
