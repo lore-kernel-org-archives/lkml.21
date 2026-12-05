@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796432024;
-	b=wpvfs4uuFPHO8L2J0AmMTVIx2SBQMnUNRToex9+PqPEHt75NLhCeJgpiXqP0/fVHKQNj
-	 Qdv9IfD6n7w66R8w81UoP9cxQSwwJyG129aaS9fhDYXVwDNcRixZ09xI1MSIQzyydrzbl
-	 B8lRH0qp176IhTu1kISUsuJJ99qmepvyZoEm7FWjfYSmTpBbCK3I11+IP/50sE6PRsyUZ
-	 RjyfHOeiqrxQYu0DRogt8t/xoXCfJUvFOuo9WWSJrrRSfHhKyYXEmDkQHdlV2KGtE9zo7
-	 Y/jUPkQ3fATz3Uwf+5UHLkWH0ixN2v4/Q9lA6XZmFPEiZDUhGEmHayt/cFJ081mZb+A==
+	t=1796432029;
+	b=e565MzNaZja01n3legbOLrsOGVUPzjSbZqDOwpotLGpsZ6J0iWF2qZT9gulqWKk1AbXA
+	 teZKvXDqk9Sg/I3f/ANlqUrDO1QXPA5W5eFRU5jZJU0usF/eUkRew5JoPRmcIRj9XlAQR
+	 jRaE4cKsXKQql9/5ZZIZJlntdIEva7FNesJSO2y2q9nX7FHeWCLk3unniFhCj/OYgEZwp
+	 uVPittYNJemG59fDrLJxuDNPNCgI5sFhD7rI1Z0X+hd8v2oLrLxY+RQKOmLJPaT1gVO/J
+	 ePLPSP61X9lusa75O8iyXjLxOOo2j2A0TOzr5UAx+grf/s8PJjogSYOU0WDXFGCnRhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432029;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=EEpuhPmB2ryyHKjjfBM6PKBn5O5B5Ccbv95m6mo1zD8=;
-	b=fSxd2+0AJj+L49hX3BimqOxej1wLhVOq6MfykVHg6XdCFxw88wD221ONcps7ozSHyNa1
-	 ycgMYdzpHVMcgP0xLOqh9rscmvL5fvCC2EsvMNChgPle9p2fC3MdLe6292vLzg5PUZF5Q
-	 ap7UG9x/M/aK1c1RqvuvMWGEDq3c2FoTJiCHUUgAjcJmyApZgFnFtvHzgDG2w0MlYaRVc
-	 YFzxRMNOzhmKvW9xhOJCipMM/FYJZ5KRRuCxSd4pAWHRTb4fnXaAWSaa6yFzAxU7mPOl7
-	 LltBErD7zvzfWeI3ID2I5vg9hqz0UETI8LyEA5GNnQuVp4rU6djOanmu75ubGjKDIyQ==
+	bh=y0gaEvferKQJh871nOt7/H1lddKgksCnZwfhpVj9038=;
+	b=0h45F0lvp1eRJcvInS9do+uu52RcWbAUdgabddoq3ZrkzLRKOaQbGVHmxhI5gb6v7ue9
+	 dt6CQ+/BC2R0WEOol8tnIroYjnOPB1fHHx4IgP0e+Z5o6+PW3NHIEApxmhmAcHI5xbb4l
+	 pJAWgqUNupJLRrq+6fIZdpZVbAw0rqEiOibxlcv1qODAIsJu10ksM5Ncdkgd/m3DLtXEa
+	 wYmoVuG5QLqTcqv3HxuaTt+RchYqdjAAquDXCDnIoqo0HfAbxrRmwi8i3M00pVwAv5eQo
+	 ocCbeCReMmDZ7EzwMkVyYqTHfE1Enx9Fa+o6y5wVkPuoOAaTKjTlh1rZLotT44NEGew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,22 +24,21 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CDE4606A68E;
-	Sat,  5 Dec 2026 00:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CDE4606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D5D60A2636;
+	Sat,  5 Dec 2026 00:53:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75D5D60A2636
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Sat, 5 Dec
- 2026 08:53:34 +0800
+ 2026 08:53:35 +0800
 Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Sat, 5 Dec 2026 08:53:34 +0800
+ Transport; Sat, 5 Dec 2026 08:53:35 +0800
 From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Sat, 5 Dec 2026 08:53:34 +0800
-Subject: [PATCH v8 02/10] EDAC/aspeed: Replace regmap with direct register
- access
+Date: Sat, 5 Dec 2026 08:53:41 +0800
+Subject: [PATCH v8 09/10] EDAC/aspeed: Add AST2700 support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,7 +50,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261205-edac-v8-2-8a27981a6053@aspeedtech.com>
+Message-ID: <20261205-edac-v8-9-8a27981a6053@aspeedtech.com>
 References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
 In-Reply-To: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
 To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
@@ -63,231 +62,150 @@ CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
 	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=7332;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=4676;
  i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=ztzbOg0rYLrkRDbfHEjdFN7DSXgX/UTE2vIudHQ2fZ8=;
- b=zx97nMHTM2XzsQfhXaP53ZzRpJV2Ev7RufkJJQMqBqCOgctNBxFqEQKL0kcLLI+ePzn5Mh+es
- Gr0UgcoV3VuBA1r/OU6C8cj23a2wahAyTWiAWBcLv2JZbJKBzE22DoQ
+ bh=J1bCRQgN5ccNBBbFV8OqUpLJBJfKqEo6f+d9zq0XQSA=;
+ b=WhghplDI1izlrsrctVV+Yzu5qSJfFO/SBGJEXRgWgtQS6v0c3FRFjhytbN4qWOLofGq7Glg9P
+ aZvayzNEmv8BT8cw6t78MhMFPptmo9yXYJhZdEpxd4oTP0oA8t+r6R5
 X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
  pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-The regmap doesn't do anything the driver couldn't do itself: it has no
-cache, nothing else uses it, and the driver supplies its own read and
-write functions anyway.
+Add support for the memory controller in the Aspeed AST2700.
+
+When corrected and uncorrected errors are pending at the same time,
+give the failure address to the uncorrected ones, since they matter
+more.
+
+Unmask only the ECC interrupts and mask everything else, rather than
+trust whatever mask was left set, since the driver doesn't handle the
+other events on that line.
 
 Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
- drivers/edac/aspeed_edac.c | 99 ++++++++++++++++------------------------------
- 1 file changed, 33 insertions(+), 66 deletions(-)
+Tested on an AST2700 by injecting a correctable error with the memory
+controller's error injection; the failure address is above 4 GiB:
+
+  # mw 12c00000 1688a8a8; mw 12c00080 31
+  EDAC MC0: 1 CE on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x40ac10 offset:0xb10 grain:16 syndrome:0x0)
+---
+ drivers/edac/aspeed_edac.c | 80 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
 
 diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index 3a1dfe114d36..bedfea243ce7 100644
+index 4435820b2091..12c7d770afa6 100644
 --- a/drivers/edac/aspeed_edac.c
 +++ b/drivers/edac/aspeed_edac.c
-@@ -10,7 +10,7 @@
- #include <linux/module.h>
- #include <linux/of_address.h>
- #include <linux/platform_device.h>
--#include <linux/regmap.h>
-+#include <linux/spinlock.h>
- #include "edac_module.h"
+@@ -3,6 +3,7 @@
+  * Copyright 2018, 2019 Cisco Systems
+  */
  
- #define DRV_NAME "aspeed-edac"
-@@ -20,7 +20,6 @@
- #define ASPEED_MCR_INTR_CTRL   0x50 /* interrupt control/status register */
- #define ASPEED_MCR_ADDR_UNREC  0x58 /* address of first un-recoverable error */
- #define ASPEED_MCR_ADDR_REC    0x5c /* address of last recoverable error */
--#define ASPEED_MCR_LAST        ASPEED_MCR_ADDR_REC
- 
- #define ASPEED_MCR_PROT_PASSWD          0xfc600309
- #define ASPEED_MCR_CONF_DRAM_TYPE       BIT(4)
-@@ -31,58 +30,34 @@
++#include <linux/bitfield.h>
+ #include <linux/edac.h>
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+@@ -30,6 +31,22 @@
+ #define ASPEED_MCR_INTR_CTRL_CNT_UNREC  GENMASK(15, 12)
  #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
  
- struct driver_priv {
--	struct regmap *regmap;
-+	void __iomem *regs;
-+	/* serializes register updates */
-+	spinlock_t lock;
- 	int irq;
++#define AST2700_INT_STS			0x04
++#define AST2700_INT_CLR			0x08
++#define AST2700_INT_MASK		0x0c
++#define   AST2700_INT_ECC_RECOVERABLE	BIT(5)
++#define   AST2700_INT_ECC_UNRECOVERABLE	BIT(4)
++#define   AST2700_INT_ECC		(AST2700_INT_ECC_RECOVERABLE | \
++					 AST2700_INT_ECC_UNRECOVERABLE)
++#define   AST2700_INT_ALL		GENMASK(16, 0)
++#define AST2700_MCFG			0x10
++#define   AST2700_MCFG_ECC		BIT(6)
++#define   AST2700_MCFG_DRAM_TYPE	BIT(0) /* 0=DDR4, 1=DDR5 */
++#define AST2700_ECC_STS			0x78
++#define   AST2700_ECC_REC_CNT		GENMASK(15, 8)
++#define   AST2700_ECC_UNREC_CNT		GENMASK(7, 0)
++#define AST2700_ECC_FAIL_ADDR		0x7c
++
+ struct driver_priv;
+ 
+ struct aspeed_mc {
+@@ -198,6 +215,58 @@ static void ast2400_set_irq(struct driver_priv *priv, bool enable)
+ 			enable ? ASPEED_MCR_INTR_CTRL_ENABLE : 0);
+ }
+ 
++static irqreturn_t ast2700_irq_handler(int irq, void *arg)
++{
++	struct mem_ctl_info *mci = arg;
++	struct driver_priv *priv = mci->pvt_info;
++	u32 int_sts, ecc_sts, fail_addr;
++	u8 rec_cnt, un_rec_cnt;
++	phys_addr_t addr;
++
++	int_sts = readl(priv->regs + AST2700_INT_STS);
++	if (!(int_sts & AST2700_INT_ECC))
++		return IRQ_NONE;
++
++	ecc_sts = readl(priv->regs + AST2700_ECC_STS);
++	fail_addr = readl(priv->regs + AST2700_ECC_FAIL_ADDR);
++
++	/* clear only the ECC interrupts */
++	writel(int_sts & AST2700_INT_ECC, priv->regs + AST2700_INT_CLR);
++
++	rec_cnt = FIELD_GET(AST2700_ECC_REC_CNT, ecc_sts);
++	un_rec_cnt = FIELD_GET(AST2700_ECC_UNREC_CNT, ecc_sts);
++
++	/* the register holds address bits [35:4], in units of 16 bytes */
++	addr = (phys_addr_t)fail_addr << 4;
++
++	/*
++	 * Only the address of the latest failure is recorded, shared by both
++	 * error types. When both occurred, attribute it to the uncorrectable
++	 * errors and report the corrected ones without an address.
++	 */
++	if (un_rec_cnt) {
++		count_un_rec(mci, un_rec_cnt, addr, true);
++		count_rec(mci, rec_cnt, 0, false);
++	} else if (rec_cnt) {
++		count_rec(mci, rec_cnt, addr, true);
++	} else {
++		dev_dbg_ratelimited(mci->pdev, "received interrupt with no ECC counters set\n");
++	}
++
++	return IRQ_HANDLED;
++}
++
++static void ast2700_set_irq(struct driver_priv *priv, bool enable)
++{
++	u32 val = AST2700_INT_ALL;
++
++	/* interrupts are enabled by clearing their mask bits */
++	if (enable)
++		val &= ~AST2700_INT_ECC;
++
++	writel(val, priv->regs + AST2700_INT_MASK);
++}
++
+ static int config_irq(void *ctx, struct platform_device *pdev)
+ {
+ 	struct mem_ctl_info *mci = ctx;
+@@ -398,10 +467,21 @@ static const struct aspeed_mc ast2600_mc = {
+ 	.set_irq = ast2400_set_irq,
  };
  
--static int regmap_reg_write(void *context, unsigned int reg, unsigned int val)
-+static void mcr_update_bits(struct driver_priv *priv, u32 reg, u32 mask,
-+			    u32 val)
- {
--	void __iomem *regs = (void __iomem *)context;
-+	unsigned long flags;
-+	u32 tmp;
- 
--	/* enable write to MCR register set */
--	writel(ASPEED_MCR_PROT_PASSWD, regs + ASPEED_MCR_PROT);
-+	spin_lock_irqsave(&priv->lock, flags);
- 
--	writel(val, regs + reg);
-+	tmp = readl(priv->regs + reg);
-+	tmp = (tmp & ~mask) | (val & mask);
- 
--	/* disable write to MCR register set */
--	writel(~ASPEED_MCR_PROT_PASSWD, regs + ASPEED_MCR_PROT);
--
--	return 0;
--}
--
--static int regmap_reg_read(void *context, unsigned int reg, unsigned int *val)
--{
--	void __iomem *regs = (void __iomem *)context;
-+	/* enable write to MCR register set */
-+	writel(ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
- 
--	*val = readl(regs + reg);
-+	writel(tmp, priv->regs + reg);
- 
--	return 0;
--}
-+	/* disable write to MCR register set */
-+	writel(~ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
- 
--static bool regmap_is_volatile(struct device *dev, unsigned int reg)
--{
--	switch (reg) {
--	case ASPEED_MCR_PROT:
--	case ASPEED_MCR_INTR_CTRL:
--	case ASPEED_MCR_ADDR_UNREC:
--	case ASPEED_MCR_ADDR_REC:
--		return true;
--	default:
--		return false;
--	}
-+	spin_unlock_irqrestore(&priv->lock, flags);
- }
- 
--static const struct regmap_config aspeed_regmap_config = {
--	.reg_bits = 32,
--	.val_bits = 32,
--	.reg_stride = 4,
--	.max_register = ASPEED_MCR_LAST,
--	.reg_write = regmap_reg_write,
--	.reg_read = regmap_reg_read,
--	.volatile_reg = regmap_is_volatile,
--	.fast_io = true,
--};
--
- static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
- {
- 	struct csrow_info *csrow = mci->csrows[0];
-@@ -154,7 +129,7 @@ static irqreturn_t mcr_isr(int irq, void *arg)
- 	u32 reg50, reg5c, reg58;
- 	u8  rec_cnt, un_rec_cnt;
- 
--	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
-+	reg50 = readl(priv->regs + ASPEED_MCR_INTR_CTRL);
- 	dev_dbg(mci->pdev, "received edac interrupt w/ mcr register 50: 0x%x\n",
- 		reg50);
- 
-@@ -165,19 +140,18 @@ static irqreturn_t mcr_isr(int irq, void *arg)
- 	dev_dbg(mci->pdev, "%d recoverable interrupts and %d unrecoverable interrupts\n",
- 		rec_cnt, un_rec_cnt);
- 
--	regmap_read(priv->regmap, ASPEED_MCR_ADDR_UNREC, &reg58);
-+	reg58 = readl(priv->regs + ASPEED_MCR_ADDR_UNREC);
- 	un_rec_addr = reg58;
- 
--	regmap_read(priv->regmap, ASPEED_MCR_ADDR_REC, &reg5c);
-+	reg5c = readl(priv->regs + ASPEED_MCR_ADDR_REC);
- 	rec_addr = reg5c;
- 
- 	/* clear interrupt flags and error counters: */
--	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
--			   ASPEED_MCR_INTR_CTRL_CLEAR,
--			   ASPEED_MCR_INTR_CTRL_CLEAR);
-+	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL,
-+			ASPEED_MCR_INTR_CTRL_CLEAR, ASPEED_MCR_INTR_CTRL_CLEAR);
- 
--	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
--			   ASPEED_MCR_INTR_CTRL_CLEAR, 0);
-+	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL,
-+			ASPEED_MCR_INTR_CTRL_CLEAR, 0);
- 
- 	/* process recoverable and unrecoverable errors */
- 	count_rec(mci, rec_cnt, rec_addr);
-@@ -186,7 +160,7 @@ static irqreturn_t mcr_isr(int irq, void *arg)
- 	if (!rec_cnt && !un_rec_cnt)
- 		dev_dbg(mci->pdev, "received edac interrupt, but did not find any ECC counters\n");
- 
--	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
-+	reg50 = readl(priv->regs + ASPEED_MCR_INTR_CTRL);
- 	dev_dbg(mci->pdev, "edac interrupt handled. mcr reg 50 is now: 0x%x\n",
- 		reg50);
- 
-@@ -213,9 +187,8 @@ static int config_irq(void *ctx, struct platform_device *pdev)
- 	priv->irq = irq;
- 
- 	/* enable interrupts */
--	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
--			   ASPEED_MCR_INTR_CTRL_ENABLE,
--			   ASPEED_MCR_INTR_CTRL_ENABLE);
-+	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL, ASPEED_MCR_INTR_CTRL_ENABLE,
-+			ASPEED_MCR_INTR_CTRL_ENABLE);
- 
- 	return 0;
- }
-@@ -254,7 +227,7 @@ static int init_csrows(struct mem_ctl_info *mci)
- 	nr_pages = resource_size(&r) >> PAGE_SHIFT;
- 	csrow->last_page = csrow->first_page + nr_pages - 1;
- 
--	regmap_read(priv->regmap, ASPEED_MCR_CONF, &reg04);
-+	reg04 = readl(priv->regs + ASPEED_MCR_CONF);
- 	dram_type = (reg04 & ASPEED_MCR_CONF_DRAM_TYPE) ? MEM_DDR4 : MEM_DDR3;
- 
- 	dimm = csrow->channels[0]->dimm;
-@@ -271,11 +244,9 @@ static int init_csrows(struct mem_ctl_info *mci)
- 
- static int aspeed_probe(struct platform_device *pdev)
- {
--	struct device *dev = &pdev->dev;
- 	struct edac_mc_layer layers[2];
- 	struct driver_priv *priv;
- 	struct mem_ctl_info *mci;
--	struct regmap *regmap;
- 	void __iomem *regs;
- 	u32 reg04;
- 	int rc;
-@@ -284,13 +255,8 @@ static int aspeed_probe(struct platform_device *pdev)
- 	if (IS_ERR(regs))
- 		return PTR_ERR(regs);
- 
--	regmap = devm_regmap_init(dev, NULL, (__force void *)regs,
--				  &aspeed_regmap_config);
--	if (IS_ERR(regmap))
--		return PTR_ERR(regmap);
--
- 	/* bail out if ECC mode is not configured */
--	regmap_read(regmap, ASPEED_MCR_CONF, &reg04);
-+	reg04 = readl(regs + ASPEED_MCR_CONF);
- 	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
- 		dev_err(&pdev->dev, "ECC mode is not configured in u-boot\n");
- 		return -EPERM;
-@@ -311,7 +277,8 @@ static int aspeed_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	priv = mci->pvt_info;
--	priv->regmap = regmap;
-+	priv->regs = regs;
-+	spin_lock_init(&priv->lock);
- 
- 	mci->pdev = &pdev->dev;
- 	mci->mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4;
-@@ -360,8 +327,8 @@ static void aspeed_remove(struct platform_device *pdev)
- 	struct driver_priv *priv = mci->pvt_info;
- 
- 	/* disable interrupts */
--	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
--			   ASPEED_MCR_INTR_CTRL_ENABLE, 0);
-+	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL,
-+			ASPEED_MCR_INTR_CTRL_ENABLE, 0);
- 
- 	free_irq(priv->irq, mci);
++static const struct aspeed_mc ast2700_mc = {
++	.conf_reg = AST2700_MCFG,
++	.conf_ecc = AST2700_MCFG_ECC,
++	.conf_dram_type = AST2700_MCFG_DRAM_TYPE,
++	.dram_type = { MEM_DDR4, MEM_DDR5 },
++	.mtype_cap = MEM_FLAG_DDR4 | MEM_FLAG_DDR5,
++	.irq_handler = ast2700_irq_handler,
++	.set_irq = ast2700_set_irq,
++};
++
+ static const struct of_device_id aspeed_of_match[] = {
+ 	{ .compatible = "aspeed,ast2400-sdram-edac", .data = &ast2400_mc },
+ 	{ .compatible = "aspeed,ast2500-sdram-edac", .data = &ast2400_mc },
+ 	{ .compatible = "aspeed,ast2600-sdram-edac", .data = &ast2600_mc },
++	{ .compatible = "aspeed,ast2700-sdram-edac", .data = &ast2700_mc },
+ 	{},
+ };
  
 
 -- 
