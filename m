@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478637;
-	b=bsAobmBL+/MUh2GAYsfr8mc6dUDz3TeEnLuc5FLAXKIgKlZOI7+azbVWVUgrFt1D70+X
-	 RUVSR1ESf6DI868z1VdGo3eAFajgQ27LAKRNgPW6QYoSlRbh5dgOQ5Cl+71YGiBfEi0hE
-	 8sWLNERmL2o4csI0YR4DzkIqMo5CISVqWdEUJszGTqV9Igce4pKBwXab/xGeWfApGu9Vu
-	 i1tx/qD7kRhRU/gbKmwmwKP1NQDeMpemvqzHRYP0ujSZ11akBnN76rD0Of/E7z2Zgs0VF
-	 yXYLhsjRUBQzLkhlR4nxKOg+4lEU1tlnlFwohbxFeJK/IBr2M+u8YbsNSzgqUF+vvfg==
+	t=1796478677;
+	b=LoTMfHDSLN5+c+TK8zD1YfGn5FjRoae372gkEa3ki3wVW/0PIiRIbioS+UCkk4/P1VGC
+	 XjRNDhnT9UXjMhtZTFaW1WD8/fYVCEUvuyu5pTBAoyxjeamTNZAcMnfq1Wfz6RdQYA6Q+
+	 O2saePLGJFvXbc75jjyrIjk4flY1GrN5zYgK6REz77/26wxXu/Uz/H1w9O7HL7376L4kK
+	 QDtjyGqHawGYnVZjQKB8QjOB7qMoU6RGZaU4mYypkjxAsejwRGAPry30RUaqpsdDzktUN
+	 GNW6m9/7h3pTdoNbbp/6dfWKC9gTXh7DF/y7BwAorkQv8CDyNN0DzqNoNPpvGdJPhlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478637;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=V0cnas9PlDJllFZxsa+TqebJQSGnrKcQnVBlJWhvW/0=;
-	b=tI0wBR9gYGZ//CU1ighvrMZj4m2smxQV2LkwetPV4ib8y/QGJETt4gYu9gxzqTU/zv7I
-	 Y6TYEoppZ7QmceqjUIyL4pp/L6c4f19ZcEhQyhLL22EwV3aGLM60FHOtmGOd8qzvSk4MQ
-	 87HBH/KjxIIRpTN6THV6nQAa9+6a55y+JXEYt4FXKPs1qPI3b96u0kYAS73BqBLR9zT7z
-	 StuNVJumKlTmUPmgK8Ddx36DRVxuDktXxcrNes7IsLhb6nbnP00P4NqLhTmNPa555BMhV
-	 vM9sJmX2XVHHdmabrZHlXBsAo9ntZM1HyrnN08EcaifdA58iN7oT9jaMeq2GHNah2SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478677;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=pr4OJk+3F/60RRLEwA7tFGioy52HDZIkw4zDVh9A99w=;
+	b=xhcJ7MURgQgPmaPbE/C+sh83d5wvgvT/PZOxsZkvugS8jM/Q+X3+Tlz6iQrGel9xD3Ds
+	 LWWsNu7+FIOmjTXt39G00bfTbzuoRWL38Ev5WFCkbHL89wMRXZVqwsr34tMZTW0EMUb+i
+	 pMp/8D8e+Uv8bAPfXuNcPNWRmIkTQnPc6HUROvFEz7Lt4wVp9mR64jMcFUtkViPi3Yalm
+	 /WuyJGofZgKX/40vawRKqUGIFsGT3uCh4cnJSVda01A/8wBfkpdynJKOSXMofgC0yCWbE
+	 ZNhhMdk9XmmG7Js4e5KhRfJOQ0oTJUPVau94tFVvE1Dcd6MwCLfiRb6TqrZBmeY2kWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cwrjit8k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="Em8Os5R/";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F157606A32F;
-	Sat,  5 Dec 2026 13:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3DD8606A322;
+	Sat,  5 Dec 2026 13:51:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3DD8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cwrjit8k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6D731F0092B;
-	Sat,  5 Dec 2026 13:50:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478636;
-	bh=V0cnas9PlDJllFZxsa+TqebJQSGnrKcQnVBlJWhvW/0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Cwrjit8kfxcMCP9raXYxdqXzKft1o46KY5+x5HF3TCzHOaz6TnIHTS2c22qEHfgZW
-	 4lDJaLJ0GoVaHnhnhTaxDSaekW6EH63rWw7t8x5D1ak5dFnYiukV0nO5Ue2s1oXwLQ
-	 wC9PnG722vZOpJsTgOOVKp2EATUtal3LL5DcvLOEH/p2nusT5UEd9547wjSS/ddSev
-	 YGRrb07Y0K1JQbDmtxNV3WlVLLKGPQRu1+5eyqJdPk1m/Xqge4G6JIGqqGuIvIocdX
-	 L1yfwhZUoqjXXLkBMwLDlcnRAM/gu6VMlTACfs6WActfKGH8oXvURnHW6yF46gvkdF
-	 /8DDUnVunGDeg==
-Message-ID: <052844e8-00d0-4d30-94e1-1ac3109e3e9f@kernel.org>
-Date: Sat, 5 Dec 2026 14:50:12 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Em8Os5R/
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fd618d32;
+	Sat, 5 Dec 2026 21:51:03 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: justin.tee@broadcom.com
+Cc: paul.ely@broadcom.com,
+	james.bottomley@hansenpartnership.com,
+	mkp@kernel.org,
+	jsmart2021@gmail.com,
+	dick.kennedy@broadcom.com,
+	hare@suse.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scsi: lpfc: Fix potential target context leaks on setup failure
+Date: Sat,  5 Dec 2026 21:51:00 +0800
+Message-ID: <20261205135100.2442902-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,76 +59,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH V6 3/3] arm64: dts: qcom: monaco-evk: Add SDHCI support
- for eMMC via overlay
-To: Monish Chunara <monish.chunara@oss.qualcomm.com>, andersson@kernel.org,
- dmitry.baryshkov@oss.qualcomm.com, konradybcio@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, mani@kernel.org
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, sarthak.garg@oss.qualcomm.com,
- pradeep.pragallapati@oss.qualcomm.com, nitin.rawat@oss.qualcomm.com,
- shiraz.hashim@oss.qualcomm.com,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-References: <20261105101955.3732723-1-monish.chunara@oss.qualcomm.com>
- <20261105101955.3732723-4-monish.chunara@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261105101955.3732723-4-monish.chunara@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa24678fa5e03a1kunm67cb3af08eaec
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTk1PVkhDQkNKTRhMHUhOTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=Em8Os5R/vDXOkBvHCjuEHX7tJwESjPnoSEX0gf9uQBEwYQIMsyu69VJbfsG6xFp3weoE8HUxaQbw2/eF8Piw6ZDtZoWmxAxgOwx2SF0Zt3EbcFVXl4tnuOZaFf0T23Nh97CgspbolBinWakHjg0E3+V4bKdFeDBXhasN8/C17hc=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=pr4OJk+3F/60RRLEwA7tFGioy52HDZIkw4zDVh9A99w=;
+	h=date:mime-version:subject:message-id:from;
 
-On 05/11/2026 11:19, Monish Chunara wrote:
-> Enable the SDHCI controller for eMMC functionality on the Monaco EVK
-> using a device tree overlay.
+Target context setup can fail after publishing earlier contexts. Its
+caller returns without unwinding them. The cleanup helper also frees
+each context payload without freeing its containing context buffer.
 
-But why? Why would eMMC be an overlay? Memory is soldered, attached to
-the board, not pluggable.
+Run context cleanup on setup failure and release each context buffer.
 
-This looks like pushing downstream overlay approach to upstream.
+This issue was found by our static analysis tool under development.
 
-Best regards,
-Krzysztof
+Fixes: 6c621a2229b0 ("scsi: lpfc: Separate NVMET RQ buffer posting from IO resources SGL/iocbq/context")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/scsi/lpfc/lpfc_nvmet.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/scsi/lpfc/lpfc_nvmet.c b/drivers/scsi/lpfc/lpfc_nvmet.c
+index 72f3f6f9444d..5a747905c8cf 100644
+--- a/drivers/scsi/lpfc/lpfc_nvmet.c
++++ b/drivers/scsi/lpfc/lpfc_nvmet.c
+@@ -1460,6 +1460,7 @@ __lpfc_nvmet_clean_io_for_cpu(struct lpfc_hba *phba,
+ 
+ 		lpfc_sli_release_iocbq(phba, ctx_buf->iocbq);
+ 		kfree(ctx_buf->context);
++		kfree(ctx_buf);
+ 	}
+ 	spin_unlock_irqrestore(&infop->nvmet_ctx_list_lock, flags);
+ }
+@@ -1652,8 +1653,10 @@ lpfc_nvmet_create_targetport(struct lpfc_hba *phba)
+ 		return 0;
+ 
+ 	error = lpfc_nvmet_setup_io_context(phba);
+-	if (error)
++	if (error) {
++		lpfc_nvmet_cleanup_io_context(phba);
+ 		return error;
++	}
+ 
+ 	memset(&pinfo, 0, sizeof(struct nvmet_fc_port_info));
+ 	pinfo.node_name = wwn_to_u64(vport->fc_nodename.u.wwn);
+
+base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
