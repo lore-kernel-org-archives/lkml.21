@@ -1,97 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796459485;
-	b=r6pT1P0Bn0Aca32NORfSI8Uaf6Itg00Hoj6/Rkx5OF+o+WjzmeijEMTQ2cy8MsWtA5Um
-	 GjgGho6UupeMyORHRi1QdpUUSfqiJnnaoT8AaxdL6NNF3iGif6EbpHPdkn/STauv1P9Ng
-	 nS/vX5edep1UdIpGdmt+HBW+zX9Yu0nq++5oM1mOhYy3LMcDYZrygxA6Y8VrMOr2sscOO
-	 gEILfrWN7txPva0oiun9/4vGw9nXilri9aFTPgo/ZVpDc7MytvSkfQOg4TEL/4tok7pxN
-	 D3VDAba3xoRFU2Znk3y8abSBtkJz9+IMjZjLHBxKW19ThIh3eQE3q7RrwTXbhnPbF6g==
+	t=1796459504;
+	b=dn//uWYqQWSprOKMxNfIDCQrRNTXtQIKadbI6gWV2VOjZ767HP6IwXPikYORMDgXU0dq
+	 WbBwAfkl6uTQVjMjT9onV8w8srd3+rvGwiigyWXxm5f4QlypNuYlTRSYLUeMPsLKZLKwv
+	 tTnzd2fL8Y4k/FG4zvD61Oe3O50g7F/WXy9OKb1ZP6B8HUKGYlcdM9jgqbcjrJCVAi14L
+	 CAOtaJYhmsIPVCGCc2jwJgHdW9gE/vK69vPXJnfIl0ju6WDzkVYvBMiPPcoDxYwno1fX1
+	 agNMXNPBTjfbatZxb5ZpkgCrZ2CnCc0A3Rb1zAJac+bi6IKLXNPFB8PZia8fpt6W9bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796459485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796459504;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5VYtERQnlqR6z0RfgEBN3eiSddueMFHwx7JIcHZ/34Q=;
-	b=iAqb4YvQIGnahAJHSnQYEY/dtj95oJfDHo0xOXCXvv10kII5iOeH71LYLiBKTaTyHKXI
-	 QEOYfjHLFKVLe1cCfnAb9EorvjB+aevcwVF5uZHJNB/lEFJg3smnYJfojzjSRPNYr1baP
-	 yQWFcv+nRxGtmENUKcanSN00dEGu3yu4nwsP0dqI4YUw6UPchK9eMmeLcCGdnPKx9z0pA
-	 Bcqw5EqMLWHtzOZpB5zpbBowS9PuO1fvPtjXu9bycSM3mKnLHySPyptETNACgEinbJnef
-	 CUE21oHtctvcwOkliN4JDOYEQIM+9IvaOyTdxL4dxQIyrF95LrumYthQEm5mwuKw3dA==
+	bh=q/N9OrmiVMedrHAL2Kckfqb+/mmgQoE7JTEV90AwDJE=;
+	b=rpY2QVy+sdK8qCVhg/1EGqeor2jZIOAs2OMt91thPB5aGVlrrQV6vGERk/f/fBQ1GK33
+	 LxM4ky5mv5DygFZ+EIKMIwC7EtQAGuVV82hcXt99e5EGdsTz+gNh/skFwuh85nHf7zEVE
+	 /+4TUoYtcUgVweRgkCm4TzriB67B4Y2W+/v4PmHGoODrTbilgIo+/lieI7Qs1Mj0n1ZT5
+	 ew522+b7V6lG08whV7j6sxIrVuXciNpR4DJ6AkRa8j+S4+XhCC2nmOMSzGonfY0Ekciss
+	 liMAEgjRBFOgUh7mlNpW/noMUqcYLLfMhmM8Q7dZK3EHh6IxZ3H+k98gK7s2GRZkPsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pHvu8FGJ;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZAAE+x6b;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD544606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:31:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD544606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B3D5606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:31:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B3D5606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pHvu8FGJ
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38431138772so2454247eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:31:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZAAE+x6b
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1967769c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:31:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796459484; x=1797064284; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796459502; x=1797064302; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5VYtERQnlqR6z0RfgEBN3eiSddueMFHwx7JIcHZ/34Q=;
-        b=pHvu8FGJAnF4rPrYl7X03RayuP44GB0Nc6xGxd5Dd7lCFLAWPr+S7lhv2DrzzDQ12h
-         sht10t8La+7SYG0QVy0htt9ugjLnur+3Gd6Ta0mEo9FoPjnOGMDtt8KhwgsYYvlqCQIi
-         4pYMwtyxFsi7em4bZvsRUmp4aNSwLqGHwrieVDtZtYvgwqQ2mlM6iaf1go1OBhQ/Wl+S
-         ptQC2BSHkSIrDhnSPtSkdb3ibnP3DUFletBeeBh835q8/jelIR/lhH39T7rRAsmVrQeS
-         4bdHAfRLK+suEIyRRMiFoEXaCkNgsIR4/k+kIagI0+9KqaeTr5AZNZ53mbWIYrpfnUFg
-         H1yQ==
+        bh=q/N9OrmiVMedrHAL2Kckfqb+/mmgQoE7JTEV90AwDJE=;
+        b=ZAAE+x6bgaaMK/zNuZS/zio8vAvDmfxIb8U6kuKwaI9us8/4o+dFlHJYJhiCo41g4b
+         3YMiYwpRcblHZ4zFLW/BoMbbaPZG/rPRHx7DE7XyGBMQ8sFGivPRtm2Vfcq29xGaRxpJ
+         O/N/mRyzFE1YvvZSdjwosjfoUIJCB9R5q8AxZBoitVGSLA5HRNXIlkJdlUq+N0nssgix
+         8ITAPhRsxWlihILmMHXm0y8GCAEk9W+8TEE4v3ZeAlpCWJZnt3cflcOgI2hjzcM/mFSr
+         BPRn/fQgy0yi6iiQUt6ubKalZnd0pdwMZSGZhCV7pZpuXJchq4zJFfqp1uyaqIHRVKT4
+         rdmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796459484; x=1797064284;
+        d=1e100.net; s=20260707; t=1796459502; x=1797064302;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5VYtERQnlqR6z0RfgEBN3eiSddueMFHwx7JIcHZ/34Q=;
-        b=GYUbe8tnbf9vbz38x8ju7PMHI3JjnrRMFlI9oLQ2QxrT13UI0Nz3//df+EmFguvMAQ
-         v543368tlGtJalgHhob9swL36d8+8EwNksWp/GKPf59tBMNLqrhqliXOsOpu/4yJe3/n
-         fGifZlrxQipBWhBn1V1PvuTVK+Ysd11BYyVr/FKLhxPXSHE5iQnh1n+hc0JgFrTQ1W6E
-         VpODCyIaUhy+Re+k7A24ZgvpZ/PVgI2bpjaDJKJaRqcLM/vNAf/2eazxZpF+yTiRuwr9
-         ndvVPt1JGMSbYhYxexUJL0Q0G94DjZiG3b8LCqOWuqweHbronBqUqZv3fzXyJ3MBe/3/
-         +u1g==
-X-Forwarded-Encrypted: i=1; AL+hErHU8mo4KwA8ZSJhwj+UTGvoqzMuN5DEtEwCYSqYRZ+V5HlhZqrOdT0eOxbzGBMoe/TJB0vJBtl0ISoLYKQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGUWjNc1NMs2oTWz9Dp743WS+T5pPc/WLK+1lQK2Bfz3HptMp3
-	BJyzIQ9lbsNjapQzWkEu0BKQtpbpmC7mhGc3bMtofhpHc96wp0pGsmPE
-X-Gm-Gg: AZFdTZeON3TJCbJWI93YS/on5j2ISf2d/rr2BLaP5G9gM8tT/0yOzwn+vNXGTo7C7xJ
-	AcoPJBpYjzR56nZ2OMSXNAszfI5OeacKCkMKUjo5Fot+D93R8rcSDB5fQepojXyPWtgiydKSkBy
-	gaQagNjd3wWBZ6dM596/NUR5a//QieuAcdqUsmXrVnQlrsX2o0REzdMnlhy63pFvIktJqEg4sN+
-	1xxpFay5i9lDM13oMyUbCFVYRK0KmYjgeBUqNVjk6IgWtzwDTkB/86aoPpHAkhW2K3ziIQ0RoCL
-	Hau2B1XGw1VkqLXi5UgLNpHDy/qB5sbZyOqMSuYyE9stl4hxSvoTWI3IkUggIjY0AEsktCDT2gG
-	9S29i7KKz0ynjylXaDXcdAhSXF3LSBWlbrZoTul9k2BhQNvH4NEXaPQecRQI/yHviC1JblUYYQX
-	Uu3VQCpFaZIWmWdfEnXZlneXHKBuGxOydNmTm/RF2kcETxFV7jz5d+UYGd+i/mG9v3lE9ac1wSZ
-	D8L3MtBpdG7NleV6svclbRLksXziMIpQbQ90Xfq4fn6+Jyik+ikXpRLMdwT2qlirv14W2BZVig6
-	z1YLNLtl+ufDu/FslYKw7492JvGUQmF5H1VrdX656YtVf7ID0CjWWnW49Qzd4amNUQAOmKAdW4s
-	h6e+niE4VvBP6eQ==
-X-Received: by 2002:a05:693c:87c7:10b0:386:a217:aade with SMTP id 5a478bee46e88-387521e272emr4423907eec.29.1796459483557;
-        Sat, 05 Dec 2026 00:31:23 -0800 (PST)
+        bh=q/N9OrmiVMedrHAL2Kckfqb+/mmgQoE7JTEV90AwDJE=;
+        b=szdKMGyDGc2GB4jSeaGcihwvhDFPWSu+h5aG9XusgCDzBGynr9scvoC6GUzZ9LyETI
+         VJ3QLT4JLaZ44hJ3+7sq8IHlN1XFgtrnDttuOdp85zHdEtpm5CsofbjfqUlz6uRlxvnh
+         rUrDWLstxV1ZEzkJI7cjIm6zq8OYyVOPXkwX3cqgQii+4AZvzpAdIKfCKgcNES4gtVOV
+         3gZ014s0kOPy1W0yS8RAq96vhL234OP65RHzizdaUWYAiHycSd58or1iMW5dm+RaEjxy
+         Zak4uavdVJ0BqDzPCjyx5BDNFPbhrIhbb0H8atdPkvuN7fHcWAtdesyoXF+eqhGknuQy
+         uY2A==
+X-Forwarded-Encrypted: i=1; AL+hErFfxhIP/OjKXwpnHyhAgx28fvyWT1ztrDzrwQwvsinukYxJlwnPkJKcN58UEveavrbSfgSIM2gWqgOrw4M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8M71ftQH09t9HB7bZuVx1vZDfjHFmPxTraVsXSz1MHi6ZCHjZo
+	ERxhDzUY37+uZdA92hCPBr0qfkSlgIQB4HDqHTPA957lCOQSAdDhx2jX
+X-Gm-Gg: AZFdTZcLS8qfhgfMq4G/adzFOGScVODN9Dlz2JALbqEwxT3Lc4x7M3KaylNMcJeBHLo
+	fpANXL38Sc3nPVvEvn8UH3e6tg9aWoPQEdggZ8cj4F8weUdogUSHYQWPqZlB4UFUa0yhi2dMfDs
+	BeO8HOIx/rWtri9qE2XIXZupc84hlJu0Z7fd9AmwebmH+u2ndOpwHSD4vJz49i2aG8qM5oYl2s3
+	uyX1djC5LaFRMDRJfWO0bWmGNR5LXPd2AzxzEoLSVt4WBy5iIDlDWhX1OUmI//NMzJsgwGxdj0b
+	4Gr8MLx6LolbfQ95DXvHTHHTg6RyRsCE6Z5iQob5UGj8C8bR2mykibz0T6FPBOkt/v/lsbF5Nx5
+	d+sPj/KM2vplyphRX2zjlufCj1AFJRPPA8bfW19nmCOnOPHLDhtaXQe6r/Qu5s88Oc4AgTDIwCJ
+	UYDp9ZnyeMEmyQdgLyVPJFOfMwgu9bLARcFcE88TgNEfbuG1Av6nWDdttSKhLz+e8/j26ar5soN
+	RKS3kYibCG+u6bgjiurACD7EJzaH4zd32ui5s16DyQMDAzy26EYzAs7hIKkDaW37TyDGQuLuKnQ
+	KxB2oe5RkBuoFq2cDwnRxc7yNm9rfe8zSZHe+OXcBWd0ugCRL0nbucjZFsRJ47UnSng=
+X-Received: by 2002:a05:701a:c9e2:20b0:1b5:bcb7:2176 with SMTP id a92af1059eb24-1b5d70de060mr4015327c88.16.1796459502433;
+        Sat, 05 Dec 2026 00:31:42 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm18908053eec.21.2026.12.05.00.31.22
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm18912369eec.21.2026.12.05.00.31.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:31:23 -0800 (PST)
+        Sat, 05 Dec 2026 00:31:42 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Heiko Stuebner <heiko@sntech.de>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
+	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] clk: rockchip: Do not gate rk3066 PLLs when the GRF regmap is missing
-Date: Sat,  5 Dec 2026 00:31:17 -0800
-Message-Id: <20261205083117.2603316-1-praneethb2002@gmail.com>
+Subject: [PATCH v2] crypto: bcm - Reject requests with too many fragments
+Date: Sat,  5 Dec 2026 00:31:38 -0800
+Message-Id: <20261205083138.2603704-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -104,44 +99,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The rockchip,grf property of the RK3188, RK3288 and RK3368 CRU nodes is
-optional in the DT bindings. When it is absent,
-syscon_regmap_lookup_by_phandle() stores an error pointer in ctx->grf.
-For rk3066-type PLLs the registration code then selects the no-rate ops.
-Those ops still install the .enable callback.
-rockchip_rk3066_pll_enable() calls rockchip_pll_wait_lock(), which
-passes the error pointer to regmap_read_poll_timeout(). All in-tree DTs
-set the property, so this needs an out-of-tree DT.
+The skcipher, ahash and aead request handlers count the mailbox
+scatterlist entries in u8 variables. They add the number of entries in the
+request scatterlists to these counts. A request with 255 or more entries
+makes a count wrap. The sg create helpers then allocate a short mailbox
+scatterlist from the wrapped count. spu_msg_sg_add() still adds one entry
+per request entry and writes past the end of the allocation.
 
-The lock bit lives in the GRF. Without it there is no way to know when a
-PLL is locked after power up. So do not power these PLLs up or down at
-all. Add ops with only .recalc_rate and .is_enabled and select them when
-the GRF is missing. The PLL then stays in the state the bootloader left
-it in. The set_rate path that also uses the GRF was already excluded.
+Such requests are easy to make. A large AEAD request with one entry per
+page, or an AF_ALG request built with splice from many small pieces, has
+enough entries.
 
-rockchip_pll_wait_lock() used to be reached only from the set_rate and
-init callbacks, which are not installed when the GRF is missing. Commit
-9be83448951a ("clk: rockchip: add pll_wait_lock for pll_enable") added
-the call in the enable path.
+Count the fragments in u32 variables and fail requests with -EINVAL when a
+count does not fit the u8 parameter of the sg create helpers.
+spu_aead_rx_sg_create() adds one more entry itself when the GCM or CCM
+response needs a pad buffer, so it also fails when that entry would wrap
+its count. A request with a wrapped count never worked, so no working
+request is rejected.
 
 This was found by an LLM-based audit that checks code against the rules
 stated in kernel comments.
 
-Fixes: 9be83448951a ("clk: rockchip: add pll_wait_lock for pll_enable")
+Fixes: 9d12ba86f818 ("crypto: brcm - Add Broadcom SPU driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
 
 Notes:
     Changes in v2:
-    - Reworked. v1 returned 0 from rockchip_pll_wait_lock() when the GRF is
-      missing, so a PLL could be used before it locked again after a
-      re-enable (Sashiko). v2 installs no enable, disable or rate callbacks
-      without the GRF, so Linux never gates these PLLs. Fixes now names
-      9be83448951a. The changelog has the right function name and says the
-      property is optional in the bindings.
+    - Fixed an off-by-one that Sashiko found. spu_aead_rx_sg_create() adds
+      one entry for the GCM/CCM pad after the caller's check, so a count of
+      255 still wrapped to 0. The helper now checks before it adds the
+      entry.
     
-    v1: https://lore.kernel.org/all/20261205064016.2525825-1-praneethb2002@gmail.com/
+    v1: https://lore.kernel.org/all/20261205064109.2526623-1-praneethb2002@gmail.com/
     
     This was found by an LLM-based audit, part of research at UCSB SecLab.
     An LLM turned a kernel comment into a rule, and three LLM votes checked
@@ -155,50 +146,108 @@ Notes:
     clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
     reproducer. I do not have this hardware.
 
- drivers/clk/rockchip/clk-pll.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ drivers/crypto/bcm/cipher.c | 30 ++++++++++++++++++++++++------
+ 1 file changed, 24 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/clk/rockchip/clk-pll.c b/drivers/clk/rockchip/clk-pll.c
-index d371c66800df..5f60516b2791 100644
---- a/drivers/clk/rockchip/clk-pll.c
-+++ b/drivers/clk/rockchip/clk-pll.c
-@@ -86,8 +86,7 @@ static int rockchip_pll_determine_rate(struct clk_hw *hw,
+diff --git a/drivers/crypto/bcm/cipher.c b/drivers/crypto/bcm/cipher.c
+index 8c3e9525c134..35a95682a6a5 100644
+--- a/drivers/crypto/bcm/cipher.c
++++ b/drivers/crypto/bcm/cipher.c
+@@ -315,8 +315,8 @@ static int handle_skcipher_req(struct iproc_reqctx_s *rctx)
+ 	struct brcm_message *mssg;	/* mailbox message */
  
- /*
-  * Wait for the pll to reach the locked state.
-- * The calling set_rate function is responsible for making sure the
-- * grf regmap is available.
-+ * The caller is responsible for making sure the grf regmap is available.
-  */
- static int rockchip_pll_wait_lock(struct rockchip_clk_pll *pll)
- {
-@@ -575,6 +574,15 @@ static const struct clk_ops rockchip_rk3066_pll_clk_norate_ops = {
- 	.is_enabled = rockchip_rk3066_pll_is_enabled,
- };
+ 	/* number of entries in src and dst sg in mailbox message. */
+-	u8 rx_frag_num = 2;	/* response header and STATUS */
+-	u8 tx_frag_num = 1;	/* request header */
++	u32 rx_frag_num = 2;	/* response header and STATUS */
++	u32 tx_frag_num = 1;	/* request header */
  
-+/*
-+ * Without the GRF the lock bit cannot be read, so the PLL is left as the
-+ * bootloader set it: it is never powered down, powered up or reprogrammed.
-+ */
-+static const struct clk_ops rockchip_rk3066_pll_clk_nogrf_ops = {
-+	.recalc_rate = rockchip_rk3066_pll_recalc_rate,
-+	.is_enabled = rockchip_rk3066_pll_is_enabled,
-+};
+ 	flow_log("%s\n", __func__);
+ 
+@@ -435,6 +435,10 @@ static int handle_skcipher_req(struct iproc_reqctx_s *rctx)
+ 	    spu->spu_xts_tweak_in_payload())
+ 		rx_frag_num++;	/* extra sg to insert tweak */
+ 
++	/* The sg create helpers take the fragment counts as a u8 */
++	if (rx_frag_num > U8_MAX)
++		return -EINVAL;
 +
- static const struct clk_ops rockchip_rk3066_pll_clk_ops = {
- 	.recalc_rate = rockchip_rk3066_pll_recalc_rate,
- 	.determine_rate = rockchip_pll_determine_rate,
-@@ -1161,7 +1169,9 @@ struct clk *rockchip_clk_register_pll(struct rockchip_clk_provider *ctx,
- 			init.ops = &rockchip_rk3036_pll_clk_ops;
- 		break;
- 	case pll_rk3066:
--		if (!pll->rate_table || IS_ERR(ctx->grf))
-+		if (IS_ERR(ctx->grf))
-+			init.ops = &rockchip_rk3066_pll_clk_nogrf_ops;
-+		else if (!pll->rate_table)
- 			init.ops = &rockchip_rk3066_pll_clk_norate_ops;
- 		else
- 			init.ops = &rockchip_rk3066_pll_clk_ops;
+ 	err = spu_skcipher_rx_sg_create(mssg, rctx, rx_frag_num, chunksize,
+ 					  stat_pad_len);
+ 	if (err)
+@@ -449,6 +453,9 @@ static int handle_skcipher_req(struct iproc_reqctx_s *rctx)
+ 	    spu->spu_xts_tweak_in_payload())
+ 		tx_frag_num++;	/* extra sg to insert tweak */
+ 
++	if (tx_frag_num > U8_MAX)
++		return -EINVAL;
++
+ 	err = spu_skcipher_tx_sg_create(mssg, rctx, tx_frag_num, chunksize,
+ 					  pad_len);
+ 	if (err)
+@@ -686,7 +693,7 @@ static int handle_ahash_req(struct iproc_reqctx_s *rctx)
+ 	 * rx always includes a buffer to catch digest and STATUS.
+ 	 */
+ 	u8 rx_frag_num = 3;
+-	u8 tx_frag_num = 1;
++	u32 tx_frag_num = 1;
+ 
+ 	flow_log("total_todo %u, total_sent %u\n",
+ 		 rctx->total_todo, rctx->total_sent);
+@@ -868,6 +875,9 @@ static int handle_ahash_req(struct iproc_reqctx_s *rctx)
+ 	tx_frag_num += rctx->src_nents;
+ 	if (spu->spu_tx_status_len())
+ 		tx_frag_num++;
++	/* The sg create helper takes the fragment count as a u8 */
++	if (tx_frag_num > U8_MAX)
++		return -EINVAL;
+ 	err = spu_ahash_tx_sg_create(mssg, rctx, tx_frag_num, spu_hdr_len,
+ 				     local_nbuf, new_data_len, pad_len);
+ 	if (err)
+@@ -1069,9 +1079,12 @@ static int spu_aead_rx_sg_create(struct brcm_message *mssg,
+ 							 resp_len +
+ 							 data_padlen);
+ 
+-	if (data_padlen)
++	if (data_padlen) {
+ 		/* have to catch gcm pad in separate buffer */
++		if (rx_frag_num == U8_MAX)
++			return -EINVAL;
+ 		rx_frag_num++;
++	}
+ 
+ 	mssg->spu.dst = kmalloc_objs(struct scatterlist, rx_frag_num, rctx->gfp);
+ 	if (!mssg->spu.dst)
+@@ -1275,8 +1288,8 @@ static int handle_aead_req(struct iproc_reqctx_s *rctx)
+ 
+ 	/* number of entries in src and dst sg. Always includes SPU msg header.
+ 	 */
+-	u8 rx_frag_num = 2;	/* and STATUS */
+-	u8 tx_frag_num = 1;
++	u32 rx_frag_num = 2;	/* and STATUS */
++	u32 tx_frag_num = 1;
+ 
+ 	/* doing the whole thing at once */
+ 	chunksize = rctx->total_todo;
+@@ -1486,6 +1499,9 @@ static int handle_aead_req(struct iproc_reqctx_s *rctx)
+ 			rx_frag_num -= rctx->dst_nents;
+ 	}
+ 
++	/* The sg create helpers take the fragment counts as a u8 */
++	if (rx_frag_num > U8_MAX)
++		return -EINVAL;
+ 	err = spu_aead_rx_sg_create(mssg, req, rctx, rx_frag_num,
+ 				    aead_parms.assoc_size,
+ 				    aead_parms.ret_iv_len, resp_len, digestsize,
+@@ -1502,6 +1518,8 @@ static int handle_aead_req(struct iproc_reqctx_s *rctx)
+ 		tx_frag_num++;
+ 	if (spu->spu_tx_status_len())
+ 		tx_frag_num++;
++	if (tx_frag_num > U8_MAX)
++		return -EINVAL;
+ 	err = spu_aead_tx_sg_create(mssg, rctx, tx_frag_num, spu_hdr_len,
+ 				    rctx->assoc, aead_parms.assoc_size,
+ 				    assoc_nents, aead_parms.iv_len, chunksize,
 
 base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
