@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508728;
-	b=WtGUcYPqOo9lyU8vEgu+cgwOWq7bePeya+LHqCtMCADBfkd6P1lqHD1b8VzF/p+jPAjY
-	 i3AhwRMJx3koV0WdlF6oAoFU/Ju507I0qrdkw7SkGq+/n8eD5qByLVHJ4FsxTCFfA0Y5n
-	 /rl7NMzSqypiSLo5pkjywAf3Q7NXKBlDPFRVVF7lbA0QzzdsFNiHolymQ/EXYcQaT3s52
-	 gQop9LNWXParydqNrktAiXa9BlwCxqnYVM3Kmd10ZoPhtZUGBpYOf2Ja4U92nt0Khy/xb
-	 qBZMa+jQ+tMm2AeoArAfOVuUh80mEjWnKPQN2TTEdUQce/b1Fy46PhNd6EgtuOBu/GQ==
+	t=1796508777;
+	b=lD+ekq/ywS0YfcgioTqndc7XD7GA3eoC7T3iMBfoB4uXN/Y3EhucS/94I4dhiuqPv6Dm
+	 YFJzydnqwT/HSOUXzjC3BeWGGxINYWR/PFpjMrGpXjLJEeX+2BrKDnGsiqeJyu7Nq1cdP
+	 6nUxJ3jjrGjOS4xGlSuNzkV585IGy+xi27xq0JvdD6ztNHiY7UZezbW9Aw0CxMPRhxBDH
+	 pfQ33R2hDzxLuo41zFPlBU+CZo37B26PafQo1Hq/76ciiLuN9Pg+gbPO9wugdswDmeiq6
+	 Z+AL5FHiMvU8OBjKcdDKrfAnUsFuzUhkZ5kaB2dqPL0vGoaYD/draDR3yO/YzWpdGGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508728;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IstnoRHserOWcVsZnb68+U+r4TdEOxFiW9H1rXeVYqs=;
-	b=mxoAyVgGFFDZTNkaxIZZ5jxCMSdy26dzR2V6lMaOHVXRBcumM+tb0EhpNPHgHl0xVZJN
-	 stl05wen/KvQW2NR/tskeNpPKoKSXXhnRq6ikA0+eoHPYtDhOm6NHubqhKGOzqq4zZ0UF
-	 gJ28KIs8enTxX3xF3+rGy+WizQKb3paoi/Eq3cE8+QX3VM1SV0FBOZ2fqtTfHHjDaZarM
-	 TOiVP+5A72//NHal65864wARJ6D3QqQGm6EvqmB7q9rEmWbL/UzBr4pEIqzafciwtnQFh
-	 gtk1Fz2GRJ+VJiRwFAcuzO09t2W1HJR8Jw23s2960b9gxhMSbfLhXRHk7BFSwf7qB4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508777;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=M3tgH/6M6zLPrmrWQJFrjGlq6o3BfKjzyGsTM8a/0bg=;
+	b=ETAck4oooR+VAWqnPwF9POIVI3LWBXOSqbqgHHDSXqnTgQmXy5+k5m0WYG4hx9x+e1U1
+	 UH9yeroxWPBbhK/CqJhG5KHzvbAO0Xa+za8WEZJjSHGyilDAL3mlmmBhrateULtUKNzn6
+	 0azq1uLNWGSJy/WfLMemnkUpz2qKj0SppMviHV2JYFBpZGSaaFGKGuGAnym91n/znX/Ei
+	 pj+tvLzGB4Lz0oTLdcxrk07R5SgmZO2TceCSiUJ4ihGNa24JRu3pyUep1hqtZVabpK0c2
+	 BwAmVUmEXhCtAFpr3/a0ktJk/Pw3opLDB6XDIWlo1htzRBgKYkNYbJD/7KDjhYes35w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Od3s36bm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDAEPGVF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E82F606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:12:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DF7606A322;
+	Sat,  5 Dec 2026 22:12:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Od3s36bm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F0491F00A13
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:12:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDAEPGVF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643C41F0092B;
+	Sat,  5 Dec 2026 22:12:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796508728;
-	bh=IstnoRHserOWcVsZnb68+U+r4TdEOxFiW9H1rXeVYqs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Od3s36bmdAOeC/t8CslfsUu4WiVNoAXEQGXA25rg6GFROpfhdWI/aCLdAXJG8BOj2
-	 2akhcOUhxaOY9/WqITYNjcpQMh510o/2sdFW7hugZCS/lY0/6DWFt5jwlgZ3qKqIb8
-	 YmM96q6A74a6FHyvxU6GiyMGpEx4b1kul0HiW/60a4mdrzT/LYhzqNT4Wv4cBMwyH+
-	 ZSmCIYYnzSXUwLCU4mOoy+qO+KvXGV6B9plQ7exep1Iyj8CVCs2XAemO7xgZJ0p3DP
-	 WwWnS6mdc6vm06z2xMPfBbV6PqkXtGwyWL6xWfZ9IVlRSSRibCr1r718Q9r18zpATs
-	 pmHSmd+WW3Kcg==
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c365b3a5f2so1308226e87.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 14:12:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFoEKoj7Ahk/imJ2Lyx/IkIBrcFxldTC9peZlgKCbukzh6sZTefump9rr0CF+vaOX2pHNDkx7B+33sjboU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIXO+bZf80M7ccvqwvuDWaK6J4ls1wxS9o7ED0Ef2WU5hLaOVK
-	2Shc03TyVfxH7SqK7jI37Itl+z2zVG/b80DPlqDqbicMm9i81liQdqSkVVdXIq6jtmi0N7pMHm3
-	DwGvFnntkYMKbuwXEbusHlsBsxJO5Ftk=
-X-Received: by 2002:a05:6512:3994:b0:5c1:ac34:5c26 with SMTP id
- 2adb3069b0e04-5c3861ca3b8mr1298096e87.59.1796508726921; Sat, 05 Dec 2026
- 14:12:06 -0800 (PST)
+	s=k20260515; t=1796508777;
+	bh=M3tgH/6M6zLPrmrWQJFrjGlq6o3BfKjzyGsTM8a/0bg=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=gDAEPGVFV9r1KVC1R9EM5EKS8Ra7luHYo0hscl75XAJvvnT4Y5S+UIiwNXDOM5c8d
+	 yLcqm1XC0br2UL3Gxqgn8/3UIxyzzC8EZycwpflmxvpQMaIQVWgmFP7Rrp5/9dGl2S
+	 WGyGV/FXo/EhVRDvIU4d2vvrCPhWvawYoDcE4yE8WuXhlpvWbC7D+WYwNUI5COODk9
+	 zLFCo1VEWcTZdYz6PceUDuiqsO+bSPXVcDTAtQMWac1aiE1X8qdhaa9QuY0oHF9Gjy
+	 sjSuVKgs2e9ar3qZeCUImCUA5fWcP3kWEKyGCJrWTXEYJteXOZBj6egzlgZfQYKmh4
+	 ZV5yo5kB5jENw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59CAB3808236;
+	Sat,  5 Dec 2026 22:12:57 +0000 (UTC)
+Subject: Re: [GIT PULL] smb client fixes for 7.4-rc6
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <7ac8f1dc929e80e0f9bdfcd89f71559d@manguebit.org>
+References: <7ac8f1dc929e80e0f9bdfcd89f71559d@manguebit.org>
+X-PR-Tracked-List-Id: <linux-cifs.vger.kernel.org>
+X-PR-Tracked-Message-Id: <7ac8f1dc929e80e0f9bdfcd89f71559d@manguebit.org>
+X-PR-Tracked-Remote: https://git.manguebit.org/linux.git cifs-fixes-7.4-rc6
+X-PR-Tracked-Commit-Id: 9b62aa64ed00237526f4ac67358d742e192c7a00
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 0fbf78feb38a18c9eb49f67ad3d3095d11c46295
+Message-Id: <179650877601.2372425.13392988895270152690.pr-tracker-bot@kernel.org>
+Date: Sat, 05 Dec 2026 22:12:56 +0000
+To: Paulo Alcantara <pc@manguebit.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,35 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-0-81d35c9ba246@gmail.com>
- <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-5-81d35c9ba246@gmail.com>
-In-Reply-To: <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-5-81d35c9ba246@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 5 Dec 2026 23:11:52 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=C7qZhWJRsdDiPWGKJms=x4jr-D2P4boNUdyuu75J7Ng@mail.gmail.com>
-X-Gm-Features: Aa3M54pLOnj0vIRwxdkYnsuI-VZFCs5I-sWsRb2jFXif8WXzE4v-8VIerKKryiM
-Message-ID: <CAD++jL=C7qZhWJRsdDiPWGKJms=x4jr-D2P4boNUdyuu75J7Ng@mail.gmail.com>
-Subject: Re: [PATCH v3 5/5] pinctrl: upboard: add device id INTC1055 &
- INTC1057 & INTC105E based UP boards support
-To: Gary Wang <is0124@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Thomas Richard <thomas.richard@bootlin.com>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Daniele Cleri <danielecleri@aaeon.eu>, 
-	JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
-	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 4:10=E2=80=AFPM Gary Wang <is0124@gmail.com> wrote:
+The pull request you sent on Sat, 05 Dec 2026 15:56:46 -0300:
 
-> Add support "UP Xtreme ARL","UP Xtreme i14","UP Squared Pro 7000",
-> "UP Squared i12","UP 7000" and I2C/PWM/UART/SPI pins mapping data.
->
-> Signed-off-by: Gary Wang <is0124@gmail.com>
+> https://git.manguebit.org/linux.git cifs-fixes-7.4-rc6
 
-This is in series with Intel patches so I hope Andy can pick this one
-too.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/0fbf78feb38a18c9eb49f67ad3d3095d11c46295
 
-Yours,
-Linus Walleij
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
