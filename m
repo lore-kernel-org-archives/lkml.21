@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796494158;
-	b=wbLbOWKpHNgpikN1ws9P0JB/YXsnh8CrSD09sasYclwEv1QGHfVMccrkbUz0UN7iVRz5
-	 ExQeR1xM9eg6HcklIFtyqGyGTYlGcoMA6UmWGXZzN/3BHaTOiL4Cc7pwmHFQP5h3ze/dG
-	 lB1t18FFeMce/TCqR2xLsdCC3FpcuNI5KLGlGylEqNGDl6KomW0LLilthmMJcVYNiS/ly
-	 yl4wH1xI3IytGA42RTiQHhttbeLr0IBuivvCxWnWpkqucfmDhxyAvKKbVbn3iDk6OmpZm
-	 9MpLnfDVmRYISE0RwFGU8cZcmZCtlABiAH+06sFGmF3DNw6Po1JffI+s4P+/r6O82vQ==
+	b=f21iew63gBFznX0s/CjsECO8zHqXilr1JNNZ7RO3PKltPEhjFKZ1YgJodsL46SRFVHEZ
+	 2fCraoQPgTqQ2wO7p2bKyR0uvw+KUsTX3vojQGDp8m2MBWKdVpZ0EkABYiKI04I/q61lV
+	 GUJkG882ENjEPLvvopQpjFXuPb+hQa9aalDLauIc+wyVSayncZe8ocwvZlLMrJxDDY5G8
+	 PjFTzFaw8fqUi9y2wg/m7hUQhEh+tgL3/jI0ySmrTdmhHyGfC3IDLCdwFW+zu232hmowt
+	 Rd+19y9V7j+BbUosTM6nqRsZQ3CACvt4dcy3PB3aYX7jNCkKKLglidDsFcLdfiuiI+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796494158;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aXAOc9lq4OSt+fuHfFT2hYCch8fOIzA0zNeG0KMeidY=;
-	b=opyalC5jwsGOFDPT1iQzzZeM90xsxgI5o0XbjqSjydpJmOFXl209bFZgCA5kdeFFLAGW
-	 vW8p+DEdO9ESERKBjX8il18cbvkGvFaXrS+PCVllMp1FFNYeBEmI5gjpsr9bw2yL1rwpd
-	 lj41vh7pd9mKEePWyYltM6U5X0GI9Bk32z6SBEDa+DrA4LshGSUTf06pKt1LciEMEjHP7
-	 63etGZEJRYmkSS3u5fLyi/2RnDrmXk0kscDLbrEVYhD0NInC0FhaSZf7F/zSN/lxv/M8b
-	 Jv5LqHxgVZxcvQMY5LdjQRW+Tqtc9Yh6Jlq4+AkrL40a0mHmdRFq1xRJ2YX6dqrUM+w==
+	bh=XfNicWDXy5RJOLgOlhzB/tVN8kbokZXDjAfpE/ld5Tk=;
+	b=0DLdnEnlMA8Ik9vu/9PUYmv7sfN6iTyts6FzU75p3Ytkt9N8T0rBpqCg7L72tOc7o6cv
+	 X54QeRt3X1Oe/ayYIDeTeWT/qKVGgvXp6/RkNFJ79XAbc2iHNuWlzd8efyotZYIRLpL2w
+	 dEE1bn75Qmncc8LBm0kiVX3Oc0ND3dfkCOQ2W6dgnvFByS1CunLT4RRNPxvwjT0HbTTUv
+	 IEGZgBbiP3ihwmRQN9vSgvBOzIwMpMN16jPqePfxncgBxYZmxLK4DggN1VE/kFMjwNQBJ
+	 OAMulRNIF/fMAKqxts1mHbvn4Zr4Gj7VsG/k262KSzbWwxBsC4PsW4YSAkm1+ZFEkmA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Msy2hx5F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LtlK9/qH";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1E5606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A216F606A335;
 	Sat,  5 Dec 2026 18:09:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Msy2hx5F
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtlK9/qH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796494158;
-	b=f1p8lfT+17rBHhV4DP5zBtieUbUbanFXw126ZLltJU//wQUJyokjlsFqcF5u2a1K1iKn
-	 xmLFauEPuGGj9p8PjdDaKHpxZJ8Xf+CFC5bE/PEJd0ZBud4QP+0+wh268giSEghpq8XPY
-	 6hZzHrZf+ilTGtmiHsvza5SuVcfz3868q3BU8kP2PDNNS+/xdqHHBfahkFWuUDmiziA2b
-	 kcWMGK6CfZ+0DRntrS82ebUxXoK/IFM4xK3Cz7vA1Xcb6F4vEnStv4C3rie92J7bjUwtm
-	 s9yTx/aOJLxfsNhGAhyov4Zu5mH20F7w1k/BQ639Fi6cvgyjc6XX3VUMbiJDYaZewng==
+	b=HLeT+lpHogniShoeRgmr7emVBhw3F7qX/2pPlxmJq468mOxTEFu8ZBRjZkmcI29sN6kK
+	 jRIOksejPM0g9utjHMBitlAy0mcTZsoGgg6TgDG1ByCDsb3LBWj4rGQYIrctd4PtN4Ed2
+	 wWR49MxdQKb+d6Ym6mwrtmePJOEDhSGYuFo2MuGH3eFjqo15jnKZo5r5PXRLC0SyOpYU1
+	 Ojvd+NeV6kiQ2XW0GzsvM6IeukLR0wgAuY2JKv87t4Nf+C2FhUdsHcYAccIPgoWaQ/3wc
+	 ihmXu8VqbBNxNxi4bHa/6QUO4HAfytuexYi4Eg4pf116cgHbTs3ML+6wGVub9KGIPzw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796494158;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aXAOc9lq4OSt+fuHfFT2hYCch8fOIzA0zNeG0KMeidY=;
-	b=fmmBRVNyYK65OP9oSu9D5AmLQgQOr9I3IDSZ3UHcWzKC1XDconLQgJfR8ltSWAAl2cp5
-	 O23LcIlrUATmANaz8PDxegB1voTbK7kFQye8l2ZHJQstjE4EdjHL0bkNrFdSajuB5ax8z
-	 FKiwu3bvZIcxSC0c9RrdHlFY9x5seNfOu2iNPdUyh0mS8QFzC/xAM6KxHliiNfX5huAnX
-	 rRRjKV6h4k1WcDuE4AN0XeFcTaaTAftL7Xpfwn62yptbpI/+VTRYOWT3EltvRZx45StSt
-	 k6l6zVpTQJSRbpVgsg9sPzzeizcDx/iJT2KUAK+Fp8XhMKgFBqcZCAw2RH4cOqQkNlA==
+	bh=XfNicWDXy5RJOLgOlhzB/tVN8kbokZXDjAfpE/ld5Tk=;
+	b=D9dnej2ENPktpcRo5mWyDZCJc0je9fTZRx+4/7XeXW46FnVhc7Q5zjpmyH4nuqxspJoO
+	 4JjqOdyxAuf+NdsWTXw/om40QtEJQU/fNyGP6LrtdBT6N72vjV1rn8wtb5QgBZYtMKh0J
+	 xjsxMOeSrp1XLTqJF9mBrmBMM9XsllC69bc9vH2N3bvrNteQcFVFB+rvHkAR536X/oLAU
+	 wD6Xad46irmtpsF5ZL2MVXZddL112vCBfQKJk4SEmwJBtIwN/AyF3yuMtnEAkkqhPOr4u
+	 p784Ay4m1vxWr/2R2TiSnEwmiR8pKXJ2x23BoVjBBZMhTWkTTuWcpLNg1AY1Qee+K4A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3D8E21F00A07;
-	Sat,  5 Dec 2026 18:09:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D93B31F00A10;
+	Sat,  5 Dec 2026 18:09:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796494158;
-	bh=aXAOc9lq4OSt+fuHfFT2hYCch8fOIzA0zNeG0KMeidY=;
+	bh=XfNicWDXy5RJOLgOlhzB/tVN8kbokZXDjAfpE/ld5Tk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Msy2hx5FzIqj/HuIKxmWnfJ1tpOqRGOqwIrMcCiUYolCqBRi9BelOnTEsD2krVHwK
-	 sWlb5u/TnhuOD7h+IJ2OgJZYAUbvVnRp8wxE7sERw9o4xo/kDVBJsCq1cGc7fHw4fe
-	 OHx5L9HCls2n9UA7eQEJfYpSSdOhOcGj5YRZq6Vp8f6YYOF5oBwZLgesRq8Ef7Hj2A
-	 W7Pl7do/ssABogHpg8ztE4mkJvisWJvr2Vqkr4S1dkaa12QiinZsYudXq+mcmZ906x
-	 aExYaDreqnD2xSji18cIIIOfz08IE10WnCnogz0GD4hkQSCQQ5B25/zBqDOfHcc2zT
-	 vgaAjppjLYOUg==
+	b=LtlK9/qHbdyVaGCris1ZJzlcjJ1HYBSSZc0ZifpeOwZvfGFrAX5gyG9pzCbvvYp1c
+	 CObftO+W/hrUNQmYdFy+GTNjDi2C8iCmTG7vquF7LQ1OQ8hAOpVHscXdv0TQy34gtr
+	 YYQ9193Z11UQXgCag+bA8f8pmtPBN2o10kMXV8cTMOZdiP4KWZHrdLhj8JtPxeMOqr
+	 7YLWXpaaXRQ21Oncdrvdg3xr70luB7FPkS9RqQVaI4EnlM92zutuQc0NYL0nG46thK
+	 oP8GVxWOTFl8An8v40aZe7eUmO/l1sLPPkMQ4PWZRPfyFHpSjMJA8e6c85fuF8dCMl
+	 g+qMjAWQfAlbQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BF17E50417;
+	by lkml.kernel.org (Postfix) with ESMTP id 6666E5040F;
 	Sat,  5 Dec 2026 18:09:16 +0000 (UTC)
 From: Binoy Ravindran via B4 Relay <devnull+binoy.vt.edu@kernel.org>
-Date: Sat, 05 Dec 2026 13:08:50 -0500
-Subject: [PATCH v5 3/4] livepatch: Select TASKS_RCU
+Date: Sat, 05 Dec 2026 13:08:48 -0500
+Subject: [PATCH v5 1/4] rcu-tasks: Make the exit window an SRCU read-side
+ critical section
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-klp-series-v3-v5-3-3d60c8ea9316@vt.edu>
+Message-Id: <20261205-klp-series-v3-v5-1-3d60c8ea9316@vt.edu>
 References: <20261205-klp-series-v3-v5-0-3d60c8ea9316@vt.edu>
 In-Reply-To: <20261205-klp-series-v3-v5-0-3d60c8ea9316@vt.edu>
 To: "Paul E. McKenney" <paulmck@kernel.org>, 
@@ -108,11 +109,11 @@ Cc: rcu@vger.kernel.org, linux-kernel@vger.kernel.org,
  live-patching@vger.kernel.org, Yafang Shao <laoar.shao@gmail.com>, 
  Jaidev Shastri <jaidevshastri@vt.edu>, Binoy Ravindran <binoy@vt.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796494155; l=1416;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796494155; l=4741;
  i=binoy@vt.edu; s=20261123; h=from:subject:message-id;
- bh=DMnHXbuHIi3R7KUsokhb3bYOI/XWDhO3d/tPZFxIgYs=;
- b=Bi1bLxTY+XhHWaMmDe5YG8w+G95xFp7XTFfBIcVL+v01KVgG8hanCDDOL4vN2GFYkyfOuI5BB
- 2oKiBcWZwRvBudcStK0X0r3Lp2uPtOJUUGtiZd0z6ju7L9G8t28FCwv
+ bh=37Rx8SE4zDdcHKZiL1vlr37R5bmjR+4973fQVS2iwA0=;
+ b=NfGEYoi3/IU8JfAeK4NLOY9Vf2mkPb32XEINbDBWpIJrHMORKPFKpJz6S9dti4vP8ENtjK+j8
+ Y31fnlkhCOHASECDP7Hz+plIovWObdQpn2knHlSeoRaJm2zNgGkbLLK
 X-Developer-Key: i=binoy@vt.edu; a=ed25519;
  pk=4cNdKPHP0InmhK/9bb7Tm2ZMUXUvLGfw1pmVt5b98fA=
 X-Endpoint-Received: by B4 Relay for binoy@vt.edu/20261123 with
@@ -123,40 +124,119 @@ Content-Transfer-Encoding: 7bit
 
 From: Binoy Ravindran <binoy@vt.edu>
 
-The transition waits for exiting tasks through the SRCU read side of
-exit_tasks_rcu_start() and exit_tasks_rcu_finish(), which exists only
-with CONFIG_TASKS_RCU. Every kernel that can enable
-LIVEPATCH already builds TASKS_RCU. TASKS_RCU defaults to
-NEED_TASKS_RCU && PREEMPTION. LIVEPATCH depends on dynamic ftrace, so
-FUNCTION_TRACER is set, and it selects NEED_TASKS_RCU. Every
-architecture that selects HAVE_LIVEPATCH also selects
-ARCH_HAS_PREEMPT_LAZY, which rules out PREEMPT_VOLUNTARY, and none
-selects ARCH_NO_PREEMPT, which PREEMPT_NONE requires, so PREEMPTION is
-always set.
+Tasks between exit_tasks_rcu_start() and exit_tasks_rcu_finish() are no
+longer on the task list, but they still run kernel code, and they can
+sleep there for a long time.  Livepatch needs to wait for them before it
+starts a transition and before it removes code they may still run.  An
+RCU Tasks grace period does not do that: a task asleep in do_exit() is
+in an RCU Tasks quiescent state.
 
-Select TASKS_RCU explicitly, so that the dependency is documented and
-holds even if those defaults change. This changes no configuration
-today.
+Make the exit window an SRCU read-side critical section, as it was before
+the exit lists replaced the SRCU read side.  The SRCU index is kept in
+the task_struct.  Add synchronize_rcu_tasks_exit() and a polled pair,
+start_poll_synchronize_rcu_tasks_exit() and
+poll_state_synchronize_rcu_tasks_exit(), for callers that must not block.
 
-Suggested-by: Yafang Shao <laoar.shao@gmail.com>
+The exit lists are not changed and RCU Tasks does not use the new domain.
+
+Suggested-by: Paul E. McKenney <paulmck@kernel.org>
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Binoy Ravindran <binoy@vt.edu>
 ---
- kernel/livepatch/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ include/linux/rcupdate.h |  6 ++++++
+ include/linux/sched.h    |  1 +
+ kernel/rcu/tasks.h       | 28 ++++++++++++++++++++++++++++
+ 3 files changed, 35 insertions(+)
 
-diff --git a/kernel/livepatch/Kconfig b/kernel/livepatch/Kconfig
-index 4c0a9c18d0b25..683d6993e207c 100644
---- a/kernel/livepatch/Kconfig
-+++ b/kernel/livepatch/Kconfig
-@@ -12,6 +12,7 @@ config LIVEPATCH
- 	depends on KALLSYMS_ALL
- 	depends on HAVE_LIVEPATCH
- 	depends on !TRIM_UNUSED_KSYMS
-+	select TASKS_RCU
- 	help
- 	  Say Y here if you want to support kernel live patching.
- 	  This option has no runtime impact until a kernel "patch"
+diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
+index 3f74ae6d6e1f2..4442fbe9e9ac8 100644
+--- a/include/linux/rcupdate.h
++++ b/include/linux/rcupdate.h
+@@ -204,6 +204,9 @@ void rcu_tasks_rude_torture_stats_print(char *tt, char *tf);
+ #define rcu_note_voluntary_context_switch(t) rcu_tasks_qs(t, false)
+ void exit_tasks_rcu_start(void);
+ void exit_tasks_rcu_finish(void);
++void synchronize_rcu_tasks_exit(void);
++unsigned long start_poll_synchronize_rcu_tasks_exit(void);
++bool poll_state_synchronize_rcu_tasks_exit(unsigned long cookie);
+ #else /* #ifdef CONFIG_TASKS_RCU_GENERIC */
+ #define rcu_tasks_classic_qs(t, preempt) do { } while (0)
+ #define rcu_tasks_qs(t, preempt) do { } while (0)
+@@ -212,6 +215,9 @@ void exit_tasks_rcu_finish(void);
+ #define synchronize_rcu_tasks synchronize_rcu
+ static inline void exit_tasks_rcu_start(void) { }
+ static inline void exit_tasks_rcu_finish(void) { }
++static inline void synchronize_rcu_tasks_exit(void) { }
++static inline unsigned long start_poll_synchronize_rcu_tasks_exit(void) { return 0; }
++static inline bool poll_state_synchronize_rcu_tasks_exit(unsigned long cookie) { return true; }
+ #endif /* #else #ifdef CONFIG_TASKS_RCU_GENERIC */
+ 
+ /**
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index e4f6323d78555..0fe18976d1b40 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -963,6 +963,7 @@ struct task_struct {
+ 	struct list_head		rcu_tasks_holdout_list;
+ 	int				rcu_tasks_exit_cpu;
+ 	struct list_head		rcu_tasks_exit_list;
++	int				rcu_tasks_exit_srcu_idx;
+ #endif /* #ifdef CONFIG_TASKS_RCU */
+ 
+ #ifdef CONFIG_TASKS_TRACE_RCU
+diff --git a/kernel/rcu/tasks.h b/kernel/rcu/tasks.h
+index fcac7361ec51e..57a16d7c33122 100644
+--- a/kernel/rcu/tasks.h
++++ b/kernel/rcu/tasks.h
+@@ -1288,6 +1288,32 @@ void rcu_tasks_get_gp_data(int *flags, unsigned long *gp_seq)
+ }
+ EXPORT_SYMBOL_GPL(rcu_tasks_get_gp_data);
+ 
++/*
++ * Tasks between exit_tasks_rcu_start() and exit_tasks_rcu_finish() are
++ * no longer on the task list, but they still run kernel code.  This SRCU
++ * domain lets other subsystems wait for every task in that window to
++ * leave it.
++ */
++DEFINE_STATIC_SRCU(tasks_rcu_exit_srcu);
++
++/* Wait for all tasks currently in the exit window to leave it. */
++void synchronize_rcu_tasks_exit(void)
++{
++	synchronize_srcu(&tasks_rcu_exit_srcu);
++}
++
++/* Start waiting for the tasks in the exit window, without blocking. */
++unsigned long start_poll_synchronize_rcu_tasks_exit(void)
++{
++	return start_poll_synchronize_srcu(&tasks_rcu_exit_srcu);
++}
++
++/* Have all tasks that were in the exit window at @cookie left it? */
++bool poll_state_synchronize_rcu_tasks_exit(unsigned long cookie)
++{
++	return poll_state_synchronize_srcu(&tasks_rcu_exit_srcu, cookie);
++}
++
+ /*
+  * Protect against tasklist scan blind spot while the task is exiting and
+  * may be removed from the tasklist.  Do this by adding the task to yet
+@@ -1313,6 +1339,7 @@ void exit_tasks_rcu_start(void)
+ 	list_add(&t->rcu_tasks_exit_list, &rtpcp->rtp_exit_list);
+ 	raw_spin_unlock_irqrestore_rcu_node(rtpcp, flags);
+ 	preempt_enable();
++	current->rcu_tasks_exit_srcu_idx = __srcu_read_lock(&tasks_rcu_exit_srcu);
+ }
+ 
+ /*
+@@ -1330,6 +1357,7 @@ void exit_tasks_rcu_finish(void)
+ 	raw_spin_lock_irqsave_rcu_node(rtpcp, flags);
+ 	list_del_init(&t->rcu_tasks_exit_list);
+ 	raw_spin_unlock_irqrestore_rcu_node(rtpcp, flags);
++	__srcu_read_unlock(&tasks_rcu_exit_srcu, current->rcu_tasks_exit_srcu_idx);
+ }
+ 
+ #else /* #ifdef CONFIG_TASKS_RCU */
 
 -- 
 2.39.5
