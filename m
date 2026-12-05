@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796476154;
-	b=XNHdL2v6FTetAs/9CNNfRuC79gVJsZttcii2Al8gAH681zSGU64B4OjFyPGMfGIsVomZ
-	 mVjoeCcx5YPBINPuBkZ607RVXUlmxVLxielI5vSHPd29YDvP0c31OWMrHCm9ScTXUZW3p
-	 an5XbyauflUyS1vf7rh6uz2KwabeIbk1B6eWjnCKWgQAkJ0JqE/Xns4Wt2KsbPmTY+jYq
-	 AmcucFrQovXZ3b8DGVjTxJfNJ1TlpNyfPQeiqHSJHwqH+05JE8bdTc8gaobc/i4MfZ2go
-	 iXjrVbCk3YK561sNx+oyH0pUc3/P2BbXPqAjK1d+NuOjE9I4T6sLnonITf9Uw33zWOg==
+	t=1796476155;
+	b=1JQbHEdUhz3nzB4jc8GRHGN7mzkea/MiRNUWZWP+ZMBBvx66Qbg9DJ+2SNKZc0DYbBi1
+	 6iwR4MQmWplcy5RcutZ1chiXQU1rjwvR0u8n1k8Ptvucf7wfwp4GOsNsb0S82LI6lcJZe
+	 gm1cpNxv6RAC1AQ8D1SPawUG6W7VHRKtqOFFCATb0OEryyMp4YFIP9eY941TU5ibg183B
+	 sK9d4XluSRZwFgJE4XQDizrNrHwlb9/K8cevNO1eCzHvHgpucm7+1Jh2X9JWx1rPCpIVq
+	 b+YrSePurAzSBh2tV37Zc56ttd6PgpKRj/mRFN6iiWXrNAEWKEpqQRol492jLCCbfeA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476154;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dh5Q+osuaANilnckaXgzKZPi/QCZ46wVIryC+0H90Os=;
-	b=g9/JreZpXfvnFqQjZPqd2LjNE097c+Yq7Ipp9IqvZ3KAX2rP8BZMi4DT0HdOQ+dlNVBf
-	 4keIt4dAd/L4iBoWxqv9cz8Tca1bum1ILAq024i780Tw7tYEfm4OzGfetF84b8Iu4lGPq
-	 tKUSgAM1TkjaoyrBKWRgFK1+KFTw53+20cZZq+GrgLy4nPTFdkYiAIcgj+FrqxeW3nbZD
-	 UP/PThvIgvuxqUSFf+F0lCJatGTP7DZk8N60H+BWuCXBRX2e9F9jZPjJ9W+RJAfzpBGsH
-	 fdOiElw4QY96rjleqJAZVAFo02/s08uJlH/aLzrH9R27RTdTGXU0gfzu571YaIv74YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476155;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
+	b=it/pYyCUtmnBwa+VUHZZ0kXoPoS1N4DJzHgiGgFZjKdKCtYU1KAQDe62S9aikrtEXjSo
+	 WVSSlVdTADlBBGckjrftMCjWyCkUphDGy9wR9oZb4GqM3kwMbspDFoUx/9mOPx2lF849A
+	 bN/GPz6hL5jFn/mbiWgU93UeDrkRCH+dEuHQQByR2aZd7ZduYdPYyhAQEwIiHH+ZP18By
+	 qdQv/VKMny7yGh2JHnZJewdyIdyKxkfs5bNmUmh6nsbrCeRIGDoQhFmcRdptFKVvdOhr5
+	 my5dWqVIzljboa8El6NXLh81vhj9xTrDWm6cAuGd8U2KeJgHSF1DkIuM/Kh+Zc0AkkA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsLXIf1W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A2A606A322;
-	Sat,  5 Dec 2026 13:09:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsLXIf1W
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796476153;
-	b=y5AgyAE8ccrg5kbooYfeRKhtUKEXZXJQpK1fnKX9FZ5IMceAD3/+LZbRLV2ga8kRiiCx
-	 it7kYOp6vq8vtEOL+fCWn5SoSRUux4X+ZNA4syaaT6hpkZD1ro5eLYFj4gPqLwy2Q1UQf
-	 qj/dflDhzQB7t37W9a5qjhwMl5TXWLAuiaM+6J7SYYXcH6Gs+6leadTgnNQEmro/VRV9a
-	 jOzNuyu7y2gQPWlsWDep2TCSpccbgGFsQ/9PkU1OuwDuqB9KYI+RWXhFSu1IDu3T342bo
-	 zeOQNO54UZXrVkyZ7HeBITP12jpIg0e0ckaXOwSgaAnij+s4XfEOoT/cZgCUVB2AVwg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796476153;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dh5Q+osuaANilnckaXgzKZPi/QCZ46wVIryC+0H90Os=;
-	b=3o/z5It78HnxOSccEHZ2aiP3DGTJbaxyIn6FJU0aqLFkhbF5EWCF/zEosSVcC7TrC6kH
-	 Utkhgy7eGUaoQclfgckVDdjlwi2tzicXNhQguOHNQi7QyI1XDBfqfpwJ+fzuiNdCLPSJ3
-	 mhZL5UkjfojLr2pPaqy/TmObQR38omw54DGSf2KueoxKfebcuoH5xcFAQUOwm/mY/uaxk
-	 LnLZeB+x19wdNRfrdQYJWG4+2cuwdJ56G3fJ8KaPw3WFDFljGrjU/FposX9s6H48jOrTl
-	 IpozqMQ6Q+WHdjW4jQrZaL9K8WzUourEbQxYRfMoY6yiPZBG/3g6u4Ed8bNqTZmvcjg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Ta2nassI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EAA2F1F00936;
-	Sat,  5 Dec 2026 13:09:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796476153;
-	bh=dh5Q+osuaANilnckaXgzKZPi/QCZ46wVIryC+0H90Os=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=hsLXIf1WXACD0gS2HhQFhS8SSNJXZvV4Imt7iG+oOaIjz72rkUqO7X5qepnQRfgjH
-	 CUK3++1o0JGO3T3zLmvkYu6YCMTvZDyWuElBd4qV5OSi5vDV5+CQpEyk00qfnWiZ6J
-	 rxdTs4IO5sxuwDSht78RWzBr43DKRgvfQUhq7u6RnZwb6JB36Ys7sLAuZNLd5LTibU
-	 AzT7AgiOs5TVRI1STmGGtNAJ2xwjJW/BNNah1r46msA6E+bhC40h/khBzP4C9GhvUm
-	 Lm6EUc525x2lj+/07qNeXcgU3jzNTwWoj4aBQ64nkreudnZrmDZ5qgbPIHfLSUvZLw
-	 C5cFfLl3dkGHw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 507D850328;
-	Sat,  5 Dec 2026 13:09:12 +0000 (UTC)
-From: Phil McSwiggan via B4 Relay <devnull+GitMcSwig.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 13:08:55 +0000
-Subject: [PATCH v2] ALSA: hda/realtek: Fix woofer bass on Dell Inspiron 16
- 7640 2-in-1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46FC7606A338
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:09:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46FC7606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Ta2nassI
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so2640172a12.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 05:09:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796476152; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cksaT8XbbqK1CGAG55DKDzyhqHG04BzmLCE07ayZqHUr6u6UIaTtR1wTN5+dq/7Ni/
+         9j4Nw35x3w7dFNZhcVnbLdy8/9vj0kIGNKDPRHM2WdlXl8zqSb7ddIGlJjNvBZqYwdMp
+         2rFqxf8d7eSN/FVAZPAEno9NMzG/pvwymMV/6vMLlj9QANcpgXHa5yArbaxhFd72jgEH
+         69o+6YXGAUQr5UCRHW1TGF+1UblTc6X6SpCKn5TViYOGOjkWAOdOQHyp3Ul8Wp8aIPkD
+         18A1mcAOMIFBiMVNcEwhTu4q3sAuUTV1th+euooM9GBPEs5bSguS3fPIPbuSSjl7qDcn
+         /S7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
+        fh=cbxs3I4Gm/xseIQnT30p/Enp9S3UFRW5FSCRC2rxA8c=;
+        b=EMDz398MaAJogAc4igJSZun0rbJryN1KKat8KnvFAnikDtvsun8W31DwDGQNO0eGRy
+         jnf6WwMHfpPD+vlSPOVPFgEFsGFDeiXFBzmWOu8WgVcgQnPEpVmVqsZByhADVNDbmfId
+         oQyIxrWEvwe2oBYj9VN3c4IsjSMzRCn31XSEsFTVQZoVRISmFF102I8IB6+sExGx1SQX
+         bFYSC7dvdr7m3Gcb2WWgoailaT6AQMI3zc/QhlCXDQO4KlncytU1bY8kGwc53HE9+rRz
+         d+BqlIDGUcPJKATw5nzuQZbDhXteHF3rzwBGPwE2dPJawhBnEAHflEYbOJvYKJ/y4oSH
+         9RsQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1796476152; x=1797080952; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
+        b=Ta2nassIEdi7HnTaSzJTFdkais7EhO3XHBoxdKUi4EbiXEsyIDTldB2XiQZFLExMaN
+         TixOsv6WtjVJ4QqrlTk8Rz16Gj10NgKnvyuY5oITnJrSCloRm/7a1taTaSH/xhc4ESfE
+         2vysi9JkN9BjdF/Y8ZwC7p8BCyGXa16Y4wdoUPlTORGhsmgRaDoc5jMT6qi7zKSIuYlJ
+         SIu5MsnMz0pMz+xIprjziPmLsoOHDMYrro2xdCt1fODyH6xrer2+PITkpGcHL6Y15btU
+         ZYQJ3Coce74w1roObR3nBLN5jxYmdPPhY5KLYiqOLGOjOAlZFLc0ybnZoBS8AH+QLtiQ
+         vHEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796476152; x=1797080952;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
+        b=KcC0Zb0GGxDSUzLapcbwIPvyCVVHM/SFcOqSwr6TmYXbjYuT0F+PNjTggufE9peCiE
+         9ZgM2EEOEO1vr60VceXf3PdLr6t2K2o8JgfKIQehHqpINzivRZgrkr3MXMhtGnhNzmmi
+         HratT8u0KT62xBY0ZtD4ONJjvKi5i0kME8rW4sPempBdnPPDglXrUDZu7uavdfUjtQwR
+         GDetOiho/VIZu6kTgOzyYqpWrbSyD3g4kUHJW0BpxtBg3eaIXoh/gRCbGaP1b4mfi+9a
+         /wfHZL02RTqMBfTPjveVhJAM8ylfZKX08q55Pf8vdSsXVLhgsfD94QgOi99VF4YXOFpe
+         wOoA==
+X-Forwarded-Encrypted: i=1; AL+hErHVIJTw4R/+Wkcwye/cHmgre0kZcJECBmVX4U948bAT89Xqpde31mbv4BhtueyF+kqyeyH4/uLAZbsAuL0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqykMz1KCqcg3ePJ/f9D9qMYnk2JVbFT87sZ5toKWQY2v1nXtE
+	QzpIzLQKBB0phm81qywGYtTEfwCWc8FC2mhXZAAnFBX7tGbEWAa4hyO0TBZVu2YFW/bXLPcu8V0
+	EW0GapLjc3JUKf8mjyKgCudVFiSTBbm1AErvHprayJxbbuDYIduUCkN1gyw==
+X-Gm-Gg: AZFdTZcif68iaGqStMoyRtmQ5KXsZo0N7t7NCWEbl8gWT/uyjsRBFK93jpOqjzlEeKa
+	gx8TWAUkIuh+s2csERuSM/abmzBsKC2BI0r98bj6sgBgJzyyCGFwMowJkLu3o4cbbz9MM6v/S6U
+	hNLfvNW5eNmW7hVPQ6kJ5UTitf0tK6+dIr8BGWaYHX9qghzgVCXP+5cjV3LZsyDu+QtyttfkEDr
+	Xfmwlk0zEzHZWN1fXE2hrEPUNGU8mPv/6pC3WcpRLXSNaruVnFZe9hShz++lpZiP9YgiWlD2cUZ
+	1dB+cO9aSL1fibAcAYy07etmw356CsrFf7ysybxGWSjL8exDssEideiusmCEA7FhDf7mnVR2UH/
+	mrz7XWhL3t7tfzLLZGtie6A2PGqqGEaCV9tC2CqPaLPQxbiHKYCsUZbP0U23vhb6y7EgDxHaBMp
+	5va76BA6TXfk0q4nKcQY7Mnqd4D5s=
+X-Received: by 2002:a05:6402:5111:b0:6bc:4863:570f with SMTP id
+ 4fb4d7f45d1cf-6bcc1641c61mr3696996a12.11.1796476152513; Sat, 05 Dec 2026
+ 05:09:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,160 +104,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-dell-7640-woofers-v2-1-0b6e8b61b71b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQqDMBBFryKz7pRMDAl01XsUFxpHHVBTEklbx
- Ls39QBdvgf//R0SR+EEt2qHyFmShLWAvlTgp3YdGaUvDFppS1oZ7Hme0Vmj8BXCwDEh1W1nSHv
- nOwdl94w8yPtsPprCk6QtxM95keln/9UyIaGpre1JOaMM3cellfnqwwLNcRxfjnRPl7IAAAA=
-X-Change-ID: 20261204-dell-7640-woofers-13ab412c7cb7
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Phil McSwiggan <GitMcSwig@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796476151; l=5722;
- i=GitMcSwig@gmail.com; s=20261204; h=from:subject:message-id;
- bh=QKFnHhBPlsosal66JchSYbEsvqscbZQXx74fjqH4ARw=;
- b=Y/26FxfwmlSKc7BtjoGuzNnG9sZ6DVQMPPPGvq9VVwJZpOaVARudw9E6iLhkcvRRJwfcO27IK
- zGNBj7yE2kuBoHroUPAFGyJ4bk/3OHFVaIBo4kbCOL5a2Yb4o3tDIJa
-X-Developer-Key: i=GitMcSwig@gmail.com; a=ed25519;
- pk=jlzhjRcoT66PkdXooHn7jApHBhMrIYPnioybYJ7wup4=
-X-Endpoint-Received: by B4 Relay for GitMcSwig@gmail.com/20261204 with
- auth_id=1745
-X-Original-From: Phil McSwiggan <GitMcSwig@gmail.com>
-Reply-To: GitMcSwig@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261204184500.1685696-1-praneethb2002@gmail.com>
+In-Reply-To: <20261204184500.1685696-1-praneethb2002@gmail.com>
+From: Xiubo Li <xiubo.li@clyso.com>
+Date: Sat, 5 Dec 2026 14:09:00 +0100
+X-Gm-Features: Aa3M54pql7fw_85xoE7PdzqwLyxtR5nmxcokJRgGAyfPFdFdbIErHWOA2LNOmlI
+Message-ID: <CAOJNxR+e2NMFHTGL_WgHDqqQwddHai1=XkURtr0O5=Z0UdoSGw@mail.gmail.com>
+Subject: Re: [PATCH] ceph: Hold s_mutex while waking up session caps in check_new_map()
+To: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, Max Kellermann <max.kellermann@ionos.com>, ceph-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Phil McSwiggan <GitMcSwig@gmail.com>
+Hi Praneeth,
 
-The Dell Inspiron 16 7640 2-in-1 (SSID 1028:0c96) drives its woofers
-from pin 0x17 through two TAS2781 amps, next to the main speakers on
-pin 0x14. ALC295_FIXUP_DELL_TAS2781_I2C chains to ALC289_FIXUP_DUAL_SPK,
-which ties pin 0x17 to DAC 0x02 together with pin 0x14. The woofers
-play, but with all four speakers active the bass between roughly 130
-and 200 Hz is clearly weaker than with pin 0x17 fed from DAC 0x03. With
-the main speakers muted both routings sound the same, so the two paths
-presumably partly cancel when they share DAC 0x02.
+Good catch.
 
-Add a fixup that keeps the TAS2781 binding, puts the main speakers and
-the headphone on DAC 0x02 and the woofers on DAC 0x03, and orders the
-speaker pins so the controls come out as "Speaker" and "Bass Speaker".
-Also replace the "Dell Polaris 2in1" codename with the model name.
+The fix looks right, and I could reproduce the problem.  The changelog
+could say how the race happens, though, since check_new_map() holds
+mdsc->mutex across wake_up_session_caps() and handle_session() takes
+mdsc->mutex before s_mutex.  The window is the unlock/relock above it:
+a session message for the same MDS passes its mdsc->mutex section while
+check_new_map() has dropped mdsc->mutex, waits for s_mutex, and gets it
+when check_new_map() releases s_mutex right before the wakeup.  Only
+ceph_trim_caps() (RECALL_STATE), RENEWCAPS/FORCE_RO wakeups and debugfs
+can race this way; CLOSE, forced umount and send_mds_reconnect() take
+mdsc->mutex again before iterating.
 
-Tested on 7.3.6 with level-matched tone sweeps (woofers alone and all
-four speakers, in both orders) and a blind, randomized A/B of the two
-routings, where the new one was picked as fuller in 10 of 10 rounds.
-Speakers, volume, mute and headphones with speaker auto-mute work.
+Tested on testing (3f90412e989c), KASAN + lockdep, vstart, with msleep()
+injection to open the window:
 
-The issue was investigated and this patch drafted with the help of an
-AI coding assistant (Claude).
+- one active MDS, failover + "cache drop": base leaves s_cap_iterator
+  NULL after the trim runs inside the wakeup; patched serializes them.
+- two active ranks, a dir with caps from both: base hits
+  "kernel BUG at mds_client.c:2011!" (BUG_ON(cap->session != session))
+  in wake_up_session_caps() <- check_new_map(), after trim_caps_cb()
+  removed the cap the wakeup was on; patched is clean.  A single MDS
+  cannot crash this way: trim only removes a cap directly when another
+  MDS also issued caps on the inode.
+- patched, no injection: fsstress + 10 failovers with cache drops, no
+  lockdep/KASAN/hung-task reports.
 
-Fixes: ec8f26092e52 ("ALSA: hda/realtek: Add ALC295 Dell TAS2781 I2C fixup")
-Cc: stable@vger.kernel.org
-Signed-off-by: Phil McSwiggan <GitMcSwig@gmail.com>
----
-Tested only with PipeWire and the UCM HDA profile; setups without UCM
-are untested. 1028:0c94 ("Dell Polaris 3 metal") uses the same original
-fixup and may be affected too, but I have no way to test it.
----
-Changes in v2:
-- v1 said the woofers stay silent with the current routing. That was
-  wrong: my early tests used tones below the woofers' range. They play,
-  but lose bass when they share DAC 0x02 with the main speakers; the
-  commit message now describes what was actually tested.
-- Use a dedicated fixup with pin 0x14 as the primary speaker instead of
-  reusing ALC295_FIXUP_DELL_INSPIRON_TOP_SPEAKERS, as suggested by the
-  Sashiko review. The headphone now shares the primary DAC and the
-  woofers show up as "Bass Speaker".
-- Drop the no_shutup setting that came with the reused fixup.
-- Use my real name.
-- Link to v1: https://lore.kernel.org/r/20261204-dell-7640-woofers-v1-1-4366d1074041@gmail.com
----
- sound/hda/codecs/realtek/alc269.c | 44 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 43 insertions(+), 1 deletion(-)
+Nit: "ceph: hold s_mutex ..." (lowercase).
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index a4b433387..b6c36238d 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -3952,6 +3952,34 @@ static void alc295_fixup_dell_inspiron_top_speakers(struct hda_codec *codec,
- 	}
- }
- 
-+/*
-+ * Main speakers on NID 0x14 share DAC 0x02 with the headphone; the woofers
-+ * behind the TAS2781 amps on NID 0x17 only get audio from DAC 0x03.
-+ */
-+static void alc295_fixup_dell_tas2781_bass_spk(struct hda_codec *codec,
-+					       const struct hda_fixup *fix, int action)
-+{
-+	static const struct hda_pintbl pincfgs[] = {
-+		{ 0x14, 0x90170150 }, /* speaker */
-+		{ 0x17, 0x90170151 }, /* bass speaker */
-+		{ }
-+	};
-+	static const hda_nid_t conn[] = { 0x02, 0x03 };
-+	static const hda_nid_t preferred_pairs[] = {
-+		0x14, 0x02,
-+		0x17, 0x03,
-+		0x21, 0x02,
-+		0
-+	};
-+	struct alc_spec *spec = codec->spec;
-+
-+	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
-+		snd_hda_apply_pincfgs(codec, pincfgs);
-+		snd_hda_override_conn_list(codec, 0x17, ARRAY_SIZE(conn), conn);
-+		spec->gen.preferred_dacs = preferred_pairs;
-+	}
-+}
-+
- /* Forcibly assign NID 0x03 to HP while NID 0x02 to SPK */
- static void alc287_fixup_bind_dacs(struct hda_codec *codec,
- 				    const struct hda_fixup *fix, int action)
-@@ -4594,6 +4622,8 @@ enum {
- 	ALC287_FIXUP_ASUS_ALLY_X_SPEAKER,
- 	ALC287_FIXUP_ASUS_ALLY_X_I2C,
- 	ALC295_FIXUP_DELL_TAS2781_I2C,
-+	ALC295_FIXUP_DELL_TAS2781_BASS_SPK,
-+	ALC295_FIXUP_DELL_TAS2781_I2C_BASS_SPK,
- 	ALC245_FIXUP_TAS2781_SPI_2,
- 	ALC287_FIXUP_TXNW2781_I2C,
- 	ALC287_FIXUP_TXNW2781_I2C_ASUS,
-@@ -6312,6 +6342,18 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC289_FIXUP_DUAL_SPK
- 	},
-+	[ALC295_FIXUP_DELL_TAS2781_BASS_SPK] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc295_fixup_dell_tas2781_bass_spk,
-+		.chained = true,
-+		.chain_id = ALC269_FIXUP_DELL4_MIC_NO_PRESENCE
-+	},
-+	[ALC295_FIXUP_DELL_TAS2781_I2C_BASS_SPK] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = tas2781_fixup_tias_i2c,
-+		.chained = true,
-+		.chain_id = ALC295_FIXUP_DELL_TAS2781_BASS_SPK
-+	},
- 	[ALC294_FIXUP_ASUS_GU502_PINS] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
-@@ -7769,7 +7811,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1028, 0x0c4d, "Dell", ALC287_FIXUP_CS35L41_I2C_4),
- 	SND_PCI_QUIRK(0x1028, 0x0c90, "Alienware x16 R2", ALC289_FIXUP_DUAL_SPK),
- 	SND_PCI_QUIRK(0x1028, 0x0c94, "Dell Polaris 3 metal", ALC295_FIXUP_DELL_TAS2781_I2C),
--	SND_PCI_QUIRK(0x1028, 0x0c96, "Dell Polaris 2in1", ALC295_FIXUP_DELL_TAS2781_I2C),
-+	SND_PCI_QUIRK(0x1028, 0x0c96, "Dell Inspiron 16 7640 2-in-1", ALC295_FIXUP_DELL_TAS2781_I2C_BASS_SPK),
- 	SND_PCI_QUIRK(0x1028, 0x0cbd, "Dell Oasis 13 CS MTL-U", ALC289_FIXUP_DELL_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1028, 0x0cbe, "Dell Oasis 13 2-IN-1 MTL-U", ALC289_FIXUP_DELL_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1028, 0x0cbf, "Dell Oasis 13 Low Weight MTU-L", ALC289_FIXUP_DELL_CS35L41_SPI_2),
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
 
----
-base-commit: 9cef9067672e1bdd71b397264d03515ffed099f7
-change-id: 20261204-dell-7640-woofers-13ab412c7cb7
+Thanks
+Xiubo
 
-Best regards,
--- 
-Phil McSwiggan <GitMcSwig@gmail.com>
-
-
+On Fri, 4 Dec 2026 at 19:45, Praneeth Balasubramanian
+<praneethb2002@gmail.com> wrote:
+>
+> ceph_iterate_session_caps() says that the caller must hold the session
+> s_mutex. The iterator drops s_cap_lock around each callback and records
+> the current cap in session->s_cap_iterator, a single slot.
+> __ceph_remove_cap() leaves that cap on the list so that the iterator
+> can finish removing it. This only works if one iteration runs at a
+> time. Every other caller holds s_mutex: remove_session_caps(),
+> ceph_trim_caps(), send_mds_reconnect(), handle_session() for
+> RENEWCAPS and FORCE_RO, and the debugfs caps file.
+>
+> check_new_map() drops s_mutex right after ceph_kick_flushing_caps() and
+> then calls wake_up_session_caps(s, RECONNECT). Session messages for the
+> same MDS are handled on its connection under s_mutex and can run at the
+> same time, for example CEPH_SESSION_RECALL_STATE, which trims caps with
+> ceph_trim_caps(). The second iteration overwrites s_cap_iterator and
+> clears it when it ends, so the cap that the first iteration is working
+> on loses its protection. If that cap is removed and put in the meantime,
+> the first iteration then follows the list pointers of a cap that was
+> already put.
+>
+> Move the mutex_unlock() below wake_up_session_caps(). The session is
+> locked before mdsc->mutex here, which is the usual order, and
+> wake_up_session_cb() takes neither lock.
+>
+> The missing lock was found by a static check that turns the locking rule
+> in a function's comment into a Clang context-analysis requirement on its
+> callers.
+>
+> Fixes: 0dc2570fab22 ("ceph: reset requested max_size after mds reconnect")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+> ---
+>
+> Notes:
+>     This was found by a compiler-based check, part of research at UCSB SecLab.
+>     The locking rule stated in the kernel-doc comment of the called function
+>     was turned into a Clang context-analysis requirement (__must_hold) on that
+>     function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
+>     caller. An LLM was used only to turn the comment into a machine-readable
+>     rule; the report itself comes from the compiler. The patch and changelog
+>     were drafted with Claude Opus 5.5. I reviewed the patch and take
+>     responsibility for it.
+>
+>     Testing: builds without new warnings with W=1 (x86_64, clang 23,
+>     allmodconfig). Not runtime-tested, and I have not observed the race
+>     myself.
+>
+>  fs/ceph/mds_client.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+> index 3791fc627714..61fc8bb826df 100644
+> --- a/fs/ceph/mds_client.c
+> +++ b/fs/ceph/mds_client.c
+> @@ -6005,8 +6005,8 @@ static void check_new_map(struct ceph_mds_client *mdsc,
+>                         mutex_lock(&mdsc->mutex);
+>                         ceph_put_mds_session(s);
+>                         ceph_kick_flushing_caps(mdsc, s);
+> -                       mutex_unlock(&s->s_mutex);
+>                         wake_up_session_caps(s, RECONNECT);
+> +                       mutex_unlock(&s->s_mutex);
+>                 }
+>         }
+>
+> --
+> 2.25.1
+>
