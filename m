@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796489387;
-	b=A8JcfnDD1YF1zjaDqBhTUbqmy93AI+wp2Xru4mSojuiFd/PyUaPpXcGIZaxB2Od9Anxj
-	 9Na4Bqj2Fty1oBHuHNn4NAJVGdLY0AVCi2CuwX0OV4Wtz6I2QyNaKTDN2K4VQoQ5gsKQ8
-	 bleO7o6EOXXL9qiXJZQatCOSfQBFpFq3a0JnQi5RRaeBTt3aA1fKG0XpnWvtSOnAGh/ZG
-	 YNnGRhfpKZpaNtMd6tbcLJJMTQr3KzpjwvrHXp+QEia9OpghMyZuwJ6ZsCWpg+wi/68z4
-	 0ICYX9+I0DA2s7j4QeDjDbfC8EMP3BhALQoHp2HGptUlNqWpkMamhTDY2+lbBZ9vYFA==
+	t=1796489580;
+	b=zRidAIynFhxqqzjPY8hZDecANLbXOCzzylK3Uy4B4lD8GlzXl3+lPbeM6fXbhAw7VZp/
+	 THIoCJk0FkYsjNRvpvrSf0+L6pLFZP1BR/v0xPe2Poa7BoO/NpHSHC4oVTaYmqNp5gxmq
+	 8KT+U1K77S2zTbxDyqAe4uoCqPtaGDU+QQwz0lpQLN0j/gX6pgtrgMbfMtjjQ88iwFLBy
+	 Diyw7xC8hIlKFh0O7mOpWV17+iSYFZGwMgFLBcY8sB5Yk+5mrDm3NJIETHFcZcz/FucXX
+	 7pTYYd/mIUmA5b0Oghh3KpZnqWFphrUKRP/q2V002j+9JLe84Rs7GCa70E6AoU1tHWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796489387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489580;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=fAsl91gRET/7Lkz4Vqfdf7Ma9MLWS0IBunG0Paib//I=;
-	b=OjRNa+wOpN5xb/y231uWZp4/b9GjhKGR+anDmrlu6bYXOUZqJhZirNocvZ34XRMmJY2b
-	 2v50Ed0LKuSOVaBYt2ioQKTiuh7jaAw8jgNPxqBcXGZCs+pAIIsOhWLmj+VoxnHmT/DZc
-	 Y9aybNojb9sUjFcEJcq1Bp/UP5AGPAr8EedSgs0nKVVNks90PfghkIPdXJtFtWUXQW0HZ
-	 cFecCtfDXO073oJSNYaK7sjSq/70dYksv2NB9MbvHRg7llBwyJJlZfeLp8efGxDBqGw1e
-	 OOD6CEzdHabiH4e7ny8/zcPyX6Nda94lz50IPvyAwsZG/2JjWiKdvDgU9xPycXjhCIQ==
+	bh=c1Iqv3MKee2I7anhQ0H3g2I4qVgGh17XAyDDU57Nsgc=;
+	b=FOD4KUEeutp3biCb8gi5PPNDdlQGr3T+1mSsGQXXeVAZPcy2MwSDvsQ7Isf+vHkoanKA
+	 CutiWs31PO4+Oo/8qAfAKnY11aIKb3eFgzxaDra1tbxJmoeORytZUz2QaZyAniQbuff+O
+	 QQfE8AJb4nxaJ3Fb2d5GDpzRythipTohTGV2qsQ6nUmw3n63Xxq7blU+GNDF0Sia5fTRh
+	 +zvX7Qo5cO01MgkZRAeRlmblfv4oRbdrOvw8C98U3ESjKfJNhS6FSnwP1RGq5XHmdpB/X
+	 x9YUfAT1GS68rLDqMBDhwOs5WBHFbmJJQnXVDN7NsvvBJaeJbXupMZtVikMDZDb5n1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.xidian.edu.cn;
 	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
 	arc=none smtp.remote-ip=162.243.164.118
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42A00606A322;
-	Sat,  5 Dec 2026 16:49:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A00606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A3A3606A31F;
+	Sat,  5 Dec 2026 16:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A3A3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=fAsl91gRET
-	/7Lkz4Vqfdf7Ma9MLWS0IBunG0Paib//I=; b=DKeKdmKveujgkTyQXYS3J+ktp+
-	WCAx8BwcTRHbqlprYlVNkic6EeXq1xcUtz5EX5dVSisMyrU320/8X23rI+tjRUNf
-	n8utXMLAAyR3ypWYx2Y8hGYi5HGs+8W8g9r/Cu1Sdij/V4BcLNDLKmUBn7lAi9H7
-	5q0LyBRV3EtDf8QWg=
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=c1Iqv3MKee
+	2I7anhQ0H3g2I4qVgGh17XAyDDU57Nsgc=; b=CfV5xVAip+ApMKqhbve55WLV3W
+	aeUYvDUN82FO4bOaYHtxP7Zc5YGs64xdZy8myQcdycw34JK/O8bQijGZrw2UgKnR
+	Y2YnYnPASpZPd9XhzxK5vfWN+KrvspBOvYjGRLMXBhezhmIjbt57ZCpZJ471oXyc
+	5IVHou9w3euhynAXg=
 Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2vP+jQBRrYW6UAg--.38777S2;
-	Sun, 06 Dec 2026 00:49:40 +0800 (CST)
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAGBfhmQRRrm3GUAg--.20527S2;
+	Sun, 06 Dec 2026 00:52:55 +0800 (CST)
 From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
 	Bin Yu <byu@xidian.edu.cn>,
 	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] wifi: brcmfmac: avoid WARN on unexpected PNO result metadata
-Date: Sun,  6 Dec 2026 00:49:39 +0800
-Message-Id: <20261205164939.4080-1-25031212351@stu.xidian.edu.cn>
+Subject: [PATCH] gpio: viperboard: implement .get_direction()
+Date: Sun,  6 Dec 2026 00:52:53 +0800
+Message-Id: <20261205165253.4264-1-25031212351@stu.xidian.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -59,109 +59,107 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkC2vP+jQBRrYW6UAg--.38777S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxAw45uF1fJr4xtFy5WryrXrb_yoWrJw13pa
-	43JFyYyrWUGa129w4fXanFyF4Yqws7J3sYkrW2kr9xuF98uFn8Jr4UtFyF9r1qkrZ5A3ya
-	vF4vyw1UGrWDWa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+X-CM-TRANSID:BbQMCkAGBfhmQRRrm3GUAg--.20527S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGrW3trWUAF4UWFWrZFyftFb_yoW5uF1Upr
+	43XryxGr15Aw47twnxA3ZxAry3Cw1jgFW5JF1Ikry8Aa1avrn7tFyqvr1rXry5Kr98Arn8
+	XF48JF18GF48AFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
 	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
 	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
 	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
 	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
 	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
+	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
 	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUs8nYUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUSD2sUK00HugABs-
+	IYCTnIWIevJa73UjIFyTuYvjxUV1CJUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUSD2sUKNsJSAAAsU
 
-brcmf_notify_sched_scan_results() and brcmf_wowl_nd_results() parse the
-PNO scan results reported by the firmware.  Two fields of the result
-header are currently validated with WARN_ON(): a status other than
-BRCMF_PNO_SCAN_COMPLETE, and a result format version other than 1 or 2.
-Both are device-provided values, so a malformed or newer firmware event
-can trigger the warning and taint the kernel.  The unsupported version is
-additionally parsed as a version 1 result, which yields a wrong offset to
-the network information.
+The GPIO core warns in gpiochip_get_direction() when a user reads the
+direction of an exported line and the chip does not provide the
+.get_direction() callback:
 
-Handle these cases the way other invalid firmware data is handled in this
-driver (see brcmf_inform_bss()): report a partial result through the scan
-debug channel and reject an unsupported result version with bphy_err()
-instead of warning.  A version 1 or 2 result is processed as before.
+  WARNING: CPU: 0 PID: 3996 at drivers/gpio/gpiolib.c:431
+  gpiochip_get_direction
+  gpiod_get_direction
+  direction_show
+  dev_attr_show
+  sysfs_kf_seq_show
 
+Reading the direction of an exported line is a normal operation, so it
+must not emit a warning.
+
+The viperboard driver already tracks the direction of every line in the
+gpioa_out and gpiob_out bitmaps and its get() callbacks use them to tell
+input from output lines. Report the tracked direction through
+.get_direction() for both chips.
+
+Fixes: 471e998c0e31 ("gpiolib: remove redundant callback check")
+Cc: stable@vger.kernel.org
 Co-developed-by: Bin Yu <byu@xidian.edu.cn>
 Signed-off-by: Bin Yu <byu@xidian.edu.cn>
 Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
- .../broadcom/brcm80211/brcmfmac/cfg80211.c    | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ drivers/gpio/gpio-viperboard.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 62d072b6369e..8d78c2e75da3 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -3850,9 +3850,6 @@ brcmf_get_netinfo_array(struct brcmf_pno_scanresults_le *pfn_v1)
- 	struct brcmf_pno_net_info_le *netinfo;
+diff --git a/drivers/gpio/gpio-viperboard.c b/drivers/gpio/gpio-viperboard.c
+index b8d6dff5b663..432071a25383 100644
+--- a/drivers/gpio/gpio-viperboard.c
++++ b/drivers/gpio/gpio-viperboard.c
+@@ -252,6 +252,15 @@ static int vprbrd_gpioa_direction_output(struct gpio_chip *chip,
+ 	return 0;
+ }
  
- 	switch (pfn_v1->version) {
--	default:
--		WARN_ON(1);
--		fallthrough;
- 	case cpu_to_le32(1):
- 		netinfo = (struct brcmf_pno_net_info_le *)(pfn_v1 + 1);
- 		break;
-@@ -3860,6 +3857,8 @@ brcmf_get_netinfo_array(struct brcmf_pno_scanresults_le *pfn_v1)
- 		pfn_v2 = (struct brcmf_pno_scanresults_v2_le *)pfn_v1;
- 		netinfo = (struct brcmf_pno_net_info_le *)(pfn_v2 + 1);
- 		break;
-+	default:
-+		return NULL;
- 	}
++static int vprbrd_gpioa_get_direction(struct gpio_chip *chip,
++				      unsigned int offset)
++{
++	struct vprbrd_gpio *gpio = gpiochip_get_data(chip);
++
++	return (gpio->gpioa_out & (1 << offset)) ? GPIO_LINE_DIRECTION_OUT :
++						 GPIO_LINE_DIRECTION_IN;
++}
++
+ /* ----- end of gpio a chip ---------------------------------------------- */
  
- 	return netinfo;
-@@ -3904,9 +3903,10 @@ brcmf_notify_sched_scan_results(struct brcmf_if *ifp,
- 	status = le32_to_cpu(pfn_result->status);
+ /* ----- begin of gipo b chip -------------------------------------------- */
+@@ -388,6 +397,15 @@ static int vprbrd_gpiob_direction_output(struct gpio_chip *chip,
+ 	return vprbrd_gpiob_set(chip, offset, value);
+ }
  
- 	/* PFN event is limited to fit 512 bytes so we may get
--	 * multiple NET_FOUND events. For now place a warning here.
-+	 * multiple NET_FOUND events.
- 	 */
--	WARN_ON(status != BRCMF_PNO_SCAN_COMPLETE);
-+	if (status != BRCMF_PNO_SCAN_COMPLETE)
-+		brcmf_dbg(SCAN, "PNO scan not complete: status %u\n", status);
- 	brcmf_dbg(SCAN, "PFN NET FOUND event. count: %d\n", result_count);
- 	if (!result_count) {
- 		bphy_err(drvr, "FALSE PNO Event. (pfn_count == 0)\n");
-@@ -3914,6 +3914,12 @@ brcmf_notify_sched_scan_results(struct brcmf_if *ifp,
- 	}
++static int vprbrd_gpiob_get_direction(struct gpio_chip *chip,
++				      unsigned int offset)
++{
++	struct vprbrd_gpio *gpio = gpiochip_get_data(chip);
++
++	return (gpio->gpiob_out & (1 << offset)) ? GPIO_LINE_DIRECTION_OUT :
++						 GPIO_LINE_DIRECTION_IN;
++}
++
+ /* ----- end of gpio b chip ---------------------------------------------- */
  
- 	netinfo_start = brcmf_get_netinfo_array(pfn_result);
-+	if (!netinfo_start) {
-+		bphy_err(drvr, "PNO result version %u unsupported\n",
-+			 le32_to_cpu(pfn_result->version));
-+		err = -EOPNOTSUPP;
-+		goto out_err;
-+	}
- 	datalen = e->datalen - ((void *)netinfo_start - (void *)pfn_result);
- 	if (datalen < result_count * sizeof(*netinfo)) {
- 		bphy_err(drvr, "insufficient event data\n");
-@@ -4076,6 +4082,11 @@ brcmf_wowl_nd_results(struct brcmf_if *ifp, const struct brcmf_event_msg *e,
- 	}
+ static int vprbrd_gpio_probe(struct platform_device *pdev)
+@@ -412,6 +430,7 @@ static int vprbrd_gpio_probe(struct platform_device *pdev)
+ 	vb_gpio->gpioa.get = vprbrd_gpioa_get;
+ 	vb_gpio->gpioa.direction_input = vprbrd_gpioa_direction_input;
+ 	vb_gpio->gpioa.direction_output = vprbrd_gpioa_direction_output;
++	vb_gpio->gpioa.get_direction = vprbrd_gpioa_get_direction;
  
- 	netinfo = brcmf_get_netinfo_array(pfn_result);
-+	if (!netinfo) {
-+		bphy_err(drvr, "PNO result version %u unsupported\n",
-+			 le32_to_cpu(pfn_result->version));
-+		return -EOPNOTSUPP;
-+	}
- 	if (netinfo->SSID_len > IEEE80211_MAX_SSID_LEN)
- 		netinfo->SSID_len = IEEE80211_MAX_SSID_LEN;
- 	memcpy(cfg->wowl.nd->ssid.ssid, netinfo->SSID, netinfo->SSID_len);
+ 	ret = devm_gpiochip_add_data(&pdev->dev, &vb_gpio->gpioa, vb_gpio);
+ 	if (ret < 0)
+@@ -428,6 +447,7 @@ static int vprbrd_gpio_probe(struct platform_device *pdev)
+ 	vb_gpio->gpiob.get = vprbrd_gpiob_get;
+ 	vb_gpio->gpiob.direction_input = vprbrd_gpiob_direction_input;
+ 	vb_gpio->gpiob.direction_output = vprbrd_gpiob_direction_output;
++	vb_gpio->gpiob.get_direction = vprbrd_gpiob_get_direction;
+ 
+ 	return devm_gpiochip_add_data(&pdev->dev, &vb_gpio->gpiob, vb_gpio);
+ }
 -- 
 2.34.1
 
