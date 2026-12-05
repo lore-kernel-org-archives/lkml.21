@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453555;
-	b=h3yLzGR7KBj5kzIXoIVlDHUC3TJaCQzrM6oKzLz5Ok/awinCzwUPxbquqpMQjlWzO7Hd
-	 OhLbo8GpflRysroPcalnwloWnsEsiOMRGkNjF8vYI2/POB+qLTH6VqHwu8q8Z75kBgeNP
-	 COMLMzvnUtU3D/Y+cLhZUWo6CW+jx+lGASTi3sF4H0smYOrBSSz8xlD/zMssjNTRfx/h8
-	 cNpDYIrVSeOxTopWjm0M2Xi8i8pKF+Fm7V4NVJJ5ZHW3bTo46UNUfiURh28KqeF73paER
-	 izcGjgrMwf17PqxiUQnYRyyX8ijqhbrca4g+uAPb3ncSF1L1mF4lSIXfa9KvU2ITj5Q==
+	t=1796453624;
+	b=zSAcmNqR7uhTXZTRqJFHv0tIjeIq85VUYNXZiFLZTBKztsktRg/qL55OfB5G13RzaSGF
+	 Pg32vin5TIrJJP+sCb9OLnYc7qO7NBlsyWLzho4nnF9gqf3wPdId0l3DoiZOD3enKcvgQ
+	 iBccXa0LZTjAN3wlHE5NAozfpHwQmtmkA2O1hiG0+xqwzoE0gAaBn5y3Fq0EQ1poPlDFt
+	 QAh+gteZ0+5tbhWQ7ciB7FTy+bZENbSS0T3U5waCmE2Bu9357ZISUbtLtkh2wI+mJMNYj
+	 wT47/FfIGU2spEE9VDBK6ush3xa8+gVawzukTb0eKp8Y8JXT1UY5bLH5mZiDbUHCq9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453555;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ZtEh0eWd3Jl+VdGIlxBFjh8k3rH5+Fvn5LdfqqaLxls=;
-	b=4n/HXrTCH70mBamfE/buJwnczXNErZZKWpHAXoGWEdoTtOgdz5yVQ2EyM4S0lcLr7n0c
-	 X2uCYQOddBAGXsweOBnx80Y3GswIPTtutn02mBF1TVPWNabcXfFfInk8cyzS2C4iTHzn3
-	 Xx3zJY8XQVo+UAjPgzL5Xu2BJz4hUUszN6T0JdUmQW+jrObjelC0flLxx5Dv5fnsMeEMC
-	 iAE4J+HzCrmoMVrFAUDXe6AO5PlrOSyohAvJJPWdMxgKq1Fr714t+Lq/lNIMzqWRXfV32
-	 qEZBQ7E8ejzvhwUW6k02zaK6ep65+KNDpemd7yNcVBUxeoKjclvuCuJ62UjP1m8O+Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453624;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=uy7D8O79FAVoJE5u5LdkXE9GygBfKn9Qll8B0BZOihY=;
+	b=oV08BOV27W2D8024wHgEhNPTgyKDq+KTdWx8fJHhtdofVbMQKms2bWh/xrJkRAP+UfQV
+	 koVHlOlj0w21gGJ+PFibjn2oYWH2ZNEzpO8zDUOzZBtiDAn22G7K3CKdDOcLybnpHTQRy
+	 Q++G/qBN7eS9h9+K6N1886a2Yhkm83/Q6rIFYBeT81C8+IOhGshN6oZ2iP2q4Zj+PJG7E
+	 nyejo7pDTkCHtUfXgRPIwYVEJpPKJ/wnHhGi1ozDSlBUNXJYhFXjZgA6krDnHdTRkw6Jx
+	 iVrP6AnYmgi86DwNhDkdEUNjKE3nKlG8wBvkjK9w94Mts1stn19pncBvOnzI1xf1dvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQk8JKEc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WDSfE/Zn";
+	arc=none smtp.remote-ip=209.85.160.47
+Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A91BF606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:52:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2F2606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:53:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB2F2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQk8JKEc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E4931F00A10
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:52:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453555;
-	bh=ZtEh0eWd3Jl+VdGIlxBFjh8k3rH5+Fvn5LdfqqaLxls=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=eQk8JKEctgBOMscK8XCwepKpZ15ObTL78w60cjnddrV7LFsDLOqI1HZdxPL7Qxz6S
-	 9/pN+mnBJPXUzXlGlLieIJwEp9j4eW6BUS3/iSEnBLSpK7aIXXDhT6GthZqdb7BU4k
-	 oXJwZjjKHy4YEunY2edqJvWVZ05H/ES70lM6YQ35NCBdCtyoIJGOG0I+lAmiyuYIUl
-	 H4Ju3WwwlrwNP3a6sbySMlFO0CRhkoB3vo5yZDT53Jp0PomnYv0Tjm0L7Krz4Tzmh2
-	 yqhAA1mZ8puRVOt7KB+kDzePvlxjPNa6BX2NjtjTs8pUK2NCU5chp8KTxu/W/LpYyS
-	 +C0AIr3J0pJBw==
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c52760864dbso134975866b.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:52:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFGNK4bmwnzmytZEpclXa1zi1m+AFp2ECstJZjNv5ndGsGM/WpuM5/L6tvlkucAFnAFI5vDbhjspKfZ6gI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+h/DvTnQUC/0+mHc290M7bdofIGE4W/ZVOVP/cJGHq+RMbBXgC
-	LqVa57l5UY06my5DHzSnWqSbz/hd5Klhv39J2vX5AXpvqcuFdGIEi+6k+5udlZH7zaYnXjBTwCI
-	vlrHAa73JZWsLOfM98LmEEmhzQAV+I4U=
-X-Received: by 2002:a17:907:2da5:b0:c52:76ec:9dde with SMTP id
- a640c23a62f3a-c5276ec9e81mr182051666b.34.1796453553879; Fri, 04 Dec 2026
- 22:52:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WDSfE/Zn
+Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-4d02cee5554so638225fac.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:53:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796453622; x=1797058422; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uy7D8O79FAVoJE5u5LdkXE9GygBfKn9Qll8B0BZOihY=;
+        b=WDSfE/ZnJ+eAj6JCvP+6ruVNdD/8IAMa5+887oxC2wWcN+MalgYcPBVwUdVlIcWqJm
+         dkJpE505JDVx2VzNWPWcyFMFyQuaagHAPs4VsOiHjGlqkTwPBml1OuGrT2JjhpUYAtNm
+         pjPijiFY+m2C2W/3i82qCUdhIzY6edznM0bvHKtAe39nn0IOvdPvhYhizqqFVh2M49q7
+         CCwYZvPNYlWlNKhOZKDusE5NddipiliVonk/EWqqP2fQ5Y5cMVLQnkDwfuPMQPkTgaqN
+         rLAZnpn4sUmdZuQzxv24AE/y+W0FlynZ+F3GJhmGRVbc5dtnOk/EysMGzMl4PlZAmd4k
+         D4Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796453622; x=1797058422;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uy7D8O79FAVoJE5u5LdkXE9GygBfKn9Qll8B0BZOihY=;
+        b=nikne1sP68hyiZLHyC0DDVGd/l1tmbxIuuWOaLo8jGA8f6zSHW3pn/p3FpEoCS4lWY
+         jqSwLotO2UzYEDMvunB/iZ/PIGN9E/cfoX+DHyNTSec2kF7/mj1PV4qvQmL5pcXafkid
+         xtVezQCz2BgocZV+l0ScrZrhZZVjLsd8QmL0D1phw+4pX0Z2429oOKyzZ67dQ0XRMzN7
+         pwEpkxopl0Wgnt/wViIziHSRFAL4FI56/VebqhUIuYA8mzlPy2Vr7CvNZqX+S28EXi7J
+         yXpIwwENFaerQbxNQyuysk+inqVOprYw3zUBYoZHTLWqDeAmcIqqQHBbcbclNRjAxgc0
+         XFnA==
+X-Forwarded-Encrypted: i=1; AL+hErGXTzWt8q1BZ8vdKkXJ5N31TwkwKvUwb0Rh+FX/Sc6M+WTr8bTgTAPBON1YUSL8lkoeDBA21ircADEYbd0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8yI3qUsOM1VQgbLmg1OtdV9b2kquWMJk0qaVn++4YvQTggTOG5
+	wNGdIQX41BUSoBwJEheg8Qkah0zQvQwZrhyqwxI6S5WFvaOmbeaqNWxT
+X-Gm-Gg: AZFdTZelR+1bpb1kfUZym7MJmjiKVIaJcqjoTwR/Ky8ENO8ePCW0APadqMa34dibloH
+	IIPdrl1VTOHKAZVUzyG9jM4qECXialfBqHoW7X0c+kZoVcHmdE9K37qXi8YEcBvZzQ5tE3UPby0
+	4dZs61k3k7Rof5wstYZxHpOdeDK5TAOT2iQFygc9Gm7tCiTEN/m2iM9AsGOkqfwJZOcNYNMHm3+
+	BFBM8SR7Q2psusR9FTp58g+AR5sgodFYoEutF6bWXROclalG5vSEWbUKOIRRWcoyw+/tyVa26yq
+	L66PFH2bRlKs3PodYfBut+xTi/5UfkgEV41E6832d5xaURzlkw3SMtHes4P5timXTJNWkWxcAsr
+	VKqvQCnsP19aWtBprJLCL/kKFZPvP1lee+JzzY71ZzPkRTUZxW8WVmOMXvWWp1FOHMHAU+23gBI
+	WnF53ZkoWbN2PiV/frpe93LxVqv+4xSlh7hVWbis3xvY4sbQvxZfBgGXmFpsKwmvyMBEFc5vPWk
+	AxHXJZ/aR3xoNaAOiiM5hNzIHXFLuqXXB5GUJd7z0Z5yP183gRIK1xatcmF+mRvrZ1Gjxyv1Def
+	lKn41Me4uZ3EQSyNO2ZoQQqFhX1Hc0ThxdMO4HgpZ9Y21gFw0Q0h1qmrRDvwrn//a5zjcMvZcV7
+	yhEgH0CAzipSvyE+BO+Qf2dqthnlokYeywBFikgT/nm2ui3h/2eKFCujCFhL9Xa4tVpl9wqCsXe
+	LqYbZPnDVtMlNs8QhNqdekmGrkdvJ/DOv8VTOJquOsacrPtS3Zb5tN0Lw=
+X-Received: by 2002:a05:6871:73a0:b0:48f:e0f6:c45d with SMTP id 586e51a60fabf-4e3d72daca8mr3489427fac.43.1796453622621;
+        Fri, 04 Dec 2026 22:53:42 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e39ef2b990sm3049259fac.0.2026.12.04.22.53.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 22:53:42 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH 0/2] mtd: onenand: fix OOB transfer lengths and offsets
+Date: Fri, 04 Dec 2026 23:53:32 -0700
+Message-Id: <20261204-submit-onenand-oob-fixes-v1-v1-0-6c68634d239b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,70 +93,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <ksmbd-lock-cancel-unblock.20261205@iiitd.ac.in> <20261205043038.4003485-1-piyus@iiitd.ac.in>
-In-Reply-To: <20261205043038.4003485-1-piyus@iiitd.ac.in>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 5 Dec 2026 15:52:21 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_O6Fqka+iD6VtQZNCmEQAaie61BDZFWGefEFLawK_xcQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oc0SaCNd_jLQpZZo3pDZDwCH9759LavWiOPVkwwpjzfXoaI0dmvtjQMVs
-Message-ID: <CAKYAXd_O6Fqka+iD6VtQZNCmEQAaie61BDZFWGefEFLawK_xcQ@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: unblock a deferred byte-range lock before freeing it
-To: Piyus Kedia <piyus@iiitd.ac.in>
-Cc: linux-cifs@vger.kernel.org, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw7CMAxEr1J5jUUSIpC4CmKRj0uNVAclaVWp6
+ t1JYOHF88y8HQplpgL3YYdMKxdO0kCfBgiTkxchx8ZglLlqoyyWxc9cMQmJk4gpeRx5o4KrRq2
+ iv9hbGK0P0AyfTL+sCR7PP7f5m0Ltyt7wrhD67CRM/TXXeO4ntFU4ji8mXPM4ngAAAA==
+X-Change-ID: 20261204-submit-onenand-oob-fixes-v1-10db347cf4bc
+To: Kyungmin Park <kyungmin.park@samsung.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Thomas Gleixner <tglx@cruncher.tec.linutronix.de>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
 
-On Sat, Dec 5, 2026 at 1:30=E2=80=AFPM Piyus Kedia <piyus@iiitd.ac.in> wrot=
-e:
->
-> When smb2_lock() has to wait for a byte-range lock, its file_lock is on
-> the posix blocker tree while the work sleeps in
-> ksmbd_vfs_posix_lock_wait(), and a later request that conflicts with it
-> is queued under it, on its flc_blocked_requests list.  The holder's
-> unlock wakes the waiter but leaves those requests queued on it.  If the
-> work is then no longer KSMBD_WORK_ACTIVE, smb2_lock() frees the
-> file_lock without unblocking it:
->
->   kernel BUG at fs/locks.c:312!
->   Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
->   Workqueue: ksmbd-io handle_ksmbd_work
->   RIP: 0010:locks_release_private+0x19a/0x1b0 fs/locks.c:312
->    locks_free_lock+0x15/0x30 fs/locks.c:362
->    smb2_lock+0x2809/0x2f40 fs/smb/server/smb2pdu.c:11486
->    handle_ksmbd_work+0x4d7/0x13d0 fs/smb/server/server.c:223
->    process_one_work+0x6f7/0x11a0 kernel/workqueue.c:3497
->    worker_thread+0x417/0x7b0 kernel/workqueue.c:3580
->    kthread+0x23c/0x290 kernel/kthread.c:436
->
-> The work's cancel_fn, smb2_remove_blocked_lock(), does unblock it, but
-> a CANCEL can set KSMBD_WORK_CANCELLED while no cancel_fn is installed.
-> smb2_cancel() matches a synchronous CANCEL by MessageId on
-> conn->requests and calls cancel_fn only if one is set, and smb2_lock()
-> clears it in release_async_work() after every wake-up, before it tests
-> work->state for the retry; it is not set yet either between a deferring
-> vfs_lock_file() and setup_async_work().  A CLOSE after such a CANCEL
-> does not call cancel_fn, since set_close_state_blocked_works() calls it
-> only for an ACTIVE work.  A retry that fails, with -EDEADLK for
-> instance, frees the woken file_lock the same way.
->
-> Unblock it on each exit that frees it, as do_lock_file_wait() does with
-> locks_delete_block() after its wait loop.  That wakes the requests
-> queued on it, which retry against the locks that remain.  For a request
-> that never waited, which can take the error exit too, the call finds
-> nothing to do.
->
-> We found this with a syzkaller-based fuzzing harness driven by an AI tool=
-.
->
-> Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-> Closes: https://lore.kernel.org/linux-cifs/ksmbd-lock-cancel-unblock.2026=
-1205@iiitd.ac.in/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-Applied it to #ksmbd-for-next.
-If you're going to submit a patch, you don't need to send a separate bug re=
-port.
-Thanks.
+A spare-only read that ends partway through its last page can copy more
+bytes than requested. Separately, OneNAND uses low bits of the main
+data address to select spare bytes, so a read or write can start at the
+wrong position within the spare area.
+
+Limit the last read to the bytes still requested. Take the spare
+offset from the OOB request and have the bad-block marker writer pass
+its offset there as well.
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+
+---
+James Hilliard (2):
+      mtd: onenand: limit the last spare-area read to the remaining bytes
+      mtd: onenand: take the spare-area column from the OOB request
+
+ drivers/mtd/nand/onenand/onenand_base.c | 130 ++++++++++----------------------
+ 1 file changed, 40 insertions(+), 90 deletions(-)
+---
+base-commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git mtd/next
+change-id: 20261204-submit-onenand-oob-fixes-v1-10db347cf4bc
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
