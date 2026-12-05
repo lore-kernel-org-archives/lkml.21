@@ -1,116 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796476649;
-	b=E/ny7XohMqc5Kfgjx22dhuOF2e8V5UxCscG6ICm9E1D7EnmSKKNtwS/ZITPXmVMqsbvs
-	 lhIjzzDRNQWZIs1j4KAuzP2vngnE0fkhModCLLZNUehDtDim+XNqgupukIM6UdM0f/Au7
-	 gRR0s51b8A7gIa1aCcjPtC5jZegB0hABYyz/0HcXEgx6akIKIk4nVGMsMH+3qbNAqFGPH
-	 uJCuwf/VJyRfaXxJISWY5U6XQdtk0CNTrpWxnK9P6zx8xrc25KvWnrrWLK2FLgiC5yMHO
-	 4DGFqkLWUvNZ3sw4TmAie/y2RutTvsg3yL/q81olQ1UB3HrZhhYXzH7eCw4gdYo5MAw==
+	t=1796476650;
+	b=kXLTxHPYeUTb38Lr2kQpr1ebKvNSht4k2EV6LlQoAk2e8erjEg3ELMQFDpI6IaQoiZDa
+	 RT+ILKY88wOLsOHdPJamDHFLO1a4S82BM3IZsW1cu6kBLDzGG7EBGN5NKZ/J9CqJewOct
+	 SVQNqK+sT6HKhYpFHNkST03m4GqI7KGzy14+8yicdCR/03/YtGJaDHMmyR0m+WmEruGXI
+	 Bg1ns+3CCiHM1GZ6lEk8NPm9FFUutWoMwogVpXoHzxF8o9PIUBbvcNanKdMvwOQ73K5cC
+	 e+xzqShk9pUfL4QQB5ncb47kVRIyNG2C2FfETGQZ3MIC7U67tHboU+dfjAnWbfp1WGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476649;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=krDzC1bKPB/lYAY6AkwqvSPRq4bVBHx7hWo6EjcgVzI=;
-	b=vWp4kihuWfCJY1ZDG0Ml2Bv+UdDHawCkerFNXrLI4Xp/2uhbTIVA4TWDnzm0WXajogPv
-	 6yhCKzClzMasSfDjqVpaX7sKuuLy0ShP/ZZq/XGLSy70RQKMhbv40iqst7/wQpz/uYBwp
-	 /3drboNl3OsjZxQJismlJMhC89GpVp/wRkTeypgXkzu3uZE2k7dW7Tubex8HZqvFrjZtZ
-	 CZkYfy0kIvwIuMSIQz7m+/UuDpexUGhNg2VYjlUH/U2uZmFHJpbKWXHNj6epr88TFRrpx
-	 u2kEzpCKfeXKAm9yxvMPaW4tkdjRhYdfdlUv65doBk0CZMob/GV6EQRUPff+asuPqVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476650;
+	h=DMARC-Filter:DKIM-Signature:Mime-Version:X-Mailer:From:Date:
+	 Message-Id:X-Lms-Return-Path:Content-Type:Subject:
+	 Content-Transfer-Encoding:X-Original-From:To:Cc;
+	bh=It/CxyZQjXzeWJLoEukqiGBrcvWqT/ai+maAQXr0Mu4=;
+	b=RgutmW5YpG6h+nj8lMCpKcTY37eVA9Q20lmdKZwV593lhtes4u7wmwGVJjTdNa89vy1e
+	 DdMZYh1W8d74ZQYwQ72w+BP/gO+MbRNF+CfX8SZ6lcBI/UKIcTe006MDUGAwlarRRWvJo
+	 cS1/hUvgF4GGClHvMHkD1WZQ2cSOW3A6lwAbWOFEt0GWWqZQSowdEiRYdnMNF4HIxEQfH
+	 6UVvbj07AwqWeZQOT5p5RtQ9MSE7YLFgVRrJu5PrBHbkTHMHKadlc4SVUxKYNM1XCjXet
+	 yAB4f4iDlXZkyw45R/twsPTFPGbx9VjtUd+pnVOZTLQS1q6poPma4er2WXQTDD7cjPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=mpqYvmQB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Srg42EWs;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FGeG5Pxx;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A230F606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:17:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A230F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60DBE606A332
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:17:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60DBE606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=mpqYvmQB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Srg42EWs
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id D98137A013C
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:17:26 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Sat, 05 Dec 2026 08:17:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm2; t=1796476646; x=1796563046; bh=kr
-	DzC1bKPB/lYAY6AkwqvSPRq4bVBHx7hWo6EjcgVzI=; b=mpqYvmQBnKHGcC+yN6
-	7A3h2yf9hdPsaogV/RoIQgRx8hSdG51KdUsQq5YAq2zfJVXovIRrxQfSm4PRm8zI
-	nBQpL/tZqeWzjhYjEPxUjPgBRhn/79iLg5YYuRlw2W1lwQGkDo8gmm6tLhfP0J6p
-	r+klRNT8mIMlgc+aEyMkS1ORU2JYvVYa0Go1AdzDi9TueMY0hz9YmsMCaDFHaJnN
-	86z82tyKeOReb2Lp0eu9dsNHcOvjCwPUWf3gnccIcSXV07dnoUuUCZg9QVOk4kfP
-	d8L6jnBzu7UBv5gRWCOfE5e8CnNoZKjawLaoP0ybBXYLOy4lGkQii6c97S1KevEr
-	EIWQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1796476646; x=1796563046; bh=krDzC1bKPB/lYAY6AkwqvSPRq4bV
-	BHx7hWo6EjcgVzI=; b=Srg42EWsEcqfpzPHT1cW5xYtvwi0UvGuphEvLP9u0suj
-	84zn9BMBqBsBxWLxHhf87IaQb9Kh3l9LsKdvSbJbsXX6K3tSck6urahHgke2wyHb
-	2wty4KMXpmsO2SXHUK+s0vBTDwGc3qwOmmJ7bWmyR8Ax7wGfEDpot9Jsf6CqC+n5
-	tpMV8bb5Atu6X8lvrF70H0TbP0uD+JmilkWG3RayyWLKtHOYsgctNwmNc45n2Ayw
-	O0i6Np5MGGsD1IJ3ctD/yssjs8IAmvuFpArbiJph1m7mAe2bZ4YBPvEbJN8BbJgz
-	EkQFzlkPQ9UHtzxlUkSF7NgtgQ5dtJE2DOFzlhkw2Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796476646; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:wWIgywfifWeTZjqR+SORpEdYWL1SHGnB7/X/7JYkQ+0Sub3
-	/rpH0jDcDocPpAa22lb0dT4JqRQ/XfsD1q0+qhNV6lYX2ait8PPsrlH8cPRwM8Rk
-	jSKJ5AnuG6ZjUrKov244S85TnAcPCQZpBmHi5K4t3akKVxnQcIKjMjmVM1TcUcmG
-	a9vUh3+z0Du4LMyFrhbTyTiPPdzCOFt0bYPYU0NAaw+62LxL04hLHpTSAoH5VtIz
-	709RCAyBiUYjkwTcCDtrY/jXlWyhwzXAqvmqJX4JxoRZJoj/qAVxWtvsUzi65kjj
-	/dzrbNTFV8x5f+eJP3b6u4pObRFjq9lFWp6K/pg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:gFcRgpaRzO42YpsZUceFuJVZ+/22i54+k/kCK1nwk3o=:ZMrEplcZQgEmqvkgP4S3CbJVbLA/HPBmYfSppgf3Kxw=;
-X-ME-Sender: <xms:5Q4Ua6FMMiYOkFpyT_WQsTE2uI1Usy2n2b2DrSRYd7fNxgsqZZSxGQ>
-    <xme:5Q4Ua_kS14iAQIXDp-heT1jFZiYTDEwWdpDzOYbgXYAHxPTTsgbKhLK-BOxB6WNTr
-    N1vlgK-GDF6J5jHnLOL3s1ZFN9YXcAWXBfk9sDbjXiLuHaZkVyd8PQ>
-X-ME-Received: <xmr:5Q4UaxGCEvQd7x-a4aakvKw2DNhQOpllHR3KA-3dNVQsYBBVIFs3YnpIjEysE1roC6B5M6mSvjRSVzTyYfalM3eJhSvi9jafGZqCag>
-X-ME-Proxy-Cause: dmFkZTED63ALYb5qPYpgCS59nnsqGaMviMCIknb4Oll2zmQ+tbk6Q9wwGlS1QDsf1SrR9b
-    TqVD0JJRbH6ETgmpi/mDlLu7mbUnaN9gmdEet6WQDo43SYL4bgPRmunC9YePnvD4AkuM/M
-    8dZky88Ar8BIwb+EShlgnm5RJChWw8LaL481eGDpLp5Tdt0DjSwHg5BEHFJ+r6J6e/V76x
-    joZ8J7BV4+0jjcL6QBt7/33zFMoTDYOW25KPlB8xdUHOAwj2PTQPZsDUOdW1fBdEhc1Vyp
-    E/9YklTO0r+g8TCd2rwZPNTyjRldyyQkSXhzSzwmVJIYOGqpZVB64w9vFShA85/UstrxQ0
-    2gMxkYVu0D1OxYf1JkS0f9Spj+LsMLqIqIdNqINBKhAuXMcSDCg6YDLtGNfreQ1+U0WiIE
-    9JFRZwQP+TrqTfbKZlzzEH92R1ku0o3mbWrdBk/abb3/dbCoLLM9W83CIzYTW7sfAGE+KB
-    fNr6I3flSXoj2/1Jjz6dUmTilX+WlnCZLjFEHDeARBWXRNWRf9OvKnwaZQFulNgOsj/MUX
-    pyxIOzUe/UeAPu1Xy7zVKCIq87pK9ctRx2/lrQIg0pwzJn9SDDGOvG5M2w4kXnK2cc46rp
-    ut0K3WODQRUV43rmHP9WvPclV66dCS0OMYF8NHL6dIxv4D23lK4oApNxgsqQ
-X-ME-Proxy: <xmx:5Q4Uaywo-BWdoP7HbMh0sHaS0qhq3wKQF-oOOiHUA_zs6ukEjkZS3g>
-    <xmx:5Q4Ua6btLoqxI2zJ6M7aiEE_OjJaj20MeA_xVPYudWRh9mh25_ugNg>
-    <xmx:5Q4Ua9lv28WLgz6xc1nv3riwDI_KDpH7jxbB3RyUXO4Z2NboYuiWXA>
-    <xmx:5Q4Ua3n62gKObWCvjwh3ZDHGrhQNo8CttsNVvAqHXBsWFIbQMIqkLw>
-    <xmx:5g4Ua_SHHXKBFEcvyOY5o8HXKfqoffronKXEJ06f95FXxzh4bei_KRbi>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 5 Dec 2026 08:17:23 -0500 (EST)
-From: Janne Grunau <j@jannau.net>
-Subject: [PATCH v4 0/5] Fix import of dma-buf buffers as DRM GEM shmem
- objects
-Date: Sat, 05 Dec 2026 14:17:05 +0100
-Message-Id: <20261205-rust-drm-gem-shmem-imported-sgt-v4-0-f6ccbdafbb76@jannau.net>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FGeG5Pxx
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796476643; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=It/CxyZQjXzeWJLoEukqiGBrcvWqT/ai+maAQXr0Mu4=;
+ b=FGeG5PxxZyO0FhExqCH9l+K8xDds9hszJOd9YgAxXg5sQYxqiQp8mjdcpO6naGBloNwGTc
+ w717NbIqLlSXHKTolIb/qrW/kOjKDwr8aaghHRtseqKGlvJTAunxrVGhZA0yE/eUoNtig1
+ QLdLimo3mdmJnYCzhb4loxsBkZxS0tKWVo1eV++cQW4bfV5TBZWL+4gYTW6xsceVV5JalZ
+ 19bmxhOFbsZxk6QE+oFEvHu2BK1AUGvZEaeGd6f3ghyuSlcj/0ZRDfqmlFfB6Yihk4F782
+ 3bHkPH4DSLTWReVxphGmlA5Bds+toLI7tfgYrXDJ1Mn18YF+CjdHhTZmxlbaYg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,136 +51,128 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Date: Sat,  5 Dec 2026 21:16:49 +0800
+Message-Id: <20261205131649.84007-1-zhaogongyi@bytedance.com>
+X-Lms-Return-Path: <lba+26b140ee1+2c2858+vger.kernel.org+zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Subject: [PATCH] PCI/VGA: Serialize per-file resource counters
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NTW7CMBBA4atYs86g8U9Sk1XvUXXhOJPElewg2
- 0StUO5ewQYhFrB9i+9doHAOXKAXF8i8hRLWBL0wjQC/uDQzhhF6AYpUJ0l1mM+l4pgjzhyxLJE
- jhnhac+URy1zRtt440w6srIZGwCnzFH5vh6/vRsASSl3z3224yWt9394kEupukq3zTGaQnz8uJ
- Xc+JK5wxTd1B6Uyr0GFhEQ0fbij94Mdn0B9BxXp16BGQuudPmq2mhU9gPu+/wM3eV9ZcQEAAA=
- =
-X-Change-ID: 20261026-rust-drm-gem-shmem-imported-sgt-85c4a45be283
-To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sami Tolvanen <samitolvanen@google.com>, Lyude Paul <lyude@redhat.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- Janne Grunau <j@jannau.net>, stable@vger.kernel.org, 
- Deborah Brouwer <deborah.brouwer@collabora.com>, 
- stable+noautosel@kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4280; i=j@jannau.net;
- s=yk2025; h=from:subject:message-id;
- bh=ZMrEplcZQgEmqvkgP4S3CbJVbLA/HPBmYfSppgf3Kxw=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmwRvgdh6555P2/lX2noNfn6t9tCC6Sr9HfsF5D2awt3F
- ow6fk6lo5SFQYyLQVZMkSVJ+2UHw+oaxZjaB2Ewc1iZQIYwcHEKwEQmfGFkeMZz4vGPB7fC95yt
- zW95eD7qXIQsc0Bzz2NLjz2LVefcmMXIcGfDXeaKnqNPdBNfhK5nrX2ddaFP8uaquetXR1xTO3I
- mnAEA
-X-Developer-Key: i=j@jannau.net; a=openpgp;
- fpr=8B336A6BE4E5695E89B8532B81E806F586338419
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+To: "Bjorn Helgaas" <bhelgaas@google.com>
+Cc: <linux-pci@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>, "Zhao Gongyi" <zhaogongyi@bytedance.com>
 
-Hej,
+Concurrent unlocks on the same file can both pass the zero check and
+underflow a resource counter. On close, vga_arb_release() can then spend
+a long time releasing resources with interrupts disabled.
 
-this series is triggered by the discussion of gem/shmem.rs SGTableMap
-issues in [1] which has an additional issue with imported objects.
-Imported objects are supported since GEM shmem's AllocOps use
-drm_gem_shmem_prime_import_sg_table() as gem_prime_import_sg_table which
-sets the same function pointer field in struct drm_driver.
+Syzkaller reported an RCU stall during the release loop:
 
-The code is broken in two ways. SGTableMap::drop() calls
-__drm_gem_shmem_free_sgt_locked() uncondiftionally which it must not do
-for imported objects as the object does not own `sgt`.
-The second issue is that the imported object is allocated by
-__drm_gem_shmem_create() with sizeof(struct drm_gem_shmem_object) as
-size instead of the size of Rust's Object<T>.
+  __sanitizer_cov_trace_pc+0xc/0x70
+  vga_arb_release+0x1a2/0x330
 
-The first issue is fixed in the Asahi downstream driver together with a
-drm_gem_is_imported() wrapper change taken from the Tyr downstream
-driver.
-The second issue is fixed by avoiding to allocate Rust GEM objects
-from C. In addition to size issue v1 addressed Rust gem objects may
-contain fields with non-trivial `Drop` implementations. Those fields
-won't be destroyed in error paths in C code which "destroys" the objects
-with `kfree(obj)`. Solve this by re-implementing
-gem_prime_import_sg_table() in Rust.
-The same issues apply to drm_gem_shmem_dumb_create(). As Asahi and Tyr
-as render only devices do not use the `dumb_create` callback just drop
-it. When a future driver uses the callback drm_gem_shmem_dumb_create()
-needs to be re-implemented in Rust as well.
+Serialize updates to the counters, including the unlock checks and
+decrements, with the per-file lock. Drop vga_user_lock after unlinking
+the file. The final release has exclusive access to its counters.
 
-The series is tested in the Asahi downstream driver. As the prime import
-code path is unused in-tree I marked the fixes as not suitable for stable
-backports. The known downstream users of the code are aware of the
-issues and carry fixes downstream. I don't expect new Rust DRM drivers
-to be based on (old) stable trees.
+Fixes: deb2d2ecd43d ("PCI/GPU: implement VGA arbitration on Linux")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
 
-Link: https://lore.kernel.org/rust-for-linux/20261019-rust-shmem-fixes-v1-1-3f7f6de5b5e7@google.com/ [1]
-Signed-off-by: Janne Grunau <j@jannau.net>
----
-Changes in v4:
-- Update shmem documentation as proposed by Alice
-- reordered commits so that the documentation update folded into the "Do
-  not free SG table of imported objects" change preceedes the
-  prime_import_sg_table() implementation
-- use "`private` parameter" in commit message as suggested by Daniel
-- imported Alice's and Daniel's Reviewed-by tags
-- rebased onto drm-rustr-next commit ab51a68d2c0e ("drm/tyr: vm: check
-  the remaining length in pt_unmap()") to avoid resolve in
-  SGTableMap<T>::new() documentation
-- Link to v3: https://lore.kernel.org/r/20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net
+diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
+index 3e58b2c05c8546cacc00ba8b881f625c195e0c83..5d30a6d0df584b61431e8d604ac18b4d4e1c94d2 100644
+--- a/drivers/pci/vgaarb.c
++++ b/drivers/pci/vgaarb.c
+@@ -1140,6 +1140,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 	struct vga_arb_private *priv = file->private_data;
+ 	struct vga_arb_user_card *uc = NULL;
+ 	struct pci_dev *pdev;
++	unsigned long flags;
+ 
+ 	unsigned int io_state;
+ 
+@@ -1185,6 +1186,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 		}
+ 
+ 		/* Update the client's locks lists */
++		spin_lock_irqsave(&priv->lock, flags);
+ 		for (i = 0; i < MAX_USER_CARDS; i++) {
+ 			if (priv->cards[i].pdev == pdev) {
+ 				if (io_state & VGA_RSRC_LEGACY_IO)
+@@ -1194,6 +1196,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 				break;
+ 			}
+ 		}
++		spin_unlock_irqrestore(&priv->lock, flags);
+ 
+ 		ret_val = count;
+ 		goto done;
+@@ -1234,22 +1237,26 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 			goto done;
+ 		}
+ 
++		spin_lock_irqsave(&priv->lock, flags);
+ 		if (io_state & VGA_RSRC_LEGACY_IO && uc->io_cnt == 0) {
++			spin_unlock_irqrestore(&priv->lock, flags);
+ 			ret_val = -EINVAL;
+ 			goto done;
+ 		}
+ 
+ 		if (io_state & VGA_RSRC_LEGACY_MEM && uc->mem_cnt == 0) {
++			spin_unlock_irqrestore(&priv->lock, flags);
+ 			ret_val = -EINVAL;
+ 			goto done;
+ 		}
+ 
+-		vga_put(pdev, io_state);
+-
+ 		if (io_state & VGA_RSRC_LEGACY_IO)
+ 			uc->io_cnt--;
+ 		if (io_state & VGA_RSRC_LEGACY_MEM)
+ 			uc->mem_cnt--;
++		spin_unlock_irqrestore(&priv->lock, flags);
++
++		vga_put(pdev, io_state);
+ 
+ 		ret_val = count;
+ 		goto done;
+@@ -1278,6 +1285,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 
+ 		if (vga_tryget(pdev, io_state)) {
+ 			/* Update the client's locks lists... */
++			spin_lock_irqsave(&priv->lock, flags);
+ 			for (i = 0; i < MAX_USER_CARDS; i++) {
+ 				if (priv->cards[i].pdev == pdev) {
+ 					if (io_state & VGA_RSRC_LEGACY_IO)
+@@ -1287,6 +1295,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 					break;
+ 				}
+ 			}
++			spin_unlock_irqrestore(&priv->lock, flags);
+ 			ret_val = count;
+ 			goto done;
+ 		} else {
+@@ -1432,6 +1441,8 @@ static int vga_arb_release(struct inode *inode, struct file *file)
+ 
+ 	spin_lock_irqsave(&vga_user_lock, flags);
+ 	list_del(&priv->list);
++	spin_unlock_irqrestore(&vga_user_lock, flags);
++
+ 	for (i = 0; i < MAX_USER_CARDS; i++) {
+ 		uc = &priv->cards[i];
+ 		if (uc->pdev == NULL)
+@@ -1443,7 +1454,6 @@ static int vga_arb_release(struct inode *inode, struct file *file)
+ 		while (uc->mem_cnt--)
+ 			vga_put(uc->pdev, VGA_RSRC_LEGACY_MEM);
+ 	}
+-	spin_unlock_irqrestore(&vga_user_lock, flags);
+ 
+ 	kfree(priv);
+ 
 
-Changes in v3:
-- Bind AllocImpl's Driver to Self
-- Import Alice's Reviewed-by and Deborah's Tested-by:
-- Link to v2: https://lore.kernel.org/r/20261124-rust-drm-gem-shmem-imported-sgt-v2-0-000f7a9ccb8d@jannau.net
-
-Changes in v2:
-- Switch to Rust gem_prime_import_sg_table() implementation
-- Drop unsound drm_gem_shmem_dumb_create() as well
-- Add `#[inline] annotation to BaseObject::is_imported()
-- Drop typoed mail address from To:
-- Added Alice's Reviewed-by tags
-- Link to v1: https://lore.kernel.org/r/20261026-rust-drm-gem-shmem-imported-sgt-v1-0-36f15ace04b1@jannau.net
-
----
-Janne Grunau (4):
-      rust: drm: gem: shmem: Do not use drm_gem_shmem_dumb_create()
-      rust: drm: gem: shmem: Do not free SG table of imported objects
-      drm/gem/shmem: Initialize private objects via drm_gem_shmem_init() too
-      rust: drm: gem: shmem: Implement prime_import_sg_table callback
-
-Sami Tolvanen (1):
-      rust: drm: gem: add an is_imported() accessor
-
- drivers/gpu/drm/drm_gem_shmem_helper.c |  34 +++++-----
- drivers/gpu/drm/nova/gem.rs            |   4 ++
- drivers/gpu/drm/tyr/gem.rs             |   4 ++
- include/drm/drm_gem_shmem_helper.h     |   3 +-
- rust/helpers/drm.c                     |   6 ++
- rust/kernel/drm/driver.rs              |   2 +-
- rust/kernel/drm/gem/mod.rs             |  17 +++++
- rust/kernel/drm/gem/shmem.rs           | 116 +++++++++++++++++++++++++++++----
- 8 files changed, 152 insertions(+), 34 deletions(-)
----
-base-commit: ab51a68d2c0e39c3df01d48e5c19aefc2ae6b50a
-change-id: 20261026-rust-drm-gem-shmem-imported-sgt-85c4a45be283
-
-Best regards,
+base-commit: 85a0cf7926b9e6883cbc515b8b5f77090d3b1889
 -- 
-Janne Grunau <j@jannau.net>
-
+2.39.5 (Apple Git-154)
