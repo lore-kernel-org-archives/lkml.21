@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796439937;
-	b=ojeBoaPYEGgbJDBd6E1vEjq1jMy3Zgu4FbOGXSaL0PzZ8lOXw/7oqZRpXLRFSHT3rHgx
-	 K+BNeQqRUt9a0yxoMzgdwQIiy3KavB4Gu3tEFTPr4LvantSVNxWAZoFcRKPuUlRqYHInO
-	 iaPJ0mFhr04kObSW5bYfOyeuHtjbX4GDA+qoKkDFa+r8aqfCHO0eEOLFZiANoRkk+wfuB
-	 hZRgLjXmUsKwTmE0Z+3bUQR+HFYzcg/X7md4a8kIm7otPmRGwI2t2qUywn3k0dEYcnqCU
-	 QJeFjvAIAQblbKPZCDrbU2lM7CxEQFsMYeU+oj5dcz2l+tI0c87UJD00V4UpvTG9fCw==
+	t=1796439938;
+	b=35b2HrNqJfKlfLRAp6F27S56tCvjHUfhc05/cRjP8NILdIcvTUV8lh1DeJ/6CfizfU86
+	 sn64OXIvdD6zk+lFEYjuANKp+JLhyF6budfTAFrd5pCpnx9rEEnuyR8/TzeZZUEhq7FgH
+	 iqZmyma2Z+DFX1yzlwl/MD1jZCdFS7d0zkY/tWJYUmYKylthkw3Y7J+TCdiWdthJS2eK7
+	 Htzf/2pov0PfYKXn/HyAyULMXe7p+fJ9/8QWlbVugRwFanl7l+d+oFQAvSJn9+HDJ9en/
+	 vzUnas38BXmUhJxQ2c1OEOVlRifPe2ygnsnRsUSkXWXHkUfCteMo5hmjUpSNcarzs8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796439937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796439938;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=HrP7AvY4c/hrL1LtkE1+Bt1mSn2C5jxe2w96c6qBYwc=;
-	b=fRJa4y28+o7wDicSujSV+2Er1LQd31GRTXlmbuVBO3z9EcIECfnRxbfirHel+wYavxZd
-	 29Iphzwpc8Eavt9QEH2wluOsK9gEV5ot6OAIya1KKGhx8Adp0/xuNEILQCq5zoPOQaT/k
-	 ORvJAS30Lt/iE65zV0SxBAfOW3MyFMK2ymBXweVRoQBhRFpQX5VObZ5CJ1VF9NhmM0faE
-	 ZX42bqEK4gHDaoM73UkvrD987ps+kApEJfERPjc9lqK3XD4ccJrIDJNJTFPr3y/XORy82
-	 pX0wWmyiOMuNSB6b7MAmoJ7Q831QK0kOTE87BbZqp12yeSzi9f33/LKuF2RkdKDFqsg==
+	bh=6/M2POIvvpTYRugvoeZP+LhnMeq/z/3923haWWlUVPs=;
+	b=MYjKxAD5OB26YCzTH1GPzlWVzMoUXRICWsYoxFHzSVXVq3QTPzRKkc9Jif7hOmNoNT99
+	 fzGtg6udz5rRTxdFcSQ+Lmw8FXUycK4znodMuyXc+7uEjt1TWrvltiUx8WAjfo8mu7YvA
+	 8JzjQQb4ToFu3Z9HLwkK1enOn4+UftEBWDEW+lCNd9zNbh9KTTOWnV9QQrdAtw2riLiqI
+	 +bf+/c08kOLmzUBYaT5GLwOjQECkS5rp2GA5oMPizhO4WljiDsT6ziUpApSJF9xoYsWfx
+	 y+mzp/I1BGDpKc8EulU0+JFD8vDKACm9sMKT5g5L8yPPMsUPeKhk9Oz482uQtedO2SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aWa/iydr";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGrFH+yi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949C0606A335;
-	Sat,  5 Dec 2026 03:05:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369BF606A686;
+	Sat,  5 Dec 2026 03:05:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWa/iydr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E53DD1F00936;
-	Sat,  5 Dec 2026 03:05:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGrFH+yi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAD841F00936;
+	Sat,  5 Dec 2026 03:05:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796439937;
-	bh=HrP7AvY4c/hrL1LtkE1+Bt1mSn2C5jxe2w96c6qBYwc=;
+	s=k20260515; t=1796439938;
+	bh=6/M2POIvvpTYRugvoeZP+LhnMeq/z/3923haWWlUVPs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aWa/iydr0lisLitgd5tnyZcoX3LAbgyAvPq2tBZlMP59L/7DOTqkUj377OgIEGbpa
-	 XWrPJNwlt13hYL1ocs15oaLqhLkjTswlmt/vsBudbIqoyD02OhzdZ9a2NlgxiF/UvM
-	 1IkeOlHheByeTt2/p1NoS9L7Xp4xOt+xLvKnjQ7wxMB04mFzBElA29jWSE0wAcGxBu
-	 ck0eZI4DXFlIAVmJpPJ8KFozOrsyLYV4wWFWYeEXHL0sA6+uxdSftJXz7gjA5i3X9O
-	 gOHiwnJa4O8mnf90XR+d37+shL27MobYwVl9gR09cESAujD+MhiyHCBJ7qq++HqYGR
-	 PI6UELC0g1A5A==
+	b=TGrFH+yiBWjCv83Th3ygJyUaQqysVPD5QYDepqgSuhZeCBO/shDnkQMtCvHrEmvhU
+	 kOJFzE1FWzk/2PnH86wovy9jdg36p7AE8hDRzmwRAybgwJY7bzJXDO35lB7yC+vyQX
+	 GpqEBwxFxGP6wi09uU0OLt6+VIzWzoXm5r4iRhObXBVWeJR/MUEjX3YCsHkVIr0MNz
+	 VnfjTWNa7PGo6+PFr+2ATzvcVl2hsEhLnaBPWgjZoFgJYrg9HWRgqv2/a/KKNKIa0n
+	 q0odMMZdDRCHmKgGqVte4LmDAHvHEguz17/Q+QPu2Lht6TSlfVpmH+bZp5R0f3Ldzg
+	 /zj9btKOWolnw==
 Subject:
- Re: [PATCH net v7 2/3] net/rds: drop rds_trans_sem around laddr_check()
+ Re: [PATCH net v7 3/3] net/rds: defer the probe cm_id destroy to rds_wq
 From: netdev-bot+sashiko@kernel.org
 To: chenaibing@cmss.chinamobile.com
 Cc: achender@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  kuba@kernel.org
-Date: Sat, 05 Dec 2026 03:05:36 +0000
-Message-ID: <179643993645.3146.654080921540306554@kernel.org>
-In-Reply-To: <20261204022245.381-3-chenaibing@cmss.chinamobile.com>
-References: <20261204022245.381-3-chenaibing@cmss.chinamobile.com>
-X-sashiko-severity: Medium
+Date: Sat, 05 Dec 2026 03:05:37 +0000
+Message-ID: <179643993741.3146.5379085669209427809@kernel.org>
+In-Reply-To: <20261204022245.381-4-chenaibing@cmss.chinamobile.com>
+References: <20261204022245.381-4-chenaibing@cmss.chinamobile.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -63,10 +63,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
+Critical: 0 · High: 1 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,214 +74,263 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This patch carries `Cc: stable@vger.kernel.org` and `Fixes:
-  ec16227e1414` ("RDS/IB: Infiniband transport"), which covers every…
-- [Medium] net/rds: unaddressed v6 maintainer CR to avoid
-  rds_trans_get_preferred()
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is in the
-  direct caller of the modified function and it is reachable without…
+- [High] The patch adds a global cap of 64 pending probe destroys
+  (`rds_ib_probe_pending` / `RDS_IB_MAX_PROBE_PENDING`).
+- [Medium] Deferring `rdma_destroy_id()` keeps a successfully bound probe
+  cm_id attached to its `cma_device` until the shared single-threaded…
+- [Medium] rds: unaddressed v6 request to use local-addr check in
+  __rds_conn_create()
+- [Low] The rewritten comment in the generic `rds_trans_get_preferred()`
+  loop (net/rds/transport.c:107-112) says '->laddr_check() creates an…
 
 --
 
-net/rds: drop rds_trans_sem around laddr_check()
+net/rds: defer the probe cm_id destroy to rds_wq
 
-This patch changes rds_trans_get_preferred() so that it takes the
-transport module reference under rds_trans_sem, drops the semaphore and
-only then calls ->laddr_check(). This avoids a lockdep-reported dependency
-between rds_trans_sem and rdma_cm's handler_mutex. A transport that fails
-its check is put and the scan continues.
+This patch moves rdma_destroy_id() of the probe cm_id in
+rds_ib_laddr_check_cm() onto rds_wq. The goal is to avoid a lockdep
+recursive handler_mutex report on the passive connection path. It
+preallocates one work item per probe and caps pending destroys at 64,
+failing the address check with -ENOMEM above that. It also flushes rds_wq
+in rds_ib_exit().
 
-Link: https://lore.kernel.org/all/d83709308a038467b3a4849d814978b84328d2bc.camel@kernel.org/
-
-> diff --git a/net/rds/transport.c b/net/rds/transport.c
-> index f8001ec808671..4e667580f8739 100644
-> --- a/net/rds/transport.c
-> +++ b/net/rds/transport.c
+> diff --git a/net/rds/ib.c b/net/rds/ib.c
+> index 784d358fe657e..a3ee52fa927e4 100644
+> --- a/net/rds/ib.c
+> +++ b/net/rds/ib.c
 
 [ ... ]
 
-> @@ -101,15 +100,26 @@ struct rds_transport *rds_trans_get_preferred(struct net *net,
->  	for (i = 0; i < RDS_TRANS_COUNT; i++) {
->  		trans = transports[i];
+> @@ -414,11 +440,25 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
+>  	bool isv4;
 >  
-> -		if (trans && (trans->laddr_check(net, addr, scope_id) == 0) &&
-> -		    (!trans->t_owner || try_module_get(trans->t_owner))) {
-> -			ret = trans;
-> -			break;
-> -		}
-> +		if (!trans ||
-> +		    (trans->t_owner && !try_module_get(trans->t_owner)))
-> +			continue;
+>  	isv4 = ipv6_addr_v4mapped(addr);
 > +
-> +		/*
-> +		 * ->laddr_check() may create an rdma_cm id and take
-> +		 * rdma_cm's handler_mutex.  Don't hold rds_trans_sem
-> +		 * across it: the module reference keeps trans alive.
-> +		 */
-> +		up_read(&rds_trans_sem);
+> +	pw = kzalloc_obj(*pw);
+> +	if (!pw)
+> +		return -ENOMEM;
 > +
-> +		if (trans->laddr_check(net, addr, scope_id) == 0)
-> +			return trans;
-
-[Severity: Medium]
-Allison's review of v6 asked for a different approach to this bug:
-
-  https://lore.kernel.org/r/6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org
-
-That reply was marked pw-bot: cr. It suggested replacing the series
-with a single patch that adds a direct local-address helper,
-rds_conn_addr_is_local(), and uses it in __rds_conn_create() instead
-of calling rds_trans_get_preferred().
-
-v7 keeps the three-patch approach. Neither the changelog nor the cover
-letter seems to say why the change request was not adopted.
-
-In __rds_conn_create(), the result of rds_trans_get_preferred() is
-only used as a boolean:
-
-net/rds/connection.c:__rds_conn_create() {
-    ...
-	loop_trans = rds_trans_get_preferred(net, faddr, conn->c_dev_if);
-	if (loop_trans) {
-		rds_trans_put(loop_trans);
-		conn->c_loopback = 1;
-    ...
-}
-
-That is also the only place where rds_trans_sem is taken, or
-rds_ib_laddr_check() is called, with rdma_cm's handler_mutex held. The
-path is rds_ib_cm_handle_connect() -> rds_conn_create(). The other
-caller, rds_bind(), runs from syscall context without handler_mutex.
-
-Local IB, IPoIB and RoCE addresses are ordinary local interface
-addresses. So __rds_conn_create() could check faddr directly with
-inet_addr_type() == RTN_LOCAL and ipv6_chk_addr(). That removes both
-the handler_mutex -> rds_trans_sem dependency and the handler_mutex ->
-probe rdma_destroy_id() dependency.
-
-With that change, none of the following would be needed:
-
-- dropping and retaking rds_trans_sem around ->laddr_check() here
-- reordering the IB transport registration
-- deferring the probe cm_id destroy to rds_wq with a 64-entry pending
-  cap, as patch 3 does
-
-Dropping the semaphore in this loop is also what creates the stable
-ordering dependency raised above.
-
-Was the v6 suggestion considered and rejected for a technical reason?
-If so, could the changelog explain it? If not, would a respin along
-the lines Allison proposed be simpler and easier to backport?
-
-[Severity: Medium]
-Is this safe in the stable trees this patch is tagged for? The commit
-message says:
-
-  The transport is only registered once rds_rdma_init() can no longer fail,
-  so the reference cannot be taken on a module that is about to be freed.
-
-That is true in mainline. There, rds_rdma_init() calls
-rds_trans_register(&rds_ib_transport) only after rds_rdma_listen_init()
-succeeds.
-
-That ordering seems to come from the earlier commit "net/rds: register the
-IB transport last". That commit has no Fixes: or Cc: stable tag, and this
-patch doesn't list it as a stable prerequisite.
-
-With Fixes: ec16227e1414 and Cc: stable, this patch would go back to
-trees where rds_ib_init() still registers the transport before
-rds_rdma_listen_init(). That function can fail and call rds_ib_exit().
-
-Before this patch, ->laddr_check() ran under down_read(&rds_trans_sem).
-That meant rds_trans_unregister()'s down_write() in the failed init path
-had to wait for it.
-
-Now try_module_get() succeeds on a module in MODULE_STATE_COMING, and
-do_init_module() frees a module whose init failed regardless of its
-refcount:
-
-CPU1 (bind)                        CPU2 (modprobe rds_rdma)
-rds_trans_get_preferred()
-  try_module_get(trans->t_owner)
-  up_read(&rds_trans_sem)
-                                   rds_rdma_listen_init() fails
-                                     rds_ib_exit()
-                                       rds_trans_unregister()
-                                   do_init_module() frees the module
-  trans->laddr_check()
-  or rds_trans_put(trans)
-
-Could this run rds_ib_laddr_check() from freed module text, or call
-module_put() on a freed struct module?
-
-The baseline already had a related problem: a successful bind leaves
-rs->rs_transport pointing into the freed module. The prerequisite commit
-fixes that as well.
-
-Would it make sense to tag "net/rds: register the IB transport last" with
-Fixes: and Cc: stable, or to list it as a prerequisite in this patch's
-stable tag?
-
-> +
-> +		rds_trans_put(trans);
-> +		down_read(&rds_trans_sem);
->  	}
->  	up_read(&rds_trans_sem);
->  
-> -	return ret;
-> +	return NULL;
->  }
+> +	if (atomic_inc_return(&rds_ib_probe_pending) > RDS_IB_MAX_PROBE_PENDING) {
+> +		atomic_dec(&rds_ib_probe_pending);
+> +		kfree(pw);
+> +		return -ENOMEM;
+> +	}
 
 [Severity: High]
-This is a pre-existing issue and wasn't introduced by this patch. It is
-in the direct caller of rds_trans_get_preferred(), though. Does rds_bind()
-leak the transport module reference when rds_add_bound() fails?
+Can this cap make a valid IB address look like it is not on IB?
 
-net/rds/bind.c:rds_bind() {
+Once rds_ib_probe_pending goes above 64, rds_ib_laddr_check_cm() returns
+-ENOMEM before it looks at the address at all. The counter is only
+decremented in rds_ib_probe_work_fn(), and rds_wq is ordered:
+
+net/rds/threads.c:rds_threads_init() {
     ...
-	} else {
-		trans = rds_trans_get_preferred(sock_net(sock->sk),
-						binding_addr, scope_id);
-		...
-		rs->rs_transport = trans;
-	}
-
-	sock_set_flag(sk, SOCK_RCU_FREE);
-	ret = rds_add_bound(rs, binding_addr, &port, scope_id);
-	if (ret)
-		rs->rs_transport = NULL;
+	rds_wq = create_singlethread_workqueue("krdsd");
     ...
 }
 
-The reference may come from rds_trans_get_preferred(), or from
-rds_trans_get() when SO_RDS_TRANSPORT was set earlier. Either way it is
-dropped by clearing the pointer, with no call to rds_trans_put(trans).
+rds_wq is also shared with rds_tcp_accept_w, rds_ibdev->free_work,
+m_unpin_work and the fallback per-path connection workers. The destroys
+therefore drain one at a time, behind unrelated work.
 
-rds_release() later calls rds_trans_put(rs->rs_transport) on NULL, so
-module_put() never happens.
+rds_trans_get_preferred() only checks for zero:
 
-Because rs_transport is reset to NULL, this check in rds_set_transport()
-no longer stops SO_RDS_TRANSPORT from being set again on the same socket:
+		if (trans->laddr_check(net, addr, scope_id) == 0)
+			return trans;
 
-	if (rs->rs_transport)
-		return -EOPNOTSUPP; /* previously attached to transport */
+		rds_trans_put(trans);
+		down_read(&rds_trans_sem);
 
-An unprivileged user can bind one RDS socket to an addr:port and then
-call bind() over and over on a second socket with the same addr:port.
-Each -EADDRINUSE from rds_add_bound() leaks one reference on rds_tcp or
-rds_rdma.
+So the -ENOMEM from the cap is treated as "try the next transport". These
+are the outcomes:
 
-Besides making the module impossible to unload, this can wrap
-struct module::refcnt, which is an unsaturated atomic_t, after around
-2^32 leaks. Once the count reaches 0, try_module_get() fails and
-rds_trans_get_preferred() returns NULL for every caller.
+- rds_bind() with no transport set: rds_tcp_laddr_check() accepts a local
+  IPoIB address, so the socket is silently bound to rds_tcp_transport and
+  later RDMA operations fail. If rds_tcp is not loaded, bind fails with
+  -EADDRNOTAVAIL.
 
-This looks to have been present since commit 05733434ee9a.
+- rds_bind() with SO_RDS_TRANSPORT set to IB fails with -ENOPROTOOPT.
 
-Should the failure path call rds_trans_put(trans) before clearing
-rs->rs_transport?
+- __rds_conn_create() probes faddr through rds_trans_get_preferred() for
+  every new connection. A spurious NULL there leaves c_loopback unset for
+  a local faddr for the life of the conn.
+
+The rds_ib_get_device() fast path in rds_ib_laddr_check() only covers IPv4
+addresses that are already in an rds_ib_device ipaddr list. IPv6 binds,
+first IPv4 binds and every new-conn faddr probe all use a slot.
+
+The counter is global. Creating an RDS socket and calling bind() need no
+capability, and a failed bind leaves the socket unbound so it can retry.
+Could an unprivileged user looping bind() from several CPUs hold the
+counter at the cap for everyone else in init_net?
+
+rds_tcp_accept_worker() also runs on rds_wq and loops
+rds_tcp_accept_one()->rds_conn_create(). None of the destroys it queues
+can run until it returns.
+
+The commit message says:
+
+    Above the bound the check fails with -ENOMEM; callers treat that like
+    any other unsuccessful laddr_check().
+
+It does not mention the silent move to TCP or the dependency on the
+shared queue. Once the cap is reached there is no wait, reclaim or
+synchronous fallback. Is there a way to avoid failing the check outright
+here?
+
+> +
+>  	/* Create a CMA ID restricted to IB devices and try to bind it. */
+>  	cm_id = rdma_create_id(&init_net, rds_rdma_cm_event_handler,
+>  			       NULL, RDMA_PS_TCP, IB_QPT_RC);
+
+[ ... ]
+
+> @@ -484,7 +524,9 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
+>  		 cm_id->device ? cm_id->device->node_type : -1);
+>  
+>  out:
+> -	rdma_destroy_id(cm_id);
+> +	INIT_WORK(&pw->work, rds_ib_probe_work_fn);
+> +	pw->cm_id = cm_id;
+> +	queue_work(rds_wq, &pw->work);
+
+[Severity: Medium]
+Was the v6 review feedback on this approach addressed?
+
+On v6, Allison asked for __rds_conn_create() to stop calling
+rds_trans_get_preferred() and to use a direct local-address check
+instead. v7 doesn't seem to reflect that. net/rds/connection.c is
+unchanged, and this patch still works around the recursion inside
+rds_ib_laddr_check_cm().
+
+Only one caller of rds_trans_get_preferred() runs with rdma_cm's
+handler_mutex held, the passive connect path:
+
+  rds_rdma_cm_event_handler_cmn()
+    rds_ib_cm_handle_connect()
+      rds_conn_create()
+        __rds_conn_create()
+          rds_trans_get_preferred()
+
+The other caller, rds_bind(), runs from the bind() syscall and not
+from an rdma_cm handler.
+
+In __rds_conn_create(), the transport returned for faddr is dropped
+with rds_trans_put() right away. It is only used to decide whether
+faddr is local, so that c_loopback gets set and the
+t_prefer_loopback handling either switches to rds_loop_transport or
+returns -EOPNOTSUPP.
+
+A small helper could answer that question directly. It would check
+IN_LOOPBACKNET, inet_addr_type() == RTN_LOCAL, ipv6_addr_loopback()
+and ipv6_chk_addr() under rcu_read_lock(). Those are the same checks
+that rds_tcp_laddr_check() and the loopback shortcut in
+rds_trans_get_preferred() already make. It would not take
+rds_trans_sem and would not create a probe cm_id under
+handler_mutex.
+
+That single change would remove both problems at once:
+
+- the rds_trans_sem/handler_mutex ordering problem handled by "drop
+  rds_trans_sem around laddr_check()" and "register the IB transport
+  last";
+
+- the recursive handler_mutex report handled here.
+
+It would also make the deferred destroy unnecessary, along with the
+64-entry cap, its spurious -ENOMEM failures and the new dependency
+on rds_wq.
+
+On Kconfig: CONFIG_IPV6 is bool on mainline, so calling
+ipv6_chk_addr() from connection.c needs no change there. Stable
+trees where IPV6 can still be modular would need "depends on IPV6 ||
+!IPV6" on RDS.
+
+Is there a reason the local-address helper doesn't work for this
+path? If so, could the changelog explain why the asynchronous destroy
+was chosen instead?
+
+[Severity: Medium]
+Does deferring the destroy here make HCA removal wait on whatever else is
+queued on rds_wq?
+
+After a successful rdma_bind_addr(), the probe id is attached to its
+cma_device in _cma_attach_to_dev():
+
+	cma_dev_get(cma_dev);
+	id_priv->cma_dev = cma_dev;
+
+That reference is only dropped by cma_release_dev() when the id is
+destroyed.
+
+On device removal, cma_process_remove() sends
+RDMA_CM_EVENT_DEVICE_REMOVAL to each id. For the probe id,
+rds_rdma_cm_event_handler_cmn() has no conn and returns 0:
+
+	case RDMA_CM_EVENT_DEVICE_REMOVAL:
+	case RDMA_CM_EVENT_ADDR_CHANGE:
+		if (conn)
+			rds_conn_drop(conn);
+		break;
+
+So rdma_cm does not destroy the id itself, and cma_process_remove() then
+waits with no timeout:
+
+	cma_dev_put(cma_dev);
+	wait_for_completion(&cma_dev->comp);
+
+That wait can now only finish after rds_ib_probe_work_fn() runs on the
+ordered rds_wq. Anything queued ahead of it delays it: the TCP accept loop
+(which keeps running while remote connects arrive), rds_ib_dev_free,
+unpin work and fallback connection workers. Before this patch the destroy
+ran inline, right after the bind.
+
+The existing flush_workqueue(rds_wq) calls in rds_ib_unregister_client()
+and rds_tcp_listen_stop() also now wait for up to 64 rdma_destroy_id()
+calls.
+
+I couldn't show a closed deadlock cycle. Is this new dependency of a
+synchronous RDMA core wait on unrelated RDS work intended?
+
+>  
+>  	return ret;
+>  }
+
+[ ... ]
+
+> diff --git a/net/rds/transport.c b/net/rds/transport.c
+> index 4e667580f8739..cb37d9b08f12c 100644
+> --- a/net/rds/transport.c
+> +++ b/net/rds/transport.c
+> @@ -105,9 +105,10 @@ struct rds_transport *rds_trans_get_preferred(struct net *net,
+>  			continue;
+>  
+>  		/*
+> -		 * ->laddr_check() may create an rdma_cm id and take
+> -		 * rdma_cm's handler_mutex.  Don't hold rds_trans_sem
+> -		 * across it: the module reference keeps trans alive.
+> +		 * ->laddr_check() creates an rdma_cm id and may reach into
+> +		 * rdma_cm's locking.  Its destruction is deferred to rds_wq,
+> +		 * but don't hold rds_trans_sem across the check itself: the
+> +		 * module reference keeps trans alive.
+>  		 */
+
+[Severity: Low]
+This isn't a bug, but is this comment accurate for every transport the
+loop visits?
+
+rds_tcp_laddr_check() only uses inet_addr_type(), dev_get_by_index_rcu()
+and ipv6_chk_addr(). It creates no rdma_cm id and defers nothing.
+
+rds_ib_laddr_check() can also return 0 from the rds_ib_get_device() fast
+path without creating an id.
+
+The old "may create" wording was accurate. The new text also presents the
+deferral as the reason for dropping rds_trans_sem, but the real constraint
+is the IB-specific rdma_cm locking inside the check itself.
+
+>  		up_read(&rds_trans_sem);
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204022245.381-1-chenaibing%40cmss.chinamobile.com
