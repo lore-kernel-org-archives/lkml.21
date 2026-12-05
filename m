@@ -1,100 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431422;
-	b=WFzTT/zW0aOP2f9lpO/LgUkd7DWgSKqmJM+ImkDtSO/x6frHOscuYJGy+fRzo3ekaCgd
-	 yebzHpxkpkGaNAT9n97BLa+pOW+90F8v3HMbsJTEWqz6am3bpCmFKdp++1CLCcVv4e1k9
-	 yg6jVi02Y+NybHxx5szK7/s8QLK7VLyrnQo1eg+xaW7fTwCFjvh8gL7KnpzTLjtvBwcia
-	 ULF4OB59JiNKS6BRCH7HlaiwttP4u9ih3/Fn5pfrxrwrG9QDLcUR70c56kzp1poQRDt6j
-	 DQLMQbdKU70xQMG2r8r8ygMx/e2/CJW4mkFkLuMeZrx7QplCppR+g3rXhcihOB+b1cg==
+	t=1796431687;
+	b=kZXCjOKlLBYkOSbUwuwVR7873v6pCexjitYQsrwLSebi8HJGFp7xdtb3FC2XflgmX99b
+	 4dylDM1Cz6N4WEIZJMQ8acUjEl86M8tIWqdDCx63IsLjNwJnhWetgwIqGDWQ/sNBJnuZ/
+	 mf5mQSE+FfxRD2FQ37w6aUlz2iGPaIZXGWATM1Rrv1lASEmjAwEylYIGsfDXqYEVyt116
+	 BCUf953WhERrHJOuVcbiv6WZMKCwGZ7/RTocg0iGssNLKRU+UFe+HL9SESVMSk8yIEMEr
+	 edoVatJz8Y1X2OmG+UQkgG0V/w6lKgJHahSvHW4AOUyGuBEMZek3BhTcwRJIaS0YAzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431422;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MaJLEyuweDNP8PQIxMwy1Kk6ZQfEdBl8K7k/4RIS9wE=;
-	b=g3wTXZiayjYbfLr6nbbUt6wiI45wj/P/p2+rqhl6V8AW6Zq9S1QFgDDMGX4rWHcBali7
-	 jf++Y0OfWPcF0CfPhO7fy31kUi86NuDPpEtRYVWeK7ars6kWsRJ1D19uQTx725Ts+7UGb
-	 CLSMG6WpNNrGfnT7fAWq0QWvTPlNK8rqIRqQRhxsuTAf9TXrJJSRci/Y3lherEfdZcPNk
-	 eunmg4t0h2PxUbLDKc3HB172+JqZPwwE770ZHyjnfdnXMKre6+lYWFKCxOJAnp8O8mgyL
-	 7adPhc9AFco3ikV38+4yaYt8tvAlCGxZpDPRq6mCsuQvzQ6Z9kxmTf+UUJnO2LioYpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431687;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=vVIt/ARhk/+Bxq9qzzs+AKQQT39wNdONnitf8RQppBU=;
+	b=LejpP9HiBU2C8LKo52aPxCR2pskHwSQUfUEDPoQR23Ljrrhx3bkpDxaQAEiFGAhF4uGe
+	 ML13vbP4DB23Y3csubQlqr3fkXZUuh3bEuIlwc+OT1fkoebW39fNM/WmNXJXhh7ygWiGa
+	 lNLnphzu8ZOwfBoAtAxBrIfhMdgT62YxZt402v8H8VgbuidP0vUCyGa0cShRvgrWx55Vw
+	 mbHIc5SVB1VjClce/Jrto27k0clIjldQCFPiBagmE2MLHNw3wclzFsYKPk3GpDFqQzE4F
+	 3b47Chz0gDuLip5ENCLiI+NOa+Xvd6wo5Cs5fNstaiv4tYCFaiCUKJKN5Ge6H5tEnsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jlF0Omot;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GKtdcBau;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F38606A32C;
-	Sat,  5 Dec 2026 00:43:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07F38606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41D7606A32C
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 00:48:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D41D7606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jlF0Omot
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GKtdcBau
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdb91e288d7so1397819a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 16:48:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796431423; x=1827967423;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=MaJLEyuweDNP8PQIxMwy1Kk6ZQfEdBl8K7k/4RIS9wE=;
-  b=jlF0Omot2ZiXiLAKf7UFVqtHbDJIXMDSQzvmlhu1umFts7H9rZvcSwLq
-   j8e+dtDge2EeLlS5p+pSYfs9F55ljMlRwdKCBMBQ07u8OuFFINg7RTDDD
-   6lu1F+RVkER2m+ecnxYvcD1znpLlZiACMTMD/BczNZlElnnAwckuzAUrC
-   FgytAMOIAefq8UGk0252xjHhd3z6SwOYtvLXNM4KIK5TrPNel4l5BR0rf
-   FGr/u0UqMFU92kK1m0gCG6m0PnuHiOUjA+jlDlmPTY3wo+4q18msUD9CZ
-   KtjyusLFl0eD5OHxIkNxwkUcAtR73WmDh9lZ12/Mn9J6Vt6O1C6fy09QC
-   Q==;
-X-CSE-ConnectionGUID: gDN9mkADQLej8Z/ymNS7hQ==
-X-CSE-MsgGUID: YhrPX9aiSkemy7Re7007gg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5429796"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5429796"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:43:42 -0800
-X-CSE-ConnectionGUID: KHCdOu98Ssa472IY9mWC+g==
-X-CSE-MsgGUID: kpyP6r1xRAiXVn7NGMjCCQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14102077"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:43:34 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	Matthew Brost <matthew.brost@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	amd-gfx@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	Anthony Pighin <anthony.pighin@nokia.com>,
-	Yinghai Lu <yinghai@kernel.org>,
-	Jesse Barnes <jbarnes@virtuousgeek.org>,
-	Alex Chiang <achiang@hp.com>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v2 16/16] PCI: Release only PCI resources when releasing a resource tree
-Date: Sat,  5 Dec 2026 02:39:51 +0200
-Message-ID: <20261205003957.3304-17-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
-References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+        d=google.com; s=20260707; t=1796431686; x=1797036486; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vVIt/ARhk/+Bxq9qzzs+AKQQT39wNdONnitf8RQppBU=;
+        b=GKtdcBauJz0Xvg7QlGPDV14xAs3VIGkd1KKYAT5RcNmos0LWTxXVa355CZrArSzkH6
+         Wf7LJhqGUbLs3tnRHaIqQcUErLcB4hlymDf1cFocihELp8fDu5+Japl0O5ExRZD4lCty
+         dZmhCQVhek7okL6TUiQnX4WsO2UnVUaAybrY8U7ObD7ymPNf6KqWF4ctq8XmEJJsuRu6
+         MXUz2/6rrldLIS3A5fcI50RisYpGuibSi+uyitDHDCNBOUSfb4NBD4uIbCcj5C8a32Z6
+         +sjHTNQQaJryTBCJeWc/aNy9XjxBa4xTMinxduqgvgNyfLW1Mt0mpjIolkyDYPLD3sw4
+         XfxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796431686; x=1797036486;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vVIt/ARhk/+Bxq9qzzs+AKQQT39wNdONnitf8RQppBU=;
+        b=IfTSLSxzbR8n4jN/PnZokYcqM16KqX/p4kU8p/2EgPux409Q+9vqXH3RdaD6eyvXvz
+         jqtoGue293pQAAvn6Qz28XjB2lR37OB4vPeTE8As8kTqHpSlwRN/pCWEqUWsYd7W6uGN
+         IXLB7iivU3J8VxO+wKecPFBlSzQgggj6k2hXK2JPBGTVbAGpW1F5lND/tH3wIpifj8HY
+         8n0u4sg4EuQiUc0S4AGuN8L2GLfTNEBnGgfKF198ltWDQF7fzs2hcQCrTIDytKfmTwes
+         tZ10rKANDPrjtdNgKoWsNaX69XLqYhzc+7xeRAHg9m03ABl/n0PBiPgSLTRMbDCCik8S
+         lf2w==
+X-Forwarded-Encrypted: i=1; AL+hErHTSwK8bSpQrWxV3P07bGVYEt3CuN4NWpz/ag7vyVc61Jw55pMAxxRbdKp5ONv2TCUtfdWsgHcYoM2H0Uo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8kIOeDUNsMBgvxw4QS3+PJ+U9DbGFlbAdoKowPdE/+8wzgQYa4
+	5rFD9G5bneWjA7NHXp2J2F0CH/KC+LvuRAngVb90vB+3lUzGCmiIYfbVdFSJkxrUkVLIGSSEx4C
+	Xjt8WRg==
+X-Received: from pgby18-n1.prod.google.com ([2002:a05:6a02:6512:10b0:cd8:bbd8:6e89])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6372:a71a:b0:3e2:5624:6938
+ with SMTP id adf61e73a8af0-41563014cecmr3095883637.42.1796431685830; Fri, 04
+ Dec 2026 16:48:05 -0800 (PST)
+Date: Fri, 4 Dec 2026 16:48:05 -0800
+In-Reply-To: <CAEvNRgGu17vhnbW1sY0bT9g13Gvs6N-2tdi8C2Fzk_dBf0PHBw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,216 +77,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261120-gmem-fix-gmem-max-mapping-level-v1-1-108788914fe8@google.com>
+ <OS3PR01MB1025187BCC2CA35B063090CCFE7462@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+ <axGtcHcmMbT1EXdD@seanjc-mac.roam.internal> <CAEvNRgGu17vhnbW1sY0bT9g13Gvs6N-2tdi8C2Fzk_dBf0PHBw@mail.gmail.com>
+Message-ID: <axNfRZs8KEYmRgK3@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: x86/mmu: Prevent hugepage recovery on
+ non-guest_memfd private GFNs
+From: Sean Christopherson <seanjc@google.com>
+To: Ackerley Tng <ackerleytng@google.com>
+Cc: Jiaming Fan <fan.jiaming@hotmail.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
+	David Hildenbrand <david@kernel.org>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-pci_bridge_release_resources() and the BAR resize rollback release
-everything underneath a bridge window using release_child_resources().
-Releasing children does not differentiate between PCI resources and
-other resources, such as regions requested by a driver, so resources
-that are in use can be ripped out. Unlike with pci_release_resource(),
-IORESOURCE_UNSET is not set for the released resources, and the resource
-core logs them only as "release child resource %pR", which gives no hint
-of the PCI device they belong to.
+On Fri, Dec 04, 2026, Ackerley Tng wrote:
+> Not sure if you want to take this separately, AI found a reproducer to
+> hit this WARN_ON_ONCE() you added deterministically.
 
-Add pci_release_resource_tree() that releases a PCI resource and,
-recursively, the resources of the devices on the subordinate bus that
-reside underneath it. The resources of the devices behind a transparent
-bridge may also reside directly in the window above the bridge. Walk the
-PCI hierarchy to find those resources and compare their number with the
-number of children in the resource tree. If anything else resides
-underneath, such as a region requested by a driver or the BARs of
-enabled VFs, fail without releasing anything. Also fail if any of the
-resources is IORESOURCE_PCI_FIXED, as it cannot follow the window should
-the window move. Hold resource_lock across the check and the release so
-that no resource can be requested in between.
+Separately, I suspect in we have an internal syzkaller report that's hitting
+the same underlying flaw.
 
-Update each released resource with pci_resource_post_release(), which
-also logs the release with the PCI device and the resource name.
+> With gmem_in_place_conversion=true,
+> 
+> 1. Use a KVM_X86_DEFAULT_VM, where kvm_arch_has_private_mem(kvm) is
+>    false.
+> 2. Create a non-gmem memslot with as_id=1 with dirty logging enabled,
+>    overlapping with a gmem memslot with as_id=0. The gmem associated
+>    should be all-private (no INIT_SHARED)
+> 3. Disable dirty logging on the as_id=1 memslot.
+> 
+> is_private is true since we consulted as_id=0, kvm_slot_has_gmem(slot)
+> is false because we checked on as_id=1.
+> 
+> We've been assuming gmem only works with as_id=0, which is still what we
+> want, but kvm_is_private_gfn() always checks as_id=0.
+> 
+> Kinda wonky because if gmem_in_place_conversion=false, VM-level
+> privateness is per-VM, which I guess can be thought of as defaulting to
+> as_id=0.
+> 
+> So the two options I think are viable are
+> 
+> 1. In kvm_gmem_is_private_gfn(), return false if the
+>    !kvm_arch_has_private_mem(). This isn't as_id specific but it is correct
+>    and blocks this path.
+> 
+> 2. Check as_id here in the caller. kvm_mmu_faultin_pfn() will be able to
+>    fault in a gmem-private page into SMM, but only for VMs that don't
+>    support private pages... so that's a userspace bug?
 
-Use pci_release_resource_tree() in pci_bridge_release_resources() and in
-the BAR resize rollback. All saved resources were released once before
-the BAR resize, so releasing them in the rollback is not expected to
-fail. Warn and skip restoring a resource if it does.
+Hmm, screw SMM, that's my answer.  :-D
 
-Fixes: 5009b46025ac ("PCI: add pci_bridge_release_resources and pci_bus_release_bridge_resources")
-Link: https://lore.kernel.org/linux-pci/20260727193714.598562-1-anthony.pighin@nokia.com/
-Reported-by: Anthony Pighin <anthony.pighin@nokia.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
----
- drivers/pci/pci.h       |   1 +
- drivers/pci/setup-bus.c |  12 ++---
- drivers/pci/setup-res.c | 107 ++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 114 insertions(+), 6 deletions(-)
+#1 is the way to go, but we don't need to add to the hot path.  set_attributes()
+already disallows marking a GFN private in that case, we just forgot to require
+that non-private memory be INIT_SHARED.
 
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 9d0cbe6c8991..09457fc8e11d 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -604,6 +604,7 @@ struct resource *pbus_select_window(struct pci_bus *bus,
- 				    const struct resource *res);
- void pci_reassigndev_resource_alignment(struct pci_dev *dev);
- void pci_disable_bridge_window(struct pci_dev *dev);
-+int pci_release_resource_tree(struct pci_dev *dev, int resno);
- struct pci_bus *pci_bus_get(struct pci_bus *bus);
- void pci_bus_put(struct pci_bus *bus);
- 
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index 033f5fab7cc0..e14066c6aa8d 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -1666,10 +1666,7 @@ static void pci_bridge_release_resources(struct pci_bus *bus,
- 
- 	idx = pci_resource_num(dev, b_win);
- 
--	/* If there are children, release them all */
--	release_child_resources(b_win);
--
--	ret = pci_release_resource(dev, idx);
-+	ret = pci_release_resource_tree(dev, idx);
- 	if (ret)
- 		return;
- 
-@@ -2472,8 +2469,7 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 		if (!resource_assigned(res))
- 			continue;
- 
--		release_child_resources(res);
--		pci_release_resource(dev, i);
-+		pci_release_resource_tree(dev, i);
- 	}
- 
- 	/* Restore parents before their children */
-@@ -2483,6 +2479,10 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 
- 		i = pci_resource_num(dev, res);
- 
-+		/* All saved resources were released once before the resize */
-+		if (WARN_ON_ONCE(resource_assigned(res)))
-+			continue;
-+
- 		pci_dev_res_restore(dev_res);
- 
- 		if (pci_claim_resource(dev, i))
-diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index 82efd4a76c15..848d05fbe76f 100644
---- a/drivers/pci/setup-res.c
-+++ b/drivers/pci/setup-res.c
-@@ -502,6 +502,113 @@ int pci_release_resource(struct pci_dev *dev, int resno)
- }
- EXPORT_SYMBOL(pci_release_resource);
- 
-+/*
-+ * Check whether @res of @dev can be released together with everything
-+ * underneath it. Directly underneath @res, only resources of the devices
-+ * on the subordinate bus of @dev, or behind transparent bridges on it, are
-+ * allowed, and the same applies to each of them in turn. Anything else,
-+ * such as a region requested by a driver or the BARs of enabled VFs, pins
-+ * @res in place. So does an IORESOURCE_PCI_FIXED resource anywhere in the
-+ * tree.
-+ */
-+static bool pci_can_release_resource_tree(struct pci_dev *dev,
-+					  struct resource *res)
-+{
-+	unsigned int children = 0, pci_children = 0;
-+	struct pci_bus *bus = dev->subordinate;
-+	struct pci_dev *child;
-+	struct resource *r;
-+
-+	lockdep_assert_held_write(&resource_lock);
-+
-+	if (res->flags & IORESOURCE_PCI_FIXED) {
-+		int resno = pci_resource_num(dev, res);
-+		const char *res_name = pci_resource_name(dev, resno);
-+
-+		pci_info(dev, "%s %pR: can't release; fixed resource\n",
-+			 res_name, res);
-+		return false;
-+	}
-+
-+	resource_tree_for_each(res, r, true)
-+		children++;
-+
-+	if (!children)
-+		return true;
-+
-+	if (bus) {
-+		pci_bus_for_each_window_resource(bus, res, child, r) {
-+			pci_children++;
-+			if (!pci_can_release_resource_tree(child, r))
-+				return false;
-+		}
-+	}
-+
-+	if (children != pci_children) {
-+		int resno = pci_resource_num(dev, res);
-+		const char *res_name = pci_resource_name(dev, resno);
-+
-+		pci_info(dev, "%s %pR: can't release; contains resources in use\n",
-+			 res_name, res);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+static void __pci_release_resource_tree(struct pci_dev *dev,
-+					struct resource *res)
-+{
-+	int resno = pci_resource_num(dev, res);
-+	struct pci_bus *bus = dev->subordinate;
-+	struct pci_dev *child;
-+	struct resource *r;
-+
-+	lockdep_assert_held_write(&resource_lock);
-+
-+	if (bus) {
-+		pci_bus_for_each_window_resource(bus, res, child, r)
-+			__pci_release_resource_tree(child, r);
-+	}
-+
-+	if (release_resource_locked(res)) {
-+		const char *res_name = pci_resource_name(dev, resno);
-+
-+		pci_dbg(dev, "%s %pR: can't release\n", res_name, res);
-+		return;
-+	}
-+
-+	pci_resource_post_release(dev, resno);
-+}
-+
-+/**
-+ * pci_release_resource_tree - Release a PCI resource and its PCI descendants
-+ * @dev: PCI device
-+ * @resno: Resource number
-+ *
-+ * Release @resno of @dev and, recursively, the resources of the devices
-+ * on the subordinate bus underneath it, including those behind transparent
-+ * bridges. If anything else resides underneath, nothing is released.
-+ *
-+ * Return: 0 on success, or -EBUSY if @resno could not be released.
-+ */
-+int pci_release_resource_tree(struct pci_dev *dev, int resno)
-+{
-+	struct resource *res = pci_resource_n(dev, resno);
-+
-+	guard(write_lock)(&resource_lock);
-+
-+	if (!resource_assigned(res))
-+		return 0;
-+
-+	if (!pci_can_release_resource_tree(dev, res))
-+		return -EBUSY;
-+
-+	__pci_release_resource_tree(dev, res);
-+
-+	return 0;
-+}
-+
- int pci_enable_resources(struct pci_dev *dev, int mask)
- {
- 	u16 cmd, old_cmd;
--- 
-2.47.3
+diff --git a/virt/kvm/guest_memfd.c b/virt/kvm/guest_memfd.c
+index 93f3d29d5751..778ac32930c5 100644
+--- a/virt/kvm/guest_memfd.c
++++ b/virt/kvm/guest_memfd.c
+@@ -1007,6 +1007,10 @@ int kvm_gmem_create(struct kvm *kvm, struct kvm_create_guest_memfd *args)
+ 	if (flags & ~kvm_gmem_get_supported_flags(kvm))
+ 		return -EINVAL;
 
++	if (!kvm_arch_has_private_mem(kvm) &&
++	    !(flags & GUEST_MEMFD_FLAG_INIT_SHARED))
++	    	return -EINVAL;
++
+ 	if (size <= 0 || !PAGE_ALIGNED(size))
+ 		return -EINVAL;
+ 
+> >  			return PG_LEVEL_4K;
+> > +		}
+> >  	}
+> >
+> >  	max_level = min(max_level, max_huge_page_level);
+> >
+> >> I could reproduce the WARN with a KVM_X86_SW_PROTECTED_VM on AMD (nested,
+> >> not TDX), and it's gone with this patch.
+> >>
+> >> Tested-by: Jiaming Fan <fan.jiaming@hotmail.com>
+> 
+> Thanks for testing!
+> 
+> Sean, when you said squash, do you mean you'd do that when applying? Do
+> you need me to send v2?
+
+No, I already squashed. 
