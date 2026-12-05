@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796455300;
-	b=z9+lCs0cEMCFtXA227sPeMUuPqAr+6sdV4QfI0TW4DbFmSKEdQHNAKtEQauRB1sL9r4S
-	 JxBFTAULzGwmKHR2eu2J/wNqnPmaeZzbw3mpLx86KdAl04z2B1ReUOK9Cz7mx274/rQ3a
-	 Y9Ug5FtOCHcWInU89KRnR5+v32g+PnHGMdXlXB30QoYJtXCkVDOwmp/Gz+SzUKyW5sw8T
-	 4dCHOnh5XI0OxMPT7LeLejPRsZSdjuKTGNbUk6RiTtYn/OGgNS2QkLBfMtle6uux++ISO
-	 nWhQXzL6Rc5+SGb4pioCEyFKqUNmrvEScZzeLBfXxMLIPGqDRea3VFu1axqdPaq8zLg==
+	t=1796455307;
+	b=1hjyQcAmkBoDDjIsfPqr4ZnPZ/Q/NaXjIa/zflRZqf6zzJ4k+8bZ6aduhVcsMCpqIrDe
+	 +ba6rFigSV9pVfowmol+hgTIKi7DlJcfMgL2zIuPZukcM3/y9zwTm5pFBEJS850DPSdVx
+	 +C7uj/B9oLXfyqn004JYq1c++oEQzeZd2kkbxM43XQ/yzJ+04wC3lGM+ROoMzutfE2aBI
+	 BIX4/5QpkDEgP2OxJ7evFrJZ1kO1JD5JPRNt+XL8qkb5S8AfITBmCGUvZCiyX2nsLpBCO
+	 Xd6PQjd7Qq3eGfFiQv4GwZsCMCSzpersZm5tc3TAp/FD1nE/txcJs1NkM74/PNRMR4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796455300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455307;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=MjHOqTrdAnASJEku1nlndrQGoKa8Ygw6l5gFHyv4/8U=;
-	b=U13EGMrJL0QLVSDsUxU9nXlN9tN4ZxGAj5casjYk1IujGXOUeYOQ1seGFIVpwjmaVw03
-	 WQRhlvnM8Oq9AijE84kZaaXXHTJ2n3ifI/GRpwAXBcWZC8ZCJQbZAa6l06p8maAdeUKIs
-	 WhIFbVhVGVKPKRDt6LvELSdkQbVt1eJaHlykoShT8Iuue1mqqsd2IixdvXCVBuDqdGBn6
-	 AighcaeB/43ahoyqJKLN0nQCjrcgqKb7Ac/PwtyKkFXxZXO1Wvfx5Dtm1d3lofRRhEqOz
-	 FrRCUaF6J1/3dq7fU2em2JeEFtJ6Y+D74IlgBqfEqvFMyoBZWcNxU9ZsLiZj6ahQXAg==
+	bh=CK5Jhk2/g3rMPGGH1e8gaGN76ovdNkS9Bf2vQkpbua4=;
+	b=PQa4MF87lqPNC7JIfcnvdeWWrbWLAb4Rs2kn/x6neTTQ8WtStnoJ2vPVmeMqdXRpo6Ar
+	 RbDVbFRfo9rmnVlK/UMZjz55Hwzgje8WYX8HnX8drP0eW1ori7FVxRbS/xu2v50/s+ur4
+	 oG5Tucny7US2fw5RVNkXI2C7/bpfCSole2qOORYDv5Ntrj4Wijq+F0CUZU0UtzRxfqzCm
+	 xWNY7DX1UU7GmdiyXehqLWT2TAyUhUFn/renh179MGzhhFjHLIX5q20NLjXwgwFlGMyvM
+	 thQhMqqz5iDCDrkgLgVikEswRtOnnw6JSDRnBcWJXBODPzMNV80tXD+FYx9AVhFYiCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vhy8kg9i;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="slz8u/nE";
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D7D606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 07:21:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56D7D606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76819606A333
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 07:21:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76819606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vhy8kg9i
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-385c497bf94so4005476eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 23:21:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=slz8u/nE
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3874cf7625cso2143148eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 23:21:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796455299; x=1797060099; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796455305; x=1797060105; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MjHOqTrdAnASJEku1nlndrQGoKa8Ygw6l5gFHyv4/8U=;
-        b=Vhy8kg9itYELPq0pwbjMTur2dt0xMt7OBRQAIKXFycLbXAEEVibutuQwhp61xdSTMo
-         +tXOqWOPjAxoNdNP0IMi63ZA/K+IQwyZn6VU9clqqfdky7CsyKIJW7zcRBbOTo/TacE1
-         q/zzcg1BO6KZd9Xxly3HH11C3stdk8dfISnlZphDk9hB6OtwqJ7MJn1z4oQlDx6wJi6g
-         LbaVClZcC1AdrjkzxdXbvKL+taZ0DH0CR4cdfpJqaxdFJl0SAeoh2egtjrVT7xdvt/Gp
-         V5m4LcekyV+rdtVEW8z8JEYfPTLOR51Bl1wbLBNRXuJN8UGOOyKyC/LFgq/HOcuUQJi4
-         q7+w==
+        bh=CK5Jhk2/g3rMPGGH1e8gaGN76ovdNkS9Bf2vQkpbua4=;
+        b=slz8u/nEo/rlCTcvWoiCJvtwX6lzyVTGSO1Y33A/a89V/3fWtW4nvNWIX6pOT1J7dW
+         WPMgoi1cuC1SBQVHsGVohgn1WdSo6hfeXEJ32hzLNyq0BDSCek2GmAI4qrxu4nLGNwTT
+         lv+WMv7krlZuEjgEB8C+4yrae+Ry3TKpnD8qJtgE+VvUD7ZNNON8XR/9gSFgAjz1ceAF
+         uwNidngzS+xfDFavfPbQ9yHPJHMDVw3ElQ5ElK2WGmIxcNUfbBFEcYXADQLwD++Snrg9
+         QozTevqa4BSx+Wvn/yAwiq55RxdZAbY/uz/0boFta85DdHff3v9g/itk4ktXElvsartK
+         AB3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796455299; x=1797060099;
+        d=1e100.net; s=20260707; t=1796455305; x=1797060105;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MjHOqTrdAnASJEku1nlndrQGoKa8Ygw6l5gFHyv4/8U=;
-        b=YHLpXN35RQibrYHvYXWsgiISR/+y+JIEg44qz7yk3dN0xjYZdtDh/p1uRdfCasehsT
-         ZyjgjEcFviazFACuznNOoLSJ83B0as3fYDmOVFDYXS5H3kmz4DGDANMvOyC8hJM/o7C/
-         3hWNIvvkO6x/c06GDlhl3BxFbDRJ593gq6NO5ylYiK8rFYo6G9RUVeCLnkSYDRFROUtd
-         I8mY+cGgN4H8+YgzkHJObVi33/KSZ333oFmkmhjREvlGLGjfNyt5RzIrE9+jlasriUYH
-         7IwZSFtEZr4koMRfItuUUOAZRQZMfqoNua3BGl4BYh3kCIaG192Qbfak79ngs/K74A62
-         wI0Q==
-X-Forwarded-Encrypted: i=1; AL+hErEMazmqiuG0FZwKdZFCr3AKq2t314856p8pTNKZ4ZSDGHJflxl0RE3GjgVELAZJVps5/VUipyWDYKeULpQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ZQqxZYS8e9j0gKw2vqHlhskBl+jTiUQUxsaIOuYp3clwGWqNT
-	iHOnHCUsP8TCsjFKgjVQWMNgGifiqQ5BFEomfNcP1vMFS+uY5fsSDCZv
-X-Gm-Gg: AZFdTZcS+DRimrVYnNvIZZfvxl7eq0aDClXe8lgj8mTtbbQ8vE0pmEMq8Z7E410LpaA
-	Vfq9Z+QPusO1JYVi0IzV6mVwFME+qK+kHd3Ep5v1k2PmltD/qqB5d457mabFDsg7cOdz2ILINOr
-	gHTlkJk83HsdM2VvbgCGlugMlbU6DCtcbNnT08+LXhKR+m/JZ4BrWwxkzYIXxfqLd7H9X4Olths
-	SRNxRUZ+WZeOkzEb5sby/iZOebjfhj9kAiROMY6vHgniT5eUedw9Gy5dSfkj27jlPVmzITStPdM
-	Js+HcI2YiRW759gZe1fbDP4WugNgeFXJ7zhbjbnd/arp1Cs3ii1GMKVb/o/J3+MDlFUMBsnMru1
-	Ui9JRY0TcUVySxGIHmeXPn7GhJAw4ZaWWCyss2mEKytkwS4Zeyh33Vu2gEu4JpxaWLi8m4P+YPl
-	ODXtez20+F2Glfm4niF+VOUqp4ebXoI9ggLM5faVflogXU2O8EgvhCTNAffBsMeBelPiJ3RZxaX
-	qJnVpApPls++yehESW7gejinPvXU6sBnJPE5QMY6ai5hB9os1XCy01aYJSZtlCtpVQvhM8EXe1A
-	SQFHBSIxvQ56T9AFdZddXl9VhAFGSZmE
-X-Received: by 2002:a05:693c:880f:10b0:384:bc32:fe6b with SMTP id 5a478bee46e88-387521699aemr4239404eec.13.1796455299550;
-        Fri, 04 Dec 2026 23:21:39 -0800 (PST)
+        bh=CK5Jhk2/g3rMPGGH1e8gaGN76ovdNkS9Bf2vQkpbua4=;
+        b=ml7AKM3FNwDpd1Vcgol4ZClA4edVU7wJAovCSj7kB4MnFKC7sd0kWSZRgkHfRD+c8v
+         bazRLrgRMMM0sLORvp3TeqXhboPTXDKCdLhMwrY1PUzdnvTNwWFLhXMj9ncJnbfSKpU/
+         qd6IKqxVNvas4ZuIuTiB+Q5SLqpMSAy+MFsAKZo7FUGY4oKIyyNn8e4DLmX4AHBIbRUT
+         USBhlunBkOLrYlionXasOgVRoqeeGcFE34ZyCq5wWd+lhR+JTgNKegGID1ZJHn9EBpPr
+         6trotyWck769SWC5+QKjmzm5u4aVyZNh0JdVAvUhmruLNB+sXhUNE1Oo4BEUnC0gvCTn
+         mJiQ==
+X-Forwarded-Encrypted: i=1; AL+hErFZQDYSfJMZFt0GTQWWgdkzX3hmmVlSsJh7rbJHqGU2pNyBFNqPYCWuqaAgFGDg6P8ZWIvnxGBdigcWV7U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBUJiE+wzFANj51KBiuOnni/ppomiItA3f4cFMtZj4rjZlmTIe
+	3+DOszRyOhSgjRL/ZCmB4kxPVVtJ4+ohukFTbF02jJfSeZAUlnlIzNdp
+X-Gm-Gg: AZFdTZcyGvn3sGdWm6AafZv9IP2iujRyT89Li4hz6H28Pj01TbySuq7yOSvO4Eo1AIG
+	rIxnZ0+uxabXUzsezOqzkvN+QFz/cY9QZVjiysT5yEHWBtBTguK1UYwXAn64v5CWxjrEmSyRwEZ
+	RrVS4NxfCxXZcx/pDS8t+fJyPFg73dxwxx/DLBbMtr5fCZ/d5Mp/lFM3cGMcCM8Uybaz5qKK7gR
+	QITxphAw1vYS4frirpjSkqstYksXLbgEzODQ8lyWv1o8gmcYY1yxc7DToyOrsanmqwTFHvNiHMD
+	jhm97S94NS51Zxkb8iZTwCnX/KE75zFJMPNVftIeq8jAaTsM8PVDqLRsa9ucftPuIjSLmdZhybI
+	jNNSKGJqFSm1eszSm6TFr3RymGvig0Z/T6XFO65KbpdPNOAU7egI5TUvdCF4lORGF4DfRkHMW/V
+	guBMzKRMc+9loqopKklF2bQsLh/RS6syfg98GSSfphQVOIchQqBv3DFE4FhT7WXsMkIMyH9MJRZ
+	QziaQ7f3QskpCXhP916JnJzKU7KFr+H4t3JXqAJLo2RX3/8F9AG9bligVOMbI5dP/PFXb829Waj
+	BJp4KL+lsxwR1MSs0GgfGFIDH0g1bYWiQQ==
+X-Received: by 2002:a05:7300:4628:b0:385:e4d9:e0e7 with SMTP id 5a478bee46e88-38751fbefd9mr4597360eec.5.1796455305386;
+        Fri, 04 Dec 2026 23:21:45 -0800 (PST)
 Received: from [127.0.1.1] ([2405:201:201e:8863:2c39:1352:d693:d1ad])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm16150988eec.28.2026.12.04.23.21.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm16150988eec.28.2026.12.04.23.21.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 23:21:39 -0800 (PST)
+        Fri, 04 Dec 2026 23:21:44 -0800 (PST)
 From: Viral Patel <viral8854@gmail.com>
-Date: Sat, 05 Dec 2026 12:51:24 +0530
-Subject: [PATCH v3 1/2] dt-bindings: iio: magnetometer:
- infineon,tlv493d-a1b6: add TLE493D-W2B6
+Date: Sat, 05 Dec 2026 12:51:25 +0530
+Subject: [PATCH v3 2/2] iio: magnetometer: add Infineon TLE493D-W2B6 driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-tle493d-v3-1-19fc44f81339@gmail.com>
+Message-Id: <20261205-tle493d-v3-2-19fc44f81339@gmail.com>
 References: <20261205-tle493d-v3-0-19fc44f81339@gmail.com>
 In-Reply-To: <20261205-tle493d-v3-0-19fc44f81339@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -108,61 +107,676 @@ Cc: Victor Chernyakin <chernyakin.victor.j@outlook.com>,
  linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Viral Patel <viral8854@gmail.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796455288; l=1913;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796455288; l=20000;
  i=viral8854@gmail.com; s=20261014; h=from:subject:message-id;
- bh=G3DOmLo6CeQyb1UGLN4bpicfXWj6QH+XApIWVhYRdDg=;
- b=Sa+bpNQvo8P8/eWWw+p8a9FrTqSqn15fR+FqdWArVmI37GY4YNrYjdu+Sk6DckujoDVR2QpZt
- +ilrZ2u4K0xDFaixGTXJxV8OIl7qQQXbPC+vnLDqHu05PMzLB2+Xl3Q
+ bh=80EPxvfpNt//RehGUk1IZ54uwmwOH9kRnpgNe2qT8do=;
+ b=mKMc5XxDBWJkjwNODyv+nRYxPfNAtx7IWmXDA9KhcNBUDmUgHOZ5TBRkZYbUR+K3TaPPUH/Wa
+ NDIvenHNGORDKWrBpWxzVix7t5fYwEolv9tCjirpZw6q2utey20C93i
 X-Developer-Key: i=viral8854@gmail.com; a=ed25519;
  pk=UC+UDB53t70pTK4wncXf3tfh0hsYMCqpxYnTaKX3MYA=
 
-Add the Infineon TLE493D-W2B6, a 3D Hall effect magnetic sensor with
-12-bit resolution per axis and an integrated temperature sensor,
-accessed over I2C. It is a second-generation sibling of the
-TLV493D-A1B6 with a different register interface, so it gets its own
-compatible, but it has the same supply range and the same /INT output
-sharing the SCL pin, so it fits the existing binding.
+Add a driver for a 3-axis Hall effect magnetometer with 12-bit
+resolution and a built-in temperature sensor. Communication is via I2C.
 
-The A0 to A3 variants of the part only differ in their default I2C
-address, so a single compatible covers all of them.
+The driver runs the sensor in master-controlled mode. As /INT is
+combined with the SCL pin, the interrupt and clock stretching are
+turned off.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Communication uses raw I2C transfers rather than regmap. Once the PR
+bit has been set, a plain read always begins at register 0x00, and the
+register address byte of a write also carries trigger bits.
+
+Channel data can be read through sysfs and through a triggered buffer.
+
+Datasheet: https://www.infineon.com/assets/row/public/documents/30/49/infineon-tle493d-w2b6-datasheet-en.pdf
+Datasheet: https://www.infineon.com/gated/infineon-tle493d-w2b6-usermanual-en_dc6d4e62-cde1-4d4b-87bb-c3368e25e35c
 Signed-off-by: Viral Patel <viral8854@gmail.com>
 ---
- .../bindings/iio/magnetometer/infineon,tlv493d-a1b6.yaml      | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ MAINTAINERS                        |   6 +
+ drivers/iio/magnetometer/Kconfig   |  13 +
+ drivers/iio/magnetometer/Makefile  |   1 +
+ drivers/iio/magnetometer/tle493d.c | 580 +++++++++++++++++++++++++++++++++++++
+ 4 files changed, 600 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/iio/magnetometer/infineon,tlv493d-a1b6.yaml b/Documentation/devicetree/bindings/iio/magnetometer/infineon,tlv493d-a1b6.yaml
-index dd23a9370a71..fc1163a94910 100644
---- a/Documentation/devicetree/bindings/iio/magnetometer/infineon,tlv493d-a1b6.yaml
-+++ b/Documentation/devicetree/bindings/iio/magnetometer/infineon,tlv493d-a1b6.yaml
-@@ -4,17 +4,24 @@
- $id: http://devicetree.org/schemas/iio/magnetometer/infineon,tlv493d-a1b6.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b37bf911c2b7..1c9ed28cdabf 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -13133,6 +13133,12 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/sound/infineon,peb2466.yaml
+ F:	sound/soc/codecs/peb2466.c
  
--title: Infineon Technologies TLV493D Low-Power 3D Magnetic Sensor
-+title: Infineon Technologies TLV493D and TLE493D 3D Magnetic Sensors
- 
- maintainers:
-   - Dixit Parmar <dixitparmar19@gmail.com>
-+  - Viral Patel <viral8854@gmail.com>
++INFINEON TLE493D-W2B6 DRIVER
++M:	Viral Patel <viral8854@gmail.com>
++L:	linux-iio@vger.kernel.org
++S:	Maintained
++F:	drivers/iio/magnetometer/tle493d.c
 +
-+description: >
-+  3D Hall effect magnetic sensors with an I2C interface. The /INT output
-+  shares a pin with SCL.
+ INFINEON TLV493D Driver
+ M:	Dixit Parmar <dixitparmar19@gmail.com>
+ L:	linux-iio@vger.kernel.org
+diff --git a/drivers/iio/magnetometer/Kconfig b/drivers/iio/magnetometer/Kconfig
+index d359003b248e..bc26fc4d78e2 100644
+--- a/drivers/iio/magnetometer/Kconfig
++++ b/drivers/iio/magnetometer/Kconfig
+@@ -196,6 +196,19 @@ config IIO_ST_MAGN_SPI_3AXIS
+ 	  To compile this driver as a module, choose M here. The module
+ 	  will be called st_magn_spi.
  
- properties:
-   $nodename:
-     pattern: '^magnetometer@[0-9a-f]+$'
++config INFINEON_TLE493D
++	tristate "Infineon TLE493D-W2B6 3D Magnetic Sensor"
++	depends on I2C
++	select IIO_BUFFER
++	select IIO_TRIGGERED_BUFFER
++	help
++	  Say Y here to add support for the Infineon TLE493D-W2B6 3D
++	  magnetic sensor.
++
++	  This driver can also be compiled as a module.
++	  To compile this driver as a module, choose M here: the module
++	  will be called tle493d.
++
+ config INFINEON_TLV493D
+ 	tristate "Infineon TLV493D Low-Power 3D Magnetic Sensor"
+ 	depends on I2C
+diff --git a/drivers/iio/magnetometer/Makefile b/drivers/iio/magnetometer/Makefile
+index 8f2205975c1b..31df6a49459c 100644
+--- a/drivers/iio/magnetometer/Makefile
++++ b/drivers/iio/magnetometer/Makefile
+@@ -25,6 +25,7 @@ st_magn-$(CONFIG_IIO_BUFFER) += st_magn_buffer.o
+ obj-$(CONFIG_IIO_ST_MAGN_I2C_3AXIS) += st_magn_i2c.o
+ obj-$(CONFIG_IIO_ST_MAGN_SPI_3AXIS) += st_magn_spi.o
  
-   compatible:
--    const: infineon,tlv493d-a1b6
-+    enum:
-+      - infineon,tle493d-w2b6
-+      - infineon,tlv493d-a1b6
++obj-$(CONFIG_INFINEON_TLE493D)		+= tle493d.o
+ obj-$(CONFIG_INFINEON_TLV493D)		+= tlv493d.o
  
-   reg:
-     maxItems: 1
+ obj-$(CONFIG_QMC5883L)			+= qmc5883l.o
+diff --git a/drivers/iio/magnetometer/tle493d.c b/drivers/iio/magnetometer/tle493d.c
+new file mode 100644
+index 000000000000..9982362b57cd
+--- /dev/null
++++ b/drivers/iio/magnetometer/tle493d.c
+@@ -0,0 +1,580 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Driver for the Infineon TLE493D-W2B6 3D Magnetic Sensor
++ *
++ * Copyright (C) 2026 Viral Patel <viral8854@gmail.com>
++ */
++
++#include <linux/array_size.h>
++#include <linux/bitfield.h>
++#include <linux/bitops.h>
++#include <linux/cleanup.h>
++#include <linux/delay.h>
++#include <linux/dev_printk.h>
++#include <linux/errno.h>
++#include <linux/i2c.h>
++#include <linux/iopoll.h>
++#include <linux/irqreturn.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/regulator/consumer.h>
++#include <linux/time.h>
++#include <linux/types.h>
++
++#include <linux/iio/buffer.h>
++#include <linux/iio/iio.h>
++#include <linux/iio/trigger_consumer.h>
++#include <linux/iio/triggered_buffer.h>
++
++/*
++ * The sensor is accessed with raw I2C transfers instead of regmap: once PR
++ * is set, a plain read always starts at register 0x00, and the register
++ * address byte of a write also carries trigger bits that start an ADC
++ * conversion. Neither fits the regmap I2C model.
++ */
++
++#define TLE493D_REG_BX		0x00
++#define TLE493D_REG_BY		0x01
++#define TLE493D_REG_BZ		0x02
++#define TLE493D_REG_TEMP	0x03
++#define TLE493D_REG_BX2		0x04
++#define TLE493D_REG_TEMP2	0x05
++#define TLE493D_REG_DIAG	0x06
++#define TLE493D_REG_XL		0x07
++#define TLE493D_REG_WU		0x0d
++#define TLE493D_REG_TMODE	0x0e
++#define TLE493D_REG_TPHASE	0x0f
++#define TLE493D_REG_CONFIG	0x10
++#define TLE493D_REG_MOD1	0x11
++#define TLE493D_REG_MOD2	0x13
++#define TLE493D_REG_VER		0x16
++#define TLE493D_NUM_REGS	0x17
++
++/* Measurement result and Diag, registers 0x00 to 0x06 */
++#define TLE493D_DATA_LEN	7
++
++#define TLE493D_BX2_X_LSB	GENMASK(7, 4)
++#define TLE493D_BX2_Y_LSB	GENMASK(3, 0)
++#define TLE493D_TEMP2_TEMP_LSB	GENMASK(7, 6)
++#define TLE493D_TEMP2_ID	GENMASK(5, 4)
++#define TLE493D_TEMP2_Z_LSB	GENMASK(3, 0)
++
++#define TLE493D_DIAG_P		BIT(7)
++#define TLE493D_DIAG_FF		BIT(6)
++#define TLE493D_DIAG_T		BIT(4)
++#define TLE493D_DIAG_PD3	BIT(3)
++#define TLE493D_DIAG_PD0	BIT(2)
++#define TLE493D_DIAG_FRM	GENMASK(1, 0)
++
++#define TLE493D_WU_WA		BIT(7)
++#define TLE493D_TMODE_TST	GENMASK(7, 6)
++#define TLE493D_TPHASE_PH	GENMASK(7, 6)
++
++#define TLE493D_CONFIG_CP	BIT(0)
++
++#define TLE493D_MOD1_FP		BIT(7)
++#define TLE493D_MOD1_IICADR	GENMASK(6, 5)
++#define TLE493D_MOD1_PR		BIT(4)
++#define TLE493D_MOD1_CA		BIT(3)
++#define TLE493D_MOD1_INT	BIT(2)
++#define TLE493D_MOD1_MODE	GENMASK(1, 0)
++#define TLE493D_MOD1_MODE_MASTER	1
++
++#define TLE493D_MOD2_PRD	GENMASK(7, 5)
++
++#define TLE493D_VER_HWV		GENMASK(3, 0)
++#define TLE493D_VER_HWV_B21	9
++
++/* Register address byte of a write frame */
++#define TLE493D_ADDR_TRIG	GENMASK(7, 5)
++#define TLE493D_ADDR_TRIG_WRITE	1
++#define TLE493D_ADDR_REG	GENMASK(4, 0)
++
++#define TLE493D_RESET_DELAY_US	30
++/* A full range conversion takes about 175 us */
++#define TLE493D_CONV_US		175
++#define TLE493D_POLL_US		50
++#define TLE493D_TIMEOUT_US	(1 * USEC_PER_MSEC)
++
++enum tle493d_channels {
++	TLE493D_AXIS_X,
++	TLE493D_AXIS_Y,
++	TLE493D_AXIS_Z,
++	TLE493D_TEMPERATURE,
++};
++
++/*
++ * I2C addresses selected by IICadr = 0 to 3, i.e. the defaults of variants
++ * A0 to A3. These are 7-bit addresses; the user manual lists them in 8-bit
++ * form as 0x6A, 0x44, 0xF0 and 0x88.
++ */
++static const u8 tle493d_i2c_addrs[] = { 0x35, 0x22, 0x78, 0x44 };
++
++struct tle493d_data {
++	struct i2c_client *client;
++	/* Serialises measurements and protects the register cache */
++	struct mutex lock;
++	u8 regs[TLE493D_NUM_REGS];
++};
++
++/* FP makes MOD1 together with MOD2.PRD odd parity */
++static u8 tle493d_mod1_fp(u8 mod1, u8 mod2)
++{
++	mod1 &= ~TLE493D_MOD1_FP;
++	if (!parity8(mod1 ^ (mod2 & TLE493D_MOD2_PRD)))
++		mod1 |= TLE493D_MOD1_FP;
++
++	return mod1;
++}
++
++/* CP makes registers 0x07 to 0x10 odd parity, ignoring WA, TST and PH */
++static u8 tle493d_config_cp(const u8 *regs, u8 config)
++{
++	u8 bits = 0;
++
++	for (unsigned int i = TLE493D_REG_XL; i < TLE493D_REG_WU; i++)
++		bits ^= regs[i];
++	bits ^= regs[TLE493D_REG_WU] & ~TLE493D_WU_WA;
++	bits ^= regs[TLE493D_REG_TMODE] & ~TLE493D_TMODE_TST;
++	bits ^= regs[TLE493D_REG_TPHASE] & ~TLE493D_TPHASE_PH;
++
++	config &= ~TLE493D_CONFIG_CP;
++	if (!parity8(bits ^ config))
++		config |= TLE493D_CONFIG_CP;
++
++	return config;
++}
++
++/* Registers 0x00 to 0x05 together with the P bit have odd parity */
++static bool tle493d_data_parity_ok(const u8 *buf)
++{
++	u8 bits = buf[TLE493D_REG_DIAG] & TLE493D_DIAG_P;
++
++	for (unsigned int i = TLE493D_REG_BX; i < TLE493D_REG_DIAG; i++)
++		bits ^= buf[i];
++
++	return parity8(bits);
++}
++
++static int tle493d_read(struct tle493d_data *data, u8 *buf, int len)
++{
++	int ret;
++
++	ret = i2c_master_recv(data->client, buf, len);
++	if (ret < 0)
++		return ret;
++	if (ret != len)
++		return -EIO;
++
++	return 0;
++}
++
++/*
++ * Write one register, updating its parity bit first. Only MOD1 and Config
++ * are written by this driver. The sensor drops off the bus until reset if
++ * MOD1 is written with a wrong FP.
++ */
++static int tle493d_write(struct tle493d_data *data, u8 reg, u8 val, u8 trig)
++{
++	u8 buf[2];
++	int ret;
++
++	buf[0] = FIELD_PREP(TLE493D_ADDR_TRIG, trig) |
++		 FIELD_PREP(TLE493D_ADDR_REG, reg);
++
++	switch (reg) {
++	case TLE493D_REG_MOD1:
++		buf[1] = tle493d_mod1_fp(val, data->regs[TLE493D_REG_MOD2]);
++		break;
++	case TLE493D_REG_CONFIG:
++		buf[1] = tle493d_config_cp(data->regs, val);
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	ret = i2c_master_send(data->client, buf, sizeof(buf));
++	if (ret < 0)
++		return ret;
++	if (ret != sizeof(buf))
++		return -EIO;
++
++	data->regs[reg] = buf[1];
++
++	return 0;
++}
++
++static u8 tle493d_diag_frm(u8 diag)
++{
++	return FIELD_GET(TLE493D_DIAG_FRM, diag);
++}
++
++static bool tle493d_conversion_done(const u8 *buf, u8 last_frm)
++{
++	u8 diag = buf[TLE493D_REG_DIAG];
++
++	return FIELD_GET(TLE493D_DIAG_PD0, diag) &&
++	       FIELD_GET(TLE493D_DIAG_PD3, diag) &&
++	       tle493d_diag_frm(diag) != last_frm;
++}
++
++static int tle493d_measure(struct tle493d_data *data, u8 *buf)
++{
++	u8 last_frm = tle493d_diag_frm(data->regs[TLE493D_REG_DIAG]);
++	u8 diag;
++	int ret, err;
++
++	/* Rewriting Config with the write trigger starts a single conversion */
++	ret = tle493d_write(data, TLE493D_REG_CONFIG,
++			    data->regs[TLE493D_REG_CONFIG], TLE493D_ADDR_TRIG_WRITE);
++	if (ret)
++		return ret;
++
++	/* The result cannot be ready before the conversion time has passed */
++	fsleep(TLE493D_CONV_US);
++
++	ret = read_poll_timeout(tle493d_read, err,
++				err || tle493d_conversion_done(buf, last_frm),
++				TLE493D_POLL_US, TLE493D_TIMEOUT_US, false,
++				data, buf, TLE493D_DATA_LEN);
++	if (ret)
++		return ret;
++	if (err)
++		return err;
++
++	/*
++	 * Cache Diag before checking for errors: its frame counter is what the
++	 * next measurement compares against, so a rejected frame must not be
++	 * seen as new again.
++	 */
++	diag = buf[TLE493D_REG_DIAG];
++	data->regs[TLE493D_REG_DIAG] = diag;
++
++	if (!FIELD_GET(TLE493D_DIAG_FF, diag) || FIELD_GET(TLE493D_DIAG_T, diag) ||
++	    !tle493d_data_parity_ok(buf))
++		return -EIO;
++
++	return 0;
++}
++
++static int tle493d_measure_locked(struct tle493d_data *data, u8 *buf)
++{
++	guard(mutex)(&data->lock);
++
++	return tle493d_measure(data, buf);
++}
++
++static int tle493d_get_channel_data(const u8 *buf, unsigned int ch)
++{
++	u32 val;
++
++	switch (ch) {
++	case TLE493D_AXIS_X:
++		val = buf[TLE493D_REG_BX] << 4 |
++		      FIELD_GET(TLE493D_BX2_X_LSB, buf[TLE493D_REG_BX2]);
++		return sign_extend32(val, 11);
++	case TLE493D_AXIS_Y:
++		val = buf[TLE493D_REG_BY] << 4 |
++		      FIELD_GET(TLE493D_BX2_Y_LSB, buf[TLE493D_REG_BX2]);
++		return sign_extend32(val, 11);
++	case TLE493D_AXIS_Z:
++		val = buf[TLE493D_REG_BZ] << 4 |
++		      FIELD_GET(TLE493D_TEMP2_Z_LSB, buf[TLE493D_REG_TEMP2]);
++		return sign_extend32(val, 11);
++	case TLE493D_TEMPERATURE:
++		/* 12-bit value whose two LSBs are always zero */
++		return buf[TLE493D_REG_TEMP] << 4 |
++		       FIELD_GET(TLE493D_TEMP2_TEMP_LSB, buf[TLE493D_REG_TEMP2]) << 2;
++	default:
++		return 0;
++	}
++}
++
++static int tle493d_read_raw(struct iio_dev *indio_dev,
++			    const struct iio_chan_spec *chan, int *val,
++			    int *val2, long mask)
++{
++	struct tle493d_data *data = iio_priv(indio_dev);
++	u8 buf[TLE493D_DATA_LEN];
++	int ret;
++
++	switch (mask) {
++	case IIO_CHAN_INFO_RAW:
++		ret = tle493d_measure_locked(data, buf);
++		if (ret)
++			return ret;
++
++		*val = tle493d_get_channel_data(buf, chan->address);
++		return IIO_VAL_INT;
++	case IIO_CHAN_INFO_SCALE:
++		switch (chan->type) {
++		case IIO_MAGN:
++			/* 7.7 LSB/mT in full range, i.e. 10 / 7.7 Gauss per LSB */
++			*val = 100;
++			*val2 = 77;
++			return IIO_VAL_FRACTIONAL;
++		case IIO_TEMP:
++			/* 0.24 K per LSB of the 12-bit value */
++			*val = 240;
++			return IIO_VAL_INT;
++		default:
++			return -EINVAL;
++		}
++	case IIO_CHAN_INFO_OFFSET:
++		switch (chan->type) {
++		case IIO_TEMP:
++			/*
++			 * The 12-bit value is 1180 at 25 degC:
++			 * offset = -1180 + 25000 / 240 = -6455 / 6
++			 */
++			*val = -6455;
++			*val2 = 6;
++			return IIO_VAL_FRACTIONAL;
++		default:
++			return -EINVAL;
++		}
++	default:
++		return -EINVAL;
++	}
++}
++
++static irqreturn_t tle493d_trigger_handler(int irq, void *p)
++{
++	struct iio_poll_func *pf = p;
++	struct iio_dev *indio_dev = pf->indio_dev;
++	struct tle493d_data *data = iio_priv(indio_dev);
++	u8 buf[TLE493D_DATA_LEN];
++	struct {
++		s16 magn[3];
++		u16 temp;
++		aligned_s64 timestamp;
++	} scan = { };
++	int ret;
++
++	ret = tle493d_measure_locked(data, buf);
++	if (ret)
++		goto out;
++
++	scan.magn[0] = tle493d_get_channel_data(buf, TLE493D_AXIS_X);
++	scan.magn[1] = tle493d_get_channel_data(buf, TLE493D_AXIS_Y);
++	scan.magn[2] = tle493d_get_channel_data(buf, TLE493D_AXIS_Z);
++	scan.temp = tle493d_get_channel_data(buf, TLE493D_TEMPERATURE);
++
++	iio_push_to_buffers_with_ts(indio_dev, &scan, sizeof(scan), pf->timestamp);
++
++out:
++	iio_trigger_notify_done(indio_dev->trig);
++
++	return IRQ_HANDLED;
++}
++
++#define TLE493D_AXIS_CHANNEL(axis)					\
++	{								\
++		.type = IIO_MAGN,					\
++		.modified = 1,						\
++		.channel2 = IIO_MOD_##axis,				\
++		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),		\
++		.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),	\
++		.address = TLE493D_AXIS_##axis,				\
++		.scan_index = TLE493D_AXIS_##axis,			\
++		.scan_type = {						\
++			.sign = 's',					\
++			.realbits = 12,					\
++			.storagebits = 16,				\
++			.endianness = IIO_CPU,				\
++		},							\
++	}
++
++static const struct iio_chan_spec tle493d_channels[] = {
++	TLE493D_AXIS_CHANNEL(X),
++	TLE493D_AXIS_CHANNEL(Y),
++	TLE493D_AXIS_CHANNEL(Z),
++	{
++		.type = IIO_TEMP,
++		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
++				      BIT(IIO_CHAN_INFO_SCALE) |
++				      BIT(IIO_CHAN_INFO_OFFSET),
++		.address = TLE493D_TEMPERATURE,
++		.scan_index = TLE493D_TEMPERATURE,
++		.scan_type = {
++			.sign = 'u',
++			.realbits = 12,
++			.storagebits = 16,
++			.endianness = IIO_CPU,
++		},
++	},
++	IIO_CHAN_SOFT_TIMESTAMP(4),
++};
++
++static const unsigned long tle493d_scan_masks[] = {
++	BIT(TLE493D_AXIS_X) | BIT(TLE493D_AXIS_Y) | BIT(TLE493D_AXIS_Z) |
++	BIT(TLE493D_TEMPERATURE),
++	0
++};
++
++static const struct iio_info tle493d_info = {
++	.read_raw = tle493d_read_raw,
++};
++
++/*
++ * The reset sequence is four separate frames whose first bytes are 0xff,
++ * 0xff, 0x00 and 0x00, i.e. SMBus Quick reads from address 0x7f followed by
++ * Quick writes to address 0x00, the general call address. Adapters without
++ * Quick support cannot send it, so the reset is skipped on those.
++ */
++static void tle493d_reset(struct tle493d_data *data)
++{
++	struct i2c_adapter *adap = data->client->adapter;
++	static const struct {
++		u16 addr;
++		char read_write;
++	} frames[] = {
++		{ 0x7f, I2C_SMBUS_READ },
++		{ 0x7f, I2C_SMBUS_READ },
++		{ 0x00, I2C_SMBUS_WRITE },
++		{ 0x00, I2C_SMBUS_WRITE },
++	};
++
++	if (!i2c_check_functionality(adap, I2C_FUNC_SMBUS_QUICK)) {
++		dev_dbg(&data->client->dev, "adapter cannot send the reset sequence\n");
++		return;
++	}
++
++	/* The reset frames are not acknowledged, so ignore the return values */
++	for (unsigned int i = 0; i < ARRAY_SIZE(frames); i++)
++		i2c_smbus_xfer(adap, frames[i].addr, 0, frames[i].read_write, 0,
++			       I2C_SMBUS_QUICK, NULL);
++
++	fsleep(TLE493D_RESET_DELAY_US);
++}
++
++static int tle493d_init(struct tle493d_data *data, unsigned int iicadr)
++{
++	struct device *dev = &data->client->dev;
++	unsigned int hwv, id;
++	u8 mod1;
++	int ret;
++
++	/*
++	 * After reset the sensor uses a 2-byte read protocol which plain I2C
++	 * reads cannot handle, so MOD1 has to be written before any read. MOD2
++	 * is not known yet and FP is computed with its reset value, PRD = 0.
++	 * Clock stretching and the interrupt are disabled because /INT shares
++	 * the SCL pin.
++	 *
++	 * Every MOD1 write also sets IICadr, which selects the address the
++	 * sensor responds on, so it must match the address the device is
++	 * already on or the sensor moves to another address.
++	 */
++	mod1 = FIELD_PREP(TLE493D_MOD1_IICADR, iicadr) | TLE493D_MOD1_PR |
++	       TLE493D_MOD1_CA | TLE493D_MOD1_INT |
++	       FIELD_PREP(TLE493D_MOD1_MODE, TLE493D_MOD1_MODE_MASTER);
++	ret = tle493d_write(data, TLE493D_REG_MOD1, mod1, 0);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to write MOD1\n");
++
++	ret = tle493d_read(data, data->regs, TLE493D_NUM_REGS);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to read registers\n");
++
++	hwv = FIELD_GET(TLE493D_VER_HWV, data->regs[TLE493D_REG_VER]);
++	if (hwv != TLE493D_VER_HWV_B21)
++		dev_info(dev, "unknown hardware version %u\n", hwv);
++
++	id = FIELD_GET(TLE493D_TEMP2_ID, data->regs[TLE493D_REG_TEMP2]);
++	if (id != iicadr)
++		dev_info(dev, "unexpected ID %u, expected %u\n", id, iicadr);
++
++	/*
++	 * Full range, temperature and Bz enabled, no trigger via Config. This
++	 * also sets a valid CP, which is not the case after reset.
++	 */
++	ret = tle493d_write(data, TLE493D_REG_CONFIG, 0, 0);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to write Config\n");
++
++	return 0;
++}
++
++static int tle493d_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct tle493d_data *data;
++	struct iio_dev *indio_dev;
++	unsigned int iicadr;
++	int ret;
++
++	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
++		return dev_err_probe(dev, -EOPNOTSUPP, "plain I2C transfers not supported\n");
++
++	/* Unable to support other addresses, see tle493d_init() */
++	for (iicadr = 0; iicadr < ARRAY_SIZE(tle493d_i2c_addrs); iicadr++) {
++		if (client->addr == tle493d_i2c_addrs[iicadr])
++			break;
++	}
++	if (iicadr == ARRAY_SIZE(tle493d_i2c_addrs))
++		return dev_err_probe(dev, -EINVAL, "unsupported I2C address 0x%02x\n",
++				     client->addr);
++
++	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
++	if (!indio_dev)
++		return -ENOMEM;
++
++	data = iio_priv(indio_dev);
++	data->client = client;
++
++	ret = devm_mutex_init(dev, &data->lock);
++	if (ret)
++		return ret;
++
++	ret = devm_regulator_get_enable(dev, "vdd");
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to enable vdd regulator\n");
++
++	tle493d_reset(data);
++
++	ret = tle493d_init(data, iicadr);
++	if (ret)
++		return ret;
++
++	indio_dev->name = "tle493d";
++	indio_dev->info = &tle493d_info;
++	indio_dev->modes = INDIO_DIRECT_MODE;
++	indio_dev->channels = tle493d_channels;
++	indio_dev->num_channels = ARRAY_SIZE(tle493d_channels);
++	indio_dev->available_scan_masks = tle493d_scan_masks;
++
++	ret = devm_iio_triggered_buffer_setup(dev, indio_dev,
++					      iio_pollfunc_store_time,
++					      tle493d_trigger_handler, NULL);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to set up triggered buffer\n");
++
++	return devm_iio_device_register(dev, indio_dev);
++}
++
++static const struct i2c_device_id tle493d_id[] = {
++	{ .name = "tle493d-w2b6" },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, tle493d_id);
++
++static const struct of_device_id tle493d_of_match[] = {
++	{ .compatible = "infineon,tle493d-w2b6" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, tle493d_of_match);
++
++static struct i2c_driver tle493d_driver = {
++	.driver = {
++		.name = "tle493d",
++		.of_match_table = tle493d_of_match,
++	},
++	.probe = tle493d_probe,
++	.id_table = tle493d_id,
++};
++module_i2c_driver(tle493d_driver);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("Infineon TLE493D-W2B6 3D Magnetic Sensor driver");
++MODULE_AUTHOR("Viral Patel <viral8854@gmail.com>");
 
 -- 
 2.43.0
