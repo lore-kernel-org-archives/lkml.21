@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796466760;
-	b=aeP+AsLeV9OfoMku9tJJDBx9yYNjA6prZjGYjA3yOdYTfqNEjT205r1teWFy0ZG6+4h7
-	 kcMTXjDYVWxxAS+UK+PkKDAEE1VbFSeYL77MPKhjBqJz/t0UqFcuFQ5dDtUh1dLnFsRJI
-	 GqRXjSFb2TOjJlomKANNgwwguj8iBZdGLUPfzljryouXd4IqPQRNu6twZfRHdXhQRDJ6X
-	 GIN+FsxwZJBxpn1RF967WtAzZveOYyFz2NkHeXXJCUnwDDEH4uhUALCofpdPs3i2pCLsf
-	 Y16LkkvgfY4V/XHkwKOyeiVqahQZDa9A0k+bum3R7GoQp0xLWDTSp+fpNQmzhYASyHQ==
+	t=1796466764;
+	b=TvY4Y06gr0TjQAJX+3azuP/M/7ZEDThMe1DYdZsSBongTJ1CAXd9Kd5sWifvD/RTLesL
+	 UHrrA4VlWDByjf4lWFbmjyVMMhxdtFRP4dx/0glqjjOVyc7NZaxdVLGfiq7PFHwWi/aFR
+	 SALjGPv4pkP8Polj5uY7G5uOovlKpBJAg4x9sCIXrNxgQ5zV2QvPOuiJd26cw3t+ylJ+p
+	 FT5lfNcuhkU7DpHpXQ+hFiQ0mBlQ1Vf0pOcu5T9IJaTJp1iyot8nvT7+2VmUKWjCgXJkK
+	 rg/IbLctk13zmunbNbRgoYJICjwfxpdQ4+vU34+Tl7F2+Im8ydiY/15RWsghlTk9MXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796466764;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=F1yr1RaJoyyL6qj+DZcY6qtpw25/Rna30uk0n0p8728=;
-	b=ksR/a576DDZ5c15jgZuBrFhv9vuuzpnaDw2V6ecZRwT4f6k0InWk90SqpefU8EQuiMp3
-	 ns4cYUkvY1S3j2l7IWWcmOCH855H0AkcqPfwfl2GoECDwTKN6mOHUCa8cn/6Wm8DJmLaX
-	 HhOn01pAbUZ+brSxNiuhMK0RyYwEYd8kqpovhiY7ILNi5i5lo7YWWLPh7ZZ13Z9QlJ4Ih
-	 j9RnNtmT0/VH8kxwHy3RVg2W1U/kM4EP0DITvuf8fyUKReQyhvM6BeM8ncwLXTqhJjWvv
-	 8UTOF9FxYRFjkGDk0sWXlQX39O/OBm8FFgoP96RmPML6r4pBqCF8oE3DxVTgtlGIkKg==
+	bh=+iG4uP5xvOwM6FKqKXqdsOI0W5NGb9aZP+3xEIHFWO4=;
+	b=XWEvhqdzPlxwQysjfTbE91fpW0SCLqqJ2E21zz8Y+TJtdipp3oeDcPllNBXwCNXm25Gb
+	 UjE60s0kqeKKe5WwdO+Og3udcwVVyWrVTI+J3l3ktDp6LNIyDQqi8dNslSEAhSN313UyL
+	 Neot0O/y3zuk6FL7gnpUJw4XhWs8BO+tIPmc69lcx8zrkOdCXqVokXeigbVINIqkMY0lY
+	 5nZBkxMelGl63wK2c1Hv2Npq3hkwyP1QSaX+UzC2LoK+7PzcFwGIV5KbPZdSnjsS5TTlb
+	 m4W/+jIRyOg/80UemS5Qo9DyGJ/6WvuVNdcJhowifIoF0uHt444qdouc5pmMIGpCCRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chR8QDoU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9vXuCTG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5232606A336;
-	Sat,  5 Dec 2026 10:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CE7606A335;
+	Sat,  5 Dec 2026 10:32:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chR8QDoU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DDAF1F00A10;
-	Sat,  5 Dec 2026 10:32:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9vXuCTG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D77101F0092B;
+	Sat,  5 Dec 2026 10:32:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796466760;
-	bh=F1yr1RaJoyyL6qj+DZcY6qtpw25/Rna30uk0n0p8728=;
+	s=k20260515; t=1796466763;
+	bh=+iG4uP5xvOwM6FKqKXqdsOI0W5NGb9aZP+3xEIHFWO4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=chR8QDoUydE2TX9UeDnW95T32bQOdPgpuV45bJ6glp4N+jjfwt98SYmy5qT5hlwfY
-	 CgaCg7GJVEL+fHKYyF8xPnJbJQv2OCIT7wRBx9/uMjE7HmJR8mTKvDTAasWnEYYq30
-	 Q4Sd2QUv94z1vU5zEYGNxaqfRUI3cZ+3570QPgUU9RgjPXxsHDkc5D+CbrKzb5Ym8+
-	 4nNQTOXzisEox3i9aOKB9tpdMwIIRfVI1WcjeBcPmE2G3nxAb90eCQZ3eQD+C9VrBT
-	 Tn0gvjSo9ROb/eYh3cGVMULJqWh39bTH/urHqf5EDO5qQ+o+BS8uyz6Vc50gi+YRjt
-	 bLIBfkPykOMuA==
-Subject: Re: [PATCH net-next v5 3/4] net: phy: realtek: add PTP clock support
- for RTL8127a
+	b=V9vXuCTGwlEa6csv2YtQzCjpJJOxAz+MTzrYmJOCvCL4PJX+waTeXOBaRvKTOFriL
+	 iPl/1Yx7ydrui6L9zLLREUI8PM7JWI1l5MTpPtxJkNITEepnVAftWPlKH/4WwnzLsx
+	 YWlYbn23sDVk7ieT9aDeViviaNCEKKnWwvtY/Oy4fkGgMnBs6vNChAzZGrdVtsnPE6
+	 dXFm4AXgX5ubRG0ZeE0LKvPce4E2YCGtNUPzxm7jQ6M+v0SVzazpU67a11jC9TRVB3
+	 pa5JRieoddmR3na+MW6E1t/kwslNbV9kqL8OwTqcRYvYu6kbwYRnyGvpzBEWijpZkL
+	 suq8qX8WK8LHA==
+Subject: Re: [PATCH net-next 1/2] dt-bindings: net: Add Realtek STB SoC
+ r8169soc Ethernet controller
 From: netdev-bot+sashiko@kernel.org
-To: javen_xu@realsil.com.cn
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- nb@tipi-net.de, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Date: Sat, 05 Dec 2026 10:32:39 +0000
-Message-ID: <179646675915.3146.5244202742063380412@kernel.org>
-In-Reply-To: <20261201094454.1150-4-javen_xu@realsil.com.cn>
-References: <20261201094454.1150-4-javen_xu@realsil.com.cn>
-X-sashiko-severity: Medium
+To: ericwang@realtek.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, p.zabel@pengutronix.de, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ eleanor.lin@realtek.com
+Date: Sat, 05 Dec 2026 10:32:42 +0000
+Message-ID: <179646676243.3146.7456413555852069395@kernel.org>
+In-Reply-To: <20261204100746.1165612-2-ericwang@realtek.com>
+References: <20261204100746.1165612-2-ericwang@realtek.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,265 +66,281 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 5 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message does not match the code.
-- [Medium] The multi-register PHC sequences are serialized only by the
-  private ptp->lock: rtl8127a_ptp_settime (5 CFG_TIME writes, then…
-- [Medium] The PHC is registered at PHY probe (rtl_internal_nbaset_probe
-  -> rtl8127a_ptp_probe -> ptp_clock_register).
-- [Medium] rtl8127a_ptp_hwtstamp_enable() ends by setting
-  RTL8127A_PHY_RST (BIT(15) of RTL8127A_PHY_RST_CTL, VEND2 0xa640) with…
-- [Medium] rtl8127a_ptp_probe() calls rtl8127a_ptp_hwtstamp_enable(ptp,
-  false), which clears RTL8127A_PTP_CTL_EN (PTP_CTL bit 0) and…
-- [Low] On every driver bind and unbind, rtl8127a_ptp_probe() and
-  rtl8127a_ptp_remove() call rtl8127a_ptp_hwtstamp_enable(ptp, false).
+- [Low] Two required properties in the new binding, `realtek,iso` and
+  `realtek,m2tmx` (realtek,r8169soc.yaml lines 59-69 and 80-81), are…
+- [Low] The binding file is named realtek,r8169soc.yaml, but its only
+  compatible is "realtek,rtd1625-r8169soc" (line 24), and `$id` (line 4)…
+- [Low] The description (lines 12-17) says the MAC is wired directly to
+  an internal PHY and that external phy-mode/phy-handle are not needed.
+- [Low] dt-bindings: net: pinctrl-names precedes pinctrl-0 in example DTS
 
 --
 
-net: phy: realtek: add PTP clock support for RTL8127a
+dt-bindings: net: Add Realtek STB SoC r8169soc Ethernet controller
 
-This patch registers a PTP hardware clock for the PTP block in the
-internal PHY of RTL8127A (RTL8261C). The clock is read, set, stepped and
-frequency adjusted through vendor MMD registers. A driver mutex
-serializes the multi register sequences.
+This adds a devicetree binding for the embedded r8169soc Ethernet
+controller found on Realtek STB SoCs, starting with the RTD1625
+("realtek,rtd1625-r8169soc"). It also adds a MAINTAINERS entry for the
+new binding file.
 
-> Register a PTP hardware clock for it. All register accesses go through
-> the normal blocking MDIO path, multi register sequences are serialized
-> by a driver mutex. The frequency adjustment is cleared at probe. The
+> diff --git a/Documentation/devicetree/bindings/net/realtek,r8169soc.yaml b/Documentation/devicetree/bindings/net/realtek,r8169soc.yaml
+> new file mode 100644
+> index 0000000000000..604ff1ddfb0af
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/realtek,r8169soc.yaml
+> @@ -0,0 +1,102 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/realtek,r8169soc.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+[ ... ]
+
+> +description:
+> +  The embedded Realtek STB SoC r8169soc Ethernet controller integrates a
+> +  Fast Ethernet MAC with an internal Fast Ethernet PHY, using ISO and
+> +  MAIN2 system controller regmaps for SoC-specific PHY and bus control.
+> +  Since the controller connects directly to the internal PHY, external
+> +  phy-mode and phy-handle properties are not required.
+> +
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
 
 [Severity: Low]
-Should the message also say what else happens at probe and remove?
+The description says the MAC is wired only to the internal PHY. Should the
+schema enforce that?
 
-Both rtl8127a_ptp_probe() and rtl8127a_ptp_remove() call
-rtl8127a_ptp_hwtstamp_enable(ptp, false). That helper clears
-RTL8127A_PTP_SYNCE_EN, the RX/TX timestamp interrupt enables and
-RTL8127A_PTP_CTL_EN. It then always sets RTL8127A_PHY_RST:
+The $ref to ethernet-controller.yaml has no restrictions, and
+unevaluatedProperties is false, so phy-mode, phy-connection-type,
+phy-handle, fixed-link and managed are all accepted. A board DT that
+describes an external RGMII PHY through phy-handle, or that uses a
+fixed-link, would pass dt_binding_check and dtbs_check.
 
-	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PHY_RST_CTL, 0,
-				  RTL8127A_PHY_RST);
+The driver in the next patch ignores these properties. It hard-codes the
+interface mode in its PHY connect path in rtl8169soc.c:
 
-So binding or unbinding the PHY driver now asserts what the v3 changelog
-calls the PHY reset bit, and it turns off the PTP block enable. The
-message doesn't describe either.
+	phy_mode = tp->chip->features & RTL_FEATURE_GMII ?
+		   PHY_INTERFACE_MODE_GMII : PHY_INTERFACE_MODE_MII;
 
-> clock is set from the system time when the link comes up for the first
-> time after a PHY init or link loss.
+That means an incorrect DT is silently ignored instead of being rejected.
 
-[Severity: Medium]
-Does this sentence still match the code? Nothing in this patch sets the
-PHC from the system time.
+Could the binding constrain these properties? For example, it could use
+phy-mode: const: internal, and set phy-handle and fixed-link to false.
 
-The "Realtek Internal NBASE-T PHY" entry in realtek_drvs[] only gains
-.probe and .remove, and there is no link_change_notify hook. The only
-system time reads in realtek_ptp.c are the gettimex64 pre/post
-timestamps.
+The binding also doesn't describe an mdio subnode or a PHY node for the
+internal PHY.
 
-The v5 changelog says this behaviour was dropped:
+> +
+> +properties:
+> +  compatible:
+> +    const: realtek,rtd1625-r8169soc
 
-  Don't set the clock from the system time on link up, leave the time
-  to userspace.
+[Severity: Low]
+Should the file be named realtek,rtd1625-r8169soc.yaml, with the $id
+updated to match?
 
-It looks like the commit body wasn't updated to match.
+writing-bindings.rst says:
 
-There is also a leftover field in struct rtl8127a_ptp that nothing reads
-or writes:
+  Bindings files should be named like compatible: vendor,device.yaml.
+  In case of multiple compatibles in the binding, use one of the
+  fallbacks or a more generic name, yet still matching compatible style.
 
-	bool time_set;
+The commit message says:
 
-The later "net: phy: realtek: add hardware timestamping for RTL8127a"
-patch adds a link_change_notify. That hook only restores timestamping,
-and it doesn't use time_set either.
+  The schema is named realtek,r8169soc.yaml so additional Realtek STB SoC
+  variants sharing this controller architecture can be documented in the
+  same binding.
 
-Could the sentence and the field be dropped?
+There is only one compatible here, though. The other RTD1625 bindings
+follow the compatible-based pattern (realtek,rtd1625-gpio.yaml,
+realtek,rtd1625-pinctrl.yaml, realtek,rtd1625-nor.yaml,
+realtek,rtd1625-systimer.yaml). Later variants can still go into a file
+named after the first compatible.
 
-> diff --git a/drivers/net/phy/realtek/realtek_ptp.c b/drivers/net/phy/realtek/realtek_ptp.c
-> new file mode 100644
-> index 0000000000000..72d0663a90c20
-> --- /dev/null
-> +++ b/drivers/net/phy/realtek/realtek_ptp.c
-> @@ -0,0 +1,380 @@
+Also, r8169 is the name of the Linux PCIe driver, not of a hardware block
+(the chips are RTL8169/RTL8168). writing-bindings.rst advises against
+referring to Linux or "device driver" in bindings.
+
+Compatible strings become ABI once merged. Would a name based on the
+hardware work better than the -r8169soc suffix?
 
 [ ... ]
 
-> +static int rtl8127a_ptp_hwtstamp_enable(struct rtl8127a_ptp *ptp, bool enable)
-> +{
+> +  realtek,iso:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Phandle to the ISO system controller syscon node used for Ethernet
+> +      PHY interrupt clearing, bypass mode control, and autoload status.
+> +
+> +  realtek,m2tmx:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Phandle to the MAIN2 misc syscon node used for Ethernet DBUS clock
+> +      gating and power-cut configuration.
+
+[Severity: Low]
+Where are the ISO and MAIN2 syscon nodes that these phandles point to
+documented?
+
+Both properties are required, but neither block has a binding in the tree,
+even at the end of the series. Searching Documentation/devicetree/bindings
+for rtd1625, realtek,iso and m2tmx finds only the gpio, pinctrl, spi-nor
+and timer bindings, plus this file.
+
+The RTD1625 SoC dtsi (arch/arm64/boot/dts/realtek/kent.dtsi) has no ISO or
+MAIN2 syscon node either. It also has no clock or reset controller node
+for the required clocks and resets.
+
+Older Realtek dtsi files (rtd16xx.dtsi, rtd139x.dtsi, rtd129x.dtsi) use
+this pattern:
+
+    iso: syscon@7000 {
+        compatible = "syscon", "simple-mfd";
+
+writing-bindings.rst asks that a syscon block not use "syscon" alone. It
+should have a compatible specific enough to infer the register layout.
+
+The binding doesn't constrain the phandle targets, so dtschema can't check
+that &iso and &m2tmx point at the right blocks.
+
+The driver in the series reaches registers through these regmaps:
+RTD1625_M2TMX_ETN_DBUS_CTRL, RTD1625_M2TMX_PWRCUT_ETN, and the ISO PHY
+interrupt, bypass and autoload registers. That layout is hard-coded in
+rtl8169soc.c and isn't described anywhere in DT.
+
+Could bindings with specific compatibles be added for these syscon blocks?
 
 [ ... ]
 
-> +	} else {
-> +		ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_INER,
-> +					  RTL8127A_PTP_INT_RX_TS |
-> +					  RTL8127A_PTP_INT_TX_TS, 0);
-> +		if (ret)
-> +			goto out;
+> @@ -0,0 +1,102 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/realtek,r8169soc.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +		ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_CTL,
-> +					  RTL8127A_PTP_CTL_EN, 0);
-> +	}
-
-[Severity: Medium]
-Does the PTP counter keep running while RTL8127A_PTP_CTL_EN is cleared?
-
-rtl8127a_ptp_probe() takes this disable path before calling
-ptp_clock_register(), and nothing in this patch sets CTL_EN again. Later
-in the series it is only set while hardware timestamping is enabled
-through hwtstamp_set.
-
-The enable path writes RTL8127A_PTP_CTL_TYPE_3 (0x003f), which includes
-bit 0. That makes CTL_EN look like the master enable of the PTP block.
-
-If CTL_EN gates the counter, the registered PHC would be frozen whenever
-timestamping is off. gettimex64 would return a stale value, and
-adjtime, adjfine and settime64 would act on a disabled block.
-
-If the counter and the CLK_CFG engine are known to work with CTL_EN
-cleared, could a comment say so?
-
-> +	if (ret)
-> +		goto out;
+> +title: Realtek STB SoC r8169soc Ethernet Controller
 > +
-> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PHY_RST_CTL, 0,
-> +				  RTL8127A_PHY_RST);
-> +out:
-> +	mutex_unlock(&ptp->lock);
+> +maintainers:
+> +  - Eric Wang <ericwang@realtek.com>
 > +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Should there be a wait after setting RTL8127A_PHY_RST? This sets bit 15
-of VEND2 0xa640 and returns at once, with no delay and no poll for the
-bit to self-clear.
-
-rtl8127a_ptp_probe() goes straight on to the next step:
-
-	ret = rtl8127a_ptp_hwtstamp_enable(ptp, false);
-	...
-	ret = rtl8127a_ptp_adjfine(&ptp->info, 0);
-
-adjfine writes CFG_TIME, triggers RATE_WRITE through CLK_CFG.EXEC, and
-takes EXEC reading back as 0 to mean completion.
-
-If this bit starts a self-clearing reset, can those writes land while the
-block is still in reset, and the EXEC poll pass on a reset value of 0?
-If the bit is level-sensitive instead, what deasserts it?
-
-Other drivers that set PHY reset bits poll for completion, for example
-smsc911x (PMT_CTRL_PHY_RST_), lan78xx (PMT_CTL_PHY_RST_) and igc
-(IGC_PHY_RST_COMP). Later in the series this helper is also called from
-hwtstamp_set and link_change_notify, still without a wait.
-
-> +static int rtl8127a_ptp_settime(struct rtl8127a_ptp *ptp,
-> +				const struct timespec64 *ts)
-> +{
-> +	int ret;
+> +description:
+> +  The embedded Realtek STB SoC r8169soc Ethernet controller integrates a
+> +  Fast Ethernet MAC with an internal Fast Ethernet PHY, using ISO and
+> +  MAIN2 system controller regmaps for SoC-specific PHY and bus control.
+> +  Since the controller connects directly to the internal PHY, external
+> +  phy-mode and phy-handle properties are not required.
 > +
-> +	mutex_lock(&ptp->lock);
-> +	ret = rtl8127a_ptp_write_time(ptp, ts);
-> +	if (!ret)
-> +		ret = rtl8127a_ptp_clkadj(ptp, RTL8127A_PTP_DIRECT_WRITE);
-> +	mutex_unlock(&ptp->lock);
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
 > +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Is ptp->lock enough to keep the staging writes and the EXEC write
-together? It only serializes against other PTP callbacks. Each
-phy_read_mmd()/phy_write_mmd() holds the MDIO bus lock for one access
-only.
-
-r8169 re-initializes this same PHY without taking ptp->lock:
-
-rtl8169_up()
-  rtl8169_init_phy()
-    phy_init_hw()
-    r8169_hw_phy_config()
-    genphy_soft_reset()
-
-rtl8169_up() runs from ndo_open, from the reset work after a TX timeout
-and from resume. PHC ioctls and clock_adjtime() run in process context
-without RTNL or phydev->lock.
-
-Suppose that re-init lands between the CFG_TIME writes and the CLK_CFG
-EXEC write, and clears the staging registers while the counter keeps
-running. Could EXEC then apply the wrong time and still return success?
-Or could the EXEC poll time out?
-
-The same question applies to these sequences:
-
-  - the rate LO/HI writes in rtl8127a_ptp_adjfine()
-  - rtl8127a_ptp_adjtime()
-  - the EXEC-then-read sequence in rtl8127a_ptp_gettimex64()
-
-The PTP block does seem to be affected by PHY re-init. The v3 changelog
-mentions the counter being reset across re-initialization. The next
-patch in the series also adds link_change_notify code commented "Restore
-timestamping in case the PTP block was reset".
-
-[ ... ]
-
-> +static int rtl8127a_ptp_gettimex64(struct ptp_clock_info *info,
-> +				   struct timespec64 *ts,
-> +				   struct ptp_system_timestamp *sts)
-> +{
-> +	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, info);
-> +	int ret;
+> +properties:
+> +  compatible:
+> +    const: realtek,rtd1625-r8169soc
 > +
-> +	mutex_lock(&ptp->lock);
-> +	ret = rtl8127a_ptp_clkadj_sts(ptp, RTL8127A_PTP_DIRECT_READ, sts);
-> +	if (!ret)
-> +		ret = rtl8127a_ptp_read_time(ptp, RTL8127A_PTP_CFG_TIME, ts);
-> +	mutex_unlock(&ptp->lock);
+> +  reg:
+> +    maxItems: 1
 > +
-> +	return ret;
-> +}
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: 250MHz reference clock
+> +      - description: Ethernet system clock
+> +      - description: ISO misc clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: etn_250m
+> +      - const: etn_sys
+> +      - const: misc
+> +
+> +  resets:
+> +    items:
+> +      - description: GMAC reset
+> +      - description: GPHY reset
+> +      - description: Misc reset
+> +
+> +  reset-names:
+> +    items:
+> +      - const: gmac
+> +      - const: gphy
+> +      - const: misc
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +  realtek,iso:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Phandle to the ISO system controller syscon node used for Ethernet
+> +      PHY interrupt clearing, bypass mode control, and autoload status.
+> +
+> +  realtek,m2tmx:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Phandle to the MAIN2 misc syscon node used for Ethernet DBUS clock
+> +      gating and power-cut configuration.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - clocks
+> +  - clock-names
+> +  - resets
+> +  - reset-names
+> +  - realtek,iso
+> +  - realtek,m2tmx
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    ethernet@16000 {
+> +        compatible = "realtek,rtd1625-r8169soc";
+> +        reg = <0x16000 0x1000>;
+> +        interrupts = <GIC_SPI 22 IRQ_TYPE_LEVEL_HIGH>;
+> +        clocks = <&ic 11>, <&ic 12>, <&cc 5>;
+> +        clock-names = "etn_250m", "etn_sys", "misc";
+> +        resets = <&ic 7>, <&ic 8>, <&cc 0>;
+> +        reset-names = "gmac", "gphy", "misc";
+> +        pinctrl-names = "default";
+> +        pinctrl-0 = <&etn_led_loc0_pins>;
+> +        power-domains = <&pd>;
+> +        local-mac-address = [00 10 20 30 40 50];
+> +        realtek,iso = <&iso>;
+> +        realtek,m2tmx = <&m2tmx>;
+> +    };
 
-[Severity: Medium]
-What happens to the PHC callbacks while the NIC is runtime suspended?
-The clock is registered at PHY probe and stays visible through /dev/ptpN
-for as long as the driver is bound, including while the interface is
-down.
+[Severity: Low]
+In the example node, pinctrl-names is placed before pinctrl-0. Will
+this example pass scripts/dtc/dt-check-style in strict mode?
 
-The callbacks go straight to MMIO on the PCI function without taking a
-runtime PM reference:
+submitting-patches.rst asks that examples in new bindings pass
+scripts/dtc/dt-check-style in strict mode without warnings. The strict
+property-order rule (check_property_order(), through
+_pair_pinctrl_names()) requires pinctrl-names to follow the
+highest-numbered pinctrl-N property in the same node. With the current
+order, the example will warn:
 
-phy_read_mmd()
-  r8169_mdio_read_reg()
-    rtl_readphy()
-      r8168_phy_ocp_read()
+  property 'pinctrl-names' must be placed after 'pinctrl-0'
 
-r8169 schedules runtime suspend 10 seconds after the interface goes down
-or loses carrier:
+The second patch in the series doesn't touch the example, so the
+warning remains at the end of the series.
 
-drivers/net/ethernet/realtek/r8169_main.c:rtl8169_runtime_idle() {
-    ...
-	if (!netif_running(tp->dev) || !netif_carrier_ok(tp->dev))
-		pm_schedule_suspend(device, 10000);
-    ...
-}
-
-Once the function is in D3hot, CLK_CFG would read back as 0xffff and the
-EXEC bit would never clear. Every PHC operation would then fail with
--ETIMEDOUT after logging OCP and poll errors. On some platforms, MMIO to
-a D3hot function can also raise AER errors.
-
-r8169 also powers the PHY down with phy_suspend() while the PHC stays
-usable. There is no resume hook to restore a rate written by adjfine.
-
-r8169's own LED helpers, such as rtl8168_led_mod_ctrl(), wrap their
-register access in pm_runtime_resume_and_get(). Does the PHC path need
-the same, or at least a check that the PHY is powered?
+There is no runtime impact. Could you swap the two lines so that
+pinctrl-0 comes first and pinctrl-names follows it?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201094454.1150-1-javen_xu%40realsil.com.cn
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204100746.1165612-1-ericwang%40realtek.com
