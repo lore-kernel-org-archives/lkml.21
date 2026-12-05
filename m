@@ -1,91 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452588;
-	b=wNcYHUuQeuFW8APnPXDrnK48yi7+AyRiUjJI8SCMAF2Z81s8p4jnKgY+08llJD5OfIzN
-	 iDnd1XPQ8V12p/znYv1fL3uabQCNYNnKc+qm7OImjNPpkV/qz5vxhV5Y6cVDUG9kXwD1o
-	 Ib6ESo18RuTMpxUFqwgo688d4zrTXYHZaeuXizRqspEM97jKZEOacMgLKj7l7iUiGVO35
-	 5bfViYwWYfTXJ7V9OPzl4Cx4+eygH8GQxkox3qWrGS7yiuE23z0WDWwGhAk8zpsnyjENU
-	 i6WAmRy15pLpVpVC2WUsb8+VEhE7sGy/GriMCQUWXvL+pIXvMJ/ZXIBEMBBrsf8aVMw==
+	t=1796452620;
+	b=Gc/EwdcZgTn2/GvOBaAsfPVK8wXeWCsclnqYFcEQ0JzL4dig/lESi/0bZsTUEy2umBaK
+	 7zf/D5JqMS2bxMLrU0Yva3dqKdPX6S/QCKOK5w3B+1ZTTx6eKiUMOJNLMUUe+iIjLI59u
+	 lN6AqphSgpGkpyx09EHhIBzWcPZ23MAFfjswomIw3b1fkUUNffdS8Upqm2kFmky1SObRo
+	 dMRJ0BAU7klzhJPaEw+DNqcs75jo0JOjhZ/GptbLnbqv32ludWa/vys1C3uZ1Z3A3YYG8
+	 gUcps2nPpKQsmOnmpUhynpC6hXjt4/H1IDga3nDvNcRh6gjHMGFS8Y9MiQetc8f9o2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452620;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=oD/S2arIGYQrQ2mqOnH+Ce4Qpb5q0Ex3AlEL/N8822w=;
-	b=ogUzypFmzDAEC2YTyhEFyLZqQVMco2uQAmsjXlLvlS+ByiYxhFnwLvEIya2v2hNisLrk
-	 PPmM2NdAVRFyA5J5bw3PVs5B9ubJIR5DO7dmCXyn4GFDgc1IE287Bi5ROcS66RTsRKFCY
-	 pAJI/XN3CnBKV+mziskiDUYl44OsbuQSFfL02UBeTais1yOayzWGA5spECHzRCMDdeM8P
-	 6o6N0KOl7niiNAQqjREzSPHuWWO/k2wk25vv/wANZ7lmyfm+Na2qjBJPnD9dnsAyYGzKL
-	 BcRxSIM4/8oQJeegm4TBOQIR1273GNpWuarESYHGZ60I6B2NnMaYNmL2XsWZy+bIBrg==
+	bh=aQfihSGHMdkM6GKjkHfhkcrz05TsdUP1tFiMF63M+U0=;
+	b=qNDQ15PJW8wKc2CtsUhRb0sLumXe7f6yvu1wXgEWtbJeDNWdYoWyNgQzOJt7VUPdudXH
+	 T8CSFJZFjWHMGxfaw0jdUS0FYmOBxaNgdheVqHQzUg8ijzdyrDwuo2N5yVx/grvuPl/Cz
+	 RxstTya1p+xHe7rZI/y6hIxcZtQMjhEAtC0lpeog761Xiec5/dEYGM/0FDTiN7LzSHU8R
+	 /zt5YiUdBy9dTYr1YDzGdkxthR+hfAOMVQMPHHLhNvCH1G63gg9H1+VLFlvUePngrw/kY
+	 0lQYs5x6AHI4Tasex8yK0InpMyRKVBaO7tlpkPEYezZywFu5Qrs2KOFSQ0tTKJ+yEBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d62KCc11;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RMCsnVL7;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A384A606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:36:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A384A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED483606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:36:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED483606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d62KCc11
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-170135e43c7so3935155c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:36:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RMCsnVL7
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-385d8a00598so2347214eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:36:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452587; x=1797057387; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796452619; x=1797057419; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oD/S2arIGYQrQ2mqOnH+Ce4Qpb5q0Ex3AlEL/N8822w=;
-        b=d62KCc11AQY9Z4M8jzzqAGVBQ+bfSUgw/Tj0ODMiPTuBY0Hu1T4YqDSD3WXG6xxvC9
-         Ucmzz4hMn8Y5I0eZBEEiESWUqblnh1zVxxT3itCRItrMHm9ipD/N49pNmzJpoQQpbQNf
-         06mOH59dM01mdhb4ZamhJTyMFD35b5DU8eSFGhYduGhYB/g9alSIZe5Qe8Wab2LpMKXe
-         XJ8xQf4od2WS3l1hz7Mo93D1rGl2yU3/OadXTfwLX74L05T3M7NyM+gCm1OJ9eve4g9A
-         XuLmxUcmJTrofLYttQdnvF9jrsuqPrhkO8pI4BXTqs62GOaqZ5JwK7sJJVZ9VOZRn+Lf
-         I3sQ==
+        bh=aQfihSGHMdkM6GKjkHfhkcrz05TsdUP1tFiMF63M+U0=;
+        b=RMCsnVL7+QOWx2JLzFCMvEKnPDo+CPU0vhAauAseab1sZTbVHOy8zwolxP20ux2cBp
+         JCAA7w6wFbUPCmT+IiCS6cA6F+EsWj02s7BDVutmSJNSxRB39l+EFvz9RaIAaeM0v3n/
+         1sdD7ZugfkQPWzKVBLzpQlfq2ZT5NwoG2TCaGo/DEbeedICk/6pTVMJ03D59e/+Kw/XF
+         xOkm+PYV+bub0sgqaMXGzmLDznUUtk2JD9oftaD7If8APTYGPGZxUo2MG7NRjDsP2eSo
+         rwbZLtSTXyZ4/BI+Ef1a2UYlaRz9Kq6B51tXIoKBcTG4GW0AiQai9siqHXGYadoe2Ydb
+         NUBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452587; x=1797057387;
+        d=1e100.net; s=20260707; t=1796452619; x=1797057419;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oD/S2arIGYQrQ2mqOnH+Ce4Qpb5q0Ex3AlEL/N8822w=;
-        b=sYYAd7pdqtQnQHpjl44SluRoELRTqTWlkEjv+WgTTp5lA0niVXEtdu5ioVeSIEi2yu
-         muO9wDdBFWXqi+yQVJ2szzvoQVt5l7CH6PGdTS9SNvME0ZbWXTFgIoguRihmvEoGot56
-         99XcPMWAfdogWPcQGd+quVy32lUEnMm5Vqw9gfgXKpi4bMm1Qb0NQ5co3TSDTc+dbrKw
-         aWIXkZRUI+Wl3MiVDmY1SDJEGrcTwYwe+onxmlXHieda48lxTMnelpWECp6rkjlrTS6y
-         csNteRoAzOLAeLf8Sbhtu2lEI1ONiM1tdhAPuE3b3kJaU3mYdLcmiMTCUhlvBLcBnadm
-         i2Jg==
-X-Forwarded-Encrypted: i=1; AL+hErFvAKv6ro1AvFbD060Uw1PZlpbPbadh5vgj3Ee7741DgnM1yMg7rDPTBvAYPtQ1taCMnaFHjJRHG3pDziU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Sac9DdvuFLlzIr59EgTpCyclm55HBoLlnG6/Up6xPu/jxm0+c
-	1sQa8Yj0Iz39OPW19lI+s8CO0vNvyzFcJH0UMg0wAHhZuzGr3J5R8pys
-X-Gm-Gg: AZFdTZf+pIV8FpEfrw7Xr7PDW7haqXwGHs/xqix9ZZ2SRLdhosPg+JcXNqZSEa85l/e
-	P4YPSYxgCzwvJRPS5JEF/gEw+8WE38qOKFRzTtdxG+q7h2vuauPAaLn5pIRjtzK8ysseddVy3iv
-	bMCclaUSflwTIN2RSL80EN0ayYhM2bXKgynPDCFylJxvJxw0N0IWz/TEEECWtNkgXmkIsDrYYpu
-	XpJ4G2V6ESzSJhhiwGA/Bg/tpRlPj6WHNOUiQo8uHzoXHZCUjs03zOJ0ZQHutLKKl/qVYTNQA/1
-	oBM9TmRzJZufyHsGmSCRD3jRMjvsnBrkohGr4g2soBDP4k7F/5wvlJ5XODdiP0MUrr4IDk8RSuY
-	3T+KBy/zphhFDbgT+Gf6TZwVO0GyF9cVfICoamxFnacADj2SxQXUAMaSWxZ6VblsCOuSWmrzVDx
-	uiLygBP00nZz5f90WYdlotb5PbZDj+ob19cCR2cEhWlFWp/d6DmOBo3zRTK3wXzAh/szytI9ln1
-	Q+AMqMxfOuVX93ZaD/lTpnMKUWbbojisaR3yaUNzPKU5oACZja2Uvw/xEzD8r245rK774gslTUH
-	CrxeDkh8YZnBTFT4qXJpvrqEtGef4DgRIvM7rQAV0mjDOtR/JBR2W4Yfl5ZiYUW3jLU=
-X-Received: by 2002:a05:7022:7f06:b0:1b5:23c0:4f15 with SMTP id a92af1059eb24-1b5d711d083mr3646891c88.39.1796452586825;
-        Fri, 04 Dec 2026 22:36:26 -0800 (PST)
+        bh=aQfihSGHMdkM6GKjkHfhkcrz05TsdUP1tFiMF63M+U0=;
+        b=yxWWWvHA503gWoH1GY86wKjQ80phJUxK59Dkgq5jdkP1Z4k2skm0jBMHeAgpB4aAsh
+         TdJF3LTAAcj09jVK0L00NT+epGE7QaxhzXpbbnSUQQSCsfzxRSuxmGakTSZoma6DP66J
+         M3ZwwFPAUotlRwncPzcySHlyY6wu2sDFl9KNKUREirGJyglnWyKhtRr8mqCi6aDLxoD5
+         NZc+4IjHxvPlQKWlO9OFXslANUAWdltGj0rat+6X+ZgWiSfSIMx23WiILr5tnSu11nyn
+         HTZVX+Z9LBHZ67pSpZhO+Ju/ljN2lZhMLqg/6eYxVPtWoVijrhYgH8CjS+Yik9rG91Rq
+         tDvQ==
+X-Forwarded-Encrypted: i=1; AL+hErET7iXYyejccAnLf0KmvE1uwDk6nfFXWxijL+jz5ClGtqgIHFlYkBvow5fQw2vZrU6XPGzSrmaneJVIhBI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVgzr0/MdopK9Ga789SxwEOedMGa7x/2+q8zPVVpXxP1r6CgAk
+	FqW/EAIfwGKut9Wn4PESPwJxWwIckDmLb9ON4DugdDG8nQqIznSnEktx
+X-Gm-Gg: AZFdTZeUm0YLNWxs+KdUcxUjK2YekR8VowUkOi1xRdcyvy7HH4OnghozIrDBkWF0bne
+	FRIvq6dDX2ClrUTX7APcXXRBMHulopJkgqMK4f0kSRPRQOD57EzB1PQGLwxW372CzSlu/tjXm4c
+	/jb8sD2is7ND/xzHUdfu1832mbaWg9gmhP7alRdC5aDF+Vb3AVlNh/A5WuImXZR4HjtOSyL42H6
+	0nJRW8xsl/kk1O++vqSfp8MNC7wKwK9k3v+mhoDI+UYk/U+2I6ElX4x3w7yM/Ie8QFTSC1kJcG6
+	9VpAiLvRdvPPE03zXU7W5UW/Pk/U0TIA1Yeqbqz7SNWyHL0Fi3AgeJfd8gGCeIvZSBoL978C/ee
+	ETy/u7MO5Bfyy7hSF4EsFZx04HC4UuY0k6W/v5UppVVx1SZ7i2rNXgb0YlEZv8wMt0n4q5xo6AB
+	6OtvEb530HiZGUCmoaJ3nXaVv/kMd91TEmN9GK1quAPIj8Xuvq5cqyvESlmRFvwKLG1DpzYMLUa
+	siK8M3PeIUac1Do3hlmep4/E6zpsM79ecX5pgwUCGIhkUm9OYE0F6mbbY+tQD5mBDUCE0e2R9pC
+	7QoaxIqCpixFat61X1fW50UssJlC2LIshMLosOVGW/MrYi27gS9qW69UGsiUeAipBGA=
+X-Received: by 2002:a05:7301:6f0b:b0:387:474a:c46c with SMTP id 5a478bee46e88-38752139e7dmr4300628eec.12.1796452619101;
+        Fri, 04 Dec 2026 22:36:59 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642f101sm13623915c88.5.2026.12.04.22.36.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm23831785eec.18.2026.12.04.22.36.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:36:26 -0800 (PST)
+        Fri, 04 Dec 2026 22:36:58 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: Konstantin Sinyuk <ksinyuk@kernel.org>,
+	Koby Elbaz <elbaz.koby@gmail.com>,
+	Oded Gabbay <ogabbay@kernel.org>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	linux-bluetooth@vger.kernel.org,
+	stable@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] Bluetooth: fix an ISO skb double free and coredump locking
-Date: Fri,  4 Dec 2026 22:36:08 -0800
-Message-Id: <20261205063610.2523018-1-praneethb2002@gmail.com>
+Subject: [PATCH] accel/habanalabs: Fix timestamp record release on reset
+Date: Fri,  4 Dec 2026 22:36:51 -0800
+Message-Id: <20261205063651.2523441-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -98,32 +100,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These 2 patches fix bugs that an LLM-based audit found. The audit checks
-code against the rules stated in kernel comments, such as "the caller
-must hold this lock" or "drop the reference when done". Each changelog
-explains the rule and the path that breaks it.
+On reset, wake_pending_user_interrupt_threads() releases the pending
+timestamp registrations. For each record, under ts_list_lock, it unlinks
+the record, puts its timestamp buffer and then puts its CQ buffer. This
+has three problems:
 
-The patches are independent of each other, and each one can be applied
-on its own. They are against next-20261204 and also apply to mainline
-(007722b8211f).
+ - The record is part of the kernel buffer of the timestamp buffer. If
+   that put drops the last reference, the buffer is freed, and reading
+   pend->ts_reg_info.cq_cb for the next put is a use-after-free.
+ - The last put frees the buffer with vfree(), which may sleep, while the
+   spinlock is held with interrupts off. The interrupt handler path
+   defers these puts to a workqueue for this reason.
+ - ts_reg_info.in_use stays set. A compute reset can leave the process
+   running. If it then registers the same timestamp offset again,
+   unregister_timestamp_node() sees in_use, unlinks the record a second
+   time and puts both buffers again.
 
-None of them was runtime-tested. There is no reproducer, and I do not
-have the hardware. Each one builds without new warnings with W=1, and
-checkpatch.pl is clean. Details are below the --- of each patch.
+Do what unregister_timestamp_node() does: under the lock, take the
+pointers, unlink the record and clear in_use. Then drop the lock and put
+the references.
 
-Tools: GLM-5.3 drafted the fixes and changelogs. Claude Opus 5.5 checked
-each one against the source and rewrote parts where needed. I reviewed
-every patch.
+This was found by an LLM-based audit that checks code against the rules
+stated in kernel comments.
 
-Praneeth Balasubramanian (2):
-  Bluetooth: btusb: Fix double free of ISO skb when reset races
-    disconnect
-  Bluetooth: btintel: hold req_lock when triggering coredump
+Fixes: 9158bf69e74f ("habanalabs: Timestamps buffers registration")
+Fixes: 1157b5d6b3b0 ("accel/habanalabs: optimize timestamp registration handler")
+Cc: stable@vger.kernel.org
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+---
 
- drivers/bluetooth/btintel.c    | 3 +++
- drivers/bluetooth/btusb_main.c | 4 +---
- 2 files changed, 4 insertions(+), 3 deletions(-)
+Notes:
+    This was found by an LLM-based audit, part of research at UCSB SecLab.
+    An LLM turned a kernel comment into a rule, and three LLM votes checked
+    the code against it. The fix and changelog were drafted with GLM-5.3,
+    then checked against the source and partly rewritten with Claude Opus
+    5.5. I reviewed the patch and take responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
+    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
+    reproducer. I do not have this hardware.
+    
+    The kernel-doc of hl_mmap_mem_buf_put() says it "Shall be called from an
+    interrupt context", but its release may sleep, as the comment above
+    handle_registration_node() in irq.c says. It may be meant to say "not".
+    This patch does not change that comment.
 
+ .../habanalabs/common/command_submission.c    | 22 ++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/accel/habanalabs/common/command_submission.c b/drivers/accel/habanalabs/common/command_submission.c
+index 8a3febc2089e..8bff77bf42f8 100644
+--- a/drivers/accel/habanalabs/common/command_submission.c
++++ b/drivers/accel/habanalabs/common/command_submission.c
+@@ -1098,6 +1098,8 @@ static void
+ wake_pending_user_interrupt_threads(struct hl_user_interrupt *interrupt)
+ {
+ 	struct hl_user_pending_interrupt *pend, *temp;
++	struct hl_mmap_mem_buf *buf;
++	struct hl_cb *cq_cb;
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&interrupt->wait_list_lock, flags);
+@@ -1108,10 +1110,24 @@ wake_pending_user_interrupt_threads(struct hl_user_interrupt *interrupt)
+ 	spin_unlock_irqrestore(&interrupt->wait_list_lock, flags);
+ 
+ 	spin_lock_irqsave(&interrupt->ts_list_lock, flags);
+-	list_for_each_entry_safe(pend, temp, &interrupt->ts_list_head, list_node) {
++	while (!list_empty(&interrupt->ts_list_head)) {
++		pend = list_first_entry(&interrupt->ts_list_head,
++					struct hl_user_pending_interrupt, list_node);
++		buf = pend->ts_reg_info.buf;
++		cq_cb = pend->ts_reg_info.cq_cb;
+ 		list_del(&pend->list_node);
+-		hl_mmap_mem_buf_put(pend->ts_reg_info.buf);
+-		hl_cb_put(pend->ts_reg_info.cq_cb);
++		pend->ts_reg_info.in_use = false;
++		spin_unlock_irqrestore(&interrupt->ts_list_lock, flags);
++
++		/*
++		 * As in unregister_timestamp_node(), put the references without
++		 * the lock: the release may sleep, and it may free the buffer
++		 * that holds pend.
++		 */
++		hl_mmap_mem_buf_put(buf);
++		hl_cb_put(cq_cb);
++
++		spin_lock_irqsave(&interrupt->ts_list_lock, flags);
+ 	}
+ 	spin_unlock_irqrestore(&interrupt->ts_list_lock, flags);
+ }
 
 base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
