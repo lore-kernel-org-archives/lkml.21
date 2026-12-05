@@ -1,109 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442676;
-	b=Hg+GYo9rutXTo9pHltxxdKminyNM6kHDs9gFLp0obq5ml0a0D9UG2QM7Rblwh7gxVUSd
-	 /ncqiaWhMBldstvQ8qs37c284mPH2XmLxQaCwHNq5EDcGSaxBu3Ng8X80jkzY9EauoyeW
-	 5mddyVMgZ09iGBIqz5+sFcTfrE7TvXsnvhArCfEFi25H/YAXmAjqTEWoitsudZciBzlG6
-	 CNfgfg52k+XNT1PcAGA3NaahtbjhUKTTmE82mCGZcrpjQUQKIRG8m2vtrFWsEBeztpibi
-	 b3LB6F0k/3hc4ZQ1uywtoE2zrLxIVpaIeTwgrLhtVRt8yBTW1KCJOcjPaAS32ByYPbQ==
+	t=1796442761;
+	b=OGc937Ox4gWGNMGiDAxP3cExWIwB6kkRp2oVm5ZwkDaWB7Vk5MpwCiqUSx7s3LMe06AE
+	 fLNLipB4lerjHgKOC5C3ORrrsOPKX1yDUFsnuPSY0MrBmhbBVv40Otq4S9m2NxsJG863m
+	 xx4OY8jfHkSP1+1Ux8wQ6y0MUZUv1F3VOX5WUwzNuEC3K/uE9P1ztW5Bj8nXSlEbLkysp
+	 PCfhC93IOM34FekUS+e9UERl9iG1NrHg+wft2p9dMZVzDcBZelx6oLXe+/QjuJSqUQqwz
+	 2fkg7f4BVCVXAkQy9VAmLgzguzJlgfyPiHVpx9+yNvS6MV1cAMW/2z3xI3PFLsZw25w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442761;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=r0FhIlEfM6TcI5fZa29Rd7pXN3JbEXkKiDTt1/QoRCU=;
-	b=q368kJ/ToLxmTJd7w9zRbk8YfcctSnPGEcU8r1BhzGnUNF+zUU6KsF4dbCBW4HeBcnfX
-	 Qt6rBqOXYOxhh9KU0UXudXoIs+ApKhrf2Z+sLLZptWI6nQv0vrh8GqTku/idfPsj27KNk
-	 UkHN8tvK2a3vR6Bs8boaHiXeNq322X2t9BtULy3mVglk/9HXZUUbyzR4gs8GzVQyEhjpx
-	 w1KdALI/U/tqgHa1k995ERJ0rtqO5mMnw4kvsoX9TFIG3aP+mhiR0lZAY16WF9B0cbG+l
-	 9xZx1kSlfEvcY523FU8DhMCXZsnpSM1/E6pFKcNg1UcJD1VarDWsqVgonQ0olgIriUw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jYzaibOHieFhezSna86lpNJLkN/ZeEUbEpKdILRQAMU=;
+	b=xSEBVrPhJ0tvv5Zr3HQ05ufbx5HJ7tHtDjWVo0UJ5j7ODIfney9mCfYYYX4ed4Gr/nPv
+	 cm73922rm+CvCAQaLx0RDm9f3nkOU7iskLcd+9SN4x3wwgRAsvkE31CWAd9B3057Lu+c2
+	 XCSTUoLoIEGskcg2h5mOLQ/86n4AdzLoxRGAEcNCSkZmXIrS/R85PbzmOdl4RWVQK40Xn
+	 L+LIl+DNnNfoNtninIzKBPGfiP/kq8/t53fY36hyiBjDB69uuQW/bHxEekOc7e+QAFedf
+	 6QH7yeICy1ZZBESPr5+DlXvSEqupoChWOIiON7XE/ITT8GvMYSpvEVuLDKDx0Ceqfew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xWlcnWC1;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JBibZCh8;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C54F606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 03:51:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C54F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14501606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 03:52:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14501606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xWlcnWC1
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo1073067f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 19:51:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JBibZCh8
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38190551625so1926339eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 19:52:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796442674; x=1797047474; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r0FhIlEfM6TcI5fZa29Rd7pXN3JbEXkKiDTt1/QoRCU=;
-        b=xWlcnWC1DZHrCbCRurwLC4LsBNGGL+GMXIZTfQPT/Q69n80zgb1stYvqWbBZgw9dLB
-         iIXl6ysviOxsODt2cBJUzivHmrZCg2DSlJwlDQ9T2JjkLqRRmHiALFLHsLein5ZsG03s
-         s9tUnNUjm17TKVnTKRkrSQ2hZNTm46yyPlZG0U4GYvccOcXC/TCEzVJF8DRQo+RkN+jZ
-         +NhjqvEtNnD6y8OrXdaBBs2Dj/p9YYebxQNCelIkyJRowAHSuduN8oyL/dqiyXwBaYGF
-         FDQyNzOxkgnt7Ao5xtsANolElequ9FTwZF0myAhI4bAh4tZ5yxotreEfGV7EUoQM61EN
-         58Fw==
+        d=gmail.com; s=20260707; t=1796442760; x=1797047560; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jYzaibOHieFhezSna86lpNJLkN/ZeEUbEpKdILRQAMU=;
+        b=JBibZCh8OsyN/rYdpdEJlSsqyDXH2UItqcyZQ5WKTHWFDGJHdhuIPMG6so/z6edfoK
+         ic04CVbvztN+/MA9TD7JfAa1VAXLv9RkorO356fYL+jqDIkzcz/wrlsNWWc9BzD/254K
+         NskBxlXWmmRuEHKDbZ/3ADnub4Ht9SHMYibGMBNtHxZ8plKHDNxK2SWctePclsL4ogH4
+         dLD5uXXVIHRjtXR9cn5SzaK+DjiQY6oa4r/lqAmpt+pLxBx5WHKeVeG3V/9a1/2SPemR
+         cuJpewf2ieoPOExjj9p4KAQofXOykt9/6mpKNY+wqvAM/rbG5CpKoNSHyXtlNcHtLx1v
+         aJqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796442674; x=1797047474;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r0FhIlEfM6TcI5fZa29Rd7pXN3JbEXkKiDTt1/QoRCU=;
-        b=hFBadZMePqrjDXQZYJc9eXsQYv7X+9IIyr9v8W6zV10LtW32IVmUXOVkni/VA+R9a6
-         NSEmNAVlmVqmd/06lx/+tfhYpsOXjHn1cvrwZ8RAzjVDrCAuRORjyvhAorhXNxQv20nK
-         mxeMA/gPF9u01oc2wn4BaSMfVtnGNbVJ3EpYNiEfizy97G199pWf4xXEyBZqabpdcBfr
-         YgYG7Jacs2B23sIKBz9Z/tg/AuzRCI7w1x4chmSecIUOhsQzKmHNVI1Tdz+qeOiG7b+1
-         gElp7j8NNEsK9ZlSJAxxD6ntTSAFKFhIckXcAX51yCISoujMS+oDxbOGAaNOxKZ2T7yG
-         BR2Q==
-X-Forwarded-Encrypted: i=1; AL+hErE0soNwWKGhQVDRfBNl7PfCapkjZZNPop16mtnJhPhYWyHgbWEWJXppRI5dQqNt8tQnqO3AI001fEYn3cs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXMuDSh1Ze3h4ZnHSFELMGr6fuyWTvRbbK345io1lFTJTifxnv
-	rqGxuUZD3liFio7shrnL5qaOdncRTielnizgvPuPYQpzubUTcoabTqfU
-X-Gm-Gg: AZFdTZc4i19O22Qulu303fGjHdP38j8FpXauSlVaedRHS8a1/1Tz/kT7iszKmnJ4IQ+
-	WaVsQRr3ERLmaGENibArH1QqoU/cXKGPwZDz1+00XTs05DiZpkpMg8rBde1cjkN0DvDSzbuT2tG
-	55TFZyjHcDlHHv8BrpekCSAxJW5SU6MN14ylHxDZjiOYcH2P0AS3L8Kcla7/OGn5auiOWZNhohg
-	hkcgC9kMDRdmr7AYFT1F+FNG+bjvHcUsk0RUGZWOixK/znqJguSjBuVMhqFBAnnjf5IY6GH9VVB
-	NmRUweXahO0ElJlkvd0VgZZymgN1OK0PVRLEmzsOK3OKbi/MwcXdHY19hdHWrO5a1iLzWZzcfpK
-	E4NHgy75cVuQ77R6kPBPmNj8Hm7zfFXuznZI1zSghdblgpEd85bhubbneoPbXbJaVD5C8PYQpK4
-	IBUhbWzSZ38bknUqUW1B0fBp1CzfjxVxcOwustQXYdcb1fLjHPy7klSWWijJuNS00evd/Vn7tpl
-	bNJnbOFbYcoyErwZRCn5mv9qiULcqX7CAQ+pFkkR3GmVqdlWYCxzPk4h69eQIgiRYNumnm8tONO
-	uuDbvR+9Q82eOvFyrmPcIUDs1aRMcfz/tWp8+l0OEe3uUKWeXdXNbeF7apAVVFv9K17aYTuxYva
-	ukP9NCDNXN8rgKzZfT2MoWzUmM4kOCo22sPtWSCSM4gapU1cqC48XSejS4dhjsyp7mz7H/BzyNg
-	weqMbmVkt5Gw==
-X-Received: by 2002:a05:6000:4518:b0:4ce:d427:e223 with SMTP id ffacd0b85a97d-4cf44614ea1mr11807607f8f.2.1796442674183;
-        Fri, 04 Dec 2026 19:51:14 -0800 (PST)
-Received: from MacBook-Pro-von-Karl (dynamic-077-007-221-063.77.7.pool.telefonica.de. [77.7.221.63])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d6asm8670697f8f.25.2026.12.04.19.51.11
+        d=1e100.net; s=20260707; t=1796442760; x=1797047560;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jYzaibOHieFhezSna86lpNJLkN/ZeEUbEpKdILRQAMU=;
+        b=giJ3gyq3MRSSMOMLIueYufQfG7hb7rAXMoy/KWnnLI18NR1IpGij+qWlIspecD/hUR
+         h58q/N7pdWPyQWb/RCVUg4eT9Eh6lWFNgdL8+8adwG+woPDHR7BDXKI0IcLkVe8OOvo5
+         qj/UOjGGEQzdpICj4V0lpb3o2ImJHDp/1kmqA+uZe98Xq/qmtqsqHTBRaOoRt9xPjT0M
+         mWRPvYQyfyNefIybCXlsU3IM1EvFuihrh9YloDLngJY2wfnBFONe3+PQvA5gfS4dzuDn
+         RlienZUbCLI2nvWDU3ENiT76WMuuRZai7pWY7g+prpeHa12q/mX5NmAlAlipJdiFdRxm
+         26rQ==
+X-Forwarded-Encrypted: i=1; AL+hErHI7PYQJUyOKefsjzONI8PyQqmGOkg12e0angBDDK1cgUeeJX26eg87ubIX3SchQQnBWcmW13k+fKjhpb4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoSPAn4ZI7nGidjIBqBfysOUF8xn4sAm5rues9r423yCtRdnzq
+	w4/bpAsXRyfR1hos0iVVSwSEn66xM+5ZrABF8NxSR7+M2NNEy0Aq/cYG
+X-Gm-Gg: AZFdTZcM+XbDFpYepDeEsbscSp4Rw7DUW+TcQq18SX4aduz7n3HBZlbKI6YOQJD27qm
+	KA3AfMaB0b4WQbz6W9JxW5I2tEEuQET8ALCUyJZ28kqlxbMubkrRCQcyvP/RthfYhg9qfiGWGUL
+	uliZH4CeXs5kN9eL766M1oIeXzz8Om7xvE8XtVhHg4FgQN9sN6KgZaNQocN2QYVtbxw4QWi4qu6
+	ZUB5h30R45muH/uxtvYySy9B+CbfzUQInGIfSI5KEOu1GOD58kyy0fYV5v7MsYOVc9DD8kzMb3+
+	b1HVVKOgA5gJg/TikM4HuH7oaMIvVLTgjOeMGSyZfAKWeSe3NWWNrETBV06wnP1k6m0+JJYuEsm
+	59wbv6/ZApS5UVfljgDRQPVIg2dp+qLjGj/YvkbqyYMnrPPs6kvYeby/HXFOWU4PEHIRxB6bDd4
+	bNWTOHxnZQ/VbtQC9ieh9he5qCML2MRRemsj3dOlN+zf+Js6tvSRS450Asjp0DFwRTP7Px7wJhU
+	VDfEkDORshHJPlgQZEG5kmx9TUW7GhrvPla8/zGBJQANl6bJqN7wziRYyyqLF3POC22gbV2KPg+
+	zB3WIVTiRxgLLvDw2/02VyazTMcFuYNP2trhNLOBQsTp1XN1yA==
+X-Received: by 2002:a05:7300:fe45:b0:387:58bf:9f7f with SMTP id 5a478bee46e88-38758bfa0f9mr2327296eec.35.1796442759880;
+        Fri, 04 Dec 2026 19:52:39 -0800 (PST)
+Received: from localhost.localdomain ([112.170.44.210])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm13676114eec.5.2026.12.04.19.52.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:51:12 -0800 (PST)
-Date: Sat, 5 Dec 2026 04:50:39 +0100
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	linux-kernel@vger.kernel.org, syzbot <syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Ingo Molnar <mingo@redhat.com>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: Re: [PATCH v3] sched: Reset cpumask if __migrate_task() failed for
- migration_cpu_stop()
-Message-ID: <axOHKopYVUAaHlHk@gmail.com>
-References: <20261120171658.Cf9qIU-Y@linutronix.de>
- <20261125172018.GD2668564@noisy.programming.kicks-ass.net>
- <20261125193735.qrxCdHTx@linutronix.de>
- <20261126104049.GC49833@noisy.programming.kicks-ass.net>
- <20261128172430.69629-1-kmehltretter@gmail.com>
- <20261202144240.GG2668564@noisy.programming.kicks-ass.net>
- <axDIghJxSZK_eoV2@gmail.com>
- <20261203130519.GC677025@noisy.programming.kicks-ass.net>
- <axIZyLafxYayeTnY@gmail.com>
- <20261204124434.GT2668804@noisy.programming.kicks-ass.net>
+        Fri, 04 Dec 2026 19:52:39 -0800 (PST)
+From: Junyoung Jang <graypanda.inzag@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>
+Cc: Junyoung Jang <graypanda.inzag@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Gwanhyun Lee <gwanhyunlee@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] net/sched: sch_choke: fix skb leak on packet ring wrap
+Date: Sat,  5 Dec 2026 12:52:31 +0900
+Message-ID: <20261205035232.2243251-1-graypanda.inzag@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,120 +103,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204124434.GT2668804@noisy.programming.kicks-ass.net>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 01:44:34PM +0100, Peter Zijlstra wrote:
-> Ooh, you created a TLA+ model for this? Valentin was looking to update
-> his old one. Can you share?
+CHOKe represents an empty ring with q->head == q->tail. When
+choke_drop_by_idx() removes a matched packet from an interior slot,
+it clears q->tab[idx] and decrements sch->q.qlen without reducing
+choke_len(q).
 
-Sure. It's in my repository for locking models:
+Repeated interior drops can bring choke_len(q) to q->tab_mask while
+sch->q.qlen is still below q->limit. The next admitted packet moves
+q->tail onto q->head while live skbs remain in q->tab.
 
-https://github.com/kmehltretter82/linux-locking-formal
+choke_dequeue() and choke_reset() then treat the ring as empty,
+stalling dequeue and leaking the queued skbs on reset or deletion.
+If qlen remains below q->limit, later choke_enqueue() calls also
+overwrite live q->tab pointers, leaking skbs during packet processing.
 
-> > Doing __select_fallback_rq() under rq_lock(), after the existing checks,
-> > should fix it. I ran the same test three times with that change: p goes
-> > to C and the offline completes each time.
-> 
-> You mean something like so, right?
+Size q->tab for at least 2 * limit + 1 slots and use choke_compress()
+to pack live entries in FIFO order when choke_len(q) reaches
+q->tab_mask before admission. The slack allows at least limit + 1
+successful admissions between compactions, so the scan has O(1)
+amortized cost per admission without premature queue-limit pdrops.
+Keep the original skb retention bound in choke_change() when resizing
+the ring.
 
-Not quite. When no CPU in p's mask is allowed, __select_fallback_rq()
-takes the cpuset fallback, which needs task_rq(p) locked. Before the
-task_rq() check, p may have left rq already:
+An in-house LLM-based analysis tool developed by the authors
+assisted in surfacing this bug candidate and drafting the initial notes.
+Root-cause analysis, patch code, and reproducer results were manually
+reviewed and independently verified by the authors.
 
-CPU-A                           CPU-B           CPU-C
-
-<p -> stopper>
-  sched_non_preferred_cpu_push_stop()
-                                                set_cpus_allowed_ptr(p, B)
-                                                  // p -> B
-                                sched_cpu_deactivate()
-    lock(p->pi_lock)
-    rq_lock()
-    __select_fallback_rq()
-      cpuset_cpus_allowed_fallback()
-        __set_cpus_allowed_force()
-          do_set_cpus_allowed()
-            // p is on B, we hold A's rq lock
-            WARN!!
-
-
-Lockdep reports this in QEMU when hooks delay the stopper.
-
-With p still on rq, the fallback updates the rq clock. The
-update_rq_clock() after it then triggers WARN_DOUBLE_CLOCK.
-
-The model of your diff:
-
-https://github.com/kmehltretter82/linux-locking-formal/blob/0904b644a923/kernel/sched/hotplug-push/tla/Cfg9_NpcPush_SelectAfterRqLock_UnlockedRqEdit.cfg
-
-Selecting inside the checks, between rq_clock_start_loop_update() and
-rq_clock_stop_loop_update(), passes the model and both QEMU tests:
-
-https://github.com/kmehltretter82/linux-locking-formal/blob/0904b644a923/kernel/sched/hotplug-push/tla/Cfg13_NpcPush_SelectInChecksSkipClockSafe.cfg
-
-Cfg11 and Cfg14 in the same directory are the same two for
-__balance_push_cpu_stop().
-
-The diff I tested is below.
-
-Thanks,
-Karl
-
+Fixes: 45e144339ac5 ("sched: CHOKe flow scheduler")
+Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
 ---
- kernel/sched/core.c | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+v2:
+- Size the ring for holes and compact it before wrap, following
+  Paolo Abeni's and Sashiko's feedback on premature pdrops.
+- Preserve the existing skb retention limit during qdisc resize.
+v1: https://lore.kernel.org/netdev/20261126141137.1261866-1-graypanda.inzag@gmail.com/
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 514c4b5..dbc930a 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -8452,12 +8452,14 @@ static int __balance_push_cpu_stop(void *arg)
- 		 */
- 		context_unsafe_alias(rq);
+Tested on net/main in QEMU/KVM with KASAN and lockdep enabled:
+  - On the unpatched base, the first matched-drop/refill cycle left
+    4,095 packets queued. After further admission attempts, deleting
+    the qdisc freed none of them.
+  - After 15,000 matched-drop/refill cycles, qlen stayed at 4,095,
+    pdrop stayed at zero, and qdisc deletion freed all 4,095 skbs.
+  - After 80 such cycles in a smaller queue, all 64 packets
+    arrived in FIFO order; qlen and backlog drained to zero.
+  - Shrinking a live queue from limit 8 to 2 retained three packets,
+    which were freed on qdisc deletion.
+
+ net/sched/sch_choke.c | 34 ++++++++++++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 4 deletions(-)
+
+diff --git a/net/sched/sch_choke.c b/net/sched/sch_choke.c
+index 73d3e673dc7b..1d1e2f63e3da 100644
+--- a/net/sched/sch_choke.c
++++ b/net/sched/sch_choke.c
+@@ -42,7 +42,7 @@
  
--		cpu = select_fallback_rq(rq->cpu, p);
--
- 		rq_lock(rq, &rf);
- 		update_rq_clock(rq);
--		if (task_rq(p) == rq && task_on_rq_queued(p))
-+		if (task_rq(p) == rq && task_on_rq_queued(p)) {
-+			rq_clock_start_loop_update(rq);
-+			cpu = __select_fallback_rq(rq->cpu, p);
-+			rq_clock_stop_loop_update(rq);
- 			rq = move_queued_task(rq, &rf, p, cpu);
-+		}
- 		rq_unlock(rq, &rf);
- 	}
+  */
  
-@@ -11354,14 +11356,6 @@ static int sched_non_preferred_cpu_push_stop(void *arg)
- 	}
+-/* Upper bound on size of sk_buff table (packets) */
++/* Upper bound on configured queue length (packets) */
+ #define CHOKE_MAX_QUEUE	(128*1024 - 1)
  
- 	scoped_guard (raw_spinlock_irq, &p->pi_lock) {
--		/*
--		 * select_fallback_rq() may acquire the rq lock in case of
--		 * fallback. So call it before grabbing rq lock. If the task
--		 * migrates to another CPU before the rq lock is acquired,
--		 * subsequent validation of task's current rq will help to
--		 * safely bail out.
--		 */
--		cpu = select_fallback_rq(rq->cpu, p);
- 		context_unsafe_alias(rq);
- 		rq_lock(rq, &rf);
- 		rq->npc_push_work_pending = false;
-@@ -11369,7 +11363,12 @@ static int sched_non_preferred_cpu_push_stop(void *arg)
+ struct choke_sched_data {
+@@ -77,6 +77,27 @@ static unsigned int choke_len(const struct choke_sched_data *q)
+ 	return (q->tail - q->head) & q->tab_mask;
+ }
  
- 		if (task_rq(p) == rq && task_on_rq_queued(p) &&
- 		    !is_migration_disabled(p)) {
--			struct rq *dest_rq = move_queued_task(rq, &rf, p, cpu);
-+			struct rq *dest_rq;
++/* Remove holes from the ring without changing packet order. */
++static void choke_compress(struct choke_sched_data *q)
++{
++	unsigned int write = q->head;
++	unsigned int read = q->head;
 +
-+			rq_clock_start_loop_update(rq);
-+			cpu = __select_fallback_rq(rq->cpu, p);
-+			rq_clock_stop_loop_update(rq);
-+			dest_rq = move_queued_task(rq, &rf, p, cpu);
++	while (read != q->tail) {
++		struct sk_buff *skb = q->tab[read];
++
++		if (skb) {
++			if (read != write) {
++				q->tab[write] = skb;
++				q->tab[read] = NULL;
++			}
++			write = (write + 1) & q->tab_mask;
++		}
++		read = (read + 1) & q->tab_mask;
++	}
++	q->tail = write;
++}
++
+ /* Is ECN parameter configured */
+ static int use_ecn(const struct choke_sched_data *q)
+ {
+@@ -269,6 +290,8 @@ static int choke_enqueue(struct sk_buff *skb, struct Qdisc *sch,
  
- 			if (rq != dest_rq)
- 				schedstat_inc(p->stats.nr_migrations_cpu_non_preferred);
+ 	/* Admit new packet */
+ 	if (sch->q.qlen < q->limit) {
++		if (choke_len(q) == q->tab_mask)
++			choke_compress(q);
+ 		q->tab[q->tail] = skb;
+ 		q->tail = (q->tail + 1) & q->tab_mask;
+ 		qdisc_qlen_inc(sch);
+@@ -342,11 +365,12 @@ static int choke_change(struct Qdisc *sch, struct nlattr *opt,
+ 	struct choke_sched_data *q = qdisc_priv(sch);
+ 	struct nlattr *tb[TCA_CHOKE_MAX + 1];
+ 	const struct tc_red_qopt *ctl;
+-	int err;
+ 	struct sk_buff **old = NULL;
++	unsigned int resize_limit;
+ 	unsigned int mask;
+ 	u32 max_P;
+ 	u8 *stab;
++	int err;
+ 
+ 	if (opt == NULL)
+ 		return -EINVAL;
+@@ -370,7 +394,9 @@ static int choke_change(struct Qdisc *sch, struct nlattr *opt,
+ 	if (ctl->limit > CHOKE_MAX_QUEUE)
+ 		return -EINVAL;
+ 
+-	mask = roundup_pow_of_two(ctl->limit + 1) - 1;
++	resize_limit = roundup_pow_of_two(ctl->limit + 1) - 1;
++	/* Leave room for holes before compressing the ring. */
++	mask = roundup_pow_of_two(2 * ctl->limit + 1) - 1;
+ 	if (mask != q->tab_mask) {
+ 		struct sk_buff **ntab;
+ 
+@@ -390,7 +416,7 @@ static int choke_change(struct Qdisc *sch, struct nlattr *opt,
+ 				q->head = (q->head + 1) & q->tab_mask;
+ 				if (!skb)
+ 					continue;
+-				if (tail < mask) {
++				if (tail < resize_limit) {
+ 					ntab[tail++] = skb;
+ 					continue;
+ 				}
+
+base-commit: 3c8881ee98069d3c8a1a0ad1fd6efd726e466297
+-- 
+2.43.0
 
