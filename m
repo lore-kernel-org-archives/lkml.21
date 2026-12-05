@@ -1,69 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458866;
-	b=ux40SOpQZ1t2WLGBHYpdTkD9ySoR9hV5ZVK6n9VPFCB6VDc3JhajdeFbi+rZU1wFFNns
-	 GnYM6iKSB7xYHzhJDv5+UWr537vWeJLqxF0eQsCCJsTZ5wegCRaH52sFYPVHvXi0e2mBN
-	 46EuFeG2Lzewg3J8LYPa1zFqCnaWfTpnw3lsZTRi7ml+AG2+p/+ArKopWcKdDoZZuiFd4
-	 l7eLMjtW7tDnEn0cbrtMKjUE69TvhaIR100TFYXym9O0He6xCqE/WyYMVkGij3jdchLLy
-	 Z7j/UTzx7jZt8hXnZvUdrm4mwGfF6/f+h902wLNMcsxVoPt8Qcd55Ce//PbpAHwXhrg==
+	t=1796458861;
+	b=HHZa/sL2FxPLSFjpTMdbKRUU7/sY62WC5ZPiay8lv5iO0hMB+gS6bdpF8sHXNRAb9AgM
+	 r/NodysAXmFotxgguQXrm/TLjAjA74WNE7v7ChaN1syHy5cQjjlaPnAL0Lp3tpG4zAkcV
+	 03pLS2QU2F17BuTPDFRKww+IsFpungsT1JD47NqUHa2BOprxvRQ9R3BagrCcf6y1c0raP
+	 6/5s2eJunWoIbjxlj/CboVHVlMRAFwgAiAY7pViwzUU/hBgCraO/ydN4k8NcwFuf4k7iw
+	 QOq+vbjaqEfQVAx9Fmn8VioQivaXzJCkihk9E9ObTuEtAhFFariaXLrGR5r6ayz+3rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458866;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
-	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=rfXF9dAmsw/br0D9bf2w6mE7N2fe/WTehJr5Fmi/Acg=;
-	b=SfwVR5mmipJ8l9H80OWrs6t/Ffe9pa/FNsIy07SWVIQMBvDPPcRUX1qCHVxdqjy/NmBF
-	 5A4rxX7YO+pJNSbgwMo7gtid1rxsKTPejqn7FoPeCEGzE7kpO7tzKAeffOMwtPk/O9Ux/
-	 22NI2v0wC87ayYFBaQ10WNkvQeyIeXrCfYkwPWYb8geITO/TO1DYzGtgdSexNl4Gfq0g9
-	 ZUFNxqlsb9OTaPHwERhS4X51Rq1I3qZfE7ZblNnGErwtGPpu+GkdfhB7i6UVvnkSkRHZB
-	 R86I6Q1kFulvy9tUAntajFPmZo5/xb91Ba7U8pV2iDGA2luFaStxreoWe5Zs2uQcyCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458861;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WM7CL21+uChdEh2Rw08HnEcz5Yxo+ffKrHjkTrRsO9E=;
+	b=nBn+1sn0XSo90Hm6hKznATykDVjSFBsElr9BxkTJB8shkwvasEww9d/WTCDE7Jp5d3u9
+	 GIbYavAYPywWtpd2oLK6SSADGxW8rqLELPHL5O+3O77YcG0QdgVqoJ4bYxVjljmgP9I7P
+	 lN/ZsKinqIIfboXM8m925w4Y7g9cQkMwfXSyqyqomzisE6BNNlhPt/v2okly0VckbfruZ
+	 t4sCW0xIL7RsOqGZWZvHJv5IFam2Xk6vRwIJ4pMWsxN5hQhHo3NYdMgFrAc7UVOXF/kzA
+	 7ztx14FfaORbFfndthBfW+YyMhem7gqkxfo/mNW7nXGgBC/SHYArTZTtcWH91VAHv5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=RWZCmEm+;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbUHnzBi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE92C606A33B;
-	Sat,  5 Dec 2026 08:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE92C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65540606A338;
+	Sat,  5 Dec 2026 08:21:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=RWZCmEm+
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jhLsp3H9SzMlmg;
-	Sat, 05 Dec 2026 09:21:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796458862;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rfXF9dAmsw/br0D9bf2w6mE7N2fe/WTehJr5Fmi/Acg=;
-	b=RWZCmEm+WVMvCY+dZD2RQJz1rYAGZPhLbsITIrFDiIqvsD4ra1Lc/xIkX6ZG9W3fAyw5Mx
-	0NtaXF1/4v6CnV/Wy0zpALG02QQH3FCkEQ5xShSm+huj+wzOfe6uMLClvfY6bz1PSw1/mK
-	1RvvjCKrJHTPFQT7R8GNMRjcTfIPrr0L45UI2nJQzdRkUqMowXFXdovsKIDsdguW+At8tQ
-	HejAoLKevor4n2GG+l6G0UJ93nowb2hhJNzjl0GR9+t5QzbkQSt/XZt/ah/zV6YYzj+LKY
-	ZTV2+VOpONQlC/1HFL9vP0QIATE59WtzB+dluyaLOJNYsqF/kXC5KOTStM2Y0Q==
-Date: Sat, 5 Dec 2026 00:21:01 -0800 (PST)
-From: vdso@mailbox.org
-To: Mukesh R <mrathor@linux.microsoft.com>, linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
-	mhkelley58@gmail.com, kameroncarr@linux.microsoft.com
-Message-ID: <632435437.63501.1796458861988@app.mailbox.org>
-In-Reply-To: <20261204025836.3855312-4-mrathor@linux.microsoft.com>
-References: <20261204025836.3855312-1-mrathor@linux.microsoft.com>
- <20261204025836.3855312-4-mrathor@linux.microsoft.com>
-Subject: Re: [PATCH 3/3] x86/hyperv: Handle hypercall timeouts on hw
- confidential VMs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbUHnzBi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC91F1F00936;
+	Sat,  5 Dec 2026 08:21:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796458861;
+	bh=WM7CL21+uChdEh2Rw08HnEcz5Yxo+ffKrHjkTrRsO9E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NbUHnzBimOYZkoeo+6O8f23Q5M1yPN6CWq13polh5v+SYs+KSFeSSGHRUnfWvBWD4
+	 PiPJ2WPP2zlOdFZZnk5kEy2+871Z46hXie+mVqNR99ba1DbEYwYS6Ylz116utDG3qe
+	 q0P+arS5cJOZMOcVcpsOKxJ8UuWt9ZFhsjtwCPeY+dgj5Kbwd2KwaKYmMj+zYwsNOh
+	 zIhgDIQ2MOCLAlgefWKGAALxXNgDDZ13zY8c79RXrUz9tP3w6QjLt2iqRjKY0/GQOy
+	 fB2M799W2x28/OXb0SQZ5gwU7eFuSW1XZLCa93F1yHAEvxgRqnh9xPCyc3a64IIeE1
+	 mMkFuxYXUaRSg==
+Date: Sat, 5 Dec 2026 00:20:59 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Tabby <nyanpasu256@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: Fwd: Inaccurate unwinding/symbol resolution in `perf
+ report/script`?
+Message-ID: <axPJa1vWTn0MDFPd@google.com>
+References: <CAL57YxZDQFH4cuv+dRbWwN5rv9K-45XbaznSQTQd9xBZLP9Dew@mail.gmail.com>
+ <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,173 +59,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: open-xchange-appsuite
-X-MBO-RS-META: phfpbotf3pdiy8qkm6jiqgxhoonm9zaf
-X-MBO-RS-ID: 6d52c08d2068e4a0b6d
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com>
 
+Hello,
 
-> On 12/03/2026 6:58 PM PST Mukesh R <mrathor@linux.microsoft.com> wrote:
+On Thu, Nov 26, 2026 at 10:29:32AM -0800, Tabby wrote:
+> Hi,
 > 
->  
-> On Hyperv when running on hw enabled confidential computing like TDX/SNP,
-> any hypercall can return with a timeout. In that case the hypercall must
-> be re-issued. If it is a repeat hypercall, then the caller is expected
-> to adjust the repeat start index in the input control parameter. Note,
-> this does not apply when running with paravisors. A paravisor will never
-> return with timeouts.
+> While using perf for userspace time-based profiling
+> (speedscope/Firefox Profiler stack charts), I noticed an issue where
+> `perf record -g` traces have incorrectly reconstructed stack traces
+> when I run `perf script` and import the profiling trace into a
+> time-axis viewer.
+> 
+> For instance, when I run `perf record -e sched:sched_switch -e
+> cycles/freq=99/ -g htop`, I get extra and missing stack frames when
+> viewing the trace with `perf script` or `perf report`. Interestingly
+> the perf.data file *does* have enough information to reconstruct
+> proper call stacks, and `samply import` performs this but `perf
+> report/script` does not.
+> 
+> ## Debugging
+> 
+> I initially suspected that perf failed to query all necessary debug
+> info. Running `DEBUGINFOD_VERBOSE=1 perf script` shows that perf is
+> querying debuginfod for every build ID found in `perf buildid-list`,
+> but still outputs inaccurate frames from `-g/--call-graph fp` stacks.
+> I do not know if perf can't find downloaded debug info, can't find
+> on-disk binaries, or has an algorithmic deficiency.
+> 
+> I took a look at the call stack captured by `sched:sched_switch`,
+> where htop blocks on user input within wgetch.
+> 
+> - `perf script` reports the blocking call stack as `_start >
+> __libc_start_main > call_init > unknown > CommandLine_run >
+> Platform_done > LibSensors_cleanup > ScreenManager_run > wgetch >
+> [unknown] > __poll > syscall_cancel > internal_syscall_cancel.` This
+> has both missing and incorrect stack frames; notably in the source
+> code, `CommandLine_run()` directly calls `ScreenManager_run()` without
+> the intermediate frames.
+> 
+> -  If I run `perf report` and view the call chain from `_start`, it
+> reports the extraneous stack frames as `Platform_done (inlined)` and
+> `LibSensors_cleanup (inlined)`. Expanding further, it reports that
+> `wgetch` calls an unbranched chain of `0x7ffb69c4ada2 > __poll >
+> syscall_cancel (inlined) > internal_syscall_cancel (inlined)`. Here it
+> fails to resolve wgetch's function calls (whereas gdb and `layout src`
+> reports that wgetch calls _nc_wgetch > check_mouse_activity >
+> _nc_timed_wait > poll`.
+> 
+> - If I run `samply import perf.data` on the same capture, and load the
+> trace in Firefox Profiler, I see `start > _libc_start_main_impl >
+> _libc_start_call_main > CommandLine_run > ScreenManager_run > wgetch >
+> nc_wgetch > check_mouse_activity > _GI___poll > syscall_cancel >
+> internal_syscall_cancel`. This shows that `samply import` and the
+> Firefox Profiler it spawns knows to omit the false frames between
+> CommandLine_run and ScreenManager_run, and properly resolves the
+> frames between wgetch and ...poll... This call stack is also
+> comparable to what gdb reports.
+> 
+> - - Unfortunately samply is not a full replacement as-is, because it
+> only includes the first `-e` (I've reported to Samply and not heard
+> back yet) and doesn't symbolize in-kernel stack frames.
+> 
+> Is there an explanation or possible solution for this issue?
 
-Hi Mukesh,
+IIUC you used frame-pointer based callchains then debug info won't help
+the unwinding itself (it's already done in the kernel) but perf may add
+inlined functions in the middle using the debug info.
 
-I thought a technical reason for the hypercall timeouts and how that works
-might be a fun read for the audience here so taking the liberty to add that
-to the thread.
-
-When a _non-confidential guest_ issues a hypercall that takes a hypervisor
-too long to process, the hypervisor runs the guest again but _does not
-advance the instruction pointer_. If the guest enabled interrupts before
-issuing the hypercall (Windows), when again entered, it can process interrupts
-to stay more responsive. Once all interrupts are processed, the guest
-runs the hypercall instruction again (or jumps into the hypercall page) because
-_the hypervisor did not advance the instruction pointer_.
-
-In a _confidential guest_ the hypervisor may not control the instruction
-pointer. So when the confidential guest issues a hypercall that takes the
-hypervisor too long to process, the hypervisor returns to the guest but
-the hardware advances the instruction pointer unconditionally so the
-guest cannot re-issue the hypercall automatically and the guest has to process
-the timeout explicitly.
-
-LGTM.
-
-For the series,
-Signed-off-by: Roman Kisel <vdso@mailbox.org>
+I don't know what samply does but I guess it reads samples from the data
+file.  Then it's strange it sees different call stacks.
 
 > 
-> Easiest is to modify the bottom most leaf function to handle the
-> timeouts with special handling for repeat hypercalls.
+> Kernel: 7.3.5-arch1-1 (64-bit)
+
+Can you please share your perf version as well?  Is it the same when you
+run the latest version (in perf-tools-next)?
+
+Thanks,
+Namhyung
+
 > 
-> Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
-> ---
->  arch/x86/hyperv/ivm.c          | 52 +++++++++++++++++++++++++++-------
->  include/asm-generic/mshyperv.h | 12 ++++++++
->  2 files changed, 53 insertions(+), 11 deletions(-)
+> ## Prior art
 > 
-> diff --git a/arch/x86/hyperv/ivm.c b/arch/x86/hyperv/ivm.c
-> index 87857b2b2fdb..0cbfaf53d28c 100644
-> --- a/arch/x86/hyperv/ivm.c
-> +++ b/arch/x86/hyperv/ivm.c
-> @@ -365,7 +365,7 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_ip, unsigned int cpu)
->  	do {
->  		ret = hv_do_hypercall(HVCALL_START_VP,
->  				      start_vp_input, NULL);
-> -	} while (hv_result(ret) == HV_STATUS_TIMEOUT && retry--);
-> +	} while (hv_result_timeout(ret) && retry--);
->  
->  	local_irq_restore(flags);
->  
-> @@ -389,12 +389,26 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_ip, unsigned int cpu)
->  u64 hv_snp_hypercall(u64 control, u64 param1, u64 param2)
->  {
->  	u64 hv_status;
-> +	bool rep_hcall = !!hv_repcount(control);
->  
-> -	register u64 __r8 asm("r8") = param2;
-> -	asm volatile("vmmcall"
-> -		     : "=a" (hv_status),
-> -		       "+c" (control), "+d" (param1), "+r" (__r8)
-> -		     : : "cc", "memory", "r9", "r10", "r11");
-> +	for (;;) {
-> +		register u64 __r8 asm("r8") = param2;
-> +		asm volatile("vmmcall"
-> +			     : "=a" (hv_status),
-> +			       "+c" (control), "+d" (param1), "+r" (__r8)
-> +			     : : "cc", "memory", "r9", "r10", "r11");
-> +
-> +		if (!hv_result_timeout(hv_status))
-> +			break;
-> +
-> +		if (rep_hcall) {
-> +			u16 rep_comp = hv_repcomp(hv_status);
-> +
-> +			control &= ~HV_HYPERCALL_REP_START_MASK;
-> +			control |=
-> +				(u64)rep_comp << HV_HYPERCALL_REP_START_OFFSET;
-> +		}
-> +	}
->  
->  	return hv_status;
->  }
-> @@ -438,15 +452,31 @@ static void hv_tdx_msr_read(u64 msr, u64 *val)
->  
->  u64 hv_tdx_hypercall(u64 control, u64 param1, u64 param2)
->  {
-> +	u64 hv_status;
-> +	bool rep_hcall = !!hv_repcount(control);
->  	struct tdx_module_args args = { };
->  
-> -	args.r10 = control;
-> -	args.rdx = param1;
-> -	args.r8  = param2;
-> +	for (;;) {
-> +		args.r10 = control;
-> +		args.rdx = param1;
-> +		args.r8  = param2;
->  
-> -	(void)__tdx_hypercall(&args);
-> +		(void)__tdx_hypercall(&args);
-> +		hv_status = args.r11;
->  
-> -	return args.r11;
-> +		if (!hv_result_timeout(hv_status))
-> +			break;
-> +
-> +		if (rep_hcall) {
-> +			u16 rep_comp = hv_repcomp(hv_status);
-> +
-> +			control &= ~HV_HYPERCALL_REP_START_MASK;
-> +			control |=
-> +				(u64)rep_comp << HV_HYPERCALL_REP_START_OFFSET;
-> +		}
-> +	}
-> +
-> +	return hv_status;
->  }
->  
->  #else
-> diff --git a/include/asm-generic/mshyperv.h b/include/asm-generic/mshyperv.h
-> index 9d4b4d1cdac3..c59d8464ea77 100644
-> --- a/include/asm-generic/mshyperv.h
-> +++ b/include/asm-generic/mshyperv.h
-> @@ -122,6 +122,11 @@ static inline bool hv_result_success(u64 status)
->  	return hv_result(status) == HV_STATUS_SUCCESS;
->  }
->  
-> +static inline bool hv_result_timeout(u64 status)
-> +{
-> +	return hv_result(status) == HV_STATUS_TIMEOUT;
-> +}
-> +
->  static inline unsigned int hv_repcomp(u64 status)
->  {
->  	/* Bits [43:32] of status have 'Reps completed' data. */
-> @@ -129,6 +134,13 @@ static inline unsigned int hv_repcomp(u64 status)
->  			 HV_HYPERCALL_REP_COMP_OFFSET;
->  }
->  
-> +static inline unsigned int hv_repcount(u64 control)
-> +{
-> +	/* Bits [43:32] of input control have 'Reps count' data. */
-> +	return (control & HV_HYPERCALL_REP_COUNT_MASK) >>
-> +					HV_HYPERCALL_REP_COUNT_OFFSET;
-> +}
-> +
->  /*
->   * Rep hypercalls. Callers of this functions are supposed to ensure that
->   * rep_count, varhead_size, and rep_start comply with Hyper-V hypercall
-> -- 
-> 2.51.2.vfs.0.1
+> It does seem that perf unwinding is a subject in flux.
+> https://lore.kernel.org/linux-perf-users/CAP-5=fWkUW787c4dGx9rccucqD67dfRgwBB_SoCxFnfZXtXP-w@mail.gmail.com/T/#t
+> indicates that in-kernel DWARF unwinding is being proposed, but it
+> presumably will not be ready for some months.
