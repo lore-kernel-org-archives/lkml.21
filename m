@@ -1,96 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472459;
-	b=mqZ9MN9RgTz+VHpX9afj6WRCjl82tgJ/WUjqgJiVN1d3ROsiqNrjBWPxl6OOmRHDhHJd
-	 qQ0h6NdZfBRQOEnzJbCmgYTHWEV3i4goOvYbjW5DUGgMcHlJtWItgbqTZY+A/jWn5ctby
-	 qSJEhhkUU8q86/LpwecbCUVmKc9y880dCX3E8ao7/v+eEWD1oUS/V7316tvN9XQRrWK1J
-	 EB6sGkxiZQCUigvf19Fvz6VYmwZbYQV76As4pOf/gU6co8bbQ1IVrkFTQfl8ohoYFFrRM
-	 RAnaYPzAJjjgOax7QiFMe8uYTo6sJBrBcOlAc8QJ2LStYfYXagHnuN0xEfXX9RMK3bQ==
+	t=1796472543;
+	b=FRgpWZvREKkx+G3h3vkb2L+amCMnByl8UFp3Gtr1ucBd28Gm50yJsSsxeUcirVL1V0fu
+	 VoO6LWi48ud8fepmELm+RKwz7bn9ITKd7EO6AfpnqY/h3wO4f8+aUZxe/iKXSrkA0a+ED
+	 Wlr3vWD34K0Vtfxu+erma6aNg9t8yS0hqGenTM02sY2zCBNs3ExzhZEDbqDOJYc3t58vE
+	 RSZ4qnC+DaxBUX3VHkfkcq+8HlU/3ILPIIXk4ygTtqzwLhflTKXHglv7UghhLdTcP94M+
+	 FThNC7SJSPC5biZaaSJrySOnC3eNDGntHvRPRSq1ixTmMVgZ16r7MkOv2smlAATvm+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472459;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:cc:Subject:In-Reply-To:Message-ID:References:
-	 MIME-Version:Content-Type;
-	bh=iOlISKLjT/BbBToEsh3UegXC3nsYHxyTAc7BpPT8FYs=;
-	b=ShqpnDsE4f7auPw9Tq9cOZRMp6At/o7hriTxDt44Yo0OFApLdPBBrABzaoRcJ1sOXbfR
-	 b7E+HaFlJTww2ILipOEziaUc91ESNpYPadcAqHnTpIj6+jmH0iyRmCZCmFHcE7w3HWGvt
-	 vX3/r9TrURi/M2ZoXcxuo2tTLHoH0WZbM9XUnIxeT+Y0tXho9K8Qs3LWnjoZHttNEgEQs
-	 hvk8saI2P0S3pqJzkjRWAXTeI6BEAv/zd2iecf6OUPxDEDJbGWDfbWbs8EYkFPnCuZ0ql
-	 JSAZkvxKBYt0mDTJjHnAt+2/tA87DWHs+BUjSb33pPyqPmMaTTvkGOA57ieQ/1URbWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472543;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=V/1EGRN3Zbw/y5svgzjJMe2DRoUVizQ/2EpmfsXpXWg=;
+	b=VdX/0QXzq7l2K06fg9D6/3taVN1VyqaMFlOfOl54RgUhumu6FCQvDwDFN5rkQS0eEYdY
+	 6SXby601fsea767Y82+aHr+4Gd+oJnI4P+GIB2UUmGIdPH2bmuiZjhpHO2rrnOAZnLBCu
+	 MvgYUVSnQ82qrt3KNbwPU94xyggoBv44sDlYQH5IZlVqS3TZyoVO/PCAhCsNB9C8GRAb4
+	 1EhpEPdBv8R3kwvjyKraoMqe9D+wuT3bvgosRf0oj6sgILtGfqLRgQk4kIuc9UKo/RU44
+	 grEeUpj9RpHb8HnvldC2BsObrHKNi8DQ+c3tutAzlI0SGhvcUFrC9yF3+vPnJ19kYgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WRAUHQAQ;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=clA6fSWa;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AB7606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:07:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95AB7606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A17EC606A322;
+	Sat,  5 Dec 2026 12:09:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A17EC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WRAUHQAQ
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-385c497bf94so4353613eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 04:07:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796472458; x=1797077258; darn=vger.kernel.org;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iOlISKLjT/BbBToEsh3UegXC3nsYHxyTAc7BpPT8FYs=;
-        b=WRAUHQAQ2vVbqR9R2M4mA6JBmvN2ZF+TR5iFy6L7leMFBd01rZ1KCbIrRmdU9mS0G/
-         KWJZYq7BbOXmB2G/TxDp/A0q6NIhzDE9J5rugnRQfqs6sEPokRkDrSBCcezelKB7Wn6v
-         8hknIEk+FezpTau9b6ZPeE25EoL+/95F80iEjMkyhe5f4WqOItAF5lie3G6oIVV51lKh
-         nDos2fGGGsSvIbgsXZdNubjzInhyxdQJsvBSAG4x+oT7/vqv4ocdl0QQvYCR6RjnXE20
-         fwlun51GfJUzCXD62H+StOO3cRr7f3QT3UubaEC4Q6w+A45SyhWx8lHSPP1MF4t3Hhl0
-         vIgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796472458; x=1797077258;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iOlISKLjT/BbBToEsh3UegXC3nsYHxyTAc7BpPT8FYs=;
-        b=PWKcPD6b4wiJb8t6z2R5N2pilvKEUTF3QgOAchUyu6cBpFvnXN4IHW2jo+o6XVdgkD
-         IrthZZV68DpD77H3l/2N4lFZWK247VKSrpLCZhyhKVEvQ4WiA7nFCMhLosT1NK6IYhVz
-         u1rGrqQzxEDQX1xOPnDBVafgHA2YjSeJpQtST3dFr/dR9Y52R5eBub/wmtmDV+Qapc3V
-         OcYKdzaTgFmKAaQKTLa4Zj6f2giJS9f6dT9ovfbQbWKwwElL/oEEdHW5ojklsiF9poqL
-         X+SqeY0lpnYDwTE6Na9TT1zLLMoy0ZnOsG/Y/iX5KQ94rcUpm6e2F6NYF4Uj68kJD8di
-         CZcw==
-X-Forwarded-Encrypted: i=1; AL+hErFGSdnEKXWr0gPm8p5yHx+6rf3iqUBzCaYsiCMB8ikwtv10jt2UgTZvFCrpcMpaRZ6xxdNW24K4CvocW/0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8TUDiXiVq/rhLKP1SFULyO0jt41FfZGzr5BVyPkXbRyqwpQ6G
-	kJZTCgnqpBWVH1UnKxNeem9qG5S68GijTo6AePgRrgxcbfrYMns8WgoE
-X-Gm-Gg: AZFdTZfVWQC+9BRzRsXdtIE1Mx4nMse6NPzl4CqBk3pxyzclZhz6tluv9o26wQCZP5v
-	KiKlg+cN0AtEIYrcXSOBb/Qx7elpiQgfDFefJrY6R9jprC3eJo022DSLYV3NStOtbbtt0f8zR+e
-	1S7hWEoGbsI/GnSDBdc6Q7AVN0meBppt5MpRPFs8gXGbMhtDxYVQyIKIjPI5Qs7avBeyjihkByK
-	3udA3S0mzhPjM0ZX8aBDxSZc9pI80yz2WOWCjkNZt5w40D+uYemqfmTljjftwtbJRbiaE3vtdOy
-	x+rbz2JhQ8t75abVyYKwyi5skgysbXY6WXf0wFSQJpRL/IW7NG5uoaLGwiUPofw3hmsmIEXNH5K
-	9d+kdjI3LFctrnzl0E2/9/mUmceF5i915l9LRhXXb9T6meovoqMxasY0DLFnIdhHpwALW7ZZIaH
-	I0szcR/iBXQMaa6qDozsvlwUjSkKqB3vWBJ0NZUaM7rG2XkRglVN+nCNWaNurOMYoNtLacou4P2
-	TiWZ0UXY2SdScXa91AqC9owKOqYu5+tuyB5ikFRfJGcsG8Z5lKZWisFgLn1BGFAmSl/bpp4K7WE
-	0wES/QdW/7BZeErSw9m7RyjJTnOoaYQtC91PB45cFLZ9kcdL7sfw4ArgVWNUYSKWb0dnYcNYtAZ
-	QPtPmJvF0lLY=
-X-Received: by 2002:a05:693c:8108:b0:386:a1ae:6762 with SMTP id 5a478bee46e88-38752204559mr4629749eec.36.1796472457506;
-        Sat, 05 Dec 2026 04:07:37 -0800 (PST)
-Received: from DESKTOP-7QP7L26 ([45.190.211.215])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd32sm17689113eec.9.2026.12.05.04.07.32
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sat, 05 Dec 2026 04:07:36 -0800 (PST)
-Date: Sat, 5 Dec 2026 09:07:29 -0300 (Hora oficial do Brasil)
-From: dev12124 <joaoanandalima@gmail.com>
-To: Alvaro Parker <alparkerdf@gmail.com>
-cc: ardb@kernel.org, linux-efi@vger.kernel.org, ilias.apalodimas@linaro.org, 
-    tglx@linutronix.de, mingo@redhat.com, bp@alien8.de, dave.hansen@intel.com, 
-    x86@kernel.org, hpa@zytor.com, linux-pm@vger.kernel.org, rafael@kernel.org, 
-    jlee@suse.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] x86/efi: Map firmware runtime regions before boot services
- regions
-In-Reply-To: <20261203153018.26852-1-alparkerdf@gmail.com>
-Message-ID: <ddc65dd8-17f7-6b06-c67f-59f02b290fed@gmail.com>
-References: <20261203153018.26852-1-alparkerdf@gmail.com>
+	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=clA6fSWa
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D830AA1BD7;
+	Sat, 05 Dec 2026 13:08:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1796472538; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=V/1EGRN3Zbw/y5svgzjJMe2DRoUVizQ/2EpmfsXpXWg=;
+	b=clA6fSWaLuNbcMfxG+kF38YvEG9Wmb2oxi5aZ7ElnqPXI07+t1hmEbxq0W4VCLsG7e8iSa
+	AiqgnzloXPOTOqgyH7npsVkVHt9etmF977EdeZ6HWXrl2ILFuk7N5ACS8uaGvM8/uAnOYI
+	UGh3pm7bIprokl8cmmDazbXYbvEOSZBLnP5AW9zY0ITNNJ/Vp+NPGCYfLmozIxg0T6EQNI
+	xgqn73BLKAb+hknmv+e+8eI/YtEbUnbsAjRK4D9VWW/6jm7lTDUh/tyVq6Fz7e8NXan5LP
+	XnAzCfOchMj4XrAG8/eBGpcZVZtba+/zYLkKRXxF6Icuf4Vx7vm8TGgj1cSJMQ==
+From: Nicolai Buchwitz <nb@tipi-net.de>
+Subject: [PATCH net-next v11 0/8] net: bcmgenet: support larger MTUs
+Date: Sat, 05 Dec 2026 13:08:42 +0100
+Message-Id: <20261205-nb-genet-mtu-nn-v2-v11-0-57ae833f16fa@tipi-net.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,56 +56,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="2434444-23096-1796472455=:8328"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33Ry27DIBAF0F+JWJeK4TGYrvofVRcGhoRFSWS7V
+ qoo/17iTalMu+R1uFdzYzNNmWb2crixidY853OpC4CnAwunsRyJ51g3mBQSQQjJi+dHKrTwj+W
+ Tl8JXybWQ3hAmJTCx+vAyUcrXTX1jj6uFrgt7ryenPC/n6Wv7boXt/D94BS64wxgwGh080euSL
+ 7lyy3OkDVxli2AXkRUJ2pMEMOBA7hHVIraLqIpYPVqHQYALnSS6QaBfR1dEkiTl05iGEPaIaRH
+ VRUxFhEWPKUgtfCcJ/iAg+ghWBCEaVIAWyewR2yB/1LEV0Wo00QmvpME9MrTI0EWGR5IhWUNjT
+ Io603ENIvt13CNJcipSBOe93yMgWqU/YxDbkF2wIejayv5m7vf7N7Z+3K4wAwAA
+X-Change-ID: 20261002-nb-genet-mtu-nn-v2-402b5e6f306f
+To: Doug Berger <opendmb@gmail.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Nicolai Buchwitz <nb@tipi-net.de>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Florian Fainelli <f.fainelli@gmail.com>, 
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Pierre-Marin Leclercq <pierremarinleclercq88@gmail.com>, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ Justin Chen <justin.chen@broadcom.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+This is v11 of my genet series which adds larger MTU / jumbo packet support.
 
---2434444-23096-1796472455=:8328
-Content-Type: text/plain; format=flowed; charset=UTF-8
-Content-Transfer-Encoding: 8BIT
+Larger MTU aka. jumbo frames are requested often by Raspberry Pi users, but
+the hardware has its quirks with larger frames. Dave Stevenson's PoC [1] had
+the receive side working, and thanks to Justin, who checked the RTL for what
+the hardware does with long frames, I could add the missing puzzle pieces.
 
-Hi,
+GENET never sets dev->max_mtu and the packet ready thresholds stay at their
+2048 byte reset default, so long frames were dropped on receive and never
+sent on transmit.
 
-Analyzing the code, have a few points:
+Patches 1 to 4 prepare the driver, patch 7 sets the MTU, as far as one
+descriptor reaches (3564 bytes with 4K pages). Patch 8 reassembles what the
+hardware hands up above that, which gets the ceiling to 16347 [2]. Patch 5
+splits transmit frames at the packet ready threshold, so none can end just
+past it and stop the transmitter [3]. Patch 6 builds the new rings before
+dropping the old ones, so a failed allocation leaves the interface alone.
 
-I. The good side
+Only v5 gets the larger MTU, and only a v5 gets the packet ready thresholds
+programmed at all. The TBUF sizing, the transmit length width and the reset
+values on v2 to v4 are unconfirmed, so those parts keep the default and the
+driver leaves their registers alone until someone with the hardware or the
+RTL can say.
 
- 	[ x ] - Why it would break during S4 (Hibernation)
- 			During the resumption from hibernation, the new kernel must map the EFI Runtime Services regions (RTCode and RTData)
-                		to the exact
- 			same virtual addresses used in the previous session, ensuring that
- 			`SetVirtualAddressMap()` and the firmware pointers remain valid.
-         [ x  ] - The failure of the old algorithm
- 			Since efi_map_regions() traversed the memory table from top to bottom, mapping everything in a single pass,
-                         any change in the size of Boot Services regions (BSCode/BSData)—which the firmware might
-                         allocate differently between a normal boot and an S4 wake—would shift all subsequent virtual addresses
-                         of the Runtime regions, causing an immediate page fault in efi_call_rts().
- 	[ x ] - The two-pass correction (pass 0 and pass 1)
- 			Separating the loop to first map all pure runtime regions (pass == 0)
- 			and only subsequently mapping the reserved boot services regions (pass == 1)
- 			isolates the virtual layout of the runtime services.
-  II. The bad side
- 	[   ] - Confusing and hard-to-read Boolean condition in the loop (pass == 0)
- 			In line:
+Patch 5 cuts every transmit frame longer than the threshold in two, so none
+can end in the window that stops the transmitter. The split costs one
+descriptor, which patch 5 adds to the two limits that 1e09af397bc7 and
+fbfd7cfd2019 put on the 32 descriptor rings, so the queue stops one
+descriptor earlier and a frame is flattened one fragment sooner. At the
+default MTU no frame reaches the threshold.
 
- 				if (efi_is_firmware_runtime_region(md) != (pass == 0))
-     					continue;
+Tested on a Raspberry Pi CM4 (GENET v5), peer at the same MTU:
+- MTU 1500: iperf3 TCP 940 Mbit/s, unchanged
+- MTU 9000: iperf3 TCP 990/989 Mbit/s, UDP 993 Mbit/s, 0 of 110960 lost
+- 17 MTU changes between 1500 and 16347 under a ping flood, carrier up and
+  the flood unbroken
+- 118 transmit lengths, from just below the threshold to 5 kB past it, each
+  followed by a short frame, no stall and Tx DMA still halts afterwards
+- UDP at line rate with 8000, 3900 and 100 byte datagrams, no loss
+- 123 raw frame lengths across every receive descriptor boundary, byte exact
+- the same with CONFIG_DMA_API_DEBUG over 2 GB of split frames each way, no
+  error and no leaked mapping
 
-                         Comparing the return value of a `bool` function—or
- 			an equality expression like `(pass == 0)`—using `!=` works in C (since both evaluate to 0 or 1), but it makes the code unnecessarily dense
- 			and prone to errors during future maintenance. Using a clear `enum` (e.g., `PASS_RUNTIME`, `PASS_BOOT_SERVICES`)
- 			or a direct check makes the intent
- 			immediately obvious.
- 	[   ] - Incompatibility of hibernation layout without a bump in RESTORE_MAGIC (Risk of silent regression)
- 			Regarding your notes: why shouldn't the x86 `RESTORE_MAGIC` be incremented, or, alternatively, shouldn't a consistency
- 			check be performed before calling `efi.runtime`?
- 	[   ] - Check the impact of ordering when EFI_PROPERTIES_TABLE is present
- 			Is this validated on firmwares that expose the EFI_PROPERTIES_TABLE? Given that the original interleaving between BS
- 			(Boot Services) and RT (Runtime Services) can alter the 2M page alignment(EFI_VAR_START).
+Pierre-Marin Leclercq tested v5 on a Raspberry Pi 4.
 
-This is a good solution (but, with a `small bugs`).
+[1] https://github.com/raspberrypi/linux/pull/7614
+[2] https://github.com/raspberrypi/linux/pull/7617#issuecomment-5669564355
+[3] https://github.com/raspberrypi/linux/pull/7617#issuecomment-5735557324
 
-Cheers,
-     João.
---2434444-23096-1796472455=:8328--
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+---
+Changes in v11:
+- Patch 4 and 5: program the packet ready thresholds only on v5 (Willem)
+- Patch 5: split every frame longer than the transmit threshold (Willem)
+- Rebased on net-next
+- Link to v10: https://patch.msgid.link/20261127-nb-genet-mtu-nn-v2-v10-0-749c7cc45d97@tipi-net.de
+
+To: Doug Berger <opendmb@gmail.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+To: Nicolai Buchwitz <nb@tipi-net.de>
+To: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org
+
+---
+Nicolai Buchwitz (8):
+      net: bcmgenet: let the caller decide whether to start the PHY
+      net: bcmgenet: allow a continuation descriptor without the alignment pad
+      net: bcmgenet: rename ENET_MAX_MTU_SIZE to ENET_MAX_FRAME_LEN
+      net: bcmgenet: derive the receive buffer length from the MTU
+      net: bcmgenet: split transmit frames at the packet ready threshold
+      net: bcmgenet: build the DMA rings before giving up the running ones
+      net: bcmgenet: allow the MTU to be changed
+      net: bcmgenet: reassemble jumbo frames from status block fragments
+
+ drivers/net/ethernet/broadcom/genet/bcmgenet.c | 784 +++++++++++++++++++------
+ drivers/net/ethernet/broadcom/genet/bcmgenet.h |  37 +-
+ 2 files changed, 637 insertions(+), 184 deletions(-)
+---
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+change-id: 20261002-nb-genet-mtu-nn-v2-402b5e6f306f
+
+Best regards,
+--  
+Nicolai Buchwitz <nb@tipi-net.de>
+
