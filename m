@@ -1,84 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796471797;
-	b=sATNhT+QLU+TjYmeEfg9dregn5+PZeOx6XIKc1LXoTs2yvUlmoNcqoJ+NUvb0ElcV91+
-	 Zf0bJe/eK9qOP2ln2QAkwTePoEvOk5YU5wErcwrotI4qxbgzt20/SirzZMEb0AHGX+FwG
-	 CC8uYh3VPdpH0CzKvVbwDtNGnOQSQcV6aE/9APZOW92oQALmi2GaBOeeTePISNcbZZNjp
-	 GH7+ywpnTV5Vr8QHj31Lns5tAUbOgcSPiVNhSauLrMMphp+84jpbVUhSuwgCZdOTipQzU
-	 hiAvH6+R3a8+6XfMt50aXS63NSGv+ufE8s2E9jdPzwbn/tEoti4PauT2GmFsix/qunw==
+	t=1796471864;
+	b=eBm+JtB1JqLJVstfotFr/yJxr9x25r/c7UW8wn8Hbv7iFHUgb6DTi7fO7eJsdsPhRJmd
+	 REA2RrzHJ6XuKpEN+dHfuQjP/9Qa0LOI6anog9o/xlYcjfmTQ6lfxTxzFRpVyr/MIrSrE
+	 miauhv+RdHCrQFRxyYJYOHBK5MOA/UjO4qBl1zM9sqZOSLaxi3RkJ7VpBfT6GWvs0FKa3
+	 sxE8MdVjIE3WoTTrPVuoE2JiWMFFIe8F7kxpBJScUkZb+1vLlJI1Etx4oRNQ9BwPxaBg+
+	 2XDJOZu4Attm/GHnRc2t0ut452Oll9eZz5hl+19U81ckhRiuwK6lxXvyEKqcAhhH4hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796471797;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=KGNtwAS/oetM/47ebapxveLnFkAhicKkquJpM5dnC20=;
-	b=jysJpzLgUsVsZIutIw1CSBdD4nKpsYs+fkPd2gb4O2Cw6L+FI76SHb/XULkF9ea1/AWK
-	 beSvu/+VjFdFx9k4Ul9EnLo+uRMv0EjFeEiKHbUU8Q/DKC4vDmbNYTqvi/g3/3kZHvGVZ
-	 UaRbaTQblAJQCI4SFh1AcWouFD2EcjKmWcbkDMN5NQX7yOJB7oakV8khoD/9e4CywiN8D
-	 jrQGBGz9bigPK0D2naJauf8NcAmRd9Rkf/R3cZ+m19FcHPNJaAO4bD9+rCa5lMXdtJr+c
-	 gTXP/HMj4L0WPGbkRQVQO6fWbbcgCxqUyVQkDYs1orMVdmZETtDDfabAb0BjEIoMV5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796471864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iB7YXryeQkq4ikSqzpZwmSMlUrrtmP/bdfAg+U605nk=;
+	b=r4H+8xw6qxzpRFEqs54OuDjbsOSPCC6ubcD5NaLPvI7GxD6DUitPyX2erXsS627XBiF/
+	 yI1N1/GQehayVpJ6BdecB/8TyAPCknPrJXXvmf5EKjdcfHjVVHnV0b25V48niJrSiRTKT
+	 5EuOc2OHAYhiSQOr75FQjPGgDqo09TjXK7TRSicqDcuT+QbqYn2Gut9wNSn9AQ3daG067
+	 zqi/cg/pxGyub/LXMEOTY2FW1PGGe9FZeVgSBReqpk+t9/bijVgXYUnvUp93Sg966n3WL
+	 pIMGuAGs9tFcWXUTMoAW5okOXDTC0njcveAEkA7epRM5zp8e3isRZH8oHnmqX1KRjjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9IP56qy;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UCUfl2sB;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01659606A322;
-	Sat,  5 Dec 2026 11:56:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01659606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3758A606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 11:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3758A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9IP56qy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796471796; x=1828007796;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=6bblorSl3KX8mwU7DUfZ7zcVnwZ4TO7Fbq/y10B8rvc=;
-  b=A9IP56qyhcz4kKpYGbHv2B55hhSvCAhTFuUlF9kpIWrMDJLHvqiJCR9A
-   ZKfUZkoMXfFHEZch97vq/u/MUQme3oAtjuvGnrXKOcdJihkWHc/J9B2FA
-   CpAo58z1HnC8AUEzwEmH7oqGNviXFzlemGj84X6G5YeK68WUn37TTGdQw
-   BLRWnph9zAB1YyWbEJ3TRARJXdAfOMfkfe43I1T6v5nVQKjRVCPAU2uum
-   Fs2Sr8wkaJOvu9aEpjXkhRvsrTRYh6T3NucuI8xHBYtm+UT7hhtTIaFMQ
-   YOw6H07begvwzoYBAZL+4xD5FIFZihW3TZ0NC+GyY/9TLmk/WR6y5e99k
-   A==;
-X-CSE-ConnectionGUID: Q8qWy21CQR2Ad7L4JMaZdQ==
-X-CSE-MsgGUID: rKHv0f1SQZGs+yyEWsyZNQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="111128"
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="111128"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:56:35 -0800
-X-CSE-ConnectionGUID: GhzUHGt9TP6qaL/9FxlKhg==
-X-CSE-MsgGUID: mk/KfF9QS66yU5HJ3cd2cA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14592920"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:56:32 -0800
-Date: Sat, 5 Dec 2026 13:56:30 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Viral Patel <viral8854@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Dixit Parmar <dixitparmar19@gmail.com>,
-	Victor Chernyakin <chernyakin.victor.j@outlook.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] iio: magnetometer: add Infineon TLE493D-W2B6
- driver
-Message-ID: <axP77ultnBR88noG@ashevche-desk.local>
-References: <20261205-tle493d-v3-0-19fc44f81339@gmail.com>
- <20261205-tle493d-v3-2-19fc44f81339@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UCUfl2sB
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f03f3631b2so12501885ad.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 03:57:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796471862; x=1797076662; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iB7YXryeQkq4ikSqzpZwmSMlUrrtmP/bdfAg+U605nk=;
+        b=UCUfl2sB/pe4LuqULyWly01tLmN1J28Ee1a1XRjbqAvcoab/Y52nbiN9+kZV1zEsug
+         I9IyqCkIfuSXQF//f9rjFaI3LLCSLOyEA/qVwxT96RvLRSFC9xddhBziElibsq9J8S6h
+         pBxbPdl39NdFoOtvT7tMgv9CNtvK/MaKu4SXouAPQWFZWoWLzovUhb44rrvK0m8oknBX
+         M2VfI2BK8TSupmGbf4/kdN932pcIA5qPeMMHVzhl5XX0B5nLKjikN6rfywxlqsivDtnU
+         SftjzJjeW6otm70Gm5tc0NOtaJGD/JGbIAELCbziXgz2wzkNuponaJvJx4xyKiQBzo1v
+         T1mA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796471862; x=1797076662;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iB7YXryeQkq4ikSqzpZwmSMlUrrtmP/bdfAg+U605nk=;
+        b=tI+DF+3KRjzzHWXq6cXluYlmBpQYv2UKw66ah4DI6lFdwqubpQuOcKewT6czUwSkfF
+         AZxqJ4mFZ00n+sa+CwUnoNPQQE6LZtq5qgHtOHsdK1nOVjKXK7LOha1zVjkwNeOC2mgD
+         MfN37nofb9nu9H4BB4zV7X64d9ZesP6tYbw6Eb0LtXTkWK347nI/jX0C6j/UfdXk4z2g
+         hFO5L+X0FLK6ZKMUYmUUdD+Itj7ti36J5CVD1xxbgvTspmac9czmK+9cr0ChQYYrWcgj
+         fTW3NuDm5CjIgNTeQb9u8g4S5llZWDV+6jmZJhu07GjIiKXQId9WSNoci8F/HrkKiJNm
+         cUyA==
+X-Forwarded-Encrypted: i=1; AL+hErG1SiamGcB7nnH+l6PE3UBwIqtGcq4MYZuAnllFU+Hbzy2uVtBdyP9ztSOAaBYibMecT0EvgI8fgmaeIY8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhwbQgPzv1cU8YdpCZQrLVNUZwobgbSDE12s62xg64Pyhs3XpL
+	8GipBAkjdVseAjn2CWE3waqjHTaeX9LlakvyBjjvmZg62T+qRhigf3mU
+X-Gm-Gg: AZFdTZckZyTx7iq/wHeD2O+D3So8YnnaG4G8o42nCtiQXZ28pdFUB/CnP7aVExSUcFU
+	YZAwKC6Teq8YymJtYR4x+1G3LK37J4Y1MGfch3yQkrVHPae15ivM5FlzHxn/SsdwgzJVd6BuMwU
+	NkiCm6PJsUTWbPhqANV4jdH/SSjw3m0UNwqfANvrEDAKsyZybb/uNDYmYX2wbbfv2Zh4zwbYMaJ
+	wxllTW29kjxfzuD6Nyx6CGS8f6Aly8/ZbMpfPAVIVoIYSbjcX6864/oBRObGS5lPwvlRIRtUuLN
+	9Y7nSEu6jOh8gWpsduMR+MV1rzIWMqRKKcsNF3IJTj7C52W9sZcZFL/G8AMrbT2neELDmAGcBy3
+	iUPp5T3K0UTNSbn5SOFZedJ5dMEg7hFwfOB+ipzkoO6+AzTIscASOhM3ya+wBQaJtol+LUQgn0Q
+	uoNuwjEIynV7HLWbyKNAJYDhTxtPYEg9aKgdIOOwjn+Ms2FD1o+XiMlcFQ/zBJf2mlpol+7E9n7
+	LBvwuOHDegB0bdgyjmm/8hShapABRTt5RXhAaQrbsm9D0F79/8AJXEM3sGnbpbG4+eWxSElYRC8
+	m1DT7Mh7T0nfnaQGppYhM2IuSaZ1wlOt
+X-Received: by 2002:a17:903:19f0:b0:2f0:4dea:d2b9 with SMTP id d9443c01a7336-2f1ba100270mr43382185ad.28.1796471862472;
+        Sat, 05 Dec 2026 03:57:42 -0800 (PST)
+Received: from [192.168.100.6] ([121.144.254.242])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f321sm26281565ad.46.2026.12.05.03.57.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Dec 2026 03:57:42 -0800 (PST)
+Message-ID: <c6a76b91-1a92-42b5-995b-67c56fab0e06@gmail.com>
+Date: Sat, 5 Dec 2026 20:57:37 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,141 +92,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205-tle493d-v3-2-19fc44f81339@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.18 000/703] 6.18.67-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261204100627.522266145@linuxfoundation.org>
+Content-Language: en-US
+From: Joungmin Lee <leejm516@gmail.com>
+In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 05, 2026 at 12:51:25PM +0530, Viral Patel wrote:
-> Add a driver for a 3-axis Hall effect magnetometer with 12-bit
-> resolution and a built-in temperature sensor. Communication is via I2C.
+On 12/4/26 6:58 PM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.67 release.
+> There are 703 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 > 
-> The driver runs the sensor in master-controlled mode. As /INT is
-> combined with the SCL pin, the interrupt and clock stretching are
-> turned off.
+> Responses should be made by Sun, 06 Dec 2026 10:04:59 +0000.
+> Anything received after that time might be too late.
 > 
-> Communication uses raw I2C transfers rather than regmap. Once the PR
-> bit has been set, a plain read always begins at register 0x00, and the
-> register address byte of a write also carries trigger bits.
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.67-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
+> and the diffstat can be found below.
 > 
-> Channel data can be read through sysfs and through a triggered buffer.
+> thanks,
+> 
+> greg k-h
+> 
+> -------------
 
-...
+Hi, Greg:
 
-> +static int tle493d_read_raw(struct iio_dev *indio_dev,
-> +			    const struct iio_chan_spec *chan, int *val,
-> +			    int *val2, long mask)
+6.18.67-rc1 successfully built and booted in my system without any
+notable regressions.
 
-Wrap logically
+[    0.000000] Linux version 6.18.67-rc1-myllvm-g9f3b1c30cd02
+(user1@gentoo-zenbook) (clang version 23.1.7, LLD 23.1.7) #1 SMP
+PREEMPT_DYNAMIC Sat Dec  5 20:34:32 KST 2026
 
-static int tle493d_read_raw(struct iio_dev *indio_dev,
-			    const struct iio_chan_spec *chan,
-			    int *val, int *val2, long mask)
+Distribution: Gentoo Linux
+Architecture: x86_64 (ASUS Zenbook UM3504DA)
+CPU: AMD Ryzen 7 7735U
+iGPU: AMD Radeon 680M
 
-...
+Tested-by: Joungmin Lee <leejm516@gmail.com>
 
-> +static void tle493d_reset(struct tle493d_data *data)
-> +{
-> +	struct i2c_adapter *adap = data->client->adapter;
-> +	static const struct {
-> +		u16 addr;
-> +		char read_write;
-> +	} frames[] = {
-> +		{ 0x7f, I2C_SMBUS_READ },
-> +		{ 0x7f, I2C_SMBUS_READ },
-> +		{ 0x00, I2C_SMBUS_WRITE },
-> +		{ 0x00, I2C_SMBUS_WRITE },
-> +	};
-
-No need, see below how.
-
-> +	if (!i2c_check_functionality(adap, I2C_FUNC_SMBUS_QUICK)) {
-> +		dev_dbg(&data->client->dev, "adapter cannot send the reset sequence\n");
-> +		return;
-> +	}
-> +
-> +	/* The reset frames are not acknowledged, so ignore the return values */
-> +	for (unsigned int i = 0; i < ARRAY_SIZE(frames); i++)
-> +		i2c_smbus_xfer(adap, frames[i].addr, 0, frames[i].read_write, 0,
-> +			       I2C_SMBUS_QUICK, NULL);
-
-You don't need the above table, just do two loops:
-
-	for (unsigned int i = 0; i < 2; i++)
-		i2c_smbus_xfer(adap, 0x7f, 0, I2C_SMBUS_READ, 0, I2C_SMBUS_QUICK, NULL);
-	for (unsigned int i = 0; i < 2; i++)
-		i2c_smbus_xfer(adap, 0x00, 0, I2C_SMBUS_WRITE, 0, I2C_SMBUS_QUICK, NULL);
-
-The comment has to explain double reads and writes
-
-> +	fsleep(TLE493D_RESET_DELAY_US);
-> +}
-
-...
-
-> +static int tle493d_init(struct tle493d_data *data, unsigned int iicadr)
-> +{
-> +	struct device *dev = &data->client->dev;
-> +	unsigned int hwv, id;
-> +	u8 mod1;
-> +	int ret;
-> +
-> +	/*
-> +	 * After reset the sensor uses a 2-byte read protocol which plain I2C
-> +	 * reads cannot handle, so MOD1 has to be written before any read. MOD2
-> +	 * is not known yet and FP is computed with its reset value, PRD = 0.
-> +	 * Clock stretching and the interrupt are disabled because /INT shares
-> +	 * the SCL pin.
-> +	 *
-> +	 * Every MOD1 write also sets IICadr, which selects the address the
-> +	 * sensor responds on, so it must match the address the device is
-> +	 * already on or the sensor moves to another address.
-> +	 */
-> +	mod1 = FIELD_PREP(TLE493D_MOD1_IICADR, iicadr) | TLE493D_MOD1_PR |
-> +	       TLE493D_MOD1_CA | TLE493D_MOD1_INT |
-> +	       FIELD_PREP(TLE493D_MOD1_MODE, TLE493D_MOD1_MODE_MASTER);
-
-Rewrap to improve readability:
-
-	mod1 = FIELD_PREP(TLE493D_MOD1_MODE, TLE493D_MOD1_MODE_MASTER) |
-	       FIELD_PREP(TLE493D_MOD1_IICADR, iicadr) |
-	       TLE493D_MOD1_PR | TLE493D_MOD1_CA | TLE493D_MOD1_INT;
-
-> +	ret = tle493d_write(data, TLE493D_REG_MOD1, mod1, 0);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to write MOD1\n");
-> +
-> +	ret = tle493d_read(data, data->regs, TLE493D_NUM_REGS);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to read registers\n");
-> +
-> +	hwv = FIELD_GET(TLE493D_VER_HWV, data->regs[TLE493D_REG_VER]);
-> +	if (hwv != TLE493D_VER_HWV_B21)
-> +		dev_info(dev, "unknown hardware version %u\n", hwv);
-> +
-> +	id = FIELD_GET(TLE493D_TEMP2_ID, data->regs[TLE493D_REG_TEMP2]);
-> +	if (id != iicadr)
-> +		dev_info(dev, "unexpected ID %u, expected %u\n", id, iicadr);
-> +
-> +	/*
-> +	 * Full range, temperature and Bz enabled, no trigger via Config. This
-> +	 * also sets a valid CP, which is not the case after reset.
-> +	 */
-> +	ret = tle493d_write(data, TLE493D_REG_CONFIG, 0, 0);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to write Config\n");
-> +
-> +	return 0;
-> +}
-
-...
-
-With the above being addressed, feel free to add
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Best,
+Joungmin
