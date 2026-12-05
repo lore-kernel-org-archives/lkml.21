@@ -1,60 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796435989;
-	b=GGzrW6sDe0kHZeoBo8Mr1uzgpFcjYB+qczzHuuCQkfML2W8Rb95lyPOqA+AG8OV2FGg7
-	 N/BwIhgHBYfiQGhVPrZSKfgnoP9hd7bH7OZvUY3i8t3C24mMCuSHRgo68XHyTRDLmrgPw
-	 pIBdbo5exvMYvTSrHpkmQ/yvAn6LkVkc0hkjZ4u6ChUlxz4WGHTfBFbKHHoT97b5wv+gr
-	 iLfKAUtu0RL1Zs8MIo5P6atzveDJaXc3V37QYQhfSOojStl3+eP4TeqBcS92a9PNw4HSR
-	 RdERej4IWXQ0/1FDjLfOzDa6WMcb1kpT6xR0NcS6C6toQJy0cnypoiy5JTH1tMz+SHQ==
+	t=1796436225;
+	b=B9FUK/yUfB9jkQgPFQmGXKioQytBbLptxG3Yb+EHNjXBvpLT994xmGbgFj32v+EN9Pfr
+	 6p1n2RTHrOc+6SuUfy4Ml3JVyXDCZbLoZNi7jS5MQx9VDkb2+8GRRf5H6j+2sR9bKOUCT
+	 r7DsTpm7i2dZFp8dHbJ0AahhUFdBHK9tRtmvpWYn2AzmqDYA3jdSgN9cssI3Vg8QeiIoy
+	 xVxwq8ufwGpCq5XSut9Yd50VO0XCGjki5VDe4nKJc9hDLytWeXD8F2koJm2o7Om231KUq
+	 Je/6Z1ivYcMHb9U9SZrhfhWWQObLA+8rGTcyxbQki+uUjVoghBPooFu2jV33VSx0Jlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796435989;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=FTzg8fnhNTqTHGxhQf2891MQigF8Q3mI/gfa23DNiZY=;
-	b=jUEMtWjjBz6AxbrMF3vlHIYcxR0iYKTRth/KORTejWjMyxTallfVaiG8Bs0BQoEp62/4
-	 wrt1ngKOruZ8FtoyYiyq2IYR8q9B8ZcDsd5vCwxPapN5eu1JemXMM5XYcj3VETqB1ssZ0
-	 eo7fCoHAK6mCteNFNgTuRdj1gyb6JrMyiQ6aObYGqsUTwML95GPwXg775h4eOhmEiPMgX
-	 JFB5H6uP5mdSIlcMWU7uBzCHxcJo9nyQ8SK/i4hpKVoXk12nWI8B3GLX8JuBLPOGk0Wig
-	 aGQv81GMrm2+HpWm09MUfoG5MWm5vRfxn2z9vf/hoJW1xGoLu+n65uuWvSFnHFLsW0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796436225;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BJRmyxW+xT6eXpnCigREUwejta0cUdLORGPgPRz/MDU=;
+	b=b8LwqcrZ5f9QhOuEW8PQveexG1YNHSfYnjLrmxkFTY6fUAmK4A6n1Nh+2qUjZiFqjJzw
+	 KR9zMqkTjv+gNw69bAWQ3f5Y2DJ7cF8rIrJCRpCcbLWPNjiN2BgIDM+8K0OIRbhXGH0qK
+	 w5PbSNuXD9l7GnZ1NQGDmPJn4s3+ebyfJ7jz1iiCF5PfDOXldheDdxvZ6zbqE05xX/0rT
+	 +aGpVBufl8zSA0mLX5rT/dXo/O+LVf7GyWNkVR0GUpAWfzjnjM6qI7zFNDrWxNJshFFxA
+	 7uI3UdbDeStryy7PR43DNuONMq6dfif3yE+ICkL4PD+lB7q3O1CkI+tPLL3Y6W5kk8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TTHvVDdu;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D0B0A606A322;
-	Sat,  5 Dec 2026 01:59:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0B0A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nyB+n/L4";
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83153606A32C
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 02:03:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83153606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TTHvVDdu
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nyB+n/L4
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-36a6ce64b95so696343eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 18:03:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=FTzg8fnhNT
-	qTHGxhQf2891MQigF8Q3mI/gfa23DNiZY=; b=TTHvVDduLD5IlUS6YOMqWezinG
-	43kjPERwFsho6teCaMok2mKsHXWq3//anHW47FelMgMleFxFm7Fcmgvr/B6S9xhl
-	WTnvqxfOBt2koj+z5v29DesbL1WH4EzrzpPTfGhE4phtv4k8YfjESUcd07s/lbG+
-	qhVtgIThX06rwa0L8=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.178.189])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXlTkRcBNrG9wsAQ--.5777S2;
-	Sat, 05 Dec 2026 09:59:46 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	linux-bluetooth@vger.kernel.org
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] Bluetooth: qca: add WCN7861 support
-Date: Sat,  5 Dec 2026 09:59:43 +0800
-Message-ID: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+        d=gmail.com; s=20260707; t=1796436224; x=1797041024; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BJRmyxW+xT6eXpnCigREUwejta0cUdLORGPgPRz/MDU=;
+        b=nyB+n/L4bqGWsh+kzm/kE5kGE3Sx4Thcl6885389kzVKXzZm0N2LRuXqDXOKo8rz6c
+         rK8qtIV8YYhEuZzQvnh/2ssjNmgJAc8gEma8za/SgGUyg0f/bGOTw79vt69MsOzQ0+Gw
+         bueT8tM+IdWjEcDyIrH5DjkDDWCETCNd50hcSixUzLB6rC+f2JxdfrBTqmAE0uSULgNd
+         HaySwan8P5hvauR2mavik+kChfQ2RQ24S0qhBAALjY8X7D+YOQhbMfMnrUIVlaaf9hSK
+         ZfiTf8WPZKyBLXM7JuTzl3zIvgSy5JY+g+fIOP+ehSxrZ6hqfa6nRei3lL901Ht1U5Uc
+         ecLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796436224; x=1797041024;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BJRmyxW+xT6eXpnCigREUwejta0cUdLORGPgPRz/MDU=;
+        b=p0hoA9wx43t1tthDCkLymdSWisOnJPqMM2yPPk8KCWZStyvpDxqPrwfxtoGd/hIYlf
+         OIB3hv2ogI1zysKNszCq7FfxA6w/JaOwWR61PAr0LMwmNFVYmumWk4IU+ojehX6SxF69
+         PcnCVDcHALmHNfzaCRTpT9T6oqhthQtLpu3d6MEk+qbphtdgDzLjFF31DaBCIKZHL4TF
+         ngqKlyEwDO0khs5+NC+1dhs9Ty39e3iLVd8ZgEw9thFU8Ym1JmN3fu0Vy4f4n8VVx6Tw
+         /0TZrjYSnXy2GrtFojER1U1p4xrLOBmHIsB/hjL1pDRthJpOtXu6k8lBiNpAveggEuGe
+         IrLA==
+X-Forwarded-Encrypted: i=1; AL+hErFmU4YrYG6c3KPFp1EObcleyQVehSZZcaKwYc9l1YZNsPYZCZ97tXArae8XviiK6sk6QN2dj8gtLgWG3PE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuGB2JLj8ztPbbWQD/DmICB4Lz9XPKsH8tcy738fm+J4DoB7Ce
+	kBs8HOJRqntpHY2CL/K5MySFp5E/IHF1d86PMhkua7AdCfFhMoGOIS0d
+X-Gm-Gg: AZFdTZcGNypZnaCdFOszZjdbG3pDh48bRpzMqIA8OI8YklEqWB4w/7L3rsXT+Jyw/Ul
+	05TsJ42R1VztoSXGVW2j1jjbM/C4uvj/xNSORlYtYv9EkJNpVDnujh6K/mdyBTJFXhDRk3x4eyh
+	bob/0tpXjp7Mk/qmJ0Huk1LIb5hMlnAyfuDgw9jgDWgoeZaIe8730ipYct/4ZfrFbFHqQLIyNi5
+	HSx+TeA+Idk/4bNaI3LL3nr3ei3PbXLSQVwKXK3AokCGYF9fh7mlPx8SDJfLpb0eJf3k6TyFq3Q
+	g7J06TbpIARTi1eVRO+ksxV+STjfKJPcGMYAVMZVG4b+XoZ5Wupun4Rw8CAMBGnrhavhSY6ZUJl
+	gXFtIKD1b9oGDXOEnaL78NfnIn9VIauqRiiMCUTSX6AsgnzoTjq2ddsQnwyEdgzUZM5/12qxfta
+	W5ATbeHE0B7v3FIR8pb7hC/eQV3x3XteNbakao27LU1+qhEHU+624jAyTa6w45OMAMBu2ZAHCR3
+	gHneIOmyBFhN5WmkovVDgcf0DqVpFp2IhpDNhIeOk5d84htl26P5Vg9Y9/aRXfbbSZS3MaXFN5h
+	EONK3JWvDiR12cXKwll0t9t4O81EPxhq81qtAYSQclg/7BL/0zW+7iL99xhQAWr3pmQNRyAeBi/
+	DCsM+CAA0I2NCZUHg9FaAZcX1aFvCPr7rMn+CtWwH
+X-Received: by 2002:a05:7301:f23:b0:386:d310:4c1c with SMTP id 5a478bee46e88-3875216e25dmr3690083eec.21.1796436224340;
+        Fri, 04 Dec 2026 18:03:44 -0800 (PST)
+Received: from localhost.localdomain ([76.33.234.50])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm14411634eec.21.2026.12.04.18.03.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 18:03:43 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: akpm@linux-foundation.org,
+	brauner@kernel.org
+Cc: oleg@redhat.com,
+	me@black-desk.cn,
+	adobriyan@gmail.com,
+	jannh@google.com,
+	jack@suse.cz,
+	sforshee@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dennylin0707@gmail.com
+Subject: [PATCH v2] proc: also check the opener's capability for oom_score_adj and oom_adj
+Date: Sat,  5 Dec 2026 02:03:34 +0000
+Message-ID: <20261205020334.34417-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,55 +104,101 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgAXlTkRcBNrG9wsAQ--.5777S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uw13AF4fKrWfZw48Cr17ZFb_yoW8Gr4kpr
-	Z0gFZ3GFykJrW29w1Sya1xAFWrZrsaqFy7CFn0qFyruF95WFyaqry5t3WFqr17CrykJa9x
-	WFWUt343GFsYkFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9mb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kI
-	c2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_KwCF04k20xvY0x0EwIxGrwCFx2
-	IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v2
-	6r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67
-	AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IY
-	s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr
-	0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jnAwxUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARELB2sR+6J5sgAVsh
 
-WCN7861 is a UART-attached Bluetooth controller that speaks the same
-protocol as the WCN7850 but ships its own firmware and PMU rails.  Boards
-therefore describe it with a dedicated compatible instead of reusing
-qcom,wcn7850-bt.
+__set_oom_adj() checks CAP_SYS_RESOURCE against the task that calls
+write(). A task without the capability can open its own
+/proc/<pid>/oom_score_adj or /proc/<pid>/oom_adj and have a privileged
+process write to that file descriptor, for example a set-user-ID
+program that inherits it as standard output. The write then lowers the
+value below oom_score_adj_min, down to OOM_SCORE_ADJ_MIN, which the
+opener is not allowed to do.
 
-1/2 adds the binding for that compatible, so board devicetrees validate
-and the regulator requirements are checked instead of being skipped as
-unmatched.  2/2 adds the matching entry to hci_qca and reuses
-qca_soc_data_wcn7850; the firmware file names come from the device tree,
-so no separate soc_type is needed.
+The capability of the writer also decides whether the write sets
+oom_score_adj_min. If the privileged process writes 500 to such a file
+descriptor, oom_score_adj_min becomes 500 and the opener can no longer
+lower the value back to 0. Writing 500 itself would have left
+oom_score_adj_min unchanged.
 
-The controller was brought up on a WCN7861 board: hci0 reports UP RUNNING
-and btqca downloads both firmware files.  Both patches apply on 7.4-rc5.
+Require the capability from the opener of the file as well as from the
+writer in both places: check file_ns_capable() in addition to capable()
+before lowering the value, and the opener's credentials in addition to
+has_capability_noaudit(), also without auditing, before setting
+oom_score_adj_min.
 
-Qianhui Xu (2):
-  dt-bindings: Bluetooth: add schema for Qualcomm WCN7861
-  Bluetooth: hci_qca: add WCN7861
-
- .../net/bluetooth/qcom,wcn7861-bt.yaml        | 83 +++++++++++++++++++
- drivers/bluetooth/hci_qca.c                   |  1 +
- 2 files changed, 84 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
-
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 ---
-*** AI-assistance disclosure ***
-This series was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the checks quoted in the commit messages; the design decisions
-and any errors are the author's.
+Changes in v2:
+- Also require the opener's capability before setting
+  oom_score_adj_min (Oleg).
+- The checks that refuse the write keep capable() and
+  file_ns_capable(), so a refused write is still audited.
 
+v1: https://lore.kernel.org/all/20261126045222.20770-1-dennylin0707@gmail.com/
+
+ fs/proc/base.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index e6d54193b9f5..c94668dcb9db 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -1090,16 +1090,23 @@ static int __set_oom_adj(struct file *file, int oom_adj, bool legacy)
+ {
+ 	struct mm_struct *mm = NULL;
+ 	struct task_struct *task;
++	bool update_min;
+ 	int err = 0;
+ 
+ 	task = get_proc_task(file_inode(file));
+ 	if (!task)
+ 		return -ESRCH;
+ 
++	update_min = !legacy &&
++		     !security_capable(file->f_cred, &init_user_ns, CAP_SYS_RESOURCE,
++				       CAP_OPT_NOAUDIT) &&
++		     has_capability_noaudit(current, CAP_SYS_RESOURCE);
++
+ 	mutex_lock(&oom_adj_mutex);
+ 	if (legacy) {
+ 		if (oom_adj < task->signal->oom_score_adj &&
+-				!capable(CAP_SYS_RESOURCE)) {
++				(!file_ns_capable(file, &init_user_ns, CAP_SYS_RESOURCE) ||
++				 !capable(CAP_SYS_RESOURCE))) {
+ 			err = -EACCES;
+ 			goto err_unlock;
+ 		}
+@@ -1112,7 +1119,8 @@ static int __set_oom_adj(struct file *file, int oom_adj, bool legacy)
+ 			  task_pid_nr(task));
+ 	} else {
+ 		if ((short)oom_adj < task->signal->oom_score_adj_min &&
+-				!capable(CAP_SYS_RESOURCE)) {
++				(!file_ns_capable(file, &init_user_ns, CAP_SYS_RESOURCE) ||
++				 !capable(CAP_SYS_RESOURCE))) {
+ 			err = -EACCES;
+ 			goto err_unlock;
+ 		}
+@@ -1136,7 +1144,7 @@ static int __set_oom_adj(struct file *file, int oom_adj, bool legacy)
+ 	}
+ 
+ 	task->signal->oom_score_adj = oom_adj;
+-	if (!legacy && has_capability_noaudit(current, CAP_SYS_RESOURCE))
++	if (update_min)
+ 		task->signal->oom_score_adj_min = (short)oom_adj;
+ 	trace_oom_score_adj_update(task);
+ 
+@@ -1155,7 +1163,7 @@ static int __set_oom_adj(struct file *file, int oom_adj, bool legacy)
+ 			task_lock(p);
+ 			if (!p->vfork_done && process_shares_mm(p, mm)) {
+ 				p->signal->oom_score_adj = oom_adj;
+-				if (!legacy && has_capability_noaudit(current, CAP_SYS_RESOURCE))
++				if (update_min)
+ 					p->signal->oom_score_adj_min = (short)oom_adj;
+ 			}
+ 			task_unlock(p);
+
+base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
 -- 
-2.53.0
+2.43.0
 
