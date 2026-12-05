@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491889;
-	b=0buEb6+T4H/uQnj6eZe+80w0JcWrXL+fgOwtuJpxdu9NugPFm8IGqDNyG1IYIYOLdiMI
-	 5g0XF+DcERv55x2t2Pqf9S5kKc6viK685MG9KTRfGXgwKGwUEDJ+9CgxN/H3kR8jTS4cB
-	 Zz4L+tUVAoLjCYBmEl6GIn5gjS6FvnfKXUbCKn/rrq5OE/NfuK2Wr8Ba3plf/ZbiahVaa
-	 7n86ohHeOxUQkmQlH9L4jNQt6pONEuyLeEZeU5N/hccEgn058brx0lNnfkillqVJRiSIq
-	 h+zdVWA2MJaGn22Xph8zp+0OxlNK+EvuEpaST9T6ZSPcwUxoOJeyjJ0KMOerUgxaVGQ==
+	t=1796491905;
+	b=lAP1KsBm7e03dJfWj4yHWKLgm4ZiQH8E2io7OBMYB1rQLOhqklDh0xCOj5ON/74MhUy5
+	 hhtS4g6YeR2zji3nr92X12oRfaKtPSLjuN27fYA6UjBmIyK8+u8SH1T+25FB/eb5RXBLl
+	 RTYBJgG/w4m0FJ0rhV2VwdoqeawFlsDmgwFFXHOWGTgj2CAQpub4ejXe8B3JKva9PgCCZ
+	 RAVyI7XKdvBKiQlw1h054NNYYuFS0gnd+XB6KE0Wn3LJYwJNu+Dent+bv3JKznlqulO5P
+	 F5J5uVerkRALnGGnw4XEGrRJBdZIp2DHWabvsuvgyuf+fh+DvyG4xn+1SWAjOAWD3kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491889;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=kKmLY2vu8qGrZ9qR59dlHivFdqfTmV0WFLCVrV1m+yo=;
-	b=v5AD/dHC4WyjUbnQ3SqwB3Ki+BBDg/1x0i80OaRv1mDj5QwPB0KTkQDtZqnVrfqeGoGu
-	 /GCpjrZei0jEVrx6w0prALBDkbrVubiwGYIQ1mJYHujyTxw5J/+MzO9YMp2RMm4AOkTWO
-	 BSXsKUNG3lLay+pz55HrN2sm4lthqaRqZaLgmOku9HSc/hweHb20Vk0MjOftTw+RUmQOz
-	 1FfWDrbPIIJvpH9cAsvNk3vQ9M2eCakBEaf2I5tfMXeBZPn42lkKeS/lrYP+DWbjiCRlJ
-	 PS6edwGWerDDMP8lkbqW69hWUEigGR1f3lRQai3OyyyB9pZnp+t6T3TxIXK8gDEctUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491905;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=1/gevMNaN/4/mzj8OcBdAuLmnCDkOprGqyE3lg4OXhU=;
+	b=ATgVg3pWF8FK6mwZVNhHToXGgFHx7AiAu9V8DEm4E2Oa1kHmUowDI3jeg/2Eg9QiTt4r
+	 prHCQZ3eQDkg+OBHAb7LNi02n2gyhjm9ABKa/5WOHJby0v2AroqP797+nZxwmQXiMxBcm
+	 rMk3lhdbPinmkYec/96QQb0O37bTHHTinOxRri5zf0xuIlT4KXWuAZueMmXd+kbcYp0Sv
+	 sjVt9qfAAbvbqdCuBDeO3SiJG12zd5TCiz3itGURy5zR7OkRSmRySOCOZMImqzQ0OKBe5
+	 Tvh0NS8pZIQdJEu04ZB8HUNO7Xz29TyDzxYT0hmYPutxioLb09t51aF42MUvSknEgFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Asc6i5ed;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PpQtIzaW;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1486606A31F;
-	Sat,  5 Dec 2026 17:31:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E25606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9E25606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Asc6i5ed
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 964961F00936;
-	Sat,  5 Dec 2026 17:31:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796491889;
-	bh=kKmLY2vu8qGrZ9qR59dlHivFdqfTmV0WFLCVrV1m+yo=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Asc6i5edAC06qZ47JXjaeWTzJZSLRWqxsf7Rc9V8YmIj6w+s7Hb4HlFQIZgaKFE8g
-	 poJor0P3kmP/PqlR97PGrHpI4h5Lvtl5eL2/PWi57voYxJo2cv3X9MDstO9oWdM3Y/
-	 f371GW2ocQcAqExvxg3uxafKSI7m+y0hS2ievgPqVdCqHlkbTRT2+K3i9Vnw610tna
-	 0CU/vNEAy3XYOUE1zwz8mWQwzmNY1BJTpidQQtuGJGxR2aVn/4jNnukQ9Yl+UEq8Ud
-	 cD6Ey+NiQYeU5hAY6iGx9yxiuGXNb+/ycA3Uyn1zU/VKMT2Juvn6Ha6EMA/bC5aLLV
-	 BkKVa+/7Y4stg==
-From: David Hildenbrand <david@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
-Message-Id: <179649186425.10545.9689256336680301288.b4-ty@b4>
-Date: Sat, 05 Dec 2026 18:31:04 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PpQtIzaW
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-6e1fc036608so1422190eaf.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 09:31:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796491903; x=1797096703; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1/gevMNaN/4/mzj8OcBdAuLmnCDkOprGqyE3lg4OXhU=;
+        b=PpQtIzaWQTCPaxSVnMOqvMSC1mtCPxlTqz7s7CY1/+x7vUcloPlZv2C6c7Et6X+TUf
+         0uTo3eDj1r9qRHhfdoVbPfOPkaaLus7B8EA9WOf/p1r5bBOTi9O7G1lyjvmfYbqvb3jy
+         /PY4aKVipTAnl+4FEWvBO84cBo8EdpNB4yXXPvRhUGw6c4s1ahymCTSKztD8jWFdSrYw
+         sDV+oCuS8pLr0ahhEjsaxndF7P/THqBq5Mky7Zwjj+flXSSjijzjXdIpebBbz0fz0giY
+         My0H027ZzZbcAYR+LgcCB/lJ8E4UmmE2Et3Lz9zgldN7Af7fKyGdQdLqf7XwumgYifo5
+         325g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796491903; x=1797096703;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1/gevMNaN/4/mzj8OcBdAuLmnCDkOprGqyE3lg4OXhU=;
+        b=gW96fxNWxhg19yKeRAsN0fZP/+h8zVlA/XUPuZorZWA8P4Us6Bhw/wLibVOj+uhZRJ
+         28QlCabL1vJ59aD/Kj3b3qL370vJjaWluss2iv56SpGuh3YWfNzD0QuV2QpOCSC4A4gk
+         QfVivXzvLJia6IWPN9xbVirrIul82HSkFaKgijyUR2pX7tD3bgfkbWwN5CL31k1Xix4j
+         fq8W42PDsUHd5tl6Jjyiztlb9APZr4wiDnDa01ozWQEcMW3HKecrT8UsuT/gKL1C0W7l
+         GIxwf197oWcoUvMDLeisB0MKArT3+UBqIoo3QXNu9GGdHqE/pymOfxpcLQ0rJnbypB2R
+         h0gw==
+X-Forwarded-Encrypted: i=1; AL+hErGNAC8OGhZoe7SiEGM9JBgMZ5jUQg9FTJIsOtHdhaKl3JMd/pfARQn0BVVxMlfQ4h1wtntEvJF1tpQHcH4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8GDfwKd4Dte7c7/LgeZw0ArDTnGWSQl3Mpdod86/wv0kEw92bi
+	Yq+KWJrnK9mwlL8ySL4o1rSpjQbN51VHT9+yfA24fchwXRo+qBDk9xbkDW7nK4NPPFf4Jmtyq+q
+	DqNyXhxBWRHieRwOhcsd+KDMMGvOFDg==
+X-Received: from jabem13.prod.google.com ([2002:a05:6638:4dad:b0:622:9529:ee52])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:c7cd:b0:71a:ef4a:8693 with SMTP id 006d021491bc7-71bf20739c1mr3371357eaf.21.1796491903488;
+ Sat, 05 Dec 2026 09:31:43 -0800 (PST)
+Date: Sat,  5 Dec 2026 17:31:40 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,44 +75,99 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261205173140.231384-1-zhenwenliang@google.com>
+Subject: [PATCH] netfs: Order the issued_to update after queueing the subrequest
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: David Howells <dhowells@redhat.com>, netfs@lists.linux.dev
+Cc: Paulo Alcantara <pc@manguebit.org>, linux-fsdevel@vger.kernel.org, 
+	Christian Brauner <brauner@kernel.org>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
-> this is actually part 3. I didn't indicate part 2 properly, and it
-> caused confusion for people monitoring these fixes :)
-> 
-> So, here is another set of fixes for core MM that I will pick up once
-> reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
-> KSM things.
-> 
-> [...]
+netfs_prepare_write() queues a new subrequest with a release store and
+then drops wreq->lock, and the issuer then advances wreq->issued_to with
+a plain atomic64_set(). netfs_collect_write_results() reads issued_to
+before the subrequest list, so on arm64 it can see the new issued_to but
+an empty list, jump collected_to past the in-flight subrequest and end
+writeback on its folios too early. Not reproduced. x86 and POWER are not
+affected (TSO, and the lwsync in the unlock orders the two stores).
 
-Applied, thanks!
+Use atomic64_set_release() for the issued_to updates and
+atomic64_read_acquire() in the collector, as David Howells' unmerged
+bvecq series already does.
 
-tree: mm/core.git
-branch: gup-7.5.misc
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-Applied patches will appear soon in mm-next, followed by linux-next.
+Link: https://lore.kernel.org/r/20261008102253.1003776-7-dhowells@redhat.com/
+Fixes: 288ace2f57c9 ("netfs: New writeback implementation")
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+David, would you rather carry this ordering yourself as a separate fix
+(so that it can go to stable), or take this patch?
 
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
+In linux-next, 6703bfa120ef removes netfs_write_folio_single(), so the
+last two write_issue.c hunks drop there.
 
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
+Compile-tested only (arm64, W=1).
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
+ fs/netfs/write_collect.c | 3 ++-
+ fs/netfs/write_issue.c   | 8 ++++----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-[19/31] mm/gup: check for fatal signals in memfd_pin_folios()
-        https://git.kernel.org/mm/core/c/b22999fa
-
--- 
-Cheers,
-
-David
-
+diff --git a/fs/netfs/write_collect.c b/fs/netfs/write_collect.c
+index 6e8ea53..efad395 100644
+--- a/fs/netfs/write_collect.c
++++ b/fs/netfs/write_collect.c
+@@ -230,7 +230,8 @@ static void netfs_collect_write_results(struct netfs_io_request *wreq)
+ 	trace_netfs_rreq(wreq, netfs_rreq_trace_collect);
+ 
+ reassess_streams:
+-	issued_to = atomic64_read(&wreq->issued_to);
++	/* Order reading the issued_to point before reading the queue it refers to. */
++	issued_to = atomic64_read_acquire(&wreq->issued_to);
+ 	smp_rmb();
+ 	collected_to = ULLONG_MAX;
+ 	if (wreq->origin == NETFS_WRITEBACK ||
+diff --git a/fs/netfs/write_issue.c b/fs/netfs/write_issue.c
+index f233641..f00f1f4 100644
+--- a/fs/netfs/write_issue.c
++++ b/fs/netfs/write_issue.c
+@@ -505,7 +505,7 @@ static int netfs_write_folio(struct netfs_io_request *wreq,
+ 			iter_off = stream->submit_off;
+ 		}
+ 
+-		atomic64_set(&wreq->issued_to, fpos + stream->submit_off);
++		atomic64_set_release(&wreq->issued_to, fpos + stream->submit_off);
+ 		stream->submit_extendable_to = fsize - stream->submit_off;
+ 		part = netfs_advance_write(wreq, stream, fpos + stream->submit_off,
+ 					   stream->submit_len, to_eof);
+@@ -520,7 +520,7 @@ static int netfs_write_folio(struct netfs_io_request *wreq,
+ 
+ 	if (fsize > iter_off)
+ 		rolling_buffer_advance(&wreq->buffer, fsize - iter_off);
+-	atomic64_set(&wreq->issued_to, fpos + fsize);
++	atomic64_set_release(&wreq->issued_to, fpos + fsize);
+ 
+ 	if (!debug)
+ 		kdebug("R=%x: No submit", wreq->debug_id);
+@@ -721,7 +721,7 @@ static int netfs_write_folio_single(struct netfs_io_request *wreq,
+ 			iter_off = stream->submit_off;
+ 		}
+ 
+-		atomic64_set(&wreq->issued_to, fpos + stream->submit_off);
++		atomic64_set_release(&wreq->issued_to, fpos + stream->submit_off);
+ 		stream->submit_extendable_to = fsize - stream->submit_off;
+ 		part = netfs_advance_write(wreq, stream, fpos + stream->submit_off,
+ 					   stream->submit_len, to_eof);
+@@ -737,7 +737,7 @@ static int netfs_write_folio_single(struct netfs_io_request *wreq,
+ 	wreq->buffer.iter.iov_offset = 0;
+ 	if (fsize > iter_off)
+ 		rolling_buffer_advance(&wreq->buffer, fsize - iter_off);
+-	atomic64_set(&wreq->issued_to, fpos + fsize);
++	atomic64_set_release(&wreq->issued_to, fpos + fsize);
+ 
+ 	if (!no_debug)
+ 		kdebug("R=%x: No submit", wreq->debug_id);
