@@ -1,96 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458852;
-	b=31cxMhScnE/jrNsA4Fw09e3TviFedHVBx1TaxQ3zdQptnYFfhnTHZAiicpkwgo5Wrt0m
-	 5kjzplJAxJAsbOsigLPcknn7r6azptVZZ4zndvDcO7l3shwxtekckF8LtXNlKYhnnI7jA
-	 N238JCke+Rpz8/6ZYn4pokZoJkiK0aS0pcr/I0D5hidm+17kLwygbEQOlNv1k2aGlAWjG
-	 ukc2n5Hoo/00kzziY3SV0X+afkqfad/UwFubh+ajqXHvnHRggjvMvB928pKSoa0lpHtlP
-	 BVXFlo1bYXKPaBSIANjBFn6QdrVFF5Mc4DskVhYDkp/JOOfJxDzoV5am736OJsqp6VQ==
+	t=1796458855;
+	b=fH9xBhl+hYk9Cm/booHwP5zXRvOz4p65iR3E0lYN7sekbvrOi0lM5Dgw967istK/C/3q
+	 7W6G260ISEPADYe8DVTF8DI1agb3cR4YSs9uwrjWh4xTHl7LOH6EbKVWuO6k2pqbo44/a
+	 EVQA74oDqs5WhoeGCvhzltYGpERkg8A3ei3r4U12MgjKeF92MVSuQlDZrJ3MrIZKInfjD
+	 FBJl+5nhH+ODQv/l5lR9pjTPdHjOU+Gft/KlFlAEoA43Qbv9+R+sbo6cil9Kx2YggjrTC
+	 MbOzWovU9G5VkfqQxTxUABsFOkrWGEIb/HQ21hxj/RSCIyiKQNj05RFe8Vi5jAtSwuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458852;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+3a1Sm5EfpTaV/o+XxliloUUqY55LULz/L1lDtjuS5I=;
-	b=RzgKJuqpD2Ghw6cQPkRUHgS5U8DU7TB1hj91a+p8FHzHGC17jyvgoa0EFKPRv3+rrzth
-	 +wBkKw6yQ3yStAXEJQotjiwtVokybogjlCpvksBmfgcJU9gLJhiJn1CQ+RrZo8qph+jPn
-	 riMsZ4YYNsui6WtygQt/kXPXIFRhbSm7sx9qd+EYkaL7Ksp1ROobuSTDYVRfxOZ0f0m1r
-	 +y7+bqBAgH/CaJy5MS9G+6V7zNOATIvLKSpqQ9+hH1ZsXV7vQAwZ3SOioJtkCIpQctLBP
-	 PP/K7L1adks4ToCKoTY5+uJPQbGDWQPDxVxLWLXUk9BhHhtAqfanPn7KVmEbxSnFB7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458855;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cVyCVdfYZ5cP/qTaeRz9GEkiOKYgh+tzK5/OQDDU4qM=;
+	b=vulhiwaJt1HLbvxiwfh9a6tty/T8ELdxyqQ6yTvvtUp93UB0cCcYronWn6t433PyGIuc
+	 7zXn4RXPslflRkT2zRMZnHJrP/wJN6X2u9gMG1e53SxZUE6YtGq4YkqtJMNXmXNwUEaSK
+	 J+gvGv0vxpFXByuDuTXdqvyO4osMHkzpE5+rc9Eks6NlXkG/EgJxaKkQmhtSQC2vguykk
+	 UBWUjWECpAbzfXPmGuWQx7ghRMER8fll0j7LDhU/y0zymB/rhVJ+dKTSScFNyaOSIG8ps
+	 eOwharoer3Vm/Gs+rE5872dg4NN1wHuJIuHnx3OuzuOhU9pJDrDVepzaEtHMqlGaatA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VrKztU3A;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=HG0sJbTq;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="do2OhJO/";
+	arc=none smtp.remote-ip=125.209.209.22
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EAF606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:20:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2EAF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53D34606A680
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:20:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53D34606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VrKztU3A
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38190551625so2064783eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:20:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796458851; x=1797063651; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+3a1Sm5EfpTaV/o+XxliloUUqY55LULz/L1lDtjuS5I=;
-        b=VrKztU3ADiTWqLxiRY02fIqdmwNUz3ghsGefY/4Wr2XZBAtDbrBMYtMuE78wcbRa9X
-         yrQRcw4vraDRiQ1XEA8zIMXo3wIAgF4xZRnHoLCJBASH220N53rMbuhL4q9hHdute87q
-         CM8fKseUii4SXyHusMvZaBGyU3FQwt6e7CuIGJE2UfHriu+yQYfO7iyYgrNQhDnOfS/+
-         5b0z3ZXZXvZyVQmdBWgEO9R2rEOJVbOnfRsBglH9i6b4paOo7lIb7ivOIqqJ72wu9s4Y
-         Jf+wVQWI5KSvCokRcYlcwO7Lw1mr+8PsBVPnKetgUWzZv3q4cBplQfEcgAFG6k1dn9iV
-         XhNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796458851; x=1797063651;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+3a1Sm5EfpTaV/o+XxliloUUqY55LULz/L1lDtjuS5I=;
-        b=tRPI92Vife/J9ZSX9orlkD1fis+Ibh0PABe/qYQ6uxapE5jA2DkwPMl7n7xqtBFGQF
-         WHQxfY1+VqV/qG66iGPTD7t1lHdbQXj/R/YwIkO6SAmbT6++Utj7ueOFwTmqYxNAbNf2
-         Fhseq0d7Cy3vcMHVBGEeemDOxrJCQERLYxdxs4niY/24sHRMma1HMUlqaHC5C3a3Make
-         ePEIzMb60RV583RZ14+eAW2Y2xjTuh67GWTFsunruAj/Aa4zXQ2GWpuNvX85vqma2cB5
-         1DNj1+OKrAoaoL0vvF6MDOD7j3RdA/HJoKxFlnWTANLWvoyVESIawPEcsd5La0XpTQpk
-         fWSw==
-X-Forwarded-Encrypted: i=1; AL+hErFcubB2wrZ3hXMGRJznp3lMzAgBuldb3FrYGBaCRt+NCnwpoE1NToFGjDhJtXhK8xJhohV25iF9vE8K+rA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUM/IRM1zjqXHCuggit8ruf+EfQeORzlJS7YQAO2fxNqflMg6X
-	ldQhZqb8DPciX5bz1cq08EGXTLMVtVbKEPTv+sN8LCw52LpIhCuxeApp
-X-Gm-Gg: AZFdTZda2DVZQ9QVl0FprpYwu3AGL57C5U0pl5AIJLzNdZ41AGHR8+GUAckIBxYPP8N
-	Ohc95OGPkF1kscK7g6YVUylA7yvHqBTo2/0RIFaf6685kO3N0zeGusEkJ/GTiGuZYGhtau1K0eT
-	cRbF/b1pZsjW5/G72XeWUK949KRycorA23iqqURysvXcOhFVkVxvegPUuvwLlwkVfwe4/8ryjhS
-	NkOZ+MysUd84XU4x1xt4nfgMLfNPHaSHG+NrChy58LgAygpNb+Hv4+VkC5ZtZJuSieERSHhfbA3
-	DaT2nXvbe0+MFL4JF/hpaGAhINtd7N7MJErGkZzbwZMe15JEkdqJAtNVNv2K1VrMMsR8jSKRuyI
-	zu24f8knGOv6qcYio8WdIXUk+iE/kEbxXDH8IWs6dpG5sRmU42oCw1N4CkmygGofbhFOcf1gY5f
-	IuGMyAfm98TRvpXo/H+SA7NlfeKg1efxSWP2UpdY7l5qngv6lC9hWjdooKhCBuuzfO/MBZe6jMQ
-	aBRRtI2vFzm7C5k3warNj8eeMDSlXP5/H2WWTsQY3zNBYCOzsib6LiknLw3VglXkRSRWuCbZS4d
-	8CAfYnrQcdLTR4Cp3ompHn+vZ2feGEi2rxkld6dgeky3bmMZDrkvE+TDvkWBUwXz2sc=
-X-Received: by 2002:a05:7301:d806:b0:386:e571:4bb4 with SMTP id 5a478bee46e88-3875215ef99mr4240010eec.13.1796458850918;
-        Sat, 05 Dec 2026 00:20:50 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm16340708eec.26.2026.12.05.00.20.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:20:50 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=HG0sJbTq;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=do2OhJO/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796458852;
+	bh=BSFlyficx44w6s1g1kRKwKEO+bie3AOvbriYMoDaMwg=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=HG0sJbTqXihJt8k8ypIiMg+Yfdr12dW47PopwciAZxHT8WPrAfSpZ1Z6c+yRLXhvy
+	 hPZaEM44aZmZBX3fZtZdzsJzzsxdZaHUofsQYP0R2aeuZPc2MCqbFoBcvaZH3QlU98
+	 Zwmar3VHabW3da7pRqjwMB+MMntxwi6aOS9/wB2sIfJd+cDcjYA5S5uauQoqLTnaMk
+	 CTPn8tHn9bcgeg6zPff0A59wRcE1DRG8lvNhdQZU443D9ZBoMGC4jhsCogV0oH9lI7
+	 Yx7fHoo/n8y/dlXXoSIavrEUTePMCrHIZZIsO37wEp5qgishdrKo3yMw0tm+HOCgrA
+	 rWBDvCgQzL7Zw==
+Received: from kr1-hmac-real-3 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id RcffyrpxQwu2Lmgao0whvA
+  for <linux-kernel@vger.kernel.org>;
+  Sat, 05 Dec 2026 08:20:52 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796458852; bh=BSFlyficx44w6s1g1kRKwKEO+bie3AOvbriYMoDaMwg=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=do2OhJO/ROL4zqhIjOzJuTuXCKKT9Tgf1jOeNwYQfmD0TejTzhrw/nwx3H/5k6vSR
+	 m0wtdF0VUf1lt6+q+rYL8qWTBzEU2yzozk99oTmAWKYeQpotJ0/MLbzq7iWtCYiX4k
+	 ArSdSQS1CPAI+l/XxIhREORDOhArYLq1CT1tUy5oWZD4fhewRorSpJUSn/lMCuCPN/
+	 LYrlfVIctzOM9wHQsSlyrqiYwVNgAX25K7T6Z3sBceKo0Mdo5qkY9AbzbzG0lVN4Dh
+	 HE602kwRALvYvPmLSiCZI0dfzjntUUMlq0i294MsjuHuZLIhnxFHF5lQVaihTWtfg1
+	 6bnhdKnduukgA==
+X-Session-ID: PBbWOdcoS4q2Y1Oof6QOgA
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: eqKZFAMlFqJZ+HmwFxtr+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id PBbWOdcoS4q2Y1Oof6QOgA
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 05 Dec 2026 08:20:51 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>,
 	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: Re: [PATCH 1/4] tty: hvsi: fix stack overread in hvsi_version_respond()
-Date: Sat,  5 Dec 2026 00:20:46 -0800
-Message-Id: <20261205082046.2596854-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <sashiko-outbox-251156@kernel.org>
-References: <20261205063536.2519566-1-praneethb2002@gmail.com> <20261205063536.2519566-2-praneethb2002@gmail.com> <sashiko-outbox-251156@kernel.org>
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH v2] tracing: check field variable references before removing histograms
+Date: Sat,  5 Dec 2026 17:20:51 +0900
+Message-ID: <179637501341.1425433.12285501811447803361@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,13 +90,192 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 05 Dec 2026 06:53:13 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Should this be fixed in hvc_put_chars() instead of working around it in
-> hvsi_version_respond() alone?
+A field variable creates an auxiliary source histogram owned by its target
+histogram.  Another histogram can reference a variable in that auxiliary
+histogram.  Removing the target checks only references to the target's own
+variables, then proceeds even though removal of the auxiliary histogram is
+busy.  Unregistering the target's field variable histogram consequently
+warns and leaves a stale variable registration.
 
-Yes. hvsi_query(), hvsi_set_mctrl(), hvsi_close_protocol(), the
-hvsi_lib packets and hvc_poll_put_char() all pass less than 16 bytes.
-Please drop this patch. I will send a powerpc patch instead, which copies
-count bytes into a zeroed local buffer in hvc_put_chars():
-"powerpc/pseries/hvconsole: Do not read past count in hvc_put_chars()".
+Keep the auxiliary histogram pointer with each field variable histogram.
+Before single-trigger or file-wide removal, check its variables for
+external references while excluding the complete removal set: the target
+and all of its auxiliary histograms.  Remove the auxiliary histograms in
+reverse creation order so sibling dependencies disappear first.
+
+Fixes: 02205a6752f2 ("tracing: Add support for 'field variables'")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v2:
+- Exclude the target and all of its auxiliary histograms from reference
+  checks, then tear the auxiliary set down in reverse order. This addresses
+  the sibling-auxiliary case in the Sashiko AI review:
+  https://lore.kernel.org/all/sashiko-outbox-249148@kernel.org/
+
+v1: https://lore.kernel.org/all/179634936693.931432.2335780990204797817@skku.edu/
+
+This issue was found by an LLM-guided test generator used in our research prototype.
+A reproducer is available on request.
+
+ kernel/trace/trace_events_hist.c | 61 ++++++++++++++++++++++++++------
+ 1 file changed, 51 insertions(+), 10 deletions(-)
+
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index 7f5ec9ff19e5..a5fc58736a48 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -558,6 +558,7 @@ struct field_var {
+ 
+ struct field_var_hist {
+ 	struct trace_event_file		*file;
++	struct hist_trigger_data	*hist_data;
+ 	char				*cmd;
+ };
+ 
+@@ -962,10 +963,27 @@ static struct hist_field *find_var_ref(struct hist_trigger_data *hist_data,
+ 	return NULL;
+ }
+ 
++static bool field_var_hist_is_owned_by(struct hist_trigger_data *hist_data,
++				       struct hist_trigger_data *owner)
++{
++	unsigned int i;
++
++	if (!owner)
++		return false;
++
++	for (i = 0; i < owner->n_field_var_hists; i++) {
++		if (owner->field_var_hists[i]->hist_data == hist_data)
++			return true;
++	}
++
++	return false;
++}
++
+ /**
+  * find_any_var_ref - Check if there is a reference to a given trigger variable
+  * @hist_data: The hist trigger
+  * @var_idx: The trigger variable identifier
++ * @exclude: A target trigger whose complete removal set should be ignored
+  *
+  * Check to see whether the given variable is currently referenced by
+  * any other trigger.
+@@ -977,14 +995,17 @@ static struct hist_field *find_var_ref(struct hist_trigger_data *hist_data,
+  * Return: The VAR_REF field referencing the variable if so, NULL if not
+  */
+ static struct hist_field *find_any_var_ref(struct hist_trigger_data *hist_data,
+-					   unsigned int var_idx)
++					   unsigned int var_idx,
++					   struct hist_trigger_data *exclude)
+ {
+ 	struct trace_array *tr = hist_data->event_file->tr;
+ 	struct hist_field *found = NULL;
+ 	struct hist_var_data *var_data;
+ 
+ 	list_for_each_entry(var_data, &tr->hist_vars, list) {
+-		if (var_data->hist_data == hist_data)
++		if (var_data->hist_data == hist_data ||
++		    var_data->hist_data == exclude ||
++		    field_var_hist_is_owned_by(var_data->hist_data, exclude))
+ 			continue;
+ 		found = find_var_ref(var_data->hist_data, hist_data, var_idx);
+ 		if (found)
+@@ -997,6 +1018,7 @@ static struct hist_field *find_any_var_ref(struct hist_trigger_data *hist_data,
+ /**
+  * check_var_refs - Check if there is a reference to any of trigger's variables
+  * @hist_data: The hist trigger
++ * @exclude: An additional trigger to ignore
+  *
+  * A trigger can define one or more variables.  If any one of them is
+  * currently referenced by any other trigger, this function will
+@@ -1007,7 +1029,8 @@ static struct hist_field *find_any_var_ref(struct hist_trigger_data *hist_data,
+  *
+  * Return: True if there is a reference to any of trigger's variables
+  */
+-static bool check_var_refs(struct hist_trigger_data *hist_data)
++static bool check_var_refs(struct hist_trigger_data *hist_data,
++			   struct hist_trigger_data *exclude)
+ {
+ 	struct hist_field *field;
+ 	bool found = false;
+@@ -1016,7 +1039,7 @@ static bool check_var_refs(struct hist_trigger_data *hist_data)
+ 	for_each_hist_field(i, hist_data) {
+ 		field = hist_data->fields[i];
+ 		if (field && field->flags & HIST_FIELD_FL_VAR) {
+-			if (find_any_var_ref(hist_data, field->var.idx)) {
++			if (find_any_var_ref(hist_data, field->var.idx, exclude)) {
+ 				found = true;
+ 				break;
+ 			}
+@@ -1026,6 +1049,21 @@ static bool check_var_refs(struct hist_trigger_data *hist_data)
+ 	return found;
+ }
+ 
++static bool check_field_var_refs(struct hist_trigger_data *hist_data)
++{
++	unsigned int i;
++
++	for (i = 0; i < hist_data->n_field_var_hists; i++) {
++		if (!hist_data->field_var_hists[i]->hist_data)
++			continue;
++		if (check_var_refs(hist_data->field_var_hists[i]->hist_data,
++				   hist_data))
++			return true;
++	}
++
++	return false;
++}
++
+ static struct hist_var_data *find_hist_vars(struct hist_trigger_data *hist_data)
+ {
+ 	struct trace_array *tr = hist_data->event_file->tr;
+@@ -1114,7 +1152,7 @@ static void remove_hist_vars(struct hist_trigger_data *hist_data)
+ 	if (!var_data)
+ 		return;
+ 
+-	if (WARN_ON(check_var_refs(hist_data)))
++	if (WARN_ON(check_var_refs(hist_data, NULL)))
+ 		return;
+ 
+ 	list_del(&var_data->list);
+@@ -3160,6 +3198,7 @@ create_field_var_hist(struct hist_trigger_data *target_hist_data,
+ 		hist_err(tr, HIST_ERR_SYNTH_VAR_NOT_FOUND, errpos(field_name));
+ 		return ERR_PTR(-EINVAL);
+ 	}
++	var_hist->hist_data = event_var->var.hist_data;
+ 
+ 	return event_var;
+ }
+@@ -6374,9 +6413,9 @@ static void unregister_field_var_hists(struct hist_trigger_data *hist_data)
+ 	char *cmd;
+ 	int ret;
+ 
+-	for (i = 0; i < hist_data->n_field_var_hists; i++) {
+-		file = hist_data->field_var_hists[i]->file;
+-		cmd = hist_data->field_var_hists[i]->cmd;
++	for (i = hist_data->n_field_var_hists; i > 0; i--) {
++		file = hist_data->field_var_hists[i - 1]->file;
++		cmd = hist_data->field_var_hists[i - 1]->cmd;
+ 		ret = event_hist_trigger_parse(&trigger_hist_cmd, file,
+ 					       "!hist", "hist", cmd);
+ 		WARN_ON_ONCE(ret < 0);
+@@ -6760,7 +6799,8 @@ static bool hist_trigger_check_refs(struct event_trigger_data *data,
+ 			if (!hist_trigger_match(data, test, named_data, false))
+ 				continue;
+ 			hist_data = test->private_data;
+-			if (check_var_refs(hist_data))
++			if (check_var_refs(hist_data, NULL) ||
++			    check_field_var_refs(hist_data))
+ 				return true;
+ 			break;
+ 		}
+@@ -6823,7 +6863,8 @@ static bool hist_file_check_refs(struct trace_event_file *file)
+ 	list_for_each_entry(test, &file->triggers, list) {
+ 		if (test->cmd_ops->trigger_type == ETT_EVENT_HIST) {
+ 			hist_data = test->private_data;
+-			if (check_var_refs(hist_data))
++			if (check_var_refs(hist_data, NULL) ||
++			    check_field_var_refs(hist_data))
+ 				return true;
+ 		}
+ 	}
