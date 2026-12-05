@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481398;
-	b=hJwvKIyB5/esZuYh71Fa1QPPPHUzX3hGpbyaZF8uJg4QNsZffb0LDJX5BxvM8Ki99dsP
-	 uvXhkVi0cZIktQICfpmGMHuWlQnjFMcE3N5JUc4wTpIYPq90vtHQBW/cluvWF4kkXIcZe
-	 l71xXcocL+XgdaEwrOzK3y4GUrVE9w+OR8km9AieUsreJbOzQHi3ZOd8t2DmfVi6ooQex
-	 BLfxcKamBXplBK4TmPX9lyUHN14aIZZVBVOfz3Q7d4u/BxML8Fdj/3cwDzyLjkE8qu2Q8
-	 ukqAyddzB0Vs+p9tv/6DOwApqUVDZ4m2boFBWIBohn+B8Ew++Ag5PVrZ2dQMnUPU36g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481398;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Pp705/ipg9wVJsGN34t3baGUCVVe9OSr0b8HFkvM1EU=;
-	b=CxB307nAlHuVX+0ybBKIIdnHh9D1GQiQMnBeEUngRSxoEEOwAX+BrMBcRMUtnlmgt9o1
-	 l7LbLkeflUz0qP+paIR43d4fnABsSlrczBgIKoGXSHEkBUGN2Eg+AgAfT1COdE36DPBsG
-	 3vAuGX+/YUz3OvD9l7Jm4ioa+V7fq0OD1HYBlvv8qy1hGIlDFr28sd/Wrk6xxKvkYDREZ
-	 6XpLF4yeft3ZpQsnS8Z31VtKUeFesEi0PLT6yX+ZvkwtWX1VoBgckcguv+QYDZxT2XCkv
-	 mj8+or6oC/COMrr4MMArqCijcoZvKql01P8eVa8t9jYuIq2G9+iKbP7OSrco9HUsF6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LmhsYef3;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796481424;
+	b=d09m8fnHFBMIQQJkKW+imHkixftweFPiDvTvuhu1Z67Q/aIqjaqoK5STcqN5sjfPjdAz
+	 1A4Tregh6Q/fzziQb2qmz8PmpA1xB6uXJuKbJ3jynGqbzVwoU3bSmLcJAyjjbszBwYOiA
+	 9TSRupsGjW7nsfanpc8bMea+7Nwblcs90ZUzwMWCndDg9d5e1RIh7G9ZYh14TK6QuxP5z
+	 AXflO/rwSIak91kywusgDpHIccMavyeB5wnIshMOKRoG2zk76/p8u6jw8GZQKpa6rRib2
+	 T2MFBJDIcWbGS/mccVibgoWwGVPvQkbmNE34zUXvDAlQopemVoF9EmKeJMnPt/vygEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481424;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pbEXJqcc/3JLNU4FoN/sdurb7BBEifZpqQY9G4YAKJQ=;
+	b=5TQPG7M92+kHpZFsAg+KSqkvgfevvKE/54s9P8M8sgThjZg5RMKKGTUZVS8p2+qTZPqm
+	 f2Zosbid/ML/ubUi3J1/lgXdjdC0ilmVONj+9jHNjrcKha4hgIbajh/ImQDyw56g+d5Uo
+	 4orMDh2NAup9TxYEc3cxwhsDQLguUvt954yBwTIj/HOFTtetIqZXhPTTUU659C5wKZkxw
+	 A5yWKliteJODOOEDpjQnv8qab2Nk6xK6dW5F8C8l4MKZsv3j+1PtdqmZIQKPEOfSIAVRV
+	 14LdcV5KiQJCPt4aVbUYm+oh/cX8ceTT6sMncU2yH9Vbxf5ICS1GSX8azVflgXHCyxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W79MBp2W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EF9606A322;
+	Sat,  5 Dec 2026 14:37:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W79MBp2W
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796481424;
+	b=ZLVYjcYLN2JjuekUru4Ms4lls+jLhmccyT4WBjBEPOgpt2Y5YM7d9BkoBI7ZR2L+Kf8d
+	 FihwmXKcZmByT9RQVevX0Ff23ed3jZKFyYTFvadGyWsCZGLBPEga+WCCzhAWIkdHdNtpp
+	 rqKEQYECa7AJ6zhlcOUDFNoSUWeMBnmbj+8NN0mGkB/1GbtYzihF73vnrN6DK6UQfiRiC
+	 40pvT25KP2UQq32t8KdQJOsRL8ihmGRJmRWWsHOu1ZxgMBe6FhNEMoUF7c1Z4uzS1op+p
+	 7xYmmUCi1DX68eltsDWiLbbmQXqvGVF9lKN/VMNx4wmVuKyf9ZBBkm+8+BCA76bqAPw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796481424;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pbEXJqcc/3JLNU4FoN/sdurb7BBEifZpqQY9G4YAKJQ=;
+	b=u5M7gEtaXNdGrFq5JhmN+0UdvglskV6ni8lbGpgrLMvJqkoPVa5pjSWLGnCR+eI7ltQJ
+	 k6dD3zz6rsdBcHUvOkgaUfJTaamwc47ObsNM+w0UWLuVtsWiwMDgs9pu0YiytDOdg43iD
+	 LYlYVB+IoxZrhdolMG6+icim3VDy+lNhc/DfcEx6rbtoOHphHtC7hUsTpvfSdlzqi4hK2
+	 nssvzxYu92J4TBlsfy20AwIN5sicXM2Ghm0LYW0p9mPtrctlOZ7Ah2RHMvr6qAo5hN0qz
+	 kKvyRKwgjuWdJqZdxyi0LE1q7NdCDB39F2DinKX+j5fdb5R1JfCP996lqUiMUb9y7og==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8447C606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8447C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LmhsYef3
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dee593f18so1977571f8f.3
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 06:36:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796481396; x=1797086196; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Pp705/ipg9wVJsGN34t3baGUCVVe9OSr0b8HFkvM1EU=;
-        b=LmhsYef3fXmGQpYjvnt3T3e3REiWcfsZR1gmLCfCmC2jPLHOHA5n0pgVc+Ub7k1IaP
-         K8Ka8K7KSz+9mreYRh9HNjdLMUvRxbh1/LNrB5nYRj1IuktTZkN2zgwpIMpFXlY3qrcP
-         PpnDX4ZqS+FJfEY8r177hvD6daOqqfv2uNPWKjQd1rjkS0bnF9VI4219Nv2Xx3/KDxNK
-         o8T5iyCrBanvkdwcamDJUFzLNo5maKYKJRtU+FMUSJFvuDVtFteJpsbY02zrDxthX0ie
-         WT2L7+rAYgUTvcb8KQQynkwlq6zwnj8Mc3QyLaMvjCw60bMf9Ijk1W9Fv3nYRQyuu56y
-         91KQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796481396; x=1797086196;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Pp705/ipg9wVJsGN34t3baGUCVVe9OSr0b8HFkvM1EU=;
-        b=GqfiLb6CkyAZjfYocPLV76QWvQ8PxyoGMXHpgeybDsIsYsh1flqK/ikqg5uxmZTN2N
-         R0q3JXODT2I1fkcZ6PBcxLjL3yT5Rdb3ldq72GagoUsBol7tGwoyT0Z7hRuWLnL6SObo
-         HLnVdvko1FlM1FZ1WIW35aTkgNeNE/8pcuiwgDsddxmT4CDfjQZIM/4ZC+C+Kzy/ZztT
-         RzjNprO797l7PQP0jpmGTP9EGdzrcK2hqKmOkIX1yhKvtpGkviDBc0MklXTOF+eQECFM
-         FnAE9CsGzzaiwSVY4HIamvBN7+ZQEzBxDx2D/IuAcVQcQE+CGl8N0g+TPnxrXgYO0D1H
-         N0Yg==
-X-Forwarded-Encrypted: i=1; AL+hErF6IX9C0PzHTLfuM/aGcgZgVDEGLaTQPLnOOA3mWkWUaNVyUfpgXMUF9YvONnW/huhLSv7S7zH3P9TsRYY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFC/NRn6W9dowOonI/gQ43R6U8u1fdPcKfeWgFYppCk0ouYiY25
-	Db9S/ifud+yTeoKxt46qO16HCVdRaPpY5kL28dwFx/TDtL85jKIEbZcvCF35BFezGQ8=
-X-Gm-Gg: AZFdTZefcXVeLdf/uZ8bdeMI/Iy91z0Egc+ci8xbM5oAArQSIjZGmD3i3xuFnn7SXRd
-	l6yNQBDBbjiAZrsy3Mqy7g5G9RE+FAEkwy08uYPQUGpJt+zCgolk16J1dkTltgNOEVhuQwQsDjy
-	QgCidA6+6qvKeVrspyVfQRpKVmBSX0D6fvt+rOJQzAPvgf8HxofSMnDW3IiK+wlIsbMvHsq9ncc
-	RcW3aWAlsOIzDkL12OucoTE+tdiIcUEkRAyd1niviZiNVyyh2y7bowdXElo9l3fWlheXP2wXuPi
-	pACQqAQ887Yucv4mojpOJp8T36etA0XujM++DaaQRCyYVnjpuS0c2tTqM2M7yaFXUwxYRaM4BrV
-	v5fWd7m54Hp6XgnUkrj6dc7FN+iCgUoVPnEPrpO4UgPSz6/FfgGsPAiGR/fqu3196uGOvx8rZCQ
-	5Xs3/iaSUcQ22/lh3z1qVarIRrOBmWVYwPfYr+tiG/PaCyj61b7fl3qkMjT4Fh8SeINUf7utewt
-	9Fv6eD9EuSCxUmKHfr3o7iwckvgzAnolPuBiGem6eX+lcrZRyUb8Zm06WpiJmCw0m1o5c9gxYt3
-	bCpuOSNckh+14sYzVUQAQ8I3OsAgHBzV5G/UhF+KmfNQeUotpLCqYKvJ
-X-Received: by 2002:adf:e001:0:20b0:48d:fd4d:7fbf with SMTP id ffacd0b85a97d-4d1e291e15emr7444778f8f.4.1796481395864;
-        Sat, 05 Dec 2026 06:36:35 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d17426821asm11167191f8f.45.2026.12.05.06.36.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:36:35 -0800 (PST)
-Date: Sat, 5 Dec 2026 15:36:31 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Nicolas Schier <n.schier@fritz.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Greg Ungerer <gerg@uclinux.org>, Sam Ravnborg <sam@ravnborg.org>, 
-	Nathan Chancellor <nathan@kernel.org>, linux-m68k@lists.linux-m68k.org, linux-kbuild@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kbuild: m68k: Use target specific temporary files
-Message-ID: <axQhC5QzPXYJPSnf@monoceros>
-References: <20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 734EB1F00A07;
+	Sat,  5 Dec 2026 14:37:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796481424;
+	bh=pbEXJqcc/3JLNU4FoN/sdurb7BBEifZpqQY9G4YAKJQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=W79MBp2W6QDv9Vm9NfbDa3yAeZVEHl4Ii7/spG1NEp/8AIhxEq8w24R6iuYqtVirX
+	 MAczIzsAKqDLNOD0WEiA3fC9zBnViTm+E5DiPDv4nEVtkeOZMv+RPmqE5XmptU5JQr
+	 7pP8ku1QyXyqiKrn3q78TUT2lV3HIDaRIsplkiQK3YV0Luq79c2uAhEfuxCGFV5G5F
+	 jm+Zcxgxy4wfeFme8j/q145Mg1CRTueGaH+zzrU+qdHYq5owHNQreFQGZ42I29NTUT
+	 Pde15qBHRilZgiS46+9WySog9AJlB4dGINMAw8PkyS2ifYpkwesZbDFzGFi4UY+wh8
+	 W/YCLS1T0eIzg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F1C0650367;
+	Sat,  5 Dec 2026 14:37:02 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 17:37:00 +0300
+Subject: [PATCH net-next v6 1/3] dt-bindings: net: Add Cortina CS7542 MDIO
+ controller
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,56 +83,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="2vxsqkjdkndiazja"
-Content-Disposition: inline
-In-Reply-To: <20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-b4-cs7542-mdio-v6-1-228e312ff14b@gmail.com>
+References: <20261205-b4-cs7542-mdio-v6-0-228e312ff14b@gmail.com>
+In-Reply-To: <20261205-b4-cs7542-mdio-v6-0-228e312ff14b@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+ Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew+netdev@lunn.ch>
+Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796481420; l=1973;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=QLrm78Z0PVUT/vIxSsks5Z1O3GI9iOuX/g+cjSnnEJY=;
+ b=FAUt7B4ubsqIqK7tdHY94Thk6b5FfIUS38GOrJsgHTODXIb0mVSj2XRJw8/hi+4LMRl+ijA8S
+ KyXNikRfNHVBKwJLX0Ipb0IuaNZYzYUxlfUADePcaRltSw00LWokp/2
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
+
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+
+Describe the Clause 22 controller, its MDC prescaler and the devices
+on its management bus. The driver preserves firmware-assigned MDC,
+so exclude the common clock-frequency property.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/all/179644615714.3146.7992850630581806957@kernel.org/
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ .../bindings/net/cortina,cs7542-mdio.yaml          | 55 ++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
+new file mode 100644
+index 000000000..a20d10a5c
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
+@@ -0,0 +1,55 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/cortina,cs7542-mdio.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 MDIO controller
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  Clause 22 MDIO controller with a programmable 16-bit MDC prescaler.
++  Firmware configures the prescaler before the operating system starts.
++
++allOf:
++  - $ref: mdio.yaml#
++
++properties:
++  compatible:
++    const: cortina,cs7542-mdio
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: APB input clock
++
++  clock-frequency: false
++
++  suppress-preamble: false
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - "#address-cells"
++  - "#size-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    mdio@f00700a0 {
++        compatible = "cortina,cs7542-mdio";
++        reg = <0xf00700a0 0x14>;
++        clocks = <&apb_clk>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        ethernet-phy@0 {
++            reg = <0>;
++        };
++    };
+
+-- 
+2.53.0
 
 
---2vxsqkjdkndiazja
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] kbuild: m68k: Use target specific temporary files
-MIME-Version: 1.0
-
-Hello Nicolas,
-
-On Fri, Dec 04, 2026 at 04:59:50PM +0100, Nicolas Schier wrote:
-> Use target specific temporary files in possibly concurrently run
-> targets vmlinux.gz and vmlinux.bz2 to prevent mangling and build
-> breakage.
->=20
-> A later beautification may provide a central cmd_strip macro in
-> scripts/Makefile.lib and use that combined with cmd_gzip or cmd_bzip2
-> here.
->=20
-> Fixes: 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles")
-> Reported-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
-> Closes: https://lore.kernel.org/r/axLT1tUkIwtwx4W7@monoceros
-> Signed-off-by: Nicolas Schier <n.schier@fritz.com>
-
-Yes, that looks very likely to be the fix for the issue I saw. Thanks
-for acting on it!
-
-Reviewed-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
-
-Best regards
-Uwe
-
---2vxsqkjdkndiazja
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsUIW0ACgkQj4D7WH0S
-/k57tQgAhNBhx6cbU2UHNR2NnUsiQBFWdjlzfhJK6ssMyg02M/L26qOehWhOsTxB
-QDHtAH1u5KBT+gziNyCTOaOlkw7OPVVGjkk0MjIVKYYXpGGPcz8HeWCBAAM1F30m
-oDmeLcs41GhZWVQrw5XVZpUc486dh09I8yCCad++1rPr2a0fUgRKCPzL3Dmx+19j
-H1MKPFXPoN3Iv4YjNslk6Y0glALJs+Q7XJEowrtDw3qXAI13cY5RPRW0O3/GTJig
-4yR0TFACliQGDEnZ4iD/sYdlTsusANWciWTyTWtIdvRAnNRCXx/xwLWoSZoYECTd
-2BC4NIr+QbzZmuHJ976ZUx5AQ52ULw==
-=SsPp
------END PGP SIGNATURE-----
-
---2vxsqkjdkndiazja--
