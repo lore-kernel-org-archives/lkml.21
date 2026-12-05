@@ -1,47 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796440793;
-	b=MtRmkJb7uUY/HpWpeTH+pwqr4JX4B7anhsk4FhwBwIr5dYQ2307SUTc4VQ4baXMhY8As
-	 tJjPVRF01umYNYmfJjqmb5r530hX+MekRJ/SnHdqHzxLo4MA4dg+LfULMDjUKJCZdRMjS
-	 T6qygpsIV46Y86Q0sj6id6J2Xyp5JR1wrAxYXHSlVwxzO6lUyCBb/SqGjaBVw0ScXKB2F
-	 zkSLgoYyn/DgvTcMQQOE4hONtnHnUlqLi+jCINeG+Hg2ieIxhlMz7QPSW+W9ysmclG4Lw
-	 VSKz8i8Z8PR3h2i8aBQusgoDoIF7ldJb7AeDAyPviFhF08+jXHmTUlYbxE0keu+8HaA==
+	t=1796440850;
+	b=VwS67A1xIbbN6X48+dhSx7nuiBnfPbKxAz25gHWDzDXG8bWB9c5Rm6D9k69Td1jRZKZu
+	 bDPGefdi2nxq1e0yRNM1QBDXCdAd6Cbmtlz6dzBAUu2sYRrGL1K3gpUH50j6mfZB0oRmX
+	 Y5VX5SaJQbWUgsrlY2xiBobib9o6u1kaxPt/bricIcIBlbXzQURg9IIMFfzfsVWJgJjH9
+	 rX6ZJqN+aqYzmyuy73Wv/Icd43wv20Tl3tidJ71H1ySnNFo5XpIY0k5KMsOPKugm6rWwi
+	 t7aw7yIh4Q5IupR8Sj6tJXwpq6BiQYgD38vmQgoZ0zlxHelTeoD5FuhsarTAVQxFnOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440793;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BFXHaACZvDny4sIF8A9bemm08upkbzUMhwzaTISR0z4=;
-	b=Cw+xxxlDH8S/WkHuXcvILxtn0lZ1CR7kwpLH1Ya5QIe1a+LnURUoWHhoyjIGGfdi7SE6
-	 NHjj9HmlqZC3S1E+AbbnOsXg2ggCdrxf/ADeXAp3JWaFgvuaZUGZ35zP0mMY/niH3haI+
-	 wtHcWyOeaHngMIe8CciT3tFSpei6EHG9T+UWIVvfmCOtpGZsLKv+mHVbiv6OkRVhbjAUy
-	 /X4vQjlpeQ70cbgn4NtywPeXdXGGmRBaLLcPTnjHwygu3IoQBl/u7CUTJw+ZSvIY4FFCo
-	 Xoj8+KVd1ohIq3X1T/xpJOJTupt8ZEgyuwKwI6p6tmHxynM46hso8b0W4KWL+ajVJ+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796440850;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=AMwe5tXnFbjmFle6+5eB241sIUkAm+TsoLJtJifeyvs=;
+	b=si7lJxJ02CW+mPPH5mLnJj0VIcvPAKvnW2jqaNugqrIwhf1m+9rYA0DznARXcw32zzBh
+	 BseDW6BTXB2f1f2AcRUt3AxV/hg2fGdXJzOQ9j8fCdaDfyfEDOGf1Ci6fxNfJV7OSb0Q4
+	 RRpt6E66kGww4/v1Eyl0L4NhZJs2imEcMJ/PYsqeJNbiD1gmHjsNBOty9h8eyr2MF7R9P
+	 jFI5ckIuRrY5YjFKWm8NzUeiH7pNEWfHvhK3EF9Bd/GG8swPZ/Tysa4Yp31oppxJ1oDQ0
+	 ctvgDXjK7SRanWkFkIQxwdJ3DDQ6XWGG7X5hEIcO35wqArmbwbUZW5kDYfcSuC4/FKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeZQTguF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LgW1E2WZ;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB6B606A322;
-	Sat,  5 Dec 2026 03:19:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98678606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 03:20:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98678606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeZQTguF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAE291F0092B;
-	Sat,  5 Dec 2026 03:19:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796440793;
-	bh=BFXHaACZvDny4sIF8A9bemm08upkbzUMhwzaTISR0z4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=EeZQTguF7icbWx4KYpSTtBxaX3Xo8VQSzUGpo2JyWPUSQprAHjRcJnjdOCJH1lgTY
-	 HhGXN3ebazF2/Waqx19yCCN3YXmBWI0s1x6rtshiutuYOGzgkBOQiTmclf17g3sWVu
-	 UXiz4mdXxap/jRh47w9FPSf02yAVCJ4H6zYBf7D4DGqf8D1wT8CHuzaKryWnRdl6K+
-	 mNiAw9vtdhtj84IFOiIdURCyPxrgDququZLAJeoZZ4YRq244/ZyJtb2lqhDG+jXVE6
-	 tVZROFBpvoDS6y+T+NPfO8WsOpP0cYmghlmBCw8rAUS1wD+9H+3f5m8ukj5MWxkYur
-	 tFyOu1L4yZbOg==
-Message-ID: <455ce07b-e640-4b2b-a4ae-8701801d1148@kernel.org>
-Date: Sat, 5 Dec 2026 04:19:48 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LgW1E2WZ
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5198302d38so269947766b.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 19:20:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796440848; x=1797045648; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AMwe5tXnFbjmFle6+5eB241sIUkAm+TsoLJtJifeyvs=;
+        b=LgW1E2WZaa++h+nmV22scvXsgKzHRwpD8sR8CcViFgEBWeJE8WHakhTnjiYbCxiD8q
+         CbTjN0lL2fw3Xpgaq9ZNS8j6alWZKBXBedMj0vTQWqKw8HEdBhsDpz0edqSczmZ7oivD
+         o6WT+HROiuDruJSzE0Hb4ppE1MxOq/36wxUkhuGP+EZuiTOr3QSo3GBsIdEhGC81HeKX
+         mNGm44oLLB0e6tkTm2KA4KsrjRwx0OaAQ+ueB3Cwraz94t+7G/iikebdE8SKcnoCdylR
+         1O/E+Euvy7X6FYk2zRW0P6ExqKEy/v/4F6+8yCxsdfh+c1Y0qg8TjpkwLiBcbdESfre7
+         w7aQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796440848; x=1797045648;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=AMwe5tXnFbjmFle6+5eB241sIUkAm+TsoLJtJifeyvs=;
+        b=VUCKa6m7ETT5m5FM63ymrudGKdM7clV7DqyR/izALikNDp/wIXSv1O3YGLtIbPE0EX
+         Dq3z6ptL9XR4X+tyqBfEpAUV0llqxGuqX8tu9mDScdNkU0xcE5w2BA78HNrLQfijLiHv
+         3EE2uVu9G479gVfWNRBfNNqnWCRLplI4T1WauGFX8XklArnaSTXXCuytyof/tgjymR7c
+         M5cR2AAE1JJ7MNmhKCHLgXpaa6l9ywLFa4e3dNc+RZtz1cXiHibbbYCOX7bkHgzBLVRB
+         X9HwdeD1WwJ9F1oEcRHaY7K48K1XGZDOD51iiMeuB/CMtWvHKsjP5aq7Np+NhNF/mimD
+         A9Og==
+X-Forwarded-Encrypted: i=1; AL+hErGU7WXS757UVSkCP1mIs1X8JnPNFbfhCKzGSy2B124smlRgWCJbYz2mVuCp+oUgx9rHj+vFYbu3hbdm9aA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/NUIOh22mTzOu8XtY5IoRcK8kVHd/2Dd4UrUbKM+PcodbIrdC4
+	BfUSHM1cIjEXAVTMC31yMPQtRibKGVafhJy+MS7RHilApgVw313f6lTi
+X-Gm-Gg: AZFdTZfZbTjwHv/2WkPjbqaVeJldTHJIwUlDm3dpazUDPM4bMgeOXkCx6Hm1KKWR5l4
+	W3CDl6J7/nHTGqmnBP+RovO45NrnStt3V+KnpA8eV0QUEaxPXIN4KQyKL/JWbo8TG5NV3PyyE/M
+	cSyXeck06Bjbdc3d5yoKuODhEF3AXv8Q3hdCIc6d7IlZU+Qd7qr9l3e7+Vhqn5WNLFp2PaQNxu6
+	pka0PCGdeXpAMhKs5XYelm2QDBuI8TAg6VBTxExiDvKWt7nCKS1QJXdaOIiyzwmukf/yjIc26/m
+	xODkrUR4/wDimsegElo48IgMJoKard3emeiGX68osK0Ced6QUa+fhEew4KBe73z8vJacPPR2pqb
+	ivjqcGEQQ1cfLl/z4/wVPD7mUSJO9fzWUeomJ472umnd2e99EJQGBQNU8Exu+u41j0aojopmiyF
+	1HZ1fdRjHxGZbuCsGPFdtsErj2stJQmPVDnE4WMn3J0TFF2XiB+bUTeZk8/SJ7t5J9oYuzSDoXU
+	zaeSIliXNshUwOgizVYNKWo6/osrO/v8sjotFaPZYRKmR3B2vfjMCHRv/KZQQeujOMlsFLpds+h
+	/eh59Shl04qsyX81v/GiWaXXEDpqMzZZag==
+X-Received: by 2002:a17:907:e8f:b0:c31:8cfe:9a25 with SMTP id a640c23a62f3a-c52624e5516mr277071066b.9.1796440847895;
+        Fri, 04 Dec 2026 19:20:47 -0800 (PST)
+Received: from [127.0.1.1] ([195.155.168.196])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b71c2sm201581466b.41.2026.12.04.19.20.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 19:20:45 -0800 (PST)
+From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+Subject: [PATCH v5 0/2] drm/panel: Add Novatek NT36525 (Samsung Galaxy
+ XCover5)
+Date: Sat, 05 Dec 2026 06:20:42 +0300
+Message-Id: <20261205-nt36525-v5-0-8c3f07ee3311@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,71 +92,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 4/5] arm64: defconfig: enable NVMEM_LAYOUT_QCOM_ETH_MAC
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
- Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
- <20261204-nvmem-byte-mask-for-split-macaddr-v5-4-13c12a99383f@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261204-nvmem-byte-mask-for-split-macaddr-v5-4-13c12a99383f@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02Oyw6CMBBFf4XM2pJOKc+V/2FcFBhgDBTTFmNC+
+ HeLblye5NyTu4Mnx+ShSXZw9GLPq42QXxLoJmNHEtxHBiVVgahqYUNW5CoXWmNWtiVW0rQQ7ae
+ jgd/f0u3+Y7+1D+rCOT+Nwa2LCJMj81+UiBqlTOuyQl0JFMH0PE+bj2+u42J4Trt1geP4APYvx
+ W6rAAAA
+X-Change-ID: 20261129-nt36525-44137b7180ab
+To: Sumit Semwal <sumit.semwal@linaro.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ Michael McAllister <me@michaelmcallister.org>, phone-devel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+X-Mailer: b4 0.16.0
 
-On 04/12/2026 07:22, Hongmei Xu wrote:
-> Enable the Qualcomm eFuse Ethernet MAC address NVMEM layout driver for
-> arm64 builds.
-> 
+Add a driver for DSI panels built around the Novatek NT36525 display
+controller, and describe the first such panel in the bindings: the
+720x1480 video mode panel of the Samsung Galaxy XCover5 (SM-G525F,
+Exynos850), made by CSOT. The board DTS of this phone is not in mainline
+yet.
 
-Why?
+Three points need a maintainer's decision. I will rename or move
+whatever you prefer:
 
+- Compatible "samsung,xcover5-csot-nt36525" with the fallback
+  "novatek,nt36525". I do not know the CSOT part number: Samsung's kernel
+  only has the vendor "CSO" and the model "CSO_5_31_inch". I read "CSO"
+  as CSOT.
+  The module label was not read (that needs disassembly of the phone),
+  and no part number is available from Samsung's kernel (only "CSO" /
+  "CSO_5_31_inch"), the vendor firmware, or market listings, so the
+  compatible keeps samsung,xcover5-csot-nt36525.
+  The name follows xiaomi,elish-csot-nt36523 in novatek,nt36523.yaml.
+- The panel is added to novatek,nt36672a.yaml and not to
+  novatek,nt36536.yaml, which I named in my reply to the v4 review.
+  nt36536.yaml uses panel-common-dual.yaml, which requires port or ports.
+  nt36672a.yaml is single link and has the same three supplies.
+- port is not required for this panel: it has no OF graph connection, it
+  is only a child node of the DSI host. I read "Drop port" as "do not
+  require it"; the property is still allowed through panel-common.yaml.
+  port stays required for the existing NT36672A panel so that its schema
+  does not change. If you meant to drop the requirement for both panels,
+  I will remove the if.
+
+Michael, the driver is now built around per-panel data, so the Moto G10
+DJN NT36525B panel can be a second entry. DCS backlight and your reset
+timing are left to your patch because I cannot test them here.
+
+v5 is sent with b4 as a new thread, as asked.
+
+Tested on one Samsung Galaxy XCover5 (SM-G525F, Exynos850) with this exact
+code: the driver probes and the DSI panel is brought up. The vddio, vddpos
+and vddneg supplies resolve to the board's regulators (1.8 V, and the
++/-5.9 V LCD bias) with no dummy-regulator fallback and are enabled on
+power-on, the DSI connector reports connected, a backlight device
+registers, and the display pipeline enables and scans out without error.
+The Moto G10 NT36525B path is untested (no hardware).
+
+An AI coding assistant (Claude Code) helped convert the vendor init
+sequence and draft these patches.
+I reviewed and tested them on the device.
+
+Changes in v5:
+- binding: no new file, the panel is added to novatek,nt36672a.yaml
+- binding: compatible renamed to samsung,xcover5-csot-nt36525
+- binding: supplies are vddio, vddpos, vddneg; port is not required
+- driver: per-panel data selected by the compatible
+- driver: devm_drm_panel_add() and devm_mipi_dsi_attach(), no remove()
+- driver: include <linux/of.h>, drop <video/mipi_display.h>
+- driver: generic Kconfig text and comments, MAINTAINERS entry
+- shorter commit messages
+- Link to v4: https://patch.msgid.link/20261120114100.978148-1-tadilhusrev@gmail.com
+
+---
+Adil Hüsrev Tepe (2):
+      dt-bindings: display: panel: novatek,nt36672a: Add NT36525 CSOT panel
+      drm/panel: Add Novatek NT36525 panel driver
+
+ .../bindings/display/panel/novatek,nt36672a.yaml   |  70 ++-
+ MAINTAINERS                                        |   7 +
+ drivers/gpu/drm/panel/Kconfig                      |  13 +
+ drivers/gpu/drm/panel/Makefile                     |   1 +
+ drivers/gpu/drm/panel/panel-novatek-nt36525.c      | 513 +++++++++++++++++++++
+ 5 files changed, 586 insertions(+), 18 deletions(-)
+---
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+change-id: 20261129-nt36525-44137b7180ab
 
 Best regards,
-Krzysztof
+--  
+Adil Hüsrev Tepe <tadilhusrev@gmail.com>
+
