@@ -1,116 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468171;
-	b=cKanX3RUBtbv0I8Q+JuD+zlbuBgdyuBjZKDIHdcGuZ9NGwPMYTu3R5T4Yj52GkCuuWQ4
-	 fHOPE9+VH6qe0j5Wgg2CLrRBbWQCTcrZVYUSsX1ebzN2MZBgKN+sGmrBclq+kskLOGaWc
-	 T3yBNaj+JrTWfy9wxI92z4J+Wtvq0CaTEoULYy+bw12mNeBvNfr0x/UwmI/yBh8dl2qHd
-	 RR4K6VMVE63I8nZLaMnPhUnQG34gfYQ0jf6TwlkwGaWQW7g5sgoO+oh0iJMQDwjEPvf04
-	 PdL8hoAGxV6x2ee6uyvXyC5gtKziJLnp9775OAfYnC54ayR09jU9K2lHeNGvi9qWZhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468171;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c+qPcdwsYXYfNrEu361cSXqSQZmeWb7tJ/ZYCvhYYa0=;
-	b=e5is7jY3CJmjlp0Eve6D22jJuoKb2c398MumUqeZIoclDVwhnPtaUVMUH9k3bXALK5Il
-	 fWKOf1AXKo489Dyefz4FddW1V6OMNjT7bWWoz2DHWglEq/C05XA/ZU1azhcpbtZaluU6s
-	 5/54F8qbJTkb2Yntn6HxitVj3QdrKjACBK7G/Hc/Nuab808OTNP9rtDssGbMiYTnS60OD
-	 QbK1d3KqM53pkaRO8+xHXqK+qPPYZdGxAwA/wPyBrXc5plnDvF67M+YqnnYb1LBLxfwg8
-	 HYNDv1wkITDKOxgCG7WLlPJSPdEtY7A+gHR1WIcEuR5cWGlvDioO409gGEs9AxaTdTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yJsToVQU;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796468178;
+	b=XQaZKCNPj8DZw+layxh3V5IZcu+eGnQvbtWEbJKmXvW9ouBnzc4MScpMwTK0hB7Py11N
+	 lhaWIWf0kTLw0jkCz3jRE6Brg0uuuEVe2qtlJpx+ErnjB7Rtp4yIidfHRTywo7H7buMft
+	 icjM44rCbtfyVFkH1xjolMM1lTFTsai0oZO/sosnXpUjaPwbsWWNqqgn+pPLE4Ea9C3JO
+	 I5ALcB9Et9WQwWWTXLX6cUUA1N70fJGqkUR2DHVaaTcMQWsguI6+XgQmhnqovqPT03bMg
+	 QkfhCOUfeglKwQhhWExZ9vpFcxxL6eSA3AndpUDWRmpIALvfIrYljMMC72ltoZUM8lg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468178;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kxlrAQeaWDQKJvIMxpWC+m5LED1roxig9+jHOCRI/Ig=;
+	b=GYeGgHTdBEtr7TStK5NAFAFIjP0pbQUaAkuyYobpWPZz066xVYivb1yI6//L46mD2IL/
+	 SLw4C4hA+RSzjL7sxNSwGxz97HnPFtSVi+/CoWm67HCRPBqjJA2vyycsU9R+GnWuI972h
+	 aIlD+zLLc6OHAWJLbCJBbGvXmdL6PiV8vDD0z2k8v49viLH/OA/PCqwGFwFu6tOYkXZL+
+	 QjSVuXxwhx1cmyY/hFo+YLy5zTZDIa+gDXCD5Kn5eLXWF81/uP6hnslwBa/CSJp3uls6u
+	 w2yjzEJvdAGdeZlYMK3FZJGOMSjTJbSpxCoixLdUtaqsVYqJprRvJ30dICaI1hqqrVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlUoPITr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311EA606A32F;
+	Sat,  5 Dec 2026 10:56:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlUoPITr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796468177;
+	b=p3LPyd7QJfAWZSWjZihIDt8QsksHCkapX/SouvxcwpkqXzIklMLkpMHir3H3XjCcPtYJ
+	 62sLLcZVAgYHHRcyz5J7gWxkIQLaDRXQzaxFXTWHJ2OOAJFwZALaYuvVEtWc1AapDqTlu
+	 b9ocGvsRzz52RfYz4ncXWXrsVFvDC2HI6ybGvtuV3+dLbydlUPwSIBuUSbqdUI0SKgp1F
+	 WiOsi3OtlBKyeTbgWu5hNVl4GGzMT0eVwcVL1rt2Et97l8YdOyu2wbRQRI960hR/Rz4GQ
+	 95PC48/IUPkhdEJaf23epjRLMUrLONeEMR77w3FRfxmmYv4FVQQZEaNT5CXEVEx8E4g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796468177;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kxlrAQeaWDQKJvIMxpWC+m5LED1roxig9+jHOCRI/Ig=;
+	b=yWWL2zon0MAROe/1/i09Vdt+Yb894wUabYVeSDMrW2lVAiz8fLtyRqpWcXaYsTU9+M8P
+	 yg9WxJdDzf8XsVCgfbXqImXrcS8AXwsTEBobDEAjHTib3q4rWpqQU9opEhUNpE8un+TsX
+	 JttTxwvXQFgtvoMTHmLr29M95qH4CfWGgHEGtu6XpZbcx5e66W46m3Lu5zKetX3VCwjxv
+	 XWBgvo195nFQJ+tNjpxO4Pvp/XbdnMQuXO47fZ8XuCDzq6ThYxYjKISqbON/vXaemPfo0
+	 DyeAzGN22+9dA+B6fDpWQ+PjFmVZx+yiyxor8/t9MgbbYyKnK3Yy2ogVAWAr8wIMjQw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81AD606A335
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:56:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E81AD606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yJsToVQU
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38699cf08dfso2448591eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 02:56:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796468170; x=1797072970; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c+qPcdwsYXYfNrEu361cSXqSQZmeWb7tJ/ZYCvhYYa0=;
-        b=yJsToVQUX7bl8CT6kuP6yt/6CVhMiN2mhxjlkphbme8hrJCR+f6+u2kyLJnoFdgs68
-         oPUOMwLvnkcqvh2z+NdXOrSMrj1hew8kOWIfYUNYT4WaprhgJcB6sHnPlN9wfpFtVpCu
-         YzX7XQkkoMTXgGe7FPe8Wg89wBGWQkBSw4xOeqvCfTb3B5ihSc8MlA1kSTENl6pxTf6D
-         VxLICa5LgFOIMu0anQ0zIDYGIPXN9GV9awJWhLLwt53a+ItMIiQOtDe6Tr0/z3b7kLwv
-         V1aN14ZbmmPShNwk/UXe3VNbfI/e5X8NCxMOqRdKqO4p/W6ktY3gWXzCHFqadKJM1rGZ
-         Eifg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796468170; x=1797072970;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c+qPcdwsYXYfNrEu361cSXqSQZmeWb7tJ/ZYCvhYYa0=;
-        b=qDVEOyl+ssGiA+fXEnQktLOjvVk0GY/XaO/F1VbuRvg/Yrx4H0vLEgnGFGwzwDHBfz
-         hnoOcxvzARZZ0jzNadxZ4PCZufSlBbWd43dAV9ksNGBfiwE1gG5Injdtn9NW9SBMiDa5
-         Kf7vdhhUnnZ4qEVFdrFoP0gBuslZdV/g+WbwECjQP+SE9tpdm2hI4o/ZjBe2MhYxHV9o
-         UVC1e4icW2GVpFuz2yU/EMaNZwszIeyMbnwSFNY366ubm/voDEnS9a6d6lyOBJ79lxBJ
-         t7CwG6St04D5+Xt/YEXYwAkGgXdPusbejdk+ZxRkoPfw74BCHsKP7U8Lhd5kj0NKpYg/
-         7v4w==
-X-Forwarded-Encrypted: i=1; AL+hErHCHnWvBcHh+AApBV/WFUwNfoxGoEztxi8Ccubt28joanAz7+aNFqYhIaW0Zpkih5x8FIaSP24gWp3Bqoc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH44IVqvPs2rZyOX13UXIry1eXCCYZl9TfSgI5+B3B8eXywVCAV
-	oejpHmgEW1gS9JQITyyXx7SxqYKIigDqYnZSy+lZLkGb7h+FO6XbIFmm
-X-Gm-Gg: AZFdTZfjtKnbGAtcDUtB0xUqGxQdaJ2ozDL8GjQtpYWcitrxchtjP4kYyZ1xq9xWVVY
-	A4zTHmCUxg/OzLwAWYLDYQTCtJvrSrNvneD9b7nHuOgsjulV2VrZmSI+lKV+Sw30S+0ayNPspR0
-	bArXfegnxafZXivt5Y5RK1ADwMoqwhAbdI/R0ObjEJwkG1hDcqBOwn8IvrOf3xXReaV1tv2lGnV
-	G7RtNHOri6Dl037ZfsBzgmHG0z5Q3CjzXki8W9PhLzRRmZGyDzu1mcn5vBh8Z58syVpSae0XGpk
-	ppsXvdgR2HQIk5sdPGMYf9+QU0Y357ftdMtnTsF3SurT9Nkdxyrodt+pbNHXMX08eRRiU8TP6GC
-	/gpFXQtq3D+KRt32ytZXM4t808BhV4RMvyAV+fuzbEP2B2Jj8spxp2UUQhOZfUCWfTHqYxh3vhG
-	i34/kjomEPR9NV15YV7YGxHnJCJDg3RA9jyH9Ay+WnWenEMSAY4ohEYwf+CRHQr6UwK1RDhWIf+
-	Zk0tyErKVGiwntNIeClEcOuE2sBdqtnBGh7puqmk0kJ7mWXEoP0eBxgP5rJpdCEdG1eOHRjcJdm
-	+Z4gksR+G0XlarHKWWW85uMG3Eauo8J8xv1J8bznePRQ9JBJ1rGeSOxACqSCTsB9Uw==
-X-Received: by 2002:a05:7300:7b27:b0:386:b494:8642 with SMTP id 5a478bee46e88-38762d2be7dmr1863298eec.13.1796468169404;
-        Sat, 05 Dec 2026 02:56:09 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm18084565eec.26.2026.12.05.02.56.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 02:56:08 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Kees Cook <kees@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Gregory Price <gourry@gourry.net>,
-	Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Florent Revest <revest@chromium.org>,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] selftests/mm: test exec of a PT_GNU_STACK PF_X program under MDWE
-Date: Sat,  5 Dec 2026 10:55:47 +0000
-Message-ID: <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
-References: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 4D0791F0092B;
+	Sat,  5 Dec 2026 10:56:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796468177;
+	bh=kxlrAQeaWDQKJvIMxpWC+m5LED1roxig9+jHOCRI/Ig=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OlUoPITrUS+qTHgqU57BdqZNYbfpaX62eDJb3CTMSkTacvCnfTqz+xRVhIruauxZd
+	 IQE5Z2xWYiApuHWQ9O/VDWF82wcTaCjcejkSRv22exOsurUavbO8IcM/Fa8PYoeuFs
+	 GteogI4aVJb+MS2WBGfMXwsBW7SUsGjvoniogCziDUt3m6i3uCeTtRL7ahfKjyxBou
+	 M7PmdlOEJL/CVoJ8Dj/g1dCVcG2DzbzNA7rP3V28wpAqewAven0I3zh3NZO92jsiOX
+	 XBu/ZwEXO6yE8luTXM32YpWsYR3ywp7gfVPx/OF9Ut6Zcin2zbgH9d2xyz/pRN9q19
+	 s/UCiydiZENvA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D483B502B2;
+	Sat,  5 Dec 2026 10:56:16 +0000 (UTC)
+From: Zhendong Liu via B4 Relay <devnull+yzddmr6.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 18:56:16 +0800
+Subject: [PATCH] pinctrl: qcom: sm8750: add the I2C strong pull-up bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,159 +82,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-upstream3-pinctrl-sm8750-i2c-pull-v1-1-38077e9a2d42@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAM/tE2sC/z2NQQ6CMBBFr0K6dmKpUI1XMS7aMsiYUptOMSaEu
+ 0shunwzP+/NgjERsrhWs0j4JqZXWKE+VMINJjwQqFtZKKl0rWQLU+Sc0IwniBRcTh54vJxbCaQ
+ cxMl7ULLRfW914zotVk9M2NNna9zuO/Nkn+hyEZeFNYxgkwluKKd/4rg9fp1dsixfpkrFQ7QAA
+ AA=
+X-Change-ID: 20261205-upstream3-pinctrl-sm8750-i2c-pull-2046ffb64cd6
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Melody Olvera <melody.olvera@oss.qualcomm.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Zhendong Liu <yzddmr6@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796468176; l=2570;
+ i=yzddmr6@gmail.com; s=20261028; h=from:subject:message-id;
+ bh=ty40Djzwir6YYQgXWvnznnpKPlbIk6+0aiSnpf2LwGM=;
+ b=p72Odly5zbqSdHC5Q54uTGKIYAdzGdUGsTWPTxjall2yGDIQJ7PU8uuiyDPnDqG3qA5f1ciGu
+ tRIerS4mVqFCMHbjkynPLJ7jQgak7LIV8g9J4I/PCvYk4pQ4BnRrmFg
+X-Developer-Key: i=yzddmr6@gmail.com; a=ed25519;
+ pk=QLT2mwairk4R38oU379hkHynqjoLrlqd0Cl1ERUqIqY=
+X-Endpoint-Received: by B4 Relay for yzddmr6@gmail.com/20261028 with
+ auth_id=1489
+X-Original-From: Zhendong Liu <yzddmr6@gmail.com>
+Reply-To: yzddmr6@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add mdwe_execstack, a helper linked with -z execstack. It exits 1 if
-its stack is writable and executable, and 0 if not. Add an exec_stack
-test that runs it in each mdwe variant. Where MDWE is inherited across
-exec ("enabled" and "inherited"), the stack must not be writable and
-executable. In the other variants it must be, as the marking asks.
+From: Zhendong Liu <yzddmr6@gmail.com>
 
-The helper checks that its own PT_GNU_STACK has PF_X, and the test is
-skipped if not. So a build that loses -z execstack can't pass the test.
+The SM8750 TLMM has the I2C strong pull-up control in bit 13 of the pin
+config register, like SM8550, SM8650, X1E80100, Milos and Kaanapali,
+but the driver does not describe it, so "bias-pull-up = <2200>" silently
+falls back to the normal pull-up. sm8750-mtp.dts already asks for it on
+the QUP1 SE3 pins (gpio44/45).
 
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+The downstream SM8750 kernel writes the same bit for its "qcom,i2c_pull"
+pin property, and sets it on the SDA/SCL pins of the I2C-capable serial
+engines, gpio44/45 included.
+
+With the bit described, a plain "bias-pull-up" also clears bit 13
+instead of leaving it as the boot firmware set it, as on the SoCs above.
+
+Tested on a Xiaomi Pad 8 Pro with "bias-pull-up = <2200>" on gpio0/1
+(QUP2 SE0): pinconf-groups reads back "input bias pull up (2200 ohms)",
+so the bit is implemented and holds its value, and the devices on that
+bus and on two other buses set up the same way work. The electrical
+effect of the bit was not measured.
+
+The missing field was found with the help of an AI coding assistant.
+
+Fixes: afe9803e3b82 ("pinctrl: qcom: Add sm8750 pinctrl driver")
+Signed-off-by: Zhendong Liu <yzddmr6@gmail.com>
 ---
- tools/testing/selftests/mm/Makefile         |  3 ++
- tools/testing/selftests/mm/mdwe_execstack.c | 44 +++++++++++++++++++++
- tools/testing/selftests/mm/mdwe_test.c      | 43 ++++++++++++++++++++
- 3 files changed, 90 insertions(+)
- create mode 100644 tools/testing/selftests/mm/mdwe_execstack.c
+The readback was taken on our downstream SM8750 tablet kernel with this
+patch applied. Like mainline, its pinctrl-msm.c reports 2200 ohms only
+when bit 13 reads back set. Built with W=1 (arm64 defconfig) on the
+base commit below, no new warnings.
 
-diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
-index 675ec57d47de..5e0de1666e2f 100644
---- a/tools/testing/selftests/mm/Makefile
-+++ b/tools/testing/selftests/mm/Makefile
-@@ -98,6 +98,7 @@ TEST_GEN_FILES += split_huge_page_test
- TEST_GEN_FILES += ksm_tests
- TEST_GEN_FILES += ksm_functional_tests
- TEST_GEN_FILES += mdwe_test
-+TEST_GEN_FILES += mdwe_execstack
- TEST_GEN_FILES += hugetlb_fault_after_madv
- TEST_GEN_FILES += hugetlb_madv_vs_map
- TEST_GEN_FILES += hugetlb_dio
-@@ -267,6 +268,8 @@ $(OUTPUT)/migration: LDLIBS += -lnuma
- 
- $(OUTPUT)/rmap: LDLIBS += -lnuma
- 
-+$(OUTPUT)/mdwe_execstack: LDFLAGS += -z execstack
-+
- local_config.mk local_config.h_gen: check_config.sh
- 	@{ $(patsubst @%,%,$(call msg,CHK,config,$@)) :; } >&2
- 	$(Q)CC="$(CC)" CFLAGS="$(CFLAGS)" ./check_config.sh
-diff --git a/tools/testing/selftests/mm/mdwe_execstack.c b/tools/testing/selftests/mm/mdwe_execstack.c
-new file mode 100644
-index 000000000000..820d8821d650
---- /dev/null
-+++ b/tools/testing/selftests/mm/mdwe_execstack.c
-@@ -0,0 +1,44 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Helper for mdwe_test, linked with -z execstack so that its PT_GNU_STACK
-+ * asks for an executable stack. Exits 1 if its stack is writable and
-+ * executable, 0 if not, 2 if it can't tell, and 4 (KSFT_SKIP) if it wasn't
-+ * linked with -z execstack after all.
-+ */
-+#include <link.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/auxv.h>
-+
-+static int asks_for_exec_stack(void)
-+{
-+	const ElfW(Phdr) *phdr = (const void *)getauxval(AT_PHDR);
-+	unsigned long i, n = getauxval(AT_PHNUM);
-+
-+	for (i = 0; phdr && i < n; i++)
-+		if (phdr[i].p_type == PT_GNU_STACK)
-+			return !!(phdr[i].p_flags & PF_X);
-+	return 0;
-+}
-+
-+int main(void)
-+{
-+	char line[256], perms[5];
-+	FILE *f;
-+
-+	if (!asks_for_exec_stack())
-+		return 4;
-+	f = fopen("/proc/self/maps", "r");
-+	if (!f)
-+		return 2;
-+	while (fgets(line, sizeof(line), f)) {
-+		if (!strstr(line, "[stack]"))
-+			continue;
-+		fclose(f);
-+		if (sscanf(line, "%*s %4s", perms) != 1)
-+			return 2;
-+		return perms[1] == 'w' && perms[2] == 'x';
-+	}
-+	fclose(f);
-+	return 2;
-+}
-diff --git a/tools/testing/selftests/mm/mdwe_test.c b/tools/testing/selftests/mm/mdwe_test.c
-index 647779653da0..3d79d370d702 100644
---- a/tools/testing/selftests/mm/mdwe_test.c
-+++ b/tools/testing/selftests/mm/mdwe_test.c
-@@ -7,8 +7,10 @@
- #include <linux/mman.h>
- #include <linux/prctl.h>
- 
-+#include <limits.h>
- #include <stdio.h>
- #include <stdlib.h>
-+#include <string.h>
- #include <sys/auxv.h>
- #include <sys/prctl.h>
- #include <sys/wait.h>
-@@ -284,6 +286,47 @@ TEST_F(mdwe, mmap_FIXED)
- 	EXPECT_EQ(p, self->p);
- }
- 
-+TEST_F(mdwe, exec_stack)
-+{
-+	/* Without MDWE after exec, the marking gives a writable executable stack */
-+	int expect_wx = !(variant->enabled && variant->inherit);
-+	char helper[PATH_MAX], *slash;
-+	ssize_t len;
-+	pid_t pid;
-+	int status;
-+
-+	len = readlink("/proc/self/exe", helper, sizeof(helper) - sizeof("mdwe_execstack"));
-+	if (len <= 0)
-+		SKIP(return, "can't read /proc/self/exe");
-+	helper[len] = '\0';
-+	slash = strrchr(helper, '/');
-+	ASSERT_NE(slash, NULL);
-+	strcpy(slash + 1, "mdwe_execstack");
-+	if (access(helper, X_OK))
-+		SKIP(return, "mdwe_execstack not found");
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+	if (pid == 0) {
-+		execl(helper, helper, (char *)NULL);
-+		perror("execl mdwe_execstack");
-+		_exit(126);
-+	}
-+	ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+	ASSERT_TRUE(WIFEXITED(status)) {
-+		TH_LOG("mdwe_execstack killed by signal %d", WTERMSIG(status));
-+	}
-+	if (WEXITSTATUS(status) == KSFT_SKIP)
-+		SKIP(return, "mdwe_execstack wasn't linked with -z execstack");
-+	ASSERT_LT(WEXITSTATUS(status), 2) {
-+		TH_LOG("mdwe_execstack failed with %d", WEXITSTATUS(status));
-+	}
-+	EXPECT_EQ(WEXITSTATUS(status), expect_wx) {
-+		TH_LOG("the stack is %swritable and executable after exec",
-+		       WEXITSTATUS(status) ? "" : "not ");
-+	}
-+}
-+
- TEST_F(mdwe, arm64_BTI)
- {
- 	int ret;
--- 
-2.53.0
+I used an AI coding assistant for this work. It compared the TLMM
+description with the downstream kernel and the sibling drivers, and
+drafted this patch and changelog. I have reviewed the change and the
+test results.
+---
+ drivers/pinctrl/qcom/pinctrl-sm8750.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/pinctrl/qcom/pinctrl-sm8750.c b/drivers/pinctrl/qcom/pinctrl-sm8750.c
+index f27e55c088d5..129a32a408d8 100644
+--- a/drivers/pinctrl/qcom/pinctrl-sm8750.c
++++ b/drivers/pinctrl/qcom/pinctrl-sm8750.c
+@@ -38,6 +38,7 @@
+ 		.mux_bit = 2,                                         \
+ 		.pull_bit = 0,                                        \
+ 		.drv_bit = 6,                                         \
++		.i2c_pull_bit = 13,                                   \
+ 		.egpio_enable = 12,                                   \
+ 		.egpio_present = 11,                                  \
+ 		.oe_bit = 9,                                          \
+
+---
+base-commit: 2a670cba36ef501faef8357b4648192cc37d417b
+change-id: 20261205-upstream3-pinctrl-sm8750-i2c-pull-2046ffb64cd6
+
+Best regards,
+--  
+Zhendong Liu <yzddmr6@gmail.com>
+
 
