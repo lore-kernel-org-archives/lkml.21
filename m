@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796448576;
-	b=m9+720T5ExI/vZagFTRRNV9HxH2ciry7ngtHUSntKk5zy8RONwaYofqI64DTUOmvkQUX
-	 9xpep9aiHr9j1UEsIlbnGdplgkhtqeFFtlsOGW5ubVYP+Cn/ptK9RczJd/MzXrg8DEZUy
-	 49jXbj8/x0R1QYCo4Zq5/mdi4GS2cVtsQw025Hk9/S/BcLAYUBJvzlk0cqjY0cjrcmqL1
-	 AasEzb2cyYxFqSuEXdT9ZlWKlXk7cMZc7z/6OKcA+NzaQQP9WQ6s6WD6U4X00DhHvT+G+
-	 9gcVaseRfejDX4oYqDYGXQr7F7PAyetrTfvu77EFkBt+NWcJWy8GD+rScLi+wZ+Iz8A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796448576;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
-	b=yVwSsR4teyy/ny0f2plQLcsZuJYu6h9ahhgToBjFFBJ+z3pcLyMIhoozuMuCsSNLHTX4
-	 zapRSWCO26p91m08P/+p+x/DyKzk0oNcYPtyt23uV7ziYyPzymyHVpdn8XRwFuCcoqWcv
-	 YeV2VkYmfgzS/iumElOOtRumZS/FH53pBBYfXsducdXQLK29fgTN/PvNth7dtnTrc8wzX
-	 S2Z6jQN1VJ6gYXnOteJa30NmoJejn6FcnjA3M/oI6TWYb5zkRH2snmeKrY2tGSpf0/SCR
-	 pAI0oXYj5eZ09UGXTIL/rchDlZSpZZkhMo7NsERdYdAXExncDUlDAqcX3zGkdXPov9Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=weHuv0ZB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.61
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796448626;
+	b=QLTICJKuVwmUsocKK5A76+96yfJ7nDlQuXjSrMe/v2BF/H7HdJl1UXnuEsDPo+KTZZV6
+	 U5UHtyiaPg/JNijqKdkgIlKk1PPXMwpnoJPfIKI3OpZtamCVFJQCIbuk+/hlcM+0OaU9r
+	 1K47HSUqWAjpQ1MZ5PbBCMrJPJwyiL7N1PHXWAzc4L6M3PiEdLfj6XHRY5rGM7baJzbfO
+	 IqXZsEUQXN/iXwQaE14eytWwfaVaaq229gygPHSprqyy2rDvYvn1EJyfsWYgxIbfxaVQl
+	 Y1TzLZ/R906Ws77ia7KV5kbaXLf89yDgdEux+b6++jKe1HGt9IiI46SqKpxzOu+vwEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796448626;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9gShBiDEfBcxaC2ekOoICZeSR0RzuXbojB8GM7OG8Nw=;
+	b=Eev2w7NnPWBJl1n+5udWofJbQ73ROMsOcoYvRQatlSRMqqkqoxU1KnP2SUZuLVqH/X8f
+	 VNADp1pvrAAA+ZOubiaerNfOtTWALD3xu1IHG7rwG5tnst/oEavjCtZUqgZd+fhGEpI2I
+	 gc/yQx0cd1v17i2afCwWmNNH1VqP4XbK8xliYkWqFZUDOk8PYMGkkL/84GNzjkGkqxms2
+	 DPdNgN9RFjen3MTxwe4IYC3IyWGufBmauSA/GYE23qz5t2Qf6xSgkjcB+KncL/nYquVQc
+	 OClgWjW/Laa2M0R8lQPnY7DYEVJdlZlKepeO/c4YHUUP3E2CMbVYvsOfoULH129Rfhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bFNkypSD;
+	arc=none smtp.remote-ip=95.215.58.61
+Received: from mta1.migadu.com (out-61.mta1.migadu.com [95.215.58.61])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E02606A32D
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 05:29:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5E02606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A77DB606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 05:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A77DB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=weHuv0ZB
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-92106d5371dso20317116d6.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 21:29:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796448575; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bBWnc+06sRq0lrYkl93FRkcyuEDn0LXFgYnuk69wGCqyajsM9d8hMDzvMwyu6naBGR
-         HZAhmq+657qij4CukD9PYmnlmAAd6zrxABriVXUqb3y9RMeyII/ie6kRdjkU/QEoSAU/
-         WVp7FuDaqekNuQJkCfe/sX6TFMZ6XCLMLYFTp6M2jJTtRitT2EP1dOpifud9ZVtkB2nh
-         o/FANca5uBXhO9T3eBC5N3wvyCkco5pmLUL9n6PwF3z5mg4YsjyVHcAnk2a/Tia7S4tt
-         fwzUojLahpxSQoz8C2H2JQhMZL6Fzp2KfAs1DJDymmbPZLux5IzISXNT+PdYzYnaIe/Z
-         Z1zw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
-        fh=+3Tj6oBO+EZYcXodIny0W4U+ChNH3aAcT6RV6I96lMY=;
-        b=Lu3TncANMdjzpsbFPUtfwNnVlveh19PvJiEQ26W7XBTLAWI5Ir1GRJuiiJLMnUn3Gw
-         jBPEhwA1YBv91bLdt7+aQAA2a+Al6svA/A4pDwki/TLqNZvISWxSBhdDtYh4IkWAmufa
-         QuiNT51cii3qN5fludIst6UXKc7qFmntN49fm+u5CiqMx3YM7eWq97EekUBA46AiM9wa
-         CcZE+TVhC8pDmfjmC8RDKaf0DW9XTV4g9Edat1cqY4gAwHR6eXLa4bBQO47lBEB43Jas
-         pgssSubPr6qtyuSgZS9idDEV890HDk/GJDQACUufPgUHlxreBivwdJ+Nb8rSoJjYm0Ov
-         8bsg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796448575; x=1797053375; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
-        b=weHuv0ZBjNtb1o3HAL1s0rlzJO7tOr7SfNMxPTfWPpDlBeCfJ++Idp6q4RD6zaAO0P
-         5AbuPo4ODy2qAmTernaAdTwCJkygo94l74HVu+x1Tqhs0nUpebxocYM5AtflwU7duvjZ
-         gMJl4wXmOqRl9rjzrgbIIXXn+oY1o8OvdZJPaOzWmodswkI7nW0H1BS8/MFFpixFpg1W
-         eZluAmtU5xLW4a9ww3/mgTjltssTeKERYiKhPiDWGDGNT4lF8AADB/ovYszM9DVhDvxD
-         619Qal9pPlhNvKnVLLjBjyBgt6LUjFBFAVdEgpacGvHHf+C7McI+wsmg9ciB7Pq/gtch
-         2kRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796448575; x=1797053375;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
-        b=LakC1oeXA8Za7O9Od/Io0H9fKs78v0ruzJxPKPOA0MG4rRb1Fg6akLpUlf0R8OpsvV
-         L4VQIoPaPfeUQ0wGf6Ua8qn7qZwfxT8jZ/KCi6wxUku77WC3XVYKjTMN5gqTKoH56Nat
-         P205dkMNsQ6ihhArSZoA/P1qyMedODL0l1LhbJTppGayHeb3DkrXQ7GYOeiDSK+TxV3I
-         w0b+eNyDCUDxneU+P0vywQy2R9jmSPBfq60Z0IlTGSIAESUl8uSiMQDABsYFQJI5DLbB
-         abbDla09VuaLC+AisIRgTN2Y+VWf0CGA1DuLQFMdQBvzqLzBwFc6RkSbmVNPgSG6cxfk
-         mZ1A==
-X-Forwarded-Encrypted: i=1; AL+hErFzmAeDZFzmFC3A8EcuwEPpAWcXBlp4NmpNHvi+U4J7rCHhsOSy35z/p0wnGbVxEJPxtrvLiWYv2YmqTL4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWfvH8Px2TRPcxAzEQn2aHcRJXFCwx4vijP/g9S16GVLBxiX1r
-	CrIzdL7ZmnzTgEWZlxH+x86PSyYP9tjgELZXqSnp54H7bH1IGhsj9OBMwhdkix/dcP3HDnEpJ4X
-	JelA6D2jCX8FXDqeLPZ9t9H9/9bCDpiMsQA==
-X-Gm-Gg: AZFdTZe+wzll/n5MicPFr3ZcMhcYZcAW5j3UXP5A6ifBhF/DfAxr89lcwsB2zm0zG4d
-	PkK33z4fI4mekCA0By0MKMoRK/0qzWwUMqSJ2NpKpl3f0Lz6g3xFVnG21itdFC9hCvEG4lq20RM
-	1AbDRiBOm4BG+mesVAFsJ2f++CCeGdE8oAMql4euel/Jw0vkWP8qSWjgf2F+zs5ramJ/f9g2H4U
-	RXgXd2J8neO4OTB0R+HHP2phTVU9GFGClTsOepaxu23EnjpzloeiMoMkNa55n3QC0AzI7EdznCb
-	6ty8yisEk79S9fVp3UL7PM7hEifn8rt2WisD3HzMd5ROG/PfV0QmhilTkpJHF1Jvpe+0o/GxwdD
-	N4at07lH38xWCOCSSPGZ8q4l9jVREjfQgEzU=
-X-Received: by 2002:a05:6214:4108:b0:920:f523:a79d with SMTP id
- 6a1803df08f44-921e24683abmr61338106d6.12.1796448574782; Fri, 04 Dec 2026
- 21:29:34 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 4 Dec 2026 21:29:34 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 4 Dec 2026 21:29:10 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bFNkypSD
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=sOD1jKUUyhjeb18zj5EZa7e4c5OasihQja2NmezotWs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796448623; v=1; x=1797053423;
+ b=bFNkypSDfdA2Qcx/KD3T5u/4mzp34tCl8Wu95acdGPDrN4fP1pNqe5f4a9Zns1iDQejECHRd
+ Q0HGSWXC4qeEjIVBF4uIOCr495zy7g/EWZ358voWszg1ktw0OKESwdYVwIPs+BpwgYWAYG4h9zW
+ 21EXd964zUpR51h1z++y7/+A=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e40b363205321f28;
+	Sat, 05 Dec 2026 05:30:22 +0000
+X-Mizu-Trace-ID: e40b363205321f28
+X-Migadu-Flow: FLOW_OUT
+From: Lance Yang <lance.yang@linux.dev>
+To: ziy@nvidia.com
+Cc: david@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	liam@infradead.org,
+	nico.pache@linux.dev,
+	ryan.roberts@arm.com,
+	dev.jain@arm.com,
+	baohua@kernel.org,
+	lance.yang@linux.dev,
+	usama.arif@linux.dev,
+	kas@kernel.org,
+	ljs@kernel.org,
+	riel@surriel.com,
+	vbabka@kernel.org,
+	harry@kernel.org,
+	jannh@google.com,
+	kylebot@openai.com,
+	akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 8/9] mm/rmap: re-enable discarding lazyfree THPs at PMD level
+Date: Sat,  5 Dec 2026 13:30:15 +0800
+Message-ID: <20261205053015.90016-1-lance.yang@linux.dev>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
+References: <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,52 +84,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Tasos Kozis <tasoskozis@gmail.com>
-Date: Fri, 4 Dec 2026 21:29:34 -0800
-X-Gm-Features: Aa3M54pBxECXCLs8J2aAYBBpbV--qOM4jzt_vRRDjdie6WpN8vcY9RL8-Pq8OBk
-Message-ID: <CA+ycdsQ-k3ZnN9t9x4AeVRPgmT2eFWkOzHVChbaPY0ogJEcO6A@mail.gmail.com>
-Subject: [BUG] Raspberry Pi 4: recurring CH340G bulk-IN STALL (-EPIPE) and RX
- stops on 6.18.65
-To: johan@kernel.org
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hello,
 
-I am reporting a recurring USB serial receive failure on a Raspberry
-Pi 4 running Raspberry Pi OS (kernel 6.18.65+rpt-rpi-v8), with a
-CH340G (1a86:7523, ch341 driver, 115200 baud, 8N1), behind the
-internal VIA USB hub (VL805 firmware 000138c0).
+On Thu, Dec 03, 2026 at 11:17:56PM -0500, Zi Yan wrote:
+[...]
+>diff --git a/mm/rmap.c b/mm/rmap.c
+>index f0c17d2e04847..32acae9efc313 100644
+>--- a/mm/rmap.c
+>+++ b/mm/rmap.c
+>@@ -2285,6 +2285,19 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+> 		}
+> 
+> 		if (!pvmw.pte) {
+>+			if (folio_test_lazyfree(folio)) {
 
-On 2026-12-05 at 01:57:42 (UTC+02:00), the kernel reported:
-ch341-uart ttyUSB0: usb_serial_generic_read_bulk_callback - urb stopped: -32
+Good to have PMD-level lazyfree discard back :D
 
-The xHCI trace shows two consecutive Transfer Events with status
-'Stall Error', slot 2, ep 5, followed by Reset Endpoint events for
-Bulk IN. usbmon recorded endpoint 0x82, status -32 (EPIPE). The
-receive stream recovers after restarting the userspace serial bridge,
-but the error recurs at irregular intervals.
+>+				/* Update high watermark before we lower rss */
+>+				update_hiwater_rss(mm);
 
-Replacing a PL2303 adapter with the CH340G, updating the kernel from
-6.18.60 to 6.18.65 and moving to another physical USB port did not
-eliminate the failures. USB autosuspend is disabled for the adapter.
-No Raspberry Pi undervoltage was recorded, and the ESP32 continued
-running through an earlier incident. Electrical transients have not
-been ruled out.
+And, thanks (x1024) for picking up the update_hiwater_rss() bit I missed
+back then :)
 
-The symptoms appear related to raspberrypi/linux issues #5211 and
-#2406 and the proposed generic bulk-IN stall recovery patch v2 (1
-September 2026):
-https://lists.openwall.net/linux-kernel/2026/09/01/481
+>+				if (unmap_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, folio))
+>+					goto walk_done;
+>+				/*
+>+				 * unmap_huge_pmd_locked has either already marked
+>+				 * the folio as swap-backed or decided to retain it
+>+				 * due to GUP or speculative references.
+>+				 */
+>+				goto walk_abort;
+>+			}
+>+
 
-Could you please investigate the recurring STALL and the generic USB
-serial RX recovery behavior after -EPIPE, advise whether an upstream
-fix is being developed, and consider a stable backport when a safe fix
-is available? I understand that the original cause of the STALL has
-not yet been established and that the recovery patch has an
-outstanding synchronization concern.
+Assuming the flush_cache_range() piece from patch 7 is sorted out, LGTM!
 
-The serial link is part of a heating monitoring system, so a supported
-fix would be preferable to an experimental kernel module.
-
-Thank you.
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
