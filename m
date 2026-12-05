@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464329;
-	b=38YOXswkrhQ8PxV3qiMpfNWSQkvJ1egfYvV97MSVvzdlPyJw5I7kXZ0ZOgezVU9lCELe
-	 0AXx+B/nmwmJfKqzNlwO1Ne/N0wGKhbbm6BF9oTt/aOB1iAbhM7l7szm0LdiB0BMSJbc6
-	 LujsyESsaREJClLttT4Gs+uXRrc9ZEaPwv6M0rPmDqrrR0Ti6o8+Zu937PR2XnH92x+/o
-	 slGmE4u98SMhM/rm8ado88RFogACzLAvhJZcOFBvHxkkNn1X3D5KaD0qhs0Nd064xNcJH
-	 /VabcK9ADCuItbhbfRnS5ngGh+fSXWip/8x2ZwcHbolmx85sk0RvCkxWPZioqbHxJXg==
+	t=1796464492;
+	b=FKnwivFKFCKZVEebyudwtYT+BRIQytNTiTbx3dZiYiaL6sGxlU1IbZjvWLF+Jbh8iXcA
+	 /k3FNtuXWlrIJSjTecwDz3GxXBDtNjFDSC+kdgU0CVzcBn5i/aMX9FfKgHyhOQrKwQvlL
+	 CjM9FmrTX7q6TX3/wV+xX82VTg+NGF3bqXyg25LPIvKS2SYha1ER9YVsXHXqxbticF0SD
+	 7f63HMEX3DEZwaiB5736sfRAA9JuFM40zUsw4QEX76krwztQ46Z3L3S6j3eyujywSq7Lb
+	 PGwNzOOb+U/2fRzLCNEA3YkzhFDRb0oSI5domBVyeGVSzuktI75hf7CLGzxtuWalXzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464329;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=eZdcv+ugNN0bKdqTTmQpW3u1Y7mB/LsovzG78qtsqf4=;
-	b=s9tMj8uk1ohGJd0PAVjsi0nBsLHq4f8HX4+zTRbLLA8wzTWeCYyf6SlaOt8/F/GmKpV5
-	 HDj2dIQHQesoiuPa9iaa2OVtWSnw0ADupDtVA3wo8s7YSboGOhM/GsAa1+TFMsIHqRmWN
-	 UhfMbynEaRCpDzr6hRn5s5xOyDXCPT5744uxKJOBTNsgmfpQXkUJ7RKcVdc20vNLh0UjP
-	 M60qZMB2XaMU2q12C2JpH52DSJIYKgdd8j50JuJWaEiA3uyegTkFqALHmWShI1WqZqmRs
-	 Yd439rqnb2qlM5dipwvRUmKTmjj5MLeo3xvy4k5oaNTLi2mUmKlLYWgXmorn4VbmBcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464492;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=a7k9iMvANq9QIWcRxs+aaarV+e7khxH7itN/IRsLKH8=;
+	b=vPjuPjTHSE4DWfIIt4IwXEr+jhQQLU4N/kpBbH2KQy0Gce/qUM3wxoY5Jq5MyTNwQgIv
+	 CsS/YygqzTsjZLwJdEVcIJRuDSFPFYMH60qHwvgHqr0aAuG+4U3M+YP5kr9SoZY0X7/aS
+	 wcUxi2NDnZWvOBhJuGTtATqjANmVHl0BGEwKEcUTE2kXpmmDUuK2oBoq2Eqg/RmKdsAm+
+	 8FynodUxFqy5+qw+l9trZKRCgssEhJ6egPpB8uAX3fyEPIx3UjOPsGVxsql5PTnxNhf/b
+	 nubCLab/5Y9GnRN0RLipH0HAgk1SC8qQEXa94i9h9gdheCRacomDpVD6c27qiNvsrJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51C7606A32F;
-	Sat,  5 Dec 2026 09:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B51C7606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 83f3a086f09111f19a56ed5b684f684d-20261205
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_DIGIT_LEN
-	HR_FROM_NAME, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_PRE_RE, HR_SJ_WS, HR_TO_COUNT
-	HR_TO_DOMAIN_COUNT, HR_TO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED
-	SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS
-	DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO
-	GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:965b7e5d-5fc6-451a-91dd-2a86f82e879a,IP:10,
-	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:35
-X-CID-INFO: VERSION:1.3.19,REQID:965b7e5d-5fc6-451a-91dd-2a86f82e879a,IP:10,UR
-	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:35
-X-CID-META: VersionHash:7db8b62,CLOUDID:e4d61694f9ba0069e796f95fa8a64905,BulkI
-	D:261204154356E1F1UOS7,BulkQuantity:2,SF:10|38|66|78|81|82|83|102|127|153|
-	865|898,TC:nil,Content:0|15|50|99,EDM:5,IP:-2|1,URL:0,File:nil,RT:nil,Bulk
-	:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,B
-	RE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_IBB
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 83f3a086f09111f19a56ed5b684f684d-20261205
-X-User: liqiang01@kylinos.cn
-Received: from cvdaxia.localdomain [(116.128.244.169)] by mailgw.kylinos.cn
-	(envelope-from <liqiang01@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 2002423546; Sat, 05 Dec 2026 17:51:59 +0800
-From: Li Qiang <liqiang01@kylinos.cn>
-To: Alexander Mikhalitsyn <alex@amutable.com>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Li Qiang <liqiang01@kylinos.cn>,
-	Jan Kara <jack@suse.cz>,
-	Seth Forshee <sforshee@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	linux-fsdevel@vger.kernel.org,
-	containers@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] userns: skip id map lookup for init_user_ns
-Date: Sat,  5 Dec 2026 17:51:33 +0800
-Message-ID: <20261205095137.185320-1-liqiang01@kylinos.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <197b33ecbf0b1fb9fb941f38dfb26a068cbc4d82.camel@amutable.com>
-References: <20261204064759.49001-1-liqiang01@kylinos.cn> <197b33ecbf0b1fb9fb941f38dfb26a068cbc4d82.camel@amutable.com>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB6D1606A322;
+	Sat,  5 Dec 2026 09:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB6D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=a7k9iMvANq
+	9QIWcRxs+aaarV+e7khxH7itN/IRsLKH8=; b=bxPnlonDDvIAfidmd4Fx7StE43
+	pLeeqa+fAJE0ba3N97Z1YGf6A7TZdmSKuMApTZsAuT4CR/ecegdeapDMEin5zpTU
+	Ph3/gI0QGSMoyzx9oHeMIi/48NnCbDR1uu+l3RInhxaKCiGGHMMJVRjbTvLphzRk
+	k0RJszI2W5I/WrFng=
+Received: from q.localdomain (unknown [113.200.174.40])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDWFPpY3xNrhhaTAg--.19641S2;
+	Sat, 05 Dec 2026 17:54:41 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Ram Vegesna <ram.vegesna@broadcom.com>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] scsi: elx: libefc: Initialize the virtual port list lock
+Date: Sat,  5 Dec 2026 17:54:31 +0800
+Message-Id: <20261205095431.114279-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,18 +62,56 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkDWFPpY3xNrhhaTAg--.19641S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFWxGFykZrykWF1rZF4kCrg_yoW8Gw13pF
+	4fGryjkF98Ga1xCw4DG3sa9rWjvan29FW2kayq9347ur98CFZa9Fn5t39F9F18tF97Aa95
+	tFyDtF1UJa98AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBjb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64
+	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
+	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2I
+	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
+	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
+	0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j8eOJUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUSCWsS11p4HgAAsN
 
-Hi Alex,
+The virtual port helpers protect efc->vport_list with vport_lock, but
+efcport_init() initializes only the list head. The dynamically allocated
+efc object therefore contains an uninitialized spinlock. Taking it during
+virtual port teardown can trigger a spinlock debugging failure.
 
-Thanks for the review. I've dropped the long comment in v2.
+Initialize vport_lock alongside the list before any virtual port helper
+can use it.
 
-> Then you can just take &ns->uid_map and pass it down.
+Fixes: fcd427303eb9 ("scsi: elx: libefc: SLI and FC PORT state machine interfaces")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/scsi/elx/libefc/efclib.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-The wrappers also served the GID and project ID paths, which need
-gid_map and projid_map respectively. I've removed both wrappers and
-moved the init_user_ns check into the six conversion functions. Each
-function now takes just the namespace and the ID, and the fallback
-still uses the appropriate map.
+diff --git a/drivers/scsi/elx/libefc/efclib.c b/drivers/scsi/elx/libefc/efclib.c
+index ceec0e2a0266adb3b3474e080cf0f263a744c28d..94a0022b55ea6eea9b4a8baa7fe98bae595d62da 100644
+--- a/drivers/scsi/elx/libefc/efclib.c
++++ b/drivers/scsi/elx/libefc/efclib.c
+@@ -26,6 +26,7 @@ int efcport_init(struct efc *efc)
+ 
+ 	spin_lock_init(&efc->lock);
+ 	INIT_LIST_HEAD(&efc->vport_list);
++	spin_lock_init(&efc->vport_lock);
+ 	efc->hold_frames = false;
+ 	spin_lock_init(&efc->pend_frames_lock);
+ 	INIT_LIST_HEAD(&efc->pend_frames);
+-- 
+2.34.1
 
-Thanks,
-Li Qiang
