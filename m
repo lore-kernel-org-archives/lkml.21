@@ -1,63 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478960;
-	b=KQTyrVp2oaDMjLNTNjgNWXlYrkqmgmlNMNVC/3RrAWmtRV+NbuZiOLurIzHwJ09e9/Ha
-	 PABgbAd7EfgzjsX/oAJYwy9DRRqOu6tUlL2MlHk/hAY6fINmG1wEa6AZlq+SYbZAiXckL
-	 1JI2pqjvINlkvvxe3fwjnBxCMutGNJ8IAPtVAk2PTVrOty1sg1q8M9AX6g6cA9+nYKFEX
-	 Ob1s1QJKv2YPuR49iMDMlKzPnlWgWPy491lNUg5kFstbODhy53pZJ3zDKFKXhxZEt2BrO
-	 kROepXFeuX+VMi+uG11QUCdoiy5M4Pqh/haukg5PE3RxgJKMUFJpmMTTesOuKaQykIw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478960;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=/wc3k19K9svCFlx1pbji2PD3pPfLSS94MoA4Dt7n990=;
-	b=r4FvWuYwn1NtTMXXmR9tC5BcsfZnc66QdNgAqRr4zuf35KmpYzhd3vOTNsGMU/Egzq7X
-	 fRHD+TwftbukmZnNY//IO0Id0W0Sges2HUIH3Qu3dxmpCIBJck4743Mq5y8jxaLBkF7Z0
-	 nQXG3oX3GSplWY1heSih8Fq8fx4mDXAuLQBEdUvZDBxmBz01MExfCia8VnHCcHak87mT+
-	 haBx7ZFhz2ryLWIeBWrsOMAKP/ryzI4Vk+uE413PQ0AorO93snQd8bdQ/AyefFn0fWhoH
-	 pM2+SWUSpqeLRdkBGpW2cZrlTEUKtS7TZfnha3Ja+5Wpu5Upq3Ug2L6/PQURDXPRaxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gnu.org;
-	spf=pass smtp.mailfrom=gnu.org;
-	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=KpUoXgeO;
-	arc=none smtp.remote-ip=209.51.188.92
-Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796479077;
+	b=u1ki/nP7dXV0KYxRmnj1GSnKO/YX0BvuKnpw/AJ13hAAQibpR3xvKeUU4hD+aiOfEMB4
+	 FHocE0jFWHjjKV2iQjgSuIE0qGA0ApEo9AVftuIVHMwzQ5DoHDq75x1XFu4cel9KiAxuQ
+	 bJ72z2ULI4+cmeKvhXIc6zEDouZ1ezZZTlkRfW1EowlI6oqh0ZJ/9patWqyUJwgR8PePy
+	 RZqsOCuhWXg93So+ewN10t2e8Iq7yVCJKZsZG+JW3K11exFqD6Rnk3G9B+0qHxb/GkxtS
+	 XBwiLZqq03AdPhX4ZqK8Z/V/XyNFobAg4Yg8jR/6+uTAAKnHOUd6F0VSBUPBySeYcSw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479077;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:In-Reply-To:References:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=6g06CrrYb2LF/Xl5ueQRIeunMx2CSpx+VF39Ufzfkto=;
+	b=thrc3FC0hYYuPyOdaEbqIH0ZPvQvHFR07ua76Bur9nt1MWxDP3m1HoEhezsgs3vH8FDt
+	 FXMt9nZDoDQ80x06d67+q8YwiUwc6un8P1n+paD4d4MP2P5zdAWOihuHBgvS3Q9jTJ+i1
+	 v8FGetCPExjJWB91iqeaNX2huy3zEPe4y2jTw+BqFRox8zpGTFzJno3anfSZ4rOAVJeu6
+	 7CeaTdkY+/Mj/pyWOJHpgk2efh+xjqJC557Zd0z1+uK7BE5BwlZEAjrLR5CIrPALUirgt
+	 9TSsTdcz9qNTViI7RrZzLYfgebfd1Tx0rw8XPJsasccSYrzn3PFbLirENwEGXRRqiBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwHcELCX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 827EA606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 827EA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53685606A330;
+	Sat,  5 Dec 2026 13:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=KpUoXgeO
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
-	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.90_1)
-	(envelope-from <j@gnu.org>)
-	id 1xZqEz-0005oj-8j; Sat, 05 Dec 2026 08:55:54 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=fencepost-gnu-org; h=MIME-Version:Date:Subject:To:From:in-reply-to:
-	references; bh=/wc3k19K9svCFlx1pbji2PD3pPfLSS94MoA4Dt7n990=; b=KpUoXgeOvkRQlE
-	iuzmttveQiQWBAbyHLIKo/6HIUPdb0oVYjaJYpfsQ0rIkJIYtVPPy8qbduLWslLgTqnGGDAvl4H7o
-	K8tu0Oes8AFnFalJgbw1fKO//OHv3H+UDA0mOoIEamA4L7OfioOj0KO17kM0KdKFk9PXy7KTMQEWW
-	k0RRp3TM0Q14E87Kiz+nbmjG8Z53nrmPeItfQbFrZNyK+31SNkKkc9PubbbWP5rElBtWm5KRgbuyc
-	tPpH7uguJev7nzmxZOG40Tq8p/ihxu7CiJxD+vjS+EZwHHHh4rWViZ7XnYbPh2yZtbjpfKJVlmO0C
-	WRACaFcXjRxEUG7QvbSw==;
-From: Anush Veeranala <j@gnu.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-    Maxime Ripard <mripard@kernel.org>,
-    Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>,
-    Simona Vetter <simona@ffwll.ch>,
-    Rob Clark <robin.clark@oss.qualcomm.com>,
-    dri-devel@lists.freedesktop.org,
-    linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/fb-helper: Keep blanked outputs off across restore and
- hotplug
-Date: Sat, 05 Dec 2026 19:25:02 +0530
-Message-ID: <875wx7rfwp.fsf@gnu.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwHcELCX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796479076;
+	b=EQ/DXWgVqnFvgoRp3+pJljdjvWBKe1K1QHT3OMiAUBHhVPzQ5iLdiMKOGBn84lmgIfd7
+	 WMWbVR2czrAdmYZLooOPHCpXobQ9lPqN2U0Ry9Mw8W37ZzaoeK+QXjD22PKCbxfY1Od5W
+	 4M7UP6fpzrf9RcJ3N/6R2sA6Pg7BMjOdKdnP26Zt2aSkiyj8YSV0DW1N0oNMmFQeT9qlU
+	 Jr4Z94Amy1jMYUXVQVsgUP5+LYJAmAweERvKS+MSSC4BrqNNGmskQ7MaHfgevkHwCQFRu
+	 vZnjbabyenVkWQOnFwJRRAtgazYYS2Y85o4mH5zJvOoQiSHUYCopoSkCYjf3zl+OHFA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796479076;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:
+	 In-Reply-To:References:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=6g06CrrYb2LF/Xl5ueQRIeunMx2CSpx+VF39Ufzfkto=;
+	b=LAEO+Qf/PT5IzeSOpI3BREvJC4xKK/D0ykAy0tX1NU68vm7tEdh/17G2mAp+8qE4T2t1
+	 ItKxcHQRkLSir32NglgaQb6QcJYSGFKHf2L4ZKl9ZrgWfer10PRMI6VAskID/CVnsbzSS
+	 E+uxSUOp8I8XQsXlopYm+stTM1ZFyBmMTqooisojjyHJpNnMrWd+ob2rZZXCVYHxqdL/r
+	 p5IUJj+Fn/adz+oQg8Smg9eUA7P5qeceHcIGuKa/pSMC5vR1Fl1IO5UptHmVgHQOdkIDY
+	 qk9vDP1lHYwP1NZKlr0RpRzt2mcotLmt3Y879BuhUAdRsX4a/W5E2i2UoJGdHwRShRg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5295B1F0092B;
+	Sat,  5 Dec 2026 13:57:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796479076;
+	bh=6g06CrrYb2LF/Xl5ueQRIeunMx2CSpx+VF39Ufzfkto=;
+	h=From:Date:Subject:In-Reply-To:References:To:Cc:Reply-To;
+	b=HwHcELCXi/tEuUKwVtsKXRbsi8kaXpGbhqXqDbS3uHUlE4YJua5VVLKoUmYMUDsT5
+	 OklcUBOfYUW0wSt5zBnilAuGbxofKHopuf5UfKaxzzRv9w19BE/GpQZuXZ+ap3CDtb
+	 RFpGGcbwUSYrteZvBiexTLcp0GI4cGVzc6o60/Wfkr6x7dKHT+QZlGfzf0Hv5j86vr
+	 pbeK9Y6WtTg0QixpdJKyCVPUeUDQoxDnthu+ggnCCUYIcPtAIidssEzdor2VOBS5zY
+	 ZANAvzrSNElpHZDQwrULNMYBaUO2XcFoitaqq6npQBmbimbz86oJtgJlf++gAGDyuG
+	 jFGsHQNbImPIA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D5AC55034B;
+	Sat,  5 Dec 2026 13:57:55 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 05 Dec 2026 13:55:20 +0000
+Subject: [PATCH 6.18.y] serial: core: fix NULL pointer dereference in
+ serial_core_unregister_port()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,151 +84,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261205-serial-618-v1-1-ed1f370c3295@certik.com>
+X-B4-Tracking: v=1; b=H4sIAMcXFGsC/0WNzQ6CMBCEX4Xs2UVawoq+ivHQn1VqSCFdNBrCu
+ 9vqweN8+WZmBeEUWOBUrZD4GSRMMQe1q8ANJt4Yg88ZdKNJ6abD4psRSfXIrT90RzItkYdcmBN
+ fw+s7dgaqVV+/4fLj8rB3dktZKqY1wmiTiW4oSDj6ZZpGLHz/f4Bt+wDmfSr3oQAAAA==
+X-Change-ID: 20261205-serial-618-e3d7596a366d
+In-Reply-To: <2026100500-unmoral-shrunk-9a8e@gregkh>
+References: <2026100500-unmoral-shrunk-9a8e@gregkh>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Hugo Villeneuve <hvilleneuve@dimonoff.com>, 
+ John Ogness <john.ogness@linutronix.de>, Lukas Wunner <lukas@wunner.de>, 
+ Gerhard Engleder <eg@keba.com>, linux-serial@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, 
+ Ruslan Valiyev <linuxoid@gmail.com>, 
+ syzbot+9f57c1b2792029198fcf@syzkaller.appspotmail.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796478919; l=4002;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=nSM0U6zHApXfvWpqNs7KgWfXcBKW05PAM5iYMc274Fs=;
+ b=EnsnIledAKxuJ+uk9HHwWqw04Ow/bx9p3Dvek4MRnzgnN5oHyvhLDhGTzsesxWTd8Mp8sq8Z9
+ qJcFava2goKCETBxLKszINmUH0KzloQnBeZ1IjU6Z219KzWtboJfqEs
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-When fbcon blanks the console, drm_fb_helper_blank() commits the fbdev
-client's modeset with the CRTCs inactive. Two events commit that
-modeset again with the CRTCs active: a restore, which drm_lastclose()
-runs when the device's last user closes it, and a hotplug event, which
-ends in one. fbcon isn't told and still counts the console as blanked,
-so it doesn't blank it again, and consoleblank's timer, which runs only
-while the console is unblanked, doesn't restart. The display stays on
-until a key is pressed.
+From: Ruslan Valiyev <linuxoid@gmail.com>
 
-Opening and closing the DRM device, as fwupd does to read the screen
-size, or plugging in a display is enough. On a laptop serving headless
-with its lid closed, the internal panel then stays lit indefinitely.
+commit 499485a67fbacf4d9afbdb43522388c64f853428 upstream.
 
-Remember the DPMS mode of the last blank request in the fb helper, and
-have unforced restores on atomic drivers commit in that mode through
-drm_client_modeset_dpms(), so the outputs of a blanked fbdev stay off
-until it is unblanked. A hotplug's restore isn't forced, so this covers
-hotplugs too. Forced restores still light the outputs: fbcon forces
-one when switching back to text mode and unblanks right after, an
-unblank that can't commit while the previous DRM master, such as Xorg,
-still holds the device, and sysrq forces one to show the console.
+port->port_dev is NULL when no port device is installed: it is cleared
+on teardown, and never set if registration failed before
+serial_core_port_device_add().  serial_core_unregister_port() passes it
+straight to serial_core_get_ctrl_dev(), which dereferences it:
 
-Legacy drivers keep committing with the outputs on, since their DPMS
-only sets the connectors' DPMS property and wouldn't apply a
-configuration that a hotplug changed.
+  KASAN: null-ptr-deref in range [0x0000000000000040-0x0000000000000047]
+  RIP: serial_core_unregister_port
+  Call Trace:
+   serial8250_unregister_port
+   serial8250_remove
+   unbind_store
 
-Claude Code (Claude Opus 5.5) found the cause and wrote this patch and
-its description, in a session I started to find out why a blanked
-laptop panel stayed lit.
+Return early when there is no port device, and read port->port_dev
+under port_mutex.
 
-Fixes: bbb1e52402b2 ("drm/fb-helper: atomic restore_fbdev_mode()..")
-Signed-off-by: Anush Veeranala <j@gnu.org>
+Also clear port->port_dev on the serial_core_register_port() error
+path, where the port device has already been removed.
+
+Fixes: 84a9582fd203 ("serial: core: Start managing serial controllers to enable runtime PM")
+Reported-by: syzbot+9f57c1b2792029198fcf@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9f57c1b2792029198fcf
+Cc: stable@kernel.org
+Assisted-by: Claude:claude-opus-5
+Assisted-by: Codex:gpt-5.6-sol
+Signed-off-by: Ruslan Valiyev <linuxoid@gmail.com>
+Link: https://syzkaller.appspot.com/bug?extid=9f57c1b2792029198fcf
+Link: https://lore.kernel.org/all/20260826073237.1377668-1-linuxoid@gmail.com/
+Reviewed-by: Tony Lindgren <tony.lindgren@linux.intel.com>
+Link: https://patch.msgid.link/20260826084654.1392851-1-linuxoid@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ adapted to 6.18.y: release the explicit port_mutex on early return ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
+6.18.y takes port_mutex with mutex_lock() rather than guard(mutex),
+so the new early return unlocks it explicitly.
 
-Notes:
-    I tested this on drm-misc-next at b5a1ab58fb65 in QEMU 10.0.13 with
-    its qxl display, consoleblank=6, and PREEMPT, PROVE_LOCKING and
-    DEBUG_ATOMIC_SLEEP on. A program running as init read each CRTC's
-    active from debugfs's atomic state, and the console's blank with
-    TIOCL_BLANKEDSCREEN, after each step. Writing "on" to a connector's
-    status in sysfs stood in for plugging in a display.
-    
-      outputs after                                       before   after
-      the console blanked                                 off      off
-      the device's last user closed it                    on       off
-      a display was plugged in                            on       off
-      an unblank, as a keypress does                      on       on
-      a switch to KD_GRAPHICS and back to KD_TEXT with
-      the device held, as Xorg exits, then its close      on       on
-      another display was plugged in, blanked again       on       off
-    
-    "Off" means every CRTC's active was 0, "on" that every enabled CRTC's
-    was 1. The console counted itself blanked in every row but the unblank
-    and the switch back to text mode, before and after. After each
-    unblank, the CRTCs of the displays plugged in while blanked were on as
-    well. The kernel logged no warnings. Not tested: legacy (non-atomic)
-    drivers, which this leaves unchanged, and real hardware.
-    
-    To reproduce from a serial console or SSH, as a keypress on the
-    console unblanks it, once the console has blanked:
-    
-      grep active= /sys/kernel/debug/dri/0/state   # active=0
-      : <> /dev/dri/card0                          # open and close it
-      grep active= /sys/kernel/debug/dri/0/state   # active=1
-    
-    Claude Code also wrote the program I tested with.
+Tested on v6.18.66:
+- x86_64 W=1 build of drivers/tty/serial/serial_core.o, base vs
+  patched, no new warnings
+- booted base and patched kernels under QEMU/KVM with a PCI 8250
+  port: unbind and rebind of the port and the tty_tstamp_update
+  selftest pass on both. The syzbot NULL port_dev path and the
+  registration failure path were not exercised at runtime.
 
- drivers/gpu/drm/clients/drm_fbdev_helper.c | 16 +++++++++++++++-
- include/drm/clients/drm_fbdev_helper.h     | 11 +++++++++++
- 2 files changed, 26 insertions(+), 1 deletion(-)
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ drivers/tty/serial/serial_core.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/clients/drm_fbdev_helper.c b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-index 415764ee0..592b1f23c 100644
---- a/drivers/gpu/drm/clients/drm_fbdev_helper.c
-+++ b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-@@ -105,6 +105,17 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct drm_fb_helper *fb_helper,
- 		 * racing here, see drm_fb_helper_set_par().
- 		 */
- 		ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	} else if (fb_helper->dpms_mode != DRM_MODE_DPMS_ON &&
-+		   drm_drv_uses_atomic_modeset(fb_helper->dev)) {
-+		/*
-+		 * Keep blanked outputs off. Forced restores still light them:
-+		 * fbcon forces one when switching back to text mode and then
-+		 * unblanks, and sysrq forces one to show the console. Legacy
-+		 * DPMS doesn't commit the configuration, so legacy drivers
-+		 * keep committing it with the outputs on.
-+		 */
-+		ret = drm_client_modeset_dpms(&fb_helper->client,
-+					      fb_helper->dpms_mode);
- 	} else {
- 		ret = drm_client_modeset_commit(&fb_helper->client);
- 	}
-@@ -130,7 +141,8 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct drm_fb_helper *fb_helper,
-  *
-  * This helper should be called from fbdev emulation's &drm_client_funcs.restore
-  * callback. It ensures that the user isn't greeted with a black screen when the
-- * userspace compositor releases the display device.
-+ * userspace compositor releases the display device. If fbdev is blanked, the
-+ * outputs stay off unless @force is set.
-  *
-  * Returns:
-  * 0 on success, or a negative errno code otherwise.
-@@ -146,6 +158,7 @@ static void drm_fb_helper_dpms(struct fb_info *info, int dpms_mode)
- 	struct drm_fb_helper *fb_helper = info->par;
+diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
+index ae42a067f20d..8847ebdcca2c 100644
+--- a/drivers/tty/serial/serial_core.c
++++ b/drivers/tty/serial/serial_core.c
+@@ -3380,6 +3380,7 @@ int serial_core_register_port(struct uart_driver *drv, struct uart_port *port)
  
- 	mutex_lock(&fb_helper->lock);
-+	fb_helper->dpms_mode = dpms_mode;
- 	drm_client_modeset_dpms(&fb_helper->client, dpms_mode);
- 	mutex_unlock(&fb_helper->lock);
- }
-@@ -372,6 +385,7 @@ void drm_fb_helper_prepare(struct drm_device *dev, struct drm_fb_helper *helper,
- 	helper->funcs = funcs;
- 	helper->dev = dev;
- 	helper->preferred_bpp = preferred_bpp;
-+	helper->dpms_mode = DRM_MODE_DPMS_ON;
- }
- EXPORT_SYMBOL(drm_fb_helper_prepare);
+ err_unregister_port_dev:
+ 	serial_base_port_device_remove(port->port_dev);
++	port->port_dev = NULL;
  
-diff --git a/include/drm/clients/drm_fbdev_helper.h b/include/drm/clients/drm_fbdev_helper.h
-index 7575aaf34..3b02c336d 100644
---- a/include/drm/clients/drm_fbdev_helper.h
-+++ b/include/drm/clients/drm_fbdev_helper.h
-@@ -187,6 +187,17 @@ struct drm_fb_helper {
- 	 */
- 	bool deferred_setup;
+ err_unregister_ctrl_dev:
+ 	serial_base_ctrl_device_remove(new_ctrl_dev);
+@@ -3394,12 +3395,26 @@ int serial_core_register_port(struct uart_driver *drv, struct uart_port *port)
+ void serial_core_unregister_port(struct uart_driver *drv, struct uart_port *port)
+ {
+ 	struct device *phys_dev = port->dev;
+-	struct serial_port_device *port_dev = port->port_dev;
+-	struct serial_ctrl_device *ctrl_dev = serial_core_get_ctrl_dev(port_dev);
++	struct serial_port_device *port_dev;
++	struct serial_ctrl_device *ctrl_dev;
+ 	int ctrl_id = port->ctrl_id;
  
-+	/**
-+	 * @dpms_mode:
-+	 *
-+	 * DPMS mode of the last blank request. Unless forced, restores on
-+	 * atomic drivers keep the outputs in this mode, as nothing tells
-+	 * fbcon that a restore turned them on.
-+	 *
-+	 * Protected by @lock.
+ 	mutex_lock(&port_mutex);
+ 
++	/*
++	 * A NULL port device means there is no registered port device to
++	 * remove: serial_core_remove_one_port() clears port_dev on
++	 * teardown, and it is never set if registration failed before
++	 * serial_core_port_device_add().
 +	 */
-+	int dpms_mode;
++	port_dev = port->port_dev;
++	if (!port_dev) {
++		mutex_unlock(&port_mutex);
++		return;
++	}
 +
- 	/**
- 	 * @preferred_bpp:
- 	 *
++	ctrl_dev = serial_core_get_ctrl_dev(port_dev);
++
+ 	port->flags |= UPF_DEAD;
+ 
+ 	serial_core_remove_one_port(drv, port);
 
-base-commit: b5a1ab58fb6535064d79c26f3d53936e88769339
--- 
-2.47.3
+---
+base-commit: 2c7bb1d0212c23234a9f85123eb7a36eecc76776
+change-id: 20261205-serial-618-e3d7596a366d
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
