@@ -1,49 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468843;
-	b=YJw2owVbZUj6GmnItysHLLv8UM2bFPk6BcDh2Y4UoZJUCld7GAYEGr8O2/CL+63Wwtvs
-	 Rp5WN+vSeDw0bdZ4SGe9xNSO2p3fvkuMMmGs8FbDuUGcStPbC2NKDyJG+htI1Z8srggK/
-	 WBa0QOiFZONTeMnmmtGws2QEQJl7mt6jUv4sFTArX2AThiBZPBmlbFCeXEWvq+6lSXU02
-	 VObd0tWf7lSAwTtj5ufiPmN4WpKdEnccSx2gl7JLsBYIoRywmVLRF30NXvpGxIQimpxrc
-	 CogujLRHu+BRK9getBgiRZlZkLrvBqmgDYg7tKxF+4dczF6lESu3UkAwB+kEES5JISA==
+	t=1796468898;
+	b=N/Rqv7PD+bNWr9wvaX2UR2hTU6o63aJPd5x/ngE4ewUakc3AQT/xEE8GKx0AGqtzra9Y
+	 qGvGP+PXAY4qSzU70tK14cuoTB5MRAOgRPI+DTifqCo6BR7+l86M5luytAGp6jqxCf5dd
+	 pz03DRl2emMUIKUh9kJdx4L970lBb/USTnvtYvcJN20p8xzT/GO+kvtI1vFRWMn4IeYuT
+	 FKCCvXFHzUwRAdZyk0iBPm90+6E3qm/HBAJhv3QpMzS86fEeLU/XMtoLh1RbiMjH+4uhm
+	 sMRcgpIQ6zeyMcE1Z3Jsf9ElodCZOpeXJtkfRYfePJMvNn3U8W1Cj168QbheXh+WmWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468843;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=jXfhIzUvfuoOwYA/nv3n3Det/KnHrAzuI4Y+2+U8iC0=;
-	b=YQW+97jPFUJ5jk/EN81q1TuO/c/2YL1kEfZ4opFTE70IHvlDjuID6rshRkg2j/clxdhl
-	 +eEtg0Whs5VF0DsHSd90ATaTUHD+AFPDeFQrX3QXESpO0J+rRSjADm9Yua08e21n8h0EY
-	 YB5yNeI0N/vjh6rla7M/GEZKCa+zNk5Y3YaRAD+vz0mVBiz98+LcLFmR9m4/x9QQVQjp7
-	 +7si0Rt62HjD1BQDLT5pta/LCCYGykjpZJhEbDUZx3y2UrOdKQUEO731RRikIaS/JZuYM
-	 fLdsxNrRNWDQVtWf1//HmEGROkQMRe6fK5moxsYsaqzwn+tdNFurV+zR6Uw1ScjNiQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468898;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=m6y5vWHo8emPzb4g6lRSPPkHY66yp7qhgDjv5DSE0Zs=;
+	b=5QuOhSfGvqbqeViwDLBKzJOkaIKyE7VVLx7NAkVO9PrCpXk0yz+xGAJNl02dai/lcvFH
+	 /QinWOL0Z7l42NmQ/lUGCbXSaKf7K29x7g1SPtu/94JtC3TAA8mlZXUi+z9ibIe07GG1T
+	 Tyd82VQsZQAmLyX7auVt09GkpDaeZDMpvRnRqPDL8mTyZ28rRhyArigEUYg2TraWWXHp5
+	 rjh3OxhJ6jPhXKyh/xLfVxPRnZHjFfvRJ+P0rAOeJNnarWSrLiBNg4qDfeSIG79d5kOzS
+	 VvXIHLxT4InwKQStLISvChvgAUObHvlao6UJNRJjLuE0wylzOztciaqfsMkrVi/E0aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=Hma+Mpz7;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+ELMFQr;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDB9606A322;
-	Sat,  5 Dec 2026 11:07:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFDB9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE5D606A322;
+	Sat,  5 Dec 2026 11:08:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE5D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=Hma+Mpz7
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EF648A2067;
-	Sat, 05 Dec 2026 12:07:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796468838; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=jXfhIzUvfuoOwYA/nv3n3Det/KnHrAzuI4Y+2+U8iC0=;
-	b=Hma+Mpz7M2zmBt3q8qQ13t1UyYJvePmEJUuq3GdVv5a4o7HLsxqaECCDAfPh316/9lHI72
-	a2w2q1ITxWgrasV/IkqMxTI+DChwlPTBW7dxEc1RXek5YQGE1QFaTgEG7KSxGsQRaIdT3M
-	LKTuRZA5MCXMep49uhrDxas5IbTlyLWTjZjKJMqq7l0pquJGZDAxVgn8Ko/6G7t50+Y7vv
-	ekKZ6Acz9K2raIQ9DLKD0uVb//K96Y0jp1/aaP57/vQORSVpdWIZhb9wTegsdCD7NKUvwR
-	UEQ1sIyVsbcsdm0r0XPc65Pi03tIXaPER2rJ5uVcGoepUcFsqz9JWiPEU5OFoA==
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+ELMFQr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796468897; x=1828004897;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=m6y5vWHo8emPzb4g6lRSPPkHY66yp7qhgDjv5DSE0Zs=;
+  b=K+ELMFQrP8OQ1iNznsxZ7TSL+Qbs+F+Op6OXaqTLFWcHf/T0eLYYhNSY
+   pS5IdfR7kLylqXXZtD+JBn2B0E7m5PbmrLJMFICYvTcphPP+TgGBdS7lo
+   RQZWH8uWDducVrnFWZiHlzRaqDGUh3Xu/EU5WO6nwAuseQmL1vIogzJ7Z
+   Zk0gsBVNVi9pHuLhckP8KJP6k2tKqJSfXJxEsQaDOTiC7uUdzgKjqH54G
+   zxI6p9K0leHgnur9SMATgNOLHZWr+IbcSEzhouToenfzbyuiubyiXNhXN
+   qU8zqzBHHmCWu5+LfgTL1MIByB/MH3z/s6I7N0UNZzXDvD/v6kc7C6MRh
+   g==;
+X-CSE-ConnectionGUID: RVQo4QH2Q2awZQa31GYXaw==
+X-CSE-MsgGUID: xcch+n7GQxqGIhrwZc2kNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5364163"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5364163"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:08:17 -0800
+X-CSE-ConnectionGUID: 1xqgojPdQlWaKdhpQDkO2w==
+X-CSE-MsgGUID: h9htpRtBTw2mXqDoCCZTjg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14488701"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:08:14 -0800
+Date: Sat, 5 Dec 2026 13:08:11 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Adil =?iso-8859-1?Q?H=FCsrev?= Tepe <tadilhusrev@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v4 0/2] iio: proximity: add Imagis ISG5320A (Samsung
+ Galaxy XCover5)
+Message-ID: <axPwm2b85mMpF6CD@ashevche-desk.local>
+References: <20261205-isg5320a-v4-0-a9bb8573c064@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,44 +86,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 05 Dec 2026 12:07:13 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: javen <javen_xu@realsil.com.cn>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Subject: Re: [PATCH net-next v6 4/4] net: phy: realtek: add hardware
- timestamping for RTL8127a
-In-Reply-To: <20261204021116.66-5-javen_xu@realsil.com.cn>
-References: <20261204021116.66-1-javen_xu@realsil.com.cn>
- <20261204021116.66-5-javen_xu@realsil.com.cn>
-Message-ID: <a2095414fcff5615d0eb971b4c231534@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261205-isg5320a-v4-0-a9bb8573c064@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Javen
+On Sat, Dec 05, 2026 at 06:35:39AM +0300, Adil Hüsrev Tepe wrote:
+> This series adds an IIO driver and its DT binding for the Imagis
+> ISG5320A capacitive SAR/grip proximity sensor (I2C), as fitted on the
+> Samsung Galaxy XCover5 (SM-G525F, Exynos850).
+> 
+> Andy asked on v1 why this is a brand new driver: mainline has no driver
+> for this chip or its register map. The two Imagis drivers in the tree,
+> drivers/input/touchscreen/imagis.c (IST30xx touchscreen controllers)
+> and drivers/input/misc/isa1200.c (a haptic driver), are for unrelated
+> devices, and the SAR drivers in drivers/iio/proximity are for chips
+> from other vendors (Semtech, Awinic, TYHX).
 
-On 4.12.2026 03:11, javen wrote:
+Right, but sometimes different vendors doesn't mean completely different IPs.
+Have you checked for similarities? (I think it's implied by "mainline has no
+driver for this chip or its register map".)
 
-> [...]
+> v4 reworks the driver along the v3 reviews from Jonathan Cameron and
+> Joshua Crofts and the v2 review from Andy Shevchenko, which v3 had not
+> addressed, and fixes the two Sashiko AI findings on v3:
+> 
+> - Reads much less like a vendor driver: the per-line vendor references,
+>   the init-table read-back check, the CHIPID read and the dev_info()
+>   noise are gone, constant write sequences use regmap_multi_reg_write(),
+>   and the 16-bit registers use get_unaligned_be16().
+> - The init table was checked against the values read back after a soft
+>   reset (one unit): 29 of the 150 entries repeat them. Two are dropped.
+>   The other 27 are next to a register that the table changes and stay,
+>   because the register layout is not documented.
+> - The binding now requires vdd-supply, so Krzysztof's Reviewed-by on
+>   v3 1/2 is dropped. The driver uses devm_regulator_get_enable()
+>   instead of the _optional variant and always applies the power-on
+>   delay.
+> - Power management is simpler: no disable_irq(), no wakeup support for
+>   now (DEFINE_RUNTIME_DEV_PM_OPS), devm_pm_runtime_set_active_enabled(),
+>   no shutdown(), and the chip is put back to sleep if probe fails after
+>   starting it.
 
-> +static int rtl8127a_ptp_hwtstamp_set(struct mii_timestamper *mii_ts,
-> +				     struct kernel_hwtstamp_config *config,
-> +				     struct netlink_ext_ack *extack)
+-- 
+With Best Regards,
+Andy Shevchenko
 
-> [...]
 
-> +	/* The hardware is either on or off, only reprogram it on a change */
-> +	mutex_lock(&ptp->lock);
-
-IMHO this needs the runtime PM check too. The MAC may be suspended, e.g. 
-when ptp4l starts before the cable is plugged in.
-
-> [...]
-
-Thanks,
-Nicolai
