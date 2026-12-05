@@ -1,47 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479836;
-	b=NIXmP1f0ZYt4k+Obmo+1jRqNx8U3+BNV70fdeUlukJ96jbxTpbTWz8yELNOLQzc3SyVG
-	 QHK2jFRUbAbkQe9a/YwOWWiBWPW/Uw9ynTzdKOPPclwbZwY9WEdsDNuSpjsVgz6iJt17O
-	 o0mOugSt1cwN1e1siRr7SmSAcvh9Nqaichi+KibmeByCfCXRH/D2bd9tR8OuloUqklKfD
-	 cOFXq3fvutPfBf+KhfE+CBEwFJPUeO29fEjMQYRYaJ49CQqVmRo9QQNyj9QRFd9Lt8q+V
-	 tpeQBYqP0FWgZ2w35Zn89tzz+gG4CSp4ss3QmBOPrMiEj/0RYdbDE8eQnVxlI3baclA==
+	t=1796479882;
+	b=vOgH6d3iV9ATNfXK18fLtoOOnJSOy2hukmwY0rHgjX/vOz/thEDLdricmTYkiRCkhetB
+	 QgIbv+oqIJr6r8EYPID/Lc4kPkFAkm05PekYbYpqarSXbsFWYVoPvQ6NJncl65YsTpQNd
+	 DfcMbLZsch0E+ICNLUS6ClapuuTu6d/H/ZbcBrqSHl7Xz5D2z4TQNGB/WfoBTqiRVsNLW
+	 btdSuGBRc+WlKlKSPtPQAeI2SvigwHo1wWhyVhTM0OI/xNYH9Bf42B/vHZFzsI5pJVY0Q
+	 dW6PxQaPK8Y45H/EgyBR6FPN/r9sPtfOdcm7J8q5/2Fjd3DTPxlp9Q6XqEUTEvE44sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479836;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eifqGpyaL2tYrUFo9BfUC0etVAUzIZ00Jr9pi+diijk=;
-	b=b95jd0Q6nrD2752FghCutwPGH24A9aaIsnSwNU8S3Id6RfT0NIgmtTJXseEbztBl75DJ
-	 pV0VEJCLy3DesxQoJfje7pycxxh25sOnyWu5IXU5hP73g3ORXEHeBY7BAmWIjt7RH031z
-	 +7sHOfHsVN47JTaZSnRhwbEQMg1ig6bV6iUPrx+7e7RutcewgXrzdK+N7t621d3rhIS+z
-	 YLWzvLstMxXQ1uVJU/1alzz0ZQLKT2KwH/Yza9sQ2MDl64pZdP4aidgbkMCd3lHaSIno4
-	 gGvmERQejIt4qP1THRTUEuQzRfE+PzzNuZAeZOc9QLZzWtEC0AmaS+oreLGaI7L71rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479882;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MyvOloj+TnE0tOaWZMlHE2ilAWic6aTuI1PFRRVJmGg=;
+	b=wPD+QPoUeq3AIusOkWiuxs0EmvJs8aiA+fTVyfLSENFebx+wFHBmzKCX+Hs7rYC0bnNX
+	 lMbJXAblq53ccymN0NRfV3z5TOIVOnpw5GNZSoFXfNiXY8k4qrwA7bX7dmoRmtux+S2tF
+	 DOc2z8atq9ZV492AbgR7ZA4Ib6XUaGpdcteJ1Ab03IuOK90pc8JNCC4a69uLl/mln8i0V
+	 d0YN1eD5y3E9aehh5VzAieIFlvY42se+BiKa8FHFJE2iaYSw0C6UUGIuSnzRKV342Si6q
+	 XLuvFalmPUx+GWBM3Xv0ImLyM5jHdpeTEw2UuIKx4fIyvfug/68iNpVHvkkbmTa0s8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9RS5Cwh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ud12vOx0;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AD3606A322;
-	Sat,  5 Dec 2026 14:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7C3606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:11:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C7C3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9RS5Cwh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDE941F00936;
-	Sat,  5 Dec 2026 14:10:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796479835;
-	bh=eifqGpyaL2tYrUFo9BfUC0etVAUzIZ00Jr9pi+diijk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=I9RS5CwhMNIQxxfGf28oM6wOVXCSB4Sx592GDjSY721TKQnSIqS5yxyrx/qt163w8
-	 kGtMbgd58r8PRjup7aoQEvgMjrQzY42pGf38P9KwWPY0b4LwW3yWCd/5H+ymYaQTKc
-	 y7AFcijwWUKV4PNoxJB37wqKOs24/QZBCmoDqNkNPE7NOs+Jmft3/bFVE1IhlKib/F
-	 MI3nXmuDEYt9ZKwDLdUTJaPKRBmEZrXqOKhM9fTvzrCyW4viyDKEG9GPCHLLf89G40
-	 h8fngLwCZwk5bMAjCNPykiVgC1OOD+OWmMJKciJHtyV+hLpjzXPjGuukRwxdz0LLaF
-	 Q7RugnHHiPnNw==
-Message-ID: <58e3580d-4488-4d13-80c6-27189e26991c@kernel.org>
-Date: Sat, 5 Dec 2026 15:10:12 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ud12vOx0
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38748027e51so2029725eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 06:11:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796479881; x=1797084681; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MyvOloj+TnE0tOaWZMlHE2ilAWic6aTuI1PFRRVJmGg=;
+        b=Ud12vOx0AEydsX+ThZ//CdxyWyl+LMSXwT7tD35gl/bthIo7WMtHTvGqVXpqVNYUyT
+         lcaodkIIYJWA/ppRxUFV15K6Bqi5FUOCt89zTnMYxRWVWqnxoI03s1vqofEXD8invptA
+         qx7CBzwZE7l81xKlNr8Ngr5MtM6OQoJlxLf6ljMiTw5CxFTs6THP50FBpFzHhmFgllZi
+         Y7ffM5M1vh6U8hilSNWK4UOaWBPlvbjVpXmsoM9+No9T9l9tV41bnAxx5O8YfIVmf1tt
+         7A3wr04hzpbdrQ6kziPd6I9ZB5nmyC3lSH+ar0spnSlZNGUhhB4MbcT1EYGcbCDybRLy
+         XxwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796479881; x=1797084681;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MyvOloj+TnE0tOaWZMlHE2ilAWic6aTuI1PFRRVJmGg=;
+        b=YhDkEq2sxOnmHt1US5dplLw1COE4OCfJDkr/G/lmZEh6xhi6ztXhOneMyQsMYr1Iud
+         4V19m6S6nF8YHIzz3freGYs2TZrwQJhGjj5SQPb8I1HcNfVDibRrlCZeKzR5hDgJKtm3
+         PlznOm7ZR8mWo0qKXf/i4alh5IfkbP+wTq59s5WV3wUg6bJ1Mb0+axhGaaXCMNTH1+fX
+         m+8Csp/MTGBkj1Bt47SI6Gq7itWpjuWzfAWgvtQDswv6okAcOVFyAn1GFLktuRCMbP4J
+         Cl+TZ6IxYvT5Ca76sKuA1IZ4K7JzHLfPsGL9w39s/CO6gXB1wRXQByWqDjEKYKA/IBdm
+         2QxA==
+X-Forwarded-Encrypted: i=1; AL+hErGQ9GmBINHGgBaBny1DGelWhOgXOyif9v6WsDZlAH5Qc9m4Z3tBJ0c2MqsznkIXvQC9/CncOYGi4EZccE8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPeLgdHaJErlRSeMqDzstR9kdk6KDlhj6jVkvA+gvEkBtEqoZT
+	RW8IXyznqdnySHSM3E0cRyBpx1T/6TzJNy2niA+l1QJE26BH5otA5muo
+X-Gm-Gg: AZFdTZfEB/KEOih0uj9hrs/pDJuk9BSbEBmRDy60gr22exRat5hr+qBzKxdxfVrPzF6
+	eoGKHpAoUaIPMuVhZ+zvR9Gfjd4M+OkiuFpGeJ7RRRp6pIa7Kghp2Iz0XCObpvMGNQvMspNYtgb
+	Fzr121fZryO+wDmxT3ThsNOl46JVnMcATmDDm8A1oVviJmmGMyTuzRUHeEdRLv2qGtmfQxn04zo
+	yVrwAkzRyRhV6cKT/+D7k88FCFWx3BrymaSyyqSIIlY+IJnlbr8fqZuS4GmUTfgu3sEsUGOs1Cq
+	bjBPiHLzmivQvx+vp/3slF5qq/3L3LztUawU4lu+e+LpfLNxSAGjixO1HnkIe9eCLkaEv9psuAD
+	/WsReEHjsq+xgfraq1+a/4H2xFtgCcz8ivgVxmZoMFL4+OCcGrwyV8k4/JDwyJkgwpDrX5gLUpx
+	gyiev6qUyD38ZACsWVaq5Gs3ctTWashOFlrvfO4xsx04xkhUzkOR0owaXDyeaGp5SlnkTcbI01p
+	nJDVtx1+qWjlp0ylahQRU7+VhKsMWoehofRQK+LCg556uS4wmPraHd0Z5gsH6ygApbiUKJyPedg
+	H+pXLBibt9B7aH+TOt2RbABkd+lmCmsn7zh10JTYm3r7tFll6gmG/I7k
+X-Received: by 2002:a05:693c:8310:b0:384:b001:4350 with SMTP id 5a478bee46e88-387521cd479mr5354089eec.24.1796479880819;
+        Sat, 05 Dec 2026 06:11:20 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm27624419eec.7.2026.12.05.06.11.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 06:11:20 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Duoming Zhou <duoming@zju.edu.cn>,
+	Pontus Fuchs <pontus.fuchs@gmail.com>
+Subject: [PATCH ath-next] wifi: ar5523: cancel the TX watchdog work outside ar->mutex
+Date: Sat,  5 Dec 2026 14:11:11 +0000
+Message-ID: <20261205141111.3778160-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,106 +96,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for 650, 700
- and 750 MHz
-To: Young-Jun Hong <nirvanah@nirvanahyj.com>,
- Henrik Grimler <henrik@grimler.se>
-Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Chanwoo Choi <cw00.choi@samsung.com>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, linux-samsung-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261201094226.GA817@localhost>
- <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 05/12/2026 14:43, Young-Jun Hong wrote:
-> Like the APLL and KPLL that use `exynos5420_pll2550x_24mhz_tbl`,
-> the VPLL is also registered as a `pll_2550` PLL, so the output rate
-> is derived from the same formula:
-> 
->     Fout = 24 MHz * M / (P * 2^S)
-> 
-> The registers were also rechecked on my ARTIK 10 board. The VPLL
-> register values matched the table entries (325,6,1 / 175,3,1 /
-> 250,4,1), all three configurations reported PLL lock, and 1200 GPU
-> OPP transitions under load completed without a lock loss or GPU fault.
-> I reviewed these results, but I agree that this is still evidence from
-> a single board.
-> 
-> For context, I previously worked on products based on the ARTIK 10
-> platform, although I was not involved in Exynos clock or PLL design
-> and I do not have access to internal documentation today. The
-> references above are therefore limited to the public kernel sources
-> and measurements from my board.
-> 
-> LinkedIn:
-> https://www.linkedin.com/in/young-jun-hong-09101922/
-> 
-> Given the lack of a public user manual, I would appreciate input from
-> the Samsung maintainers on whether VCO frequencies of 1300, 1400 and
-> 1500 MHz with these settings are considered valid for VPLL on
-> Exynos5420/5422.
-> 
-> I will hold v2 until there is feedback from the Samsung side.
+ar5523_stop() takes ar->mutex and calls cancel_work_sync(&ar->tx_wd_work)
+with the mutex held. ar5523_tx_wd_work() starts with
+mutex_lock(&ar->mutex). If the watchdog work has started and waits for
+the mutex when ar5523_stop() reaches cancel_work_sync(), ar5523_stop()
+waits for the work and the work waits for the mutex. The interface does
+not go down, and since ar5523_stop() runs under the RTNL and the wiphy
+mutex, network configuration on the system hangs with it.
 
-I have no clue and I also assume there were different bins, I think,
-which could explain missing some frequencies. This should be compared
-also with vendor kernel for Odroid XU3 and XU4. And with older designs
-as well, because this is Exynos5420 as well and vendor kernel clearly
-limits MPLL at 600 MHz (e.g. arch/arm/mach-exynos/clock-exynos5420.c
-from Galaxy SM T800 vendor dump)
+tx_wd_timer is re-armed on every submitted frame and every
+WDCMSG_SEND_COMPLETE, and queues the watchdog work when
+AR5523_TX_WD_TIMEOUT (2 s) passes without a completion. ar5523_stop()
+holds the mutex across three synchronous commands that each wait up to
+2 s for the dongle, so the timer can expire inside that window when
+frames are still outstanding at stop time.
 
-Best regards,
-Krzysztof
+lockdep reports the dependency:
+
+  WARNING: possible circular locking dependency detected
+  ...
+  -> #1 (&ar->mutex){+.+.}-{4:4}:
+         mutex_lock_nested+0x44/0x100 kernel/locking/rtmutex_api.c:580
+         ar5523_tx_wd_work+0x39/0x260 drivers/net/wireless/ath/ar5523/ar5523.c:919
+         process_one_work+0xae3/0x1e30 kernel/workqueue.c:3497
+         worker_thread+0x6da/0xf30 kernel/workqueue.c:3661
+         ...
+  -> #0 ((work_completion)(&ar->tx_wd_work)){+.+.}-{0:0}:
+         ...
+         __flush_work+0x556/0xf00 kernel/workqueue.c:4602
+         cancel_work_sync+0xcd/0xf0 kernel/workqueue.c:4795
+         ar5523_stop+0xb4/0x150 drivers/net/wireless/ath/ar5523/ar5523.c:1080
+         drv_stop+0x193/0x470 net/mac80211/driver-ops.c:45
+         ieee80211_do_stop+0x1919/0x29e0 net/mac80211/iface.c:777
+         ieee80211_stop+0x165/0x2f0 net/mac80211/iface.c:871
+         __dev_close_many+0x29b/0x700 net/core/dev.c:1838
+         ...
+
+Release ar->mutex before the works are cancelled, as ar5523_stop()
+already does for stat_work, whose callback takes the mutex as well.
+Nothing after timer_delete_sync() needs the mutex:
+ar5523_rx_refill_work() and the RX URB completion handler do not take
+it, and ar5523_free_rx_bufs() calls ar5523_cancel_rx_bufs() without it
+on disconnect. AR5523_HW_UP is cleared under the mutex before the
+unlock, so the RX completion handler does not queue rx_refill_work
+again and WDCMSG_SEND_COMPLETE no longer re-arms tx_wd_timer.
+
+A watchdog work that already waits for the mutex now gets it after
+WDCMSG_TARGET_STOP. Make ar5523_tx_wd_work() return without resetting
+the dongle when AR5523_HW_UP is clear.
+
+Fixes: b7d572e1871d ("ar5523: Add new driver")
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+Duoming Zhou sent a fix for the same deadlock in 2022 that dropped the
+mutex for the cancels and took it again; Kalle Valo called that a hack
+and asked for testing with a real device:
+https://lore.kernel.org/all/20220522133055.96405-1-duoming@zju.edu.cn/
+This patch ends the critical section before the cancels instead, like
+the existing cancel of stat_work, and does not take the mutex again.
+
+Found by a scan for cancel_work_sync() called while holding a lock that
+the work callback takes.
+
+I have no AR5523 hardware. Tested in QEMU (2 CPUs, mainline 007722b8211f,
+syzbot's upstream config: PREEMPT_RT, lockdep, KASAN) with a test program
+that emulates the dongle with raw-gadget on dummy_hcd. It differs from a
+real dongle in two ways: it answers every command with
+WDCMSG_SEND_COMPLETE, which the driver counts as a completed data frame,
+so tx_nr_pending goes below zero, tx_wd_timer is never deleted and the
+watchdog work runs every 2 s while the interface is up; and it waits
+1.5 s after each LED-off command before it reads the next one, so
+ar5523_stop() holds ar->mutex for about 3 s while the watchdog work is
+queued or running. On real hardware this needs frames still outstanding
+at stop time with the last completion less than 2 s before the cancel.
+
+Without the patch, 4 of 4 instances reported the lockdep splat above (a
+fifth gave no result). The cycle does not depend on PREEMPT_RT: the same
+test on a non-RT 7.4-rc3 kernel gave the splat too, the interface-down
+call stayed blocked for more than 40 s and a hung task report followed.
+With the patch, 4 instances ran the test in a loop for 10 minutes each
+without a lockdep, KASAN or hung task report (a fifth did not boot). In
+runs that keep the console log, each round on each instance also brought
+the interface up again after a down that raced the watchdog, saw the
+watchdog work run again, and unplugged the dongle while the interface was
+up; no report. Without the AR5523_HW_UP check, the watchdog work that had
+waited for the mutex reset the dongle right after ar5523_stop() in 5 of 5
+instances; with it, no reset was logged during ar5523_stop() in 6 of 6
+downs.
+
+Build tested with GCC 8.5.0 and W=1 (drivers/net/wireless/ath/ar5523/
+ar5523.o): no warnings.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ drivers/net/wireless/ath/ar5523/ar5523.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/ath/ar5523/ar5523.c b/drivers/net/wireless/ath/ar5523/ar5523.c
+index 66ac396..62fd39c 100644
+--- a/drivers/net/wireless/ath/ar5523/ar5523.c
++++ b/drivers/net/wireless/ath/ar5523/ar5523.c
+@@ -917,12 +917,17 @@ static void ar5523_tx_wd_work(struct work_struct *work)
+ 	 */
+ 
+ 	mutex_lock(&ar->mutex);
++	/* ar5523_stop() may have stopped the dongle while we waited */
++	if (!test_bit(AR5523_HW_UP, &ar->flags))
++		goto out;
++
+ 	ar5523_err(ar, "TX queue stuck (tot %d pend %d)\n",
+ 		   atomic_read(&ar->tx_nr_total),
+ 		   atomic_read(&ar->tx_nr_pending));
+ 
+ 	ar5523_err(ar, "Will restart dongle.\n");
+ 	ar5523_cmd_write(ar, WDCMSG_TARGET_RESET, NULL, 0, 0);
++out:
+ 	mutex_unlock(&ar->mutex);
+ }
+ 
+@@ -1077,10 +1082,10 @@ static void ar5523_stop(struct ieee80211_hw *hw, bool suspend)
+ 	ar5523_cmd_write(ar, WDCMSG_TARGET_STOP, NULL, 0, 0);
+ 
+ 	timer_delete_sync(&ar->tx_wd_timer);
++	mutex_unlock(&ar->mutex);
+ 	cancel_work_sync(&ar->tx_wd_work);
+ 	cancel_work_sync(&ar->rx_refill_work);
+ 	ar5523_cancel_rx_bufs(ar);
+-	mutex_unlock(&ar->mutex);
+ }
+ 
+ static int ar5523_set_rts_threshold(struct ieee80211_hw *hw, int radio_idx,
+-- 
+2.53.0
+
