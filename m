@@ -1,56 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796497016;
-	b=Ar7hjR8ZcYyRA+J/QOuyCXifwwZqTv/A2NUkXR6lwFuGI74OONjBYou80mgzENyocvFu
-	 1XSUoWq2v5+JM8laBmLvjmAU5Nbw2HffjNif3osj5VjEKvPl7m+9PB6MqyflaPC6GDifS
-	 xTml2XFS/CBiP2pjc+k1C9JHxzKzY3Q81sq/ejf9GyjbVjKz7mgbrMXptERAuof1UUueM
-	 rs1Iqkd2CQVthgHYz+wocoXXM1lMW5Hj2Jen4clztvpH9knjHzwlgR0qGTjDka9cyQD62
-	 J2i9pfkPYTOH5o3ox3fnvLtciqELYaaeQoSN6Tw+6A5nezWlBAMJZlplgqJ6NDZafQw==
+	t=1796497200;
+	b=kIYyWWhWKRgeP9fsg2Blpp1sNG3fSQA1JlDNwZbvVAJIInw1I5a/ClZPNcBF/pSldRy9
+	 s3Xq7QS0riOb/wItcJnxaND4KrSYrT2YbclakzQiZKIuukSpzRGwmSnRpPEONx8aJwmsb
+	 w5CaO8S/P5O12SMuUyXiFYOKcGurgqe97zPp/WvhvtnoGL7PeJ4pLI+oF+h09xpq3mfIm
+	 QourR/BTO1HCamU1P0CkYddL7FM5awhVfqXjl1gBe2hzadle+Lz4HehS2z7ceSTHAnp9F
+	 qoAUtH1YM0iMLIGuwoRqtfkKsLuJKKBqvAUG0HpplaQRckZHL1H3lKq/v5gFDs2eBCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796497016;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
-	 Date:MIME-Version:Content-Type;
-	bh=7SDtJvD77icdyIVPBGyLAj0BPTJqQfUQZfCsOQEloog=;
-	b=cHD8JU8f6yDV00LKqZ/XegiMRTtwwHk5rDsEhpEBtVXXPDX537QaUCBtT186ibA6COqK
-	 7xq7qTtogClET3itEOHe9LWw3VZxPOXUrL+vxm0afjYdIn+jKT0V6gghy+HxM1OhbFtXu
-	 6hw5JEDEkePqkrDcMHvy0QLei8Ao+VxJ4GjuWjsctwM8SIIulfd8wwCFRfK8fwME6sl0G
-	 ftR3uG4tAH4jDC1s/OIHGH0RsaPcjI6YhAjAWL+o2BDzy4p3bOk8jOoKmiqaf2TnBq9CY
-	 wszzDnPpdQArm0ZD/p84RbIvRVXHoSPMvw6GMIVo27fPB4R++Tc5PVutTUlI9xKUSTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796497200;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=bqrqNJbON2wU/R4iEspPdeZ/0Y0ruqfXPWXnVyZq9pU=;
+	b=jvSy+S7NVCmkVEkVzLvYukkCxoWMq0aGp4T+vep75oU9Pd6XdRNATEBos86+mu7H2Nlr
+	 dLSFtp5xWNgt0y99Cy1kEr78fPh3pkx+GIIimJLcIgcNc325n32D/nEnKRB7F+s+E1Bok
+	 gNrjLBRQ6al2uED8X+KSaCv3XBh72oHmrzd2DEceTbenayM2hVzKyUHWvBIjbbKcdytDI
+	 2sQH/kjcsrKWlw+tVMs349TRtyJJ7lMsfepeznReh0d7d04qYB3CxaUYfkHdEjK9FpnQj
+	 JjOLBn/OA+FswsNj93/kCdyKDvQzNHvWqo7mouAnf2fSiuQdQmRAdNG9wRBfNFWJnBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=manguebit.org;
-	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b="Yn/E9cBu";
-	arc=none smtp.remote-ip=143.255.12.172
-Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DeTVhG3e;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB32F606A31F;
-	Sat,  5 Dec 2026 18:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB32F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE03606A31F;
+	Sat,  5 Dec 2026 18:59:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE03606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=Yn/E9cBu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:Subject:Cc:To:From:
-	Message-ID:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=7SDtJvD77icdyIVPBGyLAj0BPTJqQfUQZfCsOQEloog=; b=Yn/E9cBuxxitPNO0iyg2vqyr4A
-	KX7NBqKRQS7FL/NgB5uelo0jQ9k0kZ5oG5KGYTT0/jZxHP1SUVLSRbfU0StBIEYtv7MEYySG6Dty3
-	MHCBaGEOqOqtl34BU6/Rg94LpoOF6pB2XmOfz1O+jAFB3iuU5wqKe3ekiehvbm+NLhAuw4SB/cLDW
-	wHoN4r1OlYA8vUsPk2dSdOsLOt3+l7NqvGUc2ZrvksBJ9Srv2/JFsTgzOoBindYjWzuaGD/ApAmex
-	cqhR0gqlnaJZjzN11tXGMpv25oxdNe6Z1hPi9T08FC5wD3YlUsfroLgfNJ2a8DpMxvNXiAvK4ANco
-	DtRAoSTQ==;
-Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xZuwA-00000001mAQ-40k4;
-	Sat, 05 Dec 2026 15:56:46 -0300
-Message-ID: <7ac8f1dc929e80e0f9bdfcd89f71559d@manguebit.org>
-From: Paulo Alcantara <pc@manguebit.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] smb client fixes for 7.4-rc6
-Date: Sat, 05 Dec 2026 15:56:46 -0300
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DeTVhG3e
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5GmQxN2653994;
+	Sat, 5 Dec 2026 18:59:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=bqrqNJbON2w
+	U/R4iEspPdeZ/0Y0ruqfXPWXnVyZq9pU=; b=DeTVhG3ezBKPIU67x0p12a/eR4u
+	3zDgZIwO+VVljNFfxuDjM0TR9TUJ0IA6sKzPQfPOF8F5gZe/0FYe213EJBs63Op/
+	TQb1D5R/SSwEahktUsENcHDysYiuVdYw4sb90w/WtVD52yw2n1lLQ6HjJXsA3oae
+	GOyKeg4kgbeHHULeXXTpi+XNiTuHr2JlG6aY0aW2wYl1vkItEH+ov4oSxmxpEm+x
+	HDSpStGpFaDQkoRlpqXr/DaRphtFSqRqPg+2MK/5TqjQn8TAB+uhSvZpPPPMjdoi
+	SedjPcW+sd3U0BsYNuxHwmFosvEZaAOXuuR10rQkod3WKGpVQl3qj/XA6CA==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbn4su9q-685
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 05 Dec 2026 18:59:57 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B57S8KE3536815;
+	Sat, 5 Dec 2026 07:28:08 GMT
+Received: from hu-devc-hyd-u22-a.qualcomm.com ([10.213.103.158])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B57S8vP3536799
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 05 Dec 2026 07:28:08 +0000 (GMT)
+Received: by hu-devc-hyd-u22-a.qualcomm.com (Postfix, from userid 4818662)
+	id 1E6AF6BE; Sat,  5 Dec 2026 12:58:08 +0530 (+0530)
+From: Abhishek Reddy Sudugu <abhishek.sudugu@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Abhishek Reddy Sudugu <abhishek.sudugu@oss.qualcomm.com>
+Subject: [PATCH v1 1/2] arm64: dts: qcom: lemans-evk-qep170: Add PCIe switch iommu-map overlay
+Date: Sat,  5 Dec 2026 12:58:06 +0530
+Message-ID: <20261205072807.4076019-2-abhishek.sudugu@oss.qualcomm.com>
+X-Mailer: git-send-email @GIT_VERSION@
+In-Reply-To: <20261205072807.4076019-1-abhishek.sudugu@oss.qualcomm.com>
+References: <20261205072807.4076019-1-abhishek.sudugu@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,119 +86,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-ORIG-GUID: r7glFkkB69iKXxM49jqwkcieZTu3fAdK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA3NSBTYWx0ZWRfX34BG324CrVm4
+ A7SHR/FKtDnmRyYiOQTXYlWUkQpsirAscdsix52ViAWlN2930uUReykTjG2SgIbQNle8zW1Nbkn
+ /1ZYUvCY9IPqwgWByii+9Dnqn0noOOs=
+X-Authority-Analysis: v=2.4 cv=QvLLTlyd c=1 sm=1 tr=0 ts=6b145f2e cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8 a=QwTtfNyoRGFt7mWj44EA:9
+X-Proofpoint-GUID: r7glFkkB69iKXxM49jqwkcieZTu3fAdK
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA3NSBTYWx0ZWRfX7EG3Cvnv9p+d
+ teg1/fBa/AhiMYN5K67knqin+wFvkLnYJun4tXfQdfNWmO0ZO+KBJlXSV4/wPgLu2QyGKOxeBbD
+ AaWZgiUCWLpU96PjXml9srXAZXSq4WKKCjF6QPIhxd4/dFw1H9gZzp/skUSexHSmU3NJ3yoLbei
+ Gk3xdpmTrBtE0MHmPm8t9MfxsphO1KusICHOwqITmeVFzhM9/U8z4xe259QJezs953IzmSmd2v7
+ Nl03N/iL2cz8YQgxIKdUhSSCTKactaeCKdK4gEe0tkLjW47eWMfomdxCmnZjfyHZtcq3WfnSHjL
+ BUtiNVRzxX/NFhV5mnW2qkGxaR2oR8nvDBrXClrrfB9kz9lmb0Wb215xJtVaVO4qm55lVxYH9ZX
+ 9sbYzw+wVVh6VID/HveD9ji1iIppvkwDn9AMtQwNEUDp1g3ng5JCipCPC/hyCN1yvbde0HRXWcg
+ AhmRmKmv7/Wvq9mqO+A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 bulkscore=0 lowpriorityscore=0 clxscore=1011 suspectscore=0
+ phishscore=0 spamscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050075
 
-Linus,
+The QPE170 is an IO expander add-on board that connects to the
+Lemans EVK via the PCIe1 interface. It integrates a PCIe switch
+with the following downstream ports:
 
-Please consider pulling these smb client fixes for v7.4-rc6.  The main
-ones fix races around the SMB Direct connection that a reconnect can tear
-down while it is still in use, a nonce reuse in the message encryption,
-and a heap buffer overflow in the LZ77 compressor on big-endian systems;
-the rest are smaller client fixes.  All but the mfsymlinks one are for
-stable.
+  - 1st DSP is routed to a PCIe Gen4 x4 expansion slot.
+  - 2nd DSP is routed to PCIe Gen3 x4/SATA 3.3 x4 lanes.
+  - 3rd DSP is routed to an NVMe M.2 slot.
+  - 4th DSP is connected to the on-chip xHCI USB controller,
+    which drives USB 3.2 Gen2 Type-A and Type-C ports.
+  - 5th DSP is connected to the on-chip AHCI SATA controller,
+    which drives the SATA 3.3 ports.
 
-Thanks,
-Paulo
+Add an overlay to configure the iommu-map for all devices visible
+through the switch, assigning each a unique SMMU stream ID
+(0x0080-0x008b) to enforce DMA isolation per device.
 
-----------------------------------------------------------------
-The following changes since commit 088c27249716d8484acbd2fb2bc89f301e11cba4:
+Signed-off-by: Abhishek Reddy Sudugu <abhishek.sudugu@oss.qualcomm.com>
+---
+ arch/arm64/boot/dts/qcom/Makefile             |  2 ++
+ .../boot/dts/qcom/lemans-evk-qep170.dtso      | 26 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/qcom/lemans-evk-qep170.dtso
 
-  Merge tag 'cifs-fixes-7.4-rc5' of https://git.manguebit.org/linux (2026-11-28 12:52:26 -0800)
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index daf9e3f895b8..156234b8e666 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -61,6 +61,8 @@ lemans-evk-el2-dtbs := lemans-evk.dtb lemans-el2.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= lemans-evk-el2.dtb
+ lemans-evk-ifp-mezzanine-dtbs	:= lemans-evk.dtb lemans-evk-ifp-mezzanine.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= lemans-evk-ifp-mezzanine.dtb
++lemans-evk-qep170-dtbs	:= lemans-evk.dtb lemans-evk-qep170.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= lemans-evk-qep170.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= mahua-crd.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= milos-fairphone-fp6.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= milos-nothing-asteroids.dtb
+diff --git a/arch/arm64/boot/dts/qcom/lemans-evk-qep170.dtso b/arch/arm64/boot/dts/qcom/lemans-evk-qep170.dtso
+new file mode 100644
+index 000000000000..0588078b4870
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/lemans-evk-qep170.dtso
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++/dts-v1/;
++/plugin/;
++
++&{/} {
++	model = "Qualcomm Technologies, Inc. Lemans EVK QEP170";
++};
++
++&pcie1 {
++	iommu-map = <0x0 &pcie_smmu 0x0080 0x0 0x1>,
++		    <0x100 &pcie_smmu 0x0081 0x0 0x1>,
++		    <0x200 &pcie_smmu 0x0082 0x0 0x1>,
++		    <0x220 &pcie_smmu 0x0083 0x0 0x1>,
++		    <0x240 &pcie_smmu 0x0084 0x0 0x1>,
++		    <0x260 &pcie_smmu 0x0085 0x0 0x1>,
++		    <0x268 &pcie_smmu 0x0086 0x0 0x1>,
++		    <0x300 &pcie_smmu 0x0087 0x0 0x1>,
++		    <0x400 &pcie_smmu 0x0088 0x0 0x1>,
++		    <0x500 &pcie_smmu 0x0089 0x0 0x1>,
++		    <0x600 &pcie_smmu 0x008a 0x0 0x1>,
++		    <0x700 &pcie_smmu 0x008b 0x0 0x1>;
++};
+-- 
+QUALCOMM INDIA, on behalf of Qualcomm Innovation Center, Inc. is a member 
+of Code Aurora Forum, hosted by The Linux Foundation
 
-are available in the Git repository at:
-
-  https://git.manguebit.org/linux.git cifs-fixes-7.4-rc6
-
-for you to fetch changes up to 9b62aa64ed00237526f4ac67358d742e192c7a00:
-
-  smb: compress: fix LZ77 match length on big-endian (2026-12-04 11:19:28 -0300)
-
-----------------------------------------------------------------
-smb client fixes for v7.4-rc6
-
- - Fix several races around server->smbd_conn, which a reconnect can
-   destroy via cifs_abort_connection() while smbd_get_parameters(),
-   smbd_register_mr() and the debug handler still use it without a
-   reference or lock; readers now take a socket reference under
-   server->srv_lock
-
- - Fix the SMB Direct RDMA I/O limits underflowing to zero during a
-   reconnect when there is no connection, which dropped the negotiated
-   RDMA sizes
-
- - Return the real error from smbd_get_connection() instead of a
-   made-up -ENOENT, so mount and reconnect report the actual RDMA
-   failure
-
- - Use a per-session counter for the nonce of encrypted messages
-   instead of random bytes, to keep the nonce unique as the protocol
-   requires and avoid AES-CCM/GCM nonce reuse
-
- - Fix a heap buffer overflow in the LZ77 compressor on big-endian
-   systems, where the match-length calculation read the words in the
-   wrong byte order (ksmbd compressing READ responses and the client
-   compressing WRITE data)
-
- - Fix a one-to-two byte out-of-bounds write and a wrong idmap key in
-   sid_to_key_str(), caused by shifting the top SID authority byte by
-   the wrong amount
-
- - Accept a zero DataOffset in CIFSSMBRead(), which Windows sends for
-   reads at or beyond EOF and a recent bounds check wrongly rejected
-
- - Fix -EACCES when a non-root user creates a read-only file without
-   O_EXCL, by setting FMODE_CREATED from the server's CreateAction
-   rather than the open flags
-
- - Fix a lost wakeup on the inode oplock/writer flag bits by using
-   clear_and_wake_up_bit(), which could leave a writer blocked
-   indefinitely
-
- - Don't let the mfsymlinks probe overwrite an earlier reparse-point
-   error in the getattr paths
-
-----------------------------------------------------------------
-Anh Nguyen Hoang (1):
-      smb: client: fix shift of SID authority[0] in sid_to_key_str()
-
-Enzo Matsumiya (1):
-      smb: client: fix -EACCES when creating read-only file without O_EXCL
-
-Mark Bundschuh (1):
-      smb: client: handle zero DataOffset in CIFSSMBRead()
-
-Michail Andreas Michalopoulos (1):
-      smb: compress: fix LZ77 match length on big-endian
-
-Stefan Metzmacher (8):
-      smb: smbdirect: add smbdirect_socket_get() and smbdirect_socket_put()
-      smb: client: return the real error from smbd_get_connection()
-      smb: client: change server->smbd_conn only under server->srv_lock
-      smb: client: pass server to smbd_get_parameters()
-      smb: client: pass server to smbd_register_mr()
-      smb: client: don't use server->smbd_conn without a reference or lock
-      smb: client: don't use zero RDMA limits without a connection
-      smb: client: use a counter for the nonce of encrypted messages
-
-Yashvardhan Saraf (1):
-      smb: client: don't let the mfsymlinks probe overwrite an earlier error
-
-Zhenwen Liang (1):
-      smb: client: use clear_and_wake_up_bit() for the inode flag bits
-
- fs/smb/client/cifsacl.c       |   2 +-
- fs/smb/client/cifsglob.h      |   3 +
- fs/smb/client/cifssmb.c       |   6 +-
- fs/smb/client/connect.c       |  18 +++--
- fs/smb/client/dir.c           |  37 +++++----
- fs/smb/client/file.c          |  12 +--
- fs/smb/client/inode.c         |   4 +-
- fs/smb/client/misc.c          |  13 ++--
- fs/smb/client/smb2ops.c       | 109 +++++++++++++++++++++------
- fs/smb/client/smb2pdu.c       |  12 ++-
- fs/smb/client/smbdirect.c     | 170 ++++++++++++++++++++++++++++++++++--------
- fs/smb/client/smbdirect.h     |  11 ++-
- fs/smb/common/compress/lz77.c |   6 +-
- fs/smb/smbdirect/socket.c     |  27 +++++++
- include/linux/smbdirect.h     |   3 +
- 15 files changed, 338 insertions(+), 95 deletions(-)
