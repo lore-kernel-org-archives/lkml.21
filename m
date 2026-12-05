@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473863;
-	b=NCfp0toolgasVIw3jiCr5/hMoznbA+w87jjA9tLljeUB71iAYhUySdR/kA33VTDupOff
-	 9YnLGsjp/0LdGY3o98OnovCqbDMV2Rt1CLOsKfNxgt2pSncKCvyHrfTb6WX+BfsbFBsRS
-	 JYavmj0oIGlv3E4r6Mr+ilqCCOgWedsXh0/m3BgZWCHM8/U7rXsmjb+8X9pcVdbUTsNbz
-	 nCStF4wasR66/CzH3hhmyBs0uBmw7yBXZzSniPeCKWuCRKYXauohjW957WHH6hRM9nCXe
-	 iEccpwEwcfawQmONFP0us1vRPvuq/akyKiROVIkrcmHfe26yoIR3pmsJOrM8HpBCyeQ==
+	t=1796473862;
+	b=ZfMrvraGzRydhLDZFNQMqiA2kzeA8f44eR/ravbXDuMFDLv3VA8D6kEVoyThDmt+9Xen
+	 fBBqaKNAlcL0jpnh/sxiZdNeYOtB/6mX/1HW8Aoe6aHNCHy1493r3LcmSIXD/6l2GWtWn
+	 +4T/DLO1Z/uerMFM9EriNuipKk/++L6QmaFUHTneyhgdzb+LnXbE4WXcKlKEGNJ7gEW4t
+	 V+z9mi9JbE1ZRorWwOIAprV/IG/BzMiOyGUPmBhrc88RLJgyfcmbQdxk1lavFr9Qxir/D
+	 s/jk9HKbuH4tf4TSSSXAQ5XPuJL6UANF4aRuLv5ioayOLXGnS+qWYt6RYzQ1u+UzBfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473862;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=uGkaye+bQDv3ziH5RqrxHmxM0FFezopKNJ6DpHcqq+g=;
-	b=K2hszCe5ybptl2BUxGxGGUFT+w8Jf8VGZW5Uo1sfFqsSdHCnIryeMMuUg7fb6SvTkxl1
-	 byaG3yG3r812XyUKmV3rxZCKTVijM3OzV+ajv3v4Fawlqu1by7FbcIP5ev7u2S3/rKcNd
-	 Gb4uP6+VGw7HuF6P3sMCepnkqSP4EbACwBmmhlOowxQFGQqWoiZGEe2KiivgoEeNJKlrx
-	 kqoT9nmpH0Lye/O2FP2MUXkPU4EI7BKlaoXWGIcwFC0pJmHOJANd2+e9a+IT3vi1Wmk/t
-	 ruSe9HV2yHaauzeiLscV63YiVuUcBvT+gFh8D38NV9rEBvz22lixg39ZkVg7eWnSQ1g==
+	bh=r4pEDHcT+jXvHMJb6t95YG0AuEb4Mqdq3HJS8eujI8c=;
+	b=QDX7FSSOB7LlkR82b5+5/IzZqyIFU/r3eKfrtje37nWc1GGQAuxIPlyVqketqX+QVgXR
+	 SLJFI1GWDIfZCLWXeMcla39Ejdhfo1yt9owcOHIDYMda6SROg1+KTgFHpKMFdHt4rGlf3
+	 zlnb7w2A9Mr7NCEXyw1/WZWciESn1VxY/N/3SSORTdwheVWRUJAhAOXIN31JglZm2kzlZ
+	 QGvKQC/o5H1xvw4z5sJM0dcPFjF/nuxJ5hPZPpdc6WiiBMXUA1f20qJDAE7XZQxeK7BiK
+	 Lr6JSbQ70JNP9OhHeJScnYiW394ACcCGdJBu0X5DoMYB8fwfpd4uWIEUfMlGr9pfsXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLUryvkF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqMtGs7w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B21E3606A334;
-	Sat,  5 Dec 2026 12:31:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLUryvkF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3ED1F0092B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D49606A322;
 	Sat,  5 Dec 2026 12:31:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqMtGs7w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499711F0092B;
+	Sat,  5 Dec 2026 12:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473863;
-	bh=uGkaye+bQDv3ziH5RqrxHmxM0FFezopKNJ6DpHcqq+g=;
+	s=k20260515; t=1796473862;
+	bh=r4pEDHcT+jXvHMJb6t95YG0AuEb4Mqdq3HJS8eujI8c=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hLUryvkF8AUcje2+opkohhTHXrF5VDW5fwEbwWv2igVC5LRaPhdXXOw4REymOtH2z
-	 zU5sAzxGaN/UdXv/fSa1qHw9fOtYQZfo0373k8karpNh9DbRmXezuSP+pnOdIufTJj
-	 tf6yEp6ra9NwW+1m1s03cpUkvHTM1K+kuhDaL8yJ+YteZt/aodbLMTGulvizARHag0
-	 rRvTPoguuHRTwu7dE5gFZK02aWMnJfNbth03buEupr4O/rGv6hYCfKSC6po1rsWqWQ
-	 PF/QArBKqLlrtLC/O9lniIq2Xf2tt0WT/S73dEzHn6Yrn4l8lViHKx0TwE7doPTQUn
-	 9Vky41CpAYnnw==
-Subject: Re: [PATCH net-next 2/2] ipv6: keep a superseded pcpu dst working
- until its holders notice
+	b=ZqMtGs7wHZ8tem+emn05HcXZzPgUex5DkyOW5o5Rik9Y+rhtdaGSzpf/QoprwLhDn
+	 qrKlvKsrCjoqazFNANN6uq6mBFfG3Igdw3UcRDAGOuA/R9KKOyFahKJY0UuzeKsAVT
+	 vVG3wrXltkqotgP9dZyCZ7ytEkE1N6B4XHFbJqaZoB8M77nGxFPK0iOcYgSPLFUYLg
+	 3rNUK1fOJpg2yQ8jj4J47P5U6RbuMOFX7siVlkFbbsvdpGYXtP/fXWpRKB4EY6rF9y
+	 AWZczjY3XsdKNfnjacGgPK8o2efKTpfxY7m3w0d110lrGa3Ik+j9C7VK50EANFWYqQ
+	 EVKs3xjzeFX9A==
+Subject: Re: [PATCH net-next 1/2] ipv6: base dst ownership on
+ RT6_LOOKUP_F_DST_NOREF only
 From: netdev-bot+sashiko@kernel.org
 To: ralf@mandelbit.com
 Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, horms@kernel.org, linux-kernel@vger.kernel.org,
  dahern@nvidia.com, andrea.mayer@uniroma2.it, antonio@mandelbit.com
-Date: Sat, 05 Dec 2026 12:31:02 +0000
-Message-ID: <179647386221.3146.9662783054271208111@kernel.org>
-In-Reply-To: <f595ecd06c4bb9dedaedaa5205b05bd46702d837.1796382820.git.ralf@mandelbit.com>
-References: <f595ecd06c4bb9dedaedaa5205b05bd46702d837.1796382820.git.ralf@mandelbit.com>
-X-sashiko-severity: High
+Date: Sat, 05 Dec 2026 12:31:00 +0000
+Message-ID: <179647386079.3146.11342277645201573853@kernel.org>
+In-Reply-To: <4ce33518174bd6b736b3535b3e3ede02c6d23184.1796382820.git.ralf@mandelbit.com>
+References: <4ce33518174bd6b736b3535b3e3ede02c6d23184.1796382820.git.ralf@mandelbit.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,140 +76,139 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix is incomplete.
-- [Medium] The patch puts a stale nexthop pcpu rt6_info (rt->sernum != 0)
-  on the uncached list.
+- [Medium] rt6_dst_release_deferred() in net/ipv6/route.c (line 162)
+  drops the allocation reference of the uncached FLOWI_FLAG_KNOWN_NH…
 
 --
 
-ipv6: keep a superseded pcpu dst working until its holders notice
+ipv6: base dst ownership on RT6_LOOKUP_F_DST_NOREF only
 
-This changes rt6_get_pcpu_route() so that an invalidated pcpu dst of a
-nexthop-object route is put on the uncached list instead of being
-dst_dev_put() when it is taken out of its per-CPU slot. The slot's
-reference is now dropped after an RCU grace period, so that
-RT6_LOOKUP_F_DST_NOREF readers are not left with a freed dst.
+This commit makes RT6_LOOKUP_F_DST_NOREF the only signal for dst
+ownership, instead of membership in the uncached list. For the uncached
+FLOWI_FLAG_KNOWN_NH RTF_CACHE clone, ip6_pol_route() no longer hands
+the allocation reference to a NOREF caller. That reference is now
+dropped after an RCU grace period by a new helper,
+rt6_dst_release_deferred().
 
-Link: https://lore.kernel.org/netdev/20261201174021.7211-3-dsahern@kernel.org/
+Link: https://lore.kernel.org/netdev/20261202161942.GA2800642@shredder/
 
 > diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index 39bcfa1ce01b1..df4d670bcfa60 100644
+> index d3c77941d2cf8..39bcfa1ce01b1 100644
 > --- a/net/ipv6/route.c
 > +++ b/net/ipv6/route.c
-> @@ -1499,8 +1499,8 @@ static struct rt6_info *rt6_get_pcpu_route(const struct fib6_result *res)
->  		/* Paired with READ_ONCE() in __fib6_drop_pcpu_from() */
->  		prev = xchg(p, NULL);
->  		if (prev) {
-> -			dst_dev_put(&prev->dst);
-> -			dst_release(&prev->dst);
-> +			rt6_uncached_list_add(prev);
-> +			rt6_dst_release_deferred(prev);
-
-[Severity: High]
-The commit message describes two problems with a superseded nexthop pcpu
-dst:
-
-  1. dst_dev_put() turns a dst that is still held into a discard.
-  2. The slot reference is dropped without a grace period while
-     RT6_LOOKUP_F_DST_NOREF readers may still be using the dst.
-
-Is the same pattern still there in fib6_nh_release_dsts()?
-
-net/ipv6/route.c:fib6_nh_release_dsts() {
-    ...
-	for_each_possible_cpu(cpu) {
-		...
-		pcpu_rt = xchg(ppcpu_rt, NULL);
-		if (pcpu_rt) {
-			dst_dev_put(&pcpu_rt->dst);
-			dst_release(&pcpu_rt->dst);
-		}
-	}
-}
-
-On a group replace, this runs synchronously under RTNL for every IPv6
-member of the replaced group:
-
-replace_nexthop()
-  nh_rt_cache_flush(net, old, new)
-    fib6_nh_release_dsts(&nhi->fib6_nh)
-
-The member nexthops stay live, so readers on other CPUs can still get to
-their pcpu slots. Suppose the dst's references are the slot plus the
-child reference of an xfrm bundle B, and B's call_rcu() is already
-pending. Can this sequence free the dst under a NOREF reader?
-
-CPU1                              CPU0
-rcu_read_lock()
-ip6_route_input() takes the
-pcpu dst NOREF from its slot
-                                  fib6_nh_release_dsts()
-                                    xchg(ppcpu_rt, NULL)
-                                    dst_release()     /* 2 -> 1 */
-                                  B's grace period ends; it does not
-                                  cover CPU1's read section
-                                  dst_destroy(B)
-                                    dst_release_immediate(child)
-                                                      /* 1 -> 0, freed */
-uses the dst
-
-On a single nexthop replace, replace_nexthop_single() swaps nh_info. Then
-nexthop_put(new) reaches this path from an RCU callback:
-
-nexthop_free_single()
-  fib6_nh_release()
-    fib6_nh_release_dsts()
-
-The grace period problem doesn't apply there. But wouldn't dsts still
-held by sockets, a tunnel dst_cache, xfrm bundles or queued skbs be
-blackholed, just as the commit message describes for
-rt6_get_pcpu_route()?
-
-A nexthop replace looks like the most direct way for a nexthop pcpu dst
-to be superseded. Should fib6_nh_release_dsts() also use the uncached
-list and the deferred release?
+> @@ -147,6 +147,21 @@ void rt6_uncached_list_add(struct rt6_info *rt)
+>  	spin_unlock_bh(&ul->lock);
+>  }
+>  
+> +static void rt6_dst_release_rcu(struct rcu_head *head)
+> +{
+> +	struct dst_entry *dst = container_of(head, struct dst_entry, rcu_head);
+> +
+> +	dst_release(dst);
+> +}
+> +
+> +/* Drop a reference after a grace period, so that RCU readers that found the
+> + * dst without one can still use it and take their own.
+> + */
+> +static void rt6_dst_release_deferred(struct rt6_info *rt)
+> +{
+> +	call_rcu(&rt->dst.rcu_head, rt6_dst_release_rcu);
 
 [Severity: Medium]
-Before this change, dst_dev_put() set dst.obsolete to DST_OBSOLETE_DEAD.
-Now a pcpu dst with rt->sernum set goes on the uncached list, and its
-obsolete stays DST_OBSOLETE_FORCE_CHK.
+Should this be call_rcu_hurry() rather than call_rcu()?
 
-When the device later goes down or is unregistered,
-rt6_uncached_list_flush_dev() does this:
+With CONFIG_RCU_LAZY=y on offloaded (rcu_nocbs) CPUs, plain call_rcu()
+can leave the callback in the lazy bypass for up to the lazy flush
+interval, which is about 10 seconds. The existing last-reference path for
+the same object deliberately avoids that:
 
-	rcu_assign_pointer(rt->dst.dev_rcu, blackhole_netdev);
-	...
-	from = unrcu_pointer(xchg(&rt->from, NULL));
-	fib6_info_release(from);
+net/core/dst.c:dst_release() {
+    ...
+		dst_count_dec(dst);
+		call_rcu_hurry(&dst->rcu_head, dst_destroy_rcu);
+    ...
+}
 
-It does not change obsolete or sernum. ip6_dst_check() then returns early
-for dsts that have a sernum:
+dst_destroy_rcu can only be queued once the deferred put has run. Every
+uncached clone therefore lives for at least two grace periods, and the
+first one may be lazy. During that window it still pins rt->from (the
+fib6_info and its nexthop), rt6i_idev, the dst->dev reference and the
+lwtstate.
 
-	if (rt->sernum)
-		return rt6_is_valid(rt) ? dst : NULL;
+> +}
+> +
 
-So the rt->from check, which rejects other flushed uncached dsts, is
-never reached.
+[ ... ]
 
-rt6_is_valid() compares rt->sernum against
-rt_genid_ipv6(dev_net(rt->dst.dev)). After the flush that is init_net,
-because blackhole_netdev lives there. For a route in a non-init netns,
-ip6_rt_pcpu_alloc() took rt->sernum from the original netns. Every netns
-counter starts at 1 and goes up by one per FIB change.
-
-Can the stale sernum equal init_net's current fib6_sernum? If so, would
-ip6_dst_check() accept the blackholed dst? The socket, tunnel dst_cache
-or xfrm bundle holding it would then keep sending into blackhole_netdev
-until init_net's fib6_sernum changes.
-
-The commit message says rt6_uncached_list_flush_dev() detaches the dst
-"like any other uncached dst", but other uncached dsts have a zero
-sernum. Does the flush path, or the move to the uncached list, need to
-clear rt->sernum or mark the dst DST_OBSOLETE_DEAD?
-
->  		}
+> @@ -2310,12 +2325,14 @@ struct rt6_info *ip6_pol_route(struct net *net, struct fib6_table *table,
+>  		rt = ip6_rt_cache_alloc(&res, &fl6->daddr, NULL);
 >  
->  		pcpu_rt = NULL;
+>  		if (rt) {
+> -			/* 1 refcnt is taken during ip6_rt_cache_alloc().
+> -			 * As rt6_uncached_list_add() does not consume refcnt,
+> -			 * this refcnt is always returned to the caller even
+> -			 * if caller sets RT6_LOOKUP_F_DST_NOREF flag.
+> -			 */
+>  			rt6_uncached_list_add(rt);
+> +			/* A RT6_LOOKUP_F_DST_NOREF caller does not inherit the
+> +			 * reference ip6_rt_cache_alloc returned. Dropping it
+> +			 * after a grace period keeps the dst alive for the
+> +			 * caller's RCU section.
+> +			 */
+> +			if (flags & RT6_LOOKUP_F_DST_NOREF)
+> +				rt6_dst_release_deferred(rt);
+
+This path runs on every KNOWN_NH lookup that allocates a clone. It is
+not limited to explicit NOREF callers, because
+ip6_route_output_flags_noref() always sets the flag:
+
+	flags |= RT6_LOOKUP_F_DST_NOREF;
+
+That means users of the refcounting ip6_route_output() API reach it once
+per packet too, through:
+
+ip6_route_output()->ip6_route_output_flags()->
+    ip6_route_output_flags_noref()->fib6_rule_lookup()->ip6_pol_route()
+
+Those users include raw hdrincl sends, nf_dup_ipv6 (TEE/dup), IPVS
+xmit, and seg6local End.X with nh6. Remote traffic can drive several of
+them.
+
+>  			rcu_read_unlock();
+>  
+>  			return rt;
+> @@ -2715,13 +2732,10 @@ struct dst_entry *ip6_route_output_flags(struct net *net,
+>  					 int flags)
+>  {
+>  	struct dst_entry *dst;
+> -	struct rt6_info *rt6;
+>  
+>  	rcu_read_lock();
+>  	dst = ip6_route_output_flags_noref(net, sk, fl6, flags);
+> -	rt6 = dst_rt6_info(dst);
+> -	/* For an uncached dst, refcnt is already taken. */
+> -	if (!rt6->dst.rt_uncached_list && !dst_hold_safe(dst)) {
+> +	if (!dst_hold_safe(dst)) {
+
+Before this patch, these callers inherited the allocation reference. They
+paid one dst_release() and one hurried grace period per clone.
+
+They now pay an extra refcount increment and decrement here, plus one
+extra RCU callback per packet on top of the final dst_destroy_rcu.
+
+The commit message only says the reference "is dropped after a grace
+period instead". Could it also mention this extra per-packet cost for
+ip6_route_output() users and explain the choice of call_rcu() over
+call_rcu_hurry()?
+
+The later patch in the series, "ipv6: keep a superseded pcpu dst working
+until its holders notice", reuses rt6_dst_release_deferred() for replaced
+per-CPU dsts and keeps call_rcu(). The issue is therefore still present
+at the end of the series.
+
+>  		dst = &net->ipv6.ip6_null_entry->dst;
+>  		dst_hold(dst);
+>  	}
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796382820.git.ralf%40mandelbit.com
