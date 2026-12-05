@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796464562;
-	b=MhAONWkdTWUYcdFcWeQp9xA6xxcntkDkYuKf5BnbHwQIxRGAtKWzPRD+X9eepiWfIVwZ
-	 Sq1CC6LslDP8vbtk7RUlO3QgqGDIpXb9YBEAIw6wYwx1Bsv1mQ/Z4Bs0P4O7DArwSzR5j
-	 TyEVxmP0BzdhIFJ7uz2xs7oEoPZGC90N8qfySqYjnDom1KUpc09A7gQrlvQqwsbyXK1Lv
-	 GSTagzuXphhxiidJTVM6hI0hYVbLTDaWLRDxzoIvZDWyfuSy3tv20eyXoWq6ceRUNjP7J
-	 dQM0VbF5/XYc+siwJTKh/fTeNmsdAAyrWplH4aFoCLu3VqBXYj7b9MseL+5HDL+uq5Q==
+	b=gBgAtb3+u15RbX4fBe4iOhwCAxR1XSAZEeqOrFBSzPXmx6SZhFa4BpEQo5vX/Q1S2hkP
+	 kxW7ZEnLioxzxhNLhnMMTMMuEczWd1ZAM6XwZbCO7kG16DpI9SE31pb4GaHnr1eZ0vqxV
+	 ILbjkFR4cXkBVIZdPot15ctBfdv4eg+GgNTUWaHR2y8YrFNyxyp0Rxc8kOlskIbFzMpAR
+	 IhxlqS5XKKlvSEQfwIyLTY2kGP5O4IPoDI5YdChTaHa+V9tsq7/92aMyrjd60wf+ZnEua
+	 t2InGHCkGBzgxaRhCO5mpW4H7NdBkolS+XW1ewI7Y2p4HqiOvpacI02Ixor9YBEGdWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796464562;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,67 +13,68 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=yyv7/iVhpC41rnJW13784hOJxgv47J1aNLy3+jK4EDo=;
-	b=zhx59Yqij0Zie04goX3Eft0A3H6Ym8xSvUQwrMJmoKO0kBnQrnmqkUZwrKEI8qv1RDiJ
-	 87Xn0bKeagkPZvHYF5LV9CbaX58BIs4FUrs1yJDxKH6fQxyuFaAgSQLqcFRJBs2RwmfpG
-	 wFkSqhWgItm5V6o53tgnzcXrUl95IS3aErh+/wFnYKqOf89SUtQ3K2j9XXpNdSM/M2KvB
-	 CGcSVElvMyBaa5JiTce/kxCobdeK9EZczACQ5ElBxOezZOFpoQuMrFI1Gey5C6smHX6uG
-	 kpsQT7IUCEWR1m9qwTudFeZv9LQLtpwD0qkOKhiMDw6wNnPFospDhmimOVHXmAFTWsw==
+	bh=iDkmKw+pWpWkZNxOcYYicyYw35czfJZnsUPbpXRTrvE=;
+	b=z7Wh5OGU19cSiXV52fc4THYl5TEHBkydaJZy0paa97l+CLkS6CDKOZ1F/bFFwD2pDyte
+	 WVLl/aslyEMAzf6lnkaLoRLgdPWOjuWTbkuibVxe7DyYhlMKhqwYtOfCyioLkFYVK82O7
+	 ojFJtJ7B7FFjqYupDcKYUphceBRhcy63G3x2t+65cPXjFWEDtIgqph5x7Q4McLXCUVk75
+	 Dh130OrS0vnD3CiT8pnXf4IIZy8x19A1VslEZ82qeghmTq9shjJOzgP62oDcXbogR9/P9
+	 V0S98/Tufxdlk2E0RA0Q0A32DCzIFASq3P2bkXp1rGJI0424/Uyf+0pOwrB0LtAD5fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GGkewnHj;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b6fo8HMF;
 	arc=none smtp.remote-ip=192.198.163.19
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3935606A33A;
-	Sat,  5 Dec 2026 09:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3935606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 533D0606A683;
+	Sat,  5 Dec 2026 09:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 533D0606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GGkewnHj
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b6fo8HMF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796464562; x=1828000562;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=yyv7/iVhpC41rnJW13784hOJxgv47J1aNLy3+jK4EDo=;
-  b=GGkewnHjCH1tais6g57BC5dwMwXFT1IcF6KXGEki0nJX2kCMeHmx+WBq
-   IVwLQXhJkTnbNpppOfZ8nYXSqK1dlOpAR0Hx/rZcsLDDilPRtr1hky3Fl
-   kvwy4twTbXQo+k8iu5qz/cNQNWkC7d994Z3/I+9o4I8/9LWg4kY0Z0bKs
-   b2a3bphnQGtfwWyG1Y+UBfA3XaXPW22vgDYbZEl0ZfrH+mJQYPO5OgGSh
-   NK29x5DeYZmzC/Tkytl3UcA22POhExZx45lnoBkPZyhbXpKKfSnbkMzJn
-   zcTtaFrpuSNJ+x6Zo4Iv/5pOUyeIQEfxyTI1BW9YfQp+t1vifyIFBYhjt
-   g==;
-X-CSE-ConnectionGUID: ZpMoFWoiT1yLkHp45EysVw==
-X-CSE-MsgGUID: fnsr6zcbTtqj0G08BUgqLg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5457054"
+  bh=iDkmKw+pWpWkZNxOcYYicyYw35czfJZnsUPbpXRTrvE=;
+  b=b6fo8HMFbUDus3O2npwWWtjsl14MdVqaivTa3b/RVw1K2LBiD8OJtSWg
+   2kn85bxheTpUcWEvbF5an4fhwB1RgtbgBC8VA3pxDzzgkHTV7bnMHFJzJ
+   vEb1sC02BUpT8W7wltXuS2gQMMc2G39qqg8eJZVLhuzkIPURcYOi8/M2N
+   dgCuoUjgJ0F8M65hCazRuV60BNgrK8kYe2ol4zaGaMRivZbq/hp+yc/1J
+   UjIEHSHBRPoppyuKSYIsyaLSrYm/VsHttun3S/S3D7bm/rtSSmTpoI3bS
+   /0FtcgobnGMjVN2rXmfWLOIx25aJstEjftZQwmicE/EFoIBtzPMUKDos3
+   Q==;
+X-CSE-ConnectionGUID: Hk8ksjMsSGy5O6mkVCP3BA==
+X-CSE-MsgGUID: SmXGinkNSnez1AXMrzEj3g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5457061"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5457054"
+   d="scan'208";a="5457061"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
   by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:01 -0800
-X-CSE-ConnectionGUID: bLqgJ70wT2+Vjis8wGOhJg==
-X-CSE-MsgGUID: bWo7RoraT/+sNcQu198bUg==
+X-CSE-ConnectionGUID: /Zzap5/aSr+RqqeGCFUJ2Q==
+X-CSE-MsgGUID: HqQZjkzbRFGHHgiVQoh14Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14169147"
+   d="scan'208";a="14169144"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
   by orviesa006.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmUm-00000001m1T-2zgE;
+	id 1xZmUm-00000001m1R-2uAZ;
 	Sat, 05 Dec 2026 09:55:56 +0000
-Date: Sat, 5 Dec 2026 17:55:11 +0800
+Date: Sat, 5 Dec 2026 17:54:56 +0800
 From: kernel test robot <lkp@intel.com>
 To: Mark Pearson <mpearson-lenovo@squebb.ca>
-Cc: oe-kbuild-all@lists.linux.dev, derekjohn.clark@gmail.com, i@rong.moe,
-	hansg@kernel.org, ilpo.jarvinen@linux.intel.com,
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	derekjohn.clark@gmail.com, i@rong.moe, hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com, platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH 05/13] platform/x86: lenovo: tlmi: New tlmi driver for
  common WMI implementation
-Message-ID: <20261205012559.FBN3JiSI-lkp@intel.com>
+Message-ID: <20261204204204.q82KETVp-lkp@intel.com>
 References: <20261204022032.3074618-6-mpearson-lenovo@squebb.ca>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -102,21 +103,21 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Mark-Pearson/platform-x86
 base:   linus/master
 patch link:    https://lore.kernel.org/r/20261204022032.3074618-6-mpearson-lenovo%40squebb.ca
 patch subject: [PATCH 05/13] platform/x86: lenovo: tlmi: New tlmi driver for common WMI implementation
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261205/20261205012559.FBN3JiSI-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205012559.FBN3JiSI-lkp@intel.com/reproduce)
+config: i386-randconfig-1006-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204204204.q82KETVp-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204204204.q82KETVp-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261205012559.FBN3JiSI-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204204204.q82KETVp-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   drivers/platform/x86/lenovo/tlmi-config.c: In function 'tlmi_config_probe':
->> drivers/platform/x86/lenovo/tlmi-config.c:73:73: error: implicit declaration of function 'MKDEV' [-Wimplicit-function-declaration]
+>> drivers/platform/x86/lenovo/tlmi-config.c:73:66: error: call to undeclared function 'MKDEV'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
       73 |         td->class_dev = device_create(&firmware_attributes_class, NULL, MKDEV(0, 0),
-         |                                                                         ^~~~~
+         |                                                                         ^
+   1 error generated.
 
 
 vim +/MKDEV +73 drivers/platform/x86/lenovo/tlmi-config.c
