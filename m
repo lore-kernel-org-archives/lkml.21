@@ -1,94 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796513567;
-	b=rUZqNzOiijeBwwPJqfwWfLjbryrwFCYYue9olzAFp7ky/enq1NK7baa+vq6DaWAPu9O4
-	 STlxVijEHR3obQ2T8nNyJxj+PnzoSDnIqnox5nBtEXULu8AjWSZuk3HHN11/QlLB5NptW
-	 ePbFestPa0H1BXAtc55Q5YjhR7yerv06LJNvTu7xobwPQU4Msx5YVyBy7js5ebOIfXUEB
-	 njh0YI4M2AiZRluCa+Q1bATl+kUW8shUaIAFBYed0bPzZzrhQhdXkm99w7JVeyphuV/Uq
-	 pC+JHlhFRwqcpMVopbEf64Z1KV2W321Rxizc5Fkd/M7bifsX8FXsJsmjHl1nYhXpdTQ==
+	t=1796513635;
+	b=RaTqQ8PaxxymyfkK7w/rF+RZhpjpl7VC+GN8iGLMhE6IX5RWbvavwA2OrydFRlP8oBRg
+	 y2LrpARAtPIIrbE4Z4pk8LA+XCfhHk0KbWJBntGq6qbyknzUpZoU4pA7OyVgmTl4VfH4l
+	 D41WNjBW5nZxGtu505EBn66sLatkz9W1ipIBYUy5oNLmqJ24awgX5VOis5JFIVsEiqOby
+	 BSqfdavRpMTdBuoJDLHFGHbp10n9Qqux1ht9aQbWoVgCrDpY4ISnclgxWISsFQNsJYOuv
+	 /kxLSiFB81Z2ulqgBnBdoo+o+Zz9taZEUHeYPk1t+wsruhhO0MjtpFfYblFyYWiGR2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796513567;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:User-Agent;
-	bh=CvP0iPN7rDcOOKP954kyoU09rGgalw+Qi4KZZoxmxiA=;
-	b=IBirFP8QVpk1gcnMErkgOzUbLBNbSgzzAfkHQotTL73RFZh0kOrpmq8EOxd1R/95c7h4
-	 HNGWXfICFZAVHP3XiCK5cFwKvSW+3E3WETo5sXvqeWG5g/m5pHs/z+TlCaSgQqtijxpHU
-	 Fo1U37X0YvSaWavWSBJWWddVVjdFNwuRL7bkxJD9RY/MCXUAfx9kOwRz8ICdn199G71L+
-	 E/2BfCtjg11D6Pxm8mBNHDOQv+5yuirzTmCD8xuH0ZPD04BRGFxW8EtYlTqsxZV8Y/eE9
-	 5XavUAT2s5NwUwyFc/kK0YAFN7nk5zy85BWQEG9q3xq4jBF9/NZko8Yd+fiOuaOSF8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796513635;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Tw4ug2E97KmjkvI8nT8HgwSxe1AMixYChI1kIdasF5w=;
+	b=lCMuUAiLsokvKn/ERoGawRUQtIhxso47baNPdb03j8/kkNu806570khPTTw79LoIOq4h
+	 qtRUZGR86m7iaY0MCmP3fifktJI9VBdNdFjxG75YDh61fCA3qw1ooFJtxJi0hFpA0lYtW
+	 7pZF/bI/i+N4rM0gg7ErGJwpN5FPVqGiCJQolYgIMIBaVd1GJvcN+YF33aQAla7lWAQps
+	 76WFUF3o2MRGA/HPEEdkLTK+2HPc2cLT0zW1tlQHKOBqrx1Apgi2QTPTAQ1PhQJUW58/n
+	 fB0WYYSoHVS7S/DuTnjl5uGWczwWPssjYv77PPTQs/d/PjWGd+fk3S0f59cQVUhyDVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ugYeWfd2;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=fT4dAd1n;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=Lnq1AAyi;
+	arc=none smtp.remote-ip=104.30.16.97
+Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20405606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:32:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20405606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860BD606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:33:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 860BD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ugYeWfd2
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cc758830601so1665015a12.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 15:32:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796513566; x=1797118366; darn=vger.kernel.org;
-        h=user-agent:references:in-reply-to:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CvP0iPN7rDcOOKP954kyoU09rGgalw+Qi4KZZoxmxiA=;
-        b=ugYeWfd2g6V8fW56SVIbl8R8QEtK8JsRb6jCxcrPcHUvG34tpc3BprL3JYZM/rCrjD
-         tSRUJ9DPyaHwyuZWeUA4SCpfRiD3yO/1WPtA6knnRbdc8EEyGB2QTmMOTX/YEi98jvzA
-         KBHJzDW79KcaCYIJMf0Eorl1wtMPyVYa76kI46mX6E31Lx2xzS2QFra4874EkVqWidlI
-         CoRW8ncS58ljouHCT8L3057p0Wfrm5OiFhkRAK3YuygiRujDAiE+s+mb0uHHRv2341kO
-         y4scvcfPzL64R47W8zoIdVDhL9vp1J2YT02aGOJtVpNlzn10su13We/fS2K/S/ykFpSV
-         D+Aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796513566; x=1797118366;
-        h=user-agent:references:in-reply-to:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CvP0iPN7rDcOOKP954kyoU09rGgalw+Qi4KZZoxmxiA=;
-        b=mAzU4v1xk5yQR0jniQP2wkLOPdrsmJueHJ1TDnib/kIbMPDlCLv3qAzqfVAjuUCK0d
-         B57rtwbKGYt19SndrlBDmtZTPdB6uKjtR1zHjJssHdVL7323eftPDBzVZZysnh2sYyJ+
-         QIPzlhH+YuUQMSDyLQbnt7mrphvgvfcmfSuu4YP2CipiE5AT2RtdNlzdDW+jVnX9baY8
-         dqRLSa2VZO7eVAueMFjFlFL6DFbFB+1U4dsbsTEV8/sWbMyuRn05JwrgJdqFKvnMnYCi
-         PChnYzPNJ7n15EsPAx9T2qoPNP5klDwO3mqdwv1ihI3xKAbyPVCJypD3iy+kBk0oiEp8
-         mGDQ==
-X-Forwarded-Encrypted: i=1; AL+hErEhwPfT39EQBQyF6WvrNad2paFOUdiTLGZ8QMEZsr9TWIhjzR31+97PAUthewbhIZy/gMhQe2TpSZAEd2Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGgwsei8otk8TU9dTwSokkWplc2HnWshnM+EVcGT+Zv2z5nqOO
-	Y1FTX/sqDmt3SKiVxFTXHL5O0Vq42zB1CNpvAMRlFNrvBfY8dkYlr+E1
-X-Gm-Gg: AZFdTZf6DwwD1SUAbZyOvXnGe7inuedA2mzN1XQKhOwJRG70JsAlNGpEZ/zBOkWzcJR
-	PxCv66gcU95kdHOkQ/S5H1G+vY8Xu0cAyYgyJH0dFgdDjOFOKXDhGXrNAisQlvaja0/8eoIx+s3
-	wbza0iNL1y40h/Jh8cIqrro65zwPO3NQ3oh/j+1CDiRAOBg9AuStfJvJ896GzCXzJxmcsn34/ZR
-	F+vuywRDggMZ/rMusq8W/47jIZd+SKbsl/KLsOyCvlTAMg+nMI7bd021WVuPJOLoAowOhvY0nYL
-	401XrhmlzYTWdtk368to7H8Q+1xCrh7l6cStwuHoVwgUmNfGnGy8gZ3fN3OF7GvIGHZ3Q96M+It
-	566SqorYjR8mbUsB7mFbHzEcSrtdz1zAzzjxGEu55ub1qWRQt+c00jYuNVnWA8l8FYqZv2z7oPs
-	6varWDiMJ6YlaNu/8NHlDnUqXJqJFupp3Szz6qyEWvffDUpxlhm51723ziRx2yCmi4q9gpEprsN
-	w95ExK/dSCZ+bAjpsjQlE3hean0vYW68OCd0z9Sk1KMC64q6975FOZbaw8RMNGj4uf0MPNoGKuU
-	F2nxwrYBch/IzpATdaj+yb116oba22VOu6vhlCq8X3EmvkKCjrhcjcjKUgw2kwzD24QPgF3QcF4
-	DtElSArnFt2sVZm9G+g==
-X-Received: by 2002:a17:90b:33c4:b0:3b4:a6ab:b841 with SMTP id 98e67ed59e1d1-3b5e0672658mr6075044a91.32.1796513566520;
-        Sat, 05 Dec 2026 15:32:46 -0800 (PST)
-Received: from asus-ux3405ca ([2400:9800:1b2:7178:4a34:8170:1f5d:d8ac])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b616632796sm3124422a91.1.2026.12.05.15.32.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:32:46 -0800 (PST)
-Date: Sun, 06 Dec 2026 06:32:40 +0700
-From: Muhammad Huda Nugroho <mhudan21@gmail.com>
-To: Steve Meek <stevemeek82@gmail.com>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
- Jeffrey Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] bus: mhi: host: pci_generic: Disable doorbell burst
- mode for Quectel RM500Q-AE
-Message-ID: <20261205233240.sk88R%mhudan21@gmail.com>
-In-Reply-To: <20261013-rm500q-db-burst-v1-1-bb850d54e2c4@gmail.com>
-References: <20261013-rm500q-db-burst-v1-1-bb850d54e2c4@gmail.com>
-User-Agent: mail v14.9.25
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=fT4dAd1n;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=Lnq1AAyi
+DKIM2-Signature: i=1; m=1; t=1796513634; d=talkjune.com; mf=PGIxYXVqeW1o
+	dmE2dHd1NDJ3N3BhcXN3d2RjeHk2Y3NhMml5MnppdG9pczQ3azRvM3F5bmFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:f54uDEBTfOlFTODcphtK3Z7pKuZzLIBuZNesuPb0jd6upIUeDZuP
+	dlGfpylP2DvZzL5ptNZ7t53po2ntUse6V/ZPoM21uvF8b5nN1C/n+h1QdA+dPRqiX0h3uZOc
+	w/s8H+Rb5FRlHRVgJ5ejoHR2Mp5kTGsTx1hmMsP8ajLPm5NLieIdIGeELy7J30s2S01YfxVg
+	aoVy8RMyJJk26779O5o8TxLoxZL7MgFgSfkBEVb0zPT00i+BBF2U5XEVD1j5ButolrQwH5FR
+	yoYm8wS0/CKY9g4FZlg/Ty/5OS2SHUQjvkrkMHNbP3K3xOoZeBnJ/E8Zy5m81FB0+Oo2fhhi
+	4g==;
+Message-Instance: m=1; h=sha256:8ESyOrje/6dgu4jfgtLMvX/cYeJyXcsoZFBRg0VM
+	/Pc=:k+hcrG0mKQlZqVgwhiaFnUZW74sIZLBzhTiofbl5cks=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796513634; x=1797118434; bh=
+	Tw4ug2E97KmjkvI8nT8HgwSxe1AMixYChI1kIdasF5w=; b=fT4dAd1nJYfOFdWYjjPgkKuaRFu
+	7hV8Z5YOeQ8OpPG8SxnNtxmVTHtvhUpMdqC+HmLQ5p09m2giEQfJTYkP+JiYIS18dwUiRRyjeID
+	r3k7Ef4gtiLi0Jnj/vE4ZLuj5g2Aepiw+z1nrGM4giAZrJDYYK7FwWeLRnxCiWK7jCQMkREnpfX
+	g4C61/TkrIFdLpFFVg8lrVhX/Whj2Xytmxzy9V9ZxY0UCSNW4vQVZ+pFibkq1JdiQBIg33BmUDt
+	xNa2Uo+qI8UC4B9/8icG8iabWOd3nhX+3k7b/VqHmGNiHwjdQHdxlLJzVhKoGXd0MPhIhblvLGE
+	UxEwpfyDSewCLSA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796513634; x=1797118434; bh=
+	Tw4ug2E97KmjkvI8nT8HgwSxe1AMixYChI1kIdasF5w=; b=Lnq1AAyiwxGWDYAYyx9HTt5vlKz
+	RVauW2dv/POjxIeHoHmhpkltJGK9aZnXVK6LaThJBlSEZ3PQ/3nwKuPxc6N6xpuXK0aVrsMiDcO
+	4QM+K02khbWbIB1XDtA6gBgWxnGKf3woQztGXNdv/JrFX8IyLDdN+Ak2Ld+KHLy/iRkw9DDgO8s
+	S87Hr8p0eW5sex2aD4Z3kP0UvCFNu3iHycUBsJVI38EqD/TmQTEMgQSrP47JSsX9cwhBUM/PAQJ
+	ujh85ymcJbXumbNnN9VvxY878s4SbrmR8McOVz5v3ToxWaMWelgwCQeC3LcYBKtIr0Pvh5b45wg
+	w3dysMVfiBKfKmw==;
+Feedback-ID: talkjune.com:5:5:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <lk9r5FjteaCTUIwPCFlP6QPAGqlRinQBAxj2@talkjune.com>
+Date: Sat, 05 Dec 2026 23:33:50 +0000
+Subject: [PATCH v2 1/3] coda: bound the symlink target in venus_readlink()
+To: "Jan Harkes" <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, codalist@coda.cs.cmu.edu, "Christian
+ Brauner" <brauner@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <tfLBlXSsENrGOxG5HdN3biVX0fkwN2YcNSzr@talkjune.com>
+References: <tfLBlXSsENrGOxG5HdN3biVX0fkwN2YcNSzr@talkjune.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,24 +86,67 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-A reply I sent a couple of hours ago left my mailer without In-Reply-To,
-so it reached the list outside this thread. For the archive, it is at:
+venus_readlink() copies the link target from the reply buffer using
+coda_readlink.data as an offset and coda_readlink.count as a length,
+without checking either against the reply size returned by Venus.
+count is only clamped from above to *length - 1, so a malfunctioning
+Venus returning a short reply, a negative count, or an out-of-range
+offset would cause venus_readlink() to read past the reply buffer or
+pass a negative length to memcpy().
 
-  Message-ID: <20261205232510.MxJpT%mhudan21@gmail.com>
-  https://lore.kernel.org/mhi/20261205232510.MxJpT%25mhudan21@gmail.com/
+As defensive hardening against a buggy or short reply from Venus,
+reject a reply that is shorter than struct coda_readlink_out, has a
+negative count, or whose target does not lie within the reply.
 
-In short: the same downlink stall signature on a second IPQ5018 board, an
-RG520N-EB on the generic modem_qcom_v1 table, where enlarging the IP_HW0
-rings to 512 removed it with burst mode left enabled - and where debugfs
-at the stall showed the doorbell had been rung and did cover the queued
-buffers (wp ahead of rp, db >= wp), which does not match a cleared
-db_mode. I could not reproduce the stall with the deeper ring either way,
-so that board cannot separate the two mechanisms, and its link only ever
-reached 25-35 Mbps. The untried combination, if you want it run, is a
-128-entry ring with burst mode disabled.
+Found and written with an LLM coding assistant.
 
-Sorry for the stray mail.
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
+---
+Changes in v2:
+- Reframed as defensive hardening against a buggy or short reply from
+  Venus and dropped security wording, Fixes:, and Cc: stable.
+- No code changes.
 
-Thanks,
-Muhammad Huda Nugroho
+ fs/coda/upcall.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/fs/coda/upcall.c b/fs/coda/upcall.c
+index 3438119b5..8cf688a04 100644
+--- a/fs/coda/upcall.c
++++ b/fs/coda/upcall.c
+@@ -361,15 +361,25 @@ int venus_readlink(struct super_block *sb, struct Cod=
+aFid *fid,
+=20
+ 	error =3D coda_upcall(coda_vcp(sb), insize, &outsize, inp);
+ 	if (!error) {
++		size_t replen =3D outsize;
++		size_t offset =3D (unsigned long)outp->coda_readlink.data;
++
+ 		retlen =3D outp->coda_readlink.count;
++		/* The link target must lie within the reply Venus wrote. */
++		if (replen < sizeof(struct coda_readlink_out) || retlen < 0 ||
++		    offset > replen || retlen > replen - offset) {
++			error =3D -EINVAL;
++			goto exit;
++		}
+ 		if (retlen >=3D *length)
+ 			retlen =3D *length - 1;
+ 		*length =3D retlen;
+-		result =3D  (char *)outp + (long)outp->coda_readlink.data;
++		result =3D  (char *)outp + offset;
+ 		memcpy(buffer, result, retlen);
+ 		*(buffer + retlen) =3D '\0';
+ 	}
+=20
++exit:
+ 	kvfree(inp);
+         return error;
+ }
+--=20
+2.53.0
+
+
