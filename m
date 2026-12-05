@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473110;
-	b=ThP+VU1NbOP7pCsP7bI7y3IU8zCdAJdbfuMSTarlWOmT4/u9x97O45oV/lnlGq95IA1i
-	 8U+oI+HN+7HItXarGdvQMbfq7sBcgmT2IggR9BYqpS5bPMOBS6/6U37niWxkA0tw+CEVN
-	 F9H8enUcMsLe60znP1avCh8E7+Fv5cCqbbPwg+ysOm6fcoXdXflgAqJER5Meubd82rWxF
-	 MK5/ivyvuyXaoH/Sy+ElE7Anq8NiCafrd1rspNYDgyAtL1EfM8TfXo6Mt2tAxuVfQLMnW
-	 njnRR0qTKIL21rcV7mb9eJcNSapu3jCcgBN49w+B3rIdzU8/HLhgMsYjH0ZghXVkdRA==
+	t=1796473105;
+	b=vWkwjcJxugPfk6jNhienN/LeGrQofxXfCjtfOuXcJ4yeoeZror1Bg8Hon/aD7bpUrTcs
+	 xrlV9NYvkuFArbOOTMPD9h36tgYR8xTDPawgDC31Gps1ntkdi/m2iKqhpO+KrqeBbi2aq
+	 gS0YgOBg1AObzT0dnxHHWQfeVLpuZ0oTUI2VZmmKAejx670RsziQCSvfyqmkUE1IMDQDU
+	 ePg0Q/WXFAn4ZYZ20O+dXTcJl9YQCgW65SIJBn3qCbzKK6ak2O6hbNN83KNmIUZl9U4w3
+	 RxQh3i77mnRLLZOgfSRfqrlMkMxWh6js/euhGL+wVj9upRDJm3v9Y+0hCloq+vBNo4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473105;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=aM2YhzBOAV+xGxciMJxQX+h8JylkvfJg3mMIA1fZqLw=;
-	b=Dw8DYBvcj26SrjuqCZoh5p8D1v+b8kfwPouzPB+F9KTsyQUVA2lnYkiLjeBTgIkA3jYR
-	 kWG4RDTkaLyEUTL4WNIUnWEjYlbwG3G4fgtaK2K542YL0hu0xML/VXMyEJFTrN4HM1Lg8
-	 5ijqudb8Dn17pz85uGcavyyR36ngzu389ldp2nMMhJmNoRt8afg0JUAQ8v/URBT2yYSIW
-	 t7qxppXX18iqI49uwFnJ1hKihiiBHWYRRjhVR/5khyHXZGuRq/dZO64hulNrDZ/2A5vPA
-	 jTYHFU1Cp0R+5k+GSwm4mpctl0Es36SRsbI8ZpJnw3xZICbbFy1IGCZihd/kdESL1DQ==
+	bh=w4U7Z6HmU7Gqk7EoMIifSNCTL0m/hU4bbahMltq+qLc=;
+	b=KfnzG7kngiFuu7dnv1wTPjLz9R0jDeSFlOV7I91XldNPGwfKVrUV1RRf99pL8nzjKIwd
+	 ydpUWiyhTUgI+7EHh/QQfPu9rXItqPTlVTazjhXX9aJLF+OwaolkcUaog10OLBDtwXcqO
+	 JqErOOojN/u5dKglv4enVtGSkDlahqKuirhDhqsNm22izIsw56Db1glD3bDJyn0+nxwq+
+	 oUiddHcyOqIgeZk0DQUZh5sT79kzqmSia+X5uNkyymardid0bknlib2Y2fD6hwOJOkGVJ
+	 xAsu5zmtBRytYQCbTu90pqEMIKLPuW7LbRBhxpnc+y+QPQZci/m2+Vrbw07iXi3vAvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZSDHnT0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XxRp5pKd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C65C606A334;
-	Sat,  5 Dec 2026 12:18:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EED0606A322;
+	Sat,  5 Dec 2026 12:18:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZSDHnT0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB6521F0092B;
-	Sat,  5 Dec 2026 12:18:27 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XxRp5pKd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2332E1F00936;
+	Sat,  5 Dec 2026 12:18:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473109;
-	bh=aM2YhzBOAV+xGxciMJxQX+h8JylkvfJg3mMIA1fZqLw=;
+	s=k20260515; t=1796473104;
+	bh=w4U7Z6HmU7Gqk7EoMIifSNCTL0m/hU4bbahMltq+qLc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OZSDHnT0C2sd9gZI+ZiNU9TUa/4r9xLbZ/2zTo7j1Nw3obMVsks1lnxoxJ+tIkWeP
-	 lrIQqebklp0H966z7o/klVtfJwohXPiMceITBsTG2vnOfBySX3PTUXrTs5DGveEIG1
-	 qBf5+WT/Z7d1ZxfW4Erci/xOil//YcecM48NJqwg26IYxrpZalzdKLDd5sEStdOHJp
-	 Vzn0jVMkCfl+292ZTPCpcznN0MVxbvHfZMCpG6II6WfElSHeRoU+jjp2Rw0vDNcx80
-	 yEQv5X5Zu6uO5+1x8qXeMkKTPIAIG2MfeSAbD1edUzLouMM+jTb7KuqXx6OcGYK4BW
-	 IPCygrh88uOLA==
-Subject: Re: [PATCH net-next 04/12] net: phy: phy_mux: Allow attaching a mux
- to a net_device
+	b=XxRp5pKdgpwBFNsBVJ623RePuKHYLXyWBMgHql2qJDsbyWt8j//HfiZp5q89QSpI4
+	 s7Bn8qtuCgMR/Dt8IS74Ou+jnLc1eJhbS6iKPmqTyW1v4XhCK5Z/I10JXH2nmG5BBP
+	 bnxm3zEakRrLrWPV+I1ks8oSf+zjHesfBUv4cRE8JMFUpvdFjrEaCLEWbApFxjGA2u
+	 gH/gKHx0wV29UIxcVYjxmL/pb07heBIOAEoHW4/DF1H0xToExg75qbtbJqGrski1BL
+	 UPr8ZgtvOUAFyMkcneG0Fm5tgAdNNlaZ4NorUUbdjpIGnQEP5Ievcog9EcZceU6z/0
+	 zthuRehEr80Wg==
+Subject:
+ Re: [PATCH net-next 01/12] dt-bindings: net: Add Ethernet MII multiplexers
 From: netdev-bot+sashiko@kernel.org
 To: maxime.chevallier@bootlin.com
 Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
@@ -56,11 +56,11 @@ Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
  horms@kernel.org, marcin.s.wojtas@gmail.com, daniel@makrotopia.org,
  dimitri.fedrau@liebherr.com, frank.wunderlich@linux.dev, p.ameruoso@live.it,
  f@lex.la
-Date: Sat, 05 Dec 2026 12:18:27 +0000
-Message-ID: <179647310752.3146.1046625871089751112@kernel.org>
-In-Reply-To: <20261204110622.1106492-5-maxime.chevallier@bootlin.com>
-References: <20261204110622.1106492-5-maxime.chevallier@bootlin.com>
-X-sashiko-severity: Medium
+Date: Sat, 05 Dec 2026 12:18:22 +0000
+Message-ID: <179647310262.3146.1000393445396503445@kernel.org>
+In-Reply-To: <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
+References: <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -73,294 +73,176 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 3
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Only the parent's optional pops->detach can undo an attach.
-- [Medium] At this commit phy_mux_detach() takes no lock and asserts
-  none, yet it clears mux->pops, mux->parent_priv and mux->netdev and…
-- [Medium] net: phy: phy_mux: phy_mux_attach() clobbers dev->sfp_bus
-- [Low] The commit message and kernel-doc describe things this commit
-  does not contain.
-- [Low] The patch deletes the still-accurate kernel-doc line "The mux
-  still has to be freed with phy_mux_free()" from phy_mux_unregister().
-- [Low] fwnode_phy_mux_attach() holds the global phy_mux_mutex across
-  phy_attach_direct() for every muxed PHY, across device_link_add(), and…
+- [Low] In mii-mux-auto.yaml, the description says the mux has two ports
+  and that exactly one of them takes precedence, but the schema enforces…
+- [Low] ethernet-controller.yaml adds `mii-mux-handle` (lines 103-107) as
+  a bare phandle.
+- [Low] mii-mux-auto.yaml defines `takes-precedence` (lines 29-33) as
+  "The multiplexer switches to this port by itself as soon as the port…
 
 --
 
-net: phy: phy_mux: Allow attaching a mux to a net_device
+dt-bindings: net: Add Ethernet MII multiplexers
 
-This commit adds fwnode_phy_mux_attach() and phy_mux_detach(), so a mux
-can be attached to a net_device. A parent, later phylink, can register
-attach and detach callbacks. Every PHY behind the mux is attached to the
-netdev with its link change callback overridden, and a device link is
-added from the netdev's parent to the mux device.
+This adds mii-mux.yaml, a generic binding for an Ethernet MII
+multiplexer and its ports. It also adds mii-mux-auto.yaml for two-port
+muxes that the hardware switches by itself. A new mii-mux-handle
+property in ethernet-controller.yaml lets a MAC point to the mux node.
 
-> diff --git a/drivers/net/phy/phy_mux.c b/drivers/net/phy/phy_mux.c
-> index e259eb4e271a0..691bca09e0af1 100644
-> --- a/drivers/net/phy/phy_mux.c
-> +++ b/drivers/net/phy/phy_mux.c
-
-[ ... ]
-
-> @@ -16,12 +18,196 @@ struct phy_mux {
-
-[ ... ]
-
-> +static void phy_mux_phy_link_change(struct phy_device *phydev, bool up)
-> +{
-> +}
-
-[ ... ]
-
-> + * All the PHYs behind the mux are looked up and attached to @dev, and stay
-> + * attached until phy_mux_detach(). The parent only gets to use the one that
-> + * is selected.
-
-[ ... ]
-
-> +		ret = phy_attach_direct(dev, port->phydev, phy_flags,
-> +					port->interface);
-> +		if (ret) {
-> +			phy_mux_port_unbind_phy(port);
-> +			goto err_detach;
-> +		}
+> diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> index 30b2a335116e9..e2836351cd7ad 100644
+> --- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> +++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> @@ -100,6 +100,12 @@ properties:
+>      description:
+>        Specifies a reference to a node representing a PHY device.
+>  
+> +  mii-mux-handle:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Specifies a reference to a node representing an Ethernet MII
+> +      multiplexer.
 > +
-> +		port->phydev->phy_link_change = phy_mux_phy_link_change;
-> +		port->attached = true;
-> +		has_phys = true;
-> +	}
-
-[Severity: Medium]
-phy_attach_direct() does more than set dev->phydev. When the PHY has a
-downstream SFP cage, it also does this:
-
-drivers/net/phy/phy_device.c:phy_attach_direct() {
-    ...
-	if (dev) {
-		phydev->attached_dev = dev;
-		dev->phydev = phydev;
-
-		if (phydev->sfp_bus_attached)
-			dev->sfp_bus = phydev->sfp_bus;
-    ...
-}
-
-The sysfs link creation is skipped when phydev->mux_port is set, but
-this assignment is not. phy_mux_attach() then resets dev->phydev to
-NULL and leaves dev->sfp_bus as it is.
-
-Suppose one of the muxed PHYs has its own SFP cage, through an sfp
-property handled by phy_sfp_probe() as on 88E1510, 88X3310 or QCA807x.
-Attaching the mux then overwrites whatever dev->sfp_bus already held.
-That could be the mux SFP cage that phylink_register_mux_sfp() sets up
-later in the series, or another muxed PHY's cage.
-
-dev->sfp_bus would then point at the SFP bus of a PHY that may not be
-selected. ethtool -m would read the wrong module, and
-phy_link_topo_add_phy() would record the wrong parent_sfp_bus for a
-copper module plugged into the mux cage.
-
-Deselected PHYs stay attached with attached_dev == dev. So
-phy_sfp_attach() and phy_sfp_detach() on any muxed PHY keep rewriting
-or clearing dev->sfp_bus, whichever port is selected.
-
-On the way out, neither the err_detach unwind in phy_mux_attach() nor
-phy_mux_detach() restores dev->sfp_bus, so the mux cage's entry is
-lost. Once phy_detach() has cleared attached_dev, phy_sfp_detach() can
-no longer clear dev->sfp_bus either. If the PHY and its SFP socket are
-then unbound while the netdev stays registered, dev->sfp_bus is left
-dangling for the next ethtool -m.
-
-The Turris Omnia description later in the series has no SFP cage
-behind the muxed 88E1514, so it doesn't hit this. Nothing in the
-series prevents such a topology, though.
-
-Should phy_attach_direct() and the phy_sfp_attach()/phy_sfp_detach()
-upstream ops skip dev->sfp_bus when phydev->mux_port is set? The mux
-selection path could then own dev->sfp_bus for the selected port.
-Alternatively, should phy_mux_attach() reject muxed PHYs that have a
-downstream SFP bus until that is handled?
 
 [Severity: Low]
-The commit message says the parent registers callbacks "to be notified
-when switching occurs". The phy_mux_attach() kernel-doc says "The parent
-only gets to use the one that is selected".
+How should mii-mux-handle interact with the MAC-level phy-handle, sfp,
+fixed-link, managed and phy-mode properties?
 
-In this patch, struct phy_mux_parent_ops only has attach and detach, and
-the mux has no selection state. Every muxed PHY also gets the empty
-phy_mux_phy_link_change() stub in place of the phy_link_change() handler
-that phy_attach_direct() installed. As a result, link events from all
-muxed PHYs are dropped.
+Nothing here stops those properties from appearing next to
+mii-mux-handle. The description also doesn't say which one wins. The mux
+ports in mii-mux.yaml then define phy-handle, phy-mode and sfp again for
+the same MAC-to-PHY link.
 
-Later in the series, "net: phy: phy_mux: Add port selection logic" adds
-select/deselect to phy_mux_parent_ops, along with current_port,
-phy_mux_select() and phy_mux_start()/stop(). Then "net: phylink: Support
-PHYs reached through a phy_mux" points the selected PHY's phy_link_change
-at phylink through phylink_bringup_phy(). Nothing calls
-fwnode_phy_mux_attach() at this commit, so there is no runtime effect.
+The mii-mux-auto.yaml example sets phy-mode = "sgmii" on both the MAC
+and port@1. What does the MAC-level mode mean when the SFP port@0 is
+selected? The port oneOf in mii-mux.yaml forbids phy-mode on that port.
 
-Could the commit message and kernel-doc describe only what this patch
-provides, or say that port selection arrives in a follow-up patch?
+Later in the series, phylink uses a precedence that this binding doesn't
+describe. phylink_fwnode_phy_connect() returns early once a mux is
+attached:
+
+	if (pl->mux)
+		return 0;
+
+	phy_fwnode = fwnode_get_phy_node(fwnode);
+
+But phylink_attach_mux() returns without attaching a mux when the option
+is disabled:
+
+	if (pl->mux || !IS_ENABLED(CONFIG_PHY_MUX))
+		return 0;
+
+In that case the MAC-level phy-handle is used. The Turris Omnia DTS in
+this series depends on this and keeps both on &eth2:
+
+	phy-mode = "sgmii";
+	phy-handle = <&phy1>;
+	mii-mux-handle = <&wan_mux>;
+
+Could the binding either forbid the conflicting MAC-level link
+properties when mii-mux-handle is present, or say which level takes
+precedence?
+
+Separately, the RGMII rx/tx-internal-delay-ps conditional in the allOf
+of ethernet-controller.yaml only checks the MAC-level phy-mode. Is there
+a way to express delays for a port-level rgmii-* mode?
+
+None of the later patches in the series change the binding files.
+
+> diff --git a/Documentation/devicetree/bindings/net/mii-mux-auto.yaml b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
+> new file mode 100644
+> index 0000000000000..7a965f6e8dcce
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
 
 [ ... ]
 
-> +int
-> +fwnode_phy_mux_attach(const struct fwnode_handle *fwnode,
-> +		      struct net_device *dev, u32 phy_flags,
-> +		      const struct phy_mux_parent_ops *pops, void *priv)
-> +{
-> +	int ret = -EPROBE_DEFER;
-> +	struct phy_mux *mux;
+> +patternProperties:
+> +  "^port@[0-9a-f]+$":
+> +    $ref: mii-mux.yaml#/$defs/port
+> +    unevaluatedProperties: false
 > +
-> +	mutex_lock(&phy_mux_mutex);
-> +	list_for_each_entry(mux, &phy_muxes, node) {
-> +		if (dev_fwnode(mux->dev) != fwnode)
-> +			continue;
-> +
-> +		ret = phy_mux_attach(mux, dev, phy_flags, pops, priv);
-> +		break;
-> +	}
-> +	mutex_unlock(&phy_mux_mutex);
+> +    properties:
+> +      takes-precedence:
+> +        type: boolean
+> +        description:
+> +          The multiplexer switches to this port by itself as soon as the
+> +          port gets active, whatever the state of the other port.
 
 [Severity: Low]
-Here the global phy_mux_mutex stays held across phy_attach_direct() for
-each muxed PHY, across device_link_add(), and across the parent's
-pops->attach() callback.
+What does "gets active" mean here?
 
-I couldn't find an in-tree path that reverses the rtnl -> phy_mux_mutex
-order:
+On the Turris Omnia, which the commit message uses as the example, the
+select line is the SFP cage's mod_def0 signal. The hardware therefore
+switches on module presence, not on link or LOS state.
 
-  - phy_mux_unregister() releases phy_mux_mutex before rtnl_lock().
-  - phy_attach_direct() never reaches sfp_bus_add_upstream() for these
-    PHYs.
-  - phylink_mux_attach(), added later in the series, only sets flags and
-    pointers.
+For a PHY port, the binding gives "active" no defined meaning. Even so,
+the schema accepts takes-precedence on either port, whether that port
+has sfp or phy-handle.
 
-Would it help to note in the struct phy_mux_parent_ops kernel-doc that
-@attach runs with phy_mux_mutex held? That would warn a future parent not
-to take rtnl or re-enter the mux API from that callback.
+The only driver is mii_mux_auto_check_ports() in
+drivers/net/phy/mux/mii_mux_auto.c, added later in the series. It only
+accepts the flag on the SFP port:
 
-[ ... ]
+	if (n_sfp != 1 || n_phy != 1 || n_prec != 1 || n_sfp_prec != 1)
+		return -EOPNOTSUPP;
 
-> +void phy_mux_detach(struct phy_mux *mux)
-> +{
-> +	if (!mux->netdev)
-> +		return;
+So a DT with takes-precedence on the PHY port passes dt_binding_check
+but then fails to probe.
+
+Could the binding describe the trigger as module presence on the SFP
+port, and only allow takes-precedence on the port that has sfp?
+
 > +
-> +	phy_mux_detach_phys(mux);
+> +required:
+> +  - compatible
+> +  - port@0
+> +  - port@1
 > +
-> +	if (mux->devlink) {
-> +		device_link_del(mux->devlink);
-> +		mux->devlink = NULL;
-> +	}
-> +
-> +	mux->pops = NULL;
-> +	mux->parent_priv = NULL;
-> +	mux->netdev = NULL;
-> +}
-
-[Severity: Medium]
-phy_mux_detach() clears mux->pops, mux->parent_priv, mux->netdev and the
-per-port attached state without taking or asserting any lock.
-phy_mux_attach() writes these fields under phy_mux_mutex. The
-check-then-call on them in phy_mux_unregister() below holds only rtnl.
-
-Suppose a parent calls phy_mux_detach() without rtnl while the mux driver
-is being unbound. Could that race with phy_mux_unregister() and cause a
-NULL mux->pops dereference, or a double phy_detach()/put_device() on the
-muxed PHYs?
-
-"net: phy: phy_mux: Add port selection logic" later adds "Caller must
-hold rtnl when the mux was started" to the phy_mux_detach() kernel-doc.
-The in-tree phylink paths hold rtnl, with one exception:
-phylink_destroy()->phylink_detach_mux(). That call is a no-op if
-phylink_disconnect_phy() has already run, as phylink_destroy() requires.
-The stateless device_link does not order the two unbinds, though.
-
-Would an ASSERT_RTNL() in phy_mux_detach() make the requirement explicit?
-
-[ ... ]
-
-> @@ -160,14 +347,17 @@ EXPORT_SYMBOL_GPL(phy_mux_register);
->  /**
->   * phy_mux_unregister() - Make the mux unavailable to its parent
->   * @mux: The mux, registered
-> - *
-> - * The mux still has to be freed with phy_mux_free().
->   */
+> +oneOf:
+> +  - properties:
+> +      port@0:
+> +        required:
+> +          - takes-precedence
+> +  - properties:
+> +      port@1:
+> +        required:
+> +          - takes-precedence
 
 [Severity: Low]
-This isn't a bug, but the removed sentence "The mux still has to be freed
-with phy_mux_free()." still looks accurate. phy_mux_free() is still
-required and still exported.
+The description calls this a two-port mux where exactly one port takes
+precedence. Does the schema enforce either of those?
 
-phy_mux_unregister() also now takes rtnl_lock() and calls the parent's
-pops->detach() under it. A mux provider that calls it with rtnl held
-would deadlock on rtnl_mutex.
+The "^port@[0-9a-f]+$" pattern accepts any number of ports. The required
+list only asks for port@0 and port@1, and this oneOf only checks
+takes-precedence on those two ports.
 
-Could the kernel-doc keep the phy_mux_free() note and say that the
-function must be called without rtnl held?
+For example, this node passes dt_binding_check:
 
->  void phy_mux_unregister(struct phy_mux *mux)
->  {
->  	mutex_lock(&phy_mux_mutex);
->  	list_del(&mux->node);
->  	mutex_unlock(&phy_mux_mutex);
-> +
-> +	rtnl_lock();
-> +	if (mux->netdev && mux->pops && mux->pops->detach)
-> +		mux->pops->detach(mux, mux->parent_priv);
-> +	rtnl_unlock();
->  }
+    port@0 { reg = <0>; sfp = <&sfp0>; takes-precedence; };
+    port@1 { reg = <1>; phy-handle = <&phy0>; phy-mode = "sgmii"; };
+    port@2 { reg = <2>; sfp = <&sfp1>; takes-precedence; };
 
-[Severity: Medium]
-Is the optional pops->detach() the only thing that can undo an attach?
-phy_mux_attach() treats the ops as optional:
+The port@0 branch matches and the port@1 branch fails, so oneOf is
+satisfied. port@2 matches patternProperties, so unevaluatedProperties
+never triggers.
 
-    if (pops && pops->attach)
-        pops->attach(mux, priv);
+Later in the series, mii_mux_auto_check_ports() rejects this layout at
+probe time with -EOPNOTSUPP. The schema and the driver therefore
+disagree.
 
-fwnode_phy_mux_attach() only returns an int. The parent can therefore
-only get the mux pointer that phy_mux_detach() needs through
-pops->attach.
+Would restricting the pattern to "^port@[01]$" for this compatible make
+the required list and the oneOf complete?
 
-If pops or pops->detach is NULL, or the detach callback does not call
-phy_mux_detach(), nothing here detaches the PHYs. phy_mux_free() then
-calls phy_mux_port_destroy() on every port. For ports that still have
-port->attached set, that only unbinds the PHY and never calls
-phy_detach():
+None of the later patches in the series change the binding files.
 
-drivers/net/phy/phy_mux.c:phy_mux_port_destroy() {
-    ...
-	case PHY_MUX_PORT_PHY:
-		phy_mux_port_unbind_phy(mux_port);
-		fwnode_handle_put(mux_port->fwnode);
-		break;
-    ...
-}
-
-Would this leak the references taken by phy_attach_direct(), the
-link_topo entry and mux->devlink? It would also leave
-phydev->attached_dev pointing at a netdev that may be freed later.
-
-At the end of the series, the only in-tree parent is phylink. It always
-passes phylink_mux_ops with all callbacks, and phylink_mux_detach()
-calls phy_mux_detach(). Triggering this would take a caller that misuses
-the API.
-
-Could phy_mux_attach() reject NULL attach/detach ops with -EINVAL? As an
-alternative, phy_mux_unregister() could call phy_mux_detach() itself when
-mux->netdev is still set after the callback.
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204110622.1106492-1-maxime.chevallier%40bootlin.com
