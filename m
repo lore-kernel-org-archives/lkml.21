@@ -1,100 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796476155;
-	b=1JQbHEdUhz3nzB4jc8GRHGN7mzkea/MiRNUWZWP+ZMBBvx66Qbg9DJ+2SNKZc0DYbBi1
-	 6iwR4MQmWplcy5RcutZ1chiXQU1rjwvR0u8n1k8Ptvucf7wfwp4GOsNsb0S82LI6lcJZe
-	 gm1cpNxv6RAC1AQ8D1SPawUG6W7VHRKtqOFFCATb0OEryyMp4YFIP9eY941TU5ibg183B
-	 sK9d4XluSRZwFgJE4XQDizrNrHwlb9/K8cevNO1eCzHvHgpucm7+1Jh2X9JWx1rPCpIVq
-	 b+YrSePurAzSBh2tV37Zc56ttd6PgpKRj/mRFN6iiWXrNAEWKEpqQRol492jLCCbfeA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476155;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
-	b=it/pYyCUtmnBwa+VUHZZ0kXoPoS1N4DJzHgiGgFZjKdKCtYU1KAQDe62S9aikrtEXjSo
-	 WVSSlVdTADlBBGckjrftMCjWyCkUphDGy9wR9oZb4GqM3kwMbspDFoUx/9mOPx2lF849A
-	 bN/GPz6hL5jFn/mbiWgU93UeDrkRCH+dEuHQQByR2aZd7ZduYdPYyhAQEwIiHH+ZP18By
-	 qdQv/VKMny7yGh2JHnZJewdyIdyKxkfs5bNmUmh6nsbrCeRIGDoQhFmcRdptFKVvdOhr5
-	 my5dWqVIzljboa8El6NXLh81vhj9xTrDWm6cAuGd8U2KeJgHSF1DkIuM/Kh+Zc0AkkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Ta2nassI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796476284;
+	b=X3RUKpql8xNJbgQBsPRxHUIkg5TQ1bE/rFfVFbNUpfJDNfsz9gKAJ9/2s1IxN8Az1ANI
+	 0hwcoxKDt15s1GalyGQ2rUPwRWDAsm1nUGwXgA9NRCTnx6pHUKU2hdPPsLgtdFSPNfol2
+	 6Y16EjCi3RCIm1FN03mM5rY/P2hgCP21Gu3q89myHTvWab1ruoCyFonkkfw/ZjyatREUo
+	 l19vCTjXaMB/tAI41ORKYkE5RkithT9wCpAYRRcQl6c8ohwJnZpUVrVk6ycUYugSN9SG1
+	 yV/6mmmZPTlabwCBHsV+JKjrenSaLUAzeL+iCu2jdoqpU0TmO3/MwZdiFh8NjaHFf+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476284;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nrOKAi54/rB0kWo/CSQ6sDGljXA3pjxbd3RlSonp8gI=;
+	b=DSW6FjNYi1wUQKh5SxCNcyasdIqMgkTB4YEu9kqfIm9g/Nm5yOAynFr58sn+tw16k+JD
+	 GgASjEcjdvJ3sm2kizR5IWZt+fCz6CivEl7u+f75beGuZCc2JRI7j4bc8Kms1YfJcxHAU
+	 DZcLwo+1fQK0DJizP/yI+My3OGegui3W6/1UYVLVWTuXf/khJAq7ZleCcp+iym7YSk2x5
+	 ot6dCCIHd4os7kIgjUecAKzB0pHLTMxZKEBkW1aMDkYChXC2SRoCaQ+hdmSClKNW/w5cW
+	 2uwGp8v2GPMfPF3wMkDSzYgKuOMlcc9OZfoDcFdj2Qx1bnAGhdObbe0lxdNoZkMqsoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/EDrun+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46FC7606A338
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:09:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46FC7606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583A4606A332;
+	Sat,  5 Dec 2026 13:11:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Ta2nassI
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so2640172a12.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 05:09:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796476152; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cksaT8XbbqK1CGAG55DKDzyhqHG04BzmLCE07ayZqHUr6u6UIaTtR1wTN5+dq/7Ni/
-         9j4Nw35x3w7dFNZhcVnbLdy8/9vj0kIGNKDPRHM2WdlXl8zqSb7ddIGlJjNvBZqYwdMp
-         2rFqxf8d7eSN/FVAZPAEno9NMzG/pvwymMV/6vMLlj9QANcpgXHa5yArbaxhFd72jgEH
-         69o+6YXGAUQr5UCRHW1TGF+1UblTc6X6SpCKn5TViYOGOjkWAOdOQHyp3Ul8Wp8aIPkD
-         18A1mcAOMIFBiMVNcEwhTu4q3sAuUTV1th+euooM9GBPEs5bSguS3fPIPbuSSjl7qDcn
-         /S7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
-        fh=cbxs3I4Gm/xseIQnT30p/Enp9S3UFRW5FSCRC2rxA8c=;
-        b=EMDz398MaAJogAc4igJSZun0rbJryN1KKat8KnvFAnikDtvsun8W31DwDGQNO0eGRy
-         jnf6WwMHfpPD+vlSPOVPFgEFsGFDeiXFBzmWOu8WgVcgQnPEpVmVqsZByhADVNDbmfId
-         oQyIxrWEvwe2oBYj9VN3c4IsjSMzRCn31XSEsFTVQZoVRISmFF102I8IB6+sExGx1SQX
-         bFYSC7dvdr7m3Gcb2WWgoailaT6AQMI3zc/QhlCXDQO4KlncytU1bY8kGwc53HE9+rRz
-         d+BqlIDGUcPJKATw5nzuQZbDhXteHF3rzwBGPwE2dPJawhBnEAHflEYbOJvYKJ/y4oSH
-         9RsQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796476152; x=1797080952; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
-        b=Ta2nassIEdi7HnTaSzJTFdkais7EhO3XHBoxdKUi4EbiXEsyIDTldB2XiQZFLExMaN
-         TixOsv6WtjVJ4QqrlTk8Rz16Gj10NgKnvyuY5oITnJrSCloRm/7a1taTaSH/xhc4ESfE
-         2vysi9JkN9BjdF/Y8ZwC7p8BCyGXa16Y4wdoUPlTORGhsmgRaDoc5jMT6qi7zKSIuYlJ
-         SIu5MsnMz0pMz+xIprjziPmLsoOHDMYrro2xdCt1fODyH6xrer2+PITkpGcHL6Y15btU
-         ZYQJ3Coce74w1roObR3nBLN5jxYmdPPhY5KLYiqOLGOjOAlZFLc0ybnZoBS8AH+QLtiQ
-         vHEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796476152; x=1797080952;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
-        b=KcC0Zb0GGxDSUzLapcbwIPvyCVVHM/SFcOqSwr6TmYXbjYuT0F+PNjTggufE9peCiE
-         9ZgM2EEOEO1vr60VceXf3PdLr6t2K2o8JgfKIQehHqpINzivRZgrkr3MXMhtGnhNzmmi
-         HratT8u0KT62xBY0ZtD4ONJjvKi5i0kME8rW4sPempBdnPPDglXrUDZu7uavdfUjtQwR
-         GDetOiho/VIZu6kTgOzyYqpWrbSyD3g4kUHJW0BpxtBg3eaIXoh/gRCbGaP1b4mfi+9a
-         /wfHZL02RTqMBfTPjveVhJAM8ylfZKX08q55Pf8vdSsXVLhgsfD94QgOi99VF4YXOFpe
-         wOoA==
-X-Forwarded-Encrypted: i=1; AL+hErHVIJTw4R/+Wkcwye/cHmgre0kZcJECBmVX4U948bAT89Xqpde31mbv4BhtueyF+kqyeyH4/uLAZbsAuL0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqykMz1KCqcg3ePJ/f9D9qMYnk2JVbFT87sZ5toKWQY2v1nXtE
-	QzpIzLQKBB0phm81qywGYtTEfwCWc8FC2mhXZAAnFBX7tGbEWAa4hyO0TBZVu2YFW/bXLPcu8V0
-	EW0GapLjc3JUKf8mjyKgCudVFiSTBbm1AErvHprayJxbbuDYIduUCkN1gyw==
-X-Gm-Gg: AZFdTZcif68iaGqStMoyRtmQ5KXsZo0N7t7NCWEbl8gWT/uyjsRBFK93jpOqjzlEeKa
-	gx8TWAUkIuh+s2csERuSM/abmzBsKC2BI0r98bj6sgBgJzyyCGFwMowJkLu3o4cbbz9MM6v/S6U
-	hNLfvNW5eNmW7hVPQ6kJ5UTitf0tK6+dIr8BGWaYHX9qghzgVCXP+5cjV3LZsyDu+QtyttfkEDr
-	Xfmwlk0zEzHZWN1fXE2hrEPUNGU8mPv/6pC3WcpRLXSNaruVnFZe9hShz++lpZiP9YgiWlD2cUZ
-	1dB+cO9aSL1fibAcAYy07etmw356CsrFf7ysybxGWSjL8exDssEideiusmCEA7FhDf7mnVR2UH/
-	mrz7XWhL3t7tfzLLZGtie6A2PGqqGEaCV9tC2CqPaLPQxbiHKYCsUZbP0U23vhb6y7EgDxHaBMp
-	5va76BA6TXfk0q4nKcQY7Mnqd4D5s=
-X-Received: by 2002:a05:6402:5111:b0:6bc:4863:570f with SMTP id
- 4fb4d7f45d1cf-6bcc1641c61mr3696996a12.11.1796476152513; Sat, 05 Dec 2026
- 05:09:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/EDrun+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 835B71F00A10;
+	Sat,  5 Dec 2026 13:11:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796476284;
+	bh=nrOKAi54/rB0kWo/CSQ6sDGljXA3pjxbd3RlSonp8gI=;
+	h=Date:From:To:Cc:Subject;
+	b=X/EDrun+CziwW9w09NezeSdLSyHlypMpLEqwmqEyXn+KilrjaeISV67658bmsKQJ1
+	 6CrRU/58ybFuyScjk1Y1DR15KUalqLNdRUf7BmK0UaRCnGUbv2++yFjXS+zOSWWlAH
+	 9wtAIlQgG6GK7g2H3VL7+1ykxT4QCPknu1zuO0xeRSSFVOaQ9+H3/t9JMqBBw7uVd9
+	 6wMiN3w6H786CtwNTvEh+bFmscaDgw2unkZptLgK0Xw/dpSGFBwiOgpA8GCCX4Wrl/
+	 ll9dHeY+knO4U3yWfrzGIg2TQzwy2BYtH10O4ftlWHUwV3bttCPClsP/VDx59hdtBp
+	 oAGmbU6c+uV2Q==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 0F7DF780043;
+	Sat,  5 Dec 2026 08:11:23 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:11:23 -0500
+X-ME-Sender: <xms:eg0Ua93UMgWPFhDSjUd-QyccTnQ7zyq91ySAP1taJ5T50s-3tnUqag>
+    <xme:eg0Ua-4DLp_FgwLu_MCfEsP3ldPOeU5vP358DW31ON2mZ8U8ESe3B4PBaO4jzirWl
+    QKWq0LukeT3P6KLb0fj73jzITpi08xufe6pIy4EwArHC-V3yUmjCCAW>
+X-ME-Proxy-Cause: dmFkZTEmtzdTuURZ9uancifEIsG68ynPikjm1tBrk390ubDJpqat8Yi6k2j42oiIjoyr/5
+    BqhpyZywoGQcpWZcnahhvx1SWIISxuuDywQIh0Ql9/N/LVMclQMQYmkuqaUC0L5ZCUepcS
+    54f2qH4Rh3vmvhPjMQR6626N766Cg0xLC9p9y8C+N9d5tlFFb9JGZnsvnImOyN0uA410e0
+    J6MOr9sQF6NRU1HP6GM5bipuknPl7DdbhKBZEe7uiNUynI99G3l3+RPQdz1a+SFVxqcqTe
+    yafz9eOpTdmn6sfd5w6geeBpdIf9qJlGz2D+ERxMPlThOy39OyWOHRO+MLoeKAbqDKiFNk
+    FDI0v0sAtLF/nL5IzbsQcGTWXorupzQjvolIya8SkirWj7jFmM+bw8fgja7oj6xvj8yYDv
+    Klz/OMFK0PJbIAqnr1ii7gZI5DvDQ9qhGipPd1m2oPHc3jQKQ5Bh9b8hyhckhRpRdJ6K6U
+    +BcH/va1uSrTQgGRJaQgYv4J4+7cAny7o2WTFKmTXp81c+s0Gq9ClACJFjU36ZNDenCFkR
+    kswHHab7hxmVVAO1Ete53krfEnrr4T2RU5iimMDx1rwsljZrNVBbSJDPmZr2BQzONEKNOk
+    QfHCRqQb/PCfFSJY617S15P68K2Fw3LI+FmzfF++6RKccPhn02/kRhYCuBkg
+X-ME-Proxy: <xmx:eg0UazCM7afeTSeMDLTmQjGI5-RdE5RLrQLgKcaWYywe-MnP_jqwhQ>
+    <xmx:eg0Ua6xRMWQB54jJ1tFVW9p5dgHZDXTFI4t018lAfHWIIY3f_nu-gA>
+    <xmx:eg0Uaz4JkLhtp_pb2jhcn-Z45RcN2jR6KNHU0KlK8OsZoa1L6m0p_Q>
+    <xmx:eg0Uazs1AhZCc1mtwzjTwX7g_JPO9C2yB1srxcsg6eYbB4ZffgdjVg>
+    <xmx:ew0Ua4t4T2k0wb8GkWYtGvBS0oaYBdyXICvb4eLr2VReT3yt0W3QBCdB>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 9855AF60088; Sat,  5 Dec 2026 08:11:22 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,122 +77,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204184500.1685696-1-praneethb2002@gmail.com>
-In-Reply-To: <20261204184500.1685696-1-praneethb2002@gmail.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Sat, 5 Dec 2026 14:09:00 +0100
-X-Gm-Features: Aa3M54pql7fw_85xoE7PdzqwLyxtR5nmxcokJRgGAyfPFdFdbIErHWOA2LNOmlI
-Message-ID: <CAOJNxR+e2NMFHTGL_WgHDqqQwddHai1=XkURtr0O5=Z0UdoSGw@mail.gmail.com>
-Subject: Re: [PATCH] ceph: Hold s_mutex while waking up session caps in check_new_map()
-To: Praneeth Balasubramanian <praneethb2002@gmail.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, Max Kellermann <max.kellermann@ionos.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-ThreadId: AuvvtD4j5FdZ
+Date: Sat, 05 Dec 2026 08:11:02 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+ eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+ martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
+ cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ mason@kernel.org
+Message-Id: <20261204233428.14861-1-mason@kernel.org>
+Subject: [PATCH v2 0/8] fork, exit: fix use-after-frees on task pointers
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Praneeth,
+Hi everyone,
 
-Good catch.
+This is v2 of the AI generated fixes for stale pointers in task_struct.
 
-The fix looks right, and I could reproduce the problem.  The changelog
-could say how the race happens, though, since check_new_map() holds
-mdsc->mutex across wake_up_session_caps() and handle_session() takes
-mdsc->mutex before s_mutex.  The window is the unlock/relock above it:
-a session message for the same MDS passes its mdsc->mutex section while
-check_new_map() has dropped mdsc->mutex, waits for s_mutex, and gets it
-when check_new_map() releases s_mutex right before the wakeup.  Only
-ceph_trim_caps() (RECALL_STATE), RENEWCAPS/FORCE_RO wakeups and debugfs
-can race this way; CLOSE, forced umount and send_mds_reconnect() take
-mdsc->mutex again before iterating.
+The kernel only updates real_parent, parent and group_leader while a task is in
+the process tree.  BPF programs can find it before that, during the fork, and
+after that, once it's been released.  These pointers can lead to freed memory
+then.
 
-Tested on testing (3f90412e989c), KASAN + lockdep, vstart, with msleep()
-injection to open the window:
+In v1, a released thread held a reference on its group leader, which I didn't
+love.  v2 takes no references.  Instead, a task outside of the process tree only
+points at tasks that can't go away: the forking task during the fork, and
+init_task or itself after release_task().
 
-- one active MDS, failover + "cache drop": base leaves s_cap_iterator
-  NULL after the trim runs inside the wakeup; patched serializes them.
-- two active ranks, a dir with caps from both: base hits
-  "kernel BUG at mds_client.c:2011!" (BUG_ON(cap->session != session))
-  in wake_up_session_caps() <- check_new_map(), after trim_caps_cb()
-  removed the cap the wakeup was on; patched is clean.  A single MDS
-  cannot crash this way: trim only removes a cap directly when another
-  MDS also issued caps on the inode.
-- patched, no injection: fsstress + 10 failovers with cache drops, no
-  lockdep/KASAN/hung-task reports.
+- Patch 1: taskstats has the same bug without BPF, as Alexei spotted.  It checks
+  pid_alive() now.
+- Patch 2: a prep patch for patch 3.
+- Patch 3: release_task() resets the pointers.
+- Patch 4: the same for tasks that are still being forked, and for idle tasks.
+- Patch 5: the BPF thread iterator doesn't start outside of the process tree.
+- Patch 6: amdkfd can use a freed group leader too, without any BPF.
+- Patches 7 and 8: an optional RFC for Oleg's idea to move group_leader into
+  signal_struct.  BPF programs then see the right leader of a released thread,
+  but have to read it from the new place.
 
-Nit: "ceph: hold s_mutex ..." (lowercase).
+Patch 7/8 aren't required for my series but I had the bots look at Oleg's
+suggestion.
 
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+The downside of patches 1-5 is that BPF programs see PID 0 as the parent of a
+released task.  Without patch 8, they also see a released thread as its own
+leader.
 
-Thanks
-Xiubo
+AI generated tests reproduce the BPF bugs with KASAN on v7.4-rc5, and none of
+them shows up with patches 1-5.  Patch 6 isn't tested on hardware.
 
-On Fri, 4 Dec 2026 at 19:45, Praneeth Balasubramanian
-<praneethb2002@gmail.com> wrote:
->
-> ceph_iterate_session_caps() says that the caller must hold the session
-> s_mutex. The iterator drops s_cap_lock around each callback and records
-> the current cap in session->s_cap_iterator, a single slot.
-> __ceph_remove_cap() leaves that cap on the list so that the iterator
-> can finish removing it. This only works if one iteration runs at a
-> time. Every other caller holds s_mutex: remove_session_caps(),
-> ceph_trim_caps(), send_mds_reconnect(), handle_session() for
-> RENEWCAPS and FORCE_RO, and the debugfs caps file.
->
-> check_new_map() drops s_mutex right after ceph_kick_flushing_caps() and
-> then calls wake_up_session_caps(s, RECONNECT). Session messages for the
-> same MDS are handled on its connection under s_mutex and can run at the
-> same time, for example CEPH_SESSION_RECALL_STATE, which trims caps with
-> ceph_trim_caps(). The second iteration overwrites s_cap_iterator and
-> clears it when it ends, so the cap that the first iteration is working
-> on loses its protection. If that cap is removed and put in the meantime,
-> the first iteration then follows the list pointers of a cap that was
-> already put.
->
-> Move the mutex_unlock() below wake_up_session_caps(). The session is
-> locked before mdsc->mutex here, which is the usual order, and
-> wake_up_session_cb() takes neither lock.
->
-> The missing lock was found by a static check that turns the locking rule
-> in a function's comment into a Clang context-analysis requirement on its
-> callers.
->
-> Fixes: 0dc2570fab22 ("ceph: reset requested max_size after mds reconnect")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
-> ---
->
-> Notes:
->     This was found by a compiler-based check, part of research at UCSB SecLab.
->     The locking rule stated in the kernel-doc comment of the called function
->     was turned into a Clang context-analysis requirement (__must_hold) on that
->     function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
->     caller. An LLM was used only to turn the comment into a machine-readable
->     rule; the report itself comes from the compiler. The patch and changelog
->     were drafted with Claude Opus 5.5. I reviewed the patch and take
->     responsibility for it.
->
->     Testing: builds without new warnings with W=1 (x86_64, clang 23,
->     allmodconfig). Not runtime-tested, and I have not observed the race
->     myself.
->
->  fs/ceph/mds_client.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-> index 3791fc627714..61fc8bb826df 100644
-> --- a/fs/ceph/mds_client.c
-> +++ b/fs/ceph/mds_client.c
-> @@ -6005,8 +6005,8 @@ static void check_new_map(struct ceph_mds_client *mdsc,
->                         mutex_lock(&mdsc->mutex);
->                         ceph_put_mds_session(s);
->                         ceph_kick_flushing_caps(mdsc, s);
-> -                       mutex_unlock(&s->s_mutex);
->                         wake_up_session_caps(s, RECONNECT);
-> +                       mutex_unlock(&s->s_mutex);
->                 }
->         }
->
-> --
-> 2.25.1
->
+Changes since v1:
+
+- Patches 1, 2 and 6-8: new.
+- Patch 3: no reference on the leader any more, because it leaked (sashiko,
+  bpf-ci).
+- Patch 4: pid_alive() now fails during a fork (Oleg), so patch 5 also catches
+  tasks that are still being forked (bpf-ci).  The pointers are reset after a
+  failed fork too (sashiko).  New changelog (Oleg).
+- Patches 3 and 4: no Fixes: lines, because BPF programs could hit these bugs
+  before the commits that v1 named.
+- The title doesn't blame BPF any more (Alexei).
+
+v1: https://lore.kernel.org/all/20261203200612.26376-1-mason@kernel.org/
+
+This is on top of v7.4-rc5.
+
+Chris Mason (8):
+  tsacct: don't dereference a stale group_leader
+  exec, cgroup, prlimit: prepare for group_leader resets
+  exit: reset a released task's parent and leader
+  fork: don't leave stale parent pointers in a new task
+  bpf: Don't start a thread walk at a released task
+  drm/amdkfd: fix crashes if a debugged process exits
+  signal: add task_group_leader()
+  signal: move group_leader into signal_struct
+
+ Documentation/bpf/kfuncs.rst                  |  2 +-
+ arch/x86/kernel/fpu/core.c                    |  4 +-
+ arch/x86/kernel/fpu/xstate.c                  |  6 +-
+ arch/x86/kernel/fpu/xstate.h                  |  4 +-
+ arch/x86/kernel/signal.c                      |  4 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c       |  2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      |  6 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h         |  3 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c      | 33 ++++---
+ drivers/gpu/drm/panfrost/panfrost_gem.c       |  2 +-
+ drivers/gpu/drm/panthor/panthor_gem.c         |  2 +-
+ drivers/gpu/drm/panthor/panthor_sched.c       |  8 +-
+ drivers/gpu/drm/scheduler/sched_entity.c      |  9 +-
+ drivers/iommu/iommufd/ioas.c                  |  4 +-
+ drivers/iommu/iommufd/pages.c                 |  4 +-
+ drivers/vfio/vfio_iommu_type1.c               |  6 +-
+ fs/binfmt_elf.c                               |  2 +-
+ fs/binfmt_elf_fdpic.c                         |  2 +-
+ fs/exec.c                                     | 17 ++--
+ include/linux/cgroup.h                        |  2 +-
+ include/linux/pid.h                           |  1 +
+ include/linux/sched.h                         |  1 -
+ include/linux/sched/signal.h                  | 28 +++++-
+ include/linux/sched/task.h                    | 43 +++------
+ init/init_task.c                              |  3 +-
+ kernel/acct.c                                 |  2 +-
+ kernel/bpf/task_iter.c                        | 16 +++-
+ kernel/bpf/verifier.c                         |  5 +
+ kernel/cgroup/cgroup.c                        | 26 +++---
+ kernel/cgroup/cpuset.c                        |  4 +-
+ kernel/debug/kdb/kdb_main.c                   |  2 +-
+ kernel/exit.c                                 |  5 +-
+ kernel/fork.c                                 | 93 +++++++++++++------
+ kernel/signal.c                               |  6 +-
+ kernel/sys.c                                  | 22 ++---
+ kernel/tsacct.c                               |  6 +-
+ lib/is_single_threaded.c                      |  2 +-
+ rust/helpers/task.c                           |  7 ++
+ rust/kernel/task.rs                           |  9 +-
+ security/apparmor/resource.c                  |  2 +-
+ security/yama/yama_lsm.c                      | 10 +-
+ tools/bpf/bpftool/skeleton/pid_iter.bpf.c     | 25 ++++-
+ .../selftests/bpf/progs/rcu_read_lock.c       |  4 +-
+ .../selftests/bpf/progs/task_kfunc_success.c  |  4 +-
+ .../bpf/progs/test_core_reloc_kernel.c        | 47 +++++-----
+ .../test.d/dynevent/btf_typecast_accepted.tc  |  4 +-
+ 47 files changed, 301 insertions(+), 200 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
