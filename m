@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796455213;
-	b=P6sLP3sgr7/se5guZcAi3mhuCUnmeJFrVwE11yHd9YGiLMMQfl1JyqKB/p3bmZYOBjhK
-	 uzIoJ0hLBOPIxdtrmdXPlXW/i0ELXo6w/761DA9q1L/q05/TiM1TRac6xzWPloYNqAe/8
-	 kCppm+QWsr7/DMDo4YPmpG7MPQpc03L7eiSF9eMEWy0hX1/aQTYq6MPw5hhL/kg9o6roi
-	 RUn0GHFHOBIuH+1Djw0MIN7gKRqAmhbL19ZIozrh352U6Yek9LLhk54caBLdd07GxHHgW
-	 x7c7YDCD8VnmSx1uxWNyzK3EqHYZ/ODoWOiSjME34Rng7XpHtL90q7V2AukjOHrrEVQ==
+	t=1796455264;
+	b=O0rpI/xVo71TjkBzCJ1vqxtppsd5bBQdK+UCfJHEKbEhP83BIotaJapZUB1EcwdU4sv3
+	 4UQjOmjzb0II9GPqAjN5M44rsLqdJ1VX8NPRlHWFpFOTmNhfmkF4CFvvECjnNeR6/ejy+
+	 OQoF6s42eSbQzi1CjcUawFTWXP3Di7Csv+X8D9GI81sRJNG0du9fqngi4eJvbH9400x2K
+	 j7mrjxNSXv2gTLKLbMbhcmwCiop6c9E4VN8htv0Cs4bah6ZGkzq0SFGJD/PKMkqeXw+UB
+	 Dd1Jm47yjxzjaG/TFBxZJHEA3C2MMKcI4MCOGkAKUZeNmn5HQQXJbHCWzxSq9YVhwTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796455213;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=3MIAEialYBgxvON7ySetddq1AmtxY5nphIsIqG11RJ0=;
-	b=Cj6Kcj+h0BQUOs7JJF9L4VGWJUkM5dF5KlfDRuxAihv/gRxk1YPhSh6kc7AIc1Te9bqh
-	 tfoexwgGN16X0V/ZJTC0CUIju6Ex280XPC4BJOg2nNeTBsvnvm9Nm5VQrTpIr8otumXxt
-	 6lUg/alYq03DPQrVQZcb6oyQOK7fG/4yBlj+B9G9J9p5R6ZLNOpKcHvq/9hH+7zC+IaAt
-	 H4q9eEYC9OqQ7RB4JMCkTiYQX/+ebp6AUe1rMogEUVejDB86f5LxGwQAMNeBh5uWjO8C2
-	 Fkypgoahra08q0KhpYPuRwnH/EOItv30WCI2p8RYjHgkZP4I0z8ex0T2BhISINyoqVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455264;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fA6WLmC4RJmWjVbuTn20LKpfSOfR8Bn0Cw0dXRqhWOE=;
+	b=XdTzEpQM3aKmDbF0frvsD0zFpAomvk++xlaSJqt6oY49hdwEVynWLcs14EBmEH5U4dzT
+	 3VaxWShlb420nycNIt2WUBJq3DNYo8FURVHtKr8mqKqqJZmJOJRlViwqchBbi+vcGbRCx
+	 A3FeA/6ugDe7W6XTFo7Fx3XXX3Lsio7nbsCZK0TXj85Jvm14oxJjOigRMiFWAsDILCYQk
+	 0TGeNd1m1DP+Dp7CGMXOnPtPJZJOm9Hx0LrxEEev0z3P09sT6i7mETKGGwk0hXnSRCulW
+	 DEzc0X6H70bllkdRFe7iOEA/qCOPHg2WfeC47cmPqb52mNf6oStFCdbbn6SiETkYQ9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQH2OQns;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3vSzdtJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2124606A32F;
-	Sat,  5 Dec 2026 07:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B33C606A330
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 07:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQH2OQns
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 655AB1F0092B;
-	Sat,  5 Dec 2026 07:20:13 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3vSzdtJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C09BB1F00A07
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 07:21:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796455213;
-	bh=3MIAEialYBgxvON7ySetddq1AmtxY5nphIsIqG11RJ0=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bQH2OQnsr5DnfLG3ANuyuWMV/odk8zPbM0z6xZ6c65nhZOkJcS9AJ8gAa/ciEbrNY
-	 I246fObmsadYc0r90xCHRaQZ8hjIoKFaGSe5VOw+3DpUW/Hmq4j757jyrgXXua2i+m
-	 YHwlAv7emFunXEgvhw6s4iTH87Yt3C63j0bFGMNJElLhPJQw8S07qPVudUDHPdFpne
-	 mR1RH4ycsD6MSdNfyS/aviV/J/mqZFRr3bN8sA40JDxrKl6Sv8XmSq9noH4+VT3Oo6
-	 ntMXPSgNtVutcrTUvD8ecODKkbGlV0BbQ2saUOiAm3xVIUPAOl8YmOPBV5a7kdCGJP
-	 YcOS9yP9tNgPw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B133808236;
-	Sat,  5 Dec 2026 07:20:13 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796455263;
+	bh=fA6WLmC4RJmWjVbuTn20LKpfSOfR8Bn0Cw0dXRqhWOE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=d3vSzdtJpaE9kgxe4jTGorzyMLDbu48SueV2f6SwdZZ10mT2ycCwHijhFFacGKFRd
+	 6AEXa8lDZzwZm70FFzt4D8feAItlebEcu9Xd0oVuMX2CS7zIEcqTb/RugtrQt/M6HZ
+	 8DQB67CCEzqMqlBA7zdWfGi/iVf4Ovsli+a+sSEGiIvkvRnHnod9bl5ZK2kVo+We59
+	 yf6msrXPdHNf13wPD787kx4g2m03CijqyJtAuZzrrTQWNRAWsl86rqAeHb838Lcelr
+	 cTM4El8h3vUeh4VkbRzwq74OiKRlt0xhhjU01Qz6bjQI9mzkalf0ShoFztp8UemsoY
+	 qexS40tpzAw2A==
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c525857cddcso268221766b.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 23:21:03 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGTAvBMPm/6vgSpBDUnYS2VtikRgtZT6FDBesegaZa6Q36RyRf3ul6Ubc7P3k3LmLONOyHh+cn6n43zLOM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/7MCQLItEe1/ci+Uc6/xXO476JM+jSWauzAMjJ46zp//t/dAHS
+	ga32keSUDEmIeIBOQKzpGBiM8UYJ7pwnkQp8Jo2x89o/ZJlqsYh3FeI6jBo/loo0D7mphSQrz9I
+	X7hG5OvgqbsoDckGQynPiCq2FlYXlV0I=
+X-Received: by 2002:a17:907:ea8f:b0:c52:5860:87f6 with SMTP id
+ a640c23a62f3a-c52624d27a8mr330301766b.22.1796455262428; Fri, 04 Dec 2026
+ 23:21:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,43 +59,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v2] selftests/bpf: Remove unused arch macros in
- bpf_misc.h
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179645521217.2109853.610310422690367214.git-patchwork-notify@kernel.org>
-Date: Sat, 05 Dec 2026 07:20:12 +0000
-References: <20261203122108.4932-1-yangtiezhu@loongson.cn>
-In-Reply-To: <20261203122108.4932-1-yangtiezhu@loongson.cn>
-To: Tiezhu Yang <yangtiezhu@loongson.cn>
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
+References: <cifs-encrypt-without-cipher.20261205@iiitd.ac.in> <20261205043142.4004783-1-piyus@iiitd.ac.in>
+In-Reply-To: <20261205043142.4004783-1-piyus@iiitd.ac.in>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sat, 5 Dec 2026 16:20:50 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_1esYwiFksPZ5nUuB9k4aWrqeOzs2eGxWcTU5c2GUvrg@mail.gmail.com>
+X-Gm-Features: Aa3M54pdTE9zdbrpqTD_Tl5H_fUm4PUiHJT9wxzrnaMIKa8Z4ZVr1KIK-jLNfbA
+Message-ID: <CAKYAXd_1esYwiFksPZ5nUuB9k4aWrqeOzs2eGxWcTU5c2GUvrg@mail.gmail.com>
+Subject: Re: [PATCH] smb: client: allocate the encryption AEAD before
+ encrypting a request
+To: Piyus Kedia <piyus@iiitd.ac.in>
+Cc: Paulo Alcantara <pc@manguebit.org>, linux-cifs@vger.kernel.org, 
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N <sprasad@microsoft.com>, 
+	Tom Talpey <tom@talpey.com>, Bharath SM <bharathsm@microsoft.com>, 
+	samba-technical@lists.samba.org, linux-kernel@vger.kernel.org, 
+	Kapil Vaswani <kapil@presceralabs.ai>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
+On Sat, Dec 5, 2026 at 1:31=E2=80=AFPM Piyus Kedia <piyus@iiitd.ac.in> wrot=
+e:
+>
+> crypt_message() is handed server->secmech.enc for every request that is
+> encrypted, and that AEAD is only allocated at negotiate time, by
+> SMB2_negotiate(), when the server named a cipher:
+>
+>         if (server->cipher_type && !rc)
+>                 rc =3D smb3_crypto_aead_allocate(server);
+>
+> Whether a request is encrypted is decided separately, by
+> smb3_encryption_required(), from the session's SessionFlags, the share's
+> ShareFlags and the server's SMB2_GLOBAL_CAP_ENCRYPTION, all of which the
+> server sets.  A server that negotiates SMB 3.1.1 without an encryption
+> context, so that no cipher is negotiated, and then sets
+> SMB2_SESSION_FLAG_ENCRYPT_DATA in the final SESSION_SETUP response or
+> SHI1005_FLAGS_ENCRYPT_DATA in a TREE_CONNECT response, or sets
+> SMB2_GLOBAL_CAP_ENCRYPTION in the NEGOTIATE response for a "seal" mount,
+> makes the client encrypt the next request with a NULL tfm:
+>
+>   BUG: KASAN: null-ptr-deref in crypto_aead_setkey+0x2c/0x170
+>   Read of size 8 at addr 0000000000000020 by task poc/9466
+>    crypto_aead_setkey+0x2c/0x170 crypto/aead.c:47
+>    crypt_message+0x27b/0x1300 fs/smb/client/smb2ops.c:4876
+>    smb3_init_transform_rq+0x4bf/0x610 fs/smb/client/smb2ops.c:5003
+>    smb_send_rqst+0x187/0x300 fs/smb/client/transport.c:419
+>    compound_send_recv+0x89a/0x1fc0 fs/smb/client/transport.c:1014
+>    cifs_send_recv+0x43/0x60 fs/smb/client/transport.c:1197
+>    SMB2_tcon+0x42f/0x1080 fs/smb/client/smb2pdu.c:2252
+>    cifs_setup_ipc+0x276/0x600 fs/smb/client/connect.c:2099
+>    cifs_get_smb_ses+0x1070/0x14e0 fs/smb/client/connect.c:2565
+>
+> Until commit b0abcd65ec54 ("smb: client: fix UAF in async decryption")
+> crypt_message() called smb3_crypto_aead_allocate() itself, for both
+> directions.  That commit moved the call into decrypt_raw_data(), for the
+> receive side, and left the send side to rely on the allocation at
+> negotiate time.  Allocate in smb3_init_transform_rq() too, as the
+> receive side does.
+>
+> We found this with a syzkaller-based fuzzing harness driven by an AI tool=
+.
+>
+> Fixes: b0abcd65ec54 ("smb: client: fix UAF in async decryption")
+> Closes: https://lore.kernel.org/linux-cifs/cifs-encrypt-without-cipher.20=
+261205@iiitd.ac.in/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Please check Sashiko's review comments.
 
-This patch was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+https://sashiko.dev/#/patchset/20261205043142.4004783-1-piyus%40iiitd.ac.in
 
-On Thu,  3 Dec 2026 20:21:08 +0800 you wrote:
-> The header progs/bpf_misc.h is only meant to be included by BPF programs
-> compiled for the BPF target, where architecture macros are not predefined
-> by the compiler.
-> 
-> Instead, the build system explicitly passes -D__TARGET_ARCH_$(SRCARCH) via
-> BPF_CFLAGS in Makefile.buildvars, where $(SRCARCH) is "x86" for 32-bit and
-> 64-bit x86.
-> 
-> [...]
-
-Here is the summary with links:
-  - [bpf-next,v2] selftests/bpf: Remove unused arch macros in bpf_misc.h
-    https://git.kernel.org/bpf/bpf-next/c/653033585181
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Thanks.
