@@ -1,78 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796438075;
-	b=gKXc8LV5j5Uk4u7VIHSHDtd4kNk86KaoTnjWXS1USjwRnA9NJX64NGhrvDpNiP2A5OJJ
-	 8YQhgNAhzIIarwS7sbkgKYn1xeNFlSF1iTNT+1035CrFMSmikAPFRFks2/PzJ4rtezl3/
-	 5DKV7asur94gNGftDZxUD7A88RS+R/lxgxeX7uCYXxqVhOBgTG8riWZKDKXAs0x+n3RVH
-	 V6IOOg8cSkVK5y8ks51cpumoJMe4tXYTCJ/P97ZBDnObf/5byVmjA9v4O7AArZz7dNpAX
-	 m9AzdFkTHMzG146GApgvCaIJ2634Yb17Dx8stm9n3r2Japa2fYKxBVb6mxzrytIvCkA==
+	t=1796438163;
+	b=CLn6UMkt2e2sgihB5o+nNOpFGcqbYJalR31N5+ruED9ZtVWWgi+sBctHl6Mxk8tQvnFK
+	 bvKy7OUsMCeDjv+6KofsA0xsWyBwUoRLNUKn1jfjkgFwUSCGD6QthowFRrcJc+CWjTyCt
+	 Q7bcVii1djPOh/HtmHzIB9Qk3JJmvlwT3SQYR2henCLAUYr06YR/gEKNumjkAT+J0Pu8L
+	 sjGLPPYxWTEISvPc9h/5Q3aTH3JsxDiWBffFXG+Pq6kJIXZxads/6JYkVrhgqgt7+Wvvo
+	 UhZUOGp9Zhr7NaEAV6/kzGl0IZBig3lxAhhd1SHVEneMa6cz83bJBFtKenTP8v/Ytgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796438075;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:Sender:X-CM-SenderInfo;
-	bh=Gqo+aYTsbYEYrCD68gLqkxR/IDC1wBjPSXDZZyNVM+M=;
-	b=rilhlf+VlzDLz8Ek+kj/cRx7N86jRp13eJiQxKDHt5rQRxtPQVnCJs7gcPnhRgs3beT4
-	 xhRgEwPuqfRqxTgymgEIXDnfhmuTIJ0HO8Dc2tz9GRlm0WJzjTEIhkdO9THGaJN6+Vj9d
-	 4eehFgUkbNBRietwSSMuFy8uP4HpPk0lzsKfRYZ27Ls/5SO0jbhHHZBPx2T2YTsVyl7Z4
-	 KUOCMSSdbsRJ1AMq+7cVEYHZpzRoHoTOu/lEJZHyrLNilweW+VGfwKJCWu6pvFuQ2llsd
-	 rSkkTd/KzFRBIvV2bIg2sCraLw6xGpBTJ/q3kjjWa8AyoSLU2oA4+/OjTbZhh3+dzZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796438163;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4bsAAEmcYd+oRsWRiocUwSX3FCxFukMzxI0wNa6IjK4=;
+	b=VEAMp0C/PITP+u28TX/sJJ/WRVR58cMikzRQl9zWrUg+PT/dv9KoT2N6V24/wZV2NPjI
+	 chlplcp5SpUkuaEc8lkfabN2m/JQz1X1jI4wp4aHUl2JtpOVGptrZg6YE4zNIw+wrqVd5
+	 r4bd2C5piB9eG0diJeN/hUhRmU+bxFd6GJLs0nNg9IEkb6gvedkSxopC/e7qDcEksF2Vh
+	 8BMYJTdYAGnD5N17q7p1fYS46FoTr0rZRli8twM6xmZWo/ZIPkkLUKmImR70B3kYaBHep
+	 9phPfoskx4fc5+9ca6GBafU3UlI4yChqmrY6dsW8Dd/sAbEqF68NWz+SZHpc8675hEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=xiaomi.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=NRwY5ibG;
-	arc=none smtp.remote-ip=220.197.31.6
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqpVyCxi;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EEA6606A688;
-	Sat,  5 Dec 2026 02:34:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EEA6606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=xiaomi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F3E5606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 02:36:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F3E5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=NRwY5ibG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Gq
-	o+aYTsbYEYrCD68gLqkxR/IDC1wBjPSXDZZyNVM+M=; b=NRwY5ibGYRkK7hvXc5
-	mh7YdZPNaVoUCkzTl11E8ioYtNVhTspLOyGxC0cijo61GZs+mBzjPsqA+F1T3jjA
-	jPSzCnWcX5M8SH+h2HXIlRHwYIFm6qI3iZKrbKaMiJfaCn/MCCh2fjN4q2mY30fz
-	qzfg4r+SWpBEbJATtx9iY3ZxI=
-Received: from nzzhao-ThinkCentre-M760t.mioffice.cn (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3v6xHdxNrePtREQ--.51032S2;
-	Sat, 05 Dec 2026 10:30:32 +0800 (CST)
-From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Nanzhe Zhao <zhaonanzhe@xiaomi.com>,
-	linux-mm@kvack.org,
-	linux-block@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqpVyCxi
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9495d543b91so97811085a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 18:36:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796438162; x=1797042962; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4bsAAEmcYd+oRsWRiocUwSX3FCxFukMzxI0wNa6IjK4=;
+        b=nqpVyCxic8E8JkyTLrGdzIwA+T1GVgbECAD9wEfpeDzD15N3Us4wXLTgLg0kAZX6wy
+         5IaALLUwnXhqvvrKQKHB6nv1rSkxqw88W4f1A8ZJsN2QwAyFL1ujCJCSrXCJjvo4uGjv
+         Brh5AyE1b61evenXjFfNk1U2FEuysT/7blXdz2EM4jj6AwiJemkwMiDENTFslbceyD1m
+         lhlR9pe1x/rq8pwOSosl22Kl4ueetxW0MBHa+s46aJdD40yXo6nZfIlHpU8Qv/IwFq8b
+         RHbxsLEFydaY2y9Wyo+TZD4B7L2QRQr4vBQ6r/ljE255yo8tcC0hC3DN/DTASupiubaB
+         lONw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796438162; x=1797042962;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4bsAAEmcYd+oRsWRiocUwSX3FCxFukMzxI0wNa6IjK4=;
+        b=UrEOgAmcQcjtIq4t6LcKmcN3VcEVozeBFlz4mU/0cyERLRwLc8zqi2bipnZ9Jje9Cb
+         VvE4RLE0P+f1N163PpRhxphXjLJ8caC+uleijXVfEHFmkY9jeDL8ZzwlCg087QBF6rHm
+         oSMLDlpledgwK6wWebwScwri7QnESIa8IdKM0raDleMLGnvQc6s4P+zs5UO69FSYa9oa
+         Vh3CkQ6DFsfBwKoBH9XR7nP1stGU/2/XP3Ay8w0FMWW6shnFN/f4hxX28QuBhy7rHPTy
+         gT3gYibmvyAvkwMdbhHPSsI3cjDLSbTheOz4zhYHpIeV3Sslb/Qm7Vabnr8QUp7dRxLr
+         S5ig==
+X-Forwarded-Encrypted: i=1; AL+hErH3RlqtbMrK1WKuW9jePwmQKL8HzGgEsrIuthY23OWEfSRi3YmxbyPcm4FnhynuBagkc3I4uFWESmw+PkQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+LRtJDquw9LLn0O2W59wVBKu0rvXNjBl4rofaiSlzKp58wJsDn
+	cjHVAQ95ofUOJRzgdszWyfjtHGhkkuZzFt2ZariPe+hjt9wiRA3v+oBJ
+X-Gm-Gg: AZFdTZcgBdqQcKaIWJzcifqrImRkhaiiDqKHSwxNThiyHLHa7QThL+z45XH4q63uRxX
+	kVuRgNV1YCl/VIamQj7YB0syEryve8MKBQwchBRNvWt2hQO1XewXHKHKqKVs4wpgYKNsgOMZLBm
+	tDoz1n747h1DMLpd0EaKto8+0geNz6v57X62JEZh5h9qUY1lk2XtW+5wrUk9A6F2uFKhjgP5PvD
+	zUUDiwtE5Vab8rzJv57tNca08gfEjzQUqOcPQFa0xk+YXqbt+LuMA8shmAq9KJsqmvnXe0sSYvW
+	VqwUMn9nhW8mDI6y+SFYX14xi6GBRsNThePuQez1yxDx/YnidfMMVl+lvVH+HbXxuP6wc07gwPz
+	xIJmbOcaCWTQt/atXZQCVLxX74g7EyBzEYSloE0WogxwAD7uCTbXKWdw3JepQ49BUKhe1GlkJ8P
+	jmcpHNmdsKA5ZoprLtujjvV7iI9gcD4W/F7VOSP8UHL9BlUNu5/Szo8dH6BgksLzC4HC70B80tb
+	pkYg97QPSDJsjGirV9L/cHjpC1j48JqaOF6RcvrcV1Z25IYE0qMJRn+uGhMmbtwjTAcWteGInOZ
+	ECZv7XG1IYiMn7ph4jHEu3Eos4SfAC+uqQhA0uBECUooV86zTjV0Wv8D5rUOQgKlEiK+uMV0x3O
+	OOO2z2e1NQR0EMmtXbf21mbn5sw1jA5Bs1a+q1CAXjza8bWl/Cz9lYHrHwFSVF1EpoTo0lsN9
+X-Received: by 2002:a05:620a:2607:b0:93e:78b7:fa4e with SMTP id af79cd13be357-94a827d84c2mr614109285a.37.1796438162244;
+        Fri, 04 Dec 2026 18:36:02 -0800 (PST)
+Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4f04c7sm371787985a.31.2026.12.04.18.36.00
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 18:36:01 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Gao Xiang <xiang@kernel.org>,
+	Chao Yu <chao@kernel.org>
+Cc: Yue Hu <zbestahu@gmail.com>,
+	Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>,
+	Hongbo Li <hongbohbli@tencent.com>,
+	Chunhai Guo <guochunhai@vivo.com>,
+	linux-erofs@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
-	Jens Axboe <axboe@kernel.dk>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Minchan Kim <minchan@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Chris Li <chrisl@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Ying Huang <ying.huang@intel.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Kanchana P Sridhar <kanchana.p.sridhar@intel.com>,
-	Wajdi K Feghali <wajdi.k.feghali@intel.com>,
-	Bala Seshasayee <bala.seshasayee@linux.intel.com>,
-	Nick Terrell <terrelln@fb.com>,
-	Barry Song <baohua@kernel.org>,
-	Tangquan Zheng <zhengtangquan@oppo.com>,
-	Bo Zhang <zhangbo56@xiaomi.com>
-Subject: [RESEND RFC PATCH v5 0/4] zram/zsmalloc: multi-page compression for large folios
-Date: Sat,  5 Dec 2026 10:30:20 +0800
-Message-ID: <20261205023024.3718932-1-zhaonanzhe@xiaomi.com>
-X-Mailer: git-send-email 2.43.0
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH] erofs: keep the current mount options on remount
+Date: Fri,  4 Dec 2026 18:35:57 -0800
+Message-Id: <20261205023557.74104-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,139 +103,53 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v6xHdxNrePtREQ--.51032S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtF1DCr15KrWDAFWkKFy3urg_yoWxJF1rpF
-	W5K34fCr1kWFyxJr4kZws2kF1rKayrWFW5Ga45K348Ca4rGF97ZFyDKF15Ja4UCrnxWFWD
-	ZFs0qr1Dur1jvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jI7KxUUUUU=
-Sender: nzzhao@126.com
-X-CM-SenderInfo: xq22xtbr6rjloofrz/xtbBsAiPX2sTd0jM7wAA3M
 
-[Resend note: Resending to fix the missing "RFC PATCH v5" prefix tags on
- patches 1-4 in the previous posting. No code changes.]
+erofs_init_fs_context() fills every new context with the default
+options, and erofs_fc_reconfigure() installs them as they are.  So a
+remount that does not repeat nouser_xattr, noacl, cache_strategy= and
+the other options kept in struct erofs_mount_opts resets them, and the
+user xattrs that nouser_xattr hid can be read again:
 
-When large folios are compressed at a larger granularity, we observe
-a notable reduction in CPU usage and a significant improvement in
-compression ratios.
+  # mount -t erofs -o nouser_xattr,cache_strategy=disabled /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  ro,relatime,nouser_xattr,acl,cache_strategy=disabled
+  # mount -o remount,noatime /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  ro,noatime,user_xattr,acl,cache_strategy=readaround
 
-mTHP's ability to be swapped out without splitting and swapped back in
-as a whole allows compression and decompression at larger granularities.
+mount(8) hides this when it is given the mount point only, because it
+then passes the current options again.  Before the conversion to the
+mount API a remount changed only the options that it named.
 
-This patchset enhances zsmalloc and zram by adding support for dividing
-large folios into multi-page blocks, typically configured with a
-2-order granularity. Without this patchset, a large folio is always
-divided into nr_pages 4KiB blocks.
+For a remount, start from the options in use.
 
-The granularity can be set using the ZSMALLOC_MULTI_PAGES_ORDER
-setting, where the default of 2 allows all anonymous THP to benefit.
+Fixes: f57a3fe44995 ("erofs: convert to use the new mount fs_context api")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+On the fixes branch of erofs.git. Tested in QEMU with mount(2), mount(8) and fspick()/fsconfig(), on a compressed image and on a file-backed mount.
+Found and written with the help of an AI coding assistant.
 
-Examples include:
-* A 16KiB large folio will be compressed and stored as a single 16KiB
-  block.
-* A 64KiB large folio will be compressed and stored as four 16KiB
-  blocks.
+ fs/erofs/super.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-We captured anonymous pages from four Android applications on a Pixel 6.
-To evaluate throughput, we allocate a buffer via mmap(MAP_PRIVATE |
-MAP_ANONYMOUS), populate it with the captured pages, and invoke
-madvise(MADV_PAGEOUT) to swap the buffer out to zram, measuring the
-pageout duration. We then sequentially touch every 4 KiB page to fault
-them back in from zram, measuring the swapin duration.
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index 01439e748617..80e8e49bbcb5 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -999,7 +999,10 @@ static int erofs_init_fs_context(struct fs_context *fc)
+ 
+ 	idr_init(&sbi->devs->tree);
+ 	init_rwsem(&sbi->devs->rwsem);
+-	erofs_default_options(sbi);
++	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
++		sbi->opt = EROFS_SB(fc->root->d_sb)->opt;
++	else
++		erofs_default_options(sbi);
+ 	fc->ops = &erofs_context_ops;
+ 	return 0;
+ }
 
-For example, testing the 143 MiB WeChat corpus (times in seconds;
-w/o: without the patch, w/: with the patch):
-
-Algorithm  pageout w/o (s)  pageout w/            swapin w/o (s)  swapin w/
-lz4        0.247            0.210 (-14.8%)        0.137           0.113 (-17.6%)
-lzo-rle    0.240            0.207 (-13.7%)        0.149           0.123 (-17.5%)
-zstd       0.567            0.452 (-20.4%)        0.258           0.192 (-25.6%)
-
-In v4 [2], we discussed and tested the two design issues left from v3:
-
-The first issue is internal fragmentation in zsmalloc. Multi-page
-compression increases the class gap between adjacent size classes,
-and unused memory in partially filled zspages grows by ~1.8 to 2.4 MiB
-across our tested apps. However, because the object count drops by
-~74%, combined with better compression ratios, total memory
-consumption actually decreases. For a synthetic extreme case
-constructed to maximize class padding, memory overhead can increase
-by up to 5.0% under the default chain size.
-
-The second issue is partial read. When order-2 swapin allocation fails
-under memory pressure, falling back to order-0 requires decompressing
-the entire 16 KiB block for a single 4 KiB fault. Allowing direct
-reclaim (__GFP_RECLAIM) for order-2 swapin eliminated over 99.9% of
-partial decompressions (from 235k down to 218 in our stress test),
-speeding up swapin by 8.3% without observable stall regression.
-
-In v5, we would like to further discuss the compatibility of multi-page
-compression with zram recompression and backing-device writeback.
-Currently, zram recompression and backing-device writeback assume that
-every slot corresponds to an independent PAGE_SIZE object. In v5, we
-temporarily enforce mutual exclusion via Kconfig. We would like to
-discuss the preferred architectural direction for full compatibility.
-
-Regarding architecture support, on MIPS with D-cache aliasing,
-flush_dcache_page() only flushes a single page. However, MIPS does not
-support THP_SWAP, so multi-page swap-in cannot occur there. Non-swap
-multi-page block I/O is left out of scope for now.
-
-Changes since v4:
-* Rebased onto akpm/mm-new (7.4-rc4).
-* Patch 1 (zsmalloc):
-  - Clamped the last base size class to PAGE_SIZE and offset multi-page
-    classes by 1 to prevent class index collisions on 16K/64K kernels.
-  - Converted obj_write() cross-page copying to kmap_local_zpdesc().
-  - Updated set_first_obj_offset() assertion to check ZS_MAX_ALLOC_SIZE.
-  - Added 'depends on 64BIT' to avoid handle index overflow on 32-bit LPAE.
-* Patch 2 (zram):
-  - Adopted the aligned head slot lock model: all slot operations (read,
-    write, discard, notify) serialize on the head slot lock of the
-    multi-page slots group.
-  - slot_free() frees the multi-page object through the head slot, and also
-    frees any single-page objects left behind on tail slots by failed
-    zram_slot_free_notify trylocks to prevent leaks.
-  - Fixed partial write RMW concurrency: recheck the multi-page flags under
-    the head slot lock; if the multi-page slot was concurrently freed,
-    return -EAGAIN to let the caller retry through the single-page path.
-  - Corrected zram_bio_discard() to compute slot-relative offsets and
-    re-lock the single-page slot if the multi-page slot was concurrently freed.
-    Note that this series only supports swap-generated discard, which is
-    issued in full swap-cluster units under CLUSTER_FLAG_DISCARD. Direct
-    block-layer discard is currently not supported.
-  - Enforced Kconfig mutual exclusion with ZRAM_WRITEBACK and ZRAM_MULTI_COMP.
-* Patch 4 (swap):
-  - Added __GFP_NORETRY to order-2 swapin direct reclaim to prevent premature
-    OOM invocations on allocation failure.
-
-[1] v3: https://lore.kernel.org/all/20241121222521.83458-1-21cnbao@gmail.com/
-[2] v4: https://lore.kernel.org/all/20261115024455.1465726-1-zhaonanzhe@xiaomi.com/
-
-Barry Song (1):
-  zram: backend_zstd: use multi-page size for zstd parameter setup
-
-Nanzhe Zhao (1):
-  mm: swap: allow direct reclaim for synchronous multi-page swapin
-
-Tangquan Zheng (2):
-  mm: zsmalloc: support objects compressed based on multiple pages
-  zram: support compression at the granularity of multi-pages
-
- Documentation/ABI/testing/sysfs-block-zram  |  13 +
- Documentation/admin-guide/blockdev/zram.rst |   3 +
- Documentation/mm/zsmalloc.rst               |  51 +-
- drivers/block/zram/Kconfig                  |  10 +
- drivers/block/zram/backend_zstd.c           |   4 +-
- drivers/block/zram/zcomp.c                  |  36 +-
- drivers/block/zram/zcomp.h                  |  18 +-
- drivers/block/zram/zram_drv.c               | 705 +++++++++++++++++---
- drivers/block/zram/zram_drv.h               |  43 ++
- include/linux/zsmalloc.h                    |  10 +-
- mm/Kconfig                                  |  41 +-
- mm/swap_state.c                             |   7 +
- mm/zsmalloc.c                               | 259 ++++---
- 13 files changed, 1009 insertions(+), 191 deletions(-)
-
+base-commit: bb6713757f26cb11a12723b7a8ae0ec6e7200eeb
 -- 
-2.43.0
+2.39.3 (Apple Git-146)
 
