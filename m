@@ -1,100 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796505366;
-	b=xwmMhMXo9fiqY7bsQSUfcbgBSD2Lpky+m6K/03vrpz3uh3IO5BmhxSJLWOO0nmCuLNdT
-	 owH5kAeBhqQBwk+hrfG2ZG7yAOZuJjePhDxdGdYK6M3fbCEH6vD6hA8XHyPtoajvD5lY4
-	 7F2OJs1NhslWf8VjJlDyim8siH8qLK/UbWkob9k2UlY9TkhqWoFU9GmsG7IroESgfWI9X
-	 Di28oVtnZMS8Z13jf2kHUOkNBdMH8XTCFrYQg+mQfPGBPZulzNHY6T2DxfbHDfJ0zFn4Y
-	 69wjWDexMa8lQKNKMpzdickbV2IaPvXH65s+Gcs8UExPLkrHLRaPCURfrgzSVZnJMPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796505366;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=sG+KsOyYCNMZv5DV4fHQgU+9Nr67d78Ahg8DiXseVOw=;
-	b=kXDl/gAmDx8cOD/PCloBm1/J9x6e0HwT2g6RpXPnIM2uXl0LT/KqtYtfNrd5Hl2wAoIH
-	 7DgcNRQvZvTM/Z1gnrxYY2FvfT4mhYSVGlesC6tYS9EJMx0Xfhbv6A3WJXN1GYvNlVJb9
-	 mLExNfvBI6eZNGP7DCnF4ADKmK4wQTloQUepeajPyT4hGEE7nEtCaHdFmTQvxYGC0z2h7
-	 HvDnnwA2SwKIHc1ySGmgovfLDYRTTF10hRM80vYPn3KuX+LmQf7nLBjA/evikwRxpywMB
-	 hoEtAVbRQ6OGQ1TEvbhTnPh4IUdx4dwHxueXyMz+9xruQmzoOSYd5nsiday+C/iGitQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=buQP7oY0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796505399;
+	b=1VO0Pso1Q1Dy+aINzU6bho2vMUhtzT6tFt9mf2nCoDhoJWbL+vWaopxmyQsITIytYAHI
+	 b6AI7skl/hVdL0qzcq4bXvT3W/TQUoiEhYAPLnD2aFV2pChqBlw/4Wv2yg695/jJ4Vmv9
+	 l2deZ3d3s+9xLV7rVuWf6oooNYrHF/ki++Wx/LTdEfd4zxLRW3eM8UpHqBvmvjNiiA+cu
+	 AOLcQltFnSCjVP6hFrpny/j3YyIV06aqkZdgJLvvOZb5OZQgSYS79lnUedbaMLXlTt1Jw
+	 Wtj9p5zUkPkgW6RXwW3nEzmsgBaVpvYaW5j+RLR+lMm95hqTa7Qb9wFZyl+97Co9I5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796505399;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=NtVBK84TbaiGsWLf0KFrbuK0tYRkWBjiQTbwKW13/CI=;
+	b=YZVSc/svJBQETDRocddyZEpj91XkyxXA9ZUS1+KXCyXRyHJf82pv8jh0fklXxg8X4PcN
+	 JOdX9RzQCjywylkcdSfFvqXZXJu6zmP3XYo5FMSfG6URuwLgIUNmTdHKfJ1VrZGPoD3BK
+	 Oka1/X6biuEKDINbUVQjqI/ww1Ls7OlDUfBm6nTdneuZ2z3LJHwORQmeSh5GT6ZT8vhOb
+	 dVL/55eQlQYIcEwNNLweO4ZJZWp/3I0TCYISljMkk+KwJHrwa0+km8p/IC1UeUXxMvooX
+	 01Sqb3wZv7w2iZVwDC1HUijROMPgaXGAUFJI3sJdo8rU+RVgJv4uUYCGTk7z+uw6Ygg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ye2OaFMS;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FSh9q2i3;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FEC5606A338
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 21:16:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FEC5606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75CCC606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 21:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75CCC606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=buQP7oY0
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so2587147a12.3
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 13:16:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796505364; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bnT6dyzELI4MjPuQIfJC9Qr4+sIwMclOYiX92BmnQprEAc4AlDvLlihpBIbeNjHCGP
-         WRQ6e1stGNoe5sPr/b3eXyS1FGFJ8wllMn8Aes0oaIk7wUl8xRhBUwefrYI50D975CNH
-         ESD9Y0cmXwp/qENfkLjEixpl7676Gq84vkl5UrLx/INkz/8WJUEFOZoCCYwt+qwnfsjd
-         rBQBJHF93ZcRU9/9R4bViAPRABVYJK5s4YslDzuggrey24MGIl1teoY/XXmwDeRlgJmd
-         EpuQky1NizASbdKBolDUCXSyGfTq3Fpa5DSRl/xbZoxN/f3yrR/kZxNhr2HAqZWmJwy2
-         Krmw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=sG+KsOyYCNMZv5DV4fHQgU+9Nr67d78Ahg8DiXseVOw=;
-        fh=LW5OXMPtLQtCbBlcRBg4lW5SVRJ4esRaHecX6MRiI/Q=;
-        b=Fp4ZrioJ+1deUjNR4fjS+90Yli5AvzB3v8SqhdwIx2hxryDWhGX1WGC5yko8odSIW/
-         bAxWp0umWD907kVj3reLhKySWasewYwUX1+Z2N4Wa93s/xeHczQc/kbLBFOvod9dw0YW
-         YxEMGCS/KaUqp42AjCig6fX87SxalFoHTHQpK98+LuTH5q6SyIfdGIdTNraf3hlQpt/Y
-         c8gOlLLYf+bsjKq2aZ8GAqvIbayg+sgZ4KSGZRJ9flqqJ5SKW/G+ff9agaR/0CHranZL
-         ROG2AMxhd7Jk/NqqlQKxMB84qeKPjdzFC53Pr8msuyhxJPpGmp4iTNttkqLRLLrjEaM/
-         w/XQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ye2OaFMS;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FSh9q2i3
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5K866s922952
+	for <linux-kernel@vger.kernel.org>; Sat, 5 Dec 2026 21:16:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=NtVBK84TbaiGsWLf0KFrbuK0
+	tYRkWBjiQTbwKW13/CI=; b=Ye2OaFMS/5qygd8lC8IVxOnGQL5w7KPPA33GDSG4
+	p2hAIrmODn89A94NrkQ89R8Nb8wKPGWM4bmJl0LKtjrtt8aNBe49QxlUOKU8sr1p
+	Yb8jd4u/wXisr1l5HS+l00SE5RnqOCFvxdpAxdcot+yuqI3XJJIl6i5LaMyCq3SR
+	1kVOI/9cupRz1R95BC4HrNLHlyf6aUjKiVQUDslDdOF2kRbu2e0QsjjmIF0RqwdD
+	aguw1W3Vh2KJVM/mLbAuh2gEP9ZUyo1sZ7SKMLxWxDPgLAIBWfLydjM3l7T+6Wo5
+	qAzkcX9P9cv/MqowT53i3bzNRVRhGD/wd1MHaFd1IdhyBw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbshj2w5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 21:16:37 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93cb7f9bb86so414807285a.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 13:16:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796505364; x=1797110164; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=oss.qualcomm.com; s=google; t=1796505396; x=1797110196; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=sG+KsOyYCNMZv5DV4fHQgU+9Nr67d78Ahg8DiXseVOw=;
-        b=buQP7oY0MLq7uTKwr2cVoFVDMcoT1Qm1r9FLxZ4MnboG501Dn2kaC7WmqdxDmkehXF
-         9LpEufytXmNn7kBr3+XKS/4uXO8EgJZMyxr0D19Ol95Vh5AT+NFPjobKWdzBLyPyKhhg
-         TW0RS4kjhj1bdoJTFcpdLJNpHmX8oFTIFaHb7nEVnSBe2dUSQ1fH28vAG5Q+t5xCPCF+
-         f39iCu4tjfkI399CAnkpLvyaLDZNuhwTneAI9zugbvUUPKfCNfQsAJ1KnzwLYzUQlBH7
-         Sxyb6n/FqlRxHqiAg8gjVpbudC/bKuFXwY+Le5JYO6vAy1eK1vSeBcmvsLe5G+BTPsDv
-         Cj5A==
+        bh=NtVBK84TbaiGsWLf0KFrbuK0tYRkWBjiQTbwKW13/CI=;
+        b=FSh9q2i3yECQvbjrJBAsuFR2ruvWYi/TMNSLMZLGTldI1T3EkHYpwyaAQaPGFQRU1Z
+         ptymcu8WNicYdOTmfFEpsNIH8GYZzn6NroKviUbOx/VdII+wpiukuSuKPeeDFf2J49TU
+         eVTMNEzYg0k9Ot1pvQzTpj8w0QG6Q33hbduHyo5z3foaTCvsufO1XE42w09zz2UrjOy+
+         MA0podH5nwaTI245a0TIP2C7YVgNQzG0n88rhiRD5EXI24p29LFPKTNmPJ05dlO6z+TS
+         kNAVVu+FqGJWdRuq1/ejM0sZMgUV6bAx9d3ylPu5r6L6VD5AbWPYtffuvp5CPI67L0w0
+         lsrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796505364; x=1797110164;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796505396; x=1797110196;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sG+KsOyYCNMZv5DV4fHQgU+9Nr67d78Ahg8DiXseVOw=;
-        b=rMdWC4ChZtK03nhO3C3u+8YbfYIGdpHxhmoqeaaWdgjHfa95Y8FDUd2ejHJqCwVjXt
-         bzQlg1O9J+OHGTVGB6ym1dLGW9WUUIYG26fyQeG6FVnLPdcfliq+RMW3noWWF9T51/M+
-         EtBMmLGGDZTG4aUH5mXj0KsBWGjkcr8PJo5hmOjkpwcimW16EsrAPkSX9APOmSZwXEJX
-         lUPkvsq+NRAvkjAN8X3c09AUz8RJXds6yJfyajOoS0d9VDGfhKAhtuK5HH6ojkD3tTNP
-         cDqS85Feg0RYA6KGZHJ5qi1Sxzm5bSNnpTXlnQL94dBVwdpLgG5t5PlcLsJKuO2RLcy4
-         TjJA==
-X-Forwarded-Encrypted: i=1; AL+hErEKwNCVTkkc8yGvn1reE2+bx/oFSaRxQKUzUAi8vq+Rsyd7vnBdFQLWAFWdGxqaIgVpXOA8+kx/9NJDtj0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJoX9VLV37nfHutLEmS8CsuuuPvYRyA70hZufd24Oc3DssSgmI
-	TGt7p55HJhgkvolX1yidcYrdweAA7xLqugrr5iHbOVtL7i1D2rhTE8KJzJZmeDWgRRWLe1Lv90x
-	NRoT+VsujMj1GfIYntr6QZRPqEiAjsnE=
-X-Gm-Gg: AZFdTZd3Eeyb+vAkXP/HkY+P69krGAMSbAi3ejsqV9o8OkdoHl8cBve0cH4bxS1ea8z
-	ERZ8taBNCzkIMUlXAtpqotu61k7RkuQnIPqSY9SeaHBHjERLZRKJbG9Uj/A71l60yx/AA7Ex8Ny
-	/jcNIBhJKnD+B9c6UG/SycI5bS7y/iG5wVKI3JC0MDu++Z6SZcMfHiXomYa0lmMoh3zx1oF+fAa
-	fzPG88OTN8qJUEaMpnTICk2Fdn+zrPtiQsoRdZclLrszs7FC7oRHpUpwCfMTAfO6zMeuX9EK8/r
-	4oACyntnLUswCF/LMwRTNemymxChUhgHUGcxMMQXdbMfQ5kzC+sgIDZ3Y50KKOaUye20smWa4N1
-	MSVeRtm5jvjwSPN7DsyQ7A51EqGmoU+vG68BJChEZWP1itbRQgP+NbDg0luc6IzcENy/z/R8=
-X-Received: by 2002:a05:6402:1ed6:b0:6ba:649a:34c1 with SMTP id
- 4fb4d7f45d1cf-6bcc2253034mr3017301a12.35.1796505363531; Sat, 05 Dec 2026
- 13:16:03 -0800 (PST)
+        bh=NtVBK84TbaiGsWLf0KFrbuK0tYRkWBjiQTbwKW13/CI=;
+        b=bXTqgdPQmnCXxCI2EyxM1jG7WWMQK8Zt/kllJT8g+iqd9cIZbnjE98nerl5zZETZYN
+         pmEUSNjQMyBaeT+UjKuWPIPiqDGbfv/uKt1g6UY+aJLEMGQqPAK3yegBk2yffCmSSoe+
+         150CGb8su0ce4OpQHVWaUbp2Hpjjc/0txLnex90FlOWczI9VecHJmrOXsxBpgvOE6aPF
+         Pfh+cEt4kzVcXbNMMRr9TByFoAYsbUeuv8XwQYateOYqmliKvrRvbc2GZs+Blj8kmOpw
+         rBgXNCdW+167/rfAjmspV5DdjpGnHnrKn2F5uiuy0v0alarZbXHcZcx7nz4QnTirQl6E
+         rxwg==
+X-Forwarded-Encrypted: i=1; AL+hErFiq63Ghyc4cXlvTuLNZ4hocqtLs/hweZ5Ac6iHHkDyMtIEN1IFCkKK6WWmeKwCyBsBY8FjsXak15PHyPI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z87ZZ1NjucB/r1/hlruHWT2eAZmkfebwL49lvDBGPNi+wVh7pGf
+	mCJZ24cpVsL5LWUNdU3AocDdavGMeb/sTiJiBemUXMvJebKvcW6iqF25b4giutbzBJkLeXLgYGU
+	rG+irPN+lSyolALyauiNGLBaDOqAlsUXyZmYNTxgktwLMes/twD68F0BTj7S2y3Vvdjc=
+X-Gm-Gg: AZFdTZc6pZCTUpmbPAhSUp9LEZ1UPsW5wos+kmP5OEaqPgaY77GDoxTVmh6kmu5XsqN
+	50t/Cr143EhQi5eg+URJjJcs/qCaYhzyDDhLft3tdVX9PQCFGPEwomaI2u1rKvk4PAETjZUY5Nj
+	WF5S9PNo6lU9E9Bsv1JLrB4nEwv71aq3TFqa4UXfJ153N0BkDvfpaKevV8pNj9rA0GEyuoAmA35
+	pfa5ldRhvJTYBdh6bSu+4oPdg6LvIydNEGMHDBoRvxP1KRwPu48Hyl9H/rbl4Z2rMeGEd43427h
+	U0olG0UTpo3xE3iIoZOspItv3Mh/Sv0FnvBUUAKDOuf6SuKsbtBfD9CLUbaXd7ne/+jfnukXFVf
+	aknmE1alOwHjURBjS23m6sgqVpiTTw5nciJLNHzEz7Oza1q1vV5IRMUj2QRKgVg==
+X-Received: by 2002:a05:620a:29c2:b0:94a:7ada:a2fc with SMTP id af79cd13be357-94a827e169cmr956179985a.20.1796505396354;
+        Sat, 05 Dec 2026 13:16:36 -0800 (PST)
+X-Received: by 2002:a05:620a:29c2:b0:94a:7ada:a2fc with SMTP id af79cd13be357-94a827e169cmr956175985a.20.1796505395611;
+        Sat, 05 Dec 2026 13:16:35 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf168b1fcsm56102805e9.0.2026.12.05.13.16.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 13:16:34 -0800 (PST)
+Date: Sat, 5 Dec 2026 23:16:33 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Christopher Obbard <chris.obbard@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Drop
+ serial stdout-path
+Message-ID: <ujentvcp4e24ukswehwznancwdgdzjoevguvbqzokz4xedkdl5@p352bqjy2cz6>
+References: <20261205-wip-obbardc-qcom-t14s-gen7-drop-stdout-path-v1-1-02b7dc78df30@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,216 +126,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-12-koray.fra@gmail.com>
-In-Reply-To: <20261205142411.164484-12-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 5 Dec 2026 22:15:51 +0100
-X-Gm-Features: Aa3M54pTj1fjzp0TRXvJJeSzO2kvNFrt8emAAYp3mRVzU2utUakcNSM9ayY_aqA
-Message-ID: <CAOQ4uxgY4jTvhyf6Mw62v1=YPh3=1BRCogyVasrv3nwQxM+OMg@mail.gmail.com>
-Subject: Re: [PATCH v5 11/12] ntfs: support the fileattr API masks in ntfs_fileattr_get/set()
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205-wip-obbardc-qcom-t14s-gen7-drop-stdout-path-v1-1-02b7dc78df30@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA4NCBTYWx0ZWRfXz+uCFAUPTV1R
+ mA/HZXY1V/IPev34hH+lGVkD5c0mTLwguRWvheK3825TNgj1TaOcp43vDv4NlI5j1a+9sO1DGFK
+ ej/i78uldojp68+zqK3dly+8mX4Z4lE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA4NCBTYWx0ZWRfX2Xy+5A/OTV0P
+ QgE2RmG4ktskLlixVtbjT2bmGUu1G1i39Ipq2jAVvR/QdZyv7IJaaF4j644lMOwxmTICm1t4/HT
+ qHmL5kgqR6q7c/MWZFTCO2U5Li5m52rCYMKVVV0Y527ogLvyKpYDkufHtlmpJLUmkRA4iDI+gbI
+ sbkZ4xydH2cLwgsN4ItmNbLsJ3Zuv9FiCz4I/wy2Ni/wgvicGs85KLPPKQeN902N/BjCOLJJ1vc
+ brbJtLiYSBUwx251cdgcC64sdRSpk7RUlimmVLNh+KMngM+PXLFXf5tRXxNgkSBPZar45vhGjr/
+ 6s6Ct6+O8PathJTf5V2G460E0k5tbn0XiNViqGS+BaY3I6geZy7CwqbnAqU2hHLrMkcQxqAlyeq
+ XpgmxrrDqeWu5oY1bYyCEM4rfzVz4JMXzbeXEQnL3wLgaXIgwU4sb4GHN1cPCrlhAyF2aR9I5WO
+ uR7fA0kzI1Y6qJWrKzg==
+X-Authority-Analysis: v=2.4 cv=ONiyTiaB c=1 sm=1 tr=0 ts=6b147f35 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=aFnrYhuI4gMcc6hoiRcA:9 a=CjuIK1q_8ugA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-ORIG-GUID: sQXM3DcsolkAcsTL1rwHgTq9zPpMBQqh
+X-Proofpoint-GUID: sQXM3DcsolkAcsTL1rwHgTq9zPpMBQqh
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_06,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
+ impostorscore=0 adultscore=0 clxscore=1015 bulkscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050084
 
-On Sat, Dec 5, 2026 at 3:25=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
-te:
->
-> Add support for the new fileattr API with masks in ntfs_fileattr_get()
-> and ntfs_fileattr_set().
->
-> To check for unsupported xflags in the masks, add fileattr_fsx_masks_ok()
-> helper and use it in place of the previous checks in ntfs_fileattr_set().
->
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
+On 26-12-05 18:51:41, Christopher Obbard wrote:
+> The ThinkPad T14s Gen 7 sets /chosen/stdout-path to serial0. With no
+> console= on the kernel command line the kernel uses the DT stdout-path
+> as the preferred console so /dev/console becomes ttyMSM0 rather than the
+> framebuffer console.
+> 
+> Userspace that keys off /dev/console then ends up on a UART the user
+> cannot see. The Debian installer, for example, detects a serial console
+> and starts the text frontend on ttyMSM0 instead of the graphical
+> installer. The panel stays at the fbcon banner and the machine looks
+> as if it has hung.
+> 
+> The laptop has no user-accessible UART so drop the stdout-path like
+> the other Glymur laptops and the x1e ThinkPad T14s. The serial0 alias
+> is kept so the debug UART can still be selected with
+> console=ttyMSM0,115200n8.
+> 
+> The patch was tested on the device.
+> 
+> Fixes: 300f5c59beb2 ("arm64: dts: qcom: Add Lenovo ThinkPad T14s Gen 7")
+> Signed-off-by: Christopher Obbard <chris.obbard@oss.qualcomm.com>
 
-Nice and clean!
-
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-
-> ---
->  fs/ntfs/file.c           | 67 +++++++++++++++++++++-------------------
->  include/linux/fileattr.h | 31 +++++++++++++++++++
->  2 files changed, 67 insertions(+), 31 deletions(-)
->
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 68e66e7912ca..f20fa46c0d61 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -185,6 +185,9 @@ int ntfs_fileattr_get(struct dentry *dentry, struct f=
-ile_kattr *fa)
->                 xflags |=3D FS_XFLAG_CASEFOLD;
->
->         fileattr_fill_xflags(fa, xflags);
-> +       fa->fsx_xflags_ro_mask =3D NTFS_RO_XFLAGS;
-> +       fa->fsx_xflags_rw_mask =3D NTFS_RW_XFLAGS;
-> +       fa->has_masks =3D true;
->         return 0;
->  }
->
-> @@ -212,65 +215,67 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap=
-, struct dentry *dentry,
->  {
->         struct inode *vi =3D d_inode(dentry);
->         struct ntfs_inode *ni =3D NTFS_I(vi);
-> -       u32 allowed =3D NTFS_RW_XFLAGS;
-> -       u32 readonly =3D 0;
-> -       u32 linuxflags =3D ni->linuxflags & ~NTFS_LINUXFLAGS_MASK;
-> -       unsigned int new_fl =3D 0;
-> -       bool forced_immutable;
-> +       u32 linuxflags =3D ni->linuxflags;
-> +       u32 rw_user_mask =3D fa->fsx_xflags_rw_mask;
-> +       unsigned int new_fl =3D 0, mask_fl =3D 0;
-> +       unsigned int new_linuxflags =3D 0, mask_linuxflags =3D 0;
-> +       bool forced_immutable =3D false;
->         int err;
->
->         err =3D ntfs_emergency_state(ni->vol);
->         if (err)
->                 return err;
->
-> -       if (!fileattr_fsx_ok(fa, NTFS_RW_XFLAGS | NTFS_RO_XFLAGS))
-> +       if (!fileattr_fsx_masks_ok(fa, NTFS_RW_XFLAGS, NTFS_RO_XFLAGS))
->                 return -EOPNOTSUPP;
->
-> -       /* chattr passes the unchanged read-only flags back to us too. */
-> -       if (NInoCompressed(ni) || NInoWofCompressed(ni))
-> -               readonly |=3D FS_XFLAG_COMPR;
-> -       if (NInoEncrypted(ni))
-> -               readonly |=3D FS_XFLAG_ENCRYPT;
-> -       if (fa->flags_valid &&
-> -           ((fa->fsx_xflags ^ readonly) & (FS_XFLAG_COMPR | FS_XFLAG_ENC=
-RYPT)))
-> -               return -EOPNOTSUPP;
-> -       allowed |=3D readonly;
-> -
-> -       /* Case folding is a read-only, mount-wide property. */
-> -       if (!NVolCaseSensitive(ni->vol))
-> -               allowed |=3D FS_XFLAG_CASEFOLD;
-> -       if (fa->fsx_xflags & ~allowed)
-> -               return -EOPNOTSUPP;
-> -
-> -       forced_immutable =3D ntfs_is_forced_immutable(vi);
-> -       if (!(fa->fsx_xflags & FS_XFLAG_IMMUTABLE) && forced_immutable)
-> -               return -EPERM;
-> +       if (rw_user_mask & FS_XFLAG_IMMUTABLE) {
-> +               forced_immutable =3D ntfs_is_forced_immutable(vi);
-> +               if (!(fa->fsx_xflags & FS_XFLAG_IMMUTABLE) && forced_immu=
-table)
-> +                       return -EPERM;
->
-> +               mask_fl |=3D S_IMMUTABLE;
-> +               mask_linuxflags |=3D NTFS_LINUXFLAGS_IMMUTABLE;
-> +       }
->         if (fa->fsx_xflags & FS_XFLAG_IMMUTABLE) {
->                 new_fl |=3D S_IMMUTABLE;
->                 /* Do not persist an immutable bit derived from the mount=
-. */
->                 if (!forced_immutable ||
->                     (ni->linuxflags & NTFS_LINUXFLAGS_IMMUTABLE))
-> -                       linuxflags |=3D NTFS_LINUXFLAGS_IMMUTABLE;
-> +                       new_linuxflags |=3D NTFS_LINUXFLAGS_IMMUTABLE;
-> +       }
-> +
-> +       if (rw_user_mask & FS_XFLAG_APPEND) {
-> +               mask_fl |=3D S_APPEND;
-> +               mask_linuxflags |=3D NTFS_LINUXFLAGS_APPEND;
->         }
->         if (fa->fsx_xflags & FS_XFLAG_APPEND) {
->                 new_fl |=3D S_APPEND;
-> -               linuxflags |=3D NTFS_LINUXFLAGS_APPEND;
-> +               new_linuxflags |=3D NTFS_LINUXFLAGS_APPEND;
->         }
-> +
-> +       if (rw_user_mask & FS_XFLAG_NODUMP)
-> +               mask_linuxflags |=3D NTFS_LINUXFLAGS_NODUMP;
->         if (fa->fsx_xflags & FS_XFLAG_NODUMP)
-> -               linuxflags |=3D NTFS_LINUXFLAGS_NODUMP;
-> +               new_linuxflags |=3D NTFS_LINUXFLAGS_NODUMP;
-> +
-> +       if (rw_user_mask & FS_XFLAG_NOATIME) {
-> +               mask_fl |=3D S_NOATIME;
-> +               mask_linuxflags |=3D NTFS_LINUXFLAGS_NOATIME;
-> +       }
->         if (fa->fsx_xflags & FS_XFLAG_NOATIME) {
->                 new_fl |=3D S_NOATIME;
-> -               linuxflags |=3D NTFS_LINUXFLAGS_NOATIME;
-> +               new_linuxflags |=3D NTFS_LINUXFLAGS_NOATIME;
->         }
->
->         mutex_lock(&ni->mrec_lock);
-> -       err =3D ntfs_ea_set_linuxflags(vi, linuxflags);
-> +       new_linuxflags |=3D linuxflags & ~mask_linuxflags;
-> +       err =3D ntfs_ea_set_linuxflags(vi, new_linuxflags);
->         mutex_unlock(&ni->mrec_lock);
->         if (err)
->                 return err;
->
-> -       inode_set_flags(vi, new_fl, S_IMMUTABLE | S_APPEND | S_NOATIME);
-> +       inode_set_flags(vi, new_fl, mask_fl);
->         inode_set_ctime_current(vi);
->         mark_inode_dirty(vi);
->         return 0;
-> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
-> index d62b1cafea84..d237465153ac 100644
-> --- a/include/linux/fileattr.h
-> +++ b/include/linux/fileattr.h
-> @@ -129,6 +129,37 @@ static inline bool fileattr_fsx_ok(const struct file=
-_kattr *fa,
->         return true;
->  }
->
-> +/**
-> + * fileattr_fsx_masks_ok - check if fileattr masks and values are valid =
-and
-> + * supported
-> + * @fa:                pointer to the input request
-> + * @allowed_rw:        bitmask of supported writable FS_XFLAG_* flags
-> + * @allowed_ro:        bitmask of supported read-only FS_XFLAG_* flags
-> + *
-> + * Used in ->fileattr_set() by filesystems that support masks on set, in=
-stead
-> + * of fileattr_fsx_ok().
-> + * See Documentation/filesystems/fileattr.rst for the full filesystem co=
-ntract.
-> + *
-> + * Return: true if @fa satisfies mask invariants, only requests modifyin=
-g flags
-> + * in @allowed_rw and only contains supported xflags/values, false other=
-wise.
-> + */
-> +static inline bool fileattr_fsx_masks_ok(const struct file_kattr *fa,
-> +                                        const u32 allowed_rw,
-> +                                        const u32 allowed_ro)
-> +{
-> +       if (WARN_ON_ONCE(!fa->fsx_valid || !fa->has_masks))
-> +               return false;
-> +
-> +       if (WARN_ON_ONCE((fa->fsx_xflags & allowed_rw) &
-> +                        ~fa->fsx_xflags_rw_mask))
-> +               return false;
-> +
-> +       if (fa->fsx_xflags_rw_mask & ~allowed_rw)
-> +               return false;
-> +
-> +       return fileattr_fsx_ok(fa, allowed_rw | allowed_ro);
-> +}
-> +
->  /**
->   * fileattr_has_fsx - check for extended flags/attributes
->   * @fa:                fileattr pointer
-> --
-> 2.56.1.dirty
->
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
