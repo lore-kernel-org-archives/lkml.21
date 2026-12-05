@@ -1,88 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796490755;
-	b=V024nHcex2yz/HKUp1V1MRFhmiB6vUQUjB4wWZKPYI/YDQndk9+5Jv6ciMEBEnAyQOWu
-	 2EByYWt1xV4NEK/WjNM5BiqWC+FSzHhQM/8UmQwIHs4sFAi20Q30LQBprsvEGnhmTiSYZ
-	 pCMcaXgtIuJfVCC2xYEYvPJzbz+YrVyQ1vwOHMPLTgJZBGz7mHfXkD/D/j6SCHxiYeI75
-	 WbjbUjdNQt6iCllZkSNtgnIemggwUHWGeUeTPWqXUAuXh2qKwKGgJLXSigt6ZTVsaGUAq
-	 LHp31DNj7mZHFDoaX/39LTFh9mEeuj0czs/c0kQ6oTc9H1jQBz/G5mEbDg9cnHz36wQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490755;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
-	 References:Content-Language:In-Reply-To:Content-Type;
-	bh=IVKNdyNrIvu38B2S1XnzlF2uqKexQJlASTrnMmS0IJs=;
-	b=SZFoA9SwpmsqHJrIThwxUJqM588JOGNK9erl2X4HgzdIRv3plh8tW6NcSQZOC+qyrSuU
-	 zqjn9AqNXzW3Z9td8c6NUpgcqpCWPllnpw00vGvs6s+MwqX3BDxZOEynAH/f5WQzgQf0f
-	 4MS1t8AI8Bp1g76Y5R8h1BXbjiwQpm+utHudlzXrCyQVLntdwvgLEPev8pQEa/O1kgz5f
-	 zBRVvwYOnyN9hQzyOgyoxJuJ7heGYCMVUvQmCW4jWxDZSFoOcAav1rsRgSHhv41O7p/lr
-	 VkG6QhzkbLG5mGa/L7YU3798m1YhPgToROniFkqAkfbG5OKNpanDBB2hx0H76RftyYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S9Y2ZqJT;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796490784;
+	b=v744AtT6sE9IoLnJbDP3X7mSb6RBiRI/nWHG7b4Y3pWyrsNxbZUXsXCHscPhvAKbdzhs
+	 DtaPqAwc76DP8ipmQwYGgZhK5d0MQ7ZCnR4yMpLZwIgGuEepx+2TX6nsZsMIXMIRcPpgI
+	 Yu2rCANC4I5rao0rDKf0keDPm9LxSIKKMHF2ifxk1HbRfGsYfe9zIf68F+YCPI0obZWmw
+	 uc+0TTr5ZrB3rU61JCS9F9dbgJuBMEEO/DQ5D3kTLrM5wh2YMn5OH3q7Vv7JpDRM0L23d
+	 He8B2ZPnMrpwkvEXOtOjNflShfWQb/8x2REH5MTVAbp5L6rgLEX7Ksks1vi+IAhQTkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796490784;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=MZ4mn4uClO4dgSa0yOKPSOYZ8VjqXBQjnV9fYN3ZulM=;
+	b=FMofbsV+4GnuY9EE/IZ8d0GJ/lwFaGeZIstuh/5iCmGKbWMYwhIPKBC4xfXKeBqxj2yW
+	 /zqrXBP9qNw9+xKzXAGQrUp7G1ZheHXABFHh23Es+Pcib0GT5VC5z1apMIsfpWxgtBBtK
+	 DiRtEUrWOTMKfciqoH1uxgJXby199z0wZRo0AsmkBfZSp6Hx1F/7CVzsCCzWlqgxwG2d1
+	 QmPz3xnfOHIS5hugHOyi8NDzvHgbWs0CvR/tSe3Bn3gZyNNscgTwNmeRq/T3nE/4+dddF
+	 qqkYFeFwNgkMj5lku3OtBoOyWYEFau9p/wjrnrDCPs+IuMMQ3cipsnZTp7v/H6vXdmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=FNem+ZpV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C93606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30C93606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE64F606A31F;
+	Sat,  5 Dec 2026 17:13:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE64F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S9Y2ZqJT
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4b467581b98so15538705e9.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 09:12:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796490752; x=1797095552; darn=vger.kernel.org;
-        h=content-type:in-reply-to:content-language:references:cc:to:subject
-         :from:user-agent:mime-version:date:message-id:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IVKNdyNrIvu38B2S1XnzlF2uqKexQJlASTrnMmS0IJs=;
-        b=S9Y2ZqJTje0h7vC9emULqgxTqPW0H3t5nO9DfFFf7qBcG7H0YVGaHhsoTZpV2P/0Vu
-         uXlBxCR6IsiB7Hg0G/u4VQMP1mR/mcPIWsOwLQMRWEdNFUfzlwg7ShEQUPf4WPbM98fc
-         zKa5rfLAr5xE4wx5Fmzg6fMitN6xkZ2rUfuS6LWihp1aTOpALIPaarehIq53clYP47v/
-         zvu2cn/W/AEnpRFYhaKsE8B2NLNyxXOZj96W9ynBGFdFS0OzpDgLTkFsUUAIZdJSahsK
-         El8qpq4/CEQvJEGunn00V71dNXK+iq02mSFKnkVb3TaEZA3JSu765EMOHzSCtOzSP6s0
-         Offg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796490752; x=1797095552;
-        h=content-type:in-reply-to:content-language:references:cc:to:subject
-         :from:user-agent:mime-version:date:message-id:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IVKNdyNrIvu38B2S1XnzlF2uqKexQJlASTrnMmS0IJs=;
-        b=CG5gEqVxYAeB8hNEa3zL2zI8mrMWld8b02b6ec8vTV7OhtppWSahvCD5gT+JFs+tub
-         rhOlH/+RslXeeW+QYqbVhSuVX8W8uOxGnu7+Pdo+qc/5z+ens1VCN59GSkUOtumNjTYs
-         9SqTZVDXbg2sZfvYT5D7XaSsNSn8WAmTiH8TaaTfSFO0m707nHewOtD6TLFuaUwufv/q
-         ME7GljZQbPogpjZwO00n1h27Y9cugrweFYqq0BNbWR/+ITZzmZJR3z3UwCgJKQFd/Y8b
-         HRdY3o5+lMZsNnGdWqHsiG/9y5QChUDKZ5+VlOC34RoDzOGxhZ6adkYytWHC6iaDWPQy
-         MRBA==
-X-Forwarded-Encrypted: i=1; AL+hErGlo9kCY7rQfmRPY5B0V6O4JXbom5g6KQ83NAY+OaBExaXRiIBkikDdZR0reVFUIrBD6N17yRHmIHgTM58=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/M1OXkf2YUnxW4Tb4CD0JJBU6RYpcYoiZOmbBWhg0k63oIQnbp
-	Li2K3e6CKGR4Ti6SUOU5elhnWKy9scXbAstSQ3aJixbyubo9UpfTNvrw
-X-Gm-Gg: AZFdTZfXTjfNX44Bn648zz/pabfpO/9LcFF8cgpJztS/g0Ke9oy4H4HC15oAteAtZQp
-	p2eYYfWfdqxnoKf3SafBTf3QX5KstJZI/FDnzlmG34+Qbi4pLVQkGmeepderGes1h09o3zJ48xe
-	YscWiIIHnDuk1sCt4ew7kiPuST7lzwi//4aKAhvdaPvT0bxY17wwf61YuefmQ3rOx/5P+isCCHa
-	7mFVNnLSwindjj4lrHYns6wCGbnSyR4eXy9ablDZDcarTMp/9arHO25MoN2OKHf7AHRuJ8YPZyX
-	HzVozEOJv/Lm0VdrcrTudeffXEXFfuu5AMzYb5AQRqrAkQK3hYyZcRQt3sQvtuWiQgfqJFWDV5B
-	vgjmBDQVeTx+3y2ZMhBdYyOcmiAV197EWC6AYlQ5QeFj81Mz4F9GF2ily5eFVLOJbEGK0uaBnqm
-	wkUiZq+fCvE7BcuPYCUnihj3OcmhCtaQrAgePgm6IwwGvkD6UMF+C8RiuaHHoGpqi0t2XaSEgyQ
-	ReQ08u3gznMlI91jszK2VTqO1dhtuOQWvV1YrIyqARe6oyglT7wBncfGAeYH/+2wSs+gWzz2EdZ
-	hFp8UtvCwYZqGJmC8wI/xLknp0DKq3xIdMRwxlwqYJHluPrOjtg4A/tXI6JbxAwlzJjHmoAv4H7
-	WJgNW34F2r/MO7bnKk9lf
-X-Received: by 2002:a05:600c:a49:b0:4b2:3c81:d1 with SMTP id 5b1f17b1804b1-4bbeb8cf03fmr106804665e9.5.1796490752418;
-        Sat, 05 Dec 2026 09:12:32 -0800 (PST)
-Received: from [10.128.10.232] (195-23-151-163.net.novis.pt. [195.23.151.163])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm269467005e9.1.2026.12.05.09.12.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 09:12:31 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-Message-ID: <129ab38c-294d-4fb1-af23-c66e50774228@gmail.com>
-Date: Sat, 5 Dec 2026 17:12:30 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=FNem+ZpV
+ARC-Seal: i=1; a=rsa-sha256; t=1796490775; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=aVCFMJcW6U1TdJ9RrWJTFEUgmQB/KufLWivTA3Ld/TDLUboxN5V2vlwvGOA/9hk5iftYqno+HSbWheNj0hdkTEHcB3f2hyYiLUf2U26bLvwOi95aO6oDayeqimLbrRekPCbKuJSsgwwdZ1vRNu4IybPMpawY6m6TTx0VWtY+Uvk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796490775; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=MZ4mn4uClO4dgSa0yOKPSOYZ8VjqXBQjnV9fYN3ZulM=; 
+	b=YflHatZtMlhiSiYSgR7Tz4vR0u+qdDGi3DiyFHyNiW/lqGPkkzf6tbQn9USV//rwmuHDEiUwfv/7ApKTAX+6ZtuZCxG2mkV/YfQWKv+nu3Xrv7wRgmdwFbWjrFFJ2+Z6wP39MLvAaK4YRJ2pnSFfiWxu7O4XsIIGVTD9B8kIArc=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=FNem+ZpV9/R983ziG2gISuNTAYS1KCKL6Hhzq2vnYPigT6jCJr+KNCphuxrNakvRlaOjxMHU7x3owtKjVls92mPh6j2bXG70eUx2gaimBd5QTJ6dyP2UOwHToDVsKm12QJxB8ZuUq8i1B8CUbOQ0aHfNE1TgTOqTi1MYQSA1ZCQ=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=MZ4mn4uClO4dgSa0yOKPSOYZ8VjqXBQjnV9fYN3ZulM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796490773098825.92937900426;
+	Sat, 5 Dec 2026 09:12:53 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id C1D4818205E; Sat, 05 Dec 2026 18:12:49 +0100 (CET)
+Date: Sat, 5 Dec 2026 18:12:49 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Sumeet Pawnikar <sumeet4linux@gmail.com>
+Cc: wens@kernel.org, t.schramm@manjaro.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] power: supply: Use dev_err_probe() for probe errors
+Message-ID: <axRFQCXwMb_ljvny@venus>
+References: <20261205152626.720455-1-sumeet4linux@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,343 +67,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Julian Braha <julianbraha@gmail.com>
-Subject: Re: [PATCH v2 2/2] kconfig: randconfig: validate KCONFIG_SEED and add
- tests
-To: Priyanshu Singh <singhpriyanshu9838@gmail.com>,
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: "Yann E . MORIN" <yann.morin.1998@free.fr>, linux-kbuild@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261201062210.88995-1-singhpriyanshu9838@gmail.com>
- <20261201062210.88995-3-singhpriyanshu9838@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261201062210.88995-3-singhpriyanshu9838@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------QviXNSDnz4xqXNKT33bqGyP1"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jlakg2ox6vqxkgiw"
+Content-Disposition: inline
+In-Reply-To: <20261205152626.720455-1-sumeet4linux@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.485.94
+X-ZohoMailClient: External
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------QviXNSDnz4xqXNKT33bqGyP1
-Content-Type: multipart/mixed; boundary="------------0U6G0Sw4npEjSH6h9YaMiquz";
- protected-headers="v1"; hp="clear"
-Message-ID: <129ab38c-294d-4fb1-af23-c66e50774228@gmail.com>
-Date: Sat, 5 Dec 2026 17:12:30 +0000
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Julian Braha <julianbraha@gmail.com>
-Subject: Re: [PATCH v2 2/2] kconfig: randconfig: validate KCONFIG_SEED and add
- tests
-To: Priyanshu Singh <singhpriyanshu9838@gmail.com>,
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: "Yann E . MORIN" <yann.morin.1998@free.fr>, linux-kbuild@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261201062210.88995-1-singhpriyanshu9838@gmail.com>
- <20261201062210.88995-3-singhpriyanshu9838@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261201062210.88995-3-singhpriyanshu9838@gmail.com>
 
---------------0U6G0Sw4npEjSH6h9YaMiquz
-Content-Type: text/plain; charset=UTF-8
+--jlakg2ox6vqxkgiw
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] power: supply: Use dev_err_probe() for probe errors
+MIME-Version: 1.0
 
-On 12/1/26 06:22, Priyanshu Singh wrote:
-> set_randconfig_seed() uses strtoull() without validating where parsing
-> stops or checking errno, so non-canonical or invalid inputs such as
-> trailing whitespace or garbage strings silently fall back to a
-> time-based seed with exit status 0, bypassing KCONFIG_WERROR, while
-> leading whitespace, signs, and > UINT_MAX values pass silently.
+Hi,
+
+On Sat, Dec 05, 2026 at 08:56:26PM +0530, Sumeet Pawnikar wrote:
+> Use dev_err_probe() when registering the power supply in the
+> AXP20x battery driver and when initializing the CW2015 regmap.
 >=20
-> Emit "warning: KCONFIG_SEED has malformed format" when KCONFIG_SEED
-> deviates from a canonical unsigned 32-bit integer:
-> - leading or trailing whitespace
-> - negative values or an explicit '+' sign
-> - values exceeding UINT_MAX or overflowing unsigned long long (ERANGE)
-> - unparseable input or trailing non-whitespace characters
+> This preserves the returned error while avoiding printing a raw
+> error pointer with %ld and handles deferred probing consistently.
 >=20
-> When KCONFIG_WERROR is set, exit with status 1 before writing .config.
-> When KCONFIG_WERROR is unset, consume trailing whitespace and preserve
-> modulo 2^32 conversion for non-negative parseable 64-bit integers
-> (including leading/trailing whitespace, explicit '+', and values
-> exceeding UINT_MAX), while falling back to gettimeofday() on negative
-> values, unparseable input, or ERANGE overflow.
->=20
-> Add regression tests under scripts/kconfig/tests/randconfig_seed/.
->=20
-> Signed-off-by: Priyanshu Singh <singhpriyanshu9838@gmail.com>
+> Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
 > ---
->  scripts/kconfig/conf.c                        |  33 +++++-
->  scripts/kconfig/tests/randconfig_seed/Kconfig |  44 +++++++
->  .../kconfig/tests/randconfig_seed/__init__.py | 112 ++++++++++++++++++=
-
->  3 files changed, 186 insertions(+), 3 deletions(-)
->  create mode 100644 scripts/kconfig/tests/randconfig_seed/Kconfig
->  create mode 100644 scripts/kconfig/tests/randconfig_seed/__init__.py
+>  drivers/power/supply/axp20x_battery.c | 8 +++-----
+>  drivers/power/supply/cw2015_battery.c | 8 +++-----
+>  2 files changed, 6 insertions(+), 10 deletions(-)
 >=20
-> diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
-> index 11cf158c8b4e..d80a24e76f67 100644
-> --- a/scripts/kconfig/conf.c
-> +++ b/scripts/kconfig/conf.c
-> @@ -92,11 +92,38 @@ static void set_randconfig_seed(void)
-> =20
->  	env =3D getenv("KCONFIG_SEED");
->  	if (env && *env) {
-> +		const char *p =3D env;
->  		char *endp;
-> +		unsigned long long val;
-> +		bool erange;
-> +		bool warned =3D false;
-> +
-> +		while (isspace((unsigned char)*p))
-> +			p++;
-> +
-> +		errno =3D 0;
-> +		val =3D strtoull(p, &endp, 0);
-> +		erange =3D errno =3D=3D ERANGE;
-
-On v1, I only asked you to remove some changes from this hunk, but now
-there are some new mysterious additions (that weren't mentioned in the
-cover letter changelog), like the declaration of 'erange' and then this
-thing:
-
-    erange =3D errno =3D=3D ERANGE;
-
-In v1, you were just checking for ERANGE directly like this:
-
-    errno !=3D ERANGE
-
-> +
-> +		if (p !=3D env || !isdigit((unsigned char)*p) || *endp !=3D '\0' ||
-> +		    erange || val > UINT_MAX) {
-> +			fprintf(stderr,
-> +				"warning: KCONFIG_SEED has malformed format\n");
-> +			warned =3D true;
-> +		}
-> =20
-> -		seed =3D strtoull(env, &endp, 0);
-> -		if (*endp =3D=3D '\0')
-> -			seed_set =3D true;
-> +		if (*p !=3D '-' && endp !=3D p && !erange) {
-> +			while (isspace((unsigned char)*endp))
-> +				endp++;
-> +
-> +			if (*endp =3D=3D '\0') {
-> +				seed =3D val;
-> +				seed_set =3D true;
-> +			}
-> +		}
-> +
-> +		if (warned && getenv("KCONFIG_WERROR"))
-> +			exit(1);
+> diff --git a/drivers/power/supply/cw2015_battery.c b/drivers/power/supply=
+/cw2015_battery.c
+> index 9fab56756dcf..f618c76cc55c 100644
+> --- a/drivers/power/supply/cw2015_battery.c
+> +++ b/drivers/power/supply/cw2015_battery.c
+> @@ -657,11 +657,9 @@ static int cw_bat_probe(struct i2c_client *client)
 >  	}
 > =20
->  	if (!seed_set) {
-> diff --git a/scripts/kconfig/tests/randconfig_seed/Kconfig b/scripts/kc=
-onfig/tests/randconfig_seed/Kconfig
-> new file mode 100644
-> index 000000000000..28d5cb225b04
-> --- /dev/null
-> +++ b/scripts/kconfig/tests/randconfig_seed/Kconfig
-> @@ -0,0 +1,44 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +
-> +config MODULES
-> +	bool
-> +	default y
-> +	modules
-> +
-> +config BOOL1
-> +	bool "Bool 1"
-> +
-> +config BOOL2
-> +	bool "Bool 2"
-> +
-> +config BOOL3
-> +	bool "Bool 3"
-> +
-> +config BOOL4
-> +	bool "Bool 4"
-> +
-> +config TRI1
-> +	tristate "Tristate 1"
-> +
-> +config TRI2
-> +	tristate "Tristate 2"
-> +
-> +config TRI3
-> +	tristate "Tristate 3"
-> +
-> +config TRI4
-> +	tristate "Tristate 4"
-> +
-> +choice
-> +	prompt "Choice"
-> +
-> +config CHOICE_A
-> +	bool "Choice A"
-> +
-> +config CHOICE_B
-> +	bool "Choice B"
-> +
-> +config CHOICE_C
-> +	bool "Choice C"
-> +
-> +endchoice
-> diff --git a/scripts/kconfig/tests/randconfig_seed/__init__.py b/script=
-s/kconfig/tests/randconfig_seed/__init__.py
-> new file mode 100644
-> index 000000000000..0008e4fef7b1
-> --- /dev/null
-> +++ b/scripts/kconfig/tests/randconfig_seed/__init__.py
-> @@ -0,0 +1,112 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +"""Validate KCONFIG_SEED handling in randconfig."""
-> +
-> +import time
-> +
-> +
-> +def test_valid(conf):
-> +    groups =3D [
-> +        ('0x0', ['0', '00', '0x0', '0X0']),
-> +        ('0x2A', ['42', '052', '0x2a', '0X2A']),
-> +        ('0x80000000', ['2147483648', '020000000000', '0x80000000']),
-> +        ('0xFFFFFFFF',
-> +         ['4294967295', '037777777777', '0xffffffff', '0XFFFFFFFF']),
-> +    ]
-> +    for expected_hex, representations in groups:
-> +        expected_cfg =3D None
-> +        for seed in representations:
-> +            ctx =3D 'seed=3D{!r}, expected=3D{!r}'.format(seed, expect=
-ed_hex)
-> +            env =3D {'KCONFIG_SEED': seed}
-> +            assert conf._run_conf('--randconfig', extra_env=3Denv) =3D=
-=3D 0, ctx
-> +            assert conf.stderr =3D=3D '', ctx
-> +            assert 'KCONFIG_SEED=3D{}\n'.format(expected_hex) in conf.=
-stdout, ctx
-> +            assert conf.config is not None, ctx
-> +            if expected_cfg is None:
-> +                expected_cfg =3D conf.config
-> +            else:
-> +                assert conf.config =3D=3D expected_cfg, ctx
-> +
-> +
-> +def test_malformed_preserves_config(conf):
-> +    pairs =3D [
-> +        (' 42', '42'), ('42 ', '42'), (' \t0x2a ', '0x2a'),
-> +        ('+0', '0'), ('+42', '42'), (' +42 ', '42'),
-> +        ('4294967296', '0x0'), ('0x10000002a', '0x2a'),
-> +        ('18446744073709551615', '0xffffffff'),
-> +    ]
-> +    for bad, good in pairs:
-> +        ctx =3D 'bad=3D{!r}, good=3D{!r}'.format(bad, good)
-> +        assert conf._run_conf('--randconfig',
-> +                              extra_env=3D{'KCONFIG_SEED': bad}) =3D=3D=
- 0, ctx
-> +        assert 'warning: KCONFIG_SEED has malformed format' in conf.st=
-derr, ctx
-> +        assert conf.stderr.count('warning:') =3D=3D 1, ctx
-> +        bad_out, bad_cfg =3D conf.stdout, conf.config
-> +
-> +        assert conf._run_conf('--randconfig',
-> +                              extra_env=3D{'KCONFIG_SEED': good}) =3D=3D=
- 0, ctx
-> +        assert 'warning:' not in conf.stderr, ctx
-> +        assert conf.stdout =3D=3D bad_out, ctx
-> +        assert conf.config =3D=3D bad_cfg, ctx
-> +
-> +
-> +def test_malformed_falls_back_to_clock(conf):
-> +    targets =3D [
-> +        ('-0', '0x0'), ('-1', '0xFFFFFFFF'), (' -1 ', '0xFFFFFFFF'),
-> +        ('-42', '0xFFFFFFD6'), ('-0x1', '0xFFFFFFFF'),
-> +        ('-4294967296', '0x0'), ('-18446744073709551615', '0x1'),
-> +        ('invalid', '0x0'), (' ', '0x0'), ('+', '0x0'), ('-', '0x0'),
-> +        ('0x', '0x0'), ('08', '0x0'), ('42foo', '0x2A'), ('10 20', '0x=
-A'),
-> +        ('18446744073709551616', '0xFFFFFFFF'),
-> +        ('-18446744073709551616', '0xFFFFFFFF'),
-> +    ]
-> +    for seed, forbidden in targets:
-> +        forbidden_line =3D 'KCONFIG_SEED=3D{}\n'.format(forbidden)
-> +        matched =3D True
-> +        ctx =3D 'seed=3D{!r}'.format(seed)
-> +        for _ in range(3):
-> +            env =3D {'KCONFIG_SEED': seed}
-> +            assert conf._run_conf('--randconfig', extra_env=3Denv) =3D=
-=3D 0, ctx
-> +            assert ('warning: KCONFIG_SEED has malformed format' in
-> +                    conf.stderr), ctx
-> +            assert conf.stderr.count('warning:') =3D=3D 1, ctx
-> +            assert 'KCONFIG_SEED=3D0x' in conf.stdout, ctx
-> +            assert conf.config is not None, ctx
-> +            if forbidden_line not in conf.stdout:
-> +                matched =3D False
-> +                break
-> +            time.sleep(0.002)
-> +        assert not matched, 'seed=3D{!r} stuck at {!r}'.format(seed, f=
-orbidden)
-> +
-> +
-> +def test_werror(conf):
-> +    seeds =3D [
-> +        ('42', 0), ('0xffffffff', 0),
-> +        ('invalid', 1), ('42 ', 1), ('+42', 1), ('-1', 1),
-> +        ('4294967296', 1), ('18446744073709551616', 1),
-> +    ]
-> +    for seed, status in seeds:
-> +        for werror in ['', '0', '1']:
-> +            ctx =3D 'seed=3D{!r}, werror=3D{!r}'.format(seed, werror)
-> +            env =3D {'KCONFIG_SEED': seed, 'KCONFIG_WERROR': werror}
-> +            assert conf._run_conf('--randconfig', extra_env=3Denv) =3D=
-=3D status, ctx
-> +            if status:
-> +                assert ('warning: KCONFIG_SEED has malformed format' i=
-n
-> +                        conf.stderr), ctx
-> +                assert conf.stderr.count('warning:') =3D=3D 1, ctx
-> +                assert conf.config is None, ctx
-> +            else:
-> +                assert 'warning:' not in conf.stderr, ctx
-> +                assert conf.config is not None, ctx
-> +
-> +
-> +def test_unset_and_empty(conf):
-> +    for base in [{}, {'KCONFIG_SEED': ''}]:
-> +        for werror in [None, '', '0', '1']:
-> +            env =3D dict(base)
-> +            if werror is not None:
-> +                env['KCONFIG_WERROR'] =3D werror
-> +            ctx =3D 'env=3D{!r}'.format(env)
-> +            assert conf._run_conf('--randconfig', extra_env=3Denv) =3D=
-=3D 0, ctx
-> +            assert 'warning:' not in conf.stderr, ctx
-> +            assert 'KCONFIG_SEED=3D0x' in conf.stdout, ctx
-> +            assert conf.config is not None, ctx
-> -- 2.53.0
->=20
+>  	cw_bat->regmap =3D devm_regmap_init_i2c(client, &cw2015_regmap_config);
+> -	if (IS_ERR(cw_bat->regmap)) {
+> -		dev_err(cw_bat->dev, "Failed to allocate regmap: %ld\n",
+> -			PTR_ERR(cw_bat->regmap));
+> -		return PTR_ERR(cw_bat->regmap);
+> -	}
+> +	if (IS_ERR(cw_bat->regmap))
+> +		return dev_err_probe(cw_bat->dev, PTR_ERR(cw_bat->regmap),
+> +				     "Failed to allocate regmap\n");
 
-Thanks for shortening these tests, but you can still shorten further,
-because the test runner will handle some these things for you. For
-example, KCONFIG_WERROR will always be cleared before tests, and
-assertions 'conf.config is None' and 'conf.config is not None' are
-unnecessary. Use the other, existing Kconfig tests as reference.
+-ENOMEM shouldn't print anything, just drop this error message. Also
+split this into two patches.
 
-- Julian Braha
+Greetings,
 
---------------0U6G0Sw4npEjSH6h9YaMiquz--
+-- Sebastian
 
---------------QviXNSDnz4xqXNKT33bqGyP1
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+--jlakg2ox6vqxkgiw
+Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaxRF/wUDAAAAAAAKCRDElYPCBXNxIBfD
-AP9vWGvXw8uaU8VxjO2xnmm5zlnRKeRNLlvM+aqNkQ9IgwD+I8//DCpTt8+bxmJEZvICpWGvWGo1
-GSUvggkRYeGU/wo=
-=PRZh
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsURg0ACgkQ2O7X88g7
++pq1WRAAid5y/5zvIzqT2xoeFSTr0zOr9q3FiaXe6ZLxTrVOQIAYzbNbnjBAKGIm
+xV+VqbmXppq1vVs2rSPpvnSYCW43pGZkycnQgEPMeXM001B5OPQ4Op/7K5WrpxLz
+AKmeuSPYCiASNyXhrndUofH4+xo/DyUVsFLrZeO7wrHCtUx34W/DgWsMs3kwKNVy
+cTuwKYdFrY7454fvAlLeiz/pStybLG+z+uzVcBlBqkg4YUN8uw8e6TxznrrI6dCG
+A5VFLfMqcndwSVBlWMZ4hh6wqTa9dWFxzX4Wmu3AhY0L12fP9puI8MNS067P+16i
+NWjJ/FjGUnIUEgyz8t0y9smtx0IVjbJiwSP906GUFfje+YE4wL0QEMTdlvRXWefP
+Eixg7YMQN6emD8F7te2TTv3M37zIw4viC3sv0fEN/r1cgzrvcJSF4jPzVhgNO2ku
+eAmu5AOSUqKZHIRLGja5pfdV2ymsZrS/YPTQnOTeMGCsBdbW0SN6Y1g3IeuQcYjB
+Yykx2IADLKgzveVTYyvD71l4dap5xvULVAEA7PvDYinVhvTPo9WPWBWzQFX/ubRw
+7zN9Dk2HaQ2nbwBl2A5MSGsvOlKj96W/ORAz8Luupxnag22cJVNBvgY6QlcN0Y6i
+LtPYHOJwucHcPNd9fFZLtaXKsFFM9unEHU8G3K4mCbULsNh2WKQ=
+=L6QK
 -----END PGP SIGNATURE-----
 
---------------QviXNSDnz4xqXNKT33bqGyP1--
+--jlakg2ox6vqxkgiw--
