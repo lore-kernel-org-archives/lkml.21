@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796459999;
-	b=ht/LBvYVM7drv/V+vm4xt2qs1x9CGPfXvkuFxcwJrwxgNI/SOzl4zzGguZYxT+JUWicB
-	 +7pvjQopfFBXvUNhZZGRHUdKGppvm7SrzdCiZQRb0ZTC3hq7UkY1db0bsdxQFUYkA+XOk
-	 S+wPPY5IPZ8HJFVz6opV9JPF5r1e1DZnwV5k/6uTEA/us6wVZK3QuEhR1b0dY0LVAG5Te
-	 0h0o3AiFcQAHwvVCyw2RuNHQyp8MlTM7p23xauSP4k5mjetUqq5BJXNnhFfAq7rp3ud/3
-	 6v94VP2uWU2spJLGW+dzRng69gt0w+mqzV6HKc4P7gOPgC0YHBkmR9iPYZzu1JFshJg==
+	t=1796460001;
+	b=JmsZA9rru9j/awXJBT2D2EwdtulHpqSP8YOmkGSQVVyKohH2tk4X0XommQYj99vS+IiR
+	 bEOJrC/CCHrLeSxmLn7Ges9CdGf5ICxGxv/tVaXWo9sMViWiAzqSBNbFqrgKPesTicaQA
+	 pWtqIVnZKFy8VoX0VfeutMMrlxyZs284lj7RYMDBIhj5ywNF+kulcWg9/sM9PbpGmZE7g
+	 JAsUPQgVcTdabdtKG/eBNlsj4dX5ZhE25Nxk7TwBz/9t8VWcfWijngeDR2QCMn4FUUgJr
+	 qcGNRDuwm130TrVpJOEkK1cgVGZSIbOM7ufMj2W7FF09MshwZef12wfHGPqo/6cmSBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796459999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796460001;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=AcbVAOX/wK6smdKg22x/k6xpSolNM//thnEmMsz+6vo=;
-	b=ZTmZTxSiulaZb6oaEBJis0JDBpuj1SAw4wUygaLe9JrxEOZ3d05nsizJko0PONJkvlz5
-	 uAuR+3NbgM2iHgE4N5dPv5Z5oEt0+ODdrmw/cryM/V3HCxo28QNp7voRJcGHrqd1hcimX
-	 ZnhTq+zQ1W/8qQFnzz/Ej78/Mwco1zfoqTl8QZYGB3i/ze3Pltes2IbRLDKl60ZacEMvs
-	 ozPuqhXOpWhfl1bDg+CO7igiq8AqPk/5qcniQbrgX7HbO7ndXlR+7nvQX6Ndq0NdLYeCs
-	 xHH00S4b8NOcbIZjbv4A+j+00rFAEFo4wA6+7+DQy4ste3s5qIxz3T1QV5yhiWViihg==
+	bh=aNF9ez39sRX6FKKIjO0ZuS8WaMNp+/QWrYpSwewnFnM=;
+	b=E1xrV+H8D05zmaNR1N1dMEKaLr0ywdd/1sn2DMYcp/eYNu94w+A+O1enSwNuR29z77fp
+	 t7SMOaN6H4CGIp0BYRgrKas6MO/+VW7UeAciMzBzksLl8MzwTJFDd/4apHwQQpwwWHG5n
+	 LFBY5n64Wzz3KB2LepFWUimt9LjXm1ZV+CLR8/Gwh6xfHxpLdqfxJjJT9fQDrNfP9g1W/
+	 p7ZZ2HBOf3HrzI4D2IvpAuupYKQBZbb/Qv8sr5dEK+MYDCX1+hHrebCHnfwenm5RzKsJJ
+	 6w0004L6e435Wg7a06Oo5oKINToEdPus/cwYS8wAbix+ReNMq7+do7hfKxDrIy1gj6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3xyq43V5;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wnWR4xBL;
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7BC606A322;
-	Sat,  5 Dec 2026 08:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F7BC606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3B5606A33A;
+	Sat,  5 Dec 2026 08:39:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3B5606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3xyq43V5
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wnWR4xBL
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=AcbVAOX/wK6smdKg22x/k6xpSolNM//thnEmMsz+6vo=;
-	b=3xyq43V5Pj4DDp8ThDO4XJjMVj/tlAmasek0m9pbJXeXKmgFkb1hnUPUCsLyHRsC6MK9TtZto
-	hydJ/rT1+KyfJsFkqHeutQQVGa7kU+0rnDLt9Dcf25ifMWFwQMlcHydsIX7m9f8T+yRJnPRnGCp
-	bvLxqo2FHXixtc4UbnGeZ5c=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jhMFv2mwbzcZyJ;
-	Sat,  5 Dec 2026 16:38:27 +0800 (CST)
-Received: from dggpemr200012.china.huawei.com (unknown [7.185.36.71])
-	by mail.maildlp.com (Postfix) with ESMTPS id 41B434058F;
-	Sat,  5 Dec 2026 16:39:51 +0800 (CST)
+	bh=aNF9ez39sRX6FKKIjO0ZuS8WaMNp+/QWrYpSwewnFnM=;
+	b=wnWR4xBLYuH7Jhq++JPHFS5L0cNDWUVYqEJs7gja2BP/Ewdhqa7GHyzPOrPgt3ZgYE4j74WuF
+	IMh9qWlfFN5glvWiQdmRJNCCU+e56IaZ0wFxJuGV2LSrjKVokGzaK994dZF7fxbNFj/HYCEd6lM
+	FmeByEbNufYUCVAQvJbdavw=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jhMG43ntKzpT0H;
+	Sat,  5 Dec 2026 16:38:36 +0800 (CST)
+Received: from dggpemr200014.china.huawei.com (unknown [7.185.36.33])
+	by mail.maildlp.com (Postfix) with ESMTPS id A15F44057D;
+	Sat,  5 Dec 2026 16:39:56 +0800 (CST)
 Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr200012.china.huawei.com (7.185.36.71) with Microsoft SMTP Server
+ dggpemr200014.china.huawei.com (7.185.36.33) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.46; Sat, 5 Dec 2026 16:39:50 +0800
+ 15.2.2562.46; Sat, 5 Dec 2026 16:39:56 +0800
 Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
  whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 16:39:48 +0800
+ 15.2.2562.56; Sat, 5 Dec 2026 16:39:54 +0800
 From: Fan Gong <gongfan1@huawei.com>
 To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
 	<tengpeisen@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
@@ -68,10 +68,12 @@ To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
  Fedorenko" <vadim.fedorenko@linux.dev>
 CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
 	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
-Subject: [PATCH net-next v20 0/4] net: hinic3: Support ethtool ops
-Date: Sat, 5 Dec 2026 16:38:59 +0800
-Message-ID: <cover.1796460256.git.gongfan1@huawei.com>
+Subject: [PATCH net-next v20 2/4] hinic3: Add ethtool statistic ops part(2/2)
+Date: Sat, 5 Dec 2026 16:39:01 +0800
+Message-ID: <4005faa1eb635bc68a77d697039de3ed93d63f18.1796460256.git.gongfan1@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <cover.1796460256.git.gongfan1@huawei.com>
+References: <cover.1796460256.git.gongfan1@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,378 +88,240 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  whupemq100015.china.huawei.com (7.152.185.230)
 
-This series adds the ethtool statistics, per-queue netdev-genl stats and
-pause parameter support for the hinic3 driver.  It is a subset of the
-larger hinic3 patch set; the RX stall fix is already in net-next, and
-the link settings, PHY LED, FEC, ringparam and Hi1872/HTN patches will
-be sent separately.
+This commit adds five standard ethtool statistics callbacks to the hinic3
+driver: get_eth_phy_stats, get_eth_mac_stats, get_eth_ctrl_stats,
+get_rmon_stats and get_pause_stats. Each callback reads the physical port
+counters from firmware via hinic3_get_phy_port_stats() and copies them
+into the standard ethtool structures.
 
-Add ethtool ops:
-  .get_strings
-  .get_sset_count
-  .get_ethtool_stats
-  .get_eth_phy_stats
-  .get_eth_mac_stats
-  .get_eth_ctrl_stats
-  .get_rmon_stats
-  .get_pause_stats
-  .get_pauseparam
-  .set_pauseparam
-Add netdev ops:
-  .get_queue_stats_rx
-  .get_queue_stats_tx
-  .get_base_stats
+The PF table gets the new callbacks; VFs use a separate
+hinic3vf_ethtool_ops without the physical-port statistics, because the
+firmware port-stat commands are PF-only.  The 12288-16383 octet bucket
+is merged into the last RMON histogram range, since
+ETHTOOL_RMON_HIST_MAX is 11.
 
-Changes:
+Co-developed-by: Wu Di <wudi234@huawei.com>
+Signed-off-by: Wu Di <wudi234@huawei.com>
+Co-developed-by: Teng Peisen <tengpeisen@huawei.com>
+Signed-off-by: Teng Peisen <tengpeisen@huawei.com>
+Co-developed-by: Mingfa Kang <kangmingfa1@huawei.com>
+Signed-off-by: Mingfa Kang <kangmingfa1@huawei.com>
+Signed-off-by: Fan Gong <gongfan1@huawei.com>
+---
+ .../ethernet/huawei/hinic3/hinic3_ethtool.c   | 191 +++++++++++++++++-
+ 1 file changed, 190 insertions(+), 1 deletion(-)
 
-PATCH 03 V01: https://lore.kernel.org/netdev/cover.1773387649.git.zhuyikai1@h-partners.com/
-* Add rmon/pause/phy/mac/ctrl stats (Ioana Ciornei)
-
-PATCH 03 V02: https://lore.kernel.org/netdev/cover.1774684571.git.zhuyikai1@h-partners.com/
-* Remove OutOfRangeLengthField, FrameToolong and InRangeLengthErrors (Ioana Ciornei)
-* Remove redundant mtu commit (Maxime Chevallier)
-* Modify "return -EINVAL" intension problem (AI Review)
-* Use le16_to_cpu for rss_indir pair.out->buf (AI Review)
-* Use u32 instead of int in coalesce_limits to avoid overflow (AI Review)
-* Remove redundant u64_stats_update_begin/end when reading stats without
-  concurrent reader (AI Review)
-* Modify nic_dev->stats.syncp logic (AI Review)
-* Complete rxq/txq stats stats fileds in hinic3_rx/txq_get_stats (AI Review)
-* Remove statistics values in rtnl_link_stats64 from ethtool statistics
-  values (AI Review)
-* Add channel_cfg_lock & channel_res_lock to protect resources access (AI Review)
-
-PATCH 03 V03: https://lore.kernel.org/netdev/cover.1774940117.git.zhuyikai1@h-partners.com/
-* Change unnedd to unneeded (AI Review)
-* Remove packets,bytes,errors and dropped in hinic3_rx/tx_queue_stats (AI Review)
-* Remove duplicated entried in hinic3_port_stats[] (AI Review)
-* change stats_info.head.status to ps->head.status (AI Review)
-
-PATCH 03 V04: https://lore.kernel.org/netdev/cover.1775618797.git.zhuyikai1@h-partners.com/
-* Use old_q_param to store old config and use it in error handling (Mohsin Bashir)
-* Add netdev_info to inform the user that depth is trimmed (Mohsin Bashir)
-* Remove const in hinic3_get_qp_stats_strings parameters (Mohsin Bashir)
-* Change EOPNOTSUPP to ERANGE in is_coalesce_exceed_limit (Mohsin Bashir)
-* Update nic_dev->rss_type after hinic3_set_rss_type (Mohsin Bashir)
-* Modify MGMT_STATUS_CMD_UNSUPPORTED to EOPNOTSUPP for complying with the
-  error code specifications (Mohsin Bashir)
-* Remove restore_drop_sge in hinic3_rx_queue_stats (AI Review)
-* Remove hinic3_nic_stats (AI Review)
-
-PATCH 03 V05: https://lore.kernel.org/netdev/cover.1775711066.git.zhuyikai1@h-partners.com/
-* As tx and rx share interrupts, we only use ETHTOOL_COALESCE_RX_USECS for
-  user setting to avoid user misunderstanding. So we do not add
-  ETHTOOL_COALESCE_TX_USECS. (Mohsin Bashir & AI Review)
-* Clear HINIC3_CHANGE_RES_INVALID bit in error handling (AI Review)
-* Use low >= high to avoid low=high in is_coalesce_legal (AI Review)
-
-PATCH 03 V06: https://lore.kernel.org/netdev/cover.1779867397.git.zhuyikai1@h-partners.com/
-* Remove redundant rx_jumbo_pending and rx_mini_pending judgement (Jakub Kicinski)
-* Remove redundant max tx_pending judgement when .get_ringparam already got the
-   max value (Jakub Kicinski)
-* Use extack instead of netdev_err/netdev_info/netdev_warning (Jakub Kicinski)
-* Remove HINIC3_CHANNEL_RES_VALID and only use HINIC3_CHANGE_RES_INVALID
-  bit (Jakub Kicinski)
-* Deference freed pointers in hinic3_change_channel_settings error
-  handling (Jakub Kicinski)
-* Modify hinic3_open_channel (Jakub Kicinski)
-
-PATCH 03 V07: https://lore.kernel.org/netdev/cover.1779940072.git.zhuyikai1@h-partners.com/
-* Remove the trailing '\n' in NL_SET_ERR_MSG* (Jakub Kicinski)
-
-PATCH 03 V08: https://lore.kernel.org/netdev/cover.1780907605.git.wudi234@huawei.com/
-* Update patch commit to be more accurate for change information (AI Review)
-* Modify <net/devlink.h> to <linux/netlink.h> (AI Review)
-* Use sq/rq_depth instead of rx/txqs[0].q_depth (AI Review)
-* hinic3_change_channel_settings() runs under change_res_mutex
-  to protect dynamic channel updates (AI Review)
-* hinic3_close() serializes close and channel reconfiguration paths (AI Review)
-* Remove useless u64_stats_init in hinic3_get_drv_queue_stats() (AI Review)
-* hinic3_get_drv_queue_stats() fills rxq stats at correct idx
-  when txq is null (AI Review)
-* Remove unnecessary semicolons after the closing bracket of
-  static inline functions (AI Review)
-* Disable preemption in hinic3_rx_fill_buffers() (AI Review)
-* Add spinlock to protect per-queue coalesce parameters from
-  concurrent access (AI Review)
-* Reject static coalesce config when adaptive RX coalesce is
-  enabled (AI Review)
-* Validate interface state and queue ID before modifying coalesce
-  parameters (AI Review)
-* Differentiate get_coalesce output for adaptive/static modes and
-  zero-fill the struct (AI Review)
-* Return -ERANGE for invalid coalesce frame limits and simplify
-  error message (AI Review)
-* Remove unused watchdog timeout definition and assignment (AI Review)
-* Return -EOPNOTSUPP when RSS type query is unsupported by firmware (AI Review)
-* Reject L4 hash bits for pure L3 flow types (AI Review)
-* Split RSS type conversion to correctly handle L3-only flows (AI Review)
-* Reprogram RSS indir table and HW parameters after channel count
-  changes (AI Review)
-* Propagate exact error code from channel parameter validation (AI Review)
-* Update SW RSS indir copy only after HW programming succeeds (AI Review)
-* Program RSS hash type to HW before updating SW state to prevent
-  inconsistency (AI Review)
-
-PATCH 03 V09: https://lore.kernel.org/netdev/cover.1781062575.git.wudi234@huawei.com/
-* Remove useless messages in hinic3_set_ringparam() (Jakub Kicinski)
-* Solve the big-endian and little-endian issue (Jakub Kicinski)
-
-PATCH 03 V10: https://lore.kernel.org/netdev/cover.1782718232.git.wudi234@huawei.com/
-* Unify 3 mutex in struct hinic3_nic_dev: port_state_mutex, change_res_mutex,
-  coal_lock.(Simon Horman)
-* Use rxq->q_mask instead of rxq->q_depth - 1 in hinic3_configure_rxqs()
-  (Dimitri Daskalakis)
-* Implement dedicated get_rx_ring_count ethtool operation (Dimitri Daskalakis)
-* Correct copy-paste error in hinic3_get_ringparam() (AI Review and
-  Harshitha Ramamurthy)
-* Clarify extack error message in hinic3_check_ringparam_valid()
-  (Harshitha Ramamurthy)
-* Use rounddown_pow_of_two() instead of 1U << ilog2() in hinic3_set_ringparam()
-  for readability. (Harshitha Ramamurthy)
-* hinic3_set_interrupt_moder() now compare q_id and num_qps inside mutex lock
-  (AI Review)
-* Error branches in hinic3_link_status_change() goto unlock mutex before return
-  (AI Review)
-* In hinic3_change_channel_settings(), hinic3_config_num_qps() and
-  hinic3_alloc_channel_resources() now run inside mutex lock. (AI Review)
-* Call hinic3_free_qp_ctxts() in error paths of hinic3_open_channel(),
-  thus hinic3_change_channel_settings() don't call it in error path (AI Review)
-* Unset HINIC3_INTF_UP during close and reopen in hinic3_change_channel_settings
-* hinic3_change_channel_settings() restore previous resources before freeing
-  new_qp_params (AI Review)
-* Delete unused macro HINIC3_LRO_PKT_HDR_LEN (AI Review)
-* Drop packets when skb_checksum_help() return error (AI Review)
-* Protect interrupt coalesce parameter reads with state_lock to prevent data
-  races(AI Review)
-* Restore previous coalesce parameters on HW configuration failure (AI Review)
-* Always report all coalesce parameters regardless of adaptive mode (AI Review)
-* Safely stop DIM work when disabling adaptive RX coalescing (AI Review)
-* Change coalesce disabled message from extack error to info log (AI Review)
-* Pass new RSS hash type to HW instead of the old one (AI Review)
-* Initialize default RSS indirection table before HW programming when not
-  user-configured(AI Review)
-* Revert queue count on RSS reprogramming failure (AI Review)
-* Use sizeof for RSS indirection table copy to prevent size mismatch (AI Review)
-
-PATCH 03 V11: https://lore.kernel.org/all/cover.1784538912.git.root@localhost.localdomain/
-* Remove state_lock in hinic3_set_interrupt_moder() and
-  hinic3_link_status_change() (Andrew Lunn and AI Review)
-* In hinic3_change_channel_settings(), cur_trxq_params is read after taking lock,
-  and get symmetrically restored when alloc resources failed. (AI Review)
-* Remove preempt_disable()/preempt_enable() pairs in hinic3_rx_fill_buffers().
-  (AI Review)
-* Add a comment about csum_err, and rewrite its judgement in hinic3_rx_csum().
-  (AI Review)
-* Rollback hash function type to previous state if setting RSS indirection
-  table or key fails (AI Review)
-* Allow users to disable L3 hashing for IPV4/IPV6 flows by properly handling
-  empty hash tuple in ethtool (AI Review)
-* Update software queue coalesce state only after successful hardware
-  configuration to avoid manual rollback (AI Review)
-* Use READ_ONCE and WRITE_ONCE for adaptive_rx_coal to ensure safe
-  concurrent memory access (AI Review)
-* Reset RX queue DIM state to DIM_START_MEASURE when canceling
-  adaptive RX coalescing work (AI Review)
-* Remove unnecessary state_lock mutexes when reading queue coalesce
-  parameters in IRQ and update paths (AI Review)
-* Rename is_coalesce_legal to hinic3_validate_coalesce for better code
-  readability and naming consistency (AI Review)
-
-PATCH 03 V12: https://lore.kernel.org/all/cover.1785120952.git.root@localhost.localdomain/
-* Remove get_val_of_ptr() which is unnecessary (Dimitri Daskalakis)
-* Split the monolithic patch into multiple patches (Mohsin Bashir)
-* Fix MSI-X leak and defer q_params publication and add error-path
-  rollback to prevent regressions (AI Review)
-* Rfactor hinic3_update_hash_func_type() (AI Review)
-* Guard irq_cfg traversal with INTF_UP check to prevent NULL dereference
-  and fully reinitialize DIM state on adaptive re-enable (AI Review)
-* Snapshot per-queue coalesce configs before applying and rollback via
-  backup array on partial failure to ensure atomic set_coalesce (AI Review)
-
-PATCH 03 V13: https://lore.kernel.org/netdev/cover.1786774752.git.tengpeisen@huawei.com/
-* Split previous version into 3 parts. The first 2 patches were sent to
-  net tree, patch #5, #6 and #8 stayes in this series, and others will be sent
-  in the future. (Larysa Zaremba and Jakub Kicinski)
-* Remove dead size field from struct hinic3_stats and add
-  HINIC3_STAT_SIZE_CHECK() with BUILD_BUG_ON_ZERO to enforce
-  per-entry compile-time verification that all stats members are u64. (AI Review)
-* Remove never-incremented frag_len_overflow and frag_size_err from
-  hinic3_txq_stats, hinic3_txq_clean_stats(), hinic3_txq_get_stats()
-  and the hinic3_tx_queue_stats ethtool table. (AI Review)
-* Add missing txq_stats.busy increment in hinic3_send_one_skb() when
-  returning NETDEV_TX_BUSY due to insufficient WQEBBs. (AI Review)
-* Add missing txq_stats.offload_cow_skb_err increment when offload
-  type is invalid in hinic3_send_one_skb(). (AI Review)
-* Remove mac_tx_good_oct_num and mac_rx_good_oct_num from the
-  hinic3_port_stats private table as they are already reported through
-  the get_eth_mac_stats standard interface. (AI Review)
-* Fix OctetsTransmittedOK/ReceivedOK mapping in
-  hinic3_get_eth_mac_stats() to use mac_tx/rx_good_oct_num instead
-  of mac_tx/rx_total_oct_num per RFC 2863 (error-free frames only). (AI Review)
-* Add HINIC3_IS_VF guard to hinic3_get_eth_phy_stats() to prevent
-  VF from reading physical port stats, consistent with the ethtool
-  -S path which already gates hinic3_port_stats on PF-only. (AI Review)
-* Use u64_stats_update_begin_irqsave/end_irqrestore in
-  hinic3_rx_fill_buffers() where the function can be called from
-  preemptible process context via hinic3_configure_rxqs(), avoiding
-  seqcount deadlock on 32-bit systems. (AI Review)
-* Expand state_lock protection scope in hinic3_get_coalesce() and
-  hinic3_set_coalesce() to cover intr_coalesce array accesses. (AI Review)
-* Use standard net_dim_work_cancel() in hinic3_set_coalesce() to cancel
-  DIM work instead of manually clearing struct fields, ensuring safe DIM
-  state reset and simplifying error rollback. (AI Review)
-
-PATCH 03 V14: https://lore.kernel.org/netdev/cover.1791858167.git.gongfan1@huawei.com/
-* Remove if (!nic_dev->txqs) & if (!nic_dev->rxqs). (Vadim Fedorenko)
-* All comments regarding this submission have been documented and will be
-  addressed incrementally in subsequent patch-set.
-
-PATCH 03 V15: https://lore.kernel.org/netdev/cover.1792053295.git.gongfan1@huawei.com/
-* Break get_ethtool_stats into the standard statistic groups.
-  Only retain the counters which are not part of standard groups.
-  (Andrew Lunn and AI Review)
-* Netdev netlink qstats (struct netdev_stat_ops) does not be implemented
-  by hinic3, it will be implemented in future. So the per-queue stats of
-  rxq%d_csum_errors etc. will be retained in ethtool -S.(AI Review)
-* Change netdev_err to netdev_err_once and dev_err to dev_err_once.
-  (AI Review)
-* The stall of hinic3_rx_fill_buffers() and LRO in extreme condition will
-  go in a separate patch.(AI Review)
-* Use the same algorithms for calculating the number of bytes and packets
-  in the TSO and LRO statistics.(AI Review)
-* Replace skb_inner_transport_header() with skb_inner_tcp_all_headers()
-  will go in a separate patch.(AI Review)
-* Drops taken in hinic3_xmit_frame() are counted.(AI Review)
-* u64_stats_update_begin() in hinic3_rxq_clean_stats() and
-  hinic3_txq_clean_stats() will go in a separate patch.(AI Review)
-* get_pauseparam callback will go in a separate patch.(AI Review)
-
-PATCH 03 V16: https://lore.kernel.org/netdev/cover.1792149958.git.gongfan1@huawei.com/
-* Change lro_packets = 1 to lro_packets++.(Mohsin Bashir)
-* Init txq at the correct place.(Mohsin Bashir)
-* Statistics in hinic3_function_stats and rtnl_link_stats64 originate from
-  different sources: the chip records the former, while the driver records
-  the latter. Chip statistics are readable via ethtool -S, and driver
-  statistics are returned via rtnl_link_stats64.(AI Review)
-* Change u64 to __le64 in l2nic_vport_stats and mag_cmd_port_stats.(AI Review)
-* Reset lro_packets and gso_packets.(AI Review)
-
-PATCH 03 V17: https://lore.kernel.org/netdev/cover.1792378301.git.gongfan1@huawei.com/
-* Use ethtool_puts().(Dimitri Daskalakis)
-* Remove the casting of char *p = (char *)data.(Dimitri Daskalakis)
-* It was clarified in the last patch that tx_unicast_pkts_vport and
-  per-queue metrics are not standard statistics.(AI Review)
-* Use le64_to_cpu() to handle variables definded as __le64.(AI Review)
-* Optimize the txq initialization position to prevent out-of-bounds
-  memory access.(Mohsin Bashir & AI Review)
-
-PATCH 03 V18: https://lore.kernel.org/netdev/cover.1792671176.git.gongfan1@huawei.com/
-* Merge the alloc_skb_err and alloc_rx_buf_err counters into a standard
-  alloc_fail counter.(Jakub Kicinski)
-* Rename mac_rx/tx_1519_max_* to mac_rx/tx_jumbo_*.(Jakub Kicinski)
-* Remove gso_packets and lro_packets.(Jakub Kicinski)
-* Implement netdev netlink qstats (struct netdev_stat_ops) in hinic3 for
-  per-queue standard counter.(AI Review)
-* Remove some vport counters form ethtool -S. They will go in a separate
-  patch.(AI Review)
-* Remove mac_tx/rx_pfc_pri_* counter from ethtool -S. They will go in a
-  separate patch for the dcbnl struct ieee_pfc.(AI Review)
-* Move csum_errors to csum_bad in netdev netlink qstats.(AI Review)
-* Solve the coexistence of hinic3_get_stats64() and hinic3_get_pkt_stats()
-  on a 32-bit system and remove hinic3_get_pkt_stats().(AI Review)
-* Detailed statistics of TSO and LRO will go in a separate patch. The problem
-  in dim_update_sample() will be solved.(AI Review)
-* Implement .get_pauseparam and .set_pauseparam for hinic3_get_pause_stats().
-  (AI Review)
-
-PATCH 03 V19: https://lore.kernel.org/netdev/cover.1796348433.git.gongfan1@huawei.com/
-* Save skb->len to a local variable before the doorbell, so the TX
-  completion path cannot free the skb before the stats read.(AI Review)
-* Update the TX packet/byte counters from hinic3_tx_poll() when the
-  device completes the descriptors, so in-flight and flushed skbs are
-  not reported as sent.(AI Review)
-* Count TX wire packets with skb_shinfo(skb)->gso_segs and add the
-  repeated TCP header length to tx_bytes for TCP GSO.  Guard gso_segs
-  against zero.(AI Review)
-* Count tx-stop only when netif_subqueue_try_stop()/maybe_stop() really
-  stops the queue, and count the normal stop path as well.(AI Review)
-* Count RX packets with num_lro for LRO aggregates.(AI Review)
-* Move csum_errors to the standard rx-csum-bad qstats and keep only
-  other_errors in rtnl_link_stats64.rx_errors.(AI Review)
-* Count csum_errors regardless of NETIF_F_RXCSUM so toggling RXCSUM
-  does not change the meaning of the counter.(AI Review)
-* Add hinic3vf_ethtool_ops for VF, hinic3_ethtool_ops only for PF, so
-  VF does not issue physical-port stats/pause commands.(AI Review)
-* Only initialize the supported counters in hinic3_get_base_stats(),
-  add stats_rx->alloc_fail, and use netdev->real_num_{rx,tx}_queues as
-  the lower bound so the base range cannot overlap the per-queue
-  range.(AI Review)
-* Bound-check the queue index in hinic3_get_queue_stats_rx/tx().(AI Review)
-* Merge the 12288-16383 octet bucket into the last RMON histogram range,
-  since ETHTOOL_RMON_HIST_MAX is 11.(AI Review)
-* Use the firmware pause values whenever hinic3_get_pause_info()
-  succeeds and fall back to the cached state only on error.(AI Review)
-* Preserve the firmware auto_neg when setting pause parameters and
-  reject an explicit change, since pause autonegotiation is not user
-  configurable.(AI Review)
-* Change (u8)pause->rx_pause to !!pause->rx_pause to avoid values 2 to
-  255 being passed to firmware.(AI Review)
-* Initialize nic_cfg.cfg_mutex and protect the cached pause state.
-  (AI Review)
-* Skip the pause query for VF during probe, since the firmware may not
-  support L2NIC_CMD_CFG_PAUSE_INFO for VF.(AI Review)
-* The vport multicast/discard/err counters are removed from ethtool -S
-  and will be exposed through rtnl_link_stats64 in a separate patch.
-  PFC per-priority counters will go to the dcbnl ieee_pfc interface
-  separately.
-* TX bytes expand the repeated TCP header for TCP GSO; UDP tunnel GSO
-  and RX LRO wire byte accounting need hardware confirmation and will
-  be addressed separately if required.
-
-PATCH 03 V20:
-* Use nic_dev->max_qps for the ethtool stat count and per-queue
-  strings/stats, so the count does not change when num_qps is lowered.
-  (AI Review)
-* Pass hinic3_wq_free_wqebbs() directly to netif_subqueue_try_stop()
-  and netif_subqueue_maybe_stop(), preserving the post-barrier recheck.
-  (AI Review)
-* Use skb_tcp_all_headers()/skb_inner_tcp_all_headers() for TCP GSO
-  wire bytes, so VXLAN-encapsulated packets are counted correctly.
-  (AI Review)
-* Add the LRO header length to rx_bytes for LRO aggregates, and convert
-  the CQE offload_type before decoding it.(AI Review)
-* Guard the TX stats update with if (pkts || wake).(AI Review)
-* Reuse netdev_stat_queue_sum() in get_base_stats().(AI Review)
-* Convert the per-queue counters to u64_stats_t and use
-  u64_stats_read()/add()/inc()/set().(AI Review)
-* Propagate hinic3_get_pause_info() errors from set_pauseparam() and
-  refresh the cached pause state on successful get_pauseparam()
-  queries.(AI Review)
-
-Fan Gong (4):
-  hinic3: Add ethtool statistic ops part(1/2)
-  hinic3: Add ethtool statistic ops part(2/2)
-  hinic3: Add per-queue netdev-genl stats
-  hinic3: Add ethtool pause param ops
-
- .../ethernet/huawei/hinic3/hinic3_ethtool.c   | 510 +++++++++++++++++-
- .../ethernet/huawei/hinic3/hinic3_hw_intf.h   |  11 +
- .../net/ethernet/huawei/hinic3/hinic3_irq.c   |   5 +-
- .../net/ethernet/huawei/hinic3/hinic3_main.c  |   9 +
- .../huawei/hinic3/hinic3_mgmt_interface.h     |  37 ++
- .../huawei/hinic3/hinic3_netdev_ops.c         | 104 +++-
- .../ethernet/huawei/hinic3/hinic3_nic_cfg.c   |  71 +++
- .../ethernet/huawei/hinic3/hinic3_nic_cfg.h   | 114 +++-
- .../ethernet/huawei/hinic3/hinic3_nic_dev.h   |   3 +
- .../net/ethernet/huawei/hinic3/hinic3_rx.c    |  91 +++-
- .../net/ethernet/huawei/hinic3/hinic3_rx.h    |  24 +-
- .../net/ethernet/huawei/hinic3/hinic3_tx.c    | 178 ++++--
- .../net/ethernet/huawei/hinic3/hinic3_tx.h    |  25 +-
- 13 files changed, 1101 insertions(+), 81 deletions(-)
-
-
-base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
+diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
+index 1be97ab670c8..2d9caf859935 100644
+--- a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
++++ b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
+@@ -659,6 +659,172 @@ static void hinic3_get_ethtool_stats(struct net_device *netdev,
+ 	hinic3_get_drv_queue_stats(netdev, data + i);
+ }
+ 
++static struct mag_cmd_port_stats *
++hinic3_get_port_stats(struct net_device *netdev)
++{
++	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
++	struct mag_cmd_port_stats *ps = kmalloc_obj(*ps);
++	int err;
++
++	if (!ps)
++		return NULL;
++
++	err = hinic3_get_phy_port_stats(nic_dev->hwdev, ps);
++	if (err) {
++		kfree(ps);
++		netdev_err_once(netdev, "Failed to get port stats from fw\n");
++		return NULL;
++	}
++
++	return ps;
++}
++
++static void hinic3_get_eth_phy_stats(struct net_device *netdev,
++				     struct ethtool_eth_phy_stats *phy_stats)
++{
++	struct mag_cmd_port_stats *ps __free(kfree) =
++		hinic3_get_port_stats(netdev);
++
++	if (!ps)
++		return;
++
++	phy_stats->SymbolErrorDuringCarrier =
++		le64_to_cpu(ps->mac_rx_sym_err_pkts);
++}
++
++static void hinic3_get_eth_mac_stats(struct net_device *netdev,
++				     struct ethtool_eth_mac_stats *mac_stats)
++{
++	struct mag_cmd_port_stats *ps __free(kfree) =
++		hinic3_get_port_stats(netdev);
++
++	if (!ps)
++		return;
++
++	mac_stats->FramesTransmittedOK =
++		le64_to_cpu(ps->mac_tx_good_pkts);
++	mac_stats->FramesReceivedOK =
++		le64_to_cpu(ps->mac_rx_good_pkts);
++	mac_stats->FrameCheckSequenceErrors =
++		le64_to_cpu(ps->mac_rx_fcs_err_pkts);
++	mac_stats->OctetsTransmittedOK =
++		le64_to_cpu(ps->mac_tx_good_octs);
++	mac_stats->OctetsReceivedOK =
++		le64_to_cpu(ps->mac_rx_good_octs);
++	mac_stats->MulticastFramesXmittedOK =
++		le64_to_cpu(ps->mac_tx_multi_pkts);
++	mac_stats->BroadcastFramesXmittedOK =
++		le64_to_cpu(ps->mac_tx_broad_pkts);
++	mac_stats->MulticastFramesReceivedOK =
++		le64_to_cpu(ps->mac_rx_multi_pkts);
++	mac_stats->BroadcastFramesReceivedOK =
++		le64_to_cpu(ps->mac_rx_broad_pkts);
++}
++
++static void hinic3_get_eth_ctrl_stats(struct net_device *netdev,
++				      struct ethtool_eth_ctrl_stats *ctrl_stats)
++{
++	struct mag_cmd_port_stats *ps __free(kfree) =
++		hinic3_get_port_stats(netdev);
++
++	if (!ps)
++		return;
++
++	ctrl_stats->MACControlFramesTransmitted =
++		le64_to_cpu(ps->mac_tx_control_pkts);
++	ctrl_stats->MACControlFramesReceived =
++		le64_to_cpu(ps->mac_rx_control_pkts);
++}
++
++static const struct ethtool_rmon_hist_range hinic3_rmon_ranges[] = {
++	{     0,    64 },
++	{    65,   127 },
++	{   128,   255 },
++	{   256,   511 },
++	{   512,  1023 },
++	{  1024,  1518 },
++	{  1519,  2047 },
++	{  2048,  4095 },
++	{  4096,  8191 },
++	{  8192,  9216 },
++	{  9217, 16383 },
++	{}
++};
++
++static void hinic3_get_rmon_stats(struct net_device *netdev,
++				  struct ethtool_rmon_stats *rmon_stats,
++				  const struct ethtool_rmon_hist_range **ranges)
++{
++	struct mag_cmd_port_stats *ps __free(kfree) =
++		hinic3_get_port_stats(netdev);
++
++	if (!ps)
++		goto get_rmon_stats_err;
++
++	rmon_stats->undersize_pkts = le64_to_cpu(ps->mac_rx_undersize_pkts);
++	rmon_stats->oversize_pkts  = le64_to_cpu(ps->mac_rx_oversize_pkts);
++	rmon_stats->fragments      = le64_to_cpu(ps->mac_rx_fragment_pkts);
++	rmon_stats->jabbers        = le64_to_cpu(ps->mac_rx_jabber_bad_pkts);
++
++	rmon_stats->hist[0]  = le64_to_cpu(ps->mac_rx_64_oct_pkts);
++	rmon_stats->hist[1]  = le64_to_cpu(ps->mac_rx_65_127_oct_pkts);
++	rmon_stats->hist[2]  = le64_to_cpu(ps->mac_rx_128_255_oct_pkts);
++	rmon_stats->hist[3]  = le64_to_cpu(ps->mac_rx_256_511_oct_pkts);
++	rmon_stats->hist[4]  = le64_to_cpu(ps->mac_rx_512_1023_oct_pkts);
++	rmon_stats->hist[5]  = le64_to_cpu(ps->mac_rx_1024_1518_oct_pkts);
++	rmon_stats->hist[6]  = le64_to_cpu(ps->mac_rx_1519_2047_oct_pkts);
++	rmon_stats->hist[7]  = le64_to_cpu(ps->mac_rx_2048_4095_oct_pkts);
++	rmon_stats->hist[8]  = le64_to_cpu(ps->mac_rx_4096_8191_oct_pkts);
++	rmon_stats->hist[9]  = le64_to_cpu(ps->mac_rx_8192_9216_oct_pkts);
++	rmon_stats->hist[10] = le64_to_cpu(ps->mac_rx_9217_12287_oct_pkts);
++	rmon_stats->hist[10] += le64_to_cpu(ps->mac_rx_12288_16383_oct_pkts);
++
++	rmon_stats->hist_tx[0]  = le64_to_cpu(ps->mac_tx_64_oct_pkts);
++	rmon_stats->hist_tx[1]  = le64_to_cpu(ps->mac_tx_65_127_oct_pkts);
++	rmon_stats->hist_tx[2]  = le64_to_cpu(ps->mac_tx_128_255_oct_pkts);
++	rmon_stats->hist_tx[3]  = le64_to_cpu(ps->mac_tx_256_511_oct_pkts);
++	rmon_stats->hist_tx[4]  = le64_to_cpu(ps->mac_tx_512_1023_oct_pkts);
++	rmon_stats->hist_tx[5]  = le64_to_cpu(ps->mac_tx_1024_1518_oct_pkts);
++	rmon_stats->hist_tx[6]  = le64_to_cpu(ps->mac_tx_1519_2047_oct_pkts);
++	rmon_stats->hist_tx[7]  = le64_to_cpu(ps->mac_tx_2048_4095_oct_pkts);
++	rmon_stats->hist_tx[8]  = le64_to_cpu(ps->mac_tx_4096_8191_oct_pkts);
++	rmon_stats->hist_tx[9]  = le64_to_cpu(ps->mac_tx_8192_9216_oct_pkts);
++	rmon_stats->hist_tx[10] = le64_to_cpu(ps->mac_tx_9217_12287_oct_pkts);
++	rmon_stats->hist_tx[10] += le64_to_cpu(ps->mac_tx_12288_16383_oct_pkts);
++
++	*ranges = hinic3_rmon_ranges;
++
++	return;
++
++get_rmon_stats_err:
++	*ranges = NULL;
++}
++
++static void hinic3_get_pause_stats(struct net_device *netdev,
++				   struct ethtool_pause_stats *pause_stats)
++{
++	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
++	struct mag_cmd_port_stats *ps;
++	int err;
++
++	ps = kmalloc_obj(*ps);
++	if (!ps)
++		return;
++
++	err = hinic3_get_phy_port_stats(nic_dev->hwdev, ps);
++	if (err) {
++		kfree(ps);
++		netdev_err_once(netdev,
++				"Failed to get eth pause stats from fw\n");
++		return;
++	}
++
++	pause_stats->tx_pause_frames = le64_to_cpu(ps->mac_tx_pause_pkts);
++	pause_stats->rx_pause_frames = le64_to_cpu(ps->mac_rx_pause_pkts);
++
++	kfree(ps);
++}
++
+ static const struct ethtool_ops hinic3_ethtool_ops = {
+ 	.supported_coalesce_params      = ETHTOOL_COALESCE_USECS |
+ 					  ETHTOOL_COALESCE_PKT_RATE_RX_USECS,
+@@ -670,9 +836,32 @@ static const struct ethtool_ops hinic3_ethtool_ops = {
+ 	.get_strings                    = hinic3_get_strings,
+ 	.get_sset_count                 = hinic3_get_sset_count,
+ 	.get_ethtool_stats              = hinic3_get_ethtool_stats,
++	.get_eth_phy_stats              = hinic3_get_eth_phy_stats,
++	.get_eth_mac_stats              = hinic3_get_eth_mac_stats,
++	.get_eth_ctrl_stats             = hinic3_get_eth_ctrl_stats,
++	.get_rmon_stats                 = hinic3_get_rmon_stats,
++	.get_pause_stats                = hinic3_get_pause_stats,
++};
++
++static const struct ethtool_ops hinic3vf_ethtool_ops = {
++	.supported_coalesce_params      = ETHTOOL_COALESCE_USECS |
++					  ETHTOOL_COALESCE_PKT_RATE_RX_USECS,
++	.get_link_ksettings             = hinic3_get_link_ksettings,
++	.get_drvinfo                    = hinic3_get_drvinfo,
++	.get_msglevel                   = hinic3_get_msglevel,
++	.set_msglevel                   = hinic3_set_msglevel,
++	.get_link                       = ethtool_op_get_link,
++	.get_strings                    = hinic3_get_strings,
++	.get_sset_count                 = hinic3_get_sset_count,
++	.get_ethtool_stats              = hinic3_get_ethtool_stats,
+ };
+ 
+ void hinic3_set_ethtool_ops(struct net_device *netdev)
+ {
+-	netdev->ethtool_ops = &hinic3_ethtool_ops;
++	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
++
++	if (!HINIC3_IS_VF(nic_dev->hwdev))
++		netdev->ethtool_ops = &hinic3_ethtool_ops;
++	else
++		netdev->ethtool_ops = &hinic3vf_ethtool_ops;
+ }
 -- 
 2.43.0
 
