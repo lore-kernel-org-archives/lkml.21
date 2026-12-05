@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.74
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796460836;
-	b=nObJu4cSpgyrBP11yXNCHxUMxb1iNdusnf87o7ezIUow9Lwc3Wx9L5L8G2oNQnTckpxU
-	 xRZwlakdzKI6pBGnTefIOdjt9uLdUGM41wGMVq2dCAeIYYOWYtaNyUAZnCNQZjNOxHR/r
-	 tYOPYWGnE9LVcQqg/WZK55EgTrr8ZOUizXsl3kMgA6UB0ctOym2uVPAd6qJ01mifJRm1X
-	 +E2thxz8NE6045sAPbjvLKifUSlauEWUq9B1vQkFi0wStE2olDkEvyep2ZBV1AAyUW+io
-	 9F1zeHBj+MH13qmHqW9oceFP8U481VGgwoIHUfULzY5fxrN9aZzJxpxTelCgLccx1yQ==
+	t=1796460975;
+	b=qNxtXgoNVcdmjqlEg9vcKA6es+sBWKgd3sqGFobSqxL/k8vrY9A1bsRan2IzYs9AHXHq
+	 QuLKshLuM8tJmo0vTgn0+NJJM8XGh0YauZjQZQMu8iznYer9Ek7GCfx8oUnmdK+/TGkyR
+	 wKEI/jQuhtfPG8tLapyMNNF+/pvx9K2ZmPlQBsbJwj6Lc0XMxAgagOzhDqnOzmaJpwH+9
+	 4xqfA7QeKErwY/aRisWocAFBv98Pk21X2y1ajrg22UQlRezthOyLKeKTTOmLJY3WqG6fH
+	 PJM9Vc7SQEXUP3PRuT3A7MFxE1rd+OdfAgIZtSDUQgJg3dvoIaW4D8n58Ior24cxvEg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796460975;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-	b=DzY5Lb5Lb44kKwjqDD2+5mNO8NFhypvRbQVtQeYKj1ZTYvcML3WklB6vYeCJtjwNOm0Y
-	 hFD0F6aXxi9x6ufyoARiZ3Z152kCT7cr5g0DatK87uuU5K994oCTpwY0r5HarMjDwMkv0
-	 xcgTLVfwHFkx/Fn01+cG+/tnuoFycUZCntalm/agyjQDJOPeDOXlVm06pxhMiRDvjVzLW
-	 EEwJfuzSgkN/9TP9bGuBbMaLUTMBKvhz9UDL4ATAhNr/6fqu7JsHmWrch9MxZpdUygvAi
-	 WQZlSw/Y07oBjQM+YiEuwmSC4QHxiqhP33F6uR3TGuwH4yoSfCCxLb42wrN1/YATG+Q==
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zs4EEzYmll6v5r2Qx6B7TJ9R3L2OVnSPt6aRmNgMLIY=;
+	b=ORfPaz6ESmh773tRsmz2efvmeCTt0xI5NKf3d9c1AK/QpzXnDvyQQBMClP3qrqSyeWuM
+	 54k6gBIImpRsJHfpMG2Uw9L3KbTiJZiS3xCd6GcjSL8c5Kjwohyum+7SXVSx/fK+e6odn
+	 VGmso3kd3htTRQ9k+JAqeAnLlAzxcvEAczrKfUsiB6mV15kjJYGaUsZege1E22Y2kdm8a
+	 xf8TOH7pxg9OVdmUIwsenPU7vx6y7MB/aB2wGi2/P7Zc/AFESV7BxjJ2xzOFlUGs8dpuj
+	 kNWe4K5iuuzWjTuLV0igjqdqze82hNUwy9EfNRw+UQSdhCWtLX+8dthrQUrkNNYWSeA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NSmHDLLK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.74
-Received: from mail-oa2-f10.google.com (mail-oa2-f10.google.com [74.125.231.74])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="RAZZ4/Qr";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF3E606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDF3E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF80606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDF80606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NSmHDLLK
-Received: by mail-oa2-f10.google.com with SMTP id 586e51a60fabf-4ae5a7c2df9so1346131fac.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:53:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796460835; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RAZZ4/Qr
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5188e17487so295113466b.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:56:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796460973; cv=none;
         d=google.com; s=arc-20260327;
-        b=YfEpefTCUo7ztY3JrCPy5Ow/XaAhaJeI+PqOGu1ubCYiLdogrQ9FJNwWKCXnqepJ4K
-         Eboetq/i1Dsi6Go+5SjA36hraylWkmALzQiiHaKWs+a8K9Z7ShnyTbKLTikBzasI7Z3V
-         EGVOXobhTBB5TvzLRoJHXeKHnfn8w8q1bUSArMjStLDC9BGhp8Y3EJsQUctFZ66Tx6fo
-         LEYXRV8CUpN0zhrTUyAVA7BAkrszV21InE8TzX218BHOmvntfn7WuJNd5VFXOE7Zscra
-         G1y/m6xtLjDw+/hYWR9kJv63E8Ss1D0Nj9tVZQc8p/pDvy/WLwOS+3oz3Jz0EMAEZjOZ
-         jJdA==
+        b=ifHTUEVOMaY1CTIX5e1LfdojCoD1UPoN1t8YNZ4eYPYjvhoooXWXfFwhbokPp2WST1
+         LOiXTIEKbvbgo5cW4w3lXZ9bkTxaXbNDpEKuxMERWJIGDHUxnLmq+v187hXB7dl+A81e
+         1d/5gOQq82BSoiNS826PFIHieUch9BomYrTLO7s2nluU0g6nPkzIQYJDu7XoP/h1UfE5
+         0PnXwqo6Z0DRQ+tjKIM90YCWDUGz8JDpsmm8gW3wRvjKYE4PMym1lkQRvKriTOa8wjgX
+         lj5gyeUDkUhQNr+71XTvOEULB6pusSjoNyC6Ojn71KPAos+Sm9/D5DONMLaogl1uJQsh
+         CCVA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-        fh=Hb4g39RkbzVtHFdo1yJziQ9i46R45k2t4P0vxkvfhQE=;
-        b=SeNA53ERc1wyICRgMI3GcbSZj3EPg1XsDd+nod/0aMpe6sCOAtroxhzQ+tzt3Nwtpo
-         J6uC7rAQIDm+1HUW373KafUw6XMhM7qOWD/uTlgr/4sRQQVScvSxboyK8vzlo9QUQlwR
-         SnG3rV1TyJmzeX/VnTIUXyYnQhFfL0fU0AeiBzU6+xqjPABM5Zh5RNI/6/AZa6fEjin1
-         5eMlDnMmaME/M6wP+Od3uxITxEDc3W0CDtj0ZfUZzcXv++A3PN8iRSR0yhi7KzsaLdZH
-         wOuxI+Ayf90VDIbhUgavRaK9zAObhl8QHweryfTyQVvVoPJC6zWoLvvSpmiIfwkrg0Xr
-         hYcA==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zs4EEzYmll6v5r2Qx6B7TJ9R3L2OVnSPt6aRmNgMLIY=;
+        fh=O4xms0dphoxZcqnr1JO8HqDBkT8RMM7WESR976LjHvc=;
+        b=KOmz7gQS0xzIay7Ra4QnNE7YntteJ7YkMnMNbtdsE9my6j5fNOX/qa34nUwh2c1cGa
+         yrkbZxNKV1TClhEKpInG8NUABSzpgj3qss6ZCbR+qk/2mW5obHI100lz6wBkt3WpbFl7
+         eZ3WC083JGgR31nUBSpUbGDMPo27fGMNvMb9iD9Eh0Whs2TWBfc8jy/BAA7UfkCGaBcL
+         4Lo+VSd7ci0tP3IAz1BEriU7KBZifrPaBTksUUTLzgY8yFBF/5M+BYJoyRt4CD9Rr4R9
+         w//757E0qM6E61f2dpvL9RDn3yUK4T1WpMlOdarW/ct9ZwCaSKLghvjf0F+xk69snwCe
+         i6mw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796460835; x=1797065635; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-        b=NSmHDLLKNMp1ponK+o9XPbxy3+YaFoJ9IDFXxlFlcJPpItyyuFbheDWsyyQqe4vLad
-         XKW6fACOCf00kG4p/1AAwyEKDVEbdjFs6boWFSDSdk89igh28Z86MrjRzcL3t5Vw4ssO
-         BZ8gjsP53Z0q0sRMi013vHvP/aJR3QoX9YKKods48pJpkRWhBz+XuOx0/MXER3AszC25
-         342VIemswmLqSt/HCUW3qoMVdr9NGSPG631czBQi62Uwg7NwSaSpVjShcKttuIziGNzX
-         nOeDRRJzoZuYVBchyFYjSwHKIiHpkcnGOFflk7pA/eMqzrrM5z7IgyJ+qLaBk3Vs9jyS
-         WsSQ==
+        d=gmail.com; s=20260707; t=1796460973; x=1797065773; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zs4EEzYmll6v5r2Qx6B7TJ9R3L2OVnSPt6aRmNgMLIY=;
+        b=RAZZ4/QrwFpjPTYx2QEWrUC7EPVlSUjBfPBcoO+1y8HymGQaYw8TMrCt30M3oFg+G5
+         Gpm3bn5N5AvkLeX1fDOQhRO3P4s9ag0W4SpwcC2YBpzMp/4pJWVIzwNgIo0RF3uezADQ
+         kfgvBmSWYpjH03kX0gVVhV/ffMIfTrrPhFH+UD0TG4M/NpkSI+Z5vcxjOyxLVu2X4qIk
+         YNkwn6GU+sZ1BhLl8UkaOEeR7+CMsWuh2mEgGWCCkctshlXMuprh9joBAkPSDvyPc9Im
+         fEnHjO4eKeTawDqJ1FtPthRP+R9fCqbZrChXS3toQoWDN2j5kqcPhpu0lNCxCuqSulpx
+         YBJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796460835; x=1797065635;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-        b=xt204bAwcc8jZX27Oy1qVmSsiiW4zZVIlv/zSt5htIw5p1WAyb5VgKgr7+IxvedId4
-         VhQOMqJlDIB/Cv3IndAJrdGrrKjyEXKfgqZuJQnNeJUggLuXDbrS4W3tFyycOitDtuPU
-         W8mQLTWq7NTc9i5XHiJIC+ZmHq4wzqds5DXmgXPiGrFowaSWqB37k2ie5NMroG7h6WhL
-         a7C0c0XU82lg6M7PJDim3Qi9cT0tcvwUuFEBr3mbWF5KvVl0jOWWQWTakqZdT2hD9Ids
-         LJS/m7y8x1SgbKi22XmYGfDx/4xd2gvnhHexT/QU3RrVSVeEdbcdCmH4dRLfLcOtBDRx
-         RMpg==
-X-Forwarded-Encrypted: i=1; AL+hErGZT3iLxjjFmcrRBNxryfkzAtJ5BslhP0m2ZzejKlvXYkOWvhiTWiKLu4PXmAYtjjDTfqp2KEE29NqpVpY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/67ffXFqhnHg0FhQkVaIRJaA4JLlEvxiq4OCjM0RkBewyn2Eny
-	DW6SxxROtGylv3gwbHqupvn5838PKkJa9bDnNu1wosQg4T704Vt9vbfAx/M+OQH/MwfFja+v0uZ
-	nZHNLOy9Y+SKu4uGQWRj20kBbFt4kboE=
-X-Gm-Gg: AZFdTZeTOunZUK+Ih2dFeh4Qdb7D2T2JTMEhxqjeXf0LDUxVkCcrHbEwJ73yBXsXg9p
-	e97jzr4oKZkOGC8pLkBTgcHa2O8NgFt5ZQBBUe5bOQmDrFt6HP4/lxfTn0QFxRLCP34bto1EYov
-	OOqhRH9EgrVpbdbzuTS901T2Kp9YxJ0yoUo94Pi2Q3yBal03GXh0Uq5Yw7G/BkSLSHrhjG1EpCL
-	+k64aVLseksKx65NvsNBh7sV7HQFYWbaot0JaRXlk2/DqQeQ7edh4UxecTC76Sj+LzH5ACCf9TA
-	BV01TEUPG0vp81o/nSg+82Bo9u6+Fc4un+RcRt1RO//7MFyrv7ufSWTRdvul3xdBoYtr6ccbLGk
-	Ilo5FOxv6bBXbdjzPONmNeOZd4hh4wZeyGrz32tQcqyWs+oowsL6RhI74EXvYQQG1Ql+xOAO4ES
-	KHE6hnb5uGvVaXrjb6FW3ey61dPAW3zbvisTrU0McM6fOCLnxyOxA=
-X-Received: by 2002:a05:6820:80f:b0:6f7:7a4a:9d6f with SMTP id
- 006d021491bc7-71bf209cbcbmr4009474eaf.47.1796460834890; Sat, 05 Dec 2026
- 00:53:54 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796460973; x=1797065773;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zs4EEzYmll6v5r2Qx6B7TJ9R3L2OVnSPt6aRmNgMLIY=;
+        b=HAaeDqd36z3FmNjIigT5p/F8SHKjhajDik+VQVsm+fWP2fq57n/Dsi0tqL4uL8IkLg
+         u4ObHMNUjNY3lEMWz5WtCKI7tYtItk7fvJf3IGkPwuLCIzzO3kgxPPkwmo57H2yJZohH
+         hqRgp4X2VTWp5kYfKg2rfSSJWSjOwwI4K1QMOA3ai/fMs+beZQ1XR1sQAqIShEP22jcu
+         Aj5i/Z9noanDn/zW94IEzMYpW8Wb4iQtJmjxwu6sTR4BsMz7hJq8PyIz6zZNyqcenMQZ
+         McurpCof6MabqnOysuGumY1w+1n7S0+71nMy/ETnkzSMt0/0LI3KvxpotUfaIGSWDtWh
+         SW+A==
+X-Forwarded-Encrypted: i=1; AL+hErHo6jroPR0aTdbEvcP6wyEqG53ZKUqcW6N+z2x3GAD0d6mBFRhcHRT2jGZ3BTSSCHorheWyEqBwEjzl5FU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHKsgZRVqKEDif1h8nxwUJhQId1SLcmSml3koyISqxnFY9Rtho
+	1rwJhqQpdRG3wWiZvqU3mZzryUZ9MgPOWUG1v6uw655g3REAIOe1MezD31mXLbsJVmQ2Rwej1Qk
+	QdSKvR+ItniPpeS2ltFDwbeGhRA0qHOQ=
+X-Gm-Gg: AZFdTZfAD4Mwt0ZF+yxIQR7kQFR6Y8uOOA2UNb5PLa1hCk4hPm5kx1A9btXEfu51v4p
+	xZg+o63TE5kyGsSwSDpUXtNc6raJPzMy2TyNRrCAVa5oMMC5oSAeMmkcpxnXNjBxaJzOupplzW7
+	iwbianMTUIe4cEdvW2Tb9wqn68TfjLkSfVP+EPrEvpmc94kijruUeQZVjc6jUb4+3Tu2XPNnZ9Y
+	qCTwXgFAFGQCg0ADqonFh2guRVq+QPtHUz9KybDR0BgNL2BJKUael/6YK6DAKgS0Y4nCDxBiPcB
+	0tRwZuUfCQcexKDWXg7rzRu9B1K8WtPuXBSe4EZjEpFIZa4v2uCZiDhUhQ8O5tYxEjJUzlaYnNL
+	TpwGwLqoRWoEITbN/7mKSmVW+0wOBelr8wSzNmQ==
+X-Received: by 2002:a17:906:4789:b0:c2d:bae5:27d9 with SMTP id
+ a640c23a62f3a-c5262520b82mr318114066b.46.1796460973210; Sat, 05 Dec 2026
+ 00:56:13 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,42 +104,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204024948.26010-1-dennylin0707@gmail.com> <c17e09734126f114317e0dcab9b94597769c7876.camel@kernel.org>
-In-Reply-To: <c17e09734126f114317e0dcab9b94597769c7876.camel@kernel.org>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Sat, 5 Dec 2026 00:53:44 -0800
-X-Gm-Features: Aa3M54pv-Aue4gj-FgRg7lIf7MknySlknJ4ngp0N034EyqvGo3Hwwz6pIFDzN6E
-Message-ID: <CAGEkeHcbOrQ6bqFmgyY8NcH5z-gSPN2rnxWzcCeeQ3cz6AzCHg@mail.gmail.com>
-Subject: Re: [PATCH v2] filelock: don't hand out a delegation that is being recalled
-To: Jeff Layton <jlayton@kernel.org>
-Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, jack@suse.cz, dai.ngo@oracle.com, mjguzik@gmail.com, 
-	zhaogongyi@bytedance.com, rostedt@goodmis.org, mhiramat@kernel.org, 
-	mathieu.desnoyers@efficios.com, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261204081448.3199171-3-a.shimko.dev@gmail.com> <179646040477.3146.15286579704926683101@kernel.org>
+In-Reply-To: <179646040477.3146.15286579704926683101@kernel.org>
+From: Artem Shimko <a.shimko.dev@gmail.com>
+Date: Sat, 5 Dec 2026 11:56:02 +0300
+X-Gm-Features: Aa3M54qVI5aE9qaoXO-3ffki7jbQ2qVl_xiuCtHiTNSxLcpM_wVBOPP6zaMnxB8
+Message-ID: <CAOPX7471safL3bKM9Hx1FkeRG9gX-hYFi=skB95m3OYiA6E9Ag@mail.gmail.com>
+Subject: Re: [PATCH net-next v9 2/2] net: phy: dap8211r: add PHY LED control support
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	maxime.chevallier@bootlin.com, pavel@ucw.cz, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-leds@vger.kernel.org, 
+	netdev@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> I'll ponder this, but for the moment I don't see a compelling reason to
-> do this here.
+On Sat, Dec 5, 2026 at 11:46=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] dap8211r_led_hw_control_get() (drivers/net/phy/dap8211r.c:343)
+>   can return a set of hardware-control rules that the hardware is not=E2=
+=80=A6
+>
+> --
+>
+> net: phy: dap8211r: add PHY LED control support
+>
+> This adds LED support for the three LEDs on the DAP8211R PHY. It adds a
+> dap8211r_write_ext() helper and the led_brightness_set, led_hw_is_support=
+ed,
+> led_hw_control_set and led_hw_control_get callbacks. Brightness is driven
+> through the force mode bits in LED_COMCON, and hardware control is driven
+> through the per-LED LED_x_CON rule registers.
+>
+> > diff --git a/drivers/net/phy/dap8211r.c b/drivers/net/phy/dap8211r.c
+> > index 1fe20efd394d7..c6d18312c8c34 100644
+> > --- a/drivers/net/phy/dap8211r.c
+> > +++ b/drivers/net/phy/dap8211r.c
+>
+> [ ... ]
+>
+> > @@ -114,6 +190,196 @@ static int dap8211r_modify_ext(struct phy_device =
+*phydev, u16 reg, u16 mask, u16
+> >       return ret;
+> >  }
+> >
+>
+> [ ... ]
+>
+> > +static int dap8211r_led_hw_control_get(struct phy_device *phydev, u8 i=
+ndex, unsigned long *rules)
+> > +{
+> > +     u16 led_reg;
+> > +     int led_mode =3D 0;
+> > +
+> > +     switch (index) {
+> > +     case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
+> > +             led_reg =3D DAP8211R_LED_0_CON + index;
+> > +             break;
+> > +     default:
+> > +             return -EINVAL;
+> > +     }
+> > +
+> > +     led_mode =3D dap8211r_read_ext(phydev, led_reg);
+> > +     if (led_mode < 0)
+> > +             return led_mode;
+>
+> [Severity: Medium]
+> Can this return rules that the hardware is not actually following?
+>
+> This function only reads LED_x_CON. It never checks FORCE_EN(index) in
+> DAP8211R_LED_COMCON. So when the LED is in force mode, it still returns 0
+> along with whatever LED_x_CON happens to hold.
+>
+> The led_hw_control_get description in include/linux/phy.h says the callba=
+ck
+> should "Set *@rules to how the HW is currently blinking" and return an er=
+ror
+> "if the current blinking cannot be represented in rules". The kernel-doc
+> above this function also promises -EOPNOTSUPP for that case.
+>
+> netdev_trig_activate() trusts a 0 return:
+>
+> drivers/leds/trigger/ledtrig-netdev.c:netdev_trig_activate() {
+>     ...
+>                         trigger_data->hw_control =3D true;
+>                         set_device_name(trigger_data, name, strlen(name))=
+;
+>
+>                         rc =3D led_cdev->hw_control_get(led_cdev, &mode);
+>                         if (!rc)
+>                                 trigger_data->mode =3D mode;
+>     ...
+> }
+>
+> On this path, set_device_name() skips set_baseline_state(). That means
+> hw_control_set() is never called and FORCE_EN is never cleared.
+>
+> This sequence looks like it would hit the problem:
+>
+>   echo none > trigger
+>   echo 1 > brightness
+>     dap8211r_led_brightness_set()
+>       LED_x_CON =3D 0, FORCE_EN | FORCE_ON set
+>   echo netdev > trigger   (PHY attached)
+>     netdev_trig_activate()
+>       hw_control_get() reads LED_x_CON =3D 0, returns 0 with mode =3D 0
+>
+> After that, the trigger reports hardware control with no rules, but the L=
+ED
+> stays forced on. This lasts until a later mode, device_name or netdev eve=
+nt
+> calls hw_control_set().
+>
+> The same thing would happen if firmware or a bootloader leaves FORCE_EN s=
+et
+> with non-zero LED_x_CON rules. Those rules would be reported as active wh=
+ile
+> the LED is forced.
+>
+> Would it make sense to also read DAP8211R_LED_COMCON here and return
+> -EOPNOTSUPP when FORCE_EN(index) is set?
+>
+> A related question is what happens when only half of a two-register updat=
+e
+> succeeds. In dap8211r_led_hw_control_set():
+>
+>         ret =3D dap8211r_write_ext(phydev, led_reg, led_mode);
+>         if (ret)
+>                 return ret;
+>
+>         return dap8211r_modify_ext(phydev, DAP8211R_LED_COMCON,
+>                                    DAP8211R_LED_FORCE_EN(index), 0);
+>
+> If the COMCON modify fails, the LED stays forced, but hw_control_get()
+> reports the new rules. set_baseline_state() also ignores the return value
+> of hw_control_set().
+>
+> In dap8211r_led_brightness_set(), LED_x_CON is zeroed before the COMCON
+> modify. If that modify fails, the LED has lost its rules and is not in
+> force mode either.
+>
+> Should either of these restore the first register when the second access
+> fails?
 
-I think it may not need to go in the common code. F_SETDELEG could get
-its own lease_manager_operations, like nfsd: lm_break remembers the
-inode in a bloom filter like nfsd's, and lm_open_conflict refuses a new
-delegation on it for a while.
+ok
 
-Two things I'm not sure about:
+Checking DAP8211R_LED_FORCE_EN(index) in dap8211r_led_hw_control_get()
+and retrning -EOPNOTSUPP when force mode is active makes complete
+sense. I will add this check in v10.
 
-1. The filter is shared, so many recalls could make F_SETDELEG fail
-   for everyone for a bit. nfsd seems to have the same problem.
+Regarding rolling back the first MDIO write if the second access
+fails: an MDIO error indicates a bus failure.
 
-2. How long to block. For now it is 5 to 10 lease break times, since
-   vfs_rename() can wait on 4 delegations in turn and each holder can
-   let its delegation time out and take it again, so the block has to
-   outlast all 4. That's probably too long for holders that return it
-   right away. Maybe only a timed-out delegation needs the long block.
-
-I have a version of this working here. Does that sound reasonable, or
-am I missing something?
-
-Thanks,
-Hungyu
+pw-bot: cr
