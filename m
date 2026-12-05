@@ -1,72 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491944;
-	b=HUFK/tLBum8KnZFLW3jhnJqcsUi2C8QWASog0tF6waFn0/CkWUr7hgNiKe0biQFDiz6l
-	 7CAiduFLZjZ7To6FC1Sftean2xk60JNmKJ1AS/c8fpQRb5p6JdIqv2YW5cD9cYSvUiZx6
-	 u1ybQa8Z4aizRDh/3FX9t1oekbq+tXU/uwwCgEsHfsqlVXJeQi3Qv1Jhchi1193LPjq6r
-	 SY5fRFLGLq1p+kBFErOubLkV+AyGe8nf5oDvl++LhCq4Mhhujhapt6jLI+ueusZBpUKms
-	 XQ3i7McNoGkXaqlFTPxCZAmAOkh9ZAUi7jBcnnO3rpe85GbAA9omCbb4Rn54zsGpqxQ==
+	t=1796492000;
+	b=IUA/5bYq+XcmxWYTJjL9ZV9ufqot3+Pq3OEC3fGR09/okHvMXy0UvK0NHzyk7x4QYcFw
+	 03kUMDh5y4BA+1FTO1pXtR953wkMmatIpWw8Nc7aiDHup7AMzgZGwtReSPJgeEJKa8W+B
+	 b1dqOrY6soH9gmLs3/1KtCqwTkxWBRodHC7q8srE9Q3swGTr1mQUwsxp5jSMuyMMjEzH2
+	 MM5JD8cF+xV2pcqZstoKkq3pt4kxfPXAuvAuCZT9Ng1yltVtl4ZO0DuxYgIY+grWLFWFo
+	 GgIj8iyDuOzq8EaggrNyIOXU5EJk/z0RAwB+KpI1cYJlGmX+7JTDZIC2CpcyDmmHwVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491944;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=zxtGPsgQILOAkZF/F32p7MqGnP/cxCAXKwQ1Ei5yc8o=;
-	b=WJFHOWpZLHcC9xBKgcRuj+ZyJG8sKCRwYpGxuSminstVhjPlyrZNv73N4j3bX4jhSONC
-	 mQSRtV3jEAnDTwoIc0UBsiiNceaRdyG6+2ExpJ/CiLyx9gsF9p3a8xzR6U6apkzH3Onr7
-	 Tx+dDOt7xajSM+IADUTx3Ri0NxrFwD0/zcpec4VuMmGayfVLA7EH8AoIKmjNTkpsUeDx7
-	 +0ovDaBgGuXGICF3BG/aK/IdvYnzKFnKcgqXVdXgh4YuT0rinjl4JC9frwWmTEFNGBsMI
-	 iR78MPcAN7eCbHlPsZLc7wfZSDEOj8Ac+TxHwtIYvazB8W6S3Hmgel5ji3ACQavvx8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796492000;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=Oecp6/jpUTeRRBZEG9YX/z60NPi+q9gG4pSWvTKedvs=;
+	b=SuAugu7pQsJk84g6mJHauOVAcZLj5OjE+fomj0NqvQ405m96AO3ODj5qb98CAGTIDxIn
+	 cGxKAkzE3SZRwlSFTROpUuKiLmEB1V9ADVUpvaQ8UGWKDx3g4i2dth3yv5DDIP5b/+xpX
+	 Fo9wdAzlXvZzGM39FHyPUwhjjUOEk18njQ2Ts5kmIOfwYJ95Gwew1V6sYtXvy/PBkYq7U
+	 BjxAiajWjq9FIECu75v/S9uSs1soG17ibNhOcMfToICuzTS/3gR+sAXgSQn0naIiFgcxP
+	 jj8/+otWF6qMUHTeeu2VMn2/wzODJokkXzB3HA/EGkd/tIzMmbGj3ml5PmNrfzn2W2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X2FsplbR;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXYvbvwp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D496E606A339
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:32:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D496E606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A44A606A322;
+	Sat,  5 Dec 2026 17:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X2FsplbR
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b60de2726bso1370506a91.3
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 09:32:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796491943; x=1797096743; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zxtGPsgQILOAkZF/F32p7MqGnP/cxCAXKwQ1Ei5yc8o=;
-        b=X2FsplbRAjAhAPcujAVR6KUvdL48TDyK3uePojJMRogpHq/KWriJqJRDmCFFB1Lo15
-         Q+P+pImdT4ELUYc0LLmkS9bPDKA/X/qgkNVxRzapNtWVT8bLvovQUQDN3+Tv19pqIbOS
-         mmIH6jpXuT1H3IJ9+iA60/tjoRLJst6U353HVKf++j1H/mNWUaSfERt05hsJ1BFdscpV
-         fNtI0GwhNuPuVUrIIEKXCNRTz1VXT4E1fkZ7vpleXYD28al30Q1qKRBep1No2M7dRjZe
-         Y4cNH7DN/J7GLF7UCwqK+Ooue/jhygGeEkjzqe42ZiG5ugThXX+TMSF6dhe2jEzyrxqB
-         xyyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796491943; x=1797096743;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zxtGPsgQILOAkZF/F32p7MqGnP/cxCAXKwQ1Ei5yc8o=;
-        b=ZiciFh3Xgfz8JKyRsTeDtNQCv5XQthRG09KmQndl9O8tafEDJ4QVVYnedsHuDZtBcp
-         Qu+DdCw/qOfcXyQ8YqBRpPQlC9TDwLQkzBq95NNUoqHXIDWUspE8+6uoHrqPZEr/BbWq
-         4Y8DhGkwjcTX0ARwiRS7V6NwUOUFmMS/KLHLV7Lo/3zSRDNDThzWinfpGSz54iQ34Q+z
-         2C0GnJCTVhdWniSYczaDASsERSDpKv7mkIqq8jeHphdXuchLoSwroN3gdXo59FC1nCq4
-         7Ikxq6wAYj3P4ddcip7Wfhm0sICcBDqUopQXBOJUxUWkU8lBSSt9rLH4BlirP+MLft/c
-         OABQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPTn7z3gDlNLzcYYusLjHc7waywvoOLULED74SimGsLadxup1I2zEpmXDGV/+tMDlk8Z/itJaq23qc72o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMnCXQYcWUeKlZJ/dkyewZBIhOn3/4YTdZ9QtdODuydHV9J4Jm
-	WPlUy23+d2bhXJ1L1ItgqN37Zo9e2g8Ena4DlzGpctO1GPFt4U3aT2MbXvdRx0rSS8XKgedH+gs
-	jyVPGTLp375p6xnK1mZ41ym7fdMCnEQ==
-X-Received: from pjl15.prod.google.com ([2002:a17:90b:2f8f:b0:3b5:2f80:73c9])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:3d88:b0:3b4:1c0c:6863 with SMTP id 98e67ed59e1d1-3b5e046a36cmr4942185a91.0.1796491943071;
- Sat, 05 Dec 2026 09:32:23 -0800 (PST)
-Date: Sat,  5 Dec 2026 17:32:22 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXYvbvwp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBE9B1F00936;
+	Sat,  5 Dec 2026 17:32:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796492000;
+	bh=Oecp6/jpUTeRRBZEG9YX/z60NPi+q9gG4pSWvTKedvs=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=fXYvbvwpzjslsq5wKKSq8xGjcnToHyxcbkqEkf6d15ICtDsVFGkBk2JsloYBGj1ze
+	 5hrKhRTWsXjNYDovHUYHnvNZTjh+F3rp2zM7c3dkZkp5gtI69MntCi4bHE0f3RePGL
+	 eELqDFEV6uZObkkTUix4n3xK+e9M3TVfGrzsv0H5uOrm90waa7eaLMh6uuu5rpc/h7
+	 bBpnLklitmxiuLKu3+Eg6H7vp6h9NYVIRJ2yS35lEJwQjAEQvVYdMRrx1jIq9tLe+d
+	 8oRT8uKzAZkxDissWdDs3S9+twUKAubfus2QLgrZyr056J7pZVlvjp6iDm0aVjYVSN
+	 xuofh0TRLwIRQ==
+From: David Hildenbrand <david@kernel.org>
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>
+In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
+Message-Id: <179649197365.11916.14568773087527888048.b4-ty@b4>
+Date: Sat, 05 Dec 2026 18:32:53 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,63 +103,52 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261205173222.233754-1-zhenwenliang@google.com>
-Subject: [PATCH] umh: restore the full barrier in __usermodehelper_disable()
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: Luis Chamberlain <mcgrof@kernel.org>, linux-kernel@vger.kernel.org
-Cc: Oleg Nesterov <oleg@redhat.com>, "Rafael J. Wysocki" <rafael@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-__usermodehelper_disable() stores usermodehelper_disabled, then reads
-running_helpers; call_usermodehelper_exec() increments running_helpers,
-issues smp_mb__after_atomic(), then reads usermodehelper_disabled.
-up_write() is only a release, so on weakly ordered CPUs (not x86) the
-disable side can report that no helper is running while a helper is
-still queued afterwards. This has not been reproduced.
+On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
+> this is actually part 3. I didn't indicate part 2 properly, and it
+> caused confusion for people monitoring these fixes :)
+> 
+> So, here is another set of fixes for core MM that I will pick up once
+> reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
+> KSM things.
+> 
+> [...]
 
-The smp_mb() after the store, added by commit ccd4b65aef4b ("PM:
-prevent frozen user mode helpers from failing the freezing of tasks"),
-was lost when the store was moved under umhelper_sem. Restore it, and
-use WRITE_ONCE()/READ_ONCE() for the store and the lockless check.
+Applied, thanks!
 
-The problem was found, and this patch prepared, with the help of a
-formal analysis tool we are developing that uses AI assistance; I have
-reviewed the analysis and the patch.
+tree: mm/core.git
+branch: migrate-7.5.misc
 
-Fixes: b298d289c792 ("PM / Sleep: Fix freezer failures due to racy usermodehelper_is_disabled()")
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
----
-Compile-tested only (arm64, W=1). The barrier is only on the suspend,
-hibernate and shutdown path. The requirement was stated in the 2007
-review: https://lore.kernel.org/all/20070625104332.GA147@tv-sign.ru/
+Applied patches will appear soon in mm-next, followed by linux-next.
 
- kernel/umh.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
 
-diff --git a/kernel/umh.c b/kernel/umh.c
-index 512dc01..610ede7 100644
---- a/kernel/umh.c
-+++ b/kernel/umh.c
-@@ -296,8 +296,10 @@ int __usermodehelper_disable(enum umh_disable_depth depth)
- 		return -EINVAL;
- 
- 	down_write(&umhelper_sem);
--	usermodehelper_disabled = depth;
-+	WRITE_ONCE(usermodehelper_disabled, depth);
- 	up_write(&umhelper_sem);
-+	/* Pairs with smp_mb__after_atomic() in helper_lock() */
-+	smp_mb();
- 
- 	/*
- 	 * From now on call_usermodehelper_exec() won't start any new
-@@ -407,7 +409,7 @@ int call_usermodehelper_exec(struct subprocess_info *sub_info, int wait)
- 		return -EINVAL;
- 	}
- 	helper_lock();
--	if (usermodehelper_disabled) {
-+	if (READ_ONCE(usermodehelper_disabled)) {
- 		retval = -EBUSY;
- 		goto out;
- 	}
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[20/31] mm/migrate_device: don't collect secretmem pages
+        https://git.kernel.org/mm/core/c/46f27cc5
+[21/31] mm/migrate_device: mark folios leaving device memory dirty
+        https://git.kernel.org/mm/core/c/08beadf3
+[29/31] mm/migrate: fix KSM oddity by checking expected refcount without mappings
+        https://git.kernel.org/mm/core/c/c8d4e1b1
+[30/31] mm/migrate_device: don't collect KSM folios
+        https://git.kernel.org/mm/core/c/a65c121d
+[31/31] mm/migrate: use consistent folio locking logic
+        https://git.kernel.org/mm/core/c/d11ceab8
+
+-- 
+Cheers,
+
+David
+
