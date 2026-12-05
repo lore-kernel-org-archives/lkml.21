@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512865;
-	b=lMQeA4pIknKZEv1Vl8tP30qQH4rF7uYCue8oO8gzKw0BLEmSHvpysM++m/v/tN66lHUJ
-	 GoSVa/MWhsJfDsUds/xbd+/NWKhGHzd2R7LFarGKm77u8ihQ6jLnD5WjBhGWp2wZ3IQmv
-	 5lYPkjE4ZAV2bwrEbHHlYimhAP8KMNrxbNFZrbVVsRXuoxwC8D83GGYG8qwcxK1Tts0vQ
-	 +zgL78GCkCc/ulIDqs1SaOk2yHKfwX0wZjey3zcB44Zw/B/fW2dhzANGhlPYIX2JFXOnH
-	 B7fDXFftjAORdJoYfVOSFTgmyanjKFL8FthxUf5xTwd8B1F7KxSp81pI44PuTEhWCZQ==
+	t=1796512898;
+	b=SSPTNfHSw43ZaUet6Wnf/KK68FxhQCismnGzT3igpBUp4i+1/x4WuxyUc69QeeUtGFth
+	 LZoXI1oc6Lp2yWjaJKDPwbTjpF3ajocmggFQ24YSXZz/NzchhjEI0vN6oqud5BD+1qLJn
+	 msktMgCO5WaIdkDmQFLBFxKmhFQFlCUJPm3z4EPJzdgiprBEJdOCIi9m50o+qfyP2vklr
+	 rE+geJw/53wtjO90zAmWCC6/cOKPWUSJqwrwqO7tGLL7SWCdGBf9NkqdKlHTehHtBW42/
+	 v1fVEznoi0DjC5TYY36FLZtVWeq7BdHI5G8pajT8reM/0Eq7ZiJIsXpFdLOqsxAWQhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512865;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8+EwxPIuCAPwA6Y6veEeZLaUYsvwn5lQFGxIbT+JGMc=;
-	b=jfX/D1TUVrtDUn8tAMIciywUx00s9B3A3NSiVt02OPHbX+sY6VQrF4CuoZDQ0fIXIWTf
-	 rAVFSR3wIppGLkS4TrY07mSlCsJ4s7i1xxZ3IJgrcbtdtUd8NWZbBvvTRSXPY++D2DnKJ
-	 mUsTsUL/Gl3rR1cL6A8SB8WO+GlTZakvOUNKkKq5zeStZTjC6Ai2tLmA/x4vMcaTxw5Kp
-	 p+2hXxkRLdv5CkhhqI5Wrau2QXxyuQsSSG6kn7RJqXLPri2WMNFZkHNU2sQS6OAe5Supy
-	 Nj8YkfJ2dMFZ9xe2O/OL0O5U/a+dt9fh5nMGyvYUwMNbD5qtZMFjeXMuJpYaPHc3ONw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512898;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6NxvjbUfastBM5I/5KoZSW8HsGXWRLElv66CMeZV1hc=;
+	b=hHg/nc4XXmHVvpjKvs5M/xF3qLjmp5StJu43ww88F+0ng1m750q0T86QMqrbvdM6q47u
+	 LW5FpJWZLnsXSZy6hlpySKr/9eumzsG0pji2cbF+BM/2o4bziEcy9PEL3/rPIV5HBOaQ4
+	 t+y7OC5OuoQB67Vtbyi7a9Vw5gX4aozZBqEk74shTARr0Es48m3ShJ2ZfUHWZx0nOBf5O
+	 IR4LdYzxfjL2pPPWHuVkuuyJ0Cl8Q6dANGigFDwckuwPcGZ42ZIvwnZtgQGBNub1HqEhh
+	 xXiLoTyKqzRHs3iuIPeAuWm2m0AeIdY/nIEFf8tGof6zrpYe94cW2zxVKoNhgwdeZdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.cmu.edu;
-	spf=pass smtp.mailfrom=andrew.cmu.edu;
-	dkim=pass header.d=cs.cmu.edu header.i=@cs.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b=MGtovB50;
-	arc=none smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEGIa1Vi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5364606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:21:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5364606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.cmu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrew.cmu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 942EA606A31F;
+	Sat,  5 Dec 2026 23:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cs.cmu.edu header.i=@cs.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b=MGtovB50
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-921d18b2fdfso17472506d6.3
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 15:21:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cs.cmu.edu; s=google-2021; t=1796512861; x=1797117661; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8+EwxPIuCAPwA6Y6veEeZLaUYsvwn5lQFGxIbT+JGMc=;
-        b=MGtovB50HQJk/Pnh2tvrIwL8ImAJ6K2yospAf4WbccPPLtZwfvQiIBZkLUO4LPCFwH
-         Ts4uA1C1S+IfV5ihq+5ZHBHC1LZVy6fqSXuEggjpNGAhU4WLMXoJ/isLpNkg+1NhY8gc
-         bJOsUoQHsiph2jOpxpvn6E0g7VYQ44G7s1d6/Lmqx3Jg4C45miy0KWmYy12UM4lWuCTI
-         tkJpaShBnT2BU6JrfcWW1DOCIwBxiH7kkr5mnpXGZJ/69xsfxSnTHpQjwijY62nabCzU
-         QJd254U2GjUW5t5GESEKZ0IrWZZ+d6afuL0mY9eVKEs0Ob0urEHODz3OGRsUE1qH/M4y
-         9idQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512861; x=1797117661;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8+EwxPIuCAPwA6Y6veEeZLaUYsvwn5lQFGxIbT+JGMc=;
-        b=mCZkp7vUdXPISIVuaDTOZoU4P+0Rrr8L1YYlRYOwBio/VsaPvKyucUq0S+mF1NBtlM
-         sBbclp31F+tE/khdPB0U6OGZMqobkJDEp4aJ8toRnAGwBgBItdMhN+wlUfB0DCQp3eah
-         OIuBSA8ai93FF5HN0NxlG0/BG9FHdcbMp/77RmjDhGWqRXjjeQPpXnrr+OcOL/ahFcxQ
-         1MD3i0fPa3XIKd1tvD4Dg3epRPrPJhzRlAc/UWbX4rP3BOhogL1ZIIvhTtcSQSOIUczP
-         UTH86pLnrwzCZX764P3JFOy4eE+Ofyj68Vr6c4C4EpIMy5Qm+fTO93T//sn2+bJoQATF
-         rVFw==
-X-Forwarded-Encrypted: i=1; AL+hErH93nkVm7hqwmurGHUcySZJD0RMZ026vu+1V+D9y175QrgJmeP8ZDnR0GUeRb+XU6AtZzMg+AHxtKGawBA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+uRXN4mOidJkS3P6Da3Z4iOA3KoEb5FKJU6y8LlrlY3d7qpxR
-	SvsxzeobsL4R4r+iqyN5bSEhKKxjHgI/a8SuYtiW44gYn2VKnPyPKiN+vo+vEsT3dg==
-X-Gm-Gg: AZFdTZfFDdvUgmSXGlzWqNmjawfJKtErLpsoI5OXCc0peOkdUh6N8DugV+8x17ZBuYd
-	SZ0KI0HYtZuw5qRVPBwJbtiXqkhvBVD2STeNYnXOY8eMU6TSEG8MaEjLc0gXouPpz2UV7DcJmsQ
-	sZKKP8e6aa+mxhSYBK5ks4SennFWb4fV3Kq1KY9RGsXa1vu079SxtkgHpBTt0ItG6qwOpnR39zg
-	9QzRyp+4RIGxhc7N55jwRUOq4vl9LK7NzKKA1plPFBwiFYtQl5l6sScYoNKmyNi8LMJ9rYWp352
-	IRJsyctu11Spg8kfyC9FgGuwwqTJEFFkPx/2u3BSOUSgEX9vdl13Vn38JN1Q03XNQV2dCKkgh82
-	GHlQ3z2PVnipEJgpMpY0I2hMRcE71QnS4MivmjXNfkBuJdDHIIBq1sINppxuiGBsSvV6JCG8aIX
-	lwJ9FezF4Q/HdqJBL4lE3Ltah3f2NQb1pwhcEmz9ReGCra+XAAeZ9dJi4gjK3UPLAAj+2UyfSbF
-	6dzf9GKh+MKNNX2VUB+qifEsv1bqoxV4IkXDOFtZF2ZKQDXufaruh2Njnl9wKaeG+27pE/wE8k1
-	Er0bLDMDD51BDX3imSvk6PrebNj/gvFzwbovMKeZF1nhdG5gtX34lwdR+ktJ5UapWQXX5g==
-X-Received: by 2002:a05:6214:c47:b0:921:e107:72b with SMTP id 6a1803df08f44-921e268681dmr99356536d6.47.1796512861547;
-        Sat, 05 Dec 2026 15:21:01 -0800 (PST)
-Received: from cs.cmu.edu (tempest.elijah.cs.cmu.edu. [128.2.210.10])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a4e1fsm53615976d6.36.2026.12.05.15.21.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:21:01 -0800 (PST)
-Date: Sat, 5 Dec 2026 18:20:47 -0500
-From: Jan Harkes <jaharkes@cs.cmu.edu>
-To: Mar Dominguez <mar@talkjune.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] coda: check and serialize Venus replies
-Message-ID: <20261205232047.fpt2h26fsn4oamli@cs.cmu.edu>
-Mail-Followup-To: Mar Dominguez <mar@talkjune.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <4tunabGBgBhPxJPJjae4oObi5JWoQRidatkh@talkjune.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEGIa1Vi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B5851F00936;
+	Sat,  5 Dec 2026 23:21:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796512898;
+	bh=6NxvjbUfastBM5I/5KoZSW8HsGXWRLElv66CMeZV1hc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=fEGIa1ViQ6YYLPOs6+sQmf19U3oxLatXt940Oj/1UJ7kHeRC9LqgHQlCF5stqLeHP
+	 YsOVJu5DbYBwfkDn0SyoQ7pVaMswoZSCEnQUE1DsEW/MMfxrH+JLupNi53nJDcGXlc
+	 usbJnZTRcXpa0qbWscexWGSIL+YsPqZFpqvQraw+7BmbG38ETxeJ2UFvTtgN80X8p3
+	 PUgZiktuZF2B0rwOVsYFqMGpLk3u9g8BgGiFOSHQkND1cfBm9dirkLRSRUkJWEz4or
+	 p+a+/knZt2allVMTSMEhHtC9xyMCjPVc2Z9fEkjHPTfe9RwVY+/ZoPe+zqUGx++zYa
+	 mrj9KY9NMsiqw==
+Date: Sat, 5 Dec 2026 23:21:30 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Daniel Balint <dbalint@google.com>
+Cc: Lee Jones <lee@kernel.org>, Benson Leung <bleung@chromium.org>, Guenter
+ Roeck <groeck@chromium.org>, Gwendal Grignou <gwendal@chromium.org>,
+ mwojtas@google.com, linux-iio@vger.kernel.org,
+ chrome-platform@lists.linux.dev, mfd@lists.linux.dev,
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, Tzung-Bi Shih
+ <tzungbi@kernel.org>
+Subject: Re: [PATCH v3 0/2] Introduce cros_ec power monitoring
+Message-ID: <20261205232130.64a8889e@jic23-hlaptop>
+In-Reply-To: <20261130201635.3600292-1-dbalint@google.com>
+References: <20261130201635.3600292-1-dbalint@google.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,50 +63,229 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4tunabGBgBhPxJPJjae4oObi5JWoQRidatkh@talkjune.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 05, 2026 at 12:53:48AM -0500, Mar Dominguez wrote:
-> Three fixes for the Coda upcall path.
+On Mon, 30 Nov 2026 20:16:33 +0000
+Daniel Balint <dbalint@google.com> wrote:
+
+> This series adds the ChromeOS EC On-Device Power Monitoring
+> (cros_ec_pwrmon) driver to read onboard power-monitoring ADCs, such as
+> PAC194x, wired through the embedded controller (EC).
+
+This looks good to me, but I'm going to let it sit a while longer
+in case any of the cros_ec related folk have time to take a look.
+
+Added Tzung-Bi who has been reviewing some stuff for the
+iio/common/cros_ec_sensors/ folder recently and may want to take
+a look at this.
+
+
+Thanks,
+
+Jonathan
+
+
 > 
-> Patches 1 and 2 check the symlink target in venus_readlink() and the
-> pioctl output in venus_pioctl() against the size of the reply from
-> Venus, instead of using the offset and length in the reply as given.
+> Several ChromeOS platforms are equipped with onboard ADCs connected to
+> the EC via I2C. The driver interfaces with the EC via the existing
+> EC_CMD_PWRMON host command API and EC_MKBP_EVENT_PWRMON events to manage
+> ADC accumulation and expose per-rail accumulated energy through IIO
+> energy channels and a triggered buffer. The driver is only loaded when
+> EC_FEATURE_PWRMON is advertised by the EC.
+> 
+> This is a borderline case between IIO and hwmon. IIO is used rather than
+> hwmon [1] because userspace queries all rails (up to 64) together as a
+> coherent frame -- for example, to compare per-rail drain contributions
+> across device-state transitions (such as screen on/off triggering a
+> snapshot) and to correlate fine-grained ODPM frames with other
+> timestamped system diagnostics for off-device per-process, per-rail
+> energy attribution, where relative deltas across channels are as
+> important as absolute values. Since a single EC latch and MKBP delivery
+> takes non-trivial bus time, latching per sysfs read across 64 files
+> would introduce significant inter-channel skid and redundant EC work.
+> While driver-side caching in hwmon could avoid per-read latching, hwmon
+> has neither an on-demand trigger ABI to force a fresh latch nor a
+> timestamp ABI to report the actual latch time (or expose whether a read
+> hit cached data or crossed a mid-sweep cache expiry), making IIO's
+> explicit trigger, latch timestamp, and single buffer read a cleaner fit.
+> 
+> Reference to detailed v1 discussion:
+> [1] https://lore.kernel.org/linux-iio/20261120091022.1459658-1-dbalint@google.com/
+> 
+> Changes in v3:
+> - Used IIO_DECLARE_BUFFER_WITH_TS() for the scan buffer in
+>   struct cros_ec_pwrmon_state.
+> - Replaced scoped_guard() with guard() in cros_ec_pwrmon_notify().
+> - Switched devm_kcalloc() allocations to devm_kzalloc_objs().
+> - Re-initialized struct ec_params_pwrmon and initialized
+>   struct iio_chan_spec entries with compound literals in probe().
+> 
+> Changes in v2:
+> - Dropped v1 patch 1/3 ("platform/chrome: cros_ec: fix alignment of
+>   ec_params_pwrmon"), already applied to chrome-platform/for-next
+>   (346739bcdf65).
+> - Replaced custom multi-value energy_value sysfs attribute and its ABI
+>   doc with standard buffer-only IIO_ENERGY channels (.read_label, scale)
+>   and an IIO triggered buffer with IIO_CHAN_SOFT_TIMESTAMP
+>   (CLOCK_BOOTTIME); selected IIO_BUFFER and IIO_TRIGGERED_BUFFER in
+>   Kconfig.
+> - Replaced wait_queue_head_t with struct completion.
+> - Grouped per-channel state into struct cros_ec_pwrmon_chan, and used
+>   aligned_u64 scan buffer.
+> - Switched EC host commands from legacy cros_ec_cmd_xfer_status() to
+>   cros_ec_cmd(), which manages msg buffers and cleanup automatically.
+> - Dropped redundant st->ec and st->msg fields, used local params/resp
+>   variables instead of casts.
+> - Added an event_size check in the MKBP notifier.
+> - Fixed signed/unsigned energy integration and channel counting for
+>   duplicate/out-of-range MKBP events; returned -EINVAL for missing
+>   channel labels.
+> - Switched probe error paths to dev_err_probe(), clamped channel count
+>   with min(), hardcoded indio_dev->name to "cros-ec-pwrmon", switched to
+>   devm_blocking_notifier_chain_register(), dropped direct
+>   <linux/mod_devicetable.h> include, and used named initializer with
+>   "{ }" sentinel in cros_ec_pwrmon_id[].
+> - Capitalized "Load" in the mfd patch subject.
+> 
+> Daniel Balint (2):
+>   iio: adc: add cros_ec_pwrmon driver
+>   mfd: cros_ec: Load cros_ec_pwrmon on supported ECs
+> 
+>  MAINTAINERS                      |   7 +
+>  drivers/iio/adc/Kconfig          |  13 ++
+>  drivers/iio/adc/Makefile         |   1 +
+>  drivers/iio/adc/cros_ec_pwrmon.c | 377 +++++++++++++++++++++++++++++++
+>  drivers/mfd/cros_ec_dev.c        |   9 +
+>  5 files changed, 407 insertions(+)
+>  create mode 100644 drivers/iio/adc/cros_ec_pwrmon.c
+> 
+> Interdiff against v2:
+> diff --git a/drivers/iio/adc/cros_ec_pwrmon.c b/drivers/iio/adc/cros_ec_pwrmon.c
+> index 685a713dfee2..a477b1790394 100644
+> --- a/drivers/iio/adc/cros_ec_pwrmon.c
+> +++ b/drivers/iio/adc/cros_ec_pwrmon.c
+> @@ -53,8 +53,7 @@ struct cros_ec_pwrmon_state {
+>  	unsigned int results_received;
+>  	bool collecting;
+>  	u64 last_time_ms;
+> -	/* Buffer for enabled channel energies plus 64-bit soft timestamp */
+> -	aligned_u64 scan[PWRMON_MAX_CHANNELS + 1];
+> +	IIO_DECLARE_BUFFER_WITH_TS(u64, scan, PWRMON_MAX_CHANNELS);
+>  };
+>  
+>  /*
+> @@ -79,17 +78,17 @@ static int cros_ec_pwrmon_notify(struct notifier_block *nb,
+>  	ch = cros_ec->event_data.data.pwrmon_data.channel_id;
+>  	val = get_unaligned_le64(&cros_ec->event_data.data.pwrmon_data.value);
+>  
+> -	scoped_guard(spinlock, &st->event_lock) {
+> -		if (!st->collecting)
+> -			return NOTIFY_OK;
+> -
+> -		if (ch < st->num_channels && !st->chans[ch].valid) {
+> -			st->chans[ch].latched_power = val;
+> -			st->chans[ch].valid = true;
+> -			st->results_received++;
+> -			if (st->results_received == st->num_channels)
+> -				complete(&st->comp);
+> -		}
+> +	guard(spinlock)(&st->event_lock);
+> +
+> +	if (!st->collecting)
+> +		return NOTIFY_OK;
+> +
+> +	if (ch < st->num_channels && !st->chans[ch].valid) {
+> +		st->chans[ch].latched_power = val;
+> +		st->chans[ch].valid = true;
+> +		st->results_received++;
+> +		if (st->results_received == st->num_channels)
+> +			complete(&st->comp);
+>  	}
+>  
+>  	return NOTIFY_OK;
+> @@ -242,7 +241,7 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
+>  	struct device *dev = &pdev->dev;
+>  	struct cros_ec_dev *ec_dev = dev_get_drvdata(dev->parent);
+>  	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
+> -	struct ec_params_pwrmon params = {};
+> +	struct ec_params_pwrmon params;
+>  	struct ec_response_pwrmon resp;
+>  	struct cros_ec_pwrmon_state *st;
+>  	struct iio_chan_spec *iio_chans;
+> @@ -265,7 +264,9 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
+>  		return ret;
+>  
+>  	/* Start power accumulators */
+> -	params.cmd = EC_PWRMON_START;
+> +	params = (struct ec_params_pwrmon) {
+> +		.cmd = EC_PWRMON_START,
+> +	};
+>  	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
+>  			  &params, sizeof(params), NULL, 0);
+>  	if (ret < 0)
+> @@ -277,7 +278,9 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
+>  		return ret;
+>  
+>  	/* Get Channel Count */
+> -	params.cmd = EC_PWRMON_GET_CHANNEL_COUNT;
+> +	params = (struct ec_params_pwrmon) {
+> +		.cmd = EC_PWRMON_GET_CHANNEL_COUNT,
+> +	};
+>  	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
+>  			  &params, sizeof(params), &resp, sizeof(resp));
+>  	if (ret < 0)
+> @@ -287,30 +290,34 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
+>  	if (!st->num_channels)
+>  		return dev_err_probe(dev, -ENODEV, "No power monitor channels\n");
+>  
+> -	st->chans = devm_kcalloc(dev, st->num_channels, sizeof(*st->chans),
+> -				 GFP_KERNEL);
+> +	st->chans = devm_kzalloc_objs(dev, *st->chans, st->num_channels);
+>  	if (!st->chans)
+>  		return -ENOMEM;
+>  
+> -	iio_chans = devm_kcalloc(dev, st->num_channels + 1, sizeof(*iio_chans),
+> -				 GFP_KERNEL);
+> +	iio_chans = devm_kzalloc_objs(dev, *iio_chans, st->num_channels + 1);
+>  	if (!iio_chans)
+>  		return -ENOMEM;
+>  
+>  	/* Get Dump Info (Names) */
+>  	for (unsigned int i = 0; i < st->num_channels; i++) {
+> -		iio_chans[i].type = IIO_ENERGY;
+> -		iio_chans[i].indexed = 1;
+> -		iio_chans[i].channel = i;
+> -		iio_chans[i].info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE);
+> -		iio_chans[i].scan_index = i;
+> -		iio_chans[i].scan_type.sign = 'u';
+> -		iio_chans[i].scan_type.realbits = 64;
+> -		iio_chans[i].scan_type.storagebits = 64;
+> -		iio_chans[i].scan_type.endianness = IIO_CPU;
+> -
+> -		params.cmd = EC_PWRMON_DUMP_INFO;
+> -		params.channel_id = i;
+> +		iio_chans[i] = (struct iio_chan_spec) {
+> +			.type = IIO_ENERGY,
+> +			.indexed = 1,
+> +			.channel = i,
+> +			.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),
+> +			.scan_index = i,
+> +			.scan_type = {
+> +				.sign = 'u',
+> +				.realbits = 64,
+> +				.storagebits = 64,
+> +				.endianness = IIO_CPU,
+> +			},
+> +		};
+> +
+> +		params = (struct ec_params_pwrmon) {
+> +			.cmd = EC_PWRMON_DUMP_INFO,
+> +			.channel_id = i,
+> +		};
+>  		ret = cros_ec_cmd(cros_ec, 0,
+>  				  EC_CMD_PWRMON + ec_dev->cmd_offset,
+>  				  &params, sizeof(params), &resp, sizeof(resp));
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 
-These sanitize fields in the reply that Venus, our userspace cache manager
-wrote: readlink's count/data and pioctl's len/data. In Coda, Venus is part of
-the trusted computing base, it already controls the reply contents and can do
-far more damage through the filesystem semantics than by handing the kernel a
-bad offset. So these are not security fixes; at best they are robustness checks
-against a buggy or short reply from Venus.
-
-The checks themselves look reasonable. But they are not stable/security fixes.
-Please reframe them as defensive hardening against a malfunctioning Venus and
-drop the security and stable-backport language.
-
-> Patch 3 makes coda_psdev_write() hold vc_mutex until the reply has been
-> copied, the request is marked done and the waiter has been woken, as
-> coda_psdev_read() already does.  Until now a waiter that was interrupted
-> by a signal, or that timed out, in that window unlinked and freed the
-> request while coda_psdev_write() was still using it.
-
-This is a genuine bug, but your description has some inaccuracies, the
-one-second timeout is not the trigger and when CODA_REQ_WRITE is set the
-waiter's flag check breaks out, so there is no free window there.
-
-The real trigger is a signal that is handled after the request is unlinked but
-before CODA_REQ_WRITE is set. It triggers an oops on a second list_del and an
-UAF happens when CONFIG_DEBUG_LIST and BUG_ON_DATA_CORRUPTION=n are both set.
-
-Your patch 3 closes that window by extending the vc_mutex across fget and
-copy_from_user. Putting copy_from_user under vc_mutex adds a new lockdep false
-positive wrt. mmap_lock, but we already have a similar one like that in
-coda_psdev_read with copy_to_user.
-
-It does introduce a new lockdep false positive between vc_mutex and mmap_lock,
-but I looked into that and both are in different mm address spaces as long as
-our userspace cache manager doesn't try to recurse onto itself by opening files
-in /coda, which we obviously avoid doing.
-
-Jan
