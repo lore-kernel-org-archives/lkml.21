@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796500307;
-	b=f2w600asWv2wbwgCievs+dD5cFnfG9ySn4jKLAgxxebqVEDyusOVlYV/4kn94focenjM
-	 EteZmvlKQTqNgJy5vn6c+9wSbqDKUrDdGSXbcE3NsnyNgcsc2gFFga5GWENzPCNT8Nnq/
-	 F+uLghd0Ikil3fWwzDNXKZUK/CRH9gVwi/AYp0uSZufcFLdMipTutGWy6f34kaGq0yYcV
-	 xh9xnash2JT3ewIkb8L/tk6dYtLgdckwmm+S+2ETF5G2RpdDmZSU9XFONyeD7eVfLzWQb
-	 tvFAuVt0+gBQrYl+wqyNvnJUXBPxvzMZ42erutZJwUzSNStoNXYNdOTfC5X5X4iHMSA==
+	b=EkIT2s2Sre/wX/T6lr3kMV5Itg3BJtKcqnKtngD0t0c4YodK8UzcuDeBzhVrBF6e46KN
+	 ku4gVUXGfnoQlYPYdATfVm7sbFLbTCAL9tUQquCYKNNrb1mcnJ3EhjVMd4lUnTzTUwOQZ
+	 Anv/lTrKb49WbL+WTWEUL6i6+sqPyj6/zY/Ps/ZOOsR2q5BeWWxvLhnpVjKFsrKGeTWZ/
+	 MwcA0IWhIq3sDIBcya57vD8Wqt/hsNZ+aaA/l9Vr8FY+cG8uJbI6bSRW5B6q5djgR5+ua
+	 yujraY7L3X3h7MTKLYjk/eqCHzaE1emFDOGEAwAV6FojBIw/AdKCy16Tj8AIpgPCGFw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796500307;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=zQUlXxcAqDQ1Mz+/p1HRCKo7e2/9MSpZZfm2YgPlBxg=;
-	b=ZOlS2/l2+ki0ezzJWuxyZutLjQ8WqrURLynZeDiryZrh0+Xqzd3PdI0HElU7hzpjgiWx
-	 uBGAEBNeKyGZT1GTAy6cw+zUq3pnLn+Dz3yzQ9zIKgp3xv682RX3lc2Kdk/QDgT117n0h
-	 vnBjpsL8PHWRJ0kgEPRriXwf7TXZ67NeH5UkHcGne4ExHBv62/5Dz9Wnwp4b4d5VmXJZD
-	 Tb5y9y6a5YTJCn4PF6PReSaQfLl66mWE2Ge8NNlrkiu+VT8Zs8fqLDBHQbWI+iWUWquCZ
-	 Xk8sxYnxukc0UbSi79BLpwIpJ22rG4ezPK4+sAEOgDrbawYdk9RMMF6j5sZzVwHXi7w==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bs/Fh7oCKP8sh5SQTBnON+61pPlxJkgKobmb94FRxMM=;
+	b=x4BK0IYB/qVrnCBGXjM+1qHf6Wm8v9kHe1eftRXvIok0t6mMDnuf7hYI1SI0KWvnNbUH
+	 JOAO1PiwCCLNL1dcqGegA6rg3R54SDz3AxhNiCGSt/q3t7a5hbgXyZUBAkOAC1dKMrHjA
+	 0SIq5szpFQdGZWY+/ZDXOohcJqIZ34BXLs0Z+XwEq3OiW9u8nWSTJFJcmIyt625YPGa8B
+	 qK6x6LqKyzUNrerqHl3+hz6+4XRJh2mvNJNW7Ahhe0Iil0PC0Fryaawh5/rGFx+Hg4ZSy
+	 TKdYwD6xhwh1O7ioIrUImoiOhVFSeIIH+PhpJ7+B3SBwmohm8xxEkvqTZj1rMZiE/tA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7FZwUKv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Iu7j0Y5/";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C6A8606A322;
-	Sat,  5 Dec 2026 19:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544F0606A332;
+	Sat,  5 Dec 2026 19:51:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7FZwUKv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iu7j0Y5/
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796500306;
-	b=Uu0qRnO+Wm8fmwEQMW+mguwvWQb+q2Dpb1136mx+pEa7Fhmc8YUv/q24zEMVte2J9IJb
-	 HiY42itBbu4MjpBAdk0rHmpXJVWTXl+YO0A7iqjFx81vfc8YMR89abizPdjVYxgnfM4u9
-	 V5HO7b1NnRwG2uqpv2RILAqRVPbyG7F5QVqpOWKXY8c6VJcP6mTqfcRmJxtdYC6pyE9To
-	 U00F5qV8XEpJ4d1knVuQ87cxNMY2JSyElmWOHRdaiKnBLxeq951/6/en5ivFkFGwFQ88k
-	 JDJvulKjHABYfpzAorLol664kV7Cgdt9dnj/tZ+bIch5xyiPthFYBumTQNxsnOKxkLg==
+	t=1796500307;
+	b=K6IV9rSjb4v65Xnx6/DZjGL2V+ToSnlC0+Y6GaRUkZzyPtl9Ec3wNxdnJVmfXdRg56JD
+	 lESCbQuGiYQh7iPcrWsnwHDPz1SaWWTx+Ahjgoev7npHCmMhMD03shyzk+KmGITbKY3U9
+	 +pY9Nsf3RrN3MEcNmCHyhQFoaMLSYkYT15tJCfzgjXfQi4lgAilowHmNratsYt1R4aPo0
+	 9nj2bjCsD0MWH6/ZBjs2hunAsmsG/hJ9xFwp4YmGGDj1MQJW3dF+xTtHXaVoLsD6Jo1s4
+	 aSkVzb5OoyQA/Bcf5c6cOsBk6lw9LFYNce3U5mhIkAmSJA+dBpcKLPxQhfhJGcG+mrg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796500306;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=zQUlXxcAqDQ1Mz+/p1HRCKo7e2/9MSpZZfm2YgPlBxg=;
-	b=K9rPFr5J7eRM6dFR5dBgxIGu+q/emb4SYnVC0ji313ucIm+2apPsEca9cad4+NSJZJ5X
-	 daYq3xI89FwytbvEekzt6d025MvuYMhDkcnk/I93LO+fCcZL2rfddDXblaPGUy3kK4Nd+
-	 R2DAgcWlhAST5IOm+YGtmPwWfAGyGR0ouWPhgrNWwSu13bm12EpjpePIfVNQtxzTj71Ce
-	 1CsKBcLp42+ySZSLowC82jEwmv6yGcGwv5UnrkW+t9Qq5OEaLLhWJUtDuJ8pzH6NFggQ6
-	 kQL4TbYxfARH+oZ7MHRP+n9LezZQIefeG3qhZ3zYsr447EtHVdQSGtXWkCkbBm7YXQQ==
+	c=relaxed/relaxed; t=1796500307;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bs/Fh7oCKP8sh5SQTBnON+61pPlxJkgKobmb94FRxMM=;
+	b=HRhiIqoAxSLB1sHM3DIZRnvAQhQUBsKrQv+tIY9CxTE732fvcNOJ1IFKnVaETeft6kjd
+	 HB2FS1EjOJPs8zr35v8J0MDbywhShN/4Gye5GEUlUClsiT/4IKDWfumWNKX1L+w0p0jap
+	 HuQupro9CnnFUY1unj3/qlzjp6vAYugIaCAsloIwadKxQo4bnaWVK/mjnQd1XpiO3yGqb
+	 07h4fKfw4I/GJ9HWCPv3/o94wzny+M09PeF2ivi3pZrOj5lFAq1KDfwCe/Q6rURztmzr2
+	 OgzYGrYkLMhnm2aJ//uN6kmrZu1Vv7MXZvmYN0CWcfWf2g+0OAdzqzhI9saXfzxSBwQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 648B21F00A10;
-	Sat,  5 Dec 2026 19:51:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 171C21F00A14;
+	Sat,  5 Dec 2026 19:51:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796500306;
-	bh=zQUlXxcAqDQ1Mz+/p1HRCKo7e2/9MSpZZfm2YgPlBxg=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Y7FZwUKvFOY3i9aQZAGGDkoEbrYx8e14YeP6CDZ+evbi26RGtAYxCIJTPQls6YAgh
-	 NREf1iZekLnHBCWz0AKszhu/M3vneG8Utu+qe2ATe5l2/Jx0IM3TC3UCK8JL4DDkkg
-	 LncJTws7n/XdqbcKdf/+4oIjI4Zhd8LnjhWJrzTQmqWqnOxwvXTz0ShuL1jfx5tSQW
-	 DFeDY8JzWTb9u8D8QrgxH1hd88M41Urhc/EgtH7flKzCT2a6tMpPHmqLpIiy1ZLMYY
-	 0Dq39NZHPw5aE6vBRQLIoFLMMPaH7LKTICp2tWlO5HmSy7LHIGr6FEoJoq/mSNwPly
-	 LPC3Asmr7GSTg==
+	s=k20260515; t=1796500307;
+	bh=bs/Fh7oCKP8sh5SQTBnON+61pPlxJkgKobmb94FRxMM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Iu7j0Y5/F0lK83NELyVDHvWLhnGn2OyEMhi6aGDnJ0B0OmcLYUcBMlIP2oKQVqt5h
+	 XdsY/3IGtUrnfLgdM7qmACd21AaPNM0EhMdDACSJQSh/vNKT6l9mv47iB50hWiXlOS
+	 8sWuILJTLg7bRcgNUb9OxjP3E+yndDkaN7AVEve+PmwrZ3cqE2EzQeiNXOLSUjtsuk
+	 X+cQ9sODe1t0LB7VCj8uBQSF9ChdHU+nTYRSyoQqnr25Hg0IFSzs/CPYG/ZzOtOonT
+	 oi39/IBxQYtxl1SVffPaTo3LsTlifcaBhMpWAHJHYgrmewQusGY4S6aJec/i2WCbHI
+	 0wz7uCiq2Fquw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B54DF5046C;
-	Sat,  5 Dec 2026 19:51:44 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 97A9650474;
+	Sat,  5 Dec 2026 19:51:45 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH v4 0/3] ARM: dts: cortina: Enable CS7542 Almond+
+Date: Sat, 05 Dec 2026 22:51:46 +0300
+Subject: [PATCH v4 3/3] ARM: multi_v7_defconfig: Enable CS7542 board
  peripherals
-Date: Sat, 05 Dec 2026 22:51:43 +0300
-Message-Id: <20261205-b4-cs7542-peripherals-dts-v4-0-f4e93d42533a@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,26 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/41VXY8bNwz8Kwc/dwt+SJR0KIr+j6IPJCXltsmdL
- 7bjJAjy30vf5YrzoknzYBtr7IzIGQ71ZXcch3Ucd7c3X3aHcV6P6/4hHtIvNzu/04c3Y1l7PO8
- ISBCJF0uLH0tOtDwG8vFuHPTdcemn+Ewl0Owl1bkL/ONhzPXTE/effz0/Hz/Y38NPF8JvbxzG+
- w9x6On5tZ3pcSy+v79fT7c3JtqmcvKRsBY3aZ0916rJbE5n9JG7PR92P45Hfar29ua3b8XSS7G
- fPi3ntsCC09EaWIdW/nhzr+u7X+Os37+Hhxfw+nDy5ZyDYZKNkj2PVvz/GbC9MLx5XPfLWYKBi
- 46uoPHdf6KGfxtYKUqoQdChAliTUqv8BAEuerhfTh/78rGfLjLgUhFrh1R99vFTJbww+Lu9v10
- e9qd1ruOwnDHIhBpzLqCDtpo+6snvnqiozEEZcjbXbuw8zatdWpjhIk0rDfvkeo3SIc2yu8pMA
- qkVYgCtLSFad4Wh2NRyuUbl3D1NHC3crpkTeEpEiStRnhlmn8JSWrtGicw4aBTSOltGdRgDK6U
- Go9WcWCc163WDKtNGS5BJ8pjccbhQqJswaxIHENTZi2/6gjIqZLj89DzAsYOMDDHsc0Rhs3VBM
- 86bvhiQIwIhySyikiHGMA5BE7aJIJzGhWGDGlXmUGhUS1OJYkeZ0Go38c5J1DPmyhsNUxuaSht
- SzfuMuJVGo8QwMRiRW3OnzmXT17gIVAoJV+99SCFIM9RrErOWmaDQrFPSNYoFSLWicEjOIXpvD
- OTEbppbT5WHtl7xGoUFuUQbFTtjgh7v1KirQiwH9aZKpFEgbCrU8MjcYoak9gLQay1ZGs8wMWa
- sS89Kz379dxRio7x3rW8jD/vFPp/GchekEYb1YT09J8IlJaAc62rqdxMRHQ1vpTEpOmvyhF27p
- EgRS+rcwrhK6JuuLTYsixABQzWsksKS2CWTNHNoiIAzxn0zb5rDO8hGZjWlWKAjtFNCtRLbVbV
- 5j4mVa5RBZZBc0WYk6qJMxMAgTCoZIf6SEiblzZSKT0OfAqXPSbnE1EVek3MEmWprl0VhRXWDi
- ohHNBvHSsLBfRL2kixTHj6jYBrZIRe7RtXey6QuuUG8F/zdwVzEcswSxoJLHMQdd5fb5249nva
- Hz08X3RmfLptvppYf3GlhKCzFB6VQjoxfGfrEeqbXTPVHTBRMsWKssaqXMrdM/IqJ4UdMfLmIW
- ldkLBGy+prp69ev/wB8i/gL1AcAAA==
-X-Change-ID: 20261123-b4-cs7542-peripherals-dts-dfa20a5c748f
+Message-Id: <20261205-b4-cs7542-peripherals-dts-v4-3-f4e93d42533a@gmail.com>
+References: <20261205-b4-cs7542-peripherals-dts-v4-0-f4e93d42533a@gmail.com>
+In-Reply-To: <20261205-b4-cs7542-peripherals-dts-v4-0-f4e93d42533a@gmail.com>
 To: Russell King <linux@armlinux.org.uk>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>, 
@@ -113,148 +95,159 @@ To: Russell King <linux@armlinux.org.uk>, Rob Herring <robh@kernel.org>,
 Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Fil Dunsky <filipp.dunsky@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796500303; l=7347;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796500303; l=3976;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=OrL5gMNa2DWW5/ZJ3VkXoF+AP903jk014MrRkgBKhEE=;
- b=b9VbkXBOUh87jx/jpcQCjILAMkg6a7qlHCcklLz0ljaoH4ORMs5etutKDzCdfbIZ4idmRmT5i
- 1JCSL93DnckD/qxh7ZxNM5ez/+uszUKz9TiqmudbdaRmv4o/Kjuga2c
+ bh=mxj9muRIP4Lga/taMpqB9MgK240wXLSu0FeElG/4A4o=;
+ b=Es2ZNzb68wF+uCvI7dIt9L2+4kJbjZZULSfpLpepY2qD5l/FtNP2BlcZnNxHvF0cHKFEkWtCD
+ EtQ2ngSvDdwCR4f3kSHFnWpAxkJVAtyez6OSIVmw0cuMqX9GM1+bJ7B
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Describe the CS7542 controllers in cs7542.dtsi and the Almond+ wiring in
-cs7542-securifi-almondplus.dts. Enable the peripheral drivers in
-multi_v7_defconfig. Platform v9 supplies the minimal bootable SoC and board
-descriptions; this series completes them using the subsystem bindings.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Use the global syscon for clocks and seven independent network-engine
-resets. Describe all three PCIe Root Ports, with one owner for GPIO92
-shared by the Wi-Fi endpoints. Put endpoint addresses and factory NVMEM
-cells on the actual PCI children. Both QCA8337 CPU links use rgmii-id,
-matching the tested board wiring. The MDIO input is the APB clock, as
-confirmed by a differentiating clock-domain measurement on Almond+.
-
-The NAND node describes the AXI clock, interrupt, data aperture and
-separate flash reset from the vendor resources and posted NAND v5 binding.
-The NAND driver has passed the recorded Almond+ checks; that is driver
-evidence, not execution of this publication commit. The board properties
-follow the tested OpenWrt integration.
-
-Validation: the final sources pass unsuppressed preprocessing/dtc and
-complete board schema validation. Reset/clock specifiers, PCIe addresses,
-shared PERST ownership and NVMEM cells were checked explicitly. The final
-dependency stack is checked with b4 against the base commit below.
-Earlier combined revisions passed full native ARM builds and RAM tests;
-no new hardware result is claimed for these DT-only changes.
-
-Clock/reset/pinctrl v6, MDIO v4, Ethernet v4, NAND v5 and PCIe v4 are now
-posted. Prerequisites select their published code and binding patches;
-independent MAINTAINERS-only additions are not needed by this DTS stack.
-The bindings and drivers can proceed through their subsystem trees, with
-this board series following once those dependencies are available.
-No offload-specific overrides or personal LCD package are included.
+Build the shared providers and boot-critical storage, watchdog and
+network support for Almond+. Enable the QCA8337 switch driver and U-Boot
+environment NVMEM layout needed for its factory MAC addresses. Existing
+generic ath9k/ath10k and xHCI support supplies the PCIe endpoint
+drivers.
 
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Changes in v4:
-- Refresh the PCIe host dependency to the published v4 driver.
-- Drop the deprecated NAND ECC mode property. The existing on-host
-  Hamming-256 format comes from the NAND core and Cortina driver.
-- Link to v3: https://lore.kernel.org/r/20261130-b4-cs7542-peripherals-dts-v3-0-f9da13176728@gmail.com
+ arch/arm/configs/multi_v7_defconfig | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Changes in v3:
-- Use the published v6 global-control bindings and reset provider.
-  The symbolic DTS reset references are unchanged.
-- Clock/reset/pinctrl v6: https://lore.kernel.org/all/20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com/
-- Link to v2: https://patch.msgid.link/20261128-b4-cs7542-peripherals-dts-v2-0-ccab93aac77f@gmail.com
+diff --git a/arch/arm/configs/multi_v7_defconfig b/arch/arm/configs/multi_v7_defconfig
+index 23f1443599..dde9393bad 100644
+--- a/arch/arm/configs/multi_v7_defconfig
++++ b/arch/arm/configs/multi_v7_defconfig
+@@ -177,6 +177,7 @@ CONFIG_NFC_S3FWRN5_I2C=m
+ CONFIG_PCIEPORTBUS=y
+ CONFIG_PCI_MVEBU=y
+ CONFIG_PCI_TEGRA=y
++CONFIG_PCIE_CS7542=y
+ CONFIG_PCIE_RCAR_HOST=y
+ CONFIG_PCI_RCAR_GEN2=y
+ CONFIG_PCI_LAYERSCAPE=y
+@@ -203,6 +204,7 @@ CONFIG_MTD_CFI_INTELEXT=y
+ CONFIG_MTD_PHYSMAP=y
+ CONFIG_MTD_PHYSMAP_OF=y
+ CONFIG_MTD_RAW_NAND=y
++CONFIG_MTD_NAND_CS752X=y
+ CONFIG_MTD_NAND_DENALI_DT=y
+ CONFIG_MTD_NAND_OMAP2=y
+ CONFIG_MTD_NAND_OMAP_BCH=y
+@@ -252,12 +254,14 @@ CONFIG_B53_SPI_DRIVER=m
+ CONFIG_B53_MDIO_DRIVER=m
+ CONFIG_B53_MMAP_DRIVER=m
+ CONFIG_NET_DSA_BCM_SF2=m
++CONFIG_NET_DSA_QCA8K=m
+ CONFIG_NET_DSA_RZN1_A5PSW=m
+ CONFIG_SUN4I_EMAC=y
+ CONFIG_SPI_AX88796C=m
+ CONFIG_BCMGENET=m
+ CONFIG_BGMAC_BCMA=y
+ CONFIG_SYSTEMPORT=m
++CONFIG_CS7542_ETHERNET=y
+ CONFIG_MACB=y
+ CONFIG_NET_CALXEDA_XGMAC=y
+ CONFIG_FTGMAC100=m
+@@ -300,6 +304,7 @@ CONFIG_CAN_C_CAN=m
+ CONFIG_CAN_C_CAN_PLATFORM=m
+ CONFIG_CAN_RCAR=m
+ CONFIG_CAN_MCP251X=y
++CONFIG_MDIO_CS75XX=y
+ CONFIG_MDIO_MSCC_MIIM=m
+ CONFIG_USB_PEGASUS=y
+ CONFIG_USB_RTL8152=m
+@@ -409,6 +414,7 @@ CONFIG_VIRTIO_CONSOLE=y
+ CONFIG_ASPEED_KCS_IPMI_BMC=m
+ CONFIG_ASPEED_BT_IPMI_BMC=m
+ CONFIG_HW_RANDOM=y
++CONFIG_HW_RANDOM_CS75XX=y
+ CONFIG_HW_RANDOM_ST=y
+ CONFIG_HW_RANDOM_QCOM=m
+ CONFIG_TCG_TPM=m
+@@ -423,6 +429,7 @@ CONFIG_I2C_ASPEED=m
+ CONFIG_I2C_AT91=m
+ CONFIG_I2C_BCM2835=y
+ CONFIG_I2C_CADENCE=y
++CONFIG_I2C_CS75XX=y
+ CONFIG_I2C_DAVINCI=y
+ CONFIG_I2C_DESIGNWARE_CORE=y
+ CONFIG_I2C_DIGICOLOR=m
+@@ -480,6 +487,7 @@ CONFIG_SPI_XILINX=y
+ CONFIG_SPI_SPIDEV=y
+ CONFIG_SPMI=y
+ CONFIG_PINCTRL_AS3722=y
++CONFIG_PINCTRL_CS7542=y
+ CONFIG_PINCTRL_MCP23S08=m
+ CONFIG_PINCTRL_MICROCHIP_SGPIO=y
+ CONFIG_PINCTRL_OCELOT=y
+@@ -492,6 +500,7 @@ CONFIG_PINCTRL_QCOM_SSBI_PMIC=y
+ CONFIG_PINCTRL_RZA2=y
+ CONFIG_PINCTRL_RZN1=y
+ CONFIG_GPIO_ASPEED_SGPIO=y
++CONFIG_GPIO_CS75XX=y
+ CONFIG_GPIO_DAVINCI=y
+ CONFIG_GPIO_DWAPB=y
+ CONFIG_GPIO_EM=y
+@@ -568,6 +577,7 @@ CONFIG_UNIPHIER_THERMAL=y
+ CONFIG_DA9063_WATCHDOG=m
+ CONFIG_XILINX_WATCHDOG=y
+ CONFIG_ARM_SP805_WATCHDOG=y
++CONFIG_ARM_TWD_WATCHDOG=y
+ CONFIG_AT91SAM9X_WATCHDOG=y
+ CONFIG_SAMA5D4_WATCHDOG=y
+ CONFIG_S3C2410_WATCHDOG=m
+@@ -1018,6 +1028,7 @@ CONFIG_EDAC_HIGHBANK_L2=y
+ CONFIG_RTC_CLASS=y
+ CONFIG_RTC_DRV_AC100=y
+ CONFIG_RTC_DRV_AS3722=y
++CONFIG_RTC_DRV_CS75XX=y
+ CONFIG_RTC_DRV_DS1307=y
+ CONFIG_RTC_DRV_HYM8563=m
+ CONFIG_RTC_DRV_MAX8907=y
+@@ -1097,6 +1108,7 @@ CONFIG_CHROME_PLATFORMS=y
+ CONFIG_CROS_EC=m
+ CONFIG_CROS_EC_I2C=m
+ CONFIG_CROS_EC_SPI=m
++CONFIG_COMMON_CLK_CS7542=y
+ CONFIG_COMMON_CLK_MAX77686=y
+ CONFIG_COMMON_CLK_RK808=m
+ CONFIG_COMMON_CLK_SCMI=y
+@@ -1223,14 +1235,17 @@ CONFIG_PWM_TIECAP=m
+ CONFIG_PWM_TWL=m
+ CONFIG_PWM_TWL_LED=m
+ CONFIG_PWM_VT8500=y
++CONFIG_CS75XX_INTC=y
+ CONFIG_KEYSTONE_IRQ=y
+ CONFIG_RESET_MCHP_SPARX5=y
+ CONFIG_RESET_SCMI=y
++CONFIG_RESET_CS7542=y
+ CONFIG_RESET_TI_SCI=m
+ CONFIG_RESET_TI_SYSCON=m
+ CONFIG_PHY_SUN4I_USB=y
+ CONFIG_PHY_SUN9I_USB=y
+ CONFIG_PHY_BRCM_USB=m
++CONFIG_PHY_CS7542_PCIE=y
+ CONFIG_PHY_HIX5HD2_SATA=y
+ CONFIG_PHY_BERLIN_SATA=y
+ CONFIG_PHY_BERLIN_USB=y
+@@ -1264,6 +1279,7 @@ CONFIG_NVMEM_RMEM=m
+ CONFIG_NVMEM_ROCKCHIP_EFUSE=m
+ CONFIG_NVMEM_STM32_ROMEM=m
+ CONFIG_NVMEM_SUNXI_SID=y
++CONFIG_NVMEM_U_BOOT_ENV=y
+ CONFIG_NVMEM_VF610_OCOTP=y
+ CONFIG_FSI=m
+ CONFIG_FSI_MASTER_GPIO=m
 
-Changes in v2:
-- Remove the board APB-rate override in the same patch that replaces the
-  fixed APB provider, keeping the DTB buildable after every commit
-  (sashiko-bot).
-- Clarify that the existing watchdog node changes its clock provider; it
-  is not newly introduced (sashiko-bot).
-- Validate the Almond+ DTB after each of the three patches; final tree
-  contents are unchanged from v1.
-- Link to v1: https://patch.msgid.link/20261127-b4-cs7542-peripherals-dts-v1-0-7ce24b842b3a@gmail.com
-
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Kees Cook <kees@kernel.org>
-To: Tony Luck <tony.luck@intel.com>
-To: "Guilherme G. Piccoli" <gpiccoli@igalia.com>
-To: Russell King <linux@armlinux.org.uk>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-
----
-Fil Dunsky (3):
-      ARM: dts: cortina: Describe CS7542 peripheral controllers
-      ARM: dts: cortina: Enable Almond+ board peripherals
-      ARM: multi_v7_defconfig: Enable CS7542 board peripherals
-
- .../dts/cortina/cs7542-securifi-almondplus.dts     | 341 ++++++++++++++++++++-
- arch/arm/boot/dts/cortina/cs7542.dtsi              | 321 ++++++++++++++++++-
- arch/arm/configs/multi_v7_defconfig                |  16 +
- 3 files changed, 665 insertions(+), 13 deletions(-)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20261123-b4-cs7542-peripherals-dts-dfa20a5c748f
-prerequisite-message-id: <20261122-b4-cs75xx-v9-0-1fc1b90bd097@gmail.com>
-prerequisite-patch-id: 104c6fb668f30ac8c2c5b3b6c524c18caa8808c4
-prerequisite-patch-id: e7d503348cbec7558cd084162133f8e34df1c1bc
-prerequisite-patch-id: 1d5770db02b983d012f6c58806fbf3f5291a06c9
-prerequisite-patch-id: 8515988ae3509d4289a8d845803353f5ed412982
-prerequisite-patch-id: 6c0137d52f201d8ec085ee6cc7b2d49af15583d8
-prerequisite-patch-id: f591d13e0d394441e3cd28149633c1133bfb79ee
-prerequisite-patch-id: b3dad3ee0f7e08ea9e942fd83f3d2a06ff8fb164
-prerequisite-patch-id: 4fdf33aaedc9ca7f4d7a59b48e4ae55c497462e4
-prerequisite-patch-id: 9b4a468b7b74861017ef533ba0a5574bc14b212e
-prerequisite-patch-id: 1f232c94dd3fc0d862203b7c0c1449e6ba9a6859
-prerequisite-message-id: <20261120-cs75xx-intc-v5-0-f2be75c5e97c@gmail.com>
-prerequisite-patch-id: d1aa6857057b1e76a68ba14d4ea17352ffa90c7e
-prerequisite-patch-id: 1fd32c18f2d4a7700528bf45da72b30b62744171
-prerequisite-message-id: <20261119-cs75xx-gpio-v6-0-37aeda0aaedd@gmail.com>
-prerequisite-patch-id: 7189d6a033e0e18b87b72f3f9b49a1c71a97a2b8
-prerequisite-patch-id: a70999df9edd8fbb4ea81ca7e782aa89f52b4a06
-prerequisite-message-id: <20261124-cs75xx-i2c-v8-0-d0800b967886@gmail.com>
-prerequisite-patch-id: 1ccad6a46a6b3391a0244edbdbc4949b6614e271
-prerequisite-patch-id: ac9ec16b2e96d5580a256823ab1330098380ae32
-prerequisite-message-id: <20261121-arm-twd-wdt-v9-1-8118d048cfde@gmail.com>
-prerequisite-patch-id: e8d416021a43d45b01ac95877bb1c42a46d30153
-prerequisite-message-id: <20261124-arm-twd-clock-notifier-v1-1-62933570ae27@gmail.com>
-prerequisite-patch-id: 66eb0299dcb45847726974805c675a856fea149d
-prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
-prerequisite-patch-id: ae69b5cca6f4604972300a89411bdca0ea19ab57
-prerequisite-patch-id: 55dc4f1e91fc85340c4422438225f50fdf636799
-prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
-prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
-prerequisite-patch-id: 07e805007e8d5e0c1d06e50a9ffe799f9d61bb35
-prerequisite-patch-id: 5301369d9b5f76a650c5e6c01b63bf10634e9ffe
-prerequisite-patch-id: 5e86fea092879a6940e7f098db6cd346ac515837
-prerequisite-patch-id: 49ea479e68bcdf4bb792e712130b22cb9cc2d378
-prerequisite-patch-id: ebd89772638cdde67204f9859648c532072f8f64
-prerequisite-patch-id: 3602aa81630ee3e18d9302c23cba59d483ea9d81
-prerequisite-patch-id: 1713798d81d3140dea98cb980a4bac9aa22a3780
-prerequisite-patch-id: ead1ebcb89468d700d8875693f405460d6d5a2c8
-prerequisite-message-id: <20261124-b4-qca8k-two-byte-header-init-v1-1-c644025b69fa@gmail.com>
-prerequisite-patch-id: 48d4c38319b803b22db91864e3321abdb6ab32b0
-prerequisite-patch-id: 9d8ec97932a1c3a4c41dad64e27364d395e8821c
-prerequisite-patch-id: 1b20a366220308b1864130aaef2a53816101f442
-prerequisite-patch-id: 0a571205b2bb84488ae379a21ab734caa9cd15a6
-prerequisite-patch-id: b08306581bf5dcd6d5543b00ee75105dc67c2355
-prerequisite-patch-id: 6cfb1cf607dff2578799414c3b5c289970aeb7aa
-prerequisite-patch-id: 6a6f50f93cfd1e3df21d74b525ecf4882e5c057b
-prerequisite-patch-id: 8dd7f2d65905ec5c2dc0bc66b56301048436a6d1
-
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
+-- 
+2.53.0
 
 
