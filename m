@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796496650;
-	b=DPAasQHj2HcKbn8cbFpBYQyFFSmbbZc/17UMUg3T/+yq4v65Wzcx8x1xWqncn4CYPwVX
-	 tlY3EaR5QTdS7jS+wARJFko6xFK7xEiy42DAvilpg1WYjBsvhRygzCs2AJPn5geplgKt4
-	 lni0GDjQT6MqQrmLB4on1xai431Z93m+PxRKWIUb92YyLMQ+F64UO91sE+FYSlVQUNbgC
-	 RtXcOR9dQIFjmlnZBJz9bsHk6LqiwGel0fh1WyzXqKABnZj5s58vhNWQS+bOIfnCPc814
-	 /+grkvKa6qD1go3P4T2Wyqk0BF5XhBbl18oVqKtTAQP7P1sEG7yhq6vvCjw0CHH658g==
+	t=1796496706;
+	b=dem7k3fw1qxnfxDKJs4zbeEp80wrVxrqH84GgrTY4UBywpg6dSxGCojCb51+Fvw7Xps0
+	 w8PmXLTTzP++CJf0V6Wp865Mnec1UQpw3ylvCAO2nH726fRYJTnwANv7mnxnAZlNjo9xJ
+	 NCvxPLYHyryPsLFB1dguPw9MLJZ/ue8+tiz+i6e5RjtDlTKVnHzmee+FH2wpDf0z86qOs
+	 662lQuoXQqQK0NxbJylXl/RoaqGcu0sIqNVuUnHj9611blUXGKII47MjB0ApZ4Mgs/uEv
+	 gDEaLLYnQdHk167AspYrjiSJvtyVWOstBJsqZDnmXY0FJsIC/dhIim4EzB+1II6Z7fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496706;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=CLcwPTJAojxYqLWkErG/DoXSzs843dmh8y2w9DkILc0=;
-	b=zfcmiLaNR0FzdRh/gUG+35aaKNo004S7e2pTKamfRkYv3+PaAFfIDKdZTxZMalnH0bF0
-	 +fwEJZtHHNtLfw7x191G0UhLIi/NLGmlIii2y9rOuHb8mEZrUA8sW7tci3ovb+/gJeWka
-	 VpZbJ8J1HXuKxij2E9M9euQGa/pMjCTEHZ05b/4wcr4e7OjHgArA2AHmP0pqWCjPGHAiM
-	 KV+gDbsVF16YnPY07m4T1ZxKNkccH81j9+mMBsJ8bBRyHpT8n5Rg7W5PYTfzeMrZ+T4V5
-	 /A+nxNNAuoZuO7hPZ9pVs3dRW8l/7+HD8Y/KpRzlhQU7Uaq7aAzz/NtlN21rU0r7ZbQ==
+	bh=j8GIgPpfZZCzAJ/LgAq6hf9+ASS1ZTaxGM4QkNYIvJA=;
+	b=R+/gn5A7biGCTVWYSp1iNx7gG/ACkFxJQMsaT0X9eg08Hqp0cJXHg43EzPOCIgACYcMN
+	 smtDYq1LR7bz+9dSow1K0BEI5vcmTXFqbzsJyMytkmyeR/sBRjvd+86bS4dhw0Qqmflox
+	 uu4+B4dNFf8qL/jFziN2OE4kpfnBXSmVGQZKiFwBSNyEh8eOKFRrTmZdmL5ty5tufRcqe
+	 huGkjl124AbqLqkkerot9mmZbJVGeM+lu/O+pWwPsoH/+h4YbWh5IT3ppOxKMrBgvLxde
+	 Yp6Oq/nIbxfw+6CkMKRlvsBRBpbkoEO3f1XD/V92Pbj/yF41vJrO+mqW8w4DUyzEp0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WqeG6hWo;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QRIb5MEb;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fq0HSeL9;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F9yHgRdY;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2526606A685
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 18:50:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2526606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3573A606A682
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 18:51:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3573A606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WqeG6hWo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QRIb5MEb
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5GmHaZ513420
-	for <linux-kernel@vger.kernel.org>; Sat, 5 Dec 2026 18:50:49 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fq0HSeL9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F9yHgRdY
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5GnVJo2655797
+	for <linux-kernel@vger.kernel.org>; Sat, 5 Dec 2026 18:51:44 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=CLcwPTJAojxYqLWkErG/Do
-	XSzs843dmh8y2w9DkILc0=; b=WqeG6hWoEbAO7vkoGCZEL8fOdCDgy+j+DtPmR6
-	KPx35I9NlMLlZppLafAJAACuZQez1cCZTYtxbJeOhth28tp3QgsC6hrzpjaZI3l4
-	GLYL3Yq+U9GwZbb4986++9xRmVhEVJLoulFUX6kIau7OaaIyRg7juhIFaNsuhsAR
-	1xPh7z2EqjZjRL88gm0OQRctmvvOd+8Yn516uNUnifatz2ojr8FA/PdtOe/75m2F
-	yKD9EY5kKzuVl4MIZy9i12jfwSBIO7mFYwU4KhXQumHwffnRCUvhV72PMuhfkggR
-	1LsTWqg0nXQ37+Bux/E1HmefViHj75jwFdkV+96Mm+yp0U+g==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbshhsqa-1
+	:mime-version:subject:to; s=qcppdkim1; bh=j8GIgPpfZZCzAJ/LgAq6hf
+	9+ASS1ZTaxGM4QkNYIvJA=; b=fq0HSeL9QmY/ShxVLQmioVZTuX3qhf0N/Gxg1l
+	4/WIDOnkNGqP5FxPbyDJRE39YKah3mGm1YVc6s37CJcbSw36QyeLjU/NkwPB1236
+	sd64aWhKz90aFOV9XFtEV6k2b3oH7qHHn0qBE5Iwo3oEEno9MeMz/EBpUwW7/xpt
+	xN8vibaEmoUqAGkOKauyftlYSw0NlhJvBw9Gh1NWXXBrtRWPjvalLT7ZJEBssF9h
+	Zn+pJYl0G9uA1gxnWOiPQVrlKyrnl0x2apbEP2+RHg0xWzEzxHbaVZFOws/YCw5j
+	3Xag5Zv8sxwu2TV+XD7tpfNADdGm1d2TA0k5yMWJd6JwBVcg==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbn4sug8-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 18:50:48 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-53661e036a2so33574821cf.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 10:50:48 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 18:51:44 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a92c98adcso115190185a.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 10:51:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796496648; x=1797101448; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796496703; x=1797101503; darn=vger.kernel.org;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=CLcwPTJAojxYqLWkErG/DoXSzs843dmh8y2w9DkILc0=;
-        b=QRIb5MEb3n74aJUuR94w1+NkweomwsgiI8aRYKhW2yyMP2SIpBHx4vI7lknN/3HbDV
-         22jAvG5G/Wb7+/EQgSwwjFtnY68zYgI2HA2IXm65Y0kMH5o5avTcyMhgS004QP8OS9mS
-         P+7iNF0fRHUG7T1Hs5kCYM3+8poS3uv0fBIUYIzzVJVWvww/lSTZWc43kmQnP/i0ybBs
-         9kEZwjifxPILr4IrubPACfmifh9kxz8HmfrDtn94Si3T3p8o7l/AIKF8z627ylpRrzu1
-         JFPqu/daUn+nr9Tja05mxZSo45uPAL58oh9TYoxsh6G35flHMPPopFETjrNeGXI4N/oa
-         jOzA==
+        bh=j8GIgPpfZZCzAJ/LgAq6hf9+ASS1ZTaxGM4QkNYIvJA=;
+        b=F9yHgRdYDiGQSKSBxjVXOoc/Uf5WPH74E3N9nfXfcSqJG2ApKT3hL7lpT2n3tY+LgQ
+         9B55x5v2U5o4Z2zgAz1hs1UPiWHQWXEE0t7rJlFOU7tckS4n302KjtvqScFdkdpidbTu
+         2WY44R7z2EPtphd96L2qU9dlTu0erhH1zVr3ThvT7EHZ7fdaYvNl0ZfkVSnLQlNWmQ0T
+         HLmMcd6gKr+PDSYRBq2cyOrh7oyXEM54LlmEQIKG328cHAdqk3CLccKym18miMY0LOcv
+         fKIA62fNNS70oMgebrfBZbZC1h+AOgZ00hNo21nTZuancmlZiwslMJbHwwPfjb5CgQXU
+         3BzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796496648; x=1797101448;
+        d=1e100.net; s=20260707; t=1796496703; x=1797101503;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=CLcwPTJAojxYqLWkErG/DoXSzs843dmh8y2w9DkILc0=;
-        b=B9qLBC8Zd9g42sJkZggPSzT+VTwKuZZkkg6ddRoj78yU6gUwJ/Hkkhc2rFtFTX2MMq
-         2Pto26S/egIk/I7XttvOUtLkO4Qw2QUiLmssr+swV1K4MySwFQagsPGRCtZCxtzwvlPR
-         smcmGWKBKo8feM4yV8wb9VzP7l3Qpp32E0NpPmHfEFfi4K9LnuD+ql0/i4SUfHAFjfyQ
-         vNGIE6VzwpIfmU9RV0TqMJ/h4bXDLH2ySsu3RNiWPX4bKYK7JygwjfOOdNvj/lrFesJw
-         g9w7Dec2Ql1kFIu/DwwTe0WeQOKh3wbdyox6TxuCDdGK6byzJiSxliwopRrNO1Z9XTcV
-         et3A==
-X-Forwarded-Encrypted: i=1; AL+hErFlArJfZsy6oAcWtlx78Ru/stISNiHpfyS1Iyw+0UpDl4f2OTgUOK3TEAmQuxW2RbTeCYT557zrAmWU+Fo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8P9arIvlcWGwAp240NGL13AtaI0Hey/TCd2tQrRCvKuH2/C9eX
-	2VF8ZyBjf5fB2OG3wufkKu8cB4lJeU7W6YA4V6XcC+EgqlJHm2m8iGd9txcHm88CKoCFNmBEDbp
-	bRkoL2WW9np2mR+VYEhWhMBwRJZpj5oCnflCqKeo2Wn7DfUmVFdgBJ9mpkkEgyHuO8fA=
-X-Gm-Gg: AZFdTZdxGekiHg7JfyNXvt+GFCrf28aijWvrh7noaEqeC/bQzfR7xDufGu7n0JrMFy8
-	Iy62v10rgiauY8ihbfG9G7yfIjy1BFvcQkplEU7AQZiOS3JlaKHDDSTaAmx0jnF6IZTPFvL6TwY
-	Eq3pz+sHAC1YyOKvew/b+OJPtaim0E8b2IdZMH/AjiqkmcLV7UFb/CkntRcg3cWjMGQRu0qhsj+
-	ckga9eyBd82fE6DwL/qm5PcjzlLKNAvZAylRVgfI4v8hS4+ILgknSWXkbNE3gGad9+kUGpOVZXX
-	pMgISC1fCW+xeIwwqnxrlHAF2LuOzxgb5S5yBlqlUkGUWxWNN/Qxu7fgihL9HZJi6p71NFez9eu
-	R2x83O3xy/j3OhXL4jBPgbMNM7MbMG2TFIBX7nu9qiCDE8xfGtXqntq3fDW7e4A==
-X-Received: by 2002:a05:622a:2589:b0:536:3fa7:2c39 with SMTP id d75a77b69052e-55e3897435emr91763961cf.20.1796496647881;
-        Sat, 05 Dec 2026 10:50:47 -0800 (PST)
-X-Received: by 2002:a05:622a:2589:b0:536:3fa7:2c39 with SMTP id d75a77b69052e-55e3897435emr91763621cf.20.1796496647356;
-        Sat, 05 Dec 2026 10:50:47 -0800 (PST)
+        bh=j8GIgPpfZZCzAJ/LgAq6hf9+ASS1ZTaxGM4QkNYIvJA=;
+        b=ELKT0gdI7lxeXYpvCOL2uaVRf/qqss2+PR5fhbwqTFiZsiv55QCZNp2Mxn/5kc2pz2
+         fB/ySPtCCGmJAX2dGqIDp5JS4J24ekk22U9SUuM0l3QUK0R0kcJ3UpwSUh0OPBLQUPZh
+         Btv+0mhsp9j60Oegr/FCFDHKZ7jMVH14LRfRteovoeU9JBzW1DQyTUBCaoGHqTRE1deF
+         CcP2SSPBir0WLoRo2ZZ9E+wH0JpPoz7Frk90GSQykCtjlnECW06Tggg237dhiAn0sKL5
+         XuOQg1vQtdkX2+BcuPNhsU30tOROBs07XremsppsC9MH4NCXjJGv1ctkZKwx88oek9aO
+         fHbg==
+X-Forwarded-Encrypted: i=1; AL+hErFEIxsxM2uWg4E+hA5HejNXFzPLWpUdIZGW3Ua1L5WbK2dVs+8cqRjDcn3uGslkYisw4fd70robcoWmivI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/popiuncWLvNj5AEWOieVVG/DmPtpAOg0YI+7zZOfE7lrvwUV1
+	Z2pASdwIHsFg3IO7pFCu+7gFtgv501KYLxPxAJjXlCm1cLwklY0k6jM/ps70qZbglfzOZU2tEi7
+	P0lISoFmwNbyNxwP8vM0jWKaopZCS0/UzS7/aI4zUYSEY9aqa2Yhpff+IiVztwyEzFx0=
+X-Gm-Gg: AZFdTZf+gu9xto2Asb3QtNLH4GIqUCY8cwfXCjMmpCXRgbl0Jcxh1fI9nZvePaVKzly
+	IjhEwGKzFxThG+3DLLVTTG6MOCwkiXJIn6H8Vz80nD840+Icx7wTdYRRpcMVyz98RqPoZEgVfXz
+	3qkPSn3LckKMLnMXVGIq4tOxZv+039Itg8DGP+rDDSmXF32L1o7OZCdQFwziItdGngJY5BIx9kQ
+	g9g7u64bUef9FX2JG2OUbkYgNujdZBGSp/s1ZwaoY9CLaFyzM3D/eoOo4jfO7rh2ue1d56ta5Ry
+	wlkdtD3Yx6VH9OteIKQ4Jf6YberX4jNker7efehL1jz0xE/P5Jw5dHzt9xVaD+NMfZhtMmu+Dbu
+	yX+dBjG83Xlk8MNYG32e+QdeBwDZYBfZuiUaSj5qmGYc0F4koI/AvYZVIWAX8qg==
+X-Received: by 2002:a05:620a:406:b0:949:3cfa:8592 with SMTP id af79cd13be357-94a722cc197mr1112487785a.17.1796496703417;
+        Sat, 05 Dec 2026 10:51:43 -0800 (PST)
+X-Received: by 2002:a05:620a:406:b0:949:3cfa:8592 with SMTP id af79cd13be357-94a722cc197mr1112485685a.17.1796496702983;
+        Sat, 05 Dec 2026 10:51:42 -0800 (PST)
 Received: from localhost ([2a00:23c4:e5c9:901:c496:8838:86d0:bc8c])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17c318bsm32622395e9.3.2026.12.05.10.50.45
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cdc0sm152967775e9.4.2026.12.05.10.51.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 10:50:46 -0800 (PST)
+        Sat, 05 Dec 2026 10:51:42 -0800 (PST)
 From: Christopher Obbard <chris.obbard@oss.qualcomm.com>
-Date: Sat, 05 Dec 2026 18:50:43 +0000
-Subject: [PATCH RFC] efi/libstub: arm64: Disable pointer authentication on
- the ThinkPad X13s
+Date: Sat, 05 Dec 2026 18:51:41 +0000
+Subject: [PATCH] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Drop
+ serial stdout-path
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,278 +116,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-wip-obbardc-qcom-x13s-nopauth-v1-1-913a21a18286@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQrCMBBA4auUWTvQRGvQrdADuBUX+ZnYEUxi0
- mqh9O5GXb63+BYolJkKHJsFMr24cAw1xKYBO+hwI2RXG2Qr90K2Hb45YTRGZ2fxaeMDZ7EtGGL
- S0zig2imlvJOqO3ioRsrkef75Fzj3J7j+Z5nMnez4lWFdPw+pasyGAAAA
-X-Change-ID: 20261205-wip-obbardc-qcom-x13s-nopauth-74777fd2759f
-To: Ard Biesheuvel <ardb@kernel.org>,
-        Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Cc: Bjorn Andersson <andersson@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Marc Zyngier <maz@kernel.org>, linux-efi@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+Message-Id: <20261205-wip-obbardc-qcom-t14s-gen7-drop-stdout-path-v1-1-02b7dc78df30@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNTQ7CIBBA4as0s3YSICjGqxgX/ExbTARkaDVpe
+ ndRl9/mvQ2YaiSGy7BBpTVyzKlDHgbws00TYQzdoIQ6SSWO+IoFs3O2Bo9Pnx/YpGacKBkMNRf
+ kFvLSsNg2o3Fang1Jod0IvVgqjfH9u11vf/Pi7uTbdwH7/gGXcmw3jwAAAA==
+X-Change-ID: 20261205-wip-obbardc-qcom-t14s-gen7-drop-stdout-path-7b4187e104bf
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
         Christopher Obbard <chris.obbard@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8680;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2436;
  i=chris.obbard@oss.qualcomm.com; h=from:subject:message-id;
- bh=QpKcquGW+sAOMqLjOos7l8q+/Hw2Hh0jGL69qUjbfqM=;
- b=owEBbQKS/ZANAwAKAWNNxPBocEb4AcsmYgBrFF0FQ6y4fjEu53IP7X0s026iu8OgWKv0EFARU
- maezMQFtX+JAjMEAAEKAB0WIQTxi9yLbCX5CqI9UXRjTcTwaHBG+AUCaxRdBQAKCRBjTcTwaHBG
- +LQOD/98vMzqu2NjOR/GiAyJuDFPA16mZIDTX9P+VSFf2GllWt03d9mifNA3wYODP4VNBzY7wKt
- XlRD8+Fiw4oDaAltx0ObSKfFv78WmmXBMT7kLwq1GgwjDMtDehZPE1CtInTEwVvJobwVaYV51/v
- nycHByxpni6JNJX2IjTV7hYDDBvVIWX9dLs3gZsT593tzik1JlRvplD0Q6m501Z3UGFNZKnndFB
- NmjbGDNYiAsvLMNc9QGVPXrweSDXvxKXhHYBKPVadnQUzeMzlblGMnfs7Bsc9XXWBIqB7436cz2
- G4h+h8FodgTFUrrYi8jzvKZh33h2J9jIP8MokfYn6R+jCUJowSRvr083bMm4PqCidl+fFyd/2qL
- CmSkVGCz0Z5IrvvMpQDMgrZbNwwqj5Ey1c/nJdVnK0kxryE8X8S5cPsBLGtU/52xbNktitM945o
- TuH3ff3i+FxP3rPdqdelZJq7Hc3EOO1wgfb21wl98WeCRMUFL5b9Ii/iXIJSHyrbEot9qM5Gr6o
- xGo2rC35AeGgjE2gQz+wGPUFQcsGc75kNLycZvYKuths5XmqhV2qP440fDJ8kIh/vLqKzbMPYhP
- abBYc/YN+CpWRcf2bfn1vJpo4ufsT0G9WC1mQKAgjlQJbslGPW8QZA2CrRydFyw0ght1jcuJ+Qu
- wMpXsRhdnnH85Og==
+ bh=CRp3p2K5NXtQirgXKx1cfDVTjTPVqFLwVU645ETSspc=;
+ b=owEBbQKS/ZANAwAKAWNNxPBocEb4AcsmYgBrFF09PW+9lvgS5CSr4OuBEae09UozZcMFiJV82
+ MHtXv7GA9qJAjMEAAEKAB0WIQTxi9yLbCX5CqI9UXRjTcTwaHBG+AUCaxRdPQAKCRBjTcTwaHBG
+ +AWvD/0XOANKawrCV0TPkQiMMqPcyG979XTHC7sBKSg5N7eqAbsVeDrLTS0jyRLhNNJeJ8ZjjSE
+ zhHZgkOi/3q1oUHELxpWE+J8kDmL907bIPy6fYtygMuqGABus7QcJwKj36Cv4EG4bx43qcnwpf6
+ wkq5Dgn0/o0F92Dp7Cl/hUvG+rXaLBTxRD5p/ZwVIXdz1fYe7ugiyZZpz80YWnrCyTRlIh6vH10
+ 0tuVJNHgLqpvD4K2qSb41fEzqa2hFDry3NtPR029iCUDKBymqtX7iRsiQH92dly/zuBeIfMTlLr
+ VTTSxpOKAYCwbW70SMUjH8TGaSAoQxVa1lHDaYflSDgBCWV6iE/vfPcJK5PVYclHWx6vM0v2B3H
+ eJ/C0Bp9jo+e86xhAr8VCVVB2YmLx2NSUDZ7ZMHMS9LYeXh9tkV2Llwwuvrt8pJHX5dzb/31QlT
+ cbu+cyJZQ9aVByDxGs9HtXSVd4SvOKNps+E/OURcjc6DfNrM2q8glnnbMmLWF0UdaC4gOxR+3uf
+ 8WCEEpk7HsoqK/wiW1P1bqSrJPk7WpJ+e5J1WQRq984BvBup3W8UQl4WMDH9gyDLIkieytTnn/3
+ bEWdkPqRSCzay0QFpy6nE/mICkHaXidB5kte40H+TT+Ew+oX1ddhd8AkISyQYwmUIdcFyvcsFLn
+ kd2tOEsap9HgvhQ==
 X-Developer-Key: i=chris.obbard@oss.qualcomm.com; a=openpgp;
  fpr=F18BDC8B6C25F90AA23D5174634DC4F0687046F8
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA3NSBTYWx0ZWRfXz1Pk5VoBcYuk
- YjcbbmxzCER7xlMCZxLKF+hzLu7WmT6T0yb8eIx+XWwePRA2EYx5T1wBd7ksSwdiQdXv/H+pGJn
- dIbpt4gdeEPv6yf8P9r20rSlpQB6oYk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA3NSBTYWx0ZWRfXzzAHC15DuNpx
- zceijAfOWxCvTJRwbOYBSo9CUquHxCJBqzKQM5i5GGKbfnBnL0MHB6YFWN+nYh2lwBk6gFiwT4i
- XKxyITyQcjRbMpiCHEfwlLrRgS7lS/HCzqjTuiegYAaWU7zhJAw8gA1O97GtHjDz4d5m94yuy8G
- 2SKLylUbZiZu84hjzZsbCz0s5LjrKWyyNa5M9QYkOgl7DYHUGCGHn2xEW6+8wwHlkOn9n/qvUfy
- Na+pi9EcewPPycEsLWRjlAb/Nqzuox+9gVoMEODuc2yMtSWotAcA8zwJncsytjdBt91yHpYz3/r
- 0wLpBW+w2n3nVPG395dkRfPoMh2UK2mb+pGr5J7p76ePWYauoDPMYq1WN8cFP4IeGAOKfAlU+py
- J1M2MYcyDUYNKxnsWngkS6x4TGM3qBRyG6ocY+fOTLcYmOHuzQqfOXwIm9cPZjDNgy7ShTx/OPp
- VvN7H74oOcKDSNzoghw==
-X-Authority-Analysis: v=2.4 cv=ONiyTiaB c=1 sm=1 tr=0 ts=6b145d09 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-ORIG-GUID: 9Kxo5oXLo8dk-2Q9swvZzdb9V1KoNxGM
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA3NSBTYWx0ZWRfX6gW66LX3MJBl
+ vG6eQQczeIDgAwwTy8cRoenXKPi1CIvdw9LV012aZh917WL0Q7kc5CJKdsq8kzwVBmV8dpMSNZ8
+ dLZ+V2O59UzL6DORHbyQA9pDBU2pJaQ=
+X-Authority-Analysis: v=2.4 cv=QvLLTlyd c=1 sm=1 tr=0 ts=6b145d40 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=NEAV23lmAAAA:8
- a=danhDmx_AAAA:8 a=xNf9USuDAAAA:8 a=EUspDBNiAAAA:8 a=CuGLUm-1zsSOdMae9KQA:9
- a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-ORIG-GUID: jLHKMPClgI7KVXfNoJrO8JzLtiJcS8Ah
-X-Proofpoint-GUID: jLHKMPClgI7KVXfNoJrO8JzLtiJcS8Ah
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
+ a=-gPCrFSG-BhTEBli1FgA:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: 9Kxo5oXLo8dk-2Q9swvZzdb9V1KoNxGM
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA3NSBTYWx0ZWRfX6K8B9pN9qRWo
+ pzg6Q130oduNnLFktwRTSwSAguR3x653LimgxkKQKZ2PvmUWUgXMpgVmPVHSigSHC/MnUI9BxeB
+ MK/YIIlrsawRzRl/pQu7KaGZo7LQwmn/uEelNygghUU0u1W1ziryq8qzFKjjvDW8SsGQjyCAAjW
+ SkB29RvLnCGFjBLbSTIt4iIf4ZDFtfnUPNW8VUWthtt1bJq9cToE5K0qld3BHRil7TEF6b3w27O
+ iMXi4fvV0TXrt6skl0DM3XcJodKhthL0BobWqOZX6Loy1x7fcBBGf6El/ckv2ZG8RSk5UdZWAc2
+ L6mts/tXDNP7Fu8d1d2Mez3FdfzvBUvLGIDYT+5oqHHtOllV46HT3cojG9ckYd1NoqLDwAAYiNo
+ SM/jLsRPefd58faeFcMzKYJFcCT8XJL2Te+IqGAzCJWDdia5Io9YuCXFAiI1pZgZ+9fdUHZwMVK
+ sr/TH7RjL5WJDnlWaVA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-05_05,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
- impostorscore=0 adultscore=0 clxscore=1015 bulkscore=0 malwarescore=0
+ malwarescore=0 bulkscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0
+ phishscore=0 spamscore=0 impostorscore=0 priorityscore=1501 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050075
 
-The Lenovo ThinkPad X13s (sc8280xp) firmware appears not to let the
-kernel use pointer authentication, and the kernel is not known to boot
-if it tries. Today every user has to know to add arm64.nopauth to the
-command line, and the X13s wiki, the Ubuntu X13s GRUB settings and the
-Debian installation guide all tell them to. This is still the case with
-BIOS 1.67 (N3HET95W) and 1.68 (update N3HUJ26W), the latest at the time
-of writing.
+The ThinkPad T14s Gen 7 sets /chosen/stdout-path to serial0. With no
+console= on the kernel command line the kernel uses the DT stdout-path
+as the preferred console so /dev/console becomes ttyMSM0 rather than the
+framebuffer console.
 
-  ARM Pointer authentication is not working (needs firmware fixes,
-  disabled via kernel commandline).
+Userspace that keys off /dev/console then ends up on a UART the user
+cannot see. The Debian installer, for example, detects a serial console
+and starts the text frontend on ttyMSM0 instead of the graphical
+installer. The panel stays at the fbcon banner and the machine looks
+as if it has hung.
 
-The stub can already identify the machine from SMBIOS in
-check_platform_features(), but has no way to pass an option on to the
-kernel. Add efi_quirk_cmdline, which check_platform_features() can set,
-and put it in front of the command line before the kernel is booted.
-On arm64 the command line goes into /chosen/bootargs, which the early
-idreg override code reads, so this works for options such as
-arm64.nopauth that have to take effect before the kernel proper
-starts. The options go first, because anything after "--" is passed
-to init. If the new command line cannot be allocated, warn and boot
-with the original one.
+The laptop has no user-accessible UART so drop the stdout-path like
+the other Glymur laptops and the x1e ThinkPad T14s. The serial0 alias
+is kept so the debug UART can still be selected with
+console=ttyMSM0,115200n8.
 
-Set it to arm64.nopauth on the X13s, identified by a manufacturer of
-"LENOVO" and a family of "ThinkPad X13s Gen 1" in the SMBIOS type 1
-record, as reported by the 21BX, 21BY and 4810 machine types. Check
-the record length before reading the family field, which older SMBIOS
-versions do not have. Only do it when the kernel is built with pointer
-authentication support, since the option does nothing otherwise.
+The patch was tested on the device.
 
-Tested on an X13s (21BY, BIOS N3HET95W 1.67) booted from GRUB, without
-arm64.nopauth in the GRUB entry. The stub added it, the kernel booted
-with pointer authentication disabled ("forced to 0" for all six
-ID_AA64ISAR1_EL1 and ID_AA64ISAR2_EL1 fields), and /proc/cmdline
-started with "arm64.nopauth".
-
-Link: https://github.com/jhovold/linux/wiki/X13s#kernel-command-line
-Link: https://git.launchpad.net/~ubuntu-concept/ubuntu/+source/ubuntu-x13s-settings/tree/grub.d/ubuntu-x13s-settings.cfg?h=main
-Link: https://wiki.debian.org/InstallingDebianOn/Thinkpad/X13s#Boot_Debian_Installer
+Fixes: 300f5c59beb2 ("arm64: dts: qcom: Add Lenovo ThinkPad T14s Gen 7")
 Signed-off-by: Christopher Obbard <chris.obbard@oss.qualcomm.com>
 ---
-The ThinkPad X13s does not boot unless arm64.nopauth is on the kernel
-command line, because its firmware does not let the kernel use pointer
-authentication. The latest BIOS version 1.68 still has the problem
-every distribution and user guide for the machine tells users to add
-the option by hand.
+The ThinkPad T14s Gen 7 has no user-accessible UART, so it should not
+make the debug UART the default console. This patch drops the serial
+stdout-path from its device tree.
 
-This RFC makes the EFI stub add the option itself on the X13s, found
-from SMBIOS. It adds a small generic hook, efi_quirk_cmdline, that
-check_platform_features() can set to put options in front of the
-command line and uses it on arm64.
-
-Johan carried an unconditional "hack: arm64: disable pointer
-authentication" in his sc8280xp branches until v6.7 [1] and his X13s
-wiki [2] still documents the command line option. This tries to do the
-same thing in a form that only affects the X13s and that could go
-upstream.
-
-The issue has been reported to Lenovo. If a firmware update fixes it,
-the workaround can be limited to older firmware versions.
-
-Questions
----------
-
-Is the stub the right place? Pointer authentication is decided by
-the early idreg override code before the kernel proper runs, so a
-normal arm64 erratum is too late. The early code could match the DT
-root compatible instead, but the stub is the only place where SMBIOS
-is available and SMBIOS also identifies the machine when it is
-booted with a DT that is not the upstream one.
-
-Is a generic efi_quirk_cmdline acceptable, or should this be arm64
-only? The options go first, so that anything the user passes
-overrides them and nothing ends up after "--".
-
-I squashed the generic hook and the arm64 user into one patch, since
-there is only one user. I can split them if that is preferred.
-
-[1] https://github.com/jhovold/linux/commit/62f35e2f0a24af48216bb4853fe6ccbf0e8b51be
-[2] https://github.com/jhovold/linux/wiki/X13s#kernel-command-line
+Other laptops that still set stdout-path to serial0 and would likely
+want the same change (which I do not have access to so cannot test)
+are the Acer Aspire 1 (sc7180), Acer Swift Go Pro AI (SFA14-11),
+Lenovo Yoga Slim 7x (x1e) and Medion SPRCHRGD 14 S1. I have left them
+out of this series; if you have these devices please do let me know.
+The reference boards (CRD, QCP, IDP, devkits, EVKs), which do have a
+usable debug UART, and the Chromebooks are intentionally left alone.
 ---
- drivers/firmware/efi/libstub/arm64.c    | 25 +++++++++++++++++++++
- drivers/firmware/efi/libstub/efi-stub.c | 40 +++++++++++++++++++++++++++++++++
- drivers/firmware/efi/libstub/efistub.h  |  1 +
- 3 files changed, 66 insertions(+)
+ arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/drivers/firmware/efi/libstub/arm64.c b/drivers/firmware/efi/libstub/arm64.c
-index c190a3ac97001..838df75a46587 100644
---- a/drivers/firmware/efi/libstub/arm64.c
-+++ b/drivers/firmware/efi/libstub/arm64.c
-@@ -55,6 +55,24 @@ static bool system_needs_vamap(void)
- 	return false;
- }
+diff --git a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+index 5d1d1baf4361e..b03b74ffcef9f 100644
+--- a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
++++ b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+@@ -24,10 +24,6 @@ aliases {
+ 		serial1 = &uart14;
+ 	};
  
-+static bool system_is_thinkpad_x13s(void)
-+{
-+	const struct efi_smbios_type1_record *record;
-+	const u8 *str;
-+
-+	record = (struct efi_smbios_type1_record *)efi_get_smbios_record(1);
-+	if (!record || record->header.length <
-+		       offsetofend(struct efi_smbios_type1_record, family))
-+		return false;
-+
-+	str = efi_get_smbios_string(record, manufacturer);
-+	if (!str || strcmp(str, "LENOVO"))
-+		return false;
-+
-+	str = efi_get_smbios_string(record, family);
-+	return str && !strcmp(str, "ThinkPad X13s Gen 1");
-+}
-+
- efi_status_t check_platform_features(void)
- {
- 	u64 tg;
-@@ -67,6 +85,13 @@ efi_status_t check_platform_features(void)
- 	if (VA_BITS_MIN >= 48 && !system_needs_vamap())
- 		efi_novamap = true;
- 
-+	/*
-+	 * The Lenovo ThinkPad X13s firmware does not let the kernel use
-+	 * pointer authentication, and the kernel does not boot if it tries.
-+	 */
-+	if (IS_ENABLED(CONFIG_ARM64_PTR_AUTH) && system_is_thinkpad_x13s())
-+		efi_quirk_cmdline = "arm64.nopauth";
-+
- 	/* UEFI mandates support for 4 KB granularity, no need to check */
- 	if (IS_ENABLED(CONFIG_ARM64_4K_PAGES))
- 		return EFI_SUCCESS;
-diff --git a/drivers/firmware/efi/libstub/efi-stub.c b/drivers/firmware/efi/libstub/efi-stub.c
-index a824b2ba3026b..7747da185399f 100644
---- a/drivers/firmware/efi/libstub/efi-stub.c
-+++ b/drivers/firmware/efi/libstub/efi-stub.c
-@@ -62,6 +62,12 @@ alloc_primary_display(const struct efi_image_info *image_info)
- 	return efistub_sysfb_display_info(image_info);
- }
- 
-+/*
-+ * Options that check_platform_features() wants passed to the kernel, for
-+ * machines that need them to boot.
-+ */
-+const char *efi_quirk_cmdline;
-+
- void __weak free_primary_display(struct sysfb_display_info *dpy)
- { }
- 
-@@ -173,12 +179,34 @@ efi_status_t efi_handle_cmdline(efi_loaded_image_t *image, char **cmdline_ptr)
- 	return EFI_SUCCESS;
- }
- 
-+/*
-+ * Put efi_quirk_cmdline in front of the command line. It has to go first,
-+ * because anything after "--" is passed to init.
-+ */
-+static char *efi_add_quirk_cmdline(char *cmdline)
-+{
-+	size_t quirk_len = strlen(efi_quirk_cmdline);
-+	size_t len = strlen(cmdline);
-+	char *new;
-+
-+	if (efi_bs_call(allocate_pool, EFI_LOADER_DATA, quirk_len + len + 2,
-+			(void **)&new) != EFI_SUCCESS)
-+		return NULL;
-+
-+	memcpy(new, efi_quirk_cmdline, quirk_len);
-+	new[quirk_len] = ' ';
-+	memcpy(new + quirk_len + 1, cmdline, len + 1);
-+
-+	return new;
-+}
-+
- efi_status_t efi_stub_common(efi_handle_t handle,
- 			     efi_loaded_image_t *image,
- 			     const struct efi_image_info *image_info,
- 			     char *cmdline_ptr)
- {
- 	unsigned long image_addr = efistub_kernel_base(image_info);
-+	char *quirk_cmdline __free(efi_pool) = NULL;
- 	struct sysfb_display_info *dpy;
- 	efi_status_t status;
- 
-@@ -186,6 +214,18 @@ efi_status_t efi_stub_common(efi_handle_t handle,
- 	if (status != EFI_SUCCESS)
- 		return status;
- 
-+	if (efi_quirk_cmdline) {
-+		quirk_cmdline = efi_add_quirk_cmdline(cmdline_ptr);
-+		if (quirk_cmdline) {
-+			efi_info("Adding \"%s\" to the command line\n",
-+				 efi_quirk_cmdline);
-+			cmdline_ptr = quirk_cmdline;
-+		} else {
-+			efi_warn("Failed to add \"%s\" to the command line\n",
-+				 efi_quirk_cmdline);
-+		}
-+	}
-+
- 	dpy = setup_primary_display(image_info);
- 
- 	efi_retrieve_eventlog();
-diff --git a/drivers/firmware/efi/libstub/efistub.h b/drivers/firmware/efi/libstub/efistub.h
-index df3f88f4786b8..acc85ce8b94b5 100644
---- a/drivers/firmware/efi/libstub/efistub.h
-+++ b/drivers/firmware/efi/libstub/efistub.h
-@@ -44,6 +44,7 @@ extern bool efi_nokaslr;
- extern int efi_loglevel;
- extern int efi_mem_encrypt;
- extern bool efi_novamap;
-+extern const char *efi_quirk_cmdline;
- extern const efi_system_table_t *efi_system_table;
- 
- typedef union efi_dxe_services_table efi_dxe_services_table_t;
+-	chosen {
+-		stdout-path = "serial0:115200n8";
+-	};
+-
+ 	clocks {
+ 		xo_board: xo-board {
+ 			compatible = "fixed-clock";
 
 ---
-base-commit: 697ced232513751c6924629ef8765911e613fd1c
-change-id: 20261205-wip-obbardc-qcom-x13s-nopauth-74777fd2759f
+base-commit: 286c11fc35dcd121fed499cbab4ca5f0dbc9f35d
+change-id: 20261205-wip-obbardc-qcom-t14s-gen7-drop-stdout-path-7b4187e104bf
 
 Best regards,
 --  
