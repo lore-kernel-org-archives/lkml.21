@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796434303;
-	b=EcKYPgbMPyLdSCox+Bti/kG+lNowmOaQ7xyJFjq2RD+LCKfJQP1soEiEPF2lG0eoJmRf
-	 k6f7+NYnJyVdkALSPkl2GJqs5BbuoYqIGMCVPAGvDzKbZylM8NKQQdZFFqpVZb/m8ucnR
-	 aH5mnnIF8/ppdu3Opwfa12ObIimk3cEnAfwWuAkgGizRaSm5RmosWO9zg11ugwXxX7EwV
-	 chxE1SfdN+ZXBv8N0qOwZMG6mM2c429nn6cOCQDJgLY+a0Y6Uh7Kmld9drldzc2c6vgLZ
-	 QhIHlh6oZWF321rBxN+WuIuhL78RGdHIw6A309JrpdAW0iNmwJWohWtmD8Jsr7V7cRw==
+	t=1796434305;
+	b=nqH8K1/yF07Lw6hLHnAYpKV2YVjckvKQyL3FtHKyWlma35ereZQGH/MTzeK07+waneXP
+	 cSsEtz9W8WS1SCcop/yHsgI5X/4NLCSK4C3GkkX0yjxk/Pr9flScj27o6fFcVec7v5Qk/
+	 R+td6Y0eOg1Xa3ld9iO3LXhD4RjtMr2p/gr8WMsxipBoH8zbTw15rS6iaNu03QHU9xecO
+	 9iTvQzxkfbT4ZagnINym2CXkUCFNfIdgU0IzU8hSQf+ytGErTntLw8TUAt22p5Qaxkrxw
+	 BrGkXwc/X6eVjoXBFAwjzeobzqQCt+MCVQEe3/ez7s3nZzpRiUBQT3sbNg+6sVe+/tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796434303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796434305;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7rAuG1yncFvGvj7SkIG4E0tpkWPeWfXnqC3pza8P4EA=;
-	b=oSR8b9z0h0jJ2y/rY5NBvjy2edKhWN1zdB8aXgPMVmrRmlF2yZoCN7Ho/I3jPFT0zAuj
-	 0dl2GUjnZm54YChal4h6TTky26hXDcZHrsP6H9r2X68qp2wLgj3WR/FACG8bLf29gNbYx
-	 CCmfi9rri78KQ2AagteObqZvH4ugv+JaonsVLCs9q6jki1wCCWw57kM9VjtFnHCfnyYyw
-	 E+i/x6Y7yjUJ9EgiWwOSF3as+gQKT+RTraC877J+s6cgIPTvHbs/AC8t+ivMWF2ydKquH
-	 WZR6MfTj/7jvAH7LEnMIqmbxyZ04smMqFF0EgjBa4HmewFisz3m9S+ZpA2+2Rp6f67Q==
+	bh=du0K4kYzjtqroTkOrO9BewjhDxCLIvCss9e85JIa1XA=;
+	b=YhF9F7pKvP9bRwkEGabttVzsicm2BJoDGYUiTDrNpFmg9oOACYAgUUTZG35OWLQQXNsI
+	 TeJikFJo0Ed0gV5N/ZLPFzr36pi3Ji4ifZHI/2cDQuXyYK3wa3DtIyrOG15Ohc1tO2zXQ
+	 WeuN32nJ7qqvg/7kxkT2eW+0ywlIKNoBST+O5wxQEWSXhZEFCRq5KbZUomngVTWPIWs/c
+	 yNmOdXzIw6ideo7qauxnvqIPKws1GapkNm/H6J17AgNkAUVgW0e8RcqPHNTSM/Ev1f8kL
+	 IlQVzugJ+WrpKKSEUl3daEFx2KL45tuQt0/itkB5HwvXGY3WKVcp+KKeaK+AM2P8A1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dubeyko.com;
 	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RE51DOwp;
-	arc=none smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GVCAIq8A;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8C4606A6AB
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 01:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA8C4606A6AB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9D8606A335
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 01:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD9D8606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RE51DOwp
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso1696889d50.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 17:31:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GVCAIq8A
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b502b9b702so14748017b3.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 17:31:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796434302; x=1797039102; darn=vger.kernel.org;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796434304; x=1797039104; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7rAuG1yncFvGvj7SkIG4E0tpkWPeWfXnqC3pza8P4EA=;
-        b=RE51DOwpCEccbFJq3phVITS7lembxRTCCf0RzAAT5LSpbLvz4jbs6oxQPTTE5dEp0x
-         n7JaQIvRO66PqOSacE8afjtFMWLL1s+D+yhcjP0qaUt+aOajoTHP8tG7C8n1h2+D7pSH
-         X8si36KhGZsgiJJVVueZ+iwXgT8S5EEAW4fHz1DFcBueWbe4ALNq2GgLEpeLCbDu84EI
-         5rVMaT+C6mkzD4ANsuaBt7llshev2yf6NejTTnQ9VLTpsd18YwhBa+jLFmXviDXyQxAP
-         zs8MCgtV2za648dSkVhk7CJGemm6Yz4getxTQDNL2XWrdCHYd5tu9XmwD3UZmbUuHKr8
-         8T9Q==
+        bh=du0K4kYzjtqroTkOrO9BewjhDxCLIvCss9e85JIa1XA=;
+        b=GVCAIq8ALbQWVAyZyemwX/03l877+9staAg9q9+hMnWMzIx/AuemVkyWo1N7wgfmyX
+         5urVueUImd4wNfcu4AFyco+UJX1/OivdhJnC1JvdGwxBQoX2j1IClVNayRuKFOJFZO5K
+         M5ct9b5zgJvO7asow7ODUuWtsKKETOPXT3I955h1bEQZexW5iYd08Bhou8wMSIV+pK/S
+         fKYqhnLOlXR2obs3Kkh6VkRZ/Bx3II0t9jwKs6x37WfVwpcSCVTq2//+kPWFqNvEiLr5
+         4AXAwLBVZVs22ssI2ubZNXplZaqmaxq6sxY5LbqqleyQT4IqraWyNDEON6KCr9qmf+vb
+         aOJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796434302; x=1797039102;
+        d=1e100.net; s=20260707; t=1796434304; x=1797039104;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7rAuG1yncFvGvj7SkIG4E0tpkWPeWfXnqC3pza8P4EA=;
-        b=0+FJ6Vr6t63HM8ofIkzYTZt24k30HNnb0jHJdNar7L79VEgI5hr9ju6k3OZt8e4RnO
-         Dnic4cr9xQNGdjeQ/TCZ8GjOj5PIoDOyzdyBzGvhPgl0sHwv3gtXyb6VjIqjT9ewELdK
-         EzjBfF34mtG0P2LfIMfH3HScHHtV+cj6a35pLmgm756plNUdDrlmp/iWnYuFhhVzHSCU
-         yvQbcGZnSLu6lc9PfNNUWdqEAhUfP7HvjprOEICJ/BnirdJ4YdYFcVFeFpuhFVioQLwc
-         E+XJNzFw+zlmCGP52HgQV8VlCMiDJ547CfdvwvTNohX63N5tFzy4mmCdsTUe5dy+Z4yV
-         M3dQ==
-X-Forwarded-Encrypted: i=1; AL+hErFW9fZBCTAM1OS7u7Om3MFWH9Zjh0QxJzM1a1ehuH10AywAlQI4YcH5Gd4LnwDaha41omPbz9RiEa/k8F0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENkjCyFcO4yWwP5fqa+4ehGbG+O4T2YqeTHCg9AhAl8Hm3M4sU
-	3Ze2ySST1U7yPSOQ98yxLT35VfooIVnyOaFxJY+oIr/Sgpby41yKU9Nh6/a3GJ+ug9E=
-X-Gm-Gg: AZFdTZd5KmGSjO8S19CNFb38P0VemuUtvznmEffxbyiKGRAopxYoVmILIpLAuU3+cJE
-	RjR1gRZ9KTQHZL/uQRBRXMvf1ki6LabT4VFKZd7M+wgiz/MdsVjbHUFbcGql5e3T609DNKlHi3d
-	gDX3ZuhczKygWWyEmyuLFs1aAAFgXcdDLfiTSTqePKVay0myH08QFsGlM8iKZtmTDXXkTRlg2Xo
-	2nYJ2WdWOnWdg3Z3q1v9zFfITkKmiaGqRjp6ImXYXr4gGQYCC5ZuBmSCmGvlIajDiEegkE/dl42
-	2U5eFKZC/EIPkqXj3JmACOVZbW/OuS3OBrV0Bmcb3ycGRpYFVWUav/E26m9e6A7rdxeCUt89U0W
-	TmZcw1qB1uq2Rp4vsmBVwEiyh/qr/jQM7EMJVOExp+PB6cSqv0C9Wh7Pty/2D3qXZevmm1udDW6
-	H0yh073qqAkKfFJzyxrw5ar3gwKsq8N5kA7bMDXpE05Z95usmO16BEpJXiYFOqbuAjdcjf0oUVe
-	/9GxvnJWP+I5o/rilQwk2Yt/qrrMvBPsmT1uiCUvIZpnLd6to7Fqlh3sPgbRdfC+H1mfmN9O9ce
-	VlSXMSkww1ubFK6iTFUQVpvEUIUfMAEsBooS/8C5ZSQ12Y4BWw5sH1vnIhm2UPkfpZT1XZ1UyX9
-	uDml53sJbUO/8qf0GZBuEYkqvDvvYt7ikudF0yj8Ik4BNvWFskWbaOWZVDFSfbzAa9f/1PGCK
-X-Received: by 2002:a05:690e:47a2:20b0:674:1fdd:6116 with SMTP id 956f58d0204a3-67f7242507cmr891094d50.100.1796434301928;
-        Fri, 04 Dec 2026 17:31:41 -0800 (PST)
+        bh=du0K4kYzjtqroTkOrO9BewjhDxCLIvCss9e85JIa1XA=;
+        b=LvBJKtJMKeacXSNr+3dfTbCTRFpQOAOtzxkUiLT7DAQAqw8a/68CfquLIg7/5woQca
+         msH39pJA0BflbtZbxeTEW7feDAWHF5xe4fpycz3/UgmKk2fOm6ZFEbDPdCwkBFo+qWUf
+         dCqhJGGpKxE3a6dZ3g38NDPBvasPzyOneV9XMov99BZXfbF1b+QcdPTYAk/nATQlYOUI
+         MBFraGOpSjt14f0Vsj8o29AoqHBbAJvSInjPFAMZD5xo+DWgL8jm/p7zb3x/y8tCae6A
+         OPomVJ/lmHC1omwV8xN7jO9vR8yTOyZT5ZM7Ei9KNw79OwlvK2WRV6KXjSTveKrNRGfQ
+         ibrw==
+X-Forwarded-Encrypted: i=1; AL+hErEyzhivpdlhCjHr2oWFlFzoSqeGwmOM0pYlhGZpMjgz52cBhjXWX/xBbV6ApObr1ehCoQaCOEahblRM6lQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJ8PymMFFi+X/k2fg8W9qg+sSa1PMNdiUQO1JOoACidq76qwDe
+	qXYyrULXEFJM+oRjvJXlEHbrk71tIQvouzc+NyBdsoK+b9EkZ5Ukq4TmbuHqoyWZrCA=
+X-Gm-Gg: AZFdTZcx4NXk4gZAysHqoLs6JNe9e7a7kD6obcB2ye9v01o0qkOMOFTXf3xXzbLCoyD
+	nrjQ0cD0EG8RsbBWHjz7A39hUXcbTzO7REwk/fTF48pnrNxIUsvyB0U3raiQsaJKl72PTNI2RFo
+	CNv0iGTS2FsGmZzSw3v6eIciV1PNkRaifv5DHVxuEUREpASMHokB8Q3ud0exB6rtuHk+DjcEBPi
+	V0sd50wIuk4xU79XOuTiEkzA6PGYAUFOZF59C203SzYfi745vbQWjZQcauy+2qRsrKGlb5h5gmd
+	2z69FEISYFed2PxtEXghIT1v4jtszRxfmonzUe3gLFbPM4lr2mN0I/iE51G1Kosg95oafpG2hKx
+	ZResNsrBmaEmmHL7O+F+Dl2CdnOOf/l5oXwJ+N0x3kLGQljQ+EXKtE6wRYnb++bBn/MgrTLlZ1v
+	7g1RLx313+xFrOKylmMDcq+Cy8/WF/FIWxr2vmruPhr02jy8727aD9eHgyqAFkPQ8nrHc2uCKWF
+	qqmwpulZgVY9CIkXd3p4CAMGNQOKErQphbVIdJd/krPMXnRZ8tqlE5v5exoa//SXkrNloWSg4Pg
+	fTh554ApS/Rg4G3QtZgvxzQHuq89xIOHIJd3UrdcJ/Genx60CiHgRDUfpQS2p6T1j2/Q3gP//6x
+	/GKg9bKmye92IdEEB/YN3VIELjOk9lbHbj/lSEPz0oWT9bHeZCtOoH0K/HjSGIMkCJJXoGBVA
+X-Received: by 2002:a05:690c:6806:b0:8b2:ff8c:63b5 with SMTP id 00721157ae682-8b660d78611mr15773097b3.46.1796434303728;
+        Fri, 04 Dec 2026 17:31:43 -0800 (PST)
 Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:d9f4:eaa9:479c:5d66])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e183acsm17228137b3.45.2026.12.04.17.31.40
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e183acsm17228137b3.45.2026.12.04.17.31.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 17:31:41 -0800 (PST)
+        Fri, 04 Dec 2026 17:31:42 -0800 (PST)
 From: Viacheslav Dubeyko <slava@dubeyko.com>
 To: glaubitz@physik.fu-berlin.de,
 	frank.li@vivo.com
@@ -86,11 +86,10 @@ Cc: linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	vdubeyko@coreweave.com,
 	Viacheslav Dubeyko <slava@dubeyko.com>,
-	Aymen T <atijari00@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 5/6] hfs: validate the partition map entry before following it
-Date: Fri,  4 Dec 2026 17:31:26 -0800
-Message-ID: <20261205013127.1533652-6-slava@dubeyko.com>
+Subject: [PATCH 6/6] hfs: stop at the first matching entry of the old partition map
+Date: Fri,  4 Dec 2026 17:31:27 -0800
+Message-ID: <20261205013127.1533652-7-slava@dubeyko.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205013127.1533652-1-slava@dubeyko.com>
 References: <20261205013127.1533652-1-slava@dubeyko.com>
@@ -105,19 +104,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If hfs_mdb_get() finds no MDB at the start of the device, it calls
-hfs_part_find() to look for an Apple partition map and reads the MDB
-at the start of the found partition. The start and the size of the
-partition are used as they are on disk, even if the partition overlaps
-the partition map itself or goes beyond the device.
+When hfs_part_find() finds a matching "TFS1" entry in the old partition
+map, it adds the start of the partition to *part_start and sets
+*part_size, but it doesn't leave the loop. It goes on checking the rest
+of the 42 entries, so without the part= mount option every following
+"TFS1" entry adds its start to *part_start again. As a result, the MDB is
+looked for at the sum of the partition starts, which is not the start of
+any partition, and the size of the last entry is used with it. Also,
+hfs_part_valid() checks the following entries against the already
+shifted *part_start.
 
-A partition cannot overlap the driver descriptor and the partition map,
-which take the first sectors of the device, and must end within the
-device. Check this for the found entry of both the old and the new
-partition map, and fail the mount if it doesn't hold.
+The new partition map branch of hfs_part_find() and the hfsplus code
+stop at the first matching entry. Do the same for the old partition map.
 
-Reported-by: Aymen T <atijari00@gmail.com>
-Link: https://lore.kernel.org/linux-fsdevel/45bfa4d7-e9e2-45f2-9e12-a794defae64a@gmail.com/
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: stable@vger.kernel.org
@@ -125,94 +124,21 @@ cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 cc: Yangtao Li <frank.li@vivo.com>
 cc: linux-fsdevel@vger.kernel.org
 ---
- fs/hfs/part_tbl.c | 53 ++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 48 insertions(+), 5 deletions(-)
+ fs/hfs/part_tbl.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/fs/hfs/part_tbl.c b/fs/hfs/part_tbl.c
-index 36add537d153..05c4c360bd68 100644
+index 05c4c360bd68..5764e282b779 100644
 --- a/fs/hfs/part_tbl.c
 +++ b/fs/hfs/part_tbl.c
-@@ -9,6 +9,8 @@
-  * a patch contributed by Holger Schemel (aeglos@valinor.owl.de).
-  */
- 
-+#include <linux/blkdev.h>
-+
- #include "hfs_fs.h"
- 
- /*
-@@ -49,6 +51,28 @@ struct old_pmap {
- 	}	pdEntry[42];
- } __packed;
- 
-+/*
-+ * Check that partition @part_index, which starts @entry_start sectors after
-+ * @part_start and is @entry_count sectors long, does not overlap the driver
-+ * descriptor and the partition map, which take @map_count sectors from
-+ * HFS_PMAP_BLK, and ends within the device.
-+ */
-+static bool hfs_part_valid(struct super_block *sb, sector_t part_start,
-+			   int part_index, u32 entry_start, u32 entry_count,
-+			   u32 map_count)
-+{
-+	u64 map_end = (u64)HFS_PMAP_BLK + map_count;
-+	sector_t part_end = part_start + entry_start + entry_count;
-+
-+	if (entry_start >= map_end && entry_count > 0 &&
-+	    part_end <= bdev_nr_sectors(sb->s_bdev))
-+		return true;
-+
-+	pr_err("invalid partition %d: entry_start %u, entry_count %u\n",
-+	       part_index, entry_start, entry_count);
-+	return false;
-+}
-+
- /*
-  * hfs_part_find()
-  *
-@@ -80,8 +104,18 @@ int hfs_part_find(struct super_block *sb,
- 			if (p->pdStart && p->pdSize &&
- 			    p->pdFSID == cpu_to_be32(0x54465331)/*"TFS1"*/ &&
- 			    (HFS_SB(sb)->part < 0 || HFS_SB(sb)->part == i)) {
--				*part_start += be32_to_cpu(p->pdStart);
--				*part_size = be32_to_cpu(p->pdSize);
-+				u32 entry_start = be32_to_cpu(p->pdStart);
-+				u32 entry_count = be32_to_cpu(p->pdSize);
-+
-+				/* The old partition map takes one sector. */
-+				if (!hfs_part_valid(sb, *part_start, i,
-+						    entry_start, entry_count,
-+						    1)) {
-+					res = -EINVAL;
-+					break;
-+				}
-+				*part_start += entry_start;
-+				*part_size = entry_count;
+@@ -117,6 +117,7 @@ int hfs_part_find(struct super_block *sb,
+ 				*part_start += entry_start;
+ 				*part_size = entry_count;
  				res = 0;
++				break;
  			}
  		}
-@@ -96,9 +130,18 @@ int hfs_part_find(struct super_block *sb,
- 		for (i = 0; i < size;) {
- 			if (!memcmp(pm->pmPartType,"Apple_HFS", 9) &&
- 			    (HFS_SB(sb)->part < 0 || HFS_SB(sb)->part == i)) {
--				*part_start += be32_to_cpu(pm->pmPyPartStart);
--				*part_size = be32_to_cpu(pm->pmPartBlkCnt);
--				res = 0;
-+				u32 entry_start = be32_to_cpu(pm->pmPyPartStart);
-+				u32 entry_count = be32_to_cpu(pm->pmPartBlkCnt);
-+
-+				if (hfs_part_valid(sb, *part_start, i,
-+						   entry_start, entry_count,
-+						   size)) {
-+					*part_start += entry_start;
-+					*part_size = entry_count;
-+					res = 0;
-+				} else {
-+					res = -EINVAL;
-+				}
- 				break;
- 			}
- 			brelse(bh);
+ 		break;
 -- 
 2.53.0
 
