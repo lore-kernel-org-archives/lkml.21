@@ -1,99 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442761;
-	b=OGc937Ox4gWGNMGiDAxP3cExWIwB6kkRp2oVm5ZwkDaWB7Vk5MpwCiqUSx7s3LMe06AE
-	 fLNLipB4lerjHgKOC5C3ORrrsOPKX1yDUFsnuPSY0MrBmhbBVv40Otq4S9m2NxsJG863m
-	 xx4OY8jfHkSP1+1Ux8wQ6y0MUZUv1F3VOX5WUwzNuEC3K/uE9P1ztW5Bj8nXSlEbLkysp
-	 PCfhC93IOM34FekUS+e9UERl9iG1NrHg+wft2p9dMZVzDcBZelx6oLXe+/QjuJSqUQqwz
-	 2fkg7f4BVCVXAkQy9VAmLgzguzJlgfyPiHVpx9+yNvS6MV1cAMW/2z3xI3PFLsZw25w==
+	t=1796442785;
+	b=x2DC+sbw4ejscw6CdLDOA3g2R4XK8A5vBgbGvmPj8dZjXHgx3u/Q917yVB/o2/0G2bd4
+	 a+uSBnrxo2SYT4ibFG9/ZI4YQbRa1Ru99KO12SP7MUdWvN6yzjlLTXvYw99ITiEmxGi3r
+	 8lwFnPdJKXamWQC3iGrodOQd8MrZJ1c8MA9smk2kUW3Nzi4r9Ug2X/6/cpzaHD3BxDpHw
+	 2TAWbDjZCRiDWZ0z+PIZ88Pqn8O791Tpy6IdgOAxsOrrkv+uCtzzx+6soFAiDWKgn3N8z
+	 4IAHOMZ7Z7o3Xqf3ZTpmlv2pCMpyg441Jyu8IDSyhr93hwK4DX1XJY9TN9hlZDpDHgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442761;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jYzaibOHieFhezSna86lpNJLkN/ZeEUbEpKdILRQAMU=;
-	b=xSEBVrPhJ0tvv5Zr3HQ05ufbx5HJ7tHtDjWVo0UJ5j7ODIfney9mCfYYYX4ed4Gr/nPv
-	 cm73922rm+CvCAQaLx0RDm9f3nkOU7iskLcd+9SN4x3wwgRAsvkE31CWAd9B3057Lu+c2
-	 XCSTUoLoIEGskcg2h5mOLQ/86n4AdzLoxRGAEcNCSkZmXIrS/R85PbzmOdl4RWVQK40Xn
-	 L+LIl+DNnNfoNtninIzKBPGfiP/kq8/t53fY36hyiBjDB69uuQW/bHxEekOc7e+QAFedf
-	 6QH7yeICy1ZZBESPr5+DlXvSEqupoChWOIiON7XE/ITT8GvMYSpvEVuLDKDx0Ceqfew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442785;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=lAH189zvweuQFybAfrqLHL+FxPL3WvHbqYrp9/delAU=;
+	b=zdbCZe6sdUACGPgjDe7z1BGbRUm23d5fKwOGTw612BaTeXxekEVH+yDVPcJRT3wVcfOK
+	 qRvlCXhTWi1JkFLcj16etCKeyIQ11W5P3ufYmmF4zEPKtNwrxPUyB04xeoLOJEYxUY826
+	 zdvB0pLo5l0cl7NFj6UiBDKdsoyNAjqhm3Y53CGtoOebfr3lzqeMuBTQ8RIMf8UdfJRma
+	 UijmKbHl6K3BB/fXCipBDPD25sTwGLDJ/fOcBIXDtgxKRGmCOvwm4+/dm/r0eQHAiED8I
+	 Ll7QFdaEHstzxns8OxBpjOA9OxweIy8GDnHyNTzdmEM7MHFuqzTPJDW/2aywPGyHCqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JBibZCh8;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcitjWlg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14501606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 03:52:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14501606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C59D0606A322;
+	Sat,  5 Dec 2026 03:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JBibZCh8
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38190551625so1926339eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 19:52:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796442760; x=1797047560; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jYzaibOHieFhezSna86lpNJLkN/ZeEUbEpKdILRQAMU=;
-        b=JBibZCh8OsyN/rYdpdEJlSsqyDXH2UItqcyZQ5WKTHWFDGJHdhuIPMG6so/z6edfoK
-         ic04CVbvztN+/MA9TD7JfAa1VAXLv9RkorO356fYL+jqDIkzcz/wrlsNWWc9BzD/254K
-         NskBxlXWmmRuEHKDbZ/3ADnub4Ht9SHMYibGMBNtHxZ8plKHDNxK2SWctePclsL4ogH4
-         dLD5uXXVIHRjtXR9cn5SzaK+DjiQY6oa4r/lqAmpt+pLxBx5WHKeVeG3V/9a1/2SPemR
-         cuJpewf2ieoPOExjj9p4KAQofXOykt9/6mpKNY+wqvAM/rbG5CpKoNSHyXtlNcHtLx1v
-         aJqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796442760; x=1797047560;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jYzaibOHieFhezSna86lpNJLkN/ZeEUbEpKdILRQAMU=;
-        b=giJ3gyq3MRSSMOMLIueYufQfG7hb7rAXMoy/KWnnLI18NR1IpGij+qWlIspecD/hUR
-         h58q/N7pdWPyQWb/RCVUg4eT9Eh6lWFNgdL8+8adwG+woPDHR7BDXKI0IcLkVe8OOvo5
-         qj/UOjGGEQzdpICj4V0lpb3o2ImJHDp/1kmqA+uZe98Xq/qmtqsqHTBRaOoRt9xPjT0M
-         mWRPvYQyfyNefIybCXlsU3IM1EvFuihrh9YloDLngJY2wfnBFONe3+PQvA5gfS4dzuDn
-         RlienZUbCLI2nvWDU3ENiT76WMuuRZai7pWY7g+prpeHa12q/mX5NmAlAlipJdiFdRxm
-         26rQ==
-X-Forwarded-Encrypted: i=1; AL+hErHI7PYQJUyOKefsjzONI8PyQqmGOkg12e0angBDDK1cgUeeJX26eg87ubIX3SchQQnBWcmW13k+fKjhpb4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoSPAn4ZI7nGidjIBqBfysOUF8xn4sAm5rues9r423yCtRdnzq
-	w4/bpAsXRyfR1hos0iVVSwSEn66xM+5ZrABF8NxSR7+M2NNEy0Aq/cYG
-X-Gm-Gg: AZFdTZcM+XbDFpYepDeEsbscSp4Rw7DUW+TcQq18SX4aduz7n3HBZlbKI6YOQJD27qm
-	KA3AfMaB0b4WQbz6W9JxW5I2tEEuQET8ALCUyJZ28kqlxbMubkrRCQcyvP/RthfYhg9qfiGWGUL
-	uliZH4CeXs5kN9eL766M1oIeXzz8Om7xvE8XtVhHg4FgQN9sN6KgZaNQocN2QYVtbxw4QWi4qu6
-	ZUB5h30R45muH/uxtvYySy9B+CbfzUQInGIfSI5KEOu1GOD58kyy0fYV5v7MsYOVc9DD8kzMb3+
-	b1HVVKOgA5gJg/TikM4HuH7oaMIvVLTgjOeMGSyZfAKWeSe3NWWNrETBV06wnP1k6m0+JJYuEsm
-	59wbv6/ZApS5UVfljgDRQPVIg2dp+qLjGj/YvkbqyYMnrPPs6kvYeby/HXFOWU4PEHIRxB6bDd4
-	bNWTOHxnZQ/VbtQC9ieh9he5qCML2MRRemsj3dOlN+zf+Js6tvSRS450Asjp0DFwRTP7Px7wJhU
-	VDfEkDORshHJPlgQZEG5kmx9TUW7GhrvPla8/zGBJQANl6bJqN7wziRYyyqLF3POC22gbV2KPg+
-	zB3WIVTiRxgLLvDw2/02VyazTMcFuYNP2trhNLOBQsTp1XN1yA==
-X-Received: by 2002:a05:7300:fe45:b0:387:58bf:9f7f with SMTP id 5a478bee46e88-38758bfa0f9mr2327296eec.35.1796442759880;
-        Fri, 04 Dec 2026 19:52:39 -0800 (PST)
-Received: from localhost.localdomain ([112.170.44.210])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm13676114eec.5.2026.12.04.19.52.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:52:39 -0800 (PST)
-From: Junyoung Jang <graypanda.inzag@gmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>
-Cc: Junyoung Jang <graypanda.inzag@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Gwanhyun Lee <gwanhyunlee@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] net/sched: sch_choke: fix skb leak on packet ring wrap
-Date: Sat,  5 Dec 2026 12:52:31 +0900
-Message-ID: <20261205035232.2243251-1-graypanda.inzag@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcitjWlg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E49C1F00936;
+	Sat,  5 Dec 2026 03:52:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796442785;
+	bh=lAH189zvweuQFybAfrqLHL+FxPL3WvHbqYrp9/delAU=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=UcitjWlgDTpSBeIOitb095u2vu+KcMtAwYEtpRrDgdMLEKdb8GqgG1gTA1/pbzKKH
+	 VKF/Qp6xQgzjA7ga9sAGLcz2t2wvpUvn8sQsFIGPw3inEZJxC1sqyM4kpIAWRX9ycd
+	 o6vaEDBY2C6cUi2+rZIAnr4jmbnJ7IL0rcNnpU90HLnhg5DeFaVkK09uwDHQRIvS1s
+	 7wEJr0/prYpHVUO+9RB2trEfMXnjYKcYTBHQvos4xF8R/7MslFn7xnGz5fV7fvvIZF
+	 EFm0i7D/S21o6e+68/fZl4468gluy7g2YqgEQwEvpeekmIrlMrWXE+AhNzCP3AJWkK
+	 2lOgZ+ZmfqTMw==
+Content-Type: multipart/mixed; boundary="===============1338737120893096628=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,146 +49,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-Id: <a679d457866ff79e81c4e12b19c7994d98604fef846acef678ffee3c2e6fa0ca@mail.kernel.org>
+In-Reply-To: <20261205032633.1702772-27-jarkko@kernel.org>
+References: <20261205032633.1702772-27-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 26/28] ioctl: Register the runfd ioctl range
+From: bot+bpf-ci@kernel.org
+To: jarkko@kernel.org,fsdevel@vger.kernel.org
+Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
+ a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sat,  5 Dec 2026 03:52:59 +0000 (UTC)
 
-CHOKe represents an empty ring with q->head == q->tail. When
-choke_drop_by_idx() removes a matched packet from an interior slot,
-it clears q->tab[idx] and decrements sch->q.qlen without reducing
-choke_len(q).
+--===============1338737120893096628==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Repeated interior drops can bring choke_len(q) to q->tab_mask while
-sch->q.qlen is still below q->limit. The next admitted packet moves
-q->tail onto q->head while live skbs remain in q->tab.
+> ioctl: Register the runfd ioctl range
 
-choke_dequeue() and choke_reset() then treat the ring as empty,
-stalling dequeue and leaking the queued skbs on reset or deletion.
-If qlen remains below q->limit, later choke_enqueue() calls also
-overwrite live q->tab pointers, leaking skbs during packet processing.
+TL;DR:
+- Possible misaligned ioctl-number.rst row may trigger a Sphinx docs build
+  warning or error
+- Commit message ioctl names don't match the header (RUNFS_GET_NFSD vs
+  RUNFD_GET_NSFD)
 
-Size q->tab for at least 2 * limit + 1 slots and use choke_compress()
-to pack live entries in FIFO order when choke_len(q) reaches
-q->tab_mask before admission. The slack allows at least limit + 1
-successful admissions between compactions, so the scan has O(1)
-amortized cost per admission without premature queue-limit pdrops.
-Keep the original skb retention bound in choke_change() when resizing
-the ring.
+>     ioctl: Register the runfd ioctl range
+>
+>     Reserve ioctl magic 0xB9, sequence numbers 0x00 through 0x0F, for
+>     RUNFS_GET_NFSD and RUNFS_SHARE_NFSD.
+>
+>     Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-An in-house LLM-based analysis tool developed by the authors
-assisted in surfacing this bug candidate and drafting the initial notes.
-Root-cause analysis, patch code, and reproducer results were manually
-reviewed and independently verified by the authors.
+This isn't a bug, but the ioctl names look wrong here.
+include/uapi/linux/runfd.h defines RUNFD_GET_NSFD and RUNFD_SHARE_NSFD, not
+RUNFS_GET_NFSD and RUNFS_SHARE_NFSD.  Could the commit message use the
+names from the header?
 
-Fixes: 45e144339ac5 ("sched: CHOKe flow scheduler")
-Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
+> diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
+> --- a/Documentation/userspace-api/ioctl/ioctl-number.rst
+> +++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
+
+[ ... ]
+
+> @@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
+>  0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
+>  0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
+>                                                                         <mailto:linux-hyperv@vger.kernel.org>
+> +0xB9  00-0F  uapi/linux/runfd.h                                       runfd uAPI
+
+Is the Comments column aligned here?  "runfd uAPI" starts one column to the
+left of the Comments text in the neighbouring rows, which puts it in the
+blank margin between the columns of this simple table.
+
+docutils can report "Text in column margin" for such a row, which would
+turn into a warning or error in the Sphinx documentation build.
+
+Could one space be added before "runfd uAPI" so it lines up with the
+other rows?
+
+>  0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
+>                                                                         <mailto:pasha.tatashin@soleen.com>
+
+
 ---
-v2:
-- Size the ring for holes and compact it before wrap, following
-  Paolo Abeni's and Sashiko's feedback on premature pdrops.
-- Preserve the existing skb retention limit during qdisc resize.
-v1: https://lore.kernel.org/netdev/20261126141137.1261866-1-graypanda.inzag@gmail.com/
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-Tested on net/main in QEMU/KVM with KASAN and lockdep enabled:
-  - On the unpatched base, the first matched-drop/refill cycle left
-    4,095 packets queued. After further admission attempts, deleting
-    the qdisc freed none of them.
-  - After 15,000 matched-drop/refill cycles, qlen stayed at 4,095,
-    pdrop stayed at zero, and qdisc deletion freed all 4,095 skbs.
-  - After 80 such cycles in a smaller queue, all 64 packets
-    arrived in FIFO order; qlen and backlog drained to zero.
-  - Shrinking a live queue from limit 8 to 2 retained three packets,
-    which were freed on qdisc deletion.
-
- net/sched/sch_choke.c | 34 ++++++++++++++++++++++++++++++----
- 1 file changed, 30 insertions(+), 4 deletions(-)
-
-diff --git a/net/sched/sch_choke.c b/net/sched/sch_choke.c
-index 73d3e673dc7b..1d1e2f63e3da 100644
---- a/net/sched/sch_choke.c
-+++ b/net/sched/sch_choke.c
-@@ -42,7 +42,7 @@
- 
-  */
- 
--/* Upper bound on size of sk_buff table (packets) */
-+/* Upper bound on configured queue length (packets) */
- #define CHOKE_MAX_QUEUE	(128*1024 - 1)
- 
- struct choke_sched_data {
-@@ -77,6 +77,27 @@ static unsigned int choke_len(const struct choke_sched_data *q)
- 	return (q->tail - q->head) & q->tab_mask;
- }
- 
-+/* Remove holes from the ring without changing packet order. */
-+static void choke_compress(struct choke_sched_data *q)
-+{
-+	unsigned int write = q->head;
-+	unsigned int read = q->head;
-+
-+	while (read != q->tail) {
-+		struct sk_buff *skb = q->tab[read];
-+
-+		if (skb) {
-+			if (read != write) {
-+				q->tab[write] = skb;
-+				q->tab[read] = NULL;
-+			}
-+			write = (write + 1) & q->tab_mask;
-+		}
-+		read = (read + 1) & q->tab_mask;
-+	}
-+	q->tail = write;
-+}
-+
- /* Is ECN parameter configured */
- static int use_ecn(const struct choke_sched_data *q)
- {
-@@ -269,6 +290,8 @@ static int choke_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 
- 	/* Admit new packet */
- 	if (sch->q.qlen < q->limit) {
-+		if (choke_len(q) == q->tab_mask)
-+			choke_compress(q);
- 		q->tab[q->tail] = skb;
- 		q->tail = (q->tail + 1) & q->tab_mask;
- 		qdisc_qlen_inc(sch);
-@@ -342,11 +365,12 @@ static int choke_change(struct Qdisc *sch, struct nlattr *opt,
- 	struct choke_sched_data *q = qdisc_priv(sch);
- 	struct nlattr *tb[TCA_CHOKE_MAX + 1];
- 	const struct tc_red_qopt *ctl;
--	int err;
- 	struct sk_buff **old = NULL;
-+	unsigned int resize_limit;
- 	unsigned int mask;
- 	u32 max_P;
- 	u8 *stab;
-+	int err;
- 
- 	if (opt == NULL)
- 		return -EINVAL;
-@@ -370,7 +394,9 @@ static int choke_change(struct Qdisc *sch, struct nlattr *opt,
- 	if (ctl->limit > CHOKE_MAX_QUEUE)
- 		return -EINVAL;
- 
--	mask = roundup_pow_of_two(ctl->limit + 1) - 1;
-+	resize_limit = roundup_pow_of_two(ctl->limit + 1) - 1;
-+	/* Leave room for holes before compressing the ring. */
-+	mask = roundup_pow_of_two(2 * ctl->limit + 1) - 1;
- 	if (mask != q->tab_mask) {
- 		struct sk_buff **ntab;
- 
-@@ -390,7 +416,7 @@ static int choke_change(struct Qdisc *sch, struct nlattr *opt,
- 				q->head = (q->head + 1) & q->tab_mask;
- 				if (!skb)
- 					continue;
--				if (tail < mask) {
-+				if (tail < resize_limit) {
- 					ntab[tail++] = skb;
- 					continue;
- 				}
-
-base-commit: 3c8881ee98069d3c8a1a0ad1fd6efd726e466297
--- 
-2.43.0
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
+--===============1338737120893096628==--
