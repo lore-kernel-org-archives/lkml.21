@@ -1,47 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796466623;
-	b=pzd3hX9vKv9wRAqpyTFhbjwNSpR+WeBUmKLbJ7Dhw4I7Yomxpp8F/2ttqMXMeeXHR/Ca
-	 4DwqEOFOIAODW4gQga2NnfwsLq0q+JdBA07jnk8op6jfSba+ZKbcCB2BCTSQoVAVnxClp
-	 /80XEeyB89V1giGR86L3jjdLgarVsGmTIW9ouDgjuhgNvPCafTT9s3zP8zfDJsjFLnxMs
-	 4aYmghI6TI+jIEctuyXMI3Dk9riAagTriq4lc/U9WGJDien0iIDBOS7k5WyLu6CpN2GOm
-	 juuHRGc/bv24gDLl1EEExi7bNmEbKf1J9xkD+CLnr7DwxqRBvlgzV+khx2EH+0vwFjQ==
+	t=1796466708;
+	b=Pd9OpaZp79AiNNMDrIn0oda+y2fQ8fqXVGZNq768XT4riCED7cFSHvFy0nJ/vOBmi17X
+	 P8+d4M/r4VY3trBhWrQEVh62sT9EVBFHyU+kEN5PPrznDdKRy7/D4gSFDaEM9cUzcVcwP
+	 1/WMgbNdUX9kNSBBieKH6cx9jVUXTWHDylGWM/m/SHVnpwnaQ1X3PrX1FioXjoq21tSz2
+	 v5u0GnmAdwtLSxcMFABevWfBjVH/BmW4Fjj/I+CrxpwbLKhUrrJDWryye4iZTBLfH6mW6
+	 p+jjZ6FMGtxoVg78reCSRYmHj5T20iKnSZXSeCWK6cxuur+bxNbc8NMScKZlYlTsbnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466623;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kkhbnFKxFsm5vxnY6M4GBvYDnGm9ymDVXNGyDMPtd30=;
-	b=49fo+ECloEdDXtV0A/CdapLxHgbxaG99XgwGLkKyEn1wx2z7R9wLHw1W54Es0SQRXyn6
-	 0flGPXkEmKrFLcxE6Fc1bBsAnJxeO3YSC6EAXBD92cP5hwbzj7SQRBMeFWvJvwC5pco/w
-	 g1DIgvV+dv+YFkpWsSSHxeFFdlLp+ih9nWnmM6VTWn9tJ5sITCMaf31BBQ05X5oSRWHpA
-	 0e5zexbC4ZlPKj28CiFSGratf+v5D6T1idj0MdQRcS1Oy4jIxOAlb94bitRX/DzItC2Xt
-	 z08flRDC50CphsZWD3MMvl9N5iLkUddFf4zqfGdGSFppqtOv0WFerLV3Btde7sYNnQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796466708;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=4KRUJeZv9E1bn4Gqbdtnu48GCV8RbyR9Up1qqIeNudk=;
+	b=y9ueks4QiRg4FTvb2RZ2hDgpVKqJOmF29yTe45+K9v2s+lesopj0LKH38Pfa5QGHxcz3
+	 Ro5JwyDBCmjtB192dpen3clW42SRBYtoYwudVOEPawCERw+3DrQLHom9jgSkkuEq1JNhA
+	 pYKtWEelHpu5/0gfA5n1fcRM++fGJTqpVxrQmTWsMj5XgLZVtB6Jms44XLMo4X+SOKEbR
+	 SO9A3oU0/Lrk1vlBAVyzk8trhZM1CAunkiCW7D6bTOqOonlCMx/2CiqwOjpXYH4gcyPo5
+	 K9uq+hMBa26ydbSJNgvVf8STVJKWVeHmRJWMYhSbAPph5aIMf/TmM517rXyBvrWqXvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=J3+gR80n;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7BD606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7BD606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=J3+gR80n
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=kkhbnFKxFsm5vxnY6M4GBvYDnGm9ymDVXNGyDMPtd30=;
-	b=J3+gR80nOjYiykkPDkj78Jdf4Scd16/esr43mPjOuzRiQ5S/M60WBrImL5ei/7
-	HaWndjGosHo9uUI7WGAInibofKmyhRU2aSlVrvwRZMmKVX6KmD/xQlgmeBnpdG8q
-	St09DgMQH8gcEknZJ7vq/zkjZcnxF9mJT5sd9T/71dV9I=
-Message-ID: <4018ee2f-0e68-403e-9dfa-848429bc5671@163.com>
-Date: Sat, 5 Dec 2026 18:29:50 +0800
+	dmarc=pass header.from=hygon.cn;
+	spf=pass smtp.mailfrom=hygon.cn;
+	arc=none smtp.remote-ip=101.204.27.37
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BAAF606A335
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:31:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BAAF606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
+Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jhPmB2TLDzVcB6;
+	Sat,  5 Dec 2026 18:31:22 +0800 (CST)
+Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jhPm84TB7zVcB6;
+	Sat,  5 Dec 2026 18:31:20 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+	by maildlp1.hygon.cn (Postfix) with ESMTPS id 9DF14164F;
+	Sat,  5 Dec 2026 18:31:20 +0800 (CST)
+Received: from qiuzhiteng-2U-Workstation.hygon.cn (172.25.64.90) by
+ cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.1544.36; Sat, 5 Dec 2026 18:31:21 +0800
+From: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>
+CC: Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn
+	<joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, Gregory Price
+	<gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>, Xin Hao
+	<xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, Yuan
+ Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>, Jianyong Wu
+	<wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>, Yibin Liu
+	<liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>, <linux-mm@kvack.org>,
+	<linux-kernel@vger.kernel.org>, Zhiteng Qiu <qiuzhiteng@hygon.cn>
+Subject: [PATCH v7] mm/migrate: don't batch the TLB flush when there is nothing to batch
+Date: Sat, 5 Dec 2026 18:31:15 +0800
+Message-ID: <20261205103115.2552729-1-qiuzhiteng@hygon.cn>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,91 +65,197 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 01/13] ntfs: limit writeback allocation to the dirty
- range
-To: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: linkinjeon@kernel.org, hyc.lee@gmail.com, ntfs@lists.linux.dev,
- linux-kernel@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
-References: <20261203040352.1161120-1-liubaolin12138@163.com>
- <20261203040352.1161120-2-liubaolin12138@163.com>
- <179640993906.154108.3521906504217124720.b4-reply@b4>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <179640993906.154108.3521906504217124720.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3F+6e5xNr1wwOLw--.37059S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWry5Aw48Gr1DtF4kAFWkJFb_yoW5CFykpF
-	W3KFs8trs8Kr1rJw18Aw40qr1F9w4rZ34UGw1rtwnFv3s8u3WvvF9YgF4jvFZ8CrWrGF4a
-	yF45Z34UuF4kA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2kskUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gDBjGsT56C3gwAA3s
+Content-Type: text/plain
+X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
+ (172.23.18.114)
 
+NUMA balancing migrates one folio at a time, but since commit
+7e12beb8ca2a ("migrate_pages: batch flushing TLB") it still unmaps with
+TTU_BATCH_FLUSH like any other MIGRATE_ASYNC migration.  When the batch
+holds one small folio mapped only once, there is nothing to batch, and
+the batched unmap can leave mm->tlb_flush_batched pending, so the NUMA
+scanner's next change_pte_range() can call flush_tlb_mm() before
+changing the PTE table.  With migrations running concurrently, that
+state keeps being refilled, and on this workload the scanner often
+flushes the whole mm as it walks the PTE tables.
 
+This slows scanning and keeps mm->tlb_flush_pending raised longer.  On
+x86, a migration that unmaps a PROT_NONE PTE while mm->tlb_flush_pending
+is set gets true from pte_accessible() and needs a flush too.  Without
+INVLPGB, the resulting arch_tlbbatch_flush() is a full flush.  The two
+feed each other.  In one run, 33% of the migrations overlapped a scan
+pass, although passes covered only 9% of the time.
 
-在 2026/12/5 02:45, Ernest Borowski 写道:
-> Hi Baolin,
-> 
-> On Thu, Dec 03, 2026 at 12:03:40PM +0800, Baolin Liu wrote:
->> A buffered write into a hole reserves space before copying user data.
->> If the copy faults partway through, writeback can allocate the clean
->> remainder of the reservation because it maps up to allocated_size.
->> After fsync and cache eviction, reads can expose old disk contents
->> instead of zeros.
-> 
-> Patch 13 of my delalloc series v5 [1] fixes the same bug in a different
-> way: writeback maps up to the end of the dirty folios that follow the
-> one being written, and zeroes a cluster larger than a page on the disk
-> only when some of its folios below initialized_size are not dirty.  I
-> ran your patch, ported onto patches 1-12 of v5, through our reproducers
-> on the current ntfs-next.  It passes the same ones as patch 13
-> (killed_short_write_wb, hole_fill_stale, stale_wb_race and the others).
-> 
-> Mapping one dirty range at a time costs time with clusters larger than
-> a page, because every new cluster is zeroed on the disk before its
-> first folio is written.  fsync() of 384 MiB written into new space, 3
-> runs each, on a kernel without debug options:
-> 
->    cluster size     your patch       patch 13         ntfs-next
->    512 B, 4 KiB     98-113 ms        111-140 ms       172-204 ms
->    64 KiB           242-260 ms       110-120 ms       170-177 ms
-> 
-> Your patch also makes mkwrite_past_init pass, which patch 13 does not.
-> That test stores through a shared mapping 2 MiB into a file whose
-> initialized size is 4 KiB, and then reads the tail of the first cluster.
-> Your patch zeroes the whole first cluster when the first 4 KiB are
-> written back, so the tail happens to be zero.  From reading the code, a
-> cluster allocated another way, for example by fallocate(), would still
-> show old data there; I have not tested that.  Zhan's "ntfs: zero up to a
-> page that a shared mapping makes writable" [2] fixes that case where it
-> starts, when the write fault moves the initialized size.
-> 
-> Would you be fine with dropping 1/13 from the large folio series and
-> basing it on the delalloc series instead?  I have not tested the large
-> folio patches on top of v5.
-> 
-> [1] https://lore.kernel.org/all/20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me/
-> [2] https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gmail.com/
-> 
-> Thanks,
-> Ernest
+The bare-metal benchmark compared the baseline with v5 on a two-socket
+Hygon 7447V (384 logical CPUs, 12 NUMA nodes).  Both kernels used the
+same v7.4-rc4-based mm-unstable tree and the same two Hygon die and LLC
+topology fixes.  The benchmark combined pointer chasing and allocations
+across 384 threads on a 120 GiB anonymous working set backed by 4 KiB
+pages.  For each seed, both kernels ran for 180 seconds with NUMA
+balancing on and 180 seconds with it off.  The throughput and interrupt
+counts below compare the baseline with v5.  The bare-metal benchmark
+has not been rerun with v7.
 
-Hi Ernest,
-    Thanks for checking this and testing my patch.
-    I ran into these issues while developing and testing the large folio
-series against ntfs-next as it stood at the time.
-    I should have checked for overlap with your delalloc series before
-posting. Sorry about that.
-   After going through both series again, I see that my patches 1 and 5
-address the same issues as patches 13 and 4, respectively, of your v5
-series.
-    I'm happy to drop those two patches and build on your fixes.
-    I'll hold off on posting v2 until your series lands in ntfs-next,
-then rebase the remaining patches and rerun the tests before sending it.
-    Thanks again for your help. You've done a really thorough job with
-these fixes, and I appreciate the time you've taken to check my changes too.
+             Throughput (million operations/s)       TLB IRQs/migrated page
+             balancing on       balancing off           balancing on
+  seed       base        v5      base        v5          base        v5
+  1013      17.41     27.88     26.85     26.98         207.5      29.8
+  1019      18.46     29.12     26.60     27.08         199.7      26.1
+  1021      25.57     28.33     27.08     26.85         181.0      29.1
 
-Thanks,
-Baolin.
+With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
+across the three seeds.  With balancing off, the changes were +0.5%,
++1.8% and -0.8%.  The last two columns divide the system-wide increase
+in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
+in numa_pages_migrated in /proc/vmstat over the same run.
+
+Let migrate_pages_batch() choose the unmap flags for asynchronous
+migration.  If the current task already has a pending batched unmap
+flush, keep TTU_BATCH_FLUSH for the tail so it can merge with that flush.
+The pending state belongs to the task and may cover another mm.  Rmap
+sets current->tlb_ubc.flush_required after arch_tlbbatch_add_pending(),
+and try_to_unmap_flush() clears it after completing the batch.  When
+nothing is pending and only one small folio remains, omit TTU_BATCH_FLUSH
+if folio_maybe_mapped_shared() is false.  In that case,
+try_to_migrate_one() uses ptep_clear_flush() for a present PTE.
+Large folios keep their existing behavior.  For PMD-mapped THPs,
+set_pmd_migration_entry() flushes regardless of TTU_BATCH_FLUSH.
+
+Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
+Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+---
+Changes in v7:
+ - Fix the build failure reported by linux-mm CI for v6.  With batched
+   unmap flushing enabled, the CI parent (dd7acb657528) declares
+   try_to_unmap_flush_pending() in mm/internal.h.  With it disabled,
+   the header provides a static inline stub that returns false.
+   The static inline definition v6 added outside that conditional
+   conflicted with the existing declaration in the CI build.
+   mm-unstable at 2d2d9f22c9c7 has neither declaration nor stub.
+   https://github.com/linux-mm/linux-mm/actions/runs/47491537730/job/145585174003
+ - Read current->tlb_ubc.flush_required in folio_migrate_ttu_flags()
+   under CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH.  This keeps the
+   pending check in mm/migrate.c and leaves mm/internal.h unchanged
+   on both bases.
+ - Built x86-64 bzImage and modules locally on both bases with batching
+   enabled.  The build on the CI parent included both MM selftest config
+   fragments used by the job.  On each base, also compiled eight objects,
+   including mm/migrate.o and mm/rmap.o, under UML with migration enabled
+   and batched unmap flushing disabled.
+ - The uninstrumented kernel on each base passed the p13a_single
+   single-page migration smoke test.  Traced both cases below in a
+   two-node, 8-vCPU KVM guest on each v7 kernel and reran the same v5
+   image as a control.  In both cases, the workload's first async batch
+   had global trace seq=2 on the CI parent and seq=1 on mm-unstable
+   and v5.
+   * Writeback: each kernel ran 200 attempts.  In the first async
+     two-page batch, the first folio returned -EBUSY with no flush
+     pending.  Both v7 kernels flushed the second page's PTE directly
+     and left no flush pending.  v5 deferred that flush.  The second
+     page reached node 1 with its contents intact.  move_pages()
+     retried the first page synchronously, so the final per-page status
+     showed node 1 for both pages and the test printed W_DONE valid=0.
+     The verdict uses the trace of the initial async batch.
+   * Eight-page batch: at least one of the first seven pages queued a
+     flush.  Both v7 kernels and v5 deferred the eighth page's PTE
+     flush and cleared the pending state at batch end.  All eight
+     pages reached node 1 with their contents intact.
+ - checkpatch.pl reported 0 errors and 0 warnings on the code diff.
+   With --strict it also reported one alignment CHECK for the two-tab
+   continuation indent requested by David.
+
+v6 and earlier test results:
+https://lore.kernel.org/r/20261205062847.2517357-1-qiuzhiteng@hygon.cn
+
+In v6, following Sashiko's review, the batching decision started using
+the current task's actual pending state.  v5 had predicted it before
+attempting the unmap.
+https://lore.kernel.org/r/sashiko-outbox-250401@kernel.org
+
+For comparison, in the earlier 192-vCPU KVM benchmark with a 60 GiB
+working set, v5 throughput with balancing enabled changed by -6.6%,
+-0.1% and +5.5% across the same three seeds.
+
+ mm/migrate.c | 42 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 39 insertions(+), 3 deletions(-)
+
+diff --git a/mm/migrate.c b/mm/migrate.c
+index f59dd50b3f229eb68098ab9b16b032f8fee36eb0..0737a373c850eadbaaa2710a4e77227e6069e1fe 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1227,9 +1227,41 @@ static void migrate_folio_done(struct folio *src,
+ 		folio_put(src);
+ }
+ 
++static enum ttu_flags folio_migrate_ttu_flags(struct folio *folio,
++		enum migrate_mode mode,
++		struct list_head *new_folios)
++{
++	if (mode != MIGRATE_ASYNC)
++		return 0;
++
++#ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
++	/*
++	 * Keep batching the tail if the current task already has a batched
++	 * unmap flush to complete, possibly for another mm.
++	 */
++	if (current->tlb_ubc.flush_required)
++		return TTU_BATCH_FLUSH;
++#endif
++
++	/* A batch with multiple folios can benefit from a batched flush. */
++	if (!list_is_singular(new_folios))
++		return TTU_BATCH_FLUSH;
++
++	/* Keep the existing flush behavior for large folios. */
++	if (folio_test_large(folio))
++		return TTU_BATCH_FLUSH;
++
++	/* A shared mapping can have more than one PTE to flush. */
++	if (folio_maybe_mapped_shared(folio))
++		return TTU_BATCH_FLUSH;
++
++	return 0;
++}
++
+ /* Obtain the lock on page, remove all ptes. */
+ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
+-		enum migrate_mode mode, struct list_head *ret)
++		enum migrate_mode mode, enum ttu_flags ttu,
++		struct list_head *ret)
+ {
+ 	int rc = -EAGAIN;
+ 	int old_folio_state = 0;
+@@ -1343,7 +1375,7 @@ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
+ 		/* Establish migration ptes */
+ 		VM_BUG_ON_FOLIO(folio_test_anon(src) &&
+ 			       !folio_test_ksm(src) && !anon_vma, src);
+-		try_to_migrate(src, mode == MIGRATE_ASYNC ? TTU_BATCH_FLUSH : 0);
++		try_to_migrate(src, ttu);
+ 		old_folio_state |= FOLIO_WAS_MAPPED;
+ 	}
+ 
+@@ -1856,6 +1888,7 @@ static int migrate_pages_batch(struct list_head *from,
+ 	LIST_HEAD(unmap_folios);
+ 	LIST_HEAD(dst_folios);
+ 	bool nosplit = (reason == MR_NUMA_MISPLACED);
++	enum ttu_flags ttu;
+ 
+ 	VM_WARN_ON_ONCE(mode != MIGRATE_ASYNC &&
+ 			!list_empty(from) && !list_is_singular(from));
+@@ -2018,7 +2051,10 @@ static int migrate_pages_batch(struct list_head *from,
+ 
+ 			cond_resched_tasks_rcu_qs();
+ 
+-			rc = migrate_folio_unmap(folio, dst, mode, ret_folios);
++			ttu = folio_migrate_ttu_flags(folio, mode,
++						      &new_folios);
++			rc = migrate_folio_unmap(folio, dst, mode, ttu,
++						 ret_folios);
+ 			/*
+ 			 * The rules are:
+ 			 *	0: folio will be put on unmap_folios list,
+
+base-commit: 2d2d9f22c9c7ae457ba93480ba82ebf57cbf0df8
 
