@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796459435;
-	b=JOWjghCWPUSSJeX9Wf0fFdJeiMOCZhfrbRC3pMwr4Vb0mrJlOsLzLF3mXht4/WMTh6if
-	 lfmls+p/tAwAi9T6k4Mo8ibUazV8ZAO/mDaCKEIa2ypVX3lCjyOrZ7gm+kCLFiAr62FWE
-	 +F9iVxk9D0qf5oQup4WgRIDGs7lx8BmQghwz37wcjbc/uFdBqQb3baVZteOaiNSrEyVEs
-	 A5AyuZherO16hbi/3BASideB1CZmV2QaK099NLiAyxUoVXR/3FQmljlXCA3Is9Ai6zw8Y
-	 +XY/57aQ6XYwk4iwt7y2eHoEo9aTaG24h6akYfJUYeg8YOCWvUftgKgMefgQFKCxssw==
+	t=1796459464;
+	b=WtDI+I/ogVChbsHNax4AujvTK63EpRpq12xtfcISRNkvJHhi4RQ6xpT7M8hUBNEmCu8E
+	 qat+rOJ7SqHCNNOwzjCcf2IzGL3FZypAQkTfcfj1QWn21cHHY6iRAvZHmU8EbtRF3/XdT
+	 sg6z5xpmBbOM86qhTTntul4wq8B6dsdweOXrtl7M639UgyOFpbEs0GEyVo2Wp64FVyspy
+	 Gb92Co1s6hdB2chn03iGUA0MvHRU5qrrvj843qXJX3j44b5sQ+0Ky4umFLoVS5nfRJ7U9
+	 JhqRlxJL+CFh0Cpv1HcxEt/cJbsDPk5O3w6pOSqzg9AOqonfIoo8X50tRIjgr/Md9wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796459435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796459464;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Iuq/KruD7Zp3BVxpimI+IV04UMzPyLoZBjAv0v6NE3Q=;
-	b=PpnROYt5Esm0eHnPgNWy537zPFVTI5cNzca4CDKVnSVj/BC3HCLS6Rcze5PdRSE4eYyA
-	 eeOTXhwCAIbOYJrZsWhiIPbWanus+gEsm4BkXtXp/8G/VgAQ5wxBDJkXErN5I38hwaeb0
-	 WaGFahyMFZSaSwYY9GjzZL8oggs73Gyz9DNsH+qtukm31MGp8dvAXm98H73Wuf3eiLz7i
-	 +EwG5oQz7nbZLGp5LmYTkC+guNkI8Ei5vrGrpdiE+Azu1RQeP9MEngBTGAr+xxEYQVvXo
-	 m/RRiF9bVBTUQC975SVYHvoLNeTgXBWu5gbsOTGl3UAEGSETgVRpC16aLfQgJdiI/XQ==
+	bh=b7NS5VjWHBGqszmq1yLLDbVRIEpdd9nMEt4Sq6/h+nE=;
+	b=1UZR2BgzYtAKJWDmwkdhJFkzp9E8hc6WB9Mi9kK+0PlqiRKS8/6DesyDjmIU9hR/Ip7e
+	 fn9hzsS1fcr32rHuQ82Exh6X59sZzLIBgDKU7nbSLK+YSFFSb94+NtrviqPmAvzWTwYGC
+	 3Vxo/8YjXKkYdEUjDVt9CPHQUTLPfiAXSrRWH+w4sb529Cs3r6gTFf5XEspIxvQYFj0Qv
+	 6x8TJcLGsPtd2lUs2uKtxVRSg5V1D3vHToBMk47nClKIBnHTLeD0JIKB1kgESQDC2jj8I
+	 RKsuZ3pxf0BAsH85HON0OyZE9ZuBfNWmK+qreAt8nkCO8AA2J7CkyeCDC0xsWl2U5OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c4wDlwJy;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ynz4TGL8;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712B0606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 712B0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01361606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:31:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01361606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c4wDlwJy
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a3c08d6928so2587738c88.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:30:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ynz4TGL8
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386c71feeeaso2198650eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:31:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796459434; x=1797064234; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796459463; x=1797064263; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Iuq/KruD7Zp3BVxpimI+IV04UMzPyLoZBjAv0v6NE3Q=;
-        b=c4wDlwJy4NQq8XG5B9pWcVGdsy4Y89XtiVrDLEn3aRvXKiH1BJ2bGwM99AgLCqmSEK
-         OQOvHCAyJGfAScePtO+yg6YglPks1H3DUJ0r1cG4jbEjIipU0IS/3uDPErq/ZHC9HGA+
-         xFeFoQr60fDu1lGGZa1Ql7MaHDzwcjCTg7ZmnQDIQK1eY/fNNFEl8jucPWiEtS7ng/5q
-         F4aYxKgNEPOIt7SgiTRAZg6UGel5WF9YotQzwrzouhyJK/UIxok/yQYXlIvesiIe7tOa
-         QQV+LmSwRJVMg9fap5iE2Dc4HQKF9ZMIHkzPhwwHUwpfCTUPcocGBLsD8Quq8ar7jY9W
-         0SgA==
+        bh=b7NS5VjWHBGqszmq1yLLDbVRIEpdd9nMEt4Sq6/h+nE=;
+        b=Ynz4TGL8e1mHfEwE3H1nlGUUrgRzHnuX6+6ThNqlzwJb7vMFzbMpYwHW0aiWoHV2hv
+         zqR4vz2mKkCVOl2m1CoeFH+COfz71gAeXZqcEwrUl5XGd0n7d71b0bpYNclq0P6bl3Bi
+         mMLSE7rL4f6EEfQ3I4YBzxA1ihzG1AS5mruotK1vq1kLKIG/4ibC5A2DCeOy6/eAJ11L
+         XMTC2+7aB7AvqEUlnhb44tX7orKdanGAWeSitQJgTsTIoWkAyDZj6GLWeNtcoN2u/PMc
+         bookajce1hvDxlSDiwbiPHlZVh1rfJY2Mq6x2WU7FfNLqCNHnAbc69zQ6sIvqMZfu80Y
+         8DpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796459434; x=1797064234;
+        d=1e100.net; s=20260707; t=1796459463; x=1797064263;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Iuq/KruD7Zp3BVxpimI+IV04UMzPyLoZBjAv0v6NE3Q=;
-        b=uI04j9bwq4cjamSXadlzBFRydBExzjxZ2uXG7YxWpgHkP2mXZpn2pypHi9vagDYe9v
-         UESoQZKcdFzwGMDnvd3MGVDUrSayxFtSwf2fBnKxxNJWY/osQzwMvu7BGj03TYdU1abh
-         wj9YLUPIWGwUIZaXpXOx/etCFU+2CdxDWMG3nAEtQQNe1wutX3oAU2JCjjaldQ7SHnxC
-         l8x+DfIx75DSUO0mBrGTe+RGzrAsLNdVBqNpfTGmIHl9Nkv19jX3NSC4pZm/TCL48v/Y
-         k4rhGvOXdvhdhEBnuebPxPMrMkG2IkV/dFDkcV3K05IJS5m9QStI3r6LLaJ81ZWc9Nyd
-         27Mg==
-X-Forwarded-Encrypted: i=1; AL+hErG4Y8AUCrN6qFhZxYGG6uYOpXeRWG4clZO4T765dZfy6ZwMpBUxZwHDl09iCGAwHabhBkVtKraNkeCfO1k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8agY1ws4pZIl/wwg7sy2ZtIR2I51/LOnJi/QXPAGzY8ukFLybs
-	irKLyhABGudXkTotrvn5UymvheheeBXY/JsmyYU5d0bbQosQ+gmPkYud
-X-Gm-Gg: AZFdTZcIros31imc/hlxngp6mMywFq/gI2wzQb24zntXX9tdUtLsp7waIo6FlyROknz
-	q7mvGPBm853y2A2Owm3RRHWGlL+aXiNAxHjW8ExivQNL2faUmNzznovjC57ofP4ky3JjxONES5d
-	yhw+68vioWFit6n6MCcHRYA6hRp7ow7k3v+QdYmW1rqxI2xPZIvApZZs9kBjzRUGZnVX5b2/y4O
-	uyaccnXuXF88DoHB+wYWkf2mNEGneXNrh/wnZiXU+P93/0dXp4StMSiXpX/N61vxKjUVieVZosM
-	0HnVZ5entdKHlye6gC/j8BK6SDeQFhbn9VGlttKxBAuZLjW2b52oL3Eq2VwbQriAtvek8/TC4c1
-	/pjEKKW4+t2a3sLKaGtEcOPDS2vidtWEvCvFsufTU+BHuKYrFbgYmLmgdsVM08sxl4cGdwyHO3s
-	l76aP2zSHuWTmzmZ+z6MnliA4ZCERECl6zE8IhvhVAiqy9k/lKazfsjSXr5Yw87CGjTFcF4AAjR
-	tVncckOgVKEnetx1oQ4p/F3rCJzKWlzGDnsl66/wDQwdHMjqTvQK2+dICcXT8pdSQcF4jiVicre
-	C8oNK1fuGa7OECioY1YJlmRNqjXDInYDHsf+gVLNdqoItAtX0Jta1WLeUP90jn8bxtrXt1Y+Rja
-	4dgouQLEuTipK
-X-Received: by 2002:a05:7023:e4b:10b0:1b5:5a81:d388 with SMTP id a92af1059eb24-1b5d706415amr3921733c88.4.1796459434394;
-        Sat, 05 Dec 2026 00:30:34 -0800 (PST)
+        bh=b7NS5VjWHBGqszmq1yLLDbVRIEpdd9nMEt4Sq6/h+nE=;
+        b=xRg8Gn8Q/VSdARJRkXIcy4kum/q8fSzd5Wo1WDcBRgCTDFlw1fkwGoc8g19Q6+T51a
+         BU6bAM2iKU28PyZQHzeEewafgAuWiBV3A/U1LQzTUAqlkqJRI69ks5JMZWrYz5GY2IEj
+         s9fovumBLzNcvrMG/ynCIA4lUY7N/7ELlG4goo68FY5s+TrITzIXWxV2iBPD4OjIT7ru
+         0LKnIGKSEduoNKZoejWliuI7W0cV//VvQAgTbR1lubgGkEGpvYSOz7Mty96CwREQd22H
+         tEK2samCvcIhFXs+w/GIZZQLFmBU/kZlL7/6ShWha0qRVdGqvWEFL35qFhcBsNBsjd/X
+         wf6A==
+X-Forwarded-Encrypted: i=1; AL+hErELQ0IAWoR5sDXE981L5QctEchoJ8FwhyxMgcXddSKgI4e/SBNqLv3/p7sdiBP2awUvjQcEzq9/n8y/LG0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+O78O5XJRLq9I0otS8H1FCq3tF5YqeAfueWU98fedZvP98Ig+5
+	svfWJRvm6mhCVLJBFCza67FrDKH7meO1DgO2x7eBMjzGgwovt5qKdg01
+X-Gm-Gg: AZFdTZds5uD1sk2dKN3GEqzINLQUroR6yysulQYk0ivdPDms697xVm5Zs6CBpcN12bC
+	TQGopZOKxqSXn4qmz/xv0aDq27VnkGbTdZgtadD1ya8PFxeqyT/VzLvt79Bh1M7e/dog5zxt7FM
+	X+8fqua/oalyVD+cA6uYGKLS/yiueP2E7RPrxNsz9YkHeLqYW52ltGFAXg3dWKgYiEsh501ee4u
+	Rr5eGaOx3nw6xfNE7Mod497tEH1PpItZWI/2cp2z31w+H/vh0ECIkpYiROSEEac1me33sofXSP4
+	WehzwmDVFXb0r3gETlOMrHR9JMdtCyuJRtPuFDb+22zAWxYiOp2/Laru+ZOLOoOYypIQEqbu5St
+	YQS1B5JvMvZx1yzEzH6M20yWQDtzBReItHcSS5B0SUmixK+QIbXjUm81oEwq1Lp9dvCkVxfX44L
+	vErSVG0UZWfxGrlZa3d5p6irbNecfxtMDL2WlG4jyHxPBMJgu4wIWi9kJ3VilFcTTxP4suWyA6v
+	j1JODFor7SDsSCeUIcAXFFQQyHsKFTRCS9IO8tOUY9kLDZZKaB358IJJdHxajYUSY6Rwn40sAid
+	dFyKeP26H+EMVcc5423TEfh3yAKExEnt/ISMEOprfiwfYqmXydmDe92kIixGrlhVS7M=
+X-Received: by 2002:a05:693c:884f:b0:386:de41:be4e with SMTP id 5a478bee46e88-387521de421mr4299802eec.27.1796459462653;
+        Sat, 05 Dec 2026 00:31:02 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm14499280eec.16.2026.12.05.00.30.33
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875220c35asm16840767eec.22.2026.12.05.00.31.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:30:33 -0800 (PST)
+        Sat, 05 Dec 2026 00:31:02 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
+To: Konstantin Sinyuk <ksinyuk@kernel.org>,
+	Koby Elbaz <elbaz.koby@gmail.com>,
+	Oded Gabbay <ogabbay@kernel.org>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: [PATCH v2] powerpc/pseries/hvconsole: Do not read past count in hvc_put_chars()
-Date: Sat,  5 Dec 2026 00:30:25 -0800
-Message-Id: <20261205083025.2602522-1-praneethb2002@gmail.com>
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] accel/habanalabs: Fix timestamp record release on reset
+Date: Sat,  5 Dec 2026 00:30:56 -0800
+Message-Id: <20261205083056.2602922-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -107,112 +100,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hvc_put_chars() always loads two unsigned long words from the buffer, 16
-bytes in total, whatever count its caller passes. Commit 934bda59f286d
-("powerpc/pseries/hvconsole: Fix stack overread via udbg") documented
-that the buffer must be at least 16 bytes and gave udbg_hvc_putc() a
-bounce buffer. Other callers still pass smaller stack objects:
+On reset, wake_pending_user_interrupt_threads() releases the pending
+timestamp registrations. For each record, under ts_list_lock, it unlinks
+the record, puts its timestamp buffer and then puts its CQ buffer. This
+has three problems:
 
-- drivers/tty/hvc/hvsi.c sends a 6 byte struct hvsi_query from
-  hvsi_query(), a 12 byte struct hvsi_query_response from
-  hvsi_version_respond() and a 14 byte struct hvsi_control from
-  hvsi_set_mctrl() and hvsi_close_protocol().
-- drivers/tty/hvc/hvsi_lib.c sends the same three packet types through
-  hvsi_send_packet(). hvc_vio.c passes hvc_put_chars() as its put_chars.
-- hvc_poll_put_char() sends a single char through hvterm_raw_put_chars().
+ - The record is part of the kernel buffer of the timestamp buffer. If
+   that put drops the last reference, the buffer is freed, and reading
+   pend->ts_reg_info.cq_cb for the next put is a use-after-free.
+ - The last put frees the buffer with vfree(), which may sleep, while the
+   spinlock is held with interrupts off. The interrupt handler path
+   defers these puts to a workqueue for this reason.
+ - ts_reg_info.in_use stays set. A compute reset can leave the process
+   running. If it then registers the same timestamp offset again,
+   unregister_timestamp_node() sees in_use, unlinks the record a second
+   time and puts both buffers again.
 
-Each of these reads up to 15 bytes past the end of the stack object and
-passes them to the hypervisor in the H_PUT_TERM_CHAR registers. The HVSI
-version query and response happen on every HVSI handshake.
-
-Copy count bytes into a zeroed local buffer and pass that instead. This
-fixes every caller at once. Drop the 16 byte requirement from the
-comments on hvc_put_chars() and hvterm_raw_put_chars().
+Under the lock, save the two buffer pointers, unlink the record and
+clear in_use. Then drop the lock and put the references. The pointers
+are saved first because the first put may free the record.
+unregister_timestamp_node() also clears in_use and unlinks the record
+under the lock before putting the references.
 
 This was found by an LLM-based audit that checks code against the rules
 stated in kernel comments.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 9158bf69e74f ("habanalabs: Timestamps buffers registration")
+Fixes: 1157b5d6b3b0 ("accel/habanalabs: optimize timestamp registration handler")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
 
 Notes:
     Changes in v2:
-    - v1 was "tty: hvsi: fix stack overread in hvsi_version_respond()". It
-      copied one packet into a 16 byte buffer. Sashiko pointed out the other
-      callers that pass short buffers. This version fixes hvc_put_chars()
-      itself, so it is a powerpc patch with a new subject.
+    - Rewrote the comment and the changelog. v1 said the code does what
+      unregister_timestamp_node() does, which is only partly true (Sashiko).
+      No code change apart from the comment.
     
-    v1: https://lore.kernel.org/all/20261205063536.2519566-2-praneethb2002@gmail.com/
+    v1: https://lore.kernel.org/all/20261205063651.2523441-1-praneethb2002@gmail.com/
     
     This was found by an LLM-based audit, part of research at UCSB SecLab.
     An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. v1 was drafted with GLM-5.3 and checked with Claude
-    Opus 5.5. This version was written with Claude Opus 5.5 after it checked
-    the Sashiko review of v1 against the source. I reviewed the patch and
-    take responsibility for it.
+    the code against it. The fix and changelog were drafted with GLM-5.3,
+    then checked against the source and partly rewritten with Claude Opus
+    5.5. The v2 changes were made with Claude Opus 5.5 after it checked the
+    Sashiko review against the source. I reviewed the patch and take
+    responsibility for it.
     
-    Testing: builds without new warnings with W=1 (powerpc pseries_defconfig
-    with HVC_OLD_HVSI=y), clang 23. checkpatch.pl is clean. Not
-    runtime-tested, and there is no reproducer. I do not have this hardware.
+    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
+    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
+    reproducer. I do not have this hardware.
+    
+    The kernel-doc of hl_mmap_mem_buf_put() says it "Shall be called from an
+    interrupt context", but its release may sleep, as the comment above
+    handle_registration_node() in irq.c says. It may be meant to say "not".
+    This patch does not change that comment.
 
- arch/powerpc/platforms/pseries/hvconsole.c | 8 ++++++--
- drivers/tty/hvc/hvc_vio.c                  | 4 +---
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ .../habanalabs/common/command_submission.c    | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/arch/powerpc/platforms/pseries/hvconsole.c b/arch/powerpc/platforms/pseries/hvconsole.c
-index 8803c947998e..3190cb7f9a16 100644
---- a/arch/powerpc/platforms/pseries/hvconsole.c
-+++ b/arch/powerpc/platforms/pseries/hvconsole.c
-@@ -13,6 +13,7 @@
- #include <linux/kernel.h>
- #include <linux/export.h>
- #include <linux/errno.h>
-+#include <linux/string.h>
- #include <asm/hvcall.h>
- #include <asm/hvconsole.h>
- #include <asm/plpar_wrappers.h>
-@@ -49,12 +50,12 @@ EXPORT_SYMBOL(hvc_get_chars);
-  * @vtermno: The vtermno or unit_address of the adapter from which the data
-  *	originated.
-  * @buf: The character buffer that contains the character data to send to
-- *	firmware. Must be at least 16 bytes, even if count is less than 16.
-+ *	firmware.
-  * @count: Send this number of characters.
-  */
- ssize_t hvc_put_chars(uint32_t vtermno, const u8 *buf, size_t count)
+diff --git a/drivers/accel/habanalabs/common/command_submission.c b/drivers/accel/habanalabs/common/command_submission.c
+index 8a3febc2089e..e823d3553e68 100644
+--- a/drivers/accel/habanalabs/common/command_submission.c
++++ b/drivers/accel/habanalabs/common/command_submission.c
+@@ -1098,6 +1098,8 @@ static void
+ wake_pending_user_interrupt_threads(struct hl_user_interrupt *interrupt)
  {
--	unsigned long *lbuf = (unsigned long *) buf;
-+	unsigned long lbuf[2] = { 0 };
- 	long ret;
+ 	struct hl_user_pending_interrupt *pend, *temp;
++	struct hl_mmap_mem_buf *buf;
++	struct hl_cb *cq_cb;
+ 	unsigned long flags;
  
+ 	spin_lock_irqsave(&interrupt->wait_list_lock, flags);
+@@ -1108,10 +1110,23 @@ wake_pending_user_interrupt_threads(struct hl_user_interrupt *interrupt)
+ 	spin_unlock_irqrestore(&interrupt->wait_list_lock, flags);
  
-@@ -62,6 +63,9 @@ ssize_t hvc_put_chars(uint32_t vtermno, const u8 *buf, size_t count)
- 	if (count > MAX_VIO_PUT_CHARS)
- 		count = MAX_VIO_PUT_CHARS;
- 
-+	/* The hcall takes 16 bytes in two registers; do not read past count. */
-+	memcpy(lbuf, buf, count);
+ 	spin_lock_irqsave(&interrupt->ts_list_lock, flags);
+-	list_for_each_entry_safe(pend, temp, &interrupt->ts_list_head, list_node) {
++	while (!list_empty(&interrupt->ts_list_head)) {
++		pend = list_first_entry(&interrupt->ts_list_head,
++					struct hl_user_pending_interrupt, list_node);
++		buf = pend->ts_reg_info.buf;
++		cq_cb = pend->ts_reg_info.cq_cb;
+ 		list_del(&pend->list_node);
+-		hl_mmap_mem_buf_put(pend->ts_reg_info.buf);
+-		hl_cb_put(pend->ts_reg_info.cq_cb);
++		pend->ts_reg_info.in_use = false;
++		spin_unlock_irqrestore(&interrupt->ts_list_lock, flags);
 +
- 	ret = plpar_hcall_norets(H_PUT_TERM_CHAR, vtermno, count,
- 				 cpu_to_be64(lbuf[0]),
- 				 cpu_to_be64(lbuf[1]));
-diff --git a/drivers/tty/hvc/hvc_vio.c b/drivers/tty/hvc/hvc_vio.c
-index 14c6a5564617..f385978baa9e 100644
---- a/drivers/tty/hvc/hvc_vio.c
-+++ b/drivers/tty/hvc/hvc_vio.c
-@@ -110,9 +110,7 @@ static ssize_t hvterm_raw_get_chars(uint32_t vtermno, u8 *buf, size_t count)
- /**
-  * hvterm_raw_put_chars: send characters to firmware for given vterm adapter
-  * @vtermno: The virtual terminal number.
-- * @buf: The characters to send. Because of the underlying hypercall in
-- *       hvc_put_chars(), this buffer must be at least 16 bytes long, even if
-- *       you are sending fewer chars.
-+ * @buf: The characters to send.
-  * @count: number of chars to send.
-  */
- static ssize_t hvterm_raw_put_chars(uint32_t vtermno, const u8 *buf,
++		/*
++		 * Put the references without the lock: the release may
++		 * sleep, and it may free the buffer that holds pend.
++		 */
++		hl_mmap_mem_buf_put(buf);
++		hl_cb_put(cq_cb);
++
++		spin_lock_irqsave(&interrupt->ts_list_lock, flags);
+ 	}
+ 	spin_unlock_irqrestore(&interrupt->ts_list_lock, flags);
+ }
 
 base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
