@@ -1,48 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796476650;
-	b=kXLTxHPYeUTb38Lr2kQpr1ebKvNSht4k2EV6LlQoAk2e8erjEg3ELMQFDpI6IaQoiZDa
-	 RT+ILKY88wOLsOHdPJamDHFLO1a4S82BM3IZsW1cu6kBLDzGG7EBGN5NKZ/J9CqJewOct
-	 SVQNqK+sT6HKhYpFHNkST03m4GqI7KGzy14+8yicdCR/03/YtGJaDHMmyR0m+WmEruGXI
-	 Bg1ns+3CCiHM1GZ6lEk8NPm9FFUutWoMwogVpXoHzxF8o9PIUBbvcNanKdMvwOQ73K5cC
-	 e+xzqShk9pUfL4QQB5ncb47kVRIyNG2C2FfETGQZ3MIC7U67tHboU+dfjAnWbfp1WGg==
+	t=1796476655;
+	b=ox83WpPb6YUXi0vZ+l9mlxj/JmCwduqFM45KP0vNa3CXebLiOCNDbSIswmQtpIogl3Cx
+	 kuNFFnN6aX//gruWSPEnCzHOTN1B4T74moUyn6+E70IMDOZ8toESPFr3ba/YA6zod7QXd
+	 QrOjRjfA4yCqHWqCaQgM/tZSC7p8jqpZM9ZN5eP1VTAyCAu49YC5DcAagQEZnOSibwOH2
+	 ciHfT15xE2Z7U50Ex13sW7sW4yNC3OtmlEON8fYCPSDE9ZnVSaJBI3dLpJq828Ut+q3DK
+	 uIMcywLdqC+Et6pH0w/E+s/eXxxXgehVj/Of0gm1y+vfNV7U3ovoHT5iKBS0ywJjhfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476650;
-	h=DMARC-Filter:DKIM-Signature:Mime-Version:X-Mailer:From:Date:
-	 Message-Id:X-Lms-Return-Path:Content-Type:Subject:
-	 Content-Transfer-Encoding:X-Original-From:To:Cc;
-	bh=It/CxyZQjXzeWJLoEukqiGBrcvWqT/ai+maAQXr0Mu4=;
-	b=RgutmW5YpG6h+nj8lMCpKcTY37eVA9Q20lmdKZwV593lhtes4u7wmwGVJjTdNa89vy1e
-	 DdMZYh1W8d74ZQYwQ72w+BP/gO+MbRNF+CfX8SZ6lcBI/UKIcTe006MDUGAwlarRRWvJo
-	 cS1/hUvgF4GGClHvMHkD1WZQ2cSOW3A6lwAbWOFEt0GWWqZQSowdEiRYdnMNF4HIxEQfH
-	 6UVvbj07AwqWeZQOT5p5RtQ9MSE7YLFgVRrJu5PrBHbkTHMHKadlc4SVUxKYNM1XCjXet
-	 yAB4f4iDlXZkyw45R/twsPTFPGbx9VjtUd+pnVOZTLQS1q6poPma4er2WXQTDD7cjPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476655;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Jwa1poKcGtCyrtCXdt2dTlOFfQnXYIYTzLDJ8OCHbW4=;
+	b=wQJPx5aUVmTZMweVAR4h9y/FSyOUJimm6wX/HBbPJvMVAF8amX/ceULE2zT+lOXk09CD
+	 YFaBCtq98LBKQfZe4ixZyvqAdq0JtwoDR6Z0hJYhbHw6d8OD2kXV9pTEtJVpl4rnd76le
+	 79vTNtfiVRsN+ytAc2ClqE6zdJUlICxXl4wGxvfDyin8dcG1+wPIla6XS+UxESqTAEkvA
+	 lqv3D8j/IMYO51uyXuGdKNdnUoQJSDBglowaEl2e5gJrcg6veFQika5erw8tVqNQ1Eno1
+	 iD1rLpDKW/GPlcP+O8+o6YHG1lL3fWHPxPySlgFR5IJgLBbTaqE+/DCexEkWCSf5JIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FGeG5Pxx;
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=sB5L9EJN;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xfOH3e0k;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60DBE606A332
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:17:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60DBE606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F6EF606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:17:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F6EF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FGeG5Pxx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796476643; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=It/CxyZQjXzeWJLoEukqiGBrcvWqT/ai+maAQXr0Mu4=;
- b=FGeG5PxxZyO0FhExqCH9l+K8xDds9hszJOd9YgAxXg5sQYxqiQp8mjdcpO6naGBloNwGTc
- w717NbIqLlSXHKTolIb/qrW/kOjKDwr8aaghHRtseqKGlvJTAunxrVGhZA0yE/eUoNtig1
- QLdLimo3mdmJnYCzhb4loxsBkZxS0tKWVo1eV++cQW4bfV5TBZWL+4gYTW6xsceVV5JalZ
- 19bmxhOFbsZxk6QE+oFEvHu2BK1AUGvZEaeGd6f3ghyuSlcj/0ZRDfqmlFfB6Yihk4F782
- 3bHkPH4DSLTWReVxphGmlA5Bds+toLI7tfgYrXDJ1Mn18YF+CjdHhTZmxlbaYg==
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=sB5L9EJN;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xfOH3e0k
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id D1AE57A0145
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:17:34 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Sat, 05 Dec 2026 08:17:34 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796476654;
+	 x=1796563054; bh=Jwa1poKcGtCyrtCXdt2dTlOFfQnXYIYTzLDJ8OCHbW4=; b=
+	sB5L9EJNjmgARTZpIVVerdOJDLJLk5QwXeIAZEvIMR7Z2IV/aP1l02vSut6/H8Ds
+	6z7ynorTj+Ha7URNNdO53wxlf7q6KYPukxi7tmykahpy0317dmfHxtL2KUYPDzN2
+	7OfyWKqDCeLFbOuffTXaVTzgXTHq4uEn4RY/ENiC+c4goTy4SEIsDi0wU7zimgrV
+	AVGjI4Hqd0r22v2dbRRvXfcTNTjCzWle0d+nTLcCQAWtMKl7BwizWGa08S01njQK
+	H7bHUL5CjwFzYDXh056AdrGuDujyiNnTO8uHlXYZVJnFwHon0MI3rXgRxz6dtUQ5
+	izhs9INGKh8NpCMAgVBtHQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796476654; x=
+	1796563054; bh=Jwa1poKcGtCyrtCXdt2dTlOFfQnXYIYTzLDJ8OCHbW4=; b=x
+	fOH3e0kNPogJWAIKOmA+/z6a4S5tAV3B4dfwJ53GBwMilFc44BZhi8wfEbNi4O4Z
+	j5iTE8a6K6o3UL7vZyr7RwvDBxNxBUnqwvUynJBiX5SX1pEyd13mjEk0piIEjScG
+	dTPQFGixv8lntYp9glOchRgRs7rAUXEELT4aMyex7Z2GZQnNuv6Kpbz+fOFszPwT
+	DEfBchqMbBC6ZfR6XrELJAhq0Pzx1B6LuyxHiIL5A+66kjO5ES2ssB5t+Y9umI5+
+	EpwWvcSFaFDyQ81on5bNno02jbwo+XOX35X2i1L3OT8U0SHssnylqX1vA8xXiFP+
+	2zN0xAP8Xd8SyY0whr4yg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796476654; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:qhR2j+xC7kaudo9Yt3Ayvde7PZlcZJCRMDFk/4rwlUtaMxy
+	AuM/H3W2XnHVT5blAYd3c/7Gkjz0JMiBR2XkB2hvzwT2GX9q4MyzwJdS95igh+oG
+	Pz8lOQo4Pbvtub7J2sVfMCfKPj4fr2gHew886wKKP0yrW054geuNS6kdB6FuhewC
+	yF3Uzg48y2YGpO5FwhoeyNJxHPiDfdeV/RAolVg1Wr3RBLzsICs0K9dNuH4YUk0O
+	mB9tJYpYO+YHQJKW+812WW939RF0rmUMVn6SIlhH+PvNBGRDmgkqqml49w+FfThu
+	FpMAhLwmMEBeyDAo/ksBSdYgXMbFRy2ynOZJ+6A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:L7OBGrOUVXfKhENSdn2+hSuBwWOx69MAulUKH8uoLW0=:SDTLpKWzkkBIoX0jM8+89mozLTqWxNLkDREhIkKaIXc=;
+X-ME-Sender: <xms:7Q4UaxT9-IffCL29iVXLfJjef5E1M7mQmpnSetTrGptaxJkQbmE5BQ>
+    <xme:7Q4Ua4Rpo27HvookfLR92B6ewQtcrbLpuBvZoVS8EZSZZdW5Ka-x3GCCsxIDrHALe
+    lZ7qF_S-1bcD5GKqeoZbwDQlBZ44cw5F3LvonG8HaR_JHLeQxR3_GY>
+X-ME-Received: <xmr:7Q4Uay6bhbTPvVaMrJ36wuSz-2jpFbeWjkJfXngqvjFjgQmyUiBCyNtp7GWcw-Fn7uYhPnybaXvXllDUtjqJ4Ez021LaD3LZ5iTTfg>
+X-ME-Proxy-Cause: dmFkZTEkpyEguLH2Wbna0yF3qqO1TOyBGCdvGjEm5S/2yx2BPCWTBrjmFNv2ZoG+ML2IO7
+    7TpFDAP9c+xpsMBOND5NM4kuzoqsUtjxObTaZ8OXCRNLOcB/dmX0FMV6NURuHWUCiDSrE4
+    8JMpmQIV9ZlfLf3bs8j3KDoR5bpNNhg249P9WXC8H1fwhKASheLK+NFmhnVQ31FAQekdAg
+    4QzKDXtMAsZpTpvm2m3qCpL9FNRCfM2UWdkQCjYmO+3tv11m7nm69sGkmBoHpmkUvsRkzz
+    iGYYF1me9Fsn1+BtanJgKC7uSuV47PQN8eOlAZnUIavrECURwGaajJeN6bzIXdT29gG6Sm
+    ttE2z0kKBw1/IynCh54uIFiwOLvZJaeo2/xptxPpoTiVMgbASZb12NejP9s23EqKS1j73b
+    4pf4/4Jbzlx1cobWRdsZUHECOxNLSEn7Idz+KCF3HVqGrrIwLTnn8dLIrfGbQf/13KNoJz
+    +ftQWESZPrifkoUcWllkCwolxeE/LZiW+2kOhh7W4Ybkm+nIR+aXKRXUXkdatsGKsrtN5L
+    T4dd6LhWaNPv5qkOivY6J8kKP4C0gBRqajuojficvIM9yZYr2OI+QWPzaJ9z71Kf3xLiu4
+    /OnkBvTvWTBR3QIO0oOZZllfjZKAKNcJF4UrJWGJeuzR7OvZ66274+RpdPVQ
+X-ME-Proxy: <xmx:7Q4Ua2ROJ3fnCxNx9A_kMuP0j0-PTl2WMY35IzJlcbFsqjp_PFfyqw>
+    <xmx:7Q4Ua9C5M6TzueuCdNVnIjVBLW7TkWeEA_Wzvm_g_K_Y56hTdA9EuA>
+    <xmx:7Q4Ua5K4VlxTqghQu39Aqcsv1B3Whxr5IkTdftuTPYJ4iTha5ZN9RA>
+    <xmx:7Q4Ua_9TkMzTqd5s8PlLl7trXghKydaTQgotH7PppFYfzgReYMa2mA>
+    <xmx:7g4Ua2ND2kNbjWWehN3nZrNggvYMO6vcgRSlhObNDZZHn9Psq41h3r3D>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 5 Dec 2026 08:17:32 -0500 (EST)
+From: Janne Grunau <j@jannau.net>
+Date: Sat, 05 Dec 2026 14:17:06 +0100
+Subject: [PATCH v4 1/5] rust: drm: gem: shmem: Do not use
+ drm_gem_shmem_dumb_create()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,128 +119,81 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Date: Sat,  5 Dec 2026 21:16:49 +0800
-Message-Id: <20261205131649.84007-1-zhaogongyi@bytedance.com>
-X-Lms-Return-Path: <lba+26b140ee1+2c2858+vger.kernel.org+zhaogongyi@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH] PCI/VGA: Serialize per-file resource counters
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-To: "Bjorn Helgaas" <bhelgaas@google.com>
-Cc: <linux-pci@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>, "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Message-Id: <20261205-rust-drm-gem-shmem-imported-sgt-v4-1-f6ccbdafbb76@jannau.net>
+References: <20261205-rust-drm-gem-shmem-imported-sgt-v4-0-f6ccbdafbb76@jannau.net>
+In-Reply-To: <20261205-rust-drm-gem-shmem-imported-sgt-v4-0-f6ccbdafbb76@jannau.net>
+To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Sami Tolvanen <samitolvanen@google.com>, Lyude Paul <lyude@redhat.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>
+Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ Janne Grunau <j@jannau.net>, stable@vger.kernel.org, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1666; i=j@jannau.net;
+ s=yk2025; h=from:subject:message-id;
+ bh=SDTLpKWzkkBIoX0jM8+89mozLTqWxNLkDREhIkKaIXc=;
+ b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmwRvgf9UTYKiv4aYgn39/+f12LKfzCGOXdHTOSOr/N0F
+ MMzLtt2lLIwiHExyIopsiRpv+xgWF2jGFP7IAxmDisTyBAGLk4BmEj6U0aGp5aX2Zx+L9u1ur9o
+ x8yoykOzVTbM4PW2mbZE+Ud6OOeLgwz/zPtYfzVkf7/T/7aT+cx3s31B34teZJ0w/XyB+W/L4UV
+ JHAA=
+X-Developer-Key: i=j@jannau.net; a=openpgp;
+ fpr=8B336A6BE4E5695E89B8532B81E806F586338419
 
-Concurrent unlocks on the same file can both pass the zero check and
-underflow a resource counter. On close, vga_arb_release() can then spend
-a long time releasing resources with interrupts disabled.
+The existing gem::shmem using Rust GPU drivers (Ashi and Tyr) are render
+only devices which should not set the dumb_create callback. When a
+driver with KMS functionality is added it probably will not be able to use
+drm_gem_shmem_dumb_create().
+The Rust gem::shmem::Object<T> wrapper should be allocated and destroyed
+from Rust code. DRM drivers have a `gem_create_object` callback which
+could be used to allocate objects from Rust. The C code will "destroy"
+objects with `kfree(object)` on error paths which is unsound if the Rust
+object's DriverObject contains fields with a non-trivial `Drop`
+implementation.
 
-Syzkaller reported an RCU stall during the release loop:
-
-  __sanitizer_cov_trace_pc+0xc/0x70
-  vga_arb_release+0x1a2/0x330
-
-Serialize updates to the counters, including the unlock checks and
-decrements, with the per-file lock. Drop vga_user_lock after unlinking
-the file. The final release has exclusive access to its counters.
-
-Fixes: deb2d2ecd43d ("PCI/GPU: implement VGA arbitration on Linux")
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Fixes: 80df573af9ef ("rust: drm: gem: shmem: Add DRM shmem helper abstraction")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Tested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
+Signed-off-by: Janne Grunau <j@jannau.net>
+---
+ rust/kernel/drm/gem/shmem.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
-index 3e58b2c05c8546cacc00ba8b881f625c195e0c83..5d30a6d0df584b61431e8d604ac18b4d4e1c94d2 100644
---- a/drivers/pci/vgaarb.c
-+++ b/drivers/pci/vgaarb.c
-@@ -1140,6 +1140,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 	struct vga_arb_private *priv = file->private_data;
- 	struct vga_arb_user_card *uc = NULL;
- 	struct pci_dev *pdev;
-+	unsigned long flags;
- 
- 	unsigned int io_state;
- 
-@@ -1185,6 +1186,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 		}
- 
- 		/* Update the client's locks lists */
-+		spin_lock_irqsave(&priv->lock, flags);
- 		for (i = 0; i < MAX_USER_CARDS; i++) {
- 			if (priv->cards[i].pdev == pdev) {
- 				if (io_state & VGA_RSRC_LEGACY_IO)
-@@ -1194,6 +1196,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 				break;
- 			}
- 		}
-+		spin_unlock_irqrestore(&priv->lock, flags);
- 
- 		ret_val = count;
- 		goto done;
-@@ -1234,22 +1237,26 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 			goto done;
- 		}
- 
-+		spin_lock_irqsave(&priv->lock, flags);
- 		if (io_state & VGA_RSRC_LEGACY_IO && uc->io_cnt == 0) {
-+			spin_unlock_irqrestore(&priv->lock, flags);
- 			ret_val = -EINVAL;
- 			goto done;
- 		}
- 
- 		if (io_state & VGA_RSRC_LEGACY_MEM && uc->mem_cnt == 0) {
-+			spin_unlock_irqrestore(&priv->lock, flags);
- 			ret_val = -EINVAL;
- 			goto done;
- 		}
- 
--		vga_put(pdev, io_state);
--
- 		if (io_state & VGA_RSRC_LEGACY_IO)
- 			uc->io_cnt--;
- 		if (io_state & VGA_RSRC_LEGACY_MEM)
- 			uc->mem_cnt--;
-+		spin_unlock_irqrestore(&priv->lock, flags);
-+
-+		vga_put(pdev, io_state);
- 
- 		ret_val = count;
- 		goto done;
-@@ -1278,6 +1285,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 
- 		if (vga_tryget(pdev, io_state)) {
- 			/* Update the client's locks lists... */
-+			spin_lock_irqsave(&priv->lock, flags);
- 			for (i = 0; i < MAX_USER_CARDS; i++) {
- 				if (priv->cards[i].pdev == pdev) {
- 					if (io_state & VGA_RSRC_LEGACY_IO)
-@@ -1287,6 +1295,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 					break;
- 				}
- 			}
-+			spin_unlock_irqrestore(&priv->lock, flags);
- 			ret_val = count;
- 			goto done;
- 		} else {
-@@ -1432,6 +1441,8 @@ static int vga_arb_release(struct inode *inode, struct file *file)
- 
- 	spin_lock_irqsave(&vga_user_lock, flags);
- 	list_del(&priv->list);
-+	spin_unlock_irqrestore(&vga_user_lock, flags);
-+
- 	for (i = 0; i < MAX_USER_CARDS; i++) {
- 		uc = &priv->cards[i];
- 		if (uc->pdev == NULL)
-@@ -1443,7 +1454,6 @@ static int vga_arb_release(struct inode *inode, struct file *file)
- 		while (uc->mem_cnt--)
- 			vga_put(uc->pdev, VGA_RSRC_LEGACY_MEM);
- 	}
--	spin_unlock_irqrestore(&vga_user_lock, flags);
- 
- 	kfree(priv);
- 
+diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
+index 2a07990ef366..901960d71673 100644
+--- a/rust/kernel/drm/gem/shmem.rs
++++ b/rust/kernel/drm/gem/shmem.rs
+@@ -389,7 +389,7 @@ impl<T: DriverObject> driver::AllocImpl for Object<T> {
+         prime_fd_to_handle: None,
+         gem_prime_import: None,
+         gem_prime_import_sg_table: Some(bindings::drm_gem_shmem_prime_import_sg_table),
+-        dumb_create: Some(bindings::drm_gem_shmem_dumb_create),
++        dumb_create: None,
+         dumb_map_offset: None,
+     };
+ }
 
-base-commit: 85a0cf7926b9e6883cbc515b8b5f77090d3b1889
 -- 
-2.39.5 (Apple Git-154)
+2.56.1
+
