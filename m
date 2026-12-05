@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796481276;
-	b=n/9qPB4kyBUwu5Qqb1xv0R/IgzLG9gYl0bRAv7MKOr+ALg7NE1D1YX0xItqBhB7oOdHR
-	 ZWzbR5V3vd8GiBAtipHsN04Oh0gel9do45cEe7voz5aO19xMx5bf6gf8YHlX1gEy7+eWH
-	 H0sSdPLfPGiSw+htky38mcK6Op+CKEPA9jRP8tr6g4stfX2hYHMTv13ui6VKqmGgVBc9q
-	 Tv8MJceMbs0076dEY+e7GAo6693pXt6oGYlezwOI01pRLZC2BkwCjMLac22krqyZvPuLl
-	 zJ2ipi4ZtcxJHQK4w/Miqb3GZVLir3uJakGdpaEypxIZgYDsNlnFfn56eU/th+jFpKg==
+	b=K7UUWZHThBqyzgzSXDRudXe2GAa9P8b1yvqmCrsoncU5pYu4wF5maC6uBcgc6aA1M1Oj
+	 eAyDPrHMGg30t1m8trZWLhWXFXC05iaZZRgJCNaeLZ7/qc8RSFlVnmw5c4XQuh0sRir0L
+	 /s4znYtx8QmIC0qn+RzMWIwFMlyYPF5Q5Jb/A4uzsfACqVItnlnpkPv/xvYsUpd19vgk1
+	 UldkKVWPTcEwB0B+CAJSlEnbITOCP/UvuMv79SQ6UiYziHYBEcJ4GvUg1Oi0FnnGtb/ih
+	 ySC9SIaXWIiiRAHXL+L8GSC1MNS7Efpqfw4kisuq6x5GtBaeYMRiO7wpxLui+GyV/zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796481276;
 	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=eHv0+hDQstTMrH6/u8DU7ymcxR43PZ9uScvE6fBIAQw=;
-	b=fwMFhKCouMmZbJZpUVCi//00CE1Lanq3S5pC2Z94SPdPZ5Xx/2ii+cEBDrXDH0dVJipe
-	 HW/Sknf8uZlGeMnu21c7ot45yHM1mqLWNGYJb8A3oLtHgsVrkdDhpysH4A4WwX9isblV4
-	 xra1coF+gDNKq++GE2aozLaNzMtJKRvuTqGTbUWcLTTyK2TTfD5Ya88se8GnkfV+eUXIn
-	 2XgkQmOBUuZexSsE9/TGrhMs854/jzya9KrscJ50E7ijKNTDLGkriDCceHxlgLFSt6mm0
-	 f4nVVe6YcjIickShwqHIAFW2GMc+T/XT3fXoYoNt7cYNh0l59QhqZd74eezMYt5ihkw==
+	bh=6+y7NO3wXkWe1SL+LofbVcWYjTQLR4r4+k8PiffBHQk=;
+	b=ov9WDVY0/ZL8xPmkJE40PI66u5esybLQW22RhyyBLlzJ5T2Mg7unAQ9RKA0td3xYuZZ5
+	 gpjYOQv2gQni3RCJ89LYc+kNWCBPBKnPbbeQ41Rrv7s3an74xwnd33Hd+hIDW0iIc/hDV
+	 IvcjmTn5NFfxj/tjBeSNiSmrbjeENFVbhvGQJSkaBMrcqUXaN8xGYQVJu/VScqj2RYYgo
+	 23SoDkylvktIKnrTvx9AhkRG91FquvPaVakuVZtE4CNJ7YV5gz6Gi6JOeVMKl2gQ/rQdf
+	 yY784QTI9uVobkGqLxJruAkifz80YPPhrjrytFnbvpYxxmLXwLT0yZkEBJkApRrHkkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=weissschuh.net;
 	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Sv5oRUAm;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=MDL9B6YH;
 	arc=none smtp.remote-ip=159.69.126.157
 Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96A4606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF86606A32F;
 	Sat,  5 Dec 2026 14:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D96A4606A333
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAF86606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Sv5oRUAm
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=MDL9B6YH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
 	s=mail; t=1796481273;
-	bh=wjR2bemsCrBTaEb+5D7sKOREGkRAiqdjcAvv9ME18aY=;
+	bh=g888vSvmLpskITQLU/P45Om8Q2b9rJIu3AE1WlO2MLQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Sv5oRUAmzKWGsS0NbW+Cw3zRTlAdwuBNxfbu0JbNHeTve2Rlu9JuVI2hus+0vDBCM
-	 qCUFsojb65vu6/INlprea0z4HG8p6+F3t7YYcVGEsP9a4rhInKu961q9y/7tBwa0cV
-	 KqQQCXl/5FQjlhz/LT6Y8q8xRfmreNn79y2YMjgw=
+	b=MDL9B6YHMvPwbkAovrAQMh6BRUi65lq1lN2JpVgE7q57q2LFTC9evc5EquNmIfCrK
+	 1AaMLYKgh4DiaZSw/nLiE42Zk+R42NQ2+tA/pmtjcYA2L/5Kt485vkVU2Jo8dNV26k
+	 /BEPYGpsqB4+SyIR00MQiVsfRlbNtO2JG2xWh/IA=
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Date: Sat, 05 Dec 2026 15:34:28 +0100
-Subject: [PATCH 1/5] selftests: vDSO: vdso_test_abi: Split out the alarm
- clock handling
+Date: Sat, 05 Dec 2026 15:34:29 +0100
+Subject: [PATCH 2/5] selftests: vDSO: vdso_test_abi: Handle unavailable
+ alarmclocks in clock_gettime64()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-vdso-selftests-alarmtimer-v1-1-da2313f7e6b3@weissschuh.net>
+Message-Id: <20261205-vdso-selftests-alarmtimer-v1-2-da2313f7e6b3@weissschuh.net>
 References: <20261205-vdso-selftests-alarmtimer-v1-0-da2313f7e6b3@weissschuh.net>
 In-Reply-To: <20261205-vdso-selftests-alarmtimer-v1-0-da2313f7e6b3@weissschuh.net>
 To: Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
@@ -65,78 +65,41 @@ Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
  Mark Brown <broonie@kernel.org>, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796481273; l=1845;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796481273; l=1097;
  i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
- bh=wjR2bemsCrBTaEb+5D7sKOREGkRAiqdjcAvv9ME18aY=;
- b=01Ldhkbf6zhBXtEYfdJE8DFIKDSqwGiji23oF3F051guIygBamLn9x9KQJ28PWwhV4dskDRj6
- pHECEDYyoOsDp+CQH5te8dNkmm6I816nynX5jIH+teOIcD/CKc0AK09
+ bh=g888vSvmLpskITQLU/P45Om8Q2b9rJIu3AE1WlO2MLQ=;
+ b=68Z3ZmEBI+nCObxnRwTrwvm8DppDayAvC2xOUNaDQNzZRkDZSSs1twh5+AaKgVrYSGfOMLY65
+ rUR2eGjyP6HBhdlySfYsnyC3zSt3NByq25h/NtMPnNh3wwdm9RHG8yz
 X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
  pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-It is going to be reused in more places.
+An unavailable alarmclock will return EINVAL. Use the test result helper
+to skip the test in this case.
 
+Fixes: befb4225588c ("selftests: vDSO: vdso_test_abi: Also test ALARM clocks")
 Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
 ---
- tools/testing/selftests/vDSO/vdso_test_abi.c | 39 +++++++++++++++-------------
- 1 file changed, 21 insertions(+), 18 deletions(-)
+ tools/testing/selftests/vDSO/vdso_test_abi.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/tools/testing/selftests/vDSO/vdso_test_abi.c b/tools/testing/selftests/vDSO/vdso_test_abi.c
-index b98ede039151..18073f83ac27 100644
+index 18073f83ac27..3e4eea19cd50 100644
 --- a/tools/testing/selftests/vDSO/vdso_test_abi.c
 +++ b/tools/testing/selftests/vDSO/vdso_test_abi.c
-@@ -78,6 +78,26 @@ static void vdso_test_gettimeofday(void)
- 	}
- }
- 
-+static void vdso_test_fail_skip(const char *func, clockid_t clk_id, const char *clk_name, int ret)
-+{
-+	switch (clk_id) {
-+	case CLOCK_REALTIME_ALARM:
-+	case CLOCK_BOOTTIME_ALARM:
-+		/*
-+		 * If no RTC device available or disabled in Kconfig
-+		 * the syscall fallback returns -EINVAL.
-+		 */
-+		if (ret == -EINVAL) {
-+			ksft_test_result_skip("%s %s\n", func, clk_name);
-+			return;
-+		}
-+
-+		/* fallthrough; */
-+	default:
-+		ksft_test_result_fail("%s %s\n", func, clk_name);
-+	}
-+}
-+
- static void vdso_test_clock_gettime64(clockid_t clk_id)
- {
- 	/* Find clock_gettime64. */
-@@ -129,24 +149,7 @@ static void vdso_test_clock_gettime(clockid_t clk_id)
- 		return;
- 	}
- 
--	switch (clk_id) {
--	case CLOCK_REALTIME_ALARM:
--	case CLOCK_BOOTTIME_ALARM:
--		/*
--		 * If no RTC device available or disabled in Kconfig
--		 * the syscall fallback returns -EINVAL.
--		 */
--		if (ret == -EINVAL) {
--			ksft_test_result_skip("%s %s\n", name[1],
--					      vdso_clock_name[clk_id]);
--			return;
--		}
--
--		/* fallthrough; */
--	default:
--		ksft_test_result_fail("%s %s\n", name[1],
+@@ -119,10 +119,10 @@ static void vdso_test_clock_gettime64(clockid_t clk_id)
+ 			       (long long)ts.tv_sec, (long long)ts.tv_nsec);
+ 		ksft_test_result_pass("%s %s\n", name[5],
+ 				      vdso_clock_name[clk_id]);
+-	} else {
+-		ksft_test_result_fail("%s %s\n", name[5],
 -				      vdso_clock_name[clk_id]);
--	}
-+	vdso_test_fail_skip(name[1], clk_id, vdso_clock_name[clk_id], ret);
++		return;
+ 	}
++
++	vdso_test_fail_skip(name[5], clk_id, vdso_clock_name[clk_id], ret);
  }
  
- static void vdso_test_time(void)
+ static void vdso_test_clock_gettime(clockid_t clk_id)
 
 -- 
 2.56.1
