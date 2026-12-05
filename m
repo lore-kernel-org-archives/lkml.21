@@ -1,115 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796502503;
-	b=P/xKSxhDR7SNiBHG0kEG5gbFQ4oIrQijUTy+KYIkmYg05JdP9a2BlU2Uc716Q3PWCfmE
-	 PvfakhyHZkz4SikovU2IcU0qaBXU0mGHg8l2Yz/+oTwVi+4QSXRwGEF6gS1/CUCvw8akz
-	 SXocMOv9jt7TZfDvc/LvKFMS/wDqKTBaw6LIXbLQhJGE3/49Wy7bkXz4K7lPefUzxY9rF
-	 DR9OVrEURxovVNd5Rf5a/FrmiYqliFlI4F82RHBOqJZZRmCMYCM+eaH6upm4SIRpR1e/E
-	 G+GCUprwCrlolxlEXnyO7+IctEUsGvm9vChgyKmQ8OzS8rtYWUFVOj/jBWmkVr7/9qg==
+	t=1796502926;
+	b=T3hX7cj62tE4ISzkKzGH85plVQd3KgdUk6BI5p0WroqENV/Mxr4pHjpEPn2KX2QHElPx
+	 9Sl1Q/wfPl1CAkUd1e8zoQcJlgfwhw9d+izP+oc9TNvFkuWBESN/QhS1rRTsudmC+NekF
+	 LTQ1DsSnAnz1KXA1demwwvL9k+CZDXeit9TYfXfiyf4EjRqeMfeiiejLPxhrujm9Ty0qK
+	 ce2tTEe7WoVEjdeIiqyhL0HoG6F4bL61sXk6z+tlyu7o5ZgkJOO1Mur23KKU4bWlTq+xy
+	 cszPluLOacJyPjCR0rJn/SmD8/c9d7j5VKY6I09tPtuqyw+LOZzdfD6Gk6WumuzXClQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796502503;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=T/+VNwhKm8oWtOqIdKhMgn9W+TB9VN3yMAr4utICN6g=;
-	b=bVjSVRG01ToaKgIS1DCSW9YOXGBKYgZhmXZEChDFPlBgZJdSQRGPpAdhZ+2c8qtgp3pP
-	 AE4LJILyCBiEWCXunJaQLiiXYH009MS7qhJ3VYbr21b/8wL9BqNR6t7B5UlGM40f/8Bgn
-	 ejGPu6s3xJqdDrHoPpYrkdClW6/Dsf70TFEE861TQvIAmPp9uU7jo//s92MJ1Mlc8SeyX
-	 e28dgKePbbs0c3IVvtwZYlJkUUT/o3AGojbxh9VvlS6WD9rH97ZaEUYEG8dZxmdCmAdEU
-	 T7ZkstDMVFjavP9DC1l+jiU0jKbbvAqVBR5cEf/IF8NM22fj8M1vRRaIBWqk+LIZK/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796502926;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=rqHR8rjYD5qypifDvT1ADJ3XR2hgEepwZLTTccd+dLA=;
+	b=5NCfIE/VTRaSFcOSHc7ISDLDEeWSjJNGK8fUwq/L9UPqvu1P/51c8tzue2Oe9AivS0Uv
+	 hhO+IWcrbcVP/To76vAHUCGP/lSXiJnEHt1M+Vl/7JVE4+Tfywow8dVTAKsvyfeC6vk2j
+	 YM2MA5/V1tDshZqk2wgMUuTEIBzqTOZN4MAKSiuMY6wSIS7pZEby6K0S8tE4KnooF2NSq
+	 HY0j7NXLrpaNP6AwIwLsRV4b1JShoaR//tUNlaq+gGVhvtj+xXbGouxzpTEbd4LvjIzl1
+	 dd1pT2LahaySe03HP9UzZTNVTh0gw7TRk9zObSpZWCn3bJQpUSwoRWWK4S1id/N/kPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJOkTXsc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRa1UR6x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A460A606A31F;
-	Sat,  5 Dec 2026 20:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F19606A31F;
+	Sat,  5 Dec 2026 20:35:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJOkTXsc
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 85B0D1F0092B;
-	Sat,  5 Dec 2026 20:28:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRa1UR6x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 104041F0092B;
+	Sat,  5 Dec 2026 20:35:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796502503;
-	bh=T/+VNwhKm8oWtOqIdKhMgn9W+TB9VN3yMAr4utICN6g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fJOkTXsc7AYMluwbDRLy/ceyCvIWvbSUFOosVaxG2tcBqg0Q+6vJEJj0CYUITTza6
-	 ozrAtfYVTb2b/CQhfXzFDw816JsbofXjesKwg0+jKYDwxAZYYcGaFUHSpB3Z+8bc2H
-	 EYSb93/0RgYq1Gh6jkw/u30qvRTRFTHVhu7wHSGqfAhHoo84uhHkIFAzjHVQ5t4KnI
-	 5OX01F0VXdiZuzMbM4OrgV7eurwYdb0sKRF16KDIvnFXJXkQJCgpombwZiFyVEX2HM
-	 ipx39+r0DF6yu2/AUtuxUHNLi1VLSoA/r+lD+NePgxsluq2fM7O0typ8WpcCkf1Ww6
-	 Pa6qG0Pw8Ya4Q==
-Date: Sat, 5 Dec 2026 22:28:19 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
-Message-ID: <axRz48HlUe--NnpX@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <axRCTbaneaPNOEBz@kernel.org>
- <axRdou_LGQ0L9RCA@kernel.org>
+	s=k20260515; t=1796502925;
+	bh=rqHR8rjYD5qypifDvT1ADJ3XR2hgEepwZLTTccd+dLA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=WRa1UR6xFG0nwEnNwu0okHrZQOEwgvoqx5BZP1WGblpsmTQg7FQQxudqLCOgDRf7V
+	 htc7cVi9K4e0PP7bZdRxsOHSDIePp1+viYye2STdJxAOW3jWT2/nehA1H5FOXUmM5J
+	 43BUZBiyqnLZbATS/v4Bec0LZmjzSdgEvrCLE41kSUc8tPMLl8qVkMmHCrkWy69w3P
+	 JNFfnTk1JG3229tuiZD5zyZ6XdIPn0+7MfmGTQwdQFHUCBkCkTtN3n+8WN9YikvLy+
+	 Msge1OFt3WGjoIGbUj5aoWvA6Oh6cOU/HRvvw1MLrwpjUw7MU6vRlnwiflS00x8UYV
+	 QQ0FlOyc7kxqw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Kyle Zeng <kylebot@openai.com>, kernel test robot <yi1.lai@intel.com>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, Lukas Maar
+ <lukas.maar@tugraz.at>, linux-kernel@vger.kernel.org, mingo@redhat.com,
+ outbounddisclosures@openai.com
+Subject: Re: [PATCH v2] futex: Use a keyed hash for global futex buckets
+In-Reply-To: <au4aHJEyPVADFf7L@com-75606>
+References: <20261019183334.29433-1-kylebot@openai.com>
+ <202611050816.9e42490c-lkp@intel.com> <au4aHJEyPVADFf7L@com-75606>
+Date: Sat, 05 Dec 2026 21:35:22 +0100
+Message-ID: <87qzfvlb3p.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,64 +59,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axRdou_LGQ0L9RCA@kernel.org>
+Content-Type: text/plain
 
-On Sat, Dec 05, 2026 at 08:53:26PM +0200, Jarkko Sakkinen wrote:
-> On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
-> > On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
-> >  > v10:
-> > > - Reduced to *SINGLE* new syscall.
-> > > - Rename nsexec_open() to runfd() and update the related interface names.
-> > > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
-> > >   namespace descriptor.
-> > > - Drop the in-tree nsexec selftests and package the standalone ucells
-> > >   runner in the Buildroot runfd image.
-> > > - Include the runfd kernel-doc in the userspace API manual and register
-> > >   the ioctl range in a separate patch.
-> > 
-> > LSM pollution is the next potential target of redundancy now that
-> > syscall pollution has been fully addressed.
-> > 
-> > At least these are low-hanging fruit:
-> > 
-> > 1. security_runfd_free() is redundant against namespace_free().
-> > 2. security_runfd_share() should be replaced a shared hook with
-> >    Landlock, which already contains an equal hook.
-> > 
-> > I'll address this and then I don't know i.e., need to see first 
-> > how LSM surface appears after these updates.
-> > 
-> > My goal is to squeeze this patch set around 2000 LOC but not
-> > sure if that is possible :-) A realistic bet would be something
-> > like 2300 LOC of added complexity but let's see how this goes.
-> 
-> After:
-> 
-> 	85 files changed, 2446 insertions(+), 267 deletions(-)
-> 
-> That's ~100 insertions of complexity reduction.
-> 
-> I'll look the remaining LSM surface and try to see if they can be
-> tackled; or do they stick. Less is definitely more here.
+On Fri, Nov 06 2026 at 10:19, Kyle Zeng wrote:
+> On Thu, Nov 05, 2026 at 09:04:47AM +0800, kernel test robot wrote:
+>>   0fcb05b723 ("Merge tag 'libcrypto-fixes-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux")
+>>   c44a057178 ("[PATCH v2] futex: Use a keyed hash for global futex buckets")
+>> 
+>> 0fcb05b72344f408 c44a057178cbedbc04c63404258
+>> ---------------- --------------------------- 
+>>          %stddev     %change         %stddev
+>>              \          |                \  
+>>  7.026e+08            -6.0%  6.607e+08        will-it-scale.224.threads
+>>    3136755            -6.0%    2949754        will-it-scale.per_thread_ops
+>>  7.026e+08            -6.0%  6.607e+08        will-it-scale.workload
+>
+> I wonder what is the best way to run this above regression test and what
 
-This is the refined set of hooks and I think all have a place in the
-life-cycle:
+The answer is in the quoted text to which you replied to:
 
-- runfd_alloc(): authorize creating a run.
-- runfd_clone(): authorize spawning into a specific run.
-- namespace_use():
-  - RUNFD_SHARE_NSFD: check whether the caller may add the namespace to
-    the run.
-  - clone3(CLONE_INTO_RUN): check whether the caller may enter each
-    destination namespace it isn’t already in.
+>> The kernel config and materials to reproduce are available at:
+>> https://download.01.org/0day-ci/archive/20261105/202611050816.9e42490c-lkp@intel.com
 
-Only by a pure guess, I'd expect security vulnerabilities appearing if
-namesace_use() is not invoked both at the time of namespace addition and
-entrance.
+No?
 
-It's a clean LSM surface as far as I'm concerned.
+> will be an acceptable threshold for the patch to be merged.
+> I'd like to iterate on the patch, fixing the issue while avoiding the
+> the performance regression.
 
-Br, Jarkko
+You might try the following:
+
+futex_init()
+{
+	...
+	get_random_bytes(&futex_hash_key, sizeof(futex_hash_key));
+        ...
+}
+
+struct futex_hash_bucket **futex_queues(void)
+{
+        ...
+	u32 hash_key = (*(u32 *)key) ^ futex_hash_key);
+        
+	hash = jhash2(&hask_key, offsetof(typeof(*key), both.offset) / sizeof(u32),
+		      key->both.offset);
+        ...
+)
+
+or something like that, which would remove the compile time constant
+from the hash function while at the same time preserving the
+performance.
+
+I know that's not the same in a cryptographic sense, but it might be
+sufficient to remove the initial threat you are looking at.
+
+Because your proposed solution is also prone to the collision checking
+approach because it's just a matter of effort to decode the extra
+inconveniance of the boot time established siphash seed value, no?
+
+Thanks,
+
+        tglx
+
