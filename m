@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796444436;
-	b=BGCIYMbHh2DyG7PkadjeuyvW3P8p3g/Ydi/9ONWeaRoLfYeCLBOEYjQz9EHkFVTusRvP
-	 DVrdvt5ziGpGO8+AmOh2ya85RuQuDuSDfR7FLqYjOusrgshvI/HS3WmcwoMVja1LsN5EI
-	 +9RaB8Xfiw7w2PGIH8eUwsuYihOcKUJgUbL5BP2ydF/WOE/04aGMQvvdIwggcOhqjRNTI
-	 JPMYtgc6mVjDZE1eWce7xlxfVoPEoAV7JynD/YoUc5b8pt7NgcJRy3998X0ODvzq6bLE3
-	 tkJ9coNiArc9C97Rue7vpr4wqErZdxMjdv02mdSvmmta+hTG3XcG9+TPpgRca64RXtg==
+	t=1796444459;
+	b=mt8/EQY6p8Pb10YRr6byZKUu93495b5bedsTrarV/BWoQtkE9RdX/o/05hDMZKP76gE1
+	 rGdXf3Fz+MVPzkIiLijqP7NtoMqHyaePWAek9lx+W2Vc3oJ00/zdwyhNca5voTRW49zUN
+	 d1t6roFzUBhj1017U2SJQEJkQLbaqtGlCHHKlbthuP2OXkKycB3C+ueff+mpyvdrRAbBf
+	 4hQNAZCrEewRRarhWmHoe13jtcCBG0IrU0Yow0HYTGg3gdfzemoSVgJxaR04zNBYT2vlv
+	 Oe6ngaGpK/g1yuU7JYjhmY+0IqwOpvJGAHzJzmpQZ+HsU2jnT3GNORs3V7docwxxZMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796444436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444459;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=DuCUdIAoyVRaMtCBwqv1syNBOjdLJULi6ZYped/BeDo=;
-	b=p+cB2Nk1uwBK5S5FnZ2+bfifPCLwFoM669vBGmQdF/qZYKtDsbhKJD810OcsGysu72IF
-	 sjlPWdDew3j/B089zZrN29n5j2NFfZiKst06DTgwlBDFgLulM5wuu3HhLnB8M7JVfBbCY
-	 WhGf+MM2ul8LpbSKvfaYhqkFoPQBHPvauZkgb7Lig9f4h2MTrBVIwKzW7DL//Qc4RhTve
-	 AdfmaPXlj5I0kWu6BqHNHCWWDhLG3WReOc2+9MZpEKRxxZOGO3fuOH6zeGU8n3BGZfmq0
-	 1h9FhyzHEmAD5v+hViEBJfB/k1kJQqnOQucLknu8Uj9KKCiP/DP0QfeaYJlPu69tbUw==
+	bh=6v8A7tsMa6mKCgcbl2AGNCqrgjkB2EEOXsobeMqFFuI=;
+	b=qXAmmmDp+phn2hPJFnF6XiMWvEtvp05510FR5heLv/Pib8L9rVeiLtKKt1HpL7H9RjMI
+	 GxacU2U1wsa4+d694VKppeX65k7SfiCRPmhNkJa+2+8fd0zBhXIb6o8JPvek7SwMwOJMk
+	 ZBmGIAIN8bDmaiaJncoYA5N1BdKb9Nt8fENlDDKgn7zS6AluNbZc4rfqveUSAyfCFfM0M
+	 1FYhLSDVDsRdE5uLXRRuecaishyXF2sqHT4JKu9ojnhWvghmGzxdXOCkIATaQfINdGTCz
+	 dH8mExUACBQv+ozTdXM87nP/y8E/0M7VvDKiXrfjW8yKvaB7XzYa6swTuBV38zSj3dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LzM75b8X;
-	arc=none smtp.remote-ip=91.218.175.2
-Received: from mta0.migadu.com (out-2.mta0.migadu.com [91.218.175.2])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bpCxht20;
+	arc=none smtp.remote-ip=95.215.58.203
+Received: from mta1.migadu.com (out-203.mta1.migadu.com [95.215.58.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5865E606A32D
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:20:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5865E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E424A606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:20:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E424A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LzM75b8X
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bpCxht20
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+ZUG3bJa50he7tcvPpCxCUPlv8M49005zVuo4g08uVU=;
+DKIM-Signature: a=rsa-sha256; bh=lukWA4QA/A8/mC32DeFolfNKimRoM0Y9OR1XVpzvODU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796444433; v=1; x=1797049233;
- b=LzM75b8X0UTL4iMEwhh1a8d1hFu/U3iFLk0Y5RBMIwnLARNg/No0n0jxy8CPdQuizP2M/97X
- j3Ww+78VjsgbcKLOtuiolwu1tQzZ22proBrqd7Z4P8BtjXlbhkrUKeIux4nlUr9WRrhBDhnZh6l
- bqyT9aVHHllWYBIHeP9A0Cxk=
+ t=1796444456; v=1; x=1797049256;
+ b=bpCxht20HzOoeGDB1LmDU8jHBE8HG9NSYm7IrqMMpmiItCS2qIpGfF5N+x6zzTvLnzq3xXDi
+ DhoST6/KsQDnQgs/bCIZxLvaRTZm79vsgWEDgjU1iitcPfIJZ/rqFsIi+agkSS4MmTOZfftBDiX
+ QkHZsFECbjb9K35pdTkuyc+s=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c787d923fbc5ed10;
-	Sat, 05 Dec 2026 04:20:31 +0000
-X-Mizu-Trace-ID: c787d923fbc5ed10
+Received: by smtp.migadu.com with ESMTPS id 137ccebe1fdd33ea;
+	Sat, 05 Dec 2026 04:20:56 +0000
+X-Mizu-Trace-ID: 137ccebe1fdd33ea
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <71bfee63-057b-4d29-b0ae-aca61d6e3abe@linux.dev>
-Date: Sat, 5 Dec 2026 12:20:25 +0800
+Message-ID: <a42407a5-55f6-44d4-a9a5-ec5fb05a01f4@linux.dev>
+Date: Sat, 5 Dec 2026 12:20:52 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,17 +59,17 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 02/12] cpuset: introduce partition_disable()
+Subject: Re: [PATCH v6 03/12] cpuset: introduce partition_update()
 To: Ridong Chen <ridong.chen@linux.dev>, Waiman Long <longman@redhat.com>,
  Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
  =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
 Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
  Ridong Chen <chenridong@xiaomi.com>
 References: <20261129024431.2485721-1-ridong.chen@linux.dev>
- <20261129024431.2485721-3-ridong.chen@linux.dev>
+ <20261129024431.2485721-4-ridong.chen@linux.dev>
 Content-Language: en-US
 From: Guopeng Zhang <guopeng.zhang@linux.dev>
-In-Reply-To: <20261129024431.2485721-3-ridong.chen@linux.dev>
+In-Reply-To: <20261129024431.2485721-4-ridong.chen@linux.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
@@ -78,112 +78,88 @@ Content-Transfer-Encoding: 8bit
 在 2026/11/29 10:44, Ridong Chen 写道:
 > From: Ridong Chen <chenridong@xiaomi.com>
 > 
-> Add partition_disable() to consolidate updates to key cpuset structures
-> during partition disablement, including:
-> 1. remote_partition
-> 2. effective_xcpus
-> 3. partition_root_state
-> 4. prs_err
+> Introduce partition_update() to centralize updates to key cpuset structures
+> during a partition update, including:
+> 1. effective_xcpus
+> 2. exclusive_cpus
 > 
 > Key operations performed:
-> 1. Cleaning up remote_partition
-> 2. Removing exclusive CPUs via partition_xcpus_del()
-> 3. Recomputing effective exclusive CPUs mask
-> 4. Updating partition state and error status
-> 5. Triggering required scheduler domain rebuilds
-> 6. Sending partition change notifications
-> 7. Propagating the change of the parent's effective_cpus
+> 1. Adding and removing exclusive CPUs via partition_xcpus_add()/del()
+> 2. Synchronizing the effective exclusive CPUs mask
+> 3. Updating the exclusive CPUs mask when modification is required
+> 4. Triggering scheduler domain rebuilds
 > 
-> Only the CPUs actually granted by the parent are given back, as the
-> parent may have shrunk. An invalid partition, or a partition under an
-> invalid parent, has already given back its exclusive CPUs, so there is
-> nothing to delete. A remote partition gets its CPUs from top_cpuset,
-> which owns all the CPUs.
+> For a local partition, the CPUs to be added or deleted are restricted to
+> those in the parent's effective_xcpus, as the parent may have shrunk.
+> The function returns early if nothing is to be changed.
 > 
-> effective_xcpus is only recomputed when exclusive_cpus is set. With an
-> empty exclusive_cpus, it is cleared by reset_partition_data() right
-> after, so the sibling scan in compute_excpus() would be wasted work
-> under callback_lock.
-> 
-> The parent is derived from @cs, top_cpuset for a remote partition.
-> When a valid partition gives back its CPUs, the change of the parent's
-> effective_cpus is propagated to the tasks of the parent and to its
-> other children. A member or an invalid partition only has its state
-> updated, so that all the callers can call partition_disable()
-> directly.
+> The partition root state is unchanged by this function, so no partition
+> change notification is sent.
 > 
 > Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 > ---
->  kernel/cgroup/cpuset.c | 61 ++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 61 insertions(+)
+>  kernel/cgroup/cpuset.c | 53 ++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 53 insertions(+)
 > 
 > diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 37b28159d37a..cfad92cf89d6 100644
+> index cfad92cf89d6..7efec768f212 100644
 > --- a/kernel/cgroup/cpuset.c
 > +++ b/kernel/cgroup/cpuset.c
-> @@ -1764,6 +1764,67 @@ static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *pa
->  	notify_partition_change(cs, old_prs);
+> @@ -1825,6 +1825,59 @@ static void __maybe_unused partition_disable(struct cpuset *cs, int new_prs,
+>  	update_sibling_cpumasks(parent, cs, tmp);
 >  }
 >  
 > +/**
-> + * partition_disable - Disable partition root state for a cpuset
-> + * @cs: The cpuset to disable partition for
-> + * @new_prs: New partition root state (should be non-positive)
-> + * @prs_err: Error code to set if disabling due to validation failure
+> + * partition_update - Update an existing partition configuration
+> + * @cs: The cpuset to update
+> + * @prs: Partition root state (must be positive)
+> + * @xcpus: New exclusive CPUs mask for the partition (NULL to keep current)
+> + * @excpus: New effective exclusive CPUs mask
 > + * @tmp: Temporary masks
 > + *
-> + * A valid partition gives its CPUs back to its parent (top_cpuset for a
-> + * remote partition), and the change is propagated down the hierarchy.
+> + * Updates partition-related fields. The CPUs in tmp->addmask are taken
+> + * from the effective_cpus of the parent, or of top_cpuset for a remote
+> + * partition, and the CPUs in tmp->delmask are given back to it. If that
+> + * parent is top_cpuset, subpartitions_cpus is updated accordingly.
 > + */
-> +static void __maybe_unused partition_disable(struct cpuset *cs, int new_prs,
-> +					     enum prs_errcode prs_err,
-> +					     struct tmpmasks *tmp)
+> +static void __maybe_unused partition_update(struct cpuset *cs, int prs, struct cpumask *xcpus,
+> +					    struct cpumask *excpus, struct tmpmasks *tmp)
 > +{
-> +	struct cpuset *parent = is_remote_partition(cs) ? NULL : parent_cs(cs);
-> +	int old_prs = cs->partition_root_state;
+> +	struct cpuset *parent;
 > +
 > +	lockdep_assert_cpuset_lock_held();
-> +	WARN_ON_ONCE(new_prs > 0);
 > +	WARN_ON_ONCE(!cpuset_v2());
-> +	/*
-> +	 * When a CPU is offlined, top_cpuset may end up with no available CPUs,
-> +	 * which should clear subpartitions_cpus. We should not emit a warning for this
-> +	 * scenario: the hierarchy is updated from top to bottom, so subpartitions_cpus
-> +	 * may already be cleared when disabling a remote partition.
-> +	 */
-> +	if (!parent)
-> +		WARN_ON_ONCE(!cpumask_subset(cs->effective_xcpus, subpartitions_cpus) &&
-> +			     !cpumask_empty(subpartitions_cpus));
+> +	WARN_ON_ONCE(prs <= 0);
 > +
-> +	spin_lock_irq(&callback_lock);
-> +	cs->remote_partition = false;
-> +	/* Only give back the CPUs granted by a valid parent, it may have shrunk */
-> +	if (is_partition_valid(cs) && (!parent || is_partition_valid(parent))) {
-> +		if (parent)
-> +			cpumask_and(cs->effective_xcpus, cs->effective_xcpus,
-> +				    parent->effective_xcpus);
-> +		partition_xcpus_del(old_prs, parent, cs->effective_xcpus);
+> +	parent = is_remote_partition(cs) ? NULL : parent_cs(cs);
+> +
+> +	/*
+> +	 * Only CPUs owned by the parent can be taken from or given back to
+> +	 * it, the parent may have shrunk. A remote partition gets its CPUs
+> +	 * from top_cpuset which owns all the CPUs.
+> +	 */
+> +	if (parent) {
+> +		cpumask_and(tmp->addmask, tmp->addmask, parent->effective_xcpus);
+> +		cpumask_and(tmp->delmask, tmp->delmask, parent->effective_xcpus);
 > +	}
-> +	/*
-> +	 * effective_xcpus may need to be changed. Skip it if exclusive_cpus is
-> +	 * empty, as reset_partition_data() clears it below.
-> +	 */
-> +	if (!cpumask_empty(cs->exclusive_cpus))
-> +		compute_excpus(cs, cs->effective_xcpus);
-> +	partition_state_update(cs, new_prs, prs_err);
-> +	spin_unlock_irq(&callback_lock);
-> +	cpuset_force_rebuild();
-> +	notify_partition_change(cs, old_prs);
-> +
-> +	/* A member or an invalid partition owns no CPU, nothing to propagate */
-> +	if (old_prs <= 0)
+> +	if (cpumask_empty(tmp->addmask) &&
+> +	    cpumask_empty(tmp->delmask) &&
+> +	    cpumask_equal(cs->effective_xcpus, excpus))
 > +		return;
 > +
-> +	/* Propagate changes in the parent's effective_cpus down the hierarchy */
-> +	if (!parent)
-> +		parent = &top_cpuset;
-> +	cpuset_update_tasks_cpumask(parent, tmp->new_cpus);
-> +	update_sibling_cpumasks(parent, cs, tmp);
+> +	spin_lock_irq(&callback_lock);
+> +	partition_xcpus_add(prs, parent, tmp->addmask);
+> +	partition_xcpus_del(prs, parent, tmp->delmask);
+> +	/*
+> +	 * Need to update effective_xcpus and exclusive_cpus now as
+> +	 * update_sibling_cpumasks() called by the callers afterwards may
+> +	 * iterate back to the same cs.
+> +	 */
+> +	cpumask_copy(cs->effective_xcpus, excpus);
+> +	if (xcpus)
+> +		cpumask_copy(cs->exclusive_cpus, xcpus);
+> +	spin_unlock_irq(&callback_lock);
+> +	cpuset_force_rebuild();
 > +}
 > +
 >  /*
