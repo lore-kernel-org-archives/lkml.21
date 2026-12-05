@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796494159;
-	b=dO4CPl1w0fTXEZlceD2RsuTMiN89OjVkCcKkhQO8uTmjQIu3J1DbXAIpdW4KtLzqV8K7
-	 H4/BMdZJQ1jFouOPn3E9QZkhUAzqvGsrIVHZTGMWBWTSwgHAXRP5Tpi6Gc0mygVkvNY9u
-	 DqOZPgFL6cN3oVTLILp73eZsdoPIRnkLXVNcnOx81/q0IpY27sGdArDJ1NTnPgZg6s+hM
-	 DgcMlfHAu6oxBiMsZyFHHFzwah2r024h69maBjgtGEQjtbZCI2pZRT94oEDGG86CM5TOx
-	 NkF19M0BMHFtFTWWGKatYS5XyHpvlUExHEeZ0/NtudQm4Q9XppdaK4rDp9uImQ/5V4w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796494159;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uYtKBhMOSWNyqhp2Da15jqozdDIfewXIgmlcNkQbbks=;
-	b=aUwU9Ayz7W2/JrJr3Bc6z2rCYCHE2FDNKgMhh3BmADkAuxenptp3tXldGlCJcDOVgEHa
-	 wf0sCetpBfg79hVVTJzAZcIzmhuc6QXQVG/l6ofvFDUV2nFXwpkNsoPTbVRMGQLeDQc+Y
-	 M45IAXEeWDh1n0xJEcd/N0OuasWYDyuhVV7RDf3wkWG4WYzbPMClJdZcrZWy7SWg9G30j
-	 ixlEsCRWb6DAnJtNG0NAh5pfJhJzJLYpHWsWj/PD8wKPJERwZ/CSqssJC4zmxclx+bOOu
-	 zCTvbx66ukZ1fztzYNu6CE+G8iSYeffWtGSwKne5uFerrTQlsWcBRuMmrQZYBvk+sjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Slgcpu9U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796494190;
+	b=V9Rl1v1r0HOiz2Fh80kwyNQlAVAMIvCNsQdYIfmmr3ZfEUzYQgIqwAicn1QNoplhOVQU
+	 ZNZ+GiuT7zhSDMbjGEKM8O1X8SkjuEODBRNdAyypmb6gTNN7pPqNKVFFU3dj43iXol+KM
+	 AanOamDB26r5xL25RJ1mENnERPJpK1kq7/NOJE7FRJeEbLjGoMDQFCrkBfEJMaxo5YLug
+	 77XVIqoXN5HmiEOM5w45hNjkLXWeL9GhYEqHylDrOCVFfkDa4qTsuDBX3Gre+oq84VpmD
+	 +3Vxt5OpVbhNQE9XekIY/Zznbk4fhGMRR/Q/si5/BMSGiDhGUk3MDk/2tYiZytv+sNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796494190;
+	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=8ymEc9WFQZuKXTeTGgWlkYd55XftlYa8zAl2iCU22n0=;
+	b=gWk3lL8NciFKgx/Imnvhod3i0sopgnJAiR9InV+FZElPyX1PT6A4v6cI3Xim2MVeUuh0
+	 3SXPRefxoBCXRbYwi9gtSSLNaQOJsaozcu831CsxqrBc56GJDf5S8+UdU7pYQMcKvE/tl
+	 gHpRbk+6MCPUo9EbgwA6NGMr76vSGWWo/fwaSKzqXqksduGfy2Ho2fzE1ncciojb6ymBi
+	 mj4FD+nECqrvi7F8zYXM7lyleQVep0BNT5YW77Y57h72AliI/bDgOvfdMW8Dvc4et0vIs
+	 idcIYu2eXIsPb8pl0m21xX9BDT6FInCxoPeI+aVvkQoVQ0pHMwjehQg1TUA670fSovQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68435606A68E;
-	Sat,  5 Dec 2026 18:09:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Slgcpu9U
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796494159;
-	b=rQvyLjKiVmve/NkmYeD9SHg5e5IKF52fKBw5SShQvI3rRB+DrkMj2gVadlEROp6MF9Q7
-	 sIW64/RAfwRfj04JVycbZkTUmJaurB/zeU1aUc0K+Xw+KQ4lom9hyPuBACsxQlt8wmaZ0
-	 EluSZZCLsszX00TaA4dWetjEx2DJ34imGBeqg8sWOVsovtIDu9E3H/UmvvF88EA8lRKO1
-	 en0LZTkR9vNb3CRaoIKSFBuyvfDjepUwWPTf/qTJB05WagdR0L/owSbHyVqppqbA5LwcF
-	 HMcr5xZCP7t0MINzAhXH1eGN+TTn3hOwKDCfkQa6cjQj66rhkNWkqB1QhA62qjOHong==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796494159;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uYtKBhMOSWNyqhp2Da15jqozdDIfewXIgmlcNkQbbks=;
-	b=XkdmJLC1AHufSCJbv/ic7yMpspU1ANeq8Szg9n5lo/82eUDbUyzKJ5xeanoSoM3L5oZP
-	 on1jtC31N2fXaF7oD1v0yNGIUGul8q/svMrjhR121+/ujd9skcKlkhN4jZ/RJtWTbd7/d
-	 ZUdMnFEn1Rm/cZLNJB1CYDbUoizXndPc67YmkVuLL10FCBqf30xj5PgrX223xn/Oq8NZG
-	 rQmQzrV0dYxj+il76xRRjpuB8c0KYXBNaetZ7gUhdUeHgSWsuytvR+L+8RSfsnxppUUSo
-	 K4YPuiXO0mFj9Iv8ZZggTJ9oYh9VOHvY4QNwsUQ27nLr0Jmp8JgyC/xRxHkVhoGxvJw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1112D1F00A11;
-	Sat,  5 Dec 2026 18:09:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796494159;
-	bh=uYtKBhMOSWNyqhp2Da15jqozdDIfewXIgmlcNkQbbks=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Slgcpu9U2lk/m4sC6ISApvuI+NdtbnSI1kTHd9ZlyfTgMrah1GUZDv6Y8w7RQqa3t
-	 K4/Og6eH9vD6KhYdo7ytYs/1rf6vOwyPgCNdTU/8RQR7ufwtXgyk5hxg6ud8QmZhQA
-	 ghwDRLUx9C7wvJOanYiZWkwkKs3tOAdF/3ssaXFj0GfPFBOlTcY1arMWdKpUlpoD4m
-	 Lq3aZjeCILfzkHUfrQ29ix/eiVK8lUwlk1jRRm9aH5+b6vyXtYrXNZqHg4WJz6g+bD
-	 vcGufWPftnbBIwsIQFM09dGO7Grxmjn85xXjfiqi4dra/SJwzwZw743akFBIIFGw/K
-	 1quEs0QyGqqZg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 91F5650413;
-	Sat,  5 Dec 2026 18:09:16 +0000 (UTC)
-From: Binoy Ravindran via B4 Relay <devnull+binoy.vt.edu@kernel.org>
-Date: Sat, 05 Dec 2026 13:08:49 -0500
-Subject: [PATCH v5 2/4] livepatch: Retry klp_synchronize_transition() if it
- fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDB7606A31F;
+	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED311F00A07;
+	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
+Received: by venus (Postfix, from userid 1000)
+	id 9A76718205E; Sat, 05 Dec 2026 19:09:48 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Sebastian Reichel <sre@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ =?utf-8?q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
+References: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
+Subject: Re: (subset) [PATCH 0/3] power: supply: qcom_battmgr: fix
+ SM8350/SM8550 units, acks, and negative temp
+Message-Id: <179649418861.224255.8535524055285202851.b4-ty@b4>
+Date: Sat, 05 Dec 2026 19:09:48 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,90 +54,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-klp-series-v3-v5-2-3d60c8ea9316@vt.edu>
-References: <20261205-klp-series-v3-v5-0-3d60c8ea9316@vt.edu>
-In-Reply-To: <20261205-klp-series-v3-v5-0-3d60c8ea9316@vt.edu>
-To: "Paul E. McKenney" <paulmck@kernel.org>, 
- Frederic Weisbecker <frederic@kernel.org>, 
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
- Joel Fernandes <joelagnelf@nvidia.com>, 
- Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, 
- Uladzislau Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, 
- Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, 
- Petr Mladek <pmladek@suse.com>, Joe Lawrence <joe.lawrence@redhat.com>, 
- Song Liu <song@kernel.org>, Ingo Molnar <mingo@kernel.org>, 
- Jiri Kosina <jikos@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
- Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: rcu@vger.kernel.org, linux-kernel@vger.kernel.org, 
- live-patching@vger.kernel.org, Yafang Shao <laoar.shao@gmail.com>, 
- Jaidev Shastri <jaidevshastri@vt.edu>, Binoy Ravindran <binoy@vt.edu>
+Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796494155; l=1490;
- i=binoy@vt.edu; s=20261123; h=from:subject:message-id;
- bh=NHnhoqu3pvbfAPAmNIb4/cO6IvGrSFIiTbm1/DrqJDk=;
- b=gciIaYqsJ1RDG9MiJ5/H7UXk03xrWJ8tsKDdgsafVuYer4LIjo/gpBbK7q6gPku/JJfhEP0/x
- t7Wfny6RxpODGhbHbLTEj1HaZVins9xZ6csSZIXwiSi7jgCfaVPVAy0
-X-Developer-Key: i=binoy@vt.edu; a=ed25519;
- pk=4cNdKPHP0InmhK/9bb7Tm2ZMUXUvLGfw1pmVt5b98fA=
-X-Endpoint-Received: by B4 Relay for binoy@vt.edu/20261123 with
- auth_id=1622
-X-Original-From: Binoy Ravindran <binoy@vt.edu>
-Reply-To: binoy@vt.edu
-Content-Transfer-Encoding: 7bit
 
-From: Binoy Ravindran <binoy@vt.edu>
 
-schedule_on_each_cpu() returns -ENOMEM when it cannot allocate its work
-items, before it queues any of them. klp_synchronize_transition() ignores
-the error, so it can return without waiting. The transition relies on the
-wait in several places, including the two that the following patches add
-before func->transition is set and before the transition completes.
+On Thu, 19 Nov 2026 00:16:49 +0100, Alexandru Andrieș wrote:
+> Fix three issues in qcom_battmgr encountered while bringing up PMIC GLINK
+> battery reporting on a Xiaomi MIX 4 (xiaomi-odin, SM8350):
+> 
+> 1. Set battmgr->unit to QCOM_BATTMGR_UNIT_mAh on SM8350 and SM8550 so
+>    charge_full and charge_full_design stop returning -ENODATA.
+> 2. Complete &battmgr->ack on invalid payload length errors in both
+>    callbacks so callers receive -ENODATA immediately instead of stalling
+>    for 1s with -ETIMEDOUT and aborting power_supply_uevent().
+> 3. Change status.temperature and qcom_battmgr_sc8280xp_convert_temp() to
+>    int and cast SM8350 BATT_TEMP values to s32 before dividing by 10 so
+>    sub-zero temperatures do not wrap into large positive values.
+> 
+> [...]
 
-Retry until the wait succeeds. The callers can sleep, since
-schedule_on_each_cpu() itself sleeps.
+Applied, thanks!
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Binoy Ravindran <binoy@vt.edu>
----
- kernel/livepatch/transition.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+[2/3] power: supply: qcom_battmgr: complete ack on callback payload errors
+      commit: cfbb37e60332cc8e47f13f0c63de4c0243874540
+[3/3] power: supply: qcom_battmgr: fix negative temperature values
+      commit: 1deea85dbbee9604bb17297178832399c43530b8
 
-diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
-index 2351a19ac2a9e..33095e888e10c 100644
---- a/kernel/livepatch/transition.c
-+++ b/kernel/livepatch/transition.c
-@@ -10,6 +10,7 @@
- #include <linux/cpu.h>
- #include <linux/stacktrace.h>
- #include <linux/static_call.h>
-+#include <linux/delay.h>
- #include "core.h"
- #include "patch.h"
- #include "transition.h"
-@@ -71,7 +72,13 @@ static void klp_sync(struct work_struct *work)
-  */
- static void klp_synchronize_transition(void)
- {
--	schedule_on_each_cpu(klp_sync);
-+	/*
-+	 * schedule_on_each_cpu() fails only when it cannot allocate its work
-+	 * items, before it queues any of them.  The callers rely on the wait,
-+	 * so retry until it succeeds.
-+	 */
-+	while (schedule_on_each_cpu(klp_sync))
-+		msleep(20);
- }
- 
- /*
-
+Best regards,
 -- 
-2.39.5
-
+Sebastian Reichel <sebastian.reichel@collabora.com>
 
