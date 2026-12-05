@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796445557;
-	b=BVxT3zjA5Zit/4vwNcAksDKoleNTFfcHxbASNe2aTmecBjCf+hc5noKYfC/hexJ0YfhB
-	 mppVABcjxGnjobtNnbkVAlGcoqqJgPxNkVewgUItkmB8OXx2QINsEqWhgUKR32Bc+DG1d
-	 G7IdtG5sFWa6+KLlvaklJ3VdBb6WQsPoKVARSSX4gi25pnwAceECxEFimTrn7mwATMCY9
-	 QyjLppdFHJTJdizqMD3j+tAyg1og3Ve1c6sDnnYDJ/d8v2Irp+qr9T1LNQz1l88y8xcrZ
-	 YoOPY8cxDkSRVsAZ7XZzwXzt2HoqhoV5E+dlUEGULJGvW8LXSk/Md5Za1w/S3NMweDQ==
+	t=1796446158;
+	b=pDYhx9xoSdWDubkPKRTq5RVBf8Gq2Mk96s7ZtXa0687LVILa5nZf4E2+xIW2+ThvLjlq
+	 f7Jt5ZYF2VQAtiMDVBf5v0C5Lm2VAnbuQBz8TYw3iGMsP6kT7o3KEVYxt640XTVqoM0No
+	 gi0/hahVT1sHr5h4rWmIyDVXL10Paa9WbsWJDsqAMKXTioODiG5WWnTLjOqfV0FXtY+DS
+	 1RY4vwH8DFKN3kjezjqJbyug0TB62zDDim0rTR5LhErQXE2eUemnyb1WjTEj2nPwqe2QP
+	 svv0h8U/8oNaTkVYe+cP64typtG6+JF0EIMca0D38SUBIAxJRdaoLhrjTudQf1OMbkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796445557;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=UQJush2NVEgGqIB4IZiDnRLAR1v29kKG4h0Io3bwQM4=;
-	b=LxsQZxHr+jPpoyrRoEGac9gt1txVz8UGcfH1jG+KTEKpA9Q8CBpamYk75Y7Ci7IMW9o+
-	 s/AsUjX/nmatwAg/lToKpUFyLoKmPR/PZBCAWAvPF0+XFOLkonqs1LhsYVJRPLmHnDnJG
-	 PsVS5v3b4lI5S24l2YhJuy+JwRMwTm3gz7FA9+EVSQCLa50wg+WEWUDIuRG6zbWlDGjBV
-	 rpYYQdPuXVXDv5x5TOsXyY4re1G2N3OuJp8K7MJgqzn8qzZA8ol40q8ZRQ/zlHoqfXPaK
-	 jjpLwCvWJ9EclB7cw/EvyRpw2Cxavjh5p0zdXBmzJvxdmQX90xEKDA8yHCZ/rpYspkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796446158;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=QNmrUx59pBpjxP7NbwQf9+jMFuyxMIUVxT2a+1/SXOU=;
+	b=nRAq4bPAIBu7sr27irHiP/gJRkyQ28ZDNgaTizUojxArBgWFCLluse4KwkOeReWLvRrK
+	 x2TP0rghxSFnvzgosZgEPm7XaC+7r2ikLOJM25pxjKY2ttiu19ix+EqTfPwJuC6IKgXbj
+	 9XgNE9cw3Veczrdh5uVczsnDRmDcm+ht+/VC6XeSNYeXxuC5TKA4/6lgwsfEFu3vMX2Eq
+	 dy46xnCiAbIrvvv3fDnhtRqb3Ay/bsHZvWxcw9+D3AcEXOdDJc52BrX62kDT5EN13LcTm
+	 FpXc0fVdhYM0lqwiM5bnLmZdenkMuL2KDk6KN1j3DgYA+zrPkyQ7kz1RWAOM10pnM7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nywWmkft;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9exh3NY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCE1606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFF7606A32D;
+	Sat,  5 Dec 2026 04:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nywWmkft
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE2301F00936
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:39:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9exh3NY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 977991F00936;
+	Sat,  5 Dec 2026 04:49:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796445556;
-	bh=UQJush2NVEgGqIB4IZiDnRLAR1v29kKG4h0Io3bwQM4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nywWmkft9BQGg7qwWu3MiFqtaeePflVPZvxRG04ZK5JmPZYaYhk5cKjcui2lncd8N
-	 QMYnrYWRsXm2yp9h0ukJfNMEFV7e2RrbkT6nmdo7NXjsrtWt4SzfrC61aT0BQ2Pr+H
-	 hi3A261ufQwnU6fmQh1BeEHxGCmY4a0h8C/9DFyV8a7kwsp+MzLRz1HrMqLk069dX3
-	 DFOwktqRf6zsYpnIwLjo0b7ZY4oNFaS2iSWS2z6QomXNlTPSlZhyjrah6iv+CHVdD/
-	 jru2HiLSuWraoBe+tmw7GVfiDo/3iJHOJq4wWYa7Lty4ir6j7nuLQFXT/T7pbFoqeR
-	 +P5UxVgcMCMSQ==
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-949657a20d7so147453285a.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 20:39:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHMZEZBg8twXMk2Ow27DkjQm8OHZjMZMme/f7M4zSpsdtN9Br4P9g7uZjtSyG+Ixex6Z2Q9BQH7/luoTrA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/96QY++rxIYnw77D/ioeqtimcCyqRj54Uyh+2TxvoRNbLHhY5K
-	78fX65vl0xLd5bQI5s/rcqfQYDIpZvo18+iQQ72yAGSEkr62Z3O+MdmPNGTD/R70WA+u3YnHhTh
-	TW5nnxWj+0MdDegi2PPqKMVcJdtx5/hc=
-X-Received: by 2002:a05:620a:880c:b0:947:1d0a:c8b2 with SMTP id
- af79cd13be357-94a82e01369mr653099185a.45.1796445556094; Fri, 04 Dec 2026
- 20:39:16 -0800 (PST)
+	s=k20260515; t=1796446158;
+	bh=QNmrUx59pBpjxP7NbwQf9+jMFuyxMIUVxT2a+1/SXOU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=K9exh3NY18U2/2UUbp5vfEiSAcOYMT49SfJ5lzUIgxTTVwTUiKqgq1fiD7bqRwhdY
+	 u8AvMSOh2wa+xAJND/jvIFDMH1NOq4q3F1Vtfn52WEnG/q1muxrNxW6jfCNg2yUiTc
+	 pQ2ZyQ1rXqJrh2N7CdedmNrOi+WeSJBkKvg67bpBUwZPKwnl2bmkv+YCUc7pUFllXQ
+	 s4kTM6XkHJm3qrN1zMEEH8QJTV/tkI3O+zF+8FKm1xA2mGZ6HKV8NOk0RqfAs/Xk1H
+	 Lh5s4SqY++pUulg9CQlH/CRYnq9ruS4toKwLnr7yb5DxF73arOPXfxABHls+5U9Kat
+	 a/XxKDqYbrHhQ==
+Subject:
+ Re: [PATCH net-next v5 2/3] net: mdio: Add Cortina CS7542 bus controller
+From: netdev-bot+sashiko@kernel.org
+To: filipp.dunsky@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sat, 05 Dec 2026 04:49:17 +0000
+Message-ID: <179644615714.3146.7992850630581806957@kernel.org>
+In-Reply-To: <20261204-b4-cs7542-mdio-v5-2-c9b9b51bf58d@gmail.com>
+References: <20261204-b4-cs7542-mdio-v5-2-c9b9b51bf58d@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,129 +65,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205031449.319131-1-albin_yang@163.com>
-In-Reply-To: <20261205031449.319131-1-albin_yang@163.com>
-From: Barry Song <baohua@kernel.org>
-Date: Sat, 5 Dec 2026 12:39:05 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xTKF3v2d2Cq5EXOwtBBZHF1josShYa4OG93ZJRQwCKuQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qVvBOXdvKsoS_svFCpYTZixUQTN4zGqEfx45fRHeTSik5XpGV1LSfSzxc
-Message-ID: <CAGsJ_4xTKF3v2d2Cq5EXOwtBBZHF1josShYa4OG93ZJRQwCKuQ@mail.gmail.com>
-Subject: Re: [PATCH v3] mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
-To: albin_yang@163.com
-Cc: akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com, 
-	nphamcs@gmail.com, baoquan.he@linux.dev, youngjun.park@lge.com, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, albinwyang@tencent.com, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 5, 2026 at 11:15=E2=80=AFAM <albin_yang@163.com> wrote:
->
-> From: Wei Yang <albinwyang@tencent.com>
->
-> swap_sync_discard() walks swap_active_head and, for every device, drops
-> and re-takes the global swap_lock and does a get/put_swap_device()
-> round trip.  A device without SWP_PAGE_DISCARD can never make this
-> function return true, because swap_do_scheduled_discard() is only
-> reached under that flag.  For such devices all of that work is pure
-> overhead.
->
-> Skip them without dropping swap_lock.  A skipped device cannot affect
-> ret or any global state, so folio_alloc_swap() behaves identically.
-> Holding the lock keeps 'next' on the list (plist_del() takes the same
-> lock), so the plist_node_empty() re-check below is unnecessary here;
-> visited devices still unlock/relock and re-validate as before.
-> The inner check after spin_unlock() is redundant, so drop it as well.
->
-> We backported the upstream swap sync-discard changes into our 6.6-based
-> kernel.  LTP/stress-ng swap stress testing then drove swap 100% full
-> and triggered a hung_task panic: the vmcore showed 17 of 256 CPUs
-> spinning on swap_lock here, with 25 active devices and none carrying
-> SWP_PAGE_DISCARD, while the mmap_read_lock holder starved on block
-> tags.
->
-> With swap full, each failed folio_alloc_swap() on an order-0,
-> non-swapcache folio walks all N devices, costing 1+N+N+1 global
-> swap_lock operations plus N get/put round trips.  The walk is over
-> swap_active_head, so an empty avail list no longer lets it exit early.
-> The same code is present in current mainline.
->
-> Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB
-> swap devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap
-> 100% full), unpatched vs patched:
->
->   folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
->   allocations in 30s         916,734   ->  6,216,609  (6.8x)
->   per-page                   30.2 us   ->  4.0 us     (7.6x)
->   spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
->
-> The per-allocation cost used to grow linearly with the device count
-> and is now independent of it.
->
-> Semantics are unchanged: swap stayed 100% full in both runs, so
-> allocation outcomes were identical, and swap_do_scheduled_discard()
-> had 0 hits.  A separate test with 25 no-flag devices plus one enabled
-> with --discard=3Dpages confirmed that flag-bearing devices still take
-> the original path: swap_do_scheduled_discard() was called once per
-> folio_alloc_swap() call, with no hung tasks or regression.
->
-> Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is r=
-emoved during discard")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wei Yang <albinwyang@tencent.com>
-> ---
-> Changes in v3:
->   - Drop the now-redundant inner SWP_PAGE_DISCARD check (Youngjun Park)
->
-> v2: https://lore.kernel.org/r/20261204024446.3612318-1-albin_yang@163.com
-> v1: https://lore.kernel.org/r/20261128134810.3203203-1-albin_yang@163.com
->
->  mm/swapfile.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 226230dda0aa..89abc9e09b27 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1509,10 +1509,11 @@ static bool swap_sync_discard(void)
->         spin_lock(&swap_lock);
->  start_over:
->         plist_for_each_entry_safe(si, next, &swap_active_head, list) {
-> +               if (!(si->flags & SWP_PAGE_DISCARD))
-> +                       continue;
->                 spin_unlock(&swap_lock);
->                 if (get_swap_device_info(si)) {
-> -                       if (si->flags & SWP_PAGE_DISCARD)
-> -                               ret =3D swap_do_scheduled_discard(si);
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-We drop swap_lock here, so in theory, a concurrent swapoff could
-clear si->flags:
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
 
-SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
-{
-        ...
-        spin_lock(&swap_lock);
-        p->flags =3D 0;
-        spin_unlock(&swap_lock);
-        ...
-}
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-A subsequent swapon could then reuse the same si through
-alloc_swap_info(), with a different SWP_PAGE_DISCARD setting.
+- [Medium] cs75xx_mdio_probe() (drivers/net/mdio/mdio-cs75xx.c:96-98)
+  keeps whatever MDC prescaler is in PER_MDIO_CFG[31:16] and never…
+- [Medium] When cs75xx_mdio_wait() (drivers/net/mdio/mdio-cs75xx.c:31-41)
+  times out, it returns -ETIMEDOUT and leaves the hardware alone.
+- [Medium] net: mdio: cs75xx_mdio_wait() uses 1 us sleep in
+  readl_poll_timeout()
 
-However, this should still be safe. Even if we end up making an
-unnecessary call to swap_do_scheduled_discard(), the discard list
-should be empty, and list_empty(&si->discard_clusters) should
-prevent any actual discard operation.
+--
 
-Overall, the patch looks good to me.
+net: mdio: Add Cortina CS7542 bus controller
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+This adds a platform driver for the Cortina CS7542 MDIO controller that
+supports Clause 22 reads and writes. Probe enables the APB clock and
+switches the controller to manual mode, keeping the firmware-configured
+MDC prescaler. Bus allocation and registration use managed helpers.
 
-> +                       ret =3D swap_do_scheduled_discard(si);
->                         put_swap_device(si);
->                 }
->                 if (ret)
-> --
-> 2.43.7
->
+> diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
+> new file mode 100644
+> index 0000000000000..0405723eb7932
+> --- /dev/null
+> +++ b/drivers/net/mdio/mdio-cs75xx.c
+
+[ ... ]
+
+> +static int cs75xx_mdio_wait(struct cs75xx_mdio *priv)
+> +{
+> +	u32 val;
+> +	int ret;
+> +
+> +	ret = readl_poll_timeout(priv->base + PER_MDIO_CTRL, val,
+> +				 val & MDIO_CTRL_DONE, 1, CS75XX_MDIO_TIMEOUT_US);
+> +	if (!ret)
+> +		writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+> +	return ret;
+> +}
+> +
+> +static int cs75xx_mdio_read(struct mii_bus *bus, int phy, int reg)
+> +{
+> +	struct cs75xx_mdio *priv = bus->priv;
+> +	int ret;
+> +
+> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+> +	writel(MDIO_ADDR_READ | FIELD_PREP(MDIO_ADDR_REG, reg) |
+> +	       FIELD_PREP(MDIO_ADDR_PHY, phy), priv->base + PER_MDIO_ADDR);
+> +	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
+> +	ret = cs75xx_mdio_wait(priv);
+> +	if (ret)
+> +		return ret;
+> +	return readl(priv->base + PER_MDIO_RDDATA) & 0xffff;
+> +}
+
+[Severity: Medium]
+cs75xx_mdio_wait() passes a sleep_us of 1 to readl_poll_timeout().
+In poll_timeout_us() a non-zero sleep turns into
+usleep_range((sleep_us >> 2) + 1, sleep_us), which here becomes
+usleep_range(1, 1).
+
+With min == max, usleep_range_state() computes a delta of 0. Every
+poll iteration therefore arms an exact-deadline 1 us hrtimer with no
+slack for coalescing, and then schedules out.
+
+The first poll right after MDIO_CTRL_START will always see
+MDIO_CTRL_DONE clear. The binding keeps the preamble, so a Clause 22
+frame is 64 MDC cycles. That is at least 25.6 us at 2.5 MHz, and
+longer with a slower firmware prescaler.
+
+As a result, every cs75xx_mdio_read() and cs75xx_mdio_write() goes
+through a run of back-to-back 1 us sleeps. Each one costs a clockevent
+reprogram, a timer interrupt and a wakeup. On a timeout that could be
+up to roughly 10,000 of them within CS75XX_MDIO_TIMEOUT_US.
+
+This matters because the path runs on every PHY access. That includes
+probe-time bus scanning and the once-a-second phy_state_machine()
+polling for each PHY on the bus.
+
+The comment above fsleep() in include/linux/delay.h notes that
+hrtimer-based sleeps are not worth it at or below about 10 us. Most
+drivers under drivers/net/mdio/ poll with an interval of 10 us or
+more.
+
+Would a sleep of 10 to 20 us work for this controller, given the
+expected frame time at the inherited MDC rate? Or is there a reason
+the 1 us interval is needed here?
+
+[Severity: Medium]
+What happens to the in-flight transaction when cs75xx_mdio_wait() times
+out? It returns -ETIMEDOUT but does not abort the transfer, wait for it to
+finish, or reset the engine. The controller may still be shifting the
+frame out.
+
+The next cs75xx_mdio_read() or cs75xx_mdio_write() does not check that the
+controller is idle first. It clears DONE, rewrites PER_MDIO_ADDR (and
+PER_MDIO_WRDATA for writes), then sets START. If the earlier transaction
+finishes after that DONE clear:
+
+  cs75xx_mdio_read(bus, phyA, regA)
+    cs75xx_mdio_wait() -> -ETIMEDOUT, transfer still running
+
+  cs75xx_mdio_read(bus, phyB, regB)
+    writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+    writel(... phyB/regB ..., priv->base + PER_MDIO_ADDR);
+    writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
+                          <- phyA/regA transfer finishes, DONE set again
+    cs75xx_mdio_wait() -> returns 0 immediately
+    readl(priv->base + PER_MDIO_RDDATA) -> phyA/regA data
+
+Could phylib then get the RDDATA from the earlier transaction as a valid
+value for phyB/regB? In the same way, cs75xx_mdio_write() could return 0
+for a write that never went out. Rewriting ADDR/WRDATA while the shifter
+is busy might also corrupt the frame on the wire. This assumes DONE is
+write-1-to-clear and that START has no effect while busy.
+
+The inherited 16-bit prescaler makes this plausible. A large divisor can
+slow MDC enough that a 64-bit Clause 22 frame takes longer than
+CS75XX_MDIO_TIMEOUT_US (10 ms).
+
+The commit message says:
+
+    Report timeout errors directly without tracking a pending transaction.
+
+That suggests nothing returns the controller to idle after a timeout.
+
+Probe has a similar gap. It sets MDIO_CFG_MANUAL and clears DONE without
+waiting for any auto-poll cycle that firmware may have left running.
+
+Other MDIO drivers wait for idle before issuing a command.
+ipq4019_mdio_read_c22() calls ipq4019_mdio_wait_busy() first, and
+mscc_miim_read()/mscc_miim_write() call mscc_miim_wait_pending(). Does
+this driver need a similar idle check, or an abort on timeout?
+
+> +
+> +static int cs75xx_mdio_write(struct mii_bus *bus, int phy, int reg, u16 val)
+> +{
+
+[ ... ]
+
+> +	clk = devm_clk_get_enabled(dev, NULL);
+> +	if (IS_ERR(clk))
+> +		return dev_err_probe(dev, PTR_ERR(clk),
+> +				     "failed to enable APB clock\n");
+> +
+> +	/*
+> +	 * Select software-initiated accesses instead of automatic PHY polling.
+> +	 * Read-modify-write preserves the firmware MDC prescaler in bits 31:16.
+> +	 */
+> +	cfg = readl(priv->base + PER_MDIO_CFG);
+> +	cfg |= MDIO_CFG_MANUAL;
+> +	writel(cfg, priv->base + PER_MDIO_CFG);
+> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+
+[Severity: Medium]
+Does anything make sure the prescaler inherited in PER_MDIO_CFG bits
+31:16 gives a usable MDC? The APB clock is enabled, but clk_get_rate() is
+never called. The driver therefore cannot tell whether the resulting MDC
+is within the 2.5 MHz Clause 22 limit.
+
+In several cases MDC is just whatever those bits hold:
+
+  - the bootloader never set up MDIO
+  - a kexec'd kernel inherited a different value
+  - CFG was reset
+
+If MDC is too fast, PHY accesses could be silently wrong. If it is too
+slow, every access could time out. There are also no PM callbacks to
+restore CFG or MDIO_CFG_MANUAL if register context is lost.
+
+The companion patch "dt-bindings: net: Add Cortina CS7542 MDIO controller"
+describes a "programmable 16-bit MDC prescaler". It references mdio.yaml
+and disables only suppress-preamble. With unevaluatedProperties: false, a
+DT that sets clock-frequency from mdio.yaml would still pass validation.
+This driver then ignores that property and prints no message.
+
+The commit message says:
+
+    The firmware MDC prescaler is preserved; no clock-rate or divisor
+    programming is introduced.
+
+So leaving the divisor alone is a deliberate choice. If so, should the
+binding also disallow clock-frequency, as it already does for
+suppress-preamble? And should probe at least warn when the APB rate and
+prescaler give an out-of-spec MDC?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-b4-cs7542-mdio-v5-0-c9b9b51bf58d%40gmail.com
