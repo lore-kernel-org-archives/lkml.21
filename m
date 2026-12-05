@@ -1,74 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.71.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796487847;
-	b=Rb0crJpEQQEkJeSQnK2GGAylqIKh0QIckgpvhg+UTah9U/WZBGbZEDptUPrZ4Q7fd7Z0
-	 pk2V1W5eg95OtAzZ3j1qND0UxQ0sZljH5gfdoWkCaBdDQ2FRaa6AMZqe/lvDEbawR4yiP
-	 GbfwmERdhnpOu86CIdB13VOp0Dqs8QuqBw6Qky7h1b1hM/cYjNsWOLXsVpWW/8SxTc2fm
-	 K5gJloKIIUeFgNs3YysjzXv07cIU2LTq4bddZpmpkZQoXfR0HgrgegaL8UUy3sDC7+u8G
-	 35NtIOjXCsec5nYDnYBN1gi6QnmdNomUW/2nUvCoe1GPr9jLfrabpPWrksJ0AC1DgKg==
+	t=1796488029;
+	b=ySjPMawkRm6f8XWXwHn73L0qbhK5wYGbchMomGajRScpuVqcgx3cqRNxn9ZxfSAVOjBd
+	 rJeZs5vNWo4rHNB8igJh0ATIHdXcKXOLY5U6rjec6ewLGplaEhPJq2Jq1lN8/8Ow7aDyf
+	 9D0IVLuUBItscM+MJ6RKdfcTVjNzIs46qKWOKWPXyCOcgX1iummTgQiCCkgDLrZFUxJzc
+	 9sBzqApdbJWPmYn76yuJOVNPQm23yu1c2SyDOovKlZrPya4cZzUN8nZEre1E4uWhnDD4c
+	 Wv0B27T9B+xTx6+Zfg2K8Ura1ED7nBtKUeel4huxQ8RkFioraVED9o2ULsFMm6UX2GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796487847;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
-	 X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
-	bh=hAC5KKN7y6c8Us1QYAQ70UJwpT7iMPraO+zmran/sY8=;
-	b=a8qI5rTSNDZ0zatnhjwWpdlSuahryY8X/T369+mmFuE4A5yhnFnMuETfu6ZyZ0OYuTW4
-	 ZC8X+2dpe59ZmVHn5WF8aw/Ilk/l5l859cwAQLpXVI/D/J3WYvIqIu6j7iX7LfnrsRkr0
-	 VIJf9JuxAXrjUkpx19bLc+dVAd2vZ2vGLvQs5oEPy1qk5fu2G+xPhQ4AGx0IZ1ZaNhvNX
-	 Lmc3cys1ml8klVSuIzjEDEIodrZjX2VVB7BOILUmYWEoDJ/JpULfb5rger1B6y7WHP3N7
-	 yg3OYRDRfasUO7xEmCCJiPSNBaSF7GTlIVAA+sOeDOb2c6oJ2/unkH3vF/gZsWIJT6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796488029;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=POVtCLTnmaz84f4P8csAhSNh7jRcBl2fMD1cvLf2NLU=;
+	b=dc+/hU6ybColhGNCqnsLKvRemOrhvrOcJzivfhOheMYwaQdG2AFsMRZ0E5bWv2NBJ2/D
+	 eYnNl7IPpraHSSbfYtfOD0w43WNxU4/WmB3Gl6L+9tevvPkJLyY8dSrbUM+GHOWtqCf21
+	 /gV1/TwnlpwTxdsLM//ywgORZ/q+h/W3tuiRF/fMTM+J1tRkNcgUEW+hJb6AIwkkQY3sv
+	 fdeI7cjCm/9LOiWyHSj5MhAO5K6m+pG15As/UWyyijI4kpHI+FA5xah0X0UBohcIrhAf/
+	 CabmaqcunFmUyyAtssfE0Y/qkHzCPRA2GRnRtGmGgkUd2oaujs9SGCxtJ7VZlYQEOoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dilluti0n.com;
-	spf=pass smtp.mailfrom=em840244.dilluti0n.com;
-	dkim=pass header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=e3HQizGe;
-	arc=none smtp.remote-ip=170.10.71.231
-Received: from a5i231.smtp2go.com (a5i231.smtp2go.com [170.10.71.231])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNWGrkTe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D6F606A33A
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76D6F606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dilluti0n.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em840244.dilluti0n.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35E4606A31F;
+	Sat,  5 Dec 2026 16:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=e3HQizGe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dilluti0n.com;
- i=@dilluti0n.com; q=dns/txt; s=s840244; t=1796487845; h=from : subject
- : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=hAC5KKN7y6c8Us1QYAQ70UJwpT7iMPraO+zmran/sY8=;
- b=e3HQizGeJ/bgAHx7ZtUVdHvmcC046QrTMjT9l5PKlbCve3Q4OPytQIId+mzMvrU5CCVjb
- uPUAuqd3Cw0koQlvM8pU1mXSfW3SAycCC5UhSqHItDgTtZKtGTaR15h7S1BwZJRFP9LFUx9
- MjUhH/nWot0Qk0CgnrX6OqDlT3i6mD2h0Nc39j0N1f9Q8Zxh5iXUVdYrJ4TJDyBR8Z32wSC
- IM1zXbwdiviOcgd8304sh8sRcAFzaFB1rtf1XmEdk9vy/HVbtO5TkTB5+mlKyEtgxVjApwb
- aoX3cOeGD9Cr/XEu+AYEY84JNCW9RBMR0qzQ0baSHXoIYFNn+mTfL02IGGAA==
-Received: from [10.40.244.132] (helo=dilluti0n.com)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.1)
-	(envelope-from <hskim@dilluti0n.com>)
-	id 1xZsYG-FnQW0hPkgMw-FN5F;
-	Sat, 05 Dec 2026 16:23:57 +0000
-Received: from localhost (<unknown> [10.42.0.2])
-	by dilluti0n.com (OpenSMTPD) with ESMTP id d0763f4f;
-	Sat, 5 Dec 2026 16:23:43 +0000 (UTC)
-From: Hee-Suk Kim <hskim@dilluti0n.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>, netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
- <willemb@google.com>, Simon Horman <horms@kernel.org>, Daniel Golle
- <daniel@makrotopia.org>, nic_swsd@realtek.com, Andrew Lunn
- <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org, javen
- <javen_xu@realsil.com.cn>, =?utf-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>
-Subject: Re: [PATCH net-next v2 1/4] net: ethtool: add 500baseT2 link mode
-In-Reply-To: <31418f01-3ec4-413e-8842-2717e04fefe7@bootlin.com>
-References: <20261205-giga-lite-v2-0-5b84410edb9f@dilluti0n.com>
- <20261205-giga-lite-v2-1-5b84410edb9f@dilluti0n.com>
- <31418f01-3ec4-413e-8842-2717e04fefe7@bootlin.com>
-Date: Sun, 06 Dec 2026 01:23:42 +0900
-Message-ID: <87qzfvzofl.fsf@dilluti0n.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNWGrkTe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8CFC1F0092B;
+	Sat,  5 Dec 2026 16:26:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796488029;
+	bh=POVtCLTnmaz84f4P8csAhSNh7jRcBl2fMD1cvLf2NLU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NNWGrkTeWUPm+jeweMFtGNqxAvWQa9+/hRqw5nYctc4+FiejqLr0jNXqgYSK/H1G+
+	 oqDhUzrY+fwB829ynH61EjlyQHNpFmZJIdcM9bAAM6E/wrZXZ7UaHOvM6+UV9fn+s8
+	 GbA7YpLSbTfhL8PenSTDnysJ/CJctDdLUkjHEojEBzqUt0uJErFBL2lm+h+lFgwJJZ
+	 9tp4SAfdmN0cCOmdcmQjglRWnQvtVcGQuU1Odw4hwemEYWKdhvSyhAsVwPa9ONcUxK
+	 IsQacBM1xDq9ERAAyoSEx7khA4f4usivjzeXqEuK/av6qXT5nYG/WVMwIyuTxPA2ot
+	 AIx/M01tqGzXQ==
+Message-ID: <2ebd863b-81f3-4ef2-80b6-02fed5e6f03a@kernel.org>
+Date: Sat, 5 Dec 2026 17:26:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,94 +51,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 840244m:840244atORciv:840244sa_QQ-eHhd
-X-smtpcorp-track: 1ADxWsoO8ZTI.FtOjSpzSA1Vd.JEiuJA8MSZk
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 23/31] mm/mempolicy: check access under
+ exec_update_lock
+To: Oleg Nesterov <oleg@redhat.com>, sashiko-bot@kernel.org,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@hansenpartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
+ linux-kernel@vger.kernel.org
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-23-9aad65727632@kernel.org>
+ <sashiko-outbox-251536@kernel.org> <axQQ0c2_O6IfIMKI@redhat.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axQQ0c2_O6IfIMKI@redhat.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Maxime Chevallier <maxime.chevallier@bootlin.com> writes:
-
-> Hi,
->
-> On 12/5/26 05:00, Hee-Suk Kim wrote:
->> Add ETHTOOL_LINK_MODE_500baseT2_Full_BIT and SPEED_500 for 500 Mbps
->> over two pairs, together with the matching phylib link capability.
+On 12/5/26 14:25, Oleg Nesterov wrote:
+> On 12/05, sashiko-bot@kernel.org wrote:
 >>
->> Signed-off-by: Hee-Suk Kim <hskim@dilluti0n.com>
->
-> [...]
->
->> @@ -295,6 +298,10 @@ unsigned long phy_caps_from_interface(phy_interface_t interface)
->>  {
->>  	unsigned long link_caps = 0;
+>>> --- a/mm/mempolicy.c
+>>> +++ b/mm/mempolicy.c
+>>> @@ -1981,6 +1981,12 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
+>>>  		goto out;
+>>>  	}
+>>>  	get_task_struct(task);
+>>> +	rcu_read_unlock();
+>>> +
+>>> +	/* Exclude execve() until we have grabbed the MM from this task. */
+>>> +	err = down_read_killable(&task->signal->exec_update_lock);
+>>> +	if (err)
+>>> +		goto out_put;
 >>
->> +	/* The only PHYs known to support 500baseT2 are attached over GMII */
->> +	if (interface == PHY_INTERFACE_MODE_GMII)
->> +		link_caps |= BIT(LINK_CAPA_500FD);
->> +
->
-> This whole patch seems good to me, with all the phy_caps and all, the only question
-> I have is about the xMII mode used. Is it really GMII, or some tweaked version of it ?
->
-> I guess the MAC to PHY mode on these setups isn't pure GMII, but likely a modified
-> of it, with a different clock rate ? at 1G the GMII is clocked at 125MHz, do you know
-> what's going on at 500M ?
->
+>> [Severity: High]
+>> Can taking task->signal->exec_update_lock unconditionally here deadlock with
+>> Landlock thread synchronization when migrating the calling process or a
+>> sibling thread?
+> 
+> Another reason to avoid exec_update_lock in landlock_restrict_sibling_threads().
+> 
+> Mickaël is working on the patch:
+> 
+> 	[PATCH v3] landlock: Do not hold exec_update_lock across the TSYNC wait
+> 	https://lore.kernel.org/all/20261204111754.1452982-1-mic@digikod.net/
 
-I don't think it's really GMII. On these Realtek chips the PHY and MAC
-are integrated on a single chip, and r8169 just labels older chips as
-GMII/MII in rtl_init_phylink():
+Okay, thanks, so I'll ignore this report.
 
-	if (tp->mac_version < RTL_GIGA_MAC_VER_61)
-		phy_mode = tp->supports_gmii ? PHY_INTERFACE_MODE_GMII :
-			   PHY_INTERFACE_MODE_MII;
-	else
-		phy_mode = PHY_INTERFACE_MODE_INTERNAL;
+-- 
+Cheers,
 
-That comment meant that the Realtek chips needing 500baseT2 are labeled
-GMII (all below VER_61 in this series), not that the xMII is really
-GMII.
-
-Giga Lite is the only known (and Realtek proprietary) way to do 500 Mbps
-over two pairs, so they are the only users of 500baseT2.
-
-> Does a PHY that supports 500BaseT2 also support other 2-pair modes, like 100BaseTX ?
-> IOW, can the xMII used here adapt for multiple speeds like GMII ?
->
-> We may need a dedicated phy_interface_t value for the xMII here is what I mean :)
-
-Yes, it's a regular 10/100/1000 PHY with Giga Lite added on top.
-
-Since the MAC and PHY are integrated, I can't tell how the chip carries
-500 Mbps between them. It seems to handle that internally. In the v1
-tests [1], the link ran at ~94 or ~470 Mbps depending only on the Giga
-Lite enable bit (page 0xa42, reg 0x14, bit 9), regardless of the speed
-the kernel reported.
-
-A dedicated value would make sense if we knew what the bus is, but I
-have no information beyond the above, not even whether a standalone
-Realtek PHY with Giga Lite (if any) would use the same protocol as the
-integrated chips.
-
-The current patch works fine, since Realtek is the only user as
-mentioned above. So, unless you'd prefer a dedicated value, I'm thinking
-of rewording the comment to something like:
-
-	/* Realtek's Giga Lite is the only supported 500baseT2 hardware. Its
-	 * PHY is integrated with the MAC and labeled as GMII by r8169.
-	 */
-	if (interface == PHY_INTERFACE_MODE_GMII)
-		link_caps |= BIT(LINK_CAPA_500FD);
-
-A third option would be to switch the Giga Lite capable chips in r8169
-to PHY_INTERFACE_MODE_INTERNAL, but I couldn't find what the GMII/MII
-labeling there is for, so I'm hesitant to drop it. Heiner or Javen may
-know more.
-
-[1] https://lore.kernel.org/r/20261010135356.85454-1-hskim@dilluti0n.com
-
-Thanks,
-hsk
-
->
-> Maxime
+David
