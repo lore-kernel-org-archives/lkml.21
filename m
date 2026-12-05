@@ -1,96 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796463723;
-	b=5o+Vug8uN/GFFl6j4ZXP83bXOicQeVMejd6XnyiVPEB89+KsJ+4jjTARZTmDRl+nXZj5
-	 rbF982nrTgU2IMId6qtYTsnDKG20sl/cxJ3Bc3WNNv5KylVvtfU9fSS/Wx8V463uq39LM
-	 flnhU4EgjF+eb7uXvWTCQKmjTEbhPBtX4gt2Ow9HlT/XVCnB3bxQJLCw4Os2p4kla4SpN
-	 6wb8S8Nw/f6/oVZqYJNQ3fYaN7S3b7nsQJ1Oqpj4hRMtTTlgujvkRnYZ8WKcG6gcmXJvZ
-	 xMujd3zJQOLC7L7fwlRoDPkNhB9wK/uK9rlzAb+NobR4/yXeOlFxef5H/OwKIXsiaSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796463723;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=KSeGWcK0k0dZLna+R6T/Z23TcS9TZHRtOwJOXSVIMaA=;
-	b=DLvk1Ct68KBROqIgDna+illQVqBwVZspmDdieymGHiC1YigmftQxY+I6gLfDJJmmBkrE
-	 rrLQ4/DqMIsXdyUPPVFvQWyb3GV6PMNMHXJPUOuwolzbgJpTw0iA2Hs6oSkxy5uGQKHFX
-	 edpP/v4ARZv7s0NNQFu61CqKBgSD9pEvzIPHjCiV4rfMVYEz1s7+Z1/rNf6U1BakdLYEr
-	 exRz0iFZTkNG8Z2UVseS8M+DcsDAVtRZL0e1B6gz/KGj+ONfgtvhde3T/+3w2mqKD7MgD
-	 t3+S1kSsgQc/7BtrrVbPiVeHMaW0lzSU8izhGdRBeUDFI+yX8nfj4p6H9Es+668EPUA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=A0yoMfdy;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796464029;
+	b=h/MA9DqhxF9rrjZiVjzVmmxuMoBLqTkUp4HJdkBYKO9XRLchXi8/fDDfu5aAuRJmPKw/
+	 83HInZHYmVQeg9gkVgSdMwpCkgPV82tVRqp47oacPYm7NayzBq28Jv3tjxDl5Og3KLfL5
+	 EctNoSpB/oEPDwk2evrjZHk8TPeYJpM1hF9CLtQD9c3hauWOHGpa3FVf4qtYlFK3hSyqB
+	 ftbgMcn5vDQGeM0yWAl96edHpfv5NUoBP8IOHS+V3bkQO6Kg3gH4XAqldZtoKYhv8e8pA
+	 uuyWsTgh6ENpIbPRiRGKFAfcv6CJliXu1gGvHS+bKFmzgqloCNfcV0Va7YJUKjttv0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464029;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q2UM0cNGCS5hOVQofXRsNKAjurJCFvW57i4Ae+1nqzA=;
+	b=DOD/9ToyfMH/WetVEqjoX60TcBDyAmLeFpP0Zng82Hkp1Fke96zkAJ2upjXo80bEIPxU
+	 JECMYHtwRuAs6GCdWnOG24x0cMn+lQlzcuimlx+1Gy/nyiyH1O+ghB7f9W+COdlxWU9ry
+	 nnQp1E2yu+P9jnmfWGxgHzJKEsTTunc52EPWsEDz9Gdw1tawrFNs8ck/oiRv89zlA+DhP
+	 CEt0Prcocc1U1kCjTRz+Y+uVXiz7+LL+xFF50u1gDTvAnXSyG852m4gGrOidFRwYKZXDZ
+	 E6V6xLax8DiihdHzaZNZQ40pCHselWGlP3UcXRrzBnuvpVE3koLGM83qSpo30qfWzxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiyXqeel;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07FA1606A336;
+	Sat,  5 Dec 2026 09:47:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiyXqeel
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796464028;
+	b=YHlIIHF8tIdDusHJM9Owd3H//Mzr719OQ0YCIdSB4/gOEd4fn4iNlwHxRpupEpijfrr8
+	 BAtyDCZ49a4fzeN8q8Guwh1Qu/aPJtgEQ50j63h69LNFmFmW20i38D+RxJVh6D5/SvPj/
+	 89ouQi8N1RGnnnD2P1EUMuHcP283waU6Gq/1oQMisMZ5vt3pSJzjaTT+pkVNznOp/uh8G
+	 +ZTmgThX+ObKGMNSJUQuxFpfQnH5YKgblivcWOGoeuEBMBXqikeCdynvDatLnzqBUBlXX
+	 3C+ISIxR4zEJpszTChhRCOT0BsNHvu5N1nkvUOe5Z9vy6yDn+t1beFptrVExi4ITzmA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796464028;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q2UM0cNGCS5hOVQofXRsNKAjurJCFvW57i4Ae+1nqzA=;
+	b=YU8c8FXc79nEt7tBGpV77f1ivwSp42Jr5alsx/0xmtGUulVXnm87hH6ZxmadAA0pfdVt
+	 rUdUmswL/Jr4hq5Y5U18zNT2fsfTLYzMnnKtltEnBjerPGc8TUqKGM8HQz5tdIGokv4kK
+	 8SLvqRiShBLh+9H+ScN9tcC8m07eUr3FA0FT2jjQMiEpx9yOKieEs5ehoVcfsB3ABZOJB
+	 ApWItpX7txGVi9vAN5NglYvO3d+RM83sYJMmDbH9xTKGQ6ikNLad36zOofB2w+XEmeXvH
+	 O9Zret0lcAy+DpPypdUw8iFkrOVwnDblUj28luGddRsR+wDGP+fVzKYzpJA239nkV0A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6EC6606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 09:42:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6EC6606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=A0yoMfdy
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so10448525e9.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 01:42:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796463721; x=1797068521; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KSeGWcK0k0dZLna+R6T/Z23TcS9TZHRtOwJOXSVIMaA=;
-        b=A0yoMfdyxLXcdnlWGPl39pJ0PrFAdkp25oHiPaKp7zWyd853W0p8Y0ammFXBTo3uPN
-         RLxAkkjfwdUJhT5Q50XXDpjEmMKyz8tao9iIw3/kcSkTABhQwUbVzEAB8Frck3Tq3X80
-         utO5TJ/5eM5MoYVAyOCDL/ZWMax7hb1C9QfMaGa2HZaOeJDNWUigdnoBL1dJurvOAiSR
-         0+/1gbJjddhwkDi0OQ3pRuLrh27rGayp6bcs3NMWFD+RsHgBaXLwEe0bwIcKK6r5qPYm
-         6xo/30o+8tqs/uyKTRvp4dTPk1IRWEHeBuCDVHgHYuI6iITE/jOZJYs2ciOIxtC1obzv
-         YoTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796463721; x=1797068521;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KSeGWcK0k0dZLna+R6T/Z23TcS9TZHRtOwJOXSVIMaA=;
-        b=MVIQXP9NWLeswW7DpMMtEsnFw2UkKXsK5YAMs+m9755V1uLlH4rxqwBBCW59InvCRr
-         a91syeoktEkvkzX/ufBDX3RmRJ6vr2Nz1kjw2MZ14VkhYJOl4GN4HNgPloIUbBq8U32f
-         nNykAcG0r4tFPorWKV2BcPHrwWdlLVrmuYGDx2ARFFR8aooxArcYCT1AetERkvrYEqVu
-         +b4H9gg7lD5xTKeVcJN2fHA2aIowxdZRE2k5QxvLfSTMzafYNO3w8wwXylCEKsu7JIOE
-         0/knsIBSvuvPYlDlkp5k0O4F4UT510vG625CNWpSt0LVp1BZO/Q7BNput3Zoe3YYS/49
-         YQ5Q==
-X-Forwarded-Encrypted: i=1; AL+hErELeIdCyBKs4QBt6Fccb5QawKzakhzxwNhQr/kj9RD+nC6L1YblgY1UHLHXARn+WJ7HL6rpQ5VvdVtXAk8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TLrvn74Q2XOFb4GnQmVNKXy1cI6FBwv4wYrUK46kVxyePjGLD
-	bh7iYz4U4+9wpSWhjY7jUu7HHWOEFFYtUXpVKLPv2aNMOvjXszvSLyHDvm1IcX/reYk=
-X-Gm-Gg: AZFdTZdqoGMBxragDOVfn2b3mufUhcRFkrYWzZwDCxtYexRyPpl1D0Kk332OMDls/60
-	OxIqIWqTaWtj0cewPTK7Bi6vs24FLwW2sF4qC7X3cKXVBP6zToKz85wbkDr4xLnebELFXFLLG7/
-	m6ElNLDq6c9yIcTAnrrIrCoBKtNaG0EJwCBYZZa1qIGN7b59aA0YvBv1E3q9zEXrhsHpVGuj8zJ
-	fG1g0m2duQz/b7CXUsl0jIDMnjbYHzDjHFNN5beY8zCX+sBr3quj/0YimO3GVblLlA6sarAFWVN
-	Tq6Kr8BjNcDQUBpeYM+aQ5YhZTKZKlCPLEb+vDjBfkOilsuq4XuBLdOUmqzaZ+YFzjgxASfzn52
-	PMQmasTAlbpUuz9E8n7M23zS1LsAAcqAtAdVkxyZVjjS+h7Y5k3eF5fzoKeE4Ab4hJaoj5hB2Xt
-	DiLAb8wIgSpdc7UBylxQrJBM7TW2WYDkq1ctJ0D3IyzacKZXRG+dGvCncpmoH2uCm1QW5y+0AQ6
-	9KrlMeo87rnTMZUVWKo1V/FZxGxGxNmYGvoT/UGYWs8EXLrfLTdjMggmmL699Vd3crubvRRXjkp
-	5s/vyu6y/l5JWfD5VD67srmbzDfgP7Gz
-X-Received: by 2002:a05:600c:8b64:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bbeb89563bmr85942775e9.16.1796463721328;
-        Sat, 05 Dec 2026 01:42:01 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbf17ee1fbsm26755905e9.4.2026.12.05.01.41.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 01:42:00 -0800 (PST)
-Date: Sat, 5 Dec 2026 10:41:58 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: NanamiKite <nanami@yosoro.hk>
-Cc: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v1 2/2] iio: imu: Add driver for QST QMI8658C
-Message-ID: <axPbj0CCDLDbnZ5Z@monoceros>
-References: <20261204085504.184447-1-nanami@yosoro.hk>
- <tencent_9200994207A2F601959504D19340EC540707@qq.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 02C3D1F00936;
+	Sat,  5 Dec 2026 09:47:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796464028;
+	bh=q2UM0cNGCS5hOVQofXRsNKAjurJCFvW57i4Ae+1nqzA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kiyXqeelTNtab89T31pJNbyHX3mO3+QeNL8q0l3+bJxONAZpu4uCgKLRdX6xm0+6f
+	 S3u0UmFiyhcU5IP00cYz4619aPV3wLCf5uE7/yRmw4oAC2LVd/QI2yApEFX4qepdvl
+	 xzC0mrhtBCxWvO7HoUL+9XxhlRZUDprjB3qMzFCm3UXHoDAAcZE73OrGEchues3hzb
+	 jNp/0UySmnx4HjuWN3GwHGKhiV/9GBkbOfhyh0xjjZOMLWOkildIsO10XPgdd8t/4e
+	 NHx5ihSskxEeYmYo7NkCOcjHE0VsmQ9nK2MXfuxlxK2ZjJ5vn9P6szEqMVsoOhvxMv
+	 S9KYgpe+sbfyw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 870015027E;
+	Sat,  5 Dec 2026 09:47:07 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 09:47:06 +0000
+Subject: [PATCH v2 1/2] media: verisilicon: Match the VPU981 line stride
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,56 +82,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="fjs6tejx4dihn2g6"
-Content-Disposition: inline
-In-Reply-To: <tencent_9200994207A2F601959504D19340EC540707@qq.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-av1-ref-stride-v2-1-e8bd05192673@gmail.com>
+References: <20261205-av1-ref-stride-v2-0-e8bd05192673@gmail.com>
+In-Reply-To: <20261205-av1-ref-stride-v2-0-e8bd05192673@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796464026; l=6254;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=Kdy8Ola7nrO5IgG82BZsJw1CI0Eu6cKNm+/CfPmgrXM=;
+ b=XQULIC4jRCFE29wtrg0sXCJM9JMTERdAe8igiw5U/z0Xvqji180Gt44SNj0GWfzjW9Q1MNpoG
+ /CzCKPvIa1YBjypEU9xB8yLyDqUD0ia8cR52aGpuHt/BotzkhRVkpNH
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
+
+From: Arun Iyengar <aiyengar1990@gmail.com>
+
+The VPU981 writes its 4x4 tile rows with a line stride of
+ALIGN(ALIGN(width, 8) * depth, 128) / 8 bytes. The driver took the
+stride from the width rounded up to 16 pixels, without alignment:
+
+- 10-bit widths that are not a multiple of 64 got a shorter stride, so
+  the luma overran the chroma and the chroma the motion vectors.
+  av1-1-b10-23-film_grain-50 (352x288) decodes wrong from its second
+  frame.
+- 10-bit widths that are not a multiple of 16 can get a longer one:
+  NV15_4L4 at 328x288 has bytesperline 420, the decoder uses 416.
+
+Align the 4L4 strides to 16 bytes and round the AV1 and 4L4 widths up to
+8 pixels. The post-processed formats keep their 16 pixel step, so check
+the frame size against the reference format, which can now be narrower.
+
+Fixes: 003afda97c65 ("media: verisilicon: Enable AV1 decoder on rk3588")
+Cc: stable@vger.kernel.org # 7.2+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+For stable: before 7d5e38c070e2 the check is in
+rockchip_vpu981_av1_dec_prepare_run(); change ctx->dst_fmt to
+ctx->ref_fmt there.
+---
+ drivers/media/platform/verisilicon/hantro.h          |  2 ++
+ drivers/media/platform/verisilicon/hantro_av1.c      |  8 ++++----
+ drivers/media/platform/verisilicon/hantro_v4l2.c     | 10 ++++++----
+ drivers/media/platform/verisilicon/rockchip_vpu_hw.c |  8 +++++---
+ 4 files changed, 17 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
+index 1efa032506e1..8597a8611d8d 100644
+--- a/drivers/media/platform/verisilicon/hantro.h
++++ b/drivers/media/platform/verisilicon/hantro.h
+@@ -285,6 +285,7 @@ struct hantro_ctx {
+  * @frmsize:	Supported range of frame sizes (only for bitstream formats).
+  * @postprocessed: Indicates if this format needs the post-processor.
+  * @match_depth: Indicates if format bit depth must match video bit depth
++ * @stride_align: Byte alignment of the line stride written by the decoder
+  */
+ struct hantro_fmt {
+ 	char *name;
+@@ -296,6 +297,7 @@ struct hantro_fmt {
+ 	struct v4l2_frmsize_stepwise frmsize;
+ 	bool postprocessed;
+ 	bool match_depth;
++	u8 stride_align;
+ };
+ 
+ struct hantro_reg {
+diff --git a/drivers/media/platform/verisilicon/hantro_av1.c b/drivers/media/platform/verisilicon/hantro_av1.c
+index 2e79de145f48..d83a182f8a28 100644
+--- a/drivers/media/platform/verisilicon/hantro_av1.c
++++ b/drivers/media/platform/verisilicon/hantro_av1.c
+@@ -413,13 +413,13 @@ int hantro_av1_prepare_run(struct hantro_ctx *ctx)
+ 	/*
+ 	 * The frame size comes from userspace. The decoder writes a frame of
+ 	 * that size, upscaled to upscaled_width, into buffers that are made
+-	 * for the CAPTURE format, so the frame has to fit in that format. As
++	 * for the reference format, so the frame has to fit in that format. As
+ 	 * the format is within the limits of the decoder, this also keeps the
+ 	 * frame height in the range the tile column buffers can be sized for.
+ 	 */
+-	if (ctrls->frame->frame_width_minus_1 >= ctx->dst_fmt.width ||
+-	    ctrls->frame->frame_height_minus_1 >= ctx->dst_fmt.height ||
+-	    ctrls->frame->upscaled_width > ctx->dst_fmt.width)
++	if (ctrls->frame->frame_width_minus_1 >= ctx->ref_fmt.width ||
++	    ctrls->frame->frame_height_minus_1 >= ctx->ref_fmt.height ||
++	    ctrls->frame->upscaled_width > ctx->ref_fmt.width)
+ 		return -EINVAL;
+ 
+ 	ctrls->film_grain =
+diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
+index 8d9545423c65..d6e5834e39ab 100644
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -141,8 +141,9 @@ hantro_set_reference_frames_format(struct hantro_ctx *ctx)
+ 	ctx->ref_fmt.height = ctx->src_fmt.height;
+ 
+ 	v4l2_apply_frmsize_constraints(&ctx->ref_fmt.width, &ctx->ref_fmt.height, &fmt->frmsize);
+-	return v4l2_fill_pixfmt_mp(&ctx->ref_fmt, fmt->fourcc,
+-				   ctx->ref_fmt.width, ctx->ref_fmt.height);
++	return v4l2_fill_pixfmt_mp_aligned(&ctx->ref_fmt, fmt->fourcc,
++					   ctx->ref_fmt.width, ctx->ref_fmt.height,
++					   fmt->stride_align ?: 1);
+ }
+ 
+ const struct hantro_fmt *
+@@ -364,8 +365,9 @@ static int hantro_try_fmt(const struct hantro_ctx *ctx,
+ 
+ 	if (!coded) {
+ 		/* Fill remaining fields */
+-		v4l2_fill_pixfmt_mp(pix_mp, fmt->fourcc, pix_mp->width,
+-				    pix_mp->height);
++		v4l2_fill_pixfmt_mp_aligned(pix_mp, fmt->fourcc, pix_mp->width,
++					    pix_mp->height,
++					    fmt->stride_align ?: 1);
+ 		if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264_SLICE &&
+ 		    !hantro_needs_postproc(ctx, fmt))
+ 			pix_mp->plane_fmt[0].sizeimage +=
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+index 614d54e3a8ef..1248f9086ff1 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+@@ -330,10 +330,11 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
+ 		.fourcc = V4L2_PIX_FMT_NV12_4L4,
+ 		.codec_mode = HANTRO_MODE_NONE,
+ 		.match_depth = true,
++		.stride_align = 16,
+ 		.frmsize = {
+ 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_width = FMT_4K_WIDTH,
+-			.step_width = MB_DIM,
++			.step_width = 8,
+ 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_height = FMT_4K_HEIGHT,
+ 			.step_height = MB_DIM,
+@@ -343,10 +344,11 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
+ 		.fourcc = V4L2_PIX_FMT_NV15_4L4,
+ 		.codec_mode = HANTRO_MODE_NONE,
+ 		.match_depth = true,
++		.stride_align = 16,
+ 		.frmsize = {
+ 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_width = FMT_4K_WIDTH,
+-			.step_width = MB_DIM,
++			.step_width = 8,
+ 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_height = FMT_4K_HEIGHT,
+ 			.step_height = MB_DIM,
+@@ -359,7 +361,7 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
+ 		.frmsize = {
+ 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_width = FMT_4K_WIDTH,
+-			.step_width = MB_DIM,
++			.step_width = 8,
+ 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_height = FMT_4K_HEIGHT,
+ 			.step_height = MB_DIM,
+
+-- 
+2.55.0
 
 
---fjs6tejx4dihn2g6
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [RFC PATCH v1 2/2] iio: imu: Add driver for QST QMI8658C
-MIME-Version: 1.0
-
-On Fri, Dec 04, 2026 at 04:55:04PM +0800, NanamiKite wrote:
-> +#include <linux/i2c.h>
-> +#include <linux/mod_devicetable.h>
-
-<linux/i2c.h> already provides i2c_device_id and of_device_id, so there
-is no need to include <linux/mod_devicetable.h> (which pulls in a lot
-more *_device_id and thus introduces many unneeded build dependencies).
-
-I'm working on removing <linux/mod_devicetable.h>, so it also helps me
-if you don't add another user.
-
-> +static const struct i2c_device_id qmi8658_id[] = {
-> +	{ "qmi8658c" },
-
-Please use a named initializer, i.e.
-
-	{ .name = "qmi8658c" },
-
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(i2c, qmi8658_id);
-
-Best regards
-Uwe
-
---fjs6tejx4dihn2g6
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsT3EEACgkQj4D7WH0S
-/k4/ngf/dilSQTYbKjksuA7XkgqDpDoITPdch0CSJbt4rLVqAUXW+kq+00oq13hk
-4JUXB+fZqbgI0jcClhC0aXTMYoK26+nLEsJa5PwwWlERbuel4vHajcUhzfUEfjKh
-LBZP1m7EIMEro9E3R3+w0YjkqjtKdSNOdeEtXLg7DMfxIFdoVdJsWDpbfPplEaeL
-YnDQsu5KzCFbZCeMvyx9IvKppNy62mS+Ub2rfRdh+OcRINfrRz/jlOszhbxghKlM
-925yskXmJ7RTZVPiP8rZe0UALnTIYua8oF0p7ff+MKoXDUAH+o9R6sHKnoUGQeJQ
-YfzBmpNtwiJagQmSOpzgt9J878wOxA==
-=pRju
------END PGP SIGNATURE-----
-
---fjs6tejx4dihn2g6--
