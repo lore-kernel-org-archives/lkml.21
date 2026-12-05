@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796466759;
-	b=ADeAPsViNEcc8su/RUxnB3z+c5xVjhwH5hYdOJyhf4tO3ZnTvkW+r1l+kf2/EZFGwLKU
-	 gFPe6lk+79wuM9pBr6AsAGYZFlbW2i+xJ2UJG+PVnxm4FM/XpuoWHDnKVOozQph6VXpG5
-	 uGP1lXD3CE4UALofWwXw2aMKCEF/QQaEW7YJ7UbHrvxCcRmZ3qzmGtcRkQLAIwakwPVj1
-	 B6zbU/hHQkjTOIJf/3fK0AhH70oiVIfMRJjQV34aghSCoyc8UfjzksclJzStJAMoN0yDC
-	 3AIyoOBphYnRJUvlIp01obg46nLGY8gBV1Y1xlNHSiyY5Mdv7Eb/s5/M4OqN/LV2nAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466759;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=MT0aucvt50v85xWdR8FlAQ7DvrrP7pzqmOYTGBj0vI0=;
-	b=Bq+0RMcIXcDYD5Yq+FjPN1QYt7lvU++BYlsP3tQYw4HAkzi0WHOBykIPsQLwNDxhFV5v
-	 vlNQ+jOT8WF40ZHqyt3sujDTQpPKk0m1A2QniRcqX0V/+uS35X/wOsvGZ98OwFpHuwchP
-	 oU6/YU1abe7OpxdW7S7+MiWUHplTlCsHVSuGpFf8W0Ph3FOBYDas+brqDlfJcesccE9jh
-	 CmxTfNXDQM1t8hxbz9v9oUusLMIRX8NG4mjHrnau4KruGshRfWvho5ruCf3tOImVm7Op2
-	 YIXP9Hpv0dTHAQV38aCoiI5kd92DBMhRYJ0cb6baLYcRukHvu/bXAHQ9qfREipjIx9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRQ3n3qU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796466947;
+	b=RwNhDe+zLmlHxTD7eNVooux+XJ/XzpC/wMhU2xMxAmN3+BD7TO8/4+CAnLVKCXUA/nGR
+	 45Id8JLWiF1FSCzE2iQUSjI/++5e0NL9/h1DpwmHhnRO0ESXKKIbzib4kukyBqMiaOYBn
+	 0z2CbbcDiDxBjIsLxmzT5PgthKUN5NLJNLGZVRdXsRCV+oZsZJSw2kBCJUsS7ezavYujo
+	 CDZNNa77laJK3Vq1ue0EbKe6lDuoPHAP/3PQCelsyvvQkwbqLCW91zZnsdgHjvmZfKinf
+	 /fP85VNBtNFdr9EiUSGRCRnw6e9tZnwC/FkZxAxx5UdVJfQWFa88YHJHGGP87HSfkKQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796466947;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
+	b=JFTOSm95VJYBaeYjAWvsbhZHuFuNQDxXJRqiKE4AwcvFeHpRGF39Gjg2enTJWjPYnMGz
+	 jq93LT/DvArpD1wqruIx3360/giItIkXgnK0wAH37EaOVriP5G1mQBKaEDhCQ41K9mTz4
+	 A/0ocD38aylF8wxLbx9vU5ORFBvgTdzfMbMdM9EFtphnuyL0/fPzWZhx9ANfyyi/w8Leh
+	 NEuhYKShUWYjMV1UdsOHIxxQ3gunOb5YInrkTiWCJ2mROm6eWXSt1agyUfDJlAlkRPTaO
+	 DnXF4ezqJimE0r+prRqhY4T0s4P4vvkDjeAmCzv4pey4UZLLbpnaxJeC6fKeEmatHdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avTAEQFf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A832606A682;
-	Sat,  5 Dec 2026 10:32:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746BC606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:35:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 746BC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRQ3n3qU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D931F0092B;
-	Sat,  5 Dec 2026 10:32:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796466759;
-	bh=MT0aucvt50v85xWdR8FlAQ7DvrrP7pzqmOYTGBj0vI0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QRQ3n3qUZ8tkCoJJWGTOhnx1Felv+7e2T3w8WlACZeh4pEvsEzSzTrVKkT3hq5yrt
-	 Pn2iqCwGAf1w4Xkxba42PAJst/PtW6bpsfRQ1cAIkCuAZM51RMDir83D0cQzC369Le
-	 eGDTlRM9UkMK8vjpzZBGUj/4+ebHrYtgrvybtMH/zlYCrMXXCjLkKpawYP7PcYuNaq
-	 S9O4g+EgfnUbhjaIbnuCSEML0/WHwKrKliSKbw3shWgdy5z8a0ERAFPi98/RExlbZQ
-	 42vhdZPT5c0ka/rHJXGcIr5o+vr5gmnsKJ4yEBHllxg+upVU7O45q6VBCM3HSrMUgi
-	 6HgCw4jUJTIPg==
-Subject:
- Re: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading firmware
-From: netdev-bot+sashiko@kernel.org
-To: javen_xu@realsil.com.cn
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- nb@tipi-net.de, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Date: Sat, 05 Dec 2026 10:32:37 +0000
-Message-ID: <179646675777.3146.12988826761903830464@kernel.org>
-In-Reply-To: <20261201094454.1150-3-javen_xu@realsil.com.cn>
-References: <20261201094454.1150-3-javen_xu@realsil.com.cn>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avTAEQFf
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so926394b3a.3
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 02:35:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796466947; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cjhmegKNHZkCJBBtPaUtDpXryUkJhsUVS0vLbGNfJix5xKzg9bf9e0Enm4J3UZxOlL
+         KfPkc9KMXYcBcBMlJgVwg76m11JWxXHEydHlt89qfIeWrKr3sOTwmx34fpWAOwzcOcqE
+         YthczqFTxQHHnuGdz7U/Xk9wZfmUiI4tJoDAx1Iy9WoD1Lwh/92qN84mtHYSp9DVoBDc
+         ofWnd/5K/bM5u+xbW1mjdMY/FsisVFwF9djd6yhM0dBAXcPi8NB5lgxYg1l2SvTUb+x4
+         cPGuVUcfc+PvDDMjjX5ThoeCgIHWgpX6iyBLay9NcGMCrrI104Q/n3Iy+SWL2WJggUNu
+         MAjw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
+        fh=cejb0unhYvQRnh2UQuFbbW2mbJAQj09SFrgsBdFvGZQ=;
+        b=DXbGlpBhkvTpfqXvu6UY30DIyw7YKxG62WTa+ZTkjUJ0ROKYg8ztKtietl++6rNVWR
+         Ovrwf00oxxF8l0sdx/6zg0ss7NolbuI4zWitTk4DBmaq0cE2xGnzs9cShIRY7KvDLhj2
+         lVClyNCXA8JZKZZ6WankyN8NYmC+8Khl/R4AYj3GkH/ftiGbwjtEN3ScTd6BVrm/WYBd
+         zThUFLkSoidJY9TVY9a+52JvDInkPlZh+9ab9FmAQSH5VFx6YyyoXC6FXRZ9tNIuzoDW
+         mt2VgSKVIc7ekGJE1A3+WEjy7UBue7EDniVDa9U97c4NX4SYXURJxe7LwKv3sR00vPVo
+         +r2Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796466947; x=1797071747; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
+        b=avTAEQFfCsWCPlTOUHauapTxuVQBRlcmxCUcfJLol9cOvheJhpo5h67k157afjgmNe
+         gFQKwYQ2+pqYUs/qmBTBV6qPdu7CqcDzRkp7OP43LQjI7WFElOKMM0zdsLjS9/5kRDg6
+         wPAjAVR6XTSGOLzoTHTHSRxQnU8YnwKyhxW85l2F93KNNoZK0RwYiR4sOo3Zc2BDruGz
+         Hio5sJAFOM+Jstufb2eYT/BTlmEy3MFvA9lNW5HlbdfjdCokqNnod7Tr3hAmhs1UIcD0
+         Ipmr+looz0IE8Rtb+/Y1ds4WZcGsE1bKkNrOSBzWg/Q5p7JEk8quF6jjDlhlZDZV+L7h
+         qGSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796466947; x=1797071747;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
+        b=WBikpqETicTPpHsLiAPmUhyL/eBSUxwcBW4l2MvNhdRkq3dwU5T6qmpTYFyEtntmmH
+         UXOET4WqFgPIHrVUuy/vYUdyckJtZ1Ohjaf1YVfR3D1CsurgGr0bK3Uh9qi2HbSG2uJk
+         RO34IzOrC+2ZLDrZN3zxUTGGCtzzwjRL3X4W0lp+OVu6Z07HkLnYdONxekGPwJsuz0u5
+         F1eDVyUin5XE+ZSCbnvFEQJu4vNn41/LZ7/AZ6LkIJUe6N4AxT7WH57g6yL0Abz+EsWf
+         K2mYcP99dsYoMGEeoiJTeAR2/5ifbCWTrTNK1OiAusEBEcHbQP4NzzJoUDDjfNBd88QM
+         lfeA==
+X-Forwarded-Encrypted: i=1; AL+hErHcBSgsqB6fCVkVoVJqVivYtJp6fncyNuKFDkznyJ6Hyz6EnmpzRU/NSHkbUVgWp9DhFWIrb6U9UGD6zlk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9URhJ2ErXEEJhq5LPEE5NRePUY2lSN15LzLeyCCciR6v8cBBiL
+	ABRkkMZv9OW9BCUmGP+1Lefaa5jStsdhsBHHCAMnBn3LXomf7ndtoZ/q5gNBbg7z6aDTJAZNxuf
+	VFvrCgncIH+U6y5FUpc2cizhnAkeEUa0=
+X-Gm-Gg: AZFdTZeV7312kmmxZY8KQEioVQ80Ytp/MWqGSRnnITc5Gh0xO3nxPUF5aEZPcpGqx9X
+	Zdpk9UjzjiBUrY8z0/mFUMNV3g9Tp5zzDOwV6GnybHMJYg64682hZna6rQO5glttMLXH0TQo9Us
+	EYwf5tjE79ELBSjPY/Hn1d2mxqJg6XTsMe0JpU0UVJSTXC5gwLrv2wCr4DA5kCd2aCgclNsY36U
+	ET6OvoTsvXJvXeuOieBKABlDbKQg/kIpYMKJwuZpBCkN4S6WoNZBVKoBmP8B+DjEJlq7goPKOH1
+	kllVO/HBklcic4gwR8gbQ4rVR+6pjRe6s/J6IlojpAn3/uHvqWxjiZHunXQPPYIX5yOkIAJktry
+	DIARuX2YvShEXnPoX5dL8ZZfsVWlnBuZ50fkVf0c2rRkQDcGzZ14klo9dSQxOf6Eg2kvj9JSk5J
+	qvvGwaS1hk5kV14TrXXZHeaQM43Wi7HHO5BQS/B+FsBTHU+Qh3Ck2MQVmojGu2OWkfpevfzQUMN
+	Q==
+X-Received: by 2002:a05:6a00:3005:b0:8a0:f375:d1c0 with SMTP id
+ d2e1a72fcca58-8de2dd04a4bmr3400395b3a.33.1796466946822; Sat, 05 Dec 2026
+ 02:35:46 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,81 +105,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261204111644.63432-1-phucduc.bui@gmail.com> <22187d85-6d93-4ed6-ae57-93690688de50@amd.com>
+In-Reply-To: <22187d85-6d93-4ed6-ae57-93690688de50@amd.com>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Sat, 5 Dec 2026 17:35:35 +0700
+X-Gm-Features: Aa3M54pB5Mx0FnTP-I46Vz8HJTZXcwiUICyYop7sIFGi33jfBOP2jhTqyFB_GdM
+Message-ID: <CAABR9nFR-HK=CvxKHGtY-3gUnJWf6WDcy9RkjrSj79jVhW=gJw@mail.gmail.com>
+Subject: Re: [PATCH v2 0/9] ASoC: amd: Use devm_pm_runtime_enable()
+To: Syed Saba Kareem <syed.sabakareem@amd.com>
+Cc: Mark Brown <broonie@kernel.org>, Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Kees Cook <kees+treewide@kernel.org>, 
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, wangdicheng <wangdicheng@kylinos.cn>, 
+	Chris Bainbridge <chris.bainbridge@gmail.com>, linux-sound@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hi Syed,
 
-Low priority / nit picks for your consideration:
+> Please address the comments from Sashiko and post a new revision.
+> We'll revision the updated patch from the AMD side.
 
-- [Low] The commit message reads as preventive hardening, but the patch
-  fixes a race that already exists before this series.
+Thanks, I'll go through the Sashiko comments carefully and send a new
+revision.
 
---
-
-r8169: hold MDIO bus lock while loading firmware
-
-This patch takes the MDIO bus lock around rtl_fw_write_firmware() in
-r8169_apply_firmware(). Other phylib users then cannot interleave their
-PHY accesses with the firmware sequence. The lock is skipped when there
-is no phydev, and tp->ocp_base is restored before the lock is released.
-
-> rtl_fw_write_firmware() accesses PHY registers directly, bypassing
-> phylib. Hold MDIO bus lock meanwhile, so other phylib users cannot
-> interleave their accesses with the firmware sequence.
-
-[Severity: Low]
-The code change looks right. However, the message reads like
-preventive hardening. Isn't this race already reachable before this
-series?
-
-Before this patch, r8169_apply_firmware() ran the firmware sequence
-without the MDIO bus lock:
-
-r8169_apply_firmware()
-  rtl_fw_write_firmware()
-    rtl_writephy() / rtl_readphy()
-      r8168g_mdio_write() / r8168g_mdio_read()
-        r8168_phy_ocp_write() / r8168_phy_ocp_read()
-
-r8168_phy_ocp_read() writes, polls and then reads the shared GPHY_OCP
-register. That is not atomic:
-
-    RTL_W32(tp, GPHY_OCP, reg << 15);
-
-    return rtl_loop_wait_high(tp, &rtl_ocp_gphy_cond, 25, 10) ?
-        (RTL_R32(tp, GPHY_OCP) & 0xffff) : -ETIMEDOUT;
-
-Firmware writes to register 0x1f also change the shared tp->ocp_base.
-
-In the same tree, rtl822x_probe() in drivers/net/phy/realtek/ already
-calls rtl822x_hwmon_init() for the internal NBASE-T PHYs (RTL_8221B,
-RTL_8251B, RTL_8261C and 0x001cc841). A read of the 0444 temp1_input or
-temp1_max file follows this path:
-
-rtl822x_hwmon_read()
-  phy_read_mmd(phydev, MDIO_MMD_VEND2, RTL822X_VND2_TSRR)
-    rtl822x_read_mmd()
-      r8169_mdio_read_reg_c45()
-        r8168_phy_ocp_read()
-
-That path holds only the MDIO bus lock.
-
-Suppose the hwmon file is read while rtl_open(), the reset work or
-resume runs this chain:
-
-rtl8169_init_phy()
-  r8169_hw_phy_config()
-    rtl8125b_hw_phy_config() (or the 8125d/8126a/8127a variants)
-      r8169_apply_firmware()
-
-Can the two OCP access sequences interleave? That could corrupt a
-firmware write, or a firmware PHY_READ could return the hwmon register
-value, and the PHY would be left with a broken firmware patch.
-
-If so, could the commit message say what goes wrong without the lock?
-Could it also carry a Fixes: tag for the commit that added hwmon
-support for these PHYs, so the patch is routed to net and stable?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201094454.1150-1-javen_xu%40realsil.com.cn
+Best regards,
+Phuc
