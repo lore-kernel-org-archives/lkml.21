@@ -1,99 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796452395;
-	b=cyhsneFCPvK0ooW9qBuoPuITBOP/HiAEH8CLwe589OO1MsucHRcCNLHXoFC1oZUOXcYO
-	 6jya94n33IHvy4vksq/in3VNqWk6AXZ3s/RHF5SmU0d9lyhUiQY1ctGLc4KCi67lXwr02
-	 owZdMe9z39Ns6bwr2DzHZlV8bTMDnBeTRLbdjmMcx68QjSStA7fs1OAgqXMXaZvsuf1VO
-	 7CnGbwuFEbUUuZ73fuCU6Rp7yX5zFRa/FZC3y1UgzzWrZMbGJTPnlaNO0Hhd4gulmRWYq
-	 TCECNl+3XbQIZnWZI7fn2ISkmSXFfI/VZR6hSm52w+CrkdTl9290X6FMozXMBi+aO1Q==
+	b=wCPbdZEletTedJuT0IbWtLPNcVX/RrI8T+dcxIqjFdWRiyDOogq114O1QsRqNNT45jMA
+	 3T1Z2kIyGyCW8tPWCOgkKxtq2AwBEEhuMSbw23j+nOFDp7w5Q9HNKwhiU+860JfPDIRI+
+	 wG5aMy50XIE2AmB06dJ5IKsyRexLUUM67GslMha6ZJfuxNeSf3S9dLdkVwoA6TQAU1cpn
+	 UPu+wICr2RSY6mMUD6zu2JCRa7HrTqpVqcDgWxXpH7kncfHVJhRkSiDOgIP8SomNDVo7G
+	 AbHAXdShnj9RjLyZM2DhuYXWTQZVb22o+nZPGG1P+jfIR4mn50SlrTnfLAI4s+BIaWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796452395;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hdGZvvbU32EwVkqsqRK7xSwN2agPTcE0PhYG8e19bRM=;
-	b=eG7h9LQIg9XBtO/VfFzZrhKAM2VEJxV6CRhqHymZ+yXWk5MrCCpmbvec+jClf0jAqTw+
-	 xe3D5WqqxylV0J7qCcELLLvzuOwEPb/pUA9Fsx/lxS3U4NSWm9ey7Gd2YgGa+oSgYNFlC
-	 +thxkn91am/pDPCjxnbtMPxhHS87j383MOr1L1sEbiBfopfjvdr+um5bAMSe60hsowkz7
-	 RMA2Ww6Lpbsar6S5l/Is2d/vkC4dMGGbNDhDTvcUX5/dUOvVshFPsYqapSnt3+xHTudoS
-	 Qx2ZdFDvQaz3+Lt6vipMBOFUkgr2j8IQGgknyKuS4QtBzvVD4s08qIVXYIDIVRx/ouA==
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DNAYvXIixAtBz4mVORWubMyJUdH1jIkK0v8YzVTMeH0=;
+	b=eizv6kB5ZLm29JiuNf5Eg4m5EStkVcl3gEfpqyxvj3V/H8DN84nHDm+XHA/ew0GGEqnD
+	 V3xmsia67BDBd7LgCcsPVgO2sqQ2gRhKH5ifTvT1VQX865m41RoU/uN5Xtjf0nO+BGtGR
+	 RJh5yvufhuR+rk2gCJV/VzH6OGPl3LsJsxq9zXWshcBmWeX/aVb6djApubC+TDpvP/eJM
+	 lDFyajJwgfIpDgGBk0aPZs3uKH57jepJlp8GFHP3q/PQmP+qvQ+bgj5sGJ5p4gklls9AW
+	 +t4aL3pqQuJBgTHtycF+qQWtb5Dmvo22gJlnkdqNi8YS8cQXuc6KQujbpqYuMzSu0mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GWvBToJa;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=Thv3Yvrn;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=n0u5F9uv;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2BED606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA12E606A337
 	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2BED606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA12E606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GWvBToJa
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d60183f9so2080399c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:33:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452394; x=1797057194; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hdGZvvbU32EwVkqsqRK7xSwN2agPTcE0PhYG8e19bRM=;
-        b=GWvBToJaG3TXV+byArdwPhkRBDmVzoPiLZwl85yLeLxNl3D+sgUh64BQvIyJIFsnA/
-         W26eFhWR4SzlqxxNQF4hEnVvh7VTDPz5RMprWp1iNMRxKa234iQa/QwDwLreoJvv8LBk
-         d6EYOpIM7FUVxJid3AoXdv5XSzkUwop0ED1BzX9DboeM+ZFyRtqNvGQZAiUlYy1P1sfX
-         CKeErmitseNEFJvyIcjFuHf7kpF5nNLtEAzqN207VW1MfvURWU7bgc0qtc/z8PydlfTC
-         AvbiXUGy6+SB4RVClMNkGaYIBkaydRQnupqabLkHa73vnVjzQz1GYpxEbXDSSMK1MVIF
-         QvTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452394; x=1797057194;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hdGZvvbU32EwVkqsqRK7xSwN2agPTcE0PhYG8e19bRM=;
-        b=yOfCKuU2pjoh6gy8Tq92opfp+aJPL+D6wsq3NRfM6n3TErOVHIted8BYrPZudjR21D
-         uTeVYypX/Ak7f/H5cbVIBld8zGLeggYbMrzmdY3kfxkRFSBpHQAXQENDwFKAjjOqqEdD
-         Y1LM3ZOld9aIngCtmYz8IPsCt7LhwSmxbKcP0y4MJiPCQtIRr2L5uhEO43bt90E3uEMX
-         ce6yIaqz3nNIFeu5dDnbBvpDQf3UuMQ4kQ21eAbG6021wCq10c4khslbLknzc1Mu8s88
-         mmkyLq5nz6VvR+PfWMazxd+CYhAzcjQs15LJCIqQUzoEeV8NwCXoHU6NjMIND4pZ5wag
-         FE2g==
-X-Forwarded-Encrypted: i=1; AL+hErE4LC6rRGpyK78W2ueWQig2kCvmIhh8QVyeCCSsRDS7qUkAS86mOndfRP7BkVOKHthA4GgdeeT9Ry/Rdh8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hDYbbPrgkrJRSp8Q49/Kbt1ASFwW60HtB+IQai6hjXBHSY+Yu
-	sb5lPuznRxdnn37kedZQpJUXYFo/ZqFVF9XBqZH9l9IKPW+xns7MFsZ7
-X-Gm-Gg: AZFdTZftf+/F414E5Bb3bDy1uNJl25JiS4VwSIZM5+l+0Vn+K6UutZqB193r81ffL5M
-	WNyl2ERxRc2msoB9FMZomIpY7IeD+Ri2LqqADMHxIly4nr9p0XWUObhewmsKaUt1eriZNV09M/i
-	dfi8amNt2kvAZs+g1z4H+lv9zs693Gh9FywY1ikHO8VeTryMzNbeEfUC3CpIRdsGe8jwwTwaGn0
-	iYb4zaCBAydfkhSi0brwwl+wTLsCBPTm9WcqTzmo23rM1ERUYj9C5Us8VJW9eGJFtwKiw+lJq6u
-	05zI11UtJ25I0tgEXYCHqC5oHJcbhOXKWNmsgoOlimIIuJQIHWWDEEFtMPxHEoysQkzLBNGC7eb
-	q6nByamYBqa7EcBY9Dq930XvBYTf1fHJ3gwS7FzRjAbbXBTs5Ab8mpNXFu0faYYR/ytN26ZfjDt
-	PwIJJWzubauFKMG+gFWGib3rG3k25HCXGuXYGQ059CfGP1pMRxEZQCNof9E1Ia36T8LCV6evsvP
-	pYmjpSx+fba8hY0y+QDydGW6MvNViDVSUKd2eo4aqv2kivlv+KGBPTyKufLt1oUerFU580oD2r8
-	FeljjnyA4a8BPg70MGxQRuwWvvIi/jAN9xM4q7tzX+BrF+Z7f1oYs1auky/zNassL7U=
-X-Received: by 2002:a05:701b:2406:b0:1b5:3819:f8a with SMTP id a92af1059eb24-1b5d727793fmr3044469c88.38.1796452393852;
-        Fri, 04 Dec 2026 22:33:13 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm14612341eec.15.2026.12.04.22.33.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:33:13 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Nilesh Javali <njavali@marvell.com>,
-	Manish Rangankar <mrangankar@marvell.com>,
-	GR-ETH-Storage-Upstream@marvell.com,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/9] scsi: bnx2i: Hold the session back_lock around iscsi_itt_to_task()
-Date: Fri,  4 Dec 2026 22:32:21 -0800
-Message-Id: <20261205063229.2518424-2-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261205063229.2518424-1-praneethb2002@gmail.com>
-References: <20261205063229.2518424-1-praneethb2002@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=Thv3Yvrn;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=n0u5F9uv
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id C7E7B7A00CC
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 01:33:13 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Sat, 05 Dec 2026 01:33:13 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm1; t=1796452393; x=1796538793; bh=DNAYvXIixA
+	tBz4mVORWubMyJUdH1jIkK0v8YzVTMeH0=; b=Thv3Yvrnbl3EycBEidMMctAmkA
+	/upht3p15tFuaAjs3NJfZerGQm1896ap7R3WRNE6E96JnSzx+JTe0H13/vmNFjGp
+	FZ1fuR5XuBFgU1cDvu8R8Haf1JtrB+ArLVO2CTs8iNadQmS/V/SaImWm74m1VvtZ
+	3VDM0ZvDPwQHJp1nfp3QrqABQeuftI7B/gvKUpf8+BU7p8lt5wmLPnkqegRVUl6O
+	mzD3ZwJPH70w9iLWRKuSMlgZuVfKFBlya2uU2Bj4VDuOxdeI81rjwVapdHQEiFP9
+	BjnQsxNW+RJYxciEy/4HLg4TlO96ggZse6a9Z2i/rY+4JiU7mqt1J2fYpomA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796452393; x=1796538793; bh=DNAYvXIixAtBz4mVORWubMyJUdH1jIkK0v8
+	YzVTMeH0=; b=n0u5F9uvMkYYBkiD8hxFAARNVBZQU2GMAAta6y4OxCq1tAiPlzM
+	gbJ6nSqJJ55uoEao0A/eroMys1q1psGm8KqtbtIVUshIHs+FNK+xuooYM86xlbHS
+	AyF1z2bYa1LmjEgJMbuqDMWMMnkUGQYAVPyrUnEyF9i1UTHduBXfjrUzlUptLH5F
+	N+JyQqe1celYDzHraRCnHrY6KoPtVqYL6Aoqd2kPB2FOZRz8bCim+WDK+9VPMD0Z
+	hLx7xilEURzd3mMHN2EooxWAnOnpyLdac2QPo2lvKo7FJQ82paLREwkOeaUnOkJ1
+	Q0M66jo/tfsrL7WvMQmRnHwDAATC+vSstWA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796452393; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:mgQGXZk1rUx2HNtGgacKdEsRKnAluRGg5VJWhWKd1auICri
+	RAAt3sSDp7nLkuj6UVeNRMl6FY3oiaKiGPYoQVwP+wkyxRRjseuZnk4bsoOn5S/t
+	llM5jRTswU9IuAfAXa1sfjVeAOdmFGTblaelKH6VR8FylSscBa8sk10fQN6cBGln
+	zXb1KfJEHtCRrMaVaQwUvaLd3gOPnbQgQUQ774bqzyBdQ8yqVmf7C5bx8ws7XY5d
+	v2LjUKOBJRzFntdEQpIDckhEbd2ImYHBHTG9aE5iczy0LU9GwwRq3iTQ84DehcUQ
+	u56LPDibxR4OFXn2I3g2CRhHYAxy0cBMY81larA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:0+T6YNL6fVMKtypDFtd4NZp6lalqcL8l2g2ScgGxUqE=:gp7vyW33Jav0q09WfTF7tH8JyUuYBWPiJJi+qlshDfI=;
+X-ME-Sender: <xms:KbATa6CLSGi7Yh90UWI9g4mnbJFYEiVZZ6F3IxomOOA1p_5ZhKAF9A>
+    <xme:KbATa8S2n_TpzOg5ZEy_wrlH1P0wcNkePcqt8iOieK2jiE0WIkNdPmhwEFy2Re-S3
+    _UOixaj9WOYhsaK35wciFakWRNEtzFDy19xzmj65EvKVsvvUREjv7zK>
+X-ME-Received: <xmr:KbATawplRoXP8PEf8aTe22Hzf1tpDyi0BRrlu5LiyognUl8vnyWb5w6JM1qOecrfux21OFKGhUmd-Odz_t4NiW5UGVp7DJL5XsIM4R1L5gnC8Q>
+X-ME-Proxy-Cause: dmFkZTGTEpZZm9xHqaBRrIC/c7YfUwKLC/8F+aeoh+EFt9usTSucYaT/T3g71NxQ9BIlzA
+    b4LNuAEW4t7AxlglRT1KhaF8iJBCSE2F9lZtpIyfIPW9T6VmYIHUwOan4VOk9LrwsV6hWI
+    rfYhTG24kcKqBJN6Xc6beJGoZNo0HsEraEv3cUr0H0hFW4AGU+GoPVvwlTKv9FNQ9e1XJY
+    4prCOo9ATnNbbIhjhXwgG0osLN/A06DSx/b/YlesnfkWoqd28j71FWiZ47vZcEsMEMz6np
+    Mo4K0FHW72fXamb7Pb/5NRAEeDO1R6xn3ZqmF9kX1zblQr67diYCsUxhfymduh1MFM7+G9
+    X8HzCM0joMQmjtuBeEhjGDhQyrsw676OkrZ4Nnu5nK9TjeB4YKmguJq6gmSLNojKpfuZTg
+    /VxOb+XwVBocthfVbvKeVb22sjdgScbAT1DOU7Pnd2LLFKT2dfs6ovXJIpGlqfmbRidcCj
+    +kMtcZPrLq/KTBqJCQGLcbYqAqTDIiRBa4jBme+Vh8le3rIOyYO3eDuPonhLc63wCSQxoN
+    ma9iiu84EitSXO/AcKqbC2mqr8GRbqlBu8abExOhHnbkXNxHHxdxebm5lkFrPGgX3iMtFw
+    iAbd1XgYVPW5DU8KKDr66DuSY0/19NSX/UzWVFVD5PHAOnXZ6VSiRXwRXz2A
+X-ME-Proxy: <xmx:KbATa2yCidkNMvswHoy8OulKPcN1HZt0AUXTcAf6g6E9n50Mhjcb-Q>
+    <xmx:KbATa9KZHHxla10RHY7WiJc-YsLNtZCbdtxpN9cY8ql_XLQzNnaIBw>
+    <xmx:KbATawLrJtdlweJdFb6LOpLmNcXTL-k380_IUxINddGOXEdIZX6eLQ>
+    <xmx:KbATa6vpd2IlkCO2n--TNGxt1SzZwXlapyBRGdLUTKugqfzkLgrz-A>
+    <xmx:KbATa68qlUgOH3Yvs7PIwULMM0wHmEre3yx3mkyitNYF-RBni0N5ilpN>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 5 Dec 2026 01:33:12 -0500 (EST)
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+To: linux1394-devel@lists.sourceforge.net
+Cc: linux-kernel@vger.kernel.org,
+	"Srh P." <sprystaiko@gmail.com>
+Subject: [PATCH] firewire: core: fix use-after-free in build_tree() error path
+Date: Sat,  5 Dec 2026 15:33:09 +0900
+Message-ID: <20261205063309.57838-1-o-takashi@sakamocchi.jp>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,83 +123,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bnx2i_send_iscsi_tmf() looks up the task to abort with
-iscsi_itt_to_task(), then reads ctask->sc and the command's data
-direction. iscsi_itt_to_task() requires the session back_lock, but
-bnx2i holds only the frwd_lock here. A TODO comment and an
-__assume_ctx_lock() annotation mark the gap.
+The error path of build_tree() calls free_fw_node() from inside
+for_each_fw_node(). free_fw_node() calls kfree() while for_each_fw_node()
+is still iterating over the nodes. This results in a use-after-free when
+for_each_fw_node() accesses the freed node after the callback returns.
 
-The completion path runs under back_lock. It clears task->sc and
-completes the command. If it runs between the !ctask->sc check and the
-ref_sc load, ref_sc is NULL and the data direction read faults.
+Instead of kfree(), drop the reference acquired by fw_node_create() with
+fw_node_put(). This allows the final fw_node_put() in for_each_fw_node()
+to release the node safely.
 
-Take back_lock around the lookup and the two reads. libiscsi already
-nests back_lock inside frwd_lock, so the lock order does not change.
-Remove the TODO and the annotation.
-
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
-
-Fixes: 659743b02c41 ("[SCSI] libiscsi: Reduce locking contention in fast path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Fixes: 05bfb1327dc5 ("firewire: core: fix memory leak in error path of build_tree()")
+Reported-by: Srh P. <sprystaiko@gmail.com>
+Suggested-by: Srh P. <sprystaiko@gmail.com>
+Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 ---
+ drivers/firewire/core-topology.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Notes:
-    This was found by an LLM-based audit, part of research at UCSB SecLab.
-    An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3 and
-    checked against the source with Claude Opus 5.5. I reviewed the patch
-    and take responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
-    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
-    
-    This is against linux-next, where the lock context annotations for SCSI
-    added the TODO. In mainline the same lookup has no TODO and
-    iscsi_itt_to_task() takes (conn, itt). The fix is the same there.
-
- drivers/scsi/bnx2i/bnx2i_hwi.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/scsi/bnx2i/bnx2i_hwi.c b/drivers/scsi/bnx2i/bnx2i_hwi.c
-index c22f1c981d02..70bc5e5f9b8b 100644
---- a/drivers/scsi/bnx2i/bnx2i_hwi.c
-+++ b/drivers/scsi/bnx2i/bnx2i_hwi.c
-@@ -405,13 +405,10 @@ int bnx2i_send_iscsi_tmf(struct bnx2i_conn *bnx2i_conn,
- 	switch (tmfabort_hdr->flags & ISCSI_FLAG_TM_FUNC_MASK) {
- 	case ISCSI_TM_FUNC_ABORT_TASK:
- 	case ISCSI_TM_FUNC_TASK_REASSIGN:
--		/*
--		 * TODO: hold session->back_lock around the iscsi_itt_to_task()
--		 * call below.
--		 */
--		__assume_ctx_lock(&session->back_lock);
-+		spin_lock_bh(&session->back_lock);
- 		ctask = iscsi_itt_to_task(session, conn, tmfabort_hdr->rtt);
--		if (!ctask || !ctask->sc)
-+		if (!ctask || !ctask->sc) {
-+			spin_unlock_bh(&session->back_lock);
- 			/*
- 			 * the iscsi layer must have completed the cmd while
- 			 * was starting up.
-@@ -421,6 +418,7 @@ int bnx2i_send_iscsi_tmf(struct bnx2i_conn *bnx2i_conn,
- 			 *       In this case, the task must be aborted
- 			 */
- 			return 0;
-+		}
+diff --git a/drivers/firewire/core-topology.c b/drivers/firewire/core-topology.c
+index 512b7e4473af..e16d07f6673f 100644
+--- a/drivers/firewire/core-topology.c
++++ b/drivers/firewire/core-topology.c
+@@ -96,7 +96,7 @@ static void for_each_fw_node(struct fw_card *card, struct fw_node *root,
  
- 		ref_sc = ctask->sc;
- 		if (ref_sc->sc_data_direction == DMA_TO_DEVICE)
-@@ -429,6 +427,7 @@ int bnx2i_send_iscsi_tmf(struct bnx2i_conn *bnx2i_conn,
- 		else
- 			dword = (ISCSI_TASK_TYPE_READ <<
- 				 ISCSI_CMD_REQUEST_TYPE_SHIFT);
-+		spin_unlock_bh(&session->back_lock);
- 		tmfabort_wqe->ref_itt = (dword |
- 					(tmfabort_hdr->rtt & ISCSI_ITT_MASK));
- 		break;
+ static void free_fw_node(struct fw_card *card, struct fw_node *node, struct fw_node *parent)
+ {
+-	kfree(node);
++	fw_node_put(node);
+ }
+ 
+ /*
+
+base-commit: 82d9180bdd384e36dc77c1700ab2f1dd18782a9d
+prerequisite-patch-id: 97861a3446a8d3fc32017c2ff1f09502d36efe05
 -- 
-2.25.1
+2.55.0
 
