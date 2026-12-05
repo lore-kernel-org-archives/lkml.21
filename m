@@ -1,105 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796498135;
-	b=PH6st8W9MW1CVwJFH2u+4ydeoJjSDED3gi9exucGNPsZnJkeZLnfHCP39ODENXxLptdr
-	 1BWplAQV+0MWbPPJjI8jzUJkDj9KTVTrzPBbXEsfg0M2399OljSEpRI2CemwtKVXPDpZU
-	 K+VxT26V/jElc5TPAZhSiUWZkmHE//QEki+VL9mQN9Ns5VgUw3qpkQG/kFGZZxXXtJJkf
-	 f9lhyGANUi5TrOiAnChEPsABidjwvuMFEmCDNn17k/RGJ1rYdjFuLgjkdvFAlN0m6SLYO
-	 Mh30Btm+Sg+Ayx0mhN3AqeACgdrzjciqb4DxaDAbk0OyV0pThgUSvtLLk9+9neTsYeQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796498135;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
-	b=0K3aR8wF2uQtRuoKldHQIcvYa/aRA0tEYIYZ8t7t0oVe9kIv470k56nRf10Xn2gpwpLX
-	 PElBtTgd5lzCrsc8lo0EFECrB+X3yYkXFnzoaiqD6jzsn5oDJyM18f/Wn9NPUyXnj7i5S
-	 BLdM5sZlF7s7jc50d1MF4dOQg0vDJhNDr/JJowyCIsokFCty6Bz/yevPn7PGIld4sChH4
-	 JHmuZt6zVi1fVAn6zJDPhYPJyz65KXgH2eral78Jex/hZGnma8meQTpInlNsdVNrf8umL
-	 oIcPy89S9hE1hzdSGY/AJN2yOf84ejMCQ2CULYSpuUQQyu27YpQqAcnbw7lA8Yy2wbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CtAAFQp2;
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796498229;
+	b=EcdL60ju2tlc+evQRAiohy8i/B55da/LIVUnfE0yx4eo3kD8hSs/KlBP+ZUI+rU6vU4w
+	 ZPzZY14QDrSoMSw9zkPiSPIqIw8qtw0yWQT0GgG2wlcigdhAu2mOvpvFcyJdctQM1pWsD
+	 7Q8VckEciy46lB+y5Ni8LjWJ7V/+RtGw6rLdYOoAmE+uNV8KixDD7ciODkQH5dScP118V
+	 hBYRJnqNshVcPnyB0VcfC/KGx3GgpucDTmlZD9sdbq+MW90sX/TLZLyj4TlDVTC9TzhOq
+	 FRvTcU/xsBTm/eFoUUEMXTfkECTadfn9rD9Fq+1u70jhYuZs3G/CKami73ip4ypeCsw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796498229;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=dGFPQSq3zRsGAxK0CLbtvMusotnOjn/wZkpl6SdLXaQ=;
+	b=Yenvzrcbdmp8+oDLjrs1KtUFdvELStRO17aUnPXXssuDdMzeBsuBk88r5kBPcJiDzDsy
+	 MXElSCIgnVKUT2O37EPiGNJkdX9LMgx1J00KYit8INuqxYbgMPfl8qykQMpJ5qzMLhcSG
+	 kCULF5Jd5LpC8sASE5VNOGsbOUEnYyRI7k8QtnE4xroRXNz6GTCIrri4YnV7PkKdiXhza
+	 Xxk4FqTQvHC25EQ7odStDVWGSkVIHdny8KqOVah+HeuHU1WuZAO1AR09gJ490sO++snez
+	 XncwNaO2Sq0Jn3uvn+TfllYFUtAaEfNeAHASaXlF3roBuAjqn54BFERxM88GKLVNN9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=QOgXxyLa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB218606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 19:15:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB218606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3BD606A31F;
+	Sat,  5 Dec 2026 19:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B3BD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CtAAFQp2
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921d4d38913so23324736d6.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 11:15:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796498134; x=1797102934; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
-        b=CtAAFQp2shGtukPK+F1U4P72+X1stTC/BlU0E+mLPsK2/JYu9IFG1YjoQbTKf5XZ90
-         M2vMB32Dbz1e9/8VsTvjJE0/Jo45mdapf9cFhq9cmOVPQT6jqfYEH1JizurJADdVPr5k
-         3NTfW2kzp8YD8HUkQEY5ZS5hBbramj0OutaSk70XCYmdRAZIfmOPTKMznvh3qAKIflKL
-         pHbzmbGpeJUJqpHeIYh2A7EekHeF/CtH0ADn/a5GogFK27bea+/8Okd7yJ7K3TpHXDkt
-         jMaPy2Ilk5Fe7SuOQYXa7CWf9n4vKvqobT1yAJ2Lz6nliuuHAPlnFqcdzCwCLXrDodLZ
-         PL5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796498134; x=1797102934;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
-        b=FrHxJddYDCl4KZuMtwKxiVyERqfP0TkoFGhfpdHHPVjUErJcX87xxq+1RPiDq8hX7p
-         xR4ot8wpow9xILAB63nDV3+k5Qt5RQzG7I52Uwmj2AbTi0qyijthEHldBO5U6ghyFTTx
-         BsuNfmkUZegVEfMBJaNjlBxrDDuiXwOyyO9Hdix4kUIswwqTC9ZQ2rDLHayFCbQjzvBH
-         vHr5YcR2fOefD1Xjwm+Hut1peTzve93W4GGEVXSC+m71Hlur0AfxQN144tJHozDYF6mT
-         9nn7/kcYKRaRq3RRspnDrtXwijz1O/x+IIVXpRHf1m8hrzN6QZstrWAXju0ntLhrdpH1
-         qT1Q==
-X-Forwarded-Encrypted: i=1; AL+hErEUXMWxt7bydO7hNeU83xKcCAtmzxByONcRvLinUnfl1Czc4Vfl5/8CNesoxOOTryP8lcr+W23GPq1ibWo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHZ37avzFJ5rNKuDeMBHBMLpmE/UpK/ltIVLr0nrvQdm1V36LA
-	3q0l9GcDwr27wsOvUywUvOo6c0upb2BMaLDKfUB2fmyucNxDCpURvG6V60UlbDvtBI4=
-X-Gm-Gg: AZFdTZfX7zklF6FvK6E1nnYdm+qPRJn/uXTsrT+pJJxK4axdQEGx7Tws0ZBjeeVUW+7
-	z8alVf9nI14AqHuJjz02sV0X2+3HIZsKC/Z/waB69Etik3v9TrN99jooZgMsFIvn9kwnVAb9Qyw
-	B0zm7Ied/XfHKByMfT2q8umr7Nz0s57Gs2/ErpUKPNj2IoHVGqQgzecM45VtZ8X9ME0bPHGz7uN
-	9TbWfGCgRbS565wD3Ho1mA//w/YQei6gr9ZmCfHKaCg5mgKeSIpX5Oqd/VjKAadjBKAXDZnSg70
-	7e7MLWlLK78B5VIbhLahs/ujuo8EyeMr6ZaDABRBh6wct2bpZ0ZAV5E9YJ7tCD13AR4TLZE18My
-	bIB4wrVSZip4mocbUnpNtd/Wvqhw14zfXvGFgVbfZimQ+fvWzH+n8kY7yUHQY98oEQhyskN8CM5
-	t2O6uor4POTygpPZewFpSoQkHfJ/drCZoUL5Iz1mM/17m/uyODzUKETCJXkrWhn4PqrRj5LUYgp
-	4jf1loqNsngSipM93JNhujCoDkgHk3GeFKD4z495piLggmc5YMlG+7LdP96/aRksQMbKGOi+gU9
-	EZIJdijUuku3RYYeEe4RqYz7YoKnVmNGoTOPT6O3SwK3lGlmUcgHxXtWZtiTLsqrx2mHfxy8QhA
-	zag==
-X-Received: by 2002:a05:6214:3384:b0:921:5577:a429 with SMTP id 6a1803df08f44-921e23bb82amr86255136d6.6.1796498133884;
-        Sat, 05 Dec 2026 11:15:33 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:89b9:99c1:9dee:bcf1])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05627e3sm50250686d6.8.2026.12.05.11.15.33
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 11:15:33 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3] vsock: wait for EOM before reporting SEQPACKET readable
-Date: Sat,  5 Dec 2026 14:15:32 -0500
-Message-ID: <20261205191532.24016-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=QOgXxyLa
+ARC-Seal: i=1; a=rsa-sha256; t=1796498219; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=SPnU7Z3J2mzaTz0XhgIQaBfn4TQnRWL1JhH2lTcqSHw5QADclZ3ln7LPbnD9eObd1lrbqyyeZB3X8D2hZzCQoZ1BIY1t48lRDTDOVRpPUyRZ22KalW7/DXwiJ60yNWTSfjWRDuvlhRMdvq7lF9JuDYr83H6aBrenzbjKDKUHUxw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796498219; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=dGFPQSq3zRsGAxK0CLbtvMusotnOjn/wZkpl6SdLXaQ=; 
+	b=N5Xiatfusk+gfUZ9aIzmPQ6XgBit+47ioMGVa5VkmPFMG+2lMjIYCGmIF6/KBx7+DHxxrIDqB1bXzoxL3MRPtX2WWQUA9REK/7PoO2NbB3gMshu/ZIdr8/ckYndTJ2waEq6GGUB7mTaju9/brqA33UJsFlh8G1oQQ2oziTXbAEM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=QOgXxyLajgTuwvsgWGCVA7GoXQVn2RpsEn5qo91NX8SN9un+TNs3qt/WgyI3Qw3Kq1WvxoP0rvz+026dcuI3vG/v26fPDz+bIvjIRiUiZ5NHlebD/qshB3+kwImcwzC9TyKWzT7Jsd8AuVf9KZRtEeaNaNnAjAHqnCu5EmCh+AU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=dGFPQSq3zRsGAxK0CLbtvMusotnOjn/wZkpl6SdLXaQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796498217776694.5681650973523;
+	Sat, 5 Dec 2026 11:16:57 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 1F38518205E; Sat, 05 Dec 2026 20:16:54 +0100 (CET)
+Date: Sat, 5 Dec 2026 20:16:54 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: armandas.kvietkus@proton.me
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: power: supply: Add Maxim DS28E16
+Message-ID: <axRfr9kXLao8ak_d@venus>
+References: <20261124-ds28e16-v1-0-bed431df0578@proton.me>
+ <20261124-ds28e16-v1-1-bed431df0578@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,79 +69,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="rcamecdhy5xkzjsf"
+Content-Disposition: inline
+In-Reply-To: <20261124-ds28e16-v1-1-bed431df0578@proton.me>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.487.71
+X-ZohoMailClient: External
 
-From: Andrew Stellman <astellman@stellman-greene.com>
 
-For SOCK_SEQPACKET, virtio_transport_notify_poll_in() checks the number
-of queued bytes, so poll and epoll report the socket readable before the
-packet carrying EOM has arrived, while a nonblocking recv still fails
-with -EAGAIN. vsock_data_ready() also compares queued bytes with
-SO_RCVLOWAT, so a complete message shorter than SO_RCVLOWAT does not
-wake blocked poll or epoll waiters. Check for a complete message in
-notify_poll_in() for SEQPACKET, and apply SO_RCVLOWAT in
-vsock_data_ready() only to SOCK_STREAM, so SO_RCVLOWAT no longer affects
-SEQPACKET readiness and each SEQPACKET packet carrying data still
-triggers a data-ready callback.
+--rcamecdhy5xkzjsf
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 1/2] dt-bindings: power: supply: Add Maxim DS28E16
+MIME-Version: 1.0
 
-The issue was found by Claude Opus 5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex), this changelog with
-OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
+Hi,
 
-Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-v3: Keep a data-ready callback for each packet carrying data, since v2
-broke BPF sockmap verdicts on a two-fragment message, and use Bobby
-Eshleman's form for the threshold.
-v2: https://lore.kernel.org/all/20261203184926.10262-1-bugs@stellman-greene.com/
-v1: https://lore.kernel.org/all/20261202181307.73934-1-bugs@stellman-greene.com/
+On Tue, Nov 24, 2026 at 06:43:20PM +0100, Armandas Kvietkus via B4 Relay wr=
+ote:
+> From: Armandas Kvietkus <armandas.kvietkus@proton.me>
+>=20
+> The DS28E16 is a 1-Wire secure authenticator found in some battery
+> packs. Its decrement counter page holds the cycle count of the pack.
+>=20
+> Signed-off-by: Armandas Kvietkus <armandas.kvietkus@proton.me>
+> ---
+>  .../bindings/power/supply/maxim,ds28e16.yaml       | 39 ++++++++++++++++=
+++++++
+>  1 file changed, 39 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/power/supply/maxim,ds28e16=
+=2Eyaml b/Documentation/devicetree/bindings/power/supply/maxim,ds28e16.yaml
+> new file mode 100644
+> index 000000000000..b381bdf68239
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/power/supply/maxim,ds28e16.yaml
+> @@ -0,0 +1,39 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/power/supply/maxim,ds28e16.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Maxim DS28E16 battery pack authenticator
+> +
+> +maintainers:
+> +  - Armandas Kvietkus <armandas.kvietkus@proton.me>
+> +
+> +description:
+> +  The DS28E16 is a secure authenticator inside some battery packs, for
+> +  example in Xiaomi SM8250 phones. It is connected to a GPIO that is use=
+d as
+> +  a 1-Wire data line. Page 2 of its memory holds a one way decrement cou=
+nter
+> +  that stores the charge cycle count of the pack.
 
-Tested on net 90ae4042bd9f in arm64 QEMU with KASAN and vsock
-loopback: with a test-only delay before EOM, poll/epoll reported
-readable while recv returned -EAGAIN on plain net but not on v3; a
-26-byte message under SO_RCVLOWAT=4096 woke poll/epoll only on v3; a
-BPF sockmap verdict saw both fragments on plain net and v3 but one on
-v2; vsock_test passed.
+=46rom the datasheet [0], this chip might just as well be used for
+other things, which should be mentioned here.
 
-A reproducer is available on request.
- net/vmw_vsock/af_vsock.c                | 6 +++++-
- net/vmw_vsock/virtio_transport_common.c | 5 ++++-
- 2 files changed, 9 insertions(+), 2 deletions(-)
+[0] https://www.analog.com/media/en/technical-documentation/data-sheets/DS2=
+8E16.pdf
 
-diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 1d7d53542724..8f3daee52d45 100644
---- a/net/vmw_vsock/af_vsock.c
-+++ b/net/vmw_vsock/af_vsock.c
-@@ -1118,8 +1118,12 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
- void vsock_data_ready(struct sock *sk)
- {
- 	struct vsock_sock *vsk = vsock_sk(sk);
-+	int target = 1;
- 
--	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
-+	if (sk->sk_type == SOCK_STREAM)
-+		target = sk->sk_rcvlowat;
-+
-+	if (vsock_stream_has_data(vsk) >= target ||
- 	    sock_flag(sk, SOCK_DONE))
- 		sk->sk_data_ready(sk);
- }
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index 1e762a480df4..7baab79d5808 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -1107,7 +1107,10 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
- 				size_t target,
- 				bool *data_ready_now)
- {
--	*data_ready_now = vsock_stream_has_data(vsk) >= target;
-+	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
-+		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
-+	else
-+		*data_ready_now = vsock_stream_has_data(vsk) >= target;
- 
- 	return 0;
- }
+> +
+> +properties:
+> +  compatible:
+> +    const: maxim,ds28e16
+> +
+> +  onewire-gpios:
+> +    maxItems: 1
+> +    description: GPIO used as the 1-Wire data line.
+
+If you are missing features from the w1-gpio Linux driver, you
+should extend it and then properly describe this as device on a w1
+bus.
+
+Greetings,
+
+-- Sebastian
+
+> +required:
+> +  - compatible
+> +  - onewire-gpios
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +
+> +    battery-id {
+> +        compatible =3D "maxim,ds28e16";
+> +        onewire-gpios =3D <&tlmm 25 GPIO_ACTIVE_HIGH>;
+> +    };
+>=20
+> --=20
+> 2.56.0
+>=20
+>=20
+
+--rcamecdhy5xkzjsf
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsUYx4ACgkQ2O7X88g7
++pofCRAAnVb+6LzLN1DhO7FgcnYVd/qDgYB5IYZ8/ToNlIHKNUAm5I/EtknZI37N
+05R+q6zl46UYDXxpbLEZeQepDxRH30mGpp7vAC7nh7P5UOm4gCdGgE1zNViMjNbv
+m3F2V5QxYYn6Me5OekSMpj4zP5tpR5UqqrtrK8qkVijhnZwdpDHBW9KSBJXbxtVw
+qEkj9Sfg6N8RnaKRZRLXENXQGOctBIn5LW7X3am3YUTr8uRmQpyzOLQXKpFhr95o
+jdeZYtwi5+8W4CihT3GuulzEEtYnAeVK5iT285q9F0vUPpO2ndoM+3O03f/s/hpT
+51ayD2yhBWecfDZm4iND9ZW2/tYeUtXFGL0EamK1LLqYtHPHF9dD+ZxJkUwdBtFS
+3gg8nKeJo9w3fBo1BnAQw3itFwi/D9nLFJsCFDvr3QuWnl0Q84tLjN0ImfHxzv4U
+/kS5PVJDMqxk/kPmErZTVvv7CR2iYUaZ0+lswIuzOZxfaHRMP4R9maei37LNBnwZ
+2hO2kc1BMYBFZ+2ZwqDtA5utIr7+dAtERu28Mf5N76vUt/tqijpu5A/w9xd7yuzU
+ZAnL0/ngn+G0OlWbXGdsshybxpZYEd6NA+cjQsPDQ17zXa+NmzW5ZNqOOH9nDo5A
+QXgjNTD/sRnhjhSca1FsDkkLviGGR/A7RAiZKzYrU/+ONUv9XOk=
+=DE+g
+-----END PGP SIGNATURE-----
+
+--rcamecdhy5xkzjsf--
