@@ -1,103 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796504435;
-	b=h9PpWwKgqAWoKCBn1xy7dtFJkb8g9TZ4f03kriviXzDjxUTT/HpRNXqUnEcMF/UZU8yU
-	 vMbIj6L0avZ1j/0AR+VjiCXvzGB0YjOo5sXAkAatC/RG06Z3/UbvomyGXquBmrS7YBkXG
-	 TiJsccY1wKz0AU8z74MYEljfJlWRCo+Fsp7aRaDP8AdU2rqEBak52l8YS9125zxpz6ECq
-	 wze+FETD77nPySydiWwGL+bu+FrMtPw4+C9X4ReWEeT8rTGiWiQCB66HtUOylkbHAfMt+
-	 QH2sMbUnCjqTdRYhfWWWl9Iu8bPCnJ6OHez8LaprWVtiJL8LQP9Zzn3IkKykd/ZYtlA==
+	t=1796504823;
+	b=fRBDapok6YSAQFAdPickOYD425LR6yRY40hu+/sOcICYy7+KNLat2p26r5xAGA86UN2q
+	 /OhTPyKLXvhYTpV+EppDhpk+hdFHLB1+F1YYBOJLUVVAUUHtir6dHtYEyHDLyUuSRq1KK
+	 EEy+wPFS0SHNC0AFHPC9/iF6gPYtt8BcyqzZhnKy4Uy9JmVffJoYthV7BENWWXbkPGgB0
+	 +ascl3UuACCj5USj8lDx7BKGRPUoOy3n3p/7r2Ei70JNWFvTi+u07c807S9Rg86HTIf89
+	 7keh4lMU+Q73bWs3bheHCd5aaatWxmcb0vAvWG9IIq8BGNsYapUV/T5Thz86rJFDxBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796504435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796504823;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=v2SpbL+7T/uiHjQJvC+OHpwBHCXjI11gIc4WUwjU0Q0=;
-	b=HjPZQlOSZ8GVv/PDuL55Ev7Toa+M1hlkjtzQUTFqAn7TyCbuJ7e77nXjWDCeTGAcVIe/
-	 PxdXkPNVSAz8lPTSTDEeY2N9TTLnEnZb0wwdheQo1K+pgVywE2XlwDHWtsrggb8/76ovl
-	 IGwgbYS9tVekIuryXabFLw4K42Iy9LJrLDrAlb5oITZWTh5vopoQcOTKWeRYvSjDOe1dw
-	 +4K18eLfp6mV/u6ev8LLXj4BNE4ueILheUNc59uR4QWi8Bh36XIDd0VKtc5YlYNZZaEk1
-	 cln8zH0giBctYIU+QM5QCrRzDm0yuU4RrLC11p4SSj2c0nzbargg3ykZ8DGggh0UJuQ==
+	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=q0KGwRYsqsg+52BxUUK5fVa2Pt1RBcgFjvRC8uW2DEY=;
+	b=QkGONJghxKOulK3X7ghYqVmbqdznkplEc1k7CQOqjXQWw+bBS3hrV+shGYPNnmiPQqv1
+	 WFf8DLQvIgAALra/AjE6hacJPQ6JFcMhgK37YJyVsyPUjVLUk4bzDCgC3vfOPDqb26d85
+	 3C1vL55bigT06/pAXUfGK/z9AspYlxKTTmyLXrEkyCFE836OtQ0VcOxBOB/WzXQpqXlZY
+	 /ysKWRHukXxVUn+W9ct8BcKn+0bEVWzGML8bTQ5RjTskkCEVnX+sFsFEc6/rWKv57UEq+
+	 jDRmXDMXXU85Azug7xFGDAUo5C3VdDY0p64B7TZMDocaL9W8hYEwcdtr3tRVs3+L7ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hGSlMRJX;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o2uQrY3Q;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DDC606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 21:00:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97DDC606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 069C0606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 21:07:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 069C0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hGSlMRJX
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38699cf08dfso2964515eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 13:00:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o2uQrY3Q
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c505a0acbc1so15273366b.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 13:07:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796504433; x=1797109233; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=v2SpbL+7T/uiHjQJvC+OHpwBHCXjI11gIc4WUwjU0Q0=;
-        b=hGSlMRJXOnDZAsUsOqDAb3nPQkLCb72IbM3/8cHglPFEe5ZyXBGvZ/OJmryEsj4CT0
-         z1nitjr129APzUt6gunAAun84rxFJoo99mOno1OHm6pb0kx9mde1WDbbAa4vgUqohm4e
-         Nlfo0kRqHXcCEZUcnXBrSh7vhg0/mNjJODrVMYLz4jsD4pY4eQbnYeWZBIS53GbL/1QP
-         uoqhhDTViNyikYcsfKQiWg6lgP13xiaMWF4hbckkJlKxY9zbu1iWZGxefoQftZRJxjkP
-         kv52qG1SQsSswlM9ymKuMXh2F3zcEZ0/8N1ws2ZT/n3lpSBGL16tyMDI0Uz5bVrjE45L
-         PNlA==
+        d=gmail.com; s=20260707; t=1796504821; x=1797109621; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=q0KGwRYsqsg+52BxUUK5fVa2Pt1RBcgFjvRC8uW2DEY=;
+        b=o2uQrY3QJyg9CwifgPeMuTX0Sxz+RKfjUO7uxxRngGxDJh+Q26JDZ2TkXeGMrYvKOY
+         o/a8kAUakSbvBdsY4mvuKrPVYsiqRrH75XuMtOGZBTyMsJSLu9SFxC+Ys+9JNG2Ia5ec
+         cWSoAGpg/iU4gT47aGdYu9zpnPyXmwwr+FQLh4R7XlvV4HVyf1P/fVY1FvnUXn1D6Idx
+         rT8v9pFye/ye5g7ONRn1foKK/nutdjifsJT6hoQKJfxYE9/JJsg1e3+oa0SOb/xwQXtI
+         Qijqc5QK3XYJORl3rMvYCtFWnSFmIUB/e28Hx3HlEgJqRvFWZ1eIqVmFzFvBjoSQz6sN
+         Tnew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796504433; x=1797109233;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v2SpbL+7T/uiHjQJvC+OHpwBHCXjI11gIc4WUwjU0Q0=;
-        b=PFKIZpTfDqZiMoqNI8n+wO7Yly7b2izxw9Li40eXHT+CnH22SOkI3acfGEMZiViGfS
-         H92Ak5Nc20+LK1ttlx9al5rfyk+IrjBNUueJe714tmVymQzUtW7xNrfCF0MCbnoto/Mz
-         KwbjR0tFafxsuP9KTyzgjGfSqHXd4JsLAVmkVogVU7iZ4WrBvA9HVCUMo8t8IOsuiDtB
-         /089KbJ8C44rOfAPdhuZUgzRLCMzAhT5eTgiyryG7P/GLCFNNcGvJyniSubaH/2rxCki
-         YLv7ooIxKMFZ4s0ccc6AhuXkU2HXHraqt0AtwG24/1LXcTsGKgNsTGjTrLqJADsbksf5
-         TXog==
-X-Forwarded-Encrypted: i=1; AL+hErEv1wkccxtIw7Y0sHRZmvLd41ivSnAvKMuMOEzC2AIoP0TrqyJdtXYknNsyF8g4jbkokSwmSDepvYrLWrY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEZNXEvqHCAO8f/0NJtk+xHnjLPOG6C4+c+3rBWxI3Wqo4fP63
-	QGSTvRY3YjNKFGfJM3JozyNc1uryGzaWJFUQpwdM2avv3uhXTRbxby9c
-X-Gm-Gg: AZFdTZc9R92qyThA9GS0DiD2uIipt0ehVXO8wILp8Cz4pogGVgwV05t2fUCrFbVg2pe
-	Gdr/Pj+NcRe/zbpm4zspnXF2y5qUSV8Rce5iz7wIGBE91feISFh/dAth2O5VqMH7TCvT45r6YOO
-	ZRT9/Lbe7bbpBh63wScZvgSIzmbFGDvMTQqF7MBJVzT3GIseYA+ucunG9bsaTD4L68YOpM6xJF8
-	2z09PRYRlmQ6fmB/pf6EzmwMsFfk9Guayq042MabEJuwoj0Iyrl8fdYicpigsNJaTBczVHp/Ol8
-	/382Kv8ua++tKCNKEX5HOBKIKuBjiBarkHJQqKx51WO7e3PrHFoWf5asdMzZGORY6a5VgY+QhJM
-	FbR8MIPmH2G1gPhBCyHczn09Lu7TqIBRnzu5LyHwelrULHsK8B1E07Yf5z997dB6oPx6UGDqUmu
-	L/L+870nKmX1N6RZuKxGFInt513lCiVmOgeB4X31RWmNh0KgNILGrhkANLpV0SEWQrGZVFWtZEc
-	6vrrg9rVAafjTzOt9o9zlifO8fQRUPhXdAq1oM+MMXf0yfurqjMG4ATNTxc2/r+Rm5EC3g5Ffua
-	XVEUcGif2LthZyoTTAgZ9A==
-X-Received: by 2002:a05:7300:104:b0:384:3123:a0cb with SMTP id 5a478bee46e88-3875216a3cbmr5843169eec.27.1796504433278;
-        Sat, 05 Dec 2026 13:00:33 -0800 (PST)
-Received: from cachybull ([2a09:bac5:49f8:372d::57f:56])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm31438235eec.7.2026.12.05.13.00.31
+        d=1e100.net; s=20260707; t=1796504821; x=1797109621;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=q0KGwRYsqsg+52BxUUK5fVa2Pt1RBcgFjvRC8uW2DEY=;
+        b=AUl8mTKQJG++OVvliN35WxlftJbmgDnFIXZU4LrfYEFFKx7RO5AwkotJ2t00LGv4az
+         1szzZEm2yWgXYIWA9op6i+WLFFlfcr/YjR4wD/3ybZVY0ran8ljjfQRaz0pu0RXp7iTM
+         q89+WVUJ7g8I0JeEnV9PITxT7zZZONDKiJrMA/iw3KkNZwjJr8D/pY8OiZ5un4zT0SEZ
+         3iPTkkbq9f2diIKymS6N5ZAWPdJWYpsRJGlm7r/jtx4mRIGHh+cc1eNv+w0r5M5t21XI
+         St1/EOym76bEYfVEqcqCGnDKP9PV19tXBnAMqfr+9ouW1AM05N0itIacTZ9zQKc8gkaQ
+         rLVA==
+X-Forwarded-Encrypted: i=1; AL+hErEG6WL8iO0KZ32UK7wQTBm/0UfuxDBhXGU5RtK7NLGJFlin5R5ONGEFVYPKIpV1TFZbnJ7G5SoZSqZp7lg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8dp51urP/5OZzCH4CjgMHVV3dchIEJMQGuOAEPoUrONDuGm1A
+	XIhLWE9AYVhp9UKbe6YFVbzn3JjzmaN3seBwMachspG+6smZ8DmYiz9J
+X-Gm-Gg: AZFdTZdFu4/mwvDWbkKcE2TWGM74HSsUVG3m5rPXmuH8tXk9YW35NB6CYID3ZVzOj+N
+	pQILOTLRkt8KawWX9dG7WM2LZ/Ee8YIGoBSJMOJt4oncW0UGNqwhf1vhgSYl4S4Bu7dhtPxcKPz
+	Va/9deX9XldB4sjApwwgyD+BKqAt7PjHzMCLl6Gpl8kXooN12L8h6drf0AxGBeJRa2LPvzHvbOF
+	gueyAkir26vkEJg7JD8dse5hibRXFfeeOAh5vT+4nxecXkFy105ebKqI7Hyp0XP+5K8sbvOgBQG
+	GLZcqzq4V+/fX22JrNOmaWeRyKyH2DzOXc7TDIlp4JiyM6oilpjNvejAfiqI1gzdsJytVIE5cab
+	qa27aSQpcX7CceyujH7Nc6uR+0YB0DaRKswQ22KbIyvZ/ovys9UcezWqjOEBHadJfwCHzLShplF
+	Ml8q2sTgC2ZvE41vUbx0E5u1gdVgwzzlQ6o54DkzXdgF6DXd5sAmO38t/A7sestCuOwthGJ998A
+	ldjD8JOePFfE/Yin1nm8TqBDZHbmcTLwxLXBuAWPUsM44oqua5R5xx7XJ0TOeHJkyfxDCUkUNvD
+	U+NfIqPme2gSzLdaqhvx4uyYCsKkqJfNvthc7BH2VgIMkl7vLGoseVM4WpVgNEk1VrQCN5SJDV7
+	7fkCvVGnHjMMB3dj3VrOtNnejjrlKKOqckDVu
+X-Received: by 2002:a17:906:5911:b0:c29:4634:5c8f with SMTP id a640c23a62f3a-c527c4be127mr195714966b.0.1796504821170;
+        Sat, 05 Dec 2026 13:07:01 -0800 (PST)
+Received: from kekw.tail0edbdb.ts.net (c-78-82-86-71.bbcust.telenor.se. [78.82.86.71])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c553fd43c8dsm65249366b.62.2026.12.05.13.06.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 13:00:32 -0800 (PST)
-From: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Daniel Scally <djrscally@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	driver-core@lists.linux.dev,
-	linux-acpi@vger.kernel.org,
+        Sat, 05 Dec 2026 13:07:00 -0800 (PST)
+Sender: Gustaf Bergqvist <gustaf.bergqvist94@gmail.com>
+From: Gustaf Bergqvist <gurra.bergqvist@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Corentin Chary <corentin.chary@gmail.com>,
+	"Luke D. Jones" <luke@ljones.dev>,
+	Denis Benato <denis.benato@linux.dev>
+Cc: Armandas Kvietkus <armundunelis@gmail.com>,
+	Gustaf Bergqvist <gurra.bergqvist@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] driver core: swnode: fix release with shared primary fwnode
-Date: Sat,  5 Dec 2026 13:00:24 -0800
-Message-ID: <20261205210024.16205-1-cesarcibrian.ai@gmail.com>
+Subject: [PATCH 1/2] platform/asus: asus-armoury: Initialize retval in armoury_has_devstate()
+Date: Sat,  5 Dec 2026 22:06:53 +0100
+Message-ID: <20261205210655.231747-1-gurra.bergqvist@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com>
-References: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,16 +105,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Dmitry,
+armoury_has_devstate() prints retval with pr_debug() right after calling
+asus_wmi_evaluate_method(). When the ACPI evaluation fails,
+asus_wmi_evaluate_method3() returns -EIO without writing *retval, so the
+debug message prints uninitialized stack data.
 
-Tested on an Intel LPSS / i2c-designware system, with the mfd-core
-software node removal reordered after platform_device_unregister() on
-top, across 10 intel-lpss + 3 i2c_designware unbind/bind cycles, as
-well as the platform-device-swnode, property-entry and
-software-node-links KUnit suites. All passed cleanly, with no sysfs
-duplicate-filename warnings and no -EBUSY on rebind.
+The return value is not affected, since status is checked before retval
+is used. Only the debug output is wrong.
 
-Tested-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Initialize retval to 0.
 
-Thanks,
-Cesar
+This issue was found and the fix written with the help of an AI coding
+assistant (Claude Code), during review of the following patch.
+
+Fixes: f99eb098090e ("platform/x86: asus-armoury: move existing tunings to asus-armoury module")
+Signed-off-by: Gustaf Bergqvist <gurra.bergqvist@gmail.com>
+---
+ drivers/platform/asus/asus-armoury.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/platform/asus/asus-armoury.c b/drivers/platform/asus/asus-armoury.c
+index a9926c94eea4..721121982cc5 100644
+--- a/drivers/platform/asus/asus-armoury.c
++++ b/drivers/platform/asus/asus-armoury.c
+@@ -139,7 +139,7 @@ static bool asus_bios_requires_reboot(struct kobj_attribute *attr)
+  */
+ static bool armoury_has_devstate(u32 dev_id)
+ {
+-	u32 retval;
++	u32 retval = 0;
+ 	int status;
+ 
+ 	status = asus_wmi_evaluate_method(ASUS_WMI_METHODID_DSTS, dev_id, 0, &retval);
+-- 
+2.56.1
+
