@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481983;
-	b=rVMUrUq5GiLobcUOimyZ45G0Y2gmtvWiuvPCVw27GXikqiAUIqKiITAVvF5XW8mPKGW2
-	 +29nTod929KXCQgdn+atZXLX0w6piOjwBkbsAq/YiHZUqkZIHTyhqyzmfP2YY1aMWCtBl
-	 drYfImrXMtT+o1GqVITckR0PbdDPrlU+DCbZNlyAwa+9S9/VnevKMLGC022IEipOk+0zU
-	 iBxaZuVcSx/Cil3G84SzsmQl4N9tJyHjbXwGzGbz37QwGykjFs4mnxKwUS9mUdLN7WBZH
-	 F87zgtruAibh76e6Uk/KvBdgvGtvVKYWBoIgv9VbXZYs8Ubn61/wKfDUvyKvHY+9EGQ==
+	t=1796481979;
+	b=kkExPWo4KsfHnrRA5kFBllAm4Db8wNG0cDP23fvTA6qTj7sqnkmWsA4ChrkePklkPs6z
+	 sWoC1nRZDLz3MhJn0f1cS8zgGprnIx/urCrR/RNEr2O7nBZSuEULTR0PPS6z2jrMp23YW
+	 Kps4FfwgWSDMS1IXpYekduORoAaLwE6VYbXpEfhwun2elp5O3pAoB74lAfM6B36e6XMNx
+	 RMowidzH+6/dfSMzyugN3maA+zCEUZpR7FwwySf0yMBzhR1FksEkajC0jFpHJaHvd/kBN
+	 pLuLF1Z8baY3OK7g6DIvmIVkqM5g/lzcJmTD87rrtBhmV+dPd4tR1UrH9R9cSFRfdgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481979;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6NuKmy9GPGqYX+mrEon2icEfI7hk4+4rAMC39UVMF5M=;
-	b=w/6NdmenQwuaslK7ToPJ4n5LRpWa6xKBwV6sKdIZ74u1ogCcmSsuwaYeVtAZS75/k4tV
-	 uTr6pep9EyjTJk+dyrUwPhQ1ChPzEXhuFupw66kHUKXny3C7tvxOZysVv7cszc+s1bdAO
-	 JRzSn/gt2pQf0vJv4F4dEYOyR+9HOwwM5ubmznHk4cMpjT6i+hPfVQFSgoB4tLx/S9YxG
-	 elUAMU9xtM1xXTNlADVNh/WRK0fXAgvTdPq3X4jsyKttqsX42Z8o0MhbcwbqBY/moIUbT
-	 NiHCMuTBllKkK9WMPRty2PmhAcY9HWrNRJSNsKEALaT3fmh2Rvzi7Tbb78sJt0lvssg==
+	bh=4hSzxz9LIURxrOR3pq4S3TTdDEfWO/ZPfSS0/9wsec8=;
+	b=DTdQi/pyKB/pY/2f95hM3mD9Xu3HIe6lf95gfHoYC0iS8RZ2dBomBdakKDmSj0eODSl8
+	 TCLG67XUnQpsVnAHfaowHQYx9zRSjXqB09erUQWyS6VlsYjClNbAuOnSFqX/3WziDC/7d
+	 fmEtHdLBV3I72dtVH8i5TBgNWYvZJHJduRrYMIV/wxjz/ykIo5k3WnEmNg0v+JT1titBb
+	 rev0xT/IgdoIk4n3C+lig9jk1jUsESYDGDNZPcxCbdj5iRMz/D0t+mfy8L6LjfYn/ppec
+	 kD/R2kc/5ZWg3RV37cz35cTTc8ud44cdDVSV7XdXbAfzpC67IM0tmXXwy9SjtxX6/Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6cRTxlk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0C9kN1P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8F4606A6BB;
-	Sat,  5 Dec 2026 14:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B42E606A696;
+	Sat,  5 Dec 2026 14:46:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6cRTxlk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 428891F00A1B;
-	Sat,  5 Dec 2026 14:46:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0C9kN1P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF1CD1F00A13;
+	Sat,  5 Dec 2026 14:46:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796481983;
-	bh=6NuKmy9GPGqYX+mrEon2icEfI7hk4+4rAMC39UVMF5M=;
+	s=k20260515; t=1796481978;
+	bh=4hSzxz9LIURxrOR3pq4S3TTdDEfWO/ZPfSS0/9wsec8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q6cRTxlkJa1yGk/LV3X7jdUqBzM2dOo8mjTi6pik/STRUv8E5OaAn0hHgkj7vgVyG
-	 9HdprwkWAYufNk8JMKcFUTrlaQ35NPmGOA6unJ4yklUtemjNXCgwNyP5r3YfSQeYBh
-	 1xUvP5qIUTeo0kXmLQHNI1eDcBb53F6BH/cjh5i4Ra6OkUhhKkHMKMCmjggXtZz/ne
-	 PXypbJsxjjaU9cTOYyQHFzTxaQhwuJYWNMm9/m5pIzwUA65RHIlE4l4RXhPAe95U5j
-	 3hHXfS/QA9vW8E32q2qzZsspEoDMWEckenY4yDawmw+w88XaCzbBq47DWq88yZ3pmw
-	 NKoqsqg7QSpWA==
-Subject:
- Re: [PATCH net-next v12 09/10] bnge: add aRFS flow steering ndo support
+	b=I0C9kN1PWhLfIwo6zvqsng6/mqo+ehnTUWMtXst7/ZY3RhpZ0iyjkwGbRwIrvyLUT
+	 QdkvSq3W/74yPHx1yMVXILjh/8v+jL3UXc0WAxy8PR6rwQ/ook4k+iL18tBbu2zlPn
+	 D3tILliHwPld3m5tDJlSlNCvJrblCoSQ/+tdUvji+z4w1llxlBdQ/lh/gvC/WvHKzn
+	 p4uLd0Odgl+WcZ5K3bexGa2C4G1FULBlUwKfaGYwZzFmhIsOy2pIKsol/pi8nFD3pS
+	 ErzFeFv6siYCYgVxmb+Tw16NsFwV7NfOib3kAn+RHX92uuQA8VSPhvGlPNP1FngSBF
+	 Sc8+ndEIuA1sQ==
+Subject: Re: [PATCH net-next v12 05/10] bnge: add ethtool support to manage
+ RSS contexts
 From: netdev-bot+sashiko@kernel.org
 To: vikas.gupta@broadcom.com
 Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
@@ -50,10 +50,10 @@ Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
  bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
  vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
  dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-Date: Sat, 05 Dec 2026 14:46:21 +0000
-Message-ID: <179648198178.3146.7542356016116033536@kernel.org>
-In-Reply-To: <20261201132011.2705569-10-vikas.gupta@broadcom.com>
-References: <20261201132011.2705569-10-vikas.gupta@broadcom.com>
+Date: Sat, 05 Dec 2026 14:46:17 +0000
+Message-ID: <179648197746.3146.17151739096735720714@kernel.org>
+In-Reply-To: <20261201132011.2705569-6-vikas.gupta@broadcom.com>
+References: <20261201132011.2705569-6-vikas.gupta@broadcom.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,215 +78,99 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] Installed aRFS rules are not revalidated when the L2 filter
-  they were programmed against is recreated or deleted while the…
-- [Medium] In the expire loop of bnge_cfg_ntp_filters(), the return value
-  of bnge_hwrm_cfa_ntuple_filter_free() is ignored and…
-- [Low] bnge_cfg_one_usr_fltr() now writes ntp_fltr->l2_key and
-  l2_filter_id under ntp_fltr_lock.
-- [Low] The comment on bnge_net::ntp_fltr_lock still says it "Protects
-  the aRFS/ntuple hash table add and delete".
+- [Medium] In bnge_refill_dflt_rss_ctxs()
+  (drivers/net/ethernet/broadcom/bnge/bnge_vnic.c), the driver calls…
 
 --
 
-bnge: add aRFS flow steering ndo support
+bnge: add ethtool support to manage RSS contexts
 
-This adds bnge_rx_flow_steer() as the ndo_rx_flow_steer callback. It
-creates aRFS ntuple filters, and bnge_cfg_ntp_filters(), run from sp_task,
-programs, retargets and expires them. The ntuple rule matching now
-compares the L2 filter key instead of the firmware L2 filter id.
+This patch adds create, modify and remove ethtool callbacks for additional
+RSS contexts. Each context is backed by its own VNIC with its own
+indirection table and hash key. When the RX ring count changes at open,
+contexts with user tables that no longer fit are deleted, and contexts that
+use the default table are resized and refilled.
 
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> index 639c36d571f24..b7261018216bc 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-
-[ ... ]
-
-> @@ -643,7 +658,11 @@ static void bnge_cfg_one_usr_fltr(struct bnge_net *bn,
->  	if (fltr->type == BNGE_FLTR_TYPE_NTUPLE) {
->  		ntp_fltr = container_of(fltr, struct bnge_ntuple_filter, base);
->  		l2_fltr = bn->vnic_info[BNGE_VNIC_DEFAULT].l2_filters[0];
-> +		/* bnge_rx_flow_steer() can already run and match this rule */
-> +		spin_lock_bh(&bn->ntp_fltr_lock);
->  		ntp_fltr->l2_filter_id = l2_fltr->base.filter_id;
-> +		ntp_fltr->l2_key = l2_fltr->l2_key;
-> +		spin_unlock_bh(&bn->ntp_fltr_lock);
-
-[Severity: Low]
-Does ntp_fltr_lock order this write against bnge_rx_flow_steer()?
-
-The first match in bnge_rx_flow_steer() runs under rcu_read_lock() only:
-
-bnge_rx_flow_steer()
-  rcu_read_lock()
-  bnge_lookup_ntp_filter_from_idx()
-    bnge_fltr_match()
-      ether_addr_equal(f1->l2_key.dst_mac_addr,
-                       f2->l2_key.dst_mac_addr) &&
-      f1->l2_key.vlan == f2->l2_key.vlan;
-
-Those are plain loads done without ntp_fltr_lock. The lock therefore only
-orders this write against the second match in bnge_insert_ntp_filter().
-
-bnge_open_core() sets BNGE_STATE_OPEN and enables NAPI and interrupts
-before it calls bnge_cfg_usr_fltrs(). RX and aRFS can run while this
-struct copy updates a rule that is already in ntp_fltr_hash_tbl.
-
-If a torn read causes a false miss, bnge_insert_ntp_filter() catches it
-with -EEXIST. A false match returns the user rule's sw_id, and no aRFS
-rule gets installed for that flow.
-
-The impact looks small. Should the comment be corrected and the lockless
-accesses annotated?
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+> index a44971a7c74d3..7d587290c33ab 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
 
 [ ... ]
 
-> @@ -716,3 +735,105 @@ void bnge_clear_usr_fltrs(struct bnge_net *bn)
->  		}
->  	}
->  }
-> +
-> +void bnge_cfg_ntp_filters(struct bnge_net *bn)
+> +void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd)
 > +{
 
 [ ... ]
 
-> +	list_for_each_entry_safe(fltr, tmp, &install_list, base.list_node) {
-> +		list_del_init(&fltr->base.list_node);
-> +		/* The firmware id of the L2 filter changes whenever the filter
-> +		 * is recreated, so look it up again from the key before
-> +		 * programming the rule.
-> +		 */
-> +		l2_id = bnge_lookup_l2_filter_from_key(bn, &fltr->l2_key);
+> +	if (resize) {
+> +		if (ethtool_rxfh_ctxs_can_resize(bd->netdev, tbl_size)) {
+> +			dev_warn(bd->dev,
+> +				 "RSS contexts cannot be resized to %u entries\n",
+> +				 tbl_size);
+> +			return;
+> +		}
+> +		ethtool_rxfh_ctxs_resize(bd->netdev, tbl_size);
+> +	}
+> +
+> +	mutex_lock(&bd->netdev->ethtool->rss_lock);
+> +	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
+> +		if (!ctx->indir_user_size)
+> +			bnge_set_dflt_rss_indir_tbl(bd, ctx);
+> +	}
+> +	mutex_unlock(&bd->netdev->ethtool->rss_lock);
+>  }
 
 [Severity: Medium]
-The L2 id is looked up again only here, for rules on install_list. What
-happens to rules that are already BNGE_FLTR_VALID when their L2 filter is
-recreated or deleted while the interface is up?
+Will user space get a stale indirection table in the RSS notification
+here?
 
-In the non-dev_addr branch of bnge_rx_flow_steer(),
-bnge_lookup_l2_filter_from_key() can return a secondary unicast filter
-(vnic->l2_filters[1..]) or a vlan 0 user ETHER_FLOW L2 filter.
+ethtool_rxfh_ctxs_resize() sends ETHTOOL_MSG_RSS_NTF for every context
+before it returns. At that point each table has only been resized in
+place:
 
-On a unicast list change, bnge_set_rx_mode()->bnge_cfg_rx_mode() frees
-all of them in firmware and recreates them with new ids:
-
-bnge_cfg_rx_mode() {
+net/ethtool/common.c:ethtool_rxfh_ctxs_resize() {
     ...
-	for (i = 1; i < vnic->uc_filter_count; i++) {
-		struct bnge_l2_filter *fltr = vnic->l2_filters[i];
-
-		if (!fltr)
-			continue;
-		bnge_hwrm_l2_filter_free(bd, fltr);
-		bnge_del_l2_filter_rcu(bn, fltr);
+	xa_for_each(&dev->ethtool->rss_ctx, context, ctx) {
+		ethtool_rxfh_resize(ethtool_rxfh_context_indir(ctx),
+				    ctx->indir_size, new_indir_size);
+		ctx->indir_size = new_indir_size;
 	}
-    ...
+	mutex_unlock(&dev->ethtool->rss_lock);
+
+	xa_for_each(&dev->ethtool->rss_ctx, context, ctx)
+		ethtool_rss_notify(dev, ETHTOOL_MSG_RSS_NTF, context);
 }
 
-bnge_srxclsrldel() does the same to a user L2 filter, through
-bnge_hwrm_l2_filter_free() and bnge_del_usr_l2_filter().
+rss_prepare_ctx() copies ethtool_rxfh_context_indir(ctx) into the message
+when it is built. So listeners receive the table as spread over the old
+ring count.
 
-Neither path touches the ntuple rules that depend on those filters. A
-BNGE_FLTR_VALID aRFS rule keeps a firmware entry built on the freed L2
-context until the flow expires or moves to another queue.
+The loop after the resize then rewrites the default-table contexts with
+ethtool_rxfh_indir_default(i, bd->rx_nr_rings) and sends no further
+notification. bnge_hwrm_realloc_rss_ctx_vnic() programs the hardware from
+the refilled table, so the last RSS_NTF matches neither the context state
+nor the device.
 
-Depending on the firmware, that entry either keeps steering with a stale
-context, or it is removed silently. In the second case, later
-bnge_hwrm_cfa_ntuple_filter_free() calls fail, and the driver state no
-longer matches the hardware.
+For example, if RX rings drop from 100 to 60, the table shrinks from 128 to
+64 entries. The notified table holds entries 0..63 of the i % 100 spread,
+and entries 60..63 name RX queues that no longer exist.
 
-The new comment on struct bnge_ntuple_filter also says l2_filter_id "is
-reassigned by firmware on every open". The commit message says the id also
-changes "after a unicast address list change".
+bnge_reserve_rings() already follows the opposite order for context 0:
 
-Should installed rules be revalidated when this happens, or should the
-comment at least describe the limitation?
+	/* Notify only now, so the notification reports the new ring count
+	 * and the reset indirection table.
+	 */
+	if (indir_lost)
+		ethtool_rxfh_indir_lost(bd->netdev);
 
-For reference, bnxt_cfg_rx_mode() also frees the firmware L2 filter while
-ntuple rules hold a refcount on it. That refcount only keeps the software
-struct alive, so the real effect depends on how the firmware treats ntuple
-entries whose L2 context is freed.
+A related case: when the ring count changes but the table size does not,
+no resize happens. The default contexts are then rewritten without any
+notification.
 
-[ ... ]
-
-> +		hlist_del_init_rcu(&fltr->base.hlist);
-> +		spin_unlock_bh(&bn->ntp_fltr_lock);
-> +
-> +		bnge_hwrm_cfa_ntuple_filter_free(bn->bd, fltr);
-> +		bnge_del_ntp_filter_rcu(bn, fltr);
-
-[Severity: Medium]
-Can this leak the firmware ntuple entry?
-
-bnge_hwrm_cfa_ntuple_filter_free() can fail in bnge_hwrm_req_init() or
-bnge_hwrm_req_send(). On failure it leaves filter_id valid:
-
-	rc = bnge_hwrm_req_send(bd, req);
-	if (!rc)
-		fltr->base.filter_id = BNGE_FLTR_ID_INVALID;
-	return rc;
-
-bnge_del_ntp_filter_rcu() then frees the only copy of base.filter_id and
-releases the sw_id. Nothing retries the free.
-
-The firmware entry keeps steering that 5-tuple to the old ring until the
-VNIC is torn down at close. A later aRFS rule for the same flow is either
-programmed next to it or refused as a duplicate. If it is refused, every
-later attempt repeats alloc -> sp_task -> firmware alloc failure ->
-delete.
-
-The update loop above checks the return value of the same call. Should
-the expire path handle a failed free as well?
-
-> +	}
-> +#endif
-> +}
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-> index 44637152b075c..de7320521a3e0 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-
-[ ... ]
-
-> @@ -3433,6 +3442,146 @@ static int bnge_set_features(struct net_device *dev, netdev_features_t features)
->  	return 0;
->  }
->  
-> +#ifdef CONFIG_RFS_ACCEL
-> +/* Called with ntp_fltr_lock held. Returns true if sp_task must be queued. */
-> +static bool bnge_ntp_fltr_retarget(struct bnge_net *bn,
-> +				   struct bnge_ntuple_filter *fltr,
-> +				   u16 rxq_index, u32 flow_id)
-> +{
-> +	if ((fltr->base.flags & BNGE_ACT_NO_AGING) ||
-> +	    READ_ONCE(fltr->base.rxq) == rxq_index)
-> +		return false;
-> +
-> +	WRITE_ONCE(fltr->base.rxq, rxq_index);
-> +	WRITE_ONCE(fltr->flow_id, flow_id);
-
-[Severity: Low]
-This isn't a bug, but the comment on bnge_net::ntp_fltr_lock in
-bnge_netdev.h still says:
-
-	/* Protects the aRFS/ntuple hash table add and delete. ...
-
-This patch also uses the lock for per-filter state:
-
-  - rxq and flow_id here
-  - the expire re-check and unlink in bnge_cfg_ntp_filters()
-  - the hlist_unhashed() check in bnge_rx_flow_steer()
-  - the l2_key and l2_filter_id writes in bnge_cfg_one_usr_fltr()
-
-Could the struct comment be updated, so a later change does not write rxq
-or flow_id without holding the lock?
-
-[ ... ]
+Would it work to refill the default contexts under rss_lock before calling
+ethtool_rxfh_ctxs_resize()? The other option is to send a fresh RSS_NTF
+after the refill.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201132011.2705569-1-vikas.gupta%40broadcom.com
