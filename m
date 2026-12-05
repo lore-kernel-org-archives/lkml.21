@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796438725;
-	b=GFRa2a2qz6X9LNii2lQAN8hmYZen34ihm3MHVEbnqr5dZMdjWzV8dY1VFOwGSdIrcwkm
-	 5vdnB3cnBk1gLQANLegILB/O2VlsseXZ0LYoC9u30deBqfKZcqcQlpVmrMUsm+48i4Oqi
-	 O3foZ03UuH7TkYPHWwp1MAhaVlXJRF+m7l2twYJy1fzgsEihxn6FVQgBvopu3xP+UF6jx
-	 tBlHEi95sr2XUndMg2fwfC9cXUpsh1BhVSSxXOmhzLKgqWbU4Duo3uR1PUMU8J30/v2El
-	 vC7n8HzSZkbbk85NLPu8gYCpI89Tb53ziqt2NtH5j0brpt/Z8LYSQD+nFZrQWsmt+jQ==
+	t=1796438841;
+	b=ECB89uVc2H5cpx5/GzLP3WFlYCSZhCNeB0rHzUeC4TdRSf93wz6XejsNWwx3zZSsU6ho
+	 0jlAw3jF40O6/HbcbrYtpe+FR+y2dxGjiv0fNoMS4RBTF/Yk0SS+2POIKkxCFS/ExejZS
+	 f4fkN/WY0KBZmHk+pBXu8fVJH8T96jxnANqH2Ay6qwCXR8uswzpaUPRR0JTfCGZhhWynn
+	 UqjPAYuWLmZRqe4G+N9CR/w8gwfDr4RuRZXQ/k2bC/dEMoOc3/OVaT6W3MOi+qdGTvJDb
+	 Zgi8YNFggBMkXQFWiEZKHE7Vr71Gl3wcL0sNXxbJ5LQsmSRkiTtYE0SehDM+Hxn8+wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796438725;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kZN9tC4kcRu6/E8YWG+CSRt11wn/FeVBBpn+kRr7KAk=;
-	b=Esxgt14ebxeWEG8mtG+aTnDMpG4WR68qTpLyZaZt+hUemDMDqXCbJRs5hta9r+ZdS7Gn
-	 wKlZKbhayom1d5oz6NXwDZejOqZdwUorMAZ728f5w4CNA+07fWNXSijx8eHXBBm3eF8ng
-	 uCL4mX5wfAV7FhgOgygFXUdur49jdOrHb9nQ4XQl2e7uxcIwAk/97FxcO2dPa34tDtgl6
-	 /Ze30XpQ4T4+QRY6iUzRM9U1ymevKwczHt4/nOiW8yk09eDY+xapNpTsGMICIIJmdbJAH
-	 HvKKcuZuZK3d445HKPbvI9nttiWvrW5xeUWaFIfmSrsR7bN89cOob0AFMeLj7o4G8Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796438841;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=xl/Oti4dm7N3wHRg0n0yiiu54f1K+gITgUMIhNiMi1c=;
+	b=A3/UF+9wmHJxxA3G+wMTjYcDT21HdHEug4jnmN8H1p9IWqZ3livzZsNH+Ufii2lC96Z5
+	 2Jfdf28U/3jNl4orgtoVY1I0cqvIZ31plR1sF9Ds1VR5EmCmCmmAHE0ENOPr/8zXv0U+R
+	 72Ktpmjzgx5VdMWPREENOMatxx8Bc2jtpmWLrQghYMfIHipgyD2QphTakVYSdTE32ongQ
+	 zd2l21V3i1xwug0HtT37o9KIVY4Q8zHHw8IzSvH7ZAemeqy9XLZXlJTMpNSIR9wH0/OYU
+	 mIwYyJbI7SPi2/pHvAMQXPtvEyh5uEb27+A1aIh+KlBRMbKUE6zQ5F1GckUhzKsIGnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=bMujiros;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Lv6T57RR;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X3fbfA4u;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC908606A336
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 02:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC908606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0CF606A32D;
+	Sat,  5 Dec 2026 02:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F0CF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=bMujiros;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Lv6T57RR
-DKIM-Signature: a=rsa-sha256; b=bMujiroscUihf3NEkp9ZxGCIHHdc7Fe7dJXD+u5YxMNMUjp7bV6FpeGgrJVcuYtPR1vNOqPS+JpGU8joPnoQjIq6tkGM7lwsXHCJZLh9eGOkbexyQ0Co1f0V4n4WSGC8+cqpE6gQsse/LdW3DWU+z8yR8TA3q0BdWe+uxRulaldSgc3jcWZYsL2hS2trasy4Bpj35gXNxA9ZwlPXLP/chZRnBQWsz/ixUzgDBxgzsYozdjDJbZUjPMLS3S7bmzwU9m2+Y4fU3AvJm4Q5CNT/63ksFTqIwJN4qrzY/rDQRlYD4uwzOLwX+qCxWW3SVPBbqIAyyEx2J1jVmjOmSW5g8g==; s=purelymail1; d=atomlin.com; v=1; bh=hMs8du287DaWThqx1y9U7r2f7xTM6ze7wHw+zc52Qs8=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=Lv6T57RRKFsfWd2p9cnMfbe9TkteL+dpsmavsrhrKKITgs+gnnfMJoA2eRlejAka4EvUX1unJizSwaf6wbIR1IFhmP5wd2Gd88dL8214UFnw2PFpj3SmiPgM/hyNCVx68VzFz8A+kJNTAGBzMlf3DKbdJ4O1/HO6fxMilTrhAbW7M8VNFVPlRBrhPuSu4JLfL9FEv5gSV8cwMKu8qO45JbhVMulscQC/xkFQ+7CT9Kv+XDp5Ab3WhCLzJij27gH8rKe5QkNiPx8yjOxjGVo6YR72G1aeeKR/4IM2uGiKHrAG8z+vMitygD+i3/LlopBAUW5lWNBMYe5tHjpKkGCA/w==; s=purelymail1; d=purelymail.com; v=1; bh=hMs8du287DaWThqx1y9U7r2f7xTM6ze7wHw+zc52Qs8=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1769384614;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 05 Dec 2026 02:44:30 +0000 (UTC)
-Date: Fri, 4 Dec 2026 21:44:29 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: jpoimboe@kernel.org, arnd@arndb.de, mcgrof@kernel.org, 
-	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
-	peterz@infradead.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net
-Cc: akpm@linux-foundation.org, gregkh@linuxfoundation.org, 
-	mhiramat@kernel.org, boqun@kernel.org, neelx@suse.com, da.anzani@gmail.com, 
-	sean@ashe.io, chjohnst@mail.com, mproche@mail.com, nick.lane@mail.com, 
-	linux-arch@vger.kernel.org, linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v14 0/3] module: Extend module_blacklist parameter to
- built-in modules
-Message-ID: <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
-References: <20261106164521.116168-1-atomlin@atomlin.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X3fbfA4u
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796438842; x=1827974842;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=ocqwuXVioM2zcPoQuszc8MritgFvHTil3okev8zKSAs=;
+  b=X3fbfA4uJwR5062cxCojTYgigkJqL46hAKfv3au2nynaj6ro8faG1XAw
+   T8bRjanG11qVmkJQLoCtLrSenu5Xe798nNg+AdAJZ4Tcx3tO3pUQTnuke
+   7JUmQsF0VIHvfCbcW6NXjgYdI2qr+dcV9R95xcT5D5oRzjOwohHe3KjeX
+   x8L4r2C5Mu4StxzFBZxs39Ra0PBiCFrHRnRpMmUOUyhH1zFeTmqy+1ME6
+   SZWx31dYLM7QJT2pXnJXYJplGyPuozLqIqV4sLqW6Dr2lTEE3o7NMfKNC
+   Kq/A2RHzE0CkEFI6cJuSY33wxkrmy1b+NBdmh35HlwVc7Ss1X01kfNe9F
+   Q==;
+X-CSE-ConnectionGUID: pR8BEOyHQ6KP0K3j4f1fBQ==
+X-CSE-MsgGUID: EV59iBdLQ8CXW2BhGY4oDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="23965"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="23965"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:47:21 -0800
+X-CSE-ConnectionGUID: 0T64sqxTRmS/eCDx9jM7RQ==
+X-CSE-MsgGUID: X7abB7qERJqEvWJvbVokRg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14040781"
+Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:47:16 -0800
+Message-ID: <8549b820-5898-4981-9c13-78c463137972@linux.intel.com>
+Date: Sat, 5 Dec 2026 10:47:13 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,64 +72,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261106164521.116168-1-atomlin@atomlin.com>
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ David Woodhouse <dwmw2@infradead.org>, Robin Murphy <robin.murphy@arm.com>,
+ Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>,
+ Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ David Matlack <dmatlack@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
+ Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
+ John Starks <dev@jstarks.net>
+Subject: Re: [PATCH v8 11/18] iommu/vt-d: Restore IOMMU state and reclaimed
+ domain ids
+To: Samiullah Khawaja <skhawaja@google.com>
+References: <20261123044949.3610702-1-skhawaja@google.com>
+ <20261123044949.3610702-12-skhawaja@google.com>
+ <8f1bb7da-9cca-422c-b046-b053c92ec9c5@linux.intel.com>
+ <axM-d7f6i0WhQgk_@google.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <axM-d7f6i0WhQgk_@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 06, 2026 at 11:45:18AM -0500, Aaron Tomlin wrote:
-> This patch series extends the module_blacklist= command-line parameter (and
-> its modern alias module_denylist=) to intercept built-in modules during
-> early boot. Currently, when a driver is compiled statically into the kernel
-> (=y), the parameter is silently ignored, precluding administrators from
-> suppressing problematic drivers during boot-time disaster recovery. This
-> series resolves that discrepancy by mapping built-in modules to their
-> initialisation routines via transient metadata that is freed post-boot,
-> providing a predictable and consistent administrative interface regardless
-> of whether a driver is built as a loadable module or compiled into the
-> kernel image. Below is a detailed breakdown of the motivation, operational
-> rationale, and concrete use cases addressed by this work.
+On 12/5/2026 8:03 AM, Samiullah Khawaja wrote:
+>>> diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/ 
+>>> liveupdate.c
+>>> index c0c121bc3ea5..d43947879e78 100644
+>>> --- a/drivers/iommu/intel/liveupdate.c
+>>> +++ b/drivers/iommu/intel/liveupdate.c
+>>> @@ -304,6 +304,145 @@ static int preserve_iommu_context_tables(struct 
+>>> device_domain_info *info)
+>>>      return 0;
+>>>  }
+>>> +static int restore_context_table(struct intel_iommu *iommu,
+>>> +                 struct iommu_hw_ser *ser,
+>>> +                 u8 bus, u8 devfn, u64 root_val)
+>>> +{
+>>> +    bool present = root_val & 1;
+>>> +
+>>> +    /*
+>>> +     * The root entries of unpreserved context tables are cleared 
+>>> during
+>>> +     * shutdown, so the preserved bitmap must match the present bits.
+>>> +     */
+>>> +    if (is_context_table_preserved(iommu, ser, bus, devfn) != present)
+>>> +        return -EINVAL;
+>>> +
+>>> +    if (present)
+>>> +        iommu_restore_pages(root_val & VTD_PAGE_MASK);
+>>> +
+>>> +    return 0;
+>>> +}
+>>> +
+>>> +static int restore_iommu_context(struct intel_iommu *iommu,
+>>> +                 struct iommu_hw_ser *ser)
+>>> +{
+>>> +    struct root_entry *root;
+>>> +    int ret;
+>>> +    int i;
+>>> +
+>>> +    for (i = 0; i < ROOT_ENTRY_NR; i++) {
+>>> +        root = &iommu->root_entry[i];
+>>> +
+>>> +        ret = restore_context_table(iommu, ser, i, 0, root->lo);
+>>> +        if (ret)
+>>> +            return ret;
+>>> +
+>>> +        if (!sm_supported(iommu))
+>>> +            continue;
+>>> +
+>>> +        ret = restore_context_table(iommu, ser, i, 0x80, root->hi);
+>>> +        if (ret)
+>>> +            return ret;
+>>> +    }
+>>> +
+>>> +    return 0;
+>>> +}
+>>> +
+>>> +static int _restore_used_domain_ids(struct iommu_device_ser *ser, 
+>>> void *arg)
+>>> +{
+>>> +    int id = ser->attachment.attachment_id;
+>>> +    struct iommu_hw_ser *iommu_hw_ser;
+>>> +    struct intel_iommu *iommu = arg;
+>>> +
+>>> +    if (WARN_ON(!ser->iommu_phys))
+>>> +        return 0;
+>>> +
+>>> +    iommu_hw_ser = phys_to_virt(ser->iommu_phys);
+>>> +    if (iommu_hw_ser->type != IOMMU_SER_TYPE_INTEL)
+>>> +        return 0;
+>>> +
+>>> +    /* Only allocate domain ID from associated IOMMU HW unit */
+>>> +    if (iommu_hw_ser->intel.phys_addr != iommu->reg_phys)
+>>> +        return 0;
+>>> +
+>>> +    /* An out of range domain ID means the preserved state is 
+>>> corrupt. */
+>>> +    if (id < 0 || id >= iommu->max_domain_id)
+>>> +        return -EINVAL;
+>>> +
+>>> +    return reserve_domain_id(iommu, id);
+>>> +}
+>>> +
+>>> +/**
+>>> + * intel_iommu_liveupdate_restore_root_table() - Restore root table 
+>>> and reclaim domain IDs
+>>> + * @iommu: Target IOMMU
+>>> + * @iommu_ser: Serialized IOMMU hardware state from previous kernel
+>>> + *
+>>> + * Restores the preserved root table and context tables for the 
+>>> IOMMU hardware
+>>> + * instance across Live Update, and reclaims all domain IDs 
+>>> previously allocated
+>>> + * to preserved devices so they are not reused.
+>>> + *
+>>> + * The preserved devices keep doing DMA through the preserved 
+>>> translation
+>>> + * tables, so a failure to restore them is fatal.
+>>> + */
+>>> +void intel_iommu_liveupdate_restore_root_table(struct intel_iommu 
+>>> *iommu,
+>>> +                           struct iommu_hw_ser *iommu_ser)
+>>
+>> The name is not accurate because this function also restores the context
+>> tables and reclaims domain IDs.
+>>
+>> How about intel_iommu_liveupdate_restore()?
+> 
+> As you suggested above and in my reply, I can move the sanity checks and
+> other initialization like reclaiming domain ids to a separate function
+> intel_iommu_liveupdate_restore(). And this function can continue to
+> restore only root table and context tables?
+> 
+> Or this function can be renamed and called earlier in the lookup loop,
+> but that means the root_entry will be set earlier and that is
+> inconsistent.
 
-Hi all,
+Yes, either way works for me.
 
-Following up on this series posted on 6 November [1], as it has not yet
-received any feedback.
-
-Petr, Daniel, Luis, Sami: when you have a moment, could you please take a
-look and share any comments on the current revision? Also, Miguel, Boqun,
-Gary, Josh, any feedback on the Rust and objtool respective hunks in patch 2
-would likewise be very much appreciated.
-
-With regard to the earlier arm64 allyesconfig revert on v11 [2], the linker
-log showed "file truncated" in GNU ld alongside invalid $d references into
-discarded sections from unrelated sections (__patchable_function_entries
-and .init_array) in kernel/kheaders.o immediately after pagemap-headers
-triggered a kheaders.o rebuild, which suggests a truncated or stale object
-file rather than a defect in .initcall.modnames.
-
-Since v11, this revision has also fixed CONFIG_RUST=y build issues for
-built-in Rust modules (moving struct initcall_modname outside #ifndef
-MODULE for bindgen, adding the Sync wrapper InitcallModname, and allowing
-non_upper_case_globals) as well as handling __modname_ symbols in
-tools/objtool/klp-diff.c. It has been built and runtime-tested on x86_64
-under virtme-ng with both built-in C (kheaders) and built-in Rust
-(rust_minimal) modules, verifying module_denylist=, the legacy
-module_blacklist= alias, and hyphen/underscore equivalence.
-
-Provided there are no objections from the module maintainers, Andrew, would
-you be willing to queue the series into mm-nonmm-unstable for wider
-linux-next build and soak testing, or would the module maintainers prefer
-to carry it via modules-next?
-
-Incidentally, patch 1 ("module: Treat dashes and underscores
-interchangeably in module_blacklist") is a self-contained fix in
-kernel/module/main.c; I would be quite happy to split it out and submit it
-separately if that is preferable while patches 2 and 3 are under
-discussion.
-
-[1]: https://lore.kernel.org/all/20261106164521.116168-1-atomlin@atomlin.com/
-[2]: https://lore.kernel.org/all/d930924e-17ff-4b3d-82a0-7220abfd121e@sirena.org.uk/
-
-
-Kind regards,
--- 
-Aaron Tomlin
+Thanks,
+baolu
