@@ -1,132 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796440571;
-	b=HSd3mbJHUSmnPUlLYGFvozLhVsdfzPgp/pYxrO9RIHDBNrul0sbcwoJuziikkiFz903h
-	 VqmlvXpOMDePkdNlw2Y/uqaYj3xnl1ge5CzDEAP5jgIseoOOAufDN1IYYLYjjG6Wz7YKO
-	 UUIuv4k7b0QgRm+w7f3EiIlchtKcpJOwOBP0tO7ZTU9bvNpFlCaji10ESl75tANrEguVU
-	 X8kXomxzQLWXIQR6Er+R979dwPKRckAURdupEgBOCjb05CytsG+ggF4jqTUAqcklHDJDy
-	 RTrYwyn1kOlpUjD9v/UUgfsHWkxDmdOy0+WkiYF6u+LVP3REwxs+UxmJ09QIkQ+jScg==
+	t=1796440684;
+	b=4ryCIPs5NwXST0bfZW5ExGS5fHNQodyciiclphUUJ92g95lCq3yLl16ny0Z0WSwNkrz0
+	 ZKwpLo+xp1zFPLn1lZculnm+jPgu+FnEHMIDB4ytWsqmx20WwfShSzdVqFsmQEP43oMXt
+	 rWcuOcVDjsspJtXNjsrTNWzuS56CfPek/mniEB7zsn7AuojOc4wYoiaATHgmygQI4ZnmM
+	 Y91+RRkqEBjYhpCPUqDksv31lvmAmynSKOU1CrFmaYvf22DAYqt33e34a2KdN7Cx7Fhiw
+	 zsvFAhYhdEttJJC2iQKC1RASvTKP1gmtgl3T3jFkHRxIgcDjDgnhWk9uPjY0zMCrYrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440571;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=jlNyttdwZ9CQ9DydSKZJoUNAenTA7mAQoTe3sfFFCPI=;
-	b=EgrY6KxpYpseOcQ8bovNTBp3A5tF2XcKYnd2+EVFfpaAWeRE7MMb7RMiYJoIfAT9TlAf
-	 iwPp8Qppa8hnZDwAASOhz/Q+BoGCMq+MQw3iXkBf1J8svMr8XyacUGWq/QKQh/m6OV/nK
-	 UHGJoWf2Ne/lwiBVnc/qQV+AZOoMHiMO+JBQ25OMg2V5u++OhEub1RsP77X/GkR+DzKGG
-	 cXFa/l9ul2s8zcelCQ95poUEIA6e92dFhKwOBnXtVYLAbKRPAWhJmyLYhg4JcJKhUckaN
-	 Dt+36L9nvRoNpL+ogLGw3fCKAzS+mAWNAPt6pW1d/7fu7inPsWldglvkDy1WKEtEA1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796440684;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=DVnFGxm6R2WzPQf2fMHAM2S63JMvcxSTNKGFILr+QoE=;
+	b=z939Xq+nUV28xq0uDC8xdscfmxD9PCdFt2JQCyuJ3YHqdS8lPm5zYnhvPsi1kc9AP7Nj
+	 /vgLXKJflzDqtavd45ST+32qmYxzxm4HF1XbQSRBx+Y/XHQhws+d6mDTF0+1ogug7CvUm
+	 nKAdszWVS8Aa97RNoNRFWTV5KuiQW9YX0cFyCzWAEpsT6ctK9GfGX3bAOoShrlMKd/PjP
+	 cinTzSRFd15BfgEz1gT1u4Ws6GoEHswYesdo4zUUodNFb6QHiTpqNitatrRIWOID6gY84
+	 jeWmY/JOqM0Ku/z7wj0mpAu3D9wVTGH4EmCFgfnlyLRT7f6QjWvQg17ul3CMxAZzpNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=c1362pbg;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArL7why7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E5E606A322;
-	Sat,  5 Dec 2026 03:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E5E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB852606A322;
+	Sat,  5 Dec 2026 03:18:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=c1362pbg
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=jlNyttdwZ9CQ9DydSKZJoUNAenTA7mAQoTe3sfFFCPI=; b=c1362p
-	bg8Wr3wQvUg0aLwvYk2ZcbhlIMTF6Zgo4tQVuMBl1vaBRkcBLUX/YkwC17Ygqr02AJkfmxvzgE2aH
-	/JadwGHVZfbkXVL4PuQJFm1uOkiJ38E+ZmGd+NgnqaQMnPM5n1XJ1ijTLBRq0gYQQgpbaoMa1/SrV
-	iuWRCcOi1n3XeEVeoEPbi4WaX/5rqCcYuBbxSEYzeUusZe8AOF0qHwcIy2BvB/YkAX01A5dzkfOGh
-	S4fqbI9cM0TMSfUBb5C5yQUAr2L91awtEf4qb/6oU+YQRC/wf6Q+0glvmmkL3Ti+Q3Ailu83fLJjs
-	jBSR7FqBugk1eX4P4yJr/sccz5kQ==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZgEC-00000002f8e-2oPw;
-	Sat, 05 Dec 2026 03:14:24 +0000
-Message-ID: <d17cc18fdda59e8e2e661a16269c58051a7be61e.camel@surriel.com>
-Subject: Re: [PATCH v2 25/31] mm/ksm: look up the folio again in
- cmp_and_merge_page()
-From: Rik van Riel <riel@surriel.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
- <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
- Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
- Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
- <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
- Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
- <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
- <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
- <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
- <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
- <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
- <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
- <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
- <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
- <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
- Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
- Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
- David Rientjes <rientjes@google.com>, Shakeel Butt	
- <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
- <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
- <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
- <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
- Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
- Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
- <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
- <James.Bottomley@HansenPartnership.com>, Felix Kuehling
- <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
- <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
- <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
- Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
- <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
- <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
- <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
- <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
- Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
- <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
- Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
- <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason
-	 <mason@kernel.org>, stable@vger.kernel.org
-Date: Fri, 04 Dec 2026 22:14:24 -0500
-In-Reply-To: <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-	 <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArL7why7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C32251F00936;
+	Sat,  5 Dec 2026 03:18:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796440683;
+	bh=DVnFGxm6R2WzPQf2fMHAM2S63JMvcxSTNKGFILr+QoE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ArL7why744SLU3arCsbf9SseIWi5AHtqoZRVyd1lDyl//S9LOrsHO6/+HF32w98Ce
+	 PJnPrupyhUPosgHgXeMrDSnAKiYe7CjNpUudt0zNNqbzEfPRmpwKKD5a6xoYxIWyhG
+	 obHF5+Ie+L2Q2400tYkh267/id9yb2lP2f33F9jfTBaN1in5ubpRrYJfnnSuiNzTf4
+	 9Jm1MHednhY5WU8F6XtpK1Na1gMLJiZEftd2eHjsyDp6vo+USK25i7pfA3xovH7k/y
+	 VaNZMrwqCuGfgAWZRVIoA2jY+shTFXuG4oudvf7JQQ5/pTzzyjLZpNQKDZKfid2l9R
+	 C1dCwkpw4IWDw==
+Message-ID: <c5c7b9f4-6aab-4216-acc5-b25bb6ef3ceb@kernel.org>
+Date: Sat, 5 Dec 2026 04:17:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -136,39 +51,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: defconfig: Build the Qualcomm CPUCP mailbox driver
+ in
+To: Jesse Casco <jesse.casco@gmail.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261204173950.21188-1-jesse.casco@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261204173950.21188-1-jesse.casco@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
->=20
-> try_to_merge_two_pages() gets a page (not a folio) passed and can end
-> up splitting a large folio in try_to_merge_one_page().
->=20
-> However, cmp_and_merge_page() does not look up the page's folio again
-> after possibly splitting it, but compares the stale folio against
-> tree_folio since commit a35d8872dae7 ("mm: remove
-> PageTransCompound()").
->=20
-> Consequently, we can end up locking a folio we hold no reference on
-> and
-> never unlocking it, but unlocking another folio that someone else
-> might
-> have locked instead.
->=20
-> Let's fix it by looking up the folio after calling
-> try_to_merge_two_pages().
->=20
-> This has medium urgency, as ksmd can leave a folio locked.
->=20
-> Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify comment and description ]
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
-> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On 04/12/2026 18:39, Jesse Casco wrote:
+> On the ASUS Zenbook A16 (UX3607OA), scmi-cpufreq and scmi-perf-domain
+> time out when QCOM_CPUCP_MBOX=m. The first SCMI Performance request is
+> then sent after PSCI cpuidle has started, and no Performance reply
+> raises a completion interrupt after that. BASE replies still interrupt,
+> and cpuidle.off=1 avoids the failure.
+> 
+> Built in, the first request goes out before cpuidle starts and cpufreq
+> works with cpuidle enabled. Build the driver in to work around this
+> timing dependency.
+> 
+> Link: https://lore.kernel.org/all/20261110200511.71673-1-jesse.casco@gmail.com/
+> Signed-off-by: Jesse Casco <jesse.casco@gmail.com>
+> ---
+> Boot-tested only on the Zenbook A16 (7.4-rc1 based). Build-tested arm64
+> defconfig on qcom/for-next, where .config differs only in this symbol.
+> 
+>  arch/arm64/configs/defconfig | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
---=20
-All Rights Reversed.
+defconfig does not fix the issue, because any user or any distro will
+set it to module and experience the same. The drivers should be simply
+fixed or made non-modules.
+
+Best regards,
+Krzysztof
