@@ -1,81 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.11.75.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796471389;
-	b=TyElyRRWwAinkVApA5t/2mWzBUl+Sol+Ij+jmkuIWugAP4ixdeAdDS1O3hJi1CkZb0cH
-	 UBhHFBw6y6+sGutIl6S0L/XFWYADUvvq7tsE5PvpEl2qP3dpYpa5YvnKf4HljSrUcs6xY
-	 10DackBQPyYa4Rvwlb8i63xeGiA37JZRwRYS4FftkXtVXKRm/NS1N6zAVD08T6/GZnJb6
-	 lP2HvILt43J1W1ON77i1bTpMczWlk1WVHSLB8/Z2tEMJKMDy9DY47Kx74ruHL81upkFUu
-	 5YXWlBDQF/Oq/XElnyL6Cz/kCYb1H6kMC/TpUL2ZPvZBo1SGLyRL0xBJC3AvdxiGNLQ==
+	t=1796471585;
+	b=uKMcPpIf60mOHFfN0bO1tMOozqeGXVOHgewat+6dKLStnIJGRyn9XUUxYWUFExPX58AM
+	 tZUW4sT8nsCDs8RlJypVhcTnccp0i2wZntweSZx3dPcxcy6IlA4o/KCg7ym4+LVw9eX3X
+	 ubpAyRCAnmeWWKJIhqul4p+cD8XzD8YxULZ08LE2pfhs81Tgyz0k2YtEXiX8hXXpReg68
+	 JZgIobgEjq0aR9WaCx6VMZGBIiFg32h8es3W/qVJnAh5na1YkAFwFMk+D7vgCA6s1tlvI
+	 ymIwhGtLZc4otIJsQhG6/2wUAakNNSJhPQe7XARRa4ddkrEDBcYplLpYmOWX6TGVv2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796471389;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:From:To:
-	 Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:In-Reply-To:References:X-Originating-IP:
-	 X-SpamExperts-Domain:X-SpamExperts-Username:
-	 X-SpamExperts-Outgoing-Class:X-SpamExperts-Outgoing-Evidence:
-	 X-Recommended-Action:X-Filter-ID:X-Report-Abuse-To:X-Complaints-To;
-	bh=P1ZBWjYjT2t3G8daBOa79SjxaGb/8PqTpXCXjApFl9s=;
-	b=vIf6sdskaH189p+IyEyHVo6+K7tMEUoq5xe2JYW5ncauZPqSf3tM3zlkFqMfoI/fAFLB
-	 8dixtoJF0E7Y5w5BINyg9u352aetOiKHKO43vFRYswBUCQ1tSeYNvETVKT+Cg5UdFQxrc
-	 X0AVNwQSE4gZJGj7L2tYDjGMVIjfVZiD0PPKTxxXj/Tu+1eBY4803U9J77Eg93ZYRMBAI
-	 eyAdRQhoeVleVTZYKm7329LR094yeZg5nQUeXycOn41a4src6BhiEnrrLItYK+vHP3khS
-	 McyEnvaDURfjZSZrHH7fJAv8iWyK14QfCTHyaXbnRCEo7nWlq88GRWL6o2qgsh+JTSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796471585;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Z10iLhMdOiNnR4C5ARy3tEjNAAaQWCxQu9UkRBzYL5A=;
+	b=2AYvVlrFZMBIPxMVpgvHyxf560ghZfWov7+8qD9qVvCcakSOD6u/5MWRaXShSuKejIox
+	 MWjP6AkC50cQlBuQWF5xM2PDtsANan9kB1Y3/s42Gyz61zdanRKPdGJk/9caH+tcY7uRP
+	 dfyOS2yFchMTHzkp6RdCImol5jkGIi63i8iJZcawFuBsjAiWLWLlQmWqFnnCJ0AdBL2Ec
+	 HMlune0eabDxGa1cOqEb/SOaYQN02+M1VUUw6FunGx7VzUEGr2k1CA2boArtsY2ekaVG5
+	 ZeZzcEe/THLoRZdjEduFkoX85kb8h3yqHX2hUgy/D0yRxZF9ifhVqNlFz4hDAwh/k0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yudikurniawan.com;
-	spf=pass smtp.mailfrom=yudikurniawan.com;
-	dkim=pass header.d=spamexpertfilter.idcloudhosting.com header.i=@spamexpertfilter.idcloudhosting.com header.a=rsa-sha256 header.s=selector1 header.b=o9Lg9YyI;
-	dkim=pass header.d=yudikurniawan.com header.i=@yudikurniawan.com header.a=rsa-sha256 header.s=default header.b=YG97o9h+;
-	arc=none smtp.remote-ip=103.11.75.22
-Received: from spfilter-3.idcloudhosting.com (spfilter-3.idcloudhosting.com [103.11.75.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c6mCwdwG;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7482D606A322;
-	Sat,  5 Dec 2026 11:49:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7482D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yudikurniawan.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yudikurniawan.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B37AA606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 11:53:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B37AA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=spamexpertfilter.idcloudhosting.com header.i=@spamexpertfilter.idcloudhosting.com header.a=rsa-sha256 header.s=selector1 header.b=o9Lg9YyI;
-	dkim=pass (2048-bit key, unprotected) header.d=yudikurniawan.com header.i=@yudikurniawan.com header.a=rsa-sha256 header.s=default header.b=YG97o9h+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=spamexpertfilter.idcloudhosting.com; s=selector1; h=References:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:reply-to:sender:bcc;
-	bh=P1ZBWjYjT2t3G8daBOa79SjxaGb/8PqTpXCXjApFl9s=; b=o9Lg9YyIn0KHdSGUePzWFBsjRm
-	2fDl3Z6qrt2gYFBckIdTabzs+FZjhkqSGfGwdGJj2qSkYw4rT1ywfNWbu/iyzshR788vgjGrn/DmX
-	xiLx8OUBqr9a0JgX5V+rP1phzo5g87IsKtlAyz40+5cj7Xnr/WEC7ReXPFpwQrZ1OQlWO0x/H72+/
-	5+WEahoZvpfrLre1tNGU8+g75WZjn4yOr7+b8SdPMQzdJPtVCq2/rDhR45Lzb7uBpgWQvFEtVWbUT
-	yQiMe7LJlFVdNe+YsBE3q4iZyXcvQkkhJozfS4eSf/5fjzLriQUIbOc0bh/7Fgn8A24GPmygAcONC
-	/L9qgvuQ==;
-Received: from sc135.idcloudhosting.cloud ([103.229.73.15])
-	by spfilter-3.idcloudhosting.com with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.94.2)
-	(envelope-from <kpatch@yudikurniawan.com>)
-	id 1xZoGb-009JwO-4z; Sat, 05 Dec 2026 18:49:38 +0700
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=yudikurniawan.com; s=default; h=References:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
-	List-Owner:List-Archive; bh=P1ZBWjYjT2t3G8daBOa79SjxaGb/8PqTpXCXjApFl9s=; b=Y
-	G97o9h+Fg+byKZIWvkhIhr2DVwT1jxyYt30+ToTC8COP3OVo5WT4DbD9MR0/wa8CbBnyJwA4rDL1X
-	Zb+R9o8efIMkrOdAWoxwWmCnvZdScs3kchs0HzOw718XRoFEsRT6VI2y9oH0JO4dVWWVIRi5Nnndt
-	uAtdQP2VgE54rA1CVOxxG/kmTErWdnfca0EncxidhaVnI+zwNYHIW9XivDghry9ivnUn6icCJSQMn
-	CytEJuDPzKi/cJPyiiF5/ff+pcTluilaRKfAQpghxPLSK68BrtiBnanzQJoyCwmPHbEKOUo4TJPPr
-	uLbCTb+eJ+3q6hebi1wkAzmqB7C3ye6LA==;
-Received: from [112.215.238.61] (port=55693 helo=yudi.yudikurniawan)
-	by sc135.idcloudhosting.cloud with esmtpa (Exim 4.100.3)
-	(envelope-from <kpatch@yudikurniawan.com>)
-	id 1xZoGa-00000001y0w-1JQq;
-	Sat, 05 Dec 2026 18:49:24 +0700
-From: Yudi Kurniawan <kpatch@yudikurniawan.com>
-To: linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, dwlsalmeida@gmail.com, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] media: dvb-core: stop the feeds that did start when a PES filter fails to start
-Date: Sat, 05 Dec 2026 18:49:18 +0700
-Message-ID: <179647135846.539241.8369050834268106639@yudikurniawan.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c6mCwdwG
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1384153f8f.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 03:53:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796471583; x=1797076383; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z10iLhMdOiNnR4C5ARy3tEjNAAaQWCxQu9UkRBzYL5A=;
+        b=c6mCwdwGfGjF6rRErtX+ha65a5r47+N6xbK4y2bFZ3g3REjbvReIv6gOREMSSGGL3M
+         mfBq3z7c+XKXKCmbSG5ycY5pGsh30yWEBUFEbe2Z3Pj5fK308qQWLRsMMvXwvjZAf8Gm
+         iDTzhNzoQnSRZ7y1uR4ebTg4V/mMXDvhRpS5xg8ra/zSHeM8VP/KJX4V4aqiJeYw5r3M
+         /NOHOnXDWuplDSdShswx/nHLQJVo0N65nDu5cZG4zNfpIKeibSQqHXS0IKPOK5BQWCCX
+         ApneKfFZHZeDm2jPMBXx4GzNhI5fhOy6iYxYWRaH5i+n2eTUBzGsqDzOhNEWoL4L/8LD
+         wESQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796471583; x=1797076383;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z10iLhMdOiNnR4C5ARy3tEjNAAaQWCxQu9UkRBzYL5A=;
+        b=2knZmqe+k43V5ENHea9m36O1d05OsZ+r7QG2VMieuURxIjtWRemHGDNsLZDrVAuRwo
+         7NFn/lV712ublc5xk+KXpNowVcmJXtK+E4hXc2Gm9EWtOK+JWYM2RjFarB03hrEL1Fg1
+         gqgy2nR+aNJG8Ty8dNHRqebZWNViA4tVkRKY7vSO6sEAu0FDdyLXLttvEhetL/bEcK4t
+         SeQg5YdWPZt0FOpRcIuSyYeH/orJylGkR64QvYc8fhWivJeSzK6A039z99u7BmG9JQ0f
+         5l7ylEc7yzlJGlofJ13KHreZ3/YD0DRmUTn3/7qftb06tOW3ErHa59q5omJtW9SB1I/Z
+         3blg==
+X-Forwarded-Encrypted: i=1; AL+hErEDMtLZex6WmvYywZY9KN5fRCGYkMuuDUs33KC8mGbecN2KhNAMMSYabgcLjeXhSgXjNbKGkgd38LJCSYo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpFVsqmsXmCCZdb+n1afHS8uxUWPksKgZnX3y6cSR/43iqPS+J
+	ys2LrBfKg1ZBn6uZaktEQ5Fdwe3U1+LAaD5S4hmEe3iDWhwu1jKii3Zf
+X-Gm-Gg: AZFdTZeb+r6OY4403IVbJAQTnTgFSd7gckLotTdSEdl6+ImkrPsoycznYeL3B8V+hOO
+	QEJhXU0Fs49/OD4Rw4BdeYdak6Aay2ptVkoYseMSExA+DsPxy6wwGfArwyUvfP5GHfY2E9vfbJ0
+	1fpsbw/8NAL78KXpF5vjjZXx2HvN8fmYq3GGeWtjhSBMf38pvHvUGt9ZOpLqWk5cQT0AJ5rfhy4
+	wJP+1do5Vx78CwDmrmooFmmP3entRp+WKCznQMzK3ar8OJr84Qd1tyIiYMzz+TQkZsQpWSv4HkX
+	K5w1ezm1qw1qUrNFcuAlO1N1d+lc+y2+UPBuD4Qfwrb3Xt/QNPy5ucFvSm2I046hgfP4d+P06DJ
+	yLf+eGEim0a500luIgP4pipSboIFr/u2vFDozHIjcadEDPnWukADoC38NkRmUtk/hp9alHqxDY1
+	nZ1p5Y0/7YtJ/ZkSjUDBUmbfz86xhpshUc4PoOy+p/ukVDtRjAF55XUZWWeN2SznKApPrevwq9P
+	1EmRRzJAjkc8Nb0R44ObSizOnvTE/JwLmyejOT+X4v//2Eh4DfHvfabEyinwkFnweZ6aAnZ5X2o
+	02c1Vf/tabQT66NQQZ8oZEKQ2+vLQbDWnIDSaZmCiIr7wk3qDbBG59kQBzjDIdMO
+X-Received: by 2002:a05:6000:25c3:b0:48e:7508:bc20 with SMTP id ffacd0b85a97d-4d1e291c3b1mr10926262f8f.2.1796471583113;
+        Sat, 05 Dec 2026 03:53:03 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm10496566f8f.28.2026.12.05.03.53.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 03:53:02 -0800 (PST)
+Date: Sat, 5 Dec 2026 11:53:01 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>, Jonathan Cameron
+ <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni
+ <alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+ Maxime Ripard <mripard@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, u.kleine-koenig@baylibre.com,
+ linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v6 7/8] iio: adc: at91_adc: use HZ_PER_KHZ instead of
+ raw 1000
+Message-ID: <20261205115301.02c2a170@pumpkin>
+In-Reply-To: <axLTiX7d6VUKpopD@ashevche-desk.local>
+References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
+	<20261203-at91-adc-v6-v6-7-bfa754299f54@gmail.com>
+	<20261204143302.3aa7b7ed@pumpkin>
+	<axLTiX7d6VUKpopD@ashevche-desk.local>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,167 +109,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CABWqakMcXs1d8DQZ_Tascptkkjg2bP7te9zKObEFF=U5pOAjrA@mail.gmail.com>
-References: <CABWqakMcXs1d8DQZ_Tascptkkjg2bP7te9zKObEFF=U5pOAjrA@mail.gmail.com>
-X-SpamExperts-Domain: spamexpertfilter.idcloudhosting.com
-X-SpamExperts-Username: 103.229.73.15
-Authentication-Results: idcloudhosting.com; auth=pass smtp.auth=103.229.73.15@spamexpertfilter.idcloudhosting.com
-X-SpamExperts-Outgoing-Class: ham
-X-SpamExperts-Outgoing-Evidence: SB/global_tokens (0.000963351513074)
-X-Recommended-Action: accept
-X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuX5CL/9ZmazEr5AYAv0KRUZiZD9cvT81eE3
- x35OiC5wQSu2SmbhJN1U9FKs8X3+Nt1z7LVKQCxwORkkbTOi8Bw83utpb4wg63MXbEYvhdb/pllv
- AqzwkCViFZF9kFJCk5ToJI9x5PQ7cU2ndxUXEY3wm4o6+OOHG41bxJ7WNm9w/bHsMNslPCFjpAg9
- IRecn+1GBJ86iz33Qh+Mzy03o7No0Xj39ASuwxxd7FEvBhrnQ5RFP/zBMy6U6Mpk6L1ZEn7iTXmZ
- 0ZbI/gvEnKwY9iEpO3vuw22hdG9yOaJgC54EVD4DAxeL45KpBW8l4C1B5P0rECC8v20lJaEhz/Fd
- orgVi9XquvzecAQjkxNWwaZ9bF9IlKha13El6tTzAeqsLP6WCIh6nwoBuMKwN8OP5EE2i34V2jII
- g9I97+iHvV/MsmKS3Ym4wNbqAEpVFRD6REjuxK+BUkpJJGBZH9gqPGZ713noV5pohft3vasmyvsx
- pN5+hsWeNghYgQ15SjzgXBKoApRBtvfPCJgYxTFuOJRVl1fDYm7l2/n0q0wae9zborfAvZjgXTjX
- Z7MYLJNQ9qeA+w4aAeY2USOPs/mgk93ryPoL1+OqYW+IZVLENJ4XDNezYqxGMqsKjARq8PBC4qhC
- WO9lEQOyvV+oIXYzNcsJPfkoNwCkLnHQSkAxnXHZXavgqDGc3D5JHfbV9YOuakrUjRRIgP8LddcQ
- 1Z/2O3bL1vwcNaiBw6PU3LJLDmvfZFTGkXx1W/AJdj/iYTWr9z+uah3AltqSqBA5fxRiZVe5SLQL
- Vox8zBj36/1/83n+bnbRcrEIrvrHuqwlLVXxjVkEqaDKT3s9m5iAr+zr0icGNDLrHmC03CipHJwz
- b53i3EXKFImW/qBqTMlT5GDzfurN+1T9jpGDp8fcTLIBziSfiwQzKw+6v3CaIMG6s7LqJM/kCFz3
- BDUu1E+DT1QHuOgRjNzTvJIeVWnZcMlgunYp36IiQ91VNfCXxU6dBKw7Mnr7YZ0UGb6qWkMGkBkG
- 9hQ8CVsONrMJuGzuoGnKTKcyhP8KbDHOGKXCw8V0d0hoLi3hPdzBYOa+6Cnapgf2svXtmVFNyyDt
- Ou2a7pNEI0y/CdMgmI/bo9IQ38tRXl1DGr0BFnIP76Aotz19u0T6aitkAjuEroQCLhp3mjoUmYEq
- wDw/fxPvMjP1pVxx6dwmfNcTYtz+yzDL1kjv5BIe0FiDNaxchRYJJUhNvac6liHfI5Bo2U/QCL/Y
- rWtGsBkrOLBmLvDIDQyfcKWyfEhcJ7b2OKHH5lr9xXvSM4nM3avg
-X-Report-Abuse-To: spam@se01-panel.idcloudhosting.com
-X-Complaints-To: abuse@se01-panel.idcloudhosting.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-dvb_dmxdev_filter_start() starts the feeds of a PES filter one by one.  A
-filter can own several feeds: the one created for the filter PID plus any
-feed added with DMX_ADD_PID.
+On Fri, 4 Dec 2026 16:51:53 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-If one of them fails to start, the error path calls
-dvb_dmxdev_filter_stop() to undo what was already done.  That does not
-work.  The function returns right away for any state below
-DMXDEV_STATE_GO, and the state is below it at that point: either
-dvb_dmxdev_feed_stop() already lowered it to DMXDEV_STATE_SET earlier in
-the same dvb_dmxdev_filter_start() invocation, or the filter was never
-running and the loop runs at DMXDEV_STATE_SET from the start.  The feeds
-that did start are left running and the driver is never asked to stop
-them.
+> On Fri, Dec 04, 2026 at 02:33:02PM +0000, David Laight wrote:
+> > On Thu, 03 Dec 2026 19:30:11 +0200
+> > Abdelnasser Hussein <abdelnasserhussein11@gmail.com> wrote:  
+> 
+> ...
+> 
+> > >	adc_clk = clk_get_rate(st->adc_clk);
+> > > -	adc_clk_khz = adc_clk / 1000;
+> > > +	adc_clk_khz = adc_clk / HZ_PER_KHZ;  
+> > 
+> > That doesn't seem to be the correct name for the division.
+> > HZ_PER_KHZ is (named) for converting between Hz and kHz,
+> > but you are converting between MHz and kHz so it is worse than
+> > the literal 1000.  
+> 
+> Can you elaborate? adc_clk is in Hz, and dividing by 1000 (HZ_PER_KHZ)
+> we convert the Hz to kHz.
+> 
 
-The failing start is easy to reach.  dvb_demux allows a single decoder
-feed per DMX_PES_* type, so a filter with a pes_type below DMX_PES_OTHER
-and more than one PID fails on the second feed in dmx_ts_feed_set():
+My brain hurts :-(
+I do just prefer the constants...
 
-  fd = open("/dev/dvb/adapter0/demux0", O_RDWR);
-  ioctl(fd, DMX_SET_PES_FILTER, {pid 0xfff, output DMX_OUT_TSDEMUX_TAP,
-                                 pes_type DMX_PES_AUDIO2, flags 0});
-  ioctl(fd, DMX_ADD_PID, {0x100});
-  ioctl(fd, DMX_ADD_PID, {0x200});
-  ioctl(fd, DMX_START);     /* returns -EINVAL, first feed keeps running */
-  close(fd);
-
-With vidtv the mux allocated by vidtv_start_feed() then leaks:
-
-  BUG: memory leak
-  unreferenced object 0xffff88800fba2c30 (size 16):
-    backtrace:
-      vidtv_psi_service_list_desc_init
-      vidtv_nit_table_init
-      vidtv_channel_si_init
-      vidtv_mux_init
-      vidtv_start_feed
-      dmx_ts_feed_start_filtering
-      dvb_dmxdev_start_feed
-      dvb_dmxdev_filter_start
-
-commit 9fa26c971ca3 ("media: dvb-core: fix feed leak on failed
-DMX_ADD_PID") closed the case where the start fails inside
-dvb_dmxdev_add_pid().  The start loop in dvb_dmxdev_filter_start() still
-leaves the same kind of leak behind, so unwind it there.
-
-Stop and release the feeds that did start in the error path itself, and
-clear feed->ts whenever dvb_dmxdev_start_feed() releases a feed it failed
-to set up, so that a later stop or release does not follow a dangling
-pointer.  Skip feeds without a ts_feed in the stop and release loops for
-the same reason.
-
-Tested on 7.4-rc5 in QEMU, 2 vCPU, kmemleak enabled: before the patch the
-sequence above makes DMX_START return -EINVAL and kmemleak reports the
-leaked mux; with the patch applied the same sequence is clean and the
-syzbot reproducer for the DMX_ADD_PID variant stays clean too.
-
-The problem was located and the patch drafted with the help of an AI
-coding assistant (Hermes, deepseek-v4-flash). The reproducer, the kernel
-builds and every test run reported above were executed and checked by
-hand. I could not identify the commit that introduced the error path, so
-there is no Fixes tag.
-
-Signed-off-by: Yudi Kurniawan <yudikur245@gmail.com>
-
----
-v2: resend. The first submission arrived with the diff damaged by the mail
-    client's whitespace handling, so it could not be applied.
-
- drivers/media/dvb-core/dmxdev.c | 34 +++++++++++++++++++++++++++-------
- 1 file changed, 27 insertions(+), 7 deletions(-)
-
---- a/drivers/media/dvb-core/dmxdev.c
-+++ b/drivers/media/dvb-core/dmxdev.c
-@@ -490,8 +490,11 @@ static int dvb_dmxdev_feed_stop(struct dmxdev_filter *dmxdevfilter)
- 		dmxdevfilter->feed.sec->stop_filtering(dmxdevfilter->feed.sec);
- 		break;
- 	case DMXDEV_TYPE_PES:
--		list_for_each_entry(feed, &dmxdevfilter->feed.ts, next)
-+		list_for_each_entry(feed, &dmxdevfilter->feed.ts, next) {
-+			if (!feed->ts)
-+				continue;
- 			feed->ts->stop_filtering(feed->ts);
-+		}
- 		break;
- 	default:
- 		return -EINVAL;
-@@ -575,6 +578,8 @@ static int dvb_dmxdev_filter_stop(struct dmxdev_filter *dmxdevfilter)
- 		dvb_dmxdev_feed_stop(dmxdevfilter);
- 		demux = dmxdevfilter->dev->demux;
- 		list_for_each_entry(feed, &dmxdevfilter->feed.ts, next) {
-+			if (!feed->ts)
-+				continue;
- 			demux->release_ts_feed(demux, feed->ts);
- 			feed->ts = NULL;
- 		}
-@@ -652,12 +657,14 @@ static int dvb_dmxdev_start_feed(struct dmxdev *dmxdev,
- 	ret = tsfeed->set(tsfeed, feed->pid, ts_type, ts_pes, timeout);
- 	if (ret < 0) {
- 		dmxdev->demux->release_ts_feed(dmxdev->demux, tsfeed);
-+		feed->ts = NULL;
- 		return ret;
- 	}
- 
- 	ret = tsfeed->start_filtering(tsfeed);
- 	if (ret < 0) {
- 		dmxdev->demux->release_ts_feed(dmxdev->demux, tsfeed);
-+		feed->ts = NULL;
- 		return ret;
- 	}
- 
-@@ -775,7 +782,20 @@ static int dvb_dmxdev_filter_start(struct dmxdev_filter *filter)
- 		list_for_each_entry(feed, &filter->feed.ts, next) {
- 			ret = dvb_dmxdev_start_feed(dmxdev, filter, feed);
- 			if (ret < 0) {
--				dvb_dmxdev_filter_stop(filter);
-+				/*
-+				 * The filter state is still DMXDEV_STATE_SET
-+				 * here: dvb_dmxdev_filter_stop() would bail
-+				 * out and leave the feeds that did start
-+				 * running, so stop and release them here.
-+				 */
-+				dvb_dmxdev_feed_stop(filter);
-+				list_for_each_entry(feed, &filter->feed.ts, next) {
-+					if (!feed->ts)
-+						continue;
-+					dmxdev->demux->release_ts_feed(dmxdev->demux,
-+								       feed->ts);
-+					feed->ts = NULL;
-+				}
- 				return ret;
- 			}
- 		}
+David
 
