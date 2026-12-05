@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472547;
-	b=vLQUCKZZu1g3Fh8LwwOjvHBxBtUpeKGCrrsWHNmPLVv1KX9YCF+ApHL2UTJEM0hkyb4/
-	 9kVgwGzxqTGBGUaZEcGhufmgv4rqwBErdkRckPtkipiP/0OSISH8OvoXd1eJ3CeLN9isy
-	 8TBQvYjxvnHf11SEK/f87umfMXrN/4IcEcZpcr/oLMCdQCv8zxWxdOkLcuelr89/uBwCB
-	 XTuL8ELe1rWqgNYL1dguMcQedv7mV+4S7IWBwcFFPXDKyaGOxX/q3vWx7J7XtfcjnQwVN
-	 duUtWcOFzPu6gM7pDAn9VM6k1bHRQ72lgWZweSUXz0UekEHaFYbK87RezLZBqhsULWg==
+	t=1796472548;
+	b=cwYQ2MZ7Nae5wtj2ok17u9ocGZOj1WYmnd0VKEwZkC3ecHvyqcZebrj+Xnn/Hr9toAVv
+	 Mnv8bKJlVZ2yIV4hpOodSabfHNmt0VzzgHoIGJAq8etdu402wcfnjGZ2vSqhBwFJBeOHt
+	 kTiteBMjv9noV6mQpzep1zG3b0qdcjoUWMMMgxkp+51gGp3KYK3c/nJpiVRXKwjfl3eSr
+	 mwiTfh+HOzkqv1V14WSQHPargPfgdxp1te+1P7/p/3ggrYZ+/UWyGLJskX8hfg/H02CAS
+	 tE2drLeSQBsZHSkOIRhgpofjPOKNvToTHr5/xa5lEoG8SSit8yn92HzeEEXvhOIq9QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472548;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
-	bh=gtgWJo8CXpFOfMCzWjzxmuwoQHfu4xLdpg8sZwbwiTg=;
-	b=jHUEPxhvIDBA679bN9g4CLmn6s9PCYlI8imB5Qzik3o4O4Z2OLiBRpVfUk5eSDKJu34A
-	 C4k82Zgv+G81fV1XWUlnwurq8gDM5mXZ2gwx0D/J/03/xkZ5uGLfoLOB0jQ7GQQkw6Ms7
-	 9leWvcXAWwbB1qMI6MLy+v4hHqvZfj7pTLn6QyHzw0fwGIMOw6qb+qu/v5Fj5ZykYpvEw
-	 hVZrW/1IMnCY6tPetWRNi14LwYsx68vAYdpGAWGRRTh1U7hQgzO/pb7RdS4BcUCgl4rc+
-	 qizOSVi9VqR24FbeWbkBE+20NTT+KiJEHpZ4WdHjc48fIwJa6gnIkK0YPf0Ist2RYEA==
+	bh=ZyWbFp8mcuhVrdWOfprthbhG8LjBaEHWTsPxRtbH/ig=;
+	b=ELa3yr/ixv3HDshsunAm6j5v7OWPhc0Xl+AzrfzuWWTyA58iQ4yCQKn8luwD3eE7eMx7
+	 uGwt0JOpNUhdIUxROey6Q66zFisUt1KAeeSylG/wGbE1rjclymNEa0kABcKCJZDScUG65
+	 AS3M5+bfHxdRCKmG+g7MWW6Id+ZYwPISlIN1CkyD2oR6H/Lg1XIjoFoGdxxf7+/ES0CQn
+	 kXdGhyD21eaJjNDoJaxJuMOPKYRlDSYCshPMZgrp6SM7/eMtqD6VdImoQl6qVRmqBzSc/
+	 eFBQwhasacsgtDwLEpGPhs/KI+xIbbumm3rtQmbC3Upi+0n/X6GYc+CVXve+UDLCcwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tipi-net.de;
 	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=dv5qVi82;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=iJsutu93;
 	arc=none smtp.remote-ip=194.13.80.246
 Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85AF960A2618;
-	Sat,  5 Dec 2026 12:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85AF960A2618
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55131606A338;
+	Sat,  5 Dec 2026 12:09:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55131606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=dv5qVi82
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 82494A48BF;
-	Sat, 05 Dec 2026 13:09:04 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=iJsutu93
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 41F73A4B64;
+	Sat, 05 Dec 2026 13:09:05 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
 	t=1796472545; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=gtgWJo8CXpFOfMCzWjzxmuwoQHfu4xLdpg8sZwbwiTg=;
-	b=dv5qVi82Syr736fkEc15oRokZ3OalkzlPUg7s/IYcx11gInGHgtFRGb3Fu3t6fv4zQQtZg
-	Awb2nnKOwokTUX4AVZr9yWhuDYWyqlomnwvISEQfjM3BBFy9oOS/zKfRkBimD/0vlv2VR8
-	jKcF8iDO1Zitjg5Kl3AzyqmFSYi1Ixh31dcI0rLS/5U2JjgcHfphTuiNFEcEWAblxpVjWg
-	wefhKM5PwhA5lsAe9ui3A83ROUQzxjpQzH93Aw0HPuEnSjWdX2zgt8cHDgvPeY7YGzaGm0
-	ri10uAPihBELNDuWhFgShto803pg9nQYF7vXE2J3sTme6/F/nih4iZaauopCZw==
+	bh=ZyWbFp8mcuhVrdWOfprthbhG8LjBaEHWTsPxRtbH/ig=;
+	b=iJsutu934vfOZTVCg+8seH9MUSswGQ9srbJ+8L+nMiqJEObRnU9BRUv6TcP/e8XpepE/5C
+	AsjJ/9l20JdutjGd3mJJ3XcVcBGKaVLSFF/Gyb4P4Hqu3Vts6czr8Szca3iuG64YK8ORPM
+	MVFprivA8d27bbTSAxX745R3v3MuZkOCKzo2XvaqPZE4XKQrgfjOqoHazDP9eIlrLiBZ0r
+	+Z756+6I7O6lGBzfHGf+Y7sQIAyFGFlVoqFwBWT68YClkvWbVfl0yGt3wMKPJ6WYwwLbSB
+	0gkcEGOwxRPLyV5dWvuF0KgHTDP4QriQyzBLeZCzUS88TLWFkOlVuM61C+XDmQ==
 From: Nicolai Buchwitz <nb@tipi-net.de>
-Date: Sat, 05 Dec 2026 13:08:49 +0100
-Subject: [PATCH net-next v11 7/8] net: bcmgenet: allow the MTU to be
- changed
+Date: Sat, 05 Dec 2026 13:08:50 +0100
+Subject: [PATCH net-next v11 8/8] net: bcmgenet: reassemble jumbo frames
+ from status block fragments
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,7 +59,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-nb-genet-mtu-nn-v2-v11-7-57ae833f16fa@tipi-net.de>
+Message-Id: <20261205-nb-genet-mtu-nn-v2-v11-8-57ae833f16fa@tipi-net.de>
 References: <20261205-nb-genet-mtu-nn-v2-v11-0-57ae833f16fa@tipi-net.de>
 In-Reply-To: <20261205-nb-genet-mtu-nn-v2-v11-0-57ae833f16fa@tipi-net.de>
 To: Doug Berger <opendmb@gmail.com>, 
@@ -71,287 +71,309 @@ To: Doug Berger <opendmb@gmail.com>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
 Cc: Florian Fainelli <f.fainelli@gmail.com>, 
  Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>
+ linux-kernel@vger.kernel.org, Justin Chen <justin.chen@broadcom.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The driver never sets dev->max_mtu, so the MTU is stuck at ETH_DATA_LEN.
+The hardware does not truncate a frame longer than the packet ready
+threshold. It splits the frame across descriptors and writes a status block
+at the start of each one. The first fragment then arrives with SOP and no
+EOP and is dropped as fragmented. This caps the MTU.
 
-One descriptor reaches as far as the packet ready threshold, so derive the
-maximum from it. The threshold registers are 8 bit in units of 16 bytes and
-want a multiple of the 256 byte burst size. A descriptor is one page and
-also holds skb_shared_info behind the frame. On 4K pages the page is the
-tighter limit and leaves 3564 bytes. That includes room for a VLAN tag so a
-VLAN interface can run at the parent MTU. The MAC accepts a little more
-than one descriptor holds, so a double tagged frame at that maximum is
-dropped as fragmented until a later patch reassembles those.
+Strip the status blocks and reassemble the fragments. Only the last block
+holds the checksum of the whole frame. Broadcom confirmed from the RTL that
+every GENET revision splits long frames this way, not just the v5 this was
+tested on.
 
-The PHY keeps running across the change so the link stays up, with its
-lock held so that a link event cannot enable the MAC while the registers
-change. Two MTUs at or below ETH_DATA_LEN derive the same values, so a
-change between them needs no restart at all.
+On transmit the MAC only checksums a frame it holds in full, so anything
+longer than the threshold falls back to software. At jumbo sizes the larger
+frame saves more per packet overhead than the checksum costs.
 
-Above that the threshold is quantised, so a band of MTUs shares one buffer
-length, on 4K pages every MTU from 3309 up. A change within a band keeps
-the running rings rather than building a second set, so it cannot fail on
-memory either.
+UMAC_MAX_FRAME_LEN is 14 bit and counts the FCS. That puts the maximum MTU
+at 16347.
 
-Only v5 is known to size the TBUF for a long frame and to carry the full
-length in a transmit descriptor, so the older parts keep the default MTU
-until someone confirms them.
+The TX descriptor length field is wider than DMA_BUFLENGTH_MASK suggests,
+that mask only extracts the length from the RX status word. A frame of
+16361 bytes, the largest untagged frame that MTU allows, came back byte
+exact 200 times over UMAC loopback.
 
-Only a DMA that refuses to halt still takes the interface down, because
-nothing is left to run on.
-
-Suggested-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Link: https://github.com/raspberrypi/linux/issues/5561
+Suggested-by: Justin Chen <justin.chen@broadcom.com>
 Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
 ---
- drivers/net/ethernet/broadcom/genet/bcmgenet.c | 149 +++++++++++++++++++++++--
- 1 file changed, 138 insertions(+), 11 deletions(-)
+ drivers/net/ethernet/broadcom/genet/bcmgenet.c | 135 +++++++++++++++++++++----
+ drivers/net/ethernet/broadcom/genet/bcmgenet.h |   4 +-
+ 2 files changed, 116 insertions(+), 23 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-index 588322a33877..5e586d155356 100644
+index 5e586d155356..832c73142273 100644
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-@@ -85,6 +85,12 @@
+@@ -85,11 +85,8 @@
  				      ENET_THLD_MAX * ENET_THLD_UNIT, \
  				      ENET_THLD_PAGE_LEN)
  
-+/* Largest MTU that fits one descriptor, with room for a VLAN tag so a VLAN
-+ * interface can use the parent MTU.
-+ */
-+#define ENET_MAX_MTU		(ENET_THLD_MAX_LEN - GENET_RBUF_ALIGN - \
-+				 ETH_HLEN - VLAN_HLEN)
-+
+-/* Largest MTU that fits one descriptor, with room for a VLAN tag so a VLAN
+- * interface can use the parent MTU.
+- */
+-#define ENET_MAX_MTU		(ENET_THLD_MAX_LEN - GENET_RBUF_ALIGN - \
+-				 ETH_HLEN - VLAN_HLEN)
++/* UMAC_MAX_FRAME_LEN is 14 bits wide and counts the FCS */
++#define ENET_MAX_MTU		(GENMASK(13, 0) - ENET_FRAME_OVERHEAD)
+ 
  /* Tx/Rx DMA register offset, skip 256 descriptors */
  #define WORDS_PER_BD(p)		(p->hw_params->words_per_bd)
- #define DMA_DESC_SIZE		(WORDS_PER_BD(priv) * sizeof(u32))
-@@ -3274,8 +3280,14 @@ static int bcmgenet_dma_teardown(struct bcmgenet_priv *priv)
- 	return ret;
- }
- 
--static void bcmgenet_fini_dma(struct bcmgenet_priv *priv)
-+/* A non NULL keep takes the rings instead of freeing them, so a restart that
-+ * does not resize the buffers can hand them straight back to
-+ * bcmgenet_init_dma().
-+ */
-+static void bcmgenet_fini_dma(struct bcmgenet_priv *priv,
-+			      struct bcmgenet_dma_set *keep)
- {
-+	struct bcmgenet_rx_ring *ring;
- 	struct netdev_queue *txq;
- 	int i;
- 
-@@ -3287,11 +3299,24 @@ static void bcmgenet_fini_dma(struct bcmgenet_priv *priv)
- 		netdev_tx_reset_queue(txq);
- 	}
- 
--	bcmgenet_free_rx_buffers(priv);
--	bcmgenet_destroy_rx_page_pools(priv);
--	kfree(priv->rx_cbs);
-+	if (keep) {
-+		memset(keep, 0, sizeof(*keep));
-+		keep->rx_cbs = priv->rx_cbs;
-+		keep->tx_cbs = priv->tx_cbs;
-+
-+		for (i = 0; i <= priv->hw_params->rx_queues; i++) {
-+			ring = &priv->rx_rings[i];
-+			keep->page_pool[i] = ring->page_pool;
-+			ring->page_pool = NULL;
-+		}
-+	} else {
-+		bcmgenet_free_rx_buffers(priv);
-+		bcmgenet_destroy_rx_page_pools(priv);
-+		kfree(priv->rx_cbs);
-+		kfree(priv->tx_cbs);
-+	}
-+
- 	priv->rx_cbs = NULL;
--	kfree(priv->tx_cbs);
- 	priv->tx_cbs = NULL;
- }
- 
-@@ -3691,7 +3716,7 @@ static int bcmgenet_open(struct net_device *dev)
- 	free_irq(priv->irq0, priv);
- err_fini_dma:
- 	bcmgenet_dma_teardown(priv);
--	bcmgenet_fini_dma(priv);
-+	bcmgenet_fini_dma(priv, NULL);
- err_clk_disable:
- 	if (priv->internal_phy)
- 		bcmgenet_power_down(priv, GENET_POWER_PASSIVE);
-@@ -3699,7 +3724,8 @@ static int bcmgenet_open(struct net_device *dev)
- 	return ret;
- }
- 
--static void bcmgenet_netif_stop(struct net_device *dev, bool stop_phy)
-+static void bcmgenet_netif_stop(struct net_device *dev, bool stop_phy,
-+				struct bcmgenet_dma_set *keep)
- {
- 	struct bcmgenet_priv *priv = netdev_priv(dev);
- 
-@@ -3729,7 +3755,7 @@ static void bcmgenet_netif_stop(struct net_device *dev, bool stop_phy)
- 
- 	/* tx reclaim */
- 	bcmgenet_tx_reclaim_all(dev);
--	bcmgenet_fini_dma(priv);
-+	bcmgenet_fini_dma(priv, keep);
- }
- 
- static int bcmgenet_close(struct net_device *dev)
-@@ -3741,7 +3767,7 @@ static int bcmgenet_close(struct net_device *dev)
- 
- 	/* A failed resume has torn the datapath down already */
- 	if (priv->tx_cbs)
--		bcmgenet_netif_stop(dev, false);
-+		bcmgenet_netif_stop(dev, false, NULL);
- 
- 	/* Really kill the PHY state machine and disconnect from it */
- 	phy_disconnect(dev->phydev);
-@@ -3992,6 +4018,97 @@ static int bcmgenet_change_carrier(struct net_device *dev, bool new_carrier)
+@@ -2433,6 +2430,52 @@ static int bcmgenet_rx_refill(struct bcmgenet_rx_ring *ring,
  	return 0;
  }
  
-+static int bcmgenet_change_mtu(struct net_device *dev, int new_mtu)
++/* The rest of the frame carries no SOP. Drop it and do not count it again
++ * until the next SOP, unless this descriptor already ended the frame.
++ */
++static void bcmgenet_discard_frags(struct bcmgenet_rx_ring *ring, bool eop)
 +{
-+	unsigned int buf_len = bcmgenet_rx_buf_len(new_mtu);
-+	struct bcmgenet_priv *priv = netdev_priv(dev);
-+	unsigned int old_mtu = dev->mtu;
-+	struct bcmgenet_dma_set set;
-+	bool reuse;
-+	int ret;
++	ring->frag_drop = !eop;
 +
-+	/* Nothing to reprogram while down, the next open does it */
-+	if (!netif_running(dev)) {
-+		WRITE_ONCE(dev->mtu, new_mtu);
-+		priv->rx_buf_len = buf_len;
-+		return 0;
-+	}
++	if (!ring->frag_head)
++		return;
 +
-+	/* Below ETH_DATA_LEN everything is floored, so there is nothing to
-+	 * reprogram and rx_buf_len stays as the receive path reads it.
-+	 */
-+	if (max_t(unsigned int, old_mtu, ETH_DATA_LEN) ==
-+	    max_t(unsigned int, new_mtu, ETH_DATA_LEN)) {
-+		WRITE_ONCE(dev->mtu, new_mtu);
-+		return 0;
-+	}
-+
-+	/* The threshold is quantised, so a band of MTUs shares one buffer
-+	 * length and the running rings can serve the new MTU as they are.
-+	 */
-+	reuse = buf_len == priv->rx_buf_len;
-+	if (!reuse) {
-+		ret = bcmgenet_alloc_dma(priv, buf_len, &set);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	/* The watchdog trips on an idle queue once the rings are gone */
-+	netif_device_detach(dev);
-+
-+	/* The PHY stays up, hold its lock. A link event would otherwise take
-+	 * the MAC out of reset and enable it mid rewrite.
-+	 */
-+	mutex_lock(&dev->phydev->lock);
-+	bcmgenet_netif_stop(dev, false, reuse ? &set : NULL);
-+
-+	WRITE_ONCE(dev->mtu, new_mtu);
-+	priv->rx_buf_len = buf_len;
-+	bcmgenet_set_mtu_regs(priv, new_mtu);
-+
-+	ret = bcmgenet_init_dma(priv, true, &set);
-+	if (ret) {
-+		/* The datapath is gone, do not leave the interface up */
-+		netdev_err(dev, "failed to initialize DMA, closing\n");
-+		WRITE_ONCE(dev->mtu, old_mtu);
-+		priv->rx_buf_len = bcmgenet_rx_buf_len(old_mtu);
-+		mutex_unlock(&dev->phydev->lock);
-+		/* bcmgenet_close() attaches the device again */
-+		netif_close(dev);
-+		return ret;
-+	}
-+
-+	bcmgenet_hfb_restore(priv);
-+	bcmgenet_netif_start(dev, false);
-+
-+	/* bcmgenet_netif_start() only restores the link interrupt */
-+	if (bcmgenet_has_mdio_intr(priv))
-+		bcmgenet_intrl2_0_writel(priv, UMAC_IRQ_MDIO_EVENT,
-+					 INTRL2_CPU_MASK_CLEAR);
-+
-+	mutex_unlock(&dev->phydev->lock);
-+
-+	/* Interrupts were off, so a latched link event is lost. Internal PHYs
-+	 * on v1-v4 are not polled either.
-+	 */
-+	phy_mac_interrupt(dev->phydev);
-+
-+	/* An energy detect event cancelled with the work is still latched */
-+	if (READ_ONCE(priv->irq0_stat))
-+		schedule_work(&priv->bcmgenet_irq_work);
-+
-+	netif_device_attach(dev);
-+
-+	/* Filter updates that came in while the device was detached got
-+	 * dropped. An IPv6 join does not hold RTNL.
-+	 */
-+	netif_addr_lock_bh(dev);
-+	bcmgenet_set_rx_mode(dev);
-+	netif_addr_unlock_bh(dev);
-+
-+	return 0;
++	dev_kfree_skb_any(ring->frag_head);
++	ring->frag_head = NULL;
 +}
 +
- static const struct net_device_ops bcmgenet_netdev_ops = {
- 	.ndo_open		= bcmgenet_open,
- 	.ndo_stop		= bcmgenet_close,
-@@ -4003,6 +4120,7 @@ static const struct net_device_ops bcmgenet_netdev_ops = {
- 	.ndo_set_features	= bcmgenet_set_features,
- 	.ndo_get_stats64	= bcmgenet_get_stats64,
- 	.ndo_change_carrier	= bcmgenet_change_carrier,
-+	.ndo_change_mtu		= bcmgenet_change_mtu,
- };
++/* A frame longer than the threshold arrives in several descriptors, each with
++ * its own status block. Returns the frame once EOP is in. NULL means either
++ * more descriptors are coming or the frame is gone.
++ */
++static struct sk_buff *bcmgenet_add_frag(struct bcmgenet_rx_ring *ring,
++					 struct page *page,
++					 unsigned int offset,
++					 unsigned int size,
++					 unsigned int dma_flag,
++					 unsigned int len)
++{
++	struct sk_buff *head = ring->frag_head;
++
++	if (unlikely(skb_shinfo(head)->nr_frags >= MAX_SKB_FRAGS)) {
++		BCMGENET_STATS64_INC((&ring->stats64), fragmented_errors);
++		bcmgenet_discard_frags(ring, dma_flag & DMA_EOP);
++		page_pool_put_full_page(ring->page_pool, page, true);
++		return NULL;
++	}
++
++	skb_add_rx_frag(head, skb_shinfo(head)->nr_frags, page,
++			offset + sizeof(struct status_64),
++			len - sizeof(struct status_64), size);
++
++	if (!(dma_flag & DMA_EOP))
++		return NULL;
++
++	ring->frag_head = NULL;
++
++	return head;
++}
++
+ /* bcmgenet_desc_rx - descriptor based rx process.
+  * this could be called from bottom half, or from NAPI polling method.
+  */
+@@ -2450,6 +2493,7 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+ 	unsigned int rxpktprocessed = 0, rxpkttoprocess;
+ 	unsigned int bytes_processed = 0;
+ 	unsigned int p_index, mask;
++	unsigned int rxframes = 0;
+ 	unsigned int discards;
  
- /* GENET hardware parameters/characteristics */
-@@ -4356,8 +4474,17 @@ static int bcmgenet_probe(struct platform_device *pdev)
- 	/* Mii wait queue */
- 	init_waitqueue_head(&priv->wq);
- 	bcmgenet_hfb_init(priv);
-+
- 	priv->rx_buf_len = bcmgenet_rx_buf_len(dev->mtu);
- 	priv->tx_thld_len = bcmgenet_tx_pkt_rdy_thld(dev->mtu) * ENET_THLD_UNIT;
-+
-+	/* Only v5 is known to size the TBUF for a long frame and to carry the
-+	 * full length in a transmit descriptor, the older parts stay at the
-+	 * default MTU
-+	 */
-+	if (GENET_IS_V5(priv))
-+		dev->max_mtu = ENET_MAX_MTU;
-+
- 	INIT_WORK(&priv->bcmgenet_irq_work, bcmgenet_irq_task);
+ 	/* Clear status before servicing to reduce spurious interrupts */
+@@ -2497,6 +2541,7 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
  
- 	priv->clk_wol = devm_clk_get_optional(&priv->pdev->dev, "enet-wol");
-@@ -4547,7 +4674,7 @@ static int bcmgenet_resume(struct device *d)
- 		umac_enable_set(priv, CMD_RX_EN | CMD_TX_EN, false);
- 		bcmgenet_rdma_disable(priv);
- 		bcmgenet_intr_disable(priv);
--		bcmgenet_fini_dma(priv);
-+		bcmgenet_fini_dma(priv, NULL);
- 		if (phy_is_started(dev->phydev) ||
- 		    dev->phydev->state == PHY_ERROR)
- 			phy_stop(dev->phydev);
-@@ -4659,7 +4786,7 @@ static int bcmgenet_suspend(struct device *d)
- 		bcmgenet_fini_tx_napi(priv);
- 	} else {
- 		/* Teardown the interface */
--		bcmgenet_netif_stop(dev, true);
-+		bcmgenet_netif_stop(dev, true, NULL);
+ 		if (bcmgenet_rx_refill(ring, cb)) {
+ 			BCMGENET_STATS64_INC(stats, dropped);
++			bcmgenet_discard_frags(ring, false);
+ 			goto next;
+ 		}
+ 
+@@ -2521,24 +2566,43 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+ 			  __func__, p_index, ring->c_index,
+ 			  ring->read_ptr, dma_length_status);
+ 
+-		/* Only the first descriptor carries the alignment pad */
+-		min_len = dma_flag & DMA_SOP ? GENET_RSB_PAD
+-					     : sizeof(struct status_64);
++		/* Only the first descriptor carries the alignment pad. A head
++		 * with more to come needs the Ethernet header in it, a
++		 * continuation needs at least one payload byte.
++		 */
++		if (dma_flag & DMA_SOP) {
++			min_len = GENET_RSB_PAD;
++			if (!(dma_flag & DMA_EOP))
++				min_len += ETH_HLEN;
++		} else {
++			min_len = sizeof(struct status_64) + 1;
++		}
+ 
+ 		/* Reject lengths that would underflow the SKB build path. */
+ 		if (unlikely(len > priv->rx_buf_len || len < min_len)) {
+ 			netif_err(priv, rx_status, dev,
+ 				  "invalid packet length %d\n", len);
+ 			BCMGENET_STATS64_INC(stats, length_errors);
++			if ((dma_flag & DMA_SOP) && ring->frag_head)
++				BCMGENET_STATS64_INC(stats, fragmented_errors);
++			bcmgenet_discard_frags(ring, dma_flag & DMA_EOP);
+ 			page_pool_put_full_page(ring->page_pool, rx_page,
+ 						true);
+ 			goto next;
+ 		}
+ 
+-		if (unlikely(!(dma_flag & DMA_EOP) || !(dma_flag & DMA_SOP))) {
+-			netif_err(priv, rx_status, dev,
+-				  "dropping fragmented packet!\n");
+-			BCMGENET_STATS64_INC(stats, fragmented_errors);
++		/* A new SOP picks up again after an incomplete frame */
++		if (dma_flag & DMA_SOP) {
++			if (ring->frag_head) {
++				BCMGENET_STATS64_INC(stats, fragmented_errors);
++				bcmgenet_discard_frags(ring, false);
++			}
++			ring->frag_drop = false;
++		} else if (unlikely(!ring->frag_head)) {
++			/* Rest of a dropped frame, or no SOP seen yet */
++			if (!ring->frag_drop)
++				BCMGENET_STATS64_INC(stats, fragmented_errors);
++			ring->frag_drop = !(dma_flag & DMA_EOP);
+ 			page_pool_put_full_page(ring->page_pool, rx_page,
+ 						true);
+ 			goto next;
+@@ -2568,17 +2632,27 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+ 						DMA_RX_RXER)) == DMA_RX_RXER)
+ 				u64_stats_inc(&stats->errors);
+ 			u64_stats_update_end(&stats->syncp);
++			bcmgenet_discard_frags(ring, dma_flag & DMA_EOP);
+ 			page_pool_put_full_page(ring->page_pool, rx_page,
+ 						true);
+ 			goto next;
+ 		} /* error packet */
+ 
++		if (!(dma_flag & DMA_SOP)) {
++			skb = bcmgenet_add_frag(ring, rx_page, rx_offset,
++						rx_size, dma_flag, len);
++			if (!skb)
++				goto next;
++			goto deliver;
++		}
++
+ 		/* Build SKB from the page - data starts at hard_start,
+ 		 * frame begins after RSB(64) + pad(2) = 66 bytes.
+ 		 */
+ 		skb = napi_build_skb(hard_start, rx_size);
+ 		if (unlikely(!skb)) {
+ 			BCMGENET_STATS64_INC(stats, dropped);
++			bcmgenet_discard_frags(ring, dma_flag & DMA_EOP);
+ 			page_pool_put_full_page(ring->page_pool, rx_page,
+ 						true);
+ 			goto next;
+@@ -2590,17 +2664,26 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+ 		skb_reserve(skb, GENET_RSB_PAD);
+ 		__skb_put(skb, len - GENET_RSB_PAD);
+ 
+-		if (priv->crc_fwd_en) {
+-			skb_trim(skb, skb->len - ETH_FCS_LEN);
++		if (unlikely(!(dma_flag & DMA_EOP))) {
++			ring->frag_head = skb;
++			goto next;
++		}
++
++deliver:
++		/* The FCS trim may free the page with the last status block */
++		rx_csum = (__force __be16)(status->rx_csum & 0xffff);
++
++		if (priv->crc_fwd_en &&
++		    unlikely(pskb_trim(skb, skb->len - ETH_FCS_LEN))) {
++			BCMGENET_STATS64_INC(stats, dropped);
++			dev_kfree_skb_any(skb);
++			goto next;
+ 		}
+ 
+ 		/* Set up checksum offload */
+-		if (dev->features & NETIF_F_RXCSUM) {
+-			rx_csum = (__force __be16)(status->rx_csum & 0xffff);
+-			if (rx_csum) {
+-				skb->csum = (__force __wsum)ntohs(rx_csum);
+-				skb->ip_summed = CHECKSUM_COMPLETE;
+-			}
++		if ((dev->features & NETIF_F_RXCSUM) && rx_csum) {
++			skb->csum = (__force __wsum)ntohs(rx_csum);
++			skb->ip_summed = CHECKSUM_COMPLETE;
+ 		}
+ 
+ 		len = skb->len;
+@@ -2608,6 +2691,7 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+ 
+ 		/*Finish setting up the received SKB and send it to the kernel*/
+ 		skb->protocol = eth_type_trans(skb, priv->dev);
++		rxframes++;
+ 
+ 		u64_stats_update_begin(&stats->syncp);
+ 		u64_stats_inc(&stats->packets);
+@@ -2634,7 +2718,8 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
  	}
  
- 	return 0;
+ 	ring->dim.bytes += bytes_processed;
+-	ring->dim.packets += rxpktprocessed;
++	/* A long frame spans several descriptors but is one packet */
++	ring->dim.packets += rxframes;
+ 
+ 	return rxpktprocessed;
+ }
+@@ -2702,6 +2787,8 @@ static void bcmgenet_free_rx_buffers(struct bcmgenet_priv *priv)
+ 			cb = ring->cbs + i;
+ 			bcmgenet_free_rx_cb(cb, ring->page_pool);
+ 		}
++		/* A partial frame still holds pages of this pool */
++		bcmgenet_discard_frags(ring, true);
+ 	}
+ }
+ 
+@@ -2772,7 +2859,9 @@ static void bcmgenet_link_intr_enable(struct bcmgenet_priv *priv)
+ }
+ 
+ /* Receive threshold in register units. Covers the alignment bytes and the
+- * frame, but not the status block, which the hardware adds on top.
++ * frame, but not the status block, which the hardware adds on top. The
++ * usable maximum is whichever of register and page is smaller. A longer
++ * frame arrives in several descriptors.
+  */
+ static unsigned int bcmgenet_pkt_rdy_thld(unsigned int mtu)
+ {
+@@ -3306,6 +3395,8 @@ static void bcmgenet_fini_dma(struct bcmgenet_priv *priv,
+ 
+ 		for (i = 0; i <= priv->hw_params->rx_queues; i++) {
+ 			ring = &priv->rx_rings[i];
++			/* A partial frame holds pages the ring keeps */
++			bcmgenet_discard_frags(ring, true);
+ 			keep->page_pool[i] = ring->page_pool;
+ 			ring->page_pool = NULL;
+ 		}
+diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.h b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
+index 73ea2434ebee..18bc7ae7163d 100644
+--- a/drivers/net/ethernet/broadcom/genet/bcmgenet.h
++++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
+@@ -446,7 +446,7 @@ struct bcmgenet_rx_stats64 {
+ #define DMA_RATE_ADJ_MASK		0xFF
+ 
+ /* Tx/Rx Dma Descriptor common bits*/
+-#define DMA_BUFLENGTH_MASK		0x0fff
++#define DMA_BUFLENGTH_MASK		0x0fff	/* RX status word only */
+ #define DMA_BUFLENGTH_SHIFT		16
+ #define DMA_OWN				0x8000
+ #define DMA_EOP				0x4000
+@@ -598,6 +598,8 @@ struct bcmgenet_rx_ring {
+ 	unsigned int	cb_ptr;		/* Rx ring initial CB ptr */
+ 	unsigned int	end_ptr;	/* Rx ring end CB ptr */
+ 	unsigned int	old_discards;
++	struct sk_buff	*frag_head;	/* frame being reassembled */
++	bool		frag_drop;	/* discarding until the next SOP */
+ 	struct bcmgenet_net_dim dim;
+ 	u32		rx_max_coalesced_frames;
+ 	u32		rx_coalesce_usecs;
 
 -- 
 2.53.0
