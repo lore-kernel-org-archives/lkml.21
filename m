@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483126;
-	b=Lv2rRLyPpKDTewuWf0bOpmT+NveWwkcBzA3yc/6gQAcbszE/y7IlPlos0bzpt1NkE6gz
-	 XE494U78yoys1tmPKWr2LVPtZ+dBaFkjlV7TedKZ7ndDgD8jnCN0AMWJLOUaKEdLhyNRR
-	 Csn+WvcPi3sN1FrJHnkHVheRlY5Mno/ZQXEvYBK9AcftLO5OZfbfQynC5qSt129/C1SHs
-	 sCORAwPHs4q7P92lHymqVmqT4FeYnlZ94kcEeOIagA/5eqdc1wmAx58AUDLzWy4sSQUEN
-	 WstCSehguFZtKhZ5uNf6yqp3S6+vHL4skpor4vcv6eb3JeGbkmr8dXsGuZ9/+LE8+wQ==
+	t=1796483200;
+	b=vC+kALru6+CASvVRjTHbhnM7770zdn0/0lvLwWPAWsPjq5H4J+nxCMPNrL1ZhjLhAoJn
+	 s6MvDqLIdbRlf/32ZLqlO4KrnfMRau2FCdnikp82OSmiiwnztDBWXzALDKUcp3VZdUe6O
+	 7WwlPtKcuHAzVE41DZjV1As3kuwqXbmNL1LMRzl/0Wpaactu9D7AMPZC7eqXEjoMigNkr
+	 efzBDVVy6YW7kMPbI6+ECPjz++CahIhH80vDq6VWpLxfsafXKldVyyiZr38sv5zfj8Ogh
+	 YM1ic+1IoUOJoU/IXyBr5duI+XR2cJPfYV2i+3SAs7xAMHSX4p3LWpQ0yskwgOr6cOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483200;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=9y9EnPEW+V+YwcAD7FSmxmd+kKym2UX2fJQsmoZrlrE=;
-	b=DUn+P7VIoVfh2w4tcInmRSe79rYr/LXuxcb2RNsnb1XgiQTgOfltQ4LcTrC7V2zifkKg
-	 PavqSVntM4QjdSADJonNz5ey4upZMxvZzDa3b/ptmnrxlIPt/1/HVpr7plLW8ePyybOwJ
-	 r3an8lwvAw7cYs3qk0iCxnbUxcBZixF2z2A4GeFSJeFYy63mxQ5JnyFg4A697XQJFmJG8
-	 /sJV02svTYZce9oJltlX/kTf+XtSWnLBZ6GRLvCXVuQottm9ospVnBski0bXHs8cu2zON
-	 BTWKHnVj4XmyVljrdS25uX5z+UK01lcOkOlVpa0dpWJPAjctUE5u5u51jVp3aBqOtBg==
+	bh=7HRDN9bnw+2+0DkRSZ+CwI2VZp1pjMx1A5OrqEHSmI4=;
+	b=hOHLFIS8RaNx2YQ5vcBNpCp6s3NuwGhvpNyzaOMKwI+XVFx68x1fMjGMWXMjFc0YGCHc
+	 yfPzwenUGV1sKkurxuY9DueofFI7wEfFi01sm3CCuZ3j4QHOqIpKaf2gGx92MHLEHuNEK
+	 88zIVMLRLR4WG8/Ln2nDPpramltXODxKvF61/GY3UKe0XsgY4P2ykfhyEz5YYvws4zTXh
+	 Hn3DISGbx8L/K7WOUfLkZYB0x/IXNsBt7qwMshGPP2wRLBOdGHqRPPW+micW+fxuckA3H
+	 iOZSWkrpBp3Q769kbSPKa2t0g6AdhOtD5Q2fkkFAzWF1tAI+m+36oDbeHlL+E1ulgzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOL6xNpG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPpTA+Pl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536AA606A322;
-	Sat,  5 Dec 2026 15:05:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFEBB606A322;
+	Sat,  5 Dec 2026 15:06:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOL6xNpG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 000B01F00936;
-	Sat,  5 Dec 2026 15:05:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPpTA+Pl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72591F0092B;
+	Sat,  5 Dec 2026 15:06:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796483126;
-	bh=9y9EnPEW+V+YwcAD7FSmxmd+kKym2UX2fJQsmoZrlrE=;
+	s=k20260515; t=1796483199;
+	bh=7HRDN9bnw+2+0DkRSZ+CwI2VZp1pjMx1A5OrqEHSmI4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=aOL6xNpGaOmkVzzW/WeZ8FhlEojmzksXGrcIaWqkDdwOzKpL1SeHKyuDpPSvzLYkM
-	 DzbXEyrB7VAJ9bo9TK6rdpjKZuiDS9l+rUzOxGQsYi5szNMZywIB+ONUTlcWh5lBRY
-	 1HK6pfR2dYeEwRGjq++D7Yf7nI3gTHMdX9OvvcIbIx/uw3XBw9acq4FRAPlAf2j5xx
-	 ESSBwq0u2wcYEK/BzM5s7b299QIEwv7nX6qoWgDEVqrkJ73A0xNXV2AkzClEih7CCf
-	 KSATkhTzYyN1DAF6uDTrLEmmqpLVpWTd1QFko7lH/FDqsAz53K7DELQTB7l11oBP19
-	 p0cArUygNhX5A==
-Message-ID: <c5dd12d9-6716-4dc7-8293-0635cced965b@kernel.org>
-Date: Sat, 5 Dec 2026 16:05:03 +0100
+	b=ZPpTA+Pl6K73AGp6RiB4V0u0+CpDwseD6SnIH/OdtZugt5EVJP71/5HnVV7KDUNxC
+	 Fw/g0EG3rn0UIr4FSicu/EaGd3XuJvvDuAc7+1V8SrdWRRAnDzyCwyDzG/gMPCPAZ4
+	 crM1jno3Q8b4iOZ5Jzp77y86c5W33cjhE5GwjMbVM/KASLpQtPRd7kTj9UEpOWDGTy
+	 hzbq0g3qPzOGshFcq1hcqOXod2GnsDHkZ6rHIF3RYoRImdah48NLM8hElzdu5LKPJq
+	 Bn6ftfVIjvUK4hUYNCutaif0LgSCUH+X4DHtjJHOG35jbzJEA25IprT/XKfDl6k1+C
+	 2wJrHcLvzPy4Q==
+Message-ID: <8105d2d6-df33-4e93-b882-2b6ce210d678@kernel.org>
+Date: Sat, 5 Dec 2026 16:06:24 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,16 +54,15 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2] arm64: dts: qcom: eliza-mtp: Add WCD9390 USB-SS mux
  for DP alt mode
-To: Bjorn Andersson <andersson@kernel.org>,
+To: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>,
- Mahadevan P <mahadevan.p@oss.qualcomm.com>,
- Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
+ Mahadevan P <mahadevan.p@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>
 References: <20261112-eliza-wcd-mux-fix-v2-1-ce7eedf47bb3@oss.qualcomm.com>
- <179642032030.1328189.15721121593787256355.b4-ty@b4>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -109,41 +108,31 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <179642032030.1328189.15721121593787256355.b4-ty@b4>
+In-Reply-To: <20261112-eliza-wcd-mux-fix-v2-1-ce7eedf47bb3@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 04/12/2026 22:39, Bjorn Andersson wrote:
+On 12/11/2026 11:18, Balaji Kalkonda wrote:
+> The WCD9390 USB-SS mux routes the AUX/SBU lines between the USB-C
+> connector and the DP PHY, but eliza-mtp lacks the devicetree node for
+> it. Without a physical path for AUX, every DPCD probe times out and
+> the display never comes up:
 > 
-> On Thu, 12 Nov 2026 15:48:21 +0530, Balaji Kalkonda wrote:
->> The WCD9390 USB-SS mux routes the AUX/SBU lines between the USB-C
->> connector and the DP PHY, but eliza-mtp lacks the devicetree node for
->> it. Without a physical path for AUX, every DPCD probe times out and
->> the display never comes up:
->>
->>   msm_dpu ae01000.display-controller: [drm:drm_dp_dpcd_probe [drm_display_helper]] dpu_dp_aux: 0x00102 AUX -> (ret=-110)
->>   msm_dpu ae01000.display-controller: [drm:msm_dp_bridge_hpd_notify [msm]] type=10 link hpd_link_status=0x0, status=2
->>   [drm:msm_dp_bridge_detect [msm]] failed to read caps
->>   [drm:msm_dp_bridge_detect [msm]] aux not connected
->>
->> [...]
+>   msm_dpu ae01000.display-controller: [drm:drm_dp_dpcd_probe [drm_display_helper]] dpu_dp_aux: 0x00102 AUX -> (ret=-110)
+>   msm_dpu ae01000.display-controller: [drm:msm_dp_bridge_hpd_notify [msm]] type=10 link hpd_link_status=0x0, status=2
+>   [drm:msm_dp_bridge_detect [msm]] failed to read caps
+>   [drm:msm_dp_bridge_detect [msm]] aux not connected
 > 
-> Applied, thanks!
+> Add the wcd_usbss typec-mux node on i2c3, along with its supply and
+> reset line, and wire its SBU endpoint to a new port on the pmic-glink
+> connector. This gives the AUX/SBU signals a physical path from the
+> USB-C connector through the mux to the DP PHY.
 > 
-> [1/1] arm64: dts: qcom: eliza-mtp: Add WCD9390 USB-SS mux for DP alt mode
->       commit: a9e0b6d124247f3096696d79ecd3a4ed09c39068
-> 
+> Fixes: 193fd5f1aadf ("arm64: dts: qcom: eliza-mtp: Enable DisplayPort on USB")
+> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 
-Not a fix. It was a missing feature waiting for other dependencies. Well
-known and published in Qualcomm HWE branch already, which author
-completely ignored.
-
-Getting patches merged to qcom-soc takes time, so several are waiting to
-be respun or just sent. This was ready 3 months ago and author just
-ignored it.
-https://github.com/qualcomm-linux/kernel-topics/commit/a3f7a3e4550ef4ba6205ba943627ef57eedfe956
-
-Something which waits for dependencies for 3 months is not a fix.
+v1 which was reviewed DID NOT have a Fixes tag. Why did you add it after
+review?
 
 Best regards,
 Krzysztof
