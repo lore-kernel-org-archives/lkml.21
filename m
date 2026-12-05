@@ -1,80 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.11.79.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796511221;
-	b=oSD8ynFHzuyQRoa82pxYwcrisoDyQtpqb2CpTwL6QhcBYZMe0r0A4n3xBMDVKsPkhoUZ
-	 mdd88db2lJIzUTUsgQB0dRVcFTF8rsEzqyFYGd9vPvQvcmXY9fSwqQzvTlSbN/bzkSetZ
-	 /Iwwn95tmlq8mjz/UShLFWS+SbV71P25oSD6MPcxt7sy/38BLHlRF4FEl6x1uehw4LixV
-	 05jYCbVtKjms68nzXjWf1r7sM3mBkRzCcgQWvSDKOSykF3/jbundwudfAv25uVBY+DwSY
-	 AtXgvMS7xnQtXDPr4gcbAmSZjBWKHVVg4HcVGsSMsWA4oKLBuhrNvtAHNi7L3rH82oQ==
+	t=1796511433;
+	b=Br+auVTjedZVdXqnI9xJCh5A1lVVxy4ev8hPW6EQv2Yi5tV/B8s1F3J/zO/9FTQJpYyH
+	 Pz4mZkwpcf++waq3pPKxV1+JZeHdueIk48gflF3YDbIyEHxS7Wm1AaOXD/aGrnbTAm24T
+	 jNAGeQL4w2hq/0KzXIoJ5vm6lMAuw1zMVXY/JiHht/aoKhW+OGD1PlwU4eG0fwedPlSy3
+	 wx6CajQnMz+6xJY0f+sSH/i9PrbBHvv4MPX5R9ZTnpgUvbUZ5gmR9DKOpzkoNwyBny+Qq
+	 F358z7VcfTG8XH7HmYhB+U4invyXfY4Nd+Epfzgrn3iaPGUN+9AqmJPCBLWAApQkEzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796511221;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer-Info:Subject:
-	 From:To:Cc:Date:Received:Message-ID:X-MailerSend-RecipientID:
-	 Feedback-ID:X-MailerSend-MessageID:In-Reply-To:References:Reply-To:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OB9Zm28BTwYIaQSsGGmc9ugCM75XWsn8YyMfqSY6GoA=;
-	b=Cil3dpH5mKJ4xQrInxelOaF6Is0fpHW+xp7ihBR4dKImO90J5JlnOU4TWHM1fs46CYrW
-	 fUhENqqk90OmhcmQrLanrANa9FvzPZ8dUKJEaUJyPeh1i0H8AjZMhSniRNyrgV7Je054O
-	 UO8wJTQZaza3AUIN4WDMecy0FRIEJAibuivY2GKALGxFV0/GZQWHbq2cgXnzhJTbW+3z3
-	 oz2jrAlU3nUrKXMw1ciAOMv4CbVLvFztixopxrKO6hd0pw7wvTfrBTUeZgPwZW4DhM3S4
-	 ud5ASCbruUqWWFf9JrDzSYlrrd9cM90RqjglYvTVnZcKQ9OXTL6GGP+vI+Y5zpzhAow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511433;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=qv33qNy7jKKH/DmPTnJCz2PWUWK4eBfASLr68IJTlIo=;
+	b=Yxln16Nq2GE3I63WPjic+cqaEx0AqGShzckbybDB6ImUxid9YY47IXBthucDe0RBP9fu
+	 QMZcYn9PqGjJHA8xZkKupyEu7FKPbJa2LR7Cxo9siZxPQpks/3viwyAbnXUYPBe9keop3
+	 9kUM2JQmW5w4KSCOBFniVo8Y4kI8eZlV+xBP60As4YwldymmWStdXSaP3SCkUnsAseYpd
+	 yk5kIBfB0GTO+UO8bIRxRfjjmkaVJjh02IpO5zWlvlj+QvMmh9o4yjdA4How1xxJ+D5ju
+	 h6Zdoz/ZsZFBzvBH13g6p4Z/2PorxRXeZ3xVJvHw+df+uLMBMWBcikjmd1tEn8wL/Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hatchling.org;
-	spf=pass smtp.mailfrom=mta.hatchling.org;
-	dkim=pass header.d=hatchling.org header.i=@hatchling.org header.a=rsa-sha256 header.s=mlsend2 header.b=hRXGAASP;
-	dkim=pass header.d=mailersend.net header.i=@mailersend.net header.a=rsa-sha256 header.s=ms1 header.b=gHGnE2Fn;
-	arc=none smtp.remote-ip=212.11.79.130
-Received: from mail130.mailersend.net (mail130.mailersend.net [212.11.79.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCwlg+pi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93083606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93083606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hatchling.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mta.hatchling.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2D9606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hatchling.org header.i=@hatchling.org header.a=rsa-sha256 header.s=mlsend2 header.b=hRXGAASP;
-	dkim=pass (2048-bit key, unprotected) header.d=mailersend.net header.i=@mailersend.net header.a=rsa-sha256 header.s=ms1 header.b=gHGnE2Fn
-DKIM-Signature: a=rsa-sha256; bh=OB9Zm28BTwYIaQSsGGmc9ugCM75XWsn8YyMfqSY6GoA=;
- c=relaxed/relaxed; d=hatchling.org;
- h=DKIM-Signature:X-Mailer-Info:Subject:From:To:Cc:Date:Received:Message-ID:X-MailerSend-RecipientID:Feedback-ID:X-MailerSend-MessageID:In-Reply-To:References:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
- s=mlsend2; t=1796511215; v=1;
- b=hRXGAASPLXWFhf2Np7qPCa178DM/hcwMSsXovWqir7D6Eu4lnOzGrwvm+cMz+3rJgpU75Z9B
- HFefYGltHLeXC8foVkMl1Uhmk+e/XJ52zELUxJNpRq+I+Lq/v+IexAlsEciF4Wm5/nNDGiprdUd
- 7v0kC158+qsdycT9QYiUYRe8=
-DKIM-Signature: a=rsa-sha256; bh=OB9Zm28BTwYIaQSsGGmc9ugCM75XWsn8YyMfqSY6GoA=;
- c=relaxed/relaxed; d=mailersend.net;
- h=X-Mailer-Info:Subject:From:To:Cc:Date:Received:Message-ID:X-MailerSend-RecipientID:Feedback-ID:X-MailerSend-MessageID:In-Reply-To:References:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
- s=ms1; t=1796511215; v=1;
- b=gHGnE2FnCrQnuene/wP5RhLICrMZtq+fho8B0DxR3ohxAmDbNYwXGb7vrb5U+Dq1o8zlcjjh
- xM4I9Ss1PcLTERgTzyOP5i2RQstypWVrnQqhNt1IJIKiq61EI8BSuSLUet8gu9SW7foAT6t29yw
- A7V+xOQGJOWXjNGFWyMOwjE4p7HwuPnEeuuk/rDi7lqmbkJb9ps74wbEuIogteswV1AYdb3mwiF
- 7cAp3GOOgr4qrURuocm9VqCqtwcB8UQ+VBFb1csjiXxm5D9DqUtK2TOjrA/a/HbasP36Pp41pLG
- Cla794SCmbWfU2FaTH4GgRRs3K9piGKkfDUdj2Oxj5wxg==
-X-Mailer-Info: 10.AZlZWY1xGd.AZlZWY1xGd0MTN5UzN.Abp5Wd41yalJnblxGQ2dWZy5yalJn
- blxmLvJ3Z.gNhJDOmFWM0ATZ2kjMhRzN0M2M5UTY1kzK0MTN5UzN....
-Subject: Re: [regression] WOF compressed files broken in ntfs3 since 7.0-rc1;
- fixes exists, but are ignored
-From: Senjin <senjin@hatchling.org>
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
- Linus Torvalds <torvalds@linux-foundation.org>,
- ntfs3@lists.linux.dev,
- linux-kernel@vger.kernel.org,
- Marcin Mennemann <marcin@mennemann.net>,
- linux-fsdevel@vger.kernel.org,
- regressions@lists.linux.dev,
- Christian Brauner <brauner@kernel.org>
-Date: 05 Dec 2026 22:53:35 -0000
-Received: from 10.8.6.187 by 10.132.0.99 with http; 05 Dec 2026 22:53:35 +0000
-Message-ID: <6b1495ef6ecd30f524d6bfe5@mailersend.net>
-X-MailerSend-RecipientID: 6b1495ef6ecd30f524d6bfe5;6a28fa140e692a474c395a59;r9084zv9678gw63d
-Feedback-ID: r9084zv9678gw63d:MailerSend
-X-MailerSend-MessageID: 6b1495efb64cfe4a8189b502
-In-Reply-To: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
-References: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
-Reply-To: senjin@hatchling.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCwlg+pi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5081F00A07;
+	Sat,  5 Dec 2026 22:57:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796511433;
+	bh=qv33qNy7jKKH/DmPTnJCz2PWUWK4eBfASLr68IJTlIo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iCwlg+pijuiin4gEq32qA4hOI/GbkFPeHZ1Y5QB3G5QUVTkNVYbekWygpvVnF38ej
+	 7sny+uQORgfBQyEd16vdmBnoHBJMerwTajDGce4ENWjGJaR8LMOrJNGemgj/iLcmXK
+	 SKXwiiTi9KQk2vWSrRl7BQZZUFN6fAXfl5GntSHJJzmT/09IyaxgHXC3hb0Kn4tFlI
+	 +G20/TxLJPPzNZ0HMcsJT4i3X5z1bfyMoSbU3Y4/fajg/EFoNswaudI4qKNLtvULPQ
+	 Wv7x8LY5pVqQkc8iaU3HC4TZuh2TgCQWJCyXX7WKHhrmYZT4rGokJ/4bPiepVg8JUO
+	 P69hkrUhAEjrw==
+Date: Sat, 5 Dec 2026 23:57:06 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
+	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>,
+	Hongbo Li <hongbohbli@tencent.com>,
+	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
+Subject: Re: [PATCH] erofs: keep the current mount options on remount
+Message-ID: <axSWwg7k4zRkRgTT@MacBookPro.fritz.box>
+Mail-Followup-To: Yifan Feng <evanfengff@gmail.com>,
+	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
+	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>,
+	Hongbo Li <hongbohbli@tencent.com>,
+	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
+References: <20261205023557.74104-1-evanfengff@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,30 +68,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261205023557.74104-1-evanfengff@gmail.com>
 
-(Resending as plain text, my first reply was rejected by the lists
-for containing HTML. Sorry for the duplicate.)
+On Fri, Dec 04, 2026 at 06:35:57PM -0800, Yifan Feng wrote:
+> erofs_init_fs_context() fills every new context with the default
+> options, and erofs_fc_reconfigure() installs them as they are.  So a
+> remount that does not repeat nouser_xattr, noacl, cache_strategy= and
+> the other options kept in struct erofs_mount_opts resets them, and the
+> user xattrs that nouser_xattr hid can be read again:
+> 
+>   # mount -t erofs -o nouser_xattr,cache_strategy=disabled /dev/vda /mnt
+>   # findmnt -no OPTIONS /mnt
+>   ro,relatime,nouser_xattr,acl,cache_strategy=disabled
+>   # mount -o remount,noatime /dev/vda /mnt
+>   # findmnt -no OPTIONS /mnt
+>   ro,noatime,user_xattr,acl,cache_strategy=readaround
+> 
+> mount(8) hides this when it is given the mount point only, because it
+> then passes the current options again.  Before the conversion to the
+> mount API a remount changed only the options that it named.
+> 
+> For a remount, start from the options in use.
+> 
+> Fixes: f57a3fe44995 ("erofs: convert to use the new mount fs_context api")
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 
-Hi Thorsten, all,
+Reviewed-by: Gao Xiang <xiang@kernel.org>
 
-Thanks for picking this up. Marcin's patch is the better fix of the
-two: it is smaller, handles the case in ntfs_llseek() by falling back
-to generic_file_llseek_size() as before the regression, and also
-covers deduplicated files, which mine does not. Please consider my
-patch [1] superseded by his.
+There was a similar patch but I think your patch is better:
+https://lore.kernel.org/r/20261118112523.3824782-1-leeonion.muyu@gmail.com
 
-I tested it on 7.3.7 against WOF compressed files on an NTFS data
-volume: without a fix SEEK_DATA returns -ENXIO and cp produces
-all-zero copies; with Marcin's patch SEEK_DATA/SEEK_HOLE return 0 and
-i_size, and cp copies match a plain read byte for byte. A regular
-uncompressed file behaves the same either way.
+I will add a Reported-by credit like:
+Reported-by: Ping Li <leeonion.muyu@gmail.com>
 
-Tested-by: Senjin <senjin@hatchling.org>
-
-[1] https://lore.kernel.org/ntfs3/6adc95fc26efdd1658b01fc5@mailersend.ne=
-t/
+Btw, although it's not perfect as Sashiko's pointed out (racy remount,
+but I don't think anyone really cares), a follow-up patch maybe just
+introduce a new opt_mask field so that it can mask off unchanged bits
+in .reconfigure() when updating.
 
 Thanks,
-Senjin
+Gao Xiang
