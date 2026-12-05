@@ -1,95 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796434294;
-	b=K0CJJUgprALlJdKMCUPaQagKK4IsF6eTx4zndT1V/bQ688ieyVacdrNvfDEEfmEEJMk+
-	 nxb5NcNIR6ZLyu+lxv//WlnXw0iXnDrtCSuzvupGUGfvIGaD9uLMkpl61hrcikVybx91q
-	 zst1jEcV6VRE2ooIvrd9cdwlcWWDqRM0SCXCh5qfhXBiJ1TKaqjaQBNZ4YReHQ8Y7nMeU
-	 rph3zZ6cECl+e/OgLnp+yHC4NXcnsttxb6PtTNN2NAisvtQlOC1c5B0QrnjalVQzufQrp
-	 Tjdp6k+6mcbJeGtlDM+fs9497KS/psh8UL+LeJxmTqj/wk5uuVvu0k7ShQhBBqSQlUg==
+	t=1796434296;
+	b=gOIyqx8HAkMvlvg7hfdW16es7VdKWjNjKnNiBMn8cVq7UpNTglxHQv/G9mx8Bol2LTWg
+	 CklifJUhqgx13K7XT2vadRI4UDV6SgEf8yzCVPJU7lHFpE6ULbXSgn6DBCKbGXcG4kB0U
+	 4RTUfMLB25V4i85YUgT9FfL5EQxSmWLZROvDrNcWlPXWIdOe9EgLk2PvLkWbGSV1iqQeQ
+	 xEqOkYgzOcexsu1Zxp69IX+4FGmi87q57oRm8CfezJqsGz5k8q52FUl7XtkDuRW2OLUHx
+	 2s+KWxE5qCWSR2ztMRt2lfFGg5xTAgRrqMofCHj25vH6xkKmbHlYPawBCMx8OhBrtJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796434294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796434296;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hSTvMSNUgOKrUWKwYXW7FhgzCLg0V1qe0nL5Qq3wsJQ=;
-	b=GO6avZU7zOlYic9wIPJ6YrGG68sEgXpTGtCXheLIz80qu62uP+ZSmuThPyfKljTMc5oY
-	 M0WXZxQqTWv39U4zU0dSO5a2gMYAsALq5l/OPPMlJPH8aPZjhK2V47+a7RdaspjE4G+9w
-	 uadQaSznqvrlRDWp1P6b95auUQkklwTtUbNhneNmUNkrUXT9hIyuI5nXMaPTWThImAEvA
-	 EjuUyDfbhrPvOZS//+aIud7QAClWxibu5Wocv6vb948L/cddz9GYknpQ+U04KMriLcPEb
-	 uCRjxWLLTaKUeha2KbZpA82+WBzfb/RJhCrIKlr4oPhJikUPe+/aJJS7CwIFmH6slag==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wS5T9zOZmDHRZw2VQyCFl0wiwMFVCAhksp98o99UMsg=;
+	b=a7g/jMpafImC2mFEBNb36N9/T5I8ETwwRR0YLurYIDAKaFQ3YwQ/pOS5X0lLHvBWBHM6
+	 gD8S+Kcjn0Uw+cbJzE99eekCNly5lh4wyMv+oBYnjMZm3SeEXlp2llBxefsQMeWkvFlJN
+	 PZ38WVEPua9fNSk9wbzX8p741rC4EIapj0sbHExwOEr60JmGPnnn2TTnbUohcG9EeT3P8
+	 RVdypPd8i4aYs8pXxu9juiHszxtbPwyb0bIba+s80wD7ehUU/UZVEW4afpXp0cn2leAzP
+	 QboB4+Dpg0CgdJmwuCeMK/D7DmABsZjf869zCTpAh+99KAWi5izvKDZvDrgCxN0syyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dubeyko.com;
 	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LRr1IoF8;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KphP+ARQ;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7EE606A32C
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 01:31:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7EE606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78A3606A33C
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 01:31:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D78A3606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LRr1IoF8
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4d86f5328so11509567b3.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 17:31:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KphP+ARQ
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b30cbfa628so10315177b3.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 17:31:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796434293; x=1797039093; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hSTvMSNUgOKrUWKwYXW7FhgzCLg0V1qe0nL5Qq3wsJQ=;
-        b=LRr1IoF8gZxvwXyc0GU/ImcnNm3Ltk0+qvlepIhgNYQeKqv7alb8dC6UlRqJgfZNT3
-         DA1q37RJv20eEwBMeG3nA2XSOLEl36KkSM9WOdrcSgwyg2RpOn+99fOJzNhqDpuz/MDn
-         w8L3KmQ53cHm6lWUqLGMZ9ZuHNIDtJLpZ7HPrMeV8hKoWdyoo37fHY3voAgbX9Lr/3VF
-         EuDUOZcHFw1Q/nXpKj/nqkElpHqrlx+qFtcDypfSuhLx4dgMyPNEjGMOQz+BXk7m9Fky
-         8z5sd/pSJX7RS2L6fBVycSFXZPeBF0YV64b+4cO41bES0j4jY7DkgfC64oxv0c07ns2Z
-         /vDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796434293; x=1797039093;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796434295; x=1797039095; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hSTvMSNUgOKrUWKwYXW7FhgzCLg0V1qe0nL5Qq3wsJQ=;
-        b=sUYU3CRnchrxwII/Hmk1zU7sHeO8KUzt91/WtaSTvNe0J82FoZ7NkmKfUffl3F749c
-         Y2OuDmgXA1d/3KmkgtF+buYoi6rH01JikopqZYv505sqS1cmU7NvQPjD/Arku6L9WiNG
-         0OLPFUaCK1RDRwAI6QiVDsBRngrcP7GIkbXZ5Aj3fW5vF+U9FoA4gdhuRQRfwsZ9snAk
-         oTrqHoepXFxlO7/oADwksG/FTxpRtx+H8xlyRsUvBW7CXS5erbRRzndnr3SzzV0pCjfu
-         3a+i+JJQg4uPASpZDPxZhDXiCo1o0a2vJlwa7QooMBAbZuxfYkMG1petVELIFZG0runr
-         R0CA==
-X-Forwarded-Encrypted: i=1; AL+hErFqsX2gRagq9lVpxLPXBzTMZ6q/Cgcm3cquaTuMNrXV1zDxgPxONzGzNv319pnh0RLY3V/Puu5eS8cA4ZQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvfYuKDllpR+wCRb2ZqLO7/PPZhqaLVfBxWKjcbIiWvtn2CB9u
-	WBlB4pCod6CbBpmfUE8z9CuEgCe2t36Ofa+MKT6DjBlaC5TShmQI7ltEwK9HRTE57VmwBVjVSuP
-	LLBSbJaM=
-X-Gm-Gg: AZFdTZdUhKR6/w+T52Fauw5Rt2S0mR1m3kj0bwfg1XY0sI9jGK0YrRboHGuP21xDrXY
-	7S052+uUpDVaEvJY8B4dUc/5m8LlIf2vjtTsmP3kSC5r2nk5f52mONWAHARq46IOpmTIGmAC4pq
-	46btab78tAS9CDWRFG9ShzBZU+zEGmGFlWB6v0viVDeUKSN+7XuP7P8/ngDMAZ6KZaQD7HWrMyx
-	Vs59OoLVMS6eHeGhtLnE2qxqvJ7VKsZGIbdHN/EnHLz/O2PSgWdmZTDBeL6nkhcnEK6CtxJBSm4
-	QlYL/rujmNGYsjlQyUUIDPJQeyZE9T3Te7Wegl2WXJtmmTaZOVbzGo8WuK3/79ZGP9LuZOplWJK
-	09WYM/29CbIFr07Y04G5uC+c577EInqslcSX1gqoBxYuD8ka2usgcwj7j+CdI3ORPUgjSxi8xzs
-	9GLHFTxW4SNWAiUbkhv2+VhumTXl1JVnZqU7wL2kEI2TLwigoB4WC1zV6P7kUIubuJeL4uxtVGC
-	o99loR2DVvBHjRodjXRS7bPBhLJgHZVqqXGiKPkDYfQt7xUezQ0P4vGJRLltL7oRmy4MYL/UdEL
-	IssKC3Wjk966mTJmP5G2gZqY3jsoiw4t51Oo8vFqYwfXPus04jwfAT8L2QtEJbDPz+NoXdPwxQX
-	cMEZzjJudV7PclIvsOryRZUWeT6IZ03ZZReAZ4aRhYzlUC3xuzILjx9YF0VYo3ClR4fBoxEM=
-X-Received: by 2002:a05:690c:31c:b0:8b4:d584:6182 with SMTP id 00721157ae682-8b660d93149mr19314677b3.41.1796434293057;
-        Fri, 04 Dec 2026 17:31:33 -0800 (PST)
+        bh=wS5T9zOZmDHRZw2VQyCFl0wiwMFVCAhksp98o99UMsg=;
+        b=KphP+ARQl0bbZPGRIjW6wUawgw7hi9p71iyr3zm4yjL83mEfdn/Kjky2em+ULSJ/Jo
+         WeMuVFxOAmEzjX7A74jtheS95vwemDcDFK6NwBXmVZNfJD79VFAb1d8m44WI6s709Sjh
+         xAfL4nIwc36C4cExAYgG97xae1klK0zQHd23Aq0hZLQ/UNnWU4r7brkl5ELSA/pXspMg
+         oVnPdzMUDU10l7r6IY2lmBohUsYpqCy5NEk586p9S+xdM+D1a0Yreae3aYJiDTkouvm1
+         jN7Aqm2IYF46rlR/4XDxT6Kh653J/ybiHnDl5my/4Pw6KXTrb6jSKCr+XNCzvw12wlc/
+         KsTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796434295; x=1797039095;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wS5T9zOZmDHRZw2VQyCFl0wiwMFVCAhksp98o99UMsg=;
+        b=dH0bDc9lUHFbQkRpF0q8DI4POcUI30aoBaMS9Qbp3nbHVoUJIhOysMbkoINR6UVlm0
+         6P1CUQ5Dl2Xuk1xqmMD86pmBIlOsmrzZvYm6Oeiso4hkbealBENtDvrF/43l1vN+obdX
+         dmSIXfXofBDhemmcGPUXwSu4PbgAteHRNsV/lHMTWjhp+lCYQf2SVunXANdo0hkctIm1
+         ChabOGsH6NbIIx/lQ8b76FBQpMg2QBS4fkMkrXZ/C1J8yuqyC4lareLddDHKj3u/idSz
+         RuNdc3c1oF26EJRl2g5wuhfpN01nYB9P5qrODMva8f2Y7Y96/5AwU066kI7ulXP3s5Ml
+         FYEw==
+X-Forwarded-Encrypted: i=1; AL+hErFpXwkDlxA5e7ftmCsyKpuPzCYPkcUpKs/ciKIzttdfgzj0gDDglTdRuqskP4QPsEp9uyvDp0/BEPJpcvA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkfhDww5cDR5zUS0pQ8tANActyvUZ+qF/f9nE+RsRuDHIDRVPq
+	sqOG2G227WH3PI7xu2ofCMjavliFYvy8h8W1xefMpdJv2hoTbzMSsiFjUHmzm6kpYLs=
+X-Gm-Gg: AZFdTZfnmYZ93aGKJwOqRRyY6+GKhqSF5EvtmvOG+7aJAuo8avRdSyCTy/44z9c8dDv
+	Bu1Kcq6SYhp0z4b+8+ZiLPod5Go/iI/aTU2yxJJtj99Mr0xDdw8tg1H6GXO80Zn0Ry0wmsPFPyv
+	MmR06rhgm9yL5+8thucv6WsMIEJmFEQE6QWAbPClN+tSW3a+DKhcd/Q4wVs3MxH8EqVJpDAHXuu
+	d/TS1hXOt6GaJy//YZsDy7YnMZ/TA2TE2pAdKnhoqZoB7cBPSZEwCf63rMiwihY6yrjGwEzZT3Z
+	B+KNti89A/rUvImKQ2qp2ydSa07OMh5VmR42Gzm2Y8Jo1jNMIDw/rFNLdOLqQTektkcyFFw7uTL
+	4RGsJOLfh72om25qrjwIUSo6N3Q3Lm2FuZjtcpOsdRC7f+tpomL+abtBxi6V8u87rC7Ss2LkUO/
+	6HoxpbrjhBzhMSVqMd1CHiM17QqrGxcj51eyuwCsDbmAoeK8GQsgn1NsrmCyNCKzlzoV/hhEXN0
+	tyoTFwXy8coO9sQDxtbbAJp3rUUFzYjAKszE6uhTSZa0cG5wJOc4UooJcBsG7cPDFqJwjznvydg
+	8BnuCohW8jGuQP/jdNkQUlu7IlDXbudPzseT/vknhkr8SW+L/F3pCxKCjHDQmI1ODwGEOsCJC7e
+	p/dY7UDOCY1k2lS/xso729JJuvwlqZQ8I/2eUvGOiv2FFF8wbgRtdPaU6Mee6UBarytFTmUU=
+X-Received: by 2002:a05:690c:79b:b0:8b4:dc54:1d3a with SMTP id 00721157ae682-8b659db80b7mr18339457b3.8.1796434294803;
+        Fri, 04 Dec 2026 17:31:34 -0800 (PST)
 Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:d9f4:eaa9:479c:5d66])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e183acsm17228137b3.45.2026.12.04.17.31.31
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e183acsm17228137b3.45.2026.12.04.17.31.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 17:31:32 -0800 (PST)
+        Fri, 04 Dec 2026 17:31:33 -0800 (PST)
 From: Viacheslav Dubeyko <slava@dubeyko.com>
 To: glaubitz@physik.fu-berlin.de,
 	frank.li@vivo.com
 Cc: linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	vdubeyko@coreweave.com,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Subject: [PATCH 0/6] hfs/hfsplus: fix endless loop on mount of crafted images
-Date: Fri,  4 Dec 2026 17:31:21 -0800
-Message-ID: <20261205013127.1533652-1-slava@dubeyko.com>
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	Aymen T <atijari00@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/6] hfsplus: look for the volume header in the order of the on-disk layout
+Date: Fri,  4 Dec 2026 17:31:22 -0800
+Message-ID: <20261205013127.1533652-2-slava@dubeyko.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205013127.1533652-1-slava@dubeyko.com>
+References: <20261205013127.1533652-1-slava@dubeyko.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,78 +105,152 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Both drivers look for the volume header (HFS+) or MDB (HFS) by
-rereading at part_start until they find the signature. An HFS wrapper
-or an Apple partition map moves part_start by values from disk
-without any check. If such a value is zero, part_start does not move,
-the same wrapper or partition map is found again, and the mount loops
-forever. The mount(2) caller cannot be killed.
+hfsplus_read_wrapper() looks for the volume header by rereading at
+part_start until it finds an HFS+ signature. For an HFS wrapper, it
+moves part_start to the embedded volume, and for anything else, it
+looks for an Apple partition map and moves part_start to the found
+partition. Both offsets come from disk.
 
-The HFS+ wrapper case was reported with drAlBlSt = 0 and the embedded
-extent start = 0. A partition map entry with pmPyPartStart = 0 hangs
-both drivers in the same way. On HFS, the reread is served from the
-buffer cache, so the mount spins on the CPU without any I/O.
+If such an offset is zero, part_start does not move, the same wrapper
+MDB or partition map is found again, and the mount loops forever. This
+was reported for a wrapper with drAlBlSt = 0 and the embedded extent
+start = 0, and a partition map entry with pmPyPartStart = 0 loops the
+same way. There is no iteration limit and no signal check, so the
+mount(2) caller cannot be killed.
 
-The on-disk layout allows only one order:
+The on-disk layout allows only one order: an optional Apple partition
+map at the start of the device, whose partition contains the volume,
+then an optional HFS wrapper, whose embedded volume is the HFS+ volume.
+Follow this order step by step instead of rereading in a loop: look
+for a partition map only if no volume is found at the start of the
+device, require the found partition to contain an HFS+ volume or a
+wrapper, and require the volume embedded in a wrapper to be the HFS+
+volume. As there is no way back, the mount cannot loop, whatever the
+metadata are.
 
-  [partition map] -> [HFS wrapper] -> HFS+ volume header (or HFS MDB)
+Reported-by: Aymen T <atijari00@gmail.com>
+Link: https://lore.kernel.org/linux-fsdevel/45bfa4d7-e9e2-45f2-9e12-a794defae64a@gmail.com/
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: stable@vger.kernel.org
+cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+cc: Yangtao Li <frank.li@vivo.com>
+cc: linux-fsdevel@vger.kernel.org
+---
+ fs/hfsplus/wrapper.c | 80 +++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 60 insertions(+), 20 deletions(-)
 
-Patches 1 and 4 follow this order step by step instead of rereading
-in a loop, so the mount cannot loop, whatever the metadata are. They
-are the minimal fix.
-
-Patches 2, 3 and 5 validate the metadata before following it:
-
-- Patch 2: the wrapper's volume bitmap must follow its MDB, the first
-  allocation block must follow the volume bitmap, and the embedded
-  extent must be non-empty, lie within the allocation blocks and end
-  within the wrapper. The embedded volume header must have the
-  signature declared in drEmbedSigWord, and the embedded volume must
-  fit in the embedded extent.
-- Patches 3 and 5: a partition must not overlap the driver descriptor
-  and the partition map, must be non-empty and must end within the
-  device, for both the old and the new partition map.
-
-Patch 6 fixes an older issue found while working on patch 5: for the
-old partition map, hfs_part_find() doesn't stop at the first matching
-entry, so every following "TFS1" entry adds its start to part_start
-again. Now it stops at the first matching entry, like the new
-partition map and the HFS+ code do.
-
-Tested in QEMU (KASAN, lockdep):
-
-- Unpatched: a self-referencing wrapper (hfsplus) and a
-  self-referencing partition map (hfsplus and hfs) hang the mount,
-  and SIGKILL does not stop it.
-- Patched: 26 crafted images are refused, each by the check it breaks
-  (self-referencing wrapper, volume bitmap at the MDB, allocation
-  blocks before the volume bitmap, empty or out-of-range embedded
-  extent, embedded volume beyond the device, nested wrapper, wrapper
-  containing a partition map, embedded volume with another signature,
-  missing or larger than its extent; self-referencing, overlapping,
-  empty and out-of-range partitions in old and new partition maps,
-  chained partition maps).
-- Patched: plain HFS+, wrapped HFS+ and plain HFS, also inside old and
-  new Apple partition maps, mount and a written file survives a
-  remount. Wrappers made by mkfs.hfsplus -w for 4 MiB - 8 GiB volumes
-  and 512 B - 64 KiB block sizes pass the new checks; their embedded
-  volume size equals the embedded extent size.
-- Patches 1 and 4 alone: no crafted image hangs the mount either.
-
-Viacheslav Dubeyko (6):
-  hfsplus: look for the volume header in the order of the on-disk layout
-  hfsplus: validate the HFS wrapper before following it
-  hfsplus: validate the partition map entry before following it
-  hfs: look for the MDB in the order of the on-disk layout
-  hfs: validate the partition map entry before following it
-  hfs: stop at the first matching entry of the old partition map
-
- fs/hfs/mdb.c          |  31 ++++++--
- fs/hfs/part_tbl.c     |  54 +++++++++++--
- fs/hfsplus/part_tbl.c |  48 ++++++++++--
- fs/hfsplus/wrapper.c  | 172 ++++++++++++++++++++++++++++++++++--------
- 4 files changed, 256 insertions(+), 49 deletions(-)
-
+diff --git a/fs/hfsplus/wrapper.c b/fs/hfsplus/wrapper.c
+index 30cf4fe78b3d..33dcdcbe5761 100644
+--- a/fs/hfsplus/wrapper.c
++++ b/fs/hfsplus/wrapper.c
+@@ -129,6 +129,22 @@ static int hfsplus_get_last_session(struct super_block *sb,
+ 	return 0;
+ }
+ 
++static int hfsplus_read_vhdr(struct super_block *sb, sector_t part_start)
++{
++	struct hfsplus_sb_info *sbi = HFSPLUS_SB(sb);
++
++	return hfsplus_submit_bio(sb, part_start + HFSPLUS_VOLHEAD_SECTOR,
++				  sbi->s_vhdr_buf, (void **)&sbi->s_vhdr,
++				  REQ_OP_READ);
++}
++
++static bool is_hfsplus_volume(__be16 sig)
++{
++	return sig == cpu_to_be16(HFSPLUS_VOLHEAD_SIG) ||
++	       sig == cpu_to_be16(HFSPLUS_VOLHEAD_SIGX) ||
++	       sig == cpu_to_be16(HFSP_WRAP_MAGIC);
++}
++
+ /* Find the volume header and fill in some minimum bits in superblock */
+ /* Takes in super block, returns true if good data read */
+ int hfsplus_read_wrapper(struct super_block *sb)
+@@ -157,39 +173,63 @@ int hfsplus_read_wrapper(struct super_block *sb)
+ 	if (!sbi->s_backup_vhdr_buf)
+ 		goto out_free_vhdr;
+ 
+-reread:
+-	error = hfsplus_submit_bio(sb, part_start + HFSPLUS_VOLHEAD_SECTOR,
+-				   sbi->s_vhdr_buf, (void **)&sbi->s_vhdr,
+-				   REQ_OP_READ);
++	/*
++	 * The volume header is in sector HFSPLUS_VOLHEAD_SECTOR of the
++	 * volume. The volume can be in a partition of an Apple partition
++	 * map, and it can be embedded in an HFS wrapper, whose MDB is in the
++	 * same sector. So, the on-disk layout is:
++	 *
++	 *   [partition map] -> [HFS wrapper] -> HFS+ volume header
++	 *
++	 * Follow it in this order, each step at most once.
++	 */
++	error = hfsplus_read_vhdr(sb, part_start);
+ 	if (error)
+ 		goto out_free_backup_vhdr;
+ 
+ 	error = -EINVAL;
+-	switch (sbi->s_vhdr->signature) {
+-	case cpu_to_be16(HFSPLUS_VOLHEAD_SIGX):
+-		set_bit(HFSPLUS_SB_HFSX, &sbi->flags);
+-		fallthrough;
+-	case cpu_to_be16(HFSPLUS_VOLHEAD_SIG):
+-		break;
+-	case cpu_to_be16(HFSP_WRAP_MAGIC):
++	if (!is_hfsplus_volume(sbi->s_vhdr->signature)) {
++		/*
++		 * Check for a partition block. The partition found must
++		 * contain the volume itself.
++		 *
++		 * (should do this only for cdrom/loop though)
++		 */
++		if (hfs_part_find(sb, &part_start, &part_size))
++			goto out_free_backup_vhdr;
++
++		error = hfsplus_read_vhdr(sb, part_start);
++		if (error)
++			goto out_free_backup_vhdr;
++
++		error = -EINVAL;
++		if (!is_hfsplus_volume(sbi->s_vhdr->signature))
++			goto out_free_backup_vhdr;
++	}
++
++	if (sbi->s_vhdr->signature == cpu_to_be16(HFSP_WRAP_MAGIC)) {
+ 		if (!hfsplus_read_mdb(sbi->s_vhdr, &wd))
+ 			goto out_free_backup_vhdr;
+ 		wd.ablk_size >>= HFSPLUS_SECTOR_SHIFT;
+ 		part_start += (sector_t)wd.ablk_start +
+ 			       (sector_t)wd.embed_start * wd.ablk_size;
+ 		part_size = (sector_t)wd.embed_count * wd.ablk_size;
+-		goto reread;
+-	default:
+-		/*
+-		 * Check for a partition block.
+-		 *
+-		 * (should do this only for cdrom/loop though)
+-		 */
+-		if (hfs_part_find(sb, &part_start, &part_size))
++
++		error = hfsplus_read_vhdr(sb, part_start);
++		if (error)
+ 			goto out_free_backup_vhdr;
+-		goto reread;
++		error = -EINVAL;
+ 	}
+ 
++	/*
++	 * Here it must be the HFS+ volume. The volume embedded in a wrapper
++	 * cannot be a wrapper again.
++	 */
++	if (sbi->s_vhdr->signature == cpu_to_be16(HFSPLUS_VOLHEAD_SIGX))
++		set_bit(HFSPLUS_SB_HFSX, &sbi->flags);
++	else if (sbi->s_vhdr->signature != cpu_to_be16(HFSPLUS_VOLHEAD_SIG))
++		goto out_free_backup_vhdr;
++
+ 	error = hfsplus_submit_bio(sb, part_start + part_size - 2,
+ 				   sbi->s_backup_vhdr_buf,
+ 				   (void **)&sbi->s_backup_vhdr, REQ_OP_READ);
 -- 
 2.53.0
 
