@@ -1,93 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452764;
-	b=DcqxwrOyfSBwes1IRzbbfARUfhjIFCXvha1qiuGIHjyc0fAnCiv00Xja3ym/Tf4QZxHa
-	 Cpd8I0jYkH3KOGtmLOGb3bqU7EuNtxaupHSJ0Ckj7NgUmhpPIWfFvoUZRgn1/dwGvjhaa
-	 Mjwuss/ZDKcymTDiRAOOU/0u0yHpLygppXJpyBAb51qDYV3te17B0fNu+F47/rbsU2Cil
-	 4wPUObTnRjL+10XJy3oNfRNRdqr3n/JPzAqL95J3Nb/mFJtnyiLJ6nxsLIRXS3djI1rDA
-	 R3a5Ni0CUvy8ljsBnXt3rzZ7GMFZ0ZWEXdE8YrYDnx/oB505n1pDjLjTpzeOPEspcbw==
+	t=1796452766;
+	b=xjL1CAFaKW7GpqTmZOOcamvI7YVt1TMWnT5ioCsFNnMHV5wox5L1vWcw8SNUltyp/yIF
+	 uzaigrpInb+JMQ29QxULyn5vQn1mx7S+amePjzcbOG7dmdPcmA48oDd7jkz8pWnK3YsbF
+	 k6udcdc9TlA6MMBof/6Te2X0qxC4Ht8A31KTjtFmA7KGYcXNuuaCuzQhHpyb0zEUGWsUJ
+	 Ylsm2qeYJN47KgPO4Of2eF4iLkaiyER1MOYRTIzMckWUov6LMT8dfPX1Ebx2JJkGch8H1
+	 kQ6DhITfKO1woXYHGj0Ixr9yXI9nBuS3KoLEexq0Lc4k465Bce9NJmG4038LuRTOKXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452766;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YqjY7fDxQh3Kxe3LYuDsoOp7PZ7ajiQ6aFWX0HhC+eI=;
-	b=AzbwjYwR87iOAp8L20es0a3EgSBJElv4CHzKX6r82Q5lmoWTnR5G3VJi9MsiRnlBti7l
-	 cf4TZEHaowIYxxMYSRu2CAbn8B8kPYaCgofG7SlO2hwbyKEQyWkPqfNk6nrWER4RujRhG
-	 cXFJ3P3yoFI6wTqg02h9O9vwMmGcdvNHngjuZkVzVgMTGoE9BSRTy1YqLiLqDRwQbylQj
-	 Ma7LYobxcPl6Xzn7VVuCc3uzSZ7w97ils/7J196bBPCmTM1OHJTDhJRuqUhUPMciog1B3
-	 FDDoZyk1bZFyUizcuzr3GQ68cdyxKxCVPWa4R8CjPNOa9+IBtFbBI/8Sj4uJmut88+w==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=FgwEI34YtVKm6XF+tnDCdIW3aOv8spS8kUfjMDgKKX0=;
+	b=nrshPnBXvRqZ6IVfNpjzlRu7YLmbNjDLtnEH7+Pqn9IBEoad2T3TNpcYpeeXlWBkndoX
+	 zhOT/vsrmIKubgw9/t00hfwwSN5CAaSmGBRtdqun7kQGsbRNEYbrMvkWbr/E2IwhLVGLc
+	 ZO3/SQaQfimMURUvz0G6y6NohYkAgqDP139Fee9aRvKLLsa1AHFOL6xhjbKlZzdO3GFLB
+	 53aHBNLu0sjSt2TwhYyTX0ibSk3XS4aTFTHdVGwMHybp50m3YhJJ29ClBoZe59Z9MlIn5
+	 KVjMWhn0dTNb78dLqj5hCsMG+leXYuJTf/j2QWWw/IbtMOc6JIpSHJ8Lw/XiwQVmIHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeAP+zge;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i1CXaQJL;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B064606A69E
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:39:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B064606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE40660A2602
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:39:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE40660A2602
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeAP+zge
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso3780864eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:39:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i1CXaQJL
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386ab9ab619so2761824eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:39:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452762; x=1797057562; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YqjY7fDxQh3Kxe3LYuDsoOp7PZ7ajiQ6aFWX0HhC+eI=;
-        b=qeAP+zgeU8kKQhH4VrE/yKmRnvOwQ44v6wsWjhSBunTAhvJ1j/8/jkv7/TG2r/ztSd
-         bqZsFsgat+oO405YvJ5SWqzfYy2nw8Dv4g9khBDhUxwhF/17Jo1lVY+8RHf9xW0Jbarm
-         rmQXfvV/YipsGQ/5lcfezEilXR13y7YVqDNbPN2JWI8AkouvmD/otLdONmnQKapuqHcO
-         wRDezDR1UXKrmZu8NfZ+AoRhFkydDCAJezWlWrW+oNm01iLWaYOR5Uvu7g/SDwcISsqS
-         U7vgYzdTiarfbO2gcmC9ianyD9vxizJKV4aeJQNusZ0/gwJUbyeAMTIBW54Vu1yt37Al
-         Eo7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452762; x=1797057562;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796452765; x=1797057565; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YqjY7fDxQh3Kxe3LYuDsoOp7PZ7ajiQ6aFWX0HhC+eI=;
-        b=IdD7R896QQlHPTaybKe2rP+WSYYDcoSmOfUtvVGhEsJZI07W3sWYiN6Vq5QSwS0SBj
-         zcGnfylJFLqEeB4ZH0VtTBQDb3PM/ZN/wQGV/CXBbx7d6ukuJsb89fewcxYxC37dtV0B
-         uA3cTwkE5iaFtcbHwXbpnLO71iWGyAFIyQfWkc2Gu9FLrPTXkZyVm4tlgpGigvVpNBvj
-         F4tfUk10tQrcVA0hGYGCSAo97kE6WPaq990ApQxhtOsUxsuSA7Q2kdyzR56S/sdY4Bo8
-         zo7JK5ghDRvV99eCCRepw/PMKelNdScxHCGm1TFr3QiQbPCFGXqL5uguSTM61nl+MqIt
-         JC7Q==
-X-Forwarded-Encrypted: i=1; AL+hErEGt+WNpfQ6DsifUY8kVUOl3XdjHW12hsI/qzeXhE9IU4nyNQx4lKe4uhm0ttU4IRy8E8IG4RmvrtpVAso=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOqp/AhG2FxQ/7H6jkUsWolOCcW6kBnUCMrcXtMSKDJDoAuYLP
-	Segndm4jxxAWleDDk0smdhZCveqKlLtmaPAiTbIyt6XsEYhgOTPtRpNp5HGymzsc
-X-Gm-Gg: AZFdTZfoH8Lk2UfNctoA695p0YlahnJIFH3MT314ytsCsymL95i+VcJoyU2/zETRuJY
-	DaV9LPCDCIr6IG4HrsR/77T2lGxAaPdvYK/EdX68dik91Rqhbkkxcab97b29UCWCfxFTMq5hVu/
-	l1RguOcebylhxIr4djd2aGMWUFSTebFpgJFNZLtef+8aeb/d07fJL7ZQwF6u5bgaL2NrXIHliyR
-	hrvQr3voH5MIHMeQqybmhwi/d6Sw+CatbJ1e7PmmmDYRKKWHuxYYCTBB93eZm+pmZTKCwYkwnOD
-	45McjTWp12ToH/ph8eCvw65mLbOh44HKlRJM7gxjg5zJ0kqcq06qtzSwZ2TP3sMEJoKn4C84aDy
-	sQNucROAV7HW7LSziPZWcKXyRI8UQc9MK0W3ZJ6NLXn0EHhi+GzuoIPnz90n23HqgGduB/KGYBJ
-	WPo9yN+3KIu9G6wWYPRX/P+NiSHnePXY963Vb+eL+jOLpJMvC81B+zj4s5TXjb+l4GsSQDhxU9r
-	+Mdmctj9QrmoNKK8nQeRmSGEzCU/HnExBIYdVzmCb0lIIKIoFoOIBQs/iS3Xa9gbopJmtZOYiFS
-	+FHcp0pMgy8SelM0CQsswxd4e5rHszfaCFCjESPawkrDl8BjM+hUnV/HyPrFXpDS+LY=
-X-Received: by 2002:a05:7300:2215:b0:381:3a24:1be2 with SMTP id 5a478bee46e88-387520d057dmr6180242eec.13.1796452762292;
-        Fri, 04 Dec 2026 22:39:22 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm16303190eec.19.2026.12.04.22.39.21
+        bh=FgwEI34YtVKm6XF+tnDCdIW3aOv8spS8kUfjMDgKKX0=;
+        b=i1CXaQJLfYcvaOLD4R7YpQiAC543Ctwj6PuAGHMBXW2yYGFgo/QJcGl6UDgevjcpYW
+         VhtZ2tpO+fvE4XHhlLbFEru2BhYUqtTZEvzVx6YrwY9pF5Ar4cQGPscoLSY8o5iLMwUq
+         nrGNhNXy4xam658O/jRaFKL8P2JOLhB4XeQN95h35kSYltcFmwxJ8GSNODLqlkxY6d7r
+         VfrZfnwwmQzypqn9cSLxAZ9JXZgOAft5Wqw3M2rkzgh9MmE9QwlOqFZvj9Z4Ac4lNIIC
+         fZzm3uGi37jReMi+mLAMAd/DUO4U7h5jbyJij/zlxpvpqFz6aUGtJxMxGcU3Wr0xNOqe
+         u4Iw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796452765; x=1797057565;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FgwEI34YtVKm6XF+tnDCdIW3aOv8spS8kUfjMDgKKX0=;
+        b=iYEG+ie9AHGbd7WwAVoimJZTJGjtwN/N+KhraYL9XCNB5QDO+6lEljW9F+whh3tae1
+         lJVc2IgM54b3sLKphl4YXlUAyBQWet6YIKyT4hdOqC7CphJJuGDl7mnacVwLA5WJrp+M
+         tgz/AIiptc9b6nm2ZvbtEhW1zDtJflvMWdxYyX7/AHKHeU6kfsAaa80d3R5HVxsiG1l6
+         7dnMoo5LRat0KdAUPf52tIKpgQSMUsV/CiVG9HsvPYwozzJCmg13LpQ/n+k1b6n9pIOB
+         E8VtVjF1JdKAZ8QFeOtXL82Vl5eDeRwb/7S+U6F73ot0s4DwFWzk9ZxQww5dS2Fyg95I
+         iv4A==
+X-Forwarded-Encrypted: i=1; AL+hErGD3kOxB188Ki7z681ncwppRDf5LCSEF7xCguAbM+pobS6ZcgNlisLH/NKd/+NE5HiFfXZ/FxPhyNH/Rcw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFujNMoQ2J8Ls13saatVxYwSubzUohpw42CU6mOqdCbDg9nSIxP
+	7jZE7ezT+A+pMCjumCck8/gywL0NsoSRDd6CIXRMvGSZFS+ewp4dByJk
+X-Gm-Gg: AZFdTZcdqG62es12iIEGCf8bJs5qud41dE1oTMfxC+u7c5dGtRZfrulMo+yXviBaGFo
+	PLSlnCwV1bOWGhaCnCOB788noooK2HNYG1nJ9h8eFYtXz50wQbvUeTOeT5XoDiTot4LVXnrpOn9
+	8fo1117Qdnqy/dETmga85TIu1hxHThXCuoY5WqY0aC/YbKBjkbGCp/9zIkU0r3h5bBJC9HkHPvp
+	gtJak5uPdh69RFXLP/P9skowPfXEBFKno0zVKbv8m40Al1THgp9GtbjhUCoKUFyG1Gp3hvunx2U
+	yKd3CCMRdASZWGl2AeZnE4yaESNHJHix7NY3ZBbw94K9DIDmVq96WS8QbFvF9+1Pd61GCrZoacK
+	FztIYA3mROJ4CwPGfdRL9BPQhqbx4TUWzX+QnJ2ln0ICKU5wMhakJeXEZS6u0VdbyZHJ4Zgad8r
+	IDRk2PciQvAUWQnJM4VZs3ZH7wduFOc3WhQd9E4XW/9beoZR0pc3bzlW2CaKzqVQnmRddkmHPMQ
+	B83+GUQky2v+cdCQbUMU5r/WpGdoljIjEU0IiO1uboLU3ju6fdBUw0OozU1wM68JziDeqPkkNxx
+	hsWqLh8iayWp+xozfU9iVOt2iyV54fVcdoSuV7Sira01VrHFmRHcbahQDTiYQSRWQBIqx8/3de7
+	d5A0vak6rmM7JNTkrug==
+X-Received: by 2002:a05:7300:df04:b0:386:b070:6f1c with SMTP id 5a478bee46e88-387521080eemr6203593eec.21.1796452764884;
+        Fri, 04 Dec 2026 22:39:24 -0800 (PST)
+Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:17a1:4895:5021:5d36])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm14754370eec.24.2026.12.04.22.39.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:39:21 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org,
-	linux-ide@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ata: pata_parport: fix FIFO drain to read 4 bytes at a time
-Date: Fri,  4 Dec 2026 22:39:14 -0800
-Message-Id: <20261205063914.2524991-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+        Fri, 04 Dec 2026 22:39:24 -0800 (PST)
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Date: Fri, 04 Dec 2026 22:38:33 -0800
+Subject: [PATCH 05/12] pinctrl: as3722: Fix firmware node reference count
+ underflow
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,82 +93,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-pinctrl-fwnode-fix-v1-5-8589cbd35fb2@gmail.com>
+References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
+In-Reply-To: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
+To: Support Opensource <support.opensource@diasemi.com>, 
+ Linus Walleij <linusw@kernel.org>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Laxman Dewangan <ldewangan@nvidia.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, Lee Jones <lee@kernel.org>, 
+ Joseph Chen <chenjh@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Christophe Leroy <chleroy@kernel.org>, 
+ David Rhodes <david.rhodes@cirrus.com>, 
+ Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
+ Nikita Shubin <nikita.shubin@maquefel.me>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, 
+ Haotian Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org, 
+ linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.17-dev
 
-pata_parport_drain_fifo() flushes incoming data on the error recovery
-path by calling the protocol driver's read_block() with count = 2. The
-kbic driver requires count to be a multiple of 4. Modes 1 and 5 of
-kbic_read_block() loop count / 4 times. With count = 2 the loops do
-nothing and no data moves. DRQ never clears and the drain loop runs to
-its 64K limit. It reports 65536 bytes drained even though nothing was
-read.
+as3722_pinctrl_probe() attaches the parent MFD device's firmware node
+to the child platform device using device_set_node() without taking a
+reference. On teardown, platform_device_release() calls
+device_remove_software_node() and fwnode_handle_put(), underflowing the
+parent's reference count and prematurely tearing down a parent software
+node.
 
-frpw.c and epat.c are worse. Their mode 5 handlers write to
-buf[count - 4]. With count = 2 that is two bytes before the two-byte
-junk buffer on the stack. Each drain call underwrites the stack below
-that buffer.
+Drop device_set_node() and pass the parent device's firmware node
+directly via pinctrl_desc.fwnode and gpio_chip.fwnode instead of
+mutating the registered platform device during probe.
 
-Read 4 bytes per iteration into a u32 and advance count by 4. All
-protocol drivers treat count as a byte count. The value 4 is a valid
-multiple for the byte, 16-bit and 32-bit transfer modes. The drain now
-moves data in every mode and the reported byte count matches what was
-read. In frpw.c and epat.c the write lands inside the 4-byte buffer.
-
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
-
-Fixes: 246a1c4c6b7f ("ata: pata_parport: add driver (PARIDE replacement)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Fixes: c8ce87820607 ("pincntrl: add support for ams AS3722 pin control driver")
+Fixes: ce852837335a ("pinctrl: Propagate firmware node from a parent device")
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
+ drivers/pinctrl/pinctrl-as3722.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Notes:
-    This was found by an LLM-based audit, part of research at UCSB SecLab.
-    An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3,
-    then checked against the source and partly rewritten with Claude Opus
-    5.5. I reviewed the patch and take responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
-    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
-
- drivers/ata/pata_parport/pata_parport.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/ata/pata_parport/pata_parport.c b/drivers/ata/pata_parport/pata_parport.c
-index f0fe921a10b4..b5703f33c66d 100644
---- a/drivers/ata/pata_parport/pata_parport.c
-+++ b/drivers/ata/pata_parport/pata_parport.c
-@@ -300,7 +300,7 @@ static void pata_parport_drain_fifo(struct ata_queued_cmd *qc)
- 	int count;
- 	struct ata_port *ap;
- 	struct pi_adapter *pi;
--	char junk[2];
-+	u32 junk;
+diff --git a/drivers/pinctrl/pinctrl-as3722.c b/drivers/pinctrl/pinctrl-as3722.c
+index 08d1b55b014b..470d55b86072 100644
+--- a/drivers/pinctrl/pinctrl-as3722.c
++++ b/drivers/pinctrl/pinctrl-as3722.c
+@@ -542,8 +542,6 @@ static int as3722_pinctrl_probe(struct platform_device *pdev)
+ 	struct as3722_pctrl_info *as_pci;
+ 	int ret;
  
- 	/* We only need to flush incoming data when a command was running */
- 	if (qc == NULL || qc->dma_dir == DMA_TO_DEVICE)
-@@ -308,10 +308,14 @@ static void pata_parport_drain_fifo(struct ata_queued_cmd *qc)
+-	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
+-
+ 	as_pci = devm_kzalloc_obj(&pdev->dev, *as_pci);
+ 	if (!as_pci)
+ 		return -ENOMEM;
+@@ -558,6 +556,7 @@ static int as3722_pinctrl_probe(struct platform_device *pdev)
+ 	as_pci->pin_groups = as3722_pingroups;
+ 	as_pci->num_pin_groups = ARRAY_SIZE(as3722_pingroups);
+ 	as3722_pinctrl_desc.name = dev_name(&pdev->dev);
++	as3722_pinctrl_desc.fwnode = dev_fwnode(pdev->dev.parent);
+ 	as_pci->pctl = devm_pinctrl_register(&pdev->dev, &as3722_pinctrl_desc,
+ 					     as_pci);
+ 	if (IS_ERR(as_pci->pctl)) {
+@@ -567,6 +566,7 @@ static int as3722_pinctrl_probe(struct platform_device *pdev)
  
- 	ap = qc->ap;
- 	pi = ap->host->private_data;
--	/* Drain up to 64K of data before we give up this recovery method */
-+	/*
-+	 * Drain up to 64K of data before we give up this recovery method.
-+	 * Read 4 bytes at a time: some protocol drivers (kbic) require
-+	 * count to be a multiple of 4.
-+	 */
- 	for (count = 0; (pata_parport_check_status(ap) & ATA_DRQ)
--						&& count < 65536; count += 2) {
--		pi->proto->read_block(pi, junk, 2);
-+						&& count < 65536; count += 4) {
-+		pi->proto->read_block(pi, (char *)&junk, 4);
- 	}
- 
- 	if (count)
+ 	as_pci->gpio_chip = as3722_gpio_chip;
+ 	as_pci->gpio_chip.parent = &pdev->dev;
++	as_pci->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
+ 	ret = devm_gpiochip_add_data(&pdev->dev, &as_pci->gpio_chip, as_pci);
+ 	if (ret < 0) {
+ 		dev_err(&pdev->dev, "Couldn't register gpiochip, %d\n", ret);
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
-2.25.1
+2.56.1.987.g2ec0ab4260-goog
 
