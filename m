@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452957;
-	b=Wd75IsQ7i558xzP0V/FaDzNGmG6fy4s+FwNZrgNrPDtX048fWyXi9NYvB1+wAb5OSvYb
-	 9Hk63GCnxuHJrgcAGm4LylQpij5IT9ExQ2M39IXbhlIbdL/1nhRc2hg19Q/JW1rrNDPfA
-	 upPAjZJ5dpSEc57eFWA0uLXUII193VM4tawa5m2K7YdLWhZyhszfXnBcN/OL2a8iJx75q
-	 1h7f1VpD6uNUsAUGbJcezV7aGPugRKaoACQimY8gdSFteg4wAe2WJ0iNVWt9YleUnbs8T
-	 +GENpIi8kMNsakhFFPrw8fSgT67/lw0Elf0am3eZgsV/vCUHcvITakx3GiY/7Xk6vZg==
+	t=1796453045;
+	b=X7+ZCKUxVsACHy1E87tenWiN/byC5DSmCOWJWWycoZJjYIQ3CQj6wI6BEvnNmGlRy3Ow
+	 uiW6nc3cqHBHEyXHcVkc6xln7tsV8RMUGBLr9lr8l3RaPpq0Zy+4DDZMBMlMyUB/TOBbY
+	 Ro8lNtEcynOfsxWcOn/Cun8gSXZyr6GJErVsQ+WBBJCyzjGKmw7yRSks26fAIe5kUvybq
+	 W7etUbxrGaLdv5kKKUXImJZA9JxQRAwLYVDbacadI7StIQRK1E7CbwMTyE6QPkmE/Mb5X
+	 Y+SdY0f8gv1tHnD5ujow7om1AP+9wGIWzzEu9ArP3SJCE1KyPBzr/fhI4e9GXZRZCvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452957;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=W7Gpb+lqa/RTGhNXvI7dVYeznpJ1FZ7sg8JzfUzG2tk=;
-	b=UrcceLxGoaZ2eY5Xq1BblB/hXkxAv0yG3oR49MQTt6eg180SmjtbJfGTDZLrXB30FThH
-	 z5AIJYe9NGbrdnQtgP+04oxomh2uQX+INMgOFtg/vkJN7m/kdL6lxZ9zgM/4zKjKW6uSK
-	 xNJfvZxBvg0WK6+ttv86CCDtpnu3/VJwGZdWTwb0YTGWbsVTQ3e4kLZBiUYBG561nFx6N
-	 OurtFWZ8yuCl1VGZY0obdkmpRAuTqM7Oi6gIAdeA4Kud6p3ZQPUtqLo8flu4Z0OqYTIdZ
-	 BqqpqDILlsIkbHF8LynP+fP1rNJtMFka4td8/MC48+PTs65G4RnKGCd3189GexP0iDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453045;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G/LIVyq6GChLQeWSyDCV/bIddYr5YmByJfWBslpY28M=;
+	b=YBqVQaVVLvlT1i1A6vNf0++byqMvmKBrBKsi9OGLeD4Ek7kcw9pyDNsdGRgc+4Uiz5yd
+	 lFbFmOsg3fQcqdaC/9SyUjlpxKbdzgGO3tVtKoYaPWWYmB0u8Z+nyMs7KYTsgr5RHIZ31
+	 aioYY/d4BHTMATucBEq6luiMkBDmbwgv52BxD5anyhsQnNwJJlnXocpezC3NcQPpb0+MS
+	 RrBTpTPPrxXGvUceMitQGFA6q+8nBylnjtXot9al9WAk/RxkUMhR8OZbQvEUy52o4ZQad
+	 Hxg/I6ONI72Ce1uAb12jyqHZxtbeQJ1LfTbCsRDn9YkVEzTllotpWUmld1UuGhShPtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyqDH43z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rUfEJnec;
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9EF3606A32F;
-	Sat,  5 Dec 2026 06:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EB97606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EB97606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyqDH43z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27BA31F0092B;
-	Sat,  5 Dec 2026 06:42:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796452957;
-	bh=W7Gpb+lqa/RTGhNXvI7dVYeznpJ1FZ7sg8JzfUzG2tk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HyqDH43zuHZXqLUPjcC734zoGygeiT09o1Khg1lkKuiM+0s46sXOnZ1StXvjV2+MO
-	 Jp2a7KAdvEUSTSoAO0hg8TV70qqt+Ity4BFcaa+YnSGdtCwagGCVcHggE7YrlzF/E9
-	 /T8YiBazdtMAqZZ3NL4n7aT39mbWNfzSpJbLVvzKR1DoWMKNlS8FbrCP2B3qpdrYzJ
-	 yT1KZbdCG3f0ZGB3Qjoc/FG9fIyUZoiz/JzAlxzp2Copx90Ud8EBLHbJMlm8S1DJln
-	 NfTnHqfSyRskp/r1O0ojPw+Iki3Fgo98Xy6Shub6OaB0cK9PruJ8Ig2TnCd2fGBEJo
-	 m0hVm0fzVTxUw==
-Message-ID: <sashiko-outbox-251139@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH usb-next v2] usb: gadget: pxa27x_udc: fix locking in
- req_done() on PREEMPT_RT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xinsheng Zhu" <xinsheng.zhu.ny@gmail.com>, linux-usb@vger.kernel.org
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261205063000.75015-1-xinsheng.zhu.ny@gmail.com>
-References: <20261205063000.75015-1-xinsheng.zhu.ny@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 06:42:36 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rUfEJnec
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f14313e64eso6177315ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:44:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796453043; x=1797057843; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G/LIVyq6GChLQeWSyDCV/bIddYr5YmByJfWBslpY28M=;
+        b=rUfEJnec17ahmpezCeeSybLXMlI/sqQMXyPRwyzVO8ewnYDOgYX410C1quzaVMYPTf
+         nx0Ei4ZUjpwwVLJKzU0H/gsnwmXypYyhK3uadS5qSxosLE/kFaXPS6uCGd/SUAush6qM
+         xQX8glJUbSR1rSQ1g84TDDOdVgilsqy/oPSZis4Yw4OmqHYoTwilL/KckS9QDr0qlwyp
+         RWmpA2NFQZMILsp1FuquBEU1k+yMOw5NzVoPR8K3Hf3HGRZtrH5K8r+3BuWh6ws2wKfB
+         PMKyahDpj6icmmbFO+5MYebWk5kj5Rf1aQtGLH4kMnLFI4EdxxlM93E6v53VS+/tnoCB
+         aWQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796453043; x=1797057843;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G/LIVyq6GChLQeWSyDCV/bIddYr5YmByJfWBslpY28M=;
+        b=UUeGr80g8EQdk+9IQ6aGIXrsJPm/sXzbAPd0/42SBuxTtai4tIJ/VGOJcWNkD8V0FZ
+         JLPCH+sHuCZBepvuWava5dPsmsMp384+E6AUj5H4tC5Xgy8hAULfNVKuZbye3Poala24
+         d6W22sHtxe63iHtV75cxI99COBMtrOqTUd/oF853VJKnhnhhb0sPIVwEYCNMz0J9kfJh
+         cxUUrDyydfHryTq4ky/PsWrBVF2hvKrP16PFKP6A7zdOWD8PzX3k5fJ4jnKd8dLBTdSp
+         MqkLF2mvP52Uf2eMh1TZ6oESY4Emz1+YH4FYr67DUInUpVJ/4v+0822+MovVHYVrVtAz
+         gc0Q==
+X-Forwarded-Encrypted: i=1; AL+hErH/9bHFm4nQ+npMEWVNZ7mT1zkzq87TRCuONgC/jSFIpG3AtDA/sQPYjNdHLyUmw1lwys0VqNFtrduzBGs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4F0wI3OCwJtj59iMX0fXEgi+4XuvpnMLJ3j9w6UMsF2urdMvK
+	tIOje1NtFm4FK9otBSOBzpKKpCgTrVb0eR4xjOnI3bBxK28lzwKQ4Tdwcd5vIihuww6LP5+TJNM
+	=
+X-Gm-Gg: AZFdTZeRpAJSQMt7loV4WOG21im6oogwx6uu4TFg4Sqj5yc6y/b00LGRiPJnslAZZYb
+	duLzxwBTLd4GaScp2FRi8FpPmoDvHYhnTwwGDjv3MNDVTGaOflHlXo7c4OQ1miXnHqztG1WF+M8
+	a2h6Zir++0eou1SlFJKvU8hIuAYjrUIPIzSZAwb++SLS6Q+SeMGVFD1TqtnBxRLr3SjDFvizD9P
+	gqG2vzA+jd4Dss8PbH10Krv+JEqOKf0eVcwC57sCkZflCfnnzHO/yNLMv2cD45ltnVfoB07t6sn
+	2v5Q5UoMqOVWKsrer7xCtpoJU8U1pxcxGUBek9RIKn9xrIE1UHAdEMbJvesGGahm/X0zK67ugan
+	9jiFL6Lm4Wac8Oz9Bnyu2NE+6FLwdPDhlGRJdTj6FJBK6mY/qRrS/LbR+5sjH33iQBisgBkE12d
+	L8khf0NTX7EDjLHr4OH19olOJ/urXKRdNjLSHqCNKPYrUL+51UhZfVDhXFCKFzHhlaDwRYqcTbF
+	z+7EX+v3l1FteFVJ4MCj/gDletFYgkl1vKbNJWMb3Hdvns8bT6uQzViWvxlnG6+gNCAoFoYYpB4
+	Ye/AA7m0HNIwt04cJVrFeir9KiPyZA==
+X-Received: by 2002:a17:902:ec8f:b0:2f0:313b:3f99 with SMTP id d9443c01a7336-2f1ba1583dcmr38672635ad.46.1796453043167;
+        Fri, 04 Dec 2026 22:44:03 -0800 (PST)
+Received: from AERO17.orionisli.com ([2001:49f0:d142:0:1fa4::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9d99sm23235125ad.16.2026.12.04.22.43.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 22:44:02 -0800 (PST)
+From: Pufan Jin <cyan2254650260@gmail.com>
+To: Bartosz Golaszewski <brgl@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/5] gpiolib / reset: resolve GPIO specifiers via gpiolib
+Date: Sat,  5 Dec 2026 14:43:50 +0800
+Message-ID: <20261205064355.137581-1-cyan2254650260@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,115 +98,61 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] usb: gadget: pxa27x_udc: unused pflags pointer kept as bool in
-  req_done()
-- [Low] usb: gadget: pxa27x_udc: commit message omits pxa_ep_dequeue()
-  lock change
---
+As discussed on v1, drivers/reset/core.c should not call
+gpio_device_get_chip() or chip->of_xlate() to parse reset-gpios
+phandles.
 
-commit 5f58fa50b677bda0e909e4f97a6e3ac181b4d2f2
-Author: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+This series moves fwnode GPIO specifier lookup and translation into
+gpiolib:
 
-> usb: gadget: pxa27x_udc: fix locking in req_done() on PREEMPT_RT
->
-> req_done() explicitly disables local interrupts around
-> usb_gadget_giveback_request(). The completion callback may acquire
-> spinlocks, which become sleeping locks on PREEMPT_RT and cannot be
-> acquired with interrupts disabled.
->
-> Use spin_unlock() and spin_lock() around the giveback, following
-> the locking pattern introduced in commit 8d63c83d8eb9
-> ("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
-> and commit 09bf21bf5249 ("usbip: Fix locking bug in RT-enabled kernels").
-> This keeps interrupts disabled during the giveback on non-RT kernels
-> without explicitly disabling them on PREEMPT_RT.
->
-> When pflags is NULL, acquire ep->lock before ep_del_request() to
-> protect the request removal and status update. Release the lock
-> and restore the interrupt state before returning.
->
-> Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
-> Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+- Patch 1 adds gpio_device_find_by_fwnode_args() for OF and software
+  nodes, translating specifiers and flags in gpiolib.
+- Patch 2 makes swnode_find_gpio() match a consumer's parent
+  gpio_device when its fwnode matches, so multi-bank controllers sharing
+  one fwnode resolve the bank selected by of_xlate().
+- Patch 3 updates gpio_shared_dev_is_reset_gpio() to match the
+  reset-gpio software node offset against entry->offset.
+- Patch 4 makes reset-gpio read fwnode_reset_n_cells from platform_data.
+- Patch 5 converts __reset_add_reset_gpio_device() to use
+  gpio_device_find_by_fwnode_args(), removing the #gpio-cells == 2
+  restriction for devicetree providers and the flag check in
+  drivers/reset/core.c.
 
-[Severity: Low]
-Should the commit message also describe the locking change in
-pxa_ep_dequeue()?
+Changes since v1:
+- Moved specifier translation from drivers/reset/core.c into gpiolib.
+- Added support for non-2-cell devicetree GPIO bindings, multi-bank
+  single-fwnode controllers, and OF flag conversion.
+- Updated gpiolib-shared reset-gpio matching to use entry->offset.
+- Derived fwnode_reset_n_cells from platform_data in reset-gpio.c.
 
-The diff keeps ep->lock held across the request lookup and the call to
-req_done(), closing a race where an interrupt could complete and free the
-request between lookup and removal.  That change is currently only noted
-under Changes in v2 below the tearline, which git am strips.
+Tested on NVIDIA Jetson TX2 with tegra186-gpio and BCM4354 Wi-Fi
+reset-gpios, resolving to PN.00 / offset 85 with ACTIVE_LOW, and with
+KUnit covering 2-cell of_xlate, multi-bank 3-cell reset-gpio,
+invalid specifiers, and software node lookups.
 
-> diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc=
-/pxa27x_udc.c
-> index 9fd079cb65c6b..2c4e46533999b 100644
-> --- a/drivers/usb/gadget/udc/pxa27x_udc.c
-> +++ b/drivers/usb/gadget/udc/pxa27x_udc.c
-> @@ -650,17 +650,23 @@ static void ep_del_request(struct pxa_ep *ep, struc=
-t pxa27x_request *req)
->   * @ep: pxa physical endpoint
->   * @req: pxa request
->   * @status: usb request status sent to gadget API
-> - * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
-> + * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave=
-(),
-> + *          NULL otherwise
->   *
-> - * Context: ep->lock held if flags not NULL, else ep->lock released
-> + * Context: ep->lock held if @pflags is non-NULL, otherwise unlocked.
->   *
-> - * Retire a pxa27x usb request. Endpoint must be locked.
-> + * Retire a pxa27x usb request. Acquire the endpoint lock if needed
-> + * and temporarily release it around the completion callback.
-> + * Return with the original lock state restored.
->   */
->  static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int =
-status,
->  	unsigned long *pflags)
->  {
->  	unsigned long	flags;
-> =20
-> +	if (!pflags)
-> +		spin_lock_irqsave(&ep->lock, flags);
-> +
->  	ep_del_request(ep, req);
->  	if (likely(req->req.status =3D=3D -EINPROGRESS))
->  		req->req.status =3D status;
-> @@ -672,20 +678,20 @@ static void req_done(struct pxa_ep *ep, struct pxa2=
-7x_request *req, int status,
->  			&req->req, status,
->  			req->req.actual, req->req.length);
-> =20
-> -	if (pflags)
-> -		spin_unlock_irqrestore(&ep->lock, *pflags);
-> -	local_irq_save(flags);
-> +	spin_unlock(&ep->lock);
->  	usb_gadget_giveback_request(&req->udc_usb_ep->usb_ep, &req->req);
-> -	local_irq_restore(flags);
-> -	if (pflags)
-> -		spin_lock_irqsave(&ep->lock, *pflags);
-> +	spin_lock(&ep->lock);
-> +
-> +	if (!pflags)
-> +		spin_unlock_irqrestore(&ep->lock, flags);
->  }
+Pufan Jin (5):
+  gpiolib: add gpio_device_find_by_fwnode_args()
+  gpiolib: swnode: prefer matching parent gpio_device
+  gpiolib: shared: match reset-gpio against translated entry offset
+  reset: gpio: derive fwnode_reset_n_cells from platform data
+  reset: core: translate GPIO specifier via
+    gpio_device_find_by_fwnode_args()
 
-[Severity: Low]
-Can pflags be replaced now that req_done() never dereferences it?
+ drivers/gpio/gpiolib-of.c     | 93 +++++++++++++++++++++++++++++++++--
+ drivers/gpio/gpiolib-of.h     | 10 ++++
+ drivers/gpio/gpiolib-shared.c | 70 ++++++--------------------
+ drivers/gpio/gpiolib-swnode.c | 39 +++++++++++++--
+ drivers/gpio/gpiolib-swnode.h | 10 +++-
+ drivers/gpio/gpiolib.c        | 80 +++++++++++++++++++++++++++---
+ drivers/gpio/gpiolib.h        |  5 ++
+ drivers/reset/core.c          | 37 ++------------
+ drivers/reset/reset-gpio.c    |  6 ++-
+ include/linux/gpio/driver.h   | 12 +++++
+ 10 files changed, 258 insertions(+), 104 deletions(-)
 
-After switching to spin_unlock() and spin_lock() around the giveback,
-pflags is only used as a boolean in req_done() and its wrappers, forcing
-locked callers to pass &flags as a dummy sentinel.  The conditional
-locking also triggers lock-context imbalance warnings in static analyzers.
+-- 
+2.56.1
 
-In addition, ep0_end_out_req() and ep0_end_in_req() still take pflags
-even though every call site passes NULL.  Splitting req_done() into a
-locked helper and an unlocked wrapper (and dropping the parameter from
-those two helpers) would make the locking contract explicit.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205063000.7501=
-5-1-xinsheng.zhu.ny@gmail.com?part=3D1
