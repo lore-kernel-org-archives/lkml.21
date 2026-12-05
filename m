@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431281;
-	b=bmhEPxUDVyaMIYQWqiklHAkGUQWVpqDzeYFh7iTPAggTRfpLRsRogzIEstpPuZHuSGZC
-	 zpAmXNVEPpFauiYYcPqo0BuaJjBuF4NHJ9wspwjls7XoaGK2wSwskw1oq3qycSvMgbK+E
-	 sU0mvSCxZ6ri1FQePAs51Zgre7Dp8e+QJ16PF5/naU/JYYZMxdUR5VZxZqYIRE0XXTWpi
-	 ce6bX4YYGFmcAZ2FsA3QHIFWl4AqcqYCs/y/JVTTNM793lkLsApSgNZnte147FLT8c5LD
-	 CZzY19UhSTYpwvz1x+MwGqk+wTk0bghiBu+uflJT29vcTY+FpKDIMzjSH3iWDzSrnng==
+	t=1796431303;
+	b=j1udO330iR0R6SusQeLw6ySwfvrN7pY2z6agq+8dZeZnUmicuhTyZQ5G4ujf28GJtKiw
+	 1ZZrzNS9cVSOSHLn03YciuuU2aCKig0pkTH5jBSLrqqTgIeYHGVh8BadK58EROakUWqw4
+	 eRP/wINvgn9u7KLBsgLI48iABHHWV05+Z1ozq7giqrL2gyRLkMD2e4WwaI4FCe/KrmySX
+	 Vvh3wR7RK1noZjQNXpoH+UISKvGAEKLRm2LSzUsfqR/Gat6W3wwItwMZ3AQhZEFxrv8tL
+	 5Fbr9epood8pYxONROvM+iz2gnPqfkSdOusx0S+BxONInmiYDp2omRGJiIwbK57YRyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431303;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=EE9vnXVBhF5PJCgiRX/PCBzyTiRunhbTwlOGmjIosUg=;
-	b=M7cPAjliNVbAZAODL63jcTw0QFoXT/HDvCpOEkhh8S8WFEvYg3pclNklErXviHp+jxqc
-	 xX9WYLiarFD4JW/VMJn6uWmilMOO5mUAqv/UI93yS7j0Mw5XDty626IN3KIoIPDJVNLqF
-	 2625KqOQZY424361VuFFJBx+VayCpEq8jXBD4/ONC01ryZgP2tri0f5YBG/rs5TySGnrh
-	 Moj4TAQ0nMe1Gpt3ljC4S1nOfpvJYcL4x7uNyEji8tNAWQEdB0hg6HeFkeaVxFGs3bVpP
-	 miY1JmvSDCauDaL5C3j8dnOQ5uEGccJcfvsLQqowA64n7B74sTWF5mCCCvZezy5fs6w==
+	bh=4JSctki+kMld+xFcEUKWHZpUohVXypwvrL2wQG6r2lU=;
+	b=3LZvTwb7+xpoQCgLQB6FddubxMjQpQHnvQo+fQ/+m2TN02T1qRixcqJ6OpqvOyYqJPWt
+	 nOo9jHPYfC22tk4zCWzc8uORjZoAjeH2lKQeYrX1i1k1HTP/DBNuR07MsOWumvIWkNZwf
+	 nmqtoErMYEc/bm2LMdfCNiY57WkVyUhkV4b5m4AyMEd5cWmvAkG/VsBs/iMLsZ9Ko7wIM
+	 aHOE1XNFaOaWFYMr4qLwEXSZSTCivkgOmZUmqi/KfxStOu4DI2dPWTRp9cJBzT/0yO7Wb
+	 azppw+hTvC4DvLxNEQjuOf6S2tHbdwV1EFNqJCcMAeTkXb+PjMbqz5dsN/KifHx8wmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kw8wgllE;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NeqlrBvy;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE0C606A330;
-	Sat,  5 Dec 2026 00:41:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCE0C606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C31606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 00:41:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C31606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kw8wgllE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NeqlrBvy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796431281; x=1827967281;
+  t=1796431302; x=1827967302;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=EE9vnXVBhF5PJCgiRX/PCBzyTiRunhbTwlOGmjIosUg=;
-  b=kw8wgllEI6Vd1bUmYKYx/oyW0OkGQTLw4QVM+J+faK43GVR+AOLsThvE
-   mcD/GQZhUnnjfp7hk1cq3KmIgFEirhTwtaqUX36XGNOVcstRD8SU1TPyY
-   FmF+QsM6sbPylEUE3HqlyrUHTzs+ZAHmVqRaOGZv9ZGO2se3TKSgKqojc
-   5Szw9q3A0lLVVdGvw3hMPgDira5ypni+rpJCFtDdjtcE50AVEC3slrb9y
-   bRy+7cnet/j0eBNhAM04ptvDAgFHibbNHp2PM8HwtEevLXL/nL+jx/Ax2
-   ouD55Idpm2aKi2T9dCdjH7/9taVpiKqgjvjQNLrPQXtFK3YVa18wDfjGy
-   A==;
-X-CSE-ConnectionGUID: tyf/Y9HHRniQI7Otd5I2ig==
-X-CSE-MsgGUID: AiAFgE/5R/SWQwl5ziWZQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5325091"
+  bh=4JSctki+kMld+xFcEUKWHZpUohVXypwvrL2wQG6r2lU=;
+  b=NeqlrBvyTJiEkkuOgdo3FPMYPCsGMAxyHygV6/RUoi5uQqXxALniAfE/
+   +tpYv6nKrzakBR5x41iXesgBWrjVME2Qf2avCG5pLs7U9ZVxN5zSSu3kK
+   mNsQt9/P64L0ZK0beCnqRJTh0/C85KL5J/H22q56x/xwn0YYskKgyl/7P
+   zTTH0CuYYgmBSgRf7IyADya29bYqzWVRxZHHmgGkmmvTW0Lj6zaQGLsx7
+   N5F9lbBXAWgiOQTEIaLPEUYQu741+oeJyvvPuZZfjqw9k/h35bQhqRWAj
+   ZbAaAS0oYsx0owhxCXt5FE1xJbjvM/5+H8IcN1ZemOED9LiIn6XLcCvUI
+   Q==;
+X-CSE-ConnectionGUID: Q41LJYXaTtuon9egSQ2SjQ==
+X-CSE-MsgGUID: +lHeKoUsT/2xjvONzOAbVw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5308257"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5325091"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:41:20 -0800
-X-CSE-ConnectionGUID: V2rp1gTuTdGK65D016xGrQ==
-X-CSE-MsgGUID: i3xflbtdQIGzvPGB2U+9WQ==
+   d="scan'208";a="5308257"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:41:32 -0800
+X-CSE-ConnectionGUID: /55Ow1eJTwulJIy2h3d9aQ==
+X-CSE-MsgGUID: Wk6q35GURZ+zV60IXQFBaw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="13992039"
+   d="scan'208";a="14464542"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:41:12 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:41:25 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
 	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -84,11 +84,10 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
 	intel-xe@lists.freedesktop.org,
 	Anthony Pighin <anthony.pighin@nokia.com>,
 	linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 05/16] resource: Check that the resource is in the tree when releasing it
-Date: Sat,  5 Dec 2026 02:39:40 +0200
-Message-ID: <20261205003957.3304-6-ilpo.jarvinen@linux.intel.com>
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v2 06/16] resource, kunit: Add test for releasing a resource not in the tree
+Date: Sat,  5 Dec 2026 02:39:41 +0200
+Message-ID: <20261205003957.3304-7-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
@@ -104,64 +103,48 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-__release_resource() dereferences the parent of the resource without
-checking whether the resource is in a resource tree at all. Releasing
-a resource that is not in the tree or has already been removed from it
-results in a NULL pointer dereference. Callers cannot check the parent
-beforehand without racing as release_resource() takes the resource lock
-only internally.
+release_resource() returns -EINVAL for a resource that has no parent
+instead of dereferencing the NULL parent pointer.
 
-Looping a BAR resize through sysfs against a rescan of the parent bus
-on a QEMU guest released a PCI bridge window that had already been
-released:
+Add a test that releases a resource before it is inserted into a tree,
+and releases it a second time after inserting and releasing it once.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000038
-  Oops: Oops: 0000 [#1] SMP
-  CPU: 0 UID: 0 PID: 49 Comm: init Not tainted 7.4.0-rc1-00001-g4aa3acaaeb08 #1 PREEMPTLAZY
-  RIP: 0010:__release_resource+0x8/0x70
-  Call Trace:
-   release_resource+0x22/0x40
-   pci_release_resource+0x54/0x90
-   pci_do_resource_release_and_resize+0x1f3/0x3d0
-   __resource_resize_store+0xf0/0x180
-   kernfs_fop_write_iter+0xfe/0x150
-   vfs_write+0xf7/0x160
-   ksys_write+0x6c/0xa0
-   do_syscall_64+0x3b/0x1b0
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-
-The double release was due to a race in the PCI bridge window sizing
-and resource assignment, which is fixed separately, but the resource
-tree code should have prevented the NULL pointer dereference too.
-
-Return -EINVAL if the resource has no parent.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Cc: stable@vger.kernel.org
 ---
+ kernel/resource_kunit.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-The PCI race fixes series mentioned in the changelog is here:
-
-  https://lore.kernel.org/linux-pci/20261125230925.2441-1-ilpo.jarvinen@linux.intel.com/
-
- kernel/resource.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/kernel/resource.c b/kernel/resource.c
-index 0c315c917fbb..68843852f342 100644
---- a/kernel/resource.c
-+++ b/kernel/resource.c
-@@ -218,6 +218,9 @@ static int __release_resource(struct resource *old, bool release_child)
- {
- 	struct resource *tmp, **p, *chd;
+diff --git a/kernel/resource_kunit.c b/kernel/resource_kunit.c
+index 9eeb2b1a85c0..c8e49f757efa 100644
+--- a/kernel/resource_kunit.c
++++ b/kernel/resource_kunit.c
+@@ -292,10 +292,26 @@ static void resource_test_region_intersects(struct kunit *test)
+ 					  IORESOURCE_SYSTEM_RAM, IORES_DESC_NONE));
+ }
  
-+	if (!old->parent)
-+		return -EINVAL;
++static void resource_test_release_not_in_tree(struct kunit *test)
++{
++	struct resource root = DEFINE_RES_MEM_NAMED(0, SZ_64K, "test root");
++	struct resource res = DEFINE_RES_MEM_NAMED(0x1000, 0x100, "test res");
 +
- 	p = &old->parent->child;
- 	for (;;) {
- 		tmp = *p;
++	KUNIT_EXPECT_EQ(test, release_resource(&res), -EINVAL);
++
++	KUNIT_ASSERT_EQ(test, request_resource(&root, &res), 0);
++	KUNIT_EXPECT_EQ(test, release_resource(&res), 0);
++	KUNIT_EXPECT_NULL(test, res.parent);
++	KUNIT_EXPECT_NULL(test, root.child);
++
++	KUNIT_EXPECT_EQ(test, release_resource(&res), -EINVAL);
++}
++
+ static struct kunit_case resource_test_cases[] = {
+ 	KUNIT_CASE(resource_test_union),
+ 	KUNIT_CASE(resource_test_intersection),
+ 	KUNIT_CASE(resource_test_region_intersects),
++	KUNIT_CASE(resource_test_release_not_in_tree),
+ 	{}
+ };
+ 
 -- 
 2.47.3
 
