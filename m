@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796466519;
-	b=Zyt45U/FK8OtCfdxhbpyDU7jDqWcHYpDtbFBthVZCP61+j6OFXwRSGY72JMnB3Lf95Ou
-	 cS8+ZxdHpQYA71sqL8p6lZ3MwXe5RUH20Z8PdMkiI788QphQWX+Uh+Vyd7wNYX+2H9LQG
-	 Ei1kJpz2p2F9hdn/40a3p4qj6GDRLaaYCEVO5YlDC35W+PAfgMClNIMLamgg2fSs5YILr
-	 GpXZN9rqatSrAUTRL7rUIed4hNvBAUwfzvg7oi9D7aLyY4keugToOTPxm/GRs3maUfzAC
-	 jBKimShhF0t/tvx62B+vwMT5JadHtg6jXs0HYbrbP1BC8J3XFOQmHorHNOZuCrMflhQ==
+	t=1796466520;
+	b=kRwb/iV9sCDDhUHH31jNE0QwIJXj4cSmV73q+X7V4+BJ0jWPK/Kb3w10VVV1U4LbcDgi
+	 C8k+6QalBl0pQkUrz0KFjdLNUKRXXBJMFivgIklDma9a5uHvKhfLxgoc8ZwN0aRHiQkB/
+	 qeK8kpIfxZ8vv2s8E4UT+kswwSEnDZ5f9GU9P2VySwQ3VHabuD4qEbm1M7eZ6YPYCNXe5
+	 NOvzs9qMokr8bTiiPQlwjJUd029zwhmKI/ymUO6b0D6I3by3ZIXnK5gMfHcYmpexEOdjX
+	 5Nr9a/uA6JxFQ72/5pPjVXkkXPk/TI5Ty4AyredKJg/7ctOT7ct4wCYhZxfKNZVPFiw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796466520;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZoMI/A8XEY918ZwQD/jyOy+sAl94Tx0tL4hbbKMI22k=;
-	b=k/dCrss8NsCcvBwdsGtICqcy3gJdYtrVHuVTTPGYbU+GOxLenOT82lRuW0nET5P08ro+
-	 Qt6LhXET8l7SWBC7Soy/kMB7CWhA8fnjyQxJIbSMJ9yH5y5RHNkny08FJi7ARG3xfaIS4
-	 0+ISY86twMddrZlNEkFauRdRttg/k8UpD7GxT3H1Wv1eePLgsqnsu0vHQOANzN33tAS7z
-	 FzN6cPOJjIk7a+cExnWXV7ikkvQy0zS94JrX24Xm6HLffaRxupqDbyFSed6c3jwnjmFYd
-	 56tYqBzR78Fq21eVsltULEntJkZVsebkxuzdb9G52NPNGLrEum8CxfbSo5srApmBUug==
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=CCjqqtQdZDq/1AwQ9Ukl/6kM1Zt202ILlCgkjEiq77w=;
+	b=gYpjwitpUnEq99UlSyWKQL9nam85nZb7JI2bA6ECi82I+Se1uGb4EKWXgdVlsqZyxgE/
+	 s4plgT0Vg9XPuJTQGvZqLpdstzFm3HuEKFCA4tygpOhIXi5iM/ECL6jDfkG+Bo1qVg0ap
+	 5Vi9VHs0HhBXyq8MuFcPkcfTJaxk83D3j7k89mwpWupc7QnItCfQ7Ju0UwxnwAYaNfPZg
+	 oyVVcTBViKVmL8eaTMSSsCfHtuyvPoTWUcndcEc9Rx13HjjfnTfFRZwNxch2RVXO2jk0e
+	 jpVcgTHiSw2vy18p385EBUg0ZMDsSMWo7VXI1f8+EbnYlOT0Cqlso7wLnra1WQzo9BQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WM5k1Zly;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0KvLK1OO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B16606A682
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5B16606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB4D7606A688
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB4D7606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WM5k1Zly
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a357b1c649so996684f8f.3
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 02:28:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796466517; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0KvLK1OO
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8a070781f63so916853b3a.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 02:28:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796466519; cv=none;
         d=google.com; s=arc-20260327;
-        b=nV4Gu7Zd853cRhbISOXjtFFqFhnppX7fh2g0ABPQMMx+KtkQByfIKbwd0VwW59uK4B
-         saBChwyfZ8A07pk/KuosBSPonFx4KsMGIJn4xX/8Kg4JIavYHX6YtOs6DlMF8+Ktsx4N
-         9mQU+whMWfSmfKm2UZ7YJtUk6/E+UF3n7lZEOGhRr077l0+fxoAaAiShyTU8mdXAwMAA
-         Wq10pOXySHlF2LlrovYUBSx2A74IlKTAGwYioEMUSGInAAF5WAcxpegO+fPzuduObF18
-         nQMyeW2GQSiyZScPXtltWF7pq/mg4M1fNw9elt/SlkjyHjsTsic1qed9QrS03z82FJRJ
-         e+Pg==
+        b=eseTQsGd/Sr+41p0zeWzN22gpfUGJeojcyTJ8vYepUSQp3yE/ZjcmmJVRH06Bktl86
+         YbaJhGHXxPIFel1e7zedY31OBdeme96czpy6Rfc8cxAAUS8n+rUbyq+qgtXIhbTloEUS
+         fsFvyAqo9k0Pc+BvGk6qpiisqXG9r7znYSrEMrlqeXh8ULexjtAilN7RFusUV2jdlMAP
+         su0FKlnIhU6Ez74NS26hQdAEy9yXY8+Al0tWaHnoElu3ZxtRz4TRgim1A0XpaFQ2qdho
+         f63b0HUcD9Z4/MknKquvq904tJs1+lUrpvcacMI3CfCCDYURCsumW50j7N+p1JSS+Poz
+         8N2A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=ZoMI/A8XEY918ZwQD/jyOy+sAl94Tx0tL4hbbKMI22k=;
-        fh=hVj6GnwHY7OUQfSst7knrxx0V+uwyZX60DFM9viI6AI=;
-        b=YKvEaejUEFfPvenq0ZPBbapJ0OM7L6IcIESqlnS5ABdj7Fr4V7yt7RQNFtctBWUWdo
-         3zwhfphxtk0CUgRJNh7AG9Zq9Qlv/bpx3IanKzl+Gtk+GyAwSWD/cKShmwGJGcW5GOlX
-         V1Wn69lOI6Kf4alK+f3OlYq8fzoTEpvnyicMnuvuUkvgOshtEffqKxT8FtHtFU7raHps
-         6IMakHHDPwwUBA2Zz1M3X8ZGeIK7MoFibAZpIVCZdp+Glmxteeb5cRTYghdHWa/IvPpz
-         C69yeZ725vkXzT0c101QelSCl3UFPTTP0RBFN8LY60mOwhI7rIYCTjO4X+VhJoqvzupn
-         Z2jg==;
+        bh=CCjqqtQdZDq/1AwQ9Ukl/6kM1Zt202ILlCgkjEiq77w=;
+        fh=jXI6M3+cM+tlC1ah1fe8ZhO0Qt/OACep5IFx8L+emE0=;
+        b=roGyGwkmgKUuNWBUB/SP6a7Rhm34JFnHZuiy04DV2W6yFP11Fm7xo0F/x+j1KqCSDB
+         04DoKXS6WyIX7MO1WCSDAuLMSx5ryqiiqmN+3PUamdGPs2zPNq5RIoREW4rmT1XRnsy7
+         QgPIVFbYkb141dRhVXgyUg9iJkjSSg9VYtLACC3eNV0LRZc1PUqeD8rHVv0n69Rrvmcv
+         C5LFYgiTKhTyuDnXTL6wMcoy6Zn1ReyrsS/XUOUjjTnYy1z7UxnyHp0TbyyxyA/7B25W
+         eT/YqkrLnD/tLtfGuJMZTY6K9/OURcGIjMDekL8YyqEo2WW5dWV5WIzpVyEkLH1ApxdY
+         JJiw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796466517; x=1797071317; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796466519; x=1797071319; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZoMI/A8XEY918ZwQD/jyOy+sAl94Tx0tL4hbbKMI22k=;
-        b=WM5k1ZlyTBWQ6t0R1miHYTmex0kSgWHgbaExtDOE6MmmZ/kj54MFAugPDxQEJ7mKQr
-         Sz4udjFCklqHGcu8zSvhNGHeZiei8VCFuKClNmthw8lBpPSeLdAIietTC6nem9PEJZsR
-         deaaiqEekC0FtOhRiXk5xotUQvbNTpRZU8D/UbNrRs6m6yMo9Z1Iz7bFKoWsUlDIta93
-         HYtOfrZMOIbI4zIzHBF/H2LIkS0tf8D/dtd99OVypetiflAPjA2W0kOWpQE0yVFzunat
-         v9u1+hMViFjgz2zNzkI6/4EBIm/XkSCZlR7Go2t4y/ALboarim7Zq4+MH7xO6JO14njN
-         4mfA==
+        bh=CCjqqtQdZDq/1AwQ9Ukl/6kM1Zt202ILlCgkjEiq77w=;
+        b=0KvLK1OOzI2vXQC9K4gFGXhl/aA+T2SGf+fL1cFJLWQJqXxAdyfk0FTZA0L8CrcbT5
+         rxTVDAIiI4lIUB4KzLL1uidFCifcB8zf+zVYKYTH713gH2R8UGSORRKSxypMewcyAVXn
+         oyqHYrUYzruIf34RBgnPUwpft5Eam706epWW5FUg1s1Ke9RjS2hKQbwv5a1L10fScuwp
+         lH4m9wPzastOhkZzS6aMf9gGvbIT9emaCBFU9y5hXrJfnAjIL6TM0bR1Zd2SnwaL6l0/
+         hJpb34D+ougqUI/HAxpsiwNCeNazlHWGRrD6f+goeqZNnOu6kYzTzd+vAVKeJIESBBkn
+         rPOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796466517; x=1797071317;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1796466519; x=1797071319;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=ZoMI/A8XEY918ZwQD/jyOy+sAl94Tx0tL4hbbKMI22k=;
-        b=FDPqv/kNrWY4PgLX6lfN75swLezUfiGwys4vw/TR5bFGzbadHv1k7T6o7ZMkc97I8A
-         wQJ1L5hOGAbCSwDHHjObnhPTcBQS3gt+gMH/BTm7YiQjPIK08D93EZDgdakVi2s/ykX8
-         pkf7qL3ayDbwCbUthVYT6Fq41grNa9ZZ3SrcOUnUraovUEyeZ7vEViSb9zDsj/Jv4X8+
-         BQeIGxAe0zr7l85S/2SQiV4F/qHiin82IIjbnKoB8UMh4JSEKO1vawsRSu2QyFrDKXBJ
-         HeSkRlqruGddoFG1FRMhStNIFE06OMd1pfH7RlS4eQXllf4Bl9i2XEzQ98ne/KwAKdFu
-         HQAw==
-X-Forwarded-Encrypted: i=1; AL+hErFl3N+TsosIswWN/EYW/ibRoUCE8nERE7DJj8zaHS2EBJ9g3S/QW6MqnSnCd5S3YbhOpqxU5TQOchNqaDI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxTKtGKlBoe0c2skWWPP4zfvLe0y2ir2kMPrRy76u3IblO84Cl
-	62Ar6P5o5macwtUvEIcIrx3Fib4I5umRRr8xHX3uepJqfPbHkMs8ct8fPHZlQo3rwrHqPgq9xx8
-	6IHvY7HVPtqllUE6xOn3LlMPs/q95YlA=
-X-Gm-Gg: AZFdTZf4mHc8hqurawY1H3TDzhIJA0wsxUScbD7JiPIrDMzyt/q6dtLi6PijswhLeCS
-	8yGQ0BsBOOTy1dKSNvdhbbBPKMn2BXbNhakOc7anH2oZ/EH2UIWwMLTvuofGnvLNC3E6RBzWJwW
-	25Ah2z4LRfRtgj+nlEqfeUnaqhJnzKKjWMgmfOUWcj7mKbCLhrTUozq4JKjoUM+8XtZs5Q/27X6
-	OPrrTf5cAiapZBYBvxvwOcjPJH35skhnSK2QYwB18yxPjvnseIiE2ok2r759eNBhwmXY06GGKm3
-	lohtMGIKdbRzD7pgiyXdMRJISIgSlcA0Yu/QpeXz9+VIeRVVBheyMMgJiJeuRaN0NHAtM6C0ATr
-	c63XmxxEBm5JaRcbLKwNDhwdLyMTIc/Yzd2ExwKZEWxB+bdpKrRNmCWXmj0zZZgDu0sDGC4wgf4
-	zlzyPML1o2t2qwa30D0LX2WE4qiopEhTPlh0QiM54xQesZo9CI
-X-Received: by 2002:adf:e00e:0:10b0:4a5:1789:90fe with SMTP id
- ffacd0b85a97d-4d1ea1d5fcfmr6278040f8f.32.1796466517128; Sat, 05 Dec 2026
- 02:28:37 -0800 (PST)
+        bh=CCjqqtQdZDq/1AwQ9Ukl/6kM1Zt202ILlCgkjEiq77w=;
+        b=cRPe9w2trN06spyKvfsLpnU3gE19s+wThQHXjdVGdK+pzGpdyFe9aIvqgs3F/wU9nz
+         wl4ejaNXbLNdR1RcfV+GoVcEzovD90R6zKOJ4iFpOL4f/2ad36mPOC+YSrDKWVm19hh7
+         cfYKu4eO0ZI4uQKoiilZJP5GUTWQbYortZdJIkvH1hJIVXUDTTh519Iwfbkh0HsUHMmo
+         l3/6i0MecpYKCu6bsq/Ra3I74CPJXGunnFJILPH4kAbg0ZBQCUc+8zjPu+Oc1A7lyJdd
+         544eektlBbSMUZSxu6H8txaJBYWhJDzcqHBpB1efS+0/l8UI5rsFsyjEFZQgy0ua5P7I
+         fl4A==
+X-Forwarded-Encrypted: i=1; AL+hErHQef3jBlRFIAZ+Tv1pY32An1kcvPHsPnfn0mT7BA8910FGpJ7Xh81CrfS8eniDrDLQuVXuploBd6Md2z8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/t5Pz1Pvnd7tlUnby7F8K0iD5Z9uWXtc1HcgKPslXZQAemYYSS
+	qxkf1C6HLUAxvVs52RScOOS6IX0Y3SV6BoQBinxVMM6UlK+b7InJ3Bn6r4QBfP2x7VQRftuLULv
+	uu64tKtOMqjsJlfgJ95D82QckxnBq/24=
+X-Gm-Gg: AZFdTZd88w8EulsfCiMM7kZfi+WIgYvmYHT3gB2tfHcw9sgYoHBSeO/fJT+dAoVksSm
+	XsdTUErN9hUZ+KxyX72cJ+q6sfGQhnA8N3B7I/5ZKicr6+dS+wqap8AaPSOVhXKS23KJLJArGXR
+	bf7BWJWCkvd57CXgZlIInZJb/Lima7rmmH/9MKFrN/+GfzF7UdLsu/Q+HAw0N6Eamo6R5DUUWle
+	zfUH1igi3mIG2fgr2uMl9XQDnhaWEHdKqr0Uba/Dd/5FYuP4pYSZbchis4MVgC3jtRu68f0UA1t
+	Qdm3fWz+O4cS1IfDD1y/u66zcAUTO0Z1CZ0EcAgfnCWCZiwU3jyV8adonpU3ns0lmzeAzaEg9mK
+	9vZifeYeCXzheq0xe+CqTL8bUqr4elrc/72S8ZaHbQxmr+/hh+/ETxyZjst+6PXcygPubL+bgcY
+	o1Qyi+Xcw1dKlej0IKzNpUSU7aJpiaVxf+bBq0Dq7wtr/zQk/AWK4=
+X-Received: by 2002:aa7:888e:0:b0:87c:e6aa:30ec with SMTP id
+ d2e1a72fcca58-8de2e2e72a7mr4303901b3a.49.1796466519072; Sat, 05 Dec 2026
+ 02:28:39 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,160 +104,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Yudi Kurniawan <yudikur245@gmail.com>
-Date: Sat, 5 Dec 2026 17:28:25 +0700
-X-Gm-Features: Aa3M54qP1VlA9IEHslFtcQcTUkNYaasPgGPs83Pj51VzP5xZS8IoTYgk0nQD4jM
-Message-ID: <CABWqakMcXs1d8DQZ_Tascptkkjg2bP7te9zKObEFF=U5pOAjrA@mail.gmail.com>
-Subject: [PATCH] media: dvb-core: stop the feeds that did start when a PES
- filter fails to start
-To: linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, dwlsalmeida@gmail.com, linux-kernel@vger.kernel.org
+References: <20261204111644.63432-1-phucduc.bui@gmail.com> <20261204111644.63432-4-phucduc.bui@gmail.com>
+ <475a1771-c5ca-4e20-8344-a60df3ff39e3@amd.com>
+In-Reply-To: <475a1771-c5ca-4e20-8344-a60df3ff39e3@amd.com>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Sat, 5 Dec 2026 17:28:27 +0700
+X-Gm-Features: Aa3M54rCrJq7eqsZjNP_iUIIC-urCidFCfogwF41pSbgEd0-4E1t1xNUcuFQlkw
+Message-ID: <CAABR9nF6Aft=faoog0nh8mFagpj7EvFf7=XaOhmUY3BcGKq3iw@mail.gmail.com>
+Subject: Re: [PATCH v2 3/9] ASoC: amd: raven: Use devm_pm_runtime_enable()
+To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+Cc: Mark Brown <broonie@kernel.org>, 
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Syed Saba Kareem <syed.sabakareem@amd.com>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Kees Cook <kees+treewide@kernel.org>, 
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, wangdicheng <wangdicheng@kylinos.cn>, 
+	Chris Bainbridge <chris.bainbridge@gmail.com>, linux-sound@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-dvb_dmxdev_filter_start() starts the feeds of a PES filter one by one.  A
-filter can own several feeds: the one created for the filter PID plus any
-feed added with DMX_ADD_PID.
+Hi Mukunda,
 
-If one of them fails to start, the error path calls
-dvb_dmxdev_filter_stop() to undo what was already done.  That does not
-work.  The function returns right away for any state below
-DMXDEV_STATE_GO, and the state is below it at that point: either
-dvb_dmxdev_feed_stop() already lowered it to DMXDEV_STATE_SET earlier in
-the same dvb_dmxdev_filter_start() invocation, or the filter was never
-running and the loop runs at DMXDEV_STATE_SET from the start.  The feeds
-that did start are left running and the driver is never asked to stop
-them.
+Thank you for your review.
 
-The failing start is easy to reach.  dvb_demux allows a single decoder
-feed per DMX_PES_* type, so a filter with a pes_type below DMX_PES_OTHER
-and more than one PID fails on the second feed in dmx_ts_feed_set():
+> > Changes in v2:
+> >   - Enable runtime PM before registering IRQs and components.
+> >   - Restore mmACP_EXTERNAL_INTR_ENB in probe functions.
+> The kernel patch convention is "Changes since v2:" not "Changes in v2:".
+> See Documentation/process/submitting-patches.rst.
 
-  fd =3D open("/dev/dvb/adapter0/demux0", O_RDWR);
-  ioctl(fd, DMX_SET_PES_FILTER, {pid 0xfff, output DMX_OUT_TSDEMUX_TAP,
-                                 pes_type DMX_PES_AUDIO2, flags 0});
-  ioctl(fd, DMX_ADD_PID, {0x100});
-  ioctl(fd, DMX_ADD_PID, {0x200});
-  ioctl(fd, DMX_START);     /* returns -EINVAL, first feed keeps running */
-  close(fd);
+I will fix the changelog format in v3.
 
-With vidtv the mux allocated by vidtv_start_feed() then leaks:
+> > +
+> > +     rv_writel(1, adata->acp3x_base + mmACP_EXTERNAL_INTR_ENB);
+> The parent PCI driver's acp_init() already writes this register and
+> re-enabling it in probe is redundant. Drop this change.
 
-  BUG: memory leak
-  unreferenced object 0xffff88800fba2c30 (size 16):
-    backtrace:
-      vidtv_psi_service_list_desc_init
-      vidtv_nit_table_init
-      vidtv_channel_si_init
-      vidtv_mux_init
-      vidtv_start_feed
-      dmx_ts_feed_start_filtering
-      dvb_dmxdev_start_feed
-      dvb_dmxdev_filter_start
+Thanks for pointing this out.
 
-commit 9fa26c971ca3 ("media: dvb-core: fix feed leak on failed
-DMX_ADD_PID") closed the case where the start fails inside
-dvb_dmxdev_add_pid().  The start loop in dvb_dmxdev_filter_start() still
-leaves the same kind of leak behind, so unwind it there.
+As far as I can see, acp3x_init() only runs on parent probe/resume, not
+when just the DMA child is re-bound while the parent stays active. With
+devm, unbind can clear ACP_EXTERNAL_INTR_ENB via the runtime suspend
+callback, so the interrupt could stay disabled after re-bind.
 
-Stop and release the feeds that did start in the error path itself, and
-clear feed->ts whenever dvb_dmxdev_start_feed() releases a feed it failed
-to set up, so that a later stop or release does not follow a dangling
-pointer.  Skip feeds without a ts_feed in the stop and release loops for
-the same reason.
+I don't have the hardware to verify this, though. If you still think
+it's not needed, I'll drop it in v3.
 
-Tested on 7.4-rc5 in QEMU, 2 vCPU, kmemleak enabled: before the patch the
-sequence above makes DMX_START return -EINVAL and kmemleak reports the
-leaked mux; with the patch applied the same sequence is clean and the
-syzbot reproducer for the DMX_ADD_PID variant stays clean too.
+> > +     status = devm_snd_soc_register_component(&pdev->dev,
+> > +                                              &acp3x_i2s_component,
+> > +                                              NULL, 0);
+> > +     if (status) {
+> > +             dev_err(&pdev->dev, "Fail to register acp i2s component\n");
+> > +             return -ENODEV;
+> This is a pre-existing bug but since this patch touches both error
+> paths, please fix it here: return status instead of -ENODEV.
+> Returning a hardcoded -ENODEV throws away the real error from
+> devm_request_irq() / devm_snd_soc_register_component() and makes
+> failures harder to diagnose.
 
-The problem was located and the patch drafted with the help of an AI
-coding assistant (Hermes, deepseek-v4-flash). The reproducer, the kernel
-builds and every test run reported above were executed and checked by
-hand. I could not identify the commit that introduced the error path, so
-there is no Fixes tag.
+I have addressed this pre-existing issue in a separate patch immediately
+following this one in the series:
 
-Signed-off-by: Yudi Kurniawan <yudikur245@gmail.com>
+[PATCH v2 4/9] ASoC: amd: raven: Preserve probe error codes
 
-
- drivers/media/dvb-core/dmxdev.c | 34 +++++++++++++++++++++++++++-------
- 1 file changed, 27 insertions(+), 7 deletions(-)
-
---- a/drivers/media/dvb-core/dmxdev.c
-+++ b/drivers/media/dvb-core/dmxdev.c
-@@ -490,8 +490,11 @@ static int dvb_dmxdev_feed_stop(struct
-dmxdev_filter *dmxdevfilter)
-                dmxdevfilter->feed.sec->stop_filtering(dmxdevfilter->feed.s=
-ec);
-                break;
-        case DMXDEV_TYPE_PES:
--               list_for_each_entry(feed, &dmxdevfilter->feed.ts, next)
-+               list_for_each_entry(feed, &dmxdevfilter->feed.ts, next) {
-+                       if (!feed->ts)
-+                               continue;
-                        feed->ts->stop_filtering(feed->ts);
-+               }
-                break;
-        default:
-                return -EINVAL;
-@@ -575,6 +578,8 @@ static int dvb_dmxdev_filter_stop(struct
-dmxdev_filter *dmxdevfilter)
-                dvb_dmxdev_feed_stop(dmxdevfilter);
-                demux =3D dmxdevfilter->dev->demux;
-                list_for_each_entry(feed, &dmxdevfilter->feed.ts, next) {
-+                       if (!feed->ts)
-+                               continue;
-                        demux->release_ts_feed(demux, feed->ts);
-                        feed->ts =3D NULL;
-                }
-@@ -652,12 +657,14 @@ static int dvb_dmxdev_start_feed(struct dmxdev *dmxde=
-v,
-        ret =3D tsfeed->set(tsfeed, feed->pid, ts_type, ts_pes, timeout);
-        if (ret < 0) {
-                dmxdev->demux->release_ts_feed(dmxdev->demux, tsfeed);
-+               feed->ts =3D NULL;
-                return ret;
-        }
-
-        ret =3D tsfeed->start_filtering(tsfeed);
-        if (ret < 0) {
-                dmxdev->demux->release_ts_feed(dmxdev->demux, tsfeed);
-+               feed->ts =3D NULL;
-                return ret;
-        }
-
-@@ -775,7 +782,20 @@ static int dvb_dmxdev_filter_start(struct
-dmxdev_filter *filter)
-                list_for_each_entry(feed, &filter->feed.ts, next) {
-                        ret =3D dvb_dmxdev_start_feed(dmxdev, filter, feed)=
-;
-                        if (ret < 0) {
--                               dvb_dmxdev_filter_stop(filter);
-+                               /*
-+                                * The filter state is still DMXDEV_STATE_S=
-ET
-+                                * here: dvb_dmxdev_filter_stop() would bai=
-l
-+                                * out and leave the feeds that did start
-+                                * running, so stop and release them here.
-+                                */
-+                               dvb_dmxdev_feed_stop(filter);
-+                               list_for_each_entry(feed,
-&filter->feed.ts, next) {
-+                                       if (!feed->ts)
-+                                               continue;
-+
-dmxdev->demux->release_ts_feed(dmxdev->demux,
-+
-feed->ts);
-+                                       feed->ts =3D NULL;
-+                               }
-                                return ret;
-                        }
-                }
-
-=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=
-=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=
-=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=
-=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=
-=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90=E2=95=90
+Best regards,
+Phuc
