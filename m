@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443456;
-	b=HXO5xoA7KbqjxLplM38KS2hwBKd/og3EPGcHCW/6ex3U6g9ds/9Rl+PK6Jk/CcLsV8MW
-	 PEvnZ/cd/gpYj84tIuHQmuafTK4v7Lfy4gGJsdsG5BKNRqvj6cpTMzAR4FIUj0xeEnnsL
-	 BzWoV/HeRSKRSFaosERk9bUNGnOa8lyRR/YH3aFg29zul2HvdWoFaflg0kBhz+Jqo7rzH
-	 Dn1tK4lWevtlHWJbsaZvwwOLtoBAD8Cjt5+pvlfgSFfKXA0WEAc63BximYat+ZPrG1tuF
-	 Mv8O86y/mglEPYyGGwEf08RbK9e3lKDEbMdTxv6kpLAIgmsiCS3LuzXwn8g8ycxlbrA==
+	t=1796443607;
+	b=V5gji5zaZOZnUvpg8nPjga1UnBaKcqRjCBkHVABZu9B+KdjeFDE4Ddr7nxH7+q1b1P1a
+	 dE862JFoH2GKCA03Ts/LyKViMg5e/1IjtV7NYmGthJs/v6MpGfZfyIZZqaEZiwb90qg5n
+	 3jeA+gLvvfdVQ+2HYegdjqlbH24XEVFDFWnPiIkUx6Mwbi8XyjyzcIns6YZKLD3kwnQHo
+	 DkF3SBr4mXwbMbRjfu5mWIim+1Y3KMJ/hFhCX23bpsycEqR0cMMfW3BZ8YZNwnzQ2uYEH
+	 BZLnIdv7bNogvzV9NSlb63loO7wGQHoWmNRI7NututnCUX6VpNXgTRRjdLT0WGn582Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443456;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=W7QTcIcKmTAarFGFPJ1E6P4mJZzSMlWwbV312IWaZgE=;
-	b=n7cwXZs+ZmHA3oADU11CVn6kOFht2ebjzWiGmDu1XHUNI8yxjiLcYZnww/9KOGc/HAdx
-	 zo+LBJlr1ytz6hwHmqhztA9sGPgn1weyaruiwdMygVQFADxBZvyeZvWIHM8LOGlCWgAkg
-	 hdjP2qKrxczGl9+Av63bjwhuJUEKb0tzsaCC8aMuoLXmRUVlTeNeGPrLst9Sqsx3jphqn
-	 sFdHY5Vm7b8CJnZhZimNtevLdUiCwJXXkjEtD+ulLgVJwtKXFt/8epCsQvYXVc47MtmIs
-	 akpAV97r4S0CT0APVDesKe2MPg3M2k9HBiPwaH2pYo4oEKdrF4l1ZiFC+Ncg4aJLL+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443607;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Njvh9hyv7fZf+g48ehcWsIZ8+mECUNCoElqUmBa+GnA=;
+	b=vunxI460oEdbIQ3tegp2watB5P2C01IkiOc6M1NF8gVGL2SB01GhktOxokGZoooiZ0aO
+	 ai2Q6pJaYdD0J2r3B5r56LTONSV5jXQZ4zgBwScJ8uW7PaJT+K3iMudPucB90RqA7M+bJ
+	 JiSNXgrBmXMspdofZ9leVxnOuyUke/AjrNrX1ZKjrjbbCv3/vHZj5R8DHa26eiWsoN1WL
+	 bAm55wEFFUEeyYRfcvwHCN21g8vJaHmvZqkmkNeveJJWLS3sSkPwHdSlpMe7IDaHDGTnK
+	 iphPVdrJTJ/na+PNxBeWsluciWjIbsQgILGdqpWlWKqds8tHXQam3pgo84nZqH3VKrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dTAFlVrn;
-	arc=none smtp.remote-ip=209.85.214.225
-Received: from mail-pl1-f225.google.com (mail-pl1-f225.google.com [209.85.214.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE85606A334
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:04:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BE85606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dTAFlVrn
-Received: by mail-pl1-f225.google.com with SMTP id d9443c01a7336-2f045b921caso11416345ad.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 20:04:15 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796443454; x=1797048254;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=W7QTcIcKmTAarFGFPJ1E6P4mJZzSMlWwbV312IWaZgE=;
-        b=A1TD6eKcBCE+6MOKhCr8SyA+UpN3uHkm0vXjeFVhnIc0d9EZDkJ9v/oboG6u2bSPoF
-         LjW/PughBUgIkZde30xUSZvOO1YyCtnksCGIgpiG+7CoFpPG4BgV6Q4w4j/V9nwOhKPM
-         lU5RgP8J6VN6nbwdVsehdX+k6eLrTQd/vrtKEcFnhVci97bENM4Yt9Uh+Qox2kXoiSKo
-         JWTIjrbnoKgnPoDjEqd4HSEll99ibi6G4tTmSh8UJBNDZ4bvezF3qWwGOtKYuwexydq7
-         GUn7105fh+GJ/R76Cxm64Yeq3ygzGYoofVv2OoMC/yjc381EIcji6CJ/lAj91Xnru78C
-         GOkw==
-X-Forwarded-Encrypted: i=1; AL+hErE+ecPRtsTKG43VLblKqZy+iwr70NjJZrj3B9/eh4k/BvoAuEA1TiqRtXRZdnQixmVnN8QiJ54mrQbGU80=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGswjYmC88aepnxfCNEEJ4ncAaGAsNg0ZDOgB6Na7k/GHpvZGGk
-	/QZSQqbKZVZjUjBDHd/a2Nb5BdJZiKiaInBgSyJSzXYe/uxohrW1/NXxEg5EfgIczDmLkjAWrkQ
-	a8risF0X2CPxeAEwdLB3RIl2gSUfR+jHYtIpRGqap7vJugrH08TlgGN0GkWmsHxPWB3wGmMR0i+
-	Yn/Q3pvreMV9Sj7+IViVi8wUb5+qUmdC01t7lBLzUPpVoVRyzTXNUVReUleB8PmQ9Gd2m9+0HoM
-	B+6AMmw8LLDIc6A9s6+6ot0
-X-Gm-Gg: AZFdTZdnnd40AQl5o4CA1O3FKFH9Jpp02M6r980IT/b7FQXeWo8L3uARg5Y4028NRv/
-	XUeGIkbiTU3p/WFjMvuJX2TsUt7QdL3U1RUvnHURR7qg/W1tkCOmmTid97CzoxYTw15AWbrihuX
-	h5Ql/MofmjMkINEW4I67V858V8GBi219tzOs46zqMgUZ5ajnucz8Xk/BWumAWSmIBioElR6lCA1
-	SK08XHGkprK1SJtA0CUMJd8haFuQSQC85NLKwD7Cru04Zl/HuCBDDhT3PU057Gbr82DQjQvHoOV
-	CDVBz38rMBljLjDgqiqOZ6fBXNuNCcpzNHdOsZtsFPeEvaVyK2Piny+mfo6nEUxAk0Ikt2zV0xo
-	QNnksmm1J6d5HK0a4DV0948GfJxkgg5V2NcySdgwOjm6sai3wBxvv+tNmdV+xQor/zSumZW0Fmf
-	/WQn5wn7du8+eZNtjDJz1LZTnpyjpWSfzBODvGtYux
-X-Received: by 2002:a17:90b:280a:b0:3b4:1621:ba5d with SMTP id 98e67ed59e1d1-3b5e0695e75mr3660068a91.38.1796443454206;
-        Fri, 04 Dec 2026 20:04:14 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-27.dlp.protect.broadcom.com. [144.49.247.27])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5ddb91193sm2969558a91.1.2026.12.04.20.04.13
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 04 Dec 2026 20:04:14 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5fad69bso2431375c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 20:04:13 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FA73606A690;
+	Sat,  5 Dec 2026 04:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA73606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796443452; x=1797048252; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W7QTcIcKmTAarFGFPJ1E6P4mJZzSMlWwbV312IWaZgE=;
-        b=dTAFlVrnUhKZ/KYpE6PdfnonXQMogyyOisfMfA8eTnQOySoBYlj7/iqhWgc5GzLSRq
-         7hgok0MuVZ8bH+v4GMGkYW76luY/JKDTQRGDwF7tGLd1rsIvZPE+XjuF1w3OJETpVgGC
-         ORouSwmMYv/hC8OKxZ1Oxx4pNxxeJcbNH5Ctc=
-X-Forwarded-Encrypted: i=1; AL+hErFTd4EzxO2nwUYxTnUSCHJijSqrAwuk3hqgp2Ki+EO90EmT+EkyCeZtf6/hDqEbo1lFE89F3ADeOFGsqZQ=@vger.kernel.org
-X-Received: by 2002:a05:701b:220b:b0:144:fa57:c617 with SMTP id a92af1059eb24-1b5d710fcdemr3561825c88.34.1796443452553;
-        Fri, 04 Dec 2026 20:04:12 -0800 (PST)
-X-Received: by 2002:a05:701b:220b:b0:144:fa57:c617 with SMTP id a92af1059eb24-1b5d710fcdemr3561801c88.34.1796443451924;
-        Fri, 04 Dec 2026 20:04:11 -0800 (PST)
-Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm11835431c88.7.2026.12.04.20.04.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 20:04:11 -0800 (PST)
-Message-ID: <7fbbcb99-45f7-4e0f-8205-dcb9d36f8014@broadcom.com>
-Date: Fri, 4 Dec 2026 20:04:10 -0800
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Njvh9hyv7fZf+g48ehcWsIZ8+mECUNCoElqUmBa+GnA=; b=P2SSakkhWxX0V
+	p+/p6qgTh0jvt0Bl+TdGBDyMmSZXscFoNLWH3F6Wh4touO0tkFKCCppOKaCo2Ivs
+	JiRjMcKNGIWwajI95F9O8uhDGTij5vpNwyw3gx+fiIDNr2er0fmtgBCrHbRr9lN/
+	43j8NTwId4Rx/MOHoeS6wwGytBgTbM=
+Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:8411:b67:b89f:b740:9ffc:43e])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkCWtfvEjRNrj4eRAg--.8942S2;
+	Sat, 05 Dec 2026 12:06:29 +0800 (CST)
+From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+To: dsterba@suse.com,
+	mason@kernel.org
+Cc: linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+9b287ab048073bea5a2c@syzkaller.appspotmail.com,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn
+Subject: [PATCH] btrfs: grab delalloc inode before dropping lock
+Date: Sat,  5 Dec 2026 12:06:25 +0800
+Message-Id: <20261205040625.15636-1-26031212468@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,69 +59,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] irqchip/bcm7038-l1: Fix potential stale handlers on probe
- failure
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, tglx@kernel.org
-Cc: bcm-kernel-feedback-list@broadcom.com, radu@rendec.net,
- cernekee@gmail.com, linux-mips@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20261202-85cdeb22ca-irqchip-bcm7038@mail.sdu.edu.cn>
-Content-Language: en-US
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261202-85cdeb22ca-irqchip-bcm7038@mail.sdu.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkCWtfvEjRNrj4eRAg--.8942S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tFyrKF1kXrWDAw1UGFW8Crg_yoW8ArW3pF
+	WxWryDKa95tr1qgF4v93y2gw4093Z2g3y7A398ZF4vvws3Aw1ayrs7tr1UZasIkryIyF1j
+	qF45A3WUXa98Cw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9G14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j
+	6r4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr
+	0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI2
+	0VAGYxC7MxkF7I0En4kS14v26r126r1DMxkIecxEwVCI4VW8XwCF04k20xvY0x0EwIxGrw
+	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
+	14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2
+	IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxK
+	x2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI
+	0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7sRifHU3UUUUU==
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUSEWsS2c1VWAAAsk
 
+During transaction cleanup, btrfs_destroy_delalloc_inodes() removes an
+inode from the delalloc list while holding root->delalloc_lock, but drops
+the lock before calling igrab(). Inode eviction can then clear the
+delalloc state and free the inode before igrab() has acquired a reference.
 
+Call igrab() before releasing root->delalloc_lock. This serializes the
+reference acquisition with the delalloc cleanup performed during
+eviction. Keep page invalidation and iput() after unlocking, as they may
+sleep.
 
-On 12/2/2026 3:29 AM, Guangshuo Li wrote:
-> IRQ-domain creation can fail after the per-CPU parent handlers have been
-> installed. Freeing the controller without clearing those handlers leaves
-> them referencing freed storage.
-> 
-> Track each installed parent IRQ and detach its handler before releasing
-> the controller. Also unwind partially initialized CPU resources.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: 5f7f0317ed28 ("IRQCHIP: Add new driver for BCM7038-style level 1 interrupt controllers")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Fixes: fe816d0f1d4c ("btrfs: Fix delalloc inodes invalidation during transaction abort")
+Reported-by: syzbot+9b287ab048073bea5a2c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9b287ab048073bea5a2c
+Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+---
+ fs/btrfs/disk-io.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -4470,10 +4470,10 @@ static void btrfs_destroy_delalloc_inodes(struct btrfs_root *root)
+ 		btrfs_del_delalloc_inode(btrfs_inode);
+-		spin_unlock(&root->delalloc_lock);
+
+ 		/*
+ 		 * Make sure we get a live inode and that it'll not disappear
+ 		 * meanwhile.
+ 		 */
+ 		inode = igrab(&btrfs_inode->vfs_inode);
++		spin_unlock(&root->delalloc_lock);
+ 		if (inode) {
+ 			unsigned int nofs_flag;
 -- 
-Florian
+2.43.0
 
