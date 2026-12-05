@@ -1,55 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796438937;
-	b=OUSP7qLsmTHY6KBQu/zFuN7d7fdlzuTuo/pcLB+rkP5Z4ycqvxf5kovixKzvnqRiilHP
-	 P/LCi2TEqEDiYFjFUgd+TUaO1+JNB3RRz8sHfBqk4U+Lxb1MXUDtVHJDnhS6Jz7VHM7PB
-	 PWH+2Djs+0R4/Dmq0Mi4VGhSR4jV0gYuaNDWQD8EYIc7T81HkfC8enGePd3OvV7nNPLNE
-	 WXNq3qmIgrSP0WCDbCXcif0U5/eqA4dENrnUi8XNlyL/BMtLAqCPuycUb103ViwvAgoCy
-	 Io5bvndluaw+zbGl+qHZfVSJfpfh9llmyVZNq3/jtorzPEQyLFrFLYcEMLDnQYVz+Tg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796438937;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NzIzGLJmraYcBmzowjkIvW4QA1VcpD0is42abqu1UZQ=;
-	b=amMorrryH3RQmyAF5dixaJ4XfepSbouNRUFuArrLk/PoN5Y+isoynlTa2Rlz7id6f+Na
-	 hfv6KiIiuWwCY9lvi5aVZADkzj7wGZgPenIPpLJ/9SHEZOrZAhPAaK2FNGKW2/V81UVIX
-	 j9BeyXhAqyI49wAt/89qp3AujBQMAhZhDrQOE8wDhTQa6E0ZAVIdeN9NAvXTMw1g9pN27
-	 NockhoJwgI/8d18anMEUMHF9TL6MAT9GK6Fm4O22AOMTvGt4wIoOV1/LbZUXvViIQHNy1
-	 cJpC4dQFI8g5IzctTjUJNAMqWF8sDhnD3zhddngmDIpfPmeeBPM9y1FvSnOiEnrDmSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDr3jP3g;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796439324;
+	b=fz0FHDL0OWA1u/gYC7K+Sqc8BaKAjC2EDYfibzsIpkEVkJW1AKKzbaCSSrvZWuSyLI1O
+	 fGLMXjxNTOMdZ2T9EfabwN73bnoR0VnKMGWyswfB5OynQeIPC0cijnF87BCnpK1VmIt88
+	 U/dA+nlRL6M/lMEGqDl+0AQh1+7Sn+II//vUVkpi+6qr4wYSUGvw9pLvlKjUFfkaKlW8p
+	 f983Hloj1zuE4z+boVWw6JuCkE5UFKmogcQjg5fi8KvYwzQe6oANX0izd0fxNXXFYZXKE
+	 Krr2oS/QTsXH51CFifpxpRZ4qn9aTktbMIfJkLL+0BiP/QaRLb4LexMLdYqwZWH+7QA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796439324;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=pS3EvdYYUndTobu3WZ97qFkO4yv/2nKdHJkDikEssbg=;
+	b=VKxmlPt4htOtEFf44o/yemdZ24ZICxaK5KE0cPWnWsbv8g5DWWqe8l5FFhqCR+30Dq1A
+	 Ap4rKvmke718fFO2OT/22pTdDoAeomciKNcpbIDDsipA4CmeQqlWosQhW+LfIugLl0A/s
+	 gPBpPRLZT3fyEWDWXPdoeugS6L6WFdSwkKtrtcwauyYtIFZNlHBKIlbraZ/8sd8E/EVhQ
+	 z9YAp0qgtsWseWDh8WdZ2k2kunX5W7OmbW6L1PadHMtYAalYQsKA0XcpitcBZOhpKfcEG
+	 Ccm+ZBNFI3F3tG+bGRw+E7p4Zug1T8wVEwIE7lABvSi5mrgAxITLj2PXJ5r1xSg6bxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHlHwwwZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93FFC606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 02:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E56606A322;
+	Sat,  5 Dec 2026 02:55:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDr3jP3g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7781F00A12
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 02:48:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHlHwwwZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796439324;
+	b=cLa1jcFSiPNT7gM83hO3ILP7jk3cpVGqM0SlQsDZQHl4UbnQJ/nLfdRR+VJpg1pJ1qtW
+	 WdEk5WwIiJscLz+e0jYVKhjpD8cqPhvV793HtqY27w2S6lDemvEBcsGHBvMLVaUn3sbJ0
+	 VHk733dp7miEIpr0r62bAiB1eYU9ehfUB1Ff0hm+W3rIIWFpTRAI7PgOOEO+xUnEC+Iuv
+	 oB2lNCHb5x9ra4aG781oJc8IIu7rCc6/PwYGUeWdR3yzrqicc51Ct/nhYifIh9EYq6kPd
+	 nQMkxqdRIvfm2XzMmO5cxr+ERfzu0/DY4vTT7it5WVgGOskp30V0rVfT1OSVz+8XomQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796439324;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=pS3EvdYYUndTobu3WZ97qFkO4yv/2nKdHJkDikEssbg=;
+	b=aMZwDxDn1ft7ThONpLUKKZM+aDXbya4Ep0uZucpC6Q45LjojbTfiX3S2ESsV5FcEHjse
+	 rXvAV/dPo7fWI7Rwk9ZgbvO0dUra1Ep6IXYNmRDoOF+ci9vKCI8rCJhftt6F3rSY9eixq
+	 ITZp5CE9gIWBUvECAP8meV2w6pBvI9yavu5auiVHJukV8PiMBEAnhO5EF+liggBNBpsEO
+	 b6OFFpgstjYFdUSG5YVFhlkl6RB9+PEPxoetwNRpApjtHAcsBsePVSJ2M13CgSAawS1Mz
+	 1wbEpDIvQm4bYdxC7slFfZQe1iENAiewmP9hYtlovOXCqDDpkfb7nEUiyJtxXlgLtCw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A58231F00A10;
+	Sat,  5 Dec 2026 02:55:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796438937;
-	bh=NzIzGLJmraYcBmzowjkIvW4QA1VcpD0is42abqu1UZQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=fDr3jP3gu96b0WlEQwUt+nrpSXZBDCq9cpOHwV5jiJruXuyD1AOp+0w9Cf1HN9ytN
-	 W13jRhLAbspaAGy8CYN72f0XqofkI2H+KlMiDQ4TfpbjBsRmvmCnDB4pHrnkgPQxUY
-	 GAMgg5Spn8tPzDPCv6J893gPUFeoIJ8h/ExNHqFR08rQO09zQKEtxqbBf6mhkY6AQc
-	 n76aoasCLMusv73fC9Oa0T2cEPHBy9wBf27afnn0WHL+CVyRnr4fBSwirOls5Ce2ed
-	 m3hQRuikDP9GbFf12tKupPdGjEBwYJTlrMoiMRJUJwodJwoybZLjm2LxI2XXfgXdmL
-	 WLGiFM3aZuXlw==
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso1939951a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 18:48:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEVYOdCIa6uW2tUMv2bHa5TWUM02M+TpzgLmagFYuzj/XRuVZC5TCO93HuxitN0q4xQfYVOr0crQi/nPmQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEo23ZOggWTNakRt86qUGzmQJ3NVghMcMEhLa1IrIDNSzG/q1Y7
-	cV4NzrUR7t8ezgFao9GR5+QMFYfROIdor/JfS9zrHdeq5VgZ8UsFiNaWzLl3bAVtpg3ErNJA5za
-	xj4QVIdrqMSyQv+e6TGn/Pc0fA+AEphc=
-X-Received: by 2002:a05:6402:510f:b0:6b4:2aa6:2bf7 with SMTP id
- 4fb4d7f45d1cf-6bcc1f2cf42mr2403591a12.17.1796438935871; Fri, 04 Dec 2026
- 18:48:55 -0800 (PST)
+	s=k20260515; t=1796439324;
+	bh=pS3EvdYYUndTobu3WZ97qFkO4yv/2nKdHJkDikEssbg=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=nHlHwwwZP8rG8TZfHof5cl3N5ECcQ/98tvz9iI+GkSkgz+lekxjiFu2dIvh4MYOu/
+	 qeudax1C/QakWymzfQ1KG87kep8rVNWlmkFgt+6B7696QOhg7azjBntE+X7Qn37hP6
+	 ++eGBak3g+CAnYKTcWRK4vXnmmQR9oy+FvU9TEgLPeqtOD7MPKqV4zKpUEO/6mlUvi
+	 Tqm0xFAsdrnCKLXCuwr65IP8moGuYzzQkWIfUR9rNcN9mYxHeLSgmGIfeaSbwHjV33
+	 dTxwIZoegFhhDkG4xBSm/e77mbqSL9xEXDec3Ax/23hdrDXy6Gp6ybepE+5dWXMuIN
+	 blRFnUcuEDeAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0B24850155;
+	Sat,  5 Dec 2026 02:55:23 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: rva333@protonmail.com, amergnat@baylibre.com, me@adomerle.pw, 
+ devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v7 0/3] soc: mediatek: pwrap: Add MT6789 support
+Date: Sat, 05 Dec 2026 02:55:22 +0000
+Message-Id: <20261205025522.1434-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,30 +89,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <ksmbd-compare-user-passkey.20261204@iiitd.ac.in>
- <20261204151451.3533017-1-piyus@iiitd.ac.in> <20261204191617.574966-1-icb@fastmail.org>
-In-Reply-To: <20261204191617.574966-1-icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 5 Dec 2026 11:48:43 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8_4kSmG772cEe4+zBQybFza_--AkN_hT=DmL5=39pTdQ@mail.gmail.com>
-X-Gm-Features: Aa3M54q-4clOj5utK_Pm0Fq_BQVZhoSurLvLlyaIQqRHd26nDHLDx-Q9Ltm47xk
-Message-ID: <CAKYAXd8_4kSmG772cEe4+zBQybFza_--AkN_hT=DmL5=39pTdQ@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: compare the passkey lengths in ksmbd_compare_user()
-To: Ian Bridges <icb@fastmail.org>
-Cc: piyus@iiitd.ac.in, linux-cifs@vger.kernel.org, senozhatsky@chromium.org, 
-	tom@talpey.com, chenxiaosong@chenxiaosong.com, linux-kernel@vger.kernel.org, 
-	kapil@presceralabs.ai
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796439322; l=1483;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=ACeD5SWgyLj/KRPsTZx2H4mJmtkSXC5o4A4YCx6Y9/I=;
+ b=/8ErLCpmuUIOUZkFXS3WwYm/YaqyG8Doiba5/C7dlAzz1jaQAA9lt+Qs16MQZTehGQg3t1eu3
+ iuvjgCSpBcUCuTsvTh8S3Z5fE6pNo9yv3SDs+0/5gooWI1J2eEOU3SD
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
 
-On Sat, Dec 5, 2026 at 4:16=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrote=
-:
->
-> The size check makes the compare safe for every caller, including
-> ksmbd_krb5_authenticate(). destroy_previous_session() already checks
-> the passkey sizes the same way before its own memcmp(). A later
-> cleanup could have it call ksmbd_compare_user() instead.
->
-> Reviewed-by: Ian Bridges <icb@fastmail.org>
-Applied it to #ksmbd-for-next.
-Thanks!
+This series continues the MediaTek MT6789 (Helio G99/G99+/G100/G200,
+MT8781) PMIC wrapper support originally posted by Arseniy Velikanov
+(on CC). Original authorship and Signed-off-by are preserved on patches
+1 and 3.
+
+Changes since v6:
+- Patch 2/3: tightened the commit message to clarify that only
+  PWRAP_WDT_SRC_EN was written unconditionally on arbiter SoCs, while
+  PWRAP_WDT_SRC_EN_1 was already gated by PWRAP_CAP_WDT_SRC1 and is
+  moved into the !PWRAP_CAP_ARB block for consistency (per Sashiko AI
+  review).
+
+Previous versions:
+- v1: https://lore.kernel.org/linux-mediatek/20250715225746.1321-1-me@adomerle.pw/
+- v3: https://lore.kernel.org/r/20261126031001.27288-1-iasnezhkov@gmail.com
+- v4: https://lore.kernel.org/r/20261127030009.10572-1-iasnezhkov@gmail.com
+- v5: https://lore.kernel.org/r/20261128043629.67417-1-iasnezhkov@gmail.com
+- v6: https://lore.kernel.org/r/20261205014926.58916-1-iasnezhkov@gmail.com
+
+The v3-v7 rebases and arbiter fix were prepared with an AI coding
+assistant.
+
+Arseniy Velikanov (2):
+  dt-bindings: soc: mediatek: pwrap: Add compatible for MT6789
+  soc: mediatek: mtk-pmic-pwrap: Add MT6789 support
+
+Ilia Snezhkov (1):
+  soc: mediatek: mtk-pmic-pwrap: Skip WDT source and init on arbiter
+    SoCs
+
+ .../bindings/soc/mediatek/mediatek,pwrap.yaml |  1 +
+ drivers/soc/mediatek/mtk-pmic-wrap.c          | 50 +++++++++++++++----
+ 2 files changed, 42 insertions(+), 9 deletions(-)
+
+-- 
+2.54.0 (Apple Git-157)
+
+
