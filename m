@@ -1,128 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441319;
-	b=USKJK1MKnbhCzz3QuQTJpI6/aA/+Enb5xGE++ptv4o7Fr/Rol6e3NVSYYj+LBg1Q0x+S
-	 +xZaP9r/YC9NnacmQGPOAdysG0dAApiKt1XtYUT4tspupRVE3lbwXVd1xXdzjr7uH7Xlv
-	 gL0ymdqHQH7ogjtRu2BKhaeW35dK6I3AQR3XjPi9sCqVj1jQnE+ql+bDgtkQw1ex/aFP5
-	 7bln+sfPYItfEgomJ8jcU9B64XMFkdez8c97lNn7f4C3/Z1XWHYITIJH57uZrUoTwICFF
-	 6ChPFlvA2zX6BB1PcANhAAgNcLdlu5BEfbfuWLcB0mfFEnQqX4bQ0ZeEvT0ok9ZRJvA==
+	t=1796441326;
+	b=Ha++BKF+sh1QBnF+68KUtcSEnyskogEogyKaRMQJ8X0BTe7dWX9zM6a7z5bC7V/caTRI
+	 JLwHLdw40b8cTPev7pmObUGE5/gYBHQDxE87PwfQB2ybvSmEctMi0/ibMACWba3wyKGVf
+	 rsA51wz+XBzOHlv8j60pZmduGSfgm9AhMVHnRM177hrTmBlQ1DhLi/qvvFJHS/dv3LipN
+	 dMA0HA7Mwgg8BL98jJ4PhahEvELz+NY3kQhrZuVQKxwoQ2RUFvl5MVW7PIHMkI9MtPVBB
+	 EOivl/d9Xkzi+gl60O2kMz70fxyhgpPtYdunedFOxT3ai2jg1mqi5yzM7XJPPXjwCLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441319;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qfSRkkyjnk2ycCjcav6TQIvo0AFJ/vgddQa81NRPMzI=;
-	b=gIjbe8v5tDGIaE/oQ/zIdHf7ZEFD/pChKrYyadf0U0fWcLHh7vB1zNp9MR4+lVDwgj6w
-	 RgMPtO2ZRHlOqWp/tOqBMx3xE8czweb42o5WYI4gFbc+H0Xgs6XEwIz1t0etX0g0/Z3ng
-	 YV0//oTwgrxbaVd4ERQNJfceEYhx8MXgFmA1Xt0nt7zSjTwiK3XFeQ47E65G8mNMPAmlI
-	 UrqaI3x0seM8pD+VMjs1gRj0x2tJwsIUo1UTJ96ZQwYB3cdKN66UrCJUfJQRkeudvyaAn
-	 kscZ85ndRI3BMa/hd+kbPVcW7pgWYn0ynAHcPqwVzc8lHYJrrQmgGGBKiZ9z4A07Btw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441326;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xWbH0xM/CDPvL//NNaSz4YWXvWBE7h/xyWT0PiKD56k=;
+	b=3iU/zjwp9N/BcnmMUMGG28flv41LkX/Me3T4cK14E6Lz4NWo61bGdJacjGVIskICDPVW
+	 eAtrO2Yn1i6l2uHUjal7teABaG7D6yQLH28+5+JTagby/VNKzuKqrae+gcVQZ8sjNZ0wR
+	 hNHWzvBXw6cjLMMb+sKYAOpB10Cdl+BvGFWfAr8IDu+7Z1lPgUt9o2QJWHethJNQg7yrF
+	 AFQPlxiAjbpMLc6WghV/d32i3UqFuhzz24Ctyti1l+StvUXVZCuvWbTo+u5+mqFuU3+Dv
+	 fUvWJLZJi3flDSKZjhOv/YypZ/gH3gN2z3XHt9YVKqWapf0mVpGjq93zLTCnYh6B6Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7j4saV1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FtGLAG4W;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2CA0F606D018;
-	Sat,  5 Dec 2026 03:28:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4165606A6B4
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 03:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4165606A6B4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7j4saV1
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 14A0F1F00A1C;
-	Sat,  5 Dec 2026 03:28:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441318;
-	bh=qfSRkkyjnk2ycCjcav6TQIvo0AFJ/vgddQa81NRPMzI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W7j4saV1+Te6sTIVQFQgb62YXGnvkKNhhUnRSeIP4Y6DwdcoPrRZsDI/qNZ2+ciMK
-	 PvSYRKvVjzt9DxZ9Eqs7Y21wnBDCuVN+TNmj2fJ8viDQtvbkcLJDpEP0zBgK8X6FT/
-	 bjP435dkuLRb30w67CEQ7YMqUwqhlyYnQUwDmS5GwT+jPTeDppJdTHIxMIqRGpJF3T
-	 vTLTjK/esaO7ECznal4oZaXgrRWp/tf8JzK7UB41sqdm8EFMS5EXkL6fcnqSOx7wg0
-	 xr0YeKqKqqt6naN8zW+uN9aU5f7XrPNWO159Sc3Z5Ltdy4e8tsJya6Tcb2TYiw484p
-	 uh4j4R6GPp97A==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	bpf@vger.kernel.org,
-	containers@lists.linux.dev,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FtGLAG4W
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55dc111ae86so11850951cf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 19:28:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796441325; x=1797046125; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xWbH0xM/CDPvL//NNaSz4YWXvWBE7h/xyWT0PiKD56k=;
+        b=FtGLAG4WioyiPfIQ8PUu8KiJKdR7BrBAf3VCNs05oSh87s68uNpbD9jMzeXeutz+Lv
+         XsLT3z7IKwd06Ew3WRW3eU/r+RX8I5lr+hW7GC8DxIqobaa/U7R/Y8Ati95fvSxJTN2j
+         qRsY3SW6CP2DOWns4o59aqCOBJOjrg2gXaRFcAttDv0lGfejtV73wDgpwaZu6baTTvRd
+         dc+TuAqEnzTD7hunlLVeeqSR8PFWcHbVMJiZYijU3aI8DW+eBM6gMu+60un5jHkBudYs
+         2JcGwQOxmuNre07t7jdFfc9q5JVykP474OYsZsGIQsc0rXmYiGLwXtqKPzgxbeySHgiA
+         S1jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796441325; x=1797046125;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xWbH0xM/CDPvL//NNaSz4YWXvWBE7h/xyWT0PiKD56k=;
+        b=tXKJprwe+GVUX0SVtVEUID9KWZ9LAIaeBlK8M9N7AQgamm4x5uo39a8z+fvp5hToWf
+         rEDba7gGrwdpDRhnrRafZUd2h745Ct4MAVukbW8Z18tzeJYXMmwEGycejmsHYWePFFVt
+         7DAdoqU0AtDGv9Btpj2x24KdhEa12ImNZo7WgA5oLEoy7J4mJK0KImUsWd+ZWHT5LWi9
+         KI1ItZzijb2H7OjHfMtVpHgMXs1SBSCJMtYeNOXmQxzqn2+ij58T7YiZj6UW9j9f+9Qx
+         qLEDqndfZyrEpDs44tKi0/foVBhrxOSrih3DdMLEZG2zHIp2GwKcaQRM77J4aP+nvhPe
+         Gv8g==
+X-Forwarded-Encrypted: i=1; AL+hErG5sKgt7e7OwlBOvCn1XFrX2m4QyCzw4ME3IsAZp+lN7Ri6YOhzwF6wc5yI0sgtgmItZp3zLFm5XgWL1Ek=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/W10Iahpz6qmPWQSFGreXco8pVu9CHW32+TykB0yxM44u2bkF2
+	9UHk+hb4oNsosJLnH6H0Ie9kgu0CAslmU2jrSyuUKUfDoYDO3S5zZ9v9
+X-Gm-Gg: AZFdTZelLUfDWz3zveCHDCbIcmeZXeoT6ZGHSvp8CZavAIIBv7X5rLWWh04I/xDgTYO
+	KmGb+4dObzhvVGXpzsDl2RJ/+0Zra0CMYBJidHLBjyM0IhlmQ2cFJIqiBjx2qoeWG0OPF+vSwR2
+	+5Lomzk7QyNcwFHA/74/9c5SLmes2/Q5lueLQvoiR6jYsfDvq57zqaVkLTPAxze84We2O7+7KKD
+	AudIsM3WDH6RH7NjmoyGHhNVqz0Fv+fnmY66mMxreiElCmlDgEecAHClSXnS8mOn+61Rjy70+qN
+	2+kLhs1hwtw3pPjJxiVyPuAeUiYy5x6h2PKd7X1AWzyXLKV0Hj19K3yS3BZU2xsllha53Ptw1Or
+	4aB/3m3aYT7bnb4NAwHrsM4P/6WO4kkDkwRFveOZ3cPe8m0/K48v5nVncHQvbtcA6h3v7g15iKd
+	az0fOMt726HhhCl5XnejXbLf8XVdszpd7smHsE4s6zQInL6HNoiNsi2ug/qmywll8xXJ7sBK3jW
+	XeUoWr6BlvQvG7k0lCxYv10KBZ1WxNC0phqDVL3S8gLtIFe0U8YBbxCvX2yTBh+XONAxwZ4Ozap
+	eyQaqoC5Hmh2F3EHi5ToDij7E6g1Mq+rNe7NDGew0RjZ9vHZVqrwpYcTgJzIn1aSY62viU1jakb
+	uU2gw0Cmx7wjHDe1J6yhPEm8bZn1l/yXDxPiVvUYrpOQ8H6TjMf1ixNYwwvM9qcbAqiKF3mFy
+X-Received: by 2002:a05:622a:a58b:b0:535:2047:6363 with SMTP id d75a77b69052e-55e38598444mr69339681cf.6.1796441324758;
+        Fri, 04 Dec 2026 19:28:44 -0800 (PST)
+Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e366238bcsm36225571cf.6.2026.12.04.19.28.43
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 19:28:44 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Eric Sandeen <sandeen@redhat.com>,
+	linux-nilfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>,
-	James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>,
-	Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 28/28] MAINTAINERS: Add entry for RUNFD
-Date: Sat,  5 Dec 2026 05:26:33 +0200
-Message-ID: <20261205032633.1702772-29-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH] nilfs2: keep the current mount options on remount
+Date: Fri,  4 Dec 2026 19:28:40 -0800
+Message-Id: <20261205032840.96219-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -134,35 +100,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Record maintainership and mailing list routing for runs across
-their uAPI headers, core implementation, and documentation.
+nilfs_init_fs_context() fills every new context with the default
+options, and nilfs_reconfigure() installs them as they are.  So a
+remount that does not repeat nobarrier, errors=, order=strict and
+discard resets them:
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+  # mount -t nilfs2 -o nobarrier,discard /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  rw,relatime,nobarrier,discard
+  # mount -o remount,noatime /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  rw,noatime
+
+mount(8) hides this when it is given the mount point only, because it
+then passes the current options again.  Before the conversion to the
+mount API a remount changed only the options that it named.
+
+For a remount, start from the options in use.
+
+Fixes: 36defdd9d7c6 ("nilfs2: convert to use the new mount API")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
- MAINTAINERS | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+On the for-next branch of nilfs2.git. Tested in QEMU with mount(2), mount(8) and fspick()/fsconfig(); with nobarrier the flush requests were counted before and after each remount.
+Found and written with the help of an AI coding assistant.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0308f4f17cd8..9076380f04e7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -24597,6 +24597,16 @@ L:	linux-rdma@vger.kernel.org
- S:	Maintained
- F:	drivers/infiniband/ulp/rtrs/
+ fs/nilfs2/super.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/fs/nilfs2/super.c b/fs/nilfs2/super.c
+index ddad1e4f55ce..a4e17d6ee8d7 100644
+--- a/fs/nilfs2/super.c
++++ b/fs/nilfs2/super.c
+@@ -1286,12 +1286,18 @@ static const struct fs_context_operations nilfs_context_ops = {
+ static int nilfs_init_fs_context(struct fs_context *fc)
+ {
+ 	struct nilfs_fs_context *ctx;
++	struct the_nilfs *nilfs;
  
-+RUNFD (CONTAINER RUN DESCRIPTORS)
-+M:	David Howells <dhowells@redhat.com>
-+M:	Jarkko Sakkinen <jarkko@kernel.org>
-+L:	linux-fsdevel@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/userspace-api/runfd.rst
-+F:	include/linux/runfd.h
-+F:	include/uapi/linux/runfd.h
-+F:	kernel/runfd.c
-+
- RUNTIME VERIFICATION (RV)
- M:	Steven Rostedt <rostedt@goodmis.org>
- M:	Gabriele Monaco <gmonaco@redhat.com>
+ 	ctx = kzalloc_obj(*ctx);
+ 	if (!ctx)
+ 		return -ENOMEM;
+ 
+-	ctx->ns_mount_opt = NILFS_MOUNT_ERRORS_RO | NILFS_MOUNT_BARRIER;
++	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
++		nilfs = fc->root->d_sb->s_fs_info;
++		ctx->ns_mount_opt = nilfs->ns_mount_opt;
++	} else {
++		ctx->ns_mount_opt = NILFS_MOUNT_ERRORS_RO | NILFS_MOUNT_BARRIER;
++	}
+ 	fc->fs_private = ctx;
+ 	fc->ops = &nilfs_context_ops;
+ 
+
+base-commit: 499a46e4a0f0ff642d5fe2a53bb04a0de64cfe74
 -- 
-2.47.3
+2.39.3 (Apple Git-146)
 
