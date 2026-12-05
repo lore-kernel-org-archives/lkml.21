@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.71.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443276;
-	b=cjIrZOa+mhE1UlK3R3ZBP7yKJkonCppoWgdVp0GhR/I7lSoRDQX1gF/WqQzOjTFhUrUC
-	 pxbSiwTriNMIMjdp+YNzitVrKyqlFqI76oZ4JqX80HmP5wEA+BcCs8pOvd31Fpdvyq/W8
-	 Z9NIyU1+qSbAsHxFxo/nZTSN8pFBFM8eolpmyu3ggEtcw3tgyJQ86VZi0S1iJ8pl9Bx4+
-	 EcWFPabEMFV+Vzclf7fqzkGqPso3S10Q00NDlc+ut6HlFTsiMbIl62Tiq09KtjYbeWTnW
-	 O330ScDkjIhGxsQPeI5NFlQSd56iX+0hbxEffI9e0IpSo2tNMvhMRNXvPV+td1nkAoA==
+	t=1796443317;
+	b=2LvvWJIjoxZSwjgRPehovY4rHM/wSldLjmglU43JgQRhVgQBdYQv/J7CrbJmna4jvDtK
+	 gw0rU41fuw1s3OwinCUCVNaLWnWCiFZ8r5szIyo2+ohqnqXOY8xYmTL7/BbkJ+aQhN1d7
+	 t4ULLIcEGTwyODYOWCEL+iOFgRYzpUqw82XXaWvf6UuzvKSyRYuZJ/3nPDmP8oM4/De+L
+	 0TaOk405p/DuLiACPT+oQBh57cHYdCn7pYtgGoChTBwcO3bWOfPfvjIb8u31j+nm61RNe
+	 s2zxXBL74QqWxw6/BRlPHD2Ki0KOgZNvq85ZIExt30L8R6INikIUZG8f8+kJhRUb7Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443276;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
-	bh=Vxw73810a8Ulir+NqvhAbJtGaBM2TS6qJgBr9LNhDbw=;
-	b=I5KimeThq2XBjx+aV1dHT4c2/am0V6LvWlV3VO3IghFb8kPguLFRLfHfP4xjZvqTU6w2
-	 uSLaJxTSpa3egRAirvcNoiC9Yjnqw8806jW2PJ9sfnu+TeC68IwzACgM+oIZ6GIuk4Tsc
-	 mIWp4ae36RZjx+uqjY0xmbD+Lvod11aTO1Nblp4SSrUmbFA7wJMbeZVKhor60heeqwOhj
-	 RzCbemupcF470JjGHUlau+oIYJm8vOzfDt18TEJIyfO8iR/TKFtO4jvvS62Yn70cZK60y
-	 PKTlh1CgkXTxNgsWueVEBx+zvc7NHVtZKcGLHXG+BekcWZR8TlelCUv84sj3ek/bCTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443317;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=O8xqiF0VVg9uPj3R3wzS/odqshjuGRt3yACyn4BvwHk=;
+	b=hO8VoBxIorUF81k4PNooAk8qk2B3Ohcs40fpDMFlp6HqlHy8wrS/022aLcfjaG5Q26oA
+	 Bohr6m6gwxU/dRycH7rINGvNpODVMBWvfoRn6FXpqQNSntnClK577AEG4Sz0NF4ExqpX6
+	 oDHT0AX195vwCxj86gTqBkEub6UlJeqgB1M39q0Sv8FsMcAPUwRlli+b6Ki1NfmjOkinq
+	 fKOKnUVZH1D9hs96HJjnujsm1jYNnJpCGCD1vqFpqvIBEN8A5tGHyHgqdnUwcUkIQy7oL
+	 Thda1CtXnjjjYbXX38OUmMvq/1UST3hLxl+5EdK/6kQCa8tHMjITAR/7y6lVow/i4kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dilluti0n.com;
-	spf=pass smtp.mailfrom=em840244.dilluti0n.com;
-	dkim=pass header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=IbKMm5wx;
-	arc=none smtp.remote-ip=170.10.71.231
-Received: from a5i231.smtp2go.com (a5i231.smtp2go.com [170.10.71.231])
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+Aru+Jn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5809A60A2606
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:01:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5809A60A2606
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dilluti0n.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em840244.dilluti0n.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2804F606A322;
+	Sat,  5 Dec 2026 04:01:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=IbKMm5wx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dilluti0n.com;
- i=@dilluti0n.com; q=dns/txt; s=s840244; t=1796443273; h=from : subject
- : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=Vxw73810a8Ulir+NqvhAbJtGaBM2TS6qJgBr9LNhDbw=;
- b=IbKMm5wxOktCSjN4ZeuXoZNFRQlbxGwsZi5Y0ma1a/4uPjAzTU/4M1trzVz3RjzWjnKxy
- I3M1bUs3DLasE+WSI+wMTHLwqkXw6BWuzBb1umtulRUv6BV7/P+8OdPpZz+JKEScvJngVIV
- yeD6dInet1HU67PjnBGTC5pPQ28utgdCZEjloCdxToSqy3gKXhtoefsNujZPrVZr7vt449u
- HiiNiHgfsWDz9pzRPlwMO5M9p49cP7TI+brdg0AULi1h4MWiS+DZBQlKpv/CGa+XlKCrqor
- u2KpSbQj+amqRbr/VnSMnGAFX9e1N1yMjW+yDi+l0LnqG7CpO1qJOlysoj/w==
-Received: from [10.40.244.132] (helo=dilluti0n.com)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.1)
-	(envelope-from <hskim@dilluti0n.com>)
-	id 1xZgxI-4o5NDgrjlIz-fCAh;
-	Sat, 05 Dec 2026 04:01:01 +0000
-Received: from localhost (<unknown> [10.42.0.2])
-	by dilluti0n.com (OpenSMTPD) with ESMTP id 5512902e;
-	Sat, 5 Dec 2026 04:00:49 +0000 (UTC)
-From: Hee-Suk Kim <hskim@dilluti0n.com>
-Date: Sat, 05 Dec 2026 13:00:37 +0900
-Subject: [PATCH net-next v2 2/4] net: phylink: add MAC_500FD
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+Aru+Jn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4DA1F00936;
+	Sat,  5 Dec 2026 04:01:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796443317;
+	bh=O8xqiF0VVg9uPj3R3wzS/odqshjuGRt3yACyn4BvwHk=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=V+Aru+Jnk8/AFKtCnGR+t7wcfwXehtHpwDCNBRLbA74HIOaw3sAyL+gJZkD5E56LS
+	 wXo9MuziwRtQq447vBew9FLyc98ZUBFUu7uZfRnRiTiWnpjdroPy+wYq2UzLYxi2gW
+	 TavlHhJFmSrQrLsYpw81MYh3uGkOpX2E+5i0Gb4IGoCMfxgKl7UdkBaV/+nZxxjqx+
+	 /0Ov4cLr6bd2yXLh6egjZp4Kj19Md5IdjGUhfthBo5b5hHRJK+tbMZhHM9GZl64co0
+	 UzbueQfoA9Nzmx7ZzlDZmMSC/Y5VSF0D5BGoQdWmaMB3ZiVCJR9GUbcFVKgIgmpscC
+	 4YGG3zs+u6Kew==
+Content-Type: multipart/mixed; boundary="===============6076196915035973662=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,101 +49,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Message-Id: <e41db4e20e7faee15715275f234dbc0e46444f0531af4cf63f0e56ff1633d68e@mail.kernel.org>
+In-Reply-To: <20261205032633.1702772-24-jarkko@kernel.org>
+References: <20261205032633.1702772-24-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 23/28] landlock: Enforce namespace use restrictions on run
+From: bot+bpf-ci@kernel.org
+To: jarkko@kernel.org,fsdevel@vger.kernel.org
+Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
+ a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sat,  5 Dec 2026 04:01:50 +0000 (UTC)
+
+--===============6076196915035973662==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-giga-lite-v2-2-5b84410edb9f@dilluti0n.com>
-References: <20261205-giga-lite-v2-0-5b84410edb9f@dilluti0n.com>
-In-Reply-To: <20261205-giga-lite-v2-0-5b84410edb9f@dilluti0n.com>
-To: netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Daniel Golle <daniel@makrotopia.org>, nic_swsd@realtek.com, 
- Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org, 
- javen <javen_xu@realsil.com.cn>, 
- =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, 
- Hee-Suk Kim <hskim@dilluti0n.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2220; i=hskim@dilluti0n.com;
- h=from:subject:message-id; bh=kExgePie8TRnGuj1gS/PhygIMxqZg0yEobs4dqcXwDs=;
- b=owGbwMvMwCncbZ4x63W37CbG02pJDNnCPXm3bxTHbDvx5WZ2Tm5Y46noWBsXM9Pvdgb7dydPi
- ojO/PqsYyMLgzAng6WYIstN/9n/09W9z03NnuEEM4eVCWSItEgDAxCwMPDlJuaVGukY6ZlqG+oZ
- Ahk6RgxcnAIw1ceVGBsWBVvMc/5zfZ/MxLCtR4KefFzqxzZj2UlR8185n7L0W7+Xv2Jymzjt+V2
- ufZObzldbqTQw1pnOZdzVxfZ2a3venEyH1pKkZ4Jqm+XMM7j57ecWTqidklpwwjggZXvok/qLy/
- 4e3RrFDQA=
-X-Developer-Key: i=hskim@dilluti0n.com; a=openpgp;
- fpr=3D4686CAC75A49A69E49692099A8DC6DA49AB13C
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 840244m:840244atORciv:840244svO8RXFlno
-X-smtpcorp-track: AV09sBse4nYU.Y1NATki_ZpU4.po2fJQjzNRc
 
-Add a MAC capability for 500 Mbps full duplex. It is placed between
-MAC_100FD and MAC_1000HD because the capability bits are expected to be
-ordered by speed.
+> landlock: Enforce namespace use restrictions on run
 
-Signed-off-by: Hee-Suk Kim <hskim@dilluti0n.com>
+TL;DR: Nit only: a comment in landlock ns.c refers to a run(2) syscall, but
+the series defines runfd(); it probably should say runfd(2).
+
+> diff --git a/security/landlock/ns.c b/security/landlock/ns.c
+> --- a/security/landlock/ns.c
+> +++ b/security/landlock/ns.c
+
+[ ... ]
+
+> @@ -93,10 +104,10 @@ static const struct access_masks ns_permission = {
+>   * @request_type: Namespace operation reported on denial.
+>   *
+>   * Shared check for namespace_init (creation via clone(2), unshare(2),
+> - * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
+> - * when the namespace type is not in the domain's allowed set.  At allocation
+> - * time @ns->ns_id is already set even though the namespace is not reachable
+> - * from user space yet.
+> + * open_tree(2), fsmount(2), or run(2)), namespace_install (use via
+> + * setns(2)), and runfd_share / runfd_clone: denies when the namespace
+> + * type is not in the domain's allowed set.  At allocation time @ns->ns_id is
+> + * already set even though the namespace is not reachable from user space yet.
+>   *
+>   * Return: 0 if allowed, -EPERM if denied.
+>   */
+
+This isn't a bug, but there is no run(2) system call in this series.  The
+syscall is runfd():
+
+kernel/runfd.c:
+    SYSCALL_DEFINE1(runfd, unsigned int, flags)
+
+Should the comment say runfd(2) instead of run(2)?
+
+
 ---
- drivers/net/phy/phylink.c |  1 +
- include/linux/phylink.h   | 29 +++++++++++++++--------------
- 2 files changed, 16 insertions(+), 14 deletions(-)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index 6f5af388210d..c6aef11f544e 100644
---- a/drivers/net/phy/phylink.c
-+++ b/drivers/net/phy/phylink.c
-@@ -327,6 +327,7 @@ static struct {
- 	{ MAC_2500FD,   SPEED_2500,   DUPLEX_FULL, BIT(LINK_CAPA_2500FD) },
- 	{ MAC_1000FD,   SPEED_1000,   DUPLEX_FULL, BIT(LINK_CAPA_1000FD) },
- 	{ MAC_1000HD,   SPEED_1000,   DUPLEX_HALF, BIT(LINK_CAPA_1000HD) },
-+	{ MAC_500FD,    SPEED_500,    DUPLEX_FULL, BIT(LINK_CAPA_500FD) },
- 	{ MAC_100FD,    SPEED_100,    DUPLEX_FULL, BIT(LINK_CAPA_100FD) },
- 	{ MAC_100HD,    SPEED_100,    DUPLEX_HALF, BIT(LINK_CAPA_100HD) },
- 	{ MAC_10FD,     SPEED_10,     DUPLEX_FULL, BIT(LINK_CAPA_10FD) },
-diff --git a/include/linux/phylink.h b/include/linux/phylink.h
-index a7b6294cc4a0..d03634d8ab70 100644
---- a/include/linux/phylink.h
-+++ b/include/linux/phylink.h
-@@ -79,21 +79,22 @@ enum {
- 	MAC_100HD	= BIT(4),
- 	MAC_100FD	= BIT(5),
- 	MAC_100		= MAC_100HD | MAC_100FD,
--	MAC_1000HD	= BIT(6),
--	MAC_1000FD	= BIT(7),
-+	MAC_500FD	= BIT(6),
-+	MAC_1000HD	= BIT(7),
-+	MAC_1000FD	= BIT(8),
- 	MAC_1000	= MAC_1000HD | MAC_1000FD,
--	MAC_2500FD	= BIT(8),
--	MAC_5000FD	= BIT(9),
--	MAC_10000FD	= BIT(10),
--	MAC_20000FD	= BIT(11),
--	MAC_25000FD	= BIT(12),
--	MAC_40000FD	= BIT(13),
--	MAC_50000FD	= BIT(14),
--	MAC_56000FD	= BIT(15),
--	MAC_80000FD	= BIT(16),
--	MAC_100000FD	= BIT(17),
--	MAC_200000FD	= BIT(18),
--	MAC_400000FD	= BIT(19),
-+	MAC_2500FD	= BIT(9),
-+	MAC_5000FD	= BIT(10),
-+	MAC_10000FD	= BIT(11),
-+	MAC_20000FD	= BIT(12),
-+	MAC_25000FD	= BIT(13),
-+	MAC_40000FD	= BIT(14),
-+	MAC_50000FD	= BIT(15),
-+	MAC_56000FD	= BIT(16),
-+	MAC_80000FD	= BIT(17),
-+	MAC_100000FD	= BIT(18),
-+	MAC_200000FD	= BIT(19),
-+	MAC_400000FD	= BIT(20),
- };
- 
- static inline bool phylink_autoneg_inband(unsigned int mode)
-
--- 
-2.56.1
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
+--===============6076196915035973662==--
