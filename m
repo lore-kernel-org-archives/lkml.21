@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431369;
-	b=suxD1aj53TSigHaIQxLfL7bHV1RejhpZjHvUFjim18dM8snu5VXOZ8EN3s/F5dg47k60
-	 4XeA6rdiw3UTYnRqUcfKCMqyew/9jxnPydwiJY0njUPWpHBXEFPYUzIm9XlOI37JofK0q
-	 bMgi+EcQbCE6KnTpaHbwQP6R5h5lILXOeqUSktIxdMA6bxXR5fPJQKw4Tl6p4O5auyngI
-	 YD7EzK5MGnkrXHdMsq7vT8Zwdc0tTdWZQEOelwl21lBOGIjTrA2dP8ltXQLx1A34C2tmj
-	 fHZJfBcI4FXd5yPFwR4wUxFp0dPXdhBzl5jtPUQDkWCxdjZbTG/nM/8j49LxP3MKAOg==
+	t=1796431382;
+	b=wW7U0inK5PF4Sy0XtbsbrRjF6wZQzqi4VFRWk/ACueFQRnd/AALGDIdpwV6xORLH9clK
+	 I7pD7euyoqy7XzevHURPW6kC9qsX4Y9jD9VA7qaUrVpvP5P6gcmdBxjJ0I3D8j25uY3wi
+	 qOVQ1PXQvIQb9mACpuPGZRObtGGgnHboC7+E2X3T9UmGJAzytzKEsqtZoNQGA5ahaqI13
+	 UuhzV2mkgwbWDU7NPRiphn4ECqlmVAQFpY8ypXEdTqfas901OLvNvAp7k8scfFRCKXGjR
+	 472q7UK59ARt+MIbpdzRpGshcztGqafJsaiqlQsTOtowVDvWniaawlru7QQN6N0DG+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431382;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=RNucDOdQaOrsTstdCBZpYl8g5yBiwXnm78nXmD9ZPVI=;
-	b=3pGQCBEJ95ijf3T9+tgc6fgEtYMEyLE4op9vOXp4i/n7aU+kw5FYEvsISwxJKqSobtmj
-	 VS4AT2A2wOur5OXHBL+FTHx9UD2a/WqfbZC1u8YnWQN4xq0D9jgqt42RaKpw80juUaesB
-	 kTHaruB354jAKSPSfjLb4+8rgQqCySe2mKyQrv3m3kkOSGRfaHUZXapRjR4QKsbylmVrV
-	 Xu9r+YYoy6LVHU9J+/EXWOyhARthpLRK6uByLZfEqIvWJU/h9eTYONLNR8Iu25dnZOPfu
-	 Q4J8jsuTaZc++sGCMFUSDVPwPHEE2Ct0iUkXe+Z6Vjw5RsqlThM7Vk4aXpL5QKqD6bg==
+	bh=kqFg/bi1R8ldO4Uvw8V7sJH3ZYtqX3CN/pJMQVwEaHo=;
+	b=xRU2FiCjPf4us0EQIULji/RsEoGA6bO6iImp0dNJj2L8Z6Cqn2fmKSrOZ14uMO0NHviX
+	 izUQks79cgSrCRP5VGWnZ5Zr5YXpUFl7fO3bc+yoyzeUPxA/bP+s4f9o8vDsSUjz1GBFx
+	 lJGzpA5G1kAXvQsoXEk6ORh5vWBcUuQF2ly+vdxgIi4CkEHNo8q6lMKYJFR/ryAuQ81mE
+	 LZp679y5gWFj575ls19fl1keWtC9OxacazhX8Q0rLa4IvOseYZp/oEXTfyGhJnfFh/Ddm
+	 5N2GCwUULsSLEv9flCNObpu3CG3z/+pwgxWNHF1DR4R6CcXhWNbcJeAzG8WT0LzEy3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="lUq/l/jj";
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="b77oaKn/";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 582D6606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 00:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 582D6606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD835606A332;
+	Sat,  5 Dec 2026 00:43:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD835606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lUq/l/jj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b77oaKn/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796431369; x=1827967369;
+  t=1796431382; x=1827967382;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=YXzfugKJv3jBi562TPNMur0ZPPjBeBOa9aCBHOhkqMk=;
-  b=lUq/l/jjRXZBJR5jlnw0CQDOXCx4thJRdCXztshF7i/tQ6O+sAeeyko6
-   QOqR+3N3BWEyKJXlI24YKUpyzLYaWs8JVxhlmVPrE2ZiwCqoRsQnPiy70
-   n80DC4yD/NoA6NFkg6Fx/c7KZs0pMhSgGDXEohLfuSv9zKzy4Lq/mGdlb
-   8KS036RL+Et/Z/+/5b/547CL9b8Rm3bTO2UUx8+778EcI9Y03NMPeAGVZ
-   h8azfHYbqidS50hauyzTCZaM1yL2VsT+rluDxowaWyxsPvjkRd8ueTg4w
-   anaZs+2cgMhOzz+AkANsnNXexEQRnwLDsONj3wfPVFPIbM49Mra69rPeV
-   g==;
-X-CSE-ConnectionGUID: pX0fmSsCTMyQHXnh/xdDxA==
-X-CSE-MsgGUID: pzvKU+rCSLaQsfZa+fnObQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="100886"
+  bh=kqFg/bi1R8ldO4Uvw8V7sJH3ZYtqX3CN/pJMQVwEaHo=;
+  b=b77oaKn/fyB5H/VbNO9oX6flex3hB/CocTvbkv8ZIrVQhDdgXsc38mJZ
+   sbl4R7brXKZ0LJ27EhTpv+L3Wr6yBiBLFX7ahOuym9vVwNlAjieyUeR2J
+   pYzvbrJUCE9PICvpeMrvnsLdjf/a2Qgny5tLaLWElFRMLmhlTpRtmyI7C
+   QJlCUCzZMq8KacPuAUxXvYaNbjl/0MT/OD9JwQOMpBEoYDDyqGmk4Luox
+   PsM7/7l16/uIHDMcUiA1xEpcqLPK61PbgmlAlHwBvF/7P3aaK+NvX7h6n
+   PhM1HmDlwkn9nPzcAqZ3rTRZWNZoPiP8RFREZ345eehRpHhFzWeniFPrN
+   A==;
+X-CSE-ConnectionGUID: iaK0AIcqR5239hi1/6a+bw==
+X-CSE-MsgGUID: nN0AGvh2QceV2t+0gB9yTw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5432773"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="100886"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:42:48 -0800
-X-CSE-ConnectionGUID: RAgoDYdkT4+8PZcpqlckbQ==
-X-CSE-MsgGUID: ewJ9AsUFQ/KeixRxwLdEJQ==
+   d="scan'208";a="5432773"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:43:01 -0800
+X-CSE-ConnectionGUID: r9mTkfdIRgWO+yr0wYPojw==
+X-CSE-MsgGUID: hBm80VV1Q3mC42jq7WmbSQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14068957"
+   d="scan'208";a="16181065"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:42:41 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:42:53 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
 	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -83,11 +83,12 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
 	intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org,
 	Anthony Pighin <anthony.pighin@nokia.com>,
+	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v2 12/16] resource: Add release_resource_locked()
-Date: Sat,  5 Dec 2026 02:39:47 +0200
-Message-ID: <20261205003957.3304-13-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v2 13/16] PCI: Split pci_resource_post_release() out of pci_release_resource()
+Date: Sat,  5 Dec 2026 02:39:48 +0200
+Message-ID: <20261205003957.3304-14-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
@@ -103,57 +104,56 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-release_resource() takes resource_lock, so it cannot be used to release
-resources while traversing the resource tree under the lock.
+pci_release_resource() updates the resource after removing it from the
+resource tree. Releasing PCI resources in other ways needs the same
+update.
 
-Add release_resource_locked() for callers that already hold
-resource_lock for writing.
+Split the update into pci_resource_post_release().
+
+No functional changes.
 
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- include/linux/ioport.h |  1 +
- kernel/resource.c      | 16 ++++++++++++++++
- 2 files changed, 17 insertions(+)
+ drivers/pci/setup-res.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/ioport.h b/include/linux/ioport.h
-index 830d621907b7..60d15191bcc3 100644
---- a/include/linux/ioport.h
-+++ b/include/linux/ioport.h
-@@ -265,6 +265,7 @@ struct resource *resource_tree_next(struct resource *p, bool skip_children,
- extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
- extern int request_resource(struct resource *root, struct resource *new);
- extern int release_resource(struct resource *new);
-+int release_resource_locked(struct resource *old);
- int release_leaf_resource(struct resource *old);
- void release_child_resources(struct resource *new);
- extern void reserve_region_with_split(struct resource *root,
-diff --git a/kernel/resource.c b/kernel/resource.c
-index 5e3853610b58..18127dde53b8 100644
---- a/kernel/resource.c
-+++ b/kernel/resource.c
-@@ -321,6 +321,22 @@ int release_resource(struct resource *old)
+diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+index 1317d645a178..a56e0cc3db58 100644
+--- a/drivers/pci/setup-res.c
++++ b/drivers/pci/setup-res.c
+@@ -463,6 +463,19 @@ int pci_reassign_resource(struct pci_dev *dev, int resno,
+ 	return 0;
+ }
  
- EXPORT_SYMBOL(release_resource);
- 
-+/**
-+ * release_resource_locked - release a previously reserved resource
-+ * @old: resource pointer
-+ *
-+ * Like release_resource() but the caller must hold resource_lock for
-+ * writing.
-+ *
-+ * Return: 0 on success, or -EINVAL if @old is not in a resource tree.
-+ */
-+int release_resource_locked(struct resource *old)
++/* Update @resno of @dev after it has been removed from the resource tree */
++static void pci_resource_post_release(struct pci_dev *dev, int resno)
 +{
-+	lockdep_assert_held_write(&resource_lock);
++	struct resource *res = pci_resource_n(dev, resno);
++	const char *res_name = pci_resource_name(dev, resno);
 +
-+	return __release_resource(old, true);
++	pci_info(dev, "%s %pR: released\n", res_name, res);
++
++	res->end = resource_size(res) - 1;
++	res->start = 0;
++	res->flags |= IORESOURCE_UNSET;
 +}
 +
- /**
-  * release_leaf_resource - release a resource that has no children
-  * @old: resource pointer
+ int pci_release_resource(struct pci_dev *dev, int resno)
+ {
+ 	struct resource *res = pci_resource_n(dev, resno);
+@@ -479,11 +492,7 @@ int pci_release_resource(struct pci_dev *dev, int resno)
+ 		return ret;
+ 	}
+ 
+-	pci_info(dev, "%s %pR: released\n", res_name, res);
+-
+-	res->end = resource_size(res) - 1;
+-	res->start = 0;
+-	res->flags |= IORESOURCE_UNSET;
++	pci_resource_post_release(dev, resno);
+ 
+ 	return 0;
+ }
 -- 
 2.47.3
 
