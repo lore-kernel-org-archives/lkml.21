@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796453487;
-	b=bI0HiDjWUxrNmbv0MwHxjGLtWswBH8ib6GaCXaBZ96hYkRYO41MqAyK6ioYphkue3pVF
-	 peWXTKOlACBqTX5Hf+4TEN4GRmRaaqkBdV1wsO3ShCApChKEhAUeH3MsByavonjJVSzvr
-	 y/Yzbv1VODbUJWMyiA4wLDQdrimWokF9B67kJfHK6z7fbC6l9Q69Wt8fIwcQlUP+89cWM
-	 j/5pzn3S3JnMET3cXlzxLWprqFwyCphxWP8HKxLXfKeJcE3i4XSn5mwXORqo9Tw+5Nsvc
-	 xZNQ8fhH0FyEuNhzsO9lOPBT7s/jwy6qDLwB+U+pEL59ldpdgdZRYnnvqoMluFFnsSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453487;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QwnkblouqMP0ZVfVlXWDzYHtupvvFyMQ/Xdhe84qA0M=;
-	b=vZG6aH5xkVheKHj3j7R3E76qgil+2+JlfHulJv5Xw/kt/5Vgrsz4iPlb55PMn0eYmmEN
-	 cZxZtFkacWlnhfOCTrg3pnmIXGNtzvmn2+C3GEvBw5Plqj5tmrYZAoyNPQOF2VFEXMaMw
-	 zo/KNVyVkL6f6v78eqa6dvVzWYUA2ualoRhyRVDrGcDvfdR/SgPfJV7Y5NE0gEDXQCHFi
-	 j6t7ufceXQZ07bKto9c8WdD8pMjnlwVpAfE/Wu4cPqPfomQddUG0tI9dg9jzfdkIorvdd
-	 /uvzGU/DFnlpB0yM4hjKjo+nZ5aqRVYBiVMNbkJjCVQkR6AguHaYVerhhsgVcdLS/ZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9d5igne;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081B3606A680;
-	Sat,  5 Dec 2026 06:51:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9d5igne
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796453486;
-	b=Ip0f7lZoIV3w5QZnJpLQUkdeUA7R1yHZuiPFutAhnK1NjBcJxZ84JQWGtrZkYDnpCF2A
-	 HR7j7TlGi6GP7TggJnOaXic801i36lMxcVkQDEkCrLvwfzriLcx5+iWnkC8tuzu4mKzh3
-	 DDjt6/rZkpzqCzQBwENESM4j0yVygS3NMwp0BWCNoDa/20VuCYISXKgKxgvd/2Sy6hIEG
-	 amcgkGKA6peISzK8YnKMx02JHUyawSsifjlx9whfs92cIZBPGlkHUIz//UYZ5t1LUabaq
-	 0GZs8NdKz5zn89zEMEczKztckywc7BVDU53EsujccrVm8uoC5XjRx9hhkTpFe3Py7Ng==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796453486;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QwnkblouqMP0ZVfVlXWDzYHtupvvFyMQ/Xdhe84qA0M=;
-	b=G1XLUyVLtSWIXGcSKV0fjm91o4keAjnG1iNgIn78qD4Roz6R3XuAkW+ebJVBG2go+F9u
-	 VOlwVCPwQ6SkaW7MhHh+D1icWUbltd/FfnaCfgRcdoTLAcSw1W13UgOyhayfxjAd16Np+
-	 L2qjN8WhriCbDXNVx1A/O4DAv+a5Dy0BzMfvaYRMqGlC0V0HCuNIvG/k26YSZJBKYK7Eh
-	 u1BnhuIyRAyBI6k+ZKzcmN3RwGdemE/uJ10ML51Y//61XusZQJP1N904LmpZhVf+UAckt
-	 H9s0jykn76uD6ba24gEqkHfmXtd0ITXS7Yv6DyzCEU4vYBMltDu29lv3jcVFDb7Da4w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796453517;
+	b=w1YHfFsJTFHXSCJDGfalfGbelFgu1qrIiSyGEOWbDC4ZZii2XaqR/MQ3bwcrTzOmerso
+	 ubo4GP+dRsxPBF71LfMCea2xdb1pcaRpZ18OzWl/k+HPKkVOoF2axJJjmnhp1Wr3B49QQ
+	 AHJyPHuuUDu5OGY0r3ypq59N2y9w+ifZuY80Fgb/s2GelO+H+jzpIXgKXeJM+Izdk2N2x
+	 5/rCWCyKAqyXnAkfdcH6K4kpJuM8o1iCan6Z4/Nno7DNCLbE8i1UPX8hP+vYABPD+db8N
+	 v83R1OZxUhSL8JIwQ6MJxjrdu21p54GOwFlHuYf/JWbgyIoopdW9i0A1VALA0SAiDPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453517;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qcHJEdoc2C43qp8WCaCBietmPeBuejiliXsZNDirGGA=;
+	b=UwGcMCuQRNVGeuuNPWijnIxcMGJgLe223u+eMjKMKOFGlETMJPGDiUCxUS684EDHWHJT
+	 FjsLIJvpOoNS6+K+WXb/5sYGitDIKsdgeqptCD1JD9XivN2dATyEU7792sg1psCRb+zRG
+	 QgnRVw12fkW8l7BspeQ5wnCsTVlB6sNiTKgaYqOVr64juf8BZPTvaOjOa/BDxJOHTROQq
+	 BB8d3gm4CExqsR6pf064grK/XbXgFz/YwVLT1FFlKxtqmqhIGrgSU4mDHr1JrilgZpy6n
+	 O8fCVT32bQ5Oo0FEBVHPLWbJbsv+H9caiQGqQB5uMjijBFWldV8y7RPR1Uw/MI/tfTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=O54OuZNS;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="g/zOWGvk";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E6C601F00A10;
-	Sat,  5 Dec 2026 06:51:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453486;
-	bh=QwnkblouqMP0ZVfVlXWDzYHtupvvFyMQ/Xdhe84qA0M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Z9d5igneiRBCviqDL9Zs/gHX1149HpNSmo2Aczy62VcYztlUW4zMEVeS48UgXYbcI
-	 aAJP4kDniLuXo6dr3qD2by2VlGuPgWSCT8Vfmgh0DRqMc/rcH/upDKF5FiqpjXWbsw
-	 sJEWFeE+Yu56TSTaT65ZDw6KlzR/sP655zZb4N9JRJWchg9M8+xO0fZj4ga/DaZJit
-	 6FCohu+1ShfR7nS+aqBR7hC46MwoMQTAipFHG95A3HaTqJJa+ySGMDcvBtJmnmIk7H
-	 PyoPjy4PbU30GyIy64dnFgIUNEIdo4BfREHYVGd49jg/qQX7bjriZ9irdvc1lZZTdk
-	 zoDgwRRVsknwg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7B626501D9;
-	Sat,  5 Dec 2026 06:51:25 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 06:51:25 +0000
-Subject: [PATCH v6 2/2] media: verisilicon: Reset the VDPU2 decoder after
- an error
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0005606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:51:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0005606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=O54OuZNS;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g/zOWGvk
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B55GE542524921
+	for <linux-kernel@vger.kernel.org>; Sat, 5 Dec 2026 06:51:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	qcHJEdoc2C43qp8WCaCBietmPeBuejiliXsZNDirGGA=; b=O54OuZNSWWqXLcFO
+	J5eiC1IKcBasP0+5gSQ8/9sQyQ5ftvzo6X+wrNsGQK0F54XiGDDcSIIOb2Ka7xcV
+	4CAqJBCdR4fdLeucJSAZwo8OmA1/dIjWD9lhYs4fW0Ghnr82JUoYBcCVgCRhce9R
+	8Ngk8ESuQLmbQ4RH5lr7Vy27VptxxvCSdngTucNVMm03jawSzj1HvFaNZ2O+S5+/
+	3Ybf9vxVdEMsKAgl6mkaE/3LjuLy3y62BXgNETqMSLfPBCRKE+9QPAUosehQzFW2
+	KnKGy3BhD4jDwQJjfJ85ee22s6AUhOXpjL9FsH8qQYHuxJBncXn8IX/7gn1r2iSV
+	6iZ72A==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbpr083d-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 06:51:55 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd65070d3feso969859a12.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:51:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796453514; x=1797058314; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qcHJEdoc2C43qp8WCaCBietmPeBuejiliXsZNDirGGA=;
+        b=g/zOWGvkNtsW+DA8/vba8RMWFgwni0GhonLAojCJdmwteLKh76rINWeSwJJnOVFqj4
+         2BND3eJhdudjDjECoFRVUM3fGTHo3pJlzhlcEk6WJE9UXhP9iySgfKNQnMV8SHNeqUD3
+         4i6dDB6c6GVRcjlvUIm6a7wmQJAWjV9Dd8fn/1V4yivtqnqdPzGXmHlZSDQ4IHXHfqmt
+         iZXeG+O8ZJxuz/wc7IcutikgUz1LRaG5DxMorepoOhbw3SGbAZ4nG6MgWI0z2WEF/nD5
+         HlPXXnmdy4W6AzgdAv/b4ET0utamlGtWFal9iv3XR32mO0U6ljUKQgEcBDrr+luCjAC3
+         dzvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796453514; x=1797058314;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qcHJEdoc2C43qp8WCaCBietmPeBuejiliXsZNDirGGA=;
+        b=BvWQ65EYobp/R8xWiP0ou/um85AU66nR4hRvNFm1jWwpR1pd7Ej62u6T5lWcDmpL0z
+         kXZPqmmUmUdgckU7CXR2S4DYtZflaArNgPHboYHdRnjZnTi52V7aIIV9/X1oN2R4sqLX
+         JOi2Cu3WVWvSf3TZe2Dj7yQ2dU0Eg6NwkSe3tLI3nNIudU27fqXq5PROI0/NRX/jjpqx
+         PB7RoCTHhyfyqKsmNYOS2p0NZlbIiiBgzT/gyM481HldyUlZln6UWbcPZKD0ziZXATSW
+         Xe6j2YdDVSm0Zs0TLZyWjAwCyoxjPuWz3BlQaWHcgZQ6bJmQyqmruBEewlC8IaSMR9IJ
+         y9bw==
+X-Forwarded-Encrypted: i=1; AL+hErGhmyYFmmaSFdeefklw6Hxx1qcjO5ULuICdIwN7RuxNAWbZ3FIPMg74+j2kC2QbUFru9C0/JnS2QzBfo8k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjICGaoyjNYOJkQzuAP8PL7JC9gLXkL1K66PQtUCPQeGzD9syV
+	GMivKh7leL2HaqyhgZZMpm//PMjIt7IdiiBAQrQ35FdscvkPggH59d15N13ox7ElVBH8wqkgz8l
+	wsKe24cJWRjjdXS+htMsUZ+Jj65jy+cycf7NIXPvr5Alfg/XvVkbuqoa5jj83Q7MZIEU=
+X-Gm-Gg: AZFdTZesw4j88ZSt3Y78SUvkr0c4BN1gHJp8CGytnkaFxH3HGFgAF9AqrK5nEN8pKCH
+	duE+C2cw5Xa7ca6J4Oc/ruzl3+zhFKEQLqPls5B/2m9tnK6G3Ho0BUSKWvaMLN8w9CCVD470tIw
+	HEmOCbbsrftxSUqfWM/4/ESSzA/6Mv+UITa0M7XHAogjv/vUkjwfE4kADsMgVnNvkRfk2/3yYDk
+	Yr9YQ9D8R0TtkJIIJhj2qh1uj7Qe7tYnqzFyupGmdQJ/BckgZ+ypPz0B9R2UjNQwOFb374KlKdO
+	byo/QzQyq4/gMqcAXcYi6GaaZy8qWagg924FiejPzwTx0UAZA9AildBUlkjSJdxPOQo8keULKGm
+	NxuDNDEodhHl2x2HpB5meDQ4TmfFe637I+gsCOqgp7GbXI3aS/hjhw7bXLPccwwcnMm7tNdWbMy
+	9xQg==
+X-Received: by 2002:a17:90b:5690:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b5e061a0dfmr2366056a91.14.1796453514246;
+        Fri, 04 Dec 2026 22:51:54 -0800 (PST)
+X-Received: by 2002:a17:90b:5690:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b5e061a0dfmr2366048a91.14.1796453513766;
+        Fri, 04 Dec 2026 22:51:53 -0800 (PST)
+Received: from [192.168.1.7] ([106.222.235.116])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc37998sm7600319a91.10.2026.12.04.22.51.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 22:51:53 -0800 (PST)
+Message-ID: <174ab819-eb86-436b-b74e-61b59b0f0168@oss.qualcomm.com>
+Date: Sat, 5 Dec 2026 12:21:48 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,124 +116,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-vdpu2-errreset-v6-2-efd43e527e33@gmail.com>
-References: <20261205-vdpu2-errreset-v6-0-efd43e527e33@gmail.com>
-In-Reply-To: <20261205-vdpu2-errreset-v6-0-efd43e527e33@gmail.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796453484; l=3394;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=v8oiDpebt1ymCiBH8rvVDQIPRK+EZz4JqQtKo238nPg=;
- b=K1Nh0848qKdnwIzwWCidXCclgT9cU4zHgvn6ZWH2pWcWZJF7tpCpnM7xfE7s23JeFD9X6jWDc
- uSFtMty5m7SDTlDLslwPBOqUBK7OeBDIMgmkK3yaIdxZHQL3eo61lNT
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: qcom: shikra: Raise CPU critical trips
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261025-shikra_crit_trip-v2-1-79e429cb9350@oss.qualcomm.com>
+ <axMOU6o6cRmIISqZ@zenbook>
+Content-Language: en-US
+From: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+In-Reply-To: <axMOU6o6cRmIISqZ@zenbook>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: bUT_hhJJ7ik1wmyZCFBm-HncUOWmeLZu
+X-Authority-Analysis: v=2.4 cv=Aup7T+9P c=1 sm=1 tr=0 ts=6b13b48b cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=SYo2sVvyZeVuW0nyWEYhkA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=4pki3Mp8tUzMaSNneRYA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDAyNyBTYWx0ZWRfX+1HkVXhU1nRb
+ j5OQ82fmFRb3W13AqOQhIjZsc3PVDtEywjB04uNfpJxamofms48lH8LPDxjvKmgYf0ij9Mc8feK
+ QlXZXgZMtn0cdQTD2kh8tF/XIeZuH7x6+vlkJZsEUae+8Q+B1AqWjhpfdt9OeMlsZDbDLrIZwb5
+ WiIeod0o1IlNRBZf1qHeNPwj6fEdsPJc5dDmqCYS0OEk2sl5K3Yqc+hfb0mMrBjCXco86jFNofr
+ 9Zugd4ABaM9ahs5uJn40+gJyu39vPb19HZJti8gxLz4bZNCiQmnafBYRPP6ruo+L7TawYaP96R7
+ C9QJucnaVHqRgg2Ta13qUafN8yXHX0ItjMCDXzelPzhv/JS2YTVotKc1qHe8v4+Y/3YyaeZancv
+ OSE4wrw15pGVbuWv5x05Rv3HV813bg8oDhALRA2gpwhHHkOpeIb9SrMZTIKVJWmo/O19Bc4ekVN
+ dJk0NhVowPDkY9XUoXg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDAyNyBTYWx0ZWRfX+OQMFYFRPn9X
+ iVxfdqyCHK4zTkcPTUrdOB3pe1Ex09/B1d2g5nG91EyZyc7z2moYBYGfIoPwoYWSU9d2ur1TOw2
+ IzJAmMH7wyx7/30TQCUaJxW4dEt10k0=
+X-Proofpoint-GUID: bUT_hhJJ7ik1wmyZCFBm-HncUOWmeLZu
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 adultscore=0 lowpriorityscore=0 priorityscore=1501
+ spamscore=0 bulkscore=0 malwarescore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050027
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Ignore interrupts the decoder did not raise and report the error type.
 
-On an error interrupt, soft-reset the decoder if it is still enabled,
-then fail the job. The core stops itself after bus, stream and ASO
-errors and timeouts, but not on buffer empty: it stays enabled waiting
-for more stream. On the RK3588 VPU121 it then read IOVA 0 until the
-hardware timeout and left the IOMMU in page fault.
+On 12/5/2026 12:38 AM, Bjorn Andersson wrote:
+> On Sun, Oct 25, 2026 at 01:33:05PM +0530, Gaurav Kohli wrote:
+>> Shikra firmware starts CPU thermal mitigation at 115 C and also
+>> handles the 117 C threshold, while hardware shutdown is at 120 C. A
+>> Linux critical trip at 115 C overlaps the beginning of firmware
+>> mitigation and can shut the system down before firmware has had a
+>> chance to complete its thermal sequence.
+>>
+> 
+> "One of the 67 different firmware images in Shikra performs thermal
+> mitigation at 115C, if we configure the kernel to shut down at the same
+> temperature, the firmware will be sad. Change it a bit so that we can
+> all be happy."
+> 
+>> Raise the CPU and CPUSS critical trips to 118 C instead. This keeps a
+>> Linux graceful shutdown path before the hardware cutoff while allowing
+>> the firmware mitigation range to run first.
+> 
+> I would expect that we put this at 118C because the design says so, not
+> because it's a random value between "the one that makes firmware happy"
+> and the hardware cutoff.
+> 
+>> Leave the hot trips, non-CPU critical trips and GPUSS passive cooling
+>> map unchanged.
+>>
+> 
+> Why? How the hot trips relate to the problem that you're describing
+> above?
 
-Fixes: 879dee56a40c ("media: rockchip/vpu: Add MPEG2 decoding support to RK3399")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- .../media/platform/verisilicon/rockchip_vpu_hw.c   | 37 ++++++++++++++++++++--
- 1 file changed, 35 insertions(+), 2 deletions(-)
+will drop this.
 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-index 5784140f729f..8fce81b9d859 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/clk.h>
-+#include <linux/iopoll.h>
- 
- #include "hantro.h"
- #include "hantro_av1.h"
-@@ -385,6 +386,17 @@ static irqreturn_t rockchip_vpu1_vepu_irq(int irq, void *dev_id)
- 	return IRQ_HANDLED;
- }
- 
-+static void rockchip_vpu2_dec_soft_reset(struct hantro_dev *vpu)
-+{
-+	u32 val;
-+
-+	vdpu_write(vpu, 0, VDPU_REG_EN_FLAGS);
-+	vdpu_write(vpu, 1, VDPU_REG_SOFT_RESET);
-+	if (read_poll_timeout_atomic(vdpu_read, val, !val, 1, 5, false, vpu,
-+				     VDPU_REG_SOFT_RESET))
-+		dev_warn_ratelimited(vpu->dev, "decoder soft reset timed out\n");
-+}
-+
- static irqreturn_t rockchip_vpu2_vdpu_irq(int irq, void *dev_id)
- {
- 	struct hantro_dev *vpu = dev_id;
-@@ -392,8 +404,30 @@ static irqreturn_t rockchip_vpu2_vdpu_irq(int irq, void *dev_id)
- 	u32 status;
- 
- 	status = vdpu_read(vpu, VDPU_REG_INTERRUPT);
-+	if (!(status & VDPU_REG_INTERRUPT_DEC_IRQ))
-+		return IRQ_NONE;
-+
- 	state = (status & VDPU_REG_INTERRUPT_DEC_RDY_INT) ?
- 		VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR;
-+	if (state == VB2_BUF_STATE_ERROR) {
-+		if (status & VDPU_REG_INTERRUPT_DEC_BUS_INT)
-+			dev_warn_ratelimited(vpu->dev, "bus error detected.\n");
-+		if (status & VDPU_REG_INTERRUPT_DEC_ERROR_INT)
-+			dev_warn_ratelimited(vpu->dev, "decode error detected.\n");
-+		if (status & VDPU_REG_INTERRUPT_DEC_TIMEOUT)
-+			dev_warn_ratelimited(vpu->dev, "frame decode timed out.\n");
-+		if (status & VDPU_REG_INTERRUPT_DEC_BUFFER_INT)
-+			dev_warn_ratelimited(vpu->dev, "stream buffer empty.\n");
-+		if (status & VDPU_REG_INTERRUPT_DEC_ASO_INT)
-+			dev_warn_ratelimited(vpu->dev, "ASO error detected.\n");
-+
-+		/*
-+		 * After a buffer empty the decoder stays enabled, waiting for
-+		 * stream the job doesn't have. Stop it before the status clear.
-+		 */
-+		if (vdpu_read(vpu, VDPU_REG_EN_FLAGS) & VDPU_REG_INTERRUPT_DEC_E)
-+			rockchip_vpu2_dec_soft_reset(vpu);
-+	}
- 
- 	vdpu_write(vpu, 0, VDPU_REG_INTERRUPT);
- 	vdpu_write(vpu, 0, VDPU_REG_AXI_CTRL);
-@@ -483,8 +517,7 @@ static void rockchip_vpu2_dec_reset(struct hantro_ctx *ctx)
- 	struct hantro_dev *vpu = ctx->dev;
- 
- 	vdpu_write(vpu, VDPU_REG_INTERRUPT_DEC_IRQ_DIS, VDPU_REG_INTERRUPT);
--	vdpu_write(vpu, 0, VDPU_REG_EN_FLAGS);
--	vdpu_write(vpu, 1, VDPU_REG_SOFT_RESET);
-+	rockchip_vpu2_dec_soft_reset(vpu);
- }
- 
- static void rockchip_vpu2_enc_reset(struct hantro_ctx *ctx)
+> 
+> 
+> Please describe the problem in terms of how thermal mitigation is
+> expected to work across firmware, Linux, and hardware - not in terms of
+> "let's move numbers around so they don't overlap".
 
--- 
-2.55.0
+thanks Bjorn for review, will send the new version.
 
+> 
+> Thanks,
+> Bjorn
+> 
+>> Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+>> ---
+>> Changes in v2:
+>> - Move critical support at 118. (Abel)
+>> - Link to v1: https://lore.kernel.org/r/20260924-shikra_crit_trip-v1-1-730c48fa998e@oss.qualcomm.com
+>> ---
+>>   arch/arm64/boot/dts/qcom/shikra.dtsi | 14 +++++++-------
+>>   1 file changed, 7 insertions(+), 7 deletions(-)
+>>
+>> diff --git a/arch/arm64/boot/dts/qcom/shikra.dtsi b/arch/arm64/boot/dts/qcom/shikra.dtsi
+>> index c1f06f692f66..c4e1b78e2673 100644
+>> --- a/arch/arm64/boot/dts/qcom/shikra.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/shikra.dtsi
+>> @@ -3756,7 +3756,7 @@ trip-point0 {
+>>   				};
+>>   
+>>   				cpu00-critical {
+>> -					temperature = <115000>;
+>> +					temperature = <118000>;
+>>   					hysteresis = <0>;
+>>   					type = "critical";
+>>   				};
+>> @@ -3774,7 +3774,7 @@ trip-point0 {
+>>   				};
+>>   
+>>   				cpu01-critical {
+>> -					temperature = <115000>;
+>> +					temperature = <118000>;
+>>   					hysteresis = <0>;
+>>   					type = "critical";
+>>   				};
+>> @@ -3792,7 +3792,7 @@ trip-point0 {
+>>   				};
+>>   
+>>   				cpu10-critical {
+>> -					temperature = <115000>;
+>> +					temperature = <118000>;
+>>   					hysteresis = <0>;
+>>   					type = "critical";
+>>   				};
+>> @@ -3810,7 +3810,7 @@ trip-point0 {
+>>   				};
+>>   
+>>   				cpu11-critical {
+>> -					temperature = <115000>;
+>> +					temperature = <118000>;
+>>   					hysteresis = <0>;
+>>   					type = "critical";
+>>   				};
+>> @@ -3828,7 +3828,7 @@ trip-point0 {
+>>   				};
+>>   
+>>   				cpuss0-critical {
+>> -					temperature = <115000>;
+>> +					temperature = <118000>;
+>>   					hysteresis = <0>;
+>>   					type = "critical";
+>>   				};
+>> @@ -3968,7 +3968,7 @@ trip-point0 {
+>>   				};
+>>   
+>>   				cpu02-critical {
+>> -					temperature = <115000>;
+>> +					temperature = <118000>;
+>>   					hysteresis = <0>;
+>>   					type = "critical";
+>>   				};
+>> @@ -3986,7 +3986,7 @@ trip-point0 {
+>>   				};
+>>   
+>>   				cpuss1-critical {
+>> -					temperature = <115000>;
+>> +					temperature = <118000>;
+>>   					hysteresis = <0>;
+>>   					type = "critical";
+>>   				};
+>>
+>> ---
+>> base-commit: 3d7783543c2646af69ad65825e810060494bea21
+>> change-id: 20260924-shikra_crit_trip-7a11bbb66b71
+>>
+>> Best regards,
+>> -- 
+>> Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+>>
 
