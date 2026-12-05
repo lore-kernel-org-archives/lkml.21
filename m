@@ -1,54 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464214;
-	b=RkSq55GdcwGmev/23bZQ/WX93GMFaIsTEfInOSVUo3jMd1I6XKvWmDUrFdVXMyzA66QS
-	 NpBx94+KaJMTSwC7cq11pMg/oMyKmQmMQHucCg1j/UctnqsW4xURL/IjW5VFiYQtjEY0b
-	 1bN9TNddJqvTJ/zcSVcGMZ+N6UP0jJwH6oIbgX15znk8Y+xdBRYO993tNKvaIGbw5k0uQ
-	 y9+v1k/uhd+r+CyK1f8cUA1r/dtb4cmeF21ieqPcz6PC8l4OZPSpc3kKrONt1n8aHNDFw
-	 e+J9hOHQHrWVcnRYJzNkcwWfLokMRuyf/GHbYStnhF+zPfgzu2k2VcjPThQU1liL/dg==
+	t=1796464269;
+	b=EMp98Z6itCyP+FqWYALE88llyzrVo36Vhv0S2clEuYIeXjh5QdluFDdWUw9q0lu66xfl
+	 U0cldZAw47kL4dwKB3Smv4d3yQQBdRGJ05xrs+WDjqMqqvOh/cJ1xKQOt2jIF+2XP4xBy
+	 Q447g6vuurbM9jRp7ecsX2GGY3GIX9A8u5kbCmn6JkyObUynvCoARJwOwMb2uyjjHcVW3
+	 bh8x+IOp5I6BWFZRhUiCRg7TghMUGRg2oGR1SWfjo7Llr5Oh54dKiXbISijOcFfnydMad
+	 WDoJHlI7YwUrqCXSlBLBBvqrF0/H/JABjAgbRyT2S0jEdaGcL8UvbIX/rndWQctw/bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464214;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464269;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=g0rIkjSEWfPOGUKNR3XMFjt5RpgqvbsYAzGqoPyd4CA=;
-	b=DWQWNO7ffHvdjgnUpDwn6erHGey2W+RovUWD39yDJ3MgJ7Av0Oeap7HPQNhwelO2f5mn
-	 qek/DxCorTGrtL5fEa4xKYGZuOK+WPqXoRC4nY0NsrBOQl5c+TAVPMQjxIBIjYBEwkRHF
-	 hSVPXsg1GYKojUXa0k/0Tnl2QgchdHt9Id1VduwqCL6H1NmVevv2ts22dPWVFMgKAQSO6
-	 u0+Zcl+waNUvtx+/UD2x/CzCA6uXeNNhGLST4V6A7mVv5QlsBdvclV/cz4VaqlfvzksTw
-	 J0M+r00lWjViMFfR3PMhPus5mceuxygO72ZAWCSyYXBsLYezz815FRFuCIqbfZ6ssoQ==
+	bh=Us+SYsDZ1vWom+9VOkR+d4oFsNOM6Mqsc8NjiCBz1Lo=;
+	b=HwoMbPW4ZkSmpKnbgkunbgiuPigWdAg3Gn6i4w48GEKwKuIlBoMXVertRBIz77VA9r/Z
+	 wksDUAR3z4hT8IPY+cYXdbrgZVdozEbQQyPB2YXuA7K9KQyx64oJqapnzWmZf7F6SsJKV
+	 Q9plM5WWljzeqJ/9RcFiSo0ykP9NutiadtXrm2C5g5t52sciCfw0cBsuMURirgwTwc+sc
+	 iQ7MrnPfqZo4ygTMOWwencapZMpkoszizf+pSI9OU3aCykT0R8toQokwCwVRJGP2oQPQz
+	 BorapVB5sxaQfF+WHvWsWyh4q6ynx88tC41CL24wlrklAQDNb8j+zqyFZ8iLyow/CVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEUAe9qG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06FDD606A330;
-	Sat,  5 Dec 2026 09:50:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEUAe9qG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E8891F0092B;
-	Sat,  5 Dec 2026 09:50:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796464213;
-	bh=g0rIkjSEWfPOGUKNR3XMFjt5RpgqvbsYAzGqoPyd4CA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZEUAe9qG0puoH0pXwve8/16iT1KI5aYJ3Vvf7NB2PTBfB6QgOK8XJXMQ1p4Ynxl1r
-	 pzMGWsZFeKSHb52wUDYziPbFmOWh6PVMRcp/OxeuBvznsYtZr5K+AjjcAstae2CN0q
-	 w4yy+Ahltsd+KcT8bBL5PNq8LRlUjmuRmA8Wj4LOCvgT2y6f7FcKe/wvCgJxLzKaMU
-	 rqgtAppO1MOlXQ0PeI/nTQmshgeSXCcasVYNb7uOPimgiAYO2Xo3RuMNsV1KclCQyQ
-	 MZAhBzQizGXaH3UTV6B/vbSGUtkLR/nKAQvoYiR5d1SFdVps3Gi32x6RkarkiGBI10
-	 Gf5iuDpxJLfOQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Jinke Han <jinkehan@didiglobal.com>
-Cc: <linux-kernel@vger.kernel.org>, <dave.hansen@linux.intel.com>, <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>, <x86@kernel.org>, <hpa@zytor.com>, <peterz@infradead.org>, <nik.borisov@suse.com>, <rppt@kernel.org>, <laoar.shao@gmail.com>, "linux-trace-kernel@vger.kernel.org" <linux-trace-kernel@vger.kernel.org>
-Subject: Re: [RESEND PATCH v2] x86/kprobes: Fix boundary check in insn_jump_into_range()
-Date: Sat, 05 Dec 2026 18:50:09 +0900
-Message-ID: <undine-1796464209447948645-0858f6f9e5a440bb@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261204051704.GA28748@didi-ThinkCentre-M920t-N000>
-References: <20261204051704.GA28748@didi-ThinkCentre-M920t-N000>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8C8606A322;
+	Sat,  5 Dec 2026 09:51:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C8C8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 59728b92f09111f19a56ed5b684f684d-20261205
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_DIGIT_LEN
+	HR_FROM_NAME, HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER
+	HR_SJ_NOR_SYM, HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT
+	HR_TO_DOMAIN_COUNT, HR_TO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED
+	SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS
+	DMARC_NOPASS, UD_TRUSTED, CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS
+	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:16060014-1f05-42d3-aa6f-1e1a0e714904,IP:10,
+	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:35
+X-CID-INFO: VERSION:1.3.19,REQID:16060014-1f05-42d3-aa6f-1e1a0e714904,IP:10,UR
+	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:35
+X-CID-META: VersionHash:7db8b62,CLOUDID:48bc1ac94e602fbc7b0c9f1274361110,BulkI
+	D:261205175052VO5E4CU7,BulkQuantity:0,SF:10|38|66|78|102|127|153|865|898,T
+	C:nil,Content:0|15|50|99,EDM:5,IP:-2|1,URL:99|1,File:nil,RT:nil,Bulk:nil,Q
+	S:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,
+	ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_IBB,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 59728b92f09111f19a56ed5b684f684d-20261205
+X-User: liqiang01@kylinos.cn
+Received: from cvdaxia.localdomain [(116.128.244.169)] by mailgw.kylinos.cn
+	(envelope-from <liqiang01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1367697643; Sat, 05 Dec 2026 17:50:48 +0800
+From: Li Qiang <liqiang01@kylinos.cn>
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Mikhalitsyn <alex@amutable.com>
+Cc: Li Qiang <liqiang01@kylinos.cn>,
+	Jan Kara <jack@suse.cz>,
+	Seth Forshee <sforshee@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	linux-fsdevel@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] userns: skip id map lookup for init_user_ns
+Date: Sat,  5 Dec 2026 17:49:48 +0800
+Message-ID: <20261205095025.185272-1-liqiang01@kylinos.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,78 +87,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Converting a UID, GID or project ID in init_user_ns calls
+map_id_down()/map_id_up(), executes smp_rmb(), and walks a single
+immutable identity extent. Return the input directly in the six
+make_k*() and from_k*() helpers when the namespace is init_user_ns,
+avoiding the call overhead and barrier. For (u32)-1, this returns the
+same value as a failed lookup.
 
-On Fri, 4 Dec 2026 13:17:04 +0800, Jinke Han <jinkehan@didiglobal.com> wrote:
-> The range checked by insn_jump_into_range() is half-open:
-> [start, start + len). However, the current check treats the upper
-> bound as inclusive, so a jump target at `probe address +
-> JMP32_INSN_SIZE` is incorrectly considered to jump into the
-> optimized region.
-> 
-> A valid jump target must be an instruction boundary. A target at
-> `probe address + JMP32_INSN_SIZE` lies just outside the overwritten
-> region, so allow the jmp optimization in this case.
-> 
-> For example, with a kprobe at queued_spin_lock_slowpath+17, the
-> optimized region covers queued_spin_lock_slowpath+17..+21, and the
-> next instruction boundary is queued_spin_lock_slowpath+22. A branch
-> target at queued_spin_lock_slowpath+22 is therefore outside the
-> half-open range [probe, probe + JMP32_INSN_SIZE).
-> 
-> Before this patch, the kprobe falls back to an int3 kprobe because
-> the boundary target is wrongly considered to be inside the range:
-> 
->   0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
->   0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  int3
->   0xffffffff823ebe02 <queued_spin_lock_slowpath+18>:  add  %eax,(%rax)
->   0xffffffff823ebe04 <queued_spin_lock_slowpath+20>:  add  %al,(%rax)
->   0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
-> 
-> With this patch, jump optimization can be used:
-> 
->   0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
->   0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  jmp  0xffffffffc0401000
->   0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
-> 
-> Fixes: c0f7ac3a9edde ("kprobes/x86: Support kprobes jump optimization on x86")
-> Signed-off-by: Jinke Han <jinkehan@didiglobal.com>
-> ---
-> Changes in v2
-> - Only the changelog is updated; the code keep unchanged.
+An earlier equivalent version measured on a 256-CPU Hygon C86-4G
+running a 6.6 kernel with user namespaces and return thunks enabled
+gave:
 
-(What changelog was updated??)
-Also, can you Cc:linux-trace-kernel@vger.kernel.org next time?
+  Workload                     Baseline      Patched     Delta
+  getuid()                     141.8 ns     128.5 ns     -9.4%
+  getresuid()                  366.1 ns     326.6 ns    -10.8%
+  setfsuid(-1)                 167.1 ns     141.6 ns    -15.2%
+  fstat() on tmpfs             437.4 ns     413.0 ns     -5.6%
+  fstat(), 256 threads       447.3 Mop/s  485.3 Mop/s    +8.5%
+  fstat() in a child userns    437.6 ns     437.6 ns      0.0%
 
-Anyway, let me pick this to probes/fixes.
+Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
+---
+Changes in v2:
+- Drop the two three-argument wrappers. Check for init_user_ns in each
+  conversion function so the fallback uses that ID type's map (Alex).
+- Drop the long comment (Alex, Bradley) and clarify the (u32)-1 case
+  in the commit message.
+- Identify the 6.6 kernel used for the v1 measurements.
 
-Thanks,
+v1: https://lore.kernel.org/r/20261204064759.49001-1-liqiang01@kylinos.cn
 
+ kernel/user_namespace.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-> ---
->  arch/x86/kernel/kprobes/opt.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/kernel/kprobes/opt.c b/arch/x86/kernel/kprobes/opt.c
-> index 3f8fea52619f..a920ecb99381 100644
-> --- a/arch/x86/kernel/kprobes/opt.c
-> +++ b/arch/x86/kernel/kprobes/opt.c
-> @@ -252,7 +252,7 @@ static int insn_jump_into_range(struct insn *insn, unsigned long start, int len)
->  	}
->  	target = (unsigned long)insn->next_byte + insn->immediate.value;
->  
-> -	return (start <= target && target <= start + len);
-> +	return (start <= target && target < start + len);
->  }
->  
->  /* Decode whole function to ensure any instructions don't jump into target */
-> -- 
-> 2.34.1
-> 
->
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index cd748e1cbace..6bfd7a0d1ad2 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -422,7 +422,9 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
+  */
+ kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
+ {
+-	/* Map the uid to a global kernel uid */
++	if (ns == &init_user_ns)
++		return KUIDT_INIT(uid);
++
+ 	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
+ }
+ EXPORT_SYMBOL(make_kuid);
+@@ -441,7 +443,9 @@ EXPORT_SYMBOL(make_kuid);
+  */
+ uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
+ {
+-	/* Map the uid from a global kernel uid */
++	if (targ == &init_user_ns)
++		return __kuid_val(kuid);
++
+ 	return map_id_up(&targ->uid_map, __kuid_val(kuid));
+ }
+ EXPORT_SYMBOL(from_kuid);
+@@ -490,7 +494,9 @@ EXPORT_SYMBOL(from_kuid_munged);
+  */
+ kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
+ {
+-	/* Map the gid to a global kernel gid */
++	if (ns == &init_user_ns)
++		return KGIDT_INIT(gid);
++
+ 	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
+ }
+ EXPORT_SYMBOL(make_kgid);
+@@ -509,7 +515,9 @@ EXPORT_SYMBOL(make_kgid);
+  */
+ gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
+ {
+-	/* Map the gid from a global kernel gid */
++	if (targ == &init_user_ns)
++		return __kgid_val(kgid);
++
+ 	return map_id_up(&targ->gid_map, __kgid_val(kgid));
+ }
+ EXPORT_SYMBOL(from_kgid);
+@@ -557,7 +565,9 @@ EXPORT_SYMBOL(from_kgid_munged);
+  */
+ kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
+ {
+-	/* Map the uid to a global kernel uid */
++	if (ns == &init_user_ns)
++		return KPROJIDT_INIT(projid);
++
+ 	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
+ }
+ EXPORT_SYMBOL(make_kprojid);
+@@ -576,7 +586,9 @@ EXPORT_SYMBOL(make_kprojid);
+  */
+ projid_t from_kprojid(struct user_namespace *targ, kprojid_t kprojid)
+ {
+-	/* Map the uid from a global kernel uid */
++	if (targ == &init_user_ns)
++		return __kprojid_val(kprojid);
++
+ 	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
+ }
+ EXPORT_SYMBOL(from_kprojid);
 
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.43.0
+
