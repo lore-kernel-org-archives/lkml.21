@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796492695;
-	b=fvhYGS6xSWDiAZuhED0BEQAkmlFU5SWYgXq1R/+gFjuEYO1kXKxkEa97EKlLhhXssznd
-	 DaXI1ynPDhgXN8g9+Jhcbeyqyrf39+IipbCpm4cOCAh5GTi4G6AzlhJvc7hOzjF9SdNUZ
-	 Jx259lIBCQnyPHyun7NTgI99J9PtHG3zhVPxcFkaKVUpzKb0hJHNyXZHnAXuUOPihXIKB
-	 jn3g3zdDAXzGPrrZLIKr8PD+QhmJBbLDA4Y/ChXdYuGEiVbNgUwTlaRpFtlD+DPL35W6Q
-	 Y9buDY1yoNI+wRWCuKNLe9Q/SKJ5xpYO9bripOw1f4qmEiBbVn7doWQ9RMwUQE0cM6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796492695;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=;
-	b=DjxfjDXlLffsplouE/N3PVSJyjE5ls50LGxSazsJXjhHxJAvpoPyTxubLRRvGJYIQART
-	 aZR64vFtZWGe5yqbYkfPwU7VnBle4FQPZLQH9AwWVJTwu/SlzCDpjr2ToS7DHuv43keW+
-	 SIgbzF/A++7ORIu+ummv8YEt9cfAxoO/dK7anBgToyoZT75MBc002Yj8vHi/t4EFmbV06
-	 ykwDGnoNGpgtWV0/IfxhU8bynKDz0v/mnifDrcBRW2WnfKDbuP2gA2izH0pWJ9/BHdeLa
-	 1VUrecUjRelRc4NDKxsWB6C9D1FswrlGTiM5UvQ+PoGikaE7hxzp2sttkIEpjYMlotQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpNSxV5I;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796492773;
+	b=S7K/FVrKKqJ8PADbAKmSW9/sQGiLZt0o4Gwwn8UUNNqyotRn5Zz5gfC709FlOEETQR9W
+	 yFqYDfeyVTmadFvla8q8SF3zH8Eo5VTuZhWvr1vPYzf9B+yBjykcLBC1GBNnIVmmplHO2
+	 pUeUSgfacP/gxTBixCGdaKvnoTiqCXsOlARFroOvydDjGQn+neV7NBk+ZrCHToRwVBVtM
+	 M0mrKpPgAuhNmR+BfU34JzVAGIXDNrwynX+FAOQ90t5cfToYUZzfy0Kyl0xDM3uQdey4s
+	 YaF03aruwgjibJm6TJe+lIOTJryIzk+YT8rBIZhjPFXvsO9CWCvMbTPE966MDIXHBAg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796492773;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZFvot92EMbO3RA7zQYbR193IRqmnDgI3LD23rsA0Gug=;
+	b=tpovmyObcID/5BqkacDQFBNUvmboSfYx+DovvEsXGp+Or9Z6/cFH1M+7IulHIAmBN98v
+	 vsznDUzxMMnlQSDNOzmJH6wNIIhWK3v+t1AgB/rJYdwexsyzPXnopNTrx6xWtiY6ovV3Z
+	 pjDiZkcSH7wX8gZt0nbZBGpI0Cf5mFvA9E0M4fDhpFWSboDSBhmoCKXe3WbJLzM9WttSq
+	 p6+8zWBBOyGoKyqqtboWRTE9c1nLaMjYpZTDzz8JptH1zhEJn+iHUVSXLzC2pwloK56Pq
+	 udfJQEGZ+Ayde8wDu7OXF7BNGan1NfrD/+feJZzjXnioDPCm4Fao8OpoZdnhPFc1Tog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaVS8H0V;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26769606A31F;
-	Sat,  5 Dec 2026 17:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A742606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:46:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpNSxV5I
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796492695;
-	b=v7rFT8Qa1+r1mt80nVvsBTbIsrtx9lNUdVMrCiKilJs8MCuN1AYpInlUUC00FRYeWQ6X
-	 fzslxbVtGcc6E3S70kWl28sxrbrMYshDtD/o1xe/eiy6E6Ju9s3f0Y0fijhBpX6Y2OOub
-	 3+TOl42k/C/9h6mqOzrGSIxTqcArcZ/nPwi+25q9aQs4qAJhOm7HwLD2LvR0R4t9ajK2L
-	 FOuF1F4X0NwzRtmnUr93b5cgIn0K3nn2k5Hhz4+XOcSwtUz+nMlaDnyxI1ssqFxpm8KuN
-	 mM4yOA7HSdtVb286rGNd7HfBr1UHMxd8geLhYfsi0+QgzikiYtzBrerjGp8pxdusydg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796492695;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=;
-	b=gAc6no9rN5JJUBR13xzi5O17Ff5slvxZbmexKeMnMMbPzPIiwa+Dg0pfQbwizWcnJrY3
-	 iuhqo4HKlHRu0imLbTBh3rGqD3+HRyHNE5vldBbXEZNmswyeWSNC8n+rZwhVi4oKfyh/W
-	 XviLBy8lqpAxe+yGx04OBdrTAQUc8xbPoriRS/dtOYkGwBPjYSZy0Dx+196pnKXsheq1H
-	 UgIJUzJdKwDxfXmvfZjbc2L+C9zCxt7PfuGlbvmq7P+EGhVwMj9O0o9tVRacdkVF+ehf7
-	 EXKdYK/C5FXjfaQleKXuPTi9g85Domo7slSJapYcyPc/xgzMpjtWoEMhM7sRx0/ChaA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 16CA91F00A10;
-	Sat,  5 Dec 2026 17:44:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaVS8H0V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4761F0092B;
+	Sat,  5 Dec 2026 17:46:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796492695;
-	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fpNSxV5IVsFURsRW9z3GGF71M4/vDkHUaV6+gYvi/c4I1tacGGTQKhGR1scsc0OaX
-	 8s+sHZHaHskoNZ5z8hejgv5eFTZwp3cNNPS0P30ab13Ccu46lz8XJL+KA5fXeLlFlN
-	 35m+Xw52LnT4XO0/RorRUObJ8mjrru9meg8IoeaSW/nwoRG/fwD1dMcBHPflzdlNzb
-	 GFUy/EBHFnMjsK5R/DtCwKybawQbljIPGH/4Kz/j8URZl/csc59tbVPPpTynt4B0tx
-	 j3kDXqQ8sjtfduSe+sV/EPxL1hx6lZV7wyejLV9R/P0/PCzW19DZVAfMyxDlzUdHWo
-	 UHma4TE5YVdOg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9BE93503EF;
-	Sat,  5 Dec 2026 17:44:53 +0000 (UTC)
-From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
-Date: Sat, 05 Dec 2026 18:44:40 +0100
-Subject: [PATCH v3 1/2] dt-bindings: arm: rockchip: Add Seeed Studio
- reComputer RK3576 Dev Kit
+	s=k20260515; t=1796492772;
+	bh=ZFvot92EMbO3RA7zQYbR193IRqmnDgI3LD23rsA0Gug=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=XaVS8H0Vw7hf3zrK2Kxw8RLqvB2Os19jUQecBLrWjMMf1RQJz29s8lCEGYenAK6Gb
+	 VtEf/LtaL3cP+THs38wJrpymi0ulKZPgYaqltAc/bUeOYTfTazObzXpieWbXi2YOvi
+	 msFkYB9H3ov6Q+RJsEx8fap+n9kdQB882EAVFsPD9t7YqSIb+cuSf8ijNDtml/ud/n
+	 m5y7Kk4sjGv3fvipJGzRDgiO3X44hghLQ/GsOZRXWMw/VpChoyYvdJXVYXr17V992K
+	 VlKsdkORhip8wCLXPGb24w9lDXqQKYaPqvbhCGWN0FNdUxu69LoLz6QnCFEa8RBsO6
+	 ssdCG4jdvraLw==
+Message-ID: <d5e378be-f8b2-4b0a-91a9-23e1ab78b8f7@kernel.org>
+Date: Sat, 5 Dec 2026 18:46:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,62 +51,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-rk3576-recomputer-devkit-v3-1-eafd1788c36c@pardini.net>
-References: <20261205-rk3576-recomputer-devkit-v3-0-eafd1788c36c@pardini.net>
-In-Reply-To: <20261205-rk3576-recomputer-devkit-v3-0-eafd1788c36c@pardini.net>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Zhangqun Ming <north_sea@qq.com>, Ricardo Pardini <ricardo@pardini.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1003;
- i=ricardo@pardini.net; h=from:subject:message-id;
- bh=cFgv5d2r8WC1J0/sB1273VvTgO3lOmzQAs1/bhhbRdw=;
- b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrFE2T38zavheK7OKip1tqCP8VRhegFBRcyUGbn
- +enRFDC/ACJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaxRNkwAKCRA7Xj/jnsft
- 6QY/B/0fwUlF5J3Ja+PLbo2r/CkQvn15hmy3Xdje1qejdgM4wYBtNdfPBDPQcPYE0EJHoNR/Rxl
- tiLyCr7Eutz58kN6dFdn2VnalKSFr4FVlNTFd3ybfG7FWK794Vu7RDHm/KNnmzUTvk3/1wV5I6G
- Apmn/5Cy80oL/pBlOnbyEnd0pjPPfpDzUQmuU+OqzfWHB2SXUCez3h6kNa0S/jXIM3YYZowLoPw
- Qfp4WjBP/OafL6RNR1aojmTM1tJ5vD2CUpAXuojrGVs/VyUg0F9xOb9do9CuQEBTO7Gykv/5kxc
- kFkMSrFeH22BpXMQVtE367HVH+i7vEt8mMcOHWJvqfwqovFA
-X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
- fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
-X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
- auth_id=588
-X-Original-From: Ricardo Pardini <ricardo@pardini.net>
-Reply-To: ricardo@pardini.net
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] mm/ksm: prevent zero-page remapping during
+ ksmd-triggered THP splits
+To: "Nico Pache (Red Hat)" <nico.pache@linux.dev>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Cc: Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>, Yu Zhao <yuzhao@google.com>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Usama Arif <usamaarif642@gmail.com>, aarcange@redhat.com
+References: <20261204-b4-ksm_fixv2-v4-1-c5053d804e00@linux.dev>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261204-b4-ksm_fixv2-v4-1-c5053d804e00@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Ricardo Pardini <ricardo@pardini.net>
+On 12/5/26 03:57, Nico Pache (Red Hat) wrote:
+> Since commit b1f202060afe ("mm: remap unused subpages to shared zeropage
+> when splitting isolated thp"), splitting an anonymous THP remaps all
+> zero-filled subpages to the shared zeropage via TTU_USE_SHARED_ZEROPAGE.
+> This flag is set unconditionally for every anonymous folio split,
+> including splits triggered by KSM.
+> 
+> When KSM is enabled with THP=always, this causes two regressions:
+> 
+> 1. use_zero_pages=1: KSM calls try_to_merge_one_page() which triggers
+>    split_huge_page(). The split remaps all 512 zero-filled subpages to
+>    the shared zeropage at once, freeing the entire 2MB THP when KSM only
+>    intended to process a single 4KB page. This bypasses KSM's
+>    pages_to_scan rate limiting, causing ~1GB to be freed almost
+>    instantly.
+> 
+> 2. use_zero_pages=0: The same split side-effect occurs through the
+>    stable/unstable tree merge paths. Each pages_to_scan iteration
+>    triggers an expensive split_huge_page() that silently frees 2MB,
+>    while the scanner wastes cycles on tree searches for zero-filled
+>    pages that were already freed as a side-effect.
+> 
+> Introduce current_is_ksmd(), to check if the current task is the KSM
+> thread. Use it in try_to_map_unused_to_zeropage() to skip zero-page
+> remapping when the split is triggered by ksmd. Allow remapping during
+> reclaim running in ksmd's context.
+> 
+> Fixes: b1f202060afe ("mm: remap unused subpages to shared zeropage when splitting isolated thp")
+> Signed-off-by: Nico Pache (Red Hat) <nico.pache@linux.dev>
+> ---
+> This patch fixes a bug in KSM where the pages_to_scan limit is
+> bypassed and the policy (use_zero_pages) is ignored.
+> 
+> Commit b1f202060afe ("mm: remap unused subpages to shared zeropage when
+> splitting isolated thp") added zero-page remapping when an anonymous
+> folio is split, including splits triggered by KSM.
+> 
+> Skip zero-page remapping when ksmd triggers the split, while allowing
+> remapping during reclaim running in ksmd's context.
+> 
+> Changes in v4:
+> - wrap the check in unlikely() 
+> 
+> V3: https://lore.kernel.org/all/20261122-b4-ksm_fixv2-v3-1-f78ea7779746@linux.dev
+> V2: https://lore.kernel.org/all/20261025-b4-ksm_fixv2-v2-0-8b61ad0491f1@linux.dev
+> V1: https://lore.kernel.org/all/20260609114619.144416-1-npache@redhat.com/
+> RFC: https://lore.kernel.org/all/20260508170509.640851-1-npache@redhat.com/
+> ---
+>  include/linux/ksm.h | 6 ++++++
+>  mm/ksm.c            | 5 +++++
+>  mm/migrate.c        | 8 ++++++++
+>  3 files changed, 19 insertions(+)
+> 
+> diff --git a/include/linux/ksm.h b/include/linux/ksm.h
+> index a0d358a1feb6..23c8e9f60118 100644
+> --- a/include/linux/ksm.h
+> +++ b/include/linux/ksm.h
+> @@ -17,6 +17,7 @@
+>  #ifdef CONFIG_KSM
+>  int ksm_madvise(struct vm_area_struct *vma, unsigned long start,
+>  		unsigned long end, int advice, vm_flags_t *vm_flags);
+> +bool current_is_ksmd(void);
+>  vma_flags_t ksm_vma_flags(struct mm_struct *mm, const struct file *file,
+>  			  vma_flags_t vma_flags);
+>  int ksm_enable_merge_any(struct mm_struct *mm);
+> @@ -144,6 +145,11 @@ static inline int ksm_madvise(struct vm_area_struct *vma, unsigned long start,
+>  	return 0;
+>  }
+>  
+> +static inline bool current_is_ksmd(void)
+> +{
+> +	return false;
+> +}
+> +
+>  static inline struct folio *ksm_might_need_to_copy(struct folio *folio,
+>  		struct page *page, struct vm_area_struct *vma, unsigned long addr)
+>  {
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index d24b129932bf..60656b05419a 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
+> @@ -2873,6 +2873,11 @@ static int ksm_scan_thread(void *nothing)
+>  	return 0;
+>  }
+>  
+> +bool current_is_ksmd(void)
+> +{
+> +	return kthread_func(current) == ksm_scan_thread;
+> +}
+> +
+>  static bool __ksm_should_add_vma(const struct file *file, vma_flags_t vma_flags)
+>  {
+>  	if (vma_flags_test(&vma_flags, VMA_MERGEABLE_BIT))
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index 7841968dd1f5..29cbb8aecc01 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -305,6 +305,14 @@ static bool try_to_map_unused_to_zeropage(struct page_vma_mapped_walk *pvmw,
+>  	if (PageCompound(page) || PageHWPoison(page))
+>  		return false;
+>  
+> +	/*
+> +	 * When a split is triggered by KSM, let KSM take care of scanning for
+> +	 * and deduplicating the shared zeropage. Reclaim in the ksmd context
+> +	 * should still be able to reclaim zero-filled pages.
+> +	 */
+> +	if (unlikely(current_is_ksmd() && !current->reclaim_state))
+> +		return false;
 
-Add the board compatible for the Seeed Studio reComputer RK3576 Dev Kit,
-a development kit based on the Rockchip RK3576 SoC.
+I think I'll reverse both checks when applying.
 
-Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
----
- Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+I don't think we want to CC stable, right?
 
-diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
-index 887b0ca640af..124819b94263 100644
---- a/Documentation/devicetree/bindings/arm/rockchip.yaml
-+++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
-@@ -1332,6 +1332,11 @@ properties:
-           - const: sakurapi,rk3308-sakurapi-rk3308b
-           - const: rockchip,rk3308
- 
-+      - description: Seeed Studio reComputer RK3576 Dev Kit
-+        items:
-+          - const: seeed,recomputer-rk3576-devkit
-+          - const: rockchip,rk3576
-+
-       - description: Sinovoip RK3308 Banana Pi P2 Pro
-         items:
-           - const: sinovoip,rk3308-bpi-p2pro
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+
 
 -- 
-2.47.3
+Cheers,
 
-
+David
