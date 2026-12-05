@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796458788;
-	b=SRNPjXT61bBx3JHLw0QjGdBxOpv3ja01i7DGbHRIKMN2gSAdUoehxQIkd+rl9QQs8ene
-	 yGE0PpgfWq+KTKT79Hr/oRquSvjCEE3COt27aL9L01WSyMmfOJsq5eFMBPSL4tMLjh83k
-	 OnxL70mT9uzwU3mOcYC2sAlufIEz7kE1jIu1LUJguQrNzbVfzkkyu8duX3OM8TCQuLMSY
-	 MVkhlE9+e/HsZvFBZoJehSBDlnFe4gMYJcX+7IjXH3X7ZuQSY5AY3wCAmPpxO/n9QdU6r
-	 4eJyQ4wy71kt3X00UU2OZfd5UoOMNHT7ShtzXlYZaGAU1TptXl3pU/qnFYlLY3PyrMQ==
+	b=d++lhLZwcCwcW5h3jd1Xr0xmBKpVFcM2t5mwN92xFRPY8e/wuf+6O3ZRuTxFYNtVZ1rA
+	 iaRtErER8phTYep2V/b+keLo1P8QSF9jM1ORLGtpTXxHQXWTQ9umpwgyCuzS37OMS0cuk
+	 tJ+Pvkjtks5Zfg8cjZi/UNu50BBTfpY77jr/k4W6glV/3X5jQ60hVqVz+4uzQbtz2rx33
+	 jUPADNbdxmE5cQQcyy0BY6Ku1Z82esDYq65bcsBJHqln2h3eymF/YW+aY7rz0D/zb3zL0
+	 Z+BxL7bSAPkNVrEENnldOCtqk0y7BH5Ob7/cyPYdLQe3XIJYMmoMgSYk5UIai1l5q0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796458788;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ztk5fF2yPigFhrIq7XHUPft3fk16JqRHRpkRnH1M/24=;
-	b=qZQ1LfXU+AQDidiEqkDCcNkBg8UFZk24PX3XoLBjRv4miifCnPpQnnQrjS5kcN1ihxO5
-	 Ujvjlj8IP0DQkdOEpWNJG09/JNziGaU8PJIzSTPqNLvRhfZtp4RmyPHqGkkZW16C8oHZ/
-	 Eii/p/fMaZksDVIm0pI60X/Ife9ZevmnzJdPoT81Jbceowf8v7/FrXbsPKxbzgZxBIJk1
-	 79BsH960MtGFViBtbk9F001e7TZ4/vFPRVG3RFOd373tkzueOyJ/jXB+/WO8RsuX77549
-	 /g3rUPh/AO8GNToXNxBhqOkik7MFd9kB/VcZ3V1z4BVjFzO1ARS+tn6CxnwbLKwOdpw==
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=R//JuJfPEt3gFXG3Qr4A+HsaP1rWI2cYbAD7FBdEOwY=;
+	b=MwMweFHadXZJSQ1kYJ5XCtEZig0BRQOvdyrI7XV8LPklx9LmInzaFN20pqz9A23PwEaO
+	 Yj8caq9mvEdgOrFUdtvqGqS3R6b6jawvj5Ee8/QfFr1411JStNr9ZIJ8hTwincUp/Teol
+	 tFxqt5y/QsI7vRobNwA5sTHmp13s7kKpole41sMyfYyMMF8euUY7q0w2tw9y03KLvEXt9
+	 ttWJMDtxfkOq424xG6mo0kzaWmVzesdT202I04DMAQ2LFxN4cFzWThznZKg7hXqD2oJ0r
+	 VhnhOdper/iBZ6f1extXLn52Z78kVCNoI6K1r+os5qVIFgL3r80GqThdlVBWmA12zPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pwdxGgsC;
-	arc=none smtp.remote-ip=115.124.30.111
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OnE2AQ5g;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80ABF606A6B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48E5606A6B4
 	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:19:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80ABF606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D48E5606A6B4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pwdxGgsC
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796458774; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=Ztk5fF2yPigFhrIq7XHUPft3fk16JqRHRpkRnH1M/24=;
-	b=pwdxGgsCn2uJvZ0k4xayMI3FpAXOuEifkJ6bWo/DyrZ5udR6DNBGF1qJb5fpUr1qHrjmbAEQovtckJvmeSejv6QLbGCiHuYC+6ZvQgN8H2g9XG+TwrcOM7ZQqQdkYOJ7n2h16heC6J8OBYJl+znQ1gTvvgXu6rjbBiyEkGGgg3s=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGJEcnW_1796458773;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGJEcnW_1796458773 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 16:19:34 +0800
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Heming Zhao <heming.zhao@suse.com>,
-	hch@lst.de
-Cc: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: [PATCH v17 09/10] ocfs2: write the dio zeroed head/tail buffers out before completion
-Date: Sat,  5 Dec 2026 16:19:22 +0800
-Message-Id: <20261205081923.4097763-10-joseph.qi@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.3
-In-Reply-To: <20261205081923.4097763-1-joseph.qi@linux.alibaba.com>
-References: <20261205081923.4097763-1-joseph.qi@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OnE2AQ5g
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 9E3FB1A1979;
+	Sat,  5 Dec 2026 08:19:46 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 736FE60766;
+	Sat,  5 Dec 2026 08:19:46 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9AE1D11EA00CC;
+	Sat, 05 Dec 2026 09:19:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796458785; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=R//JuJfPEt3gFXG3Qr4A+HsaP1rWI2cYbAD7FBdEOwY=;
+	b=OnE2AQ5g4tkSzm+iKQfjpn0Zn4cWa7Xdxn6o9OYVBmHeyeTRHZ3rJZ3uxZY/9tk0r4WIZ5
+	hF/5nlECJ40BqjQkPyWbITyfjJa/ba2vHt2tuneUocRsvVmTqS83Htm6vtEyfb9LcUNeUD
+	fFHITg4/0b8mTTHwJzCk8jyt94As6+5JqYVQriX2BYU7iO6aC5et50u7TA1pk7gDMk/6Z/
+	FHcProEF2oU/slpS06bh0Ohp2NPP5KkaxuylUmrQUzUlGAQvkrSkheD30/ri/t+Y6RHtwO
+	VGL63WhOhtgce8BNGcvsPbzrdqLynDRBP+m5eaHms/hvgcxVCpsPcXkPjmrmGA==
+Message-ID: <3e912124-c7a0-41a5-b859-b5225384050b@bootlin.com>
+Date: Sat, 5 Dec 2026 09:19:41 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,185 +62,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 2/4] net: phylink: add MAC_500FD
+To: Hee-Suk Kim <hskim@dilluti0n.com>, netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Daniel Golle <daniel@makrotopia.org>, nic_swsd@realtek.com,
+ Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org,
+ javen <javen_xu@realsil.com.cn>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>
+References: <20261205-giga-lite-v2-0-5b84410edb9f@dilluti0n.com>
+ <20261205-giga-lite-v2-2-5b84410edb9f@dilluti0n.com>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20261205-giga-lite-v2-2-5b84410edb9f@dilluti0n.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Preparing a direct write of a new or unwritten cluster zeroes the head and
-tail folios outside the user range and leaves them dirty in the page cache,
-outside the range iomap invalidates.  They can be wholly beyond i_size
-until ocfs2_dio_end_io_write() updates it at completion.
+Hi,
 
-Writeback will not submit such buffers.  ocfs2_writepages() uses
-mpage_writepages(), which for a folio at or past i_size falls through to
-block_write_full_folio(), and __block_write_full_folio() does:
+On 12/5/26 05:00, Hee-Suk Kim wrote:
+> Add a MAC capability for 500 Mbps full duplex. It is placed between
+> MAC_100FD and MAC_1000HD because the capability bits are expected to be
+> ordered by speed.
+> 
+> Signed-off-by: Hee-Suk Kim <hskim@dilluti0n.com>
+> ---
 
-	if (block > last_block) {
-		clear_buffer_dirty(bh);
-		set_buffer_uptodate(bh);
-	}
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-So if writeback runs before the conversion, the zeroes are discarded
-without ever reaching the disk, the folio is left clean, and the cluster
-exposes stale blocks once ocfs2_dio_end_io_write() marks it written.  A
-short write leaves the zeroed tail folios of the unconverted trailing
-clusters dirty in the same way.
+Maxime
 
-ocfs2_dio_cleanup_pages(..., true) cannot fix this: it only runs when the
-conversion fails, and even then the buffers may already have been cleaned
-or the folio reclaimed, so ocfs2_write_range_buffers() finds nothing to
-write.  The zeroes have to reach the disk while the clusters are still
-ours and the folios are still locked.
-
-Write them in ocfs2_write_end_nolock() for a direct write, right after
-block_commit_write() has marked them dirty.  Submit every buffer first and
-wait in a second pass, so a cluster spanning hundreds of folios does not
-cost one round trip per folio.  submit_bh()/wait_on_buffer() bypass the
-i_size check, which is the point.
-
-The folio lock keeps the buffers alive and excludes any other io on them,
-so no extra buffer reference is taken and a write error seen in the wait
-pass can only come from the submit pass.  ip_alloc_sem, the inode cluster
-lock and an open journal handle are held; the data io needs no journal
-progress, so there is no cycle with a commit that is blocked on our handle
-and waiting for the folio lock.  IOMAP_NOWAIT never reaches here,
-ocfs2_dio_wr_map_blocks() returns -EAGAIN before the allocation path.
-
-This makes the zeroing io synchronous in the mapping path instead of
-deferring it to background writeback.  That io was always required; iomap
-issues its own block-size padding the same way through iomap_dio_zero().
-
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
----
- fs/ocfs2/aops.c | 110 ++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 110 insertions(+)
-
-diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
-index f0c38f39e500f..f8807260ab172 100644
---- a/fs/ocfs2/aops.c
-+++ b/fs/ocfs2/aops.c
-@@ -2693,6 +2693,103 @@ static void ocfs2_write_end_inline(struct inode *inode, loff_t pos,
- 	     le16_to_cpu(di->i_dyn_features));
- }
- 
-+/*
-+ * The head/tail folios a direct write zeroed are outside the range iomap
-+ * invalidates, and they can be wholly beyond i_size until ->end_io() updates
-+ * it.  Writeback will not submit such buffers: __block_write_full_folio()
-+ * clears their dirty bit without writing them, so the zeroes would never
-+ * reach the disk and the cluster would expose stale blocks once
-+ * ocfs2_dio_end_io_write() converts it.  Flushing at completion is too late,
-+ * by then the buffers may already have been cleaned or the folio reclaimed.
-+ * Write them here, while the folios are locked and the clusters are ours.
-+ *
-+ * The folio lock keeps the buffers alive and excludes any other io on them,
-+ * so no extra buffer reference is needed and a write error seen in the second
-+ * pass can only come from the first.
-+ */
-+static int ocfs2_dio_write_zero_folios(struct ocfs2_write_ctxt *wc)
-+{
-+	int i, ret = 0;
-+
-+	/* Submit them all before waiting, a cluster can span many folios. */
-+	for (i = 0; i < wc->w_num_folios; i++) {
-+		struct folio *folio = wc->w_folios[i];
-+		struct buffer_head *bh, *head;
-+
-+		if (!folio)
-+			continue;
-+		head = folio_buffers(folio);
-+		if (!head)
-+			continue;
-+
-+		/*
-+		 * Tag the folio for writeback before submitting its buffers,
-+		 * as __block_write_full_folio() does.  clear_dirty_for_io()
-+		 * drops PG_dirty and write-protects any mmap so a concurrent
-+		 * write re-dirties it; start_writeback() then clears the
-+		 * PAGECACHE_TAG_DIRTY that block_commit_write() left and sets
-+		 * PAGECACHE_TAG_WRITEBACK.  Without the pairing the dirty tag
-+		 * survives, so a RWF_NOWAIT direct read keeps seeing the folio
-+		 * as needing writeback and writeback never clears it.  Wait out
-+		 * any earlier writeback first: start_writeback() BUGs on a
-+		 * folio already under writeback.
-+		 */
-+		folio_wait_writeback(folio);
-+		folio_clear_dirty_for_io(folio);
-+		folio_start_writeback(folio);
-+
-+		bh = head;
-+		do {
-+			lock_buffer(bh);
-+			/*
-+			 * Clear a stale error bit from an earlier writeback; no
-+			 * write of this operation has completed yet, so only the
-+			 * wait pass below may latch an error into ret.
-+			 */
-+			clear_buffer_write_io_error(bh);
-+			if (!buffer_dirty(bh)) {
-+				unlock_buffer(bh);
-+				goto next;
-+			}
-+			if (!buffer_mapped(bh) || !buffer_uptodate(bh) ||
-+			    buffer_delay(bh) || buffer_unwritten(bh)) {
-+				unlock_buffer(bh);
-+				if (!ret)
-+					ret = -EIO;
-+				goto next;
-+			}
-+			clear_buffer_dirty(bh);
-+			bh_submit(bh, REQ_OP_WRITE | REQ_SYNC, bh_end_write);
-+next:
-+			bh = bh->b_this_page;
-+		} while (bh != head);
-+	}
-+
-+	for (i = 0; i < wc->w_num_folios; i++) {
-+		struct folio *folio = wc->w_folios[i];
-+		struct buffer_head *bh, *head;
-+
-+		if (!folio)
-+			continue;
-+		head = folio_buffers(folio);
-+		if (!head)
-+			continue;
-+
-+		bh = head;
-+		do {
-+			wait_on_buffer(bh);
-+			if (buffer_write_io_error(bh) && !ret)
-+				ret = -EIO;
-+			bh = bh->b_this_page;
-+		} while (bh != head);
-+
-+		/* Every buffer is on disk; end the writeback started above. */
-+		folio_end_writeback(folio);
-+	}
-+
-+	return ret;
-+}
-+
- int ocfs2_write_end_nolock(struct address_space *mapping, loff_t pos,
- 		unsigned len, unsigned copied, void *fsdata)
- {
-@@ -2797,6 +2894,19 @@ int ocfs2_write_end_nolock(struct address_space *mapping, loff_t pos,
- 		}
- 	}
- 
-+	if (wc->w_type == OCFS2_WRITE_DIRECT) {
-+		ret = ocfs2_dio_write_zero_folios(wc);
-+		if (ret) {
-+			copied = ret;
-+			/*
-+			 * On failure out_write_size still runs: the allocation
-+			 * is committed below regardless, so refresh i_blocks and
-+			 * record the fsync transaction; a first-mapping failure
-+			 * has no end_io to do it later.
-+			 */
-+		}
-+	}
-+
- out_write_size:
- 	/* Direct io do not update i_size here. */
- 	if (wc->w_type != OCFS2_WRITE_DIRECT) {
--- 
-2.39.3
+>  drivers/net/phy/phylink.c |  1 +
+>  include/linux/phylink.h   | 29 +++++++++++++++--------------
+>  2 files changed, 16 insertions(+), 14 deletions(-)
+> 
+> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+> index 6f5af388210d..c6aef11f544e 100644
+> --- a/drivers/net/phy/phylink.c
+> +++ b/drivers/net/phy/phylink.c
+> @@ -327,6 +327,7 @@ static struct {
+>  	{ MAC_2500FD,   SPEED_2500,   DUPLEX_FULL, BIT(LINK_CAPA_2500FD) },
+>  	{ MAC_1000FD,   SPEED_1000,   DUPLEX_FULL, BIT(LINK_CAPA_1000FD) },
+>  	{ MAC_1000HD,   SPEED_1000,   DUPLEX_HALF, BIT(LINK_CAPA_1000HD) },
+> +	{ MAC_500FD,    SPEED_500,    DUPLEX_FULL, BIT(LINK_CAPA_500FD) },
+>  	{ MAC_100FD,    SPEED_100,    DUPLEX_FULL, BIT(LINK_CAPA_100FD) },
+>  	{ MAC_100HD,    SPEED_100,    DUPLEX_HALF, BIT(LINK_CAPA_100HD) },
+>  	{ MAC_10FD,     SPEED_10,     DUPLEX_FULL, BIT(LINK_CAPA_10FD) },
+> diff --git a/include/linux/phylink.h b/include/linux/phylink.h
+> index a7b6294cc4a0..d03634d8ab70 100644
+> --- a/include/linux/phylink.h
+> +++ b/include/linux/phylink.h
+> @@ -79,21 +79,22 @@ enum {
+>  	MAC_100HD	= BIT(4),
+>  	MAC_100FD	= BIT(5),
+>  	MAC_100		= MAC_100HD | MAC_100FD,
+> -	MAC_1000HD	= BIT(6),
+> -	MAC_1000FD	= BIT(7),
+> +	MAC_500FD	= BIT(6),
+> +	MAC_1000HD	= BIT(7),
+> +	MAC_1000FD	= BIT(8),
+>  	MAC_1000	= MAC_1000HD | MAC_1000FD,
+> -	MAC_2500FD	= BIT(8),
+> -	MAC_5000FD	= BIT(9),
+> -	MAC_10000FD	= BIT(10),
+> -	MAC_20000FD	= BIT(11),
+> -	MAC_25000FD	= BIT(12),
+> -	MAC_40000FD	= BIT(13),
+> -	MAC_50000FD	= BIT(14),
+> -	MAC_56000FD	= BIT(15),
+> -	MAC_80000FD	= BIT(16),
+> -	MAC_100000FD	= BIT(17),
+> -	MAC_200000FD	= BIT(18),
+> -	MAC_400000FD	= BIT(19),
+> +	MAC_2500FD	= BIT(9),
+> +	MAC_5000FD	= BIT(10),
+> +	MAC_10000FD	= BIT(11),
+> +	MAC_20000FD	= BIT(12),
+> +	MAC_25000FD	= BIT(13),
+> +	MAC_40000FD	= BIT(14),
+> +	MAC_50000FD	= BIT(15),
+> +	MAC_56000FD	= BIT(16),
+> +	MAC_80000FD	= BIT(17),
+> +	MAC_100000FD	= BIT(18),
+> +	MAC_200000FD	= BIT(19),
+> +	MAC_400000FD	= BIT(20),
+>  };
+>  
+>  static inline bool phylink_autoneg_inband(unsigned int mode)
+> 
 
