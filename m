@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796465080;
-	b=w6qQVFQiZ8aDqE7wcqunyZwd4S8xXn7u7zDCHCZpQMH0/Puy7/4RBejew6Sfm/+VcY3j
-	 Hfe190qppU5gWMywolF43w/tAjcyrm/3CuJp9nAmAZxvreCppWqvkpCNeNbwdid0QeR0x
-	 +PUdaXkgM7DhFj61QvEjldZTZLM+tq69d6y2LEGgvB0CW7E+DjSlKb2SwDTZuhOBqxMZB
-	 2ZzSYT5wYC2S5xRmkJqIGA/SNH6YYBuapasJIXeS5v4GmgQ5Wlcu7QhKguBHJkq7/K9T5
-	 X5KqpdZoVUcIjCswj3QJn0eNyAtkD+VJR2kdIG+YXbhS0ckGd0xcW/lXz/2BNv0lLrg==
+	t=1796465079;
+	b=jJVg+bou2AzaJkvre0ZJwLZxSUDhtC6QAShqpGfPZLn+JWi5qmEnUPyRlJzJsS+2yYTp
+	 tKPqdRZq91b3l/Gu24DqpBxz8Wa55hcLM4n72Ka+IeiTWAke5qVGHoZxlk6GzeA9zlDtx
+	 6G7IC7tq5uAVNQzeXiiVNt8R/4aZH69BcoXwVZ/+LbTecFgjN5jt5N5STll1jRym7Y1BC
+	 yiGcJ7a7/W/SGuS2rWPK+ma8X9RHS3XCsoh/S2c4FXyIjqECOfMzpJZRFiMJRlEftbYtv
+	 kGntRROhtr2vTdrR8dF0fFt1XWGeIPTsmGxEoj0HyqrxD+3RHPp+v3TSi9s4ZzzdzTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796465080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796465079;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=hYW6jWXKexxQWATAY92JKCIVWH3c5BUigBd2WnFm8EE=;
-	b=HI1EdXDhFEt+RblkNEinI7rbQsz7oZNNsEj1l3v9rThCsJY0YdFQ25hbG5cb3/izw+PD
-	 nM3kGVDbs5ie9InUxnwwrRneUPkwaevPbRyqGckQFn2amd2gC5HnQZlv601oYU5e8uvbL
-	 DE6lGtOYothoma1pYy/XXL7aWHse2ZqjjayhFBLXiyJ/2eg6JfVXTSJL1DUMV6WJsSOq9
-	 XHQQLFbKG9v5wnf1nEewgn0QwvIjZw8hHSp5c3FeBsc7AXl1X7SieShsBroL6/CrN24bx
-	 vGdLn973zfqNgDpbEwP40AgM+S6riPGU4MIIKnD3kPJ6g/OZkx5gq3Ps9cq1FiAFC/A==
+	bh=2mWwQZgyokGNjTG7P7WOJEgB5tLCEvrlz6w89oXTTAk=;
+	b=Aj07UXUG0EdzDQFkLUjaCtyDmS8r1R6ur2RMYPB7VZ9X1MY/Jf84/3OT0V8vVJHt6VpE
+	 e3XOnzOI2pPOUxtAw5cxKHg5OMAePVIEzAtGfbsduwU2vq+qWKPk8/X6ljQcQ4JFYNezr
+	 sEDfIDFWBjoTZteotaUVVgt9w9QKz6zJemVQGqtyiLzd0kMoZRWoDIwoam8SahIlc1PDG
+	 A+VTnC2xuJMpk5gXZCud8lC5TsNk3rNgjBlG1uXHG2EjG4Wly6upufie9DPaGTfUbWF+p
+	 Gnrga8RNVB62I8LSn+iK8sAbrsVyJHSXvNpvvgtw2RpTKqLgxj/hMxzjY02JLFaSeyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SROodKoZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XU2sr/CO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F06A3606A336;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D930606A32F;
 	Sat,  5 Dec 2026 10:04:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SROodKoZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 911291F00936;
-	Sat,  5 Dec 2026 10:04:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XU2sr/CO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9C91F0092B;
+	Sat,  5 Dec 2026 10:04:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796465079;
-	bh=hYW6jWXKexxQWATAY92JKCIVWH3c5BUigBd2WnFm8EE=;
+	bh=2mWwQZgyokGNjTG7P7WOJEgB5tLCEvrlz6w89oXTTAk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SROodKoZSK1Fzhh1NgmCZydSV5YRzG5bHf282yE+mBhjhq8SK6yGPz2hN9LlX+WOb
-	 VOM80LmEQrHiOhFwRwJ6cG+MZJaI65aezBnoW8ONgN2uJl8eQ+ZJNTuh1PZtT7GT/5
-	 wH1R/ksmAAkz16pzbQs+GZimyDTHlSUoMlnsJqQH6uQDDsodlxMbLmw9xmKnb01/Su
-	 MnJVHuFbqitl/EndvjaWu0aWNZu5DKuZubnbL1VQ8fRfVFS72PG6OcaMcfBZ+n3t0w
-	 D8RjElJGzcyDq9mo1U6cMi8hOCSRErq3BIZrTP5fI+8ST5XOs4mic/IiUNs2+SMWAY
-	 Spm1lfF7AVQjQ==
-Subject: Re: [PATCH net-next v2 2/2] cxgb4: use scnprintf() for fw_version
+	b=XU2sr/COxpweUJhYrqLaVNvic5OGgdRrjShOa/l5qwp/FmnhuLBa3sLU+KreYmsea
+	 kE9HuSUFyyjZOGL/+qtsb2Okkc9D5hwtjMFIDyJpIBYRemf98kGgsj3tGR5grZ5uNi
+	 4xnZAlOOGX+vf++1TF8hLnrfRVy+YS7aRqQSic6XuydVA3iVRszXIuwKK9ocs+JAqF
+	 1DYzKc23KqOmgUlyp3gTj6m2Jy0d+My6nCFfIiWVCMJsgkZtSOX533Ql+RwsXuJYaQ
+	 xH4Gqz1JAN6/IIblRQng66/UleefnxRt9lks4b/MojG2s8GwWwAHeCnNwbjXg8WTom
+	 BgUWH3Gfifumg==
+Subject:
+ Re: [PATCH net-next v2 1/2] cxgb4: size the MSI-X interrupt name buffer
 From: netdev-bot+sashiko@kernel.org
 To: chenaibing@cmss.chinamobile.com
 Cc: willemdebruijn.kernel@gmail.com, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org, kuba@kernel.org
-Date: Sat, 05 Dec 2026 10:04:39 +0000
-Message-ID: <179646507917.3146.6681406898437849168@kernel.org>
-In-Reply-To: <20261204094816.116-2-chenaibing@cmss.chinamobile.com>
-References: <20261204094816.116-2-chenaibing@cmss.chinamobile.com>
-X-sashiko-severity: Medium
+Date: Sat, 05 Dec 2026 10:04:38 +0000
+Message-ID: <179646507830.3146.3301012771345266876@kernel.org>
+In-Reply-To: <20261204094816.116-1-chenaibing@cmss.chinamobile.com>
+References: <20261204094816.116-1-chenaibing@cmss.chinamobile.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -62,112 +63,75 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2 (1)
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch leaves the same construct unfixed in the sibling
-  cxgb4vf driver.
-- [Low] The commit message misdescribes what the change does.
-- [Low] The continuation lines of the call are left inconsistently
-  aligned.
-
-Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but get_drvinfo()
-  in drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c can still format…
+- [Low] The commit message for "cxgb4: size the MSI-X interrupt name
+  buffer" gets some of its arithmetic wrong, and it leaves out a user-…
 
 --
 
-cxgb4: use scnprintf() for fw_version
+cxgb4: size the MSI-X interrupt name buffer
 
-This commit changes get_drvinfo() in cxgb4 to format info->fw_version with
-scnprintf() instead of snprintf(). The goal is to silence a
--Wformat-truncation error that the kernel test robot reported for W=1
-builds with CONFIG_WERROR.
+This commit grows desc[] in struct msix_info from IFNAMSIZ + 10 to
+2 * IFNAMSIZ + 11 bytes. After the change, the snprintf() calls that build
+MSI-X interrupt names in setup_sge_queues(),
+cxgb4_port_mirror_alloc_queues() and alloc_uld_rxqs() can no longer
+truncate. This fixes the -Wformat-truncation errors in W=1 builds with
+CONFIG_WERROR.
 
 Link: https://lore.kernel.org/oe-kbuild-all/202604141419.a4vuNBN7-lkp@intel.com/
 
-> Use scnprintf(), which returns the number of bytes written, so the string
-> is bounded by the field and the intent is visible at the call site.
+> The MSI-X interrupt names are assembled with snprintf() into
+> adap->msix_info[].desc[IFNAMSIZ + 10], from adap->port[0]->name (up to
+> IFNAMSIZ - 1 characters) plus a suffix and a queue index:
+>
+>   "%s-Rx%d"        needs IFNAMSIZ - 1 + 3 + 5 + 1 = 24 bytes
 
 [Severity: Low]
-Is this description accurate? snprintf() already limited the string to
-size - 1 bytes plus a NUL. scnprintf() writes exactly the same bytes and
-differs only in its return value, which get_drvinfo() discards.
+The new size looks right to me, but is the 24 byte figure for "%s-Rx%d"
+correct?
 
-The warning seems to go away only because GCC's format-truncation analysis
-covers the snprintf()/vsnprintf() built-ins. scnprintf() is a plain kernel
-function declared with __printf(3, 4) in include/linux/sprintf.h, so GCC
-doesn't check it.
+In setup_sge_queues() the queue index is a plain int:
 
-The diagnostic was a true positive, since 35 characters can exceed the 31
-usable bytes. Could the changelog say that the warning is being
-suppressed, and that the ", TP ..." suffix can still be truncated?
+	int err, i, j, msix = 0;
+	...
+	snprintf(adap->msix_info[msix].desc,
+		 sizeof(adap->msix_info[msix].desc),
+		 "%s-Rx%d", dev->name, j);
 
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> index c72c0bcd45c80..7c88bc8102d7d 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> @@ -205,8 +205,8 @@ static void get_drvinfo(struct net_device *dev, struct ethtool_drvinfo *info)
->  	info->regdump_len = get_regs_len(dev);
->  
->  	if (adapter->params.fw_vers)
-> -		snprintf(info->fw_version, sizeof(info->fw_version),
-> -			 "%u.%u.%u.%u, TP %u.%u.%u.%u",
-> +		scnprintf(info->fw_version, sizeof(info->fw_version),
-> +			  "%u.%u.%u.%u, TP %u.%u.%u.%u",
+So %d can produce up to 11 characters, and the worst case is
+15 + 3 + 11 + 1 = 30 bytes.
 
-[Severity: Medium]
-Does the same build failure still happen in the sibling cxgb4vf driver?
-cxgb4vf_get_drvinfo() in drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c
-still has the same construct:
+If the format only needed 24 bytes, it would fit in the old 26 byte
+desc[] and would not warn. But the first compiler error quoted further
+down is for this format, and it says:
 
-	snprintf(drvinfo->fw_version, sizeof(drvinfo->fw_version),
-		 "%u.%u.%u.%u, TP %u.%u.%u.%u",
-		 FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.fwrev),
-		 FW_HDR_FW_VER_MINOR_G(adapter->params.dev.fwrev),
-		 FW_HDR_FW_VER_MICRO_G(adapter->params.dev.fwrev),
-		 ...
+>   cxgb4_main.c:1074:48: error: '%d' directive output may be truncated
+>     writing between 1 and 11 bytes into a region of size between 8 and 23
 
-It uses the same FW_HDR_FW_VER_*_G() accessors from cxgb4/t4fw_api.h,
-whose masks are all 0xff. It also writes into the same 32-byte fw_version
-field, so GCC should compute the same 35-character worst case.
+The 5 digit assumption only holds for "%s-mirrorrxq%d", where i is a u16
+in cxgb4_port_mirror_alloc_queues().
 
-scripts/Makefile.warn adds -Wno-format-truncation only outside of W=1. A
-W=1 build with CONFIG_WERROR (or W=e) and CONFIG_CHELSIO_T4VF enabled, such
-as allmodconfig, would therefore still fail.
+The changelog also presents this only as a build failure. Doesn't it change
+runtime behaviour as well? Before this patch, alloc_uld_rxqs() could
+truncate the name at runtime:
 
-The commit message describes this build failure as resolved. Should
-cxgb4vf be handled in the same patch?
+	snprintf(adap->msix_info[msi_idx].desc,
+		 sizeof(adap->msix_info[msi_idx].desc),
+		 "%s-%s%d",
+		 adap->port[0]->name, rxq_info->name, i);
 
-[Severity: Low]
-This isn't a bug introduced by this patch, but get_drvinfo() can still
-format more characters than info->fw_version can hold. The field is
-ETHTOOL_FWVERS_LEN (32) bytes. With eight 0xff-masked fields, the worst
-case is 24 digits + 6 dots + ", TP " = 35 characters.
+Take a 15 character port name, the "iw_cxgb4" ULD and a two digit queue
+index. That needs 15 + 1 + 8 + 2 + 1 = 27 bytes, so the old 26 byte buffer
+cut the name off before it reached request_irq(). With this patch the full
+name shows up in /proc/interrupts.
 
-In that case, the TP revision reported by ethtool -i is silently cut, for
-example "200.100.200.100, TP 200.100.20". The switch to scnprintf() doesn't
-change where the truncation happens. It only removes the warning that
-pointed to it.
-
->  			 FW_HDR_FW_VER_MAJOR_G(adapter->params.fw_vers),
->  			 FW_HDR_FW_VER_MINOR_G(adapter->params.fw_vers),
->  			 FW_HDR_FW_VER_MICRO_G(adapter->params.fw_vers),
-
-[Severity: Low]
-This isn't a bug, but only the format string line was re-indented to
-match the new scnprintf( parenthesis. The eight FW_HDR_FW_VER_*_G()
-argument lines keep the old alignment that matched snprintf(, so one call
-now has mixed continuation indentation. Could these lines be re-aligned
-too?
+Could the commit message correct the "%s-Rx%d" arithmetic and mention that
+some IRQ names in /proc/interrupts will change?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204094816.116-1-chenaibing%40cmss.chinamobile.com
