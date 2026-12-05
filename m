@@ -1,100 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796489723;
-	b=ICT5fosGO9eQRklS48DgipRnCCyzlDdUeasNsN4qSKZgI3rURqxeqocrYbg8kjzWE/dx
-	 LIBBy8f8guEnhUK7whKBqAx2h/NWmwDMY9jOM2rkg5hfW0TOvwHrnxydkQ7e1mHIdehBr
-	 /DwpjuOog0/hxvjQ5+hjLMyb9MkRFFPUdEfJ9q5zVWMpwqV7l6WzXvj87u/ndhe/iHrL5
-	 BqN899BGnILsCQGFijUWsg55GXIMUtDjVzksErmUdkIjVS5K+pWfBoRVslEkA9yK+FlGk
-	 cBU9Aj3zyNUsgfC3+WxdfVy30Fz+IAj8zHlSo23wHAjTLXMaN1M7vD3cg3Z5ODCvOnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796489723;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796489792;
+	b=1hLnKVKPejk/QQxX8CeGWD6KaYgyShYt+sBg/WMBNpXtzpzXFHZzQPK1fNnHyhcm+rP4
+	 vQlEDG3gWBAqn3DDIZzSXs6vPq5I44I9oVpqKFj47iYNQPzhK9CXE10Ma6mZ2XgEcpHeZ
+	 D3Oi3lJivmbxGyBXj5NgfqBlBSWwF+/oGkB1Ybusrh67UPd0L/IWQafzsGs2LwbQV5+eV
+	 d5MKhq+zIldsoEUgU8OrAuI4UwdPoC49z/46U6Al2E08Y5FDsTT5p5qMKuwS4dwH217e/
+	 2ESaYoFnlM3gy+qNk7ZSUtHF1VKOB1DKfNR0i3vYzZHmxz9PB3DHXPyK3vbyAYgyh/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489792;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qxPlr0QI4XNOoQjeK9gSf6QtbPmiRmEbYM/FpILRbeg=;
-	b=M6MqN3EaBzo/9J5SrrhhnID2iVxeY4jSb9C0qH7jGZ+vFeEhXO713wQmxt+0wtzOb3sX
-	 2dZ1uW1hi3ghUeFGtJAtTNQRvPXM8524YuhyURFgKo7/Vt++4gsURgCgYGeDHs5qSAB3l
-	 jkCPejcf8AAUVtXZmoAtw6rlLi7LbiwZOUid5UNxezpKajpei2/ICxxhUlhBmfD9OvKfB
-	 CtGNULqnazX4Cpn+7odRy6hFX78oe9btUbpvSRrtNMmR5lLvE/V4wGrOKlgTp1v9Jd86E
-	 gMFo1PI8wejyLc7WWaTlWKOx1VRL+pZOJ6cfGd5L2ihYwhhNgg+AhJkRJmmSZGFaHRg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=3jrVUD5A6yGc5Sf51KYiydSdfCU91X+clh2Ug4+dfFE=;
+	b=jVplMtOH8H61Ptcj5Xq7eCW+rrG1U7vrreJthb8UjPohUGlqPooECOEodrsdx5pfZoXZ
+	 N2JkNSFtj1gePutLNZszC13QVAyzvYnPKVQNkZPwTVVFNYN7Rmy24GqA208HUfamkdr6n
+	 p6P4CwpuRvJqJKKg/SEoIXTxAL/NuuRc7RPC8bN1/JVWjmwpx8tdfcGu8yyGqbnEdQo3o
+	 i2UwbNFe+P12kK/pa0i/U4P2Nx69Is0vmx3sBCXxfoOKE1Pvv/UmSQ24g5xcrIKD8bWqw
+	 OfiyU8EfwxALbaVXkLhGM5OfVajsBfrYF5CR3ygj9gZ68mBpu5O18NiHXCpeT+nRvpg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zJysSvA4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lP15iKSN;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300A0606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:55:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300A0606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E464606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E464606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zJysSvA4
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1241235f8f.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 08:55:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796489721; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J2iAirvIoSWWkxpwV5lBIXTdNM4KpelmG+9OiGQbo60E77WAaxWEAFdDURRy9Hid2O
-         WxGMUlAWNEbHlutCQANDxc3Ot1xddIGd9Au14dP5pQjb0R0y3yq2hx7GIxMvNVqKl1yT
-         1l/r9SRtz4bqb7nspC/0Bmciy5rO678b8LWt3zAAz7WC1vTumfWbA5nhDldjLeBxOeRg
-         NM1O5VSmwb+x1HJ11zstpl+umEL/APU5H6ADJBbxPqY/Tp2ysU8h33DycuLOQktVZfbn
-         NZNaKHf40F0s3faE5rYdHdz/2Z97+4IQSxDb/gfg1OwLf77t3ksM8dsjni/R4/RGJR5X
-         +7qA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qxPlr0QI4XNOoQjeK9gSf6QtbPmiRmEbYM/FpILRbeg=;
-        fh=Ta4uxOjXmBGsUxBJc0xUQVA/zwx7+VF6x3JefckieOY=;
-        b=jKXERfXrkazrBySXKVtL5L2OkoqWeJcGzmWenaUVwcqTYo9+ZuqSOVii5khrqXpnL+
-         JPCNZ2J5D3QcHqMDSHLuoTuAS+dGmydoRCfPU+GSFiksWZqR9dqUXoMiXAxt5GjoC3ei
-         thh1T+BO20e8CtYIxDahzqwO7G1XMFydKmrCbf6Mx38GKb4AvOGEFUASEHRO+nqNLMHO
-         EVZ2eocycmS6i8qQZwarAl3DB7Q8E+ACt/xAaSIIJlzc7HNmxHwTEq9f3r1kviNUedlY
-         ZJ6JrbGLhgGj9U97e+w2abv5ESjCzYGZomIFFJqUuZukN3TbtpOj720P9vwestb7efbK
-         YaQw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lP15iKSN
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso18297985e9.3
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 08:56:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796489721; x=1797094521; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qxPlr0QI4XNOoQjeK9gSf6QtbPmiRmEbYM/FpILRbeg=;
-        b=zJysSvA4NoITitMhhfBDcvb0P+5JJKtNcznwljljqYnWfnpMlzZq0Wt8/Q5SPG7GzC
-         w3X7gCMC1m2ieKGgDgZ7antXy5ZbRP8E6JR7DJy+nyX5aaRJwwyrkrJnBAbjEDACr25G
-         o+7hUti2TkvR0HMKtMl65TIcR2MgEovBWE/axTM0SwQIjM842/7AjoKpfobZVIFhBzrQ
-         qBKw6TEiPSnTPcxThQQ9hcdYGGnSvNTJ7rtpvFsiMrNGkB9dFZBxpAoZbqS0c8h3hCK0
-         Uzz+hUcZiuQ+G8WTcSDRCkOMQ3mBpdRT5pPmn7cZQQDiIcW3JRsaKpZaDNgexaNVJV7b
-         KBgw==
+        d=gmail.com; s=20260707; t=1796489791; x=1797094591; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3jrVUD5A6yGc5Sf51KYiydSdfCU91X+clh2Ug4+dfFE=;
+        b=lP15iKSNjV9OiqyvMFGMNSqxOncvHMivmRrdgs9gu/wxXUmvFRzhyHGbaqhTyMyEWC
+         jkOZT0SEWpdgKo9c+oSQcsK8egMQFqAKOWiyNHIWmjMN+87CrBDq5IuQ36qqhbWxiVgX
+         RAucut5WxHMElk18kv+280doepC5nNOd+4YPf+zgnWHe1x6kWWrJa8yeJofbb0+felWa
+         WvFdTLhNry0B7LZCdxSp0GoiwLJT1sd2Inw2oQpPz8+KlOCcF1jt7MfgUr/wJbqAja1X
+         5MmeH74xxAJ/dYgzcnTXV/vPiz0zFko/UGGm4HrqAYj2BI5sLbrP8wawpGc2YoGuzO5i
+         3Wzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796489721; x=1797094521;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qxPlr0QI4XNOoQjeK9gSf6QtbPmiRmEbYM/FpILRbeg=;
-        b=UfnMmfMs3KsuS6/1Mr7tlQLhQdHAwQjYGuxdwdss4MSJte+Gb9xyDAB+EVDOQgOojl
-         nbl7gywzvtmd23ok8REKF0zph9/akc9zr0K6BM9zbQ8irHscbdTGTnNb2pbuzwhs2oSW
-         PFtOOx/Blxbjbzv3RAUpS1B43rgNxY4Zf7PMT76ivRI/ey9+TplypG+ATsSMSARy8IKR
-         m3oPuO/zwnAP441qg115oQyZpq7eb5B+5OH4RlXNgrDwAzXtfQ11EW25g6HDFyyIjCrT
-         F8vNhwDvOqufuMTQqSEX3xezhBMDtiswzKHk3zRxNQQ1qOJFgnyskGvfClMQzUclVeFf
-         WmlA==
-X-Forwarded-Encrypted: i=1; AL+hErFRIc2lcgy8ZQXCS9MnENLyCt1XMoLFhJGquzAfJQMahd2IStBVAYKOVtZKQoK2SjoDdxD1znR/uNLIhtk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFokTpvZIn6+4lUQgmUXbb5AgipzgsTpxWpA45QkcA5+wxSzkUE
-	cGkUrRJIDePDVliaSUua3U85LpECg8YJwDpzpjQhdO9qZ4S+ND7eBjg/Z+t1ifgaaEBc2cnPnwo
-	7B41cHgt9nMFoRakk1KhNjBS3GTzH+4Q=
-X-Gm-Gg: AZFdTZdglbVhAgYT02gbke+xBhNGEeXjWiMew5ixqJap7kpHcwQ1rgnWMaFDy7je3Ef
-	DhGmEq9h+tDrqSrJj+7hUR33Uv03mcDEawSD1rUF1WQ5MC7PQle6A3kPt/eT4c+fOx3fjbtvE3h
-	bsh7n832NM4pcau8/QnlIMq+TFioWOsS+Whvh9P2H1ljMrsJ9GVbhqm4mGIPlWPi11BL3SvwwUX
-	Eof3Vb/v5loZeYGt32llUtVaFPyXdGzDa71RCXdwmLd7aejk5+75eztL2CBW8Ps24QyT4XcCpqY
-	Gue/Y2RzW0Xn99eZg1ST3yzRkQ3+PCuNY+AovL0e+Pv/Vuxc+BxTBvvTa2EDSCpgyFijIP3Tk4b
-	jtFuOxVGlaHanqTAJvhRrU/OklUD8/gumCeQj4Q==
-X-Received: by 2002:a05:6000:40c7:b0:4d3:8d53:3309 with SMTP id
- ffacd0b85a97d-4d38d5333eamr7865515f8f.31.1796489721279; Sat, 05 Dec 2026
- 08:55:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796489791; x=1797094591;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3jrVUD5A6yGc5Sf51KYiydSdfCU91X+clh2Ug4+dfFE=;
+        b=sHwRdE9fW1PpR7oi5wp7v3E3TgBi61sP51uEzaIaZmNcFhizJpF8ZEAzIH3WtE2Vs1
+         yMPhpnedHGDzRbY6yX6+rkuJYAcM2J1rDPufMdGmhl2EPq0qosSlBpfs+1+fYe9Oc5Ab
+         Rmt9VsYFYMojV7OmrW7IE0p8ZmTqjMuvxcZ9Vvi2y+uPjgIHoaWYpFIacENvmtDI8hoN
+         T0G9G/Dac9W+CStBKMFda4SjyIDX9hTzPfSlC74Ghev6WGoHm46T5VGUvtZqlqMP3IHb
+         4nVH51n2kDGgu+HFGYspqbY0236ShLPleSYHMaYg3Nmz0Q4OWpzPRq0V5y+5W5erN/Fu
+         NhWg==
+X-Gm-Message-State: APuU4Z9r3XkvQc9R9+ezzYU7bpU3twfOFZwkYgX22jQQArMefom2mZ0v
+	lh+QYJph/Asz4zApXftNGv1l+jwTVSETNLmESOfBPb1BXzfOgR508PXa
+X-Gm-Gg: AZFdTZcooLEdk5yU7lcV32RcOI0/FopEfuHbrmSZQ/Govm3uGvqyPI1UyhOQ7ZRUWRs
+	TWXfqFyGtVRX48MnyriLY56M7L7SduMNtFrjVIhUAIV4k17Y9LDTvAA+jy4UgGTNoB6DE3sbv6r
+	yAVEEkTrTNp56CS2LP6N4Ux3uWp1Zm5iPRr8njqsreqCdK7cSLD3H1fcfXYC6cU85hsBZ7zZeXu
+	vYapfAcD70rHH1mgC9uCB5QI1KLuHmZShhwaCof5DpQdNE+/9J1/nopYMZ5tPj+oNnZilNn2sK9
+	bQqCu4chtoG+JaYTLhL+muTpSmcEsja9NRGZz1Dtnahk4VdwUwlHndM5hsG+7fiBcr6XEILAWuo
+	1rOLK5qzVT8YExsGhqshnTcB9RLbRFcAHaDtWv5Rf8LV9a8Y2D2g7E3SVRj67SH+aQ/+D7JWGEo
+	F/MV4FThOnNysHvt2tIBxVOI0blcZzRmYv9pfsHXaFt3d7FtoASXLnQOKlHjtLyxpVX0Iqj312S
+	+F/JyMYijtsZ+kiJWZlMsbp3u1N5T1P+maCU6S0M2Zn4ryMvNtI4fe5KQ0JCMMXZ9bXwyE/P7Xn
+	NNd2l+90hFfs938jwz/DV/X33BbYNPRm9kA26y7Q9RKXvEbKnoJRvR5q+ryhmfVCNg==
+X-Received: by 2002:a05:600c:a49:b0:4bb:e8b5:7c8e with SMTP id 5b1f17b1804b1-4bbeb8cf93cmr102876975e9.35.1796489790645;
+        Sat, 05 Dec 2026 08:56:30 -0800 (PST)
+Received: from [127.0.1.1] ([2a00:23c4:a702:d301:dd5e:bea4:e35a:320f])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17eefe6sm59769875e9.5.2026.12.05.08.56.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 08:56:30 -0800 (PST)
+From: Biju Das <biju.das.au@gmail.com>
+Subject: [PATCH 0/2] Add RSCI support for RZ/T2N
+Date: Sat, 05 Dec 2026 16:56:28 +0000
+Message-Id: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,98 +90,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205032840.96219-1-evanfengff@gmail.com>
-In-Reply-To: <20261205032840.96219-1-evanfengff@gmail.com>
-From: Ryusuke Konishi <konishi.ryusuke@gmail.com>
-Date: Sun, 6 Dec 2026 01:55:03 +0900
-X-Gm-Features: Aa3M54qJMLGlmhukVMlpCst-J5ZyHSCqfU1tbaQ5w8QVril47wZ6WL6nZ7rZSF8
-Message-ID: <CAKFNMonUvNxL1x+ESDAk4j9J5hH7QQC3eni4gvbhP-E+yZvQTw@mail.gmail.com>
-Subject: Re: [PATCH] nilfs2: keep the current mount options on remount
-To: Yifan Feng <evanfengff@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Eric Sandeen <sandeen@redhat.com>, linux-nilfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADxCFGsC/32NQQqDMBBFryKzbiRJNZiueo8iMuqoA22UjEiLe
+ PfGHqDL9+G9v4NQZBK4ZTtE2lh4DgnMJYNuwjCS4j4xWG2dsbpUqw3N6eCzaTn0HEZRztvWDRb
+ LotKQzCXSwO9f9VEnnljWOX5+J5s51/+9zSittK/c1XhEj8W9XfJIgQQl7+YX1MdxfAHx/arIu
+ wAAAA==
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, 
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-renesas-soc@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796489789; l=1317;
+ i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
+ bh=o2Lo1OsmpIBT4JZAmo8fDktSdJ+OHF4WSY6+AMFP4T4=;
+ b=ur0JFgUrfaplKglecR2YOjxav7s3UgJiMP+BPnOPnUbYzSbexlnCy7G+/vWAxYTqFS3Kaa+40
+ ku9ooJ/vZyUDttLP6wwO1yQTM4liUaCKKkkLsCVBRPuFCQ+HR8Z5ADj
+X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
+ pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
-On Sat, Dec 5, 2026 at 12:28=E2=80=AFPM Yifan Feng wrote:
->
-> nilfs_init_fs_context() fills every new context with the default
-> options, and nilfs_reconfigure() installs them as they are.  So a
-> remount that does not repeat nobarrier, errors=3D, order=3Dstrict and
-> discard resets them:
->
->   # mount -t nilfs2 -o nobarrier,discard /dev/vda /mnt
->   # findmnt -no OPTIONS /mnt
->   rw,relatime,nobarrier,discard
->   # mount -o remount,noatime /dev/vda /mnt
->   # findmnt -no OPTIONS /mnt
->   rw,noatime
->
-> mount(8) hides this when it is given the mount point only, because it
-> then passes the current options again.  Before the conversion to the
-> mount API a remount changed only the options that it named.
->
-> For a remount, start from the options in use.
->
-> Fixes: 36defdd9d7c6 ("nilfs2: convert to use the new mount API")
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-> ---
-> On the for-next branch of nilfs2.git. Tested in QEMU with mount(2), mount=
-(8) and fspick()/fsconfig(); with nobarrier the flush requests were counted=
- before and after each remount.
-> Found and written with the help of an AI coding assistant.
->
->  fs/nilfs2/super.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
->
-> diff --git a/fs/nilfs2/super.c b/fs/nilfs2/super.c
-> index ddad1e4f55ce..a4e17d6ee8d7 100644
-> --- a/fs/nilfs2/super.c
-> +++ b/fs/nilfs2/super.c
-> @@ -1286,12 +1286,18 @@ static const struct fs_context_operations nilfs_c=
-ontext_ops =3D {
->  static int nilfs_init_fs_context(struct fs_context *fc)
->  {
->         struct nilfs_fs_context *ctx;
-> +       struct the_nilfs *nilfs;
->
->         ctx =3D kzalloc_obj(*ctx);
->         if (!ctx)
->                 return -ENOMEM;
->
-> -       ctx->ns_mount_opt =3D NILFS_MOUNT_ERRORS_RO | NILFS_MOUNT_BARRIER=
-;
-> +       if (fc->purpose =3D=3D FS_CONTEXT_FOR_RECONFIGURE) {
-> +               nilfs =3D fc->root->d_sb->s_fs_info;
-> +               ctx->ns_mount_opt =3D nilfs->ns_mount_opt;
-> +       } else {
-> +               ctx->ns_mount_opt =3D NILFS_MOUNT_ERRORS_RO | NILFS_MOUNT=
-_BARRIER;
-> +       }
->         fc->fs_private =3D ctx;
->         fc->ops =3D &nilfs_context_ops;
->
->
-> base-commit: 499a46e4a0f0ff642d5fe2a53bb04a0de64cfe74
-> --
-> 2.39.3 (Apple Git-146)
->
+The RZ/T2N (R9A07G076) SoC has an RSCI IP that is similar to the one on
+the RZ/T2H (R9A09G077) SoC. The difference is that its serial clock
+(SCK) is connected to a CPG mux that selects between the PLL1/PLL4
+dividers and an external clock input.
 
-Hi Yifan,
+Because of this clock topology, a separate compatible is added for RZ/T2N
+rather than reusing the RZ/T2H one. The driver can tell from the clock
+frequency whether the external clock is in use, so no additional DT
+property is needed.
 
-Thank you for catching this regression and sending the fix!  It was a
-bit surprising to realize that this behavior had been broken since the
-mount API conversion.
+Patch 1 documents the RZ/T2N compatible and shares the RZ/T2H
+clocks/interrupts constraints.
+Patch 2 adds the OF match entry and earlycon declaration to the driver,
+reusing the RZ/T2H RSCI data.
 
-I also ran tests across several kernel versions to see what was
-happening, and confirmed both the regression after the mount API
-conversion and that this patch restores the original mount option
-behavior on remount.
+Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+---
+Biju Das (2):
+      dt-bindings: serial: renesas,rsci: Document RZ/T2N support
+      serial: sh-sci: Add support for RZ/T2N RSCI
 
-Acked-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+ Documentation/devicetree/bindings/serial/renesas,rsci.yaml | 5 ++++-
+ drivers/tty/serial/rsci.c                                  | 1 +
+ drivers/tty/serial/sh-sci.c                                | 4 ++++
+ 3 files changed, 9 insertions(+), 1 deletion(-)
+---
+base-commit: aefb2932fc3869865e001ba6fe14e2781f5b23d6
+change-id: 20261205-t2n_serial_bindings-692b6f2a5480
 
-Viacheslav, could you please apply this patch directly to your tree
-with Cc: stable@vger.kernel.org added?
+Best regards,
+-- 
+Biju Das <biju.das.jz@bp.renesas.com>
 
-Thanks,
-Ryusuke Konishi
