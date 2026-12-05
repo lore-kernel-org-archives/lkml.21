@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796476996;
-	b=Hnp+IvWNLEumN00+looVsiPp2S9Q3nVgw8p3tNVem31ulFXqnwlI5SJaNCnv8LG4PDHu
-	 ZBvhhkVHnJw29ye1eyrTPX1BpXvaE1GvY1j+3rM68fyUiPP4KfkJmBVviCJt54jFZIV/n
-	 AH5/RGd6gJlr/zpJsYVukCBZsFo93YT++sk2oO1yaCpZLtyyGyn1VFF8zPEEhN9n07qwp
-	 c8E5sp+Jm++N03eDVfZurID1odo9/j0LMiPcWpRthhYpjqqoLOPJvsFExqZI3OhqTvk4m
-	 Rrqp48f/lNIA9W5Pjtr4ob51JO+fkeSG2MoXb7jM6Axww9gzbWbgg5i+smflU7P975Q==
+	t=1796477085;
+	b=RkkHpTTThtO8lFyIkEjKYZI7bVGf/JTQWTQsmOYr2UkBa6fEi30B8zYhyOSR1Tek6yUr
+	 UfC1knu/XtjbAc2zZcqPsKXB3qZLK+JS9QauFx19retd1uUycqAO8LEIr3DN1LUctL4vz
+	 /EzTmzmMiuOxHkWG5r33Q8Z8PS5GKoT5LaqinnWLRGFUI9RLSjg8AT7g7EOrwvaKcSaJK
+	 APaqKJsh1MiCC9Jr6maXKSENE3NnQbU2//AIP4ejfJla2oSucgQQNS+TkMkhbSXSnXIIM
+	 8Q631/RkSpgftZdbX6bVvXC7xXOKAkWuYbLgLa9neBUB0Wf+gWFtNws0FPna1Zk3gPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476996;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=umY/gBdFwR2pIVsocwZTY/QXPSwayRe2zPqZtw40OZU=;
-	b=0txolgUdnBoflJ7TfZBcXy9YoVNzSzyLWU9EW4PLZGDa6Fv70k8iAFKgKwJtSi30O+kk
-	 33H+LXYEkYXudsVmAC4HmJ3rpz4O7xNY1MFIlnD21cHffGf1B3zT5g3qUPynbjy9y5TMR
-	 K7ERnX+iJNv5fme7ARLj+gZkRLxtEekNLUZ3acaYYIuncf3DIIBXFpJ5TvhfuOdEAxKAH
-	 R0LCbo/+IpTqslc8yW5D6FlC3E/S+kokIUxd3q53Ock1cUAZ1/Uvlvcf/9MeWQtoMcKcX
-	 WDjHpaFUCFy8zw4wR7gFVQdQwg7cJ3KHd1zEO7VPB4RTyPNwT9tJI5MSapVPaZhFhvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477085;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=W1pu1hbaTUbxkbctShAOKw5R0CnXCILHvFpIhkhrolE=;
+	b=cbRlSyGFUH/ZueN4YhCOis2Xk1zEnMM+ZjOIOSL4I8cSgtXXINk6Xkh5E7DcH22G8+aX
+	 MaHIgEjXJcv4zwDx3GMv96tTUkouGPEw21GBlPWgSxvlg/H8For/Xk8kStVPLG57h0mKU
+	 QxIuT7zb9vGzh+yIYkrBGDhjOc/1kn9yBH/wuLR7VWYBE4pv4ZFn7qTbTwxT4sEsqRMEz
+	 DGsvulD+3R8GIvEOyg//96yVr2br2s5POmeDKrhmYheJg7euFs6QzxQb95/6TUCrW3LFM
+	 xl8WiaZTshpeL163jLpcFuL4aBLUxykQAyCoB8Olk+9/m8+uJw35jRTfEAGkvJK96nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnYW8eyM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BKu2FfGZ;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F2EB606A338;
-	Sat,  5 Dec 2026 13:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2421606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:24:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2421606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnYW8eyM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B24061F0092B;
-	Sat,  5 Dec 2026 13:23:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796476996;
-	bh=umY/gBdFwR2pIVsocwZTY/QXPSwayRe2zPqZtw40OZU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lnYW8eyMSzwxGEZXua24+18rI0D2OCa5lQUFD5frXq5Fo1skRMXelkJAnmUG2FZSn
-	 Fyxk6ZFVMtrHMd5uF7B2Wg9B5QpRM7PpeE08AzneVBVyoXACoXwPQj2GESX3e3dVe5
-	 sx2Re4UOflvnIdQU+J/sawiRXzN7A60espKxtzEZBJMdF19uty36DkPXs6oqrVa9xG
-	 dNXnMBMpDvBtvloWyE0o72yKvE/c4DHW4y+UkgTywgklyv33taImY624NWKCq8ODqy
-	 KWyfhtmh8JXcWluzNrWPK95s5XkKMpENmgwh5ikcwmrxQdJhY53dkv+B5+vCx8EIjT
-	 CK9o+SGcx1XPw==
-Subject: Re: [PATCH net] sfc: falcon: Fix potential stale NAPI thread
- references on channel copy
-From: netdev-bot+sashiko@kernel.org
-To: liguangshuo@mail.sdu.edu.cn
-Cc: alex.austin@amd.com, andy.moreton@amd.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- alexanderduyck@fb.com, weiwan@google.com, hannes@stressinduktion.org,
- netdev@vger.kernel.org, linux-net-drivers@amd.com,
- linux-kernel@vger.kernel.org
-Date: Sat, 05 Dec 2026 13:23:15 +0000
-Message-ID: <179647699531.3146.16235073420230238974@kernel.org>
-In-Reply-To: <20261204130610.2419077-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261204130610.2419077-1-liguangshuo@mail.sdu.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BKu2FfGZ
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f20fbb4420so2713025ad.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 05:24:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796477084; x=1797081884; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W1pu1hbaTUbxkbctShAOKw5R0CnXCILHvFpIhkhrolE=;
+        b=BKu2FfGZS8MCEj83SF9dEKF3ZHtiyH3Ryl9HySpXaf8oU8+wD7IkYlEVXDfAnySflM
+         bhH3gFG2C/Dv9MTP5TB7BNGieAdy5AIEQd/aziN71OXeRF+pVVEVQusHB/rLvlo1Mr4l
+         3Mje6sX07w85CvozQQ7rIgc/48WXl6yp/1ODweLTHrktI7JpMRl2ug4tzXHJu7AcnJr3
+         ReAs5E3pVQxI4hiFRXzS7CjsGDahswUNbWAg9PEQdjzr0yqPxhKuFYzwgCXH84Go9gkz
+         9+m4NYIDCq03d4bhiBLYQRLRCTsNxY2L9xKWS5FpU1s7poCzlxLaRB1Z4T04sjnQT/ld
+         FyrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796477084; x=1797081884;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W1pu1hbaTUbxkbctShAOKw5R0CnXCILHvFpIhkhrolE=;
+        b=AEB9uDECHTl81DaSvvpOnDA1XbYWnE1dW3h/0R7TrEK/BehtGCAWaVpkRw1yoCvu2l
+         16lGGGb4znMAxUem0bjjj8LDEVpRgMdMbVAiWI/LHnTFlkY73YrqXITw41G2ZgTWQAFT
+         KiGqVew7msRQyslDbO9c9dTSb1alpzCcgL+0A0MpVR4UakJ1C4ySYXGbWknww+SisPm9
+         M/STbX0nU+FYoM0Uy2U7P90/HWQ2pUXDtXC9nP3JcISYD9wX04RF1S2NQ6B8bZuG3kkp
+         FR0GiUNYuO1j2Ibk3JjjdfoOBsEmBzhEL8uo56O5hVk6QyUlCwTLHBKo9UIyS+OJ/fMw
+         v3+Q==
+X-Forwarded-Encrypted: i=1; AL+hErF2vyVgLe0oAfEdO1VfzbtDaF8J04lhKptu6xO74nCmtnjw2BrUeavoK8HvVklrCiZV2PuySodcNdpMT+U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0RvD2LbQuBJBxpsdzWoYqHneBDZDLTLP5Or4abIYGiej2FiOg
+	8r9STuaIaQmkntKpz3YCLs5t0gAPLwC6IWlEBWsUiFofHEvAGqnrTTSc/+XrqKN/mHFA3G7h9NC
+	/Yrprv6H4nHharrd0ueKOb6TmBtXaSA==
+X-Received: from plin14.prod.google.com ([2002:a17:903:388e:b0:2ef:bdf5:f0ce])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:e5ce:b0:2ed:1cb7:79a2 with SMTP id d9443c01a7336-2f1ba2bc52amr35552695ad.25.1796477083704;
+ Sat, 05 Dec 2026 05:24:43 -0800 (PST)
+Date: Sat,  5 Dec 2026 13:24:41 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,135 +75,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261205132441.3471472-1-zhenwenliang@google.com>
+Subject: [PATCH] tracing: Order var_set against the variable value in tracing_map
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+tracing_map_set_var() stores a variable's value and then sets its
+var_set flag; resolve_var_refs() tests the flag with
+tracing_map_var_set() and then reads the value. Nothing orders these
+accesses, so a histogram trigger on another CPU can see the flag set
+but read the old value (0 on a fresh element) and record a wrong
+user-visible value, such as a wrong latency. This needs two events
+with the same key on different CPUs that are not otherwise ordered,
+so it should be rare.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Set the flag with smp_store_release(), test it with smp_load_acquire(),
+and use WRITE_ONCE() for the clear in tracing_map_read_var_once().
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-- [High] The patch fixes the falcon helper but leaves the same bug in the
-  other two sfc channel-clone helpers.
-- [Low] The commit message understates both the trigger and the impact.
+Fixes: 2734b629525a ("tracing: Add per-element variable support to tracing_map")
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+Compile-tested only (arm64, W=1); the flag store and load are emitted as
+stlrb and ldarb.
 
---
+ kernel/trace/tracing_map.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-sfc: falcon: Fix potential stale NAPI thread references on channel copy
-
-This patch clears napi_str.thread in ef4_copy_channel(). A cloned falcon
-channel then no longer inherits the NAPI kthread pointer of the channel it
-was copied from. Without the change, removing the old channels stops that
-thread while the clone still points at it.
-
-> Channel cloning copies the NAPI thread pointer without acquiring a
-> reference. If threaded NAPI is disabled by an earlier thread creation
-> failure, a later cloned channel can retain that old pointer. Removing
-> the old channels then leaves it pointing to a stopped thread.
-
-[Severity: Low]
-Is an earlier thread creation failure the only way to trigger this?
-
-netdev_nl_napi_set_config() calls napi_set_threaded() on a single NAPI.
-For drivers registered with netif_napi_add(), napi->config is NULL. Only
-napi->thread gets set, and dev->threaded stays DISABLED.
-
-A later ethtool -G then copies the pointer into the clone.
-netif_napi_add_weight_locked() does not overwrite it, because
-napi_get_threaded_config() falls back to dev->threaded:
-
-net/core/dev.c:netif_napi_add_weight_locked() {
-    ...
-	if (napi_get_threaded_config(dev, napi))
-		if (napi_kthread_create(napi))
-			dev->threaded = NETDEV_NAPI_THREADED_DISABLED;
-    ...
-}
-
-__netif_napi_del_locked() on the old NAPI then calls kthread_stop(), and
-the task can be freed.
-
-At that point the clone holds a pointer to a freed task_struct, not just
-to a stopped thread. These paths dereference it later:
-
-- __netif_napi_del_locked() calls kthread_stop() on it.
-- napi_set_threaded() and netif_set_threaded() skip thread creation and
-  set THREADED.
-- netdev_nl_napi_fill_one() calls task_pid_nr_ns() on it.
-
-Could the commit message describe this as a use-after-free? A netlink
-napi-set followed by ethtool -G reaches it without any allocation failure.
-
-> diff --git a/drivers/net/ethernet/sfc/falcon/efx.c b/drivers/net/ethernet/sfc/falcon/efx.c
-> index 0c197b4486458..d4431b7064754 100644
-> --- a/drivers/net/ethernet/sfc/falcon/efx.c
-> +++ b/drivers/net/ethernet/sfc/falcon/efx.c
-> @@ -466,6 +466,7 @@ ef4_copy_channel(const struct ef4_channel *old_channel)
->  	INIT_HLIST_NODE(&channel->napi_str.napi_hash_node);
->  	channel->napi_str.napi_id = 0;
->  	channel->napi_str.state = 0;
-> +	channel->napi_str.thread = NULL;
->  	memset(&channel->eventq, 0, sizeof(channel->eventq));
-
-[Severity: High]
-Two other helpers have the same code. Do they need this change too?
-
-- efx_copy_channel() in drivers/net/ethernet/sfc/efx_channels.c
-- efx_copy_channel() in drivers/net/ethernet/sfc/siena/efx_channels.c
-
-Both do the same struct copy and reset only these fields:
-
-drivers/net/ethernet/sfc/efx_channels.c:efx_copy_channel() {
-    ...
-	*channel = *old_channel;
-
-	channel->napi_dev = NULL;
-	INIT_HLIST_NODE(&channel->napi_str.napi_hash_node);
-	channel->napi_str.napi_id = 0;
-	channel->napi_str.state = 0;
-	memset(&channel->eventq, 0, sizeof(channel->eventq));
-    ...
-}
-
-So napi_str.thread is still copied from the old channel. The sfc version
-is used by the default channel type and by the PTP channel type
-(.copy = efx_copy_channel in ptp.c).
-
-efx_realloc_channels() and efx_siena_realloc_channels() appear to follow
-the same sequence as falcon:
-
-ethtool -G
-  efx_realloc_channels()
-    efx_copy_channel()          <- clone keeps old napi_str.thread
-    netif_napi_add() on clone   <- pointer is not overwritten when
-                                   napi_get_threaded_config() is false
-    efx_fini_napi_channel(old)
-      netif_napi_del()
-        __netif_napi_del_locked()
-          kthread_stop(napi->thread)
-
-After this, the new channel's NAPI holds a pointer to a freed
-task_struct:
-
-- The next ethtool -G, or driver removal, calls kthread_stop() on it
-  again.
-- netif_set_threaded() sees a non-NULL pointer and skips
-  napi_kthread_create(), so NAPI scheduling wakes the freed task.
-- napi_enable_locked() sets NAPIF_STATE_THREADED when
-  n->dev->threaded && n->thread.
-- netdev_nl_napi_fill_one() calls task_pid_nr_ns() on it.
-
-Two paths reach this. One is the earlier kthread creation failure the
-commit message describes. The other is a netlink napi-set with
-threaded=enabled followed by ethtool -G.
-
-All three helpers share the same Fixes: tag. Should this patch also cover
-the sfc and siena helpers, or come with companion patches for them?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204130610.2419077-1-liguangshuo%40mail.sdu.edu.cn
+diff --git a/kernel/trace/tracing_map.c b/kernel/trace/tracing_map.c
+index d7922f4..035527f 100644
+--- a/kernel/trace/tracing_map.c
++++ b/kernel/trace/tracing_map.c
+@@ -71,7 +71,8 @@ u64 tracing_map_read_sum(struct tracing_map_elt *elt, unsigned int i)
+ void tracing_map_set_var(struct tracing_map_elt *elt, unsigned int i, u64 n)
+ {
+ 	atomic64_set(&elt->vars[i], n);
+-	elt->var_set[i] = true;
++	/* Pairs with smp_load_acquire() in tracing_map_var_set() */
++	smp_store_release(&elt->var_set[i], true);
+ }
+ 
+ /**
+@@ -85,7 +86,8 @@ void tracing_map_set_var(struct tracing_map_elt *elt, unsigned int i, u64 n)
+  */
+ bool tracing_map_var_set(struct tracing_map_elt *elt, unsigned int i)
+ {
+-	return elt->var_set[i];
++	/* Pairs with smp_store_release() in tracing_map_set_var() */
++	return smp_load_acquire(&elt->var_set[i]);
+ }
+ 
+ /**
+@@ -121,7 +123,7 @@ u64 tracing_map_read_var(struct tracing_map_elt *elt, unsigned int i)
+  */
+ u64 tracing_map_read_var_once(struct tracing_map_elt *elt, unsigned int i)
+ {
+-	elt->var_set[i] = false;
++	WRITE_ONCE(elt->var_set[i], false);
+ 	return (u64)atomic64_read(&elt->vars[i]);
+ }
+ 
