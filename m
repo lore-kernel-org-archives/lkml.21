@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796459652;
-	b=a7HVdI0Kol+PvnqAluc293D3drwRQKci1yg0dKv+bfczWR9auWYaRZ/CiN/ytRQJwQwg
-	 JryoBxRvIaWKvNLNmooUpP5dkRg4I4383g3C6wpbb8MiZAcO6KNOzfdL7Jc4T5+pGanzm
-	 ax+iKoEzpQ83eeTGaKkMDynguDa0Wph1dMGWZTcukRmITmEBgggSvAbogWoyk0UcB/H7c
-	 RlEHFklfK9mAzan3AHbKxfEZwlMz96JlfYRv46BeZbV98OvnRnz10UMC22/nHDz15beTy
-	 4WEUHtGgdEwSR678tgEAAonYz+gUKw6zsSlpwzvOTLx4ou514WC39CtVNuDOUi3F1dw==
+	t=1796459653;
+	b=e6XKfFc3LRT/Y5w1nj34fSMt4Tfzw9mC9mQweM2pJHMwui1FA5AAYpQiV+Cnwxfsb7Qv
+	 xxpjI0G/aJHq/D6XST9obNqR+WG+7Nmu29rYO3aWZ9a1Ijwd5DIvuo+tZKNq9GrWkkAbo
+	 BegsUO08YfYRjEm/Wgrfi5lWTQYVJ80fgUO2axxx51FhB8aSgTcR8KXfUuGDWs/jrMOds
+	 2JhDn9nRXmntnz4Sixs5/bgnQvf6xWRxBYf5CvlIKmUQKD1YIJ1kTKsuuXGpcCpM4lh75
+	 qD1DVv2mjUv0nW/ZQY7d4yqTlY7v6uDqL8JYRFLQE4cea8WxiwBzmoEr1E+nUKpAWqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796459652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796459653;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=0SzHv6xG6Qe4XOXqDYmGE7dfKtj+Q4HxGvl4P5WpgXQ=;
-	b=G6CINRhwlcfdy0pT+R4CvLkNyOO70N+FMdjCoOoKaqnEAzJeGWBEQOkGXDdUygoxQsoj
-	 pC78YcS6EqzyhgC0cVVt8tgex628spEYXqA0AHUPnr/t5w24YDv8c3XzVwtDq2r6O9LWD
-	 OXQqnbEeqA2lUhBGfi+/gZEqYEsZSwLUHCcKLllYJCQJG1IsmRuwJgd5zgrleMunc6J90
-	 L+og6BeRl89dd3mOZ8cb+eD8+JwTbxmbZSwY1GMiPL8Tr7lm8tlOlYWGo39nvvQn6Ifvh
-	 nR8FTDwknMFqTe3W+nlSrlLX4N4W+0lopLOOlSn7VepXO0mjctEBHKX2P+LdTSIbg0w==
+	bh=g/UC2HVYXdvQC5u7SiZHFQq93LQfDG7bTtkk9pwprpg=;
+	b=brUGgRdSbJt0C+D1bgg5QgC+Wb9vv4e2Z3QxoUZ9ko/1tchkUm3+Gf0mgCCGumpc7Bb1
+	 EQyGj6ksE7cQYMMVog3g0fAVBNmzFmmqqtteINeo6oT16wm5TUKSLUgI54Qdsi3HUgsgY
+	 eVlRczfp3Nk4cCS6YAwqPJk6BuIzjEQ5amxD8NoEhqLz45VFuR8JlsZLdKO7jNYH1KGS9
+	 DIcUYJGtZB8FaUd0ZxdaBfg3xK1TnE2DjtAMozpr7czYqF+SxIRXxDDfUZGBWd5dClTcp
+	 z6fnITz/yuc7eauEdHuQW2Ien6xwBXVHJv2K5A1o3o8MjVwszNDptr0VrICyJta6YUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="nsE/tGXK";
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Z3Fg4KUG;
 	arc=none smtp.remote-ip=60.244.123.138
 Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F39B606A6B0;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4385560A2616;
 	Sat,  5 Dec 2026 08:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F39B606A6B0
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4385560A2616
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=nsE/tGXK
-X-UUID: a047f2e2f08611f1b9cf3d4034dccee2-20261205
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Z3Fg4KUG
+X-UUID: 9e7d56faf08611f1b9cf3d4034dccee2-20261205
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=0SzHv6xG6Qe4XOXqDYmGE7dfKtj+Q4HxGvl4P5WpgXQ=;
-	b=nsE/tGXK2nvMzVjCuQGoKj45p8ylLOQR7gm5i71wZGkXODwEE2QK6Qc8bR/iz0vYP4A2utO3oA2uTpbr8eE+1VyyAe36kK4Rso8maRZm7so0ZEhkrsiUkEoFWBueg1jS9puQ4Ca8Bd35IwnrsKW4YAjsF8uXAR6h9ES5F98pb8Q=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=g/UC2HVYXdvQC5u7SiZHFQq93LQfDG7bTtkk9pwprpg=;
+	b=Z3Fg4KUG2cxpGMQGknfokJXgIkO87kZLV5UQTCE6gHD8iBO16HcrD47BeFrF/rMGNnGJMlwR11SjQ5bu6RTCCBqvfxjmtrJ/jFyqmMVMkSjvjzEW37bUy+MRTQNTLBsSNnCM94rshQvfFKrwQm4QylSrr03KdhqyWHKpZMpQP9k=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:8fa1fe32-8606-4aa8-8c49-eb2c86289fad,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:2f2c4471-7e80-4ab3-9fcc-96e352d7e740,IP:0,U
 	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
 	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:50993767-4b51-4c95-bb1b-80ac6aad9c96,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
-	0|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0
-	,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-META: VersionHash:d36851b,CLOUDID:43993767-4b51-4c95-bb1b-80ac6aad9c96,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,CO
+	L:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a047f2e2f08611f1b9cf3d4034dccee2-20261205
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw01.mediatek.com
+X-UUID: 9e7d56faf08611f1b9cf3d4034dccee2-20261205
+Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw01.mediatek.com
 	(envelope-from <chunfeng.yun@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1039981875; Sat, 05 Dec 2026 16:34:03 +0800
+	with ESMTP id 1120022966; Sat, 05 Dec 2026 16:34:00 +0800
 Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
  MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 16:34:02 +0800
+ 15.2.2562.56; Sat, 5 Dec 2026 16:33:59 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sat, 5 Dec 2026 16:34:01 +0800
+ 15.2.2562.56 via Frontend Transport; Sat, 5 Dec 2026 16:33:59 +0800
 From: Chunfeng Yun <chunfeng.yun@mediatek.com>
 To: Mika Westerberg <westeri@kernel.org>
 CC: Andreas Noever <andreas.noever@gmail.com>, Konrad Dybcio
@@ -73,9 +73,9 @@ CC: Andreas Noever <andreas.noever@gmail.com>, Konrad Dybcio
 	<linux-usb@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-mediatek@lists.infradead.org>, Chunfeng Yun
 	<chunfeng.yun@mediatek.com>
-Subject: [PATCH v4 06/14] thunderbolt: Consolidate domain and NHI teardown into tb_nhi_remove()
-Date: Sat, 5 Dec 2026 16:33:31 +0800
-Message-ID: <20261205083342.4009278-7-chunfeng.yun@mediatek.com>
+Subject: [PATCH v4 03/14] thunderbolt: Internalize non-MSI-X interrupt request and work in NHI core
+Date: Sat, 5 Dec 2026 16:33:28 +0800
+Message-ID: <20261205083342.4009278-4-chunfeng.yun@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
 References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
@@ -92,116 +92,284 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Currently, the remove and shutdown paths in pci.c manually do several
-core teardown steps which breaks abstraction symmetry with tb_nhi_probe()
-and exposes internal teardown primitives (tb_domain_remove, nhi_shutdown)
-across file and module boundaries.
+Currently, the primary interrupt request and work initialization are
+handled inside the backend PCIe driver (pci.c), requiring nhi_msi(),
+nhi_interrupt_work(), and nhi_disable_interrupts() to be exposed in nhi.h,
+and requiring struct tb_nhi_ops to provide an .init_interrupts hook.
 
-Consolidate this teardown sequence into a symmetric tb_nhi_remove()
-helper in nhi.c, and make nhi_shutdown() static to nhi.c. Backend bus
-drivers (PCI and platform) only need to handle their bus-specific power
-management before calling tb_nhi_remove().
+Since the interrupt work and ISR only interact with NHI core rings and
+locks, they can be made entirely private to nhi.c. Backend drivers only
+need to discover and provide the IRQ number in struct tb_nhi.
+
+Move the non-MSI-X interrupt handling into the NHI core, drop the
+.init_interrupts callback from struct tb_nhi_ops, and clean up the
+declarations in nhi.h.
 
 Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
 ---
 new patch
 ---
- drivers/thunderbolt/nhi.c | 31 ++++++++++++++++++++++++++++++-
- drivers/thunderbolt/nhi.h |  2 +-
- drivers/thunderbolt/pci.c | 16 +++-------------
- 3 files changed, 34 insertions(+), 15 deletions(-)
+ drivers/thunderbolt/nhi.c   | 31 ++++++++++++++++-------
+ drivers/thunderbolt/nhi.h   |  6 -----
+ drivers/thunderbolt/pci.c   | 50 ++++++++++++++-----------------------
+ include/linux/thunderbolt.h |  2 ++
+ 4 files changed, 43 insertions(+), 46 deletions(-)
 
 diff --git a/drivers/thunderbolt/nhi.c b/drivers/thunderbolt/nhi.c
-index 16562a8cd4a7..d55e1f03b68a 100644
+index 01311ad1f693..16562a8cd4a7 100644
 --- a/drivers/thunderbolt/nhi.c
 +++ b/drivers/thunderbolt/nhi.c
-@@ -1216,7 +1216,7 @@ static int nhi_runtime_resume(struct device *dev)
- 	return tb_domain_runtime_resume(tb);
- }
- 
--void nhi_shutdown(struct tb_nhi *nhi)
-+static void nhi_shutdown(struct tb_nhi *nhi)
+@@ -177,7 +177,7 @@ static void ring_interrupt_active(struct tb_ring *ring, bool active)
+  *
+  * Use only during init and shutdown.
+  */
+-void nhi_disable_interrupts(struct tb_nhi *nhi)
++static void nhi_disable_interrupts(struct tb_nhi *nhi)
  {
- 	int i;
- 
-@@ -1407,6 +1407,35 @@ int tb_nhi_probe(struct tb_nhi *nhi)
- 	return res;
+ 	int i = 0;
+ 	/* disable interrupts */
+@@ -1022,7 +1022,7 @@ enum nhi_fw_mode nhi_mailbox_mode(struct tb_nhi *nhi)
+ 	return (enum nhi_fw_mode)val;
  }
  
-+/**
-+ * tb_nhi_remove() - Remove and release NHI instance and its domain
-+ * @nhi: Pointer to the NHI structure
-+ * @reset: Whether to force a host router reset (e.g. on shutdown/reboot)
-+ *
-+ * Common teardown sequence across all bus types. Stops and unregisters
-+ * the domain, waits for domain release, and shuts down the NHI hardware.
-+ */
-+void tb_nhi_remove(struct tb_nhi *nhi, bool reset)
-+{
-+	struct device *dev = nhi->dev;
-+	struct tb *tb = dev_get_drvdata(dev);
-+
+-void nhi_interrupt_work(struct work_struct *work)
++static void nhi_interrupt_work(struct work_struct *work)
+ {
+ 	struct tb_nhi *nhi = container_of(work, typeof(*nhi), interrupt_work);
+ 	int value = 0; /* Suppress uninitialized usage warning. */
+@@ -1072,7 +1072,7 @@ void nhi_interrupt_work(struct work_struct *work)
+ 	spin_unlock_irq(&nhi->lock);
+ }
+ 
+-irqreturn_t nhi_msi(int irq, void *data)
++static irqreturn_t nhi_isr(int irq, void *data)
+ {
+ 	struct tb_nhi *nhi = data;
+ 	schedule_work(&nhi->interrupt_work);
+@@ -1232,6 +1232,15 @@ void nhi_shutdown(struct tb_nhi *nhi)
+ 	}
+ 	nhi_disable_interrupts(nhi);
+ 
 +	/*
-+	 * On system shutdown/reboot force a host router reset so the
-+	 * connection manager asserts DPR on connected Thunderbolt 3 devices
-+	 * before the router tree is removed (see tb_stop()).
++	 * We have to release the irq before calling flush_work. Otherwise an
++	 * already executing IRQ handler could call schedule_work again.
 +	 */
-+	if (reset)
-+		nhi->host_reset = true;
++	if (nhi->irq > 0) {
++		devm_free_irq(nhi->dev, nhi->irq, nhi);
++		flush_work(&nhi->interrupt_work);
++	}
 +
-+	pm_runtime_get_sync(dev);
-+	pm_runtime_dont_use_autosuspend(dev);
+ 	if (nhi->ops->shutdown)
+ 		nhi->ops->shutdown(nhi);
+ }
+@@ -1315,9 +1324,6 @@ int tb_nhi_probe(struct tb_nhi *nhi)
+ 	if (!nhi->ops)
+ 		return dev_err_probe(dev, -EINVAL, "NHI ops not set\n");
+ 
+-	if (!nhi->ops->init_interrupts)
+-		return dev_err_probe(dev, -EINVAL, "missing required NHI ops\n");
+-
+ 	res = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
+ 	if (res)
+ 		return dev_err_probe(dev, res, "failed to set DMA mask\n");
+@@ -1337,14 +1343,21 @@ int tb_nhi_probe(struct tb_nhi *nhi)
+ 
+ 	spin_lock_init(&nhi->lock);
+ 
++	INIT_WORK(&nhi->interrupt_work, nhi_interrupt_work);
 +
-+	tb_domain_remove(tb);
-+	wait_for_completion(&nhi->domain_released);
-+	nhi_shutdown(nhi);
-+}
-+
- /*
-  * The tunneled pci bridges are siblings of us. Use resume_noirq to reenable
-  * the tunnels asap. A corresponding pci quirk blocks the downstream bridges
+ 	nhi_reset(nhi);
+ 
+ 	/* In case someone left them on. */
+ 	nhi_disable_interrupts(nhi);
+ 
+-	res = nhi->ops->init_interrupts(nhi);
+-	if (res)
+-		return dev_err_probe(dev, res, "cannot enable interrupts, aborting\n");
++	if (nhi->irq > 0) {
++		res = devm_request_irq(dev, nhi->irq, nhi_isr, IRQF_NO_SUSPEND,
++				       dev_name(dev), nhi);
++		if (res) {
++			nhi->irq = 0;
++			goto err;
++		}
++	}
+ 
+ 	if (nhi->ops->init) {
+ 		res = nhi->ops->init(nhi);
 diff --git a/drivers/thunderbolt/nhi.h b/drivers/thunderbolt/nhi.h
-index 24a52f5f3fca..9aa167321cfe 100644
+index 594a38b4225d..24a52f5f3fca 100644
 --- a/drivers/thunderbolt/nhi.h
 +++ b/drivers/thunderbolt/nhi.h
-@@ -31,7 +31,7 @@ int nhi_mailbox_cmd(struct tb_nhi *nhi, enum nhi_mailbox_cmd cmd, u32 data);
+@@ -29,10 +29,6 @@ enum nhi_mailbox_cmd {
+ 
+ int nhi_mailbox_cmd(struct tb_nhi *nhi, enum nhi_mailbox_cmd cmd, u32 data);
  enum nhi_fw_mode nhi_mailbox_mode(struct tb_nhi *nhi);
+-void nhi_enable_int_throttling(struct tb_nhi *nhi);
+-void nhi_disable_interrupts(struct tb_nhi *nhi);
+-void nhi_interrupt_work(struct work_struct *work);
+-irqreturn_t nhi_msi(int irq, void *data);
  irqreturn_t tb_ring_msix(int irq, void *data);
  int tb_nhi_probe(struct tb_nhi *nhi);
--void nhi_shutdown(struct tb_nhi *nhi);
-+void tb_nhi_remove(struct tb_nhi *nhi, bool reset);
- extern const struct dev_pm_ops tb_nhi_pm_ops;
+ void nhi_shutdown(struct tb_nhi *nhi);
+@@ -52,7 +48,6 @@ extern const struct dev_pm_ops tb_nhi_pm_ops;
+  * @request_ring_irq: NHI specific interrupt retrieval hook
+  * @release_ring_irq: NHI specific interrupt release hook
+  * @is_present: Whether the device is currently present on the parent bus
+- * @init_interrupts: NHI specific interrupt initialization hook
+  */
+ struct tb_nhi_ops {
+ 	int (*init)(struct tb_nhi *nhi);
+@@ -67,7 +62,6 @@ struct tb_nhi_ops {
+ 	int (*request_ring_irq)(struct tb_ring *ring, bool no_suspend);
+ 	void (*release_ring_irq)(struct tb_ring *ring);
+ 	bool (*is_present)(struct tb_nhi *nhi);
+-	int (*init_interrupts)(struct tb_nhi *nhi);
+ };
  
- /**
+ /*
 diff --git a/drivers/thunderbolt/pci.c b/drivers/thunderbolt/pci.c
-index c1f9ed93c364..4b985e1c4363 100644
+index 9cdfadf8b1b7..11543bcb5634 100644
 --- a/drivers/thunderbolt/pci.c
 +++ b/drivers/thunderbolt/pci.c
-@@ -568,21 +568,11 @@ static void nhi_pci_do_remove(struct pci_dev *pdev, bool reset)
- 	struct tb *tb = pci_get_drvdata(pdev);
- 	struct tb_nhi *nhi = tb->nhi;
- 
--	/*
--	 * On system shutdown/reboot force a host router reset so the
--	 * connection manager asserts DPR on connected Thunderbolt 3 devices
--	 * before the router tree is removed (see tb_stop()).
--	 */
--	if (reset)
--		nhi->host_reset = true;
--
--	pm_runtime_get_sync(&pdev->dev);
--	pm_runtime_dont_use_autosuspend(&pdev->dev);
-+	/* Restore PCI device to forbid state */
- 	pm_runtime_forbid(&pdev->dev);
- 
--	tb_domain_remove(tb);
--	wait_for_completion(&nhi->domain_released);
--	nhi_shutdown(nhi);
-+	tb_nhi_remove(nhi, reset);
-+
- 	nhi_pci_release_msi(nhi_to_pci(nhi));
+@@ -185,11 +185,11 @@ static bool nhi_pci_add_links(struct tb_nhi *nhi)
+ 	return ret;
  }
  
+-static int nhi_pci_init_msi(struct tb_nhi *nhi)
++static int nhi_pci_init_msi(struct tb_nhi_pci *nhi_pci)
+ {
+-	struct tb_nhi_pci *nhi_pci = nhi_to_pci(nhi);
++	struct tb_nhi *nhi = &nhi_pci->nhi;
+ 	struct pci_dev *pdev = to_pci_dev(nhi->dev);
+-	int res, irq, nvec;
++	int irq, nvec;
+ 
+ 	ida_init(&nhi_pci->msix_ida);
+ 
+@@ -206,21 +206,21 @@ static int nhi_pci_init_msi(struct tb_nhi *nhi)
+ 		if (nvec < 0)
+ 			return nvec;
+ 
+-		INIT_WORK(&nhi->interrupt_work, nhi_interrupt_work);
+-
+ 		irq = pci_irq_vector(pdev, 0);
+ 		if (irq < 0)
+ 			return irq;
+ 
+-		res = devm_request_irq(&pdev->dev, irq, nhi_msi,
+-				       IRQF_NO_SUSPEND, "thunderbolt", nhi);
+-		if (res)
+-			return res;
++		nhi->irq = irq;
+ 	}
+ 
+ 	return 0;
+ }
+ 
++static void nhi_pci_release_msi(struct tb_nhi_pci *nhi_pci)
++{
++	ida_destroy(&nhi_pci->msix_ida);
++}
++
+ static bool nhi_pci_imr_valid(struct pci_dev *pdev)
+ {
+ 	u8 val;
+@@ -306,22 +306,6 @@ static void nhi_pci_ring_release_msix(struct tb_ring *ring)
+ 	ring->irq = 0;
+ }
+ 
+-static void nhi_pci_release_irq(struct tb_nhi *nhi)
+-{
+-	struct tb_nhi_pci *nhi_pci = nhi_to_pci(nhi);
+-	struct pci_dev *pdev = to_pci_dev(nhi->dev);
+-
+-	/*
+-	 * We have to release the irq before calling flush_work. Otherwise an
+-	 * already executing IRQ handler could call schedule_work again.
+-	 */
+-	if (!pdev->msix_enabled) {
+-		devm_free_irq(nhi->dev, pdev->irq, nhi);
+-		flush_work(&nhi->interrupt_work);
+-	}
+-	ida_destroy(&nhi_pci->msix_ida);
+-}
+-
+ static bool nhi_pci_is_present(struct tb_nhi *nhi)
+ {
+ 	return pci_device_is_present(to_pci_dev(nhi->dev));
+@@ -333,9 +317,7 @@ static const struct tb_nhi_ops pci_nhi_default_ops = {
+ 	.post_nvm_auth = nhi_pci_complete_dma_port,
+ 	.request_ring_irq = nhi_pci_ring_request_msix,
+ 	.release_ring_irq = nhi_pci_ring_release_msix,
+-	.shutdown = nhi_pci_release_irq,
+ 	.is_present = nhi_pci_is_present,
+-	.init_interrupts = nhi_pci_init_msi,
+ };
+ 
+ /* Ice Lake specific NHI operations */
+@@ -535,8 +517,6 @@ static bool icl_nhi_add_links(struct tb_nhi *nhi)
+ 
+ static void icl_nhi_shutdown(struct tb_nhi *nhi)
+ {
+-	nhi_pci_release_irq(nhi);
+-
+ 	icl_nhi_force_power(nhi, false);
+ }
+ 
+@@ -553,7 +533,6 @@ static const struct tb_nhi_ops icl_nhi_ops = {
+ 	.request_ring_irq = nhi_pci_ring_request_msix,
+ 	.release_ring_irq = nhi_pci_ring_release_msix,
+ 	.is_present = nhi_pci_is_present,
+-	.init_interrupts = nhi_pci_init_msi,
+ };
+ 
+ static int nhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+@@ -588,7 +567,15 @@ static int nhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 
+ 	pci_set_master(pdev);
+ 
+-	return tb_nhi_probe(&nhi_pci->nhi);
++	res = nhi_pci_init_msi(nhi_pci);
++	if (res)
++		return dev_err_probe(dev, res, "cannot initialize msi, aborting\n");
++
++	res = tb_nhi_probe(nhi);
++	if (res)
++		nhi_pci_release_msi(nhi_pci);
++
++	return res;
+ }
+ 
+ static void nhi_pci_do_remove(struct pci_dev *pdev, bool reset)
+@@ -611,6 +598,7 @@ static void nhi_pci_do_remove(struct pci_dev *pdev, bool reset)
+ 	tb_domain_remove(tb);
+ 	wait_for_completion(&nhi->domain_released);
+ 	nhi_shutdown(nhi);
++	nhi_pci_release_msi(nhi_to_pci(nhi));
+ }
+ 
+ static void nhi_pci_remove(struct pci_dev *pdev)
+diff --git a/include/linux/thunderbolt.h b/include/linux/thunderbolt.h
+index 57502da29080..412fcc6adcf7 100644
+--- a/include/linux/thunderbolt.h
++++ b/include/linux/thunderbolt.h
+@@ -513,6 +513,7 @@ void tb_service_properties_changed(struct tb_service *svc);
+  * @iommu_dma_protection: An IOMMU will isolate external-facing ports.
+  * @interrupt_work: Work scheduled to handle ring interrupt when no
+  *		    MSI-X is used.
++ * @irq: Interrupt number of NHI when MSI-X is not used.
+  * @hop_count: Number of rings (end point hops) supported by NHI.
+  * @quirks: NHI specific quirks if any
+  * @domain_released: Completed when domain has been fully released
+@@ -533,6 +534,7 @@ struct tb_nhi {
+ 	bool going_away;
+ 	bool iommu_dma_protection;
+ 	struct work_struct interrupt_work;
++	int irq;
+ 	u32 hop_count;
+ 	unsigned long quirks;
+ 	struct completion domain_released;
 -- 
 2.45.2
 
