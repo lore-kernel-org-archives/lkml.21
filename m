@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796496938;
-	b=Itf0QzOv/5c5Xf7I88pB33XVGzQVj8IEa2DQplxGocIYODSa2WXLJmPJsfPdv8XQtO+2
-	 pB13GdoVVVKV8bPdqNae+0Zc142rXXrLqm1u1URTO+riuSbtmackC33mPj31FhrUT3pCc
-	 KagmNiJs/DA8frcnCr1mlIESMpGpqOTzOwOR4B140af/aoshZCZaYUPA6LjsY0MOcVSBl
-	 0Mat1/jf8EQgeHWq7NGUta52F8TiyK0db0zna+BQbPK0qhYu6Fw3JvxIe3EHfBkPf1uZO
-	 /BISSL2SNs0l5anil9N768S9vcGbzzuRunSa8ni3VmttFuv2GnV1qDMfRQWL53xC3ww==
+	t=1796497016;
+	b=Ar7hjR8ZcYyRA+J/QOuyCXifwwZqTv/A2NUkXR6lwFuGI74OONjBYou80mgzENyocvFu
+	 1XSUoWq2v5+JM8laBmLvjmAU5Nbw2HffjNif3osj5VjEKvPl7m+9PB6MqyflaPC6GDifS
+	 xTml2XFS/CBiP2pjc+k1C9JHxzKzY3Q81sq/ejf9GyjbVjKz7mgbrMXptERAuof1UUueM
+	 rs1Iqkd2CQVthgHYz+wocoXXM1lMW5Hj2Jen4clztvpH9knjHzwlgR0qGTjDka9cyQD62
+	 J2i9pfkPYTOH5o3ox3fnvLtciqELYaaeQoSN6Tw+6A5nezWlBAMJZlplgqJ6NDZafQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496938;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DgtjLnA2S1USZQeiop56C8gA6qwXSeZj58uKsWYows4=;
-	b=DCldShcvWNHX4tU3q74a/p200wMzVdfmONXGziVz0HVEHzd1iNZENO1pQni1EFLtTcAo
-	 ovH0eVm0nLF3qPe1ftHXjiiyCDIEFcNK1wOU5tEGKWqRU9QEbzLh+MIDOmH6F3FU3CKUS
-	 mbuQB4Z2cNMnf7IX48N7hV6vJhP1BS/W2CqQPYn/zPHA4GrvA0IDb46NAOkLyYvFzU9V6
-	 cFSTIMHIrTwccy78NKwEO1isSNsGUS8NVlkbAqNQNG3OR2+oL27WNxgxpxjlWcq/UdtNt
-	 kFPGjiteghnnOfUlTnagl5Gcq+z1yIrkA/0+fsKd2lnyzQ0XPFaH29dogzMvUAT77FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796497016;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
+	 Date:MIME-Version:Content-Type;
+	bh=7SDtJvD77icdyIVPBGyLAj0BPTJqQfUQZfCsOQEloog=;
+	b=cHD8JU8f6yDV00LKqZ/XegiMRTtwwHk5rDsEhpEBtVXXPDX537QaUCBtT186ibA6COqK
+	 7xq7qTtogClET3itEOHe9LWw3VZxPOXUrL+vxm0afjYdIn+jKT0V6gghy+HxM1OhbFtXu
+	 6hw5JEDEkePqkrDcMHvy0QLei8Ao+VxJ4GjuWjsctwM8SIIulfd8wwCFRfK8fwME6sl0G
+	 ftR3uG4tAH4jDC1s/OIHGH0RsaPcjI6YhAjAWL+o2BDzy4p3bOk8jOoKmiqaf2TnBq9CY
+	 wszzDnPpdQArm0ZD/p84RbIvRVXHoSPMvw6GMIVo27fPB4R++Tc5PVutTUlI9xKUSTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2p41AZf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b="Yn/E9cBu";
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7B6606A31F;
-	Sat,  5 Dec 2026 18:55:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB32F606A31F;
+	Sat,  5 Dec 2026 18:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB32F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2p41AZf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207EC1F0092B;
-	Sat,  5 Dec 2026 18:55:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796496938;
-	bh=DgtjLnA2S1USZQeiop56C8gA6qwXSeZj58uKsWYows4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=I2p41AZfr5B1P3fb7jNDfhjP8TQDMFCOBBUTYPlj5rZMRRgNx36HT0oGW/0eUBc1U
-	 pfG7n9yCZ7A6ID3C+Ai7FbAXwKOfgxwv2odGZJ7CMXbZ+XRge63qfm6PjwgC0JRlWG
-	 BbUrz2wXrt1tTN7UgwBjGusOsNbH+j6XPONiTTQhA21uKgtdNj8TTx4AWroTKKMj/C
-	 7DQRHCPzfQoU2H09rbd+0Tv530YNHVdqq03T+3bxH3COKG61fyiurhP1OF485M4PQL
-	 RarFe7APRVtInfE+WOz0asBsLSntUdWA9OUn9J4k8F9YYj/GbdhRWMlszvYvc8Prgq
-	 GHKrKX+UfP/VA==
-Subject: Re: [PATCH v2] net/mlx5: Use generic power management
-From: netdev-bot+sashiko@kernel.org
-To: vaibhavgupta40@gmail.com
-Cc: helgaas@kernel.org, bhelgaas@google.com, bjorn@helgaas.com,
- saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, cjubran@nvidia.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sat, 05 Dec 2026 18:55:36 +0000
-Message-ID: <179649693664.3148.17485330191085387029@kernel.org>
-In-Reply-To: <20261204185308.6819-1-vaibhavgupta40@gmail.com>
-References: <20261204185308.6819-1-vaibhavgupta40@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=Yn/E9cBu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:Subject:Cc:To:From:
+	Message-ID:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=7SDtJvD77icdyIVPBGyLAj0BPTJqQfUQZfCsOQEloog=; b=Yn/E9cBuxxitPNO0iyg2vqyr4A
+	KX7NBqKRQS7FL/NgB5uelo0jQ9k0kZ5oG5KGYTT0/jZxHP1SUVLSRbfU0StBIEYtv7MEYySG6Dty3
+	MHCBaGEOqOqtl34BU6/Rg94LpoOF6pB2XmOfz1O+jAFB3iuU5wqKe3ekiehvbm+NLhAuw4SB/cLDW
+	wHoN4r1OlYA8vUsPk2dSdOsLOt3+l7NqvGUc2ZrvksBJ9Srv2/JFsTgzOoBindYjWzuaGD/ApAmex
+	cqhR0gqlnaJZjzN11tXGMpv25oxdNe6Z1hPi9T08FC5wD3YlUsfroLgfNJ2a8DpMxvNXiAvK4ANco
+	DtRAoSTQ==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xZuwA-00000001mAQ-40k4;
+	Sat, 05 Dec 2026 15:56:46 -0300
+Message-ID: <7ac8f1dc929e80e0f9bdfcd89f71559d@manguebit.org>
+From: Paulo Alcantara <pc@manguebit.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] smb client fixes for 7.4-rc6
+Date: Sat, 05 Dec 2026 15:56:46 -0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,121 +60,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Linus,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Please consider pulling these smb client fixes for v7.4-rc6.  The main
+ones fix races around the SMB Direct connection that a reconnect can tear
+down while it is still in use, a nonce reuse in the message encryption,
+and a heap buffer overflow in the LZ77 compressor on big-endian systems;
+the rest are smaller client fixes.  All but the mfsymlinks one are for
+stable.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thanks,
+Paulo
 
-- [Medium] The commit says it only swaps the legacy pci_driver
-  .suspend/.resume hooks for dev_pm_ops ("Switch to the generic power…
+----------------------------------------------------------------
+The following changes since commit 088c27249716d8484acbd2fb2bc89f301e11cba4:
 
---
+  Merge tag 'cifs-fixes-7.4-rc5' of https://git.manguebit.org/linux (2026-11-28 12:52:26 -0800)
 
-net/mlx5: Use generic power management
+are available in the Git repository at:
 
-This moves mlx5_core off the legacy pci_driver .suspend/.resume
-callbacks and onto dev_pm_ops built with DEFINE_SIMPLE_DEV_PM_OPS.
-mlx5_suspend() and mlx5_resume() now take a struct device. The ops are
-attached through .driver.pm with pm_sleep_ptr().
+  https://git.manguebit.org/linux.git cifs-fixes-7.4-rc6
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
-> index 0439fcfb9ce57..faa6f16fad9b4 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+for you to fetch changes up to 9b62aa64ed00237526f4ac67358d742e192c7a00:
 
-[ ... ]
+  smb: compress: fix LZ77 match length on big-endian (2026-12-04 11:19:28 -0300)
 
-> +static DEFINE_SIMPLE_DEV_PM_OPS(mlx5_pm_ops, mlx5_suspend, mlx5_resume);
-> +
+----------------------------------------------------------------
+smb client fixes for v7.4-rc6
 
-[ ... ]
+ - Fix several races around server->smbd_conn, which a reconnect can
+   destroy via cifs_abort_connection() while smbd_get_parameters(),
+   smbd_register_mr() and the debug handler still use it without a
+   reference or lock; readers now take a socket reference under
+   server->srv_lock
 
-> @@ -2286,8 +2290,7 @@ static struct pci_driver mlx5_core_driver = {
->  	.id_table       = mlx5_core_pci_table,
->  	.probe          = probe_one,
->  	.remove         = remove_one,
-> -	.suspend        = mlx5_suspend,
-> -	.resume         = mlx5_resume,
-> +	.driver.pm      = pm_sleep_ptr(&mlx5_pm_ops),
+ - Fix the SMB Direct RDMA I/O limits underflowing to zero during a
+   reconnect when there is no connection, which dropped the negotiated
+   RDMA sizes
 
-[Severity: Medium]
-Does this conversion keep the PCI power state of the device the same
-across system sleep?
+ - Return the real error from smbd_get_connection() instead of a
+   made-up -ENOENT, so mount and reconnect report the actual RDMA
+   failure
 
-With the legacy hooks, pci_has_legacy_pm_support() was true. Both
-pci_pm_suspend_noirq() and pci_pm_poweroff_noirq() ended up in
-pci_legacy_suspend_late():
+ - Use a per-session counter for the nonce of encrypted messages
+   instead of random bytes, to keep the nonce unique as the protocol
+   requires and avoid AES-CCM/GCM nonce reuse
 
-drivers/pci/pci-driver.c:pci_legacy_suspend_late() {
-	if (!pci_dev->state_saved)
-		pci_save_state(pci_dev);
+ - Fix a heap buffer overflow in the LZ77 compressor on big-endian
+   systems, where the match-length calculation read the words in the
+   wrong byte order (ksmbd compressing READ responses and the client
+   compressing WRITE data)
 
-	pci_pm_set_unknown_state(pci_dev);
-	...
-}
+ - Fix a one-to-two byte out-of-bounds write and a wrong idmap key in
+   sid_to_key_str(), caused by shifting the top SID authority byte by
+   the wrong amount
 
-pci_pm_set_unknown_state() only changes current_state from PCI_D0 to
-PCI_UNKNOWN. Nothing is written to PMCSR, so the function stayed in D0.
+ - Accept a zero DataOffset in CIFSSMBRead(), which Windows sends for
+   reads at or beyond EOF and a recent bounds check wrongly rejected
 
-With .driver.pm set, both noirq phases now go through
-pci_pm_suspend_noirq_common(). mlx5_suspend() never calls
-pci_save_state(), so state_saved is false and the core takes this path:
+ - Fix -EACCES when a non-root user creates a read-only file without
+   O_EXCL, by setting FMODE_CREATED from the server's CreateAction
+   rather than the open flags
 
-drivers/pci/pci-driver.c:pci_pm_suspend_noirq_common() {
-	if (!pci_dev->state_saved) {
-		pci_save_state(pci_dev);
-		...
-		if (!pci_dev->skip_bus_pm && pci_power_manageable(pci_dev))
-			pci_prepare_to_sleep(pci_dev);
-	}
-	...
-}
+ - Fix a lost wakeup on the inode oplock/writer flag bits by using
+   clear_and_wake_up_bit(), which could leave a writer blocked
+   indefinitely
 
-pci_prepare_to_sleep() calls pci_set_power_state(dev, pci_target_state()).
-That puts the function into D3hot, or into D3cold when the platform
-controls power.
+ - Don't let the mfsymlinks probe overwrite an earlier reparse-point
+   error in the getattr paths
 
-DEFINE_SIMPLE_DEV_PM_OPS also uses mlx5_suspend() as the .poweroff
-callback. So the poweroff_noirq phase of hibernation now does the same
-thing, which the legacy path never did.
+----------------------------------------------------------------
+Anh Nguyen Hoang (1):
+      smb: client: fix shift of SID authority[0] in sid_to_key_str()
 
-On resume, this path now runs after a real D3->D0 transition:
+Enzo Matsumiya (1):
+      smb: client: fix -EACCES when creating read-only file without O_EXCL
 
-mlx5_resume()
-  mlx5_load_one()
-    mlx5_load_one_devl_locked()
-      mlx5_function_setup()
-        mlx5_function_enable()
+Mark Bundschuh (1):
+      smb: client: handle zero DataOffset in CIFSSMBRead()
 
-After D3cold the firmware may also have to cold boot. If it doesn't
-finish within FW_PRE_INIT_TIMEOUT in wait_fw_init(), mlx5_load_one()
-fails. The device is then left in MLX5_DEVICE_STATE_INTERNAL_ERROR.
+Michail Andreas Michalopoulos (1):
+      smb: compress: fix LZ77 match length on big-endian
 
-Nothing under mlx5/core seems to put these functions into D3 across
-system sleep today. There are no users of pci_set_power_state(), PCI_D3
-or pci_choose_state() there. So this looks like a new hardware path.
+Stefan Metzmacher (8):
+      smb: smbdirect: add smbdirect_socket_get() and smbdirect_socket_put()
+      smb: client: return the real error from smbd_get_connection()
+      smb: client: change server->smbd_conn only under server->srv_lock
+      smb: client: pass server to smbd_get_parameters()
+      smb: client: pass server to smbd_register_mr()
+      smb: client: don't use server->smbd_conn without a reference or lock
+      smb: client: don't use zero RDMA limits without a connection
+      smb: client: use a counter for the nonce of encrypted messages
 
-Has it been tested on ConnectX/BlueField hardware for S3, s2idle and S4?
-That includes multi-PF, Socket Direct and BlueField ECPF setups, where
-several functions share firmware. The v2 notes only mention compile
-testing.
+Yashvardhan Saraf (1):
+      smb: client: don't let the mfsymlinks probe overwrite an earlier error
 
-If the move to D3 is intended, could the commit message mention it? The
-commit message currently only says:
+Zhenwen Liang (1):
+      smb: client: use clear_and_wake_up_bit() for the inode flag bits
 
-  "Switch to the generic power management and remove the usage of
-  legacy (pci_driver) hooks."
-
->  	.shutdown	= shutdown,
->  	.err_handler	= &mlx5_err_handler,
->  	.sriov_configure   = mlx5_core_sriov_configure,
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204185308.6819-1-vaibhavgupta40%40gmail.com
+ fs/smb/client/cifsacl.c       |   2 +-
+ fs/smb/client/cifsglob.h      |   3 +
+ fs/smb/client/cifssmb.c       |   6 +-
+ fs/smb/client/connect.c       |  18 +++--
+ fs/smb/client/dir.c           |  37 +++++----
+ fs/smb/client/file.c          |  12 +--
+ fs/smb/client/inode.c         |   4 +-
+ fs/smb/client/misc.c          |  13 ++--
+ fs/smb/client/smb2ops.c       | 109 +++++++++++++++++++++------
+ fs/smb/client/smb2pdu.c       |  12 ++-
+ fs/smb/client/smbdirect.c     | 170 ++++++++++++++++++++++++++++++++++--------
+ fs/smb/client/smbdirect.h     |  11 ++-
+ fs/smb/common/compress/lz77.c |   6 +-
+ fs/smb/smbdirect/socket.c     |  27 +++++++
+ include/linux/smbdirect.h     |   3 +
+ 15 files changed, 338 insertions(+), 95 deletions(-)
