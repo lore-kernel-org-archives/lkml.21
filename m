@@ -1,125 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796465755;
-	b=WCqMENUk/orE8+ONklFuhYBbat3ZADIgHKxsqJbsom+LoEcEH0w6xXYIf0Gg0K6otOym
-	 PZi+JKL6curPAsSVvaLi9GbnQC6iyYwLloCly6XVfKYvkkpcP9bymho8xfzLCeEeXSMDN
-	 Q8AGqlyL+1+BiJ8EWGXl4Ph8uUDvaLIqR7lL0NGuRIay5dCb9WhAgT2G42uwDuJv2l11z
-	 cGfcl1yKUVhHtkZ+eCFaRsAxowa9H/Qd6BNixbsa5dnIX56WXGr2rmpH433ObzPRyPmB4
-	 6oiBIxD2AamM/vIb04URZhgser9Jchac3xqIHvaq3srdKBH7zt+JglclVULsUnEWemg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796465755;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
-	bh=y+IkHI2FcuzhgmN4rMQU+0kSsonPOg+F7pyo3Hr8VAc=;
-	b=Ke6DwozWlS3uw0h+fcZW5aUwStq/va0987HRxlVrAsEPtahS6t6ARW0vMDSqiono9Jh6
-	 HjgNRmH0VZg5BszuK0qX6mFGXHJeWcOPlJx3CXXLNmuk1FaCzqJzhR0MMipzsvQZILx9S
-	 km+GzZVvPMJrBJgVTiDdfgd7ivICO89a7LWM7mk/B4kvUzuFO6aBrbEfjzxAleCEFvpLt
-	 vhcw4sVhaBBeZZGTqonw1Ik0gp9a/gMVmN/QkHWv2okTXSe4tJ0XITvjnkTDx0qaOF+RO
-	 M8otB1PHm/cwTkCEp1bcWkm9zshkH7Z47VERXRFCmlSZI6/AhSxkfDusKkaIL5aprRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oracle.com;
-	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=TxExy7VO;
-	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=Z0Y5I9JP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
-Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796465757;
+	b=1It2i3m2MQjc8ZsrjUHbTTMNMmpmltzgyUmU3fj0CeMfsnpS5dLKEPRKj9P087cy7MMH
+	 3JjYorTUFKJ4S/a8FxHkCnCdo2T+Z/8I91X7KO+M3xdtjrN3pDEJL53EV7mWKJ/zgcw9q
+	 tHLoHErKjO+tGmcxP9TsRsPvYxd0EZH4WhdzhWkpU6CPSHu0d/83v+kFeYBauHqCKH9mx
+	 +2zYqkXo95bBmgO+U5k5aUq7/WWvvUErLLVXpnPqABLdlYg6s7dDx+7VfiATULogKrHSg
+	 YEJiQmt4ABWB/w6gebiEKQMK5H+JT3BPyxL5Oqn5cktELfRrwxBAqrYV7u3mnFlunCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796465757;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=52lWpULhUg8JHvj28dOoj4u8Mv14l+mePFFzUaacXUY=;
+	b=2tYwE7J7PLBihXWSHk8YEhA8VQxpoAh6C8nJQ+xRKEnSohyW9D2hvhKCNuQ+lei7mQzs
+	 q9BVBSg641VuZz7dKuqa+JTn13/wdYL2Sv5BGd3KJAyKzsbF/0UgrmjX1wV2X1Q/ijfO4
+	 rPuo3g3c8z6DjnQu6XCsl7XUMh0dhVIlCjABgWvk2NQs7+Wr6DdK4sLFvo5HAbYF0ZE/t
+	 8GZss+ZfDWoZgHuvNq/dDWD+YFLM9No5g4Ekv7aegxlQ+RlFol4TId/NNVlPDvq6/q5/G
+	 PK/HA/gm9luE8ATINB7MKOZIAFCSLKr1dzndWZxUu7gacjJWSco3W0aOabyu2YoMDnw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=RPeteWEu;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F02606A684
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:15:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F02606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3202606A68A
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:15:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3202606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=TxExy7VO;
-	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=Z0Y5I9JP
-Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5AF2vL081319;
-	Sat, 5 Dec 2026 10:15:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	corp-2026-11-19; bh=y+IkHI2FcuzhgmN4rMQU+0kSsonPOg+F7pyo3Hr8VAc=; b=
-	TxExy7VOsCQ6VuQSL2uMD53WLcQ5G0MUsU6bxptPSYy4bYljibtzai/q1akijZPB
-	fV/aksaimFizeIWHdR/3KO8h0g12XNZbNAXjsisnIuhfsDkRti5J9gttzgD3bWvF
-	c5IrvHknkbP8dr+dLXyHEFS5g66jTMtnqtc66ITx9yv2/1z1dUEV9vfd3nwmciKt
-	H53xFM2RZ27uCf6vEvw2EljprfQvCKnKxUgTZO8WyTbjtZMu0imVuBpNj8OfRDk7
-	eJwYKI+PZSZo/NDa0rK82NC+2MtPXhBEJX00SX8hB3hZHXT7eu3jI8uO9SALqLU0
-	bwLMw3SrPxPLFPJytQZr3Q==
-Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jcb5r04mf-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Sat, 05 Dec 2026 10:15:26 +0000 (GMT)
-Received: from pps.filterd (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6B59h4sQ006453;
-	Sat, 5 Dec 2026 10:15:25 GMT
-Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11013039.outbound.protection.outlook.com [40.93.201.39])
-	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jcg7p0gn1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Sat, 05 Dec 2026 10:15:25 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uTNMiamPUHbykRAmRPpdabKUw+fffsct4FGhyDWDBp7E9zfWrvpdmX/581u/6hGTYvRr4WmUaVmTtcPQEtzvJkZT8M2yUpKZ2xqSj991rsQWlZF+Tja1EF09xWv5flBx9vNWpxN15wDqP5kBuuhfW+AVF0FDUl1tiO/9UVjaNEig6R1YqSINGVr7rbggsO+qe1oHVtyA+NZLcSU51BhDv4CW18PnkvcCyHtpp43fWtIJNuvr/b8WpmpoPmcPYSbG5xg1q1reK2Vxo6RbXBbf7hwXieMZTX4PBUFy0kV8r0dKrHb84r4P5cMrrwcUeaM8u8Rm/lRZkLr5Y93YdXH2mg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=y+IkHI2FcuzhgmN4rMQU+0kSsonPOg+F7pyo3Hr8VAc=;
- b=dkmf21xAt4nEcr6hfTvH+G4lZQSJYUkoWCXwSCZZrZjzGMiVn9Q0L7AtSjPceV2M60ArKz6i3YtXJn7RsuWTCIdoKzgtw3VGv2Z+r+bpGcu0CvOmUl67TJ+AXJpPyOWe9aZAv9MCdGGLQlz+aPysn9LDsfbqqpCXMMPjf5FcCujHDN67t+cLeD81SijLc5Cv6aTdVwHr1G9RA7QhQIV3KOtjXNMwzEGBITKULanc3Kj2U/OoNHSrvODzt9/1Y/EHcWa7u8oEOeGBv9KoUzuznAUwyWCDaWAcU3p5xhdFySe26F3NWFdFdosGNNd/aZJ/V+Yx/LISwBvjcbITPv9aQw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=RPeteWEu
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so4080789c88.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 02:15:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=y+IkHI2FcuzhgmN4rMQU+0kSsonPOg+F7pyo3Hr8VAc=;
- b=Z0Y5I9JPZ3JWQLgLERu9jMFw4hbcG5ZFGgvKSciF+Dc56Ez0OSZzfP4pCVbq0K63ZPzoynGYGn18hrd8XM+vYDbnUIxZv7LmnjFSPAnRygSEGvrzwzkOead91k0+DNr5cpn8+/Df2WgG2CA7jkWOaJlJi4L3Yv9/7Ej3lUBKQiQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oracle.com;
-Received: from DM4PR10MB7505.namprd10.prod.outlook.com (2603:10b6:8:18a::7) by
- CH0PR10MB5100.namprd10.prod.outlook.com (2603:10b6:610:df::6) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.13; Sat, 5 Dec 2026 10:15:23 +0000
-Received: from DM4PR10MB7505.namprd10.prod.outlook.com
- ([fe80::f14:5389:d117:967c]) by DM4PR10MB7505.namprd10.prod.outlook.com
- ([fe80::f14:5389:d117:967c%6]) with mapi id 15.21.0688.009; Sat, 5 Dec 2026
- 10:15:23 +0000
-From: Siddh Raman Pant <siddh.raman.pant@oracle.com>
-To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
-        Joseph Qi <joseph.qi@linux.alibaba.com>,
-        Heming Zhao <heming.zhao@suse.com>
-Cc: ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: [PATCH v4 9/9] ocfs2: use the bucket accessor when restoring xattr search
-Date: Sat,  5 Dec 2026 15:44:25 +0530
-Message-ID: <f032a1963a792e9b1e5d0cf49448ff1f7e0f3e52.1796465362.git.siddh.raman.pant@oracle.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796465362.git.siddh.raman.pant@oracle.com>
-References: <cover.1796465362.git.siddh.raman.pant@oracle.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: PN4PR01CA0119.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:c01:275::14) To DM4PR10MB7505.namprd10.prod.outlook.com
- (2603:10b6:8:18a::7)
+        d=iiitd.ac.in; s=google; t=1796465755; x=1797070555; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=52lWpULhUg8JHvj28dOoj4u8Mv14l+mePFFzUaacXUY=;
+        b=RPeteWEufnxOm4+2Bcu+YdQf8ImN2Xzs/JZQGxPvJYqIKc5VUPljBG4Yj6Jdsf+2ZN
+         1tVnwc5iI8WwrwJNHmoOfpRKwY7y2xNKIVlnluuDG3gkYJXCpQnCrIghtdvEZtL4evqs
+         XxsEbx8BGMpwYY+ASFJZbY1VOchMnMgflU0/o=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796465755; x=1797070555;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=52lWpULhUg8JHvj28dOoj4u8Mv14l+mePFFzUaacXUY=;
+        b=PYhezRI0IDa8m6IW/x6neXhbdztqzAG5xNvzfUujIUj1K5T7TrkDTQJ21ohG4FWwqW
+         wJfiyaP4k9J+2d3kdHFumogMN8kfq6Z0lbQPV0MEpWsmeRqStmQqYJfjrg1t5LH0tWfd
+         3rpbWZGkLcVxKog1bVyl71yEf1BlSYIYKd2taGeijPfaw5zg7BwhMiNT6C6JxIr/KcEd
+         vQ35ZIZI7wS+c53Y2sqRvzSSJPaYrkxeMyvINkbW9/AXL1vKU44giLM4ll1j9msDl5Ac
+         7kRzvd91dEgm0NQu1T9OAKirp9uNWyLNyAy9G7vSDQt3T69YJBhiIxXMNMJBzO64MfNV
+         /E9g==
+X-Forwarded-Encrypted: i=1; AL+hErFlHE0E6tTIDW3xd6tpCSDGIX5gyivAEThztdlUthXJdtk8Xnsv8tP2dGykf/dApQyGUzNWMPhMLL8GbkI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9WeWLOu7uekdbeqcDbr5Vp9FO/dO9s+zSYqcOWEd6P8nZ3zZgC
+	brlEwx4HmUseTaad2ZbGSA4L4awsI1bRcn7NYSHvhJYUcK0trCjNtSJggnwZjXlqZQg=
+X-Gm-Gg: AZFdTZcdFG4F+uFVXoFLdeBclOom7ioUF5ChHP8E3gh4Skqehm275hWWDfjcsKG9zHJ
+	ZqMvIFAvUmnl+I+xOemNIiy6TlbOS3fY/UIRsRcvYpfzBTZ5Ct5ay92mlrA+QvmuHq08xOyw9G3
+	ZumLt5Ww+pgZbs1Lcn8ZSMna3/xeYGQIkYxaIoIL8/PGgIYg8hHFcevHUVE+uxiqhr0yLMzde/r
+	RWZ1e7Og4rwyQIBGWv9dQjoORdu+K2p53ft8vqIlHjfK+fafd0nK1vi6y6KL/3ZXNvmZonP8owJ
+	pCaLelFWwCcgWDESIxT1NoPuZF8qF00grDl3Ggo4YscEEgPx2NMV6pfQL6v4WWwHKUaStygYW8J
+	3Cu8n8oPbk037SsRijGU8sKzGQTO0Q8aBZogQVX10SUcElyl6VJeN+4w3/OntUUKRAAe8Hlz5Q8
+	AH9h9QkF0lMqUpX6hfFyszIiQbmB6d1um3Lo4IZuv+OY3gtYlKYlUl7aPL8CkW43y5awPVQUU9l
+	5x7ITKrJIBxQ7YGv6yXL4/xpwMFcs6Km0Cnb3i0KebFb51slneSpnckJIPrTk1BsITukXtgQQ9M
+	/UArh5rDDJvhgzKgfk6x2PoVmiO0F29djX+ChMpLZMq8HEIM3d+d0svN8FKp85UuDQs77gHY3kd
+	MALxxfjAzoa0Z89T4hX9fKt/fF06gC8oBV9AOYOY5PI33vWAfM1D0jmluEDhCMov/
+X-Received: by 2002:a05:701b:2715:b0:1b0:4272:4282 with SMTP id a92af1059eb24-1b5d70e1055mr4863520c88.17.1796465754617;
+        Sat, 05 Dec 2026 02:15:54 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm14915069c88.6.2026.12.05.02.15.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 02:15:54 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	linux-cifs@vger.kernel.org
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	samba-technical@lists.samba.org,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [BUG] smb: client: Kerberos session setup reads past a cifs.spnego key's payload
+Date: Sat,  5 Dec 2026 15:45:48 +0530
+Message-Id: <cifs-spnego-key-lengths.20261205@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,162 +99,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR10MB7505:EE_|CH0PR10MB5100:EE_
-X-MS-Office365-Filtering-Correlation-Id: b6afbc6c-fac2-4738-e01c-08df52b8acb0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|366016|1800799024|23010399003|376014|261009223027099003|261021121427099003|261021123027099003|22082099003|18002099003|56012099006|261102123227099003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	R3J/D7WVHRRFKCEc6pFMleWeCSTvZi4naFHpWQ1Bf25JQH8taBhQ5RYcRCIAA+FdNvctK0GHxxeB7KpOU1kgkWtl1EBtZFIKyGmd/8uLelNAExKoTn0udffCeGTvHfVT/CVpvdLQ8RUbs68uyiZOPTWUTr/EwfB0BaGM2lActMuOkk+1lPPpc9ldAiz/Kzs8UAC0rAu5js5lyktNDIWXCnIbQEIIREQrmeMnnMqejSuDiONERtWa6x4QktW5fwj2qyZMHzrspT6aJt3ByZAdFwmYTNs1trZK8HJEm2g0c89m12Rxu9O1cJOGEZLIjSksGX4nNESIm/3i35jcj2YILeQWhRuNAabqWeP3M6WJJ5fjFb1M6oTGeZY+BKVDJJNT2S4/y56jB5m2ttxsoHggVVJWYyea6aZmCV2p3OwesPCCqAWMQlmACuCjaqHzr2oOdlAdx5Df9Fs04f8P3zu6TH4rSoXUb0ZTgOyTJD0hREPJAFvo5PnchmT8dqf7ODHrfUbuu7RA+hG18NRCYKNkOyuWDW/IumkTg9rFAVEEUvF4aHvrHxtD9OEojna60fKpgRL5HFjdSKCbnnzVNYuhu0QVOimSvopByv0ke+VeVDMtJOE3sbjI1eVVZnhVLlZLum8HnuXNXrcleap6tG6j6wz/daUrzrppZ2wbcFxIsbs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR10MB7505.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(366016)(1800799024)(23010399003)(376014)(261009223027099003)(261021121427099003)(261021123027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?KJLByFQMoL4ydMHL5Tk4nKaKsh5P9WUqlhsaM4oKjl4s1RtVq9/ljaTzw3+W?=
- =?us-ascii?Q?5Rmgik2Bmcg0F9kO24FykL9egUEiF3HotqSIzXhnQVPm9vUH1HphW9U9IzMB?=
- =?us-ascii?Q?lCvEWoPtLyXlKXDeXAniRyszDnIfzuvAo1u2vdU4hRjK1rIjH53NQSLNgXGh?=
- =?us-ascii?Q?tU75CQFtzUTYoDvD4hIB2/JV2ZFv110x7jnJTY7AfNEOYU6T5jfm9DECdE0V?=
- =?us-ascii?Q?IV8gm1mYIwnjGfEJ3fJlc+bzAsfv63sLMO4rnzTnxDAWxTJSLPUDn45dqM6l?=
- =?us-ascii?Q?+/OYmZHVpiGCQEzqUB4UR2hpxaT6Ze5KXSQ7SRD7seHbKrJrPpF0wjcTQk4v?=
- =?us-ascii?Q?8dnC1Ty4GWtUB6f4bN7STDrZ10otLsAuH362zHumA1iip71D0TO9QGyO6oOH?=
- =?us-ascii?Q?gqxgYiZrmsYMgyBir4miVeEUqkvW3CGhIRIZtRgy9YQmm3V8uFRECVTM/b6z?=
- =?us-ascii?Q?eZzhGHxJSffVZ+zjOhyt28Zz0kUxLhWJVxIA/wk6Qtf1xKlGIEdh3xTZLChK?=
- =?us-ascii?Q?cDWbVNNRUPuGDjTeQQTJeXIA0lS9z2QLSoHTRryZulzIMFEMH/UyhtKTo3un?=
- =?us-ascii?Q?keujTjC3IPROLPnAQCGUU/iHIc94gfGkDmbt904VHf/gfsHrA1G33BOWm/mW?=
- =?us-ascii?Q?nGgEB5A0xoncSKVYy9n5k6czGsBOcd4VhoYrmNn5FgjgH5ebaUipWjgVPUro?=
- =?us-ascii?Q?IDA8awOOMJWInd2WFJrmwYsEdztZxuKJrALAGF7Ho342qfR0NVSc8YSOB/8F?=
- =?us-ascii?Q?TtUdWBm8IDG5nP9rIsWzMf333TrIIWNrnVILqmXeAORyPIrTvFn2jmfsDTUU?=
- =?us-ascii?Q?cAXlobmXf5qxMApKjqFJKZA2fhKlQR35tk5RGsmhrkYnsYdAIF8vpi4o06aP?=
- =?us-ascii?Q?59dO7bLrzPbYivpENf4Ei0Lv8wQT18whXfu7YMlPVwidqDCxd/nZpN0vmRmw?=
- =?us-ascii?Q?IrDd9lDUuIH9HigRCJ6L8nIgKfVAwZVaL/45nzvbB+8foMvubx3XN81GlmP8?=
- =?us-ascii?Q?/CniaHROQTiZVineg+VsVgdBpdFsdy+oHQKmqkk6pzo4lbsgdllXohfes9W8?=
- =?us-ascii?Q?8qEAHG+U05xJjxonmVs8NrFn0cC6mbqLIayMqAWs7YwdhEV/Y+Q6kSgnw38w?=
- =?us-ascii?Q?sA187p0GjCL5TOxDTWd5U8726TmHjb3XEuEKsEcox3u3+5XL5J0U7SyxNPVF?=
- =?us-ascii?Q?7E5w/JpBdJ+N6gO0T9q1uEq1fWl3FGv46HizNltu5cSykIv0gy5J7SwxklwY?=
- =?us-ascii?Q?m3QgvQ1kvOy0GoKmQ7hciXvJXFsr0GfAS0sqI8yqDsR0J39KLj0EL+CwpSkJ?=
- =?us-ascii?Q?O/iFgEWA9gcUusMBQ59kqBqnt6tOOg6dOoVokESTy7fgELgl4o29g9Ko+xQi?=
- =?us-ascii?Q?X6TWcPJqmc9ECyD/1zj8IL6mfw4DgsnAA6Hnu0oEStiyI2Dt3IyMEX7AmOe/?=
- =?us-ascii?Q?7hAueVubeFAGJPV9qw9krUCzhaHxDPSF4obn8YAucFqPtqKrj22EGQDPdAhT?=
- =?us-ascii?Q?JNfNCwpXAWpr1dHaa0Wyluz9ar9CBm3Qbs8jbPDpgxRfih3m/8mW5uCx+kuG?=
- =?us-ascii?Q?iByGKLjRg0RBkkE1vdhuEopwFl8DPQu+hESMv2Nu9zswa+W9bEk7H3SnIx72?=
- =?us-ascii?Q?5DnYnaCq+qZgagxECNVeH7Kyc3Dhk3TbAXJLCR7xlMaGImhDRK2epCNEEFpa?=
- =?us-ascii?Q?7bdx3nK9idxsdS4aUJLo1Ca242nxlJfE749+C4krFlzmZmVaYogg7x3rscSK?=
- =?us-ascii?Q?FOAeOPsdekeYmxLyaU4y6XC3P6kVLcAhcyDnp67bqS3TE6aO6hAP3XTSUuT0?=
-X-MS-Exchange-AntiSpam-MessageData-1: 2qzo9QfZqaTY4bDD4sGy/lsNs0ml6vJVU4M=
-X-Exchange-RoutingPolicyChecked:
-	dwF9smrdf0zYqz7oG93RAfUumnA610re91rWBMYpljk62NrswB3/5Q3Ao7pof1upTpEpf7ZTC02BoclF2u5R3jRdPrCi0mTPoe/QkF74UWqdjOZIicRYllngaihC9rCCX27VnjnR1bUde4v2hmFSCVfVJbKJI/mT3oDiriE/GPtyNjWpjsbwX2V5HC6VlwSXSz4DcCzMIzOhoARxVdUmpaX3fSY5YOz6K2FrlsftOJ1pSBvR7AlUQRCBH4/8aQDBkTybiU3aWwcB/EmUyvC03+NyWmu+RU7S8KqYTJpSvkuh+GieuxUQeW6XX3Tu+vId5ES0Rp5iYPfKpZFEuGwDaA==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	5w1WiBbNCNziIUcYFZLhNpwE0uc2IssRQPBbOY9hU4v4+slcnx2td0t334/XdOIUL2GxOl7+GvakyAAB20FaEDp/dgqmLfZTpXpvOL+bfCn5t5JE0CgsCTS/HtpSHu6u1+2Wz8SHKAFDHm9SbdN5ClgDY0n1COGCRKvIN4qwHOzvcKKdViFbeEFzd1XBTb08x99QH8T3FPoTn3T5O5nOOizPSWJ09xKPoUXOAz45gAguGCtiH9vRFLIga/Ew7BdFk4oveCsqWUR0DzdclfEOoB93pJgGDcIGB0GaViGlzrp09kUoKrjnSQ1/sjQrSF15IBPdOdpM3MQm1h9hWAnbHQbRPw48XK08K+fFk97YhUo0FAGfXLWNjU1og8WVCfB+Vt+lCGS6ELxv3ekJ2/Cb+79dhuckV+bYLsuS48V54Q1437R3LtEcinAdX9bfQ56fPfxndzKQ5nIbebFMlRLToOhmRmQptyacv1fUNVJV/B/6WL9I7xzhBgqz246YariOPPldU2QgqLI4xs2ck44rByV8Wv6t5b3HeqP+AhOHPTPnGyyRVfbgzeekcatMKbAiuOLRECV6Lvp0QB2DRC8n0s5tqWOSRNYLpoUIIYy+3Go=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b6afbc6c-fac2-4738-e01c-08df52b8acb0
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR10MB7505.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 10:15:23.5788
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XBjay4/gQzuqMYPwLKG1F7xLiBP0RtUwTRkZeGLf+GUvvCFPtiVBfEc4xfvyw2hDqMfZAm9ZWPHIlAAddJqsNyANKBiwL4sicCdua7sgkKo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR10MB5100
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- bulkscore=0 spamscore=0 malwarescore=0 lowpriorityscore=0 mlxscore=0
- adultscore=0 suspectscore=0 phishscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.22.0-2612040000 definitions=main-2612050040
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA0MCBTYWx0ZWRfXzcdZcGDp0+zm
- tghR24+FgN2l93CiGx09c/y8EvibDxcX9FDLO/fy76HvDo35iDagM78Ku+MO5YEuFt+RR0cSf8R
- 1cGW7GHyNO2xw4VlY1+uqk7wD+udl4c21+uQ1RIR7PqiQfcDulp4mDA+3BQ8NTum9Cux4c+bMR0
- 7MKsYS9++2bV6AW2d9LZuZgGYOLuRCxMQkyjEmDTBht94tfPbXtq9r35Uu6XM/Eav0Zm9QO9qsn
- glTqaKoHVY/r24sUyAdtQn31nCll6zkNy5wn7wd/38Cw9vZmvkai7O8Kc5nCf6UuRhNigvbd3Px
- ttE2mcBHcOvRwc5sWBspO2NiEyMLtWovCQl+fZlf6Dv7VGvrvnoU4DwsuB6UddeualwWncEi1JP
- hBzTwxlmUHDp4JQVlGgB7beqp4ELM1WePGgTKp7PwR3ttdlfcThcCk9GtfskJfnDMWJ+3J932dR
- 3ZgWZWJnOoqJPALFqug==
-X-Proofpoint-GUID: lo0ryuJpTsGNq2cvAc76a2McXjRjEYDz
-X-Authority-Analysis: v=2.4 cv=e4WT2qp/ c=1 sm=1 tr=0 ts=6b13e43e b=1 cx=c_pps
- a=WeWmnZmh0fydH62SvGsd2A==:117 a=WeWmnZmh0fydH62SvGsd2A==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
- a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=7Gl3-_t3PgB9XO-mQDs3:22 a=yPCof4ZbAAAA:8 a=hFZ8nodPW6Hbl2LkvtAA:9
- a=WmVTiCyuxqgg3mnwYu6p:22
-X-Proofpoint-ORIG-GUID: lo0ryuJpTsGNq2cvAc76a2McXjRjEYDz
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA0MCBTYWx0ZWRfXy5PTwyobwTUx
- BqTIsxda/zWyghW4xfdDUW5M182yhgZx4d2ghUq1Bm2fZg/xwn7awFTRiBuB7X67IwGz0kn7vMN
- SOcQ5VIkeUWCDHZhHyZFwlN39Qs+kmktpyxGEm0d2rIG6C4sCKfy
+Content-Transfer-Encoding: 8bit
 
-ocfs2_xattr_update_xattr_search() compares candidate names using a
-bucket-relative offset from the first buffer. Cluster alignment keeps
-the whole bucket in one page, so valid names are already reached
-correctly.
+Hi,
 
-ocfs2_validate_xattr_bucket() already documents that the entry array
-is contiguous across the bucket's buffer heads and that cluster
-alignment keeps the whole bucket in one page. It rejects an unaligned
-bucket block number before accessing the entry array. Here,
-ocfs2_xattr_create_index_block() places the bucket at the start of a
-newly allocated cluster. The conversion adjusts each xe_name_offset
-to be relative to the whole bucket.
+The payload of a cifs.spnego key, which the request-key helper
+(cifs.upcall) supplies for a sec=krb5 session setup, is a struct
+cifs_spnego_msg - version, flags, sesskey_len, secblob_len - followed
+by the session key and the security blob.  The key type stores it as
+it comes:
 
-Let's resolve the offset with ocfs2_xattr_bucket_get_name_value() and
-select the corresponding buffer, matching the other lookup paths, so
-that we avoid inlined cross-buffer pointer arithmetic past xs->end
-(which can also trick less intelligent AI models into a false OOB).
+  fs/smb/client/cifs_spnego.c:28 (cifs_spnego_key_instantiate)
+      char *payload = kmemdup(prep->data, prep->datalen, GFP_KERNEL);
 
-When both names are empty and the namespaces match, skip the buffer
-lookup. The old memcmp() read zero bytes even when an empty pair
-pointed just past the last buffer.
+and records no length for it, so both session setup paths go by the
+two lengths in the header alone.  The only field they check is
+msg->version (smb2pdu.c:1775, smb1session.c:559):
 
-Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
----
- fs/ocfs2/xattr.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+  fs/smb/client/smb2pdu.c:1809 (SMB2_auth_kerberos)
+      memcpy(ses->auth_key.response, msg->data, msg->sesskey_len);
 
-diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
-index d45cea78c7e0..254cfc291892 100644
---- a/fs/ocfs2/xattr.c
-+++ b/fs/ocfs2/xattr.c
-@@ -4856,16 +4856,32 @@ static void ocfs2_xattr_update_xattr_search(struct inode *inode,
- 	count = le16_to_cpu(xs->header->xh_count);
- 	for (i = 0; i < count; i++) {
- 		struct ocfs2_xattr_entry *xe = &xs->header->xh_entries[i];
-+		int block_off, name_off;
- 
- 		if (ocfs2_xattr_get_type(xe) != xi->xi_name_index)
- 			continue;
-+
- 		if (xe->xe_name_len != xi->xi_name_len)
- 			continue;
--		if (!memcmp(xs->base + le16_to_cpu(xe->xe_name_offset),
--			    xi->xi_name, xi->xi_name_len)) {
--			xs->here = xe;
--			return;
-+
-+		/* Empty names already match; no buffer access is needed. */
-+		if (xi->xi_name_len) {
-+			const char *name;
-+
-+			if (ocfs2_xattr_bucket_get_name_value(inode->i_sb,
-+							      xs->header, i,
-+							      &block_off,
-+							      &name_off))
-+				continue;
-+
-+			name = bucket_block(xs->bucket, block_off) + name_off;
-+
-+			if (memcmp(name, xi->xi_name, xi->xi_name_len))
-+				continue;
- 		}
-+
-+		xs->here = xe;
-+		return;
- 	}
- 
- 	/*
--- 
-2.53.0
+      sess_data->iov[1].iov_base = msg->data + msg->sesskey_len;
+      sess_data->iov[1].iov_len = msg->secblob_len;
 
+  fs/smb/client/smb1session.c:567 (sess_auth_kerberos)
+      ses->auth_key.response = kmemdup(msg->data, msg->sesskey_len,
+                                       GFP_KERNEL);
+      ...
+      sess_data->iov[1].iov_base = msg->data + msg->sesskey_len;
+      sess_data->iov[1].iov_len = msg->secblob_len;
+
+A payload whose header claims more than follows it makes them read
+past its end.  Here the payload is the 16-byte header alone, claiming
+a 4096-byte session key and an 8-byte blob:
+
+  BUG: KASAN: slab-out-of-bounds in SMB2_auth_kerberos+0x3a8/0x5b0
+  Read of size 4096 at addr ffff888040f862b0 by task poc/9451
+   __asan_memcpy+0x24/0x60 mm/kasan/shadow.c:105
+   SMB2_auth_kerberos+0x3a8/0x5b0 fs/smb/client/smb2pdu.c:1809
+   SMB2_sess_setup+0x1b4/0x470 fs/smb/client/smb2pdu.c:2087
+   cifs_setup_session+0x49d/0xaf0 fs/smb/client/connect.c:4240
+   cifs_get_smb_ses+0xf4a/0x14e0 fs/smb/client/connect.c:2535
+   cifs_mount_get_session+0xc0/0x2e0 fs/smb/client/connect.c:3660
+   dfs_mount_share+0x2c7/0x1a40 fs/smb/client/dfs.c:352
+   cifs_mount+0xbd/0x810 fs/smb/client/connect.c:3942
+   ...
+   __x64_sys_mount+0x22a/0x270 fs/namespace.c:4540
+
+  Allocated by task 9458:
+   kmemdup_noprof+0x2b/0x60 mm/util.c:138
+   cifs_spnego_key_instantiate+0x3a/0x80 fs/smb/client/cifs_spnego.c:28
+   __key_instantiate_and_link+0xf6/0x3f0 security/keys/key.c:449
+   key_instantiate_and_link+0x314/0x330 security/keys/key.c:544
+   keyctl_instantiate_key_common+0x240/0x350 security/keys/keyctl.c:1228
+
+  The buggy address belongs to the object at ffff888040f862a0
+   which belongs to the cache kmalloc-16 of size 16
+  The buggy address is located 0 bytes to the right of
+   allocated 16-byte region [ffff888040f862a0, ffff888040f862b0)
+
+(task 9458 is the request-key helper), and the same payload with
+vers=1.0:
+
+  BUG: KASAN: slab-out-of-bounds in kmemdup_noprof+0x46/0x60 mm/util.c:140
+  Read of size 4096 at addr ffff88801dde3190 by task poc/9452
+   __asan_memcpy+0x24/0x60 mm/kasan/shadow.c:105
+   kmemdup_noprof+0x46/0x60 mm/util.c:140
+   sess_auth_kerberos+0x2a7/0xa20 fs/smb/client/smb1session.c:567
+   CIFS_SessSetup+0x236/0x2f0 fs/smb/client/smb1session.c:972
+   cifs_setup_session+0x49d/0xaf0 fs/smb/client/connect.c:4240
+   ...
+  The buggy address is located 0 bytes to the right of
+   allocated 16-byte region [ffff88801dde3180, ffff88801dde3190)
+
+How it is reached.  The reproducer copies itself over /sbin/request-key,
+so the kernel runs it as the helper for the key cifs requests; it
+assumes the authority for that key and instantiates it with the
+payload above.  The same program runs a minimal SMB server on loopback
+(SMB 3.1.1, or NT LM 0.12 with extended security), which prints the
+security blob of the SESSION_SETUP it gets and refuses it with
+STATUS_LOGON_FAILURE, and mounts it with sec=krb5,username=u.  The
+mount fails with EACCES after the report.  With consistent lengths
+(a 16-byte session key and an 8-byte blob that are in the payload)
+there is no report, the server receives exactly those 8 bytes, and the
+mount fails the same way.
+
+Impact - who can trigger it:
+
+  - The two lengths come from whatever instantiates the key, and only
+    the request-key helper can.  cifs requests the key under its own
+    credentials, spnego_cred (cifs_spnego.c:176-177); the kernel runs
+    /sbin/request-key for it as root, with the key's authorisation key
+    in a new session keyring for the helper
+    (security/keys/request_key.c:137-150 and 196); and
+    KEYCTL_INSTANTIATE is refused to a caller that has not assumed that
+    authority (security/keys/keyctl.c:1194-1205).  Since 3da1fdf4efbc
+    ("smb: client: reject userspace cifs.spnego descriptions"), in
+    v7.1, the type's vet_description also refuses cifs.spnego keys
+    that userspace creates with add_key(2) or request_key(2)
+    (cifs_spnego.c:54); on ksmbd-for-next both failed with EPERM for us
+    as root.  So the trigger is a root helper that sends a malformed
+    payload - a buggy or compromised cifs.upcall, or whatever else
+    /etc/request-key.conf runs for cifs.spnego - and the patch is
+    hardening against that helper, not a fix for something an
+    unprivileged user or an SMB server can reach.
+
+  - cifs.upcall from cifs-utils sizes the payload from the session key
+    and blob it gets from GSSAPI and writes the same two lengths into
+    the header, so its keys are consistent whatever a user's
+    credentials hold.  That is from its source, not from a test:
+    cifs-utils was not on our test machine and we did not run it.  We
+    know of no way to make it send inconsistent lengths.
+
+  - What the reads do.  Both happen in the task doing the session
+    setup (the mount, in our runs).  The sesskey_len bytes are copied
+    into ses->auth_key.response, the session key that signing and (for
+    SMB3) encryption keys come from; the key itself is not sent.  The
+    secblob_len bytes at msg->data + sesskey_len are sent to the server
+    as the security blob of the SESSION_SETUP request, so memory beyond
+    the payload goes out on the wire.  With the 16-byte payload above,
+    our server received 8 bytes read from 4096 bytes past the payload's
+    end; in one of the four SMB 3.1.1 runs they were
+    f8 68 6a 19 80 88 ff ff, a kernel address (ffff8880196a68f8) read
+    little-endian.  With a 32-byte payload that holds the 16-byte
+    session key it claims but no blob, and claims a 64-byte blob, KASAN
+    reports the read where the request is copied into the socket:
+
+      BUG: KASAN: slab-out-of-bounds in _copy_from_iter+0x75e/0xea0
+      Read of size 64 at addr ffff888043e38de0 by task poc/9450
+       _copy_from_iter+0x75e/0xea0
+       tcp_sendmsg_locked+0xd78/0x2740
+       ...
+       smb_send_kvec+0x130/0x410
+       __smb_send_rqst+0x494/0xc20
+       ...
+       SMB2_sess_sendreceive+0x145/0x520
+       SMB2_auth_kerberos+0x3ec/0x5b0
+      The buggy address is located 0 bytes to the right of
+       allocated 32-byte region [ffff888043e38dc0, ffff888043e38de0)
+
+    and the same with vers=1.0.  KASAN skips a copy it reports, so in
+    those runs the server got zeros.  KASAN also reports only once per
+    boot, so we ran the same payload again after the 16-byte one, in
+    the same boot: the server then received the 64 bytes that follow
+    the payload, which held two direct-map addresses
+    (ffff8880217807c0, ffff888021136318) and the address of
+    slab_free_after_rcu_debug (ffffffff81d6ff20; this config has no
+    KASLR), and the same pattern with vers=1.0.  The helper picks both
+    lengths, 32 bits each, so it picks how much is read and how far
+    from the payload.  We did not try lengths large enough to run the
+    reads into unmapped memory.
+
+Seen on 7.4.0-rc5, where the fuzzer's helper sent the same 16-byte
+payload, with the same two reports at the same lines, and REPRODUCED
+ON ksmbd-for-next (d70570cf8003, 2026-12-04), whose fs/smb/client is
+identical to mainline (c3500c5ef648, 2026-12-04), with KASAN: the
+16-byte payload gave the reports above in 4 of 4 boots with SMB 3.1.1
+and 4 of 4 with vers=1.0, the 64-byte-blob payload and a payload one
+byte of blob short of what it claims gave a report in the send path
+in 1 of 1 boot each with either dialect, and the consistent payloads,
+exact or with 4 bytes to spare, gave none in 2 of 2 boots each.  The
+code is the same in cifs-next (9b62aa64ed00, 2026-12-03).
+
+The key type has stored the payload unchecked since it was added in
+f1d662a7d5e5 ("[CIFS] Add upcall files for cifs to use
+spnego/kerberos"), v2.6.24, whose debug dump of the payload already
+went by the two lengths (as the CONFIG_CIFS_DEBUG2 dump in
+cifs_get_spnego_key() still does, cifs_spnego.c:183-184).  The SMB1
+session setup started using them in 2442421b1764 ("[CIFS] Have
+CIFS_SessSetup build correct SPNEGO SessionSetup request"), in the
+same release, and SMB2 in ceb1b0b9b4d1 ("[SMB3] Fix sec=krb5 on smb3
+mounts"), v4.3.
+
+A patch follows in reply to this mail.  The readers have no length to
+check against, so it checks the lengths once, when the key is
+instantiated: the header has to be there, and the session key and the
+blob have to fit in what follows it.  A payload longer than that is
+still accepted.  On ksmbd-for-next, same config and image, the patch
+the only change between the two builds:
+
+  without the patch   the reports above, and the over-reads in the
+                      send path for the other two malformed payloads
+  with the patch      KEYCTL_INSTANTIATE fails with EINVAL for all
+                      three malformed payloads, the client sends no
+                      SESSION_SETUP and the mount fails with ENOKEY;
+                      no report in any of 12 boots, which ran the
+                      16-byte payload 3 times per dialect (once
+                      fewer than without the patch) and each of the
+                      other two once per dialect
+  both                the consistent payloads, exact and with 4 bytes
+                      to spare, are accepted, the server receives
+                      their 8-byte blob and the mount fails with
+                      EACCES when the server refuses the setup
+
+This was found by AI-driven fuzzing built on top of syzkaller; its
+analysis was then checked by hand against the code and every claim
+above was reproduced.  The reproducer is fuzzer-generated, plays the
+request-key helper, a minimal SMB server and the mount in one program
+over loopback, and we are happy to send it on request.
+
+Kapil Vaswani
+Piyus Kedia
