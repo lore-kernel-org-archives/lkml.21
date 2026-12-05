@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493024;
-	b=BexI3MfUf3p7TdMKNCajwMo9z3mjkiPZqzkeBBoJER6pnxWO43yJZUwxAJTUqup9FWcU
-	 RBWZojvsaFqxMMo6L7Q7GX6Wskd90ItrE1Hwrj8p6II4keR7AE+G1VS3Q7sYIZLA5XMHW
-	 3f7sMsjydK0U/4Oj3KnjCx9s7ToecyJX8wOE3vcO9N10Pq3hc67zzqZyj2ksSWr/N4VPR
-	 7ESq6Js2Nx49Qk9BFy/AXVMGXAusSvYkmPdS4hxsMbZLKo4fDNfbXLkJyAx+y6I2CNZHc
-	 Mmx3s4NecFse1UeTj3MifxA542R5MX8GLzg7yXov5XV/ttIbPpkX8HnKpaYWzjazETA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493024;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kParabjp9XZit1ShLw2/PDl/qVMt5RTBDC6vss9TqGc=;
-	b=GXJHac3gk9Vbu+ljJv7Ot+4M/iVZ20oYsEdf8/JY1LkrQaKtWTwevlWQxp6NQIS1KpGY
-	 vVPqOFrBSGuBeNc5RLafUlVlZMi93RrJFMWDXaMYkfVkwyUvbCSs8oJ7xvdguGYRva3AQ
-	 XJsSr18Nshgk+aqK8b0iRsG/eMIsHrhE5xf59xVywMWV4IYHTgBWY+x0sWRYT41iZz6Ds
-	 /a+ZXYzILDEhjztseEYqiME0QjplCjY271A6Fkmr6fJtkNNGBZyeq3RlD4STX2W8fcOty
-	 t45AUVAzku0Up9l/SvxoC82E89yYZZFnkn31ou+kt2ov8+x7pEWbdqY+gZkqCXA4+CA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4890606A322;
-	Sat,  5 Dec 2026 17:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4890606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796493023;
+	b=xt5WZCMpojfjW3CG52Xe0HPQdkBvgrZX2aGGETADcVs+h5Yyq1ucUMpmko4cfpGEEDwU
+	 VktSz/YbqaFzWeC8JHr4TrAgHULQPY0dIBvA0GUHQ6pTtHyc0KaiLoqG5EWAS/cwt8Akw
+	 w7ZLPNVFoxQ+42qllPbr79HbHaoU+oImzxPklVipg/LizP8rjXSbBCAbv1ygXpvOv1o9M
+	 X6Af3NsvIYmjrjTwvzTicIYd5RMVGlMUkpAVV2Iv3wvcvddZ3dBPfEGMSWAeS+lhsJ8oT
+	 DvZd82JeF2qrErlx5SczWYcnEghb2sDHeeMsd5pWUDVDUGpknm0HINKn38Ig1lETVuQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796493023;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
+	b=LHLqf2aohOcymbnR4DnxOHKpIw4niJi+tAyzbmfWa01gWCLUNXtmxUZWGclzDFuaaIKA
+	 7OmgX0YbKU1ZFS4poUauFSodmniBlAIM+UH/uTiTCtuew12L+AKCS4TEttLrWL2joh8kA
+	 cyKw+Kigmco5sHofovUVcuz3kAntBb3NmjKl2crClp79NpgxOy7KnZZ+wPo3qj8m3+ioG
+	 53/HtvFix45ZhU0akvvOne9y8xW3Jg8/n2pF3ZXJ+jjcilzvbnbODLvBX2JETIfTtd9yj
+	 q3fMe7/rbRObMbcPBKmwwmtkIGF+vbBWmkvEles+RkRTF3dMggPmiLaQhOyzwg1E6+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VIFmDG21;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66920606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66920606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VIFmDG21
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-48ed188ee81so1043751fac.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 09:50:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796493022; cv=none;
+        d=google.com; s=arc-20260327;
+        b=B8rGAZFapcYjdl6bQhthKbBhhjlQgRu3X/mufG6VBUY9Q6SrhbpUuZuRnPi3DpxFgd
+         5ENvNINJOO39nW8s0BB5UFWV2ShkDiJsJ3+rFKszTUwFlOg2NkkRG5ZaI12d4c5Wm0QO
+         sqZAnSxKwKHjsWfpPfJ0RLhZrkbq7+tXLDi9Gh0MSuyz97NnXHBKb06CyWEZSwbUylRk
+         rKwfQdxkT8D0IzZ6zhada3RF6qzi/O+T+UYCI6qZZdIAfDulMLZfEhVg9mnDKpm6DJ8p
+         gIDbdFRDnRS6VphjacaIgZrDzlDKGTqvioDz1f3Es+CsoV0vAwmuIcs5g6hzxECdcEpM
+         UsRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
+        fh=B//3Mq3eXNqCdl4rON0dhesII1RjBUN+PR9dptpB9jM=;
+        b=noaaP+rfos5UhcV9gVBsLYMIs6Gd5PQ5jUDIQZiZZamejlfBGQty46HNnX9024AHM1
+         Thw/I70hF1G8DG/Ur9GNsOdohBVvYm4O73laPChEDGi1gOnQZDizmLfWUW00Ro8ux/9i
+         1QBzEWHuQ0+yhwUCMKLtj4yI0s1jRiz0pjEDXCG9ZW009douJ9IyDFidWtIM5OqQcY8B
+         zIFn2bmlYq6I85Pmz824DZYiJjkhSfzbHyujgZiiLxSTsVUvrRYNvog1SvWKwQ6z7L/L
+         wjL8vJi4mCL6QLALOAYwoiRzOSV2/lguiY6geU+Rf0YQRcYpmejuA9vfQYayAMUOgv2g
+         CpbQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=kParabjp9X
-	Zit1ShLw2/PDl/qVMt5RTBDC6vss9TqGc=; b=vzIfsR5aksvGntu/xQyBSFv41G
-	yI+TLUqtTiqL6T3FA/xbqFpu1gVKvsLX7OKT0IohZswumU/3Tt6QHK6/JWdzRAqr
-	FDiMHC3nNhQiDqzYSvnyWy/kCJYakAb8m5mrE5DOici/1WhK29U2GLlKvovZV5G2
-	KmAhP7bzOeVJi2tbM=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkAmSwHRThRrUUOVAg--.11045S2;
-	Sun, 06 Dec 2026 01:50:10 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v4 0/2] fbdev: fix udlfb shadow buffer and framebuffer registration
-Date: Sun,  6 Dec 2026 01:50:07 +0800
-Message-Id: <20261205175009.9119-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1796493022; x=1797097822; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
+        b=VIFmDG21PNiXurKJEMn+A9tMec7w90idm9LMnYan5V0lfsUS/7LwemIlq6/qSx6oiL
+         TFCkWBT3rG/Jd9sS66B2uJFGphkBjJz1i9G6ei3JnCmRXkGzdIHRf3ITL8WmZgTNEzfa
+         RiBO6TFgXkaDtr0NEFZkOgQXUBIarJh5PkYYsFkVaTZJMBoJf800NnK7h/xjyrGQJj8+
+         wSu0d8WkAPol/YVgMb3io57Kl/uabHIF2iwCsj+OAARKtN98SRNTSUNE0cu0Uu41lAzl
+         n1zAf22YuE841iAbwiIjOHYGc9kmtBdOr+uhm59LfWKbhgZrIagTkiq/KSN3okk56YpS
+         YVDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796493022; x=1797097822;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
+        b=kkTFlIxj3FTpUzmFnezJQCjV37InXrmmoMbryBWAsT2aSZSyz4Bv7+M6TsKkfSzJk0
+         BCwC0SCt8ibgIS0WQGg2UYRVlDV2n0sTfF8aZvQoiZX9qc/XpMNE6jwCRKJxz68N5Mza
+         45+8rNNMDIjX4NyuZCHWqclaKW4guLokAKLpVMEquDNpK0blE8vFzlrG25iRjhcH09uv
+         PAbkNuiSo1hBv3rmSJNiD/nDwn582nnZawq5q02XfYq9fi+RcJ1ZIOU//aSPugtwi+yD
+         WT4W9byrZZR+6/D4Gy9DUlaVDTY3V74CDOGuT3dEGVp0kX0cEX9pVJZljRAOtlnXPwmk
+         4udg==
+X-Forwarded-Encrypted: i=1; AL+hErExLrNS1FHMuRj0Z1xxSj1k1XAM2k+tGY62vtwF3BtYNhcpGoMp4yuP8S+CN1qKBySY49MlD+1cFUb6pMs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFy3qT0p107QwI/dLEkpupAEJ77Ux8ihv/rN3QQqfo4O66JQDqO
+	OpMmRlK0Jstqbl6YkBWXrRssmaem5FUAmUN65wdIMS6rGzSJRiMkoOZaXrPmhG77GL6nPpq09H0
+	10XMONBH8Y+FBmDhaqHT4+cnEXpxAPAQ=
+X-Gm-Gg: AZFdTZcp4JhUhX4oix7lR2p/HqkNWaAhntjwFp5YyLPuD9Sn6NXl3JscQUvJAMzuUam
+	qQ0U1ddZ3WgMYFlDuJfN2eqOUtMR179a9LVrnQP6RleFychKRqKrM+krkLVjoChYmKkzm1qBXuC
+	DLULN7bmDs+rdL/NZt5jWZfLra77cvlQhoLcWEKpAV6P65nP+JwcldUsV5z4vYXs6eOuZ0EEzWr
+	kaPchgwt/NwJonT3AlAZXPfQhyxgX3nsK0dFNITE/nCP41AyPQMJ1OcEgcm6DIKVwQ0fg/6XFYs
+	kZFxnJc+dISwhD7NSYDAzP3ahQ3wEkGLPkRoKfsCXSiENRq+iIIt6/V+sGgvwdbuN4J728yyiJN
+	eJ+nuOdfuXrz4R40Y5QR72A7/1EehV/8cWXnwCRK2hBMtZ4RExmOrCMS62PBPTc9lpP9g6lpx21
+	LEf2nhRPSEANqv0RZFp1mL/Swd5TWvHJM=
+X-Received: by 2002:a05:6870:2f0b:b0:475:e2e9:4f55 with SMTP id
+ 586e51a60fabf-4e3d6608462mr5076824fac.35.1796493022393; Sat, 05 Dec 2026
+ 09:50:22 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,70 +104,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkAmSwHRThRrUUOVAg--.11045S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4DAr4DCw1UJr18XF17GFg_yoW8Zr18pF
-	W5Kay5tr4DGr17uFsrCF4fJF9Ykan7GFWUKFWDtw15Xr15WF1F9r48KFyUWFyIyrn2yr1j
-	9r4Y9F18Ca1DA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4l42
-	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
-	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
-	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4U
-	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUk-eoUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUSD2sUKNsOQwAAsY
+References: <20261205172152.3142989-1-hjf3108@gmail.com> <179649173545.3305.17875935913926139200@kernel.org>
+In-Reply-To: <179649173545.3305.17875935913926139200@kernel.org>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Sun, 6 Dec 2026 01:49:44 +0800
+X-Gm-Features: Aa3M54pB2BYr7vmtbB8baJoJkTWsds9DQJDCrWgye1vOdvfW94gBEOoReYcISyA
+Message-ID: <CABOQOSWBFS-gZSFbm0v4CD3k8+sSh=-mYjat+_N_ORWakfvKqg@mail.gmail.com>
+Subject: Re: [PATCH net-next 00/13] net: ethernet: mtk_eth_soc: add support
+ for RT3883 and related SoCs
+To: netdev-bot+sinfo@kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-This series fixes two independent problems in the fbdev paths used by
-the udlfb driver. Both were found while analyzing failures observed on
-a DisplayLink USB adapter; the changes are compile-tested only and no
-hardware testing was performed.
-
-Patch 1 fixes an out-of-bounds read when the framebuffer is switched to
-a larger mode while the shadow buffer is disabled or its allocation
-fails. The driver kept the previous, smaller shadow buffer and
-dlfb_render_hline() used it to compare lines of the larger framebuffer.
-
-Patch 2 fixes framebuffer registration reporting a failure after the
-framebuffer has already been registered. A failed console takeover is
-not fatal for the framebuffer itself, but drivers treated the error as
-fatal, freed the live fb_info and left a dangling entry in
-registered_fb[]; the next open then dereferenced freed memory.
-
-Changes in v4:
-  - Patch 1: keep the change local to the driver and reuse
-    dlfb->render_mutex for publishing the buffers and the line length;
-    no local geometry snapshots.
-  - Patch 2: unchanged; the return-value cleanup of the fbcon hooks is
-    left for a separate patch.
-
-Changes in v3:
-  - Patch 1: capture line_length and smem_len under dlfb->render_mutex
-    and use the captured values for the bounds check and for rendering;
-    publish the new line length under the same lock.
-  - Patch 2: drop the now unused return value from fbcon_fb_registered()
-    and do_fb_registered().
-
-Changes in v2:
-  - Patch 1: publish the new buffers under dlfb->render_mutex and free
-    the stale shadow buffer directly instead of deferring it.
-
-Based on v7.3.5.
-
-YuanZhe Liu (2):
-  fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
-  fbdev: fbmem: don't fail registration when fbcon cannot take over
-
- drivers/video/fbdev/core/fbmem.c |  8 +++++-
- drivers/video/fbdev/udlfb.c      | 44 ++++++++++++++++++++++++--------
- 2 files changed, 41 insertions(+), 11 deletions(-)
-
--- 
-2.34.1
-
+On Sun, 6 Dec 2026 at 01:28, <netdev-bot+sinfo@kernel.org> wrote:
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+Only the first commit is a fix, and is obtained from the github link.
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
+Other patches do not seem to affect existing chip support, only the
+new RT3883 added here.
