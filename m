@@ -1,87 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.71.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796487585;
-	b=b7DjqS3aPwyxtVfjROSYcsvfj5I1bA9GOQDaJcGeYRNrQ3/x/jW8o/twhyiD1ZGMjPo5
-	 C009+l2IKHv0UZROX0x4Vme8tqRR+jOuxot9u4iSPBy7nRG+mnCNumn6FWemZGDz0AM1s
-	 dI7syVHZJMR+XpRDCmR4cA/tyUMCaG/9jwXr2EWtqeURT/iquKBpP1+qKRmbJde7SGGJD
-	 wVreMUT1zBCR54QfGUgGKFAkOETrtiY227i/73r3ACIKQsYhJwF/CFlDTMt9HD17OxZsI
-	 uIElYd9BHqnkMbDf7RuZTvsBawXkdzz0flEeGzu2D9417ngr8wjxz7h3cDc0VXwU8rg==
+	t=1796487847;
+	b=Rb0crJpEQQEkJeSQnK2GGAylqIKh0QIckgpvhg+UTah9U/WZBGbZEDptUPrZ4Q7fd7Z0
+	 pk2V1W5eg95OtAzZ3j1qND0UxQ0sZljH5gfdoWkCaBdDQ2FRaa6AMZqe/lvDEbawR4yiP
+	 GbfwmERdhnpOu86CIdB13VOp0Dqs8QuqBw6Qky7h1b1hM/cYjNsWOLXsVpWW/8SxTc2fm
+	 K5gJloKIIUeFgNs3YysjzXv07cIU2LTq4bddZpmpkZQoXfR0HgrgegaL8UUy3sDC7+u8G
+	 35NtIOjXCsec5nYDnYBN1gi6QnmdNomUW/2nUvCoe1GPr9jLfrabpPWrksJ0AC1DgKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796487585;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=Fz19yIORWB+ydtjXeet+VPsWpUVhvm1Vtcf+rqP81bY=;
-	b=dqkgsj6uYFwCcdWj+SWF+vb3KYgp5CaMKpV0uIPtNla2cmsKIhx3tnypq4MU7lE7LxJy
-	 B7I5dzU4ianIUP381/bzh+ikzvlPfVY73e0V23ikxomaXmo4ZqsA06V2RQjH7anO4N5qa
-	 kgnuS+oW6YPMYdHTD8kxyjq6xM/wtm+mUzNxCh5paAzub3eGrbxy+aait7SgWoDT9+VVX
-	 Sl5cFocrNXDn8B3AgHkXUrYMZHp0GZwtfmS/JlQkNPeJSucO3NwKxdGilRI6bXncaTpBq
-	 T58avkwOEbzhs9tl25hbehlvtiiCUjIPXDcQNGzpZNZTg1KV62Ci30ojwWoxcvNPvUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796487847;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
+	 X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
+	bh=hAC5KKN7y6c8Us1QYAQ70UJwpT7iMPraO+zmran/sY8=;
+	b=a8qI5rTSNDZ0zatnhjwWpdlSuahryY8X/T369+mmFuE4A5yhnFnMuETfu6ZyZ0OYuTW4
+	 ZC8X+2dpe59ZmVHn5WF8aw/Ilk/l5l859cwAQLpXVI/D/J3WYvIqIu6j7iX7LfnrsRkr0
+	 VIJf9JuxAXrjUkpx19bLc+dVAd2vZ2vGLvQs5oEPy1qk5fu2G+xPhQ4AGx0IZ1ZaNhvNX
+	 Lmc3cys1ml8klVSuIzjEDEIodrZjX2VVB7BOILUmYWEoDJ/JpULfb5rger1B6y7WHP3N7
+	 yg3OYRDRfasUO7xEmCCJiPSNBaSF7GTlIVAA+sOeDOb2c6oJ2/unkH3vF/gZsWIJT6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DxdUkMtf;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=dilluti0n.com;
+	spf=pass smtp.mailfrom=em840244.dilluti0n.com;
+	dkim=pass header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=e3HQizGe;
+	arc=none smtp.remote-ip=170.10.71.231
+Received: from a5i231.smtp2go.com (a5i231.smtp2go.com [170.10.71.231])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD6F606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:19:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD6F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D6F606A33A
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:24:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76D6F606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dilluti0n.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em840244.dilluti0n.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DxdUkMtf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796487583;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Fz19yIORWB+ydtjXeet+VPsWpUVhvm1Vtcf+rqP81bY=;
-	b=DxdUkMtfFUjCVVKD5uU2NUOhOxPSTQGN1ixfbi850DGRMB6SaWln0simLrclCbzmkB/Nmq
-	e9FtFHLHlil6GTRn3y9Mh/Z+Vps4cTl7rRK0vKS7EeS3jyUxzvpcpFU7Be5VHrusVLy7Qu
-	rgy6a8gltLdl1kXkpgfpJVNwAjf3h3w=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-134-HlNK6Q02MP-GSndVS2_46Q-1; Sat,
- 5 Dec 2026 16:19:36 +0000
-X-MC-Unique: HlNK6Q02MP-GSndVS2_46Q-1
-X-Mimecast-MFC-AGG-ID: HlNK6Q02MP-GSndVS2_46Q_1796487573
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 42CB018002CC;
-	Sat,  5 Dec 2026 16:19:32 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id D8F25C03;
-	Sat,  5 Dec 2026 16:19:22 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sat,  5 Dec 2026 17:19:31 +0100 (CET)
-Date: Sat, 5 Dec 2026 17:19:21 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Chris Mason <mason@kernel.org>,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
-	andrii@kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
-	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
-	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
-	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
-	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
-	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
-	emil@etsalapatis.com, ihor.solodrai@linux.dev,
-	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH] change next_thread() to use list_next_entry_circular()
-Message-ID: <axQ5ia1fxerhj3Ra@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <axQ02FJTsnV-P6jA@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=e3HQizGe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dilluti0n.com;
+ i=@dilluti0n.com; q=dns/txt; s=s840244; t=1796487845; h=from : subject
+ : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=hAC5KKN7y6c8Us1QYAQ70UJwpT7iMPraO+zmran/sY8=;
+ b=e3HQizGeJ/bgAHx7ZtUVdHvmcC046QrTMjT9l5PKlbCve3Q4OPytQIId+mzMvrU5CCVjb
+ uPUAuqd3Cw0koQlvM8pU1mXSfW3SAycCC5UhSqHItDgTtZKtGTaR15h7S1BwZJRFP9LFUx9
+ MjUhH/nWot0Qk0CgnrX6OqDlT3i6mD2h0Nc39j0N1f9Q8Zxh5iXUVdYrJ4TJDyBR8Z32wSC
+ IM1zXbwdiviOcgd8304sh8sRcAFzaFB1rtf1XmEdk9vy/HVbtO5TkTB5+mlKyEtgxVjApwb
+ aoX3cOeGD9Cr/XEu+AYEY84JNCW9RBMR0qzQ0baSHXoIYFNn+mTfL02IGGAA==
+Received: from [10.40.244.132] (helo=dilluti0n.com)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+	(Exim 4.100.1)
+	(envelope-from <hskim@dilluti0n.com>)
+	id 1xZsYG-FnQW0hPkgMw-FN5F;
+	Sat, 05 Dec 2026 16:23:57 +0000
+Received: from localhost (<unknown> [10.42.0.2])
+	by dilluti0n.com (OpenSMTPD) with ESMTP id d0763f4f;
+	Sat, 5 Dec 2026 16:23:43 +0000 (UTC)
+From: Hee-Suk Kim <hskim@dilluti0n.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>, netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Simon Horman <horms@kernel.org>, Daniel Golle
+ <daniel@makrotopia.org>, nic_swsd@realtek.com, Andrew Lunn
+ <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org, javen
+ <javen_xu@realsil.com.cn>, =?utf-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>
+Subject: Re: [PATCH net-next v2 1/4] net: ethtool: add 500baseT2 link mode
+In-Reply-To: <31418f01-3ec4-413e-8842-2717e04fefe7@bootlin.com>
+References: <20261205-giga-lite-v2-0-5b84410edb9f@dilluti0n.com>
+ <20261205-giga-lite-v2-1-5b84410edb9f@dilluti0n.com>
+ <31418f01-3ec4-413e-8842-2717e04fefe7@bootlin.com>
+Date: Sun, 06 Dec 2026 01:23:42 +0900
+Message-ID: <87qzfvzofl.fsf@dilluti0n.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,30 +78,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axQ02FJTsnV-P6jA@redhat.com>
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Content-Type: text/plain
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 840244m:840244atORciv:840244sa_QQ-eHhd
+X-smtpcorp-track: 1ADxWsoO8ZTI.FtOjSpzSA1Vd.JEiuJA8MSZk
 
-On 12/05, Oleg Nesterov wrote:
+Maxime Chevallier <maxime.chevallier@bootlin.com> writes:
+
+> Hi,
 >
-> Not for inclusion yet. I need to recheck and write a better changelog.
-> Plus see TODO below. Just to get a review from sashiko at least ;)
+> On 12/5/26 05:00, Hee-Suk Kim wrote:
+>> Add ETHTOOL_LINK_MODE_500baseT2_Full_BIT and SPEED_500 for 500 Mbps
+>> over two pairs, together with the matching phylib link capability.
+>>
+>> Signed-off-by: Hee-Suk Kim <hskim@dilluti0n.com>
 >
-> The only problem is that list_next_entry_circular() expects
-> signal->thread_head to be not empty, and as Nickolai Zeldovich
-> pointed out this is not necessarily true in cgroup code if "leader"
-> was already reaped. So change cgroup.c to use for_each_thread().
+> [...]
 >
-> TODO: we actually need an list_next_entry_circular_rcu() which we
-> don't have yet.
+>> @@ -295,6 +298,10 @@ unsigned long phy_caps_from_interface(phy_interface_t interface)
+>>  {
+>>  	unsigned long link_caps = 0;
+>>
+>> +	/* The only PHYs known to support 500baseT2 are attached over GMII */
+>> +	if (interface == PHY_INTERFACE_MODE_GMII)
+>> +		link_caps |= BIT(LINK_CAPA_500FD);
+>> +
+>
+> This whole patch seems good to me, with all the phy_caps and all, the only question
+> I have is about the xMII mode used. Is it really GMII, or some tweaked version of it ?
+>
+> I guess the MAC to PHY mode on these setups isn't pure GMII, but likely a modified
+> of it, with a different clock rate ? at 1G the GMII is clocked at 125MHz, do you know
+> what's going on at 500M ?
+>
 
-OK, sashiko rightly complains that "replacing __next_thread() with
-list_next_entry_circular() break RCU-only traversal", see
-https://sashiko.dev/#/patchset/axQ02FJTsnV-P6jA%40redhat.com
+I don't think it's really GMII. On these Realtek chips the PHY and MAC
+are integrated on a single chip, and r8169 just labels older chips as
+GMII/MII in rtl_init_phylink():
 
-But this is exactly what I tried to say in "TODO". I'll send V2
-when I have time.
+	if (tp->mac_version < RTL_GIGA_MAC_VER_61)
+		phy_mode = tp->supports_gmii ? PHY_INTERFACE_MODE_GMII :
+			   PHY_INTERFACE_MODE_MII;
+	else
+		phy_mode = PHY_INTERFACE_MODE_INTERNAL;
 
-Oleg.
+That comment meant that the Realtek chips needing 500baseT2 are labeled
+GMII (all below VER_61 in this series), not that the xMII is really
+GMII.
 
+Giga Lite is the only known (and Realtek proprietary) way to do 500 Mbps
+over two pairs, so they are the only users of 500baseT2.
+
+> Does a PHY that supports 500BaseT2 also support other 2-pair modes, like 100BaseTX ?
+> IOW, can the xMII used here adapt for multiple speeds like GMII ?
+>
+> We may need a dedicated phy_interface_t value for the xMII here is what I mean :)
+
+Yes, it's a regular 10/100/1000 PHY with Giga Lite added on top.
+
+Since the MAC and PHY are integrated, I can't tell how the chip carries
+500 Mbps between them. It seems to handle that internally. In the v1
+tests [1], the link ran at ~94 or ~470 Mbps depending only on the Giga
+Lite enable bit (page 0xa42, reg 0x14, bit 9), regardless of the speed
+the kernel reported.
+
+A dedicated value would make sense if we knew what the bus is, but I
+have no information beyond the above, not even whether a standalone
+Realtek PHY with Giga Lite (if any) would use the same protocol as the
+integrated chips.
+
+The current patch works fine, since Realtek is the only user as
+mentioned above. So, unless you'd prefer a dedicated value, I'm thinking
+of rewording the comment to something like:
+
+	/* Realtek's Giga Lite is the only supported 500baseT2 hardware. Its
+	 * PHY is integrated with the MAC and labeled as GMII by r8169.
+	 */
+	if (interface == PHY_INTERFACE_MODE_GMII)
+		link_caps |= BIT(LINK_CAPA_500FD);
+
+A third option would be to switch the Giga Lite capable chips in r8169
+to PHY_INTERFACE_MODE_INTERNAL, but I couldn't find what the GMII/MII
+labeling there is for, so I'm hesitant to drop it. Heiner or Javen may
+know more.
+
+[1] https://lore.kernel.org/r/20261010135356.85454-1-hskim@dilluti0n.com
+
+Thanks,
+hsk
+
+>
+> Maxime
