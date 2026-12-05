@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796435179;
-	b=ce8nQjSzCoYcn5LLrT18E0uSJx4ga1wgqJ+TO/GZqzW77mgdqVxW1ArOqt2VFN0KOfC9
-	 sRtYZdxbzTtmE/M9JO69VGCA0ofeDKnvRnv/nonseHG2/IxPDN3nUGNN6x8nn6Jo32UZD
-	 oCNvPzf5OYZjS2tKPBifVazSqbXQcsbc3/VLjMhN4y7GrwmXedIRBfUxKWIFnlNY+O4LL
-	 y5AIV+H/HgNA9e4Sygd4jnwvOKR9iplQInThR2fRTK56OIGrCdEBzt0qB/xXSYdVRZwUQ
-	 50uFb7Kuv2IcWcJcmKcRsfGgtl7cvYm2GyDRqIKTzlDpdz9u0B7JWFruZ625spDi47A==
+	t=1796435228;
+	b=KhX7tUacQY9I3FDIqkwyhrURH6/zBPpZAx2IAk3d6Sj+h5YaaA34Eqhqpk6Wp6+nyIKZ
+	 L9FLjEsK3tx1fF/DJmUcydiaCubOzu8tXPApFBdKMsSq9g+l+LzhZWTpy7y15FR/n71Hp
+	 yw5fOSVSyiWAe/mFPmnzDmUxb4IoaXay3mlU2wHE+i5JQ1v+3iCZWFKcibwQl/IDAYADc
+	 TIL7MgKTf1kC7drSFdgquVYYgar1JIag0ww1RyJTeF/AE8FoCK2LFj/Ktcbh4NRCDMwb3
+	 ZCd9IabE4lp5PZnAwMXnrPXRk7JvMXU4oip/Kip1Motm9Aqb1z7HvQecPZg+bMkEqiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796435179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796435228;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:Date:
 	 X-Works-Smtp-Source:Received:From:To:Cc:Subject:In-Reply-To:
 	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version;
-	bh=Xt+ejS38XU63vWKePNvSxP7bvohAmU+x7Xisfxp9WlY=;
-	b=kdCFGfVKzTx2a6Ru9F3LTfJiBI/bFnolaI4PNKYcJhVjI/JkpNYS+hdChI9+h1kJMh5A
-	 To4CP7y1hkXq44CpO3623UvA6jBKgFmzLrvbGjCnJFt38n8NULeg1h1QaV/RbCB3gfXee
-	 4pp30XoOAQ8EvQ3M0fy4CvuZbiP8GEErlDxQL/C7hGTqbYjESJalakdo1GkBQIWtgiD21
-	 EJczWHmkEt9W1hX2EynHKj+N7eeDwQ7dpM9A5HaJ9elzry4oqH1KlW8qaDNE/Hlu6jERC
-	 9B8c+7iFRZNfJ3t3vZ/WKVm6rA4bgch4Q0Jtk9K97ztQCSNWTif3MyeoJWmUvd4B1Ag==
+	bh=BW3nWfcTm8FPV4irr28EkXidm6mz0R9X5FVZ/5vRyCs=;
+	b=l4Psg47idcdlZuDR3eqY8acTb6YneU9MozbScCwU6fqYcAYEpunvW0dLDCJwWb+UKk4y
+	 Lt4aQnCwnwQvWN8fBBEzLhlED07wn6MXJP8DHLSANqcNeoAOs3pPbyp0djdaPJJ+vd/nM
+	 /vtuuLVwrjM3mo36ih55tWqms/TZWv24+nhZCIQ6SQFRqw7TJr9rTv+XCKicMejdlLM90
+	 p8GjnBcoRJfPTtW0QijxOjJZ1QzMiigjHf3L3UKVRcGeWZL3qBP7EW1bXSf9j9bBWtnt7
+	 yM4c28ESAmeqD8FZFCnAdFw9ZVQJD/H3yr9B/0rV/e045oz8x54oR+VwJ9C0bi4ArhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=PF+hHKJ4;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="ZcHz8/k5";
-	arc=none smtp.remote-ip=125.209.209.76
-Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.76])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="T/O7BQqz";
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=qWBqjsfg;
+	arc=none smtp.remote-ip=125.209.209.39
+Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4707C606A32C
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 01:46:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4707C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFE1606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 01:47:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAFE1606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=PF+hHKJ4;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=ZcHz8/k5
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=T/O7BQqz;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=qWBqjsfg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796435176;
-	bh=Xt+ejS38XU63vWKePNvSxP7bvohAmU+x7Xisfxp9WlY=;
+	s=s20171120; t=1796435219;
+	bh=BW3nWfcTm8FPV4irr28EkXidm6mz0R9X5FVZ/5vRyCs=;
 	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=PF+hHKJ4/3lizgOie/rbsC8WN2SxLIeJ9em9mN5lSwWqG4r22a75EDH7wZgvqgxBk
-	 cENGyBZwZ+ml7Qe3f4TJjKsqW2dfmdf9kcWMZORyUD+Szt8kKogIRMCA9z6nH6cFQ3
-	 Q49mPcYymY7Dk8iDHE1EmnciN+vtMIyv8NRvoXZt4OpDPce8E38F4CHqjl18jJSg4P
-	 vW4eqE0fW8LhCLfCYGTylIAGHt9z+ZL0MHjEvyQrqMpjzVxDYJ79scb8sbEqxggxVp
-	 yaLxLdCBMdxTPxTaA8b79TF9kh/aKzhhPslXTG27VctkDXj6Xe/fnUJstpYkJrMrJ5
-	 GFuvvBSzwRnPw==
-Received: from kr1-hmac-real-3 ([10.174.201.129])
-  by cvsmtppost105.wmail.worksmobile.com with ESMTP id ra69BfQPQhqpjsZN1i03RA
+	b=T/O7BQqzzYoSyNGKvAG3NbU1zEPMLoyY3seCaA/Kot0b50cDQvbZ2H1notLL+BSNW
+	 F7naP770ibdns65LIcTZ3Xp2Dcqh86fUAHZsS9wwFXwybYA52AeEPvOlA7pjlh4AVc
+	 2IUEqD7IspColW7fN8Z6BDlkyBUKYwT5+gqA/8jngoq8iISn1mS+PjDgZI6RwbDGvY
+	 jKUQAMtQFv+9oFJalS+TWg1VMdxnvhiwOs7XyIvtxIBsj/14pHNRhNj+U07YL8zFzL
+	 AhHiLMh49qJjmwyhvPr19O/N0sCCbq3JvmJfoEAzYQ3pbJVhmv47Ol81du09OpsgOC
+	 yTKyPehGwzHOA==
+Received: from kr1-hmac-real-1 ([10.174.201.129])
+  by cvsmtppost101.wmail.worksmobile.com with ESMTP id 931AwhKhSRmdXm7BROXOyQ
   for <linux-kernel@vger.kernel.org>;
-  Sat, 05 Dec 2026 01:46:16 -0000
+  Sat, 05 Dec 2026 01:46:59 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796435176; bh=Xt+ejS38XU63vWKePNvSxP7bvohAmU+x7Xisfxp9WlY=;
+	t=1796435219; bh=BW3nWfcTm8FPV4irr28EkXidm6mz0R9X5FVZ/5vRyCs=;
 	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=ZcHz8/k53jYdSImVA+5FdaVj6Ic0yvcP45kdIm0LCWo96lVq0Gc54quyuDZH276B5
-	 iXNgKn+xVnKGMLsMnO01rNJ+Ondd9oq/+O8pGL52HMYR9zBxsP4tizjZEtTVFhQILV
-	 sRZmnTTEWKLcmSN8OX+d7BgSt46DAyem6IEWKZ01cFOXWyifUjOAExdA+UsuWFe26z
-	 hkszKMxi9RE00aRatODaKTX1AKqDDvw9kf8JYZGoPLtVt+lEGvPG1x5QRQBOFpkW+k
-	 XfjYlp98JkfD+WtUY8AtfST5akgeF6sLkoWJHfxMDBi0hNfiaanr+dKZKniKMZ8eZY
-	 PGmJSvOYd6RrQ==
-X-Session-ID: JBlgtzLiTmSFzwzcBrQU1w
-X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
-Date: Sat, 05 Dec 2026 10:46:16 +0900
-X-Works-Smtp-Source: sdnmFAMlFqJZ+HmrFqbZ+6E=
+	b=qWBqjsfgsPZrsW+MzzZxucNj2C3psT/OJdAaX42A3M0XX7mpnOPLoVbokc5FRA6FT
+	 w4v/cTfpyOZeAt8BimnCfx/6zjqAlG7P5l1EldLAOBX5DxJWT4qId3Ge5thAxb3n50
+	 cp5scoUsoyQLh/8ArUvYsCdk8LcbOuBbWxv/tfapqHlTsHskdZpi9EskW3Ud7v0OWi
+	 NJz9P8QWlh2p1U3E1OwIJdNgwK9bGgiBRr5+Zqp4LVWZEsqRc/Yfo6kSUBaPLK6bt5
+	 ElnaHPq7IBxAXvdJK6MwLg9A6BWZ9lV7ZvBrNDGbNUXtIhlHU70w7BVgNvOMLh0QT7
+	 BJcpvHwVBgCZw==
+X-Session-ID: xQcDesKLT0KTvjSF1bzzLQ
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+Date: Sat, 05 Dec 2026 10:46:59 +0900
+X-Works-Smtp-Source: sdKmFAMlFqJZ+HmlKx2Z+6E=
 Received: from [172.21.0.2] ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id JBlgtzLiTmSFzwzcBrQU1w
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id xQcDesKLT0KTvjSF1bzzLQ
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sat, 05 Dec 2026 01:46:16 -0000
+  Sat, 05 Dec 2026 01:46:59 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
 To: Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Yangtao Li <frank.li@vivo.com>, Ozgun Kultekin <ozgunkultekin@gmail.com>,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v2] hfsplus: validate attribute key name length on every read path
-In-Reply-To: <2f67d1c3f7fa60161366a4d52cdd6b3eca9a90d8.camel@dubeyko.com>
-References: <179636379461.1106205.12507366887678809732@skku.edu>
- <2f67d1c3f7fa60161366a4d52cdd6b3eca9a90d8.camel@dubeyko.com>
-Message-ID: <179643157800.1720719.12188333346797756271@skku.edu>
+ Yangtao Li <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] hfs: clamp catalog key name lengths during comparison
+In-Reply-To: <3e4cc0d3b1a8bf9288fc1ec8218ac67ce69c1f64.camel@dubeyko.com>
+References: <179636379461.1106205.15423253231491526241@skku.edu>
+ <3e4cc0d3b1a8bf9288fc1ec8218ac67ce69c1f64.camel@dubeyko.com>
+Message-ID: <179643157798.1720718.7241695804078445905@skku.edu>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -94,16 +93,18 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Fri, Dec 04, 2026 at 03:15:59PM -0800, Viacheslav Dubeyko wrote:
-> I think hfs_bnode_read_key() should return an error (-EIO) for an
-> invalid key, and hfs_brec_insert() and hfs_brec_update_parent() should
-> propagate it.
+On Fri, Dec 04, 2026 at 02:34:42PM -0800, Viacheslav Dubeyko wrote:
+> Could you please confirm that the reproducer doesn't trigger the KASAN
+> report anymore with v2 applied?
+>
+> Also, I think the KASAN trace from v1 is worth keeping in the commit
+> message, because it helps people searching for the same crash to find
+> the fix.
 
-Agreed. The exact v1 reproducer was clean in three runs on the v2 KASAN
-kernel. My node-split test used valid keys, however, so it did not exercise a
-corrupt first record after a split. I will add that case before v3.
+I ran the exact v1 reproducer three times on the v2 KASAN kernel. All three
+runs completed without a KASAN report. The valid multi-leaf catalog test also
+completed normally.
 
-In v3 I will make hfs_bnode_read_key() return an error, derive the offset from
-the record index, and propagate -EIO through insertion and parent updates. I
-will also remove the duplicate attribute-tree check from the validation
-helper.
+I will keep the KASAN trace in the v3 commit message, add Cc: stable, and add
+a ratelimited corruption message when an embedded name length exceeds
+HFS_NAMELEN so a damaged catalog does not fail silently during comparison.
