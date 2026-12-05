@@ -1,47 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796482277;
-	b=1pvXA8/HaKlx1m8qpOjtWcaI5E038rofl7PUN9CzeHiHEzhs3qTgjrrr0l9AStUZxyVQ
-	 dK2tpfVx8b4IGpqLeVQnGvXpsx2BXhB7NkVZ0Uz532uAC2HPH1t5ShnCS/y1fL2AWbGlg
-	 NKG5bztBxuNXKQNySbac5dHzOi/BieukAMXIDsLscVXCc1tUjw9GzWZdSI0oHSjxc5qEG
-	 Xhvs7k+RflQ0Dam9wrTHS6rPhXEPyo1W10n2omJr/GxN4nCNldkTzsL9iIgkMDmT891nk
-	 kYVXrRL3DwPQvU/SNXMUwqD2wgIJeE08fHqau+yWjqu4IvNYiSijaGvPDVML18wtOwg==
+	t=1796482449;
+	b=qubcx/xZgmSlZvrwAThuVdcBJibYvWdy/JJrdfMc1pRfOPfpjouEp/NW8pvg60PLeXJb
+	 PO76XHioLVk4KD1mEqm20e5oavJu6jGOaJ0aPgkcsRGWS++FZapi318BaHnuBAbaj8Tvo
+	 eDeLF7Vv7nmpZYvzskR9Vul32Q1jp1UcTtsQlkcU+tuDiVe8RfrcuCd+vuEMPIx1c/oz2
+	 cEVAr4EbQnUwAT2k1NzHptWezCFuGyWt5wtL/vCkdrI0vkPzIITH774D8ehlqUPy2eXs4
+	 ErewuyQHSahBA8+E1BP6mgKRszNYdPi/WEH0yXqsmr+EMka/a1E41zL12eVAZPq4Yng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796482277;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=oLVRWJ+w40kGUFwVnnT/LfnE0kffritF6IXmd9hIoZU=;
-	b=jdHyTJ/jTZSQUKunlomgjdTI4jMebLt4V/+pr0uTXjVi+kQirepoNHlRcISXjYsSsTBG
-	 n9sHpMfl41bNJEi9OwPw7tiqdoWhdfoxKjGeFekKAjmWb/l/MX0sXBw4kx453hwMGtIXf
-	 laoW2m1SRE25W1bk1GND+QDHAFxlYmMasnK4sVPZOtazB6I7QwXkgX96qXqk8nfIp/W8/
-	 NaWG4IpGEVOgOHVTb4exmdWXbhkD3PDWM4zjvzN+QJ6JVxC+6pGG4pLxOz8o338JyZwKD
-	 BclRvsqsxpIY1Bg+nNOz1I45RLb+8Aj5f6vygwW/IHMTja+b2yOI+0FglzNV4pL5lyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482449;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
+	b=rDRtWY6sjxn7FqDO0gpWCT0j8ypYG2QpcwIaELzs5qGBS0uAGH23UWBBXqlGbrcbR0uy
+	 6P3Ri27vW3KlEwnit5MaSVbDOLnpmKogyCxUM10adymncnp6v0uWTWpb0nJFhs9dKwUTJ
+	 me+uN3gFnVMW+ZGkQCETvrSG2VQh5ivRxjppEyMrnM9DuCvOEF1DzLttCbegpqwn6hv1C
+	 +WesI6PA8u5lQym4KNmYBRmqAoNo7i50EwzWBVMSDG1b2KFHhOvN8PPxNzfhLBddEGDUZ
+	 F++8gLV7SCXdj+I7a3cTzyYQBoTsaHtKBp6W3vF+nz5CC+UAmKyFPRGJB20D9BMBv5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNsc4uCj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5uoFmDJ;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282DE606A322;
-	Sat,  5 Dec 2026 14:51:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440FA606A332
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:54:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 440FA606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNsc4uCj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 016C91F00A10;
-	Sat,  5 Dec 2026 14:51:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796482277;
-	bh=oLVRWJ+w40kGUFwVnnT/LfnE0kffritF6IXmd9hIoZU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MNsc4uCj7WRc5XJ9uVlFIFgvhroABMyXmjSn+pJPVLSdi1RRIw5c4toaZsl7dCxSh
-	 n5/J2H1WlsNYsJRho4WUpfpDvk5Len3zLX76d1SNEufA6wmF7gqWpBA4IK9rWhSixi
-	 XIhxKusNoOd1vDmmzYD43QZwhltScu4LC8NCJKQS9/YRPCyvILpcrXbxLFohivPqqv
-	 lOX8BcX0jIh6axiE3Ij1fkzq1A0taKIAG3THGK5xjuYLvRGsWi0WvEWZMsN+PStlXv
-	 Lq0SZK3D1hWOecWac7Q570yf4vGDbOBRTc1s6N8z6Uy1dVubqxS8zCVbQNWoV3bgmy
-	 qCXh1i8yuWYKw==
-Message-ID: <aaf06f08-845e-4db1-b73d-cfa853d456c8@kernel.org>
-Date: Sat, 5 Dec 2026 15:50:58 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5uoFmDJ
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-15ea896ddc8so2503247c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 06:54:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796482447; x=1797087247; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
+        b=m5uoFmDJ7NpMqSM15jVtzOUijMXv+w/pZny2zbSmI4Cb3XODCkighUNnTOeNOYHrjr
+         qK0SB8ohiT8NP/bOfOxTL/Lqs/x3u5004k1s/XPnep4debaPLufHq9jxZ60GfePju6gr
+         aehtIWnTmXHgXQyCE3yDbi0TC6PwCKdINdr7vQWmdU8NS+1B/SfruKta23FX3UOf7RDV
+         kdtsZj21Z90Htw8wbJvPW/ZtsiE+JgaslicbOgTwTZ+iJQy/AMk3LSaP39YDA5JRBews
+         UViyb5akIZzDAuCmflLgjbTRMpq62cHp9BmO6ETHaMtmZFq8a/KT4eK6MIt23v4K3LyG
+         Eyfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796482447; x=1797087247;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WN1/Zn4jR6tVeiUcjnbbskzOB4jJs3UBikNvLonuaqw=;
+        b=2yLHW3IjEnQN6gmw00XP72z5Nh0uSMVP5CXWxPn3Cl8VxaPalc32f6cbSpX4F0qDg2
+         n0vCZ64ChCu0RFDbEBhwJczouCPh5YqUbLd6m8jElUTE2ehUklpohT9YY0H8YY+GoepR
+         7bGSOvknpUayr3l0DZ45E4ZihG2cBPRfZxgcSBMq4wLXzE48aQ+p+/qtlvo/g4JPRYOI
+         W8xiHWwzcJ/IdQeSVrY/d4fMeMQo938qbeH/qtMAiT1r3KJuj8uXlRbun7p4pQr9LiVT
+         vNZyVeuho/9plnfxr3qNH2X3mvtxi4refrlapnvKUdbPomMDD6DGrXoo8f0weuWqnc3N
+         sIjw==
+X-Forwarded-Encrypted: i=1; AL+hErGRhJVTKhkIONf37IeYO9Zbab4Ubpp4PmsyMhmM8Bc6Tj8Zax8ZtLDOSa0p9nOnnUP6GVGMBbr1i5aX4+8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+d6/VupLg1f0woKS28syslUU1fqdUk97DSpggOQBn8vkPfGgaV
+	3v23O4z3z8jUzzSvx/hw/uNnCwdgqByslk8Jzg2xKBuxvuKfg47YSWPh
+X-Gm-Gg: AZFdTZcKdVuUmrH1po5veHEH2lNjIKjG3bVgAA+IiqVc6gofDSZgh8C1FV1Au9fWntJ
+	xv/RqzkmnBndrWSFFqjay+VEGWiMV2zy1OzwcRWVduSQ3ZXSmuXyXIeg+BwWohZ3GrTUxagfNH7
+	RH0vEmY8bzPVpKQnlNlNEXiqp5bwfqgqrR7YTK27/S3Re5brjTT4BUkLplabBBJT+Wa95OcXwEh
+	6oFOlSCSvqtEymiKWARXMlq4mem+hiFYDlKO8v1AnuFtKgPgLuhd15YlMHJ4I9hMX5XPqITuM08
+	06Ksp6XJqCooHuvwvTQIsMOgXG8aBINJ7H1uUDucl11kcwtEgtB6nSLAxohwyDIW1vwkaSj/Tls
+	Pyb7jFrYSEaPJ+aiqwHUxY/2StakKPQNsfDYzKqkOaBlUZC82H/NjcgigVdP3gVa+a583gAozmU
+	vkuqcFX0aTHRmDwmaEadehyjA0u80Z5gVrIfT5jr0GGTQeSjklAshkizDyDarqqtAp3Pycs0UeO
+	ClMLRf5HNVk3GIfzsl9ftyweM6qDvEe3Zqtj0eZqlBkFHZqFjKcV8+Nwvss1jiqujZOMjw3twPR
+	LgAkLiWi4eGZKJlyVwGn1Q2w0g2mi6Yq7hW1fHPuP8GlKO9/MWBAnw==
+X-Received: by 2002:a05:7300:d0a1:b0:387:490c:a366 with SMTP id 5a478bee46e88-387521e4fedmr5455647eec.41.1796482447315;
+        Sat, 05 Dec 2026 06:54:07 -0800 (PST)
+Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm20256292eec.12.2026.12.05.06.54.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 06:54:06 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Clemens Ladisch <clemens@ladisch.de>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: firewire-lib: clear protocol pointer in amdtp_stream_destroy()
+Date: Sat,  5 Dec 2026 22:53:51 +0800
+Message-ID: <20261205145351.1712358-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,81 +96,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] Bluetooth: hci_qca: add WCN7861
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
- Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- linux-bluetooth@vger.kernel.org
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261205050048.2994538-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261205050048.2994538-3-xiaqinghuan@mail.ustc.edu.cn>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261205050048.2994538-3-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 05/12/2026 06:00, Qianhui Xu wrote:
-> WCN7861 is a UART-attached controller that uses the same setup and
-> firmware download sequence as the WCN7850.  It ships its own firmware
-> images and PMU rails, so boards describe it with a dedicated compatible;
-> without a match entry the serdev driver never probes and the controller
-> stays unconfigured.
-> 
-> Reuse qca_soc_data_wcn7850 for it.  The firmware files are taken from the
-> firmware-name property in the device tree, which boards already provide,
-> so no new soc_type is required here.
+amdtp_stream_destroy() guards against destroying an uninitialized or
+already-destroyed stream by checking if s->protocol is NULL, then frees
+s->protocol via kfree() without resetting s->protocol to NULL.
 
-v1 was sent three hours before. I think you just keep ignoring our
-feedback - you were told multiple times you send too many versions the
-same day.
+All ALSA FireWire drivers using snd_*_stream_init_duplex() (bebob, dice,
+digi00x, fireface, fireworks, motu, oxfw, and tascam) register
+card->private_free (which invokes snd_*_stream_destroy_duplex() ->
+amdtp_stream_destroy()) before calling snd_*_stream_init_duplex(). When
+snd_*_stream_init_duplex() fails after initializing at least one stream
+(for example, when snd_efw_command_set_tx_mode() fails after tx_stream
+and rx_stream have been initialized in snd_efw_stream_init_duplex(), or
+on any mid-duplex stream or domain initialization error),
+snd_*_stream_init_duplex() calls amdtp_stream_destroy() internally and
+leaves s->protocol dangling. The driver's probe error path then calls
+snd_card_free(), invoking amdtp_stream_destroy() a second time on the
+already-freed pointer:
 
-Best regards,
-Krzysztof
+  BUG: KASAN: double-free in amdtp_stream_destroy
+  Call Trace:
+   kfree
+   amdtp_stream_destroy
+   snd_efw_stream_destroy_duplex
+   release_card_device
+   snd_card_free
+
+Clear s->protocol to NULL after kfree(s->protocol) in
+amdtp_stream_destroy() so a second call returns early at the NULL check,
+avoiding both the double kfree() and destroying s->mutex twice.
+
+Fixes: 44c376b9596c ("ALSA: firewire-lib: suppress kernel warnings when releasing uninitialized stream data")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Compiled sound/firewire/amdtp-stream.o with W=1 on x86_64 (0 warnings,
+0 errors) and verified on v7.4-rc5 in an x86_64 KASAN QEMU guest by
+triggering snd_efw_stream_init_duplex() failure followed by
+snd_card_free(): before this fix, KASAN reports a double-free in
+amdtp_stream_destroy(); after this fix, 10/10 iterations unwind cleanly
+with 0 KASAN, BUG, or WARNING diagnostics.
+
+ sound/firewire/amdtp-stream.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/sound/firewire/amdtp-stream.c b/sound/firewire/amdtp-stream.c
+index 8e70da850..fd6d070cf 100644
+--- a/sound/firewire/amdtp-stream.c
++++ b/sound/firewire/amdtp-stream.c
+@@ -131,6 +131,7 @@ void amdtp_stream_destroy(struct amdtp_stream *s)
+ 
+ 	WARN_ON(amdtp_stream_running(s));
+ 	kfree(s->protocol);
++	s->protocol = NULL;
+ 	mutex_destroy(&s->mutex);
+ }
+ EXPORT_SYMBOL(amdtp_stream_destroy);
+-- 
+2.53.0
