@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796477620;
-	b=PY+o1uWqbRulS2s7zGQqTyUBEa7jDCc+UEgCHn9TIvhvWUa43l1aOC2RnVhkUgDJMJtX
-	 +4Fkj1huUc2phrRszs97kV4owyRs7J7wg+NBmfqu+IOU4A46jzfWTG7MUF7sSxPHmsgIy
-	 BJg95xnTo5t87A3trBKbRL9Kb6jRfrOxzt10e5a7gUmK2A/ZOpG7V7O0MP32BY0u1eCdo
-	 WmpOazIZvwu9umALl6zF+sRYc0CCbvH/rebANN2qehS7YAMmcYLWG5UAhSc4UKQLBZDba
-	 LlOJHkPJx5/WKAk1QO1AyZhJus87QeBDaS6hfTiLThJastx60GEr8OPHyExqBkHyE9w==
+	t=1796477617;
+	b=nAgMW1pIC/6Kdg+4NtGveOrb4RcD0FlRqH5TjSL55oyhVsGqsVGNUPgUMHMsrXOPJlI6
+	 FiGUna7zjd6VwbD1RCEWjCpdULF6B62mmHgixw9x6zWLbA7raiVBzE1UxJgfk9liB293P
+	 F2hr9I35e2dec8wvtl8YL/4FaWQ6mLGtsANhOp/9172VGfVXSmDEUKr/n1CoAq5Gh06I0
+	 zyI3uP5d+7ij7El6izbJNT2dAYPTO5e6tdK6E5HPG6Jr5jMrUr+khgajs7BZmVs50kVZb
+	 MazZzARKcYfkHbeH8AncI/Xoy0xHIuOjlgbNvPOXO3YVhlVB1SbCKmiM/ABoqr9cpbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796477620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477617;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PC+fyr8iCcWeZcWOXZ3qsaJdGBZUuNebKrFQ7VTOP54=;
-	b=CiAiwS5easwrBi35JNppCWOfoMhDbXNT+WsU4YrXll3fjN4GngqmkJYO7BKM85MBGFm9
-	 DvQ2AAO+BxLCSkQ80/ErSSqK0cVtLSNthqgj7IHUPK4dzk4L1RDnTXn8cdE6VGgcyRVb/
-	 KbMni7iJ3a9qm2qpHQ54rpEDAsX9ItDQ+0t+d0aPmjnBVO2uIfXPTodTYBIsX7C9XM82e
-	 ukLGbaui2iae6iKvkCxEUIIFujcKl5dIaMYJGe/TgQwYGj5cu2PGR3AAJbSUBlNrZXoN6
-	 FPZxqRNLNIb4hn+RonSDTkm8xscw1WrsnVas2Q4KFv9ignoEM+W+VECzOcpG0tCXNng==
+	bh=6UK/bLehVJyjBDOZQXiRb6oS+9+ZQfMo076hg6Ig8rA=;
+	b=bGT3BrzLsUTAIXfayvLH9b2ZRIRx5UBwjE1xRcXVoDzYs5JpTZ0itjklkRNX1JS3KaBo
+	 rvXtFiP9jmjHNfKWSdNPh5RKktlOjafAAGnnKyC9/RjeivxTlFupWVKSO6BhXXn6X6MG3
+	 V2/qxrrol+T90U7UtG/mYrD+ecpw+pvOZyw8u3v9alSJx75dl363mh2DQuI2Xjyablo+f
+	 6eqCu79+qhg/pKZthlhrAWJtYn8z7miYAfqRPbxwaIPpW68FG9Knhl78EdkfAcwYzX94M
+	 +Y9U/ixGMa5MIUBFrY2i0Z3UA9FAwrTuYJD/PXVdrvBVFYszk68slkkh5a1mo1x4Klw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
 	arc=none smtp.remote-ip=193.175.24.41
 Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25036606A6BE;
-	Sat,  5 Dec 2026 13:33:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25036606A6BE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF112606A332;
+	Sat,  5 Dec 2026 13:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF112606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id C3684100493; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
+	id B3C98100458; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 70C45C0C81; Sat,  5 Dec 2026 14:31:15 +0100 (CET)
-Date: Sat, 5 Dec 2026 14:31:15 +0100
+	id 77AF0C0193; Sat,  5 Dec 2026 14:27:46 +0100 (CET)
+Date: Sat, 5 Dec 2026 14:27:46 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 To: Imre Kaloz <kaloz@kernel.org>
 Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH v2 08/53] MIPS: SGI-IP27: add
- REMOTE_HUB_PI_S()/REMOTE_HUB_PI_L()
-Message-ID: <axQSI6Zr1hJOhqXm@alpha.franken.de>
+Subject: Re: [PATCH v2 13/53] MIPS: SGI-IP27: add the Bedrock hub register
+ windows
+Message-ID: <axQRUmXg5T-dloVi@alpha.franken.de>
 References: <cover.1791890466.git.kaloz@kernel.org>
- <387a07b160b11e5f449d4d588a58efcfe96d9830.1791890466.git.kaloz@kernel.org>
+ <b7cfc6e2171c2fdbda2b37fb2b9d3816c297b42c.1791890466.git.kaloz@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,55 +54,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <387a07b160b11e5f449d4d588a58efcfe96d9830.1791890466.git.kaloz@kernel.org>
+In-Reply-To: <b7cfc6e2171c2fdbda2b37fb2b9d3816c297b42c.1791890466.git.kaloz@kernel.org>
 
-On Tue, Oct 13, 2026 at 03:16:28PM +0200, Imre Kaloz wrote:
-> Some hub generations split each hub's PI registers across two
-> subnode blocks instead of one, so a remote access needs a subnode
-> selector on top of REMOTE_HUB_ADDR()'s node selector. Passing
-> subnode 0 reduces the new form to plain REMOTE_HUB_L()/REMOTE_HUB_S().
+On Tue, Oct 13, 2026 at 03:16:33PM +0200, Imre Kaloz wrote:
+> Bedrock places its hub register blocks at different offsets than Hub
+> does. Add a header for them and include it next to the Hub one, since
+> one kernel has to reach either generation's blocks.
 > 
 > Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
->  arch/mips/include/asm/sn/addrs.h | 21 +++++++++++++++++++++
->  1 file changed, 21 insertions(+)
+>  arch/mips/include/asm/sn/agent.h   |  3 +--
+>  arch/mips/include/asm/sn/sn1/hub.h | 15 +++++++++++++++
+>  2 files changed, 16 insertions(+), 2 deletions(-)
+>  create mode 100644 arch/mips/include/asm/sn/sn1/hub.h
 > 
-> diff --git a/arch/mips/include/asm/sn/addrs.h b/arch/mips/include/asm/sn/addrs.h
-> index 7c675fecbf9a..d5c7cfea7761 100644
-> --- a/arch/mips/include/asm/sn/addrs.h
-> +++ b/arch/mips/include/asm/sn/addrs.h
-> @@ -267,6 +267,27 @@
+> diff --git a/arch/mips/include/asm/sn/agent.h b/arch/mips/include/asm/sn/agent.h
+> index 7e9b3271737a..8873eb34e31b 100644
+> --- a/arch/mips/include/asm/sn/agent.h
+> +++ b/arch/mips/include/asm/sn/agent.h
+> @@ -16,9 +16,8 @@
 >  
->  #endif /* !__ASSEMBLER__ */
+>  #if defined(CONFIG_SGI_IP27)
+>  #include <asm/sn/sn0/hub.h>
+> -#elif defined(CONFIG_SGI_IP35)
+>  #include <asm/sn/sn1/hub.h>
+> -#endif	/* !CONFIG_SGI_IP27 && !CONFIG_SGI_IP35 */
+> +#endif /* CONFIG_SGI_IP27 */
 >  
-> +/*
-> + * Some hub generations split each hub's PI registers across two subnode
-> + * blocks HUBPI_OFFSET apart; REMOTE_HUB_ADDR() always targets subnode 0.
-> + */
-> +#define HUBPI_OFFSET		0x00200000
-> +
-> +#define REMOTE_HUB_PI_ADDR(_n, _sn, _x) \
-> +	(REMOTE_HUB_ADDR((_n), (_x)) + ((_sn) ? HUBPI_OFFSET : 0))
-> +
-> +#ifndef __ASSEMBLER__
-> +
-> +#define REMOTE_HUB_PI_PTR(_n, _sn, _x)	\
-> +	((u64 *)REMOTE_HUB_PI_ADDR((_n), (_sn), (_x)))
-> +
-> +#define REMOTE_HUB_PI_L(_n, _sn, _r)		\
-> +	__raw_readq(REMOTE_HUB_PI_PTR((_n), (_sn), (_r)))
-> +#define REMOTE_HUB_PI_S(_n, _sn, _r, _d)	\
-> +	__raw_writeq((_d), REMOTE_HUB_PI_PTR((_n), (_sn), (_r)))
-> +
-> +#endif /* !__ASSEMBLER__ */
-> +
 >  /*
->   * Software structure locations -- permanently fixed
->   *    See diagram in kldir.h
-> -- 
-> 2.47.3
+>   * NIC register macros
+> diff --git a/arch/mips/include/asm/sn/sn1/hub.h b/arch/mips/include/asm/sn/sn1/hub.h
+> new file mode 100644
+> index 000000000000..db41bcb3d34a
+> --- /dev/null
+> +++ b/arch/mips/include/asm/sn/sn1/hub.h
+> @@ -0,0 +1,15 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/*
+> + * SN1 (Bedrock) hub register windows.
+> + *
+> + * Copyright (C) 2026 Imre Kaloz <kaloz@kernel.org>
+> + */
+> +#ifndef _ASM_SN_SN1_HUB_H
+> +#define _ASM_SN_SN1_HUB_H
+> +
+> +#define HUBLBBASE_IP35		0x00600000
+> +#define HUBNIBASE_IP35		0x00680000
+> +#define HUBXBBASE_IP35		0x00700000
+> +#define HUBMDBASE_IP35		0x00780000
+> +
+> +#endif /* _ASM_SN_SN1_HUB_H */
 
-applied to mips-next
+why not the name file bedrock.h ? 
 
 Thomas.
 
