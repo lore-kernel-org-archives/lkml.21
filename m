@@ -1,99 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796468474;
-	b=MkHbZrXF5mAY8Yu18ltSdbRGQJMWDBG4QV7MYDh4chETGxJ3VpaqrdqtFFdpaP4qoyle
-	 6RRyI/3Nv9IjHpU4IvtSxe+lU5MMjHJdy7cm2LvgHgCKZ/dwxGrKmt727c6P1w+znUpnv
-	 gHeKYXRNpLde4q5UU41/UifUYE3do9u/6KgD8Mqapr0PKTwQLb4FCDacAQzQb5AsqOvAr
-	 c3m4GIfjehvgBPimHVQiiAJdSrMZmJjeCkBXh9RnixKfynFDWm1XiYE9LncMQ+RwSoYCs
-	 KSwpndbHl1pjoMzjBNTZl6HJGYQkODukJydUFa1+3+EICksKhFzzkbTd7cj5bieqKDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468474;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=L71wMf+t1g/ab8VOK9xB2qDz53qK0xyv5lcdB51QFM4=;
-	b=b1I/oBOFAn/xBOBlTaOeQztmt12/BgGHoCdwn4uY9qrf6I77CU956tIP9NgBHXUywfeN
-	 qHHiL0xNDN2cB0imvWg+lcLHBPHnjGmDwSOClnwIBHOPE6K+VYMQefjOBMLVVAZLTPstY
-	 QFzb8NWqoTH8d8PP9qhNO/URgiRDIaOslFJ/CjaRdKuYPmUgW4haJSoh3uLYBQDOMbZUh
-	 wRUlDrlNtz0qdzPf/AAzufsqRvqGKMGDmXiVM/KmiHiZrKVZ0dkDQosBZhtAFcGJix5WL
-	 3DNq6mOqEyOS56MZzzhcIXDvrAjD7P4Tnh7rWLqAX5vbhfwy/SB5oUFzYG/ddLb5CLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q75RrTxL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796468561;
+	b=xZcLpMv+NPV1bokLKFlpBhk0xkezh2jXU3sprvyzHfgAUEpBeGvA3P/6W1Yghaj/ktJH
+	 wFiwI0LVtKplal4y8LGNaK5gUxOOq98fxpK1VL0fB38X/L6SBNQh03uDt5GZ0zU0Pg8cq
+	 OYbHzwVc+5HOYlx9VjALxgCM2WLhYD0XADOhhpz6fU8SnP/OyPa3tiWTWeq4JVBjDKad/
+	 JPZ6DlCd4sNFLkwQs0DHfgt3UAqpMpsABvGGtSgtNDmKLT6JVH/uszIc0z8RV+5oDbkiY
+	 WH/WuQzLNav/ZO2eqrqCb6ZCvn3NKe6a+YhX02Ro0hQD4VEshoV5RGKB0zCKVVRzkGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468561;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=l+qwoDrAr4PWvzbaGESa1yo1XmUYjhs9zGRHzAiIyzQ=;
+	b=1pZawtoK9lwQYN3qGvn0n6UBZ6lFyjwd12SAuM6haqDZAwm5xZhovjXSmU/d0sGu0iAU
+	 PIUuzoyySreMKWubPpQc/fHM3YNPZDw1okCLAj3mxq1pkDz6WeaYDlbytCInubcygPtLS
+	 nwZdBkfBfoPM9m78ZT4Br0xXWtX/y68NRgq7cNg3nuSkhC9yR6feORg+WEvLnFCrx6yhi
+	 RMonA1I36nzwAZ1lD8zEtkWGSggh/VE9+jaoJvEpkjZj9FOytjjt17wrPZaMfgRfsU/pr
+	 K/39re+zyuuAfq46Te97n+391Cs9y8CsTS61rxxfWp2ikwBXxf3DYBdC0P9AMAoRKJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QsePV5vg;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439E2606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 11:01:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 439E2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4B26606A322;
+	Sat,  5 Dec 2026 11:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4B26606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q75RrTxL
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5df1f13so1860631c88.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 03:01:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796468473; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WMYvYFgCC8EqIwCKCCsNYZMrlzu4rsnR1zp3oN/ekr1DjYMkHqO1eLa/CQ5YDndWax
-         w/BQQSegP1DiG/X0cAneKZ7gECymQciw14Ls0F1LsUKspHqIXuSQ9kLcDpxr6W65rG0U
-         zxWW5/pxkgYnu0vf4oimERjBgfW9fdFJtxSkzRrN8nR5+67cXDeb+fePve/XKQHCbcFr
-         4r67/CVJUgJk1Kn1VrFQuxbyrFW7x0/Atc7ijZ9qu6eNgCzgMBuXjtGkl7UMH0lL/DXC
-         PkmS+Ouvy3FtqHegJYyOil5aztj+XsQfpU6M+by62gHrYiTrCszJMHtBYuFUMSAeUn5r
-         I9/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=L71wMf+t1g/ab8VOK9xB2qDz53qK0xyv5lcdB51QFM4=;
-        fh=Q68E1hrCELbZ6Duqx3xangVd4QfhHFO13bCnNhsAoPc=;
-        b=j6c5UjW0FAjUsgx6GoQW5yqfKc5hJDghA6HrCWo3ye6M4jTlhlVlvYKgAqQdpqAtsv
-         1z5fiygh0JLMF0H4/n1WLlg+Rl6sYxcg5wsjbevX2BMfjfBLf9Tzieofc0xAHmh4Z7rj
-         GdZscJ5n0yVqhgHzHG6/R7un2jTb6k+nUYAXERahzWt60bJymMK15+TD4nx4+uIdv8e0
-         k57zGjYssR7en7mGeJwmHVc/xpbYTZnR5eerGbn6c9iZfDKk0hcMciodTK7U1Jzk/ws3
-         +4tC546hQ9TQysM3tqqdWvYo3Y2Xq9Shz0ZHu8HUqYxgpwLQJhoVlqQX/Yj/nh7yT2QY
-         1/Rg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796468473; x=1797073273; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L71wMf+t1g/ab8VOK9xB2qDz53qK0xyv5lcdB51QFM4=;
-        b=Q75RrTxLFQbKx8Pwreq6nPqNFgMtru/9S1Bp+Bw6nK6lt+ZXXSbkeNzoEHmapj3WvK
-         wfjUplqLOSVjwXqAIFMp5gXwYhWwH+bs/ax+TJZL2bx0VHkTNtUY2nQzfV4jN7JEjOuR
-         x4LMU7sNyv9tTNmoLHKCO1DWeeL+P2/gD8/prBkf7LSMlcb9OiwaMeFdIUHKCzgEkZOK
-         ZzCX/s86M1HTulAGD/K4gBGEQJaWb+Zl5GeawXMW1fxiogmDgNvntYKq3twJkb0Bq+iq
-         AFWDsFf8uN8aiMX7T8QVna2OeI1krd8BFJ6yW/9dHOEnj2xbL0d2WtVMuNsbjv2KiEzD
-         o7Gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796468473; x=1797073273;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=L71wMf+t1g/ab8VOK9xB2qDz53qK0xyv5lcdB51QFM4=;
-        b=JeqO+M0DSQlwRzXSh8LuDni9IoL2Oqz7RYKk9KD52Q3ycrm0f2Ac6ANQ4DIj6QS4QZ
-         ncnN9X0s+s9GgKC+I5yeY+/Bu4uY/4whX8pKXhe9KKbnhs4d2ig1vWaAMBfk7Z05GK4K
-         3Dp7kT62P6aSGu8gVGsmp3fLg9ODrKD6NAwQSLGlrVl45sKgTi5DQuPuGWDy21BXYYZL
-         haSJopLBORYDx6ww+RlNS0mBVkKTsQxJJZjMhFRwQFGmwpBjxzXCPst2YvyjAHZS1a4b
-         xKbSrhEfwsOnonJ6LkXGFu4LcSrBkQ52IEAM4/QqBJ6iQJWHAM8+/kCAfbl6YSuEGZVS
-         ZcIg==
-X-Forwarded-Encrypted: i=1; AL+hErHNbXThBUsqag7PAfy9euX/84TuAyCpytTS+pB2+o60ArFoIZPOahBq6G6PXiPxlxi8Ur246mKgTxlVan0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8+zCxuclW8Dlf189I4SpznUXID/H8wm534TPqMVbai28KfKqs1
-	xrSgORTKSj8erdXQ1UnUDCPgxLoc9/7OyFFEYMTz+7qCTb0+ah2X3mXNAecQqr50+PBFHk77zhA
-	tP+ReO/OBl6zM6gyectjIyqYM5rGN0YySSRelCgr5
-X-Gm-Gg: AZFdTZfY4PmxmkufaWoAduGIqWjf+5R8avVp+GWgaWCbc7kC3gXuLvY8Aw2A02gCX20
-	L+cf1q+RdQyhd/YRy0e6Nkvbv7jfIAlL/TFltpOYL/J9LiYFtiMZ3uKzInZG7TCPVG9d0G7lXLt
-	YsU+h6/H52/SJEip2WmisNqY7DCsLuCdVYMtHBSm6mxSDlOGDmHTP17Wb2B8Q5WIuihO9APGNZh
-	6c6euZKjAntmZoMeFwxePRMalBaFRGr+kQLuaN2/fGky/X1Ra9433ucdoLRF8hiAY1cJjtY0X+e
-	Wi0FxvvAz925ByFY9ZvmH5W9wdyFg3SVWjz8hUV2XQKPTCbcmQouF0+y3SqPMNGJoA0jvLPFF+A
-	u5BYoWTNno/KIjGXJc6bUMDRFuk5oUFqX3bNDUsZNSTg6gJB1eKrCE98p4lihRUYXvXzp
-X-Received: by 2002:a05:701b:2203:b0:1b3:a89c:c456 with SMTP id
- a92af1059eb24-1b5d7105494mr4143806c88.6.1796468472373; Sat, 05 Dec 2026
- 03:01:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QsePV5vg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796468561; x=1828004561;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=5d+veNBM4j7gAuk01erjFm1X1Qy2ImXFs6rZKrNGFYM=;
+  b=QsePV5vggthX+riFE95vBjsmC/r7AjJd2u8zZRXm7OZL6ArrxbldqYMJ
+   Cw3FTbZIbLcyfXam8X7sWwyiL1Hp4lGEMXu2ecU0j7cWtcqARgKF3yXJ4
+   2waP/HJLCiF2gIoleTiR2yfzbhsjhfqqbsdHSGwccXF4Y3/pnn0FP57Zi
+   QQhvr+RQbfrialWAT5LDkyNgeRfa2YA5fsX6Pd589vV6Bhu2nhnVafvlp
+   9GNx9yu4hXXk8Xh4ydj9TFxqOMGaXB3eCW6Kur4d78kAv14qaumRVBg8j
+   9zFZmr1pcPIsbNJTn+AmatJJRaMajVgOM3dQlGWkkBlEsjf0tMv+wKtV/
+   g==;
+X-CSE-ConnectionGUID: x+hUO/6OSzSSiPaGQgQFhg==
+X-CSE-MsgGUID: C3fDkxPLQwSEPWgDL49DSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="27176"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="27176"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:02:40 -0800
+X-CSE-ConnectionGUID: NHsnRNZ0T8qCPd8O9W5mUQ==
+X-CSE-MsgGUID: c6H9OQwPTh6CC2tT+DCT/Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5750548"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:02:37 -0800
+Date: Sat, 5 Dec 2026 13:02:34 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>,
+	linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Michal Simek <michal.simek@amd.com>,
+	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+	linux-kernel@vger.kernel.org, git@amd.com, amitrkcian2002@gmail.com
+Subject: Re: [PATCH v2 0/3] iio: adc: versal-sysmon: Fix interrupt teardown
+ and hysteresis, update maintainers
+Message-ID: <axPvSvSnpEBBfPyr@ashevche-desk.local>
+References: <20261130101937.1022383-1-amit.kumar-mahapatra@amd.com>
+ <20261205010519.3ebe3627@jic23-hlaptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,30 +86,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123104616.226112-1-elver@google.com> <4f7c329e-d722-427e-8279-14c55fce7d71@acm.org>
- <CANpmjNP5DqQwUuO5jKOK=KM9njyBNnY5xHbL--QF=r3ZjfRELA@mail.gmail.com> <e19b049b-330b-4cc0-ae9d-1936a44a6979@acm.org>
-In-Reply-To: <e19b049b-330b-4cc0-ae9d-1936a44a6979@acm.org>
-From: Marco Elver <elver@google.com>
-Date: Sat, 5 Dec 2026 12:00:35 +0100
-X-Gm-Features: Aa3M54rSob05nu16ngWrbP_B5b8pYF1SBqI_FRlQusTW6ZZpSyTwuOrWFypHmIk
-Message-ID: <CANpmjNO1-BZMZyUb9w4GmAD6YJ3naqk6wL93ja2NW=bH5LTYMg@mail.gmail.com>
-Subject: Re: [PATCH v3] coccinelle: locks: Add must_hold.cocci
-To: Bart Van Assche <bvanassche@acm.org>, Julia Lawall <julia.lawall@inria.fr>
-Cc: Nicolas Palix <nicolas.palix@imag.fr>, linux-kernel@vger.kernel.org, cocci@inria.fr, 
-	kasan-dev@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205010519.3ebe3627@jic23-hlaptop>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, 23 Nov 2026 at 18:08, Bart Van Assche <bvanassche@acm.org> wrote:
-[...]
-> Reviewed-by: Bart Van Assche <bvanassche@acm.org>
->
-> > Aside, do coccinelle scripts go through a specific tree?
-> > Otherwise, I might just take it through the -kcsan tree.
->
-> I assume the above question is for Julia?
+On Sat, Dec 05, 2026 at 01:05:32AM +0000, Jonathan Cameron wrote:
+> On Mon, 30 Nov 2026 15:49:34 +0530
+> Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com> wrote:
+> 
+> > This patch series:
+> > - Fixes a race between the interrupt teardown and the interrupt handler
+> > - Validates the temperature hysteresis written by userspace and read
+> >   from hardware at probe
+> > - Updates the Versal SysMon maintainers: removes Salih Erim, who is no
+> >   longer with AMD, and adds myself
+> 
+> The fixes branch of iio is more or less closed given where we are the
+> cycle and approaching holiday season.
+> 
+> As such I've queued this on testing branch of iio.git for the next
+> merge windows + marked for stable so it gets backported after that.
 
-Unless there are objections, I will carry this patch through the
--kcsan tree for the next merge window.
+A bit of offtopic here, but for a couple of weeks I see no changes in Linux
+Next with regard to IIO subsystem. Have you forgotten to push the respective
+branch(es)?
 
-Thanks,
--- Marco
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
