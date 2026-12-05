@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796440684;
-	b=4ryCIPs5NwXST0bfZW5ExGS5fHNQodyciiclphUUJ92g95lCq3yLl16ny0Z0WSwNkrz0
-	 ZKwpLo+xp1zFPLn1lZculnm+jPgu+FnEHMIDB4ytWsqmx20WwfShSzdVqFsmQEP43oMXt
-	 rWcuOcVDjsspJtXNjsrTNWzuS56CfPek/mniEB7zsn7AuojOc4wYoiaATHgmygQI4ZnmM
-	 Y91+RRkqEBjYhpCPUqDksv31lvmAmynSKOU1CrFmaYvf22DAYqt33e34a2KdN7Cx7Fhiw
-	 zsvFAhYhdEttJJC2iQKC1RASvTKP1gmtgl3T3jFkHRxIgcDjDgnhWk9uPjY0zMCrYrA==
+	t=1796440793;
+	b=MtRmkJb7uUY/HpWpeTH+pwqr4JX4B7anhsk4FhwBwIr5dYQ2307SUTc4VQ4baXMhY8As
+	 tJjPVRF01umYNYmfJjqmb5r530hX+MekRJ/SnHdqHzxLo4MA4dg+LfULMDjUKJCZdRMjS
+	 T6qygpsIV46Y86Q0sj6id6J2Xyp5JR1wrAxYXHSlVwxzO6lUyCBb/SqGjaBVw0ScXKB2F
+	 zkSLgoYyn/DgvTcMQQOE4hONtnHnUlqLi+jCINeG+Hg2ieIxhlMz7QPSW+W9ysmclG4Lw
+	 VSKz8i8Z8PR3h2i8aBQusgoDoIF7ldJb7AeDAyPviFhF08+jXHmTUlYbxE0keu+8HaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796440793;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=DVnFGxm6R2WzPQf2fMHAM2S63JMvcxSTNKGFILr+QoE=;
-	b=z939Xq+nUV28xq0uDC8xdscfmxD9PCdFt2JQCyuJ3YHqdS8lPm5zYnhvPsi1kc9AP7Nj
-	 /vgLXKJflzDqtavd45ST+32qmYxzxm4HF1XbQSRBx+Y/XHQhws+d6mDTF0+1ogug7CvUm
-	 nKAdszWVS8Aa97RNoNRFWTV5KuiQW9YX0cFyCzWAEpsT6ctK9GfGX3bAOoShrlMKd/PjP
-	 cinTzSRFd15BfgEz1gT1u4Ws6GoEHswYesdo4zUUodNFb6QHiTpqNitatrRIWOID6gY84
-	 jeWmY/JOqM0Ku/z7wj0mpAu3D9wVTGH4EmCFgfnlyLRT7f6QjWvQg17ul3CMxAZzpNg==
+	bh=BFXHaACZvDny4sIF8A9bemm08upkbzUMhwzaTISR0z4=;
+	b=Cw+xxxlDH8S/WkHuXcvILxtn0lZ1CR7kwpLH1Ya5QIe1a+LnURUoWHhoyjIGGfdi7SE6
+	 NHjj9HmlqZC3S1E+AbbnOsXg2ggCdrxf/ADeXAp3JWaFgvuaZUGZ35zP0mMY/niH3haI+
+	 wtHcWyOeaHngMIe8CciT3tFSpei6EHG9T+UWIVvfmCOtpGZsLKv+mHVbiv6OkRVhbjAUy
+	 /X4vQjlpeQ70cbgn4NtywPeXdXGGmRBaLLcPTnjHwygu3IoQBl/u7CUTJw+ZSvIY4FFCo
+	 Xoj8+KVd1ohIq3X1T/xpJOJTupt8ZEgyuwKwI6p6tmHxynM46hso8b0W4KWL+ajVJ+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArL7why7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeZQTguF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB852606A322;
-	Sat,  5 Dec 2026 03:18:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB6B606A322;
+	Sat,  5 Dec 2026 03:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArL7why7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C32251F00936;
-	Sat,  5 Dec 2026 03:18:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeZQTguF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAE291F0092B;
+	Sat,  5 Dec 2026 03:19:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796440683;
-	bh=DVnFGxm6R2WzPQf2fMHAM2S63JMvcxSTNKGFILr+QoE=;
+	s=k20260515; t=1796440793;
+	bh=BFXHaACZvDny4sIF8A9bemm08upkbzUMhwzaTISR0z4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ArL7why744SLU3arCsbf9SseIWi5AHtqoZRVyd1lDyl//S9LOrsHO6/+HF32w98Ce
-	 PJnPrupyhUPosgHgXeMrDSnAKiYe7CjNpUudt0zNNqbzEfPRmpwKKD5a6xoYxIWyhG
-	 obHF5+Ie+L2Q2400tYkh267/id9yb2lP2f33F9jfTBaN1in5ubpRrYJfnnSuiNzTf4
-	 9Jm1MHednhY5WU8F6XtpK1Na1gMLJiZEftd2eHjsyDp6vo+USK25i7pfA3xovH7k/y
-	 VaNZMrwqCuGfgAWZRVIoA2jY+shTFXuG4oudvf7JQQ5/pTzzyjLZpNQKDZKfid2l9R
-	 C1dCwkpw4IWDw==
-Message-ID: <c5c7b9f4-6aab-4216-acc5-b25bb6ef3ceb@kernel.org>
-Date: Sat, 5 Dec 2026 04:17:57 +0100
+	b=EeZQTguF7icbWx4KYpSTtBxaX3Xo8VQSzUGpo2JyWPUSQprAHjRcJnjdOCJH1lgTY
+	 HhGXN3ebazF2/Waqx19yCCN3YXmBWI0s1x6rtshiutuYOGzgkBOQiTmclf17g3sWVu
+	 UXiz4mdXxap/jRh47w9FPSf02yAVCJ4H6zYBf7D4DGqf8D1wT8CHuzaKryWnRdl6K+
+	 mNiAw9vtdhtj84IFOiIdURCyPxrgDququZLAJeoZZ4YRq244/ZyJtb2lqhDG+jXVE6
+	 tVZROFBpvoDS6y+T+NPfO8WsOpP0cYmghlmBCw8rAUS1wD+9H+3f5m8ukj5MWxkYur
+	 tFyOu1L4yZbOg==
+Message-ID: <455ce07b-e640-4b2b-a4ae-8701801d1148@kernel.org>
+Date: Sat, 5 Dec 2026 04:19:48 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,16 +52,14 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: defconfig: Build the Qualcomm CPUCP mailbox driver
- in
-To: Jesse Casco <jesse.casco@gmail.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261204173950.21188-1-jesse.casco@gmail.com>
+Subject: Re: [PATCH v5 4/5] arm64: defconfig: enable NVMEM_LAYOUT_QCOM_ETH_MAC
+To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
+ Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
+ <20261204-nvmem-byte-mask-for-split-macaddr-v5-4-13c12a99383f@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -107,34 +105,17 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261204173950.21188-1-jesse.casco@gmail.com>
+In-Reply-To: <20261204-nvmem-byte-mask-for-split-macaddr-v5-4-13c12a99383f@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 04/12/2026 18:39, Jesse Casco wrote:
-> On the ASUS Zenbook A16 (UX3607OA), scmi-cpufreq and scmi-perf-domain
-> time out when QCOM_CPUCP_MBOX=m. The first SCMI Performance request is
-> then sent after PSCI cpuidle has started, and no Performance reply
-> raises a completion interrupt after that. BASE replies still interrupt,
-> and cpuidle.off=1 avoids the failure.
-> 
-> Built in, the first request goes out before cpuidle starts and cpufreq
-> works with cpuidle enabled. Build the driver in to work around this
-> timing dependency.
-> 
-> Link: https://lore.kernel.org/all/20261110200511.71673-1-jesse.casco@gmail.com/
-> Signed-off-by: Jesse Casco <jesse.casco@gmail.com>
-> ---
-> Boot-tested only on the Zenbook A16 (7.4-rc1 based). Build-tested arm64
-> defconfig on qcom/for-next, where .config differs only in this symbol.
-> 
->  arch/arm64/configs/defconfig | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+On 04/12/2026 07:22, Hongmei Xu wrote:
+> Enable the Qualcomm eFuse Ethernet MAC address NVMEM layout driver for
+> arm64 builds.
 > 
 
-defconfig does not fix the issue, because any user or any distro will
-set it to module and experience the same. The drivers should be simply
-fixed or made non-modules.
+Why?
+
 
 Best regards,
 Krzysztof
