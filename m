@@ -1,56 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796513668;
-	b=w+S4UxDwadAA+fGZlVQIhq9jvLFc7duBYQYAuOpm0ykLHhFwrQis1IrTKg6RLeaa8px6
-	 1ki8O6yqnPfU4F4kbutFjd2HJ9z7NfkLBmh22wuAnnAEyPRh/iV8d2/8hYvU7688ndxcz
-	 e439hsDbsDyD4Gu0Q3I7AoMAXCIJI1dbJBDioL9xdxfHo7uOteOROWTzsxfRJH+x1pBEG
-	 KIFFfgU7EfxNVZUv3Rb8WNRJTGaN/n3AnJqtHB8NVnrQrWbKa7/zA/KZ9eu++rHCJwC9h
-	 jGgbJSW3w7Al0ktB8qfzq1CP2l7ltfGdqcaCkGuafc5XCG4esa5nVFhDqon3gOOeDrA==
+	t=1796513699;
+	b=Fr3V5nP/Ie7Gs7jPUQGMNz4KVQe6pkndEqQlTDqW78OKiWvtxA1ec34U5Cjql2xwphFp
+	 a3g0vyrce3d5X7aLtNNUkQmgw+UQutdmB5Gaa7sAOH5ux5qzLGpyo68PoWd3embuEx0OV
+	 t7e5s2J4xPCAlnms7jWs5vtLxScPrbgWWhUTpdSXX+58mopRvI4UmyMxnfVMZQkSM5wmR
+	 dlmRJXKAcafNcJ0C3ezZKENQQq0UgbXFojelEN/CKpvGM7N7s66AOZxCNmANO3vpPVKxX
+	 SEjY6unrLfktrvkDnj1c01v38mPnemK8RLQQRDwkfUEk5uaGjOzmMOzz2jGab/EvISg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796513668;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=APV92AcyFjVitTCe7Kifh3h4WewL53EOiNioL1sjdqk=;
-	b=b7ht5CMfXogO+LMWoakvfEwdWRBqdrU9lB89kSl0oei6LE843Rbb6n04YwLi02Qye88W
-	 71+2d212hq9A1uokRxMYlUTzSvHEPka2Ddd0Kckqw/HDSnFq1B09t9cJAspfIYS3uVRxJ
-	 DecVXnG+Ku8loPlChY662GqXecv5uiuWFtzg4YjnbsD9EsSSbcgoU/kWLuntDjf1K15io
-	 4b5EOSy1xs6D1yHzFl3rCqv2VavlYktg4DKdU2qG/KMnxMHmLf3+kE54NavP8zmydI/nu
-	 YrXW3tNhmk8hfRwTPr4eP1FT3yEKcCmq5UBGRIvhM0bprGBI5BAfEaigylLcFnWjdkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796513699;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:
+	 References:In-Reply-To;
+	bh=6R5Qi7vCgJlk8rBjK6GO5kTHDD4pEW4bt4Jk8VjhVy8=;
+	b=1lKj0bTW3JZ3pHrG6zlssfW6KymBQt3UAr6EDKGzky2wiCB30h+CGfhK+lbwGQG80SVR
+	 uaLCok5JiuhQlmSh6TJLDzVVCKTwz2N2frOgJqTVYIHN/2/LBlYtLIRgf/q8Z7kEoIi+v
+	 6ymXSsCfG54nndfrFhSXDUEpyk6tKEdEF/2LJb79VrWDh2foYBKuBoz1qrqyXwyPuxGBY
+	 zZwY0tI8FVKAYXdNmAORkD1EoHyRz1DrgEUvef9Jf03eKzXTtKfAwhu74UDYyROBIXfuN
+	 sCTEVMvu/riFRdjuuIk6/L2uvjw99UIR+k9uNNaWO/ck64CjZTMzVmf2nSKObTPLMSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHcgrzNJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DWF7M4F+;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A0E606A31F;
-	Sat,  5 Dec 2026 23:34:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6843606A332
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:34:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6843606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHcgrzNJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78C4C1F00936;
-	Sat,  5 Dec 2026 23:34:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796513667;
-	bh=APV92AcyFjVitTCe7Kifh3h4WewL53EOiNioL1sjdqk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=WHcgrzNJXSCFhX23rkWeSh8ngsbH3omIMmNaVFPijCPCbhxN+e3gVM39Zal4ZnUa3
-	 KO1wHm2MXBaA3z1JBwVq7Z22z9drTSQPAaG5wu9aR3Mu4Drat+l03KNEtZ8RaXiH0C
-	 QVQHnVii6Yj/Hxjeb6+6y1Uc1WkHWP03HJ5/FcHJiVgfeihJiBXh4+Ilx0f8bsPGHh
-	 KoeHc9JFXaw+n6DBn24FjAvVWMSzh6QuDeQc/uSmHkPQZkaq78zHXMJqtk1dOkth9x
-	 1NDwYWw6pFHcHKyu2fQKFu2PqQnQqdwWskOulmmYCy2Zj4svP2hJETRzscJHPBqALk
-	 8R5HklmxJyePA==
-Date: Sat, 5 Dec 2026 17:34:26 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Alex Elder <elder@riscstar.com>
-Cc: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org,
-	conor+dt@kernel.org, daniel@riscstar.com,
-	mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-	linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Andrea della Porta <andrea.porta@suse.com>
-Subject: Re: [PATCH v4 2/2] PCI: of: introduce
- of_pci_update_endpoint_node_ranges()
-Message-ID: <20261205233426.GA1163688@bhelgaas>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DWF7M4F+
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48e47347279so1445878f8f.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 15:34:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796513697; x=1797118497; darn=vger.kernel.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=6R5Qi7vCgJlk8rBjK6GO5kTHDD4pEW4bt4Jk8VjhVy8=;
+        b=DWF7M4F+Tvp2OZ30LajG3QSkooOag5DKti4qR3TVGE5LCDwrNqqRZXN7yKaTOENjEd
+         q7zERbYsKtcfHm2ireEa5JEjuH7jySuk0fEqWTg8mMwten2rtdzzDYVw6+AXzOha9zg8
+         ygjd+OqMvXNzyWi6fPsO0Y0r9y7q81DFpMN5YohNqGJvk5hxIAyvAZSJlgap3ZlC5o96
+         3nhJzGMLU9jjc2Iu0UG2JmflAyJHYVdHDMj6fE0PuYfUlTRwASfu+WwV+gcbdhJfw2jS
+         ZdkS0P/aGw0AEAUXzDIc5fnFhTMK5FRTU+gmLFAnKBqNEyKjxBDzRswWSZhMhzwpxk56
+         2pcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796513697; x=1797118497;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6R5Qi7vCgJlk8rBjK6GO5kTHDD4pEW4bt4Jk8VjhVy8=;
+        b=gAd1lFbi9eTGRJUPg1S7bpikIAEBq1UdaJAyHGOikscOcZH1WdJX/+/Hp19sVtFHBT
+         dJ9Sp9/Te060XdYIvriKuDiwJKR0hxevfh7nObokjZgrEzywKiVkNKaioj8jKweeENa8
+         tUc3QXD3tHRCY/YWzn9EtOzvDhqS6RMnwEW2p1PoC9chOrD/QJZC9wGvlUO9DA3wDzNo
+         sY9oYp8lAF8D3qke7c5laJ1jTqtXdD3SFU1Jk1Wc7iDrS7C9bODhdY8yquaBus4CXw2Q
+         IKzNVwbLRxRia71XHlmm/FaaXM4jYYr9o6gMBlHq1WJFrOz2Sb6mG43juGzYmvIoHfpp
+         bE+A==
+X-Forwarded-Encrypted: i=1; AL+hErFVeseDiXDuDVNkjcrKE12BMa5CB6njQzeBIyGSmaqCnRCDWPcUpN4+RUjZ5lG+8stDei3Z5VS52YUqbxs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFp1fNy3XeTruBZadl/t4Euy5KDimkiND2gNGGgjPK7ONPR0vTR
+	qhsrGrRikkgTgQu+5UcBX/6rpzgX3u9TUGQZchGA5CO7liTSyErrcGHL
+X-Gm-Gg: AZFdTZellJ1inZyNJQa5lWU+HNYW1vGqrWzCAruyjG6G4vOSS3tLV5hOagaDBLxprFf
+	IFWVTwALNxERAv5CFXmP0SWYt7/G9bKbl7YH5KhoIKaUjjK7RxDIR/91JbTz/1f+bSvjP3dCwjd
+	JckDukpIq/150WG06CXYlcONrE8Ac0aJqzSqjEOQoiJeCkTvQAy7B3K++AnKyyYIeGYoewl8wNU
+	rWGScP4xG30rrA4hIpm1MVfIDm0ZLMgx8T9u2DBbU3DLZdeAH5B/eetTMgsevDg8sHEQfeMRs7O
+	ZM6TmMh4HizcDpfXSyYLH0tXdyHl1BibShO8bLT/sz+N5vyv21H2Dxc5P0rslMkna4wzXKdWiGO
+	3wf9FdIYVRFcDepUnIpv79GakZai2GdvkrLWdvVO6hkZiyyemT83mGtXq8clpeErP9rMSUNUZ3w
+	oJFzQuU+NBVcT/e+HheisbeNVUush6lfwfztF5bhCQKL2rLidIABIUeu+Onr9fSBFoYam9C8Dxu
+	INSt9NpSI624j4SDBrJj+7o3j4cxKmFElkE3dBXQgCFZm0g5O1vQUEPm/4hrR2cR38HRnwc3vIs
+	+QVt2j9eEH1ZAoy2QAVbV0jicQ==
+X-Received: by 2002:a05:6000:178d:b0:4bf:2f91:dc71 with SMTP id ffacd0b85a97d-4d1e9b208e1mr13185715f8f.42.1796513696964;
+        Sat, 05 Dec 2026 15:34:56 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d168a63852sm13389752f8f.0.2026.12.05.15.34.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Dec 2026 15:34:56 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,223 +86,262 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261105212412.591931-3-elder@riscstar.com>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=fe9055f17f573ee46d13474a5d7074beb4586a3644924d54c0df95c89156;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Sun, 06 Dec 2026 00:34:54 +0100
+Message-Id: <DND6YDOL0ZNG.R3W78UPSIB7@gmail.com>
+To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v5 07/12] fs: add missing FS_XFLAG_PROJID xflag
+From: "koraynilay" <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261205142411.164484-1-koray.fra@gmail.com>
+ <20261205142411.164484-8-koray.fra@gmail.com>
+ <CAOQ4uxhX6jOwMJ=NEi25QvUG2Rb4LVg2zFO7nKqYLDUoB1SR8A@mail.gmail.com>
+In-Reply-To: <CAOQ4uxhX6jOwMJ=NEi25QvUG2Rb4LVg2zFO7nKqYLDUoB1SR8A@mail.gmail.com>
 
-On Thu, Nov 05, 2026 at 03:24:12PM -0600, Alex Elder wrote:
-> Commit 407d1a51921e9 ("PCI: Create device tree node for bridge")
-> introduced the PCI_DYNAMIC_OF_NODES Kconfig option, which creates
-> a devicetree node for a PCI bridge as part of pci_bus_add_device().
-> Its successor commit ae9813db1dc5a ("PCI: Add quirks to generate
-> device tree node for Xilinx Alveo U50") shows how to use a PCI final
-> fixup quirk to also create a devicetree node for a non-bridge PCI
-> device.  In both cases, of_pci_make_dev_node() uses an OF changeset
-> to dynamically create a node populated with appropriate properties
-> and apply it to the live devicetree.
-> 
-> The dynamic devicetree node for a PCI device will include a "ranges"
-> property, and a new type of 3-cell address is introduced for use
-> within an endpoint.  The endpoint's ranges property will contain a
-> range entry for each of the endpoint's BARs.  The "child address"
-> portion of each range will use the BAR number in the "flags" (first)
-> cell in the address.  This allows addresses within the endpoint to
-> be expressed relative to whatever address gets assigned to each BAR.
-> 
-> Unfortunately, if a PCI endpoint device had a devicetree node set
-> up statically, its "ranges" property (if present) will be static,
-> and it cannot contain the addresses assigned to the endpoint's BARs
-> during enumeration.
+--fe9055f17f573ee46d13474a5d7074beb4586a3644924d54c0df95c89156
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-It looks like this can update the DT "ranges" at the time of
-pci_bus_add_device(), but what about BARs assigned by
-pci_assign_unassigned_resources() and other later changes like ReBAR?
+On Sat Dec 5, 2026 at 11:08 PM CET, Amir Goldstein wrote:
+> On Sat, Dec 5, 2026 at 3:25=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
+rote:
+>>
+>> Add FS_XFLAG_PROJID to the UAPI header and include it in
+>> FSX_FILEATTR_MASK so file_[gs]etattr() with AT_FILEATTR_MASKS can
+>> advertise, set and clear the project ID using masks, while keeping it
+>> out of FS_IOC_FS[GS]ETXATTR and non-AT_FILEATTR_MASKS callers.
+>>
+>> Add FSX_FSXATTR_SET_MASK to specify xflags that are settable by
+>> file_setattr with masks on non-masks filesystems. This macro is then
+>> used to validate input xflags in fileattr_set_from_masks().
+>>
+>> Signed-off-by: koraynilay <koray.fra@gmail.com>
+>> ---
+>>  fs/file_attr.c           | 32 ++++++++++++++++++++++++++------
+>>  include/linux/fileattr.h | 12 +++++++++++-
+>>  include/uapi/linux/fs.h  |  6 ++++--
+>>  3 files changed, 41 insertions(+), 9 deletions(-)
+>>
+>> diff --git a/fs/file_attr.c b/fs/file_attr.c
+>> index 8b9785447e72..7bfd7651d1d8 100644
+>> --- a/fs/file_attr.c
+>> +++ b/fs/file_attr.c
+>> @@ -138,6 +138,8 @@ static void fileattr_to_file_attr(const struct file_=
+kattr *fa,
+>>         fattr->fa_extsize =3D fa->fsx_extsize;
+>>         fattr->fa_nextents =3D fa->fsx_nextents;
+>>         fattr->fa_projid =3D fa->fsx_projid;
+>> +       if (fa->fsx_projid)
+>> +               fattr->fa_xflags |=3D FS_XFLAG_PROJID;
+>>         fattr->fa_cowextsize =3D fa->fsx_cowextsize;
+>>  }
+>>
+>> @@ -208,6 +210,13 @@ static int file_attr_to_fileattr(const struct file_=
+attr *fattr,
+>>         else
+>>                 fa->fsx_extsize =3D 0;
+>>
+>> +       if (fa->fsx_xflags & FS_XFLAG_PROJID)
+>> +               fa->fsx_projid =3D fattr->fa_projid;
+>> +       else if ((rw_user_mask & FS_XFLAG_PROJID) && fattr->fa_projid)
+>> +               return -EINVAL;
+>> +       else
+>> +               fa->fsx_projid =3D 0;
+>> +
+>>         if (fa->fsx_xflags & FS_XFLAG_COWEXTSIZE)
+>>                 fa->fsx_cowextsize =3D fattr->fa_cowextsize;
+>>         else if ((rw_user_mask & FS_XFLAG_COWEXTSIZE) && fattr->fa_cowex=
+tsize)
+>> @@ -290,8 +299,11 @@ static int fileattr_set_to_masks(struct file_kattr =
+*fa,
+>>                 if (fa->fsx_extsize !=3D old_ma->fsx_extsize)
+>>                         new_rw_mask |=3D new_xflags & FSX_EXTSIZE_MASK;
+>>
+>> -               if (fa->fsx_projid !=3D old_ma->fsx_projid)
+>> -                       return -EOPNOTSUPP;
+>> +               if (fa->fsx_projid !=3D old_ma->fsx_projid) {
+>> +                       new_rw_mask |=3D FS_XFLAG_PROJID;
+>> +                       if (fa->fsx_projid > 0)
+>> +                               new_xflags |=3D FS_XFLAG_PROJID;
+>
+> Where did this > 0 come from
+It came from me checking > 0 for all 3 fields, which then I removed but
+didn't think of changing this one.
+> All other places including fileattr_fsx_ok() treat this as
+> if (fa->fsx_projid) or
+Yes I agree that's better, changed.
+> if (fa->fsx_projid !=3D 0)
+> if you want the uglier version of fileattr_has_fsx()
+> which I anyway suggested to convert to use fileattr_fsx_ok().
+>
+> Other than this nit, nice readable patch, so:
+>
+> Reviewed-by: Amir Goldstein <amir73il@gmail.com>
 
-Can we also update the subject lines of both these patches to say
-something about the purpose and/or what the benefit is?
+Thanks,
+koraynilay
 
-> This means that the "BAR number" based addressing scheme doesn't
-> work for PCI endpoints whose devicetree nodes are created statically.
-> 
-> To remedy this, modify of_pci_make_dev_node() to dynamically create
-> a "ranges" property even if the device already has a devicetree
-> node--just as is done when the endpoint has none.  A few conditions:
->   - A PCI bridge node's ranges property is never updated
->   - If a PCI endpoint node defines a ranges property with a
->     non-empty value (i.e., it's not just "ranges;"), that
->     ranges property is preserved
-> 
-> Otherwise a new ranges property is created using assigned addresses,
-> and it replaces (or adds) that property to the PCI endpoint node.
-> 
-> As a result, "BAR number" addresses work correctly even when the
-> endpoint's devicetree node is created statically.  This has been
-> verified by Andrea della Porta (with both static and dynamic ranges
-> properties) on the Raspberry Pi 5 RP1.
-> 
-> Tested-by: Andrea della Porta <andrea.porta@suse.com>
-> Signed-off-by: Alex Elder <elder@riscstar.com>
-> ---
->  drivers/pci/of.c          | 97 +++++++++++++++++++++++++++++++++++----
->  drivers/pci/of_property.c |  2 +-
->  drivers/pci/pci.h         |  1 +
->  3 files changed, 91 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/pci/of.c b/drivers/pci/of.c
-> index 5a040ed836744..fa9e9377c3eb9 100644
-> --- a/drivers/pci/of.c
-> +++ b/drivers/pci/of.c
-> @@ -17,6 +17,9 @@
->  #include <linux/of_pci.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_wakeirq.h>
-> +
-> +#include <asm/byteorder.h>
-> +
->  #include "pci.h"
->  
->  #ifdef CONFIG_PCI
-> @@ -742,20 +745,98 @@ void of_pci_remove_node(struct pci_dev *pdev)
->  	of_node_put(np);
->  }
->  
-> +/* Returns true if the ranges property was added or updated successfully */
-> +static bool of_pci_update_endpoint_node_ranges(struct pci_dev *pdev)
-> +{
-> +	struct device_node *np = pci_device_to_OF_node(pdev);
-> +	struct property *prop;
-> +	u32 *value;
-> +	u32 size;
-> +
-> +	prop = kzalloc_obj(*prop);
-> +	if (!prop)
-> +		return false;
-> +
-> +	value = of_pci_build_prop_ranges(pdev, &size);
-> +	if (!value) {
-> +		kfree(prop);
-> +		return false;
-> +	}
-> +
-> +	prop->name = "ranges";
-> +	prop->length = size * sizeof(u32);
-> +	prop->value = value;
-> +
-> +	/* The property value needs to be in big-endian byte order */
-> +	while (size--)
-> +		cpu_to_be32s(value++);
-> +
-> +	/* of_update_property() consumes the allocated property */
-> +	of_update_property(np, prop);
-> +
-> +	return true;
-> +}
-> +
-> +/*
-> + * Create a devicetree node for a PCI device.  If the device is a bridge
-> + * and it already has a devicetree node, there's nothing further to do.
-> + * If it is a bridge without an existing devicetree node, one is created
-> + * dynamically.
-> + *
-> + * This function can also be called (via PCI quirk) for a PCI endpoint
-> + * (function) that implements a PCI endpoint bus.  As with a PCI bridge,
-> + * if the endpoint has no existing devicetree node, one is created
-> + * dynamically.  The node will include a ranges property that maps
-> + * BAR-relative addresses in the child to the PCI address ranges
-> + * assigned to the PCI endpoint BARs.
-> + *
-> + * If an endpoint already has a devicetree node, and it includes a
-> + * "pci-ep-bus" sub-node, its ranges property must still be dynamically
-> + * populated so that it can take into account the BAR ranges assigned
-> + * during PCI enumeration.
-> + */
->  void of_pci_make_dev_node(struct pci_dev *pdev)
->  {
-> -	struct device_node *ppnode, *np = NULL;
-> +	struct device_node *np = pci_device_to_OF_node(pdev);
-> +	struct device *dev = &pdev->dev;
-> +	struct device_node *ppnode;
-> +	struct of_changeset *cset;
->  	const char *pci_type;
-> -	struct of_changeset *cset;
->  	const char *name;
->  	int ret;
->  
-> -	/*
-> -	 * If there is already a device tree node linked to this device,
-> -	 * return immediately.
-> -	 */
-> -	if (pci_device_to_OF_node(pdev))
-> +	/* See if the PCI device already has a devicetree node */
-> +	if (np) {
-> +		struct device_node *child;
-> +		unsigned int rlen = 0;
-> +
-> +		/* Nothing further needed for a bridge */
-> +		if (pci_is_bridge(pdev))
-> +			return;
-> +
-> +		/*
-> +		 * A ranges property is only needed if the endpoint's
-> +		 * devicetree node includes a "pci-ep-bus" sub-node.
-> +		 */
-> +		child = of_get_child_by_name(np, "pci-ep-bus");
-> +		if (!child)
-> +			return;
-> +		of_node_put(child);
-> +
-> +		/* If the ranges property is non-empty, just keep it.*/
-> +		if (of_get_property(np, "ranges", &rlen) && rlen)
-> +			return;
-> +
-> +		/*
-> +		 * Otherwise create a ranges property, defining an entry for
-> +		 * each BAR, and map BAR offsets to the PCI bus address based
-> +		 * on the BAR's assigned range.
-> +		 */
-> +		if (!of_pci_update_endpoint_node_ranges(pdev))
-> +			dev_err(dev, "failed to update ranges property\n");
-> +
->  		return;
-> +	}
->  
->  	/* Check if there is device tree node for parent device */
->  	if (!pdev->bus->self)
-> @@ -794,7 +875,7 @@ void of_pci_make_dev_node(struct pci_dev *pdev)
->  
->  	np->data = cset;
->  
-> -	ret = device_add_of_node(&pdev->dev, np);
-> +	ret = device_add_of_node(dev, np);
->  	if (ret)
->  		goto out_revert_cset;
->  
-> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
-> index b202f45b3660b..44e169f4fbf4d 100644
-> --- a/drivers/pci/of_property.c
-> +++ b/drivers/pci/of_property.c
-> @@ -122,7 +122,7 @@ static int of_pci_prop_bus_range(struct pci_dev *pdev,
->   *
->   * Caller is responsible for ensuring the returned pointer gets freed.
->   */
-> -static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
-> +u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
->  {
->  	bool bridge_device = pci_is_bridge(pdev);
->  	struct of_pci_range_entry *entries;
-> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-> index e93f602b9ca48..af21a46cfdb3c 100644
-> --- a/drivers/pci/pci.h
-> +++ b/drivers/pci/pci.h
-> @@ -1324,6 +1324,7 @@ struct of_changeset;
->  #ifdef CONFIG_PCI_DYNAMIC_OF_NODES
->  void of_pci_make_dev_node(struct pci_dev *pdev);
->  void of_pci_remove_node(struct pci_dev *pdev);
-> +u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count);
->  int of_pci_add_properties(struct pci_dev *pdev, struct of_changeset *ocs,
->  			  struct device_node *np);
->  void of_pci_make_host_bridge_node(struct pci_host_bridge *bridge);
-> -- 
-> 2.53.0
-> 
+> Thanks,
+> Amir.
+>
+>
+>> +               }
+>>
+>>                 if ((new_xflags & FS_XFLAG_COWEXTSIZE) &&
+>>                     fa->fsx_cowextsize !=3D old_ma->fsx_cowextsize)
+>> @@ -326,14 +338,14 @@ static int fileattr_set_from_masks(struct file_kat=
+tr *fa,
+>>         u32 new_xflags =3D fa->fsx_xflags;
+>>         u32 new_flags =3D 0;
+>>
+>> -       if (rw_user_mask & ~(FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK))
+>> +       if (rw_user_mask & ~FSX_FSXATTR_SET_MASK)
+>>                 return -EOPNOTSUPP;
+>>
+>>         /* Do RMW. */
+>>         new_xflags |=3D old_ma->fsx_xflags & ~rw_user_mask;
+>>
+>>         /* RMW filesystems only expect writable fsxattr xflags. */
+>> -       new_xflags &=3D FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK;
+>> +       new_xflags &=3D FSX_FSXATTR_SET_MASK;
+>>
+>>         new_flags =3D xflags_to_flags(new_xflags);
+>>         new_flags |=3D old_ma->flags & ~FS_COMMON_FL;
+>> @@ -357,7 +369,12 @@ static int fileattr_set_from_masks(struct file_katt=
+r *fa,
+>>                 }
+>>         }
+>>
+>> -       fa->fsx_projid =3D old_ma->fsx_projid;
+>> +       if (!(rw_user_mask & FS_XFLAG_PROJID))
+>> +               fa->fsx_projid =3D old_ma->fsx_projid;
+>> +       else if (!(fa->fsx_xflags & FS_XFLAG_PROJID))
+>> +               fa->fsx_projid =3D 0;
+>> +       /* Strip PROJID now that we've used it, old format doesn't have =
+it. */
+>> +       new_xflags &=3D ~FS_XFLAG_PROJID;
+>>
+>>         if (!(rw_user_mask & FS_XFLAG_COWEXTSIZE))
+>>                 fa->fsx_cowextsize =3D old_ma->fsx_cowextsize;
+>> @@ -443,7 +460,8 @@ static int fileattr_set_prepare(struct inode *inode,
+>>          * namespace. Enforce that restriction only if we are trying to =
+change
+>>          * the quota ID state. Everything else is allowed in user namesp=
+aces.
+>>          */
+>> -       if (!fa->has_masks && old_ma->fsx_projid !=3D fa->fsx_projid) {
+>> +       if ((rw_user_mask & FS_XFLAG_PROJID) &&
+>> +           old_ma->fsx_projid !=3D fa->fsx_projid) {
+>>                 /* Caller is not allowed to change the project ID. */
+>>                 if (current_user_ns() !=3D &init_user_ns)
+>>                         return -EINVAL;
+>> @@ -488,6 +506,8 @@ static int fileattr_set_prepare(struct inode *inode,
+>>                 fa->fsx_xflags &=3D ~FSX_EXTSIZE_MASK;
+>>         if (fa->fsx_cowextsize =3D=3D 0)
+>>                 fa->fsx_xflags &=3D ~FS_XFLAG_COWEXTSIZE;
+>> +       if (fa->fsx_projid =3D=3D 0)
+>> +               fa->fsx_xflags &=3D ~FS_XFLAG_PROJID;
+>>
+>>         return 0;
+>>  }
+>> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+>> index adb586e21fd5..8dcabbb294fa 100644
+>> --- a/include/linux/fileattr.h
+>> +++ b/include/linux/fileattr.h
+>> @@ -52,9 +52,19 @@
+>>         (FSX_COMMON | FSX_RDONLY_MASK | FSX_VALUES_MASK | \
+>>          FSX_DIRONLY_MASK | FSX_MISC_MASK)
+>>
+>> +/*
+>> + * Writable xflags for filesystems that don't support masks.
+>> + * The VFS converts masked requests to FS_IOC_FSSETXATTR format, which =
+lacks
+>> + * FS_XFLAG_PROJID and uses only file_kattr.fsx_projid instead.
+>> + * Include FS_XFLAG_PROJID here so masked callers can use it to select =
+project
+>> + * ID changes on unmasked filesystems.
+>> + */
+>> +#define FSX_FSXATTR_SET_MASK \
+>> +       ((FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK) | FS_XFLAG_PROJID)
+>> +
+>>  /* All xflags supported by VER1+ file_[gs]etattr() with AT_FILEATTR_MAS=
+KS */
+>>  #define FSX_FILEATTR_MASK \
+>> -       (FSX_FSXATTR_MASK)
+>> +       (FSX_FSXATTR_MASK | FS_XFLAG_PROJID)
+>>
+>>  /*
+>>   * Merged interface for miscellaneous file attributes.  'flags' origina=
+tes from
+>> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
+>> index d402db1a2254..337bb00b0e64 100644
+>> --- a/include/uapi/linux/fs.h
+>> +++ b/include/uapi/linux/fs.h
+>> @@ -236,8 +236,8 @@ struct fsxattr {
+>>   *              suggests a preferred extent size for new allocations. (=
+in/out)
+>>   * @fa_nextents: Number of data extents in the file, read-only. Filled =
+in by
+>>   *               file_getattr(2) and ignored by file_setattr(2). (out)
+>> - * @fa_projid: Project identifier. Used by quota systems quotactl(2) to=
+ group
+>> - *             related files. (in/out)
+>> + * @fa_projid: Project identifier, value of FS_XFLAG_PROJID. Used by qu=
+ota
+>> + *             systems quotactl(2) to group related files. (in/out)
+>>   * @fa_cowextsize: Copy-on-Write (CoW) extent size hint in bytes, value=
+ of
+>>   *                 FS_XFLAG_COWEXTSIZE. This value suggests a preferred=
+ extent
+>>   *                 size for CoW operations. (in/out)
+>> @@ -294,6 +294,8 @@ struct file_attr {
+>>   */
+>>  #define FS_XFLAG_CASEFOLD      0x00040000      /* case-insensitive look=
+ups */
+>>  #define FS_XFLAG_CASENONPRESERVING 0x00080000  /* case not preserved */
+>> +#define FS_XFLAG_PROJID                0x00100000      /* project ID */
+>> +
+>>  #define FS_XFLAG_HASATTR       0x80000000      /* no DIFLAG for this   =
+*/
+>>
+>>  /* the read-only stuff doesn't really belong here, but any other place =
+is
+>> --
+>> 2.56.1.dirty
+>>
+
+
+
+--fe9055f17f573ee46d13474a5d7074beb4586a3644924d54c0df95c89156
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxSfngAKCRDmj22qf5IG
+XNJIAQCCmNUQV1j4Q/PvNw7/1lOX2/XhUUP0Nm5aJuJm0IhtZwEA8coNAxPmF/F2
+CuH4vJTdjT++MgP+vPuW8QAdvqkJzQ8=
+=x01o
+-----END PGP SIGNATURE-----
+
+--fe9055f17f573ee46d13474a5d7074beb4586a3644924d54c0df95c89156--
