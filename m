@@ -1,81 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.58
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796448055;
-	b=UFQ8H8unARJk6mo968GbH/Fv1dXx6Ng/dp0mmY22EAp1sREFYcmJCOpQweKv5+CuAltQ
-	 lLcaRThlb26DtUNEOlDwMEiTw6x4f8gdADBA3lDwbJ07KbXaj5jQODcmFtum3uxSZsNG/
-	 O13PH/sxvgHJ4jHX4NVRHM9jdKX55hQQ+emGuFSIeW/efqlnot4MYqx3TspocdokvcQuL
-	 uR6X9Rb6vtsKYDo5ljAbQW7hC4+qkN25nuGMRNBHGi/oZoK+GCnTi/7i8Tgk8KQaI3+z3
-	 rwFyXg7ANh4kMeuSMZohtgYEDISOamllOxbTMZWwm+7FYalvtUIJHCXTf6t2x6F/Q8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796448055;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2lm5eAIK2m1tYYfc5eHecS5d5ZNEKOLRd1PIdcb3WfQ=;
-	b=RsGdrtjDrmThYhzGUNXCMtF8CLKzNPMet78ghqCKUqs/cIqUCr/KnZntnQ1CmbMzEM4y
-	 WMyrQqwLlvjadaaituvDfUJYi23EyurSrjTJBNz3jSOOmNJwMuusy/fq++0QSdx7XARc4
-	 dWbrXreosxjnIvv5CK2n2uqa7Op5A6lxmDnZK/1YhzIHwo4EFwCEyHFSQM6HjeXVW280L
-	 TLM41jBuU5adHiVMDOaqXASfcVScTlBGnL1x2nZLRi0PNFCq0Ra+ugxBaIaqWtTZB3OWc
-	 IdkSR0SPXg57mAsueCAElK8B/DUbaGxqkSlmdICymWzLjoLcrXxYsA9SQ40QRNh+i5g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pBpFexMd;
-	arc=none smtp.remote-ip=91.218.175.58
-Received: from mta0.migadu.com (out-58.mta0.migadu.com [91.218.175.58])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796448576;
+	b=m9+720T5ExI/vZagFTRRNV9HxH2ciry7ngtHUSntKk5zy8RONwaYofqI64DTUOmvkQUX
+	 9xpep9aiHr9j1UEsIlbnGdplgkhtqeFFtlsOGW5ubVYP+Cn/ptK9RczJd/MzXrg8DEZUy
+	 49jXbj8/x0R1QYCo4Zq5/mdi4GS2cVtsQw025Hk9/S/BcLAYUBJvzlk0cqjY0cjrcmqL1
+	 AasEzb2cyYxFqSuEXdT9ZlWKlXk7cMZc7z/6OKcA+NzaQQP9WQ6s6WD6U4X00DhHvT+G+
+	 9gcVaseRfejDX4oYqDYGXQr7F7PAyetrTfvu77EFkBt+NWcJWy8GD+rScLi+wZ+Iz8A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796448576;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
+	b=yVwSsR4teyy/ny0f2plQLcsZuJYu6h9ahhgToBjFFBJ+z3pcLyMIhoozuMuCsSNLHTX4
+	 zapRSWCO26p91m08P/+p+x/DyKzk0oNcYPtyt23uV7ziYyPzymyHVpdn8XRwFuCcoqWcv
+	 YeV2VkYmfgzS/iumElOOtRumZS/FH53pBBYfXsducdXQLK29fgTN/PvNth7dtnTrc8wzX
+	 S2Z6jQN1VJ6gYXnOteJa30NmoJejn6FcnjA3M/oI6TWYb5zkRH2snmeKrY2tGSpf0/SCR
+	 pAI0oXYj5eZ09UGXTIL/rchDlZSpZZkhMo7NsERdYdAXExncDUlDAqcX3zGkdXPov9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=weHuv0ZB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB56B606A32D
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 05:20:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB56B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E02606A32D
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 05:29:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5E02606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pBpFexMd
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Qbe/ZMF34tkshDN1Vky7+cMH/dHjb8egCPgbBqN7No0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796448051; v=1; x=1797052851;
- b=pBpFexMd4SWsHh5vlLrEoU7bLvGvxjIssxM9ToIr/ypyuzJQ0lksliOzR7de/bcW2T07Xqj0
- Sis4/NqNBMdD4wlTnnhvFQFv6CQ0yLOe08ehECz+coX3uwp3N8/l22362cbJE5mZwQnHjrbMIfO
- MbwPbdBY0kA/ro3NufI0kO7g=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id edbc8357e93f9753;
-	Sat, 05 Dec 2026 05:20:39 +0000
-X-Mizu-Trace-ID: edbc8357e93f9753
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: ziy@nvidia.com,
-	kylebot@openai.com
-Cc: david@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	liam@infradead.org,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	ljs@kernel.org,
-	riel@surriel.com,
-	vbabka@kernel.org,
-	harry@kernel.org,
-	jannh@google.com,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	jhubbard@nvidia.com,
-	peterx@redhat.com,
-	jgg@ziepe.ca
-Subject: Re: [PATCH v2 7/9] mm/huge_memory: avoid transient none PMDs during lazyfree reclaim
-Date: Sat,  5 Dec 2026 13:20:29 +0800
-Message-ID: <20261205052029.86370-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261205043547.70919-1-lance.yang@linux.dev>
-References: <20261205043547.70919-1-lance.yang@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=weHuv0ZB
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-92106d5371dso20317116d6.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 21:29:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796448575; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bBWnc+06sRq0lrYkl93FRkcyuEDn0LXFgYnuk69wGCqyajsM9d8hMDzvMwyu6naBGR
+         HZAhmq+657qij4CukD9PYmnlmAAd6zrxABriVXUqb3y9RMeyII/ie6kRdjkU/QEoSAU/
+         WVp7FuDaqekNuQJkCfe/sX6TFMZ6XCLMLYFTp6M2jJTtRitT2EP1dOpifud9ZVtkB2nh
+         o/FANca5uBXhO9T3eBC5N3wvyCkco5pmLUL9n6PwF3z5mg4YsjyVHcAnk2a/Tia7S4tt
+         fwzUojLahpxSQoz8C2H2JQhMZL6Fzp2KfAs1DJDymmbPZLux5IzISXNT+PdYzYnaIe/Z
+         Z1zw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
+        fh=+3Tj6oBO+EZYcXodIny0W4U+ChNH3aAcT6RV6I96lMY=;
+        b=Lu3TncANMdjzpsbFPUtfwNnVlveh19PvJiEQ26W7XBTLAWI5Ir1GRJuiiJLMnUn3Gw
+         jBPEhwA1YBv91bLdt7+aQAA2a+Al6svA/A4pDwki/TLqNZvISWxSBhdDtYh4IkWAmufa
+         QuiNT51cii3qN5fludIst6UXKc7qFmntN49fm+u5CiqMx3YM7eWq97EekUBA46AiM9wa
+         CcZE+TVhC8pDmfjmC8RDKaf0DW9XTV4g9Edat1cqY4gAwHR6eXLa4bBQO47lBEB43Jas
+         pgssSubPr6qtyuSgZS9idDEV890HDk/GJDQACUufPgUHlxreBivwdJ+Nb8rSoJjYm0Ov
+         8bsg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796448575; x=1797053375; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
+        b=weHuv0ZBjNtb1o3HAL1s0rlzJO7tOr7SfNMxPTfWPpDlBeCfJ++Idp6q4RD6zaAO0P
+         5AbuPo4ODy2qAmTernaAdTwCJkygo94l74HVu+x1Tqhs0nUpebxocYM5AtflwU7duvjZ
+         gMJl4wXmOqRl9rjzrgbIIXXn+oY1o8OvdZJPaOzWmodswkI7nW0H1BS8/MFFpixFpg1W
+         eZluAmtU5xLW4a9ww3/mgTjltssTeKERYiKhPiDWGDGNT4lF8AADB/ovYszM9DVhDvxD
+         619Qal9pPlhNvKnVLLjBjyBgt6LUjFBFAVdEgpacGvHHf+C7McI+wsmg9ciB7Pq/gtch
+         2kRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796448575; x=1797053375;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
+        b=LakC1oeXA8Za7O9Od/Io0H9fKs78v0ruzJxPKPOA0MG4rRb1Fg6akLpUlf0R8OpsvV
+         L4VQIoPaPfeUQ0wGf6Ua8qn7qZwfxT8jZ/KCi6wxUku77WC3XVYKjTMN5gqTKoH56Nat
+         P205dkMNsQ6ihhArSZoA/P1qyMedODL0l1LhbJTppGayHeb3DkrXQ7GYOeiDSK+TxV3I
+         w0b+eNyDCUDxneU+P0vywQy2R9jmSPBfq60Z0IlTGSIAESUl8uSiMQDABsYFQJI5DLbB
+         abbDla09VuaLC+AisIRgTN2Y+VWf0CGA1DuLQFMdQBvzqLzBwFc6RkSbmVNPgSG6cxfk
+         mZ1A==
+X-Forwarded-Encrypted: i=1; AL+hErFzmAeDZFzmFC3A8EcuwEPpAWcXBlp4NmpNHvi+U4J7rCHhsOSy35z/p0wnGbVxEJPxtrvLiWYv2YmqTL4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWfvH8Px2TRPcxAzEQn2aHcRJXFCwx4vijP/g9S16GVLBxiX1r
+	CrIzdL7ZmnzTgEWZlxH+x86PSyYP9tjgELZXqSnp54H7bH1IGhsj9OBMwhdkix/dcP3HDnEpJ4X
+	JelA6D2jCX8FXDqeLPZ9t9H9/9bCDpiMsQA==
+X-Gm-Gg: AZFdTZe+wzll/n5MicPFr3ZcMhcYZcAW5j3UXP5A6ifBhF/DfAxr89lcwsB2zm0zG4d
+	PkK33z4fI4mekCA0By0MKMoRK/0qzWwUMqSJ2NpKpl3f0Lz6g3xFVnG21itdFC9hCvEG4lq20RM
+	1AbDRiBOm4BG+mesVAFsJ2f++CCeGdE8oAMql4euel/Jw0vkWP8qSWjgf2F+zs5ramJ/f9g2H4U
+	RXgXd2J8neO4OTB0R+HHP2phTVU9GFGClTsOepaxu23EnjpzloeiMoMkNa55n3QC0AzI7EdznCb
+	6ty8yisEk79S9fVp3UL7PM7hEifn8rt2WisD3HzMd5ROG/PfV0QmhilTkpJHF1Jvpe+0o/GxwdD
+	N4at07lH38xWCOCSSPGZ8q4l9jVREjfQgEzU=
+X-Received: by 2002:a05:6214:4108:b0:920:f523:a79d with SMTP id
+ 6a1803df08f44-921e24683abmr61338106d6.12.1796448574782; Fri, 04 Dec 2026
+ 21:29:34 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 4 Dec 2026 21:29:34 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 4 Dec 2026 21:29:10 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,111 +105,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Tasos Kozis <tasoskozis@gmail.com>
+Date: Fri, 4 Dec 2026 21:29:34 -0800
+X-Gm-Features: Aa3M54pBxECXCLs8J2aAYBBpbV--qOM4jzt_vRRDjdie6WpN8vcY9RL8-Pq8OBk
+Message-ID: <CA+ycdsQ-k3ZnN9t9x4AeVRPgmT2eFWkOzHVChbaPY0ogJEcO6A@mail.gmail.com>
+Subject: [BUG] Raspberry Pi 4: recurring CH340G bulk-IN STALL (-EPIPE) and RX
+ stops on 6.18.65
+To: johan@kernel.org
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hello,
 
-On Sat, Dec 05, 2026 at 12:35:47PM +0800, Lance Yang wrote:
->
->On Thu, Dec 03, 2026 at 11:17:55PM -0500, Zi Yan wrote:
->>From: Kyle Zeng <kylebot@openai.com>
->>
->>__discard_anon_folio_pmd_locked() clears and flushes a huge PMD before
->>checking whether the folio can be discarded. If the folio was redirtied
->>or has unexpected references, it restores the original PMD. Reclaim holds
->>the PMD lock and the anon_vma read lock, but not the owning mmap_lock.
->>
->>Both zap_pmd_range() and mremap's get_old_pmd() can skip a none PMD
->>without taking its lock. A concurrent munmap() or whole-VMA
->>MREMAP_DONTUNMAP can therefore miss the PMD and later unlink the source
->>VMA from its anon_vma, leaving a restored mapping behind. The anon_vma
->>write lock taken by unlink_anon_vmas() waits for reclaim to finish, but
->>does not repeat the skipped page-table walk. Once the remaining VMA
->>links are removed, the folio's positive mapcount no longer guarantees a
->>live anon_vma. Racing lazyfree reclaim against MREMAP_DONTUNMAP as an
->>unprivileged user reproduces a KASAN use-after-free in
->>folio_lock_anon_vma_read().
->>
->>Use pmdp_invalidate() to keep a recognizable, non-none huge PMD while
->>the discard can still fail. Concurrent unmap and move operations then
->>have to synchronize on the PMD lock instead of skipping the mapping.
->>Clear the invalidated PMD only after the dirty and reference checks have
->>succeeded, before removing the rmap and withdrawing the deposited page
->>table. The full invalidation retains the TLB flush required for the
->>dirty and GUP-fast checks.
->>
->>Signed-off-by: Kyle Zeng <kylebot@openai.com>
->>Signed-off-by: Zi Yan <ziy@nvidia.com>
->>To: Andrew Morton <akpm@linux-foundation.org>
->>To: David Hildenbrand <david@kernel.org>
->>To: Lance Yang <lance.yang@linux.dev>
->>Cc: Zi Yan <ziy@nvidia.com>
->>Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
->>Cc: "Liam R. Howlett" <liam@infradead.org>
->>Cc: Nico Pache <nico.pache@linux.dev>
->>Cc: Ryan Roberts <ryan.roberts@arm.com>
->>Cc: Dev Jain <dev.jain@arm.com>
->>Cc: Barry Song <baohua@kernel.org>
->>Cc: Usama Arif <usama.arif@linux.dev>
->>Cc: Kiryl Shutsemau <kas@kernel.org>
->>Cc: Jason Gunthorpe <jgg@nvidia.com>
->>Cc: John Hubbard <jhubbard@nvidia.com>
->>Cc: Peter Xu <peterx@redhat.com>
->>Cc: linux-mm@kvack.org
->>Cc: linux-kernel@vger.kernel.org
->>---
->> mm/huge_memory.c | 5 +++--
->> 1 file changed, 3 insertions(+), 2 deletions(-)
->>
->>diff --git a/mm/huge_memory.c b/mm/huge_memory.c
->>index 716bcf6873656..72322bb86ff4f 100644
->>--- a/mm/huge_memory.c
->>+++ b/mm/huge_memory.c
->>@@ -3660,11 +3660,11 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
->> 		return false;
->> 	}
->> 
->>-	orig_pmd = pmdp_huge_clear_flush(vma, addr, pmdp);
->>+	orig_pmd = pmdp_invalidate(vma, addr, pmdp);
+I am reporting a recurring USB serial receive failure on a Raspberry
+Pi 4 running Raspberry Pi OS (kernel 6.18.65+rpt-rpi-v8), with a
+CH340G (1a86:7523, ch341 driver, 115200 baud, 8N1), behind the
+internal VIA USB hub (VL805 firmware 000138c0).
 
-Ouch ... Sashiko has a point on flush_cache_range() in patch #08 [1].
+On 2026-12-05 at 01:57:42 (UTC+02:00), the kernel reported:
+ch341-uart ttyUSB0: usb_serial_generic_read_bulk_callback - urb stopped: -32
 
-Just like set_pmd_migration_entry(), we should call flush_cache_range()
-before pmdp_invalidate() in __discard_anon_folio_pmd_locked() so caches
-get flushed while the mapping is still valid (on archs where it isn't a
-no-op) ...
+The xHCI trace shows two consecutive Transfer Events with status
+'Stall Error', slot 2, ep 5, followed by Reset Endpoint events for
+Bulk IN. usbmon recorded endpoint 0x82, status -32 (EPIPE). The
+receive stream recovers after restarting the userspace serial bridge,
+but the error recurs at irregular intervals.
 
-Something like:
+Replacing a PL2303 adapter with the CH340G, updating the kernel from
+6.18.60 to 6.18.65 and moving to another physical USB port did not
+eliminate the failures. USB autosuspend is disabled for the adapter.
+No Raspberry Pi undervoltage was recorded, and the ESP32 continued
+running through an earlier incident. Electrical transients have not
+been ruled out.
 
--	orig_pmd = pmdp_huge_clear_flush(vma, addr, pmdp);
-+	flush_cache_range(vma, addr, addr + HPAGE_PMD_SIZE);
-+	orig_pmd = pmdp_invalidate(vma, addr, pmdp);
+The symptoms appear related to raspberrypi/linux issues #5211 and
+#2406 and the proposed generic bulk-IN stall recovery patch v2 (1
+September 2026):
+https://lists.openwall.net/linux-kernel/2026/09/01/481
 
-[1] https://lore.kernel.org/all/sashiko-outbox-251076@kernel.org/
+Could you please investigate the recurring STALL and the generic USB
+serial RX recovery behavior after -EPIPE, advise whether an upstream
+fix is being developed, and consider a stable backport when a safe fix
+is available? I understand that the original cause of the STALL has
+not yet been established and that the recovery patch has an
+outstanding synchronization concern.
 
->> 
->> 	/*
->> 	 * Syncing against concurrent GUP-fast:
->>-	 * - clear PMD; barrier; read refcount
->>+	 * - invalidate PMD; barrier; read refcount
->> 	 * - inc refcount; barrier; read PMD
->> 	 */
->> 	smp_mb();
->>@@ -3699,6 +3699,7 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
->> 		return false;
->> 	}
->> 
->>+	pmdp_huge_get_and_clear(mm, addr, pmdp);
->
->Right. Clearing the PMD while we could still bail out was kinda asking for
->trouble without mmap_lock (that one's on me ...) ;) Thanks!
->
->I would assume the arch issues Sashiko flagged [1] aren't hard to fix :P
->
->Invalidate first, then clear once we're sure. That's how it should work
->anyway.
->
->[1] https://lore.kernel.org/all/sashiko-outbox-251076@kernel.org/
->
->Reviewed-by: Lance Yang <lance.yang@linux.dev>
->
+The serial link is part of a heating monitoring system, so a supported
+fix would be preferable to an experimental kernel module.
+
+Thank you.
