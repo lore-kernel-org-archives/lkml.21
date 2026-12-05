@@ -1,64 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508777;
-	b=lD+ekq/ywS0YfcgioTqndc7XD7GA3eoC7T3iMBfoB4uXN/Y3EhucS/94I4dhiuqPv6Dm
-	 YFJzydnqwT/HSOUXzjC3BeWGGxINYWR/PFpjMrGpXjLJEeX+2BrKDnGsiqeJyu7Nq1cdP
-	 6nUxJ3jjrGjOS4xGlSuNzkV585IGy+xi27xq0JvdD6ztNHiY7UZezbW9Aw0CxMPRhxBDH
-	 pfQ33R2hDzxLuo41zFPlBU+CZo37B26PafQo1Hq/76ciiLuN9Pg+gbPO9wugdswDmeiq6
-	 Z+AL5FHiMvU8OBjKcdDKrfAnUsFuzUhkZ5kaB2dqPL0vGoaYD/draDR3yO/YzWpdGGg==
+	t=1796508838;
+	b=zGfWoLjrhs9H2fHwLIWHg6t+v5KtEvAnqP83lHkXPreXMyT1+Z7/t5wla6m1kh8QoTmS
+	 fP03Hw5bNl3yaFhHNXzoREdkCo177RIn43PQXA0gRXb2vgYALw+9UEx4Damk51RWmNaYC
+	 0ZU7YJErmu3JyNME7ZDEpLoxNaptb1bGuS9PNRGX6qMEhpqx4gmVL+YHe76cQDLWrlo+E
+	 ASPfxNlzIm8JSHlQN7ExE32ovUS2edizBEq6Yodg7eOaimGHsn26+WIRikQxjxClRD/4m
+	 EtoNow/ByqvOJiJkiqLxkldftY9PeFm7mdwAfyplEmi5rVeV8kQ/2huCqGZH3w+zzZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508777;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=M3tgH/6M6zLPrmrWQJFrjGlq6o3BfKjzyGsTM8a/0bg=;
-	b=ETAck4oooR+VAWqnPwF9POIVI3LWBXOSqbqgHHDSXqnTgQmXy5+k5m0WYG4hx9x+e1U1
-	 UH9yeroxWPBbhK/CqJhG5KHzvbAO0Xa+za8WEZJjSHGyilDAL3mlmmBhrateULtUKNzn6
-	 0azq1uLNWGSJy/WfLMemnkUpz2qKj0SppMviHV2JYFBpZGSaaFGKGuGAnym91n/znX/Ei
-	 pj+tvLzGB4Lz0oTLdcxrk07R5SgmZO2TceCSiUJ4ihGNa24JRu3pyUep1hqtZVabpK0c2
-	 BwAmVUmEXhCtAFpr3/a0ktJk/Pw3opLDB6XDIWlo1htzRBgKYkNYbJD/7KDjhYes35w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508838;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jsW7y+9JwcT6M5XqvD58yQ4asjyW1t6jeGT65l7oK88=;
+	b=seZPYpgkEMmmmdtjYVafl1nSOfxjgYzLTkPcSwvfuvAOIniXl1ATiUfdf0lADJE6Jr3w
+	 Gmqr1upyxmqxdWW5PFFoYI4akFuHm1njbNr1J3nKpPZSs4jBsZ8qHe0jFdyAHmn2Qgfvi
+	 d+RI4XbFfTBsEL++6ftb5jwtcnSYhW46im+BZczGjq6TNXwVjCs3xV9mD4D1/sXDy2E5M
+	 xYH9+7mjKtQZM0NaZVPaxElWd62w6vBi09EhZyUuEMF3BrcCsHkgm0nwDeVFjUZaaNvhm
+	 BnuWqJgwalK4k3GwARkVtwZqJlBHEY+VWS/JgyPTGN4FkentPYNcXY2dKP6/1uNnosg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDAEPGVF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCwRy0pO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DF7606A322;
-	Sat,  5 Dec 2026 22:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4723606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDAEPGVF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643C41F0092B;
-	Sat,  5 Dec 2026 22:12:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCwRy0pO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56ACD1F00A14
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:13:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796508777;
-	bh=M3tgH/6M6zLPrmrWQJFrjGlq6o3BfKjzyGsTM8a/0bg=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=gDAEPGVFV9r1KVC1R9EM5EKS8Ra7luHYo0hscl75XAJvvnT4Y5S+UIiwNXDOM5c8d
-	 yLcqm1XC0br2UL3Gxqgn8/3UIxyzzC8EZycwpflmxvpQMaIQVWgmFP7Rrp5/9dGl2S
-	 WGyGV/FXo/EhVRDvIU4d2vvrCPhWvawYoDcE4yE8WuXhlpvWbC7D+WYwNUI5COODk9
-	 zLFCo1VEWcTZdYz6PceUDuiqsO+bSPXVcDTAtQMWac1aiE1X8qdhaa9QuY0oHF9Gjy
-	 sjSuVKgs2e9ar3qZeCUImCUA5fWcP3kWEKyGCJrWTXEYJteXOZBj6egzlgZfQYKmh4
-	 ZV5yo5kB5jENw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59CAB3808236;
-	Sat,  5 Dec 2026 22:12:57 +0000 (UTC)
-Subject: Re: [GIT PULL] smb client fixes for 7.4-rc6
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <7ac8f1dc929e80e0f9bdfcd89f71559d@manguebit.org>
-References: <7ac8f1dc929e80e0f9bdfcd89f71559d@manguebit.org>
-X-PR-Tracked-List-Id: <linux-cifs.vger.kernel.org>
-X-PR-Tracked-Message-Id: <7ac8f1dc929e80e0f9bdfcd89f71559d@manguebit.org>
-X-PR-Tracked-Remote: https://git.manguebit.org/linux.git cifs-fixes-7.4-rc6
-X-PR-Tracked-Commit-Id: 9b62aa64ed00237526f4ac67358d742e192c7a00
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 0fbf78feb38a18c9eb49f67ad3d3095d11c46295
-Message-Id: <179650877601.2372425.13392988895270152690.pr-tracker-bot@kernel.org>
-Date: Sat, 05 Dec 2026 22:12:56 +0000
-To: Paulo Alcantara <pc@manguebit.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
+	s=k20260515; t=1796508838;
+	bh=jsW7y+9JwcT6M5XqvD58yQ4asjyW1t6jeGT65l7oK88=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=bCwRy0pOfUlDewblHuka0XzpyJNWXEACDMutB1zr+ZAK7yDvpVLEQ+S6+5fUD1SPX
+	 4n53SUJPUIgwbhrNbipA7fsRpuSzZnvvgSsL2rCvMM90ATiZyBEELipFe1j5gN8BBY
+	 h8qH221s4B2q4K8UEuMw8SP81nQqkQIFJjXfFEMjoI8PA6XbdBXacP244nhKm8TnUY
+	 3jnaCH18dAwp6wnLqNt4muklNQOF4MNASuBxfTiulNqGo/xQ1YDpXPLRyiayHm24jp
+	 XORgOalNGKGvdvf+1HvlX0JiObGjH+wpyXh/VHIDOOFA4MHR5nooG4udDoHNjIrxmv
+	 NYrX896GCr4Mw==
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so14511771fa.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 14:13:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFisJngORmAPL30rXHuwdKYWW2H/CXIIpmaeWnszRiBI8eGe2EfNyGm+5MPditzyajVGqVM8D2aiMCoxJ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoe8vDBb52u3cj9DkXi87upOLdDdx2eSi6Zp/ULjCbM2dBsKdj
+	01ZaRVEcOmhjdlQ3iJjlYSYbqmRpTJrhzWFfefwmQjaFTLUKa3lku72dQpH0tkuFh/ZBzqWPpRY
+	duvR3SD45Hqe8aR65yQV45q+S2PKG9vY=
+X-Received: by 2002:a05:651c:3135:b0:3af:fe52:1b84 with SMTP id
+ 38308e7fff4ca-3b004430e44mr16510751fa.14.1796508837154; Sat, 05 Dec 2026
+ 14:13:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +58,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261126104954.441427-1-alastair@d-silva.org>
+In-Reply-To: <20261126104954.441427-1-alastair@d-silva.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sat, 5 Dec 2026 23:13:44 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmViw2Sxan+7YRg0=mc=xs7bk_VqKffOn1B5RfC9mmZNA@mail.gmail.com>
+X-Gm-Features: Aa3M54pdzIUYT7nXMOMESifCbIWacFir_zBqh4vqwLMpSjsJQF4rNHnACjW0_m0
+Message-ID: <CAD++jLmViw2Sxan+7YRg0=mc=xs7bk_VqKffOn1B5RfC9mmZNA@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: sunxi: Drop unused parameter from sunxi_grp_config_reg()
+To: "Alastair D'Silva" <alastair@d-silva.org>
+Cc: Andre Przywara <andre.przywara@arm.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	linux-gpio@vger.kernel.org, linux-sunxi@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The pull request you sent on Sat, 05 Dec 2026 15:56:46 -0300:
+On Thu, Nov 26, 2026 at 11:49=E2=80=AFAM Alastair D'Silva <alastair@d-silva=
+.org> wrote:
 
-> https://git.manguebit.org/linux.git cifs-fixes-7.4-rc6
+> sunxi_grp_config_reg() takes a pctl parameter that is never used.
+> Drop it to match the original signature.
+>
+> Fixes: 8b367fc08be4 ("pinctrl: sunxi: refactor IRQ register accessors")
+> Assisted-by: LLM
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/0fbf78feb38a18c9eb49f67ad3d3095d11c46295
+Patch applied as nonurgent fix, dropped LLM tag.
 
-Thank you!
-
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Yours,
+Linus Walleij
