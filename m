@@ -1,92 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796463499;
-	b=f0XJnNuW4zxctfYYroTF3COopCqo4RQSXlSY6v7PxgGfAzHuxbwH/M/TUh291y01NBHt
-	 E/GrNrzzd2KdTgGbsjHh0Lgdd/A7cMpGSYw/bXqQ44WwOBQ0hc+i7tFuy2UHp6HnxrglB
-	 rbfZKIbCiwB3xSUZxe5Yc1x6OWybowq89PgHIcbQ+u7cH+FzNEfN8QVGCtZoHZNenGRao
-	 D7pdWXM9a39s64ZIV8+Y9utRadTTIq31NR91AxexcdjbFwWJn4TPpi+niX5VoR7D9qjgb
-	 qeeg5dZ088UEH+Iv9Q1XlgJy6dJD9+1kD9BGAKvVdcPPBqF0slHRFZta3T4mLluKO0A==
+	t=1796463513;
+	b=lLux76T4aGGFPryTY/nsXRQWz2gbrIRxRGsz+ReIzxpi6Z/R7jIuDPERcjMOj6QH34YX
+	 8tJIIacWyoEdDrsgCFs7/9bKRyKYO2Z4rI8GhRJHi96okI6AujzGPndyhfGIFgJKqX4A9
+	 jQ0JM87qtmOYeLCHHm/XyrdO/keqauCtK2YkWIeWITJo7tqQVp+VSHVQpQuFlM2yN8hAD
+	 RAVi7Frx9jCXQU3njfLaASlaKa+W+9ke+eXBhhAdw0G21IacZ/EHFgs4CfaKgiEZom4hH
+	 EoWAu0t2vvUMXcn78El4J7riJGPX9AakHg7AvPrlA2pMC7w6zjKjkI7qHVE9h+srP4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796463499;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796463513;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yeuBeBcRTOOTOmZUfspdPCb1uST+O1xqJumUAtEYq+E=;
-	b=xU/rX70ZBvUbqSxMjQA0A7yYLTQBKCnUTPHjq5WRA03+ttr4+payicB99LCP9vwot6Ir
-	 J56AQtrrx5iQw+4sFqPqAQov7zPkciCW4Fx4CNa1eiNMOyAk4brSj3fYSt7NBbS11pYB7
-	 mAeD1bkYW01YDbjva1p0+Uudo7Z6Rs6xnS+W/exKI5pyja+Se84TXy9Wr5+iGlo9l1LdR
-	 tnTvO8ASkaCvsmmiHKKLA3SoWmnX8EoALFzZ5qKQphHp6hBRNta1CPn6yTxCzvrfbHU6p
-	 4AUTOXCDEuFKioLGq1fL934LFhLO5rFMXmrBDzWPoHtNdTHZe9jObJWbV9cE0L/TJbg==
+	bh=yP/B8bKHny/LHRQoaaiJ8sGM1Lg+z5lME4w4NidZsQ4=;
+	b=g9+5QvN4sjkkTjq15ztGv5cwdMdmDFJdHVzBo/wq7Eex+NiOfYExeZtF/FGuuidlEGtI
+	 0x7D5WPqdmK5tLoKsv4YyQUxQebJT5Qrgjw8+zmyT4+xNfrrMDFKhbCOklRm59SqNYav8
+	 MXdCBUO/aYvIOnfd9dkjUTii/wnYzX67acewroR/99z5JP2ffCpyzEpKs0OXS3/hCQ87f
+	 VwlzT/gRnYq6gO/Jdpra9M2LSQEfSMSv7mWfKVwFm1HIevEiIAQz42YXR8ulajV0jNK0a
+	 zeWgt2MR/a2iOjKaw1lZLFrcoLJw0ns4UsCVFi1Fd+PnBN7twaW/WNfYJaJQC27CClg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JqcaLymH;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oD/HwCa9";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8491A606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 09:38:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8491A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1EE606A322;
+	Sat,  5 Dec 2026 09:38:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JqcaLymH
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385c497bf94so4148558eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 01:38:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796463498; x=1797068298; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yeuBeBcRTOOTOmZUfspdPCb1uST+O1xqJumUAtEYq+E=;
-        b=JqcaLymHtfC+cYct/UajaEPFBLpdBuaiM9RdonumOHaeQqtYY2gB7nvyyb1pqNKzmi
-         SrO/9UdPeQaP4DLHIP+5XkhYhOJ4IjF7ytwzTTbvO6t+8j/D0wwA/FlonFPabTxnnMvj
-         BSDQtbcJbGBDfYvR91tNNLVxYIFRifY792aswQtBAIqdYgKRwBkx8iDmrvXiFr/g8fB9
-         sFmLOWuoRlomrLkFeBl2BNGkM9Bio9NDUVsD8BA2JZBxpbCWvswr2G6m+gIzYt7Myxn6
-         CPD49B3DLFlFZB0bFqvEYLuebf2juEPLe+TFiuagOmHSqwDlcMz4SGaQ8C1v/68JpoYE
-         fhag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796463498; x=1797068298;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yeuBeBcRTOOTOmZUfspdPCb1uST+O1xqJumUAtEYq+E=;
-        b=ynN626uZke56bDIylphSiczqQ11Eu6RwufzBLqZelRbDhs8wPfTtmMfdBceOmFbeaR
-         84JI7PzdGUkAxA2eZ6EyF7pUWzVNA9deSIW0a2/8nGx+NZqAMsDedaFtuj/vPtCy3wMp
-         pu26OFNeHBD0zu9n/xNq6iq3ZH5KTOYh2x+oiEWPsqJOwdpjCOveqOVLrQcDqQbaZ3FC
-         Hjvap7cKPev1iafT9Z0fr2weplR1AdDgqM5mFou0duGIo5+RUZKyLg7xNKPRqnywqGPg
-         F2pP4ywJpiODEhU3qSylQkxHsNW10iIkb4JlowCaR1gtCIooLOE7ho9JI/Bt9omEr9Ds
-         bNYQ==
-X-Forwarded-Encrypted: i=1; AL+hErFEjT66q3lNjRoH250HUH1bg6yl3f2NSPhJmVHQlGAJ8nFEUSzQfOrxggkiOCtR3PTEl42S0DAuLoJ2b9k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8jEvvD6ftFKnhi47yWmteaNFi+89CoBqaC5sShD6IuGv5zCcc
-	/mHW/GDmcOnDBFho7qsbbo8R44bDTGitprrsLaKo9eJ/1CmqRrbfysNPaTqD8g==
-X-Gm-Gg: AZFdTZfRnxqZ8ZfeMoET5fw1JLAME9A+fPufhE9Uaa61JJpxI+/JcLCkRnD2lUN6IuE
-	8ipJu0Ts3pzTpOr/NM7eKhRULhr4e9KP9OjfM1h9cBz/BRnH9ssQSDVNx2dPdbU2MEv5b+NqeW/
-	a0ernkgugUyjJ2EA0opS2deYg9feya429C99r36eZHQ1AxJOunwQCaFjdWkZhYYHHSrrtXcuM2P
-	48kHIgiSah3jADzdDXrvNV9r7qjAvyn6jrhSZVq0CvPkZihOEYBqiG7pNPVByr6wIIZ6p+rc2Md
-	rYFKXa+6MZXuu8Ke1ohDLDTCi3WwT1dUqsEpYVNSGSKCK6/C/84KGz+B0OQuML2IiEPyUi++mZ7
-	dWEjuufON0ySk76FtQ9mmOYVUsarurbuy7s/aRcKlw83i7PFiW+ibN/u6vYzIsk//fu26lMAElS
-	8vO7l93NlYJFegnNIMAAFaUZm/6xHg2GIvVjeLRMXJQ5Tds+HswhhzneSY8n7y9gNKtP6AK1MB4
-	SeZv1igXxiVsHhBHgF3yUAhsD3s6iUW4MsxklIbYZ9AF4FLLBfTgFLSmk97QK3HkK8nC0c+lkfP
-	dCB99DlcJQcfJgmWb6dSIMU/V2GcAXc2RJbMzZRUzlmRXXhUh1c=
-X-Received: by 2002:a05:7300:430b:b0:384:988d:6ec2 with SMTP id 5a478bee46e88-387521f68dfmr7178015eec.33.1796463498444;
-        Sat, 05 Dec 2026 01:38:18 -0800 (PST)
-Received: from localhost.localdomain ([103.178.204.68])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd32sm16146640eec.9.2026.12.05.01.38.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 01:38:18 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Subject: [PATCH] ALSA: hda: Validate codec address in get_response
-Date: Sat,  5 Dec 2026 09:37:29 +0000
-Message-ID: <20261205093729.3271-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD/HwCa9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 463D81F00936;
+	Sat,  5 Dec 2026 09:38:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796463513;
+	bh=yP/B8bKHny/LHRQoaaiJ8sGM1Lg+z5lME4w4NidZsQ4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oD/HwCa9KiUquIlh7kbRxhsWKs0VFdP2xHuXzBfWt8mN7xicfOsrB1KXdiqtd9IzY
+	 /xS9F2IgfmtqsIbmt0BVvYwtaurX7oTOcJRJYomfturBInth70Yk1elvW8sUklsHZT
+	 gEXzq6+aIx3AdreqkyV2F6Mxna+shyWayo1OJGaXWaA2iK2HWzoHmP0tKyJv5SQ+pq
+	 HOPVuqlirrav+nhdVVQ3vEZomAbiJlOBZjEHHyRrh7eWgZnE2Xrht71wxBx39C7dtJ
+	 vMRswbcUc2lXFFEoKph24jpHcraRELy8FvDkifLe7zhvcPDtbW1F7/BjN5Qi4+b3z/
+	 kWjGsG56Y7XnQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] uprobes: Fix UPROBE_COPY_INSN ordering and breakpoint removal
+Date: Sat, 05 Dec 2026 18:38:28 +0900
+Message-ID: <undine-1796463508258332281-3fedcc702673a312@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261205000123.GQ2883950@noisy.programming.kicks-ass.net>
+References: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com> <20261205000123.GQ2883950@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,39 +58,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-snd_hdac_bus_get_response() uses the codec address to access
-the response array in the PIO and RIRB paths.
+On Sat, 5 Dec 2026 01:01:23 +0100, Peter Zijlstra <peterz@infradead.org> wrote:
+> On Fri, Dec 04, 2026 at 03:01:41PM +0900, Masami Hiramatsu (Google) wrote:
+> > Hi,
+> > 
+> > This is v2 of the series fixing two bugs around UPROBE_COPY_INSN handling
+> > in kernel/events/uprobes.c (both reported by Sashiko).
+> > 
+> > The previous version is here:
+> >  https://lore.kernel.org/all/179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com/
+> > 
+> > Changes in v2:
+> >  - [1/2] Switch from test_bit() + smp_rmb() / smp_wmb() to
+> >    test_bit_acquire() paired with smp_mb__before_atomic() + set_bit()
+> >    in prepare_uprobe() and handle_swbp(), as suggested by Oleg.
+> >  - [2/2] Keep mm_flags_set(MMF_RECALC_UPROBES, mm) before checking
+> >    UPROBE_COPY_INSN so filtered-out uprobes do not leave MMF_HAS_UPROBES
+> >    stuck on mm (reported by Sashiko AI review), and use
+> >    test_bit_acquire() as suggested by Oleg.
+> > 
+> > 1. prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN,
+> >    with a memory barrier before set_bit(UPROBE_COPY_INSN, &uprobe->flags),
+> >    but the lockless fast path returns 0 without a paired acquire barrier.
+> >    On weakly-ordered architectures, a concurrent caller can observe
+> >    UPROBE_COPY_INSN set while reading stale uprobe->arch fields (such as
+> >    auprobe->bpinsn in ARM's set_swbp()). Patch 1 uses test_bit_acquire()
+> >    paired with smp_mb__before_atomic() + set_bit() in prepare_uprobe()
+> >    and converts handle_swbp() for consistency.
+> > 
+> > 2. remove_breakpoint() unconditionally calls set_orig_insn(&uprobe->arch,
+> >    ...) without checking UPROBE_COPY_INSN. If prepare_uprobe() previously
+> >    failed or never ran, uprobe->arch.insn remains zero-initialized or
+> >    unvalidated, and error cleanup, unregistration, or
+> >    uprobe_apply(..., false) can overwrite an existing third-party
+> >    software breakpoint (such as GDB) with zeroes. Patch 2 sets
+> >    MMF_RECALC_UPROBES first and then returns early if
+> >    test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) is false.
+> > 
+> > Both patches are based on v7.4-rc5.
+> > 
+> > Thank you,
+> > 
+> > Masami Hiramatsu (Google) (2):
+> >   uprobes: Add missing read memory barrier in prepare_uprobe()
+> >   uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
+> > 
+> >  kernel/events/uprobes.c | 34 ++++++++++++++++++++++++----------
+> >  1 file changed, 24 insertions(+), 10 deletions(-)
+> 
+> Thanks!
 
-An invalid codec address can cause an out-of-bounds array
-access. Add a check using snd_BUG_ON() and return -EINVAL
-when the address is greater than or equal to HDA_MAX_CODECS.
+Peter, can you give me your Ack, or will you pick these in -tip tree?
 
-This protects against invalid addresses passed by existing
-callers as well as future callers, preventing access outside
-the response array.
+Thanks,
 
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
----
- sound/hda/core/controller.c | 4 ++++
- 1 file changed, 4 insertions(+)
+>
 
-diff --git a/sound/hda/core/controller.c b/sound/hda/core/controller.c
-index 3929dd195018..6f2baf3616ec 100644
---- a/sound/hda/core/controller.c
-+++ b/sound/hda/core/controller.c
-@@ -389,6 +389,10 @@ EXPORT_SYMBOL_GPL(snd_hdac_bus_send_cmd);
- int snd_hdac_bus_get_response(struct hdac_bus *bus, unsigned int addr,
- 			      unsigned int *res)
- {
-+
-+	if (snd_BUG_ON(addr >= HDA_MAX_CODECS))
-+		return -EINVAL;
-+
- 	if (bus->use_pio_for_commands)
- 		return snd_hdac_bus_get_response_pio(bus, addr, res);
- 
 -- 
-2.55.0
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
