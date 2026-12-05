@@ -1,65 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796445407;
-	b=jsFcPeQhOAfZBIQ8MqWlyeOCJ0iRBW+iyHGNTseRS/8X+zDlF11h21jnsA95qewRw2Ds
-	 nT1ZdqpF+VGs1AyK3RuHW/ot1Ns4rWV4m4NZjhYUSWHZOgoVFpvZ6Kfq7o7z7GLFCBp/f
-	 xiv0yMoEEXdrT+3J2up/kh8KWwSEgbft1WRu83pmP9Sj8IBT2c/YXMNAXRrNmzgxFtx5Y
-	 /lpYOP3vY9uYdXtCmP5Th0fpkG2UQLx6MAouFeDr+GGkCkFwDDI0ND/dt/XHvGcXzANHZ
-	 3goeVZTQY02+YRVPYfy7zO8EQ1G4bmO8XJY7owEQhO4jqj9y6jhLkcUEgRohUQH8qhA==
+	t=1796445426;
+	b=WnN4VBa35t3Fdaf3LkTQiHu7sx8HT/ofEboSR8Z8DZV1E+2laQybpTJeLJG55Sg6sF6L
+	 IW6OcaGobwTD+zQf0fMf9ATE4BBTQOd3DV8CFdwE++xerAl6etJ1DSvqjW9HBzKw9ftDT
+	 /7ND0WJq6ZnFOgOoFjGwR7xywoNLHzI/WF99hZYA0/SZDykHcaRsTovcQv+h8A2HkaMA8
+	 CZHVf0iONQ/DjNWRkz5nOslZY2QVYmRBb8/Ire5jvKyTuPVyodaWTwKZypAev5a8w6oV9
+	 YHXVZ4xUx/O5XrRVTzYOmE1FLaAWi1xRv/AfcIO9/xQDSUENIzDZjuU7T8sQzxGGpbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796445407;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=pWpwmUt+sdpL0cxZDRxlWUyZ3FwaAKKYPq+Dhhegm0Y=;
-	b=ptDHxhmj/a7bZea/JIDtBf8S51DQ1qTa3k+1cRSudkILdOqbly7+cqJRoBrVzKfMTySC
-	 NrADoQUry/O2lf2DRD3qKfPe5LoqBL07EM7MnHErISPcsSrn2uuw8EefSRpLBRT9769pS
-	 3DPlZ+nGkjOmhjfmLusPtvr5c10a5ittdhntZ0uRr/ySCCnYi91LkwVysbZfHktDBw+ig
-	 fFAK7n8LMHeB9bYMa7Gr4xVkk5nS8cZyAehlmAyfVCGmd99US4zeK/MvxH3wp/4PYWosJ
-	 YnMhZMRg33HMayIv3Xh2icpomiyprLL5X/DZ7Rdy4tBvyPpEK4TB5CraFgcB1Ni9H9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796445426;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=3E2WOBIGZE0xUv8iarLsI3RIEFbeTyWoK2jdoPZ4Uww=;
+	b=ciYTsFjPTG+EFbf9fPJuJR/VudS4cBy8J25dIqIbvJJzIgBVUXLfDNlDC2f2wZGvWLDO
+	 BCPSVt1Yc4jkxhjoTzOD8IZSE9oIt63ZY8pjIJm4zARowOMwAJjpyxIBM3FsDMix+V3Sh
+	 L/RE2oPnXdN2xEDpCQcsejQv6pIYAynA+7CLTR2Wgk0LdaM2olI0hYibBE0+8H8J+SStz
+	 lBD3pS9cnSIfu9QukCFDKO2P1/fTKUZyYMdKbCILT7lt9S5OZ6eg2dVgHBcP/HDfmlW+7
+	 78BTiS/tWlNNDjKXdYx0q7wGCLVypVTwpHaC7eACBbeyIR5wQZy2dKFLQA1mA38sKYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f8W6oLpp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="GX/ZU0n0";
+	arc=none smtp.remote-ip=188.68.61.103
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211A2606A33A;
-	Sat,  5 Dec 2026 04:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CE5606A330
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:37:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4CE5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f8W6oLpp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29EEE1F00A12;
-	Sat,  5 Dec 2026 04:36:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796445406;
-	bh=pWpwmUt+sdpL0cxZDRxlWUyZ3FwaAKKYPq+Dhhegm0Y=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f8W6oLpp2hGetkcRqR9JIHQFcWoYIMsFehkcLALTenfl8hzy4ds2wD6Suo+rdSJMd
-	 dogbKh9y4i8hx0K7uYRdcpC0b/x73yrLA5cI+HCtUqa0lxjMFJZViv1lVcFk7luweF
-	 OJOPo4qXeyVa/1KJI6fYteyYs+zOUzJdbUMwWkTMGjLAaqdcm2rfyHZ8zQMGFE8dL1
-	 DsQMwsfvzuYS+EWhTBbRTfNUofyyey0sC8LEWxbWkAoz3LXoaSVneki8L+DU1683CZ
-	 H3LUfLbBZpU9n3CPiyXh2aOHFIl+HzHyG4vxhnNB8NizBFwxrBxjI/fldPUtWZZCVx
-	 Le9ZTVRaDvV3g==
-Subject:
- Re: [PATCH net-next v13 5/5] net: mana: use the reported HWC queue depth
-From: netdev-bot+sashiko@kernel.org
-To: weh@linux.microsoft.com
-Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
- davem@davemloft.net, pabeni@redhat.com, edumazet@google.com,
- andrew+netdev@lunn.ch, jgg@ziepe.ca, leon@kernel.org, haiyangz@microsoft.com,
- wei.liu@kernel.org, decui@microsoft.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, ernis@linux.microsoft.com, stephen@networkplumber.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
- gargaditya@linux.microsoft.com, kees+treewide@kernel.org, kees@kernel.org,
- mawasthi@linux.microsoft.com, weh@microsoft.com, edumazet@kernel.org
-Date: Sat, 05 Dec 2026 04:36:44 +0000
-Message-ID: <179644540466.3146.14682429380154028120@kernel.org>
-In-Reply-To: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.5@linux.microsoft.com>
-References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.5@linux.microsoft.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=GX/ZU0n0
+Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jhFvF0jQQz8Wx5;
+	Sat,  5 Dec 2026 05:36:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796445417;
+	bh=r4hgQlSDSAGCgHIcuJE1eV9Ou0I+zGNXdRNDSKItPj4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=GX/ZU0n0Quqwwy3IQHzbVTuqIkgyvlIY0WChqm2YS6FdY5WFoFXhHAyWpju8DaSa5
+	 K5JGC70w4b8CN9WbcNN3icJgvL3yshpdIWNPwxB9jRpFJ3BFZsHJm5Fo71jdWgADVC
+	 h/o7rCFmXjxu0OvegxH1xSi3cyOinp/VXVAZKI2jcB01zohcK8yRb9OwgIl4kb0a7X
+	 OJ633uG1hbPrQaDBdEDJAxe7xXE+mgArOyi0wkqBkUl0IgH4dzz3bKlso2/XsR9y00
+	 PNWufEVmT0SIVSmYfzh58cfFYzloQa7q6giksnOUU2TIn56PzFl0s/62z1hJ+FCeQe
+	 Q2EE3m/+JwEdg==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jhFvD74TTz8Wwf;
+	Sat,  5 Dec 2026 05:36:56 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.899
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jhFvB2YJRz8vKB;
+	Sat,  5 Dec 2026 05:36:54 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 2EC125F8B3;
+	Sat,  5 Dec 2026 05:36:49 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <5f21cb75-36ea-4fab-860f-b3a6f3442fb2@leemhuis.info>
+Date: Sat, 5 Dec 2026 05:36:48 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,198 +79,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Revert "nouveau: pci: quiesce GPU on shutdown"
+To: Lyude Paul <lyude.paul@maintainer.cc>, David Airlie <airlied@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>,
+ Marek Vasut <marex@nabladev.com>, Li Chen <me@linux.beauty>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Ole Carlsen <ole.carlsen@tutamail.com>,
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@debian.org>,
+ linux-kernel@vger.kernel.org, nouveau@lists.freedesktop.org,
+ Linux kernel regressions list <regressions@lists.linux.dev>
+References: <20261025213027.842978-1-marex@nabladev.com>
+ <b27e10f8-840b-47ca-a5e6-50db3a73313d@leemhuis.info>
+ <19567e04deaeac6d444ccc9fc0ca61a8dd348d47.camel@maintainer.cc>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <19567e04deaeac6d444ccc9fc0ca61a8dd348d47.camel@maintainer.cc>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179644540984.784531.9579477020891829156@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 2EC125F8B3
+X-NC-CID: 0TjSw6vSP1OVdsLCEgX/mp6i+dVKSP7GRNF/J8W2Vv369/WHVKM=
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 12/4/26 22:48, Lyude Paul wrote:
+> Hi - did Dave ever pick this up? I'm back so I can look at this if not
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Lo & welcome back! No, he afaics did not. Ciao, Thorsten
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> On Thu, 2026-11-26 at 08:58 +0100, Thorsten Leemhuis wrote:
+>> On 10/25/26 22:30, Marek Vasut wrote:
+>>> This reverts commit 310326bb7df4bba094a3fc60364c641c547fd923.
+>>>
+>>> This breaks shutdown on ThinkPad W510, without the offending commit
+>>> the system normally powers off, with the offending commit the
+>>> system
+>>> ends up spinning indefinitely and the CPU fan goes full throttle on
+>>> shutdown.
+>>>
+>>> The behavior was already reported in debian bugtracker multiple
+>>> times
+>>> for various other computers too, and git bisect lands as this
+>>> commit.
+>>> https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1141969
+>>> https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1146033
+>>
+>> @airlied: given that you recently applied a few nouveau bugfixes,
+>> could
+>> you maybe pick this one up, too?
+>>
+>> I'd even say it's eligible for -fixes, as I'd say this is still a
+>> somewhat recent regressions and the fix hence "should be expedited",
+>> as
+>> Linus said some time ago[1].
+>>
+>> And to make it obvious: this will reintroduce warnings during kexec
+>> the
+>> commit being reverted tried to fix. YMMV, but that seems like the
+>> smaller problem.
+>>
+>> Ciao, Thorsten
+>>
+>> [1]
+>> https://lore.kernel.org/all/CAHk-=wis_qQy4oDNynNKi5b7Qhosmxtoj1jxo5wmB6SRUwQUBQ@mail.gmail.com/
+>>
+>>> I tested the revert with Linux 7.2.12 from debian unstable, not
+>>> next
+>>> or drm trees, mainly because it was easier with debian test-patches
+>>> script on that machine.
+>>>
+>>> Signed-off-by: Marek Vasut <marex@nabladev.com>
+>>> ---
+>>> Cc: Danilo Krummrich <dakr@kernel.org>
+>>> Cc: David Airlie <airlied@gmail.com>
+>>> Cc: Li Chen <me@linux.beauty>
+>>> Cc: Lyude Paul <lyude@redhat.com>
+>>> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+>>> Cc: Maxime Ripard <mripard@kernel.org>
+>>> Cc: Ole Carlsen <ole.carlsen@tutamail.com>
+>>> Cc: Simona Vetter <simona@ffwll.ch>
+>>> Cc: Thomas Zimmermann <tzimmermann@suse.de>
+>>> Cc: Uwe Kleine-König <ukleinek@debian.org>
+>>> Cc: dri-devel@lists.freedesktop.org
+>>> Cc: linux-kernel@vger.kernel.org
+>>> Cc: nouveau@lists.freedesktop.org
+>>> ---
+>>> NOTE: Maybe the revert is not the ideal solution, but it does fix
+>>> my
+>>>       problem, and I think being able to shut computer down is a
+>>> good
+>>>       functionality to have.
+>>> ---
+>>>  drivers/gpu/drm/nouveau/nouveau_drm.c | 32 -----------------------
+>>> ----
+>>>  1 file changed, 32 deletions(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c
+>>> b/drivers/gpu/drm/nouveau/nouveau_drm.c
+>>> index 5e1336615cf6d..36c74f9edaa83 100644
+>>> --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
+>>> +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+>>> @@ -1090,37 +1090,6 @@ nouveau_pmops_resume(struct device *dev)
+>>>  	return ret;
+>>>  }
+>>>  
+>>> -static void
+>>> -nouveau_drm_shutdown(struct pci_dev *pdev)
+>>> -{
+>>> -	struct nouveau_drm *drm = pci_get_drvdata(pdev);
+>>> -	int ret;
+>>> -
+>>> -	if (!drm)
+>>> -		return;
+>>> -
+>>> -	if (drm->dev->switch_power_state == DRM_SWITCH_POWER_OFF
+>>> ||
+>>> -	    drm->dev->switch_power_state ==
+>>> DRM_SWITCH_POWER_DYNAMIC_OFF)
+>>> -		return;
+>>> -
+>>> -	ret = nouveau_do_suspend(drm, false);
+>>> -	if (ret)
+>>> -		NV_ERROR(drm, "shutdown suspend failed with:
+>>> %d\n", ret);
+>>> -
+>>> -	pci_save_state(pdev);
+>>> -	pci_disable_device(pdev);
+>>> -	pci_set_power_state(pdev, PCI_D3hot);
+>>> -	/*
+>>> -	 *  This is just to give the pci power transition time to
+>>> settle
+>>> -	 *  before an immediate kexec jump. it’s mirroring the
+>>> existing
+>>> -	 *  nouveau_pmops_suspend() behavior, which already does
+>>> -	 *  udelay(200) right after pci_set_power_state(...,
+>>> pci_d3hot). In
+>>> -	 *  ->shutdown() we’re allowed to sleep, so I used
+>>> usleep_range()
+>>> -	 *  instead of a busy-wait udelay().
+>>> -	 */
+>>> -	usleep_range(200, 400);
+>>> -}
+>>> -
+>>>  static int
+>>>  nouveau_pmops_freeze(struct device *dev)
+>>>  {
+>>> @@ -1480,7 +1449,6 @@ nouveau_drm_pci_driver = {
+>>>  	.id_table = nouveau_drm_pci_table,
+>>>  	.probe = nouveau_drm_probe,
+>>>  	.remove = nouveau_drm_remove,
+>>> -	.shutdown = nouveau_drm_shutdown,
+>>>  	.driver.pm = &nouveau_pm_ops,
+>>>  };
+>>>  
 
-- [Medium] HWC bring-up now fails with -EPROTO if the PF does not report
-  non-zero values for HWC_INIT_DATA_QUEUE_DEPTH,…
-- [Low] Beyond rebuilding the queues, the patch makes the PF-reported
-  MAX_REQUEST/MAX_RESPONSE values enforced limits on every channel,…
-
---
-
-net: mana: use the reported HWC queue depth
-
-This patch rebuilds the hardware channel at the PF-reported queue depth
-when the descriptors fit in the fixed 4 KiB rings and the reported message
-sizes match the bootstrap allocations. Otherwise it keeps the depth-one
-bootstrap queues. It also uses the reported MAX_REQUEST and MAX_RESPONSE
-values as per-request admission limits, and falls back to a depth-one
-channel if the rebuilt channel fails its test.
-
-> diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-> index 5c2385c4e1620..34987ee19a31e 100644
-> --- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
-> +++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-
-[ ... ]
-
-> @@ -1115,32 +1166,176 @@ void mana_hwc_free_retained_channel(struct gdma_context *gc)
->  	gc->hwc.gdma_context = NULL;
->  }
->  
-> -static int mana_hwc_create_bootstrap_channel(struct hw_channel_context *hwc)
-> +static int
-> +mana_hwc_validate_report(struct hw_channel_context *hwc,
-> +			 const struct mana_hwc_init_report *report,
-> +			 u32 expected_depth, bool check_depth,
-> +			 bool require_exact_msg_sizes)
-> +{
-> +	if (!report->queue_depth || !report->max_req_msg_size ||
-> +	    !report->max_resp_msg_size) {
-> +		dev_err(hwc->dev,
-> +			"HWC: invalid maxima depth=%u req=%u resp=%u\n",
-> +			report->queue_depth, report->max_req_msg_size,
-> +			report->max_resp_msg_size);
-> +		return -EPROTO;
-> +	}
-
-[ ... ]
-
-> +static int mana_hwc_finish_channel(struct hw_channel_context *hwc,
-> +				   const struct mana_hwc_init_report *report)
-> +{
-> +	int err;
-> +
-> +	/* The VF receives up to MAX_REQUEST and sends up to MAX_RESPONSE. */
-> +	hwc->rx_msg_size_limit = report->max_req_msg_size;
-> +	hwc->tx_msg_size_limit = report->max_resp_msg_size;
-> +
-> +	err = mana_hwc_test_channel(hwc);
-> +	if (err)
-> +		dev_err(hwc->dev, "Failed to test HWC: %d\n", err);
-> +
-> +	return err;
-> +}
-
-[ ... ]
-
-> +static int mana_hwc_prepare_channel(struct hw_channel_context *hwc)
-> +{
-> +	struct mana_hwc_init_report report;
-> +	u16 rebuild_depth;
-> +	int err;
-> +
-> +	err = mana_hwc_build_channel(hwc,
-> +				     HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
-> +				     &report);
-> +	if (err)
-> +		return err;
-> +
-> +	err = mana_hwc_validate_report(hwc, &report, 0, false, false);
-> +	if (err)
-> +		return err;
-
-[Severity: Medium]
-Suppose the PF never sends HWC_INIT_DATA_QUEUE_DEPTH,
-HWC_INIT_DATA_MAX_REQUEST or HWC_INIT_DATA_MAX_RESPONSE, or sends zero for
-one of them. Does this now fail the whole probe on the depth-one bootstrap
-channel?
-
-These fields start at zero from kzalloc_obj(), and
-mana_hwc_establish_channel() also clears them before ESTABLISH_HWC:
-
-	hwc->hwc_init_q_depth_max = 0;
-	hwc->hwc_init_max_req_msg_size = 0;
-	hwc->hwc_init_max_resp_msg_size = 0;
-
-So a missing event leaves a zero in the report. The -EPROTO from
-mana_hwc_validate_report() then propagates up:
-
-mana_gd_setup()
-  mana_hwc_create_channel()
-    mana_hwc_prepare_channel()
-      mana_hwc_validate_report() -> -EPROTO
-
-mana_gd_setup() then does:
-
-	err = mana_hwc_create_channel(gc);
-	if (err)
-		goto remove_irq;
-
-and the device fails to probe.
-
-Before this patch, mana_hwc_create_bootstrap_channel() received
-q_depth_max, max_req_msg_size and max_resp_msg_size and threw them away.
-The depth-one channel worked whatever the PF reported.
-
-The commit message says "Otherwise keep the bootstrap queues". With a
-missing or zero report, the result is a probe failure instead.
-
-The zero check seems to be needed only because mana_hwc_finish_channel()
-now uses the reported sizes as admission limits. Would falling back to
-HW_CHANNEL_MAX_REQUEST_SIZE and HW_CHANNEL_MAX_RESPONSE_SIZE on the
-bootstrap path keep the old behaviour?
-
-> +
-> +	if (!mana_hwc_depth_fits(report.queue_depth)) {
-> +		dev_warn(hwc->dev,
-> +			 "HWC depth %u exceeds ring capacity, keeping bootstrap\n",
-> +			 report.queue_depth);
-> +	} else if (report.queue_depth >
-> +		   HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH &&
-> +		   (report.max_req_msg_size != HW_CHANNEL_MAX_REQUEST_SIZE ||
-> +		    report.max_resp_msg_size != HW_CHANNEL_MAX_RESPONSE_SIZE)) {
-> +		dev_warn(hwc->dev,
-> +			 "HWC maxima req=%u resp=%u differ from rebuild policy %u/%u, keeping bootstrap\n",
-> +			 report.max_req_msg_size, report.max_resp_msg_size,
-> +			 HW_CHANNEL_MAX_REQUEST_SIZE,
-> +			 HW_CHANNEL_MAX_RESPONSE_SIZE);
-> +	} else if (report.queue_depth >
-> +		   HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH) {
-> +		rebuild_depth = report.queue_depth;
-> +		return mana_hwc_rebuild_channel(hwc, rebuild_depth, &report);
-> +	}
-> +
-> +	return mana_hwc_finish_channel(hwc, &report);
-
-[Severity: Low]
-The "keeping bootstrap" branches fall through to here. That means
-mana_hwc_finish_channel() applies the PF-reported maxima even when the
-bootstrap queues are kept:
-
-	hwc->rx_msg_size_limit = report->max_req_msg_size;
-	hwc->tx_msg_size_limit = report->max_resp_msg_size;
-
-mana_hwc_try_get_msg_index() now rejects every request above those
-limits:
-
-	req_limit = mana_hwc_get_max_req_size(hwc);
-	resp_limit = min(hwc->rx_msg_size_limit, hwc->max_req_msg_size);
-	if (req_len > req_limit || resp_len > resp_limit) {
-		...
-		return -EMSGSIZE;
-	}
-
-Suppose a PF reports maxima below 4 KiB and smaller than an existing
-request, such as the gdma_verify_ver_req sent during probe. Could requests
-that used to succeed on the bootstrap channel now fail with -EMSGSIZE?
-
-mana_gd_create_dma_region() and mana_ib_gd_create_dma_region() also change.
-They now limit and batch CREATE_DMA_REGION and ADD_PAGES messages with
-mana_hwc_get_max_req_size() instead of hwc->max_req_msg_size, the RQ
-stride. When both reported values equal the HW_CHANNEL_* constants, the
-result matches the old code.
-
-The commit message only says "MAX_RESPONSE limits what the VF can send;
-MAX_REQUEST limits what it can receive." Could it mention that these limits
-also apply when the bootstrap queues are kept? Could it also mention that
-drivers/infiniband/hw/mana/main.c changes under this net: mana: subject?
-
->  }
->  
->  int mana_hwc_create_channel(struct gdma_context *gc)
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.0%40linux.microsoft.com
