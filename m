@@ -1,68 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796437162;
-	b=G3jL1bp3RX/QCYHONf0AN5+n6BZqMKmSbR+HTBCn8jmNhl2ByPoFAU2KYzkyHfNtRSsq
-	 s1SGr4WcdjJt9pfbm+Hn6IByXcfxVA8vjTBLf4Ydo4ReAdGxf60W64BZcU/BEZ8rSLNh0
-	 lZ3ARYeKDS16jMzaXIki1AV49CVr9MIWyuwuRP5SMSGHCSRjcN8eM9g1lxO9qb2oZOxyi
-	 uHCRRkatCziZcwdR43OLYKLgazPByJhiF4yWXqgt5DYyhHdLHqEauU8Ds8wqMDXc1lVHe
-	 +omH6yk/WSbGUi+78FXhBtfrtYavklEc7P/vLLnwGscdlYo/c+v3+8e9J/EJi9rex2Q==
+	t=1796437199;
+	b=0fS64k/3mpDdx42WODeJZFEmDyJwzg3GjFkK6fM2mMpu/tCOkkHFwN96I87U16s+mcr3
+	 fOajZ+ZBibXPDuwztJdh7tgEUJSfos5W+rA8Jv+wVh8CeBy0oz332Hg64zWslgPDKeWgK
+	 iTav1jvgX/UQdD+zCDajo+Ftd8P2IHLgI+O8s9t/CYIkEZLyigfVPU1MCxbg0m6Zb7MZt
+	 jy9OWY9UP7g4VeKdseXnHLeH1gwgHBwI5wmVhak10wd1sPKgkeVXtmWvqKu74YcltimaU
+	 Tzr1zN2NXfYGuYPsHuEcf/OdL+5qd1UbeYE5OR4KOnQLi07gO+8BqYkhz3opIB86Jrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796437162;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=UY3qG8kqyjzA7t1TzFuHyYfrY+nuIR9b+vDT/giNllA=;
-	b=x2/kvUfughGiXXGcmMgd5JjNHGTZhSDMXlSE4AKB74wFt6Kf+bOt2CHHcCcuc37i4VCm
-	 qUtlx4oLi0PCCE5LprB8bhoMXd27F+Nbr7s1IFaxS/d7t9PhJt+DsGVbrevTkVidgTySZ
-	 xEi3p/jl5wofP/k57lDI/IJDz3vsx0u+Lmo4Yeu0DEKfy7/Kft2Lhiw2GO+6MhLaTctdk
-	 nxEcZu5CMyD8Qfer0FSCwv0ZuxteeJEJXTEhzUkEGsgewv9bo4Luaan0ShsLJa6UcmW1R
-	 xUxp721Nnn1vkIkLneXNAqXWBG9gq/TteCWIxk6/8TuruSzQlx76kTNoT1GvSPKqMrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796437199;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:Sender:X-CM-SenderInfo;
+	bh=S/gaAMkLDSZdsEs8hJ8kWHsPqbfGv3CL3If3XWbazYw=;
+	b=jNw0gHlbQZa87XWnfkTHixIySADtrZzsOTLa0TQCqbORiJNdhIpiT8FtUqH/741rdxbf
+	 zL33aNJG0SEkSc67gKaHFCKbt6+dGHgQQacgBTkNA//08p2Tfc0jqvkso8eqO+mETLI3X
+	 p7i1buJxWXHdoZcY5cXV9wWGZ9JKvWyhGzB2dDbTCKFXFBf773qq9tVRAjJvE0scWH2sD
+	 RiOV49vOYEfwIPbtTrqdI0N/B/LXhRg4qD9EYTu2lNYxObl3HwJZBgBlWKLvkHBQI2ZZ/
+	 GBcvPNJoZsdOyeHoAfEXzmXNYkNLgmdY4gtIpWsa3hZ4se8tlG3oiuGHU2RmgtwufeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqJYJ7CL;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=xiaomi.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=R3ebBWAT;
+	arc=none smtp.remote-ip=220.197.31.8
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88632606A32F;
-	Sat,  5 Dec 2026 02:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88632606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FC8606A32D;
+	Sat,  5 Dec 2026 02:19:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39FC8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=xiaomi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqJYJ7CL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796437161; x=1827973161;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=UY3qG8kqyjzA7t1TzFuHyYfrY+nuIR9b+vDT/giNllA=;
-  b=XqJYJ7CLBdexmNz679JygaHKeAaVhhivbFn8q5tnglgZoh+N5l6hACZX
-   cFik9VTDxMBlo5s1bkSI+xTdyKEKXySXpw+fLfvM80asTV3hLaTPeEX43
-   E5n7ek3AEoHXJi4Powf0O7l/Dp0+5EfJt+55MVClqz7aPom1nPRYPhT5K
-   kk+qkDGnx4ewviTT1o1fj4lWvQ4ImhwJQod8TQYeOWsSJlf4zd8BPUujp
-   Cmh2zNWbzQYuXMxFlmjhiC+W1OhW+qVMZcfVEgb1nyTurenv+OXvXr7EL
-   c+IBfXzqKEh2Z/5WlXDLXdEfL9xTjy2kPU3q7YgKr2ynmvg9KQJrkbHMp
-   g==;
-X-CSE-ConnectionGUID: GCp75II8Qgya8lB1Ntp/Qw==
-X-CSE-MsgGUID: ef2rlACVRTqFIetQdarAsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5406670"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5406670"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:19:20 -0800
-X-CSE-ConnectionGUID: X0aeOggARhOUy0+2EkbrFQ==
-X-CSE-MsgGUID: yi5f4g+CR067Hk1QRKni7Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14476874"
-Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:19:16 -0800
-Message-ID: <ba6e9695-51ae-4b9b-a10f-1257d69bb569@linux.intel.com>
-Date: Sat, 5 Dec 2026 10:19:13 +0800
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=R3ebBWAT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=S/
+	gaAMkLDSZdsEs8hJ8kWHsPqbfGv3CL3If3XWbazYw=; b=R3ebBWATur78yGSkdQ
+	mDzs45zms1CQiUTEvgCX3RdBzimLK6sjTjuLXHbu/P843Xvk3GsL/aLyoKp9yt8T
+	N9KCyi3U1gNBDKfe4MLWMw9Upts5Q80HqgGA0rekX0hrl0rDN40mta6oIIE9qHbC
+	Yg/T7ha+T1W7jdKTrIO0sXpcA=
+Received: from nzzhao-ThinkCentre-M760t.mioffice.cn (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSkvCgBXVuhbdBNrmzPXDw--.49035S2;
+	Sat, 05 Dec 2026 10:18:05 +0800 (CST)
+From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Nanzhe Zhao <zhaonanzhe@xiaomi.com>,
+	linux-mm@kvack.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jens Axboe <axboe@kernel.dk>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Minchan Kim <minchan@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Chris Li <chrisl@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Ying Huang <ying.huang@intel.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Kanchana P Sridhar <kanchana.p.sridhar@intel.com>,
+	Wajdi K Feghali <wajdi.k.feghali@intel.com>,
+	Bala Seshasayee <bala.seshasayee@linux.intel.com>,
+	Nick Terrell <terrelln@fb.com>,
+	Barry Song <baohua@kernel.org>,
+	Tangquan Zheng <zhengtangquan@oppo.com>,
+	Bo Zhang <zhangbo56@xiaomi.com>
+Subject: [RFC PATCH v5 0/4] zram/zsmalloc: multi-page compression for large folios
+Date: Sat,  5 Dec 2026 10:17:59 +0800
+Message-ID: <20261205021803.3704464-1-zhaonanzhe@xiaomi.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,316 +82,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Pranjal Shrivastava <praan@google.com>,
- Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
- Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
- Pratyush Yadav <pratyush@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- David Matlack <dmatlack@google.com>,
- Andrew Morton <akpm@linux-foundation.org>, Vipin Sharma
- <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>,
- Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
-Subject: Re: [PATCH v8 17/18] iommufd: Add APIs to preserve/unpreserve a vfio
- cdev
-To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- David Woodhouse <dwmw2@infradead.org>
-References: <20261123044949.3610702-1-skhawaja@google.com>
- <20261123044949.3610702-18-skhawaja@google.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261123044949.3610702-18-skhawaja@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSkvCgBXVuhbdBNrmzPXDw--.49035S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3WF1xGrW8Zr13GF15ur17ZFb_yoW7KrWfpF
+	W5K34fCr1kWFyxJr4kZws2kF1rKayrWFW5Ga45G348Ca4rGF97ZFyDKF15Ja4UCrnxWFWD
+	ZFs0qr1Dur1jvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIMKZUUUUU=
+Sender: nzzhao@126.com
+X-CM-SenderInfo: xq22xtbr6rjloofrz/xtbBsB3To2sTdF2t9gAA3X
 
-On 11/23/2026 12:49 PM, Samiullah Khawaja wrote:
-> Add APIs that can be used to preserve and unpreserve a vfio cdev. Use
-> the APIs exported by the IOMMU core to preserve/unpreserve device.
-> 
-> The LUO token of the preserved iommufd is fetched and returned back to
-> the caller as that can be used during restore to get the restored
-> iommufd.
-> 
-> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-> Reviewed-by: Pranjal Shrivastava <praan@google.com>
-> ---
->   drivers/iommu/iommufd/device.c          | 154 ++++++++++++++++++++++++
->   drivers/iommu/iommufd/iommufd_private.h |   3 +
->   drivers/iommu/iommufd/liveupdate.c      |  26 ++++
->   include/linux/iommufd.h                 |  27 +++++
->   4 files changed, 210 insertions(+)
-> 
-> diff --git a/drivers/iommu/iommufd/device.c b/drivers/iommu/iommufd/device.c
-> index 1b0bdf57ac8a..ebfc96445f71 100644
-> --- a/drivers/iommu/iommufd/device.c
-> +++ b/drivers/iommu/iommufd/device.c
-> @@ -2,6 +2,7 @@
->   /* Copyright (c) 2021-2022, NVIDIA CORPORATION & AFFILIATES
->    */
->   #include <linux/iommu.h>
-> +#include <linux/iommu-liveupdate.h>
->   #include <linux/iommufd.h>
->   #include <linux/pci-ats.h>
->   #include <linux/slab.h>
-> @@ -686,6 +687,10 @@ int iommufd_hw_pagetable_attach(struct iommufd_hw_pagetable *hwpt,
->   	int rc;
->   
->   	mutex_lock(&igroup->lock);
-> +	if (iommufd_device_is_preserved(idev)) {
-> +		rc = -EBUSY;
-> +		goto err_unlock;
-> +	}
->   
->   	attach = xa_cmpxchg(&igroup->pasid_attach, pasid, NULL,
->   			    XA_ZERO_ENTRY, GFP_KERNEL);
-> @@ -869,6 +874,10 @@ iommufd_device_do_replace(struct iommufd_device *idev, ioasid_t pasid,
->   	int rc;
->   
->   	mutex_lock(&igroup->lock);
-> +	if (iommufd_device_is_preserved(idev)) {
-> +		rc = -EBUSY;
-> +		goto err_unlock;
-> +	}
->   
->   	attach = xa_load(&igroup->pasid_attach, pasid);
->   	if (!attach) {
-> @@ -1135,6 +1144,9 @@ void iommufd_device_detach(struct iommufd_device *idev, ioasid_t pasid)
->   {
->   	struct iommufd_hw_pagetable *hwpt;
->   
-> +	if (pasid == IOMMU_NO_PASID)
-> +		iommufd_device_unpreserve(idev);
+When large folios are compressed at a larger granularity, we observe
+a notable reduction in CPU usage and a significant improvement in
+compression ratios.
 
-Could you add a comment explaining why detaching IOMMU_NO_PASID silently
-unpreserves the device?
+mTHP's ability to be swapped out without splitting and swapped back in
+as a whole allows compression and decompression at larger granularities.
 
-> +
->   	hwpt = iommufd_hw_pagetable_detach(idev, pasid);
+This patchset enhances zsmalloc and zram by adding support for dividing
+large folios into multi-page blocks, typically configured with a
+2-order granularity. Without this patchset, a large folio is always
+divided into nr_pages 4KiB blocks.
 
-This also races with iommufd_device_preserve(). igroup->lock is dropped
-between iommufd_device_unpreserve() and iommufd_hw_pagetable_detach(),
-so a concurrent iommufd_device_preserve() can slip into that window, see
-the device still attached, and succeed. The device then ends up detached
-while still marked as preserved.
+The granularity can be set using the ZSMALLOC_MULTI_PAGES_ORDER
+setting, where the default of 2 allows all anonymous THP to benefit.
 
->   	if (!hwpt)
->   		return;
-> @@ -1749,3 +1761,145 @@ int iommufd_get_hw_info(struct iommufd_ucmd *ucmd)
->   	iommufd_put_object(ucmd->ictx, &idev->obj);
->   	return rc;
->   }
-> +
-> +#ifdef CONFIG_IOMMU_LIVEUPDATE
-> +static bool _iommufd_device_has_pasid_attachments(struct iommufd_device *idev)
-> +{
-> +	struct iommufd_group *igroup = idev->igroup;
-> +	unsigned long start = IOMMU_NO_PASID;
-> +
-> +	if (xa_find_after(&igroup->pasid_attach, &start, UINT_MAX, XA_PRESENT))
-> +		return true;
-> +
-> +	return false;
+Examples include:
+* A 16KiB large folio will be compressed and stored as a single 16KiB
+  block.
+* A 64KiB large folio will be compressed and stored as four 16KiB
+  blocks.
 
-Nit: this can simply be
+We captured anonymous pages from four Android applications on a Pixel 6.
+To evaluate throughput, we allocate a buffer via mmap(MAP_PRIVATE |
+MAP_ANONYMOUS), populate it with the captured pages, and invoke
+madvise(MADV_PAGEOUT) to swap the buffer out to zram, measuring the
+pageout duration. We then sequentially touch every 4 KiB page to fault
+them back in from zram, measuring the swapin duration.
 
-         return xa_find_after(...) != NULL;
+For example, testing the 143 MiB WeChat corpus (times in seconds;
+w/o: without the patch, w/: with the patch):
 
-?
+Algorithm  pageout w/o (s)  pageout w/            swapin w/o (s)  swapin w/
+lz4        0.247            0.210 (-14.8%)        0.137           0.113 (-17.6%)
+lzo-rle    0.240            0.207 (-13.7%)        0.149           0.123 (-17.5%)
+zstd       0.567            0.452 (-20.4%)        0.258           0.192 (-25.6%)
 
-Also, how about dropping the leading underscore. There is no non-
-underscore version of this helper.
+In v4 [2], we discussed and tested the two design issues left from v3:
 
-> +}
-> +
-> +/**
-> + * iommufd_device_preserve() - Preserve an iommufd device across live update
-> + * @s: Live update session
-> + * @idev: Target iommufd device
-> + * @iommufd_tokenp: Pointer to store outgoing iommufd token
-> + *
-> + * Return: 0 on success, or negative error code.
-> + */
-> +int iommufd_device_preserve(struct liveupdate_session *s,
-> +			    struct iommufd_device *idev,
-> +			    u64 *iommufd_tokenp)
-> +{
-> +	struct iommufd_hwpt_paging *hwpt_paging;
-> +	struct iommufd_hw_pagetable *hwpt;
-> +	struct iommufd_attach *attach;
-> +	struct iommufd_group *igroup;
-> +	int ret;
-> +
-> +	if (!idev)
-> +		return -EINVAL;
-> +
-> +	if (iommufd_device_is_noiommu(idev))
-> +		return -EOPNOTSUPP;
-> +
-> +	igroup = idev->igroup;
-> +	mutex_lock(&igroup->lock);
-> +	if (idev->liveupdate_preserved) {
-> +		ret = -EBUSY;
-> +		goto out;
-> +	}
-> +
-> +	if (_iommufd_device_has_pasid_attachments(idev)) {
-> +		ret = -EOPNOTSUPP;
-> +		goto out;
-> +	}
-> +
-> +	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
-> +	if (!attach) {
-> +		ret = -ENOENT;
-> +		goto out;
-> +	}
-> +
-> +	if (!xa_load(&attach->device_array, idev->obj.id)) {
-> +		ret = -ENOENT;
-> +		goto out;
-> +	}
-> +
-> +	hwpt = attach->hwpt;
-> +	if (!hwpt_is_paging(hwpt)) {
-> +		ret = -EOPNOTSUPP;
-> +		goto out;
-> +	}
-> +
-> +	hwpt_paging = to_hwpt_paging(hwpt);
-> +	ret = liveupdate_get_token_outgoing(s, idev->ictx->file, iommufd_tokenp);
-> +	if (ret)
-> +		goto out;
-> +
-> +	if (!hwpt_paging->liveupdate_preserved) {
-> +		ret = -EINVAL;
-> +		goto out;
-> +	}
-> +
-> +	ret = iommu_preserve_device(hwpt_paging->common.domain,
-> +				    idev->dev,
-> +				    *iommufd_tokenp);
-> +
-> +	if (!ret)
-> +		idev->liveupdate_preserved = true;
-> +out:
-> +	mutex_unlock(&igroup->lock);
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_NS_GPL(iommufd_device_preserve, "IOMMUFD");
-> +
-> +/**
-> + * iommufd_device_unpreserve() - Unpreserve an iommufd device
-> + * @idev: Target iommufd device
-> + */
-> +void iommufd_device_unpreserve(struct iommufd_device *idev)
-> +{
-> +	struct iommufd_hwpt_paging *hwpt_paging;
-> +	struct iommufd_hw_pagetable *hwpt;
-> +	struct iommufd_attach *attach;
-> +	struct iommufd_group *igroup;
-> +
-> +	if (!idev)
-> +		return;
-> +
-> +	igroup = idev->igroup;
-> +	mutex_lock(&igroup->lock);
-> +	if (!idev->liveupdate_preserved)
-> +		goto out;
-> +
-> +	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
-> +	if (!attach) {
-> +		WARN(1, "IOMMU_NO_PASID attachment not found");
-> +		goto out;
-> +	}
-> +
-> +	hwpt = attach->hwpt;
-> +	if (WARN(!hwpt_is_paging(hwpt), "Attached HWPT is not a paging HWPT"))
-> +		goto out;
-> +
-> +	hwpt_paging = to_hwpt_paging(hwpt);
-> +	if (!hwpt_paging->liveupdate_preserved) {
-> +		WARN(1, "Attached domain is not preserved");
-> +		goto out;
-> +	}
-> +
-> +	iommu_unpreserve_device(idev->dev);
-> +	idev->liveupdate_preserved = false;
-> +out:
-> +	mutex_unlock(&igroup->lock);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(iommufd_device_unpreserve, "IOMMUFD");
-> +
-> +/**
-> + * iommufd_device_is_preserved() - Check if an iommufd device is preserved
-> + * @idev: Target iommufd device
-> + *
-> + * Return: true if preserved, false otherwise.
-> + */
-> +bool iommufd_device_is_preserved(struct iommufd_device *idev)
-> +{
-> +	return idev && idev->liveupdate_preserved;
-> +}
-> +EXPORT_SYMBOL_NS_GPL(iommufd_device_is_preserved, "IOMMUFD");
-> +#endif
+The first issue is internal fragmentation in zsmalloc. Multi-page
+compression increases the class gap between adjacent size classes,
+and unused memory in partially filled zspages grows by ~1.8 to 2.4 MiB
+across our tested apps. However, because the object count drops by
+~74%, combined with better compression ratios, total memory
+consumption actually decreases. For a synthetic extreme case
+constructed to maximize class padding, memory overhead can increase
+by up to 5.0% under the default chain size.
 
-[...]
+The second issue is partial read. When order-2 swapin allocation fails
+under memory pressure, falling back to order-0 requires decompressing
+the entire 16 KiB block for a single 4 KiB fault. Allowing direct
+reclaim (__GFP_RECLAIM) for order-2 swapin eliminated over 99.9% of
+partial decompressions (from 235k down to 218 in our stress test),
+speeding up swapin by 8.3% without observable stall regression.
 
-> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
-> index 3087f5b2def8..1ad2a21cfcdf 100644
-> --- a/include/linux/iommufd.h
-> +++ b/include/linux/iommufd.h
-> @@ -9,6 +9,7 @@
->   #include <linux/err.h>
->   #include <linux/errno.h>
->   #include <linux/iommu.h>
-> +#include <linux/liveupdate.h>
+In v5, we would like to further discuss the compatibility of multi-page
+compression with zram recompression and backing-device writeback.
+Currently, zram recompression and backing-device writeback assume that
+every slot corresponds to an independent PAGE_SIZE object. In v5, we
+temporarily enforce mutual exclusion via Kconfig. We would like to
+discuss the preferred architectural direction for full compatibility.
 
-Nit: Would a forward declaration of "struct liveupdate_session;" be
-enough here? There seems to be no need to pull liveupdate.h into every
-user of linux/iommufd.h.
+Regarding architecture support, on MIPS with D-cache aliasing,
+flush_dcache_page() only flushes a single page. However, MIPS does not
+support THP_SWAP, so multi-page swap-in cannot occur there. Non-swap
+multi-page block I/O is left out of scope for now.
 
->   #include <linux/refcount.h>
->   #include <linux/types.h>
->   #include <linux/xarray.h>
-> @@ -215,6 +216,14 @@ int iommufd_access_rw(struct iommufd_access *access, unsigned long iova,
->   int iommufd_vfio_compat_ioas_get_id(struct iommufd_ctx *ictx, u32 *out_ioas_id);
->   int iommufd_vfio_compat_ioas_create(struct iommufd_ctx *ictx);
->   int iommufd_vfio_compat_set_no_iommu(struct iommufd_ctx *ictx);
-> +
-> +#ifdef CONFIG_IOMMU_LIVEUPDATE
-> +int iommufd_device_preserve(struct liveupdate_session *s,
-> +			    struct iommufd_device *idev,
-> +			    u64 *iommufd_tokenp);
-> +void iommufd_device_unpreserve(struct iommufd_device *idev);
-> +bool iommufd_device_is_preserved(struct iommufd_device *idev);
-> +#endif
->   #else /* !CONFIG_IOMMUFD */
->   static inline struct iommufd_ctx *iommufd_ctx_from_file(struct file *file)
->   {
-> @@ -399,4 +408,22 @@ static inline void iommufd_viommu_destroy_mmap(struct iommufd_viommu *viommu,
->   {
->   	_iommufd_destroy_mmap(viommu->ictx, &viommu->obj, offset);
->   }
-> +
-> +#if !IS_ENABLED(CONFIG_IOMMU_LIVEUPDATE) || !IS_ENABLED(CONFIG_IOMMUFD)
-> +static inline int iommufd_device_preserve(struct liveupdate_session *s,
-> +					  struct iommufd_device *idev,
-> +					  u64 *iommufd_tokenp)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +
-> +static inline void iommufd_device_unpreserve(struct iommufd_device *idev)
-> +{
-> +}
-> +
-> +static inline bool iommufd_device_is_preserved(struct iommufd_device *idev)
-> +{
-> +	return false;
-> +}
-> +#endif
->   #endif
+Changes since v4:
+* Rebased onto akpm/mm-new (7.4-rc4).
+* Patch 1 (zsmalloc):
+  - Clamped the last base size class to PAGE_SIZE and offset multi-page
+    classes by 1 to prevent class index collisions on 16K/64K kernels.
+  - Converted obj_write() cross-page copying to kmap_local_zpdesc().
+  - Updated set_first_obj_offset() assertion to check ZS_MAX_ALLOC_SIZE.
+  - Added 'depends on 64BIT' to avoid handle index overflow on 32-bit LPAE.
+* Patch 2 (zram):
+  - Adopted the aligned head slot lock model: all slot operations (read,
+    write, discard, notify) serialize on the head slot lock of the
+    multi-page slots group.
+  - slot_free() frees the multi-page object through the head slot, and also
+    frees any single-page objects left behind on tail slots by failed
+    zram_slot_free_notify trylocks to prevent leaks.
+  - Fixed partial write RMW concurrency: recheck the multi-page flags under
+    the head slot lock; if the multi-page slot was concurrently freed,
+    return -EAGAIN to let the caller retry through the single-page path.
+  - Corrected zram_bio_discard() to compute slot-relative offsets and
+    re-lock the single-page slot if the multi-page slot was concurrently freed.
+    Note that this series only supports swap-generated discard, which is
+    issued in full swap-cluster units under CLUSTER_FLAG_DISCARD. Direct
+    block-layer discard is currently not supported.
+  - Enforced Kconfig mutual exclusion with ZRAM_WRITEBACK and ZRAM_MULTI_COMP.
+* Patch 4 (swap):
+  - Added __GFP_NORETRY to order-2 swapin direct reclaim to prevent premature
+    OOM invocations on allocation failure.
 
-Thanks,
-baolu
+[1] v3: https://lore.kernel.org/all/20241121222521.83458-1-21cnbao@gmail.com/
+[2] v4: https://lore.kernel.org/all/20261115024455.1465726-1-zhaonanzhe@xiaomi.com/
+
+Barry Song (1):
+  zram: backend_zstd: use multi-page size for zstd parameter setup
+
+Nanzhe Zhao (1):
+  mm: swap: allow direct reclaim for synchronous multi-page swapin
+
+Tangquan Zheng (2):
+  mm: zsmalloc: support objects compressed based on multiple pages
+  zram: support compression at the granularity of multi-pages
+
+ Documentation/ABI/testing/sysfs-block-zram  |  13 +
+ Documentation/admin-guide/blockdev/zram.rst |   3 +
+ Documentation/mm/zsmalloc.rst               |  51 +-
+ drivers/block/zram/Kconfig                  |  10 +
+ drivers/block/zram/backend_zstd.c           |   4 +-
+ drivers/block/zram/zcomp.c                  |  36 +-
+ drivers/block/zram/zcomp.h                  |  18 +-
+ drivers/block/zram/zram_drv.c               | 705 +++++++++++++++++---
+ drivers/block/zram/zram_drv.h               |  43 ++
+ include/linux/zsmalloc.h                    |  10 +-
+ mm/Kconfig                                  |  41 +-
+ mm/swap_state.c                             |   7 +
+ mm/zsmalloc.c                               | 259 ++++---
+ 13 files changed, 1009 insertions(+), 191 deletions(-)
+
+-- 
+2.43.0
+
