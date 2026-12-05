@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796469749;
-	b=P/u64/wiBav+GpUWtqk2c0AU2bi7I8xsbjf0hnVEkxDKSpO91fNoaXdVbqq/VdPB9gW/
-	 ZFS16euI9YCxvgN/K+cuLXsUiTeeT70rVg74sE1j8WhyYQTKVqhVTxmXWru9hfhdoR37p
-	 qA26mU19lpsUu4vd89gy3ODx3CJEDfNt8Wu2Z3LiEu6L4aukrL56+eKLT/IHex952X0Vy
-	 N6Za/qZjaMBl/b2evP91PaItnSfpFK60UwYfk7pfEEEqSn11yYmZki9IlQtLHdUzxPO0G
-	 X4+xNgzmjP+i+ljTvSar8H6Dy1pYleJKe7ujCOKSuy7ClSaD85LDaH8E0rKl8AeUkcQ==
+	t=1796469782;
+	b=BeYtRqaxRpdKiizaZLAtuK+mPDa+xHcaab5Eaq4rmaP+WwxTMnQQlZD+PT7pDaQnDLtd
+	 qgU898IMwNkWDDzLAO7+/5lzUDTqdwOvMWAxJYFLn9s4uLp2kKvsf5XeoihWdJL7T/9ix
+	 Ih//tar/OqS0WlF6No/1aqrV/1Ohro9vBTEzVj5K4wpdJzVpJx6uYg9kw8DbiZNBkpVBD
+	 v28t5xZD+gyYzeoNCDbPF5KwPOEFRDiETu8mEpu6BUQ07jLKXLbVnsL3dEaJ+RGlezHKG
+	 9ucVAiGCgk2ym2bKgKvAt5dlxABSFArnEBufGNGxjdIIvATYhsvu+KXcoavMuuFSbkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796469749;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=SrqAuh5nwPUIVCug+Qi8/ehh/JVzdzAGFeDt3dz11HI=;
-	b=lfd4U/BF0pnX7TepYvvWSJ284gmkdzXEI64Cn5g3LuGICnbIpA5G1P1DIjxTByE1hla7
-	 AeenzCzYqKEZhGz7VXhqDYa013JSNgXUhEfgTcR2sZy2akPkMmIkjA7yaec1ZC/4kkJhQ
-	 526EPmfaDzoBntkj9k/xBzyNkGPzIIo2itwuX8hNVyFvjIL4nKO+ohEyEbvsfzg1x2uqx
-	 oiF3FqrMajH2rZxlQWRECLNMTkege0Knyg+ytP6JF3p47qERQsydcNNNpU4Rg1jtZqvjJ
-	 sMrduXDUEjo3dNsj0QsxQxOGgO1I4JIQSMxP7cSEVbRn6S/cqwWb8ZRYBUMAP5lwesA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796469782;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=rtIb5b6cd8rEqU8pmyfhuZWycznA3q/ZGgskh9PXPh4=;
+	b=hAEDa76kbZ8TQxzOKzOBPopMx2UJQUr+sP57s8ckBoUQi3k2SAzhH23L+102eO5GE2tH
+	 DbGNAR/w5fL9h+PNZoH2hhW8UsbZmh6luMqoB0heIH/eBShB9vzF4Nj/VbLPvP6fT2qIM
+	 Ef+a0skm3JVXW/8Nb6S+3ns4Jvse9a5sDn/eDPTD5EcLvoWqTbKHT8oSYyBTXnIAawVKB
+	 tebrP2eUCb//epRaDe/tm7MwHQ5/+rruWYxcCtNeL+/U0FaH/ucI9lR5EdKqPoRXabnZq
+	 edDuXl9v8W+TyK0gg+owbsPKD+CQvPS1UdCtK2c4wOfnMpaIlBF4tH/fRQdUm08Yx7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZwerxESC;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7377A606A322;
-	Sat,  5 Dec 2026 11:22:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7377A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZwerxESC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796469750; x=1828005750;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=SrqAuh5nwPUIVCug+Qi8/ehh/JVzdzAGFeDt3dz11HI=;
-  b=ZwerxESC6tcIQpL0SuZk7XO0GOYgGmcoQTVEp7PY98HW1xKsD6HloEWp
-   2kK2CP6/msBF8eCMRfSvssBJacVw8WcVJoX+e4Is2TqhZevAsHUbTN+fd
-   6pdhu+B/IFm8BqTjLQlUwqI98D4MtciWAxUC4/HOgKkspy69wi6gOelJ+
-   BzB9YeQ1WR1DzYAtUNx9eyAlkSE9A6rDHp9Vi7UFfjD9xAD7718UiiN9r
-   8SDCvkufMa2zWfAZXBzLNBmWuW97FBfLyH07MBBoPAbtY08lVwcDCbZ98
-   ECNALpffcLx7MIec7vtE+hDxUOdjXq99hUZNK/CSh1xB0CeNyTZSNCNEf
-   A==;
-X-CSE-ConnectionGUID: xG+1kdHKQJaCu0DjQocDHg==
-X-CSE-MsgGUID: HedjbcOTS42dRf4xwZ2qjw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5451645"
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5451645"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:22:29 -0800
-X-CSE-ConnectionGUID: /1V215F1TwekueawJhQfNw==
-X-CSE-MsgGUID: T/R6CiB9Ramjbs8C89aqSQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5753047"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:22:26 -0800
-Date: Sat, 5 Dec 2026 13:22:22 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Jack Wang <163wangjack@gmail.com>
-Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, xiyou.wangcong@gmail.com,
-	jiri@resnulli.us, davem@davemloft.net, edumazet@google.com,
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
-	victor@mojatatu.com, mhm.dawod@gmail.com, esalomatkina@ispras.ru,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v5 2/2] net/sched: cbs: use atomic64_t for idleslope
- and sendslope
-Message-ID: <axPz7kAf0hEBQa-v@ashevche-desk.local>
-References: <20261205073304.86227-1-163wangjack@gmail.com>
- <20261205073304.86227-3-163wangjack@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8A9606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 11:23:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8A9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-702a9029845so1497768eaf.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 03:23:02 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796469781; x=1797074581;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rtIb5b6cd8rEqU8pmyfhuZWycznA3q/ZGgskh9PXPh4=;
+        b=K3qMIJvRBPprW2mAgl1Ea/9ozAfODChMXuHCihz4pdzW9fz0PnKgtWH1DxABmIqh6a
+         z555/h72KJ/cU3xrFOszD51hpB9fQgM5YzWiVHV47BRPOxBsv7X5nG91IG2Ruk0xbe+m
+         ewXhm3e0m01ytug00zFKNDFKGq1VJ/kMVUAE4nAUJ0KI4a4cPDwHf6e0VOQj7jbRiQv0
+         Hr87cdpndJAsOflTqes5UmXQejaC41kfkwVHVnf+JPpSRoDQYntzk48dRMbFZ2nb5MHc
+         PgjWWhxwzZmw/pRNbpEEmV1YoH7FQn/9UufFEITNgFjJ4ziyWx/G6Fbp9cRBeIp3QGD+
+         KZQQ==
+X-Forwarded-Encrypted: i=1; AL+hErFbaZ9KQyWTBy019tNdPsyOFfXX7OQU7qQO+9XBvWH58anTzMEGvxQf5u4FiNPVXFe9A/2m48HSWl+zk6I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+BLw9IVKsP8khLYQ865EkAKdFj52+6f34F4AvXWd7CPNGL90zS
+	Pqi1SfCjvJ/O0J4sVxT8vdfPNnRPc31AvlEs01fhb81maMlTtfXg9T/QIq+kR39oc8KzeKy21s3
+	OgkC9ksG2ZyoP88F4LXpBH26S3V9T4KxkfMzSRkel1uECV1wuW/CiGLgbHkw=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,46 +58,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205073304.86227-3-163wangjack@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-Received: by 2002:a05:6820:809:b0:71b:3fec:38a6 with SMTP id
+ 006d021491bc7-71bf1acf690mr4725271eaf.12.1796469781281; Sat, 05 Dec 2026
+ 03:23:01 -0800 (PST)
+Date: Sat, 05 Dec 2026 03:23:01 -0800
+In-Reply-To: <CAJR9_XR9VNtmVPMFv0sjrp7TEe0gH4=jYvq-eono-nrXY+exwQ@mail.gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b13f415.5bcce40b.3b9993.0082.GAE@google.com>
+Subject: Re: [syzbot] [usb?] KASAN: slab-use-after-free Read in atkbd_event_work
+From: syzbot <syzbot+f8a0f50ead274d8516d3@syzkaller.appspotmail.com>
+To: ammarnegm2023@gmail.com
+Cc: ammarnegm2023@gmail.com, syzkaller-bugs@googlegroups.com, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Dec 05, 2026 at 03:33:04PM +0800, Jack Wang wrote:
-> q->idleslope and q->sendslope are s64 written locklessly in
-> cbs_change() and read concurrently in cbs_dequeue_soft() and cbs_dump().
-> On 32-bit kernels, plain 64-bit accesses can tear, especially for
-> negative sendslope values.
-> 
-> Convert both fields to atomic64_t, matching q->port_rate.
+> #syz test: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 
-...
+Patch testing via #syz test is temporarily disabled.
+See https://github.com/google/syzkaller/issues/8122 for details.
 
->  	if (q->credits < 0) {
-> -		credits = timediff_to_credits(now - q->last, q->idleslope);
-> +		s64 idleslope = atomic64_read(&q->idleslope);
-> +
-> +		credits = timediff_to_credits(now - q->last, idleslope);
->  
->  		credits = q->credits + credits;
-
-So, what's wrong with combining these two now?
-
-		credits = q->credits + timediff_to_credits(now - q->last, idleslope);
-
-...
-
-> -	credits = credits_from_len(len, q->sendslope,
-> +	credits = credits_from_len(len, atomic64_read(&q->sendslope),
->  				   atomic64_read(&q->port_rate));
-
-And how does this help? Any value read by atomic APIs immediately becomes
-outdated (yes, by luck if not synchronised, it may keep the same value
-for a while).
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+> 28a23309c8e4
