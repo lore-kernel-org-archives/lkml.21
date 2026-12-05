@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483827;
-	b=cxPbsTpWZp5fISSFTHA1j4e0CkdwTCbtzfh0xsljDywnQEPTPVt+u/FC/aIUDAFQrp1p
-	 BXVaPGxE1U0BNssethMWvsi/5QTrqnw51csyWJLyt2mXBFiPZR4yXfk2eFCbTjYWfekgS
-	 P9novGh6HdHsT8Sms+++P0aiwkDlGLQDJKluaL6cTEkXlO56iXH0F7OysXCaSXavf21bA
-	 nXCvENVGgkgUZzLSbRqtP49S4a0NJDzOBEJyvAgFE15qcaSurohkneWuaR+ORSLwrpoae
-	 hzzIodkhEO9icKWwqLouf/Fv3wJxQUKlW0vwpGdU2QWRJjRAN2T6wdwv7SbYLXYxbOw==
+	t=1796483868;
+	b=2dAIiCV4DlNJ6kb9WH1oRI43N67tf3qRRGCTZkPbKHUMfBW6a/m2nMGWJneFx63H/jFz
+	 xi6SQmV3GJAcbryH59ys3I6TCJ3+4XrpSMLuxIeO8hFAd59LT9fGA3Pxuxu0ISrq6whDb
+	 VVxTB8jEALBLIp/LBJydcynuWiL00nBER1NnVbHUn4BuLhILhCVll3tJQ3/BDArorI6/i
+	 CwWpWb947CsWUQNMWnMwH0fXisnCJtnBOV81MqzPWtTjU2B3MfUbWdHUM3uAOWdq/AzES
+	 zO3Z5blW1EAPI0naD08WuNbCD0na9S9jMKKx5aIJasj3/JDl2kOWmsXgALz7KzVyz0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483827;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=04f7jHhGFAPBw5ZO59NvYPlMVl2hucZ/x6UEvnbyY/s=;
-	b=FDqlHDzqLoEKDw6xgSNqrr7fZ7ZvfMb68er3ay5hkteu26qpHNQlOqDh8d+0QMzN8A9O
-	 EHAh3e5dmDUcu2FejYFyHUQiFy3UgRwqAq/Z8TnCeF0vPw+o5Qd24Ht1ASuIqEqq6YOnW
-	 36RcBQXQTO/XmjhkMl2r5JDFGTi/0uPdnjA+eYWBIpBBNGN1T0m9LFkJCJjStdL8gHpDa
-	 hqUYw6nDu6dw9oe4m3V8DEcp1KZVHV7djZ17DsVLDkO1OTDbhN0KsVWz67fSM6XTGGi4l
-	 bsvKZPxegESasiFclDhyaC6qvfgMjk+c5/bfm35rlgClY+nTt+KAvL5KzLWiJw+ZWjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483868;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=Mm7GWle9Jw9kaCB0m1qr1qQpzOoWlhjm5PZa7nPzPtE=;
+	b=CjdkzE5+54ka9joaqcZYRu2AFsE/nbmsHuK5dPYwFb5BDQIspnUq14OXcELULWqGQR/W
+	 wPz9t27MwBJwTvCdzmT3OF/g/D2l25+3VrRbB4JhmtC0MUjvlsOXhylKa4uSl7u6esqk5
+	 yo1EHrg4HsJnUZ3tj236ZixiX/PfEzTmqm4uHMTBGBckB+Gu9S0MEmsxO8pSG2NUgvb9V
+	 1OX4Y7mrYS8wsISrhpwrXOIIlHhzLiOZEIyj9pttWSBDy71+fL2bTYSa15jsD4uXf+Xrc
+	 0gAmaoM+xZhKs78r8QuMC70vSm05+XHgD4DY71Nbr/ND9YSHJmtfr7Jo3sLLGOMO7DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2f0Cnv3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=mieulab.com;
+	spf=pass smtp.mailfrom=mieulab.com;
+	dkim=pass header.d=mieulab.com header.i=@mieulab.com header.a=rsa-sha256 header.s=key1 header.b=NaZZEOKP;
+	arc=none smtp.remote-ip=91.218.175.187
+Received: from mta0.migadu.com (out-187.mta0.migadu.com [91.218.175.187])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B7B606A32F;
-	Sat,  5 Dec 2026 15:17:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23713606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 15:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23713606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mieulab.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mieulab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2f0Cnv3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03081F00A10;
-	Sat,  5 Dec 2026 15:17:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796483827;
-	bh=04f7jHhGFAPBw5ZO59NvYPlMVl2hucZ/x6UEvnbyY/s=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=J2f0Cnv34FavDLTH7T6aa38EN6UnB7Arf3EmN4YO6MZfdGGkofwK7pV6Zw7JEUCbm
-	 p+yod8DFBoqhPPiBP/V0v/KVZk3CHddJoScvnCqQVpaPuwqT7zcnNBRXAJTdKxCkjM
-	 dXcp6vPs+CGKR8GVAvIf07IOtgjNOooyLtmiK+4wWzYsbrULoazDh3voFdDIvf9WYA
-	 qsH/zqnugHtQQCnpmscyRUt66XJ5X6WdbbADVev2hvRZJ2jZIxgJqUC+D1CF7fL7cc
-	 +iN/j9WiqZH/QE2MijhnZ2L9nUlEFFjv6cWYrjkRbs5oN4WyFb0XTsaEAEFg7/on4y
-	 pjtC0QEhRZaOw==
-Message-ID: <aa5d1ce8-9078-4a71-9cc5-e73a2d81d15b@kernel.org>
-Date: Sat, 5 Dec 2026 16:16:56 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=mieulab.com header.i=@mieulab.com header.a=rsa-sha256 header.s=key1 header.b=NaZZEOKP
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Mm7GWle9Jw9kaCB0m1qr1qQpzOoWlhjm5PZa7nPzPtE=;
+ c=simple/simple; d=mieulab.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796483866; v=1; x=1797088666;
+ b=NaZZEOKP853R70/poryqEeBzRuhPSzmdFE/9aAxKtJPv0t5IZw7wXsIE+bkV/gh9P4OY39Lb
+ RvtS/r4bEYLEqfrx2Qi1RAV0iVIIeb2mpO2fhowftSlvC1FJCgtIWPMjfBne9vIyjefV/K2UUvt
+ mscYwAWUcxfnDfar8m1ApsAEyxjq51LuuYOGojkF+Ra12A+U7DFtUSaX51AKqvkuAqGt4sZgnv5
+ nq3s8SIIzNf1DNcGHHuHFUmsA64MVhY5jmr3YWZW9T5MqPvi2/EoW0QiNNUy3/evoryIvTnsTEL
+ 14XvaY7Kujz0JvWGMXJ5wk3QTcZIrGrrGzG+/4kgGQC4A==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2ea0d1a782be4478;
+	Sat, 05 Dec 2026 15:17:46 +0000
+X-Mizu-Trace-ID: 2ea0d1a782be4478
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,90 +58,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/7] arm64: dts: qcom: eliza-evk: Add display support
-To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- venkata.valluru@oss.qualcomm.com, Jessica Zhang <jesszhan0024@gmail.com>
-References: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Sat, 05 Dec 2026 15:17:45 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: zinan@mieulab.com
+Message-ID: <e798fca4f10331d4dacb80722925fa061fcd7202@mieulab.com>
+TLS-Required: No
+Subject: Re: [RFC PATCH 0/2] drm/meson: add HDMI support for GXLX2
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
+ <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "David
+ Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Kevin
+ Hilman" <khilman@baylibre.com>, "Jerome Brunet" <jbrunet@baylibre.com>,
+ "Martin Blumenstingl" <martin.blumenstingl@googlemail.com>,
+ dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <afcf78be-b017-485c-8e11-402b0948c9f8@linaro.org>
+References: <20260718111527.119231-1-zinan@mieulab.com>
+ <ac5ef957c03ab3bf3fdb464680f3b024a883aefa@mieulab.com>
+ <afcf78be-b017-485c-8e11-402b0948c9f8@linaro.org>
 
-On 27/11/2026 09:49, Vishnu Saini wrote:
-> Qualcomm Eliza EVK is using Lyra carrier card which supports multiple
-> display configurations through the DSI0 interface. The DSI0 signals can
-> be routed either to the DSI0 B2B connector or to the DSI0 22-pin
-> connector, selected by the SW3.5 hardware switch.
-> 
-> This series enables HDMI output on the base Eliza EVK DT using the
-> LT9611UXD DSI-to-HDMI bridge on the DSI0 B2B connector. It also adds
-> overlays for the DLC0697 DSI panel and AUO G133HAN01 LVDS daughter cards
-> on the DSI0 B2B connector, and for Raspberry Pi 7-inch and Waveshare
-> 8-inch DSI touch panels on the DSI0 22-pin connector.
-> 
-> The HDMI, DLC0697 and LVDS DSI0 B2B connector paths expect SW3.5 to be
-> off. The Raspberry Pi and Waveshare DSI0 22-pin connector paths expect
-> SW3.5 to be on.
+> Please rebase on https://lore.kernel.org/all/20261123-meson-drm-create-=
+hdmitx-phy-v4-0-3fb94f5534ca@aliel.fr/ and adapt your patch.
 
-For more ~three  months this is in HWE branch, yet you just took pieces
-of it without any coordination.
+Hi Neil,
 
-https://github.com/qualcomm-linux/kernel-topics/tree/early/hwe/eliza
+Thanks for pointing me to Ronald's series. I rebased the GXLX2 HDMI
+changes onto v6 and posted the revised RFC:
+https://lists.infradead.org/pipermail/linux-amlogic/2026-December/031503.=
+html
 
-Best regards,
-Krzysztof
+On the HG680-LC, I tested 2560x1440 at 74.97 Hz (304.250 MHz), which
+exercises the GXLX2-specific PHY setting. Stereo HDMI audio also
+worked at 2560x1440 at 59.95 Hz.
+
+Thanks,
+Zinan
