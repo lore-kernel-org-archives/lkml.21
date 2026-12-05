@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796514288;
-	b=2JlgToLmpJ6R+nsdrInp/7nOYI/5fGwD/XsrUDclASCg3j3I9HhKs8c8396Us33rSCMz
-	 ARyYbnUHifGRc64LWMZsR1nmzIrCayEVdPrnhB+w5GKHb+Z97lpKnPy256QUWZscbvtxw
-	 hP4N5kLGmaflaX3vzHtvnIU3Og4AgEmkQFK2YdeNMOknuQ2piF8qrx2r2LTRA5Ps1oNaR
-	 66aRBNOj0PVH1gcCk9W+F01rL01D12pVRM9g9jZPLwU3ya5jkvTafNg6WthnKMLSJQnjU
-	 5f4ZHQfMf1P921ysmTY/dHsvkFD1LG+WzxWKcVFUnDMSjXh6tlST3xJplNDgPAvoWHg==
+	b=Ck9aZH+KuW71tK3NpA/zMTajoTDhjaL+NV1oDP2frSP+dcHUhKr674/CBeGHkcy0vHZ/
+	 lpuAJMVprnmu6w8XmT/g6NJ1ij8hPcp2zM17hJoaihrRwM3FdvAKHeWnGsFQhJPKjHMF5
+	 5owCmrwASR+OB0Utb/kK+EKrSW+iKnEFekMKSnTZEQEeQ+xN6YPAbcj4QFzpaPdLF3ypS
+	 bUAaBYEJzM4dlY+3ex3XirpE+gfGSTQgQPmU31LpoCVIEW+e3obVtpXCRYUGqdRQm27cK
+	 qWyLCyJ4inq/22gorGOrs3XIAt89L3M/6tXZk/CzVx+HN+UASMhB6z5Tu08Hm+9FvnA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796514288;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nVapfII4LGSXpFNGhc0hi1Z90Z+JkHHGxOOAw3d5Tbg=;
-	b=IXAiU4ZY6YmnQ6se5COagoaMURuZik+N9aI2IAvDeAWi74Rp0BVImOOnbfj5V46rMJri
-	 3HTInLUsqvPNCdEqaq8w7HaM3HLRjAcqgw/RzlYpyZJMyAgNHE1MnDweB3xibKcTUGZ5Q
-	 j4/fnIhzO3v4Uvqsr/OEtbjhxVnK9FUxDfutUYKVgb7GXLZz3MUPJZSxCiYGTV5B9Ny1j
-	 8dvnuRNEh4ju4YgtnYs1yrYk8TOHtaUcYWy8ey0K9IJ16FozthuV5QKSrqEjM8V3OSfHx
-	 xnFYvbbJCf0LBIUiLPK1Mi8aTUaMtII7oF6rGK+lBIJLqdpC0sRkd1+WXFR0EUxE7+g==
+	bh=LR9Xq6AFoBiTwHtDYFszqH6mqZiUImZh4c5XrmpS2yo=;
+	b=I7xPPzbHWh9tMCmcTcUqmzO9eDDMibiLPcDgEYDMo5+vQuG6T1QwbM7uU2wJmpcT1EWh
+	 BpMFt9LZ2Mk+eVwwT39wKhDmuhJkgORN0Fc9BwV9stp0RIThaDHFlAyzY3LXSi8b4dyvx
+	 wiT2cqANchMnkPqENsXXhvxcT3uSVaKhTsdeezJiQ/oWU+F836h7F42UUo/Nh8fGzeiku
+	 52l5rhLnm8uScVmMKj+1OpnqVff5ZBJFDAS30w68CkBJWU1fvkeDASUyCBkUf5Sr8YQzH
+	 6Vcg4bk79SJPz8BTFNUyY3ZoPBaffr7KGS9Kus3+/kwtD8utIuKCmxhaMCzOumOgQOg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCsBs+4Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0Fi9dpG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F97606A338;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E23606A33F;
 	Sat,  5 Dec 2026 23:44:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCsBs+4Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0Fi9dpG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796514288;
-	b=rneVFYDz+ToqjID6IMl+LWI0k87T7boir/svkHQurU5P4Yvpf83ShhpEuuE2B9MqLKK8
-	 Gxwt5KP73EY9afcC1O8h/WOl8ADq3Bx/72ZNhue7rR3GQPRUS0yKhnvl4hKh4CiyvRDrM
-	 EpDcxN/xceJ2IhRspR3IsYI9MrSw2QZ3dhUTAQg59Kv0g1txjjUooqQpPRqleHJB1JKAl
-	 1EAvYF511PGurFnhW05+dHfPRLMm/97d+cHrUXMX3pT/FXUpz3Tu6mDpw3eXm+x4PWI9H
-	 sV2U7N2pHVV8Um9t/oy6qanTjkYYOWjxkTudvCtv/UZtrscsOJCeJo68HqfQYg8fB1g==
+	b=L0UvmydSiGHUbGb8yKQIdvxvrW9EhcIreToXUtHwRZ7KnfRmBXI9S0VpZMSfF1XpM8GA
+	 k2upj/rMq4+7gQEUPyqLA7WTknNQtGgJfZL4HQCQzWa2FhJNc4H0PSR8RAw4W59TB95N3
+	 Z+3XG9UxzGcGSwz3GYNgqoi+AVcbTG0sMU5cD6Nn/Dw+wmP/jgZFeizY9l8GZUV/4yN7+
+	 XRrsM18WbbTWGINHqurXrk7pereJcX+4/5ILIPvZ1sH4U4agS6N/nV63zgTk1Ku0QkUvF
+	 VN0BVXgrMQozN3ROzLYZnpOKSf04NayiXOV8HzK6fjoZEOf/7qdxpLn7O/XeJA83TrQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796514288;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nVapfII4LGSXpFNGhc0hi1Z90Z+JkHHGxOOAw3d5Tbg=;
-	b=VXNS7JnCzVzoV5NUXaKgXBLUGarSteAUgrG1f9FLGiznB5XeYpjm1DYU+p970vw3Zhyq
-	 kcyShx7Ue8HArI3lT/jE9YBe4Q0hefpdvbU66Y5C4+DJ5inyzVUYfoGbJv53UWABikEgE
-	 9vBBqSZN7dRF2dZojyUOhM2bsh79yFFPt390rvTg0dWDorlyEvGiaak6ZO34deuJxtpRR
-	 TAqq2z/9hBbgjcgzyFOip9kYBlnIfJtjfcVFSZEkI4saAf8ZabaAKoIYIW9mNVHn6BrE0
-	 dqYggdliipq0BMbVVregc9OoBzHiwo6TyyrUXx8r2HWybSIqlYgmBfEJy75VNAwYX4Q==
+	bh=LR9Xq6AFoBiTwHtDYFszqH6mqZiUImZh4c5XrmpS2yo=;
+	b=1tI2Gi32xnmU3KxJI5zfrG6DVIQDrITtFWovPPqaRsSHKXDmOMvkIQvuPeul1Gq49e09
+	 r4rbWmm2HJ6MKXhfJf1vxiDdGzgsrfx4IUIQJl5rXqM9EmJEj4FWreaLjtI5AUlqrB26F
+	 hXUl77YD1pcM6yPgoV5hb/888OQGtkca5i5sgUzejR4nCzlLjt/kJVqMCoIzzXOHZWSP0
+	 LPpxrhjzGPF0ZxQh5h7vmcm3zIcrJuFMHxVgDOBSVIsosbv9ba3hRyixYi5elpCu/GEln
+	 1xPO/dLBNn+sjJfQV7pe/o5vThnIMlnEJENmP3czdYn7xLdx6y9xCkjE6PuWBhPlqtQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5C62D1F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id 856FF1F00A12;
 	Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796514288;
-	bh=nVapfII4LGSXpFNGhc0hi1Z90Z+JkHHGxOOAw3d5Tbg=;
+	bh=LR9Xq6AFoBiTwHtDYFszqH6mqZiUImZh4c5XrmpS2yo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jCsBs+4QsJz8BPzVVf611m0/p5sgpbXwokgc0CRmOkt6BUb5aXYkOiYWkv1zeftjl
-	 uoVyruj6AbLZG+lzeyMiSNQ2sYdrbzhAmRWhclYw9acL4dk6w5B32M577BBE4zdBbX
-	 yt5xUYjfz2i6fP9u9J0Ww7Zr6tSMP7YNcxtrHZLMPvmpSZE1fknpDs2/N4U5+QNf9I
-	 79IIcFqhtcLd5vggp+b5eopGnI3eDhhKRKfEDASIcH1CAYf0xv3tjqSFaYPdCeCw5K
-	 O9MpMp34RvzUYhSRAGXEvheqDVEBDfxcaZyGj+ZVeF7rJy4AhBCJ/JycvfMm1Fyw5F
-	 19etk2nGOm6fA==
+	b=M0Fi9dpGb4ccJRaUsAHmFeVNrmyGpo0DT8PJrF5US+p3QpwW9FFvfJ5fxem3NwG0G
+	 Zf6v4iL+NRSEn0MWetLDJSsoV36Dgbc2r0xQzsunrMlxdX9RV8UCTWuALgdbCpOfba
+	 ehpREcQ0g2r02En4kNwHC8J97oN0ErOsNvSzoaDkwIvLyMM/9uE0mTqU5jAqLb55wI
+	 xmYpwtMu533t4BqrohbaApnImy1GH1coolVyGzVGly/cKI7y87ud25IEElU5hn1met
+	 QBU5HLjLQ0uGIFMLxxT7XWzEL6WDJvMV5fcjISR2xyJUEZ0gKr1v1gNmqlsJxOI80V
+	 eDjpZk6L2DgpA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D91CF50509;
-	Sat,  5 Dec 2026 23:44:46 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0DDCE5050D;
+	Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
 From: Alexandre Marquet via B4 Relay <devnull+tb.a-marquet.fr@kernel.org>
-Date: Sun, 06 Dec 2026 00:44:26 +0100
-Subject: [PATCH v2 2/4] drm/exynos: exynos_dp: change poweron/off to
- encoder enable/disable
+Date: Sun, 06 Dec 2026 00:44:27 +0100
+Subject: [PATCH v2 3/4] drm/panel-edp: put panel delays in lexical order
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-2-390b739ce0db@a-marquet.fr>
+Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-3-390b739ce0db@a-marquet.fr>
 References: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
 In-Reply-To: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -108,14 +107,13 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Lukas Timmermann <linux@timmermann.space>, 
  Henrik Grimler <henrik@grimler.se>, Hendrik Noack <hendrik-noack@gmx.de>, 
  Nikita Zhandarovich <n.zhandarovich@fintech.ru>, 
- Alexandre Marquet <tb@a-marquet.fr>, 
- Marek Szyprowski <m.szyprowski@samsung.com>
+ Alexandre Marquet <tb@a-marquet.fr>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=3404;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=6380;
  i=tb@a-marquet.fr; s=20261023; h=from:subject:message-id;
- bh=0Z+R+nkOPc/CAhriP1wyNpnQD4IUHKLcZnhLfampdNk=;
- b=GfCxS2xwXlDOzs/Uc0SUl9f6rGlGn1yF2gMoTOT5G6dUU65og2STBhwFf/frj9J9xILuxwNYW
- T1cQBFBhqi/C9MQG900LEG0eQb6hKetNkrew/4248mmSdaoNWUIG9sn
+ bh=cdSt4ibq2fHqbO0GFqTM41oWcNalUlMnHfAR352dBe4=;
+ b=YYZC9ocXSgtn4155OM6KxYm1rQ5ebP938q90fvMSV6BN/BWZFT+J3E/yad86ah9iOXtkrB05F
+ 0ogUL9CJFGYAwY9erE6tbFxeETT2s14uKulEpkj1JAe2/erB3N/WxkS
 X-Developer-Key: i=tb@a-marquet.fr; a=ed25519;
  pk=zVRSO6FDK46rqmeA2GuzAhM24eFlUq1QpmXi9/KCFyk=
 X-Endpoint-Received: by B4 Relay for tb@a-marquet.fr/20261023 with
@@ -126,97 +124,241 @@ Content-Transfer-Encoding: 7bit
 
 From: Alexandre Marquet <tb@a-marquet.fr>
 
-Current functions exynos_dp_poweron()/exynos_dp_poweroff(), that
-supposedly powers on/off the device, actually only enable the encoder
-clock. This causes issues where poweron() calls fail silently in
-analogix_dp_probe(), leading in some cases to a state where the encoder
-is never enabled but the rest of the driver assumes that it is.
-
-This commit fixes the issue by moving the code enabling/disabling
-encoder clocks from the analogix DP bridge platform data, to the DRM
-encoder funcs struct (exynos_dp_encoder_helper_funcs).
+No functional change. Ordering is actually pseudo-lexical, as numbers
+are compared as a whole (to get 1-2-10-20 rather than 1-10-2-20).
 
 Signed-off-by: Alexandre Marquet <tb@a-marquet.fr>
-Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 ---
- drivers/gpu/drm/exynos/exynos_dp.c | 40 +++++++++++++-------------------------
- 1 file changed, 13 insertions(+), 27 deletions(-)
+ drivers/gpu/drm/panel/panel-edp.c | 136 +++++++++++++++++++-------------------
+ 1 file changed, 68 insertions(+), 68 deletions(-)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/exynos_dp.c
-index 4db7400c8a232..e6c43bd0018ea 100644
---- a/drivers/gpu/drm/exynos/exynos_dp.c
-+++ b/drivers/gpu/drm/exynos/exynos_dp.c
-@@ -43,39 +43,27 @@ struct exynos_dp_device {
- 	struct analogix_dp_plat_data plat_data;
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index fe2c1ce998475..9aab41dbc304e 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -1741,31 +1741,52 @@ static const struct of_device_id platform_of_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, platform_of_match);
+ 
+-static const struct panel_delay delay_200_500_p2e80 = {
+-	.hpd_absent = 200,
++static const struct panel_delay delay_50_500_e200_d200_po2e335 = {
++	.hpd_absent = 50,
+ 	.unprepare = 500,
+-	.prepare_to_enable = 80,
++	.enable = 200,
++	.disable = 200,
++	.powered_on_to_enable = 335,
  };
  
--static int exynos_dp_crtc_clock_enable(struct analogix_dp_plat_data *plat_data,
--				bool enable)
--{
--	struct exynos_dp_device *dp = to_dp(plat_data);
--	struct drm_encoder *encoder = &dp->encoder;
--
--	if (!encoder->crtc)
--		return -EPERM;
--
--	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable);
--
--	return 0;
--}
--
--static int exynos_dp_poweron(struct analogix_dp_plat_data *plat_data)
-+static void exynos_dp_mode_set(struct drm_encoder *encoder,
-+			       struct drm_display_mode *mode,
-+			       struct drm_display_mode *adjusted_mode)
- {
--	return exynos_dp_crtc_clock_enable(plat_data, true);
- }
- 
--static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
-+static void exynos_dp_crtc_clock_enable(struct drm_encoder *encoder,
-+					bool enable)
- {
--	return exynos_dp_crtc_clock_enable(plat_data, false);
-+	if (encoder->crtc)
-+		exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable);
- }
- 
--static void exynos_dp_mode_set(struct drm_encoder *encoder,
--			       struct drm_display_mode *mode,
--			       struct drm_display_mode *adjusted_mode)
-+static void exynos_dp_enable(struct drm_encoder *encoder)
- {
-+	exynos_dp_crtc_clock_enable(encoder, true);
- }
- 
--static void exynos_dp_nop(struct drm_encoder *encoder)
-+static void exynos_dp_disable(struct drm_encoder *encoder)
- {
--	/* do nothing */
-+	exynos_dp_crtc_clock_enable(encoder, false);
- }
- 
- static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
-@@ -84,8 +72,8 @@ static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
- 
- static const struct drm_encoder_helper_funcs exynos_dp_encoder_helper_funcs = {
- 	.mode_set = exynos_dp_mode_set,
--	.enable = exynos_dp_nop,
--	.disable = exynos_dp_nop,
-+	.enable = exynos_dp_enable,
-+	.disable = exynos_dp_disable,
+-static const struct panel_delay delay_200_500_e50_p2e80 = {
+-	.hpd_absent = 200,
++static const struct panel_delay delay_80_500_e50 = {
++	.hpd_absent = 80,
+ 	.unprepare = 500,
+ 	.enable = 50,
+-	.prepare_to_enable = 80,
  };
  
- static int exynos_dp_bind(struct device *dev, struct device *master, void *data)
-@@ -170,8 +158,6 @@ static int exynos_dp_probe(struct platform_device *pdev)
+-static const struct panel_delay delay_200_500_p2e100 = {
+-	.hpd_absent = 200,
++static const struct panel_delay delay_80_500_e50_d50 = {
++	.hpd_absent = 80,
+ 	.unprepare = 500,
+-	.prepare_to_enable = 100,
++	.enable = 50,
++	.disable = 50,
+ };
  
- 	/* The remote port can be either a panel or a bridge */
- 	dp->plat_data.dev_type = EXYNOS_DP;
--	dp->plat_data.power_on = exynos_dp_poweron;
--	dp->plat_data.power_off = exynos_dp_poweroff;
- 	dp->plat_data.ops = &exynos_dp_ops;
+-static const struct panel_delay delay_200_500_p2e200 = {
+-	.hpd_absent = 200,
++static const struct panel_delay delay_80_500_e80_p2e200 = {
++	.hpd_absent = 80,
+ 	.unprepare = 500,
++	.enable = 80,
+ 	.prepare_to_enable = 200,
+ };
  
- 	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
++static const struct panel_delay delay_100_500_e200 = {
++	.hpd_absent = 100,
++	.unprepare = 500,
++	.enable = 200,
++};
++
++static const struct panel_delay delay_200_150_e50 = {
++	.hpd_absent = 200,
++	.unprepare = 150,
++	.enable = 50,
++};
++
++static const struct panel_delay delay_200_150_e200 = {
++	.hpd_absent = 200,
++	.unprepare = 150,
++	.enable = 200,
++};
++
+ static const struct panel_delay delay_200_500_e50 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+@@ -1780,63 +1801,59 @@ static const struct panel_delay delay_200_500_e50_d50_p2e200 = {
+ 	.prepare_to_enable = 200,
+ };
+ 
+-static const struct panel_delay delay_200_500_e80 = {
++static const struct panel_delay delay_200_500_e50_d100 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 80,
++	.enable = 50,
++	.disable = 100,
+ };
+ 
+-static const struct panel_delay delay_200_500_e80_d50 = {
++static const struct panel_delay delay_200_500_e50_p2e80 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 80,
+-	.disable = 50,
++	.enable = 50,
++	.prepare_to_enable = 80,
+ };
+ 
+-static const struct panel_delay delay_80_500_e50 = {
+-	.hpd_absent = 80,
++static const struct panel_delay delay_200_500_e50_po2e200 = {
++	.hpd_absent = 200,
+ 	.unprepare = 500,
+ 	.enable = 50,
++	.powered_on_to_enable = 200,
+ };
+ 
+-static const struct panel_delay delay_80_500_e80_p2e200 = {
+-	.hpd_absent = 80,
++static const struct panel_delay delay_200_500_e50_po2e200_d100 = {
++	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 80,
+-	.prepare_to_enable = 200,
++	.enable = 50,
++	.powered_on_to_enable = 200,
++	.disable = 100,
+ };
+ 
+-static const struct panel_delay delay_200_500_e80_pu100 = {
++static const struct panel_delay delay_200_500_e80 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+ 	.enable = 80,
+-	.pre_unprepare = 100,
+-};
+-
+-static const struct panel_delay delay_100_500_e200 = {
+-	.hpd_absent = 100,
+-	.unprepare = 500,
+-	.enable = 200,
+ };
+ 
+-static const struct panel_delay delay_200_500_e200 = {
++static const struct panel_delay delay_200_500_e80_d50 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 200,
++	.enable = 80,
++	.disable = 50,
+ };
+ 
+-static const struct panel_delay delay_200_500_e200_d100 = {
++static const struct panel_delay delay_200_500_e80_pu100 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 200,
+-	.disable = 100,
++	.enable = 80,
++	.pre_unprepare = 100,
+ };
+ 
+-static const struct panel_delay delay_200_500_e200_d200 = {
++static const struct panel_delay delay_200_500_e200 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+ 	.enable = 200,
+-	.disable = 200,
+ };
+ 
+ static const struct panel_delay delay_200_500_e200_d10 = {
+@@ -1853,31 +1870,18 @@ static const struct panel_delay delay_200_500_e200_d50 = {
+ 	.disable = 50,
+ };
+ 
+-static const struct panel_delay delay_200_150_e200 = {
+-	.hpd_absent = 200,
+-	.unprepare = 150,
+-	.enable = 200,
+-};
+-
+-static const struct panel_delay delay_200_500_e50_po2e200 = {
+-	.hpd_absent = 200,
+-	.unprepare = 500,
+-	.enable = 50,
+-	.powered_on_to_enable = 200,
+-};
+-
+-static const struct panel_delay delay_200_500_e50_po2e200_d100 = {
++static const struct panel_delay delay_200_500_e200_d100 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 50,
+-	.powered_on_to_enable = 200,
++	.enable = 200,
+ 	.disable = 100,
+ };
+ 
+-static const struct panel_delay delay_200_150_e50 = {
++static const struct panel_delay delay_200_500_e200_d200 = {
+ 	.hpd_absent = 200,
+-	.unprepare = 150,
+-	.enable = 50,
++	.unprepare = 500,
++	.enable = 200,
++	.disable = 200,
+ };
+ 
+ static const struct panel_delay delay_200_500_e250 = {
+@@ -1886,26 +1890,22 @@ static const struct panel_delay delay_200_500_e250 = {
+ 	.enable = 250,
+ };
+ 
+-static const struct panel_delay delay_50_500_e200_d200_po2e335 = {
+-	.hpd_absent = 50,
++static const struct panel_delay delay_200_500_p2e80 = {
++	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 200,
+-	.disable = 200,
+-	.powered_on_to_enable = 335,
++	.prepare_to_enable = 80,
+ };
+ 
+-static const struct panel_delay delay_200_500_e50_d100 = {
++static const struct panel_delay delay_200_500_p2e100 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 50,
+-	.disable = 100,
++	.prepare_to_enable = 100,
+ };
+ 
+-static const struct panel_delay delay_80_500_e50_d50 = {
+-	.hpd_absent = 80,
++static const struct panel_delay delay_200_500_p2e200 = {
++	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 50,
+-	.disable = 50,
++	.prepare_to_enable = 200,
+ };
+ 
+ #define EDP_PANEL_ENTRY(vend_chr_0, vend_chr_1, vend_chr_2, product_id, _delay, _name) \
 
 -- 
 2.43.0
