@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483815;
-	b=CP7oUf+aOoE0Hpt0KDwWzel/jTacTthqiFO1aNJDDnf9KOEoBVm0c1AED3fYQPdc+yaT
-	 EoYJw3G4UQ/jrF+w8CHdKUBUDuJdOcueHhrWCgq68MFb4EfmPmHbv8gTz+GRTwQdg1EhL
-	 zhI3eRyB/SXqaTNY7Hfo+REmAtaecspZefV72HkcXDj4DIE8eNuUOYebmyYGV2VNtSXmm
-	 s9Yz5kAvvyw7fzr8BL5INLCG6xHkC30VMQtXbrEXnA2ULdgWW6qUz8f3Wb9aezBwoOA7z
-	 R6eO8LIUE8ATbo+QzaD8nWs3a+dmsHdJu2Jbotwk9m4hfAfGwFTnh8kzWaTsE1nmBnw==
+	t=1796483827;
+	b=cxPbsTpWZp5fISSFTHA1j4e0CkdwTCbtzfh0xsljDywnQEPTPVt+u/FC/aIUDAFQrp1p
+	 BXVaPGxE1U0BNssethMWvsi/5QTrqnw51csyWJLyt2mXBFiPZR4yXfk2eFCbTjYWfekgS
+	 P9novGh6HdHsT8Sms+++P0aiwkDlGLQDJKluaL6cTEkXlO56iXH0F7OysXCaSXavf21bA
+	 nXCvENVGgkgUZzLSbRqtP49S4a0NJDzOBEJyvAgFE15qcaSurohkneWuaR+ORSLwrpoae
+	 hzzIodkhEO9icKWwqLouf/Fv3wJxQUKlW0vwpGdU2QWRJjRAN2T6wdwv7SbYLXYxbOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483815;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=WGOJHB5b6A02C3oZaQFalsEzFlWHKeW2AwGcP49bjhI=;
-	b=jrgc7uayTjbwn/O2J/FxnU8Y5FpqNdMBU6cDm3mpA5G/3TjHK0x5f7eozlyi+jE/W4Xn
-	 Sf7KxG8a1Avs8FAXeLsUcb1esUr66umbxknI8A0+2qJbyLp/6xxK01oPvHzp2EFw/mXTB
-	 lnVUIAae2xqfn253mRKlG6W73PxIl2LQ4/f2kl2HE3T6XqZGmw/Y2Ze0XWicB31QRw/Pc
-	 FXsmMQhMfdUGEMMvQo4oj4tU/WeP7TUlW8il/j74BPusp8MoIyUiKawv+ZkrBEWqfPwJM
-	 00+cwXDgEjHfsRrH/ORKoyS6ooyom2449cpeKHIfjHu+hBlulu37KiFjAujuljN2How==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483827;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=04f7jHhGFAPBw5ZO59NvYPlMVl2hucZ/x6UEvnbyY/s=;
+	b=FDqlHDzqLoEKDw6xgSNqrr7fZ7ZvfMb68er3ay5hkteu26qpHNQlOqDh8d+0QMzN8A9O
+	 EHAh3e5dmDUcu2FejYFyHUQiFy3UgRwqAq/Z8TnCeF0vPw+o5Qd24Ht1ASuIqEqq6YOnW
+	 36RcBQXQTO/XmjhkMl2r5JDFGTi/0uPdnjA+eYWBIpBBNGN1T0m9LFkJCJjStdL8gHpDa
+	 hqUYw6nDu6dw9oe4m3V8DEcp1KZVHV7djZ17DsVLDkO1OTDbhN0KsVWz67fSM6XTGGi4l
+	 bsvKZPxegESasiFclDhyaC6qvfgMjk+c5/bfm35rlgClY+nTt+KAvL5KzLWiJw+ZWjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dZggHNCP;
-	arc=none smtp.remote-ip=95.215.58.207
-Received: from mta1.migadu.com (out-207.mta1.migadu.com [95.215.58.207])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2f0Cnv3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39414606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 15:16:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39414606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B7B606A32F;
+	Sat,  5 Dec 2026 15:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dZggHNCP
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=WH+yycX4mw48Swcpkv4u4l4VmrQthq1f7Wcm/IhtIeU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796483813; v=1; x=1797088613;
- b=dZggHNCPo6pwO6Xait2QTJR9oGzpzJMYB/Qh1Lyz6vHSdQjdIp+mqo6fljZ38OJrI8qIQehd
- 1ZvS3DiSDtX3gJkbVbwCFsjnDPGa1AlmxIcvpn6pOX87380h9/qx/Kl5dOuMK+DrBP33YEAfrtv
- ZwaYG+bDXPRzEcHkJpdJbstw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3071d6f4627d143e;
-	Sat, 05 Dec 2026 15:16:53 +0000
-X-Mizu-Trace-ID: 3071d6f4627d143e
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Sat, 05 Dec 2026 10:16:09 -0500
-Subject: [PATCH v4 3/3] selftests/udmabuf: test mapping a huge page backed
- udmabuf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2f0Cnv3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03081F00A10;
+	Sat,  5 Dec 2026 15:17:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796483827;
+	bh=04f7jHhGFAPBw5ZO59NvYPlMVl2hucZ/x6UEvnbyY/s=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=J2f0Cnv34FavDLTH7T6aa38EN6UnB7Arf3EmN4YO6MZfdGGkofwK7pV6Zw7JEUCbm
+	 p+yod8DFBoqhPPiBP/V0v/KVZk3CHddJoScvnCqQVpaPuwqT7zcnNBRXAJTdKxCkjM
+	 dXcp6vPs+CGKR8GVAvIf07IOtgjNOooyLtmiK+4wWzYsbrULoazDh3voFdDIvf9WYA
+	 qsH/zqnugHtQQCnpmscyRUt66XJ5X6WdbbADVev2hvRZJ2jZIxgJqUC+D1CF7fL7cc
+	 +iN/j9WiqZH/QE2MijhnZ2L9nUlEFFjv6cWYrjkRbs5oN4WyFb0XTsaEAEFg7/on4y
+	 pjtC0QEhRZaOw==
+Message-ID: <aa5d1ce8-9078-4a71-9cc5-e73a2d81d15b@kernel.org>
+Date: Sat, 5 Dec 2026 16:16:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,249 +51,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/7] arm64: dts: qcom: eliza-evk: Add display support
+To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ venkata.valluru@oss.qualcomm.com, Jessica Zhang <jesszhan0024@gmail.com>
+References: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-feat-udmabuf-huge-pfnmap-v4-3-c1e1a1d22e27@linux.dev>
-References: <20261205-feat-udmabuf-huge-pfnmap-v4-0-c1e1a1d22e27@linux.dev>
-In-Reply-To: <20261205-feat-udmabuf-huge-pfnmap-v4-0-c1e1a1d22e27@linux.dev>
-To: Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Shuah Khan <shuah@kernel.org>
-Cc: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- "T.J. Mercier" <tjmercier@google.com>, Philip Yang <Philip.Yang@amd.com>, 
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>, 
- Natalie Vock <nat@pixelcluster.dev>
-X-Mailer: b4 0.13.0
 
-udmabuf maps the ranges of a buffer that are backed by huge pages with
-PMDs, provided the mapping covers whole PMDs at an aligned address.
+On 27/11/2026 09:49, Vishnu Saini wrote:
+> Qualcomm Eliza EVK is using Lyra carrier card which supports multiple
+> display configurations through the DSI0 interface. The DSI0 signals can
+> be routed either to the DSI0 B2B connector or to the DSI0 22-pin
+> connector, selected by the SW3.5 hardware switch.
+> 
+> This series enables HDMI output on the base Eliza EVK DT using the
+> LT9611UXD DSI-to-HDMI bridge on the DSI0 B2B connector. It also adds
+> overlays for the DLC0697 DSI panel and AUO G133HAN01 LVDS daughter cards
+> on the DSI0 B2B connector, and for Raspberry Pi 7-inch and Waveshare
+> 8-inch DSI touch panels on the DSI0 22-pin connector.
+> 
+> The HDMI, DLC0697 and LVDS DSI0 B2B connector paths expect SW3.5 to be
+> off. The Raspberry Pi and Waveshare DSI0 22-pin connector paths expect
+> SW3.5 to be on.
 
-The existing tests of huge page backed buffers only map a few pages, so
-they never get a PMD mapping or check what is read through one.
+For more ~three  months this is in HWE branch, yet you just took pieces
+of it without any coordination.
 
-Map a udmabuf of 8 huge pages, sized from hpage_pmd_size and the hugetlb
-page size so that it also fits 16 KiB and 64 KiB base pages, and read
-back what was written to the memfd, with a different pattern in each
-huge page: through a mapping of the whole buffer, which must be PMD
-aligned for a 64-bit task when THP support is built in, through a
-mapping at an unaligned offset, from a forked child that inherits the
-mapping of the whole buffer, through a buffer that starts one page into
-the memfd so that only PTEs can map it, and next to a mapped PMD after
-THP was disabled for the mapping with MADV_NOHUGEPAGE.
+https://github.com/qualcomm-linux/kernel-topics/tree/early/hwe/eliza
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-Reviewed-by: T.J. Mercier <tjmercier@google.com>
----
- tools/testing/selftests/drivers/dma-buf/udmabuf.c | 171 +++++++++++++++++++++-
- 1 file changed, 170 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/drivers/dma-buf/udmabuf.c b/tools/testing/selftests/drivers/dma-buf/udmabuf.c
-index d78aec662586b..1f4b7dd1f610e 100644
---- a/tools/testing/selftests/drivers/dma-buf/udmabuf.c
-+++ b/tools/testing/selftests/drivers/dma-buf/udmabuf.c
-@@ -14,6 +14,7 @@
- #include <sys/ioctl.h>
- #include <sys/syscall.h>
- #include <sys/mman.h>
-+#include <sys/wait.h>
- #include <linux/memfd.h>
- #include <linux/udmabuf.h>
- #include "kselftest.h"
-@@ -130,6 +131,172 @@ static int compare_chunks(void *addr1, void *addr2, off64_t memfd_size)
- 	return ret;
- }
- 
-+/* Read a size in bytes from @path, or from the "@key: <n> kB" line of @path */
-+static size_t read_size(const char *path, const char *key)
-+{
-+	unsigned long val = 0;
-+	size_t len = key ? strlen(key) : 0;
-+	char line[128];
-+	FILE *f;
-+
-+	f = fopen(path, "r");
-+	if (!f)
-+		return 0;
-+	while (fgets(line, sizeof(line), f)) {
-+		if (!key) {
-+			val = strtoul(line, NULL, 10);
-+			break;
-+		}
-+		if (!strncmp(line, key, len) && line[len] == ':') {
-+			val = strtoul(line + len + 1, NULL, 10) << 10;
-+			break;
-+		}
-+	}
-+	fclose(f);
-+	return val;
-+}
-+
-+/* Fill each page of @mem with a byte that differs between huge pages */
-+static void fill_huge(char *mem, size_t len, size_t hpage)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < len; i += getpagesize())
-+		mem[i] = (char)(i / getpagesize() + i / hpage);
-+}
-+
-+/* Check that @len bytes mapped at @addr match @mem at @off */
-+static bool check_huge_mapping(char *addr, char *mem, off_t off, size_t len)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < len; i += getpagesize()) {
-+		if (addr[i] != mem[off + i])
-+			return false;
-+	}
-+	return true;
-+}
-+
-+/* Check that @len bytes of @buf at @off read back what was written to @mem */
-+static bool check_huge_range(int buf, char *mem, off_t off, size_t len)
-+{
-+	char *addr;
-+	bool ok;
-+
-+	addr = mmap(NULL, len, PROT_READ, MAP_SHARED, buf, off);
-+	if (addr == MAP_FAILED)
-+		return false;
-+
-+	ok = check_huge_mapping(addr, mem, off, len);
-+	munmap(addr, len);
-+	return ok;
-+}
-+
-+static void report(bool ok, int test)
-+{
-+	if (ok)
-+		ksft_test_result_pass("%s: [PASS,test-%d]\n", TEST_PREFIX, test);
-+	else
-+		ksft_test_result_fail("%s: [FAIL,test-%d]\n", TEST_PREFIX, test);
-+}
-+
-+/*
-+ * Map a udmabuf backed by huge pages, which can be mapped with PMDs, and read
-+ * it back: from a PMD-aligned address, a sub-range at an unaligned offset, a
-+ * forked child that inherits the mapping, a buffer that starts one page into
-+ * the memfd so that no PMD can map it, and a mapping that has THP disabled
-+ * after a PMD was mapped.
-+ */
-+static void test_huge_mapping(int devfd)
-+{
-+	size_t pmd = read_size("/sys/kernel/mm/transparent_hugepage/hpage_pmd_size",
-+			       NULL);
-+	size_t hpage = read_size("/proc/meminfo", "Hugepagesize");
-+	struct udmabuf_create create = {};
-+	int memfd, buf, sub, status, test;
-+	size_t unit, size;
-+	char *mem, *addr;
-+	pid_t pid;
-+	bool ok;
-+
-+	if (!hpage) {
-+		for (test = 8; test <= 11; test++)
-+			ksft_test_result_skip("%s: [SKIP,test-%d]\n",
-+					      TEST_PREFIX, test);
-+		return;
-+	}
-+	unit = hpage > pmd ? hpage : pmd;
-+	size = 8 * unit;
-+
-+	memfd = create_memfd_with_seals(size, true);
-+	mem = mmap_fd(memfd, size);
-+	fill_huge(mem, size, hpage);
-+
-+	create.memfd = memfd;
-+	create.size = size;
-+	buf = ioctl(devfd, UDMABUF_CREATE, &create);
-+	if (buf < 0) {
-+		for (test = 8; test <= 11; test++)
-+			ksft_test_result_fail("%s: [FAIL,test-%d]\n",
-+					      TEST_PREFIX, test);
-+		goto out;
-+	}
-+
-+	/* The address is only aligned for 64-bit tasks with THP support */
-+	addr = mmap(NULL, size, PROT_READ, MAP_SHARED, buf, 0);
-+	ok = addr != MAP_FAILED &&
-+	     (sizeof(long) != 8 || !pmd || !((unsigned long)addr % pmd)) &&
-+	     check_huge_mapping(addr, mem, 0, size);
-+	report(ok, 8);
-+
-+	ok = check_huge_range(buf, mem, unit + getpagesize(),
-+			      5 * unit + 3 * getpagesize());
-+	pid = addr == MAP_FAILED ? -1 : fork();
-+	if (!pid)
-+		_exit(check_huge_mapping(addr, mem, 0, size) ? 0 : 1);
-+	if (pid < 0 || waitpid(pid, &status, 0) != pid ||
-+	    !WIFEXITED(status) || WEXITSTATUS(status))
-+		ok = false;
-+	if (addr != MAP_FAILED)
-+		munmap(addr, size);
-+	report(ok, 9);
-+
-+	/* Only PTEs can map a buffer that starts one page into a huge page */
-+	create.offset = getpagesize();
-+	create.size = 4 * unit;
-+	sub = ioctl(devfd, UDMABUF_CREATE, &create);
-+	ok = sub >= 0;
-+	if (ok) {
-+		addr = mmap(NULL, create.size, PROT_READ, MAP_SHARED, sub, 0);
-+		ok = addr != MAP_FAILED &&
-+		     check_huge_mapping(addr, mem, create.offset, create.size);
-+		if (addr != MAP_FAILED)
-+			munmap(addr, create.size);
-+		close(sub);
-+	}
-+	report(ok, 10);
-+
-+	/* Map a PMD, disable THP for the mapping, then fault next to the PMD */
-+	addr = mmap(NULL, size, PROT_READ, MAP_SHARED, buf, 0);
-+	ok = addr != MAP_FAILED && addr[0] == mem[0];
-+	if (ok && madvise(addr, size, MADV_NOHUGEPAGE)) {
-+		munmap(addr, size);
-+		ksft_test_result_skip("%s: [SKIP,test-11]\n", TEST_PREFIX);
-+	} else {
-+		ok = ok && check_huge_mapping(addr + 3 * unit, mem, 3 * unit,
-+					      unit) &&
-+		     check_huge_mapping(addr, mem, 0, size);
-+		if (addr != MAP_FAILED)
-+			munmap(addr, size);
-+		report(ok, 11);
-+	}
-+
-+	close(buf);
-+out:
-+	munmap(mem, size);
-+	close(memfd);
-+}
-+
- int main(int argc, char *argv[])
- {
- 	struct udmabuf_create create;
-@@ -138,7 +305,7 @@ int main(int argc, char *argv[])
- 	void *addr1, *addr2;
- 
- 	ksft_print_header();
--	ksft_set_plan(7);
-+	ksft_set_plan(11);
- 
- 	devfd = open("/dev/udmabuf", O_RDWR);
- 	if (devfd < 0) {
-@@ -268,6 +435,8 @@ int main(int argc, char *argv[])
- 
- 	close(buf);
- 	close(memfd);
-+
-+	test_huge_mapping(devfd);
- 	close(devfd);
- 
- 	ksft_print_msg("%s: ok\n", TEST_PREFIX);
-
--- 
-2.43.0
-
+Best regards,
+Krzysztof
