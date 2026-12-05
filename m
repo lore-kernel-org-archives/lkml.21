@@ -1,113 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796496806;
-	b=Cz9H6PdNNx/fbKLFLYf18cI8NYZysvE4ECrtp4wtB6g3LvCTBtAEzhsnYUBnKiTjGbLn
-	 ZPzK33BEZ7zyfekpWW/luyD3vGoC39bXkgArgpyt7NW+ov+zcuYxZdroCswmqSGV4RBaD
-	 4CaQZj8RTug+549k0q6CArXaT8JufAqIdwM1yJbA+DIwK/+YNHe2QSSpUlYSQGc0rUVHU
-	 MavqMRA2glG2FumdvNNmPSfu5WnnJQYxRMw0RF/cFOZsgnqKF2aPdxxDTdinijP1JbBzx
-	 5yYu2z2R6eraXFe95GBLNpY6+rr+v8aMVUpEFVeALsmM3bAIRwg3R91+Ru27st2jgRw==
+	t=1796496938;
+	b=Itf0QzOv/5c5Xf7I88pB33XVGzQVj8IEa2DQplxGocIYODSa2WXLJmPJsfPdv8XQtO+2
+	 pB13GdoVVVKV8bPdqNae+0Zc142rXXrLqm1u1URTO+riuSbtmackC33mPj31FhrUT3pCc
+	 KagmNiJs/DA8frcnCr1mlIESMpGpqOTzOwOR4B140af/aoshZCZaYUPA6LjsY0MOcVSBl
+	 0Mat1/jf8EQgeHWq7NGUta52F8TiyK0db0zna+BQbPK0qhYu6Fw3JvxIe3EHfBkPf1uZO
+	 /BISSL2SNs0l5anil9N768S9vcGbzzuRunSa8ni3VmttFuv2GnV1qDMfRQWL53xC3ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496806;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=V75T2YvwPend3VFBLpgKHmF0yhx9Z0mD8l8hMVjNjdw=;
-	b=42oyDFEaiNf49ha3HdtHOpxxikhvPDNH2NK0aGVbOvPQ5GLfs0jrnPBXNmRZmE8nFvrA
-	 WdMlhYY8uWxedfW2MPkFdpq/icSeuu+YZON8x/8+TbyEPKmRfXqudV8o/1FeCWf6VJHO7
-	 jtxxpJimmab+HU5paQ+Xt4RTExTV9GIs7xfFvo9zMGGz8KMmZqKZqO77pENNzSuZInpal
-	 BLgNfW+1qeOV7P9aiixHKm5KgSaw6RyY3+fJcI6KkcSoonZPaa5qqeGILvJfcO25JsBb9
-	 rtFxyQdYL/E4DbY6UdMtO+T+NKmb9jrPWPmUhIALb6L2izjcR87DXFRML+EKEzNfmRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496938;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=DgtjLnA2S1USZQeiop56C8gA6qwXSeZj58uKsWYows4=;
+	b=DCldShcvWNHX4tU3q74a/p200wMzVdfmONXGziVz0HVEHzd1iNZENO1pQni1EFLtTcAo
+	 ovH0eVm0nLF3qPe1ftHXjiiyCDIEFcNK1wOU5tEGKWqRU9QEbzLh+MIDOmH6F3FU3CKUS
+	 mbuQB4Z2cNMnf7IX48N7hV6vJhP1BS/W2CqQPYn/zPHA4GrvA0IDb46NAOkLyYvFzU9V6
+	 cFSTIMHIrTwccy78NKwEO1isSNsGUS8NVlkbAqNQNG3OR2+oL27WNxgxpxjlWcq/UdtNt
+	 kFPGjiteghnnOfUlTnagl5Gcq+z1yIrkA/0+fsKd2lnyzQ0XPFaH29dogzMvUAT77FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IP6irW8W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2p41AZf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5623C606A31F;
-	Sat,  5 Dec 2026 18:53:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7B6606A31F;
+	Sat,  5 Dec 2026 18:55:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IP6irW8W
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 414A21F00936;
-	Sat,  5 Dec 2026 18:53:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2p41AZf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207EC1F0092B;
+	Sat,  5 Dec 2026 18:55:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796496805;
-	bh=V75T2YvwPend3VFBLpgKHmF0yhx9Z0mD8l8hMVjNjdw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IP6irW8Wbp233dgAiK1EYFxVo1OCCSYwBjmzzNjloO420ad7RwG4mgJXIkunFT7ly
-	 FAdmgtJchm1Tt94NrO8KHLNPsOEF74jGeJg7E0gi7sHi7MfpjXM6pytGUYEvDb8TLM
-	 pVZcW1P+aJtZHQTQgEWVz6XjdRq4AsuDff/CXVTR66yNAVAJXrJmSZbK1yNKczRmW4
-	 gry8tDOhFI8X4LKMdBlvKe6yfYqKdYIZ86huLmrfWaJRSdmnktp1S/xVVYqMOJbvlu
-	 mPBoCqJ9L2QVOvznHvjMJuxDcVJPZ7XEKN80X8NLkdt1wyjYYAgCQF7H12GHbV66db
-	 VHZMj1b2UVm0A==
-Date: Sat, 5 Dec 2026 20:53:22 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
-Message-ID: <axRdou_LGQ0L9RCA@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <axRCTbaneaPNOEBz@kernel.org>
+	s=k20260515; t=1796496938;
+	bh=DgtjLnA2S1USZQeiop56C8gA6qwXSeZj58uKsWYows4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=I2p41AZfr5B1P3fb7jNDfhjP8TQDMFCOBBUTYPlj5rZMRRgNx36HT0oGW/0eUBc1U
+	 pfG7n9yCZ7A6ID3C+Ai7FbAXwKOfgxwv2odGZJ7CMXbZ+XRge63qfm6PjwgC0JRlWG
+	 BbUrz2wXrt1tTN7UgwBjGusOsNbH+j6XPONiTTQhA21uKgtdNj8TTx4AWroTKKMj/C
+	 7DQRHCPzfQoU2H09rbd+0Tv530YNHVdqq03T+3bxH3COKG61fyiurhP1OF485M4PQL
+	 RarFe7APRVtInfE+WOz0asBsLSntUdWA9OUn9J4k8F9YYj/GbdhRWMlszvYvc8Prgq
+	 GHKrKX+UfP/VA==
+Subject: Re: [PATCH v2] net/mlx5: Use generic power management
+From: netdev-bot+sashiko@kernel.org
+To: vaibhavgupta40@gmail.com
+Cc: helgaas@kernel.org, bhelgaas@google.com, bjorn@helgaas.com,
+ saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, cjubran@nvidia.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sat, 05 Dec 2026 18:55:36 +0000
+Message-ID: <179649693664.3148.17485330191085387029@kernel.org>
+In-Reply-To: <20261204185308.6819-1-vaibhavgupta40@gmail.com>
+References: <20261204185308.6819-1-vaibhavgupta40@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,45 +65,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axRCTbaneaPNOEBz@kernel.org>
 
-On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
-> On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
->  > v10:
-> > - Reduced to *SINGLE* new syscall.
-> > - Rename nsexec_open() to runfd() and update the related interface names.
-> > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
-> >   namespace descriptor.
-> > - Drop the in-tree nsexec selftests and package the standalone ucells
-> >   runner in the Buildroot runfd image.
-> > - Include the runfd kernel-doc in the userspace API manual and register
-> >   the ioctl range in a separate patch.
-> 
-> LSM pollution is the next potential target of redundancy now that
-> syscall pollution has been fully addressed.
-> 
-> At least these are low-hanging fruit:
-> 
-> 1. security_runfd_free() is redundant against namespace_free().
-> 2. security_runfd_share() should be replaced a shared hook with
->    Landlock, which already contains an equal hook.
-> 
-> I'll address this and then I don't know i.e., need to see first 
-> how LSM surface appears after these updates.
-> 
-> My goal is to squeeze this patch set around 2000 LOC but not
-> sure if that is possible :-) A realistic bet would be something
-> like 2300 LOC of added complexity but let's see how this goes.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-After:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-	85 files changed, 2446 insertions(+), 267 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-That's ~100 insertions of complexity reduction.
+- [Medium] The commit says it only swaps the legacy pci_driver
+  .suspend/.resume hooks for dev_pm_ops ("Switch to the generic power…
 
-I'll look the remaining LSM surface and try to see if they can be
-tackled; or do they stick. Less is definitely more here.
+--
 
-Br, Jarkko
+net/mlx5: Use generic power management
+
+This moves mlx5_core off the legacy pci_driver .suspend/.resume
+callbacks and onto dev_pm_ops built with DEFINE_SIMPLE_DEV_PM_OPS.
+mlx5_suspend() and mlx5_resume() now take a struct device. The ops are
+attached through .driver.pm with pm_sleep_ptr().
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+> index 0439fcfb9ce57..faa6f16fad9b4 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+
+[ ... ]
+
+> +static DEFINE_SIMPLE_DEV_PM_OPS(mlx5_pm_ops, mlx5_suspend, mlx5_resume);
+> +
+
+[ ... ]
+
+> @@ -2286,8 +2290,7 @@ static struct pci_driver mlx5_core_driver = {
+>  	.id_table       = mlx5_core_pci_table,
+>  	.probe          = probe_one,
+>  	.remove         = remove_one,
+> -	.suspend        = mlx5_suspend,
+> -	.resume         = mlx5_resume,
+> +	.driver.pm      = pm_sleep_ptr(&mlx5_pm_ops),
+
+[Severity: Medium]
+Does this conversion keep the PCI power state of the device the same
+across system sleep?
+
+With the legacy hooks, pci_has_legacy_pm_support() was true. Both
+pci_pm_suspend_noirq() and pci_pm_poweroff_noirq() ended up in
+pci_legacy_suspend_late():
+
+drivers/pci/pci-driver.c:pci_legacy_suspend_late() {
+	if (!pci_dev->state_saved)
+		pci_save_state(pci_dev);
+
+	pci_pm_set_unknown_state(pci_dev);
+	...
+}
+
+pci_pm_set_unknown_state() only changes current_state from PCI_D0 to
+PCI_UNKNOWN. Nothing is written to PMCSR, so the function stayed in D0.
+
+With .driver.pm set, both noirq phases now go through
+pci_pm_suspend_noirq_common(). mlx5_suspend() never calls
+pci_save_state(), so state_saved is false and the core takes this path:
+
+drivers/pci/pci-driver.c:pci_pm_suspend_noirq_common() {
+	if (!pci_dev->state_saved) {
+		pci_save_state(pci_dev);
+		...
+		if (!pci_dev->skip_bus_pm && pci_power_manageable(pci_dev))
+			pci_prepare_to_sleep(pci_dev);
+	}
+	...
+}
+
+pci_prepare_to_sleep() calls pci_set_power_state(dev, pci_target_state()).
+That puts the function into D3hot, or into D3cold when the platform
+controls power.
+
+DEFINE_SIMPLE_DEV_PM_OPS also uses mlx5_suspend() as the .poweroff
+callback. So the poweroff_noirq phase of hibernation now does the same
+thing, which the legacy path never did.
+
+On resume, this path now runs after a real D3->D0 transition:
+
+mlx5_resume()
+  mlx5_load_one()
+    mlx5_load_one_devl_locked()
+      mlx5_function_setup()
+        mlx5_function_enable()
+
+After D3cold the firmware may also have to cold boot. If it doesn't
+finish within FW_PRE_INIT_TIMEOUT in wait_fw_init(), mlx5_load_one()
+fails. The device is then left in MLX5_DEVICE_STATE_INTERNAL_ERROR.
+
+Nothing under mlx5/core seems to put these functions into D3 across
+system sleep today. There are no users of pci_set_power_state(), PCI_D3
+or pci_choose_state() there. So this looks like a new hardware path.
+
+Has it been tested on ConnectX/BlueField hardware for S3, s2idle and S4?
+That includes multi-PF, Socket Direct and BlueField ECPF setups, where
+several functions share firmware. The v2 notes only mention compile
+testing.
+
+If the move to D3 is intended, could the commit message mention it? The
+commit message currently only says:
+
+  "Switch to the generic power management and remove the usage of
+  legacy (pci_driver) hooks."
+
+>  	.shutdown	= shutdown,
+>  	.err_handler	= &mlx5_err_handler,
+>  	.sriov_configure   = mlx5_core_sriov_configure,
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204185308.6819-1-vaibhavgupta40%40gmail.com
