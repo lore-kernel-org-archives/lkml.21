@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472608;
-	b=aUmVdd8wlvUQREwGVMiIU8i2RV3jJvQJQ1NGOk2q3qW03YyLnxi+k30G01X7xEwDuL8u
-	 A3cNrud9X1oZuvnT7xSUbzbPfLUyb5HHjn/WinjKENRijWxNDjgi9fDREFsmwfiqegbni
-	 Dpu4VZrLPoE9j0KVc04KkAtZc4AlsHpO23LWBVjijqHQbYia20xBtEZCgb9QUhNH/JbUL
-	 gaSTe6mOgF2bTIInbGBPqdLyWlT6NhemmEFBzaWQj3M7HNDMk9OKHi3+YTj6aCRQ8xAlr
-	 7fLvadZMN7BzgK8KXwVlVQCcSvnRgiRIpLnD4LfPaLGzTvr1ZGKDQ5RwhzdwHm3+hWQ==
+	t=1796472750;
+	b=SrnYAMk0Xhzn9f58hlDZNyQYZGhAt87evk22Z4zRllPvr9rrjtwxeZfq9s2xR5q+8IVz
+	 G/MLf81ph3lY6CPHGNanXAAjcVBJRLTO7oyJJyPVDUGDbx4+TZZeKKp30ciPKL1mJ1D3p
+	 t7ICD/YCEdwR1DIwjzemPCnlsyPHiBWiNMYO5pSjdTswYlQlsbmLj03oRBE421oGyC15o
+	 Hn/mCRejmZtoHJ9z0CZISmZxMEK0bfSeRsErZmBI1D13MOUR5P2k1yoyZhhnsAwbqIdfD
+	 a0sNsX+LWGC6cZI4zJZjDz60Eh4nKST/v65yddefmu5hcPlIasMZsVaD+i5XioPEHvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472608;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Message-Id:References:To:X-Mailer;
-	bh=iCoF6M02GPQJzSAHva1aA0Vxt0I9oIGEKtfmWDfU6Tk=;
-	b=bmc38lKaBrmDEdfr28g7kNh1LOCVkehw6JR78Bp/9beLe9dA/KRBTIUQu4eTGLVGKUhp
-	 /EyjJUo0bKtcty5KQKsA9G4Ui4r2+qBEFxddUuy5MUngzIltEoVCvgiqqe7mF+c3wtZzm
-	 CJzZ6q6IOlKYWZhtlx4bu1yOVreZoi3aMTgykAAt8D3Wdf82KfPzu3H8DJ282cldbheee
-	 3rkqV65C166CJRL8MT/eJ/rY3i/0gBkdLS/0lTn5hdbOoRlnw3eYRgOUqfezdgGWC6Yot
-	 hQE+lft/gwriNxnl04QYqqxBtPgQlVS9N0p1w/7S1qWbIScn3srFYQ4p46EyIKx88rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472750;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=u1gslz3VYqjc94ogGKh9tz5lZsYEyzPBM61dZkhBmgE=;
+	b=cUIGzSU9BxLRFYRQVIt9FC9ndGifEhQSMq2awtJgLGct8+vhD6Qsu47ZTmBcvN1y+GkO
+	 wgcqEFtzIxdf5dAUxGUomM0aehq2Js1MtZW5byeFh+iOYAnxDNyiKjkUaRfKUlfvlrT0L
+	 PZHylGm7ywDxXjNNIc784okksDDS2JX2H/KAom8m9gQjtrZgUdwYCJW1uii3akMjv7eIa
+	 L1+4RfcMFbvvcjtiE1wqYYu7NYghx58t1lPC1I9Kdo9HsDz5uSeFSoa+fNWUrv2XaZi3n
+	 T89mmXrBo5hL9TQzoFi/sGAfZfZAWgxW5uhoLyC94x/DD5oY5C/f7CHKFDajecoWmhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=isrI5jE6;
-	arc=none smtp.remote-ip=91.218.175.34
-Received: from mta0.migadu.com (out-34.mta0.migadu.com [91.218.175.34])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=g11T4ru9;
+	arc=none smtp.remote-ip=109.224.244.25
+Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4F8606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C4F8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC9A606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC9A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=isrI5jE6
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aZYpaGfwr4jBFRbyoiQFeYid3FUiLdv5jOPvOri0fXA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796472605; v=1; x=1797077405;
- b=isrI5jE6FV5e9NLLAXggHV3EZRc2UmydXqH1WJbIlCXKK4ayvMcAy5Iw9LRu09skKRFrMCFu
- 3sFwxwlnNNbdhsFrEEY17F7HeNvslB14MiA3VjewHQ/vmABzh/bQtlMM7O76eytgiUst72MZQgz
- MfgrC1xjqjM3pcCPHoFsA7UM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 05dfa2127caee6a9;
-	Sat, 05 Dec 2026 12:10:03 +0000
-X-Mizu-Trace-ID: 05dfa2127caee6a9
-X-Migadu-Flow: FLOW_OUT
-Content-Type: multipart/signed;
-	boundary="Apple-Mail=_63EF7D8D-FEE8-44DA-9FCA-AEDDE326B285";
-	protocol="application/pgp-signature";
-	micalg=pgp-sha512
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=g11T4ru9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796472745; x=1796731945;
+	bh=u1gslz3VYqjc94ogGKh9tz5lZsYEyzPBM61dZkhBmgE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=g11T4ru9JCcZdlPlQg0cwpbWidDsZ8o61prRmecer/sNxT/7oeVtnQcVIw+6GvQ7C
+	 nmvzZnggDPwCayuoeP10ngiwo5t++qgNjMzoUc/gWIV8+ZQvdqXOSf/SVWDadbOfuJ
+	 253dM18SjFsBCPpcp7lDsGs+ISh1YgiUWdwgxY/LmaaJy4lH66ntAVUiON9N6NaHHd
+	 fsu9U7vq5BVXG51MNWW01deJsWRJEE7qLAw+NeOtoXGy7+7cKC8fWtY7+ia8Gcqyia
+	 /g4BiS4KhB7UHLU8HhqoW2Vq3laeI1732TF7owPig0UOSGztaTo0YjVcjmmWhOoyEi
+	 drjyvlXEDFz5A==
+Date: Sat, 05 Dec 2026 12:12:19 +0000
+To: Laurence Oberman <loberman@redhat.com>
+From: 70sp <70sp@protonmail.com>
+Cc: Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis <regressions@leemhuis.info>, Tobias Laas <tobias.laas@posteo.de>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+Message-ID: <0Fo0X0ZiGX46GnFyYjv0tHPnkSnYbA-mgSd7NaLk-FRqf2Qm5hjzXXU03DmrkV7D8bs5wwx94kiBQhsCug6jyU55_E67FmolcnGcfVe_mm0=@protonmail.com>
+In-Reply-To: <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com> <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com> <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com> <0318408a-20b8-4237-85b2-e522883f5436@acm.org> <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com>
+Feedback-ID: 144929603:user:proton
+X-Pm-Message-ID: cc0e2c46b49ca4b01e57734c4436a1d0f105b220
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,82 +63,27 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 0/2] media: solo6x10: Fix encoder and MMIO error cleanup
-From: Ben Collins <ben.collins@linux.dev>
-In-Reply-To: <20261205082057.3036190-1-202300460064@mail.sdu.edu.cn>
-Date: Sat, 5 Dec 2026 07:09:46 -0500
-Cc: maintainers@bluecherrydvr.com,
- ismael@iodev.co.uk,
- mchehab@kernel.org,
- gregkh@suse.de,
- linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- phasta@kernel.org,
- hverkuil@kernel.org
-Message-Id: <333429A8-4A83-4B5D-A6D6-BC652824A202@linux.dev>
-References: <20261205082057.3036190-1-202300460064@mail.sdu.edu.cn>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-
-
---Apple-Mail=_63EF7D8D-FEE8-44DA-9FCA-AEDDE326B285
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
 
+Hello,
 
-> On Dec 5, 2026, at 3:20=E2=80=AFAM, Tian Xuechen =
-<202300460064@mail.sdu.edu.cn> wrote:
->=20
-> Fix two error unwinds in solo6x10. Clear the encoder slots during
-> initialization rollback and clear the MMIO pointer if mapping fails.
->=20
-> Built solo6x10-v4l2-enc.o and solo6x10-core.o with x86_64 =
-allmodconfig,
-> GCC 11.4.0 and W=3D1. No runtime tests were performed.
->=20
->=20
-> Tian Xuechen (2):
->  media: solo6x10: Fix potential double free on encoder init failure
->  media: solo6x10: Fix potential invalid access after mapping failure
->=20
-> drivers/media/pci/solo6x10/solo6x10-core.c     | 4 +++-
-> drivers/media/pci/solo6x10/solo6x10-v4l2-enc.c | 5 ++++-
-> 2 files changed, 7 insertions(+), 2 deletions(-)
->=20
->=20
-> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
->=20
+Just a quick update from me. Broadwell might also be affected. It has some =
+sort of workaround for iGPUs and I'll try to dig up more information about =
+it.
 
-For both:
+I found the completely same paragraph in both documentations:
+Intel VT-d superpage: support of Intel VT-d superpage (2 MB, 1 GB) for the =
+default Intel VT-d engine (that covers all devices except IGD)
+IGD Intel VT-d engine does not support superpage and BIOS should disable su=
+perpage in default Intel VT-d engine when iGFX is enabled.
 
-Signed-off-by: Ben Collins <bcollins@kernel.org>=
+Haswell:
+Page 43
+https://cdrdv2-public.intel.com/328897/4th-gen-core-family-desktop-vol-1-da=
+tasheet.pdf
 
---Apple-Mail=_63EF7D8D-FEE8-44DA-9FCA-AEDDE326B285
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
-	filename=signature.asc
-Content-Type: application/pgp-signature;
-	name=signature.asc
-Content-Description: Message signed with OpenPGP
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAEBCgA5FiEEPsl1mBZylhoRORc6XVpXxyQrIs8FAmsT/wobFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMCwzAAoJEF1aV8ckKyLPocUP/2YqzvgEoWGR3ocPJu5j
-x+1XdrXwtDpxNvETBZejKSNYieCrUXX45MQHcwIZYavG0jJkp2UuBEWu/osGzD4m
-vshh+N3Egn55jCRhE3L3rNbH24YC1mRHHTWluhHLsGRZuPjkIK48JOrNhSwYvxZC
-uSP86esQCy5xQRqt3GKP9Lp7jRh8ioiPIylRqbavHA3d9zrum9UgYRh+zhgOUsMY
-hPU+XXiR7uXvVs/nfDu6NK0/5EcUfmmkoQkoWFFlspMjYA7z0af9BoDS94BtGMZw
-x9EYS98FofMS1/N/Fb3Or7KLYDiwcp77iPMk2tCcRF9w0uvco8wuCEecN/V2fmG4
-hgc8xNcByv/GSHYhLhy9wnWISKZcMYyq14oX62M71uS3412yNFaJwl/hY8OqNK3+
-/KWFii06Nqw72HJai6fEI7GVemL+zngG+gTWZ0Zf14n87/T7A2MERwcd8oU8dt/0
-VjDI6wDeoPGGElNFe9ezHZGh4d3QSwZqvdR/y6kLDX0XZkzwi6QE5b2OPGfU2BR3
-U+OkrOMSVhXQPOrULY72DnBqHt1mi4+W2NjPnQGCVKhZ6RS1KN5WZnicGvHBNfHD
-GTKypXWQhapTnFbmqMp36FW8Sc78Ffq7CY+gVNlOkQ7T8mp1UyOQmJyPL11k/t1H
-0HzTiSQgAxibGnPzColVpce2
-=NnO3
------END PGP SIGNATURE-----
-
---Apple-Mail=_63EF7D8D-FEE8-44DA-9FCA-AEDDE326B285--
+Broadwell:
+Page 43
+https://m.media-amazon.com/images/I/B1coNJwn%2BlS.pdf
