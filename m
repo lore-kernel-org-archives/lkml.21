@@ -1,47 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796482841;
-	b=PTrFOhfTirDV8HwjiNIRHrJC/FoM604CHkEFnME0BfQwz5PCTmIq/oyMbaEqRVN72pbo
-	 I00pvZxVWoXXQoRanSbYazwVM4JDD+wiG4XR22a2HujkZuy0e8vnVQb6sDvDys7/zKKcR
-	 Pi3meqEX8TmrfpcoAnUDMEk3LbVDzgQzC65BJ93+PSQ6IWolS/J7JU+i9w1cdBvrbDHDD
-	 7+2Woh1cuFv2DAMErMqyPyGi7SbRZz5nYocvTk04vt+28F5wV9PXx+WAwqOwACerx9x0k
-	 nKadFfOC+dN84R7RWs0XZ/kf+3tS5knoDYCYTUHUwn+i7J3CHlQcYR+94ddSPYkmzqw==
+	t=1796482851;
+	b=vb1iL24XSTgufBpERU8OXlvc41duycCMX/sDGq4fXdgYSI6gBODVzVfANAih3+UfW32R
+	 O6j9DrwYge+OyPUs8kEgXHPMw2bQ/oRluQGhwQYQzfEDGp/UWWS6lQ6rKPdMS1oobMydW
+	 sNG6PCJDmpjVlZYgiWTrHyWRID3Z6kjJ0eA6nUrvmpcS3tdFO8BeyJTmigbELAcHvd1MM
+	 KMGjo67261wfCITlnVgHGiJkNRSbh25Jq985Abt25sYCEkHBLORWWqfA5vuwzxgybLABt
+	 RK0IJZEQUGk3M0VQN60NuKxjtDAbKwMlLY9Yo5sKxScYs7FQRKJ70lFqCh93ueTJmAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796482841;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ow/GSU7pzTwvu+uLKf21J38c30R0VhlkJQU6nw6L/CY=;
-	b=topRRzlnhJSebsMfaeOvnVSdi2E5Ij3NOwYuXta1USQ7488MCN0O9wqSoGIyas18izi1
-	 eSm1bmOc17hs5p7BSR0x8obfueI2m+YT33pU5IyJIDyPt7Uss6d10EK5xKetBLZ/xYbyE
-	 bUWw41t3QVUfo7N+EIhsKhRbJXbZPZPTGSuHJCCWAYUTT+gMF/78lET+RzAON+JfxY6jW
-	 QapiqRXBi0YZ9xsooQtUu5ryz3fKKK27GDfnL7HiMLA3NfgPzWgrUclt92mjezshQerYF
-	 wPRJftixD4VDV/eGoPFdpNTxe/fTmdpjpsNvI/1nqH0AYZlpU8m102wUh29hi/pRmVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482851;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8R3jjxupx5dQDylhgsWSkoFRXyLPHxdqUSZ71k81PKU=;
+	b=zS1vhwlCx9fRYOv+klecaGrPLlI/zqLaHygQtHivTDbMe8DxlIk6I9F1LNml8Z8AFIN0
+	 0YOuRhEcGxuDd+45rrnmYQtQQjyjuDM0TiQb2dt7kUNix+11IEQcIO3mJhfwbcAwz0LTO
+	 pxkx6wPR+sL3PtItJzcHTjAnuQWROqndACclPq7STeEeUI6YChAntz9a5oscyftG4ZE1M
+	 Ad81FCV0cVycBgLza7L6fEU85LmguC0mjhpcbq1O0TEDUHLFzexfHCd807vbcADdbcSk0
+	 BEDtDn+3kLIKYNPOzAPfFcrTqo18YX4PuHFRCzWjWQKaswWw1SS1S1vV67fb3yx1CKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T6/HmdPp";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WrqhxBKM;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73599606A322;
-	Sat,  5 Dec 2026 15:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804E3606A332
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 15:00:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804E3606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6/HmdPp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E30E11F0092B;
-	Sat,  5 Dec 2026 15:00:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796482841;
-	bh=ow/GSU7pzTwvu+uLKf21J38c30R0VhlkJQU6nw6L/CY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=T6/HmdPpK1PeOYVCiurtwJyaPtybhEAuV05ZyEq1MEp6Uq0AEGt6gdT8j8tbMCfh9
-	 sjR2ODbHUjLFVDPKPUaFRJ7NoUy0v2L3KrzK0eS+HyOL2piGogCkKXPXHMMDvqlInq
-	 svNPAkvNBgjDGndZbr/9s5+wrAWLQOJThPENbC+bYpnDQiZsjZBN+YmeyyuWL9BGK4
-	 kB51nmQOgwNLaaHUPBU2gp7HkiZpc4fwWg4q/9TtFIVWzBQ0CBz6SP9+Xhc/tIef3p
-	 Wrct4EMyTT15Sm2NVtWovh6kTPDmui01ARpSx+rj9DysdPeD5lPRjPKF5Fc5wCLJIm
-	 wkSNVWAiDeKcg==
-Message-ID: <ce27f051-6640-44e6-a1b0-7aaffa045704@kernel.org>
-Date: Sat, 5 Dec 2026 16:00:27 +0100
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WrqhxBKM
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5545be0390so13300266b.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 07:00:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1796482850; x=1797087650; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8R3jjxupx5dQDylhgsWSkoFRXyLPHxdqUSZ71k81PKU=;
+        b=WrqhxBKMMrSgiPIeqJRsUAQcRfU/Xnnh2mgNFfDr6FC+8/yISSvoB8vjI4SkvvHI8t
+         wuR15/oOWZP+n6/hoJfx1DCYpeJDG6rvehiNnu2vp62hhDHnRUNh2fje9n3xfpbbrOeu
+         033VIg6z0cSHUtNK45j0Msk4FHPzSC7+Tv/hic9pt9N3YlX0kHVMcaOKocEwobbUIJte
+         cE4j76lEseXRKBY6xXe0BIAl7ApQIJz2e/51DG9v4bN9lMAxDy5Fd1KeczDXiC5pGSZz
+         jUKurUff9SadDkKvnmqMQ8J7f6g7hG9B12+q475lkurvdUtM7xM3Jjwo9YprtBTmO+ej
+         77AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796482850; x=1797087650;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8R3jjxupx5dQDylhgsWSkoFRXyLPHxdqUSZ71k81PKU=;
+        b=o2pDTXAbAUWuYqvvhQ+jM+jk3xKkkqQH4lVr2HKYU4UG0AXHLIXeg4GsOB3CZtb0L1
+         Lq0ssI8LjdUfVKeXBTmQ0eHcye48pqAnFNLwYAk4h0fQm3mewZ0AlvCjntAjN7vLlVVo
+         WisZMKn68rpmkVQcFL87ma4NKUCAZ2lK+Dx71S4Ky9o2R8r++N+P3spnZtBZTChtU0M5
+         Ph9CJxYxU6GGkfmtV+emRdMrveTOr4tmQoCRrJYuy+SA7AXEKLcljJd4gaSI7e/jE3gj
+         Z0ehAigEvyRIzrQCcg0yeDe1So1vjH2GxwW7l9zU0E3Di8dAXCHKJU4A78MAZwLAOdTQ
+         o4KQ==
+X-Forwarded-Encrypted: i=1; AL+hErGneapUG1TjhqN+Hu55AfEI0GeBETwkwjOzTL+YSsr+9+VcRIIQ4V2fgHNgHe3TkQvvoL0a3CkMO/Efpgk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPRp5z0n1V8R67durQ2KA1QakgNCgqPCgKP1bgJ4wPJxKtQuDP
+	tfidNYlrLdXQ0TLVhBKrQyGiDJZxhYMNHHHK6rMnWDz2uNFzI3DhrJnmzw+h1tlOMA==
+X-Gm-Gg: AZFdTZdvuMCuWbjv3p3Y3vQDFgCkM2rgzCx9qJVAPaQRaZ2u5IVbU+E4jQPzQhkSuF7
+	vq5QKOubF09l9Veap9V//nJXB88l6nE01zFTfTQHMSNDGbzOLPFMBqmzoyEOlYsaw4vNt5+o6cZ
+	BfhDwCbLKLJhOpWZKVNV7jXUHFHueLL83n22JZ7dYo15pTP9/1J7W+4kiZOdQfzIvgGbng3+bDk
+	CAc4sEhGdvxXBES7+WR1DKtHTHOoY6pmyY6QYBNO0jw0tcIZAtiXb2BDR7jPG/r+yFdmLEj9lNd
+	iTaG7vH1rxbNVYY8mfn4P9X2W/ZzbVu5ArcyTCRp13u0QGQkboK7pWbg9fM6vKFFzT072rW51Kv
+	93oXI6EO9c26v1CJUg+kejOjfQSyDKMidO9j8chsZlQj6gVekScIqOtA6rfPjlY0R7uMy0CuEaJ
+	jOSpXmzaGBBHzvcNb00BBGsOn4sgJwA5IOdUGcU79ye6OG0PpfCTkDPHMbaahxovfqgIE1ZvCM3
+	fmXkt+DOtNPZb4xpBZQnTg7E2RVKTKDtzYzE8C/wXHznnCH6jclpgoeoG29iT7AYe45QaJT5BqV
+	DHmM/J42vLZA+lelYXnvpWzvkPvQWe2YXYjCJQA2d3o1jkuUWdKMstcz1eDfc+4GUGik0IUbSlY
+	ntxI/I/6Ew3TlTCS594aCBG5f7ySg2e624UT4Am7XDpjcIpV00krOxyObgR4L+hDUM608w2k4ZI
+	i2nCwVm+h7MuW7vJWHro72ktMOR3G83g6XwSZQtrGGeiALO4tnsKu9QvGBPtKapLaFruPTeVyIX
+	887YjYb6zt0rMy8pvHdo6Nge+66Ce+e8Z1fCmnVf7PV+GigNdUUhRhGDU11GcqGQmDBY1AQRpIE
+	A+OwsjvDThGwLPedpLzr7gBd/HCAU9aKaRjpPMJltl4R78gP7w4LuHHgksVpX1M=
+X-Received: by 2002:a17:906:9f8a:b0:c4d:31cd:9dec with SMTP id a640c23a62f3a-c526246ae20mr328645666b.30.1796482849852;
+        Sat, 05 Dec 2026 07:00:49 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513575.dip0.t-ipconnect.de. [217.81.53.117])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3805a6sm252900266b.28.2026.12.05.07.00.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 07:00:48 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: robimarko@gmail.com
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	ilia.lin@kernel.org,
+	rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	ulfh@kernel.org,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	angelogioacchino.delregno@somainline.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	konrad.dybcio@linaro.org
+Subject: Re: [PATCH 2/7] pmdomain: qcom: add CPRv4 power domain driver
+Date: Sat,  5 Dec 2026 16:00:47 +0100
+Message-ID: <20261205140000.cpr4-unbind.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201213534.343361-3-robimarko@gmail.com>
+References: <20261201213534.343361-1-robimarko@gmail.com> <20261201213534.343361-3-robimarko@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,138 +118,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm64: dts: qcom: eliza-mtp: Add WCD9390 USB-SS mux
- for DP alt mode
-To: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Mahadevan P <mahadevan.p@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>
-References: <20261112-eliza-wcd-mux-fix-v2-1-ce7eedf47bb3@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261112-eliza-wcd-mux-fix-v2-1-ce7eedf47bb3@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-On 12/11/2026 11:18, Balaji Kalkonda wrote:
-> The WCD9390 USB-SS mux routes the AUX/SBU lines between the USB-C
-> connector and the DP PHY, but eliza-mtp lacks the devicetree node for
-> it. Without a physical path for AUX, every DPCD probe times out and
-> the display never comes up:
-> 
->   msm_dpu ae01000.display-controller: [drm:drm_dp_dpcd_probe [drm_display_helper]] dpu_dp_aux: 0x00102 AUX -> (ret=-110)
->   msm_dpu ae01000.display-controller: [drm:msm_dp_bridge_hpd_notify [msm]] type=10 link hpd_link_status=0x0, status=2
->   [drm:msm_dp_bridge_detect [msm]] failed to read caps
->   [drm:msm_dp_bridge_detect [msm]] aux not connected
-> 
-> Add the wcd_usbss typec-mux node on i2c3, along with its supply and
-> reset line, and wire its SBU endpoint to a new port on the pmic-glink
-> connector. This gives the AUX/SBU signals a physical path from the
-> USB-C connector through the mux to the DP PHY.
-> 
-> Fixes: 193fd5f1aadf ("arm64: dts: qcom: eliza-mtp: Enable DisplayPort on USB")
+On Tue, Dec 01, 2026 at 10:34:15PM +0100, Robert Marko wrote:
+> +unreg_genpd:
+> +	/* Clean up genpds */
+> +	for (i = desc->num_threads - 1; i >= 0; i--)
+> +		pm_genpd_remove(&drv->threads[i].pd);
 
-No, nothing to be fixed here! Stop inventing bugfixes just to squeeze
-features to LTS!
+i is an unsigned int in cpr_probe(), so this loop does not end: once i
+wraps it indexes past drv->threads. Any error from cpr4_init_parameters(),
+cpr_configure() or of_genpd_add_provider_onecell() lands here. An int, or
+"while (i--)" from num_threads, fixes it.
 
-NAK
-
-> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> Signed-off-by: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
-> ---
-> Changes in v2:
-> - Add Fixes: tag referencing the commit that enabled DisplayPort
->   without wiring up the AUX/SBU mux.
-> - Move the &i2c3 node to keep phandle-referenced nodes alphabetically
->   sorted (Abel, Sashiko bot).
-> - Link to v1: https://patch.msgid.link/20261112-eliza-wcd-mux-fix-v1-1-70c521781ac1@oss.qualcomm.com
-> ---
->  arch/arm64/boot/dts/qcom/eliza-mtp.dts | 36 ++++++++++++++++++++++++++++++++++
->  1 file changed, 36 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/eliza-mtp.dts b/arch/arm64/boot/dts/qcom/eliza-mtp.dts
-> index ee05192adcfb..f5980516eae1 100644
-> --- a/arch/arm64/boot/dts/qcom/eliza-mtp.dts
-> +++ b/arch/arm64/boot/dts/qcom/eliza-mtp.dts
-> @@ -96,6 +96,14 @@ pmic_glink_ss_in: endpoint {
->  						remote-endpoint = <&usb_dp_qmpphy_out>;
->  					};
->  				};
+> +static void cpr_remove(struct platform_device *pdev)
+> +{
+> +	struct cpr_drv *drv = platform_get_drvdata(pdev);
+> +	int i;
 > +
-> +				port@2 {
-> +					reg = <2>;
+> +	of_genpd_del_provider(pdev->dev.of_node);
 > +
-> +					pmic_glink_sbu: endpoint {
-> +						remote-endpoint = <&wcd_usbss_sbu_mux>;
-> +					};
-> +				};
->  			};
->  		};
->  	};
-> @@ -430,6 +438,34 @@ &gpu_zap_shader {
->  	firmware-name = "qcom/eliza/gen71700_zap.mbn";
->  };
->  
-> +&i2c3 {
-> +	status = "okay";
-> +
-> +	wcd_usbss: typec-mux@e {
-> +		compatible = "qcom,wcd9390-usbss";
-> +		reg = <0xe>;
+> +	for (i = 0; i < drv->desc->num_threads; i++) {
+> +		cpr_ctl_disable(&drv->threads[i]);
+> +		cpr_irq_set(&drv->threads[i], 0);
+> +		pm_genpd_remove(&drv->threads[i].pd);
+> +	}
 
-So you just duplicate work which was already done and was waiting on
-dependencies:
-https://github.com/qualcomm-linux/kernel-topics/
+An unbind through /sys/bus/platform/drivers/qcom-cpr4/unbind, or rmmod,
+runs this while qcom-cpufreq-nvmem has the CPUs attached. pm_genpd_remove()
+returns -EBUSY because device_count is not zero, the error is dropped, and
+devres frees drv->threads with the still registered domain in it, drv,
+the MMIO mapping and the vdd regulator. The next frequency change runs
+cpr_set_performance_state() on the freed domain.
 
-and did it even wrong :/ . Really...
+> +static struct platform_driver cpr4_driver = {
+> +	.probe		= cpr_probe,
+> +	.remove		= cpr_remove,
+> +	.driver		= {
+> +		.name	= "qcom-cpr4",
+> +		.of_match_table = cpr4_match_table,
+> +	},
+> +};
+> +module_platform_driver(cpr4_driver)
 
-Best regards,
-Krzysztof
+remove() cannot refuse and the CPUs never detach, so drop cpr_remove()
+and do what rpmpd and rpmhpd do: set .suppress_bind_attrs = true and
+register with builtin_platform_driver(cpr4_driver), which has no module
+exit. The platform_set_drvdata() in probe then has no reader.
+
+The APCS device link added in probe is a managed link, so unbinding
+qcom-apcs-ipc still unbinds this device. That driver's remove() also
+unregisters the CPU clock device, so the fix for that path goes in the
+mailbox driver.
