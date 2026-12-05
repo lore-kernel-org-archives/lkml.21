@@ -1,112 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481593;
-	b=T1vLlZaLctS3nzdJ9MhPLdkS42Ck2iq/EwfZ0ggTwA0FFeFCxsfCusXJXNMlpxUT2nZE
-	 CzNF+ei0P0pIeywNBMM1ES2cp7PWCNb4d3P+YgW9rl4niI8ZAAD5tPcjZDNKpQnXVV6hY
-	 bdf59FrESB4pWXH+UGasHBGCDHdVWQ3b37v2d6NbIFR7FTizIMa3hxKJQ/CQPHJCfLI0D
-	 9UxgyTJc2WHhnBYD4cdfSSiwSQCVNGhimVp3QSd7NgSUwX5X2PDklv7Rs84OMw7Ypn6PN
-	 Ax9/+51euNTB9AAUnchyxXJymk0bV+FyY6bLrj3ts+24DDcYcZqh7HlSix91jIO50SQ==
+	t=1796481607;
+	b=0PWryJrdvbP2BVZsHMNpbUGvZhvjVKUoFaqBDVXfAsTsEUAPJkUZFp1UuPAlQCMd4IcH
+	 C9NhZ9rb9+H4DIUudlf4Y4Sww5snRqzHIgYp49l5h0I2GOVbmNXeTMopECxqvS6QqeGoc
+	 StvORHb22E9s2GbjeUDfqU0NVbelNV/EZNkcjSL/jQefViNeotFvS2hqBSr5XeK+yIAP/
+	 Q1S8bjMuJhUxBPi0hZqnmg9N3gtxRn068bF3MHdTrifhJgH1L6RPUjSpbTuZtvUo+B8cv
+	 oJwavyO0IC/Z0cF25IefgzJeFh95zCm4Tso0ZSeTVMVMDWJrb+nw6JezkkhJYpUWZRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481593;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481607;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ooCe6YOpabAFRaYuJ+5qsDqgtL42BbAZ2l1qQWxmMC0=;
-	b=DNN/3/dq0Ivei8UPyus1cw7XsVHLgoHX4Pn3mDb+ap1xIN7Zm0cD4D4WiRw1iz0CmLqx
-	 1xC1PRD6of27aTgXPr2etYm9ay9sQ7RQR97AWT5npBuy2MM+VCxv1/APUqUg5Of1fScR8
-	 mz/aQREOad2WGo0+MHz0b4BC3uGoNJu5DoWSVUUMxNBNQzn7oJnseFn5YPVhl7ym7BK0s
-	 XbId69+AJHuXdeWdWkUVggDLtZlsQ/WWiY9i2dCKOUBCbg9lqGF+KTo2kSMGfd8mK2Z2c
-	 enALd3by92/Z9FgrHJIqjHbwH1rKr7DWpQKxnzcLiKwof563jv3f7GPsTDVfENV+Jng==
+	bh=kOiHAKcFgT6ZzQ7YSZTEkvTArmAzbKPFoj6FiRpzFu4=;
+	b=jOoGCmWz7paCStfBC/QkrEqlqCrf2RZwl52OdgqhgSy+o8/JvfCmK7Wls0m+LQ2J+zSx
+	 +RrIlVsCDpVbSEPp5P3GZUmn4FRf3HYyZcfRUXxTljcRZDxqPq8jA2nH0IT5NSY9fIt6L
+	 hQzAzc2xefe1TK4f9hTY0ZBELRFabA2GRYs13/xdxXyNpCKCIoEKO7GZZs41nSdvq+tNO
+	 tAZUS4G2pvG+YJFWE5GUZRCyWsl1Bb1CNLccPU3XuiG4eiCA2qY7rcsOdloJkg25vG5Ez
+	 gvPeOFnmZbToOdRZyhGUosu9huLhH+aq3146WoukLR2M182lw3JNXmX8a9/iequBoJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JErJhSED;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IVK+5mt6;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18F9606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B18F9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049EA606A330
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:40:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049EA606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JErJhSED
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so18863735e9.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 06:39:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796481591; x=1797086391; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ooCe6YOpabAFRaYuJ+5qsDqgtL42BbAZ2l1qQWxmMC0=;
-        b=JErJhSEDamuEycieVfIibb2ASYT+EjSTHCe3PtwqpLv44mOeft4aop/ZkVu6/khKra
-         7q2GFYDiOwvPO8owOio1ryKFcqQZ9jizSW8DXI6hEooqfxYDu4DS53jO1NJLudmQRlCn
-         sylU5vzD+5L4ODd0hdCgCAH8SoGbOTmCEiLi+ezwfGFnqiq+mmEQNQRMpiwEo3F8mu9h
-         SQgXCiisRMKcqH10Lr6zI+AvGZ9z7nczVZXhVvYck6B7HiveuHPwFWRhZeUJxBPkxYrK
-         mkyfKM1sIjG3eeUFDs1hGLhexsrVm1hV3C00OqusEC2eLTjCrxspkbSs6DBDQHCsOGUK
-         wB8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796481591; x=1797086391;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ooCe6YOpabAFRaYuJ+5qsDqgtL42BbAZ2l1qQWxmMC0=;
-        b=zFrPY54eI04TQ0kaPnO+DdT5jXlYGOdQfghtFqmqxGOf0SPpdm5QxBz+md1bwlFzza
-         6HlK4S2Qej3i9UwQmU/kSrXgmiWGxZaBAuCNe3dn2NSvU8Xd2uyJWt+bFjCFcVXmAHyX
-         Qe3dfgYghk/ZOp73WmEgCf2+Cn92MpjcPwbo/c8yx33efAgRwcMfhFYTox185WxFK3wc
-         Li3plsjg7ES1I28UVxXODUew5/UwVVIB4P2rY88lEfu+yEuRAqGcLOsjpVNcl1F6a+LY
-         1f+ouD3soLdpDh07zXRoNnoMxYh9f5QIdAcc2WX4L2guGetjV2h2lp35eIjWw5Ehitq8
-         8E4A==
-X-Forwarded-Encrypted: i=1; AL+hErERxv6rliRQNeWwhnAcydTS9mnzNx3EaaMIBqO6HeRsyhfa/WY+zq54fDJcNdgUTpL5YJr/1fo6zhyvACE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ENVQEhkACJCHzX4/Kk2s9EzKC8Uc2Y2vCHdrUY/k5gdMN5/9S
-	QRBXtlXDJcbI7oy9wVbVWJGZNWaF/ven9EIsOCkxfL/sbDqfdtEw9PY2
-X-Gm-Gg: AZFdTZct8SeHbrYQ28CKC7Bukzo99p5KAnhwsRho5IaZgd8iwQ4OY3K8c3V/a13gHT0
-	FetoVTvJMwfSlpz3BA71l+Li90pfQyYg6PIOCYLq9FUQ0234rb0j3XN9z9OB3f8FhoGyWE1kc08
-	dqPi0Xycu+A+WkP9lTHUmCyg/af0mXTYT4xayMVoMYaMkOsxNvQQ0KQXkpJtyQySGxBwzvar5uP
-	XddamnMluhMESNhYrVKaWK+g5DkguUkY3ln5VB6pP9HW7+K5CpCPaCvAx8gfFvBzqpMENE9DyCp
-	Kx2n0z2oG7ajdsI8iL0tWkX/+VqvsN6kwuoa3t7KjiDdpkW4EVT2I1scDwdofSFY530iA5c5Zfq
-	4HKQsHSKljE6AbrE7kt0juvTJ2ASXbewOyFlymo+uoKsMW7rHYMfTeFPZ4sMPxaQyy5t+b604kG
-	F8dWCwRJ3ku5eij7nHJ5PhzhUEM5edmoAAMNCXV4qqXVUzDRHLXVgKb6wHm61CtVlRZMO/3Kq1w
-	QiNpaRQ1MQObeCdGYr1pqSveGPDQ3+LnHTlWA7tpllfen03/136754/eMKnuEZKXmrdoFEh/LDz
-	RfLZXSS/yMLBYqne+zq4JwUwIkLKVx7gqm+c5KUVaFFnHw6wJM3adnonNSehVGVgSDXdsTF58SM
-	iJFcdVGlaRO3et2Stcglbwu9ZlTA=
-X-Received: by 2002:a05:600c:3b04:b0:4bb:db77:2a5f with SMTP id 5b1f17b1804b1-4bbeb8bcf84mr95758405e9.28.1796481590894;
-        Sat, 05 Dec 2026 06:39:50 -0800 (PST)
-Received: from andreayoga.localdomain (ftto-lindb29.fastnet.it. [195.96.196.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm131732215e9.11.2026.12.05.06.39.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:39:50 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Jan Kara <jack@suse.cz>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Anton Protopopov <a.s.protopopov@gmail.com>,
-	linux-fsdevel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] bpf: fs/xattr: bpf_set_dentry_xattr() hangs on path_link and on inode_getxattr from nfsd
-Date: Sat,  5 Dec 2026 15:39:43 +0100
-Message-ID: <20261205143944.45754-1-parri.andrea@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IVK+5mt6
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796481602; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=kOiHAKcFgT6ZzQ7YSZTEkvTArmAzbKPFoj6FiRpzFu4=;
+	b=IVK+5mt6/SylMfj/vNRTfyOJT0NIv/F4V6kf/gGgbTxM+J3YL8NVSoOx8350rT+VgeUl3LkBEXK7epJicgTlD2iwSOjLF+9Igbneaygn27dmoEEHmxpEAmPyQ8yFzJHhnXjuZe1e0VPRyvVHZnoriHBugSO36NgwKqQDlhxni3g=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGJscI4_1796481601;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGJscI4_1796481601 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 05 Dec 2026 22:40:01 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Heming Zhao <heming.zhao@suse.com>,
+	hch@lst.de
+Cc: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: [PATCH v18 00/10] migrate ocfs2 DIO from buffer_head to iomap
+Date: Sat,  5 Dec 2026 22:39:49 +0800
+Message-Id: <20261205143959.704982-1-joseph.qi@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,171 +66,241 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+This patch set migrates ocfs2 Direct I/O (DIO) from the legacy buffer_head
+path to iomap, so ocfs2 stops being a user of __blockdev_direct_IO() and
+LEGACY_DIRECT_IO can be dropped.
 
-On 7.4-rc5 and next-20261204 (x86_64), a sleepable BPF LSM program that
-calls bpf_set_dentry_xattr() hangs the calling task in the two cases
-below.  Each case reproduced in 3 of 3 runs on each kernel, with the
-program and commands at the end of this mail.
+Reads are served by ocfs2_iomap_begin() over ocfs2_map_blocks().  Writes
+get a mapping of as many clusters as one struct iomap can describe,
+allocate their whole contiguous range with a single ocfs2_add_inode_data()
+call, and convert the unwritten extents at completion.  The kiocb is the
+identity of the I/O across ->iomap_begin() and ->end_io(), so the unwritten
+records and the append-DIO orphan entry belong to a specific write instead
+of to a buffer_head.
 
-1. path_link, kfunc called on old_dentry
+It is based on commit 799dd9365531 (next-20261202).
 
-link("A", "A/x"), with A a directory, never returns.  Run as uid 65534
-with no capabilities and with fs.protected_hardlinks=1, the task stays
-in D state, also after SIGKILL, with security_path_link() and
-bpf_set_dentry_xattr() on its stack.  Two tasks running link("A", "B/y")
-and link("B", "A/x") in a loop both end up in D state with the same
-stack.  lockdep reported nothing in these runs.
+v18 changelog:
 
-2. inode_getxattr, from nfsd
+Fixes from review of v17:
 
-getxattr() on a file of a loopback NFSv4.2 mount never returns.  The
-nfsd thread stays in D state, with nfsd_getxattr() and
-bpf_set_dentry_xattr() on its stack, and lockdep reports recursive
-locking.  The same getxattr() on the file's local path, run in the same
-VM before the export, returns ENODATA.
+patch 5/10: ocfs2_make_clusters_writable() advances i_datasync_tid only for
+file-data CoW, not xattr CoW, so a later fdatasync does not force an
+unnecessary journal commit.
 
-bpf_set_dentry_xattr() was added by commit 56467292794b ("bpf: fs/xattr:
-Add BPF kfuncs to set and remove xattrs").
+patch 6/10: reset the 'added' cluster count on the -ENOSPC retry so a
+failed retry does not record a stale i_blocks/fsync update.
 
-The bug was found with the help of an LLM, which was also used to write
-this report and the reproducer.
+patch 7/10: validate the direct write (device alignment, IOCB_NOWAIT
+extending, source prefault) before kiocb_modified(), so a rejected write
+no longer dirties the inode or strips capabilities; the device-alignment
+check is done once, early, instead of being duplicated across the path.
 
-Reproducer
-==========
+patch 8/10: ocfs2_dio_subpage_needs_buffered() returns the lookup error
+instead of masking it as a buffered demotion (-EAGAIN under NOWAIT), and
+the dead IOCB_NOWAIT branch in the buffered fallback is removed.
 
-repro.bpf.c:
+patch 9/10: the commit message names bh_submit() rather than submit_bh().
 
-  // SPDX-License-Identifier: GPL-2.0
-  #include <linux/bpf.h>
-  #include <bpf/bpf_helpers.h>
-  #include <bpf/bpf_tracing.h>
+patch 1/10 - 4/10, 10/10: no functional change.  The v17 fixes are
+retained.
 
-  struct dentry {};
-  extern int bpf_set_dentry_xattr(struct dentry *dentry, const char *name__str,
-  				const struct bpf_dynptr *value_p, int flags) __ksym;
+The overall design is as in v17:
 
-  char _license[] SEC("license") = "GPL";
-  char value[1] = "x";
+patch 6/10 reworks the write context, the folio preparation and the
+unwritten extent tracking for multi-cluster mappings.  Unwritten extents
+become a range with an owner instead of one entry per cluster carrying a
+physical address; the physical cluster is looked up at conversion time
+with ocfs2_get_clusters_uncached().  The buffer_head path is ported onto
+this and still maps one cluster per call, so behaviour is unchanged.
 
-  static __always_inline void set_xattr(struct dentry *dentry)
-  {
-  	struct bpf_dynptr ptr;
+patch 7/10 switches the write path to iomap.
+ocfs2_dio_wr_map_blocks() replaces ocfs2_dio_wr_get_block() and hands out
+a mapping of as many clusters as one struct iomap can describe, up to
+16MB, stopped at the first cluster of a different kind.  Completion
+converts the recorded ranges and updates i_size.  The orphan add and
+remove and the EOF gap zeroing move to ocfs2_file_write_iter(), where
+inode_lock() serializes the writers and IOMAP_DIO_FORCE_WAIT makes an
+extending write complete before the function returns.  The kiocb passed in
+iomap_iter.private is the identity of the I/O, so the unwritten records
+belong to a specific write.  ocfs2 no longer needs LEGACY_DIRECT_IO.
 
-  	bpf_dynptr_from_mem(value, sizeof(value), 0, &ptr);
-  	bpf_set_dentry_xattr(dentry, "security.bpf.x", &ptr, 0);
-  }
+The mapping waits for unwritten records belonging to another dio before it
+takes the re-write fast path, and the unwritten check distinguishes its own
+records from a foreign one.  Those two arrive together: a completion that
+fails part way has already converted clusters and dropped the locks but
+still owns the records and is about to write the zeroed head/tail buffers
+over them, so the fast path must not hand them out first.
 
-  SEC("lsm.s/path_link")
-  int BPF_PROG(path_link, struct dentry *old_dentry)
-  {
-  	set_xattr(old_dentry);
-  	return 0;
-  }
+Every path that falls back to generic_perform_write() upgrades the rw lock
+to EX, including the -ENOTBLK / zero-length bounce inside the direct
+branch.  Under coherency=buffered a PR lock lets another node write the
+same range directly while this node does a read-modify-write in the page
+cache.  The upgrade releases PR and takes EX as two requests, because a
+single upgrade can deadlock in the cluster lock manager when two nodes
+upgrade at once; the inode is re-prepared after the drop.
 
-  SEC("lsm.s/inode_getxattr")
-  int BPF_PROG(inode_getxattr, struct dentry *dentry)
-  {
-  	set_xattr(dentry);
-  	return 0;
-  }
+patch 8/10 keeps sub-page O_DIRECT overwrites of already-written blocks
+direct.  v12.1 demoted every non-page-aligned write when
+i_blocksize(inode) < PAGE_SIZE, which on 16K and 64K page kernels is every
+ocfs2 volume, so all sub-page overwrites took an exclusive rw lock and
+failed IOCB_NOWAIT.  Probe the partial blocks at both ends with a
+no-create lookup and demote only for a hole, an unwritten extent, or an
+extending write.  The probe runs after generic_write_checks() has resolved
+O_APPEND and clamped the length and ocfs2_prepare_inode_for_write() has
+refreshed the inode.
 
-Build it as repro.bpf.o, from the kernel tree:
+patch 9/10 writes the zeroed head/tail buffers out at mapping time.  They
+can be wholly beyond i_size until completion, and
+__block_write_full_folio() clears their dirty bit without submitting them,
+so the zeroes never reach the disk and the converted cluster exposes stale
+blocks.  Submit every buffer first and wait in a second pass, so a cluster
+spanning many folios does not cost one round trip per folio.
 
-  make -C tools/lib/bpf
-  clang -O2 -g --target=bpf -I tools/include/uapi -I tools/lib \
-      -c repro.bpf.c -o repro.bpf.o
+patch 10/10 makes buffered writes wait for in-flight direct writes before
+deferring zeroing and unwritten conversion to them.  A dio that fails or
+ends short leaves the cluster unwritten while the buffered data sits in a
+dirty folio, and it reads back as zeroes once that folio is evicted.
 
-Both kernels were built with virtme-ng; "bpf" is in the resulting
-CONFIG_LSM:
+Known limitations left open deliberately:
 
-  vng --build --skip-modules \
-      --configitem CONFIG_BPF_SYSCALL=y --configitem CONFIG_BPF_JIT=y \
-      --configitem CONFIG_BPF_LSM=y --configitem CONFIG_SECURITY=y \
-      --configitem CONFIG_SECURITY_PATH=y \
-      --configitem CONFIG_DEBUG_INFO_DWARF5=y \
-      --configitem CONFIG_DEBUG_INFO_BTF=y \
-      --configitem CONFIG_FUNCTION_TRACER=y \
-      --configitem CONFIG_DYNAMIC_FTRACE=y \
-      --configitem CONFIG_PROVE_LOCKING=y --configitem CONFIG_STACKTRACE=y \
-      --configitem CONFIG_TMPFS_XATTR=y \
-      --configitem CONFIG_DETECT_HUNG_TASK=y \
-      --configitem CONFIG_NFS_FS=y --configitem CONFIG_NFS_V4=y \
-      --configitem CONFIG_NFS_V4_2=y --configitem CONFIG_NFSD=y \
-      --configitem CONFIG_NFSD_V4=y
+ - ocfs2_page_mkwrite() still defers zeroing and unwritten conversion to an
+   in-flight dio without waiting for it.  A plain wait cannot be added
+   there: it holds the inode cluster lock and ip_alloc_sem that
+   ocfs2_dio_end_io_write() needs to convert, so waiting would deadlock
+   against any in-flight dio's completion, and it holds no i_rwsem, so the
+   unwritten set can grow while waiting.  It is also reachable through
+   get_user_pages() from bio_iov_iter_get_pages() when a direct read's
+   destination buffer is an mmap of the same file.
+ - a failed extending dio still leaves its orphan entry
+   (OCFS2_DIO_ORPHANED_FL) and the clusters it allocated beyond i_size for
+   recovery.  The in-memory ownership marker is given up, so the next
+   extending write recovers the entry through ocfs2_add_inode_to_orphan(),
+   which truncates to i_size.  An unlink before that still strands the
+   inode, since ocfs2_delete_inode() refuses to wipe an inode with the flag
+   set, until an unclean recovery.
+ - a direct write into a large hole on fragmented free space still allocates
+   a per-cluster descriptor array for the whole requested span before
+   trimming it to a single extent, and re-scans the remaining clusters on
+   each shortened mapping (up to 16MB, 4096 clusters with 4K clusters).
+   This is a performance limitation, not a correctness one; see the TODO in
+   ocfs2_alloc_write_ctxt().
 
-Each case ran in a fresh VM, started with:
+--------------
+# test report
 
-  vng --run arch/x86/boot/bzImage --user root --cpus 2
+Single node, o2cb cluster stack, on next-20261202, re-run on the v18 tip
+(7742103a974f).  The v18 changes are validation-ordering, errno and minor
+cleanups; all results are identical to v17.
 
-The output below is from 7.4-rc5.
+## ocfs2 testsuite
 
-First, as root:
+single_run-WIP.sh -d /dev/vdb (40G), mkfs -b 4k -C 16k -N 4
+--fs-features=usrquota,grpquota.
 
-  mount -t bpf bpf /sys/fs/bpf
-  bpftool prog loadall repro.bpf.o /sys/fs/bpf/repro autoattach
-  mount -t tmpfs -o mode=1777 none /mnt
+79 PASSED, 3 FAILED, total runtime 5936 seconds.  Two failures are
+buildkernel data=writeback and data=ordered, both failing in 0-1 seconds
+on a missing buildkernel log file, unrelated to the filesystem, as in the
+pre-series baseline.  The third, xattr_test, fails identically on the base
+kernel with this series removed (flistxattr ERANGE in the -b 512 -C 4096
+case), so it is not introduced by this series.
 
-Case 1; the link() call, made as an unprivileged user, never returns:
+## xfstests
 
-  sysctl -w fs.protected_hardlinks=1
-  setpriv --reuid=65534 --regid=65534 --clear-groups \
-      python3 -c 'import os; os.mkdir("/mnt/A"); os.link("/mnt/A", "/mnt/A/x")'
+./check -E ocfs2.exclude <90 generic DIO tests>
+mkfs -b 4k -C 16k -N 4 --fs-features=usrquota,grpquota
 
-The task is in D state, with /proc/<pid>/stack:
+52 pass, 10 fail, 28 not run, about 3160 seconds.  Per-test verdicts
+identical to the pre-conversion baseline.  Failures: generic/091
+generic/094 generic/219 generic/263 generic/326 generic/328 generic/521
+generic/587 generic/617 generic/733 - all pre-existing.
 
-  bpf_set_dentry_xattr+0x38/0x70
-  bpf_prog_5c3a9b6ead487187_path_link+0x55/0x5c
-  bpf_trampoline_6442529122+0x65/0xf9
-  security_path_link+0x39/0x60
-  filename_linkat+0x232/0x2c0
-  __x64_sys_linkat+0x55/0x80
+Also run on a 1M cluster volume, so clustersize > PAGE_SIZE and the
+head/tail folio paths actually execute: sub-cluster O_DIRECT zeroing reads
+back from disk correctly, and four concurrent O_DIRECT writers over a
+shared region complete without corruption.  A sub-page test on a 1K block
+volume confirms written-block sub-page O_DIRECT overwrites stay direct and
+a demoted IOCB_NOWAIT write returns -EAGAIN without touching mtime.
 
-The ABBA variant left two tasks with the same stack in each run:
+No WARNING, BUG or hung task in any run.  One lockdep report is seen during
+generic/113, a mmap_lock -> ocfs2 inode cluster lock chain via
+ocfs2_mmap_prepare()/ocfs2_fiemap(); it does not fail the test and is in
+code this series does not change.
 
-  mkdir /mnt/A /mnt/B
-  python3 -c '
-  import os
-  if os.fork(): a, b = "/mnt/A", "/mnt/B/y"
-  else:         a, b = "/mnt/B", "/mnt/A/x"
-  while True:
-      try: os.link(a, b)
-      except OSError: pass'
+Nico Schmidt also ran v14 on a two-node dm-multipath iSCSI SAN (mixed old
+and new DIO kernels): single-node fio/qemu-io O_DIRECT, two-node concurrent
+writes with crc32c cross-verification, and a SysRq-b crash/recovery test
+all passed with no data errors.
 
-Case 2 first reads the file locally; this getxattr() returns ENODATA:
+-------------
+patchset history
 
-  echo x > /mnt/f
-  python3 -c 'import os; os.getxattr("/mnt/f", "user.x")'
+v1 patch set:
+https://lore.kernel.org/ocfs2-devel/20260724052559.15409-1-heming.zhao@suse.com/
+v2 patch set:
+https://lore.kernel.org/ocfs2-devel/20260727061802.18485-1-heming.zhao@suse.com/
+v3 patch set:
+https://lore.kernel.org/ocfs2-devel/20261018143319.22329-1-heming.zhao@suse.com/
+v4 patch set:
+https://lore.kernel.org/ocfs2-devel/20261103135605.22943-1-heming.zhao@suse.com/
+v5 patch set:
+https://lore.kernel.org/ocfs2-devel/20261105071930.16399-1-heming.zhao@suse.com/
+v6 patch set:
+https://lore.kernel.org/ocfs2-devel/20261115154013.9379-1-heming.zhao@suse.com/
+v7 patch set:
+https://lore.kernel.org/ocfs2-devel/20261118002050.9019-1-heming.zhao@suse.com/
+v8 patch set:
+https://lore.kernel.org/ocfs2-devel/20261119064029.11910-1-heming.zhao@suse.com/
+v9 patch set:
+https://lore.kernel.org/ocfs2-devel/20261120060014.12087-1-heming.zhao@suse.com/
+v10 patch set:
+https://lore.kernel.org/ocfs2-devel/20261124045501.10281-1-heming.zhao@suse.com/
+v11 patch set:
+https://lore.kernel.org/ocfs2-devel/20261124152623.7838-1-heming.zhao@suse.com/
+v12 patch set:
+https://lore.kernel.org/ocfs2-devel/20261125154626.22335-1-heming.zhao@suse.com/
+v12.1 patch set:
+https://lore.kernel.org/ocfs2-devel/20261127033313.9169-1-heming.zhao@suse.com/
+v13 patch set:
+https://lore.kernel.org/ocfs2-devel/20261130100203.383093-1-joseph.qi@linux.alibaba.com/
+v14 patch set:
+https://lore.kernel.org/ocfs2-devel/20261201100724.2909559-1-joseph.qi@linux.alibaba.com/
+v15 patch set:
+https://lore.kernel.org/ocfs2-devel/20261202143507.1754776-1-joseph.qi@linux.alibaba.com/
+v16 patch set:
+https://lore.kernel.org/ocfs2-devel/20261203124037.4112319-1-joseph.qi@linux.alibaba.com/
+v17 patch set:
+https://lore.kernel.org/ocfs2-devel/20261205081923.4097763-1-joseph.qi@linux.alibaba.com/
 
-It then exports /mnt over NFSv4.2 to 127.0.0.1 and mounts it on /srv.
-The writes to /proc/net/rpc stand in for rpc.mountd:
+Heming Zhao (7):
+  ocfs2: Add new ocfs2_map_blocks() to introduce iomap feature
+  ocfs2: switch DIO read path from buffer_head to iomap
+  ocfs2: add ocfs2_get_clusters_uncached()
+  ocfs2: refactor ocfs2_lock_allocators() and add a dio variant
+  ocfs2: record the fsync transaction when CoW makes clusters writable
+  ocfs2: rework the direct write context for multi-cluster mappings
+  ocfs2: switch dio write path from buffer_head to iomap
 
-  mount -t nfsd nfsd /proc/fs/nfsd
-  echo "-3 +4 +4.1 +4.2" > /proc/fs/nfsd/versions
-  echo "tcp 2049" > /proc/fs/nfsd/portlist
-  echo 1 > /proc/fs/nfsd/threads
-  N=2147483647
-  echo "nfsd 127.0.0.1 $N d" > /proc/net/rpc/auth.unix.ip/channel
-  printf 'd 1 \\x00000000 %s /mnt\n' $N > /proc/net/rpc/nfsd.fh/channel
-  echo "d /mnt $N 9218 65534 65534 0" > /proc/net/rpc/nfsd.export/channel
-  mount -t nfs4 -o vers=4.2,addr=127.0.0.1 127.0.0.1:/ /srv
-  python3 -c 'import os; os.getxattr("/srv/f", "user.x")'
+Joseph Qi (3):
+  ocfs2: keep sub-page overwrites of written blocks on direct I/O
+  ocfs2: write the dio zeroed head/tail buffers out before completion
+  ocfs2: make buffered writes wait for in-flight direct writes
 
-The getxattr() never returns, and the nfsd thread is in D state:
+ fs/ocfs2/Kconfig        |    2 +-
+ fs/ocfs2/aops.c         | 2420 +++++++++++++++++++++++++++++++++------
+ fs/ocfs2/aops.h         |   45 +-
+ fs/ocfs2/extent_map.c   |   34 +-
+ fs/ocfs2/extent_map.h   |    3 +
+ fs/ocfs2/file.c         |  403 ++++++-
+ fs/ocfs2/inode.h        |    8 +
+ fs/ocfs2/mmap.c         |    3 +-
+ fs/ocfs2/ocfs2.h        |   25 +-
+ fs/ocfs2/refcounttree.c |    2 +
+ fs/ocfs2/suballoc.c     |   50 +-
+ fs/ocfs2/suballoc.h     |    5 +
+ fs/ocfs2/super.c        |    3 +
+ 13 files changed, 2543 insertions(+), 460 deletions(-)
 
-  bpf_set_dentry_xattr+0x38/0x70
-  bpf_prog_5c3a9b6ead487187_inode_getxattr+0x55/0x5c
-  bpf_trampoline_6442529050+0x61/0xf9
-  security_inode_getxattr+0x34/0x60
-  vfs_getxattr+0x7f/0x150
-  nfsd_getxattr+0x7b/0x220
-  nfsd4_proc_compound+0x2f3/0x800
+-- 
+2.39.3
 
-  WARNING: possible recursive locking detected
-  nfsd/98 is trying to acquire lock:
-  (&sb->s_type->i_mutex_key#9){++++}-{4:4}, at: bpf_set_dentry_xattr+0x38/0x70
-  but task is already holding lock:
-  (&sb->s_type->i_mutex_key#9){++++}-{4:4}, at: nfsd_getxattr+0x64/0x220
-
-Thanks,
-Andrea
