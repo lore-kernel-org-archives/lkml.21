@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796502240;
-	b=IM8v5n12j2WP75uvQOvgCiUuFa00jMjAOIjZS02ZQ8IK0zBElm9J99Kf3syq7pkYaPcA
-	 B0wFsiJiJXWtfGBoU8GitbicyxBLfPG/zdw4n+AkLwohnONfUVAPu/VM6VZZ5sbzarM9/
-	 wa1kadZOhONtp4+1Poa7f92OnZyCXzI0DN8mKeVVi0UL/P1jwD0WKcDBon//B+MADY+QZ
-	 BGB7hWWP1xMHV3TSutYjkHoqjri/+8i0gKxwY798zHlpyA08dK6yXQp0mg8VST7m6v7p9
-	 5YekTG9cCWC7plTYFcnZ/OYHiTpven97gYk2jcC9HXyjHaVj4z4LMvSMXTy2U3WvoHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796502240;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9Z/R+dmqOFUVHzHhXpnGGcyoKy5HoZvfchn+hHUNexY=;
-	b=QvL5nZxUF0NbiLwr4BRYqXjDMw63Plf0kSdWfKrPdfUNZFSQL06P/ck0xFK4sn3mjp58
-	 rRe9XWDmW7FpOW/8cJKh1cZOnzFD8ARQxHb8eV8QR4a7YftfEMAGFksZlEPdwminHJXy5
-	 JLR5TD59GHZuJe/GtxRaUpRWtutjgbuDWskg21O5i3N8+zE/6QNERVfBa4Ja/LK5J7p15
-	 XbQ4PhK/BaPdjpYuvYFZvl/AFtuhr2mHDq5n8jtTiJ3rLDihowwW+WP6KGrjQy9KVohnW
-	 NZRLzvMrOeHHQIu3FwY8f3VGAu/pHrZQUjWrJrXw8QrfkHGH8H+XtdcH5bnTj2rAAGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b="KpVi/btP";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.238
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796502305;
+	b=BnPhppVATcRY4F56joqcDMviCZriwDCKJTf30oldFwICF5MJ2a2qfWPmtQmE1j4BtE6q
+	 Y2TWsejN25mBYaUqpBlrN1bqocLWxUilmh7a3E3dLPBDyh9IoOVqgRyemBwF09qUU0D21
+	 9Q963tlO8fwEOxbOqWyE45ecDffERnkLfUvVIo4IGZeCq2haaOapF4LWHhM8z7IZFMexQ
+	 5CHgxrETgdANyXLJqfpVWMlaQ5fkahYBJ7CP7G6vH/mo7tU1tnBfkyFNCL7nJxLUbMwAU
+	 QbHutacJXbz1NJNDv4iACVnBMHsEVKXGGpzVmTmxcFZoHbewxJMG+ltOCqBeCk9Fm2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796502305;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=uhCI48ka5yMI+ivMb8pKOlYApp7G0cLLZrpGdobY0XQ=;
+	b=tsNa/NQp+f5ZjNlghbH9ybJaqzlNJBwyNiKQHUale5nVLHVSUm2MNDwBEaMkilnesGMM
+	 zl5XkphyIDz2l9jX2y2mM6fOhyUXnvr2Ff0XzE64JD4bRpvSVZauukNZVkdPM9keijkcg
+	 G/p2Mp5S8iRVm3V5PeoEPUjT7QK49toFfwXUiskprCeM/iYVAutfR9+38lMkEsq1ZaMSJ
+	 3McAIr1GU5apYP8v6lKsqqlAID5tcq0U3houbLXlm6s1ueMXI794ra5xloOcOFIVPxYns
+	 eK+7mil4jWaS0o3hKq2GkCNA7M4uMygn39YY4gvS/eTevunwemKOvO0YLmzllsbrdfA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="fOZ3/xuf";
+	arc=none smtp.remote-ip=91.218.175.238
+Received: from mta0.migadu.com (out-238.mta0.migadu.com [91.218.175.238])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F2F606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 20:23:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0F2F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95578606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 20:25:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95578606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=KpVi/btP
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso2205570a12.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 12:23:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796502238; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BU3nSMjF407q+p1n6GnrcK+718Bf/XLk1y1SdlbRKJmRUtzeeo8Srj2fZPBQAW+YQ9
-         izeYe2UqrqWmhM/AVo0sfwK6RTT0UprFgfnpFBtR0RYs2PMuQUlSofDy0atMZS+S0aHd
-         FureISCIXG4RJLwvdyi9lf6YYZA/pOurtSgrXGqVktrUKnmZ12wph9ciBlt45veahC1U
-         ZPRchefPo0F1zL/YeRV6a7jxVIbIF7qf62qXZFCBPZoRtHoFLUP+1xHdqhi4x0aHaVfO
-         wHtGrH1JRfKy8c+ZiIk5TwsSPdbLiDTYOD5cufBbyh6qxQF+vE677epyEnUWDBAfVDcM
-         S3wQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9Z/R+dmqOFUVHzHhXpnGGcyoKy5HoZvfchn+hHUNexY=;
-        fh=jlw4sHVusCPku2QIRSVvTfvwQtxNqZVZzUOMezdUcbY=;
-        b=S73/58C9eXQqY90uiqSIKqjyD8Mcbvsv2VukAr/477pdNeqIfCzKAkempdlbrH636M
-         slFf0ZSJoe88ys9YZ4YpifQjH34df/1tNJb35WBnystS3a4qbGjKOqvSC6+0nBLzCERB
-         iHU4tveMeqxvvgOnTMGIm73RTn0jGN/I2kC5Cl4SZU8QOSKfEV7o1LMziVnjsjes9W+f
-         3VogR217KYZITE0aVMSA3rOMm9a2jbZAHDmvVdJXgBtMp/g2hA9hEOfNhg7W2vVwd445
-         G5TepyyRIHlw6w0WnjKEneZRnW48/DH8XzDQNyQhm6mjgz2YadAxZYZlS985G1eVJPZf
-         J2CA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796502238; x=1797107038; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9Z/R+dmqOFUVHzHhXpnGGcyoKy5HoZvfchn+hHUNexY=;
-        b=KpVi/btPq45EUw6yjVEmKiWETsTIikaiypu5KRxWfDwaX3TF+ADvfZw4VvwrzmXOZM
-         w/h8w6vw4amg0M1Obmmlxctnh8clt8Qi9ds/+uOoUXtAvjGeVdVtuEEI0zGH/TdQBTfA
-         egNLGqOIhDk5O0jWm0RyXT5UWA3jTjBNT4VvA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796502238; x=1797107038;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9Z/R+dmqOFUVHzHhXpnGGcyoKy5HoZvfchn+hHUNexY=;
-        b=DQJilmY1bIJ3P7sdC8DoIraToQUO38b+yCO9sQT2U+J/ev0ez6ydgenmLsg9cbFQ/h
-         eWkBdYbO5WOgBxXhe8RXl7gUSM2OepFn/OT9nPRmpAAP9/1dMf11wCE2Yd8/TL6pIy/p
-         NREaRzYic3XXwgNedF2NmoAouYGrCe6HLRCUlaVnr9sjRp7iSfnzPfOlh9CQh8umu5Cd
-         F/KEuXeqY2gSN25SFxwfumD0aYKvq71SOAqxkMIovjzrM1C+voUxeUFsgh4fjVgVqO87
-         DmdgdYlgXhUV1gI8w9YcA/lzeq4GF+nVwv9uC++3S6uZZYriIAg+Tu2xTOvodTE3mqnV
-         hz2Q==
-X-Forwarded-Encrypted: i=1; AL+hErELDCOgJcOeFpe06eOEpHQM8Xhpg0dW/gQ14sltziKQGuBrUiwKlo+/ExErZ07ykgsnV4z+irpnC5B9ECw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEA6g9G5iKBBbFjzO7mUg8ky+zFPfz+79ifCBv2+H+NffXXAPJZ
-	hcN57FJWL84iU158VAG5UVSp3l2DmDezncA7AGcWwra1G+Lo7Fd4jkhfWLlbumjNJdy7LMK3LUF
-	UqQ4elPqm8rUkEFQGczhKOjesduKmknc9HOBkpcmHOQ==
-X-Gm-Gg: AZFdTZdfOf8Yyl1f2wTBe4NyqV0pSO0nLv5XqF+yYlkSeKxjehyYMOo7YYJHYJZIcfY
-	5a8wcxWq9oHl5KxdxaipRSspsUlngnTfE1CcMJRZE392yIyeD8Xo2nEQcVtaWlQVBlHj69zfats
-	MYunFYTgHTpl/uQGQ4ryXq49yAvtrYmZLr2Jn8/PjbSXV+/b8fFy1KD5ePbeoIRW2/fIRkmgW30
-	nesKcnX74CC79b/uU9FBWrhJhCwiDmTgR3hY5hFELKqhUPVWA/ocZ9tTxk2RXtaHYEkxD53tYwp
-	HoUY0GlCJ2BAoJKW/H8KWCxt8g/7lRHfsONrxTE0fiQnLhMYhPkujDfilb0bC3mg1vnSJxVirBL
-	QviCvFCYapbBRtP4cFZN3hMZEWPp6j0YcfS/69wPy21s2GI51TqI8JGiOX4DkvOlK2J074+cAHN
-	2BW7mFXKWu5345zToEx1czIbyYsHU+qsT5Gdn3p96HPN/FlV+8bSjrRe4=
-X-Received: by 2002:a05:6402:5d4:b0:6bb:1309:f0b6 with SMTP id
- 4fb4d7f45d1cf-6bcc04e5214mr3633515a12.1.1796502238003; Sat, 05 Dec 2026
- 12:23:58 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fOZ3/xuf
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5DAc17Wcl28OZqw+duH7KnuTg5iQkEF9VAcHlA0r4zc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796502302; v=1; x=1797107102;
+ b=fOZ3/xufFkJwHoEPvYkUY2/mSDEDUn4CTpLnqtXLC4FdBvB6fYxGREV5Wrxf5rq2y+JgLHSf
+ 8DNFnPIYafcNDhUviD7AQ7wK9NO4i+0MKCfVrqYHzH/gqN4mOwv/7l5UTgPuGYD0mQ2syhhyP+x
+ Rr5AWQKGv9mftUDGpP8JNPsU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 037887ebb5709291;
+	Sat, 05 Dec 2026 20:25:01 +0000
+X-Mizu-Trace-ID: 037887ebb5709291
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fa86388b-0b47-4454-a7e9-82437d17c43c@linux.dev>
+Date: Sat, 5 Dec 2026 20:24:58 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,52 +58,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <ksmbd-match-pattern-overread.20261205@iiitd.ac.in>
- <20261205101738.229603-1-piyus@iiitd.ac.in> <CAKYAXd8YjBiFo9=9gZw1U37Lci7yi0BC1yiqA8AtSy73nR_MMQ@mail.gmail.com>
-In-Reply-To: <CAKYAXd8YjBiFo9=9gZw1U37Lci7yi0BC1yiqA8AtSy73nR_MMQ@mail.gmail.com>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Sun, 6 Dec 2026 01:53:46 +0530
-X-Gm-Features: Aa3M54p4o-0rMTXradXSkEvSRm0sgp211uAh1zeqG4biqFRpaAQHnlQAFERefJ4
-Message-ID: <CADq=QSxdAeMuR6YEwskFtpvfaL+avyGC7_QdkELWP==P-ncSZA@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: do not read past a directory entry name in __query_dir()
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: linux-cifs@vger.kernel.org, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: (2) (2) [PATCH v2] xfs: check the disk address for hardware
+ atomic writes
+From: John Garry <john.garry@linux.dev>
+To: daejun7.park@samsung.com, Carlos Maiolino <cem@kernel.org>,
+ "linux-xfs@vger.kernel.org" <linux-xfs@vger.kernel.org>
+Cc: Pankaj Raghav Partha Sarathy <p.raghav@samsung.com>,
+ Pankaj Raghav <pankaj.raghav@linux.dev>, "Darrick J. Wong"
+ <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>,
+ Dave Chinner <david@fromorbit.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <b34aac03-0d43-4ed1-9561-cb6e0e9c582f@linux.dev>
+ <b1fba95d-97c8-44ae-a5be-6d2fba7e7e78@linux.dev>
+ <20261112-xfs-hw-atomic-align-v2-1-c90394805e7b@samsung.com>
+ <20261113025544epcms2p575490538b97c26387515f8b5fc90c321@epcms2p5>
+ <CGME20261112082952epcas2p1f902c4243d451635ff27fe1a1c5035fe@epcms2p1>
+ <20261116073903epcms2p13ca5bac24c591ae487f0b30dc45b87f8@epcms2p1>
+ <96330e94-d3c0-447c-aef0-7c56b24e122b@linux.dev>
+Content-Language: en-US
+In-Reply-To: <96330e94-d3c0-447c-aef0-7c56b24e122b@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Namjae,
+On 11/16/26 08:11, John Garry wrote:
+>>> t_awu_max is the HW max, and you are saying that it is not aligned with
+>>> the AG size (and so need a disk alignment check). However, opt max
+>>> should be (aligned to AG size), so we could check that vs size instead.
+>>
+> 
+> uhhh... I thought about this a bit more, and I am really not sure on the 
+> best solution. On one hand, atomic writes whose length is above opt max 
+> should not use HW atomics. Or, more specifically, the user can't expect 
+> HW atomics to be used. However, if HW atomic is possible, then it would 
+> be silly not to use it.
+> 
+>> Thanks, agreed. v3 will check the size instead of the disk address,
+>> in both xfs_file_dio_write_atomic() and
+>> xfs_bmap_hw_atomic_write_possible(). The limit is the one max_opt
+>> applies: the smaller of bt_awu_max and the largest power-of-two factor
+>> of the group size. Below that limit the existing br_startblock check is
+>> enough, so v3 drops the disk address check.
+>>
+>> v3 puts this limit in a helper that xfs_get_atomic_write_max_opt() also
+>> uses, so max_opt and the checks use the same hardware limit. The checks
+>> call the helper rather than max_opt, since max_opt is 0 on a filesystem
+>> without reflink. When I tried max_opt there, the one-block atomic
+>> writes went to COW and failed with -EINVAL. The helper returns
+>> bt_awu_max when there are no groups, which is the rt device without
+>> rtgroups.
+>>
+>>> BTW, with your proposed change, since HW size is not aligned to AG size
+>>> and we only check the size vs HW size for HW offload, it is in theory
+>>> possible to have an atomic write which straddles the AG and is rejected,
+>>> right?
+>>
+>> Userspace does not see a rejection. Such a write maps to two extents,
+>> so xfs_bmap_hw_atomic_write_possible() returns false and the write goes
+>> through COW. 
+> 
+> Yeah, I was really asking if HW atomic could span 2x extents before we 
+> catch it.
+> 
+>> This is the same in v2 and v3. In v3, a write sent to the
+>> hardware is also aligned and no larger than the group alignment, so it
+>> cannot cross a group boundary.
+>>
+> Maybe what you have in this patch is ok. I'll wait for v3 and consider 
+> it more. Sorry for the hesitancy.
 
-Sorry, somehow the patch also went out as a reply to this thread. We
-have submitted another patch with the fix you suggested and have also
-tested it. In particular, we removed additional allocation and copy.
-We reused the bound information already available in the code. Please
-take a look.
+Hi Daejun,
 
-https://lore.kernel.org/all/20261205195745.508424-1-piyus@iiitd.ac.in/
+Were you planning on progressing this? I don't remember seeing anything 
+lately.
+
+I am still thinking that limiting atomic opt max to always be aligned 
+with the AG size would be best. After all, we do recommend to format the 
+FS for the desired atomic write size.
 
 Thanks,
-Piyus
-
-On Sat, Dec 5, 2026 at 6:11=E2=80=AFPM Namjae Jeon <linkinjeon@kernel.org> =
-wrote:
->
-> > @@ -6832,6 +6833,16 @@ static bool __query_dir(struct dir_context *ctx,=
- const char *name, int namlen,
-> >         priv    =3D buf->private;
-> >         d_info  =3D priv->d_info;
-> >
-> > +       /*
-> > +        * The filesystem need not NUL-terminate name, and the checks b=
-elow
-> > +        * read it as a string: give them a terminated copy.
-> > +        */
-> > +       if (namlen >=3D PATH_MAX)
-> > +               return true;
-> > +       memcpy(priv->name_buf, name, namlen);
->  Could we make the veto check use namlen and check the name directly?
-> That would avoid copying overhead.
->
-> > +       priv->name_buf[namlen] =3D '\0';
-> > +       name =3D priv->name_buf;
+John
