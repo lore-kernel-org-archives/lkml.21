@@ -1,77 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796499903;
-	b=sKLvUCiU/dExwSuBPVbRCsmdFk27/6Hs7+KuOVyb9k6xurO3CQutaG8YAkTQaugh0SYd
-	 /X1Ho76nCV4lJdeDR8GAp99fmV1NNJ3qyLz9lFYo/95A6sGIe7KfdWSqgD5qTDc+FUl2B
-	 S97PuNquLYRmFmPiRjouqjxNpOv2CD/1JfNDHZS54v0eHc/irjwTdCCpS3hSNRRMX9xUv
-	 fWUKxpgEo7d3rrKa0ESN1OFna2v8SabyhnngEd/schSAamcipv22JZw8caiC7lFHe2YFd
-	 /i1ICryTIP1ZZ6kCha7Ym4LfurUcO3AV1bXRN8nlCfnbVjTNs24bjSLQJ2GUAVkOM2w==
+	t=1796499967;
+	b=SRpkq0X3Ff81KqypA3hI64xoFHyP7fY3yr3nI5rEHMxemi7G+LP1arPJatKpKeQ+0hlo
+	 K5TEGnybxziMNoSpdBz5gdYDpUmAeeUTn8W/1ViTK/2rvKOr/kIvHyy8BhbyIj0fiZjJV
+	 ernjKiC2bjPRDjL+cbd11dSMWdgO2ax81IM5aH0XE88hB7NYohPlZlDIYHdYymt2oe2zr
+	 ck8d/Pigd4gn6ipf4bPwJW91JxwMS1hKLEbq8fYms2ZaQZa4X6v6m5u7y+N/iLtaJlrqr
+	 jAFxNQhz7S613+OuSLagZGPCIBr1NSKBTFEkO5dIANHhsnl7ftGLY9SUCiZsNImsOiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796499903;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=KB7Oef2LPtcc2ENOCMJWb3T426m7r4Neg01e31hvRoA=;
-	b=OVn3fy+GXspvnAG9U+IStuK7NFq4DaVNa3CtAhH6w6G1uQXo/tMX/ESb3zPcdWoNN9W5
-	 DQCO3xatASErHcpiI2GswoKg2MGJ13lh/cC76icim9fY1nf4SRLzSoVYs5qC6UwzM1fxL
-	 g9Hv3gdi5LcSEsqcrDRYZD3Fr7qAgE/Y6SgDeVe+UtNW0nTw1S8RcUnSnlCqbI4rKU9ib
-	 rVbUXL3UlgFdVlyDu7AMxn60SxthUZiAPxw8ZowqPVOS7gDQ8UFW7fzgPzjbHqEA9gphw
-	 uPaO5XC/dnGGD43fMnDMIp2LmlcEYYu9kIvl0MYMtu+GK8UExhRJ5MBWhnMdlEJSjkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796499967;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=PXQH8aHpfH3Fr1XoGiaZUXmaB2oXQEJ4PBFWXscZGBs=;
+	b=uId6u+5bHg4Fe5vP9UlfhvgG7Cnyz73HSukrKcBmyQF+EZJqs42crG1m0TuacpRqqhl4
+	 ZW5ZLUegSYUX8hbTHvszDicKkiFrDuWdHlEK/4gzn0D2cJeRGSh94nI6et7ioQrUTZaOu
+	 okXVQ26Ijr2mmVrVnQoNlyBzz+W1iNF/e+XBFN5iCGzbnsr5A4ndD0d3mAtkUbg+nwdKo
+	 mdvv5IuGj1i1qBh7pUyzKSUl2lhZ+SJ0T7Znxa8ujjRnGflsZn8YbB+UpGLspWsR9WGjR
+	 2qc8jfheA1EJ0IxgR+ofGakmZ3LdGUr16AaEV3dz7PIa0kQyHJN6Ztwetcfm8qgBvdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.net;
-	spf=pass smtp.mailfrom=gmx.net;
-	dkim=pass header.d=gmx.net header.i=czietz@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=D3KlZMv+;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l3lB7Uv2;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014E8606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 19:45:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 014E8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C45C606A31F;
+	Sat,  5 Dec 2026 19:46:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C45C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=czietz@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=D3KlZMv+
-DKIM2-Signature:  i=1; m=1; t=1796499901;
- mf=PGN6aWV0ekBnbXgubmV0Pg==;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.net;
- s=s31663417:rsa-sha256:cU+Pi6bLPE8e30om67c920nAlfYc
-   dkyFw9Ky4kq4ebKACoMYry0BZqlU3PCB2odLvAfytUr80pgSCa09BjrCY7Pyt1JkB3FYOt9jVcp
-   0wxB5cPb2ACZbvadFvAIf1f9QXJG6LoVo6dCoUj99yfL31HaNNRGB5x2Cppdlpugk8yqHn2IYFD
-   yud0ZTuE2hgDbE+zSyflwsZNPA69FGX9ZUg8c16nK14lk5RpKQ+ep1O0gnm5uVM8nB1rFjpq7BO
-   KnFYxjzYfwJ2IWlpXhte3qjxAwQUwvh9unwTr/JYD36BxBLL0hptR3ClnAQjPT2SOIWNesIgviA
-   ay32kmDkOKCvQw==;
-Message-Instance:  m=1;
- h=sha256:
-   SI4pnO5aeOB+IXnRm1NuYUym+EX+WdFw3IkQ5AS1CIQ=:
-   KB7Oef2LPtcc2ENOCMJWb3T426m7r4Neg01e31hvRoA=,
-  sha512:
-   Ro82irEj058djp3WNmFRNuEXGEgyE8ouZ+dsdUQBbbkdS3xUPgs049ElHgr2aK1Fu+8x3lLaIwKdBFN+SFV2yQ==:
-   65KE7wVTGsZM3tfaky953iCYfuzCfbwJVymLOZPJ5NLmKFdKzzMvGVYWlY7pYQTOrFoxBhGotapfBig64LitXQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1796499881; x=1797104681; i=czietz@gmx.net;
-	bh=KB7Oef2LPtcc2ENOCMJWb3T426m7r4Neg01e31hvRoA=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=D3KlZMv+C9YAoAHBgJsOMvwdMjKSzCnU+6zWzil9VJuOMA+Gnsz05uG/BLxT/atx
-	 lVd0y9R1sMAEFBlO1cBlojASr1Ah+lhl0yI1I1t91clpCCJSwjHvvqkj6X2zUomEt
-	 nCk645Hk85x3+fjqW5egZgwz6Q4A2Dle9Yyas7/zyZxcSPjJceIp5zw/uJngOUviJ
-	 H73cR/4vs8DIB2Mx7mWuW/tSPkw6vgU8gnB+84OKLM5QzOXrG2Xaz8LgggzC8iyk6
-	 YD4/QRezLwjMBrhRq79YbUlKEGdqWVs46PCLqhR3e+6ezdjwPlQ6/SDp6uchWBazy
-	 2V9Tst+7AhuO99XgjQ==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MbivM-1yAub10h7m-00j2op; Sat, 05
- Dec 2026 20:44:41 +0100
-Message-ID: <433cfa7f-5915-45de-8ccc-12edfc513c53@gmx.net>
-Date: Sat, 5 Dec 2026 20:44:38 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l3lB7Uv2
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5GmOki1375669;
+	Sat, 5 Dec 2026 19:46:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=PXQH8aHpfH3
+	Fr1XoGiaZUXmaB2oXQEJ4PBFWXscZGBs=; b=l3lB7Uv2tSBhUjDRk9Qy+cWIPgo
+	Z4pDYddrxjZr1kHMapmvhpp34vwCck4WA0utfpjq2SL0Kdkjvwa4AdYNut4JYAAv
+	ux30svvqjqJZF9gXfMO3NXQh3Sgmt64lo4ky46KjPyd9ODhLpT/kWI7YCDh7fZ8q
+	AJi2aGIORNy6usur8Scd4VHzrGJlLFE+1tq3fXsuzG7GrLquRQ1lmAZO6aSPflAb
+	y146hOf1A3HR+MtULaTKXgp3MjCpjOivJ5zEa+nMuBmGAtFdfsQ/rAdfU9y0RJe7
+	rxFlFcKmcO8wRNphFqOkHOF7Yc9+fIUR8P/h/Z4ulqAIlhusjqluoQ4qjGQ==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbw89wts-93
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 05 Dec 2026 19:46:04 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B57S8nu3536824;
+	Sat, 5 Dec 2026 07:28:08 GMT
+Received: from hu-devc-hyd-u22-a.qualcomm.com ([10.213.103.158])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B57S8jm3536800
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 05 Dec 2026 07:28:08 +0000 (GMT)
+Received: by hu-devc-hyd-u22-a.qualcomm.com (Postfix, from userid 4818662)
+	id 327E36BF; Sat,  5 Dec 2026 12:58:08 +0530 (+0530)
+From: Abhishek Reddy Sudugu <abhishek.sudugu@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Abhishek Reddy Sudugu <abhishek.sudugu@oss.qualcomm.com>
+Subject: [PATCH v1 2/2] arm64: dts: qcom: monaco-evk-qep170: Add PCIe switch iommu-map overlay
+Date: Sat,  5 Dec 2026 12:58:07 +0530
+Message-ID: <20261205072807.4076019-3-abhishek.sudugu@oss.qualcomm.com>
+X-Mailer: git-send-email @GIT_VERSION@
+In-Reply-To: <20261205072807.4076019-1-abhishek.sudugu@oss.qualcomm.com>
+References: <20261205072807.4076019-1-abhishek.sudugu@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,184 +86,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] m68k: Preserve fixups during dead code elimination
-To: Geert Uytterhoeven <geert@linux-m68k.org>, Sam Creasey <sammy@sammy.net>
-Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org,
- Daniel Palmer <daniel@0x0f.com>
-References: <20261113-fix_deadcode_elimination_for_tt_ram-v1-1-a6aa8e7cb90c@gmx.net>
-Content-Language: en-US
-From: Christian Zietz <czietz@gmx.net>
-Autocrypt: addr=czietz@gmx.net; keydata=
- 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
-In-Reply-To: <20261113-fix_deadcode_elimination_for_tt_ram-v1-1-a6aa8e7cb90c@gmx.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:Wa+ccBuYajvWyQMrUecH52h0epcY7kBVXn/1KWV4kI/5uU7FuRd
- Qqzy3FkSDufRwvtjw1NPVc8MiyqdCp7PZn6fK/Xar0quc9AGs5c5xykFuMYlyPXV/sxUJrn
- 9z4z4mK2hxB6qbOcnGKMKXVZa0B2hx55+PC2h5fua5r9Gvi3cpdcALCXvOt7cTFuKyYpPBk
- bor2LCpaBfRGsKYcyqY6A==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:bt4reZEhyZ8=;QxjA7VFNFz9K38UJOT/Jq+1aDfH
- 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
- g0OYcTl0e0AA=
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA3OCBTYWx0ZWRfX54NZbDM3EdWn
+ NOjAIudvDfY+5ZFbFnZaGHH0toOJFlFsXvu/NYUjIDTEcipmxNrdpp9VQB0wE9Vyve0JrE9JiVL
+ yEbc7k3fxpORFDMNhHzN7MrzGEEZuvE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA3OCBTYWx0ZWRfX7PDRYrJ5q03O
+ Q0ejRZ4Xo+uqpYBpfHiCcvNEzLIgCBEc0NyVC9ghrCRRoTMDM9QmiuxPijROgiwL7AerMBfj2AR
+ v6WeZOO0PJfKw0FKQ2HE89VGsYXwfdgFXg56734dmpCw56i31kh3Do28acRmQAWVX238fuNanLx
+ rD6JQiLaNAR/FWXL8FzR+S8DQBubmqhuT8pckHEgysDNrBG/RXzLEZT3cnGWSrihuYquwIqgnJ+
+ bB+GnQqvzYaVDe8rG3RosneuCQeA2TwN1dOkFK610MyM/XIhufmJYaO3e7T3/28AMpn3Zftbwpm
+ lJqU6dyUeFmuLsQDnzxymk5YRt0ukMlMId+ARm0aunmwwmAwXhDZRNxVX8Fpn6HC2vyumCnOIJZ
+ DOSqvvLWEfgfSArV1RBQFm671fVKIq9c4Xn5iPVRZaHKez50SoMo82P5u7K7s+DG6wirHt+1+q6
+ J0z5g1hn4tjv83K7crQ==
+X-Proofpoint-GUID: 7CbGWeqMONIta7-FKL64okl2QfG1qfvv
+X-Authority-Analysis: v=2.4 cv=b7cncdGx c=1 sm=1 tr=0 ts=6b1469fd cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=QwTtfNyoRGFt7mWj44EA:9
+X-Proofpoint-ORIG-GUID: 7CbGWeqMONIta7-FKL64okl2QfG1qfvv
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 impostorscore=0 malwarescore=0 adultscore=0
+ spamscore=0 bulkscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050078
 
-Hi Geert,
+The QPE170 is an IO expander add-on board that connects to the
+Monaco EVK via the PCIe1 interface. It integrates a PCIe switch
+with the following downstream ports:
 
-On Nov 14 2026, Christian Zietz via B4 Relay wrote:
+  - 1st DSP is routed to a PCIe Gen4 x4 expansion slot.
+  - 2nd DSP is routed to PCIe Gen3 x4/SATA 3.3 x4 lanes.
+  - 3rd DSP is routed to an NVMe M.2 slot.
+  - 4th DSP is connected to the on-chip xHCI USB controller,
+    which drives USB 3.2 Gen2 Type-A and Type-C ports.
+  - 5th DSP is connected to the on-chip AHCI SATA controller,
+    which drives the SATA 3.3 ports.
 
-> A kernel built with CONFIG_LD_DEAD_CODE_DATA_ELIMINATION=3Dy panics when
-> loaded into TT-RAM (starting at address 0x01000000) on Atari. This is
-> due to the .m68k_fixup section being removed by the linker's dead code
-> elimination. Thus, the kernel is not fixed up for the TT-RAM address.
-A gentle ping on this patch. It fixes a boot panic on Atari when the=20
-kernel is loaded into TT-RAM and built with=20
-CONFIG_LD_DEAD_CODE_DATA_ELIMINATION=3Dy, which is an advantageous=20
-configuration for machines with little memory.
+Add an overlay to configure the iommu-map for all devices visible
+through the switch, assigning each a unique SMMU stream ID
+(0x0080-0x008b) to enforce DMA isolation per device.
 
-The patch has since received Acked-by and Tested-by tags. Could you=20
-please have a look and pick it up for your tree, or let me know if you=20
-would like any changes?
+Signed-off-by: Abhishek Reddy Sudugu <abhishek.sudugu@oss.qualcomm.com>
+---
+ arch/arm64/boot/dts/qcom/Makefile             |  2 ++
+ .../boot/dts/qcom/monaco-evk-qep170.dtso      | 26 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/qcom/monaco-evk-qep170.dtso
 
-Thanks a lot and best regards,
-Christian
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 156234b8e666..ae55134a02b7 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -81,6 +81,8 @@ dtb-$(CONFIG_ARCH_QCOM)	+= monaco-ac-evk-ifp-mezzanine.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-el2.dtb
+ monaco-evk-ifp-mezzanine-dtbs	:= monaco-evk.dtb monaco-evk-ifp-mezzanine.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-ifp-mezzanine.dtb
++monaco-evk-qep170-dtbs	:= monaco-evk.dtb monaco-evk-qep170.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-qep170.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8216-samsung-fortuna3g.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-acer-a1-724.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-alcatel-idol347.dtb
+diff --git a/arch/arm64/boot/dts/qcom/monaco-evk-qep170.dtso b/arch/arm64/boot/dts/qcom/monaco-evk-qep170.dtso
+new file mode 100644
+index 000000000000..18179bc1d4c2
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/monaco-evk-qep170.dtso
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++/dts-v1/;
++/plugin/;
++
++&{/} {
++	model = "Qualcomm Technologies, Inc. Monaco EVK QEP170";
++};
++
++&pcie1 {
++	iommu-map = <0x0 &pcie_smmu 0x0080 0x0 0x1>,
++		    <0x100 &pcie_smmu 0x0081 0x0 0x1>,
++		    <0x200 &pcie_smmu 0x0082 0x0 0x1>,
++		    <0x220 &pcie_smmu 0x0083 0x0 0x1>,
++		    <0x240 &pcie_smmu 0x0084 0x0 0x1>,
++		    <0x260 &pcie_smmu 0x0085 0x0 0x1>,
++		    <0x268 &pcie_smmu 0x0086 0x0 0x1>,
++		    <0x300 &pcie_smmu 0x0087 0x0 0x1>,
++		    <0x400 &pcie_smmu 0x0088 0x0 0x1>,
++		    <0x500 &pcie_smmu 0x0089 0x0 0x1>,
++		    <0x600 &pcie_smmu 0x008a 0x0 0x1>,
++		    <0x700 &pcie_smmu 0x008b 0x0 0x1>;
++};
+-- 
+QUALCOMM INDIA, on behalf of Qualcomm Innovation Center, Inc. is a member 
+of Code Aurora Forum, hosted by The Linux Foundation
+
