@@ -1,61 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481980;
-	b=dx8z5UF+4mxtAcB/22JVdhn8fnYFMk21wP+srtwQ7Mk/YhsWvfurqE+UGWoXPkfAZd75
-	 TEdkqdqGc1CKHTFhXBuNJVF4fcUJhlDd7pbffO9ew0RTawUCQ5X2/USPg6Zhv4zCzOtgs
-	 ty3U1i2Sk9VR3eJadKfH1A4AnY72C0YL+Cr3wNcQ7gY1UzmZBkg/VHycWczMNfnD0JUzk
-	 Uds0uWxDa7mgqHb/qQ7LDCJAe5zj4Nzjc5aRK4skQGrUEqniDYXbxJvHtq+0vlAAzXocL
-	 ZmT6vCxd1EbOJ3XLg0vOnTV3J0aHUGxvd3JDD9KX6a6yzSrmwmJQKV8cPHYHRqKfiYw==
+	t=1796481989;
+	b=y56s/7mndW57fiIVYh5ed6+av329s4ue6K7QvPth/zBH8BpFOoSYFYPcvidLRDVg2CMf
+	 bGeZAEG5cTHzTAR6LibQiZOq/Q2cRyr0PHbTMX3OJN8/rP9j/8OvbcQ4S/Imzpkn0Vskd
+	 pRDraeAR1u9GjSTedVs+k1opm5aBt5rMHzt6VNxXsQQIMbj02FtAJObtVsbEI8Scqcwh5
+	 zu8qf31GuRZtFlN1poyp5Y6HTSjGMB/zx7Wl0FUyOKnajMzpU21i4s4Tq2hHw1RLynRG1
+	 3QpJcQn3QwPHAIfD2Tul9wSwV88RRWHVZftdd1Tee7JMSl6gg+fajaTdPUNDuzKu8bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481980;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=SpS4mJOLQvmyrDONI4CZC79Han6mrrQJc5QaChvvnq4=;
-	b=lFpmYBpBBy/Yl9gRK4d2/6Lo2RfrsRN7AVY15TMKCzthBcGTFBnl9K/Z7Qnug4ke5ZfV
-	 B3tDMt1NesoLciukw+eXFrrkUCXbyO4LLfKD/wcOcRq7c80lihVVvQ5xhcIVpcWch1N60
-	 YcRnadCM56Usucrda7p1EWYspX3QnE3q0xalIheXnVd0/JHc9uU4Vjv1HQYmcbC17P9tv
-	 UOo3HviKKXDOsMCZlcwkgzttFHCraIMWvC28AS6piaLGh/QlSmO2pXP3h5K6im48FC7n1
-	 F0X6rX15+fHNuo4nuKRpUxRHnZANO4FlrDY5bwbOwHXijjPSHmmVweOBXFJ2StpaW2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481989;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=zB7rzolG7T+giW92hUuckeFU1oV9dOnMjBfWlO/OGK4=;
+	b=BCu+QR3PCReqkAkFwYoxWAyD+1n6oPI9xjjRkmbddVDeUHDLNrXheCaxHtdN8FvpVk98
+	 sawM+FPjb6hBrQiFsZZfMHu5KFAoEJhsd162ffv+n2CPHygPfvBkWCayCcRH3SEErEklb
+	 xs2SCRlO4H3zTB+YjAXFqT3QR12aEjfotpjXslbzfr4249juq3izjbOgM9b19ZchJz3A0
+	 UqP49km8GsBp4HwzcdERdhe1GmNKDd+kovqfb9b47DM6MOqk44bOeNUbO2amj6sb7Shuv
+	 5537ugd88zDpCaOhXynvPtdp84h9T7rCTfsBrkV1bnCadHHEEu9iRaEN+UuZz4QM8kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPqm3q2g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=tDLHtDoE;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=crnAtRPe;
+	arc=none smtp.remote-ip=103.168.172.154
+Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F3A5606A6A3;
-	Sat,  5 Dec 2026 14:46:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1BED606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:46:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1BED606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPqm3q2g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544D61F00A15;
-	Sat,  5 Dec 2026 14:46:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796481980;
-	bh=SpS4mJOLQvmyrDONI4CZC79Han6mrrQJc5QaChvvnq4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LPqm3q2gKcZhZt/VbOWbER95JC1x1T7OvKuHi6SVDWajNX/ALpW9wjEvAf9zDLLZm
-	 hIHAq2b+aU95CSGSVjuXtFuYGBojdO2mKw1vjH2RqMwZJ4hKhSkOTIp8V5xucYi7BA
-	 trTfAMhsRYFIiAuRhS2AwE2rGE8y9p+lb71nD7XEwptF6SHCodGqlHK6ilzUTLsNpA
-	 lrEcRmg1rgR184Kqd93nZ0EMGHTeyl+LiPE9nGAXJvgAyEGNr9v0KG7krZzxwMlk5Z
-	 5GZqDUEShTGpISYR4FnB8TXOnNUS+b995QwDWIw7eAM9xX2VFuF9cRjDGfbST4tje1
-	 oJL6ZG62aoG7w==
-Subject: Re: [PATCH net-next v12 07/10] bnge: add NTUPLE filter infrastructure
-From: netdev-bot+sashiko@kernel.org
-To: vikas.gupta@broadcom.com
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
- vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
- dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-Date: Sat, 05 Dec 2026 14:46:18 +0000
-Message-ID: <179648197888.3146.8676186224247497924@kernel.org>
-In-Reply-To: <20261201132011.2705569-8-vikas.gupta@broadcom.com>
-References: <20261201132011.2705569-8-vikas.gupta@broadcom.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=tDLHtDoE;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=crnAtRPe
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id BF7231400176
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 09:46:27 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Sat, 05 Dec 2026 09:46:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm3; t=1796481987; x=1796568387; bh=zB
+	7rzolG7T+giW92hUuckeFU1oV9dOnMjBfWlO/OGK4=; b=tDLHtDoEwCVdOlawAa
+	4/63EnQMKcufvKF4mDtMpc4QnCV/HNejs7zdTrBF4YqBGNwfbm9pHgY5zIk6zLXU
+	T9yV6AHUV+nv2AJ0tB6wrQXjlhKrn0JfiVoBYfUZjzsdL4oWztdNHYhyKOdtcQ+x
+	YOygnoNba6Ge3OZXZRw5DX+JxSort5/jGSvy4tP7KDqhIlE9Xn//oN1sPKxeK2vO
+	2zmh2gAWaq3ZtDupThjeW3wHLXVH5FmOml8OR81RkXUR2HLgXnofiAU9MfgB0DAh
+	gzMSrFEkbbXaZLoHqUnMRl8LIxk2qZkiIe0INzHvbnrGJp9iNi6EwAg/i1vpWwKy
+	q30A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796481987; x=1796568387; bh=zB7rzolG7T+giW92hUuckeFU1oV9
+	dOnMjBfWlO/OGK4=; b=crnAtRPeMDG5vWmpmaunZygve9kaMjX7ur23smdrhurR
+	DpHb1+PIU9hwvq5JYdauvx8/5L+fHvkBR/cSSYYknESczAtyRVCAXnT5Fl8REh0f
+	TaHrMlICqQTv+l14czOA5JF/hp+1CS4tb8laglh4QyTzYuVobBBeW5/KpdGCt5Dp
+	0scQVQd8PjgLMae6jjTviBhz66DCFMF6IPp3JvVq5URQQglL0VpvOnCb+4xdLXBH
+	nzVPV25bD/HTM2m5ArjoplQdTAfEH/qbdSyQZm6taPq1/boMqHvgNaXglVZ5j2eq
+	wKIT0/sAKqMbyoeI7CSiyvhqPTMrSZDTBrWmE9F+VA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796481987; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Jkq499/YTOEpxOPX7IN4U4QZ7cf1w69cWhmN7oGH9B/u+6B
+	qfIWI+SPS04qFMKQ+9wJQ1sUFzL50RZMYYYa6CihwcfJtyaB4ocbPu1bsyhCsizd
+	NqE5bmOOyzAIvN45JkDMqICvd/FHpwlxSkUKFT2ngbHR0frVdthiA791NLy6u6HJ
+	4xOEUEXDEKVJSUkBajeVUSoq2bdIjdS7iTD3rUyjVClA8lUo+Tw6PIn/sf+8xHLr
+	odeUqIU+pmsNBSdg5AydSQ4egK395DI4akxbZXKhcPwD7Ra1G+dMOsLEwjDDrtLI
+	lQHzgzyolR5yLUZyEm3662Pw2QwQAcj9zEjxnhw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:MMIj/18bsggU4OQnBAWUMseJpvkllsiyumM553DIpJU=:su34SbN/c2bLJYWSHTAycOif32eODUb7yNGIv1aWAPU=;
+X-ME-Sender: <xms:wyMUa2ITAEVzIXVX_np5rqiRN4ljE-RymB7U-uFHxc2cbf-U4x68rQ>
+    <xme:wyMUa5Fr-tuA3nf4S995WtBM74evsMDaaOQZPnsoMJKeCjxdjM0CD9G9yAwwjNcgz
+    UqqotVc-xklVQ4TssbGlphK_9eQDjWxz9U0xL2epMM8mMyrTAdRWwc>
+X-ME-Received: <xmr:wyMUa1uJ-JvtQdc0DM8G73SJMF5WfpBVJDDlBtqj5jIf8h6UVPBtGDSo7RAjIP-fDQA7Xvh81QAilfui2w2qoLQSPzG6DLc>
+X-ME-Proxy-Cause: dmFkZTEDiRZfjkigTt3iyLIrg5xID4Ekfrz5TVIYKxex79kPmJLYVgQJ39cnHmUEzo/dCo
+    YKnF2lQ+lWVoYUd0ll2Owk2SeyYXbd40O6XQBp8JeBfpYZcBShFiGED+UI+NYlG+dwb7Ad
+    yXPeqEv3Sa8Z+YG8487PYJ4GmbySQRoY63xP7dk+sUnQp2d60KTWPP/E5KD8DBCTQ9afmw
+    u9ZPNTiolRr/GRzNd5GcdkVpQfo/XyP7vZ9D93ny3fwHG2Nem+L2OiAmHlVL0W9jAgHMDE
+    rwf+bnFTsfwG4906fJ5XiE8PMLqmPA0THm/ivD4qjMmj2qQGpIye3p7SuCyHJmTfI+uFX2
+    w7MUFk6+0hfaqd1i5h40ajsQvhgHkANOhXqfGvqE/eUuLbfnMmguovXklIV0yOu8wtvEfj
+    ziKrxsRgxfFPFPKe2i/F6qmWvUmsmUXNApn71gUgK2s8VDeqwM2FNH2j/AL4sqjd+ksIP9
+    1EAy2ZAVTueuXclovSKBTVZmuKSIzOx0UuXuzBq4PAW383/oUKObd4Iw5pad7KOxJaWDFe
+    +urzJNO2c1RrL17aC8zHzPa3FKLcJfumnpiiFDqBtt09/0aEaSQYEVy/nxq2Fde91HFHK0
+    t1ZJkGEPChkfxI+Amf97A2CJsaEckUXsEitQx0wGrhR8ulp8WBbtSA+Kilcw
+X-ME-Proxy: <xmx:wyMUawtC7DwXhy8wgGLU5xkUC2SRb_s4PIvcUfyXCpOlbxcT8Ep8Cg>
+    <xmx:wyMUa7DcVYumPKXRVBl9_sHdzkCh9lGBZJ3Y9Dn0YNtqgg5UdZMI_w>
+    <xmx:wyMUayOFxBiHEM-F59RgG0_q_YZzQEKQZtg30Dz8V9c_bFQq19PI1w>
+    <xmx:wyMUa0z2QnkAFwksi1lKC3cl-d32DF-S2FciCFQiPXg_73O3qm7eWg>
+    <xmx:wyMUa4OuQw7zxqzc3Iirtv9rTCHshUmOhT59Yk7DjpDllJcxokm7vhQh>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 5 Dec 2026 09:46:26 -0500 (EST)
+From: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
+Subject: [PATCH v3 0/3] media: uapi: videodev2: Add 20-, 24- and 28-bit
+ bayer pixel formats
+Date: Sat, 05 Dec 2026 15:46:07 +0100
+Message-Id: <20261205-v4l2-add-raw-pix-v3-0-675e105dda32@ragnatech.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,384 +120,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23NQQ6CMBQE0KuQrv2mv1BSXXkP46K0H6kxQFqsG
+ MLdLWhcqMtJZt5MLJB3FNg+m5in6ILr2hTyTcZMo9szgbMpM8FFyXdcQSyuArS14PUdejeC5EY
+ jKmGMFSzNek+1G1fyeHrlcKsuZIbFWRqNC0PnH+tnxKX35pH/8hGBg+JakZKyKrA6eH1u9UCm2
+ QZiy0MUHwMR5R9DJKMuS2tVTrJW8suY5/kJK/povQkBAAA=
+X-Change-ID: 20260908-v4l2-add-raw-pix-50ca1182ccd2
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-renesas-soc@vger.kernel.org, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1731;
+ i=niklas.soderlund+renesas@ragnatech.se; h=from:subject:message-id;
+ bh=su34SbN/c2bLJYWSHTAycOif32eODUb7yNGIv1aWAPU=;
+ b=owEBbQKS/ZANAwAKAQm0/3kE+U0kAcsmYgBrFCO6wl6/4aESLkB1x4nE9tyJ1hw7tSz53vRoM
+ h0W6dQFSfuJAjMEAAEKAB0WIQRwy9J0OLNPX3a0+3gJtP95BPlNJAUCaxQjugAKCRAJtP95BPlN
+ JFyeD/9ucWgWuhu+jagXRHkTc7BJ1Iz7fsC0qrlgHs0l0CSaWQ6HbeFWLLzuDj1DAYvyowvhlLr
+ Uu22Uoj278y+NSvVxuL/fGQmzSxjONKVDrbOr7CzV3eHmjETBp/etAJmNFBP70eZPIA+++nN1s2
+ trSWhhqQhLI7qG8FA1vGIpNEfbrHqsTUz2OVjuH0G3cHU0Y7qBwo6BaZp/9VaaauffL94C+uB8u
+ ZlPeK/j8Zf7/uy+J3jAoaOjcjMWFuA+R53Thl8OUGg7XlWGs7hA/gZ9sFWlEt97TCHM8+eIZgZH
+ dESsD0c8fUQcc+dN+uZjBFvamAie/MiTCap1zAUB86XA40UXFNTxWfZoaf1sj0n5jH19KXr6Xuh
+ slgjHDOtbtz3nrcg3WDRtCNwCjpFasDTuDkDxfh/rtdseYJfJJjuEob8JtxKK2s2MuU/Wgvf0o0
+ IEydpQAAr5IxVqn4zqfObmu+EpMgX26IcQBG5KmT5XslIolYESTfXivrqhTrL67WG8Mxk4fm3XN
+ 4+sJXYrxfa+GvrDOIHTt12LpV4iTbg7IVcnnIgpBNGz2qt5OBpq6+pnm+KqEIgR0DwCdsWmA0Or
+ KwKq+GCdtK0LwQk4JlFM3fRo/+YXyflNld92ZsRWKILsPtkFwomMdhlN/KfsUz4icBbUsX2Gjy0
+ ctObHQbmxfC4v/w==
+X-Developer-Key: i=niklas.soderlund+renesas@ragnatech.se; a=openpgp;
+ fpr=9976695FE98693307BF360A2F1591ABD9588DA5F
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hello,
 
-Low priority / nit picks for your consideration:
+This series adds the pixel formats and documentation for the 20-, 24- 
+and 28-bit Bayer formats. This is done in preparation of work on the 
+Renesas R-Car video capture pipeline which will support these pixel
+formats in multiple drivers. For this reason it is posted as a separate
+series before the driver work.
 
-- [Low] bnge: duplicate L2 filter allocation in
-  bnge_alloc_user_l2_filter()
+Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+---
+Changes in v3:
+- See individual patches.
+- Link to v2: https://patch.msgid.link/20261115-v4l2-add-raw-pix-v2-0-f66dd83e5f85@ragnatech.se
 
---
+Changes in v2:
+- See individual patches.
+- Link to v1: https://patch.msgid.link/20260910-v4l2-add-raw-pix-v1-0-80a8e855b41b@ragnatech.se
 
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> @@ -72,10 +227,339 @@ static struct bnge_l2_filter *bnge_alloc_l2_filter(struct bnge_net *bn,
->  	if (!fltr)
->  		return ERR_PTR(-ENOMEM);
->  
-> -	bnge_init_l2_filter(bn, fltr, key, idx);
-> +	rc = bnge_init_l2_filter(bn, fltr, key, idx);
-> +	if (rc) {
-> +		kfree(fltr);
-> +		fltr = ERR_PTR(rc);
-> +	}
-> +
->  	return fltr;
->  }
->  
-> +struct bnge_l2_filter *bnge_alloc_user_l2_filter(struct bnge_net *bn,
-> +						 struct bnge_l2_key *key,
-> +						 u8 flags)
-> +{
-> +	struct bnge_l2_filter *fltr;
-> +	u32 idx;
-> +	int rc;
-> +
-> +	idx = jhash2(&key->filter_key, BNGE_L2_KEY_SIZE, bn->hash_seed) &
-> +	      BNGE_L2_FLTR_HASH_MASK;
-> +	fltr = bnge_lookup_l2_filter(bn, key, idx);
-> +	if (fltr) {
-> +		fltr = ERR_PTR(-EEXIST);
-> +		goto l2_filter_exit;
-> +	}
-> +	fltr = kzalloc_obj(*fltr, GFP_KERNEL);
-> +	if (!fltr) {
-> +		fltr = ERR_PTR(-ENOMEM);
-> +		goto l2_filter_exit;
-> +	}
-> +	fltr->base.flags = flags;
-> +	rc = bnge_init_l2_filter(bn, fltr, key, idx);
-> +	if (rc) {
-> +		kfree(fltr);
-> +		return ERR_PTR(rc);
-> +	}
-> +
-> +l2_filter_exit:
-> +	return fltr;
-> +}
-> +
-> +void bnge_free_l2_filters(struct bnge_net *bn)
-> +{
-> +	int i;
-> +
-> +	netdev_assert_locked_or_invisible(bn->netdev);
-> +
-> +	for (i = 0; i < BNGE_L2_FLTR_HASH_SIZE; i++) {
-> +		struct bnge_l2_filter *fltr;
-> +		struct hlist_head *head;
-> +		struct hlist_node *tmp;
-> +
-> +		head = &bn->l2_fltr_hash_tbl[i];
-> +		hlist_for_each_entry_safe(fltr, tmp, head, base.hlist)
-> +			bnge_del_l2_filter(bn, fltr);
-> +	}
-> +
-> +	bitmap_free(bn->l2_fltr_bmap);
-> +	bn->l2_fltr_bmap = NULL;
-> +	bn->l2_fltr_count = 0;
-> +}
-> +
-> +void bnge_free_ntp_fltrs(struct bnge_net *bn, bool skip_user)
-> +{
-> +	int i;
-> +
-> +	netdev_assert_locked_or_invisible(bn->netdev);
-> +
-> +	/* Under netdev instance lock and all our NAPIs have been disabled.
-> +	 * It's safe to delete the hash table.
-> +	 */
-> +	for (i = 0; i < BNGE_NTP_FLTR_HASH_SIZE; i++) {
-> +		struct bnge_ntuple_filter *fltr;
-> +		struct hlist_head *head;
-> +		struct hlist_node *tmp;
-> +
-> +		head = &bn->ntp_fltr_hash_tbl[i];
-> +		hlist_for_each_entry_safe(fltr, tmp, head, base.hlist) {
-> +			if (skip_user && bnge_is_usr_fltr(&fltr->base))
-> +				continue;
-> +			bnge_del_ntp_filter(bn, fltr);
-> +		}
-> +	}
-> +
-> +	if (skip_user)
-> +		return;
-> +
-> +	bitmap_free(bn->ntp_fltr_bmap);
-> +	bn->ntp_fltr_bmap = NULL;
-> +	bn->ntp_fltr_count = 0;
-> +}
-> +
-> +static int bnge_alloc_l2_fltrs_mem(struct bnge_net *bn)
-> +{
-> +	int i, rc = 0;
-> +
-> +	if (bn->l2_fltr_bmap)
-> +		return 0;
-> +
-> +	for (i = 0; i < BNGE_L2_FLTR_HASH_SIZE; i++)
-> +		INIT_HLIST_HEAD(&bn->l2_fltr_hash_tbl[i]);
-> +
-> +	bn->l2_fltr_count = 0;
-> +	bn->l2_fltr_bmap = bitmap_zalloc(BNGE_MAX_L2_FLTRS, GFP_KERNEL);
-> +
-> +	if (!bn->l2_fltr_bmap)
-> +		rc = -ENOMEM;
-> +
-> +	return rc;
-> +}
-> +
-> +static int bnge_alloc_ntp_fltrs_mem(struct bnge_net *bn)
-> +{
-> +	struct bnge_dev *bd = bn->bd;
-> +	int i, rc = 0;
-> +
-> +	if (!(bn->priv_flags & BNGE_NET_EN_NTUPLE) || bn->ntp_fltr_bmap)
-> +		return 0;
-> +
-> +	for (i = 0; i < BNGE_NTP_FLTR_HASH_SIZE; i++)
-> +		INIT_HLIST_HEAD(&bn->ntp_fltr_hash_tbl[i]);
-> +
-> +	bn->ntp_fltr_count = 0;
-> +	bn->ntp_fltr_bmap = bitmap_zalloc(bd->max_fltr, GFP_KERNEL);
-> +
-> +	if (!bn->ntp_fltr_bmap)
-> +		rc = -ENOMEM;
-> +
-> +	return rc;
-> +}
-> +
-> +int bnge_fltrs_mem(struct bnge_net *bn)
-> +{
-> +	bool ntp_alloced = !bn->ntp_fltr_bmap;
-> +	int rc;
-> +
-> +	rc = bnge_alloc_ntp_fltrs_mem(bn);
-> +	if (rc)
-> +		return rc;
-> +
-> +	rc = bnge_alloc_l2_fltrs_mem(bn);
-> +	if (rc)
-> +		goto err_free_ntp_mem;
-> +
-> +	return 0;
-> +
-> +err_free_ntp_mem:
-> +	if (ntp_alloced) {
-> +		bitmap_free(bn->ntp_fltr_bmap);
-> +		bn->ntp_fltr_bmap = NULL;
-> +	}
-> +	return rc;
-> +}
-> +
-> +#define BNGE_IPV4_4TUPLE(bd, fkeys)					\
-> +	(((fkeys)->basic.ip_proto == IPPROTO_TCP &&			\
-> +	  (bd)->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_TCP_IPV4) ||	\
-> +	 ((fkeys)->basic.ip_proto == IPPROTO_UDP &&			\
-> +	  (bd)->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_UDP_IPV4))
-> +
-> +#define BNGE_IPV6_4TUPLE(bd, fkeys)					\
-> +	(((fkeys)->basic.ip_proto == IPPROTO_TCP &&			\
-> +	  (bd)->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_TCP_IPV6) ||	\
-> +	 ((fkeys)->basic.ip_proto == IPPROTO_UDP &&			\
-> +	  (bd)->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_UDP_IPV6))
-> +
-> +static u32 bnge_get_rss_flow_tuple_len(struct bnge_dev *bd,
-> +				       struct flow_keys *fkeys)
-> +{
-> +	if (fkeys->basic.n_proto == htons(ETH_P_IP)) {
-> +		if (BNGE_IPV4_4TUPLE(bd, fkeys))
-> +			return sizeof(fkeys->addrs.v4addrs) +
-> +			       sizeof(fkeys->ports);
-> +
-> +		if (bd->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_IPV4)
-> +			return sizeof(fkeys->addrs.v4addrs);
-> +	}
-> +
-> +	if (fkeys->basic.n_proto == htons(ETH_P_IPV6)) {
-> +		if (BNGE_IPV6_4TUPLE(bd, fkeys))
-> +			return sizeof(fkeys->addrs.v6addrs) +
-> +			       sizeof(fkeys->ports);
-> +
-> +		if (bd->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_IPV6)
-> +			return sizeof(fkeys->addrs.v6addrs);
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static u32 bnge_toeplitz(struct bnge_net *bn, struct flow_keys *fkeys,
-> +			 const unsigned char *key)
-> +{
-> +	u64 prefix = bn->toeplitz_prefix, hash = 0;
-> +	struct bnge_ipv4_tuple tuple4;
-> +	struct bnge_ipv6_tuple tuple6;
-> +	struct bnge_dev *bd = bn->bd;
-> +	u8 *four_tuple;
-> +	int i, j, len;
-> +
-> +	len = bnge_get_rss_flow_tuple_len(bd, fkeys);
-> +	if (!len)
-> +		return 0;
-> +
-> +	if (fkeys->basic.n_proto == htons(ETH_P_IP)) {
-> +		tuple4.v4addrs = fkeys->addrs.v4addrs;
-> +		tuple4.ports = fkeys->ports;
-> +		four_tuple = (u8 *)&tuple4;
-> +	} else {
-> +		tuple6.v6addrs = fkeys->addrs.v6addrs;
-> +		tuple6.ports = fkeys->ports;
-> +		four_tuple = (u8 *)&tuple6;
-> +	}
-> +
-> +	for (i = 0, j = 8; i < len; i++, j++) {
-> +		u8 byte = four_tuple[i];
-> +		int bit;
-> +
-> +		for (bit = 0; bit < 8; bit++, prefix <<= 1, byte <<= 1) {
-> +			if (byte & 0x80)
-> +				hash ^= prefix;
-> +		}
-> +		prefix |= (j < HW_HASH_KEY_SIZE) ? key[j] : 0;
-> +	}
-> +
-> +	/* The valid part of the hash is in the upper 32 bits. */
-> +	return (hash >> 32) & BNGE_NTP_FLTR_HASH_MASK;
-> +}
-> +
-> +u32 bnge_get_ntp_filter_idx(struct bnge_net *bn, struct flow_keys *fkeys,
-> +			    const struct sk_buff *skb)
-> +{
-> +	struct bnge_vnic_info *vnic;
-> +
-> +	if (skb)
-> +		return skb_get_hash_raw(skb) & BNGE_NTP_FLTR_HASH_MASK;
-> +
-> +	vnic = &bn->vnic_info[BNGE_VNIC_DEFAULT];
-> +	return bnge_toeplitz(bn, fkeys, (void *)vnic->rss_hash_key);
-> +}
-> +
-> +static bool bnge_fltr_match(struct bnge_ntuple_filter *f1,
-> +			    struct bnge_ntuple_filter *f2)
-> +{
-> +	struct bnge_flow_masks *masks1 = &f1->fmasks;
-> +	struct bnge_flow_masks *masks2 = &f2->fmasks;
-> +	struct flow_keys *keys1 = &f1->fkeys;
-> +	struct flow_keys *keys2 = &f2->fkeys;
-> +
-> +	if (keys1->basic.n_proto != keys2->basic.n_proto ||
-> +	    keys1->basic.ip_proto != keys2->basic.ip_proto)
-> +		return false;
-> +
-> +	if (keys1->basic.n_proto == htons(ETH_P_IP)) {
-> +		if (keys1->addrs.v4addrs.src != keys2->addrs.v4addrs.src ||
-> +		    masks1->addrs.v4addrs.src != masks2->addrs.v4addrs.src ||
-> +		    keys1->addrs.v4addrs.dst != keys2->addrs.v4addrs.dst ||
-> +		    masks1->addrs.v4addrs.dst != masks2->addrs.v4addrs.dst)
-> +			return false;
-> +	} else {
-> +		if (!ipv6_addr_equal(&keys1->addrs.v6addrs.src,
-> +				     &keys2->addrs.v6addrs.src) ||
-> +		    !ipv6_addr_equal(&masks1->addrs.v6addrs.src,
-> +				     &masks2->addrs.v6addrs.src) ||
-> +		    !ipv6_addr_equal(&keys1->addrs.v6addrs.dst,
-> +				     &keys2->addrs.v6addrs.dst) ||
-> +		    !ipv6_addr_equal(&masks1->addrs.v6addrs.dst,
-> +				     &masks2->addrs.v6addrs.dst))
-> +			return false;
-> +	}
-> +
-> +	return keys1->ports.src == keys2->ports.src &&
-> +	       masks1->ports.src == masks2->ports.src &&
-> +	       keys1->ports.dst == keys2->ports.dst &&
-> +	       masks1->ports.dst == masks2->ports.dst &&
-> +	       keys1->control.flags == keys2->control.flags &&
-> +	       f1->l2_filter_id == f2->l2_filter_id;
-> +}
-> +
-> +int bnge_insert_ntp_filter(struct bnge_net *bn, struct bnge_ntuple_filter *fltr,
-> +			   u32 idx)
-> +{
-> +	struct bnge_ntuple_filter *f;
-> +	struct hlist_head *head;
-> +	int bit_id;
-> +
-> +	spin_lock_bh(&bn->ntp_fltr_lock);
-> +
-> +	head = &bn->ntp_fltr_hash_tbl[idx];
-> +	hlist_for_each_entry(f, head, base.hlist) {
-> +		if (bnge_fltr_match(f, fltr)) {
-> +			spin_unlock_bh(&bn->ntp_fltr_lock);
-> +			return -EEXIST;
-> +		}
-> +	}
-> +
-> +	bit_id = bitmap_find_free_region(bn->ntp_fltr_bmap,
-> +					 bn->bd->max_fltr, 0);
-> +	if (bit_id < 0) {
-> +		spin_unlock_bh(&bn->ntp_fltr_lock);
-> +		return -ENOMEM;
-> +	}
-> +
-> +	fltr->base.sw_id = (u16)bit_id;
-> +	fltr->base.filter_id = BNGE_FLTR_ID_INVALID;
-> +	fltr->base.type = BNGE_FLTR_TYPE_NTUPLE;
-> +	fltr->base.flags |= BNGE_ACT_RING_DST;
-> +
-> +	head = &bn->ntp_fltr_hash_tbl[idx];
-> +	hlist_add_head_rcu(&fltr->base.hlist, head);
-> +
-> +	bnge_insert_usr_fltr(bn, &fltr->base);
-> +	bn->ntp_fltr_count++;
-> +
-> +	spin_unlock_bh(&bn->ntp_fltr_lock);
-> +
-> +	return 0;
-> +}
-> +
-> +struct bnge_ntuple_filter *
-> +bnge_lookup_ntp_filter_from_idx(struct bnge_net *bn,
-> +				struct bnge_ntuple_filter *fltr, u32 idx)
-> +{
-> +	struct bnge_ntuple_filter *f;
-> +	struct hlist_head *head;
-> +
-> +	head = &bn->ntp_fltr_hash_tbl[idx];
-> +	hlist_for_each_entry_rcu(f, head, base.hlist) {
-> +		if (bnge_fltr_match(f, fltr))
-> +			return f;
-> +	}
-> +	return NULL;
-> +}
-> +
->  int bnge_hwrm_set_vnic_filter(struct bnge_net *bn, u16 vnic_id, u16 idx,
->  			      const u8 *mac_addr)
->  {
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 
-[Severity: Low]
-bnge_alloc_user_l2_filter() is a copy of bnge_alloc_l2_filter(), which
-sits just above it. Both do the same jhash2() bucket computation, the
-same bnge_lookup_l2_filter() -EEXIST check, the same kzalloc_obj(),
-the same bnge_init_l2_filter() call and the same kfree() on failure.
-The only difference is that the user variant sets fltr->base.flags
-before calling bnge_init_l2_filter(). bnge_init_l2_filter() already
-handles both kinds of filter through bnge_insert_usr_fltr().
+---
+Niklas Söderlund (3):
+      media: uapi: videodev2: Add 20-bit Bayer formats
+      media: uapi: videodev2: Add 24-bit Bayer formats
+      media: uapi: videodev2: Add 28-bit Bayer formats
 
-The only caller of bnge_alloc_l2_filter() is
-bnge_hwrm_set_vnic_filter(), and it passes GFP_KERNEL. That is also
-what the user variant hardcodes.
+ .../userspace-api/media/v4l/pixfmt-bayer.rst       |   3 +
+ .../userspace-api/media/v4l/pixfmt-srggb20.rst     | 103 +++++++++++++++++++++
+ .../userspace-api/media/v4l/pixfmt-srggb24.rst     | 103 +++++++++++++++++++++
+ .../userspace-api/media/v4l/pixfmt-srggb28.rst     | 103 +++++++++++++++++++++
+ drivers/media/v4l2-core/v4l2-common.c              |  12 +++
+ drivers/media/v4l2-core/v4l2-ioctl.c               |  12 +++
+ include/uapi/linux/videodev2.h                     |  12 +++
+ 7 files changed, 348 insertions(+)
+---
+base-commit: 52fec895d81d2b587f1b2c43e661509c1276096d
+change-id: 20260908-v4l2-add-raw-pix-50ca1182ccd2
 
-Could bnge_alloc_l2_filter() take a flags argument instead, with
-bnge_hwrm_set_vnic_filter() passing 0? Then there is one place to keep
-in sync when the init or error handling changes. It would also remove
-the goto to a label that only returns, and the mix of goto and early
-return inside the new function.
+Best regards,
+--  
+Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
 
-Nothing breaks at runtime here. It is duplicated code that will drift
-apart over time.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201132011.2705569-1-vikas.gupta%40broadcom.com
