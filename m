@@ -1,81 +1,154 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.205
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473246;
-	b=h/Mif8SW5HE1kjzZq0CjkBB9RTi8aJpUYGt34by7YPwOEVcJcUNPCWX2E5Qn4u4ZF03j
-	 8U5oA+XhZaRv/OXt6qUt9srkkPJFj6yiPCxYWqXH/L5rMv3IxwifPfXGx5D+cY7KYg9jr
-	 6wj30g91dWNxhKmT+lNtyx/U6pNK6wwkv6YGbvSwaDSvrfGDv6VehsU8jcLo6IR0bvKza
-	 Nikund+tWDF3Tg/bhxUXyqCzzH4DQ+EAAMRnLZgIBK9uiD82RqNoGbAgo2mSYUnEvvhwY
-	 1xXRFTfq0T9ArBFzDrf8l+qhrTX/xu+w9/noqa8uVLbrNSyUD4dorqJ1W5GLpf83p2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473246;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1gL1C/5vHoQYrxRFOf9KrXOIYoUgDuXdUQxNaxIeEPs=;
-	b=puUAb5YDcBHRn6mOs8hwbnf9+4wmcaY/YkKrYuoENKZDWmLPiy37i2iybTbghznkxgz4
-	 FOVmo+2ocFFvVLYPMMABsxeG2bQL5FaKHKzqN6aRFPyItIntmfB2pO6NYJlwOTo/lHcWG
-	 6/Njy1PB/RjQPOKJ4h/ZQSpGKW404btwWteS4NmUAz/7tPkAPvxfSo7wq5iI33REBwIba
-	 oWMsl+MEKcuPps/eFS3YbOYqZPrfU2fA8iO8Ecx6LGmSfzx+XfKk123EfkMZoLgBpnMBE
-	 goRIHtz7faULtlDg+9dqudKsvkZusfksqltuAsFAZXviLFm3FLBllEeloDUYV0vRhqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=BAQn6wAx;
-	arc=none smtp.remote-ip=203.205.221.205
-Received: from out203-205-221-205.mail.qq.com (out203-205-221-205.mail.qq.com [203.205.221.205])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796473439;
+	b=TCD+LCRmu0cZOn46mJaPPSBV8E/v0QFsqBkCB1Sb8vJagniFSF6x/FmNiayEhSdMmHNe
+	 lpplZvh/jfkhCm0JnkkfUavhqP6i3GLlS3N4mzDmKUtvDh0XddYWHsOEVh4lYx/msE0X4
+	 051Us/+emELmCwDauvZ+mM+F2plWqrIG5ip/rIjohHaeAGfx3k0ajVei0qN9Ifh5/G1l2
+	 Jogfuo2rxhQPXmqYPXidUzVVFfrT5zeYXc0y9dbwQXRiXrGaET/07g11fC3XMj3wTIyP6
+	 WJApL5rMqMqEmixJAcnZXNqq94ycp1kegBBc7uHQbM0qyamCoDBqAHfNQTMs6flA6Ng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473439;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-exchange-messagesentrepresentingtype:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=N/kPVtuum3iIPtgj9R/aW+c3THNey1+dIHrbm4LMK/4=;
+	b=W7F+2p/anJVKsHfA0OXCp2ixid5/5iUCcxbHfiHo+kSXl1Ldj1EHmdkLxGnKpeQsvFEW
+	 WtcBE6wGjhcY+HLmbTfUwCyuFLj5kE9TlL2gkZVOr46OeinK0JnguJ9hQpgNDOCYPLd5f
+	 4V+Hgru7b6k0qfGr4Nr8wWBqeDF5Kxn8jG8H2lUshOJ0J5agCII91nKI1ac8CCsgJk8pS
+	 invGncPtRt5UK1xiD8KBUarvv/Y4In1WK7Rlgld9Nkuc/xhI48ibPOxCGnbVnRfyBOZtI
+	 ph2N7jk99ooOzDAOX7fuwj1yq9ngtegPSWp94oPGr+lrBh5yaLucttWuKLN0dFlj2Aw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=f0ZmLsAa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.41
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazolkn19013041.outbound.protection.outlook.com [52.103.14.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C3E606A322;
-	Sat,  5 Dec 2026 12:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C3E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C057606A322;
+	Sat,  5 Dec 2026 12:23:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C057606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=BAQn6wAx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1796473232;
-	bh=1gL1C/5vHoQYrxRFOf9KrXOIYoUgDuXdUQxNaxIeEPs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BAQn6wAxLhyeY4SYIhOBzIx4fuyTvBMIsOPyjdV1N6c01Mrm92r2ZJ9Zy8DRysBfb
-	 b1Lg7quETzimAWaWrW8lmNAK0wcJwgNUIF7nf6Bd/rOZkC+KhmYYpV4BqxYLh4MR+B
-	 HDNcgZkxFz2nKRvFglpBMwjUnsjFS9UR4xGIkFpE=
-Received: from localhost.localdomain ([107.173.101.132])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 51B20A58; Sat, 05 Dec 2026 20:20:27 +0800
-X-QQ-mid: xmsmtpt1796473227tlz1dlpo2
-Message-ID: <tencent_646202B910D8DCC6ADF5705708D37A8EA20A@qq.com>
-X-QQ-XMAILINFO: MMwjR1C73eIsVdBjes9L/IFtmE7ZxgxXsnAQ8MhcrswxGFEAAWDYu/RTZLJ++E
-	 GYmog4/EXLRjiUz3e0/qauqgLMsthdo/t4NDBYfTbRsJLM71M0iDCBhU6O/jSLAQd5SEjgjpubu4
-	 hes5oNHHEa2U3Z/b2sA9/obWb/0dJvDLR5f8sHkfaDRzbFfayMU6SHh5Gbuy1lohR4+tYUhAoIlL
-	 /94Cx9YRdSe7+O5Dh3aTaAx83Z9DkWbCV9cWQhrjIAX3Axf5gi+a9jpls5Krr+nQtpCwUClDUbYb
-	 VmRgejEAWYSwXZ2NMMWp6OieFe6oPzXSKdkA1h0qJMaS7xFkoP+8CRh+gG2W8uEvtkAbJKCZiDMl
-	 juokaIza+FwB2RPSIHrAZ6KTA3RYndgiFgvAZgCj09nCRkZu35kLMAkzsSRqQme2ZQZBB4BV38py
-	 YbAmD3fSDfXg9sCP6vZpJpdLAnV3P/1HitdLJp/5U3yd/1lfoG5y4GaGDrJ/ueF7qbQqjOe+Z8v8
-	 ceZ9AvlbjRjCzPQoO2hFb3ji4GfX63ZoqoERkTAtHdiUaw6Dyf5hAbtgfj4kd8MgHm7A7XXcxTxp
-	 zcHQbsCnsoQqYzumz7xpfwB5bRHkpgFHtfJZ37Uex/sKEyFmczNDlLdiDZm6JCMU83qCTh8ZFyoV
-	 KBCTMt9OBRTZMdYKxup4FvhbkW7sxgsFk+5KKpGwqm/VpVkVhjmvZGcGEKg+DJ8/P80WxO1xdcnC
-	 LZgB0bNq1aBv1vXzcWpCbvBcH8h9RSfPN3gk9cXEhjBaROasI3lyeLcQcQ3+1XkASkxPdIv3OlwY
-	 Y2z8u42T+d/ct6fVj1VrrdiFmCLRaQOITaNe0gKT/RHCF1/MZmQtqhwrxfoJScukQJeMv59VugMU
-	 RdkPI9zPq4pr8BtFjKtNN1WFRCoY7vzoR6n6ZybOW/uiknh2jmJ+ssicx6NsvTp9GKD0lwXuUBJF
-	 Lis5V6Jm8KmBoknDY545wXalnwE4N3pp4fmSQVVYRSP5UWbSsXMk8MmgJn3YFYLmiG5C68M/GpBp
-	 3RF6CM/2BjtIfeC1+xDQ0bAoTHDB4+ENMxbS/4UB5D4PU2k8ix
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
-To: lukas@wunner.de
-Cc: bhelgaas@google.com,
-	brett.creeley@amd.com,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	sathyanarayanan.kuppuswamy@linux.intel.com,
-	stable@vger.kernel.org,
-	ziyou.dev@foxmail.com
-Subject: [PATCH v3] PCI/DPC: Increase recovery timeout to 60 seconds
-Date: Sat,  5 Dec 2026 20:19:49 +0800
-X-OQ-MSGID: <20261205121949.2372405-1-ziyou.dev@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axKZk6YJzi-gvlIR@wunner.de>
-References: <axKZk6YJzi-gvlIR@wunner.de>
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=f0ZmLsAa
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IFRFOzfo+Y8nXd9CSsPS49lSbYcm8//aV4XmrRmZ64iMkj6CSyrfcmI3j6mEl19LRqCvmAwnUK+0hMfv3SkqTHQpV7vt7+U6/ICiv8Ekp6HZrM/bBlUvV4YbEAOR6eW29uwQsQ5cmodCDAa8vZL0RUhH2NTR2CPZspqBjAnlkHIBPBaskzejTETBdOgdIjCZYOv/eF46fzS0xAP8fyOnkcjN2UzTtMzguKEphPc80/rq5c60Um2TmfXWJiEuQZui6ackd3vUyvbuH9hEdWOMGi+hx1JXQ1R2y+iBWUOMBHxZ+safLwTD3Z+cCrA+kY+Q4CCyAkojeXRXqbM5RHxbWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=N/kPVtuum3iIPtgj9R/aW+c3THNey1+dIHrbm4LMK/4=;
+ b=C99VKDQlfzO9pxHU2GycesmAaHM3RAh83j6jfJ9I0oLdHvBQA5Ft5WXNCflQHCKuNYL1FYnCnRLm9JdkAu8hhgAgR4pAYcb0J1rYhasJngq69VMsmPaXQ+Fkfe1uHaMq9JtcN5Y+an4v5Kn4H7jZbDCCsKe9xrg6VoQDncmkWv4+qjKY2NxN+bfDR7p66/9UjgkKhjSUWtbS0klFArKy65yk+TKpl7mj5DXCB6jHpFqsfTpNg1YltZijOwDrgoz0/O2rPERGFDwiVqivuP/gfVklbC1/YmCtdWsYLkoV5hpUk7f5fBYFsbAUHUvmNUg/VNwEkuaRZkDlLyopWlpQ1A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=N/kPVtuum3iIPtgj9R/aW+c3THNey1+dIHrbm4LMK/4=;
+ b=f0ZmLsAa3YkDLNHB0ktzZm+putibubnKp8WpyhgDKa7571SF1PUZPQ+SwLtOY83NsNKRiwroBAfGRcPXvyjBRZ+QrbstBxmEbKcW4Ff7pYjCqSfeB8PCzcOGHfrNPWBYaxiuMZ2UdMgGY141ObyhQO61MhiP8HN0c77TFHntbO/lI+2Chg8B09Nof2URcEn0cVxvrvHzCZAO6NLTHGukNrjqYIY8T0NDVD+8N5eweEREzrM70NuyFfgseIZ2U78CT9CiOwgxrOy8tfYuYGDPaQu2UAOpyep+x1U/nMuN5EL9Ku98/LQIBdArxiiBxsat+H23oJlNb207zcq74vbdXA==
+Received: from CPUPR80MB8902.lamprd80.prod.outlook.com (2603:10d6:103:2b4::7)
+ by SCZPR80MB6839.lamprd80.prod.outlook.com (2603:10d6:300:5e::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 12:23:54 +0000
+Received: from CPUPR80MB8902.lamprd80.prod.outlook.com
+ ([fe80::5175:4cb7:f4f5:27f1]) by CPUPR80MB8902.lamprd80.prod.outlook.com
+ ([fe80::5175:4cb7:f4f5:27f1%6]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
+ 12:23:53 +0000
+From: Imran Khalid <ravian_609@hotmail.com>
+To: "angelogioacchino.delregno@collabora.com"
+	<angelogioacchino.delregno@collabora.com>, "ulf.hansson@linaro.org"
+	<ulf.hansson@linaro.org>
+CC: "matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
+	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
+	"linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "regressions@lists.linux.dev"
+	<regressions@lists.linux.dev>
+Subject: [REGRESSION] pmdomain: mediatek: scpsys: MT7622 audsys domain kills
+ USB (xhci-mtk) on boot
+Thread-Topic: [REGRESSION] pmdomain: mediatek: scpsys: MT7622 audsys domain
+ kills USB (xhci-mtk) on boot
+Thread-Index: AQHdhLM4oL/sstfzc0ieu+ywNSthBw==
+Date: Sat, 5 Dec 2026 12:23:53 +0000
+Message-ID:
+ <CPUPR80MB890228D5173822D37A44D665AC492@CPUPR80MB8902.lamprd80.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CPUPR80MB8902:EE_|SCZPR80MB6839:EE_
+x-ms-office365-filtering-correlation-id: ca2d0432-55ad-407e-12e1-08df52caa05a
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|7071999006|31061999003|15080799012|4140399003|8060799015|19110799012|20031999006|39105399006|15030799006|25010399006|8062599012|24021099003|25031999004|24071999003|37011999003|40105399003|3412199025|440099028|102099032;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?ulSJ1yPcQpBLaN+vVYBRFN0xXz5hLPW0gPwPTiaNaV/rjMgp3CZk1ABipy?=
+ =?iso-8859-1?Q?dHuz1UXyp53eHAT/zkKIGo4ttKkrYg8MsFXvlq20pGfObnqon2FB0lIOKM?=
+ =?iso-8859-1?Q?S+gHHONzOK3m4o5wSpfJFqcIKgndgqwsFnQPXyn7LWZ9wkd0gMI2IXlEUr?=
+ =?iso-8859-1?Q?Wf9AsgDnfN16fpd1f77MG55FFX4vSUsKTEVYsk4tokYYCkkZsoI7uBF4st?=
+ =?iso-8859-1?Q?3RnE4a317Wr8u7f68fDfroz2PCbHvhq1Gg7HtcfegBLskzUfZ8WW79w571?=
+ =?iso-8859-1?Q?tFoXzrUysKcWttagWJZPZsc6IcMQ6l0gHo9e+FVfqb3jaiFVmpnk1qNst2?=
+ =?iso-8859-1?Q?ODxIOI6Gsf5lsqex6AbUkYZN2XUJ6s9+KvWs65WeUlforKOcElcc4gHYuh?=
+ =?iso-8859-1?Q?wi/PEGLPFCvMtvmUgkxtxft3esC4c0KZK4+t339kwEhcJTLBliKMzHoMg0?=
+ =?iso-8859-1?Q?fdpJD8hWNO8zfYQ/mbleKoUzCLNi4olWH0umTQtnQEQodsREs8fvAyrIKW?=
+ =?iso-8859-1?Q?dgBcMN45eqgC4LOlvHCO13WUP6xWP0rIcEftz0h1Mn1FawsGGdGv4BnWvQ?=
+ =?iso-8859-1?Q?GxdtXJk3UB7T0PKo0+qmEfiGxZ1tZm4aTXD5KIxO3VHENj6EE6dRoS2gh4?=
+ =?iso-8859-1?Q?GoHINL70Un5jYcb1dfZMi4TrdqD9Dy7OpplkbcbRTM1sWaG4zinrlvzzRF?=
+ =?iso-8859-1?Q?iidcSE6/O6FGVfzk4OTmayKHsHAgo34uZQgdZGkQ85Rqrev2mKnZRYJvaz?=
+ =?iso-8859-1?Q?xoPO95G+AaHZNHReSylsYXWSbS6nFzhahKxLkHvYYC9LafAUKAWb8rXPgD?=
+ =?iso-8859-1?Q?k81N+TR+X16Dx/4VyHh+c6LHQUosNUvZ4WzGBfTV13eLucYpY4jqabWb5F?=
+ =?iso-8859-1?Q?YtVH70rfy1YFu1xeMcyDjxTSMeywF2hcp/8JL1tHFL5N+V8BQYNG1L+/FO?=
+ =?iso-8859-1?Q?0wblXPqNcBXlBtNM8hldd2JZve6OumKKZNliknykhJmIV5nPDNc2Ex9qQZ?=
+ =?iso-8859-1?Q?l+dbz8S0Id/NS497VHrTJnyLNfvOeJIWoFnbz6lVcWMtG0l/kwYUWCX51N?=
+ =?iso-8859-1?Q?3xQLoP4qCUCfD5GyOzgQRa+cgD7WpBpcPrCIMnBoNfCqFgHf6aMT8/w1Ce?=
+ =?iso-8859-1?Q?1Umjm9Kj5VysUNsrRSQZUGwKcad8HMZvVXHwFX28en2Cdz0o4d?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?x/W2sa2xXEw9kOHgGQO7DUYGhtTvLadFqRwkgDL3/UE8a9Vs0c/e74dcnH?=
+ =?iso-8859-1?Q?AtlGkyRgxCH2VrAilztyDMzN3Vvl1rNMoOv93pFjnIPZ16wEZqXNbKWma6?=
+ =?iso-8859-1?Q?hwhA1MRTEvj93QTA9k9Z0RtrZOf1/S4nXwScQAeNBpHScIJDyBJVYCUBX+?=
+ =?iso-8859-1?Q?DManc+03Orl2xGj2G+GwVaNgJOIxNCkIml2edDck3QcVGw9rGIVfd8CN/o?=
+ =?iso-8859-1?Q?wiFnQXyzDsJRNsjK+f2Dl5uPHIp3w5i73h0GBRaBssfmbZOYT1PQg1oLCO?=
+ =?iso-8859-1?Q?6iS9AQ+zc94omUYniRaah8Ew59EbpFdFzQHibMCLtE81PrJ0IVMPBcRxtV?=
+ =?iso-8859-1?Q?RjIHbMsvj3m8J6ztnfWBdXeqhw0DZ+SywJLgeBvMhs53l8A9jA5/tGMMTO?=
+ =?iso-8859-1?Q?Y6i0qxa/kyDaOwIzG4I1jE414J06rcL7FgU/C9oshZ9qv0fiiMXX0GgNMl?=
+ =?iso-8859-1?Q?5gRRnF/x6jko6X0Lu+QhIBWTaNsVq+U18cSZ0DE3v6t2rY8OWdhX8XRzeH?=
+ =?iso-8859-1?Q?p3hEb3Pq1OeDwdjMzJZ40LeKqb1o9ojvPaWPcMypRB0ApHPQOAnHY4GXnj?=
+ =?iso-8859-1?Q?GFuF+GkYz6jNRnhRR0fjMtwBguJO9UgETIIw63AyxmBOwohMCU0ibTOm2r?=
+ =?iso-8859-1?Q?t0Fyd4DoaL9o2gMj6//zDOXZcuwTfNgEZbDjbtyjFzNx44DtDNP0qOFb7s?=
+ =?iso-8859-1?Q?i82uDfz1Bx7ssILxz0hid++QFS5wgSJKljkndVkm97+rcSyU6iKpSfmGrv?=
+ =?iso-8859-1?Q?wAyOHWuUmlLXSBLcVsLPtMg8fR2JG/IuuMi7zO/yzeLl0TkDH0wMRWu51x?=
+ =?iso-8859-1?Q?parrsJ8r4bU0NDP3k7swNED52RUiK0z7BCtcc0vpSrL0UQa69VjTaFPC3N?=
+ =?iso-8859-1?Q?g4ZWPlFu7beib5/jAirr7WonTKZ+IFwGgD+tGkZbisPS5ZZjAkO8MOTRuq?=
+ =?iso-8859-1?Q?m7Tw/QHbhgUyh+xQN0Gr3ONsd09ILGIAF1XfjvhZchv6A1tSa6NFySPROG?=
+ =?iso-8859-1?Q?Q3luTM4KNFgtoNUxpK9KMPRIHD+FmOTX1BOZLtFUOMF5UfJQQpn0QQYig2?=
+ =?iso-8859-1?Q?r/yajjqU9MjAwzRk6vU2Y/Xq6uXJLAUIq+/INKv/wbUSutRn30k0zakHVG?=
+ =?iso-8859-1?Q?Uq7w+bFpvYlF/PhX7KfPvZQN/hpgJd34VWhi7FKQwsRpiXxPnZEvo74YTM?=
+ =?iso-8859-1?Q?BlbMyoqbphunHMiT8Ip9ge0/I5qgjNu4Qge1SaK1KuFgT8sB1ZJGOBhG3h?=
+ =?iso-8859-1?Q?CiHGYbTBts4QVOka34f6ESMcUq/Y2P6RezELbjsysTi3VI4nve3p1kdflG?=
+ =?iso-8859-1?Q?hV/NrNhJCEuxlYZRREAL0+x5Bmghg5YI73/hnKQWtlO0MrYfyBw7ypXdYA?=
+ =?iso-8859-1?Q?XSUhdbH7QqUE2N5vaPHFdACEnxpslR5KA89dP9B9OwuVLgxgmaspc=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,105 +158,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-665fe.templateTenant
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CPUPR80MB8902.lamprd80.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: ca2d0432-55ad-407e-12e1-08df52caa05a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Dec 2026 12:23:53.6971
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SCZPR80MB6839
 
-Some NVMe devices need more than 5 seconds to recover after DPC
-containment, but pci_dpc_recovered() waits only 4 seconds.  If the device
-hasn't recovered by then, pciehp reports "device recovery failed" and
-the device is re-enumerated.
-
-Move PCIE_RESET_READY_POLL_MS definition from pci.c to pci.h so it can be
-used in dpc.c.  Use PCIE_RESET_READY_POLL_MS (60 seconds) as the timeout
-so pciehp waits as long as pci_bridge_wait_for_secondary_bus() does,
-which is sufficient for all known devices.
-
-Tested with INNOGRIT NVMe SSD [1dbe:5668] with ACS Fatal error
-injection:
-
-Upstream kernel (7.3.0-master+, 4s timeout):
-  [123.018691] nvme: not ready 1023ms after DPC; waiting
-  [124.106690] nvme: not ready 2047ms after DPC; waiting
-  [125.642703] pciehp: Slot(64): Link Down
-  [126.218696] AER: subordinate device reset failed
-  [126.218700] AER: device recovery failed
-  Device re-enumerated as nvme1
-
-With this patch (60s timeout):
-  [74.894811] nvme: not ready 1023ms after DPC; waiting
-  [75.982813] nvme: not ready 2047ms after DPC; waiting
-  [78.094810] nvme: ready 4095ms after DPC
-  [78.094816] nvme: restart after slot reset
-  [78.111620] AER: device recovery successful
-  Device works normally
-
-Fixes: a97396c6eb13 ("PCI: pciehp: Ignore Link Down/Up caused by DPC")
-Cc: stable@vger.kernel.org
-Cc: Brett Creeley <brett.creeley@amd.com>
-Signed-off-by: Ziyou Wang (Lenovo) <ziyou.dev@foxmail.com>
----
-v3: remove stale comment in pci.c, update comment in dpc.c,
-    reference pci_bridge_wait_for_secondary_bus() in commit message
-
- drivers/pci/pci.c      | 8 --------
- drivers/pci/pci.h      | 8 ++++++++
- drivers/pci/pcie/dpc.c | 4 ++--
- 3 files changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8144..eaa985e250af 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -74,14 +74,6 @@ struct pci_pme_device {
-  */
- #define PCI_RESET_WAIT 1000 /* msec */
- 
--/*
-- * Devices may extend the 1 sec period through Request Retry Status
-- * completions (PCIe r6.0 sec 2.3.1).  The spec does not provide an upper
-- * limit, but 60 sec ought to be enough for any device to become
-- * responsive.
-- */
--#define PCIE_RESET_READY_POLL_MS 60000 /* msec */
--
- static void pci_dev_d3_sleep(struct pci_dev *dev)
- {
- 	unsigned int delay_ms = max(dev->d3hot_delay, pci_pm_d3hot_delay);
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 77efa4c5c960..bac130508348 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -70,6 +70,14 @@ struct pcie_tlp_log;
-  */
- #define PCIE_RESET_CONFIG_WAIT_MS	100
- 
-+/*
-+ * Devices may extend the 1 sec period through Request Retry Status
-+ * completions (PCIe r6.0 sec 2.3.1).  The spec does not provide an upper
-+ * limit, but 60 sec ought to be enough for any device to become
-+ * responsive.
-+ */
-+#define PCIE_RESET_READY_POLL_MS	60000 /* msec */
-+
- /* Parameters for the waiting for link up routine */
- #define PCIE_LINK_WAIT_MAX_RETRIES	10
- #define PCIE_LINK_WAIT_SLEEP_MS		90
-diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-index 2b779bd1d861..4cad4de74a9e 100644
---- a/drivers/pci/pcie/dpc.c
-+++ b/drivers/pci/pcie/dpc.c
-@@ -118,10 +118,10 @@ bool pci_dpc_recovered(struct pci_dev *pdev)
- 	/*
- 	 * Need a timeout in case DPC never completes due to failure of
- 	 * dpc_wait_rp_inactive().  The spec doesn't mandate a time limit,
--	 * but reports indicate that DPC completes within 4 seconds.
-+	 * so use the same timeout as pci_bridge_wait_for_secondary_bus().
- 	 */
- 	wait_event_timeout(dpc_completed_waitqueue, dpc_completed(pdev),
--			   msecs_to_jiffies(4000));
-+			   msecs_to_jiffies(PCIE_RESET_READY_POLL_MS));
- 
- 	return test_and_clear_bit(PCI_DPC_RECOVERED, &pdev->priv_flags);
- }
--- 
-2.53.0
-
+Hi,=0A=
+=0A=
+Commit 6d1fdcfeb026 ("pmdomain: mediatek: scpsys: Add MT7622 Audio=0A=
+power domain to legacy driver"), merged for v7.1, breaks USB on MT7622.=0A=
+After boot the xhci-mtk controller stops servicing transfers and is=0A=
+declared dead. Removing the domain entry fixes it.=0A=
+=0A=
+Hardware: Linksys E8450 (MT7622, mt7622-linksys-e8450-ubi.dts)=0A=
+Kernel: 7.3.7 (OpenWrt main with a 7.3 port of the mediatek target)=0A=
+Good: 6.18.64 on the same board, same userspace and same USB devices=0A=
+=0A=
+Symptom=0A=
+-------=0A=
+Any USB storage device (a 2.5" HDD or a small flash stick) enumerates=0A=
+and its partition table is read fine at ~5 s. Then:=0A=
+=0A=
+[ 12.167565] mtk-scpsys 10006000.power-controller: Failed to power off doma=
+in audsys=0A=
+[ 46.626175] xhci-mtk 1a0c0000.usb: xHCI host not responding to stop endpoi=
+nt command=0A=
+[ 46.626196] xhci-mtk 1a0c0000.usb: xHCI host controller not responding, as=
+sume dead=0A=
+[ 46.626240] xhci-mtk 1a0c0000.usb: HC died; cleaning up=0A=
+[ 46.626299] usb 1-1: USB disconnect, device number 2=0A=
+[ 46.627594] sd 0:0:0:0: [sda] tag#0 UNKNOWN(0x2003) Result: hostbyte=3D0x0=
+3 driverbyte=3DDRIVER_OK cmd_age=3D35s=0A=
+[ 46.627644] I/O error, dev sda, sector 0 op 0x0:(READ) flags 0x880700 phys=
+_seg 4 prio class 2=0A=
+=0A=
+The first read issued around 11 s never completes. The SCSI layer times=0A=
+it out at 30 s, the stop endpoint command gets no completion in 5 s,=0A=
+and the host is marked dead. Boot also stalls until then. This happens=0A=
+on every boot at the same point.=0A=
+=0A=
+Analysis=0A=
+--------=0A=
+The new entry in scp_domain_data_mt7622[] is:=0A=
+=0A=
+[MT7622_POWER_DOMAIN_AUDIO] =3D {=0A=
+.name =3D "audsys",=0A=
+...=0A=
+.bus_prot_mask =3D MT7622_TOP_AXI_PROT_EN_HIF1,=0A=
+.caps =3D MTK_SCPD_ACTIVE_WAKEUP,=0A=
+},=0A=
+=0A=
+Its bus_prot_mask is MT7622_TOP_AXI_PROT_EN_HIF1. That is the same bus=0A=
+protection as the HIF1 domain, which is the domain the SSUSB controller=0A=
+is in (mt7622.dtsi: ssusb power-domains =3D <&scpsys=0A=
+MT7622_POWER_DOMAIN_HIF1>).=0A=
+=0A=
+In this tree nothing consumes MT7622_POWER_DOMAIN_AUDIO. The matching DT=0A=
+patches from the same series ("arm64: dts: mediatek: mt7622: Add missing=0A=
+clock to audio-controller" and "... Add missing power domain to afe") do=0A=
+not appear to be in mainline as far as I can see. So genpd powers the=0A=
+domain off as unused once the provider's consumers have probed. That=0A=
+power-off fails, and from the symptom the HIF1 AXI path is left=0A=
+protected, which cuts the USB controller off from the bus.=0A=
+=0A=
+The only kernel messages that are new in the 7.3 boot compared with=0A=
+6.18 are the audsys power-off failure and the USB errors above.=0A=
+=0A=
+Things that did NOT help (ruled out on this board):=0A=
+- replacing drivers/usb/host/xhci* with the 6.18.64 sources (same failure)=
+=0A=
+- external power for the disk / using a low-power flash stick=0A=
+- removing uas from the boot modules=0A=
+=0A=
+Fix tested=0A=
+----------=0A=
+Removing only the audsys entry from scp_domain_data_mt7622[] in=0A=
+drivers/pmdomain/mediatek/mtk-scpsys.c (everything else upstream 7.3.7,=0A=
+upstream xHCI) fixes it completely. The "Failed to power off domain=0A=
+audsys" message is gone, the disk enumerates and mounts, there is no=0A=
+xHCI timeout, and boot time is back to normal.=0A=
+=0A=
+I'm not sure whether the right fix is to give the audio domain its own=0A=
+correct bus protection bits (if HIF1 is not actually right for AUDSYS),=0A=
+to stop powering it off while it has no consumer, or to revert until the=0A=
+DT side is merged. I'm happy to test patches on the E8450.=0A=
+=0A=
+#regzbot introduced: 6d1fdcfeb026=0A=
+=0A=
+=0A=
+Thanks,=0A=
+Imran=
