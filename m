@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796439877;
-	b=IqmuoekQP/L0Jc8HE0X3VB+T/IjCXb4/vVYuBaN3uGGIoDT401auHkklQF/yx3Wv1sdt
-	 pH29SiJsl4jarlY5HD/36XYaI4p0m/tQ3aG1fw6ye3EKPd/mCVWhL1qOuO40wcffsmhxo
-	 WLz8e64caUJ96JqnpH0mkd3BQYOpuF+YcxK+ORi7V6DnrkTrxFIGbDI2ahs+X7aXZ0h04
-	 DJgXRoRbzjJnFEdBJy0FqVT+T72OuMIEv26ZghSwrRYfxmgJUc0CU7WA19rqitowyBa2j
-	 3/bEDRakVyFw+j52tF1f1P5HbP69IVEN0m2F8kqL4UvJZxX7I+7uBjx2znsQEDPj/iw==
+	t=1796439882;
+	b=05TkPwY9YAslrY02bRhv2QA2I47b9W6L/FSzCQieGULEP+bcx6AkiN/ABaxm9Zwk4WIA
+	 U4YMiUU9/yH7Q+Es9cdWYuVM9REu3V0v7TEoZrt0ndQSaey8DjAh2WVA9084k+93Y8OSg
+	 zWDLhlD3kpd11TIrLbMDnXO1hYrbHwzSgaIBzxWrfSwKWB8HndQv2Paepjx1SlOvuo7Av
+	 8JpKx9LS3arHQhREJzijmJGxLHcsI+Et80dnVXJjBL3RpeEpzZMwRhsTHjwru1Y+UuUjm
+	 dcujfy5qUMpLZq16URmaKTKXR0+O66Niiga1h4qRyud+q32D3/vZI+afO2irOm/S85w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796439877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796439882;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sjNfUSUyst1BJXDI6RniyNV7CcoTzWbDQJRYj6Ar4EI=;
-	b=FEjusV8TmV7qM1acbCQjp4RZ36z4AP7OqW+WdeitE8SKaQKwD9Btp2oWcLoewEdEleyK
-	 u0oh2S9GzSbj1985+MmQUCHMpRRuMK2CEkZAzb3T5w5kjotA96096pxBMToGDxcdsdlPx
-	 wyc6C2khlpjktja4caZJS4xxb6JsGnjGnC7YFZNbJmMHHFCyMlGbhrL2V0hvhyWZJGQAB
-	 Kkzkfkxk9TWtcEYqB6JgqEGp2V6t422/emS0ApKiUz3ktkuJW9qyQCnaq2TaJS+dgoJZ6
-	 4QOFeZ0mitFl0hjHjdAlrARh7knxkFG3Nm1FrASP2bUD8tXAPHf2HonxKqBQj2kZ6xg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oLBJrdNg5EcjCLQMtu/6QeutXQwapkg1rPQfDdLbqh4=;
+	b=cfFWWrplj9vC32Jnu5qKaVTQGprpRFcMeCqqsDa9Z20NhbhqBerPAoK6na6QsdrHoVuN
+	 HRoh165WNo9qPJliHAjn1938lDWGty8hP9KRyKkB5H5ZWTXdFZr7fPX9HeFpLEjGFA+ge
+	 wqd3/4AjrX6m4VH7ep6kdYE6ZezKu/FdGXKEPF1hpLu/BWQ7DUyDnnZsZjhJKZsY6Lq0Y
+	 qKbsXboOlzHVZqUufyJGV/c4j5HJMgUxrzgALytlW+7noD+Ow9+qfWAyNw5m8537Qsae/
+	 tHX6pGqmyUFQrt9fIfex4iQehCmCr3Y5/6Ead8sBDFLLQ07TIxiIRlmO3lb4Np+kKMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyVECRq+;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VYATLsMs;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2B0606A333
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 03:04:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE2B0606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33133606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 03:04:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33133606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyVECRq+
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2778070c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 19:04:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VYATLsMs
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1690895c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 19:04:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796439876; x=1797044676; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sjNfUSUyst1BJXDI6RniyNV7CcoTzWbDQJRYj6Ar4EI=;
-        b=VyVECRq+bps0puu3kLdkwMoyQ5jRNDNJZUV5rX5EXGWBsOqirEQmoXmXpSE7sFmkln
-         OIvbsa/O5JeACgNy2I6SpSfA6p092v34Q/gx3Y3W8Qdx5+YX1ab3YmH3Gz65KSTbWujy
-         /743esRBrtcSuhyBRBBrPzqC2o1vJ3afbYkdkF8B46hjWXJauhKe31J/6EGcMDXE9WUM
-         cjgSp28/gPwaB3LYQWa/10NUOEiqjF2sENheZBSzVO7dfsOmnNCizuiQNXdtmAaoGWAf
-         39ZqeupMTVPN0zwzvNagMn52cNhB2uZ5VBef3Q9oqc8KFA96Kw9BB5MHsqQQV6O4g2j+
-         XliQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796439876; x=1797044676;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796439881; x=1797044681; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sjNfUSUyst1BJXDI6RniyNV7CcoTzWbDQJRYj6Ar4EI=;
-        b=goLJ2HWO1y6DK8yfmr5Np5z07zqo1VheDqQr27azjMzANx0Eiq6nBetEnDcktFnKEE
-         9RDxQ/d7WvhqHG0Mqz8dZkoauy+CbLN2T09GlrzySyj6KGN/31XD5d97E+jxZRyQgmT1
-         13KlmZMhhhGzlm67DZIHfg2gr/1AqWKKiH4i8LZ1ENlPq+GHfRkzYcYxll7oDr1rkoFJ
-         6xCtUsj0ih04WdsGL1AuiKBej9ZeaPPgENiSy7geK04UDzauk4oXUuolnBmokX1/Auj4
-         Yyx2syD9XrEpLUpcnWFSl/Mu3fmUomIy6EdYj+zVttKSO9PXN1pWeWky1Fe9KshkrhHR
-         ttuw==
-X-Forwarded-Encrypted: i=1; AL+hErGgdt4Vou1jHil5jFG9oj/YWKU4mXttL+RlEEWwl3+Er4ng6uS9aGmrUM6zWLhnZmrk/hOTrrPg4vRLRBg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/vFEJ/LnXTiENkwNWZxYKcYBnVKot4CtYz0NXWSpMG0EnFXX+j
-	2+Xbu+vPjBG9NYnz3h60Inm7I7ia6K0a50N8K7Jj8cyDAWxdiIAqK5SI
-X-Gm-Gg: AZFdTZfGtz9ryELk7UYl0SshJGOu26CCT7pCAQzgVjyrMGIeG0pgrCkTs9Y+rRnNkjr
-	1x2VslvXjTwLJNUEbO8pY+znPeS6SfxJ8UocrQxM141A0CWFYqVZmoLX1ip4zmrvM0c6g6wcCUA
-	MEwwk481zkHle7sTlw/3xUq9bRsm9BSRWcpsXGpmysF34C8iBFWQ7hompdexK9InVyqa01biYcN
-	kYBGLaewWKYVlhduTwulWM4ABsXtfM/NpM0w/v4H8d8daPbkSz+boZU/KbOWYoqhAFJ2z13mKVL
-	JS8RGfA62nffWJpbexaSIScFfUJYp6RrTvvbrxvuM87Ec/bbdaEKMPQUJ1xuLt9rXVwyNqXcuyv
-	9WMJ5zKg82kT9StBRkT3L/02rEeSq9ftSKv/0Adj+GRy7yGvOwLGsEOgDHbBJoXHR3IgW0nm8os
-	DD1IStjihNUKYDLnijJ4Ei+6y0zwknt+B8HKCE3dxXxKpc27ugu5HxAkIPFIFsDK0a4V7XYpwCH
-	Sptnk4Igogw96EzI2rukTLsyjV7rgbsGd2NbiRA31NmCgo+xIWzhCMXMcWEE3WOakZx70b34i6x
-	s4w0a9YNQgsYg+AN4jQVdN4quQ5yvhE6P9bz6WXDT3y75i7ZNDG0iF+t3b3NqJdang==
-X-Received: by 2002:a05:7022:5f06:b0:1b5:49da:b969 with SMTP id a92af1059eb24-1b5d710f57dmr2767411c88.36.1796439875905;
-        Fri, 04 Dec 2026 19:04:35 -0800 (PST)
+        bh=oLBJrdNg5EcjCLQMtu/6QeutXQwapkg1rPQfDdLbqh4=;
+        b=VYATLsMsTZBG6zggbCycyIN7c7poKpKeSZVueB/OmxyTIaNfCuqpvPtuz0bEPUkBGt
+         G2fWUJl0rJE61JZuLbrvbiAH1I1OFJlRdSXwVhSeJ6BmdVSRcEIWrPCnxHZF6clPkydu
+         SS8lmTdFdaOWVcKlLi1HyLkZaBpm5R4r9yDS4sjWGw7c6coaS/Tez010TzKAS3RF1ZA4
+         HLKo4BVQ/VxUecVBwoLKnnCCt3cQVvlRLcG2gx156ue+unxD3KH5Xg9k6cO4o4+gh2y6
+         xsOaI3QQAD+E1gTJ+Tj9tQ0/gwxq5dfr4TNJPdVixwPl4ZKGKEh5ty3s0tElbirgTY6Z
+         ymFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796439881; x=1797044681;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oLBJrdNg5EcjCLQMtu/6QeutXQwapkg1rPQfDdLbqh4=;
+        b=VddvqoD5ZxijOmExD5+ut6SMkbAXM1Q6PvRkruoyD0wZafclVasWvR4F3i7ojE9uyg
+         aDXYnR8TUcmPOx1n3IxW7/S5eGskdJ16MY6W6r8M2e1tVBnEEMz5XICU8GpfemrayHVU
+         Hg3s9TJ9GUyELNhm9MwxQAT3GeBPY9505pdSspZjorszR1UV6N2Dq7aB0tfcwf6H98VL
+         zoXooOEiVTPgzQjKuexoAi06UiGRKMFwIcEQMZhtywBJe6NPfOlEIcTZn4NGWBOTJAeW
+         5dpVPxgKEDbmcmU87bx1ZRosIA8i8ntdtsC8+4/nzJ/NuUguWd9JmqHkoBDPAJNqwg0v
+         og3g==
+X-Forwarded-Encrypted: i=1; AL+hErHb8mSMs93YGavKB6HaJFMnXeBi3oHwF2fI1eWmwfT+RkwHFv0MtyHoPcgMSWPaVk8zYfnPUc1U71AAeS8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rFbECa9hc2JiTQFF7oKwQAXfQwIhDZG/MSYE1kD91pb+v7VEz
+	GtwROOBUjIuBt3rP6t87lERcjRSRXU6/rinK9zmX/Mt3jOmTmN9oTS2F
+X-Gm-Gg: AZFdTZe7kBN+l91gZbCWjcXR5fcxdGms5MxZh2eTfHwOo1qOotYLaEIe+LZX7dQ4ARe
+	V4Q23WQYmggarSFhKx/5i1XFR7LsR6BctBe62LbpWkHUgaxNDvPGQkwNMCPJ0Qwvfc0NMtFbAGn
+	Qc24HhPDppWRpNQ25NU8yZb6ZuNACaDgfTbck8IJiLFCe1n12QM0KCdwMvR7jxU0Xi6kOvwXOHI
+	K03d99wJaOzzrv+SasQF68TfM1ZrFb75vAvZRffn1vqcv7LkWW2wTyRotxXcOm//9uC02w4G1Gi
+	9gPZZ+1mCFYFxZk7Qb46/+3LYDR4asVok3ekDc/hLIbq4CQc9Z7miMzQ+oAIAYa6t4O+/fSdLBo
+	ohI/A1Die7M18KAFZnOglY7GtA9Gvnd3+68KtbYRMUCsV/yqM46Ub5TdXJOhNnuIoHP+EkuXefj
+	iNypUP2Zi/JC9AjOfd4clRQKQOOQmFTFlBuKl6qL0VB56hBhAH0zoyoT8HbMbqJptoCu5R5wf3J
+	Zo4N1GG+uXKyP2A0eUU2lsVQ1p2zUO4XRAgkEN95SPYysj9cAo/bT58jcJuCVVRsot1BFGtITvI
+	bK5PbpoxmRRYh9bDJ/iJY6BxoN14LztIgR/9Layn68tHJEtsq/SipOQ7L7XduqbpPw==
+X-Received: by 2002:a05:701b:418a:10b0:1b2:4da6:bccd with SMTP id a92af1059eb24-1b5d7269733mr3646233c88.34.1796439881135;
+        Fri, 04 Dec 2026 19:04:41 -0800 (PST)
 Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm11495765c88.7.2026.12.04.19.04.30
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm11495765c88.7.2026.12.04.19.04.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:04:34 -0800 (PST)
+        Fri, 04 Dec 2026 19:04:40 -0800 (PST)
 From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 To: Tejun Heo <tj@kernel.org>,
 	David Vernet <void@manifault.com>,
@@ -97,11 +98,14 @@ Cc: Cheng-Yang Chou <yphbchou0911@gmail.com>,
 	Josh Don <joshdon@google.com>,
 	Hao Luo <haoluo@google.com>,
 	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH sched_ext/for-7.4-fixes v2 0/2] sched_ext: Fix two races between fork and scx_post_fork()
-Date: Sat,  5 Dec 2026 03:04:25 +0000
-Message-ID: <20261205030427.933980-1-hang.zhengyang1010@gmail.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH sched_ext/for-7.4-fixes v2 1/2] sched_ext: Don't enable or disable a task being forked on class changes
+Date: Sat,  5 Dec 2026 03:04:26 +0000
+Message-ID: <20261205030427.933980-2-hang.zhengyang1010@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205030427.933980-1-hang.zhengyang1010@gmail.com>
+References: <20261205030427.933980-1-hang.zhengyang1010@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,29 +117,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This version addresses Tejun's review of v1. There is no functional
-change.
+A new task is visible by PID before scx_post_fork() runs and stays in
+SCX_TASK_INIT until then. If another task moves it to or off the ext
+class with sched_setscheduler() in that window, switching_to_scx()
+enables it or switched_from_scx() disables it, and scx_post_fork() then
+makes its own transition. ops.enable() runs twice, or ops.disable() runs
+for a task that was never enabled, and the state check warns:
 
-- The comments now explain why. The one in switching_to_scx() is
-  rewritten, and the old comment in scx_post_fork() is folded into the
-  new one there.
-- switched_from_scx() reads the task state once.
-- scx_rehome_task() tests the state the same way as patch 1.
-- Rebased on for-7.4-fixes 82cd5232be43 and retested as for v1.
+  [    8.241338] sched_ext: Invalid task state transition 0x4000000 -> 0x8000000 for scxfk[266]
 
-v1: https://lore.kernel.org/r/20261204012744.195571-1-hang.zhengyang1010@gmail.com
+Leave such a task to scx_post_fork() in both callbacks, and make
+scx_post_fork() set READY and check the class under the rq lock that
+the callbacks hold.
 
-Hang Zhengyang (2):
-  sched_ext: Don't enable or disable a task being forked on class
-    changes
-  sched_ext: Don't enable a task twice when it migrates during fork
-
+Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Cc: stable@vger.kernel.org # v6.12+
+Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+---
  kernel/sched/ext/ext.c | 48 +++++++++++++++++++++++++++++-------------
- kernel/sched/ext/sub.c | 27 ++++++++++++++++++------
- 2 files changed, 53 insertions(+), 22 deletions(-)
+ 1 file changed, 33 insertions(+), 15 deletions(-)
 
-
-base-commit: 82cd5232be43ff25236c47d7c9126b3f0777359d
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 3bfeb35b002b..4750b73c2e59 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -4963,21 +4963,23 @@ int scx_fork(struct task_struct *p, struct kernel_clone_args *kargs)
+ void scx_post_fork(struct task_struct *p)
+ {
+ 	if (scx_init_task_enabled) {
+-		scx_set_task_state(p, SCX_TASK_READY);
++		struct rq_flags rf;
++		struct rq *rq;
+ 
+ 		/*
+-		 * Enable the task immediately if it's running on sched_ext.
+-		 * Otherwise, it'll be enabled in switching_to_scx() if and
+-		 * when it's ever configured to run with a SCHED_EXT policy.
++		 * Enable @p now if it is on the ext class. Otherwise,
++		 * switching_to_scx() enables it if it ever switches over.
++		 *
++		 * A class switch before this point leaves enabling @p to us.
++		 * Set %READY and test the class under the rq lock it holds, so
++		 * that it can't run between the two and enable @p twice or not
++		 * at all.
+ 		 */
+-		if (p->sched_class == &ext_sched_class) {
+-			struct rq_flags rf;
+-			struct rq *rq;
+-
+-			rq = task_rq_lock(p, &rf);
++		rq = task_rq_lock(p, &rf);
++		scx_set_task_state(p, SCX_TASK_READY);
++		if (p->sched_class == &ext_sched_class)
+ 			scx_enable_task(scx_task_sched(p), p);
+-			task_rq_unlock(rq, p, &rf);
+-		}
++		task_rq_unlock(rq, p, &rf);
+ 	}
+ 
+ 	scoped_guard(raw_spinlock_irq, &scx_tasks_lock) {
+@@ -5114,7 +5116,15 @@ static void switching_to_scx(struct rq *rq, struct task_struct *p)
+ 	if (task_dead_and_done(p))
+ 		return;
+ 
+-	scx_enable_task(sch, p);
++	/*
++	 * A task being forked is %INIT until scx_post_fork(), which enables it
++	 * if it is on the ext class by then. Enabling it here as well would
++	 * call ops.enable() twice. Root enable and re-homing take other tasks
++	 * through %INIT without dropping the rq lock, so no other task can be
++	 * %INIT here.
++	 */
++	if (scx_get_task_state(p) != SCX_TASK_INIT)
++		scx_enable_task(sch, p);
+ 
+ 	/*
+ 	 * set_cpus_allowed_scx() is not called while @p is associated with a
+@@ -5127,6 +5137,8 @@ static void switching_to_scx(struct rq *rq, struct task_struct *p)
+ 
+ static void switched_from_scx(struct rq *rq, struct task_struct *p)
+ {
++	u32 state;
++
+ 	/*
+ 	 * A class change of the running task: sched_change_begin() put @p with
+ 	 * no successor, which leaves rq->scx.sched set.
+@@ -5144,10 +5156,16 @@ static void switched_from_scx(struct rq *rq, struct task_struct *p)
+ 	 * scx_disable_task() would WARN on the non-%ENABLED state and trigger a
+ 	 * NONE -> READY validation failure.
+ 	 *
+-	 * Either way, reset @p after ops.disable() has seen the final values. A
+-	 * %NONE @p can still be a rescuee under the parent.
++	 * %INIT means @p is being forked and hasn't been enabled.
++	 * scx_disable_task() would WARN and call ops.disable() without a
++	 * matching ops.enable(). scx_post_fork() will find @p off the ext class
++	 * and leave it %READY.
++	 *
++	 * In all cases, reset @p after ops.disable() has seen the final values.
++	 * A %NONE @p can still be a rescuee under the parent.
+ 	 */
+-	if (scx_get_task_state(p) != SCX_TASK_NONE)
++	state = scx_get_task_state(p);
++	if (state != SCX_TASK_NONE && state != SCX_TASK_INIT)
+ 		scx_disable_task(scx_task_sched(p), p);
+ 	scx_reset_task_fields(rq, p);
+ }
 -- 
 2.53.0
 
