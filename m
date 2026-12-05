@@ -1,47 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796429412;
-	b=GlMXnaQnmycn8tB+hlO3DfkHVE3gMwG+th2pK2wwR407/XhXBJg7aCULkRKhvuycQVAC
-	 IIgxNTjyovObOA8AEd1yYyFqnp/jWxHNxYeJtmZDjeF9QdJ57bDAmOEJ6HFWBxeJK7Jhp
-	 PBYy06Ssnbs4H1yAQsO5tl6eD0WBLiWcdowF/l0CJFyqCC6cJEHRoeDGsdrC7gs/hPBqq
-	 TQJEf6/0iqZ0y6E1Dw4k7KbcoekFEapl6wbsRaV0CWSN2NAC0zbUKcp66r2D+Ql1oynWl
-	 OP6E2xgHLm8XSoub4zKOelMJ+iXmtxJFmmWLqkiJ7phYd1h/nJOVGCHMSXbDzV/8k+Q==
+	t=1796429586;
+	b=i32sF/7mkUc5BXEbdtiAccKG3s785kWe+1ijzG7IqiyDG2DnK7t//5FA8LBCZhOIyqXy
+	 mGvLtJQJuCuiztxQMpTu/LHHe/9+NrmHzGK4xeejgMiWdEMLECBhv5IPucmce/qkDsmlY
+	 7UDpPsWpiiMNgYZT5SjEPyPvxhWbTkPDx8AJO8kiekiGvJSz2HC1uzBIETi8Lfu/NDbV6
+	 GBY0TDFNNJPX+TSK//881CpgkvD41/W1b1w1xbPk8ZwuVIv/CGk/k4wT7iU0+N4/hUDn7
+	 4tEgFqj2Q/nJEC6Z4XoJfYHfG5OstlyVm8TnYoIzWCrw7f2pgI0ONZYTFSZi/BPkGIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796429412;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EBXaa28wgnfJ3VU2ddqDGNhhYgW2UzqMN6emYD8irTc=;
-	b=GGzfsjguwtHfcz3BIG67a7GoYyzpWp19DYJMC2E6mqAXIpk1/YWZbhJLaWh0biUEtJsy
-	 1XSBmV/20GfoZCGbMvpG9HnX5z+GOyXW4weecLueQPqxiDqxeUHbT2Ke+6JtYqogyccfK
-	 big1vidlY5KivgYHaQTPsVnllvEJY0HAZQ0z9XcrFKx17DArkEEne6Cb5vQm5w9wpnj2W
-	 Q5pNlCJWaHWsUGvd3ZYyAPtKAInrzIKzPnJhi6SXNgy/PxlLiChAxtLRLIHmT3PLN8gKH
-	 uisd6nXuzOZka2ykB7AYXA8HSsrXf/hp9jfQvMETF8aVT2uM/5YA7T6fLF8BVm6u5vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796429586;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=MWGRU6wPqBNd0prTl1OJTGyIHarlpRojlsVS6gahd6A=;
+	b=WRwmd0OOt3Qhw0s/p3PL7hQ3b2J/ivNKqeLic4zeCWaigdnBkR34QuXFt3uLL7V1jaIS
+	 AOK6fUxfemZ0QB0SALe+bNmEOSBy9CA58VqVUTTzlSzi4TUYSUhzU5TGsZM41mqCi9n+p
+	 skZeaBXScYRHQSs1Z/sjPOLsAZrpjDqmamNvEePfBfuSVkWfI6fToKCJOvEnrSKZNVKr3
+	 1uXZ4LpIB4OUQ1Fz2f4NZ2pfqmMLRqrYnsudxQhQa/MFo+PDk/yqXX+inI3KKTnN8eCrR
+	 sZUpSwTfqIRUd6b4lKkVYMNIa20XcKAjy7m2LaFymbfiu2uA5hsESf7wlcSZRaZwwAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esDw1coR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=PWZ9wJgQ;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=PWZ9wJgQ;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2AB606A322;
-	Sat,  5 Dec 2026 00:10:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E82606A322;
+	Sat,  5 Dec 2026 00:13:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91E82606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esDw1coR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4495F1F0092B;
-	Sat,  5 Dec 2026 00:10:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796429412;
-	bh=EBXaa28wgnfJ3VU2ddqDGNhhYgW2UzqMN6emYD8irTc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=esDw1coR7wzO4rvZs7dLf8VEiB5Rf5EkSZHCdE3CXXmdktfcDRnygklXNUW+qt/vL
-	 R444oaRDGT6Vi+GntvAWtfUF4Vy0LH8oFPhq7oQAxyQ9QBObY8j50eNhM2+anuupNM
-	 BXQ/B5HpC+T2kb4Mf6FAo1qdDITGVgDCypGNU4Nv6pnp15/eGdUGA2WfyOQoaCITDb
-	 T9TVuGoU0dpKZNK1gDg3fu3ahxJyVg/r+6HTvw0OozCj5AaPBjnS1Be4pm3Wp7XfOE
-	 Ps8HUa/MB/kP6QfQQ+XBSmScaOCWx1A0P7Tqdcue3ff1+nDHh54mdjEO7A9PB4ltiw
-	 2gw7EIbg8JWYA==
-Message-ID: <2f0f7621-3f38-4836-82a1-1340f59224ec@kernel.org>
-Date: Sat, 5 Dec 2026 00:10:08 +0000
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=PWZ9wJgQ;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=PWZ9wJgQ
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 8316734989;
+	Sat,  5 Dec 2026 00:13:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796429583; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=MWGRU6wPqBNd0prTl1OJTGyIHarlpRojlsVS6gahd6A=;
+	b=PWZ9wJgQJ9ftDCo7MsXf0Z4HFq3tJ+7SCy+RBJAVinO+25U7P3xeOQ06TX+spZK4X8+Z0f
+	QACR2rlUCdeBZOGcDtoawMouX3f3DHhHK3LRcEIB+BDWeylfEVmnQkoBC3MrzpHvgXHi60
+	aHCMZEiZ7J3eGBFAvI229PpmygIQhy0=
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=PWZ9wJgQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796429583; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=MWGRU6wPqBNd0prTl1OJTGyIHarlpRojlsVS6gahd6A=;
+	b=PWZ9wJgQJ9ftDCo7MsXf0Z4HFq3tJ+7SCy+RBJAVinO+25U7P3xeOQ06TX+spZK4X8+Z0f
+	QACR2rlUCdeBZOGcDtoawMouX3f3DHhHK3LRcEIB+BDWeylfEVmnQkoBC3MrzpHvgXHi60
+	aHCMZEiZ7J3eGBFAvI229PpmygIQhy0=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5A80A1352B;
+	Sat,  5 Dec 2026 00:13:03 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Tbg1Dg9XE2u6AwAAD6G6ig
+	(envelope-from <dsterba@suse.com>); Sat, 05 Dec 2026 00:13:03 +0000
+From: David Sterba <dsterba@suse.com>
+To: torvalds@linux-foundation.org
+Cc: David Sterba <dsterba@suse.com>,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] Btrfs fixes for 7.5-rc6
+Date: Sat,  5 Dec 2026 01:13:01 +0100
+Message-ID: <cover.1796316282.git.dsterba@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,98 +87,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] media: iris: Skip the IOVA reservation when the range
- is already reserved
-To: Kel Modderman <kelvmod@gmail.com>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261204235141.1264368-1-kelvmod@gmail.com>
- <p0Y8QxcKC-gxVlneR1jKaKMPDog5OPuZQ2r653WspVHIiwH01XYPNyReG_nC-4u7BLxCC85vUf41d-5UMYdBdg==@protonmail.internalid>
- <20261204235141.1264368-2-kelvmod@gmail.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261204235141.1264368-2-kelvmod@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 8316734989
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCPT_COUNT_THREE(0.00)[4];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DKIM_TRACE(0.00)[suse.com:+];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DWL_DNSWL_BLOCKED(0.00)[suse.com:dkim];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:dkim]
+X-Spam-Score: -12.01
 
-On 04/12/2026 23:51, Kel Modderman wrote:
-> "iommu-addresses" reserved-memory node, as the firmware device tree of
-> the Radxa Dragon Q6A does. 
+Hi,
 
-Not in upstream.
+please pull the following fixes. Thanks.
 
-grep iommu-addresses * -r
+- zoned mode fixes:
+  - properly finish the relocated block group's zone
+  - distinguish overreserved metadata space and free zones
+  - don't release active zone reservations for conventional zones
+  - handle transient delayed reserve refill errors during forced commit
+  - skip missing devices when releasing active zone reservations
 
-arch/arm64/boot/dts/exynos/exynos7870-on7xelte.dts:			iommu-addresses = 
-<&decon 0x67000000 (1080 * 1920 * 4)>;
-arch/arm64/boot/dts/exynos/exynos7870-a2corelte.dts:			iommu-addresses = 
-<&decon 0x67000000 (540 * 960 * 4)>;
-arch/arm64/boot/dts/exynos/exynos7870-j6lte.dts:			iommu-addresses = 
-<&decon 0x67000000 (720 * 1480 * 4)>;
-drivers/iommu/of_iommu.c:		maps = of_get_property(it.node, 
-"iommu-addresses", &size);
+- validate properties after reading them from device
 
-#( 12/05/26@12:08 )( deckard@sagittarius-a 
-):~/Development/qualcomm/qlt-kernel@linux-7.4-rc1-ife-v2✗✗✗
-    git show HEAD~9
-commit fd568e1139cc43b39fad1108463d1f7681d82ce2 (media-committers/next, 
-media-committers/HEAD, bod-media-committers/next, bod-media-committers/HEAD)
-Author: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Date:   Thu Dec 3 21:51:50 2026 +0530
+- fix defrag extent lookup on inode item boundary
 
-     media: qcom: camss: Add Glymur-specific resources
+- fix returned value for partial direct IO writes
 
-Fix your downstream DTS
+- fix tracepoint print of extent type map field
 
----
-bod
+- error handling and resource management fixes (qgroups, subvolume anon
+  device, device freeze status)
+
+----------------------------------------------------------------
+The following changes since commit 3100f46985fd14148e79a0e79912180934ef7231:
+
+  btrfs: fix delayed inode count leak after failure to delete inode ref (2026-11-23 19:53:01 +0100)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/kdave/linux.git tags/for-7.4-rc5-tag
+
+for you to fetch changes up to 71d71bd5f9d025dca5c885cb0044b20a9c70f6e3:
+
+  btrfs: fix double release of data space on failed direct IO COW write (2026-11-27 03:24:39 +0100)
+
+----------------------------------------------------------------
+Boris Burkov (1):
+      btrfs: fix double release of data space on failed direct IO COW write
+
+Filipe Manana (3):
+      btrfs: tracepoints: fix wrong order when printing extent map type
+      btrfs: fix return value to report partial success for direct IO writes
+      btrfs: fix missing device freeze allow on btrfs_rm_device() failure
+
+Johannes Thumshirn (2):
+      btrfs: zoned: don't release active zone reservations for conventional zones
+      btrfs: zoned: don't fail start_transaction() after a forced commit
+
+Mark Korenberg (2):
+      btrfs: zoned: finish the zones of a relocated block group
+      btrfs: zoned: don't treat a negative zone reservation as free zones
+
+Miroslav Cimerman (1):
+      btrfs: zoned: skip missing devices when releasing active zone reservations
+
+Qu Wenruo (5):
+      btrfs: fix anon_dev leak when snapshot creation races with a root read
+      btrfs: fix double free of anon_dev in btrfs_get_root_ref() on -EEXIST
+      btrfs: relocation: release path on copy failure in move_existing_remap()
+      btrfs: props: validate property values loaded from disk
+      btrfs: defrag: fix missed extent when the lookup lands on the next inode
+
+Yifan Feng (1):
+      btrfs: tests: zoned: fix NULL check of the active bitmap
+
+ fs/btrfs/defrag.c            | 10 +++++--
+ fs/btrfs/direct-io.c         | 37 ++++++++++++++++++-----
+ fs/btrfs/disk-io.c           | 13 ++++++++
+ fs/btrfs/ioctl.c             |  8 +----
+ fs/btrfs/props.c             | 15 ++++++++++
+ fs/btrfs/relocation.c        |  4 ++-
+ fs/btrfs/tests/zoned-tests.c |  2 +-
+ fs/btrfs/transaction.c       |  2 ++
+ fs/btrfs/volumes.c           |  3 ++
+ fs/btrfs/zoned.c             | 70 +++++++++++++++++++++++++++++++++++++++-----
+ fs/btrfs/zoned.h             |  9 +++++-
+ include/trace/events/btrfs.h |  2 +-
+ 12 files changed, 148 insertions(+), 27 deletions(-)
