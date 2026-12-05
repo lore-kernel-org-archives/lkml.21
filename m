@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473105;
-	b=vWkwjcJxugPfk6jNhienN/LeGrQofxXfCjtfOuXcJ4yeoeZror1Bg8Hon/aD7bpUrTcs
-	 xrlV9NYvkuFArbOOTMPD9h36tgYR8xTDPawgDC31Gps1ntkdi/m2iKqhpO+KrqeBbi2aq
-	 gS0YgOBg1AObzT0dnxHHWQfeVLpuZ0oTUI2VZmmKAejx670RsziQCSvfyqmkUE1IMDQDU
-	 ePg0Q/WXFAn4ZYZ20O+dXTcJl9YQCgW65SIJBn3qCbzKK6ak2O6hbNN83KNmIUZl9U4w3
-	 RxQh3i77mnRLLZOgfSRfqrlMkMxWh6js/euhGL+wVj9upRDJm3v9Y+0hCloq+vBNo4Q==
+	t=1796473107;
+	b=dyEeVF1QmlhtcGSVQH5tQWdX2zxU1Tz5HcJmUHO77ZaNHwobdxa0mpsV5ecjpCG8bn48
+	 9HhlcmP1TC/aV6z0aBMkBjUwo/xOFsflrklwNZS9n0JjUaakWgmXngWee9eHVngewyuRj
+	 Xhd/f3/1RFawLKcmVNVUzZZdKVlrjZ+MYH609soAG+2SftdECzib9cZZt4/GSIZzb8RWi
+	 B8oaHUZ9et8zwo9Wv5oTcG24tj0OXyvsreNHHJowrgMUCFVm6j/Kos+1re26AGwtrHOLF
+	 A2Pe22BX88+5DL/g0vTwS6NkV/gYGPU7lYLnnCBW8n4cJh3ePVJegajpTlJmGdOj5qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473107;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=w4U7Z6HmU7Gqk7EoMIifSNCTL0m/hU4bbahMltq+qLc=;
-	b=KfnzG7kngiFuu7dnv1wTPjLz9R0jDeSFlOV7I91XldNPGwfKVrUV1RRf99pL8nzjKIwd
-	 ydpUWiyhTUgI+7EHh/QQfPu9rXItqPTlVTazjhXX9aJLF+OwaolkcUaog10OLBDtwXcqO
-	 JqErOOojN/u5dKglv4enVtGSkDlahqKuirhDhqsNm22izIsw56Db1glD3bDJyn0+nxwq+
-	 oUiddHcyOqIgeZk0DQUZh5sT79kzqmSia+X5uNkyymardid0bknlib2Y2fD6hwOJOkGVJ
-	 xAsu5zmtBRytYQCbTu90pqEMIKLPuW7LbRBhxpnc+y+QPQZci/m2+Vrbw07iXi3vAvA==
+	bh=98HDtdYceyH1sVTjx9YM/4TadLeBbUPmtzntEXs28HE=;
+	b=aNmwCmgbsB03cr0Qrxgw3QPkowf16m5GDYk5e9meXOyXH9Dsua8ShiJ7J0ExcG/pzxNP
+	 RmEIXKXSw2ZJvnRv7R0uSQEzviJ7T3N2Z1aZt5h43pqS/abYw0JAaWPi/12tR1rVi3Dcd
+	 kDvEpc58yowdlYRCo0WRsmJTvf0mZR2oYoS/f/MSLx43fi1TT2xRAIZmFlFzhe1FDdd9Y
+	 3jDdCMPPfAtmkirIrTScOPc+qPoN51nodXrAoVGGpr6l83nST4qeMcjGZoByhq0zmX+Ag
+	 vFgz+8cJFExg0Lli90MG2S5Mh3xBmgQeXFpQK8cDV8UQoBQey5hJqoaLFodPcoWGuFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XxRp5pKd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SX2OVH2l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EED0606A322;
-	Sat,  5 Dec 2026 12:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28AB606A685;
+	Sat,  5 Dec 2026 12:18:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XxRp5pKd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2332E1F00936;
-	Sat,  5 Dec 2026 12:18:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SX2OVH2l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870501F0092B;
+	Sat,  5 Dec 2026 12:18:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473104;
-	bh=w4U7Z6HmU7Gqk7EoMIifSNCTL0m/hU4bbahMltq+qLc=;
+	s=k20260515; t=1796473107;
+	bh=98HDtdYceyH1sVTjx9YM/4TadLeBbUPmtzntEXs28HE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XxRp5pKdgpwBFNsBVJ623RePuKHYLXyWBMgHql2qJDsbyWt8j//HfiZp5q89QSpI4
-	 s7Bn8qtuCgMR/Dt8IS74Ou+jnLc1eJhbS6iKPmqTyW1v4XhCK5Z/I10JXH2nmG5BBP
-	 bnxm3zEakRrLrWPV+I1ks8oSf+zjHesfBUv4cRE8JMFUpvdFjrEaCLEWbApFxjGA2u
-	 gH/gKHx0wV29UIxcVYjxmL/pb07heBIOAEoHW4/DF1H0xToExg75qbtbJqGrski1BL
-	 UPr8ZgtvOUAFyMkcneG0Fm5tgAdNNlaZ4NorUUbdjpIGnQEP5Ievcog9EcZceU6z/0
-	 zthuRehEr80Wg==
-Subject:
- Re: [PATCH net-next 01/12] dt-bindings: net: Add Ethernet MII multiplexers
+	b=SX2OVH2lnkTHU0ptNX9gafBC7pjjNfRhepriE/2pEBLErYXeaUc/JR2v8dK0Mdpn1
+	 yXHOBPz9MRxqBuDprn0O060CrUcwkHRCl3HQOBtlBvxI+OlU9nFTkHX0vxN+GPNPfH
+	 DZnRxIFzcweA6VMTjbNGK7AexECzSlhEyr0UDz6pkp1SGtH5UJ/p9o4B9uKy5f7B+d
+	 8S7wfdDeYEZGf1COVWM+xzfEEvGBJOavqF276VjctjS1MAT14aqdjuHSe2dEP//1R4
+	 hoQMwGOuxRAnz+8uH26aUc5evjG9rkmVw/cAC55ydVqo0OUxagF3w+9Jkeh4rcL4pa
+	 UmpwY45y1eN+A==
+Subject: Re: [PATCH net-next 03/12] net: phy: Don't create the sysfs links for
+ PHYs behind a mux
 From: netdev-bot+sashiko@kernel.org
 To: maxime.chevallier@bootlin.com
 Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
@@ -56,11 +56,11 @@ Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
  horms@kernel.org, marcin.s.wojtas@gmail.com, daniel@makrotopia.org,
  dimitri.fedrau@liebherr.com, frank.wunderlich@linux.dev, p.ameruoso@live.it,
  f@lex.la
-Date: Sat, 05 Dec 2026 12:18:22 +0000
-Message-ID: <179647310262.3146.1000393445396503445@kernel.org>
-In-Reply-To: <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
-References: <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
-X-sashiko-severity: Low
+Date: Sat, 05 Dec 2026 12:18:25 +0000
+Message-ID: <179647310509.3146.4826722371590579464@kernel.org>
+In-Reply-To: <20261204110622.1106492-4-maxime.chevallier@bootlin.com>
+References: <20261204110622.1106492-4-maxime.chevallier@bootlin.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -73,176 +73,127 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] In mii-mux-auto.yaml, the description says the mux has two ports
-  and that exactly one of them takes precedence, but the schema enforces…
-- [Low] ethernet-controller.yaml adds `mii-mux-handle` (lines 103-107) as
-  a bare phandle.
-- [Low] mii-mux-auto.yaml defines `takes-precedence` (lines 29-33) as
-  "The multiplexer switches to this port by itself as soon as the port…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] For a PHY behind a mux, phy_attach_direct()
+  (drivers/net/phy/phy_device.c:2022) now skips phy_sysfs_create_links()…
+- [Low] The commit message says that two PHYs' sysfs links in the netdev
+  entry would 'overwrite one another'.
 
 --
 
-dt-bindings: net: Add Ethernet MII multiplexers
+net: phy: Don't create the sysfs links for PHYs behind a mux
 
-This adds mii-mux.yaml, a generic binding for an Ethernet MII
-multiplexer and its ports. It also adds mii-mux-auto.yaml for two-port
-muxes that the hardware switches by itself. A new mii-mux-handle
-property in ethernet-controller.yaml lets a MAC point to the mux node.
+This commit adds a mux_port pointer to struct phy_device. When that
+pointer is set, phy_attach_direct() no longer calls
+phy_sysfs_create_links(). The reason given is that a mux can attach
+several PHYs to one netdev, and their sysfs links would conflict.
 
-> diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-> index 30b2a335116e9..e2836351cd7ad 100644
-> --- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-> +++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-> @@ -100,6 +100,12 @@ properties:
->      description:
->        Specifies a reference to a node representing a PHY device.
+> Attached phys create sysfs links in the netdev entry, pointing to the
+> PHY. We can't have two of them (otherwise they'd overwrite one another),
+> so let's just not create these.
+
+[Severity: Low]
+Is "overwrite one another" accurate here? Sysfs links aren't overwritten.
+When the name already exists, sysfs_do_create_link_sd() returns -EEXIST
+from kernfs_create_link().
+
+For the netdev side "phydev" link, phy_sysfs_create_links() logs that
+failure, treats it as non-fatal, and still sets sysfs_links:
+
+    err = sysfs_create_link_nowarn(&dev->dev.kobj,
+                                   &phydev->mdio.dev.kobj,
+                                   "phydev");
+    if (err) {
+        dev_err(...);
+        /* non-fatal - some net drivers can use one netdevice
+         * with more then one phy
+         */
+    }
+
+    phydev->sysfs_links = true;
+
+So the real problem looks different. An error is logged for each
+additional PHY, and phy_detach_internal() removes the "phydev" link by
+name:
+
+    if (phydev->sysfs_links) {
+        if (dev)
+            sysfs_remove_link(&dev->dev.kobj, "phydev");
+        sysfs_remove_link(&phydev->mdio.dev.kobj, "attached_dev");
+    }
+
+Detaching one PHY could then remove a link that belongs to another PHY
+that is still attached.
+
+The same collision and remove-by-name behavior already exists for non-mux
+drivers that use one netdev with several PHYs, as the in-tree comment
+says.
+
+Could the commit message describe the failure more precisely, and say
+that only the netdev side link can collide?
+
+> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+> index 60440b62e6c79..9630578a6a5c5 100644
+> --- a/drivers/net/phy/phy_device.c
+> +++ b/drivers/net/phy/phy_device.c
+> @@ -2019,7 +2019,8 @@ int phy_attach_direct(struct net_device *dev, struct phy_device *phydev,
+>  	 */
+>  	phydev->sysfs_links = false;
 >  
-> +  mii-mux-handle:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description:
-> +      Specifies a reference to a node representing an Ethernet MII
-> +      multiplexer.
-> +
+> -	phy_sysfs_create_links(phydev);
+> +	if (!phydev->mux_port)
+> +		phy_sysfs_create_links(phydev);
 
-[Severity: Low]
-How should mii-mux-handle interact with the MAC-level phy-handle, sfp,
-fixed-link, managed and phy-mode properties?
+[Severity: Medium]
+Does skipping the whole helper also drop the attached_dev link for mux
+PHYs? phy_sysfs_create_links() creates two links:
 
-Nothing here stops those properties from appearing next to
-mii-mux-handle. The description also doesn't say which one wins. The mux
-ports in mii-mux.yaml then define phy-handle, phy-mode and sfp again for
-the same MAC-to-PHY link.
+    err = sysfs_create_link(&phydev->mdio.dev.kobj, &dev->dev.kobj,
+                            "attached_dev");
+    ...
+    err = sysfs_create_link_nowarn(&dev->dev.kobj,
+                                   &phydev->mdio.dev.kobj,
+                                   "phydev");
 
-The mii-mux-auto.yaml example sets phy-mode = "sgmii" on both the MAC
-and port@1. What does the MAC-level mode mean when the SFP port@0 is
-selected? The port oneOf in mii-mux.yaml forbids phy-mode on that port.
+The attached_dev link is created under each PHY's own mdio device kobject.
+Several PHYs behind the same mux therefore can't collide on it. Only the
+netdev side "phydev" link can conflict.
 
-Later in the series, phylink uses a precedence that this binding doesn't
-describe. phylink_fwnode_phy_connect() returns early once a mux is
-attached:
+Later in the series, phy_mux_attach() calls phy_mux_port_bind_phy(), which
+sets phydev->mux_port, and then calls phy_attach_direct():
 
-	if (pl->mux)
-		return 0;
+    ret = phy_mux_port_bind_phy(port);
+    ...
+    ret = phy_attach_direct(dev, port->phydev, phy_flags,
+                            port->interface);
 
-	phy_fwnode = fwnode_get_phy_node(fwnode);
+phy_attach_direct() still sets phydev->attached_dev = dev and adds the PHY
+to the link topology. Every mux PHY is attached to the netdev, but
+/sys/class/mdio_bus/<bus>/<device>/attached_dev is never created for any
+of them.
 
-But phylink_attach_mux() returns without attaching a mux when the option
-is disabled:
+Documentation/ABI/testing/sysfs-class-net-phydev describes attached_dev as
+a symbolic link to the network device this PHY device is attached to. It
+makes no exception for muxes. The phydev entry in
+Documentation/ABI/testing/sysfs-class-net doesn't mention the mux case
+either.
 
-	if (pl->mux || !IS_ENABLED(CONFIG_PHY_MUX))
-		return 0;
+Skipping the netdev side phydev link seems fine, because phy_mux_attach()
+sets dev->phydev = NULL anyway.
 
-In that case the MAC-level phy-handle is used. The Turris Omnia DTS in
-this series depends on this and keeps both on &eth2:
-
-	phy-mode = "sgmii";
-	phy-handle = <&phy1>;
-	mii-mux-handle = <&wan_mux>;
-
-Could the binding either forbid the conflicting MAC-level link
-properties when mii-mux-handle is present, or say which level takes
-precedence?
-
-Separately, the RGMII rx/tx-internal-delay-ps conditional in the allOf
-of ethernet-controller.yaml only checks the MAC-level phy-mode. Is there
-a way to express delays for a port-level rgmii-* mode?
-
-None of the later patches in the series change the binding files.
-
-> diff --git a/Documentation/devicetree/bindings/net/mii-mux-auto.yaml b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
-> new file mode 100644
-> index 0000000000000..7a965f6e8dcce
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
-
-[ ... ]
-
-> +patternProperties:
-> +  "^port@[0-9a-f]+$":
-> +    $ref: mii-mux.yaml#/$defs/port
-> +    unevaluatedProperties: false
-> +
-> +    properties:
-> +      takes-precedence:
-> +        type: boolean
-> +        description:
-> +          The multiplexer switches to this port by itself as soon as the
-> +          port gets active, whatever the state of the other port.
-
-[Severity: Low]
-What does "gets active" mean here?
-
-On the Turris Omnia, which the commit message uses as the example, the
-select line is the SFP cage's mod_def0 signal. The hardware therefore
-switches on module presence, not on link or LOS state.
-
-For a PHY port, the binding gives "active" no defined meaning. Even so,
-the schema accepts takes-precedence on either port, whether that port
-has sfp or phy-handle.
-
-The only driver is mii_mux_auto_check_ports() in
-drivers/net/phy/mux/mii_mux_auto.c, added later in the series. It only
-accepts the flag on the SFP port:
-
-	if (n_sfp != 1 || n_phy != 1 || n_prec != 1 || n_sfp_prec != 1)
-		return -EOPNOTSUPP;
-
-So a DT with takes-precedence on the PHY port passes dt_binding_check
-but then fails to probe.
-
-Could the binding describe the trigger as module presence on the SFP
-port, and only allow takes-precedence on the port that has sfp?
-
-> +
-> +required:
-> +  - compatible
-> +  - port@0
-> +  - port@1
-> +
-> +oneOf:
-> +  - properties:
-> +      port@0:
-> +        required:
-> +          - takes-precedence
-> +  - properties:
-> +      port@1:
-> +        required:
-> +          - takes-precedence
-
-[Severity: Low]
-The description calls this a two-port mux where exactly one port takes
-precedence. Does the schema enforce either of those?
-
-The "^port@[0-9a-f]+$" pattern accepts any number of ports. The required
-list only asks for port@0 and port@1, and this oneOf only checks
-takes-precedence on those two ports.
-
-For example, this node passes dt_binding_check:
-
-    port@0 { reg = <0>; sfp = <&sfp0>; takes-precedence; };
-    port@1 { reg = <1>; phy-handle = <&phy0>; phy-mode = "sgmii"; };
-    port@2 { reg = <2>; sfp = <&sfp1>; takes-precedence; };
-
-The port@0 branch matches and the port@1 branch fails, so oneOf is
-satisfied. port@2 matches patternProperties, so unevaluatedProperties
-never triggers.
-
-Later in the series, mii_mux_auto_check_ports() rejects this layout at
-probe time with -EOPNOTSUPP. The schema and the driver therefore
-disagree.
-
-Would restricting the pattern to "^port@[01]$" for this compatible make
-the required list and the oneOf complete?
-
-None of the later patches in the series change the binding files.
-
-[ ... ]
+Would it make sense to keep creating attached_dev for mux PHYs and only
+skip the netdev side link? If not, could the exception be documented in
+the ABI files?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204110622.1106492-1-maxime.chevallier%40bootlin.com
