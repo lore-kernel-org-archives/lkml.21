@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433036;
-	b=2fNR0n8ZXF7rP4m7ah79Oe8WG5tpktXt12UAl08IJw/7EufCyKs8b98+0sdQPZvS8Why
-	 6zA7YhyZ0C4J7ch7ldI/KjaV1Gi5wRLi4CEmLxVEcuOyT3UspLzBHurR94Z6H5VmDxGRD
-	 HaUmcrvTKaZ5jeiy0ZTRlkz58d6p4FbfPgQN2Vh88/aLXMWf0A+Qu6eMU2xoIEeGD0Zqe
-	 chS/qYaxJHTx6ovjMHBNmMdhXliIzDyNtk6h0OvPHLocB7fLHhyBF29KD6Q+2p4J2Wjba
-	 VEnnw4r+hoXLXDgANhSrpJnPPXoxePH43uY3G8xDuc4YW89HimUaMLuGvapkGIe86VA==
+	t=1796433039;
+	b=Ai/x3OvU9JKPi9yZ4GW+eQiZmYBEEf2np43jPsxhbbxNUdOuAa8DRMc3/JlatCBVFslw
+	 kuOp70qqzP8xSct+LExX8LmzxlJdb525ic0ZoVP0RiKCS7zQFU9xsMVQ9xWmkxKaiBtFO
+	 d6jJF12ySZmqlQrd5CPN1FpqYGrQlnaEI3Y3p9XHQhqrC5370YaaqvZMmBRyUA+OLhyt6
+	 75EXOVwr4MGEMD9PTogS7UHSCHMdhJvWWt2oLryU6rI1O56mHaoOOmkSYI8UNfxg+um0E
+	 swBAzloi5DGNHRe7UMgdLSodRXepDczduXfdAmEitDfrPjqF4+le3h6GHUEbx+Yi7MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433036;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
-	bh=qVQ1DBlCPGEi6MWEqU3l1yvO1/T4THhkdO+LKkPdMN4=;
-	b=g8c/gu5ZvCZ1kWNU7na7O+didDVrjtQQ0mZ3gj+l5sAnRZcGSapeBlQMTMPjfqcr8KX+
-	 B1NzqzpBfP7Gbm08/3JHVfFwDdsISBhiHFtr34gLN67VzjrBSW0IycoMZ+NQX6m7a8GA9
-	 VgXyfXP/RKt15abCbrlRNlEv1+yeB1MiqpoeVUNhCAM7JqtyzZlUdrNA+uzYZ3hmD97PL
-	 drJeUwlf7/GyI2bzBvm32Lsj1+LYtC96kXRRmwHQ1PP9qGI/yd6s/nPR5ZO9Rbef6Djbg
-	 QV3ejFhyzKgOpo6rB1mlmYx1sYVtypD+skLZp/8RDvPKrdhiX62R5IcXUmyhkP1Flpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433039;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8Czwot0YHExg1N7s2tZ1PbCWYSMZCM/YRYZMUkCO0lQ=;
+	b=V88hb90PA5oKQNuZtSAsH8jGSv6ymRU7B6eaBzl94oH+s406YpuGL5eqtgEOcW16v672
+	 CABKlWrkxs0CC9LsrlDCu6Tp5+u665NETJ7gCylFPOVbCMyjf93M4qsdKDLHIKDjdHDf2
+	 O7P7NaeXhs0T67CfdZsB0VF4Uc42r+Ue2v8+YmFIvMt1tn5jbBLsKWTVj05s55SD7qiEw
+	 UOeEBYPCzC2/dGv9CaVoPhX27ftnlS+3Ta1bcBjGotKz6drQrgwH7iWadT4RA0c39+zvI
+	 8bwgqnaOFqlOTZnVbtHpwIwpfh4FG6sPin5qQbD3jCQ7KWDQLJ8TxGkNMTa7KAnkERQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfDMZZmX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmujWyyT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B458606A322;
-	Sat,  5 Dec 2026 01:10:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 409D8606A682;
+	Sat,  5 Dec 2026 01:10:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfDMZZmX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 761B21F0092B;
-	Sat,  5 Dec 2026 01:10:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmujWyyT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AF421F00A06;
+	Sat,  5 Dec 2026 01:10:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796433035;
-	bh=qVQ1DBlCPGEi6MWEqU3l1yvO1/T4THhkdO+LKkPdMN4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lfDMZZmXTEVDODAMTZwj9OyJ/DlEazGlAKcNiNy+2h/ONiXT8zOmp4c84t2ufQ22V
-	 DOtJbe1mVtvFzoPuFkWi5rz8P056isaHIdTwkEVyYLm/6XcMR10Weyi1jleS8EJFs+
-	 zU5PV894AdOEYporxAas/RH3/GoKRW3fAvczUy/qMsUFOnP1p9Gx4cRgGaAlO2O47G
-	 fup8LZ8slq9UVhqj/zMXki+Rs/qRwEREhADa0NiJZAG+Z5Z5SDx8i7zDqjQYTKpNyO
-	 YYMVx5mQ8JURJOkEj2aVZF2OK7rj2Ljn2P7ZXuJdxkui+9PomDVmh0SkrOcKjTmy4q
-	 xmB1i3GhfB+Pg==
-Received: by pali.im (Postfix)
-	id 6CE056DF; Sat,  5 Dec 2026 02:10:32 +0100 (CET)
-Date: Sat, 5 Dec 2026 02:10:32 +0100
-From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
-To: Haoran Wang <haoranwangsec@gmail.com>
-Cc: Mario Limonciello <mario.limonciello@amd.com>,
-	Dell.Client.Kernel@dell.com, platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] tools/wmi: dell-smbios-example: fix 1-byte stack
- buffer overflow in find_token()
-Message-ID: <20261205011032.eqigh3kjghmlgopf@pali>
-References: <179628536137.12336.17075012915006817243@gmail.com>
+	s=k20260515; t=1796433039;
+	bh=8Czwot0YHExg1N7s2tZ1PbCWYSMZCM/YRYZMUkCO0lQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZmujWyyTlZHX0RQVs5vEr3VtzXDb4SC8SAuLQgTqQpyHFJrmdd+EsNccQPb0PThmd
+	 lgKdeaN2O2IpjX6OhPH4PC74HuYYxpzQS4M7C3BdiHp3fOV2QMvRIQmdAk2AzUfv9F
+	 K7ZrbeOht0vkVSxaMvwfCGOz0wmI52gDJY5gxV+aCtOCmiyiU10We7gO6NBzv+ebUV
+	 bnXINbbzlW2gR+wJAFOEAiPaPmwnOj4e8vLZmSMnQpo+XoXzr5hauP019HNNIwaXc2
+	 ULLgUjWOU7ijqtnuFbBc1BCSH0FjQoFKtJ4K7EMyQuqyZdDeUIuEBA8+2qTBoHKjFw
+	 lRtgS98aGuN8w==
+Date: Sat, 5 Dec 2026 01:10:31 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: ti-ads112c14: select triggered buffer support
+Message-ID: <20261205011031.08d41dd1@jic23-hlaptop>
+In-Reply-To: <20261130123754.73282-1-hppiscas@163.com>
+References: <20261130123754.73282-1-hppiscas@163.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,89 +59,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179628536137.12336.17075012915006817243@gmail.com>
-User-Agent: NeoMutt/20180716
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thursday 03 December 2026 16:09:21 Haoran Wang wrote:
-> find_token() builds sysfs paths for Dell SMBIOS token files with sprintf()
-> into stack buffers sized to the formatted string length but without the
-> NUL terminator, so sprintf() writes one byte past each buffer.  The paths
-> are built from the compile-time-bounded token_sysfs literal (46 chars)
-> and a __u16 token formatted via %04x (always four hex digits), so the
-> formatted strings are 57 and 60 chars plus the NUL, a 1-byte stack OOB
-> on every invocation, regardless of whether the sysfs file exists.
+On Mon, 30 Nov 2026 20:37:54 +0800
+Pengpeng Hou <hppiscas@163.com> wrote:
+
+> The ADS112C14 buffered-read path uses the IIO triggered-buffer
+> helpers. Continuous mode also registers and polls an IIO trigger.
+> TI_ADS112C14 does not select either buffer support or the
+> triggered-buffer provider, so configurations without another IIO
+> driver enabling them cannot build the driver.
 > 
-> Size the buffers from the inputs rather than by magic numbers, using
-> sizeof(token_sysfs) + sizeof("/XXXX_value") and
-> sizeof(token_sysfs) + sizeof("/XXXX_location"), so the length is provably
-> derived from the data.  Replace sprintf() with snprintf() bounded by the
-> destination buffer size and check for truncation.
+> Select IIO_BUFFER and IIO_TRIGGERED_BUFFER. The latter also selects
+> the trigger and kfifo support used by these paths.
 > 
-> Fixes: 9d64fc08f6fe ("tools/wmi: add a sample for dell smbios communication over WMI")
-> Signed-off-by: Haoran Wang <haoranwangsec@gmail.com>
+> The issue was found by our static-analysis tool and manually reviewed.
+> 
+> Fixes: 31640de34d5a ("iio: adc: ti-ads112c14: add support for buffered read")
+> Fixes: 3e274d73aada ("iio: adc: ti-ads112c14: add continuous mode support")
+A bit of fuzz on this one due to passing with some new support.
 
-Looks good now,
+I'm not rushing these in so applied to the testing branch of iio.git
+ready for the next merge window.
 
-Reviewed-by: Pali Rohár <pali@kernel.org>
+thanks,
 
+Jonathan
+
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 > ---
-> Changes in v2:
->  - As suggested by Pali Rohár, derive the buffer sizes from the inputs
->    with sizeof() instead of hard-coded magic numbers, and use snprintf()
->    with a truncation check instead of sprintf().
+> AI assistance: gpt 5 (patch preparation and review).
 > 
->  tools/wmi/dell-smbios-example.c | 20 +++++++++++---------
->  1 file changed, 11 insertions(+), 9 deletions(-)
+>  drivers/iio/adc/Kconfig | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> diff --git a/tools/wmi/dell-smbios-example.c b/tools/wmi/dell-smbios-example.c
-> index 1f3e7ab..ff2d400 100644
-> --- a/tools/wmi/dell-smbios-example.c
-> +++ b/tools/wmi/dell-smbios-example.c
-> @@ -26,7 +26,7 @@
->   * application they're hardcoded
->   */
->  static const char *ioctl_devfs = "/dev/wmi/dell-smbios";
-> -static const char *token_sysfs =
-> +static const char token_sysfs[] =
->  			"/sys/bus/platform/devices/dell-smbios.0/tokens";
->  
->  static void show_buffer(struct dell_wmi_smbios_buffer *buffer)
-> @@ -52,15 +52,16 @@ static int run_wmi_smbios_cmd(struct dell_wmi_smbios_buffer *buffer)
->  
->  static int find_token(__u16 token, __u16 *location, __u16 *value)
->  {
-> -	char location_sysfs[60];
-> -	char value_sysfs[57];
-> +	char location_sysfs[sizeof(token_sysfs) + sizeof("/XXXX_location")];
-> +	char value_sysfs[sizeof(token_sysfs) + sizeof("/XXXX_value")];
->  	char buf[4096];
->  	FILE *f;
->  	int ret;
->  
-> -	ret = sprintf(value_sysfs, "%s/%04x_value", token_sysfs, token);
-> -	if (ret < 0) {
-> -		printf("sprintf value failed\n");
-> +	ret = snprintf(value_sysfs, sizeof(value_sysfs),
-> +		      "%s/%04x_value", token_sysfs, token);
-> +	if (ret < 0 || ret >= sizeof(value_sysfs)) {
-> +		printf("snprintf value failed\n");
->  		return 2;
->  	}
->  	f = fopen(value_sysfs, "rb");
-> @@ -72,9 +73,10 @@ static int find_token(__u16 token, __u16 *location, __u16 *value)
->  	fclose(f);
->  	*value = (__u16) strtol(buf, NULL, 16);
->  
-> -	ret = sprintf(location_sysfs, "%s/%04x_location", token_sysfs, token);
-> -	if (ret < 0) {
-> -		printf("sprintf location failed\n");
-> +	ret = snprintf(location_sysfs, sizeof(location_sysfs),
-> +		      "%s/%04x_location", token_sysfs, token);
-> +	if (ret < 0 || ret >= sizeof(location_sysfs)) {
-> +		printf("snprintf location failed\n");
->  		return 1;
->  	}
->  	f = fopen(location_sysfs, "rb");
+> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+> index a802d8e..29db3da 100644
+> --- a/drivers/iio/adc/Kconfig
+> +++ b/drivers/iio/adc/Kconfig
+> @@ -1881,6 +1881,8 @@ config TI_ADS112C14
+>  	depends on I2C
+>  	select CRC8
+>  	select REGMAP
+> +	select IIO_BUFFER
+> +	select IIO_TRIGGERED_BUFFER
+>  	help
+>  	  If you say yes here you get support for Texas Instruments ADS112C14,
+>  	  ADS122C14 ADC chips.
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> 
+
