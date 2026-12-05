@@ -1,45 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796432030;
-	b=WTtddC4VcmyZ99tECURifoZJZXwGKEdJ0u8rxrcQoM5Xk59MnPFoONd7u4LCzLWvTDsR
-	 uWc1YWxyPZTMkAXhJCYKnN9DQzWsamrZIgyPj8FiVJTjGcXlBTvWYwPf9jQnsMrlMKrek
-	 ap1DcyBc74bu84CPOQE2SXhbuTPMCDHBrXp71WCZqCcSgZk5/XhrpTj7WutnBvr5ZkzW3
-	 uV/z3DeTMJGe7AGOCcYHEerVwz565yTbUMI6UI/+8GtGgMCmfU/QBQnwBeOSGPVs0YLGm
-	 5SPVXHi+ejXQu6IKRdSd7bv8JV5JwSo3EasI3b2+GBP1rf2iicLJZLpi0CJ5C9hmT0Q==
+	t=1796432239;
+	b=IgRr8sWPYUDANn+8FgQtKCmvBBehlR/fKzdIPA53QlzNZaOn/CzDH9jvRws91e2N2Pf2
+	 gK8qbsKzqxV5eMsH/MnHtjSCoBelX3ddDxeodYT6S4tzXSrX8ccHE9727prg2US7dCyHe
+	 qPUXsmlbWkf8mVvgxOHtE8BMqQrwNPzlaNx3TBLpD+laQsYjKzqX5mOfUb2pZoVFk3Cr4
+	 x9hx3ce+60rNDFWnWZ8Crp2aLaWPe+Kezvv1WFKT8M3PyLxBDon1hvRd0n/9siy40O/Wo
+	 83JgatmNgwJ1i+gjjJJJ3SCmb8CSyfQJN9TmUQMNFm7ndSlfGdIFHZVqU8e9+J2+oiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432030;
-	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=tCNcpdYzS1h9z75uWV4JWMmPtilPLs2wyFyWlzfH1ro=;
-	b=vYTQufAesnDtpKxgUUGJEtsV3FGaDPJ4DT56IyQUAk+gS2m9/3iOxdbbcL1oT8sA4SXo
-	 ejw4n14KxUhASAXyAU9NNdRIfrMJ2WYlt0iELmOXFn+UM/5DBV8nZuxdpAwAmwjCmj9lo
-	 rYL7EtP0+cBwb0wxgUT+quDVAsATNw2R2AaSc5qxKIYH48iJ6HFq/0Lm+US27JF+AtDTP
-	 qYPoruOBP5KvNQDzUBJj5kIYVZe982MBJP0shCxs1oqe334vk8h00OtS7EZ6u2CinpD2U
-	 +VoNecNqebrGhRzXSzdtaa8ZzPLiTK48aTnYiYUbl7SBFjtXxqGA9zldC1Te66PeKCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432239;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IhtrnTiGQnODxmez5wzk5pu1ltqnCOjyIywK665zc/8=;
+	b=gS8wZ9gXg+cQTSM33SxYBSRU6/cL6C74wx7vFIOV5AsU51Rvqx0P8waOwgLI6gSIUJBH
+	 E0U2ZpxGirG8RYhMq3yA2tzWplV9Ii1tP+kesBalRsnblTpjXS1lQAlD1kQO25772cZQ5
+	 MQDBTTH2bJ4LgSG5XXdKbkjMXeBIuDxd0bRIRZWro0cGQRZnsHwoTTnD2PwCWsZUvmL7y
+	 72wNqx0pAvl8/YFbs3niims5iPR7JCRn8HQef3jF5uVqEsj6RqLm5b9tQcqguwhygNEgQ
+	 iAwZeNRAy7UI3GhW4853NSLrl3OQhl6EonpinffXY9F5K4clxIPmzzx1L5s1+tTxmtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aspeedtech.com;
-	spf=pass smtp.mailfrom=aspeedtech.com;
-	arc=none smtp.remote-ip=211.20.114.72
-Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ox887vcW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD0D60A2634;
-	Sat,  5 Dec 2026 00:53:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DD0D60A2634
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Sat, 5 Dec
- 2026 08:53:35 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Sat, 5 Dec 2026 08:53:35 +0800
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Sat, 5 Dec 2026 08:53:42 +0800
-Subject: [PATCH v8 10/10] MAINTAINERS: Step down as Aspeed AST2500 EDAC
- driver maintainer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C29606A322;
+	Sat,  5 Dec 2026 00:57:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ox887vcW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B46E1F0092B;
+	Sat,  5 Dec 2026 00:57:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796432239;
+	bh=IhtrnTiGQnODxmez5wzk5pu1ltqnCOjyIywK665zc/8=;
+	h=From:To:Cc:Subject:Date;
+	b=ox887vcWCrwuc98lQjPii7stlfunPkCtu3hcFnNd3LGc8uFh0HefVSxlJ4UnDcyx9
+	 bhCw7mD3dk8oe2QKVJ3vwDF57ClW3WjolUgHvEg8v+kLFUzWMu/lZKkcMQPjdgVjxP
+	 rv0+T1mDyAGAGFr4HyHZfx61Ug6K4sZWSTHQH74p2SdyWvu7XG/lSbPUuuIhCJjgqZ
+	 56c+LuFHGfTbhsrqAYz5oqt2KsFKMIfsVxGnRcD8EdxeYtvhpxJayxYWbFTiSMPNiR
+	 50jv8BKi0R7LhdbW2SkfISTOv7Uq6/82n2Y+pU5a/Y26/JwDyee/jmbGc2Tl3j4bx2
+	 TUNPjaO7ZBC3g==
+From: SJ Park <sj@kernel.org>
+To: damon@lists.linux.dev
+Cc: SJ Park <sj@kernel.org>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: DAMON Beer/Coffee/Tea chat reminder for the week of 2026-12-07
+Date: Fri,  4 Dec 2026 16:57:06 -0800
+Message-ID: <20261205005707.95416-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,107 +57,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261205-edac-v8-10-8a27981a6053@aspeedtech.com>
-References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
-In-Reply-To: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
-To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
-	<billy_tsai@aspeedtech.com>
-CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
-	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=2944;
- i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=G3PC/QkgRIYDVHFsxEsU/LG3WHjKg5hH8g0SdTPjZw4=;
- b=lWuvajU52OeYlzO7/6FqQHYqD25aZYCJ2PniNYqhZcK1IlbxAeeIX/hhwjtNIFhdH+F81FN5l
- PrpLsn0P/9xDIQTwChRkwmEM4/dWv46Th8dzFu/ea9txmiCPAzZ5aGg
-X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
- pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
+Content-Transfer-Encoding: 8bit
 
-From: Stefan M Schaeckeler <sschaeck@cisco.com>
+Hello,
 
-I am stepping down as a maintainer for drivers/edac/aspeed_edac.c and
-Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
 
-Move my entry from the MAINTAINERS file to CREDITS to reflect my past
-contributions.
+This is yet another reminder of upcoming DAMON Beer/Coffee/Tea chats
+(https://docs.google.com/document/d/1v43Kcj3ly4CYqmAkMaZzLiM2GEnWfgdGbZAH3mi2vpM/edit?usp=sharing)
+for the week of 2026-12-07.
 
-[ ryan: keep the EDAC-AST2500 entry and list myself as its reviewer
-  rather than removing it, and take over the binding's maintainers
-  field ]
+As usual, we have two time slots for meetings in the week.  Next six time slots
+are as below.
 
-Signed-off-by: Stefan M Schaeckeler <sschaeck@cisco.com>
-Link: https://lore.kernel.org/r/20260920225846.4039017-1-sschaeck@cisco.com
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
----
-Changes in v5:
-- Also hand over the maintainers field inside the binding, which
-  get_maintainer.pl reads directly for .yaml files.
+2026-12-07 (Mon) 18:00 PT (not yet reserved)
+2026-12-08 (Tue) 09:30 PT (not yet reserved)
+2026-12-21 (Mon) 18:00 PT (not yet reserved)
+2026-12-22 (Tue) 09:30 PT (not yet reserved)
+2027-01-04 (Mon) 18:00 PT (not yet reserved)
+2027-01-05 (Tue) 09:30 PT (not yet reserved)
 
-Changes in v4:
-- Merge Stefan's step-down patch into this one, keeping the MAINTAINERS
-  entry alive with a reviewer instead of removing it.
+Please reach out to me (sj@kernel.org or whatever) to reserve the
+not-yet-reserved time slots for your topics.  The reservation is made in a
+First-Come First-Served way, and I will send a Google Meet link to
+reservation-confirmed attendees.
 
-Changes in v3:
-- New patch.
----
- CREDITS                                                           | 8 ++++++++
- .../devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml       | 2 +-
- MAINTAINERS                                                       | 2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
+Please note that other time slots are also available on demands.
 
-diff --git a/CREDITS b/CREDITS
-index c6c7b173b064..855062c309fe 100644
---- a/CREDITS
-+++ b/CREDITS
-@@ -3696,6 +3696,14 @@ D: I2O kernel layer (config, block, core, pci, net). I2O disk support for LILO
- D: XScale (IOP, IXP) porting and other random ARM bits
- S: Portland, OR
- 
-+N: Stefan Schaeckeler
-+E: sschaeck@cisco.com
-+E: schaecsn@gmx.net
-+D: Author and initial maintainer of the Aspeed AST2500 EDAC driver
-+S: 2253 Anna Dr.
-+S: Santa Clara, CA 95050
-+S: USA
-+
- N: Eric Schenk
- E: Eric.Schenk@dna.lth.se
- D: Random kernel debugging.
-diff --git a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-index 685b6815f293..971d4c862fe7 100644
---- a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-+++ b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
- title: Aspeed BMC SoC SDRAM EDAC controller
- 
- maintainers:
--  - Stefan Schaeckeler <sschaeck@cisco.com>
-+  - Ryan Chen <ryan_chen@aspeedtech.com>
- 
- description: >
-   The Aspeed BMC SoCs support DDR memory with and without ECC (error
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..323b2f90536d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9607,7 +9607,7 @@ F:	Documentation/devicetree/bindings/memory-controllers/marvell,mvebu-sdram-cont
- F:	drivers/edac/armada_xp_*
- 
- EDAC-AST2500
--M:	Stefan Schaeckeler <sschaeck@cisco.com>
-+R:	Ryan Chen <ryan_chen@aspeedtech.com>
- S:	Supported
- F:	Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
- F:	drivers/edac/aspeed_edac.c
+Shared Calendar
+---------------
 
--- 
-2.34.1
+You can get the schedule via this shared Google Calendar:
+https://calendar.google.com/calendar/u/0?cid=ZDIwOTA4YTMxNjc2MDQ3NTIyMmUzYTM5ZmQyM2U4NDA0ZGIwZjBiYmJlZGQxNDM0MmY4ZTRjOTE0NjdhZDRiY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t
 
+
+Thanks,
+SJ
