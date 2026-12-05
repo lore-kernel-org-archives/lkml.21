@@ -1,63 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.75.33.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796509183;
-	b=OyFjzxm8pSXyccBHASG+hI9wx5sBMCAgxGYgx1BM6fZQGXSYVH/1T7sbydgcnHvWnR9m
-	 j4/u3Z7xLchmvJn54AR1u8LoHomck1+N3px26G4EQbeVTd67p/OUmYdpIWJ5nTZrHBNyx
-	 FiRwmnj0l26hPwnalz0BQ5T0MgR7TaFpyRxdmc+E5Mc3iccx4jOGJ8ennMqoYARk8Q690
-	 DKNDMbWRMY2iZyrjgG3w5KVVCUeczV685zzsZwn04PW+7RsncZ8/P6fPlWlX6BIxe1f5m
-	 mOqJMpWG4Q6IRpREycwPr2splfYRDOxuwZ6BXUVzCYGZdqVicQnBjNRInCsETogKnJA==
+	t=1796509219;
+	b=GBYvYV3d+rpC5jibF4hKuQLLG5a4ZD++TCJSf5e+xcVWBlwytalYZj0QlnDc+XElTiG/
+	 EUSaRj3Ve6uIDEY/RGTx8OxdiFtzG6yq/5zZoTeTRSkKah3jkMxi7jOutyrtwdGB22bSq
+	 +wb2weX9HtKw0bAmeAB/A6uwrfEJBVgLuCw87XQ9KctKgZND9XwcCHCOj0UbZpXArtX37
+	 V/1WMV6U48oPwFwepD4kplp6V/tN+1hFXDJUnmuVbuNPyMNPDvzFXF4EIYzTjM8S8YUTi
+	 zyeQt8c8FJAS29iVnjwOCjHc5OGmLGAaNKrbTxcCh9eoPNPH6ZjlOGRJbgM7TXWDQEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796509183;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=9vjvp3Ubj7BzUvmX/wcP+SEm/4Lule5SRIw/keZP6yo=;
-	b=gTLFtp8zdDmWsF6bFJHtK12ZX7IABfEakF0G0/uDUwd5/VU/0r61ELjjw7djMAMQZloT
-	 Wcs26MYGv2NEFYucBv20pQZy+nR+PNZwEyIr1K4IH/By5dOj1TFbEcDbr6YUao2VC86Fd
-	 1VJkfCpQqTHr0PL7xKYaO8Mc2X7ii3FCdDG4xlihypN5/DTX7LwfkvBYYj1hcJnuxSc9l
-	 Cf+iZJz7YrWSOltinzn+1BPk3H7uhy7h2E2uPJy4QDPOjERKRVJ9+G+WdjyoAIp9K4YJr
-	 xUbAOox2gMaXzi39WLnOeWXskVFFAHCUl+r6rGMrX8yuTN52VNjf+Dfw2HA3CXDkAbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796509219;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Content-Language:Content-Type:
+	 Content-Transfer-Encoding:X-Spam-Level;
+	bh=awaUHGcb1KvsME27HGVlL2he+4IXBwVto/0cGz575zo=;
+	b=vbOdM6i2dIPkB1qKgQduHycvBMdMjlPt1uyFLRGB2QpaRSXHKXAIrbsGkdRwstDfMQK0
+	 TEPFEhl6PK1RZpd3KzMU99JFcQg8Z6KoRTcD8Zb4OH94i0abPvcp7mETUI7/i6zETftZ3
+	 jGxYoIAH7ERjQXAsm61Elp2/H8Ln5VGrYIP/kJ3Cj9lk/+iRreNej6//bMthSo5X3fedo
+	 6px8R5aV2aLKrHyMJm4xaa6UFPQWCCOjea5KC/bd34ieAm/aPBKVkkLdl0EtGYM55eme1
+	 tSwtP0L7V7zuVvCW7xA/RRFMQyjVR94oEg/dQt/eoE19dVCWoaYJ9SQv7O+LwSPBwng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjCN8CfU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=a1.net;
+	spf=pass smtp.mailfrom=a1.net;
+	dkim=pass header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=M8RYF0T9;
+	arc=none smtp.remote-ip=80.75.33.5
+Received: from smtpout05.a1.net (smtpout05.a1.net [80.75.33.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C41606A31F;
-	Sat,  5 Dec 2026 22:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8A1606A31F;
+	Sat,  5 Dec 2026 22:20:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8A1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=a1.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a1.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjCN8CfU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD21A1F0092B;
-	Sat,  5 Dec 2026 22:19:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796509182;
-	bh=9vjvp3Ubj7BzUvmX/wcP+SEm/4Lule5SRIw/keZP6yo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MjCN8CfUFNcB2UwLEXmypqYkGi3bI8bIUafrqi2fi7OAQdWs7+vnNWQiHtEfJ8Uzv
-	 GmlxAHwMzIb1epjklnoQg9kpusE2W0MZMxxAe/x8z5atRMSfkhGzTVRTKv+9w23cL5
-	 acporOwHwAQP/ZP/YpruUvi8hNMsu+94VDKbvUhD1uMpLCV1sE3nMa+tpSbEeGNx5R
-	 Rqyix6K4iAyKwMX98k54Rf3RE+M3I+R9t81Yv6rgx8vhyBM18M1vpYDfu83uRYkoaA
-	 TlNhcjSQFRTt9mP9sjJuUmr2gT69WZDEJ7tT7Buw7W9mlxrM4G9WLesMW93dR6K0M8
-	 rrpanrXgr7QhQ==
-Subject: Re: [PATCH net-next v20 07/15] net: dsa: realtek: rtl8365mb: add VLAN
- 4k/IVL for family D
-From: netdev-bot+sashiko@kernel.org
-To: namiltd@yahoo.com
-Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-Date: Sat, 05 Dec 2026 22:19:41 +0000
-Message-ID: <179650918127.3148.1881403400668275590@kernel.org>
-In-Reply-To: <71391a28-8df8-45a8-9705-07f2c5454e85@yahoo.com>
-References: <71391a28-8df8-45a8-9705-07f2c5454e85@yahoo.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (4096-bit key, unprotected) header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=M8RYF0T9
+Received: from [192.168.0.2] (unknown [100.64.120.221])
+	by smtpout05.a1.net (Postfix) with ESMTPA id 4jhjV00PydzGrqnw;
+	Sat,  5 Dec 2026 23:20:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a1.net; s=resmail1;
+	t=1796509208;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=awaUHGcb1KvsME27HGVlL2he+4IXBwVto/0cGz575zo=;
+	b=M8RYF0T9cTvLlstJ5j+7UW+aAozLCL6kMpmNS4W4aDbPnbqUpsPZfUa05DPf4vK++w3nHq
+	GLgIPXqQC0+p65gtptTI2h0ki1Uw5/WNpza26jQlJOL3nCVuKNbrq/R/sixtvwVKHtgMjh
+	Oq6hREgsWo1OGW7mfVHvpo8i06Dp15dupjIhg8kO01JERffATU6mz3TSDx+31ppApG4x51
+	Ak74AOXFU43jeGNZnQcp2tCWcgrp6GUUX8ikOtZ35GL/ItdfR+9lk10RKI6XY+RrwGf5Zp
+	FxmqzBAdEK9nxUt2029rs8LUJMsyCJT1N+qlmEW6We4bA8uRqn42Og+bo5v+bDzximW7Zr
+	gBPxZSkVoI0rEW802+j1hYW5OHoK7YjoxRWtAOkzVmnuH7i0JwIe1+fFzjzq6NlH/u9Jjx
+	m3IzCRl+digsZkfYkCwO/kdyncq+hxFZ05NB+tlP5OJYS8+Tn5n3im/oI/glNiljal0iBY
+	PcduOnc/DycIr+jeatUdM5f6ENM+EJ/LiygX1t251KVvvoovyOqf6b8OyyGtQzm4hPpLuS
+	8moxqZ+8yg20mLaisYueUmm1bik9S2uu/MoCj+24quFZl+8JQCy6/mYY7gWhx+aJ2UCipq
+	zttwTqmtwOjDxmjkHdGAetVgqj039YhLDOJ08uolNmFJsa2vEGfg4=
+Message-ID: <59ad6a8f-a53b-4a7c-9009-04a27cc9e6dd@a1.net>
+Date: Sat, 5 Dec 2026 23:19:47 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,178 +63,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Johann Klammer <klammerj@a1.net>
+Subject: [PATCH 01/08] viafb: add doublescan support
+To: FlorianSchandinat@gmx.de, linux-kernel@vger.kernel.org,
+ linux-fbdev@vger.kernel.org
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Spam-Level: **
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Motivation: get those low-res modes working.
+IGA1 has a working doublescan bit. use it.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] On family D the driver infers the switch-wide IVL state
-  actually programmed in the 4K table from software flags:…
-- [Low] Concern: after the switch-wide IVL_EN flip in
-  rtl8365mb_d_vlan_4k_set_ivl(), only dynamic entries are flushed…
-
---
-
-net: dsa: realtek: rtl8365mb: add VLAN 4k/IVL for family D
-
-This adds two-word CVLAN pack/unpack helpers for the family D chips. It
-also makes IVL_EN in the 4K VLAN table follow a switch-wide policy: IVL
-while any user port is VLAN filtering, SVL otherwise. A vlan_filtering
-change that flips the policy rewrites IVL_EN on the VIDs tracked in a new
-vlan_4k_used bitmap, then flushes dynamic L2 entries on all user ports.
-
-> diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-> index 566c6bc1449af..ca2815bc42bbd 100644
-> --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-> +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-
-[ ... ]
-
-> +/* Set IVL_EN of every 4K entry in use to @want_ivl. Callers must use it only
-> + * for a change of the switch-wide state (see
-> + * rtl8365mb_d_vlan_4k_refresh_ivl()), so that every entry in use holds
-> + * !@want_ivl on entry. Must be called with &priv->vlan_lock held.
-> + */
-> +static int rtl8365mb_d_vlan_4k_set_ivl(struct dsa_switch *ds, bool want_ivl)
-> +{
-
-[ ... ]
-
-> +	for_each_set_bit(vid, priv->vlan_4k_used, VLAN_N_VID) {
-> +		ret = fi->vlan_4k_read(priv, vid, &vlan4k);
-> +		if (ret)
-> +			goto rollback;
-> +		if (!vlan4k.member || vlan4k.ivl_en == want_ivl)
-> +			continue;
-> +
-> +		vlan4k.ivl_en = want_ivl;
-> +		ret = fi->vlan_4k_write(priv, &vlan4k);
-> +		if (ret)
-> +			goto rollback;
-> +	}
-> +
-> +	dsa_switch_for_each_user_port(dp, ds)
-> +		rtl83xx_port_fast_age(ds, dp->index);
-
-[Severity: Low]
-This isn't a bug, but rtl83xx_port_fast_age() goes through
-rtl8365mb_l2_flush(), which only removes dynamic entries
-(RTL8365MB_L2_FLUSH_CTRL2_TYPE_DYNAMIC). Static FDB/MDB entries survive
-the IVL_EN flip.
-
-In the family D L2 helpers later in the series, the static key comes from
-the VID and not from the switch-wide policy:
-
-rtl8365mb_d_l2_uc_to_data() {
-    ...
-	bool ivl = uc->key.ivl && uc->key.vid;
-    ...
-}
-
-So VID 0 entries stay SVL with FID 1, VID N entries stay IVL, and this
-matches the software bridge lookup across a toggle.
-
-Someone reading this code could take it for a missing static flush.
-Could a short comment here say that static entries are kept on purpose?
-
-> +
-> +	return 0;
-> +
-> +rollback:
-> +	/* Best effort: restore IVL_EN on the entries rewritten so far (without
-> +	 * flushing L2 entries). IVL_EN is switch-wide, so before the scan
-> +	 * every entry in use had the old value (!want_ivl) and every entry
-> +	 * below @failed that now has want_ivl was rewritten above. The entry
-> +	 * that failed is included: its write may have reached the chip before
-> +	 * the error was reported.
-> +	 */
-> +	failed = vid + 1;
-> +	for_each_set_bit(vid, priv->vlan_4k_used, failed) {
-> +		if (fi->vlan_4k_read(priv, vid, &vlan4k)) {
-> +			dev_warn(priv->dev, "VID %u: IVL_EN rollback read failed\n",
-> +				 vid);
-> +			continue;
-> +		}
-> +		if (!vlan4k.member || vlan4k.ivl_en != want_ivl)
-> +			continue;
-> +		vlan4k.ivl_en = !want_ivl;
-> +		if (fi->vlan_4k_write(priv, &vlan4k))
-> +			dev_warn(priv->dev, "VID %u: IVL_EN rollback failed\n",
-> +				 vid);
-> +	}
-> +	return ret;
-> +}
-> +
-> +/* Must be called with &priv->vlan_lock held. */
-> +int rtl8365mb_d_vlan_4k_refresh_ivl(struct dsa_switch *ds, int port,
-> +				    bool filtering)
-> +{
-> +	bool want_ivl = rtl8365mb_d_want_ivl(ds, port, filtering);
-> +
-> +	/* The scan visits every entry in use, so do it only if this
-> +	 * change flips the switch-wide state, not for each port of a bridge.
-> +	 */
-> +	if (want_ivl == rtl8365mb_d_want_ivl(ds, -1, false))
-> +		return 0;
-
-[Severity: Medium]
-Can the IVL_EN state in the 4K table drift away from what
-rtl8365mb_d_want_ivl(ds, -1, false) reports here?
-
-The current state is derived from dsa_port_is_vlan_filtering() on each
-user port. It is not taken from what was actually written to the table.
-
-dsa_port_vlan_filtering() in net/dsa/port.c can succeed in
-port_vlan_filtering(new), which flips all used entries, and then fail in
-dsa_user_manage_vlan_filtering(). When that happens it does:
-
-restore:
-	ds->ops->port_vlan_filtering(ds, dp->index, old_vlan_filtering, NULL);
-
-	if (ds->vlan_filtering_is_global)
-		ds->vlan_filtering = old_vlan_filtering;
-	else
-		dp->vlan_filtering = old_vlan_filtering;
-
-The return value of the restore call is ignored. The restore call can
-fail in two ways:
-
-- rtl8365mb_port_vlan_filtering(old) fails before it reaches
-  rtl8365mb_d_vlan_4k_refresh_ivl(), for example on the framefilter,
-  PVID or egress mode register accesses.
-- set_ivl(old) fails part way and its rollback puts the entries back to
-  the new value.
-
-In both cases the table keeps the new IVL_EN while dp->vlan_filtering
-goes back to the old value.
-
-The rollback loop above can also leave single entries at want_ivl when
-one of its reads or writes fails. It only warns in that case.
-
-After that, rtl8365mb_vlan_4k_port_set() writes new and changed entries
-with:
-
-	vlan4k.ivl_en = vlan4k.member &&
-			rtl8365mb_d_want_ivl(ds, -1, false);
-
-Wouldn't the table then hold a mix of SVL and IVL entries? For some
-VLANs, the key the chip learns with would no longer match the VID-derived
-static FDB/MDB key that the family D L2 helpers use.
-
-The invariant in the rtl8365mb_d_vlan_4k_set_ivl() comment, "every entry
-in use holds !@want_ivl on entry", would also stop holding. The table
-seems to recover only after a later successful toggle in the same
-direction flips the remaining entries.
-
-Would it make sense to record the IVL_EN state that was last programmed
-successfully, and compare against that instead?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/9efcb80a-517c-4413-8261-4f9380e0eb83%40yahoo.com
+Signed-off-by: Johann Klammer <klammerj@a1.net>
+---
+diff '--color=auto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/hw.c linux-7.3.0-gentoo.work/drivers/video/fbdev/via/hw.c
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/hw.c	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/hw.c	2026-12-05 20:52:22.244316095 +0100
+@@ -1458,6 +1458,7 @@ struct via_display_timing var_to_timing(
+ 	struct via_display_timing timing;
+ 	u16 dx = (var->xres - cxres) / 2, dy = (var->yres - cyres) / 2;
+ 
++	timing.doublescan = !!(var->vmode & FB_VMODE_DOUBLE);
+ 	timing.hor_addr = cxres;
+ 	timing.hor_sync_start = timing.hor_addr + var->right_margin + dx;
+ 	timing.hor_sync_end = timing.hor_sync_start + var->hsync_len;
+@@ -1470,6 +1471,14 @@ struct via_display_timing var_to_timing(
+ 	timing.ver_total = timing.ver_sync_end + var->upper_margin + dy;
+ 	timing.ver_blank_start = timing.ver_addr + dy;
+ 	timing.ver_blank_end = timing.ver_total - dy;
++	if(timing.doublescan) {
++		timing.ver_addr *= 2;
++		timing.ver_sync_start *= 2;
++		timing.ver_sync_end *= 2;
++		timing.ver_total = timing.ver_total * 2 + 1;
++		timing.ver_blank_start *= 2;
++		timing.ver_blank_end = timing.ver_blank_end * 2 + 1;
++	}
+ 	return timing;
+ }
+ 
+@@ -2116,4 +2125,5 @@ void viafb_fill_var_timing_info(struct f
+ 	var->lower_margin = mode->lower_margin;
+ 	var->vsync_len = mode->vsync_len;
+ 	var->sync = mode->sync;
++	var->vmode = mode->vmode;
+ }
+diff '--color=auto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/via_modesetting.c linux-7.3.0-gentoo.work/drivers/video/fbdev/via/via_modesetting.c
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/via_modesetting.c	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/via_modesetting.c	2026-12-05 20:54:48.400320076 +0100
+@@ -50,8 +50,9 @@ void via_set_primary_timing(const struct
+ 		| (raw.ver_total >> (9 - 5) & 0x20)
+ 		| (raw.ver_addr >> (9 - 6) & 0x40)
+ 		| (raw.ver_sync_start >> (9 - 7) & 0x80), 0xEF);
+-	via_write_reg_mask(VIACR, 0x09, raw.ver_blank_start >> (9 - 5) & 0x20,
+-		0x20);
++	via_write_reg_mask(VIACR, 0x09, (timing->doublescan << 7 & 0x80)
++		| (raw.ver_blank_start >> (9 - 5) & 0x20),
++		0xA0);
+ 	via_write_reg(VIACR, 0x10, raw.ver_sync_start & 0xFF);
+ 	via_write_reg_mask(VIACR, 0x11, raw.ver_sync_end & 0x0F, 0x0F);
+ 	via_write_reg(VIACR, 0x12, raw.ver_addr & 0xFF);
+@@ -77,6 +78,9 @@ void via_set_secondary_timing(const stru
+ {
+ 	struct via_display_timing raw;
+ 
++        if(timing->doublescan)
++               printk(KERN_WARNING "via_set_secondary_timing: IGA2 does not support doublescan\n");
++
+ 	raw.hor_total = timing->hor_total - 1;
+ 	raw.hor_addr = timing->hor_addr - 1;
+ 	raw.hor_blank_start = timing->hor_blank_start - 1;
+diff '--color=auto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/via_modesetting.h linux-7.3.0-gentoo.work/drivers/video/fbdev/via/via_modesetting.h
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/via_modesetting.h	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/via_modesetting.h	2026-12-05 20:55:06.748320576 +0100
+@@ -31,6 +31,7 @@ struct via_display_timing {
+ 	u16 ver_blank_end;
+ 	u16 ver_sync_start;
+ 	u16 ver_sync_end;
++	bool doublescan;
+ };
+ 
+ 
+diff '--color=auto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c	2026-12-05 20:59:32.472327813 +0100
+@@ -178,6 +178,7 @@ static inline int get_var_refresh(struct
+ 		+ var->hsync_len;
+ 	vtotal = var->upper_margin + var->yres + var->lower_margin
+ 		+ var->vsync_len;
++	if(var->vmode & FB_VMODE_DOUBLE) vtotal *= 2;
+ 	return PICOS2KHZ(var->pixclock) * 1000 / (htotal * vtotal);
+ }
+ 
+@@ -190,8 +191,8 @@ static int viafb_check_var(struct fb_var
+ 
+ 	DEBUG_MSG(KERN_INFO "viafb_check_var!\n");
+ 	/* Sanity check */
+-	/* HW neither support interlacte nor double-scaned mode */
+-	if (var->vmode & FB_VMODE_INTERLACED || var->vmode & FB_VMODE_DOUBLE)
++	/* HW does not suport interlace */
++	if (var->vmode & FB_VMODE_INTERLACED)
+ 		return -EINVAL;
+ 
+ 	/* the refresh rate is not important here, as we only want to know
