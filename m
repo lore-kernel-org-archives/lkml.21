@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796452589;
-	b=HPzuYxsdGVR83ksqMXHtDRKdbTK4dlnxnUszpib0bwFpzQTlfZ3gZ5LK0dk1hk7aWUwh
-	 wBNSi7HJ+RQhPNHZUpLuSy9B83yijsGg8KcUHoHauyAgxnpaNWPl4IdA5i1kMp7P9mmPr
-	 9opC1NLDLpiiFD3kzV2PH0JTnsXWA0RZws/r/v273mf+ORvDOs8qhHaeUJiketTjT7p3X
-	 agUgc4Q2PsYLsJYs3ulS6pIfzGY0Qm7iPnADH+GYnsTJ0LafcU7IY9DBNHKHIBN8PIczF
-	 ljwQhSD1Dn+4Hi0JcIsTJx51g9upKS1WSEYTVPxKIO/p1doRCi3AXpB3KTKJqlaUE/A==
+	b=fAvmbL6SZBiSppbg9oS8QmC+ZyNq3NWB5BOc+fSbRV6BZo41Rmt1N9O05JhBPyYY4Uwd
+	 eORJZoqoE+HOO/zT4f2LWKETYbO+vE7DrW2rDtTDFSgYKk1fuayhFtAW1+OFeNxxYEBid
+	 h0eVYKeIE8y0XMFRjjcmqdvj0jbz+y9/O8fPfbbw2HpX7E4aQyMonCIFsO7PTPHhyzv9C
+	 AwCthBaplHzlKDEnHJ3Yw8LgT5ZACxpSlt5JadQqzAmDAeVok1NemY8hSm5wJ74gSa504
+	 OrNfrLCF0SHGSK9sHbzHHFpzDnkfTna7gdqMyRLXI6d2x2ETvvXsfRRDLhDCZXHiMFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796452589;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/KCzl5cam/dg5pY5d6E2FkOefxMQDFeGvgvy1zUNyyI=;
-	b=dlEgpLZfEfhJnwLPBhatovPmUjN+xSXDeG8nLY2joBkFG3pDv0Fnamah5FdtHtkEsAGV
-	 4qRWCAAOrQIUEAMaLGBRy1k463ae85THFr7QUqO6U+/woEiK7Oy+0mUXJPQcMfepapltP
-	 gHccTwShvne2NnVxlqKJzxQ1xKIRgg74YcCyicT0b1P8VxtlTaMKLI6VsS7j2qA3H1gri
-	 vXBEUwYWDO2NztGgwVAtEXbsM1Apih59+r9/0yUuxVCR1c5dGETf42Wm+32M5h+z2CFcv
-	 Zb/E3iHyHydxqqWNNos6xSU/a9FaT12vP4qgYKoIKVIbZcb9XjiMJvUs/W/JUuu1ZkA==
+	bh=aUk6LzucK0wpEz1HMEJA9gXbc7lPOhUu7QsTnZ1QmBs=;
+	b=N9CerwXis5rR8MlmBbo04QM1cVUVOI57eUZsQM4R6AMA3AU1sFKAieVOBF+2VeVpbOvi
+	 jeXLxXOLht4yrYNcQ5C4WPff3kgmyYybrpm8T9+6tv+GniLU8ET0YzslVBu/2jSutNFUm
+	 mc5z9/8a03HMSh8qNslmyfFr3/3NCHn3XY2UBEde17Noml2BDmh8kOWgka8RTPaLBv06M
+	 F7IWrg15QNxD9nwxJkIOLrn4GvadYOilTFJtz/1eYwZ56IVMDBr8c+3TuKJp2WiNfR0PI
+	 K++/o0ym7whOBG31M3ZZ4FqkAeU+HISkbwCLLjsxHiRMNL/wsszG3cJ3Qo4QHjSA3Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scMJHSOd;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YUS6M4rh;
 	arc=none smtp.remote-ip=74.125.82.53
 Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A49C606A337
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A49C606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AB4606A33B
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:36:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25AB4606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scMJHSOd
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso3289203c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:36:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YUS6M4rh
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1a2af4c8d00so11467c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:36:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796452588; x=1797057388; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/KCzl5cam/dg5pY5d6E2FkOefxMQDFeGvgvy1zUNyyI=;
-        b=scMJHSOd2+DovVNRsRNtUjG/QtDcHxc4UBIJ7N/7JhMcLjT/WTdXZavcGNJQs1769m
-         zCV4UfbAuUIhKt0vPac0nkLsNs8VKB1s5qGrpQwmQ5X6vG1P3sZsrFEcRjV3xTahSeOm
-         WASdFxQ66eR9SwfMjxnKbp6RGwzcNaqP4U8XgZddgTQWw25xvaiYvpAoO58En9c2IByd
-         1ayfEKoaVYv1p9qpO41E1q9Bhm9QsQsYnLQzd4hVcYPt+Vck5dBiQJ7lP/5A7rmaBmlx
-         xLPvo6XGd0sgsV5wnCxGWhbtwt1UNFSc3tdlLhK11QS4yV4IXuU32T42LCEDYwhYCjRS
-         oy4w==
+        bh=aUk6LzucK0wpEz1HMEJA9gXbc7lPOhUu7QsTnZ1QmBs=;
+        b=YUS6M4rh3P/N7v0ySlOO+Y0chL8+sVJfosvMtqgt5oZ1CAc/265SO/pEltvoU6AVCQ
+         ZlTIXyWE/AHwx2nc3LeSmHNGDixiNxVX3VjBBBHEKE2LmZ78wJLJ0colAboJYv78+uU2
+         AxgZYRlSgLP/DEJGNtdFACS8nshsIAhxNcbGxSSup8IgPF1Cj3xmYZvCRRng7ZfOGPd6
+         Dro8CqHHYbbS0/0EBhXlD9sw7+z1ZVD7xm9X9412xdch9PvKrKPX8NgabkrulKgUmbcZ
+         +mmUUOlqCoLzbisvHNc2f3/MW6+rEgCN7dZPvCLsDpojJseXovKCB6DGnshnCUsbl16i
+         o+pA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796452588; x=1797057388;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/KCzl5cam/dg5pY5d6E2FkOefxMQDFeGvgvy1zUNyyI=;
-        b=ul1N2/i3xZrivkPMAI9QH5zTHMKaqX2duJhHIz7DuuQs4ADcXI7l03Pm1V2wjBAfic
-         /RQl+9jJgLNZ6G5TNDIaZ45m5BjS1D5QADszqfPfQiNRGEhcwjWKK4+Q77+z3ZreF+E/
-         jcHdvQySmWmyJDwhHRmso6SJgMAEPurP1uPOy02HuAXJO2bu8SV0KSgHXaYf8q5M5lLS
-         ct20WAMCkOB826ALIpk+AqL8/pttum54tBx04Zz6kBW4wfGQo1HWPvLEyAT5VWO2S3uO
-         F2DY/A4Lcu0HLJjDcwXLyJz+k6n3Cw+13GqhGdaOzJ8neBpDsv+KMVfiqK4bmTmZP2yd
-         A8tg==
-X-Forwarded-Encrypted: i=1; AL+hErEhboMfOf2yzcEHslszoVBog+wNF/YnHjJE2cVH38UO00GyzL1Mb8xTzEh5a7tEjHAav1fMJInTon43cog=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8i7i59yVY3IzR0EDbWfcn55dbn4kcu+2l43dfDQ148/qznsj+A
-	lPKL4xZ/QZ6rm8++v2qmNhjCSrX42wYOyFQdHgcH+lt94oAJiBz9MD29MtB3wewj
-X-Gm-Gg: AZFdTZdFJGuQWBDbnuorOBECy5YLFOVK8ltOzPXuKSbyCiUKa7t0cEB0UCntjva7RPn
-	zuFWCDd9+rfa54ahWhKCamlBxJLbQWyE3jIgld7OHJpQA07Tq9fPfBsoIYe0jP6lLjhU0jE1gLm
-	2rJBcxWyItCEg3P5Y0SXV5zmW2BMCQQ2MfKy/hBu63A+/nUSDmpZZ1i6XCiTrYfj25gPn0Ms6BO
-	6n2IXxroFIRStTHASBWwxNmb4sX+On+cniZ78p4Hj/Im/w1L/eLd3RAu+fzHqgnnqbg5ZyyJl8v
-	2W99jBQ8iFZxQuz7cU0GXaVFyLRr1NIVPXPIhXXgOH6URFv4C/aL0Aa24T1cYYR2xJWH8w+ltZs
-	zv+Bi6QkKcmtazs70GDqMWqmuxJ62mbyt0rUfNqC9kueB0Ir0BWZRzjxh+LE1epKd8Lr5A9LKb3
-	5sBRG6d6SzsJZ09qUu/HthLjD+fFgtwkBk9abk2MrrQobAK3sF0dBT/VgmqD83czR5jLtJRKOdy
-	pZKVfx0oCCdn1GlJSqR19h4kOTO/GKwv+p1vt+6K/9tA8B+e2dZrK7jsbYsPI/sJv3AK8w3aG1S
-	A4a0RNCG509hK8II8JHBXHHtH84gCS7vui1vl+r4AoRR1bpg9hclaUQEVbvqMQcKTcU=
-X-Received: by 2002:a05:7022:b19c:10b0:1b3:ba92:145a with SMTP id a92af1059eb24-1b5d70e3880mr4166976c88.19.1796452587547;
-        Fri, 04 Dec 2026 22:36:27 -0800 (PST)
+        bh=aUk6LzucK0wpEz1HMEJA9gXbc7lPOhUu7QsTnZ1QmBs=;
+        b=cdERSL9yt38RDe/XsZ45K30/o+T6iDCwEVaDyUuJxnRgYRcFqHLwbMwn4lofOznQiD
+         3zhqGXicE9IwZ5gjdHIMCFBU3s7TFrN1soJRE71iZ7Vvr2cmmjUsF6y1A3zlEeshsy65
+         CDGmvRL1AsIq3RpfVscQ8SPyEK7RNIbxm4Bar8527lF6SLGoujTp+v01qRMdnHZ7exUd
+         cUY+D1Wp6P61RcAb3Qal5ad8y7QZtUnhiNPe6WphnX3MxTyo6TdgQWF4co49I02xmutr
+         zMjC+qKlvcNeRarTKik7w/L804a//705o6rxMF/9hQSKVHiPRoFZyP1fa3Bs19lwdDxR
+         rjyw==
+X-Forwarded-Encrypted: i=1; AL+hErHeOdg3c8EoMeEoU/h/gg1G2m8clA7QKfyPZ4FYfgS5XwaA1KutrvHeSA2fGcI0Y5HcZLc0Ti6omjxI3+4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+OebYOUuzdpmT3ROGfIaHiSiVT8+OT3p9GoZZiSZoA+EU904tS
+	b1iXsRjaEAAarvkkI27RqRgjd4O8dtPrdBsusYdMr/YU4Ec6HYgP8u0o
+X-Gm-Gg: AZFdTZdhZ2XbkCrirk823hexrEBaMO4sQ6lZaoEcX8JD+4EO9UO95+5CdR3d7cYPM/Q
+	sOOAXsxKdI0loE8YOmzti699xtnH6ZuDumfv42Zm4Du9grbTgRrnOmoXXPJaQz6uWywaQPjnrSw
+	8roIGoc8iPV/u24mhpZiS6nRz+3hEyx5VmgBWOKlDQkklD4/fg4s1dzcAQ025owqvR7kAsfvP6R
+	HEKTZxLvQIvV0P/NHNyX5jl9P6gD079jfFnt19Wsk4ku5HGOLmGL9J+jXxRdqvQNzNDEyz+MH2P
+	IKMvcJm1j+Z1+nH+OTY2We+3b2IqWkmpiyIQTPux7tTjnjSE4m76svRce+O6+flcMlROL9w9zUK
+	k3RgUhGWbaaWCwT+j9x1xHGOgkrHnsJCesWry5qFd/5zCN1+hm5puzVCXG9Fzu2cf85L68Wlix2
+	mcbVRQBMzIHwO7IQVU0k9pwDAzyqaJZnFBdT7KAE2KsEdMEKhy/YZlkCws/y9kVOBWZhedyRcwn
+	gMHapSfOyCV4zw8H5ouL9cOj+aGyhMAqo7nWJZGtf05bU/0/kzZXQ4iP2VE6sEsg5aD20zdb/Vy
+	mfIOKHJK0m6Vai8s8L3W+bay9099IpU8rKLbpn88uGt0yf2KlwUw7G3Q8Bjf806Zlp0=
+X-Received: by 2002:a05:7022:b162:10b0:1a2:2da2:b278 with SMTP id a92af1059eb24-1b5d70f6af1mr4194043c88.14.1796452588385;
+        Fri, 04 Dec 2026 22:36:28 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
         by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642f101sm13623915c88.5.2026.12.04.22.36.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:36:27 -0800 (PST)
+        Fri, 04 Dec 2026 22:36:28 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
 To: Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
@@ -85,9 +85,9 @@ Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org,
 	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] Bluetooth: btusb: Fix double free of ISO skb when reset races disconnect
-Date: Fri,  4 Dec 2026 22:36:09 -0800
-Message-Id: <20261205063610.2523018-2-praneethb2002@gmail.com>
+Subject: [PATCH 2/2] Bluetooth: btintel: hold req_lock when triggering coredump
+Date: Fri,  4 Dec 2026 22:36:10 -0800
+Message-Id: <20261205063610.2523018-3-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261205063610.2523018-1-praneethb2002@gmail.com>
 References: <20261205063610.2523018-1-praneethb2002@gmail.com>
@@ -102,29 +102,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btusb_mtk_release_iso_intf() can run twice on the same device. An HCI
-command timeout schedules btusb_mtk_reset() as cmd_sync work and that
-reset releases the MediaTek ISO interface through this helper. The USB
-disconnect path calls the same helper via the disconnect callback, and
-btusb_disconnect() runs that callback before hci_unregister_dev() drains
-the cmd_sync work. When a command timeout and a USB disconnect overlap
-both calls can see the same non-NULL btmtk_data->isopkt_skb and each pass
-it to dev_kfree_skb_irq(). The second free of the skb is a double free.
+btintel_coredump() calls __hci_cmd_sync() while running from the
+devcoredump sysfs store, which only holds the device lock. The
+__hci_cmd_sync() contract requires hdev->req_lock. Without it the
+coredump trigger command shares hdev->req_status and hdev->req_rsp with
+the cmd_sync work.
 
-Change the entry test of BTMTK_ISOPKT_OVER_INTR to
-test_and_clear_bit(). The first caller performs the cleanup. A caller
-that loses the race finds the flag already cleared and returns without
-touching the skb or the interface. The trailing unconditional
-clear_bit() of the flag is now redundant and is removed.
+A management command issued through MGMT_OP_HCI_CMD_SYNC runs in that
+work with req_lock held. If both callers are in flight, a single
+completion stores one skb in hdev->req_rsp and wakes both waiters. Each
+can read that skb before the other clears the pointer. One path frees it
+and the other frees it again, a use-after-free followed by a double
+free.
 
-A losing caller on the disconnect side no longer frees the skb itself.
-It still waits for the reset work inside hci_unregister_dev() before it
-finishes.
+The coredump sysfs file is only writable by root, so the exposure is
+limited. I found no path in btusb that takes req_lock before the device
+lock, so taking req_lock here should not deadlock.
+
+Wrap the trigger command with hci_req_sync_lock() and
+hci_req_sync_unlock() so it is serialized against the cmd_sync work as
+the contract requires.
 
 This was found by an LLM-based audit that checks code against the rules
 stated in kernel comments.
 
-Fixes: 489304e67087 ("Bluetooth: btusb: mediatek: add intf release flow when usb disconnect")
+Fixes: af395330abed ("Bluetooth: btintel: Add Intel devcoredump support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -132,48 +134,32 @@ Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 Notes:
     This was found by an LLM-based audit, part of research at UCSB SecLab.
     An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3 and
-    checked against the source with Claude Opus 5.5. I reviewed the patch
-    and take responsibility for it.
+    the code against it. The fix and changelog were drafted with GLM-5.3,
+    then checked against the source and partly rewritten with Claude Opus
+    5.5. I reviewed the patch and take responsibility for it.
     
     Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
     clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
     reproducer. I do not have this hardware.
-    
-    Leon Romanovsky's series (v5 02/33, 2026-12-03) fixes the locking on the
-    claim side in btusb_mtk_claim_iso_intf(). This patch is about the
-    release side.
-    
-    usb_driver_release_interface() expects the USB device lock, and the
-    reset path does not hold it. This patch does not add it. Taking it in
-    the reset work would deadlock with btusb_disconnect(), which waits for
-    that work in hci_unregister_dev(). So that part is left as is.
 
- drivers/bluetooth/btusb_main.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ drivers/bluetooth/btintel.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 7d510c399ec3..1fca69477292 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -3056,7 +3056,7 @@ static void btusb_mtk_release_iso_intf(struct hci_dev *hdev)
- 	if (!btmtk_data)
+diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
+index ca98bd106b86..c6cfbfcfed09 100644
+--- a/drivers/bluetooth/btintel.c
++++ b/drivers/bluetooth/btintel.c
+@@ -1713,7 +1713,10 @@ static void btintel_coredump(struct hci_dev *hdev)
+ {
+ 	struct sk_buff *skb;
+ 
++	hci_req_sync_lock(hdev);
+ 	skb = __hci_cmd_sync(hdev, 0xfc4e, 0, NULL, HCI_CMD_TIMEOUT);
++	hci_req_sync_unlock(hdev);
++
+ 	if (IS_ERR(skb)) {
+ 		bt_dev_err(hdev, "Coredump failed (%ld)", PTR_ERR(skb));
  		return;
- 
--	if (test_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags)) {
-+	if (test_and_clear_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags)) {
- 		usb_kill_anchored_urbs(&btmtk_data->isopkt_anchor);
- 		clear_bit(BTMTK_ISOPKT_RUNNING, &btmtk_data->flags);
- 
-@@ -3072,8 +3072,6 @@ static void btusb_mtk_release_iso_intf(struct hci_dev *hdev)
- 			btmtk_data->isopkt_intf = NULL;
- 		}
- 	}
--
--	clear_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags);
- }
- 
- static int btusb_mtk_disconnect(struct hci_dev *hdev)
 -- 
 2.25.1
 
