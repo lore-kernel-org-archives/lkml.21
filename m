@@ -1,100 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796475523;
-	b=3H2hmV70i9GOGVh6Te6TFX6wYhB1VNqdIZQCWlTMamIqJ8ZAcBG6tp8IrkixrnrIGonI
-	 SNdLIG5qKy1SCSfN2LF6Vxd/Ym6EbfNxZrexEzySUzOpF3bpsOgPORRwVd09P0guhGE/U
-	 enlmGdl7oIo2RS7mgppJbx72kFgwSh2fX24HWU9Spnf1jDhf9Uc9KULX/jPz/OlF3uDWE
-	 pEp2H2+mHJID5SX80nR/aOWrOFWHuwD10bPU3XmEgzTLZLkDbNaBB86CZdQV0VZH6HCqB
-	 /WgQhxTxEv/vVtdz9K5/CQAC6THMal5wdN79PyaS6FCzDmCcfR6rCu4MfbnTiWyslZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796475523;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vEqcil6MzdFzpffb7MvyRtgfwNqyzJZb3K7ES7Tv0uE=;
-	b=bGRnruuURXRyB/UpQ8D/FMum6HV1TvXNxzsK07BRsIZxXjd/TlfUz4d6MRdIojY9Am2a
-	 HdR4boD/6seajDhs4836dapmXsK/GyLVXbP/CjmolM7PIe7VHQoYMzW572L9W/4gc8Gwk
-	 I+9T822MMy3OUFhE9984oo/pm5HpLKcp4Xd0cPQ8lV7+OavOQEvsZaTDFpUWczu8S41uO
-	 Dnmiac82oe4V2tTgc6lLl/X6IEhlT8hPzubzgoEoBlg3SvoxdAbz183mZ4oZOrL3NOBDL
-	 OuDFYW7qtKAOU6oZcfb94dV3mNJSlOeNYhTgwyjxYsi4YKQ38So+MdTQgrVwjVKXjrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXhi1fn1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796475543;
+	b=UYSuGl7vobSuwcgdA1Y2KVyge/gAuKafWqqhGGtTgqC5mxxKdRn4RSTdgOvvocPOUhrr
+	 FXL/dStOvqpvmBCDIzw92+taydLn8MZF5syrGDjrqDMyBTaQ6jltgjFsz9Td2Itl55/t4
+	 iCMsn1E/zrQvqNH5pn4M0UhjiEFFgBGq8UdepB80wTlDuFrSKCdSoHZbFyi1J9fv9Sw28
+	 Lu+9UEoio5ooKlKCjcl+dul4fpyALI8tElE54WniXyaoH8vPhcxj7qM1HPmoZShJ5PL4z
+	 k+/SImxpjf222sn3FM260dMDeugETsdTIl6GeVgG0M5C0n3X5qd8+HS8KqVWs52mW0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796475543;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=GDT4w87avzLie3+4EZiatu517BTNuK99qC0Cseio+wc=;
+	b=3TBQWzHNRSdguYWDQJ1UCQZS5SMo0eEHMnRxCLDAqVkTNC3vYNL85UocJfKT3aDIA7ar
+	 zRsSuHrtixp8d6uuAmzRZcw58CCOrb18klEHAsx6dkmv8i/saGFjw5f4nj8bq4JnEf1KU
+	 FdNZjQRsKrXAvvPBNtguQNxHwF5GPC12zybThfUAKtgAs+YzHRShBpDOTUjUkBBqiRReq
+	 Pdg50kdTQE9IBa8ydgBC0g1ZlJhyQZOUIn47vMjbtjtSd5FJEFBi4bbviU6GLKaHOTUck
+	 lS3aqOSa02RoneOeMvPxlAZbstvuVt41efzbWKlrB05O/O3zOfgP7n6COMKiGUpFrtQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+zeperW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E683606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:58:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E683606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEE6606A330
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:59:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXhi1fn1
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3130819c88.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 04:58:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796475522; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aElfCmAenWD/WMjKovl9f55S+V1NyW4q8owT+P1FJaVJrUtxE/iehLBLwmyh9OXauq
-         So18xZOmDzR9HwUkU4vPBK1h3rJb/rJ+kaaq45yYw5ClmNGo17/F0l/hJsWO4fPAt20u
-         3//Naki9tm/3rXoWufplpVzw54xczVrwC/jhid4ArtL6oDIei5v/oCcFArbm3vwCFcBd
-         h8ctKk2m50Ep6PZ3HDcByTsQNfCutC0xiMZy8tuiDbD6WaHM6sDKxCFF85/HkV+ZGjw5
-         yXd2a6t5FDVmIwNSgHIXBc3pSX0x2OHzQRFbVCjZ5InOEZsEycSqpGffNetI3pc0NeLp
-         84Mg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vEqcil6MzdFzpffb7MvyRtgfwNqyzJZb3K7ES7Tv0uE=;
-        fh=/xL7rGt1P8Fp7Q7Xh6TXjjlQX2jqoYkSbB0LwmbrQAM=;
-        b=OhNJIEjx/J2AOufEHAYXRbcMT/sSH/kcQZ6V1HP6yrL4m5g0smhhFs3vXmwCgsVYYy
-         kM3srxheLYU74mQ4KxHDpsLD4brCqR3JvQvWlxdukGecd1mmYaGmtG2W5rJIGJ3jY0us
-         j1MmGWUnT4dwnoPaxmHgx7NUjrH6HqwRBOT0oB94Q1VznsH03H7Pp0Zf2nfURxyGGOgA
-         UhtkKLUx1OSwygqC5qAG1fhNsV52tjuOb8r41D06kc+z51z6DuvqLpBniebjrb8wl69d
-         Em+3xP+hRyzZSFEVEXr8MHrY5PeCUXre9bgo+3YUuCb4NkVwqLNXNaGDdK+HxO3Q6z4c
-         sOsA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796475522; x=1797080322; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vEqcil6MzdFzpffb7MvyRtgfwNqyzJZb3K7ES7Tv0uE=;
-        b=tXhi1fn1A7wwATIMkYl24La8eJm+WZpTk9UvuhL9qKXk/NR/JRUYgc+GTtEskgBoul
-         2bnLkv6RAmhhM36M583r/cz+/FsKNS5HflD5/QeLRK5MfIN4palt47Gws8AAH8iCg54g
-         LkhA/rLp9ZjDtSPv/Nl0Q/UqiLL5sZn74BVLMaFx8fKa0dl3eF0RcZNbRxAHDQ6AS9Bz
-         wVuw7N4BVYbgDGTUyegW72A07gmM/CaE7tguza1/H8+f2MfwMnsMId9h30ZhBnQCoAsv
-         C0G61VkQOSi+QW9dnv90vjxc26AWxMga2D3ctrg+YiUPOyZtpiQQRudMWRmyPtGZtHgh
-         AdNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796475522; x=1797080322;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vEqcil6MzdFzpffb7MvyRtgfwNqyzJZb3K7ES7Tv0uE=;
-        b=SjigjYx/i5mmXjo1vgH4OV6FPVyDG7V2ZTM8zVuLB+yzbcfV5Jb0RJg+3kUxtbjQir
-         U9/zDUj5wZL5tl75g/qL+42/DRmGBrq/Dhy/Y4o/vc8FPLbS2K73MSysgNo1BDKXo9Wb
-         FOTciDha7rPJIOwmOmQ3GXS+OicObEbBPBAly0yvexos4b2pruRuBvYmX4XMaoFuv85m
-         RugO9M5+jVqUtovVMq3WXTunya0MeVG+H3alb0/+MwB9AoPibc9WVX5cDpnrDQhSRhx8
-         qUjXYSXKuaWiy8C7dY5bXFt8ryj0AcLiv/xTiyZxjYD3Ag8EXxrLeV7HSggQeVbda+w+
-         qT5w==
-X-Forwarded-Encrypted: i=1; AL+hErF2eLSHAo+HHFKBJ/bSihMDx3ZbLulbhxtgPlrVny/b9uVWWYg5wu+TH5l5nu6d9Fsh7oZEcau94TW+OE4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9wQYyiZahaE24XhvLW8ieLmLlK9uoAsjruqLpPabTNZgfgY8F6
-	gSzabpgxZG2l44/Lfb6Aqgle+Pq4CO8Wn6x4MZxkfdpnWa64PgrUTDUmwEDDB3R6lkxr+B+v2XZ
-	6PT5EuBtaz4X+YYmFwgBJ+fg+Flsz6FA=
-X-Gm-Gg: AZFdTZdiLCEkRxoo9Mxv6+nvXd38ReHvDzof5yg9FAmvI4NsVlsvZ+SuDq0qWolARKZ
-	9hnxVnSpbs98Nh2UazV9j0LBeGnv7adQ0H+PQRfzbXFGwuA1A/1E4N5iZLXJAbKHC6bG5DdkueB
-	xBa7FHKeUh2nuRmQNYLFjN14HZKLehWvmm/Qv5TqkZnskNvJ/FeEkg7tW0JTYi0Sf2h43FSyh7d
-	6oyir2sf/JEPw60+k5xjt2Bg/1V9cHhlvaURmM+vONkbeKxrPq95eBZELljONm0yyYTwqopJ/q+
-	qdYVJ/vprZUbv6ovesMruCHtpR6sPidoUV3vXdDiYPtPHbAE9npIEMBuqo3GKyxtznwsVukmfeS
-	/Kc/NB+mr04p6QKkm+y7ByAzdEVvGk4sFEzrBIlQ=
-X-Received: by 2002:a05:701b:4213:20b0:1b5:888a:a1a4 with SMTP id
- a92af1059eb24-1b5d70e42b3mr4946726c88.19.1796475521981; Sat, 05 Dec 2026
- 04:58:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+zeperW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97F661F00936;
+	Sat,  5 Dec 2026 12:59:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796475543;
+	bh=GDT4w87avzLie3+4EZiatu517BTNuK99qC0Cseio+wc=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=i+zeperW4qJeiIkN65CuymGjGaQ2Go+xlXLneL4W3Butpkr2d8Z8odHwKHGNNodr7
+	 dWCK4dpDNcLG6fceMk6WBvlfXP5OYQoa8HMP2Syu3DNb7v9y966svKSIDrYW3gJecS
+	 KD6ig04aAAEh8lJWOsdAGLklp7JBvCLC+FBa3BRzaMqB27hwxj9VUqD6Yr195bXRCU
+	 sLlFy/Do6+lqx+bdhyqybHc7DiBElmic5cJomyf0yILyr5MmLnmrraWcOgnzFItOgp
+	 UCTt+t1ksW4I4/C1QJa2L4EE4SZlyf3WXREVmCg9sjwLVlABnDZqpJCYj9DGFXDFs+
+	 xva5bgJL60zww==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 1FD13780043;
+	Sat,  5 Dec 2026 07:59:02 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 07:59:02 -0500
+X-ME-Sender: <xms:lQoUawTsWDPK6vBM7JlQd3rOmjQ3ngShIMMC7RoBhNkUrluiiAQ4vQ>
+    <xme:lQoUa4npJqg_DNFfnre-0oy7O_ov21S0lPLNoSnx50GRhNRKQY0rB_HBQ1CkKZd0C
+    pcAlWfukTusZixEyowggu8CbjKnyxby5g8A9xWS3bku9tupCO2ruupF>
+X-ME-Proxy-Cause: dmFkZTFNbEYNDSys5Jqq3V5AAamP8bL6x0JgQMNfTGwCESuQl1BfSfiL+hZ4zCwDdch+T6
+    7Ld5Qlb+Ea8ifn04mVMxrKxnQGSB7sS75I/s4Li3gsTrl96Hp4kiFpm0SmGW6/RcKCr63w
+    cAvm9TEXZaBKO1uzIPq9DTOgbUcW7mausTDC5/a07HzpgKEeyIbNLZ0lv+fLv53H4A2Sum
+    aFTEjt3+xL+bOZPLAmO8G4Gx/Uk+bemb1lKj2kWfEU7zJFWv8qLcM92FnYJ8xiTxxHh4Ai
+    sPaiAPffACNAF/Ef2DiKHuNsLaR17rzUXUJnXh/9saijyMB/pLdO59m3LCpuEZXE0KY4jZ
+    T2YPEWzLzETRFtiVjetZ8wZHJUfuYE5xyCh5qGBsxY6V0BNHC17geIIBqjZ3jP50Z1Ceqr
+    YXz2sUGHUROPEBYcMKlDx4y46jO1oRl3vZwIhqLX53bx0qUmNSElwOdIgnrQcFiWrNhtI0
+    Hmg0yvdoT0lpegQzzbr70mXVc4pYgqO2Hv4YL4Q1b+FHa2QTm1ymmWnEvTNhlrQGUt7GxR
+    hFWzv6AQXs3JdVEGy9qjM71gK9BDX8y5Ecs0aFoIceO39ilFxLzmx6WonKCneoY6uweJcl
+    R8D0dB7gujEy0VIbFpEvjs8et5uh6kqPiNrg83Sx9neBVFRMRSc+PcvrGwFQ
+X-ME-Proxy: <xmx:lgoUa6rxGtjw-tvVwZFcGfzdqTj06mQOlZUi8SOwrnmDr4GtfpoBrw>
+    <xmx:lgoUa8noeTs5jbg7WGL8Akp5Nf6EGTbi4JUjCOScdnLFtN6cofmjdA>
+    <xmx:lgoUa3vzFQorGZJiwhC-iOMFo-mxHZ_BgdaZ2z0QQqD80pPzTKwAeQ>
+    <xmx:lgoUazc-WZUdPdBMTMYrlbGfC-OaT_srM09r39ZSjv1yo5abk8_lHw>
+    <xmx:lgoUaxY6YaB0mHDwUmH5Z3tnHN0VZb_zCZGWh0FEVr_t439JxwJaC-nG>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id D2941F60088; Sat,  5 Dec 2026 07:59:01 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,129 +77,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179630412330.565.9260762935217160800@gmail.com>
- <axKAfM1uEnYL5x_n@infradead.org> <179644866020.268.4885883217145755379@gmail.com>
- <axO3TkMoDOKFxWDm@cronus.toxiclabs.cc>
-In-Reply-To: <axO3TkMoDOKFxWDm@cronus.toxiclabs.cc>
-From: Zheng Shuhao <viennaoffh@gmail.com>
-Date: Sat, 5 Dec 2026 20:58:32 +0800
-X-Gm-Features: Aa3M54qy3e4LWxZnSY_DChAtn-nONjpjhScLcZyYgy8NeFzB98ZkOaxi4-PMScw
-Message-ID: <CAK5gB1hZGSrmErgVwMVFTiQ9JfEmDGv-JUJgTZjPHOUG5-bjnw@mail.gmail.com>
-Subject: Re: [PATCH v3] xfs: fix slab-use-after-free in xrep_newbt_free()
-To: Carlos Maiolino <cem@kernel.org>
-Cc: hch@infradead.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	djwong@kernel.org, hemanth.selam@gmail.com, shinsj4653@gmail.com, 
-	syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AXtvP6W0pl4R
+Date: Sat, 05 Dec 2026 07:58:41 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ bpf@vger.kernel.org, netdev@vger.kernel.org
+Cc: eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com,
+ sdf@fomichev.me, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, nhudson@akamai.com,
+ linux-kernel@vger.kernel.org, mason@kernel.org
+Message-Id: <20261205012513.15379-3-mason@kernel.org>
+In-Reply-To: <20261205012513.15379-1-mason@kernel.org>
+References: <20261205012513.15379-1-mason@kernel.org>
+Subject: [PATCH bpf 2/2] bpf: Keep skb->transport_header for ESP offload
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Sorry...It was my fault.
-I will be careful.
+A decap with bpf_skb_adjust_room() corrupts a non-GSO packet if ESP still
+has to encrypt it.
 
-Carlos Maiolino <cem@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=885=E6=97=
-=A5=E5=91=A8=E5=85=AD 15:03=E5=86=99=E9=81=93=EF=BC=9A
->
-> On Sat, Dec 05, 2026 at 01:31:00PM +0800, Zheng Shuhao wrote:
-> > > The email format is a bit odd.  It obviously is a reply continuing
-> > > the previous discussion, but it breaks threading and adds a new subje=
-ct.
-> >
-> > I was told that new versions of a patch should be posted in a new threa=
-d to avoid mess. Sorry :)
->
-> This is not related to what Christoph is saying. You've got things upside
-> down.
->
-> Your "patch" obviously contains a reply to another thread, it is not an
-> expected format.
->
-> Whatever MUA you use, look at how it ends up being viewed:
->
-> https://lore.kernel.org/linux-xfs/179644866020.268.4885883217145755379@gm=
-ail.com/T/#t
->
-> To quote a small piece of your patch:
->
-> "
-> On Wed, Dec 2, 2026 at 07:28:34AM +0000, Christoph Hellwig wrote:
-> > Using the control flow instead of global state is usually preferable.
-> > I.e. check which path can free the autoreap information and treat them
-> "
->
-> ^ This is obvious a reply which very likely should not be in the commit
-> message. This has nothing to do with sending new patch versions as
-> individual threads. Whatever you did, you got the tooling wrong.
->
-> Not sending patches in the same thread basically means using
-> git-send-email without filling the In-Reply-To fields.
->
-> If you're having trouble with the tooling I'm happy to help, but it has
-> nothing to do what I told you, i.e. to not send patch versions in reply
-> to old versions.
->
->
-> >
-> > > So xfs_alloc_commit_autoreap won't have any effect and we can just
-> > > remove it entirely.
-> >
-> > I've gone through the code carefully.It seems that removing this call i=
-n
-> > junkit really doesn't seem to have any noticeable side effects overall.=
-..
-> >
-> > If the filesystem is already shut down, the remaining deferred items st=
-ay
-> > attached to the transaction until the repair unwinds and the transactio=
-n is
-> > canceled. If an EFI was already committed without an EFD, log recovery =
-will
-> > handle it.
-> >
-> > If xfs_defer_finish_noroll() fails, it cancels the paused items before
-> > returning, so the autoreap pointer can already be stale and must not be
-> > unpaused. If the final transaction roll fails after xfs_defer_finish_no=
-roll()
-> > succeeds, the paused items remain attached to the new transaction; tear=
-down
-> > cancels them regardless of whether they are paused. In the successful c=
-ase,
-> > the reservations have already been removed from the list before executi=
-on
-> > falls through to junkit, so its cleanup loop has no autoreap items to u=
-npause.
-> >
-> > I also found another route to junkit: xrep_newbt_free_extent() can retu=
-rn an
-> > error. The reservation that returned the error has already been removed=
- from
-> > the list; any remaining deferred items are canceled when the transactio=
-n is
-> > torn down.
-> >
-> > I also ran some tests after removing this call. It looks like it hasn't
-> > introduced any obvious problems, and the results are consistent with th=
-e
-> > baseline. I reran the ten tests that had failed in the previous run usi=
-ng
-> > fresh disk overlays and a fresh log device. xfs/310 passed after enabli=
-ng
-> > CONFIG_DM_SNAPSHOT and CONFIG_DM_DELAY. The other nine failures were al=
-so
-> > present in the baseline and list-empty results: four network-dependent =
-generic
-> > tests, generic/794's EOF-gap mismatch, three xfsprogs manpage-output
-> > mismatches, and the same reproducible-image mismatch in xfs/841. There =
-were
-> > no unexpected writeback or no-space errors.
-> >
-> > The focused reproducer also completed without a KASAN/use-after-free re=
-port,
-> > and xfs_repair -n exited successfully. The trace recorded one defer-fin=
-ish
-> > error and one transaction-roll error. This was a rerun of the ten faile=
-d
-> > tests, not a new full -g auto run.
-> >
-> > But is it appropriate to do so? It does change the original semantics t=
-o some degree =E2=80=94 is this the kind of change I shouldn't be the one s=
-ubmitting?
+The transport header has to stay at the ESP header until esp_xmit() runs.
+bpf_skb_net_shrink() checks for ESP on GSO packets, but not on others:
+
+    sch_handle_egress()
+      bpf_skb_net_shrink()        /* decap of IP | IP | ESP | UDP */
+        bpf_skb_clear_encap()     /* transport_header: ESP -> UDP */
+    validate_xmit_xfrm()
+      esp_xmit()                  /* writes the SPI over the UDP header */
+
+The fix used here is to check for a pending ESP offload on non-GSO
+packets too.
+
+Fixes: ec20dee2f2c4 ("bpf: Clear decap state on skb_adjust_room shrink path")
+Fixes: 33be492c2e23 ("bpf: Use the inner transport header after a decap")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+ net/core/filter.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 892e20291283d..001837ff24eb6 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -3880,9 +3880,15 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
+ 		shinfo->gso_type |= SKB_GSO_DODGY;
+ 		shinfo->gso_segs = 0;
+ 	} else {
+-		/* For non-GSO packets, clear encapsulation if decap flags are set */
+-		if (flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
+-			     BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK))
++		struct xfrm_offload *xo = xfrm_offload(skb);
++
++		/*
++		 * For non-GSO packets, clear encapsulation if decap flags are
++		 * set, unless ESP still has to encrypt the packet.
++		 */
++		if ((flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
++			      BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK)) &&
++		    (!xo || (xo->flags & CRYPTO_DONE)))
+ 			bpf_skb_clear_encap(skb, off);
+ 	}
+ 
