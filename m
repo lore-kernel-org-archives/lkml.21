@@ -1,93 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512059;
-	b=xqD+7wMSRRK/tcJkjEAs0n4eQs9Nz3e4WmRopnAVs/WUGQEiVCm0LDYA9/WnvvpLZ13X
-	 74FhqNX8GLpJW84BTzZhhSYNgWGUgW+R/hzqQ7VYhcSpp2S4u1SghiZyCUnJXX6Uqyohh
-	 miUKd5w1kM6CvVaOv8t4I9ADJZBun04Bfs7TrRBS+mrQGiVCDYr9nLXp7fNA58xAZTCy6
-	 uMv6oW6x+Hhimgdx13E0yEupDlXla42QeOZ8y3qvYLsHBTYhWB/UNl6MYFmMAIu9ffRsw
-	 jiPeTlteaCoiVt/trriGHlqPzeQ8CG1gJ3medr1ZTZlePebRzCd9jPPUmCICJZCzggQ==
+	t=1796512186;
+	b=lAWabrdcj2NTlGGAWkj1mI/N3cMyODWiiGTaJDu3y9VpLRkChFwDeBR1IY8BKVTYR8P2
+	 dvUnYAjhFXkdJ5650ay1rv1r2sEcyvUO/j/h9PoFHf11JTtqUlA1JjeHI5oZjByHnIXhj
+	 2U8pHRCqIGxLz1gvM7+/b/WegRcfoMDhLETuH8ItHg0tG7EJx4UxvKaqrrHZ1o5oP0oAJ
+	 t6LUoSIMbQ3wS1XRkOkslEYksNkaqleWvpplM2J0l6VjRibTOVm/KN3JAkmH68qKti0O9
+	 zMChNdaGOj87BLDn+D4ArusTAZmBkI0GGZAl+HbOWvnjw5oSR7wne3WQTAgbxL/RS9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512059;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512186;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=atQqV1JbAEfEy23FJWMxGUxEIE4LksxJc951XnlFvqs=;
-	b=mh2pnvJ5ll5PuVc18CqVNdJVrWXFvo32oJreGkFsy/VcXESPFw8yAEWK21krYDvnM2bi
-	 zcSFeZs3Xi+/73VgofXYY2jGBZIxpHp2Aq3aqewy6A8Nv20SSxvcU4SilvdVILuDgSHw/
-	 obQEtQpPI/52k/BuUQUgojInU7MAoRgaLqNIrphxKj0I2LCzCs2QpYOdT3a2vFj1SRVLh
-	 WhH3pQZ15ApMry81PrExHbNXnpLfv35riNSeN8L7D2bIe+KpaTDDuVd3S/hO2H9zllYEN
-	 zkiqVRO7o6PwWDkYJf4OW9dk5vwxpM4hIRXtw461Zwm/ukmGQElwjiprIhCtvUEKrGA==
+	bh=ek50676KUj2iP3ikChQreAq2iLAJMcUo9b8Ja1sgL2c=;
+	b=cg+fAp3iWG3KjzokJt6UZIw5YuKL6PG6XNq7glo8710vwkjZYg66621ERmvSVJu2qlXH
+	 H1c25jcmCprLPws+2QmG32v2XHZE1+/tpwNj6zUTf6uh4dWIAEonjcRi22OT+xDNzigZV
+	 rysqq/VFPWuN6ruhlZoR4MuVKwo/hmNyQ+htoAj8jcgOxaFngRwKlCf6PblaF0p0hRMjA
+	 IIEiT70Li4seMvmUKQciV2f8DSnWlN7ZeTMBOjq0L8XotHSSHjgZv8VqQfphrx0dR2lI/
+	 bkqYFcgUVigprNT4kk9TPZRqoQaAJW02Ft/kPhYEYO5TGE7K90xCNP1s6lseIJGgfpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rHHXl5I0;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQ1GGo7o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1783606A33C
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:07:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1783606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49725606A31F;
+	Sat,  5 Dec 2026 23:09:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rHHXl5I0
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0213202fdso12374555ad.3
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 15:07:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796512058; x=1797116858; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=atQqV1JbAEfEy23FJWMxGUxEIE4LksxJc951XnlFvqs=;
-        b=rHHXl5I0nxZ8Qvzg0C/PdleAlZLLcBCVsn09MhPgvBocpygZXiEItS3v2EpDZGjw08
-         QkGnK11GYBtNlfb44qN7RfsVym6xZuFDOzuXyZy3VwJL/1UGcM2P9SEVKdSUA4xu7U93
-         DHZ+/iHCjZouEBPs1FfRFYpq0gQAmBzyO0e34jHsBkOpbMpzXuKob+8ZJ2kAKiiId8Du
-         qMTDcziQpeE8c+3Jc/nU3xUlNG195kcFM1QGbSYl+f1UYRijDJ8cGEFoE9zL1jPfbg29
-         gknZuC9eJ18FRX2VCuUnxVnc87R6v3LLXWDWhWYhn2GBLqcbA90kKAg2zdIDvYCikXrr
-         c5NQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512058; x=1797116858;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=atQqV1JbAEfEy23FJWMxGUxEIE4LksxJc951XnlFvqs=;
-        b=KN/05IM2dr7FMa43ZSudn4MtOlyQi6QggG79NMgh8nmltYdl2Kgoy5zja8la926s91
-         XKodqnEu8BNJNEIHZ+QikoMoT5JQADy09Vrt4iQQXMhP7b5Dk9MAknPDqQP7tIzyfl+p
-         /rgzErGsaBIBMpSawaMWoJTX1jYEuLDENbhw0EZYuRDAfnJEQASCpN51ZRIi8PsJtEHv
-         T2x8h+MbxPMxtRFEfyj11trBG7eIpW3tykL4k5qERSJRlpNlAIBe7MAgLLMSKGLnGlxy
-         uCNIDXZUl/jaCj5GKhnS6Ik3iWRBKGyt/jVeSmSOVHtCoz6oFGpZbEtRH+A+mGKvkowa
-         Fdeg==
-X-Gm-Message-State: AB4q+uFSWwdgp3nn6yc83GeNliA0awfq+1K6lugwIy/F5CCp4cTScOmN
-	RPWtZ/T7qR/mcps5TKR/D7Mh4E1DLpaDApiGztfGNYjpCwt15doaZb/YAHVIPVPG
-X-Gm-Gg: AZFdTZecwV2AvQPKZj3V1nEqyXycjdip3ZOzICE7RyZc6b9rG8D2NKaoqpSQUv4QUlz
-	ynHoEVjL0pKf55+S4COjh2mN+nf8qQ6JCg9s/bWZWXryR3Zzy64dHYyU9T+iprLHAJYCRH759fb
-	Y1Bhw/tfvGJ28k0B6p4aMCyP475Lc8jeAIdI4zrj6ZF74l6XpJ6b2WW6QD4gFbQBMqdJdILJ0YE
-	YFgS31Fvbm/af7IqZtO6R5HjSWZ3VsBq8IY52eadAYk68riE7G3IEEQ6R1e7AkyLGxdopAa/O1o
-	BT5RFKzZrpFtePumQ1bb/Upy0VOs7cMmJNaDT1Vs3MXZ1kN44eZbln0z2s0D5NS7z/eAG7HvKsw
-	N+bLqam5abm1fNHpFR6z3Wp01gZJTmHKE5S5QM1uon9nX5d64gAmzF0B5CpnR07f8FCDIGYpWtG
-	op6vl6YvWaIkwm4VotePzMx/kCURtv1hv4xdFxC9V9ZE3igtZwQOLwOX1Mct03M/2eZuBFHuW/+
-	bNEi+fHumf0rt3K+vh8/1Sz4F75Wx6uJCN5cCqZTTHjz83ARygBGFgWsXMPYDryUP4087GhDyFw
-	pEXbybqd31IeTTDOVjIDQaJy4w/2pF2wE+JSkjt9tA57Awrt+U59ptImAEW/r26odj6rRLGVF1W
-	w6ag3sWjsEtr65WDVFgZX7XfM9WL0NeeGFk1IuJfDVkh4mPwC0Yl7rYDDsvgS6ZFz
-X-Received: by 2002:a17:903:38c5:b0:2e9:4b65:369f with SMTP id d9443c01a7336-2f1ba195dc2mr57846075ad.34.1796512058132;
-        Sat, 05 Dec 2026 15:07:38 -0800 (PST)
-Received: from localhost.localdomain (2001-b011-7000-3d44-f9db-4d6a-9586-a354.dynamic-ip6.hinet.net. [2001:b011:7000:3d44:f9db:4d6a:9586:a354])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784da61sm30385095ad.1.2026.12.05.15.07.36
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 15:07:37 -0800 (PST)
-From: Jyun-An Chen <jun930436@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org,
-	Jyun-An Chen <jun930436@gmail.com>
-Subject: [PATCH 2/2] lib/btree: stop btree_get_prev() from wrapping around below key 0
-Date: Sun,  6 Dec 2026 07:07:23 +0800
-Message-ID: <20261205230723.96179-3-jun930436@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261205230723.96179-1-jun930436@gmail.com>
-References: <20261205230723.96179-1-jun930436@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQ1GGo7o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03271F0092B;
+	Sat,  5 Dec 2026 23:09:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796512186;
+	bh=ek50676KUj2iP3ikChQreAq2iLAJMcUo9b8Ja1sgL2c=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jQ1GGo7oN9ES4dtg4/e7cLaGXOXNPbt+pO51wAmL8tFRbvyKW0zIXOVB8HM0/Zedl
+	 U//qWjZe5rnFiVLmGc/i983B2fyGbMqmp/kUcE4G3NL4GUtgme4cgyfjyhQwtzJbzS
+	 S9iHGSwKkwv6LMgLYQUreP+sikVG4ry/A7JUNJkUJY27SpsPUn8tyDuPHf8e7ZdIeg
+	 x5xHitx1r+p6/DsK8Vl78JUwTwxnJkhIDdXub1/LrQBkB+B3LLJvw0TNo9zpOTbvZd
+	 Dhr9LHNsbh9i1KE0de65EJ0Fo0Eges8XToUJRQbTNrZq2e436upeZKkR0ofGZBacV7
+	 c+1lrJX8uJQDw==
+Date: Sat, 5 Dec 2026 23:09:38 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Arnd
+ Bergmann <arnd@arndb.de>, linux@analog.com
+Subject: Re: [PATCH 13/16] iio: frequency: ad9523: add firmware support and
+ drop platform data
+Message-ID: <20261205230938.36e20f35@jic23-hlaptop>
+In-Reply-To: <20261130-iio-ad9523-fw-v1-13-9aee15b7a7a2@analog.com>
+References: <20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2@analog.com>
+	<20261130-iio-ad9523-fw-v1-13-9aee15b7a7a2@analog.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,44 +65,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-When btree_get_prev() finds no smaller key in the leaf it descended to,
-it retries the search below retry_key, the key of the last inner node
-entry it followed.  Inner node keys are not updated when entries are
-removed, and find_level() lowers the rightmost inner key to the key it
-looks for, so that key can be 0 while the tree has no entry with key 0:
-after key 0 was removed, or after btree_remove() was called for a key 0
-that was not in the tree.  dec_key() then wraps it around to the
-largest possible key, and the search starts over at the end of the
-tree.  A btree_for_each_safe*() loop that reaches the bottom of such a
-tree never terminates.
+On Mon, 30 Nov 2026 17:37:11 +0000
+Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
 
-For example, with keys 0..51 in a btree32, removing key 0 and then
-walking the tree with btree_last() and btree_get_prev() returns 51..1,
-then 51..1 again, without end.
+> The driver refuses to probe without platform data, and there are no
+> in-tree users of it. That means the driver can not be used at all on a
+> modern system.
+>=20
+> Get the configuration from firmware properties instead, following the
+> new binding, and drop the platform data support:
+>=20
+> - The OSC_IN (VCXO) frequency comes from the oscin clock.
+> - The PLL2 dividers are computed from the M1 (and optional M2) output
+>   frequency. The VCO frequency follows from the M1 frequency, and the
+>   feedback divider from the VCO frequency and the PFD frequency, given
+>   by the reference divider and doubler.
+> - The charge pump current and the loop filter components are given in
+>   physical units.
+> - Each output channel has a child node with its driver mode, polarity
+>   and label.
+>=20
+> While at it, get the supplies as named in the datasheet instead of the
+> single vcc supply. The option to override the IIO device name is gone,
+> the standard label property can be used instead.
+>=20
+> Signed-off-by: Nuno S=C3=A1 <nuno.sa@analog.com>
+Hi Nuno,
 
-There is no key below 0, so stop when retry_key is 0.
+Just one small thing inline.
 
-Fixes: 5db53f3e80de ("[LogFS] add new flash file system")
-Signed-off-by: Jyun-An Chen <jun930436@gmail.com>
----
-I used an AI coding assistant (Claude Code) to write simple tests
-to check that this change works.
+Thanks,
 
- lib/btree.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Jonathan
 
-diff --git a/lib/btree.c b/lib/btree.c
-index 3c2560173c62..c245a14c31bf 100644
---- a/lib/btree.c
-+++ b/lib/btree.c
-@@ -346,7 +346,7 @@ void *btree_get_prev(struct btree_head *head, struct btree_geo *geo,
- 		}
- 	}
- miss:
--	if (retry_key) {
-+	if (retry_key && !keyzero(geo, retry_key)) {
- 		longcpy(key, retry_key, geo->keylen);
- 		retry_key = NULL;
- 		goto retry;
+> ---
+>  drivers/iio/frequency/ad9523.c | 341 +++++++++++++++++++++++++++++++++++=
++++---
+>  1 file changed, 321 insertions(+), 20 deletions(-)
+>=20
+> diff --git a/drivers/iio/frequency/ad9523.c b/drivers/iio/frequency/ad952=
+3.c
+> index dbf29797130b..f0caaae4d39a 100644
+> --- a/drivers/iio/frequency/ad9523.c
+> +++ b/drivers/iio/frequency/ad9523.c
+
+> +
+> +static int ad9523_parse_loop_filter(struct device *dev,
+> +				    struct ad9523_config *cfg)
+> +{
+> +	u32 rzero =3D 3250, rpole2 =3D 900, cpole1 =3D 0;
+> +	int ret;
+> +
+> +	device_property_read_u32(dev, "adi,pll2-loop-filter-rzero-ohms", &rzero=
+);
+> +	device_property_read_u32(dev, "adi,pll2-loop-filter-rpole2-ohms", &rpol=
+e2);
+> +	device_property_read_u32(dev, "adi,pll2-loop-filter-cpole1-picofarads",
+> +				 &cpole1);
+Even though it is a fair bit more code, we have pretty much standardized
+today on
+	propname =3D "adi,pll2-loop-filter-rzero-ohms";
+	if (device_property_present(dev, propname)) {
+		ret =3D device_property_read_u32(dev, propname, &rzero);
+		if (ret)
+			return ret;
+	} else {
+		rzero =3D 3250;
+	}
+etc
+
+you could group them with the handling of each one rather than
+get all properties, then process the property values for all of them.
+Not sure if it would end up easier to follow or not.
+
+> +
+> +	/* 0 ohms means the internal zero resistor is bypassed */
+> +	if (!rzero) {
+> +		cfg->rzero_bypass_en =3D true;
+> +	} else {
+> +		ret =3D ad9523_lookup_loop_filter(dev, "PLL2 loop filter rzero",
+> +						ad9523_rzero_ohms,
+> +						ARRAY_SIZE(ad9523_rzero_ohms),
+> +						rzero);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		cfg->rzero =3D ret;
+> +	}
+> +
+> +	ret =3D ad9523_lookup_loop_filter(dev, "PLL2 loop filter rpole2",
+> +					ad9523_rpole2_ohms,
+> +					ARRAY_SIZE(ad9523_rpole2_ohms), rpole2);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	cfg->rpole2 =3D ret;
+> +
+> +	ret =3D ad9523_lookup_loop_filter(dev, "PLL2 loop filter cpole1",
+> +					ad9523_cpole1_pf,
+> +					ARRAY_SIZE(ad9523_cpole1_pf), cpole1);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	cfg->cpole1 =3D ret;
+> +
+> +	return 0;
+> +}
+
+
+
+
