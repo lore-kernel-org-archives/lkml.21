@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796511433;
-	b=Br+auVTjedZVdXqnI9xJCh5A1lVVxy4ev8hPW6EQv2Yi5tV/B8s1F3J/zO/9FTQJpYyH
-	 Pz4mZkwpcf++waq3pPKxV1+JZeHdueIk48gflF3YDbIyEHxS7Wm1AaOXD/aGrnbTAm24T
-	 jNAGeQL4w2hq/0KzXIoJ5vm6lMAuw1zMVXY/JiHht/aoKhW+OGD1PlwU4eG0fwedPlSy3
-	 wx6CajQnMz+6xJY0f+sSH/i9PrbBHvv4MPX5R9ZTnpgUvbUZ5gmR9DKOpzkoNwyBny+Qq
-	 F358z7VcfTG8XH7HmYhB+U4invyXfY4Nd+Epfzgrn3iaPGUN+9AqmJPCBLWAApQkEzA==
+	t=1796511716;
+	b=oNpd8RWJQco088WX3wiR7LFC/n4WRD4Nle6oA74JEwWT3XndOLY6//n83qn4N7/4Fut0
+	 +F7RlAHCsTXfskxqyrtYTa4SEIMCzXMTgJWf3UDkhqgY743F0Hj+3H+dGTKeCUQArtv9i
+	 24LrITYqOyOFyvAvyXNN4Amb/lJww2u+kKvfuEFjCuzFyYNu1DihF9DHEEfDSkdG6H6Pn
+	 BEtc3HfFhJXvdqJDChWakJbutJd1BjL53BbSTtLi25uzykmNb0aORWaAPmMym0VMjSrCw
+	 3V0I1iOwqPkeJHw0R/v0qUJRPdOicGEIBns2yjM5gEbAYyD4yU63JCyI+40huNHNDvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796511433;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=qv33qNy7jKKH/DmPTnJCz2PWUWK4eBfASLr68IJTlIo=;
-	b=Yxln16Nq2GE3I63WPjic+cqaEx0AqGShzckbybDB6ImUxid9YY47IXBthucDe0RBP9fu
-	 QMZcYn9PqGjJHA8xZkKupyEu7FKPbJa2LR7Cxo9siZxPQpks/3viwyAbnXUYPBe9keop3
-	 9kUM2JQmW5w4KSCOBFniVo8Y4kI8eZlV+xBP60As4YwldymmWStdXSaP3SCkUnsAseYpd
-	 yk5kIBfB0GTO+UO8bIRxRfjjmkaVJjh02IpO5zWlvlj+QvMmh9o4yjdA4How1xxJ+D5ju
-	 h6Zdoz/ZsZFBzvBH13g6p4Z/2PorxRXeZ3xVJvHw+df+uLMBMWBcikjmd1tEn8wL/Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511716;
+	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=2dC0x1qlEVs7+haND4qOqvHSMWUXBzP/BeLoZaC/IaQ=;
+	b=CHIHQ0zX999uN6305NKbF9b0NQWoja2oe4grTvjfwhmi120edGYGKNSU6STQLbNCKmCf
+	 5JlZiDK2KklRHOXMfbD1fk4W1aYDjaiKQ7LTbz8fi6+CoaPu10L+LqN1I/Rfy1URWEBCS
+	 YzCcUaVU44Twb9Q4IMVu77fIOUlf1w5dkD52lRtu/eCcA7WhbTBowgdXZymy9eluMPY4y
+	 j7BNv4qLSrepo27feEt7sGuid6tUJwZdnH7X52EAE1QzSFqEKYELTrEw5kSiSFUlqDoy7
+	 y4YE3QHqSStzIny5I9OsXNzz50M4u8PZTeqVKJ+cdXpYK50i06wTZuPpEmB7Gg9Vddg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCwlg+pi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kM5sXf+D;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2D9606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:57:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C0B606A322;
+	Sat,  5 Dec 2026 23:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C0B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCwlg+pi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5081F00A07;
-	Sat,  5 Dec 2026 22:57:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796511433;
-	bh=qv33qNy7jKKH/DmPTnJCz2PWUWK4eBfASLr68IJTlIo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iCwlg+pijuiin4gEq32qA4hOI/GbkFPeHZ1Y5QB3G5QUVTkNVYbekWygpvVnF38ej
-	 7sny+uQORgfBQyEd16vdmBnoHBJMerwTajDGce4ENWjGJaR8LMOrJNGemgj/iLcmXK
-	 SKXwiiTi9KQk2vWSrRl7BQZZUFN6fAXfl5GntSHJJzmT/09IyaxgHXC3hb0Kn4tFlI
-	 +G20/TxLJPPzNZ0HMcsJT4i3X5z1bfyMoSbU3Y4/fajg/EFoNswaudI4qKNLtvULPQ
-	 Wv7x8LY5pVqQkc8iaU3HC4TZuh2TgCQWJCyXX7WKHhrmYZT4rGokJ/4bPiepVg8JUO
-	 P69hkrUhAEjrw==
-Date: Sat, 5 Dec 2026 23:57:06 +0100
-From: Gao Xiang <xiang@kernel.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
-Subject: Re: [PATCH] erofs: keep the current mount options on remount
-Message-ID: <axSWwg7k4zRkRgTT@MacBookPro.fritz.box>
-Mail-Followup-To: Yifan Feng <evanfengff@gmail.com>,
-	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
-References: <20261205023557.74104-1-evanfengff@gmail.com>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kM5sXf+D
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jhkQ06ldPzKqRH;
+	Sun, 06 Dec 2026 00:01:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796511705;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2dC0x1qlEVs7+haND4qOqvHSMWUXBzP/BeLoZaC/IaQ=;
+	b=kM5sXf+D3dCRUQEqUNorFahJnfvQZd+qSBltfFElrt9w3b9ss3+nwDRVzInTBH1+vTyQCO
+	D7JMpn2Q2bf3o1VnlgafzuVfnN7zKJNGDML7TY26HwmHmqTqRtxa+NU7JdfzUUFQklLPP0
+	h+SoT7ckP/nOqdYRH9NlX9ROq8zHJGchLjWKdE1AB2MzxJEBUNERK+Bgl37oGqEyWE9fV8
+	GbStuS8kjAXYIhRrMpP0uP7YtBScdl4bjmmYx6bEtI5FSIlraeef/58DlU24Xw3ZnSnAJn
+	p1zBQS9eoew7ofY045ee3ojb/Uxd1Ht1jY0R+wKSqJNa/EUTKNuc0LonnHMKIw==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,46 +59,70 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261205023557.74104-1-evanfengff@gmail.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 06 Dec 2026 00:01:38 +0100
+Message-Id: <DND68WYGTG91.3CLX14DX1QXDM@mailbox.org>
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>
+Subject: Re: [PATCH v3 7/9] rust: vfio: add PCI variant driver abstractions
+From: "Maurice" <mhi@mailbox.org>
+To: "Danilo Krummrich" <dakr@kernel.org>, "Simon Song" <xinmengs@nvidia.com>
+X-Mailer: aerc 0.22.0
+References: <20261119215046.2892839-1-xinmengs@nvidia.com>
+ <20261119215046.2892839-8-xinmengs@nvidia.com>
+ <DN4P1UAAVP8G.2TUW0Q8UEQVCG@kernel.org>
+In-Reply-To: <DN4P1UAAVP8G.2TUW0Q8UEQVCG@kernel.org>
+X-MBO-RS-META: bauqzmjwcbf6iw1mc66qngcezebk9z98
+X-MBO-RS-ID: ccb4cfdbd45a0e1a604
 
-On Fri, Dec 04, 2026 at 06:35:57PM -0800, Yifan Feng wrote:
-> erofs_init_fs_context() fills every new context with the default
-> options, and erofs_fc_reconfigure() installs them as they are.  So a
-> remount that does not repeat nouser_xattr, noacl, cache_strategy= and
-> the other options kept in struct erofs_mount_opts resets them, and the
-> user xattrs that nouser_xattr hid can be read again:
-> 
->   # mount -t erofs -o nouser_xattr,cache_strategy=disabled /dev/vda /mnt
->   # findmnt -no OPTIONS /mnt
->   ro,relatime,nouser_xattr,acl,cache_strategy=disabled
->   # mount -o remount,noatime /dev/vda /mnt
->   # findmnt -no OPTIONS /mnt
->   ro,noatime,user_xattr,acl,cache_strategy=readaround
-> 
-> mount(8) hides this when it is given the mount point only, because it
-> then passes the current options again.  Before the conversion to the
-> mount API a remount changed only the options that it named.
-> 
-> For a remount, start from the options in use.
-> 
-> Fixes: f57a3fe44995 ("erofs: convert to use the new mount fs_context api")
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+On Thu Nov 26, 2026 at 12:51 AM CET, Danilo Krummrich wrote:
+> On Thu Nov 19, 2026 at 10:50 PM CET, Simon Song wrote:
+>
+>> +
+>> +/// A VFIO PCI file position, encoding a region index and an offset wit=
+hin that region.
+>> +pub struct Position<'a> {
+>> +    raw: &'a mut i64,
+>
+> Shouldn't this be just file::Offset?
+>
+> I don't remember if file::Offset is still an alias of a primitive or a ne=
+w type.
+>
+> I remember I sent a patch to convert it to a new type in the past, but I =
+don't
+> remember if I ever followed up on it and if it was merged.
+>
+> If not, I should probably resend, or please also feel free to pick it up =
+if you
+> want. In any case, this can happen subsequently and doesn't need to be pa=
+rt of
+> this series.
 
-Reviewed-by: Gao Xiang <xiang@kernel.org>
+It was not merged, file::Offset is still an alias of loff_t in linux-next.
 
-There was a similar patch but I think your patch is better:
-https://lore.kernel.org/r/20261118112523.3824782-1-leeonion.muyu@gmail.com
+Danilo, Simon: if neither of you plans to resend it, I'd be happy to pick u=
+p
+your "rust: fs: add new type file::Offset" patch from last year [1].
 
-I will add a Reported-by credit like:
-Reported-by: Ping Li <leeonion.muyu@gmail.com>
+[1] https://lore.kernel.org/rust-for-linux/20251022143158.64475-2-dakr@kern=
+el.org/
 
-Btw, although it's not perfect as Sashiko's pointed out (racy remount,
-but I don't think anyone really cares), a follow-up patch maybe just
-introduce a new opt_mask field so that it can mask off unchanged bits
-in .reconfigure() when updating.
-
-Thanks,
-Gao Xiang
+Best,
+Maurice
