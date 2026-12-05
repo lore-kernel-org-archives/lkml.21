@@ -1,108 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452394;
-	b=ehxRUX8igeHrJjpctjNeYW2wtpfdd3aA9ql4p1LiVmqc0/1K80CII0GhhuTIC1rQXAMr
-	 9o1oaNW6Mpl2vtcjR2yX5/9Dllgp1QoM1YRO6hYNIodZMpJHZAeCGp8jE2jb+fFM53xcm
-	 uIBJE0Pq1MYPW4tTetoGXmq2gS0TyOHKqs7nqt32goQAHW11mdvclLP0ghOKz3Igvf5Zl
-	 0QgJkOi7axw7LZjw71xNDHeoW38omDDMGkwBG+a45KMwxp/VG+peBeR9I+e0tpUrzheCO
-	 Lw5yIvFb4lfJM+3LQetfdkcQUOQVCL4x1HjiNNH/QhA0u8mvT3BtL4lDw0P0OMp/deQ==
+	t=1796452400;
+	b=MQTkZDpH6IxPi9Huv3D7c+5JS+L1a6Tf8FO6OVC1YvH8YG32qYbxV6+/lwHtK27/cB4f
+	 TudkLV0JWOahiKpNApteMWo/nFOKBJBs6SYrDYoSf+Ui1T+g2MUThCIJECk57nbaspgkw
+	 uOv7XY50+qcbCciI63d/MNclTIcpSqCRlA7oM9NKdQavoplLEglu3It4F7K4vjqqvZ6na
+	 BFrxqNNRPSAHYeoKLNAFN50aeJ1ztrcN/yRQH7na4eSITtlKExyE5h93gwmyu/lH7OS6m
+	 tK5x/zuf8YsNRoHrOybBAvePkgcqZQrwv3v5998rCnGLOwqpod1lovfVTr3vaQFt7aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452400;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0zETCN+/cXF7KvXqMDeI/wMgwnCW5xb+k+ggk9TGe/E=;
-	b=ZByHlovC3hT+evI+/COsQDz8WqVA9Qd5FMhFiXwMvZw09LpyDMxQ7/AcX3fLmjP/UD3B
-	 DHfMGj+TEXFxLF9GWPXaMyvzZuc//RSqgsOjiY/nR1nEoQghA04C9whKbudqA4Zhx4DAn
-	 Xkx6trqzVrfKbtCeV1WwT/NyqJpgR610b1SuFIpa3vpkTRKG0NvFUjP4FBqPDwcAMnD5I
-	 pXGy+Qshl6rZrxkhDaGvg4olh/2FrHYdd5ixob79KjUT8sjtep5axIjNGu+Pupo20H+w1
-	 ERg4//ghglnUygHyUjxzRxK4YmDYdBcOm+D6Iw947+kLrv5ZU5gS8CuMYxY71mCvTSA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Em2vI0z0kiL86jzUU7H+HT1tPE6gEgVK4k28a7Fma8I=;
+	b=u8rIrUgMQU3tzVB/NZpmWv1YDTDOHC4Fu6dRpd0BsVGhE3Lym7LHwvZmu627DIRrgH6F
+	 HQfPkbVDb+T4lah6qqhQgC4eILdZScA/budy7PVHniLD+vrBagMlJZ+0zSn+9rjIWGZNY
+	 +fA/jq/pOHFT3TqMsP7ePrTSd2WsXkjW4tjsS90Aj2VBuFvNsfPDQ9zlT6Im1tXfv5/RR
+	 ozV5Pbzb4M2Zug2r/uV6+5y4OxdSMhC9oEVm7LKZb/5n5tybT+Q50eZr3rIuDr6pt40Is
+	 R6TzScx3i46qLeb0giLxf2ofAuE79NgubXOPUUr3IHiF2Xc0Zq6r252WTEcqkUafZvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nOjFQ1DF;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tJmCRd5o;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F69606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F69606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEC360A3806
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:33:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFEC360A3806
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nOjFQ1DF
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386ab9ab619so2758646eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:33:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tJmCRd5o
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386c336eab8so3475130eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:33:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452393; x=1797057193; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0zETCN+/cXF7KvXqMDeI/wMgwnCW5xb+k+ggk9TGe/E=;
-        b=nOjFQ1DFQxQA1j8COKpKBotRm8fHpRq0o1GK/h8/oqnSOpA9c3GS4Qf1/UFI/Tk3Ew
-         c9YhH1gYlGcDcsN/ttgaBaX1D4yrlxk37DZloVzcpnBo2+ZGmdDqCM9rwEJX4QsFARCH
-         3NQh8BJPJPPMwdsCYbEFIIDRvGxLoL+t7qwKcuM+jw6wMga+7+1nlw4OR2/DGvRsxp5+
-         fe+8SIQtn/pMrLwWdgX9M4kJDEgzgMkQQ3E9fC44S6Mrd1sRozllD4vMi0WDxZOfJ0Ea
-         Q0xMbuebEYeRYB8X/u8G6/HnDm3MboqXouO5zJGbIe0sEoGzPfmJbVuGfC048luxPMc/
-         4VKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452393; x=1797057193;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796452399; x=1797057199; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0zETCN+/cXF7KvXqMDeI/wMgwnCW5xb+k+ggk9TGe/E=;
-        b=up8Z2N3CoksAKJuQdY/hDjal4fZoI2iyCn34S6HEhfEvzQmbtHrZ5EJfgyQfXm5Pjy
-         dldMPrdZwExg1qVBdy6WYo3M66wsMGGKWhyysNqTZkSEtxAnOBTLTvjlLhZbXrG9/Imv
-         XmrUdwFAgSO0D7sH28d+h2s2DMGIxrSr2kZeJjnkJmKMXTLRONV+Ua+peaWHg0tQ463I
-         iPaImKUD5zVV4K3GoARzclrRoxeE7HPcAo8h0KnFc5kbAF7bYNyYL2y+v5v08keqvE3K
-         NC5/PdwYzJgZfjrLM3udbA5xZ16rgwmzlgA6SFE1aeG48vAZVS8NiByAox/CUuhEwp2S
-         YM5g==
-X-Forwarded-Encrypted: i=1; AL+hErEpduElZKLLZsBd+az5rgOVN/yUSj6jKKdjo4AGohWFeI0Q/hoHDZ1qW4lMtD2Lk2W3oum0cxd3rFGGvrw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1iXAlpeDEUPR4CfAA96/dWZmrt9PkKe4vyOCdsaRwYSByc4vO
-	4ncliYkbf7jDKgi5M6RXHHvhfj/mPaxVnaaAxL3i0hM8yJXzWgCNKdVF
-X-Gm-Gg: AZFdTZfH8L+uFmBZGEerf/P7f1SR1Zw92Cab2xeraNfaAb5ORZbQUJyvXBB3jFC16/W
-	kMCw+Eq5i42q97Hyj0UUr8oJ+hmdWVywkmj4OmwI6D1n803LWyNvnAGMcJHAoTgQP6RsZ2kLxPi
-	OCumRc8pn/oUUqWI2ntqve13evbxD9wca2NFcnz6V5pRgGWoOEUG7hPF3+v+HE+50cncsOUhU4Y
-	zMLRWvchBCIf1+v/XvELz4Y3TiK6PoXEWCCVZOgQ6iR4OKPCGy38Q1V6fURN9xS/j+DD+97gx/i
-	HWVojau6sgGBL1fFY3Wl4lYd9pSp+Oxf96Myoa9SRKeBdPPqtqBQt3+K3ASGL0gjqm8Wuxvm/rJ
-	dfX6m686xjXppKRkQxmiQU49qPQhAqU98HXcPKZg8v5Yv5FFtNeMTMSCUiX6DOBuh7yn1/Vrwo2
-	bI0eR5smhKMGpAYjVgyCHIea79N3TaUzoGRfCzxWQ0oCZGOhlvyXGjnmWzEmdO6tsBmTmNhJ4ji
-	h0GfvuUyxUB6F9YzcTOJnvaQiZjM8yZVg7Cw3evF3Tfe4nW4CtqfFqQYeY+asLl7EjnYJe4ONek
-	qJXu0xALJzawG0Pec6J41F85f1pBYnOhJ3gtBqTUxKCF2i7UIomQ9/kJTiKl5m1G694=
-X-Received: by 2002:a05:7300:ed85:b0:387:43ad:1d4c with SMTP id 5a478bee46e88-387520b0abbmr5398598eec.7.1796452393097;
-        Fri, 04 Dec 2026 22:33:13 -0800 (PST)
+        bh=Em2vI0z0kiL86jzUU7H+HT1tPE6gEgVK4k28a7Fma8I=;
+        b=tJmCRd5oIJUB+i5kVMDdFfMzHEqZEaQFeXt51T9hnOmEXCcuwdqaPDOfrXfu2zRc88
+         ajtQhTTHjUGWo8oKF98M3n0jL2fb+op4D1dVCEgo8GXBxnQr6dNIuL3ZwW/vHTxhot9u
+         RGGg1qmvc1ba2SK+r+dWCn/Dzjv/MagHXblbV1Dk9VMZa/BAWx6oF4rLgTeFW01CTLNq
+         lUJZ4lH0iqI0kjARR6YGz7GPJTVnwCbo/akT9F4B+q1HqnmODUnJZ5Vd5F7lG2vGaBCS
+         Ww6ZZTMj0F4jlbkYnK80LcCN/+VDFmcCzlqG/4TwFHrSlUG7q4O4JILuw3PfMMzs8st+
+         NJRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796452399; x=1797057199;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Em2vI0z0kiL86jzUU7H+HT1tPE6gEgVK4k28a7Fma8I=;
+        b=e32UJL6vF/aTRSsjUo49Ulf2I+uz8foZmNmss7fOMbkMK8KHzTkThAwg/IN1diTiem
+         CcG/xSUD3Fewyxs3EqOWmQ4af179t8fBK6K4iSWxBFfW1u8bb2u5pFrlv4NEKiEAsKon
+         Kn1VhgAow3gBC5DJGWkfSpGTB2l8AzdYPbhjGzBKrduKwptxNDXRjfwfiF8DBjW3+/Do
+         5W8IaHXKTX0LRAtVG84H9AJFZwAQwEa7YEdGvADAh3mkOxI8KOa+fEFrRR7k2WFeKUHT
+         lUmMvwTmwEwhc8E98EUMnvWbMjBB+LAEppFsDKop3ECNSswHWjVCKP+daaowaAeGrycH
+         AluA==
+X-Forwarded-Encrypted: i=1; AL+hErEaiMLSnGaVa7d8fyE2EyNETkfNQOmnnMJa0nGfeKvAtvzaHyfYsMUZeQltzj7lZmwxzwzQb1cFumrYnNI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUyKBSl0h06zjgBVk8vJHix5l+rHUeHibMg1VVG7JQ7s/xgWg4
+	tJLREJO+tUkeLlSOqFkt0qaWyKb6jt37I8ef23LduL9yIDSfH03NuXRm
+X-Gm-Gg: AZFdTZfDNBH2UbiMLZALE93LN1qbMNL4bPmdl/2IhwaY8Z4ie7Kf8RA48PbUdurpxdZ
+	iopK2nzPVtOjfyvCKaH+e98/MxuJC5y33OJSYgKs2FwxlTSRba63rO8uSTPdxHmx19h/ckHC0QR
+	z3cgwP1M4NH4MYuInLhMqOdVYPIjZnrS+VB7uRZnst4NpOzCWly106kIEfrjk3GuwYLw2eCSk9m
+	Dn+ND/IRNtyqWmbroFxFuQIJWrr+J7BtvqfiqyZJGKCFiCpPCqsL1ANfE/3AskjJ/esnFaDrp+S
+	Hpg3KJ5UdCgSsRU/DLRFHMnm6CUCJ55EtQ79nfc2241Qg4TDhWsCZ04sAim0M/lPfTAWEZPeMUF
+	rqUr1+ypBRX/fcqX1UMhu9cVa9diuV467pD8eW7AYuKCLEYuvOKRwwDZQQLRSM9cRqO0H0nTnfj
+	YNen9h6H2WPDHwZgtUdB/tdZR1mFD4FkJZp2VWuVndpbgeCWM4IRDelWoB0jkQ5B0DDjn+NttE3
+	XWq2/iqS5CQJ+1kBMDntezvgCW7kEa7Qip97CwK35r1KjJywwQ2H9CtvxSkmSdUjZSXjKTrMkHS
+	hxH+QhFQnsuWbAAD1oNEV+r55Jo2ln4r5k0JLagBeGk77ufclp6IfOXgpPjZtqivBStcErsVpPi
+	ncdGyvhe2tHpr
+X-Received: by 2002:a05:693c:65c8:b0:386:6c8e:b4f7 with SMTP id 5a478bee46e88-3875215c5bbmr3851853eec.12.1796452398681;
+        Fri, 04 Dec 2026 22:33:18 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm14612341eec.15.2026.12.04.22.33.12
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm14612341eec.15.2026.12.04.22.33.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:33:12 -0800 (PST)
+        Fri, 04 Dec 2026 22:33:18 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Nilesh Javali <njavali@marvell.com>,
-	Manish Rangankar <mrangankar@marvell.com>,
-	GR-ETH-Storage-Upstream@marvell.com,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Sathya Prakash <sathya.prakash@broadcom.com>,
-	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
-	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
-	Ranjan Kumar <ranjan.kumar@broadcom.com>,
-	Brian King <brking@us.ibm.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Satish Kharat <satishkh@cisco.com>,
+To: Satish Kharat <satishkh@cisco.com>,
 	Sesidhar Baddela <sebaddel@cisco.com>,
 	Karan Tilak Kumar <kartilak@cisco.com>,
-	GR-QLogic-Storage-Upstream@marvell.com
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	stable@vger.kernel.org,
 	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	MPT-FusionLinux.pdl@broadcom.com,
-	linux-arm-kernel@lists.infradead.org,
-	target-devel@vger.kernel.org
-Subject: [PATCH 0/9] scsi: fix missing locking and dump length checks in several drivers
-Date: Fri,  4 Dec 2026 22:32:20 -0800
-Message-Id: <20261205063229.2518424-1-praneethb2002@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 7/9] scsi: fnic: Hold fnic_lock for the oxid calls in the FIP timer work
+Date: Fri,  4 Dec 2026 22:32:27 -0800
+Message-Id: <20261205063229.2518424-8-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261205063229.2518424-1-praneethb2002@gmail.com>
+References: <20261205063229.2518424-1-praneethb2002@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,47 +106,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These 9 patches fix bugs that an LLM-based audit found. The audit checks
-code against the rules stated in kernel comments, such as "the caller
-must hold this lock" or "drop the reference when done". Each changelog
-explains the rule and the path that breaks it.
+fdls_alloc_oxid() and fdls_schedule_oxid_free() must be called with
+fnic->fnic_lock held. Both assert it with lockdep_assert_held(). The
+oxid bitmap and the oxid reclaim list they update are also changed by
+fdls_reclaim_oxid_handler() and by the frame receive path, which hold
+the lock.
 
-The patches are independent of each other, and each one can be applied
-on its own. They are against next-20261204 and also apply to mainline
-(007722b8211f), except patch 3, which needs linux-next.
+fnic_work_on_fip_timer() runs on fnic_fip_queue without the lock. On a
+FLOGI timeout it calls fdls_schedule_oxid_free(), and through
+fnic_fcoe_start_flogi() it calls fdls_alloc_oxid(). With lockdep
+enabled, both calls trigger the assertion. Without lockdep, the list_add
+can race with the list_del and kfree in the reclaim handler.
 
-None of them was runtime-tested. There is no reproducer, and I do not
-have the hardware. Each one builds without new warnings with W=1, and
-checkpatch.pl is clean. Details are below the --- of each patch.
+Take fnic_lock around the two calls. The rest of the timer work is left
+as it is: fnic_vlan_discovery_timeout() takes the lock itself, and the
+frame send does not need it.
 
-Tools: GLM-5.3 drafted the fixes and changelogs. Claude Opus 5.5 checked
-each one against the source and rewrote parts where needed. I reviewed
-every patch.
+This was found by an LLM-based audit that checks code against the rules
+stated in kernel comments.
 
-Praneeth Balasubramanian (9):
-  scsi: bnx2i: Hold the session back_lock around iscsi_itt_to_task()
-  scsi: mpt3sas: do not keep an enclosure pointer across a host reset
-  scsi: pmcraid: Take host_lock around scsi_report_bus_reset()
-  scsi: ipr: Skip dump entries whose length is not a 4 byte multiple
-  scsi: arm: Fix eh_abort race against the interrupt handler
-  scsi: csiostor: hold hw lock when issuing port stats mailbox command
-  scsi: fnic: Hold fnic_lock for the oxid calls in the FIP timer work
-  scsi: qla2xxx: Hold qp_lock when completing command in abort timeout
-  scsi: target: core: Fix PRgeneration race in REGISTER AND MOVE
+Fixes: 098585aa8aca ("scsi: fnic: Add and integrate support for FIP")
+Cc: stable@vger.kernel.org
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+---
 
- drivers/scsi/arm/fas216.c            | 11 ++++++--
- drivers/scsi/bnx2i/bnx2i_hwi.c       | 11 ++++----
- drivers/scsi/csiostor/csio_lnode.c   |  3 +++
- drivers/scsi/fnic/fip.c              |  7 +++++
- drivers/scsi/ipr.c                   |  3 ++-
- drivers/scsi/mpt3sas/mpt3sas_scsih.c | 38 +++++++++++++++++-----------
- drivers/scsi/pmcraid.c               | 13 +++++++++-
- drivers/scsi/qla2xxx/qla_init.c      |  6 +++--
- drivers/target/target_core_pr.c      |  9 +------
- 9 files changed, 66 insertions(+), 35 deletions(-)
+Notes:
+    This was found by an LLM-based audit, part of research at UCSB SecLab.
+    An LLM turned a kernel comment into a rule, and three LLM votes checked
+    the code against it. The fix and changelog were drafted with GLM-5.3,
+    then checked against the source and partly rewritten with Claude Opus
+    5.5. I reviewed the patch and take responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
+    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
+    reproducer. I do not have this hardware.
 
+ drivers/scsi/fnic/fip.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+diff --git a/drivers/scsi/fnic/fip.c b/drivers/scsi/fnic/fip.c
+index 8f44abfc01a5..e9d4fe9777ab 100644
+--- a/drivers/scsi/fnic/fip.c
++++ b/drivers/scsi/fnic/fip.c
+@@ -353,6 +353,7 @@ void fnic_fcoe_start_flogi(struct fnic *fnic)
+ 	u64 flogi_tov;
+ 	uint16_t oxid;
+ 	uint16_t frame_size = sizeof(struct fip_flogi);
++	unsigned long flags;
+ 
+ 	frame = fdls_alloc_frame(iport);
+ 	if (frame == NULL) {
+@@ -406,8 +407,10 @@ void fnic_fcoe_start_flogi(struct fnic *fnic)
+ 		memcpy(pflogi_req->eth.h_dest, iport->selected_fcf.fcf_mac,
+ 		       ETH_ALEN);
+ 
++	spin_lock_irqsave(&fnic->fnic_lock, flags);
+ 	oxid = fdls_alloc_oxid(iport, FNIC_FRAME_TYPE_FABRIC_FLOGI,
+ 		&iport->active_oxid_fabric_req);
++	spin_unlock_irqrestore(&fnic->fnic_lock, flags);
+ 	if (oxid == FNIC_UNASSIGNED_OXID) {
+ 		FNIC_FCS_DBG(KERN_INFO, fnic,
+ 		     "Failed to allocate OXID to send FIP FLOGI");
+@@ -752,7 +755,11 @@ void fnic_work_on_fip_timer(struct work_struct *work)
+ 			fnic_vlan_discovery_timeout(fnic);
+ 		}
+ 	} else if (iport->fip.state == FDLS_FIP_FLOGI_STARTED) {
++		unsigned long flags;
++
++		spin_lock_irqsave(&fnic->fnic_lock, flags);
+ 		fdls_schedule_oxid_free(iport, &iport->active_oxid_fabric_req);
++		spin_unlock_irqrestore(&fnic->fnic_lock, flags);
+ 		FNIC_FIP_DBG(KERN_INFO, fnic,
+ 			     "FLOGI timeout\n");
+ 		if (iport->fip.flogi_retry < fnic->config.flogi_retries)
 -- 
 2.25.1
 
