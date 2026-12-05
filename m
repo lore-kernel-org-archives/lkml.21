@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796501371;
-	b=ihNU1aibqRMGTp8DSu5YvydiVkCTUu/qL5rDjWC43abhFD74Hd90VPglWDwXCJxcSBe2
-	 nm95FYxtYrMbYwS8NzCrvfBZN00UxNSMi4jslJTak9+UO0Af1EiSi50wslX0oRpz5I2fv
-	 hm40/rUt1qeX/YBHKHbP7XEs0Ip/vkmhM5cxWgz+/kBw+LigsJOOSFy7wsWOWgOWxRLhd
-	 KbWdY+5vEjFICYU1WQgNXH0VK7LqQw0WsSkrpeBBmwDfPzoac/+cJGCSRistuAalR1DPZ
-	 W+RBxVjKFqcXNrHedMvJtfZ9w8FlTs4J/xlzQN994bK+0cLFjE59glBq+VWy8xgKIvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796501371;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796501582;
+	b=iqRSxdGFF7T49hHhCn1zpFKr7mT0qc/wuHYcIiI8ES0R3xXqydX3S8tW85blV3NoQN8f
+	 efJeDTQuT/W4/luBWN49N7r69K/0WQEHBqrgU/SbhoTZgiDXD6tyia3SS9Fhyt+20ryh2
+	 8DMZ3/pQAJA/k+GEpge6wBVcxKfCPMmKhueIHcT2S0Mq4TGD285Np8JzlGbX9IWZrYIOp
+	 yJsipmGNcLtem1m91NI1WN3NF1q1n6okkqa4yAjoQS0hkEqaY5zCi0V4sOtYCS+tQjcRC
+	 4EYYFeJ5cyaG2OPNDHYN7ic3tbCAGCzuMNnW1TaSwy9g5+4BTNE48Eg20bpWCz594FA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796501582;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=58rqVUTUEaN8+PO3BaDZj7vl5G/Pt6fW+CEp8L6kQ+k=;
-	b=rtZBTpHTKTvDRbmODqCLRK1/FGFO18fbR3p5V/SWqraa6oJiYD40/7H97wBbRbPzhSNH
-	 Jpakqb9QUJ3bAFFdirB+vKjNRshRAkBib71H4FWIMauIkkk4/4rd93xYiIeQC723mYvVE
-	 CGn02qtXzMOwEWwphVm8k1gtpJpKyfu8lLs15J3MCzSuH6sj37j8BIRSKo85AUznEiYut
-	 YebOaPcCe4bGpDXcJsjVS9ARByqmOz1ZoVNnUpayGp/qxXkeOpPHpSB5WjcstlBPaU1tp
-	 RFU3/HGeOjiDjAMhotYW9zFBzwsqHAqvKAxbnHM84FZVWyC+o+a9Wh0y3CpnWH/3UwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HT5hirmo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PJQJp5Cm5hCz6P39vjkqv+74xO2o+iUkzaPmm6ZDK6o=;
+	b=5Iq61gILWOEJxheWGHz5vd3Bp/7TLQLFEEqvq/3iAHBZKvLgTi3o/CGfxj0TB6BkKXph
+	 Rl9iLFWwN3BdiNviPu0NDk5NFjmjrxEfamLTn2trd7EyN0Q05DH7SJi8rSUkRO+SZpMsV
+	 vJOYgUKYzY29xfhj/+W0PAJb3uSjVmorPO3i/1GY2nX+44BfxfZU4eJhR0LkqDLQ3Wioo
+	 AqvbuPk4marjWf932a1Dbruag0tEk63Afb8X702tAkAXwd2sGgJThzGLn/I29lGavibte
+	 KHaGocr5AnJ0hG+tCgZGHfiuKgVKOB90NOiGqFuzEonXc/uEwB6HQUw1ro6J+tkqEIw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=gbniE0HK;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA5C606A332
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 20:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA5C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589A3606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 20:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 589A3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HT5hirmo
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so2518721a12.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 12:09:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796501369; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eTwOk/qU7Ogl+YY6aWAYAbYr7veZIL4YMEZp6Q9ZrRkCBrZq6WSc0EJjOgUapZ1xlU
-         ZS0GjanTsfrjFVugKzJarbm1JtF3BmXKPq8mu/W2dUbRWW7Xz0UljDiIctPPP5tNtkHT
-         S2CXFfI37mZERfQlVBMGivhZrAQsTkMe/RpDFWQ4ORZ+DJ7UmqmE2CPYgYiLeaHpoQO9
-         XNgbv9AjxqUdmSjx0zm46B4cQLXx8MwdgmHymkft1PTRmpOC5sVrGxrsxDt0eNWTRQFJ
-         5CiRHzQ5ZvLtxsnOC1aEE66zcYOBleEByUng9rDeVvzNPLBOUVtLpNT23oBUC359nzCx
-         +4hA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=58rqVUTUEaN8+PO3BaDZj7vl5G/Pt6fW+CEp8L6kQ+k=;
-        fh=8N723qiO9AGtGRMALrhz5nxWZlRWyUiSHrv6V9ls0QU=;
-        b=rwylU9qM4hwZF+SA2cQ5rXVF6HTLNMDNQLVuaSE5UK8EBYH+SvSwIfG85TjPH2phB/
-         gBCd6Hx+xN7/VWLkty6fdFQbyvcVYhCzIr83D5ECmHivpGX/fJsQap4jPQ6zOVgLlFIW
-         kowoj1+b5rM2w3Ff7xp1BH1mc4hp7e8yme+tUp+ihN6YbrrNOBLYh2RKBwNO9nLYiymo
-         R2rZyc7jrwHaCmvE0T1KUrbYhApP6Liu2MTO98Ah8NzC55YitFzUBujnZW8GMVypxE6E
-         ef9foIzqqBe0cYe80tPaslKzYDUIqVUeN10hkhQhnjtehhdIudriQsmj1QweBqoILQfN
-         5J2Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=gbniE0HK
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5e3f5d4b7so183743c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 12:13:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796501369; x=1797106169; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=58rqVUTUEaN8+PO3BaDZj7vl5G/Pt6fW+CEp8L6kQ+k=;
-        b=HT5hirmoMVKkIpObiiy2ubo/Sp83sWOgJicz05RShl2Z7q/uEkGpPDuWrotvyBtZMz
-         SAO5N7WP58ODLmIgfwPZpxYtlUN1TWlM+61W7dPHY6X1YWXwa9jafKmnspkZmSNW/r7y
-         vNJ5IAHlaAsJepcACmPuwNsJHPSOKkDBS4mbjHulWArEYmBpPxpdzSlxfA1vWlUk8cjI
-         3a1hM6yObi98AcMQeQkAAr21D6cM9HfMGUNcnziAKwgRmKJL0yh03WQ3YcUXA4h9RVIr
-         k35tUypMo3r+f8W6L4cd/G5fkgtROlBIfZqEEbDkcrtiWJmyvAqrpkgayiqf5dDQutmj
-         lRtw==
+        d=iiitd.ac.in; s=google; t=1796501580; x=1797106380; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PJQJp5Cm5hCz6P39vjkqv+74xO2o+iUkzaPmm6ZDK6o=;
+        b=gbniE0HKoHhw12+D2j0VHu3+RWgbnaZlQ5ENbN59VNtAlNHKTSnuK4n7KOPa3ydur+
+         W3cZg8HkJAFUDqgT0hEQkJE4nEK/KuyAxLt4Eeof/xSNj490j9fd7yjnPbC6k/QOa7gn
+         0MPsoonmAeMUgCTr6y1KSu8UWt1F0F38Fjdf4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796501369; x=1797106169;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=58rqVUTUEaN8+PO3BaDZj7vl5G/Pt6fW+CEp8L6kQ+k=;
-        b=LhhMaLUCsd4O6JQyeLLs5T0US4DWi4n6wsWXIxSiapo6UQf144cOu4VH0bVbiR7I0y
-         ZkUh/lTybuuRvHjXUE7yXXJjkHRdq9+x64ZiKgMa9QX6XfKpQcPsUmqLtMrlx4K0VZvM
-         VPsPL3f7Fa1xFvoutXVPk8MHhnegU2cUrnADSHXluK81CEA3xNEJWvbiDln0RQxllwpc
-         OwABFV/V7QaTEFqm5dsdkYIkqD1nn+6kRBxEkFWuCfdUhJJhtZ2aa409BJYj6jDL7V9C
-         Kc+i8+Mc/q2vb54G5VabuEHDXh9Ec8wJMBiO9FWSyFpAFW4cDGlW6cpZnGzak4X/FC7u
-         +37w==
-X-Forwarded-Encrypted: i=1; AL+hErGxJSWFCK2wRIQurbPNDJGRJbNfBu2cUFvuTqehaivJkUc58OO46xphNvLjCofWQeL6PydwDer+OL+c61w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBrfwHsiBN5oc7kY5/zMwuHfI9rWmxbxCOfdQPlLU9SQ21mx/j
-	CU9+4e6EVHxlDxBT4+nyHBIXBeTqnmexStEM5tTpJKxq+nrysu+Ui0Dc0kIh3nLhQy6b5pxQ3LX
-	ycspiytr+Y7WD+EXX3dMr/F0QDXvwm6U=
-X-Gm-Gg: AZFdTZdF71yxKODriElNFzfDllIDfWwU68SaCl+e/iTSJicRkDUf9KClAOlUOvSK9XY
-	z/LOtLSp+kPpO6pG8zKWgPfkmuTjXx9rk4Pbe5wl47BtW/b9STU5cpT42bfa6h2qzOw0ND4Bdpb
-	CD90btPa458uoQtYaeq6hLDN3qf3Efupp4u3Wo77IxM4viy5Hf1vR3RpzTvDf5UkPoMk1rnImEr
-	aDkJtCrf9OAjZGcfCNRzuepZJ1DVqvsU4x4tpFMfs1yCpkEDLuDYamXfm7PBu1znGOEIcXSWXHY
-	Wmfe7KSZ2n8drpEN4jkDfq3iDwLi/yeNtGJkctZEA/TiEi7TSK/u3m+aWDvoPY1lTmsPkeK9AkH
-	1BKodfVKCaIU4JKPEy0Vsn+wHf6iiusqpbzt+jNo3UgjRxZTgroG8w/64da6pT++ifR8l2Q==
-X-Received: by 2002:a05:6402:13c8:b0:6b7:6c8:70d5 with SMTP id
- 4fb4d7f45d1cf-6bcc0bf5855mr2969415a12.3.1796501368577; Sat, 05 Dec 2026
- 12:09:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796501580; x=1797106380;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PJQJp5Cm5hCz6P39vjkqv+74xO2o+iUkzaPmm6ZDK6o=;
+        b=yiRym6IaIkQl9qdORKNn9Ra92VJJS8haH5PL3KpZBSGXBu5ioar1QqKsrSMuDuDd0g
+         +d+SW3RGFkyTqnfHuBUkzHH/hLXjkC3f6DReT+CMQoEVBhZuV0/6gN9tHjTuJXIv6LwH
+         Wxkb/i62XWtC1wjmuoDVMruTdOZ39UdsTXbUR+WEpiTJ6xiv6fw8vmudN+gFfMFp7urq
+         5361eAAsltYIDUZtKvlSLtdct894rrKmo7Ms4IEzwahKhB9bxwDTuccV1fofaEumXlNO
+         Nuy+87nnPrE2fl8y4/x7cpCwSVAWUgV/rXMZ2YRHyrt1CZMuc2DtQ4/LDjDqIgTjbM2U
+         s9kg==
+X-Forwarded-Encrypted: i=1; AL+hErH/BtAOems8DdMqNvhGaAxofmMHtzuCSy6JIKwS1UGdi/vBYYwEb+0eGnMn1J5Qvqfo3nXRSWgk9HQsbro=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7sLSdjBrpxGoQz1trZg0FHxt15Di1pVkQT9qKbcKwmM65aDlh
+	p+4JjHN/4pvRCW31Na24rRskWSUuVWcFwJaNmwQxwavcasen1So84mWmZGkBdxXIQdc=
+X-Gm-Gg: AZFdTZdJ+yM1aUY1UvALV5uZQgKsopApDBmF2WTwzm5AKp/jpImGPOyXEND+TuC8TVn
+	JfPwq8FD2Oqf3m6cIaj4MrEm9b8OeJShJQTAaIqW/hhsJwYh5i18irrnSnKVH53f2fotfpjEf05
+	6qXxS/d72caZxbSjqUYHClaiwxlt+f7MU7xlyum3wg3NbuMS7YhJbOiKApXEvXxQz7N+TcVKS1W
+	DngvVhNbd/KNXmYLmna5GslpUmb+7LZwpH8eX2fhNmZimQ3VsiAY1mwgfxufb6OeAL7JUfWbjHC
+	oKn048nQ9kyROFn8WbCi7b7o0WMNwZDGZxeJYXccUnAdkxNKtJAKhcLweyrV2adeftaFtAyfKYq
+	XvQeY6nZK8lEFcNFdkyEyaRY0hY4ESDqUBE/v+cP6ZnkrRXyEWI0BxStJ1zliUBCIIft+KT9S2D
+	3xybbCVqNxz/fiobRa7EccOIFFuutGl0cclbJXAuIOcIsRmXrOEOTGZPDgB2NFRguryau6t5jDo
+	v7HYBtS+EThS7BrdavdgIeR1C3xYcYcCzXkOsPNx9Qm2vBIBy5aIrqWwqbGjZ0DQhDnvLHFglKH
+	CFC+ObBr8ZOfikifKMvbslrB3KB5cYjNw6+eLSJfXI3BPkEYOtrqhdn80gBmlR/d8GkwbOTK6sj
+	ya1frICWlxse2q4JrUQc+KXchSZGu8qvbObDgNyyEUPIK7JptxNHjQ3+kbXJqMXl1
+X-Received: by 2002:a05:701b:2610:b0:19d:233:989d with SMTP id a92af1059eb24-1b5d70fa9d4mr4966430c88.14.1796501580023;
+        Sat, 05 Dec 2026 12:13:00 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6451976sm17914575c88.10.2026.12.05.12.12.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 12:12:59 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	linux-cifs@vger.kernel.org
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	samba-technical@lists.samba.org,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [BUG] smb: client: slab-out-of-bounds write in CIFSSMBSetCIFSACL() on chmod
+Date: Sun,  6 Dec 2026 01:42:53 +0530
+Message-Id: <cifs-setcifsacl-overflow.20261205@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,271 +99,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-3-koray.fra@gmail.com>
-In-Reply-To: <20261205142411.164484-3-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 5 Dec 2026 21:09:16 +0100
-X-Gm-Features: Aa3M54onRNw4KwrbC67I1VpFXaSbEK4zei7NcfKHHJJ2XK_vZ22jrj-187ID4eE
-Message-ID: <CAOQ4uxgfm6kqvGvDAXx2KtV43gKMcMmyDudAcCDeW_eod9iQ=A@mail.gmail.com>
-Subject: Re: [PATCH v5 02/12] fs,overlayfs: rename FS_XFLAGS_MASK and shorten
- other internal macro names
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
-te:
->
-> Rename FS_XFLAGS_MASK to FSX_FSXATTR_MASK and make the internal xflags
-> collection macros' names shorter so the code that uses them can be
-> cleaner and more readable.
->
-> Add an explanatory comment for FS_COMMON_FL/FSX_COMMON, FSX_RDONLY_MASK
-> and FSX_FSXATTR_MASK, so it's clearer which xflags they include.
->
-> Also add FSX_EXTSIZE_MASK to avoid long lines caused only by OR'ing
-> FS_XFLAG_EXTSIZE and FS_XFLAG_EXTSZINHERIT.
->
-> Don't touch the names of the actual xflags macros as those are exposed
-> to userspace so they can't be easily changed.
->
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> ---
->
-> Sorry, dropped Reviewed-by: Amir Goldstein <amir73il@gmail.com> because
-> I added FSX_EXTSIZE_MASK.
-> (Wasn't sure if I could keep it or not)
+Hi,
 
-As long as you say what you change the re-review is easy so now
-may restore my RVB thanks.
+With the cifsacl (or modefromsid) mount option, chmod() reads the
+file's security descriptor from the server, builds a new one from it
+and sends that back.  On SMB1 the sending is CIFSSMBSetCIFSACL(), which
+copies the descriptor into the request buffer without comparing its
+length with the buffer:
 
-One comment though
+  fs/smb/client/cifssmb.c:3986 (CIFSSMBSetCIFSACL)
+      if (pntsd && acllen) {
+          memcpy((char *)pSMBr + data_offset, pntsd, acllen);
 
-fs,overlayfs: rename FS_XFLAGS_MASK...
+The buffer comes from cifs_buf_get() (smb_init(), cifssmb.c:3955) and
+is CIFSMaxBufSize + MAX_SMB2_HDR_SIZE bytes, 16588 by default;
+data_offset is 84, so it holds 16504 bytes of descriptor.  Nothing
+keeps the descriptor that small.  id_mode_to_cifs_acl() sizes it from
+the server's:
 
-lose the ",overlayfs" prefix please - it's out of context and
-a very robotic thing to do.
+  fs/smb/client/cifsacl.c:1841 (id_mode_to_cifs_acl)
+          else /* cifsacl */
+              nsecdesclen += secdesclen + 5 * sizeof(struct smb_ace);
 
-The commit message is NOT a list of changed subsystem
+and set_chmod_dacl() copies every ACE of the server's DACL that is not
+for the owner, the group, Everyone, Authenticated Users or the NFS mode
+SID, and adds up to five ACEs for the new mode between the explicit and
+the inherited ones (cifsacl.c:1286-1329).  So the descriptor that goes
+back is longer than the one that came in.  Here the server's
+descriptor is 16352 bytes - an owner and a group SID of 15
+sub-authorities and 213 ACCESS_ALLOWED ACEs of 76 bytes, each for a SID
+of its own - and chmod(file, 0640) adds an owner, a group and an
+Everyone ACE, 172 bytes:
 
-THIS is an fs: change. As such it can affect several filesystems
-it happens to affect only one (overlayfs)
+  BUG: KASAN: slab-out-of-bounds in CIFSSMBSetCIFSACL (fs/smb/client/cifssmb.c:3986)
+  Write of size 16524 at addr ffff888049550054 by task poc/9447
+   __asan_memcpy (mm/kasan/shadow.c:106)
+   CIFSSMBSetCIFSACL (fs/smb/client/cifssmb.c:3986)
+   set_cifs_acl (fs/smb/client/cifsacl.c:1723)
+   id_mode_to_cifs_acl (fs/smb/client/cifsacl.c:1903)
+   cifs_setattr (fs/smb/client/inode.c:3490 fs/smb/client/inode.c:3592)
+   notify_change (fs/attr.c:556)
+   chmod_common (fs/open.c:686)
+   do_fchmodat (fs/open.c:731)
+   __x64_sys_chmod (fs/open.c:755 fs/open.c:753 fs/open.c:753)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
 
-Thanks,
-Amir.
+  Allocated by task 9447:
+   ...
+   mempool_alloc_noprof (mm/mempool.c:572)
+   cifs_buf_get (fs/smb/client/misc.c:202)
+   smb_init (fs/smb/client/cifssmb.c:288 fs/smb/client/cifssmb.c:320)
+   CIFSSMBSetCIFSACL (fs/smb/client/cifssmb.c:3955)
+   set_cifs_acl (fs/smb/client/cifsacl.c:1723)
+   id_mode_to_cifs_acl (fs/smb/client/cifsacl.c:1903)
 
->
-> Thanks.
->
->  fs/file_attr.c           | 16 ++++++++--------
->  fs/overlayfs/copy_up.c   |  2 +-
->  fs/overlayfs/inode.c     |  2 +-
->  include/linux/fileattr.h | 34 +++++++++++++++++++++++-----------
->  4 files changed, 33 insertions(+), 21 deletions(-)
->
-> diff --git a/fs/file_attr.c b/fs/file_attr.c
-> index 0f2975c9b7bc..cc1621d3b710 100644
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
-> @@ -102,7 +102,7 @@ EXPORT_SYMBOL(vfs_fileattr_get);
->  static void fileattr_to_file_attr(const struct file_kattr *fa,
->                                   struct file_attr *fattr)
->  {
-> -       __u32 mask =3D FS_XFLAGS_MASK;
-> +       __u32 mask =3D FSX_FSXATTR_MASK;
->
->         memset(fattr, 0, sizeof(struct file_attr));
->         fattr->fa_xflags =3D fa->fsx_xflags & mask;
-> @@ -122,7 +122,7 @@ static void fileattr_to_file_attr(const struct file_k=
-attr *fa,
->  int copy_fsxattr_to_user(const struct file_kattr *fa, struct fsxattr __u=
-ser *ufa)
->  {
->         struct fsxattr xfa;
-> -       __u32 mask =3D FS_XFLAGS_MASK;
-> +       __u32 mask =3D FSX_FSXATTR_MASK;
->
->         memset(&xfa, 0, sizeof(xfa));
->         xfa.fsx_xflags =3D fa->fsx_xflags & mask;
-> @@ -141,12 +141,12 @@ EXPORT_SYMBOL(copy_fsxattr_to_user);
->  static int file_attr_to_fileattr(const struct file_attr *fattr,
->                                  struct file_kattr *fa)
->  {
-> -       __u64 mask =3D FS_XFLAGS_MASK;
-> +       __u64 mask =3D FSX_FSXATTR_MASK;
->
->         if (fattr->fa_xflags & ~mask)
->                 return -EINVAL;
->
-> -       fileattr_fill_xflags(fa, fattr->fa_xflags & ~FS_XFLAG_RDONLY_MASK=
-);
-> +       fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
->         fa->fsx_extsize =3D fattr->fa_extsize;
->         fa->fsx_projid =3D fattr->fa_projid;
->         fa->fsx_cowextsize =3D fattr->fa_cowextsize;
-> @@ -158,7 +158,7 @@ static int copy_fsxattr_from_user(struct file_kattr *=
-fa,
->                                   struct fsxattr __user *ufa)
->  {
->         struct fsxattr xfa;
-> -       __u32 mask =3D FS_XFLAGS_MASK;
-> +       __u32 mask =3D FSX_FSXATTR_MASK;
->
->         if (copy_from_user(&xfa, ufa, sizeof(xfa)))
->                 return -EFAULT;
-> @@ -166,7 +166,7 @@ static int copy_fsxattr_from_user(struct file_kattr *=
-fa,
->         if (xfa.fsx_xflags & ~mask)
->                 return -EOPNOTSUPP;
->
-> -       fileattr_fill_xflags(fa, xfa.fsx_xflags & ~FS_XFLAG_RDONLY_MASK);
-> +       fileattr_fill_xflags(fa, xfa.fsx_xflags & ~FSX_RDONLY_MASK);
->         fa->fsx_extsize =3D xfa.fsx_extsize;
->         fa->fsx_nextents =3D xfa.fsx_nextents;
->         fa->fsx_projid =3D xfa.fsx_projid;
-> @@ -247,7 +247,7 @@ static int fileattr_set_prepare(struct inode *inode,
->
->         /* Extent size hints of zero turn off the flags. */
->         if (fa->fsx_extsize =3D=3D 0)
-> -               fa->fsx_xflags &=3D ~(FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZIN=
-HERIT);
-> +               fa->fsx_xflags &=3D ~FSX_EXTSIZE_MASK;
->         if (fa->fsx_cowextsize =3D=3D 0)
->                 fa->fsx_xflags &=3D ~FS_XFLAG_COWEXTSIZE;
->
-> @@ -290,7 +290,7 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, s=
-truct dentry *dentry,
->
->         /* initialize missing bits from old_ma */
->         if (fa->flags_valid) {
-> -               fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FS_XFLAG_COMMON;
-> +               fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FSX_COMMON;
->                 fa->fsx_extsize =3D old_ma.fsx_extsize;
->                 fa->fsx_nextents =3D old_ma.fsx_nextents;
->                 fa->fsx_projid =3D old_ma.fsx_projid;
-> diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
-> index c147ad155b79..20f369863faf 100644
-> --- a/fs/overlayfs/copy_up.c
-> +++ b/fs/overlayfs/copy_up.c
-> @@ -220,7 +220,7 @@ static int ovl_copy_fileattr(struct inode *inode, con=
-st struct path *old,
->         newfa.flags &=3D ~OVL_COPY_FS_FLAGS_MASK;
->         newfa.flags |=3D (oldfa.flags & OVL_COPY_FS_FLAGS_MASK);
->
-> -       BUILD_BUG_ON(OVL_COPY_FSX_FLAGS_MASK & ~FS_XFLAG_COMMON);
-> +       BUILD_BUG_ON(OVL_COPY_FSX_FLAGS_MASK & ~FSX_COMMON);
->         newfa.fsx_xflags &=3D ~OVL_COPY_FSX_FLAGS_MASK;
->         newfa.fsx_xflags |=3D (oldfa.fsx_xflags & OVL_COPY_FSX_FLAGS_MASK=
-);
->
-> diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-> index f1c6df39d0ae..92df4f5c071e 100644
-> --- a/fs/overlayfs/inode.c
-> +++ b/fs/overlayfs/inode.c
-> @@ -709,7 +709,7 @@ int ovl_fileattr_set(const struct mnt_idmap *idmap,
->  static void ovl_fileattr_prot_flags(struct inode *inode, struct file_kat=
-tr *fa)
->  {
->         BUILD_BUG_ON(OVL_PROT_FS_FLAGS_MASK & ~FS_COMMON_FL);
-> -       BUILD_BUG_ON(OVL_PROT_FSX_FLAGS_MASK & ~FS_XFLAG_COMMON);
-> +       BUILD_BUG_ON(OVL_PROT_FSX_FLAGS_MASK & ~FSX_COMMON);
->
->         if (inode->i_flags & S_APPEND) {
->                 fa->flags |=3D FS_APPEND_FL;
-> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
-> index 09e32b84e02a..79371aa93a61 100644
-> --- a/include/linux/fileattr.h
-> +++ b/include/linux/fileattr.h
-> @@ -3,37 +3,49 @@
->  #ifndef _LINUX_FILEATTR_H
->  #define _LINUX_FILEATTR_H
->
-> -/* Flags shared betwen flags/xflags */
-> +/*
-> + * FS_COMMON_FL/FSX_COMMON are preserved through an RMW cycle via either=
- UAPI
-> + * flavor. They must NOT include flags that are read-write via one API f=
-lavor
-> + * and read-only in another (e.g. CASEFOLD).
-> + */
->  #define FS_COMMON_FL \
->         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
->          FS_NODUMP_FL | FS_NOATIME_FL | FS_DAX_FL | \
->          FS_PROJINHERIT_FL | FS_VERITY_FL)
->
-> -#define FS_XFLAG_COMMON \
-> +#define FSX_COMMON \
->         (FS_XFLAG_SYNC | FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
->          FS_XFLAG_NODUMP | FS_XFLAG_NOATIME | FS_XFLAG_DAX | \
->          FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY)
->
-> -/* Read-only inode flags */
-> -#define FS_XFLAG_RDONLY_MASK \
-> +/*
-> + * Read-only xflags via FS_IOC_FS[GS]ETXATTR and file_[gs]etattr().
-> + * The respective flags may still be read-write via FS_IOC_SETFLAGS.
-> + */
-> +#define FSX_RDONLY_MASK \
->         (FS_XFLAG_PREALLOC | FS_XFLAG_HASATTR | FS_XFLAG_VERITY | \
->          FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING)
->
->  /* Flags to indicate valid value of fsx_ fields */
-> -#define FS_XFLAG_VALUES_MASK \
-> +#define FSX_VALUES_MASK \
->         (FS_XFLAG_EXTSIZE | FS_XFLAG_COWEXTSIZE)
->
->  /* Flags for directories */
-> -#define FS_XFLAG_DIRONLY_MASK \
-> +#define FSX_DIRONLY_MASK \
->         (FS_XFLAG_RTINHERIT | FS_XFLAG_NOSYMLINKS | FS_XFLAG_EXTSZINHERIT=
-)
->
->  /* Misc settable flags */
-> -#define FS_XFLAG_MISC_MASK \
-> +#define FSX_MISC_MASK \
->         (FS_XFLAG_REALTIME | FS_XFLAG_NODEFRAG | FS_XFLAG_FILESTREAM)
->
-> -#define FS_XFLAGS_MASK \
-> -       (FS_XFLAG_COMMON | FS_XFLAG_RDONLY_MASK | FS_XFLAG_VALUES_MASK | =
-\
-> -        FS_XFLAG_DIRONLY_MASK | FS_XFLAG_MISC_MASK)
-> +/* Flags for fa/fsx_extsize value fields */
-> +#define FSX_EXTSIZE_MASK \
-> +       (FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZINHERIT)
-> +
-> +/* Flags supported by FS_IOC_FS[GS]ETXATTR and file_[gs]etattr() */
-> +#define FSX_FSXATTR_MASK \
-> +       (FSX_COMMON | FSX_RDONLY_MASK | FSX_VALUES_MASK | \
-> +        FSX_DIRONLY_MASK | FSX_MISC_MASK)
->
->  /*
->   * Merged interface for miscellaneous file attributes.  'flags' originat=
-es from
-> @@ -69,7 +81,7 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fla=
-gs);
->  static inline bool fileattr_has_fsx(const struct file_kattr *fa)
->  {
->         return fa->fsx_valid &&
-> -               ((fa->fsx_xflags & ~FS_XFLAG_COMMON) || fa->fsx_extsize !=
-=3D 0 ||
-> +               ((fa->fsx_xflags & ~FSX_COMMON) || fa->fsx_extsize !=3D 0=
- ||
->                  fa->fsx_projid !=3D 0 || fa->fsx_cowextsize !=3D 0);
->  }
->
-> --
-> 2.56.1.dirty
->
+  The buggy address belongs to the object at ffff888049550000
+   which belongs to the cache cifs_request of size 16588
+  The buggy address is located 84 bytes inside of
+   allocated 16588-byte region [ffff888049550000, ffff8880495540cc)
+
+That copy ends 20 bytes past the object.  chmod(file, 0007) makes
+populate_new_aces() add a DENY ACE for the owner and one for the group
+as well, five in all: a 16676-byte copy, ending 172 bytes past it.
+
+The request is never sent.  SendReceive() refuses one longer than
+CIFSMaxBufSize + MAX_CIFS_HDR_SIZE bytes (smb1transport.c:251):
+
+  CIFS: VFS: \\127.0.0.1 Invalid length, greater than maximum frame, 16608
+
+and chmod() fails with EIO - but that check comes after the copy.
+
+How it is reached.  The reproducer runs a minimal SMB1 server on
+loopback (NT LM 0.12 with extended security; NTLMSSP accepted
+unchecked) whose files all have the descriptor above, mounts it with
+vers=1.0,cifsacl and calls chmod() on a file.  With 10 ACEs instead of
+213 (a 924-byte descriptor) the same chmod(0640) works: the server
+receives a 1096-byte descriptor, chmod() returns 0, no report.
+
+The other way into CIFSSMBSetCIFSACL(), setxattr of system.cifs_acl and
+the related names, is bounded: cifs_xattr_set() refuses a value larger
+than CIFSMaxBufSize (xattr.c:127), which fits.  chown() on such a mount
+also builds its descriptor from the server's DACL in
+id_mode_to_cifs_acl(); we did not try it.
+
+Impact - who can trigger it:
+
+  - The length comes from the server, as the size of the descriptor it
+    returns for the file.  Nothing in ours is malformed: it is a
+    self-relative descriptor with an owner, a group and a DACL, the
+    client parses it and maps it to a mode without complaint, and the
+    213 ACEs are ordinary ones.  So it takes a malicious server, or a
+    file whose ACL has enough ACEs that the descriptor nearly fills a
+    response; we have not tried a Windows or Samba server and do
+    not know how such a server answers for an ACL that size.
+
+  - On the client it takes chmod(2) of that file on an SMB1 mount with
+    cifsacl or modefromsid.  The mount needs CAP_SYS_ADMIN in the
+    initial user namespace and vers=1.0 (SMB1 is only negotiated when
+    asked for, and needs CONFIG_CIFS_ALLOW_INSECURE_LEGACY).  chmod(2)
+    needs the caller to own the file as the client sees it: with
+    cifsacl the uid comes from the owner SID, or is the mount's uid=
+    when the SID does not map, as ours did not.  We ran as root.
+
+  - What the write does.  KASAN reports the copy and skips it
+    (__asan_memcpy() returns without copying), so our runs show its
+    size and place, not its effect.  Without KASAN the copy is done and
+    the request then refused: the end of the descriptor the client
+    built is written past the 16588-byte object, 20 bytes in the first
+    run above and 172 with chmod 0007.  The server's descriptor has to
+    arrive in one response of at most CIFSMaxBufSize + MAX_CIFS_HDR_SIZE
+    bytes (connect.c:1200) and chmod adds at most five ACEs, so from the
+    code the overrun is at most a few hundred bytes.
+    In our runs the bytes written past the end are the new ACEs, made
+    from the server's owner and group SIDs and the mode;
+    set_chmod_dacl() puts the server's inherited ACEs after the new ones
+    (cifsacl.c:1290-1298), so a server that sends inherited ACEs chooses
+    those bytes - their type, flags, mask and SID.  We did not run that,
+    and did not establish what lies past a cifs_request object on a
+    production kernel, which depends on the slab layout and so on
+    CIFSMaxBufSize.
+
+Seen on 7.4.0-rc5, where the fuzzer's server sent the same 16352-byte
+descriptor and the same write was reported at the same lines (twice),
+and REPRODUCED ON ksmbd-for-next (d70570cf8003, 2026-12-04), whose
+fs/smb/client is identical to mainline (c3500c5ef648, 2026-12-04), with
+KASAN: chmod 0640 gave the report above in 3 of 3 boots (and the
+hunt's own program in 1 of 1), chmod 0007 the 16676-byte write in 1 of
+1, and the 924-byte control none.  CIFSSMBSetCIFSACL(),
+id_mode_to_cifs_acl() and set_chmod_dacl() are the same in cifs-next
+(9b62aa64ed00, 2026-12-03).
+
+The copy has been unbounded since CIFSSMBSetCIFSACL() was added in
+97837582bc1e ("[CIFS] Allow setting mode via cifs acl"), v2.6.25, but
+until v5.12 chmod sent back a descriptor of the length it had received.
+f5065508897a ("cifs: Retain old ACEs when converting between mode bits
+and ACL."), v5.12, made it keep the server's ACEs and add new ones.
+0ee150794c75 and a377a3645c7d have since fixed the size of the buffer
+that descriptor is built in, not of the request it is copied to.
+
+A patch follows in reply to this mail.  It refuses, with -E2BIG and
+before the copy, a descriptor that would make the request longer than
+SendReceive() sends, which also keeps the copy inside the buffer; that
+is CIFSMaxBufSize bytes of descriptor.  CIFSSMBSetPosixACL() refuses a
+POSIX ACL that does not fit the same way (cifssmb.c:3610-3614).  A
+request that size could never be sent, so nothing that works now is
+refused.  On ksmbd-for-next, same config and image, the patch the only
+change between the two builds:
+
+  without the patch   the reports above; chmod() fails with EIO
+  with the patch      no report in 4 boots (chmod 0640 3 times, 0007
+                      once); no SET_SECURITY_DESC is sent and chmod()
+                      fails with E2BIG
+  both                the 924-byte control: the server receives the
+                      1096-byte descriptor and chmod() returns 0
+
+The SMB2 side has the same problem in SMB2_set_info_init(), which
+set_smb2_acl() uses to send the same descriptor; we report that, with
+a large EA that reaches the same copy, in a separate mail ("[BUG] smb:
+client: slab-out-of-bounds write in SMB2_set_info_init()"), with its own
+patch.
+
+This was found by AI-driven fuzzing built on top of syzkaller; its
+analysis was then checked by hand against the code and every claim
+above was reproduced.  The reproducer is fuzzer-generated, runs a
+minimal SMB1 server and the mount in one program over loopback, and we
+are happy to send it on request.
+
+Kapil Vaswani
+Piyus Kedia
