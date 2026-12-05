@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796446158;
-	b=pDYhx9xoSdWDubkPKRTq5RVBf8Gq2Mk96s7ZtXa0687LVILa5nZf4E2+xIW2+ThvLjlq
-	 f7Jt5ZYF2VQAtiMDVBf5v0C5Lm2VAnbuQBz8TYw3iGMsP6kT7o3KEVYxt640XTVqoM0No
-	 gi0/hahVT1sHr5h4rWmIyDVXL10Paa9WbsWJDsqAMKXTioODiG5WWnTLjOqfV0FXtY+DS
-	 1RY4vwH8DFKN3kjezjqJbyug0TB62zDDim0rTR5LhErQXE2eUemnyb1WjTEj2nPwqe2QP
-	 svv0h8U/8oNaTkVYe+cP64typtG6+JF0EIMca0D38SUBIAxJRdaoLhrjTudQf1OMbkA==
+	t=1796446218;
+	b=or8YOUmNe2626Q+4xm3aY1Vd+z4QmrLy/U2HFCUjRrMj29x8qmQvtITmZiI2wiw0Cl+Z
+	 M7MdZqA8QBvzOvTRs2m9bJmyzQXeyLextNtM6WVvjhB+sx8uuWA4KSJqfQQoM3HZdq1hU
+	 eCRazwCigJoalJ7hHm/Iq/oyAOPN7BIrVi2slS5zbh1huJUuGge7vRX9U5qOXayrp0pfg
+	 UTVFdRWvmKoszkvlB6fMLEAaWHvzwsCRg4yv1q0SzVk86u9IjJcKFymGbANnietuePTmM
+	 kxvwviQv3QC56y7EQRaIKMZt8p+lFLeazHtsszfBO7ROFZvZMcFnbSyGog7a6lwsDuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796446158;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=QNmrUx59pBpjxP7NbwQf9+jMFuyxMIUVxT2a+1/SXOU=;
-	b=nRAq4bPAIBu7sr27irHiP/gJRkyQ28ZDNgaTizUojxArBgWFCLluse4KwkOeReWLvRrK
-	 x2TP0rghxSFnvzgosZgEPm7XaC+7r2ikLOJM25pxjKY2ttiu19ix+EqTfPwJuC6IKgXbj
-	 9XgNE9cw3Veczrdh5uVczsnDRmDcm+ht+/VC6XeSNYeXxuC5TKA4/6lgwsfEFu3vMX2Eq
-	 dy46xnCiAbIrvvv3fDnhtRqb3Ay/bsHZvWxcw9+D3AcEXOdDJc52BrX62kDT5EN13LcTm
-	 FpXc0fVdhYM0lqwiM5bnLmZdenkMuL2KDk6KN1j3DgYA+zrPkyQ7kz1RWAOM10pnM7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796446218;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=Y5g3AAM28DSYWuzT594qNNCMuY1DZj5WD3M6F2PIFYI=;
+	b=IRBa8oUKHtGd1POKnGUBMPZDZzlUBHuGG4ApH4D8KfZhBRGXJhhFfghyHQT3f6PjGY83
+	 8UiDfQG90JwgyLSLNA3zV9gRb6Miwtq2xbI6ugi2ywx39cDU+bITmxx6knT5VRTN6qdJK
+	 I6ZC+gm/ANF5NwMepVN77vUZUYn5HaMYTrINjBfSjWNIvkLUuwfs+csSmgR7ah2i0b5om
+	 sMkehlQTuFtLSte1kqU/VOkm7VKjvRE9p6nxT0RxUHg/JorI+s9DmEeLhjRkns6eeuERl
+	 HT21ikuZXa1KGNRgTjNP9oDOmMhL1s+6ubwp9a9KznlWKcBuOUrqGRqJeVTD3v+VR0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9exh3NY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2IBffHJ;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFF7606A32D;
-	Sat,  5 Dec 2026 04:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6431606A334
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 04:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6431606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9exh3NY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 977991F00936;
-	Sat,  5 Dec 2026 04:49:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796446158;
-	bh=QNmrUx59pBpjxP7NbwQf9+jMFuyxMIUVxT2a+1/SXOU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=K9exh3NY18U2/2UUbp5vfEiSAcOYMT49SfJ5lzUIgxTTVwTUiKqgq1fiD7bqRwhdY
-	 u8AvMSOh2wa+xAJND/jvIFDMH1NOq4q3F1Vtfn52WEnG/q1muxrNxW6jfCNg2yUiTc
-	 pQ2ZyQ1rXqJrh2N7CdedmNrOi+WeSJBkKvg67bpBUwZPKwnl2bmkv+YCUc7pUFllXQ
-	 s4kTM6XkHJm3qrN1zMEEH8QJTV/tkI3O+zF+8FKm1xA2mGZ6HKV8NOk0RqfAs/Xk1H
-	 Lh5s4SqY++pUulg9CQlH/CRYnq9ruS4toKwLnr7yb5DxF73arOPXfxABHls+5U9Kat
-	 a/XxKDqYbrHhQ==
-Subject:
- Re: [PATCH net-next v5 2/3] net: mdio: Add Cortina CS7542 bus controller
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 05 Dec 2026 04:49:17 +0000
-Message-ID: <179644615714.3146.7992850630581806957@kernel.org>
-In-Reply-To: <20261204-b4-cs7542-mdio-v5-2-c9b9b51bf58d@gmail.com>
-References: <20261204-b4-cs7542-mdio-v5-2-c9b9b51bf58d@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2IBffHJ
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce13249fff8so165313a12.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 20:50:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796446217; x=1797051017; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Y5g3AAM28DSYWuzT594qNNCMuY1DZj5WD3M6F2PIFYI=;
+        b=C2IBffHJzM1KlyQo7RNN2rlygzVP4bi0/HsOM4tdFuztpBszsk27ruXMP2YwNKqS3B
+         3pCoIoD0amGSbi7Y+ShcvM1a5RruCLHvH93Aq8WAZzjzAIC5q7eLC1BtaPdjQ8nC1Syi
+         Md0Tad2z5b7J02LQjVd/oteYaCzk6Wp16LXE6A/Z6wvE75L43NOt0SA3s3PBF68ClIr+
+         /KQ4N47CiyTrFh4dgvVDrUc4a5Gj3uMe6gv/+8SydLXicG/CfMIQ57GZnjh4oRTB2aN0
+         F77+CbRzi5MkhmRysOig54f8xoqjgFw6mkD3RrI4Y6Qrk6C6yvI9tg/HRqKkXOCHMpth
+         wKXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796446217; x=1797051017;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y5g3AAM28DSYWuzT594qNNCMuY1DZj5WD3M6F2PIFYI=;
+        b=UxUQbf1JhYH3neG9kcqtxGEma3f04mE1ed/JZ9caEVsxJrG+vU3P83MBhwcpVlG77D
+         0DHV8vtvTZ3h05V99NPJMQCNvm1X2dIt8tyQ+TXiXbABpxpcOaYqcZOS18XLw3jLTiqO
+         F6pkPV6w6jvwXHsEl7e0mKP5MSOPmbqMaXs4UXxe8bclCfOOdT3D4Cyd15WfVihN+7aW
+         pqFT16+4wpBj5WNEZ8CweHctx0m+1LvrAeB6cKmZ36MP+r/M5racS4XjcpUJdS5LP3oH
+         68QGCkzCUCjuUwugFGf9y0ZQaBphSUx6ayFgFAw/SkCaJrU5OoOAKJGcY20Yy82THQE+
+         p41Q==
+X-Forwarded-Encrypted: i=1; AL+hErFiIjb/VQivio7T+AXPoF150RjrZr3TsQ43M7Zy5xosreOKWJcFClHUNKvXRT2gyhFcSStBz3ldOGMsehA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z96CzX+kFgDna/8MOPhM9mT7bml0cuX31U8a4S9sDHcih4Jlevz
+	u+CHMcErrVRzUUBKP+DC9jGpsj+dPg6M3AmET33ous9+erPL1qbcX5VS
+X-Gm-Gg: AZFdTZen5Js9sVFqwJhArvugMvu4/qsTwVN8Yq3cQyflp8IIogEw30/7ANNdy0LLa6S
+	mMX7ExHbFuckPDXkGOvOL3FIldmj1zE8Q3Nt4ruAs0uvZbw5uGa1HLWGgGpMjJB9sJGnM+F+yNx
+	pMrpxZ9nOPn0vPIOIveu86t7JAlNeaAc+Jd86kSeSITZaL/8Pq5aMY/InCC/gzKHQczbMAZoR6g
+	YZSa+G0T5OoI4Oq/pRgrTEZgSnA2x3RPHPUn0PKk9IYpgHA2H8zjJvFV99RGQZnRqLjFIe4HydK
+	gO0qczXVPxxYZfqgvk2sHZxbD0hkKGAKTQXnrJr4ppCTphUia01K6YFdKtdSIo94KksvsKbeYnb
+	UhlPUd7upRspPsnaZAIaAL6OqE3VieoV8RsQj5tVNMEN/7WGJbDX4JqsXBxvuh3tkhN5VyjROcN
+	tfG7nJVi7ZDF8rr7zvzFqgvi5B0nI8LfbcaZIQqWklyj2Qa8u1U9zwWk/h9eAw2eZ9vdhWW+SF+
+	yh2Sml0s3SoveY9tnSd6+SIx+C4iqh3mK9jFwG/nisueWtNeERpp2EoSxpGi2ZdZjM+xlIZx1+e
+	6Kh3Iot59DfdD3H4TVvfg+KayU3N9mTocxwc77zUyzB6ttBxmnEuXm0mKW7FBTnbBWbrynOLK6V
+	ipaxPYIrQfJv7xCvv4YVvdnQnkv5Wd8wH8WI=
+X-Received: by 2002:a05:6a21:3b8c:b0:3e2:8c23:4d6d with SMTP id adf61e73a8af0-413f92b11d1mr5867166637.15.1796446216845;
+        Fri, 04 Dec 2026 20:50:16 -0800 (PST)
+Received: from localhost ([153.61.198.250])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123592ab3sm2418238a12.13.2026.12.04.20.50.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 20:50:16 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 05 Dec 2026 04:50:16 +0000
+Message-Id: <DNCJ1ALU938X.S910Q29MLVW4@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Jiri Olsa" <olsajiri@gmail.com>
+Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Masami Hiramatsu" <mhiramat@kernel.org>,
+ <bpf@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <x86@kernel.org>, "Song Liu"
+ <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Quentin
+ Monnet" <qmo@kernel.org>, "Alan Maguire" <almagui@kernel.org>
+Subject: Re: [PATCH RFC bpf-next 00/31] bpf: Attach kprobe multi link to
+ inlined functions
+In-Reply-To: <axF6w9jOkUL2IJD8@krava>
+References: <20261202123035.10335-1-jolsa@kernel.org> <DNAQ3Q8ARTHT.OWF2VDJ3X7T8@gmail.com> <axF6w9jOkUL2IJD8@krava>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,198 +106,34 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Thu, Dec 03, 2026 at 06:20 AM Jiri Olsa <olsajiri@gmail.com> wrote:
+> I think we need the skip flag. kprobes refuse some of the inlined
+> sites (jump label, static call, bug table, NOKPROBE_SYMBOL, noinstr)
+> and finding those in user space would need vmlinux and a copy of
+> the kprobe checks, which seems too much
+>
+> I changed the bench test to print out the stats:
+>
+>   inlined instances             20695
+>   attached                      19947
+>   skipped, notrace function       563
+>   skipped, refused by kprobes     185
+>
+> it's the worst case, normal attach with just a few functions would
+> hit much less, but it's still inconvenient, because user space has
+> to retry the attach for each address the log names
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 0
+I feel all or none is a better default, but flag makes sense.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+>> Two functions inlined at one address share one cookie.
+>
+> I think we can still allow same addresses having their own cookie,
+> if we keep the cookie in the kprobe struct and pass it through the
+> run context instead of looking it up by the address
+>
+> it's probably needed for the arg specs too, two inline functions
+> on the same address would otherwise end up with the same spec
 
-- [Medium] cs75xx_mdio_probe() (drivers/net/mdio/mdio-cs75xx.c:96-98)
-  keeps whatever MDC prescaler is in PER_MDIO_CFG[31:16] and never…
-- [Medium] When cs75xx_mdio_wait() (drivers/net/mdio/mdio-cs75xx.c:31-41)
-  times out, it returns -ETIMEDOUT and leaves the hardware alone.
-- [Medium] net: mdio: cs75xx_mdio_wait() uses 1 us sleep in
-  readl_poll_timeout()
-
---
-
-net: mdio: Add Cortina CS7542 bus controller
-
-This adds a platform driver for the Cortina CS7542 MDIO controller that
-supports Clause 22 reads and writes. Probe enables the APB clock and
-switches the controller to manual mode, keeping the firmware-configured
-MDC prescaler. Bus allocation and registration use managed helpers.
-
-> diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
-> new file mode 100644
-> index 0000000000000..0405723eb7932
-> --- /dev/null
-> +++ b/drivers/net/mdio/mdio-cs75xx.c
-
-[ ... ]
-
-> +static int cs75xx_mdio_wait(struct cs75xx_mdio *priv)
-> +{
-> +	u32 val;
-> +	int ret;
-> +
-> +	ret = readl_poll_timeout(priv->base + PER_MDIO_CTRL, val,
-> +				 val & MDIO_CTRL_DONE, 1, CS75XX_MDIO_TIMEOUT_US);
-> +	if (!ret)
-> +		writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-> +	return ret;
-> +}
-> +
-> +static int cs75xx_mdio_read(struct mii_bus *bus, int phy, int reg)
-> +{
-> +	struct cs75xx_mdio *priv = bus->priv;
-> +	int ret;
-> +
-> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-> +	writel(MDIO_ADDR_READ | FIELD_PREP(MDIO_ADDR_REG, reg) |
-> +	       FIELD_PREP(MDIO_ADDR_PHY, phy), priv->base + PER_MDIO_ADDR);
-> +	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
-> +	ret = cs75xx_mdio_wait(priv);
-> +	if (ret)
-> +		return ret;
-> +	return readl(priv->base + PER_MDIO_RDDATA) & 0xffff;
-> +}
-
-[Severity: Medium]
-cs75xx_mdio_wait() passes a sleep_us of 1 to readl_poll_timeout().
-In poll_timeout_us() a non-zero sleep turns into
-usleep_range((sleep_us >> 2) + 1, sleep_us), which here becomes
-usleep_range(1, 1).
-
-With min == max, usleep_range_state() computes a delta of 0. Every
-poll iteration therefore arms an exact-deadline 1 us hrtimer with no
-slack for coalescing, and then schedules out.
-
-The first poll right after MDIO_CTRL_START will always see
-MDIO_CTRL_DONE clear. The binding keeps the preamble, so a Clause 22
-frame is 64 MDC cycles. That is at least 25.6 us at 2.5 MHz, and
-longer with a slower firmware prescaler.
-
-As a result, every cs75xx_mdio_read() and cs75xx_mdio_write() goes
-through a run of back-to-back 1 us sleeps. Each one costs a clockevent
-reprogram, a timer interrupt and a wakeup. On a timeout that could be
-up to roughly 10,000 of them within CS75XX_MDIO_TIMEOUT_US.
-
-This matters because the path runs on every PHY access. That includes
-probe-time bus scanning and the once-a-second phy_state_machine()
-polling for each PHY on the bus.
-
-The comment above fsleep() in include/linux/delay.h notes that
-hrtimer-based sleeps are not worth it at or below about 10 us. Most
-drivers under drivers/net/mdio/ poll with an interval of 10 us or
-more.
-
-Would a sleep of 10 to 20 us work for this controller, given the
-expected frame time at the inherited MDC rate? Or is there a reason
-the 1 us interval is needed here?
-
-[Severity: Medium]
-What happens to the in-flight transaction when cs75xx_mdio_wait() times
-out? It returns -ETIMEDOUT but does not abort the transfer, wait for it to
-finish, or reset the engine. The controller may still be shifting the
-frame out.
-
-The next cs75xx_mdio_read() or cs75xx_mdio_write() does not check that the
-controller is idle first. It clears DONE, rewrites PER_MDIO_ADDR (and
-PER_MDIO_WRDATA for writes), then sets START. If the earlier transaction
-finishes after that DONE clear:
-
-  cs75xx_mdio_read(bus, phyA, regA)
-    cs75xx_mdio_wait() -> -ETIMEDOUT, transfer still running
-
-  cs75xx_mdio_read(bus, phyB, regB)
-    writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-    writel(... phyB/regB ..., priv->base + PER_MDIO_ADDR);
-    writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
-                          <- phyA/regA transfer finishes, DONE set again
-    cs75xx_mdio_wait() -> returns 0 immediately
-    readl(priv->base + PER_MDIO_RDDATA) -> phyA/regA data
-
-Could phylib then get the RDDATA from the earlier transaction as a valid
-value for phyB/regB? In the same way, cs75xx_mdio_write() could return 0
-for a write that never went out. Rewriting ADDR/WRDATA while the shifter
-is busy might also corrupt the frame on the wire. This assumes DONE is
-write-1-to-clear and that START has no effect while busy.
-
-The inherited 16-bit prescaler makes this plausible. A large divisor can
-slow MDC enough that a 64-bit Clause 22 frame takes longer than
-CS75XX_MDIO_TIMEOUT_US (10 ms).
-
-The commit message says:
-
-    Report timeout errors directly without tracking a pending transaction.
-
-That suggests nothing returns the controller to idle after a timeout.
-
-Probe has a similar gap. It sets MDIO_CFG_MANUAL and clears DONE without
-waiting for any auto-poll cycle that firmware may have left running.
-
-Other MDIO drivers wait for idle before issuing a command.
-ipq4019_mdio_read_c22() calls ipq4019_mdio_wait_busy() first, and
-mscc_miim_read()/mscc_miim_write() call mscc_miim_wait_pending(). Does
-this driver need a similar idle check, or an abort on timeout?
-
-> +
-> +static int cs75xx_mdio_write(struct mii_bus *bus, int phy, int reg, u16 val)
-> +{
-
-[ ... ]
-
-> +	clk = devm_clk_get_enabled(dev, NULL);
-> +	if (IS_ERR(clk))
-> +		return dev_err_probe(dev, PTR_ERR(clk),
-> +				     "failed to enable APB clock\n");
-> +
-> +	/*
-> +	 * Select software-initiated accesses instead of automatic PHY polling.
-> +	 * Read-modify-write preserves the firmware MDC prescaler in bits 31:16.
-> +	 */
-> +	cfg = readl(priv->base + PER_MDIO_CFG);
-> +	cfg |= MDIO_CFG_MANUAL;
-> +	writel(cfg, priv->base + PER_MDIO_CFG);
-> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-
-[Severity: Medium]
-Does anything make sure the prescaler inherited in PER_MDIO_CFG bits
-31:16 gives a usable MDC? The APB clock is enabled, but clk_get_rate() is
-never called. The driver therefore cannot tell whether the resulting MDC
-is within the 2.5 MHz Clause 22 limit.
-
-In several cases MDC is just whatever those bits hold:
-
-  - the bootloader never set up MDIO
-  - a kexec'd kernel inherited a different value
-  - CFG was reset
-
-If MDC is too fast, PHY accesses could be silently wrong. If it is too
-slow, every access could time out. There are also no PM callbacks to
-restore CFG or MDIO_CFG_MANUAL if register context is lost.
-
-The companion patch "dt-bindings: net: Add Cortina CS7542 MDIO controller"
-describes a "programmable 16-bit MDC prescaler". It references mdio.yaml
-and disables only suppress-preamble. With unevaluatedProperties: false, a
-DT that sets clock-frequency from mdio.yaml would still pass validation.
-This driver then ignores that property and prints no message.
-
-The commit message says:
-
-    The firmware MDC prescaler is preserved; no clock-rate or divisor
-    programming is introduced.
-
-So leaving the divisor alone is a deliberate choice. If so, should the
-binding also disallow clock-frequency, as it already does for
-suppress-preamble? And should probe at least warn when the APB rate and
-prescaler give an out-of-spec MDC?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-b4-cs7542-mdio-v5-0-c9b9b51bf58d%40gmail.com
+yep. Even better. bpf_uprobe_multi_cookie() works that way.
+The prog runs once per entry in addrs[], each time with its own cookie.
+kprobes don't need the bsearch then.
