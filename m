@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796488814;
-	b=3ZGAcA5LAlhG+uz2EPnOYR+TrJcT5Y6VMYG0KCkNu0MP0CMW2Me/m9xJb5+6uF7xhbVm
-	 pZTYCzxmEkFoH7HxFwovsNCp+N98V2TJbk81a+Q3FRtaft0ZAHFMwWJc9WxjaR+o2wjxH
-	 ChqUa5jQPQZQXt+O0DkFapjoprl8AszCapQGYalB59tbmv1VoA4VKjLk0s3mayC7xmJDG
-	 6/Ce+Wj+NwxFAYFXe3Yhxmc6k1864XCVaGlNWKHHJHp8Zc7WWpyuvQ867K5r7V55SAjSA
-	 mJLf7A6lR+yDtzT/VJawQgRy5rJhwh4THc01p3VDxQ/PpG4KDsg8H7ulU8L3Zvgf5Og==
+	t=1796488844;
+	b=QjNZzYZAtt5EWCWH2mmTTGV6MlV/1CTlhHSesmnXddi+0dSE5nvpkWsvopsEpKrfg9kr
+	 uLMY59VFQ/dVZAoK+nLMg8tcr/Kagpi2Pp7gnkQrbkCdn3hb2rKWUi5qfXE35xEqhPggD
+	 qSEZJjiTrd+sqE/USSP/6/IE7+e7yoAK+TJvD9Ni+XnxqouleP+FKh4Gx/eE/pjEjNLq2
+	 0pDlfKJyKcTSBlOnb9xdSgSPgW/ZYGcKAzxLIn+L5rsBbY78apXLU+SXqfNEd/ZGpVFfu
+	 HXWnwUF5mq20XqnwM+G3GegVO98M9cloNo2xilAot6vpnqXBXyc7VLttX8iYPD0POkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796488814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796488844;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yVXVWyDOPFjbgy4SHMo5bvc6cQkPl6ihvXW4fNT7s4w=;
-	b=Rn28wA+mMJwmZ+ZGj1MY7f6ihRIob2Eqi0T73h+XPTcJNk3fDk/0aUwEc5g+EgM6D9Ew
-	 dORxTs7LctddUiOkbAFv8dpNB6qJH9Aj+Eu2vqC6yvL+BO7g6xuoEbrMwpXaaYhHTvZib
-	 x3VjDRkgiK6eJ0kPtV2Ni6kumCu4C9smfCp0kl4Gg/oiZreXcQdl2oUWWTVovYd9JAWYH
-	 ipoIoyRzsRFCtLMJ1QDrpl17sFzWlCy0lnOqNxocWh6IjiAGG27jkU+OkwX9NEzQDF3A/
-	 bvgaRUhisX49c0plivjq6SR69hx0SGDihc3721/r3CL6BuYuxzCfDqeUaAuXcUwHwkQ==
+	bh=IRt/ni8rbgj+ZmR3KlOhym5atwVmvPzHELnTZTrW8G0=;
+	b=YClr6opI+L/q0Mzppswy4abLuV83QrtrP6EHR5OT/IS3TTlYTld4EvZtb6wEid+LP+O9
+	 nhgxNc6lrYev3peB7mPpF1uF1Rz2QTColBdIFWv70YFX4ZjnWY1AFfeywwv9fRuzpbOnL
+	 QLM+TChTqpcfto8YAmvFMnpr5g9M4iecFPwC5U+Q/l/LpWNnOIrXbr9ZJN8LPqUb87rcM
+	 jx7ICek9fe1iVbK7Sn/XNiv6rNWUAGQUNyfeQp+GYDAMo7wFlGDJhmlZxaRofBF+PhS8G
+	 WvBmIKdk6MwK1gX8L8gAJ1np09CZMID4DYktbRnSxzZTZnlpgfZAPwODYWtR8KYUUTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linuxfoundation.org;
 	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=KOxqm0Af;
-	arc=none smtp.remote-ip=209.85.160.53
-Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=fi7yB1qv;
+	arc=none smtp.remote-ip=209.85.167.176
+Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D07606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:40:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D07606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232FD606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:40:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 232FD606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=KOxqm0Af
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-499f20c7054so1005934fac.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 08:40:13 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=fi7yB1qv
+Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-4c5d8c7f326so837691b6e.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 08:40:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796488812; x=1797093612; darn=vger.kernel.org;
+        d=linuxfoundation.org; s=google; t=1796488843; x=1797093643; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yVXVWyDOPFjbgy4SHMo5bvc6cQkPl6ihvXW4fNT7s4w=;
-        b=KOxqm0Afs1e8e3Tz3tj+nlfH8+mo3W/RgAVxKd2AOYNHbosA3psS0zSlwHkzu6KmHg
-         lAHC01gJLdqB1KXBsdlytnrXscphQGgf/ooECLNl1jYQ8jrkiTGSpBN6nULyMi9rmtxx
-         fI9P7ko4N2dcdIjGEtJOI9HN6eSXEygrVGfD4=
+        bh=IRt/ni8rbgj+ZmR3KlOhym5atwVmvPzHELnTZTrW8G0=;
+        b=fi7yB1qvA89wtgpjaVSWig++xB0kI29iAM+xtRphvSODVw4g1A0W9E7Bi0891kjmv8
+         11Psq3MqA7Wd7oqPaeThyhTprCfQSzHOxZZGXJesvoOYAJ97Vp2giSjqWJ/IaQCgelF8
+         zeytRrrqID0HlHZqHJYkTD7KxVqZ4mreTgS2s=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796488812; x=1797093612;
+        d=1e100.net; s=20260707; t=1796488843; x=1797093643;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yVXVWyDOPFjbgy4SHMo5bvc6cQkPl6ihvXW4fNT7s4w=;
-        b=BO0e7b8EkKZ8LIQ0Me1CbMarBoUQgZqjBHOAFTk5MpcDxomw2RYtI3fzlV+S4KGpt4
-         thyZVYUjl4VWVYGSDsXuaXaTidahHL1K2RkjQuo6OgsVl67YnF9pGb/XmmgM/PCIVDm2
-         UxFJmQQzOnXg2MOJbeY6Uc2aN+oyGgedAYim5W8ymp15ikwdJM4qcHh9zAp1aXMSm7E2
-         xrx3C7Q2tjiSvjpNn9S+4bT+vwWQ/UXCi3zuk3cajqMfPCXp0jl7GnIbjwA0hO0KvJXt
-         bb2hEbM8ut2djXSetXzuRiYQBFfhXgQOw8tlwwhKb5yKCEdgy4IOPbmOgO7r107SAlLs
-         LMcA==
-X-Forwarded-Encrypted: i=1; AL+hErHiwWFTn5Qu16lLbUIDimIs6uKsfTVYe53PKa5JDQYyA3jF5OAEvlq7B2nRifCw+Hlzu6hShWqr6huPfPE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESyVhfPVryqPnrQGgIhWtAaJJ3gHCJ5DE+9rJYKdaAjvANo1Vi
-	yeZy825aJFksEzMzMFvfVWPN+/+7zYHVD7KVFOnfP+zte7c9kJT54P+jRMxW+FVLgoo=
-X-Gm-Gg: AZFdTZfmICTXSFFCSVEutFP5dWduOJLj9Hm56Dzb7RIYzmMtOEPg/f0gSmZQ9092olX
-	E2HhdCJhJChIuIc+c+35v4CZsMqQYvo+Zd2D0mI9gb3kj/KFv4FTz7WdE4m2KH23OzWPPol1du0
-	S7631HDNxqYD5TkCZaFnLwYAIn84h7OL6jn+qdathSu9wyAKrFJWAn6UDFy3+wVnVBDA6kpOE6L
-	4BvLxzqrNYYrzjXXsenwUB5C1pUT4qRDs1mOK1yd6lkOsBkoufk0SwmCAfyZp3/A+5XhUjWUpM/
-	oFVB57xwoCEf1cpUSq76MND5acwRod/TsLk7V3d9FtQgC5xORM0IgqSqKAMYTui0j24QRCy54q9
-	CcsAgHw6uZrtFDKPpAjhi1hnohkM6s42KxTxN1hNHQjOY0Td/5IBGgO2iIzGC3rMPFK1pTHYvOH
-	l4E/PFAHws0Q0GXPwOiA6x3CLhaqJeoHXn+MHrf3RWXs0M5CBKoXVFv0Dro6bl5BeV5RHn112Is
-	cBcB9E/5R6LXHT5FoLn/si/i4WQ6prBmmzthpwyRsnBozBG90/rmUWCUoAR/HwoIdDAqh7XWF/U
-	0hFSOgY+LOgFAMcltA7y1NbW9FkJX1bNpLSG
-X-Received: by 2002:a05:6870:24b:b0:4d3:7b1a:896f with SMTP id 586e51a60fabf-4e3d5a41038mr4939192fac.19.1796488812127;
-        Sat, 05 Dec 2026 08:40:12 -0800 (PST)
+        bh=IRt/ni8rbgj+ZmR3KlOhym5atwVmvPzHELnTZTrW8G0=;
+        b=KBMLNTS1udidWD7Z91OTOPlPcWWzcX5jCaw/32M+felEVJFlrERescLZXY1hE4xQUi
+         xvZjRfdB+scsr8MhyPRxnJK1tvHYUAirq8YBa/nX5mK+68GNU/mE87K+oVh8kGx4YDXm
+         OCdwCSqx5vOM9EOoTFkhnNAVxS35mMbvnSfPXuUpB7VMsaJ3so5Rc3kA6Sde5E5DH39l
+         HsyUTMSgmUfNWWRJZfiobdQnkaMlQx91/OXcm0iBWh9oie5CcJGzlF22BK9ebE9b3X7T
+         3SmoEBkWshCdLDhtvOYOTyvAtQMqScTzWJGCPt8OOXa9CNr8iti01NxnoFl1/QpVvm+q
+         HSFw==
+X-Forwarded-Encrypted: i=1; AL+hErFjvfeMx7qqH0OR+rkV1l3WkcvaPcO9NcJF6eDHj/kRF9wg/TCc/uzjaIvAzHRMyBJJGiWZiODd9rNXuk8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9zJ3cA20G4e/+xKua6q/yy1EP/8aLILRnuvW3VHQ3hKLz+fhdX
+	e82o+S/rUKQ6UcQiKLlfujBUHMBdrNtifkHYtzJevZQ9zr/UpTTdeqQIK8Kaig8uUOIf0dF1E6W
+	3aaGy/w4=
+X-Gm-Gg: AZFdTZdh2nOU8Chk5doYFsr19gnbSZu2/knmtZNVFfM3/XqitpOfE0gbEd8MmwQezl9
+	WmsJD/W3na+WOe/eo6lqSA/gDArfM2ygo4/blXbsvkbXcjdNxI/dS7nW+hsUOdIIBGZUfe5AZQ1
+	9NpR9u0X2HAAigIkTykjh+droccsAOozKM8DfM2PsKd+DcpEvjY7z/q67RnRlNL7VCbkG8TK7Od
+	EKcYMCvaIDE1xKCqyhG/dleW8DD7+sNYUQ8f0S/NcCdWupPCWdyI4XKte+R4yrKxN4BmX6GQ9U9
+	1ti5gVF3kdf+2hLb+iwDT4AgQ0ROMOgfgwl3vng7h720epkjbztq9PYTzj7ftF3i3sL6QWSkkUd
+	kvl4dhSUCwe9kmLVTz2WdNbRQ+5soy3ZwAtlUiTNizhd6lXUTKtQ2AK9abktA00gN037t9zX+o2
+	IhDni3ZMlVMBFrLljc2UQYzKgCbHli07L/bkn/+vC5KXJUpJjyfKpl7Xwmyo3YVLulfAzR3/NP9
+	7eXb2TMK8bi/Urj8quAje7z6lloUWT2i0oiJL6uwobDpCQswgKAQbnUL3GvGZY8UPn3a3tfeOo/
+	ezjpKXJQZi9Lxr6HGRLbNfVo2E/u/Rx///Y7zA==
+X-Received: by 2002:a05:6808:309a:b0:4c3:d087:4446 with SMTP id 5614622812f47-57f207bbfe5mr5421295b6e.42.1796488843117;
+        Sat, 05 Dec 2026 08:40:43 -0800 (PST)
 Received: from [192.168.1.128] ([38.15.57.99])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3bea3f0edsm4102646fac.5.2026.12.05.08.40.09
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6ae158sm3705832b6e.10.2026.12.05.08.40.40
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 08:40:11 -0800 (PST)
-Message-ID: <32253da4-e344-4a73-8602-a45ca32e08e0@linuxfoundation.org>
-Date: Sat, 5 Dec 2026 09:40:07 -0700
+        Sat, 05 Dec 2026 08:40:42 -0800 (PST)
+Message-ID: <5368723e-ea4b-4e5d-b288-e985ff2d61d5@linuxfoundation.org>
+Date: Sat, 5 Dec 2026 09:40:38 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,7 +91,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7.3 000/742] 7.3.8-rc1 review
+Subject: Re: [PATCH 6.18 000/703] 6.18.67-rc1 review
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
 Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
  torvalds@linux-foundation.org, akpm@linux-foundation.org,
@@ -100,26 +101,26 @@ Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
  conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
  achill@achill.org, sr@sladewatkins.com,
  Shuah Khan <skhan@linuxfoundation.org>
-References: <20261204100635.034361255@linuxfoundation.org>
+References: <20261204100627.522266145@linuxfoundation.org>
 Content-Language: en-US
 From: Shuah Khan <skhan@linuxfoundation.org>
-In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
+In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/4/26 02:57, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 7.3.8 release.
-> There are 742 patches in this series, all will be posted as a response
+On 12/4/26 02:58, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.67 release.
+> There are 703 patches in this series, all will be posted as a response
 > to this one.  If anyone has any issues with these being applied, please
 > let me know.
 > 
-> Responses should be made by Sun, 06 Dec 2026 10:05:01 +0000.
+> Responses should be made by Sun, 06 Dec 2026 10:04:59 +0000.
 > Anything received after that time might be too late.
 > 
 > The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.8-rc1.gz
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.67-rc1.gz
 > or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
 > and the diffstat can be found below.
 > 
 > thanks,
