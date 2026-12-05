@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433072;
-	b=Pgz6exusRfCXOdvjKrozXxzaLItwtEZrJ76h/ZoNOWffnz3Wf8cbsUuXZZ+p2Mf1zcjS
-	 s6/FlB1BI3CdgjdEpx+0s10ZZpqS4pV4gz/ZqO7OLzmcMc4aOgeVo7PODpMPaqx41oGX8
-	 42RStc5RN/y1aZrIwOQnpbTD2mbUnJ4HPTIKVdNsdinFHuCfzMK1mpJ+w7kvsiaUhg4jn
-	 9Lipd7wCBo829DHITBWnJrQwgUxhiFhrZOigvwI9C4XKmEsKP6ZSarwDCo8Rt+miSrlLk
-	 gFnFR9Uhtz+t907mFHySPnWUc05SsesyEbRDI9+MYp5ZmhWICFiziF1RIcBxc8T4f8w==
+	t=1796433076;
+	b=gHKEVuaD/b7ufAGvj2L9R5/zl20Xm3BrptPmrGikmmhS4Kot3/LcvV/W4rBGgykVDSzL
+	 h4ssgp/l4x3TL8CB265wfHl01TeRxd2Y9il627yn9Pr0tgsD+1FqNL84U12V1iE9Dpjtx
+	 s9nrITKt+LUEI8qvOIcW/WKvDVDcvX6vvO56ob1wdHg0UOa5yf8O79AOVuINH+i3GECEO
+	 U0YvSdvJ0k04X04AxwLxhNRXJwHknMn7EYrQJvQjApxqdJYFBiEY54zSm1WOGonHv9ixK
+	 IGprmHH3tOe/fvF5BXC8x+vZndE40h+C1uKegtjzEvwcNvTx1q/fkxVRFNAAo/MOfPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433072;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=grJLAB+f26fdjN2ijkkcIXUGgd/nADR+vgEWv+HWoX8=;
-	b=kRvufYCVUqx8yg05Cp5hG19nD1KOfO5WeBlSSvcOv6OpKm1yyBigmJI9YsRDzsXinxd9
-	 DsEfpvGxmNe1c5tFB6CiNhocHrCm5J00zjLaMlklNcDfe+Z+797ZgSpoyZJhdjihvYKEU
-	 sMcHm/2UL26uC+hkNN3m6NL8EMJ6xetgnuGZZuH0IuQpuHEEbT6ARD6KSirO6Lm2dTc75
-	 dgYzudCq/S5MBjH4G6LQg9oDHY364VC0omyjrcvqu6RDsf+z8ASaaSTJSSEpQjUwW70an
-	 7MFKTVF3UsgOOmq08/Df9ldudoj4TBmfayzhfDo/pM4dKST4WQx4oski5mBvrtGqW4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433076;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BUBgk5rj4TX7jJYt8oqJvqdLdHfdHK5CHNuCoN1kDe0=;
+	b=QTA+E3a8j5xBa07mc9kboywr8YOMtfSRiIJRv+kyCi+KmK/IK8Bz5nu0bwX+ZOQqGGnu
+	 i4LtIy53eMyHcsaOZuhFj5NrL/lHUU1WWGgl5ix4N7y+lwcFOiedL9wX3F5ZfWabQhav+
+	 7wXLZ2A0ScvUNZnPBFSmI6x+7bRBNl317MxEu07Rt95bpMMWKkDwWqrOLSeCy5aulG2sO
+	 B1c2Sq0/b1CnmNRZuR1BdLF4z7jwtXV1Q3MVJ7rb0o/2DFHtmO4mWPfgPiKZBuijp5meN
+	 RHjzs6LexOkhw/0mhuN3QRs3Sq3luITzVGt4tu/xY4ANdGiOfszPXcBkJ91hOsaitmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6dMG7Xw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Qny/NumT";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5DDB606A322;
-	Sat,  5 Dec 2026 01:11:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7CA606A32F;
+	Sat,  5 Dec 2026 01:11:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6dMG7Xw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD4211F00936;
-	Sat,  5 Dec 2026 01:11:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qny/NumT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 148C61F00936;
+	Sat,  5 Dec 2026 01:11:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796433072;
-	bh=grJLAB+f26fdjN2ijkkcIXUGgd/nADR+vgEWv+HWoX8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=V6dMG7XwrHLU35rGwck84mxDtzti6yRVbuUSy3J3Ab5ZoZJDr9/MX6OqeknK+EwC9
-	 Mu8B1JSQJnnOcPs6UK5bZD1ggCSNXdSQkBzDUS+Oh0Xg77AuPTILnJiiZw1iCyt6Gp
-	 vgtPHx4kpnSUh0Y+Sh9htGWRXH/pZLH1GGtPz6ohIqA8EfW/grD6oBsyFXl+AIsi8B
-	 UoLwRXABClWKr7KdGE7XYlEFfNGOjCE0EfNjKuoQI+7TLKHWeVnIigTFNuBY6QGOMv
-	 g8Qrh3gg2XRczLVCODy+81kYTnUAM3Vlxyq8OHQyL/RblupX+iTPXz4XmNU0CPcLOJ
-	 yjiYWwZkvbLCQ==
-Date: Sat, 5 Dec 2026 01:11:08 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Pengpeng Hou <hppiscas@163.com>, dlechner@baylibre.com,
- nuno.sa@analog.com, andy@kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: light: vl6180: select triggered buffer support
-Message-ID: <20261205011108.64f9a573@jic23-hlaptop>
-In-Reply-To: <76b0b601-d6ce-4495-8aad-aab8fd4df2e3@kernel.org>
-References: <20261130123954.73722-1-hppiscas@163.com>
-	<76b0b601-d6ce-4495-8aad-aab8fd4df2e3@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796433076;
+	bh=BUBgk5rj4TX7jJYt8oqJvqdLdHfdHK5CHNuCoN1kDe0=;
+	h=From:To:Cc:Subject:Date;
+	b=Qny/NumTneKkYNu3OTGwTF5K/v7UeHzz/g/ONf5TCRxcaL+GOszy5AUa2se22gZf6
+	 klw5UD4+7A0GXOTldhY6gsVa4HRji8B+PSKBNhj8bxeecNhxAqYq+ejWO+Rq7ynULE
+	 z4hGbuHgf0yFi3QinaHp7UIYhSpD3/ccuzWljVZJAnwXDqfzN3a7yOFBlHJj/n6DLe
+	 e9nf9u7MxXrp6TS54rLdWUwHadLc5Z9QjIRE9bmx5sNnKYCfY+p9j4RFRIoi8TAZj4
+	 9T1xOIax4Kz0pqMvteT/tpzxd78GN357xWja82QV6wDSNwFgg+jp1TUeJ34jyJI0e5
+	 gr17ZqxgQleeA==
+From: Yosry Ahmed <yosry@kernel.org>
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yosry Ahmed <yosry@kernel.org>
+Subject: [PATCH 0/3] KVM: nSVM: Nested virtual LBR fix and cleanups
+Date: Sat,  5 Dec 2026 01:11:04 +0000
+Message-ID: <20261205011107.2050815-1-yosry@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,30 +58,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 30 Nov 2026 16:29:19 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
+A minor fix for a missed virtual LBR state update during save+restore
+and a couple of cleanups on top.
 
-> On 30-Nov-26 13:39, Pengpeng Hou wrote:
-> > The VL6180 continuous-mode implementation registers and polls an IIO
-> > trigger and uses the triggered-buffer helpers, but VL6180 does not
-> > select the corresponding support. The driver cannot be built when
-> > the trigger infrastructure is absent, and buffer helpers also need a
-> > matching provider.
-> > 
-> > Select IIO_BUFFER and IIO_TRIGGERED_BUFFER instead of relying on
-> > other drivers to enable them.
-> > 
-> > The issue was found by our static-analysis tool and manually reviewed.
-> > 
-> > Fixes: eeebe3937cfc ("iio: light: vl6180: Add support for Continuous Mode")
-> > Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-> > ---  
-> 
-> Tested-by: Joshua Crofts <crofts@kernel.org>
-> Reviewed-by: Joshua Crofts <crofts@kernel.org>
-> 
+Yosry Ahmed (3):
+  KVM: nSVM: Update virtual LBR state/intercepts on KVM_SET_NESTED_STATE
+  KVM: nSVM: Call svm_update_lbrv() outside nested_vmcb02_prepare_save()
+  KVM: nSVM: Explicitly initialize misc_ctl2 in vmcb02
 
-Applied.
+ arch/x86/kvm/svm/nested.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+
+base-commit: 4c9f462c7094c480144c98a942af7e935fa87a6a
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
