@@ -1,161 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.84
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796436632;
-	b=0MUJOKqCzZyROo6jniTboMsZEzVZ/TpB9Dt7OQDdqiiNl0Lf9GVNYnGlpo+WgBPvcvrW
-	 e+Zec8z0+owNs4bJnae+Pa9PrUCmxfTs2TXYaD9qcoRH5qAzRYOijamQNXq87NYKEagq1
-	 X94GU30XYNR9e9R9YNBU4ja8zL/g2PYj6za+xw67fk42DHVldqzBxwMuBo0SSz4p/WEHi
-	 xt1uwGPEtGcFG7Jt+vRn9UQ/LQVFIY17TD6UeYOZy3RyaW6nP8Qb/rLE98OpiIT7Bah8A
-	 ATcVnf0aJrAoPMxkWFmzSyMa+nLo3VyAcWccpSr24Bk5u7JPrBOLK0KMsRmGxIbhRvg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796436632;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RWBDJvgepQBYSlDJ8JuDMz70Jqc8UcrOPs8aynALC6c=;
-	b=qVf0yaPda5oHijR+2aAZaaNDllwjnmqAa6kE5Z9Gq3kUBtkN4WkRA/4BWhpI4+QLhtrM
-	 l5tRuvlBncP2/nhW+W/whAv2GUugb8++m/Z0EQHLa44Goq6bsNJWlKExKuHhODu+2rFih
-	 D2ux69u5qR/8RcxAiv80VRrVwidp2T8eQ3+GLawQDBrMBveUHTEdDwR2yVYlO2o8JLiKO
-	 gHI79t6eC/CDIbNU7sPKHVR89v9/D/55F05pjuyUV10VhO//x2kxapRVI2D5HxfivFO8J
-	 1XwavLoBotRZpWTdJR0uvauG/M2/xWJgxH4kPJYHSc9tX9AfsCjVlKKTDRyOgKHVtgA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=n+7ItN9B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.84
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazolkn19013084.outbound.protection.outlook.com [52.103.33.84])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796436724;
+	b=aiEVYvPCbbEdl7UQAYLtPNKoNwAkRQM/NT3QoV1sTM2XbgK3NiouJXmzCuu3325hnV5O
+	 CH7nwCM0mpKXx1/X3upe2UAyPVeD53be8AeGkCOY0e/Wf1MTqhvOiVatcvEM2EBr+Oa0R
+	 YC6I3XI8kTSzdRgPuy8bI5zhF5EBi72XBHggOx5qGNRamJ4UlUAprjchg8QolzV2Vo73o
+	 d1rZb0zqQpogEBeSJyK6mNbdqUFofgKm8JJyacThLEQi3uBiLix3ceHChJc+dGmWdqe+3
+	 RQvPb9ORAls5c+HAPJVZDH9ptsgxOMXzZdFW5QldRC4sjNNUi5UW8M6Qy0ooW8lWeQQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796436724;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MHax5o4TeJvatw1XpVvjNUaMUx9ngViQIaAYUAqc+vo=;
+	b=xvn10QHOXX0b0wtyicms3RvM9myos7amaBsTEgbxupDK2emsAuxeHZ/1ddTRoXWTDLmz
+	 wMt2ETeDrU6bWiqbBr5+gZCP5jPeIpkX6OhBFYiawYqSwF526iNZNHVZjcefgWyq7X+1f
+	 5zS0thtwJRpMv1muUtfBb7tkaGxr2iu1rDLaY8/7dZy9bNbhovIVwStwp7M1XRRaohfzD
+	 ztyt+GIxiJU1+ABE0ID+2dZ8gvnjx7OXsSEDk92Cy+JGKprdliRyt4MhHZrQwUx1sa4Nn
+	 8lzGxuawM9t/OiXo8BRiPZ19J5utT7armOVdbxC2KwCd/AKCQV39pY98WnUS23EvFuw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q1xDse6M;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29044606A322;
-	Sat,  5 Dec 2026 02:10:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29044606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65678606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 02:12:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65678606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=n+7ItN9B
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=zFn1hgUHSGjt2RR39srNAZCtwH0N39PX6OLFtZfScAr6kg0jClcSOcc7JJL/SJr71jGS6UKHvgpwkkUww9x/FwA6Hvg/utNrvTVMeNcbEU4Dcj8zNh9O8I45KM84aA36QPurDwwFbdYOrWdvpdGlzLT6crmVHuD1D6TGBNMJxVcSWYJxR1mcqe9DzFg4dqIeNd40bkBg9fnev2ACXWKxhtoZPx7Zpc9R5iqyarNEC9TK4q8mwKr7otBsoAH1wXG9nDqnAyPUtbONA0ie7NZndGDRmptESbpZWuD0j4y5x6FC/P9cZZ4aTEEB5AyDIL4nigp+IswrDLwe2XHPMvBlNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RWBDJvgepQBYSlDJ8JuDMz70Jqc8UcrOPs8aynALC6c=;
- b=ymohraKrs8FP0W/C4llCaZ5DXkAYB4FzjDA6C/Yjr8Rlhqvp+dbZ/uF4qWTq1kNMDONFlKyGAcug/zJ4vsmiovLlTZXSavtRvsv+jHQkD+wYIY33cbjMGsUdqb66njhdqikVIsU3iXcpTTeVGHHaluECoQUh6rXIRLo8lw2m6kU7F+gaO9TXJzK1+Kx1ZBv5WP7bJkEqY2Ccp/tWBD/g84vHt/jegoqwvnY1V90DxshyHJaTQlKiU/lEOGa3B8ZjioWN8OdzJSJO8eHp2oKCcZNYRXAU9i8SALfCEGzYvaomzNfiZ9wWpC9JfI7jQqjvnaTDUOIsXRB0FM2PDFPt1A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RWBDJvgepQBYSlDJ8JuDMz70Jqc8UcrOPs8aynALC6c=;
- b=n+7ItN9B9ZrD+oHv8Rl9d2tv29ZCgo9zIona0M2ZdPH47y2eOPl9322U+BHb3MtsgZvwzAfm5u3Vvps+fn5WCoxPrsHGHtbuzBQ0sLLt4j0c7URJghlSW8RW2f9A1ZlFmaI3Q6Wfq8zJw7pqHtoQE/JB0x7mnKOcQTJL+7eSnhnGVHP2+GHYmagsEXbQ410Gex/sPnhBZ1isRCiEWKAPFw3izcJOiYUoO+hDmWhBQwk8hAO6CS+/jnvTG7VSJLkZDuHJchdeBYpemVwAboDDePfW/IATa7/a0QGkNRnoUcoXNn4u9bbB4REYR+H0y5jFLIzPNxJ5wfU6PTeQsWuGCA==
-Received: from AMBPR01MB11979.eurprd01.prod.exchangelabs.com
- (2603:10a6:20b:6f6::9) by GV1PR01MB8500.eurprd01.prod.exchangelabs.com
- (2603:10a6:150:23::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
- 2026 02:10:28 +0000
-Received: from AMBPR01MB11979.eurprd01.prod.exchangelabs.com
- ([fe80::32ad:fd3e:e613:3101]) by
- AMBPR01MB11979.eurprd01.prod.exchangelabs.com ([fe80::32ad:fd3e:e613:3101%4])
- with mapi id 15.21.0688.011; Sat, 5 Dec 2026 02:10:28 +0000
-From: Espen Tveit <espen.tveit@outlook.com>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-CC: Tejun Heo <tj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>,
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
-	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan
-	<surenb@google.com>, "T.J. Mercier" <tjmercier@google.com>, Usama Arif
-	<usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>,
-	"cgroups@vger.kernel.org" <cgroups@vger.kernel.org>, "linux-mm@kvack.org"
-	<linux-mm@kvack.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for
- cgroup.freeze
-Thread-Topic: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for
- cgroup.freeze
-Thread-Index: AQHdhEMQxDk4ugQ5Y0a/PsgdfcxDV7dNh8mAgAAK6c4=
-Date: Sat, 5 Dec 2026 02:10:28 +0000
-Message-ID:
- <AMBPR01MB11979D2E8EF73BFFEFF765CA1E5492@AMBPR01MB11979.eurprd01.prod.exchangelabs.com>
-References:
- <AMBPR01MB119790E74A4DD3605C1479FD8E54A2@AMBPR01MB11979.eurprd01.prod.exchangelabs.com>
- <axNOCs88_0jzptTL@linux.dev>
-In-Reply-To: <axNOCs88_0jzptTL@linux.dev>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AMBPR01MB11979:EE_|GV1PR01MB8500:EE_
-x-ms-office365-filtering-correlation-id: 413387de-acb8-4f6d-ffe8-08df5274eed9
-x-microsoft-antispam:
- BCL:0;ARA:14566002|51005399006|25010399006|24021099003|8062599012|8060799015|19110799012|31061999003|15080799012|12121999013|15030799006|41001999006|40105399003|102099032|440099028|3412199025;
-x-microsoft-antispam-message-info:
- =?iso-8859-1?Q?Z3VVygvpDVElgxgycjtMLE5+PV4g/xaNwnqtUR69Gz4nw87v1rtY21Ar5N?=
- =?iso-8859-1?Q?v/hIsB/Euhv1Jevg47fmLgbD2U9aU8ja5KvKXM823eBuYVQHvvTn/MD0BV?=
- =?iso-8859-1?Q?t2GoWEb0xvuXdKbBOrCNYaAry2V5nNwcqab/MxH8zabrrOCoeaNMiWxdKP?=
- =?iso-8859-1?Q?Apd7i5KUqMiD+1UgkOQwRXOcH9d40RdkPg/izQoMjDow4yv6TkI3dQ+JV8?=
- =?iso-8859-1?Q?2Ylh5wPSuCds8itOFyvw8zQhzG/xK0uGH9AOcer+yXviPAqs0bTk0rmscS?=
- =?iso-8859-1?Q?xdmI4ePrB9VIO/QrXbSzugOWkehf7882PiZdAd6ZU+9H5amndSPlYb162v?=
- =?iso-8859-1?Q?oMalt5QyTfZx70ZvSeKVzMTVic/ciTRJGzDcHQtob5iSLWyFzY+Rmtd1e+?=
- =?iso-8859-1?Q?wqyYUJGTmxcGX1DIjoyVU5OtE7H/Th3i3C+Yn+VezjU9L1RiZ9g1gnPc1J?=
- =?iso-8859-1?Q?fgb//pe3IaTxe5NntQsZerC2Xbm9/+YVPhtZR7vyVn7mAIolAvGL2uOxBK?=
- =?iso-8859-1?Q?6XI6vIeQA5+IvhZEtWyUXI6r0EIsoYTAlY2GyVg0g5ISxt2vNDCZHGOOpj?=
- =?iso-8859-1?Q?/7MnrfjUA1HPtVw1ryfQerxGGCII6TdQa2bXQx29lTTvaIs/cxJhq1S7oB?=
- =?iso-8859-1?Q?WWIde7ILQlDvB/ChwOa4ULAWTIOHyHQReoqQz7aaG33wFQkjeKxMt4s/C6?=
- =?iso-8859-1?Q?smU4yDslELlKN2gFszWuzf3Tcd8kmh5+mERASyT67iO5TY7hl7dkXGj9gQ?=
- =?iso-8859-1?Q?CuHzPjBNrHV9VrBSrd833kt5cGXO6LRKWinCVQ8TjTrmTspgYY/bAxYR+J?=
- =?iso-8859-1?Q?nGYyhWFHF2uZ5ODK7Kr4JCYfRAawEUqL2wZ7LV+p5TmpbX+9TBOJ7ZRva/?=
- =?iso-8859-1?Q?2eIDWufPFIDC+0LcJaBd5u7YN41gC+4H+NZhMJ1W+Bl5qcplgy1DKbZlbH?=
- =?iso-8859-1?Q?A6e2JFfnqRxfp9CTOqmqY7DAcK/ZmBiTAvZHfmKXgiAQNIxjt/jiT1ATTb?=
- =?iso-8859-1?Q?G/k/OiBG7JuLcJVfhKoR3WEITmdpmtc1Mf4ovXfNuHvUiCTLHbtVxdva40?=
- =?iso-8859-1?Q?Lg=3D=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?+aX/dn1fa6VZWRAZesbYzI4T/7esufV47AAfe5jZetA5LjL9gBnOAJqLey?=
- =?iso-8859-1?Q?3zlgxibtUFLPf45bQIVYqcklTzLlpvkjauCXoNebCGXARhcSJBl1gYuuag?=
- =?iso-8859-1?Q?tve1p4nWf6WhxglaffrvmIqdK2L4D8zf4fNf7LQ4pxDz6RA3U/q8Blxjpg?=
- =?iso-8859-1?Q?L4exCfGpgacEUSCvcy/3cytq1UqAsPBjiN3kymtCLItRyWxC2fV+X5Mzo2?=
- =?iso-8859-1?Q?b56u1GUQz6HNQnrCKgkxp1f6kcLvzT/it4L4p/wFtbSCULiJIgRYmidGp/?=
- =?iso-8859-1?Q?pZk8zyPJQJVgbeoK4d4W3PU7mtB47+lkf53iZjnru+DAoMaHXKil5NTpg2?=
- =?iso-8859-1?Q?OoyXd7BMCEm5p5a9nnJBCdLn6VOtxFzvPXJWwFJTOp5dcEVPNmqMkSD4WT?=
- =?iso-8859-1?Q?Br+AA29DxxMg8sK4QhqhUIAEvuxo3kxlUa19NXe79cXnX78TmX4UW1RqA0?=
- =?iso-8859-1?Q?OL+HW7nWrTiEPEKJf4g9xyyimQVnKeGxYL7cQn1OMeJVl5bzKQueUSMj2a?=
- =?iso-8859-1?Q?s2Ff6EVKjUiJev1eTDmJY96VzaeD0rXBb9NehSEiNmJWBVmK4jDjkUvgNv?=
- =?iso-8859-1?Q?9MoB4dGRo8HvwyQf7yl9UpVGB4ZGNoyIUiIPyjHqmv3EgadIUqIUCmQFxI?=
- =?iso-8859-1?Q?qQk9Vw6ZsdVJ5ijkeghFuCljeaYvfpl7+t1SN7Nar8ra5oUZooYSoo2uDn?=
- =?iso-8859-1?Q?bkpCKvVfOK6q9ScUIGLUMxlCDODkXM3CaaXwxSvY8REV7qaoIE8ZAYt+Ou?=
- =?iso-8859-1?Q?Wz0TyTLF2t4/h/UMyM+Uwfenm5ZHVYRqa+eybO42kCyCorjuv1g4bLwMwS?=
- =?iso-8859-1?Q?RT5OTokyuyv+x+JviDZMPNPvqZS1AtuvSlX7HQwDT34yIXFUGMQtDQkgN9?=
- =?iso-8859-1?Q?H4odrAM3TkvV65UtL9XoM2eUxV098EevPYMiRwN8x5qlKW5n9YX2ZWASGn?=
- =?iso-8859-1?Q?M7MkJq3ZduselyxMPdXkIM+OkdsdZYHMtAFOP7ibrtQNN9IenXiRKSRdjO?=
- =?iso-8859-1?Q?osKmBXFlStiZC/WoVkI4PTgkkPXB3HLI4zUNftwToNRZcZjPYc7WkBqDV/?=
- =?iso-8859-1?Q?rdlj9l7asU8BDk6Vz2F0WLUxIsBIrdZ4dzz+dD4wSJGqsDoOLVbZNuh1l+?=
- =?iso-8859-1?Q?Jcu7Zg7+XP9S7B/L9L/OopZ5uAxePe0snNYv9+/DMmEFLfYF7dNY+hG4S4?=
- =?iso-8859-1?Q?QeRK5wIR/srmTAST9R4qlby14sqmQF4mVPmMr/l3EJax9E1ESI17nFxQv9?=
- =?iso-8859-1?Q?ICvb7tSifBsBMgjJ/m82jpUyPgA2LoUep2DPhJrPvQgFWEIjBz2oyOTwuq?=
- =?iso-8859-1?Q?rDUdmUxigyInKPDN4aO2WMO/lU2oKgs5Zux5Z/GeIQVaqW0zJbeMtAkGkc?=
- =?iso-8859-1?Q?2OW+cBwSsiX7XfwYSxsUfJa3VhaEiOAmaIfMkTJPCl6mBppSUEzfHraVlj?=
- =?iso-8859-1?Q?brFzfcMQwBuyJMzvWG+WnmPos+0PJkkv4c/qhhPOtdJMEEV0OeGuy/2BFQ?=
- =?iso-8859-1?Q?/KCAFTywVsNgdITJZlU9kX?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q1xDse6M
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso1404167f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 18:12:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796436723; x=1797041523; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MHax5o4TeJvatw1XpVvjNUaMUx9ngViQIaAYUAqc+vo=;
+        b=Q1xDse6MIo+zke1UP3dFBwMGfyQaIK5RampAyiWehYCozGwubI0LKzA9/f/oeK4Fk1
+         gZv37e7H3+xpfbpAsh+sae/8rj4iXViA3tNvpCiegaXQ+qFY6DcZciM1rGeHd+SCCqvn
+         VCDBZejgLLonxxzqOHsV6KiHoCFiaDj6vZReMTl/GKSVrv+T33rJtQ8oySd1/yLRzqf1
+         RCqzx7MWrITN6o+A8/iBo50jcik2NyPIQwB5fDKOPfxhs1JO3Z4ETJTfuEfBNgQ3SJIc
+         amx5F4XJ9GvXKvSYB2vPN1joNXfSUw0ud0XXGErqovRJtHcTfqRuHWwUqQvIIej928bI
+         BAYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796436723; x=1797041523;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MHax5o4TeJvatw1XpVvjNUaMUx9ngViQIaAYUAqc+vo=;
+        b=QGi/ldufgk8ZvpxiVlaNaDNSFw7gHu6VlF4o2b+ZAgRtpKD5YlpxXhooUo8Zlgecx8
+         cJLIKPrv655xxnQQGo7sGPtNSsB+w7ZEi5883c+RB8D7VhwI3OReUTEo0autOWeF95ve
+         ZhDCrLF3DhCl+jXeO7OUFE0803VXH/KnVviLkKPJFlNrdP+qu2NljyA3smzkm1WENuxA
+         bLrKOfq7byfGzYLZZGEn631O/A5mzCvI6xvpzn3sjuHioeFjnFUjE0dZfW6HzFxqbKa1
+         ziVKu03ZpUB8zPBF+UEU9sPu8TGMm9fzOyFNmQf+nPIaavQ499TuAPU4JhYrsAOIoRbW
+         ngpQ==
+X-Forwarded-Encrypted: i=1; AL+hErFo9aWf2BBrtgFqR7acEhCLNSeJRT0zSxCs6fQ6VnPTLPThKndrhuTi5bQiVtDdpr0IegSXAn0j0ASa/uI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkJbvdu43vPZYD845drL0PNUsogAAxpSjHW+AayWyGez/ILv3a
+	Ews+gdSBRSRas7Bk99yu6107nn3aHyxKpNATo/MQPbNik99+da1TKxvQ
+X-Gm-Gg: AZFdTZdH1Ruazdy7lQW3zCaJe6qHTnh2b2CK2jyvoIP94cKsZ2PD3QnqCHOwhSmhN9A
+	hmQZ92xjyCE2FI6fE0ualiz029f3Hl0snlKqdjn5HNpHRSv01DB5/Tp3qjRV9LrfoU+2vRirxGf
+	UKG0h90hLbP8AnQrA0Qs8RhGNhzh4j2qhEmuBlo8vhpjVizIaxoSnXitMoN16LS6hHHKuBBo3xt
+	Ulncx2QGVZMuagN88bGjLzu28JD0/A6W1ZRLBos3NkbVPKNsZtEcjLotSDwuENx76ifK5iRF7X1
+	hzkZUeFUQPAfTLwGM5hkyvqwvgG33FPJ3JG05uw5jk2I1xy/Xjv1gZHdRojyqbExvBScXLMugDP
+	afYAVRHfKTI3gZfWgGPn0eDufU6dHvQCW+iWPUYXQCL0AQzFIZ+yAxn9wD2DrmheRcZWXaDDd+/
+	JAZhkmRQSYlG48Ao6L02B30ljxkly0oWm0yf74vHEtL3pymghfO7ABEizqsyl4rMXPgP810Xwia
+	JaInMs0T2pvr2F2H2OGzEKY2T6Ds5Kq709asMg8evZps5tZMiZlQJf/cgS0e6uU6uV1d+bLj2Y3
+	0a3buYKZq3nGE+eA3baPxjJrh+ukPZES7GZcI4t+DQqKaaY5oPiYy95BMH5BtZOoTqq52kdksLz
+	/uDSn/d9lFAyJcD4=
+X-Received: by 2002:a5d:6f13:0:b0:490:a3e7:8af3 with SMTP id ffacd0b85a97d-4d1ea1d5fc3mr6827799f8f.35.1796436722861;
+        Fri, 04 Dec 2026 18:12:02 -0800 (PST)
+Received: from nixos-office (bl22-190-205.dsl.telepac.pt. [2.83.190.205])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8aadsm8458831f8f.18.2026.12.04.18.12.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 18:12:02 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+From: Julian Braha <julianbraha@gmail.com>
+To: richard.henderson@linaro.org,
+	mattst88@gmail.com,
+	linmag7@gmail.com
+Cc: linux-alpha@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Julian Braha <julianbraha@gmail.com>
+Subject: [PATCH] alpha: cleanup obsolete stack debugging code from lib/
+Date: Sat,  5 Dec 2026 02:11:59 +0000
+Message-ID: <20261205021159.1048305-1-julianbraha@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -165,109 +100,217 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR01MB11979.eurprd01.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 413387de-acb8-4f6d-ffe8-08df5274eed9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Dec 2026 02:10:28.5830
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR01MB8500
+Content-Transfer-Encoding: 8bit
 
-Hi Shakeel,=0A=
-=0A=
-I ran TLA+ models of patch 11 ("cgroup: don't hold cgroup_mutex for=0A=
-cgroup.kill") exhaustively with warpspec. No violations were found on=0A=
-the patch as posted, and disabling each added safeguard individually=0A=
-reproduces the bug it is meant to prevent.=0A=
-=0A=
-What was checked (LLM-drafted):=0A=
-=0A=
-Two models:=0A=
-- domain: root/A/B with sibling root/C, modeling processes and rmdir=0A=
-- threaded: root/A/B/C with sibling root/D, modeling individual threads=0A=
-  and switches to threaded=0A=
-=0A=
-Each run explores all interleavings of kills, forks (including=0A=
-CLONE_THREAD and CLONE_INTO_CGROUP), and migrations, bounded to 1-3=0A=
-forks and 1-2 migrations. Below, "host" means a writer in the initial=0A=
-pid ns, and "in-ns" means a writer inside the child pid ns (same ns as=0A=
-the pid ns init).=0A=
-=0A=
-Properties checked in every run:=0A=
- - every process in the tree at kill start, and every child it forks,=0A=
-   gets SIGKILL=0A=
- - a pid ns init is killed only by a writer outside its pid ns=0A=
- - no process with threads outside the tree is killed=0A=
- - nr_killing / nr_subtree_kills return to 0 after all writers finish=0A=
-=0A=
-Patch as posted:=0A=
-=0A=
-  scenario                                           states  fork/mig=0A=
-  -------------------------------------------------  ------  --------=0A=
-  domain:   1 host kill on A                            24M    2/2=0A=
-  domain:   1 in-ns kill on A                           13M    2/2=0A=
-  domain:   host kills on A & B, pid ns init in B     3.14G    2/2=0A=
-  domain:   in-ns kills on A & B                      1.20G    2/2=0A=
-  domain:   host kill on B + in-ns kill on A          2.67G    2/2=0A=
-  domain:   2 overlapping host kills on A             9.18G    2/2=0A=
-  domain:   host kills on A & C, tasks moving         9.22G    3/2=0A=
-  threaded: switches to threaded vs kill below          33M    1/2=0A=
-  threaded: kill on thread root B vs switch of A        49M    1/2=0A=
-  threaded: host kill on A, init threads in B          927M    2/2=0A=
-  threaded: in-ns kill on A, init threads in B         998M    2/2=0A=
-  threaded: host kill on A + in-ns kill on B           464M    1/1=0A=
-=0A=
-  All pass.=0A=
-=0A=
-Each mechanism was disabled on the same scenario as a passing run=0A=
-above (the migration kill and the CLONE_INTO_CGROUP check on "1 host=0A=
-kill on A", the EBUSY checks on "kill on thread root B vs switch of=0A=
-A", and the post_fork force on "host kill on A, init threads in B");=0A=
-in each case the model finds the bug it prevents.=0A=
-=0A=
-Limitations / not modeled:=0A=
-- Locked sections are atomic steps, and unlocked reads such as=0A=
-  cgroup_is_populated() are treated as consistent snapshots.=0A=
-- The task walk is assumed to return every task that stays in its=0A=
-  cgroup (checked separately for patch 01).=0A=
-- Not modeled: CLONE_NEWPID children, controller-driven css_set=0A=
-  changes, the extra threaded css_sets visited by=0A=
-  CSS_TASK_ITER_THREADED, lock ordering, refcount lifetimes, and=0A=
-  memory ordering (covered by lockdep / KCSAN rather than the model).=0A=
-=0A=
-Overall, patch 11's concurrency logic looks solid; the two races=0A=
-between pass 1 and pass 2 of patch 12 (cgroup_update_frozen() skipped=0A=
-for populated cgroups in pass 1) were the only issues found in the=0A=
-series.=0A=
-=0A=
-Thanks,=0A=
-Espen=0A=
-________________________________________=0A=
-From: Shakeel Butt <shakeel.butt@linux.dev>=0A=
-Sent: Saturday, December 5, 2026 12:35 AM=0A=
-To: Espen Tveit=0A=
-Cc: Tejun Heo; Andrew Morton; Johannes Weiner; Michal Koutny; Michal Hocko;=
- Roman Gushchin; Christian Brauner; Oleg Nesterov; Sebastian Andrzej Siewio=
-r; Suren Baghdasaryan; T.J. Mercier; Usama Arif; Meta kernel team; cgroups@=
-vger.kernel.org; linux-mm@kvack.org; linux-kernel@vger.kernel.org=0A=
-Subject: Re: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for c=
-group.freeze=0A=
-=0A=
-Hi Espen,=0A=
-=0A=
-On Fri, Dec 04, 2026 at 11:16:50PM +0000, Espen Tveit wrote:=0A=
-> Hi Shakeel,=0A=
->=0A=
-> While experimenting with a TLA+ solver (warpspec) against patch 12, I=0A=
-> found two races between pass 1 and pass 2. Details follow (LLM-drafted,=
-=0A=
-> cross-checked against the patch code):=0A=
-=0A=
-Thanks for the report, I will take a look. Can you also run your TLA+ solve=
-r=0A=
-against patch 11 ("cgroup/freezer: don't hold cgroup_mutex for cgroup.freez=
-e")?=0A=
+The 3 files stacktrace.c, dbg_stackkill.S, and dbg_stackcheck.S are
+currently dead code. No Makefile references them, no other C file
+includes them, and they can't be built manually.
+
+stacktrace.c has failed to build since commit ec2212088c42 ("Disintegrate
+asm/system.h for Alpha") moved START_ADDR from <asm/system.h> to
+<asm/setup.h>, and stackcheck.S failed to assemble and stackkill.S failed
+to link since pre-git commit 374eeee8a8a5 ("Update Alpha UP for
+thread_info and scheduler changes.") [1] because the offset generator
+stopped emitting TASK_SIZE and STACK_SIZE.
+
+Let's clean up this dead code.
+
+Link: https://git.kernel.org/pub/scm/linux/kernel/git/tglx/history.git/commit/?id=374eeee8a8a50e12278dfa37021df7b6efe506c3 [1]
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
+---
+ arch/alpha/lib/dbg_stackcheck.S |  28 ---------
+ arch/alpha/lib/dbg_stackkill.S  |  36 -----------
+ arch/alpha/lib/stacktrace.c     | 103 --------------------------------
+ 3 files changed, 167 deletions(-)
+ delete mode 100644 arch/alpha/lib/dbg_stackcheck.S
+ delete mode 100644 arch/alpha/lib/dbg_stackkill.S
+ delete mode 100644 arch/alpha/lib/stacktrace.c
+
+diff --git a/arch/alpha/lib/dbg_stackcheck.S b/arch/alpha/lib/dbg_stackcheck.S
+deleted file mode 100644
+index b3b6fc94f7f3..000000000000
+--- a/arch/alpha/lib/dbg_stackcheck.S
++++ /dev/null
+@@ -1,28 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-/*
+- * arch/alpha/lib/dbg_stackcheck.S
+- * Contributed by Richard Henderson (rth@tamu.edu)
+- *
+- * Verify that we have not overflowed the stack.  Oops if we have.
+- */
+-
+-#include <asm/asm-offsets.h>
+-
+-	.text
+-	.set noat
+-
+-	.align 3
+-	.globl _mcount
+-	.ent _mcount
+-_mcount:
+-	.frame $30, 0, $28, 0
+-	.prologue 0
+-
+-	lda	$0, TASK_SIZE($8)
+-	cmpult	$30, $0, $0
+-	bne	$0, 1f
+-	ret	($28)
+-1:	stq	$31, -8($31)	# oops me, damn it.
+-	br	1b
+-
+-	.end _mcount
+diff --git a/arch/alpha/lib/dbg_stackkill.S b/arch/alpha/lib/dbg_stackkill.S
+deleted file mode 100644
+index 6d9197e52a42..000000000000
+--- a/arch/alpha/lib/dbg_stackkill.S
++++ /dev/null
+@@ -1,36 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-/*
+- * arch/alpha/lib/dbg_stackkill.S
+- * Contributed by Richard Henderson (rth@cygnus.com)
+- *
+- * Clobber the balance of the kernel stack, hoping to catch
+- * uninitialized local variables in the act.
+- */
+-
+-#include <asm/asm-offsets.h>
+-
+-	.text
+-	.set noat
+-
+-	.align 5
+-	.globl _mcount
+-	.ent _mcount
+-_mcount:
+-	.frame $30, 0, $28, 0
+-	.prologue 0
+-
+-	ldi	$0, 0xdeadbeef
+-	lda	$2, -STACK_SIZE
+-	sll	$0, 32, $1
+-	and	$30, $2, $2
+-	or	$0, $1, $0
+-	lda	$2, TASK_SIZE($2)
+-	cmpult	$2, $30, $1
+-	beq	$1, 2f
+-1:	stq	$0, 0($2)
+-	addq	$2, 8, $2
+-	cmpult	$2, $30, $1
+-	bne	$1, 1b
+-2:	ret	($28)
+-
+-	.end _mcount
+diff --git a/arch/alpha/lib/stacktrace.c b/arch/alpha/lib/stacktrace.c
+deleted file mode 100644
+index 2b1176dd5174..000000000000
+--- a/arch/alpha/lib/stacktrace.c
++++ /dev/null
+@@ -1,103 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0
+-#include <linux/kernel.h>
+-
+-typedef unsigned int instr;
+-
+-#define MAJOR_OP	0xfc000000
+-#define LDA_OP		0x20000000
+-#define STQ_OP		0xb4000000
+-#define BR_OP		0xc0000000
+-
+-#define STK_ALLOC_1	0x23de8000 /* lda $30,-X($30) */
+-#define STK_ALLOC_1M	0xffff8000
+-#define STK_ALLOC_2	0x43c0153e /* subq $30,X,$30 */
+-#define STK_ALLOC_2M	0xffe01fff
+-
+-#define MEM_REG		0x03e00000
+-#define MEM_BASE	0x001f0000
+-#define MEM_OFF		0x0000ffff
+-#define MEM_OFF_SIGN	0x00008000
+-#define	BASE_SP		0x001e0000
+-
+-#define STK_ALLOC_MATCH(INSTR)			\
+-  (((INSTR) & STK_ALLOC_1M) == STK_ALLOC_1	\
+-   || ((INSTR) & STK_ALLOC_2M) == STK_ALLOC_2)
+-#define STK_PUSH_MATCH(INSTR) \
+-  (((INSTR) & (MAJOR_OP | MEM_BASE | MEM_OFF_SIGN)) == (STQ_OP | BASE_SP))
+-#define MEM_OP_OFFSET(INSTR) \
+-  (((long)((INSTR) & MEM_OFF) << 48) >> 48)
+-#define MEM_OP_REG(INSTR) \
+-  (((INSTR) & MEM_REG) >> 22)
+-
+-/* Branches, jumps, PAL calls, and illegal opcodes end a basic block. */
+-#define BB_END(INSTR)						\
+-  (((instr)(INSTR) >= BR_OP) | ((instr)(INSTR) < LDA_OP) |	\
+-   ((((instr)(INSTR) ^ 0x60000000) < 0x20000000) &		\
+-    (((instr)(INSTR) & 0x0c000000) != 0)))
+-
+-#define IS_KERNEL_TEXT(PC) ((unsigned long)(PC) > START_ADDR)
+-
+-static char reg_name[][4] = {
+-	"v0 ", "t0 ", "t1 ", "t2 ", "t3 ", "t4 ", "t5 ", "t6 ", "t7 ",
+-	"s0 ", "s1 ", "s2 ", "s3 ", "s4 ", "s5 ", "s6 ", "a0 ", "a1 ",
+-	"a2 ", "a3 ", "a4 ", "a5 ", "t8 ", "t9 ", "t10", "t11", "ra ",
+-	"pv ", "at ", "gp ", "sp ", "0"
+-};
+-
+-
+-static instr *
+-display_stored_regs(instr * pro_pc, unsigned char * sp)
+-{
+-	instr * ret_pc = 0;
+-	int reg;
+-	unsigned long value;
+-
+-	printk("Prologue [<%p>], Frame %p:\n", pro_pc, sp);
+-	while (!BB_END(*pro_pc))
+-		if (STK_PUSH_MATCH(*pro_pc)) {
+-			reg = (*pro_pc & MEM_REG) >> 21;
+-			value = *(unsigned long *)(sp + (*pro_pc & MEM_OFF));
+-			if (reg == 26)
+-				ret_pc = (instr *)value;
+-			printk("\t\t%s / 0x%016lx\n", reg_name[reg], value);
+-		}
+-	return ret_pc;
+-}
+-
+-static instr *
+-seek_prologue(instr * pc)
+-{
+-	while (!STK_ALLOC_MATCH(*pc))
+-		--pc;
+-	while (!BB_END(*(pc - 1)))
+-		--pc;
+-	return pc;
+-}
+-
+-static long
+-stack_increment(instr * prologue_pc)
+-{
+-	while (!STK_ALLOC_MATCH(*prologue_pc))
+-		++prologue_pc;
+-
+-	/* Count the bytes allocated. */
+-	if ((*prologue_pc & STK_ALLOC_1M) == STK_ALLOC_1M)
+-		return -(((long)(*prologue_pc) << 48) >> 48);
+-	else
+-		return (*prologue_pc >> 13) & 0xff;
+-}
+-
+-void
+-stacktrace(void)
+-{
+-	instr * ret_pc;
+-	instr * prologue = (instr *)stacktrace;
+-	unsigned char *sp = (unsigned char *)current_stack_pointer;
+-
+-	printk("\tstack trace:\n");
+-	do {
+-		ret_pc = display_stored_regs(prologue, sp);
+-		sp += stack_increment(prologue);
+-		prologue = seek_prologue(ret_pc);
+-	} while (IS_KERNEL_TEXT(ret_pc));
+-}
+-- 
+2.56.1
+
