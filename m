@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796436946;
-	b=NNTc/KwFyepx9Il6NloletqhK8asqDRJXVrsb2DyyKxl18ip1bJDeoMaOhQ9tX87rilB
-	 lBbuOCQkRwBb2WNeijRK4mKys0cwb1SHe6B4ACtKkGfEG2YmMj+4IQDUNFHvfGo4RyCWC
-	 oLtHO3a9tN6UkL5Z80nH9ulDXj6cvMsz1vPNWGeraHiwA3roiBCMbVdne5uQUzfIwA6mT
-	 WIXaRam6xaKhfxNHcEayyd4iP6EFUAeQBraQOC1zjjkarBxCEEm8WJK6/1zlkK7hK5/EI
-	 wQvdMiYW8jTIHIvtMLcivVOOcUj29P8uVtiMJ7WTn4eIcMlLR85zAKauWXUUe52H6Hg==
+	t=1796437162;
+	b=G3jL1bp3RX/QCYHONf0AN5+n6BZqMKmSbR+HTBCn8jmNhl2ByPoFAU2KYzkyHfNtRSsq
+	 s1SGr4WcdjJt9pfbm+Hn6IByXcfxVA8vjTBLf4Ydo4ReAdGxf60W64BZcU/BEZ8rSLNh0
+	 lZ3ARYeKDS16jMzaXIki1AV49CVr9MIWyuwuRP5SMSGHCSRjcN8eM9g1lxO9qb2oZOxyi
+	 uHCRRkatCziZcwdR43OLYKLgazPByJhiF4yWXqgt5DYyhHdLHqEauU8Ds8wqMDXc1lVHe
+	 +omH6yk/WSbGUi+78FXhBtfrtYavklEc7P/vLLnwGscdlYo/c+v3+8e9J/EJi9rex2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796436946;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DiLVe1gMxpheEZJ0A1BpnArFCYONIPYeErO5H9zSFz0=;
-	b=2WKkrtVZzu5t7RZn3aOEi1olwffBRv7/0hM3WyFEIBQVGk91ay5KSyK3Sg868II+4qBH
-	 AFYSyTUu2KxA1Ny5bqvIU4IyJ+hhPOZwDckDXTaqiFtvcC2o04qkZVQC1EfHUGHddcKp3
-	 VknM1uomeHiVeg5jEkoDXfzF9r44n56ALCR29JH1b4cuhKUmQeDtm6Sx3drY046qfBz6R
-	 IBKNkF6iJYuOJC+k2DfxwH+oG2i0AAsiUMmh0w9pI0BNBqpATaV2InJhSgcOo+BpLcUd8
-	 05tuWws8VRNYDMDYUlbWJka98+3zdtWaPcUKlUuu1m/fMlK1O/5g4ODEPHxBIkO8dNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796437162;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=UY3qG8kqyjzA7t1TzFuHyYfrY+nuIR9b+vDT/giNllA=;
+	b=x2/kvUfughGiXXGcmMgd5JjNHGTZhSDMXlSE4AKB74wFt6Kf+bOt2CHHcCcuc37i4VCm
+	 qUtlx4oLi0PCCE5LprB8bhoMXd27F+Nbr7s1IFaxS/d7t9PhJt+DsGVbrevTkVidgTySZ
+	 xEi3p/jl5wofP/k57lDI/IJDz3vsx0u+Lmo4Yeu0DEKfy7/Kft2Lhiw2GO+6MhLaTctdk
+	 nxEcZu5CMyD8Qfer0FSCwv0ZuxteeJEJXTEhzUkEGsgewv9bo4Luaan0ShsLJa6UcmW1R
+	 xUxp721Nnn1vkIkLneXNAqXWBG9gq/TteCWIxk6/8TuruSzQlx76kTNoT1GvSPKqMrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECkny4KA;
-	arc=none smtp.remote-ip=74.125.229.4
-Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqJYJ7CL;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB9B606A32C
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 02:15:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB9B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88632606A32F;
+	Sat,  5 Dec 2026 02:19:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88632606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECkny4KA
-Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-387362aa672so611652eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 18:15:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqJYJ7CL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796436945; x=1797041745; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DiLVe1gMxpheEZJ0A1BpnArFCYONIPYeErO5H9zSFz0=;
-        b=ECkny4KA1ZvApcZhP0/UDzzIae5rt6SWXpsTdIJD6+1olVr/7Ggi3wQQsox8FTWZfw
-         JV8X06pnOKPPM4viCLQv+2rE6W4NtCihEMjIxQrnR/s2ICiT579JyeYjGWaRVhAxdObD
-         ltZWoZxX85Wt8rogMoWU5kVB91zFXOUqcUCQBLjd1kTgwgR1clOx38ojTqsWcDbXKP+P
-         CY2Md1FAGy8LRN48urVsGpZgvxK6TQ+zFmZ8DIoVvXw6WlL347fePx15QZXhPqoSxp6l
-         QvNY8dxMaAx07wmw08IdlBQUDwyKV3dDUp1u/nQmV/GmRY/CCp+PBk7Mtnet3/zOGy3f
-         f/UA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796436945; x=1797041745;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DiLVe1gMxpheEZJ0A1BpnArFCYONIPYeErO5H9zSFz0=;
-        b=czU0wUeNUP3lZrUJZSwoP2+F6HVKwFhsOhUXPA6lPwzpVhM9cWVQtc6iWdaX0KeDDx
-         OSW2M/6oMyRN34INaIP/DFUPWv1PRXgVzXre4AwXRxg+xs9YMh2hPx3KldAWWhFxPI1D
-         84tjfY2T7bbRVNhvfcuEilMDjKry1UEY3bfZZRaInyEQ8K1bj3vJqrPhhSeM/HTi3q79
-         WTow7pl/ksgbQJA2f3is2LCoSFWUmSfXnmwnfEsAqzyKB3wsW8p/lZDdsPf6RtyiuM2l
-         znNL3mZf+WM3yEEnIlfNeQucp97W7XAABqbJi2UnwKQ+fJDOcre+Fs2xDpNS4aNc7+wE
-         k20g==
-X-Forwarded-Encrypted: i=1; AL+hErGlBD5NPXk1v7LVzIjaYP7jEbVJnKFK4IWg0CfPGksPhGE69XgqAkRNpiIl0O6cRr9u1oJuGvTX1SAtRcw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2GT1SaQ01AGZytJyqS6nO4hwuoejHUJUl3gfx+qMzZkhX6ZkX
-	ESR8CmSI5KNA4BVsHes0Gyf7AnRlTjMS7sArqshUKRJjS5/MiEPpUgEc
-X-Gm-Gg: AZFdTZdV2zLGcjSTFzyLRuvvvg+n1/wTk5ntJP1lN4ixALYVy3AD9e8UolSvh6U7HHT
-	OLLocPh1YGpgf/x4XW5Ofwyxx1nqlqjnQ5bNILvx3/RmqxMZIC9oHhZ/lhCGnqzu3ZOA3pkrcob
-	EBOnkGjNzM3FR8PmGDfKa38Phay4MiBJrR16YjItzoBCx4FmDp1DIKeILjl4dBuefK0E0A89gdY
-	vjVvP4ttMjOOw/NX6PjSRP9JTkQ94E77YQrCsaM6mY9HD3yHUgDGTsUq+wZXBCjht8CIAiHcU99
-	CCW2GTyojf/2hapsBCQizzsqBTb9Ub8tFJ8nWOYxQLoeT/SC775t6UeqZHFB6ibWRnwetYwd2um
-	FwtVUGWZChBIrL27rnTQG7R2HVexXo4+G87I1YDUtYkf9LOi0ptBAEoxhABz+bwhD79fakMo+x4
-	G3BTVIDJwurmwnSTHV32WBvk9myIkHAxArWLbZtTxVesSBSbyEvX5uKkScKM+V69MHka8FpmM1S
-	Hd5ms1gGs0gzmOLlkLDAHgUcrHrH4MAtPacYa4jI2LlyHm5fyzhGubaLohu2p8K1ziBiq3h7TPi
-	w4Vcarf4nB0QTkcVVNeQLm3g2s4tfXnw6+k6kUsKeFzLB8eYbfw/85cKopFsXPapSfG/u+flV+X
-	l/2I6UpybxBUmyrJj62krOMsNt0cuUShOXdyo/Vpb
-X-Received: by 2002:a05:7301:705:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-38751fbfe04mr3735333eec.3.1796436944650;
-        Fri, 04 Dec 2026 18:15:44 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm13029614eec.28.2026.12.04.18.15.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 18:15:44 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: akpm@linux-foundation.org,
-	brauner@kernel.org
-Cc: me@black-desk.cn,
-	jannh@google.com,
-	jack@suse.cz,
-	paul@paul-moore.com,
-	oleg@redhat.com,
-	adobriyan@gmail.com,
-	jstultz@google.com,
-	kees+treewide@kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dennylin0707@gmail.com
-Subject: [PATCH] proc: also check the opener's capability for timerslack_ns
-Date: Sat,  5 Dec 2026 02:15:12 +0000
-Message-ID: <20261205021512.42028-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796437161; x=1827973161;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=UY3qG8kqyjzA7t1TzFuHyYfrY+nuIR9b+vDT/giNllA=;
+  b=XqJYJ7CLBdexmNz679JygaHKeAaVhhivbFn8q5tnglgZoh+N5l6hACZX
+   cFik9VTDxMBlo5s1bkSI+xTdyKEKXySXpw+fLfvM80asTV3hLaTPeEX43
+   E5n7ek3AEoHXJi4Powf0O7l/Dp0+5EfJt+55MVClqz7aPom1nPRYPhT5K
+   kk+qkDGnx4ewviTT1o1fj4lWvQ4ImhwJQod8TQYeOWsSJlf4zd8BPUujp
+   Cmh2zNWbzQYuXMxFlmjhiC+W1OhW+qVMZcfVEgb1nyTurenv+OXvXr7EL
+   c+IBfXzqKEh2Z/5WlXDLXdEfL9xTjy2kPU3q7YgKr2ynmvg9KQJrkbHMp
+   g==;
+X-CSE-ConnectionGUID: GCp75II8Qgya8lB1Ntp/Qw==
+X-CSE-MsgGUID: ef2rlACVRTqFIetQdarAsA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5406670"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5406670"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:19:20 -0800
+X-CSE-ConnectionGUID: X0aeOggARhOUy0+2EkbrFQ==
+X-CSE-MsgGUID: yi5f4g+CR067Hk1QRKni7Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14476874"
+Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:19:16 -0800
+Message-ID: <ba6e9695-51ae-4b9b-a10f-1257d69bb569@linux.intel.com>
+Date: Sat, 5 Dec 2026 10:19:13 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,44 +72,316 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Pranjal Shrivastava <praan@google.com>,
+ Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
+ Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ David Matlack <dmatlack@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Vipin Sharma
+ <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>,
+ Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
+Subject: Re: [PATCH v8 17/18] iommufd: Add APIs to preserve/unpreserve a vfio
+ cdev
+To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ David Woodhouse <dwmw2@infradead.org>
+References: <20261123044949.3610702-1-skhawaja@google.com>
+ <20261123044949.3610702-18-skhawaja@google.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261123044949.3610702-18-skhawaja@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-timerslack_ns_write() checks CAP_SYS_NICE against the task that calls
-write() when the target is another task. /proc/<pid>/timerslack_ns is
-mode 0666, so a task without the capability can open the file of any
-other task, including one owned by root, and have a privileged process
-write to that file descriptor, for example a set-user-ID program that
-inherits it as standard output. The write then changes the timer slack
-of a task that the opener is not allowed to change.
+On 11/23/2026 12:49 PM, Samiullah Khawaja wrote:
+> Add APIs that can be used to preserve and unpreserve a vfio cdev. Use
+> the APIs exported by the IOMMU core to preserve/unpreserve device.
+> 
+> The LUO token of the preserved iommufd is fetched and returned back to
+> the caller as that can be used during restore to get the restored
+> iommufd.
+> 
+> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+> Reviewed-by: Pranjal Shrivastava <praan@google.com>
+> ---
+>   drivers/iommu/iommufd/device.c          | 154 ++++++++++++++++++++++++
+>   drivers/iommu/iommufd/iommufd_private.h |   3 +
+>   drivers/iommu/iommufd/liveupdate.c      |  26 ++++
+>   include/linux/iommufd.h                 |  27 +++++
+>   4 files changed, 210 insertions(+)
+> 
+> diff --git a/drivers/iommu/iommufd/device.c b/drivers/iommu/iommufd/device.c
+> index 1b0bdf57ac8a..ebfc96445f71 100644
+> --- a/drivers/iommu/iommufd/device.c
+> +++ b/drivers/iommu/iommufd/device.c
+> @@ -2,6 +2,7 @@
+>   /* Copyright (c) 2021-2022, NVIDIA CORPORATION & AFFILIATES
+>    */
+>   #include <linux/iommu.h>
+> +#include <linux/iommu-liveupdate.h>
+>   #include <linux/iommufd.h>
+>   #include <linux/pci-ats.h>
+>   #include <linux/slab.h>
+> @@ -686,6 +687,10 @@ int iommufd_hw_pagetable_attach(struct iommufd_hw_pagetable *hwpt,
+>   	int rc;
+>   
+>   	mutex_lock(&igroup->lock);
+> +	if (iommufd_device_is_preserved(idev)) {
+> +		rc = -EBUSY;
+> +		goto err_unlock;
+> +	}
+>   
+>   	attach = xa_cmpxchg(&igroup->pasid_attach, pasid, NULL,
+>   			    XA_ZERO_ENTRY, GFP_KERNEL);
+> @@ -869,6 +874,10 @@ iommufd_device_do_replace(struct iommufd_device *idev, ioasid_t pasid,
+>   	int rc;
+>   
+>   	mutex_lock(&igroup->lock);
+> +	if (iommufd_device_is_preserved(idev)) {
+> +		rc = -EBUSY;
+> +		goto err_unlock;
+> +	}
+>   
+>   	attach = xa_load(&igroup->pasid_attach, pasid);
+>   	if (!attach) {
+> @@ -1135,6 +1144,9 @@ void iommufd_device_detach(struct iommufd_device *idev, ioasid_t pasid)
+>   {
+>   	struct iommufd_hw_pagetable *hwpt;
+>   
+> +	if (pasid == IOMMU_NO_PASID)
+> +		iommufd_device_unpreserve(idev);
 
-Require the capability from the opener of the file as well as from the
-writer: check file_ns_capable() in addition to ns_capable().
+Could you add a comment explaining why detaching IOMMU_NO_PASID silently
+unpreserves the device?
 
-Fixes: 5de23d435e88 ("proc: add /proc/<pid>/timerslack_ns interface")
-Reported-by: Chen Linxuan <me@black-desk.cn>
-Closes: https://lore.kernel.org/all/CAC1kPDNf6CYcwJkQKtP2Rd3xy2MwCz9G-z6ay_GEXAOLK1iO8w@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
- fs/proc/base.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> +
+>   	hwpt = iommufd_hw_pagetable_detach(idev, pasid);
 
-diff --git a/fs/proc/base.c b/fs/proc/base.c
-index dc3c58478116..bea31e8e8520 100644
---- a/fs/proc/base.c
-+++ b/fs/proc/base.c
-@@ -2733,7 +2733,8 @@ static ssize_t timerslack_ns_write(struct file *file, const char __user *buf,
- 
- 	if (p != current) {
- 		rcu_read_lock();
--		if (!ns_capable(__task_cred(p)->user_ns, CAP_SYS_NICE)) {
-+		if (!file_ns_capable(file, __task_cred(p)->user_ns, CAP_SYS_NICE) ||
-+		    !ns_capable(__task_cred(p)->user_ns, CAP_SYS_NICE)) {
- 			rcu_read_unlock();
- 			count = -EPERM;
- 			goto out;
+This also races with iommufd_device_preserve(). igroup->lock is dropped
+between iommufd_device_unpreserve() and iommufd_hw_pagetable_detach(),
+so a concurrent iommufd_device_preserve() can slip into that window, see
+the device still attached, and succeed. The device then ends up detached
+while still marked as preserved.
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
--- 
-2.43.0
+>   	if (!hwpt)
+>   		return;
+> @@ -1749,3 +1761,145 @@ int iommufd_get_hw_info(struct iommufd_ucmd *ucmd)
+>   	iommufd_put_object(ucmd->ictx, &idev->obj);
+>   	return rc;
+>   }
+> +
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +static bool _iommufd_device_has_pasid_attachments(struct iommufd_device *idev)
+> +{
+> +	struct iommufd_group *igroup = idev->igroup;
+> +	unsigned long start = IOMMU_NO_PASID;
+> +
+> +	if (xa_find_after(&igroup->pasid_attach, &start, UINT_MAX, XA_PRESENT))
+> +		return true;
+> +
+> +	return false;
 
+Nit: this can simply be
+
+         return xa_find_after(...) != NULL;
+
+?
+
+Also, how about dropping the leading underscore. There is no non-
+underscore version of this helper.
+
+> +}
+> +
+> +/**
+> + * iommufd_device_preserve() - Preserve an iommufd device across live update
+> + * @s: Live update session
+> + * @idev: Target iommufd device
+> + * @iommufd_tokenp: Pointer to store outgoing iommufd token
+> + *
+> + * Return: 0 on success, or negative error code.
+> + */
+> +int iommufd_device_preserve(struct liveupdate_session *s,
+> +			    struct iommufd_device *idev,
+> +			    u64 *iommufd_tokenp)
+> +{
+> +	struct iommufd_hwpt_paging *hwpt_paging;
+> +	struct iommufd_hw_pagetable *hwpt;
+> +	struct iommufd_attach *attach;
+> +	struct iommufd_group *igroup;
+> +	int ret;
+> +
+> +	if (!idev)
+> +		return -EINVAL;
+> +
+> +	if (iommufd_device_is_noiommu(idev))
+> +		return -EOPNOTSUPP;
+> +
+> +	igroup = idev->igroup;
+> +	mutex_lock(&igroup->lock);
+> +	if (idev->liveupdate_preserved) {
+> +		ret = -EBUSY;
+> +		goto out;
+> +	}
+> +
+> +	if (_iommufd_device_has_pasid_attachments(idev)) {
+> +		ret = -EOPNOTSUPP;
+> +		goto out;
+> +	}
+> +
+> +	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
+> +	if (!attach) {
+> +		ret = -ENOENT;
+> +		goto out;
+> +	}
+> +
+> +	if (!xa_load(&attach->device_array, idev->obj.id)) {
+> +		ret = -ENOENT;
+> +		goto out;
+> +	}
+> +
+> +	hwpt = attach->hwpt;
+> +	if (!hwpt_is_paging(hwpt)) {
+> +		ret = -EOPNOTSUPP;
+> +		goto out;
+> +	}
+> +
+> +	hwpt_paging = to_hwpt_paging(hwpt);
+> +	ret = liveupdate_get_token_outgoing(s, idev->ictx->file, iommufd_tokenp);
+> +	if (ret)
+> +		goto out;
+> +
+> +	if (!hwpt_paging->liveupdate_preserved) {
+> +		ret = -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	ret = iommu_preserve_device(hwpt_paging->common.domain,
+> +				    idev->dev,
+> +				    *iommufd_tokenp);
+> +
+> +	if (!ret)
+> +		idev->liveupdate_preserved = true;
+> +out:
+> +	mutex_unlock(&igroup->lock);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(iommufd_device_preserve, "IOMMUFD");
+> +
+> +/**
+> + * iommufd_device_unpreserve() - Unpreserve an iommufd device
+> + * @idev: Target iommufd device
+> + */
+> +void iommufd_device_unpreserve(struct iommufd_device *idev)
+> +{
+> +	struct iommufd_hwpt_paging *hwpt_paging;
+> +	struct iommufd_hw_pagetable *hwpt;
+> +	struct iommufd_attach *attach;
+> +	struct iommufd_group *igroup;
+> +
+> +	if (!idev)
+> +		return;
+> +
+> +	igroup = idev->igroup;
+> +	mutex_lock(&igroup->lock);
+> +	if (!idev->liveupdate_preserved)
+> +		goto out;
+> +
+> +	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
+> +	if (!attach) {
+> +		WARN(1, "IOMMU_NO_PASID attachment not found");
+> +		goto out;
+> +	}
+> +
+> +	hwpt = attach->hwpt;
+> +	if (WARN(!hwpt_is_paging(hwpt), "Attached HWPT is not a paging HWPT"))
+> +		goto out;
+> +
+> +	hwpt_paging = to_hwpt_paging(hwpt);
+> +	if (!hwpt_paging->liveupdate_preserved) {
+> +		WARN(1, "Attached domain is not preserved");
+> +		goto out;
+> +	}
+> +
+> +	iommu_unpreserve_device(idev->dev);
+> +	idev->liveupdate_preserved = false;
+> +out:
+> +	mutex_unlock(&igroup->lock);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(iommufd_device_unpreserve, "IOMMUFD");
+> +
+> +/**
+> + * iommufd_device_is_preserved() - Check if an iommufd device is preserved
+> + * @idev: Target iommufd device
+> + *
+> + * Return: true if preserved, false otherwise.
+> + */
+> +bool iommufd_device_is_preserved(struct iommufd_device *idev)
+> +{
+> +	return idev && idev->liveupdate_preserved;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(iommufd_device_is_preserved, "IOMMUFD");
+> +#endif
+
+[...]
+
+> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
+> index 3087f5b2def8..1ad2a21cfcdf 100644
+> --- a/include/linux/iommufd.h
+> +++ b/include/linux/iommufd.h
+> @@ -9,6 +9,7 @@
+>   #include <linux/err.h>
+>   #include <linux/errno.h>
+>   #include <linux/iommu.h>
+> +#include <linux/liveupdate.h>
+
+Nit: Would a forward declaration of "struct liveupdate_session;" be
+enough here? There seems to be no need to pull liveupdate.h into every
+user of linux/iommufd.h.
+
+>   #include <linux/refcount.h>
+>   #include <linux/types.h>
+>   #include <linux/xarray.h>
+> @@ -215,6 +216,14 @@ int iommufd_access_rw(struct iommufd_access *access, unsigned long iova,
+>   int iommufd_vfio_compat_ioas_get_id(struct iommufd_ctx *ictx, u32 *out_ioas_id);
+>   int iommufd_vfio_compat_ioas_create(struct iommufd_ctx *ictx);
+>   int iommufd_vfio_compat_set_no_iommu(struct iommufd_ctx *ictx);
+> +
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +int iommufd_device_preserve(struct liveupdate_session *s,
+> +			    struct iommufd_device *idev,
+> +			    u64 *iommufd_tokenp);
+> +void iommufd_device_unpreserve(struct iommufd_device *idev);
+> +bool iommufd_device_is_preserved(struct iommufd_device *idev);
+> +#endif
+>   #else /* !CONFIG_IOMMUFD */
+>   static inline struct iommufd_ctx *iommufd_ctx_from_file(struct file *file)
+>   {
+> @@ -399,4 +408,22 @@ static inline void iommufd_viommu_destroy_mmap(struct iommufd_viommu *viommu,
+>   {
+>   	_iommufd_destroy_mmap(viommu->ictx, &viommu->obj, offset);
+>   }
+> +
+> +#if !IS_ENABLED(CONFIG_IOMMU_LIVEUPDATE) || !IS_ENABLED(CONFIG_IOMMUFD)
+> +static inline int iommufd_device_preserve(struct liveupdate_session *s,
+> +					  struct iommufd_device *idev,
+> +					  u64 *iommufd_tokenp)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline void iommufd_device_unpreserve(struct iommufd_device *idev)
+> +{
+> +}
+> +
+> +static inline bool iommufd_device_is_preserved(struct iommufd_device *idev)
+> +{
+> +	return false;
+> +}
+> +#endif
+>   #endif
+
+Thanks,
+baolu
