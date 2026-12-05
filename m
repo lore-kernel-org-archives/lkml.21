@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472974;
-	b=YdJCgAnvasyg9Xiqk2rB+/Tv1rvypka9X+/DuDuE0U3SiQ1LgxwAvyd/d2bgz971aL8/
-	 4/BC/ZfA9K2i4Cj/3X2NE5RYJyGSpBVQhfETBLs85CrBfjlGwxBvbrqyEDL98L8jthKCS
-	 zsDNlvlgiEwCa0dkHgqrgtQALJLXX3SCuXZz1xhk67BpMpS+JfPhCH/ODs4KH2tQTQJ8t
-	 O3P1H4uUDWs1vE26TgeKW1Lig8bSJbe94syTKmMdc9Gs3DxPq+hVpQNESlnS14OcBHBmw
-	 BNnVkIoCTjKsudQYcDw86gV5hZOX0AVZ9LtbTtsqdtWes375lbmlxQjCm9ztcpjxQGw==
+	t=1796473026;
+	b=cNhWRkY/gzPmYRK7XkfZUMKeRxNyp7YkzdK2z0i0QpF9MfvLa3nv/36zfpyDCEayLQFR
+	 CYXtP0SMMHc06eUKW40nd98P430uPGkm4Bk1bXKrgVBbl1LeNiHFJZOCkaR64b1nT82lK
+	 qIqebXcY8AAgh5KKq1vKBW+ob2kw0YsIUbrGolflONqMvUqeJgh9IZkwgmIMyhA8F6fn+
+	 Bc647cOQjVW+p18UGEmoRHEMa09vGL0YO6fYqzs/zs1hxvcxdvpD6DRNuM4IAT2cvYBSr
+	 iYn/tqz6jEj5cm8Idnxz/i+FobftrOcZG/eeIacaIrbub42mMcOijXX9QcTh7iA1MDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472974;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473026;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9w99WITR3V9JyVLOMOFVtLBrp6hMVfhfkhVzOZjF4YI=;
-	b=oUOawdMz74Gfz/DUpC5MtkwCmKmVSmwO2QVqNpnjuGgLPNIzuh+/v8iaVVYa2N5lTKiP
-	 LMPAQDMjf9DiwEvIh5UIakpt5oz/LIrPbhmZsGLBrtj8/FsOeUZamUAQ8i/mRZgb7Pwq9
-	 xOD+Ppj/1hO05PR8c/UhnjVq/yu2kcforpeaRStuUtwPmblkbhc7jAUDlk5NDFZ4ZRDj2
-	 e8VnYZYwuzefgKrwK3uerTucEDyv5VVXQQdPPIxCvgaSQ3mTz5bMrQVhlP7z0EB4m/cj3
-	 BUGClkC+szoWok5TAbpQVY3cVrhnNM0+4KCFC5/oLB3TEw4/5Ozfg7InQY/Y/sqx8SA==
+	bh=f1ZXAfybsr8Fiv58faaUpY1fV7nr0IymiTbeLLHYgwk=;
+	b=MIZlbCwxWY6+cIQC367QcvvERV+yQeM1Pt6PLgXuI6mXitZhbK8UPsVoUbxNSjOCCf7z
+	 3VpFHEdvSR97q/P8C29QyhzF21RPy9/834NAV6RsiRuwDI2i8XUqFQ1i9VhzeO0ogSdDn
+	 WFr6HLP8jMAtV1pgrj6BFPfQxsUm3wkOyPS9E7HYRKaifOf3TPkgpfncT2DziiHyb40ws
+	 xMQfVE8ICY2K1x6mSUK6ZpOhkNx048Jikm6/tku99Zxi/5bx8AWbbaJr0PgUAqEJBhAcP
+	 QN9BX2eqqoWi1gdsmurB7v+eqQ3lb2AsjA34GJUg3vJoYt+p7OGmgN8JSNDtW9CONDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=uQ8djdX0;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JtRI5697;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6413A606A322;
-	Sat,  5 Dec 2026 12:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6413A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC651606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC651606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=uQ8djdX0
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=9w99WITR3V9JyVLOMOFVtLBrp6hMVfhfkhVzOZjF4YI=; t=1796472974; x=1797682574; 
-	b=uQ8djdX05szNJsOIDEc5gSLKdwME0sXDIe9G9AK3XwCLvnk5grDhMVImWh07er7XVTH4LtS+Lvl
-	AJxnwl/0D4okCXBejSUSlqowZ09IWQIMYvlbOO7gsANwfqf5+4bhUjenvNYSn7ONBqKFoF+w+nCPM
-	4MEzOgDz44FzU9OLD+hKKXmtbcnLONG/9RqO9J+VUbB1JwNT4GqdaAuTAEUFEXjxtiNdsN4T/xQ8R
-	4jJ0ETRJoeq5a6Pc9m7MCdKxhVWkMJdNqi4638cg3UqyuALgXQbflH66aEbeS3u7tOmx1K82Kx37L
-	flvhqXHAyGMVCtS30M3ehy5n8H1jB/sOL9OQ==;
-Date: Sat, 5 Dec 2026 13:16:01 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Luka Panio <lukapanio@gmail.com>
-Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
- pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
- mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/6] backlight: aw99706: Add Awinic AW99703 support
-Message-ID: <20261205131601.37d78f97@kemnade.info>
-In-Reply-To: <20261205005118.884885-1-lukapanio@gmail.com>
-References: <20261205005118.884885-1-lukapanio@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JtRI5697
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-387486ad5abso2902085eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 04:17:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796473025; x=1797077825; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f1ZXAfybsr8Fiv58faaUpY1fV7nr0IymiTbeLLHYgwk=;
+        b=JtRI5697uNtERDsPh75OFSoQVPipipcXgUlihrHHZ8IWP5ry4ISvsbQQkajO0eyMDJ
+         vg9LB4zzTtqwvIQHlNwbBqchd4e6IBsPKj216/QrGvtM5K+i5rqRZPH67yRrm6wXGl6c
+         vqbSpIrS+gpdupltmkww1NWgrgP5A4nEnD256kA52tdkBPZgLZp0WbHwMl11Or9lZsu/
+         s2n5ysLcI5dmafkGliQXCnRrsJao1KHQ6GqMNp7g4bPh1MWk+DyXqglA/d7dMEHzLQjK
+         /PywT3aTNGSMLA+diQlAYfrL4Ley0EwQrHTAIhkuIMfZaWSXNk6DTu9pPqAuCwabk2x9
+         ltng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796473025; x=1797077825;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=f1ZXAfybsr8Fiv58faaUpY1fV7nr0IymiTbeLLHYgwk=;
+        b=K7xaz9gQ07Ia+1Cq7w7Uo8v94ESmXIQwyrSP8iaCm8kbPMIcoYamHNtTc2s19TNBZU
+         e9yFF/pIkNP5PmrHHnpRX5niqUMoaLlGcTNrl0QEpEXQGEDsR1L7qAe6aeDts4Xv6eiT
+         TEAWqsKAzgci5Wjubd/1cmI/tZW/pCYegjUWK0u7iTpbubV4ZEbYlDyUASqAWHUeLJWQ
+         1YIYTJy6fFY7vNx3v9SCXZGZuU1+ZjuksIaVNxZNC7xnLGfIuqr5vl/JZ/dQEH/bhWoA
+         jJluNh3ncABBJzad7XofIj3gJ+Ms/Chy2mtPdceY38Gk+sH9E3/fDh8RO1oNZ8y3Y/B5
+         GZNg==
+X-Gm-Message-State: AB4q+uEDk1LR2exJmvr5dPHmetKj7sjg8skfQt2gVs65EoxoNNhLyOpN
+	/w99iNq5NSES6lKHtScJOGAg+MM7JvweRCV4EYsR0rKN95arX7fze/5g
+X-Gm-Gg: AZFdTZcDjt8SbGI8cnJYOxiFGXwGvMkROTGl9VBXaCPdY9DiIKNcyAvotIC44mb8UxM
+	8WZtjw3D0fZ7E5WjMKyYX1i0hnBFybC9h/AZcFVem4pBYHpnFT6PhhOcIACxuhKCg9ta/rq1Ru2
+	OuLZDAWfrN1G6eiHs30blFjxFYyzYHfv5Ka/HkvQdEQm1d9oLXCzbaQ+89j8fepq5zMbNE6H0Jq
+	jlN3rfhDlK5FCCxEF2X3gqo9/T1Jx23oXgJnbF+2scP/eHXrlXIrcUjxv4NxLed3Z1RZASiEgtU
+	t4wr/bOoEwHlu3vh1H9sBY4qeOX6rVX8OL5N4cCVboQrv6eSbtIgumglN5aYmyU+P6fzarw7sbU
+	vRGqBXZFcbKe2Fq/IarY/bWE1LFDsmcRzy5+WnYXyPkwAS8BIqyas+ZZDKwcTkLt8isM3fBS/1i
+	rmCU89yRXJLVUe0wvYrNM/UOuiTlliXn4TYugswjrjPktTV+0xCpXLwejeb5hiWCqGxqiav5nGf
+	fsk3wKSOG39eZNjlnZ4bya/hwctGArQN6BsqtpdKweShk+bDNAceJHURmF0f+GELwPcX/yhACHx
+	6OEDNTZ0Qrav3haj/D0iYquVjkEgpogJvDk+HWtZ8DzKopRU8WiXDcVT+ogkqDySBGy6pgxV
+X-Received: by 2002:a05:7301:1402:b0:36e:b3e6:ebe7 with SMTP id 5a478bee46e88-387521c9ec2mr5038994eec.26.1796473024917;
+        Sat, 05 Dec 2026 04:17:04 -0800 (PST)
+Received: from localhost.localdomain ([103.178.204.68])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm17633415eec.29.2026.12.05.04.17.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 04:17:04 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: sreekuttan2156239@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.de
+Cc: linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH] ALSA: hda: Fix PCI connectivity check for parent buses
+Date: Sat,  5 Dec 2026 12:16:39 +0000
+Message-ID: <20261205121639.2679-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261205114349.4074-1-sreekuttan2156239@gmail.com>
+References: <20261205114349.4074-1-sreekuttan2156239@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,65 +98,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sat,  5 Dec 2026 01:51:12 +0100
-Luka Panio <lukapanio@gmail.com> wrote:
+Hi,
 
-> The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
-> converter and 11-bit brightness control over I2C, used for the panel
-> backlight of the Nexphone (QCM6490).
-> 
-A general word to the process here:
-My devicetree has something like this:
+Thanks for the review. You're right.
 
-&i2c1 {
-        pinctrl-names = "default","sleep";
-        pinctrl-0 = <&pinctrl_i2c1>;
-        pinctrl-1 = <&pinctrl_i2c1_sleep>;
-        clock-frequency = <100000>;
-        status = "okay";
+Sashiko AI pointed out an issue in my patch. 
+The original NULL check order is needed for 
+Intel Arrow Lake systems.
 
-        /* backlight aw99703 at 0x36 */
-};
+Moving the NULL check before the bus comparison 
+could break display audio support.
 
-The idea is to describe the hardware as good as possible, as well as indicating
-a source of possible testes and helpers. I buy the device after having the
-impression that I could do what I want to do with it. Then I put together things
-and am happy if they compile and basically work. Then I replace drivers with
-cleaner ones.
+I'll withdraw my patch and keep the original code.
 
-I am wondering if the process can be more automated to that comments like that
-would lead to being automatically added in driver submissions.
+Special thanks to Sashiko AI for catching this issue, and 
+thanks to the maintainers and everyone following this patch.
 
-> As suggested on v1, this version adds the AW99703 to the existing aw99706
-> driver instead of adding a new one. The two chips share the programming
-> model but have different register maps, so the driver is first converted
-> to per-chip data. Following the binding review, the AW99703 binding uses
-> the standard led-sources and led-max-microamp properties, and the
-> AW99706 binding gains led-max-microamp as well, with the vendor
-> awinic,iled-max-microamp property deprecated but still read.
-> 
-> Patch 3 is a fix for the existing driver: the chip ID was read before
-> HWEN was asserted.
-> 
-> Andreas, your Kobo Clara 2e series [1] adds a separate aw99703 driver
-> and binding for the same chip. Hopefully we can settle  on 1 driver,
-> please test this driver and let me know if it works for you, or you
-> have any other ideas.
-> 
-I added the led-sources property and tested:
-
-Issues found:
-- After booting I found that backlight in sysfs is set to 1023, but
-  backlight is off. After a suspend resume
-  cycle, backlight is on. Test was done from a minimal initramfs system without
-  any userspace controlling the backlight
-  Expected behaviour: brightness value in sysfs matches the hardware
-  state and is the same before and after suspend.
-- hwen/regulator stays on even when backlight is off 
-  (can be solved after this series is in with a bit more thought)
-
-Regards,
-Andreas
+Best regards,
+Sreeraj
