@@ -1,100 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491681;
-	b=xFpSnydgmXH4ENKophLCFzYxIOL8SocW17Kx13Cqj2QokAoWfZDeNrzSKT5NOMnq/SYi
-	 1ulyLEUnh5eGYkALYewxSb0C2KGmjy2dXTktBhtG+KOfuXLHGv7scL2S2p7mJeLkTVLe8
-	 fM3znqmaBlWw94464GyumMrffsmabzhQjHDuW5mD4fO0Z3f1d5w32RFfBrjd7f5FwtVDM
-	 P4ooxGLBkUyrNXDnAUebaEytyph+3UfYoXuAWjRA+ddWcvO6lSPBCTvRf+8CK0ft9pi8i
-	 f3+7bfR6g+i4JaIawAPe+MIYab2Vb619ieE30v3alOmK5rj4vrxlVGat3tlygHr+3hg==
+	t=1796491717;
+	b=ro93KRErE+ZECHsCV2D3frpIsv9YX0SYx3xmnS0Gd/AKk5ImxgB//8J0c4vSxBblu0E+
+	 62wmybvCtds3DVJ339buijC2ju3FbdYazm1uiFVREGIzKNw5IGfmm/4D1n5PlLQ7SGU9x
+	 IgOh9/3nrlYvevEvjDCPhzEAQDpN/dTX/Otujozn7tTXmA3m9fKxlAYDGgRpgysDHpKFr
+	 H4KhAys9b513k1DSD0QmtCnOowx5figv2ViIJHZc9nj/7PDW9koLcNj8Io3R8zJtkFt83
+	 jf0+p/+PXZCQXZvwMVoEKc5tghAL1vi5I0jG0UNQ5l3DDgZRlCfkF2I7NaOFd7MlvSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491681;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Uyj8EacGDHZUlL4t99RmrV1Fy/9SDh9CXKwXWlbGRAk=;
-	b=s7yZt5pYgA3SHtdZz66f3gJsHMxY8kcsRFQf3UDTVWxjcM/1dL/On+feQvDKFrHR+Bls
-	 SgztMY9RhMbn1hNtc4WIwslL/4b/vEkQZtNMAthSrvVnSZINuSX7b5yJco5pzN5MCBXq5
-	 KHOX4k5i/BQDchFu+oDA3gn1N9zc67yG4Mto3z/rnCe97M274kcPesuN6vGzanufyGIH+
-	 8qI7Qg0CFr1qSFmusfLSvT8voanvGdNnz1QY06XFdQajGHZ+da+vlOHFVQcKc6Dim0wIW
-	 ML/Wyx9ZMJVt98d12ib4Xs5u19sTMhYftpKru7pROePr8Z9m8O6bS9Woyldl2d73tcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491717;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zciP3adGS5jlZJF0+YgnQgbjRGnGAd0a9Ic8Cpdc6cs=;
+	b=VP7xIP4NIEvuAtMyHIK9DrCg+UvXET6CA/NWXxMqO8acsmK0ODkgVa2isd1IYIWtR9ly
+	 HWpOao5TKvnxEzVmkvPIrJylzSDFTJeFx/E59gQvfcKQ8iZTZHivBnIsLE4JZ5tj4rJqi
+	 PIw+xDDer3BSYohKnZXfoOolo8UIeANeGGO9Ya6G6nsZac74+anNnwTStDqmhHn2DPW1W
+	 bseEigao7ArKIyZTu40OgOfvF25yi/JH3Vuv/QHELApCcKeiGfivsgqtkbYc39fcRBuM6
+	 jhfseLP2nvWoF5bQS6068LayHOZ42OUTkMkaqQk8WtnsP1XjXY6JXByMoD90O+Njhvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocVKsihH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbSYNdWK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD257606A31F;
-	Sat,  5 Dec 2026 17:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00499606A31F;
+	Sat,  5 Dec 2026 17:28:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocVKsihH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BE651F0092B;
-	Sat,  5 Dec 2026 17:27:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbSYNdWK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A05241F00936;
+	Sat,  5 Dec 2026 17:28:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796491681;
-	bh=Uyj8EacGDHZUlL4t99RmrV1Fy/9SDh9CXKwXWlbGRAk=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ocVKsihHKc7hUtUolFLM4u9MaaeKoorqgUPf2TthWexVqPyHJCfPiybaUb0GnBKjL
-	 PHadF6QJCbhdpkN981/NLTX70lVrF5Yn6YSHDApvcGGBZpDJtu7W8ecYSRfCK6y817
-	 2T2BZB2tqDq5UA8Qn4Wi6u40im55KQSG9fIFFMq56WVVbnH1K0GzV6GoSGCt9jnRGV
-	 hQh0OTIv2+vYbcX+U9jjceJQ8oUE+hIrlXfAkgwIsbzFdw1nWzlu12MEUazme4VAwb
-	 we1JN0VIrvOQfjhy/hut4mAMniFRqyzeCFJHykoaMhLFDGpitUKain4E2PkuU2K+rn
-	 WBHZSDVedoUBA==
-From: David Hildenbrand <david@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
-Message-Id: <179649165994.7065.11530957760194134706.b4-ty@b4>
-Date: Sat, 05 Dec 2026 18:27:39 +0100
+	s=k20260515; t=1796491716;
+	bh=zciP3adGS5jlZJF0+YgnQgbjRGnGAd0a9Ic8Cpdc6cs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=kbSYNdWKsNUsb6z5hEq4OqmuDB2B8eT6ABiOV1ITRa1sFECbmLMts1VIKHspN2Jx/
+	 68mcvsRcD2pKAmGOAOcFMhn2+fHSe144x5kwIyABxQHnBswQ2tNp3QxsTkWSpStpzI
+	 PTLVaB40QR1jdDblINcepZ68qRtUcCYnLWOCUWz5GnkDyJ+wGmHSdU8Dnu6GLZY3hb
+	 fdPU26YDWKSUIYICdOe7YaIhdreHti2aDadKixA8wMnS7Xc/7s23vHc6VeUbki9sB7
+	 i4X0CxbQul5uwtEeY+O39Aqzm73kxH8DeptrndTx/nZ/E2yGg9MVQpfKgX2XAgydgC
+	 oTk6eZRR0u9Tw==
+Date: Sat, 5 Dec 2026 11:28:35 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Yifan Zhang <yifan1.zhang@amd.com>
+Cc: bhelgaas@google.com, Alexander.Deucher@amd.com,
+	amd-gfx@lists.freedesktop.org, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI: Avoid D3 in rumtime PM for AMD gfx v12 PCIe switch
+ upstream port
+Message-ID: <20261205172835.GA974792@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,53 +57,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203021508.3231344-1-yifan1.zhang@amd.com>
 
-On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
-> this is actually part 3. I didn't indicate part 2 properly, and it
-> caused confusion for people monitoring these fixes :)
+On Thu, Dec 03, 2026 at 10:15:08AM +0800, Yifan Zhang wrote:
+> Do not put the upstream link on gfx v12 cards to D3 at runtime due to hardware
+> limitation. It can still runtime suspend, but then stays in D0.  System
+> suspend is not affected and still uses D3.
 > 
-> So, here is another set of fixes for core MM that I will pick up once
-> reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
-> KSM things.
+> Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+> ---
+>  drivers/pci/quirks.c | 50 ++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 50 insertions(+)
 > 
-> [...]
+> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+> index b09f27f7846f..5f87606bf7a2 100644
+> --- a/drivers/pci/quirks.c
+> +++ b/drivers/pci/quirks.c
+> @@ -2085,6 +2085,56 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0, quirk_ryzen_xhci_d3hot);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1, quirk_ryzen_xhci_d3hot);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1639, quirk_ryzen_xhci_d3hot);
+>  
+> +/*
+> + * Do not put the upstream link on gfx v12 cards to D3 at runtime due to hardware
+> + * limitation. It can still runtime suspend, but then stays in D0.  System
+> + * suspend is not affected and still uses D3.
 
-Applied, thanks!
+D3 is a power management state of a device, not of a link.  I guess
+there's an integrated switch [1002:1478], and we can't put that device
+into D3?
 
-tree: mm/core.git
-branch: shmem-7.5.misc
+Can we say anything more about the hardware limitation?  Is there some
+published erratum about it that we can reference?  What happens if we
+*do* put it in D3?
 
-Applied patches will appear soon in mm-next, followed by linux-next.
+I'm guessing "It can still runtime suspend, but then stays in D0"
+basically means runtime suspend won't do anything with this device,
+except maybe save the config state in pci_pm_runtime_suspend()?
 
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
+Wrap this to fit in 80 columns like the rest of the file.
 
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
+Pick either one or two spaces after period and use it consistently
+(also in commit log).
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
+> + *
+> + * The switch has the same device ID on all Navi cards, so the affected ones
+> + * are identified by the major and minor revision of the port, which are the
+> + * upper and lower nibble of the PCI Revision ID.
+> + */
+> +#define AMD_NAVI_SWUS_REV_MAJOR		GENMASK(7, 4)
+> +#define AMD_NAVI_SWUS_REV_MINOR		GENMASK(3, 0)
+> +
+> +static bool amd_gfx12_swus_no_runtime_d3(struct pci_dev *pdev)
+> +{
+> +	u8 major = FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
+> +	u8 minor = FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
+> +
+> +	/* gfx v12 sw.us revision id 2.4 - 2.5 */
+> +	return major == 2 && minor >= 4 && minor <= 5;
+> +}
+> +
+> +/* Only log that the quirk applies, the suspend fixup below handles the flag */
+> +static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev)
+> +{
+> +	if (!amd_gfx12_swus_no_runtime_d3(pdev))
+> +		return;
 
-[01/31] mm/shmem: count only the swapped pages in the requested range
-        https://git.kernel.org/mm/core/c/28046f43
-[02/31] mm/shmem: don't skip parts of a split swap entry when punching holes
-        https://git.kernel.org/mm/core/c/cd1c5034
-[03/31] mm/shmem: reject userfaultfd fills during hole punch
-        https://git.kernel.org/mm/core/c/72b51473
-[04/31] mm/shmem: fix commit limit bypass with very large shmem sizes
-        https://git.kernel.org/mm/core/c/820780de
-[05/31] mm/shmem: don't pin inodes with eviction held off in the huge shrinker
-        https://git.kernel.org/mm/core/c/21090d29
-[06/31] mm/shmem: seal the size of SysV and shared anon files
-        https://git.kernel.org/mm/core/c/ec05e6db
+I think it's needlessly confusing to negate a function called
+"no_runtime_d3".
 
--- 
-Cheers,
-
-David
-
+> +	pci_info(pdev, "PCIe switch upstream port (rev %lu.%lu), disabling D3 for runtime PM\n",
+> +		 FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
+> +		 FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision));
+> +}
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478, quirk_amd_gfx12_swus_no_d3);
+> +
+> +/*
+> + * pci_fixup_suspend runs before the PCI core selects the power state, for
+> + * runtime suspend as well as for system suspend.  Keep the port out of D3
+> + * only for the former.
+> + */
+> +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
+> +{
+> +	if (!amd_gfx12_swus_no_runtime_d3(pdev))
+> +		return;
+> +
+> +	if (pm_suspend_in_progress())
+> +		pdev->dev_flags &= ~PCI_DEV_FLAGS_NO_D3;
+> +	else
+> +		pdev->dev_flags |= PCI_DEV_FLAGS_NO_D3;
+> +}
+> +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478, quirk_amd_gfx12_swus_suspend);
+> +
+>  #ifdef CONFIG_X86_IO_APIC
+>  static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
+>  {
+> -- 
+> 2.53.0
+> 
