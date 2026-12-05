@@ -1,116 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796509930;
-	b=nxF2QrrCNOr1tJ/OmlIaJeIQvdb5l4WgqG8veDiftop+T2tzwdMvQpD/d5/nXc/Ox33O
-	 TAmqljA1WmZ93xlDy5elMDmZQfU2SSWvMJyJAF57126slnt6Ihg32k/yEKWVGYlNn7Ifz
-	 Of+g4q6+ENUeHEG2x3Y6kD5sKul5AjV/tkRf9/CJkiPwmOj3nkTI9P85XtOXAadDNyfTO
-	 PhXGny6D5cGiQZHbTwEBEFFFBGGSmqzjpn30GXngVLhl13dS7oloJNQoLgRpTC8+hvFso
-	 rP4dmIo1LEC03/rJCNA92rYFdBJ9THU22jm+P9hITRm/DEixnbHurFkhuZE6PTBiP+A==
+	t=1796510043;
+	b=zgMVlp1/tcbgZ66jDCSJm4wsZ4ZXlputawjxaqS7hvoEXZS2edWnyrxyfmo8YFNHc1/h
+	 UpxFPZtEXHWu0tpbVqm2N9/zHfVF+ycPS+53QhdUyhD3iPumEhiLY6cdxP4uWfY+RJ2yg
+	 jpqHa50ydPP+rxR1SteGYAwQsWNrA+bs+cCAw0ppwbaHlVyNYssUpj0UlOr1qI1qrIhR5
+	 PPwg7ORb5uDn313LLmdJKL1tdVG3VpxPErq3pD5NyP1TffYDKu7/KyY+pPi57/59niLz1
+	 fur5WQqBNmuze86b9EJZiPQfLbOB+0rUf90tWeWO7cT4EZFeSUFL9cy/sCw8fNgwDUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796509930;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
-	b=jaSf8PUh1Vi/Px4nSqHnzvWQjYt2ebWoDiE4YnUjrlaCY6yICrC5GHpz2IYVujzWui/E
-	 orvixBi3jtG/MqzEFwBTtlKlzCsG9ZKLAJBbkAjuf7D9ldqKjakJD+L1WJY9xwGFQaAIS
-	 8A1cD+8IqfPo8JxjZZqrCilMYs4Mf3VknSFq9VDxUo7/pIZgTFv/8sp3Y/trNQSx/PSYv
-	 4tslEJf5aUWK4hdJ7RMUOojIzZyUaZTR5WfJhYO9GBRiTvt2CBFv1ObIG2rYFoHnyGiL8
-	 q2Xvs7HoHkYCjA3MYBVFiwXQurnJqa/MtmeGazOeBJgYR1kSGee+htnFWhb7GcSfaHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796510043;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5EZOXkmw+nV7KvQqGZBYWku71h/JtH/iASIsIBXtSBg=;
+	b=KOubHyBGAkbEiRGbrQOY5+xa/jf+GxJlldZVH8BKyK6hGSnnil4GfWEAJxVY3NrWKf53
+	 yUGBwtHqjJjhvvuao4/a3wznAWcJTEMREfiwrW9hdk6YbltQMjV1GJhAEQjr72gyDIepG
+	 ArIBhpwqftQUVfxP1iBPzmMSE0SnckkyJdUudk3hgqAWlPVHdEeeE82/VEzZp7mIYqUHl
+	 GDbtl6FrJJIPL+2U0WHq9OcVrN1Tj9bj7/jaLMcRZTL5bRG1/mh6jsQ2E2SYmTWD39TVS
+	 b5s5xl0FCjI07+PTrW4mfuJ3bGEEPGqZRR/jrzrd5LYB/K99i5DBNJgXJdQ5AQEbl6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCUWSCr5;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=X6LGdtUw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8A4ED606A31F;
-	Sat,  5 Dec 2026 22:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43564606A31F;
+	Sat,  5 Dec 2026 22:34:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCUWSCr5
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 71CF81F0092B;
-	Sat,  5 Dec 2026 22:32:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796509930;
-	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kCUWSCr5HLLBUYXXP5RCNfBt0jko7J3jvoSgT9/6oQNnJe2wUxjRqKBN+LQm0akgI
-	 ce/0mvCbmNmpkJRdmhM69XuonbliitPO6j4qo7Ys0CqbN7TQaKFutHc3TMXDUWI7+H
-	 /pWfzyywZuvxmiAL8wBjFW9ZTXnpA9sw3T3/ASWChGCnO9t9Eldd8o5yDRvYmrgxp7
-	 RKa//JWi/T3TbTSI1L9RUauESxmMn9HaAD0eft9+FW+KkOn2zNVv3m6APqRiKnZd/c
-	 jgAPiwPjHQxx2yrNNOU3lY7+nFheQodh4ziio7Ts4aAQ+kIvhcFv1bmOB2F5UtmD89
-	 nlvg8dyhYKLIg==
-Date: Sun, 6 Dec 2026 00:32:06 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
-Message-ID: <axSQ5p303usodeX3@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <axRCTbaneaPNOEBz@kernel.org>
- <axRdou_LGQ0L9RCA@kernel.org>
- <axRz48HlUe--NnpX@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=X6LGdtUw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 943291F0092B;
+	Sat,  5 Dec 2026 22:34:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796510042;
+	bh=5EZOXkmw+nV7KvQqGZBYWku71h/JtH/iASIsIBXtSBg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=X6LGdtUw6zQhEs8vNH439oU7dctvGVh1l0LLhGWSPv2mxK9R1CT+5ForOlR8SbHMv
+	 1jM1FotnqsbBzXU23UVJy3+5MKAnHFPzZFo8ybagl+W6aZNZszW9DJJNx+E9BpAOh3
+	 Em7NirQS5uiHUz2Of7tYBmM4PsjQsmfvn1Y0C5hw=
+Date: Sat, 5 Dec 2026 14:34:01 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Ziheng Wei <zihengw03@163.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] lib/test_hmm: hold devmem_lock in
+ dmirror_fops_release()
+Message-Id: <20261205143401.46fc7200cfde7914ca7e34a6@linux-foundation.org>
+In-Reply-To: <20261205074354.83986-1-zihengw03@163.com>
+References: <20261205074354.83986-1-zihengw03@163.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,84 +56,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axRz48HlUe--NnpX@kernel.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 05, 2026 at 10:28:23PM +0200, Jarkko Sakkinen wrote:
-> On Sat, Dec 05, 2026 at 08:53:26PM +0200, Jarkko Sakkinen wrote:
-> > On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
-> > > On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
-> > >  > v10:
-> > > > - Reduced to *SINGLE* new syscall.
-> > > > - Rename nsexec_open() to runfd() and update the related interface names.
-> > > > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
-> > > >   namespace descriptor.
-> > > > - Drop the in-tree nsexec selftests and package the standalone ucells
-> > > >   runner in the Buildroot runfd image.
-> > > > - Include the runfd kernel-doc in the userspace API manual and register
-> > > >   the ioctl range in a separate patch.
-> > > 
-> > > LSM pollution is the next potential target of redundancy now that
-> > > syscall pollution has been fully addressed.
-> > > 
-> > > At least these are low-hanging fruit:
-> > > 
-> > > 1. security_runfd_free() is redundant against namespace_free().
-> > > 2. security_runfd_share() should be replaced a shared hook with
-> > >    Landlock, which already contains an equal hook.
-> > > 
-> > > I'll address this and then I don't know i.e., need to see first 
-> > > how LSM surface appears after these updates.
-> > > 
-> > > My goal is to squeeze this patch set around 2000 LOC but not
-> > > sure if that is possible :-) A realistic bet would be something
-> > > like 2300 LOC of added complexity but let's see how this goes.
-> > 
-> > After:
-> > 
-> > 	85 files changed, 2446 insertions(+), 267 deletions(-)
-> > 
-> > That's ~100 insertions of complexity reduction.
-> > 
-> > I'll look the remaining LSM surface and try to see if they can be
-> > tackled; or do they stick. Less is definitely more here.
+On Sat,  5 Dec 2026 15:43:54 +0800 Ziheng Wei <zihengw03@163.com> wrote:
+
+> dmirror_fops_release() iterates mdevice->devmem_chunks[0..devmem_count-1]
+> and calls dmirror_device_evict_chunk() without holding
+> mdevice->devmem_lock. A concurrent HMM_DMIRROR_RELEASE ioctl calling
+> dmirror_device_remove_chunks() under devmem_lock can free each chunk and
+> the devmem_chunks array while dmirror_fops_release() is walking them,
+> causing a use-after-free.
 > 
-> This is the refined set of hooks and I think all have a place in the
-> life-cycle:
+> Protect the devmem_chunks walk in dmirror_fops_release() with
+> mdevice->devmem_lock, matching dmirror_device_remove_chunks().
 > 
-> - runfd_alloc(): authorize creating a run.
-> - runfd_clone(): authorize spawning into a specific run.
-> - namespace_use():
->   - RUNFD_SHARE_NSFD: check whether the caller may add the namespace to
->     the run.
->   - clone3(CLONE_INTO_RUN): check whether the caller may enter each
->     destination namespace it isn’t already in.
-> 
-> Only by a pure guess, I'd expect security vulnerabilities appearing if
-> namesace_use() is not invoked both at the time of namespace addition and
-> entrance.
+> Found by LLM-assisted static analysis.
 
-A new OCI monitor is not required as runfd() can be supplemented into
-any pre-existing container build flow when the syscall is available.
+lgtm, thanks.
 
-In order to address the thread scenario that agents impose in the actual
-sense of the word we need to count in SystemD and all the possible crazy
-ways namespaces and other shenanigans are used at wild so that anything
-can be patchable.
+> Compile-tested on x86_64.
 
-This is a consequence of steep decrease in the price of the cybercrime
-activities for relatively obscure targets that might have only a few
-users but the assets might still be mission critical (for a company or
-for society). SystemD focused, or policy-focused designs, will
-inevitably leave this territory vulnerable.
+That's a bit concerning.  Please find a way to runtime test things. 
+Your LLM might already be able to do this in its own sandbox.
 
-E.g., Landstrip is sort of niche but it is still widely used in Pi and
-OpenCode communities, and I've heard that it is even standardized tool
-in some university departments. The user base is not comparable
-to SystemD but it might still be part of protecting value assets
-for companies and educational insititutes.
-
-Br, Jarkko
