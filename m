@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491540;
-	b=cN+vE5NeUsxOcB0dHxBF+I1LbL8AVOwQdZk2esVWi3UfsWbX1PZI1WXkyXQSo5pbtCK+
-	 VPVFqHDrVcKhD9G2160bclD8TpOyWqo/dIdYviryqJFWIHDOu+fg55ijOMtsC2vU9bWXi
-	 xXNoYg9oqKhvPx/46gQ8EahCewdxC54/l55f7QuZy6okKVpzgx1wxRLWnQh91xaw+UOiX
-	 2K3ZW9vlgy6ZLNoSK4CTuJf0ofIM3ekBB5uQefP62VcoF6p7otV1kYsSvp/0SUpvgKakA
-	 pxoMzTvNT9NXY9YFGQFk+pJlTs1wXRVi9NxpGr5VytO+wTuFytXIBWJKDVm9hzwKiJA==
+	t=1796491681;
+	b=xFpSnydgmXH4ENKophLCFzYxIOL8SocW17Kx13Cqj2QokAoWfZDeNrzSKT5NOMnq/SYi
+	 1ulyLEUnh5eGYkALYewxSb0C2KGmjy2dXTktBhtG+KOfuXLHGv7scL2S2p7mJeLkTVLe8
+	 fM3znqmaBlWw94464GyumMrffsmabzhQjHDuW5mD4fO0Z3f1d5w32RFfBrjd7f5FwtVDM
+	 P4ooxGLBkUyrNXDnAUebaEytyph+3UfYoXuAWjRA+ddWcvO6lSPBCTvRf+8CK0ft9pi8i
+	 f3+7bfR6g+i4JaIawAPe+MIYab2Vb619ieE30v3alOmK5rj4vrxlVGat3tlygHr+3hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tG/rNVqNUIDbJXpj7K5Kj3HT4RZq7GGQ4IYw9D+6f3k=;
-	b=D1SsJ3AG+Qj6WdfVDJs3yrspUDHOPNxRR9AxSPMT9llBWu5TPxLfBxX2u+i3kMPUCETP
-	 aqxdDQQNNT9NHdAXYAeDWcFl9yVOzlXRiyn9X7NmddX8Qm3uE0KBsSivAp79Z7RNR5Wcl
-	 EjcDmx41KrbXYKWY//HqanpuQUrTlTHhl4DmlEYf3/jPAEOvrWSqCvlmCLpe7Ahgqcvyc
-	 z+HL4q/oe+zGO2L4GSjKtJM4kUsE1hBvDZyQwWGVhsojMg/X6tLT5YarqWP/2Ta8psHyS
-	 hD/f2koQcZhEGVKL9JkMDVrRtK+aEuKUHzqA9+FUr93AL8MFOB5YLOCJIZWOLkZ7ymQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491681;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=Uyj8EacGDHZUlL4t99RmrV1Fy/9SDh9CXKwXWlbGRAk=;
+	b=s7yZt5pYgA3SHtdZz66f3gJsHMxY8kcsRFQf3UDTVWxjcM/1dL/On+feQvDKFrHR+Bls
+	 SgztMY9RhMbn1hNtc4WIwslL/4b/vEkQZtNMAthSrvVnSZINuSX7b5yJco5pzN5MCBXq5
+	 KHOX4k5i/BQDchFu+oDA3gn1N9zc67yG4Mto3z/rnCe97M274kcPesuN6vGzanufyGIH+
+	 8qI7Qg0CFr1qSFmusfLSvT8voanvGdNnz1QY06XFdQajGHZ+da+vlOHFVQcKc6Dim0wIW
+	 ML/Wyx9ZMJVt98d12ib4Xs5u19sTMhYftpKru7pROePr8Z9m8O6bS9Woyldl2d73tcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bUrBnqCb;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocVKsihH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE29606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE29606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD257606A31F;
+	Sat,  5 Dec 2026 17:28:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bUrBnqCb
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387504e1934so2118552eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 09:25:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796491539; x=1797096339; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tG/rNVqNUIDbJXpj7K5Kj3HT4RZq7GGQ4IYw9D+6f3k=;
-        b=bUrBnqCb/1NVeY10knKQozTUw16hOn2s1dq+rOnY/fqrBBoR5SuCfVmVHJaKMsbF2L
-         B1hc+QNAoXNmzbbhIaBQZqklKiX3GknwiD32ZBDZ4IBh8bplr4Eyb8V3yU7pusnn9UKG
-         x2ry46zmGWjBUTI/RtkrqYdNQ9rY3RFimhcgtzYPjwg4rv8+xiSuX54Vbr6fZ6v5Df0E
-         6IMdaojx1S2I/RvUOYWBYX05xgCqC2sSpcWRB8ucdIWhoPBvR7M+y6u4eIorQiEjI8Xf
-         p44X10p2FyXXFgtAHdquoANVh2WVmGi1CjaZC/VLfVJ6b2S5VXfqLgttvSdUj720NiLK
-         IoYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796491539; x=1797096339;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tG/rNVqNUIDbJXpj7K5Kj3HT4RZq7GGQ4IYw9D+6f3k=;
-        b=klIlrCIuSRYBo50EOSxP3Bvz/XW+yFMVqWHeQE4CdaYYMEy7Pb89CfWsdtRBbVw9FX
-         4Elj3W5n9akKv75v5yRdh+isJ7DaMCryNajWaFZx8XWWY+005tcK37sYDGvGi+iTMJlz
-         4+aOG+SFZUdTPIk0fdsVFRI47TJz0L+g93uDrzk2yz0cgkLHUH1o+0nlhhATyFbOTeGx
-         MCS75+jmqomcYsmJjIHXFXG4Vezlle90jeV9G702emQ9Zi3JDa95Q95vfy7T18p0Ip8L
-         P/M3CyLT4LZjGvhhbz3WKdXzOaNeNitUvZDNMdvZdat0pWU2E+Nru2hZymiXFVZ1GwbL
-         wkPQ==
-X-Forwarded-Encrypted: i=1; AL+hErGV5on7/CTKAwwPwh5xNHAvQxkalQJgOUD6hIQ8c8N98weREhUk/0hnJmvLyhYbtWxOydFNofXIuvE4/gE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFj7+JOQ1pQ32115BFoEemOUIk6WVUWSiVxyWMNVQBodz9wcxRj
-	L45OIW/2qi501KJJmgiuH6zfmhrvF2fEJUYvx3Y8SjwEwtX4xbc48hUSufS9uJm01N0=
-X-Gm-Gg: AZFdTZfdGN0lFU7dfia91D2rwHRDa292TX4bYsrxSEgopl6kps6vPRjzPIHzLhpc84w
-	5Ye1JC53HZ1KIagXjXqaJ4tmDjHcVOvkpLHyMIfEgww0Tk+Sj+HHXGBi0xdduRmavilGOsalGtV
-	bAYcR3mBOFsRB6O8hOkCfVUj3Y6sTIrKf33SuJ11dejMkcsqGJG7lr/sl4fRJMowtd/UjdoiwAu
-	EDxa9i0sa1gtPvoekxSk3A2Rwtl0IKPM4Fsrfxgj2f82ORHh4Gyct0f7V0MAmtoTfSkNEgdv96A
-	P66hdSqRI/k6XTjL68oA3KtCOXWYI5HhvMDtMJvCrc2c4ITHEFFkVzH0x4fevftxfrR0uCYwN6c
-	WCI5r+8tOoX5EiBV+9krNJE3CyWaiw7RAwIN1AQDPHrUqVFI/4pzji0xGShh9zuKcOqgkd7v7SE
-	85vnAQFgkAk3ZDiBJw/8YYzYAKdvfr5V7VYHhBAkxcXIGPs6d8Go7aZQzWwL/9o3pCMR+JhCIk9
-	BK2FmHorb1/EgLbygqTo11MPJZruJ71zS+QekJ8lfixYcSsrY4/XVaQXZEh7uA3piHSbRRYGh+X
-	sjIMRpzgopz4kz+eG8A0l/ukIAduhAeSwMfKv897jjpzcP/MHrGXSJdA4/Q=
-X-Received: by 2002:a05:7300:4628:b0:385:e4d9:e0e7 with SMTP id 5a478bee46e88-38751fbefd9mr6230075eec.5.1796491538751;
-        Sat, 05 Dec 2026 09:25:38 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c102esm21700283eec.13.2026.12.05.09.25.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:25:38 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	nouveau@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH] drm/nouveau/dispnv50: skip vblank and timestamp constants when dotclock is 0
-Date: Sat,  5 Dec 2026 14:25:32 -0300
-Message-ID: <20261205172532.6461-1-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocVKsihH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BE651F0092B;
+	Sat,  5 Dec 2026 17:27:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796491681;
+	bh=Uyj8EacGDHZUlL4t99RmrV1Fy/9SDh9CXKwXWlbGRAk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ocVKsihHKc7hUtUolFLM4u9MaaeKoorqgUPf2TthWexVqPyHJCfPiybaUb0GnBKjL
+	 PHadF6QJCbhdpkN981/NLTX70lVrF5Yn6YSHDApvcGGBZpDJtu7W8ecYSRfCK6y817
+	 2T2BZB2tqDq5UA8Qn4Wi6u40im55KQSG9fIFFMq56WVVbnH1K0GzV6GoSGCt9jnRGV
+	 hQh0OTIv2+vYbcX+U9jjceJQ8oUE+hIrlXfAkgwIsbzFdw1nWzlu12MEUazme4VAwb
+	 we1JN0VIrvOQfjhy/hut4mAMniFRqyzeCFJHykoaMhLFDGpitUKain4E2PkuU2K+rn
+	 WBHZSDVedoUBA==
+From: David Hildenbrand <david@kernel.org>
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>
+In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
+Message-Id: <179649165994.7065.11530957760194134706.b4-ty@b4>
+Date: Sat, 05 Dec 2026 18:27:39 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,77 +104,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-During probe, nv50_display_read_hw_or_state() marks firmware-inherited
-active heads as active and enabled without populating mode timings,
-leaving adjusted_mode.crtc_clock at 0 until the first modeset.
+On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
+> this is actually part 3. I didn't indicate part 2 properly, and it
+> caused confusion for people monitoring these fixes :)
+> 
+> So, here is another set of fixes for core MM that I will pick up once
+> reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
+> KSM things.
+> 
+> [...]
 
-If a non-modeset atomic commit such as drm_mode_gamma_set_ioctl() from
-plymouthd runs before the first modeset, nv50_disp_atomic_commit_tail()
-calls drm_atomic_helper_calc_timestamping_constants() and vblank helpers
-with crtc_clock == 0, triggering:
+Applied, thanks!
 
-  [drm] *ERROR* crtc 62: Can't calculate constants, dotclock = 0!
-  WARNING: drivers/gpu/drm/drm_vblank.c:756
+tree: mm/core.git
+branch: shmem-7.5.misc
 
-Guard drm_calc_timestamping_constants() and the symmetric vblank
-on/get/accurate_count/put calls in nv50_disp_atomic_commit_tail() on
-adjusted_mode.crtc_clock != 0.
+Applied patches will appear soon in mm-next, followed by linux-next.
 
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
----
- drivers/gpu/drm/nouveau/dispnv50/disp.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index e91130f93db670..9d73a31ba21a44 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -2187,7 +2187,11 @@ nv50_disp_atomic_commit_tail(struct drm_atomic_commit *state)
- 	drm_atomic_helper_wait_for_dependencies(state);
- 	drm_dp_mst_atomic_wait_for_dependencies(state);
- 	drm_atomic_helper_update_legacy_modeset_state(dev, state);
--	drm_atomic_helper_calc_timestamping_constants(state);
-+	for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
-+		if (new_crtc_state->enable && new_crtc_state->adjusted_mode.crtc_clock)
-+			drm_calc_timestamping_constants(crtc,
-+							&new_crtc_state->adjusted_mode);
-+	}
- 
- 	if (atom->lock_core)
- 		mutex_lock(&disp->mutex);
-@@ -2290,10 +2294,11 @@ nv50_disp_atomic_commit_tail(struct drm_atomic_commit *state)
- 
- 		if (new_crtc_state->active) {
- 			if (!old_crtc_state->active) {
--				drm_crtc_vblank_on(crtc);
-+				if (new_crtc_state->adjusted_mode.crtc_clock)
-+					drm_crtc_vblank_on(crtc);
- 				pm_runtime_get_noresume(dev->dev);
- 			}
--			if (new_crtc_state->event)
-+			if (new_crtc_state->event && new_crtc_state->adjusted_mode.crtc_clock)
- 				drm_crtc_vblank_get(crtc);
- 		}
- 	}
-@@ -2388,14 +2393,14 @@ nv50_disp_atomic_commit_tail(struct drm_atomic_commit *state)
- 		if (new_crtc_state->event) {
- 			unsigned long flags;
- 			/* Get correct count/ts if racing with vblank irq */
--			if (new_crtc_state->active)
-+			if (new_crtc_state->active && new_crtc_state->adjusted_mode.crtc_clock)
- 				drm_crtc_accurate_vblank_count(crtc);
- 			spin_lock_irqsave(&crtc->dev->event_lock, flags);
- 			drm_crtc_send_vblank_event(crtc, new_crtc_state->event);
- 			spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
- 
- 			new_crtc_state->event = NULL;
--			if (new_crtc_state->active)
-+			if (new_crtc_state->active && new_crtc_state->adjusted_mode.crtc_clock)
- 				drm_crtc_vblank_put(crtc);
- 		}
- 	}
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[01/31] mm/shmem: count only the swapped pages in the requested range
+        https://git.kernel.org/mm/core/c/28046f43
+[02/31] mm/shmem: don't skip parts of a split swap entry when punching holes
+        https://git.kernel.org/mm/core/c/cd1c5034
+[03/31] mm/shmem: reject userfaultfd fills during hole punch
+        https://git.kernel.org/mm/core/c/72b51473
+[04/31] mm/shmem: fix commit limit bypass with very large shmem sizes
+        https://git.kernel.org/mm/core/c/820780de
+[05/31] mm/shmem: don't pin inodes with eviction held off in the huge shrinker
+        https://git.kernel.org/mm/core/c/21090d29
+[06/31] mm/shmem: seal the size of SysV and shared anon files
+        https://git.kernel.org/mm/core/c/ec05e6db
+
 -- 
-2.56.1
+Cheers,
+
+David
 
