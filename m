@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468157;
-	b=QJDOk0U28L3xQW2lFfzYuhKKYhEPEZOQImCpO3MwsZIOWg2zblYHFs/mvovxHmD/jtfI
-	 0r7KGeT01BmlfWNMhNmUr7cV/b04e+g5LjSAIZXyjFMO4CVqdPtvXACKLTMHLsKxH8wOu
-	 Ze+jhNqTmzgwW5KoTfD5MRtuUYgElQ4zLdmc2124+eBquPaCRT2AzEw2anKFl15bY2iM5
-	 /RoAgF2ViYG6o2Csltn9Q4OmD9fL56ytqgvfALIyJTB6plUhzK2oAzcTaDFQQlLDo0eJt
-	 jesyYREe39VaPhrAOtWVkwRxMPEtGsNzUXCWqNSzw9Ace5fyJCV086b/aAeEhNEvYVg==
+	t=1796468164;
+	b=MUBR3zWc23uIdmUMImtbc+2RKf1TPZXpalCtjH9H+O5aeWUWfXreIGf3ABsvHxtWB7Fv
+	 ZmAhx08uXA4NM9ctJJBTtTj1NCY6kZFi0ff95dAyjEelH0qJm+J6TZCe9g2CWha29quCi
+	 RRpxGNfsXc33SyhuvPcZ//7MDnr1C7vYxEL1iHrG9dxouFgKdle4W/oVT0Xwn9feycRtK
+	 o2+l+PxqsguIwgX15M8h6BBeIr4PJMu5X68jSyAcYwohUowKz2b3fnrJfXU0CN66XKy6G
+	 rmFPy9050+7aCrgqSJGJylx7i2zSPsP5W9ZhuD73f4dwN+Pjik9wbkPWgNeqVC+halg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468164;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YQK/Tfb/SLXbbavTjIYFSWU7QEhkW9fXeE5pwc72QEk=;
-	b=fxbnVBEi4aHPwcIHhAoatKoI7n9gd6Dap4y3eb0/Ejaedc0s5DSF8y6nuj9tBRdhLopb
-	 pIWO+EIMe6WrcpSCJnaU+PcYfARyPBUZ7zcsbs6fFOYAHYLxGJVpdOKGEk9e3rjIv5/iu
-	 vZlEzwkBYC7arIQ9hKhAOlf2nmJUO3n8Fdkbxpi2PmXl3xi0n7U1mbm10yt4lv5fzLt0H
-	 7+9ZV+/cjxMfXDJBCTXolSesoLR9pIR71I7cCAbkfhFe/KkeeCl3eQNIlqtsKZo7BZCvJ
-	 +1F463oK8IPxq3l9dSarykJWd6m0Gi513ypxSwBwZnhDyzRfLepAWQSs6JI2CSRFneA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3Hs7U08ZcaupYbwa9fWI3NR6GgMTI2YZnEuZNy7TPuY=;
+	b=jhmyPtnmOT0yrDy6QdR4Qokb8PORk4aeroqicInu79+AScIUv/javWsWeZtEGFp0nmdD
+	 uVPu2GHXDwPgmYIfrQY7UrQriDeec3NROeMFGlIz3Cysqsz5JKI+HZRU4eeJEFgtFOVem
+	 GXFUbXSaLJOKb7u8M2PSBdXKYoWKkIks9w6IAqBqHvphJORAxCo2Dtc9oGnRce33ygnmp
+	 cBENd0DtmEWfEoqkn5ZiuvL00OSRximP/zyI/jFKx0oqH3ka10dRc6rG23cVoQD3NPXWO
+	 y992LXsXBlyZ4ebor/8sJ1+DFgB0yvrW0nOIq8guwr+IiXttg1q3wx6+yuACohR4pnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vz9hbG1p;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pujTyF9+;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAA7606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:55:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAA7606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C8D606A33D
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:56:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1C8D606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vz9hbG1p
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386c71feeeaso2281611eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 02:55:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pujTyF9+
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387504e1934so1934226eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 02:56:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796468156; x=1797072956; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YQK/Tfb/SLXbbavTjIYFSWU7QEhkW9fXeE5pwc72QEk=;
-        b=vz9hbG1pmEsagRg0Zls4E+ICieQaM10YAkT0osdBmazpLHMTvs2inRnahGgWYtaIVw
-         AAZFbh2bIJbZMUerPMGp5OdstKzGlMhomnDWnnoiyy12ERlgq6NX1YU8zQG686WriWmL
-         /WQBXZ+ntUcytSuTt/F+TXCXkMPZmkNNKfhKvOsZT8FjPJ6FrcSri/rxR32SdGygY1Zk
-         rQ81NN9l1Fmp1M6Jvclxkd+gRL2PmGzeBSgaLok/jUxtaePW9C/oTutJ/m9id9sCR4Uh
-         hPNL1uqQvIA4MeweIrCpPfGPVc8NDgy/vatoq0XThHRp0U1qHlzqYzMX4BjLjZ+E/kK7
-         qmlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796468156; x=1797072956;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796468163; x=1797072963; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YQK/Tfb/SLXbbavTjIYFSWU7QEhkW9fXeE5pwc72QEk=;
-        b=2wdgiaWt/6PX0IRQ/ae9jA2InvzdQmu+7zCtnNEUhl/hWRttdHjSBnIi8Ew8WW9xrc
-         Zd8aq7j9KwLHjkDfxgkyKh3nfz/xdRo5bbfOnPsyFU0ecP4kfqoxjU8I1SmGN7RQeh1/
-         598k0PKk2m1vNFm2ihllcF4RgsmJ2OBUjFuAe0Rg3hfZgc058Ck5mpLonBsZTQhUFBXQ
-         oXjSHSRqxFPH941P0RY/TuB1K/WQiP3s6SbTwLYwsg9V5QiXR6Zx9NIbvydGbgzPamk9
-         R4gG1Op5h8r24fYVJSXltC4FIqnspHyAeoOoH5YCTFaMRVyk1RjqlR+CXq4NyfiWpdnL
-         KUug==
-X-Forwarded-Encrypted: i=1; AL+hErHmhCzzHbbBWIzheuqdUnMmIU3imJVkked5FoUbhhxmfVTCCW7KhTXo+12c0X9/8BWU2keV6VgU1Dz82rY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2kXx5AWgkiRPZMjjq2WJCW3atPc9PCX1E5Rdv8h7vs9YX0xca
-	0ynNxM6Zbllg7lI0zMob1gsx4EFz7wxQ9Aj8/6uPvwt7gvMyQYmQKYHm
-X-Gm-Gg: AZFdTZf8GJcuEvbvIC/TGRdRmxLrp03qhN0BqlK6Wn9Ws8S3On6F1gYxw+Dm3XXgIrI
-	ObWF70VgC0kjBfvWj5UpMPaGdMnw7iJeTBB+MbIR/QEgZVe4A2291Wi9cfpB2Kghibb0e+BtMGG
-	P7SyK3hyYl/13/jGFqush/zN1DSe2TD1J3QzUZKUtF3AlNNEqfiJJ7aHlpW6ADlHCH+Uk9qQXRg
-	VwAQhddyD8Y//6bFH0Q5GazOBoO9dvD7hrjti+l3qczVJJ8AIiaHmIxO7gr7LkYaodJHhUQCi0D
-	48Q7im92FAO8TJHboNmRwsSEzHHdkHcH3LSuZBDRCfd/nAss0CaGsTodm6R1oJYs9+dX6Tq+rV/
-	Y8nZ/6Hn2vz55+VLh1OwoyfrInHY9rsmDVtpIWx0RatqCyQwyWOTvCtVpYBpPIu/rlOe4roCcQh
-	go5Q/drYQjC4AeiHRly2U1DCPFMz1nuDUjJzw27IDjHC1VsO/9GbAeKrXRYV9VyHYKNNmhlUW7c
-	mjI9M1QWtSCp8TjWlk26hrURwMquWUF/BVqnvyAI1W2BAQk5c3r6xVt8IherU2C0H+H6xup/Mnr
-	/fnhADvubuxUb4iI+2gR1Obku7iKNjcMwCH+uAS8TgXz7PEjPik97nMc076f68dlecIwTfizUNg
-	9L9BVWq2bpE8=
-X-Received: by 2002:a05:7300:1c1b:b0:381:1926:dba3 with SMTP id 5a478bee46e88-38751e4fc8fmr4326726eec.0.1796468155986;
-        Sat, 05 Dec 2026 02:55:55 -0800 (PST)
+        bh=3Hs7U08ZcaupYbwa9fWI3NR6GgMTI2YZnEuZNy7TPuY=;
+        b=pujTyF9+6z2iYzfzI7ryNiEd26GEFls7PLaHm3Mdt8gTb+VtDlYa2DlkPmBYJB7l0Y
+         fuo9nVOM87IxylOz5/aSQ8G3IfL6lwP7HpZwq+LhyXbQ1eiillFw7pkLlJJ19KwRlZ1V
+         9QcIzevNYEdBVMQDOaV3WkupnjP5SMwcjHPbpaEWZXNcx+dAHh9kyHv7EP2NZ9MWWIvf
+         sAYoe7sFN61hrA4vzAUCcpEni1uig/ZqpkTqV95izF2aiCZBwpaAGZPuz1x/y4BduDoQ
+         Y9A6Az5mT8rQXuZnvyd4ebSukf25syQaYRSb8RhSzyeAe+on+VXXa5XKzcacoL7WMfBZ
+         cWaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796468163; x=1797072963;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3Hs7U08ZcaupYbwa9fWI3NR6GgMTI2YZnEuZNy7TPuY=;
+        b=JSmB3zZyBIPNfv58iMRTFPgN9b8pgRzunWqgeeif6VGHbTR/mietZRd5ZcNvDcmfXS
+         fuv2YO32+7znilmxnPAbpZGCKIYVub3v1uXt2iBQXNnt+t4UCHRjkGY/KhTUSt8NaG+2
+         LcD+WypH0rSq0cEP2+gKe73fL7Ab2ovYMgk8HiCZzhAJ+lAvaSxfBl81KjTefaPqRRqO
+         k3wHtlm0sgahvvFnWEjnLWTm1TbSMI3biNqbzCZ3G8JAsrmPAJ83EATYgFz8zgYdTKH0
+         bkfxAlE7a7/aFQ+1BBDdVICSDPkaUh23seW4jrlXiYL5r8I0IGViN6ngPWUfDEYR3qrP
+         BYnw==
+X-Forwarded-Encrypted: i=1; AL+hErHW+3AbK4oTbi84GeUDss7RXvdhXztzm14b1/nKh+otxvNGOz4PWZ2OYa9UjofKLStrtVqC6q4elPqb0Is=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGP2+dYP/8/3+I9fIHSl9YKRRO5Ax5kFzE9VyEZO9qYAo061xtU
+	6xfkaPgGxNr6ACPJgMp7YiN5sEIBe2z0/4w7IoIh++SkiT+rsbqRSOfx
+X-Gm-Gg: AZFdTZdG/LVBX1fbosfM1z3whGyOeyVqWhDfN0l3qSOYL+s+o52T7Y20AjzT/k9e7RR
+	xzGkPeW3ZAHy1mBbbHujDqTwk+ciYy1lIxczgiOYUThXr+upslsfC/5GsLwahntVT1dtoerVTWu
+	61gyYnJiHAKSEeg2fXMJXphcfSrMBrNXMLitGlyE0dsvI8Y4l6ARMwl+80zA6KGcIggo4lT+si5
+	CMkB8PeLIHTy/E80d8SVw8LR/tFEnUFr4NT5giH5Ug57xQdH1pKmZP1D0ZvZbyC515Ic1F5fH70
+	dm6AX9p8FSvodS8QyshDlGg4j2A6EVO0e87WOFjaRK+MMTGiyDK4Vql93QPLqgs/N2uoTPi3h+C
+	7jG/KnpxYiju0mSg9JsdgVjqQ7iOgeVtVAlG1M71pwKbnjwols3bnFxKx8Qr54X5s5BIciwiEMk
+	9e4B93tLQkYIUGdrz3Ej8YV/fOszveof0lTvEBZwbANVLZR6/eyCInE71bzoHZPK+mS2BMfkupD
+	TJuQf7dujU9X9FQe6hdi+st7dQzCDoHXwN2maou5rQY74E7PHLALu5r26a1YdcFFAYGxqGMNn/I
+	0TgCFWLOlxHX8Umu4uvNULKfWWdnMUeY8nVekDC1Wcic2gogtFXNwXSASc1iSmcp2pdn
+X-Received: by 2002:a05:7301:f23:b0:386:d310:4c1c with SMTP id 5a478bee46e88-3875216e25dmr4900564eec.21.1796468162668;
+        Sat, 05 Dec 2026 02:56:02 -0800 (PST)
 Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm18084565eec.26.2026.12.05.02.55.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm18084565eec.26.2026.12.05.02.55.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 02:55:55 -0800 (PST)
+        Sat, 05 Dec 2026 02:56:01 -0800 (PST)
 From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Kees Cook <kees@kernel.org>
@@ -105,10 +105,12 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>,
 	linux-hardening@vger.kernel.org,
 	linux-api@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] exec: don't honor PT_GNU_STACK PF_X under MDWE
-Date: Sat,  5 Dec 2026 10:55:45 +0000
-Message-ID: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
+Subject: [PATCH 1/2] exec: don't honor PT_GNU_STACK PF_X under MDWE
+Date: Sat,  5 Dec 2026 10:55:46 +0000
+Message-ID: <20261205105547.1251214-2-hang.zhengyang1010@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
+References: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,46 +122,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Under MDWE, a program whose PT_GNU_STACK has PF_X still gets a writable
-and executable stack at execve(). Patch 1 drops VM_EXEC there, and
-patch 2 adds a test.
+With MDWE (PR_MDWE_REFUSE_EXEC_GAIN), mmap() and mprotect() refuse to
+make memory writable and executable, and MDWE is inherited across
+execve() by default. But a program whose PT_GNU_STACK has PF_X still
+gets a writable and executable stack: setup_arg_pages() adds VM_EXEC
+with mprotect_fixup(), which doesn't check map_deny_write_exec().
 
-Failing the exec is the other choice, and the one Kees Cook suggested
-for such programs on the RFC that led to MDWE [1]. I chose to drop
-VM_EXEC because the marking can be an accident, and today such a
-program runs under MDWE unless it creates threads with glibc. The cost
-is that a program that runs code from its stack gets SIGSEGV instead of
-failing to start. I can switch to failing the exec.
+Under MDWE, clear VM_EXEC for EXSTACK_ENABLE_X as for EXSTACK_DISABLE_X,
+and warn once. Don't fail the exec: the marking can be an accident, as
+in the first example of commit 47a2ebb7f505 ("execve: warn if process
+starts with executable stack"). A marked program that runs code from
+its stack gets SIGSEGV instead.
 
-Patch 1 leaves the arch default alone, so a program without
-PT_GNU_STACK can still get an executable stack where that is the
-default. "mm/vma: make brk mappings non-executable under MDWE" [2] in
-mm-unstable drops VM_EXEC for brk() in that case too. I can do the same
-for the stack.
+Fixes: b507808ebce2 ("mm: implement memory-deny-write-execute as a prctl")
+Cc: <stable+noautosel@kernel.org> # code run from the stack gets SIGSEGV under MDWE
+Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+---
+ fs/exec.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-Tested on mm-unstable in an x86_64 KVM guest: under MDWE, the stack of
-a -z execstack program goes from rwxp to rw-p, and the new test cases
-under MDWE fail without patch 1 and pass with it.
-
-[1] https://lore.kernel.org/all/202204200952.F2B1F58D6B@keescook/
-[2] https://patch.msgid.link/20261121-some-more-ai-fixes-v1-7-236e925d9b64@kernel.org
-
-I used Claude Code to find the issue, write the patches and run the
-tests. I reviewed the patches.
-
-Hang Zhengyang (2):
-  exec: don't honor PT_GNU_STACK PF_X under MDWE
-  selftests/mm: test exec of a PT_GNU_STACK PF_X program under MDWE
-
- fs/exec.c                                   | 17 ++++++--
- tools/testing/selftests/mm/Makefile         |  3 ++
- tools/testing/selftests/mm/mdwe_execstack.c | 44 +++++++++++++++++++++
- tools/testing/selftests/mm/mdwe_test.c      | 43 ++++++++++++++++++++
- 4 files changed, 103 insertions(+), 4 deletions(-)
- create mode 100644 tools/testing/selftests/mm/mdwe_execstack.c
-
-
-base-commit: 2d2d9f22c9c7ae457ba93480ba82ebf57cbf0df8
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455..d23f87301abf 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -660,12 +660,21 @@ int setup_arg_pages(struct linux_binprm *bprm,
+ 	/*
+ 	 * Adjust stack execute permissions; explicitly enable for
+ 	 * EXSTACK_ENABLE_X, disable for EXSTACK_DISABLE_X and leave alone
+-	 * (arch default) otherwise.
++	 * (arch default) otherwise. MDWE refuses writable and executable
++	 * memory, so under MDWE treat EXSTACK_ENABLE_X as EXSTACK_DISABLE_X.
++	 * The marking can be an accident, so don't fail the exec.
+ 	 */
+-	if (unlikely(executable_stack == EXSTACK_ENABLE_X))
+-		vm_flags |= VM_EXEC;
+-	else if (executable_stack == EXSTACK_DISABLE_X)
++	if (unlikely(executable_stack == EXSTACK_ENABLE_X)) {
++		if (mm_flags_test(MMF_HAS_MDWE, mm)) {
++			pr_warn_once("process '%pD4' asked for an executable stack, not granted under MDWE\n",
++				     bprm->file);
++			vm_flags &= ~VM_EXEC;
++		} else {
++			vm_flags |= VM_EXEC;
++		}
++	} else if (executable_stack == EXSTACK_DISABLE_X) {
+ 		vm_flags &= ~VM_EXEC;
++	}
+ 	vm_flags |= mm->def_flags;
+ 	vm_flags |= VM_STACK_INCOMPLETE_SETUP;
+ 
 -- 
 2.53.0
 
