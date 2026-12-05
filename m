@@ -1,101 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796477710;
-	b=hoeseZivEK7oKvvL2U3X652xIjBh1Kv0EymEH+LtxJbHP2MTXcROOhSJYVpsK1GrCPfl
-	 7Yq25OTwE/Z+1EMuwrGk3OB1N9mr6O55YqsW/hTkAAn63H0LgFWoy+xMHujliQ2EPyabu
-	 HQSRadXJeEJ9dtfLmCOK3wsVNRIyT91B0uh/Ax5i9dFXPpH6h8EJEcApTlxtAW4bc2Twp
-	 vN36lys3IGNH+dJeaEfsjUXKHH6weXcbqE4IYxaUzr5oqT45ejd6ZEbYKAFS5kH5DP8I1
-	 ELzJozoYDz4Y622Tt90DURVV1k0BmOYoWsAkywddk5Tly0Xoe6ajHfJDPRuqE+7THiw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796477710;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9dLIFxSF9Vudnu2edqw939/mNlRqhdIcMIP1QM5A5pI=;
-	b=Sq4HroFlRatGUmuHk9wzA7GfCKJ0PAVKCu0H62YsIgat3hOOnYIgXsOMWfBWWXAESVyx
-	 l7Fg65yLvE0UoUBetD7UrK2xDs87ZO8KMKT66DOvfdv8YKnn3tZZCDNQ+LoxkUQpqW9+C
-	 w+u0suQMbRn6AGd7pbizRPyM7WPWgvJlavM0QRK20XBd40oQV/GpX8NnpxIi/NOWJy5AQ
-	 Afc+TBm30KjQBwYpHWnSR2HvRXyrdVZCPCGok8hKy2NZcZ8o7qzFo1VnwyWGwgNOZAzp9
-	 G1j0BA4FePEBqZYJbzFNf6CgRwpOjCgrTAkL9aWFyRTHS4q5G21u2btCFsPDMhuqq4A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dOr0r9CP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796477722;
+	b=bGr6XFZUDYlqnf15/QHhiMqDLmvDnHI7n0L2ybL6L5R3sSPV1+uPbfhtlnEjPO+NFWFS
+	 Kj4niCFBKHvqSdsojIMXIRGz51IVjqpqKfFpy67dtNaaIWANT1l/4pYot8Bk2JVS3T+Cz
+	 01SXyEBVuMWpvxGK/GUCeileJUDcFyZG9er8t/HE0L1Jgtnt+9WpP2H4IfS0sfgKxqLhM
+	 hIm4orR8C2zQp2E/ihx+8NU9Yi8ElTc45B0nedsWRreCz9j1Rr4SrL3lECMxSsBJKvG1B
+	 5LtUAu5Jqc657Zm0at9E0SBEDUt5xukw/DZxLO07MLdFGiRTkW1K4zTZLRYJ/h1lwTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477722;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=bow8cCrEutxypzY3Rmmt+lWoDuE2bLvEX3UBsqqMeuM=;
+	b=l21F4vRAfVjE4xEt73UQ26m0PN5vd1lDjwGlCcO+Fa1PRltgxu4/zvEdubZ8ReS6xCRX
+	 mkx+FE2W+ic5YmuVcgCqDuaT5Bv7/8jgX1eYp22L79n2P0/EabwWBpI+GUKMdJou2XOMy
+	 LMkiqL5VDmlWNc9wsilZgWQvM7y+MEeRRNgiyzd5PNkOWBrg5kanOJVvcLEtoXz7D+IfM
+	 YTD3ZKD1tvTUFGn30hliJVMllgpCpmXzoKqn2Kz/B1eQHVGCU2pe/w5w78PxuituhVYKC
+	 ClIgiEAR9G2DHORPpXtLgejmjTxOYVG+YThqgE1tjUnnyNJuEZeT35tsTdnap01xcTw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=dcgfke5a;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="marvM/lb";
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE93606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:35:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE93606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D0E606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:35:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D0E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dOr0r9CP
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5545be0390so5778466b.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 05:35:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796477708; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cVQvFqhriFb8jlAXexOPEhxn2jBJ4NFSnDei22SdzNJc9GcKT6a/AcKATsnOwKQ65k
-         hQHj3cZQeAOGym/1eEENXC58Xk/nqSC8bH7ViDlko5maiv0VGHAdiSD7+4J80r0xfwbX
-         NRf6icXJXs1KHpC9vk3ae9BY0pQ0hm/Cd7fKnscxjD6WhWnI+i8U4e6XkSKisNuHauts
-         +VxhWG1nj21PeB8yWAe/y/p8d7orfqRcM2zBYF/IrZQ8ObjwmJuPmK3UtlXKRHztj31C
-         Iyu4c/qkWjiETYbF4c9K702kdhRCChiXjx0Sms85XXRFyzkx6NNruVQSJsgsMlWn38t7
-         Qb+A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9dLIFxSF9Vudnu2edqw939/mNlRqhdIcMIP1QM5A5pI=;
-        fh=QWQyc/DXWoPujrxGKAWavN4NCje1nhD8k7+FmHRhS4I=;
-        b=Bekb3ZC+uxZRwhamyYzdBPnVZq2l3eEHbQmCRRGUpD+oeTQDgGEKNjO05x7jp0dC+P
-         1HMV1Ced5zGbMpKblbC8z2JOqjFRvq/EcowfptEWgWgeHBDzL9D33tCNMiihbuFf74GB
-         YjuHDgQjD++EzxxF71nZSxAk/dUWXwEg6nSThJli0kMOq+bX5KmG2n26PtARizWKz8DC
-         ddu6IGMPAJMNlSTEOJbap3gtYodrvVg7ZKYEL7egdxpIFdoql18ld8RoyO4PzUs3xsWU
-         T2ectfwMENocwqzmrke6BPvD43w+vNu3XlWVvR8g5GJ92hqwS4BhcGXHBBd3juyRlq4Q
-         xJhA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796477708; x=1797082508; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9dLIFxSF9Vudnu2edqw939/mNlRqhdIcMIP1QM5A5pI=;
-        b=dOr0r9CPkoG81q5mMIuqSOcRblGiBcxUuzGXChK6krSDq4/z1wmAOCsZGYn4xPyJEK
-         stYZHdm4eHYyIpdWccGYNkD4iwmeEpzL+GnHpG4XgpgeCDDJ+HNA8H13OfxToNX4+E8W
-         7xUhWIguiN8O4Ebz9Z6GzwUNWz6FVtVaQuzOZJzJCYWjuTFYh8W/8zLSbe0NW4Ijl6+7
-         XcZMpipsh70gLeVlINWcUxtPSiNzzW5dJL5WjYWBQlTJrXcFFAU5BqPExk6o8QcFvWwU
-         RG0cawp0uDkZlUPsuynzQRgbidGlg6e4mnYqcbB6FU4rBk/6WBOTU0yuXKmXlAqisBq9
-         W1Sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796477708; x=1797082508;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9dLIFxSF9Vudnu2edqw939/mNlRqhdIcMIP1QM5A5pI=;
-        b=hBMrdwp/9CMqCb1Sr6UgkBZreOhF7mFELq36/0kgq1961nZyDG+2XjsRcFnXJT2QrM
-         EEVSOuc9DmW33mpqc7KBBfDMhwdmh8YBFh9iYyea0hMCmcshm4toywF1mD0IikQBc9WC
-         FYBBKZnEaq9GDBDgHQIV/YfR71wZVRkbe9cy/P+/JjOtFQnQsvsSwlI4uiMHcUNYXv2o
-         /qhS9c00c+HTZgcaiOcTXKObAIh7s6zv4n8+t6bowqmwB+uXcsFO/cxMZEfmZgWyXqWu
-         xG225MtFx5ubhXOAtFCWxtJGaw4KKv0aKgA/yczP+lsQxyUjy63WvpomOyd6pKJ557id
-         dNyw==
-X-Forwarded-Encrypted: i=1; AL+hErEyJit6+EDofR3eQwGNKs8jbi5PRyy1uKhCKkuge367SFK+mPbqM+r7J6ngkR0pmolVLi8s/sCXum+VjbI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z89sn1fcoiqVqabrkkWGIRJ2qvDLH7kwjxH7TpazhgajpvRTuiF
-	yJl95ZVgts/HF9n5dzOzhPesUs/9GN3+DwUBoiVTbKRt94CLgoEvikAa3Qo6MC6k1q92JoAjv9a
-	IaMQ3UQ0ap0rGYtnIJ4kxZ3xJUGvex0A=
-X-Gm-Gg: AZFdTZfvthPcg3QEPLUpqSo7mZ1Umkw5v5dDUYiuw9VvRZo49BgutLNgqSZX6IiqU6B
-	hrVXnDYfxapu0RetL7CMZkmRDEcQqPfvq+n9Ylmzi+i4YpN0U23MVToy5EBn9HfWRhySJe0hgbj
-	uyM6iHBaVU68R19qeGD4hL3Glst/HoQ3IDR4qNO1Y1tzb0LGeV8Hf4HsocYyfrt2vjp/hcgkBwG
-	0y3fIe1xTi2bRhYsKKzUGPPIu0bDW+EOzIdAsewZTQTytVrsniFJEcVyOXQKnHsVN2r1oTtxORh
-	AcmJbuVT3rGiiFMTjb65SI58Tu0uqUnuzrBniGB2YWx1ygXm5xLa8gdAlQEQt5Yb8OrMKLA5iSe
-	UCE/1QHBGFQYxAvBkuPlu2ARc4leBjnstc1qfYH7Nqq9708pOjj2L8wkot2vifQYwKGxQKhBSvM
-	oaGXZ9qzCRfNFfR1UNGjUBZlf+
-X-Received: by 2002:a17:906:99c4:b0:c50:95a4:d2d9 with SMTP id
- a640c23a62f3a-c5262522241mr307596166b.49.1796477707922; Sat, 05 Dec 2026
- 05:35:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=dcgfke5a;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=marvM/lb
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id F3D4C1D00151
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:35:21 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Sat, 05 Dec 2026 08:35:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm2; t=1796477718; x=1796564118; bh=bow8cCrEut
+	xypzY3Rmmt+lWoDuE2bLvEX3UBsqqMeuM=; b=dcgfke5aY07+XojZdUjFmXSUsk
+	MaK/YLUJ93UFWj2d+7lgP/NKhJuZbaz/IQnyMttNeYH9TYrJ2hdMDr3tDRGKxfQ9
+	n7y7GW8n17PYjyXY6J4eoXVq1w+6e6stBqWYnkeNQw6p2loq9K6oyVtbcdz461eD
+	sSovdc/AoVJJhooF7EhN0L6KU5uk47PIoNzRoxMRlt2j8pZz36itxdJruJj3nnlV
+	9RAcOPhxYdr2rE1VIwXdKZ8gwogOmFqjiPaHbnob7pqtavqU4LoL2X0RpG9gz9tN
+	nI2BOEZvSsP2jN+8rq8mkQuCWQJF+U+v+I+1HE6lRuzuCoGJDuVTMIfL5hBw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796477718; x=1796564118; bh=bow8cCrEutxypzY3Rmmt+lWoDuE2bLvEX3U
+	BsqqMeuM=; b=marvM/lb7qdT9aQUC+5ChfOzd4j/HcFyetgkNw28G27GNMuM48b
+	vxXzlcwmgmKXmKpu0Epw4MssGxdUUtQwrfkGyTiGSZyI0HQ59hFhEsMnWPzvfGKf
+	7HCoF6OU1ZYcPGGZI5o2/VSXaO8q93rUdEiLt5XRIcfQ/kQSplYGApttqNInrY1l
+	oUUE6G1s03ElSbhpn6/yRIMX0T8H6azI9OGCtaRJfFpjl+EFOXgCZDdvgV2mQT8N
+	8Npp30opqLXY7qvW/EnijhIu+yjPml5ENyBXAqJdPUyeQ4dHGYXI9apOIsYmYblb
+	31MRIaIxgwmTj3v/5ApJ+4f2St8QwOOX8Bg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796477718; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:JlxGJr8kRAAJ18QJWsYJLpigAneL5qfaJ0aDy1a4R1N/dWn
+	w5pN0+7Vxi7QoJ+CIIDVYsp/TdJzBfH5yBTt1XL0r8HCpx/fyZSp9IHu0WLmLKWw
+	p4dGUnC5iduZAIFLsTnknXh8wjxa9YUp+yDyqFDJvf5Z1gvxONc/0LZYfTJdr/1k
+	tAe/jjJKUReTUvqXYmEvPzXBTwdt5HRj8XR6Ep9DawfQh+KNF1peFpcjrGSuqdWD
+	9Aae9sE7tDHJ3DF4u5G0PQfHVBiG5zgQPTO40TJzf/luW82O35ym63cKL7lYor8m
+	whxTiarmr8mui+7hN4R/4PKkaLg3eJXd2Hi+vpg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:5H5isMUXK2jd+ukemwESaoLCGvJc6c/SoCFIPGK+Fag=:hNfRDQfcGFkfd5LZo34wT2bkLXOKWEXuP9IdrOd2/Rw=;
+X-ME-Sender: <xms:FRMUa2BExBmcWCZmNe1BERqhzmPOKGl5OK9eI4hfgySB5UTML4betQ>
+    <xme:FRMUaxkUMH4chlruLMwhe-fl5oPa0aQ-4VZW72kSLSPwhG7JPXYmty78aSiohqSvb
+    vvXDanMzzlNSpUTFyHi16sKyGXiABRgA2isMnLSLNkjYMNdPTLD_A67>
+X-ME-Received: <xmr:FRMUa8jZGlhINaVlGoeuMzkdUmOggGGv1RDUe9S2anpe-QYl5FUO57_wG8R_4FbiJxUG0jqqr_72uZfAzds5u4d0VVNQSAt8EAk>
+X-ME-Proxy-Cause: dmFkZTF9UUIqC5gWrL2tS8pLAmAx+rzSoJdnxQZP/wqXu0TxvTPnurgvcCnkOiEhKQCt3V
+    qVD6DA/NTvEsXUipEE0oCnWXJcL5O3IO7gWAq/q7Pyud/ReLM9Sc6khoVR/9Yx14oY5nCI
+    Mz53/+tod9/RXvHYGrMl58DJS/saQJutEOLzC40uyXw8Z3OwGImaw9VVhFuqM0D1fgfcVw
+    8+qxvlCH9bxhhqtMXelfSs5IQApoTZbXV4sMw4qvP0q8NDkj0eSOjHsDIdEfz58flgWTTg
+    CFHM7KwvmT+3gA7oqH5rj2LVhoaUlGHVfunk2rXIad/6ZJlOkEhuKtzM+tasq+8a36XXYM
+    g64+G/u6Nrb7heGtQB/X3Z2eSAtTLNm62zlr8BkFJcsgBej0AlZLLz8HrE5AZbQkaloBZl
+    mtHLdf9UOCLAo3xx9iqnwssUPIhaIhXKOyw2dqTSvXdNKysH5W8rKZMLcMUXxppIh2DKe/
+    P9fq1/Um6Rbx/3wYZ7xHF95RsAK/JAlx6EIeE1uuR4eMlH26TFWIef4ypoRJOXRARI2Egl
+    IkiKEfbXeZXMdM3YcPHVsWfFpYVeanJou5WJ32+SHIJPfEFU/SYapguml4lGj2ZKGAZIkE
+    s5UL32NdmO898q84d46KzaF5QXn5cAOli1eAJn7gS/rAHUSBj/9MUPQ61DdA
+X-ME-Proxy: <xmx:FRMUayewUio64Rfuton0RJj1ajvuG_fifLNb0hVDMn575s3ymXD1qA>
+    <xmx:FRMUa0DGvKNr-6BkHQqgJl193DMIF6NJti6U225xhnI-h8xPAgKb8A>
+    <xmx:FRMUa-6Bwv6D982EnMihrgrLXWKC2Yyjid1OtjJP_2tnYT1lwPplug>
+    <xmx:FRMUa5x-uY_yYqkCi8pDsafWgRbzbnw0-8171DCwOTD6Pc2KXiaJKQ>
+    <xmx:FhMUa0hJ2Lf2QCJMvT9_Gs52NenJMshqbppFzXhPiihlMcPRqUsRJj28>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 5 Dec 2026 08:35:16 -0500 (EST)
+Date: Sat, 5 Dec 2026 14:35:15 +0100
+From: Janne Grunau <j@jannau.net>
+To: Daniel Almeida <daniel.almeida@collabora.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Lyude Paul <lyude@redhat.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev,
+	stable+noautosel@kernel.org,
+	Deborah Brouwer <deborah.brouwer@collabora.com>
+Subject: Re: [PATCH v3 3/5] rust: drm: gem: shmem: Implement
+ prime_import_sg_table callback
+Message-ID: <20261205133515.GA551683@robin.jannau.net>
+References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
+ <20261203-rust-drm-gem-shmem-imported-sgt-v3-3-8ca393e83e20@jannau.net>
+ <0FBD4F41-517B-4108-AC90-9D89F960AA5F@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,248 +142,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205021159.1048305-1-julianbraha@gmail.com>
-In-Reply-To: <20261205021159.1048305-1-julianbraha@gmail.com>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Sat, 5 Dec 2026 14:34:56 +0100
-X-Gm-Features: Aa3M54qVEEQ7j1KkS_vkVzc_vgV15pTIz3MUpL0PEtMg-RkfpRV937tc8mTtCzQ
-Message-ID: <CA+=Fv5Rfb9Rn_hWKUij9LKMbFd_A3ou-GK2d2ZUb=1A-tyJQ5w@mail.gmail.com>
-Subject: Re: [PATCH] alpha: cleanup obsolete stack debugging code from lib/
-To: Julian Braha <julianbraha@gmail.com>
-Cc: richard.henderson@linaro.org, mattst88@gmail.com, 
-	linux-alpha@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <0FBD4F41-517B-4108-AC90-9D89F960AA5F@collabora.com>
 
-Hi Julian,
+On Fri, Dec 04, 2026 at 06:15:17PM -0300, Daniel Almeida wrote:
+> 
+> 
+> > On 3 Dec 2026, at 07:14, Janne Grunau <j@jannau.net> wrote:
+> > 
+> > The C drm_gem_shmem_prime_import_sg_table() helper function uses
+> > `__drm_gem_shmem_create()` to create shmem objects. In the absence of a
+> > `gem_create_object` callback this allocates just a `struct
+> > drm_gem_shmem_object` resulting in buffer overflows when using it as
+> > Rust `Object<t>`.
+> > Implementing the `gem_create_object` callback for RUST DRM drivers is
+> > not sufficient as `__drm_gem_shmem_create()` uses `kfree(obj)` in error
+> > paths. This is unsound if the DriverObject contains fields with
+> > non-trivial `Drop` implementations as noted in [1].
+> > 
+> > Imported BOs have no userspace creation arguments, so extend
+> > `DriverObject` with a `create_imported(dev, size)` constructor and
+> > implement it for Tyr's `BoData`, Nova, and the in-tree KUnit driver.
+> > 
+> > Tested with the asahi downstream driver.
+> > 
+> > Link: https://lore.kernel.org/rust-for-linux/20261118114102.490384-1-aliceryhl@google.com/ [1]
+> > Fixes: 80df573af9ef ("rust: drm: gem: shmem: Add DRM shmem helper abstraction")
+> > Cc: stable+noautosel@kernel.org # no in tree users
+> > Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> > Co-developed-by: Sami Tolvanen <samitolvanen@google.com>
+> > Signed-off-by: Sami Tolvanen <samitolvanen@google.com>
+> > Tested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+> > Signed-off-by: Janne Grunau <j@jannau.net>
+> > ---
 
-On Sat, Dec 5, 2026 at 3:12=E2=80=AFAM Julian Braha <julianbraha@gmail.com>=
- wrote:
->
-> The 3 files stacktrace.c, dbg_stackkill.S, and dbg_stackcheck.S are
-> currently dead code. No Makefile references them, no other C file
-> includes them, and they can't be built manually.
->
-> stacktrace.c has failed to build since commit ec2212088c42 ("Disintegrate
-> asm/system.h for Alpha") moved START_ADDR from <asm/system.h> to
-> <asm/setup.h>, and stackcheck.S failed to assemble and stackkill.S failed
-> to link since pre-git commit 374eeee8a8a5 ("Update Alpha UP for
-> thread_info and scheduler changes.") [1] because the offset generator
-> stopped emitting TASK_SIZE and STACK_SIZE.
->
-> Let's clean up this dead code.
->
-> Link: https://git.kernel.org/pub/scm/linux/kernel/git/tglx/history.git/co=
-mmit/?id=3D374eeee8a8a50e12278dfa37021df7b6efe506c3 [1]
-> Signed-off-by: Julian Braha <julianbraha@gmail.com>
-> ---
->  arch/alpha/lib/dbg_stackcheck.S |  28 ---------
->  arch/alpha/lib/dbg_stackkill.S  |  36 -----------
->  arch/alpha/lib/stacktrace.c     | 103 --------------------------------
->  3 files changed, 167 deletions(-)
->  delete mode 100644 arch/alpha/lib/dbg_stackcheck.S
->  delete mode 100644 arch/alpha/lib/dbg_stackkill.S
->  delete mode 100644 arch/alpha/lib/stacktrace.c
->
-> diff --git a/arch/alpha/lib/dbg_stackcheck.S b/arch/alpha/lib/dbg_stackch=
-eck.S
-> deleted file mode 100644
-> index b3b6fc94f7f3..000000000000
-> --- a/arch/alpha/lib/dbg_stackcheck.S
-> +++ /dev/null
-> @@ -1,28 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0 */
-> -/*
-> - * arch/alpha/lib/dbg_stackcheck.S
-> - * Contributed by Richard Henderson (rth@tamu.edu)
-> - *
-> - * Verify that we have not overflowed the stack.  Oops if we have.
-> - */
-> -
-> -#include <asm/asm-offsets.h>
-> -
-> -       .text
-> -       .set noat
-> -
-> -       .align 3
-> -       .globl _mcount
-> -       .ent _mcount
-> -_mcount:
-> -       .frame $30, 0, $28, 0
-> -       .prologue 0
-> -
-> -       lda     $0, TASK_SIZE($8)
-> -       cmpult  $30, $0, $0
-> -       bne     $0, 1f
-> -       ret     ($28)
-> -1:     stq     $31, -8($31)    # oops me, damn it.
-> -       br      1b
-> -
-> -       .end _mcount
-> diff --git a/arch/alpha/lib/dbg_stackkill.S b/arch/alpha/lib/dbg_stackkil=
-l.S
-> deleted file mode 100644
-> index 6d9197e52a42..000000000000
-> --- a/arch/alpha/lib/dbg_stackkill.S
-> +++ /dev/null
-> @@ -1,36 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0 */
-> -/*
-> - * arch/alpha/lib/dbg_stackkill.S
-> - * Contributed by Richard Henderson (rth@cygnus.com)
-> - *
-> - * Clobber the balance of the kernel stack, hoping to catch
-> - * uninitialized local variables in the act.
-> - */
-> -
-> -#include <asm/asm-offsets.h>
-> -
-> -       .text
-> -       .set noat
-> -
-> -       .align 5
-> -       .globl _mcount
-> -       .ent _mcount
-> -_mcount:
-> -       .frame $30, 0, $28, 0
-> -       .prologue 0
-> -
-> -       ldi     $0, 0xdeadbeef
-> -       lda     $2, -STACK_SIZE
-> -       sll     $0, 32, $1
-> -       and     $30, $2, $2
-> -       or      $0, $1, $0
-> -       lda     $2, TASK_SIZE($2)
-> -       cmpult  $2, $30, $1
-> -       beq     $1, 2f
-> -1:     stq     $0, 0($2)
-> -       addq    $2, 8, $2
-> -       cmpult  $2, $30, $1
-> -       bne     $1, 1b
-> -2:     ret     ($28)
-> -
-> -       .end _mcount
-> diff --git a/arch/alpha/lib/stacktrace.c b/arch/alpha/lib/stacktrace.c
-> deleted file mode 100644
-> index 2b1176dd5174..000000000000
-> --- a/arch/alpha/lib/stacktrace.c
-> +++ /dev/null
-> @@ -1,103 +0,0 @@
-> -// SPDX-License-Identifier: GPL-2.0
-> -#include <linux/kernel.h>
-> -
-> -typedef unsigned int instr;
-> -
-> -#define MAJOR_OP       0xfc000000
-> -#define LDA_OP         0x20000000
-> -#define STQ_OP         0xb4000000
-> -#define BR_OP          0xc0000000
-> -
-> -#define STK_ALLOC_1    0x23de8000 /* lda $30,-X($30) */
-> -#define STK_ALLOC_1M   0xffff8000
-> -#define STK_ALLOC_2    0x43c0153e /* subq $30,X,$30 */
-> -#define STK_ALLOC_2M   0xffe01fff
-> -
-> -#define MEM_REG                0x03e00000
-> -#define MEM_BASE       0x001f0000
-> -#define MEM_OFF                0x0000ffff
-> -#define MEM_OFF_SIGN   0x00008000
-> -#define        BASE_SP         0x001e0000
-> -
-> -#define STK_ALLOC_MATCH(INSTR)                 \
-> -  (((INSTR) & STK_ALLOC_1M) =3D=3D STK_ALLOC_1     \
-> -   || ((INSTR) & STK_ALLOC_2M) =3D=3D STK_ALLOC_2)
-> -#define STK_PUSH_MATCH(INSTR) \
-> -  (((INSTR) & (MAJOR_OP | MEM_BASE | MEM_OFF_SIGN)) =3D=3D (STQ_OP | BAS=
-E_SP))
-> -#define MEM_OP_OFFSET(INSTR) \
-> -  (((long)((INSTR) & MEM_OFF) << 48) >> 48)
-> -#define MEM_OP_REG(INSTR) \
-> -  (((INSTR) & MEM_REG) >> 22)
-> -
-> -/* Branches, jumps, PAL calls, and illegal opcodes end a basic block. */
-> -#define BB_END(INSTR)                                          \
-> -  (((instr)(INSTR) >=3D BR_OP) | ((instr)(INSTR) < LDA_OP) |     \
-> -   ((((instr)(INSTR) ^ 0x60000000) < 0x20000000) &             \
-> -    (((instr)(INSTR) & 0x0c000000) !=3D 0)))
-> -
-> -#define IS_KERNEL_TEXT(PC) ((unsigned long)(PC) > START_ADDR)
-> -
-> -static char reg_name[][4] =3D {
-> -       "v0 ", "t0 ", "t1 ", "t2 ", "t3 ", "t4 ", "t5 ", "t6 ", "t7 ",
-> -       "s0 ", "s1 ", "s2 ", "s3 ", "s4 ", "s5 ", "s6 ", "a0 ", "a1 ",
-> -       "a2 ", "a3 ", "a4 ", "a5 ", "t8 ", "t9 ", "t10", "t11", "ra ",
-> -       "pv ", "at ", "gp ", "sp ", "0"
-> -};
-> -
-> -
-> -static instr *
-> -display_stored_regs(instr * pro_pc, unsigned char * sp)
-> -{
-> -       instr * ret_pc =3D 0;
-> -       int reg;
-> -       unsigned long value;
-> -
-> -       printk("Prologue [<%p>], Frame %p:\n", pro_pc, sp);
-> -       while (!BB_END(*pro_pc))
-> -               if (STK_PUSH_MATCH(*pro_pc)) {
-> -                       reg =3D (*pro_pc & MEM_REG) >> 21;
-> -                       value =3D *(unsigned long *)(sp + (*pro_pc & MEM_=
-OFF));
-> -                       if (reg =3D=3D 26)
-> -                               ret_pc =3D (instr *)value;
-> -                       printk("\t\t%s / 0x%016lx\n", reg_name[reg], valu=
-e);
-> -               }
-> -       return ret_pc;
-> -}
-> -
-> -static instr *
-> -seek_prologue(instr * pc)
-> -{
-> -       while (!STK_ALLOC_MATCH(*pc))
-> -               --pc;
-> -       while (!BB_END(*(pc - 1)))
-> -               --pc;
-> -       return pc;
-> -}
-> -
-> -static long
-> -stack_increment(instr * prologue_pc)
-> -{
-> -       while (!STK_ALLOC_MATCH(*prologue_pc))
-> -               ++prologue_pc;
-> -
-> -       /* Count the bytes allocated. */
-> -       if ((*prologue_pc & STK_ALLOC_1M) =3D=3D STK_ALLOC_1M)
-> -               return -(((long)(*prologue_pc) << 48) >> 48);
-> -       else
-> -               return (*prologue_pc >> 13) & 0xff;
-> -}
-> -
-> -void
-> -stacktrace(void)
-> -{
-> -       instr * ret_pc;
-> -       instr * prologue =3D (instr *)stacktrace;
-> -       unsigned char *sp =3D (unsigned char *)current_stack_pointer;
-> -
-> -       printk("\tstack trace:\n");
-> -       do {
-> -               ret_pc =3D display_stored_regs(prologue, sp);
-> -               sp +=3D stack_increment(prologue);
-> -               prologue =3D seek_prologue(ret_pc);
-> -       } while (IS_KERNEL_TEXT(ret_pc));
-> -}
-> --
-> 2.56.1
->
+[...]
 
-I checked this against my for-next. None of the three files is built,
-and the active Alpha stack trace code lives in arch/alpha/kernel/.
-Nice cleanup, thanks!
+> > diff --git a/rust/kernel/drm/driver.rs b/rust/kernel/drm/driver.rs
+> > index f6db91e81e79..7e8e842421a4 100644
+> > --- a/rust/kernel/drm/driver.rs
+> > +++ b/rust/kernel/drm/driver.rs
+> > @@ -118,7 +118,7 @@ pub trait Driver {
+> >     type RegistrationData<'a>: Send + Sync + 'a;
+> > 
+> >     /// The type used to manage memory for this driver.
+> > -    type Object: AllocImpl;
+> > +    type Object: AllocImpl<Driver = Self>;
+> 
+> I think this should be its own, preceding patch, IMHO.
+> 
+> This change is needed regardless. The problem only became apparent now with
+> imported buffers, but it is otherwise a pre-existing issue.
 
-One small nit in the changelog: the filenames in the second paragraph
-are dbg_stackcheck.S and dbg_stackkill.S.
+I don't disagree but I forgot to split this off before I sent v4 out.
+I don't think it justifies a respin. We're very close to -rc6 and I'd
+like to see this in the pull request for v7.5.
 
-Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
+Janne
