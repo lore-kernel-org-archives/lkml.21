@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796504823;
-	b=fRBDapok6YSAQFAdPickOYD425LR6yRY40hu+/sOcICYy7+KNLat2p26r5xAGA86UN2q
-	 /OhTPyKLXvhYTpV+EppDhpk+hdFHLB1+F1YYBOJLUVVAUUHtir6dHtYEyHDLyUuSRq1KK
-	 EEy+wPFS0SHNC0AFHPC9/iF6gPYtt8BcyqzZhnKy4Uy9JmVffJoYthV7BENWWXbkPGgB0
-	 +ascl3UuACCj5USj8lDx7BKGRPUoOy3n3p/7r2Ei70JNWFvTi+u07c807S9Rg86HTIf89
-	 7keh4lMU+Q73bWs3bheHCd5aaatWxmcb0vAvWG9IIq8BGNsYapUV/T5Thz86rJFDxBw==
+	t=1796504829;
+	b=TdcXi8ee0wpW93k3+94PRS6x3cbpF52IMkVLfm5W8EADTAILTpX85J0XBEaxqnxiucHc
+	 Ii01EMySdiM8E9yliEagag9vWZ/RvoT4IcfzjiO6QVDXeIEvUzbRP0GUJOQ9cGZHwgRjH
+	 AVsqdNRRCBGhIIC7kw5vMlAzQrqB7ZcOlXsM+bgx+IlaHMJ1ljE4WgxwOWQGZhBHro4zW
+	 xBHcOzwIFhK0niu86fmysQJSD6pJVA2QO2QViwh4+HZXZi6pj9hPt0ejrk6xdBHoLkaXw
+	 +JbIVBDppb8sEgSEVC481YvcR24YZZj9uqLYmb3A1RSGECJ3W2UE2PVZhv0RFqDWfqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796504823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796504829;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=q0KGwRYsqsg+52BxUUK5fVa2Pt1RBcgFjvRC8uW2DEY=;
-	b=QkGONJghxKOulK3X7ghYqVmbqdznkplEc1k7CQOqjXQWw+bBS3hrV+shGYPNnmiPQqv1
-	 WFf8DLQvIgAALra/AjE6hacJPQ6JFcMhgK37YJyVsyPUjVLUk4bzDCgC3vfOPDqb26d85
-	 3C1vL55bigT06/pAXUfGK/z9AspYlxKTTmyLXrEkyCFE836OtQ0VcOxBOB/WzXQpqXlZY
-	 /ysKWRHukXxVUn+W9ct8BcKn+0bEVWzGML8bTQ5RjTskkCEVnX+sFsFEc6/rWKv57UEq+
-	 jDRmXDMXXU85Azug7xFGDAUo5C3VdDY0p64B7TZMDocaL9W8hYEwcdtr3tRVs3+L7ng==
+	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=576/mJb/5Y0OY1ZxLUQcIaiY8PLP2P6odQknw/gRb80=;
+	b=ulRcXRvsUrAONOuPwpTGWO+eMz2QMcMhHq6yAj57rk19hAGWo9jhVAq1uYcsDUcJd1HG
+	 zeZWADtOEhFgJL7Ki2jRJ2AHbysRDR7VjMCiCuBENyG79nDASw7QV9sOFVeTrHjW0AtPK
+	 qgqsQHRBU2WORd8rmed1gjqo8vRz57HnAJ/zGT/XMMePMqGVFIu4Y9iWeEngQF2tYrP7v
+	 0zKHYJZt56VpciaNQQNGQTpELah+up8zhh0DDIDHUA5X48+HzANzQoZATqj7P+0NAf/Hg
+	 FOjKvymTKGzfJ7axGA5HBJ+Tod/L/ZWfhM4plgXGd8RVFAHKneVjC5qUl0EkZc6yinw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o2uQrY3Q;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lkUFZyJ3;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 069C0606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 21:07:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 069C0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3CD606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 21:07:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A3CD606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o2uQrY3Q
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c505a0acbc1so15273366b.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 13:07:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lkUFZyJ3
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c524b13b820so38362566b.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 13:07:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796504821; x=1797109621; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q0KGwRYsqsg+52BxUUK5fVa2Pt1RBcgFjvRC8uW2DEY=;
-        b=o2uQrY3QJyg9CwifgPeMuTX0Sxz+RKfjUO7uxxRngGxDJh+Q26JDZ2TkXeGMrYvKOY
-         o/a8kAUakSbvBdsY4mvuKrPVYsiqRrH75XuMtOGZBTyMsJSLu9SFxC+Ys+9JNG2Ia5ec
-         cWSoAGpg/iU4gT47aGdYu9zpnPyXmwwr+FQLh4R7XlvV4HVyf1P/fVY1FvnUXn1D6Idx
-         rT8v9pFye/ye5g7ONRn1foKK/nutdjifsJT6hoQKJfxYE9/JJsg1e3+oa0SOb/xwQXtI
-         Qijqc5QK3XYJORl3rMvYCtFWnSFmIUB/e28Hx3HlEgJqRvFWZ1eIqVmFzFvBjoSQz6sN
-         Tnew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796504821; x=1797109621;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796504827; x=1797109627; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q0KGwRYsqsg+52BxUUK5fVa2Pt1RBcgFjvRC8uW2DEY=;
-        b=AUl8mTKQJG++OVvliN35WxlftJbmgDnFIXZU4LrfYEFFKx7RO5AwkotJ2t00LGv4az
-         1szzZEm2yWgXYIWA9op6i+WLFFlfcr/YjR4wD/3ybZVY0ran8ljjfQRaz0pu0RXp7iTM
-         q89+WVUJ7g8I0JeEnV9PITxT7zZZONDKiJrMA/iw3KkNZwjJr8D/pY8OiZ5un4zT0SEZ
-         3iPTkkbq9f2diIKymS6N5ZAWPdJWYpsRJGlm7r/jtx4mRIGHh+cc1eNv+w0r5M5t21XI
-         St1/EOym76bEYfVEqcqCGnDKP9PV19tXBnAMqfr+9ouW1AM05N0itIacTZ9zQKc8gkaQ
-         rLVA==
-X-Forwarded-Encrypted: i=1; AL+hErEG6WL8iO0KZ32UK7wQTBm/0UfuxDBhXGU5RtK7NLGJFlin5R5ONGEFVYPKIpV1TFZbnJ7G5SoZSqZp7lg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8dp51urP/5OZzCH4CjgMHVV3dchIEJMQGuOAEPoUrONDuGm1A
-	XIhLWE9AYVhp9UKbe6YFVbzn3JjzmaN3seBwMachspG+6smZ8DmYiz9J
-X-Gm-Gg: AZFdTZdFu4/mwvDWbkKcE2TWGM74HSsUVG3m5rPXmuH8tXk9YW35NB6CYID3ZVzOj+N
-	pQILOTLRkt8KawWX9dG7WM2LZ/Ee8YIGoBSJMOJt4oncW0UGNqwhf1vhgSYl4S4Bu7dhtPxcKPz
-	Va/9deX9XldB4sjApwwgyD+BKqAt7PjHzMCLl6Gpl8kXooN12L8h6drf0AxGBeJRa2LPvzHvbOF
-	gueyAkir26vkEJg7JD8dse5hibRXFfeeOAh5vT+4nxecXkFy105ebKqI7Hyp0XP+5K8sbvOgBQG
-	GLZcqzq4V+/fX22JrNOmaWeRyKyH2DzOXc7TDIlp4JiyM6oilpjNvejAfiqI1gzdsJytVIE5cab
-	qa27aSQpcX7CceyujH7Nc6uR+0YB0DaRKswQ22KbIyvZ/ovys9UcezWqjOEBHadJfwCHzLShplF
-	Ml8q2sTgC2ZvE41vUbx0E5u1gdVgwzzlQ6o54DkzXdgF6DXd5sAmO38t/A7sestCuOwthGJ998A
-	ldjD8JOePFfE/Yin1nm8TqBDZHbmcTLwxLXBuAWPUsM44oqua5R5xx7XJ0TOeHJkyfxDCUkUNvD
-	U+NfIqPme2gSzLdaqhvx4uyYCsKkqJfNvthc7BH2VgIMkl7vLGoseVM4WpVgNEk1VrQCN5SJDV7
-	7fkCvVGnHjMMB3dj3VrOtNnejjrlKKOqckDVu
-X-Received: by 2002:a17:906:5911:b0:c29:4634:5c8f with SMTP id a640c23a62f3a-c527c4be127mr195714966b.0.1796504821170;
-        Sat, 05 Dec 2026 13:07:01 -0800 (PST)
+        bh=576/mJb/5Y0OY1ZxLUQcIaiY8PLP2P6odQknw/gRb80=;
+        b=lkUFZyJ3GoMIpYR/0RO+G8lnBgQdChKP9V2QwHHm8sIQ1xNuTBy91px20o2WA49wpR
+         bzxtBKrTjESlZ5cwFvRR1Big1E8LBuTg2Iur7CybTjkT85P8FMbxvu1S+dqLleMVd+KC
+         w6uE0mW4E4pfaQyLsFUHr2r+57bEDOn6Gz1ca1uielFR34ZzffNUHDVSkOyMewGrjTRf
+         HgUaOQ7t3hP9hyXRRzlD1zjytiUI8yCrbqDVmKv23qRaxBB0UT5QWWOO18XZjD0okctU
+         cgrodQ4ApTyIDDH7s4kB0hxQ5FCchtBwBRa0EBi3RvNdsxi8MAmQ0n2krfsKSin8ueC3
+         CLJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796504827; x=1797109627;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=576/mJb/5Y0OY1ZxLUQcIaiY8PLP2P6odQknw/gRb80=;
+        b=OeOOcVE2OyVmrG07B8RNUhPV3cUMcXfXpG51abI4YLo17eqdXNOsrqAdhnd3Us16Ab
+         LNAgV/37okvW8RufkvJXGJk9AWLaO8NkpGf+SPpoz0Wo8SeQ2FAc0XB5HCT5zluBHLRs
+         gpufkgVMFq1k49u6j1EUzR3CroGJrfGo6JJIXe1XbHBb563TWHJEwDOPccDMcOvA5ar+
+         GXm/OTAHes4M2qKCwABYsvbFOgJk4c5iqdQgRSAc8XA/qFZOX5sErGMXMu1wQbRAKzHn
+         hSTuo291VB5dJao9upZHWHoXQZ8SeMzABjjXElLTtXO24vdhhG8o0L12JHotiTiSFoq1
+         G0iA==
+X-Forwarded-Encrypted: i=1; AL+hErGc6K/bF2rpFTmKVHwC8e3+9x9Xfym5icADBG5Z8/6eVkCZL0jo4Dtq9jqP6mCuNm1JUVknrcYdNtWES1s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ezT8upzcevN6IWH25USQ811snmVRSXcnPp+fXaqdim9tVxkjR
+	RM5vZn8xBc6NwQKsvxOqjkPmEtmOM4qhGBWuIaOWKrWupgsP8ykx8Fb+ViYafkHm
+X-Gm-Gg: AZFdTZd6pXr3jpveOta7SOOgZ+hGUpLEtGxK5zqTFG1cEjuh0zqwuvFDrDejTZ8+neV
+	Ww7keWUDyv3jca1B1lJkB6rvkVKE+OCMz4h64Sp8b5440C3OnnvVSLx4yRCpSry2t/5fLv3fiA3
+	E7pTPepccK5wBwDrHVY3/kPv5q9AipnqEV/tz3N9bpCSwk53WuUPwq41ExMwB73tHUArSZSFjUQ
+	BE2Wjss5PapraZ2RcqGglp4WiGIcxFbsK/JD4I9HqpCU4gvEdV3UvxpkpVFm9njxkEiBX0n9fn1
+	uqXOYaY45fISc/o79IvLQutmlzDchZefYnVJmsu/1atYgxdtgj9EEPBDM1C7EKBVL4Vw4mA8q9B
+	LrAbC5CdmvCJgTNN0lTfzVihHFKF7pd0dRe6TKlsaVtk9meLgn4dIQS1tBseZOwJvRZOUmTFoAN
+	+rwv1MlMDYRoKPZnMo0gzVuFjTEFxrVpnuLsB3SwlI7rdFoHwEjSgkw5Rz8b6w78SjvAsHuQYOI
+	RGUjlWcT8+P2Bcu3A7lncBcPKAp06PFndt2x84IQ/qwn3a+jpPzyNWkxyoNCjhKB0VNUJiJ38y5
+	/FkrohycuouFis0YqiqX0z9vyOL6Rc2uGwg36wwP95NPSfpFjHNapgFG8cktQbEHf6qjJNiOF/M
+	i89NECHodvSorBolXXkGesqXbjruFPTmuZtE7
+X-Received: by 2002:a17:906:a452:b0:c51:3b84:6fb8 with SMTP id a640c23a62f3a-c52a41bff67mr239532766b.4.1796504826873;
+        Sat, 05 Dec 2026 13:07:06 -0800 (PST)
 Received: from kekw.tail0edbdb.ts.net (c-78-82-86-71.bbcust.telenor.se. [78.82.86.71])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c553fd43c8dsm65249366b.62.2026.12.05.13.06.59
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c553fd43c8dsm65249366b.62.2026.12.05.13.07.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 13:07:00 -0800 (PST)
+        Sat, 05 Dec 2026 13:07:06 -0800 (PST)
 Sender: Gustaf Bergqvist <gustaf.bergqvist94@gmail.com>
 From: Gustaf Bergqvist <gurra.bergqvist@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
@@ -90,10 +91,12 @@ Cc: Armandas Kvietkus <armundunelis@gmail.com>,
 	Gustaf Bergqvist <gurra.bergqvist@gmail.com>,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] platform/asus: asus-armoury: Initialize retval in armoury_has_devstate()
-Date: Sat,  5 Dec 2026 22:06:53 +0100
-Message-ID: <20261205210655.231747-1-gurra.bergqvist@gmail.com>
+Subject: [PATCH 2/2] platform/asus: asus-armoury: Don't warn about power limits without tunables
+Date: Sat,  5 Dec 2026 22:06:54 +0100
+Message-ID: <20261205210655.231747-2-gurra.bergqvist@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261205210655.231747-1-gurra.bergqvist@gmail.com>
+References: <20261205210655.231747-1-gurra.bergqvist@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,38 +108,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-armoury_has_devstate() prints retval with pr_debug() right after calling
-asus_wmi_evaluate_method(). When the ACPI evaluation fails,
-asus_wmi_evaluate_method3() returns -EIO without writing *retval, so the
-debug message prints uninitialized stack data.
+init_rog_tunables() prints "No matching power limits found for this
+system" whenever the machine has no entry in the power_limits DMI table.
+The warning exists to point owners of ROG/TUF models at the missing table
+entry, which is why the ppt_* and nv_* attributes lack min/max limits.
 
-The return value is not affected, since status is checked before retval
-is used. Only the debug output is wrong.
+The driver also loads on ASUS laptops whose firmware supports none of
+these tunables, such as the Vivobook S 14 M5406WA. On those machines a
+table entry would change nothing, because every attribute gated by
+__ASUS_POWER_TUNABLE_GROUP_VISIBLE() also requires the firmware to report
+the WMI device ID as present. The warning is still printed on every boot.
+Users take it as a fault and file reports asking for their model to be
+added.
 
-Initialize retval to 0.
+Before warning, query the firmware for the device IDs behind those
+attributes. Keep the warning if any of them is present, since that is the
+case where a table entry helps. Otherwise log only at debug level.
 
-This issue was found and the fix written with the help of an AI coding
-assistant (Claude Code), during review of the following patch.
+Systems with a table entry, and systems whose firmware exposes at least
+one tunable, behave exactly as before. The extra cost is at most nine
+DSTS WMI calls at probe time, and only on systems without a table entry.
 
-Fixes: f99eb098090e ("platform/x86: asus-armoury: move existing tunings to asus-armoury module")
+An earlier attempt to lower the warning to pr_debug()/pr_info() for all
+systems was objected to because the warning helps users with missing
+sliders [1]. This change keeps it for exactly those users.
+
+[1] https://lore.kernel.org/platform-driver-x86/20260503175734.27795-1-armundunelis@gmail.com/T/
+
+Tested on an ASUS Vivobook S 14 M5406WA (BIOS M5406WA.316) by booting
+this tree. The firmware returns ASUS_WMI_UNSUPPORTED_METHOD for all nine
+device IDs. The warning is no longer printed, the debug message appears
+with asus_armoury.dyndbg=+p, and the exposed attributes are unchanged
+(charge_mode, pending_reboot).
+
+This change was developed with the help of an AI coding assistant
+(Claude Code). I wrote and reviewed the code myself.
+
 Signed-off-by: Gustaf Bergqvist <gurra.bergqvist@gmail.com>
 ---
- drivers/platform/asus/asus-armoury.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/platform/asus/asus-armoury.c | 34 +++++++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/platform/asus/asus-armoury.c b/drivers/platform/asus/asus-armoury.c
-index a9926c94eea4..721121982cc5 100644
+index 721121982cc5..1c38a798fd6d 100644
 --- a/drivers/platform/asus/asus-armoury.c
 +++ b/drivers/platform/asus/asus-armoury.c
-@@ -139,7 +139,7 @@ static bool asus_bios_requires_reboot(struct kobj_attribute *attr)
-  */
- static bool armoury_has_devstate(u32 dev_id)
- {
--	u32 retval;
-+	u32 retval = 0;
- 	int status;
+@@ -973,6 +973,35 @@ static int asus_fw_attr_add(void)
+ 	return err;
+ }
  
- 	status = asus_wmi_evaluate_method(ASUS_WMI_METHODID_DSTS, dev_id, 0, &retval);
++/*
++ * WMI device IDs of all attributes gated by __ASUS_POWER_TUNABLE_GROUP_VISIBLE(),
++ * i.e. those that need a power_limits table entry. Keep in sync with the
++ * attribute declarations above.
++ */
++static const u32 rog_tunable_dev_ids[] = {
++	ASUS_WMI_DEVID_PPT_PL1_SPL,
++	ASUS_WMI_DEVID_PPT_PL2_SPPT,
++	ASUS_WMI_DEVID_PPT_PL3_FPPT,
++	ASUS_WMI_DEVID_PPT_APU_SPPT,
++	ASUS_WMI_DEVID_PPT_PLAT_SPPT,
++	ASUS_WMI_DEVID_NV_DYN_BOOST,
++	ASUS_WMI_DEVID_NV_THERM_TARGET,
++	ASUS_WMI_DEVID_DGPU_BASE_TGP,
++	ASUS_WMI_DEVID_DGPU_SET_TGP,
++};
++
++static bool armoury_has_rog_tunables(void)
++{
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(rog_tunable_dev_ids); i++) {
++		if (armoury_has_devstate(rog_tunable_dev_ids[i]))
++			return true;
++	}
++
++	return false;
++}
++
+ /* Init / exit ****************************************************************/
+ 
+ /* Set up the min/max and defaults for ROG tunables */
+@@ -987,7 +1016,10 @@ static int init_rog_tunables(void)
+ 	/* Match the system against the power_limits table */
+ 	dmi_id = dmi_first_match(power_limits);
+ 	if (!dmi_id) {
+-		pr_warn("No matching power limits found for this system\n");
++		if (armoury_has_rog_tunables())
++			pr_warn("No matching power limits found for this system\n");
++		else
++			pr_debug("Firmware exposes no ROG power tunables\n");
+ 		return 0;
+ 	}
+ 
 -- 
 2.56.1
 
