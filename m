@@ -1,52 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796514020;
-	b=JuGJEyC4bWAwKCIsQNiEZVx6jMYjxF3QmI25Owp3/0c77O+VH3ZXo43YsPQynPpc4d72
-	 GMhUetklaWY18sR3tSiKh7sXTYLoOOOEbatlW9cxXXwFfRTB2skkHmisd/DKaBW7ulf6L
-	 C9q41SSfBfwWYd75EWImh6ZtO5Iy2J8UeX+cLvH1FhiKsdcW6s2NrZ1t19wRoVDNUagF2
-	 ks1rx6cCWNaD+RyslqMcwisEGq6euRWwZqrCV3uK6IpRsE24pCu0G3x0LWIcr7tTwDViM
-	 PPJ99Oam388Q7HVTIYWxsAboM5VMbptOSnH26rW7aIQOnD2CbDm0KX840sboIwBbPPg==
+	t=1796514279;
+	b=I4n15leF7s+KU6RlSWFl8xUVKC+OIcH7pYJzNaDaNA4kZmN+4s93cv82iql6D8cPeq91
+	 t7o9s5oW2ApjL2wm+e5cFMjHdXVEt+gR9c5Qj6oQU0KqUnQcmHZRBOJE+RBeU65AGe6Ks
+	 VZolT8hHTkOX8YS2BXRyOkXUfcGcANojSJbwtwhW2NVQ41nCkO0hyAUFDS8EuOHT0T5c0
+	 8se/w2V0JgD1PWulNikxv8PcuUMzT8L4JWeUtVKBVwt8qguMcoQlesqzLSlk1rfwEuTCl
+	 puLh9p04yn1giFwp9TGiPaQX85oK0Iv5wrIG9C46YmfWWoFO5680u1YDoHRbxdCkgoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796514020;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=GiIB7GUgkCrOz1uJUAP0ia4NeOSrjYIWe0mDfIsftck=;
-	b=IWqiVu+bPLs/1OiGcoICI4hvYFWYsQcT2TkSG4uuIxonn6U+VjUqw45fglzqkvAdvdq/
-	 gkCoSHV4+lTLWc0W1lR5THNvv7hvtEggWPw4yyIfYvQcBPD6zls3BDHjlxcrWZZ3Gf2Ri
-	 ZN4VMB77yDx4Mlz/UG8KRNGYx9ZDDyW5mthCickfHqpV4QwlMbe4ZAO7loDfQjbgIUXIU
-	 cZVfzvgv1cTtsYtP+mDeB6O+Mm+DLd7M+lm4qMOsLyjJjx5igCi1cgVJE9+MwuqbvzHbd
-	 Z0z2+ujAt0uiumraO7S7UmXHGlmnNob5Olc20GmpfmkzgmtsxgZ+NqbWbCTX7HFQBhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796514279;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Cdkmx/g3afGv4P1V3M+PCawXXVVLnckriEhj3VUiXGE=;
+	b=ZEoCEjQ1QnC+Z46DxHjcT1InW/sEBeymtRkLw4RswH0EJtnPjBjO4XfuKmj8qDFrMsNW
+	 WWzXg3xqiJJIne5LOrtgHtKuFxvBf2ygwTXyRhFYUhAP5RkLEKkkaetyh5eQmJl8/P6SN
+	 YGiTg8dMu/+2K7+zCa4V3bpqHa8fQEaYir6qRRHDNrAORtltibFGaUlOQSBT9I+NZr1QU
+	 TrGpBBkaYoW1syGedSthaY1+5ZzPc53g2yE/10nb8fpXLf2r+9tcixa+MTTE5+ua0/LWy
+	 l9Kuy0trSDGvHw4aGjNpc4XIgQpqm64RGfclPiMEbJJuDjEuvXGvmmqJkk6RJHCq/YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=b6YVa2d0;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4W6gXrO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB4D606A31F;
-	Sat,  5 Dec 2026 23:40:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFB4D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DC1606A322;
+	Sat,  5 Dec 2026 23:44:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=b6YVa2d0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796514010; bh=mzDd54eyavNwsoIkgbLsJpy6moiGLVVyrTZb0IlqzR0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=b6YVa2d0mZTFw+jbeIZJUTJ+9D+DBVEnEabC6elDCjjX7s9BUpEQvD6Eo7zNWN4Wx
-	 XGFKxayC8dy8jNoM0YwS8QRHDDvWRfsvMbYyZXwUMY1Z+OKOvbUV1iunJv1KAdlmOZ
-	 7OOo37dTxy+0mzEZLfuCeirsLSB9KslcAM9LDEHY8i9DQ1wlZ5XHQ1tJyyifsYuoqH
-	 ELinXsRMr3Necm35/d7jv39QYUmh4bGnvllMJPgz55Bk1xHfLRf1mnLgHGgDR3sg2j
-	 DyG9HtxUXlAC7tgnFoTcRRsy3ZWoy7+YMHFjuhMB8xJquzQnFJsFT6AFW1wJY3uVOg
-	 dN5WugklidBGQ==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 6997544C011A;
-	Sun,  6 Dec 2026 00:40:08 +0100 (CET)
-Message-ID: <fa2825eb-5e1e-4028-8a2d-8e877449d4d4@corp.free.fr>
-Date: Sun, 6 Dec 2026 00:40:07 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4W6gXrO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D17C21F0092B;
+	Sat,  5 Dec 2026 23:44:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796514278;
+	bh=Cdkmx/g3afGv4P1V3M+PCawXXVVLnckriEhj3VUiXGE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=n4W6gXrOVwGaGXMdNBl5pEyFFjOosOYa/ZJDtm93f4kdS1x5QBfAHpj/Xy48fJRdV
+	 OcJ6E88txnbinOAJaMH5my2GUFxYB5JGywj0hvAQiVO/+empWQMZYiyBQpa1O9Y4Gq
+	 azAP2S8N5i6yMLeJqzcCicLnoQIgBsNKEub/d7WjEPwZ5XooW4y+7tp4aEehqVmQMv
+	 i4Xc8LYG+vayVGiX4kyYcGkTXlX881t7yp+NHI05jT+cs1dDLZoko/VKBsYz2fXd0P
+	 IxiTIUXHFOHO50opJMpiPj57zegvq2mZSaeJZEa82aKlgyJQaSajkBu6cL6R+C859P
+	 XAsOA0IMkBNTQ==
+Date: Sat, 5 Dec 2026 23:44:31 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yu-Ti Kuo <yuti@eastwillow.dev>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Bartosz
+ Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, "Uwe =?UTF-8?B?S2xl?=
+ =?UTF-8?B?aW5lLUvDtm5pZw==?= (The Capable Hub)"
+ <u.kleine-koenig@baylibre.com>, Matti Vaittinen <mazziesaccount@gmail.com>,
+ Chuang Zhu <git@chuang.cz>, Stefan =?UTF-8?B?QnLDvG5z?=
+ <stefan.bruens@rwth-aachen.de>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: ina2xx: Fix capture thread delay math
+Message-ID: <20261205234431.75ae2680@jic23-hlaptop>
+In-Reply-To: <20261201172037.107305-1-yuti@eastwillow.dev>
+References: <20261201172037.107305-1-yuti@eastwillow.dev>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,57 +66,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next V5 1/7] net/mlx5e: Generalize TC <-> IPsec mutual
- exclusion
-To: Tariq Toukan <tariqt@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>, Sabrina Dubroca <sd@queasysnail.net>,
- Willem de Bruijn <willemb@google.com>
-Cc: Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
- Andrea Parri <parri.andrea@gmail.com>, Boris Pismenny <borisp@nvidia.com>,
- Carolina Jubran <cjubran@nvidia.com>, Changyul Lee <lcy8047@gmail.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
- Doruk Tan Ozturk <doruk@0sec.ai>, Dragos Tatulea <dtatulea@nvidia.com>,
- Gal Pressman <gal@nvidia.com>, Jianbo Liu <jianbol@nvidia.com>,
- Joas Antonio dos Santos <joasantonio108@gmail.com>,
- Leon Romanovsky <leon@kernel.org>, open list <linux-kernel@vger.kernel.org>,
- linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
- Patrisious Haddad <phaddad@nvidia.com>, Ralf Lici <ralf@mandelbit.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>
-References: <20261129120331.1910180-1-tariqt@nvidia.com>
- <20261129120331.1910180-2-tariqt@nvidia.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <20261129120331.1910180-2-tariqt@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
+On Wed,  2 Dec 2026 01:20:36 +0800
+Yu-Ti Kuo <yuti@eastwillow.dev> wrote:
 
+> In ina2xx_capture_thread(), 1000 * sampling_us can evaluate to a
+> negative 32-bit signed int in two cases.
+> 
+> First, on INA219 with allow_async_readout disabled and both
+> integration times set to 84 us, SAMPLING_PERIOD() returns 168 us,
+> so subtracting 200 yields -32.
+> 
+> Second, on INA226/INA236 with both channels at 1100 us and 1024x
+> averaging, SAMPLING_PERIOD() is (1100 + 1100) * 1024 = 2,252,800 us
+> (> 2,147,483 us), so 1000 * sampling_us overflows 32-bit signed int.  
 
-On 11/29/26 13:03, Tariq Toukan wrote:
-> This means that TC offload will not be able to coexist with any of
-> the currently implemented accel protocols (IPsec, MACsec, PSP).
+These a different enough things I'd split this into two more focused
+patches.  Also try and reduce the length of explanation.
 
-This exclusion kills offloaded flower on a device with IPsec packet 
-offload. It forces an IPsecGW to forward every decrypted packet on the 
-CPU while the HW can do the job. (it kills the use-case of IPsecGW with 
-full HW data-path).
+> 
+> A negative int sign-extends to u64 in timespec64_add_ns(). That spins
+> in __iter_div_u64_rem() and advances next far into the future, so
+> usleep_range() blocks the capture thread and hangs kthread_stop() when
+> disabling the buffer.
+> 
+> Halve sampling_us when it is 200 us or less (168 -> 84 us) instead of
+> subtracting 200 or skipping the sleep loop. That keeps existing > 200 us
+> configurations unchanged while ensuring usleep_range() runs on every
+> cycle, avoiding a non-yielding busy loop on non-sleeping adapters such
+> as i2c-gpio (notably on CONFIG_PREEMPT_NONE -stable kernels). Multiply
+> as (u64)sampling_us * NSEC_PER_USEC to prevent 32-bit overflow.
 
-Could a skip_sw FDB rule on the uplink representor be accepted next to 
-packet offload SA ?
+Put this reasoning inline - the /2 is non obvious so a very brief
+explanation of why should be there as a comment.
 
-(1) The order matches software. The FDB runs IPsec RX before TC. With 
-packet offload a software filter on the uplink representor also see the 
-decrypted packet.
+> 
+> Fixes: 8ea2a6386951 ("iio: adc: ina2xx: Use a monotonic clock for delay calculation")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yu-Ti Kuo <yuti@eastwillow.dev>
+> ---
+> Tested on Orange Pi 5 Plus (RK3588), 0 dmesg warnings:
+> - TI INA219AID at 0x40 (84+84 us):
+>   - i2c-gpio (~100 kHz, allow_async_readout=0): 567 voluntary context
+>     switches/s via usleep_range(), stop 1.31 ms (vs 0/s without sleep)
+>   - i2c-rk3x (400 kHz): ~2040 scans/s (sync), ~2975 scans/s (async),
+>     stop 0.50 ms
+> - Emulated INA226 via i2c-stub (1100+1100 us, 1024x = 2,252,800 us):
+>   - Before: kthread spun, blocked in usleep_range(); kthread_stop() hung
+>   - After: continuous capture + 3x stop cycles returned in 1.86-3.29 s
+> 
+>  drivers/iio/adc/ina2xx-adc.c | 11 ++++++++---
+>  1 file changed, 8 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/ina2xx-adc.c b/drivers/iio/adc/ina2xx-adc.c
+> index c412f5ed46a1..8ecfa2ab4ad7 100644
+> --- a/drivers/iio/adc/ina2xx-adc.c
+> +++ b/drivers/iio/adc/ina2xx-adc.c
+> @@ -806,8 +806,12 @@ static int ina2xx_capture_thread(void *data)
+>  	 * Poll a bit faster than the chip internal Fs, in case
+>  	 * we wish to sync with the conversion ready flag.
+>  	 */
+> -	if (!chip->allow_async_readout)
+> -		sampling_us -= 200;
+> +	if (!chip->allow_async_readout) {
+> +		if (sampling_us > 200)
+> +			sampling_us -= 200;
+> +		else
+> +			sampling_us /= 2;
 
-(2) skip_sw installs the rule in hardware only (explicit setting)
+Why /2 ?
 
-(3) VF representor and tunnel device rules are already accepted in that 
-FDB once the SA are installed.
+> +	}
+>  
+>  	ktime_get_ts64(&next);
+>  
+> @@ -840,7 +844,8 @@ static int ina2xx_capture_thread(void *data)
+>  		 * multiple times, i.e. samples are dropped.
+>  		 */
+>  		do {
+> -			timespec64_add_ns(&next, 1000 * sampling_us);
+> +			timespec64_add_ns(&next,
+> +					  (u64)sampling_us * NSEC_PER_USEC);
+>  			delta = timespec64_sub(next, now);
+>  			delay_us = div_s64(timespec64_to_ns(&delta), 1000);
+>  		} while (delay_us <= 0);
+> 
+> base-commit: 2491ffb7ce9661fca8ecd40c74dd3e0e8dcef646
 
-I can send patches running here for it.
-
--- Alexandre
