@@ -1,98 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796460330;
-	b=cPvCQnHOCN7wM8kOZEsdA4Qmpi8lD3uJf23ULB9JWRZoVSEKH7+ttTVsEU3AsPiRB9Fv
-	 PxFyHU6VguX0kKHQFy12Dkr4tJJJq/kpgCrM9VS0EL9mtS1LNJaxN014FKHlCgaj4kpW9
-	 4zhDfF/IhdieZxSfxjWguja7nBf22ACiANb6AU1RerM0vXdF/sGHJ1Hwp7SuGqcufuEBP
-	 SP4bjA8DLarfA/97kfTAh/wz1DHt30G2YkVgtkYB0JmQ3IQ0T89S6mxz+crauh+InpVRv
-	 UFeTWN2T816bwdfc7W8uHVTlXl1dvXPq4wczyZCZnMFrKFa4RTc/bewNIE4nT1sop2g==
+	t=1796460384;
+	b=3rhMCs1AmrmaYpsF/RWFcBAOxHcjZi5uVMZhawf7gX/OX8E8HcSysb91FOj5S0LXJNk/
+	 rMcU9h4GQCmhPFOSM5ZI+f+1a/PUKkjQNezqrmTaarODlDC5hrc0XhFTn7D/R8wriHUkn
+	 JMaQWBQDQyU+K9YMqq1lX7tdoauyMulVBhCnqXgnKNMGXAf+Z8AbgO0gTQN7qvxww9vjl
+	 gQL64vxqNQPiNc5GniTHY8Y9RfolcWrgmUw5g/04W2bViGEN1YqG4eejNdA/+yDmbOFxo
+	 ZBM+jeX3vjrpkk5Kc4ue8PFbGlGNjLZbdxW5VLObEghtTyWH5uJr4W/ULIcQL2tk5JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kjvQVWL5V/tmRvLkqx4eAg641tOc1Mq9RrPcYrNNckk=;
-	b=D3wXhqTD++w/TrcRvDlmFBd9wlcr/yaVx2bd+tP2KNtnBm0TgBV9Xfh9CJ/aj+XXPvwZ
-	 ORWds8rQ/46Y3kNrSMydn2Utmp7opvQbhj96pk3vl91NhizuZgMmQBXrBHTuhHkfQey4T
-	 xfhsCuKUnCYtsLVhEGr9uePlU1oxAwfBGsWIlF0ULfyTTZRyrJWuKN+rfUBzw9fChEjUd
-	 FL1q8qqSYIR+tC6I4IeaRFDFDEGxI25Yf4XP/ugMhbJcqhdXGuhBPVpTewmiUt9MIWN9a
-	 R7TmmJle8floeB/QjSOSBXdcJLkHAv65UfkrY7Q7Mf2Uc2zFac9hDdg2Eim0JC//5aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796460384;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=E+/iwkFEFcAnD3ceGuz3yy41Z8UefgoL5pmYtry0+0M=;
+	b=5TzZRXJgHZn+j6RXuoZoBHY4EaAsPpQfx4YgxNJKDi7mMRH3gfqRPmpbOvkdBmkBhzUx
+	 FHYiYEDsXeHvSNMBNgrYfQ1ezp/rT/hyDEObUCayePIW9vDm8n7FSRQpzMSM2V+vlLC1u
+	 j2yfbWCJPuaAR2LwfkE99FE/6KKWCDekDt+lEFuR8M+HF6KD0tIjAibWYcs9pV6FtU2YX
+	 YkRibD+sZFcR1nIQ3b7zC2er8AaJzyQgK6TCD9A5EEydaH+3SsPaQMmoyEHNqv23t5ENy
+	 gp33/x+FVtzwjbJ/ns5rCN3SPrkcEjsp43v0jHMH/bhnYwLY/2ol+wwH9ujHMAlO5TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F77Gz+0A;
-	arc=none smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.78.233
+Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0786A606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:45:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0786A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F77Gz+0A
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3ad0102edd4so15685231fa.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:45:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796460328; x=1797065128; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kjvQVWL5V/tmRvLkqx4eAg641tOc1Mq9RrPcYrNNckk=;
-        b=F77Gz+0AxFE9z0D0fdxNe7pDYRi5dEPAPb6Z6n1oZAk6EQmTYqfTcq1FbdVgWFzh3Y
-         aiz20NRfnQeUvSjSj3Vo3FuDIiOxH8E6ZTiJNQVNYX2n6dy46bYcZsWOI1xQEC3nIvGu
-         ecxJ4VWZaz5rbtDh3bnXqVA/26vmG5AJDGIlGpS9fcwKiadr17Z7EfFcoH19XNpQ0mo+
-         y2tMUbccg+V+NeDgU2VmNmayo80WMJAi60Wva8Tk8YgJfBQcjMjarNAGxAst3xIiXaCM
-         UMj+wVReLes24ZeitbQrf04HHmkKkzgKAzjwMxw3SK5D/q3Bk6EI6rb/3lLw5f7bj5Sh
-         mf6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796460328; x=1797065128;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kjvQVWL5V/tmRvLkqx4eAg641tOc1Mq9RrPcYrNNckk=;
-        b=LLVKNXch3l3kfKTkkdTnbiZu1YVhY9g/zmzeA4MFC1IIDUPEGMC6UJQDryhAWkkN//
-         KaoYnroWqn3BByoeMegB4+39bh+XgGAvDMfm2Dnl/yW1LkQpzPK8aAxdPq5pjUgMGrh2
-         M/Evrsa+kcUln6CvSE11NQJyyjPr9HqPb996M+xoHmmaYfVheT5KWzMIc5De9uYg3H3c
-         PXHPmM5elLzVU9dL8Bmd7ATiNfW70saARb9trgjl2rcoVnOeMQV9k83El9irdGl0k8mf
-         1XFtbK9aeiuf+QLbZyNC8Bzt0BeB99J/uHe5xkE7fwtAaBAznarPkAOGGNYTu2t54mHm
-         kw9w==
-X-Forwarded-Encrypted: i=1; AL+hErEv1jsrujw4W4vEWBK2MZgnDTK8Pw8oan8smYK2EENEYsFLOh5qiP3oGKdPArDQAXvmj1ks4JdA87Fb8P8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHKX3zW96cv7EUxaPcW0b2P41QOqgEwbnJ/1e4NcAERUqqbt6/
-	UvY5++/k3sgmPhHmKiXKWyjhiZJX/4rnjiBb25r6YY4sNevqL8g9qpOE
-X-Gm-Gg: AZFdTZejWX00uZMQJZd66JrX1DTAKCkCvMTfKeriyWim5w9YU1RuubiLoPAK8Ji8xcE
-	zQv2rxV5tYyv22ySK042hXo1Dx87eCIvKgc6nHyee+/wm8C0kxLC2rVTuFhYoVt8NWUnVC5vQK0
-	VdNGlQFNKW/wrjefft6l2IsTJQBPShVjYzvlo+r9LKsAL5p6aDtSyIS+Vgl+z/k4ft25JW0HipW
-	j+NW2e7z3S8N6ByKQNS0L4iM9OReu0RivQNzUwI2yucMKRw7gvl+hdZsFAC2tsse1iUPiOX/Zk2
-	fPyj1HXmSRrK06iQ5kfa5wmPBo+Lupq9401yyIb8tXnD8BaKHfHB8X9yR+bCFxXW+WJC/ZsRbmS
-	j3lDqZ7ZWRllunA8kTK5gTQ8nXRk8QOagNqcgveWKmgF4ekx6wx3ZgYUvP1K3NdmhbJR6xaSAsI
-	J5zbvz5zzRKR/17Y6QQyn7JIhVH3BbGI0wYDhwLwBYTSaBEhkVSaJr67GPhJKOW/1qbGk00NcmI
-	HfZBFRrAC539beYkTdd0h7RYI5lcARaAgGQXCVtnafaRgs35X+wlUlZih0qjnSzqXElqTdh5uiI
-	LbijjZjroXOEojfPnfknvLWhaUV13tcs588TQ2wH4YM=
-X-Received: by 2002:a05:651c:41d4:b0:3ab:3b73:4560 with SMTP id 38308e7fff4ca-3b0043fbb1emr10829351fa.11.1796460327944;
-        Sat, 05 Dec 2026 00:45:27 -0800 (PST)
-Received: from NB-6746.corp.yadro.com ([188.243.183.76])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037deb88sm15706571fa.36.2026.12.05.00.45.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:45:27 -0800 (PST)
-From: Artem Shimko <a.shimko.dev@gmail.com>
-X-Google-Original-From: Artem Shimko <a.shimko@yadro.com>
-To: andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	linux@armlinux.org.uk,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: Artem Shimko <a.shimko@yadro.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next] net: phy: convert mdio_bus_phy_pm_ops to DEFINE_SIMPLE_DEV_PM_OPS()
-Date: Sat,  5 Dec 2026 11:45:21 +0300
-Message-ID: <20261205084523.3241005-1-a.shimko@yadro.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E64606A322;
+	Sat,  5 Dec 2026 08:46:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E64606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout2.hostsharing.net (Postfix) with ESMTPS id B0C0510610;
+	Sat, 05 Dec 2026 09:46:19 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 87BB8603191F; Sat,  5 Dec 2026 09:46:19 +0100 (CET)
+Date: Sat, 5 Dec 2026 09:46:19 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	Alexander Graf <graf@amazon.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+	Josh Hilke <jrhilke@google.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Vipin Sharma <vipinsh@google.com>
+Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
+ device setup
+Message-ID: <axPPWzneNOTaBbiA@wunner.de>
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-2-dmatlack@google.com>
+ <axKnTqO7TXbMx43H@wunner.de>
+ <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,74 +74,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com>
 
-Use DEFINE_SIMPLE_DEV_PM_OPS() and pm_sleep_ptr() instead of the
-deprecated SIMPLE_DEV_PM_OPS() and pm_ptr() macros for
-mdio_bus_phy_pm_ops.
+On Fri, Dec 04, 2026 at 02:53:07PM -0800, David Matlack wrote:
+> My plan is to keep reserving DPC Control in pci_dpc_init()
 
-This allows the compiler to drop mdio_bus_phy_suspend(),
-mdio_bus_phy_resume() and mdio_bus_phy_pm_ops when CONFIG_PM_SLEEP is
-disabled, without needing __maybe_unused annotations.
+I'd be fine with that.  An alternative approach would be to allow
+multiple calls to pci_saved_caps_finalize() and have it reallocate
+the buffer if necessary.
 
-Signed-off-by: Artem Shimko <a.shimko@yadro.com>
----
-Hello,
+> and have
+> pci_restore_dpc_state() skip the write unless the kernel owns DPC, via a
+> flag set in dpc_probe() and cleared in dpc_remove(). That keeps today's
+> behavior of restoring DPC Control only after the DPC service has bound
+> to the port.
 
-Compile-tested with CONFIG_PM_SLEEP=y and CONFIG_PM_SLEEP=n.
+We've changed this cycle how the kernel decides whether to instantiate
+a DPC port service:  The check at the top of dpc_probe() is gone.
+There's now only a check in get_port_device_capability() and it's very
+small:
 
-Now after compilation the .pm struct will look like NULL field
-one in case of CONFIG_PM_SLEEP=n and we can remove __maybe_unused
-from mdio_bus_phy_suspend() and mdio_bus_phy_resume().
+	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC) &&
+	    host->native_dpc)
+		services |= PCIE_PORT_SERVICE_DPC;
 
-Thank you.
+So you don't need a new flag.  You can just check for "pdev->dpc_cap &&
+pci_find_host_bridge(pdev->bus)->native_dpc".
 
-Best regards,
-artem
+Those changes are queued on the pci/aer branch:
 
- drivers/net/phy/phy_device.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://web.git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/log/?h=aer
 
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 60440b62e6c7..4730105b15f1 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -332,7 +332,7 @@ static bool mdio_bus_phy_may_suspend(struct phy_device *phydev)
- 	return !phydev->suspended;
- }
- 
--static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
-+static int mdio_bus_phy_suspend(struct device *dev)
- {
- 	struct phy_device *phydev = to_phy_device(dev);
- 
-@@ -364,7 +364,7 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
- 	return phy_suspend(phydev);
- }
- 
--static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
-+static int mdio_bus_phy_resume(struct device *dev)
- {
- 	struct phy_device *phydev = to_phy_device(dev);
- 	int ret;
-@@ -413,7 +413,7 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
- 	return 0;
- }
- 
--static SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
-+static DEFINE_SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
- 			 mdio_bus_phy_resume);
- 
- /**
-@@ -632,7 +632,7 @@ static const struct device_type mdio_bus_phy_type = {
- 	.name = "PHY",
- 	.groups = phy_device_groups,
- 	.release = phy_device_release,
--	.pm = pm_ptr(&mdio_bus_phy_pm_ops),
-+	.pm = pm_sleep_ptr(&mdio_bus_phy_pm_ops),
- };
- 
- static int phy_request_driver_module(struct phy_device *dev, u32 phy_id)
--- 
-2.43.0
+> The one difference is that pci_save_state() would read DPC Control on
+> every port with a DPC capability, since saving reads every reserved
+> register. My understanding is that a read doesn't count as modifying the
+> capability, but I could gate the save on the same flag if you'd prefer.
 
+Either way is fine, but perhaps checking the flag is more consistent
+since you have to check it in pci_restore_state() as well.
+
+Thanks,
+
+Lukas
