@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452932;
-	b=P6TPTESg86fWHDSuHOzbC9ZrDZcK9B49N90lPj5NX6fPfmSTrJJrGG6O2OKEkXY0497X
-	 kS2omCBgJlwtr4iFGrArDWbYC7fYWWbob9pb6pLF9Orjmh6OIK7olZTsuCNNRk6CdQblY
-	 cT6is+Em8qXliulDifXHsJZfJaFlzPVPSWKYyYbTFnAifexd7jK3DEBareDUM2eS+9KP7
-	 Wa/To6fg69fS1PrGEfqd35M48ndAkGl5jU4K39XR1kjWbQArtqTOehLQYoQ7+kOk1VVn1
-	 VIu7ysSXyCjgRppnB5ppGgaYv2+6ourya5hdBPEPH7UbDqt+WMthOej678dGhzcWnPQ==
+	t=1796452957;
+	b=Wd75IsQ7i558xzP0V/FaDzNGmG6fy4s+FwNZrgNrPDtX048fWyXi9NYvB1+wAb5OSvYb
+	 9Hk63GCnxuHJrgcAGm4LylQpij5IT9ExQ2M39IXbhlIbdL/1nhRc2hg19Q/JW1rrNDPfA
+	 upPAjZJ5dpSEc57eFWA0uLXUII193VM4tawa5m2K7YdLWhZyhszfXnBcN/OL2a8iJx75q
+	 1h7f1VpD6uNUsAUGbJcezV7aGPugRKaoACQimY8gdSFteg4wAe2WJ0iNVWt9YleUnbs8T
+	 +GENpIi8kMNsakhFFPrw8fSgT67/lw0Elf0am3eZgsV/vCUHcvITakx3GiY/7Xk6vZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452932;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ic+PYiKpZYr13U2Xu75p/0Pvt9AZU3b87ZXr5iZzyU0=;
-	b=CvzYUFpGh7oZ7yAq/NT5CUXokE7XiH12YsnDlUZP8QVHlLoRjDsZAOXwo6p6PyEZO9F3
-	 VaD5lOa0X5AhBPzV4l3n1MbPJUhCmbEGMKSK4rR2FTcVAXd8yAvUpAPpcn5QT5j51kauM
-	 KzA2MjvE2Ip9noaimeSvQZLYNkezuuQeUhScEJV9F4Uq621edtwk670UNO4XK9dwP5yK0
-	 fsZW87sUZS6HXdt1+wrxXhKEVi2tEf7s5k54tOQ1EaW16QflbUAA8QfMC5qHj24FO2siR
-	 GwenUPKnWb+suieyMkAGamlPGRVh/lUJ8Di3JXLSkGXeJ7ndouxTislrpv9kIGHE+9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452957;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=W7Gpb+lqa/RTGhNXvI7dVYeznpJ1FZ7sg8JzfUzG2tk=;
+	b=UrcceLxGoaZ2eY5Xq1BblB/hXkxAv0yG3oR49MQTt6eg180SmjtbJfGTDZLrXB30FThH
+	 z5AIJYe9NGbrdnQtgP+04oxomh2uQX+INMgOFtg/vkJN7m/kdL6lxZ9zgM/4zKjKW6uSK
+	 xNJfvZxBvg0WK6+ttv86CCDtpnu3/VJwGZdWTwb0YTGWbsVTQ3e4kLZBiUYBG561nFx6N
+	 OurtFWZ8yuCl1VGZY0obdkmpRAuTqM7Oi6gIAdeA4Kud6p3ZQPUtqLo8flu4Z0OqYTIdZ
+	 BqqpqDILlsIkbHF8LynP+fP1rNJtMFka4td8/MC48+PTs65G4RnKGCd3189GexP0iDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NkQCJVIo;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyqDH43z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A876606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:42:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A876606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9EF3606A32F;
+	Sat,  5 Dec 2026 06:42:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NkQCJVIo
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386ab9ab619so2763397eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:42:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452931; x=1797057731; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ic+PYiKpZYr13U2Xu75p/0Pvt9AZU3b87ZXr5iZzyU0=;
-        b=NkQCJVIoFPiJgaiO5bus5woookNYzJGw5zyQxMlbEXlX3d0HpO+WiI1z9GaCA2keq6
-         7xUlwEpREh7PuRV2ylTNB28bPGFnhAS0OkqV2qEz6sLfC+vY4DrMVvNdm+w+6YT7KBGB
-         3JvHoKVQi0ayBm5MmUqnV22ck42pY83Aqqtyy1vvaC7fH23jfeVBQ24cxd9yoMgCdEo3
-         x9oe67az1iciKo8TcLxfIWrR1ZtoZetg/qqExkC7CmBwmqBWIfyHVMbCvnVw0KfYGavk
-         /tRTTj7HVazAB6X6eC8wpfCNOAO/H1lJYVUIFrknGeSo1oGjcIXb95wZEi7ECcOOxNN2
-         c0tQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452931; x=1797057731;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ic+PYiKpZYr13U2Xu75p/0Pvt9AZU3b87ZXr5iZzyU0=;
-        b=qId24igZzQ3idyYoKf6hVDaUfdF3RZWF7/KwY8mPeOPn0oC45U0RilYZPRTESYeEmE
-         xqq1OBQH4TynmqTxFFD2cQhDbXKUmDBH/Fyk8sk7FhF0sGbn4nIodF9YBDHXSqMz8iIP
-         61H8VYfQu9iuxXS+jZyRcPgyG0481rG731Udxb7VaT0dkV4aRTksiC85wAoOsQfzesYO
-         BBPjzlkpqguSuVfbo5NZqoXsBUo5C0EQLgeP+Hoq3Fzx0YNxT7RFU8EFDQMkxJ31c6RK
-         09sPMMIhJrJP02fo9L5TIXVKZV7CcOJTZj1iTIAEKSjmrkoQsG+PEaZZUNaYF2VOtmpl
-         ndYw==
-X-Forwarded-Encrypted: i=1; AL+hErFw2GKeWR9NqRMa01i+LWW3GpdUuSBIp4TQMllwnAmq+vBjTjXX3ZiNpkkcsQ0WVOAoFBtf6FzVJZ/LK0Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFg1ZuvZ6RhABAK3/fgxnafRYG+JCIJ/YTZXgrH5MWABNzHh1NS
-	XBGMh4poVRk3jU/zjbeeAIxVoah0uh0siBCiAFLXXQ9k4laz6GCj8LNe
-X-Gm-Gg: AZFdTZe83xvBSXuItRNOwWMdo8nGejcZGKauqIxkyYJy6JTlXlOj3itzWJGHwl9Mf/I
-	v5JBD7fFbEjrRNOXUVL7EFt6PcuzI/o5JHy9TBVB3xBMPLRXxoTrxYOP0F2hA8vtkITYviz3ATx
-	B7CPVCY0x6awbHKFnwwtWx5hf5N+xBAx1Oaw3m9KJNDYJNg0CRMtFcRz6mTsal5y8RT9yDYvknJ
-	AMTmp5EW8P8j/b72CS5VJMmF+fxEk0aidxKPEtWmKbX9tjaLqgAYPx2q9IHVepskeFvbQGRaO6X
-	dD4Ys0w4OEoJZyfzA9rnaxeRugPFy5JYns85HmgcXkqTDPI/Kq0pX1Yn03I+Y/6bLLaaakopaEM
-	RYv7dC1f3DKYvyx39A+2gti/Prj7eI/S13LOmoBpfrErE2MSB81aBTGMEFvlt+wVF82f0gpklhJ
-	OOO8rfqpQcuSb78kqP9K1uIAcApKw2lcVSOKhS1xzV4vgB6gcT6WR2a7AZfASRVhkuY7AEzMmk+
-	kG70zZM9h03frIRwQGnXzlEXJ1MEqRne+Yc5MqIGr5Cur+dR3NexfeK99iLMfK71ISLbUUSIvu3
-	jPNnG52oPZ/PY+/4XieI/NOUo9yDisDZPewHUjg3zVMT98ORcR8Rxwe9ECvVzBseQJ8=
-X-Received: by 2002:a05:7301:1a:b0:386:959c:11ac with SMTP id 5a478bee46e88-387520b1bb3mr4295271eec.6.1796452930635;
-        Fri, 04 Dec 2026 22:42:10 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm21651355eec.10.2026.12.04.22.42.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:42:10 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Matthew Brost <matthew.brost@intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
-	Honglei Huang <honghuan@amd.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] drm/gpusvm: reject device pages not owned by the caller
-Date: Fri,  4 Dec 2026 22:42:01 -0800
-Message-Id: <20261205064202.2527445-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyqDH43z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27BA31F0092B;
+	Sat,  5 Dec 2026 06:42:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796452957;
+	bh=W7Gpb+lqa/RTGhNXvI7dVYeznpJ1FZ7sg8JzfUzG2tk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HyqDH43zuHZXqLUPjcC734zoGygeiT09o1Khg1lkKuiM+0s46sXOnZ1StXvjV2+MO
+	 Jp2a7KAdvEUSTSoAO0hg8TV70qqt+Ity4BFcaa+YnSGdtCwagGCVcHggE7YrlzF/E9
+	 /T8YiBazdtMAqZZ3NL4n7aT39mbWNfzSpJbLVvzKR1DoWMKNlS8FbrCP2B3qpdrYzJ
+	 yT1KZbdCG3f0ZGB3Qjoc/FG9fIyUZoiz/JzAlxzp2Copx90Ud8EBLHbJMlm8S1DJln
+	 NfTnHqfSyRskp/r1O0ojPw+Iki3Fgo98Xy6Shub6OaB0cK9PruJ8Ig2TnCd2fGBEJo
+	 m0hVm0fzVTxUw==
+Message-ID: <sashiko-outbox-251139@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH usb-next v2] usb: gadget: pxa27x_udc: fix locking in
+ req_done() on PREEMPT_RT
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xinsheng Zhu" <xinsheng.zhu.ny@gmail.com>, linux-usb@vger.kernel.org
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261205063000.75015-1-xinsheng.zhu.ny@gmail.com>
+References: <20261205063000.75015-1-xinsheng.zhu.ny@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 06:42:36 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,86 +59,115 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-drm_gpusvm_dma_map_pages() treats every device private and device
-coherent page returned by hmm_range_fault() as populated from a
-drm_pagemap. It calls drm_pagemap_page_to_dpagemap(), which reads
-zone_device_data as a struct drm_pagemap_zdd and dereferences
-zdd->devmem_allocation->dpagemap.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] usb: gadget: pxa27x_udc: unused pflags pointer kept as bool in
+  req_done()
+- [Low] usb: gadget: pxa27x_udc: commit message omits pxa_ep_dequeue()
+  lock change
+--
 
-That assumption does not hold for foreign pages. hmm_range_fault()
-filters non-present device private entries by owner. But a present
-device coherent page is reported as valid regardless of owner. A
-coherent VRAM page migrated by amdkfd SVM holds a struct svm_range_bo
-in zone_device_data, not a drm_pagemap_zdd. When such a page reaches
-drm_gpusvm_dma_map_pages() through drm_gpusvm_get_pages(), for
-example from the Xe userptr path which sets allow_mixed,
-drm_pagemap_page_to_dpagemap() misreads the object type and follows a
-bogus dpagemap pointer into drm_pagemap_get() and
-dpagemap->ops->device_map().
+commit 5f58fa50b677bda0e909e4f97a6e3ac181b4d2f2
+Author: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
 
-Compare page_pgmap(page)->owner against
-ctx->device_private_page_owner before interpreting zone_device_data.
-Fail with -EOPNOTSUPP on mismatch, the same error already used for
-unsupported page mixes. Device private pages keep working unchanged
-since hmm_range_fault() already filters them by that owner.
+> usb: gadget: pxa27x_udc: fix locking in req_done() on PREEMPT_RT
+>
+> req_done() explicitly disables local interrupts around
+> usb_gadget_giveback_request(). The completion callback may acquire
+> spinlocks, which become sleeping locks on PREEMPT_RT and cannot be
+> acquired with interrupts disabled.
+>
+> Use spin_unlock() and spin_lock() around the giveback, following
+> the locking pattern introduced in commit 8d63c83d8eb9
+> ("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
+> and commit 09bf21bf5249 ("usbip: Fix locking bug in RT-enabled kernels").
+> This keeps interrupts disabled during the giveback on non-RT kernels
+> without explicitly disabling them on PREEMPT_RT.
+>
+> When pflags is NULL, acquire ep->lock before ep_del_request() to
+> protect the request removal and status update. Release the lock
+> and restore the interrupt state before returning.
+>
+> Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
+> Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
 
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
+[Severity: Low]
+Should the commit message also describe the locking change in
+pxa_ep_dequeue()?
 
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
+The diff keeps ep->lock held across the request lookup and the call to
+req_done(), closing a race where an interrupt could complete and free the
+request between lookup and removal.  That change is currently only noted
+under Changes in v2 below the tearline, which git am strips.
 
-Notes:
-    This was found by an LLM-based audit, part of research at UCSB SecLab.
-    An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3,
-    then checked against the source and partly rewritten with Claude Opus
-    5.5. I reviewed the patch and take responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
-    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
-    
-    RFC: rejecting foreign device coherent pages is one option. Mapping them
-    as plain system memory may be what you want instead. This needs a system
-    with both an amdkfd coherent memory device and an Xe device, which I do
-    not have.
+> diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc=
+/pxa27x_udc.c
+> index 9fd079cb65c6b..2c4e46533999b 100644
+> --- a/drivers/usb/gadget/udc/pxa27x_udc.c
+> +++ b/drivers/usb/gadget/udc/pxa27x_udc.c
+> @@ -650,17 +650,23 @@ static void ep_del_request(struct pxa_ep *ep, struc=
+t pxa27x_request *req)
+>   * @ep: pxa physical endpoint
+>   * @req: pxa request
+>   * @status: usb request status sent to gadget API
+> - * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
+> + * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave=
+(),
+> + *          NULL otherwise
+>   *
+> - * Context: ep->lock held if flags not NULL, else ep->lock released
+> + * Context: ep->lock held if @pflags is non-NULL, otherwise unlocked.
+>   *
+> - * Retire a pxa27x usb request. Endpoint must be locked.
+> + * Retire a pxa27x usb request. Acquire the endpoint lock if needed
+> + * and temporarily release it around the completion callback.
+> + * Return with the original lock state restored.
+>   */
+>  static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int =
+status,
+>  	unsigned long *pflags)
+>  {
+>  	unsigned long	flags;
+> =20
+> +	if (!pflags)
+> +		spin_lock_irqsave(&ep->lock, flags);
+> +
+>  	ep_del_request(ep, req);
+>  	if (likely(req->req.status =3D=3D -EINPROGRESS))
+>  		req->req.status =3D status;
+> @@ -672,20 +678,20 @@ static void req_done(struct pxa_ep *ep, struct pxa2=
+7x_request *req, int status,
+>  			&req->req, status,
+>  			req->req.actual, req->req.length);
+> =20
+> -	if (pflags)
+> -		spin_unlock_irqrestore(&ep->lock, *pflags);
+> -	local_irq_save(flags);
+> +	spin_unlock(&ep->lock);
+>  	usb_gadget_giveback_request(&req->udc_usb_ep->usb_ep, &req->req);
+> -	local_irq_restore(flags);
+> -	if (pflags)
+> -		spin_lock_irqsave(&ep->lock, *pflags);
+> +	spin_lock(&ep->lock);
+> +
+> +	if (!pflags)
+> +		spin_unlock_irqrestore(&ep->lock, flags);
+>  }
 
- drivers/gpu/drm/drm_gpusvm.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+[Severity: Low]
+Can pflags be replaced now that req_done() never dereferences it?
 
-diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
-index de2fa2684e84..a5fcf4de5549 100644
---- a/drivers/gpu/drm/drm_gpusvm.c
-+++ b/drivers/gpu/drm/drm_gpusvm.c
-@@ -1614,8 +1614,20 @@ static int drm_gpusvm_dma_map_pages(struct drm_gpusvm *gpusvm,
- 		order = drm_gpusvm_hmm_pfn_to_order(pfns[i], i, npages);
- 		if (is_device_private_page(page) ||
- 		    is_device_coherent_page(page)) {
--			struct drm_pagemap_zdd *__zdd =
--				drm_pagemap_page_zone_device_data(page);
-+			struct drm_pagemap_zdd *__zdd;
-+
-+			/*
-+			 * hmm_range_fault() reports present device coherent
-+			 * pages of any owner. Only pages of our owner come
-+			 * from a drm_pagemap and carry a drm_pagemap_zdd.
-+			 */
-+			if (page_pgmap(page)->owner !=
-+			    ctx->device_private_page_owner) {
-+				err = -EOPNOTSUPP;
-+				goto err_unmap;
-+			}
-+
-+			__zdd = drm_pagemap_page_zone_device_data(page);
- 
- 			if (!ctx->allow_mixed &&
- 			    zdd != __zdd && i > 0) {
+After switching to spin_unlock() and spin_lock() around the giveback,
+pflags is only used as a boolean in req_done() and its wrappers, forcing
+locked callers to pass &flags as a dummy sentinel.  The conditional
+locking also triggers lock-context imbalance warnings in static analyzers.
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
--- 
-2.25.1
+In addition, ep0_end_out_req() and ep0_end_in_req() still take pflags
+even though every call site passes NULL.  Splitting req_done() into a
+locked helper and an unlocked wrapper (and dropping the parameter from
+those two helpers) would make the locking contract explicit.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205063000.7501=
+5-1-xinsheng.zhu.ny@gmail.com?part=3D1
