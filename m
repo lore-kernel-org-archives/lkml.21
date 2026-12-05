@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796469564;
-	b=CrJpZTRdDYTjaSr5SmmfLDhSz0khCTQIWDOebOFXU3EXasFtXwGairiJr/j7VtGjPIYp
-	 xI5uQ8yP5qZl2Hv2DJWzXrNEmC0kK8tSiXAT1OU0P8FxGoTEEKISBIz/pDgj0n7SN2Fh9
-	 m3RcTbU2Buu8PTIAWna02/s6IekCel/RHRRCMWlQZa5VHZ5idWdpsjzx+ue1/OFHqdX8u
-	 LU9Bb3cmk0xuxep01BbqD945j0IVZlhlnckck49rG+Ztv64XVnTKTaWAwsJFyqDFBFkmZ
-	 jWbliivw/YzLop52kmVgtWlR48W2xlEEo+IXm/CtY5qHyIu5BKnLpJ41iMJvsbjhXPA==
+	t=1796469749;
+	b=P/u64/wiBav+GpUWtqk2c0AU2bi7I8xsbjf0hnVEkxDKSpO91fNoaXdVbqq/VdPB9gW/
+	 ZFS16euI9YCxvgN/K+cuLXsUiTeeT70rVg74sE1j8WhyYQTKVqhVTxmXWru9hfhdoR37p
+	 qA26mU19lpsUu4vd89gy3ODx3CJEDfNt8Wu2Z3LiEu6L4aukrL56+eKLT/IHex952X0Vy
+	 N6Za/qZjaMBl/b2evP91PaItnSfpFK60UwYfk7pfEEEqSn11yYmZki9IlQtLHdUzxPO0G
+	 X4+xNgzmjP+i+ljTvSar8H6Dy1pYleJKe7ujCOKSuy7ClSaD85LDaH8E0rKl8AeUkcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796469564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796469749;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=VTd0C2+TndOBq19/17IIXFLngdIWWV9W0799BwiZOOk=;
-	b=MCvYMr7v0ZlltXPWAi0aba0K7a5VLgQJuRsvnWpTbkJhpP1xTSCLGM3m99izp/twQMtJ
-	 w7kBF/3rzUyXTEon8AhpEfdZFTrSGYb5Cf1LRIyxF1LIOrpQhS95m3VqA/7Pg2Vv/NtDv
-	 y/ghdj3yMk43ftpIxpXFzcF/SzvBQrFURgqBeaIvm36FS7SgJxzscTUI4TmH5oLRcNF3b
-	 q7kBOUgdwAUmryTXHENlaHhyHixE7S9rBgZYAnUoS0rA9wTQwcnwzKsIzUhtWag0fVscE
-	 QWxA4TaQyASWqBofCM5jXA7cJS3oJYBe+1BLKfa26AMNkvuEdG0c5S299QNbMsgvs3Q==
+	bh=SrqAuh5nwPUIVCug+Qi8/ehh/JVzdzAGFeDt3dz11HI=;
+	b=lfd4U/BF0pnX7TepYvvWSJ284gmkdzXEI64Cn5g3LuGICnbIpA5G1P1DIjxTByE1hla7
+	 AeenzCzYqKEZhGz7VXhqDYa013JSNgXUhEfgTcR2sZy2akPkMmIkjA7yaec1ZC/4kkJhQ
+	 526EPmfaDzoBntkj9k/xBzyNkGPzIIo2itwuX8hNVyFvjIL4nKO+ohEyEbvsfzg1x2uqx
+	 oiF3FqrMajH2rZxlQWRECLNMTkege0Knyg+ytP6JF3p47qERQsydcNNNpU4Rg1jtZqvjJ
+	 sMrduXDUEjo3dNsj0QsxQxOGgO1I4JIQSMxP7cSEVbRn6S/cqwWb8ZRYBUMAP5lwesA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="bA/dY3wt";
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZwerxESC;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8C5606A32F;
-	Sat,  5 Dec 2026 11:19:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF8C5606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7377A606A322;
+	Sat,  5 Dec 2026 11:22:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7377A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bA/dY3wt
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZwerxESC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796469564; x=1828005564;
+  t=1796469750; x=1828005750;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=VTd0C2+TndOBq19/17IIXFLngdIWWV9W0799BwiZOOk=;
-  b=bA/dY3wtgjx/ZXtVedNASIHYYZiQ3R8YP8ytf9okO6vVpPEQuN0d/bZa
-   cKz23vfKXTgozr+APJfPVD7yveghLDjL/nVrYLvrrr1UxeWqA9mEh6F80
-   Yz+ZGrGGq9yG54SsIl3xWYiwC4yNE50uSwdB/1/hrXeYDTA8cObNy29Ps
-   h1hhpegOXU2z2Md3b5PLv9/G153tIfF333vOa0mx2RqPusUIduBdQUZUG
-   6LxFjTBqtMMcELu0qpx/Fvctrvg3zbjHVdIfD3gg/t+VBJkgTFFbLV0me
-   EF/MHjwmg9EbgSEFMrm245l6RWh4shkPTJ3ejZxYQ2m/47Bwa06U6wDnH
+  bh=SrqAuh5nwPUIVCug+Qi8/ehh/JVzdzAGFeDt3dz11HI=;
+  b=ZwerxESC6tcIQpL0SuZk7XO0GOYgGmcoQTVEp7PY98HW1xKsD6HloEWp
+   2kK2CP6/msBF8eCMRfSvssBJacVw8WcVJoX+e4Is2TqhZevAsHUbTN+fd
+   6pdhu+B/IFm8BqTjLQlUwqI98D4MtciWAxUC4/HOgKkspy69wi6gOelJ+
+   BzB9YeQ1WR1DzYAtUNx9eyAlkSE9A6rDHp9Vi7UFfjD9xAD7718UiiN9r
+   8SDCvkufMa2zWfAZXBzLNBmWuW97FBfLyH07MBBoPAbtY08lVwcDCbZ98
+   ECNALpffcLx7MIec7vtE+hDxUOdjXq99hUZNK/CSh1xB0CeNyTZSNCNEf
    A==;
-X-CSE-ConnectionGUID: jefOeXrKTeq53LLZYqn4tg==
-X-CSE-MsgGUID: AtVpymHAReK4OLoG4Xaf0g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5542602"
+X-CSE-ConnectionGUID: xG+1kdHKQJaCu0DjQocDHg==
+X-CSE-MsgGUID: HedjbcOTS42dRf4xwZ2qjw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5451645"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5542602"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:19:24 -0800
-X-CSE-ConnectionGUID: tsz1v5dqQYK9SMFPbH8efg==
-X-CSE-MsgGUID: DbeonFKrTZmpkg50WWFDRg==
+   d="scan'208";a="5451645"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:22:29 -0800
+X-CSE-ConnectionGUID: /1V215F1TwekueawJhQfNw==
+X-CSE-MsgGUID: T/R6CiB9Ramjbs8C89aqSQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14445415"
+   d="scan'208";a="5753047"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:19:20 -0800
-Date: Sat, 5 Dec 2026 13:19:17 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:22:26 -0800
+Date: Sat, 5 Dec 2026 13:22:22 +0200
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 To: Jack Wang <163wangjack@gmail.com>
 Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, xiyou.wangcong@gmail.com,
@@ -69,11 +69,11 @@ Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, xiyou.wangcong@gmail.com,
 	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
 	victor@mojatatu.com, mhm.dawod@gmail.com, esalomatkina@ispras.ru,
 	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v5 1/2] net/sched: cbs: use signed 64-bit math for
- BYTES_PER_KBIT conversions
-Message-ID: <axPzNaExgBV3dIQl@ashevche-desk.local>
+Subject: Re: [PATCH net v5 2/2] net/sched: cbs: use atomic64_t for idleslope
+ and sendslope
+Message-ID: <axPz7kAf0hEBQa-v@ashevche-desk.local>
 References: <20261205073304.86227-1-163wangjack@gmail.com>
- <20261205073304.86227-2-163wangjack@gmail.com>
+ <20261205073304.86227-3-163wangjack@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,47 +85,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261205073304.86227-2-163wangjack@gmail.com>
+In-Reply-To: <20261205073304.86227-3-163wangjack@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Dec 05, 2026 at 03:33:03PM +0800, Jack Wang wrote:
-> BYTES_PER_KBIT is unsigned long, so ILP32 uses 32-bit unsigned math.
-> Since v6.8, negative sendslope turns positive, breaking software CBS
-> and cbs_dump() while high idleslope/port_rate overflow.
+On Sat, Dec 05, 2026 at 03:33:04PM +0800, Jack Wang wrote:
+> q->idleslope and q->sendslope are s64 written locklessly in
+> cbs_change() and read concurrently in cbs_dequeue_soft() and cbs_dump().
+> On 32-bit kernels, plain 64-bit accesses can tear, especially for
+> negative sendslope values.
 > 
-> Cast BYTES_PER_KBIT and speed in cbs_set_port_rate() to s64 to ensure
-> signed 64-bit arithmetic on all architectures.
+> Convert both fields to atomic64_t, matching q->port_rate.
 
 ...
 
->  skip:
-> -	port_rate = speed * 1000 * BYTES_PER_KBIT;
-> +	port_rate = (s64)speed * 1000 * (s64)BYTES_PER_KBIT;
+>  	if (q->credits < 0) {
+> -		credits = timediff_to_credits(now - q->last, q->idleslope);
+> +		s64 idleslope = atomic64_read(&q->idleslope);
+> +
+> +		credits = timediff_to_credits(now - q->last, idleslope);
+>  
+>  		credits = q->credits + credits;
 
-The second casting is redundant. Actually how do you expect port_rate be
-negative?
+So, what's wrong with combining these two now?
 
-...
-
-> -	WRITE_ONCE(q->idleslope, qopt->idleslope * BYTES_PER_KBIT);
-> -	WRITE_ONCE(q->sendslope, qopt->sendslope * BYTES_PER_KBIT);
-> +	WRITE_ONCE(q->idleslope, qopt->idleslope * (s64)BYTES_PER_KBIT);
-> +	WRITE_ONCE(q->sendslope, qopt->sendslope * (s64)BYTES_PER_KBIT);
-
-Taking into account the above, why this casting near to the constant and not to
-the variable(s)?
+		credits = q->credits + timediff_to_credits(now - q->last, idleslope);
 
 ...
 
-> -	opt.sendslope = div64_s64(READ_ONCE(q->sendslope), BYTES_PER_KBIT);
-> -	opt.idleslope = div64_s64(READ_ONCE(q->idleslope), BYTES_PER_KBIT);
+> -	credits = credits_from_len(len, q->sendslope,
+> +	credits = credits_from_len(len, atomic64_read(&q->sendslope),
+>  				   atomic64_read(&q->port_rate));
 
-> +	opt.sendslope = div64_s64(READ_ONCE(q->sendslope), (s64)BYTES_PER_KBIT);
-> +	opt.idleslope = div64_s64(READ_ONCE(q->idleslope), (s64)BYTES_PER_KBIT);
-
-Why? What makes the difference here? The parameter of the function is already
-s64.
+And how does this help? Any value read by atomic APIs immediately becomes
+outdated (yes, by luck if not synchronised, it may keep the same value
+for a while).
 
 -- 
 With Best Regards,
