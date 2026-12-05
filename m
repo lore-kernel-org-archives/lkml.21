@@ -1,65 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796470455;
-	b=ZlYDvJw6tnfIVgW0fEbS7JPnJPmFfh40deGTxHUH38T0VnkVcskEsUqrUwgqW4jpPc+/
-	 kuYcdUdPQV7Q4Htkji+JcGx2dnppo8sY1dogytVGjGQENmSUMlGApyvmztUAP3mzr/2RS
-	 yXmNwkDkyJGGpRjGoMZeln48ylBVMJvRJbT+NUSHLXLxWIXDj9meb9C0oXddiasGUlPO+
-	 z1UkmFV8bIswCyHkWEaLjiE1qKu852jxtlubK/4ueLqShNdGr2aPiAS8nK3Ac8T8w7Bin
-	 lI93m0rt3mAHms/+wbwNdAPsRbBfXNH3hcNekejYetwOdLdQHU8FvnBL4u/ZJmbawVA==
+	t=1796470492;
+	b=OlwHLo1djrenkhx4uMHuaI6p/sZYyEvdtnhS9/J43AikJsd8TEtJajqZxx1gFyOf+inQ
+	 oaPMv0K0yDWvIrTEe9g95DFv8BWBxOoj7aUmAgHmXwNeyLPcYsSf/+ju4SGy9xS1FdbwU
+	 j0ctLW31KlXqbfTuihUgNs2zwhVSg5f81aGqeuYj5iXknzzmoXFtNC34DJbY9RiqRLDeY
+	 LagN5BEFPXSRuoRJJs73hSde+q9zD+rTORqbnBddnWi/bH4QZe4uRkPlBYPBBFMz26coD
+	 FWVCAT1NGIm1dsez6WhK1kYQcI0DlCwZKFneh80Ty1r2TMiuU3Rans9Iz/SfIA0Ed3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796470455;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Tmjf2OD8rZHg4bY4gLtB4Z/JbwYPB89VuVsQnxPijs0=;
-	b=HkzS+OWQKXXnU+tZJFVN1lbiWbm1MkBtHYgKFcNSQrkr0qoRwpdWu+7Wyxl5FfOsxJqE
-	 R7L+pePUSz2l+9hnM8ehelvVy/fN/6fVVAqUFhS0zVtrHxv3vE/NrAxV+u9Wjd3teKUnQ
-	 j0ySHcRJItcFQXsm4NcBYKULNVcBCzG4TiWR2w+9eGLWgoRLr+cCixz9+3n/jVuBmQjke
-	 OaUoEwr65kI2GsZfZJghzsgwnCcwryO1yGQ8TKKyicyVFpc4PP2qJ6S2Nk1hVp+13w3KE
-	 1/aLZsEjbX9sGd2zFFSmEMfL2u2z5ADRFjMHB+Y4QoBzFDiYSXniQLjwJ0UNUTfLnfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796470492;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sODtVeATeBh4Wh+JlgIAipzSANpo+RUs459a9xEMLrw=;
+	b=RpYIb1GEEOVKK43fttgVJ/GiSBzEiu4duaZ18giw/auFVjH6qGlgFKcUkMNky6FlcJvl
+	 UM2r8D5IR2gVNP4RTEQAIdu7oNYQnNHzc6TzdzxjUkQrRK52XwfVEIv43KSPEx1Z9uflF
+	 2VJVKSZjs1fr8iZCV7ZW+C8cZfuN+6YOB+CdbmW9+ix187R2RqQO6bozVvExdUj1844/z
+	 prt/Oshp99xhQCpKog4LlzRZD1ark8NtrrMcpdWzVRrBmAjWnVFJ9oRdLVu7yKvVrriJC
+	 0zpYceJD1KtZt5gdXRqgXkC0CMBYPQtcl/dZ0XJHCtAITl9HzZJ/MFKWrXQ/gDNj/Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sudmix.de;
-	spf=none smtp.mailfrom=sudmix.de;
-	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa1 header.b=O7qPkBXY;
-	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed1 header.b=pitBwbbG;
-	arc=none smtp.remote-ip=46.30.211.176
-Received: from mailrelay-egress1.pub.mailoutpod2-cph3.one.com (mailrelay-egress1.pub.mailoutpod2-cph3.one.com [46.30.211.176])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gF1AzGy2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2A4606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 11:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA2A4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sudmix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=sudmix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D54606A322;
+	Sat,  5 Dec 2026 11:34:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa1 header.b=O7qPkBXY;
-	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed1 header.b=pitBwbbG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796470439; x=1797075239;
-	d=sudmix.de; s=rsa1;
-	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
-	 subject:mime-version:date:message-id:from;
-	bh=Tmjf2OD8rZHg4bY4gLtB4Z/JbwYPB89VuVsQnxPijs0=;
-	b=O7qPkBXYbKKI6hK2m8uyev4xWP6V1rfvnJdCKjTELc7x8DrHIF/iLCQM5+B0o0FFgz8NmVDjUZaIl
-	 7p/a5LLDnV+MdTaHgC+g7dCHXrXoKktKV4dVX0iaIHxCqyPLPpgZQWSKWH2WQTCjv6FR5Kf47rB37w
-	 90Ckq6UUDc/e3HVhjBZtD+xQL7V4gucWOhPSy71XN8H7fp2S4qS1IE6OnWW3AQtOR+p9R8n+PydYEr
-	 qKkbcWSqaCBDllVY1VP1FbRyiRQ7xCHbSBytCku18ikSbn6kjM4QyC7rUzcVlnZ3vfTmk7GP3Luk7g
-	 wWR3wgct86PvE8nIJTI27Wnsiwuxjog==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796470439; x=1797075239;
-	d=sudmix.de; s=ed1;
-	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
-	 subject:mime-version:date:message-id:from;
-	bh=Tmjf2OD8rZHg4bY4gLtB4Z/JbwYPB89VuVsQnxPijs0=;
-	b=pitBwbbG+J3zphmpBouC8vI9DjhKY7LOkwDPRfKPb4OdiFsTvG3mHUgORjbidNRs17lh0S/OI9arC
-	 ZEsvmX4Cg==
-X-HalOne-ID: c293db0b-f09f-11f1-9ed5-fd361d09a561
-Received: from [192.168.0.225] (unknown [94.31.108.188])
-	by mailrelay1.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
-	id c293db0b-f09f-11f1-9ed5-fd361d09a561;
-	Sat, 05 Dec 2026 11:33:59 +0000 (UTC)
-Message-ID: <233bbbd1-a5ed-4737-89e1-6d69b210c0a0@sudmix.de>
-Date: Sat, 5 Dec 2026 12:34:00 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gF1AzGy2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760A31F0092B;
+	Sat,  5 Dec 2026 11:34:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796470492;
+	bh=sODtVeATeBh4Wh+JlgIAipzSANpo+RUs459a9xEMLrw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gF1AzGy2H5edm2lO9EldX1YZBtjWPQ5kuRGhjBssCu6mrJy6CT1bdEo/KUuzuryXB
+	 N8XbEpZ+tqubbeJO0Da8bD+ZzDo1Bga+Nbsm30yLvMwA1Letzmh9bfJQvFXTmRPUh2
+	 +2W43b4pimA9SQBp8GERTyija+vNEfUSeE1APvgKDf2MCCQBy+BK/RCGjPz+b86Ojc
+	 lAgEJm93SrGtLBtV+Dma4BELthqLO3DRYbm6ZN3ZtD1MSLtb6RYNyIvPmmE0bzrMs+
+	 g5m0kRJhGkR1SUWGus75G601wCqpn6DSzTg4cyr+x7yofudVSfWb7ntIZTnSxiBsB/
+	 cbbNMyyVDJXqg==
+Date: Sat, 5 Dec 2026 12:34:45 +0100
+From: Alexey Gladkov <legion@kernel.org>
+To: Joel Granados <joel.granados@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Kees Cook <kees@kernel.org>,
+	David Laight <david.laight.linux@gmail.com>,
+	Wen Yang <wen.yang@linux.dev>, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH RFC 1/9] sysctl: Add struct ctl_table_tmpl as a distinct
+ template type
+Message-ID: <axP21TKjzXZR5jth@example.org>
+References: <20261126-lklm-sysctl-ctx-flatarray-v1-0-d7fc9cc9b03e@kernel.org>
+ <20261126-lklm-sysctl-ctx-flatarray-v1-1-d7fc9cc9b03e@kernel.org>
+ <CAHk-=wir6u-wFF8+V6DZTqJUsgvRrSpkZ_FV9QcK58G-b1N7bA@mail.gmail.com>
+ <aw_Z0mTMuhQb7W2w@hobbes>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,80 +65,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] usb: core: sysfs: show product, manufacturer and
- serial without the device lock
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261014-usb-string-attrs-v2-1-c5cacdad7094@sudmix.de>
- <2026120355-dropkick-owl-c480@gregkh>
-Content-Language: en-US
-From: Joe Finzel <joe@sudmix.de>
-In-Reply-To: <2026120355-dropkick-owl-c480@gregkh>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw_Z0mTMuhQb7W2w@hobbes>
 
-On Thu, Dec 03, 2026 at 07:06:11PM +0100, Greg Kroah-Hartman wrote:
- > On Wed, Oct 14, 2026 at 11:01:51PM +0200, Joe Finzel via B4 Relay wrote:
- > > is done -- seconds on a hub with several devices.
- >
- > "seconds"?  USB isn't that slow.
+On Wed, Dec 02, 2026 at 10:36:39AM +0100, Joel Granados wrote:
+> On Thu, Nov 26, 2026 at 09:04:40AM -0800, Linus Torvalds wrote:
+> > On Thu, 26 Nov 2026 at 03:47, Joel Granados <joel.granados@kernel.org> wrote:
+> > >
+> > > +/* Template version of struct ctl_table. Used for registering ctl_table templates */
+> > > +struct ctl_table_tmpl {
+> > > +       struct ctl_table t;
+> > > +};
+> > 
+> > So I really don't like members named 't'.
+> > 
+> > I see why you are doing it, but maybe you aren't aware that we already
+> > enabled ms-extensions, and you can actually use *unnamed* structs in
+> > templates.
+> > 
+> > So you can do
+> > 
+> >     struct ctl_table_tmpl { struct ctl_table; }
+> > 
+> > and that gives you a new type that you can use without any "t." kind
+> > of thing, but is still distinct from 'struct ctl_table".
+> 
+> That looks cleaner; I'll try to use it for the V1.
+> 
+> > 
+> > Note: being unnamed is very convenient in some situations, less so in
+> > others. If you actually then want to access not the individual fields
+> > (which is very easy), but get from the template to an actual "struct
+> > ctl_table", you'd have to use some explicit helper wrapper, something
+> > like
+> > 
+> >    static inline struct ctl_table *template_to_inner(struct ctl_table_tmpl *a)
+> >    { return container_of(&a->procname, struct ctl_table, procname); }
+> > 
+> > or whatever.
+> > 
+> > Honestly, right now you seem to do something really ugly: you have
+> > that 'template', but then you hardly ever *use* it as anything but a
+> > top-level interface, and you turn it into a 'struct ctl_table *' very
+> > early. And that looks like it's done exactly to avoid the whole
+> > messiness with the 't' member - but it also measn that internally that
+> > "template" has lost almost all meaning, and it looks like a regular
+> > ctl_table.
+> 
+> I used the ctl_table_tmpl type as a way for the caller to signal the
+> type of registration. I agree, it is superficial. And the caller already
+> signals it buy using the template registration function.
+> 
+> > 
+> > Maybe that's fine. But it feels like the template is less of a real
+> > template than just a wrapper that is only used at the top-level
+> > wrapper and then never again. That does *not* work well if you were to
+> > add a few extra fields to the template (that is then *not* in the
+> > struct ctl_table. because they are only used to set it up). Hmm?
+> > 
+> >               Linus
+> 
+> Thx for the review.
+> 
+> I'll either remove the template altogether and just have a ""context"
+> registration function that accepts two ctl_table and inits the context
+> or I'll make more use of the template in sysctl core as I might have
+> missed an advantage to having the template within the sysctl core.
+> 
+> Best
+> 
 
-Not per device, but it adds up because hub_event() keeps the hub locked
-for the whole port loop. This is the root hub of the Z790 board from the
-commit message, real hardware, 7.3.6:
+I just wanted to ask. Should we go back to my patches [1], or do they
+still not make sense to you?
 
-   [2.419] usb 1-2: new high-speed USB device number 2 using xhci_hcd
-   [4.295] hid-generic 0003:0B05:1A52.0001: ... [Generic USB Audio]
-   [4.408] usb 1-3: new full-speed USB device number 3 using xhci_hcd
-   [4.704] usb 1-4: new full-speed USB device number 4 using xhci_hcd
-   [4.950] usb 1-10: new high-speed USB device number 5 using xhci_hcd
-   [5.194] usb 1-11: new high-speed USB device number 6 using xhci_hcd
-   [5.600] usb 1-13: new high-speed USB device number 8 using xhci_hcd
-   [6.009] usb 1-14: new full-speed USB device number 10 using xhci_hcd
+They do not have void pointers to pointers, and no memory is allocated for
+customizing the ctl_table.
 
-Most of it is the on-board audio device on port 2, which takes 1.9 s from
-getting its address to its HID interface being bound (I haven't looked
-into why yet); the other ports take 0.1-0.3 s each.
+[1] https://lore.kernel.org/all/cover.1790439358.git.legion@kernel.org/
 
-systemd stops udevd at 4.14 s and it exits at 6.15 s. In the last 40
-boots of this machine the stop took 1.6-2.3 s, and every time it ended
-141-152 ms after the "usb 1-14: new" line, so udevd waits for the root
-hub's port loop to finish.
-
- > qemu is "fake", so it can't provide real numbers, sorry.  Use real
- > hardware for testing this type of thing.
-
-Fair enough. The numbers above are from the real machine; I only used
-QEMU to show the effect of the patch reproducibly. I can run the same
-board with the patch applied and send before/after numbers from it.
-
- > They can still change.
-
-The device can change them, but the kernel reads them only once:
-usb_enumerate_device() sets udev->product, ->manufacturer and ->serial,
-and nothing writes them again until usb_release_dev() frees them. If a
-device comes back from a reset with different descriptors,
-usb_reset_and_verify_device() re-enumerates it as a new device.
-
- > What happens if the device goes away when this is called?
-
-device_del() removes the attribute, and kernfs waits for any show() that
-is already running (kernfs_drain()). The strings are only freed in
-usb_release_dev(), after that.
-
- > How is usb_lock_device() so slow?  Is it because you are racing and
- > trying to read the same device all at once and grabbing the lock and
- > hitting the sleep in usb_lock_device() somehow?  Why not turn that value
- > down if that's the real issue?
-
-There is no sleep in it, usb_lock_device() is device_lock(). It only
-waits because hub_event() holds the same lock while it enumerates every
-port, as above.
-
-If you still prefer to keep the lock, I can drop the patch.
-
-thanks,
-Joe
+-- 
+Rgrds, legion
 
