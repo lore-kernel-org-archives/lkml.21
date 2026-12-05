@@ -1,82 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796450008;
-	b=usOP+am6EPy8HWyzymuzg2ikMkHkUGvaTWCE0WirVicTBKFd1IsG+qwLpoFqBhvgY4sv
-	 qxleKKv/KDM/V5cAear0swCfAcuBOmlYgYnOQevN9KsgXwF6bK7cDZq2A6HAJqHS8JaRE
-	 ScvGNorbJI8mx+gMbH6gf9xUhEkyDX0fZ39kmijFsNNEMEzzDQi9kmdrMho5TSk9g7KZw
-	 MFpHdhltWYWwQsdsJtb/hvsVG5ozpDkDl6aBH4tPJ/vkOdrMtwt2zC7H+JGkysHYAVcsJ
-	 Tqex4EtwyqmHC9onuhaGPr0BY+cakR+/Oua9/IBSHUDPk3BJO6d9B+9hNygtn1u3TNQ==
+	t=1796450140;
+	b=TOd23aauwHhyzME0bIYA7o8pZ/sBjjyXGrFvGhqlqlitPY83f0NRSMdrwj4oF7f45TtB
+	 0065H4Pt/UkejLTvEuRiIb+Wc9sKfWUiXXDgHbHI55Rmu87xdePaZV4bWPlbU2lYCbZ65
+	 RIZiOOFa8BTpNl49wYjiD2cBL/sOCHqmZugenZpdfvq6HTbJ5OdtPRD+21SB2lEeuvxNI
+	 rcpBOHVi3ffc5/QtH3pLYH690hnM6cTeLzQSxM8xUsG94qo/RH1drOQmBkYCw4F5s9ksS
+	 MC3Xk+8ijwkTCWc2xqBdxIul2KOaIOA+6kK+FuwpMw6nOyxPpqj38jZS4vN0JupQv9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796450008;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:References:
-	 In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yc2osLRmfl8OvXiU39n88e36NkreMJNNk1c8u2o+XRU=;
-	b=P07QD/3FfEqKaVB6sMZlv1QH9HvG2eu0S7aBT8EXSZgSV1zJoaRDFsMDVx2Ut4QZtodM
-	 BYE+zwRCM1QSGkZu9HVrZxpuA9+Oc0paV44c6Sa61dAAcNkU9RF5O5wmwok2sngPEIOxQ
-	 uKLpPHN0s2FRad4GmRbXpgiTCRUhDDUoaCgyq4zJEq1tpDIjZlWuoyhkepVKO60tZ+59c
-	 a2gFrPNrZXBCJc/ulAzSNoN4NYXIt2cq5QPcdIKhrb5SZ38C8DynYrPS3/PpBQlRdllpv
-	 1KEOMOuSNYWJNOBaSS0hUxD/yb2NihDXAt3u+K+ciyisV6oaS8eZLeBh9tt2hFHsSaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796450140;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=/a8o/7aSV+ezxdzIkmT757C9r327RbIoslwADLTjU/s=;
+	b=PNV5LB/6HcTnUKQnTpAozcF6XpitmfOKn+dZmPXjGWA/C91pGIRG5EG9iApuTMPJE9CY
+	 E5fpLHmfZdRJSbuO60ecKFY93pM0oZPjhzaLtRVCSAIfhwdswiNTEEQTI6irlXXCg5wUV
+	 PBqkYdO0M5hFX9BTRTCTCK8Txq4Adr8Ep9LZokGRLdc16WncPcmVw+RcoQA3SP9nMEpk0
+	 0UhMk0tuKqBHFKS0gqO2mCAF84qvgZ203mPdlD9ptza/VvYIlQevtC7vQqosQwA1aZpVw
+	 RC9/Ab1+vjjobYUaAnyc6xTNNPiiDBZ8V0rW2VmoEB+DOYS2EXO4/gVBPYxojDCxoOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=RX3ObXvS;
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=OuIxfFlv;
-	arc=none smtp.remote-ip=104.30.16.97
-Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YMwoDLZY;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E59EE606A32D
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 05:53:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E59EE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B702B606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 05:55:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B702B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=RX3ObXvS;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=OuIxfFlv
-DKIM2-Signature: i=1; m=1; t=1796450008; d=talkjune.com; mf=PGIxYXVqeXFx
-	bG1xdnplYzcyZndwNXgyaHhoZTJjMnJhdmc1YjZpY3ZmM2NyZXpxaDJweHFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:hNwX96OnxUaNYM8M3apjs1vP5b6p/Z2MLsfPng6yYUeAvURrgbcm
-	by6FaqK38cClO49zoEyTKBy+FknKLZfAmusb9arGakWLnlAJW4FMr0XYcJNzoKhJm2AvkXx2
-	W1xz1J5b64I+wJo+WuFCm8dfrv0C/nWjE4zBoSzGKRCo6hPnbdzgO/WnpBma/cDw6Fy7xYZM
-	6EyTTmT08vHUdSJVLfO/7+GZRdcNSqwkI5ZcOYmMX7hPHuM0XKtdgKaC/1bQO+KzCQx0WZXc
-	1oQd1UNu8zBZ0FAkczgMZkt3ABO2yl2GzEit8pdeGC7Ck8OIDiPDGe/04dnDVqq55gnxEGN9
-	0Q==;
-Message-Instance: m=1; h=sha256:G3/dW0OrwRABR+jQD8gsftB6ss+Dmvz1PgomPIVE
-	JqA=:s5UWxxh4DJmYaNH4RC6HOEqr7oxdgIp+jkPkGNEC5dY=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796450008; x=1797054808; bh=
-	yc2osLRmfl8OvXiU39n88e36NkreMJNNk1c8u2o+XRU=; b=RX3ObXvSmWMqsQyvdVb9FROlHYc
-	YafRSZ0DPAhceqLmKR+vK0OwSCDtwOUY4GHCC0L3AAYvj3tQnv4Rr3oKRZ9JkwuGWY5mEkHQsE5
-	vDXcP5DsJRvOjCvl1PQBISBM7rl7ZLqZKe7z/JxHWGlOpzXSPVDyRK7ARiAnkS4Bn4lqAl06bIj
-	9gjfA7C9uZdlaPf81KKU03QwtyH+WGBqObHVgJlyPdTtXHTf3z9E0pVBPM1U/ZyN+bpSMbf1CJP
-	/Ao1N7E1slNh46sSfwniXH5G8oqoGuiizX2JKCpf+BBBepU+eMCPiKQte9VbpTmxu2vpI9xLVDN
-	hlc3AdTMikA6cTQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796450008; x=1797054808; bh=
-	yc2osLRmfl8OvXiU39n88e36NkreMJNNk1c8u2o+XRU=; b=OuIxfFlvmuDXnXYDgUCIXrRfI9+
-	QusEdqT1wfsfPxm5gGWtTYqya8e1S25R2vP8GijPtuHD+kyoHr9NcisBdkUunINkOXc8wptC+sb
-	88aI23GXHzn8eRPhSEUwFPJGwGmIKQTCtMX+ilykpnIjawLMLjtMt/yV8Aeg1j0FCee6wTb520q
-	EBiiErADEBhEI9ilUQuQPUdGiKL8kjXw+gfeyF2+dILhIZxptVEYlomty79SHrmUunlYwpb2ldM
-	Rp2JvQC0E8Wo/QwqgZOUz5stcdQ1nvbDB/v76kSu+Qnv/ZsjaEp5Tj1WTO/fjNSmC6g4TcjiQ8l
-	sNJsEuudSeuL25w==;
-Feedback-ID: talkjune.com:5:5:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <gYJRk7zBmEizQaGZgsTqn6wKUdo0Hjm6x7xA@talkjune.com>
-Date: Sat, 05 Dec 2026 05:53:24 +0000
-Subject: [PATCH 2/3] coda: bound the pioctl output in venus_pioctl()
-To: "Jan Harkes" <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, codalist@coda.cs.cmu.edu, "Christian
- Brauner" <brauner@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <4tunabGBgBhPxJPJjae4oObi5JWoQRidatkh@talkjune.com>
-In-Reply-To: <4tunabGBgBhPxJPJjae4oObi5JWoQRidatkh@talkjune.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YMwoDLZY
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f02ee04378so15991775ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 21:55:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796450139; x=1797054939; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/a8o/7aSV+ezxdzIkmT757C9r327RbIoslwADLTjU/s=;
+        b=YMwoDLZYuyc3/VDP3ihZDCdBbTWU6Sb8Age91JT8RMZmfAq33D9/Q+/7PN3YO9bU8d
+         2bhETTJRWiibigyv066/Lna9+7tbDyRI4AGovaduCAV0qGjoI0oytz8ceoAjEPqdmWih
+         Eyes6nHj/U2JMSvLtX88qQt5Txsdy5yYZTutAVLLo1F0zw6i6hdDNpfDZQ1r0odnwz06
+         HldxTXVXsRR8VS48uTQQ01qxilXstgf7YXXeC6Gujc2XPl/BHhgh1lzJdaQ22l7Cuvql
+         LmyxPDlVb1R0yOliES3gHRGQiHc92WKgSFNDzL6TpnorsYn4xxYpsZ9eRPxWUb2dQKYZ
+         M5hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796450139; x=1797054939;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/a8o/7aSV+ezxdzIkmT757C9r327RbIoslwADLTjU/s=;
+        b=lbj2WZgYrIBnVjJTprXgzLQMuCfUjl5Xxj+qPSPzUnElhGQ/IZ6Nf0tUaYBjcBA549
+         zKn7Hm36Uwe/AbZPw1fVfuP61O+Z5/yNuc8iDstsXOyt1zCB7Egk6qMo2hn5MvUC0d96
+         iXJtjFWmpi5uiHvvKQyKwARNjuqFpGfwoxMyO/AW74kJTbs/yY6Rdv8daupLR4SFs6nN
+         M5oZsiTEpofoZDSPvuSCY8652JzxYK31KwemPY/P60WeqPvEwj75r8+HMcgkIvz9GFWj
+         UHPqWt5ziA/xaKiPLLztbxUWFppopgxTFz0kw+o1wcehn9TW+jYUIqews/cNUBHxlf+j
+         DMnQ==
+X-Forwarded-Encrypted: i=1; AL+hErGqbtuxJ78EKxQ6rtC4LYMkWMsC9PxeWK/BtDIIm7p312d/M72qA/c/Q31T2qnPh0ECSAtMqP8IWM8dSck=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFd8zOBzVjG+d2lPA6+hB0X5pVjeuXlbDwH62Rn2jtfLGB7irmt
+	1f4ibvXaQibgRdKgtxj5w411yA4j/O7o4iunnFL3WGQ6XExGSY/S2N/W
+X-Gm-Gg: AZFdTZfbL3vcDpQg9At9HW1oVlkWtIkqB/8IAy8NHrXj2Uh1Drnh4DBQhr89bOMlH27
+	C+X5QeX4zcl9Q0dBcJCZr/PIkd0z7Y/9/b91cnKqxJ/l8Pw3CEwtF9SXDjS//cFaQ6tY2MmbgeF
+	rO3M8dfWTAKNoEKZKMju2C5DLtvc6ulvuJOViISRN3ie7/mI7on3lfcRApgxdRYNX3XKorid2oX
+	eyKLHP0u1TUoeCejuUbs0WPIUT6ZgHqTlXUzkhAs8/K5XuGNx3EXk7DOw3+0Xd5LBCEp0skVh1x
+	m+dFukrJGYU59j3AcUVcR2QxVsex5iSOWksfgQpjSGRvhizfhBXkRfgx8QOf9Sm8cin5aVotuEg
+	blacuE0GswFOGTptUpUT/DAQ8iuMhZ3h/I43b2F9SMk9RSci0TjWzsIdBnsGwxF0geXdRXcwqRa
+	Q52/aS0mnG6QEhgWqJn+X9WUk9C+cJA7UHxw/ZCVbMPYjdZSsPvHYA/ojv/0+Cb86qDSnJxlvRl
+	Cwc/gG17upX1gtqQWY5DsuUu3pbcTg+DsCLez1clURWDgXNaDJ5kYtvMAGh3vNmihqGq8KLrq8Y
+	Z47LZcNlNPO/SXtwAiimGr4QQ1jiYMgkPTrFzZE7OAYLxvE=
+X-Received: by 2002:a17:90b:2f4c:b0:3b5:8f72:e47d with SMTP id 98e67ed59e1d1-3b5e06a232bmr3967232a91.48.1796450139037;
+        Fri, 04 Dec 2026 21:55:39 -0800 (PST)
+Received: from [169.254.42.106] ([113.200.174.55])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881bfsm7207756a91.1.2026.12.04.21.55.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 21:55:38 -0800 (PST)
+From: Zheng Shuhao <viennaoffh@gmail.com>
+To: hch@infradead.org
+Cc: linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, cem@kernel.org,
+ djwong@kernel.org, hemanth.selam@gmail.com, shinsj4653@gmail.com,
+ syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
+Subject: Re: [PATCH v3] xfs: fix slab-use-after-free in xrep_newbt_free()
+Date: Sat, 05 Dec 2026 13:31:00 +0800
+Message-ID: <179644866020.268.4885883217145755379@gmail.com>
+In-Reply-To: <axKAfM1uEnYL5x_n@infradead.org>
+References: <179630412330.565.9260762935217160800@gmail.com>
+ <axKAfM1uEnYL5x_n@infradead.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,70 +101,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-venus_pioctl() checks the OUT data Venus returned with
+> The email format is a bit odd.  It obviously is a reply continuing
+> the previous discussion, but it breaks threading and adds a new subject.
 
-	if (outsize < (long)outp->coda_ioctl.data + outp->coda_ioctl.len)
+I was told that new versions of a patch should be posted in a new thread to a=
+void mess. Sorry :)
 
-in signed arithmetic. A negative data offset passes it, and so does a
-large one whose sum with len wraps negative. copy_to_user() then copies
-len bytes from that offset relative to the reply buffer, which can be
-any kernel address, to the caller's buffer.
+> So xfs_alloc_commit_autoreap won't have any effect and we can just
+> remove it entirely.
 
-Check the offset and length as unsigned values against the size of the
-reply, as venus_readlink() now does.
+I've gone through the code carefully.It seems that removing this call in
+junkit really doesn't seem to have any noticeable side effects overall...
 
-Found and written with an LLM coding assistant.
+If the filesystem is already shut down, the remaining deferred items stay
+attached to the transaction until the repair unwinds and the transaction is
+canceled. If an EFI was already committed without an EFD, log recovery will
+handle it.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
----
- fs/coda/upcall.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+If xfs_defer_finish_noroll() fails, it cancels the paused items before
+returning, so the autoreap pointer can already be stale and must not be
+unpaused. If the final transaction roll fails after xfs_defer_finish_noroll()
+succeeds, the paused items remain attached to the new transaction; teardown
+cancels them regardless of whether they are paused. In the successful case,
+the reservations have already been removed from the list before execution
+falls through to junkit, so its cleanup loop has no autoreap items to unpause.
 
-diff --git a/fs/coda/upcall.c b/fs/coda/upcall.c
-index 8cf688a04..d3c60017f 100644
---- a/fs/coda/upcall.c
-+++ b/fs/coda/upcall.c
-@@ -489,6 +489,7 @@ int venus_pioctl(struct super_block *sb, struct CodaFid=
- *fid,
-         union outputArgs *outp; =20
- 	int insize, outsize, error;
- 	int iocsize;
-+	size_t replen, offset;
-=20
- 	insize =3D VC_MAXMSGSIZE;
- 	UPARG(CODA_IOCTL);
-@@ -533,7 +534,12 @@ int venus_pioctl(struct super_block *sb, struct CodaFi=
-d *fid,
- 		goto exit;=20
- 	}
-=20
--	if (outsize < (long)outp->coda_ioctl.data + outp->coda_ioctl.len) {
-+	/* The OUT data must lie within the reply Venus wrote. */
-+	replen =3D outsize;
-+	offset =3D (unsigned long)outp->coda_ioctl.data;
-+	if (replen < sizeof(struct coda_ioctl_out) ||
-+	    outp->coda_ioctl.len < 0 || offset > replen ||
-+	    outp->coda_ioctl.len > replen - offset) {
- 		error =3D -EINVAL;
- 		goto exit;
- 	}
-@@ -545,8 +551,7 @@ int venus_pioctl(struct super_block *sb, struct CodaFid=
- *fid,
-         }
-=20
- 	/* Copy out the OUT buffer. */
--	if (copy_to_user(data->vi.out,
--			 (char *)outp + (long)outp->coda_ioctl.data,
-+	if (copy_to_user(data->vi.out, (char *)outp + offset,
- 			 outp->coda_ioctl.len)) {
- 		error =3D -EFAULT;
- 		goto exit;
---=20
-2.53.0
+I also found another route to junkit: xrep_newbt_free_extent() can return an
+error. The reservation that returned the error has already been removed from
+the list; any remaining deferred items are canceled when the transaction is
+torn down.
 
+I also ran some tests after removing this call. It looks like it hasn't
+introduced any obvious problems, and the results are consistent with the
+baseline. I reran the ten tests that had failed in the previous run using
+fresh disk overlays and a fresh log device. xfs/310 passed after enabling
+CONFIG_DM_SNAPSHOT and CONFIG_DM_DELAY. The other nine failures were also
+present in the baseline and list-empty results: four network-dependent generic
+tests, generic/794's EOF-gap mismatch, three xfsprogs manpage-output
+mismatches, and the same reproducible-image mismatch in xfs/841. There were
+no unexpected writeback or no-space errors.
 
+The focused reproducer also completed without a KASAN/use-after-free report,
+and xfs_repair -n exited successfully. The trace recorded one defer-finish
+error and one transaction-roll error. This was a rerun of the ten failed
+tests, not a new full -g auto run.
+
+But is it appropriate to do so? It does change the original semantics to some=
+ degree =E2=80=94 is this the kind of change I shouldn't be the one submittin=
+g?
