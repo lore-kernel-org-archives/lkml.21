@@ -1,105 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796490556;
-	b=t368J1diifa7qjjhMEA+8Y6DCcylb8Qt2pQaTrbV2RBR304n5PI9CK6GKAXH+CQiDr+N
-	 Vm1gq9Im+FnUTtQHXhKIEzLdHJ9CmiTEjiy3EA+q+JlICCRRHb9+aPK4odOk27N1guz1J
-	 hzKz76Qca/tp8/gqmvd4d4sZzovLokW6kiPsHuhG1vdtTu0xDqmlwSRZHiLMcWJTX7zWU
-	 4DJthk3NtJ62VASKiAJJQQFwZgqkz/osEn00I3eVjj0lBLY6AjIHNDmqfpIqN3dfqwcuB
-	 V84QXYBeKsJbr4okZuBBVGNczzcXV8oUKppchX5ZGHi9mCLMg5ipxypRLbTJKLAC8ag==
+	t=1796490590;
+	b=oLd65HGjqKClQO3mOZbGhZI8Vh5wCKf1hZ6BytWGy0jma0LJqFB5rGDY6U88MvhAeSvx
+	 DRQGF0rv7s/wfVdV1QnU1dIFaElRhqrfdfmcWQdwS4zJMFu4MhNdHD24/UnHOp/eOkvLz
+	 ESMMYvHOXQFGwRSvEWzaOQw8ULROIbE8BvQMr/GwaXCN6poSV98ONfxXf+s4qYkTGg4Ed
+	 YYJZW+xaPWulY9XUvTKsu1HSa0/B5Out8blLh6fFH7vARXOhgqhUTt2ml0YdARV+uzr9C
+	 1tUrIUHhwNjj9Y+HbJeb557IRBAIxHcxQaynekG3Dl7q18eda5xzfwPgQch754NaaLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490556;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796490590;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2rnriBf1jWYtp29RUL3KuhlLj4+xKmOMU7e9oMMLF84=;
-	b=Z6TrrVHC1e+SY8kkTKSvxsNhLc7tVG0lIK4gJeESgzY+Ucor1yRecdGYhtqHKJmurEMM
-	 UK7tfD1dUkJ1DhrzsF6S2dJ98H/JDPPUXOwJy/f9eHEZzu+l0KoHQ1aCuXYAo4XRDpSXN
-	 DhbTCusBdNkxmPUhziujOWDJBdZSjxm3jsI36QqQkCZ8EP8ZqrXdHHTAyluIGiyeMD89l
-	 3NH3XK2ztKe4FBV+YkCXl8Tl//O+m6SWvNAxWOya2dhm6u8VAfHzJKhPjYWX6eaHf6z8g
-	 H5MGqxgYvlUV3vr65Pk4MnXpLddiIsVjRPBpK3MICUFOTXsV/l3fWGRs2DOcWo5H1Mw==
+	bh=c/91TLgKE4x0sGksy1k+f+3iWvvX8cFeWqvxhQb8OX4=;
+	b=rDyIE8Mtx0jN4md5XITSZ31pPNrd0O7BdgpiTYdIrzVNxy5hsJ0mw/JHK6/BygeCxHma
+	 PCbMpt9GRk8k/eDOp0SA5zoVoXOojUas2UaEWcyVVsNqwUbunb1NGq3nf0x8MkmtRAtGJ
+	 mWfLBYUkY3pqxXPMDlEh+hm5WBXoC/2r7cdb8nzp0wIxymt1EneOIPBwVw4NnSzjwL/IC
+	 esZyBWUtTEMir17i9x23fN72DW0DTpCcM1RCi7uSZlZTNJ3pOt3sLAJ0DhyMZ07CxgTzL
+	 qbTn3AYj2p0RH0vu5WnJDFa1ProBaQ7EC+qQ0uc8HvekIjo5YRYUQ9uqkYqeKGtFyHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QHig2H8w;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NInK5WxZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D5E606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:09:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D5E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC89606A31F;
+	Sat,  5 Dec 2026 17:09:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QHig2H8w
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so670690eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 09:09:16 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NInK5WxZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3721F0092B;
+	Sat,  5 Dec 2026 17:09:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796490555; x=1797095355; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2rnriBf1jWYtp29RUL3KuhlLj4+xKmOMU7e9oMMLF84=;
-        b=QHig2H8wymXZ+pNlK8C/1S/5YDdBlARF4NfSMAhhp4ksimwfMWOe8xWZUSqK8f7MIs
-         gCRYg4xu50ohE6T8cVsv+opAAtZPzGgjOGvFWudUlZqpUwfrtNdUJwr9Z7vtfC/CmxfU
-         iRxpJZPPGzeOeFM/nzRn9AfAmQlnJxqs8pXXE8yNqy19ZJ4n6syl21JytzJwFDfScoOa
-         F7BDe0cqK8r9HEa5vTvwXS84jf5zkWQeLFgNah17bOc6qGiG20BBT5SyS/wwbnMr/Ih+
-         fzCJJQFpCr1YKHx+B1AMx+LItw7ZHhspuggwXxoqXgwiqt87YknxY31hYSKyamSIw2fi
-         HIyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796490555; x=1797095355;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2rnriBf1jWYtp29RUL3KuhlLj4+xKmOMU7e9oMMLF84=;
-        b=cgVEoKf3E8dde1hi1vkbTkpFvaeJbnTp8jZtfnDJw2K7EivB+Arc9SDKF5rKnkgbgu
-         luCDKwYmsftdJllPdL2AcZr83ztp5aZ4rFoEwzQNoE6VXt1E/PvPxIHmD5mUlQT+5CFy
-         UMUgC+j58iTsmSp6EPfwly/SDGonfVCAFRApz4XiT4+Nr3o5pcYvXgWneWcSTnBapxRs
-         /3+j/gO1w2LA0qMTV9i9eA4/kvjrZoWKezvKGpazldyvK0hPBmR2kaa0tjywPTP3X8j9
-         XIhDyu17i1/5vPm5crIsDGeYumhASYRUwNIFkIALN8Sl0t0hnrm4E45PZUhIOy7P/LJ6
-         Y2Yw==
-X-Forwarded-Encrypted: i=1; AL+hErFScfOVKZPrG9PTDOHLDJ+bMyPrQvcML526y56G0zKRoV3PLIIxpZxVTSIX3VD3TaBhPAtlx8lUkmB/tG4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUmPAvTfxoSWC15BzRrVVtU1RPe5mp+oUoivTOyymhNHdwksHf
-	0K0OILb7YASiCNnUoKpgQz2VtCpue0D96EBEukrL4A3tFWuxCSGTnjEq
-X-Gm-Gg: AZFdTZevgZgI3ob0yGJ9k9mnOcd0T2qtNYgfuv1698W0NIcOBzitAtTggFD8Ly63dW2
-	3L9KARt2cglrWs2axHZHaacHf2yC4xlmGE0eYGIb7JdOBeZTKWIZkDEBCKghY/AzcM7yL8NT6KO
-	mGOzgMHWdGAWG0vhQIpGXJEOt0s6c6IwzSErnxFPfTN21RN+5z7/W699ERZv4NCmS+pbCf6IDWP
-	YEhBPk6h8Vj0zFphA3wKpMhuh8prfirMwEm8vHxuaLUYZ3SK0RYqqhN9X7D0wfG6uQibL5bm3jU
-	P7ZTarBmvGBzY7fPxn9TPsxZwoFWh7Tfu68Yg+M3qKxhMko0/E9GFdhPAPdMoqrkexkvvCmNpkv
-	yqpN/grV7T5D4TntHHh3rkXzRdD1gUfPxZRMg9WcOOnnhQM6z+669mfH1y9gIDU+aXcVF98KSTS
-	CSW9J0z9I2BD0YyX9gBxjYemPtUr6MsQitboYPpCjhfgT3+opKUzYejjrd5zHRjsZ11nrwPVU24
-	jl0PcEKsDCmXooslsKakwi+C98pHPlGZYGtqPbwUp7RALJYFO5jId3Xc/Cu2JTrwOe4EpRoz2v9
-	XevZgzQc9qb7/sGGG4lMTHvQP8rREdtQQtaoP+1ICmhHqYCinrI3KR+7onKv8y0XinQmf0JDOCF
-	B0A==
-X-Received: by 2002:a05:693c:8206:b0:382:8358:9e03 with SMTP id 5a478bee46e88-38752127cacmr6163533eec.17.1796490555151;
-        Sat, 05 Dec 2026 09:09:15 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm29414768eec.7.2026.12.05.09.09.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:09:14 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Markus Metzger <markus.t.metzger@intel.com>,
-	co+a3fa2401636b2e85@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH perf/core] perf: Save callchain->nr in perf_sample_data
-Date: Sat,  5 Dec 2026 09:09:04 -0800
-Message-ID: <20261205170903.4178905-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	d=linux-foundation.org; s=korg; t=1796490589;
+	bh=c/91TLgKE4x0sGksy1k+f+3iWvvX8cFeWqvxhQb8OX4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=NInK5WxZL1oG3nsXOAX7YFNeQshALfnrfT/dZei74eJWpA53pLwLvnY2gvSLf0NUV
+	 p/qlrBh1ygnWchagIUm5opmwN4hYSeFXvDO7zkW1cv6gy4YHfi3J6EEWDqcFyoVpGg
+	 R4XZgeG9TTVpbXJGVhYSfEbjPanZlvYy1yUfF5ss=
+Date: Sat, 5 Dec 2026 09:09:49 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-mm@kvack.org, Sashiko
+ <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v2 4/4] selftests/mm: free the test context when
+ uffd_test_ctx_init() fails
+Message-Id: <20261205090949.5bae6070d8a30e7da4617535@linux-foundation.org>
+In-Reply-To: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
+References: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
+	<20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,96 +59,103 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-get_perf_callchain() releases the per-CPU recursion slot via
-put_callchain_entry() before returning, so a same-context callchain taker
-(e.g. a kprobe or BPF tracing program) on the same CPU can reuse the
-entry and overwrite entry->nr.
+On Thu, 03 Dec 2026 19:15:24 +0200 "Mike Rapoport (Microsoft)" <rppt@kernel.org> wrote:
 
-perf_sample_save_callchain() folds data->callchain->nr into data->dyn_size
-for ring-buffer reservation and discards the count, while
-perf_output_sample() re-reads data->callchain->nr without READ_ONCE() to
-size __output_copy(). A rewrite between the two reads either writes past
-header->size into neighboring ring-buffer records or under-writes and
-corrupts record framing. For example, with a kprobe perf event on
-perf_output_copy() taking a callchain in the same hardirq context:
+> uffd_test_ctx_init() returns on errors without unmapping the test areas
+> it has already allocated, and userfaultfd_open() leaves the userfaultfd
+> open when UFFDIO_API fails. uffd-unit-tests then skips the test and goes
+> on to the next one in the same process, so everything allocated for the
+> failed test stays around until the end of the run.
+> 
+> For hugetlb, the leaked areas keep their huge pages reserved, and the
+> following hugetlb tests can fail to allocate their areas and get skipped
+> with a misleading "memory allocation failed".
+> 
+> Unmap the areas allocated so far when uffd_test_ctx_init() fails and
+> close the userfaultfd when userfaultfd_open() fails.
 
-  header->size = 48 bytes (reserved nr = 2)
-  copied       = 120 bytes (copied nr = 11, +72 bytes past header->size)
+testbot hit a leak after fault-injecting an mmap failure.  How does
+this -fix look?
 
-Read data->callchain->nr once with READ_ONCE() in
-perf_sample_save_callchain(), store it in data->callchain_nr (which fits
-in existing trailing padding of struct perf_sample_data), and use that
-cached count in perf_output_sample() to emit nr and copy
-data->callchain->ip.
 
-Fixes: 5622f295b53f ("x86, perf_counter, bts: Optimize BTS overflow handling")
-Cc: stable@vger.kernel.org
-Reported-by: <co+a3fa2401636b2e85@bugs.sh>
-Assisted-by: LLM
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
----
- include/linux/perf_event.h | 8 +++++---
- kernel/events/core.c       | 9 +++++----
- 2 files changed, 10 insertions(+), 7 deletions(-)
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: selftests/mm: release partial hugetlb area on allocation failure
+Date: Sat, 05 Dec 2026 08:53:51 -0800
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index b52348eca6ef..db9a8fa947cd 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -1330,6 +1330,7 @@ struct perf_sample_data {
- 	 */
- 	u64				ip;
- 	struct perf_callchain_entry	*callchain;
-+	u64				callchain_nr;
- 	struct perf_raw_record		*raw;
- 	struct perf_branch_stack	*br_stack;
- 	u64				*br_stack_cntr;
-@@ -1376,7 +1377,7 @@ static inline void perf_sample_save_callchain(struct perf_sample_data *data,
- 					      struct perf_event *event,
- 					      struct pt_regs *regs)
- {
--	int size = 1;
-+	u64 nr;
+hugetlb_allocate_area() creates a memfd before mapping the test area.  If
+the first mmap() fails, the memfd stays open.  If mapping a shared alias
+fails, the first area also remains mapped.  An error allocating the source
+area returns directly from uffd_test_ctx_init(), bypassing the cleanup
+added by the preceding patch.  A skipped test can therefore leave huge
+pages reserved for later tests.
+
+Close the memfd on both failures, unmap the first area when its alias
+fails, and enter err_unmap_src for source allocation errors.  Preserve the
+original errno across cleanup.
+
+Fault injection of the alias mmap() left one live mapping before this
+change and none afterward.  The first mmap() failure and subsequent normal
+cases were also checked.  The userfaultfd selftests passed 122/122 with
+CONFIG_USERFAULTFD=y, CONFIG_HUGETLB_PAGE=y and CONFIG_HUGETLBFS=y. 
+CONFIG_CPA_DEBUG was disabled in the test kernel.
+
+Link: https://lore.kernel.org/r/20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+
+ tools/testing/selftests/mm/uffd-common.c |   16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+--- a/tools/testing/selftests/mm/uffd-common.c~selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix
++++ a/tools/testing/selftests/mm/uffd-common.c
+@@ -90,21 +90,29 @@ static int hugetlb_allocate_area(uffd_gl
+ 	void *area_alias = NULL;
+ 	char **alloc_area_alias;
+ 	int mem_fd = uffd_mem_fd_create(size * 2, true);
++	int ret;
  
- 	if (!(event->attr.sample_type & PERF_SAMPLE_CALLCHAIN))
- 		return;
-@@ -1384,9 +1385,10 @@ static inline void perf_sample_save_callchain(struct perf_sample_data *data,
- 		return;
- 
- 	data->callchain = perf_callchain(event, regs);
--	size += data->callchain->nr;
-+	nr = READ_ONCE(data->callchain->nr);
-+	data->callchain_nr = nr;
- 
--	data->dyn_size += size * sizeof(u64);
-+	data->dyn_size += (1 + nr) * sizeof(u64);
- 	data->sample_flags |= PERF_SAMPLE_CALLCHAIN;
- }
- 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 4ab3919ac78e..f2e8d1e60720 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -8451,11 +8451,12 @@ void perf_output_sample(struct perf_output_handle *handle,
- 		perf_output_read(handle, event);
- 
- 	if (sample_type & PERF_SAMPLE_CALLCHAIN) {
--		int size = 1;
-+		u64 nr = data->callchain_nr;
- 
--		size += data->callchain->nr;
--		size *= sizeof(u64);
--		__output_copy(handle, data->callchain, size);
-+		__output_copy(handle, &nr, sizeof(nr));
-+		if (nr)
-+			__output_copy(handle, data->callchain->ip,
-+				      nr * sizeof(u64));
+ 	*alloc_area = mmap(NULL, size, PROT_READ | PROT_WRITE,
+ 			   (gopts->map_shared ? MAP_SHARED : MAP_PRIVATE) |
+ 			   (is_src ? 0 : MAP_NORESERVE),
+ 			   mem_fd, offset);
+ 	if (*alloc_area == MAP_FAILED) {
++		ret = -errno;
+ 		*alloc_area = NULL;
+-		return -errno;
++		close(mem_fd);
++		return ret;
  	}
  
- 	if (sample_type & PERF_SAMPLE_RAW) {
--- 
-2.56.1
+ 	if (gopts->map_shared) {
+ 		area_alias = mmap(NULL, size, PROT_READ | PROT_WRITE,
+ 				  MAP_SHARED, mem_fd, offset);
+-		if (area_alias == MAP_FAILED)
+-			return -errno;
++		if (area_alias == MAP_FAILED) {
++			ret = -errno;
++			munmap(*alloc_area, size);
++			*alloc_area = NULL;
++			close(mem_fd);
++			return ret;
++		}
+ 	}
+ 
+ 	if (is_src) {
+@@ -341,7 +349,7 @@ int uffd_test_ctx_init(uffd_global_test_
+ 	if (ret) {
+ 		if (errmsg)
+ 			*errmsg = "memory allocation failed";
+-		return ret;
++		goto err_unmap_src;
+ 	}
+ 
+ 	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
+_
 
