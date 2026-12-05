@@ -1,47 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464899;
-	b=X+54tJxTqgCq/kjB1+bf1mu0NZ0mq311pPiFgFjctlEhRt8IHrDhEtFK/rMyHkgTfsvx
-	 kOtshckCOB6QS/EvRHLbvthnry83ZObbs9ZyqExUJky4WxOi/YV+qy6pQwgDUaf1vjzif
-	 n0INN1pi0MVHBQcPblUGejRRxlkfzmFKM3kpcrHu7V2H/DaioXmqNQ3jf3clHd+oj0O9f
-	 zrJ2ZaqQd5wAjZ9DoeyTpzPjjjIzF1nBKJdtYxuMjVGvBmW3YeDjap8lWAUPvi08hgMWY
-	 AcjMGSGuKdSvsXp4hMJfoCF5Gt/Ea/obSmugsW0+qKqCEslm1yzKK9Di8QED56BwMYg==
+	t=1796465080;
+	b=w6qQVFQiZ8aDqE7wcqunyZwd4S8xXn7u7zDCHCZpQMH0/Puy7/4RBejew6Sfm/+VcY3j
+	 Hfe190qppU5gWMywolF43w/tAjcyrm/3CuJp9nAmAZxvreCppWqvkpCNeNbwdid0QeR0x
+	 +PUdaXkgM7DhFj61QvEjldZTZLM+tq69d6y2LEGgvB0CW7E+DjSlKb2SwDTZuhOBqxMZB
+	 2ZzSYT5wYC2S5xRmkJqIGA/SNH6YYBuapasJIXeS5v4GmgQ5Wlcu7QhKguBHJkq7/K9T5
+	 X5KqpdZoVUcIjCswj3QJn0eNyAtkD+VJR2kdIG+YXbhS0ckGd0xcW/lXz/2BNv0lLrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464899;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=PQt2zn0UVBT1y5RbrZKvaT8sT4reJAohOOGmSdiFOqo=;
-	b=X2AJuOAeK7xDhYrvs1b+zV6k3znSnoieRh2/6kYLOBPwuIZbqOoOTxe1T0P8aiXbe4cX
-	 OXOJIY1/ViZJqh/XvB21KW3U76yxDiDIzUPX6SCHtM09Lpk1VNh3idAh1ygqCBlDfjPqj
-	 pa4w42Vn/MOKp59ves4D8uRmGgr0FYUeAjbSU0WQOVIRtb4Uz6DbmaFGr8pdwnel8Ewjf
-	 UeRTWsXfz7rUdwiHN33rJO5IHvLg3wj1+M1oCJfOg6BzOmLMTvIZG8XuQfmDILm5MWhRP
-	 +ZMBXjIudIbGw0rV2QW2NkkZPrOIb110osXdm9MVHsea0Utla9KMflOdqGsDIP4CcmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796465080;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=hYW6jWXKexxQWATAY92JKCIVWH3c5BUigBd2WnFm8EE=;
+	b=HI1EdXDhFEt+RblkNEinI7rbQsz7oZNNsEj1l3v9rThCsJY0YdFQ25hbG5cb3/izw+PD
+	 nM3kGVDbs5ie9InUxnwwrRneUPkwaevPbRyqGckQFn2amd2gC5HnQZlv601oYU5e8uvbL
+	 DE6lGtOYothoma1pYy/XXL7aWHse2ZqjjayhFBLXiyJ/2eg6JfVXTSJL1DUMV6WJsSOq9
+	 XHQQLFbKG9v5wnf1nEewgn0QwvIjZw8hHSp5c3FeBsc7AXl1X7SieShsBroL6/CrN24bx
+	 vGdLn973zfqNgDpbEwP40AgM+S6riPGU4MIIKnD3kPJ6g/OZkx5gq3Ps9cq1FiAFC/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F932606A322;
-	Sat,  5 Dec 2026 10:01:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F932606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8CxyLX24BNrq_slAA--.316S3;
-	Sat, 05 Dec 2026 18:01:27 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxxMzy4BNr2cI5AA--.20829S2;
-	Sat, 05 Dec 2026 18:01:23 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: loongarch@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RFC] LoongArch: Enable HAVE_EFFICIENT_UNALIGNED_ACCESS by default
-Date: Sat,  5 Dec 2026 18:01:21 +0800
-Message-ID: <20261205100121.3605-1-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SROodKoZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F06A3606A336;
+	Sat,  5 Dec 2026 10:04:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SROodKoZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 911291F00936;
+	Sat,  5 Dec 2026 10:04:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796465079;
+	bh=hYW6jWXKexxQWATAY92JKCIVWH3c5BUigBd2WnFm8EE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=SROodKoZSK1Fzhh1NgmCZydSV5YRzG5bHf282yE+mBhjhq8SK6yGPz2hN9LlX+WOb
+	 VOM80LmEQrHiOhFwRwJ6cG+MZJaI65aezBnoW8ONgN2uJl8eQ+ZJNTuh1PZtT7GT/5
+	 wH1R/ksmAAkz16pzbQs+GZimyDTHlSUoMlnsJqQH6uQDDsodlxMbLmw9xmKnb01/Su
+	 MnJVHuFbqitl/EndvjaWu0aWNZu5DKuZubnbL1VQ8fRfVFS72PG6OcaMcfBZ+n3t0w
+	 D8RjElJGzcyDq9mo1U6cMi8hOCSRErq3BIZrTP5fI+8ST5XOs4mic/IiUNs2+SMWAY
+	 Spm1lfF7AVQjQ==
+Subject: Re: [PATCH net-next v2 2/2] cxgb4: use scnprintf() for fw_version
+From: netdev-bot+sashiko@kernel.org
+To: chenaibing@cmss.chinamobile.com
+Cc: willemdebruijn.kernel@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Sat, 05 Dec 2026 10:04:39 +0000
+Message-ID: <179646507917.3146.6681406898437849168@kernel.org>
+In-Reply-To: <20261204094816.116-2-chenaibing@cmss.chinamobile.com>
+References: <20261204094816.116-2-chenaibing@cmss.chinamobile.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,163 +61,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxxMzy4BNr2cI5AA--.20829S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW3GF4rGry8tF13Aw45Jw47Awc_yoW7KFyfpa
-	1jkrWDKFWFgr18ZayDt3yxWFW5X393K343WF4UtryUurn8Z347ZrZ2qFnrXFyDWws3W340
-	qr93tw1293Z5JacCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUk0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4j6r4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc
-	02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAF
-	wI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxAIw28IcxkI7V
-	AKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCj
-	r7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6x
-	IIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAI
-	w20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x
-	0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU7XTmDUUUU
 
-Currently, CONFIG_ARCH_STRICT_ALIGN is enabled by default in Kconfig
-to prevent unaligned memory accesses on certain LoongArch processors
-without hardware support (such as Loongson-2K0300/2K0500/2K1000).
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-However, all Loongson-3 series processors and some newer Loongson-2K
-processors (Loongson-2K2000/2K3000) natively support unaligned access
-in hardware. Thus, keeping -mstrict-align enabled by default degrades
-performance and increases code size on mainstream hardware.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2 (1)
 
-Moreover, when ARCH_STRICT_ALIGN is disabled, unaligned.o is not built
-and software emulation is compiled out. As a result, a single generic
-kernel image built without ARCH_STRICT_ALIGN cannot run on processors
-without hardware unaligned access support.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Enable HAVE_EFFICIENT_UNALIGNED_ACCESS by default through disabling
-CONFIG_ARCH_STRICT_ALIGN by default so that modern LoongArch systems
-can fully benefit from hardware unaligned access, allowing subsystems
-such as networking, bpf, and cryptography to perform direct word-size
-unaligned loads/stores instead of falling back to slow byte-by-byte
-accesses or extra alignment padding.
+- [Medium] The patch leaves the same construct unfixed in the sibling
+  cxgb4vf driver.
+- [Low] The commit message misdescribes what the change does.
+- [Low] The continuation lines of the call are left inconsistently
+  aligned.
 
-To preserve compatibility so that a single generic kernel image can
-still run on certain processors without hardware UAL support, keep
-software unaligned access emulation always available as a fallback
-(while hot paths like memcpy/memset/copy_user already dynamically
-switch via ALTERNATIVE based on CPU_FEATURE_UAL).
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but get_drvinfo()
+  in drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c can still format…
 
-For more info, please refer to:
+--
 
-  commit 61a6fccc0bd2 ("LoongArch: Add unaligned access support")
-  commit 41596803302d ("LoongArch: Make -mstrict-align configurable")
-  commit f5003098e2f3 ("LoongArch: Update help info of ARCH_STRICT_ALIGN")
+cxgb4: use scnprintf() for fw_version
 
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
----
-Based on the following fix patch:
-LoongArch: Call fixup_exception() for unaligned accesses
-https://lore.kernel.org/loongarch/20261203012908.27076-1-yangtiezhu@loongson.cn/
+This commit changes get_drvinfo() in cxgb4 to format info->fw_version with
+scnprintf() instead of snprintf(). The goal is to silence a
+-Wformat-truncation error that the kernel test robot reported for W=1
+builds with CONFIG_WERROR.
 
-Only tested on Loongson-3A5000/3A6000/3C6000 with hardware UAL support.
-Not tested on the processors without hardware UAL support, any feedback
-from testers with such hardware is welcome.
+Link: https://lore.kernel.org/oe-kbuild-all/202604141419.a4vuNBN7-lkp@intel.com/
 
-With loongson64_defconfig, disabling CONFIG_ARCH_STRICT_ALIGN reduces
-the text size by 596,688 bytes (~583 KB, -2.35%) and total size by
-613,683 bytes (~599 KB, -1.16%):
+> Use scnprintf(), which returns the number of bytes written, so the string
+> is bounded by the field and the intent is visible at the call site.
 
-$ size -G vmlinux.before vmlinux.after
-      text       data        bss      total filename
-  25387840   25547957    1789236   52725033 vmlinux.before
-  24791152   25540178    1780020   52111350 vmlinux.after
+[Severity: Low]
+Is this description accurate? snprintf() already limited the string to
+size - 1 bytes plus a NUL. scnprintf() writes exactly the same bytes and
+differs only in its return value, which get_drvinfo() discards.
 
- arch/loongarch/Kconfig         | 14 +++++++++-----
- arch/loongarch/kernel/Makefile |  4 +---
- arch/loongarch/kernel/traps.c  |  8 --------
- 3 files changed, 10 insertions(+), 16 deletions(-)
+The warning seems to go away only because GCC's format-truncation analysis
+covers the snprintf()/vsnprintf() built-ins. scnprintf() is a plain kernel
+function declared with __printf(3, 4) in include/linux/sprintf.h, so GCC
+doesn't check it.
 
-diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
-index b5ed4881d3c0..d2b1ef33ae71 100644
---- a/arch/loongarch/Kconfig
-+++ b/arch/loongarch/Kconfig
-@@ -604,7 +604,7 @@ config ARCH_WRITECOMBINE
- 
- config ARCH_STRICT_ALIGN
- 	bool "Enable -mstrict-align to prevent unaligned accesses" if EXPERT
--	default y
-+	default n
- 	help
- 	  Not all LoongArch cores support h/w unaligned access, we can use
- 	  -mstrict-align build parameter to prevent unaligned accesses.
-@@ -619,10 +619,14 @@ config ARCH_STRICT_ALIGN
- 	  If you want to make sure whether to support unaligned memory access
- 	  on your hardware, please read the bit 20 (UAL) of CPUCFG1 register.
- 
--	  This option is enabled by default to make the kernel be able to run
--	  on all LoongArch systems. But you can disable it manually if you want
--	  to run kernel only on systems with h/w unaligned access support in
--	  order to optimise for performance.
-+	  This option is disabled by default to optimise for performance on
-+	  systems with h/w unaligned access support, while software unaligned
-+	  access emulation is always built in so the kernel can still run on
-+	  systems without h/w unaligned access support.
-+
-+	  You can enable it manually if you want to optimise for performance
-+	  on systems without h/w unaligned access support to avoid the extra
-+	  overhead of unaligned exception emulation.
- 
- config CPU_HAS_AMO
- 	bool
-diff --git a/arch/loongarch/kernel/Makefile b/arch/loongarch/kernel/Makefile
-index 6260c15adaba..fb5a9d023893 100644
---- a/arch/loongarch/kernel/Makefile
-+++ b/arch/loongarch/kernel/Makefile
-@@ -10,7 +10,7 @@ always-$(KBUILD_BUILTIN)	:= vmlinux.lds
- obj-y		+= head.o cpu-probe.o cacheinfo.o env.o setup.o entry.o genex.o \
- 		   traps.o irq.o idle.o process.o dma.o mem.o reset.o switch.o \
- 		   elf.o syscall.o signal.o time.o topology.o inst.o ptrace.o vdso.o \
--		   alternative.o kdebugfs.o unwind.o
-+		   alternative.o kdebugfs.o unaligned.o unwind.o
- 
- obj-$(CONFIG_ACPI)		+= acpi.o
- obj-$(CONFIG_EFI) 		+= efi.o
-@@ -19,8 +19,6 @@ obj-$(CONFIG_CPU_HAS_FPU)	+= fpu.o kfpu.o
- 
- obj-$(CONFIG_CPU_HAS_LBT)	+= lbt.o
- 
--obj-$(CONFIG_ARCH_STRICT_ALIGN)	+= unaligned.o
--
- CFLAGS_module.o		+= $(call cc-disable-warning, override-init)
- CFLAGS_syscall.o	+= $(call cc-disable-warning, override-init)
- CFLAGS_traps.o		+= $(call cc-disable-warning, override-init)
-diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
-index 906ef7a57343..8c91318272b8 100644
---- a/arch/loongarch/kernel/traps.c
-+++ b/arch/loongarch/kernel/traps.c
-@@ -562,13 +562,6 @@ int no_unaligned_warning __read_mostly = 1;	/* Only 1 warning by default */
- asmlinkage void noinstr do_ale(struct pt_regs *regs)
- {
- 	irqentry_state_t state = irqentry_enter(regs);
--
--#ifndef CONFIG_ARCH_STRICT_ALIGN
--	if (!fixup_exception(regs)) {
--		die_if_kernel("Kernel ale access", regs);
--		force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
--	}
--#else
- 	bool pie = regs_irqs_disabled(regs);
- 	unsigned int *pc;
- 
-@@ -603,7 +596,6 @@ asmlinkage void noinstr do_ale(struct pt_regs *regs)
- out:
- 	if (!pie)
- 		local_irq_disable();
--#endif
- 	irqentry_exit(regs, state);
- }
- 
+The diagnostic was a true positive, since 35 characters can exceed the 31
+usable bytes. Could the changelog say that the warning is being
+suppressed, and that the ", TP ..." suffix can still be truncated?
+
+> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+> index c72c0bcd45c80..7c88bc8102d7d 100644
+> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+> @@ -205,8 +205,8 @@ static void get_drvinfo(struct net_device *dev, struct ethtool_drvinfo *info)
+>  	info->regdump_len = get_regs_len(dev);
+>  
+>  	if (adapter->params.fw_vers)
+> -		snprintf(info->fw_version, sizeof(info->fw_version),
+> -			 "%u.%u.%u.%u, TP %u.%u.%u.%u",
+> +		scnprintf(info->fw_version, sizeof(info->fw_version),
+> +			  "%u.%u.%u.%u, TP %u.%u.%u.%u",
+
+[Severity: Medium]
+Does the same build failure still happen in the sibling cxgb4vf driver?
+cxgb4vf_get_drvinfo() in drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c
+still has the same construct:
+
+	snprintf(drvinfo->fw_version, sizeof(drvinfo->fw_version),
+		 "%u.%u.%u.%u, TP %u.%u.%u.%u",
+		 FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.fwrev),
+		 FW_HDR_FW_VER_MINOR_G(adapter->params.dev.fwrev),
+		 FW_HDR_FW_VER_MICRO_G(adapter->params.dev.fwrev),
+		 ...
+
+It uses the same FW_HDR_FW_VER_*_G() accessors from cxgb4/t4fw_api.h,
+whose masks are all 0xff. It also writes into the same 32-byte fw_version
+field, so GCC should compute the same 35-character worst case.
+
+scripts/Makefile.warn adds -Wno-format-truncation only outside of W=1. A
+W=1 build with CONFIG_WERROR (or W=e) and CONFIG_CHELSIO_T4VF enabled, such
+as allmodconfig, would therefore still fail.
+
+The commit message describes this build failure as resolved. Should
+cxgb4vf be handled in the same patch?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but get_drvinfo() can still
+format more characters than info->fw_version can hold. The field is
+ETHTOOL_FWVERS_LEN (32) bytes. With eight 0xff-masked fields, the worst
+case is 24 digits + 6 dots + ", TP " = 35 characters.
+
+In that case, the TP revision reported by ethtool -i is silently cut, for
+example "200.100.200.100, TP 200.100.20". The switch to scnprintf() doesn't
+change where the truncation happens. It only removes the warning that
+pointed to it.
+
+>  			 FW_HDR_FW_VER_MAJOR_G(adapter->params.fw_vers),
+>  			 FW_HDR_FW_VER_MINOR_G(adapter->params.fw_vers),
+>  			 FW_HDR_FW_VER_MICRO_G(adapter->params.fw_vers),
+
+[Severity: Low]
+This isn't a bug, but only the format string line was re-indented to
+match the new scnprintf( parenthesis. The eight FW_HDR_FW_VER_*_G()
+argument lines keep the old alignment that matched snprintf(, so one call
+now has mixed continuation indentation. Could these lines be re-aligned
+too?
+
 -- 
-2.42.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204094816.116-1-chenaibing%40cmss.chinamobile.com
