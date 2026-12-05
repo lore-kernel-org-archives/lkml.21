@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796506083;
-	b=hfMVXqDugdjeKA/ThKqPRFRQLP1Hc8sf9fEIiVBHtpqjcQAWCem6OIu30R/+cpoYQUoH
-	 bYCt32LqenEV+3rQTTkUxVIefIdKE3PCZYfnzo1hIgTMppVcXoFFmEKkdJxu7e45Nd7Js
-	 lqXuUYPRH9YlW1HdISzM1VmngBHWSpJHfVwGjYIue/f2LYvUxSR0Ipt3bS5cTV/f0Ao90
-	 aENTPYqQv4N53WwfbftIrK12bEN06+1+30mLIvNkKp7V4bM72vHcLpSxgm3Tug9eYlkG+
-	 UkYlsOj2drfMlZePfH+hLW2TyUDCMKnkd+uPgIJVUY4TE4v9knn88s2VARSZmoaFyVw==
+	t=1796506081;
+	b=lKS0serDQXC14dVuXfSajLHsH/NrHpNw5JsAoizswPviUNrMtfV2pw7riUhH8wdIqf4H
+	 RnU2lTCcmiomrpCkjab22o3HN0eyenInTrkA/E2reDkWR2mGKvi4fD7VJ77H0cyniRtQA
+	 ie4Xu+i8H6kI10nex4pKSlRGV+BeW/6ouCeqvNK/olZUjOs/4UaSpEw0e1IM8w0aivZoV
+	 xKOIUfI8q/BwDY0duo+z+elGFFvoJ82Ii34YWnMgbSkIxlGoH2eG3Ru9GwuS0kV2Ny3WO
+	 yNermmXShfzXSZcOyuNgW2Qn7OrvdEfggbbIXoRVON7+w7e9WQs3o+2B2QRDnJduY5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796506083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796506081;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pJp7U71iUldKU5NelZcyaNxlMfpm0XzUqyHrVwyqmmo=;
-	b=5pElRiZi48bezMZX1OxqH+Sp0YKdfjsUMbXa0r5560DjsiIpiStge0gldOQsI3wi6P0z
-	 AwPD1lr9GP0oaKz+Nsx5OwRpRI2o184fnWw4HN2JmRuIHisodmaHQ9WrvxDOOcOAxaSZ4
-	 22D15sXr9xUtCvSqOVRnkX05FzIZPgHJsUjlB2yNyHSzmR2wOBCaW3rlMa69VaMH1gVH8
-	 /Ve4yQrbqf1kaN0lhCo/AA12Bsf6mR/4gI/+jol4CvJnRa7fMkl5eCr44+OqVs4KtthDG
-	 DgqJsoOzTtw7xpFMu2v9yHdOSV0J8Vqwjep70Fi06340P5zJ6fQ4zDC+NSladnH5OVw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cBDbnC/A7ZcqK8PLQEByUMGZEBw23hkioWaHrsph8vo=;
+	b=39fIsRx88Ctn22S7fsz4V4ShyBxq4RCG6tusGWnx1cXEiryy/KRHFULKnP7C/oAHrpBo
+	 52Yucsu0Z6kM8oOF9qxNniYCGeMR9tnIsVTIuNT47kNIyoryROpKV/C9qP97D1RdXJQvh
+	 niIaRdNHN4H1OmFaMmjOnrdeJ8H+H0wGoCmGGRtWLNcVZCnQnOvf4g5edl0/uGgkR2i8G
+	 XKr4WAiHn9G7Vi51QXCww1MvuZ3qwK/p2DnxexC5QGpHGtnl8GfVThmPeaRxw8Qjxz6jB
+	 nm/sYRL+vvh6Dj17byeQRhcGfecutx9L8vq3IyxSl7Jghr9h+4muRsrKemsjpWo+pXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJryYBBD;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=efZx7MUt;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A634D606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 21:28:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A634D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91BC606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 21:28:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91BC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJryYBBD
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-498f5fa5103so1326388f8f.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 13:28:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=efZx7MUt
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so23342965e9.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 13:28:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796506081; x=1797110881; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pJp7U71iUldKU5NelZcyaNxlMfpm0XzUqyHrVwyqmmo=;
-        b=AJryYBBD9lZOLHCNsLwDfEl/5wVuM4B63oJ0ztk3cZgv+dq1t/FEpW+UxFx7wR8PXG
-         N4wXlv6HO7MxZfYmKd/Cihk1DyjAm2ODtucrNLGSdGefnTwBew1E5gIs0jgPJRHK9M0H
-         uOVaQ1ctF8TFaTcP7CRjQn0lo2Pc4KbIJYTU5n7YXIZbNoQ3M0W2TfarlggkrmCY9WuQ
-         ubdAfodOSO3nm2ktuvquwG+nHlafLqHjysA+OrNjAufYGjt4EadmvrzOd8pD8g+Phu+r
-         YW+xxPJjs/HJ929neLEjQHVhTCkw+M8vpbA5yH8j+VY8x8OVyDzJUZV3PWeLQtT7Z80e
-         hElw==
+        d=gmail.com; s=20260707; t=1796506079; x=1797110879; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cBDbnC/A7ZcqK8PLQEByUMGZEBw23hkioWaHrsph8vo=;
+        b=efZx7MUtuWUQMjKTmspmdL+MdXK5XCllK4x8IUl+aqNO8DvBJyj8quJmVSxVYdgxI+
+         MxuCXrjUy9N4fDhG7xt/vOGRitDNwJF8ChUtooMGnzmQb2o1uGzPaf2qD5QkGJb+H7d0
+         pu5VFpH/bSjoAtKxppllVlwkZM5dTExt2T0yBGcpfdyQfrJGUJbnQqpu7DfWz5z2dy8/
+         sjX9MbIwajf97su1cDy431yGZ5kzBgYlEYoz2FEuoLLRqKULDHf9aDPptVI2PcGCoetr
+         uemt3s8H0QC1Yu4NkxjVKQqCEgGCRLT52i+jD/ECs0UUCE3v9MCyMjidtukP3noZxB5v
+         U79A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796506081; x=1797110881;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pJp7U71iUldKU5NelZcyaNxlMfpm0XzUqyHrVwyqmmo=;
-        b=NmEltFSqBZS7AXxY8lTZattT0sY77qk65eeJtXerb5jsAF4LFfLARdSSy74LkhEjDw
-         twxmE/U6CZOI4tknjno3m8H3DxOjedLeHvawEXDlDiejRbKAgE19oy0pPS1NP0qjr5vL
-         90HOWjjkYDfD6OxR4lzX/P8QziUMK7EJwGQa0rMa/P/+32W2mz9qCoSo/Eiw5fJOX1k4
-         z3Y10WTIhZLRQHNNlPTrX3UJIKmC2MmEC5DK+t6Czucb0Av6JX26SrFnDgL9oZ1eeoN9
-         gV+sX76aKgZJMZovHvrsxf5JCFHUyupbtOUSUdbXkOwOyvVuCTjNkvLK3Ff0INv0iH4Z
-         euQw==
-X-Forwarded-Encrypted: i=1; AL+hErEcWLhNi0F59Bybj2/yYZKxDqcwjStWLRxw4JO2NdXKx4JDrpgcPGiQA6G7Bx6EQzlO4rYtBZCHjFLqkYE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xgf2IIzYecL4iZ2ocdjpUUIJoZsPAg/AOhc8u1W8XCwV8CFCK
-	/zGq+bZjQZ5uqgyVTta3m+n1aTdi3ZG8TMnz+PY7CTR8t9vvcjQk9mVT
-X-Gm-Gg: AZFdTZcqHCxncZJJx1vzSeBXGO12JWJ9M1U2OPfeXOcKTanbcrxyfGP7RGoLPTYiB2N
-	HHFauRa/DeRDxihQ+AHPdQVNku15Ja63j7zU0Z79E9ri2XkSGAFIl7SyiMDMhOcbx+Ckz/hT6Y8
-	h6qzrSuuCPRSpfyzCBQHU1P6Cdf3RKWhfxxnomi+0aGhAQN4paYl0aAZ4y6Q3x/wHBV2sJFkDxm
-	op+omIQnDPHDd1epAHImKbFFRI2OOPfvvbl5UGKvr/OmBSGPWkgAC6Y4E2r3Gqu4jTl228OWGYI
-	g3PnCHcbxHHMsSJg9l2PgJxkyvHaGesJWLZVFfYtJIfC07FDRY8D4agl+hrqc60Pr8uLSC5GrG+
-	DYWjssQdSv4j3L6LbDJNYCe/pS4yLfw+VUrqdEQibk3x83VaZDQpQwkTbnyDMEc7cLC0o6NkD0Y
-	Ziwma7+oqTO5gb9rytwa3gV83Fou6ZF/XNZotR8aCQp+JgE8uGZo9nEvTwZdAmX2loRBZbZYYAi
-	iB6RRqy0KXHIE7i8eXcGxDUAkL9NrXyqdMdPoZxOIFklNPO+3CBa8HDhYDcgwKNu8DTFH3PbkSv
-	4fY7Qv7hpdsF6bdKqiZnmwng7g8g8B0rUQuNRghJRClwJoij+r4pJdGnKh4eEQqXcBS2R22kcn5
-	t81ZDvvdU2CixVA==
-X-Received: by 2002:a05:600c:6287:b0:4bb:ac7a:23f7 with SMTP id 5b1f17b1804b1-4bbeb8f8a20mr114998235e9.26.1796506080760;
-        Sat, 05 Dec 2026 13:28:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796506079; x=1797110879;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cBDbnC/A7ZcqK8PLQEByUMGZEBw23hkioWaHrsph8vo=;
+        b=qxdBqd7nuim+5PCfcs+XaU8MnPt4SoRTWjRE5W0WG3L3bBjuYIBIz1zW7XN9rWd/0h
+         Shw4+3r52RTS3UWDrZuOs7Rzb6qUrPDjYyCDua8A76XXueaJolZBfCN9jL9h/sJg2VkI
+         ajRgu81jvEU4dYmD8VVpb0+9nYdDeLAfJDphRheCA16/kbcMZkGWEvVr2eXVrnXZRzU0
+         xSi4JIUsls1jKPumEM4X/Q+UidtPAp8jUgaTRs4zEnAfSpUrXUUXbwD+FmB3DE6Q1RJp
+         hGd4SmPC8VSbYiNjUnquDUJHfvlUBg4xOerp16AX/d7piofpVCWU1HVL34x71uME5oZg
+         CgTg==
+X-Forwarded-Encrypted: i=1; AL+hErER6eAbqIZqKpm+KLYxK79MUe/f3IUjUP7Sdx759WleIMnl7INJb3b07pRMTca1VnM3maKSCkrbeGOl2lY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/P2kbzVn9AG2yonjM51FImmeTso0GgqeRhnjKswGOXA3KcKBZp
+	L9G9xqVbYNd2HmFCYOeme39QQ1xlQbM+3kfkNo8Z8RzRQJkOwydxu4ngeIqf+A==
+X-Gm-Gg: AZFdTZeH2q6DbqeCmL8qS/TAv2WfNLKD8Lt4ZY5vtn5CF4/RVLFQFTt6XB6Gfai1GTx
+	1vqaaewEWQ33VONn6UIY6XKPzjflENjS7WGSGJ7DTRfbPEKhr5JZkhjqK2MGUsr3+QyJhYLEFnr
+	7FgeiSCc2r6EdO8JYJKAMyFguKTIjjuJxNm4xu3FQLL5aPBmoeohuWopjSgu6csNgdofn/By8Bw
+	VPBgB8eF6/tMA/4CpjX5h9p2xaWYsLkxIBECpmOUZUWmMOs8g7cjJQeFefGHNd+u/Cl4KoeON5H
+	J2UFMsRmtBlRJqlCTJXwZFXBYzCQHnaFaAXiAAcFK5czvkvUasHbufRLxn3Veoxa/GhCtNjmNW1
+	yIotQgI/4KqtPiGMf9/21JgAnNtpaTWJvqTXj/DVMXM92cEoYUcEDdiQuhsCOfTYv+6EiZMerN6
+	GzkiCNPWTAwceVLyVehkkRuPwKLbpZ7AmnSc0iHBmz2PD3w6LtYvggNhCAncu/RPYgaq7rJJOfr
+	p9XTXAMkhydJ2qI1h/rJkdTFkEl+QJcb3nJdDltS4DKlRN6VFU0bxP0sEBq/WcjMq5GHpVFHKUZ
+	wIVwR8G1drYeYrrg1el7meV4JyFY9bNhFeeudvQdKFag6PaiawL6IOkMqZnogC4X7bnqYN+kQmc
+	YFW+IZs+pIo0t4to=
+X-Received: by 2002:a05:600c:1f8c:b0:4a1:88df:8a2a with SMTP id 5b1f17b1804b1-4bbeb8ae8cemr139770125e9.13.1796506079049;
+        Sat, 05 Dec 2026 13:27:59 -0800 (PST)
 Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2d6aa8sm127255985e9.15.2026.12.05.13.27.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2d6aa8sm127255985e9.15.2026.12.05.13.27.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 13:28:00 -0800 (PST)
+        Sat, 05 Dec 2026 13:27:58 -0800 (PST)
 From: David Carlier <devnexen@gmail.com>
 To: linux-media@vger.kernel.org
 Cc: Daniel Scally <dan.scally@ideasonboard.com>,
 	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] media: mali-c55: Never match an unset media bus code
-Date: Sat,  5 Dec 2026 21:27:56 +0000
-Message-ID: <20261205212756.16953-2-devnexen@gmail.com>
+Subject: [PATCH 1/2] media: mali-c55: Fix the resizer source code for RGB bypass
+Date: Sat,  5 Dec 2026 21:27:55 +0000
+Message-ID: <20261205212756.16953-1-devnexen@gmail.com>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261205212756.16953-1-devnexen@gmail.com>
-References: <20261205212756.16953-1-devnexen@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,30 +99,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Formats with a single media bus code leave the second mbus_codes[] slot
-at zero, so a code of 0 matches all of them. Nothing sets a zero code
-anymore, but link validation should not accept one. Reject it up front.
+On the bypass route, the resizer derives its source pad code from the
+shifted_code of the ISP format table. That field is zero for
+MEDIA_BUS_FMT_RGB202020_1X60, so the capture device fails link
+validation with -EPIPE and the documented RGB bypass cannot stream.
 
+RGB data is not downshifted, so report the same code on the source pad.
+
+The issue was found by code inspection with an LLM, build tested only.
+
+Fixes: d5f281f3dd29 ("media: mali-c55: Add Mali-C55 ISP driver")
+Cc: stable@vger.kernel.org
 Signed-off-by: David Carlier <devnexen@gmail.com>
 ---
- drivers/media/platform/arm/mali-c55/mali-c55-capture.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/media/platform/arm/mali-c55/mali-c55-isp.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-capture.c b/drivers/media/platform/arm/mali-c55/mali-c55-capture.c
-index d6f155dd5255..0bb85f6bda3e 100644
---- a/drivers/media/platform/arm/mali-c55/mali-c55-capture.c
-+++ b/drivers/media/platform/arm/mali-c55/mali-c55-capture.c
-@@ -233,6 +233,10 @@ mali_c55_mbus_code_can_produce_fmt(const struct mali_c55_format_info *fmt,
- {
- 	unsigned int i;
- 
-+	/* Unused mbus_codes[] slots are zero, never match them. */
-+	if (!code)
-+		return false;
-+
- 	for (i = 0; i < ARRAY_SIZE(fmt->mbus_codes); i++) {
- 		if (fmt->mbus_codes[i] == code)
- 			return true;
+diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-isp.c b/drivers/media/platform/arm/mali-c55/mali-c55-isp.c
+index 8e5175581cfc..da79d9c85f29 100644
+--- a/drivers/media/platform/arm/mali-c55/mali-c55-isp.c
++++ b/drivers/media/platform/arm/mali-c55/mali-c55-isp.c
+@@ -51,7 +51,8 @@ static const struct mali_c55_isp_format_info mali_c55_isp_fmts[] = {
+ 	},
+ 	{
+ 		.code = MEDIA_BUS_FMT_RGB202020_1X60,
+-		.shifted_code = 0, /* Not relevant for this format */
++		/* RGB data is not downshifted on the bypass path */
++		.shifted_code = MEDIA_BUS_FMT_RGB202020_1X60,
+ 		.order = 0, /* Not relevant for this format */
+ 		.bypass = true,
+ 	}
 -- 
 2.55.0
 
