@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796486511;
-	b=0HdBlxZ251PjvoYaj4eE2q9DsHsNw2A9q7aguL8q0Jlo+lo9TmbAZ1Pdvp8K8LubtGMA
-	 C3FqSrEvBzoT9Ew0IXfFM2RW8Ze1J6E1HRKPNAD+kxLAAGuhX7ns+Zi+3O6KM9lAQsg/8
-	 ar6+ylmEom2OZFJOknYt1+j4rr7Pa4OL0BnhPdF1i1Gcc8lct89tNR8Gz/1LO7cmhUC3a
-	 dAIZmvALZerAifUWhVTme4AcQ8XZQL7JzZNVibqCfxKp2mE8/pKnLOoLnnZQ6OYHJjiQp
-	 4tVvLZEhX7fiizy/CYEmKKJPWgvXM9UwyNSR3FRPZym0X4npFut4fFTCI2LC0l8h1Yw==
+	t=1796486512;
+	b=aR7Z+dsefSbD8oI+dg8IYiTuMgppNFXNNMtGFJaakO/TcUjO1Xo97tKWpbqlG6DJF/lz
+	 eGEzOn87c/kT0hftpaQZm7zPxmRrixdr2HHoapcXJyoQOkeOVzwxOBF+ZAlQPYi5uh+68
+	 CtO+YxbaRMPjosLOXMqMSbzZm3D9mp3d+YHti7fi+bYkD7oc4tP9eZN4eXzfiHsQHm1D1
+	 y4jvUUkusIDNMBGbWmsfvFlufixHAh03yXVVgDmbMKVhMBIYUSDM06MyrFIjV4bP3J9lz
+	 gyeGxQofbgi/YoCVvjbV1nt156seDGV4qPsDnkZxs7vP3lmMUUJPjUDyNceTP7uRFbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796486511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796486512;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=CF4enEHAnkJKIBUxufaYC1nmjPVW+geokbSpm9LUiiw=;
-	b=bhQ3F4M5H1wa/SDAEzKfPqDjLjZe0zjtxtwYIuzYbAfLK9KZDyWeglALe5EltxQlSL+S
-	 vex3VtEMxlqoVfp7QDybLCsYpfs5kdZVNgRWtf3aKHOljFUk65V5FiUOD9EGeIxew2Pq2
-	 MmN4q3bd2kmm6jFVhzYwMiGIafSPeTckmqDIaKrspz4iMutgSf7Os/FDVa51J4bImwwyt
-	 R7MkNDTSAMU+XEkSRX9zUfydGmXeqZ5Gflp1aIpIVh3Hun9xZ1ObKy3QXbySoG65tMpGJ
-	 kBhpi9f5P3Qlz9vExX76Sy2rmz9vhi5Crb6r488OG1m/vN18CUMWSwRrclLdIwJXM8w==
+	bh=efGqqkN0292SUUXtQ9m4h/ApWh/Ve2e0UbEPqg2EV6M=;
+	b=1nQfuR0YtF19qQfDBXyPEG2aLT3EzVBY1SjVnqT6G5T10OSpLKIgVL/FljWMmpB0z8or
+	 NWfsQJxJtuHQVazIy6qpubt5xjeNYV1x5AdgmlGvG8zmuTnY0tJ5awNRfaoLi4usGyRFy
+	 I4oS2wZnpWm8bgrB6x8FAQXEPyo6E3yUVtjwf7o8FQ03nl25dS+A0snXXm24XQXuZ7VUd
+	 D1gd9LUnbmPlgt7+h7bP0ycjT2BE/d2FrKZ0r1smpw0LUqXW+xJZJaLx2zYOQFiZ82fAx
+	 CWSkeTobqEaaKgDx/uLRt2SE4nnWnhQmnqXxbvbZeYVgqu7Wubh/Bi9p+Bpln88nejA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SjC5luzH;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0vIh6Zs;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D01CC606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D01CC606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86B9606A336
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:01:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E86B9606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SjC5luzH
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1225682f8f.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 08:01:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0vIh6Zs
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4b467581b98so15247475e9.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 08:01:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796486509; x=1797091309; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CF4enEHAnkJKIBUxufaYC1nmjPVW+geokbSpm9LUiiw=;
-        b=SjC5luzHFeLUdx04nozwh3sPleIsMCst1/UOhTtSsAtuuEo2rc9UATXGpD7nxrmVzN
-         MAtIssP6w6TivsIAlLZDIXpaoLEnxktP9/KVkRWk/5pwvn2OhsW65pcoV4P368oUZklL
-         4EmdHr3NkqqRKG6gegVkYk0tI+UqCCJSQB+TXBgF4CE/M4nYLH/9y2REgl1PeL556Zj1
-         1mYPQVatHIVM55CVqRdyT/Tw03QbFyFk9lup9eOaoSIDV7zPG92W6OmJH3UKDo+tniLj
-         8Gn1s6Z6J2Zik2q5m9HjsRXh5AX808NqONowYypqNveJAZ918Drl+iZ8gDBQlT1CzrMx
-         +eXg==
+        d=gmail.com; s=20260707; t=1796486510; x=1797091310; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=efGqqkN0292SUUXtQ9m4h/ApWh/Ve2e0UbEPqg2EV6M=;
+        b=h0vIh6ZstwOEg1uCc3ZGA1yxO/aFBx+sd3zoAFunpPi453v1Wi5ucA2dizpgWckHYV
+         72ZXDrH2iPDYWHc9520pdL/WOI0IBzssk4hzghCQmSZF0SygkXZvejjnr2zprNaJaQit
+         C4v4zePlModDBM4+uy1e/1VqAIQP3Ozr6Jmmo/JjAgLImrDdjm4ZJDTIN9hoB0xkq0WS
+         swGz0zVM8/n7QL6EJgb/YAYITyLkUHdK6am58DEuABA/FaGtqkMj6jtGrEgVVCETOzA/
+         ElBckgZW9UU9bxNIiQsGa12yjTXvuqoDsrXYrHiGYNZgqqVfIsHImWhVFTMnF8OO3YcO
+         z33Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796486509; x=1797091309;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CF4enEHAnkJKIBUxufaYC1nmjPVW+geokbSpm9LUiiw=;
-        b=yEC12eBFYxle1DXq3KdFsjRl+6fIOOtrz0/EVKJnMOdTd8uBsY8CgnANFZX2Pz+wEa
-         yXoTGHD3KdrLHCTu2AB5tWgCbNYc1J/olzb1ucCpu7S5kZNFz13jS18Rd3zSAq8w/nki
-         ks6Wq6qkExVX97+qRHFAZpC+XpqgWKPKO11ct4KVZxqiQp6FLeTLg37Km3+hEfb2fwX+
-         xUX60jUalwBmHtpqKrKsN0DOu18rG15m540LKZRbtzgDUYheiDZfgAq5kcy06sgqA0rw
-         1L3CTndaPmdx95jftlGnQ5Yl1g6MyGorfj3lyRWo+sOZYVqpIQq9c6AvS5Nibqfxnl24
-         9+qg==
-X-Forwarded-Encrypted: i=1; AL+hErFNswC17tZbn4epP/d3n/2siPuqodA6TAwE/uv6LdEqoq8si3K21br9RxVnrBdE/OmFnitBJS1QTKb58Uc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmuUhJGux6Dre9s6bmn/zPnXH5kJ/3BKfgwTy09s8MkIkfbIAz
-	EP8cYmjp8f/zRsyPBxF7MbRFwdiedk0FSLa5OSzEe23n5GyOG8V3vyBuW01L
-X-Gm-Gg: AZFdTZdqoNoYc6TkweyMQBTCx+2+hM9FX05AVPqxckv9VUAajLWhwj0B9BeG7TCGDKf
-	W8TU42DmL2u2Ap3Nj+8QCASUVHEJNDUstpehDza46wtWq53kaB+c/vCzewmfJeKwqDG7cy2MBjX
-	LkqpyA7FFO4sjcWAI4Xom0D79bBtpc0MqyJ7ai6OfkVM2xM8qFaTcgio0uq49K2u3OpFY+91ctZ
-	8+NwdaUct+CPYAD9lZkHnXp4ys9sErLDIYc/l4rf2JsqjfEUEgyqd2aD6+BuDy2f6iQSViMeg7k
-	zV0AL1ZbDdQ9DVLfatVkSxvyG7EfuujdS78x2CqGX4ekFXs9qmPM1N9yGl18FvW0buNNX95GSFg
-	Hm9pvjer34aJhOEIBh0593xPaBSY8q+JV77+PF06/obUrmR+kIVsKyNaaNLuoHSsluasiTv+k9t
-	PPIpL9JT3XDaNDgWAP3RJ7CKRKeschjUdn2vQaRC2fd6JiahHbI90UMCY+TDP2G7ICkk82TOf+n
-	osQ+J7h06321PN+jioVWEZihqIpXyxQYHmqpQK6zmY1tEAkITxuAE80sSZiZ33x1bzY+h50B5YE
-	GyUqCcuWVaaafE29VYUREb6yD5sDV52HY4GTeXiy4SdYaA==
-X-Received: by 2002:a05:6000:299c:10b0:4a7:b365:19df with SMTP id ffacd0b85a97d-4d1e909af42mr7824546f8f.35.1796486508941;
-        Sat, 05 Dec 2026 08:01:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796486510; x=1797091310;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=efGqqkN0292SUUXtQ9m4h/ApWh/Ve2e0UbEPqg2EV6M=;
+        b=KNNahSF+EL3wNuH6Vm1qPYLlwyqkP+tt7HrFWAk4aEl3m1BGEwlUGDn0Gy+BmoviDu
+         HJh29FQasWkbK9D9r4p22KrKObDt1FFPhasGEUPQu9vKpnlN40jxjACpt7MPkCZ5J6jJ
+         PnHGZjAWNs2HwcNCgbBL3T7yf3bV2Y7+J1DBzLurvfea0NCjDAQv7BPVtSeu4eMLFSzZ
+         0C49joTDnUevBHboiLTvGDA3XyerB5WQVNag7i4nSJjd1gpgrdUd3dQcwui01TJi2cED
+         +RhwVYz8wHPfltrKXiQVlnR0fr/5PyaMElXEAGlPN2fIgfjYva+MMHWaq7K1A7DDJsi6
+         2N9g==
+X-Forwarded-Encrypted: i=1; AL+hErFDu9xKjnQKhvzM+9YdSWqESDvOvIxhHmqExZCCiobEOlC3KyjWbYj8ygfPeBIBPLBSsiI15dORa3qjBzs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gTIS4VF/ry/ZlHlyunzmFuUMFVkJwgMg0yD00r/8jeoW8gQ7X
+	2NPz79L+vvWh4dSsEamJy+2jop1f2ZDjuLRe0A6qCtb+9sUVryTmN28=
+X-Gm-Gg: AZFdTZfMRTLECxxFTl9r4rWT1UFbTpGBG6Pm1lqt9pVc2D+kz4Wo/0vYcJGxsiwuHx6
+	tQKhb+nc+Pyrl+PGQ+zhuypDk2MJdTHLBeZWa2QHuIk5BqWP81ujZF86gJrkeGDWEvwpFMyKidm
+	eyL8R/Y3I2BWheBP9Td039xswwujkj27eW6z0/MIcLrRRR4juGSV7UlAYLE3HMkBLWMizXPsMZY
+	dU+7+0elSUNbushq8cBK4AAmyQtYlx6zVUvUzB2Eu4mWRVuBJmUUMG0huB7igww72x5ba1/UXCV
+	H+XCHnP8Cjziz7uiRmICz2d1PvRKGgLnYNkV2XXk0HxnF7phm0vBw2Wu7temcG5qZr6J4XhhPJc
+	AuIx49YEGkQ5Pd8Jmj+wrdQc53AebtoGdm6R+2SINnTn8HajQ5FAw8BG/u54hQvvbPKZBeOPaR6
+	FMCQ4GwbcoKMyazklkFrlOig1IJCvkgnoN7wTwJZtWFr4e4/plZhJidQVPmKmE0xbxNPUuoMZ3v
+	bwqRonb+VBvvFMhBxOhk3X08tsumaZJ1CzOZYMM2ueSAi9Qb2PYg++8Xhf7dkHT6X/E8yzQ8OLL
+	Ng6zypXhXS8gkAwb/MAFRP3PcrnOl7KS/EuzZPhOH5pATTo=
+X-Received: by 2002:a05:600c:628b:b0:4bb:6651:9eda with SMTP id 5b1f17b1804b1-4bbeb8dc311mr109973995e9.14.1796486510210;
+        Sat, 05 Dec 2026 08:01:50 -0800 (PST)
 Received: from [192.168.1.67] ([2001:b07:2ec:601d:4b26:1672:75c7:805a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2e8886eb1sm7811920f8f.1.2026.12.05.08.01.47
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2e8886eb1sm7811920f8f.1.2026.12.05.08.01.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 08:01:48 -0800 (PST)
+        Sat, 05 Dec 2026 08:01:49 -0800 (PST)
 From: Anna Maniscalco <anna.maniscalco2000@gmail.com>
-Subject: [PATCH v4 0/2] Make hang check aware of preemption
-Date: Sat, 05 Dec 2026 17:01:45 +0100
-Message-Id: <20261205-preemption_aware_hangcheck-v4-0-1df0153b07c2@gmail.com>
+Date: Sat, 05 Dec 2026 17:01:46 +0100
+Subject: [PATCH v4 1/2] drm/msm: Add an helper to trigger recovery
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,11 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43NywrCMBAF0F+RrI3MpK/Elf8hImmctkH7IJWql
- P67U0EUF8XNwB0u546ip+CpF9vVKAINvvdtwyFer4SrbFOS9CfOQoFKwCDKLhDV3ZVrR3uzgY5
- zy1XkzlLnJo8y0FQ4JxjgauHvL3x/4Fz5/tqGx2trwPn7FzugBGmyWKPRWcp3V9bWXzaurcXMD
- upNpQjKLFJKoswJIEkJC1CnXyr6UAjpIhUxpRNlXZEp3nXf1DRNT+L+z71aAQAA
-X-Change-ID: 20250911-preemption_aware_hangcheck-8b9b3708efcc
+Message-Id: <20261205-preemption_aware_hangcheck-v4-1-1df0153b07c2@gmail.com>
+References: <20261205-preemption_aware_hangcheck-v4-0-1df0153b07c2@gmail.com>
+In-Reply-To: <20261205-preemption_aware_hangcheck-v4-0-1df0153b07c2@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
  Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
  Abhinav Kumar <abhinav.kumar@linux.dev>, 
@@ -111,69 +109,153 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Anna Maniscalco <anna.maniscalco2000@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796486507; l=2303;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796486507; l=5305;
  i=anna.maniscalco2000@gmail.com; s=20240815; h=from:subject:message-id;
- bh=Gke8mZfgde6UHR+gRcqbvzpfmeTogrkvwUKON/hIO6U=;
- b=GB5DMnbLYe92eAcIxZMTKNs60WMQZN1m7hgvTAbIdmPCCmUlKMKZyAtDScCOQAB7C8zZ3zBxI
- rpw5YAJPqxsCooyjrPsI7kkT+CgP6LQsQvGqPRKGeH2i4F2vmQ52/2J
+ bh=7iWEVwLsmvfGuFmfkd/Xlf/Qh85mK4NkqAe6M+7QE7k=;
+ b=NWUPBx77uirtzpop7v3iEKz+PV1jiBZFaPcyx6zwDZ3RMKK3/Ky6kNn2l8khZslFDfa78G6lO
+ rHzz/K7I0MOBtwuu3WEriZbuqLsykzTxvaFit7v0IaTqfQGu5Qhd2DM
 X-Developer-Key: i=anna.maniscalco2000@gmail.com; a=ed25519;
  pk=0zicFb38tVla+iHRo4kWpOMsmtUrpGBEa7LkFF81lyY=
 
-depends on https://lore.kernel.org/linux-arm-msm/20261102190010.720443-1-robin.clark@oss.qualcomm.com
-
-Signed-off-by: Anna Maniscalco <anna.maniscalco2000@gmail.com>
+Move the code to reset the timer and queue recovery to an helper to make
+a subsequent change cleaner.
 ---
-Changes in v4:
-- Move text from cover letter to commit message
-- Address review feedback
-- Link to v3: https://patch.msgid.link/20261106-preemption_aware_hangcheck-v3-1-852acf72102c@gmail.com
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.c     |  5 +----
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.c     |  6 +-----
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.c     | 12 +++---------
+ drivers/gpu/drm/msm/adreno/a6xx_preempt.c |  2 +-
+ drivers/gpu/drm/msm/adreno/a8xx_gpu.c     | 12 +++---------
+ drivers/gpu/drm/msm/msm_gpu.h             |  7 +++++++
+ 6 files changed, 16 insertions(+), 28 deletions(-)
 
-Changes in v3:
-- Addressed sashiko's feedback
-- Rebased on reworked IFPC disable series
-- Link to v2: https://patch.msgid.link/20261029-preemption_aware_hangcheck-v2-1-be0056e1f02d@gmail.com
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+index 16c7335c4b1f..8800352455df 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+@@ -1251,10 +1251,7 @@ static void a5xx_fault_detect_irq(struct msm_gpu *gpu)
+ 		gpu_read64(gpu, REG_A5XX_CP_IB2_BASE),
+ 		gpu_read(gpu, REG_A5XX_CP_IB2_BUFSZ));
+ 
+-	/* Turn off the hangcheck timer to keep it from bothering us */
+-	timer_delete(&gpu->hangcheck_timer);
+-
+-	kthread_queue_work(gpu->worker, &gpu->recover_work);
++	msm_trigger_recovery(gpu);
+ }
+ 
+ #define RBBM_ERROR_MASK \
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+index bba5468db42e..bcbe1b949217 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+@@ -28,11 +28,7 @@ static void a6xx_gmu_fault(struct a6xx_gmu *gmu)
+ 	/* FIXME: add a banner here */
+ 	gmu->hung = true;
+ 
+-	/* Turn off the hangcheck timer while we are resetting */
+-	timer_delete(&gpu->hangcheck_timer);
+-
+-	/* Queue the GPU handler because we need to treat this as a recovery */
+-	kthread_queue_work(gpu->worker, &gpu->recover_work);
++	msm_trigger_recovery(gpu);
+ }
+ 
+ static irqreturn_t a6xx_gmu_irq(int irq, void *data)
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+index 773c1727dd31..af4c4d5712d3 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+@@ -1838,13 +1838,10 @@ static void a6xx_fault_detect_irq(struct msm_gpu *gpu)
+ 		gpu_read64(gpu, REG_A6XX_CP_IB2_BASE),
+ 		gpu_read(gpu, REG_A6XX_CP_IB2_REM_SIZE));
+ 
+-	/* Turn off the hangcheck timer to keep it from bothering us */
+-	timer_delete(&gpu->hangcheck_timer);
+-
+ 	/* Turn off interrupts to avoid triggering recovery again */
+ 	gpu_write(gpu, REG_A6XX_RBBM_INT_0_MASK, 0);
+ 
+-	kthread_queue_work(gpu->worker, &gpu->recover_work);
++	msm_trigger_recovery(gpu);
+ }
+ 
+ static void a7xx_sw_fuse_violation_irq(struct msm_gpu *gpu)
+@@ -1861,11 +1858,8 @@ static void a7xx_sw_fuse_violation_irq(struct msm_gpu *gpu)
+ 	 * to legacy blending.
+ 	 */
+ 	if (status & (A7XX_CX_MISC_SW_FUSE_VALUE_RAYTRACING |
+-		      A7XX_CX_MISC_SW_FUSE_VALUE_LPAC)) {
+-		timer_delete(&gpu->hangcheck_timer);
+-
+-		kthread_queue_work(gpu->worker, &gpu->recover_work);
+-	}
++		      A7XX_CX_MISC_SW_FUSE_VALUE_LPAC))
++		msm_trigger_recovery(gpu);
+ }
+ 
+ static void a6xx_gpu_keepalive_vote(struct msm_gpu *gpu, bool on)
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
+index 1e599d4ddea1..fb3e77f7bcc6 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
+@@ -21,7 +21,7 @@ static void a6xx_preempt_timer(struct timer_list *t)
+ 		return;
+ 
+ 	dev_err(dev->dev, "%s: preemption timed out\n", gpu->name);
+-	kthread_queue_work(gpu->worker, &gpu->recover_work);
++	msm_trigger_recovery(gpu);
+ }
+ 
+ static void preempt_prepare_postamble(struct a6xx_gpu *a6xx_gpu)
+diff --git a/drivers/gpu/drm/msm/adreno/a8xx_gpu.c b/drivers/gpu/drm/msm/adreno/a8xx_gpu.c
+index b6250a2bd113..f83de4de8b35 100644
+--- a/drivers/gpu/drm/msm/adreno/a8xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a8xx_gpu.c
+@@ -1184,10 +1184,7 @@ static void a8xx_fault_detect_irq(struct msm_gpu *gpu)
+ 	a8xx_aperture_release(gpu, flags);
+ 	a8xx_aperture_clear(gpu);
+ 
+-	/* Turn off the hangcheck timer to keep it from bothering us */
+-	timer_delete(&gpu->hangcheck_timer);
+-
+-	kthread_queue_work(gpu->worker, &gpu->recover_work);
++	msm_trigger_recovery(gpu);
+ }
+ 
+ static void a8xx_sw_fuse_violation_irq(struct msm_gpu *gpu)
+@@ -1204,11 +1201,8 @@ static void a8xx_sw_fuse_violation_irq(struct msm_gpu *gpu)
+ 	 * to legacy blending.
+ 	 */
+ 	if (status & (A7XX_CX_MISC_SW_FUSE_VALUE_RAYTRACING |
+-		      A7XX_CX_MISC_SW_FUSE_VALUE_LPAC)) {
+-		timer_delete(&gpu->hangcheck_timer);
+-
+-		kthread_queue_work(gpu->worker, &gpu->recover_work);
+-	}
++		      A7XX_CX_MISC_SW_FUSE_VALUE_LPAC))
++		msm_trigger_recovery(gpu);
+ }
+ 
+ irqreturn_t a8xx_irq(struct msm_gpu *gpu)
+diff --git a/drivers/gpu/drm/msm/msm_gpu.h b/drivers/gpu/drm/msm/msm_gpu.h
+index e7912d2180a5..c87a6e32658f 100644
+--- a/drivers/gpu/drm/msm/msm_gpu.h
++++ b/drivers/gpu/drm/msm/msm_gpu.h
+@@ -816,6 +816,13 @@ static inline void msm_gpu_crashstate_put(struct msm_gpu *gpu)
+ 	mutex_unlock(&gpu->lock);
+ }
+ 
++static inline void msm_trigger_recovery(struct msm_gpu *gpu)
++{
++	timer_delete(&gpu->hangcheck_timer);
++
++	kthread_queue_work(gpu->worker, &gpu->recover_work);
++}
++
+ void msm_gpu_fault_crashstate_capture(struct msm_gpu *gpu, struct msm_gpu_fault_info *fault_info);
+ 
+ /*
 
-Changes in v2:
-- Various fixes
-- Fix interaction with IFPC by using OOB vote
-- Link to v1: https://lore.kernel.org/r/20250911-preemption_aware_hangcheck-v1-0-974819876819@gmail.com
-
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-To: Sean Paul <sean@poorly.run>
-To: Konrad Dybcio <konradybcio@kernel.org>
-To: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-To: Dmitry Baryshkov <lumag@kernel.org>
-To: Abhinav Kumar <abhinav.kumar@linux.dev>
-To: Jessica Zhang <jesszhan0024@gmail.com>
-To: Marijn Suijten <marijn.suijten@somainline.org>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org
-Cc: freedreno@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-
----
-Anna Maniscalco (2):
-      drm/msm: Add an helper to trigger recovery
-      drm/msm: preemption aware hangcheck
-
- drivers/gpu/drm/msm/adreno/a5xx_gpu.c     |  5 +--
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c     |  6 +---
- drivers/gpu/drm/msm/adreno/a6xx_gpu.c     | 50 +++++++++++++++++++++------
- drivers/gpu/drm/msm/adreno/a6xx_gpu.h     |  1 +
- drivers/gpu/drm/msm/adreno/a6xx_preempt.c | 32 +++++++++++++-----
- drivers/gpu/drm/msm/adreno/a8xx_gpu.c     | 12 ++-----
- drivers/gpu/drm/msm/adreno/adreno_gpu.c   |  3 +-
- drivers/gpu/drm/msm/msm_gpu.c             | 56 ++++++++++++++++++++++++-------
- drivers/gpu/drm/msm/msm_gpu.h             | 11 ++++++
- drivers/gpu/drm/msm/msm_ringbuffer.h      | 10 ++++++
- 10 files changed, 136 insertions(+), 50 deletions(-)
----
-base-commit: 446a86f7c96426b3f9f7d23d239c95cf9dd95ffe
-change-id: 20250911-preemption_aware_hangcheck-8b9b3708efcc
-
-Best regards,
---  
-Anna Maniscalco <anna.maniscalco2000@gmail.com>
+-- 
+2.56.1
 
