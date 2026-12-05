@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796475890;
-	b=dRPLRwYTkt8QaTmwpKfhr2bAWSbnfjlCaQRt68MX9YgpM9A1wBWlNafY/IQOeMgBo4fc
-	 nhDj8FMOWEU5p6b8kTXK3mp11f3wqn8CxPnDhwKAh0rddC77GtetFZ9IC31lTFIGg9+dP
-	 HZd/FPy15YNpt7Q23ql97m8We8/Ym/EksDXkJAIvneyPVJoL66f3CQHdbnsJgmRgKVqwa
-	 qvGSuqW8B6HSDmzv/ZWVmFeB/M8g+dm7ulQx3d4Bqs+Di+iIc3W0MBSijsGcNdYWYS6GZ
-	 piJIfpUsig85qvyUTJzfm/oPzsupAszJ8ZT7nBjxlxY7w4/faIg2d4n0723SHhuKlgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796475890;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=SEK/j8HHVwiqmUr5dXBRdG2dHO/bETtSlbBrIL9jm8Q=;
-	b=YPLjOfhYOYr6R3XdWJtcfZTRCzyq8fqSl8cNyYxDirDJu6kj7I7huiMz/iMXpHHOsZqj
-	 6dsv3B+RR0SP7iyBLyIftGo6NJdSbpXHnJz0v6P06VGbxWwIGyDt2IwYVD8JQLGSdB+xc
-	 gXumuyPi95LSU3s7BdvQk5TEKGWfcqEr/GYLo7h0rDjeThmhfJqssZfd92TjymGpOtJ5H
-	 UAgnXL0tYXeYTBEOgsM4xqBhefkRo7pXYvgMeDGG2xRD8H0QADPNuhj3/Dn7Jr24+mdP4
-	 OczUe9gu9BI3RMHFncmxeSXU21eaLe2EBpbqKTGHhn/JHPIzxoFXhJnDfpaju27EdBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6VyPac9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796476007;
+	b=DaBQxTupAwPEITLU29RNHD7IVZtp3AlG2ah5cqAWWd4xer+66HCRwNr+7p3gXJM92PAt
+	 h0yDUfWRnSCiuepJRD65A8FZ8V8YSPQw0Ki5odHBRWk1FIzp+bUu9x2PFNTGJEOt7bOr0
+	 b6Chu+uVmxvpMic6BJ7PMtJYTINDSct+uLq/PrBL80y0WEphxWtUWsQCpbWmlGbxfRXkY
+	 F3aVifQ5qaDsAPY8Ye+wHGbvHhAcZyQJKnTfobVTDfg+6yXIhLTE1VZ5p10fGxKn5ynR3
+	 xLsX5QhCtPdb0P41sm8Ab1FlsGnJVQbGORmGkgsDm5bymcNqb3cKyAlzlSWo8xGsx3g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476007;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wlG4cCyt7CMeGEwMtTZvk+8mjeewglO460tUU6yds90=;
+	b=Bno9egIO3jCHGhOjlH2IPEXEgOSxHIO6Wty8iBg0Zw60C1p40JY3/Slnfgx+DKk6h4U5
+	 fTy7ETeN2NNZs6hm3/1a0okwIMDUGZf3YyioS+oSFSr5tZeqIT6QRQK4wfDoh9r4bqHgW
+	 lNI6QWpnY0+JU+EzdPbi10s7YhjkHrwPRjSp6/ixd7wIhFqeSLsvRKWKzCeGVoA+fZNrM
+	 wcgWwA9++U4itk3WaizM6N1s8LgXcFxKHNKr7jz1jKtjhKFGlF9D1p+z2iU1WHLtG6yC+
+	 hOFjiy7YaTA3U6o2crQtefIFEOmgLCaCnunKM9DWfoizt6OIPiGNBgWZHK0pjIel6XA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UP92YnL/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E6C606A322;
-	Sat,  5 Dec 2026 13:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD646606A330
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD646606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6VyPac9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3FF91F0092B;
-	Sat,  5 Dec 2026 13:04:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796475890;
-	bh=SEK/j8HHVwiqmUr5dXBRdG2dHO/bETtSlbBrIL9jm8Q=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=e6VyPac9kgSg8EnOF3nyHqvIl9HSzFsEuaYm7jyByu2FmfHx9K+wJGDaVuDd5YTHA
-	 duE6OVoHgZg+KfinuVEI1go3PQ8XUv1NvzbvYakDcncawZDlFvvPF8YQQO9xHlG7Fx
-	 h708uz/+4J5M9LwoTuXcWv1muzFSkRxARkSHMCYBZOYV5N+f/eMa9NHshu/nTT+vyy
-	 r9GAlyLiIRSuc+y2zKrkelrM3eRDs50+eSoypVyVV7CVBrwr1/54MRD0sZ5UU9n4VW
-	 LoolHzF2fW6qulcYlbEx86zqYtT8eO1OD1xhJu9gTLK9nKLwWCi1q4E6RHFFsz8ufZ
-	 vavH4ruSX0BFA==
-Subject:
- Re: [PATCH net] qlcnic: Fix potential interrupt table leak on setup failure
-From: netdev-bot+sashiko@kernel.org
-To: liguangshuo@mail.sdu.edu.cn
-Cc: shshaikh@marvell.com, manishc@marvell.com, gr-linux-nic-dev@marvell.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, himanshu.madhani@qlogic.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 05 Dec 2026 13:04:49 +0000
-Message-ID: <179647588931.3146.6443672227712860239@kernel.org>
-In-Reply-To: <20261204130344.2418717-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261204130344.2418717-1-liguangshuo@mail.sdu.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UP92YnL/
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67da564d9f2so2085567d50.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 05:06:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796476006; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aKq5sKzps+sskTuzOsAEP6+ENYhPM8z4kvNyUPOwRH3Q5Zg4vAzDcM+Po7C7BkfOxT
+         d3if4Ho1ntey5R8OHoYq5O59FBDhw+Hd0LjqX6nRFW1FLfcWUBFKyhJQ+AQ635UpuVrQ
+         WvJQQQbxPJq4isgOyJYGxIGPrX+ihKt0AL8SkEqK34dYQyrHQfehKWgp/iigTxdE+McQ
+         d+FUAu1VO0xbCQsQnD7NvRfm5Ed5+YoYdcR/f5zlD2ZjmB/xcunym1vr2BG357bWx8sV
+         gHuC/V+JCKOQUkMWAzRxMsT05vgJDocpivmW8XsGUSCdyyUJfGEZ6p6oYoE3lT6cXDd/
+         wG7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wlG4cCyt7CMeGEwMtTZvk+8mjeewglO460tUU6yds90=;
+        fh=AJ1W+zQwPtfKOxFb4uwb5lphUJgzhWjDGhn0f2qDzmI=;
+        b=MmiYhlM5Fm8G65zarjtOyLu4qhnBPD0dhFPguSG5N7gopf+YJv/nmZ3ZfnQZHiqHzx
+         I8J+rV7WWc6cV1FqzXnThfQMlsMfr+YnD5mWgqE8yvGqUndB8yMp1/Z8tmfnAIMYJYir
+         3SPReUq4mNEeLBz+aVDmYNuV7kY/FMtj/XCGlVT0PbMq8FT8YEvsNwg3dL/Y1m/7pCjX
+         qRTEY6jJ00xaWP5ZJ1tNKYDTriUwsWLuDzjnTXDMpfY+/z5Vznyxh6JAUOEziDevnGYr
+         NJlUOjhN5sw//ZpGAMgIdU+2KG7Sns2KUtHjf10hm/3rf8M2vJfp0jW0hLM0pBl2Vsbj
+         Spww==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796476006; x=1797080806; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wlG4cCyt7CMeGEwMtTZvk+8mjeewglO460tUU6yds90=;
+        b=UP92YnL/SkxC5Qr6RyZmFIcY+Bug2g1DrqFebyGm2DMXlafIYVdEJC8xWEhGJKGmsd
+         tj1K/RTXBbqXI9RcX3GDIs6gfgGf9x7Xf6d3kXMzD+C4vWQByHWbzrVu1cIk0l3693OD
+         u95UJl+BH548XSFRE7QCptpyrgmjfGxrH09ts/6MeIML3TbkzyvW4i/ZojH+r0hmRRfm
+         wSRa/fp7wj7ZKe+sSZFY5Du3yrjFA2R1GqYsmGUXmiibdERdp/Vad+HcbfXVNxt+/xU/
+         uD2NBwfVna8vwCyyShs5FcIKPR1KvFneiAyhmK07xpmAq0UzurfabwtaiyaSbCIur3eP
+         r05g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796476006; x=1797080806;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wlG4cCyt7CMeGEwMtTZvk+8mjeewglO460tUU6yds90=;
+        b=qM3veaiAhtGw2bZp0AOQ542CoZU89GMJLHkpPXDiz8Gx8fFIuR8VWN4cZi3E7DGP9x
+         WqXW6RLWYldCjkiX/0piNEVkGKNuuoKYf7fZScY8Q7YCGrTreLs2a1lJtis7LJkI20st
+         MvZ7RMRPFkDm8zoCLlCEpKsw2Fhc6/Eg9lTXErX3abykuQRlsK/YehZbChxVugMxaTZi
+         jxJA3GUnejoF4EML+6n+4q/0lB3GELtc721IATMyZAXFQf7vPNBfKlau67Z/23wAI5R5
+         3H+iRTO9P86VP3RBCR77NEmPGAh36X3za2MsGF0N/Ojj9HhfKcasQlBm/spjwVAOqmli
+         FdQQ==
+X-Forwarded-Encrypted: i=1; AL+hErHWPo9i3EIzTjcvvpCh1aXJmt1IEpm22KSaSSijEJqOZJ9AWIoVgASs1B8l78loNi9Td9Wp+YKc+gDp//w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHar0rBE0BNeqHz/mLWnxKPvuJuA6WdTVAG2Hot52M8De5cIGPr
+	5lGq4KxmcxP5QbGsVkpLNDxU5nbMcqzM1U8MelJQVciHPEKhGtmoxLPeYf6bmUSU4WDrJaP3THk
+	lBAqBdy4zq6Ewadl1UcOYt3mnt2XTa28=
+X-Gm-Gg: AZFdTZc8SLDH0r5bwwZc/6pT9GEGoyoyjnhKU2mPx2Kfwj2a6Dg51nnp9vfiJtLWwmR
+	8BBt3KWm6s+AEMuVesQ2b4hnN51MIpCCm9E7ZbaMcq99ZL1+c5x8zwq47+HnwjO29yilVV0n2BQ
+	57ntnlQhJ3EaA+h7Cp8FwH24UUf8YKRBKIo96POxLLi0VQWxmx/SuYtS9TauZnj78aTyE7nqQ9+
+	PWxEfSPoq35RDmb4uewa76WWRkVkp0faKycgHB/yY5LaBk7yCoeMNInOAzCXVyIcMznbv8/AqDd
+	wdQy0hYNMyESp2pWAMTnv8DOFr9xfsKv4vtoc0utHS/ErtYGDFOQMnOzcIEWF6/p1L0sXgJaKA7
+	m9as1PUsCw0+wqzknzNk0LSAbEv44hAjTGXpNHJtfLL4p59uPAguDGfO0suYDsoRXYA==
+X-Received: by 2002:a05:690e:4399:b0:679:93e2:2002 with SMTP id
+ 956f58d0204a3-67f724505f3mr1565257d50.80.1796476005850; Sat, 05 Dec 2026
+ 05:06:45 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,100 +104,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <CAJJ9bXzUcYt5hT8ejxbFW0QwwHdQS=N_RmG8ZnU07=E2_L_P1g@mail.gmail.com>
+ <179633199559.40644.16064698474384532671@jamessawyer.co.uk>
+In-Reply-To: <179633199559.40644.16064698474384532671@jamessawyer.co.uk>
+From: Michael Bommarito <michael.bommarito@gmail.com>
+Date: Sat, 5 Dec 2026 08:06:34 -0500
+X-Gm-Features: Aa3M54qNP4jRlqqZUH4t-e9-GMdycOpLi__wLSYEF_tpbVDZSq290KY7GJrbdyg
+Message-ID: <CAJJ9bXzpEFk5X9=tT0rZYoSrPwgz4S1rPqGNMzf+aEtfsCVP8Q@mail.gmail.com>
+Subject: Re: [PATCH] ceph: bound num_split_inos and num_split_realms in ceph_handle_snap()
+To: James Sawyer <jamessawyer@outlook.com>
+Cc: Viacheslav Dubeyko <Slava.Dubeyko@ibm.com>, "slava@dubeyko.com" <slava@dubeyko.com>, 
+	Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+	"ceph-devel@vger.kernel.org" <ceph-devel@vger.kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Thu, Dec 3, 2026 at 4:06=E2=80=AFPM James Sawyer <jamessawyer@outlook.co=
+m> wrote:
+>
+> Hi Michael,
+>
+> Is a v2 of this still planned? I couldn't find one, and the bug is still =
+in
+> mainline (checked 2026-12-01).
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+IIRC, the question is mostly about what Slava wants to do.  You're
+welcome to submit and take the bug, I submitted enough already this
+year :)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix is incomplete.
-
---
-
-qlcnic: Fix potential interrupt table leak on setup failure
-
-The patch frees ahw->intr_tbl in qlcnic_82xx_mq_intrpt() when
-qlcnic_82xx_config_intrpt() fails. Without this, a later open would
-allocate a new table and overwrite the saved pointer.
-
-> diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
-> index ff4f7cd20c791..ddd0c51dca106 100644
-> --- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
-> +++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
-> @@ -897,10 +897,13 @@ int qlcnic_82xx_mq_intrpt(struct qlcnic_adapter *adapter, int op_type)
->  		}
->  
->  		err = qlcnic_82xx_config_intrpt(adapter, 1);
-> -		if (err)
-> +		if (err) {
->  			dev_err(&adapter->pdev->dev,
->  				"Failed to configure Interrupt for %d vector\n",
->  				ahw->num_msix);
-> +			vfree(ahw->intr_tbl);
-> +			ahw->intr_tbl = NULL;
-> +		}
->  		return err;
->  	}
-
-[Severity: High]
-Does this fix cover every place where "a later open allocates another table
-and overwrites the saved pointer"?
-
-qlcnic_82xx_mq_intrpt() assigns a fresh table every time it runs, and never
-checks for or frees an existing one:
-
-	ahw->intr_tbl =
-		vzalloc(array_size(sizeof(struct qlcnic_intrpt_config),
-				   ahw->num_msix));
-
-It runs on every interface up:
-
-__qlcnic_up()
-  qlcnic_fw_create_ctx()
-    qlcnic_82xx_mq_intrpt(dev, 1)
-
-The matching teardown on the down path is qlcnic_fw_destroy_ctx() in
-qlcnic_ctx.c. It sends the firmware DEL but does not free the table:
-
-	if (qlcnic_82xx_check(adapter) &&
-	    (adapter->flags & QLCNIC_MSIX_ENABLED) &&
-	    qlcnic_check_multi_tx(adapter) &&
-	    !adapter->ahw->diag_test)
-			qlcnic_82xx_config_intrpt(adapter, 0);
-
-The err_out path in qlcnic_fw_create_ctx() works the same way when
-qlcnic_fw_cmd_create_rx_ctx() or qlcnic_fw_cmd_create_tx_ctx() fails after
-qlcnic_82xx_mq_intrpt() has succeeded:
-
-err_out:
-	if (qlcnic_82xx_check(dev) && (dev->flags & QLCNIC_MSIX_ENABLED) &&
-	    qlcnic_check_multi_tx(dev) && !dev->ahw->diag_test)
-			qlcnic_82xx_config_intrpt(dev, 0);
-
-qlcnic_teardown_intr() is the only place that vfree()s the 82xx table. It
-runs on probe failure, remove, suspend and interrupt re-setup. It does not
-run on ndo_stop, ndo_open or a context reset.
-
-So on an 82xx adapter with MSI-X and multi-TX firmware, wouldn't each of
-these still leak the previous intr_tbl?
-
-  - ip link set dev X down / up, via qlcnic_close()->__qlcnic_down() and
-    then qlcnic_open()->__qlcnic_up()
-  - qlcnic_reset_context(), for example from the ethtool set_ringparam path
-  - qlcnic_reset_hw_context(), via qlcnic_down()/qlcnic_up()
-  - qlcnic_diag_free_res(), which clears diag_test and calls __qlcnic_up()
-    again
-
-Could the table be freed and set to NULL wherever the firmware DEL is sent,
-meaning qlcnic_fw_destroy_ctx() and the qlcnic_fw_create_ctx() err_out
-path? Another option is for qlcnic_82xx_mq_intrpt() to free or reuse any
-existing table before it allocates a new one.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204130344.2418717-1-liguangshuo%40mail.sdu.edu.cn
+Thanks,
+Mike
