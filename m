@@ -1,113 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491179;
-	b=R3fuGUWxPHKP6CtF5G+F+Q8R2BxDDhJqpGgW5tmAZR271F/h0yB4XoBidrx1fPKNEjUz
-	 CqnrtCtur4MITzLWrKffjDxBvhazcw0lPV+ZfzKCPyIXVLwPIzDMJrEkwdJdHGg/UUK86
-	 AOiAU0dmfLh0KxGbRFhX7p4tR0aywsgA6uZDADXkpgnsKe96ewc/4lBwZRQLZ/Mg70pt7
-	 6qUumTIIiJGk3b+DMdEnJ4CIXV5CL2LGwzhqMImM/l1Hc1Ripz74LArxPT2agl8vYjE4g
-	 1BrDUFcDCBxpPr8FJxm9F1GW89iOrgTUrki9O8Pkmx9fJAMebKWkIPKXMORjvGe+jrA==
+	t=1796491195;
+	b=STqgf6Mk6zRCxtnYo2lc7omEjyHtmvixNoqm7IncyHWcinigfsdNcwmKnGrD2dzXEZzZ
+	 PLUSBMBAeg4MHY+ROIm82nqVokKkfCsyDucz92zT7eoo76BC56/Nu3KXAH2Z9RJ3njOuH
+	 9XcKF9kiwr0ZfKl9Dvi9g1pbvAQwyVkfeQvkLg3Lgbk7NiMbBmP/NS853ch83+Wvoj6ji
+	 eM3h8mc+2paRZREfFoNOGbf7qHuxEfP4jbGYKrmEs9GruG0wPBNhZRir5jC6W/Uhu/PHo
+	 IPUxt6m69A1CNGPmC60C8Dmx2t7UNOmdlV9FBbrRL2VZhc1ActCItaoSFUsHfrqdi2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491179;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aj8aBIiIVXUJTFUtOQZbeps84ZraZ0MyINj4FUZz3uI=;
-	b=2tkReKj8LLLoTZGpuNau+kO+1Csn5XENah67v37/6WczcAQTCQpz7xEPjYKZTeJeEO47
-	 Nc39eVdu3SLxumDKdTF7BiS9+Ntwr8Lk7qWmZbhhbOmqIrsmBYqNh30lRGNVHPCiRE1Hz
-	 B550wi5A6oQlUrCkdHAK8sLW41WtwCrMqDq0V8ZWQlTUUG+X0FYRm71jbliBWHOQitu6+
-	 gKzBz8OBTzpcywY5CafCF/sdkvChSP6XUuyMKe8Sn3uwu5LugFC/AmQFW4YLS2i0B2EIW
-	 8UpOHrbPOJ9ueH6Ycdln3sEW1TjIiQE+NqEQlEOHOXWjfoqMpHyqS5YfC4lArfXmg/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491195;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=r/hfmHtJgQ2zllEp8dp/vwwHr/NQG9/8JeiEgH8ECfs=;
+	b=kIEkuMOVk2YjuyzkotZCju1AsqW9yJOBZDOGUQ0gg4IOdE/HUCSE8S9roF1vmfIsU06i
+	 9UQtBZNk4WUtfdF2+Zi1RF9NyENMTZJiNWBWQUVCIhyKz+XbNDaA267U92vt+cbeWtMUP
+	 JlRO9QNTQH2fHECb76t6mmoCYCLWmWuwB4om/3FZQCMtbUM8gGxfoMGJoxhNSZUE5nQBE
+	 v0cN/1abzSsO33WK4rNEdpat09UWVh2+m6wA4lnZAfERhKElf/8MUIZMpoGssDUCb9Vtd
+	 tM6sM7ceeX4L11jnx5iaAcRqVQmlIg6cp97BqMyWLMFmr8FjNkh5kHMUrPx7KMIaxew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHF62Uhy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 33D34606A31F;
-	Sat,  5 Dec 2026 17:19:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHF62Uhy
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4FA1F1F00936;
-	Sat,  5 Dec 2026 17:19:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796491179;
-	bh=aj8aBIiIVXUJTFUtOQZbeps84ZraZ0MyINj4FUZz3uI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MHF62UhyXQg4fxh81Y1fkBDwzthJBzs7iA/U2T/zzjVPxwPKXC0CK5vfuwqFLh4lw
-	 ogTMhDJPgejWs5DebgnZvYrvnDjwJKUerulvHak1WSX01IiWYk4bQH0B//PoyMddDv
-	 t0hXPPg0Lpac4ppnHVV6yvJzUG5bC7j6k+yF5kFcpJ+Hq8Z/ZcfPZgSghDhRwc4svp
-	 8R8a5E/1veW4tB7CPld+Dtwwmwx24zEHXT4nnZ1zELQhlTF/AW8h090cGT5BTGpWct
-	 SH358DEGnUGGwItcHjonPvQk7IV7Py48JhAgp1tsrfcjpU1qPnqRFa+rA2OMu1ByPD
-	 wfPMNPdzbeWTg==
-Date: Sat, 5 Dec 2026 19:19:35 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
-Message-ID: <axRHp_BTYeH7nDFg@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <axRCTbaneaPNOEBz@kernel.org>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00223606A31F;
+	Sat,  5 Dec 2026 17:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00223606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=r/hfmHtJgQ
+	2zllEp8dp/vwwHr/NQG9/8JeiEgH8ECfs=; b=MScNJlPOw0+qJ3ndVqXu8R3E05
+	lZBnvBvn7kmu5chP0kHum+l4+QQYPQgO1Nw2Lsa4HSEcwuekIvY+JTBLQSfhLVNV
+	Bo08hCw6DleuSJUi2Nw7BViRqElRb2B0mFD1WOdcviU17KWdFqd/W8i7CT8DAQz6
+	1DiiNGvlwbr1/0u+8=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2u_6yRxRruoqUAg--.6715S2;
+	Sun, 06 Dec 2026 01:19:47 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Daniel Mack <zonque@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] ALSA: caiaq: Serialize audio stream start and stop
+Date: Sun,  6 Dec 2026 01:19:46 +0800
+Message-Id: <20261205171946.8410-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,53 +58,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axRCTbaneaPNOEBz@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkC2u_6yRxRruoqUAg--.6715S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCr4kWF4xCw17Jw1kJr48Xrb_yoWrAF13pF
+	Z5Wayftry7JFn2v3yUGw1Ygr1jqwn2gayDJ342ga4rurn8GF9a9F1jkryjkr4fCrW8urZ0
+	yrZYq34rXr43uF7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxUk-eoUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUSD2sUK00KVwAAse
 
-On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
-> On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
->  > v10:
-> > - Reduced to *SINGLE* new syscall.
-> > - Rename nsexec_open() to runfd() and update the related interface names.
-> > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
-> >   namespace descriptor.
-> > - Drop the in-tree nsexec selftests and package the standalone ucells
-> >   runner in the Buildroot runfd image.
-> > - Include the runfd kernel-doc in the userspace API manual and register
-> >   the ioctl range in a separate patch.
-> 
-> LSM pollution is the next potential target of redundancy now that
-> syscall pollution has been fully addressed.
-> 
-> At least these are low-hanging fruit:
-> 
-> 1. security_runfd_free() is redundant against namespace_free().
-> 2. security_runfd_share() should be replaced a shared hook with
->    Landlock, which already contains an equal hook.
-> 
-> I'll address this and then I don't know i.e., need to see first 
-> how LSM surface appears after these updates.
-> 
-> My goal is to squeeze this patch set around 2000 LOC but not
-> sure if that is possible :-) A realistic bet would be something
-> like 2300 LOC of added complexity but let's see how this goes.
+The caiaq PCM driver shares a single "streaming" flag and one set of
+isochronous URBs among all substreams, but stream_start() and
+stream_stop() are not serialized.  The PCM core allows prepare() to run
+concurrently for the playback and capture substreams, and close() may
+run concurrently as well.
 
-A patch set could not get much more legal-safe core feature patch set than
-this. It has back-trackable source of origin starting from 2017, and has
-been ever only hosted by git.kernel.org.
+stream_stop() clears cdev->streaming before it kills the URBs.  A
+concurrent prepare() then sees streaming == 0 and starts submitting the
+same URBs while they are still active or being killed.  This triggers
+"URB ... submitted while active" in usb_submit_urb() and returns
+-EBUSY, or -EPERM when the URB is being killed.
 
-I believe it all started from the input of a Netflix engineer at LPC
-2016 that I also had a hallway discussion with. He complained about
-having to spawn VM per stream. Soon after David's patches appeared. And
-Netflix has switched to FreeBSD Jails since. I would bet that David
-met the sam guy.
+In addition, when stream_start() fails part-way, it only clears the
+flag and leaves the already submitted URBs active.  The following
+stream_stop() becomes a no-op, and the next prepare() resubmits the
+still-active URBs, hitting the same warning.
 
-The progress has been moved slowly but steadily with multi-annual
-pauses now a full decade cycle as LPC 2016 was at late November.
+Serialize the stream state machine with a mutex and stop the stream
+when a submit fails, following the same pattern as the usb6fire
+driver.
 
-This is why a legit and backtrackable re-use is so awesome. No matter
-what you start with, you're always on path from "more broken" to "less
-broken".
+Fixes: 523f1dce3743 ("[ALSA] Add Native Instrument usb audio device support")
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+Changes in v2:
+  - Rebase onto sound for-next; keep the caiaq MIDI lock and EP1
+    mutex added since v7.3.5.
 
-Br, Jarkko
+ sound/usb/caiaq/audio.c  | 8 +++++++-
+ sound/usb/caiaq/device.c | 1 +
+ sound/usb/caiaq/device.h | 1 +
+ 3 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/sound/usb/caiaq/audio.c b/sound/usb/caiaq/audio.c
+index c7d47f0833da..0af763c8b570 100644
+--- a/sound/usb/caiaq/audio.c
++++ b/sound/usb/caiaq/audio.c
+@@ -81,6 +81,8 @@ all_substreams_zero(struct snd_pcm_substream **subs)
+ 	return 1;
+ }
+ 
++static void stream_stop(struct snd_usb_caiaqdev *cdev);
++
+ static int stream_start(struct snd_usb_caiaqdev *cdev)
+ {
+ 	int i, ret;
+@@ -104,7 +106,7 @@ static int stream_start(struct snd_usb_caiaqdev *cdev)
+ 		if (ret) {
+ 			dev_err(dev, "unable to trigger read #%d! (ret %d)\n",
+ 				i, ret);
+-			cdev->streaming = 0;
++			stream_stop(cdev);
+ 			return -EPIPE;
+ 		}
+ 	}
+@@ -151,6 +153,7 @@ static int snd_usb_caiaq_substream_close(struct snd_pcm_substream *substream)
+ 	struct device *dev = caiaqdev_to_dev(cdev);
+ 
+ 	dev_dbg(dev, "%s(%p)\n", __func__, substream);
++	guard(mutex)(&cdev->stream_mutex);
+ 	if (all_substreams_zero(cdev->sub_playback) &&
+ 	    all_substreams_zero(cdev->sub_capture)) {
+ 		/* when the last client has stopped streaming,
+@@ -215,6 +218,8 @@ static int snd_usb_caiaq_pcm_prepare(struct snd_pcm_substream *substream)
+ 		cdev->audio_in_buf_pos[index] = in_pos;
+ 	}
+ 
++	guard(mutex)(&cdev->stream_mutex);
++
+ 	if (cdev->streaming)
+ 		return 0;
+ 
+@@ -858,6 +863,7 @@ void snd_usb_caiaq_audio_disconnect(struct snd_usb_caiaqdev *cdev)
+ 	struct device *dev = caiaqdev_to_dev(cdev);
+ 
+ 	dev_dbg(dev, "%s(%p)\n", __func__, cdev);
++	guard(mutex)(&cdev->stream_mutex);
+ 	stream_stop(cdev);
+ }
+ 
+diff --git a/sound/usb/caiaq/device.c b/sound/usb/caiaq/device.c
+index d28465e916df..804df963b839 100644
+--- a/sound/usb/caiaq/device.c
++++ b/sound/usb/caiaq/device.c
+@@ -457,6 +457,7 @@ static int create_card(struct usb_device *usb_dev,
+ 	spin_lock_init(&cdev->spinlock);
+ 	spin_lock_init(&cdev->midi_lock);
+ 	mutex_init(&cdev->ep1_out_mutex);
++	mutex_init(&cdev->stream_mutex);
+ 
+ 	*cardp = card;
+ 	return 0;
+diff --git a/sound/usb/caiaq/device.h b/sound/usb/caiaq/device.h
+index 16f65e7867d1..9acdf7637166 100644
+--- a/sound/usb/caiaq/device.h
++++ b/sound/usb/caiaq/device.h
+@@ -79,6 +79,7 @@ struct snd_usb_caiaqdev {
+ 	struct caiaq_device_spec spec;
+ 	spinlock_t spinlock;	/* for PCM audio */
+ 	spinlock_t midi_lock;	/* midi_x_stream, midi_out_active */
++	struct mutex stream_mutex;	/* protects the audio stream state */
+ 	wait_queue_head_t ep1_wait_queue;
+ 	wait_queue_head_t prepare_wait_queue;
+ 	int spec_received, audio_parm_answer;
+-- 
+2.34.1
+
