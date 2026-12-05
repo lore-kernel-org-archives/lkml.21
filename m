@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508517;
-	b=HAK2HRi7MByJByk+CYzWtOZLVz2cg3Mz2+jWl7JCCQVhCt3mQBZ8jvbAIkspel5QJsLd
-	 rFPTl5SWnKfxr2dVXJ2+FuMxmiw4QrZTso593dVM8mknaTGyCX7urTzaWrYzq/3bxqHmX
-	 N1OJgMJO8vvQk3k2Ffa12MBJzbN7IVJO9dwIdieKyPNWRz78W6k2+ByVIJAyjJgukgZpG
-	 yeEb0AvRXztvMBKKr2CC0OG38Vesl9kZtzJVqlAm7eZ/VNlF5pqxhFOkxNEKi/30jLpMb
-	 z/UDsyWQ3VlnJbDKD8JA+g3RK9akyB+SEZFg3u3sUsi6RtJmD2zKu0JxLIQ3+J0rBpA==
+	t=1796508535;
+	b=otJKcNZPxn8LM0ltZDbdiu5743JMyFgmnbUHmzi/3EyB1j2lLOhtS3/E7L6XsDwIMXQv
+	 gwnVY5MbG9L5pqs52VIdsjiSdb/S1gW9hdzib3Y0vJd/OmiBWDXxdPQdSC2F4xefnmkRi
+	 NDNnbJZPe30OKFl+F38731/TosR7Y76G9YkFuPqJUWtwouSPYrj6leLhyGe4ySf3MrJGK
+	 a6lx1vp/Irv5lf3KyRP5uHL0FB4YcVxOdULsd65EbnaftwVkTB8dbPOoQAkiS7gnoeAai
+	 Q7rHx+7VZzFWTBGvJfB5sd+ufjpmFDvEGSGrjpJ/hCIw/FrK51S3fRvDMcso/LyFpJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508517;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+zFYt6hHq3vhi5cr8Q2AZ5jTepdC3+T4gJl0p2aGm84=;
-	b=X/JQslSRuffqTvpm/dZiNED+AtZrQXGCOWiI2LrcUE64erEgzzxSCoXVjgNzCBYVvio0
-	 tY9o1sGJUS1puFqh21TSw2tSbWuMp2ximkjWMAww2NnnPerH/C2alnjU/HRWQSqfMXq58
-	 VM6G/ZwtbJGYe45n1K/cqq5zGN6tN8nULOb4ANHW14+4LVW3awEMh7LlKXgqm0KOaM4l1
-	 4tEZRklpLYw3BMhXmhhjhP0YUhKXPgbPTcQwhS0ej+Q4e1IdGliWDU9TFKtnWCnb9KPeh
-	 tvJYk09ZLH1Vs0EcCwfoKSxIhQeBzHjqkkcMo5xqbEaBbF6XQw+9kgClcwg4Ars6xWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508535;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
+	bh=7DmA4C4NVEGommX4JB1KnEpeJ573nI4NriJWreJFpBc=;
+	b=x8Xp5EwgSZ6csb/EfgFdKTTQS0XFZ2C1dxsG7v++I7r3P1YT6ROh1kdzXKWjGlpZ6r+S
+	 Cn+TbIABL33Di9/3JPApDhzkVD7V5AtyVXHRPg8xJfSNSXtdKfDquiOp6hrAIq+ohvVuO
+	 mpoF3iMhq3q46Sxk1i72GDDpLGVjQpFXe1FP7R0Iy/zdyHLwXhZrsCQ7tD+NFka5F1dsH
+	 lRr6HbempGyDbice0DR0pU0fMyn/VvrbS8ILw0ZRtIWziEYXy2uSRngb7Yd3azlAdAr5y
+	 RenZTCdZ4mibPLEGQtybOp6LQc5Asz1JH0FgoodZFUj0Cyu+he5O29zdCPndzEOMVfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IR+Lfo29;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=SoXEO9BL;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=N9rEZc7W;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D875A606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:08:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68220606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:08:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68220606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IR+Lfo29
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 568611F00A18
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 22:08:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796508517;
-	bh=+zFYt6hHq3vhi5cr8Q2AZ5jTepdC3+T4gJl0p2aGm84=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=IR+Lfo29+Ef7GDCKdhXW0pGJANCpWFwg1d5L6bjTJpraUrcn6i9xW5328U9XpnWCS
-	 zvmLTeWQJ39p9ZnNsC53b0xPkXNx8etkoVnT3AVn8iC+cZFxHBZ988PNqtmTyrqlkO
-	 ic6Upo4/6S+3B1ODj6mw5Q1RDQqK0UNgtAVU2P5zTJnrBEOORcM7iHhKUVam3DodKn
-	 2Cy+QwNbme/TSfxNmhuNl9oSAFCMjy84iXx7ZYhmsmXbdhRhIC2hr+aBemZVH/07uP
-	 iFOTei12SKm6ERg1s8odZZZcWd8KKK4i4j2Ec7Meti7uUArRrdVdkl8PU3H2EG3hda
-	 Q4SIXNbzU8hdQ==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c37939f91fso1435515e87.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 14:08:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGEsi3pm0D0kdTRPWP6pGIKbp5i8Z3Hwub1UMOMYF9osUvKTMusDhiHqLLarFQNpxRKDK61cRfKTTj5ERE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGj2fDg38B0g2jVTkX4e6UCgkR1jlX0l1IZJnsjoSIvKITjh5y1
-	vLcf7wkI3aGj8v+SdY3ORWiyDH7qgPT3luLmY8T+3QLmFcPMoYevtOPMUV837NDn+3+US4M4snB
-	FdXOpvLSwVuHgYU1eEesFPxr92N8mck8=
-X-Received: by 2002:a05:6512:2309:b0:5c1:c234:4eba with SMTP id
- 2adb3069b0e04-5c38616be96mr1223494e87.4.1796508516130; Sat, 05 Dec 2026
- 14:08:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=SoXEO9BL;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=N9rEZc7W
+DKIM-Signature: a=rsa-sha256; b=SoXEO9BL7OtB067KNu7kV2dtZfGrlDqzdIG+aVJTeaa/XE4Lpl559eJ5m3CzTE/bYzqtb68RzTtGURvGZ8WGF63IH8x/RH9SWI+VD/agywwmUS9t5m9R0KsfMmDgrPk0Vmyv6n8z8U1Ng8QhnxtLSIcGXAbxJ4WJdDvRFTPuT7mklAbw9DIn6Iknm4oUto1AHdltaOsbDIoIB40shmm1MF1V1Z0cxq+ZKEaopztHfJ5g0hQlmzQtm2Tntk/XUuvz58fUDpYQax8asI9QiK3dR7hFcZfhfTMhYih19TReHKnmqzaxLgqjpI7HdgQP9Ebg9V85TwbC2fOQhqexaeO3nw==; s=purelymail1; d=atomlin.com; v=1; bh=7DmA4C4NVEGommX4JB1KnEpeJ573nI4NriJWreJFpBc=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=N9rEZc7W6BFbqODyBkYm/v0DgVDor7YgU07+s6Pw6oqiFYRjT5PScJ7InGttYAVJPEX/vn6QI/KUtVPAVFqPiyzgpMObW+fF4fnWU26OKZX4X4OSts+SejmcWglkBJUelqqnM44f/SymzeDW0Te5ixVX1vybC5wY56RVF179M/A6EWBMP3oHRR0WiXWmsbxAY6TToPZmnWnRZmpWY7/bV419kqouvBebMdJWZJ+pjdW7NVTH+K+rxkgbmuxsiHiTy4TMIcDZlix4etN7ECoimaepytcK7qHo38nP2Mt65o1tSHDToHyLyRL+FneS+qIO57k3ezwJ46Q7JtCSbrUuDA==; s=purelymail1; d=purelymail.com; v=1; bh=7DmA4C4NVEGommX4JB1KnEpeJ573nI4NriJWreJFpBc=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1450677699;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sat, 05 Dec 2026 22:08:18 +0000 (UTC)
+Date: Sat, 5 Dec 2026 17:08:17 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: jpoimboe@kernel.org, arnd@arndb.de, mcgrof@kernel.org, 
+	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
+	peterz@infradead.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
+	akpm@linux-foundation.org, gregkh@linuxfoundation.org, mhiramat@kernel.org, neelx@suse.com, 
+	da.anzani@gmail.com, sean@ashe.io, chjohnst@gmail.com, mproche@gmail.com, 
+	nick.lane@gmail.com, linux-arch@vger.kernel.org, linux-modules@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v14 0/3] module: Extend module_blacklist parameter to
+ built-in modules
+Message-ID: <4abdj7qez46t26dd3yghsnjvbaspiihgzlxeffulgf4o62ftyw@jbyj6nmnmmsw>
+References: <20261106164521.116168-1-atomlin@atomlin.com>
+ <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
+ <CANiq72k_fYQXEHT_dtTYz4P6ooA=6DTSbdqqrOeQQBeqA-tZvg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,57 +69,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-a733-pinctrl-v4@gmail.com>
-In-Reply-To: <20261125-a733-pinctrl-v4@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 5 Dec 2026 23:08:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmETcjqf7aofYUdvhGFaYQenQp-q5Nev5OawCYL2fjGLQ@mail.gmail.com>
-X-Gm-Features: Aa3M54r24WGJM7lE4IXAx0xjTW1yNhz-XBRQOnyraMUtCpoKpVxfThae-LKBuDA
-Message-ID: <CAD++jLmETcjqf7aofYUdvhGFaYQenQp-q5Nev5OawCYL2fjGLQ@mail.gmail.com>
-Subject: Re: [PATCH v4] pinctrl: sunxi: use automatic voltage detection on A733
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
-	Andre Przywara <andre.przywara@arm.com>, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, "Alastair D'Silva" <alastair@d-silva.org>, 
-	Norman Herms <dockseed@proton.me>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <CANiq72k_fYQXEHT_dtTYz4P6ooA=6DTSbdqqrOeQQBeqA-tZvg@mail.gmail.com>
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 
-On Thu, Nov 26, 2026 at 9:33=E2=80=AFPM Enzo Adriano
-<enzo.adriano.code@gmail.com> wrote:
+On Sat, Dec 05, 2026 at 04:42:42PM +0100, Miguel Ojeda wrote:
+> On Sat, Dec 5, 2026 at 3:45=E2=80=AFAM Aaron Tomlin <atomlin@atomlin.com>=
+ wrote:
+> >
+> > Since v11, this revision has also fixed CONFIG_RUST=3Dy build issues fo=
+r
+> > built-in Rust modules (moving struct initcall_modname outside #ifndef
+> > MODULE for bindgen, adding the Sync wrapper InitcallModname, and allowi=
+ng
+> > non_upper_case_globals) as well as handling __modname_ symbols in
+>=20
+> This is referring to issues introduced in the series themselves,
+> right? i.e. the new `initcall_modname` struct. If this is not correct,
+> then please use a separate Fixes patch.
+>=20
+> I am also not sure I understand the "MODULE for bindgen" bit -- unless
+> I am missing something, it is simply that one shouldn't add the
+> entries to the sections if it is not a module, just like in `init.h`.
+> In other words, it is unrelated to `bindgen`.
+>=20
+> Thanks!
+>=20
+> Cheers,
+> Miguel
 
-> A733 uses two-bit voltage-mode fields, but the handlers selected when
-> v7.4-rc1 added A733 support program them as one-bit fields. The R-PIO
-> handler also writes an A523 control register absent on A733.
->
-> Add BIAS_VOLTAGE_PIO_POW_AUTO to select auto (01) in every field of
-> POW_MOD_SEL at controller init and skip per-pin voltage setup. Use it
-> for both A733 controllers: the A733 User Manual v1.00 documents 01 as
-> auto in sections 18.14.6.1 and 18.14.7.20. Give A733-R a separate
-> descriptor so A523-R keeps its existing voltage handling.
->
-> On Orange Pi 4 Pro, the one-bit handler leaves bank H in 1.8 V mode
-> while supplied at 3.3 V, breaking RGMII Gigabit TX. Alastair D'Silva
-> reported that selecting auto mode restores TX.
->
-> Fixes: 0535bfbfa97b ("pinctrl: sunxi: add support for the Allwinner A733"=
-)
-> Fixes: 31d68e10381c ("pinctrl: sunxi: a523-r: add a733-r compatible strin=
-g")
-> Link: https://lore.kernel.org/r/20261107000135.6b684277@ryzen.lan
-> Reported-by: Alastair D'Silva <alastair@d-silva.org>
-> Closes: https://lore.kernel.org/r/20261125115703.3724690-1-alastair@d-sil=
-va.org
-> Suggested-by: Andre Przywara <andre.przywara@arm.com>
-> Suggested-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-> Tested-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com> # Radxa =
-Cubie A7Z
-> Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
-> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+Hi Miguel,
 
-Patch applied for fixes!
+Thank you for your prompt response.
 
-Yours,
-Linus Walleij
+Yes, all three items were fixes to earlier revisions of this series itself
+for the new struct initcall_modname and .initcall.modnames support, not
+pre-existing mainline issues.
+
+On the bindgen point, in v11 [1], I had placed the struct initcall_modname
+type definition itself inside the #ifndef MODULE block in
+include/linux/init.h. Because cmd_bindgen in rust/Makefile unconditionally
+passes -DMODULE when generating bindings_generated.rs, bindgen did not see
+struct initcall_modname and therefore did not emit
+bindings::initcall_modname.
+
+Moving just the struct definition above #ifndef MODULE made the type
+visible to bindgen, while the actual .initcall.modnames section entries
+remain restricted to built-in modules (#ifndef MODULE in C and
+#[cfg(not(MODULE))] in rust/macros/module.rs).
+
+Please let me know if the Rust-specific changes in patch 2 look reasonable
+to you.
+
+[1]: https://lore.kernel.org/all/20260908203230.401020-3-atomlin@atomlin.co=
+m/
+
+Kind regards,
+--=20
+Aaron Tomlin
