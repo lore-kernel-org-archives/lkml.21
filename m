@@ -1,88 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472373;
-	b=ktnW5xPlyb8FQ8UBlzDaOqWBxzDSfRTFBoA7NNbgTUFqERU3YEETdurXMW0dSvGX38cK
-	 67dh120GgokWNHZN5ahWQXgWmu4M5iF8B48i3g8RfQYw6CgKAoWPGSnYRpgsDimQCqFIS
-	 BshQ1ba1bEjnKp5PsviMWW5DBOCzXUryPbfA/WYd5d0j3a806Sl8/bIbOcJukHehVfWIC
-	 L+RGt/PLNrPPKyKNCKZbACYzm88YaVs56OIcUPE/Jf7dMOjMuP/xc33dGPprlvSayMe4N
-	 BTY+S9KjHX/qG5pF/sC3bYayRYXNGoqfkvG/IY3K5zgKQYJhGVCalYfq07i3Ux2cwww==
+	t=1796472386;
+	b=VwjrERhjoHkJ/eIQawlM3MvJiXsMDFum5IkHkrgR8rvVpYsFxqJp5G573c6R1rm48Tv4
+	 0d5qoOW9ZIlkMSfPqkYUOI9KBx55h5AVYScj5qtWbBXvYSq64GaGi8mDahFucVrKZ6ySX
+	 2lITnsvCXfUpQDLhSK7wcwt12HfWIT4b+t8vp+J/6kQTxXt01MNtCtnxmfJopLTT15hRy
+	 cS85Bdjyc7quo0E2fPX4zl1Fwf2KOeC9trPVwj0K5K9mdkvinpvwPdDQnAdMm+lPHltjS
+	 3psljhlIwbCfrEn+Vf6auEkg9s3ChQpCeaD7C0RWLmcbsqdwh3+ZcdCGmqu9+JOCm8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472373;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/4sVxNle9Uvw0t9bO9Opw8XDobi/y5kagzMT8jJMyNw=;
-	b=i6RYPz9DxncE9GKplND+1wtKCCapan0U6k60JT/4Zk+z9WSbqsEtNDuoOQ2wM4qItFL0
-	 GuwrokLODD70EeBmB4j7x2KooxrYM5JPnGsyxbe2Uc0oKpFjvW8LNcZLYh9KsRDcFzrDQ
-	 +3QOH6RJwUoLtF0FhNXO0+8abrs0Ox4nMYSkL4qfMb0+dqtonFkC2BmbR3TTvZJDXPJ1y
-	 X0Up2Xn6FGau9gM9W8VETldmovog7dTuR9vijJMuKCyuFmLmPB+0GL2LZtFz472cgQhAG
-	 1Lt4tn25hrH762pN/IQjGiLl4LObURwa8KeapV9Ro7a8wIGCkfcrH5TYsGJnoAIE/fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472386;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=b192qnDDK6l+BdXz+7wRzL/7clU9tRORT1+GrIjxVRY=;
+	b=fS+NblXBKhxGABwcOlpMHHTf7V4eMWNigqjQsXlJmySBNmRHLdJfA2DvBEMKxp7cPKpI
+	 ICAE486Gn15BLdFoox6K351SLJ+oR6h5E+tYOQeQtvRsISwCANGqzSmdjnXPOUe6Lwl4Z
+	 AQPHfGwsXE1zzJE+MYU0AnuHo/umknHhp6arKxa3rdAHfbkiodztRuYAPlrSAxZI+r2qW
+	 v5jM3llksMXOlkwrMbplAeKsn0Tu2eTBsqZIf/uSblfVzivrBVJFeqtOrJls5/ozDtNCG
+	 Mf9IKSQUxhwEpWL73a5quV1T7g6Y5lxKgV3bqBF/rJd3OgdIBc+zUNU44wKQ8OGxVWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EWWrZWJt;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A176606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:06:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A176606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YXCAo4y6;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5C706606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 12:06:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C706606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EWWrZWJt
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1076982a91.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 04:06:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796472372; x=1797077172; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/4sVxNle9Uvw0t9bO9Opw8XDobi/y5kagzMT8jJMyNw=;
-        b=EWWrZWJt6SGrJI+E/ze+OCF0QaticsHvTRC4jCcRHHUDJuG6Pb3E7McJgS5+9qzFTh
-         9xVtayUuVh4WgzW5xzhms+bQZBEpWmkz4Dtbiv3cZiYq6dsuH9c1woQWK0UJRES2htOY
-         P7LX2XZ5co6+LUcRW33b/QU6wzvu5dahLejQ/0LRiZoitXIS8Im1Aqe3K31ObNP69mXT
-         UwYUokab/69DDUqJ0mCS0ZWzglCUNUfR9JhriCamfOI6KLkbCQSYkWuTjGOPnbQ173Wv
-         G/M0LFfFen/sNMHQnomvC+THiBPuxHcRFZP4nR2W6gbfxZHOWsf3CMzslJ2oISKoKF5i
-         xJQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796472372; x=1797077172;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/4sVxNle9Uvw0t9bO9Opw8XDobi/y5kagzMT8jJMyNw=;
-        b=m3Cu8FeGHuHTduYIKvC/PVFzHwY2pBPBWOw/HQHPSj7/uG5YJ+4OLsU8w6ORk7/D2r
-         1kT0fn5kXzs3w5kugFMeQpqzqIIV3sDkJ61xAddKIcMBIKcJYXYl2O3btqRbE5UJJqPP
-         xPJjR2aCUd9G0GQ4w1BYOCLgGDoh0sftc/s3RsfNAVd1cR5RG3snL12GAXhZQLKIDAYs
-         mCUTUBjWDLi/5/Lwunr4lb82HzbhLkUG7zD+CtzPdcEDnw/+aMOB+i3EySCPFk+TaJoM
-         cFh4GCaG1bMIWyfJGqJINUrfzEAvIFZ+7Y9BQBjom/g0VVMLkM/IBQT6MtsSo3P91sfy
-         ekKw==
-X-Forwarded-Encrypted: i=1; AL+hErEFDczlsFG1adI3ysmpmJgrScy2c64ker1wNP4CtCiTc5hlAnTnE78tcQf59UUIsIG1YJm6N1CZDNuFHLg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/468O49ymcrwz2P3x7YJSClxpF3KDAzK3mTlS0ywA3sPtcUGE
-	06BAMLe1fLiUZCj5QCeE7HHLWsDI95hLKK/hS0edlxSZfHzQwQKcMDBD
-X-Gm-Gg: AZFdTZegvuXZhFh/WbVQh2096kw3Y6DCK55UHCnwKHI+DWueJyH7dOUmK1rKfaXp4NX
-	TdGQkd/QRZDCuDR5E30AtsgFt3NGX7BIiWlKEQYyoj619HBVGYMv74Q/GsBa7emwI/NTG9FZpbi
-	733vh6+T32heRwyxjWCgKpYhYtVQitxU6x8TnOw/PD0BikL7JBnR/4STJekzX3+h6112wy6uhh1
-	V/zkrTtgFr2J3fhEu5iwtx/BRJo1hgGeoMdTtM3PZ+ylgsyE/Zn6Om65jpGVPbmnA/+9WMwRFLo
-	Kv2Duu/VqXbBZ46AYu1NsidT/Ew8/4c42jeDJcEznIP5rrN3ICX7elSL9E8oQAaOrPKBkIu2qR8
-	ZBFeGjFfyEvs1JBSczE0Zt1y6vtihurUzCtHzeFfdMGuivCrbtB+96avQRyLWakESLe9PE5XMKb
-	vAYC02kBOzqe5mcgwbVK/J/gA/mwlqXIh8H8c/jXM0lQKNpCrLY8vnqthfLJNpg/jXbWhwOji8Y
-	9uJJk2y2/RoVjNxhCegtqRGaFYmABTqen3uCBm227NOccWm3jaRBaxhAqiFH3yyiZgC0A45+CVm
-	YcaMD/VQUbAsk2/zRhmQhBPq4GxwXmQj
-X-Received: by 2002:a17:90b:28d0:b0:3a5:147a:3b63 with SMTP id 98e67ed59e1d1-3b5e0549095mr4205243a91.8.1796472372401;
-        Sat, 05 Dec 2026 04:06:12 -0800 (PST)
-Received: from [192.168.100.6] ([121.144.254.242])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc732b1sm8529265a91.16.2026.12.05.04.06.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 04:06:12 -0800 (PST)
-Message-ID: <b8e50538-b484-40ef-afd7-7f17eaccfa96@gmail.com>
-Date: Sat, 5 Dec 2026 21:06:07 +0900
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YXCAo4y6
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A2E9914BF;
+	Sat,  5 Dec 2026 04:06:22 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5FC6B3F632;
+	Sat,  5 Dec 2026 04:06:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796472385; bh=oRff1DfyaVLw9FqfUqLTbd0Lv4jqbAKGojbBapYzCZs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=YXCAo4y6y6jJJ5AhUsKqC/rS3nS6xpupPXNrXi9FX84zzitsEU1HyyI4tQFrVHJCk
+	 7q6HDNvteDcxrX591PU+lrqqOW6SpH1HEDkm+VSQQjE58MDxbkW/gguCmWRERZ60JK
+	 0LipHlwLdzg6GRKhZ5t8BxnupJIprBrkxiirSZ4w=
+Date: Sat, 5 Dec 2026 12:06:19 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Harry Yoo <harry@kernel.org>
+Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+527fed49e5b988882c9a@syzkaller.appspotmail.com,
+	Breno Leitao <leitao@debian.org>
+Subject: Re: [PATCH] mm/slub: don't let kmemleak report rcu sheaves
+Message-ID: <axP-O7j86s8DqrFd@arm.com>
+References: <20261113151837.123795-1-ngocthang2710.1999@gmail.com>
+ <0e626675-c6f9-40d7-a4ae-de069154ada2@kernel.org>
+ <avzduIJralOKBgxK@arm.com>
+ <av3NBYxYXyYk_tjS@arm.com>
+ <awbq19zVSt5cqM2V@thinkstation>
+ <axKZT5kyaNJW56yb@arm.com>
+ <axKxt_M_jhbaj5Eq@thinkstation>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,59 +73,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7.3 000/742] 7.3.8-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261204100635.034361255@linuxfoundation.org>
-Content-Language: en-US
-From: Joungmin Lee <leejm516@gmail.com>
-In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axKxt_M_jhbaj5Eq@thinkstation>
 
-On 12/4/26 6:57 PM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 7.3.8 release.
-> There are 742 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sun, 06 Dec 2026 10:05:01 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.8-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
-> 
-> -------------
+On Fri, Dec 04, 2026 at 01:04:42PM +0000, Harry Yoo wrote:
+> On Fri, Dec 04, 2026 at 10:43:27AM +0000, Catalin Marinas wrote:
+> > On Wed, Nov 25, 2026 at 02:10:45PM +0000, Harry Yoo wrote:
+> > > On Wed, Nov 18, 2026 at 04:06:29PM +0000, Catalin Marinas wrote:
+> > > > On Tue, Nov 17, 2026 at 11:05:28PM +0000, Catalin Marinas wrote:
+> > > > > diff --git a/mm/slub.c b/mm/slub.c
+> > > > > index 45e077c7526c..13b8e57d6dae 100644
+> > > > > --- a/mm/slub.c
+> > > > > +++ b/mm/slub.c
+> > > > > @@ -6278,6 +6278,14 @@ bool __kfree_rcu_sheaf(struct kmem_cache *s, void *obj, unsigned int free_flags)
+> > > > > 
+> > > > >  		local_unlock(&s->cpu_sheaves->lock);
+> > > > > 
+> > > > > +		/*
+> > > > > +		 * A sheaf allocated with kmalloc_nolock() is not tracked by
+> > > > > +		 * kmemleak, so neither its objects nor the rcu callback queued
+> > > > > +		 * after it would be scanned. Fall back to defer_kfree_rcu().
+> > > > > +		 */
+> > > > > +		if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK) && !allow_spin)
+> > > > > +			goto fail;
+> > > > > +
+> > > > >  		/* Don't wake up kswapd, it will cause deadlock under pi_lock */
+> > > > >  		empty = alloc_empty_sheaf(s, __GFP_NOWARN, alloc_flags);
+> > > > >  
+> > > > 
+> > > > For the objects queued in a sheaf, rather than the !allow_spin fallback
+> > > > above, it's simpler to move the kmemleak_ignore() call in
+> > > > kvfree_call_rcu() before kfree_rcu_sheaf(), so they are treated the same
+> > > > as on the non-sheaf path.
+> > > 
+> > > No strong opinion on this but kmemleak_not_leak() would let kmemleak
+> > > track objects queued in a sheaf?
 
-Hi, Greg:
+[...]
 
-7.3.8-rc1 was built and booted successfully in my system without any
-notable regressions.
+> I'm kinda debating whether v2 is ready to be queued to slab tree as
+> it doesn't handle a sheaf allocated with !allow_spin and you suggested:
+> > For the objects queued in a sheaf, rather than the !allow_spin
+> > fallback above, it's simpler to move the kmemleak_ignore() call in
+> > kvfree_call_rcu() before kfree_rcu_sheaf(), so they are treated the
+> > same as on the non-sheaf path.
+> https://lore.kernel.org/linux-mm/av3NBYxYXyYk_tjS@arm.com
 
-Distribution: Gentoo Linux
-Architecture: x86_64 (ASUS Zenbook UM3504DA)
-CPU: AMD Ryzen 7 7735U
-iGPU: AMD Radeon 680M
+I think v2 is fine to queue. The remaining !allow_spin case only affects
+objects queued in a sheaf allocated with kmalloc_nolock(). IIUC only the
+slub kunit test_nolock() can create one. There is no other caller of
+kfree_rcu_nolock() yet.
 
-[    0.000000] Linux version 7.3.8-rc1-myllvm-gc85c34bac7e3
-(user1@gentoo-zenbook) (clang version 23.1.7, LLD 23.1.7) #2 SMP
-PREEMPT_DYNAMIC Sat Dec  5 20:13:22 KST 2026
+If we want to cover the kfree_rcu_nolock() case as well, I guess we can
+do a separate patch with the !allow_spin fallback. Moving
+kmemleak_ignore() wouldn't help since it can't be called on the nolock
+path, so I dropped that suggestion.
 
-Tested-by: Joungmin Lee <leejm516@gmail.com>
-
-Best,
-Joungmin
+-- 
+Catalin
