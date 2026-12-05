@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796488061;
-	b=PBzjCQ8nCoX9OgG70koTiOrty4jPtQZIHYJiP0S7td3gc/QlvpGE866/zMQwNA7T+Mql
-	 MyhiZPckRAT25fPKw4qhe/izdxOd4Si0eVaWw7jnJW5lDRZsxQpvRabWoHAxUx0h+Lv8J
-	 QaPaJG2xSRvm0x1XFWW2UUIhI9ta3lP0YpTSopH3R1RCKQBA28XSbcgWXWIxkxMvuavTE
-	 PHVfcwvLteM35ol2mP79uvGEtnM7TIeqHlktsgXRqqZkk7nHPvoqJKNuWgIoUmdkjcmmQ
-	 8JDvM0FLSfH8pSzoInbD/q452BfQ3wOdnYuPqelxKNrPFrcL1CG3ikZcEU1PpMgDYtg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796488061;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=6eOkNOGNGL3GQTVAOwv6siIQHqjm/j8JpfR3r8OuI5w=;
-	b=Ouyf0tS+4uJFOZRGY33kiM/laVxnVn8uuLiFExmIGNTWCaC7HURxkLAj1LJL7/Pwk0Vr
-	 BYnbrw4vLEcwUBNTj2h9YzpPKqLTdHOZdtW1DPp+s8dBPyqGNnqx8mZvs4qOO4iymfAE7
-	 9VWVi9VbdEEd3X5sJDBNrpoWrq+uy2R4u53Uds2mF0HofqNOG9qM698DkrdE7ZY0mjSup
-	 4iOnuoxM7e6zksh2wBFibHg0xwSUXmRYO4HvmrKI/d79WyKbSBt3JxrxQE2cp9MH4vpke
-	 352w6BvIhSNNOM+BZg8qTaqa4QHWJwnvX8N205R8UaX+vJjmhyxdA4FgDANRrghwaeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXkUhzY7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.181
-Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796488097;
+	b=tGE+DYuqEABgG1eN3aOZtjgoDkI1dMear1MIxeh20Ad3ZbUtT7AzYtAAQ/d17ZNXVbHs
+	 RmEyoElhGzGqyXyCHUauTjMYJ5qoCEz+m5iyuRDHaKwwhMVJcuP6ooX9Y7J5ZByhDgAUx
+	 VWge1oi1AWoYF6QPdd+2dSlsQnhosUDK5RFqNqyGV23yLikCHzxTSSuJB5YY7clC+NDcB
+	 R6oFawu739Za1ESd3Le1sXZO/m6qgsCgXM7AUMY/3cwnwwRiJ0sA1YjbhQyZRhf4yuL2z
+	 qHiS+wXPuKSe5gLRCCpVUr6r8Owo829D9fmVFooVSR1/L0q2DJQVgdHdS+EIoMtEq9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796488097;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=LCYhAgUR4xXe3nKHA3nCiaTYxn2qt6rL15uzyRK2dGE=;
+	b=kZdnHDPzJQyNamFBTy60nKCCEtuRLrvNemOnue1fF8nrv/q4RwdbBtq9N6+pBJeLGl4a
+	 bkXvV3ou1vXf28pKCl1GOJfax2vwM32yM/whZKwS+UHkXk5u3Ph7J9Cb57COf4sx78eyI
+	 ViTD8/b8q2eFsivKpfSsQCAEbTyPuiZErU9aPeFmND5f6EHdYkDafiU7vtdzIXNHAdupJ
+	 82x3N8eKmD3/Xy7oJU6LUuneUTz4px0Hpgqd6KwAq4vQM0OHADI2J+1oVNBOw4dmTbrBs
+	 wFiPcSw1wYssj+2RHxj1Wn0AS4QYR76mUdBdvnuk6rvkemo4Yr4fQ+vrTvzY7pCTKwQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THy3QVlO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CA2606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:27:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50CA2606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59231606A330;
+	Sat,  5 Dec 2026 16:28:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXkUhzY7
-Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4a451915d8aso1526936b6e.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 08:27:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796488060; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LhdPLhffPpArQBXpIk+OCa9CaOthnGa7iIK441KndEhHWlKQJQZ70S9GzTOmN0oklB
-         XR8BCBwSpRqUfIgRbn+jWJNCcAbP5njo/PBW4rSLJRGb8/forWTfnoNh49uOmR021M2S
-         vAtKJwQue1F1IAN+aGrOkle6AXVjTY0B22VmbszCCwzoQOLaaIn6uxCYMfhtKOToP3Ks
-         i1/YD6ZaCbX/py7lLZfWMPNn1uaUtP/DSm6pJsAEVB42onLJYZsMZZa6WiP1D5h+wakT
-         InQbH3iemRWXaVkw6ve4WZmweTDWA5CdFbe8XD9/oy+Vk/mceqm1jlF+QO/pMOR0JbVy
-         TXBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=6eOkNOGNGL3GQTVAOwv6siIQHqjm/j8JpfR3r8OuI5w=;
-        fh=VC43L97gKCEL78OzhLuQP+YBpWqfw4O1tFRdHAT6Ztk=;
-        b=KAscd+He7Ui2564tOmBxgqHqh7clTu9XOEZkzrmnuX4d1HRGqwUCk1vBE4IO+SgDTe
-         ZFtXtnvvEuDlumupLgJo8QmeU+LD5nYIEEPfxPG4xfRCQ2jcSFwSILSEBN0/wtmF8+yf
-         Gutc11fp0iZrNaJfgh05YkEzGD8k0Vz+h/1I03Go/lh/X5M7COQuKel0TY1kjSIqGmsc
-         rKmHqi0oinjsWxTLn+pxOZxR/WOWgT17OP0m5Le2jmppTL+I52V0qX18jsPaOZ3Wei7j
-         MKgHV5E4ysPgdNLDzppyXohxNuDem3SantOrPfQlwKAVLF1CphNcm0MIugZE15WVujmL
-         Np4Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796488060; x=1797092860; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6eOkNOGNGL3GQTVAOwv6siIQHqjm/j8JpfR3r8OuI5w=;
-        b=gXkUhzY7civ/gTjLDOZykj2vzEJgn0nTwpCIa7FHCsJNdwdxRic4X7idq0xD38sL6E
-         c3ZjyQFmJxe1/pQ2yaTqtAxMj/vUUbdep6+faduH/+fkjVfujAEKBJSxX5gO9WfBY6zM
-         CMTde1oAjhvcxJDPrU1NlB4Wlfmiv6fAqskrBV+cm75F8Wec408eejq8Sdrbqu8pkbgI
-         12mttzgwAtVI6vZFBrTn2WOahdYrsgZ1Jny6A/7FG30wk5kMnR71UERmFeqvNpxReVDR
-         pQlmX7mP6qP7JhOacXXeKYUEcWqPDmwmwaq913q2D2reNOvGchOibLpiMiYXDY5nheGA
-         wh+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796488060; x=1797092860;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6eOkNOGNGL3GQTVAOwv6siIQHqjm/j8JpfR3r8OuI5w=;
-        b=qpVByaLLgOB579DlMpZV7S1jIO8qRDsUY/mBWyBpp+mrCR1dzmxZTwWfxw+jmn1aUd
-         nBSkdhNWifIP2y7402i53zupNEESo+RFt/xbQi5YFG9HUoT7CtM2V2hd4uhaQJskDsqV
-         vxDbO3fmml68pN7g/jEXYuFSxG1OQFMuzzd3d5r4kMLqwJdb7LlmDyz40q7V6c/nIbNt
-         kJM63Kc/cy5Axr8ClmdHiU/NuifqJeuWDojVC2FzRAqVRYlY1993/hOLJ5Rv0aL8Ma0t
-         2+F4RgQc8k5pHoCtR+o/xYZpXzXuvGRlKug0Ldc2r+8XFr8LBsNndlc4GuUTT0NhgPot
-         82Zg==
-X-Forwarded-Encrypted: i=1; AL+hErHTMPZDl4lEhqlmGJgE/j6COrc4hvjQiDoqUA6iiGP8B0B2gmN3eGSbrNaxnBq55eLBWSxqHfBrI1at39A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fiYCvR8+tw7C/QXek+M2W4uIrBnKKhh5+X8geN6tRBtC/OHmQ
-	eku/2MYmKoSEcQZahJCPu8mf+3dttH4Qn6kwzQHXT91EUalWUqqkAyFumjYGWbOoGrhiMb/nqd6
-	CE76XnGwc3iGiB0aMKiE1P8I9A57HKJM=
-X-Gm-Gg: AZFdTZfkuYA9phIxWJFij2BqoYnWT+B2oF9qyXDvG0rTh1qdpWdC1L5dDLTEvtwr/NJ
-	7XVXx4g84VR3Jy28rjp+CQtoCbesLXI3v2NH+WtD77pmb0eB4y6YllUEQ+c1Yzll8Y23G/S9g3e
-	p04Z3UIraypE3aSh79TY9M1+0qbAui0jZkOipU0fY+85DwoI1f+nQSeY6Zx647vVUQdwEopqo9W
-	Q5EY6srkpdFt2q+Of4z341OscwyhwzBe/YgfAroS9ZEVPazz2LxF/1P4FkOdFFoHUuCXhzyxSi8
-	M4QbZxuQ2wWzU1e9SPp0uZ/GKVLUfwgKsZCo7P6TGZOEcp6Q7HUNTjqo/fvUEOKKkAOBrIde4tu
-	p9bKDoOKRxXzIxv46gpuxeg4ALD8fhdpBRjSu+TxCQ95bSOaF5F/jE+hJcDauLuRcRuaxFtMZRC
-	wgCf68MBb93JhV3vTeGWrdwOA+5BqwHhA=
-X-Received: by 2002:a05:6808:c1a5:b0:4f4:9314:af39 with SMTP id
- 5614622812f47-57f207f56c0mr5181884b6e.28.1796488060069; Sat, 05 Dec 2026
- 08:27:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THy3QVlO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336F31F0092B;
+	Sat,  5 Dec 2026 16:28:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796488096;
+	bh=LCYhAgUR4xXe3nKHA3nCiaTYxn2qt6rL15uzyRK2dGE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=THy3QVlOgjQ9mcUqGs1Rol8oaDZOm1zn+KfMvpd+bsqGY5MTuRs196te4owpAnz0O
+	 H2gqUa9554yzmwuchZI+InLm3/vHKkjE0PA5Ke+wMLT3+faPG+ejCL6aVk5Bh3Ndtk
+	 82kJdUJtP06R87ANlNDEU4bhU8bT1I51e2RcZRWdpgqNmXDM0fRMUjo4mzBgFJhx5h
+	 lqyGBR1vttJRG6sNqTgZwmWS0grLf2KmXMSOudVwGhUDowe6WT/0F84zteJkQxIuly
+	 YOciFjYncWoWRUjXb+BkHBTOKoeXBoGtNFtgknxoRLz3iPuC+Ox3SjiheyqqD4Hmno
+	 7hRc9kven+mcg==
+Subject:
+ Re: [PATCH net-next v6 4/7] enic: validate V2 VF configuration replies
+From: netdev-bot+sashiko@kernel.org
+To: satishkh@cisco.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sebaddel@cisco.com,
+ aradhana@cisco.com, rfaucett@cisco.com, sdf@fomichev.me
+Date: Sat, 05 Dec 2026 16:28:15 +0000
+Message-ID: <179648809576.3146.12133041257712035106@kernel.org>
+In-Reply-To: <20261204-b4-enic-sriov-v2-vf-receive-control-v6-4-ca38950bbe07@cisco.com>
+References: <20261204-b4-enic-sriov-v2-vf-receive-control-v6-4-ca38950bbe07@cisco.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,90 +64,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127061147.506129-6-ragulbaby@gmail.com> <20261203091446.3360602-6-arend.vanspriel@broadcom.com>
-In-Reply-To: <20261203091446.3360602-6-arend.vanspriel@broadcom.com>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Sun, 6 Dec 2026 00:27:03 +0800
-X-Gm-Features: Aa3M54ru2EH-uiYblZ9OikM3yDDLEJ5K5LwTrdFoskn9b_fm_THXH8fY1CTKzA0
-Message-ID: <CABOQOSXu3gkGP4GL_caT4v_LA0UmDDhiThga0rtOvLR2N=cgYg@mail.gmail.com>
-Subject: Re: [PATCH wireless-next v2 05/11] wifi: brcmsmac: round short-GI
- L-SIG lengths up to whole symbols
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: Ragul Balaji <ragulbaby@gmail.com>, linux-wireless@vger.kernel.org, 
-	Johannes Berg <johannes@sipsolutions.net>, brcm80211@lists.linux.dev, 
-	brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 3 Dec 2026 at 17:15, Arend van Spriel
-<arend.vanspriel@broadcom.com> wrote:
->
-> On Fri, 27 Nov 2026 14:11:35 +0800, Ragul Balaji <ragulbaby@gmail.com> wrote:
-> > The L-SIG length of a mixed-mode frame covers its HT part in 4 us
-> > legacy symbols.  For a short guard interval, the HT PHY's TXTIME counts
-> > the data symbols at the guard-independent bits per symbol, then rounds
-> > their 3.6 us each up to 4 us units.
-> >
-> > brcms_c_calc_lsig_len() instead divides the bits by the short-GI rate,
-> > which rounds the symbols down before scaling them and uses the rounded-
-> > up rates of the MCS table, so it can count one symbol less than the
-> > frame takes.  Count the symbols at the long-GI rate and scale them.
-> >
-> > Signed-off-by: Ragul Balaji <ragulbaby@gmail.com>
-> > Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
-> > ---
-> >  drivers/net/wireless/broadcom/brcm80211/brcmsmac/main.c | 8 +++++---
-> >  1 file changed, 5 insertions(+), 3 deletions(-)
->
-> [...]
->
-> > @@ -7114,9 +7114,8 @@ brcms_c_calc_lsig_len(struct brcms_c_info *wlc, u32 ratespec,
-> >                * the payload duration calculation matches that
-> >                * of regular ofdm
-> >                */
-> > -             /* 1000Ndbps = kbps * 4 */
-> > -             kNdps = mcs_2_rate(mcs, rspec_is40mhz(ratespec),
-> > -                                rspec_issgi(ratespec)) * 4;
-> > +             /* 1000Ndbps = kbps * 4, at the long-GI rate */
-> > +             kNdps = mcs_2_rate(mcs, rspec_is40mhz(ratespec), false) * 4;
-> >
-> >               if (rspec_stc(ratespec) == 0)
-> >                       nsyms =
-> > @@ -7129,6 +7128,9 @@ brcms_c_calc_lsig_len(struct brcms_c_info *wlc, u32 ratespec,
-> >                           CEIL((APHY_SERVICE_NBITS + 8 * mac_len +
-> >                                 APHY_TAIL_NBITS) * 1000, 2 * kNdps);
-> >
-> > +             /* short-GI symbols (3.6 us) in 4 us units, rounded up */
-> > +             if (rspec_issgi(ratespec))
-> > +                     nsyms = CEIL(nsyms * 9, 10);
-> >               /* (+3) account for HT-SIG(2) and HT-STF(1) */
-> >               nsyms += (tot_streams + 3);
-> >               /*
->
-> Please make the commit message more clear with a numeric example, such as
-> MCS7, 20 MHz, short GI and a 1500-byte MPDU: 47 HT symbols require 43 L-SIG
-> units, while the old calculation can produce 42.
->
-> As this changes the L-SIG length placed in every HT short-GI mixed-mode TX
-> header and A-MPDU, it should not be part of the shared-code refactor.
-> Please send it as a standalone fix targeting wireless, with an appropriate
-> Fixes tag.
->
-> This change better be tested on brcmsmac hardware. Do you have any devices
-> to verify this. I can have a look what I have lying around here and give it
-> a spin. Capturing a sniff would be ideal, but my setup lacks it.
-This was tested by me in a quite roundabout way, I managed to add
-BCM43227 support to brcmsmac and tested the changes there. Some other
-bugs were found, but only this one affects bcm4323x series adapters,
-so was added in. I can send some of these in as a patch series.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-About the BCM43227 port:
-Most of it was adding register accesses here and there, and totalled
-+422/-27, with about ~350 of them being lists of register access, the
-rest being quite simple new logic being added. I can also send this in
-as an RFC if anyone wishes to see it.
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-> Regards,
-> Arend
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Best regards,
-Jie Feng
+- [Medium] The ADD_DEL_MAC reply handler and the SET_PKT_FILTER reply
+  handler apply different recovery policies to the same kind of failure,…
+- [Low] This patch adds ENIC_MBOX_PF_SET_ADMIN_MAC_NOTIF/ACK and struct
+  enic_mbox_pf_set_admin_mac_notif_msg, and enic_mbox_vf_malformed_msg()…
+- [Low] enic_mbox_vf_set_pkt_filter() always includes
+  CMD_PFILTER_DIRECTED in `required`, so a directed=0 request that the…
+- [Low] The new reply handlers enic_mbox_vf_handle_add_del_mac_reply()
+  and enic_mbox_vf_handle_set_pkt_filter_reply() name their length…
+
+--
+
+enic: validate V2 VF configuration replies
+
+This adds the VF side of the V2 mailbox ADD_DEL_MAC and SET_PKT_FILTER
+operations, along with the administrative MAC protocol definitions. Each
+reply is checked for framing, echoed operations, result counts and applied
+filter flags. A malformed reply, or one reporting that the VF is no longer
+registered, forces a new VF registration.
+
+> diff --git a/drivers/net/ethernet/cisco/enic/enic_mbox.c b/drivers/net/ethernet/cisco/enic/enic_mbox.c
+> index 3579d2980a246..c042cd2769dd5 100644
+> --- a/drivers/net/ethernet/cisco/enic/enic_mbox.c
+> +++ b/drivers/net/ethernet/cisco/enic/enic_mbox.c
+
+[ ... ]
+
+> @@ -605,16 +680,166 @@ static void enic_mbox_vf_handle_reply(struct enic *enic, u8 reply_type,
+
+[ ... ]
+
+> +static void enic_mbox_vf_handle_add_del_mac_reply(struct enic *enic,
+> +						  void *payload, u16 msg_len,
+> +						  u64 msg_num)
+> +{
+
+[Severity: Low]
+This isn't a bug, but the msg_len parameter here actually receives the
+payload length. The same is true in
+enic_mbox_vf_handle_set_pkt_filter_reply(). enic_mbox_vf_process_msg()
+calls it like this:
+
+	enic_mbox_vf_handle_add_del_mac_reply(enic, payload,
+					      payload_len, msg_num);
+
+Elsewhere in this file, enic_mbox_pf_process_msg() and
+enic_mbox_recv_handler() use msg_len for le16_to_cpu(hdr->msg_len), and
+that value includes the header.
+
+The bounds checks are correct for a payload length today. Could the
+parameter be renamed to payload_len? That would make it less likely that
+a later change checks the peer-supplied mac_addr[] size against the wrong
+length.
+
+> +	struct enic_mbox_vf_add_del_mac_reply_msg *reply = payload;
+> +	enum enic_mbox_vf_reply_recovery recovery;
+
+[ ... ]
+
+> +	if (msg_len < sizeof(*reply)) {
+> +		status = enic_mbox_vf_classify_reply(true, 0, &recovery);
+> +	} else {
+> +		ret_major = le16_to_cpu(reply->reply.ret_major);
+> +		ret_minor = le16_to_cpu(reply->reply.ret_minor);
+> +		status = enic_mbox_vf_classify_reply(false, ret_major,
+> +						     &recovery);
+> +	}
+> +	if (status)
+> +		goto claim;
+
+[Severity: Medium]
+Should an errno-style ret_major be treated as indeterminate here, as it
+is for packet filters?
+
+If ret_major has bits outside ENIC_MBOX_ERR_MASK,
+enic_mbox_vf_classify_reply() returns -EIO and leaves recovery at
+ENIC_MBOX_VF_REPLY_OK. The goto then skips the per-entry checks, so the
+caller gets a plain -EIO and no reconnect happens.
+
+enic_mbox_vf_handle_set_pkt_filter_reply() handles the same condition by
+forcing a reconnect:
+
+	if (status && (ret_major & ~ENIC_MBOX_ERR_MASK))
+		recovery = ENIC_MBOX_VF_REPLY_RECONNECT;
+
+An errno-style MAC reply has no per-entry results either. The VF cannot
+tell which of up to ENIC_MBOX_MAX_MAC_OPS entries the PF applied. The
+commit message says:
+
+    A coherent top-level MAC-operation failure remains an ordinary error.
+    Reserve reconnect for malformed or indeterminate replies and explicit
+    registration loss.
+
+Nothing on this path checks whether the top-level failure is coherent.
+
+Later in the series, enic_vf_sync_mac_filters() reconnects in the caller
+when a request that includes a delete fails with a request-wide -EIO.
+enic_vf_station_addr_replace() in enic_main.c does not reconnect:
+
+	err = enic_mbox_vf_add_del_macs(enic, macs, num_macs);
+	if (err) {
+		if (READ_ONCE(enic->mbox_tx_poisoned))
+			enic_mbox_vf_link_state_set_running(enic, false);
+		return err;
+	}
+
+Every request it sends is a DEL+ADD (or DEL+DEL+ADD) compound. Suppose a
+PF applies part of one and then returns an errno-style ret_major. Could
+the VF then believe the old station filter is still installed, with no
+re-registration to correct it?
+
+The final patch in the series says supported PFs reject whole requests
+before applying any operations. The VF side doesn't enforce that.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-b4-enic-sriov-v2-vf-receive-control-v6-0-ca38950bbe07%40cisco.com
