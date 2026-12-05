@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458776;
-	b=0cVFPOT3SxCBgncNhEpQ2orngKnc8Sy9Qswu1TnlQPe4B2H3yw6QNFgnSgx91M5j6p1s
-	 ogdxH8KidYPbUZQv9kaRV75WJY/yZfC9MX2pmSt460c9d2qcIfIykhBLqg11jIUrCTp3R
-	 1mP8tpOYxccJqKasnmgWSr4czR5BOn5UoWk+Wn09nzqcHUSBuHPsw0+GT6h4WG38d2j7a
-	 BrfAU+8OksS6TYIeFy7HxjQ2YMudHmaWtg+Rhr/L0CWdCyOSzDAJ2fRoQi+8IOiL/l218
-	 H/d+Zdqf2nDDWXXxjHfXxXLalzjzHp1ZpJmNwTgsmqvX5kJ/WXiUoSz5nqY6SVvYeQA==
+	t=1796458778;
+	b=qS2aWgVfA4ji9rdB/DSa4nmhmdtcM8m1fvdVXrlZkdkXzJTtikGEWZzftHU2c3zMrY9p
+	 cVQW3V3Sp9FRELJnx47nacnRIeYLyt8SWpSc6Yw1HO9llcfB59p6aPjlu3WaDRZaPf0GA
+	 bAvRec4TpoB3TLZ1haav8uVA5OQHMo2KSVBx+MTopwzDMMF+xDSFZUR3LKRxejYmwWuqL
+	 s/SSm8EQqGOZO8ZlufvvpjtAw+u+12MbVTuuoTmgF/QOS2mNo3VgaYKbrJSELKJEReKnc
+	 tWrK9bHoOUj2HjD6VicYCoF7BvvCU6x+cVgkjqHbsYZN0vI5W4mOK/f/TRjVNVFcumw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458778;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aXE5vkjw1/qWBjmAQOrkLhpolDg5kQktY5qo3qyhqkc=;
-	b=Pbgedrfqax7pem9sSs/gV7QRo1/nxmFvspNprv3oWEAI75jz5uYGa/5FcotH+exlwA3T
-	 qx7PZ1oji63lYWnKCehoftYxdPIOF7/LKga578CFz86SWmfPuGEKfqTWeceqlpFpUzXsn
-	 IxHomiafx593280QI1Kc2GAqakxhu+gb7NdgKNx3/egpYL1PfMP20NnnoFHiXZ85RFsSi
-	 ogPS4GXrLuZPv1Ce32dWTybeLq4ZNXGlVOmcN4nc267xFolbBG2HQdWUAk2SujHoB3GSN
-	 u5fxXNmXAL/t8JDDlH2vFkhtRQZMUSzpr2lqXufBZWnOlvnL8GYYuR5fMtZND6vlmhA==
+	bh=jIttiIU0AAwvmM3BUITQkHUBQUrn2C94CM0ek5fHI+Y=;
+	b=UgZeDb3XAYF++UW6ydtcW/XUaF62Pcvh02hwdg/OIg3TjnAuD8DiSXIKngVzgxQojVZz
+	 a+Ty2/X/lMnCRmECD3rc4FZCXoE620ZH/yGcAa5gydxznJtU/VBGa1bhWn8ACcFbP/ZgE
+	 WZ0gEFvarsBDDe3pQZPCobn11z+seB2dPTg0C0bU/DUxOKZfOC03r6T04vv11WEWoEsC0
+	 mqHq4qsfmbQkBdgdAGHEaeGJXKQwn9E5y1iXEg6NhyaTkREH5MXQXMO6JQMjx35ueE91T
+	 I07MgAdZe3KOZ8J+5uvbGSPdykmKY3cGuOYF35BU8UZGGsKYfIRHh2k5z3VnL26ag3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=YF5ysJoP;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=AqaXLCN4;
 	arc=none smtp.remote-ip=115.124.30.133
 Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB476606A336
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:19:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB476606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A53606A68C
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:19:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A53606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=YF5ysJoP
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=AqaXLCN4
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796458768; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=aXE5vkjw1/qWBjmAQOrkLhpolDg5kQktY5qo3qyhqkc=;
-	b=YF5ysJoPjMax4e1tQTxrWq/weIjpeXgY3xuBET6iDNlM16xEOGmwNqs55obFWQ0QtpgV+gA1hFAk9uNdAbQqVdJDzTQ7xYchqjqGRz7UBeitCJb/pgUq1LBWJMyUXLdFDRlF8ZP0nQmDCvstF84jQX/CcnUkR/Eu7HjQhQwMkzU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGJGPae_1796458767;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGJGPae_1796458767 cluster:ay36)
+	t=1796458773; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=jIttiIU0AAwvmM3BUITQkHUBQUrn2C94CM0ek5fHI+Y=;
+	b=AqaXLCN4IsuHXBhdTvp+kMSuLedD2reDI+CPaZaOHWdo7dOoGxSjuPTKZDomS4ONXCXJEKtJ0Y2hoItajA9Y5ubMfGFqluBeVkOFntj6xAiPYI2aMBXYporGBz2lJHPNNbBGtJXxbmUtUSbmChil4kXumE8QYERhHtRb45hShpM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGJEcnK_1796458772;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGJEcnK_1796458772 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 16:19:27 +0800
+          Sat, 05 Dec 2026 16:19:33 +0800
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Heming Zhao <heming.zhao@suse.com>,
@@ -51,9 +51,9 @@ Cc: Mark Fasheh <mark@fasheh.com>,
 	ocfs2-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: [PATCH v17 03/10] ocfs2: add ocfs2_get_clusters_uncached()
-Date: Sat,  5 Dec 2026 16:19:16 +0800
-Message-Id: <20261205081923.4097763-4-joseph.qi@linux.alibaba.com>
+Subject: [PATCH v17 08/10] ocfs2: keep sub-page overwrites of written blocks on direct I/O
+Date: Sat,  5 Dec 2026 16:19:21 +0800
+Message-Id: <20261205081923.4097763-9-joseph.qi@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3
 In-Reply-To: <20261205081923.4097763-1-joseph.qi@linux.alibaba.com>
 References: <20261205081923.4097763-1-joseph.qi@linux.alibaba.com>
@@ -68,109 +68,220 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Heming Zhao <heming.zhao@suse.com>
+ocfs2_should_use_dio() demotes every non-page-aligned write to buffered
+I/O when i_blocksize(inode) < PAGE_SIZE.  The zeroing hazard it guards
+against only exists when a partial block at either end is a hole or an
+unwritten extent, or the write extends the file; a pure in-place
+overwrite of already-written blocks needs no zeroing at all.  On 16K or
+64K page kernels every ocfs2 file system has blocksize < PAGE_SIZE, so
+all sub-page O_DIRECT overwrites were taking an exclusive rw lock,
+failing IOCB_NOWAIT and going through page-cache writeback.
 
-ocfs2_get_clusters() consults the extent map cache, which merges adjacent
-on-disk records into one.  A caller that needs to operate on one on-disk
-record at a time cannot use it: the returned range may span several
-records, and inserting the lookup result back into the cache is not
-wanted either.
+Probe the partial blocks at both ends with a no-create lookup and demote
+only when one of them is not already mapped and written, or the write
+extends i_size.
 
-Factor the lookup into __ocfs2_get_clusters() with a cache flag and add
-ocfs2_get_clusters_uncached(), which reads the extent tree directly and
-leaves the cache alone.  ocfs2_get_clusters() keeps its current behaviour.
+Do this only at the second ocfs2_should_use_dio() call site, after
+generic_write_checks() has resolved O_APPEND and clamped the length and
+ocfs2_prepare_inode_for_write() has refreshed the inode.  At the first
+site ki_pos and count are not final, so the range cannot be probed
+there; leaving it undemoted is safe because the buffered path upgrades
+the rw lock later.
 
-No functional change.
+That second call site is added here.  A write demoted after
+generic_write_checks() has already been handed a PR rw lock by the first
+evaluation, and the buffered write it falls into needs EX, so it goes
+through ocfs2_dio_upgrade_rw_lock() like the other fallback paths.
 
-Co-developed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+The rw lock is held across the probe, so no other node can punch or
+truncate the range underneath it.
+
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Heming Zhao <heming.zhao@suse.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/ocfs2/extent_map.c | 34 ++++++++++++++++++++++++++--------
- fs/ocfs2/extent_map.h |  3 +++
- 2 files changed, 29 insertions(+), 8 deletions(-)
+ fs/ocfs2/aops.c | 52 ++++++++++++++++++++++++++++++
+ fs/ocfs2/aops.h |  2 ++
+ fs/ocfs2/file.c | 85 ++++++++++++++++++++++++++++++++++++++++---------
+ 3 files changed, 124 insertions(+), 15 deletions(-)
 
-diff --git a/fs/ocfs2/extent_map.c b/fs/ocfs2/extent_map.c
-index eb5dcd17d4375..2510e68fbde85 100644
---- a/fs/ocfs2/extent_map.c
-+++ b/fs/ocfs2/extent_map.c
-@@ -602,9 +602,9 @@ int ocfs2_xattr_get_clusters(struct inode *inode, u32 v_cluster,
+diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
+index 778dc37312ae0..f0c38f39e500f 100644
+--- a/fs/ocfs2/aops.c
++++ b/fs/ocfs2/aops.c
+@@ -2902,6 +2902,58 @@ int ocfs2_dio_zero_eof(struct inode *inode, loff_t pos, size_t count)
  	return ret;
  }
  
--int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
--		       u32 *p_cluster, u32 *num_clusters,
--		       unsigned int *extent_flags)
-+static int __ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags, bool cache)
- {
- 	int ret;
- 	unsigned int hole_len, flags = 0;
-@@ -617,10 +617,12 @@ int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
- 		goto out;
- 	}
- 
--	ret = ocfs2_extent_map_lookup(inode, v_cluster, p_cluster,
--				      num_clusters, extent_flags);
--	if (ret == 0)
--		goto out;
-+	if (cache) {
-+		ret = ocfs2_extent_map_lookup(inode, v_cluster, p_cluster,
-+					      num_clusters, extent_flags);
-+		if (ret == 0)
-+			goto out;
-+	}
- 
- 	ret = ocfs2_read_inode_block(inode, &di_bh);
- 	if (ret) {
-@@ -650,7 +652,8 @@ int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
- 					      p_cluster, num_clusters);
- 		flags = rec.e_flags;
- 
--		ocfs2_extent_map_insert_rec(inode, &rec);
-+		if (cache)
-+			ocfs2_extent_map_insert_rec(inode, &rec);
- 	}
- 
- 	if (extent_flags)
-@@ -661,6 +664,21 @@ int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
- 	return ret;
- }
- 
-+int ocfs2_get_clusters(struct inode *inode, u32 v_cluster, u32 *p_cluster,
-+		       u32 *num_clusters, unsigned int *extent_flags)
++/*
++ * A direct write which does not cover whole pages leaves the rest of the
++ * page untouched, and iomap only zeroes the padding up to the file system
++ * block size.  That is safe only when the partial blocks at both ends are
++ * already allocated and written; a hole or an unwritten extent there would
++ * expose stale data once the cluster is marked written.  Let buffered I/O
++ * handle those.
++ *
++ * Called with the rw lock held, so no other node can punch or truncate the
++ * range underneath us.
++ */
++bool ocfs2_dio_subpage_needs_buffered(struct inode *inode, loff_t pos,
++				      size_t count, bool nowait)
 +{
-+	return __ocfs2_get_clusters(inode, v_cluster, p_cluster, num_clusters,
-+				    extent_flags, true);
-+}
++	unsigned int blkbits = inode->i_blkbits;
++	struct ocfs2_map_block map;
++	int ret;
 +
-+int ocfs2_get_clusters_uncached(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags)
-+{
-+	return __ocfs2_get_clusters(inode, v_cluster, p_cluster, num_clusters,
-+				    extent_flags, false);
++	if (i_blocksize(inode) >= PAGE_SIZE)
++		return false;
++	if (IS_ALIGNED(pos, PAGE_SIZE) && IS_ALIGNED(pos + count, PAGE_SIZE))
++		return false;
++	if (pos + count > i_size_read(inode))
++		return true;
++
++	/*
++	 * The write does not cover whole pages, so the head block can be
++	 * unwritten even when pos is page aligned (count < PAGE_SIZE): probe
++	 * it regardless of alignment, and the tail block too when it is a
++	 * different block.  An unwritten end block means the cluster is
++	 * unwritten and a sub-page direct write would expose its unzeroed
++	 * blocks once it is converted.
++	 */
++	map.lblk = pos >> blkbits;
++	map.len = 1;
++	map.flags = 0;
++	ret = ocfs2_lock_map_blocks(inode, &map, 0, nowait);
++	if (ret || !(map.flags & OCFS2_MAP_MAPPED))
++		return true;
++
++	if (((pos + count - 1) >> blkbits) != (pos >> blkbits)) {
++		map.lblk = (pos + count - 1) >> blkbits;
++		map.len = 1;
++		map.flags = 0;
++		ret = ocfs2_lock_map_blocks(inode, &map, 0, nowait);
++		if (ret || !(map.flags & OCFS2_MAP_MAPPED))
++			return true;
++	}
++
++	return false;
 +}
 +
  /*
-  * This expects alloc_sem to be held. The allocation cannot change at
-  * all while the map is in the process of being updated.
-diff --git a/fs/ocfs2/extent_map.h b/fs/ocfs2/extent_map.h
-index bc4ed59fb9257..b5b2d511ef9d5 100644
---- a/fs/ocfs2/extent_map.h
-+++ b/fs/ocfs2/extent_map.h
-@@ -32,6 +32,9 @@ void ocfs2_extent_map_insert_rec(struct inode *inode,
+  * The most a single mapping handed out for a direct write spans.
+  * It bounds the memory of the write context, one descriptor per
+diff --git a/fs/ocfs2/aops.h b/fs/ocfs2/aops.h
+index 7336df15ca3a0..38a977938223a 100644
+--- a/fs/ocfs2/aops.h
++++ b/fs/ocfs2/aops.h
+@@ -51,6 +51,8 @@ int ocfs2_size_fits_inline_data(struct buffer_head *di_bh, u64 new_size);
+ int ocfs2_get_block(struct inode *inode, sector_t iblock,
+ 		    struct buffer_head *bh_result, int create);
+ int ocfs2_dio_zero_eof(struct inode *inode, loff_t pos, size_t count);
++bool ocfs2_dio_subpage_needs_buffered(struct inode *inode, loff_t pos,
++				      size_t count, bool nowait);
+ void ocfs2_dio_clear_orphan(struct inode *inode, loff_t end);
+ int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
+ 		    int flags);
+diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
+index fd93831de300d..481859e03227c 100644
+--- a/fs/ocfs2/file.c
++++ b/fs/ocfs2/file.c
+@@ -2425,21 +2425,6 @@ static bool ocfs2_should_use_dio(struct kiocb *iocb, struct iov_iter *iter,
+ 	    !ocfs2_supports_append_dio(osb))
+ 		return false;
  
- int ocfs2_get_clusters(struct inode *inode, u32 v_cluster, u32 *p_cluster,
- 		       u32 *num_clusters, unsigned int *extent_flags);
-+int ocfs2_get_clusters_uncached(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags);
- int ocfs2_extent_map_get_blocks(struct inode *inode, u64 v_blkno, u64 *p_blkno,
- 				u64 *ret_count, unsigned int *extent_flags);
+-	/*
+-	 * A direct write which does not cover whole pages leaves the rest of
+-	 * the page untouched. iomap only zeroes the padding up to the file
+-	 * system block size, so on a file system with a block size smaller
+-	 * than the page size the untouched blocks would expose stale data
+-	 * once the cluster is marked written. Let buffered I/O handle it.
+-	 *
+-	 * TODO: Avoid unnecessarily demoting in-place sub-page overwrites
+-	 * to buffered I/O when i_blocksize(inode) < PAGE_SIZE.
+-	 */
+-	if (iov_iter_rw(iter) == WRITE && i_blocksize(inode) < PAGE_SIZE &&
+-	    (!IS_ALIGNED(iocb->ki_pos, PAGE_SIZE) ||
+-	     !IS_ALIGNED(iocb->ki_pos + iter->count, PAGE_SIZE)))
+-		return false;
+-
+ 	return true;
+ }
  
+@@ -2583,6 +2568,76 @@ static ssize_t ocfs2_file_write_iter(struct kiocb *iocb,
+ 		goto out;
+ 	}
+ 
++	/*
++	 * generic_write_checks() has moved ki_pos to i_size for O_APPEND and
++	 * clamped the length, and ocfs2_prepare_inode_for_write() has
++	 * refreshed i_size and the inode flags under the cluster lock.  The
++	 * decisions taken before them can be stale, take them again with what
++	 * the I/O is actually going to use.
++	 */
++	if (direct_io) {
++		use_dio = ocfs2_should_use_dio(iocb, from, inode);
++
++		/*
++		 * Only now are ki_pos and the length final, so this is where
++		 * a sub-page write can be checked against the blocks it will
++		 * actually touch.  A pure overwrite of written blocks stays
++		 * direct; anything needing zeroing goes buffered.
++		 */
++		if (use_dio && iov_iter_rw(from) == WRITE &&
++		    ocfs2_dio_subpage_needs_buffered(inode, iocb->ki_pos,
++						     iov_iter_count(from),
++						     nowait))
++			use_dio = false;
++
++		/*
++		 * A demoted NOWAIT write cannot fall back to buffered I/O;
++		 * reject it here, before kiocb_modified() dirties the inode.
++		 * A write that is not even device-aligned is a permanent
++		 * error, not a transient would-block: report -EINVAL as the
++		 * direct path below would, so RWF_NOWAIT and io_uring do not
++		 * retry it forever.
++		 */
++		if (nowait && !use_dio) {
++			if (!IS_ALIGNED(iocb->ki_pos | iov_iter_alignment(from),
++					dio_align))
++				ret = -EINVAL;
++			else
++				ret = -EAGAIN;
++			goto out;
++		}
++
++		/* An extending write has to hold the rw lock EX */
++		if (use_dio && rw_level == 0 && !nowait &&
++		    iocb->ki_pos + count > i_size_read(inode)) {
++			ret = ocfs2_dio_upgrade_rw_lock(inode, &rw_level);
++			if (ret)
++				goto out;
++			/*
++			 * The upgrade dropped the rw lock, so another node may
++			 * have reflinked, punched or extended the range since
++			 * ocfs2_prepare_inode_for_write() ran.  Refresh the
++			 * inode and extent cache and redo any CoW before the
++			 * direct write maps blocks without the inode lock.
++			 */
++			ret = ocfs2_prepare_inode_for_write(file, iocb->ki_pos,
++							    count, 1);
++			if (ret < 0) {
++				if (ret != -EAGAIN)
++					mlog_errno(ret);
++				goto out;
++			}
++			/*
++			 * The inode may have changed across the lock drop, e.g.
++			 * another node truncated it and wrote inline data; take
++			 * the direct/buffered decision again so an inline-data
++			 * inode falls back to buffered I/O instead of failing
++			 * the direct mapping with -ERANGE.
++			 */
++			use_dio = ocfs2_should_use_dio(iocb, from, inode);
++		}
++	}
++
+ 	ret = kiocb_modified(iocb);
+ 	if (ret < 0)
+ 		goto out;
 -- 
 2.39.3
 
