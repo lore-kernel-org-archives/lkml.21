@@ -1,84 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796477568;
-	b=StrjGroye1DVhCxdw3Rb0xmZkILR0Z54OecoCixhlLnu1c5Y3ez5yfInRHfwUOjbYN7D
-	 OsPChE9tnGq2hxdFict2g7AEFS2t2ZXuxkhW/S4fYCt3ZTkKix9FYTYXOJhc36uAS4S5A
-	 6j6MKKZTLMWDMJQRIFZgOVrdGCQrS+sLRuunefUOFgjCwzlmr+ErAm3Htsv37Q19i+nQ4
-	 xvmYwapi82LPnXuG4KSb3vM/lnaIKCEsjxPk6aGFASyO2+uXDYOrPelzjltUVuaRhEFwW
-	 HBT8tP9ls7lkiJDDRVfg6Lguphj/7DJU/U6XSBvPHwU2HE+MsTtbmqDahPas3UXlUZQ==
+	t=1796477615;
+	b=cgswO0ZWpFMv/vqIRK4nzobPPwfIoyvrz0hDdXO2tOD1sf2p37tKppYP4jRaY5OoHZyS
+	 pt6F1CGnZusVy5gIQ11nwm3eYdiow1Z0CiId79J8hbW8DE9aGEKBBsfULEYDSoZkOerCN
+	 4oaq5uL+SxcFeX/a8eDTkzD2v4WZ6xTJ/QRksGobOD5ICyav0ozTBoKQM9fixUDG+2iZH
+	 hpsGMDy9RAHkf/j9+9s5tupRtG8JB5nOEmUM3Y6V3HW0DY0Oe9jP6SzGpvkcZBpCTL5Aj
+	 tATNrlzRyyUCDKuB/HoEQzeGWevoU3EvB6YWPmmV+15cgIJQtTpq1AtDrFc60AScR5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796477568;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=UpWRYIVB1redy2w+3pZrSiqoXgyj7korNIv2f5lv808=;
-	b=cnnIPuKFuiV6OKOKf2M7xjpa9kNoDm66QEMyoAsRM3ugc01s7xXZ3iwwtPfxb1k5NaZN
-	 EeAL6MUUliZt7QL9TexYpRXJ8e/TAgJHBCfSTLUA9MOF6QlgFKrZbuKitBfTEK0qLFUa2
-	 eEMGHPDlSJSPISl1YN1xRYHvJLnXkwlLyvANIyXCW+r39N28J6NCYiGVCJ8j8mz+JP/DH
-	 1wXI8V3kpS4GcJRjbPdGmoTPHB0VATVIy8bKC1Ebsw/J/+3eo4jLhp5B3U1FZX+WD8667
-	 aCbi6TDrb845Q8v2HGD7vVqMpmKALvk7otXyBCg8qAAWpmck1WXG0zSIgMD96a4S+CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477615;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:User-Agent:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iN/9AS8yRZFX3mVLRH+6+c0s1FAMvMeL6pp6zHr4NOE=;
+	b=e+4N7SSw51l48fEUTqdcpnzyjS7V11gypeqRgAkBk9MEIIWVXJQ1Z0G4rMIkL6lrnSIO
+	 5y4oHOIOD9CrWEzr23rP9qiO7BDnlJ9EIN/GpkTK7tmIJhv6rfNpN5+MC8nRUD9GWu7Si
+	 EHUCXeXyemb2jCRnFIirGVZ+SCZnvwCATGOdBo2k8OUkefRK/Ut36CGJZ5TPrxcOXTjMQ
+	 2BtTxaXW12pIxanqfTrneBwNc5G9R+4E1VZwUMEIynTB+5Z4FK10B6LS1OZGsT+oQs71e
+	 RYDKg9R4Bp/Qj4f92B186d85j52tVLFGtmnSeB5nWZpPALovMhPhWJAP7P78nejlxiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bFOXIafk;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=beagleboard.org;
+	spf=fail smtp.mailfrom=beagleboard.org;
+	dkim=pass header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=Q5U8jIBo;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAB2606A6A0;
-	Sat,  5 Dec 2026 13:32:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFAB2606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F80606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 13:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F80606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=beagleboard.org
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=beagleboard.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bFOXIafk
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jhTnS5261zMlvh;
-	Sat, 05 Dec 2026 14:32:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796477564;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UpWRYIVB1redy2w+3pZrSiqoXgyj7korNIv2f5lv808=;
-	b=bFOXIafkhyrnYe6XqefHeFrqYcvPyRNBMDUu7R50PltB3DQee7X0YxGQmVXlzeoKfxON/K
-	pEP4yms98pPn9nF3CQ7018zl3vTW2fYzcNICKINfgYkt1k5RnKJ3vfintCtbh1hOZBdZ8K
-	YvG9qBbPtL0Mz1nCLgt+/uUrtDP95CZUYunrdfJeSVnUxn+H9O69z7Bb0tHbSH99K75jLD
-	PvKmRxox7Sv3KM7MkIFZ/pc7NYL40o43+OLLM3nThOQpOzJitPK63yCfkiXWNagQ4FMQcd
-	U7XKq4wIQ4jDjwIOoHuyYaE5DeJdibEqfNceoN+0F9igJlzqJMnZwpHmvvFNsg==
-From: Oancea Catalin <john3@mailbox.org>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	shicenci@gmail.com,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>
-Subject: [PATCH v5 8/8] perf/core: Stop an event which overflows while it is throttled
-Date: Sat,  5 Dec 2026 15:32:21 +0200
-Message-ID: <20261205133221.3294-9-john3@mailbox.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205133221.3294-1-john3@mailbox.org>
-References: <20261205133221.3294-1-john3@mailbox.org>
+	dkim=pass (2048-bit key, unprotected) header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=Q5U8jIBo
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1916153c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 05:33:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=beagleboard.org; s=google; t=1796477614; x=1797082414; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:user-agent
+         :message-id:date:references:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=iN/9AS8yRZFX3mVLRH+6+c0s1FAMvMeL6pp6zHr4NOE=;
+        b=Q5U8jIBoqv1W5a0ZkzFqceP2TEmS+vriGvFvFlC7p+SVMU1K7smv6UIvNNXYxPJPBb
+         IOWGHNYW/Ev73K+xoYQbXWLxebNnKcgNtNUe2ms4n009WMMV4A7g2ePm0Q3EG6lCRU/R
+         D2KdH65cYKCGxQZTVJQOcYxCg5h3iFE0oIaMfA1ZNtpGzcbnzA57/fORvYadEttCTaiH
+         JgPDWP8u/Of1BN0HsfYtg/K8H9HdeGUwum8Hk1S61psRUTx8P0K5c/44WFYEJJdBkBvy
+         sexN+QouzMCvhiLKQsJWYHUe1tVKRledPBYFeC9HmTx6EKG/k32mD+4m++rp3XFQMQDD
+         qdlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796477614; x=1797082414;
+        h=content-transfer-encoding:content-type:mime-version:user-agent
+         :message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iN/9AS8yRZFX3mVLRH+6+c0s1FAMvMeL6pp6zHr4NOE=;
+        b=EJMftptfUrbka4ZZZBf6VXwnJOSIJFLbMQzIlIR3fgbHXLQfaIt7Jyj7GSNrN7/bF6
+         BfrK+JiiHp0+rHp3wsYEosIastqJW5Y56kJJYyNMOo6yQ719DOpYtlLN7tLTfKXe4vpv
+         VCFmNoW90N+Z5PHLk5CRq4Bugtay/DbB6ic48dA8Shsckxv++q22FHq+IzzrMAeUi5TN
+         C7gnkTQCCHU3LQzhl3LLWTGxWZcfggAbq7XwhkeRjyUMYIcGHef2mmI3SeNzMCRwV5RN
+         Ol3HKmK2XkLyypx6fCA84eUTF+rydJf3FTTYT+dUGhtxMFK1ze8prKHCBFegqC3H330O
+         dphA==
+X-Forwarded-Encrypted: i=1; AL+hErExMjUYgd4yaib5bzft7/MHNNetPxnoYs3sWLE/uJ/naJxzF7aUFERK5KZtMx3+ItZBQ6UuyGMpgvMQkWA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+X6pT5Y7VwOu/vAv9zklXmnQx5r2MCwmZ2wVXIxGj+J6eglGyc
+	8vA8rAOfGrM/IBWESaEN87MEkzBmQkp+qHLYdEa0OCV+URTd6g3EWUAk3aar1vvPc3vWWXiaLV/
+	3HH8=
+X-Gm-Gg: AZFdTZfSk5rDqB4AcZv/Pl9w95PNZPXQnssQ/IpT+f12ILwytgz2zx/k4XJyJIVWnmU
+	kYuDhIlL1J8mOUyFf9titnAQR5YqATzZqrf9AjvU4ccC0L1jEMctcwp9+10pawiVHb0AqNbaBUK
+	0cLUzjrKOejhDxst/VAaXVZb3A5zIuu7mkFadn4M5kYNcxSZ8dnKgb73myD5jrph8vj9ubTdkLE
+	iCzSW/+/8p+aL0BnrFczp6xOpF/7DU6Opjzhx4iBFlrlc86OVzla6qUxpK5qOUtywTpry9CgZpW
+	r1+vAVhioN8+W2WOrO9Ei7+8cscTJUJ0A5sjVfNaeCTzXrT9HrA7ue7LzAK62bbnGSv49n76SXp
+	BUQzBMl8fbKPvWvMMynT+JNDX0xNXt86X/ys3CzR7lNzpsS4J7jD2ksP169rH7aCJCH5kQnjn6L
+	w/W3LkUguqaoaHl2hsH+M+ZQpQlgnFwB15sVikAonBkvpRYOIiH84D7uI4A8uaaOVsAe08tmoPZ
+	W3gex+y8Hj6Vxmym1WxdISWZTcugbEENGhK/olJYxOEgYd5MU7HIoVlZZFCZID2FmiwuHiT1PG9
+	B9nd0VY25x41t2AgFdIBW7uqYwumXcYUvV6dcv1AYuwRmOqrUq8=
+X-Received: by 2002:a05:7022:b056:20b0:1b5:39fb:c6ba with SMTP id a92af1059eb24-1b5d726df1cmr4865044c88.35.1796477613928;
+        Sat, 05 Dec 2026 05:33:33 -0800 (PST)
+Received: from lpfedora ([2405:201:2044:e837:e8dd:ccc0:b676:593b])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm15418975c88.3.2026.12.05.05.33.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 05:33:33 -0800 (PST)
+From: Ayush Singh <ayush@beagleboard.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Ayush Singh <ayush@beagleboard.org>,  Len Brown <lenb@kernel.org>,
+  linux-acpi@vger.kernel.org,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] ACPI: power: Evaluate power resource _ON methods
+ exclusively
+In-Reply-To: <CAJZ5v0hDfmVNPVoJ+HOpRGjTh-4_OY6+eQtmToJGuvSsT1LEcA@mail.gmail.com>
+References: <20261126-ssd-fix-v2-1-32c91f6532e3@beagleboard.org>
+	<CAJZ5v0hDfmVNPVoJ+HOpRGjTh-4_OY6+eQtmToJGuvSsT1LEcA@mail.gmail.com>
+Date: Sat, 05 Dec 2026 19:03:28 +0530
+Message-ID: <87zeuj6edz.fsf@beagleboard.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,171 +101,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: 1kxe875txuds63qjegrcroaadr3e1qd7
-X-MBO-RS-ID: fec0b869dda0a41a65c
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The overflow of an event which has the throttle mark is not accounted.
-An event which counts with the mark set is therefore never throttled:
-it interrupts at its full rate until the tick unthrottles its group.
+"Rafael J. Wysocki (Intel)" <rafael@kernel.org> writes:
 
-perf_event_unthrottle() clears the mark and then starts the event. An
-NMI which throttles the group between the two marks the event again,
-and it is started with the mark:
+> On Thu, Nov 26, 2026 at 6:21=E2=80=AFPM Ayush Singh <ayush@beagleboard.or=
+g> wrote:
+>>
+>> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan), the NVMe drive in
+>> the second M.2 slot is frequently lost after resuming from s2idle:
+>>
+>>   pcieport 0000:00:02.1: broken device, retraining non-functional downst=
+ream link at 2.5GT/s
+>>   pcieport 0000:00:02.1: retraining failed
+>>   pcieport 0000:00:02.1: Data Link Layer Link Active not set in 100 msec
+>>   nvme nvme1: Disabling device after reset failure: -19
+>>
+>> The _ON methods of the two M.2 slots' power resources update a clock
+>> control register shared by both slots without any locking, and sleep in
+>> the middle of the update. Since the root ports are resumed
+>> asynchronously, the two methods can run concurrently, and one of them
+>> can undo the other's change, leaving that slot's reference clock
+>> disabled. Its link then never trains.
+>>
+>> The same symptom has been reported on the closely related IdeaPad Pro 5
+>> 14AKP10 (83JL) [0], which likely has the same problem and should be
+>> fixed by this as well.
+>>
+>> Evaluate power resource _ON methods one at a time using the
+>> acpi_evaluate_object_exclusive() helper. With this, 20/20
+>> s2idle cycles succeeded, versus failure within 1-2 cycles before.
+>> Also tested in normal laptop usage for a few days.
+>>
+>> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+>>
+>> Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
+>> Assisted-by: claude-opus-5-5
+>> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
+>> ---
+>> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan, BIOS QFCN29WW),
+>> the NVMe drive behind root port 00:02.1 (ACPI GPP3) is lost on nearly
+>> every s2idle resume, while the drive in the other M.2 slot (GP10) always
+>> comes back. Updating to the latest BIOS did not help, and neither did
+>> disabling SSD power management via kernel parameters or recovering the
+>> device from userspace.
+>>
+>> The "broken device, retraining non-functional downstream link at
+>> 2.5GT/s" / "retraining failed" messages come from the Target Speed quirk
+>> reacting to a link that cannot train at all. The actual cause is a race
+>> between the two slots' power resource _ON methods in firmware, which
+>> can leave one slot's reference clock disabled, as described in the
+>> patch. I can share the relevant AML and debug logs if useful.
+>>
+>> Testing: 20/20 s2idle cycles with real S0i3 residency, versus failure
+>> within 1-2 cycles without the patch. I have also done normal daily use
+>> testing outside of synthetic suspend.
+>>
+>> The IdeaPad Pro 5 14AKP10 (83JL) appears to have the same problem on
+>> the same root port [0].
+>>
+>> As suggested, we now use acpi_evaluate_object_exclusive
+>> unconditionally.
+>>
+>> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+>> ---
+>> Changes in v2:
+>> - Switch to using acpi_evaluate_object_exclusive() unconditionally
+>> - Link to v1: https://lore.kernel.org/r/20261124-ssd-fix-v1-1-ee8ef43190=
+b1@beagleboard.org
+>> ---
+>>  drivers/acpi/power.c | 2 +-
+>>  1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
+>> index 23a4e207a01e..82c8af6f8c7a 100644
+>> --- a/drivers/acpi/power.c
+>> +++ b/drivers/acpi/power.c
+>> @@ -368,7 +368,7 @@ static int __acpi_power_on(struct acpi_power_resourc=
+e *resource)
+>>         struct acpi_power_dependent_device *dep;
+>>         acpi_status status =3D AE_OK;
+>>
+>> -       status =3D acpi_evaluate_object(handle, "_ON", NULL, NULL);
+>> +       status =3D acpi_evaluate_object_exclusive(handle, "_ON", NULL, N=
+ULL);
+>>         if (ACPI_FAILURE(status)) {
+>>                 resource->state =3D ACPI_POWER_RESOURCE_STATE_UNKNOWN;
+>>                 return -ENODEV;
+>>
+>> ---
+>
+> Unfortunately, this doesn't work for reasons explained by Sashiko:
+>
+> https://sashiko.dev/#/patchset/20261126-ssd-fix-v2-1-32c91f6532e3%40beagl=
+eboard.org
+>
+> So after all, using a separate lock around _ON and _OFF evaluation is
+> a better approach.
 
-  perf_event_unthrottle(event)        NMI of another event of the group
-    hw.throttled = 0
-                                      perf_event_throttle_group()
-                                        hw.throttled = 1
-                                        pmu->stop(), not started yet
-    pmu->start()
+In patch v1, I was only serializing _ON. At least in my particular case,
+there was no problem related to _OFF methods. Do you want both serialized?
 
-The callers disable the PMU, but that does not rule the NMI out. A KVM
-guest which uses x86_pmu_handle_irq() gets such NMIs while its PMU is
-disabled.
+Best Regards,
+Ayush Singh
 
-Stop an event which overflows with the mark set. Its group is
-throttled then, and the tick starts the event again with the group.
-
-Do not do that while perf_event_throttle_group() runs on this CPU. The
-event can be one which that walk has marked and is stopping, and a
-second stop from an NMI inside the first one gives the warning in
-x86_pmu_stop() which the previous patch describes.
-
-__perf_event_period() starts the event before it clears the mark, and
-does not start it a second time. An overflow in between would leave
-the event stopped. Unthrottle the group first there.
-
-I could not hit the window with the series applied. Without the first
-patch of the series the hardware events count while
-__perf_event_period() unthrottles the group, and its test, with
-periods of 1000 and 500 for the two hardware events, hangs a KVM guest
-on a Ryzen 9 7945HX. With this patch the test completes, in two of
-two boots.
-
-An AI coding assistant (Claude Code) was used in the analysis and in
-writing the patch.
-
-Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-Signed-off-by: Oancea Catalin <john3@mailbox.org>
-Cc: stable@vger.kernel.org
----
-New in v5. Patch 2 relies on an event with the throttle mark being
-stopped. Patch 1 closes the one path I found on which that does not
-hold. This patch is for the case that one is left: whatever starts an
-event with the mark, its first overflow stops it.
-
-The NMI with the PMU disabled is from a debug print in the guest,
-with the generic handler (clearcpuid=perfmon_v2) and patches 1 to 7:
-32 throttles from an NMI inside the unthrottle walk of
-__perf_event_period() in 18 runs of perloop (notes of patch 1), each
-with the PMU of the context disabled. None with the PerfMonV2 handler.
-I have no such print from bare metal.
-
-The test of the changelog is perloop with both hardware events
-overflowing, one sample per tick, four runs of 10 seconds with periods
-from 100 to 5000, same guest, without patch 1:
-
-  patches 2 to 7      the guest stops answering in the third run
-                      (periods 1000 and 500), as with v4
-  patches 2 to 8      runs, 2 of 2 boots
-
-Both still give the warnings which patch 1 fixes. All eight patches:
-no warning in that test.
-
-With the whole series I forced the window with a test-only hook:
-every 7th unthrottle of a hardware event throttles the group between
-the two lines of the diagram. On a Core i7-14700T, bare metal, that
-gave 8.5 million such starts in the tests of patches 1, 2 and 7. The
-event was stopped at its overflow in 4.50 million of them, and all
-tests complete. With the stop of this patch switched off, the KVM
-guest stops answering in perloop (periods 5000 and 2000), with both
-handlers; with the stop the same runs complete.
-
-In the other 4.01 million the next unthrottle came before the
-overflow and started an event which was running: the warning in
-x86_pmu_start(). This patch does not change that. As far as I can
-see mainline warns the same way if an NMI throttles a group there.
-
-The change in __perf_event_period() is not from a test. The event
-was started with the mark there, and the mark was cleared afterwards
-without a start. I have no case in which the event overflows between
-the two: its PMU is disabled and the counter has just been reloaded.
-The order is now the one perf_event_unthrottle() has.
-
-pmu->stop() on an event which is stopped already is what the tick and
-__perf_event_period() do today for a throttled event, and the x86
-handlers now report the overflow of a sibling which the throttle of
-the same NMI has stopped, so this path runs in every test of the
-series.
-
-It is a patch of its own so that patches 2 to 5 stay what was posted
-as v4.
-
- kernel/events/core.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index fdc7335c7321..9706c2ea69f4 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -2827,13 +2827,18 @@ static void perf_event_unthrottle_group(struct perf_event *event, bool skip_star
- 		perf_event_unthrottle(sibling, skip_start_event ? sibling != event : true);
- }
- 
-+/* Nonzero while perf_event_throttle_group() walks a group on this CPU. */
-+static DEFINE_PER_CPU(int, perf_throttling);
-+
- static void perf_event_throttle_group(struct perf_event *event)
- {
- 	struct perf_event *sibling, *leader = event->group_leader;
- 
-+	__this_cpu_inc(perf_throttling);
- 	perf_event_throttle(leader);
- 	for_each_sibling_event(sibling, leader)
- 		perf_event_throttle(sibling);
-+	__this_cpu_dec(perf_throttling);
- }
- 
- static int
-@@ -6581,15 +6586,17 @@ static void __perf_event_period(struct perf_event *event,
- 	local64_set(&event->hw.period_left, 0);
- 
- 	if (active) {
--		event->pmu->start(event, PERF_EF_RELOAD);
- 		/*
- 		 * Once the period is force-reset, the event starts immediately.
- 		 * But the event/group could be throttled. Unthrottle the
- 		 * event/group now to avoid the next tick trying to unthrottle
--		 * while we already re-started the event/group.
-+		 * while we already re-started the event/group. Do that before
-+		 * the start: an event which overflows while it is throttled is
-+		 * stopped, and nothing would start it again.
- 		 */
- 		if (event->hw.throttled)
- 			perf_event_unthrottle_group(event, true);
-+		event->pmu->start(event, PERF_EF_RELOAD);
- 		perf_pmu_enable(event->pmu_ctx->pmu);
- 	}
- }
-@@ -10788,9 +10795,16 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
- 	 * perf_event_throttle() has stopped it, or one that was pending when
- 	 * it was stopped. Do not account it, that could throttle the group a
- 	 * second time.
-+	 *
-+	 * Nothing would throttle an event which counts with the mark set, so
-+	 * stop it here. Not inside a throttle on this CPU: that one stops the
-+	 * events it has marked itself.
- 	 */
--	if (unlikely(hwc->throttled))
-+	if (unlikely(hwc->throttled)) {
-+		if (!__this_cpu_read(perf_throttling))
-+			event->pmu->stop(event, 0);
- 		return 1;
-+	}
- 
- 	seq = __this_cpu_read(perf_throttled_seq);
- 	if (seq != hwc->interrupts_seq) {
--- 
-2.56.1
-
+--=20
+BeagleBoard.org Foundation
+https://www.beagleboard.org
