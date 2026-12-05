@@ -1,100 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796439723;
-	b=noyLbD/uy3gL32x3PcJ3FwUvagm4l/yAw0fy7KbhOmZV4o/MVT71w6tXzdnn42OoyMoQ
-	 wo580CMBtlcYI/4kIVxP1I0rw3+sax0ZtXmIPms6iHkhcTSf59T7ZJnVhm0cQD9rfnLLy
-	 Nfw/SSYgBSs61yUlmZlx/QuYj61f4vwxp3jh6+1JbeG1I+sP+xXJjfIOwVsl0P0F/N4Ld
-	 fzxdOKX+2k31DppXhWe3lb6nRK38VtLxSgbdid/3KkWHA022rbN94kC8FHSmMjzlgn2B9
-	 SKewaLsXsaWAMhSEHeFiL/oxb5U3cIbC+AvBCJd3/iRUpPS2wHt/m1UVFqHv1FFK+WA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796439723;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=QiY04OpOLU3KEVjbIA4jrGEEianm0XvPgjHW5J4xdwo=;
-	b=NUI2VeSgq+u8mXGWhUwXO3IWacst+JputIY/7XkG6NPvdE9LSvdL2A5Vt7INb5D/mHnC
-	 iSW07mDVU3Md9rdF7WU5hbtYQ2XpLMAjomFLZGZznWeXx7EqLZZnPAuP+Bsm9y/mmaiKf
-	 z6WPtB5MmoDD3AB2ntqiAz1NMf+tsy6+Q3NOLgWeVM1XVlo4NpvkoQ6g+jcGJe6k67cal
-	 VjSrWOeFtbAklvoNXhiU5SlcUsbouKVs73bfPjUTZ9c/vlh0l8e9RInPpAUDKG6fHdo/b
-	 GLUuPs7EZupZVo5KJW+stHHhkS3pEfU4NZkfcdKdF8uSh/uE2pDsY78RPpLft4jTxVw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L+YKwreZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796439869;
+	b=nFB1ifRqVG0zjppleFsFaobELuAIRyfTQQQ/YK511m7DVIek13IvNYZLql883vlRdMpI
+	 Yf0AwbQ5V/9o2aft2K/c+NZKcNNvDKQ+3GKK9R0jJljQsmNIsuMxJ3IaV0pYxQoRP3x1H
+	 Ph+oml+D08djDqsg6Gfmv/eR7SCFxdOMdjn+WoXkqpEfUN3chasU6go/nzuYf934Pfj1+
+	 2Q5X7QQc/cXkI3r1qMqJQhppblLhwEcczLajvs4EKNbby6rWuf682/vz95Fj2N2k0jdha
+	 tgYPQIQPAJY3Ggx8IuScO0Kn+3SrPfwev2aenGJluGrAaiXSaRvfSpgieNMiKkHyLBw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796439869;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=gXQCsvqcCBf+KmjbBohuG8DHrT+3A7MFkgt6O2Bz6rI=;
+	b=U2nB16t04+Z1aw9KfjKnRj/+Vgm4VxmMTfKSdqOdx2Gu6daeYO84Ptllz6c7CswM780V
+	 XpIW0Dct5ThGsc/csbAO28p6QxWfajoh9/KHKU7WeNFZrW4B2VhsnZcBldk2jxf7+gV4K
+	 0gkbKfy1ncRkJRf8/cZxQlLoyH6+qtAJdIm/d8xuI1CKo2zQIQ4KenxP8jdrg+tXszNs8
+	 I9MPw2q0g2GF4zYXDJTzaJkE9Av//2l+aiwLSBlSfAnvT2YoUbC3CUuZ6FX+LRiEqQxMC
+	 X/YnrfQ7ZPpdK7WwAkbRVde5ogamSdMqwbvcEzj1P3Bf+HEH3ghrZCpZ25cPnAywxhQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=fQ0qutuu;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1304606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 03:02:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1304606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AED1606A322;
+	Sat,  5 Dec 2026 03:04:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AED1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L+YKwreZ
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71baaabbbb1so446385eaf.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 19:02:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796439722; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lwYYGySy/R+wdkL+8BRVKRl4pU6WnpUibhh7g2rDmPZhP3e4Svm2XJd3fCLNKjCER/
-         AHfdf3LTOWWIb1ng+UVRDm/E4mVd1DFpO0g+fDaad1gXUTRHCQhUqKeLtCwXIPJ4WQLr
-         K4iIEfepXbdyQPEi813MMEQ9fI5MGRD6brv3UdPXQ+DW8fDDp7f7yx6L1PT4OokFZpCr
-         aAH0rTmWj0OPOfy1NNyUkZAlzBVnfWlErtXrxZx3XHxQrErGQ8AOsZe6pK2hew0G+nhy
-         kXEw8E1ODCMighDKgd8XnUSlPNeLXGce0jCHD6h24JrkYwSY0pIz0/Vxn6avSYZKbLEQ
-         iu5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=QiY04OpOLU3KEVjbIA4jrGEEianm0XvPgjHW5J4xdwo=;
-        fh=5hf2j0U7Eq2BRtL2fzohXr3j+g5aVfwlFChIeVtcA4I=;
-        b=O3jVgNVn+ovGsOhJJH8J7/8hfh8u9M5ULFTsLcGzrZ2ffGVWxat63a5r183sO9ubuS
-         HE5m2qVnW6c1rUTAmJexdWl44X4m5Q/SgpZlQlU0OmrK1T4imUWITgi9jzG0FbywSNfg
-         k1o+I4TfGntYLOXh5ssLyk2H6ylzJhQc5sKscRAmQIxGniPUHjPmJJnrAWJGTavo4/6D
-         Bdi0+fvvOxgZqoG1ycI7yOOKj1jPmV6x/NsnOKY64w4EAAQfyRLS4Faa6Tfk9k36ZWKt
-         05JyTX5MBBQi7J6gsFYQZth82GO1nwZpZNaok773BpQ30G7WfpU79jUnu360aE/GfZnG
-         Xivw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796439722; x=1797044522; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QiY04OpOLU3KEVjbIA4jrGEEianm0XvPgjHW5J4xdwo=;
-        b=L+YKwreZbJoHHJJX9wAdy9NZpvXoJSOoqVW02KwSXfxCY29SupxudAibH4B8Lz9pfi
-         NL+I9ZQzlBozW9iBfqhLaIF5a4i+YkEnxlukD25lvoUlGv76XSAUOZA8KyA3WYzDgFna
-         LmqhuW19ysy8aKr53/5NuXz1eGRQ0T0ztKhYHOlm4xlNuSl4M54ELHu030gIGTUeTSiW
-         WPi1X0Xol1Ntx28X41YxXYXYV3JhSXPGZLFpofj3rM8yJFtZX+T/El6gFZ2m5RN4wz+r
-         LGjhAmwlmYL6BVEX/HL93Pai13TRoMOiOm/nrSxXWP7EuYtiGh9CwCywIxZUNDe9XHj0
-         WMeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796439722; x=1797044522;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QiY04OpOLU3KEVjbIA4jrGEEianm0XvPgjHW5J4xdwo=;
-        b=FatJeDHIewpHWXMdCgcPSEe2m16nRjjJOpirddUUAZINErRZrd4NKI/maH8bOIxecg
-         hcYTynvDe5YY1E5sl6chTnZuJYuzru0NdqivLnPaDbbZR+dtSLd6umECYxq/0HQAyohK
-         /PwlsRoP6drGgUVYQq2bo+KcAU3hEr3tYeAMN3/Pg5eYoWtYdxBl+rmFVDbbQL6PwDUN
-         6qofFo3iwdUqqa2zQZHWUX//tOm/p1fFNF+eTknswtXVN30+t3qQDZRcTEQ4EMO5nrJZ
-         3icS1fcAImOBjprsheySdsm3iP8JzDB4BknqmkMO1LfkaSmG34mozKO9JxuMnbhi8s8v
-         VDaQ==
-X-Forwarded-Encrypted: i=1; AL+hErFal3I7GRvVPvCFazpQLFCTCszztTowwPPbqlL8/R0wrt5aCql+OnFbKwoStLzz3ubwcYVM4ub+lrsLLuY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/AWHZgiJDTgL49psG4WD2Qmgt2etD5i4WG7frg/cfij9lSzKjY
-	tlKap4g0cv6hACsWIWjpS1knko6RQbnAB1uMIGstLoQYEOzTPCEG9z9WmMPDeet7HDmOGwqYyJr
-	1m2ubVU4xqJ5hEM915SaOOywgPSboBNI=
-X-Gm-Gg: AZFdTZfa5xwTU9UQPqO75kD298kaIbmD0pt45fw0yPbBkKgi0fKf6vjcNj0jnHy3aMx
-	Tlqlv82PdXNIRDo5kPgUM4oxgUxh5fjCH9+1OjROVxT+hst1Is/m8cF3Vvs4rI6P+H8v4FP1nrV
-	O28i7nXg5CJIir8dra8ONO/XigA3LlF5rVsDwuo2Nm6vLsDW9r77q1DXAMVMzxNoPkRJF7yy41R
-	/31FKmBodEOo7WtoKY0U8zxKG0o40tmKKJc3yBVAZFRcPJ5pDDh7GVWpoF8RYuLgz/2gfDxRjFa
-	1jaDcNGPD94fBI/ak1DUNZ3+qe/ml5b6ovzx+eq8qkiHcqpgEbJDR4tTTFoOhQv74/ZJwiBjj6b
-	VqtrsysJzyON4xoaS6maOxGlRJevUpWHyPdV9+AyJUfjV/UDF28RpEILKdcK/KjxT07kRpZPRRK
-	1Vlc9iQp6Z+HhNaFZAHllsNNliS8YggeHUdwrHB1H4OZ0beo/K9S4njoRwZXgUmPpYjvwYFRp2
-X-Received: by 2002:a05:6820:c746:b0:70e:2d38:4b86 with SMTP id
- 006d021491bc7-71bf206fbf8mr2842248eaf.16.1796439721812; Fri, 04 Dec 2026
- 19:02:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=fQ0qutuu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=gXQCsvqcCBf+KmjbBohuG8DHrT+3A7MFkgt6O2Bz6rI=; b=fQ0qut
+	uuGZ5yXZVm6mJqI/FxkQ5SUt0CLp4O3FqHyN9xgbO0tAecYtKVYzVXVvGbbHMmlmor/Ut0NKSnqOu
+	491+G/gGLGi/R0FN/nsDH/dxFzyxo+fXvJjwlAVarHSY4hZ0G3wH7yRLI6E10x9S3FcrBflwbPT8W
+	dYqw1n0q18ZT2ue7/3c+200pQZhLbfFMYaSNpMB13/otZ5yBc41GfPN+xupARruBfGh/3uuMJ1bCl
+	KiPlF/2eUPOfK77Zk6qNeO/5f2eg2j5SKCHelQqcz5tjwKaFpa1y8222BrybFSmwDhch7hL7cIbSz
+	80TI0FVsrM7tfA7NGxG15bQqO9XA==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xZg2I-00000002f1T-1vlR;
+	Sat, 05 Dec 2026 03:02:06 +0000
+Message-ID: <57c599d4b5f718579a74a8f1bad0296064e1f45c.camel@surriel.com>
+Subject: Re: [PATCH v2 23/31] mm/mempolicy: check access under
+ exec_update_lock
+From: Rik van Riel <riel@surriel.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
+ <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
+ Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
+ Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
+ <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
+ Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
+ <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
+ <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
+ <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
+ <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
+ <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
+ <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
+ <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
+ <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
+ Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
+ Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
+ David Rientjes <rientjes@google.com>, Shakeel Butt	
+ <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
+ <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
+ <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
+ <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
+ Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
+ <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
+ <James.Bottomley@HansenPartnership.com>, Felix Kuehling
+ <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
+ <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
+ <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
+ Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
+ <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
+ <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
+ <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
+ <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
+ Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
+ <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
+ Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
+ <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason
+	 <mason@kernel.org>, Oleg Nesterov <oleg@redhat.com>
+Date: Fri, 04 Dec 2026 22:02:06 -0500
+In-Reply-To: <20261204-fixes_core_3-v2-23-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+	 <20261204-fixes_core_3-v2-23-9aad65727632@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,47 +136,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120090022.44526-1-dennylin0707@gmail.com>
- <CAGEkeHcFgMC52C6JTvFNvf764u1Ywk=4wRF8+CX4nhLwEkO5_g@mail.gmail.com> <CH8PR11MB403433CCBD723F063E78BFFC25FC4A2@CH8PR11MB403433.namprd11.prod.outlook.com>
-In-Reply-To: <CH8PR11MB403433CCBD723F063E78BFFC25FC4A2@CH8PR11MB403433.namprd11.prod.outlook.com>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Fri, 4 Dec 2026 19:01:50 -0800
-X-Gm-Features: Aa3M54rK9eDUsOii1nrwqhHiUPVDewK99bPZxZ5EmknyOAIFoebAqlGP892b9rM
-Message-ID: <CAGEkeHcBWzb_R_sZa9-knUn2H802WQpzhdqOJnj87hkB3o7e7A@mail.gmail.com>
-Subject: Re: [PATCH v2] fs/resctrl: Use open-time credentials for task move
- permission checks
-To: "Luck, Tony" <tony.luck@intel.com>
-Cc: "Chatre, Reinette" <reinette.chatre@intel.com>, "x86@kernel.org" <x86@kernel.org>, 
-	"Dave.Martin@arm.com" <Dave.Martin@arm.com>, "james.morse@arm.com" <james.morse@arm.com>, 
-	"babu.moger@amd.com" <babu.moger@amd.com>, "ben.horgan@arm.com" <ben.horgan@arm.com>, 
-	"fustini@kernel.org" <fustini@kernel.org>, "tglx@kernel.org" <tglx@kernel.org>, 
-	"josef@toxicpanda.com" <josef@toxicpanda.com>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "fenghuay@nvidia.com" <fenghuay@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
 
-> I don't understand how the "trick" happens. I looked at the cgroup fix
-> this is modelled on, and see the same pattern. But without details of
-> the trick. The cgroup commit has a Reported-by tag, but no Link: to
-> that report.
+On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+>=20
+> The access check in migrate_pages() can race with concurrent
+> execve(): if
+> the target task execs a setuid binary, migrate_pages() can migrate
+> the
+> pages of the new mm, which the checks would otherwise deny. The
+> impact
+> is limited, but we should just handle it consistently.
+>=20
+> kernel_migrate_pages() calls ptrace_may_access() on the target and
+> takes
+> its mm with get_task_mm() later, so the credentials that the check
+> sees
+> have to belong to that mm. execve() replaces the mm in exec_mmap()
+> and
+> the credentials in commit_creds(), and holds signal->exec_update_lock
+> for writing across both.
+>=20
+> Let's fix it by holding the target's exec_update_lock for reading
+> until
+> we have grabbed the mm, as move_pages() does ever since
+> commit 13f77972b94c ("mm/migrate: find_mm_struct: fix race between
+> security checks and suid exec").
+>=20
+> Regarding dropping the RCU read lock earlier, as explained by Oleg:
+>=20
+> =C2=A0 "kernel_migrate_pages() calls ptrace_may_access() under
+> rcu_read_lock()
+> =C2=A0 for no reason. This is a leftover from before the commit
+> 313674661925
+> =C2=A0 ("Unify migrate_pages and move_pages access checks"), where
+> =C2=A0 rcu_read_lock() was needed to protect __task_cred(task).
+>=20
+> =C2=A0 So we can drop the RCU lock right after get_task_struct()."
+>=20
+> Waiting for concurrent execve() is not really relevant, and
+> move_pages()
+> already does the same.
+>=20
+> This has low urgency, as the impact is limited. No need to CC stable.
+>=20
+> Fixes: 313674661925 ("Unify migrate_pages and move_pages access
+> checks")
+> Reported-by: Oleg Nesterov <oleg@redhat.com>
+> Closes: https://lore.kernel.org/r/ahMt6xyUNnacZU8-@redhat.com
+> Suggested-by: Oleg Nesterov <oleg@redhat.com>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify description and comment ]
+> Acked-by: Gregory Price (Meta) <gourry@gourry.net>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>=20
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
-1. Root gives alice a group's tasks file:
-     chown alice /sys/fs/resctrl/g1/tasks
-2. Alice runs:
-     sudo -S -p "$pid" true < /dev/null 2> /sys/fs/resctrl/g1/tasks
-   sudo writes the prompt, i.e. the PID, to stderr with euid 0 before
-   authenticating.
-3. The euid 0 test passes and the task moves into g1, even when alice
-   does not own it.
-
-I checked only the sudo part, with sudo 1.9.15p5 as uid 65534: euid 0
-while prompting, and the prompt is a write of its own. Steps 1 and 3
-are from reading the code; I have no RDT hardware to run them.
-
-The cgroup selftest test_cgcore_lesser_euid_open() checks the same
-thing on cgroup.procs: it opens the file with a non-root euid, goes
-back to euid 0, and expects the write through that fd to fail with
-EACCES:
-https://lore.kernel.org/all/20211209214707.805617-6-tj@kernel.org/
-
-Thanks,
-Hungyu
+--=20
+All Rights Reversed.
