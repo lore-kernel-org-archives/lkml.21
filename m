@@ -1,54 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.150.92.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796480300;
-	b=4wDaBFDApI+BUUs1Wbpc84YPBTqKBWfQ9JoVyGyuxWatesHBj2ewPZTaKowvTvlbURyg
-	 H+MXCg2cJlDE7znHndBTAch+HZdpspFZ+LeetxdIG2n7n6nldCv9nX2xgy/0k/NK8XZw2
-	 q5o2Zmv5SIgCvB4Sz3kbOeyMxxDo/wQPqvRyRfxGZ3buWLNj1B0JPhQjoL7hpcSY0HkWw
-	 VbjMMEu2V6+vOqLpz9gRNi9cMk8M/UqeBzp3UKj2j5ZUc/5L3lUBkFu8chI/GvGOiMtgt
-	 h43E1AlTDKVoIcp2zUX9jVxBCmkFc9WuseAOnyZRP8+iS2mdI43rnepoSnsBOuv2c4Q==
+	t=1796480328;
+	b=mcrvjgxQQK3XMENePxxdJEDXcAI5huQwiDUP7t0xxAlkgXZJkyRrcAT3diiFeuSnt9Zq
+	 ydOvL4oBo6nHEATvaD5X6tU9IAx7jTc3YXGcYxud4e+Hj05btCc08es9S59+3ZnFmt509
+	 erY3Ygvbi3yVvY0vMifqea9f0DT2yoJks04LKbqzIsHrp1iMYqEJ3bivibjv4pdw9In1M
+	 NOM5cMXxdskcfenob4SMivniUH5FtbFiZD7vy0cKhYtlhzs37gXGRzIHgP1eH0eoo2Gka
+	 SuaRnaoYnc7vBdQ7k7fj3ueTm00fdr2uQmRQgZzuJIQL2Qugbtd6WisPKj/didvtZMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796480300;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=U1JpUsZsvqs4l6SV5H1VMb6Amut+CIYr2Y8XhynLUdo=;
-	b=uh/bLOjsYRcCjwtzJzvJiYJRCPeNCynoKusChZ6I2kOVd/Fy18/8aVJBm6f+DjlNnh5q
-	 Uh8jJuZ4T2jHmAG+1IDx5/ulPm2CZuCpS22rbSDRI5m+xfBxi1+CrpFbR4mZOpP8sJmVB
-	 uZNHR8NTFmR6rpXpvyiT/+AicT67BTlfgVXH6ri9K4sXanIpOA480g1FX3LnhAgR76bYL
-	 MKXP+j6vjSxxmoa4SWqUybErqu5k8vvsw0IOkY6nThFaSx2hNVwligNk+cXNACD+e1pwi
-	 fkDYWkHXUuYyoZrsWzI7KgBsWty8i64SGehoqlSRWq5kLxuDzuQxSz5SiGP5CQ7IoeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480328;
+	h=DMARC-Filter:Received:Received:Received:X-Authinfo:
+	 X-Hiworks-Remote-IP:X-Hiworks-User:X-MailFrom-INFO:Received:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=q83Q+D7dSbv9rAkg1dqEbx/uAfyV5OKynVzVlliveEQ=;
+	b=bQDs+jgsgSD5rLILenK1i2OEJ3tD/uyiQCSTCNP/olEd5PNQnh4kRo/hrGlpcbmLuRf+
+	 DfhbHrrXWQ8ezbeHluNpNGbWTDlLy4g36ut0jA179WtKnLkbDg6FRkfvr3EcEi3ISI3ov
+	 D5lDJM2+vw6tWWX3hPdlWEsi99HXHdv4sx0eQSW+E7t62H3V3VlzsIQKHxIdI+kRsaEGG
+	 M8x8xOl2TpGRd4JCdwP0p5AO8ien/5Dz7I5bF6VR7qJ/yJaJAhlEZG551TuqKcbU0FSQq
+	 PSfOlnRCBTJtYhR2ugYDSX3gZNpKz6W0GR3WPK87aQ+mlz729QVZW43Y7gLVpTrmqkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="RNp/dPBr";
-	arc=none smtp.remote-ip=91.218.175.213
-Received: from mta0.migadu.com (out-213.mta0.migadu.com [91.218.175.213])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=nirvanahyj.com;
+	spf=pass smtp.mailfrom=nirvanahyj.com;
+	arc=none smtp.remote-ip=139.150.92.44
+Received: from smtp92-44.hiworks.co.kr (smtp92-44.hiworks.co.kr [139.150.92.44])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08736606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:18:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08736606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RNp/dPBr
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9G6rgfHdjMFxGGQ1KzStAaBdymIuZ5j9fxhZQB7DRng=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796480298; v=1; x=1797085098;
- b=RNp/dPBrQgOUw/2Kd7a+muO9hEOb7NHPdTLxH547NI1+1FONHDT9jhZDoIICQzYUMc7GAeur
- SV+DKJ9UydNmeNoJqAQgGlAWEKs8hWyoabKcdGq9TkPQfVZH09HosNsBhnM1LDWcvpbfOQkBhV8
- /TKfFwA8b7lDyhMC0rkdJyq0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a6d0ee70ff0a434f;
-	Sat, 05 Dec 2026 14:18:17 +0000
-X-Mizu-Trace-ID: a6d0ee70ff0a434f
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9e2542ec-53ac-4733-a1a4-f35cf16130ce@linux.dev>
-Date: Sat, 5 Dec 2026 15:18:10 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867A2606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:18:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 867A2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nirvanahyj.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nirvanahyj.com
+Received: from hi-smtp-node2 (unknown [172.18.0.3])
+	by smtp92-44.hiworks.co.kr (Postfix) with ESMTPS id 4jhVpS33MJz3wt1b
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:18:40 +0900 (KST)
+Received: from hi-smtp-node2 (unknown [192.168.71.87])
+	by hi-smtp-node2 (Postfix) with ESMTP id 4jhVpS2bM4zQLN75
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:18:40 +0900 (KST)
+Received: from hi-total-node4 (amphora-3294b420-308a-4b9e-8a1d-bf25580dae1f.openstack.gabia.io)
+ 	by hi-smtp-node2 with ESMTP id 66srfl3jpbpkg5zx;
+ 	Sat, 05 Dec 2026 23:18:40 +0900 (KST)
+X-Authinfo: HIWORKS SMTP authenticated <nirvanah@nirvanahyj.com|114.203.237.180|nirvanah@nirvanahyj.com|261205231840_1303243169>
+X-Hiworks-Remote-IP: 114.203.237.180
+X-Hiworks-User: (SASL_USER) nirvanah@nirvanahyj.com
+X-MailFrom-INFO: <country_code:KR|rbl_level:0>
+Received: from localhost.localdomain (unknown [114.203.237.180])
+	(Authenticated sender: nirvanah@nirvanahyj.com)
+	by hi-total-node4 (Postfix) with ESMTPSA id 4jhVpR1t99zSq5kC;
+	Sat,  5 Dec 2026 23:18:39 +0900 (KST)
+From: Young-Jun Hong <nirvanah@nirvanahyj.com>
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Shigeaki Asai <y-asai.0816@docomonet.jp>,
+	linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] iommu/io-pgtable-arm: Use inner-shareable PTEs for non-coherent Mali
+Date: Sat,  5 Dec 2026 23:18:35 +0900
+Message-ID: <20261205141838.2492928-1-nirvanah@nirvanahyj.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
+References: <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,37 +71,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] block: hold the disk while error injection delays a
- bio
-To: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
- Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
-References: <20261205125510.29717-1-haris.iqbal@linux.dev>
- <20261205125510.29717-3-haris.iqbal@linux.dev>
- <f974c5a6-bdd0-4818-9e36-1071d825aedd@linux.dev>
- <a7da714a-a058-4c6e-aebb-77ed3eba2779@kernel.dk>
-Content-Language: en-US
-From: Haris Iqbal <haris.iqbal@linux.dev>
-In-Reply-To: <a7da714a-a058-4c6e-aebb-77ed3eba2779@kernel.dk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+
+ARM Mali systems originally used inner-shareable PTEs when the
+ARM_MALI_LPAE format was introduced.
+
+Commit 7618e4790982 ("iommu/io-pgtable-arm: Improve attribute handling")
+changed non-cached mappings from inner-shareable to outer-shareable.
+Because panfrost did not request IOMMU_CACHE, this changed
+non-coherent Mali systems as well.
+
+Commit 728da60da7c1 ("iommu/io-pgtable-arm: Support coherency for Mali
+LPAE") later made Mali mappings outer-shareable regardless of
+IOMMU_CACHE and documented Mali-specific shareability semantics.
+
+On Exynos5422 with Mali-T628 (COHERENCY_NONE), outer-shareable PTEs
+cause reproducible system hangs under GPU memory pressure. In testing
+on a 6.12.55-based kernel, systems using outer-shareable PTEs failed
+in 22 out of 22 runs, while inner-shareable PTEs completed 3 out of 3
+runs under the same workload. This patch has been applied to v7.4-rc5
+and passes checkpatch and a W=1 build without warnings.
+
+The vendor kbase driver (r16p0) used on this SoC allocates
+outer-shareable memory only on CPU-coherent configurations.
+
+Restore inner-shareable PTEs only for ARM_MALI_LPAE configurations
+that do not use coherent page-table walks. Configurations with
+coherent_walk enabled remain unchanged.
+
+The code and this changelog were generated with Claude Code (Anthropic),
+a coding assistant; I designed the experiments, reviewed the generated
+changes, and verified the results on hardware.
+
+Fixes: 7618e4790982 ("iommu/io-pgtable-arm: Improve attribute handling")
+Tested-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
+Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
+---
+v2:
+  - dropped the claim about atomics, which was not supported by later
+    measurements
+  - reworded the rationale around the documented Mali shareability model
+  - limited the justification to measured behaviour and vendor practice
+  - dropped Cc: stable
+  - updated the coding-assistants disclosure
 
 
+v1: https://lore.kernel.org/r/20261106054210.2893230-2-nirvanah@nirvanahyj.com/
 
-On 12/5/26 15:06, Jens Axboe wrote:
-> On 12/5/26 5:59 AM, Haris Iqbal wrote:
->> Ugh. Apologies for the mixup.
->>
->> Please drop the patches marked */2 (this one, and another one), as
->> they were an older batch and they got sent because I mistakenly used
->> "send-email 000*"
-> 
-> Please just resend a prpoer series, this situation is enough of a mess
-> as it is without potentially having more screwups.
+ drivers/iommu/io-pgtable-arm.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Fair.
-Sending again.
-
-> 
+diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
+index 476c0e25631a..5fd2c3080b22 100644
+--- a/drivers/iommu/io-pgtable-arm.c
++++ b/drivers/iommu/io-pgtable-arm.c
+@@ -565,6 +565,12 @@ static arm_lpae_iopte arm_lpae_prot_to_pte(struct arm_lpae_io_pgtable *data,
+ 	 */
+ 	if (prot & IOMMU_CACHE && data->iop.fmt != ARM_MALI_LPAE)
+ 		pte |= ARM_LPAE_PTE_SH_IS;
++	else if (data->iop.fmt == ARM_MALI_LPAE && !data->iop.cfg.coherent_walk)
++		/*
++		 * Non-coherent Mali systems use inner-shareable PTEs.
++		 * Outer-shareable PTEs hang Exynos5422 under GPU load.
++		 */
++		pte |= ARM_LPAE_PTE_SH_IS;
+ 	else
+ 		pte |= ARM_LPAE_PTE_SH_OS;
+ 
+-- 
+2.47.3
 
