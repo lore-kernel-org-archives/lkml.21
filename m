@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796514537;
-	b=fKv2QlSXE+v2Ffug/Af8COHOkALyXLemtyOnDoWahS/lEfv5oa5h45wO7fSmWj1d71fS
-	 /WfrAyCMjjk1BUT+N9uK/eok3lpjqYZJfReUfqDHV+Alb8pO4xCcvwmKHeOv8jp4uGTLR
-	 2GjaVj4hDnNw5O18unL9/yzrY3XV+KXWcAPs5EROqQDnJUotFhpBaZfFSrJFDLUPYvEk1
-	 h1IJLK4X9ermdYUJlN8s9yJjEui+ooltR6thiLwz2v0wyS/BgMjh1olPirAuIpx1w7tHV
-	 XT+L8PO4IQ7BdG51LQfqmmhWofBOlEqRb7qyD6ayj0q3yJnKzeuJsxYJjyHxbtFt7Jw==
+	t=1796514624;
+	b=By2ZEiKi3UKOsGNOQe5NHkYMHXh4a5m0Oge62CdQPZjK3cpvv+A7bOuqoiXc3BcUQime
+	 oezuwWIGKOwJ4Gm/aOzT7I8nxjsSvoPIeG/yYWIU+e3wfkjgVZuAXZ61ChXAqupy9IOfL
+	 Bthrpy5QZDdkZ867eOqXdUziimaUzhAe/XAWMjwgUPus0NFIzmCv5CaNWbGDVsVy26C1t
+	 +kDfChTnBNDuZs9Q0ptYdi7dUaHoHfpJG1u1mKCMwdk6oTHb8/M507Ed+KhilokigUCau
+	 rHBiBeM96aqcmslcHiGkJAtj+qMkbl0iAO3VjpshwQ2IoHrmeb0fp/2EqTT5QUf6Qsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796514537;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=AjMfjWLx/nhypBsfa3TBtWfPvmOs7bWJdJfSFcAcWDY=;
-	b=Vpqs2W6BJ22lqotgsyEYFZWnulJ28tESvUZCzJaII6SEZn8igba3cA+jAhAyWiB3RXEX
-	 3eg0b7mjcWZ6tolXimKlFA0LrAQUsCQp1Rt2uMabJcQ3HLdvzF3lv01PDincEhM3PC4Fh
-	 MtKHZbyaCr9pbYIgUjvxoBzSjuxHS63dBDA0dptoeUCLWEMp6v4O3y/KnnEkZFeGEVDMi
-	 KnWjt3EkgSxSu9OixpWyRJP0EP5U47oUmjz/oclRsTZo94WrsYUH5jafSUjIaCV1s2Su3
-	 WlQGjQVRDlL8+eEAsCq5J14W8S1/Nx6J4G8fxCm8tGA1mzt18HLw1TjhdHmFudSguSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796514624;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-Id:In-Reply-To:
+	 References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dSnMON8dqwkXR9JgqYE9fOSObLO8JoWW0btD///fWzE=;
+	b=llPhjj0MCWkyoTLRwmCAPPcEIUo1vwVPbcReNqKT6LdBJWG0FhEmtIVzauM8jNpemAnx
+	 8uiRa1HIblp1XM2z+SUIoGZM7rhCH4bQhDOHTA/9pF0C/VoUzrBQ34A5ps2wkdy9Osv51
+	 7OpE8cEz9EtISUAIrzJOoqrG8CT9XyIIPrLuLqumqFZ2nponyVmwoi52zFKrvr+qE6FwX
+	 G2SE+nNpMLtOBM8JChO8E+zqU84jSjGt0YcXwp8WWUoVIfEK6ePLrVNILNmd4Mvx7lTNa
+	 vnu2A1Ho2mQSNo+l/GIShCeRrSUpPImghLxvq6Zt3pcqR6VXLtHoT9FpDh8Hv8R8Xog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k97q95tl;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NetoKGO8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4409F606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 23:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4409F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FD8E606A31F;
+	Sat,  5 Dec 2026 23:50:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k97q95tl
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-387506f230eso66776eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 15:48:57 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NetoKGO8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870EA1F00A07;
+	Sat,  5 Dec 2026 23:50:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796514536; x=1797119336; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AjMfjWLx/nhypBsfa3TBtWfPvmOs7bWJdJfSFcAcWDY=;
-        b=k97q95tlBselIW4RqdfupvYu26eEF6cZh6I31UEiEFcSeysbbasDDog1cEFPwBLO50
-         +A9symyrrJU6BXZ1fMC3hSBNMk1/slBX23ixiq6xqYEFDz32EBtHh2ETLxn7wE/BSo0g
-         xmXYfvxX96zCfO3q7vgcNinktDBMgpQvYQjvYXXkb0YLJEhS+sGM4IUML3ToPCEoOCqN
-         dRqvPF57dNLJtpnrGMGqBs/huNloaaOvVjrVCD6anpTMN8J8r/SEPj1eag19w8JjqrJ+
-         fsPHWBVWpbAUSB4sTFg3gKicBLNe5eZhISJ6ZJ0rZ9Yd/sTXey4MTQSWlerkKXGz3QrF
-         +bKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796514536; x=1797119336;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AjMfjWLx/nhypBsfa3TBtWfPvmOs7bWJdJfSFcAcWDY=;
-        b=YEDTdJjPtuJxHop8T837GuUve1Dgr4mrByJ4PvGISeK8V1P2+hJZhpTMlSzEE2FqQ+
-         /8Tj21cdzX7i2qAV9JKh96qqEwShdfdesFWha1QszVyNe9W556vkGj8Gkf8CV8HXNeXc
-         sshwEjqd75Xp9/nEWpxmyF9tfaIEkI2hhZHhhXjjNfi3EXtCo1dE+4fxVmxjUi3rrcTC
-         RbnQ2q++R/sYeHZJ1iJ1khUjcUdELJrHhLV1K4H+OwIvnnY44Lr+A4Wxu5czo9eaEIHU
-         PahUOreI4A51IQy7q5X34SJR7xfe0lXx5S5xQMT8CcPLpVsz0W7bRZC5GEHECi6vgRxn
-         yTAw==
-X-Gm-Message-State: AB4q+uH20JFj703RkXRs7vbCppeUHnrl/OCsL2HMek6l0BRwABGoHX4k
-	v/ZrGdF2KChvWoGxoJ/ue6u//V8BwOgy2AfA0lWn0a8UYwZhDdv2PtwU
-X-Gm-Gg: AZFdTZegGdVs/x8yJbJn8n35BSuVnG15Ob7TGPWpmmE8c/10uiHPpAYp3QloW5p7ca2
-	3w8sIdNMnHO17mVn20BhenFL4ErB4BfmvJm0cE4mk+y/smo2RvkpMXe0I2PggWRocEfICMJvT1u
-	gUFiR/wouOAXjkwQiCXkBcUDImc0OUFFD81XNpk81sz9DlDfpAciFA13vy07TSzt5ACLVPLshZ6
-	lo9IIfohb1Qq/fwLuZJBkHxoru5EeRgwstgcK9ctR4sATzNoWKgDx3oJvFaMYHRC5OM6CdYozni
-	HEC6SyF/scSBqLsHCa5gN5IzZlheKXcBdMRQVEw1Q/6bxr4WbDxrihDE0XcoqDaV2zZ0eIcE9Xy
-	vc3Rgoes3LhUxln5PrI6XHU0RreFr9O+BNGthJn07oMDfdxH4OcOcXRvvh2O/LQwWxQOidTZWO0
-	dZ6cqkB5CauyJTGbsNRAB0e2dWi2vrr+wPEsxo5PgezLQ+bx5Qd2lJQZkjIHHfeIkr6PUydroY2
-	qWOhxkC+W+Pti91CJtAdsbuxceRg6ccKNiEu1gTXZq0uTjt8MT7axikwiaOq/aU27X+hzGWIt5y
-	roa3tjXwqHrN2QuTZcP4G4XrA7rG96ImlvDXwC5RrbsMI7+wAtG9S03gcdxHV9NJDO4TavZn6Qm
-	fM/xKgR4m2PrVH5vP+x9RaYQoigTpm+y/WZyvA2BEmBgUAQ7VCTXPrTvmJkwPoBx6e6p532HhZD
-	BfvJbdg8oB7+ZXbeXniAUemjI6GjOULWI=
-X-Received: by 2002:a05:693c:811a:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38751fc26femr6339556eec.1.1796514536301;
-        Sat, 05 Dec 2026 15:48:56 -0800 (PST)
-Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm23776402eec.27.2026.12.05.15.48.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 15:48:56 -0800 (PST)
-Message-ID: <6e65b544-ac64-42b4-a204-8bb2ea0008a7@gmail.com>
-Date: Sat, 5 Dec 2026 15:48:54 -0800
+	d=linux-foundation.org; s=korg; t=1796514623;
+	bh=dSnMON8dqwkXR9JgqYE9fOSObLO8JoWW0btD///fWzE=;
+	h=Date:From:To:Subject:In-Reply-To:References;
+	b=NetoKGO8WFglrkF59zv79b6+dPzukj9p1NRZas/3se9X9RQ6Ot5/kJExdPpch/QTb
+	 cHtLHeCvf2qUEVm2Gkja2UVf1FYLFNxIEk3TVGHxrdRCEVIwNMNjw9ADQBVE8qK0nI
+	 UIUk9LIWVIjqwMmcSTUbTI6v5UtOxWpxqCURW92o=
+Date: Sat, 5 Dec 2026 15:50:23 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Ziheng Wei <zihengw03@163.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon
+ Romanovsky <leon@kernel.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] lib/test_hmm: hold devmem_lock in
+ dmirror_fops_release()
+Message-Id: <20261205155023.075eafd003c2d06fee0d88c3@linux-foundation.org>
+In-Reply-To: <20261205143401.46fc7200cfde7914ca7e34a6@linux-foundation.org>
+References: <20261205074354.83986-1-zihengw03@163.com>
+	<20261205143401.46fc7200cfde7914ca7e34a6@linux-foundation.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,77 +57,125 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] soc: deprecated platform removal for 7.5
-To: Arnd Bergmann <arnd@arndb.de>, soc@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Russell King <rmk+kernel@armlinux.org.uk>, Vladimir Zapolskiy
- <vz@mleia.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
- Andrew Lunn <andrew@lunn.ch>,
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Gregory Clement <gregory.clement@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Frank Li
- <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>,
- Robert Jarzmik <robert.jarzmik@free.fr>
-References: <7d052ff3-6d0a-47ff-a1cb-b7864ad2c248@app.fastmail.com>
-Content-Language: en-US
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-In-Reply-To: <7d052ff3-6d0a-47ff-a1cb-b7864ad2c248@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-Hi, Arnd,
+On Sat, 5 Dec 2026 14:34:01 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
 
-On 11/12/26 07:47, Arnd Bergmann wrote:
-> The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
+> On Sat,  5 Dec 2026 15:43:54 +0800 Ziheng Wei <zihengw03@163.com> wrote:
 > 
->    Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+> > dmirror_fops_release() iterates mdevice->devmem_chunks[0..devmem_count-1]
+> > and calls dmirror_device_evict_chunk() without holding
+> > mdevice->devmem_lock. A concurrent HMM_DMIRROR_RELEASE ioctl calling
+> > dmirror_device_remove_chunks() under devmem_lock can free each chunk and
+> > the devmem_chunks array while dmirror_fops_release() is walking them,
+> > causing a use-after-free.
+> > 
+> > Protect the devmem_chunks walk in dmirror_fops_release() with
+> > mdevice->devmem_lock, matching dmirror_device_remove_chunks().
+> > 
+> > Found by LLM-assisted static analysis.
 > 
-> are available in the Git repository at:
+> lgtm, thanks.
 > 
->    https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git tags/board-remove-for-7.5
+> > Compile-tested on x86_64.
 > 
-> for you to fetch changes up to 273a6e23f66433952300d1810b5274786e7e4a25:
+> That's a bit concerning.  Please find a way to runtime test things. 
+> Your LLM might already be able to do this in its own sandbox.
 > 
->    ARM: at91: remove samv7 support (2026-11-10 22:18:44 +0100)
-> 
-> ----------------------------------------------------------------
-> soc: deprecated platform removal for 7.5
-> 
-> In the 7.3 kernel, I marked a number of platforms and features as
-> deprecated, with the plan to keep these around for the LTS kernel.
-> I originally submitted this for 7.4, but then retracted this because
-> it was unclear whether that would be the LTS kernel.
-> 
-> Cleaning out the deprecated platform code has turned into a larger effort
-> than I expected, currently standing at 300 patches, with a lot of them
-> still in need of being split up into smaller ones, see [2] for a current
-> snapshot.
-> 
-> The first series here removes just the bits in arch/arm/mach-*/, plus
-> the portions that directly depend on the removed Kconfig symbols where
-> these are trivial to remove.
-> 
-> The parts that are not included are those that remove architectural
-> features and device drivers that become unused after this series.
-> The RiscPC platform that was marked as deprecated is left in place
-> for the moment, as there was still some discussion about reviving
-> compiler support for it.
-> 
-> The LSI/Intel Axxia platform still has users trying to get it back
-> into work order and will not be removed as originally planned.
-> 
-> Link: [1] https://lore.kernel.org/all/20260701212353.2196041-1-arnd@kernel.org/
-> Link: [2] https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git/log/?h=board-remove-7.4
 
-This doesn't exist. Are you planning to push the final patch set there, 
-or did you mean to point to 
-https://git.kernel.org/pub/scm/linux/kernel/git/arnd/playground.git/log/?h=board-remove-7.4 
-?
+I A/B tested it.
 
-Ethan
+: On A, close entered the chunk walk, then a concurrent RELEASE freed the
+: chunk before close resumed.  The test detected the unsafe access and
+: stopped before dereferencing freed memory.  On B, the new lock kept
+: RELEASE out until close finished.  Both operations returned
+: successfully.
+
+LLM found and fixed a similar race in there:
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: lib/test_hmm: serialize chunk removal with migration
+Date: Sat, 05 Dec 2026 14:37:30 -0800
+
+Concurrent HMM_DMIRROR_MIGRATE_TO_DEV and HMM_DMIRROR_RELEASE ioctls on
+the same HMM test device can crash the kernel.  Chunk allocation publishes
+the new chunk under devmem_lock, then drops that lock before adding its
+pages to the free list and using one for migration.  The release ioctl can
+unmap and free the chunk in that interval.  The migration ioctl then uses
+pages which no longer belong to the device.
+
+Serialize device migration with chunk removal through a separate mutex. 
+Take it before migration acquires mmap_read_lock(), and hold it through
+the migration and its result handling.  Chunk allocation still takes
+devmem_lock internally; removal takes the new mutex before devmem_lock. 
+This keeps removal from overtaking a migration without holding devmem_lock
+across the migration path.
+
+This affects only kernels which load CONFIG_TEST_HMM and processes with
+access to the HMM test device.  The race was found by source inspection;
+no runtime reproducer has been run.
+
+A/B testig: on A, RELEASE freed a newly published chunk before migration
+prepared its page.  The test detected this and stopped before the unsafe
+access; the migration ioctl returned an error.  On B, migration completed
+successfully before RELEASE removed the chunk.
+
+Link: https://lore.kernel.org/r/20261205074354.83986-1-zihengw03@163.com
+Fixes: ad4c365221b0 ("hmm-tests: add test for migrate_device_range()")
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Ziheng Wei <zihengw03@163.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
+
+ lib/test_hmm.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
+
+--- a/lib/test_hmm.c~lib-test_hmm-serialize-chunk-removal-with-migration
++++ a/lib/test_hmm.c
+@@ -116,6 +116,7 @@ struct dmirror_device {
+ 	unsigned int		devmem_count;
+ 	struct dmirror_chunk	**devmem_chunks;
+ 	struct mutex		devmem_lock;	/* protects the above */
++	struct mutex		migration_lock;	/* excludes chunk removal */
+ 
+ 	unsigned long		calloc;
+ 	unsigned long		cfree;
+@@ -1586,6 +1587,7 @@ static void dmirror_device_remove_chunks
+ {
+ 	unsigned int i;
+ 
++	mutex_lock(&mdevice->migration_lock);
+ 	mutex_lock(&mdevice->devmem_lock);
+ 	if (mdevice->devmem_chunks) {
+ 		for (i = 0; i < mdevice->devmem_count; i++) {
+@@ -1612,6 +1614,7 @@ static void dmirror_device_remove_chunks
+ 		mdevice->devmem_chunks = NULL;
+ 	}
+ 	mutex_unlock(&mdevice->devmem_lock);
++	mutex_unlock(&mdevice->migration_lock);
+ }
+ 
+ static long dmirror_fops_unlocked_ioctl(struct file *filp,
+@@ -1650,7 +1653,9 @@ static long dmirror_fops_unlocked_ioctl(
+ 		break;
+ 
+ 	case HMM_DMIRROR_MIGRATE_TO_DEV:
++		mutex_lock(&dmirror->mdevice->migration_lock);
+ 		ret = dmirror_migrate_to_device(dmirror, &cmd);
++		mutex_unlock(&dmirror->mdevice->migration_lock);
+ 		break;
+ 
+ 	case HMM_DMIRROR_MIGRATE_TO_SYS:
+@@ -1879,6 +1884,7 @@ static int dmirror_device_init(struct dm
+ 
+ 	dev = MKDEV(MAJOR(dmirror_dev), id);
+ 	mutex_init(&mdevice->devmem_lock);
++	mutex_init(&mdevice->migration_lock);
+ 	spin_lock_init(&mdevice->lock);
+ 
+ 	cdev_init(&mdevice->cdevice, &dmirror_fops);
+_
+
