@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796469558;
-	b=SuhjPb6TjQZzVqAslTgElVW1fOHa0SOuZdcdVg4MNCZ3ScwBm4ZA7OxtUntOhgkVKvIS
-	 WvCuYC3KJUXIOJHiZ3IO7W5pXbShRcJYm3Q2KoCjzC9/RaTHnwpVl2UNqk5BeqmO8yZ6j
-	 66Nw6emrgZCN5QzVEfLyEEmYWt3oj1MYDoqUWU2QrqGMli4q+tsIqo5yWE9A8h3dX+Uuw
-	 Dkj4Sq+7iZCu/ztzDUgDYImJf2K7vDjlHMiGWyzlD/2slrrhJxixxUQAHj6scr2u1Clcb
-	 rN8gRZMDgXxtDqpMVkVegz6Psi2GR/nk1kBC/A/i9rjX3n3wl2Gs2Q2++J/CpmrWgwg==
+	t=1796469564;
+	b=CrJpZTRdDYTjaSr5SmmfLDhSz0khCTQIWDOebOFXU3EXasFtXwGairiJr/j7VtGjPIYp
+	 xI5uQ8yP5qZl2Hv2DJWzXrNEmC0kK8tSiXAT1OU0P8FxGoTEEKISBIz/pDgj0n7SN2Fh9
+	 m3RcTbU2Buu8PTIAWna02/s6IekCel/RHRRCMWlQZa5VHZ5idWdpsjzx+ue1/OFHqdX8u
+	 LU9Bb3cmk0xuxep01BbqD945j0IVZlhlnckck49rG+Ztv64XVnTKTaWAwsJFyqDFBFkmZ
+	 jWbliivw/YzLop52kmVgtWlR48W2xlEEo+IXm/CtY5qHyIu5BKnLpJ41iMJvsbjhXPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796469558;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=YAl8HQ/4GsCiz9UXbgRWHRB8dL88KqrfzrtJQOlbaz4=;
-	b=I/jMlZZkW/+OOWo5NFgN1uvwHR3Zs7MhLCSTGvwjWWC5GZUjfLPoPAy6k66l2xa17eds
-	 GCW6mF9FCL3q5zMCUJCOy6hSGkSheMdOM3eVbqLvkTlZuDgGNXESDpFJucIDjrNPgxiF0
-	 6sqPRVNrHTy0j/Q8/9GJaVOC1QleCnDkv/tXVfqb+gS8ZwAf+pInjQn9aDskt+TgCc3Fc
-	 rph8pGAukw6Ota4cwS5MxJqIJR6B9O0XwNFfujqEjTcDZO8HNVGQHodZjqOBI3uZkP9Lj
-	 kj2pDbYZ/V5P72E8zuiyC4Qe7VDQM1eNReR0COEChffApW6lsLQmM8sZOyRhzv//8nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796469564;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=VTd0C2+TndOBq19/17IIXFLngdIWWV9W0799BwiZOOk=;
+	b=MCvYMr7v0ZlltXPWAi0aba0K7a5VLgQJuRsvnWpTbkJhpP1xTSCLGM3m99izp/twQMtJ
+	 w7kBF/3rzUyXTEon8AhpEfdZFTrSGYb5Cf1LRIyxF1LIOrpQhS95m3VqA/7Pg2Vv/NtDv
+	 y/ghdj3yMk43ftpIxpXFzcF/SzvBQrFURgqBeaIvm36FS7SgJxzscTUI4TmH5oLRcNF3b
+	 q7kBOUgdwAUmryTXHENlaHhyHixE7S9rBgZYAnUoS0rA9wTQwcnwzKsIzUhtWag0fVscE
+	 QWxA4TaQyASWqBofCM5jXA7cJS3oJYBe+1BLKfa26AMNkvuEdG0c5S299QNbMsgvs3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=TZsPL4zN;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="bA/dY3wt";
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E966D606A322;
-	Sat,  5 Dec 2026 11:19:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E966D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8C5606A32F;
+	Sat,  5 Dec 2026 11:19:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF8C5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=TZsPL4zN
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5BE53A1630;
-	Sat, 05 Dec 2026 12:19:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796469554; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=YAl8HQ/4GsCiz9UXbgRWHRB8dL88KqrfzrtJQOlbaz4=;
-	b=TZsPL4zNhvTrFA3EnvoarT4hMvUy9G5uV6KES9zaCluR+LdgsKrnN6mLBxYZZrypbR2GyD
-	21JFSR5q6NR1ktHlzm6Nfm65aDFm/Aa7zpwJnb9UAX76MPiUKNHMyYnKxTaPx3I4sGo17g
-	K7/fcKSWW8hgkJ/iCpMuqSc8JvP2IXb6mQGZBMVGPQb3aCSRTtG1I05L5ONYIQfp5wmmGA
-	UL/7j85xfUBlij1iCnd6k1Q4mqxwviT5mESExcs49okTdDHuvLGnD+3FOui4GKS66Jedx5
-	h4Jc413rjLKErgWkLhbGzKsWA4EwyUL2QifE/gNMXIDH4ApTG8t6nkkD8WaMGg==
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bA/dY3wt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796469564; x=1828005564;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=VTd0C2+TndOBq19/17IIXFLngdIWWV9W0799BwiZOOk=;
+  b=bA/dY3wtgjx/ZXtVedNASIHYYZiQ3R8YP8ytf9okO6vVpPEQuN0d/bZa
+   cKz23vfKXTgozr+APJfPVD7yveghLDjL/nVrYLvrrr1UxeWqA9mEh6F80
+   Yz+ZGrGGq9yG54SsIl3xWYiwC4yNE50uSwdB/1/hrXeYDTA8cObNy29Ps
+   h1hhpegOXU2z2Md3b5PLv9/G153tIfF333vOa0mx2RqPusUIduBdQUZUG
+   6LxFjTBqtMMcELu0qpx/Fvctrvg3zbjHVdIfD3gg/t+VBJkgTFFbLV0me
+   EF/MHjwmg9EbgSEFMrm245l6RWh4shkPTJ3ejZxYQ2m/47Bwa06U6wDnH
+   A==;
+X-CSE-ConnectionGUID: jefOeXrKTeq53LLZYqn4tg==
+X-CSE-MsgGUID: AtVpymHAReK4OLoG4Xaf0g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5542602"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5542602"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:19:24 -0800
+X-CSE-ConnectionGUID: tsz1v5dqQYK9SMFPbH8efg==
+X-CSE-MsgGUID: DbeonFKrTZmpkg50WWFDRg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14445415"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:19:20 -0800
+Date: Sat, 5 Dec 2026 13:19:17 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Jack Wang <163wangjack@gmail.com>
+Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, xiyou.wangcong@gmail.com,
+	jiri@resnulli.us, davem@davemloft.net, edumazet@google.com,
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+	victor@mojatatu.com, mhm.dawod@gmail.com, esalomatkina@ispras.ru,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v5 1/2] net/sched: cbs: use signed 64-bit math for
+ BYTES_PER_KBIT conversions
+Message-ID: <axPzNaExgBV3dIQl@ashevche-desk.local>
+References: <20261205073304.86227-1-163wangjack@gmail.com>
+ <20261205073304.86227-2-163wangjack@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,50 +83,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 05 Dec 2026 12:19:11 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: javen <javen_xu@realsil.com.cn>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Subject: Re: [PATCH net-next v6 3/4] net: phy: realtek: add PTP clock support
- for RTL8127a
-In-Reply-To: <20261204021116.66-4-javen_xu@realsil.com.cn>
-References: <20261204021116.66-1-javen_xu@realsil.com.cn>
- <20261204021116.66-4-javen_xu@realsil.com.cn>
-Message-ID: <a0a4ff999369d36b980988e6ec9b7dd4@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205073304.86227-2-163wangjack@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Javen
+On Sat, Dec 05, 2026 at 03:33:03PM +0800, Jack Wang wrote:
+> BYTES_PER_KBIT is unsigned long, so ILP32 uses 32-bit unsigned math.
+> Since v6.8, negative sendslope turns positive, breaking software CBS
+> and cbs_dump() while high idleslope/port_rate overflow.
+> 
+> Cast BYTES_PER_KBIT and speed in cbs_set_port_rate() to s64 to ensure
+> signed 64-bit arithmetic on all architectures.
 
-On 4.12.2026 03:11, javen wrote:
+...
 
-> [...]
+>  skip:
+> -	port_rate = speed * 1000 * BYTES_PER_KBIT;
+> +	port_rate = (s64)speed * 1000 * (s64)BYTES_PER_KBIT;
 
-> +static int rtl8127a_ptp_adjfine(struct ptp_clock_info *info, long 
-> scaled_ppm)
-> +{
-> +	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, 
-> info);
-> +	int pm, ret;
-> +	u64 diff;
-> +	u32 rate;
-> +
-> +	if (diff_by_scaled_ppm(1ULL << 32, scaled_ppm, &diff))
-> +		rate = -(u32)diff;
-> +	else
-> +		rate = diff;
+The second casting is redundant. Actually how do you expect port_rate be
+negative?
 
-Looks like my suggestion broke an edge case here, sorry!
-scaled_ppm = 32000000 passes the max_adj check but gives 0x200000,
-which sets the sign bit. max_adj = 488280 should fix it.
+...
 
-> [...]
+> -	WRITE_ONCE(q->idleslope, qopt->idleslope * BYTES_PER_KBIT);
+> -	WRITE_ONCE(q->sendslope, qopt->sendslope * BYTES_PER_KBIT);
+> +	WRITE_ONCE(q->idleslope, qopt->idleslope * (s64)BYTES_PER_KBIT);
+> +	WRITE_ONCE(q->sendslope, qopt->sendslope * (s64)BYTES_PER_KBIT);
 
-Thanks
-Nicolai
+Taking into account the above, why this casting near to the constant and not to
+the variable(s)?
+
+...
+
+> -	opt.sendslope = div64_s64(READ_ONCE(q->sendslope), BYTES_PER_KBIT);
+> -	opt.idleslope = div64_s64(READ_ONCE(q->idleslope), BYTES_PER_KBIT);
+
+> +	opt.sendslope = div64_s64(READ_ONCE(q->sendslope), (s64)BYTES_PER_KBIT);
+> +	opt.idleslope = div64_s64(READ_ONCE(q->idleslope), (s64)BYTES_PER_KBIT);
+
+Why? What makes the difference here? The parameter of the function is already
+s64.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
