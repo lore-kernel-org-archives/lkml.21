@@ -1,63 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.109
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493141;
-	b=MrGQttqV0L1mhHjGb/BMw/xP7r7FwhEnY3aTYaRYBPbf08qsbQcrTdk1yZKcjyi3aTWB
-	 hGOpPl4nVvHJSr2xt5ICXlINNYah7W7dKYJd6EL5fvbQmPkDzR7rVmKcE5dXn9rCIPCF4
-	 moMuO+MsmN+0i3gLITgi9Xhdb6hq1OiyDB6soE0dbK6+aGaIaTVcI3gQuy2Gt9ifApD9e
-	 5qoWNjwL8aYZj8X/q2MNEtKzUieHbaA3Ng3reutW86SqcX2cBJLE/XIk1nuiLDfPTJZVc
-	 kPUv/qVtzreu1/+fHtGLWLM8c/EQvhqW8MxKhimZ1ZZbDPHbLsykTFPQ47iW+kzznFg==
+	t=1796493383;
+	b=Fpk+Tpt4hW7YXx2bTp4sOXzNKfOsifkVIxDLngt/JBVBf1OO0geEXQP0D5PsvCViXA6l
+	 c/9Uf6CragoTBBVb0ZrkryyT1/gPcYMhe81zbv/tTlTurSpYT6atPFcU8kKBToQuPNwDL
+	 o/fXTTE4QPYju7Opq3gk+d4cgv5yMIH8/5NsJLo2Gtb0gYTAjcqRYySeNqChNM1dm109w
+	 O6NWwoXSAP49D0DUG3Iogy3nSyHoslirldPLlTWkaxDQkXfc4oj7xCztrUUN/R0P5Dz86
+	 2xuymfMVSBczqAj13WMXpTgceHAWto/zjZRxNvdVS+FSk/5WLA7D4MUvpqhSJb4I+xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493141;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ll40ZEvHq2FpSIVJmppWQ9uuy6iuXw8J4LGKUo+FX2U=;
-	b=LwUXZWxT+xLUYGQXqIqQfIeaYKVnOie4bwPUnMyQnkZ8TW7z8wnvUCm7vpsVnPu4Wluz
-	 PprboTTjRx0nBrFsRc3Q378nIeNabdMVNxNHFbatEhr912SPV62gk5bJ+tXCq9I50+Nye
-	 QddR5QnA2fLqD7vnSX9zTaCpg/8XyryW49c5WTqhXOburBca4n8Uz7dhzc54cWIz6WxWx
-	 c2W9G/xzBNDwobmxLDDw/ZsnozL0UPSS5wrMvOATHiwxd8DE9HopHEpmCKrtMBqOjQPL7
-	 fAS/+flXdISAHruRMDfD4B7tsh3osu8rzVWoiP4TqZqtNwGJ3OOM9lLw+8HzaXAKXcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796493383;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+ipUs/EVrt+XnX4bdMzsb1VFIpeE01Mqs1txMPVNtjM=;
+	b=MggOjUzvUqENrsDAacNhd/b0e631XAkdc4YJgIsFI9kFWRLDVw7XQbVQ/aQIivLXrpwX
+	 8zCsjo8BO9tMyvDFHJMDexJ7LYZ7JoZpc0+d0P0TqPDlewdvKDgzs5OOqlaypZPLgPkye
+	 2zv11Mi0DvmoNaHviCOgy0mSj3PMbE9uhKaWNzo64XibQhbL9qzijB987OM4ndw+xUhz+
+	 cBIczEPddTDuVWgqFwq/Wg+3LRCnWSyacqOHtaUK2O+gqoIss0VIw989TX0jy084kfpAX
+	 0pOkKbPPB6QQ4V3bf92H30UzqKYLsNb0a7V08qyGob0JOHoKkz9bWzWIwb6TDw8RH2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CLdtAgLm;
-	arc=none smtp.remote-ip=91.218.175.109
-Received: from mta0.migadu.com (out-109.mta0.migadu.com [91.218.175.109])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n8GN/zsJ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12B4606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:52:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C12B4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ACC606A31F;
+	Sat,  5 Dec 2026 17:56:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CLdtAgLm
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BNtzJzeXGaS+m03WQz5JkAJHIjzj2iPWtWgVVpxpGzM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796493138; v=1; x=1797097938;
- b=CLdtAgLmeVHXFt/GbQASrGWc62+CnIhxxxKNnyKs8AeGbsO4OxAizXjz9hv5ZsEAFnG2UDG5
- c5q4TjdQrjs5V3X9g3qvd1nlGxpAOfMGGUFsQ633Ia47BQrSCdO0NnVEiLK9FVit4EqCYRnFWwG
- xB8I+HYGf+GlYqYk9dsYSNFc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 05c36c5c94c46cba;
-	Sat, 05 Dec 2026 17:52:17 +0000
-X-Mizu-Trace-ID: 05c36c5c94c46cba
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 05 Dec 2026 17:52:14 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Li Qiang <liqiang01@kylinos.cn>, Christian Brauner <brauner@kernel.org>,
- Alexander Mikhalitsyn <alex@amutable.com>
-CC: Jan Kara <jack@suse.cz>, Seth Forshee <sforshee@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org,
- containers@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] userns: skip id map lookup for init_user_ns
-In-Reply-To: <20261205095025.185272-1-liqiang01@kylinos.cn>
-References: <20261205095025.185272-1-liqiang01@kylinos.cn>
-Message-ID: <4313D3B8-E5B0-42CA-84A7-147779C0C67F@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8GN/zsJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2D861F0092B;
+	Sat,  5 Dec 2026 17:56:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796493383;
+	bh=+ipUs/EVrt+XnX4bdMzsb1VFIpeE01Mqs1txMPVNtjM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=n8GN/zsJjyn/+h2KfZsyE6DtRQ3w6Mmkh/j33/22Wgn2nDuVfw+2WWkxrn8aARwik
+	 KmPbTFPv6x9mZ+t6Xtw9ecy0+oC3ZIxtIaxVazPcH6SSukku/MJjdpHoBjrCjHApE1
+	 /yRh5evMDWR+PdI6tClhzLYsHaUeT3nLgt9oE1X4sogSaKUDyTqrF4kUBeFXb1y9+6
+	 qwgIYT6kH0zytuX5klweWCQUUA94Bjqw7YPdupCaR6Q6tiHAQvyLL52AE055xyURvY
+	 DzRQX3z0z73YZD7Wg/UxYn/lyfQjfvkB7bdp/u+aGMoVnRul4D0duBQevF+nmmBARK
+	 UyUb5wCLziIHA==
+Date: Sat, 5 Dec 2026 11:56:21 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Alex Elder <elder@riscstar.com>
+Cc: bhelgaas@google.com, robh@kernel.org, herve.codina@bootlin.com,
+	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 0/4] PCI: of: warn on bogus device_type property
+Message-ID: <20261205175621.GA982448@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,123 +57,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261105153801.435566-1-elder@riscstar.com>
 
-On 5 December 2026 09:49:48 GMT, Li Qiang <liqiang01@kylinos.cn> wrote:
->Converting a UID, GID or project ID in init_user_ns calls
->map_id_down()/map_id_up(), executes smp_rmb(), and walks a single
->immutable identity extent. Return the input directly in the six
->make_k*() and from_k*() helpers when the namespace is init_user_ns,
->avoiding the call overhead and barrier. For (u32)-1, this returns the
->same value as a failed lookup.
->
->An earlier equivalent version measured on a 256-CPU Hygon C86-4G
->running a 6.6 kernel with user namespaces and return thunks enabled
->gave:
->
->  Workload                     Baseline      Patched     Delta
->  getuid()                     141.8 ns     128.5 ns     -9.4%
->  getresuid()                  366.1 ns     326.6 ns    -10.8%
->  setfsuid(-1)                 167.1 ns     141.6 ns    -15.2%
->  fstat() on tmpfs             437.4 ns     413.0 ns     -5.6%
->  fstat(), 256 threads       447.3 Mop/s  485.3 Mop/s    +8.5%
->  fstat() in a child userns    437.6 ns     437.6 ns      0.0%
->
+On Thu, Nov 05, 2026 at 09:37:57AM -0600, Alex Elder wrote:
+>   *** Bjorn seems happy with this series, and Herve has reviewed ***
+>   ***  almost all of it, but we'd prefer to get an ACK from Rob  ***
+> 
+> Add a check when adding a PCI device to ensure the device_type
+> property is (or is not) correctly defined when the device has
+> a non-null devicetree node pointer.
+> 
+> This series also includes three other minor cleanups to the PCI
+> devicetree code.  The first patch prevents a possible null pointer
+> dereference that Sashiko pointed out some time back.  The second
+> and third patches are simple cleanups.  The last adds the new PCI
+> devicetree node checks and warnings.
+> 
+> 					-Alex
+> 
+> Between version 6 and version 7:
+> - Simplified the wording on this cover letter
+> - No longer check for snprintf() overflow in of_pci_prop_compatible()
+> - Rebased onto 7.4-rc1
+> 
+> Version 6 is available here:
+>   https://lore.kernel.org/lkml/20260924150222.1179235-1-elder@riscstar.com/
+> 
+> Between version 5 and version 6:
+> - Simplified the patch header on the last patch, as suggested by
+>   Bjorn
+> - Rebased on v7.3-rc4; otherwise no code changes
+> 
+> Version 5 is available here:
+>   https://lore.kernel.org/lkml/20260908213459.2519059-1-elder@riscstar.com/
+> 
+> Between version 4 and version 5:
+> - Made a local variable (bufp) a pointer type in the first patch
+> - Eliminated an unused local variable (i) in the first patch
+> 
+> Version 4 is available here:
+>   https://lore.kernel.org/lkml/20260904134607.1856121-1-elder@riscstar.com/
+> 
+> Between version 3 and version 4:
+> - Insert a first patch that fixes a Sashiko-reported issue
+> - Drop the final "duplicate warning" patch from v3
+> - Include "pciex" as a valid PCI bridge device_type property value
+> - Add Herve's Reviewed-by tag on the last patch
+> 
+> Version 3 is available here:
+>   https://lore.kernel.org/lkml/20260901011338.1323243-1-elder@riscstar.com/
+> 
+> Between version 2 and version 3:
+> - Drop a patch that made a change only needed by a different series
+> - Switch a function header to use kernel-doc format
+> - Add a warning if a PCI bridge node has no device_type property
+> - Added a patch to remove a duplicate warning in the devicetree code
+> 
+> Version 2 is available here:
+>   https://lore.kernel.org/lkml/20260812172247.276554-1-elder@riscstar.com/
+> 
+> Between version 1 and version 2:
+> - Check the PCI devicetree node even when PCI_DYNAMIC_OF_NODES is
+>   not enabled
+> 
+> Version 1 is available here:
+>   https://lore.kernel.org/lkml/20260807194100.455599-1-elder@riscstar.com/
+> 
+> Alex Elder (4):
+>   PCI: of: avoid allocations in of_pci_prop_compatible()
+>   PCI: of: drop the reg_num argument to of_pci_set_address()
+>   PCI: of: don't zero flags in of_pci_get_addr_flags()
+>   PCI: of: introduce of_pci_verify_node()
+> 
+>  drivers/pci/bus.c         |  1 +
+>  drivers/pci/of.c          | 32 +++++++++++++++++++++++++++++
+>  drivers/pci/of_property.c | 43 +++++++++++++++++++++------------------
+>  drivers/pci/pci.h         |  3 +++
+>  4 files changed, 59 insertions(+), 20 deletions(-)
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Applied to pci/of for v7.5, thank you!
 
->Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
->---
->Changes in v2:
->- Drop the two three-argument wrappers. Check for init_user_ns in each
->  conversion function so the fallback uses that ID type's map (Alex).
->- Drop the long comment (Alex, Bradley) and clarify the (u32)-1 case
->  in the commit message.
->- Identify the 6.6 kernel used for the v1 measurements.
+I changed the title of the last to
 
-Why even use 6.6 kernel for any measurements, we are in 7.4. could you
-provide results for 7.4?
+  PCI: of: Warn on invalid 'pci' or 'pciex' usage
 
->
->v1: https://lore.kernel.org/r/20261204064759.49001-1-liqiang01@kylinos.cn
->
-> kernel/user_namespace.c | 24 ++++++++++++++++++------
-> 1 file changed, 18 insertions(+), 6 deletions(-)
->
->diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
->index cd748e1cbace..6bfd7a0d1ad2 100644
->--- a/kernel/user_namespace.c
->+++ b/kernel/user_namespace.c
->@@ -422,7 +422,9 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
->  */
-> kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
-> {
->-	/* Map the uid to a global kernel uid */
->+	if (ns == &init_user_ns)
->+		return KUIDT_INIT(uid);
->+
-> 	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
-> }
-> EXPORT_SYMBOL(make_kuid);
->@@ -441,7 +443,9 @@ EXPORT_SYMBOL(make_kuid);
->  */
-> uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
-> {
->-	/* Map the uid from a global kernel uid */
->+	if (targ == &init_user_ns)
->+		return __kuid_val(kuid);
->+
-> 	return map_id_up(&targ->uid_map, __kuid_val(kuid));
-> }
-> EXPORT_SYMBOL(from_kuid);
->@@ -490,7 +494,9 @@ EXPORT_SYMBOL(from_kuid_munged);
->  */
-> kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
-> {
->-	/* Map the gid to a global kernel gid */
->+	if (ns == &init_user_ns)
->+		return KGIDT_INIT(gid);
->+
-> 	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
-> }
-> EXPORT_SYMBOL(make_kgid);
->@@ -509,7 +515,9 @@ EXPORT_SYMBOL(make_kgid);
->  */
-> gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
-> {
->-	/* Map the gid from a global kernel gid */
->+	if (targ == &init_user_ns)
->+		return __kgid_val(kgid);
->+
-> 	return map_id_up(&targ->gid_map, __kgid_val(kgid));
-> }
-> EXPORT_SYMBOL(from_kgid);
->@@ -557,7 +565,9 @@ EXPORT_SYMBOL(from_kgid_munged);
->  */
-> kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
-> {
->-	/* Map the uid to a global kernel uid */
->+	if (ns == &init_user_ns)
->+		return KPROJIDT_INIT(projid);
->+
-> 	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
-> }
-> EXPORT_SYMBOL(make_kprojid);
->@@ -576,7 +586,9 @@ EXPORT_SYMBOL(make_kprojid);
->  */
-> projid_t from_kprojid(struct user_namespace *targ, kprojid_t kprojid)
-> {
->-	/* Map the uid from a global kernel uid */
->+	if (targ == &init_user_ns)
->+		return __kprojid_val(kprojid);
->+
-> 	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
-> }
-> EXPORT_SYMBOL(from_kprojid);
->
->base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
->
-
---- Thanks!
+to be more specific.
