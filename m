@@ -1,82 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796499967;
-	b=SRpkq0X3Ff81KqypA3hI64xoFHyP7fY3yr3nI5rEHMxemi7G+LP1arPJatKpKeQ+0hlo
-	 K5TEGnybxziMNoSpdBz5gdYDpUmAeeUTn8W/1ViTK/2rvKOr/kIvHyy8BhbyIj0fiZjJV
-	 ernjKiC2bjPRDjL+cbd11dSMWdgO2ax81IM5aH0XE88hB7NYohPlZlDIYHdYymt2oe2zr
-	 ck8d/Pigd4gn6ipf4bPwJW91JxwMS1hKLEbq8fYms2ZaQZa4X6v6m5u7y+N/iLtaJlrqr
-	 jAFxNQhz7S613+OuSLagZGPCIBr1NSKBTFEkO5dIANHhsnl7ftGLY9SUCiZsNImsOiA==
+	t=1796500064;
+	b=EQdadEjkHouTldle2TNp6B23ZR5PvjCFkb/m9NtcCL05oEWjT5DKvKTa6RegOMOQZK0N
+	 qy6tktxmJ3QsL3u67S7jiZR30rh357fhZ+BDZjFYykLklUQ3mToouUrvFF9gE/IWxzpMB
+	 kW8kLZGVkt32sn3c83UfIl/wjpcGYwg/sdHxU8DBd+uywUD+beu6sRcA7GiMFUp/0Kkql
+	 MEGt6bb18F7wYfiRCzM/FBcq19+1NQ+sbnt+o0PMGY15FE46pD/VRJhrj0JEBbBKneOiP
+	 ckm7m1yu+9yznz2viGJMsJMDMfHTav2YL+LaOVm7x9HnSdvildsEsHip34/JkAMV5mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796499967;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=PXQH8aHpfH3Fr1XoGiaZUXmaB2oXQEJ4PBFWXscZGBs=;
-	b=uId6u+5bHg4Fe5vP9UlfhvgG7Cnyz73HSukrKcBmyQF+EZJqs42crG1m0TuacpRqqhl4
-	 ZW5ZLUegSYUX8hbTHvszDicKkiFrDuWdHlEK/4gzn0D2cJeRGSh94nI6et7ioQrUTZaOu
-	 okXVQ26Ijr2mmVrVnQoNlyBzz+W1iNF/e+XBFN5iCGzbnsr5A4ndD0d3mAtkUbg+nwdKo
-	 mdvv5IuGj1i1qBh7pUyzKSUl2lhZ+SJ0T7Znxa8ujjRnGflsZn8YbB+UpGLspWsR9WGjR
-	 2qc8jfheA1EJ0IxgR+ofGakmZ3LdGUr16AaEV3dz7PIa0kQyHJN6Ztwetcfm8qgBvdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796500064;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=b14CnX4w/AMXmBkgWsiEXu1E0w7cEyBqd1RPOAVxIn8=;
+	b=sceoGpq6R2n3ptE0gynV5Zjs13jJN9HOmSi82bs4xl8v/1RNNtzDnI4yeWnCxfTg1vUW
+	 /XBn9wu11lYdj03P8jqXmOv4GiqW5yZfKGRV2SbKJT23Ovl2xmzLKOAAyPER0gS+kAjBH
+	 u0V68dPR64PJBCeNw3wUSSXO6FrM3s78iaAZaHegj0d8vlaFtkwR1r4Eh1FPX4zhucE3H
+	 orTEkK/n0TTDtAwfWm7t6QKy+MOD3orbsPTnB8cEx3WLujLfeazmvSwQ+MA/5MfxMoVjM
+	 G670cDP1/ZhO8DFP+VO9T07eQf5mVFDqptRBVb8L1k06Ek5lgRRAi3Hs9fh0MHAsxJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l3lB7Uv2;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=CEhAu9QX;
+	arc=none smtp.remote-ip=212.227.15.4
+Received: from mout.web.de (mout.web.de [212.227.15.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C45C606A31F;
-	Sat,  5 Dec 2026 19:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C45C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE249606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 19:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE249606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l3lB7Uv2
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5GmOki1375669;
-	Sat, 5 Dec 2026 19:46:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=PXQH8aHpfH3
-	Fr1XoGiaZUXmaB2oXQEJ4PBFWXscZGBs=; b=l3lB7Uv2tSBhUjDRk9Qy+cWIPgo
-	Z4pDYddrxjZr1kHMapmvhpp34vwCck4WA0utfpjq2SL0Kdkjvwa4AdYNut4JYAAv
-	ux30svvqjqJZF9gXfMO3NXQh3Sgmt64lo4ky46KjPyd9ODhLpT/kWI7YCDh7fZ8q
-	AJi2aGIORNy6usur8Scd4VHzrGJlLFE+1tq3fXsuzG7GrLquRQ1lmAZO6aSPflAb
-	y146hOf1A3HR+MtULaTKXgp3MjCpjOivJ5zEa+nMuBmGAtFdfsQ/rAdfU9y0RJe7
-	rxFlFcKmcO8wRNphFqOkHOF7Yc9+fIUR8P/h/Z4ulqAIlhusjqluoQ4qjGQ==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbw89wts-93
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sat, 05 Dec 2026 19:46:04 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B57S8nu3536824;
-	Sat, 5 Dec 2026 07:28:08 GMT
-Received: from hu-devc-hyd-u22-a.qualcomm.com ([10.213.103.158])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B57S8jm3536800
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sat, 05 Dec 2026 07:28:08 +0000 (GMT)
-Received: by hu-devc-hyd-u22-a.qualcomm.com (Postfix, from userid 4818662)
-	id 327E36BF; Sat,  5 Dec 2026 12:58:08 +0530 (+0530)
-From: Abhishek Reddy Sudugu <abhishek.sudugu@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Abhishek Reddy Sudugu <abhishek.sudugu@oss.qualcomm.com>
-Subject: [PATCH v1 2/2] arm64: dts: qcom: monaco-evk-qep170: Add PCIe switch iommu-map overlay
-Date: Sat,  5 Dec 2026 12:58:07 +0530
-Message-ID: <20261205072807.4076019-3-abhishek.sudugu@oss.qualcomm.com>
-X-Mailer: git-send-email @GIT_VERSION@
-In-Reply-To: <20261205072807.4076019-1-abhishek.sudugu@oss.qualcomm.com>
-References: <20261205072807.4076019-1-abhishek.sudugu@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=CEhAu9QX
+DKIM2-Signature:  i=1; m=1; t=1796500061;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:GYg0dfkVHcaduEikmMKqUYBTG1GB
+   orn25dhJrDeiHDSV2VN8xPTTdaP7uAM+yZxRd5tbAqsrBU/o7nQ4ZYZY3yIzO3H9iMnw5zeL/ZI
+   1Lz4qzVH7kUAZlnZyjWh7Q9KZGkbNQFV71IKsr7rxVVUpDe+kuD/D+nCJR8LKFtOgu1POoQdGep
+   F0wB6eUwKr40JWTZEx6h80ivJjBenQ0wBNlnMilw2bddTDDXjvTxq3ZOH/4x9Y8f8jfdv2RMlnN
+   OPVNzoStPT3QCI8lwZQ8MXxbukRp2/rqyTlPjHzWE0jbtqI9+BynBHW9g4x8CFb4+cDHJuIdldS
+   hBY3ghltjuV5FQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   f6qo+vgiMGKbvgjSgYYEV/ZCkifixM2SQUSFiAK3s2U=:
+   jxQY2r+Cwk5EjjuZaM7u1h1zR6p2VxSoy2XNQa/Pm3U=,
+  sha512:
+   KCpkFElNBTgJKdMP9+2iAVE0REb8BuB8WVQjh76ZZ4vblHFYo0kh4Lf2imcq63r2YWDQTm/lfA2s7/vgbpZxlg==:
+   UA6hWwBKKQsMYc2smdRmENx3Ztkr0zatFTfzeQdIGJe7wH1vXtOItAYlOwkGmtcRt7e2N37hv3zBkgB2hWz5gQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796500049; x=1797104849; i=markus.elfring@web.de;
+	bh=b14CnX4w/AMXmBkgWsiEXu1E0w7cEyBqd1RPOAVxIn8=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=CEhAu9QXr2Tf+yj/bp+okeVJS0JnGWSj/RGAIJNdSG9Z7gVh1krJrBpKLvPPSzxX
+	 /A6Xy5zJp6fmWPSdYSzjc0YuMeZh6hd+XD01ey32BSn+omMMJTWwIdNsJzv3d9b8F
+	 8808OVLVyoxw1OLo+V6iGDuRBtCmBRXpTwbJMc/31Xm44zoIypA7xfs+sEsq1cb+x
+	 Miz/Ok7IqBz0c1miRpqYvIEr2O+BUFMHolVueM7FH45ZI0vNH8jQXKD5KkPxpp7Fa
+	 od7oWMRiVTkbZwHvtTmM3YIthfQR2Jsk50/J6cxApmjwxfd9QCI5OLe3o1vq43nlu
+	 8V2h3klAP1yfJ6EVvg==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1N2jWK-1yaelx0SlQ-00z14j; Sat, 05
+ Dec 2026 20:47:29 +0100
+Message-ID: <5885e12b-1e8f-4c3b-a373-f016aafef0d4@web.de>
+Date: Sat, 5 Dec 2026 20:47:24 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,105 +79,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA3OCBTYWx0ZWRfX54NZbDM3EdWn
- NOjAIudvDfY+5ZFbFnZaGHH0toOJFlFsXvu/NYUjIDTEcipmxNrdpp9VQB0wE9Vyve0JrE9JiVL
- yEbc7k3fxpORFDMNhHzN7MrzGEEZuvE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA3OCBTYWx0ZWRfX7PDRYrJ5q03O
- Q0ejRZ4Xo+uqpYBpfHiCcvNEzLIgCBEc0NyVC9ghrCRRoTMDM9QmiuxPijROgiwL7AerMBfj2AR
- v6WeZOO0PJfKw0FKQ2HE89VGsYXwfdgFXg56734dmpCw56i31kh3Do28acRmQAWVX238fuNanLx
- rD6JQiLaNAR/FWXL8FzR+S8DQBubmqhuT8pckHEgysDNrBG/RXzLEZT3cnGWSrihuYquwIqgnJ+
- bB+GnQqvzYaVDe8rG3RosneuCQeA2TwN1dOkFK610MyM/XIhufmJYaO3e7T3/28AMpn3Zftbwpm
- lJqU6dyUeFmuLsQDnzxymk5YRt0ukMlMId+ARm0aunmwwmAwXhDZRNxVX8Fpn6HC2vyumCnOIJZ
- DOSqvvLWEfgfSArV1RBQFm671fVKIq9c4Xn5iPVRZaHKez50SoMo82P5u7K7s+DG6wirHt+1+q6
- J0z5g1hn4tjv83K7crQ==
-X-Proofpoint-GUID: 7CbGWeqMONIta7-FKL64okl2QfG1qfvv
-X-Authority-Analysis: v=2.4 cv=b7cncdGx c=1 sm=1 tr=0 ts=6b1469fd cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=QwTtfNyoRGFt7mWj44EA:9
-X-Proofpoint-ORIG-GUID: 7CbGWeqMONIta7-FKL64okl2QfG1qfvv
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_05,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 impostorscore=0 malwarescore=0 adultscore=0
- spamscore=0 bulkscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050078
+User-Agent: Mozilla Thunderbird
+To: =?UTF-8?Q?Jo=C3=A3o_Guilherme_da_Silva_Freitas_Lima?=
+ <joaoanandalima@gmail.com>, linux-mm@kvack.org
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>,
+ Kees Cook <keescook@chromium.org>
+References: <20261024104552.394-1-joaoanandalima@gmail.com>
+Subject: Re: [PATCH] mm: ppm: add Page-Plugger Under Memory to Page Fault and
+ Overcommit elimination
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261024104552.394-1-joaoanandalima@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:xMb9jAH8cqjtHxzTq55TZ3OdleBVGxUefJPy8AcGxUm4iSsKRIs
+ REfoyNCrAgJnWLvOyyB65CuWkk47LeWqM/G4SmrM/vv9T4E1WqXJwfXUyeNzl0dEwqHcn5o
+ GHZt5MN4vMErDjbGO4uSoJKjDF0PJGLg9FxZuQEYrt4Ua8Ij+UKp7vQGZDSNhCzFzEJ11pD
+ ra3GB1vQnGSbtrV7TLo3Q==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:OaJE0jd0qio=;YxgIhyolq3NKRqs9U2US/5Tr+kD
+ 7HYMiKnAvBhfYTSK/vgmthJhoZVZ+YwLRjnJ7Vjl82tBT94hESoPeRqm2n4TJDFvK/boeQwkF
+ xoMUCyXjnuomFF5EbZvMl/fB3V6p4ejx10rCIgiv3+XO6n5qitFxqDYrs4C2MS3+ZLB6mJUKy
+ ELsuPBLjAizQ4S1e99z/ORTKydOG8dzgWJJtOP7HMZxZ7hT+wE1HM8uDO6roDKYPyi+2asYLN
+ SDAFNpMsm6mb56pfb6VsbcfhXvCy/GocaBRufERrLDPIot/xifDhjdRFY+yHxdQsgoI34Zj18
+ Hs0m4Y4v9JUBf903AwL1lv8qCSsLNhklOqtRTq+lrdR+xiHGbkp0HvUG0DcOd4xzYLtSBmfrq
+ 1tJbaZgcuFgaPN3NlisXB4APZbd6qzgLV8H2/icmclttGXIbY5os7ZoFUNKJ1zLswTnqDNUoC
+ 8XAHYAKCTGqWwIX75UkRMma0Ci+AkPOejnSjwcLiKcnzWR8I1XKw0kqBG2CsAHghxDfOf65BV
+ Hrtxti8vAfzGe+qj1edUAJGlCJxcLV/9uDK9KF18z7KQwnkJv4lOzgYSnD649bKJDx0rbcxsN
+ MI7gYN3CwW3GnJAEb+d1qzS24b1g+5aEBegDXPmMQihgJweLHIBUlowYgi8WIcx1KAlxPSGaH
+ RAV21K0qsz4i++i+oIHHPC79HfskLhgKL/GoSGdug/GOORhgb+pmHH8n82YS0wrJ7yhJsj26/
+ /IskhG2kK2zLzs4+pe8Mg+1wmaaIOo+skTWHM8kVcogF6Tx++o1nK4Qyy0lmbQJOXZQ6zEkNO
+ epq97+tWdhe8f9H/mZBKRk/Y2+xYE5ra8C1k7UWjrbcmWkFxWBeODAncEemm7pqYCs63JmeRD
+ Gd9BO2yG4X35aiwuPUzWtpXKSlfUryCPv9+VBFzSyhUip6KxTrVeZGQoGUJLq+UK4IfF8PkTu
+ NxuivFbffgdJzxxok6a0aFLWXGONlAd06FDyVDI8IKLA0NI/Y6zOg1K18G7KQPsSjX6eFC1r1
+ b/6YtaJ+k1FQEGV5IWRP6wUDuOHajee8Z9wmE2/LWwIUpaHmOKA1YDKNalAiBWNgRuyiNT9hn
+ ThCDlkqqBs4WaIBIo2sdlktZKz3lEbx/WWmn8inEdCBKM9fiDGII7azOYud35mWieUiS7lJ9v
+ 2HIauz2nx27Arh3tR+sZtYwekj3SpItcAH9bzjXpku0O27o8j7UMLP/8y7b9G188vC3q4dTGT
+ WAbh5F3TQgPqFioqtTSLoE9XUFo2LDnNiYRKTaaOhYUbyaZ34vhKIdkOV3ydRRnSUImhG4LtA
+ 1b81Pw0NIsv05tfC6WM1QevWdL4a+U38aql5NTZZSplq3hbDbqM0xwJIBW3OU5qR3CqVWEfqp
+ kkq8ubCQ7QxyrG11kNUtm78sfk7GHotkXWKjVfmwmLtESrgUwcynGLkOkTtJHqgcQr1qu3fqS
+ uFMPpLwrwe1RAOAfRmn/Bzr/ZVkkmcz9OzT3HfrtiNA6bWqP+7YczWdvZe6oYAvKGV+qu00Df
+ r0JsD9n/O1o6aOXSF84hzUd7WDQ+uEW3CBfTBVB9MqqqXTRRR7pISglm+eRkVgv33OhYxcQbe
+ PKwGR49iDO9iNXgUUIZrDDn2ZapQu1ehKY/ZRLb8CFtAvJ1t3qW59lLDBjEFr3exCEajU84mC
+ szG59uFF07mcBLrP9/XgKW9zRkMfN8Fod7/CSraeixO84VrQlbnP77vPt6Tqr6jIEp4i154Oe
+ 83dug9TOL8gO26r09IxJIVykqeS5gYSWDEAZZ5qqQC3F0XdBtend6+WrE9+qxA8A+D7T8Pzfm
+ VFUcoktdOhWMIIonM5rkDJCLynga1lfTc7qvTFhumr4EHOcZcKv1Ws7IWVRoFOk/Ne9KyHR8P
+ 1H/H6J2yu2DS/vWFC4bkqbLQUUkPvKovqGH2mNUD2u9542snEwYPfLrGKh+vqLAxD/sGsf2Xj
+ Ntea2MR0rOQwcuzatqgRrb6PEA3XZ2PWK9Il63b+j88gvTn9u+xdmOf14VHV9ccJ0AJO+hfy0
+ EGLp65tCXptJASyzGUzoj/LrrIH9wTe4lBoQgxAT/izzRPM6EU/7RT1rwuBdE3FnRcyJM+aGE
+ rSBtY/4lkqehHXG9s2UkE6Nn6RbRQDIBcgyuyrnLN0pdSUuVGsvR0Kt5UF4Ha+xh84v6mH9iG
+ WuwXRPNFFrQIkUkHuf5KSUR69zyLh4lyZ9mx7MjzfYMDeg8pp02blsB99sLoHQLbs7lzqCS6E
+ 9abDSNWYIG4MDFf0XLXO8Q6/+boXcyhJxyPOgw5UVjawjzeLaiP4KGN4gdxTqbW2LQtAxODdD
+ RH4DASXHQc+NKno9nhcUj9YBbasLgMaP/NAXlfcYKeoqhEWMmSSpDAFmIeeZZq3FHSNH79IMP
+ JHbNbrnGjFH5fe2b+FxMA/kgCYBOqFNSKIGxhpqWjp5S2oYgF9KWuYHaGrvgUHcS06heX5qQt
+ QP/N3klDwfjLwouofm6ocO8K1bvPypt7QGKgF2eKCUd/Ht70mVDL5xOG85ic+juzXVbV/19Wp
+ IJ1HhHypbRBsGRhbPRLylX5OHuLK9Gr142mmQ0W0IH1VIZEUEvcOhYTUCLYrZaoNkEez+6PeV
+ b/8kamQvxz3Ck2NAdTzqhTnbH+tn7wzBBtUXoptWwZtiZy53EtrONTzAbPN5DSKep0LoBfReW
+ Ap4Ip1ieHiypc+QzWUTA4QSD8yhOlCV0Q1fuhbAvTWDByyYFElYAwJIs3NpwXfi9Qt0YHmYXO
+ 8jgIiLQMv0850gWndU8DbW7dl071+70+sgfqW9sX/rG7w/ZLf40li5zr6YpWN8e30OHiSVnOO
+ sJ/EiMU6fW3PattU1mYYrIWrDTZzawA2NcMxO3fG1NLnbKQSjLwJ8oU34zvNPuP/8Xq2VXjXu
+ TRy8fiaNF9CQXoiKAtuUWukTIrhsmrjgELJZHdrL74Iwm+NcgMP1ikC15zSkm6aY5myUvmZV9
+ 6L7XCMGlSaC2glQCvDCxi4FuFNLbxbCHdX3mUXVN94b3ih6hJhorW5RwxxRbhWW3LtyDnBpwy
+ Og7eMHvVyw9EUI+mfrxraegDUkv+2k03ZO7JBTk9RxkLZMJOlQCq2CIpNU1Olv1ueCLoHOa6F
+ Hz2VL/ZIeyZCdorOHNT6Av9rtehCBt4UjhPTXXcbkJMgtgLoGfq8F2SITUcrMebC1se3xqNEw
+ L8gpYg+rYR0z5mXWlwGMhnuqq1s3iiSOS0yYif1+y8Ix7URGkcdLsb8KBfcnD+IGEVfx0KQda
+ 1ET1U3WS1WqqF9RVf2yjEkIL11iKGA649pRBxznl0XDPSBS7ShaT1E1fqaK4UzJwfnlYXXr+2
+ cFerD+HLjywpCEcP1FkluwqfHo3XAIxxWhby0jVY4bqhFUKMVveDPM2eenTgBsRYsdtqqkPdb
+ AOPtujCDaztppfikliPuWFdYX8vzZGMA5oqTPraA7dUMW8isAi+YKkZgYoXFiCW+fMlZYQUlQ
+ pdRsZnXBFxzkfjvWwJ57m0kBw/CBngFlGR5625jDR1eRrvQrwk6HlHbWkpYjSKd0Bt9PYy+tC
+ gMjKsSh199uB7lbyxEqGhT6CAGwsZov4kY5nSPFbwz82PcxTVS/gEk3kMq4x8/zqBUd1YxdHg
+ 7+HG8oQ4iWXDKH0cAnoLNP8WoYO6zYw9xwTVLM0pmalHeC0gAEugG3KhWIWqv+phqTH2MKSPc
+ GHTaiOZYYgIcA0XZzyKPiYTK3O5YGhtLXSfapHkL2oKeQ30OvCPRq2J2juGDY6VqdUcXgiK/B
+ T9HCSS8U16BHaAgkIPkqZusN3pZA7vqmtdx3XaCCv7Ekk1HngsO/vv5cJQMIhl7iUyH1Bx9YI
+ cQDq2rGpkyio4TBHTxnX0kbMjNu74w8k00O93XpGHPmgpQ5wQ5m3qz3wahLoexGnU2TSp1mPM
+ zGH2Qs7+k8dgSfHHrwwR2rnWnhq+Bzk62XTmgX/msG+pt9+NoeDGhBsOEyYxPUVAuYEdezHTh
+ b7qcOq5hAaJ5yKu3X48b6MhMRVqmF0R0SVe6Se9NPqFXn11EiS+mzxevh8ZcB+hTDdO/o5/Fn
+ w9VGOlgNinxNGIGw4y0k+F45ysZ99RNIEi80Jno5jWgzUrLIfaM/1FPiHNcRiErLi8xrSEVe6
+ P1/JOCDwNAeqL2r4ZjzpQPBWB3qWT6OjkDIeNF8kM96J2A65DOHI3saa+DdZJn56qVd4mKJyc
+ hMMvs246qM5r6iEoTkWBxe0KY0SC7HU25Cd4/6QvRQE/ibqyuJZ7c1HbDI8L1y8ZJU22hSaKg
+ E3H4cMsHLrBumCDiWZfKHpusz0MrUPU2N3Vbyw7dFyvzuN7dtPoiYiTx7bUAAVS4Z/EgH2x5s
+ /mRXoc6xOS4skFBig9YIbfnonfFx8rTHqVFKSDmJeb1l2QBXReDRhE387sU7jC08GN0gEZpo/
+ sowLU+aQK3BKCBDhxfId/rPZ83nULQ7xEHmuh0c6splmeiutJqaLmXvmg6P4lq6XhiZNGSrAk
+ npBh8Mf9rlChoK3+29SRdcJqh+V/JqRJcb+efr2Q+Ohr+btWVKY9i8ss9MYvxeAy/P9BGhPmJ
+ CuDXiSRq0F9IoabQLjGHYHacb5nEvTcxkd75N2JUF62iWUWOneonLk5IcMIPMSskuIBiu4GCM
+ mTvGp0KucjDfV1TAPdcbD7V0s74+c2UiYRh581TzR6Z7DqXoYFKMeC8F06boidiX5/NqPmOyO
+ 677AdIweEOuxH1IIEf4KiIwKS/fc5wDqggrZy3Wm7KUjsEprnan7YiK/HW8ZqdN1JXBEHA/c+
+ THxWOOUajtRUbl7jgZ1W9hnoeHwI9UotGMXQnWb4a8PkljYyB3V0PsePXroeYa685l/Oam+n4
+ 1/+DGV35iX/5yCotDdp0ylJssmkEYsb6cWJeCWw/5yNwyzxbbCEq59S2mFjddG6slaSpTXVgU
+ DjsJreAV4c/JkqJX1/hb5MSCFwcYNq4kLyq/0FUofbpv8NNXBJa/8bihWxME5s5Mp4cVQK/JJ
+ xzTPiTLPN4MJBZy63DlrQZQkbS44lHWCKkfd+wkuStd4SxSjpuzAfgmKOWmU0Hj2eyceMD+5w
+ UvrK/KiciSwDdV/kBeUzkvNbgNTVMY4Ff7/nNodPn7lEEICJOr9IqAfHwYwMeVz8Zhmq05+IH
+ 9f3ddJmHAODlJxgnTL0ZlaaK2kOuyYEBvDF5ORSskJgDCfoGFNfGP2xLomXxeWlUjnZMkr0h6
+ L/L72o1zE5UoiNiyB5xgyBDXB8X0UZoHIuaIqYLKr4TE49+O8wz9f2uIsFJtmEeUST6ZwgiPf
+ VH2a7UA+H4dbYqXxBPBgquMPaYD9VgLvsLJEqupBIT0EYHKbRgFbyYFNHKfFxklkKkCRihr/8
+ H0CUf+xx+DPVVjQ+u8DEzwzh3E6sXzvSTU4G9dNr0S1m7dxmoMhlrBjtvgX9IQTWEBs/4+fbE
+ hx3nENvv3kbancgMQveuo1Gp42otEca+LQURUH6veQPMvhpd7gkwNh0RVNrCgYNhk242tBm6O
+ n2EJ/KiWUkLqt/ls9NyYSo5c7fobkEIEH/IaylRUq2ps6iikCdWA067cSJJOQRmHH5RIC8V6Q
+ Hrc17crGe/KK7u9ciVmwWdJi4Qtn/aKqEoo6PWupjHEHJ/I4jFenfPrbu/LOVymA0a+DxuZSh
+ N+d0IqpdX8oI4TOab3hoze+mDboHi5mM5DXKGkAPXKnpBjIswS84My31u0xLILL9OOSGPuDtv
+ lhPSO8bGLteeDu37qy8NybQEnfFbvplZbLRJuP/9DNjXPqVJmv3Ymd5/m50L1ihFgo4cpyM3z
+ 7H1xmlnlC+zflMndHw+ZUIXHaOfxw8/IH9ZdWnKpMvleS9vh0b4FrrD0w+B3N30h39fOdLlJD
+ Wmr8CpdrznvLpJSUlMyCi2LlBOEDjIDyA8m2An7hPWqDMB31hIaJ5czRu72thSAXzPlh/czkC
+ u4na66PNZd4np0q+5phKLQ6ivAH5pmPk4RwPXOEbVAn9nqCtwzQTHZFtxFRndiKkaYSr0Rf/M
+ S9Ln/ilNDEpWpHahCl9w1gt3gh7Itp+kYRA8fKJziAws2vC8glQ2b7oLRfxP88qW+fMH9RY1r
+ hbAZ2S+RdtIg4/B+vEW33ZAx0M5xDEHnnMAtS9yR+7o09n+6l+Emy+DqMhes1RnsuomYxtPj9
+ 77ivS1Ny+RqFSgfkCOi9AN8gTXs8rbQ6hxEcER9YCErYBWIkfmdnxMdprwhfX3fI9qbJPO+l+
+ njBR4LTSM1DBfgYWrfNrdyk3jLdyJhnxLJCIqy+/3v8JUQTBc7gvVr/Tru1FbGBq3ecEPiv/X
+ l9qtLEZckXBR9y6pjA8PD1k72dsEPglulzqryt01WCyKA1e2Liu+c9di0qmOcYeUg3EU/tZ05
+ OOAPK8kRNJ+mD17ULFEfYzQW0gZ3E4Ilf7ovIzNholHMBkckQPpmUcYgR5y2HoFh6a90KzZ6+
+ k3EPu6UBBoJuobgMQS7owGTpqiYa3898c4tb243Z9iMjnRISn44eS8DJALsn+IduD5WqlLHzy
+ FACdvPIgL25G9jqykDbS6k0AP6OCF5gLgcKXdRl4K7KuHgJfmvyOfk0yHfWx6PbA12Axj+Hih
+ XqUlnsWE1cUItqv+Igg0SdVKpWkEF5PIhSJhLJTxcdsjnHbl8AIH/NbdcEi/Zzt8a8IFrZSDc
+ onywPXxqHSH6KYSicDUwJxiEYFtcPciTzoM7mF6dbA/vS54OtCVApm9H8HTrqoFFRGKxZxr9c
+ 93OfA6sVwxRYZobQPKfMeFdRJ7YuOq7+q9YEIrhYC2gW/X321ohVLO0Bd6ptN/EGLeQbYcUZP
+ Dc1ePgMdbW7sRg89S97CpkBlXB+VHBw96U093bWtaXdmdXFTNHpuvJCezlJxshV/AtkgbFYD3
+ nCRDvCln2D0cqnmN8MikIF1OOQn2CoN0/8HvU3tDeq8l2IOAsL1fcKMFDJfTLlvZBg5JZnxz1
+ T3M9r+cw7VGNiTvgbTudSsRuYhrEdzkmKF4yUJzQUQN8zbksHtT0egu36Yx905pRe6/9vj+q9
+ 7C1xOWgn3gyIZ8Ga84FEg47ivRh7bhJHYIgPAV7j3Gd/KBzZUekWOG6LXE55COVJw8WYFqbnw
+ RHc7N4zHCHBruXXU0+oySPvxT1QmgnMqceeNlOUXKUY1qY2eGrSaqmg5NnExa5S+8I3ClG36y
+ Ww78fHotuT0TcH8hsua/G9qe78YenEUVcYnfFemDMFtk3a2o7PpA/8M3DQ2hc0o8zPkklksev
+ gHTW7btHSCkzbp5XXUgxk9ig8xenJut9x33Gda7jQyi1AvK5lA4smHJXamheHP0TozTyI1J7E
+ IW8=
 
-The QPE170 is an IO expander add-on board that connects to the
-Monaco EVK via the PCIe1 interface. It integrates a PCIe switch
-with the following downstream ports:
+=E2=80=A6
+> I additionate a Buffer/Cache with store important objects.
 
-  - 1st DSP is routed to a PCIe Gen4 x4 expansion slot.
-  - 2nd DSP is routed to PCIe Gen3 x4/SATA 3.3 x4 lanes.
-  - 3rd DSP is routed to an NVMe M.2 slot.
-  - 4th DSP is connected to the on-chip xHCI USB controller,
-    which drives USB 3.2 Gen2 Type-A and Type-C ports.
-  - 5th DSP is connected to the on-chip AHCI SATA controller,
-    which drives the SATA 3.3 ports.
+Please refine such a change description.
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
+cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n94
 
-Add an overlay to configure the iommu-map for all devices visible
-through the switch, assigning each a unique SMMU stream ID
-(0x0080-0x008b) to enforce DMA isolation per device.
 
-Signed-off-by: Abhishek Reddy Sudugu <abhishek.sudugu@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/Makefile             |  2 ++
- .../boot/dts/qcom/monaco-evk-qep170.dtso      | 26 +++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/monaco-evk-qep170.dtso
+=E2=80=A6
+> ---
+>  include/linux/ppm/gfp_types.h |  74 ++++++++++++++++
+>  include/linux/slab.h          |  11 +++
+>  mm/memory.c                   | 158 ++++++++++++++++++++++++++++++++++
+=E2=80=A6
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 156234b8e666..ae55134a02b7 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -81,6 +81,8 @@ dtb-$(CONFIG_ARCH_QCOM)	+= monaco-ac-evk-ifp-mezzanine.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-el2.dtb
- monaco-evk-ifp-mezzanine-dtbs	:= monaco-evk.dtb monaco-evk-ifp-mezzanine.dtbo
- dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-ifp-mezzanine.dtb
-+monaco-evk-qep170-dtbs	:= monaco-evk.dtb monaco-evk-qep170.dtbo
-+dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-qep170.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8216-samsung-fortuna3g.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-acer-a1-724.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-alcatel-idol347.dtb
-diff --git a/arch/arm64/boot/dts/qcom/monaco-evk-qep170.dtso b/arch/arm64/boot/dts/qcom/monaco-evk-qep170.dtso
-new file mode 100644
-index 000000000000..18179bc1d4c2
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/monaco-evk-qep170.dtso
-@@ -0,0 +1,26 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+/dts-v1/;
-+/plugin/;
-+
-+&{/} {
-+	model = "Qualcomm Technologies, Inc. Monaco EVK QEP170";
-+};
-+
-+&pcie1 {
-+	iommu-map = <0x0 &pcie_smmu 0x0080 0x0 0x1>,
-+		    <0x100 &pcie_smmu 0x0081 0x0 0x1>,
-+		    <0x200 &pcie_smmu 0x0082 0x0 0x1>,
-+		    <0x220 &pcie_smmu 0x0083 0x0 0x1>,
-+		    <0x240 &pcie_smmu 0x0084 0x0 0x1>,
-+		    <0x260 &pcie_smmu 0x0085 0x0 0x1>,
-+		    <0x268 &pcie_smmu 0x0086 0x0 0x1>,
-+		    <0x300 &pcie_smmu 0x0087 0x0 0x1>,
-+		    <0x400 &pcie_smmu 0x0088 0x0 0x1>,
-+		    <0x500 &pcie_smmu 0x0089 0x0 0x1>,
-+		    <0x600 &pcie_smmu 0x008a 0x0 0x1>,
-+		    <0x700 &pcie_smmu 0x008b 0x0 0x1>;
-+};
--- 
-QUALCOMM INDIA, on behalf of Qualcomm Innovation Center, Inc. is a member 
-of Code Aurora Forum, hosted by The Linux Foundation
+Please reconsider the placement of tags once more.
 
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
+cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n399
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
+cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n786
+
+Regards,
+Markus
