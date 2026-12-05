@@ -1,56 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796502412;
-	b=0TeVOG/g7sC8T6ASmtTyejSnxGUwtSa2R3os97DCg3T06j3B3pORF+h/WECWjwsQg1ar
-	 0bEQDmEysMsizdjGRZPGexInJez0Nfc9iRQa5Sl/tkYNugmVfBELx7z1emc/xFE+C7sqz
-	 oMiCfPQuAZ7nA5aR5YFrGgFsKbAckunV7a4/W4fpy2JFlAR9gOAhnDFCWcEtV3wVoMtil
-	 jK/Bn+NjFGcvL4Lt3kTl4ZMak4gfWc0lBH5b67geeeI/t/H0mghVu7SPu+MYPTeT0qAH0
-	 7lLerqzmK7ONlAEnYiajSlCV6eI9HXz1yQZW0nnB5/wvK+i7jWIOqgXS3/ZbUvccFZw==
+	t=1796502503;
+	b=P/xKSxhDR7SNiBHG0kEG5gbFQ4oIrQijUTy+KYIkmYg05JdP9a2BlU2Uc716Q3PWCfmE
+	 PvfakhyHZkz4SikovU2IcU0qaBXU0mGHg8l2Yz/+oTwVi+4QSXRwGEF6gS1/CUCvw8akz
+	 SXocMOv9jt7TZfDvc/LvKFMS/wDqKTBaw6LIXbLQhJGE3/49Wy7bkXz4K7lPefUzxY9rF
+	 DR9OVrEURxovVNd5Rf5a/FrmiYqliFlI4F82RHBOqJZZRmCMYCM+eaH6upm4SIRpR1e/E
+	 G+GCUprwCrlolxlEXnyO7+IctEUsGvm9vChgyKmQ8OzS8rtYWUFVOj/jBWmkVr7/9qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796502412;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796502503;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
-	bh=JTSwKzxhnVoyvk/Vteoj7DwBaI51XmwMP5c6vGmHvrE=;
-	b=DXguiwU2fab4rBiaySRkYkmwJ7bLfQ85zFhmhpynawVF8Ednve8nTg9yEgky+M+IWkfY
-	 IMc15mcZoUSxqsLMD1U+91h5dJ/gYa8qwEhIKqhv5oW4cvPeynjLx0ab7s9vu7gVigKwY
-	 XsDxogMoUFUHiKJpjWAFBG3txhLFhZP15d3dyw9ko25pZIMzbD+1gDG4ACFS9S3Fcy1uW
-	 7XMC3nv8k+3RpZhV82wE4zuPSBTscqe0uy957vJt1G1AT+htw2eh/2GtYv0agIO66qOXJ
-	 qKyxbEf/1+/mla3EZz2kNtWqTKu8xPsf1PyDeYcryAZrgn0/nqlfx6xN5TDAhUxiZ0w==
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=T/+VNwhKm8oWtOqIdKhMgn9W+TB9VN3yMAr4utICN6g=;
+	b=bVjSVRG01ToaKgIS1DCSW9YOXGBKYgZhmXZEChDFPlBgZJdSQRGPpAdhZ+2c8qtgp3pP
+	 AE4LJILyCBiEWCXunJaQLiiXYH009MS7qhJ3VYbr21b/8wL9BqNR6t7B5UlGM40f/8Bgn
+	 ejGPu6s3xJqdDrHoPpYrkdClW6/Dsf70TFEE861TQvIAmPp9uU7jo//s92MJ1Mlc8SeyX
+	 e28dgKePbbs0c3IVvtwZYlJkUUT/o3AGojbxh9VvlS6WD9rH97ZaEUYEG8dZxmdCmAdEU
+	 T7ZkstDMVFjavP9DC1l+jiU0jKbbvAqVBR5cEf/IF8NM22fj8M1vRRaIBWqk+LIZK/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NG+dMV1X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJOkTXsc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1058606A31F;
-	Sat,  5 Dec 2026 20:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A460A606A31F;
+	Sat,  5 Dec 2026 20:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NG+dMV1X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689171F00936;
-	Sat,  5 Dec 2026 20:26:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJOkTXsc
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 85B0D1F0092B;
+	Sat,  5 Dec 2026 20:28:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796502411;
-	bh=JTSwKzxhnVoyvk/Vteoj7DwBaI51XmwMP5c6vGmHvrE=;
+	s=k20260515; t=1796502503;
+	bh=T/+VNwhKm8oWtOqIdKhMgn9W+TB9VN3yMAr4utICN6g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NG+dMV1XoAi7pEzyLtjagzSxHajikLxzZGz/4TtqtPhXnM9JLKsuKL9OvzBDqBON9
-	 qM1gDCfl1clOjK8o6rqEQb/Ubb7dlZ5IQnKzKGtAl0zCSMX31ymok4Zr7f9XtI96ko
-	 kj5v3IEPrTcLNcO2mGrN+TYBHzZL+WPaEgvt2/cns3gwXZgNn6F6Ruyoo0dDp0AuBu
-	 G3XhWf1FBoQZ5VBlZtdWfIZM0YnkhGFpuN9yXhOoTZY8/fTzNrYkA/6PkbNtYwCzPw
-	 VnyZRS1+CgOCL5M4j5xgwUTfaUj6poFDLW+lFAVSVEInjjmQIxkquyDVyz27IyuVcJ
-	 uLrIViB+sa2bQ==
-Received: by pali.im (Postfix)
-	id 488D9A1B; Sat,  5 Dec 2026 21:26:48 +0100 (CET)
-Date: Sat, 5 Dec 2026 21:26:48 +0100
-From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
-To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7.3 0/9] Various changes
-Message-ID: <20261205202648.aypn4qd6voqsjueb@pali>
-References: <20261026222600.17323-1-pali@kernel.org>
- <CAKYAXd84MA0R+3Xd-SPq4jWqcQR7+Wu5voHAJWKOmVzdhwkRYw@mail.gmail.com>
- <20261120133100.skp7fow2tenxbgo5@pali>
+	b=fJOkTXsc7AYMluwbDRLy/ceyCvIWvbSUFOosVaxG2tcBqg0Q+6vJEJj0CYUITTza6
+	 ozrAtfYVTb2b/CQhfXzFDw816JsbofXjesKwg0+jKYDwxAZYYcGaFUHSpB3Z+8bc2H
+	 EYSb93/0RgYq1Gh6jkw/u30qvRTRFTHVhu7wHSGqfAhHoo84uhHkIFAzjHVQ5t4KnI
+	 5OX01F0VXdiZuzMbM4OrgV7eurwYdb0sKRF16KDIvnFXJXkQJCgpombwZiFyVEX2HM
+	 ipx39+r0DF6yu2/AUtuxUHNLi1VLSoA/r+lD+NePgxsluq2fM7O0typ8WpcCkf1Ww6
+	 Pa6qG0Pw8Ya4Q==
+Date: Sat, 5 Dec 2026 22:28:19 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
+Message-ID: <axRz48HlUe--NnpX@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <axRCTbaneaPNOEBz@kernel.org>
+ <axRdou_LGQ0L9RCA@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,58 +122,61 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261120133100.skp7fow2tenxbgo5@pali>
-User-Agent: NeoMutt/20180716
+In-Reply-To: <axRdou_LGQ0L9RCA@kernel.org>
 
-PING?
-
-On Friday 20 November 2026 14:31:00 Pali Rohár wrote:
-> Paulo, do you have any comments for patches 1-7?
+On Sat, Dec 05, 2026 at 08:53:26PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
+> > On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
+> >  > v10:
+> > > - Reduced to *SINGLE* new syscall.
+> > > - Rename nsexec_open() to runfd() and update the related interface names.
+> > > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
+> > >   namespace descriptor.
+> > > - Drop the in-tree nsexec selftests and package the standalone ucells
+> > >   runner in the Buildroot runfd image.
+> > > - Include the runfd kernel-doc in the userspace API manual and register
+> > >   the ioctl range in a separate patch.
+> > 
+> > LSM pollution is the next potential target of redundancy now that
+> > syscall pollution has been fully addressed.
+> > 
+> > At least these are low-hanging fruit:
+> > 
+> > 1. security_runfd_free() is redundant against namespace_free().
+> > 2. security_runfd_share() should be replaced a shared hook with
+> >    Landlock, which already contains an equal hook.
+> > 
+> > I'll address this and then I don't know i.e., need to see first 
+> > how LSM surface appears after these updates.
+> > 
+> > My goal is to squeeze this patch set around 2000 LOC but not
+> > sure if that is possible :-) A realistic bet would be something
+> > like 2300 LOC of added complexity but let's see how this goes.
 > 
-> On Thursday 29 October 2026 09:49:45 Namjae Jeon wrote:
-> > On Tue, Oct 27, 2026 at 7:26 AM Pali Rohár <pali@kernel.org> wrote:
-> > >
-> > > Rebased changes on top of the v7.3.
-> > > No functional change, just fixed 3 oneliners from Sashiko.
-> > > Link to previous: https://lore.kernel.org/linux-cifs/20260825230622.24617-1-pali@kernel.org/
-> > >
-> > > Pali Rohár (9):
-> > >   cifs: Remove code for querying FILE_INFO_STANDARD via
-> > >     CIFSSMBQPathInfo()
-> > >   cifs: Remove cifs_backup_query_path_info() and replace it by
-> > >     cifs_query_path_info()
-> > >   cifs: Fix validation of EAs for WSL reparse points
-> > >   cifs: Validate presence of EA $LXMOD for WSL reparse points
-> > >   cifs: Check if server supports EAs before trying to set it for WSL
-> > >   cifs: Extend ->set_EA() callback to allow operate on reparse point
-> > >   cifs: Create native Window socket file compatible also with WSL
-> > >     subsystem
-> > For patches 1–7:
-> > 
-> > Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-> > 
-> > Paulo, Let me know your thoughts.
-> > 
-> > Thanks.
-> > 
-> > >   cifs: Add support for parsing WSL symlinks in version 1 format
-> > >   cifs: Add support for creating WSL symlinks in version 1 format
-> > >
-> > >  fs/smb/client/cifsglob.h   |  10 +-
-> > >  fs/smb/client/cifsproto.h  |   1 +
-> > >  fs/smb/client/cifssmb.c    |  43 ++++---
-> > >  fs/smb/client/fs_context.c |  11 +-
-> > >  fs/smb/client/fs_context.h |   3 +-
-> > >  fs/smb/client/inode.c      |  98 +-------------
-> > >  fs/smb/client/link.c       |   3 +-
-> > >  fs/smb/client/reparse.c    | 257 ++++++++++++++++++++++++++++++++-----
-> > >  fs/smb/client/smb1ops.c    |  11 +-
-> > >  fs/smb/client/smb1proto.h  |   4 +-
-> > >  fs/smb/client/smb2ops.c    |   6 +-
-> > >  fs/smb/client/xattr.c      |   3 +-
-> > >  fs/smb/common/fscc.h       |   5 +-
-> > >  13 files changed, 287 insertions(+), 168 deletions(-)
-> > >
-> > > --
-> > > 2.20.1
-> > >
+> After:
+> 
+> 	85 files changed, 2446 insertions(+), 267 deletions(-)
+> 
+> That's ~100 insertions of complexity reduction.
+> 
+> I'll look the remaining LSM surface and try to see if they can be
+> tackled; or do they stick. Less is definitely more here.
+
+This is the refined set of hooks and I think all have a place in the
+life-cycle:
+
+- runfd_alloc(): authorize creating a run.
+- runfd_clone(): authorize spawning into a specific run.
+- namespace_use():
+  - RUNFD_SHARE_NSFD: check whether the caller may add the namespace to
+    the run.
+  - clone3(CLONE_INTO_RUN): check whether the caller may enter each
+    destination namespace it isn’t already in.
+
+Only by a pure guess, I'd expect security vulnerabilities appearing if
+namesace_use() is not invoked both at the time of namespace addition and
+entrance.
+
+It's a clean LSM surface as far as I'm concerned.
+
+Br, Jarkko
