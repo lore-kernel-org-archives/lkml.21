@@ -1,88 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.12.121.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441458;
-	b=zrMlaIA5nSKIbI28/NypbVNUBFpvZkUlV9qwAxTn+ClaqR5Q/uNS3PoCeIAL9EoOFNlX
-	 HwiEUZQAt+c3rMQV+WKJwjLSdRmJIfiIlnHRIkHo8gxU/fJN3Kj6cPbYI7gcVnjSn6JWB
-	 mTBkluTdbVPKDSHtFLKeu0hVTmiw91Ua9c7WX6qn1ec6BenhKdx6zE4SUhatO0AxO6p0A
-	 O5/jH9KRmKyI1uwsKqKKJaMpkaI0T1p6rIrU4TnmtbjWPGi38lT3ABYXbkPlSVmuMkdWd
-	 UcqtbXhjR555SYV01kvIxo8Zsh3jITMDGoIJI1ZCXpPMmlMxHb+hCrTmwKh3pJfNtmA==
+	t=1796441660;
+	b=M+kLnloSqfvcHpB3/3LDqx4JuIUgeAHjpD7pcaTklMduoxEvLY2iCOlNO24XrSQnald4
+	 U/Zw7SouSGYpS9HGb5p41sZ3i3OTkokacayPa5l2UXbPTZ5IoVukhPnO+BSBLCrfw6ip7
+	 LskNaPdWKyJiOqXlNjCbBvlxps93HrlfgLWRdEcwCaTq8jXKHCwMm+r9Jadl0D66x8ceP
+	 U7Ohg44ZauN2QT04iQ/1D1iiorOHBaiUISiuxxzHHmXt/d0F0rAn/+/IuewV2W7Fb0+P3
+	 JFOPOq7EVYG5LbK70lpO16Onvv8g1uyUaHdzyFGZvZts7ToMxmGnWqHlYQhaYJGFp4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441458;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=SBwITc31Dy1oYLkMiEpeoKw7ZmLqrDlsgTLJ/zelD6g=;
-	b=tXr/80Yt1PThP6Q+lNSp4HvWjgfVDGsqN20FGuRt9tXeY+gy8kRclYAVatssYeYRsrbW
-	 +ghbkJbomMvNrM1PbOXC8DjCa09MzLt+WfQkgjqEmH4HqVjc3uJOcDZmGjgfWSgoDwN/2
-	 fcwh/aEYOBANVMUOtYYv+yNU+5JYOxzzw/YI2V67IVYn2dBxyRYpMLqWCRs5tRhFoQcUz
-	 nCtBCawZn/lZcWhlTs3GQ/Iwk/TAr4SSCeu8/4urzMpud89nYVOuc8TQ+7E76Q144G7e7
-	 Es+O5x4fnFzYDcthc2uFMbBXH8WOsmULb5P63ISfX4oEcjaKcuKUF7qDeTCbx2lCfzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441660;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LK9G9mzfZTFSSjo9R6tnq7s0Q9ZF4isnjA8Iz2yvppU=;
+	b=y4HSglpDYXnhdrHomW0qmeL51mSdfehWSJh9IRcDGUsnbSrPAKoeNnaQmAiph1riVCdi
+	 lpkunUA0T25KMIBsEI5DHkfuFyHr2X1ovrbLfI2yDMbxOTBbavpFrzZKsZYqfGGIivVIe
+	 m4V/ziFOnsCkxO32PHbVJoY4TA8U8O7qX4Yu6DwaPsMMMx2vYUwMarIB/+4UvLUA9OjV5
+	 d4yeJW980YzUGK9a0ubvDrb0GNGunlWBEpky+Xd/CvC1BN35yH2jjXNPn/1h56jnJFPK+
+	 owfX4y/MXCdOgKVFROvjsecX9hce9jP/EA8b4CM1vXeVOF/GniO/ZMaQEDeNBeug8/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=ADghqUug;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b="ERvEaT/O";
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C88D606A32F;
-	Sat,  5 Dec 2026 03:30:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C88D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dmarc=pass header.from=barrensea.org;
+	spf=pass smtp.mailfrom=barrensea.org;
+	dkim=pass header.d=barrensea.org header.i=@barrensea.org header.a=rsa-sha256 header.s=mail header.b=gqhrRxag;
+	arc=none smtp.remote-ip=198.12.121.168
+Received: from mail.barrensea.org (mail.barrensea.org [198.12.121.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00C9606A322;
+	Sat,  5 Dec 2026 03:34:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C00C9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=barrensea.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=barrensea.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=ADghqUug;
-	dkim=pass (2048-bit key) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=ERvEaT/O
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B53UUNi009102;
-	Sat, 5 Dec 2026 04:30:35 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 5F5401206DD;
-	Sat,  5 Dec 2026 04:30:26 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1796441426; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SBwITc31Dy1oYLkMiEpeoKw7ZmLqrDlsgTLJ/zelD6g=;
-	b=ADghqUugp29JWew/T2KtLEC2tMEZDA7ep0WfhKa2tcm4nYSlBmDM2/dXXPzg4a8Ct0pyAT
-	AqI/hDAgJ6O07KAg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1796441426; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SBwITc31Dy1oYLkMiEpeoKw7ZmLqrDlsgTLJ/zelD6g=;
-	b=ERvEaT/O7NFsLxQlWnm3DCvOS4hmCFmjFka0RFfhTluot4NgsgI2R4uNZSwvxm6xCDIEVy
-	xZvno+PCjoNGZkHKuZHUUH0oFZKOC9tsYZsqLz6bjZTawsGwwvb6UWAz6ncJY/NfKSX9Fk
-	kGRuGCs9ffloO9VrgCFNm8XJqFMbo1HJgH/VKgpaYo8+6E30+xwop6NbN/fSpAOS9uIcXu
-	W5A1pvBumfOSz7GQ+6jd1BHBPtmvWsfuQ1wp3ApIHCOObDiOygE+fWT3+wW/bviB+he+6v
-	DIKMx1WhbPYems3cVHiXfQY5QCki+uMj6My7IST8aFy+QCCuLlZ8v2zI+TBVYQ==
-Date: Sat, 5 Dec 2026 04:30:26 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        Shuah Khan
- <shuah@kernel.org>, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        Hangbin Liu <liuhangbin@kylinos.cn>,
-        Stefano Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer
- <andrea@common-net.org>,
-        Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net-next v6 4/6] selftests: seg6: explicit cleanup for
- SRv6 End PSP test
-Message-Id: <20261205043026.f99e26627de3ef2cb70a847d@uniroma2.it>
-In-Reply-To: <20261202-srv6_flavors_endx-v6-4-4e50b828e702@kylinos.cn>
-References: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
- <20261202-srv6_flavors_endx-v6-4-4e50b828e702@kylinos.cn>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=barrensea.org header.i=@barrensea.org header.a=rsa-sha256 header.s=mail header.b=gqhrRxag
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=barrensea.org;
+	s=mail; t=1796441649;
+	bh=TK40oV4CM8UiGZ/ldXonJuNb4N0brAz7baw5fGv412M=;
+	h=From:To:Cc:Subject:In-Reply-To:References;
+	b=gqhrRxag6PX8scBGAnaPZS/mGntI21q2Zh4gaPD5du/uihFebZDcyJJN3xhwjxOd0
+	 AXiSc9faCvf8VMTkRwd0k5LTRHzGfl8OWxVfv8m2F7A1W7oA2LVwlPdyNixXb2SyIW
+	 8QWb3v4Ri4uNxTmeUm+ECbKefovq89HuEEyXytEcAXvgK/oKSBRxIomorGBs4yYA1X
+	 OzneOgPp2+/9cPch5nD4rEORNznFI0jfQrPArS4GI8nhgazeoz6u91K4fl7gMWqZmu
+	 dbT3JFkJtTlQGB+o0c0uLyGlsAo0b4HO/88AUH2Os29Fm6lZJ5gL+sV6RxbRSw30Ti
+	 HHlngjQweSzEA==
+From: Yifei Yao <donplat@barrensea.org>
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: hansg@kernel.org,  ilpo.jarvinen@linux.intel.com,
+  platform-driver-x86@vger.kernel.org,
+  linux-kernel@vger.kernel.org,donplat@barrensea.org
+Subject: [PATCH v6] uniwill: Add support for MECHREVO WUJIE Series 15 X Pro
+In-Reply-To: <75dd6d6b-41b6-4da0-bb50-c82f397901a7@gmx.de>
+References: <87mrr1iejp.fsf@barrensea.org>
+	<75dd6d6b-41b6-4da0-bb50-c82f397901a7@gmx.de>
+Date: Sat, 05 Dec 2026 11:34:07 +0800
+Message-ID: <8733scv1sg.fsf_-_@barrensea.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,37 +62,95 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 02 Dec 2026 16:46:30 +0800
-Hangbin Liu <hangbin.liu@linux.dev> wrote:
+Armin Wolf <W_Armin@gmx.de> writes:
 
-> From: Hangbin Liu <liuhangbin@kylinos.cn>
 >
-> The End PSP tests install policy and localsid state but rely on the
-> global namespace teardown to remove it. That leaves flavor-specific
-> state behind once more tests share this script.
+> Sorry for taking so long to respond, i totally forgot about this :/
 >
-> Use the defer helper to remove the configurations installed for the
-> PSP tests:
+> The patch looks good to me now so you can add:
 >
->   * cafe::1, cafe::1:e9, cafe::2, cafe::2:e9 routes and proxy neighs
->     on rt1, rt2, and the cafe::1:e9, cafe::2:e9 addresses on the
->     hosts' loopback
->   * fcbb:0:x0e9::/48 End next-csid,psp policies on rt 1,2,3,4
->   * fcff:x::0ef1 End psp policies on rt 1,2,4
+> Reviewed-by: Armin Wolf <W_Armin@gmx.de>
 >
-> After the change, we can wrap the whole end test with test_end_flv()
-> and run it separately.
+> Please send a v6 version of the patch with the above tag an rebased on
+> top of for-next.=20
 >
-> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> [snip]
+> Thanks,
+> Armin Wolf
+Thanks.  I've rebased and attached.
 
-Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
 
-Thanks,
-Andrea
+From 583a8058bf5826e68ec6dd03d600fb0d865704f7 Mon Sep 17 00:00:00 2001
+From: Donjuanplatinum <donplat@barrensea.org>
+Date: Sat, 5 Dec 2026 11:21:24 +0800
+Subject: [PATCH] platform/x86: uniwill-laptop: Add support for MECHREVO WUJ=
+IE
+ Series 15 X Pro
+
+Add support for the MECHREVO WUJIE Series 15 X Pro (WUJIE
+Series-X5SP4NAG).
+
+Signed-off-by: Yifei Yao <donplat@barrensea.org>
+Reviewed-by: Armin Wolf <W_Armin@gmx.de>
+---
+ drivers/platform/x86/uniwill/uniwill-acpi.c | 23 +++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/drivers/platform/x86/uniwill/uniwill-acpi.c b/drivers/platform=
+/x86/uniwill/uniwill-acpi.c
+index e2a6a704e942..ca945f94fbe9 100644
+--- a/drivers/platform/x86/uniwill/uniwill-acpi.c
++++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
+@@ -2797,6 +2797,20 @@ static struct uniwill_device_descriptor mechrevo_yil=
+ong15pro_descriptor __initda
+ 	.kbd_led_max_brightness =3D 4,
+ };
+=20
++static struct uniwill_device_descriptor mechrevo_wujie15xpro_descriptor __=
+initdata =3D {
++	.features =3D UNIWILL_FEATURE_FN_LOCK |
++		    UNIWILL_FEATURE_SUPER_KEY |
++		    UNIWILL_FEATURE_CPU_TEMP |
++		    UNIWILL_FEATURE_PRIMARY_FAN |
++		    UNIWILL_FEATURE_SECONDARY_FAN |
++		    UNIWILL_FEATURE_BATTERY_CHARGE_MODES |
++		    UNIWILL_FEATURE_KEYBOARD_BACKLIGHT |
++		    UNIWILL_FEATURE_AC_AUTO_BOOT |
++		    UNIWILL_FEATURE_USB_POWERSHARE,
++	.kbd_led_single_color =3D false,
++	.kbd_led_max_brightness =3D 4,
++};
++
+ static struct uniwill_device_descriptor mechrevo_jiaolong_series_x6xr55xk =
+__initdata =3D {
+ 	.features =3D UNIWILL_FEATURE_FN_LOCK |
+ 		    UNIWILL_FEATURE_SUPER_KEY |
+@@ -3166,6 +3180,15 @@ static const struct dmi_system_id uniwill_dmi_table[=
+] __initconst =3D {
+ 		},
+ 		.driver_data =3D &machenike_l16p_descriptor,
+ 	},
++	{
++		.ident =3D "MECHREVO WUJIE Series 15 X Pro",
++		.matches =3D {
++			DMI_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "WUJIE Series-X5SP4NAG"),
++		},
++		.driver_data =3D &mechrevo_wujie15xpro_descriptor,
++	},
++
+ 	{
+ 		.ident =3D "MECHREVO Yilong15Pro",
+ 		.matches =3D {
+--=20
+2.56.0
+
+
+--=20
+Donjuanplatinum, Yifei Yao <donplat@barrensea.org>
+GPG: 1C9E EEE5 4C8E D5A8 3039  1C87 A9F6 8632 D259 40E6
+=E6=BB=A1=E5=A0=82=E5=85=AE=E7=BE=8E=E4=BA=BA =E5=BF=BD=E7=8B=AC=E4=B8=8E=
+=E4=BD=99=E5=85=AE=E7=9B=AE=E6=88=90
