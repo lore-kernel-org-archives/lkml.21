@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796484679;
-	b=MtNYkutTwoukuW5AgPSpOY7P2S44i0agSU/uLGjJFzi5PW/2Ma2RAfDaDBIXEVgC+X7h
-	 xzpO/U3tbmWTE6qvNG1tuhBllzxkTj2D5sTUs0F7WtCq/rQNucZyV78NDqXux7lXAmITo
-	 r3JtgrLKGBLUkJANhl88GyTAgbh1Sn+kTitiMFWn1voXO6EfZU21Rv8qUj/IQmrb8ytuX
-	 Ik3mBckO7j5cpv/kjYVaKYFjSUwLLe0uaDPzXw1aeGyjYyr1/p4eKZlevDuZnq9XHJ5ge
-	 0rQ49VvykRCRHMvtY7dvZkH1CIl/VEaIbS3VGcSLzCkJ7L+8gdGFIpfXOBstLp4aDcw==
+	t=1796484689;
+	b=agWEeT6TLpCQcUNBJENNfKWvxG79788wSYsOpsEcs93BwjWZE77njJNCihOJ5TK6Yln6
+	 wtuf3bmvTUIQFX2W/0t33+uX4PbE9tuvizPE+php6BYlY3W2okCTeUvIR07/HBkgpzn4K
+	 xoHObMZKhN8uT+4FvLRktekWDXaPhkUNnVgFMwbVXZA5Cbw9RqIMtUfxFnzMVt7imd1lP
+	 rdKvxjD00ZcTRtmhC9CB8E21y5fHeImDoqocuk/6P/5df79VofUQekoVR7WLKy0iWaTLK
+	 fGvKWMUDXj1W1TUd9aRJJjEBpbnCSk7vzOxb18fGS3A7LXrR7NMvzxx4NNPGDta4o7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796484679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796484689;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zFyoUiGX36HbWXdYnXYqhoffInbA62QUjWp+cM5t4E0=;
-	b=TF/peG4rrT9X4AqNWJ6rqaQ3R2us3xN++NShzeN9jr1jR8SpK+vlPBVWWAyQNWvUnVWx
-	 MkpfYLhfvklkb8D5ke4btoG9QQuAfXCZxANKYYQ9i02kU5c5eO9rsNbXhx2prYKeCCRI3
-	 TY3yyYIV0FFJeyhYoEWWX7uXTHoS1VZR1/Kz65jMNXVyR2Gd8TrS21BuJNiR+w0NSFSv8
-	 iNVY75Wb45UUaem+u/K8lWXuXBuK6TNm5JLuiljKt1KMdZRStqdGnkaSatnDUIna0O5np
-	 j6n3NtM5R8GqkFovFBGsYTn0Kreqrl7BUgGhgsbHRK5nNkxKdzSskq1NDYBU7XbrTXw==
+	bh=sLhnrxydd7FfgTxhwVKg/TeNPAckszlGDm7HEWMH/cw=;
+	b=SbAHXPBvJs6+W3ElntFYw837lBBSuXKhLnqGi/LuLejiJpvcgtuYLt1kV8WHVHw37+A5
+	 g8AbpbJu1GdFmoACXx8UgDgUP+t4moTRTD8+dHJSo0G31Tx16600sx17a8WheaCXMLZUk
+	 fEK4HYXbcOVAGqRrM3LPgzJhtGEkXzVdDVXSimbmHW03Qae3jkurY+x9fxDUthM+IziTG
+	 CGRUHouTe6mU+oFv2Wco69dEmb1uExm6eiref3uNUUz0ZbyP41Wlr0Quqj8U9Bhq0Qgzn
+	 d0xq+Tv2Zs1WYv6bq9+fe19kwyRRZ3LbfIYy701VnTdrPdT+yhn3pwTyibITL322QTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="bHY/Ei3f";
-	arc=none smtp.remote-ip=91.218.175.18
-Received: from mta0.migadu.com (out-18.mta0.migadu.com [91.218.175.18])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DjtsLEcq;
+	arc=none smtp.remote-ip=95.215.58.45
+Received: from mta1.migadu.com (out-45.mta1.migadu.com [95.215.58.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF7E606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 15:31:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FF7E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECA1606A332
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 15:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ECA1606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bHY/Ei3f
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DjtsLEcq
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zFyoUiGX36HbWXdYnXYqhoffInbA62QUjWp+cM5t4E0=;
+DKIM-Signature: a=rsa-sha256; bh=sLhnrxydd7FfgTxhwVKg/TeNPAckszlGDm7HEWMH/cw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796484676; v=1; x=1797089476;
- b=bHY/Ei3fdjU7kLbpo9xi81KZwzLmg3HqzhEyYJLZLfjOIcZIhDhbiv/q1HHPuJiPwqiHk79W
- KbdiujYq0M+KJyGtxqaRBXHesHk/8O83H2jSj8yjBxSWN8bY6NUxUlrn0qq8yYLvZfc6lGaUteW
- oW/8NkzLJmzyQ8/gbiWmZeJI=
+ t=1796484686; v=1; x=1797089486;
+ b=DjtsLEcqtftGb3rguQ6j4KcjcruAdMnhxYp4bLMEPUyPH15cn5FEgVHxPxNgPsITUadtzKHK
+ 2ibbH72ju97m5NqZffRDmWEFPokTL9dzLR/28ivDdn4wm8ODjbiAlRYR+HYd1mEEKH1rQPYBjdB
+ cruBm4brP8J0oOfC4dm3NsmM=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c39f81aac91fedda;
-	Sat, 05 Dec 2026 15:31:16 +0000
-X-Mizu-Trace-ID: c39f81aac91fedda
+Received: by smtp.migadu.com with ESMTPS id efd073cd7e9ffcb6;
+	Sat, 05 Dec 2026 15:31:26 +0000
+X-Mizu-Trace-ID: efd073cd7e9ffcb6
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>
 Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	Li kunyu <likunyu@open-hieco.net>,
+	Tejun Heo <tj@kernel.org>,
+	cgroups@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/3] sched/fair: Cut per-group work from sched domain rebuilds
-Date: Sat,  5 Dec 2026 10:31:04 -0500
-Message-ID: <20261205153105.3125276-1-qiliang.yuan@linux.dev>
+Subject: Re: [PATCH] perf/core: Skip cgroup attach IPIs while perf_sched_events is disabled
+Date: Sat,  5 Dec 2026 10:31:17 -0500
+Message-ID: <20261205153117.3127363-1-qiliang.yuan@linux.dev>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261120-bug-sched-fair-offline-active-v3-0-325e9eefa56d@linux.dev>
-References: <20261120-bug-sched-fair-offline-active-v3-0-325e9eefa56d@linux.dev>
+In-Reply-To: <20261121-feat-perf-cgroup-attach-ipi-v1-1-a0e6d3cce8d1@linux.dev>
+References: <20261121-feat-perf-cgroup-attach-ipi-v1-1-a0e6d3cce8d1@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,11 +80,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Peter, Prateek,
+Hi Peter, Namhyung,
 
-Gentle ping on this series. It still applies to tip/sched/core
-(74ce3843347b). Li kunyu has gone through all three patches; is there
-anything you would like changed?
+Gentle ping on this one. It still applies to tip/perf/core
+(f038e449d984). Any comments?
 
 Thanks,
 Qiliang
