@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796514279;
-	b=I4n15leF7s+KU6RlSWFl8xUVKC+OIcH7pYJzNaDaNA4kZmN+4s93cv82iql6D8cPeq91
-	 t7o9s5oW2ApjL2wm+e5cFMjHdXVEt+gR9c5Qj6oQU0KqUnQcmHZRBOJE+RBeU65AGe6Ks
-	 VZolT8hHTkOX8YS2BXRyOkXUfcGcANojSJbwtwhW2NVQ41nCkO0hyAUFDS8EuOHT0T5c0
-	 8se/w2V0JgD1PWulNikxv8PcuUMzT8L4JWeUtVKBVwt8qguMcoQlesqzLSlk1rfwEuTCl
-	 puLh9p04yn1giFwp9TGiPaQX85oK0Iv5wrIG9C46YmfWWoFO5680u1YDoHRbxdCkgoA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796514279;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Cdkmx/g3afGv4P1V3M+PCawXXVVLnckriEhj3VUiXGE=;
-	b=ZEoCEjQ1QnC+Z46DxHjcT1InW/sEBeymtRkLw4RswH0EJtnPjBjO4XfuKmj8qDFrMsNW
-	 WWzXg3xqiJJIne5LOrtgHtKuFxvBf2ygwTXyRhFYUhAP5RkLEKkkaetyh5eQmJl8/P6SN
-	 YGiTg8dMu/+2K7+zCa4V3bpqHa8fQEaYir6qRRHDNrAORtltibFGaUlOQSBT9I+NZr1QU
-	 TrGpBBkaYoW1syGedSthaY1+5ZzPc53g2yE/10nb8fpXLf2r+9tcixa+MTTE5+ua0/LWy
-	 l9Kuy0trSDGvHw4aGjNpc4XIgQpqm64RGfclPiMEbJJuDjEuvXGvmmqJkk6RJHCq/YA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4W6gXrO;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796514288;
+	b=JZtefLi4GhhDnoWOzTTsjSEzvs8Gp+biveb55NnD9VIWciQ1B6wU0XwdTNtfUlKCLd2C
+	 iAaxpQYyMpV/pXE/XBdrdPVJqS/so4gXZGKBNT3eOiuy01g+kpMVaHyOEgxKMM+nLYlQI
+	 WfeBxBKIviazFxG7XrUnZGJ/I1pOq5y+rHJu6yB0QSFG6FBv6qN6sqV6YQWnwMPTeEVGI
+	 rKVTYi5F47QWObK/Xz4ms9eptYrKYisPIe4ZtjWeRXY2W+dTtOWZwg5d3a2hxH4JF7E5l
+	 rFvxBEv2e0Fv+I7/vvijTkZY1G//2yoZfcaxNmAwoTQF8kkK7SEV3ZPrv39XUY8tCXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796514288;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/1+auuJCdpwQAYlFw5PB0FHiX0nhgf34DYYvZQ4qXOg=;
+	b=f6jJJx9+GWFN59IBW0sWv3B0sYKuf9j5nYpUGghK8k1lmOujkWQR1oruN8jL1UMpmn/5
+	 LZU3P4NUObcfYI6r2JAxZ3BfJ/zvTZ8XSUgsDNReQXv0wqwlJMOr5gWnmO3+GiXaf//GL
+	 uGfhMg2zlIe/e6xXvBHC07Fti2bcuR+QBDwae2kQUcN3FArRyPK+Xwvfr6R5twek6TY/2
+	 lWF4tVGwjf6ThqWGKDfDVTq5dMo/V8Ixg36/ie/lUgCIaggCHg7VatOraRNr4OjlCla6d
+	 Vffniy2OefYNQ1HpzCIU8V881ARBXn2XxX+LZSW1GDyyX0T9vo8NijkFo3yZHNJRbiA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFlwXe9k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DC1606A322;
-	Sat,  5 Dec 2026 23:44:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1983E606A31F;
+	Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4W6gXrO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D17C21F0092B;
-	Sat,  5 Dec 2026 23:44:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFlwXe9k
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796514287;
+	b=c5etz7njOCwW9euFFVocBHM9aCJztSMGfggVmtM+MVNvydxTWKny4KuzJe1fGzTfaA4M
+	 Fm/9c5idx8HSG8xdKBfm4Ziro9yXKjnwsjTSrQ+6sYgbUWvbq9+cAKCHFD+8dfjfW8UXc
+	 V9amFmjKSkooqykQMjo4w0HmJJVKfWtKMiLxHB74tlmxzDAijI78rm8dt+BdOH4F/VHnh
+	 KeheupKOdK5GwkU8NKoyqVTfJdka9+FsQV0k4Axt2gNuqPA1xAxBF//8Gf2icE+cCEQez
+	 uOvQFw31QZsRsNQ+l2nac8+rMxyr/DlbQ1r4MUiQyUu1biI6LfAOFBZMfFed2P/f3GA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796514287;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/1+auuJCdpwQAYlFw5PB0FHiX0nhgf34DYYvZQ4qXOg=;
+	b=GMOGUEaKiReWkqAKTK+cthGjwB0AMWH/niZyOeAlSCkDaoksUfC9rhiNQdEmI8BFAWW3
+	 9XDuGF2DDVkqpdkWik8WLouDKKXQNULZGtiOH8z3mNDz7+7D/FDNiEtWursdxxHJ4rD8j
+	 avo6hZmtDKb9+r2BS7Yab6JNfzO7dfOnVY6s+v5ejsVoxsMSonDkKYNkZBmwN+GaEo25r
+	 f0p2dIneBXqLNR04Xv8DsQI2Gogc2Iyns+K4+xf7hOFSXTc251etiuywkOdpIqIG5TST2
+	 qmL1bJqv72FqFevfMC8GP68KmQF0jo+B+Gz9e7mKAYPl5qA+iOcQ8VET4R6O6OVV/JQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 087AF1F00936;
+	Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796514278;
-	bh=Cdkmx/g3afGv4P1V3M+PCawXXVVLnckriEhj3VUiXGE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=n4W6gXrOVwGaGXMdNBl5pEyFFjOosOYa/ZJDtm93f4kdS1x5QBfAHpj/Xy48fJRdV
-	 OcJ6E88txnbinOAJaMH5my2GUFxYB5JGywj0hvAQiVO/+empWQMZYiyBQpa1O9Y4Gq
-	 azAP2S8N5i6yMLeJqzcCicLnoQIgBsNKEub/d7WjEPwZ5XooW4y+7tp4aEehqVmQMv
-	 i4Xc8LYG+vayVGiX4kyYcGkTXlX881t7yp+NHI05jT+cs1dDLZoko/VKBsYz2fXd0P
-	 IxiTIUXHFOHO50opJMpiPj57zegvq2mZSaeJZEa82aKlgyJQaSajkBu6cL6R+C859P
-	 XAsOA0IMkBNTQ==
-Date: Sat, 5 Dec 2026 23:44:31 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yu-Ti Kuo <yuti@eastwillow.dev>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Bartosz
- Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, "Uwe =?UTF-8?B?S2xl?=
- =?UTF-8?B?aW5lLUvDtm5pZw==?= (The Capable Hub)"
- <u.kleine-koenig@baylibre.com>, Matti Vaittinen <mazziesaccount@gmail.com>,
- Chuang Zhu <git@chuang.cz>, Stefan =?UTF-8?B?QnLDvG5z?=
- <stefan.bruens@rwth-aachen.de>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: ina2xx: Fix capture thread delay math
-Message-ID: <20261205234431.75ae2680@jic23-hlaptop>
-In-Reply-To: <20261201172037.107305-1-yuti@eastwillow.dev>
-References: <20261201172037.107305-1-yuti@eastwillow.dev>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796514287;
+	bh=/1+auuJCdpwQAYlFw5PB0FHiX0nhgf34DYYvZQ4qXOg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=SFlwXe9kNb0kg3b/FyIdcgZq8l7QIdGhiA0PN1aKf9/vfgBhtq0U66ehGIKHNAmgD
+	 S+xsTIF4d6oHtGuRTuQMfEyQbJQSX3FTN/OAQvxH2UssL3/ryPg+MX3wXaKh/4uLxw
+	 go7zXQBt6Vs1m/xoLUR+om5W/Ibf9Xu2gFZsVxqe2p4R6wMQw2kHP3ZZutW/vP8cP4
+	 i4965as/2Hz/Sh3lYfS8x9aqWucXW0BDeDxiGvWzPlIDoEYhQTU6NpGPlLohK4bhyu
+	 +NBnJpAdiRdl5e0bYc8aau3MXB3K0HTG6cJEP7AO+4eZEwlD0QrK+f4dtbAJB00oLX
+	 n+wBUmdnQak8w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 587CC50505;
+	Sat,  5 Dec 2026 23:44:46 +0000 (UTC)
+From: Alexandre Marquet via B4 Relay <devnull+tb.a-marquet.fr@kernel.org>
+Subject: [PATCH v2 0/4] DRM Google Nexus 10 display support
+Date: Sun, 06 Dec 2026 00:44:24 +0100
+Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,92 +83,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANihFGsC/32NSw6CMBQAr0K69pl+RNSV9zAs+nmVmlC0H4Ih3
+ N2CcetyksnMTCIGh5FcqpkEHF10gy/AdxXRnfR3BGcKE075kVEuwIQeehc1eJwS9NInCTJPKkd
+ oVK2oNWdJxYmUwDOgddMWv7Vfjlk9UKe1uBqdi2kI7+0+stX7jZp/o5EBBSEPtRba1oKZqyxCe
+ GVMextIuyzLBz4XDIXZAAAA
+X-Change-ID: 20261023-drm-misc-next-manta-auxbus-7b5b0fd9a038
+To: Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>, 
+ Inki Dae <daeinki@gmail.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Douglas Anderson <dianders@chromium.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ Lukas Timmermann <linux@timmermann.space>, 
+ Henrik Grimler <henrik@grimler.se>, Hendrik Noack <hendrik-noack@gmx.de>, 
+ Nikita Zhandarovich <n.zhandarovich@fintech.ru>, 
+ Alexandre Marquet <tb@a-marquet.fr>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=3280;
+ i=tb@a-marquet.fr; s=20261023; h=from:subject:message-id;
+ bh=+ke+DSmnAtJkPa5efhciC6JxLVWkxsZilovEyOAN6LQ=;
+ b=+/I1efluoiQ+ix7AnMlui1bKPDUDhB7jMAMltXdNl2qT/e4KarzV1l8oHdGItnQV3eO9db2Gl
+ WTgY17pPgR9AO5APJlIySJmIR9ooNn8SIUtJHPxjDWnaHa2DsrHgIzg
+X-Developer-Key: i=tb@a-marquet.fr; a=ed25519;
+ pk=zVRSO6FDK46rqmeA2GuzAhM24eFlUq1QpmXi9/KCFyk=
+X-Endpoint-Received: by B4 Relay for tb@a-marquet.fr/20261023 with
+ auth_id=1334
+X-Original-From: Alexandre Marquet <tb@a-marquet.fr>
+Reply-To: tb@a-marquet.fr
 
-On Wed,  2 Dec 2026 01:20:36 +0800
-Yu-Ti Kuo <yuti@eastwillow.dev> wrote:
+This series proposes to add an entry in panel_edp for the panel used in
+the Google Nexus 10, as well as two modifications in analogix_dp and
+exynos_dp, which allow to effectively enable the use of DP AUX channel
+on the platform.
 
-> In ina2xx_capture_thread(), 1000 * sampling_us can evaluate to a
-> negative 32-bit signed int in two cases.
-> 
-> First, on INA219 with allow_async_readout disabled and both
-> integration times set to 84 us, SAMPLING_PERIOD() returns 168 us,
-> so subtracting 200 yields -32.
-> 
-> Second, on INA226/INA236 with both channels at 1100 us and 1024x
-> averaging, SAMPLING_PERIOD() is (1100 + 1100) * 1024 = 2,252,800 us
-> (> 2,147,483 us), so 1000 * sampling_us overflows 32-bit signed int.  
+Signed-off-by: Alexandre Marquet <tb@a-marquet.fr>
+---
+This is v2 of the series submitted on 2026-10-27 [2], containing only
+the DRM patches (analogix_dp, exynos_dp, panel_edp) that were separated
+from the original display support series [1].
 
-These a different enough things I'd split this into two more focused
-patches.  Also try and reduce the length of explanation.
+Changes in v2:
+- PATCH 1/4: Release DP_INC_BG if needed, and make sure not to change
+  the current behaviour of analogix_dp_set_analog_power_down() when
+  called with ANALOG_TOTAL.
+- PATCH 2/4: Fix typos in commit message, better description of the
+  changes.
+- PATCH 3/4 (new): put the various panel_delay in panel_edp in lexical
+  order
+- PATCH 4/4 (was 3/3 in v1): - Fix typo in the commit message.
+			     - Add and use a new panel_delay
+			       delay_200_500_e97.
+			     - Document the source and reasoning for the
+			       display timings in the commit message
 
-> 
-> A negative int sign-extends to u64 in timespec64_add_ns(). That spins
-> in __iter_div_u64_rem() and advances next far into the future, so
-> usleep_range() blocks the capture thread and hangs kthread_stop() when
-> disabling the buffer.
-> 
-> Halve sampling_us when it is 200 us or less (168 -> 84 us) instead of
-> subtracting 200 or skipping the sleep loop. That keeps existing > 200 us
-> configurations unchanged while ensuring usleep_range() runs on every
-> cycle, avoiding a non-yielding busy loop on non-sleeping adapters such
-> as i2c-gpio (notably on CONFIG_PREEMPT_NONE -stable kernels). Multiply
-> as (u64)sampling_us * NSEC_PER_USEC to prevent 32-bit overflow.
+Please note that a functionally equivalent (and better described)
+version of PATCH 2/4 can be found in [3].
 
-Put this reasoning inline - the /2 is non obvious so a very brief
-explanation of why should be there as a comment.
+[1] https://lore.kernel.org/all/20260423-manta-display-v1-0-196f80c5673a@timmermann.space/
+[2] https://patch.msgid.link/20261027-drm-misc-next-manta-auxbus-v1-0-3a45c3cf531d@a-marquet.fr
+[3] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
 
-> 
-> Fixes: 8ea2a6386951 ("iio: adc: ina2xx: Use a monotonic clock for delay calculation")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yu-Ti Kuo <yuti@eastwillow.dev>
-> ---
-> Tested on Orange Pi 5 Plus (RK3588), 0 dmesg warnings:
-> - TI INA219AID at 0x40 (84+84 us):
->   - i2c-gpio (~100 kHz, allow_async_readout=0): 567 voluntary context
->     switches/s via usleep_range(), stop 1.31 ms (vs 0/s without sleep)
->   - i2c-rk3x (400 kHz): ~2040 scans/s (sync), ~2975 scans/s (async),
->     stop 0.50 ms
-> - Emulated INA226 via i2c-stub (1100+1100 us, 1024x = 2,252,800 us):
->   - Before: kthread spun, blocked in usleep_range(); kthread_stop() hung
->   - After: continuous capture + 3x stop cycles returned in 1.86-3.29 s
-> 
->  drivers/iio/adc/ina2xx-adc.c | 11 ++++++++---
->  1 file changed, 8 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/ina2xx-adc.c b/drivers/iio/adc/ina2xx-adc.c
-> index c412f5ed46a1..8ecfa2ab4ad7 100644
-> --- a/drivers/iio/adc/ina2xx-adc.c
-> +++ b/drivers/iio/adc/ina2xx-adc.c
-> @@ -806,8 +806,12 @@ static int ina2xx_capture_thread(void *data)
->  	 * Poll a bit faster than the chip internal Fs, in case
->  	 * we wish to sync with the conversion ready flag.
->  	 */
-> -	if (!chip->allow_async_readout)
-> -		sampling_us -= 200;
-> +	if (!chip->allow_async_readout) {
-> +		if (sampling_us > 200)
-> +			sampling_us -= 200;
-> +		else
-> +			sampling_us /= 2;
+To: Andrzej Hajda <andrzej.hajda@intel.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Robert Foss <rfoss@kernel.org>
+To: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>
+To: Jonas Karlman <jonas@kwiboo.se>
+To: Jernej Skrabec <jernej.skrabec@gmail.com>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Jingoo Han <jingoohan1@gmail.com>
+To: Inki Dae <inki.dae@samsung.com>
+To: Seung-Woo Kim <sw0312.kim@samsung.com>
+To: Kyungmin Park <kyungmin.park@samsung.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+To: Peter Griffin <peter.griffin@linaro.org>
+To: Alim Akhtar <alim.akhtar@samsung.com>
+To: Douglas Anderson <dianders@chromium.org>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-samsung-soc@vger.kernel.org
 
-Why /2 ?
+---
+Alexandre Marquet (4):
+      drm/bridge: analogix_dp: deassert DP_PHY_PD on power-on for exynos
+      drm/exynos: exynos_dp: change poweron/off to encoder enable/disable
+      drm/panel-edp: put panel delays in lexical order
+      drm/panel-edp: Add SEC LTL101DL02-002 panel
 
-> +	}
->  
->  	ktime_get_ts64(&next);
->  
-> @@ -840,7 +844,8 @@ static int ina2xx_capture_thread(void *data)
->  		 * multiple times, i.e. samples are dropped.
->  		 */
->  		do {
-> -			timespec64_add_ns(&next, 1000 * sampling_us);
-> +			timespec64_add_ns(&next,
-> +					  (u64)sampling_us * NSEC_PER_USEC);
->  			delta = timespec64_sub(next, now);
->  			delay_us = div_s64(timespec64_to_ns(&delta), 1000);
->  		} while (delay_us <= 0);
-> 
-> base-commit: 2491ffb7ce9661fca8ecd40c74dd3e0e8dcef646
+ drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c |  84 +++++++------
+ drivers/gpu/drm/exynos/exynos_dp.c                |  40 ++-----
+ drivers/gpu/drm/panel/panel-edp.c                 | 138 ++++++++++++----------
+ 3 files changed, 132 insertions(+), 130 deletions(-)
+---
+base-commit: b5a1ab58fb6535064d79c26f3d53936e88769339
+change-id: 20261023-drm-misc-next-manta-auxbus-7b5b0fd9a038
+
+Best regards,
+--  
+Alexandre Marquet <tb@a-marquet.fr>
+
 
