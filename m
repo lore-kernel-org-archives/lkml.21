@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453063;
-	b=nV/js+E1uH1kvlomYEHQsyUjnDGKMQPSAdNAnCrO2e8U8ixxrTQO1/oeZs9S2+Q/Kwdc
-	 GEpgdWPvIrxUvncgMwodAS7gNWLOWLcrHCnKtS5g3a3XxK8bW1Z1SmsqZ9L/hZsIECPsf
-	 JerBm4WvBZPxM8wWnNcxLwBsR8/nirN/mbATCZ3NruzbRG6P9hAsVA+7QoDdPuBBTg9IT
-	 cVUEv9kxdzbmU6NzHOYQuojq2Ve+AP/j7Qahj7oDAbIpf9Kt3Iee7S4MdE376O7BKeEIS
-	 RYTMMo4q3n3SHZx38fB13BpmnxMKgrDf7nN5byWhgEGz/kj7s/2tYEhPwatQFuoxpCA==
+	t=1796453082;
+	b=O8s1qLqILnutY5Ekj1RxLgxiLMJJhKBuOy5QT8TuoKO9GRi7VjI11Im+fpbMGtEtvJgD
+	 ioFZmpoRpesjFEpuAo6/5cmrsyEdclW0ONdQ+kgOAuEn5rowme9f0p8UsFZJQpS7X0dcE
+	 8hsFPJ8tJeCY/kXFv87OtRju4t0iFHqSemCs3HwWCnHWzfMCnsSV7kABGoNxGcgsRpJ4m
+	 Df/mVY5TvzL8BjG/z6WveZX5WHIoO5UljTv6a7ehsuLF9zv1KnrUMt7tHUwBIpdguiShV
+	 28AtWQ5N6Py6136+SzZxokNIkHgtrCVco6OhvOLu3yfE7p8hFj6O3DjCnZGPKzSXgBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453063;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DgNN7ABhDTwNcOFZoFqtPDRaAES6H78QdSw7h57mMQw=;
-	b=RZYWPgjG/bjpzzYQHstm0vEApgpRGznvgq3ZtMxOKkFLwkaZ6XqkiUl5J3QuPJhsMCPy
-	 mgrgLuWPhfbahdyjZwKElXhDL4nnj++rmNwdOvrecFRFWZVe85kZU7HV43VxQDDlTfyhS
-	 SlVDwCPahk0bC6NqUEJEyU+0U1TkP3L+zpMhv9p5wmkOZFphcgFYvCVpIXqd9AuRzuZSO
-	 bnOcObYMeeVa+8WZION0tS2/fZfKeCMj3uCEiw98H5ZM985IWQGuOeYVRXDGy2gPRW/9k
-	 CvW3r4tPaGiNUxmekp6ezA95IrscNNhW74atyn0BzCB2cKke6SUsO75phrxbB9GMlQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453082;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vnVYEOrEIx+Oc5FKoI3mJ0b3BsLcSoRSPvN12pZWLuI=;
+	b=tD76LYMFMkciUMSud0shzwwjYB4eQoQW9BqLYI2w6SmqRltPvof8+vXBbMHiGUeXy/M7
+	 O26cWz6lWwlx5j160F82FfFqn3twteQ8QVQLeyWSXN/5vovBsC0IuSZSsdrWGOJdz48Ie
+	 LTuBRIw+SeTqWBSGjARKtcEqt5q2xUXRRYzIyxjn6xYPq0ANJFgRCuGEH9S3ksXALfK0x
+	 Y8zJ3RnZyFwqwh5GDrJzdNwoDHo8A9/ldcmvVYU7IuytJ2+nKgMSFQeqrXRrNKeWIXqd1
+	 xBohXNkjHzSrmf7BAEEO3eFxmOJ3JkzLN/x+NVyOR0pci1bd9iC5wQJZQKqs2UrcKjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyU0pZoa;
-	arc=none smtp.remote-ip=209.85.214.196
-Received: from mail-pl1-f196.google.com (mail-pl1-f196.google.com [209.85.214.196])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYv75avu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3864A606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 06:44:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3864A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C744606A33A;
+	Sat,  5 Dec 2026 06:44:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyU0pZoa
-Received: by mail-pl1-f196.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso12052575ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 22:44:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796453062; x=1797057862; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DgNN7ABhDTwNcOFZoFqtPDRaAES6H78QdSw7h57mMQw=;
-        b=uyU0pZoa3i5cqoVVfTMko007bRVWE3mAuwJYPi8n7wbL366Gem1OI9PuevUAoNwnsn
-         A5FugFcceGY4BNEMc87lUBFiJHDLNrDtZLVCanrllApcIEYvgW6AM2VDkDIuk1nmjafE
-         RyZWmrEnD35jJRXxeqEqcIDRbOyRkp4d1NxkUrJEEO1gCTwQVtyOO1zWcrmD51AIzb4z
-         ++dwBSIG6k14By1MVcOGJZLArb3xMvI5X8uShhjbYR8j8xaClqOwocslrRQsvshdmmoW
-         D/EFubi15G/IFGlu7L6x9rQwNCMdgXQ1M+Hi2PKuZmOsGNuxJlgXZ8zKK/zCgF32v1mY
-         LJfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796453062; x=1797057862;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DgNN7ABhDTwNcOFZoFqtPDRaAES6H78QdSw7h57mMQw=;
-        b=yGkMrnYQkarfJ9Dx3MEhj9dt4871MUUVNR3grEcf5gNL+m8alPOlgrDS6kkD95GkTX
-         stoqQP0exMy9w3xKMRyqkosn4na7A0xpjEPrDzlsRDZnnLw6rNzBS7mIp4GJCJIqEvXI
-         BLpQt/pOXIlPxAykvwW9xFxUHEBOOy4IPEP7KvnIdbBaBaUnIAawpy/0v3Zz8lhD6NiC
-         HBYzq8SL3aQF66OPfFEWRdgQQqcrA3QCLn0uE22hXFSNrvnA9CHlWFbgFNYJElqhx1oD
-         9ILjVL4BTATVEyBuFukSg9eycQiIsVRlkaUSfJtijQs238b8yMobaeJ4TZe9Y9NHdIzD
-         ngQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEc1AxNpIyJ9NbbBE/NRilPA9BVof8o//DPgG84csdlpIzGQ/0TRpWhJ6uWgPIQQjdIPhFGQHJVYiA2h24=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ku87NJVeefKhvLxhLgf44S5Sk4ampneWY01CZvGKjdX9C5t62
-	rvnET1QQMn9o78IWera4l/R+4pTDHTbf6XlNKvk5TiX8uP/IkpDO6jtr
-X-Gm-Gg: AZFdTZd0ICw3kke0hSD/5BS3mFccgaxVooMohpIun0cUGO+M6n/CGA+DXLN1Zhqiozq
-	gjocyu+vNdV2iG38NhUUoiysf4oi2KYbGGETWSbroVIOeQQmyN4fK9RUzeAXF1RFXhs6gKQGfnO
-	esWhe+EB//ZGXpG6rrC6ZE6/dTR5mp3pPDA5BDa8RHfPH7bzCHyi5P5lnV/Df7tjywm5L2vCBwV
-	YnKwgoDVggUiHtnO9HPojAR8vxXVE9b0sxAw3fAgoX+UhC64ZeW+gB4VW11xFx/QBOKERlxOtmx
-	TS8VqJ0ZnrI8Ym8OIXioJYXwM5XoCW5Y3ksWBL0CuSsUVmIiflKNAV/apIfpQTla16Jni0hhpds
-	vOqNsnfXAdwomz0ChNn9jiAuhz2wzyL6jhE4Evfngwa1pdU1Rcsw0DYlA9dGHmzmQe70JeC3MgI
-	Xk6pFGF5jilXSHBqa+UjSFF8ATiRRSnnm/blvJkc3wQFyryJhsK9GO8YnMXU50msf2lKoCDTD+d
-	AQ5fpfvj3D9wj8N81bxKKbgBdk/mXWbYLNIRd+1EN3nj+/R9tUl6qcCBvLxAeZGLJT0xQIcnCLl
-	ZuQonQbm83Q517of/prbC/LgxzysEuwpdPhlwJlSEDR04cgEzts=
-X-Received: by 2002:a17:903:4b30:b0:2f0:eea8:bc05 with SMTP id d9443c01a7336-2f1971ba255mr46734705ad.41.1796453062412;
-        Fri, 04 Dec 2026 22:44:22 -0800 (PST)
-Received: from AERO17.orionisli.com ([2001:49f0:d142:0:1fa4::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9d99sm23235125ad.16.2026.12.04.22.44.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:44:22 -0800 (PST)
-From: Pufan Jin <cyan2254650260@gmail.com>
-To: Bartosz Golaszewski <brgl@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 5/5] reset: core: translate GPIO specifier via gpio_device_find_by_fwnode_args()
-Date: Sat,  5 Dec 2026 14:43:55 +0800
-Message-ID: <20261205064355.137581-6-cyan2254650260@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205064355.137581-1-cyan2254650260@gmail.com>
-References: <20261205064355.137581-1-cyan2254650260@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYv75avu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8221F0092B;
+	Sat,  5 Dec 2026 06:44:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453081;
+	bh=vnVYEOrEIx+Oc5FKoI3mJ0b3BsLcSoRSPvN12pZWLuI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fYv75avu+EOiX3WpdGNR9BVCrtbxzzhOxOQCdSwbDaUANuahG543eQPrFJGgyc3u/
+	 BLfjwV+aqfnstOQD8xiQ2gMwB6dXWs6RwWBHX8KL1/vjBmBsfsCxYXzaK0/jyKUQlA
+	 aOeI4AM55V4SCG5tFPDVmstSFKUfR2vaFcs18C1HNDdWKA0BVtTYlXYpBh9zPWcDn/
+	 OHrMmntRuHuPn8VxLpM6GGg6BdVwcZSitLTI07Obw4s7fVxu901hBYCbr2llxJdAO6
+	 jOGdB6SnmwpxS6VjZ20zJVqQPTSN2Eb6Mv6RFj17QQ3uAwZz4x2ZpczYZXsTL2u0mY
+	 xHtckKKRhdGpA==
+Subject: Re: [PATCH net v2 2/2] nfc: rawsock: move nfc_deactivate_target() to
+ rawsock_release()
+From: netdev-bot+sashiko@kernel.org
+To: luob87709@gmail.com
+Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, oe-linux-nfc@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Sat, 05 Dec 2026 06:44:40 +0000
+Message-ID: <179645308074.3146.1852550158044237615@kernel.org>
+In-Reply-To: <20261204060651.488-3-luob87709@gmail.com>
+References: <20261204060651.488-3-luob87709@gmail.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,104 +63,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-__reset_add_reset_gpio_device() reads the GPIO offset and flags from
-args->args[0] and args->args[1], rejecting args->nargs != 2 and
-flags > GPIO_ACTIVE_LOW.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-This fails on devicetree GPIO controllers with a custom of_xlate()
-callback such as tegra186-gpio. It also rejects devicetree controllers
-with #gpio-cells != 2 and does not translate other devicetree GPIO
-flags such as open-drain or transitory.
+Critical: 1 · High: 0 · Medium: 0 · Low: 1
 
-Use gpio_device_find_by_fwnode_args() to resolve the gpio_device,
-hardware offset, and lookup flags. This removes the #gpio-cells == 2
-restriction for devicetree providers and the flag check in
-drivers/reset/core.c. Software node references remain 2-cell per
-swnode_gpio_get_reference() and return -EINVAL instead of -ENOENT when
-nargs != 2.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: c721f189e89c ("reset: Instantiate reset GPIO controller for shared reset-gpios")
-Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
----
- drivers/reset/core.c | 37 +++++--------------------------------
- 1 file changed, 5 insertions(+), 32 deletions(-)
+- [Critical] This patch moves nfc_deactivate_target() out of
+  rawsock_destruct() and into rawsock_release() in net/nfc/rawsock.c.
+- [Low] The commit's Author field has no real name: `luob87709@gmail.com
+  <luob87709@gmail.com>`.
 
-diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index 1ae7ca1e85..35e0050f7e 100644
---- a/drivers/reset/core.c
-+++ b/drivers/reset/core.c
-@@ -14,7 +14,6 @@
- #include <linux/export.h>
- #include <linux/fwnode.h>
- #include <linux/gpio/driver.h>
--#include <linux/gpio/machine.h>
- #include <linux/gpio/property.h>
- #include <linux/idr.h>
- #include <linux/kernel.h>
-@@ -1048,20 +1047,12 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 					 const struct fwnode_reference_args *args)
- {
- 	struct property_entry properties[3] = { };
--	unsigned int offset, flags, lflags;
- 	struct reset_gpio_lookup *rgpio_dev;
-+	unsigned long lflags;
- 	struct device *parent;
-+	unsigned int offset;
- 	int ret, prop = 0;
- 
--	/*
--	 * Currently only #gpio-cells=2 is supported with the meaning of:
--	 * args[0]: GPIO number
--	 * args[1]: GPIO flags
--	 * TODO: Handle other cases.
--	 */
--	if (args->nargs != 2)
--		return -ENOENT;
--
- 	/*
- 	 * Registering reset-gpio device might cause immediate
- 	 * bind, resulting in its probe() registering new reset controller thus
-@@ -1069,27 +1060,10 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 	 */
- 	lockdep_assert_not_held(&reset_list_mutex);
- 
--	offset = args->args[0];
--	flags = args->args[1];
--
--	/*
--	 * Later we map GPIO flags between OF and Linux, however not all
--	 * constants from include/dt-bindings/gpio/gpio.h and
--	 * include/linux/gpio/machine.h match each other.
--	 *
--	 * FIXME: Find a better way of translating OF flags to GPIO lookup
--	 * flags.
--	 */
--	if (flags > GPIO_ACTIVE_LOW) {
--		pr_err("reset-gpio code does not support GPIO flags %u for GPIO %u\n",
--		       flags, offset);
--		return -EINVAL;
--	}
--
- 	struct gpio_device *gdev __free(gpio_device_put) =
--			gpio_device_find_by_fwnode(args->fwnode);
--	if (!gdev)
--		return -EPROBE_DEFER;
-+		gpio_device_find_by_fwnode_args(args, &offset, &lflags);
-+	if (IS_ERR(gdev))
-+		return PTR_ERR(gdev);
- 
- 	guard(mutex)(&reset_gpio_lookup_mutex);
- 
-@@ -1104,7 +1078,6 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 		}
- 	}
- 
--	lflags = GPIO_PERSISTENT | (flags & GPIO_ACTIVE_LOW);
- 	parent = gpio_device_to_device(gdev);
- 	properties[prop++] = PROPERTY_ENTRY_STRING("compatible", "reset-gpio");
- 	properties[prop++] = PROPERTY_ENTRY_GPIO("reset-gpios", parent->fwnode, offset, lflags);
+--
+
+nfc: rawsock: move nfc_deactivate_target() to rawsock_release()
+
+This moves the nfc_deactivate_target() call out of rawsock_destruct() and
+into rawsock_release(), where it runs after tx_work has been cancelled.
+The goal is to stop the synchronous NCI deactivate request from running
+on ndev->rx_wq when an in-flight data exchange drops the last socket
+reference. nfc_put_device() stays in rawsock_destruct().
+
+> Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
+
+[Severity: Low]
+This isn't a bug, but the Author field on this commit is only the bare
+address "luob87709@gmail.com <luob87709@gmail.com>". It doesn't match the
+name in the Signed-off-by line above, and the SoB name also includes an
+affiliation string.
+
+The previous patch in this series, "nfc: rawsock: serialize SEND_SHUTDOWN
+and write queue teardown", has the same mismatch. checkpatch reports it as
+a From:/Signed-off-by: name mismatch. It may come from the b4 web relay
+mentioned in the v2 changelog.
+
+Would a "From: Bin Luo <luob87709@gmail.com>" line in the body, plus a SoB
+without the affiliation, record the authorship correctly?
+
+> diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
+> index 291f509f07caf..e2a9a2b0bf5f9 100644
+> --- a/net/nfc/rawsock.c
+> +++ b/net/nfc/rawsock.c
+> @@ -78,6 +78,10 @@ static int rawsock_release(struct socket *sock)
+>  		__rawsock_write_queue_purge(sk);
+>  		spin_unlock_bh(&sk->sk_write_queue.lock);
+>  		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
+> +
+> +		nfc_deactivate_target(nfc_rawsock(sk)->dev,
+> +				      nfc_rawsock(sk)->target_idx,
+> +				      NFC_TARGET_MODE_IDLE);
+>  	}
+
+[Severity: Critical]
+Can this deactivation now race with a data exchange from this same socket
+that is still in flight?
+
+cancel_work_sync() only waits for rawsock_tx_work() to return. It doesn't
+wait for the nfc_data_exchange() that rawsock_tx_work() already
+submitted, and that exchange holds its own sock_hold() reference.
+
+Before this patch, rawsock_destruct() could only run after
+rawsock_data_exchange_complete() dropped that reference. So deactivation
+always happened after the driver was done with the response.
+
+On pn533 the two sides look like this:
+
+close() side:
+rawsock_release()
+  nfc_deactivate_target()
+    device_lock(&dev->dev)
+    pn533_deactivate_target()
+      skb_queue_purge(&dev->resp_q);
+
+dev->wq side, without device_lock:
+pn533_wq_cmd_complete()
+  pn533_send_async_complete()
+    pn533_data_exchange_complete()
+      skb_queue_tail(&dev->resp_q, resp);
+      ...
+      skb = pn533_build_response(dev);
+
+Suppose the purge runs after skb_queue_tail(). Then resp is already freed
+and pn533_build_response() finds resp_q empty and returns NULL. After
+that, pn533_data_exchange_complete() does:
+
+	skb = pn533_build_response(dev);
+	if (!skb) {
+		rc = -ENOMEM;
+		goto error;
+	}
+	...
+error:
+	dev_kfree_skb(resp);
+
+Doesn't that free resp a second time?
+
+Chained (MI) responses can leave several skbs on resp_q. In that case
+pn533_build_response() walks the queue without the queue lock:
+
+	skb_queue_walk_safe(&dev->resp_q, tmp, t) {
+		memcpy(skb->data + tmp_len, tmp->data, tmp->len);
+
+Could a concurrent purge turn this into a use-after-free read and a
+corrupted list walk?
+
+This also looks reachable without privileges now:
+
+  - rawsock_create() checks CAP_NET_RAW only for SOCK_RAW.
+  - nfc_sock_create(), rawsock_connect() and rawsock_sendmsg() don't
+    check anything.
+
+Before this patch, deactivating pn533 during an in-flight exchange (pn533
+has no check_presence op) needed NFC_CMD_DEACTIVATE_TARGET or
+NFC_CMD_ACTIVATE_TARGET. Both are GENL_ADMIN_PERM. A second socket can't
+do it either, because nfc_activate_target() returns -EBUSY while a target
+is active.
+
+The unlocked resp_q handling in pn533 predates this patch. What's new is
+the trigger: an unprivileged SOCK_SEQPACKET socket can send one frame and
+then call close() while the response is still being processed on
+dev->wq.
+
+Could the in-flight exchange be waited for or aborted before
+nfc_deactivate_target() is called here? Another option is to avoid the
+destruct-time deactivation some other way that doesn't run it alongside
+driver completions.
+
+>  
+>  	sock_orphan(sk);
+
+[ ... ]
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204060651.488-1-luob87709%40gmail.com
