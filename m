@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796433441;
-	b=D86dM9/tCbvKQuyclDpVioQSIfNwJeIq2aP/uOALkva974WtOg0OF7XY73NMOVojtkUz
-	 NNe6YTAaY4BAqx3L36pfFev7x4PIlb/ldLyK0Q8oCMYH+Q2dyT27/0pQFJau+0pqdONbT
-	 f3p/T0jmlug9uYBuCoSNyjTsodzV6NYAduOKgcLh7ms751v7F6Hx4wM+tt/W7361Denqj
-	 P1vapMJTgzJnd4fbCaGLotSg3uVzCmxROfaa3V0JN27+bwgglFgbVHGVx2v42yNn4SiUt
-	 sZ0XvFY1JXzmS0bGLGlfMfT3tGnlyzWUj+YajMvFak38bsgzG3ysM1PWSxHh0sSa7BQ==
+	t=1796433487;
+	b=zVCaRnX8J1bQE0EL9/xFeViIHjRfVZ6cq68P5x8CzTYuF6GVVA4DYr7AOWcqX/0z3z11
+	 kz7jQ4ycqf+1i/7RtdZ8jjwrFZrT3Muawqokl5gG9BqXvBqwT1VFPAsC+c7AVT7NqF6YO
+	 DPezfE279GN3vIHC3/lO+th19B2HUzZrbQjvKqdZiMUkDZ7kOj8IT66WPDtj7fUbF4sXu
+	 p2WkVfdTC6NMW9rl1MWBRvSywAkXPs1whZQ97jC8wEV15Ap4Z81UJcr2QyaNSgmoK8cLR
+	 JEzJ8BYNJfKrnvnUoxqptPmHPsRSaCJpPUdzNlfhLAYP/enoMz9Ykxa2F62gol7u4Cg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433441;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NjnHOZJGFWtoydI5R8B8gl2Qo6X1sL9G4AFRwYsX8mM=;
-	b=SEbVsJGQuVaWem9urao4GMik49sFPC4bH/eQly9PHeKFvSYQkkjMXKaNbr5a5eB4i7zw
-	 PiOV4zSBDF9+FNsDMTS587AyPfiiIWarffjGahUr5O2tXFBU20FKH7N9mALC16Ip6V/4i
-	 JzPg5CYHKXF3LgZdH+I79Rf6rTWBJDsl76rxCe7GO4BttrQ7NX57+QuZYpl2eWRSbxbZC
-	 xZ6A1sJSqOIJdpf7HIxSmzYHXiPHUv7IQja6j/WyfYqOxhFg1tDKNgSJuLivfb6zkF7AC
-	 4W6qjJrIy1x0UqDRbw2flUHqw8u7xD8AuylL2S6YX3h6hoTkxNdD9ALXMv0L24rPiGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433487;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=P2CO/uSQ7MkQSQOMGxFJYeTIIo51PBYLc19BFRkL3PM=;
+	b=PbGaD10RIRX2BHtuAKxRYu9rbbFvX73yPmvrZq2x8yxU/toOsZ2eudeHbcRV9qp1kYCl
+	 EeOxNfr1xEhK8L+gGZple1+M40PFDH1tG+kMXnOVKEfxpr1F84fjVYh0zxWvMXTfc6RCG
+	 bO7W2QQxOTaJ43BXlwwm+Gf/L/oDiADE/uzR5YubYEH1f0op9rdGTMWT6j1NUQT6eV9tG
+	 UyXGxAhL/rReN0nXhUhE2dPhgqA/TBWc2TC+woMPoxW7jQIFOMh3vstsc2O0fFlt7ayr9
+	 diaQ0jXAtr/hvY+gK4bC5Xyr8O01t5PJN9YkWDk/uICtkq8s1N+0CgAwTSmoAly4PLA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gps4XcTV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9CC606A32D;
-	Sat,  5 Dec 2026 01:17:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gps4XcTV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796433441;
-	b=RodvdqoMLZGpYAQcoMSrPsLlgsKq+kuHBSkwT0GoCZoiz6lqriNva++ktvLwCzi3dvxu
-	 Ij/X35+DgRnVhRsYGLS54qCzAZJmEJQqcmCV/wlpnG0JAwrMpxPvXszBs3FAUoUtizulG
-	 ApRIYfnYflVaZvvn9hkr87lqvODl866O8FMkQuPaem7b+l16rwxkavpwEJlGQyxw+Dmwl
-	 NYj6oh6S5Zh2mIStwXyn7nTgrKWliOmlqkDJN0I4bqA4L9VwONNFwH7oVvc3u8H/v7bma
-	 vRY/A0wOsrjHPLLYWFviINaDGyUmYcYfZRlCGT0X/rMocLGyPkXxG2rX/lbVb+GYq4g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796433441;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NjnHOZJGFWtoydI5R8B8gl2Qo6X1sL9G4AFRwYsX8mM=;
-	b=t31DNNX988mCdAEnnj7OLRO1vnlzI7ebA2IxEzWf/rb63TrtpBBBBPPSGCPxJAhqD8BY
-	 lsHEjs1fbmEsk/zzcA2pM7QJUqG4paluGhoILciEOu8J1qW9F+WK3e2I+f4Yg2sz2Dc38
-	 LosYcQdCMaLogrWR/IPZvtOmfCQjXt3nS3+zZBWZyuHjlQxIbXFPop3yRwpHv7h6sTO82
-	 19PfkOvpSyG4l+mJJgetaZmqU4q7cbITf7ymnalU+gjM4w1ofTqjUBQp1SXL64zhZcIiC
-	 Gq/BWr0134+uDbWPyDowtocwi66NcjFaTBjjGB7769SWDMwoxIs8+WhEVUTxQPrU7/g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DA2skzJm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 60FDA1F00936;
-	Sat,  5 Dec 2026 01:17:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796433441;
-	bh=NjnHOZJGFWtoydI5R8B8gl2Qo6X1sL9G4AFRwYsX8mM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Gps4XcTVAP/Xqx/iuRi1uX0/OYD06AV9Q9uAkQiLyG8rtOD1lXMHfZ/KdT2iwsioZ
-	 ppW5KgkDsDKLJyul7ORw6x7DAmu7RTFk3fYszweE+SvXkZCmiMY4ud2XRiUQklnaVW
-	 DYH80mnGcUZrATbRkXRalxq4dTqIqEboYDMWNTqWGVphjiJGXM9+RQTRNdoqkPEaJn
-	 vDi1GtAVFkq6Jf9wBwG1M13rYKzYDB6L3YH8bej6z6XKXwopm2TA7KmPo8tfQ3Ukwq
-	 5IXsShgpiBRsUjMBLjelOEq5tOEHfCImBy57zafFJBDG01YB3Rmmpn0J8+M/wUcfNh
-	 9RZ5eBJD6HyAg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E6353500F8;
-	Sat,  5 Dec 2026 01:17:19 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 09:17:14 +0800
-Subject: [PATCH 1/2] kunit: tool: Create missing parent directories for
- build_dir
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3FC7606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 01:18:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3FC7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DA2skzJm
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67921b515a7so1433638d50.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 17:18:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796433486; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EY7j6SwLk1JHZvLI2TaRvqrVs5yZncsQrB/vzywvU/TUPWDF2Gec+dcp3mLV0TOy6P
+         tgFcNsGOtnHd9r4l6n6WuNKJhTLrdaxh8Zg2VTHR5eit9/dByAfcEX+aasj6Nt6ysm6V
+         30RwUNQhSSSpXXcwj0klomf6kcUixBwMX7ySTrzEBHKQ6apXVrDw2hkeSr2UiQJhhDvT
+         1/xT8q8d2IfepctBOws34shqxJBDqj0g6CyLlk4mosd4+I+QCmyp560ZY/V5E6db9Ysp
+         cSWT+5x4/TmIH1S/Y/mIhspEg77OkXP/hVm2u0O/X3QAGzOjAhJNxb+xz88je+uU57Fd
+         sM3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=P2CO/uSQ7MkQSQOMGxFJYeTIIo51PBYLc19BFRkL3PM=;
+        fh=SDWA9Al/C7Nn0ut2zw6A57GDRbXeNOnptCu+XX2jr5A=;
+        b=pk+XJCCsxnhS+3WFQKt0l6r5LAxaCk26Ln3DLihmvH0hVX72lp2oLcEmwfwDA9qqJb
+         RTEmepUv0G+6nPEfrU2AX93YpUFSuOW+3GPkTcU/yALoqFX1msAJ8VxefkXQsIXOhljA
+         qHJh7zJT95W9SbFuA7tpRFa6mV8thBgibNxICgnPEDiqOxfwnW9FgD+S7kPc1IccWZoo
+         Ez9I2pUvkanI07sJdm4wP1KR7H0LAZb1JIhAI22zqtseFqYou1lf+IzS420oU7JkhO5i
+         A26cCUl++aj86DTnbZXFxDIzogbqvxfbMjgfIG+b1n+VSfhZvA2msEYumdaRWbko6GVo
+         G9tQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796433486; x=1797038286; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=P2CO/uSQ7MkQSQOMGxFJYeTIIo51PBYLc19BFRkL3PM=;
+        b=DA2skzJmklRXwSjqcX9V6eHlcbdxbnJDL8bULTVaYLfO/H/wVIog/PIFk9WRuTYl+2
+         wFdWEPjYccSx3Lqy1sjQpKdGpscTEUluhekaLEQCSYcEsAt8W78G1t3MQC3nNO2HkcFl
+         SerrvtfpmUwQQS7Jwkw8SgxtmpCxU+pNpbhyBmWgzkeDbpFB2itE/g/D5RGcgyr5qd+K
+         4yDMW95OUX2k4qT8LirfD3Plq6zxbviADQ3ynoUaHan26i0s6Nv1CZzESIs0IL0WjFxG
+         gVlSjnXxEED0ihL6yk/C7u4r+ID3lpBNF7TzbcanUanxubNG3rZ5kwCoofBqoDxMNe5A
+         iFXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796433486; x=1797038286;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P2CO/uSQ7MkQSQOMGxFJYeTIIo51PBYLc19BFRkL3PM=;
+        b=SgZjRR5Ij53znqF5bw2m7yEm5Gy9o03qvVm8X5KddkMCg1dK+kEHNkl7NI609DwGym
+         NR57Wh+1imnMsxZWgkX+SGihYztY1MZo+7oSZXnTb1fwv+U5vGI7b85t9/tWoZGAkU1P
+         wwXDjKliQjgQoSU5BXr+dW1D2EvpDLTsJXplur7Msoi1xshLPFbjZCa/9+4jD1CHOFiT
+         7Ob19OyEArfGekmODm0kZMt9YpHP/BKZskMJAocrwLOUC71+6CfxYdzvRZSUpKrVgBUg
+         YzYW583jGpbKm9V6vDb3zjc7Nrn2F9SK5HxxzwU8VaLnFJ1iHAJV6TELsLEpP952cGm1
+         UjGA==
+X-Forwarded-Encrypted: i=1; AL+hErGBkIeCBMuxJxTh0X7ig4uxfzsVyCUKzpl8JWeXhNTEACYgJA7yfC824lXkFeffvWOCogy7uFZaYtJiThc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHh7VHwuCRqoCG9X1VgwWI/q41Xg90+wZEphhGdypDzKDFZW1uu
+	dUAkq31Enbiri0evtMbxYzOhSCIX8ezEyw+05PbkTzLkEtFMulvLmDNrjqlFSNCAxwo5SJXHVUG
+	qsFw7Fe87TCROwR0Qq0RI3dfm08Ek0CLSnzyw
+X-Gm-Gg: AZFdTZez9PvrWiPft19jQDGJI96GuYM1AOWypWaZLpZSrZqoLIdKBA06CPlysBXBjTm
+	9uOmYd8/mRo38Vr5I5K0PIL7X5mG9xwbbZ8k72TDJtxrVuNZM1UMypzdmlZF8j/nhzFz5kFJka8
+	n6QTzUGZxbCFAf/hKn7wD5BagD17nPXnXAYft1gyNjpNgpNQCj2LKL76AHc8qdQyRIkFWZvhsY6
+	p97eedxpkBoP2m+JjZgBnjjcmf/mEhkw/T5QiMfnEfsqMofT2O3jUobOnUuQkAw7uNdEYKsjwFg
+	BTSBjUP+4niCCT4jPe/fJE9eugck0TwD2BPGZIRnPnJPGh81t3D9wd4Y6mGmRdMrRd7D4GIZF1v
+	Y1vG7WwsFh2IJFYewVxintQG7Xx901Cn+kGUxx4s1GkfkPkQ1Ve/IHbJQj0jKvNhaHejTb/CeFF
+	HcFsA4SGXJJLiXT9eJ
+X-Received: by 2002:a05:690e:1441:b0:67e:63cf:63dd with SMTP id
+ 956f58d0204a3-67f6a3a7f07mr2595134d50.10.1796433486036; Fri, 04 Dec 2026
+ 17:18:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,159 +105,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-patch-kunit-build-dir-v1-1-52d42f301f40@gmail.com>
-References: <20261205-patch-kunit-build-dir-v1-0-52d42f301f40@gmail.com>
-In-Reply-To: <20261205-patch-kunit-build-dir-v1-0-52d42f301f40@gmail.com>
-To: Brendan Higgins <brendan.higgins@linux.dev>, 
- David Gow <david@davidgow.net>
-Cc: Rae Moar <raemoar63@gmail.com>, Shuah Khan <skhan@linuxfoundation.org>, 
- Ryota Sakamoto <sakamo.ryota@gmail.com>, linux-kselftest@vger.kernel.org, 
- kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org, 
- Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796433438; l=5833;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=2a1ljM4JsujP+53SPbrrARG4KthCh4GZcsripmDcmwE=;
- b=xiCc5fwIvFEY78eyQbuyyUMKgiRmNHPYcP3k6xiQ42U0iLAbd0Xa6iH2kp/qgUtzPvS1PDlxN
- m+7hig7lcaxBaEaGr3R/ClJW8W8IQ/Bw2aFb6j4HRY+QB44qibBeDNS
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261129-jump-batch-261128-v2-0-b1829d2429f0@gmail.com>
+ <20261129-jump-batch-261128-v2-4-b1829d2429f0@gmail.com> <20261130115509.GL2668804@noisy.programming.kicks-ass.net>
+ <CAJfuBxxhVUZyTEBSPzkuek1rpQVxZLesPm6N7TPq+c9TjHTx8g@mail.gmail.com> <20261204232718.GO2883950@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261204232718.GO2883950@noisy.programming.kicks-ass.net>
+From: jim.cromie@gmail.com
+Date: Fri, 4 Dec 2026 18:17:39 -0700
+X-Gm-Features: Aa3M54oCqr4y3sfWYawBcYzgq1Wc-n-543r7Dm-4GjU85oBr-vcuM9LGnvtv4A8
+Message-ID: <CAJfuBxzdvXqzUi7df1EaUYEA0ha+hnJigXuUM2QZkVswvP3bYA@mail.gmail.com>
+Subject: Re: [PATCH v2 4/7] jump_label: Add batching API for queued static key updates
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
+	Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ard Biesheuvel <ardb@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+On Fri, Dec 4, 2026 at 4:27=E2=80=AFPM Peter Zijlstra <peterz@infradead.org=
+> wrote:
+>
+> On Fri, Dec 04, 2026 at 12:18:30PM -0700, jim.cromie@gmail.com wrote:
+>
+> >     Yes, that worked well -- I just posted v3 built around your
+> >     batch_owner / static_key_batch guard design, dropping the @apply
+> >     plumbing, *_queued() helpers, and STATIC_KEY_TRANS_DISABLE (-2).
+> >
+> >     A few edge cases came up while wiring it up and testing with lockde=
+p:
+> >
+> >     1. Added batch_depth and a batch_owner =3D=3D current fastpath befo=
+re
+> >        cpus_read_lock() so nested batch guards and _cpuslocked() wrappe=
+rs
+> >        don't self-deadlock or drop the outer batch early.
+>
+> Urgh, that gets us firmly in recursive locking territory -- and that has
+> proven to be a painful place time and time again.
+>
+> What sites actually 'need' this; and can't we fix that differently?
+>
 
-run_handler(), config_handler(), and LinuxSourceTree.build_config() use
-os.mkdir() to create build_dir, which fails with FileNotFoundError when
-any parent directory does not yet exist. This breaks nested --build_dir
-paths (such as --build_dir=out/arm64) as well as KBUILD_OUTPUT when the
-target directory has not been created yet, because kunit.py appends
-.kunit to KBUILD_OUTPUT.
+Agreed -- no real caller needs nested batches. The only thing that forced
+it was turning static_key_*_cpuslocked() into inline wrappers around
+guard(static_key_batch_cpuslocked)(), which nested whenever a batched
+caller invoked a *_cpuslocked() helper (e.g. jump_label_test() or
+sched/mm callers).
 
-Replace the os.path.exists() check and os.mkdir() call with
-os.makedirs(..., exist_ok=True) in run_handler(), config_handler(), and
-LinuxSourceTree.build_config() so missing parent directories are created
-automatically.
+Those inline wrappers also broke EXPORT_SYMBOL_GPL() for
+static_key_{enable,disable}_cpuslocked() and bypassed the lockless fast
+paths on unbatched *_cpuslocked() calls (both flagged by Sashiko on v3).
 
-Update test_run_builddir_from_env to use a non-existent temporary
-KBUILD_OUTPUT directory instead of /tmp, and add unit tests for nested
-build_dir creation in KUnitMainTest and LinuxSourceTreeTest.
+Keeping static_key_*_cpuslocked() out-of-line as thin wrappers that
+assert cpus_held and call shared __static_key_*() helpers (lockless fast
+path -> guard(jump_label_batch_lock)()) fixes all three:
 
-Fixes: 6ebf5866f2e8 ("kunit: tool: add Python wrappers for running KUnit tests")
-Fixes: 5c7a4741431b ("kunit: respect KBUILD_OUTPUT env variable by default")
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
- tools/testing/kunit/kunit.py           |  8 +++-----
- tools/testing/kunit/kunit_kernel.py    |  4 ++--
- tools/testing/kunit/kunit_tool_test.py | 35 +++++++++++++++++++++++++++++++---
- 3 files changed, 37 insertions(+), 10 deletions(-)
+    - static_key_batch becomes strictly non-recursive (no batch_depth, no
+      batch_owner check before cpus_read_lock());
+    - *_cpuslocked() still coalesces when called inside
+      guard(static_key_batch_cpuslocked)();
+    - existing exports and lockless fast paths stay intact.
 
-diff --git a/tools/testing/kunit/kunit.py b/tools/testing/kunit/kunit.py
-index 6db09144d7cf..5070a831e4e8 100755
---- a/tools/testing/kunit/kunit.py
-+++ b/tools/testing/kunit/kunit.py
-@@ -523,8 +523,7 @@ def tree_from_args(cli_args: argparse.Namespace) -> kunit_kernel.LinuxSourceTree
- 
- 
- def run_handler(cli_args: argparse.Namespace) -> None:
--	if not os.path.exists(cli_args.build_dir):
--		os.mkdir(cli_args.build_dir)
-+	os.makedirs(cli_args.build_dir, exist_ok=True)
- 
- 	linux = tree_from_args(cli_args)
- 	request = KunitRequest(build_dir=cli_args.build_dir,
-@@ -550,9 +549,8 @@ def run_handler(cli_args: argparse.Namespace) -> None:
- 
- 
- def config_handler(cli_args: argparse.Namespace) -> None:
--	if cli_args.build_dir and (
--			not os.path.exists(cli_args.build_dir)):
--		os.mkdir(cli_args.build_dir)
-+	if cli_args.build_dir:
-+		os.makedirs(cli_args.build_dir, exist_ok=True)
- 
- 	linux = tree_from_args(cli_args)
- 	request = KunitConfigRequest(build_dir=cli_args.build_dir,
-diff --git a/tools/testing/kunit/kunit_kernel.py b/tools/testing/kunit/kunit_kernel.py
-index 58557c47d85f..5294786442fe 100644
---- a/tools/testing/kunit/kunit_kernel.py
-+++ b/tools/testing/kunit/kunit_kernel.py
-@@ -295,8 +295,8 @@ class LinuxSourceTree:
- 
- 	def build_config(self, build_dir: str, make_options: Optional[List[str]]) -> bool:
- 		kconfig_path = get_kconfig_path(build_dir)
--		if build_dir and not os.path.exists(build_dir):
--			os.mkdir(build_dir)
-+		if build_dir:
-+			os.makedirs(build_dir, exist_ok=True)
- 		try:
- 			self._kconfig = self._ops.make_arch_config(self._kconfig)
- 			self._kconfig.write_to_file(kconfig_path)
-diff --git a/tools/testing/kunit/kunit_tool_test.py b/tools/testing/kunit/kunit_tool_test.py
-index 11b8f6dc88ae..95809cdec7d2 100755
---- a/tools/testing/kunit/kunit_tool_test.py
-+++ b/tools/testing/kunit/kunit_tool_test.py
-@@ -647,6 +647,18 @@ class LinuxSourceTreeTest(unittest.TestCase):
- 			self.assertTrue(tree.build_reconfig(build_dir, make_options=[]))
- 			mock_build_config.assert_called_once_with(build_dir, [])
- 
-+	def test_build_config_creates_nested_builddir(self):
-+		with tempfile.TemporaryDirectory('') as tmpdir:
-+			build_dir = os.path.join(tmpdir, 'nested', 'arm64')
-+			tree = kunit_kernel.LinuxSourceTree(build_dir, kunitconfig_paths=[os.devnull])
-+			tree._ops = kunit_kernel.LinuxSourceTreeOperations('none', None)
-+			with mock.patch.object(tree._ops, 'make_olddefconfig') as mock_olddefconfig:
-+				self.assertTrue(tree.build_config(build_dir, make_options=[]))
-+				mock_olddefconfig.assert_called_once_with(build_dir, [])
-+			self.assertTrue(os.path.isdir(build_dir))
-+			self.assertTrue(os.path.isfile(kunit_kernel.get_kconfig_path(build_dir)))
-+			self.assertTrue(os.path.isfile(kunit_kernel.get_old_kunitconfig_path(build_dir)))
-+
- 	# TODO: add more test cases.
- 
- 
-@@ -870,15 +882,32 @@ class KUnitMainTest(unittest.TestCase):
- 			args=None, build_dir=build_dir, filter_glob='', filter='', filter_action=None, timeout=300)
- 		self.print_mock.assert_any_call(StrContains('Testing complete.'))
- 
--	@mock.patch.dict(os.environ, {'KBUILD_OUTPUT': '/tmp'})
- 	def test_run_builddir_from_env(self):
--		build_dir = '/tmp/.kunit'
--		kunit.main(['run'])
-+		with tempfile.TemporaryDirectory() as tmpdir:
-+			output = os.path.join(tmpdir, 'build')
-+			build_dir = os.path.join(output, '.kunit')
-+			with mock.patch.dict(os.environ, {'KBUILD_OUTPUT': output}):
-+				kunit.main(['run'])
-+			self.assertTrue(os.path.isdir(build_dir))
- 		self.assertEqual(self.linux_source_mock.build_reconfig.call_count, 1)
- 		self.linux_source_mock.run_kernel.assert_called_once_with(
- 			args=None, build_dir=build_dir, filter_glob='', filter='', filter_action=None, timeout=300)
- 		self.print_mock.assert_any_call(StrContains('Testing complete.'))
- 
-+	def test_commands_create_nested_builddir(self):
-+		def init_linux(build_dir, **kwargs):
-+			self.assertTrue(os.path.isdir(build_dir))
-+			return self.linux_source_mock
-+
-+		self.mock_linux_init.side_effect = init_linux
-+		with tempfile.TemporaryDirectory() as tmpdir:
-+			for command in ('config', 'run'):
-+				with self.subTest(command=command):
-+					self.mock_linux_init.reset_mock()
-+					build_dir = os.path.join(tmpdir, command, 'arm64')
-+					kunit.main([command, '--build_dir', build_dir])
-+					self.mock_linux_init.assert_called_once()
-+
- 	@mock.patch.dict(os.environ, {'KBUILD_OUTPUT': '/tmp'})
- 	def test_run_builddir_override(self):
- 		build_dir = '.kunit'
+> >     2. Moved key queueing to jump_label_queue_key() (handling 0-site ke=
+ys)
+> >        with jump_label_flush_key() on revisits (e.g. "+p;-p"), plus
+> >        static_key_disable() falling through on -1 onto jump_label_mutex=
+.
+>
+> Its not immediately clear what you mean here; did you force a flush when
+> a second operation on a previously queued key arrives?
 
--- 
-Git-157)
+Yes -- jump_label_flush_key() scans jump_label_queue[] and calls
+__jump_label_finish() before modifying key->enabled or queueing new
+pokes if the key is already queued in the current batch.
 
+Three reasons:
+    1. x86 __jump_label_patch() verifies live kernel text before queuing an=
+d
+       BUG()s on mismatch, so queuing a second transition (e.g. "+p;-p")
+       before the first poke lands in text panics.
+    2. Flushing settles an in-batch enable's -1 -> 1 first, so a follow-on
+       disable, slow_inc (1 -> 2), or slow_dec (1 -> 0) sees the normal
+       settled state.
+    3. Queueing in jump_label_update() via jump_label_queue_key() (rather
+       than only inside __jump_label_update()'s site loop) ensures a 0-site
+       key (e.g. __init-only) still transitions -1 -> 1 at
+       __jump_label_finish() instead of staying stuck at -1.
 
+And in static_key_disable(), checking (val =3D=3D 0 || WARN_ON_ONCE(val > 1=
+))
+instead of (val !=3D 1) lets val =3D=3D -1 fall through onto jump_label_mut=
+ex
+(both for an in-batch revisit before jump_label_flush_key() and for a
+concurrent disable racing an enable).
+
+I'll drop the recursive batching and find better wording for that in v4.
