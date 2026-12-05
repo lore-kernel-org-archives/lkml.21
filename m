@@ -1,90 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796449781;
-	b=nYx8SQmF0hWo1LOxWJn/5vmfKhcsDswvJViuWmxuz1s1lm1zITREkH0C7Awgy2r94GVM
-	 tx8GXe1KZPe2ekA+pCkYLSaAoVpicbTk/LtJK+1/nvCPqpoD2p/uNDy4HN1xq2DKV35NR
-	 BtYfzJAkKQuSJQHduZD+/3HFqOg0LLTpL8LVOewQVxaQSFYfse+EWUCqhrh8bQt4buqTI
-	 0oIMd94EuHq+9rxFovqutFikchejIVvdqdKjlOVLAY6PXAHvSFAK/BXPFZKhZtGJcHo1A
-	 cDvqMPuJYhRjNlCB1phMefNTpnHMjquWkR/mfa+FtpzvpJVnEKMGBfXVdXCecawyrsA==
+	t=1796449852;
+	b=hZQqHssWQtATtpeFFZFjqS9otdsFUfUoOXTmFlb8dQJqBusOwj4uhelovO++g6AkX/iJ
+	 0h5kAMDF0RmWJBgWSGA0kiSpEMto4d9N9Ch13XQ9oqPBy6qfO3bvogIwPZUtudVslTG6M
+	 u4MXkQd9zOcgXXbgwPjGuRYJkK772UDj31uV/agyyl8ISyj3bHWcqwdzYUTC+cqdI2GTK
+	 lJ9fymhtEPJApXzvnoidYDvtfHH2See7SkCv04lX2rV6rHvVHOMHjW8X1gjmJPwPiqO2M
+	 YuXkYFU/wZPb8IWcbA3rdZ4DTkj7PMZoCSuetT8y2OugsNlFrE5auPaE81l1ZX8pOIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796449781;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=rdhQJWcKwwOiTasn4ld0tCnGb2Gmb3QZZECYfJKL+4c=;
-	b=n3GBexWJ6wzMmSQtMZMNN52bq35w7m0Ue93X+WlI+d5P6mi8Ie6K1JtpQlzgpDhxhU8v
-	 FfJbkhiclf5P2MI8f18Rb9jIh1mquXuJi4MRa4PhNk14/L7xLDXvwdnPpZdR3JJ0v6IvU
-	 fMhTthnFoulUgkFdqezwCRThKRXMHxw6LwiU34purUzwtQ4MsOZGOJvokyVObxTvwI7BW
-	 9A3V4Z78B0QRXzLw42LTwhYGmCsoiwzbi97+rQAroqr0BSXQQuP4BLH1SKx7rsDb7QVML
-	 sp1XlHNZFCW06mYoKfZ6QrhSczNl+SRLkK3UJhg3WiL6Prwy43mlqTAZqhZyztdLY+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796449852;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:References:
+	 In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=csCIQ3MXr3o9FDbwWb23cSgMPmQNJg/tXKNoT/qtr00=;
+	b=cldCgxcecs6cmSO5yoCubNJ6hJmcylP8KoiqEk6qvY5D93aUxPxQl0EzBcLNTJ2HyI/E
+	 TplHqQYEIUMmKY0oPt4F8NhSuMdTldyuxZurAOFRxnNSVNIU33ANAjBFftWQ/LK4EDxZS
+	 Iq36X7m/LA4AbeSIwQIvyWG1Y7x2o+TkTS48c3PBlEwpnaNnms+oK7p1BQiv/Gb4FtWl4
+	 6bUk4A6qEBZaPHO1WZnM9zQxxZZOTkvtDucG2Z1YqYlBQAspm0II0i4kdMX6/+xYgjApR
+	 92fqvFxgD6bKNeJtJA+kwVb4M2YzDMlnQ5HWlwjgnJQ0Jk3fBTHUfQmwQrn+P2nvyiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CB6sKChz;
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=h1aXeO3i;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=bFsumlbd;
+	arc=none smtp.remote-ip=104.30.16.97
+Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B20606A684
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 05:49:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B20606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504C0606A337
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 05:50:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 504C0606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CB6sKChz
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-843cf077f10so2490921a34.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 21:49:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796449780; x=1797054580; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rdhQJWcKwwOiTasn4ld0tCnGb2Gmb3QZZECYfJKL+4c=;
-        b=CB6sKChzMeBKCF5PoOpSLwYm+DscfhQPVqezIttgE0oeHbk1HF4XAlwsb5eWS6R096
-         HXu2NrINWmcMFQYDiBRvDRzunk54OmydiBCMrpoIyzlUUQu5DmyCehkmpRkZ9/vWLwQT
-         Gg1W6+R8sfszaoaW1mk3dwcrgraqJ4ddl5VNwy2XIlqTLmVz+zUxGNhyN4btuJGN5No8
-         svnTlIPAABLVqbk3IJSzbIK5KNMkPQI88nmJ3s2aXUaRSl43jSgRRjgYzJMdCYZn1Jda
-         ZyhwqCSfypv51zXRuxhRChU2snfpx2Kddr9MQjQznkHhdmWfQ1WmRa/yr6w4AOAXcARv
-         XyXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796449780; x=1797054580;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rdhQJWcKwwOiTasn4ld0tCnGb2Gmb3QZZECYfJKL+4c=;
-        b=NG+BVmK38IEH9W3cOEB6U+IElhObktHcDDPEJZOTFj1NgWWWTHy16H76T9s0DdcSxs
-         iO/MM7H0f4JY1klGWASeNdmVL43dnpS8ZWjx/jQ/eQ1n0v+9Yrn+Rz6cGggSS8/OeG4J
-         i+fLM4oiqVVi8eBu226M+xV3NcOnqCBqCTFevpRmmVQXCIlg8Er1i5bn21aIC+1kQbd5
-         4ST9Xh7G81ZXNbrqWNTwXR+JN0dD8nAvZbCuZAEnkFd4BywIrGCwK0MJ0EM/kXNKK11W
-         otkBQFKP0rdZE9nDatnLUhM8+5c7akheTvaT3VE/mGj6xd884kXO5uze8lI55B3VAGEp
-         I9CQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYo3XEbFjZqSSxfX5YNEPUOcNYEBoMM9AAgYKprvuj2XssbKuKzwqb95+z6JbtirzsQ+fJcgwWhS/wavY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fdaRyxqCZ1F/TobunmiBLvSFVpp6koti18Mrp+PmsWbsO0Nue
-	s9a0QAcR6oFJPvkCnAEG9b6v4XhvgjZkGfpYXd039HQ3sdcXQ24a0ZSg
-X-Gm-Gg: AZFdTZd3CfHQdW+Xfu9p9SxRiKGpE9TQL9SLjk5cOsQEZ5ppOaVaCrFChRX+PxfGTLQ
-	VMc52l141bcPCVBaZexKdT7xKXAnCM8N4f7O8pt4+ZkK+2Bkewzap+P8SMcmfbj6s6aPfVxQFYZ
-	hZF1ecNKKW5MHqQOSPfEgYSjxmWyyJQF0Kxes7R2E6O48BXbTk8Zx9ACvfVZy1bicgfM+cFBDgs
-	wipOIIHBWQPha6XWKrutFAhWqEOCPsF8FC5Ovg5NONsqgG2xob7yc75rh4lfNOW3vO1q8eESki2
-	WnfCQUB8n32N6snn3U5Z63LSGsQngx2+BI4f9+3Faz3S8N/r49UsTJGmCoMUNSBygOz+SZj61aU
-	PZaSssaaSaIT0GYVmPCK3+xcAjnF0QVgXlj5oCwhBnqvQhCPGixLqmcbq186/58sm4EyixRAtQr
-	QQXRb8jGulUxVqI6HsRTwcFeAEkNyHvBS/kdFq4qXEJEMPEGoOZsd6hu0MZi+T6ukSlsC/545ZS
-	QybZKB8CARg0uMrcclEEJVBlzCSWHIcqSDpvquadGMTJ2dgiVAZMK+dZQvEHD1WtAtfjJoI2pwc
-	N89+2swMttaMQLBbFLSprmM5FUSRZAvl+V0GvY8UyOeiezX2rvpNOME76MppyCHzPE0kbxDZpbv
-	qAPGoRB0hnwCJo4Bl7kOAkKa6aQQMEG7QIOJUqJX3a6JWmCevJ79Kv2bbNnJLkxdKDBzO+hDCz0
-	kzC+JgzJ0AJbFkbChROkVeJi7Plk9sNG0XZ8QHJKUx+mYQ9/TztvsrgJs=
-X-Received: by 2002:a05:6830:2e11:b0:862:b4c2:d173 with SMTP id 46e09a7af769-863f8a1762cmr5401128a34.31.1796449780559;
-        Fri, 04 Dec 2026 21:49:40 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331d0csm3931160a34.21.2026.12.04.21.49.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 21:49:40 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 22:49:31 -0700
-Subject: [PATCH 5/5] mtd: docg3: report the maximum bitflip count across
- read pages
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=h1aXeO3i;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=bFsumlbd
+DKIM2-Signature: i=1; m=1; t=1796449851; d=talkjune.com; mf=PGIxYXVqeW1k
+	NW9jZTJ6bTd3eHp5ZGVyeGp6ZmJzbnBtc3B6b3pmNWVlbDRneXJmeHdieGFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:M4cHQpmLcLjQA9/+Q5jD3Op0Iv+mOywZHWjfCat/KokVKwWysLVi
+	Fo9GY4LwEyZq9tcwi1RRWde+q046NMyv9YHMAIKcyZbXx66VKTul6Cj0OiLzZrkzotoxYXng
+	+D663QugZW8PeK2CTapRiTU3waFSkwKuNPXYqqWZQDKyXy55TzbPp/JlK1r8C0slA6FgAmwi
+	UtIMWepp7gBp7hqsaWY/FuAVinHrstySDk4aO2NGTI7rFikm67J2Z9ORu/bJBycp1iIGZauJ
+	eXKxPETtYXkAPhRzOGft73dubsevMBoC/Mi+9/aJXGP2nke5k7y42rr/oAWAWTn4ilzajKfd
+	Lg==;
+Message-Instance: m=1; h=sha256:mS7v0v7BIId+Y6pyJKMijMC/Ck1zgCpyIqcycQ5S
+	eW4=:9w0UGOTwiXXct3hcKTNea0LjsiOxYY97ZpJ9Om+40a0=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796449851; x=1797054651; bh=
+	csCIQ3MXr3o9FDbwWb23cSgMPmQNJg/tXKNoT/qtr00=; b=h1aXeO3iKF7O+7GJjDM6MK5vkj4
+	x/JF8rLLu2SixhU3kX3pyXF1t7/EHrPq+zKAG3qJ+sjxSE6AkVb89QGuqraGmIc9coylqbKkrFx
+	JNMEPE8VpPUFvOTLaPb5jAFM6bMLK530UmdcL8IqIg2aBvViC4iVgRRgM0MBuuOZZ//W3A7SDij
+	1WG5lbOOhAQLrnRo9U2ZB16oXVkgUwZxgtyTL0uE+rwLyrrfuVbVoOoKt5c+ghltq0RIHSUOPUd
+	B/l2cJcY1DyOSfQNpYdwMaxUP/R7vGbk7uSzupS3x48iBx1WwIH3vil0njwCjoHVpMxVb/5sTzA
+	8w9gzUiB9XXXToQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796449851; x=1797054651; bh=
+	csCIQ3MXr3o9FDbwWb23cSgMPmQNJg/tXKNoT/qtr00=; b=bFsumlbdq14nepkLGp9V1QXDUsn
+	nCA38JQuNfmiWyTD/joC/xZF/wdDrnriYsz43X87cLi4n8ijQSX380xo2lemoE1wQBxQRn+ItdO
+	hzj7srVhZb3Lf6cpOFsw4rls7BNexgN5IDMtrZYsl7F7s+lye0JRCpYVbdsGR7E3JAkv8y/7eRl
+	sTU2QeCvbwaJkPN0X71ntf/gotHg5zSrQTzBukrTaKkUGnISHt/9lqSy15LSAyI68PWDqHMUpwc
+	yveNO3qXeWn2KnjFwk9HzqerVZOFkq3xj29RfPEjtCaeGb0+MQxm+v5XKA3zuPltsECyFslrHGO
+	WBF2+ZvwrTDq/wA==;
+Feedback-ID: talkjune.com:5:5:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <CAtD15okso9TXEZK8vrRecPdmQxfOYaArhfY@talkjune.com>
+Date: Sat, 05 Dec 2026 05:50:46 +0000
+Subject: [PATCH 1/3] coda: bound the symlink target in venus_readlink()
+To: "Jan Harkes" <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, codalist@coda.cs.cmu.edu, "Christian
+ Brauner" <brauner@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <4tunabGBgBhPxJPJjae4oObi5JWoQRidatkh@talkjune.com>
+In-Reply-To: <4tunabGBgBhPxJPJjae4oObi5JWoQRidatkh@talkjune.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,86 +86,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-docg3-oob-fixes-v1-v1-5-ea0bf6c535ca@gmail.com>
-References: <20261204-submit-docg3-oob-fixes-v1-v1-0-ea0bf6c535ca@gmail.com>
-In-Reply-To: <20261204-submit-docg3-oob-fixes-v1-v1-0-ea0bf6c535ca@gmail.com>
-To: Robert Jarzmik <robert.jarzmik@free.fr>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Ivan Djelic <ivan.djelic@parrot.com>, 
- David Woodhouse <David.Woodhouse@intel.com>, 
- Mike Dunn <mikedunn@newsguy.com>, 
- Brian Norris <computersforpeace@gmail.com>, 
- Artem Bityutskiy <artem.bityutskiy@linux.intel.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-A clean last page can hide earlier bitflips in a multi-page read.
-doc_read_oob() tracks the maximum number of bitflips in any page, but
-sets its return value to zero each time it starts checking another page.
-An MTD caller can therefore miss the indication that the read crossed
-the device's bitflip threshold.
+venus_readlink() copies the link target from the reply Venus wrote at
+the offset Venus put in coda_readlink.data, for coda_readlink.count
+bytes. Neither is checked against the size of the reply. count is
+only clamped from above, to the PAGE_SIZE - 1 the folio can hold, so
+a negative count turns into a huge memcpy() length, and data is used
+as an arbitrary 64-bit offset from the reply buffer, so the folio
+receives whatever kernel memory that offset points at. readlink() then
+returns it to any user who can read the symlink.
 
-Return the maximum after the last successful page. Also record it in
-the request statistics so a later failing page does not erase it.
+Reject a reply that is shorter than struct coda_readlink_out, has a
+negative count, or whose target does not lie within the reply.
 
-Fixes: edbc4540e02c ("mtd: driver _read() returns max_bitflips; mtd_read() returns -EUCLEAN")
+Found and written with an LLM coding assistant.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
 ---
- drivers/mtd/devices/docg3.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ fs/coda/upcall.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/mtd/devices/docg3.c b/drivers/mtd/devices/docg3.c
-index c00693aba84a..051c6f56d59a 100644
---- a/drivers/mtd/devices/docg3.c
-+++ b/drivers/mtd/devices/docg3.c
-@@ -861,13 +861,13 @@ static bool doc_oob_mode_valid(unsigned int mode)
- /**
-  * doc_read_oob - Read out of band bytes from flash
-  * @mtd: the device
-- * @from: the offset from first block and first page, in bytes, aligned on page
-- *        size
-+ * @from: byte offset in the device
-  * @ops: the mtd oob structure
-  *
-  * Reads flash memory OOB area of pages.
-  *
-- * Returns 0 if read successful, of -EIO, -EINVAL if an error occurred
-+ * Return: The maximum number of bitflips in any page read, or a negative
-+ * error code.
-  */
- static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 			struct mtd_oob_ops *ops)
-@@ -960,7 +960,6 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 			if (ret > 0) {
- 				mtd->ecc_stats.corrected += ret;
- 				max_bitflips = max(max_bitflips, ret);
--				ret = max_bitflips;
- 			}
- 		}
- 
-@@ -989,6 +988,8 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 		from += DOC_LAYOUT_PAGE_SIZE;
- 		skip = 0;
+diff --git a/fs/coda/upcall.c b/fs/coda/upcall.c
+index 3438119b5..8cf688a04 100644
+--- a/fs/coda/upcall.c
++++ b/fs/coda/upcall.c
+@@ -361,15 +361,25 @@ int venus_readlink(struct super_block *sb, struct Cod=
+aFid *fid,
+=20
+ 	error =3D coda_upcall(coda_vcp(sb), insize, &outsize, inp);
+ 	if (!error) {
++		size_t replen =3D outsize;
++		size_t offset =3D (unsigned long)outp->coda_readlink.data;
++
+ 		retlen =3D outp->coda_readlink.count;
++		/* The link target must lie within the reply Venus wrote. */
++		if (replen < sizeof(struct coda_readlink_out) || retlen < 0 ||
++		    offset > replen || retlen > replen - offset) {
++			error =3D -EINVAL;
++			goto exit;
++		}
+ 		if (retlen >=3D *length)
+ 			retlen =3D *length - 1;
+ 		*length =3D retlen;
+-		result =3D  (char *)outp + (long)outp->coda_readlink.data;
++		result =3D  (char *)outp + offset;
+ 		memcpy(buffer, result, retlen);
+ 		*(buffer + retlen) =3D '\0';
  	}
-+	if (ret >= 0)
-+		ret = max_bitflips;
- 
- out:
- 	if (ops->stats) {
-@@ -996,6 +997,7 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 			mtd->ecc_stats.failed - old_stats.failed;
- 		ops->stats->corrected_bitflips +=
- 			mtd->ecc_stats.corrected - old_stats.corrected;
-+		ops->stats->max_bitflips = max_bitflips;
- 	}
- 	mutex_unlock(&docg3->cascade->lock);
- 	return ret;
-
--- 
+=20
++exit:
+ 	kvfree(inp);
+         return error;
+ }
+--=20
 2.53.0
+
 
