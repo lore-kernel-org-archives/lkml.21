@@ -1,52 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.109
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796487228;
-	b=YQ0eyZgNkah1pQJksxP4iOXjp2tcb5U2XVXxBFzxBvdQa4c/7xdxGtSyVJfbQJoYQTDb
-	 wKv4EoG9Ezktq1eY2/z44YS/lk9pddg5P5mA2K92+RKvwlgRhQkbjpNTishIwX3PAJxEG
-	 //dXy7rkfvlq2A0s+HYf1FkIlaIf1aaa9fLtYn/gg0OvyB+GGkuov/5/537zgGDz0J6bP
-	 7Y6kb0XM1/OEeVffZ7vNNXgWJI+iZS10n2sr6rLbxe8gmTfG/sBQEEfDwxed2kHyPQhbS
-	 HMwR0L4kNvVuTA2EGx7OmJazcey9Aug6TZ11h3VCKcFAD44NbQlL3TNW0dvodH53Keg==
+	t=1796487585;
+	b=b7DjqS3aPwyxtVfjROSYcsvfj5I1bA9GOQDaJcGeYRNrQ3/x/jW8o/twhyiD1ZGMjPo5
+	 C009+l2IKHv0UZROX0x4Vme8tqRR+jOuxot9u4iSPBy7nRG+mnCNumn6FWemZGDz0AM1s
+	 dI7syVHZJMR+XpRDCmR4cA/tyUMCaG/9jwXr2EWtqeURT/iquKBpP1+qKRmbJde7SGGJD
+	 wVreMUT1zBCR54QfGUgGKFAkOETrtiY227i/73r3ACIKQsYhJwF/CFlDTMt9HD17OxZsI
+	 uIElYd9BHqnkMbDf7RuZTvsBawXkdzz0flEeGzu2D9417ngr8wjxz7h3cDc0VXwU8rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796487228;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
-	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
-	 In-Reply-To:References;
-	bh=ctv4oK6QEnDCIE22xCytdzUunU1wPtchpEvKbbN/V5c=;
-	b=YzV9eKO5u7vMCemD+84ualuiUZRC1Ts/e42TQuL2IxlqIwFWAYJPsOd/DgLm3ARqxdBz
-	 esYKliTeUnu0gQ0xDyiPGJvVDOiT5kTkYtS/UQq4ukLNLJfq3H6AgnLcXb1zXXQlPS8QL
-	 cKrTc1YEZwIKEVahCEGUqBB00Q5aeDQpFAq1/ZsETuW14nPFy/r1xXj6BYWB1kNvqHPwV
-	 6s54K04h07uRN44tmZaKy3qNYsrN8QOt+KV9xXSknpqfq4hfqW4+PE9pgT0HiyWiicqkV
-	 BvNZnJHSu+uRF594rVxrbFoGHpkinkv6ERqv2AkBRiJ5MSbRZAIaCa6VLC6ORiIIlKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796487585;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=Fz19yIORWB+ydtjXeet+VPsWpUVhvm1Vtcf+rqP81bY=;
+	b=dqkgsj6uYFwCcdWj+SWF+vb3KYgp5CaMKpV0uIPtNla2cmsKIhx3tnypq4MU7lE7LxJy
+	 B7I5dzU4ianIUP381/bzh+ikzvlPfVY73e0V23ikxomaXmo4ZqsA06V2RQjH7anO4N5qa
+	 kgnuS+oW6YPMYdHTD8kxyjq6xM/wtm+mUzNxCh5paAzub3eGrbxy+aait7SgWoDT9+VVX
+	 Sl5cFocrNXDn8B3AgHkXUrYMZHp0GZwtfmS/JlQkNPeJSucO3NwKxdGilRI6bXncaTpBq
+	 T58avkwOEbzhs9tl25hbehlvtiiCUjIPXDcQNGzpZNZTg1KV62Ci30ojwWoxcvNPvUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OSrOEJqh;
-	arc=none smtp.remote-ip=95.215.58.109
-Received: from mta1.migadu.com (out-109.mta1.migadu.com [95.215.58.109])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DxdUkMtf;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 584C4606A32F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:13:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 584C4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD6F606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 16:19:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD6F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OSrOEJqh
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ctv4oK6QEnDCIE22xCytdzUunU1wPtchpEvKbbN/V5c=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796487225; v=1; x=1797092025;
- b=OSrOEJqh9fxQDuMQB8QU4U49XB0vDlijpRlCuMg5ZbYzow2yk+2euqgd7DmZZdlTl55UR+Nz
- UqiZU49oXaBSLqdwNP8i+s+cUrQy2Ksyf7bfqJj0hWncB3B4PulkeotshHuOchZjab2J/ot2B8P
- nRH/4pZhrcErVfyiFDb8sp9Y=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 53e1b74447a29b4a;
-	Sat, 05 Dec 2026 16:13:45 +0000
-X-Mizu-Trace-ID: 53e1b74447a29b4a
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DxdUkMtf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796487583;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Fz19yIORWB+ydtjXeet+VPsWpUVhvm1Vtcf+rqP81bY=;
+	b=DxdUkMtfFUjCVVKD5uU2NUOhOxPSTQGN1ixfbi850DGRMB6SaWln0simLrclCbzmkB/Nmq
+	e9FtFHLHlil6GTRn3y9Mh/Z+Vps4cTl7rRK0vKS7EeS3jyUxzvpcpFU7Be5VHrusVLy7Qu
+	rgy6a8gltLdl1kXkpgfpJVNwAjf3h3w=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-134-HlNK6Q02MP-GSndVS2_46Q-1; Sat,
+ 5 Dec 2026 16:19:36 +0000
+X-MC-Unique: HlNK6Q02MP-GSndVS2_46Q-1
+X-Mimecast-MFC-AGG-ID: HlNK6Q02MP-GSndVS2_46Q_1796487573
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 42CB018002CC;
+	Sat,  5 Dec 2026 16:19:32 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id D8F25C03;
+	Sat,  5 Dec 2026 16:19:22 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sat,  5 Dec 2026 17:19:31 +0100 (CET)
+Date: Sat, 5 Dec 2026 17:19:21 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Felix Kuehling <Felix.Kuehling@amd.com>,
+	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH] change next_thread() to use list_next_entry_circular()
+Message-ID: <axQ5ia1fxerhj3Ra@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <axQ02FJTsnV-P6jA@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,55 +91,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 05 Dec 2026 16:13:44 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-From: "Luka Gejak" <luka.gejak@linux.dev>
-Message-ID: <aaaa47bfb02f046665276fb3f803820c5959e39e@linux.dev>
-TLS-Required: No
-Subject: Re: [PATCH] wifi: rtw88: Unregister all hardware state when PCI IRQ
- setup fails
-To: "Shuo Qin" <23159100078@stu.xidian.edu.cn>, "Ping-Ke Shih"
- <pkshih@realtek.com>
-Cc: "Bitterblue Smith" <rtl8821cerfe2@gmail.com>,
- linux-wireless@vger.kernel.org, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Bin Yu" <byu@xidian.edu.cn>, "Cheng Wen"
- <wencheng@xidian.edu.cn>, "XinCheng Wang" <26031212453@stu.xidian.edu.cn>
-In-Reply-To: <20261205095454.114293-1-23159100078@stu.xidian.edu.cn>
-References: <20261205095454.114293-1-23159100078@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axQ02FJTsnV-P6jA@redhat.com>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-Hi Shuo,
+On 12/05, Oleg Nesterov wrote:
+>
+> Not for inclusion yet. I need to recheck and write a better changelog.
+> Plus see TODO below. Just to get a review from sashiko at least ;)
+>
+> The only problem is that list_next_entry_circular() expects
+> signal->thread_head to be not empty, and as Nickolai Zeldovich
+> pointed out this is not necessarily true in cgroup code if "leader"
+> was already reaped. So change cgroup.c to use for_each_thread().
+>
+> TODO: we actually need an list_next_entry_circular_rcu() which we
+> don't have yet.
 
-The prefered prefix for rtw next related patches is [PATCH rtw-next]
-instead of plain [PATCH]. I do not think it is worth sending v2 for this,
-but keep it in mind for future submissions.
+OK, sashiko rightly complains that "replacing __next_thread() with
+list_next_entry_circular() break RCU-only traversal", see
+https://sashiko.dev/#/patchset/axQ02FJTsnV-P6jA%40redhat.com
 
-December 5, 2026 at 10:54 AM, "Shuo Qin" <23159100078@stu.xidian.edu.cn> =
-wrote:
->=20
->=20rtw_register_hw() registers the LED class device and creates debugfs
-> entries as well as registering the mac80211 hardware. If the following
-> IRQ request fails, rtw_pci_probe() only calls ieee80211_unregister_hw()
-> before freeing the hardware and its private driver state.
->=20
->=20The LED remains registered with callbacks that access the freed rtw_d=
-ev.
-> Use rtw_unregister_hw() to undo the complete registration, including th=
-e
-> LED and debugfs state, before releasing the allocation.
->=20
->=20Fixes: 4b6652bc6d8d ("wifi: rtw88: Add support for LED blinking")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
-> ---
+But this is exactly what I tried to say in "TODO". I'll send V2
+when I have time.
 
-Looks good to me,
+Oleg.
 
-Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
-
-Best regards,
-Luka Gejak
