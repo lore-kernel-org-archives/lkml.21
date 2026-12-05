@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796432025;
-	b=zHreHTXNJBuhnYyIiWLRLX1A65lRXAQGlVbuzzKZWplmXGdId69whriwB/xZAzLRy2Vk
-	 0AjXVDVTyyi/4XcWjTlxmmJkU4o6Hu9DOneEM17BmS4cNuS2vTDrQI4Rey6OjIJyKNP5b
-	 W1CMsdS3V2JZlsCfdAHub98W9yJQST69pcVYeYARYNNuYHrOX6lUXpn1eIMOJ6LblJu/W
-	 AlgLUVRKniGOawWg8cyNVthkULmAKMLrB5WK3q1QdGolNKxk8ku5ZouQ3msQfOfq98IP6
-	 YhE5arvn3QHQ1FDdmkDrVI1pbxOnG/TFDB3hordvBonU3PIULD5yMKEpRjEga2XX0jQ==
+	t=1796432026;
+	b=a/N7QJpkHqkS1sq0eMo+xsB5cGKmxI/fDZA+k5sGBqx3z2biOO2OVDh0H+oguj+e5rhM
+	 DXF136iorvzLC83J+CIbAYmy5N3Iipg47kxeXHJb8Zy8or+Nt4E6RfVe9wCPGvKAPZ2eo
+	 IsN4BD1BOvxqkvIS1wGRsMOOyiu1+axeelkhSAhOcWBSwxm42srxJqqX8F+6JKaiqZkfC
+	 5RnpiIj+nfFANw5YLN0ikSlY1/aOnZcXQREshfGLy0+/9UHZT5ksliYeyXtzC3j/dj4V1
+	 HqQzPOqouArYtjHdh3V7e5ZFzkFGpNRlBGLA0RiZaM5OysQqcQ1SbCJ54a7TdzatPSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432026;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mVcSoqjIXNkETbZGu+NZ7wrwr9Ub3KVXeklg6A9r+2Q=;
-	b=B6DRYITYpcvQhkecP8rmPtTqDyzSM9FU+rDsV+rzpHe2+G6h/SZA20K77D+SEfRNaVWH
-	 WUmQfjzyPXKV+ejGkKD5UThbrlgdAX9jSUlaXd+Lit8ebGfI2hZAS+sNQJtWOHV+Sr0Tb
-	 BXUIkKyYCe8zA/ZxW2OHkYPcDbSc8rPLnbOX2Eb+UQCnUJ52phQsKYy1KnijSxiRlMyPx
-	 /ZrKPDEg6WKABiv7d92xD4az4pweesUypCXoP2Gty1+zl47T9AIlWJK82UZWwYsO5vxiu
-	 9wszXVnr683x7OsrCxUknEP9VOlW4zIy+CJ/gv3BUOu7tY9FhBM8SPHLvXA5rGCJU2g==
+	bh=o0b6yCIr1GZ6J5B0uyTN1AQgVQt7XmOrWsZZALJehak=;
+	b=eJJFg7ii9R90RIJBwk84hL6+VwlpI6YNlQCRoXnLHCepkF1Vv5QIvAeGuUIe+hhX/MOY
+	 oDU9D2Ax9yXS+IlfGWVvn4yIdxwlBGVo1oxGJjxKp2DB2db0ezLOQzcMR7v1Y3jE8Ltr9
+	 i1gcTTqLjfwPVFEKvK99AvYTy4W57yCT6lnFIhdTpnvhtJpj/Wv2ueOAuxa4UtuHRClTS
+	 mBw/zOAN7A6xkf1LvCjPR2G3hqKgLJhP8HXcchz5GN6Hne64OI4ikx1p35P3wb801cyjg
+	 B60UXiKIaL9YpPUhn336cLT+oLcdc4i86sWIHpCCwJh/zT1rUO4gCKrSD5NdBqSnsgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,9 +24,9 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC8F0606A333;
-	Sat,  5 Dec 2026 00:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC8F0606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B09606A6B5;
+	Sat,  5 Dec 2026 00:53:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B09606A6B5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
@@ -37,9 +37,9 @@ Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
  Transport; Sat, 5 Dec 2026 08:53:34 +0800
 From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Sat, 5 Dec 2026 08:53:35 +0800
-Subject: [PATCH v8 03/10] EDAC/aspeed: Put the differences between chips in
- a table
+Date: Sat, 5 Dec 2026 08:53:36 +0800
+Subject: [PATCH v8 04/10] EDAC/aspeed: Don't unlock the interrupt control
+ register on AST2600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261205-edac-v8-3-8a27981a6053@aspeedtech.com>
+Message-ID: <20261205-edac-v8-4-8a27981a6053@aspeedtech.com>
 References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
 In-Reply-To: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
 To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
@@ -63,140 +63,79 @@ CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
 	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=4213;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=2615;
  i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=kvoRZkz68UtEE8WqzTB3tF2ku5TF0xjFDnRmjkLyfmk=;
- b=guFpiHjdIRQKZ/SlLaIg98XowT4Nlqf0Ljrm/fDAjyqwhzuxnhiVRPtYRsjZCUZZo661+DfVz
- /ni4upSwCYrC3DmQBrU+pxoboneEs//tAGAjM/Ml+Jozt40z2wWEYQS
+ bh=b6X7xGiteHsb5YASfeyDGrxfvdIUm2Xxi33pAfXA3iM=;
+ b=W3EAiVoZT0NAmIGMJgMW4nR3tAII4ZWH7jhSMXZuS+reI6cp0QtpnElPRdJIXMtgcjFlwW93i
+ Yl7mGlplqUOAPK8B5G6zgqQ9AsAHIFO3jq+98ipmYC7ZRlZaWtzends
 X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
  pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-Prepare for the AST2700, which has its ECC enable and DRAM type bits in
-a different register and supports DDR4 and DDR5 instead of DDR3 and
-DDR4. With these in a table, it only needs one more entry.
+On the AST2600 the interrupt control register can be written without
+the unlock key. Unlocking also makes the rest of the memory controller
+settings writable, so skip it where it isn't needed.
 
 Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
- drivers/edac/aspeed_edac.c | 45 +++++++++++++++++++++++++++++++++++----------
- 1 file changed, 35 insertions(+), 10 deletions(-)
+Tested on an AST2600 by injecting a correctable error with the memory
+controller's error injection:
+
+  # mw 1e6e0000 fc600309; mw 1e6e00b0 81
+  EDAC MC0: 1 CE address(es) not available on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x0 offset:0x0 grain:16 syndrome:0x0)
+  EDAC MC0: 1 CE on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0xb2b2f offset:0x180 grain:16 syndrome:0x0)
+---
+ drivers/edac/aspeed_edac.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index bedfea243ce7..d8e10df5a895 100644
+index d8e10df5a895..92c85fb51e50 100644
 --- a/drivers/edac/aspeed_edac.c
 +++ b/drivers/edac/aspeed_edac.c
-@@ -8,6 +8,7 @@
- #include <linux/interrupt.h>
- #include <linux/io.h>
- #include <linux/module.h>
-+#include <linux/of.h>
- #include <linux/of_address.h>
- #include <linux/platform_device.h>
- #include <linux/spinlock.h>
-@@ -29,7 +30,16 @@
- #define ASPEED_MCR_INTR_CTRL_CNT_UNREC  GENMASK(15, 12)
- #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
+@@ -36,6 +36,7 @@ struct aspeed_mc {
+ 	u32 conf_dram_type;
+ 	enum mem_type dram_type[2];
+ 	unsigned long mtype_cap;
++	bool unlock_needed;
+ };
  
-+struct aspeed_mc {
-+	u32 conf_reg;
-+	u32 conf_ecc;
-+	u32 conf_dram_type;
-+	enum mem_type dram_type[2];
-+	unsigned long mtype_cap;
+ struct driver_priv {
+@@ -58,12 +59,14 @@ static void mcr_update_bits(struct driver_priv *priv, u32 reg, u32 mask,
+ 	tmp = (tmp & ~mask) | (val & mask);
+ 
+ 	/* enable write to MCR register set */
+-	writel(ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
++	if (priv->mc->unlock_needed)
++		writel(ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
+ 
+ 	writel(tmp, priv->regs + reg);
+ 
+ 	/* disable write to MCR register set */
+-	writel(~ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
++	if (priv->mc->unlock_needed)
++		writel(~ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
+ 
+ 	spin_unlock_irqrestore(&priv->lock, flags);
+ }
+@@ -360,12 +363,21 @@ static const struct aspeed_mc ast2400_mc = {
+ 	.conf_dram_type = ASPEED_MCR_CONF_DRAM_TYPE,
+ 	.dram_type = { MEM_DDR3, MEM_DDR4 },
+ 	.mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4,
++	.unlock_needed = true,
 +};
 +
- struct driver_priv {
-+	const struct aspeed_mc *mc;
- 	void __iomem *regs;
- 	/* serializes register updates */
- 	spinlock_t lock;
-@@ -196,12 +206,13 @@ static int config_irq(void *ctx, struct platform_device *pdev)
- static int init_csrows(struct mem_ctl_info *mci)
- {
- 	struct driver_priv *priv = mci->pvt_info;
-+	const struct aspeed_mc *mc = priv->mc;
- 	struct csrow_info *csrow = mci->csrows[0];
- 	u32 nr_pages, dram_type;
- 	struct dimm_info *dimm;
- 	struct device_node *np;
- 	struct resource r;
--	u32 reg04;
-+	u32 conf;
- 	int rc;
- 
- 	/* retrieve info about physical memory from device tree */
-@@ -227,8 +238,8 @@ static int init_csrows(struct mem_ctl_info *mci)
- 	nr_pages = resource_size(&r) >> PAGE_SHIFT;
- 	csrow->last_page = csrow->first_page + nr_pages - 1;
- 
--	reg04 = readl(priv->regs + ASPEED_MCR_CONF);
--	dram_type = (reg04 & ASPEED_MCR_CONF_DRAM_TYPE) ? MEM_DDR4 : MEM_DDR3;
-+	conf = readl(priv->regs + mc->conf_reg);
-+	dram_type = mc->dram_type[!!(conf & mc->conf_dram_type)];
- 
- 	dimm = csrow->channels[0]->dimm;
- 	dimm->mtype = dram_type;
-@@ -244,20 +255,25 @@ static int init_csrows(struct mem_ctl_info *mci)
- 
- static int aspeed_probe(struct platform_device *pdev)
- {
-+	const struct aspeed_mc *mc;
- 	struct edac_mc_layer layers[2];
- 	struct driver_priv *priv;
- 	struct mem_ctl_info *mci;
- 	void __iomem *regs;
--	u32 reg04;
-+	u32 conf;
- 	int rc;
- 
-+	mc = of_device_get_match_data(&pdev->dev);
-+	if (!mc)
-+		return -ENODEV;
-+
- 	regs = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(regs))
- 		return PTR_ERR(regs);
- 
- 	/* bail out if ECC mode is not configured */
--	reg04 = readl(regs + ASPEED_MCR_CONF);
--	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
-+	conf = readl(regs + mc->conf_reg);
-+	if (!(conf & mc->conf_ecc)) {
- 		dev_err(&pdev->dev, "ECC mode is not configured in u-boot\n");
- 		return -EPERM;
- 	}
-@@ -277,11 +293,12 @@ static int aspeed_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	priv = mci->pvt_info;
-+	priv->mc = mc;
- 	priv->regs = regs;
- 	spin_lock_init(&priv->lock);
- 
- 	mci->pdev = &pdev->dev;
--	mci->mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4;
-+	mci->mtype_cap = mc->mtype_cap;
- 	mci->edac_ctl_cap = EDAC_FLAG_SECDED;
- 	mci->edac_cap = EDAC_FLAG_SECDED;
- 	mci->scrub_cap = SCRUB_FLAG_HW_SRC;
-@@ -337,10 +354,18 @@ static void aspeed_remove(struct platform_device *pdev)
- 	edac_mc_free(mci);
- }
- 
-+static const struct aspeed_mc ast2400_mc = {
++static const struct aspeed_mc ast2600_mc = {
 +	.conf_reg = ASPEED_MCR_CONF,
 +	.conf_ecc = ASPEED_MCR_CONF_ECC,
 +	.conf_dram_type = ASPEED_MCR_CONF_DRAM_TYPE,
 +	.dram_type = { MEM_DDR3, MEM_DDR4 },
 +	.mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4,
-+};
-+
+ };
+ 
  static const struct of_device_id aspeed_of_match[] = {
--	{ .compatible = "aspeed,ast2400-sdram-edac" },
--	{ .compatible = "aspeed,ast2500-sdram-edac" },
--	{ .compatible = "aspeed,ast2600-sdram-edac" },
-+	{ .compatible = "aspeed,ast2400-sdram-edac", .data = &ast2400_mc },
-+	{ .compatible = "aspeed,ast2500-sdram-edac", .data = &ast2400_mc },
-+	{ .compatible = "aspeed,ast2600-sdram-edac", .data = &ast2400_mc },
+ 	{ .compatible = "aspeed,ast2400-sdram-edac", .data = &ast2400_mc },
+ 	{ .compatible = "aspeed,ast2500-sdram-edac", .data = &ast2400_mc },
+-	{ .compatible = "aspeed,ast2600-sdram-edac", .data = &ast2400_mc },
++	{ .compatible = "aspeed,ast2600-sdram-edac", .data = &ast2600_mc },
  	{},
  };
  
