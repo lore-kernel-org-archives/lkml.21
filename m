@@ -1,68 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.109
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493051;
-	b=SGiiW0TwGUpwH/Txvf4LiQg8EDFqBWjsV1R0CpgTh5mOvC55Z8Xn+gfTP7si2F/Stiqs
-	 bJLaFgzh3F6tB3w7dBMQ4ihJEwJ9tN10BsFFTDjcoezs4Py+iJ4ojcI4IXVnm3vgSyZGt
-	 mFP2F4tY/hFle888ErrXypBRR8zBsotkbjqHOUctVhGMeAP0LW93kmclw/ekyBV3qwexf
-	 KWVZu2X3oqoRru6DNfCueUNbwsHlSJ39b1SS9djRIoOtpZ0AkOse1yu4f6sIgCFzrfH79
-	 gToGzr31DnGNeh3JxXYHWoR8tJ7y0nWoFpdFIsrxDX7ZTfGmfy2ogl8g0k8M7FyFh9Q==
+	t=1796493141;
+	b=MrGQttqV0L1mhHjGb/BMw/xP7r7FwhEnY3aTYaRYBPbf08qsbQcrTdk1yZKcjyi3aTWB
+	 hGOpPl4nVvHJSr2xt5ICXlINNYah7W7dKYJd6EL5fvbQmPkDzR7rVmKcE5dXn9rCIPCF4
+	 moMuO+MsmN+0i3gLITgi9Xhdb6hq1OiyDB6soE0dbK6+aGaIaTVcI3gQuy2Gt9ifApD9e
+	 5qoWNjwL8aYZj8X/q2MNEtKzUieHbaA3Ng3reutW86SqcX2cBJLE/XIk1nuiLDfPTJZVc
+	 kPUv/qVtzreu1/+fHtGLWLM8c/EQvhqW8MxKhimZ1ZZbDPHbLsykTFPQ47iW+kzznFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493051;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=kylmOl14byM5MWBfcDtL92+gIFtHX/qfmW5YjGb3bJM=;
-	b=eXBgGcwGXUD1f6d3fyNMiOnkwFDm8Y0TzffqfmNH1lO3XYQWuKq+mWI0bvluaD405x0M
-	 0s/gMVm3yLVnyF5B18WsQz1o31VzMjImdG8BBqn9wWAshRqF43mKLkfpM+G8rcCC6OiJk
-	 hKlwLmPUWl3jzLoG7g/gAeou1Y+Hrrd0n89K+v31jb4PCGs6L6Ww7aUJ31vRvKqDq7Xgm
-	 7e6wB3+GTKfMXx3rqaYq1mvIEbbKOeN8SwhguRq3PnZkbYdF0l+BbJrOyGFcgAtHrRAi4
-	 qWq/8xf7UckHlExE4Ob+qHfxGelfeZ2IqEDnJvgWGC5tG0FSGpL6I/bhBvYwDojKZSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796493141;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ll40ZEvHq2FpSIVJmppWQ9uuy6iuXw8J4LGKUo+FX2U=;
+	b=LwUXZWxT+xLUYGQXqIqQfIeaYKVnOie4bwPUnMyQnkZ8TW7z8wnvUCm7vpsVnPu4Wluz
+	 PprboTTjRx0nBrFsRc3Q378nIeNabdMVNxNHFbatEhr912SPV62gk5bJ+tXCq9I50+Nye
+	 QddR5QnA2fLqD7vnSX9zTaCpg/8XyryW49c5WTqhXOburBca4n8Uz7dhzc54cWIz6WxWx
+	 c2W9G/xzBNDwobmxLDDw/ZsnozL0UPSS5wrMvOATHiwxd8DE9HopHEpmCKrtMBqOjQPL7
+	 fAS/+flXdISAHruRMDfD4B7tsh3osu8rzVWoiP4TqZqtNwGJ3OOM9lLw+8HzaXAKXcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtfi12sD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CLdtAgLm;
+	arc=none smtp.remote-ip=91.218.175.109
+Received: from mta0.migadu.com (out-109.mta0.migadu.com [91.218.175.109])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092C1606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:50:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12B4606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 17:52:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C12B4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtfi12sD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A89D1F0092B;
-	Sat,  5 Dec 2026 17:50:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796493050;
-	bh=kylmOl14byM5MWBfcDtL92+gIFtHX/qfmW5YjGb3bJM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dtfi12sD/UcdGB3l5BDqYfpzfBVVyxsKpFb4Tp4QHGSoWnM4p5DxJxludEsODJJQ4
-	 b+u4lw/7xjR/TklrxSdGviPMVv/u9qIBGluSe9tWSoQT2QF5cbbwd97xkMIuahGp3G
-	 +pAYEPzhdvwHUgHcJ0fz07fAefV9Tc/POUBSphO/D6pnciUBLmcAnZVSN0iFHc+Hzb
-	 r0eQhYHE8fzPqrNpN3nKDdt4YMU8PaOUxofzFnR+klyNCy9facq2q/qpKEdW42e2J+
-	 WLgHPDRE5XDuPw+TqeMjZ3SWJZ9YegJ9s5Bikis2mOU75MSSUj/qJ//XVC3iDpqzsi
-	 v7DqwdzyAM81g==
-From: David Hildenbrand <david@kernel.org>
-To: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- "Nico Pache (Red Hat)" <nico.pache@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Kiryl Shutsemau <kas@kernel.org>, Yu Zhao <yuzhao@google.com>, 
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Usama Arif <usamaarif642@gmail.com>, 
- aarcange@redhat.com
-In-Reply-To: <20261204-b4-ksm_fixv2-v4-1-c5053d804e00@linux.dev>
-References: <20261204-b4-ksm_fixv2-v4-1-c5053d804e00@linux.dev>
-Subject: Re: [PATCH v4] mm/ksm: prevent zero-page remapping during
- ksmd-triggered THP splits
-Message-Id: <179649304313.16922.7821244475773235500.b4-ty@b4>
-Date: Sat, 05 Dec 2026 18:50:43 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CLdtAgLm
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BNtzJzeXGaS+m03WQz5JkAJHIjzj2iPWtWgVVpxpGzM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796493138; v=1; x=1797097938;
+ b=CLdtAgLmeVHXFt/GbQASrGWc62+CnIhxxxKNnyKs8AeGbsO4OxAizXjz9hv5ZsEAFnG2UDG5
+ c5q4TjdQrjs5V3X9g3qvd1nlGxpAOfMGGUFsQ633Ia47BQrSCdO0NnVEiLK9FVit4EqCYRnFWwG
+ xB8I+HYGf+GlYqYk9dsYSNFc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 05c36c5c94c46cba;
+	Sat, 05 Dec 2026 17:52:17 +0000
+X-Mizu-Trace-ID: 05c36c5c94c46cba
+X-Migadu-Flow: FLOW_OUT
+Date: Sat, 05 Dec 2026 17:52:14 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Li Qiang <liqiang01@kylinos.cn>, Christian Brauner <brauner@kernel.org>,
+ Alexander Mikhalitsyn <alex@amutable.com>
+CC: Jan Kara <jack@suse.cz>, Seth Forshee <sforshee@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org,
+ containers@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] userns: skip id map lookup for init_user_ns
+In-Reply-To: <20261205095025.185272-1-liqiang01@kylinos.cn>
+References: <20261205095025.185272-1-liqiang01@kylinos.cn>
+Message-ID: <4313D3B8-E5B0-42CA-84A7-147779C0C67F@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,44 +67,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, 04 Dec 2026 19:57:24 -0700, Nico Pache (Red Hat) wrote:
-> Since commit b1f202060afe ("mm: remap unused subpages to shared zeropage
-> when splitting isolated thp"), splitting an anonymous THP remaps all
-> zero-filled subpages to the shared zeropage via TTU_USE_SHARED_ZEROPAGE.
-> This flag is set unconditionally for every anonymous folio split,
-> including splits triggered by KSM.
-> 
-> When KSM is enabled with THP=always, this causes two regressions:
-> 
-> [...]
+On 5 December 2026 09:49:48 GMT, Li Qiang <liqiang01@kylinos.cn> wrote:
+>Converting a UID, GID or project ID in init_user_ns calls
+>map_id_down()/map_id_up(), executes smp_rmb(), and walks a single
+>immutable identity extent. Return the input directly in the six
+>make_k*() and from_k*() helpers when the namespace is init_user_ns,
+>avoiding the call overhead and barrier. For (u32)-1, this returns the
+>same value as a failed lookup.
+>
+>An earlier equivalent version measured on a 256-CPU Hygon C86-4G
+>running a 6.6 kernel with user namespaces and return thunks enabled
+>gave:
+>
+>  Workload                     Baseline      Patched     Delta
+>  getuid()                     141.8 ns     128.5 ns     -9.4%
+>  getresuid()                  366.1 ns     326.6 ns    -10.8%
+>  setfsuid(-1)                 167.1 ns     141.6 ns    -15.2%
+>  fstat() on tmpfs             437.4 ns     413.0 ns     -5.6%
+>  fstat(), 256 threads       447.3 Mop/s  485.3 Mop/s    +8.5%
+>  fstat() in a child userns    437.6 ns     437.6 ns      0.0%
+>
 
-Applied, thanks!
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
 
-tree: mm/core.git
-branch: ksm-7.5.misc
+>Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
+>---
+>Changes in v2:
+>- Drop the two three-argument wrappers. Check for init_user_ns in each
+>  conversion function so the fallback uses that ID type's map (Alex).
+>- Drop the long comment (Alex, Bradley) and clarify the (u32)-1 case
+>  in the commit message.
+>- Identify the 6.6 kernel used for the v1 measurements.
 
-Applied patches will appear soon in mm-next, followed by linux-next.
+Why even use 6.6 kernel for any measurements, we are in 7.4. could you
+provide results for 7.4?
 
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
+>
+>v1: https://lore.kernel.org/r/20261204064759.49001-1-liqiang01@kylinos.cn
+>
+> kernel/user_namespace.c | 24 ++++++++++++++++++------
+> 1 file changed, 18 insertions(+), 6 deletions(-)
+>
+>diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+>index cd748e1cbace..6bfd7a0d1ad2 100644
+>--- a/kernel/user_namespace.c
+>+++ b/kernel/user_namespace.c
+>@@ -422,7 +422,9 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
+>  */
+> kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
+> {
+>-	/* Map the uid to a global kernel uid */
+>+	if (ns == &init_user_ns)
+>+		return KUIDT_INIT(uid);
+>+
+> 	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
+> }
+> EXPORT_SYMBOL(make_kuid);
+>@@ -441,7 +443,9 @@ EXPORT_SYMBOL(make_kuid);
+>  */
+> uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
+> {
+>-	/* Map the uid from a global kernel uid */
+>+	if (targ == &init_user_ns)
+>+		return __kuid_val(kuid);
+>+
+> 	return map_id_up(&targ->uid_map, __kuid_val(kuid));
+> }
+> EXPORT_SYMBOL(from_kuid);
+>@@ -490,7 +494,9 @@ EXPORT_SYMBOL(from_kuid_munged);
+>  */
+> kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
+> {
+>-	/* Map the gid to a global kernel gid */
+>+	if (ns == &init_user_ns)
+>+		return KGIDT_INIT(gid);
+>+
+> 	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
+> }
+> EXPORT_SYMBOL(make_kgid);
+>@@ -509,7 +515,9 @@ EXPORT_SYMBOL(make_kgid);
+>  */
+> gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
+> {
+>-	/* Map the gid from a global kernel gid */
+>+	if (targ == &init_user_ns)
+>+		return __kgid_val(kgid);
+>+
+> 	return map_id_up(&targ->gid_map, __kgid_val(kgid));
+> }
+> EXPORT_SYMBOL(from_kgid);
+>@@ -557,7 +565,9 @@ EXPORT_SYMBOL(from_kgid_munged);
+>  */
+> kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
+> {
+>-	/* Map the uid to a global kernel uid */
+>+	if (ns == &init_user_ns)
+>+		return KPROJIDT_INIT(projid);
+>+
+> 	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
+> }
+> EXPORT_SYMBOL(make_kprojid);
+>@@ -576,7 +586,9 @@ EXPORT_SYMBOL(make_kprojid);
+>  */
+> projid_t from_kprojid(struct user_namespace *targ, kprojid_t kprojid)
+> {
+>-	/* Map the uid from a global kernel uid */
+>+	if (targ == &init_user_ns)
+>+		return __kprojid_val(kprojid);
+>+
+> 	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
+> }
+> EXPORT_SYMBOL(from_kprojid);
+>
+>base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+>
 
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[1/1] mm/ksm: prevent zero-page remapping during ksmd-triggered THP splits
-      https://git.kernel.org/mm/core/c/cc37f689
-
--- 
-Cheers,
-
-David
-
+--- Thanks!
