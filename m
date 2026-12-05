@@ -1,85 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796469241;
-	b=Ab1tDXCoHM7OOx3550xvC6bWV315ehTFxbl6nmfpYYyBo0hsZsR85KAGKAaZn1ebCx38
-	 Mxtf20sqIb1r6fZHQQeMWoahlZ4dzuuEHM5esmcEkUvv4Cbkr0Y1dzyUEcOrriU+S0hgV
-	 iP098UZ+SJa9xDmYLSHmel3fuAMPUW0lgkuOrB92NBXbUl+rcZzCN1oPJiDVjLwr5Ka9N
-	 v8frcdZYUiOQqwJQ3jTG2P7Mv5bJo9OpETPlt4akMZO2CBr0p8tRPybGLeyieAUwMQg/+
-	 HWaLmAj28r+8Z6PV9qWcqyhWgxzTkVBFFy2KLCF593tIT3NQGjKreXUcc2NYR/XB6tA==
+	t=1796469539;
+	b=Uglg7P5QqRZDrCGdR8tIY+sZjJp+hl9qhkULIhKtZgJImv1xf3XDPAx802KQcvK0cX1k
+	 9r8Ln7ADWGPkBGe0ujpD/zXc61cS2KfqfyFirrICyXlKgKv8fLo7obXPt0VsrPaND+4bG
+	 MK9xTZlUlEHmu5vG0vSYQtRPQwuOg5S0pIFLDz7iue+7xYOhOAa/7fTIxVDiNNp7pBBZH
+	 kS3ECshsF7YfmfxfoKsEc0R6QCUgEgGoNEm7hW4r4Scgns09zGv7YRGsimOK8IPAhs4m8
+	 2sNJw1kxAJps2Nz8lY54HqQkWHq8eL6PCG1Ns9CM0anztCreVW90q88zZry4ZpqJ5yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796469241;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=GHbbFU1d2AgnDxcoXoU28NVN3QRnTOGTy0y9y1+Wu+I=;
-	b=wfmdkDrLlRpSASFmrriBvLl/9e5IgGxsMukgieGgzVTLO4xBoGCKQ7OnPmCeLQW7fJrq
-	 gGQrar/2dZQy1x92G++2IOC3YpekdcdjwnEkkSFOnvjGcobcNklfdMQROHoILj3Vh8aT9
-	 EhwlkDT+I+CzFXrTMH1PTXBomL29m5sIY35mxkcKoUUgasu2chYPfZSRG4aNomYmDAaxU
-	 3W7y8NarIZNwzCE5OeOoHdVdxQtdW301Rp/7jAXoiE959pPYbC5G9HjTIu8tHhaknpEPF
-	 MU4l7NxhoaMn6vq6aQ20sf3Kj8qIENGH0zleSOEeH3LWwAxVfCjtZw0e2HlKojugFGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796469539;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QNuzLu02EMw3c4wQHpiMWQu0tpSIoeou+uM+QI+2NMM=;
+	b=YnUpGuKNG0QUtoCHv7tddzHb3pLS8Fj8PLPS+TRwfZ1gWyHVNRTnava9YtdvE4pbRKsK
+	 +h8TFDIyraXq1s9WLsuha4zLOl5WwqoW8TgmhdcSJ3lWZMCuG0TtPez0DrA/a7MBLYajN
+	 fpWIZZdAVjX4jpgHhZEJYPJOMBi7dYkJNQFdXV1SIpUb8UDb11kH8vtR5HN/N2PvjPBL9
+	 piw0g6C9rT4s81TViEGbbQZfPKo9xyQ+mwGUqq8SNO2tcJSdZ2ICxc3JiaOTEOyXUFAMS
+	 ljhsAXKNFPTVmXkfBMMc7oxEO6vItSiRhth06MSr7uVP19grBDL+RtXQmT0e2BSjAEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KVFeI5r7;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0eamozQ;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6617606A322;
-	Sat,  5 Dec 2026 11:14:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6617606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94610606A330
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 11:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94610606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KVFeI5r7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0eamozQ
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386bd881d39so3214381eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 03:18:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796469241; x=1828005241;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=GHbbFU1d2AgnDxcoXoU28NVN3QRnTOGTy0y9y1+Wu+I=;
-  b=KVFeI5r7x1YBEud9mCj9BPQDhxjy5zju6W6l1Cl4a7jbieN7OnJRwp/h
-   EdPWF7S+c0qPnpdJoPqntcIRe5XpYDZzE8gq+QooTkldF89V6xemzl8Qc
-   7znyuzO+KPwA/FRx+Bl1X+3dJxk2Nfo/5DeYh9WjA3fP92BbPnt56O2uE
-   BIIvukEv9jZ3PT1VmedUkr58oIZ5W3RRb3V8cOz5lmX96FURcsetl5YvI
-   nuoSX8RBi+hloKKQ8JHmILulWnIJUpx7zAugKI0KBNbRUJkv6pMqkZlEP
-   GaElZRiWnk4SftRHU4yjmzaePSgY7hHWDrmyPlbjCnbQsJSPgqIK9gxya
-   g==;
-X-CSE-ConnectionGUID: pdvMRycMSoqTFxIpEZT6Aw==
-X-CSE-MsgGUID: x1jQAPIXRJ+4T1UmxEfmsw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5452732"
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5452732"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:14:00 -0800
-X-CSE-ConnectionGUID: n9ws1N6BRdG4rRCjXhZgNg==
-X-CSE-MsgGUID: kwhTSz3hQNW5QBJh6xOcSQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14845254"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:13:57 -0800
-Date: Sat, 5 Dec 2026 13:13:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: robertijtsma@gmail.com
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jacopo Mondi <jacopo@jmondi.org>, Todor Tomov <todor.too@gmail.com>,
-	Daniel Scally <djrscally@gmail.com>,
-	Antoine Pichot <antoine.pichot@gmail.com>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1796469538; x=1797074338; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QNuzLu02EMw3c4wQHpiMWQu0tpSIoeou+uM+QI+2NMM=;
+        b=M0eamozQXtRslmZJEo92RpYW835h6EYcvfMJye2bmDb0VS1pJ8Ho+Bghb71WHtrQbs
+         fHYImsnxKkDFPS4xPN2dJ4lQKyYVQH3e7vbgBJ4kDmCfcRJN9FthAeUpCC8vdOmVc1iC
+         JkvrZ8EDB+VS57FNujFYpuvx5X4utPTDFYEV/S/NatMBF+4LES+W8m99l6Hly/A5325e
+         D4+7/I5iaGK2ADFkCzwP3ugJpwX0SlhMna+Jzz4NqxfMxl75Gw2tQKGwjGY7sbExCB0x
+         GZUJW/54GLqB3lWrHhU4RYZ5lzSfdvhCyLEe5WiQHZdEbUue9MaK3Tkeb5n0WEStJU5l
+         fSgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796469538; x=1797074338;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QNuzLu02EMw3c4wQHpiMWQu0tpSIoeou+uM+QI+2NMM=;
+        b=yOE14LCBDl56gm/6WQ5Ia0CRpf6Yn6TwUH26gkxlqmcnEkfKI1Mvslf00uusB/gJzI
+         slMdjSbCGgXuX6PP7siUiVrX7/SCNrfOxrHxY2wz4a/Ulqw8dRN5tPSJTlt/VNgNy3o9
+         0Z8qE9XxoUtyv+KGbBqlA84NZhIwQ5u+N0SmfTF5dogZeido+V88tviM7EtzpcTkgI03
+         TYVVV+GSOUlKqOXxH+sv53Xp59/TELTOhOYvokfMiFZLlzmiSLAdZLwHDku7of5g2pge
+         9kO2+lGDeNedEczPpDbhFi8AHHEiUg+QkKFDP3B5U9wSH0Jc8kDgu+EQf/ybYYtY8iNy
+         zS5Q==
+X-Forwarded-Encrypted: i=1; AL+hErGJK2bf4Tu7jlUD7KuJJL++ZLdkLcFKiG6nVTLcPVxmtl/OWQRvh2UddHl3HlaCzUWGoB/RmJb2OwhbJl4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoo9N7GA7lU7MebuW6JfpR0hG8PDyf89yG7oPq6I9QEVMPv/Kh
+	Sq8IGEzyva7xwvFhjROKxm4RGN/KCdx4Vyms6m69Es/8XPdhhUswxCl7
+X-Gm-Gg: AZFdTZcWWdOZyZs+ZCfjDnmiF368lHicgIkRSvKIuhZMhnLFUeM3Jrm2MGgL0taVEu4
+	iGPmhU5yN0tKtpbdTY5UQcEF2TPmFWI0O4rRfMJxUxyxG1qNWlzNlV5xPDEdCOW5cB3z4+44dKB
+	z+uO7AAimnashFJ0Ni9whfMlEen3jUYUU+G+bT30VHhlJWgwP4xh9HzH1uj4E9R4qZy3nnVd+Tl
+	NFCMYCysdrbnavjeaXFcLGHdpoaPw//jh9N3n1XAH/ZgOL72GB6faztZvsTScPx1OvHBbp7em7W
+	3DPENMwJLttUoGIlN6fJWi6Jq0tu9b70dw58lvt8SpaomVFYeyN25jZY18MK5vQqyuKzLomRka6
+	yXxzP5sX2x66KcHDxmGjL2yKm7wD7opwxsMDkCOX45cmgpmkQdcpzbhE8pgto3x3QfHYOUiRfq9
+	8DcyyHU7N7KpiqjJ+U3itJny4KuJiISsKImTpmeDxRXrzemhLqo5Ot5hGzBe+hiirz4P5iFB67C
+	EZq1dODxDgf1hs4uJg0u4yfUo+VOM9m+Hnmi19Nvom30kBt23bGigYBbnTi0Tb1WW1DqVfNZKX1
+	DfleEbgtWO4DP5zSOfomB1kNMfrKmjiRKy/Y/RaHedUQpGuzW1MkdtNR9dxf
+X-Received: by 2002:a05:7301:18a3:b0:36c:a321:9fbc with SMTP id 5a478bee46e88-38751fc8c73mr5322143eec.1.1796469538499;
+        Sat, 05 Dec 2026 03:18:58 -0800 (PST)
+Received: from bridge.. ([2804:14d:ba6b:8339:2f1e:1a08:a5a5:e2a8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm18148267eec.20.2026.12.05.03.18.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 03:18:58 -0800 (PST)
+From: Christian Aurich Zanettini Martins <christian.aurichzm@gmail.com>
+To: brauner@kernel.org,
+	almaz.alexandrovich@paragon-software.com
+Cc: 847807867@qq.com,
+	ernest.borowski.git@proton.me,
+	yun.zhou@windriver.com,
+	ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
-Subject: Re: [PATCH v3 0/4] media: i2c: ov7251: software reset settle,
- autosuspend, and non-continuous clock
-Message-ID: <axPx8jxjyUfqlTpW@ashevche-desk.local>
-References: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
+	syzbot+5c0ed4f2974a8b100ed4@syzkaller.appspotmail.com,
+	Christian Aurich Zanettini Martins <christian.aurichzm@gmail.com>
+Subject: Re: [PATCH v3] fs/ntfs3: fix double ni_unlock() in ntfs_readdir()
+Date: Sat,  5 Dec 2026 08:18:33 -0300
+Message-ID: <20261205111833.54526-1-christian.aurichzm@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <tencent_DEBEA5691557400C67C2D73D54FA91054305@qq.com>
+References: <tencent_DEBEA5691557400C67C2D73D54FA91054305@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,36 +104,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 09:10:32PM +0100, Robert Ijtsma via B4 Relay wrote:
-> This series adds four small fixes and Qualcomm SC8180X enablement
-> changes for the OmniVision OV7251 sensor binding and driver, rebased on
-> top of Antoine Pichot's v3 OV7251 series [1]:
-> 
-> 1. Issue software reset (0x0103 = 0x01) explicitly in
->    ov7251_set_power_on() and wait 5-10 ms before writing
->    ov7251_global_init_setting[] so the sensor settles before the common
->    register block is programmed.
-> 2. Use pm_runtime_put_autosuspend() in ov7251_s_ctrl() and
->    ov7251_s_stream() so the 1000 ms autosuspend window configured in
->    probe is actually honored across stream restarts (preserving the
->    common register state introduced in [1]).
-> 3. Allow clock-noncontinuous on the CSI-2 endpoint in the ovti,ov7251
->    Devicetree binding.
-> 4. Support V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK by setting
->    CLOCK_LANE_GATE (BIT(5)) in OV7251_MIPI_CTRL00 (0x4800) during
->    power-on when requested by the CSI-2 endpoint.
+Shuai Liu wrote:
+> v1 [1] and v2 [2] of this patch received no maintainer response while
+> the bug kept crashing; re-sending unchanged as v3 on behalf of the
+> original author, with the syzbot report tags added.
 
-All code (I haven't checked bindings) patches LGTM,
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Thanks Shuai for resending, and Ernest for testing.
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Christian, there's been no word from Konstantin on any version since
+October, and this is a 7.4 regression that syzbot keeps hitting. Could
+you take it through vfs.fixes?
