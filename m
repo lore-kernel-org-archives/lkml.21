@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479476;
-	b=dmbxzM9K76xe1dDuOygqTZA0c5pwqxL8ubikEzSx4hLY1JSGY0+Wm/m6Kws3mTyt20rQ
-	 Z4TuDae0IatsLVpVlYuQsQNRMlMNsPkghfBeUvVeV7tBMKlSNUZmByGiLZtvcKjQ4eLF+
-	 vxN9p3FutGAlfb8VUxLXfLefsfxAqSHSs2PXJXxzXgI9ekEmPj8ekWUogSjdk/N4iMtFG
-	 ZFU6v4SkZLrLQ6DFF3tHpnA1nPktWpHn3/hOCPe+y3YOWcvTwPzedwFdfqGwMtuVbhblG
-	 9v0bLD3OABqTEIf+goLuNDu4eoJA5OKR4gfpJTUvS3wLPY/BLnMpHDheXbXGrr9lpPA==
+	t=1796479477;
+	b=iPqpfn/yR0VI1s5WsRIfCRA/MmnwqJD0Cl7XVTr5c+EN4Qw8U4jYVsED3XFfgbLYH6as
+	 25Kzi1amlcShF4blUunolXgzhYO54ru5zpIx2AgUlxAaeqw5B1d9Z3QH0lEwCzfqnxlsX
+	 HQFanH3aMV+pQ2O1ynORfmXdvGQxRmiZOMAjj3c44WX6UxGLFSuJbSrvPdLuua2T39mXg
+	 8Bw4xSWvodpauqI2zp2iCnRXVIwI1IwpYtQZ0Z19SD9UDBvj6LibAbAmUdDJARDndaKaV
+	 XCDE/ymoGvLikH1LrZUeJ/Gc95q0sVsVdtyXlh39V3xgoU7JQuvtXHHQUP57NEUHmuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479477;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=eNdAcfNRvcyZC7C9PwZ2bbdnsFCl/OTSkudfiFpjRBE=;
-	b=FHDyM6afgvClE9gdZ6hhp20LGPYg7MAj3RW3Fg2CE1Knq26aEmu17egjxq2uw69aQSd3
-	 SeX8BQgEXDQ+OaUvyhmq5gasy/ltBgsCaUmLo4Qni/Xpf+cqNB/h8qbqLuX4L3wNpVp8D
-	 57aEr8vutE91ZmIwoXZIczuP2V8gD+mzEXt5qWzyJvcX3uSgmJe6wnGm8q1mZbhK1aRtf
-	 Jmox3I1q9qCeTYFGN82XyItwrVdXMQeDtHKWV6lB36RytFkiqe1hv6TJVb5I0tqxrgcQX
-	 PLS/xY1BWWmZUlPeP5KxYg2P79Wj/fyWeHjX6lttzggtp2NFA51UuEhkYzo8nhKv9KQ==
+	bh=yelfhIDvzx6g3rPTUHBrMawg0kqp6AMZ3WuNH2Zpd44=;
+	b=4FL14yML4UPjzcNdw2NA8t++jxzCMiZME3brdoaTP6N0jGiXvnJjddVLG6sD2CP5PI29
+	 +Sz4fBX6VjcX2mI1AUQ+0US12aspLNN+jpHYiPEM2KrSFLKmx4S8MarANAHF8c9gQyZ1j
+	 Lf1wDL14+nFnsmej3GITxeYtYe6titSXOjYmJBZvvCBomk9C1X0iiEDeF7Cqg5pEdCMKk
+	 GGAWSMuXKueviM8KbWvSkCsQfCCKK5G0ByffhRnG7OtySxynR0+PmXLncH+0P7sARiugm
+	 X8Sa51BVjHnSytOX739oZ9zdH1+II3ZF9i68CrElx+TgTW/nLMiCN9U6leQC1ACZCHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jhL1GBWl;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tavVpOND;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3964606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3964606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD25606A33D
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 14:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD25606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jhL1GBWl
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387504e1934so2023204eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 06:04:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tavVpOND
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386d1859e1cso1832913eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 06:04:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796479475; x=1797084275; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796479476; x=1797084276; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eNdAcfNRvcyZC7C9PwZ2bbdnsFCl/OTSkudfiFpjRBE=;
-        b=jhL1GBWlG6x/SHPKgIrOZ61ALY7QuUVxqsA6mdRyvxyDNabjMAPJI7Q/Ofj9Aj9K+U
-         OEZ/+k4CNSCP0J/zje1P72ke14r/EcBe6QBDj/w+TEImLyr1YlhqpFqZcuI5d7R61ng8
-         OpiXXUV2r5T3FM+kYUWLargjGbvpGJP+TqqvxqaPpP/ypqoZ6AAgJbDpGEJWTIoYEAzx
-         +yPzHkb6OUniw1ve5iZ4hrIva1X2lLDUPqpKPfptQR9pz1LhgJVsTkwa/QhL9eE8K4Uk
-         KNADRevWG2jAIpwXjLkUarQMmvi8P3nxCifUS1tHxJ2xTbAAMg3AC+qhJNnnqBm6TM5U
-         VRaA==
+        bh=yelfhIDvzx6g3rPTUHBrMawg0kqp6AMZ3WuNH2Zpd44=;
+        b=tavVpONDeNOOrOt9TItIx6+8bRknRjLRP84AqCwwU6QKbX4PMgrSeO6jufyg1pPwLW
+         2qRMA8PGHm5Qh+fanygOkesmcr2ddXi3KeOVx4JUiOWo16I5C6/YGNKS9nispniAq4w0
+         2t6rNSm3y89GYy/U3YN5CKXlEcOHjIV6mWnA01vab071j9wRyCJLo4gBr3lH5GZgLwGH
+         JqMbzUMHeZ0tzwN3FlHNhj8q18IMmKCvzrOE+p1Z3AxlCMOqqlnenSMYGVB/xNV8eCGK
+         KUna4Awd6lUmYDA47KE9YWHi61cHdiL4WlXIyx1+XD6bySGwn9g0PJfGxwIZlYXIuEqS
+         hRSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796479475; x=1797084275;
+        d=1e100.net; s=20260707; t=1796479476; x=1797084276;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eNdAcfNRvcyZC7C9PwZ2bbdnsFCl/OTSkudfiFpjRBE=;
-        b=Lozejjdklq3wkiRkHyXFXoo1L0QZJunM6KINgV1SlmfeJOU4NlTd9h+BhufcZc/FXA
-         +ivncY6XnQOsaBC2A0FPYEAaS9jiLtOAF+LmOLDzwpeLvr1V8MI7F8XphFUyQo08gku9
-         /0ne8YWviOkbaWORoDhwuU5ryyVBbCpCRG8QQmmbtoEbmsS4Vnhxq7qhKMAo3VqAgE4j
-         jv0GUT3C9xkENNrQjuqAZcnNYH0FYix846ArE9ml36fPRKdLQ1dX86b7jZNOC+mTk/HV
-         kyB6K8tKjbcA0bF5YHw+NDGbY/JpMIaDkFPRrSOCmPdyiTVCe5r7ZnejtxTTXxeldI0t
-         eVCg==
-X-Forwarded-Encrypted: i=1; AL+hErEAmCB6Qazgx1M8mqMxnuV0tLUM48cE72iO6y4xqdA+zTbIAALk6uKqNCdMlGZtqMdc/m4vZRAryTrOImo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgkchVxdrcvqZA/SphSK0m+kUhynfLmIHKeLLmQmsgyzYFKaa8
-	coqlJp/dhXABRYiNobx4Q3/VmXguGJ7HEWDxJQ2g+EZLdjueIMwJ/0Ofk/NjH7JkIuuPtpAvBNH
-	ADyz4j48=
-X-Gm-Gg: AZFdTZf2EQBFcqgWotV1hWo6NFdrx+pmK3kEy4Ozyo79mF9Sb8Wi8dQeFr3XFYZqd4v
-	r4ZEJ0UKmlQf3rsJ67mjc/C6aJ9BK9qVmVHISD5R0kg9rGWmPaaOhG8NFiqnw7avOyDzV/5l93u
-	LeOy2C0xEFuYpjmnkRUAyCh3BcCZDhVfER0318WJAbMKvU+udgjuyhN4ivkXgthLF92WnkvLqmG
-	YkxwrCKRSh7BLPA2yr9LacYdMqmIvpvG+xtWtMgjSuBn6ftjLSy1IYiyH1LTOVcW5ZVumpvTCtQ
-	mwm7dC9AfFbxTYw/dUSIwBG40x4QuC60muwbtLs6wrhGIwuKMZWYISXlhYa2jYtGPgdYC7QgIFd
-	zBcjRvYU+XKCTiY6yDKIloxuQO+PIEoIjLDTRq18wgYejuJuh9A0NzbyLvy+hTiwSAE39mvVRti
-	PUj9kf7hcOljqqn4aNypxRJ52Qdtgba45odVeuy5bfJ/xZpoWSDFc44QFAM5Pcb3y4WshLwytqo
-	xMSauS/YTInE1ABhdkz5DTmYUheW+9hAPHHtpLs1NHxoC3tnI1zPjm1jy7jxRyz1a5JlxcovGm/
-	PTIs2aD0rwWZ6Yb6rsMfZ1vByqr4fR/QT6zBlaUi+cNI7j1m3wrNfFBoT5ryo6AHWzXzRGvVSRm
-	vU9XeTTvnXuC+17zrpkGOnZ37rvRJ5NhhcyuXwi9y3jBCx+a1
-X-Received: by 2002:a05:693c:62dc:b0:386:c960:278 with SMTP id 5a478bee46e88-38752154359mr5232182eec.17.1796479474686;
-        Sat, 05 Dec 2026 06:04:34 -0800 (PST)
+        bh=yelfhIDvzx6g3rPTUHBrMawg0kqp6AMZ3WuNH2Zpd44=;
+        b=RKn1WndZVKDCr4yCB2s9JtFyQO7OtPr8cy04NVhL69s6u9i8Kt/UOTv0elcY/VFDbo
+         Qpl+PZXqnD99r+dtepvWbFIZEREtsICZrvCnnnKZWkRlfrUrJ8nR+CinhOtlZeu/NFhC
+         SyIPfql/klzb7GHtD1b2kQ9Zco6xxdtXN5mPO6ENPFOw7jYMp76chwMD3QtRs7u/dyuI
+         mw7qsYJgFWsv3Ka8ERYSnfAJJ1SLO4kQCwhjD35uJoz9Ibk3ImCwiEyU7S6AIbA5HLzS
+         +WwfxmlkiVLhIoz9Ejxt3ifX0y7aY5Bi7GlN/t3nVw2a++ErE5NgVSWRx3lNoiVNskrt
+         B2ag==
+X-Forwarded-Encrypted: i=1; AL+hErFj/7aN+BxV/k8wPvm62LGUbWohKWRuF2+yWyO0ZAa38/3VKzhLeJUxyUte8y5WzsFnNX1DdxonYarzq0o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFl3JZacrZk7zg+4ske/OlIGymmLFRJkgQL9Uq6+CFa9TyK4wTd
+	Cef6zPTByks/2DyL1hbzUBtcqk3PuSqG8ZgDyXsLBErw4nHuxoeDthvpAyK4UW7blek=
+X-Gm-Gg: AZFdTZfuAF0jO/q+wzdD5wsX9JI1PUKvrr3ulM/srzGCGO/6AHj4wyfvKl84KzbHrXh
+	Ax6IciYtaCRH54B7k5FAnqPyq8m8hkDHZEJUrqupuZB+0t6+SkvngKagvidxxCAQi6HzuRB86Sl
+	uR+DSZs0Vt36HvpjBusurRUJPeYEuQ1OlX4auRWs2+Vv8yIwEYWs8EyyKac6AUxJCfSRyGPHLQv
+	pCL4hR5lGWt0alJU/dqvCb/3pxyEkMEWsxpZ45Q56OLWH5P1TbM8J3kx7Xl+ERswopbR+y1NxgJ
+	F4GQkTEVmmvJsT81eSFJpC/spM++I7XOtnFbuPgrttYrDjw4CxstuI075SfL3kVLG2ULksOxMb1
+	hgWgBwW45Yhpls0TYMyc6lXwUX4sl8HEjoHI0kG4ozz9JmF6KgIknFv83EvDAANYAXUfSQCbM+D
+	kWkBw7AzCsEHtNziKcc4Oq4BHepfARcAdBRP358SCYrnJErAy3rOdo9+yThnOfPjzH9f4kJh5I3
+	ljxbQLbKZg164wE/8EfyO6rzaAbKNkBozQlzpHG1az8BmQHh761ts/kFAHIJKSMJ/SyHRxYMg9I
+	y3lA8mhlhsoJGjMTbfxgYjwPd5jJ+Jak61bfQU9olWBCNHKma9X6HLH70oBM1tovl7uts/S6Qsi
+	hDflIWDJsF/W4skGnCrQZRicpTW87ptLW4XafVr/UFQkVD4MQ
+X-Received: by 2002:a05:7300:10d:b0:386:96fb:28c with SMTP id 5a478bee46e88-38742d9b0dfmr8541466eec.18.1796479475803;
+        Sat, 05 Dec 2026 06:04:35 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm27548551eec.7.2026.12.05.06.04.33
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm27548551eec.7.2026.12.05.06.04.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:04:34 -0800 (PST)
+        Sat, 05 Dec 2026 06:04:35 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Mikhail Malyshev <mike.malyshev@gmail.com>, 
- Felix Moessbauer <felix.moessbauer@siemens.com>, io-uring@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261205104926.1213768-1-hang.zhengyang1010@gmail.com>
-References: <20261205104926.1213768-1-hang.zhengyang1010@gmail.com>
-Subject: Re: [PATCH] io_uring/io-wq: don't change the io-wq CPU mask on CPU
- hotplug
-Message-Id: <179647947389.12625.12311286934873329999.b4-ty@b4>
-Date: Sat, 05 Dec 2026 07:04:33 -0700
+Cc: Pavel Begunkov <asml.silence@gmail.com>, 
+ Keith Busch <kbusch@kernel.org>, Nicholas Carlini <nicholas@carlini.com>, 
+ io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261205104854.1207958-1-hang.zhengyang1010@gmail.com>
+References: <20261205104854.1207958-1-hang.zhengyang1010@gmail.com>
+Subject: Re: [PATCH 0/2] io_uring: fix compat sendmsg retry and SQE_MIXED
+ fdinfo
+Message-Id: <179647947496.12625.11332970918377565823.b4-ty@b4>
+Date: Sat, 05 Dec 2026 07:04:34 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,20 +105,24 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
 
-On Sat, 05 Dec 2026 10:49:26 +0000, Hang Zhengyang wrote:
-> The io-wq CPU hotplug callbacks set a CPU in wq->cpu_mask when it comes
-> online and clear it when it goes offline, if the io-wq has a worker at
-> that time. Since commit 0659e44ce739 ("io_uring/io-wq: apply the current
-> cpuset to new workers"), that mask is the affinity registered with
-> IORING_REGISTER_IOWQ_AFF, or all possible CPUs. So CPU hotplug changes
-> the affinity:
+On Sat, 05 Dec 2026 10:48:52 +0000, Hang Zhengyang wrote:
+> Two unrelated fixes. Patch 1 makes a retried SENDMSG or SENDMSG_ZC with
+> a control message work on a compat ring. Patch 2 makes the fdinfo SQ
+> dump of an SQE_MIXED ring list every SQE and nothing past the tail.
+> 
+> Tested in an x86_64 KVM guest on io_uring-7.4: the 32-bit sendmsg tests
+> and the fdinfo tests fail without the series and pass with it, and the
+> liburing tests show no new failures. The patch 1 test also fails on
+> 6.12.120 and 6.6.163.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] io_uring/io-wq: don't change the io-wq CPU mask on CPU hotplug
-      commit: 9eabb686b85ee4e59b988fa8a593e102e2cd2547
+[1/2] io_uring/net: restore msg_controllen on compat sendmsg retry
+      commit: eab4ad4e924e1d46de4c89e70d99f5b0c7cce590
+[2/2] io_uring/fdinfo: don't skip the SQE after a 128-byte one
+      commit: 416f1d31a8acea8b45b5da50e78147b83ccf63a8
 
 Best regards,
 -- 
