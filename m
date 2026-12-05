@@ -1,96 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796465865;
-	b=udHn6iMyEDh7LYnybTo2y+aAWVr0AaisX0S5krLyjr0Xmv4c9G5+6VK3MuxVSqt5uy8v
-	 ZCMzsD9plxob6J0ZpO3YJ0jS+3QtIR4fzA280L/MrYhkt41TE/4s9qg5Npf9Bg/KAs2j/
-	 NbRMkm67BVSBvXIu5m1ZA3dO/nKKfLWtjnLcBxPmlQc9CcHY6RExZ19WUE3XhUiQdedxl
-	 FtcJHCCimzVQRWC/+uYsFEpuhM8pKs95ZLC0HY95UKYq+C2fYJjAuVzENS5kPyGfIJBju
-	 p5/zOK/6k8Xy3KDTfJ0fPPMEkaZw6YGsYlBjX0lvs5cYnoaKnhEA8TJw2msqkbYvauA==
+	t=1796465902;
+	b=uzxqyku87WNN5V2uz6LLk8QWQfx7RQIaX7dQmvgyyvOSNQRWEWwIdG4+8zgTbYnUyLMJ
+	 MUsBDhFnO4psBJlp/PKGpvsjzpLuHWzrv/bdvX5iAFG2OEGPTEzgw1D9WpBv/R1yeWL+M
+	 OPuPGmYUAApojVb0ejXoOZpip+GEGTQWUfldjvbSPCiuLvJ6TkuvisVTwwCDUT0UKakjV
+	 73tYiIpCldZiMT2v+Adt6rGRbkZrlqS3ZHuPVZoVFnEOs0s9i5dTxTyOrneCVOfs714d1
+	 NFCynP2FRp1lJMGp1b6CgT4Vs0e3eDxgxA99qaYC4XpNBhymhVh6LtjcrRcajfzlgvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796465865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796465902;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4E88mIt2H49+hQskUrhd5xLvcnGSFw+2II9jZK6sWG8=;
-	b=WtI+Bw6N4nRyYFTpF1tsM8YWA6eqQ4qh8jn59P0DSVSUom3OsmqXkA7sBzprEbWVUxLb
-	 lflNVe80OJiX4VkIUdsjZ1JjHnZIQG8MEPhF//1/HNcQEBo4YEVaVLQnP2SMZnAsP7S6n
-	 s8fLASg7gbwq1ML1tnjXTcKYq40MyHbabuM9CVtCD9ge1Dq3XFFi22lqwFnd4F2xH3e6M
-	 WYI9xlWfefWgxj15m9LkJf0tei5zuyVXFgjFKDYY8T0Sz67HMrBrwIEQtbXKHU9L20rA+
-	 j51dx3I8Nq25HpwtcDaCuEir0w+9Y6JZFiN8TYK4Ca6LrRioFgjvpd1AunRHq0Qb63Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jLZcJUGuUv2LYLcEjH9J/MFSOwxXtAoUrbLyyOQMB9U=;
+	b=3OxlXwS3coQjSWmJNSBl5ey50pptHcpNEyZ9MWZaeZ31VpmZYv6q5Md804/+PcCPYOwL
+	 JqNBwWpX6KFzIb2pT2voMXimBFXNhS7BPl3WDZch84UtwEIHmaxQU8IteySUXNlfL1R+m
+	 CQksZcirG6V2q/eKTwIwfRNO5iE0q9Bmz+l0Ww/2r/RqnAey+GvndmVORbPFcv9WDwY48
+	 qA6x5CjB7509xQRrFNPIUwmkk/9EFPPAsjI6lEcYwveqQxK7/ql1ymZbatJCfNGGO7BRg
+	 TateQ2jgMR0MkfbY1yw6UQMWpwejQaCcCHoM21rdhl89ydrUw4KMWkdhOUwO61nNeZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=K+7ZloX2;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wn26t5p4;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F043B606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F043B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FB5606A32F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 10:18:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1FB5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=K+7ZloX2
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so215128eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 02:17:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wn26t5p4
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38190551625so2125897eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 02:18:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796465864; x=1797070664; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4E88mIt2H49+hQskUrhd5xLvcnGSFw+2II9jZK6sWG8=;
-        b=K+7ZloX261OJrpYZEf7BRgwapnutdK/m7M+bY+kjM0Lp+GTF0DdAzRYezeB0Uxm67H
-         9W8pVUz8Gvc4AZsoo8X98fauoLyuxQKg3aLEFJcvk7Ed2PHa38hFG9xphZLO4qtxVSb8
-         CsBN0dSU7i+Cn+2q/IdPsfz4JUqrCry7h9lVA=
+        d=gmail.com; s=20260707; t=1796465901; x=1797070701; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jLZcJUGuUv2LYLcEjH9J/MFSOwxXtAoUrbLyyOQMB9U=;
+        b=Wn26t5p4dBu8btrkpUfHRZoo9c4oWlvBP6hyiszW0GlFENh7mH1/qXaAKpAsbbFuGa
+         8ORxE8c0965k/Vt6/lQIDIm4EHp65l18F7f7gZidS+gz0LFTTOykbaaoAORS6gNJrEPB
+         UaPc6Wy6bykj7DytTOe+yQZrAtdST4zGlDVTQdxeksaWZ+m6x9q/mdWlJe/THboykaG/
+         2qM9BSkBpDVoBStEjX7YwYjj9nYjFoz8FjydegeFUaSJ6TATEknCzl0/iOHtZ3Fl3FLR
+         FQQ0aTcbRbo6AJ5r5ndOh4n/3eJzvvRYFeGDMZm5+f6QG0afoW25kNXC0PLHDhaqdn7K
+         TNOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796465864; x=1797070664;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4E88mIt2H49+hQskUrhd5xLvcnGSFw+2II9jZK6sWG8=;
-        b=y0xIo6gAO69lgUHEhlpDY74Vdu6HZ6x9Vmd2l1ZwAiM2IlQKX4zu+J8Bv+X9nwUp0U
-         Q55K2rkJ1S1HcJ4hlhZkkuHIWiHkGo1G35kR+nK5b1qCryo+SHzR36efMzVfojDMYPqE
-         u1v6nTPmzujyObBGEFTENTOULKnsSdMEcwG5zHwTHksEBwM7blgT1wUodljQuKSTMEdy
-         o6q6UJfC/bZ5MxZBQa9ch/7Jj2ZtTRSUdsUFjma6cLMTPAUjA9tmpXlO/7vrfp6jyroK
-         JNzFN3cHR/MAZx2ItQyhSkZGdBtOP5u5n1oc2Ww1ReOtP1CqkGhkQL/0DvluHHGuRrBc
-         lYzw==
-X-Forwarded-Encrypted: i=1; AL+hErG+ZSN2aXM7EpqGWg45yMsrfpVtlksJPlRIdVdOzElJXERpGg5iYM8BZimtf/7koiyADBEusK3fRh6cwoU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/L1FXxE7p4wXEH25zvs93j6qV3xwkSqTmYGjMm236rouc6XExL
-	2ZC84d/zy9YbkKJikFsI4Z82XqP5LbNcwwSHF4/8lEA4c8yKGKWx5W3VDcuFagmMBiI=
-X-Gm-Gg: AZFdTZeWl+BfB78ygY/gnORtt/wa4vwk25SvF+Qiv7h0EsqYztgMt8Wn8TFCoFdz/U8
-	KpVPfwANrZZf3H3xblRdS9iGsm9oi4k0ZD+npwFgIxcGu5aafTZtxcBcRrm48B8GYxqZMQxnv8R
-	nb2dDQzIl9rYkIOF9zeQfkMPFX6NBTajXvyiJ4d4lWPjys+t6oS6eBt65dXR/AeXLNAhjeTXg6f
-	mjQMVNGSucApFhrJUipRaGPo219bncqsUvsxEYSQyAn0qDFD6RXmJx0sl8E72DHI4+a9ejdEfWB
-	91GmDTgcHAqJCN7JbyD+XVqBU7b7RgiHzsLDlDOcV49hjKjObfnEYlW68SxTmfkpPbsS5/bTNM/
-	tjl4Vah3mPleBXdekQkefQqmPyw+amXXpjGZ2Re0sEYFRoBhG7zYNkXh6tfY0KnD0uwS/GrCwwF
-	st4co9ygU3yUjbvvG2a/851Q/IN3yYrD7BNEixkqBIrtA4M1mFKUeebANEvFwHoYZHd7B976ijt
-	jNnhtn53XlZfDRI1DtBEkmubhhpf7fBEDD+cLclF19ze4rF8SBD/QSQFICv21qLn4jU7X8zzsaj
-	IXpej64jQ0jdf/cGidAlqoRsPM5p0r5MHZWj3i3osavQzKA0VRPwHZJlCPfKYYI5fFORu6awVqW
-	DTpsBZizVk8Z8fDqisSG7BQGV/RODN1Z/kCxzyUyKsk6yFjyALJYv2XfaU1IazYV6zfwZTAv91Q
-	TkcqeVl/ougg==
-X-Received: by 2002:a05:693c:87d1:10b0:386:b566:85e with SMTP id 5a478bee46e88-3875211403bmr4515553eec.16.1796465864062;
-        Sat, 05 Dec 2026 02:17:44 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm17105767eec.24.2026.12.05.02.17.41
+        d=1e100.net; s=20260707; t=1796465901; x=1797070701;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jLZcJUGuUv2LYLcEjH9J/MFSOwxXtAoUrbLyyOQMB9U=;
+        b=bin8K3bNvQXxl9z9a8ARf5tsStP6OkkhRRxFFKGltWqn7frGLiZzwxPk8IT8wiZEdX
+         sYBR2ylD/jGhpTxUrH1uTViVL44UjK6cR8yHm9q1x4q40gQqF8T+WoQO8O4FiziqqZOc
+         b3bJ9Excq8iEdg64SfGX1ikZ+R9qASFSGpflnwPgXFj0xpW+Bj0QEnCyj+94CxDVYN6X
+         VHu5YN9srzVPmAkULqw+7sdO4ReFNRd52BrzSsMJqFklasB/QP8P6eyPFK1+9y4DKgyG
+         orNAogU0FOOfMp010cyu/7MwByyQi/H99OJeWly5T3lWZObvYSj5L7Y5dA05W3AarHbF
+         3L1g==
+X-Forwarded-Encrypted: i=1; AL+hErFJAebd4vGO+bB68/6YstgQrQLZiH0NaoUrbEzcWexMBhkR+uXzfrcM+Y3lH9T9rueXvyLF2wFXpgeB3YI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3oDodRT3YnyKQvkmkPceEwiOM/uxFeyPpJ1T9H7Ce8JW+LeJ2
+	Av9dA5ZUY5j+CnElzcxvdMYmHfmtBNxvp12cGLBCCaR6EYPZDh0mqkmD
+X-Gm-Gg: AZFdTZf/x+6NJQAQZ2K8ipp5vBXR1zSAHZfNN2KVSGUcSpLqsGrdrOwZnQ0/jV4V1uS
+	qItaHfFGzEknizAMv3QZ4qJfo5/syzNHmJEmIJXK/UZ082AiCycV6YaNnF3cQc1nMKwdENa9Bao
+	R7nH8UXMIHEqAoRwc/vhBmbcv6fRP9JAs2SMznW+44dM1TFQf75SflnlklQPgn2aEVaGN4HpRDu
+	usqyxrTirPrPm8Aa8UruS1Zf8onSIodmHSieSbbRWJ7ZacBVNI6m/1NIs9anuL3H8A9InwVbBes
+	9UOJi0zf/wabxV9w7hwNFflcHEMqiWRZB/AuzQHWg60IjfOi+0DcdJxSpkPKtJqHPAI+j8tjp/w
+	W3r7dDBXdfx9S535L4I8W8Bk7dixNaZrtuI5zY21z4Ygh3DA6EAruQmDSnxTougiwRL22AFmtpN
+	yyDzBmQMfTpmz8UmjZqc+7FMECYzDYEQFz6W3zQBu0dEMXtw+31pgoLHWuJkaOeTxSp8GX83YIG
+	XGLiMSd8BUKr3txwFPRp7YxdzJscPVtc1SUHT6nBafBcfhaHGLZHYXX69VxxaSnHzbgqCMJCr0A
+	3jd76VG31+IYJP8sIMG1+TULiP6HC6qrcETESlqsqbms0VaLomU=
+X-Received: by 2002:a05:693c:83dc:10b0:386:c3ab:ab7d with SMTP id 5a478bee46e88-38751fe20abmr4897878eec.3.1796465900835;
+        Sat, 05 Dec 2026 02:18:20 -0800 (PST)
+Received: from localhost.localdomain ([103.178.204.68])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm17840027eec.23.2026.12.05.02.18.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 02:17:43 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	linux-cifs@vger.kernel.org
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+        Sat, 05 Dec 2026 02:18:20 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: perex@perex.cz,
+	tiwai@suse.de
+Cc: linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] ksmbd: do not read past a directory entry name in __query_dir()
-Date: Sat,  5 Dec 2026 15:47:38 +0530
-Message-Id: <20261205101738.229603-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <ksmbd-match-pattern-overread.20261205@iiitd.ac.in>
-References: <ksmbd-match-pattern-overread.20261205@iiitd.ac.in>
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Subject: [PATCH] ALSA: hda: Validate codec address before executing verb
+Date: Sat,  5 Dec 2026 10:17:35 +0000
+Message-ID: <20261205101735.2605-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,200 +98,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__query_dir(), the iterate_dir() actor of SMB2 QUERY_DIRECTORY, gets
-each entry as a name and a length, and the name need not be
-NUL-terminated: ext2, ext4 without dir_index, xfs, btrfs, f2fs and fuse
-pass a pointer into their own directory buffers.  Three of its checks
-read it as a C string:
+snd_hdac_bus_exec_verb_unlocked() receives a codec address
+that is later passed to the response handling operation.
 
- - strcmp() against "." and "..";
+An invalid codec address can lead to an out-of-bounds array
+access in the response handling path.
 
- - ksmbd_share_veto_filename(), whose match_wildcard() walks the name
-   up to a NUL;
+Add a check using snd_BUG_ON() and return -EINVAL when the
+address is greater than or equal to HDA_MAX_CODECS.
 
- - match_pattern(), which is given the length but walks
-   while (*s && len), and decrements len only when a character is
-   consumed by a match.  A mismatch after a '*' restarts the comparison
-   one character further on (str++; s = str;) and leaves len alone, so
-   after a mismatch at the first character of an attempt len
-   overstates what is left, and the walk goes on to a NUL; after a
-   partial match of two or more characters it understates it, and the
-   walk stops early.
+This protects verb execution from invalid addresses passed
+by existing callers as well as future callers, including
+paths that use custom get_response operations.
 
-On ext4 without dir_index, an inline directory's names are emitted
-from a kmalloc()ed copy of the inline data, and a 48-byte name ends at
-the end of that 60-byte buffer.  A search pattern of "*Z" then reads
-past it in match_pattern(), and on a share with a veto list such as
-"*.tmp" any QUERY_DIRECTORY reads past it in match_wildcard():
-
-  BUG: KASAN: slab-out-of-bounds in match_pattern (fs/smb/server/misc.c:36)
-  Read of size 1 at addr ffff88801bbff8bc by task kworker/0:2/55
-  Workqueue: ksmbd-io handle_ksmbd_work
-   match_pattern (fs/smb/server/misc.c:36)
-   __query_dir (fs/smb/server/smb2pdu.c:6841)
-   ext4_read_inline_dir (fs/ext4/inline.c:1539)
-   ext4_readdir (fs/ext4/dir.c:165)
-   iterate_dir (fs/readdir.c:114)
-   smb2_query_dir (fs/smb/server/smb2pdu.c:7034)
-
-  BUG: KASAN: slab-out-of-bounds in match_wildcard (lib/parser.c:290)
-  Read of size 1 at addr ffff888048c3823c by task kworker/1:1/53
-  Workqueue: ksmbd-io handle_ksmbd_work
-   match_wildcard (lib/parser.c:290)
-   ksmbd_share_veto_filename (fs/smb/server/mgmt/share_config.c:370)
-   __query_dir (fs/smb/server/smb2pdu.c:6839)
-   ext4_read_inline_dir (fs/ext4/inline.c:1539)
-
-  (both: 0 bytes to the right of a 60-byte region in kmalloc-64,
-   allocated by ext4_read_inline_dir() at fs/ext4/inline.c:1439)
-
-What lies past the name also decides the answer: in an ext4 directory
-without dir_index, "file.txt" followed by another entry is not listed
-for "*.txt", because the walk takes in the next entry's inode number.
-And the miscount gets terminated names wrong as well: "aaab" does not
-match "*aab", and "aaaaab" matches "aa*aa".
-
-Give the checks a NUL-terminated copy of the name, in a PATH_MAX buffer
-allocated once per request (a fuse name can be up to PATH_MAX - 1
-bytes long).  match_wildcard() takes no length, so a copy covers it
-without a bounded variant of it.  And bound match_pattern() by a
-pointer to the end of the name instead of a count, so that restarting
-the comparison needs no bookkeeping.
-
-We found this with a syzkaller-based fuzzing harness driven by an AI tool.
-
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-Closes: https://lore.kernel.org/linux-cifs/ksmbd-match-pattern-overread.20261205@iiitd.ac.in/
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 ---
-Tested on ksmbd-for-next (d70570cf8003) with KASAN, the same config and
-image before and after, only this change between the two builds.  The
-reproducer formats an ext4 image with -O inline_data,^dir_index, plays
-the ksmbd user-space daemon and, as an SMB 3.1.1 guest over loopback,
-lists a directory whose one entry has a 48-byte name, which ends at the
-end of the 60-byte inline buffer:
+ sound/hda/core/bus.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-  before   "*Z", no veto list: KASAN in match_pattern, 4 of 4 runs
-           "*", veto list "*.tmp": KASAN in match_wildcard, 3 of 3 runs
-           both with a 44-byte name instead: no report
-  after    "*Z": no report, 4 of 4 runs, STATUS_NO_MORE_FILES as before
-           "*", veto list "*.tmp": no report, 3 of 3 runs, the file
-           listed as before, and x.tmp in another directory still
-           vetoed (checked in 2 of the runs)
-
-The 44-byte controls were not run on the patched kernel.  Of 13
-listing queries on the same filesystem, compared with a plain '*'/'?'
-matcher, 5 were answered wrong before ("file.txt" missing from "*.txt"
-and listed for "*.txt?" and "*.txt\x0f", "aaab" missing from "*aab",
-"aaaaab" listed for "aa*aa") and none after.  With only the
-match_pattern() half, the match_wildcard() read remained (1 run).
-
-In userspace, the old and new match_pattern() on 24.3 million
-NUL-terminated (name, pattern) pairs answer differently only where the
-old one disagrees with a plain recursive matcher.
-
- fs/smb/server/misc.c    |  7 +++----
- fs/smb/server/smb2pdu.c | 19 +++++++++++++++++++
- 2 files changed, 22 insertions(+), 4 deletions(-)
-
-diff --git a/fs/smb/server/misc.c b/fs/smb/server/misc.c
-index 94781246b4d6..9cc73735759c 100644
---- a/fs/smb/server/misc.c
-+++ b/fs/smb/server/misc.c
-@@ -22,22 +22,22 @@
-  * TODO : implement consideration about DOS_DOT, DOS_QM and DOS_STAR
-  *
-  * @str:	string to compare with a pattern
-- * @len:	string length
-+ * @len:	string length; @str need not be NUL-terminated
-  * @pattern:	pattern string which might include wildcard '*' and '?'
-  *
-  * Return:	0 if pattern matched with the string, otherwise non zero value
-  */
- int match_pattern(const char *str, size_t len, const char *pattern)
- {
-+	const char *end = str + len;
- 	const char *s = str;
- 	const char *p = pattern;
- 	bool star = false;
+diff --git a/sound/hda/core/bus.c b/sound/hda/core/bus.c
+index 02462bd035e7..e37426d551ad 100644
+--- a/sound/hda/core/bus.c
++++ b/sound/hda/core/bus.c
+@@ -9,6 +9,7 @@
+ #include <linux/module.h>
+ #include <linux/export.h>
+ #include <sound/hdaudio.h>
++#include <sound/core.h>
+ #include "local.h"
+ #include "trace.h"
  
--	while (*s && len) {
-+	while (s < end && *s) {
- 		switch (*p) {
- 		case '?':
- 			s++;
--			len--;
- 			p++;
- 			break;
- 		case '*':
-@@ -50,7 +50,6 @@ int match_pattern(const char *str, size_t len, const char *pattern)
- 		default:
- 			if (tolower(*s) == tolower(*p)) {
- 				s++;
--				len--;
- 				p++;
- 			} else {
- 				if (!star)
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index a7bf61a6fd6a..ea534c4919a8 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -6582,6 +6582,7 @@ struct smb2_query_dir_private {
+@@ -107,6 +108,9 @@ int snd_hdac_bus_exec_verb_unlocked(struct hdac_bus *bus, unsigned int addr,
+ 	unsigned int tmp;
+ 	int err;
  
- 	struct ksmbd_dir_info	*d_info;
- 	int			info_level;
-+	char			*name_buf;	/* PATH_MAX, for __query_dir() */
- };
- 
- static int process_query_dir_entries(struct smb2_query_dir_private *priv)
-@@ -6832,6 +6833,16 @@ static bool __query_dir(struct dir_context *ctx, const char *name, int namlen,
- 	priv	= buf->private;
- 	d_info	= priv->d_info;
- 
-+	/*
-+	 * The filesystem need not NUL-terminate name, and the checks below
-+	 * read it as a string: give them a terminated copy.
-+	 */
-+	if (namlen >= PATH_MAX)
-+		return true;
-+	memcpy(priv->name_buf, name, namlen);
-+	priv->name_buf[namlen] = '\0';
-+	name = priv->name_buf;
++	if (snd_BUG_ON(addr >= HDA_MAX_CODECS))
++		return -EINVAL;
 +
- 	/* dot and dotdot entries are already reserved */
- 	if (!strcmp(".", name) || !strcmp("..", name))
- 		return true;
-@@ -6987,6 +6998,12 @@ int smb2_query_dir(struct ksmbd_work *work)
+ 	if (cmd == ~0)
+ 		return -EINVAL;
  
- 	mutex_lock(&dir_fp->readdir_lock);
- 
-+	query_dir_private.name_buf = kmalloc(PATH_MAX, KSMBD_DEFAULT_GFP);
-+	if (!query_dir_private.name_buf) {
-+		rc = -ENOMEM;
-+		goto err_out;
-+	}
-+
- 	if (srch_flag & SMB2_REOPEN || srch_flag & SMB2_RESTART_SCANS) {
- 		ksmbd_debug(SMB, "Restart directory scan\n");
- 		generic_file_llseek(dir_fp->filp, 0, SEEK_SET);
-@@ -7093,6 +7110,7 @@ int smb2_query_dir(struct ksmbd_work *work)
- 
- 	mutex_unlock(&dir_fp->readdir_lock);
- 	kfree(srch_ptr);
-+	kfree(query_dir_private.name_buf);
- 	ksmbd_fd_put(work, dir_fp);
- 	ksmbd_revert_fsids(work);
- 	return 0;
-@@ -7101,6 +7119,7 @@ int smb2_query_dir(struct ksmbd_work *work)
- 	pr_err("error while processing smb2 query dir rc = %d\n", rc);
- 	mutex_unlock(&dir_fp->readdir_lock);
- 	kfree(srch_ptr);
-+	kfree(query_dir_private.name_buf);
- 
- err_out2:
- 	if (rc == -EINVAL)
 -- 
-2.34.1
+2.55.0
 
