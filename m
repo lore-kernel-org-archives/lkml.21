@@ -1,99 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431267;
-	b=5g8mEx92bfY9SQzn3AO0taI1nNVPx0o2BwQyHAeKyI0MI5duJCUDc7XJDouKjgRr6EjI
-	 On7MThTTjYBQKkEFM1RmGykUleizBW0VSbuXGVPxjy8OOHqEyfjwKQp5xbfi0j4516VPf
-	 Mki6EabcdDvzadgvfSWUlycams9Q0qH3HMPWUqpIxpONFRetSZsbt2LMd8LexgzRNAQpz
-	 Tf0v1zhkVoFrYvxdvHJU4T1eEJ+rob83TZNdn+NevF63HBtUmp4bw6b5ihU9uvRJ/1lSc
-	 b2IX+UYxcDzDmCh11J/t/eH1CVRBsI3fEDc3vy/gS+Kwp9gBC+valQG4Z5zPm7AY/uQ==
+	t=1796431282;
+	b=D06Viz7JvcIphXNALjLolixaJadALJZzCADkZiZr2zwQV8jkWmFkKV9fluGiBJsdaANc
+	 T0Iqpwt/iUtYbzstikZxNmq6iWtZznnI+mDwjPYa5QfGQKy/5D8Oor9V0MP/EEn4PWtoE
+	 BcL8fOhs7jQ8Hcqyw2ahtH9pkBUHRskny/+GIL8a5k9jaZlXFl1ZJSEt7wV+xZ1izPX14
+	 RlHPvwChLzJXd/qr7g3QZ96M1HN3BN6AjiWZckj61E94ZP+4XKEeHYA4ql5qN8v7UIxqe
+	 IV+/mS4YOzWllLucFm36CeD+LEl5lp46pF6rX+3vOt0j+S9+v6UGaKADxn0SXyAgkDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431267;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8TiMZ4IbdwBt6SR4K8Ez3ugxQLoO9hAWpVinaRTW2SE=;
-	b=GoR+NAe194eYlL6spIMO5nQbjEX4HiWIWxWifar6W8nyCzl+SdrbXFCYo1oaUpGeTuai
-	 1tp2zgOvb+3Yc6EvToTVyOgnWyHfoa3+NJq4Zq5jJ85un8YH3k0VN3rzmRnhvACIolFiF
-	 z7F9z8JAU8CaDyTfLse+TgLnpIaWbTQgtPzEFzcm6phB6OakDYma+mLRl+VpXMdvTNbjx
-	 c7UdOC43biifjwF8KN+8C/TaFFJ5VkoGIIXEo+SqWZZQ4WIPqAHj1DsAmjg4ZUgostNP7
-	 XjRHIpMwAvgL0SAtx7BCz23+J7l4Hl06RpZ+lo1Ij6woASdiSYHmAR+HkWzvIURffrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431282;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=K17OOtzF6WGPcaGzc8B6IuxU+KsswmZ3ORycrIB/VgY=;
+	b=TCXLcg0iKeXyAypn6Oo4id8M2DorocHZnSGMcbjnNQH9BTa2+gnWY4QPOMESXg9pfIGp
+	 uaSw7ZSW4lSIHgJOPYTeOUJEOrXt13e1MTHF0m0ETvz00QLzj/bh+oX3hp9ZzC4/0qWlQ
+	 krSRP27Fp6cQZFV/G25b5zrk9OLWEINGg6LwCLF0YWxn9y3aJaeNbNSlzW9ez3r2PekyG
+	 K1PJoGO0FkHKO/cGH7kVtVjh0WKmqBDu67grM5k6uqXVSulrnrAwCk0yT6tD/FpLwa0tc
+	 EWcmDh0t0AIjCDdW5X68a2Ipva7CB4ourztQ0ewkZ1g4HG4gqD8mnqMw6fpLsV0PuIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ri0LEeeU;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tuX7u7Z9;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A512E606A322;
-	Sat,  5 Dec 2026 00:41:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A512E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B604C606A332
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 00:41:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B604C606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ri0LEeeU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796431267; x=1827967267;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=8TiMZ4IbdwBt6SR4K8Ez3ugxQLoO9hAWpVinaRTW2SE=;
-  b=Ri0LEeeUxw0egWrhb2Fjzos0uUYomlpphsLGCS3ZUnuOaeXL5UTg+SGh
-   o4/QPDW2CYTq70NuwoX/d3lAx7+iqYevpI3Cm4gtcw0BRZs+ETLh5f7k4
-   MN4IZubjNQ7rofQw0TaCIW6FjCH0KCNC2UNIGxwq06AerMa7T+xC2P3kU
-   Sh8svvuJvjuoFBZvKFNMrhfIsgWqgyqM/+bPq809Afl7UQRTGwIAkgVd2
-   Lxr9BLAGxYZhy+gWKoj64B3xomzsXdH3R+bBXVdNxyNDt+KiZ9BN+nnjV
-   tGT3cA+i3nDmYSBZAcKJz39/y6omnYm2XlThCiJMD+DMPCcsoKnaCjGj5
-   g==;
-X-CSE-ConnectionGUID: Axaq8BsoQiyujGuEt4xI0A==
-X-CSE-MsgGUID: 9KQkv3z2QvmjAi7AW+dUxg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5325047"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5325047"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:41:06 -0800
-X-CSE-ConnectionGUID: HbwK+a1XRsSnDdaJKQEvCA==
-X-CSE-MsgGUID: 2NdubjprQLCoEC2Ng2SXMw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="13991981"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:40:57 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	Matthew Brost <matthew.brost@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	amd-gfx@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	Anthony Pighin <anthony.pighin@nokia.com>,
-	Honghui Zhang <honghui.zhang@mediatek.com>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 04/16] PCI: Consistently use Header Type to detect bridge headers
-Date: Sat,  5 Dec 2026 02:39:39 +0200
-Message-ID: <20261205003957.3304-5-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
-References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tuX7u7Z9
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 0186E7A0100;
+	Fri,  4 Dec 2026 19:41:20 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 19:41:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796431280; x=1796517680; bh=K17OOtzF6WGPcaGzc8B6IuxU+KsswmZ3ORy
+	crIB/VgY=; b=tuX7u7Z9OwLgxcptb+CWEE/ojWM/of+3pq3gOTdGcyYUGuhjr3N
+	sYmCt+sdrDjj6piagvxx7DJqr0NKWzAaJjaKRhizT4ei8jlejNaFckGoiRGFzUyi
+	AjeT7WUKq7aj/vf3aq21nnufw2TN+uSYbObEzdbAdv//hcM9pMvRcrce7DjXFEW5
+	sckcp/3Ukr6LOgt2sLQjEYjUsva0lh5RIvj7n/troTEkT3DP9HbQs5Qb7xvwCfO1
+	3oPQoK6KuSBaC9duqICdgGnDoRgLKdxvpFlVqooYxlJjHphxQSC7/UncdvBeySOa
+	6OiHF57IalhDDCAQ+BPRzWxCtg+TxlmJ7Lw==
+X-ME-Sender: <xms:sF0Ta6b7Z75Fo-zW0W_RWmSiVs1ALK7nuak0RAeuEPRiRHQ0-z9drQ>
+    <xme:sF0Ta7NXhUikiBu6W3UzrC78UYQD4URhQyaMNyesLF2zIqU4IA2-BSMUdItCgejyB
+    3XbjWlNcQ5GDb8VdJSbXIsxQFm5FDiLiEt-2lVG97UDQSf0jAcoE_1F>
+X-ME-Received: <xmr:sF0Ta_Ze1m1bbL2nlXSh95dKwpKU7OEe3jtlEuTqqQT3vWxiLzPCkINGKB652yx-ZfzNW8xvBjM5-F1y6ea1txW6Q45T7UOAjGE>
+X-ME-Proxy-Cause: dmFkZTGdv9OcUB7Ke3fuBFdoXL7fR1Y4BvjE9xx1vZuQSWzQvoRNghticMuj262FIPQ2M8
+    lgFlQq7xj0QSS9aXMsuKdIrh5gTnDIQectT1gsSxD9tzm0fRgTQLD64EWWVyDAQw81QC8C
+    wpV4NDYj7Ir5ctVozF63TDTNcvFbV3NnAYhsYf25x+iN6x/SmonL6BPmai902zwczJYUQU
+    BsWBCpGA/+hokgHIPtq56xY1q7+MSaaXY87ck+t4sRtVC4RTm0Gt1kWXj6rANODNdskLf0
+    rSzDq93RlxmSSgNsdyj4cu9F69XNlJRwcxlxGtQMyfYDhik4XbN8sBdA/B/LGYgdkiXwgx
+    hnrKJIw689ooZ//DSmt37ik7i1IoWfxBvAQEBi23hHmR8wiv7f8EOLdEWuMih/hqlwpTqv
+    76gB6sILK4gNE6qvdJQkn5DmVsUBkgNL1/zECM/s/KV7eQJDZf+RjbYbnlHjbNG6uoHnqb
+    w/r5PQB7jbmoWzNsZO9rgzBHqZX6ogmw73cCUEIZY8huV7KAmt+7gbFB4gOuadJWfVR/Bu
+    7/kEiuSLgRsmQtuH4fClpckTJH62+haB1WBjAlRRJKo3rKguFoI/OXmzFGeotDqtSmtABQ
+    s3lb03Sl0rjD8zhiV5dO4xe/TgNiKWTK1yjxpKcDVeNTIxccyoGnm9dKJ2PQ
+X-ME-Proxy: <xmx:sF0Ta53A9Yr1zck4ejjSVqiQCBoBkVovNddmZf09xLcaiSbL3hLx0A>
+    <xmx:sF0Ta1ckVzQlPToZWvr3dPHm3i6E-U1D-vjPQwiu2w-cV8yTfJJyFQ>
+    <xmx:sF0Ta6GJIaH6u_g1IG-YXNQi-xMT8oK7SHvq3IOPq8nU5Ba-wxIRnQ>
+    <xmx:sF0Ta23SbN5XIuB07DfRV-CMpRdi9E0MVn8oKudMUz1_1Wy687prGw>
+    <xmx:sF0Ta3q6PpE400CoA2-j_ExeiZI9AQ551ujbr_Gi0OG2_bgYovE7eVTc>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 19:41:17 -0500 (EST)
+Date: Sat, 5 Dec 2026 11:41:10 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: Artem Novak <artem122novak@gmail.com>
+cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] m68k: add Zstandard-compressed vmlinux target
+In-Reply-To: <CAPufuhZFPh3=Kwb8sxo=csbEYHjRR-gOnDg8SrHz1rvR1eJn7g@mail.gmail.com>
+Message-ID: <2647cd41-2205-c25d-fd59-af78caa24a9f@linux-m68k.org>
+References: <20261202073219.96697-1-artem122novak@gmail.com> <ddde06b9-bcf9-f4e4-1837-aeca2fc78e06@linux-m68k.org> <CAPufuhZVOArUJUe_PQ_4a2jZ_ju1hfARdw6SVudoS_RRn2j0dg@mail.gmail.com> <d04dc637-544c-38b4-f4ce-ab63cdd5c972@linux-m68k.org>
+ <CAPufuhYvGhg1J5pu9E0S5g9Cx6Vwn8m1mpPsAFzbUP-L0aytEw@mail.gmail.com> <d2b7ab99-26a4-4239-aef5-da64d84a4843@app.fastmail.com> <CAPufuhZFPh3=Kwb8sxo=csbEYHjRR-gOnDg8SrHz1rvR1eJn7g@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,86 +92,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/mixed; boundary=8323328117306042179643127038
 
-The Header Type decides the layout of the config space. A Type 0 header
-is used by endpoints and a Type 1 header by bridges, which have the
-bridge window registers. Earlier, Type 2 was also used for CardBus
-bridges. The Class Code only describes the function of the device.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Commit b2fb5cc57469 ("PCI: Rely on config space header type, not class
-code") converted bridge window sizing and assignment to use the Header
-Type, but __pci_bridge_assign_resources(), pci_claim_bridge_resource()
-and pci_bus_release_bridge_resources() still use the Class Code to
-detect bridges. Using an inconsistent classifier creates corner cases
-in programming, claiming, and releasing the bridge windows of Type 1
-bridges whose Class Code is not PCI_CLASS_BRIDGE_PCI.
+--8323328117306042179643127038
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-Consistently use the Header Type to detect bridges also in those
-functions. If filtering out Type 1 devices with an unexpected Class Code
-is desirable, it should be done in pci_setup_device() which already
-does similar filtering for the other Header Types.
 
-Fixes: b2fb5cc57469 ("PCI: Rely on config space header type, not class code")
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Cc: stable@vger.kernel.org
----
+On Fri, 4 Dec 2026, Artem Novak wrote:
 
-This patch supercedes the change in the cardbus series:
+> On Fri, Dec 4, 2026 at 2:02=E2=80=AFAM Geert Uytterhoeven <geert@linux-m6=
+8k.org>=20
+> wrote:
+>=20
+> > While Coldfire systems using U-Boot might support loading=20
+> > zstd-compressed kernel images, most other boot loaders don't support=20
+> > it yet.
+>=20
+> Looks pretty obvious for projects like U-Boot.
+>=20
 
-  https://lore.kernel.org/linux-pci/20261109210714.3862-3-ilpo.jarvinen@linux.intel.com/
-
- drivers/pci/setup-bus.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index c18664b5e5a2..cf062a9ac9a9 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -948,7 +948,7 @@ int pci_claim_bridge_resource(struct pci_dev *bridge, int i)
- 	if (pci_claim_resource(bridge, i) == 0)
- 		return 0;	/* Claimed the window */
- 
--	if ((bridge->class >> 8) != PCI_CLASS_BRIDGE_PCI)
-+	if (bridge->hdr_type != PCI_HEADER_TYPE_BRIDGE)
- 		return 0;
- 
- 	if (i > PCI_BRIDGE_PREF_MEM_WINDOW)
-@@ -1636,12 +1636,12 @@ static void __pci_bridge_assign_resources(struct pci_dev *bridge,
- 
- 	__pci_bus_assign_resources(b, add_list, fail_head);
- 
--	switch (bridge->class >> 8) {
--	case PCI_CLASS_BRIDGE_PCI:
-+	switch (bridge->hdr_type) {
-+	case PCI_HEADER_TYPE_BRIDGE:
- 		pci_setup_bridge(b);
- 		break;
- 
--	case PCI_CLASS_BRIDGE_CARDBUS:
-+	case PCI_HEADER_TYPE_CARDBUS:
- 		pci_setup_cardbus_bridge(b);
- 		break;
- 
-@@ -1701,7 +1701,7 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
- 
- 		is_leaf_bridge = false;
- 
--		if ((dev->class >> 8) != PCI_CLASS_BRIDGE_PCI)
-+		if (dev->hdr_type != PCI_HEADER_TYPE_BRIDGE)
- 			continue;
- 
- 		if (rel_type != whole_subtree)
-@@ -1718,7 +1718,7 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
- 	if (pci_is_root_bus(bus))
- 		return;
- 
--	if ((bus->self->class >> 8) != PCI_CLASS_BRIDGE_PCI)
-+	if (bus->self->hdr_type != PCI_HEADER_TYPE_BRIDGE)
- 		return;
- 
- 	if ((rel_type == whole_subtree) || is_leaf_bridge)
--- 
-2.47.3
-
+Everything is obvious given sufficient assumptions (e.g. unlimited boot=20
+time). Problem is, such assumptions often lead to bugs and churn.
+--8323328117306042179643127038--
