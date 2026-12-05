@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796497726;
-	b=aTTw22lrMkd7A+NZUKfKPTJpinJP1V3S3io58Gt+8ErqSv92WI42Vgj8g0jE4Rww2TK1
-	 Al0b6fbHFy1lHY/z+1xP5dzZ+2YAXM/n1lXHFExsjm8XRwhNVEijYSq2cxuwstyjvHs1Y
-	 eKRUZVoBSUxazOtAKr3vpm3vD4Qpgds5xX0Viaxk5NFVjwLeUliZyeDLDuMW5qUW1B70R
-	 CAOHdTwuFmhDn2Gnrj9VEQxNUxfRxmdWhp2JfzNFd2MEDeF8E8JxmRJhdR/1r5S2bq+su
-	 EbVaduNbHwiccjWXxpRh83cCW0NekiQ3SDAn2223uezfKTcP+eGY418ZP3H2B8EGz/w==
+	t=1796498012;
+	b=G4IMcjUL+P/+4PeDIndC3TOBQU6gVQNLMX9QX8ukFUZhgm85pTrxK7/iaX7Z/UW4XM3b
+	 qZN9L/8X0r/cM/uMGzUBZIakv5NdlGKfxZCQAz/s+IMyDKfo6PH8s8rQ3vkd6DXmPaWsD
+	 5guF7AJnCRPJjNKEa1PqjjLnhOUUPOTywf0B2ev+laPHgg9fN40Hyi+ltHlBRCGLrZQPR
+	 tODs/YBnutb40kEQSbaVKC89roYtpeUjsBf+U5mSpx0hK0bUvIWrSy0RNbJOik2CT7aAW
+	 LkZGm97fObx6oKD3ECEe9VS6hi+sP0pPuhSLwY1Eop5sfSwwgoCj77HNXBJMK4Vrqgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796497726;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NQinyOb3C2/UjHT/e22dlJur1EdtfLwARmZRoBIWy8g=;
-	b=MSb8pnUHgWYojzNXKTdIlN3bnFGMCynKRg6ik+zez/nJnb32mott9C01UQuWs6bWDzY4
-	 mWH2oWH7VqgRY0aOtL4Wt6RrAh0DvTKbHv1xy9IoRHNcPw8ggOvF0d9fxVkmVvYFyY5Gv
-	 A5r6iG9gMGfl0cnzhhXIb9Pf5EROgcsRhdMuWv3wK7WYvg21R3j8jGD1IMHasj2VYFq1+
-	 VozK965gK7xe0nH+pQVDlwjouRJ2mMLjiwFeJm46qMDJ9g7UZ3klwYaYyqzbORBaN4Si1
-	 DXZKyumWzF/kVl/FvWsaV7Jmv4YTIjGs/WLUUD0yuj9GoeqjuO463u+t7ibc6QQ/+qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796498012;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TahFpoHQQ8/2JgO7m4i8dnMuwf2g5ZQ1CIjnMb98zYc=;
+	b=WsHPFr4jQdwdRR3f8LG20iBh4ToiYtcsCc3O6IuOHWSnWnP1CXT5A0LiHT6+hE6Se+Uo
+	 pcCMMdZPYEzF3M7HnWgcr9iPIyOoaZofLtAZ8HkjmTa2YAh5DrxqIKvGj07s2sG1MyaAZ
+	 PETXhL01iTOqANTwvWDzYBJ6PDpEavvJP3cpEyPjnQi2huxI/cfu3HPqfAbPj2AlHFWPy
+	 SWIJmYSPIaScB4AE+eND7Y4lpEuBhCguTatpql4J76k4s2VAE+TJS2AxDQvtF2gEWL0Wr
+	 rnr+KVPsaVMjh+3dDbaCv+5O4ISDp7h351ld+18qwWIRH9cTCd0zwqOGFr3KOo/yYiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=cM9eI8L0;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEKy5k8V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFA7606A322
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 19:08:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFA7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB16A606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 19:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=cM9eI8L0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1796497722; x=1796756922;
-	bh=NQinyOb3C2/UjHT/e22dlJur1EdtfLwARmZRoBIWy8g=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=cM9eI8L0xUJs/b2yJGZ4bEft6ckt5ZQTN7XhLZJ6h+yI+pmQCRM5SYcQYVvWzLa+C
-	 drBF4y7MUcJAjcYj7Vnk8zQoHtwqVXmcDpNmI7fjzuorFInYcryBjFniZD5f+fjocY
-	 QixV9SsyUEIuFxM+2DUdPhPNcRlcUSTfW2DQ/EJXIuxK9AFi/1jEpM8nRisRFPAcuy
-	 SHjP4ELBHTuMansGr6kyuIE0eRzDi6gyS58fBpT/7QCBhdiQdjCZha+91OG19Me9nA
-	 ScD/yK2FwPfcF1jOc/iJb4GKyb/l56tcc5TtLJxNhfsdE87h8aJQFJ8MhlP1O6uvyQ
-	 ue+JnTjtNeVHg==
-X-Pm-Submission-Id: 4jhdF41LzFz2Scd2
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	linux-raid@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEKy5k8V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C956D1F0092B;
+	Sat,  5 Dec 2026 19:13:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796498012;
+	bh=TahFpoHQQ8/2JgO7m4i8dnMuwf2g5ZQ1CIjnMb98zYc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EEKy5k8VpAQ3i8BlT6c8PnwNMn3t45Sliq4OPJy8yH/L4t5yZl6uxUcCPmZTd793f
+	 irifzKFML7r/a6NhcuvH2WMG6NmTibR5+Pn1/7s/6ZkFlS6Y8ABx1clsXZ5jaXy26i
+	 KS4VNG9pngMB4PS9lPgwGHWAwRrj3VvZwwQa+drLp4JrJpQpKJ49reGnJdTTCmRPzw
+	 52RIf+WKsYSfafGaOMCbCLT95fYIzylp2vnslxext6nhQmHLM5ntjr4U7V4hEH/HYR
+	 ULq3s2BeX7MzaRIDC5g8WBdgnER3Y+46RGqpvjMFYnaN8A2vwTUunacCSHATD1fnli
+	 pwPfrS0LXd0MA==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Risto Pajula <or.pajula@gmail.com>
+Cc: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	nouveau@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] md/raid10: don't take a recovering member as the resync source
-Date: Sat,  5 Dec 2026 19:07:40 +0000
-Message-ID: <20261205190740.1519480-1-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
+Subject: Re: (subset) [PATCH 0/2] drm/nouveau: fix GK107 VDPAU regressions
+Date: Sat,  5 Dec 2026 20:13:25 +0100
+Message-ID: <20261205191325.8062-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20260913201225.5975-1-or.pajula@gmail.com>
+References: <20260913201225.5975-1-or.pajula@gmail.com>
+X-Patch-Reply: applied
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,131 +63,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A power failure during a recovery can leave the array dirty. At the
-next assembly the recovering member keeps its slot, without In_sync
-and with the recovery offset from its superblock. This holds for a new
-spare and for a member re-added with a write-intent bitmap. md resyncs
-a dirty array before it recovers, so raid10 resyncs with the member in
-its slot.
+On Sun, 13 Sep 2026 23:12:23 +0300, Risto Pajula wrote:
+> [PATCH 0/2] drm/nouveau: fix GK107 VDPAU regressions
 
-The resync reads every copy of a row whose member is present and not
-Faulty. sync_request_write() takes the first copy that read without
-error as the source, and overwrites every copy that differs from it.
-When the recovering member holds the first copy of a row past its
-recovery offset, its old content overwrites the other copy. For a
-spare:
+Applied, thanks!
 
-  assembly after the power failure
-    array dirty, so md starts with a resync
-    spare in its slot, not In_sync, recovery_offset from the superblock
-  resync, every row past the recovery offset
-    raid10_sync_request(): reads the spare and the surviving copy
-    sync_request_write(): fbio = read from the spare,
-      overwrites the surviving copy with its data
-  recovery
-    skipped, the resync cleared conf->fullsync
-    the spare becomes In_sync
+  Branch: drm-misc-fixes
+  Tree:   https://gitlab.freedesktop.org/drm/misc/kernel.git
 
-Every such row then reads back the spare's old content from both
-copies, and md reports the array in sync. For a re-added member, the
-resync covers only the regions its bitmap marks dirty. The surviving
-copy gets the member's old content there.
+[2/2] drm/nouveau/fifo: use global nonstall event on legacy FIFO
+      commit: 45eaf328e2e7
 
-read_balance() never reads a member that is not In_sync above its
-recovery_offset, and raid1_sync_request() only writes to such a member.
-Apply the same rule in sync_request_write(): such a copy is never the
-source, and it is always overwritten with the source. The resync then
-rewrites the recovering member as well.
+      [ Fix code indentation. - Danilo ]
 
-Found with FuzzyRAID, a fault injection tester for RAID.
+The patch will appear in the next linux-next integration (typically within 24
+hours on weekdays).
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org # 6.12+
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
-6.12+ because 4b10a3bc67c1 ("md: ensure resync is prioritized over
-recovery") made the bug reachable. Before it, md recovered the member
-first, and the recovery reads only In_sync copies. 4b10a3bc67c1 is in
-6.15, 6.12.y and 6.14.y. In the tests below, its parent loses nothing,
-and 4b10a3bc67c1 loses the same as md-7.5.
-
-Reproduced on md-7.5 with null_blk members that have a volatile cache:
-RAID10 near=2 over 4 members with 126 MiB of data, and a power-off of
-the members after a 4 KiB write at 31% of a recovery. With a spare
-added after a failed member, 86 of the 126 MiB read back wrong after
-the assembly, every MiB from MiB 40 on (mismatch_cnt 87808 sectors).
-MiB 40 of the array is the spare's recovery offset of 20 MiB. The lost
-rows were written and flushed before the member failed, and the one
-write before the power-off read back correctly. The same happened with
-a write-intent bitmap, with the far=2 layout, and with a member
-re-added with a bitmap. Without the write, the array stays clean and
-nothing is lost. With this patch, all data read back intact in every
-case.
-
-If the only valid copy of a row fails to read, the row still reads
-back the member's old content without an error. I have a follow-up
-patch ready that marks such a row bad on the member.
-
-Prepared with help from an LLM.
-
- drivers/md/raid10.c | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 68f42cad32a5..2139c7030bfe 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -2292,6 +2292,19 @@ static void end_sync_write(struct bio *bio)
- 	end_sync_request(r10_bio);
- }
- 
-+/*
-+ * A member that is not In_sync holds valid data only below its
-+ * recovery_offset, see read_balance().
-+ */
-+static bool sync_copy_valid(struct r10conf *conf, struct r10bio *r10_bio,
-+			    int i)
-+{
-+	struct md_rdev *rdev = conf->mirrors[r10_bio->devs[i].devnum].rdev;
-+	sector_t end = r10_bio->devs[i].addr + r10_bio->sectors;
-+
-+	return test_bit(In_sync, &rdev->flags) || end <= rdev->recovery_offset;
-+}
-+
- /*
-  * Note: sync and recover and handled very differently for raid10
-  * This code is for resync.
-@@ -2320,7 +2333,8 @@ static void sync_request_write(struct mddev *mddev, struct r10bio *r10_bio)
- 
- 	/* find the first device with a block */
- 	for (i=0; i<conf->copies; i++)
--		if (!r10_bio->devs[i].bio->bi_status)
-+		if (!r10_bio->devs[i].bio->bi_status &&
-+		    sync_copy_valid(conf, r10_bio, i))
- 			break;
- 
- 	if (i == conf->copies)
-@@ -2349,7 +2363,15 @@ static void sync_request_write(struct mddev *mddev, struct r10bio *r10_bio)
- 		tpages = get_resync_pages(tbio)->pages;
- 		d = r10_bio->devs[i].devnum;
- 		rdev = conf->mirrors[d].rdev;
--		if (!r10_bio->devs[i].bio->bi_status) {
-+		if (!r10_bio->devs[i].bio->bi_status &&
-+		    !sync_copy_valid(conf, r10_bio, i)) {
-+			/*
-+			 * Not recovered yet: don't compare, write the source
-+			 * to it, unless this is a check.
-+			 */
-+			if (test_bit(MD_RECOVERY_CHECK, &mddev->recovery))
-+				continue;
-+		} else if (!r10_bio->devs[i].bio->bi_status) {
- 			/* We know that the bi_io_vec layout is the same for
- 			 * both 'first' and 'i', so we just compare them.
- 			 * All vec entries are PAGE_SIZE;
-
-base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
--- 
-2.53.0
-
+The patch is queued up for Linus's tree and should land in the next -rc release.
