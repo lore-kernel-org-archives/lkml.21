@@ -1,94 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483962;
-	b=EGJ4Gz+NUdVdc0WePSOkxCmWOZ1jsxHHEipoWEfb79ywU7HvwCpPS9M1OYgqpAQmXetD
-	 DMbudgUO5RDOQfFB7bJMrjrYnWAW6ULqdUsrKbgs/Vw45Zek0M4VFOktTQUJdBkeBSota
-	 bqFv0V2/aF8eGQwMSBmtyk17LJj0Ou/yWpVzE/2wU3D6RprBlp5+fYHgnjtSCc+Ep/Y2A
-	 vMnFp8+RalZg6GNJX6Xj7vqx5RoXosNIb07sihGD/tyB/w4cbtC3GXvmvJpczxOgQtXXl
-	 n59H9ZgShdIwsy91nQ+xo6o/kNJnQm6t1lHAQwcA9UwyILKO4Wef/3058ugG9rVpqLA==
+	t=1796484316;
+	b=UOxHnlwLsjiLzzPIQcpWZ8TfXAPaV8nRiwj4XVXiDgfIJcq4PyZb8nF+SwhAbjEpe38S
+	 5hdqTaDThKPjdeCujDZlCkIhVPNz4LnhEL2lG9Rn1FSBuObZscIvPshRnFfe+g5pCDN2q
+	 K9Ftu6SL9vvfpVPhv9+5L0EO7C11PuREZWwE97ZWrd8ODo3zlZfb1mqH9ZCbGpW69CwpI
+	 UF7Gs7qP9ygejj1LpDv9b2KRzD0cNnXA8Vy7suSdlQlsxoAhatI9hGJqSPnWoB0KXBzjx
+	 RZPOlhnTisN0j/SBDTj61SP0CLpQZ+eZCeQnxKiIY0yMbgKfNs+P2OU3VyyubcvdYkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483962;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3dgbfZ1kKoR3vSYm8uxIzFMd99ZD8GYgMESz47R4moI=;
-	b=XzuJdI0tSxmA+DiaXMotFHh8es0RZgReP36nz2eiu8atQAoc2EFBtFyQ2pFSeFACoHwQ
-	 RUsgGspJ2pJY9hkEO9iZEX//vSXA/Pii8P9KkfmE+8una5wEvaobunkhAO1wA1F4ofLq8
-	 lD4uzY+OeNW0sqN9tjLfKozbQafAgpNmcRMgzVbuqBTAEmXm9v3TmZmZoEyyADx/OE5jO
-	 Pt7tXyYUix9y3xpTZmTLV1pGDjl6bwALh2hzhE+ahiSWhPdX17xbSlolluep8CGWJIXss
-	 vfzr0L/PYVL04q96xZEfPrFu4GaXPGBcBcwbR661lDaY2ITe71A9JMqVpjMfa7RcATA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796484316;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=fngNPZIZZPScAr065cJFvjDrKDS7IgBYPc5aDxvpCzI=;
+	b=FOcvk4nCaEbcilrd5eVcBH6Hjy++MX1VakYcIia1+XPhifTMtXdM2sJrsBVXWwl+k09W
+	 +XwuEYfTs2Vl+5C9DsNbhbsAMXhXBKIGd42K+qevOFHDTA4krxMdrOnF4N7lXSyRzs3WS
+	 BoD0vswHxDwxv7tv2F74w/z46XvHKj2nk06h9S6BVGoMHVMbD90rl69D6VjHwVAu0G9qK
+	 26Bbf82N9YPEM9kTj/YJbnz8/aUak4fKUbEAfrERefdewHVe4Nd7wUBg7Q7ehIY76OvRR
+	 NW+CM2Jt7dwiEeGRidA43hNyL3SOKMoAMvCSXrx6VWniB8jS4TE+JDKgY9cZx4uo8Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSo2hjzF;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZCgRmcxA;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A793606A330
-	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 15:19:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A793606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396F2606A322
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 15:25:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 396F2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSo2hjzF
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a2761c69fbso4473579c88.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 07:19:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796483961; x=1797088761; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3dgbfZ1kKoR3vSYm8uxIzFMd99ZD8GYgMESz47R4moI=;
-        b=VSo2hjzFnx0yi9eZcPwBQu8Mc8h1OBjaXNrx0MMndTnrb+S5qZPoa/YXFX596tdpj3
-         MBEAeWbbcwn29rEe3M0NV2sVwWH3pFWEji3vmZ1Enl1YYgP1U0oiFdYv3Ks93kcZt1gZ
-         ux8wG04W0z8zvO5gGOWMZhKScCAfGDHW8dYB86+DUHj0CyUjLEIH44I+MDYGC4oZ+AS4
-         iFw/fa9bMvAAICaH2cOw7vJ3S19/45cFKzxyc0q4LBu3/xHsVXibm3mxqV23QCs9k7m1
-         X7ywqT9qQb53rXhzHDBc1qGytWXVO3mDWVWgYiVLLqd+2jyQdIqADNJLlVBanqNKgSVl
-         5GBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796483961; x=1797088761;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3dgbfZ1kKoR3vSYm8uxIzFMd99ZD8GYgMESz47R4moI=;
-        b=Cq4fw5rjNUXOp+kpD2apR+B8sZsEvCNm+YTwmBDxcpsGWAzhRCKQiF5r31VZokcueq
-         tHl9jlVKc2H/m5sWlhVrJYLa5MO/ewpYnsUIIrfST+eDvt8sssASQFZI6e225pFBw2b8
-         HpIY4u4tJqWKGLCYer+tnPNo/OTYNzpiL/FnT3nlWPXUlIwHHA77FT2cs8voUz9IVEAu
-         8qUQyc5lDnwLtU2dawPE7dwmGoyX8pCSOGSmWngm/jVa59Zru6m8peoL7DWGCpf3LA6v
-         ky4aia77jhN0pfVikKRzFFMTbv22uZMf+PW5snJ8AfsKuc4PR8NUEZ+RYzLGy5PIQoLP
-         1ToQ==
-X-Gm-Message-State: APuU4Z+Tz48KnO391V9ARAUeWl0gqwoo14lOzNp3VafcqgiEzCDo3Xp2
-	JsD+e+jDNNR+zf/MHkGteVKSHf3df4zgUC4oNaUbQwPs7ET6gc+AdOoO
-X-Gm-Gg: AZFdTZd0LYOV0vj1PpA823CzAXnVEZeMQMoYJ6KyV85cEOro+w74e1ti0MS3NhxSqnu
-	f4DbEdhZcWfWAI/GrGP7Gqv4PXOozfToOAzi+mpuUEM2blo8WkT3bHycO0iTTK9vWQHxlSGjiqZ
-	0IU+ZpbOJgNJYe7C6rKzGsDMGyOqUFr618/+mI9jho0UjKZEDQ6UE30Q3BVabR8C2R53WeKYDiu
-	3b2yZhMoXibHj24KkaIXeD5/AG4fLG41KbktLA3fFjcylb50SGBU+XAHgcELcb9YuhO5RSm6NHQ
-	NlTttknbmqVMRyOQhjK8jFYplH3hIwn8P3HngrzQuhoAkDlS3gyjqhykBt5gJjuminoE846AkQr
-	Bl821WnGG5TGFqQiN/ou9iEQsVTlvdCfORgaI8kosOg51+3/sb0n7v4c8jMIf5pWH0W66lC99Yu
-	lhqX+9amkyEP8FEp82UMuNmO1Qmqb0Tc1qGSvcMFZRZi7CacDpqJsHv0zEK8BzVvqSWljWqlUYZ
-	Gd1s8nomkVmK93je41vtlToGVUgislCnjJHaya5y804b38LUP455FcY7/niCCuF4dcv5erWSFBu
-	hPTrr3aFYHmaUEBu+Ax3IOu7PointIAm08D8n8dZCkhhker/9dnRoC5aY/iNPopWIPAogh5e
-X-Received: by 2002:a05:701b:2704:b0:167:d73a:e994 with SMTP id a92af1059eb24-1b5d70e916fmr5321680c88.24.1796483961067;
-        Sat, 05 Dec 2026 07:19:21 -0800 (PST)
-Received: from localhost.localdomain ([103.178.204.68])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646ce0fsm16292461c88.12.2026.12.05.07.19.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 07:19:20 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: sreekuttan2156239@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: [PATCH v2] ALSA: hda: intel: Validate master count before creating link mask
-Date: Sat,  5 Dec 2026 15:18:40 +0000
-Message-ID: <20261205151840.2821-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261205143113.2888-1-sreekuttan2156239@gmail.com>
-References: <20261205143113.2888-1-sreekuttan2156239@gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZCgRmcxA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796484315;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fngNPZIZZPScAr065cJFvjDrKDS7IgBYPc5aDxvpCzI=;
+	b=ZCgRmcxAlMYEKXLcIwFPVJ84QmojPrfvtdxRR7V5yeNj4wTp9s83N9Clnz1OOzrDAS6Mqv
+	KyNvuDAylmAD6U+uJu+v+3YRHcqqMBjZXwX1KZTaAub+e+LgYzmZmgKUE8asVboEzXITtH
+	ZLHLAqmJ8Bl+S87NjIBkEzFdnEmtKQw=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-85-2-UBD3v0NNWi2aSOeBGJWA-1; Sat,
+ 5 Dec 2026 15:25:10 +0000
+X-MC-Unique: 2-UBD3v0NNWi2aSOeBGJWA-1
+X-Mimecast-MFC-AGG-ID: 2-UBD3v0NNWi2aSOeBGJWA_1796484306
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2C2701955D86;
+	Sat,  5 Dec 2026 15:25:05 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 8A6B4C03;
+	Sat,  5 Dec 2026 15:24:56 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sat,  5 Dec 2026 16:25:04 +0100 (CET)
+Date: Sat, 5 Dec 2026 16:24:55 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
+Message-ID: <axQsx5oQQZVvd39o@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <20261204233428.14861-9-mason@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,76 +88,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204233428.14861-9-mason@kernel.org>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-The driver uses GENMASK(count - 1, 0) to create the link
-mask from the mipi-sdw-master-count ACPI property.
+Oh, I'll _try_ to read this series tomorrow... Just one question
+for now.
 
-However, the link mask is created before validating the
-master count. If firmware reports a count of zero, the
-unsigned subtraction count - 1 underflows. If the count
-exceeds SDW_INTEL_MAX_LINKS, an invalid link mask may
-be generated.
+On 12/05, Chris Mason wrote:
+>
+> release_task() makes a thread look like its own group leader to BPF
+> programs.
+>
+> All threads of a process have the same leader, but each task_struct has its
+> own pointer to it. The leader can be freed while somebody still holds the
+> thread, so release_task() has to reset the thread's pointer.
+>
+> The fix used here is to share one pointer in signal_struct, as Oleg
+> Nesterov suggested, and to point it at init_task when the leader's last
+> reference is dropped. A task now keeps its signal_struct until it's freed.
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+This looks confusing, a task alredy keeps its signal_struct until it's freed?
 
-Move link mask creation after the existing count checks
-to ensure the count is valid before calling GENMASK().
+> +void __put_task_struct(struct task_struct *tsk)
+>  {
+> -	struct task_struct *task = container_of(rhp, struct task_struct, rcu);
+> +	struct signal_struct *sig = tsk->signal;
+> +
+> +	/*
+> +	 * Somebody can still hold another thread of the group, and follow the
+> +	 * pointer under RCU. So reset it a grace period before the leader is
+> +	 * freed. It can't be NULL, as BPF programs don't check for that.
+> +	 */
+> +	if (READ_ONCE(sig->group_leader) == tsk)
+> +		WRITE_ONCE(sig->group_leader, &init_task);
 
-Fixes: 71dce222d586 ("ALSA/hda: intel-sdw-acpi: add support for sdw-manager-list property read")
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
----
-v2:
- - Move GENMASK() after the existing master count validation.
- - Avoid duplicate count checks and preserve existing error
-   handling.
- - Add Fixes trailer.
+Yes, but perhaps we can avoid this? I am not sure, but I was thinking
+about _something_ like below.
 
- sound/hda/core/intel-sdw-acpi.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+If this can work then bacct_add_tsk() can just do
 
-diff --git a/sound/hda/core/intel-sdw-acpi.c b/sound/hda/core/intel-sdw-acpi.c
-index d3511135f7d3..c38e956d4643 100644
---- a/sound/hda/core/intel-sdw-acpi.c
-+++ b/sound/hda/core/intel-sdw-acpi.c
-@@ -62,6 +62,7 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
- 	u32 count;
- 	u32 tmp;
- 	int ret;
-+	bool use_master_count = false;
+	scoped_guard (rcu)
+		delta = now_ns - task_group_leader(tsk)->start_time;
+
+without pid_alive() check.
+
+Oleg.
+
+--- x/kernel/fork.c
++++ x/kernel/fork.c
+@@ -773,10 +773,15 @@ static inline void free_signal_struct(st
+ 	kmem_cache_free(signal_cachep, sig);
+ }
  
- 	if (!adev)
- 		return -EINVAL;
-@@ -90,7 +91,8 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
- 				ret);
- 			return ret;
- 		}
--		list = GENMASK(count - 1, 0);
-+		use_master_count = true;
-+
- 	} else {
- 		list = tmp;
- 		count = hweight32(list);
-@@ -98,7 +100,7 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
+-static inline void put_signal_struct(struct signal_struct *sig)
++static struct task_struct *put_signal_struct(struct signal_struct *sig)
+ {
+-	if (refcount_dec_and_test(&sig->sigcnt))
++	struct task_struct *leader = NULL;
++	if (refcount_dec_and_test(&sig->sigcnt)) {
++		leader = sig->group_leader;
+ 		free_signal_struct(sig);
++		free_task(leader);
++	}
++	return leader;
+ }
  
- 	/* Check count is within bounds */
- 	if (count > SDW_INTEL_MAX_LINKS) {
--		dev_err(&adev->dev, "Link count %d exceeds max %d\n",
-+		dev_err(&adev->dev, "Link count %u exceeds max %d\n",
- 			count, SDW_INTEL_MAX_LINKS);
- 		return -EINVAL;
- 	}
-@@ -107,7 +109,11 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
- 		dev_warn(&adev->dev, "No SoundWire links detected\n");
- 		return -EINVAL;
- 	}
--	dev_dbg(&adev->dev, "ACPI reports %d SDW Link devices\n", count);
-+
-+	if (use_master_count)
-+		list = GENMASK(count - 1, 0);
-+
-+	dev_dbg(&adev->dev, "ACPI reports %u SDW Link devices\n", count);
+ void __put_task_struct(struct task_struct *tsk)
+@@ -792,9 +797,10 @@ void __put_task_struct(struct task_struc
+ 	security_task_free(tsk);
+ 	exit_creds(tsk);
+ 	delayacct_tsk_free(tsk);
+-	put_signal_struct(tsk->signal);
+ 	sched_core_free(tsk);
+-	free_task(tsk);
++	leader = put_signal_struct(tsk->signal);
++	if (tsk != leader);
++		free_task(tsk);
+ }
+ EXPORT_SYMBOL_GPL(__put_task_struct);
  
- 	info->count = count;
- 	info->link_mask = 0;
--- 
-2.55.0
 
