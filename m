@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796568179;
-	b=gtWSqvWz4KRqLIe+8U3Zogz6Ar9YRYpUZ8auLe/Kj1QueWCF6wGe6T/5HbLkpCloZ0kY
-	 8Tlo+zqMMIAF262TuhgXF7e25JVqHj9vvyaKLGZRES+jWsiQtQtALuixyK+niFcZt3QB9
-	 g25OjTs6H09KwUumD9QBD5yXPSDy4yI7VH6bgN8R1k5aKkhgOv7/KA1c00mMxLjLSoo4s
-	 QqAWg+F8XqQZz9DoSp7EZZiBMzMYaoejdF/8fdJoAAFVcj+DK5UbC753cPjp8x9MFncYw
-	 BJPThOEsvLQfC6fgonRq3QrAy+hvusE+vPhjbN4/Kh1T6zswz+uObSqvTjUq51sXFkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568179;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mxLwDJsX8Cv35hazO9hCOa0Hi39neFfwc94weD/APPk=;
-	b=rluOTxxSw8AA7dClMKrodfMiEupKNJARARNNmBE/s+H0XjdmrmmETY2YxIxbX6uecJBG
-	 11H1WDA+ijxr6fCg0X16Rz05PYePk0ngFT40aulRZnNAFQ686U4lrdXStm6ztn/q6/uLo
-	 RHf+K6MOaAwzx3BvBa+oE4/9F022Tg1IZwjqgB3jL/KeSfB3KtlgN0IQFNvXBXsIbGrp3
-	 EiaSQdTwWPOGPUgqxblJxygmug7UiVbWzpTu7u5pXLJbR4w9mMePWwsAC1qWfQ4DtvzPB
-	 iHy22fdyYTlvxiW49G9+JndMeAc2jq3hCw5gYI67Oa13Bgaa3vHTn821k2DkELc9y7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mGM5p6Cs;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796568194;
+	b=S/z7mJuyzUMTHzTFeCuLemJ0mNWEK3VUiJWKyQ1A38FoGVaAvtQz1H7qBrqyvZgdaCLR
+	 mT5tr5bGnvdz/VlBC7AgZd8DEe5W8Rc36TV3C0Aq3eVju0ZFd4bNHNokInM9Sl2mEup0d
+	 g9dj88g/o4xbzdtuP8ywbbVHy9uuRCsTASM8W4e81YnXuOtKuM+NzDjujLFivwfrEXpAM
+	 Qoiu7Bfz+Im+NZbVxb/C0BnoooGbtOAj9uH/HblS/WqikPPSe4ytN+7B60rRiTZQE1vtJ
+	 bR3YZsAYtbFJUDsNEodFSZj24+WI07HoC68HZwEHUgEaUPXLpIAASCZ4eCVvtZ0Xccg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568194;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=;
+	b=VAMNKuxUvpHtBvng/9OmQaxfygHumT+fI4s7Wk7MDEp0U7H1BTFxK1tFOhMZJ+JHKKoJ
+	 hVqcOVGvaCBvFRNFW5k2eYNe/x9nrzUu+CEIbofPZlEu3EF+abKcIUFyTGPbux7NiptBy
+	 JfQUUDL+/6BZ1aUGc2CwgN0WDF/Rcw85mjdfHVa5slDxm8SWqex94WLbWcDu8XmNR1Y4/
+	 V3TiFTqvkgEDKXwW7T7KUCVwzJ2oNgeb0nuGC9NTQBSA0NLqM31Il6ubHO7lNBTPdk5JW
+	 dBhOnXkj/NqOytsLNRJ7/0inP+fEOCVGXTKPhcJEQOa2IK90eiG6gmC+BShhiwrJDcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=k8tURcH3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 145B2606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:42:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 145B2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DAFD606A321;
+	Sun,  6 Dec 2026 14:43:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DAFD606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mGM5p6Cs
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1621667f8f.3
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 06:42:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796568177; x=1797172977; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mxLwDJsX8Cv35hazO9hCOa0Hi39neFfwc94weD/APPk=;
-        b=mGM5p6CsP8n5qmzylqeAnQETcuX5htBUbdqBZvYRU4BBOOj5bLYa6Nx19sMjclLWhX
-         bOIYLnDItJE9J3R1pldKbO/FBwUbvR4/vrdJur6OyEReZ5+SStBdKILtBPQQBAioyIzU
-         pzgPQKS57JRxkz4VFeJPUtX6Ob8GFe2KlJM0e5ykGXUPfXSi0WssngmutMJtipQN578b
-         xmlFZ6CAbvsndIz3KdoPAF/bMoyefdeHLX3S+OgXn29qUNzbvQkn9bb4LFwNzDi9NMPg
-         zKdweVdaqD7J06CmX8+F//wBrKIftaflTfW8zf+lr9wEq6hIkuwL5C0gcO7TyBRuw9Un
-         kfsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796568177; x=1797172977;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mxLwDJsX8Cv35hazO9hCOa0Hi39neFfwc94weD/APPk=;
-        b=yy04XOf2XGPi1QnxGR0GN8MSSYdHp/kq3TC4WrXbQEXK7UuFlItcT52yKUWTiKkQNo
-         tfduA4eAZ2lY2nIK/OVs8uXXr48jytqKNlXS+uayMe4wMUHZR3MnGITaOyBe0UPtX+TS
-         s/lKnZrvFKPMMddjEK+I31n0rIhFm9efxSe1oWowpPs2Y+ZUXdsQcw8NiBxCsRhKvQje
-         CrnZkXkFPRViyD3DTvWfPQvCOOxEcPH7ZAHFUxIf35hRbAlJov/ZbnP9yBHnhJ/IpDrX
-         t/9CpiMaK5zkbjlBEtg28jJ0w8NNi357RgriKVb1S8X+cUcS0pQxc+qFHB53K8ruhzX4
-         t+0w==
-X-Forwarded-Encrypted: i=1; AL+hErGUqG/oUwzz56Bqm1r1guA8nqWrQ00hPYwhyK0RUnLmQsLrS1utkYs3A3BSjFdM66rcqUPAqaLOLuFYdFs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGE5buCqgMtRw04AGx+FqmlWKUgWzNXG2aRKXCbR41VVjGbj98f
-	z39/1hB/8VmktdzaQlKHmp+3/3NrVA8dkkFnXgfYWGp4k4VF19aQV64r
-X-Gm-Gg: AZFdTZd1DT7KgReM03XFc6BIasDnOM1g5FRo8/Lb3ttySRXTMZQvW3ZkgIJ8cQdwpW5
-	rJuPtpmf5Cp0lBavUldZKRn4tcIQH/14tMkJcoQvzKVkxScBg+Qq0GSOI/rPvoAEESWzkGkv3tj
-	5JkfrkGlpbYttBjKh9GY1fLHqQBiFXxtvHs8T5wj+OOjDVYWstSaHqtHtpvvUfuAV4jpqPifXnJ
-	WGm8jgXJXJ544ZdwPIIjXTI9TRgEwkbnSVoCbHZxCAkefZ1WHGUoj3CMCcOHcvyl97CrhtXLCRg
-	rhmqHZAxSoOkCYfzNlJrJy7mYRC14v87Un6BS813ZszHGK41VxKo3Kbbf8MtRvT4ZElUadvIfpe
-	bU5p9fUw4XpFScZGuFDZpH1nK/mZe+po5CcezAvkbA+45znUvbnR8CWuqjHfptD3r4KZMOVLRBa
-	tfe7h0ckDoQPY3yHc1yi3QWSeSGpVXjsWTNQ6YbMqisoszR0+H8vf0dsQR2ySdle7M/6iU7zqkw
-	/qPJwuyRHPUVfKWIQ4bRGi2eyyyZzyZLUpOaWRuFvqgrAzsAr/JUYeQN+3MHagKeM1FnlBgur0Q
-	FCWG6jMf/DhaVHANZaU8UkwyFYdujJPbJfkCi6P3WlGPn2VbQFHGeHfSDOO8j8Z9FOFXRmwFa02
-	VyenF1aUsEQ==
-X-Received: by 2002:a05:6000:40c9:b0:4a7:1428:13dd with SMTP id ffacd0b85a97d-4d1ea4b39bbmr16494211f8f.21.1796568177170;
-        Sun, 06 Dec 2026 06:42:57 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d6asm17299365f8f.25.2026.12.06.06.42.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 06:42:56 -0800 (PST)
-Date: Sun, 6 Dec 2026 14:42:56 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?= <linux@weissschuh.net>
-Cc: Willy Tarreau <w@1wt.eu>, linux-kernel@vger.kernel.org, Danish Khateeb
- <danishkhateeb03@gmail.com>, hch@lst.de
-Subject: Re: [PATCH v2 3/4] tools/nolibc: add support for fcntl()
-Message-ID: <20261206144256.05bd50b1@pumpkin>
-In-Reply-To: <82fbde7b-8896-4909-88dc-c535abeba76b@message-id.t-8ch.de>
-References: <20261202-nolibc-fcntl-v2-0-651ff5781baa@weissschuh.net>
-	<20261202-nolibc-fcntl-v2-3-651ff5781baa@weissschuh.net>
-	<axQe4K48XpLYKP66@1wt.eu>
-	<20261206130803.60d5f61d@pumpkin>
-	<82fbde7b-8896-4909-88dc-c535abeba76b@message-id.t-8ch.de>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=k8tURcH3
+ARC-Seal: i=1; a=rsa-sha256; t=1796568176; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=hDtBhk/Q8Zg+aAVSYJR0fCmEWiYeHl+eACrfPdtyl8Oythi3dL7ha2AIyXi2ipIGCUTkiEzDlfv4lhs1Pouq4nAXVQTcCAwpO6LYzz7LRlUZYlF4AEMBs3SL1oIl9jgG6ylo2mrjdwFoF9kLaRYWao1ZiC5sT1D2eGO/bshaTKs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796568176; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=; 
+	b=FQMoxinmtHk15+YLRQOXUBG7wq2jp8zhuG7ifKOBsYw3yRc0BAuGWLgjoyto0Hryg6gk6KfSDTqcLRRwWmFZjOlSCYKn+C1fiIcVlFy/3K/L0TqpWkZvOJQOYvkmJIJBFbtnphdIhBsxWlw1ejWZFbKTA3ds/CP7dNKGDCoNvWU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
+	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=k8tURcH3e3ijqzzKGrLfaFM1gQoMQosJ34fYJfR5JR7E8PnQB48zxqHUir1qVODyjTFRG/ygR3Ka7VmOfzHilt1p1uTiJS2G1EFG3ESCIp5g1+D3VoJBsa0N1a6jGhMwzSc7WL68lY5jvgA+W1tIEpNTttyo4u/StwBW3bGz4KA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796568173655195.08523261636594;
+	Sun, 6 Dec 2026 06:42:53 -0800 (PST)
+Message-ID: <aa19d9be-5490-46df-89a6-b203fc38eb6a@collabora.com>
+Date: Sun, 6 Dec 2026 15:42:50 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,107 +58,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: verisilicon: av1: Set the monochrome flag
+To: aiyengar1990@gmail.com, Nicolas Dufresne
+ <nicolas.dufresne@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner
+ <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
+Content-Language: en-US
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+In-Reply-To: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Sun, 6 Dec 2026 14:42:30 +0100
-Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote:
 
-> Hi!
->=20
-> On 2026-12-06 13:08:03+0000, David Laight wrote:
-> > On Sat, 5 Dec 2026 15:25:36 +0100
-> > Willy Tarreau <w@1wt.eu> wrote: =20
-> > > On Wed, Dec 02, 2026 at 08:29:48AM +0100, Thomas Wei=C3=9Fschuh wrote=
-: =20
-> > > > Add the fcntl() function.
-> > > >=20
-> > > > Special handling is necessary for 'struct flock'.
-> > > > The definition from the UAPI headers is not large-file capable.
-> > > > Provide a custom definition which is compatible with 'struct flock6=
-4'
-> > > > on 32-bit systems and 'struct flock' on 64-bit ones.
-> > > >=20
-> > > > Signed-off-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>   =20
-> > > (...) =20
-> > > > --- a/tools/include/nolibc/types.h
-> > > > +++ b/tools/include/nolibc/types.h
-> > > > @@ -32,6 +32,21 @@ struct timeval {
-> > > >  #include <linux/time.h>
-> > > >  #undef timeval
-> > > > =20
-> > > > +struct flock {
-> > > > +	short l_type;
-> > > > +	short l_whence;
-> > > > +	__kernel_loff_t l_start;
-> > > > +	__kernel_loff_t l_len;
-> > > > +	__kernel_pid_t l_pid;
-> > > > +#if defined(__sparc__)
-> > > > +	short __pad;
-> > > > +#endif
-> > > > +};   =20
-> > >=20
-> > > The commit message makes no mention of this pad and nothing here expl=
-ains
-> > > why it is necessary nor if other architectures might need it in the
-> > > future. I suspect it might be that __kernel_pid_t would be 16-bit the=
-re,
-> > > but I really don't know. I think a comment here in front of__pad to s=
-ay
-> > > why/when it's needed would help. =20
-> >=20
-> > My brain remembers something about sparc having an extra field.
-> > But I can't remember what it was used for, and it was __unused when the
-> > file was added to Linux for 1.3.44.
-> > The corresponding types.h has a 32bit pid_t - so it isn't just an
-> > explicit pad.
-> > (Although SunOS might have had a 16bit pid and made the pad reasonable.)
-> >=20
-> > I think it also pointless, The size of the structure isn't passed into =
-the
-> > kernel (it would need and ioctl() that used IORW()) and the kernel does=
-n't
-> > seem to have ever cleared the user field. =20
->=20
-> Because the size is not passed into the kernel it is important to have
-> the padding in the nolibc type. The kernel will read/write as many bytes
-> as its UAPI definition has. If we leave off the padding member the
-> kernel will read/write out of bounds.
+Le 05/12/2026 à 13:18, Arun Iyengar via B4 Relay a écrit :
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>
+> The decoder's monochrome flag is always cleared, so a 4:0:0 stream is
+> parsed as 4:2:0 and decodes to garbage. Set it from the sequence header.
+>
+> Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-For some reason I was thinking the kernel would only read/write the fields
-it was going to look at.
+Nack.
+If you want to improve monochromatic support you should add a grey pixel format
+before and make sure the driver only enumerate it when V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME
+is set.
 
-> This will work most of the time for fcntl(), as the bytes are written as
-> they were read just before. However it is racy and can break in
-> wonderous ways if the out of bounds access is in a different mapping.
->=20
-> We don't care about the MIPS padding/sysid as these are specific to
-> 32-bit 'struct flock' and there the nolibc 'struct flock' is really
-> 'struct flock64'.
->=20
-> I'll add some more explanations for this.
->=20
-> > It might be relevant if you were compiling against the Linux headers but
-> > expected to run on some other OS - but that just won't work.
-> > (SYSV sparc binaries would 'just about' run on SunOS - but it was large=
-ly
-> > theoretical and was responsible for some nasty bugs.) =20
->=20
-> Nolibc only ever cares about running on Linux.
+Regards,
+Benjamin
 
-I was thinking more widely and wondering why the pad/unused were added
-in the first place.
-
-David
-
->=20
-> > Rather more problematic is MIPS32, change 9f79b8b7 'simplified' the pad.
-> > But managed to move the l_sysid field the other side of l_pid. =20
->=20
-> Indeed.
->=20
-> (...)
->=20
->=20
-> Thomas
-
+> ---
+> Tested on an Orange Pi 5 (RK3588S) with fluster av1-1-b8-24-monochrome
+> and av1-1-b10-24-monochrome: luma is bit-exact (was wrong). The chroma
+> planes of NV12/P010 are not written; a GREY format follows separately.
+>
+> Developed with Claude (Anthropic), which wrote the code and the commit
+> messages. I reviewed every change.
+> ---
+>   drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> index f143df99cdb5..6c8c3f7de2dc 100644
+> --- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> +++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> @@ -1259,7 +1259,8 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
+>   		hantro_reg_write(vpu, &av1_force_interger_mv,
+>   				 !!(ctrls->frame->flags & V4L2_AV1_FRAME_FLAG_FORCE_INTEGER_MV));
+>   
+> -	hantro_reg_write(vpu, &av1_blackwhite_e, 0);
+> +	hantro_reg_write(vpu, &av1_blackwhite_e,
+> +			 !!(ctrls->sequence->flags & V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME));
+>   	hantro_reg_write(vpu, &av1_delta_q_res_log, ctrls->frame->quantization.delta_q_res);
+>   	hantro_reg_write(vpu, &av1_delta_q_present,
+>   			 !!(ctrls->frame->quantization.flags
+>
+> ---
+> base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+> change-id: 20261130-av1-mono-flag-d6f4a2a921be
+>
+> Best regards,
+> --
+> Arun Iyengar <aiyengar1990@gmail.com>
