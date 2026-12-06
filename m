@@ -1,101 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796545902;
-	b=g8DOOJFnQH8JR+2Zcf0fRnsGRMLdYJWmp+dWh3z5eSmvLdfhASknaFPYTwuaBKrMJMSp
-	 w0ZkhtkGuepmUEu05d6Ur0cw6+hfW4NMpBTRylZSXY3JRrzOM5m8SZbA0hLkylKVvaUry
-	 YWmzGEItnLtDDbL5bkJBZNGyEOcZi4oMN6ATTURNStg33uJ/ndzLujIvH+ZR8mZo+qmw9
-	 jYQ7/rGZCl5d/+BTSFxRNDbcTqbDvapDCLKA/6gg+owNPGVm0MCyuZMc4343rb4COWdOT
-	 oOj5WvKzaM6Og61dhlUP2OqFv7U1lEF3Zz1EX0dYGuiWaGo/KwaxdYxT44diFI4lQeA==
+	t=1796545904;
+	b=RCg5Nn9bM0d5H7/m5TMjTbraA0/lTw//fgOkYggEE/AC8DpvUgh+QeDn4WTv6FJM4640
+	 5gELGzntzqaCEW2HuAoyv8FfRtqvP6n9hqTpaVOqXhN9apM6Z/Tu7wLHvdP9n4b+BEHBi
+	 OHDAB1atNvvQsCpqXyzgDtHz32JIqul1NRBzdvpIvIKUcJEhwM+/tJRH1EScou3etS+YU
+	 kgv8kXf3oIrksX71Ny0cEkF+Ikh/SgTRiclSIAzhIphXtUTkozmAmYeQhu+GL4xVS4EDV
+	 vi/oaGtgVF6iLVAjplRVVmG77WiDTOcOCl2Y8UA7svwyl4ro6jJvor9U44J8RE89uXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796545902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796545904;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jcz01ibZ4/PPxBgIgynbDMQZlpbrDPnsP6Cez7K3Gec=;
-	b=zlndzd5nOMqTLAoH6+oFt/LFPm75WMEWusjRQqyfs+9iE9YXjpiylQ7y70FduZvuotir
-	 LvqGPf4wnYJx9fBKeXbU1mKL73XyPgypPGZ/cDwiS5HibVDw28j7EwFe8rnv8fg/Y1ovX
-	 IIHSD5IZRWxcABeVKUTB7xBjBVlTjo94yGAZw9sXEEA2E3MJWCy/hBNSnZjqkb5eTuIl+
-	 559hqkiMJIixh7DyFL1qzpPjV86KFtQPOF/Hu5fCpVDBQsfAwjtmJaRpW2Gfdoc4N5van
-	 nvYYebfluvB7pXREOAiVKvTXyuYccsSa74ezIVFdPjvl9k4xBk28ij3J9wDhvHOQ5dw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=u/y/MAmEFNcNKrR2/f1egK9AWJwaOcx++yUTQjRUUsY=;
+	b=1T3qHWj0uBHAdzoTHdOLjS2WyvRj/1TPnS+TOJpmYzIDMpqZRtRyL+FsChj1kjYSt3Kz
+	 uDAFUbRheaP8jarP5RMow73LpK2jNzUcShYCuvCeTabhQyOc+B3NnLoVyaqThviVUmhZa
+	 Gfm5xkmhcllc6Rmj4fULCkW6QjfEVJ4iNKrbuIIrFtEjo+kUWtkpXRQh1VhUdpwsPdK5M
+	 qbcxryYZLh/lnp8eMGizQHBudg9y/VHq5dVPYceomTu6IPfdFKGz9cGa8NXcX/Vdwxp/9
+	 /+/4Z87hJCF2kHXQnLQCY08RahezvRa4nL9sPr0uKgzJ2F6Ns2iLkSQyZvjPuQGToVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e2CaExFP;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="xEN4AX/u";
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720EB606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 720EB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F63D606A326
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F63D606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e2CaExFP
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-385d8a00598so3291605eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 00:31:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=xEN4AX/u
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so2941717a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 00:31:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796545902; x=1797150702; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Jcz01ibZ4/PPxBgIgynbDMQZlpbrDPnsP6Cez7K3Gec=;
-        b=e2CaExFPItKqqiLcnYMzZsv/32M6m8NjQWCT8uWp3GrriCgMNAK3/Rxmpu0Ez5S9/q
-         F3m0E+7KjBD1SjUAI2ag40ncmThv/6Ozr/B/WkGXQUsrUl5wfrGTTFTih8p8zXjo3Oxe
-         Njx/lc8GgH3jO6m/jjO3sFyERfLRG6By70UblLSSuyJe9bcZE1F9qHjTd+0+uqIPuWPt
-         9Hqe0eyi4YSPELwkbyvvdyViMwpwF0JXFVdDjfBKjz6LPRn+e8XniYgQ9rGMJCrE8sNl
-         udqqU3eRN2yntSN4xjGm7CWRrIatRE0K0MawIxFGzz3pTeKTP9KqtlneQRMfVWz5Qzwg
-         aX3g==
+        d=bairaktaris.de; s=google; t=1796545903; x=1797150703; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=u/y/MAmEFNcNKrR2/f1egK9AWJwaOcx++yUTQjRUUsY=;
+        b=xEN4AX/udjD4U97wOpNHlaj+MKTV+cJa5jM87FO1qj53kVp7bZFPwr3cRMxQKCsNRA
+         Qh3d66+8P7z7Fu4SEo/ystS9iqFZsg9yUgtS4zUcdIM7ET6YF/QBfS0/9qKcwhM47bd5
+         C2wPr0dVSDBt0hPgBrTu6ursX+7m4tOvwrZzdTftwVII7cpt9+ZiauK+mUQAMdf9Nb6T
+         Q8lnE5vks0agVhPpCcmMbXVAwAPtlp7mrCXdBqrXw/lZyCd/eFwPbcvUKNTDVcrCKu3K
+         iXSuSbqKI4Z+4tKzOsFDRhvgmNxRh0qvrzof58rbEXnX3LYmaUh/9Z1Qxa7sbXe7rBsS
+         tUOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796545902; x=1797150702;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jcz01ibZ4/PPxBgIgynbDMQZlpbrDPnsP6Cez7K3Gec=;
-        b=Dnn8OBaGz+PtURE2C85cf7JAoXWCWHO2zADbC3Y1wgk7T9CnbJ9cQpyl29rzA/4bpE
-         JNRshKWwEp0Z+w+OGXvgUVnt/bnZT3KI+7LHSW20KgQNzwMEd9XWswFhB5Uu0G+YrlEL
-         YOhAEpgjxBmCF2x89VqKB5aBjaQ7allgsKwzX0JqvFJZeohd549OFrMHJxxEWgAZ9slC
-         kwHlbRw3tCcwNY+CDY2YDrIe6I+szQwKMS6H+5qxFlkIN6jcaVdt48z1BJTAfTlqNKcs
-         plg8P6a7U47OZbRdhNXggGBRm+zHs+7wEt1GOBeasyUGPXDRfGYaRSql9imva33Ghd71
-         t1MA==
-X-Forwarded-Encrypted: i=1; AL+hErHmOelgYIn4k4fJt7j4ffYOWDnnIPyvLJ0dq3l39VJzBbdqwh+wOrTlDDYVraBULNh+KJFWv1UdcIFHV1A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvZR4TZ5KEqN06yAXMl1z1362q/cMn0Lj8tzQHHI64VNdRinxI
-	DNaltp7+Z25L5ELXQW1ZkzzhdBEFnMEX9HP5WmR6x9qDR8C9SwDxmn8f
-X-Gm-Gg: AZFdTZdkCjx84m49y0UcotvSxLLf6zOJFMNjijeIKOJRmb1KwEFh4RFQ2dehhFivzHb
-	hxn6aesLmT9Plc7YsRUlwVELaC1PNWzYR5V9nRiwLNae8LjZvJ3SzuTkt8DDetG2v0nkt78+CCW
-	KUK0L1zNyfLIPQyNyb8OrvbyevULWej0PZi4Gt3P2smw3EY6JDtng4jskGWVJCfkWEE6oKarw5o
-	MjaJtKlJ97DlgBuCL/V86Jl01c5EXZVvm07H57K9103p4LijvCVJ7jtpAAnd1JE90XZu219oyHn
-	z74K5w1i6I2X78mAQ6uucSNDDlEi2bplZpCZt89LDSGIhGvCvyAr2sHGLBlGrqeeLW8dd3AaR/1
-	uApeLKTY6tt+8kZQ0RN5acnk7Hf0/1Fe7h+DutkUL073u7eGl07Yyeo3dqVUKUBisFASGNwd7zj
-	fXzlub9o/Uv6orOq8Z9XVy+zYqAayvPObGu3eCdgQj4fkpZYsUF47oV90wXh3xHPOpeFTmhGVb/
-	a1oVxnB7CPtbCXX35WbuZK6LefMHMFDcmffzLaW3TI7d1/I2SSYMCuL0TbpmNLNdLsH1qdLV/IS
-	P2FQ/28CDDnMxNVd17MMQgwUum8e4g/hFGdbUMW8S2SPN2NRQk6DQXcsjC4=
-X-Received: by 2002:a05:7300:ce8f:b0:384:df31:6a07 with SMTP id 5a478bee46e88-387521d41a6mr7175685eec.30.1796545901514;
-        Sun, 06 Dec 2026 00:31:41 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm26304932eec.29.2026.12.06.00.31.38
+        d=1e100.net; s=20260707; t=1796545903; x=1797150703;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u/y/MAmEFNcNKrR2/f1egK9AWJwaOcx++yUTQjRUUsY=;
+        b=gk1A108F1KStM8ysL28SxrAGlZ6Eu45x/L8tj/emmcp82eCgBuo62TZZOo1cRMBDHw
+         eZxuR7R2VsD26YmRYTs/3a5AA1r2AJQfhIgd4dTZG9UAFu2adyxs0WEvcIzzjNvTFG7d
+         x5e/ceoIN/IqGEzP7v3N3Rpplak9p7O1VSlR620s1ioSEif5OSG+5L51/DsEHn8ehqhK
+         1la3vNhnvw96KIpQ7uDUQ7XIEAFEzwkBvPJfvFP/kEMvzjldp9+L2ie79pzuDAysJkCT
+         hTFmOU6c2D5t51T9np5VdjhgmRZvIE/EN6SWfBJr/P+FsSt1wsrbU8hSlcap+6v8Ofrm
+         bY5A==
+X-Forwarded-Encrypted: i=1; AL+hErHNFqVzGVrau2YrryJwSD4L9kMZSo5SOTfwW32iG2VNeBzZveEBE5CXGTkipbdOUSmlk22hjrAyPGkR/hs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGta03aCqT+Hjq2HYVWTyWHvrcX3Z0cBCNgWlJsQIOKweEE6xr/
+	X4YxyhMeSInOLuxi9lju80aPnByum5R/vw+9gWgk1LOccE1gGftPZH3Y/t5+J641PQ==
+X-Gm-Gg: AZFdTZefse/4fJNNXLAGxsb7/WUdBU11HrdwpdRCnluzS2q0x/okdCDKmRPpPym3mMx
+	dM4a37L0vNYAeQdcuJZXK//WLL4eRUnNKFlUu8rPitL/FO3KqAUwTDJlmxtcNG6M7mNKKbRStYs
+	Cw+9lfZfavmw/9TYVsIn5p8qAhrCkh7RsLAQyjiYKqrvZEPMolRdcnA/rRUh7oghV3dgIP7loSb
+	fqdzVbeRQTH1LYJU3mfNjt7zOxJo6GQIq7Y9Py3xSNKMrGMriXvvwKiC0P8SDq2HGMy3dcLsv1n
+	M+HrFZ1D0zDkcgFRifJ0LYuH9v1NIIEECjHLS7cStX0FfQlmfckEPBjqi0+TdiGAIJ8nnnPpJKe
+	hnE09AHqeEicPfPuYHlrX/Bs0XM26TLbYCrluN5sO+53dP0uSM7BXamBZmsK3uoAJE1DmiiITKy
+	i6F33aYG/u7J1dR8nfvvKmnkid71CyYOhVDnBPrkMVxkmkZfnnTJyFTnxK0X0m/zmlK9B88zbEc
+	54NssZUm/6YVsu1ImNA4UvbCRgavG9xZv996gZnRaLVv7eeBxKIe25CG9b5jIH554RoB+sCgQk4
+	NZdoIetw1Vza/MK+8T7/nU8plPrTxhWvj99PZTLcTHhOfJuVBEs3XYNIUkdtMyYgXj4Cg3wfLO2
+	Y6lNAW9+mFvtS/uB/m5BKp45YwdbipxLGmR24SMQlNm3gRcw1Jthg3PvgTuWO6up6+3gsFpbMGc
+	yIvV1CWbHeshsmpaL3+8kRnS9l6MZHYEV3fAFHLfvgFmyntQet49j5XvLitli9U4eMrIlUJNt5O
+	aqp7D3IKPLrmTpEL/IILyGyy3iU6tKvKl//G3myyt+5c5Akha2qZCAU5OwKx2wCSTwQYtBEkFth
+	bMGcu+XFP5203vgSKchrj2i8dxxw/n6rNtJVvlGFCjc=
+X-Received: by 2002:a05:6402:371a:b0:6ba:9b7c:d897 with SMTP id 4fb4d7f45d1cf-6bcc1d0a519mr4016736a12.33.1796545902785;
+        Sun, 06 Dec 2026 00:31:42 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54affbb4.dip0.t-ipconnect.de. [84.175.251.180])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00924asm2483793a12.31.2026.12.06.00.31.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sun, 06 Dec 2026 00:31:41 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	nouveau@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH v2 0/2] drm/nouveau/dispnv50: read back inherited firmware head mode timings
-Date: Sun,  6 Dec 2026 05:31:32 -0300
-Message-ID: <20261206083134.6503-1-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205172532.6461-1-muniquefeitoz4@gmail.com>
-References: <20261205172532.6461-1-muniquefeitoz4@gmail.com>
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Pawel Dembicki <paweldembicki@gmail.com>,
+	Joris Vaisvila <joey@tinyisr.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 0/2] net: dsa: tag_8021q: undo failed VLAN adds and a failed register
+Date: Sun,  6 Dec 2026 09:31:37 +0100
+Message-ID: <20261206083139.1730290-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,24 +109,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Instead of guarding against crtc_clock == 0 in
-nv50_disp_atomic_commit_tail() (v1), v2 reads back the actual hardware
-head timings and pixel clock via a new NVIF_HEAD_V0_STATE method during
-probe so inherited firmware heads start with valid mode and vblank
-state (tested on GF108).
+dsa_tag_8021q_register() leaves ds->tag_8021q_ctx pointing at a freed
+context when setting up a port fails, and keeps the VLANs of the ports
+set up before that one. Patch 2 fixes this; it was v1.
 
-Munique Feitoza (2):
-  drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing
-    readback
-  drm/nouveau/dispnv50: read back hardware mode timings on probe
+Sashiko's review and Willem de Bruijn's review of v1 found that the
+failing port is not cleaned up either: dsa_switch_tag_8021q_vlan_add()
+returns on the first error without undoing the ports of the switch it
+already programmed. That is a bug of its own, also hit when a bridge
+join fails, so patch 1 fixes it in the notifier handler for every
+caller, and patch 2 relies on it.
 
- drivers/gpu/drm/nouveau/dispnv50/disp.c       | 45 +++++++++++++++++++
- drivers/gpu/drm/nouveau/include/nvif/head.h   | 13 ++++++
- drivers/gpu/drm/nouveau/include/nvif/if0013.h | 17 +++++++
- drivers/gpu/drm/nouveau/nvif/head.c           | 24 ++++++++++
- .../gpu/drm/nouveau/nvkm/engine/disp/uhead.c  | 25 +++++++++++
- 5 files changed, 124 insertions(+)
+The register bug was found by an LLM review (Claude). Both were
+reproduced in QEMU (x86_64, KASAN) with dsa_loop given the tag_8021q ops
+and test-only error injection, one run per case on net 6902a2bb708:
 
+- setup of port 2 fails: without the series an oops in
+  dsa_switch_tag_8021q_vlan_del(), with v1 or v2 clean;
+- register fails at the CPU-port add for user port 1: without the
+  series the same oops, with v1 VLAN 3073 stays on port 1, with v2
+  every added VLAN is deleted;
+- a bridge join fails at the CPU-port add of the bridge VLAN: without
+  the series and with v1 VLAN 3088 stays on port 0, with v2 it is
+  deleted.
+
+Changes in v2:
+- New patch 1: undo the partial add in dsa_switch_tag_8021q_vlan_add()
+  (Sashiko, Willem de Bruijn).
+- Patch 2: err_free comment corrected, mt7628 named (Sashiko).
+- v1: https://lore.kernel.org/netdev/20261128185520.852955-1-julius@bairaktaris.de/
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (2):
+  net: dsa: tag_8021q: undo a partial VLAN add on the ports of a switch
+  net: dsa: tag_8021q: clear the context when dsa_tag_8021q_register()
+    fails
+
+ net/dsa/tag_8021q.c | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
+
+
+base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
 -- 
-2.56.1
+2.53.0
 
