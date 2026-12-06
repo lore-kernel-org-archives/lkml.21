@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796565708;
-	b=PY+L31FettudCVIDFDP1z8voVN3HZvFK1HLLSNFBogr7czvl/qq1XY3GPY52KLtUGeMv
-	 U7Xk7dfpr9qDWowjNWjJ7rkrX/RHshdHmudBQXw77BfHynzr42ABWX/17Dy6qMVPUwOMs
-	 ChGQbeNNw2sOkUesJpkUmZGl4eozjXWxBFjAIFRuxhi/PF3clPc/UcNTQMJsrNSbR1XF7
-	 9d6eWPpo9vXMdlfCqN5MyHqTxb8fh+BVoyWgWeU/rBMq+fRM+1xW9z9zPr/49kNsrWzyR
-	 TuMoLK+lRFtOx0Q2SsPphpGzA3yeQvnOxZAvsu3NquKerhj/nYqLXH+BbKGtZblECKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565708;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796565799;
+	b=GdWW3HSSZ7l74HnvXytgK0YxuM/WRCXQQMfWy7I4r0msBdfFjIE/P2YZRMY99QzI7J8f
+	 0hfrFVVRZaNIbqO21IN3QzF0qXwNmlEwPLxqglxoMaz4WGTkg8Dp8JAusvmXN00hp3Vb4
+	 j5T1n17AkmO7gi7nu08A3lLYbb2WDelbrCSDCD5dXmVvOpi65TmU1JnOYqPIqB7ScJNaE
+	 4TdkbL0lOvQWLXNKyeemd3i6hEOjgl9Rg+LIis4CQPuiDGuinYKR+XTTq6dBi04caGNSw
+	 gbmUn9ozfbslRBqz9qZdRSi52H53uenX+txUUGBLZEkhd3atrqsLw6V1py8xMXGU67g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565799;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wte0mkcuBH02bIFbZZTQX3ZWB6VW7tw/1FJQLJzn3ig=;
-	b=o1RKwtuy+WXdAgCYP3TTR74i7tkqTqYs+tXPqEZb1YPVJfY0Sqm5Vu+ssMNwKLHwSCWI
-	 17TQEQOnhskLQ9YUHJFpoE25P3hk7xBPqfDVL4TPJ2WA0q6jqX/c7h+MDcpdfl5lE5ebf
-	 A4nqumvWLXQOoOZ/0oF5RADkCieQdVAwYhQ2wiIB7qWMEzyFaCKMgiw+r+Q403T9wnK88
-	 H5RfMTT38KCyfgIJmJC4pxq053sxDkrpsZMDDzplDlU6mLFUqbb+KoRtp13QF3NAh4M52
-	 9R1pLaE7EFTSgAlbVVB2rGvZYgh6w/iT4NyIWiK6qk1bkRcN9FgHu89CvLQ6DgY3+jw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+L5cwe5zuQzYp3CQKYOb/odTV8d0xbJ58brTROge0iM=;
+	b=LiZp0gVCz5u64ud5jMPhCoWYAAv8BPIsaeHzvRDI71y4VPVpbmIeTJ2vplnoP+LxwogN
+	 BusdD9YC7rwZwD8cPQwjyQ17spQ9y8IBdEvvetAi1AqbAbkLUKufkQbJogskoYjVZYf67
+	 iBQLdKK4m99DXSdjk047q30TqO+7wPbfGv45R3Yw+5wHJgaSOD13M3YJKqMaLOZK+ZFp5
+	 3QcvefimdCfSEyCPLrD39Hc6IRNdWRCljdL2Q9yUpIxaM6ORP5QqD81uecEJMhbPsCNq4
+	 y95RPMLyqpls1Ll584jvG8mXLqkrge5TI+SEo2ch1PLOTMEXmEXh8VqTj1zNstqHvoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=roVMesne;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEElthAh;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83079606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:01:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83079606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051B9606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 051B9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=roVMesne
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6ba380cd8dbso3042105a12.3
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 06:01:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796565707; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NiFWJtLAsI+oe+X+xzHQFXkazh7QrPEAVO0c/N4whT2b5DPEoUL+TdyLERP4PKK9QO
-         mmVEho9k2gEvpolAJq1gIJS1Tz1I4dL/MGQtIeXGosjHoPhSDrhlA7JWRSnRK7YI0xUu
-         HkJHIR5TfOSZfjEUxjngXDJ3U2IiGfGnFQ20PQjdEbVhqTUySy5mWSS0W15yJR74+Xkb
-         r5wAEExppzo/7+fwf5vwtnpVezBHkUqusYg7rBEOQ9HCp2Yovcz7jAovKEoDWMfi0BMI
-         v2mL+Lm0JsWoZl3tQj0kYYoyfzzXHI7D5At69ZqRR1bbCdEuVrrnxyku/2wDzft3n0pj
-         SHcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=wte0mkcuBH02bIFbZZTQX3ZWB6VW7tw/1FJQLJzn3ig=;
-        fh=4sgVyyyPmPJ5Is7luk9btow6ZDFqTmYD0GHg9zweiJg=;
-        b=eWajzCDxiJuAvMXJ1WdJt05zSBpJEq5ohoXwTHrEtC1/BIV5ZacoIeW4+YDC5GiOxI
-         Eo31UXXsJ44VtQvUpcK8yn3g6R+yv/F1ZiC3gi0noRrvvZHXV3X+r1oYerrDmlUufVF5
-         IoEI2tIWgD/LfuIjxH3rzJrDcF8A3XC6p++53FOxxRTXNiGMgaLQmjVeR5KDrUsayKGK
-         fLD41TkWC5s7OR/TTKv8EQXY1WfsfFrwCX+3C0/hTPjoS0rClCcUCiY+K+0tkT+Cl0N7
-         buW7ygyJ4BaI8pmhhPQXj89CG0euQfM0mTP38owVV8BmWwAPkjFDBEPtEjZJmuu0CAH3
-         H5Ag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEElthAh
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8a07b5f2795so164730b3a.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 06:03:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796565707; x=1797170507; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wte0mkcuBH02bIFbZZTQX3ZWB6VW7tw/1FJQLJzn3ig=;
-        b=roVMesneyWVyYn5RFnf8dJ1jjqwbzM64eJjwHAxbgiFvzWA/DN7/OFA2IjusGqYZNX
-         lmSWuuriFo0nt5B5YjN437uVIRpKKzYp+kOolONJAc7lortaikPCo9Aea21IB1YUMNmi
-         x/BR5nns6K80KYSNEsz6kSpshRhRu2QCJf1xoqVVyk0prfD38Sm3dbHf3HY/u8Ge5BCs
-         nnDVL08YlXRIMUvkaO42pGVaFYt3VFOvyzcBIJvnlHfZ1kxmh+0k5y55Gw7R63GnIQ+J
-         Jaz84J/sb/KFgTJ7G+RSL2W0KZLRRRpJygRrjfpkGWYz9FB63PRPzKpE/NB1JXsAjlHr
-         7zpg==
+        d=gmail.com; s=20260707; t=1796565798; x=1797170598; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+L5cwe5zuQzYp3CQKYOb/odTV8d0xbJ58brTROge0iM=;
+        b=XEElthAh5gu5P+XgsuQeI/xQPPBmbmnHzNECyyvPUjK5RRUJsxJo/Lr2XAfVHV0yW2
+         CJ534PX6TTULFxswUwCFG9EYklcSUfRb5OWqYeSaWerGA3OJ0XqiaZmXn8CJH/4jt0g0
+         o7AaJLiC3gHZEEBGEdljvyzeSPljHISSueW5ARLoiUd2mx2wR+Bw2vpkrjZojOtSm/Fi
+         M9+pHcMr6kiw8wRcWNuTanBHWTvdSEPKasswYMoEnPzQ0QSWnlRGgd/nGpxTx6LjwjKP
+         az/IB7QCYwcQQm2h/fqAch6w/afHLQYUYIUWOsPPw40rS/7JAjRzG3/qcDeCoOqJzpEp
+         iDQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796565707; x=1797170507;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wte0mkcuBH02bIFbZZTQX3ZWB6VW7tw/1FJQLJzn3ig=;
-        b=EC98AOoKhK/w+2yIDhd+SfvlDd1NWDswN7jo+/uMAxJpAxRdiR+HnhJ++ytqjqwSYk
-         p9CXj97i3swvEFaYD1QKv/R+TFGxLGZ/GFrzEwGWAdFvl1yWL6xp07/aJEDDWZxhLy4q
-         EiNvplwZT96XpMIRtYeXG2S7ex44IgO+iyyTr7fyOE9h9KsmsFj2QbeUMY0qP1TEBCx4
-         8HUKnxyNtIVfqr2z4/+njeLWUxCgOtXmzeAxMmMjRHGMABjGKmUXa/O+VRorderczNUh
-         LaduLUxsik7UrzGNqtg9Y61cO8L2MeOqSUCsHHhc+2rUPEDiPBykazmb5RhdRNGsCyBy
-         kwig==
-X-Forwarded-Encrypted: i=1; AL+hErGxi4ceUv3VkVd1UzjP0M1GBjWraU2TT5qPeR2FS2x7iT73T5iRo2nnw2HUHNN0SXzj2l8fyMdLkvFOMss=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+IVrEHQFyLsFx4apNkBlUw285IKNcgGgbJj68S/SGcQm7lEwd
-	bLlGOh3TTiRCLo/yack5n782FJ8BJ2+dawwMWfcDG4Or+OAMJfkKAk+V2ENfTg+F1oE9pjxDVtb
-	rHI1FyVnj01Jlq0v6/9TAHIS7VSXtmjY=
-X-Gm-Gg: AZFdTZevT+DTR+2oVYoe6d4fRkPuiZej5gvZ6Yuh1SntDTpREvDaP2aSySAg5s2HVTN
-	jgMcIe/TQkbd1GH4pjO0eQ3k/VLKehIv4WrkYy5F0sJm83O2paECFSz68OufPgsDv7URBgX+9Be
-	wxJs/WvGIjMtVEy/JP6OzW4ub/OGvIjBQbmvlgve0IvxP3mGilchISxEsgIJLfxtH0iB2ov9jZC
-	Kt/IQwpg+Nb+gN4TyLb0P5avv0tAVKSyd5Vl3spv0Qlgu8uNEppzVAHEAijQtqQKSdUJZDo+Z5Y
-	emrIlpsxssMcecN1WkTc0y64RTjKRqPCwNKEZOp+tq6W0cD7ltnppdE9dvJzqqiPFTfvQXywVe9
-	ro7sVWWsGnJu7XzZf4XfMR81r33tV6+g36I5Uhh8QSy7qpfebqHwdBXN9OnSPCXmlrr1lyg==
-X-Received: by 2002:a05:6402:c9e3:b0:6ba:1347:5cf with SMTP id
- 4fb4d7f45d1cf-6bcc04e40d0mr4036749a12.2.1796565706404; Sun, 06 Dec 2026
- 06:01:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796565798; x=1797170598;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+L5cwe5zuQzYp3CQKYOb/odTV8d0xbJ58brTROge0iM=;
+        b=cNMXNGdkJE5aF5x42gZGFS5Xe9IR++skhY+TstvDVSJjfXbFgbv02KX9p8Veq8au9k
+         woeIjvvfWAG0SmeYccZOWUpvU6VvG5gP6Fsz8amESeMS6GjyhkKYlqlQS49UbpnFgLhT
+         pX36pwLG+ccPeRV2fFEndaMdCFCerPlGCCfpXzjwW0Yaegx8t6lAoz1vBkq2nw36pH8E
+         sF35ihUD7e4b5tq/Pi6W4mYkYU8kTlpl5/IbeYhstH5zS62BRxMJPjM2HREkfClCt7o5
+         AocLZEppC3Dy3OkfDUVqc2MQ63J7RVUacYqbM8IvlFnUTGtB9N9GTv2DOd02iH3eLUvS
+         td6g==
+X-Forwarded-Encrypted: i=1; AL+hErHtdtdayXP5ZNfjaEvw2DNYQkMWt9gz0PhiG9gqRp4+OU8PfRLvv1Z2z7sITqYsYtyKM80hjtX5iMdbBN0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nZf6uWb00W3HDw7twzHqa7lkn9qH/xzoiYhsbcHqCZoCILMKI
+	tNJFZc/PFJkyzs4wA/mcpTVDbqRshYHK6NdTxCulPwSL3q+uV4olrQPenvt34YuXEmE=
+X-Gm-Gg: AZFdTZcaMW7MwcSlEz7hHk0fQuhY2U0LGcTpIIordpjx4ozSK4+2fWlpZ0Gc5+cVhhj
+	wezt8L8GqA9D7Q53O9rvBPvmRqXBwy/FsiRFbmx/fAm1Pd9SUyiVQAjHKOZJSwsHaUhWeUz385S
+	Cn0ryIkOSZQUFSwokQ1x+xlp91NaSNeYsoPjkLJvxfkb9jtWisR5CvvCl4KCbO6ok+ph9JRIYYs
+	NhavbdDgqP3FSNkarpbmaltu3j0GOkHcPHhXsD770CuoAcBIto7vMTk4pBjuQS+yKvS+EfzmAy7
+	rEsAooaltL4naFmWqOCbM+PBMJ3I0SQLhYec0sskQlvNd6uFiA8dbKqZqXOjxLN+5kjIoFJ/Gmg
+	VinRsSVQpqAXs3PchrANhl5mq/uAQf71FLa+fGKzpiRrEPX9dJTObAcWCXR2+hlijrsP+WUstXi
+	FTcglOk5JsamJC/pdCKa+nxPndH6ICSAJK1B19A0ywde3f7CbB5O4a/VHnBJ1x4SkS7mqVYciQ2
+	MoK7bv5wB8kxVwln2sQffptqHnp0SOfq+u6zAgGmUDjEePQvH4lYailIxWSiq/Pw57CEtDjzg2K
+	RNvGXHz1b7IULDyLvDE+lFdNKX4AV5H0JQRLkJV14lNwYOU=
+X-Received: by 2002:a05:6a00:2e9b:b0:8b1:a8cd:2495 with SMTP id d2e1a72fcca58-8df5b191815mr7552925b3a.2.1796565798254;
+        Sun, 06 Dec 2026 06:03:18 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f10994asm4352349b3a.7.2026.12.06.06.03.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 06:03:17 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Philipp Stanner <phasta@kernel.org>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] drm/sched: Preserve entity->rq when no schedulers are ready
+Date: Sun,  6 Dec 2026 22:03:11 +0800
+Message-ID: <20261206140311.1028513-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,118 +103,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205142411.164484-1-koray.fra@gmail.com>
-In-Reply-To: <20261205142411.164484-1-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sun, 6 Dec 2026 15:01:34 +0100
-X-Gm-Features: Aa3M54pdln4fXHGCNuYtIh-TI7H5K5JZKuVaPaiH-cWsxxLycjNIL0G3OkftpwQ
-Message-ID: <CAOQ4uxjZwCwy+01wVG6M_zStJdqva1NXkePMVkknzzN8h4tWxA@mail.gmail.com>
-Subject: Re: [PATCH v5 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
-te:
->
-> This is a follow up patch series stemmed from [1] and [2], splitting the
-> _mask change for the fileattr API into its own separate patch series.
->
-> The series extends the fileattr API with xflags masks by introducing:
-> - fa_xflags_{rw,ro}_mask fields to struct file_attr
-> - fsx_xflags_{rw,ro}_mask fields and has_masks / use_masks / get_only_mas=
-ks
->   selectors to struct file_kattr
-> - AT_FILEATTR_MASKS at_flag for file_[gs]etattr()
->
-> These masks have the following semantics:
-> - rw_mask:
->   * for filesystems: advertise which xflags they support changing
->   * for userspace: specify which xflags it wants to modify
-> - ro_mask:
->   * for filesystems: advertise which xflags they support only reading
->   * for userspace: ignored
->
-> This allows userspace to not have to do a RMW cycle when using the
-> file_[gs]etattr() syscalls, avoiding possible race conditions and
-> simplifying their usage.
->
-> The series also introduces the missing FS_XFLAG_PROJID flag so that
-> programs like chattr can leverage the new mask API. FS_XFLAG_PROJID is
-> kept out of the legacy FSX_FSXATTR_MASK and defined as part of the new
-> FSX_FILEATTR_MASK group of xflags that will be used moving forward for
-> any new xflag (like the one proposed in [2]).
->
-> In addition, FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT are added (as
-> FS_COMPR_FL and FS_ENCRYPT_FL counterparts) for fs/ntfs, which is
-> converted to the new mask API as an example. Old programs will also get
-> these new flags, which should be fine since xflags were made to be
-> expandable.
->
-> Documentation/filesystems/fileattr.rst explains how this API can be used
-> by both userspace and filesystems along with the various semantics (it
-> doesn't go into *too much* detail though, since that would mean writing
-> the code itself). The rendered page can be found at [4].
->
-> Please also check the specific patch comments.
->
-> The series has been tested with custom xfstests [3] (generic/816-835,
-> xfs/611, xfs/673) across NTFS, ext4 (project quotas), XFS (project
-> quotas and extent size hints), Btrfs, and F2FS.
-> Note: these tests were written by gemini and not manually checked,
-> before sending them upstream (if needed) I'll have to review/rewrite
-> them manually.
+Commit 6d602e031103 ("drm/sched: move calling
+drm_sched_entity_select_rq") moved drm_sched_entity_select_rq() into
+drm_sched_job_arm() immediately before dereferencing entity->rq->sched.
+Later, commit 2df5efb45425 ("drm/sched: Remove redundant entity->rq
+initialization and checks") also removed the !entity->rq checks from
+drm_sched_entity_kill(), drm_sched_entity_flush(), and
+drm_sched_job_init() under the assumption that entity->rq can never be
+NULL once an entity is initialized.
 
-v5 has "conditional RVB" from me on all the patches.
+However, when drm_sched_entity_select_rq() is called and all
+schedulers in entity->sched_list have !sched->ready (for example when
+amdgpu marks rings not ready during reset or teardown),
+drm_sched_pick_best() returns NULL and drm_sched_entity_select_rq()
+overwrites entity->rq with NULL. Immediately afterwards,
+drm_sched_job_arm() dereferences entity->rq->sched unconditionally, and
+drm_sched_entity_push_job(), drm_sched_entity_kill(),
+drm_sched_entity_flush(), and drm_sched_entity_wakeup() likewise assume
+entity->rq is non-NULL.
 
-Good job!
+When drm_sched_pick_best() returns NULL, select entity->rq->sched if it
+is still in entity->sched_list with a valid sched_rq, or otherwise fall
+back to the first entry in entity->sched_list with a non-NULL sched_rq
+(handling drm_sched_entity_modify_sched()). Passing that scheduler
+through the normal run-queue update path preserves entity->rq != NULL
+while also handling priority changes and num_sched_list == 1 cleanup
+consistently.
 
-I think that for v6 it would be good to upgrade this statement and take
-responsibility for the correctness of the test coverage.
+Fixes: 6d602e031103 ("drm/sched: move calling drm_sched_entity_select_rq")
+Fixes: 2df5efb45425 ("drm/sched: Remove redundant entity->rq initialization and checks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
+---
+Changes in v3:
+- Assign sched = entity->rq->sched when the current scheduler is still
+  in entity->sched_list (with non-NULL sched_rq) so FIFO/RR priority
+  run-queue updates and num_sched_list == 1 sched_list cleanup still run.
+- Fall back to the first entry in entity->sched_list with a non-NULL
+  sched_rq (rather than only sched_list[0]), and guard entity->rq before
+  drm_sched_rq_remove_entity().
 
-Fully reviewed, fully tested series is a good candidate for merging.
+Changes in v2:
+- Handle the case where entity->rq->sched is no longer in
+  entity->sched_list after drm_sched_entity_modify_sched().
+- Add Fixes: 6d602e031103 ("drm/sched: move calling
+  drm_sched_entity_select_rq") for older stable trees.
+- Drop the drm_sched_job_init() kernel-doc removal so the fix
+  backports cleanly to stable kernels that still return -ENOENT.
 
-But also an invitation for more reviewers that arrive late to the party ;)
+ drivers/gpu/drm/scheduler/sched_entity.c | 36 ++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
 
->
-> IMPORTANT NOTE: there are quite a few bugs with overlayfs
-> (generic/832-835 above) when using a masks filesystem, I haven't
-> investigated them deeply yet since I would first need to understand a
-> lot more how overlayfs works, but the robot's report is in [5].
->
+diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+index 03e68b410..f3e1d01f9 100644
+--- a/drivers/gpu/drm/scheduler/sched_entity.c
++++ b/drivers/gpu/drm/scheduler/sched_entity.c
+@@ -595,14 +595,38 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+ 	}
+ 
+ 	sched = drm_sched_pick_best(entity->sched_list, entity->num_sched_list);
+-	rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
+-	if (rq != entity->rq) {
+-		drm_sched_rq_remove_entity(entity->rq, entity);
+-		entity->rq = rq;
++	if (!sched) {
++		struct drm_gpu_scheduler *fallback = NULL;
++		unsigned int i;
++
++		for (i = 0; i < entity->num_sched_list; ++i) {
++			struct drm_gpu_scheduler *s = entity->sched_list[i];
++
++			if (!s || !s->sched_rq)
++				continue;
++			if (entity->rq && s == entity->rq->sched) {
++				sched = s;
++				break;
++			}
++			if (!fallback)
++				fallback = s;
++		}
++
++		if (!sched)
++			sched = fallback;
+ 	}
+ 
+-	if (entity->num_sched_list == 1)
+-		entity->sched_list = NULL;
++	if (sched) {
++		rq = sched->sched_rq[entity->rq_priority];
++		if (rq != entity->rq) {
++			if (entity->rq)
++				drm_sched_rq_remove_entity(entity->rq, entity);
++			entity->rq = rq;
++		}
++
++		if (entity->num_sched_list == 1)
++			entity->sched_list = NULL;
++	}
+ 
+ 	spin_unlock(&entity->lock);
+ }
+-- 
+2.56.1
 
-This comment is (hopefully) stale?
-
-Thanks,
-Amir.
-
-> To help me develop this patch series I used Gemini 4 Hydrogen/Neon in
-> antigravity-cli to audit the code, find edge-cases, propose possible
-> fixes, develop and run the tests above and help with
-> comments/language/style.
-
-Thank you for disclosing that.
-
-On a personal note, since it's hard for people reading that to know,
-I would like to say that your work on this series has been an example
-of good use of AI tools, with plenty of supervision and personal judgement.
-
-For fairness, in my review of this series I used AI tools to help me find b=
-ugs,
-check bistability and suggest code and wording for some of my comments.
-
-Thanks,
-Amir.
