@@ -1,101 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796565390;
-	b=nz8O37Ja56moVjq2Ym8rzvlDHxT0149JrG08kU/T4Avx/gfWsnBHZCpFVe9Tm5qE+Otw
-	 Z0SvrGP6sjA38kR+Lc8h0VTuxZH2BDC1zalakoaxo4BjIrhY56JIJ3lYSY2p7JWcHpDl5
-	 qcyKTXY0BGKX+sw7bAWRWGazYdbRtlv4k16AV6hbCc+9qeQl47hHFYCyQSV/Pe2hdYR+F
-	 6XdAwZtFUQkWrvKEN0vyvwaotYypVkHC7jUevLOnQymSz/zDT9YDumTLrshIUTbTDU10b
-	 br2EQED5o4nze2fB8EJzrGyTzu8zM7qB/i2szzDhecpe7tYseJPPbQPtGDe/GVMbcvg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565390;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796565648;
+	b=5fV37E2NqQa4rZVKv7orjs7tTTxFBFhFv6qRsxJ8W7AQmfD0cPJckTQL3pPLcFKFitEv
+	 Nn6pJw6rsL3hF8aLqVgotiV09ZMgzhZWoHnZAOREO81+LZ/zOCFW53UuApKlQPjmiPccH
+	 /ILgLEzgosDCO662D6uf8ubMCx2OxC1zuq1z4FYdWy9eqVs15SmeIutZ5teaZSul07QIC
+	 m78Lxr0V0FrH9ej65LVRfnojMv5eD3p8HdW5Hgo3C5IhBN49x9BUs3Vc6I9dezDNqGndA
+	 3kPfRlL+nujPAnB1vQHBWbirimPTt3YJSA9aSaJadIz5ukdvPO0mydMRFU3MX8Ytqxw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565648;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
-	b=N3DcGzC28rSJBywY1S8hNRKWN5lQv7X6Q6r5z/e5dNSkWdWc5DTTAVahnwv1zOETjX5a
-	 NNTRpugH6lwwgALZwH+VxXjc27TwhLsTj7Rb0Zh+VeMjkeQ0F+uqs9gJxkSk6KvMvojq6
-	 l80ClAOvAp0lgZQdFRaJjbuLHqRO3sFDQyi82tiZ/3nKJcpnWNlYww3o4eG9kpEGIAe8r
-	 uX/uaFdqxxshSN/jNPFXIr25IyjqgBdfKbN01HXVifI1g10ejWSW2gNbcSHks+xD/nGq6
-	 QzZbChY2n9zV464IJm91CGAQYMx8ZPbidJBhFskAD781xaDyDhEQGyYljGzS22O4GxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=wiB98XitgLRNAPJuyw/s8XBOsJdixDuXkQa3P5BCx6Y=;
+	b=JLFP2px50+DPcj/CVfhYUwSZqO3JRMcK6XRTgrBGaxwYsA+Cqr5VyuSeUNRzqP25gmh6
+	 fpp1bRwXST+yEE4EGbgORtTBHoTe5/n2rq0vHKQOwP/5eNBKl2ld6XUPtf9eCk+aTjgW8
+	 xJ0tCuRH0LSyfdzSYaAAxrcN31unT7f1XBXp0yEOjlPXKufU9+xaN2s4uy02poRmAj1wS
+	 REuS0ttG4/GXlTINPC273errzR2A64P9N1edI3pbTAyyL78t/9dWrVGuoySLyp4XIscG9
+	 kiyTb09YLWL+s41FUPt5FE4AFb84dHck3WpztHGZMsWvqKpHWctRJyjTJvPI8Attizg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Z8JwArI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O9N0KBgD;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DC4606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 13:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42DC4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917C5606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:00:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 917C5606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Z8JwArI
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-862b98b2e47so1096325a34.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 05:56:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796565389; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NqDym7hgyKAAgoHZqUO6LKpfRK/KIaTh1YXCaPEFzZFcb3+k6YelSmbGp90nccpYHv
-         rd4ZqwQ23iv2g9ZOwW8ySEoj4Af3Eo4BytF/bqfI2v6/3Nar91+qVcEzsJTqfDaKSc69
-         N3AdXcnqkucaWHrZuCnqA9Ujk/0KT8CGKUGamYqzpK1kLT40zCNmfTL3i5Z7II12t5Rs
-         Hp4w9/XSkfU8b0wYYW9krK3/p1r28Jb2NbJBprnsVnWRrIaEYu0ue66tXc3wU9EECbGL
-         slSUyF8WQMcLaeBBNzpwfoxDANgEovU0NDpjyJffLa7P1k8FQWRHMmXeAQO0isho1GDS
-         FBAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
-        fh=ISGe7g319vMQpToWztQrAVgSA+GcDVBdN4oUAOcMjQo=;
-        b=KTVHQ2/JqFVWpAEHAUyG81YOkbdiHyzIAY8ifDnYlSqISK9SR4ykdstAccc03IPQYY
-         OBAu0qLTByqZhWF4ma9ljNLcSyRs9jZrCU6WxfWQC1uigfB5MNkvLzZGurXsSAeuvK+5
-         DVzfapyyJHjK7k/7g1f3pNHh+2xznaRarGS29NFIEZZCdsH4SHyXRlVQDoMFpQEGs3h6
-         9caaUCFhF0e9cwYDndTCFQFCOL4Ts2g0fN9r9NodUdw539WVk7qE6tgWStrx/d/y+BdY
-         kQgxZ8xjX/HWTrEL1aaVHxwpPK4RKhep3IXEJYrL+NYpJNXBFFe1r/vCKoD9vLzPyj9g
-         us3g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O9N0KBgD
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a42b34e930so2138568f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 06:00:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796565389; x=1797170189; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
-        b=0Z8JwArI6UexZyRI3UiUZUD5QqnRdGD2ohXo7QgN+0vk4SGmnjopJgCs6LoynZlFzX
-         iwYYF2RnbM8GevOVubCQwH2cOo6ipizpwbWNVhB4P0o7qcYYQu6MufChpEnFoLp86hFd
-         EsnPZ1Pdieyf5gf9UShmKbkBwPAHyKPNrYpS3BQZN5NgMeKvxN4wwgcfV/vPAYRZip3b
-         pkdVpSXgiuVzEzVAXBFPJ3Zjx1XGQCvIVyW/zhJLLpy04I+qQsJmsCpKHNXSVPaKA6F/
-         fdGRMxwsNzzX0hhu/P3urT+1KTVobVk5btQ1tPPozcSX+cL+KxsGVEI3WeiNX5Ux238e
-         buwQ==
+        d=gmail.com; s=20260707; t=1796565646; x=1797170446; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wiB98XitgLRNAPJuyw/s8XBOsJdixDuXkQa3P5BCx6Y=;
+        b=O9N0KBgDafC/AtF+hRfQOMWwgpucRWQGIaGSHT/fRHIUXNBlrwe/nTIjJrVQszCVl9
+         HixYXvkIQvJgzLfVzssyDhYft6XqJ+NN35Pda2Emc5WhXA/zB1e8IRBmUOYFO9u/+GBa
+         xSdh2ntpefg5hc2jZMR8C0aVCYGbsMBx/g7R+d3chbZ0L0A1lJr56P3MqlhBZzxUmyxU
+         Vtlck0lgZoPOmPJwKd3jGwp93xtI/0tGNP55ZwmfzTOC0L5Ufu/a1sjs2In0qoOr5LfM
+         8En4Hn0Z7gL1p3qSfhhzVLwoP7pNyJwHcsruBGtn/m1uTQRkZn6gs+QP+SpWXl/OzAse
+         1fhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796565389; x=1797170189;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
-        b=nfmP3dPNzFF5oy6fZbTqMxTZ9g5K7Lbj/dj5c93bT0nwglm9HkUSX/T/2YGiGfRVNL
-         0PMLN+HWCx5YRfFHhYIi+qPKtOrgn3YXrt04GBeTrux/riUpb9bscEagFJQkj4OKp1rD
-         GWV2Pl8d/dG5bzqYuOQ+m7YeCkEcGNTEQS4c366ZmfeNgA8bEXueXfR7tAfGSFFnKx/o
-         vl8St8tZRaGo0HlXN7IrqinlgePhHojNwKQf7ZGj/r2XAu/+bVqutk6sUHUsvMy0o52h
-         Tw7GW03tdd53zFIzH2xuxOav2pfLOTUTJVieCWknDxpNyQcr4HMbVubSkx+rznr9cgv2
-         fxsg==
-X-Forwarded-Encrypted: i=1; AL+hErGYdVslIZV6ZUuE6C3zBpB7pln6mED2D3gau//HlAmHxLzWhBKRvR0AFYstX/uhdWjZ3ttqhENVgg+m2uQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Qj6OF8X6I+tbxcEJZano8zyzLN4ZJ/heI7hPFiZWtC61OoFTq
-	pO0/YGiUUKjEJb83Q2APQwX56VL0m6m43AbU55fWK08tPvYlQNFVzQ9FnzS0hNSll37DkPafJah
-	pSqb/7LHCF74MQniNpLPvCstY9SzXo44=
-X-Gm-Gg: AZFdTZeVa6EMvRXCsrHQuezBYDLMG8lSaNp+50h5jojELgm4SOoXyK0r7Mi7Rpt4cSD
-	MRYIAfED2DTD19/a9ILR3NRL3KO2/eKSc27W99iOnnLRmr7VWB1fKyGPGObH3VbAObQWpYzJoNB
-	bDHXWn9pwj09/NxbWziQNL8PYn7vYUX1ThI/eTi00Z5wpnG/E8NNUO1CGXU9s4tP1WpLHcMw3jS
-	6zeani/zx81vUrVnAOLhzvqdekt1eTwfqaFsv3Z4czBrwcDeoKK8zeugu9h/xawQ52Vmx9Hvnm/
-	rxNTK3VfWhaAVWG524LOb4p9Mlz4F18hKbOwafeWG0B362uL4jYDPaGpAhxZKrf4/xF/1YhLdvi
-	UVvrQ65CtD+pBbk/8Ssl5IwWaOIGpGI7QK9gdCjqQ28xVx6wuitGBAVH+ZsviiAPuKTNxR/Zo8F
-	ihGSzfFeoFdD4ty6O1QO+Hj5PkA/jGGtRu7kAnhvysn1y/laGEsnqlGAVG
-X-Received: by 2002:a05:6830:2683:b0:80b:6f52:3629 with SMTP id
- 46e09a7af769-863f891c5fdmr7973021a34.1.1796565389272; Sun, 06 Dec 2026
- 05:56:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796565646; x=1797170446;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wiB98XitgLRNAPJuyw/s8XBOsJdixDuXkQa3P5BCx6Y=;
+        b=pVH3veWAWxho/LPb1BunwS/3b47PK+r/CUUEXQf2aSqaFolO0l4iWvQyaEBfA8J/Ny
+         WMZfCkUwgDJgNzbu6MP9UaLdDHpFo2aCTYB/QEB8akorcrYgCT4KhZmInmasC6iL2jzn
+         yI5UiX5qEZlIg8nQmyCqFLPVi2sID1CTSdodNaAS+57nmEUUD2y/NJnzN/6kygw7fmU/
+         BFWpPaNxtpHjKDAg9Uofec60yRWy3jGSsxfDjYt/nQMeGi/lvpu7UP754BjQ1vPt1Ube
+         5ozMUL95PIupKL6B8tY8ixSFdO3ev2Fb3tM5KWx2a1XZ2ARxjDNHF2uMisAopqIV1aQo
+         +fMA==
+X-Forwarded-Encrypted: i=1; AL+hErFpu36s82Iz+c4CDJcKH51IQtE6cHJC1X0LnKoaRsX1cxG4nw9YEuDfeyTNbiP1nyt2r8G2AwgzNjdbTx8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbJzNzoqLq7/3o7v0ZR1pifiFZJvuGYxzVoC9WKX0XFgX8RUYQ
+	Bfopo6Z2Q6uMoY+XnA6of2gYHOsRI9XdfkBykhGQatjEYuewTM5m3Rzd
+X-Gm-Gg: AZFdTZdNmK7ahLXjsZmfbcYGdrD6dZO9OpJQVUX6rTZou0AmlRrqeez1wubA+xXWm5H
+	qpf6gOuEGfMGQmymo3X49tE7wiYMRW8XeGfijr0erQySM//xlCgqovDbYOlS/6+JEFgm5z+niNr
+	gjjzYsuEDX6DWnCmTDO5c+4uTcKcHc/lVBeKGjh2HKmt5YGN61vnGWEAO+ibiTGwb1PTDEvQMfw
+	foiFgWdGqPrenXJyVac0tkJ10d7Dwl87XL0P9xkRWSiks92UX0hD1KSN8TN/+11wpWZhuGjfpHJ
+	Ouu+JhrpcgImQfzto49sxr4JkcwpZ0JvfMlR/c8Ezr4nKNQqp3L9R6sqlEGAhGorrr2S4+qiXlk
+	1E1orPfg2HnCf2OPsKZKV4N3Ry0mqKTz/GcVDTvQUOcFSfGXCXBDYOUZFkbgr8yRB9eCAXVKhYL
+	absQl1NzX9Or/Qky0OkJtLyMRZC/F1F3ysv1aiTiA7umviQuHkn6eEiS2hp3/Wd+BNw5yMagp5Z
+	mc/b8+yS9q8ae7pAeO+ruJDUP56PsWEjdHQsbuZzvCxr/we5/HE+FnOE8Uf8effYBMLmbuy4hpQ
+	iLmWnUJUi8RuwZc8Ir8qQ5nQbg==
+X-Received: by 2002:a05:6000:387:b0:48f:d7cd:a5af with SMTP id ffacd0b85a97d-4d1dcb0ce87mr15625169f8f.0.1796565645736;
+        Sun, 06 Dec 2026 06:00:45 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e113sm17760328f8f.52.2026.12.06.06.00.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 06:00:45 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,64 +86,141 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261126-exp-phy-rs-maybelocked-v4-0-16f9a10bb579@gmail.com>
- <20261126-exp-phy-rs-maybelocked-v4-2-16f9a10bb579@gmail.com> <20261130.185431.878720321458571811.tomo@flapping.org>
-In-Reply-To: <20261130.185431.878720321458571811.tomo@flapping.org>
-From: SeungJong Ha <engineer.jjhama@gmail.com>
-Date: Sun, 6 Dec 2026 22:56:17 +0900
-X-Gm-Features: Aa3M54qZMjeZuozwhmwN1Tq6p2x-by8hvN0JcOGl4Pe2WLhsaZeOjT0C5O1_H3A
-Message-ID: <CAGAB6641jTt-M4tQLHweGge69kq3urAehKJwwQn2QcXUWOCxog@mail.gmail.com>
-Subject: Re: [PATCH net-next v4 2/2] rust: net: phy: pass &Device to suspend,
- read_mmd and write_mmd
-To: FUJITA Tomonori <tomo@flapping.org>
-Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
-	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
-	aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com, 
-	tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, andrew@lunn.ch, 
-	hkallweit1@gmail.com, linux@armlinux.org.uk, netdev@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=37b7154a0264a50220abeb59f5609eed54eb100af8a986de7394d6e29b44;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Sun, 06 Dec 2026 15:00:43 +0100
+Message-Id: <DNDPDAPAYIGC.3BI81Y22Q8QNT@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v5 04/12] fs: switch fileattr_set_prepare() to xflags
+ and refactor projid check
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261205142411.164484-1-koray.fra@gmail.com>
+ <20261205142411.164484-5-koray.fra@gmail.com>
+ <CAOQ4uxj3aP3pc7hhBe7FeQvcAuhq0HpHqKjudLYfEQT553actA@mail.gmail.com>
+In-Reply-To: <CAOQ4uxj3aP3pc7hhBe7FeQvcAuhq0HpHqKjudLYfEQT553actA@mail.gmail.com>
+
+--37b7154a0264a50220abeb59f5609eed54eb100af8a986de7394d6e29b44
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-On Mon, Nov 30, 2026 at 6:54=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org>=
- wrote:
+On Sun Dec 6, 2026 at 1:19 PM CET, Amir Goldstein wrote:
+> On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
+rote:
+>>
+>> In preparation for the addition of masks to the fileattr API, switch
+>> fileattr_set_prepare() checks from using FS_*_FL flags to FS_XFLAG_*
+>> xflags and refactor project ID value check to be cleaner.
+>>
+>> Signed-off-by: koraynilay <koray.fra@gmail.com>
+>> ---
+>>  fs/file_attr.c | 30 ++++++++++++++++++++----------
+>>  1 file changed, 20 insertions(+), 10 deletions(-)
+>>
+>> diff --git a/fs/file_attr.c b/fs/file_attr.c
+>> index 77e2f1bc22ad..c1a0272f1a83 100644
+>> --- a/fs/file_attr.c
+>> +++ b/fs/file_attr.c
+>> @@ -74,6 +74,14 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 f=
+lags)
+>>  }
+>>  EXPORT_SYMBOL(fileattr_fill_flags);
+>>
+>> +static u32 xflags_to_flags(u32 xflags)
+>> +{
+>> +       struct file_kattr tmp =3D {};
+>> +
+>> +       fileattr_fill_xflags(&tmp, xflags);
+>> +       return tmp.flags;
+>> +}
+>> +
+>>  /**
+>>   * vfs_fileattr_get - retrieve miscellaneous file attributes
+>>   * @dentry:    the object to retrieve from
+>> @@ -201,17 +209,20 @@ static int fileattr_set_prepare(struct inode *inod=
+e,
+>>                               const struct file_kattr *old_ma,
+>>                               struct file_kattr *fa)
+>>  {
+>> +       u32 changed =3D (fa->fsx_xflags ^ old_ma->fsx_xflags) & FSX_FSXA=
+TTR_MASK;
+>>         int err;
+>>
+>>         /*
+>>          * The IMMUTABLE and APPEND_ONLY flags can only be changed by
+>>          * the relevant capability.
+>>          */
+>> -       if ((fa->flags ^ old_ma->flags) & (FS_APPEND_FL | FS_IMMUTABLE_F=
+L) &&
+>> +       if (changed & (FS_XFLAG_APPEND | FS_XFLAG_IMMUTABLE) &&
+>>             !capable(CAP_LINUX_IMMUTABLE))
+>>                 return -EPERM;
+>>
+>> -       err =3D fscrypt_prepare_setflags(inode, old_ma->flags, fa->flags=
+);
+>> +       err =3D fscrypt_prepare_setflags(inode,
+>> +                                      xflags_to_flags(old_ma->fsx_xflag=
+s),
+>> +                                      xflags_to_flags(fa->fsx_xflags));
 >
-> On Thu, 26 Nov 2026 23:08:33 +0900
-> SeungJong Ha <engineer.jjhama@gmail.com> wrote:
->
-> >      /// Overrides the default MMD read function for reading a MMD regi=
-ster.
-> > -    fn read_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16) -> Resul=
-t<u16> {
-> > +    ///
-> > +    /// PHYLIB calls this with the MDIO bus lock held, so calling [`De=
-vice::read`] or
-> > +    /// [`Device::write`] here deadlocks.
->
-> As sashiko pointed out, genphy_suspend() also takes the MDIO bus lock.
-> Maybe say "methods that take the MDIO bus lock" instead of listing
-> them.
->
-> > +    fn read_mmd(_dev: &Device, _devnum: u8, _regnum: u16) -> Result<u1=
-6> {
-> >          build_error!(VTABLE_DEFAULT_ERROR)
-> >      }
-> >
-> >      /// Overrides the default MMD write function for writing a MMD reg=
-ister.
-> > -    fn write_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16, _val: u=
-16) -> Result {
-> > +    ///
-> > +    /// PHYLIB calls this with the MDIO bus lock held, so calling [`De=
-vice::read`] or
-> > +    /// [`Device::write`] here deadlocks.
->
-> Ditto.
+> Why is this needed?
+> fa->flags and old_ma->flags are kept in sync with fsx_xflags by the
+> VFS in all paths,
+Right,
+> including the masks conversions,
+> and fscrypt only cares about a newly set CASEFOLD flag.
+> I think this hunk can be dropped and xflags_to_flags() can be introduced
+> in the patch that first needs it.
 
-Agreed, I'll fix everything you advised in v5.
+but wouldn't it be better to keep it for consistency, since from now on
+set_prepare should only handle xflags, and not rely on the assumption
+that flags is kept up to date?
 
-Best Regards,
-SeungJong
+Though since right now it is kept up to date in all paths, we would just
+need to be careful in later patches and wait until fscrypt_prepare_setflags
+is switched to xflags (?).
+
+Thanks,
+koraynilay
+
+> With that changes you may add
+>
+> Reviewed-by: Amir Goldstein amir73il@gmail.com
+>
+> Thanks,
+> Amir.
+
+
+
+--37b7154a0264a50220abeb59f5609eed54eb100af8a986de7394d6e29b44
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxVqiwAKCRDmj22qf5IG
+XAkbAP9yy/wdxYJm8RL8AaSE3KCOqL4Ah+1xpSfp4UPHvrbPaQEAu+oPpP2rndCV
+e+7naB19G6eAWh4P8XMBa6I8hi6owwc=
+=N/UR
+-----END PGP SIGNATURE-----
+
+--37b7154a0264a50220abeb59f5609eed54eb100af8a986de7394d6e29b44--
