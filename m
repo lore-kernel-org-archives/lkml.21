@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525243;
-	b=Q0adUFtRfFunQsoOqa7JFj9UMNgMYw83+vtasMUbz/cVTkVLwDKpHby7SSXh+YpoYsSA
-	 2bVq7W7umnbJ6TcP95CT4TMJOI/d4Uh04OE4qq+xd03nD2BCwCVfdooRJP8ObMLqePJl2
-	 98egpsvaS5KbyxFYwYwrQH+C/Wjtux+luVYRny3zPOaUghVrrZp+Vut6k1sQWdcNWWNZ0
-	 pn3cJjMQbyY0nBNT2bzOLOnOVtpYuObZndb+VTeI5c6GJy6xBOjFb6PoA+ucGZ/Vl5Pmp
-	 GR3lzQext+nxLBPcVJAynbtfbmxYZYGDsOiWA/jd21d5a8xTtsyfOS67xp0QqwehJxg==
+	t=1796525300;
+	b=OWMmxIZRUS9rmqNnSGpwXPyHZYtq7qzKs6qj72/49UDAogyj/pZXls1se/eP9s8pg5de
+	 YXa96hm0W5eigTbMnTtTVvVakb530GRvZ145iAoZvToyNcSJWb6oOodcWqo53LBPb28oH
+	 5owf2NjFcakxqVP51G53FL5zi0IejBzHpTsf4AtxVKuyFKc4CDpkiKuZxeDE3lEUlG/TB
+	 O6H18tH6L7PLpDdrjQC9g0yayaqPO40H2XlY2qgICNFcqsg28OJat0nPAaixjn0lpiRYv
+	 WQ5yJV0mhltyFq1LtVzNWcchwMO/iMzaH5uvHDlHdigMxSREz7h0W7UMPzkOfoGHLIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525243;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Djd21xHk80RCqkYK5Cdt/64l/LUckHdztPfZtb0+IiM=;
-	b=IgjUrkv4wV1GL8TFppKMb7yJBJk4Tc3nYY0DpbytYfUyxSQs9/BRrNJZzU8ZyRkQmdYw
-	 OWzdoRtmriTeHJjFFlWvY4Zva3OwQeKz4TZCRdgBkHYzc5YHTb8ARmrSycfH6sN6YgRN7
-	 qmMNREgz2ICYiBjOqiZhNtd0NT+i6ri6cpRFeyxWDcgqz6qtSoqc1CB8mMhUDYbE1oE8s
-	 Y8A7vONYOAXGsboKfrZvjVKkBBfRkrks0Em0MsHnLu+/zACrg0VNASJ1s3zsPh+O7eg2/
-	 HJdEI3xHGmNMtg05xrWp+2AKXnl9mGxwO8a81bEUQOQjyFQFWr1rvtyVBfoJDTlA0Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525300;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Vww/jrMWn39jL9A428Rz5gMDRZQy5P2qfRBx8BMtHVQ=;
+	b=sp8HqwOgy8bj1M0HUKRalACp6FneFTiYXBlyRVX5Lst/0FA8eSeI2mnvYX7YXI0rDsyi
+	 BSP2lOoPQd9DGm3wHUQdG/gROuzps3WRHtBEhw3HYuVyEE0z2bf9BcMuvZqbLmb8pZfTs
+	 0z0aSSzaHno+t+7t3hgCmxDDyJx7PKRLRdm9M2GIvXadJrmO9Z9c3KKMwjEZM7der8pE5
+	 cvzphX3MiS/lGgvACYLJgCmwFOS/0Cs8Dk5Yc5sUoyTwc+zr6fQEkUE4eBIpwUFiUeg3i
+	 3bXhjtZ/EbBH1CoHh+qHNOOwqk+RdFejj6A1d/+WaYEf+TCTRJ5HN3Ch0siR8iPqgUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGigSDx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Bbu9+m48;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCB0606A31F;
-	Sun,  6 Dec 2026 02:47:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C367D606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:48:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C367D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGigSDx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B6F51F0092B;
-	Sun,  6 Dec 2026 02:47:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796525243;
-	bh=Djd21xHk80RCqkYK5Cdt/64l/LUckHdztPfZtb0+IiM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=faGigSDxoIBGDVncurBJuskioJP8BcYaWpe826I7Ze05Y6yxT1ELpxbY8Sc8kdRad
-	 HGZVS54LruMjOtUiKdfbvfAnze/C2sixQ9VW0H3xiIds/aMATihwz28w7fWvC1K80b
-	 4KbPTAB9UBlXlobdPl2F0TKfVeWYOH3otGd+ymdIPxwsobC9YDUP0kPSCZpTanholr
-	 3R967pSgq/5p+COoO4YzwSlmtMXdQu1svQKwFEidodaAoqWf26NQnjmT1b1AoKh4/0
-	 Pz7eCaWfiCa7s9JVMQJ8JFdsq/lQnqL21NAs7YNKTFrnVUD6XWsm0U7FqIYfKr+7to
-	 SsHa1Kz8O0Adg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] x86/unwind: Recover the fgraph return address behind a rethook
-Date: Sun, 06 Dec 2026 11:47:18 +0900
-Message-ID: <undine-1796525238419885421-a96019482c7c172f@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261202001852.71375-1-evanfengff@gmail.com>
-References: <20261202001852.71375-1-evanfengff@gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Bbu9+m48
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Vw
+	w/jrMWn39jL9A428Rz5gMDRZQy5P2qfRBx8BMtHVQ=; b=Bbu9+m48LkAi5njhBH
+	GkEykn732hR5DZtWMCwKzkFbPOhBrBlJllzxQgZV9wdyaT6OaxXkIpTT1j2AGb6B
+	2laTlMzWfJNq18GUViygBASvGKdUc6sV5vLa3NP51UK2Thq2kXS647BzzWMNOPxr
+	5PMADntzJmWH5TWLZU4Kdasxw=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3n9XfzBRrwhy7MQ--.33725S2;
+	Sun, 06 Dec 2026 10:47:59 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] lib/test_hmm: hold devmem_lock in dmirror_fops_release()
+Date: Sun,  6 Dec 2026 10:47:57 +0800
+Message-ID: <20261206024757.25256-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261205155023.075eafd003c2d06fee0d88c3@linux-foundation.org>
+References: <20261205155023.075eafd003c2d06fee0d88c3@linux-foundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,86 +64,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n9XfzBRrwhy7MQ--.33725S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU4YhFUUUUU
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7R9KmmsUzN-jVwAA36
 
-On Tue,  1 Dec 2026 16:18:52 -0800, Yifan Feng <evanfengff@gmail.com> wrote:
-> unwind_recover_ret_addr() asks ftrace_graph_ret_addr() and then
-> unwind_recover_rethook() for the original return address. That works
-> when the function graph tracer hooks the return of a function after a
-> kretprobe did: the stack has return_to_handler(), the shadow stack of
-> fgraph has arch_rethook_trampoline() and the rethook node has the
-> original address.
-> 
-> When the kretprobe hooks the return last, the stack has
-> arch_rethook_trampoline() and the rethook node has return_to_handler().
-> Nothing translates that address, so the stack trace ends there:
-> 
->   => rw_verify_area
->   => vfs_read
->   => return_to_handler
-> 
-> This happens when the kretprobe is registered before the function_graph
-> tracer or an fprobe exit handler is enabled for the same function. It
-> also happens in the other order when the function is reached by a tail
-> call from a traced function, like ksys_read(): the rethook node then
-> has the return_to_handler() of the caller.
-> 
-> Translate the address found in the rethook node with
-> ftrace_graph_ret_addr(), and repeat, at most 10 times, while that
-> gives the rethook trampoline again. Do it in unwind_recover_rethook(),
-> so that the unwinding from pt_regs gets it, too.
-> 
-> Fixes: 19138af1bd88 ("x86/unwind: Recover kretprobe trampoline entry")
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-
-This looks good to me.
-
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-
-Thanks, 
-
-> ---
-> v2: the loop stops after 10 rounds, as asked by Steven Rostedt.
-> v1: https://lore.kernel.org/r/20261125210905.33319-1-evanfengff@gmail.com
-> 
-> QEMU: function_graph, fprobe exit and kretprobes on vfs_read()/ksys_read() in 6 orders, stacktrace trigger in rw_verify_area(): complete in 0 of 6 before, 6 of 6 after. kprobes kunit and ftrace selftests (kprobe, dynevent, ftrace) give the same results.
-> Found and written with the help of an AI coding assistant.
-> 
->  arch/x86/include/asm/unwind.h | 12 ++++++++++--
->  1 file changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/x86/include/asm/unwind.h b/arch/x86/include/asm/unwind.h
-> index 7cede4dc21f0..b12e1556085c 100644
-> --- a/arch/x86/include/asm/unwind.h
-> +++ b/arch/x86/include/asm/unwind.h
-> @@ -108,9 +108,17 @@ unsigned long unwind_recover_rethook(struct unwind_state *state,
->  				     unsigned long addr, unsigned long *addr_p)
->  {
->  #ifdef CONFIG_RETHOOK
-> -	if (is_rethook_trampoline(addr))
-> -		return rethook_find_ret_addr(state->task, (unsigned long)addr_p,
-> +	/*
-> +	 * The rethook and the hook of ftrace_graph can sit on top of each
-> +	 * other in any order, and more than once after a tail call. Stop
-> +	 * after 10 rounds in case a lookup keeps giving the trampoline.
-> +	 */
-> +	for (int i = 0; i < 10 && is_rethook_trampoline(addr); i++) {
-> +		addr = rethook_find_ret_addr(state->task, (unsigned long)addr_p,
->  					     &state->kr_cur);
-> +		addr = ftrace_graph_ret_addr(state->task, &state->graph_idx,
-> +					     addr, addr_p);
-> +	}
->  #endif
->  	return addr;
->  }
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-> -- 
-> 2.39.3 (Apple Git-146)
-> 
-> 
+On Sat, 5 Dec 2026 14:34:01 -0800, Andrew Morton wrote:
+> > Compile-tested on x86_64.
 >
+> That's a bit concerning.  Please find a way to runtime test things.
+> Your LLM might already be able to do this in its own sandbox.
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fair point, thanks for taking the time to A/B test it and for the
+follow-up fix.  I will make sure to run runtime tests in QEMU for
+self-contained modules like test_hmm going forward.
+
+Best regards,
+Ziheng
+
