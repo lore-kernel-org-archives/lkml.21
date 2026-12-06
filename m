@@ -1,76 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598644;
-	b=HNyaKqf2Bggzf79CR5+kyNQn61J8NDwIw1ODpmBDe6x7lVp0nW82cPDFblQJBzOMatG7
-	 nZAYP9qZ3SztnTDSypb3vqxsN+aUe/I2lUpp5NkNrjdopVQk+2kbQyVo5RuA1kmHAs1yZ
-	 2SiVNMZISjuUZpeKqh6C79XgvCKhjjYANhjvS+i75bfBdrfowXG5JZSjrLv0K1tsD7tOy
-	 61s0KL3GVp/vKwB2saVabo6QdDgFRAxEtbEpcQ8+e+E0AUAPTCxTlDiTFms+L7H0zCJQV
-	 UgzmZAplklwFYrCpcghsW2ATJXyjU9XbJt3VStI9r3KenTlY+QFaEz/oJw5PwSM7BXg==
+	t=1796598648;
+	b=QkbVlqv8T8NXoC3bVGZn0g5YjdRnF2zNBJLvf1DAv5Az/YS2UkMENNsJwZ7W1Jizd8pW
+	 Eud3bJoxS2cqQ6+mqm85YG6XK/4RmDMmo8q+QamMT3FjgRofxyrdeBgi3zAeA7OyjEfA9
+	 BBS0p/utgL++vdCuNzwdv5F7Vnm3acozn+L/hg6hPA15RfxwLwMnwgyKedJ2tCCSLVzIx
+	 4IIxySdwRr58ilL+dn1F0CltXyzrFgEmS+Ez5mNY00SOnkCR8BZhCuuJhQfDWdpG5ne/o
+	 4jmwvDhs+nhegEcv4OZWrZ9bQ/u2aAFtKkmNBYoJ7a++9QAKtUC4SoY+v+7pwo9f6iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598644;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=exSOu/OGoIxG6TwgpQE7t8/gMyH73t135tc+DSQwSbI=;
-	b=hU4vkYGIrB5MCDcTUomLZZ+Cj5BN+o1YCrATe00AioGRHFyLUFAkwlObuFmQrK2rt4IK
-	 FS/97hbB0V8fIKMETVlhgvjOQy9L7vEs44ld7VOJ3oMDJ0xO2x33kP7u5HMTf2wN8iwK8
-	 pkNgqYECWPnGYWx1hV1qDonJtT4cnv9T9ME/ts7FQ7q/JEm+O1tebqsDpKibNcSAJCV85
-	 MK18VzaO9SyxaZrOvKbe6QI6sfVHT6S8JfdyCIGtuedaX/t9bjS5UUZGPu/Se+iO7VglQ
-	 yeV4uyahpWtwnHzmFHoipHdKgbGA1218aAfBUTN5xLYDRmQmwQ0xJsIbKMBval/1m0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598648;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Uu8JyE5giv53ryggavKoOEoCeyKSfPg5JVtlU1ByuqM=;
+	b=qRpBsGghUBRdq7tpxXQCzdaoaFbrxjlF49E+7SsDIAPATkeerLGgXgkoFZvWTFY38fXk
+	 hE1AW2/M0r1mTTIiq5WxWMYpauyh9MDpfkSgD3ziwV023hgAWmVQniAJNONf7zyvN1ij8
+	 dJcm7B/F+jlMkb4hLG7ofVOnJCUGIlNkqT1akhrPLa7ItUlU1qqGws+lBKVPu4QWgL9q8
+	 HiIU+kXVFYIHQ23e9LdjMv4bWa98+8yc5PwA5mKuxtB7r5j3iniBMuUSpvo78QL10pi6B
+	 NcIihL9jp6PK0b6K6DrVd8bjx44R8a+fE26a2suHtatZUthfLlHhz5XBswXyr6/bl4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BNbfifNr;
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVJwrkf3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7106606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:10:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7106606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060A3606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:10:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BNbfifNr
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bbe8f1fe67so18924115e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:10:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796598642; x=1797203442; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=exSOu/OGoIxG6TwgpQE7t8/gMyH73t135tc+DSQwSbI=;
-        b=BNbfifNrG21BYXWkIkxQnYwF1T9R/ief4xo7yUSV/Mb1nDnVEFDhdi1UnGFCezL0RQ
-         t5b7ci1wFOiSCOBycrxiUmqpUgS/T/uYA9NeITDIeB7mkITBE+IXtGLE1lBEu5ELq1ov
-         2WNhK7i5wYhox6NPUjUSc11WC5azjWPyWytTdA2a2KlbTkkhzuuUAyWBO8tsfWflb306
-         ILktc9kg9GVvEYs21uanwF0bwh0XhMUbj12CG3npYooJWZhEMzFxOVHkzlWeOIwqyKXb
-         8FawiCci+7yxEKlEHW5/xkc6n/Ongibt9Q3+oNIKIbUEEENcUb0kfdna5SwsCy4qqxfM
-         2xsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598642; x=1797203442;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=exSOu/OGoIxG6TwgpQE7t8/gMyH73t135tc+DSQwSbI=;
-        b=tAbQxFd6YMLuSGYWW2KQOO+8NzFQNO4Lak3LO81VKw6biGr1CbZiYTNulJYh9cqP1t
-         RApSPJ+7BQhQ6lunGgzrLri8ZnhRk7BMNUdKmA+oW9IZ/kCdjw2oEhHpn3Vc63tgTDQG
-         UMr1ec2aukg2GKVr77S+4Lt2IBRPGCSApeHH+VEC6XSvbvld5z/vZbBBdtkKV11/EW5U
-         8ElT6fXqX47LlC27Qq/Xg/aaYMicXMUIEFz2UY1qzT0T7wjUcCzHfWtfD4AJc3XMIXQV
-         kxrX2kc+/Dl46zK0m2Pz3TrCF9adJ2BGENKdXhUhwiWMaX97+GWG226ZZPyaU4Zvj7cP
-         4ygw==
-X-Forwarded-Encrypted: i=1; AL+hErF2LS7AlgpewG8E1+WLwCqa22x+Q21mWBTELbtKjQ0ltNPgRr8Mi070gFwcXR/Kec8U7ReId/svmCvDNSA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8LJ6JDKLT09jl21hI+cY5G0BIR79JSjrDtHGvPcZjLI4SeJASo
-	M3vxYct4eqCG8j6X9Eui/rWZoyFfUUezlIzhhvZsbGGDHfooF6WMQ/5dGV965wXYf/jArejus3W
-	3OWWjavEXVLrgYvOXkg==
-X-Received: from wmmi24.prod.google.com ([2002:a05:600c:4018:b0:4a1:f37f:7f0b])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:1f92:b0:4a2:c2b:a91b with SMTP id 5b1f17b1804b1-4bbeb850f9cmr182105955e9.10.1796598642131;
- Sun, 06 Dec 2026 15:10:42 -0800 (PST)
-Date: Sun, 06 Dec 2026 23:10:41 +0000
-In-Reply-To: <CAPTztWao+-mqpXtYBav=OO+6xf3-E7SgNpGar9bxeAsw2_Yo8Q@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVJwrkf3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4311D1F00A07;
+	Sun,  6 Dec 2026 23:10:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796598647;
+	bh=Uu8JyE5giv53ryggavKoOEoCeyKSfPg5JVtlU1ByuqM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bVJwrkf3yG/b8SAL8CbiGT/8JydLeyDEjxozi8XRbCj4YWK6WRRZ8UdauaVVhuN04
+	 ZR+mZ7IXy7HOyC1SfJwi3vbgrHaQx9oyUMpv8WRhp/cHLf+F2Xsnc6EW7i1aiTQ3pc
+	 l8J8DMcpnXI6zb33UnclEwhCt/rJj4KCS2W/IYQU=
+Date: Mon, 7 Dec 2026 08:10:42 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Danilo Krummrich <dakr@kernel.org>, amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] drm/amdgpu: Wait for xcp sysfs kobject release on
+ fini
+Message-ID: <2026120735-outskirts-caloric-4743@gregkh>
+References: <20261206172242.3911853-1-irogers@google.com>
+ <20261206172242.3911853-2-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,60 +57,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <9huzfqwent4i.fsf@tarunix.c.googlers.com> <CAPTztWao+-mqpXtYBav=OO+6xf3-E7SgNpGar9bxeAsw2_Yo8Q@mail.gmail.com>
-Message-ID: <9huzy0a29f9q.fsf@tarunix.c.googlers.com>
-Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
- non-CMA -> CMA migration)
-From: tarunsahu@google.com
-To: Frank van der Linden <fvdl@google.com>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com, 
-	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org, 
-	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>, 
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Kairui Song <kasong@tencent.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206172242.3911853-2-irogers@google.com>
 
-Frank van der Linden <fvdl@google.com> writes:
+On Sun, Dec 06, 2026 at 09:22:41AM -0800, Ian Rogers wrote:
+> struct amdgpu_xcp_res_details (embedded in struct amdgpu_xcp_cfg) and
+> struct amdgpu_xcp (embedded in adev->xcp_mgr) each embed a struct
+> kobject whose kobj_types lacked .release callbacks. On teardown or
+> kobject_init_and_add() error unwind, the enclosing structures can be
+> freed before final kobject cleanup completes (for example under
+> CONFIG_DEBUG_KOBJECT_RELEASE=y).
+> 
+> In addition, amdgpu_xcp_sysfs_entries_init() adds xcp->kobj for every
+> slot with xcp->ddev set (regardless of xcp->valid, which dynamically
+> controls attribute visibility via amdgpu_xcp_attrs_is_visible()), while
+> amdgpu_xcp_sysfs_entries_fini() previously skipped !xcp->valid slots and
+> amdgpu_xcp_sysfs_entries_init()'s error path did not unwind earlier
+> slots.
+> 
+> Add completion-based release callbacks to xcp_cfg_res_sysfs_ktype and
+> xcp_sysfs_ktype, remove/put/wait on teardown and error unwind, and key
+> amdgpu_xcp_sysfs_entries_fini() / amdgpu_xcp_sysfs_entries_update() off
+> xcp->kobj.state_in_sysfs.
 
-> On Thu, Dec 3, 2026 at 9:58=E2=80=AFAM <tarunsahu@google.com> wrote:
->>
->>
->> Hi all,
->>
->> I would like to start a discussion on whether migration of movable
->> memory to CMA area support is useful for others or not.
->> Under high memory pressure, unmovable kernel allocations can trigger
->> OOMs even though the CMA area has plenty of free memory. A C
->> reproducer and a QEMU runner script are included at the bottom (Credit
->> goes to AI).
+Ick, can you rewrite all of this in your own words?  It's a lot of
+function names that are pointless in a changelog, right?
 
-...Skipped
+Just describe why you are doing this.  And of course, please test as
+again, using a completion for a kobject is usually not a good idea...
 
->>
->
-> This is a known issue - I sent an RFC patch last year that aims to fix
-> this: https://lkml.org/lkml/2025/9/15/1735
->
-Thanks for sharing, I will go through this and respond in sometime.
+thanks,
 
-> My version was aimed to a specific scenario. Rik played around with it
-> a bit, making it more generic, but I think things died down a bit
-> after that. Or Rik decided to go a different route, my memory isn't
-> quite clear. Maybe Rik can chime in here.
->
-> If there's still interest in doing this, happy to help out.
->
-Sure, I will come back. Thanks again for sharing.
-~Tarun
-
-> - Frank
+greg k-h
