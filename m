@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796522179;
-	b=n2o8JK74MxtJYyYh8ScPf/lGoGTPWRGlv+1q28tT7ZVuYTTIlWYDcghg/FLwG0uP9e+O
-	 zCPMRfbNk8An9SCJ1ky/PZu45ZYWNNVXFoL5QDUvT0G329x8uydWK5Y3WLB07KBCCFOtG
-	 WiGZnC6rLid6YlCTE8mLHIz2Eccf9kIcPQYNw8XGFjzCHcyL3xQbPOn2NHvr6qrUgNQuX
-	 mHhqCqewnIm18veMK9FvkXaTbw1cL+1gX26zHe/EI9+KZyO22Yk9nKL3OHQeOm7A/BazK
-	 OPiW57OVO8WOzLnK5t3YPQE4iM0Fv4xq1CmGFiwZxcTK/P2PLUd9lGVXI7uFikvyYrw==
+	t=1796522209;
+	b=RfPf5zTJTqOCBx2MNeEMT+Hwj/ILkQ6XAtjQKGN+F0STAm8kq38bWfqkA26iDtmN13kY
+	 cjucEMzFKR6eUF9D6gIcbh3TdTa2Nl0Ja/SXKcrfn1qISGM+rvPTIwoeJ5yZGok6kUI3m
+	 dFDHcWt9uoawb+cbwbw1khAaKb7bAiPh188vpw8QNcqAoaSl91eQ22Onf23hPAvZd1Apr
+	 4mgGPv2YstPzj5Vet+ZRzG9zl0QUO0ihvdfVR5jgXFlZpimenRZis5E+nLSlGcgAXCs4v
+	 WCGmtbjbMs0gr1325BeqA79bUobW/GCBNxmvbuSuytSYGBpEWlKUaryIkZdcMw8TCRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796522179;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=GtrsqTUzOMl7yVKDdbXOWZKLg8dFS3SscBncxMgI+Xk=;
-	b=Fp9eFcuyRo3iF5H+EvUaXkZTy5dKpJda7uW+yMbt8N+HvElz+6Cv1lwHhloc8YBijMW9
-	 e/2WYHE4Plg/tdXDBl8cL4PaCHq33OgK61ZufCU8EaTHT9aV+b3Gggw63hG2iH8MtdS1v
-	 XUHXSpVWbSa5S8dwnhuVrmQkPXDk2a71ZA4omlSuwiT+LkpiutEoXVVahWo3HURac80bZ
-	 LDNajJPMTsPOfakdPGCJZd+ieBT17DwMxF/vIH5rHDpQ2nLdGTdV42sKny326drk+LfmL
-	 CE/xY180lwoCinIHH49CwR7dnktCtzE+iEl0JwUNWQbS6PIznNBauUN+VtHpDKvMFjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796522209;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=eFIjkssjDxRHuglh6ESlzJPOOS9Nqfzgiig+tql329Q=;
+	b=x/GBETjrVcpXy0hHI0glctPKPm7+iNCDr4uAsUyWg9S79AbPGoAA4mkxR1LDLtnCOUOZ
+	 giPMw5ub6Gr+T+5aNyyZv3V+abqBbXcpDHj+YM50DoXAFgt3panHSpv7y4H3AV+Ivsoe7
+	 X60c8e7M5AixU8Ba0BEQMhkZkk+nmsW16uNfVO10LgHwuHNPHzS0WPRalkkD2jEynjx/a
+	 Ej64eKgwLMKlYfh1annyvNAElinV0IImRdgGB432AjrDX5fb4soWFnb5k1IanV3OCuQiM
+	 yViOr+woFMEbgpx4/rhfkNae47Dn/qUZEOV6gZP0uZbEO7wfdjqhMZnkA2kPIsTAa1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=enuNxj7v;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GnU9j7+f;
+	arc=none smtp.remote-ip=162.62.57.137
+Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54021606A321;
-	Sun,  6 Dec 2026 01:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54021606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D68606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 01:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99D68606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=enuNxj7v
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fdb54d32;
-	Sun, 6 Dec 2026 09:56:15 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: corentin.chary@gmail.com,
-	luke@ljones.dev,
-	denis.benato@linux.dev
-Cc: ilpo.jarvinen@linux.intel.com,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] platform/asus: asus-wmi: Fix rfkill hotplug workqueue lifetime
-Date: Sun,  6 Dec 2026 09:56:13 +0800
-Message-Id: <20261206015613.3417733-3-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261206015613.3417733-1-202300460064@mail.sdu.edu.cn>
-References: <20261206015613.3417733-1-202300460064@mail.sdu.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GnU9j7+f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796522197; bh=eFIjkssjDxRHuglh6ESlzJPOOS9Nqfzgiig+tql329Q=;
+	h=From:To:Cc:Subject:Date;
+	b=GnU9j7+fyS0sQz9hKzzz38ktpDgxrMeBsq/C4flE4YTDhGu+dAo6hMznFKz8xnYSs
+	 bq0KizlMteKIiBlkl9W7Bf0vBanAGUwAj/v+x1abbjKdBqtkbGNDYyQGBuQrbbQ3dV
+	 j1zW4pE8LYJgUmAL/pEc39QI0Nd8x6cxC5vL3NR0=
+Received: from MYJGMC.localdomain ([180.173.165.54])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id E22A3070; Sun, 06 Dec 2026 09:56:34 +0800
+X-QQ-mid: xmsmtpt1796522194tnphuf6e9
+Message-ID: <tencent_1C2EB0529BA7F35EC3D29801F15479667909@qq.com>
+X-QQ-XMAILINFO: N7qqMxIPUfzld53p9wUsTgwi7c1JcIhlhXg1przn2jQjn6j/0GoEByIkDiIrSR
+	 FcqmFdyJ+u4PLrbF/mAN+rVSb8GzKV1ctWHmBY9RBs4PqeAfA3o4oO+e3053MaSo8JPxw6cGb+uB
+	 r0v7GHxRF3KCcnFvumX36XfoT8lR5IMsfoQOMeE/mEXEDIcUzfkzU1LdcFmKfcBOJNW6x4JMiwMU
+	 Sr8gErB2o8P/g4OvjVpzv4Y9IfAjOQdphSTO9cnE9NbCC+zn6gZRNJMzqFceUkkF3ps5idqlT4wZ
+	 tzwoHLlb+OC/KR2eencJmWs0aE8tznfaZmr6dAWU7DFpyssofLWJR82EltX/FNf1QYOnfMpappQX
+	 tXQli6SIc1QN+HFizSeos7VXmci6y/9sKGf6M1rynYDAxpS4m7atMUPDXn8RraEOfaHfErThUx23
+	 rv0uU1bSdXVJa8y6kgsH4G/F94wVSx7/86k9ztZL3JynkMghZLMkfvXp7Zgz6qGBClB5a5hqH3/C
+	 TtebXClDEDQQ1ZTKPLPVl5xi/vw+09OGOpxFCzwxMK6wmTd0ZHTwf6mDmG7gyspd66HhJyBlvcWs
+	 CxLeEuYGojL0Z+z6XC5kutexmldMeYmIUyjtQImSbCWn/EPo8SQ8rwV+l1PvrONXm2w1be4nLZ86
+	 uGMIVkekdhRSYUzFTLaX8Xw1LsSCiuy0EFnJYe4ku7ZquGL9Qi/36nA1y7ivN9bTecRWRF8JZxNk
+	 bRtDaUISLvKpzcA/QrFLXNUGhCnBEiMc580LycZUp1v5FvIoV4o28ENq3HJjkfz2vAmTRJ0PZGqW
+	 Sx+C+jHoq13uyufub0Xdz2lP7RCjmNNaRJVAG3hXoGcU41Egly6HAWT4pKgUanOVS6SHyyneljiP
+	 /7kF2BQWMKR3lMD8ypgISgaTUBC9S9TOgSDVq4ihsrkVl7tEChFGevMe8rLNiKfjI85JsqiAvU70
+	 qIB/q0G6tE6q56N3qqxFIBUFyz5MSIK9WMIoE87Hp371L9onVlWNu6/iRJ12ak0ytLZMUqWMEPXd
+	 7liXUM7Uex9MfWzDDTKkA/vlKK4gNKbtwb/3ZwLROm4HCp5K1Uqwb1jpH9CIQ=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Pengji Li <wjjsn@qq.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	linux-mtd@lists.infradead.org
+Cc: Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Daniel Palmer <daniel@0x0f.com>,
+	linux-kernel@vger.kernel.org,
+	Pengji Li <wjjsn@qq.com>
+Subject: [PATCH] mtd: spinand: foresee: Add support for FS35ND01G-S1Y2
+Date: Sun,  6 Dec 2026 09:56:02 +0800
+X-OQ-MSGID: <20261206015602.214409-1-wjjsn@qq.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,134 +81,86 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24910ec0703a2kunmf67466b699375
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGUtDVhpLThlKGENNGU9DTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=enuNxj7vCK3e4foePjbvy5oO92s/rOGOX8Q4VeIR54M5sqSvSUuz0DXjlIAx4X0i5PB3A4L9yYWUQ19gbHoK+KOAtUcCzxtWnRhx2Z+7yVj2dogjj48iO3+UW4KM+LlKoE7AWq+RuI+FKJou8uwP6n5lr93juwhHYbMgHnvn+7M=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=GtrsqTUzOMl7yVKDdbXOWZKLg8dFS3SscBncxMgI+Xk=;
-	h=date:mime-version:subject:message-id:from;
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Add the CD EA 11 device using the geometry and cache read operations
+from Daniel Palmer's earlier submission. Reuse the existing FORESEE
+program-load and cache-update variants for single and quad writes.
 
-If PCI hotplug slot registration fails, asus_setup_pci_hotplug()
-destroys the workqueue while its pointer is still published. The caller
-then registers ACPI notifiers that can use it, and error cleanup can
-destroy it again.
+The device requires four bits of ECC per 512 bytes. Reuse the default
+SPI-NAND ECC status handling and OOB layout. Status 00 does not
+distinguish a clean read from up to three corrected bits in an ECC
+step; status 01 reports four corrected bits.
 
-Publish the queue only when setup succeeds or another driver owns
-the PCI slot. In the latter case, retain ACPI notifications to refresh
-the WLAN rfkill state without managing the PCI slot. Skip notifier
-registration on other setup errors.
+The device allows one PROGRAM EXECUTE per page and requires programming
+pages in increasing order within an eraseblock. The driver uses the
+existing SPI-NAND write path without tracking the history of each page.
 
-On teardown, remove the ACPI notify handlers and drain the workqueue
-before releasing the WLAN rfkill device and the PCI slot.
-
-Fixes: 279f8f95493c ("eeepc-wmi: serialize access to wmi method")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Link: https://lore.kernel.org/linux-mtd/20210811084924.52293-1-daniel@0x0f.com/
+Signed-off-by: Pengji Li <wjjsn@qq.com>
 ---
- drivers/platform/asus/asus-wmi.c | 47 ++++++++++++++++----------------
- 1 file changed, 24 insertions(+), 23 deletions(-)
+Testing:
 
-diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-index 552080ff5..b509a91fc 100644
---- a/drivers/platform/asus/asus-wmi.c
-+++ b/drivers/platform/asus/asus-wmi.c
-@@ -2459,18 +2459,18 @@ static void asus_hotplug_work(struct work_struct *work)
- 
- static int asus_setup_pci_hotplug(struct asus_wmi *asus)
- {
--	int ret = -ENOMEM;
- 	struct pci_bus *bus = pci_find_bus(0, 1);
-+	struct workqueue_struct *workqueue;
-+	int ret;
- 
- 	if (!bus) {
- 		pr_err("Unable to find wifi PCI bus\n");
- 		return -ENODEV;
- 	}
- 
--	asus->hotplug_workqueue =
--	    create_singlethread_workqueue("hotplug_workqueue");
--	if (!asus->hotplug_workqueue)
--		goto error_workqueue;
-+	workqueue = create_singlethread_workqueue("hotplug_workqueue");
-+	if (!workqueue)
-+		return -ENOMEM;
- 
- 	INIT_WORK(&asus->hotplug_work, asus_hotplug_work);
- 
-@@ -2479,16 +2479,19 @@ static int asus_setup_pci_hotplug(struct asus_wmi *asus)
- 	ret = pci_hp_register(&asus->hotplug_slot, bus, 0, "asus-wifi");
- 	if (ret) {
- 		pr_err("Unable to register hotplug slot - %d\n", ret);
--		goto error_register;
-+		asus->hotplug_slot.ops = NULL;
-+		/*
-+		 * If another driver owns PCI hotplug, the notifier can
-+		 * still update the WLAN rfkill state.
-+		 */
-+		if (ret != -EBUSY) {
-+			destroy_workqueue(workqueue);
-+			return ret;
-+		}
- 	}
- 
-+	asus->hotplug_workqueue = workqueue;
- 	return 0;
--
--error_register:
--	asus->hotplug_slot.ops = NULL;
--	destroy_workqueue(asus->hotplug_workqueue);
--error_workqueue:
--	return ret;
+The 2021 review observed successful ECC reads with incorrect data.
+nandbiterrs injects errors by programming the same page again, beyond
+the device's one-program-per-page limit. nandflipbits erases the block
+and restores only visible data and OOB, so it cannot preserve the
+original hidden ECC. These tests do not establish the device's on-die
+ECC behavior at four bitflips under the specified programming limits.
+
+On a TCL T20 Pro running a Linux 6.18.64 OpenWrt RAM image, four raw
+reads of a once-programmed page after read disturb each showed two
+bitflips in the same 512-byte ECC step. In all four paired reads with
+on-die ECC enabled, the entire 2048-byte page matched the original.
+This used the existing SPI-NAND read path. Separate 6.18.64 RAM images
+verified single and quad program loads and data readback on this board.
+
+The available setup cannot manually inject four or more errors into
+the same ECC step while preserving the original hidden ECC and
+respecting the device's programming limits. Three-bit correction,
+four-bit correction and uncorrectable reads above four bits remain
+unverified on hardware.
+
+This mtd/next version was build-tested with W=1 on MIPS; the board
+results above are from Linux 6.18.64.
+
+OpenCode assisted with the implementation and T20 Pro tests.
+
+ drivers/mtd/nand/spi/foresee.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/drivers/mtd/nand/spi/foresee.c b/drivers/mtd/nand/spi/foresee.c
+index 5ff183160..f323f5c98 100644
+--- a/drivers/mtd/nand/spi/foresee.c
++++ b/drivers/mtd/nand/spi/foresee.c
+@@ -94,6 +94,13 @@ static int f35sqb002g_ecc_get_status(struct spinand_device *spinand, u8 status)
+ 	return -EINVAL;
  }
  
- /*
-@@ -2571,9 +2574,13 @@ static void asus_wmi_rfkill_exit(struct asus_wmi *asus)
- 	if (asus->driver->wlan_ctrl_by_user && ashs_present())
- 		return;
++static SPINAND_OP_VARIANTS(fs35nd01g_read_cache_variants,
++		SPINAND_PAGE_READ_FROM_CACHE_1S_4S_4S_OP(0, 2, NULL, 0, 0),
++		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_4S_OP(0, 1, NULL, 0, 0),
++		SPINAND_PAGE_READ_FROM_CACHE_1S_2S_2S_OP(0, 1, NULL, 0, 0),
++		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_2S_OP(0, 1, NULL, 0, 0),
++		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_1S_OP(0, 1, NULL, 0, 0));
++
+ static const struct spinand_info foresee_spinand_table[] = {
+ 	SPINAND_INFO("F35SQA002G",
+ 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x72, 0x72),
+@@ -125,6 +132,14 @@ static const struct spinand_info foresee_spinand_table[] = {
+ 		     SPINAND_HAS_QE_BIT,
+ 		     SPINAND_ECCINFO(&f35sqa002g_ooblayout,
+ 				     f35sqb002g_ecc_get_status)),
++	SPINAND_INFO("FS35ND01G-S1Y2",
++		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0xea, 0x11),
++		     NAND_MEMORG(1, 2048, 64, 64, 1024, 20, 1, 1, 1),
++		     NAND_ECCREQ(4, 512),
++		     SPINAND_INFO_OP_VARIANTS(&fs35nd01g_read_cache_variants,
++					      &write_cache_variants,
++					      &update_cache_variants),
++		     SPINAND_HAS_QE_BIT, SPINAND_ECCINFO(NULL, NULL)),
+ };
  
--	asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P5");
--	asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P6");
--	asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P7");
-+	if (asus->hotplug_workqueue) {
-+		asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P5");
-+		asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P6");
-+		asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P7");
-+		destroy_workqueue(asus->hotplug_workqueue);
-+		asus->hotplug_workqueue = NULL;
-+	}
- 	if (asus->wlan.rfkill) {
- 		rfkill_unregister(asus->wlan.rfkill);
- 		rfkill_destroy(asus->wlan.rfkill);
-@@ -2586,8 +2593,6 @@ static void asus_wmi_rfkill_exit(struct asus_wmi *asus)
- 	asus_rfkill_hotplug(asus);
- 	if (asus->hotplug_slot.ops)
- 		pci_hp_deregister(&asus->hotplug_slot);
--	if (asus->hotplug_workqueue)
--		destroy_workqueue(asus->hotplug_workqueue);
- 
- 	if (asus->bluetooth.rfkill) {
- 		rfkill_unregister(asus->bluetooth.rfkill);
-@@ -2663,12 +2668,8 @@ static int asus_wmi_rfkill_init(struct asus_wmi *asus)
- 		goto exit;
- 
- 	result = asus_setup_pci_hotplug(asus);
--	/*
--	 * If we get -EBUSY then something else is handling the PCI hotplug -
--	 * don't fail in this case
--	 */
--	if (result == -EBUSY)
--		result = 0;
-+	if (result)
-+		goto exit;
- 
- 	asus_register_rfkill_notifier(asus, "\\_SB.PCI0.P0P5");
- 	asus_register_rfkill_notifier(asus, "\\_SB.PCI0.P0P6");
--- 
-2.53.0
+ static const struct spinand_manufacturer_ops foresee_spinand_manuf_ops = {
+
+base-commit: b3b86fbd14b98c6a1786308ba0ecd666827dcb0e
 
