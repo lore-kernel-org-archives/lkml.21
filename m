@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577629;
-	b=UvWgAsxzzgnWY3SySgLd5y5k2L+ry9NesvMVwHu4X5OKYYFPbzHP2o8q1PXqxJa4Vc49
-	 atq8y54GJUZWACk8KkA/FRkVXmJGh2J7RjPij2qyPvdkLTjawRwasEMczgycQcMGhHbMs
-	 LDGrS+QwSyZ64wry/ntdQcfUP0geFo6MQwgT0Mta+bJkA4hS8uRZbh+0IMtmYX8FQmGUV
-	 nmdNYkbijDV/e8EbhyshmeJBIBO5KFuly3676jZuaVtwQ1V9dhIhv2YBEDbRs6Ns5MvVD
-	 yE5J4b6UsdsMBXUbBObqKk4VLNYpnhv0Fky0g9ALHMFJLzvKSyezNpJpIqOL3cD74JA==
+	t=1796577632;
+	b=Rx7hrF4En7MGtJNKmNqmvFq+t060uxp2h7Ca+XISgCLL6jP5UD0tfsM90sRVNnNNsVSx
+	 2kgIaTyhLeAa34XXDSv4QlDgvKnmyhIPwNL1ljcX6EQFDdjsiNDz1/dLS7DNDQ/XyzO3y
+	 fJ4ZumhuAIr1U+zIOK7x3bbUo49+Ife0wr3I3E+gGvCRBC2snSMWkKNx3YXPm4CLsil0I
+	 5i5v6cif2W5OHXrwC79JQUoWE1PfCTn9O/NlULCzo68lGONKJV5Wkc8UWfW0ZrmNJI0P8
+	 8r+IfqWhz1drYdakLEp387/NhGruZFEDXLUpFqVLOT+zh44tWrqYF2GSsC7Bv4uABOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577632;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=+6EntkJbUlCIhxkWFXOW+PJ0YH9jgQLbLLt6EJjX7h8=;
-	b=U5Wt8/cfioXvJp2Lp2VveLqKhg7knnApd/PLlQxV9tYpgLwDKRXfxlGuZO4BSv6XYN6p
-	 KL5Y9KJGuTfnPTUbSxocO8LXqIqKwKO+QoXki8UwszFK7A1II4RwWumdj/BYKi8kY09n2
-	 /DQx158SWyNXHz6slDSqM3/f/2t0vxmI/R7cVH/S6nTF1ZwgUhv/ABLt45FPyqMYNxNRE
-	 ar7KydNnpU0tSh761RompmJFlJ5sYeT7Y5NgEwmm4SrwLnG3aL33RUM/nGogw1uTHEM7v
-	 atFALQg9SvHR1ZPL2IHcv+u4YnMjCntonOGSFNjrQ+Qz2cv1LOPZCG6g+B48hU4gULg==
+	bh=+2ViDHpYKBP8FM0iUo3YUuGbPEzBbP7sxxnkhYpR46k=;
+	b=S/ds/lxW7s9tyNiwmSY3se9/3K3ql8XUqM/kY25XlBcJayhxQuLDSGVAgR/h+066Z3qJ
+	 ZXQDcbX9/Zj3DI4xIoGkI5J/Sk7xc9Y4Kx2I68jm5fxhhI95dTy6QpcYM7Mr4tGChPBsq
+	 VkSOI3YZp8l4TcZ6GGOnXjWpJKjBokRf5EKoQxR9N/UYVs/InInDne2XjCWNDOqlPCY3i
+	 5eoxbrhTj3t5qatFuBtfSYjFOyFrfZs+v7LgY/HKvh3d7wEeIgINui9s2SHZr3fixaJWS
+	 5GWeiqcnG6tyLMmspwnlKeZg/c+ZbURG109e3Iy1k0K0bCbbbz5Rv/GHdZukKK3qgCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ngrnzT2F;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o0GHJgi0;
 	arc=none smtp.remote-ip=74.125.82.197
 Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B67606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4B67606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F294A606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:20:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F294A606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ngrnzT2F
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-387568f8f14so2601951eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:20:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o0GHJgi0
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3875029077eso8381068eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:20:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796577628; x=1797182428; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796577631; x=1797182431; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+6EntkJbUlCIhxkWFXOW+PJ0YH9jgQLbLLt6EJjX7h8=;
-        b=ngrnzT2FlbUTcL4FV7Mn96a3bhbFIGMpWyU0q5D6KnvIGyyzMelePhVg3tMFWEOPOB
-         iMJ2ACgfgmyNlq8djilLqNAEc1p1pPsGZZ2vafB1rVa8ODn9SOFhKbw0N6fyUOMJNe6x
-         Xg3FDNrZFb+ZCxNH5S3RDzQAOMy7zCBQ5oL4dHyXZMZ24tbR81i0V5NfGqkQgM4OVZfN
-         /fOAGCupTaYa88pfR7Gb4muoWK35fb93R/dKP87qoUoES2DDxEg5NzzQLXlXuIgIN5Te
-         cgbOfbzQe/Si/Y74aSuXRO/7HFRCd91/REsSYWSr6D5Tqfy082PPWL1/OmZJsvb0SR8T
-         m60Q==
+        bh=+2ViDHpYKBP8FM0iUo3YUuGbPEzBbP7sxxnkhYpR46k=;
+        b=o0GHJgi06dPQnp3TbynAysopqcF398L0pz/z48AfgDbjTU8DJUXgH+nemToytiCp8K
+         +2G1nD3Hxx0gtZdK7gmqhhwzFp1hYETSLtJ3i4+UjM/8pUzegfOHyMT02jwrnS+uoWxL
+         2Mh58ecj3I4owxIyuxfmzKl7vJBzkMu/i7XcO42H6VK833DfIjttCoQ7RkW1TxbpkA4E
+         9lCd2nZS2hqMrcdnRVPNWO9lyhwrHR1LO0JhW/X4icHDBrDM/GItQ7BwQbVTJO914TN3
+         iAD94gXE2dZfd8k0PtWKhdFNM5Zivwnpsx3zLhMeY6+3daulpiqpBRTy9GIjbu4j15zm
+         dkLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796577628; x=1797182428;
+        d=1e100.net; s=20260707; t=1796577631; x=1797182431;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+6EntkJbUlCIhxkWFXOW+PJ0YH9jgQLbLLt6EJjX7h8=;
-        b=m0lDJ0ttI5jXC5qy0k41opO6gwjFeh5W011eUFWTX/mVMt34ByMZL8avdCJgmtXLku
-         VNU1oaS/ZJF4Q51yFCIA3rVvq5CevpXtfRQN+q6/IWzGVF3L9KoffI+5bJ1WhYdoQvzj
-         fmATK1l7di07FoPjIGZuVqG8PkVk8kSvAaSlZsBjh5+pssaRpuN8yd/FLZQN3f8e+W8i
-         LvOmkTW5P/VwxLz/wi6jJiRioLnEKGWGwrs18aC7JA8SEXxSGNY/jHgPANgw5gvNvIk/
-         prm+3iNo32u2zYI54QMQPGhqEmz9+0ut7wMEvFgXClrOFx5pkuQMr4GIFBddNOnKiCag
-         X/kg==
-X-Forwarded-Encrypted: i=1; AL+hErFTsh4LQqRXT6hm+K/XQIxLzEWIfQ6yCgC9En5mNoC3qW+POCrIvIQ9VjzXvAaEfBgFSu22Ve8k4k/MM6E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1TaZHjfPEqYJhqj7kNC9up9mKWLxVhsUncCyBQ++yRDUE/Sws
-	Cfy+bVcZNFGJJacJCtvAfpDFc7AmwTNwdNX/RrkOPmF8OHSClHJQoOqKfd/JQocleWir824OCWn
-	328oeYvKoCw==
-X-Received: from dyjt21.prod.google.com ([2002:a05:7300:7b15:b0:369:fbca:f649])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:65d1:b0:376:13e5:e8fe
- with SMTP id 5a478bee46e88-38751fe5019mr7537897eec.3.1796577627590; Sun, 06
- Dec 2026 09:20:27 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:20:22 -0800
+        bh=+2ViDHpYKBP8FM0iUo3YUuGbPEzBbP7sxxnkhYpR46k=;
+        b=mv0HFe1Yt8b1LGkZz2fmuHC4a0aFWx6H0sh7J6QWJBhEQB8YIyMEBshw5OcgujgVM6
+         eX6OVKLy8LgjEDjDYPWWrvNz5KSLqWVcGL7YfPwHolHQUWKMZI65zI4FtRsZmvS2oheb
+         4CxSGhjFHt46HTYUmhkrrQMJ+i9IzzxwM5iSbag4HORcbxbrjwEIi89d1hhOSFXqSUTf
+         VrvCmJJSCLQt6pMuv9uUF4hL3Ee5OwH4p8ezALkOr+jP78PkvYwA4zWFwOQS0GrQD5SB
+         hLyATwF9/HKQUSj3d1N6fcoYX3+vUTN+RZMbMbjdg2ZY6HTR9LBertfQSkloO9MJ0vgM
+         BHYw==
+X-Forwarded-Encrypted: i=1; AL+hErEh0XeC4aO9y7WBSL+1FT5aESSO6dfJEMDu/5snTCKggXpPyAk4hzUywaQaArImaqkjxqYKO/QbnuyoRGY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH18FkP2uzy1N+FOmQUoUkELG7Ts8yv7OiHdDS0qsQXp+hJY8t8
+	XtqpjLjT/PHdkct5+a/sCtTGAdjjxOpivNuv742hnwJlzNN/m2qOkGDhge/LexrVUXBl2xNb7UH
+	SqPH3fFhn7Q==
+X-Received: from dybmt11.prod.google.com ([2002:a05:7300:d58b:b0:378:1191:3e95])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:3697:b0:387:3032:8cfe
+ with SMTP id 5a478bee46e88-38752153c3fmr8200195eec.25.1796577630686; Sun, 06
+ Dec 2026 09:20:30 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:20:28 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,34 +77,31 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172023.3905134-1-irogers@google.com>
-Subject: [PATCH] misc: fastrpc: Set .owner = THIS_MODULE in fastrpc_fops
+Message-ID: <20261206172028.3905272-1-irogers@google.com>
+Subject: [PATCH] platform/chrome: cros_ec_chardev: Set .owner = THIS_MODULE in chardev_fops
 From: Ian Rogers <irogers@google.com>
-To: Srinivas Kandagatla <srini@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>
+To: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>
+Cc: Guenter Roeck <groeck@chromium.org>, chrome-platform@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-fastrpc_device_register() registers /dev/fastrpc-* character devices via
-misc_register() using fastrpc_fops. When userspace opens a miscdevice,
-misc_open() calls fops_get(iter->fops), which runs
-try_module_get(fops->owner) to prevent the owning module from being
-unloaded while file descriptors remain open.
+cros_ec_chardev_probe() registers a miscdevice using chardev_fops. When
+userspace opens the device, misc_open() calls fops_get(iter->fops),
+which executes try_module_get(fops->owner) to pin the owning module for
+the lifetime of the open file descriptor.
 
-Because fastrpc_fops omits .owner, try_module_get(NULL) silently
+Because chardev_fops omits .owner, try_module_get(NULL) silently
 succeeds without taking a module reference. Although
-fastrpc_device_open() takes a reference on fastrpc_channel_ctx, nothing
-pins fastrpc.ko itself, so rmmod fastrpc can unbind the rpmsg driver and
-unload the module while userspace still holds open file descriptors. Any
-subsequent ioctl() or release() on those descriptors then jumps into
-unmapped module text.
+cros_ec_chardev_remove() deregisters the miscdevice and uses kref plus
+ec_dev_sem to drain open file descriptors across device unbind, nothing
+prevents rmmod cros_ec_chardev (CONFIG_CROS_EC_CHARDEV=m) from unloading
+the module while descriptors are still open, causing subsequent read(),
+poll(), ioctl(), or release() calls to execute freed module text.
 
-Set .owner = THIS_MODULE in fastrpc_fops so the core miscdevice open
-path pins the module while any /dev/fastrpc-* fd is open.
+Set .owner = THIS_MODULE in chardev_fops so misc_open() pins
+cros_ec_chardev.ko while any file descriptor remains open.
 
-Fixes: f6f9279f2bf0 ("misc: fastrpc: Add Qualcomm fastrpc basic driver model")
+Fixes: eda2e30c6684 ("mfd / platform: cros_ec: Miscellaneous character device to talk with the EC")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
 Context:
@@ -124,23 +121,24 @@ Notes:
   as a module with LLVM=1 (x86_64 allmodconfig) and checked with
   scripts/checkpatch.pl --strict; not runtime-tested on hardware.
 
- drivers/misc/fastrpc.c | 1 +
+ drivers/platform/chrome/cros_ec_chardev.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index cdc2627bdaf2..a8403bcb5a73 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -2327,6 +2327,7 @@ static long fastrpc_device_ioctl(struct file *file, unsigned int cmd,
+diff --git a/drivers/platform/chrome/cros_ec_chardev.c b/drivers/platform/chrome/cros_ec_chardev.c
+index 18763947aaa7..87b2f693f4c9 100644
+--- a/drivers/platform/chrome/cros_ec_chardev.c
++++ b/drivers/platform/chrome/cros_ec_chardev.c
+@@ -412,6 +412,7 @@ static long cros_ec_chardev_ioctl(struct file *filp, unsigned int cmd,
  }
  
- static const struct file_operations fastrpc_fops = {
-+	.owner = THIS_MODULE,
- 	.open = fastrpc_device_open,
- 	.release = fastrpc_device_release,
- 	.unlocked_ioctl = fastrpc_device_ioctl,
+ static const struct file_operations chardev_fops = {
++	.owner		= THIS_MODULE,
+ 	.open		= cros_ec_chardev_open,
+ 	.poll		= cros_ec_chardev_poll,
+ 	.read		= cros_ec_chardev_read,
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+prerequisite-patch-id: 966f215f53d656dcba12a732318ffa81f727cb40
 -- 
 2.56.1.915.g69d5ec7298-goog
 
