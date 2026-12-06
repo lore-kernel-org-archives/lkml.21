@@ -1,69 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796587898;
-	b=amK//Kgd/sIXA2mZmxvVXMhQ8rKK2sDPu1ZCFQfOZ1OJbzHkna7QuVmiRIn2yL1rDvuT
-	 RnuafGrWDkksjZ+CgJLboqJbCvOy5pHlgBdhJHAl0mt0El8kaOpy47doGm3YaWcRrEuBa
-	 nf2m0GlEoA2pxfROBcIgisw3jfUGWFxbi/EQ5PY7sBUMATa6eLttFKZNdyfBQM/85uMdK
-	 gY5LSE3DJwwv3/tH7dVgAogSsasNrpjpuO/kIEp5wj+lYAsD+dHPkfC6PX9NxseiuNF/6
-	 gi9bLhKpKquZbUhpAa8z9/3rsgMsWEob478tSkc7ixS01HueTwAWxTkMDvSoQT2zrdA==
+	t=1796588030;
+	b=M3t0TWQne6TSlMb9oIcnXOiVtgaD4KrGAK055aVEnmBEAxOdo0lAp5gi1XRCqqjgX39f
+	 Jl5Hom+BYRen+CEWeFr0Nfv+ThzRi9FEfZlYFKbqUQHgcuJ2uo+PhJZNBYL/F+fbsl7df
+	 55bUTF16D+vwe9/M5lre1ly/M9oL4FGGRWUJTmGe/bF+wLAss/EYEfsLbfxQcNBPpm/Ya
+	 MZICJRgV22A55E6NQdKDOWwUk3sMal6H85Hp/pQyDDr5tRMHwyYdcjlCvUkCpyISPympp
+	 IjXSWobs18QjEWQ2Eib8XTZ2bFqg5eIWCZybjC5UOyLVGSAA7DMwx28UdZzNA0XZVUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796587898;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=uMgRz04OiwBFWm5PXrlWnrk++IVFTAUlhUMtfmZgwbc=;
-	b=QZACSurvHLEtlUePlnzMPHzmcipNEcH4VsCDTV8XzCQH8gm8v8ywis6USnv9qLf0tOZ/
-	 xo3WCHTIxfMHy4gITyp6qKOFxXI7vFlx5TVP3jf4nT3DjwWogZvTzeMrXsemCnk+j4NuY
-	 MkzHwSaP1e7vsAB1bjXeZkrvn+aRqPRzod0BWAc0i/abPqToI/DrGLaFj3kOoAmyHxvPA
-	 7XZOZo90CUVKSYuKLODtZPzdoavkIA8NCk9cJYTAZFe6+xg0rR38rl+y1t9oNpa97Vuxe
-	 79N/QHiiHpyRR501nFPxmxqFb61fR+KP3ng9wT+xtczfEN09I4zlWbz275srB5oo4jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588030;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=IFumU1WvN60uCfgZwPL7bbHhYTHbGy0QB0zfmB0Gve8=;
+	b=x1Yy7mO2q2EmznproufxMrQw/uXo3qVUhBPMl4q9ulVJgM7BeWCA/ciwyTRgFf67b2Pw
+	 9LzxMVX0gZIsoPqRqNU7IKmva+r0opkzDZzpQ2TrAuD9n4EM/O6TERrhOykUqhhJIYEOA
+	 RdX7SUZ8RbIpZofEXBNBEtKDugTXZNdEilyjvVMXOLGfbdE0Pl6iYru7+0KzfKfX7DeOF
+	 6kqg3mtf2+ygjGTr+VdfVmYcBWKYVl7IUWPMfK4b2lqhxUZluLtVhhxOgHZKKTRTmRiST
+	 /4kADd9W3i+e1z0FNV0Se9MY9pmBgQ3+vw2KPYxURuGAbEule/W46ZaPWho/OUMlqCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XzlWJssi;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=nFiZDMAm;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.50
+Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2515606A31F;
-	Sun,  6 Dec 2026 20:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2515606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XzlWJssi;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=nFiZDMAm
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796587896;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uMgRz04OiwBFWm5PXrlWnrk++IVFTAUlhUMtfmZgwbc=;
-	b=XzlWJssisroVFLaTyaiwluSJsyWosVI8ca5VB2blVVp4aUiVOGbO7Fd2cpKRpllVOebssp
-	z/KfKl3P0PQjpGOaIscM76ySJ7wttEe1GTCZlaI+fQwJpPRHsWVqjtYcgdIqeuj8G5FZBY
-	Ny+ReWLf4UTGNNae3mZ1Okpz68a8U9LavQkT/SKmxsQI2gIHNvPop+d5M6uzSc2xgPBJa9
-	yJ0b7vlJKvWzrzl2F5LG+jt6fCF0nZlEwyrYSCaabaAdYOsqQarandTHQTh6Ic8KYkqJRn
-	7o0XnA2KSkGzpAenp5yX913uDSWGNX5c1bqOoJ/KxqxTpywp4o18Z4crUH/Tnw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796587896;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uMgRz04OiwBFWm5PXrlWnrk++IVFTAUlhUMtfmZgwbc=;
-	b=nFiZDMAmF8z4gX55u5Dz3RmH39F2LQK2nsLTTCJjsuiIaWvyEYFUUiYfAfgna+EcbpjzxM
-	CPNmZbwTkqy7n4Cg==
-To: Karl Mehltretter <kmehltretter@gmail.com>, Steven Rostedt
- <rostedt@goodmis.org>, Gabriele Monaco <gmonaco@redhat.com>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rv: Normalize opid IRQ state to a boolean
-In-Reply-To: <20261020035158.90190-1-kmehltretter@gmail.com>
-References: <20261020035158.90190-1-kmehltretter@gmail.com>
-Date: Sun, 06 Dec 2026 21:11:34 +0100
-Message-ID: <87zeuixj7t.fsf@yellow.woof>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6465D606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 20:13:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6465D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-97ca72f2cd9so1457210241.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 12:13:50 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796588029; x=1797192829;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=IFumU1WvN60uCfgZwPL7bbHhYTHbGy0QB0zfmB0Gve8=;
+        b=IPF9wuF2Vwr0GtIPBdvu/JI6RFEkWVmkLu8Az8TZyH8A9lgcByQgzFu5X0wKVGKEnz
+         Z9jtjY7Hb0yJFkevo5qeSDXrhuX/2W86IxhCaR0E833+JzhfXWB51WRDMCMtsG+l/2vb
+         ecx+g9acyAAtRwGbU3BG/qoTJrOism7WUeZNwJJOKslSmg/uSuXRGRJ09RAhtHxwDbI+
+         RPUYHjmBx6/SUrjcx6phs8rraL3FR2ThwrJ78ar+Xw2cuKasv11aezcBiT0VBfLmr9Wg
+         BGeKs+ecA4x7Giyftm7IVUX+l7kK0EHtaOW6cw95J8M4VLrlIt1T3Y605msgkowPLQ/s
+         kbnQ==
+X-Forwarded-Encrypted: i=1; AL+hErGtX5+rruRoa6o5qe879totU7II4RVINDT4DAebTtYKClBB474Glx/gpre2xlTstT/UObDA4UXKF4Eax9k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdSF4YOwpuEsILF5sXXNGIAnDyiw0OV5SJqn75MuJkz73UCUoe
+	Qag/Z9f3q4c7noWTYivoFQwik3iH7FarV7FpT1YcZq5JNio4mIyQWsitMUYo4KyG
+X-Gm-Gg: AZFdTZcx9ADWJ7PZTbbCcw6G8OBevpjxWf8ESJS8tB9Sv2By6rjFa/WGswnLXqTi1Y5
+	0dPNs50sS6e3tqkWgMM+uEwqJIiah1v7cFZ4vCJqMNxGa5ZMXk6t3mQbAXtd60Hi/+6kW9icEn7
+	v4hCkpdUuxPsTLZGzaNDeEzolwakOSMD1XoB1CtesamL1PtFBZzm+7mlFEApjCIPZvQQHcnefOB
+	fUUf5+j913uHktlm+nXKnYPA41uJ2Y9RubtMgSNbZjkNo02XfM2mhYMlq9WRKv8eDt2EIp9kZeX
+	4AXs1VsA5t0/qBXVV7ibVIKkj2Jn6AUJmbR6PhADqoJyEzQ/YLdMi9Jcsne02m9G32c6TTUhzh6
+	092IEiytTmlskZlqmQ0qc51uupiyh7CDUGyRzeUaCngEVCt0dHeFnMhPGRkfzYYsiFyLkFiV8+M
+	VpsBsGiyb7Lo/LO/NazycnhWV60jKxHeADATAUSkio6Dis38lBrusQl9SsLea8/zyezss4bQgJb
+	wqohMtKrtNvwgTcsJpGWfOhiUWioSxX2emK1b/FCjVQ663BUBXYJjCXBWFPbCkkRQYv5XE0T4+v
+	v87IGdoXjFPTxkABPvusq2WjOaruKqmVclhTfttZALeK/bcESrBNxaF0gZk/7oSx1Iajgw==
+X-Received: by 2002:a05:6122:431a:b0:5ea:9ec6:72b1 with SMTP id 71dfb90a1353d-5f01d1756femr8224764e0c.23.1796588029173;
+        Sun, 06 Dec 2026 12:13:49 -0800 (PST)
+Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com. [209.85.221.181])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f03b0c3794sm461442e0c.5.2026.12.06.12.13.48
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 12:13:48 -0800 (PST)
+Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5f0102a9f51so1400599e0c.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 12:13:48 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHYeonAFGk1p4LoWf+CDPztQEB0010QA1fQh1TQ/RBGuDrCQHhvRtP7uJiH5oARmn063a/aak/A3cIeWwg=@vger.kernel.org
+X-Received: by 2002:a05:6122:8b87:b0:5f0:18c7:6dff with SMTP id
+ 71dfb90a1353d-5f01d10d068mr7813253e0c.13.1796588028749; Sun, 06 Dec 2026
+ 12:13:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,215 +80,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261119123558.2108296-1-daniel@0x0f.com> <20261119123558.2108296-5-daniel@0x0f.com>
+In-Reply-To: <20261119123558.2108296-5-daniel@0x0f.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Sun, 6 Dec 2026 21:13:38 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdXEjbxPJ84tcvYQtwZgUEqCkoKuO-uN9c+SgFGCq0Z04A@mail.gmail.com>
+X-Gm-Features: Aa3M54pI-U1wORFs0DWOdDv58paRuEGqxVRdlko7GI-H7hkb3ZVeJHN4BzgCXjc
+Message-ID: <CAMuHMdXEjbxPJ84tcvYQtwZgUEqCkoKuO-uN9c+SgFGCq0Z04A@mail.gmail.com>
+Subject: Re: [PATCH 4/4] m68k: show the 68060's PCR in /proc/cpuinfo
+To: Daniel Palmer <daniel@0x0f.com>
+Cc: gerg@linux-m68k.org, linux-m68k@lists.linux-m68k.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Karl Mehltretter <kmehltretter@gmail.com> writes:
-> The opid hybrid-automaton guards compare irq_off with 1. However,
-> irqs_disabled() only guarantees zero or nonzero. On 32-bit Arm,
-> arch_irqs_disabled_flags() returns the CPSR I bit, 0x80. Consequently,
-> valid events with interrupts disabled fail the guard and spuriously
-> trigger the reactor.
+Hi Daniel,
+
+On Thu, 19 Nov 2026 at 13:39, Daniel Palmer <daniel@0x0f.com> wrote:
+> Add the revision information etc from the PCR to /proc/cpuinfo.
+> This is useful to confirm the 68060 you have is actually the
+> revision written on the chip.
 >
-> Normalize the value before returning it. Add a KUnit regression test
-> that handles a need-resched event with local interrupts disabled.
-> Without the normalization, the test triggers a reaction on Arm.
+> My Amiga A4000 with a full 68060, revision 6 looks like this:
+>
+>   CPU:          68060
+>   MMU:          68060
+>   FPU:          68060
+>   Clocking:     49.3MHz
+>   BogoMips:     98.71
+>   Calibration:  493568 loops
+>   PCR:          0x04300601 (ID 0x0430, revision 6, superscalar)
+>
+> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
 
-This patch looks fine. But I wonder if instead we should change
-irqs_disabled()'s return type to bool. Its name clearly hints a boolean
-return type.
+Thanks for your patch!
 
-diff --git a/arch/arc/include/asm/irqflags-arcv2.h b/arch/arc/include/asm/irqflags-arcv2.h
-index 30aea562f8aa..74fb1069f747 100644
---- a/arch/arc/include/asm/irqflags-arcv2.h
-+++ b/arch/arc/include/asm/irqflags-arcv2.h
-@@ -119,12 +119,12 @@ static inline long arch_local_save_flags(void)
- /*
-  * Query IRQ state
-  */
--static inline int arch_irqs_disabled_flags(unsigned long flags)
-+static inline bool arch_irqs_disabled_flags(unsigned long flags)
- {
- 	return !(flags & CLRI_STATUS_IE_MASK);
- }
- 
--static inline int arch_irqs_disabled(void)
-+static inline bool arch_irqs_disabled(void)
- {
- 	return arch_irqs_disabled_flags(arch_local_save_flags());
- }
-diff --git a/arch/arc/include/asm/irqflags-compact.h b/arch/arc/include/asm/irqflags-compact.h
-index 85c2f6bcde0c..72ec9ab891e2 100644
---- a/arch/arc/include/asm/irqflags-compact.h
-+++ b/arch/arc/include/asm/irqflags-compact.h
-@@ -146,7 +146,7 @@ static inline long arch_local_save_flags(void)
- /*
-  * Query IRQ state
-  */
--static inline int arch_irqs_disabled_flags(unsigned long flags)
-+static inline bool arch_irqs_disabled_flags(unsigned long flags)
- {
- 	return !(flags & (STATUS_E1_MASK
- #ifdef CONFIG_ARC_COMPACT_IRQ_LEVELS
-@@ -155,7 +155,7 @@ static inline int arch_irqs_disabled_flags(unsigned long flags)
- 		));
- }
- 
--static inline int arch_irqs_disabled(void)
-+static inline bool arch_irqs_disabled(void)
- {
- 	return arch_irqs_disabled_flags(arch_local_save_flags());
- }
-diff --git a/arch/arm/include/asm/irqflags.h b/arch/arm/include/asm/irqflags.h
-index aeec7f24eb75..21de8f1af50b 100644
---- a/arch/arm/include/asm/irqflags.h
-+++ b/arch/arm/include/asm/irqflags.h
-@@ -176,7 +176,7 @@ static inline void arch_local_irq_restore(unsigned long flags)
- }
- 
- #define arch_irqs_disabled_flags arch_irqs_disabled_flags
--static inline int arch_irqs_disabled_flags(unsigned long flags)
-+static inline bool arch_irqs_disabled_flags(unsigned long flags)
- {
- 	return flags & IRQMASK_I_BIT;
- }
-diff --git a/arch/csky/include/asm/irqflags.h b/arch/csky/include/asm/irqflags.h
-index 9e3a569a55d6..01a14ec929de 100644
---- a/arch/csky/include/asm/irqflags.h
-+++ b/arch/csky/include/asm/irqflags.h
-@@ -38,7 +38,7 @@ static inline void arch_local_irq_restore(unsigned long flags)
- }
- #define arch_local_irq_restore arch_local_irq_restore
- 
--static inline int arch_irqs_disabled_flags(unsigned long flags)
-+static inline bool arch_irqs_disabled_flags(unsigned long flags)
- {
- 	return !(flags & (1<<6));
- }
-diff --git a/arch/loongarch/include/asm/irqflags.h b/arch/loongarch/include/asm/irqflags.h
-index 620163628a7f..1da9b571d825 100644
---- a/arch/loongarch/include/asm/irqflags.h
-+++ b/arch/loongarch/include/asm/irqflags.h
-@@ -70,12 +70,12 @@ static inline unsigned long arch_local_save_flags(void)
- 	return flags;
- }
- 
--static inline int arch_irqs_disabled_flags(unsigned long flags)
-+static inline bool arch_irqs_disabled_flags(unsigned long flags)
- {
- 	return !(flags & CSR_CRMD_IE);
- }
- 
--static inline int arch_irqs_disabled(void)
-+static inline bool arch_irqs_disabled(void)
- {
- 	return arch_irqs_disabled_flags(arch_local_save_flags());
- }
-diff --git a/arch/mips/include/asm/irqflags.h b/arch/mips/include/asm/irqflags.h
-index 70e5b05fd88b..4586aa0a4ad1 100644
---- a/arch/mips/include/asm/irqflags.h
-+++ b/arch/mips/include/asm/irqflags.h
-@@ -132,12 +132,12 @@ static inline unsigned long arch_local_save_flags(void)
- }
- 
- 
--static inline int arch_irqs_disabled_flags(unsigned long flags)
-+static inline bool arch_irqs_disabled_flags(unsigned long flags)
- {
- 	return !(flags & 1);
- }
- 
--static inline int arch_irqs_disabled(void)
-+static inline bool arch_irqs_disabled(void)
- {
- 	return arch_irqs_disabled_flags(arch_local_save_flags());
- }
-diff --git a/arch/nios2/include/asm/irqflags.h b/arch/nios2/include/asm/irqflags.h
-index 25acf27862f9..bdfa2a32457d 100644
---- a/arch/nios2/include/asm/irqflags.h
-+++ b/arch/nios2/include/asm/irqflags.h
-@@ -37,12 +37,12 @@ static inline void arch_local_irq_enable(void)
- 	arch_local_irq_restore(flags | STATUS_PIE);
- }
- 
--static inline int arch_irqs_disabled_flags(unsigned long flags)
-+static inline bool arch_irqs_disabled_flags(unsigned long flags)
- {
- 	return (flags & STATUS_PIE) == 0;
- }
- 
--static inline int arch_irqs_disabled(void)
-+static inline bool arch_irqs_disabled(void)
- {
- 	return arch_irqs_disabled_flags(arch_local_save_flags());
- }
-diff --git a/arch/riscv/include/asm/irqflags.h b/arch/riscv/include/asm/irqflags.h
-index 6fd8cbfcfcc7..c756836032c3 100644
---- a/arch/riscv/include/asm/irqflags.h
-+++ b/arch/riscv/include/asm/irqflags.h
-@@ -34,13 +34,13 @@ static inline unsigned long arch_local_irq_save(void)
- }
- 
- /* test flags */
--static inline int arch_irqs_disabled_flags(unsigned long flags)
-+static inline bool arch_irqs_disabled_flags(unsigned long flags)
- {
- 	return !(flags & SR_IE);
- }
- 
- /* test hardware interrupt enable bit */
--static inline int arch_irqs_disabled(void)
-+static inline bool arch_irqs_disabled(void)
- {
- 	return arch_irqs_disabled_flags(arch_local_save_flags());
- }
-diff --git a/arch/sparc/include/asm/irqflags_64.h b/arch/sparc/include/asm/irqflags_64.h
-index 0071566c2c22..bb58287367f0 100644
---- a/arch/sparc/include/asm/irqflags_64.h
-+++ b/arch/sparc/include/asm/irqflags_64.h
-@@ -57,12 +57,12 @@ static inline notrace void arch_local_irq_enable(void)
- 	);
- }
- 
--static inline notrace int arch_irqs_disabled_flags(unsigned long flags)
-+static inline notrace bool arch_irqs_disabled_flags(unsigned long flags)
- {
- 	return (flags > 0);
- }
- 
--static inline notrace int arch_irqs_disabled(void)
-+static inline notrace bool arch_irqs_disabled(void)
- {
- 	return arch_irqs_disabled_flags(arch_local_save_flags());
- }
-diff --git a/arch/x86/include/asm/irqflags.h b/arch/x86/include/asm/irqflags.h
-index 6f25de05ed58..764b76d1fa4f 100644
---- a/arch/x86/include/asm/irqflags.h
-+++ b/arch/x86/include/asm/irqflags.h
-@@ -141,12 +141,12 @@ static __always_inline unsigned long arch_local_irq_save(void)
- #endif /* CONFIG_PARAVIRT_XXL */
- 
- #ifndef __ASSEMBLER__
--static __always_inline int arch_irqs_disabled_flags(unsigned long flags)
-+static __always_inline bool arch_irqs_disabled_flags(unsigned long flags)
- {
- 	return !(flags & X86_EFLAGS_IF);
- }
- 
--static __always_inline int arch_irqs_disabled(void)
-+static __always_inline bool arch_irqs_disabled(void)
- {
- 	unsigned long flags = arch_local_save_flags();
- 
-diff --git a/include/asm-generic/irqflags.h b/include/asm-generic/irqflags.h
-index 19ccbf483a24..1c25222b173c 100644
---- a/include/asm-generic/irqflags.h
-+++ b/include/asm-generic/irqflags.h
-@@ -58,7 +58,7 @@ static inline void arch_local_irq_disable(void)
- 
- /* test hardware interrupt enable bit */
- #ifndef arch_irqs_disabled
--static inline int arch_irqs_disabled(void)
-+static inline bool arch_irqs_disabled(void)
- {
- 	return arch_irqs_disabled_flags(arch_local_save_flags());
- }
+> --- a/arch/m68k/kernel/setup_mm.c
+> +++ b/arch/m68k/kernel/setup_mm.c
+> @@ -451,6 +451,16 @@ static int show_cpuinfo(struct seq_file *m, void *v)
+>                    clockfreq/1000000,(clockfreq/100000)%10,
+>                    loops_per_jiffy/(500000/HZ),(loops_per_jiffy/(5000/HZ))%100,
+>                    loops_per_jiffy);
+> +       if (CPU_IS_060) {
+> +               u32 pcr = m68060_get_pcr();
+> +               u32 id = FIELD_GET(M68060_PCR_ID, pcr);
+> +
+> +               seq_printf(m, "PCR:\t\t0x%08x (ID 0x%04x%s, revision %u%s%s)\n",
+> +                          pcr, id, id == M68060_PCR_ID_68LC060 ? " LC/EC" : "",
+> +                          (unsigned int)FIELD_GET(M68060_PCR_REVISION, pcr),
+
+You could avoid the cast by introducing "u32 rev" above, also restoring
+symmetry with id.
+
+> +                          pcr & M68060_PCR_ESS ? ", superscalar" : "",
+> +                          pcr & M68060_PCR_I14 ? ", I14 workaround" : "");
+> +       }
+>         return 0;
+>  }
+
+Gr{oetje,eeting}s,
+
+                        Geert
+
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
