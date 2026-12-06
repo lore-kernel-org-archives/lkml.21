@@ -1,74 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796555243;
-	b=bRnwa/YeJPZgAgFsxc+yzPWCU7Ly+m8tSD5mXGGaAm9LzjTa2YgF3mbvDCUt8i8nkmrP
-	 aJQXFg+tPT+4mL0Mf6qBRFz7zDFXiu5MinlSWcURj76NtSbUL7dLqzSc/XaAS8Lh4rl6W
-	 gNHXWwayb2kGA5R+t4M0WXkRBT5Z7XMBKz0NCUAIh7aASiU9XAA/erknYXUrsJi+4/iyy
-	 USrCaT24JJ31n5BC3CXXaPqNO8vLWOAR5103TVnULEPJEv18hsNIshVxZdR9vYoF6MSwR
-	 pBUGmG/17i3rdgaviIE34jtLVNqIbu/9NVL4tHqFUJXEFeW5+ouJMLiPu/f1Ad4AGdQ==
+	t=1796555244;
+	b=jylS9CPYKfO9f4LlsR3Z72EfZJe5466GpjipfnHe4fdvjH402WZHNMVsuMI1HM3am+Im
+	 gnaU5pjsRNcEyIYHWKXKreAEwmZSoz2yt7YkJtD4Q0w3Lekh0jjNF+IrS+npYqEyDImeS
+	 2363aknCQsioB7PnyARrdB0GBbWaygQ4QGZWsLNYHEztg5x1BcFYN5v4xQR88H4s8me2p
+	 8evkZrv0YUvOOGlM2SbGHkNlAc3j3cUP0XLwujKB/AgxKrCEw3VzBRpnuGbp9jLDVQG2v
+	 zrCMXm+pB+xQ/48H+4PeVOX0ncZ5Du+zeyZKEgE3PtSoPZ+3hS5QHezUQc7jRo/AoBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796555243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796555244;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=xYo1zMQFB3cIzyZElglDsMZ7CRWGVzJLnRDgw0ajyHI=;
-	b=SY7PVvsgWDRG10FQBN+g5f7pIRavLY3/6EtDzQl7oYLdOia2KIMAB0ZVmKNgo9b224WI
-	 tpTZzXuhNCjrP5fftFLnO2PzvYao6V+hpFrjiKtZO4TEaQw9yqoOsQT65ar/5afFor7Ch
-	 G+zYTAXyPQwV4qIMDaUlLYxsUL6l7McdkwMjH/1sJ6NOpOxkbrZBFFLOcJgZLt1Y1he/o
-	 ikBhttu1IxEs5ehsLJVXcLk/W37LGH5XtKExl/7YfB4ejYvyc34arVT3KfBZTMTY8u7jc
-	 n+40t/s+Yu700ao1yfRWc2l/GGkQxGXxvTxzJhzQXN8aguJxGpKx+0bvJOV2ez2v2Ow==
+	bh=7JvAKnBKdfd1gEbzO1HBJuhac9nfbJQVXxg1+VBEbyg=;
+	b=RhSWtvomTGlHksbKdpT6r2yuaKnmUPdu3hb4fCXN/XYsYzw93AOHi7Xdku4yD6BGRb7x
+	 docQrdc5X5rIdGLxYTipN+HYwzp+qKA0C1AxvuoMw0ziCnUUXRtuZ3YWqeLeWR0cwtdjZ
+	 NtRMHYmBMisW/dJBmYsOHKdmxQiqDCTyehGc/ql50Its47nq0rl+FRmbas51wLieB6rRi
+	 s11YRN95fZbFzaXNHonrOC8SHw73VXmDB4U8UQCFEGeHidbCFz7PAccV7A45LfGCs0y1W
+	 N0WwHwcUVZVBWdt0eqrIJqfMco1mrImkNFGUeasaByNNgcbS1N896n+yb9JLLqO5siw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zcFasE3Z;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VIR6Kbo0;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UTfS6QIS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zYXx7tYW;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD5AB606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6B2606A321;
 	Sun,  6 Dec 2026 11:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD5AB606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD6B2606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zcFasE3Z;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VIR6Kbo0
-Date: Sun, 06 Dec 2026 11:07:19 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UTfS6QIS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zYXx7tYW
+Date: Sun, 06 Dec 2026 11:07:13 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796555241;
+	s=2020; t=1796555235;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=xYo1zMQFB3cIzyZElglDsMZ7CRWGVzJLnRDgw0ajyHI=;
-	b=zcFasE3ZJNraMoF8RwwQhUJ8mNvAYXcRhCW0zV5GmpWzPsixCG6TWwo5GIs0lcJ/q2777g
-	HI9O79ru8GTUJdqhWpDXfJExOSblvNh3siMLDRw161hlbn/Zml8kXxSmpFhwKRkjQr41Jj
-	r4Jg4SX5/TUsUQSd66WKQYMOffr6r4xDmdk2fiWfqVgTXbrOTR5AIM0OgmYVxf5JFhVjW+
-	KkWBFm50PRD4QaYl25mlvwyLqjTm472S32qwDnpsp2Yawwhk50s6/i9/52Y+yrbrXM/0i7
-	HUH2wgvJNvkTDhbMPuz4Cw18CF4iFUnpyZ+4tRUPrmsgU8Jrdq+1euM2NEybag==
+	bh=7JvAKnBKdfd1gEbzO1HBJuhac9nfbJQVXxg1+VBEbyg=;
+	b=UTfS6QISEbyK5jN2vww/0PIrGaLsPATfL6G2bw1MCHK4lWsi7kPUY5dXVaiH8T0UgUL6Bi
+	d1F41TVmHXpJ3fKKEtulywQkobyxGM48FtNbNpIs7HLLOfqggILzP++tMbkmAIG4mgA9m3
+	ERlLupwhyYFo+c08Karw0bgJNIiKB+q+McVGhXJkOdPCDT2qAjH9Xxc04hECMRKvDCw1Nb
+	QAjVKUe09/AALhF9Rb3Ptrm6ctUA5BAJGg81kwlzNl9fj+xZ8wyiKdB/RK9G2/Z/CjxnCG
+	u2RvsX+Ki1jlj+D31UZkEOU5T54Ju7U2XSD7yIQg9Xnzh77L4P1kJYMV2iAEPw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796555241;
+	s=2020e; t=1796555235;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=xYo1zMQFB3cIzyZElglDsMZ7CRWGVzJLnRDgw0ajyHI=;
-	b=VIR6Kbo0GfqrmqaZD46gY6sskjGExnKAELl9l/s9/6V7ShUkpJdeCfHtgVdMLBGt5ptGRZ
-	VyYVt3JOJgA7+DCA==
+	bh=7JvAKnBKdfd1gEbzO1HBJuhac9nfbJQVXxg1+VBEbyg=;
+	b=zYXx7tYW3K9Eiz2mY8mQfsjlJ1Bjtc7KFSMUrtIjqPjqggQEUhHTAVjpBb5yNyem2wtwnC
+	dwfYscdU2ujWfXDw==
 From: tip-bot2 for Thomas =?utf-8?q?Wei=C3=9Fschuh?= <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: timers/vdso] powerpc/vdso: Directly include the generic vDSO
- implementations
+Subject: [tip: timers/vdso] vdso: Drop the old inclusion machinery
 Cc: thomas.weissschuh@linutronix.de, Thomas Gleixner <tglx@kernel.org>,
  x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261204-vdso-generic-include-v1-5-8f4ed31bfbbd@linutronix.de>
-References: <20261204-vdso-generic-include-v1-5-8f4ed31bfbbd@linutronix.de>
+In-Reply-To: <20261204-vdso-generic-include-v1-9-8f4ed31bfbbd@linutronix.de>
+References: <20261204-vdso-generic-include-v1-9-8f4ed31bfbbd@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,7 +77,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179655523957.2286038.11227499205896137610.tip-bot2@tip-bot2>
+Message-ID: <179655523309.2286038.4995390525601678357.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -88,88 +87,41 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the timers/vdso branch of tip:
 
-Commit-ID:     4e4e41a843c8daa54672c2298c47c6687a438afb
-Gitweb:        https://git.kernel.org/tip/4e4e41a843c8daa54672c2298c47c6687a4=
-38afb
+Commit-ID:     0ef5df43c14cb696be5c22964a8e01ea7c6feaa9
+Gitweb:        https://git.kernel.org/tip/0ef5df43c14cb696be5c22964a8e01ea7c6=
+feaa9
 Author:        Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
-AuthorDate:    Fri, 04 Dec 2026 08:30:32 +01:00
+AuthorDate:    Fri, 04 Dec 2026 08:30:36 +01:00
 Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Sun, 06 Dec 2026 12:03:02 +01:00
+CommitterDate: Sun, 06 Dec 2026 12:03:03 +01:00
 
-powerpc/vdso: Directly include the generic vDSO implementations
+vdso: Drop the old inclusion machinery
 
-The inclusion of the generic vDSO implementation through compiler
-arguments is complicated and non-obvious.
-
-Directly include the .c files instead.
+All users have been replaced by direct inclusions.
 
 Signed-off-by: Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
 Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Link: https://patch.msgid.link/20261204-vdso-generic-include-v1-5-8f4ed31bfbb=
+Link: https://patch.msgid.link/20261204-vdso-generic-include-v1-9-8f4ed31bfbb=
 d@linutronix.de
 ---
- arch/powerpc/kernel/vdso/Makefile        | 10 +---------
- arch/powerpc/kernel/vdso/vgetrandom.c    |  2 ++
- arch/powerpc/kernel/vdso/vgettimeofday.c |  2 ++
- 3 files changed, 5 insertions(+), 9 deletions(-)
+ lib/vdso/Makefile.include | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/arch/powerpc/kernel/vdso/Makefile b/arch/powerpc/kernel/vdso/Mak=
-efile
-index 0d1a495..386eb37 100644
---- a/arch/powerpc/kernel/vdso/Makefile
-+++ b/arch/powerpc/kernel/vdso/Makefile
-@@ -11,19 +11,11 @@ obj-vdso64 =3D sigtramp64-64.o gettimeofday-64.o datapage=
--64.o cacheflush-64.o not
- obj-vdso32 +=3D getrandom-32.o vgetrandom-chacha-32.o
- obj-vdso64 +=3D getrandom-64.o vgetrandom-chacha-64.o
+diff --git a/lib/vdso/Makefile.include b/lib/vdso/Makefile.include
+index cedbf15..25aa53c 100644
+--- a/lib/vdso/Makefile.include
++++ b/lib/vdso/Makefile.include
+@@ -1,11 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0
 =20
--ifneq ($(c-gettimeofday-y),)
--  CFLAGS_vgettimeofday-32.o +=3D -include $(c-gettimeofday-y)
- # Go prior to 1.16.x assumes r30 is not clobbered by any VDSO code. That use=
-d to be true
- # by accident when the VDSO was hand-written asm code, but may not be now th=
-at the VDSO is
- # compiler generated. To avoid breaking Go tell GCC not to use r30. Impact o=
-n code
- # generation is minimal, it will just use r29 instead.
--  CFLAGS_vgettimeofday-64.o +=3D -include $(c-gettimeofday-y) $(call cc-opti=
-on, -ffixed-r30)
--endif
+-GENERIC_VDSO_MK_PATH :=3D $(abspath $(lastword $(MAKEFILE_LIST)))
+-GENERIC_VDSO_DIR :=3D $(dir $(GENERIC_VDSO_MK_PATH))
 -
--ifneq ($(c-getrandom-y),)
--  CFLAGS_vgetrandom-32.o +=3D -include $(c-getrandom-y)
--  CFLAGS_vgetrandom-64.o +=3D -include $(c-getrandom-y)
--endif
-+CFLAGS_vgettimeofday-64.o +=3D $(call cc-option, -ffixed-r30)
-=20
- # Build rules
-=20
-diff --git a/arch/powerpc/kernel/vdso/vgetrandom.c b/arch/powerpc/kernel/vdso=
-/vgetrandom.c
-index cc79b96..e164e20 100644
---- a/arch/powerpc/kernel/vdso/vgetrandom.c
-+++ b/arch/powerpc/kernel/vdso/vgetrandom.c
-@@ -7,6 +7,8 @@
- #include <linux/time.h>
- #include <linux/types.h>
-=20
-+#include "../../../../lib/vdso/getrandom.c"
-+
- ssize_t __c_kernel_getrandom(void *buffer, size_t len, unsigned int flags, v=
-oid *opaque_state,
- 			     size_t opaque_len)
- {
-diff --git a/arch/powerpc/kernel/vdso/vgettimeofday.c b/arch/powerpc/kernel/v=
-dso/vgettimeofday.c
-index 4b712fb..11a6941 100644
---- a/arch/powerpc/kernel/vdso/vgettimeofday.c
-+++ b/arch/powerpc/kernel/vdso/vgettimeofday.c
-@@ -5,6 +5,8 @@
- #include <linux/time.h>
- #include <linux/types.h>
-=20
-+#include "../../../../lib/vdso/gettimeofday.c"
-+
- #ifdef __powerpc64__
- int __c_kernel_clock_gettime(clockid_t clock, struct __kernel_timespec *ts,
- 			     const struct vdso_time_data *vd)
+-c-gettimeofday-$(CONFIG_GENERIC_GETTIMEOFDAY) :=3D $(addprefix $(GENERIC_VDS=
+O_DIR), gettimeofday.c)
+-c-getrandom-$(CONFIG_VDSO_GETRANDOM) :=3D $(addprefix $(GENERIC_VDSO_DIR), g=
+etrandom.c)
+-
+ # This cmd checks that the vdso library does not contain dynamic relocations.
+ # It has to be called after the linking of the vdso library and requires it
+ # as a parameter.
