@@ -1,51 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796550064;
-	b=b15AO1IfG9H/kFurThYYCX+g6USH1RstPIdKPO3Q3muSiomh6lbHG2F8atmAdRxtgQ0I
-	 95/DfrE0r2ZNMgD3ZeDajzGVBjPrEB9q/IildlfjzIy2qtdNGBZwPrL1FQBrpGqPuiH6W
-	 ewLMdIk06Id5qsZrpbRKAlqJZ0dNt9tKlzMk9ZNqOxoAm4UcVI+GNHW5J4KckuFDmQvEZ
-	 uV6hsI0k0+nrugLh3K7qoLKkEDITywsMHwKU20OY3UoynrJVob0l4aEM740chalEB4q8n
-	 0RJA57O7QHVDNaOFlBQlc/xQ3Iyio0Q9qi5ADW5ak18F4WzISnUoJprvTQ+5EqxLfsw==
+	t=1796550677;
+	b=iAVl5o0m4QrFeS5tQpgl1bFyi9ZCEog840v31zVtR2f0F1Ra4hUaK+XOSK4cIHkeMbOH
+	 I2jmNRbQbe+ikn/bZmbM7reSk7O6lCVP4Hwc4iB8w5mnZNmWB7ffEc2HYck9NWss0h/nC
+	 t0wS0AzlKX6PVh2DXGO9LT4O83y//OQkESxig3iGwjAT1vNQkkekM5vuxPZvYCZdWXDvE
+	 jTB02B0mmbzluluhWvQTSUklfFBDKL+YzpaLKgtPz6Lc47Z6vwWSxV2sNo+Pz40FKe98s
+	 9MtRnIcoaG1vQRUOXA8ljYrDmWfZnT/TwW4DFLjBTlBs30yeC2QWI29JLRjfQNuPf/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796550064;
-	h=DMARC-Filter:DKIM-Signature:Received:User-Agent:To:Mime-Version:
-	 X-Lms-Return-Path:Content-Type:Content-Transfer-Encoding:Date:
-	 Message-Id:In-Reply-To:References:Cc:From:Subject:X-Original-From;
-	bh=01M6dYPJwx9M0WYpwWf7s6MTtZEWCveiF3RMXjsGH3o=;
-	b=eN5qmnHNLxufa/C7yEKcEYtqweDpjrwSCUGX/ezS845753H3hlWCE47aKkJnt2DsDk/x
-	 +s4RUzUb5xQLIQCg56YuJycPOajyVgs5hnxGVpYjedvkqyYg7aa3Y9REdTxXYND+DjU31
-	 flDPoXKxYIl+hUypPme6KO8cv5hRo/CmaCaWdoRRhrSiuKORo4Os30RTa9VOAT6lIT9zT
-	 4WOB4lyL2AQkDxQSWr9QnuwLUucVPn2x74iKNmpJ/oHSJUqg9/8Iq0Elel9q1cd1TyJ2N
-	 XPoEgd8abMOSMqsE4MhPcvoo8QK4C7RaqCbPSiEA8pGBi25C21hHwAJC22QIAW2zhuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796550677;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=X92MoX7KeboXIsnA07silZq+y4qKse9dUJR03aCvTQU=;
+	b=BIY+nPvzZcIZgJ9FHq/2VUxIcqKCV+ktTMBxl0OjvBtMH+xfmGMVOjxG9VKu9o2A+loE
+	 8/9GuHdnJRctlg/Lq67pelIQBiCc/SD7ky8uuBz2mdJDyaS3v0JIeiuxRIwzS02oYIFSw
+	 EQlcGY/kzosiLhB1NFhHSC3YJ4Sxi+fVjmn87t4Dx09GQ+TGehBpvvGIKDwLWC1v9BNOG
+	 +uOm5YWd7Ijk0+mjqg9IZOYQIOvwnfVpR+nHFV99gSm69iLpBTazyPv8BLXPO/yVp23W1
+	 H6pVvHSBK51Sx2bMV+j5fvGRSUSnRZphZD61ilZGgFd4/0l3CWJrEFefNH2sX3Iq7eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=BsDLg4IS;
-	arc=none smtp.remote-ip=209.127.231.35
-Received: from va-2-35.ptr.blmpb.com (va-2-35.ptr.blmpb.com [209.127.231.35])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA7C606A324
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 09:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA7C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=BsDLg4IS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1796550059; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=01M6dYPJwx9M0WYpwWf7s6MTtZEWCveiF3RMXjsGH3o=;
- b=BsDLg4IS2PNqZwxEpX1UfXBvU4dNpUVi/VVGMeo/cpKVwzw2HRZ8EfnRcoXfkRPy25YdeO
- X+6YtChGtY2JABoe+AWkryTF2fvWyYOZClsiw3kTOZM8adqALEYyprlK/JkgJVUDKc/R64
- cdueulIeQHwCwZ3NPH1teaZTFhP/HKS5TILjAHtbqHka/9QRNFLfeH43wD1zTboP3MdpX1
- bsgMzaydVXUHJCGNif9hJ39jBrKNl4pA0Jwb/7XcVTWhFhrpK3eX06cznOABlNjc+iS3WQ
- ZK/iTI8XAkYGgJibmS5f1AEUHJurCkn5UoosMPf5AObv7Y78mT7nhTgorY4cfA==
-Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 17:40:56 +0800
-User-Agent: Mozilla Thunderbird
-To: <netdev-bot+sashiko@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7971E606A32F;
+	Sun,  6 Dec 2026 09:51:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7971E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jj0pq3r6jz1yTw;
+	Sun,  6 Dec 2026 17:50:43 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id BADD140576;
+	Sun,  6 Dec 2026 17:51:06 +0800 (CST)
+Received: from localhost.huawei.com (unknown [10.67.174.243])
+	by APP1 (Coremail) with UTF8SMTPA id cCh0CgA3IJcJMBVrHN8IAA--.22494S6;
+	Sun, 06 Dec 2026 17:51:06 +0800 (CST)
+From: Xu Kuohai <xukuohai@huaweicloud.com>
+To: bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Subject: [PATCH bpf-next 4/6] bpf, arm64: Defer JIT instruction sync
+Date: Sun,  6 Dec 2026 09:23:45 +0000
+Message-ID: <190c80959b4e35c8eadaa06dd0ed199c9500ebb4.1796545068.git.xukuohai@huawei.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796545068.git.xukuohai@huawei.com>
+References: <cover.1796545068.git.xukuohai@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,281 +71,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b152da9+7f6fbb+vger.kernel.org+tianx@yunsilicon.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 6 Dec 2026 17:40:54 +0800
-Message-Id: <6001d62a-9047-4885-ac94-4dc520f0e9fe@yunsilicon.com>
-In-Reply-To: <179579507899.3135.7831191822723271418@kernel.org>
-References: <20261126145730.70868-8-tianx@yunsilicon.com> <179579507899.3135.7831191822723271418@kernel.org>
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
-	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
-	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
-From: "Xin Tian" <tianx@yunsilicon.com>
-Subject: Re: [PATCH v2 07/11] net/xsc: add the ethernet netdev
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgA3IJcJMBVrHN8IAA--.22494S6
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFyxZryktr1DJF1kKF4xtFb_yoW8XF17p3
+	Z5uF98Aw4Dur4furyfXa1UZF15Grs2qFy7Wa9xGayYkas0vryxXF93K3WUuFWYyryxCw4F
+	vFyDtFW3CF18Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPlb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUAV
+	Cq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0
+	rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x0267
+	AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x02
+	67AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F4
+	0Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC
+	6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxV
+	Aaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2Iq
+	xVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r
+	4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY
+	6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aV
+	AFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZF
+	pf9x07UZTmfUUUUU=
+X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
-On 11/27/2026 11:57 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 4
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] At this commit, xsc_eth_probe() registers a netdev whose ops
->    table (xsc_netdev_ops in=E2=80=A6
-> - [Low] This patch adds calls to the auxiliary bus API.
-> - [Low] At this commit, xsc_eth_wq.h declares xsc_eth_cqwq_create(),
->    xsc_eth_wq_cyc_create(), xsc_eth_wq_destroy() and=E2=80=A6
-> - [Low] Several comments do not match the code.
-> - [Low] xsc_eth_l2_addr_init()
->    (drivers/net/ethernet/yunsilicon/xsc/net/main.c:156) declares `char=E2=
-=80=A6
->
-> --
->
-> net/xsc: add the ethernet netdev
->
-> This patch registers an ethernet auxiliary device from the xsc PCI core a=
-nd
-> adds an auxiliary driver that creates a netdev. The netdev queries the MA=
-C
-> address, sets the hardware MTU, and implements ndo_open/ndo_stop. The que=
-ue
-> and data path are left to follow-up patches.
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/Kconfig b/drivers/n=
-et/ethernet/yunsilicon/xsc/net/Kconfig
->> new file mode 100644
->> index 0000000000000..7428b26295b66
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/Kconfig
->> @@ -0,0 +1,17 @@
-> [ ... ]
->
->> +config YUNSILICON_XSC_ETH
->> +	tristate "Yunsilicon XSC ethernet driver"
->> +	depends on YUNSILICON_XSC_PCI
->> +	depends on NET
->> +	select PAGE_POOL
-> [Severity: Low]
->
-> Should this entry select AUXILIARY_BUS? xsc_eth uses
-> module_auxiliary_driver(). xsc_pci now builds adev.o, and xsc_adev_add()
-> in that file calls auxiliary_device_init() and auxiliary_device_add().
->
-> AUXILIARY_BUS is a bool with no prompt in drivers/base/Kconfig:
->
-> config AUXILIARY_BUS
-> 	bool
->
-> auxiliary.o is only built under obj-$(CONFIG_AUXILIARY_BUS), and
-> include/linux/auxiliary_bus.h has no stubs for the disabled case.
->
-> If nothing else in the config selects AUXILIARY_BUS, won't the link or
-> modpost fail with undefined references to __auxiliary_device_add() and
-> __auxiliary_driver_register()?
->
-> At the end of the series, neither YUNSILICON_XSC_PCI nor YUNSILICON_XSC_E=
-TH
-> selects it.
+From: Xu Kuohai <xukuohai@huawei.com>
 
-Done, added to YUNSILICON_XSC_PCI.
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/main.c b/drivers/ne=
-t/ethernet/yunsilicon/xsc/net/main.c
->> new file mode 100644
->> index 0000000000000..b9e75d7e14e78
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/main.c
->> @@ -0,0 +1,263 @@
-> [ ... ]
->
->> +static const struct net_device_ops xsc_netdev_ops =3D {
->> +	.ndo_open		=3D xsc_eth_open,
->> +	.ndo_stop		=3D xsc_eth_close,
->> +};
-> [Severity: Medium]
->
-> The commit message says the netdev "must not be brought up in this state"=
-.
-> Does anything enforce that?
->
-> xsc_netdev_ops has no ndo_start_xmit. xsc_eth_open() always returns 0, so
-> the interface can be brought up once xsc_eth_probe() has called
-> register_netdev().
->
-> Carrier stays off at this commit, so the qdisc path drops packets. netpol=
-l
-> does not check carrier, though:
->
-> __netpoll_send_skb()
->      if (!npinfo || !netif_running(dev) || !netif_device_present(dev)) {
->      ...
->      netpoll_start_xmit()
->          netdev_start_xmit()
->              ops->ndo_start_xmit()    <- NULL here
->
-> __netpoll_setup() only rejects IFF_DISABLE_NETPOLL devices. Can
-> configuring netconsole on this interface end in a NULL function pointer
-> call?
->
-> Later in the series, "net/xsc: report link state changes" adds
-> netif_carrier_on() while xsc_netdev_ops still has no ndo_start_xmit. At
-> that commit, a plain "ip link set up" with the link up seems to be enough
-> to hit this.
->
-> "net/xsc: add the transmit path" adds .ndo_start_xmit =3D xsc_eth_xmit, s=
-o
-> the end of the series is fine. The intermediate commits are still
-> bisectable, though.
->
-> Would a stub ndo_start_xmit that drops the skb work until the transmit
-> patch lands? Failing ndo_open with an error would be another option.
+Override bpf_arch_text_copy_nosync() and bpf_arch_text_synchronize()
+on arm64 to enable deferred instruction sync for JIT. Also switch the
+JIT error path to the nosync text copy.
 
-Fixed: added a stub ndo_start_xmit that frees the skb and returns
-NETDEV_TX_OK, replaced by the real xmit in the TX patch.
-> [ ... ]
->
->> +static void xsc_eth_l2_addr_init(struct xsc_adapter *adapter)
->> +{
->> +	struct net_device *netdev =3D adapter->netdev;
->> +	char mac[6] =3D {0};
->> +	int ret =3D 0;
->> +
->> +	ret =3D xsc_eth_get_mac(adapter->xdev, mac);
-> [Severity: Low]
->
-> Is mac[] guaranteed to be u16 aligned here?
->
-> xsc_eth_get_mac() fills it with ether_addr_copy(mac, out->mac). It is the=
-n
-> passed to is_valid_ether_addr(), which calls is_zero_ether_addr().
-> include/linux/etherdevice.h documents that both need u16 alignment:
->
->   * Please note: dst & src must both be aligned to u16.
->
-> A char[6] on the stack is only 1-byte aligned. Without
-> CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS, could these become unaligned u16
-> accesses?
->
-> Would u8 mac[ETH_ALEN] __aligned(2), with xsc_eth_get_mac() taking a u8 *=
-,
-> avoid this? The code is unchanged at the end of the series.
+Signed-off-by: Xu Kuohai <xukuohai@huawei.com>
+---
+ arch/arm64/net/bpf_jit_comp.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-Fixed: changed to u8 mac[ETH_ALEN] __aligned(2).
-> [ ... ]
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_wq.h b/driv=
-ers/net/ethernet/yunsilicon/xsc/net/xsc_eth_wq.h
->> new file mode 100644
->> index 0000000000000..35206ddf42f46
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_wq.h
->> @@ -0,0 +1,150 @@
-> [ ... ]
->
->> +u32 xsc_wq_cyc_get_size(struct xsc_wq_cyc *wq);
->> +
->> +int xsc_eth_cqwq_create(struct xsc_core_device *xdev,
->> +			struct xsc_wq_param *param,
->> +			u8 q_log_size,
->> +			u8 ele_log_size,
->> +			struct xsc_cqwq *wq,
->> +			struct xsc_wq_ctrl *wq_ctrl);
->> +
->> +int xsc_eth_wq_cyc_create(struct xsc_core_device *xdev,
->> +			  struct xsc_wq_param *param,
->> +			  u8 q_log_size,
->> +			  u8 ele_log_size,
->> +			  struct xsc_wq_cyc *wq,
->> +			  struct xsc_wq_ctrl *wq_ctrl);
->> +void xsc_eth_wq_destroy(struct xsc_wq_ctrl *wq_ctrl);
-> [Severity: Low]
->
-> This isn't a bug, but these prototypes have no definitions at this commit=
-.
-> The net Makefile only builds main.o:
->
-> xsc_eth-y :=3D main.o
->
-> Several other items are also unused here:
->
->    xsc_queue.h
->    the queue parameter structs
->    the CQE/WQE layouts
->    XSC_INVALID_LKEY and XSC_QUEUE_TYPE_RAW*
->    adapter->channel
->    select PAGE_POOL
->
-> Nothing calls these functions, so this commit builds and links. Later in
-> the series, "net/xsc: add the single TX/RX channel" adds xsc_eth_wq.c, an=
-d
-> the transmit and receive patches use the rest.
->
-> Could these definitions move into the patches that first use them?
+diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+index 3ac287580d22..76d25947ace6 100644
+--- a/arch/arm64/net/bpf_jit_comp.c
++++ b/arch/arm64/net/bpf_jit_comp.c
+@@ -3231,8 +3231,8 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 		prog->jited_len = 0;
+ 	}
+ 	if (header) {
+-		bpf_arch_text_copy(&ro_header->size, &header->size,
+-				   sizeof(header->size));
++		bpf_arch_text_copy_nosync(&ro_header->size, &header->size,
++					  sizeof(header->size));
+ 		bpf_jit_binary_pack_free(ro_header, header);
+ 		/* The private stack goes with the image, see out_off */
+ 		ro_header = NULL;
+@@ -3288,6 +3288,18 @@ void *bpf_arch_text_copy(void *dst, void *src, size_t len)
+ 	return dst;
+ }
+ 
++void *bpf_arch_text_copy_nosync(void *dst, void *src, size_t len)
++{
++	if (!aarch64_insn_copy_nosync(dst, src, len))
++		return ERR_PTR(-EINVAL);
++	return dst;
++}
++
++void bpf_arch_text_synchronize(void)
++{
++	kick_all_cpus_sync();
++}
++
+ u64 bpf_jit_alloc_exec_limit(void)
+ {
+ 	return VMALLOC_END - VMALLOC_START;
+-- 
+2.47.3
 
-Fixed by moving them into the TX/RX channel patch where their first users
-are. This patch now only carries the netdev essentials.
-> [ ... ]
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/adev.c b/drivers/ne=
-t/ethernet/yunsilicon/xsc/pci/adev.c
->> new file mode 100644
->> index 0000000000000..3376ed10ba6ca
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/adev.c
->> @@ -0,0 +1,133 @@
-> [ ... ]
->
->> +static void xsc_adev_del(struct xsc_core_device *xdev, int idx)
->> +{
-> [ ... ]
->
->> +	/* Clear the slot before teardown: the driver's remove callback runs
->> +	 * synchronously inside auxiliary_device_delete() and may re-enter
->> +	 * xsc_adev_add() for this index.
->> +	 */
->> +	xdev->xsc_adev_list[idx] =3D NULL;
-> [Severity: Low]
->
-> Is this comment accurate? xsc_adev_add() is static, and its only caller i=
-s
-> xsc_adev_init(). xsc_adev_init() is only called from xsc_pci_init().
->
-> xsc_eth_remove() never calls back into the PCI layer. It doesn't look lik=
-e
-> the remove callback can re-enter xsc_adev_add(). The comment is unchanged
-> at the end of the series.
->
-> A couple of other descriptions don't seem to match the code at this commi=
-t
-> either. xsc_eth_remove() has:
->
-> 	/* Runs ndo_stop(), so the queues and the HCA are shut down first. */
->
-> xsc_eth_close() only clears adapter->opened, turns the carrier off and
-> sends XSC_PORT_DOWN. Queue and HCA teardown only arrive in later patches.
->
-> The commit message says:
->
->    create the device, program the MAC address and MTU
->
-> xsc_eth_l2_addr_init() only queries the MAC with XSC_CMD_OP_QUERY_ETH_MAC
-> and calls eth_hw_addr_set(). Nothing is written to the device.
->
-> The commit message also doesn't mention that ndo_open sets the port admin
-> status to up.
-
-Cleaned up: dropped the wrong adev.c re-entry comment, the wrong
-remove-callback comment, and fixed the commit message (the MAC is only
-set via eth_hw_addr_set(), the MTU is what gets programmed).
