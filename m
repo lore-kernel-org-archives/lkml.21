@@ -1,95 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796555909;
-	b=C0jFi5lsPOjdOyJ4D7LsJAnF0usupVVHTY+ZaSb4El+dFoRNzG6amlqOrmYk52OaRXQ1
-	 1r7D8TWWLU0psCNG3Ys/f5egw/8rvZIoVSxdXMv+9vSqwEEegQ/rI1/qEKC6LL2/bwGRX
-	 8vkrP6+v96HMGSiPOL5iXZACw9K86tU3Sd3CRRSTQ8o+mFT+fAGLpjG7GuYTc3qMbas5V
-	 qNB7SXWHG0xoeP1BQ1JEvduJwVyJhVuN0dAk0qEMdoWdr8q3Yw6ugS7Od3dkGs/mXuUET
-	 NKQs5GRNVo2BhY86mHLs17xFYRwme8mMBcm9bGUBtE7UkZdqmYEI1lL/bvfXE7Q/aUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796555909;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=OUpVOakdnEeMxDidIeSjWsNRUfuJsgCwYFPe/LOo3CQ=;
-	b=yQzNf4mPS2wmA8vbFTEEWjnoy0YFPovBUj7iaFfo0DUMohVFpBOEklvEZWNSetLWJDpg
-	 Yv8We0PaY2GOzEPUlKOEe74fGMPuEleaWKUeGEcjoCE4ahOySHag32IsnMcmyt9DPWpdX
-	 ClEUJYYo2oyItsxTz5ZY7Z1yZEwulWkt+9TQ95wroYvlt7wU4V63e5T56pnnlKbxd7wZm
-	 XeB/DYX+vJOypsNtNB+KV+faoTb3BBFLQz67WmcYs83uCx0q4F4ExWIZn0+AfUZv+A2Pl
-	 Jnwq3FVIAKEqB1P+2mr/nk48fdPYshA/43u+d5zpJoA1eQj/WJdyPiKVlK/B81/NTSA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bJHhn73c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796555927;
+	b=16N04LZCO4IV3vbzkuGBtt8I5YObvnUni9MG/BiNYzX6ycINDSdetTGoPpLS9ZQjdtjq
+	 0dOegxsTzVQPnLNSxy1u7uZOl7rjUD3vuADn/5lMN2GoPv6N/svkapAvyyeJIgqo4ZVul
+	 51Cmx3dBhJ6BhvWVIYqaOQ51qOyMb92/bxytFxxU7XqxbIbV5nNToKjEsIGGeQa/zfKg/
+	 rC0mUWZK6myRTII8Od8j4ecG2wLFjgulvztcRXun/0a9nyhacUMglEXah/3JZR8u/dx9L
+	 sx4O2hPUcf/t0RA8UN2cqTLEDcGvaeoWXyB8EQ8EJSofr5/F5f9qT8iRwhudsyUOByg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796555927;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yV5H1GGC/nu1kX2NWd9S27kh6u7i4N4QXS7zGb2Jvhw=;
+	b=N8AEzhW+LDfe4pWubIrL8lQaordRXnLI9+bLx/LjHlqLC23sQ/dxVsml19tnVMd3oeoS
+	 P9Lf4+8xGEud4F+/FxiwzbRc4NwuzXS3OkQcdWu8D+A1d5L1omi+ALX9Gljw/PlNFrYNJ
+	 CNbLqcoTKbJGwyaMQiwIE7VikLYVeSbILIsVzXJyvznS4VgipUzb55OcA2Zp3UgHvH1Nr
+	 T864k5PWhm8GyM/tse0KG07DR05VVQTEQVin+gzJopXPooEKzhCzT9d/HbkQ5/N9yD4FF
+	 3HcovLZsdnF6rKQMoviA52Lo8ebk5yXejcYIDr/PD6jEtxjLV3NSjzp/96W5f0VGAxw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mawJgStN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA91606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 11:18:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA91606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C41606A31F;
+	Sun,  6 Dec 2026 11:18:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bJHhn73c
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c51373ae637so155181166b.3
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 03:18:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796555907; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Frzpne3JVSsPx7vBenUyGEBhjnCxgPkKDyvQSyaetAQfLoShavykAcvUcs1Ijifw7O
-         JZuHnnwuMrZLsovQgYuR8CNdNuKEk1s9r+xMc/hOl9uCLYOyLxre9ToYqylr4tkrNN4D
-         oGFc5be4vESLvU0hxdq0I9EToGE+2Rx+lueYdOKUYflhJiA0SIN5I2Pn/2YrEI+KiRT7
-         EvX/p4fR64WYTG9UaJvGxE732aHO/xKjj2P0kAK+WNw7GwM519d1zEY65ZFCCyBDoEjf
-         Hn3lGa3oQP2lCfoZZbER0YqXCwFAi/rh2JrLr3PErIYHtjwd3h87tylXnLL8epXEXDRZ
-         +tbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=OUpVOakdnEeMxDidIeSjWsNRUfuJsgCwYFPe/LOo3CQ=;
-        fh=IM7bK5YB+mzF2RQj2wBH4BxtTa8dPUvcBdRvrW/fTOM=;
-        b=PJG4V/6Zg4u9/qvvtK2g9T4HX5/ZMBcfhi7T68g4F2JQegAOo2CUIf5u+/TNMYxaFP
-         wQqLPqA4cns86fYe4xlBuQAduUWbKAvS+wR8Q1TISxwUkxlZ1tciDyyzwKDMy/xPqDFS
-         gvesVbN6Fp4iN21FJlAqcXJKfkEWSyR6K4P9quP70qDw5BuoQkEKTxgFwMvRacnRHDgE
-         QBDyEVx4h/lrjilZMpxvEaz2jeQ9ynScVsT/WT7lYWOBe1NCPMuI+Ag5r4ZUQRIJwAtH
-         rSijZQ8/oLgiw5xdgQ5o5pRgYuP0kc+TMYLKb3fvW0xGiOwJ57S6I+k+ccIic089MJAu
-         qApw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796555907; x=1797160707; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OUpVOakdnEeMxDidIeSjWsNRUfuJsgCwYFPe/LOo3CQ=;
-        b=bJHhn73coHIQ7Y0dI34l3COHLJxpBXKA4WnUYjTxr6rEZiPZlRnrglpwzniBkz7wfQ
-         mnPSb73mt9q9He+DS9Mtt7FnjiTxgXILBjs/iYKqi/GWlipmiVdErfdbkbK3JYVM/8Dp
-         Le5ye6aYHvOrPxJLQd3Vus81Zn7ZEh+mpXJeaq3+cCywk9XpZCweAvfRWTl8n8tmgKDo
-         4CL+qNENpbRNqoWwajqn6eX9eh3AiIFjeEcSfy5WgBlWU1t67BV95uUi48mJ1ZhKNQSS
-         UMaSAD6aOxV7qxs5RXRVqcnQZN+qdArN8vpz0Q2PyFPD4C/0+X2Y/ruF6xD3Y2PJ71Ai
-         wRHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796555907; x=1797160707;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OUpVOakdnEeMxDidIeSjWsNRUfuJsgCwYFPe/LOo3CQ=;
-        b=IYTGLwjL5VadCpVZyFNiyWdFwLWzAAngcmfBE5zs9SdFksJ+ux13eWiZH7D+jKHyvY
-         c3ghmB4fHQTFPHiBd6JWfh7xY9wFOt4wTgG8brD2W/rMUgbtWvmdC4cewv3dBuFF9GQS
-         BJMkln5Z61nLayFeWoLzjZFQq3pI5NIJXbnvzRgJjgdPKyOGEiqvsAQsUmo9K5wsZL2S
-         yMH9GuvG2EvzzIzNeiZ5EQo616CxR2HdjIfn8ZoywbuG8OALg89m/ZS8h/otwSObIZ75
-         nXULjvUM6UNpeU6TladhrhoRpDVAWbM3AENp+AFkkEyp8dO3m0geKLenedmmtesRZXh4
-         E/Tw==
-X-Gm-Message-State: APuU4Z9Trn0Oi9/SXgN9E7RwD/DOAffpXrUdMMoQXITGeV3O+aYZGd98
-	uSMM7pnTQjQbbiktBEc9xJW34PcmeOGZaisSrkzfOCG9wH81kSgC/EpbpVWqw4S0IQ5c9mRr8hW
-	HVt0PNONJySt/aL43G+nIKt1j+tCLVSChK3dWTv+bbdm5
-X-Gm-Gg: AZFdTZdXDSwkW1SVSwPFnhcocZ4TS6QCDejlh1xnGpnUHmOJshDmfFPzjtRainpG09J
-	Hlj3Wv3kNozMLXAqd+jsJrujqLgE88KcUFdcFSKONGuOfjPSLs9KKtMiDWZAMbJYq+x9/FIJum0
-	Y/ptvsDBuvxYMhHUKLVJvBIPre9VX0icjxAV2HNzsljeNX+9X9t7VhGAbjk9zBU4kt+Ps9Raquw
-	OdHkKiMudzUMP62k4N6njV05i8QLZyRR+KKkGEKbE84mnPyg2hPnSbAXOStirlGMgBSHCqsV5a7
-	AnuSmktKVb+9tbMdoOK2zHEp85CkY4QPAhmJ+JEPzR8k3T2DSXrna+XQqBh5Kpw8T6GLJEhOnb0
-	4W+KmTxwk/Y6ggKEewUTM6fOFi5U+ZveLVCkJLg==
-X-Received: by 2002:a17:907:930b:b0:c51:2497:c64a with SMTP id
- a640c23a62f3a-c5262545679mr488258666b.48.1796555906642; Sun, 06 Dec 2026
- 03:18:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mawJgStN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD221F0092B;
+	Sun,  6 Dec 2026 11:18:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796555926;
+	bh=yV5H1GGC/nu1kX2NWd9S27kh6u7i4N4QXS7zGb2Jvhw=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=mawJgStNdkPbLGzbI+1m/fMAx1GTMD6M/BxWk/55WNEZYVHbHgnfM4iqwFXyPBnaJ
+	 wG10eUlQhQ3Z6WRRmqv14vxTIvKT9ZDiT0oKwjhlYI8kbieM+wLweUMrReRZuaRhq1
+	 J98COJggdAhGI67KRdoaJ0c6CxoGZpCyDdwN9emAZQgSHWOzJYiTwpryI5GCS2zLHV
+	 cRGmcaf1jughYpeX/9u0dxy+ewkq0Wt3Lno+rJCFHmfzdtKoFnXxlPX1NBzxbAjIos
+	 pAF1aLYvB8M0ZBxbooXRQE8exn+qk4HPfuG7JcJ2VLnMxmuq6HjdFdJbCrzznJQe1G
+	 5NyVNna4xM1/w==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,181 +49,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jiaming Zhang <r772577952@gmail.com>
-Date: Sun, 6 Dec 2026 19:17:50 +0800
-X-Gm-Features: Aa3M54pRun1G0lJJjNGvA85B-FsrMJmkmSkmXcI2de8oN_D0UleJ9qtL3XSDJRU
-Message-ID: <CANypQFZ_xTpeMAMNh_yQBsyEMvGYEQ-NeHv=tGghj3LHpR=muA@mail.gmail.com>
-Subject: [Linux Kernel Bug] INFO: task hung in gfs2_permission
-To: Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, Jiaming Zhang <r772577952@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] crypto: tegra - Fix empty message check on cmac
+ final()
+From: Thierry Reding <thierry.reding@kernel.org>
+To: Bruno Meneguele <bmeneg@redhat.com>
+Cc: linux-crypto@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, herbert@gondor.apana.org.au, 
+ akhilrajeev@nvidia.com, thierry.reding@kernel.org, jonathanh@nvidia.com, 
+ thuth@redhat.com, stable@vger.kernel.org
+In-Reply-To: <20261204022632.462133-1-bmeneg@redhat.com>
+References: <20261204022632.462133-1-bmeneg@redhat.com>
+Date: Sun, 06 Dec 2026 12:18:35 +0100
+Message-Id: <179655591562.255673.13069165356010184266.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1390; i=treding@nvidia.com;
+ h=from:subject:message-id; bh=xxbaFiLKshT0O68S5CRHkRwIbRBTfEkBd0dpsfTOM1o=;
+ b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFUSQFSNRnPbgvaP4Q+W8FP5wGhG1wvNqQTn5g
+ LopbbHe9EOJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxVEkAAKCRDdI6zXfz6z
+ odWyEAC3uGHK7jywpw44JB5tyYv5Q6/va4B/14Rer5hKhGF4HmU5QebiWYosvA8TNcx/jrOOS4D
+ JmpnHtWPE1eyBcufoW8LU4VgNEeEO+xQjkBPXkpnTkQ9r8jHE1gzr0fPPs5/xmX4gStRH0mlxWc
+ eh36u2FD4zDQaN8yWMBRNyXGZ7p6W/lvFMoXvh5aocuM8PexWmMc2AQX6qXYpzlYZzpmAZ7CEid
+ BSGPZCpXxVfHHsBxzPMSGPIcOMscBnnrP+hfww1V/e7TM0Fk2WzbEF/naLxGGJXJeyd9rEm+na/
+ g1h3Nk0K2z2AgZUCTVrfVywAT2/d3GD3K2DG/GCCSC9OPfoLCvS65Ko3ccLA34+PxQmeEsNXuLK
+ J6xtNJUW4VgocBu7ed9wsyG5ww4aU2toMKCHkG1+IG2YK74jQxk/VUOcUf+KXvkySdsBfIRcdmd
+ fCGskCMyabSwEaoFt77BK6xaS7uTBtpByHmB8fySZP6dLBYb+7iDcYIMbeZ5clR9ODTWcqjnQ5f
+ onesUtHlzr9r4IfiOeqxpws2TtIz8Xjm7wvnBjuA/zpc/bP1kcGRGGy1CK6HvlnFqbSc8+tCP3q
+ ZVWXdtckewe/rXuxr0qBNTnscz5hBFgxI4WukHPRZIt0pgEGLo0aQkaTw3Me1XavgG4hEUzki0W
+ AOS8QavzSVZW+oA==
+X-Developer-Key: i=treding@nvidia.com; a=openpgp;
+ fpr=88EAC3080149CCF7C08DC89FDD23ACD77F3EB3A1
 
-Hi Linux kernel developers and maintainers,
+> The fallback tfm is being called on tegra_cmac_do_final() with the assumption
+> that the message with nbytes == 0 is empty, however tegra_cmac_do_update()
+> always keeps the last block of the message, full or partial, in the residue
+> buffer for tegra_cmac_do_final(), while req->nbytes is always set to 0 by
+> crypto_ahash_final(), meaning we have a request with nbytes == 0 but
+> residue.size > 0.
+> 
+> Checked on a NVIDIA Orin IGX system during its self-test:
+> 
+>   alg: ahash: tegra-se-cmac test failed (wrong result) on test vector 1,
+>        cfg="init+update+final aligned buffer"
+>   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
+> 
+> And no self-tests failures after the patch applied. From /proc/crypto:
+> 
+>   driver       : tegra-se-cmac
+>   module       : tegra_se
+>   ...
+>   selftest     : passed
+> 
+> This commit changes the check to use the residue size instead of req->nbytes and
+> also free the residue buffer on the fallback path, which was being skipped,
+> leaking it on every CMAC of an empty message.
+> 
+> Fixes: 0880bb3b00c8 ("crypto: tegra - Add Tegra Security Engine driver")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Thomas Huth <thuth@redhat.com>
+> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 
-We are writing to report a hung-task issue in the GFS2 subsystem,
-reproducible on the latest version of linux (v7.4-rc5, commit
-fe6ff8d5d675) and linux-gfs2 for-next branch (commit 02b63d3f6c2d).
+Seems fine:
 
-It is triggered by mounting a crafted GFS2 image whose allocation
-bitmap marks an already-live system inode block as free (requiring
-CAP_SYS_ADMIN to mount), creating a file in a directory, and running
-a concurrent path lookup through it.  Below is the kernel report:
+Acked-by: Thierry Reding <treding@nvidia.com>
 
-INFO: task repro.out:9446 blocked for more than 10 seconds.
-      Not tainted 7.4.0-rc5 #62
-task:repro.out       state:D stack:22384 pid:9446  tgid:9446
-ppid:9445   task_flags:0x400100 flags:0x00080000
-Call Trace:
- <TASK>
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x17c5/0x5b30 kernel/sched/core.c:7437
- __schedule_loop kernel/sched/core.c:7514 [inline]
- schedule+0x165/0x2b0 kernel/sched/core.c:7529
- bit_wait+0x13/0x110 kernel/sched/wait_bit.c:248
- __wait_on_bit+0xb9/0x320 kernel/sched/wait_bit.c:52
- out_of_line_wait_on_bit+0x134/0x180 kernel/sched/wait_bit.c:67
- wait_on_bit include/linux/wait_bit.h:78 [inline]
- gfs2_glock_wait+0xb3/0x2a0 fs/gfs2/glock.c:1239
- gfs2_glock_nq_init fs/gfs2/glock.h:253 [inline]
- gfs2_permission+0x246/0x440 fs/gfs2/inode.c:1997
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x44e/0x5d0 fs/namei.c:653
- lookup_inode_permission_may_exec fs/namei.c:699 [inline]
- may_lookup fs/namei.c:1982 [inline]
- link_path_walk+0x11f5/0x19d0 fs/namei.c:2610
- path_lookupat+0xe4/0x8c0 fs/namei.c:2818
- filename_lookup+0x212/0x570 fs/namei.c:2848
- filename_setxattr+0xae/0x610 fs/xattr.c:685
- path_setxattrat+0x367/0x3b0 fs/xattr.c:734
- __do_sys_lsetxattr fs/xattr.c:775 [inline]
- __se_sys_lsetxattr fs/xattr.c:771 [inline]
- __x64_sys_lsetxattr+0xbf/0xe0 fs/xattr.c:771
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x17b/0x560 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
- </TASK>
-
-Showing all locks held in the system:
-locks held by repro.out/9462: 2, on CPU#0:
- #0: ffff88804b8f4478 (sb_writers#11){.+.+}-{0:0}, at:
-mnt_want_write+0x41/0x90 fs/namespace.c:531
- #1: ffff888054ee4100 (&type->i_mutex_dir_key#7){+.+.}-{4:4}, at:
-inode_lock include/linux/fs.h:1027 [inline]
- #1: ffff888054ee4100 (&type->i_mutex_dir_key#7){+.+.}-{4:4}, at:
-lookup_open+0x226/0x1760 fs/namei.c:4468
-
-Following is the root cause analysis for this issue.  Note that the
-analysis was performed with the assistance of an LLM, and we have tried
-our best to ensure its accuracy.
-
-The hung-task report triggers because a path lookup task sleeps forever
-in gfs2_permission() waiting for the directory's cluster lock (glock),
-while a concurrent file-creation task holds that glock exclusively and
-spins indefinitely inside gfs2_create_inode().
-
-When creating a file, gfs2_create_inode() acquires the parent
-directory's exclusive glock, allocates a free block from a resource
-group bitmap, and inserts the new VFS inode into the inode hash table
-keyed by its disk block address via insert_inode_locked4().
-
-Since commit 4ec3c19d058f ("gfs2: Handle -EBUSY result of
-insert_inode_locked4"), gfs2_create_inode() retries unconditionally
-whenever insert_inode_locked4() returns -EBUSY.  That retry loop was
-meant for brief races with an earlier lookup or failing create at the
-same block address.
-
-On a corrupt filesystem whose allocation bitmap marks a live, pinned
-inode block (such as statfs, rindex, quota, or root) as free, the
-allocator hands out that in-use block address.  insert_inode_locked4()
-finds the live inode in the hash table, drops its temporary reference
-without unhashing the live inode, and returns -EBUSY on every attempt.
-
-Because the live inode stays hashed, the creator task spins forever
-while holding the directory's VFS lock, exclusive glock, and write
-protection.  Concurrent lookups and permission checks block permanently
-on the directory glock, preventing directory access and unmount and
-triggering a hung-task report.
-
-To fix this issue, we can call inode_insert5() directly in
-gfs2_create_inode(), retry with a bounded deadline only when the
-colliding inode is NULL (still being created) or has zero links, and
-otherwise report filesystem corruption via gfs2_consist_inode() and
-fail with -EIO without deallocating the live block:
-
-diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
-index 75fb1a0c9142..2541c04b9d1f 100644
---- a/fs/gfs2/inode.c
-+++ b/fs/gfs2/inode.c
-@@ -18,6 +18,7 @@
- #include <linux/iomap.h>
- #include <linux/security.h>
- #include <linux/fiemap.h>
-+#include <linux/sched/signal.h>
- #include <linux/uaccess.h>
-
- #include "gfs2.h"
-@@ -709,13 +710,14 @@ static int gfs2_create_inode(struct inode *dir,
-struct dentry *dentry,
-  const struct qstr *name = &dentry->d_name;
-  struct posix_acl *default_acl, *acl;
-  struct gfs2_holder d_gh, gh;
-- struct inode *inode = NULL;
-+ struct inode *inode = NULL, *old;
-  struct gfs2_inode *dip = GFS2_I(dir), *ip;
-  struct gfs2_sbd *sdp = GFS2_SB(&dip->i_inode);
-  struct gfs2_glock *gl = NULL, *io_gl;
-  int error, dealloc_error;
-  u32 aflags = 0;
-  unsigned blocks = 1;
-+ unsigned long deadline = 0;
-  struct gfs2_diradd da = { .bh = NULL, .save_loc = 1, };
-  bool xattr_initialized = false;
-
-@@ -846,14 +848,33 @@ static int gfs2_create_inode(struct inode *dir,
-struct dentry *dentry,
-  if (error)
-  goto fail_dealloc_inode;
-  gfs2_cancel_delete_work(io_gl);
-- io_gl->gl_no_formal_ino = ip->i_no_formal_ino;
-
-+ inode_state_set_raw(inode, I_CREATING);
- retry:
-- error = insert_inode_locked4(inode, ip->i_no_addr, iget_test, &ip->i_no_addr);
-- if (error == -EBUSY)
-- goto retry;
-- if (error)
-- goto fail_gunlock2;
-+ old = inode_insert5(inode, ip->i_no_addr, iget_test, NULL,
-+    &ip->i_no_addr);
-+ if (old != inode) {
-+ bool retry = !old || !old->i_nlink;
-+
-+ iput(old);
-+ if (retry && !fatal_signal_pending(current)) {
-+ if (!deadline) {
-+ deadline = jiffies + HZ;
-+ cond_resched();
-+ goto retry;
-+ }
-+ if (time_before(jiffies, deadline)) {
-+ schedule_timeout_killable(1);
-+ goto retry;
-+ }
-+ }
-+ gfs2_consist_inode(dip);
-+ error = -EIO;
-+ gfs2_glock_put(io_gl);
-+ ip->i_no_addr = 0;
-+ goto fail_free_inode;
-+ }
-+ io_gl->gl_no_formal_ino = ip->i_no_formal_ino;
-
-  error = gfs2_glock_nq_init(io_gl, LM_ST_SHARED, GL_EXACT | GL_NOPID,
-    &ip->i_iopen_gh);
-
-The kernel console output, kernel config, and C reproducer are available
-on Google Drive:
-https://drive.google.com/drive/folders/1QdYiq3zrLIv9OW-RGERaXm9OhSaM6Ow-?usp=sharing
-
-Best regards,
-Jiaming Zhang
+-- 
+Thierry Reding <treding@nvidia.com>
