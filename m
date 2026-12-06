@@ -1,76 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582470;
-	b=BdXQSK81pT3DZ34lYmtPsM03btlgcM71nBBDm3MLIrOJFuInRavme5NSCJFAdcNl36d9
-	 I6kTUYA5F0cm/Fy0LX/J3vVP+RTUAP2/7SteuK4pQG0e4z/WfPJurYd7v34nJbNvQPtkT
-	 zveiccSKWkoJdVVxq/hLDdMfyqAKMp1aJueiySFMDqiw0VErGKPq/zolQynSpnowmNulN
-	 gycoP0bnUpeBJfKVnR0nBCt/RjUJNWZ86LKFGN4ea4CEeNB8by+PxgiBc5AAlP16UehEB
-	 /wjFEr8eOmeGO46Ror7iZLLC4yGfp8g0nJ2238JC1oPWuVdF+RQKFtu///054GixSVw==
+	t=1796582709;
+	b=vc+tgti1ZXA5Q5caweUho9N3s/2HbDA/wVCMpzJo828tKfUssFN4w0+HhBksCx90F93L
+	 dXbbpsb++oDJvYHQNNqTIYBYHusVUkwhKLf2sIXdnlF7BIrnfuO0lZdmmZopFrHfLIQym
+	 M955QAKQe8xbBi/DorqaKYJPAlRjaH6Q+DaM6ktKgXhw09P8t5MhGZy6WWaX+6ZzWAq1l
+	 cAX74HHKdUhXXk0KhsVFPzTySnQhXq/fk7aUQ27YAFUSCm2ACzClmS0+W5HNwgyMdsm2c
+	 gI+HRZvLhiLA/xd+3dTuLZgg+76EI50M/5WKVzccL1sQ/n+/ZaExxK83acCtU097z1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582470;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=kpu3WKyNI6X7R//BZIv3zQUBT5OWdqSmfG/cSGB22hw=;
-	b=4RaYRJmHs3ZyVZO24X5ag3a8puHLxJ6LBDLjIKnzruw9P6NAkhzHqVrtgdFA/B+vnv+C
-	 HIDPaOjGZrL+rJRLgEc6Xp7IHP6wUfJBIO1p4kall7SYSoFUGBPvTkVqiUgjjh4EcJw7B
-	 KLLJ5N8mH49dhlluB9SuCfhvS7zEbxQQ1r48gOX9trGWkZBjPk4b40nsyLbJ4IqQV3yQo
-	 F2O3P2Y1hyVnvEaGdY1Wmi8bpqzZq/bmnkMd/W8xlNvvzxXE9YzfS84CqNos3gm2eunQg
-	 herJMrbDn08PH5pXH8wkCGgF/7lQYenf3lg+J3eqmfsOgMchE90q5IYJMl4APjGRs3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582709;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=YbOHwkHxfJ3bTM/CfB2rjrAf2WFQAP5itGxA9F9YLEo=;
+	b=oT5tEyjgmu0S/waLsf1U7niIl74yNw98r1FAxJOXbA66hF0cNhrc71Lgcw/jVlAh97au
+	 mS80qBGCIt6HateBmjWvHYgN6KKl7mtQJGqq9XhE/U1yJkMCoUR+pMBbSSGFTMQTMSo+o
+	 cwMtId42g1CL0nNlR5X8cyEuM5UWE1pULKpdZaPcergPH2eVH6y+K+6TYL7ko3zsZGqcq
+	 Sv/H/SAGWycL7ZYKq1aeIa6DsQ1yTMGWtPvK6QiYxObT6FfXnDQajXM2zjQPUpELPv6/Y
+	 yTyH8bjx36TAnUesHimHHvz0rrst6q2sLnrpoUvvZPOrGQ8wPItixtxWq+qrDZdaRkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.171
-Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBOv6TYh;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1AB606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 18:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1AB606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E8A606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 18:45:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7E8A606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5eaabf28c06so1845676e0c.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 10:41:10 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796582469; x=1797187269;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kpu3WKyNI6X7R//BZIv3zQUBT5OWdqSmfG/cSGB22hw=;
-        b=nImXuvUsmrkLd6Q0aFr0caT5FzcSfgA9pbenOOUWxdA10BB8BhksFUee1vkb2hKP4e
-         I0TMiaRDF7qf1BjPYVhPYEY3ci4+0dIuHK4os25C7sz41TOt3YiLd/w8URAvnnzpWqhz
-         6oDcsuwO+2GDLlDI8prE0S15xwHd0w8+xxCBSi1bGE36s1M+PezUN4SSzNbhZ4QO+7o5
-         T+gMn7Jc4MEggUky9G//Ot1nyupHHx3wCUD/q23ncFm66tJh92rbzsRi/V426lUzQwPo
-         z9/t5Bg9Wg3+ev25f+09aOOO6XMSCToCsk778S7+p3mFxP2uovGF8ed0ZniDtDF5lXOi
-         ltSw==
-X-Forwarded-Encrypted: i=1; AL+hErHynSlEMlhu0K6m0EI2sufR3lVW1J4j7TM4OPs3bO+kuykZ/nNxQwwIJODlNFurjg4e/MEs9R2yE2hniUk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVLu9GeRWKoUcZ1/95fjQJqR47/sxTBqjuI/ZZXHQec2WZV3yM
-	k0hrwmi3E+8FvpDFbEC7z1H57jJeRff2oKuvToL4yTAUTGQ2ctFP2OapRYzwuWLK
-X-Gm-Gg: AZFdTZclA6JrUowN4rgQO3ZRqRCjACkLNkZg8iNaPfa6GCjl8t1SACjZWGnEvM/PrJk
-	iSfH0wPZ4jJD+2dT2ZoGnlOvCUc98540OQTOwyaRxIMtSYcq0wlkYh69eAIBI4UTUt2We6vWlGy
-	ZMDQSUwiK4Ny0+hCfv00TMuPcstgcSpBQIj+wQFUbepxlztbmxIlNqqgv+oTdBr497j1PzlXVkQ
-	Z3OTDKqLcVicm5eYGcgq5LA6EMCH7xCIobTXZfQKg61iIOQUdzFnjzJUmLwq88wrmErOme0A34w
-	+HlLcucx2E6V3VBmHK1iyhwqW/biKBjIA4nJhrx+qWSP4mEI7Vyo38Dwc6+9WG1F0PGOZSGQFtr
-	FtJ5WeaAHhXDrp2yv7KVassWf049CCZ1ZhqqaMvLLHGSBaOXhjwi9Wr403xAFEkxx8qYvoLIeKH
-	X7fWqnLG2iV9dCogvOacqHEhCuwJT8xd/nr9pnGCujzNWQIx2dPADzUrMSVxieN8g10BDEM5Yss
-	A3d2LVWVzyGglFsSQCWzmBNn/20c/6oWAbxBfUpoVUvd0RDn1vfXaNz6SN5DRzP1vzWsxAGu+lE
-	xQcTK1BiT/ejMo5BJgEvFU6JUagIXG7WC0I5a7pqPQiwl3tiekLfmNFVCFEGPpzoOQ==
-X-Received: by 2002:a05:6122:469a:b0:5ea:be1b:1b66 with SMTP id 71dfb90a1353d-5f01caf78a1mr8233739e0c.0.1796582469240;
-        Sun, 06 Dec 2026 10:41:09 -0800 (PST)
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com. [209.85.222.52])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f0354d5201sm1349735e0c.16.2026.12.06.10.41.09
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 10:41:09 -0800 (PST)
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-990703f817fso1419163241.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 10:41:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFzouh8ZwSmAKWX7McVSY5eJ2Z2TN3TRXd8w5OJlrrDNKLBYTooZiXeek1wMlNUZGcvpBOlCTDq6inkuvo=@vger.kernel.org
-X-Received: by 2002:a05:6102:4408:b0:7cc:2712:caf2 with SMTP id
- ada2fe7eead31-7daec7ed319mr7127107137.23.1796582468773; Sun, 06 Dec 2026
- 10:41:08 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBOv6TYh
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 54E9913801EE;
+	Sun,  6 Dec 2026 13:45:07 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 13:45:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796582706; x=
+	1796586306; bh=YbOHwkHxfJ3bTM/CfB2rjrAf2WFQAP5itGxA9F9YLEo=; b=O
+	BOv6TYhp3JdKImzY48CcF4RyjsFuGQm6QItOXHevJuQVsL0CwXhIdhb7o/Ibw9Ez
+	UwaEmTcRukzHLhfI1zT4QJBTls9X5IvXz9e+87SvxplR7JPWGVdBSe6Yd+BTIoCe
+	v17ZmM04UjSNWt+lQwWXqCXxMeKsd1M4Lt1eOgQ02EVSEvvrapNHXTx69crBJHGD
+	LL8DViqyz9bIDNFpRPrv0f8slHMGWgg9POw7w/J1XrKLQqzsr3iikz2xQ4u3zX2T
+	0KKJIiN0Xbb/r0lrSLUqYnOJ9ATCPbSaJuu5OreMKZCn1vGo9JlR/tJZ+FQb21uz
+	ZM06l/wQs4X8Oqx5qVf9w==
+X-ME-Sender: <xms:MK0Vaz22oup_HvKVsXx5CpDt3srLxcZZZ_L2qW8loJBCyT7yOJiOMA>
+    <xme:MK0Va845zdhMCG7dM7MID-ueEUj-g8bcQB9pRbf29FDI_VxY-zrKtYnCRQowHPdBJ
+    VX4QKbBh5Ef19JUEpEDCTIUu9u9Rrs3ffG8GX75UDVLQpW6YX6RHQ>
+X-ME-Proxy-Cause: dmFkZTFai+oLuMtpbj35V3Ki30NQtrOSpuhAG8yDJ99b3Zp8Rpl6JYuiZrAXOMvpPtO/cO
+    OWiRFvXYsl7HWewQ4xaLRQxssYel5bEIlXvvzjxZcRLtp0jRB+9qVc0B3PeB+Pma4Acc3R
+    IY80xurG4ISAy6rT5kRtLg1v99zVmpt1ASFiyki4rM5P2gADwQutfrPqiFPFmUfV1nWFJ4
+    5QUGpl/w2W+N92h3R1UCxxMPws2phFWzRuNc8pxpCmrFrL/HpG2YO4MPPvan0x9Jpm1H8Y
+    SITpW8Pl7ybWmMSY6xJX8EMysWZLyV/ChlpMZLOAoyuj6EeivVhnuU+MprEQkEEJo+Xsau
+    rbOIo80QHBEMdoYUWs/9z8cjh8qo9/TJTF7bXt1XqN6Ob5oJ+/tOfjko2PK5uaK0rHY7h7
+    24w+mbtqjyFCcyE13BuQAWtT3WrvipFFWyATHaDMUlfd9oxMQQ0J6z0gIoArpBnxR0DQAJ
+    TfpbBanNdAqaZ4pEXxEcKz5ocmYc2Mkck7z3k0UzqM3l2BB+f2m1ZlrwFtWHe/dFdDTP6D
+    bb7I1bUzXBiGbRf/NGPU+YmkUB0yVl6/xVxvLS37TyLLjk+aD+nJqk26LJ0yX+fuckJWTa
+    IvFFNh+Mi8I8O3GMnYlONQW157B1F7Bfj0+F74nVnRM+Yy/B/FZGwuoRZeGw
+X-ME-Proxy: <xmx:Ma0Va8-7pFqIqPEUrfsYhlB0Hde1jmlvQqUg_uawgVtm4Gov8-wMOA>
+    <xmx:Ma0VawI_Sox2wIljOx01tx8rOOl_7S13x2iu3BaFUeEp8nQxDPWFcA>
+    <xmx:Ma0Va1iz-8k0GqQSbpXJPgs8yUUgLNkWQial-3uRqEI9vIgOinptdQ>
+    <xmx:Ma0Vaw5TmeONdn1zGIiFg_ClxhJ1arm_9Wmg3dF3qeP3H1D8MO4Qyg>
+    <xmx:Mq0Vaxm6CdOOD9ftguKkD330yfIfcYWXVy2JKuhAtfhL0MgKzaVaZ2Zz>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 586AEF8009C; Sun,  6 Dec 2026 13:45:04 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,45 +83,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261113-fix_deadcode_elimination_for_tt_ram-v1-1-a6aa8e7cb90c@gmx.net>
-In-Reply-To: <20261113-fix_deadcode_elimination_for_tt_ram-v1-1-a6aa8e7cb90c@gmx.net>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 19:40:56 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdUhme0o7TAGxuyWq7=vQozAUNEsKP5gex0bJp5TtskZww@mail.gmail.com>
-X-Gm-Features: Aa3M54qFdrPV6ei_nnfOp8e8vtJHhNWvvX6kTSRpvOdGhE_eqespSzLIfC7jtP0
-Message-ID: <CAMuHMdUhme0o7TAGxuyWq7=vQozAUNEsKP5gex0bJp5TtskZww@mail.gmail.com>
-Subject: Re: [PATCH] m68k: Preserve fixups during dead code elimination
-To: czietz@gmx.net
-Cc: Sam Creasey <sammy@sammy.net>, linux-m68k@lists.linux-m68k.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-ThreadId: AY3ysDcD1Jh7
+Date: Sun, 06 Dec 2026 19:44:44 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Daniel Palmer" <daniel@0x0f.com>, "Finn Thain" <fthain@linux-m68k.org>
+Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
+Message-Id: <9b4ecda5-971e-4e9a-b4e8-1f22c83346c2@app.fastmail.com>
+In-Reply-To: 
+ <CAFr9PXk=FT-=pReEe+xiY_hfYD9B9V4L12O99cJN1j8uSEgVsA@mail.gmail.com>
+References: 
+ <88e752e0bca92c7b65533cc1b334052dd272f8ef.1790842086.git.fthain@linux-m68k.org>
+ <CAFr9PXk=FT-=pReEe+xiY_hfYD9B9V4L12O99cJN1j8uSEgVsA@mail.gmail.com>
+Subject: Re: [PATCH RESEND] m68k: Handle put_user faults more carefully
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Sat, 14 Nov 2026 at 10:16, Christian Zietz via B4 Relay
-<devnull+czietz.gmx.net@kernel.org> wrote:
-> From: Christian Zietz <czietz@gmx.net>
+On Sun, Dec 6, 2026, at 02:46, Daniel Palmer wrote:
+> On Thu, 1 Oct 2026 at 18:10, Finn Thain <fthain@linux-m68k.org> wrote:
+>> Running 'stress-ng --sysbadaddr -1' on my MC68040 system immediately
+>> produces an oops:
 >
-> A kernel built with CONFIG_LD_DEAD_CODE_DATA_ELIMINATION=y panics when
-> loaded into TT-RAM (starting at address 0x01000000) on Atari. This is
-> due to the .m68k_fixup section being removed by the linker's dead code
-> elimination. Thus, the kernel is not fixed up for the TT-RAM address.
->
-> KEEP() ensures the fixups are always kept in the kernel binary.
->
-> Tested on an Atari TT and under Hatari emulation.
->
-> Fixes: 4fbdd56edf1f ("m68k: Enable dead code elimination")
-> Signed-off-by: Christian Zietz <czietz@gmx.net>
+> Tested-by: Daniel Palmer <daniel@thingy.jp> # MVME147 (030), LC475
+> (040), Eltec E17 (2 x 040), Amiga 4000 (060)
+
+Thanks!
 
 Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
 i.e. will queue in the m68k tree for v7.5.
 
 Gr{oetje,eeting}s,
 
-                        Geert
+                                                Geert
 
--- 
+--
 Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
 In personal conversations with technical people, I call myself a hacker. But
 when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+                                                            -- Linus Torvalds
