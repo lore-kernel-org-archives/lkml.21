@@ -1,49 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598496;
-	b=3HhEXCPek7aAY79ROwSA++yTa8IFD6TxUWNDGBglWUkdqESC8gQmZwNUJSzLVuXuBBQJ
-	 Bb9/4umiJdhARqDsLLfy9UrBl7dtIveFzisW7Br9Kfj/V2CDjCXZkvT5ECETuEw78ROUc
-	 iOBGb8B/eSk/e8ahlk3Ql+vjDocyrRK/HxrTZofV81HAxSoF+mrRcPUgrFD++mDQROfDX
-	 YE2iGFu/iobEdvg6AX/FKICb3+LuGsG0QB1cXI9ftXBmG82ooftXG+ECGMkvCbI/vR65X
-	 jrONJjqzdcJwGmartlp1XOHsuAeUPYeGq5W3AylDMsWewDyKrBzhgR40dGM+detMyEA==
+	t=1796598554;
+	b=a+tBszyUg/uSBLbr9CUBtDKhLhBzFeBHHj8Xd5emC1ZGUJmVtLfjZ7cq5xCKK5VwJg0E
+	 WWpfbh6JTC/DOVuSqF5gVqpL4vp83Ql8muoKCuoWLytANlQmJJ4kk8WsAxWoG8ibD31kv
+	 69VlX/pIreQDdS1ZJy7OqZ3Y85gvGqIG1vrYSVlf/K2PwjfyJgBWLRgAb+yGZtts9osZG
+	 624NOrNBA0CggKDoNburbVA1MFpaTEtz+NOOiBiefS8vKQsOQPCq6Ye7ieChY8rKyqXPP
+	 lU+g9vsXPiZgsgv/xUfO/LTsQP/n/qDl6gTjAJG+oNobuZS9Ejnc8bCgZu8t/iCDcyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598496;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1iYn657FNtfScrpsFEFWpSxeC+Dr9YT7Ha8VGLIWKMA=;
-	b=IVQeTVuFyPFATDJ1O/55wJMx9gU60T2gGLfocyNkznyW8xusKtdNC2v46+HoTqHuG6V1
-	 c7NQewj/q5MpFlDxRR25yYhyE+s8c074NkIcYk/hJIpFAQlOHO8vfng+oHuXd+seYD1Ps
-	 NnVJUkhc5nWAcrtqIcM/MqRJ2qYKE16MnkNzy99UD2QBmaghW/slULo8Fun1FBKfnvEDs
-	 uvpFXRZAj9rITbgEhRhRF8Lam8SUfrMV8kaSpeDKZU9LqrIcLXeG9PrOu8ulmalXoqHx0
-	 g4kBA3YOJpeisBQhD5+ISfW5eM2hnYaWRckRMw1xR9RFQ4EJPc/nfMbW4qU1DG1U40w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598554;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Jc5O7xs++9kWO71skZ5EoaiRI4lmjcybcOtp2nZXZGM=;
+	b=GmOoRppEDVb/XYvdNP8fUeuWdNUGcnrPlNw7XDBLXl6Dvan4NNx2SH+E8BUsDdW+AWdM
+	 gzju3601/Fj4FR0PHZCwdW0xqSFbTsck9neVA5jaGdrwAwwndAfi2qLz1rUO3p1jg70CV
+	 ZgOEIbDf6dnzYrzd2XQ7hI2S0I1nEa57hd2453Rg34pEx/cXk5KF4haZZBWEywFhM7ifj
+	 Cir+cVTDYLqfpdT+M4C6S9m17CoYlzzJ9cqyuzmZZmwb5QOq+ziwAJBM4cVIbIYYV0Zjn
+	 oxbyKi2ZP69VurNdqHG3nktRwc9Fx3hyCT5PD00c3fW+DS7TrpeSENfEFO1aWvlKNNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cDKQHKki;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A67FE606A31F;
-	Sun,  6 Dec 2026 23:08:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A67FE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PLr6tlgf;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03DC606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:09:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B03DC606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cDKQHKki
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 37E9E1477;
-	Sun,  6 Dec 2026 15:08:12 -0800 (PST)
-Received: from [10.57.33.69] (unknown [10.57.33.69])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 041D83F86F;
-	Sun,  6 Dec 2026 15:08:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796598495; bh=NAQ6g6ur7DAqs1ZHc/0GwvLtsDtpT1b4rxbftTuXJ3g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cDKQHKkiVPPIEumvbnXrNBJeaEy+Gm+bVgpno1is4DCgv517PRzGCZoluYwtfNx9j
-	 YegbTbVKxiR+ggEjZjpU+L4Yk+qZIvN3MiVsiwIQ04S2Lipb4PG377m4s9t9+PbFKN
-	 8uMBULmsh3KnjYg9kBXFEAVO6QoFFdGBy2Ub69fA=
-Message-ID: <c18b8249-0620-4a42-b887-584d68fce8a0@arm.com>
-Date: Sun, 6 Dec 2026 23:08:09 +0000
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PLr6tlgf
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5198302d38so451737866b.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:09:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1796598552; x=1797203352; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Jc5O7xs++9kWO71skZ5EoaiRI4lmjcybcOtp2nZXZGM=;
+        b=PLr6tlgfWXJH2qAod3e/Ra07TKoMWw7ioCOz7IXgPheWLjs19iOItJJslt/Fo0Gm/g
+         y99WJRnMFa3iw4N4vzuDPaSSWrCk8dLrApS1Typ4EkTLifHJkG4HWsLgSsnf9XnrCDGx
+         +keox2GAMsXDzLx07PLFmH2ZmAy8pohU8KiM1YrnWwF+Sa62KJ6OaY8BPehns/Ptu3+N
+         HJjrdlYSwqj5oSKM9MoYK5OkR/jMFCAqqkellShT6shRchpBcQ1rG5vWzpBggSOtiqQj
+         iY2s4dpwQFJn5/r8w0LMUkvqx5UG3PyUjqLlv4tmYTqOGnYbIpRJ1/ayetqtpeo3Prda
+         /Log==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796598552; x=1797203352;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Jc5O7xs++9kWO71skZ5EoaiRI4lmjcybcOtp2nZXZGM=;
+        b=0kkj9ZgSzNXsVgkN0Cuc7TevVPhOgXt1JA7aDVVJqIczjCvlDx0KkUQYNNosCOu2PK
+         GMe+ZYsHOU2M6CFieBK10Me4IVvu9TjNAKVLyMv7NM3c+4tEDjcUPCL31fBvsol+vJLf
+         H1BfqtPHyXYT2vfwn0Na/xuCX0IKeprknQiSdecfOSx+kUd8ToOAb0QAOK79ps/rdS0h
+         GMPGUgjvCl6eV5uC7SRxk4AlJczFjzjMCw/m8qEPG1j/MIFimyuJRLxFAI9a1DbC+a2a
+         2/SbT/5ijWXmRzOV0mCtB+i4FVM2bdXvhnboq6cjEpw3Jur7WlqMmipy2fTO7cQmELWz
+         NKkg==
+X-Forwarded-Encrypted: i=1; AL+hErEtnxzZUg8lRIjcuxVSer7DKSUruq3g7Te2aGyHB9StnoFYiSd1rCoi56hTegB9kZwzsUmmt0KLnuu6MWw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ERuQxEDO/BzhofYWAXhPq8mBgnRzTh1HVu/LzPVyRLyGOteKI
+	HUuNBIdOGr+baAf3RbXhe3dxXiJJMqvl/bOrO1adWnI6v2AmoGIhvZE0/eT1+F/kEQ==
+X-Gm-Gg: AZFdTZfIJtOrQmmHifd/Co30LoM/73D/CVEdDwzIX2XO6NFWdh0q5GMy3awLqwtu2Mj
+	Z8NjSMIKOhj4D8iEz9c60GID6d9S3c9YqUHNuPPdejatbSZxYRXsABn4nfSgcu4FIT3beYOBGOP
+	JquF7F1EtLhJjAS63ALkPhvv5i+yxkXE/5ICCeR+2dM3vOSsUDinTwNACgyWqtbjs3UQCOCMFsD
+	cidCAYCBR7jj7LzNO2RDVTirYAWGq1fDSEGryaIVCDMKif4w9MM/ZrvO9XNfFHYb5lZG9HA+Cfv
+	pshkf/Z6z5nAgNLbviDpGF06Y1D7k9U4ROkkwxhNMG04RfFRkfzuYveEhWd7kG92NuxnRnCLQSk
+	RHI3DMHDa1/pdlPVYTW4yxI7mkTLO+YxCaGwYsRFs1396+9uwEMqL1N67j1tEPYh74ErlpakzpP
+	ksiiQ7Zi+pu0HoR5mrAUQ3k8WGDhFE6YeDOn64CJWLSqB6IkKJU+9d8+4NWyUprOvrl6+a6Ef1m
+	9MhlQt0BZMh/0hqIhRr1A2JNKysmlMwzNKmq9HzJrvi+91/+2DqmdxiDCmHwxRhuJA1Ijv5Whl5
+	Uuof+SoAjk9JtcsNYD8wiYcxoE/JBJxJ1Y+41cWuVMd9ZMv82AsSaXCvEc1Eor/KxTTj2llDcqI
+	l6uiG8rAVsXQRGIPZnOrcRKP5PkYvz9xmo0bYzj3hkQ70ObXybdX5+zhEJpClB6B/+0DFF2Uojy
+	sojWnp2TiC/HD+2idVE+KbYBm936oMYlZKw4oS4lfmzE7OnW3kO5SQw8Yjm17j5k79jdrQdP1GV
+	TV6tkAWZrb13UOuz0S6zKWi/DMCHeiD6E4YWbYlE4rJkuwN0E6PZ2Gkwo/D7XHyaQcC/EoCdOsx
+	Bp1lSuJ8M7w9Sz61xo1bvYMMIOrSn0D3aczT2RPWVj6H40V4iJUaj8EfZId4eQlD
+X-Received: by 2002:a17:907:94ce:b0:c29:f5d8:9c82 with SMTP id a640c23a62f3a-c52626ccc15mr566668366b.49.1796598552128;
+        Sun, 06 Dec 2026 15:09:12 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b825csm369043966b.43.2026.12.06.15.09.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 15:09:11 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: olteanv@gmail.com
+Cc: andrew@lunn.ch,
+	netdev@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	alvin.sipraga@analog.com,
+	sdf.kernel@gmail.com,
+	linusw@kernel.org,
+	florian.fainelli@broadcom.com,
+	f.fainelli@gmail.com,
+	paweldembicki@gmail.com,
+	tobias@waldekranz.com,
+	daniel@makrotopia.org,
+	linux@armlinux.org.uk,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2 0/7] net: dsa: bridge numbers across switches
+Date: Mon,  7 Dec 2026 00:09:10 +0100
+Message-ID: <20261206230910.647001-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axWZAlNxFFH4Vko6@skbuf>
+References: <20261206100504.1409651-1-julius@bairaktaris.de> <axWZAlNxFFH4Vko6@skbuf>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,44 +118,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 09/11] KVM: arm64: Select protected VM behaviour by VM
- flavour
-Content-Language: en-GB
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-10-steven.price@arm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261204115725.45272-10-steven.price@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On 04/12/2026 11:57, Steven Price wrote:
-> Use the VM flavour when choosing the stage-2 fault lock, fault memory
-> cache, pre-fault policy and ptdump visibility. This prepares these paths
-> for Realm VMs, whose stage-2 tables are managed outside the host.
-> 
-> Move the VM flavour helper outside the nVHE guard so the shared
-> fault-lock helpers can use it.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> 
+On Sun, Dec 06, 2026 at 07:19:57PM +0200, Vladimir Oltean wrote:
+> What problem are you really trying to solve here? What made you write
+> these patches?
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+While working with an LLM on a tag_8021q tagger for qca8k in OpenWrt,
+I had it review the bridge number code that tag_8021q relies on, and
+that review and the ones of v1 and v2 flagged these. I reproduced them
+with dsa_loop in QEMU.
 
-
+Julius
