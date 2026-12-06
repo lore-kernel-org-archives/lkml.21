@@ -1,103 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796534126;
-	b=gWyKNto2dtxPhHXqFHfkq+cqliPDFJxds3nfH6qUbHi2sZfw3Yjl0ovzE8QugBm4tHlD
-	 NiWwKRrdF4iqTlIFlwhUNdehXlXF11y4D1sg/E/UjYuWTbSxn5EDV3LOpp8Sn3CGqNWw0
-	 c42OoK+N4c37xDIU1fcuqFSdtesyhvMKoDSg61erLMRC96naLmp5inVZUk1uDS/YYrfbX
-	 bS7Tzdqk4lN1SqBe+eQB0CXwk7AVd2DvIUGPz8rEqFOIQknteDeMOFRQsZ2EPrBBqWhfB
-	 LMUhmsihiU2G3970qJ/t5H0bda8fTSCHNdTqUVBlH8/d/+u7ea1RI442n0yqVy84tOQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=wu8DZ8eHTylrsMILRpzDMyMsGlLwWPCqD5VXcS5mAWkKzFpsl3GPC2rs6qhOp7om1kqF
+	 6P7u1crE61Oct7HUkiM6JKDeyTNCHTb8U8plN8VJ2PocwrctLXyaDzSpQfNKGirXopKOu
+	 q3Q50TWfCqhvl6TBR23MPc7V3CTBTc+BS62vGR2/RYX4X2EzPH5L5mOnARF0XMJ02w4Ey
+	 wzrhxiH0jsi2v07KwWIZ5ig2DJFw8uMFxjJCe+xEJomXtdiyzvesbTJQC9EVloa+OZL3O
+	 IHrN/ZyY6YpDKVrp33Xj/0VwPMKwv5pbGlNnV+u1unpyYrI6WeQWlEcWj6nqfAYUsVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796534126;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=P7T5dO1NCafsKiGbpiBUeQENBTjJ6lYitYUmPetW8JA=;
-	b=radkvhy5i6qAfySdGDIJLieZw6I79TzND7zQDPlgz4EGK8iHDkO79Tz/8Z3YTRRKsyxR
-	 X7coIj/lwABLx7Z3R3en/NL2XbS/dDFxZnC2i6TI2skld3UAF9KBIy9s1W4sRv2x/6DdE
-	 aqXyurL3O1CNQ5fe+jKY8HlV6DVf0LeR6knqbhJbbNulPGBqr3Sr5iR8MQkkVurYsunfj
-	 0CEcwQeA3t/g31c0jyAojjI3QSrxR/Ljc7N8I+ECWKKtLsH5S5pimOQtpgjmsWbwoHwTz
-	 rCKLgOdcaDFX6iwOEddT4ufFC/cP2clRcs8pjoYqmOwJ+Lt+qPbv81omRMmSByvIHtw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=LVTMDh0c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.32
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010032.outbound.protection.outlook.com [52.101.61.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=c1Y5l3ZUI6OGf0UwKZWKd17hr0XFqs0jqqibRnMfcrU=;
+	b=PHFqF4jnVO4zYY0lYTNcxDwEVILxv55qJdk6aUgPgtAUAnmZg0Hsek59B1B7GkDk82k4
+	 Lh8vjddLvUMIVesmYbVQuaDY6EUCjRdkuRvmBftw6S1A1sRcpyAUVDFPl3p+WZPxJAcgv
+	 06E4Rfoi2CwHl5O6rqDClNco5r1Y+386yBaHJIHA6v+HjFcssTKmJngcG7j/O7t4vA4Qz
+	 BLLii18pbjKvZv8sz6rkGHBEIPLYL/iQCRPnmlskIsEEWepedefxEvwHeIIJ3vs1aPzTj
+	 5kmAJtqJ7DghXpsxkwpg2vNVY8+uUjXKP7zyB3Kby+ofQMz6TrA8mhGihXjJ6A80E6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2h+IuIv;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7564606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7564606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC50606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EC50606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=LVTMDh0c
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mHsp6FzNwRmhLpiFYy/aIey57gNZvh18GlnsoAccbuH760ydP0LhHh1smnUY8nHKo5wR9JLzQFDfxPbs36j+ej4VGj3q6YqbpROLskKs3Lu49sFR0gG1yBRJgl2DPjkEth3oPgbrqEDJJhf8OSrYdGpeXEaCh+IrnN0pxyVRS+styLFgV3y4YFbbpsMN7wSxAsvtlxb2Tz5JSPfNPdr9IAOfRkv8+YHiyg1/m3vGHNtAFJnUwsrWbvsyCjgl/Fr+o++iDiVPJ6CNkbuSD/nQ4XUdQHsg4c8HOl+vDqXgBx9Rsgv0VLtnVazeHMmMxZfq0kuYlLqLOhMoe97yCkTj5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=P7T5dO1NCafsKiGbpiBUeQENBTjJ6lYitYUmPetW8JA=;
- b=pQ+JOsXBj1qbMwCRN5ti/VJhCj4pF42pHYoBnfgx5RMuo+5DQ3QFvkZKXTr2aHJwVDKQx45DF9fMxZRrxICSjYjQu5Bk2/Tj8ful/sEvQ+mO/sFu8+uwQIrcHjfj0BN0/kGsebyrpZrCEE13CCnd26U76/mIdfSvaxX5uO13k8iJ6kzS3UpSLTE94I9cySyGzsnAGCZoSGJUKOh3TcRlML5KNxXga1v51glYLw1XVngA1my644jChMw+tmMnZG6NhkCB6oH/vTLlJQnfcwewr8qyJg8102tpoGZAe922ttjyiylJeTR5uW/wZt7vJ0yVPcErvxBz1RzL6VLUCYt4/A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=P7T5dO1NCafsKiGbpiBUeQENBTjJ6lYitYUmPetW8JA=;
- b=LVTMDh0cmosyNK9QgwI2rpYuQv69mQp2y0jLue52aQzZadS1b7qcnqX700BFuxhvvmgQkfHu4JFzI8FaqJUvstalY7wjPkw0UhHeOZGHbFe6JNWovjTKgYY1tT9t90Snvz3DMH3IdeobXLIfAfpoogyZBuArbjjsTDQ7LxsskAs=
-Received: from CH0PR04CA0004.namprd04.prod.outlook.com (2603:10b6:610:76::9)
- by BY5PR12MB4308.namprd12.prod.outlook.com (2603:10b6:a03:20a::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
- 2026 05:15:17 +0000
-Received: from CH1PEPF0005BD62.namprd02.prod.outlook.com
- (2603:10b6:610:76:cafe::50) by CH0PR04CA0004.outlook.office365.com
- (2603:10b6:610:76::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Sun, 6
- Dec 2026 05:15:17 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CH1PEPF0005BD62.mail.protection.outlook.com (10.167.244.251) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Sun, 6 Dec 2026 05:15:17 +0000
-Received: from purico-9dcchost.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sat, 5 Dec
- 2026 23:15:16 -0600
-From: Melody Wang <huibo.wang@amd.com>
-To: <x86@kernel.org>
-CC: LKML <linux-kernel@vger.kernel.org>, Tom Lendacky
-	<thomas.lendacky@amd.com>, <ardb@kernel.org>, Melody Wang
-	<huibo.wang@amd.com>
-Subject: [PATCH v7 08/10] x86/sev: Register Alternate Injection protocol during OVMF boot
-Date: Sun, 6 Dec 2026 05:13:10 +0000
-Message-ID: <2892342f07b920fc4a73dd9ebc65924e4ad4b677.1796524449.git.huibo.wang@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796524449.git.huibo.wang@amd.com>
-References: <cover.1796524449.git.huibo.wang@amd.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2h+IuIv
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33fb4680717so1348421eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 21:15:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796534125; x=1797138925; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=c1Y5l3ZUI6OGf0UwKZWKd17hr0XFqs0jqqibRnMfcrU=;
+        b=A2h+IuIvn+OUs+k3P8fi3eEKLQH6Zd3VE0+p/0tlKGBYGPpvSV/tlxyV5nlT4Czlrx
+         64YenyKQZE3RtKBFjY/vFZ9kuhYRCgH2BdMzad6x5nObF+S5XDSbxF3+xUO8vzkUz9XW
+         E6U5rh3NZOo3g+o+PUvCyUVFZl9s9nmYo06rLtpC8Hc93dNKEkmUz+HluJ6N0oI6DtAX
+         tYTZ9KNXxec6mRYY5X5cRmapOyNscC+RS6E3xhG0h3kyJVrA7W/B0MNm2rSgOsWqoux9
+         8CgwB4AObGIGCFTZ9+z42cwjDMQePQiiqAX1E/n19WR4u/7dFqPasIj2VuHpmnJr+nB4
+         cmRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796534125; x=1797138925;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=c1Y5l3ZUI6OGf0UwKZWKd17hr0XFqs0jqqibRnMfcrU=;
+        b=GoD4qOUx/CA/+sGlyxyzE5F66TpjeeIR2WA1d0HKfXoepj6GTv1ZICANyPCPIYj0O0
+         WFcve7J+ewSR+43HIn72REfFCTVGelDHd5TxRaBzcuokieUBNXDdgMMAfZgPN9n+sQCM
+         p1AqwnmyP1gA49sFX0hhMKvoRFucLo8KAPJhWU9qkZUgyA12bZO4eJ4q0B64D8PQ9BJp
+         oLcBEGHBcohqTYszglmWecMKJztlUWv1iVOfywkCmBEEKuLJbS7ZAt9jSaPfRTbVSJRE
+         OReznYLiRuB2mmOkL+Obo47VMBdcO6GeQ+zJRoFjJu2/aLrS/O27uvDpIqyaxCmGIR6E
+         8AVQ==
+X-Forwarded-Encrypted: i=1; AL+hErGiXKz5tvA3k0dunBScQ9BQMBRiWEDLM4kXugLhx5pyRRXzKX6GRzkaTRx0DXwpJ6fQlJlCLIRXGe277p8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOq/hn6X+evfToK9ob+XxCkbgiOxjn3M+LLen/kYpC7OfaRok1
+	+Sr4I7Gr7nLOlaGdBXAyxC33Xx6I5UFErBecpd8Guf9XqhSuYld5H4ao
+X-Gm-Gg: AZFdTZdJbvterW64vnB9Q1t6eZ+fJ5ZP5pbgjK1p2BJhbhk18Huo3U7UtS3Ta8hgOkj
+	dIpQySNuczcobGDStH9knl3OGeRBnPMjaaTYVyd0L7Xbk58JTVUCt25s7ffGueVb73Ewd9QdjnU
+	5onF27DlwMBQBLKsB/+VTRdTdC07H2Oo5NRtBmEToc9M+8e+8ZVSpihW3vaK/3od46Zxc2/2aWg
+	VAZ8wf/IrGn/TrvvH5kNAKyZS+wAyC6cRYHp5kkFIh+bOh1QQBDFt/5OAjNArbXRumg00R4GPCz
+	G45vYAh8ly2aBbLw2P0zMT5ymhKJzCfiuLiW24y/1KjqK4POxqWO36p6vByP2PlNTf0iCD0DxzE
+	Qlkchl/ugpxuRwNsWXVr4y/bkx7i0ckTrxDOxrFhVO/VN6O2WoP3duxZLuE6/fMAlJWZiN/RAlg
+	zE7UOAFoYDdkVFozw3w/LfKtRLJBqdBU4dnQ801/dIUbq/Eye9r+Xpb3oZlmEflsLsg3Hz14POt
+	JH9F7bJVriaiwoHtj7stRPYknqVLj7SuweDtVD/3qPCEMfSBHISL/R+723jtUu+UKgzJA7mbmoj
+	kynLXbsL3mhmqPCZwt3qIddTbZSdbqOc8J7xpF5BefzP6VTiDAJUXV18R0v6O7M2K32gHg3zbaE
+	KfUm+nsk6J+WB/k2ORitoKhiYeEW4
+X-Received: by 2002:a05:7301:9f11:b0:386:9a67:3be with SMTP id 5a478bee46e88-38752144578mr9255409eec.23.1796534125207;
+        Sat, 05 Dec 2026 21:15:25 -0800 (PST)
+Received: from Sobhana.localdomain ([152.59.222.253])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm42643132eec.18.2026.12.05.21.15.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 21:15:24 -0800 (PST)
+From: Sreeshankar K <sreeshankar0910@gmail.com>
+Subject: [PATCH v18 0/8] Add initial support for Qualcomm SM7250 SoC
+Date: Sun, 06 Dec 2026 05:15:11 +0000
+Message-Id: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,144 +93,220 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD62:EE_|BY5PR12MB4308:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0f129419-6d1f-48e5-f662-08df5357ea9c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|5023799004|11063799006|6133799003|261009223027099003|3023799007|22082099003|18002099003|261028144727099003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	f2k63OCJLFUaS2goP2xp8BnXK96C6GhDI1eUV0N1gnIuSMTiMRsCtCdLFwJW2z8fVr5bjn2CjgtxOlqXWPGAE4aQmZ8lqgg+eh0T6AkH7JaTNjTPL+348MIrpoFEJo9UJP/pZ2NbXb8lRChPKUIUahg2S5zkPB5RhVcLR62bru4YVD8u8JlvygtYyqVMCXAlUd+B1NsnxqPFpkxHLj1plnW2iQvbQN/lXUnupsyqogm1xgG5S2KeD4ICu6JGaV+AogzjjUgOCgkdCJgoMJuOeDY7a9x5IumMqKw3DNxzdX+b+XgfobMLP7Ps+pIhzoBKtUkYxKYyR+sCzIGViPbDy1hUqEf0Sd7yQYa/DcO1XN9zK7p9AOgD37qJM5v8e5kjWKgvsj/krEEGwCZzUWPqbYsdzFm1miNqnsvbjWGfpY/9W40r1egCo87y2TLOzcf6COQyfNLKw6mSGFEFdj58fS/EafOM8h24Bj+F04PPHH5aqMzOe4ym3AKv72i6qbUZJjU/afo75SBpc/HhkyHit6E09QfsPUjNryLB8auDTd3+8KmtjqyR7YH0xthntmqSqf8iBt3T65osSAIywrXysWYy6kJWJVU2aJUdipLDs/RUTFlTmU0GS1uf/be/jnKMtSTvycBaBTl74US3dhnKT+j4BnF6pf8Ao12WbuECpLqhCskwwPX+/MqTIln169GWFD/JlKKXkyb3ny7lOw7kBw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(5023799004)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(261028144727099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	7xa8+doYvgMgDncNuEF6jme9cf6IUulHLBkjNQaEg85rTqeg/UBYBu/NQyeLZ4q0bVrbAFwZkgv9bBRonpO9KUMeB1vMF1QHnIs3nZNk/kPYovaYXR0zGlLnCRoY3HipgHMTWzWRHxVl/1MSr7EfsIsfNtUlY2uWTJQ/DzCd6bqYz7Ii3XQXUNhG6izMDAjd/9tEHRAcLJaVT8C4UBZNn0VgeuQJ/3FLiIYejR5caa4um8qK3ZNJFx0npwuZDv14D7wEoEFP+wTPgMImvwMw0fnsO4e9PfgoGsrJbvg6fsYLpUWRkBsLjQMT2YP8q8ZPJqYsz+cMOL00OrJx81cQpdRghv7nHn6YiMepgLxokoLtevnqE0P+ctYaUA66AZ6LgNNYAuSq7ikQWMHPYfqhwArlcvshGsohFsKnY9s6JpOTwq3LERCBnatsjmowsrKc
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 05:15:17.2758
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0f129419-6d1f-48e5-f662-08df5357ea9c
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH1PEPF0005BD62.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4308
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAF/vFGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDC10FJSSM
+ xLz0lN1M1OAAkpGBkZmhkYGZrrFueZGpga6lqnmyalmxsmJaRamSkDFBUWpaZkVYJOiY2trAfy
+ EdmhZAAAA
+To: Taniya Das <taniya.das@oss.qualcomm.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Amit Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, Sreeshankar K <sreeshankar0910@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Petr Vorel <pvorel@suse.cz>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796534114; l=9293;
+ i=sreeshankar0910@gmail.com; s=20261029; h=from:subject:message-id;
+ bh=KhQTjIoWlM86q7pj2AUdg+KBtoXulRuLFDTNN/fZlbY=;
+ b=b1FASwqtxdXaJ+I+JjJE/1flnlDZCbZATNOl7Oy1AiZpGjquEaIOEn3nm74GE0h21gWt2ZEEz
+ yhAxFuiZSdeCyBFjFnTZpsVmPZnCikAiaA+txa5tnqvPx9qS7Jk3fKT
+X-Developer-Key: i=sreeshankar0910@gmail.com; a=ed25519;
+ pk=CGSHduvtn2hwLCNRXRc9s/fh6X8PH/zNdp08zC8hOuQ=
 
-The SVSM provides the SVSM_APIC_CONFIG_EMULATION protocol to register
-and deregister Alternate Injection. This configuration must be completed
-before ExitBootServices() is called. Therefore, OVMF needs to invoke
-this protocol early to set up Alternate Injection for SEV-SNP guests.
+This patchset introduces foundational upstream support for the Qualcomm SM7250
+SoC (internally codenamed Lito).
 
-Implement this registration by default for guests that have SEV-SNP
-Alternate Injection enabled.
+SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
+octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
+and 6x Silver Cortex-A55) and Adreno 620 GPU.
 
-Signed-off-by: Melody Wang <huibo.wang@amd.com>
+This patchset is organized as follows:
+> Document relevant device tree bindings (SoC ID, Kryo 475 CPUs, SCM, PDC,
+RPMh clocks/power domains, GCC and cpufreq hardware).
+> Add driver support for SM7250 in socinfo, rpmh-clk, rpmhpd, and GCC.
+> Add the base SoC DTSI (sm7250.dtsi) defining the cpus, PSCI,
+interrupt controllers, clock providers, power domains, and reserved memory.
+
+>-----------------------------------------------------------------------------<
+Merged patches:
+dt-bindings: arm: qcom,ids: Add SoC ID for SM7250
+soc: qcom: socinfo: Add SM7250 SoC ID
+dt-bindings: clock: qcom,rpmhcc: Document RPMHCC compatible
+clk: qcom: rpmh: Add SM7250 rpmh clocks
+dt-bindings: power: qcom,rpmhpd: Document RPMh power domain for SM7250
+pmdomain: qcom: rpmhpd: Add RPMh power domains
+dt-bindings: arm: cpus: Document Kryo 475 CPUs
+dt-bindings: interrupt-controller: qcom,pdc: Document SM7250 PDC
+
+Pending patches:
+dt-bindings: clock: Add SM7250 global clock controller
+clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+dt-bindings: thermal: lmh: Document SM7250 LMh
+thermal/qcom/lmh: Add support for Qualcomm SM7250
+dt-bindings: firmware: qcom,scm: Document SM7250 SCM
+dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+arm64: dts: qcom: Add SM7250 devicetree file
+>------------------------------------------------------------------------------<
+
+Changelog [v18]:
+[PATCH v18 1/8] dt-bindings: clock: Add SM7250 global clock controller
+> Rename to qcom,sm7250-gcc to follow new naming scheme
+[PATCH v18 2/8] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Remove blank line in the code
+
+Link [v17]: https://lore.kernel.org/linux-arm-msm/20261201-sm7250-v17-0-1477c54422e1@gmail.com/t/#t
+Changelog [v17]:
+[PATCH v17 1/8] dt-bindings: clock: Add SM7250 global clock controller
+> Move dt-bindings definition to qcom,gcc-sm6350.yaml as per suggestion
+
+https://lore.kernel.org/linux-arm-msm/20261201-sm7250-v16-0-ff2a373e16d3@gmail.com/T/#t
+Changelog [v16]:
+[PATCH v16 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Make flags unsigned int
+> Wrap the commit message lines to 72 characters
+> Rename mapping arrays to cluster_cpu0x_map
+
+Link [v15]: https://lore.kernel.org/linux-arm-msm/20261116-sm7250-v15-0-6acbb232fef8@gmail.com/t/#t
+Changelog [v15]:
+[PATCH v15 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Update the patch to fix apply conflicts with Linux 7.4-rc3
+
+Link [v14]: https://lore.kernel.org/linux-arm-msm/20261106-sm7250-v14-0-7d167e993f9c@gmail.com/t/#t
+Changelog [v14]:
+Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v13-0-355b65c6f764%40gmail.com
+
+Link [v13]: https://lore.kernel.org/linux-arm-msm/20261104-master-v13-0-355b65c6f764@gmail.com/t/#t
+Changelog [v13]:
+Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v12-0-57fbe9eef978%40gmail.com
+[PATCH v13 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Switch to match data mapping instead of hardcoded 4-4 cpu configuration.
+[PATCH v13 5/8] thermal/qcom/lmh: Add support for Qualcomm SM7250
+> Add 6-2 cpu configuration LMh support for SM7250 SoC.
+[PATCH v13 8/8] arm64: dts: qcom: Add SM7250 devicetree file
+> Place the nodes in acesending order.
+
+Link [v12]: https://lore.kernel.org/linux-arm-msm/20261104-master-v12-0-57fbe9eef978@gmail.com/T/#t
+Changelog [v12]:
+[PATCH v12 1/6] dt-bindings: clock: Add SM7250 global clock controller
+> Move dt-binding definition to qcom,gcc-sm8250.yaml. The device tree
+schema of SM7250 matches with SM8250 for clock-controller node.
+[PATCH v12 5/6] dt-bindings: thermal: lmh: Document SM7250 LMh
+> Add LMh compatible.
+[PATCH v12 6/6] arm64: dts: qcom: Add SM7250 devicetree file
+> Remove cluster wise sorting of cpus.
+> Add LMh node.
+
+Link [RESEND v11]: https://lore.kernel.org/linux-arm-msm/20261029-master-v11-0-2c29e382162c@gmail.com/T/#t
+Link [v11]: https://lore.kernel.org/linux-arm-msm/20261016042432.824-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v11]:
+[PATCH v11 2/5] clk: qcom: Add Global Clock Controller (GCC) driver
+> Drop hw_ctl clock branches
+> Populate default values for GDSCs
+
+Link [v10]: https://lore.kernel.org/linux-arm-msm/20261015051926.13752-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v10]:
+[PATCH v10 2/6] clk: qcom: Add Global Clock Controller (GCC) driver
+> Update .halt_check and .ops are per the review.
+
+Link [v9]: https://lore.kernel.org/linux-arm-msm/20260901092447.3028-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v9]:
+[PATCH v9 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Make all clk_init_data instances const across the driver.
+
+Link [v8]: https://lore.kernel.org/linux-arm-msm/20260901070717.20513-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v8]:
+Same as v7. Resending the full patchset as v8 due to a transmission interruption during v7.
+
+Link [v7]: https://lore.kernel.org/linux-arm-msm/20260901064357.20055-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v7]:
+[PATCH v7 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Fixed missing (struct device *dev) in gcc_sm7250_clk_regs_configure
+
+Link [v6]: https://lore.kernel.org/linux-arm-msm/20260824150156.1310-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v6]:
+[PATCH v6 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Make all clk_init_data instances const across the driver.
+
+Link [v5]: https://lore.kernel.org/linux-arm-msm/20260824130437.2771-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v5]:
+[PATCH v5 13/13]: arm64: dts: qcom: Add SM7250 devicetree file
+> Reformat multi-entry phandle lists (domain-idle-states) to '<&a>, <&b>'.
+> Reformat multi-entry tuples and string lists (qcom,pdc-ranges, qcom,tcs-config, reg-names)
+  to one item per line.
+> Enable QUPv3 wrapper globally by dropping 'status = "disabled"'.
+> Move compatible property to first.
+> Remove clock-frequency property for timer.
+
+Link [v4]: https://lore.kernel.org/linux-arm-msm/20260821154030.2514-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v4]:
+[PATCH v4 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Update .fw_name with .index
+[PATCH v4 13/13] arm64: dts: qcom: Add SM7250 devicetree file
+> Added missing capacity-dmips-mhz and dynamic-power-coefficient for cpu@300
+> Added power-domains for cpus and apps_rsc
+
+Link [v3]: https://lore.kernel.org/linux-arm-msm/20260821081125.4522-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v3]:
+[PATCH v3 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Updated the way of registering critical clocks.
+> Made some more clock critical.
+        GCC_VIDEO_XO_CLK
+        GCC_CAMERA_XO_CLK
+        GCC_DISP_XO_CLK
+        GCC_NPU_CFG_AHB_CLK
+        GCC_CPUSS_AHB_CLK
+        GCC_NPU_BWMON_CFG_AHB_CLK
+  These clocks are flagged as critical in gcc-lito.c
+
+Link [v2]: https://lore.kernel.org/linux-arm-msm/20260819152545.3934-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v2]:
+[PATCH v2 12/13] dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+[PATCH v2 13/13] arm64: dts: qcom: Add SM7250 devicetree file
+> Added SM7250 cpufreq hardware
+
+Link [v1]: https://lore.kernel.org/linux-arm-msm/20260818080754.4362-1-sreeshankar0910@gmail.com/T/#t
+
+Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
 ---
- drivers/firmware/efi/libstub/efistub.h  | 11 +++++++
- drivers/firmware/efi/libstub/x86-stub.c | 39 ++++++++++++++++++++++++-
- include/linux/efi.h                     |  2 ++
- 3 files changed, 51 insertions(+), 1 deletion(-)
+Sreeshankar K (8):
+      dt-bindings: clock: Add SM7250 global clock controller
+      clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+      thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+      dt-bindings: thermal: lmh: Document SM7250 LMh
+      thermal/qcom/lmh: Add support for Qualcomm SM7250
+      dt-bindings: firmware: qcom,scm: Document SM7250 SCM
+      dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+      arm64: dts: qcom: Add SM7250 devicetree file
 
-diff --git a/drivers/firmware/efi/libstub/efistub.h b/drivers/firmware/efi/libstub/efistub.h
-index a3b589c7d81c..062c9806c5d4 100644
---- a/drivers/firmware/efi/libstub/efistub.h
-+++ b/drivers/firmware/efi/libstub/efistub.h
-@@ -177,6 +177,17 @@ void efi_set_u64_split(u64 data, u32 *lo, u32 *hi)
-  */
- #define EFI_MMAP_NR_SLACK_SLOTS	32
- 
-+typedef union sev_alt_inj_register_protocol sev_alt_inj_register_protocol_t;
-+union sev_alt_inj_register_protocol {
-+	struct {
-+		efi_status_t (__efiapi * sev_register_alt_inj)
-+			(sev_alt_inj_register_protocol_t *);
-+	};
-+	struct {
-+		u32 sev_register_alt_inj;
-+	} mixed_mode;
-+};
-+
- typedef struct efi_generic_dev_path efi_device_path_protocol_t;
- 
- union efi_device_path_to_text_protocol {
-diff --git a/drivers/firmware/efi/libstub/x86-stub.c b/drivers/firmware/efi/libstub/x86-stub.c
-index 3c3259739d69..07a4aeec1ba7 100644
---- a/drivers/firmware/efi/libstub/x86-stub.c
-+++ b/drivers/firmware/efi/libstub/x86-stub.c
-@@ -786,6 +786,42 @@ static efi_status_t exit_boot(struct boot_params *boot_params, void *handle)
- 	return EFI_SUCCESS;
- }
- 
-+/*
-+ * When the guest is running at VMPL2 with Alternate Injection enabled,
-+ * register Alternate Injection before ExitBootServices().
-+ *
-+ * Return true in the first conditional to mean that this is not an Alternate
-+ * Injection guest and boot can continue. If it is an Alternate Injection guest,
-+ * both failure to locate the protocol and to register it, means fail the boot.
-+ */
-+static bool svsm_register_alt_inj(void)
-+{
-+	efi_guid_t alt_inj_proto = OVMF_SEV_ALT_INJ_REGISTER_PROTOCOL_GUID;
-+	sev_alt_inj_register_protocol_t *proto;
-+	efi_status_t status;
-+
-+	if (!IS_ENABLED(CONFIG_AMD_ALTERNATE_INJ))
-+		return true;
-+
-+	if (!early_is_sevsnp_guest() || !snp_vmpl ||
-+	    !(sev_get_status() & MSR_AMD64_SNP_ALTERNATE_INJ))
-+		return true;
-+
-+	status = efi_bs_call(locate_protocol, &alt_inj_proto, NULL, (void **)&proto);
-+	if (status != EFI_SUCCESS) {
-+		efi_err("Alternate Injection registration protocol not exist\n");
-+		return false;
-+	}
-+
-+	status = efi_call_proto(proto, sev_register_alt_inj);
-+	if (status != EFI_SUCCESS) {
-+		efi_err("Alternate Injection registration protocol failed\n");
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
- static bool sev_prepare(void)
- {
- 	u64 unsupported;
-@@ -796,7 +832,8 @@ static bool sev_prepare(void)
- 			unsupported);
- 		return false;
- 	}
--	return true;
-+
-+	return svsm_register_alt_inj();
- }
- 
- static void efi_get_seed(void *seed, int size)
-diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 1bdb4639acef..3ceefc0066e2 100644
---- a/include/linux/efi.h
-+++ b/include/linux/efi.h
-@@ -444,6 +444,8 @@ void efi_native_runtime_setup(void);
- #define OVMF_SEV_MEMORY_ACCEPTANCE_PROTOCOL_GUID	EFI_GUID(0xc5a010fe, 0x38a7, 0x4531,  0x8a, 0x4a, 0x05, 0x00, 0xd2, 0xfd, 0x16, 0x49)
- #define OVMF_MEMORY_LOG_TABLE_GUID		EFI_GUID(0x95305139, 0xb20f, 0x4723,  0x84, 0x25, 0x62, 0x7c, 0x88, 0x8f, 0xf1, 0x21)
- 
-+#define OVMF_SEV_ALT_INJ_REGISTER_PROTOCOL_GUID		EFI_GUID(0x3cf00587, 0x2329, 0x4c44,  0xb1, 0x84, 0x8f, 0xd9, 0x87, 0x00, 0x42, 0xe0)
-+
- typedef struct {
- 	efi_guid_t guid;
- 	u64 table;
+ .../devicetree/bindings/clock/qcom,gcc-sm6350.yaml |   13 +-
+ .../bindings/cpufreq/cpufreq-qcom-hw.yaml          |    2 +
+ .../devicetree/bindings/firmware/qcom,scm.yaml     |    1 +
+ .../devicetree/bindings/thermal/qcom-lmh.yaml      |    1 +
+ arch/arm64/boot/dts/qcom/sm7250.dtsi               |  803 +++++++
+ drivers/clk/qcom/Kconfig                           |   10 +
+ drivers/clk/qcom/Makefile                          |    1 +
+ drivers/clk/qcom/gcc-sm7250.c                      | 2277 ++++++++++++++++++++
+ drivers/thermal/qcom/lmh.c                         |   74 +-
+ include/dt-bindings/clock/qcom,sm7250-gcc.h        |  163 ++
+ 10 files changed, 3326 insertions(+), 19 deletions(-)
+---
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+change-id: 20261206-sm7250-9e7ce63caf85
+
+Best regards,
 -- 
-2.43.0
+Sreeshankar K <sreeshankar0910@gmail.com>
 
