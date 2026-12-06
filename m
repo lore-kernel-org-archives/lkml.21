@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796540951;
-	b=koJtyFvbibpfmwdKSDJ1ZakeYca57O/Ux/X7GgwSnJNPAKnvGb6lrZX6ZedLjrb8zG8N
-	 3e8k5B92+Ktl3EQN57r0mMlsLaWOEWLZsLOZQhn2FYlK5gBJJ2EWjFw3CXR66INcFmhgi
-	 9h7YIpaIsy+DyQTfDEzngrCFTxIQDX12yiBlooberIMZTnML3ml6A9kPIfGV9jmO2GIcR
-	 iuPETTUXmee/C03l+nMfhpm3+Tq7C+02xRzTUnA7Z62MUy9arSZMNrk9/yMlAFAvZRqEB
-	 C6W12Sf7Aaybd2fQ86mYtjqy5Q5rLXlnz9CUSdWrkG3nB8q0p74GMB4d6AH1LrGeajA==
+	t=1796541026;
+	b=kn8gqPDU4DP3qk3YgzhWIReHfJ4qvTKdQ19MWnJxxxZUAsJL4ootcVhTVSSlnIpDrVty
+	 hKas2Yr06W8IYPv+7ny++Vqvj2VN5RftELf+om7iwn1kQIP3JOOHhyD4nAch8wD/jjQll
+	 jOf2/sZQ9W81cbNAdR7vXygYsN05GpNcJC9sfR+Ii/ObBgs8JuJSVwAFjGsjDmVazXvpH
+	 c8y83xrwmYuvAZXa7CsojvRZ8o9eDQEc3POCPOxTGjWHL794FQIUasDHlNkpd8hHEIjZS
+	 ZLu8XVATNcVbl1qYW6Racj+VxtZka+J3YkS9+KPdYKcQwxxScC9YZrh/mP23ICFE3Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796540951;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=CA/QTXeQ77Arb1Ic4KXv5/fp7tebDw/2r/A4QZ7reAQ=;
-	b=AvvJHHF368QzP+3TvFEWi0HUsBe6nSVA3wKHjRTo5/xkf6UspiN9NVUM6myNcNbMC9A9
-	 okC0I8Fvh/GPZ7jHxdtDWVO4vArMr/SUuvJ5E47Jn71M3vopUETT0H4gaFSp9GAaL/rgt
-	 56Qn2djrnPAQayVP16W6F79PxiKK5ZfwuexLBpJBp0qMzXk4F7G/SvB4WbOKUTQ9ze447
-	 QGDQLZx+OIPWhCAuBza8idGHVza+0XA3ne0KjpMFq1kQXlSyFWVp1bEdqpW9RdnAxOObH
-	 dxoUSlg8eglXv+Si+/qHr0KWvkFctBUmyqMgxyxiaudvnfcFlZnZPbQqwsP3i/WmAyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541026;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hPLQE/LSS5QDynvUNKCXWviQ8HVaZ4RuaTSPpPAKc0I=;
+	b=vYkreLmJZLqM11UE9bxlQ5kY57K/ffy5+ZP+z3+88ojeUOHZzQuzTnn0OBqUcyLmIRoX
+	 e7zCcxpYnZr0ikKdBevBWQ3TFDWuJ2kEUFM5bPFQYIHq3otOQBAve5ayKHP8QDOd9SZoF
+	 ZPMzpDRswRgouAkrRH669awKEXFYBRGv2tIPSUunYZAVRp7OMidFn+ycsvbGJmV5eiMPb
+	 T9wHwwHjRMz4Ov/RaEboLVnNLk19oW+yMpaXKWNsggiOklMMKzAlNAzTA2A1OQ2QvbZgv
+	 zBbzPnIUsSEf44hePRl6dtKNWxxahyWhsje/fQigzHoY0AqCx0IfjLXFGV9ZKQppoUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fzKW9F0B;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DbgdBBk4;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD33606A321;
-	Sun,  6 Dec 2026 07:09:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD33606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69AF4606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 07:10:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69AF4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fzKW9F0B
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id D35E0C026F4;
-	Sun,  6 Dec 2026 07:09:20 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 09A40604C0;
-	Sun,  6 Dec 2026 07:09:08 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 289A411EA179C;
-	Sun, 06 Dec 2026 08:09:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796540947; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=CA/QTXeQ77Arb1Ic4KXv5/fp7tebDw/2r/A4QZ7reAQ=;
-	b=fzKW9F0B/GQ8PZfMNwvC/q1N2TrQoRAf6rYyaFB62i1qkRAQXKZrTyG/GpDBc0YzfansQ7
-	Uq6jpJEyYjAhEOosek82Qlo+t1bD90XkYULJdPmhqc5CLzImQOcuAdrU3cP6lTGS+WELZr
-	qdz33hnaa8cx84qPzKKR6AXGhEhMFw7W0tKl6j6zlZtZMVbcdxJu2RJzO8FswPHuSsMRkv
-	xVb1dCPIwlB4vFgkAcpP6iNCHwBKF5NbIG4QPEeAyQRlxwElNO5+wAPJXpZvR6xQxDs1Rx
-	wbv+p/8RHEnhUAJavA9ZKYLGl1slFW4JccGstDE7v0V2S/sxo+6kQAiOHdVSIg==
-Message-ID: <33b49886-7cfb-47af-9e71-3014ba1b39cc@bootlin.com>
-Date: Sun, 6 Dec 2026 08:09:02 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DbgdBBk4
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so17438425e9.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 23:10:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796541025; x=1797145825; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hPLQE/LSS5QDynvUNKCXWviQ8HVaZ4RuaTSPpPAKc0I=;
+        b=DbgdBBk4GDcbHXoVNi6lV7ed+sTqcKU9CVEi/3L2SGvcCZ8jVbrmB1PHBmqZhl6wAb
+         8HxSepC4mV3VH0UKnZolyr25CGZdStIL6wvuCRUNlUK4T/YGsrDBZzLZ/SMzhs+X6jsF
+         MtT9vreJ2PQtHJsx6tsoGiyktTXmKUA9cgTEcziNhUCSBnmWz4xsAEOpClOvtFvWdt0C
+         WEUHon2nhbfHeOd1hPZ86XH2SLWCKl7tu3GVWhtyVRQObXhPn1rGSgIDGlK14S9bGft8
+         t07PDE35cnQ39+i+0Y3Cj+Un3/xsgeg/pWQaysBziPtlkN4/4+3EcBKK7dHwQG49gqsW
+         kBRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796541025; x=1797145825;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hPLQE/LSS5QDynvUNKCXWviQ8HVaZ4RuaTSPpPAKc0I=;
+        b=sb0ctKnnaaKG0QoUxBNwHUXl84af/k4TgbSBjaZE8pHtcKcbCS55wjGYwvwi0oG+9n
+         W3EnWdUlAjP5mfutcbqOX3bhUXjgqQFmvrKxpPqNTEsBPSkXP3f0iXqlwiPIO9w9Ypzc
+         154eD8nW4YMBjRzjw+f4SOgiWBg9ouq9bD3IHIraWafbf/Iup+Aw8hcyoexV9xv29QXa
+         ZcSLdSFNQrA3IEoK897u5sjWeYAuIJKrTnC+7gAtZanUqn+F84PjGquTNsh18BDu+UAC
+         2vwX7jSs71BcZpWWOrZuI1DCbetoWNY2USF2wWJaNqkvt+SMd/LKmDKmW4CTE1Vlh8Yo
+         vxYw==
+X-Forwarded-Encrypted: i=1; AL+hErHHsA2rzHlbUZgk59RM0j/oFU/QoVdZl7PeBgQyGnkWTIOjG6ddp4oEfDgazLeWQEezooXt5iMTcf06CAs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+379r/ULcjuxK+xvqco1b4LagYTo6AFlvGU2Tz/vtyjtIqB/9
+	6KqIfbr4eVHU+l6Blhu8lXon5U085RG8X5fcEO/6Mmn3MYdu2GBdduLD
+X-Gm-Gg: AZFdTZeoOyLjFQVW0QOlbh79TQRMplXgClVXyQSrZdbAidCwTaH74Nt5407AMCE05Af
+	xTzck1idT6DhTBqS6gyMPg/DzneVsvyUaSIamHTupClXtBkkf9L/ICDQ1MEvJlkk0BxbhspOROj
+	Gq7d7ukZCCgS0PuGrzvKziAD83pfV3HqLM47BK2faBs0T7gneoU8m7O00ZTGoc/gf97cFpdUX4Q
+	nhROtHQO9EFc2+hDQrNFcI/PFC9M90m0/pLM8hXt1Rz8qRd+LD7PqesTaNMoZDUyKXit4GeWyKv
+	UhqB9rgGKl4HKdgI83Pm22ikrhtwkld1jWYPfX4/mMjZwnq/iqNw1VNXL/FbM4J56GXMu8eaN39
+	CigKoU2yFiq0jRtW0JM+hFLzjbVa71B5gDBClAnvKQpS5mfGF3NKDyjkS01IKH6lzyJgLa5USo7
+	Fwhralax7nuLGQPEdYuZ2Ldg71FCZGRJdeioXxERhkoBbFvpj6faKvOvosXALN/EAKvWHkDLcNe
+	wGSVOULlIuL9zJPPiRvC81/UidB92yYiE3+NDWZLt0gQgew8U0Q4/Ppk/waIpyrIgk7LG6/HPn9
+	0C4eG4JAazVMHRSzPgSXVWzqltNAA8fC3RQaUHKjbyphZ6lY0VqszRyIkIuMd6e7oxmOgYrgHOK
+	CDILuavdr/LY/KeWskSfbB18QPxY0KGDzzqLV66xNpiiDX9lNYzM3yb1rIKpvVCtp1ch4iTk8+G
+	Pl5YEi5/nk0LOT
+X-Received: by 2002:a05:600c:354f:b0:4bb:be79:2d with SMTP id 5b1f17b1804b1-4bbeb8cafc3mr143397755e9.12.1796541024597;
+        Sat, 05 Dec 2026 23:10:24 -0800 (PST)
+Received: from localhost.localdomain ([31.223.101.75])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17160desm93147895e9.2.2026.12.05.23.10.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 23:10:24 -0800 (PST)
+From: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+To: Jon Mason <jdmason@kudzu.us>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Allen Hubbe <allenbh@gmail.com>
+Cc: Koichiro Den <den@valinux.co.jp>,
+	Logan Gunthorpe <logang@deltatee.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	ntb@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+Subject: [RFC PATCH 0/3] NTB: ntb_transport: Lost link-up after a late link cleanup
+Date: Sun,  6 Dec 2026 10:09:56 +0300
+Message-Id: <20261206070959.8519-1-kaynak.oguzhan0@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,70 +102,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v1 1/1] r8169: disable EEE on RTL8168h/8111h
-To: Oleksij Rempel <o.rempel@pengutronix.de>, Andrew Lunn <andrew@lunn.ch>,
- nic_swsd@realtek.com, Heiner Kallweit <hkallweit1@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Dennis Piecha <d.piecha@ymail.com>, stable@vger.kernel.org,
- kernel@pengutronix.de, linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-References: <20260925071040.2137178-1-o.rempel@pengutronix.de>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20260925071040.2137178-1-o.rempel@pengutronix.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi Oleskij, Dennis,
+ntb_transport can stay link-down after both sides have loaded it. The
+event at probe time sees the link down and queues link_cleanup; the
+peer's link-up queues link_work; if the cleanup runs after that, it
+either cancels link_work, or tears the new link down, or clears the
+scratchpads while the peer writes them. In each case nothing sets the
+link up again until the next link event.
 
-On 9/25/26 09:10, Oleksij Rempel wrote:
-> Force EEE off on the RTL8168h/8111h (RTL_GIGA_MAC_VER_46) at PHY connect
-> with phy_disable_eee().
-> 
-> Commit 202fef9bbbf5 ("net: phy: realtek: fix EEE advertisement write on
-> the internal PHY MMD path") made EEE actually advertise on the generic
-> Realtek PHY; the write had been a no-op before. On the RTL8168h that
-> un-masks a latent defect: once EEE negotiates, RX silently stalls after
-> ~7-20 minutes. The carrier stays up, no counter or dmesg moves, and only
-> "ip link set down/up" recovers it; disabling EEE keeps the link stable.
-> 
-> Root-causing the RTL8168h LPI/RX path needs hardware not available now, so
-> disable EEE for this version. Use phy_disable_eee() rather than dropping
-> the version from rtl_supports_eee(): the latter also skips
-> rtl_enable_tx_lpi(), whose disable branch clears the MAC TX-LPI bits (ERI
-> 0x1b0[1:0]) on link up. rtl_hw_start_8168h_1() does not clear them (the
-> RTL8402/RTL8106e init does), so a warm reboot from an EEE-active state
-> could otherwise leave TX-LPI asserted while the PHY no longer negotiates
-> EEE. Keeping the version EEE-capable preserves that clear path. This also
-> covers the RTL8168M, which shares RTL_GIGA_MAC_VER_46.
+1/3 orders the two works: link_work does nothing while a link-down's
+cleanup is pending, and the cleanup queues link_work when it is done.
+2/3 retries link setup on a zero peer MW size instead of giving up.
+3/3 keeps the scratchpads (except QP_LINKS) in a cleanup before the
+first link-up, so it does not clear what the peer is already writing
+for this link.
 
-I recently got a bunch of quad-ports RTL8168h/8111h cards with the same version
-info that you report, and I'm using these to test EEE kselftests I'm planning
-to upstream next week.
+What this does not cover, and why it is an RFC: after the link has been
+up, a cleanup still clears all scratchpads and can do so while the peer
+rewrites them on a real bounce. The peer keeps retrying until it reads
+ours, so with 1/3 and 2/3 it normally writes them again, but a clear
+between its last write and its read would leave us with an incomplete
+set; and a clear between the high and low halves of an MW size gives a
+wrong non-zero size for windows of 4 GiB or more, which 2/3 does not
+catch. I did not see either in testing. Also, 3/3 assumes the
+scratchpads hold nothing from an earlier link at probe time, normally
+true after our ntb_transport_free() or a device reset but not after a
+crash or kexec. A clear at probe while the link is still down would
+cover that, unless the peer can write them then. Closing all of this
+seems to need a change to the handshake (a generation number, or
+clearing on the link-down event itself); I would like to hear which
+direction you prefer.
 
-I tried to reproduce this issue with multiple peers :
- - Intel i350 (igb driver)
- - mvpp2 + marvell 88e1510 PHY
- - mvneta + 88e6341 switch and its internal PHY
- - mvneta + 88e6176 switch and its PHY
+This applies on top of Koichiro Den's "[PATCH v4 00/15] NTB:
+ntb_transport: Miscellaneous fixes" [1], which reworks the same
+functions; the race is older than that series. Not for stable as is.
 
-I tested multiple loads: just pings, high-throughput tests with iperf3, mix of
-UDP + TCP +  random delays, this has been running for multiple hours each with
-this patch reverted, and I didn't reproduce any of these stalls.
+Tested on two KVM guests joined by an emulated NTB device (qemu-ntb
+[2]), not on NTB hardware: guest A loads ntb_transport, guest B 0-30
+ms later; the link must come up within 10 s. A test-only change [3]
+delays the cleanup work by 200 ms to force the order; kprobe traces
+(ktrace=1 in [3]) tell the rounds in which the cleanup ran after the
+link-up event on A:
 
-Any chance the original problem was on the link-partner side maybe ?
+                     rounds   cleanup after   link came up in
+                              link-up         those rounds
+  v4 series              30   10              0
+  + this series         100   100             100
 
-What was the partner's HW (PHY + MAC) in that case, and what kind of traffic
-did you use to trigger that ?
+With the v4 series the 10 window rounds were the only failures; with
+this series all 100 rounds came up. Without the delay, with four
+busy-loop processes on A while it loads, the link did not come up in 4
+of 560 rounds with the v4 series and in 3 of 115 rounds without it
+(short runs: without the v4 series the guests stop at the removal-time
+bugs it fixes). With this series 200 such rounds all came up; such runs
+hit the window only once or twice in 200 rounds, so the forced runs are
+the real test. With this series the unbind-under-load test (use_dma=1)
+and the load/unload test (use_dma=1 and 0) in [3] pass, 100 rounds
+each.
 
-It's not very urgent on my side, I have enough i350 ports to run the stmmac CI and
-the eee tests when they land, but TBH the realtek cards are cheaper, and if I could
-use these in my setup to test EEE that'd be awesome :)
+AI (Claude) was used to write and run the tests and to write the
+reports; I ran the tests and confirmed the results.
 
-In the meantime, I'll keep running long tests with this patch reverted, see if I can
-reproduce that...
+[1] https://lore.kernel.org/r/20261127020533.2481725-1-den@valinux.co.jp/
+[2] https://github.com/oguzhankynk/qemu-ntb
+[3] https://github.com/oguzhankynk/qemu-ntb/blob/ntb-transport-teardown/docs/transport-teardown.md
 
-Maxime
+Oguzhan KAYNAK (3):
+  NTB: ntb_transport: Run a pending link cleanup before the next link
+    setup
+  NTB: ntb_transport: Retry link setup on a zero peer MW size
+  NTB: ntb_transport: Keep scratchpads in a cleanup before first link-up
+
+ drivers/ntb/ntb_transport.c | 60 +++++++++++++++++++++++++++++++++----
+ 1 file changed, 54 insertions(+), 6 deletions(-)
+
+
+base-commit: 0aa2e6bc39f17e1199345aaf21278e3ea25e6036
+prerequisite-patch-id: b954941a7a66ae77636ddc401305db31689138c9
+prerequisite-patch-id: e6ed5be0fbead6a3c00bbc42153eabcaf42d11fb
+prerequisite-patch-id: 3f510b83fbf9240c64ea6115de25ac8ef8642529
+prerequisite-patch-id: 8a4e919a25055c8f3bbed01def07b5bfbbcc25fb
+prerequisite-patch-id: 4145d6956e9f03f3c425f093b68f6b617290302b
+prerequisite-patch-id: a83d11a915d2edd5ee5ffb82f7656cda47161545
+prerequisite-patch-id: 06ff83ea4246b902816f01268849e6f5edc7cf64
+prerequisite-patch-id: 1add4889fcfc25e4e111c0103ca947ad301e2e4c
+prerequisite-patch-id: cdfac2a4b47b92c9b5c454dbd047577284190c94
+prerequisite-patch-id: 1bafe7eb5b5db9a3fe355162d6ac30d3cc77507e
+prerequisite-patch-id: 050f5390a0004e80e56187512162195e657dda36
+prerequisite-patch-id: 369b25058434db698967792ac21df54d0f6a4dd3
+prerequisite-patch-id: 91c68f035371cd778436877a73afba71e07ae881
+prerequisite-patch-id: 8e043b113b4d5538a30c4df4babc1d70ba227474
+prerequisite-patch-id: bd22304fa63b345a852032f369fa98bc19e7b2ab
+-- 
+2.34.1
 
