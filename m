@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796520006;
-	b=OOsK3bj7w210kifLIAOepEDxy+3tqR2m3eyMFAjAMCXLVkL/qnIiz/F7vMsItA3MOhsz
-	 QJ4FwR7J+8TipEqJyE1qmREo1EASAXSlgQSEE0EjHhG8u7+m2lFA1oa+zLgZZ1+hagSPO
-	 QWcKWFZEFDsfjfJNvrkLnV9ArMDQu5HaQKGC+e4UF8W3Hh5gDW/dKVv5UnzfThL5MlpGp
-	 FcMPjz4AptgJ7AJQBWmkVRywRlPqB7Pwu0fSlg8vLpEsmE2x99qth6dxfE6hyX8tPigdL
-	 m58yYBaA63Blt101m4pbFcIm428N8lzD7lKo4DV1fT1nJb6iCPH6jRcMWs45uj5QsYA==
+	t=1796520064;
+	b=lzsOhLO/N5Xnrts9HnhM7kZDjZwSrEZa+FeOJ4huS+JLj2r2SNShwg/QZ9sFxqiNkCgR
+	 C83VcEAPJHBO0YwVxIwVoDQ0ZD9npbFd9eml6gCXHP/E+MhXq87L/Y1Tum4dkXH5qXCne
+	 G9vnAxm2UsVbcmKUTMjjxkucoJ2EtEPn7VuJ10ig9Lr3w1trIDbhb+sZzyxzSOAaZJQ1Z
+	 sMgtDPHjNobeP+LJg63mcx/qS3BwWj2QWBfkE0RT9oS9Dr1zpu5B/WiKV2ai9+8Phez+R
+	 i5WA+7VtIgptFlqb9SL/87AbCBZPy/s3cT1hNX5232KXiINP1ABeya0yKpX+/LG3fvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796520006;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=rkiKskx7tI/poizGdtCgsWpb2x8HkeEkWkDIF8VslD8=;
-	b=nxYLi2eGnvJQ4cVV7JEaSeucRx60yUbPXN4vBb+lVgg7rdmvWOnDXsV89P+hEhy+X+fN
-	 XGxi9DBx53TPHPMICEupNHp1YZgxWNZ0T7reKAsLJ5I86MHVmCrpQyZJ4/6cqwbEK7mwS
-	 1T5bWHUx2SlNRtEQR82Makpzdwsnrt2W+NfAoM1iJMkNmCvAQ8sFZyvcK+2xL9arCoGOl
-	 qmAb2VKMrxACVvcCre4AeNYxHVKOQIyCou4iX7INROoNRs6zRtXVLf9TyGFxiRcV3+HIq
-	 g/AcSavloCwzP0mkMgEnbBZC6bo+FHYlbnLjaHPqOuPXnHro8CFe2Ik3T/y+2PxzF+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796520064;
+	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
+	 References:Date:MIME-Version:Content-Type;
+	bh=vQmNY68rGwqe55uDnNV1Y0dTv3lyr0OM04sG8qzMbBQ=;
+	b=G71AKoUaKwtqB3IfNxSxfxIIeODXAzQ7RZa+l/KNu7XidlJ4S/rAp9G6NfJtubWhKHLi
+	 HktAFd5DCvwj72lRuiTIxsd0KjC41ZWOVmf00vPez7f7oFfr0+uPBqW53eEYJhZovIfS2
+	 brBZsAmw4NaiR1aKSWjlsBuovoXe/E1JZRG90oSayYbud35fXb47C0UmDFCFFWN5qh53b
+	 KX3MW26Mx96u9pzi3SegJUy4ZiiKIqbUFxF7t18KItDxr0iEeKuxJNBqXGpKbKuobxX6Q
+	 bzoWXYVlsiWyQtIyOTzEjZ7EWLxLCdF4TSR6zIStmnSzymfqLXzzQ8Fy3ACDST8G+Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYy4tOnH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eq3ulQqF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB85606A31F;
-	Sun,  6 Dec 2026 01:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345F2606A31F;
+	Sun,  6 Dec 2026 01:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYy4tOnH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E2B1F0092B;
-	Sun,  6 Dec 2026 01:20:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eq3ulQqF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F6031F0092B;
+	Sun,  6 Dec 2026 01:21:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796520006;
-	bh=rkiKskx7tI/poizGdtCgsWpb2x8HkeEkWkDIF8VslD8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=oYy4tOnH1pjT3dMDPEHG94cdMkO/Hp2x72/Hky+/erHRAIObJiGnMOST6oYxoBNiQ
-	 SyvOHCfIZkxmU3LHCMOfEnvNV2OUD/wSLZmLrPZGc3hT9bTnJOTr/ialf0pnYURcLl
-	 fOU0/lOgQJgM6Ej0o4s42ZYcr8Uh6RwoDma6XGbIgxBNp7qQ6xRBTvT5GU9MDQ1LLV
-	 jfStmRK9u6FNefOmD3eW/3ZopyDeZuccXfMgyVJB6A8SNF4QAAu5R7djAsjV2AWCaI
-	 p225+gwy5iZE2e0dbVj3NKwq+hE2PG7hHZWwxnat+1zWtWEb2D25D/Gw5eNSTUYFc0
-	 oMaNWJcDQ25xA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A9C3808236;
-	Sun,  6 Dec 2026 01:20:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796520063;
+	bh=vQmNY68rGwqe55uDnNV1Y0dTv3lyr0OM04sG8qzMbBQ=;
+	h=To:Cc:Subject:From:In-Reply-To:References:Date;
+	b=eq3ulQqF7G8a/5AMPkGES0LY8m6FkJQac4YPpj/IcmZ2vJoR2VVNpPUjqJOhRunFy
+	 EW1ydg8l3FD2r1DktMNfKOUdsMIW7MCMkBvSjInUZOTcvJlcedYfU4FZaXXDa2HTJa
+	 Od+W5BSzHFzIVjd24chF4rnfMI12lt/xGzJn0M6/H10G5Ny9esU30P9bedbZbgrts5
+	 7qD+yLcb4UxdBpFXfhEHRPrzf5NLDwnSYfm79KwdOQdwqXCZmzB8JWxo2r4K1qO8yu
+	 +cBdqlALlLRUF9H8esqe166iSvMGklIr9xpeZme30SK0c/wMIrq/YUk1mFV/zxVOyY
+	 54MqVSRrhFS8w==
+To: Tal Zussman <tz2294@columbia.edu>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,  "Martin
+ K. Petersen" <mkp@kernel.org>,  "Darrick J. Wong" <djwong@kernel.org>,
+  John Garry <john.garry@linux.dev>,  Luis Chamberlain <mcgrof@kernel.org>,
+  Jens Axboe <axboe@kernel.dk>,  Douglas Gilbert <dgilbert@interlog.com>,
+  Bart Van Assche <bvanassche@acm.org>,  linux-scsi@vger.kernel.org,
+  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] scsi: scsi_debug: fix protection information for
+ writes
+From: "Martin K. Petersen" <mkp@kernel.org>
+In-Reply-To: <20261110-scsi-debug-pi-v1-0-539829902b3a@columbia.edu>
+Message-ID: <yq133sbfbm2.fsf@mail.kernel.org>
+References: <20261110-scsi-debug-pi-v1-0-539829902b3a@columbia.edu>
+Date: Sat, 05 Dec 2026 20:21:02 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,52 +62,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf 0/2] bpf: fix skb->transport_header after a decap
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179652000515.2425581.10650750224611390266.git-patchwork-notify@kernel.org>
-Date: Sun, 06 Dec 2026 01:20:05 +0000
-References: <20261205012513.15379-1-mason@kernel.org>
-In-Reply-To: <20261205012513.15379-1-mason@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- bpf@vger.kernel.org, netdev@vger.kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, john.fastabend@gmail.com, sdf@fomichev.me,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, nhudson@akamai.com,
- linux-kernel@vger.kernel.org
+Content-Type: text/plain
 
-Hello:
 
-This series was applied to bpf/bpf.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+Tal,
 
-On Sat, 05 Dec 2026 07:56:13 -0500 you wrote:
-> Hi everyone,
-> 
-> These are AI generated fixes for two bugs in my commit 33be492c2e23 ("bpf: Use
-> the inner transport header after a decap").  A decap with bpf_skb_adjust_room()
-> can move skb->transport_header to the wrong place.
-> 
-> - Patch 1: nobody has set the inner transport header, and its offset has
->   wrapped.  The kernel drops valid GSO packets then.
-> - Patch 2: ESP still has to encrypt the packet.  It gets corrupted or dropped,
->   and a very short one can hit a BUG().
-> 
-> [...]
+> With DIX enabled, blocks written by WRITE SAME or WRITE ATOMIC(16) on
+> scsi_debug fail the guard check when they are read back. A filesystem
+> made by mkfs.xfs on a previously formatted device can't be mounted, and
+> xfstests generic/770 fails on XFS.
 
-Here is the summary with links:
-  - [bpf,1/2] bpf: Don't use an unset inner transport header
-    https://git.kernel.org/bpf/bpf/c/90224f13bdc7
-  - [bpf,2/2] bpf: Keep skb->transport_header for ESP offload
-    https://git.kernel.org/bpf/bpf/c/b9402346df88
+Applied to 7.5/scsi-staging, thanks!
 
-You are awesome, thank you!
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Martin K. Petersen
