@@ -1,53 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796573664;
-	b=GXsq77FvlxhDyXFuIixiMXeq0syR6Br1nwFvWGTPr0mQQBVlf3C61MDWkLP5EpUnVAaM
-	 LCr6J66J012wj+6WQrSB2bFdU3RpiZoZ69PGwbM1tFEUYyRtZs4UyzVQ91VG2z8yLs+g1
-	 xXj1AcYRM1nNJ41Rk6KTxNnCebwJ+mL/FEy/dfrk67Qvhx3L35NfnFPeVOKLhQ3MTD+Hk
-	 VO6Fjo22Cj2e9nfuRTd4Hm8H+gvZqVHQE8VF7V5gvv3gTnRMbBEqLu40KeZvAfHsmUEq7
-	 KmWU5dqwIDGfrwbZrpAGJ1p7RLMfbg8qxH2GEjimNHKF6focQnSyYPWk2UKbRFpoAIA==
+	t=1796573798;
+	b=p8FmsPlbDDab09NTdwKVX8LF4oY5UVQd5CljVyieJBKLTO2L2lWy6xcBeMfkjHSl4mvo
+	 5vidylVz9NuCjM+IaNRtTAVdI0YcDYWA7NIWsHZxuSpWg4/FA8Pn1gYzQLbCCB2zd/zlV
+	 pxoDDFZMG6lE4LRd9ZAac8LCqeYq2vpddZig4yQRlFNkXAhimTDQ3xcHjU5F1kK9wbmbd
+	 cRM+PSvjLkYDCJygC10UEseyYYoCHa1wl8c0IV1f1FQPHyIDLfSL3TheW9UaVw5kSb0BZ
+	 QuHYaVpOFHl837VzAyVRiUDDnJlH6rWmwrUhmkmPcBR/q2x9zchexXMbhcRUruDU03A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796573664;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=cYRmv4m/rNQhrZhY3jkYL+iepR0nqNIXVKNzN39nBvA=;
-	b=zeOclOckn0oHGc40Uk+yP0tUv85TH8GiD0NcFaXRETlt8Omg1n7+JARhnG0iaqWZuIen
-	 vCRdHAccJBDrEj7tX3mj515ib4Ty9/XkBfx5fo3rVjak4MsgjQOSHojhkOOVQApf7Cuvs
-	 HxyWATMECTr3Dt5CuulaTf7r1YtjehUp/3SWqrxCi16kmJsaAtWavKkmxiSXbAcX+o2uW
-	 3TmFd2Swel/rQ/W87Q1SDKEV7AZbQeoUtSQcaaNEFwNxiCgmhf5j4z2f29g+ZNRsc/Een
-	 rEI0LBmsgl21XDH3Ywab44o2aY70S4N8+9V4V9Ck3VVcfC2/jp+ULlNaBI5gwYi/HPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796573798;
+	h=DMARC-Filter:DKIM-Signature:To:Content-Transfer-Encoding:
+	 X-Original-From:Content-Type:Cc:From:Message-Id:Mime-Version:X-Mailer:
+	 X-Lms-Return-Path:Subject:Date;
+	bh=9Kq0npbONv0RtEsj4TxyTHTpbAqvK0CMDiF+3l1nnCU=;
+	b=CPPWBNpo8r2gCj/4zuLvxg3xNPzOCGqflBZBnJ40ftLcnH4FpYLNBH7LkOxAZOKJHecq
+	 wdCTpgtGUSyvdjhO+wVq3Smni9LU6y44LBja+AeQTppmS3fGPQBSYmKMFwjFhP5wh7CRe
+	 gnr8e1dSxAldERi6XQyB98DTAywvesHkKLNkJf79kYZWbqmxduF26ed6DYfI4AF10k4PH
+	 WGYfbbT82zEBFUOpECAIjepFLyyBvMSg9wLZBh5YIIQlIcRm/if+Cp2BI8IcK7pe9vw5b
+	 mpelB9TumkTHuUp6pYtz579oWi5kG1CR+8Brxs3cpX1NowBgxtWt06dIreWQA689HHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B5D8606A31F;
-	Sun,  6 Dec 2026 16:14:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B5D8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=cYRmv4m/rN
-	QhrZhY3jkYL+iepR0nqNIXVKNzN39nBvA=; b=dEYncADD+eAxxnn++pNUxM+vsj
-	yr1NwHparj7xb1oZSrUgBBGrsNxmnzd/dvVZZ0XHw8GbkqSZwr316lIfCQDPBDBO
-	rAKRJi6+ESGglx6uOxmYiEqpsHqsQE5uXs1KGz+A9egFdKhty+qHYW1W+9CU61HJ
-	Z34dqDnGQVDlQ+lXU=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkCmypDciRVr0FwAAA--.213S2;
-	Mon, 07 Dec 2026 00:14:20 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Stanislaw Gruszka <stf_xl@wp.pl>
-Cc: linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2] wifi: rt2x00: fix debugfs file release after device removal
-Date: Mon,  7 Dec 2026 00:14:19 +0800
-Message-Id: <20261206161419.17946-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Ji8W2wve;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 375B1606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 375B1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Ji8W2wve
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796573789; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=9Kq0npbONv0RtEsj4TxyTHTpbAqvK0CMDiF+3l1nnCU=;
+ b=Ji8W2wveaj+YFfJ5aP0TXWvx4hZ/NQluZIJcOhemyyxGSh0NnwUJhcgPPr1WPLjJSpcH6R
+ L2n0WSLAk1budBxx3gbS6jV6lBnxJxf/+iQ0uQ/peu2WmnSMIc2YzsJaHaj9KJ+S6jpaDy
+ ELFAuQT5swFetjlZvfasil196p9SdGmyztd0VG1yPKIbgGjDdp3zhJHUeiYa2KR3Hm6c4H
+ wLj/jAngyPzU1U+cQO+5Am9Gs7Anj+5vR5fyLnLCdQ9GKGrFynFKxDD8Vcw3mtqmyJSF7w
+ l8M/N+hmMSX9IRXYsWcmfckernWRkD4EjiV1LZj5C74I1QOGoOzH+4FndqAIfg==
+To: "Bjorn Helgaas" <bhelgaas@google.com>
+Content-Transfer-Encoding: 7bit
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Cc: <linux-pci@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Message-Id: <20261206161608.55780-1-zhaogongyi@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,148 +58,236 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkCmypDciRVr0FwAAA--.213S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxAr4DAF4rCrykJry7Aw47Jwb_yoWrAw18pa
-	n8CayYyrWDJr43urZ7Aa1avFyS9asxKrWUAryIvw1YyrsYgryrtry0yFyS9Fs8ur1kAr1U
-	Xa18trWjkrZ8A3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUVQzsDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUTD2sVd14IBQABsA
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Lms-Return-Path: <lba+26b158a5b+b426bb+vger.kernel.org+zhaogongyi@bytedance.com>
+Subject: [PATCH v2] PCI/VGA: Serialize per-file resource counters and target publication
+Date: Mon,  7 Dec 2026 00:16:08 +0800
 
-rt2x00 keeps its per-device debugfs state in struct rt2x00debug_intf and
-stores the pointer both in inode->i_private and, on open, in
-file->private_data.  rt2x00debug_deregister() removes the debugfs
-directory and frees that structure, but file descriptors opened earlier
-survive the removal.
+Concurrent unlocks on the same file can both pass the zero check and
+underflow a resource counter. On close, vga_arb_release() can then loop
+over the inflated count with interrupts disabled. Syzkaller reported an
+RCU stall in this loop:
 
-Closing such a descriptor later calls the file release callback, which
-debugfs invokes unconditionally after removal and which is not allowed to
-assume that i_private is still valid.  The release handler therefore
-purges an skb queue that was already freed and then calls module_put()
-through the freed structure:
+  __sanitizer_cov_trace_pc+0xc/0x70
+  vga_arb_release+0x1a2/0x330
 
-  BUG: KASAN: slab-use-after-free in skb_queue_purge_reason
-  Read of size 8 at addr ...
-  skb_queue_purge
-  rt2x00debug_release_queue_dump
-  full_proxy_release
-  __fput
+Use priv->lock to serialize counter updates, including the zero checks
+and decrements in unlock. Drop vga_user_lock after unlinking the file,
+since final release has exclusive access to its counters.
 
-The same happens on the suspend path, where rt2x00debug_deregister() runs
-while the device stays around and a new instance is registered on resume.
+Initialize the card slot and publish priv->target under the same lock
+so slot initialization cannot race with counter updates. Keep the old
+target if the card table is full. In unlock, read the target and find
+its slot in the same critical section as the counter update. Take a
+target snapshot under priv->lock for read, lock, trylock and decodes.
+Keep the VGA arbiter calls outside the per-file lock.
 
-Keep the structure alive until the last debugfs file is closed.  Add a
-kref to struct rt2x00debug_intf, take a reference on successful open and
-drop it when the file is released; rt2x00debug_deregister() drops the
-reference owned by the registration.  Concurrent open is serialized
-against removal by debugfs itself, so no reference can be taken after
-deregister() has dropped its own.
-
-Fixes: 95ea36275f3c ("[RT2x00]: add driver for Ralink wireless hardware")
+Fixes: deb2d2ecd43d ("PCI/GPU: implement VGA arbitration on Linux")
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
 ---
-v2:
- - Correct the Fixes tag.  181d6902b6ba only renamed the ring dump
-   callbacks to queue dump; open, release and deregister kept their
-   lifetime handling.  The release-after-free has been there since the
-   driver was added, so point at 95ea36275f3c instead.
----
- .../net/wireless/ralink/rt2x00/rt2x00debug.c  | 24 +++++++++++++++----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+Changes in v2:
+- Register the card slot under priv->lock before publishing the target.
+- Use priv->lock for target snapshots and the unlock slot lookup.
 
-diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00debug.c b/drivers/net/wireless/ralink/rt2x00/rt2x00debug.c
-index e0bca06c7094..d762d835a750 100644
---- a/drivers/net/wireless/ralink/rt2x00/rt2x00debug.c
-+++ b/drivers/net/wireless/ralink/rt2x00/rt2x00debug.c
-@@ -12,6 +12,7 @@
+v1: https://lore.kernel.org/r/20261205131649.84007-1-zhaogongyi@bytedance.com
+v1 review: https://lore.kernel.org/r/sashiko-outbox-251576@kernel.org
+
+Testing on fe6ff8d5d675: the RCU stall was observed in 4/4 baseline runs
+and 0/4 runs with v2.
+
+ drivers/pci/vgaarb.c | 47 ++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 37 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
+index 3e58b2c05c8546cacc00ba8b881f625c195e0c83..b2beba560fe1a52cad1ce551037c2ebd12013212 100644
+--- a/drivers/pci/vgaarb.c
++++ b/drivers/pci/vgaarb.c
+@@ -1085,11 +1085,14 @@ static ssize_t vga_arb_read(struct file *file, char __user *buf,
+ 	if (lbuf == NULL)
+ 		return -ENOMEM;
  
- #include <linux/debugfs.h>
- #include <linux/kernel.h>
-+#include <linux/kref.h>
- #include <linux/module.h>
- #include <linux/poll.h>
- #include <linux/sched.h>
-@@ -45,6 +46,8 @@ struct rt2x00debug_intf {
- 	 */
- 	const struct rt2x00debug *debug;
- 
-+	struct kref kref;
++	/* Snapshot the target before taking vga_lock. */
++	spin_lock_irqsave(&priv->lock, flags);
++	pdev = priv->target;
++	spin_unlock_irqrestore(&priv->lock, flags);
 +
- 	/*
- 	 * Debugfs entries for:
- 	 * - driver folder
-@@ -193,19 +196,31 @@ static int rt2x00debug_file_open(struct inode *inode, struct file *file)
- {
- 	struct rt2x00debug_intf *intf = inode->i_private;
+ 	/* Protect vga_list */
+ 	spin_lock_irqsave(&vga_lock, flags);
  
--	file->private_data = inode->i_private;
+-	/* If we are targeting the default, use it */
+-	pdev = priv->target;
+ 	if (pdev == NULL || pdev == PCI_INVALID_CARD) {
+ 		spin_unlock_irqrestore(&vga_lock, flags);
+ 		len = sprintf(lbuf, "invalid");
+@@ -1140,6 +1143,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 	struct vga_arb_private *priv = file->private_data;
+ 	struct vga_arb_user_card *uc = NULL;
+ 	struct pci_dev *pdev;
++	unsigned long flags;
+ 
+ 	unsigned int io_state;
+ 
+@@ -1172,8 +1176,11 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 			goto done;
+ 		}
+ 
++		spin_lock_irqsave(&priv->lock, flags);
+ 		pdev = priv->target;
+-		if (priv->target == NULL) {
++		spin_unlock_irqrestore(&priv->lock, flags);
++
++		if (!pdev) {
+ 			ret_val = -ENODEV;
+ 			goto done;
+ 		}
+@@ -1185,6 +1192,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 		}
+ 
+ 		/* Update the client's locks lists */
++		spin_lock_irqsave(&priv->lock, flags);
+ 		for (i = 0; i < MAX_USER_CARDS; i++) {
+ 			if (priv->cards[i].pdev == pdev) {
+ 				if (io_state & VGA_RSRC_LEGACY_IO)
+@@ -1194,6 +1202,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 				break;
+ 			}
+ 		}
++		spin_unlock_irqrestore(&priv->lock, flags);
+ 
+ 		ret_val = count;
+ 		goto done;
+@@ -1219,8 +1228,10 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 			  */
+ 		}
+ 
++		spin_lock_irqsave(&priv->lock, flags);
+ 		pdev = priv->target;
+-		if (priv->target == NULL) {
++		if (!pdev) {
++			spin_unlock_irqrestore(&priv->lock, flags);
+ 			ret_val = -ENODEV;
+ 			goto done;
+ 		}
+@@ -1230,26 +1241,30 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 		}
+ 
+ 		if (!uc) {
++			spin_unlock_irqrestore(&priv->lock, flags);
+ 			ret_val = -EINVAL;
+ 			goto done;
+ 		}
+ 
+ 		if (io_state & VGA_RSRC_LEGACY_IO && uc->io_cnt == 0) {
++			spin_unlock_irqrestore(&priv->lock, flags);
+ 			ret_val = -EINVAL;
+ 			goto done;
+ 		}
+ 
+ 		if (io_state & VGA_RSRC_LEGACY_MEM && uc->mem_cnt == 0) {
++			spin_unlock_irqrestore(&priv->lock, flags);
+ 			ret_val = -EINVAL;
+ 			goto done;
+ 		}
+ 
+-		vga_put(pdev, io_state);
 -
- 	if (!try_module_get(intf->debug->owner))
- 		return -EBUSY;
- 
-+	kref_get(&intf->kref);
-+	file->private_data = intf;
+ 		if (io_state & VGA_RSRC_LEGACY_IO)
+ 			uc->io_cnt--;
+ 		if (io_state & VGA_RSRC_LEGACY_MEM)
+ 			uc->mem_cnt--;
++		spin_unlock_irqrestore(&priv->lock, flags);
 +
- 	return 0;
- }
++		vga_put(pdev, io_state);
  
-+static void rt2x00debug_intf_release(struct kref *kref)
-+{
-+	struct rt2x00debug_intf *intf =
-+		container_of(kref, struct rt2x00debug_intf, kref);
+ 		ret_val = count;
+ 		goto done;
+@@ -1270,14 +1285,18 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 		   }
+ 		 */
+ 
++		spin_lock_irqsave(&priv->lock, flags);
+ 		pdev = priv->target;
+-		if (priv->target == NULL) {
++		spin_unlock_irqrestore(&priv->lock, flags);
 +
-+	kfree(intf->chipset_blob.data);
-+	kfree(intf->driver_blob.data);
-+	kfree(intf);
-+}
++		if (!pdev) {
+ 			ret_val = -ENODEV;
+ 			goto done;
+ 		}
+ 
+ 		if (vga_tryget(pdev, io_state)) {
+ 			/* Update the client's locks lists... */
++			spin_lock_irqsave(&priv->lock, flags);
+ 			for (i = 0; i < MAX_USER_CARDS; i++) {
+ 				if (priv->cards[i].pdev == pdev) {
+ 					if (io_state & VGA_RSRC_LEGACY_IO)
+@@ -1287,6 +1306,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 					break;
+ 				}
+ 			}
++			spin_unlock_irqrestore(&priv->lock, flags);
+ 			ret_val = count;
+ 			goto done;
+ 		} else {
+@@ -1336,7 +1356,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 			goto done;
+ 		}
+ 
+-		priv->target = pdev;
++		spin_lock_irqsave(&priv->lock, flags);
+ 		for (i = 0; i < MAX_USER_CARDS; i++) {
+ 			if (priv->cards[i].pdev == pdev)
+ 				break;
+@@ -1348,6 +1368,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 			}
+ 		}
+ 		if (i == MAX_USER_CARDS) {
++			spin_unlock_irqrestore(&priv->lock, flags);
+ 			vgaarb_dbg(&pdev->dev, "maximum user cards (%d) number reached, ignoring this one!\n",
+ 				MAX_USER_CARDS);
+ 			pci_dev_put(pdev);
+@@ -1355,6 +1376,8 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 			ret_val =  -ENOMEM;
+ 			goto done;
+ 		}
++		priv->target = pdev;
++		spin_unlock_irqrestore(&priv->lock, flags);
+ 
+ 		ret_val = count;
+ 		pci_dev_put(pdev);
+@@ -1370,8 +1393,11 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
+ 			ret_val = -EPROTO;
+ 			goto done;
+ 		}
++		spin_lock_irqsave(&priv->lock, flags);
+ 		pdev = priv->target;
+-		if (priv->target == NULL) {
++		spin_unlock_irqrestore(&priv->lock, flags);
 +
- static int rt2x00debug_file_release(struct inode *inode, struct file *file)
- {
- 	struct rt2x00debug_intf *intf = file->private_data;
++		if (!pdev) {
+ 			ret_val = -ENODEV;
+ 			goto done;
+ 		}
+@@ -1432,6 +1458,8 @@ static int vga_arb_release(struct inode *inode, struct file *file)
  
- 	module_put(intf->debug->owner);
-+	kref_put(&intf->kref, rt2x00debug_intf_release);
+ 	spin_lock_irqsave(&vga_user_lock, flags);
+ 	list_del(&priv->list);
++	spin_unlock_irqrestore(&vga_user_lock, flags);
++
+ 	for (i = 0; i < MAX_USER_CARDS; i++) {
+ 		uc = &priv->cards[i];
+ 		if (uc->pdev == NULL)
+@@ -1443,7 +1471,6 @@ static int vga_arb_release(struct inode *inode, struct file *file)
+ 		while (uc->mem_cnt--)
+ 			vga_put(uc->pdev, VGA_RSRC_LEGACY_MEM);
+ 	}
+-	spin_unlock_irqrestore(&vga_user_lock, flags);
  
- 	return 0;
- }
-@@ -647,6 +662,7 @@ void rt2x00debug_register(struct rt2x00_dev *rt2x00dev)
+ 	kfree(priv);
  
- 	intf->debug = debug;
- 	intf->rt2x00dev = rt2x00dev;
-+	kref_init(&intf->kref);
- 	rt2x00dev->debugfs_intf = intf;
- 
- 	intf->driver_folder =
-@@ -715,9 +731,7 @@ void rt2x00debug_deregister(struct rt2x00_dev *rt2x00dev)
- 	skb_queue_purge(&intf->frame_dump_skbqueue);
- 
- 	debugfs_remove_recursive(intf->driver_folder);
--	kfree(intf->chipset_blob.data);
--	kfree(intf->driver_blob.data);
--	kfree(intf);
- 
- 	rt2x00dev->debugfs_intf = NULL;
-+	kref_put(&intf->kref, rt2x00debug_intf_release);
- }
--- 
-2.34.1
 
+base-commit: 85a0cf7926b9e6883cbc515b8b5f77090d3b1889
+-- 
+2.39.5 (Apple Git-154)
