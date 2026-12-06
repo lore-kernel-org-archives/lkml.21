@@ -1,66 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796567312;
-	b=jpSWDhp4bAx5Lo0dkIJd+1i5aq59Xm7DWGPtuAGFBYPfLin9Gbz3wARoP2DO+o+hhetX
-	 kDO4dWX1XX5T02BcRNxmuX+1mCGpMP1GKMRsRBi2reYDSkTC6wpWLcU1+21TURrUSbPFq
-	 DQ50ufIHaukuoHoKSqU1l+hhnnZvJ6Jkx4hRjVyqwbBd/S+nx7K8Y+dOv2Fq8vbZtpHv9
-	 w4zjF67UhNMEp6EJhBAvCC/3Kq5nmTvZudmS8zRA27pNHwMk5O/hVczdoqAuKYXfs3mVn
-	 E8fr8HbB/TMfN5Ph8DMRVwb3NKLqXFRCsLHLpb1CifoedzbN51lmy5fgxJco8TqIHTQ==
+	t=1796567335;
+	b=WrcdsNrtnJtaljP60GvTrIi3Gcpbqr1GT2yHTaYgo7Tu2rW4J761Z0vvdbfhtw247TeT
+	 hBXFHbpnSeclu/lmMjMqy3n/Yj/l5XGopuShLDV76tKp1MG5hjI0R35iA5Z8b/pqMFHvq
+	 781EdgL71Xuugi60zVBOYPpJQGGXHcKapIHWHp6j7q8ah+lPq0Sy3kAofVRg0gngl/ZHx
+	 m51lW2EaaKoZgRegjw4ZdaqAOxE3YEpXU0fvPjgIz3qD8BS8P4gQMANXSEAYw2Moz7Ub5
+	 4mAdMFd2RqQBCopOfNz6Bgxf9uwWXZOhCBjfrP+/cxOzpx8eRiIM1l7EzAhx91cKTYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796567312;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8gCpvIPYztlPo6iWjHC0GLbrVeN61/TqP3R3pSI2Ppo=;
-	b=AIJv3GgQDdMtcmN9pes0lLeZ2z3mxbWHZRbCUB0Pqa/U04hxsIdEUU2LqKEb0oKzmEOE
-	 wRSoB6+yZttlJ2HKWHf5R+e+b0Uwtj9gMqWMhuo4vOys+Bu5eFAL4eju9G9NFoXPalGW7
-	 u1Thn4/wpnEySJOdp4n8khmSiX96IVUZMAKKAdv1LlrFiB2Jhloy9tjULYvthmFW3fh9r
-	 F23yNF/gzIJT+cfJThzcvOT3A5mXxxb79L0tfHdC/MOVS/OmqP9joiURh/Gq+ERqjd1jm
-	 SnDbi6sVaOd+sf8uafj/na4Hr4XHyTUfe21NzRqjtL4mVNKRz8LcoRxX4sTghZ3wz4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796567335;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=dOpW4HoWPLfQr7F9qIciUCvYojrGCIkA1xEaEQ7gnhw=;
+	b=WtdZSkEI7X4Ob9Di58wFMVv32L8FbN3F2Oi+ndh8vhbyWRzkJwfC6x7XtYIYp7amTijl
+	 Jg1T4mdqMBjiXaluzLY6RotSUdxbGcqV2vQWH8HJdLSBeUcxCo7Zz8vj6fgXS3RkdtI03
+	 OnAkgfrM2FETAZlLfVi2pXxHCTZvP1AlG5KVtGbeugRIL+8ea4sftUn4QPK4dHWvRNrqZ
+	 3NdFMhxHU+D7LIoIaVad/hHpoKqSlxf1KCi3bnkMaWggItcFSWFgJHoMP9eXfeFLdRqU5
+	 XH76vljlUlxT0NY4MQgQWeqOhdV7hP76zt1+k6NgDULirViMIUGwurhScGCh7CyiMzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=DTa4e2UD;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54AB0606A31F;
-	Sun,  6 Dec 2026 14:28:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54AB0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuAzmmrx;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD2C606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD2C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=DTa4e2UD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuAzmmrx
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1616452f8f.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 06:28:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=DTa4e2UD0367EgkLgi5qUVByNerEtYd2M9uOooHniK07SOL9ufoie6+nQLo5DUfLkd9Hd3l8RfmOO
-	 aoNOzS8R1YyKXwmDdefQ6u1/Ibcr0tnntLMprrPUDNkeClGJpjcajqtH0UFilwetLZB6GDQTlzZAjw
-	 1lsu2hMKr31yrjKs=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b157103ee6-edfb9;
-	Sun, 06 Dec 2026 22:28:22 +0800 (CST)
-X-RM-TRANSID:2ee26b157103ee6-edfb9
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b157104cd2-d85bb;
-	Sun, 06 Dec 2026 22:28:22 +0800 (CST)
-X-RM-TRANSID:2ee16b157104cd2-d85bb
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	linux-edac@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] EDAC/octeon: enlarge the L2C error message buffer
-Date: Sun,  6 Dec 2026 22:28:21 +0800
-Message-ID: <20261206142821.101-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
-References: <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
+        d=gmail.com; s=20260707; t=1796567333; x=1797172133; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=dOpW4HoWPLfQr7F9qIciUCvYojrGCIkA1xEaEQ7gnhw=;
+        b=cuAzmmrxmDK5/Iht8U5veprAw4MZnohiJT4GeZ/4MsCyM9viU6jDEhX6qB4VUXq6S2
+         pLebA+uupU05OMWh62eGlQBJKuUg+Vney0djUWbCNcCtLYlhOAZX4epgmDX0/Jx75ohi
+         9ZbgqG6lEQdSeoIB1x8oAS5KJa0e25p/e1G57X2xyG9ALx3iDlXdycRDVYhyR1NMdy8t
+         NQPk3I6yIInURhTEfm1Q/JTerDKzXTk6VYfvZMyc0JmLLSxMUuBiKKjatj9YnzDoFsX5
+         5bKFcL627Z/nFFlMezl70LOixp+0Jf3wP/dSX5M+WgdYFYeX98MHjCNCAf03iWUbj9Gb
+         IWQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796567333; x=1797172133;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=dOpW4HoWPLfQr7F9qIciUCvYojrGCIkA1xEaEQ7gnhw=;
+        b=Mp6FW1EhVzDlFOeoSl3kuyQlAz3x9FqGuVg2WW9UeJIj0NdtNpzydNCk4gVkS+gqcJ
+         bY6o8vNrOuMfD4rqbH/YJVOkAdJInd18yhl14CzvQbgX5kX64UxEaouzBmzkkOa2CYHm
+         f5dIweztCl7QPJrtl8q0ha+Kld3As/yg8wVtlSMZPfi1zFT0DHP/dHbmXjN2i9ppoRIR
+         AAruNqenliUbX5W0N6ewnFqE8QAudJ/vtiN/V6FMBZyJuIksVKADzI6wSxuQ1ic/StNw
+         1YhyOvwIgleUtfFhJXfnT8wa3sh3yrH4eB7hds5N73xF+T9ne8FkRQ+4LONSK2Seavk5
+         eFbQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwMqwfrjNlAvuxINWvpUGvSrdsJlQfiW2tvgf03XoSaKz/nyrS3INDgKcLGF52f62DXqlbZAXeBdBFmtY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSr732EMMcQ9/4ovN7tDuiZX56xMQQj3xcmqs1BUwR042CJye4
+	S6dNkMK/c+GSFiyel7RvOJd6EX6CNou3/v1A7VdB5WuxYDrnhKxpg0U8pFnXxeFnUms=
+X-Gm-Gg: AZFdTZdMgOb8LcMnTu+DmGd8Xt7rm+n94x8BRPPE2vEyo4KcEwDVnZAVg2xmXDlOgTf
+	zxWQCqN/ODaUqX4nivVBMp0kJUWRttw8e7fLbd9IkY16P7nsrgoKQEeJeVWOndybpB+2ik8XLFC
+	+0CLgZBj32+Wvr36Xh0fCpfYra+Tey5j5s4cIsn9FNTUVeiwJJHT5yLCpQKVNst5dBCCX3n4s8r
+	Xj7o5Bdyq0422mEMAVf3/Ai7VewDHt8d67UOsJ7cUEVeouU1Te+HNh1C3Vk5DMW5j5SY6hgd9IG
+	wiJe9jfzvyGJkfqfjdoulScZzH2EynTTcNWZYfFgIYoYyLnw8vIbXENvakXWh/ciSM3YycwpQrN
+	qLJdGhFcXNAyOf3RjIWyya6/NdfSy7wsCN5Wdwm/NxJHU7O0DZvCkIJJqHt7mHQ1dDqLTCxQYXa
+	+A7VsO8HjUJ1ZbcdXZA181zMz6wRUqwlyQm2Xrrx/4ROmgu01XenX8gtNGOmxnP6rsrTtt/Qn01
+	HokU3TtIydZbcVlbkE+CUG0r8p8+oOr4jWwy0W4XXpBbbhPnNLLy/MnxlXJTtCLvrTPDvHsJPOU
+	g9XGQWIqY6pUUXTqowyigxzHhCNpCK8WF+vz8ap1GD3Py4GRnQ5nxKWCDFRy4dtMSFl5blo5mZw
+	SH9qvYQ==
+X-Received: by 2002:a05:6000:22c6:b0:4ac:4592:19ab with SMTP id ffacd0b85a97d-4d1e9b20852mr16411548f8f.18.1796567332812;
+        Sun, 06 Dec 2026 06:28:52 -0800 (PST)
+Received: from [192.168.1.4] ([148.252.128.188])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm18281799f8f.53.2026.12.06.06.28.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 06:28:52 -0800 (PST)
+From: Dale Whinham <daleyo@gmail.com>
+Date: Sun, 06 Dec 2026 14:28:46 +0000
+Subject: [PATCH v2] arm64: dts: qcom: Add X1P64100 dtsi with fused-off
+ cores removed
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,42 +93,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-sp11-x1p-10core-v2-1-31a62d0eb508@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CQAxFr0K6tmY6AhJX3MOwwFKgRhgygwRDu
+ LuAa5cvef/9BYJ4lQC3aAEvkwZ1/Qb2FAG3Zd8IarUxWGNTIksYBiKcaUAy7LygsFxMaeK0kgS
+ 21eCl1vko3osfh/fjKTzumd1oNYzOf47LiXbvf30iJExqqTKWLE75mjddqa8zuw6KdV2/oqW/V
+ cAAAAA=
+X-Change-ID: 20261121-sp11-x1p-10core-ece30a046de5
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Dale Whinham <daleyo@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796567331; l=2852;
+ i=daleyo@gmail.com; s=20251214; h=from:subject:message-id;
+ bh=QGST03WBMLSrIIHZJi0UWxjlpjiv+nSQNQDmeyYAjNA=;
+ b=x5CRoaxLFUCMlq/TN0N/Pml60gERgDFIso/M6cB38YJVDIrqNz0rvC4wq+pV+9l/yAxUMECD8
+ TN07dRq9ZLoCfadOU+RRrRumYEioj7rfqz0CtaWlEu73PETmBRhPB79
+X-Developer-Key: i=daleyo@gmail.com; a=ed25519;
+ pk=M4mvgx1TB2TniKaedTDsO3PbLKgFosJuegXRXPbn2Ds=
 
-Hi Boris, Thomas,
+X1P64100 is a 10-core binning of hamoa: the last core of clusters 1 and
+2 (MPIDR 0x10300 and 0x20300) is fused off. The Surface Pro 11 LCD MADT
+marks these two GICC entries as disabled, and booting them via PSCI
+fails:
 
-On Sat, Dec 05, 2026 at 02:00:20PM -0800, Borislav Petkov wrote:
-> Btw, I'm still open about fixing this buffer thing properly if it is
-> actually a problem but not based on some heuristic only.
+  psci: failed to boot CPU7 (-22)
+  psci: failed to boot CPU11 (-22)
 
-You are right, and after checking the field widths I do not think this is
-a real problem.  buf1 is built with
+They also show up in the cpufreq policies' related_cpus.
 
-  snprintf(buf1, sizeof(buf1), "type:%d, syn:0x%x, way:%d", ...)
+Add an x1p64100.dtsi on top of hamoa.dtsi that drops cpu7, cpu11, their
+idle power domains and their cpu-map entries, and use it for the
+Surface Pro 11 LCD. Label the two cpu-map entries in hamoa.dtsi so they
+can be deleted by reference.
 
-and the fields are
+Signed-off-by: Dale Whinham <daleyo@gmail.com>
+---
+Changes in v2:
+- Label the cpu-map core nodes in hamoa.dtsi and delete them by
+  reference instead of by path (Konrad)
+- Link to v1: https://patch.msgid.link/20261121-sp11-x1p-10core-v1-1-5fed8ce846c7@gmail.com
+---
+ arch/arm64/boot/dts/qcom/hamoa.dtsi                    |  4 ++--
+ arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dts |  2 +-
+ arch/arm64/boot/dts/qcom/x1p64100.dtsi                 | 14 ++++++++++++++
+ 3 files changed, 17 insertions(+), 3 deletions(-)
 
-  type:   2 bits  -> 1 digit
-  syn:   10 bits  -> "0x3ff", 3 hex digits
-  wayidx:18 bits  -> 6 digits
+diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+index 48f47aa6ba3c..02e1e2c80c3d 100644
+--- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
++++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+@@ -250,7 +250,7 @@ core2 {
+ 					cpu = <&cpu6>;
+ 				};
+ 
+-				core3 {
++				cpu_map_cpu7: core3 {
+ 					cpu = <&cpu7>;
+ 				};
+ 			};
+@@ -268,7 +268,7 @@ core2 {
+ 					cpu = <&cpu10>;
+ 				};
+ 
+-				core3 {
++				cpu_map_cpu11: core3 {
+ 					cpu = <&cpu11>;
+ 				};
+ 			};
+diff --git a/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dts b/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dts
+index d96202e2afc6..cbe2c1a4adc8 100644
+--- a/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dts
++++ b/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dts
+@@ -5,7 +5,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "hamoa.dtsi"
++#include "x1p64100.dtsi"
+ #include "x1-microsoft-denali.dtsi"
+ 
+ / {
+diff --git a/arch/arm64/boot/dts/qcom/x1p64100.dtsi b/arch/arm64/boot/dts/qcom/x1p64100.dtsi
+new file mode 100644
+index 000000000000..6f3ffdcaf246
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/x1p64100.dtsi
+@@ -0,0 +1,14 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026 Dale Whinham <daleyo@gmail.com>
++ */
++
++/* X1P64100 is a binned hamoa with the last core of clusters 1 and 2 fused off */
++#include "hamoa.dtsi"
++
++/delete-node/ &cpu_map_cpu7;
++/delete-node/ &cpu_map_cpu11;
++/delete-node/ &cpu7;
++/delete-node/ &cpu11;
++/delete-node/ &cpu_pd7;
++/delete-node/ &cpu_pd11;
 
-so the longest possible buf1 is
+---
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+change-id: 20261121-sp11-x1p-10core-ece30a046de5
 
-  "type:3, syn:0x3ff, way:262143"    (29 characters)
-
-The longest prefix used for buf2 is "Tag Single bit error (corrected):"
-at 32 characters, so buf2 tops out at 62 bytes and the 80 byte array is
-enough.  gcc derived its 97 bytes from the size of buf1 (63 characters),
-not from what that format can actually produce.
-
-Please drop the patch; sorry for the noise.  I will be more careful with
--Wformat-truncation reports where the source buffer cannot be reached at
-its full length.
-
-The DIMM label patch is the same class of report, so I will not insist on
-growing the buffer there either - I will follow whatever you prefer.
-
-Thanks,
-Aibing
-
+Best regards,
+--  
+Dale Whinham <daleyo@gmail.com>
 
