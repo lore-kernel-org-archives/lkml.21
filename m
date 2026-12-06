@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569369;
-	b=e77CwzECs3g0IYNCk8igLoCxhBCLTM9t5yoxzkhrgiGxYiZFpyiX9OKk8oTIrYVKXLsM
-	 b3cYGb95eu1bfRS44GHLVrB1agiNmC5pnv0rKfVUknJ+hB5Vql2Pv5C551I9narRDgvE4
-	 9mNCSyofqLYTzz/HwW3+C/33Ve/eFJVWuXj37fzVkbrzD34eljh3mIvoGpi+tR9L9KZRn
-	 zlqRkaUIn5+8uHsrqPM8PoOZJ0Yfe53H7DdforeML9MP9cUOkddubY19U8n5uDJpc8I8e
-	 XV/QctzHK9+rlFt+JhhrMQk8LBWjaY3iSWaHSkq1K7y3z8HZolFU9h8Sm0zyLPAZ9bA==
+	t=1796569619;
+	b=vmAU/mScDwjTGLCOiada+t96JlnCtoJ0EfZ09nnTgIWz5w4dGZulHCHQ9F+TCPsgOQTO
+	 k9D8fot3D8YWD9SUVE48GAnPQK7m5aXhfZMCcBwzYZJSsUAWYotQq/GIVQ2nPQPGW3dcO
+	 xCm8bAt5iSaN3QPROddLpewSmA7o44c5790YMqoIUYkCmp4mL12aq7lZdwbFpqpdL1J8u
+	 LbJWuoOwZWLoEMaEeD9cPjZp9LUGCdhiE6/fCKRrq6eX7tJn0w/WeoinfZYDJ1vRScLxg
+	 EpyMqGVNt7iMJTdHyfvcikSjhgKAPZUMFAqRdbtHmxwFNqdEp/v1HObw1EYHuzHAVMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569369;
-	h=DMARC-Filter:DKIM-Signature:Date:Cc:Mime-Version:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:Message-Id:To:
-	 Subject:From:X-Lms-Return-Path;
-	bh=ijCdWMatcCXnwXY7j72Ddd7fk+69sNeaiMHocKII3fQ=;
-	b=tEGoyjjyGbBQ2nXbIVB1Xy/p/L9lvanb02O2d6fAa3kM3usfKy7UzfLPXvD4RPDboHtM
-	 lYPYdx436z/wlbIKqFFOvfvE0ulcQQ0iIZgoH1HxAaVZWW0QdgrrMAmtAPZbCvIjpqjI8
-	 MlHjsCL/BjfogPd5hPnm/90usVSAMs/7weRAnGbC6JA4lauTwVR5WHMOufFouFMPjCKSH
-	 diuUkjSVwCdvBJFsPIviIQunjXjEBlNsQO5hW4Tv/gU+o5+/qMQKfnLzCmGZd523Lf92s
-	 KOeoQKmZlsimqyKG8EdUYJPUaqLLnYTqbyWWo8IoIUsOzervdrmTyfhN8SAVvcet/Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569619;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=XSXVCS6uJKtzkl7QzmbG/QCa3T6JgTWJ7a1DmW6P3T0=;
+	b=OLa+/Tw4lF51awSlRQsx1RgbfJAfyP3R/uOAS/hqIG9pfGo5w0ztjyAtN9k7ZApzp8aZ
+	 XCczXbNDhQ+rdppImWEmwwvhOaHgXNw9EqBFUTGIQUJDCnRPsvEHQSaALj5tsNY5EJxOS
+	 WqyR73ailnPMMKeiEvRN0ZCSjs8eLvL56YyVzCyyAIOuD32A+7bmF1oYOpQoowHXgN/6E
+	 nHMHKTIbqzFvmi0xFdgwTQHHsqtQNJXFKzy+/FS7YQfsjqG7GNo7k1GbOz71Z8Y89cBBr
+	 506sUPtKsT2aFSRvuBFI6PkhEEJvZP0b+vsxDwTsw7omE6g1eU/qIO8LxDh29iCEP+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bT7r5wNF;
-	arc=none smtp.remote-ip=209.127.230.115
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q14YN3yE;
+	arc=none smtp.remote-ip=79.135.106.98
+Received: from mail-10698.protonmail.ch (mail-10698.protonmail.ch [79.135.106.98])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3362C606A324
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 15:02:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3362C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42068606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 15:06:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42068606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bT7r5wNF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796569363; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=ijCdWMatcCXnwXY7j72Ddd7fk+69sNeaiMHocKII3fQ=;
- b=bT7r5wNFRCPpqk6QCIceOl0PVGOxkbU/aYbLBIJDAOUkjp/F39CeLvkgsrL3apJaCBcaZH
- 4PBahj7fFz1cZlHzKhnOCaK4wVb1lWO5Z4sLBk5fbQz1yeuwtNnkxStHcclawE+I44xTOH
- DxWa53i//MapDHxhuR9QBleRujA/K4a3BPUDzQj8fbufcqMJ9cnpn54VXP6TNFs8Q6OHfy
- GdD6wCV8Jkvbr1T/FW/2oxCyJ8kn63t0IkjE2IWDOeSrOGz69eo4t5/XK3xoWWm5Btu7dT
- kHo9MhFsUol8i8Pb/wW+iaL7dPhDBnGHNMLd/VBFcfTIy6NXaF0MqHWksqLB3A==
-Date: Sun, 06 Dec 2026 23:02:39 +0800
-Cc: "Dan Williams" <djbw@kernel.org>, 
-	"Vishal Verma" <vishal.l.verma@intel.com>, 
-	"Dave Jiang" <dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, 
-	<linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>, "Guixiong Wei" <weiguixiong@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q14YN3yE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796569615; x=1796828815;
+	bh=XSXVCS6uJKtzkl7QzmbG/QCa3T6JgTWJ7a1DmW6P3T0=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Q14YN3yEj+T/i/lH+2YhXspntIvGd70G5FpA/NIPRKug9D6Z1zIxshbbRnkQrw9ia
+	 +eXgtI9BoT2Jiy74DcIPoSNeudYiQoUSLpGjnEwTbOHzJw20dXcrARQFNuH72X7dJx
+	 B+Gfmz5pMecHkCYZT5D4hmMNW0/zPq7U4nHiM10bq2vGddFjYQQSm/v9T/W/FBQu4a
+	 lW/uFfUnpMY1o8sDggtclwBuA0iyZ4yMwfoN2LZmyJyC13MZwGw24I827zz3F6Kti8
+	 sNj9SXiOz/FRt8njlvhha/E66qt9FI5guuzLkwD9JBYdYdVCF7CSpE5hy2sw07Fy3R
+	 NYi6zbfT4NqEQ==
+Date: Sun, 06 Dec 2026 15:06:49 +0000
+To: Laurence Oberman <loberman@redhat.com>
+From: 70sp <70sp@protonmail.com>
+Cc: Tobias Laas <tobias.laas@posteo.de>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Johnathan Chan <johnathanc@novasilicon.dev>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+Message-ID: <-BEhKIOJnG7bGM6taIjvSstdtZyw1Tp4dMnqk1Ty20XoPE0HjoXgquXF-P0Q7O79Lroa15yOIFrZoP-arqnVStBku4oaHh5gEdDpouUbUEM=@protonmail.com>
+In-Reply-To: <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info> <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de> <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com> <8be5db5c24af59ff7f83a1b9de978953@posteo.de> <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
+Feedback-ID: 144929603:user:proton
+X-Pm-Message-ID: aee5c7eaaa14a43442e4d2db0cd2b0c27f9970ce
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,128 +63,81 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
-References: <20261030050639.3462-2-weiguixiong@bytedance.com>
-	<axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <451788d5e97cba38274e663d2b7952c593e959be.e19995c7.8d63.48de.b345.af14b396801b@bytedance.com>
-To: "Alison Schofield" <alison.schofield@intel.com>
-Subject: Re: [PATCH] dax/bus: avoid deadlock when reading mapping attributes
-From: "Guixiong Wei" <weiguixiong@bytedance.com>
-X-Lms-Return-Path: <lba+16b157911+7bee6b+vger.kernel.org+weiguixiong@bytedance.com>
 
+On Sunday, December 6th, 2026 at 3:25 PM, Laurence Oberman <loberman@redhat=
+.com> wrote:
+> Hi Tobias, =C5=A0imon,
+>=20
+> Thanks Tobias, that settles the scope: with the iGPU disabled the
+> BIOS drops the igfx DRHD, the remaining unit keeps the same SLLPS, and
+> superpages work. So the quirk only needs to apply while the iGPU is
+> enabled, which both Bart's versions already do.
+>=20
+> =C5=A0imon, regarding the datasheet paragraph appearing from Ivy Bridge t=
+o
+> Rocket Lake: one possible explanation is that the requirement only
+> matters when the igfx VT-d engine itself lacks superpage support, and
+> that differs across generations. On Tobias's Haswell the igfx DRHD
+> reports SLLPS =3D 0 (cap c0000020660462). On my Coffee Lake (i7-8700)
+> the igfx DRHD (dmar0, scope 0000:00:02.0 only) reports SLLPS =3D 2M|1G
+> (cap 1c0000c40660462), and the platform is not affected. If that
+> holds, only generations where the igfx engine lacks superpages and the
+> BIOS left them enabled on the default engine would show the problem.
+> dmar cap lines from an Ivy Bridge or Broadwell system with the iGPU
+> enabled would confirm or refute this.
+>=20
+> That is also the case for Bart's v2 checking the capabilities rather
+> than CPU or device IDs: it covers any generation with that combination
+> and skips the rest. For what it's worth, I tested v2 on v7.4-rc5 on
+> the Coffee Lake system: it does not trigger, superpages stay in use
+> (2 MiB leaf PDEs confirmed via domain_translation_struct), and there
+> are no DMAR or ATA errors.
+>=20
+> Tobias, on the PCI fixup approach: I don't think running earlier
+> makes a functional difference, since intel_iommu_superpage is only
+> consulted when paging domains are allocated, after intel_iommu_init().
+> The capability check also cannot run from a header fixup: the DRHD
+> device scopes are populated by dmar_dev_scope_init(), which walks the
+> PCI devices after enumeration, so they are not available while the
+> header fixups run. The ID list is precise for Haswell, but would miss
+> other generations if their igfx engines also report SLLPS =3D 0. Small
+> thing: two lines in your diff end with a stray backslash after the
+> comment (0x0A1B and 0x0A1E).
+>=20
+> Lu, either approach fixes Tobias's system; it's your call which you
+> prefer.
+>=20
+> Regards,
+> Laurence
 
-> From: "Alison Schofield"<alison.schofield@intel.com>
-> Date:=C2=A0 Thu, Dec 3, 2026, 10:22
-> Subject:=C2=A0 Re: [PATCH] dax/bus: avoid deadlock when reading mapping a=
-ttributes
-> To: "Guixiong Wei"<weiguixiong@bytedance.com>
-> Cc: "Dan Williams"<djbw@kernel.org>, "Vishal Verma"<vishal.l.verma@intel.=
-com>, "Dave Jiang"<dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, <linux-=
-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.o=
-rg>
-> On Fri, Oct 30, 2026 at 01:06:40PM +0800, Guixiong Wei wrote:
-> > Reading a mapping's start, end, or page_offset attribute takes
-> > dax_region_rwsem while holding a kernfs active reference. When
-> > size_store() shrinks a device, it holds the rwsem while unregistering
-> > mappings. Unregistration waits in kernfs_drain() for active references
-> > to be released, so a concurrent attribute read can deadlock:
-> >=C2=A0
-> > =C2=A0 Reader =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 size_store()
-> > =C2=A0 kernfs_get_active()
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0down_write(dax_region_rwsem=
-)
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0device_unregister(mapping)
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0kernfs_drain()
-> > =C2=A0 down_write(dax_region_rwsem)
-> >=C2=A0
-> > Setting range_id to -1 before unregistering does not break the cycle
-> > because get_dax_range() checks it only after acquiring the rwsem.
-> >=C2=A0
-> > Use down_write_trylock() and restart the read on contention. Returning
-> > from the show callback allows kernfs to drop the active reference, so
-> > mapping unregistration can finish. Keep active protection throughout
-> > the callback to preserve the existing teardown synchronization.
-> >=C2=A0
-> > The same inversion existed with the region device lock before it was
-> > replaced by dax_region_rwsem, so the problem dates back to the
-> > introduction of mapping devices.
->=C2=A0
-> Hi Guixiong,
->=C2=A0
-> Thanks for tracking this down. The change breaks the deadlock you describ=
-e,
-> but I=E2=80=99d like to see a revision before taking it. IIUC the trylock=
- and
-> syscall restart can spin whenever the global dax_region_rwsem is contende=
-d,
-> even during ordinary reads of unrelated mappings. AIO and io_uring can al=
-so
-> turn the restart into -EINTR, so contention that previously caused a read
-> to wait can now appear as an error.
+Hello Tobias and Laurence,
 
-Agreed. I will drop the trylock and restart_syscall().
->=C2=A0
-> Please look at the approach in 79c61899b5ee ("net-sysfs: remove rtnl_tryl=
-ock
-> from device attributes")? It uses `sysfs_break_active_protection()` so th=
-e
-> callback can wait for the lock without blocking attribute removal. Would
-> that work here with the lifetime of the mapping device and its parent, an=
-d
-> the range_id check under the rwsem? If the callback needs to retain activ=
-e
-> protection, please explain what it protects. Does get_dax_range() need th=
-e
-> write side of the rwsem?
-Yes. get_device() on the mapping while the kernfs active reference is
-still held, then break that reference, then take dax_region_rwsem for
-read. The read side is enough. range_id is checked under the rwsem,
-and the range fields are copied out before it is dropped. range_id < 0
-returns -ENXIO, the existing error from get_dax_range().
+I think the issue with the documentation is that they just copy-pasted it. =
+The paragraph says "The processor supports the following added new Intel VT=
+-d features", which is straight up wrong when the paragraph is the same for=
+ 10 years.
 
-The extra device reference keeps the mapping, and the mapping's
-reference to its parent dev_dax, alive across put_device() in
-unregister_dax_mapping(). That reference is dropped after the rwsem.
-The callback does not need to keep the kernfs active reference.
+I like the solution from Tobias because it should contain (hopefully) all a=
+ffected CPUs. From what I managed to find, it should be all types of Haswel=
+l CPUs and it looks like Tobias listed them all. Otherwise it's very readab=
+le and easily quirkable.
 
->=C2=A0
-> There also seesm to be another instance of the same lock inversion-
-> unregister_dev_dax() holds the rwsem across device_del() and that can dra=
-in
-> a size, mapping, or align store that is itself waiting for the rwsem. Cou=
-ld
-> you confirm that path and say whether it can use the same fix or should b=
-e
-> handled in a follow-up?
-Confirmed. device_del() drains those stores while dax_region_rwsem is
-held, and the stores are waiting for that rwsem. The same sequence
-applies there: pin the dev_dax, break active protection, then take
-the rwsem. I would handle that as a follow-up. Please say if you want
-it in this patch.
+I found that all generations before Haswell (Ivy bridge and older) don't su=
+pport superpages at all and generations newer than Haswell (Broadwell and n=
+ewer) support superpages on both the iGPU VT-d unit and the default VT-d un=
+it. Haswell seems to be the only special one.
 
->=C2=A0
-> Please include how you reproduced the hang and tested the fix.
+I had a solution in mind that would be universal, since the code is current=
+ly written in a way that doesn't work with different size superpages on dif=
+ferent VT-d units. It would check SLLPS on all DMAR units and if their capa=
+bilities wouldn't match, then it would disable superpages. I can't work on =
+this issue fast enough so I'll just let it be. If anybody thinks this might=
+ be better I can make it though.
 
-=C2=A0 daxctl reconfigure-device --mode=3Ddevdax --force dax0.0
-=C2=A0 daxctl disable-device dax0.0
-=C2=A0 daxctl reconfigure-device dax0.0 -s 1G
+Thanks to everybody.
 
-Readers looped on mapping0/{start,end,page_offset}, which is what
-daxctl list -M reads. size_store() returns -EBUSY while device_dax is
-bound, so the device was disabled first. This then hung:
-
-=C2=A0 daxctl reconfigure-device dax0.0 -s 0
-
-=C2=A0 daxctl:=C2=A0 size_store -> devm_release_action -> device_unregister
-=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 -> kernfs_drain
-=C2=A0 readers: start_show / end_show / pgoff_show -> device lock
-
-Thanks,
-Guixiong
+Best regards,
+=C5=A0imon Posp=C3=ADchal
