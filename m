@@ -1,101 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796530518;
-	b=xNOKiVv/WJgyBFoNJyxYvdlHnyeUd4zobc5d+3coD2c6EzQRBsJVURigpN6lERxJpLw/
-	 IhbGDTV/HZFPXsSYYzK1SJTthAiIfeF5Hs4gXQj6/3RXnMEoNzkfHpNPJ5FNNHAQ94CC+
-	 bq31DV9jcqyI1k7rR+tKbTrnfMx4hNptsUbPd9UB1aTvLQVVfuDhkoaGKEZHrQIq4vI0v
-	 K5XLa9xbzdMb743bipbvPJFVqLEn58Fvu0eSdvvr72mDzz74rRpNQ9ZddI861CbY4kXDx
-	 0XHYA3ffEBbW/x06Dm6dRdrBL5c45yY+gbeESqJEbxppStyiwI8hCdmraUeedz22sgA==
+	t=1796530517;
+	b=uRiMpmDeAKHv+/5ct/Iq35Cg+sEAs4OxzdP7/MYsizPBr7QYMMkovXBvUBfarGgOgEyU
+	 trB2zEExt2vtsGJkauXJRzDxVHiKdWuN0Pw0drIoPZ8fVHVaI3UH3bJ+hIFx8WJXnWRug
+	 C3mkM682a9mv5tZEDB52vW3SeapwIpI54+hiFvLHsbu5PSES8fB6HKqcH/BmlAsL9INud
+	 uaPszSv6OEFf5ybLvQHNYxHkiYYQ+VF4GDnSNZltEOkkgDuBTzyiFwAQwzc8Z9gqe1DmF
+	 AXTLozh/ZuhaXSHUKo9su0uulxLbCuCOJMG9GUijADKN+70KkSHAM1VNvDvnVXB2Wpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796530518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796530517;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=oLZywBlN/4GMPqYIMkJRA3dlzzAvNiuLA9UMLYpIH2g=;
-	b=WN0Q0ukZ00O6LX6/pzhbhgGvOGFKiKqNqJjjg8MTx9T4quaDHJiELa6DWV02sNppxOAb
-	 /mm+LNTxCU1tvowmw/HHQGWEVmvXb170pvUEypJo4sdo8Y3MQcYDVAnOjUJMtnIcQIn7S
-	 tfU+RjlKq/+kbqcLQMA4qfREXKdibwMCPqYN/DksleY3SIErxwDx6rjvT90cP3k3SoQdu
-	 kNEobQP5bW8cO7mPdYFrnhkWnMrdmUJFHOObWMlT3RdABkams9roXh0Mi2k2WXLciZgof
-	 8y9oBIY9aoSbzJUjIQG+5RgylboFuBZu8ePxKA2AnIYi7o5FVEhVG4sXuoNrrD2My1A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=lLYk2bwllfug78ZwZCf0K42EVBj3aco5INKSY6XLWuk=;
+	b=v1giMhWFC8Up8otPabXN/AJZ01wMGcnNubkGkPB0meik5N2pHFo4cnorOlmHOyy28iZc
+	 frEEPuYH+aOG5hbZjfrQOoIiJAHhqwsMj9YxLXluZaE7Q1zz8hzckUZcnXTJmcGwSLvXJ
+	 v4nfQOhYSvf2wrZkFarerVnIRKmwlP+WC3t6JR9HyQ/FAPytuppLaaqJhILvIRJRlNTe+
+	 gFG+mSd80Uyoq/ryk6k+2Umms5aIBPHVH/DS/TasNH1dqyern10Lvc8dZij3isRWceGZo
+	 Us+pdWA5K0mOUgx+DFlvwnE0QvBHNc0Mhiks/UkvrGq0F0w0Oz43EpMX0CMZpCZLIlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=cf4kUZSR;
-	arc=none smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzOC2zDy;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDD7606A334
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 04:15:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDD7606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED7A606A33B
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 04:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ED7A606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=cf4kUZSR
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67da7d18f2fso2502220d50.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 20:15:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzOC2zDy
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921df0f173cso44016306d6.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 20:15:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796530517; x=1797135317; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oLZywBlN/4GMPqYIMkJRA3dlzzAvNiuLA9UMLYpIH2g=;
-        b=cf4kUZSR+4BWaamT5eeI/1eSZeEWheXoLPLYSatFjQe9WRD002ai0tiwp45uExKvHm
-         tvDICvaM/+Uqn5SZUM3I1Dj6SI0KNKHSg8YSCaF16IpkgJDLsjLjF6TNUHUTE8d0/eX3
-         dlrC/ei+kV4G1A//JcadjIbreopNgeHXGSrjA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796530517; x=1797135317;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796530515; x=1797135315; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oLZywBlN/4GMPqYIMkJRA3dlzzAvNiuLA9UMLYpIH2g=;
-        b=BihxZRBEpaDW+Xsm2tStaQaKxjNaPg+uOYmgD8jjUFscEFui6RSxngcLCnU+9gkuOj
-         QvNP3SOq7nAxvjie+Bflyc8cdfKpYNsO8LrBV8P85yDdXt2CHe6TgRNHK3cR6BApUVVn
-         Dabfun5aWEbnjqmEKudlUCv3ogUnOvqI/Z4nDoXuQOMmPZ4SUKf2jH6UNNI0eIJ8vP2+
-         bOmhVg9UunV+p/9+2afa8LURfu4Rv6SsiwPlImyy7jIuFLI8c79UauDAcDEHlDKI5INu
-         Yrfsf9L1OGxOjRT7/U57te8cSTQY2j48BqlOTFQp6jfg4TjNJG7Pz67s85AsOILJyTTw
-         Fn8A==
-X-Forwarded-Encrypted: i=1; AL+hErFJddmDbnVKatUXkU001zE6Y3JVP1lkAoZS7T1V2tekSG8mtdbvrScO6diwHturFgkOEbZyph3Q6FI85fs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOCIO9xwT5ChgKclufGCMsm37spsZI6+QwOuH1fdG24KG8r2bC
-	Qvk/55GdcpkyEncRE4pGEVZBMWm6RWPO2HW+z1JnZgjrKxQsd0oHDOfM1DrCfAPyNdM=
-X-Gm-Gg: AZFdTZfh8zHnnRDA6mbPbFYbgKYJgv/crVsmQMxKkAU7WIGlSSIJ1skgTmjdeayMMCl
-	9Jgzup/rAjUG0HgvYpCHDUc99vgCCbrep38wPyMI2gu/2QFTULY5MzNfTEVFvVPi1Fj8Scn+PQP
-	uxz4JEvLFJp7XeEwXqV0l1m1sSSFd6jCVpLy8vwujaiuodL2F/IUxiCg30hgOQtiGRQ4bMWns2t
-	ix+3yZqnbep/M7Fvu1IDC+qFgpmA0BbOlCr1P2zkesTTD88daXmbhLFNiVuRlBOue4Z5dHb7Oo1
-	WbRFaUNSALkwMn2sKyXoyDadWtydKLXFSRIEtPIgr8avxTpxdcjZ2K/8hpuDftqFp3ZpyQDddgk
-	RDKjskVC7mrspHjPTdTU3+lIxODjoi7V4qkG7X8Ss0UhHdfVUPFSQ4no4E6jEIpYDQy2NAYTxH8
-	OLkODe4YotEMK6AHvbalaqS45CZfCBO4gzdXOq68hG2Q2YKk4cyHFwVCX/4Z0xXAx3fRl1rr5MT
-	qyauUj4J3NDP1tQEtqHMJT+Z6sbGcrtHKoPTmJgWc4KD1bT0/f5Bwgew06SIFUxpAoTkIb7YEuq
-	DO64qsBzkHlMrWAVz1+hIoEFdMNaNmAqfCsy5TN+AOm8mMTuPB7J0fd01hp1ICuIpefxoYMhpV4
-	v1ye2OLaWQYNeVVbDyDwTd57RUDu7CmZMbIHdilaA1mRG4eqoYIoUD6Bq86kHfIiO1wCEG5xiNY
-	r241vspHf9JG9AMmWMZOMWIRHC2MoLA813hBC1VIVTM4MIgIE01gS0TWt5WZQBVy7e0hMuSsNbk
-	3oylmteC2fkie2OQBZKqM8=
-X-Received: by 2002:a05:690e:138a:b0:67b:f56b:4a4f with SMTP id 956f58d0204a3-67f6ec43c2fmr3046136d50.26.1796530517566;
-        Sat, 05 Dec 2026 20:15:17 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0c08479asm3073485d50.8.2026.12.05.20.15.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 20:15:16 -0800 (PST)
-Date: Sat, 05 Dec 2026 20:15:13 -0800
-Message-ID: <f04330ee4f635c5de6eadff66ad88fd8c1018141.1796530230.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796530230.git.chris@chrisdown.name>
-References: <cover.1796530230.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v3 3/3] kho: drop the handover if preserved memory can't be
- reserved
-To: rppt@kernel.org,
-    tatashin@kernel.org,
-    pratyush@kernel.org
-Cc: pasha.tatashin@soleen.com,
-    graf@amazon.com,
-    kexec@lists.infradead.org,
-    linux-mm@kvack.org,
-    linux-kernel@vger.kernel.org,
-    kernel-team@meta.com,
-    sashiko-bot@kernel.org
+        bh=lLYk2bwllfug78ZwZCf0K42EVBj3aco5INKSY6XLWuk=;
+        b=ZzOC2zDyPuXZ6PRklDesTuZg6MPZnZ/L6V5M3wZ58q79L0q0qE5q6FGfbeSmk10shU
+         uCSkE349Rj0VwcIvnbvn8M+Wjx8Lc4mx3Q/mAX5yiQ00hFg+9ifOLTQoTRx96uUJXtmm
+         LsTaa173prfirSpGYAUTb/ONO24vRBi5dZhm9NXGNVHC4AY9HSJ8yRa82PxMQN7KT9gb
+         Au8Hd0MrFi9nTfvgRhVcuLS5biS36isXrPh0r5EyAkfhKwoIv4bc/gyh1elWUwJlCNXU
+         bREdqD3Pix7r4iKWuQqr7m5FQHfcL7IhcpAs3qIAlaZuai7x67W0S5Ocp8RYJLw2/b50
+         QkoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796530515; x=1797135315;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lLYk2bwllfug78ZwZCf0K42EVBj3aco5INKSY6XLWuk=;
+        b=BnW4Kwhx8r1/5UMsKXzRyVGkg4c/uH9F9uoqLMmYYxt3V/8HTlD7DJig6EnAptfdJV
+         tDPHZnuc1eNHl7/BrO6/6ElAiYmbTavyQ54JkfMZez8263Hkcqrk57WEeb/6y3yTNqrF
+         rax1TpZe61/LJi7wohLSLDxzU4t3zHU1mTX2P61aARkurptM0RfKwBWNlvizK2b3IKKz
+         txDS+ZchkpCnEEHxZLTG6cuhXWZTa0u5fw71j7lLGUi8qb8XSMjjFi40iPE0CWdu+YEo
+         0boeAR0KB84tKIP/JpwEUIGdjzaltKkFJCjQwRqncRnG/FsEIEuyUz8O0XgW7hqCoReG
+         OdrQ==
+X-Forwarded-Encrypted: i=1; AL+hErE6gE0KR1YwEG7cvUdmLdAXnE5s6H18NPQ6Vx5oB/MHgUFLllX+hCdn9L/qaVzEY7QjRKPQsftp3lOpjkc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuWnnpRmNoemKUKDpKQ5MFf3sdq5y/3XL6jcVHbdTa9TVt2PDA
+	AmzxkvBAdy3f6oIfJo6VxYF/huwkNf0BHi1wDB5xkop/8NH7rp3F0KjdOHQS684Wj7RELJuceHA
+	FPhy2d6DEIg==
+X-Received: from qvbfh15.prod.google.com ([2002:a05:6214:1a0f:b0:921:2fdd:5df4])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:124c:b0:921:7e70:1374
+ with SMTP id 6a1803df08f44-921e245f6c2mr110554586d6.23.1796530515161; Sat, 05
+ Dec 2026 20:15:15 -0800 (PST)
+Date: Sat, 05 Dec 2026 23:15:14 -0500
+In-Reply-To: <20261130145025.123903-1-ngocthang2710.1999@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,146 +77,117 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Mime-Version: 1.0
+References: <20261130145025.123903-1-ngocthang2710.1999@gmail.com>
+Message-ID: <willemb.20dafa87a13d7@google.com>
+Subject: Re: [PATCH net] rds: free zerocopy cookies when the socket is destroyed
+From: willemb@google.com
+To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>, Allison Henderson <achender@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Santosh Shilimkar <santosh.shilimkar@oracle.com>, 
+	Sowmini Varadhan <sowmini.varadhan@oracle.com>, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-kho_preserved_memory_reserve() reserves each range of preserved memory
-in memblock and marks it noinit, but ignores both return values. Either
-can fail when memblock has to grow its reserved array and can't find
-room for the new one. At this point in boot, memblock only allocates
-from the bootmem areas and from blocks with no preserved memory in
-them, so for that to happen the bootmem has to be close to full and the
-preserved memory badly fragmented and spread over most of memory. It's
-unlikely, but possible. When it happens, the boot goes on as if the
-range were reserved, and two things can follow:
+Nguyen Ngoc Thang wrote:
+> rds_release() frees the zerocopy completion cookies still queued on the
+> socket, but more can be queued after that. A cookie is only queued when
+> the last reference to its message is dropped, and rds_send_drop_to()
+> does not wait for references held elsewhere:
 
-- If the reservation failed, memblock_free_all() hands the range to the
-  page allocator with the previous kernel's data still in it, while its
-  KHO user still expects to restore it. A memfd preserved through LUO
-  can then get back pages that belong to someone else. Oh dear!
-- If only the noinit marking failed, the struct pages can be
-  initialised later, wiping the KHO magic, so restoring the range fails.
+>   - over loopback, the receiver's queue holds the message itself, so it
+>     outlives the sender if the sender closes first;
 
-You might wonder, doesn't this not matter because the boot would fail
-anyway? But, in fact, it can go on, because the memory map is already
-allocated and nothing else needs memory from memblock between the walk
-and memblock_free_all(). For example, if one preserves a memfd with
-140000 pages interleaved with another file and then uses reserve_mem=
-to fill most of the next kernel's bootmem, one gets this message for
-each range that the kernel can't reserve:
+Does this mean that rds zerocopy packets can be queued indefinitely if
+a receiver does not read its queue?
 
-    memblock: Failed to double reserved array from 131072 to 262144 entries !
+That is generally disallowed for MSG_ZEROCOPY. Packets get a deep copy
+on loop into __netif_receive_skb_core with skb_orphan_frags_rx.
 
-That kernel then boots to userspace as usual, where retrieving the
-memfd fails with -EIO:
+If RDS avoids that, that probably needs to be addressed.
 
-    WARNING: kernel/liveupdate/kho_core.c:531 at kho_restore_page+0x157/0x170
-    memfd_luo: Unable to restore folio at physical address: 7fe62000
+That said, even without that this race is probably reachable. Packets
+can be temporarily queued in the egress path as well. Will apply.
 
-Let's return the error instead. The walk then stops, and
-kho_mem_retrieve() logs the failure and drops the handover. The boot
-carries on without it. Ranges that the walk had already reserved stay
-reserved, since freeing them would need the same array growth that
-just failed. The rest of the preserved memory is released like any
-other free memory.
+>   - rds_send_xmit() holds a reference to the message it is sending, and
+>     may be running in a worker or in another socket's sendmsg().
 
-reserve_mem= revives its regions from the handover before
-mm_core_init(), and relies on the walk to reserve them. They have to
-stay reserved when the handover is dropped, so make
-reserve_mem_kho_revive() reserve its region itself.
+> rds_message_purge() then adds the cookie to the closed socket and drops
+> the message's socket reference. Nothing empties the queue again before
+> the socket is freed, so the cookie is leaked:
 
-Dropping the handover is only safe with the previous two patches
-applied. Without them, kho_init() would release the inherited bootmem
-areas as CMA while the kernel is still running out of them, or free
-them in its error path.
+>    unreferenced object 0xffff88812a3e1880 (size 64):
+>      backtrace:
+>        __kmalloc_cache_noprof
+>        rds_message_copy_from_user
+>        rds_sendmsg
 
-With this applied, the same boot logs the failure once and comes up
-without the handover:
+> Free the cookies in rds_sock_destruct() instead. Each queued message
+> holds a socket reference until its cookie has been queued, so none can
+> be added after that. The purge doesn't sleep, so it is safe in the RCU
+> callback that destroys bound sockets.
 
-    memblock: Failed to double reserved array from 131072 to 262144 entries !
-    KHO: failed to reserve preserved memory: -ENOMEM, disabling KHO revival
+> Fixes: 401910db4cd4 ("rds: deliver zerocopy completion notification with  
+> data")
+> Reported-by: syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=b3f058b8e3b0d80d5bfb
+> Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+> ---
+> Testing (QEMU, 4 vCPUs, kmemleak and PROVE_LOCKING, on net e2fb9368a416):
 
-Fixes: fc33e4b44b27 ("kexec: enable KHO support for memory preservation")
-Reviewed-by: Pratyush Yadav <pratyush@kernel.org>
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- kernel/liveupdate/kho_core.c | 18 +++++++++++++++---
- mm/memblock.c                | 11 +++++++++++
- 2 files changed, 26 insertions(+), 3 deletions(-)
+> I used my own test program rather than the syzbot reproducer. It sends to
+> a local, non-127/8 address, so the sockets use TCP but the connection
+> uses the loopback transport.
 
-diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-index 959413599073..055e0fa3e604 100644
---- a/kernel/liveupdate/kho_core.c
-+++ b/kernel/liveupdate/kho_core.c
-@@ -623,6 +623,7 @@ static int __init kho_preserved_memory_reserve(unsigned long key, void *data)
- 	unsigned int order;
- 	phys_addr_t phys;
- 	u64 sz;
-+	int err;
- 
- 	phys = kho_decode_radix_key(key, &order);
- 
-@@ -630,8 +631,14 @@ static int __init kho_preserved_memory_reserve(unsigned long key, void *data)
- 	page = kho_get_preserved_page(phys, order);
- 
- 	/* Reserve the memory preserved in KHO in memblock */
--	memblock_reserve(phys, sz);
--	memblock_reserved_mark_noinit(phys, sz);
-+	err = memblock_reserve(phys, sz);
-+	if (err)
-+		return err;
-+
-+	err = memblock_reserved_mark_noinit(phys, sz);
-+	if (err)
-+		return err;
-+
- 	info.magic = KHO_PAGE_MAGIC;
- 	info.order = order;
- 	page->private = info.page_private;
-@@ -1731,13 +1738,18 @@ static void __init kho_mem_retrieve(void)
- 	const struct kho_radix_walk_cb cb = {
- 		.leaf = kho_preserved_memory_reserve,
- 	};
-+	int err;
- 
--	if (kho_radix_walk_tree(&kho_in.radix_tree, &cb, NULL))
-+	err = kho_radix_walk_tree(&kho_in.radix_tree, &cb, NULL);
-+	if (err)
- 		goto err;
- 
- 	return;
- 
- err:
-+	pr_warn("failed to reserve preserved memory: %pe, disabling KHO revival\n",
-+		ERR_PTR(err));
-+
- 	/*
- 	 * Failed to initialize preserved memory. Clear FDT and radix so KHO
- 	 * users don't treat it as a KHO boot.
-diff --git a/mm/memblock.c b/mm/memblock.c
-index a450092a80fb..3e356299167c 100644
---- a/mm/memblock.c
-+++ b/mm/memblock.c
-@@ -2746,6 +2746,17 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
- 		return false;
- 	}
- 
-+	/*
-+	 * KHO reserves the preserved memory, but that happens later. Handover
-+	 * failures can leave it unreserved.
-+	 */
-+	err = memblock_reserve(*p_start, size);
-+	if (err) {
-+		pr_warn("KHO reserve-mem '%s' could not be reserved: %pe\n",
-+			name, ERR_PTR(err));
-+		return false;
-+	}
-+
- 	reserved_mem_add(*p_start, size, name);
- 	pr_info("Revived memory reservation '%s' from KHO\n", name);
- 
--- 
-2.56.1
+>   - Sender closes before the receiver reads, 51 messages. This needs no
+>     race. Leaked cookies: 51 before, 0 after.
+>   - 8 threads that each open a socket, send to it and close it: one run
+>     of 400 sends, then three of 40000. Total leaked cookies, including
+>     the 51 above: 2243 before, 0 after, in each of three boots.
+>   - Cookies are still delivered to an open sender: 100 of 100, both
+>     before and after the 40000-send runs.
+
+> Lockdep reported nothing up to and including the 400-send run. The
+> 40000-send runs then hit "MAX_LOCKDEP_KEYS too low!", with and without
+> this patch, which turns lockdep off. The trace points at workqueues that
+> __rds_conn_create() allocates and destroys, so it is a separate issue.
+
+> This does not apply directly to linux-next, where net-next adds code next
+> to the line removed from rds_release(), but a 3-way merge is clean.
+
+>   net/rds/af_rds.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
+
+> diff --git a/net/rds/af_rds.c b/net/rds/af_rds.c
+> index fb6b8ddb2d111..2e4d7888c9851 100644
+> --- a/net/rds/af_rds.c
+> +++ b/net/rds/af_rds.c
+> @@ -78,7 +78,6 @@ static int rds_release(struct socket *sock)
+>   	rds_send_drop_to(rs, NULL);
+>   	rds_rdma_drop_keys(rs);
+>   	rds_notify_queue_get(rs, NULL);
+> -	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+
+>   	spin_lock_bh(&rds_sock_lock);
+>   	list_del_init(&rs->rs_item);
+> @@ -672,6 +671,9 @@ static void rds_sock_destruct(struct sock *sk)
+
+>   	WARN_ON((&rs->rs_item != rs->rs_item.next ||
+>   		 &rs->rs_item != rs->rs_item.prev));
+> +
+> +	/* Messages hold a sock ref until they have queued their cookie. */
+> +	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+>   }
+
+>   static int __rds_create(struct socket *sock, struct sock *sk, int  
+> protocol)
+
+> base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
+> --
+> 2.43.0
+
+
 
