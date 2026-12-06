@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796596841;
-	b=S2HSEGeq5zZAGy3BwZZKwQaC8wAy4hRqTiqiai9LcUDNBSxd2DCvSJCPOvv0ycQJougs
-	 VRwWibkaG4ROTMLOUJYMMr/tbvJMr2PBjg4AQzlaYjjYhvPcI8ydAY9hy4JdyX9tFa/D5
-	 aytNwBSUtZH53NOOl0/DnLSzHa7MBuZQMrcxUfCtoALCe4Zy+xrtdVepQrFqRKUttRqKn
-	 2GHY3vdPmn6ZqGFqwuLo5N9jCtNOXc5gNdj7qzGSNIdCD1B30hxWW0pgKp+wDgYfiZYHK
-	 zCbyHudyomAW8s1Bc1ExmB3zoWIYIGIROD+r/z/fxCVXY+5S4EhiL8aQE3Rq5b4sLgw==
+	t=1796596920;
+	b=TndxHL2+kM0hDYcafKzaMidYPhHuUBE8ESAIcqjk/17CeRIuj2QbAVK7uGKD8nGEtfUu
+	 kegj6qI6I7NY5o3Y2ETsEhiNSSANR3BeMXGWhrhRfKN9oLlUu/vB1qPd2w/nIJUa5eYi/
+	 Ui5vXwbX9Xe+8w+t3po2D+GaVEnu6FmII1jKAtiugnAELbIUAizV8JU50ewlVrh/uXx56
+	 lsX0r9xVXb0h+K2b4Ga38azvJJIUW4AVOsUeE7/A+hcoRhvDC/SjIKqHDRlSNVKtiAp1S
+	 y2ZM4wUtYwOCli5bUeZhYkagwuaTFMhIiyh3H8EQ/f/RtBUoL0YEt4Kbn5hIcu7EENA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596841;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pQIGembZrOhrOIwUIvzw/0Ke3PTWdIUyrNCuALQjJeI=;
-	b=Z5P+Epood/ONAKPlPbagUnNiuxG1CQrUDxrkuDM3eovzSXOB0PtNiBG9zCA5ghM98O7x
-	 2Oxhq3xGFZejXLzc7qy8zs0OpqGs1YqxeqNacbdBdCWCtKAQF2vrNp/BNYKphxifAmZmJ
-	 9chafelzr/ugsVr6EhrNsf+TwDY4Vv5GTTYWpgOdS4+9gqMsbg4gmbi0IN9VIJ8eWgjy3
-	 h5r38c92qVL81JlPUpnfax504gUrBPlKMr8k1B246lqiCoo3aWuttODqwhBm0wotk83n0
-	 vwaNSEdBYUHGm9JBWvxfTK2fcNJiM+joejvzVeZ1mP2NBco56nPbgF4NcaiU7gf1BWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596920;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=G3JfIgdwTeNi2gQBaMiLt655t0GgklIVk7PtPTGUvKA=;
+	b=ZxTJiWM2PbC2srEC+6hYXSZlngSkNusf7oL+/gJhRXv6SCL+QtmbxWQF/TnLu6Xdcd0t
+	 OBwRYYxHLjRG11zVUfqTyl4ZFhyxr/svmz6Hsk/tsi9UENpwv814thl6RPXff+bgIEIYG
+	 enGyBkhMw0wC3EcjNy2Q24tuzmqcIgz6p9ZQ9jGyAgKqUwLhTlZCo/T9Vbsj2XILwR6PR
+	 IJz/aaQW6N0y0P82YRyNKgxHgnHjfqOtSiAubC67Sq3dJpod9BYVVra9cC+QGdT+inZSq
+	 6C2GR//IfYtthtVuZyWlLFznByssQtKX4RBFaPvZMwi3AZ736SEtbT8OHir+FwLPpzQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Takd/aFd";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E692606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:40:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Takd/aFd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796596841;
-	b=M57U61JHAeuM6WHLmQvbneg3ifGreYLg5ITHAmj1Q7cmGJAHApPyEBMPQXhuUe1TnRNe
-	 KuPxSo6nLU5gc1Cv4tGdJcbBBfMJt/HpNA2QrqHmhNAn7J1oVKKjDfKjI3k+uqJ9f8OVw
-	 sJByodpccg879YOx57TokhYPVikDhHyOxI/eB0Vkh6+v0xpucBvUnxT2nlw0z834V6H46
-	 5dXhdIGusNWRxCYwhVBwBMMazDDFLhuyU3hVDv/NFaYUr8qybytwwMQwEcrwfiK+j4YGM
-	 ALGD7uIp0cSHFephvLz7UAYjE6L5U420ysTMaYixYxGfBkFOGbezJHukcA5k15XTm+g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796596841;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pQIGembZrOhrOIwUIvzw/0Ke3PTWdIUyrNCuALQjJeI=;
-	b=PVhXKHj9idHYU7ENuJKHJHXxY6AtS8PSBMLOamQiOUCQAjxFOLp8ODsa49J141whirb8
-	 ipTGEAb03VZOaCEFajuDdRFJ8j9ZeZJ46PfZlqyUzZ25ETFFalxKC1dOb7uIO3u3pjYoS
-	 XzxrLT9SSG6FJ1HM2l7rpmUSNVg2gnJ7W6yG+quETK0BSfLm2ek9EiI7TRNWfts+AqoCZ
-	 YCRTOZeaSWdYwhbQm2HFYvwGtJ1+KoLeFo6Jr7IEYJGHFvP+Z8/YBOGsLtQKM7V/+RiXQ
-	 HOSVpK+dUUoYy2QPLOV7ZFzxU/cpJWQkBGqfmv9EQUfuACDmx7mzYxXTB6wvJBh0pvg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fGb78Bzl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 71ACD1F0092B;
-	Sun,  6 Dec 2026 22:40:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796596841;
-	bh=pQIGembZrOhrOIwUIvzw/0Ke3PTWdIUyrNCuALQjJeI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Takd/aFdz95QwMBAonOZ1sNR879N1eSn6f3gOYS1WsaB70cboy7+LTYkIItW5j1IZ
-	 VOVklBYFq4BHf4/fkXEadTirwsYMiajqPweTaqjByH+YeGEVf6mjMMHE9DEtiLg4d+
-	 h7wwGlNJiFBUCxN30kjcE8NJiMBA4wSaaZD7nyE43wLutx78Hp+4IAaQEcIDYk/0gs
-	 cRddSQrkZJ/ET2rexx6EwXP4NL8otKeiTS2mPfeMb0O3eqJG4c3BWIb0bk7uNt0uDe
-	 F6dxbTHmu7pUA+6/o9Rpmdi/Skzx43gxn88et30WtS7q4URsWxbgAebGTkAYorKKzV
-	 WYXCG5Kb1KwbQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0846B50980;
-	Sun,  6 Dec 2026 22:40:40 +0000 (UTC)
-From: Yihan Yang via B4 Relay <devnull+yihany5.illinois.edu@kernel.org>
-Date: Sun, 06 Dec 2026 16:40:40 -0600
-Subject: [PATCH] most: configfs: reject link names that do not fit in
- mdev_link->name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6AE4606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:41:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6AE4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fGb78Bzl
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67db3a48dc6so2430232d50.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 14:41:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796596919; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EiyJC9VWX4oNt7TFxS4CoTu/cEfaViJXMup8Xqyz3fZECiL/dsULWv8hPwJxo5d3j/
+         zI6nL0Rr+ZlxnDJRpex9ML22O4WjBZDkfnnshu4IFVKmSLgHXBazX7ZczPpfeein8Av1
+         ZE+fbFKH2+Clmk3dHu+xuoNf0Xg5hBNLNQg2qRo+zcBB1I1tvroofWHkNG16d1Bxh8tl
+         D3OhQxGCajb3ZS2CmFiQEE4vm/9fwTxBG1eBchVpsGxAtzuBQbEHdknL9JqOVTu6VR6D
+         AFPLamtb6xnUnfSKyT7ihNQoUfY9ockeODYrDcPDH51GhQNM6pVloYYOj18al8MKXo8N
+         YXUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=G3JfIgdwTeNi2gQBaMiLt655t0GgklIVk7PtPTGUvKA=;
+        fh=MU9gmOYQbdaw6laYIeGH4BFx4sCjHQ6hRHY0Zvfny9M=;
+        b=Ri2WuagraquHcLiLqJAy8PmYOSb17jbIrf/0YKpXV7sUQdv1t2NNdSthBvxllkrUyl
+         Fxdw568YYttML6SYwHtsQ0DxOCn+6toDbg0yuycemUje0eMdo/49h+DzPdQ330NHFmwm
+         bBmS9MJBjXWeenWxgpWZit4v6F0k8uC1DOZj3Re+RGQwdJsM3mlLgSiW+RqJ/zSbZoo6
+         B39HEt6B34YcaDdlovUuwhkuvgTtwPSt0RTT0vLFXzHpOa+o2wEjPyfniTDU44bzPqUB
+         i/ZSTL7VfC38CZHrj0tCAnbzSiM27SC8OqW0R6oe48PDkJ81k5JEeATxb9TgAiU+BSUx
+         aIJg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796596919; x=1797201719; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=G3JfIgdwTeNi2gQBaMiLt655t0GgklIVk7PtPTGUvKA=;
+        b=fGb78BzlfykuBbReO3CFogM3MWqbjtCTeD32WBf8TtUg9unWy7WZpCFvWsf69/nEut
+         7bdbxX0TEYVBYETdPoAi9HYUc3SBhv4orqmiW/ZC2EDMcANXTnlzttDIWbsZmGMBK4qY
+         eouFLR6hS/A9QqvUW3WrVw/QlBWGu22z6LcMuzvnhrh12h+7duMYZCnB6/cy/dhfGMVk
+         JH47gKN3h2Owaew8gTCvjaySmFAbW7+3zsQ1Vl7l1ZJYt9oDj8goK65pBC0ira98H+Us
+         maZgIu4TMMn8xRyto+MRl0Jjg27A7GnvKqzdHngOBh3kZbm9O2vjS/SxD1kXDk1e5MqR
+         3VSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796596919; x=1797201719;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G3JfIgdwTeNi2gQBaMiLt655t0GgklIVk7PtPTGUvKA=;
+        b=GvkdrbwB/WCAMYB6DV4KdJAzaIR0tEQyYxzlftQMtkvyJ95egpvD3InIBs+wCSl6h/
+         7Dit5Ifj4/aJKB7mhG15sH5/TVici/iBTOepqlC3HraKC/nfhbEH+WyF1JRete57xvlI
+         hlFjBL7wRE633QnzZn3qV8bTMhLZi56zbkqhDMr1xKovgUByu8Hm2ZPtIGYAt8OD5Fqj
+         ZGAdtksGOjVXG7ZqHpyK65xxHIXcEgb0ik6h7Oz5ZJVpt2V4Uoc6H7w+Vss1C3Qo4Se+
+         fwlQ4fiXegArzAe2pBclgz+kw6Gs8QJO51dfEq6sHpJCxahVI1Vdma3CWosbreKAN9DZ
+         QZ6g==
+X-Forwarded-Encrypted: i=1; AL+hErEkKLtNKN0v5t188Vw6YIhIOa2Wfn6FtgF2uNdU70rwMhgSTO2fLD+eDkqDc5MsV3btQrTMwfJ8rz1P064=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPJSq4yXlUhZOSoaJ4jRcfOXsuFMxjNQAlRugSL5sleWdxiZec
+	vdz++GirTG2fkRzD947oMluNjkRvcQrdI+f6fvkxLBQs4Oe0JBHL8ZTr1wILzWQS6D1LvGwIsFA
+	YtIBCdYWukujm4XXeQXMm7V1yqu3nk5Y=
+X-Gm-Gg: AZFdTZeBKVIykhrgQjhGhW05AmKCil5K7jAmp87uyJ+PqVoJCkaHM5vuXCZp4PEM9nj
+	4UWTDYveTs3KC/sjT4PjEPF4f8jI0pYV9fEqqnRwZpP+5Ygwt+2HQFuy+/C0QmCmcG50deuqoyY
+	fxM6+KFid9n/FfSw8tiQIxYJvd0MMJ5VJ0bkiw8w1aLvcQPyiL8GVnDU+atf89gTFehoDa76G6a
+	FsPKiAaxs0t3CMpeBu6pEl8k+0ISqJkLpYDOQzC7tsla9xKOayo1sO6zMZSu2IiolE8Y6TztEAK
+	C7YSDhsKUKvR7M98T5Mr0XtPL5qGKFzO6gN2JDhV2qjhRPmtmOPzhhU5JcDVqMv8s7PRyYIDIvp
+	Bnfy6NhLBilD+ZdRbJnSlTq2aWIZe0pWTIms7eA==
+X-Received: by 2002:a05:690e:419a:b0:67c:295b:a0a2 with SMTP id
+ 956f58d0204a3-67f724690d7mr2351433d50.127.1796596918972; Sun, 06 Dec 2026
+ 14:41:58 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,128 +104,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-kbug-l964-most-common-make-item-v1-1-5a5cc6d167c1@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAGfkFWsC/yXNQQrCMBCF4auUWTuQhtCgVxEXaTKtY00imVSE0
- rs36vKDx/82ECpMApdug0JvFs6poT914O8uzYQcmkErPfRaGVzGdcbneTAYs1T0OcacMLqlLSt
- FtIG08aSsswFa5VVo4s/v4Xr7W9bxQb5+s7DvB/P0K2aDAAAA
-X-Change-ID: 20261204-kbug-l964-most-common-make-item-7de24ce07a7d
-To: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
- Christian Gromm <christian.gromm@microchip.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- linux-kernel@vger.kernel.org, Yihan Yang <yihany5@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796596839; l=3580;
- i=yihany5@illinois.edu; s=20261202; h=from:subject:message-id;
- bh=e23OtQZgAnM/sCKJkJ30lyE0A26yBVXoj1+juH2BnmA=;
- b=umPSqZjj4k/o9FAiS+sjdA6RafQcZj7vyZCTeVjZ1RVh/xWAhxFi9g0YA991fiYq3/8zmU/Nt
- 2SuXpA1zOWRAl3rnmyNBUQnFFOtcso/mKlgaeB0AOGGoWZghVJP/Gs4
-X-Developer-Key: i=yihany5@illinois.edu; a=ed25519;
- pk=ARRu2uE58lMxOa0a0T9PhX70oHN1wkRQMsWDfHrM3tE=
-X-Endpoint-Received: by B4 Relay for yihany5@illinois.edu/20261202 with
- auth_id=1716
-X-Original-From: Yihan Yang <yihany5@illinois.edu>
-Reply-To: yihany5@illinois.edu
-Content-Transfer-Encoding: 7bit
+References: <CAL57YxZDQFH4cuv+dRbWwN5rv9K-45XbaznSQTQd9xBZLP9Dew@mail.gmail.com>
+ <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com> <axPJa1vWTn0MDFPd@google.com>
+In-Reply-To: <axPJa1vWTn0MDFPd@google.com>
+From: Tabby <nyanpasu256@gmail.com>
+Date: Sun, 6 Dec 2026 14:41:48 -0800
+X-Gm-Features: Aa3M54r5sN2K6XkhIy6TgZuvI1vOBVHt3gxf50an5Y3NqpglLEz2vHvMXhc2V3Y
+Message-ID: <CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com>
+Subject: Re: Fwd: Inaccurate unwinding/symbol resolution in `perf report/script`?
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Yihan Yang <yihany5@illinois.edu>
+Not directly related, but `perf record --off-cpu -g` followed by `perf
+script` outputs indirect samples at time 2^64. These resolve *all*
+stack frames as [unknown] ([unknown]) (missing both symbol and
+object), including the same address as `55b121bb0075 _start+0x25
+(/usr/bin/htop)` which is resolved normally in all `cpu/cycles/P` and
+direct offcpu-time samples. I wonder if `perf script` won't resolve
+symbols at a timestamp the object has already been unloaded from
+memory.
 
-most_common_make_item() and most_snd_grp_make_item() copy the name of
-the new configfs directory into mdev_link->name with strcpy(). The
-field is MAX_STRING_SIZE (80) bytes, but the name comes from mkdir(2)
-in configfs and can be up to NAME_MAX (255) bytes. Nothing checks its
-length before the copy.
+On Sat, Dec 5, 2026 at 12:21=E2=80=AFAM Namhyung Kim <namhyung@kernel.org> =
+wrote:
+> IIUC you used frame-pointer based callchains then debug info won't help
+> the unwinding itself (it's already done in the kernel) but perf may add
+> inlined functions in the middle using the debug info.
+>
+> I don't know what samply does but I guess it reads samples from the data
+> file.  Then it's strange it sees different call stacks.
 
-A name of 80 characters or more therefore writes past name[] into the
-device and channel fields that follow it in the same object, and a
-name of 240 characters or more also into comp. With
-CONFIG_FORTIFY_SOURCE the copy is caught and the kernel BUG()s:
+I could look into Samply and perf report/script's stack resolution
+using a LLM (don't have the energy to do it by hand). Would you be
+able to make use of any findings (to justify the resources spent)?
 
-  strcpy: detected buffer overflow: 201 byte write of buffer size 80
-  kernel BUG at lib/string_helpers.c:1044!
-  Call Trace:
-   __fortify_panic
-   most_common_make_item
-   configfs_mkdir
-   vfs_mkdir
+> >
+> > Kernel: 7.3.5-arch1-1 (64-bit)
+>
+> Can you please share your perf version as well?  Is it the same when you
+> run the latest version (in perf-tools-next)?
 
-Without it, the overflow goes unnoticed: in most_common_make_item()
-the component name set just before the copy can be overwritten, and
-in both callbacks the name stored for the link runs on into the
-device field.
+I'm currently running `perf version 7.3.7-1` after a system update,
+but I booted with kernel 7.3.5-1 and don't know what userspace I
+performed testing on..
 
-Reject such names with -ENAMETOOLONG before allocating anything, and
-use strscpy() for the copy.
+I haven't really worked on perf-tools-next before. Looking at
+https://perfwiki.github.io/main/development/, cloning
+https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools-next.git,
+it seems the HEAD branch is master which is 6 months old. I'll be
+checking out perf-tools-next instead.
 
-Found by a static analysis tool.
+After installing `perf-tools-next` userspace on commit
+0c5b14dd4501568d92fe5b61402f2f4b7089f35c (on top of kernel
+v7.3.7-arch1) and rebooting, I get somewhat different results:
 
-Fixes: c3bb9d883f1a ("staging: most: configfs: reduce array size")
-Signed-off-by: Yihan Yang <yihany5@illinois.edu>
----
-Tested on next-20261201 (x86_64, FORTIFY_SOURCE + KASAN, QEMU): mkdir of
-a 200-character name under /sys/kernel/config/most_cdev triggers 'strcpy:
-detected buffer overflow: 201 byte write of buffer size 80' without this
-patch; with it, mkdir fails with ENAMETOOLONG. A short name works on both.
+- _start >__libc_start_main > call_init (inlined) >
+__libc_start_call_main (well this is one more function resolved than
+before)
 
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+-> CommandLine_run > Platform_done (inlined) > LibSensors_cleanup
+(inlined): The inlined stack frames do not exist in the source code
+text.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1): drivers/most/configfs.o;
-  no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/most/configfs.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/most/configfs.c b/drivers/most/configfs.c
-index 8f5158d95bc3..039c1f8d8465 100644
---- a/drivers/most/configfs.c
-+++ b/drivers/most/configfs.c
-@@ -426,6 +426,9 @@ static struct config_item *most_common_make_item(struct config_group *group,
- 	struct mdev_link *mdev_link;
- 	struct most_common *mc = to_most_common(group->cg_subsys);
- 
-+	if (strlen(name) >= sizeof(mdev_link->name))
-+		return ERR_PTR(-ENAMETOOLONG);
-+
- 	mdev_link = kzalloc_obj(*mdev_link);
- 	if (!mdev_link)
- 		return ERR_PTR(-ENOMEM);
-@@ -443,7 +446,7 @@ static struct config_item *most_common_make_item(struct config_group *group,
- 		strcpy(mdev_link->comp, "net");
- 	else if (!strcmp(group->cg_item.ci_namebuf, "most_video"))
- 		strcpy(mdev_link->comp, "video");
--	strcpy(mdev_link->name, name);
-+	strscpy(mdev_link->name, name);
- 	return &mdev_link->item;
- }
- 
-@@ -526,13 +529,16 @@ static struct config_item *most_snd_grp_make_item(struct config_group *group,
- {
- 	struct mdev_link *mdev_link;
- 
-+	if (strlen(name) >= sizeof(mdev_link->name))
-+		return ERR_PTR(-ENAMETOOLONG);
-+
- 	mdev_link = kzalloc_obj(*mdev_link);
- 	if (!mdev_link)
- 		return ERR_PTR(-ENOMEM);
- 
- 	config_item_init_type_name(&mdev_link->item, name, &mdev_link_type);
- 	mdev_link->create_link = false;
--	strcpy(mdev_link->name, name);
-+	strscpy(mdev_link->name, name);
- 	strcpy(mdev_link->comp, "sound");
- 	return &mdev_link->item;
- }
-
----
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-change-id: 20261204-kbug-l964-most-common-make-item-7de24ce07a7d
-
-Best regards,
---  
-Yihan Yang <yihany5@illinois.edu>
-
-
+-> ScreenManager_run > wgetch > [unknown] > __poll > syscall_cancel >
+internal_syscall_cancel: The same unresolved stack frames.
