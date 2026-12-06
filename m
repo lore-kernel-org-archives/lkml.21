@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796599260;
-	b=0k/9W4LdzaEanjc14tjdKA8ZfWg4wbN2pUrWtkvO9u3jLq4Ywydx2HsVKp0MMEcsSxI7
-	 CRpYGjAnPETTgIOZM1Ako7b5BcWwPCtJIRa84bba+iHdSj+jEbZfi3OL8PWLt648vWw6h
-	 xqcbY1x+Sitbpn7lAKfAe3i8r7JL18bInWxt76E/vUGYGV1DaMzwmXp4lKDFIQa6Wc01c
-	 tW7KEUcgrqthMDVig5ndR8HWpLBbgdCz6E6GRnkPK4uP4PTM2Ixch/ofypDopwVzp7Cdt
-	 26tz/5DT/sbq+Pm4ODHrFsF6O2DPIdOtinwODB7wBtRhJBRhbp7UhC5eDnb52J8faFA==
+	t=1796599259;
+	b=ijjTPHlwIxl6cVFfxlASee6MDblSvp4qm5SalNbsfhFwknbUx/EZIMFZZbdCkBwNhJNI
+	 r980N/Uu/1AP8DGK4ywapx7S0gJ2TIfx9CSLYUP8trENX/sHB1VZgRz+dmXaQrz3+ccL7
+	 1pROivFjj8Ix4SrDAd22I1UWD2CUNhHGyhxV9S5C+DcqHhYmaSz9yusew/A8B/seHvQt1
+	 8x8vZ5+Fd4vVtGZz+nrqpABG8vvxC7AceqLSUjx7ubeHFC9FK15i43AJaZUj5ps7CpvXN
+	 eEcxmvjauEFwXMErOgNQ7ccX3K7nQWxMmijwxRsVu+M9l3llDwg+GFExwVvA7zoj15Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796599260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796599259;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yVrpqMG+SOAVro1PSbnnp3MO2hQPSfuVWyDeNsgdXKI=;
-	b=qkidP9RiXhVeREL/dG6VltrJVsfWWlCnsFifgI05NYm59y2Qv8zdwrLRRH3gfwXHNYJS
-	 KscJiR/AlxRxLNQyifSNga7u+NaROfkyYFHIpscxca4jtWVz7ItikqUXpVPwbRGUTKSzT
-	 qkuxfJGLpMePQvlQ5rMD1w1OELWkwHRWO1yO7t7dZWWlTlUCRYSRrDRTLrMRtHgzfjI8a
-	 FYJblyXpMfF4DMmeCQG1vGJCkF94z+4WuIJBezCIqQLS5Xc/TKyNRUNLUo2KaugW1e1TV
-	 z7HrITGaHgx7ZVFZmRvriqiuJoFu8U0IbFfp0Ni1OgWBO3pUxSCwi3uAOiPhY3C+kJQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=jbkg+NpLq8F8tCQ1YElZmuluxJDulJVvzK60Lj+WadE=;
+	b=pIUyyOYB2l/riz+gZTKb8DwTZfd9HfteQF2vHs6pP2Ozw65+vrG+wbmC/AFfEZrkrjLk
+	 YY31MkK7Y7UZhu1tmNhvPGynzPqBgkZT4hAODYwP7EdH4EbrMk0G28YnrKRMb+ngcD7Jt
+	 4u38XQUnl5FszIuu+hFF42c4BawVX9pGAQxC1yxYjLTTSLGTFskNUcfCpS4exXpo0HywS
+	 qbcr3y2PxE/sfPKAAm8nzwkcVhm8CV6DxXfRjQUFQj+bdBejBprWLrGlNlX0/feh+xGVP
+	 1+E7xmmiS9A4l2tQPxz37zaSYeEtd4XGIXP8NKUI8yJs2AaF7vZ9chZnRvoLAUi3x9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/wd9bl9";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HPJSn35h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2C4606A32F;
-	Sun,  6 Dec 2026 23:21:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/wd9bl9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382E11F0093B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84407606A31F;
 	Sun,  6 Dec 2026 23:20:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796599260;
-	bh=yVrpqMG+SOAVro1PSbnnp3MO2hQPSfuVWyDeNsgdXKI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=U/wd9bl9WKp/Zm3/w/dZGkcC9n4i3Pf9VBU7R8XX2+lXa2aWxOlS3ScZEWwIS3oEm
-	 x8jlcxQx6NQtTfCfayZS2Web/JHT78AJOmHXUCucyor7c7ZgGnIrmmSkUS0TkZVoRu
-	 X3IycEPhAnSkMhg4FZ6Nu8ZPJPMHWJhVO7h71s/UjnkUea/6iSr8/1SE+3HYvF+Kgo
-	 VnbslRdGpsJp00L+YR7BB/ydnvwqXBZcoQDRbEdqYYqm+WYJtzAQrn8+XB1uov1Egw
-	 FBJvLg0hTPi0LYVQ2B0H6yYHLMKpnnHmbyc3D8KJiJwuDoWt/VAw6tvWLpVJBg5m4Y
-	 FtXChdLaVsq8Q==
-Date: Sun, 6 Dec 2026 23:20:55 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Arnav Kapoor <kapoorarnav43@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Andy Shevchenko
- <andriy.shevchenko@intel.com>, Gwendal Grignou <gwendal@chromium.org>,
- Stephen Boyd <swboyd@chromium.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/6] iio: proximity: sx93xx: fix raw reads,
- thresholds, hysteresis and gain
-Message-ID: <20261206232055.3ddefffd@jic23-hlaptop>
-In-Reply-To: <20261204162221.923093-1-kapoorarnav43@gmail.com>
-References: <20261204162221.923093-1-kapoorarnav43@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HPJSn35h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8AC51F00A07;
+	Sun,  6 Dec 2026 23:20:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796599259;
+	bh=jbkg+NpLq8F8tCQ1YElZmuluxJDulJVvzK60Lj+WadE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HPJSn35hqeJEfGr3MGt26lTYFFBGIaawV5AusK0dvWhW67Dgao4RZRSM39l1xrBET
+	 KjaOMTxLmCvoyS3pLzwhR/uyNZMnSRSgRJ+WGw3ldan8AtOxZX4kC5++yy+1deXBXM
+	 55z3CkX4OXKE93KE6d7/pDZdz09bzU6UVkgidOxU=
+Date: Mon, 7 Dec 2026 08:20:53 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Tapio Reijonen <tapio.reijonen@vaisala.com>
+Cc: Peter Rosin <peda@lysator.liu.se>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH RESEND v5 0/2] mux: gpio: Add optional enable gpio
+Message-ID: <2026120756-lying-turbulent-c0bd@gregkh>
+References: <20261120-add-external-mux-enable-gpio-v5-0-0b622c1a76f7@vaisala.com>
+ <5e599725-2623-4123-933b-c53c277bd7e9@vaisala.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,31 +59,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <5e599725-2623-4123-933b-c53c277bd7e9@vaisala.com>
 
-On Fri,  4 Dec 2026 21:52:13 +0530
-Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
-
-> The remaining sx93xx fixes, grouped by driver.
+On Sun, Dec 06, 2026 at 10:58:12AM +0200, Tapio Reijonen wrote:
+> Hi Greg,
 > 
-> 1: sx_common: a raw read can return on a stale completion (left by an
->    interrupted read, or by conversions while another device uses the
->    sensor's trigger), and it then turns off the CONVDONE interrupt the
->    trigger depends on.
-> 2, 5: sx9324/sx9360 write_thresh() lowers the threshold by one register
->    value when the value just read from an odd register value is
->    written back, and lets some negative values through.
-> 3, 6: sx9324/sx9360 write_hysteresis() turns negative values into the
->    largest hysteresis.
-> 4: sx9360 gain encoding, as in Semtech's own SX9360 driver and as
->    sx9324 got in 108e4d4de2b5.
+> A gentle ping on this series. The binding patch has Conor Dooley's
+> Acked-by and both patches have Alvin Šipraga's Reviewed-by; there has
+> been no reply since the resend of 2026-11-20.
 
-Whilst I'd ideally like more eyes on this, they look fine to me, so
-I'm going to queue them up for next merge cycle + mark them for stable
-to get backported after that.  Still time for feedback and comments
-though!
+There is no context here at all :(
 
-Thanks,
+> Peter has not replied to any of the five versions, which is why I sent
+> it to you. Can you take it through char-misc, or should it go another
+> way?
 
-Jonathan
+Who is the maintainer of this?  SHouldn't it go through them?  Why me?
+
+greg k-h
