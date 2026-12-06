@@ -1,103 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796522248;
-	b=WnpmAAurIZWssMSRNCWa8j4CeuTx3MznCmDQ5XlV/2PH+gpoK0M/ylkSL9vXGG8/mbxS
-	 Wt9GE/nuuJzZnBzo14jpUbWyeiWKsG24CjORAzR+qi74rxd3UTmOb7r1458VByoIYcI/Z
-	 b0Dh2RtV5UYtodakvbdKd1VOFdA+j7vifivL8XYqT0uM12ia2J+3G8zS1Cis9sx6cTSpD
-	 AtzhPeKoPCV1I52UDzdl2laawSD3Ey3UpKb8vLria9+LUd/fwAycRhG9pGUXAaIhfW7/Q
-	 PP4wamksrsti60BLtCPj3h2kD05rSeUA3Y5az2B/UobaajYu+Q8tsqTG08If3KeGRDA==
+	t=1796522322;
+	b=yaQahbGLfAFc0zMAyMP0zj++jL5PEBjYKRV8vUvfpp+rVpG/P2YZxuco4JEon9cGWJCz
+	 ZIxyIfX/t5ZoL+CT6UzKwWfhR2Cn4sOJ55HMbSsHN2wAdZ0OasjKNOINt2GHUHZOHtekz
+	 YEhEc7M33i0RPx7Qz5Uqakrb/vvmDZpyguuzD/TeYCCqRAh24GyZNKagB0xQ1Az3fDCpj
+	 hvXxkgdhlG5gRMEhWGVqm4E4s35SSDjHwA4oqdr9CgJcNTZKYRV4WzbWex4wAc/RY41AV
+	 k/BUpdyHfGPQvlu+Zu0crTYCCnCJK23t4v/QSqBUmpwSCCeidWqEOCm305WXT+4Zopw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796522248;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:cc:Subject:In-Reply-To:Message-ID:References:
-	 MIME-Version:Content-Type;
-	bh=uJtzQLwMznkFbO8h//uKH5rnQd1WqADB6Fn45fK9e8E=;
-	b=pOD/oE8XrwUfWzBB1wrMITbMGiruDOOlybLGh7Sm2KFyFTIG2IhM1ih+JPf/5YgqUMDp
-	 JPdlNvM62pYUFuascuiPfI39hSJaFb6eqFZHDZamlh+OVRD0Agk+3TsavBJ64JFlYlXVA
-	 EVj0zg/MweUSFwtmUykWKobsNRLL4WjPV42AINAgpMZRrRCr8iDfhqoMgJ8b3Gm0nXSqH
-	 vxThhkOUGBjRE144N6yMpAd9VVmtOAdGT+8BxauywtNd1vZ//3oPaJKQFABCxCQDE8rXC
-	 OIx4r0X4I5uwGHhh9vFx4lwyuUfvqlzkM6aYVp9H4GHt9rDowfsQtqFbk1bkq3YnVCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796522322;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=fTWR0BWWasBwLTBjZcWAnVAkOsqRZ5WGPnJxiMTmBHA=;
+	b=UraLTNci+GF2uIuaPM49usSMVR0pq8gOMHQmdjOXf4tMBq5bJRf49rI3Ex3gbkrkpbkK
+	 MTQu4TZrZw/12hElv3cf1k5rAouQaVMSMu77FucKwImpB9Q6gLVDrbaNmGxLCIh4fjdf2
+	 ElKVKz8wgaJrPnAUR6EZInl4VEaDy0h+mZyt84XtJQBmbeDqDuznXJh6HKzEgypODVaoK
+	 3qpyhDkBBW9oeHHDBu+L4sv6YDHkix3ptZxub5QTDgnwPPPUgBLseb/JH5cbAIUAnuohN
+	 bm1oqbd+ioGuL0qVyMkojDTgDU/L+6QpOv/VhGxT0IjlLojiLwtJZS/HWTVqJLNErvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BfWsSJrG;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=MRKCF1Iz;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=z0CAbHgY;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC85606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 01:57:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFC85606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2AD606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 01:58:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C2AD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BfWsSJrG
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f048bc09d7so41075ad.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 17:57:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796522247; x=1797127047; darn=vger.kernel.org;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uJtzQLwMznkFbO8h//uKH5rnQd1WqADB6Fn45fK9e8E=;
-        b=BfWsSJrGmfsA7hSQfA3bUoeZjaIxAyFz5k9d8MTtMjk9K/O2x2hukUHgF0X0hbUIN7
-         VejYQaqYr1OWA2mLypfKFwUt+mUZMtSBSdZNXMmCqPbfbc9MFoA3xzBpqC7wScA5NFqq
-         tjoh9xiK/0ir+qoszGC4tl6zx/81lwUgX1DHogfrsEJUk83B1a2nCUmzy0OohfI47GDr
-         1VmUtOZorLuXyBHl6tuzr16f/FEtUr2hUEafD1MFW1QKy7y7UYDUEF7KmkCa0jtP7y75
-         ZdBTPx5HjPIlhzzA7X/Bga+Y1Zjc5RTsq8gEpZn9H07mofChU90z/mNo0rvcKXrThV74
-         Zrmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796522247; x=1797127047;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uJtzQLwMznkFbO8h//uKH5rnQd1WqADB6Fn45fK9e8E=;
-        b=W4CMIxX1EBkl933fGA/byg0ZssnSkEuIMC5u5LU4b1MgMIQBodwrWrAz7TWah9p4CD
-         7K6FWtsoIipS3sntY50lCNncL60Uh5rUf4sLHbpZS8X+EyR3KO8eJ1CB+hu5xpa9XQmB
-         6T56xC3Z3m5rauz7/kkehx2AW5n/rqSre/7bPzlkD6MeW+E2iCE/ZT4EW0EBP9ckVPRW
-         cDhj3fu9gfW2BF4IQfWfilT9QJM1uOitqA0bXhYnaigkSulJOUb1/ye3r3Okk78tc9tj
-         n6bex13m2/wIXsEkR9ZsRzi+6mMJyLgv1iP8NA7fznDK120o8yAsED4BcOsEqgyuWRCn
-         z63g==
-X-Forwarded-Encrypted: i=1; AL+hErEEcq/nYd/SCxzCZF+BiWErInI7gRUT3qSlJ6EnKR5YALWjfpNf/ei0DVW1OFt5pWsNuentcOulxu6XbWw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4YH8OyBSSOzBlsmt9G2ihu8BwCdCOBQQ4LPSCKDE2nTNzI2D9
-	RYASrerLCwVuFYZXaWF9iOvWjyQvqaZF0hITs7NMdfSFmcKNw4rAlT3vfGUoLCX+uw==
-X-Gm-Gg: AZFdTZcKv7Tzjp8jL/HC5YVW6sruDIhW7aUQIAylJ0EwGRgzy88Ra1E8l2r7BnlrfgZ
-	aIrWlQDmP4bD4boJuzGPNQOXqqhzKbTRuHCvbwKte1uCQ2mC/gMA4PKiOJVsQz6JItR+tm8YE+p
-	y0Pg0SP1EZbKPqiqoeXl/GTaN9s6bu6lu0sKxYmgAMMA5NB2gC2/L+dka9vH/Eq2s6npIRBisdD
-	IMQXJ43Pj7bxEKseTJQqwpwSAtX2yltRPGLAWPr525Y5Uu4rja47guPyLWswZlOoFYxbzsxtH3R
-	yDNk2Nn+VXfWZzaqidcvuc75B3i2/raP1W7isl9j5w17YwzGx+O2Y16I9b4quKh6Slyw8yDBYGF
-	wFoF832AX0ckHHWnKAfqJ+rYi5yddI/dFR6fwBmIXCqjNx81pIm+D8HY3TFxlndq8nnTloY+ePu
-	XhxEKD9RC/x86ogkilTvda56jvXyqEfi2nAoyU7y2nTKcBLTXaaUWi4Lct5VVvgOiWjlMFE4tOt
-	kD2B0X350RJC6cNT6/ikI8OxYUtnhenAYTGShD1eBzagZP//PVkw6pMCmyg8ckN8QCdIM+HCAFT
-	gWtTNnR53yMWnLrPdBvlD/nGnl/YeWHLPIkJO+/AIqTiDjPkKk30IXjFotYkTFoWRaiHlNV4gs+
-	B+XjrThQgdKkrvV3LIBq97FFjEkMCj4tG82rLelp6X++pn1/TWPMJC3vHyG+Cn20GfADytXVY3H
-	UrnhSAJSCUeYbl1uXdOWEJOnP5Gs1Ochl/ofv+R6JBqA==
-X-Received: by 2002:a17:903:40c9:b0:2f0:a102:c16e with SMTP id d9443c01a7336-2f1f4d5b069mr1389365ad.18.1796522246305;
-        Sat, 05 Dec 2026 17:57:26 -0800 (PST)
-Received: from [2a00:79e0:2eb4:9:4af:b01b:ed89:6bed] ([2a00:79e0:2eb4:9:4af:b01b:ed89:6bed])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9c004sm16082956a91.17.2026.12.05.17.57.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 17:57:25 -0800 (PST)
-Date: Sat, 5 Dec 2026 17:57:25 -0800 (PST)
-From: David Rientjes <rientjes@google.com>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-cc: Andrew Morton <akpm@linux-foundation.org>, 
-    David Hildenbrand <david@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
-    Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-    Sarthak Sharma <sarthak.sharma@arm.com>, 
-    Johannes Weiner <hannes@cmpxchg.org>, 
-    Suren Baghdasaryan <surenb@google.com>, 
-    Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-    Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
-    Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [patch v2 0/2] mm: kunit: complete the 2009 mm test suite
- trifecta
-In-Reply-To: <a851bc6d-2ccb-474d-b37e-37f2a88a1e4d@kernel.org>
-Message-ID: <114556d4-d622-b217-f572-32723b0e0f07@google.com>
-References: <20261129212551.1812084-1-rientjes@google.com> <a851bc6d-2ccb-474d-b37e-37f2a88a1e4d@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=MRKCF1Iz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=z0CAbHgY
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 1BC6D14000B1
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 20:58:41 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Sat, 05 Dec 2026 20:58:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1796522321; x=1796608721; bh=fTWR0BWWasBwLTBjZcWAn
+	VAkOsqRZ5WGPnJxiMTmBHA=; b=MRKCF1IzGNb/rF8xdhIp9KjFwbPO/HCZGyh8r
+	lf+Mf0aZF3YWOAt+X9FdAOpSaV/QvNdfSd2nw8Rlw1qN13TjO/h/Mli1q7s83Zqt
+	EBdzVs4eEwTgWFPCdQpGfXCCCCYXsOUqN3EyL/kWTlw5Gfgkx727+i84C4970HjZ
+	OUWTGS4/NELH96cLP1eTNjMDkrU87ugE8z1S+B65JDjUo3Lyt2XUUKug8ofB+9wW
+	pxYzjz/vC1moj5vPQwXDr0a9Qomw1EzH471gKsxiDiV7/VoxoIjRuZ+uYqUXGi2h
+	pgTcoAOfZBjuLxHDHIT0FFCaOyqtUmEsvx1lx2GjyaEAmuWFw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:message-id
+	:mime-version:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796522321; x=
+	1796608721; bh=fTWR0BWWasBwLTBjZcWAnVAkOsqRZ5WGPnJxiMTmBHA=; b=z
+	0CAbHgYn0ZCOcFdUSuVTZ18VZjZj0N4+XWUDWGxZ7hJTuv9dpfPIJDnDx0MjmdOR
+	8rbqRPSUuYaevsfDgoGvoOrlwhwQqm3jCh2O3SKESaNUltbfFCYC6dB4u4jBHMAD
+	mYHItUBdfRjeSPw2dBsqXmR43ocf5Fua42UBFLj9+KI2NW7a2pJk9jZQ304PtMUN
+	0me6cgYCWKFaCeK/2e6a0vEhjb4jYSHPvhCUS3379V4NgVBt1LwdCxVPJ8dRELRL
+	HdBDTzuZMKRaSNUoUGNVaeRI0f2kfY1PSxiBnOVyB2PB2D7XjLYVXG1aZ/zZJG4V
+	VpwwFCiDm+4XPiC4por1A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796522321; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:gJQfw8Tp/SPYO03SxLUEz7fQjKqmG648i36ohk86bAL6ZMK
+	7Yzdj4q3dIMmt2d8MfC4773g1nwi3G6mxuoU6CxD+5cfPb3TgVay/bs57NSPrU8B
+	zUByr8u7HoafwmyyeoZoz00EVKowFBRylEnFT3xD2rGJrKa6jzFNcVjQ4P4AIiF+
+	hXGFHjwHw5nll5LU2vv4aNdUp40ooNMZ5GwO7WCopL2mlqEGvkWU/3ilQ7CuC5S+
+	tYWShC9cphXfAtgTPvV0fL4Zduj3RqsjEaSgJSswkuRXFKN0LpEQGgCPPCiqRbSq
+	aJdXaAsiLYv5F6Wq12Rayd/BEiSc6ngZa3StcxA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	mail-followup-to,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:6uOOwx0hbCfHfRO5TshXJEgQhQVEMOcz4WpFZMbqc5s=:STu/CoxNiZfA865UAPkT8IuO3+YCKBwhQwqZvhu3Qz8=;
+X-ME-Sender: <xms:UMEUawA93_VUzxPcpGL0AKeDVzJzRI1_BKNU2LBmcFIiSlovqQV_Jg>
+    <xme:UMEUa71oyGBrmMiDa-9GX-5CTuoGsk72TXLTDBjeh0x7lphM8J_JL-gr6HL3SWxt9
+    BJup3WE0gUeQyXn8COmEc8jvEQ8imHeMACQ8HkYp3-FeR7gqq58q7s>
+X-ME-Received: <xmr:UMEUa601IB5QVbXYbS_Dn4jX-18P1m0RM6KC0ba4t3A4N_gGIaalmspoUxFcK1rSr01JOAWpaSRz6YUg86jDnFABfswq3hE>
+X-ME-Proxy-Cause: dmFkZTGO85m2Wvch/a1utlRS14hIGj+52TXlACrZKKFFWOULa21AaP898RyLy1KTK+MWh3
+    cGCkoe2NxxDRszpDEskjQ301ocP3v56PVQd7O1wUZ24lSSeM0P3WQkNoVG0/WUuYTsI3mp
+    Bs1h+MdXE3gAKD5Qzuv74R6MtFoUq9lX1ejnUDZxUSmrTkDRTco4qquBTXbmPcVbiFBf/q
+    fh1wUX9bAerKJrwBI4GIi312sdmbLtjvDchz8jf9Fh1zZlk48Bt08E3EgE1op2AGwGNI+W
+    4y1IaxigZHlAZlHBYgYYZKLlTAcxUELxpfoXLtS08SzvuYX+Ryu3m7o2xAIkjqn+emOriL
+    19/KxkOg6s64kVdUd/YT5lAdQ+Zx/JLneymBsyZ/K4PQ1ERFXUyrgKhHwPQsQ2pHn33rO8
+    re2nnYGBSFtvv6vl6b+2IxRgpT3rneD7kU1jx7yQzq0q4O/j15TecbcA9WHB8Aqnki7SAo
+    LM/Bh7b91OEmhrHWi4E1Qy24muy2EYcmswAzQjWZKTJ8hf51ZDKP5mUGEEGNRMrRIu2jEO
+    tJegpmekhrgVHezj0PNWmrXtjhysl4ltiryBT4dpqkJ/n+36a/d/cmMfCv/DSq3irbqA9m
+    L5nMHuf3Y4MC8apmjAk5hC5bdR2pptozoFUM9z/ix+GR6PF6Ae3HmCYNqGag
+X-ME-Proxy: <xmx:UMEUa4BnnNSZwnptElm7mCPc2tvcWJDiUV4FsneGS3CQh7d2sIrEmA>
+    <xmx:UMEUax6InYOOqMifaZWpGsPhkw2UW5lKWZ6Zlvo6EAguJNucN7upjQ>
+    <xmx:UMEUaxLt0xBg43hIC1toJhqZ_HJs9GZqzmReEn8jGnE2W2T6eS-1aQ>
+    <xmx:UMEUa6v4FaWKH51AbSpW0QI1BRvuY300kTV1mR_YJn7uBVfd4fIK4g>
+    <xmx:UcEUa4NFFiHH_DZW8_u3ZM1CFNlPWmKdwwvFVJOpD2ekYrd2jJqSnx63>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 5 Dec 2026 20:58:39 -0500 (EST)
+Date: Sun, 6 Dec 2026 10:58:37 +0900
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+To: torvalds@linux-foundation.org
+Cc: linux-kernel@vger.kernel.org, linux1394-devel@lists.sourceforge.net,
+	zihengw03@163.com, kaloz@kernel.org, sprystaiko@gmail.com
+Subject: [GIT PULL] firewire fixes for v7.4-rc6
+Message-ID: <20261206015837.GA122439@sakamocchi.jp>
+Mail-Followup-To: torvalds@linux-foundation.org,
+	linux-kernel@vger.kernel.org, linux1394-devel@lists.sourceforge.net,
+	zihengw03@163.com, kaloz@kernel.org, sprystaiko@gmail.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,37 +123,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Wed, 2 Dec 2026, Vlastimil Babka (SUSE) wrote:
+Hi Linus,
 
-> > Follow-up to "mm: vmstat_kunit: add synthetic benchmark for mm stats"
-> > staged in mm-unstable.
-> > 
-> > These are two additional tests from 2009 that we've been carrying
-> > internally since then.  They were converted to use KUnit just like the
-> > vmstat variant.
-> > 
-> > Christoph Lameter (2):
-> >   mm: page_alloc_kunit: add synthetic benchmark for the page allocator
-> >   mm: slab_kunit: add synthetic benchmark for the slab allocator
-> > 
-> >  MAINTAINERS                 |   2 +
-> >  mm/Kconfig                  |  26 ++
-> >  mm/Makefile                 |   2 +
-> >  mm/tests/page_alloc_kunit.c | 490 ++++++++++++++++++++++++++++
-> >  mm/tests/slab_kunit.c       | 614 ++++++++++++++++++++++++++++++++++++
-> 
-> At least for slab we already have lib/tests/slub_kunit.c for functional tests.
-> I agree that mm/tests/ is a better placement thank lib/tests/
-> But in the end you'd modprobe slub_kunit or slab_kunit, which is not a great
-> way to distinguish those.
+Please consider pulling the following changes for firewire subsystem:
 
-Ack, agreed.
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
 
-> Could we call it just slab_bench.c? The "kunit" in filename doesn't seem
-> mandatory.
-> (analogically for page_alloc while we're there)
-> 
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
 
-Sounds good, will do!
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/ieee1394/linux1394.git tags/firewire-fixes-7.4-rc6
+
+for you to fetch changes up to dc6e8c0b700a8ffc7b1fd5731c8fe8e6727ebc0e:
+
+  firewire: core: fix use-after-free in build_tree() error path (2026-12-05 16:09:00 +0900)
+
+----------------------------------------------------------------
+firewire fixes for v7.4-rc6
+
+- Retry page batch allocation on failure
+A single call to alloc_pages_bulk() can fall under a specific
+configuration with CONFIG_SMP=n. Retry the page batch allocation in a loop
+to mitigate such failure.
+- Fix some error paths
+
+----------------------------------------------------------------
+Imre Kaloz (2):
+      firewire: core: retry page batch allocation in fw_iso_buffer_alloc()
+      firewire: ohci: retry page batch allocation in ar_context_init()
+
+Takashi Sakamoto (1):
+      firewire: core: fix use-after-free in build_tree() error path
+
+Ziheng Wei (1):
+      firewire: core: defer old_rom assignment until kmemdup() succeeds
+
+ drivers/firewire/core-device.c   |  2 +-
+ drivers/firewire/core-iso.c      | 13 +++++++++++--
+ drivers/firewire/core-topology.c |  2 +-
+ drivers/firewire/ohci.c          | 10 +++++++++-
+ 4 files changed, 22 insertions(+), 5 deletions(-)
+
+
+Regards
+
+Takashi Sakamoto
