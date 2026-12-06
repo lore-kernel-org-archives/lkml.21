@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584917;
-	b=BfiwX0nKuQNfk8f3vrThnW9cUC/yduLSls8YfOlTTdnV3Ld+F6jh3L30KIc1VnqWPARy
-	 YTe/N8/HMWn8GrvMCvvKZE8STKBCmTP96ALURm37C6g8TI86WLIQwhmiRCA/u+nVfkW+0
-	 jIFc6JtW1TuskyyiK15TaOX/JY2/nQZ89PsZVnobCbqA2VgjplJjbHi8Qiub/J7ANUXIu
-	 zgA2eaWyxmiD+X3POFUqNbizM4rIzQpIlY8LHdE7RQtfWZQ003Km0SVHe+qONncYukaue
-	 fM60AnWYtXVoLHoBWL3ViiN3a6WcFmWP0+uyDPypf6RKqwOnUyBI1rbqcPB6Rt4O4jg==
+	t=1796584919;
+	b=P9XRJGjbB8kcq3KNyLxizBSbmbHXDzwrlnCJzVnAwThMb2KC7b2qrBoH0XtAJoHLovqn
+	 zGl7rDa4YipJ99uiKBMcFLt9FFhmFEb54RdfAv06oqyUm7wIiXoW3SCzyeYdL4YDTbtPQ
+	 CKhpAQqHiv1I2KFht8Ybu6Jf6KdCkkjSMMuvOOpHg0LICyCSWYeH/txbGOPkIej6GGqAz
+	 ps28Wfs6sMvtkOdfEHxQ//Iqg5XJ6xaAG+aUzkfiIpFlf5Xruz3yJpnA2eAA5Zzw7l0+s
+	 m3Wc4rb9ciy8WLbX3dKPX9U+wHxE//Y+ibEckZUUBBp3TIqOWVHuH2YWqVkSrHrAlnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796584919;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=huE9pYWERiT3+0/2Rf3x+vyT4ViW4FXpDaS+rhqv3NA=;
-	b=BRmH0EcdzAyop5kOYfGqJu3UU+U671aCdXh+TeFVs/ujkZispLNj88ReCNbaH6DGUYLW
-	 TmstAgyDeTQv70Zm6N80IiCb1YVE3Uis1fArIV8h26pb9LS6vDCwBx0axeCm1caOHT+bO
-	 PiYxXH580Q8x54QIgk+ssFp9cLsU/zsQMLNb1CxoZO7eweg9ijzx2CFMGU0RfJA+KUTvp
-	 eX0c3eT7s7F1TclfSb1rHhz/mW4Ru6NaxQuv+FczkWZtm7zLjXdORhS8smnRp2w4T8N58
-	 1TcpTSF1g4BKbU4yJkJ2D9J0ztw1Oj8aE+ty0K/M/w6+UGHf6pycJlOHJIE7N05UD7A==
+	bh=smhJgAovuibQCFycytKczb39f0pSiOsHr560OIYR+Kw=;
+	b=JFy9XIQnRQk57gIyMlqZqxnagGhZWpfFN+H5GV8B8gfBAyqqBtvGYCCrL3f+p6/Nko0L
+	 IQFiWN1b4IkjNnuAs12JfT+oh5QY/VWwkDTJFl7uOCUnfjp7mRgx3XnpcS405wjD0JqIs
+	 uQkBBcaUeRO+awxyuBBZu7H7rhswwJawUDJNE4+VdnDbhsFOGMfqwliglJmKal9nJWZGF
+	 dYImy5l4K69bbuNKkgOVPohTXFHK+XqxQ596YxDGHh02HaGpxCdpE1WQBGel9Pj5bbqqA
+	 u26wB3TQSa5fd+VerTemw64yV1FMmltOuRrhOgaO4cLIyxvvImYW+itnHRrNg+MTMHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gRtC0sIX;
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gmg7YbUy;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C15606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:21:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5C15606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B060606A336
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:21:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B060606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gRtC0sIX
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-139b62317d0so8785627c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:21:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gmg7YbUy
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-383ec96a7deso4516759eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:21:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796584916; x=1797189716; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796584918; x=1797189718; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=huE9pYWERiT3+0/2Rf3x+vyT4ViW4FXpDaS+rhqv3NA=;
-        b=gRtC0sIXhwMlg5OKHCb0AmJAYPxliWiddLUcpDNMkBIUF/APiSJ/laXR/X3e5VFt2J
-         xFNXn0JoYddTzIBOeuxo6VB7lTL5dIzaefyiOie0c3FVEBBU/7IKjSIlO82Nl6RspG/t
-         H6YhWis5juqSVvb44SYBgD5lkX58z8kH/quE0AHHhXNRvS/tJ25TgqLBPA3ITJO4+5hB
-         0C2A9i1WMDB0mn587uLEt1mAl2c6TfAKNN9lU2VEFBpPJq4Rxua6gVYXmOAkD7c8tLpn
-         E0x9Xl086ts8obiJl5sZD8xVi1wlvJyAoY3ELGO87+Oj8Qva5EZFGySTkRqlxdJS4BNg
-         5VmA==
+        bh=smhJgAovuibQCFycytKczb39f0pSiOsHr560OIYR+Kw=;
+        b=gmg7YbUyU3/6i2KwaS7qhaYhRhI2bJS5nhOEaBk4vk+WQtYpryIyFiQCrNFwojjzYt
+         xZcBy4QeA8r7nLSVUTCizxu8JlY1W7J+Od0gIRkg7YhNJmE9kxYmIc3ySQX1+WLD5H9w
+         Nuh3eb0C/ce222YFg95uRYIRSl06bzlfVRdnwQtXFPJ035ll0veXR/XhxcdPsIq+EHu6
+         eMWRWVazrvaWV4hSr2SNYl/U0IoSHUt6I9dwoj/WS4eByO/kmHxLcxZ50/GSelczkzyo
+         h+s7R+kMxTjdi4sHz1etdLa7DpC2X3G0SpQuLeAnsa2rpdSBx6XOyf+S3DbRHgvzalNG
+         39iA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584916; x=1797189716;
+        d=1e100.net; s=20260707; t=1796584918; x=1797189718;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=huE9pYWERiT3+0/2Rf3x+vyT4ViW4FXpDaS+rhqv3NA=;
-        b=y9sw6Q5xUy/ThQoSilL4Y2LU1dyNre6kFIKi2JARb3Q+dC0t790BKsnnWyZLCYGOJa
-         9+ahBX42bGwXtHHUsahc8u0sPgJOb7OJFQv19CKtap6Vn1zq3bS+U1RfLDBHCV5k6j2K
-         ln4yrjrU0z315FnLWJROv4/K1ffeXFcOdVp1+c3CtkEmCPYtcwtdxp2mRoI1IA6j5lnO
-         tvazoxHY0ZxUy9M/JVDYj/NN8pT+QdloRwefHweTwrgKiu+lGNWCVcYPQE57FXkHspCc
-         AaXle7HFFD0LC2JLqhTXd6pHLdGj+CHj3T8DHMNU/Lyo2a40jmchf5MB//uIMyaKns9/
-         jGUg==
-X-Forwarded-Encrypted: i=1; AL+hErEFs8alGx5cc/ZoBMtwsUNaajvX6SVDfYwc0+SXzeGK/tcOc7KKrK8GbB22buNjZnXjZG43HU4ZC95wIwM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Wk5vYJjLUSUKHJxFfMj8AlWjVuuTImtH9VJUDiGAQaCTlNN8F
-	X6WaTaHeBjin0y3DBB3ImDqkYwaK3AvAM6YfLKFzU8y5ZrAjm8uvqJ5Sp19Vw9fG5mDzKFvK+xV
-	YJnWBKHY99g==
-X-Received: from dlgw17-n2.prod.google.com ([2002:a05:701a:cc91:20b0:196:8199:c26c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2509:b0:1b2:60ab:1e9d
- with SMTP id a92af1059eb24-1b5d711ba7cmr9824243c88.37.1796584915573; Sun, 06
- Dec 2026 11:21:55 -0800 (PST)
-Date: Sun,  6 Dec 2026 11:21:11 -0800
+        bh=smhJgAovuibQCFycytKczb39f0pSiOsHr560OIYR+Kw=;
+        b=s5T9Ca5wf4wvCdze1q1nEcM5BCVrnzuOr/L1pFlhNDJbkxMES/x6fcyeZ5RndHBhLy
+         slIqEnAbs+a7qmiJE61x5jdL54BOERYzZ2COZkRBwHXgqU65qU4RL+UZ5fOaSbaueXIN
+         gbUw3fVmA3bqubZW++PhL2owQRM6AL1j4Wadj8s9lmIVx9TSKmA063JX0DJpyleL9Xvz
+         d0dmx8ggW2BVpioV6ENyeOEY3Y8eYclX3HLcZo19HxvYQNDFWTaSkx7LYWt25muoZv4g
+         /baW8VwWLi8aKf5wgKJfMCVBvYhpQDT47fG/0nfMuufchxbVFAmlv2742eeDPUDD6qB7
+         +4sQ==
+X-Forwarded-Encrypted: i=1; AL+hErHdeoCgelcheViMxC1+ySrWk4SA0K23P8f18uc9LckWQuaryitRDnltAOJJrRToSwQ6/JXxSWwoHGtuKXQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0ZTkxwizURcMUh4BXzEfyO8gL4UAJHW0gnF2QAiJU21Fge/BR
+	KnMuNokAPW6S7hrk8Yoa1vsdepwY4mhw/wXiZoJB3qY3aY564bY1XCLaPcWKCv1jzWm+7kmEZOA
+	ZDIh8q+qapw==
+X-Received: from dyp1.prod.google.com ([2002:a05:693c:65c1:b0:387:1741:8d69])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:cf0f:b0:387:44ca:2d6
+ with SMTP id 5a478bee46e88-387520af3bbmr8419464eec.8.1796584917969; Sun, 06
+ Dec 2026 11:21:57 -0800 (PST)
+Date: Sun,  6 Dec 2026 11:21:12 -0800
 In-Reply-To: <20261206192116.139444-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261206192116.139444-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206192116.139444-10-irogers@google.com>
-Subject: [PATCH 09/13] perf test: Free dynamically allocated script test
- suites on exit
+Message-ID: <20261206192116.139444-11-irogers@google.com>
+Subject: [PATCH 10/13] perf test: Auto-create temporary run directory in common/settings.sh
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jakub Brnak <jbrnak@redhat.com>, 
@@ -94,157 +93,103 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-build_suites() kept its suites[] array static with a TODO noting it
-avoided needing to free dynamically allocated script test suites for
-LeakSanitizer.
+When perftool-testsuite scripts are executed directly by perf test (or
+standalone from the command line) without a wrapper setting
+PERFSUITE_RUN_DIR, common/settings.sh currently falls back to writing
+logs and temporary files into the current working directory.
 
-Now that tests-scripts.c provides free_suite(), export
-free_script_test_suite() and free_script_test_suites() to free
-dynamically allocated shell test suites cleanly. Drop the static array
-workaround in build_suites(), free the temporary script_suites array
-once ownership of its elements transfers into the returned array (or
-free all script suites on error paths), and free all script suites via
-free_suites() before cmd_test() returns.
+Create an isolated temporary directory with mktemp -d when
+PERFSUITE_RUN_DIR is unset and remove it on exit or termination signals
+unless PERFTEST_KEEP_LOGS=y is set. Preserve the existing behavior when
+an external caller provides PERFSUITE_RUN_DIR.
+
+Also chain _perftest_cleanup on EXIT in base_probe/test_adding_kernel.sh
+after sourcing lib/probe_vfs_getname.sh, which installs its own EXIT trap
+and would otherwise clobber _perftest_cleanup and leak the temporary
+directory.
+
+This keeps temporary directory management local to perftool-testsuite
+shell scripts without adding perftool-specific environment variables or
+directory lifecycle logic to the C test harness.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/tests/builtin-test.c  | 36 ++++++++++++++++++++++----------
- tools/perf/tests/tests-scripts.c | 17 +++++++++++++++
- tools/perf/tests/tests-scripts.h |  2 ++
- 3 files changed, 44 insertions(+), 11 deletions(-)
+ .../shell/base_probe/test_adding_kernel.sh    |  1 +
+ tools/perf/tests/shell/common/settings.sh     | 48 ++++++++++++-------
+ 2 files changed, 33 insertions(+), 16 deletions(-)
 
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index c416d21fa235..83ce0fb5e89d 100644
---- a/tools/perf/tests/builtin-test.c
-+++ b/tools/perf/tests/builtin-test.c
-@@ -2196,23 +2196,30 @@ static int perf_test__config(const char *var, const char *value,
- 	return 0;
- }
+diff --git a/tools/perf/tests/shell/base_probe/test_adding_kernel.sh b/tools/perf/tests/shell/base_probe/test_adding_kernel.sh
+index eadac837f108..2b2ea6e83f7d 100755
+--- a/tools/perf/tests/shell/base_probe/test_adding_kernel.sh
++++ b/tools/perf/tests/shell/base_probe/test_adding_kernel.sh
+@@ -20,6 +20,7 @@ TEST_RESULT=0
+ . "$DIR_PATH/../common/init.sh"
  
-+static void free_suites(struct test_suite **suites)
+ . "$DIR_PATH/../lib/probe_vfs_getname.sh"
++trap 'cleanup_probe_vfs_getname; _perftest_cleanup' EXIT
+ 
+ TEST_PROBE=${TEST_PROBE:-"inode_permission"}
+ 
+diff --git a/tools/perf/tests/shell/common/settings.sh b/tools/perf/tests/shell/common/settings.sh
+index 9567a5a65f95..ac88753142f0 100644
+--- a/tools/perf/tests/shell/common/settings.sh
++++ b/tools/perf/tests/shell/common/settings.sh
+@@ -72,23 +72,39 @@ TEST_NAME=`basename $DIR_PATH | sed 's/base/perf/'`; export TEST_NAME
+ MY_ARCH=`arch`; export MY_ARCH
+ 
+ # storing logs and temporary files variables
+-if [ -n "$PERFSUITE_RUN_DIR" ]; then
+-	# when $PERFSUITE_RUN_DIR is set to something, all the logs and temp files will be placed there
+-	# --> the $PERFSUITE_RUN_DIR/perf_something/examples and $PERFSUITE_RUN_DIR/perf_something/logs
+-	#     dirs will be used for that
+-	PERFSUITE_RUN_DIR=`readlink -f $PERFSUITE_RUN_DIR`; export PERFSUITE_RUN_DIR
+-	export CURRENT_TEST_DIR="$PERFSUITE_RUN_DIR/$TEST_NAME"
+-	export MAKE_TARGET_DIR="$CURRENT_TEST_DIR/examples"
+-	export LOGS_DIR="$CURRENT_TEST_DIR/logs"
+-	export HEADER_TAR_DIR="$CURRENT_TEST_DIR/header_tar"
+-	test -d "$CURRENT_TEST_DIR" || mkdir -p "$CURRENT_TEST_DIR"
+-	test -d "$LOGS_DIR" || mkdir -p "$LOGS_DIR"
+-else
+-	# when $PERFSUITE_RUN_DIR is not set, logs will be placed here
+-	export CURRENT_TEST_DIR="."
+-	export LOGS_DIR="."
+-	export HEADER_TAR_DIR="./header_tar"
++_PERFTEST_TMP_DIR=""
++_perftest_cleanup()
 +{
-+	if (!suites)
-+		return;
-+
-+	for (size_t i = 0; suites[i]; i++)
-+		free_script_test_suite(suites[i]);
-+	free(suites);
++	if [ -n "$_PERFTEST_TMP_DIR" ] && [ "${PERFTEST_KEEP_LOGS:-}" != "y" ]; then
++		rm -rf "$_PERFTEST_TMP_DIR"
++	fi
 +}
++if [ -z "$PERFSUITE_RUN_DIR" ]; then
++	_PERFTEST_TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/perf_test_${TEST_NAME}.XXXXXX") || exit 2
++	PERFSUITE_RUN_DIR="$_PERFTEST_TMP_DIR"
++	_perftest_signal_cleanup()
++	{
++		local sig="$1"
 +
- static struct test_suite **build_suites(void)
- {
--	/*
--	 * TODO: suites is static to avoid needing to clean up the scripts tests
--	 * for leak sanitizer.
--	 */
--	static struct test_suite **suites[] = {
-+	struct test_suite **script_suites = create_script_test_suites();
-+	struct test_suite **suites[] = {
- 		generic_tests,
- 		arch_tests,
--		NULL,
-+		script_suites,
- 	};
- 	struct test_suite **result;
- 	struct test_suite *t;
- 	size_t n = 0, num_suites = 0;
- 
--	if (suites[2] == NULL)
--		suites[2] = create_script_test_suites();
-+	if (!script_suites)
-+		return NULL;
- 
- #define for_each_suite(suite)						\
- 	for (size_t i = 0, j = 0; i < ARRAY_SIZE(suites); i++, j = 0)	\
-@@ -2223,6 +2230,7 @@ static struct test_suite **build_suites(void)
- 			int ret = t->setup(t);
- 
- 			if (ret < 0) {
-+				free_script_test_suites(script_suites);
- 				errno = -ret;
- 				return NULL;
- 			}
-@@ -2231,8 +2239,13 @@ static struct test_suite **build_suites(void)
- 	}
- 
- 	result = calloc(num_suites + 1, sizeof(struct test_suite *));
--	if (!result)
-+	if (!result) {
-+		int saved_errno = errno;
-+
-+		free_script_test_suites(script_suites);
-+		errno = saved_errno;
- 		return NULL;
++		trap - EXIT INT TERM
++		_perftest_cleanup
++		kill -s "$sig" "$$"
 +	}
++	trap '_perftest_cleanup' EXIT
++	trap '_perftest_signal_cleanup INT' INT
++	trap '_perftest_signal_cleanup TERM' TERM
+ fi
++# when $PERFSUITE_RUN_DIR is set to something, all the logs and temp files will be placed there
++# --> the $PERFSUITE_RUN_DIR/perf_something/examples and $PERFSUITE_RUN_DIR/perf_something/logs
++#     dirs will be used for that
++PERFSUITE_RUN_DIR=$(readlink -f "$PERFSUITE_RUN_DIR")
++export PERFSUITE_RUN_DIR
++export CURRENT_TEST_DIR="$PERFSUITE_RUN_DIR/$TEST_NAME"
++export MAKE_TARGET_DIR="$CURRENT_TEST_DIR/examples"
++export LOGS_DIR="$CURRENT_TEST_DIR/logs"
++export HEADER_TAR_DIR="$CURRENT_TEST_DIR/header_tar"
++test -d "$CURRENT_TEST_DIR" || mkdir -p "$CURRENT_TEST_DIR"
++test -d "$LOGS_DIR" || mkdir -p "$LOGS_DIR"
  
- 	for (int pass = 1; pass <= 2; pass++) {
- 		for_each_suite(t) {
-@@ -2249,6 +2262,7 @@ static struct test_suite **build_suites(void)
- 				result[n++] = t;
- 		}
- 	}
-+	free(script_suites);
- 	return result;
- #undef for_each_suite
- }
-@@ -2419,7 +2433,7 @@ int cmd_test(int argc, const char **argv)
- 			return errno ? -errno : -ENOMEM;
- 		list_requisites = !strcmp(argv[0], "requisites");
- 		ret = perf_test__list(stdout, suites, argc - 1, argv + 1);
--		free(suites);
-+		free_suites(suites);
- 		return ret;
- 	}
  
-@@ -2460,7 +2474,7 @@ int cmd_test(int argc, const char **argv)
- 	perf_test__setup_mlock_budget(suites, argc, argv, skiplist);
- 	ret = __cmd_test(suites, argc, argv, skiplist);
- 	perf_test__teardown_mlock_budget();
--	free(suites);
-+	free_suites(suites);
- 	intlist__delete(skiplist);
- 	return ret;
- }
-diff --git a/tools/perf/tests/tests-scripts.c b/tools/perf/tests/tests-scripts.c
-index 7d2cddbb97fd..3be49d6fb87b 100644
---- a/tools/perf/tests/tests-scripts.c
-+++ b/tools/perf/tests/tests-scripts.c
-@@ -269,6 +269,23 @@ static int shell_test__run(struct test_suite *test, int subtest)
- 	return err == -2 ? TEST_SKIP : TEST_FAIL;
- }
- 
-+void free_script_test_suite(struct test_suite *suite)
-+{
-+	if (suite && suite->test_cases &&
-+	    suite->test_cases[0].run_case == shell_test__run)
-+		free_suite(suite);
-+}
-+
-+void free_script_test_suites(struct test_suite **suites)
-+{
-+	if (!suites)
-+		return;
-+
-+	for (size_t i = 0; suites[i]; i++)
-+		free_suite(suites[i]);
-+	free(suites);
-+}
-+
- /*
-  * The requisites are a comma separated list in the parens ending the
-  * description line, e.g. "perf stat tests (no_mlock)": "exclusive" is the
-diff --git a/tools/perf/tests/tests-scripts.h b/tools/perf/tests/tests-scripts.h
-index b553ad26ea17..1f13cf9ef9d1 100644
---- a/tools/perf/tests/tests-scripts.h
-+++ b/tools/perf/tests/tests-scripts.h
-@@ -5,5 +5,7 @@
- #include "tests.h"
- 
- struct test_suite **create_script_test_suites(void);
-+void free_script_test_suite(struct test_suite *suite);
-+void free_script_test_suites(struct test_suite **suites);
- 
- #endif /* TESTS_SCRIPTS_H */
+ #### test parametrization
 -- 
 2.56.1.915.g69d5ec7298-goog
 
