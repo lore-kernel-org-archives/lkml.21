@@ -1,152 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.84
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796572450;
-	b=sXyo3vvPk364b30pz2B+1U6NHcQuOv2+9YgxKguyUO18Vri1UV7h4+Gqqu8JoEDeRXL6
-	 WdzqQ1wBixd4wlrtMY3h0i8VdkU3PvUAAd4+MKNoW1qfk8QxINWv1zht5Oql9fG0xCj+B
-	 S5f6rLPIaJ3aWcgd+3Wo++rignUwdBn2Y9tif5R8tq9EXF0xcltJihGzwCB0HCtYL6xJO
-	 6rvXjpdt/TvFaxudjKpNenp6TnZKNsI/G6QDcrraWdnqe4d0lhs2wCFcxAC1mwJCR55t6
-	 OWNL+/lMS2I9SkAShQ7mmlkBd7U0V+dW6K082olbH/BGVs/z/UQ7B8uzyAzTsMR4A3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796572450;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=J1msQweZX4ISspzKZ7Nf0a/in7xtHBa3Yn55I9Cv6Q0=;
-	b=kI/Ck5IVTj9yzlKBmbKAAUhC1/u0JWbb5W9YaVVW7EbQkdwcX7uwrDYBMPaoSHHDxGED
-	 nq0tOONlYMYrQn93cHlSWoBqMSbvJ1oRQ2VRH3YC3di40tbJ/666ZPy/weUH0f0KBW+Ph
-	 vQW/1vshBKcoDI1qot49dY73Mb1jNIaqjWqStTSUr2al1eQIFdOVG0RlbNfElPW2q6GK/
-	 kpQpVovH94Nk8p3lyfeRq9L7hMF6sbIL+uFPBNxoKDv5DzCdKTwdUu/z37Vj31uPI7iVe
-	 vvFg2KNQbJ/0tfEU27u+B1/p5+wR8u7ELFwLyS7x1pgYp/gbxIZeqDVrKA9mySVqgTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="tDm/QPCM";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.84
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazolkn19012084.outbound.protection.outlook.com [52.103.20.84])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796572754;
+	b=M2k7IkENasc4jOrCVaVjK/qvG41nYVLVetoefXsKwbUlvUYuj4xnvK0DE+pGAR7mkzir
+	 rTe4GohmB085aMx2U1cvnEfusfT/ylr4NuK6EQN+zcITq8r3wDpukY5q561eNzkAm0O/F
+	 h3ZB7IAG+IZvl4M/i/o5Z95WzFpl0EfWnud0mZ/B6VoaYtcFYUXx7ubRKhB2Gfgnk/Lti
+	 Jp+aJEiDFmOCH62nsrXNazH63WH6lVE4Vi/CCsjP6ta5mwBtp0PKwfyZfuT5WXwJmMp+d
+	 XBKhLkBRWcrBouljVbh3hlQa0b4QuDbxjFZoOKE628lMIrEn1IauO4rGLpor0EVD+JA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796572754;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=IFJs9FiQ9qI6sPfMJ4UQvHCeahC5LL+nQ3dJzYM8aFM=;
+	b=P8Ud3BpuYlRLkipsKRXcDQYKRw7Uh/6rmdB9JgnAqCiZoiLHpYEd9HU0kdTj5wBCPRtu
+	 wo6e0mlbwJazh1Ld/PD7yeElQNVIfjaCdrDjPxYDCr/V6ICg4TwnzGfpxP3FBNYmCgaUt
+	 oBYJKNySDVBL7vCbBX5kuaSjtLWgC+p6u31UuWcMLUIsQ8hA7ahwELjAXQpdZ5F7HtCF0
+	 f7Vi/oU7nfYbOUoWWXix+/RNpTOmdBjJbFRnbkeyP2/r6RpdrqcyoMI+whc1fw15j+9co
+	 T29IiYDsoimPxrkP1TudoWVwhh8nslboMV9JsKaie0dzAUAY8s0atkw7H35C9lD7cqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZyLhTClQ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04689606A31F;
-	Sun,  6 Dec 2026 15:54:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04689606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF42606A338
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 15:59:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF42606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=tDm/QPCM
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=n1QUMor2yjCprfQJfWCDwFXSbn4Ae2KwnC7/Nn15kR/hLeXPbyaDcxInJxpny7iZlgFiUXGFo1ExG1z3cBDcfv3gjo7K5O2WgO42TV693R7U14P5k1SurPYtMM7h3l4Sm3oWR3MaM3HhqSFIVJm7ZFzrTFqEn+TI5CySbo9HgZU/EwVXfiaJT8qDmZSHVzXO++K39mecQ9rbeHW54kxeSQXMwkC0r/TcA6cWVuc53k4Pfy60Kpg9nCCta6ZVN0GLmIaLsguM2VeI4ffLMujEnhDnd4vCtkk7v6EFNU0BXAzTqFDZmdmYYe5bP39/TRkIbcqbhHfASE4YkkmussEbWg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=J1msQweZX4ISspzKZ7Nf0a/in7xtHBa3Yn55I9Cv6Q0=;
- b=o3nbrjF6HSN4BWhKmjuS++FgNR17N3BEhdsMPk1/BtyTvG9mcnreoQG8cu0K85Nuuzc72wTFrIPacY8SbG3FGUxH/0BXAQFXn8HFz7Tr7PxYHN3hPlceQJboCFVJLAYAH2oey66wLwWW4gaUcldLJVIWJtk9mlVGrGIGYjRQ48KjQopkzo15nwiSloLj7ZKcQ47LUQeDUNfFcmRoO901CLkP5k7a5FY3+TWIGM9iuYjAURD3d06075ib0q41j3LBeKVEUPAzhtOaCyKMLou8rFtYdw4Lcd174yAJJRRPSQbQ9DMqPflJ4Uh4+sdUxNvWYr2pNrhF3xceubpz3KVSKg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=J1msQweZX4ISspzKZ7Nf0a/in7xtHBa3Yn55I9Cv6Q0=;
- b=tDm/QPCMUFvvxRSW7GCOmyN2hRcgOJuNK7i7ohTfCeTT0D/jfUairjvIzj83+K6fzY41gDiD9GV1j1KNdUnm17t4QXkSYrCPzliV8B29ltXuhCdY458RUp0ZWg7O6uj+uJmHiuU8WMT86p5hIrCpSnezl+APVRSKtCO7G0F95XnJ6u6WOxuavVrEwisruvqBHNttuHvK82uu1LmGM/rd9ai8NAsEOJfUHlJZvZM31lG6Rw2txseyXt6rDB7N/u/Ri9mfwPY0M8LBhK9aC6JYM9cW5wrkH0e2cn66/g/+nQS6xZ6mXWyG75isAvtidHyUWNccBR7xApEB2R/l4ZnJjA==
-Received: from MN2PR02MB6863.namprd02.prod.outlook.com (2603:10b6:208:1d7::20)
- by MWHPR02MB10426.namprd02.prod.outlook.com (2603:10b6:303:285::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
- 2026 15:54:07 +0000
-Received: from MN2PR02MB6863.namprd02.prod.outlook.com
- ([fe80::da67:fd0f:d96d:ac53]) by MN2PR02MB6863.namprd02.prod.outlook.com
- ([fe80::da67:fd0f:d96d:ac53%4]) with mapi id 15.21.0688.013; Sun, 6 Dec 2026
- 15:54:06 +0000
-From: Michael Kelley <mhklinux@outlook.com>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>, "haiyangz@microsoft.com"
-	<haiyangz@microsoft.com>
-CC: "wei.liu@kernel.org" <wei.liu@kernel.org>, "decui@microsoft.com"
-	<decui@microsoft.com>, "lpieralisi@kernel.org" <lpieralisi@kernel.org>,
-	"kwilczynski@kernel.org" <kwilczynski@kernel.org>, "mani@kernel.org"
-	<mani@kernel.org>, "robh@kernel.org" <robh@kernel.org>, "bhelgaas@google.com"
-	<bhelgaas@google.com>, "jakeo@microsoft.com" <jakeo@microsoft.com>,
-	"linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH] PCI: hv: Fix potential MMIO leak on bridge window
- allocation failure
-Thread-Topic: [PATCH] PCI: hv: Fix potential MMIO leak on bridge window
- allocation failure
-Thread-Index: AQJUIELNudGLgx6o5u4ESzlSnk0nYbZi8nwA
-Date: Sun, 6 Dec 2026 15:54:06 +0000
-Message-ID:
- <MN2PR02MB68638C79C139F8D2C3EEB744D4482@MN2PR02MB6863.namprd02.prod.outlook.com>
-References: <20261206014239.3413261-1-202300460064@mail.sdu.edu.cn>
-In-Reply-To: <20261206014239.3413261-1-202300460064@mail.sdu.edu.cn>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MN2PR02MB6863:EE_|MWHPR02MB10426:EE_
-x-ms-office365-filtering-correlation-id: 91b8641a-1166-463e-911e-08df53b128ce
-x-microsoft-antispam:
- BCL:0;ARA:14566002|51005399006|13091999003|37011999003|15080799012|24021099003|8060799015|8062599012|31061999003|4140399003|19110799012|25010399006|440099028|3412199025|102099032|12091999003|40105399003;
-x-microsoft-antispam-message-info:
- =?us-ascii?Q?t3VeTP7xamiB8r3M7rOy3+C1dpQFJeaUQo37pXisHA8lsL9OAzCABtE0t/um?=
- =?us-ascii?Q?cv0tOJ4Dt1zYbCUCTcIZb/PwMHXVibyux23wp5aVGUZQvcJ44Oiom90f3lsr?=
- =?us-ascii?Q?MYryMYt+p9MZ+t1epKv5+SbGN8tuEJRt4PNpd9alo9d1J3rPTPTOEH9jUd7m?=
- =?us-ascii?Q?CiyZTuHevSYL0xXbZZXFUgEw3+KIKJNmz3FcujKk4wFiMhHxBBXeRrWncxct?=
- =?us-ascii?Q?5GXXkxa5mNI6NCIX5zdLFg2PljMXfw+BXrHq9f3bSIWj1dOvd9tmo7MLMJNN?=
- =?us-ascii?Q?1YINzcUEbjFOke/CLcIWNyQMrDPKIlAafUUCj9Pltstx1Oak6sdZfztr9Xg7?=
- =?us-ascii?Q?Me41Dl9iWPFshC6qWJZcX10C+p3zQ4KVcyw4t6oJF3jVaGr+JdHQjgPOY7QZ?=
- =?us-ascii?Q?U0gT6U39m20/6hVv9/3FZnzlPf74ORVHWPcmiFxT2qTd0OfczXec9mfOoGTA?=
- =?us-ascii?Q?mdjNWRRjyWgLRAuJacVipDdwk4Hhwp8MWQX9P3X9pdEeEBx3xyoaJ8z6lm9h?=
- =?us-ascii?Q?Pkibksd2mNtp8fTJmhGhgLMaCNFMgu1cI9jc6oz0jUQnkkccYHAKf8DerIWs?=
- =?us-ascii?Q?f+hBxeS97xs7tP17ghq5bt7QXc2fJLl4ZIkBo95Mv4XnR+JBZf3QUZZ0+b+/?=
- =?us-ascii?Q?KMZ3Bda9ElOMYndudqobvHIqYttP3WYQBZ5P7xg/nT4y3jD94xW1SfpTOpde?=
- =?us-ascii?Q?FwdklKTMtkRBioe/sAsJrrpKfagAqFTE7kex4Yix6SJPY3j3OcBwMvYNfoCH?=
- =?us-ascii?Q?pml5XBl0pJDDv8bm+RHsHEnLXBuSMzci4WqiT9++90EVbcsCJTamxJuo6EAs?=
- =?us-ascii?Q?LCI2Ls0bRVtCB6GPJompjGwhZcq5fKz7nRWlnGdIXmd3f+JwaB0fT3R3YPn5?=
- =?us-ascii?Q?dOpHznhyPVQ2k1Nec/bWzEpVU3U1MuvLdkv+OdCjwZjS7ZdGyp7EpGgD1UCS?=
- =?us-ascii?Q?iLyr7Z0nwA52Jvyig1BUtej0gd00txGSThqPikIkom7XGltbfy4UzrGzA7zZ?=
- =?us-ascii?Q?irqVAOBFa/82PquhuvDwHLEDcPSdFxnWQ8wRhAqdit1VX5A=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?2rH6Wem3pi0EKijTt74nTFIp3UOtlGFBoWCrOZ5U9gtnVuf0cbqcOmeJzj3J?=
- =?us-ascii?Q?czcsIERWMALXLEBXaAT4SJj2dtdKpYWjhSEOvC7Qre9gGabZQuO9zENbCwOs?=
- =?us-ascii?Q?aL3N60j7RzmRGoHCacfGMU/4l4Gcg/7yorC96n4nU5pzaUcFwWpYQDVnHCHY?=
- =?us-ascii?Q?ZcNrsxYUVvuPAC4rvWrP2RnIZbPWL8dSkufkIU/gvxCCJd5zi/9gMAraypTH?=
- =?us-ascii?Q?vLmZe166Hfduv5uah03YXGA3JVb7zbUEdlXjpgqEHytyLoeukLCESqOmI/70?=
- =?us-ascii?Q?J60Rxc+UZlcdkmaJBOFalwsy5sIKdFHXTZcWM9QwqY+2f+E28uVNTZ9SK0nX?=
- =?us-ascii?Q?PQofpsDI4dURYRnlmRIQ1vWx1gZKW7Og14edYZKaVw/7YCDw4nKyP1okR5Mw?=
- =?us-ascii?Q?PLBHamSZ/cE1eJED1FQ4gC5E6Fhrsqgoy1rScmXbH47i4Q/ZcOF6oitUI5L1?=
- =?us-ascii?Q?z1tp/WeOkduIia/Iay4x+VH/70Riipoyv0C/bGshhe/qG1yksxs7PMyl2swM?=
- =?us-ascii?Q?ve5jsIFjH+8OCZosy0xjhEBbve2qZLrq0v+E9bzhP6HKhm3BCSVksYQ248Ih?=
- =?us-ascii?Q?VzqAgTCFt/uvQCDNg4vP2VYf/SzLXjCkolpvrVexgM3YgPPUp2aGobsS6vu/?=
- =?us-ascii?Q?nRb8HA2r8TyX7liyjRb865EWVr82MZesIHqyNEUAlh272NWhPgk0kd0FqrJB?=
- =?us-ascii?Q?iv6+4zfW+TafcS8upHK2s2NpKuZBGsIE8U2p3McCodPDSO9px6NjfmzxG/Ew?=
- =?us-ascii?Q?iX+jPrrYzz1xUOZU0nlRsYGR3UY2U080x9GACvjyX8e5pFY5c4G9zCZdNScY?=
- =?us-ascii?Q?xuu0JkoLdlifoT3eat0JKAT2v7UZ6EUoL+E+mDqpdlGttWykvFv+1UWBOoOr?=
- =?us-ascii?Q?fb0E3YSdodkqi1RTG+Qt9vPHDe9FIWhhgyqgEBjMwzfkpQlJB2lg3fKZ731U?=
- =?us-ascii?Q?ZVJRZnz6fSiA+wd8jwYOIYO1G8m+Ir20anp11BvujSW0K1NGeBbBkziCZZE9?=
- =?us-ascii?Q?I5PlQc6xcmujBcI2w+I/NWo25gOQfpJDHRWhibtEY5f4DN0TpdepEnmTWSZA?=
- =?us-ascii?Q?yZhlHC94jEZJU4LaUjtuIN3F7nwdvYpEKqWvyfgvCj/7epfCt8H945v6USdi?=
- =?us-ascii?Q?DmdcIsV67EX6HRnCUBRqVeGENgTVcun4yFIBhVzJl6fYUdLz2BfSijxTUZBJ?=
- =?us-ascii?Q?8U+lYvsaCSaK0ENQejT0cQUbll4k+/HYxlUfbSZzz5Bne3JWWLIszT6B4Dtk?=
- =?us-ascii?Q?ompG38ggyhn4BNF5FE5S8qqMbB0SPRomDNclKM4Xks6X/IiGq3rxKxH9lo6B?=
- =?us-ascii?Q?xrqrEFnqgncyXNCv+B34gJtSx7S51rVhfdLMZv3SB4oKJ99kEj9hVn8yhpCg?=
- =?us-ascii?Q?h9xc38Q=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZyLhTClQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796572752;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IFJs9FiQ9qI6sPfMJ4UQvHCeahC5LL+nQ3dJzYM8aFM=;
+	b=ZyLhTClQWBOLdYXI+03A4hQyoYcrFTtUp1WrB0fb0VpCAOXbcv3i+M/yifk5p2VY4Rd+12
+	Gk5/T09ZGlT2AvlDPedCpa1k2V+zorYjk41XS6a2T75Uk5dG+jSirDd/Uu4UOnqJ53eSTV
+	4AWoNyNXqqCDQpl6GDnUHuZPLbuzDhw=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-445-KxC3eqGVP266BCS1wgPDJw-1; Sun,
+ 6 Dec 2026 15:59:05 +0000
+X-MC-Unique: KxC3eqGVP266BCS1wgPDJw-1
+X-Mimecast-MFC-AGG-ID: KxC3eqGVP266BCS1wgPDJw_1796572741
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 51EC61954B19;
+	Sun,  6 Dec 2026 15:59:00 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 4123A345;
+	Sun,  6 Dec 2026 15:58:51 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sun,  6 Dec 2026 16:59:00 +0100 (CET)
+Date: Sun, 6 Dec 2026 16:58:50 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Felix Kuehling <Felix.Kuehling@amd.com>,
+	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: [PATCH] introduce signal_struct->group_leader
+Message-ID: <axWGOnzsTXMjcyRj@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -156,57 +89,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MN2PR02MB6863.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 91b8641a-1166-463e-911e-08df53b128ce
-X-MS-Exchange-CrossTenant-originalarrivaltime: 06 Dec 2026 15:54:06.7871
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MWHPR02MB10426
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204233428.14861-1-mason@kernel.org>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn> Sent: Saturday, December =
-5, 2026 5:43 PM
->=20
-> The low MMIO resource has IORESOURCE_BUSY cleared when it becomes a
-> bridge window. If high MMIO allocation then fails, vmbus_free_mmio()
-> cannot release that resource because release_mem_region() requires
-> the busy flag.
->=20
-> Restore the flag before rollback, as the normal teardown does.
->=20
-> This issue was found by our static analysis tool under development.
->=20
-> Fixes: 4daace0d8ce8 ("PCI: hv: Add paravirtual PCI front-end for Microsof=
-t Hyper-V VMs")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+which currently "mirrors" task_struct->group_leader pointers. Once we
+change the current users of ->group_leader to use task_group_leader()
+we can kill the task_struct->group_leader member.
 
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+Not for inclusion, just a draft to get an early review from AI.
+I am sure I missed something, I didn't even try to check this patch,
+not to mention test it.
 
-> ---
->  drivers/pci/controller/pci-hyperv.c | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller=
-/pci-hyperv.c
-> index 89816a2..5344e4a 100644
-> --- a/drivers/pci/controller/pci-hyperv.c
-> +++ b/drivers/pci/controller/pci-hyperv.c
-> @@ -3390,6 +3390,7 @@ static int hv_pci_allocate_bridge_windows(struct hv=
-_pcibus_device *hbus)
->=20
->  release_low_mmio:
->  	if (hbus->low_mmio_res) {
-> +		hbus->low_mmio_res->flags |=3D IORESOURCE_BUSY;
->  		vmbus_free_mmio(hbus->low_mmio_res->start,
->  				resource_size(hbus->low_mmio_res));
->  	}
->=20
-> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
-> --
-> 2.53.0
->=20
+Why. task->group_leader points to nowhere if task exits, and people
+often use it incorrectly. For example bacct_add_tsk() does
+
+	delta = now_ns - tsk->group_leader->start_time;
+
+and tsk->group_leader can already be freed. With this patch it can do
+
+	scoped_guard (rcu)
+		delta = now_ns - task_group_leader(tsk)->start_time;
+
+task_group_leader(tsk) always returns an rcu-safe pointer.
+
+If same_thread_group(tsk, current) == T than this pointer is stable
+and can be dereferenced lockless.
+
+Otherwise, it must be dereferenced under rcu/tasklist and its
+->usage may be zero if the leader has already exited.
+
+NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
+free_task() to ensure that signal->group_leader still has ->cgroups
+even if it has alredy exited/reaped but there is another reference
+to its sub-thread which keeps ->signal.
+
+Is it fine? In particular in the err paths in copy_process() ?
+Is it enough?
+
+Signed-off-by: Oleg Nesterov <oleg@redhat.com>
+---
+ fs/exec.c                    |  1 +
+ include/linux/sched/signal.h |  9 +++++++++
+ init/init_task.c             |  1 +
+ kernel/fork.c                | 20 ++++++++++++++++----
+ 4 files changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455..9030fc6919d4 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1015,6 +1015,7 @@ static int de_thread(struct task_struct *tsk)
+ 		list_replace_rcu(&leader->tasks, &tsk->tasks);
+ 		list_replace_init(&leader->sibling, &tsk->sibling);
+ 
++		rcu_assign_pointer(sig->group_leader, tsk);
+ 		tsk->group_leader = tsk;
+ 		leader->group_leader = tsk;
+ 
+diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
+index 85c71db615e3..357e1b5b22b1 100644
+--- a/include/linux/sched/signal.h
++++ b/include/linux/sched/signal.h
+@@ -99,6 +99,9 @@ struct signal_struct {
+ 	int			quick_threads;
+ 	struct list_head	thread_head;
+ 
++	// rcu-safe but ->usage can be 0
++	struct task_struct      *group_leader;
++
+ 	wait_queue_head_t	wait_chldexit;	/* for wait4() */
+ 
+ 	/* current thread group signal load-balancing target: */
+@@ -256,6 +259,12 @@ struct signal_struct {
+ 						 */
+ } __randomize_layout;
+ 
++static inline struct task_struct *task_group_leader(const struct task_struct *p)
++{
++	// assert same_thread_group() || rcu || tasklist
++	return rcu_dereference_raw(p->signal->group_leader);
++}
++
+ /*
+  * Bits in flags field of signal_struct.
+  */
+diff --git a/init/init_task.c b/init/init_task.c
+index ce7c2b07d855..7bef6abd6ab2 100644
+--- a/init/init_task.c
++++ b/init/init_task.c
+@@ -21,6 +21,7 @@
+ 
+ static struct signal_struct init_signals = {
+ 	.nr_threads	= 1,
++	.group_leader	= &init_task,
+ 	.thread_head	= LIST_HEAD_INIT(init_task.thread_node),
+ 	.wait_chldexit	= __WAIT_QUEUE_HEAD_INITIALIZER(init_signals.wait_chldexit),
+ 	.shared_pending	= {
+diff --git a/kernel/fork.c b/kernel/fork.c
+index d55a7d21a8fb..127ab96408f8 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -532,6 +532,10 @@ void put_task_stack(struct task_struct *tsk)
+ 
+ void free_task(struct task_struct *tsk)
+ {
++	// false if called by bad_fork_free:
++	if (tsk->exit_state)
++		cgroup_task_free(tsk);
++
+ #ifdef CONFIG_SECCOMP
+ 	WARN_ON_ONCE(tsk->seccomp.filter);
+ #endif
+@@ -775,26 +779,33 @@ static inline void free_signal_struct(struct signal_struct *sig)
+ 
+ static inline void put_signal_struct(struct signal_struct *sig)
+ {
+-	if (refcount_dec_and_test(&sig->sigcnt))
++	if (refcount_dec_and_test(&sig->sigcnt)) {
++		// can't do this in free_signal_struct()
++		free_task(READ_ONCE(sig->group_leader));
+ 		free_signal_struct(sig);
++	}
+ }
+ 
+ void __put_task_struct(struct task_struct *tsk)
+ {
++	bool free;
++
+ 	WARN_ON(!tsk->exit_state);
+ 	WARN_ON(refcount_read(&tsk->usage));
+ 	WARN_ON(tsk == current);
+ 
+ 	unwind_task_free(tsk);
+ 	io_uring_free(tsk);
+-	cgroup_task_free(tsk);
+ 	task_numa_free(tsk, true);
+ 	security_task_free(tsk);
+ 	exit_creds(tsk);
+ 	delayacct_tsk_free(tsk);
+-	put_signal_struct(tsk->signal);
+ 	sched_core_free(tsk);
+-	free_task(tsk);
++	// Explain why this check can't be false positive/negative
++	free = rcu_access_pointer(tsk->signal->group_leader) != tsk;
++	put_signal_struct(tsk->signal);
++	if (free)
++		free_task(tsk);
+ }
+ EXPORT_SYMBOL_GPL(__put_task_struct);
+ 
+@@ -1770,6 +1781,7 @@ static int copy_signal(u64 clone_flags, struct task_struct *tsk)
+ 	atomic_set(&sig->live, 1);
+ 	refcount_set(&sig->sigcnt, 1);
+ 
++	RCU_INIT_POINTER(sig->group_leader, tsk);
+ 	/* list_add(thread_node, thread_head) without INIT_LIST_HEAD() */
+ 	sig->thread_head = (struct list_head)LIST_HEAD_INIT(tsk->thread_node);
+ 	tsk->thread_node = (struct list_head)LIST_HEAD_INIT(sig->thread_head);
+-- 
+2.55.0
+
 
