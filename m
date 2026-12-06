@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569619;
-	b=vmAU/mScDwjTGLCOiada+t96JlnCtoJ0EfZ09nnTgIWz5w4dGZulHCHQ9F+TCPsgOQTO
-	 k9D8fot3D8YWD9SUVE48GAnPQK7m5aXhfZMCcBwzYZJSsUAWYotQq/GIVQ2nPQPGW3dcO
-	 xCm8bAt5iSaN3QPROddLpewSmA7o44c5790YMqoIUYkCmp4mL12aq7lZdwbFpqpdL1J8u
-	 LbJWuoOwZWLoEMaEeD9cPjZp9LUGCdhiE6/fCKRrq6eX7tJn0w/WeoinfZYDJ1vRScLxg
-	 EpyMqGVNt7iMJTdHyfvcikSjhgKAPZUMFAqRdbtHmxwFNqdEp/v1HObw1EYHuzHAVMg==
+	t=1796569643;
+	b=APAc7mb0r7CrUd4WxLBzXGtO0EGg+JB0Kn9LnKS3WRjlUwULisBQKZRY0jlVn8RG3g9K
+	 F+Q4DQVfnH6+O1GzHZ5aZwkGlCIcPotOj2KIVReKAvf6BLhMn8MqGtSu6TEGgGOBJClZS
+	 naO/LtQIc8J3ijtnWat2ZTo4xB+P6KmGe33LE7Vzq6VBdZt758E0/OOtb6VRpahbJPeCk
+	 BmsMd3+ABL21juNSYsehck2LWknhA7UkQmEkQxFM605HGeqvodF0QyLofXNGm5Elcl5W8
+	 nW7aqKJ8blnEu55BA0Ic6gVVakJ527diGpOuoU7CWPIkjkoBOgtfPFtQqK8bOaZT5AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569619;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569643;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=XSXVCS6uJKtzkl7QzmbG/QCa3T6JgTWJ7a1DmW6P3T0=;
-	b=OLa+/Tw4lF51awSlRQsx1RgbfJAfyP3R/uOAS/hqIG9pfGo5w0ztjyAtN9k7ZApzp8aZ
-	 XCczXbNDhQ+rdppImWEmwwvhOaHgXNw9EqBFUTGIQUJDCnRPsvEHQSaALj5tsNY5EJxOS
-	 WqyR73ailnPMMKeiEvRN0ZCSjs8eLvL56YyVzCyyAIOuD32A+7bmF1oYOpQoowHXgN/6E
-	 nHMHKTIbqzFvmi0xFdgwTQHHsqtQNJXFKzy+/FS7YQfsjqG7GNo7k1GbOz71Z8Y89cBBr
-	 506sUPtKsT2aFSRvuBFI6PkhEEJvZP0b+vsxDwTsw7omE6g1eU/qIO8LxDh29iCEP+A==
+	bh=ioTUW/LOYjJGCJTEMn6z7aPoZ9ESpyETrzgPDqPrpYQ=;
+	b=N/KD+TFrftyAxNlD5XlPHCFv2XPvI7Lx9e6uTFNsOye2PtWVUGChqFNJWyX4D+1RbADQ
+	 oUI8O2dkpNulLNtD4d9JjUAiDthDRg3DFR7+BGfridkDB6dlI9a2qWNG8y1ob2ZEBExYU
+	 dATDby0elXlyF99n8yDvdWpHdOuvH0paydFNxq2Io8F8CPMEkgNtl7VJvc6kntfqPNEH0
+	 sm5hVfaXcYvo/5iJQR3LVHl9U3sI+Hd/1OSRO09+gkXT3P6D3fcn3QrlpJw8GACoIOiNW
+	 APUeHcq1cbLonv4mkhqHljMAOBba/oVMAfRdhsCJ5ZIq6afGcyJD7ItqfHEbOtT0wvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q14YN3yE;
-	arc=none smtp.remote-ip=79.135.106.98
-Received: from mail-10698.protonmail.ch (mail-10698.protonmail.ch [79.135.106.98])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0PtjuYN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42068606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 15:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42068606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB25D606A31F;
+	Sun,  6 Dec 2026 15:07:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q14YN3yE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796569615; x=1796828815;
-	bh=XSXVCS6uJKtzkl7QzmbG/QCa3T6JgTWJ7a1DmW6P3T0=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Q14YN3yEj+T/i/lH+2YhXspntIvGd70G5FpA/NIPRKug9D6Z1zIxshbbRnkQrw9ia
-	 +eXgtI9BoT2Jiy74DcIPoSNeudYiQoUSLpGjnEwTbOHzJw20dXcrARQFNuH72X7dJx
-	 B+Gfmz5pMecHkCYZT5D4hmMNW0/zPq7U4nHiM10bq2vGddFjYQQSm/v9T/W/FBQu4a
-	 lW/uFfUnpMY1o8sDggtclwBuA0iyZ4yMwfoN2LZmyJyC13MZwGw24I827zz3F6Kti8
-	 sNj9SXiOz/FRt8njlvhha/E66qt9FI5guuzLkwD9JBYdYdVCF7CSpE5hy2sw07Fy3R
-	 NYi6zbfT4NqEQ==
-Date: Sun, 06 Dec 2026 15:06:49 +0000
-To: Laurence Oberman <loberman@redhat.com>
-From: 70sp <70sp@protonmail.com>
-Cc: Tobias Laas <tobias.laas@posteo.de>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Johnathan Chan <johnathanc@novasilicon.dev>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-Message-ID: <-BEhKIOJnG7bGM6taIjvSstdtZyw1Tp4dMnqk1Ty20XoPE0HjoXgquXF-P0Q7O79Lroa15yOIFrZoP-arqnVStBku4oaHh5gEdDpouUbUEM=@protonmail.com>
-In-Reply-To: <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info> <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de> <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com> <8be5db5c24af59ff7f83a1b9de978953@posteo.de> <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
-Feedback-ID: 144929603:user:proton
-X-Pm-Message-ID: aee5c7eaaa14a43442e4d2db0cd2b0c27f9970ce
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0PtjuYN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 580111F0093B;
+	Sun,  6 Dec 2026 15:07:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796569643;
+	bh=ioTUW/LOYjJGCJTEMn6z7aPoZ9ESpyETrzgPDqPrpYQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=e0PtjuYNzPZSQ4vMb3NDewD7S/eHdhD+VHl3P/Hrfzn9Dk6UhhWtCKtTpHJ1BZ/9O
+	 vKkxiqratyw0cutm9MrETvkLR7x8kNUi1EXHYScsrXM+OlHfhLT+r+KA7uMgGiI+zm
+	 QFsjRrXCKOVpbYwpgMABGzRAxrYizc1nsc92nf2irXDoKZ/CIq/rNrWqqzIYZhiGZr
+	 EhZrdBWJ/EYWttQLdNWp02VK2g07WApLvpaUuuXwordhXVYEED+21IJS50shZtUC91
+	 ZmLgLlZfdhVE4hH34Oxd2PpNiGEf2qzLwoFVCItHATXqZJl14X/1JzzViQX6vJwy11
+	 z6/NvBSp4M88A==
+Message-ID: <64652885-d73c-4e9f-b0d9-fbe0399f9d51@kernel.org>
+Date: Sun, 6 Dec 2026 16:07:15 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,80 +51,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5] mm/migrate_device: consolidate compound folio handling
+To: Elkin Cruz <elkin@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ linux-mm@kvack.org, Lorenzo Stoakes <ljs@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com,
+ Hui Su <sh_def@163.com>, rppt@kernel.org, vbabka@kernel.org,
+ Balbir Singh <balbirs@nvidia.com>, Rakie Kim <rakie.kim@sk.com>
+References: <20261204192912.513546-1-elkin@google.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261204192912.513546-1-elkin@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sunday, December 6th, 2026 at 3:25 PM, Laurence Oberman <loberman@redhat=
-.com> wrote:
-> Hi Tobias, =C5=A0imon,
->=20
-> Thanks Tobias, that settles the scope: with the iGPU disabled the
-> BIOS drops the igfx DRHD, the remaining unit keeps the same SLLPS, and
-> superpages work. So the quirk only needs to apply while the iGPU is
-> enabled, which both Bart's versions already do.
->=20
-> =C5=A0imon, regarding the datasheet paragraph appearing from Ivy Bridge t=
-o
-> Rocket Lake: one possible explanation is that the requirement only
-> matters when the igfx VT-d engine itself lacks superpage support, and
-> that differs across generations. On Tobias's Haswell the igfx DRHD
-> reports SLLPS =3D 0 (cap c0000020660462). On my Coffee Lake (i7-8700)
-> the igfx DRHD (dmar0, scope 0000:00:02.0 only) reports SLLPS =3D 2M|1G
-> (cap 1c0000c40660462), and the platform is not affected. If that
-> holds, only generations where the igfx engine lacks superpages and the
-> BIOS left them enabled on the default engine would show the problem.
-> dmar cap lines from an Ivy Bridge or Broadwell system with the iGPU
-> enabled would confirm or refute this.
->=20
-> That is also the case for Bart's v2 checking the capabilities rather
-> than CPU or device IDs: it covers any generation with that combination
-> and skips the rest. For what it's worth, I tested v2 on v7.4-rc5 on
-> the Coffee Lake system: it does not trigger, superpages stay in use
-> (2 MiB leaf PDEs confirmed via domain_translation_struct), and there
-> are no DMAR or ATA errors.
->=20
-> Tobias, on the PCI fixup approach: I don't think running earlier
-> makes a functional difference, since intel_iommu_superpage is only
-> consulted when paging domains are allocated, after intel_iommu_init().
-> The capability check also cannot run from a header fixup: the DRHD
-> device scopes are populated by dmar_dev_scope_init(), which walks the
-> PCI devices after enumeration, so they are not available while the
-> header fixups run. The ID list is precise for Haswell, but would miss
-> other generations if their igfx engines also report SLLPS =3D 0. Small
-> thing: two lines in your diff end with a stray backslash after the
-> comment (0x0A1B and 0x0A1E).
->=20
-> Lu, either approach fixes Tobias's system; it's your call which you
-> prefer.
->=20
-> Regards,
-> Laurence
+On 12/4/26 20:29, Elkin Cruz wrote:
+> From: Hui Su <sh_def@163.com>
+> 
+> Commit dc41e961a269 ("mm/migrate_device: avoid out-of-bounds writes for
+> compound folios") added handling for compound folios that do not fit in
+> the remaining PFN array.
+> 
+> migrate_device_range() and migrate_device_pfns() duplicate the logic for
+> locking device PFNs, encoding compound folios, and handling this boundary
+> condition.
+> 
+> A compound folio cannot be represented partially for migration. Use
+> WARN_ON_ONCE() when one does not fit in the remaining PFN array, while
+> retaining the defensive handling: release the current folio's lock and
+> reference, clear the remaining entries, and stop collecting.
+> 
+> Move the shared collection and encoding logic into a helper so both
+> interfaces handle compound folios consistently. Keep the reference,
+> lock, size lookup, and PFN encoding together so cleanup acts on the folio
+> whose reference and lock were acquired. Also use memset() for compound
+> folio tail entries instead of open-coding the clearing loop.
+> 
+> If a PFN cannot be referenced or its folio cannot be locked, leave that
+> source entry clear and continue at page granularity. Compound tail pages
+> have a zero page->_refcount, so folio_get_nontail_page() cannot acquire
+> them. They are therefore skipped one slot at a time. This preserves
+> collection of later allocated pages in a device chunk containing free
+> PFNs.
+> 
+> Document that an encountered compound folio must fit entirely in the
+> remaining range or PFN array.
+> 
+> Link: https://lore.kernel.org/r/c99ca53a-73ef-4a0c-8738-eba1cc89bea2@kernel.org
+> Link: https://lore.kernel.org/r/60634ab5-3fcc-42fb-8722-4ba6771acfda@kernel.org
+> Suggested-by: David Hildenbrand <david@kernel.org>
+> Signed-off-by: Hui Su <sh_def@163.com>
+> [elkin@google.com: rebase onto next-20261204 to retain pin_anon_rmap()]
 
-Hello Tobias and Laurence,
+I'll add your
 
-I think the issue with the documentation is that they just copy-pasted it. =
-The paragraph says "The processor supports the following added new Intel VT=
--d features", which is straight up wrong when the paragraph is the same for=
- 10 years.
+Co-developed-by: Elkin Cruz <elkin@google.com>
 
-I like the solution from Tobias because it should contain (hopefully) all a=
-ffected CPUs. From what I managed to find, it should be all types of Haswel=
-l CPUs and it looks like Tobias listed them all. Otherwise it's very readab=
-le and easily quirkable.
+here :)
 
-I found that all generations before Haswell (Ivy bridge and older) don't su=
-pport superpages at all and generations newer than Haswell (Broadwell and n=
-ewer) support superpages on both the iGPU VT-d unit and the default VT-d un=
-it. Haswell seems to be the only special one.
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-I had a solution in mind that would be universal, since the code is current=
-ly written in a way that doesn't work with different size superpages on dif=
-ferent VT-d units. It would check SLLPS on all DMAR units and if their capa=
-bilities wouldn't match, then it would disable superpages. I can't work on =
-this issue fast enough so I'll just let it be. If anybody thinks this might=
- be better I can make it though.
 
-Thanks to everybody.
+-- 
+Cheers,
 
-Best regards,
-=C5=A0imon Posp=C3=ADchal
+David
