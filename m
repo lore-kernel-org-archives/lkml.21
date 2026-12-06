@@ -1,72 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544488;
-	b=vE9Cu6f/+zYkjEjplavrlNSDSgTsvAIa6Yhfpm7YyawIwGRQcbfqp2SHi2ginKSQVxEF
-	 oyCA6aywiTiFOjx4DZYOxqhd2MmWMDeku4j5oCbrJ4b9n2vx+HgkR4lM/ROikwVs/ugJ8
-	 vhkUbml406iAfLYtCZr4CI8d1lbCscScxxsG37pbMifmiqyWOxfhBTQaeQQiFeewquxKg
-	 rsOyerBHF2Umo3Da89SIygCq4LaddJRjqDYoqozrzlc8rXxb+qsPRwzSw/+V+U7bXyaGe
-	 +XIup2tKUVpJvuLUCV1rpUx0i+TCzF/WkeRLaFt+1VJPaRaW0V9PpeA6DQED2bKSffg==
+	t=1796544661;
+	b=T1c+QsRH7mxPP4eXiukxA+2ERacAZuoEVDLYO0npQ7b1dT2wV3v4x6j8G6yCSVxCMKW/
+	 qt0ZKxOCB/1zkBSmzGNHS7HVO/KHieOPNCWkuNCPNUQ97TlLFgi+9hD6G34maanfwWesq
+	 sEhLBbDCCg6v5fuG6/Lnc8pQo4ES7jQNkpDc2dsRZ37hIPCFyiF7vGsabPcpAyK7sYvxx
+	 YzjCWrMQNw8qYznGmouI/+TjcY2FDD0P3hPccMTPOsl93ZiEwxTuS4k5gTcj3bduU13Yj
+	 s2j53+Aboaduk5gJOK/PKxjNL8kKGi9gRJOz99PnYX11TqkHmhby90p6nHzHVrAJ+3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544488;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=+O/BlMiNXTeBOZ7kcuuktpgAAa0Nd8aN6NQkmCIwsT4=;
-	b=P0oc3sCGqvwnAV5eVk51CgyZctJS6c5v1QFJgci5iBz+qm4LDTMI3SEqonyScpBlCyNO
-	 18kRB12QnXbMwLES1VD3aKMRNlbkLoHweEUzZaHDw5Ubd3/5eKvUAbBRCmW64tTd8dR9N
-	 5tr8HwVShD7pIr3HIoiZsxitkWd/de7cVqjIvUEIj8+H7hikFU9LlTtp7V4k8K8YAlPW8
-	 mfQbu7PzyghISKjk2PMmNIlyLfWFOwbf2INzlf9WSeXwKK4izSSqai7pGT55jNkhM48Cc
-	 nOYcLjO0W17dcOhEXfCs/eWzHSaneLYHR4rdbBlpVqTCfFL4GwNfVa3Z13zICnjxgVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544661;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ZUwtGVnCkM35Mugta/xiDisiQ8tZglibgUGQLJv4I/4=;
+	b=OofG+zlNuEgA8pzcHHQWANM8/NRUPX0Z0XSQSPZhDzauKlY5cNugIYGXWiejm4xSyzlF
+	 R/cBoVstUCv++VsXewWn0w56qHoeHiOPetrFbberxpMt/bhSTucDYOzb/0PufnU5CeNtR
+	 NodW7b8GUboBVYA+rh4nUWeTptNf7MQ3ehSeJkaAPCzCU3puoKNlPvb9WuH5LAYga5pRO
+	 XfwK7AQZkgFxpjrflPqmyuW8ONtscWBlsHhzDHn346IQWRzs+zJ/8dwkK5pS2YSTAeysV
+	 LdWjgwPWzlzxXiTaqVJ9jUe4FAm8QI35ZXcZy30T42yd3fDbZHRLVrn9H8HtELN/JgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="Bq3S+B/E";
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kFob26fz;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30A3606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:08:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F30A3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D109606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:11:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D109606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Bq3S+B/E
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id ZxnYxzVV3VK9Ua7HzxiVDm; Sun, 06 Dec 2026 08:08:07 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id a7HyxGEdP4Qrna7HzxUhcl; Sun, 06 Dec 2026 08:08:07 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1517e7
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=1AbE386YxtH6bNdQQX8A:9 a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=+O/BlMiNXTeBOZ7kcuuktpgAAa0Nd8aN6NQkmCIwsT4=; b=Bq3S+B/Ea8qq
-	VGSMyM6ueEPj0RtB3OK4GNxEQ2QvO7DMAW9oA26Dq7GMG8dXNoOHoNIaXFMtMcTgm3wL3T5sIQRyY
-	ncTz38g89PYjwF5NjzMiWhpe+BVl7KNZkdBvTUWwXu55s0XeYEFM7kQ8zaCBWfrKfKAxsyfXkEDl9
-	HiYggw4pL3b97W6x8pVL5RRNfm5mm7AcX6esFTSVi6TMW1L1O6Pve/ggjOSkFHlcx44F0mniK0zRp
-	GYuFw0x3X4OU/kj31IpxAlSn5Bl4ry4fQpWaKhKhFFwMIOm/gESXMn5xwkul5VrGmJs+JQc2zWxB7
-	N2tYzWYKmrmSSwnD5pD7YA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:45136)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xa7Hy-00000002wkh-2DJa;
-	Sun, 06 Dec 2026 13:38:06 +0530
-Message-ID: <8f39583f-b741-46c8-bfa0-984d44f4e680@roeck-us.net>
-Date: Sun, 6 Dec 2026 00:08:04 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kFob26fz
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e0fb8ca55aso107542b3a.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 00:11:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796544660; x=1797149460; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZUwtGVnCkM35Mugta/xiDisiQ8tZglibgUGQLJv4I/4=;
+        b=kFob26fz+qvqhUUf6CE31uHEcv6eNyL7Qf481pp7YaLhHhnlUSgDosSkabDcm22uRc
+         PbaKoKkMWUSPJmpHpSCttqvCyWiOcAHWG/CLdZfh2VDpRiRNjr+3wzBK/gs7RND754vZ
+         wdeBp20SLdnZcAHfcBECrIoJ7sZmWrkATAqUACu9LsAqY2xi89a+wbE3ryNXW/sfIZLc
+         7golnyFKNoPy401dzBSiLvZYDNjDvEABN9Pofn6Xt1OMsD2gwK/PgomX697LhSlrHcVw
+         w6bndVPN9Ou0O2Bz+XYls0JZbNOweejAZe/d3uiA7tbhazhpE4UxN3hLMtb3dJetLjU3
+         MJug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796544660; x=1797149460;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZUwtGVnCkM35Mugta/xiDisiQ8tZglibgUGQLJv4I/4=;
+        b=hPvcOAjSlX1TqSpI2Hi6I2UTY2qezO/eoVRUJL7/KXqf+HPU3KHve7j15VgRa22BkH
+         F/kawMqqakJOMtFA0sSsBhTnPiEBasGTWKz3tpsBuR8deoZTMLAzfKElmr4XUdHPOs8Z
+         XlIJwDaJzdEiS7neXFqW4URm9Xg7Le5SBKDzBR5wEcYMy1oJ4vwC/f9ngIlhW1ejedv2
+         fN8BdLzy9vPZmJui3bJsiDFtboWIUWizN4Px/ta9HUaPg22SMKX+SbUVTZ+aMTslSKEv
+         WMKpdl4Z+rvLbmJK+PCsjX4V/UyrCsXDLNFY6MbN/WbGaUBoVfE90Csvmjr6nU8WP/VF
+         dsIg==
+X-Forwarded-Encrypted: i=1; AL+hErG1ZRcuNXqYfeGQj/Owznm4ia0DoUnnKXJ1VmLM1dItv6IGUrOu8tCdq2TeOrO5ahocZD41mKL2bOCoA4w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHt5aW2h+gWK+J02t/sHZ9JjY1rSuqXrTmoWzBYX43kLsKxzdu7
+	zYB+mri3dV8YHDRAaKR76D2AiiuLAPrGw9KTGJ7LI+r44pq1o0kISDzy
+X-Gm-Gg: AZFdTZey9ZFqSV0HGviYAIKdSf+TCcvH0I8qMCY4xxZaOWZ7PuxHpKKg9qWqT2L6Fui
+	aJvhBYFupIK3ygXSEbGW5XdImnQjBxgAzstzBDaiEME2xA/R7i1RBSNQnKrqtnjlRafe7fBvthp
+	inIG2PGCZAhU77WRgsGHzSkg8b3+uPvAcSurGbZD6KDu6G5JnYN0c+uFhpfvnD1wW3vNfEm1zsN
+	A6eJlM3RT/HWan7OI3srQpt/h2IRj0Fd5m3leedku0haxw6PMJz66bsphuhkXl1FS41Z1Mvha7i
+	xhQMEaqS7UZQbcTHjazbRN/o0b7xuK2uIuNNUBSp4xGfudQ2+OLG9jwD7u6uqSR8D7AbTZBcGSW
+	m02PLhCMyCb8x8ThSYJNx1vQOksxxEfhPBjqpJDqqcOUslHJ9MRMwJP043tmpyghfPn7dvZR+hO
+	8Bs1jUJSZWjQ1UEC1X1YfgDnx6QtNvTfeh3ar1OsNBue8wZQs5wLBsLl9a/YYy9V6IZU52IgbrH
+	18Xhg5fk1HmBlr13FoNlMfrvt7ZDFx4aqIDoOvPFXf4CnrajS8+WDwGYC2d911XkfODPCMmDzAV
+	VSWV2ANNk06Mk7RmrJSVTidGeiMCKKaE/5xNpZzs90TqwCTHncLz3V28oGaOF+wJO235fhR3/Sr
+	xaCV93Z6SLvYXLLJQVhhmlp2MbKkxwoE3PMYGgwcheH4pwqunrVhNPgXnEsHMrw==
+X-Received: by 2002:a17:90a:e703:b0:3b4:c66c:ba01 with SMTP id 98e67ed59e1d1-3b5e06a4485mr6694869a91.50.1796544659931;
+        Sun, 06 Dec 2026 00:10:59 -0800 (PST)
+Received: from hostname.tail4fb79.ts.net ([2401:7400:c804:b668:a144:150d:733a:5ba2])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d78d88sm17613202a91.13.2026.12.06.00.10.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 00:10:59 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 1/4] drm/format-helper: Add XRGB8888 to UYVY conversion
+Date: Sun,  6 Dec 2026 16:10:11 +0800
+Message-ID: <20261206081017.109737-2-hjf3108@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261206081017.109737-1-hjf3108@gmail.com>
+References: <20261206081017.109737-1-hjf3108@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,102 +102,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 0/3] hwmon: add Raspberry Pi 5 PMIC driver
-To: Sander Speetjens <sander.speetjens@gmail.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Stefan Wahren <wahrenst@gmx.net>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
- Peter Robinson <pbrobinson@gmail.com>
-References: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com>
- <CAAOJLPG=ryGbG-78Vxf=PeQmX3v2fGr1Hmr29iNn7oHyi0hjpg@mail.gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <CAAOJLPG=ryGbG-78Vxf=PeQmX3v2fGr1Hmr29iNn7oHyi0hjpg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xa7Hy-00000002wkh-2DJa
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:45136
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 12
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfCdIrhKw0buFGHvx7eND+HvlpZD4pK+3KSfiu8SXGm+EtmXMjRhiMR+0bolfQKKd48D593b88gDVfUVrsPkFA3YOlDkpOesHXf3d+yBzTy96gR3x3CA9
- /yWlKoDLD/peoKjEmErKGuGl9VP+3zB092ULjz6zbq3ebh7NXq+A5lii2GrZYshIyJo36Joq9td3AwVDYahQ0KIRrkZBiOuZLdtBhV1nG/6LRqLyTIC5DBDY
+Content-Transfer-Encoding: 8bit
 
-On 12/5/26 23:00, Sander Speetjens wrote:
-> Hi Florian,
-> 
->   > This patch is making changes in a non-hwmon include file, so I can
->   > not apply it, or at least not without an Acked-by: from a maintainer.
->   > Assuming it will be applied through some other tree,
->   > Acked-by: Guenter Roeck <linux@roeck-us.net>
-> Guenter has Acked the hwmon portions but noted that the series also
-> touches the non-hwmon raspberrypi-firmware header, so he prefers not
-> to take it without an Ack (or for it to go through another tree)
-> 
+Add a helper for devices that use packed UYVY but accept XRGB8888
+framebuffers.
 
-This has nothing to do with preferences. I said I _can_ not apply it.
-I did not say "I prefer not to apply it".
+Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+---
+ drivers/gpu/drm/drm_format_helper.c   | 50 +++++++++++++++++++++++++++
+ drivers/gpu/drm/drm_format_internal.h | 19 ++++++++++
+ include/drm/drm_format_helper.h       |  4 +++
+ 3 files changed, 73 insertions(+)
 
-Guenter
+diff --git a/drivers/gpu/drm/drm_format_helper.c b/drivers/gpu/drm/drm_format_helper.c
+index 6cddf05c493b..7e5cbb60508e 100644
+--- a/drivers/gpu/drm/drm_format_helper.c
++++ b/drivers/gpu/drm/drm_format_helper.c
+@@ -1379,3 +1379,53 @@ void drm_fb_xrgb8888_to_gray2(struct iosys_map *dst, const unsigned int *dst_pit
+ }
+ EXPORT_SYMBOL(drm_fb_xrgb8888_to_gray2);
+ 
++static void drm_fb_xrgb8888_to_uyvy_line(void *dbuf, const void *sbuf, unsigned int pixels)
++{
++	__le32 *dbuf32 = dbuf;
++	const __le32 *sbuf32 = sbuf;
++	const __le32 *send32 = sbuf32 + pixels;
++
++	while (sbuf32 < send32) {
++		u32 pix1 = le32_to_cpup(sbuf32);
++		u32 pix2 = le32_to_cpup(sbuf32 + 1);
++		u32 val32 = drm_pixel_xrgb8888_to_uyvy_bt601(pix1, pix2);
++
++		*dbuf32++ = cpu_to_le32(val32);
++		sbuf32 += 2;
++	}
++}
++
++/**
++ * drm_fb_xrgb8888_to_uyvy - Convert XRGB8888 to UYVY clip buffer
++ * @dst: Array of UYVY destination buffers
++ * @dst_pitch: Array of numbers of bytes between the start of two consecutive scanlines
++ *             within @dst; can be NULL if scanlines are stored next to each other.
++ * @src: Array of XRGB8888 source buffers
++ * @fb: DRM framebuffer
++ * @clip: Clip rectangle area to copy; x1 and x2 must be even
++ * @state: Transform and conversion state
++ *
++ * This function copies parts of a framebuffer to display memory and converts the
++ * color format during the process. The parameters @dst, @dst_pitch and @src refer
++ * to arrays. Each array must have at least as many entries as there are planes in
++ * @fb's format. Each entry stores the value for the format's respective color plane
++ * at the same index.
++ *
++ * This function does not apply clipping on @dst (i.e. the destination is at the
++ * top-left corner).
++ *
++ * Drivers can use this function for UYVY devices that don't support XRGB8888
++ * natively. ITU BT.601 is being used for the RGB -> YUV conversion.
++ */
++void drm_fb_xrgb8888_to_uyvy(struct iosys_map *dst, const unsigned int *dst_pitch,
++			     const struct iosys_map *src, const struct drm_framebuffer *fb,
++			     const struct drm_rect *clip, struct drm_format_conv_state *state)
++{
++	static const u8 dst_pixsize[DRM_FORMAT_MAX_PLANES] = {
++		2,
++	};
++
++	drm_fb_xfrm(dst, dst_pitch, dst_pixsize, src, fb, clip, false, state,
++		    drm_fb_xrgb8888_to_uyvy_line);
++}
++EXPORT_SYMBOL(drm_fb_xrgb8888_to_uyvy);
+diff --git a/drivers/gpu/drm/drm_format_internal.h b/drivers/gpu/drm/drm_format_internal.h
+index ce29dd05bcc5..41875656e59e 100644
+--- a/drivers/gpu/drm/drm_format_internal.h
++++ b/drivers/gpu/drm/drm_format_internal.h
+@@ -159,6 +159,25 @@ static inline u32 drm_pixel_xrgb8888_to_abgr2101010(u32 pix)
+ 	       drm_pixel_xrgb8888_to_xbgr2101010(pix);
+ }
+ 
++static inline u32 drm_pixel_xrgb8888_to_uyvy_bt601(u32 pix1, u32 pix2)
++{
++	u32 r1 = (pix1 & 0x00ff0000) >> 16;
++	u32 g1 = (pix1 & 0x0000ff00) >> 8;
++	u32 b1 =  pix1 & 0x000000ff;
++	u32 r2 = (pix2 & 0x00ff0000) >> 16;
++	u32 g2 = (pix2 & 0x0000ff00) >> 8;
++	u32 b2 =  pix2 & 0x000000ff;
++	u32 r = r1 + r2;
++	u32 g = g1 + g2;
++	u32 b = b1 + b2;
++	u32 y1 = ((16U << 16) + 16829 * r1 + 33039 * g1 + 6416 * b1 + 32768) >> 16;
++	u32 y2 = ((16U << 16) + 16829 * r2 + 33039 * g2 + 6416 * b2 + 32768) >> 16;
++	u32 u = ((128U << 17) - 9714 * r - 19071 * g + 28784 * b + 65536) >> 17;
++	u32 v = ((128U << 17) + 28784 * r - 24103 * g - 4681 * b + 65536) >> 17;
++
++	return u | (y1 << 8) | (v << 16) | (y2 << 24);
++}
++
+ /*
+  * Conversion from ARGB8888
+  */
+diff --git a/include/drm/drm_format_helper.h b/include/drm/drm_format_helper.h
+index 2b5c1aef80b0..e50f96e07484 100644
+--- a/include/drm/drm_format_helper.h
++++ b/include/drm/drm_format_helper.h
+@@ -136,4 +136,8 @@ void drm_fb_xrgb8888_to_gray2(struct iosys_map *dst, const unsigned int *dst_pit
+ 			      const struct iosys_map *src, const struct drm_framebuffer *fb,
+ 			      const struct drm_rect *clip, struct drm_format_conv_state *state);
+ 
++void drm_fb_xrgb8888_to_uyvy(struct iosys_map *dst, const unsigned int *dst_pitch,
++			     const struct iosys_map *src, const struct drm_framebuffer *fb,
++			     const struct drm_rect *clip, struct drm_format_conv_state *state);
++
+ #endif /* __LINUX_DRM_FORMAT_HELPER_H */
+-- 
+2.55.0
 
