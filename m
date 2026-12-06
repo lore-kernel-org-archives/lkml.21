@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796568199;
-	b=dTlYnBo6M4sEFoDy7KK2HYupS/pIZh8W9MZMiqp3LOT/C79ySOH3KLvtayu+xKEm5ydR
-	 aP8VHcNUoTEUjnv4tW/8B1usGop9QhkGyxKXdBFvtRqfy+9K2vS9PyzHiyaOLuKxjGtwm
-	 6ZUg2ifykh3XSle/ihUQNfIVqaL1NxMni95dMdLEVGGyBFjl4e8BJpVYTU2ksMeGxZRQd
-	 eCY2TZfpvRFzzmVgEo7FEcodVZ4WtqWwAWgTBdn32UzRhbkRYjSuuEaYTEjeGS+YY6pC4
-	 /BBNcX74ToZgNnvqfRjT+YbuSU+DqnuZrngb7zc3oIdT/Q51nApgOETeOlcMOg0LSog==
+	t=1796568263;
+	b=5OmPZ+Te/I0DgHAdrtEMyzrxBtID/EZVsKapRvBb3pjsJFi9N1r2Luf9i2GLcC7tAkLz
+	 z2ss+jhLD9XMrVBUt8G3SJvNZGJUDbmBc6+H0pt4fmdVaRJNpn9KDgbM86/aqs+5FqJs8
+	 rsgdf4kl1eWfEwJwdrV4OssKCH698055BGFVrnJ9F68YHiiYHoeS1iyWOHe6Uepx2y4Fn
+	 K05eKcbarYL0g2Q4BH16c5vAklwG67x1tYxmD7ddestc+CvBQS2mugasUNO0Q6e9mR3d4
+	 FFVzpEAP6qPkcQ8ofPug1Hv0IIYG9qUWdf3ztC/FQ1FjMX34etJyR+32LNCvy0s0I5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568199;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=UQ4Gkee5kRIld2x6M4+QTeQ0Zu8X2lUhvWK3uUI5R8k=;
-	b=t4/z3cc+u65lFEHaQ42eUy84k6pjKPq//hTcvrWa5CB5IuYzRV2F3qAnAst0Qf671dV5
-	 DaNBhwHIWq4IacU4cl3QeUB4dfomJ3T2+xpvNXZCAmUkinJMLtcjFQWa9sbZBs7Q6VgHx
-	 FYWpR8+Iwgbko3dieAgJZHTluIAHl+2aUhessgQfipNoVI7zb0q2c+/7MUXr4FjZVclAA
-	 RFD+CfKMFPLO60JmoN1CLnbPmIElYBsP/yLSinDXacHpt1NPpF3P9uqDAdGxa4Hmi3ciJ
-	 2fy5AKF+9UZQflA84751iQ72jBNCnjq+D5MP6jUzLnvz4gy2VWgmZELvjl7eFXlFcFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568263;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=P8ewx5qsxZmYDqp2Ci75iE+Jb+C2Nwyx+wAL+2tnss4=;
+	b=xwxCx7RL+JfICadLfYInoaXQ+iON75RzELpYT4MhYG5AAcIsZUM+yBqttV0KeHHanP3n
+	 LJi46hZ6awFKEg3FxGbPMh5gBrNjYirDFaU6AaUIU/r0hBVAkDKzmksrLvMirLAmenHdb
+	 hyXIVoGBC7bNJOtindMeZISGGODIno4KwRC76NkeMDZoW9PnV5bwHdSITbRkZQV0dU8WS
+	 iasGK/YWDHL8mrpEwc4bap3onn9bNOnrFwNmyIbYqpwezCK7RU3nF6j2cRWPto92+hEeA
+	 k5RSJ4xzDNppdOXcp+7yqGedsxMOe2YeyKM6TtsrNbE7WGgRde0BwLjw3h5O6Y/Y3Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ffbBTRZu;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDrbbTEE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C919C606A335;
-	Sun,  6 Dec 2026 14:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C919C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F537606A31F;
+	Sun,  6 Dec 2026 14:44:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ffbBTRZu
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id C402EC026D8;
-	Sun,  6 Dec 2026 14:43:28 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D1385604C0;
-	Sun,  6 Dec 2026 14:43:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 61F4211EA16D6;
-	Sun, 06 Dec 2026 15:43:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796568193; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=UQ4Gkee5kRIld2x6M4+QTeQ0Zu8X2lUhvWK3uUI5R8k=;
-	b=ffbBTRZu3VT6UXWaytxqdtzpzKFmT12U9zskdT9ZTbdYjcVSZCG7HN5qXsULUg9haVqR7E
-	IHwWDLfG7LIcsmSvYU0sf/jNQJV3maTDzV4fIoaoueXMTWzKHZHTEro3AJktg0THPMt153
-	9qbkZ6r0SDpp9x/rPGmkzIFG001OLuVmJLFJnAsMdrZEcD3V7blJIS29AlRB8hTVEqJH+K
-	T9mRHBjeX9IZIBh0Njb40xOQAig9Cq+MZuzk300lpsGfIVguGY1AuZFJLivJs/iepS2XXk
-	hX7HYZJnVWMp3224QoUhlZKMWkdErlTY2YSkYTkCiyJi142cqs/D1TdMQC5wJg==
-Message-ID: <8ab494c0-4dce-4e99-a920-1743af517d0b@bootlin.com>
-Date: Sun, 6 Dec 2026 15:43:05 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDrbbTEE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9AD01F0092B;
+	Sun,  6 Dec 2026 14:44:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796568263;
+	bh=P8ewx5qsxZmYDqp2Ci75iE+Jb+C2Nwyx+wAL+2tnss4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=lDrbbTEEL5N2yiJs63fPc8mwJrpWSFFoIfVRlPy9N0mEMP1XhWAdnVyj2LrGwW5ml
+	 FHmaGXSKLNwjd3BOCc01MSJg2A3YdOA7TCe/UqkQLXucwSDv7e0mbndGISUTQcuPPz
+	 52Y7n6j7IlDjjJ0kQU7YRI/e4mgzcKfCVDqk6cidC3KdccLuYUy73c680Os2X76Y0y
+	 BbtqHtOBgI/6OwWHQVMjU2sy1kgUZXnSVUIiZm99O0BVRd+hjrAHyhd1IvWnyIX4pl
+	 pcdKwC9/s0Zlrs3jiV+MzpPkPHPeojsfUH8dkVRbipItKDBXPpWGuqhFLnVIb2GF2R
+	 uP8WQ8cNhk9NQ==
+Date: Sun, 06 Dec 2026 04:44:21 -1000
+Message-ID: <1ad048b68bbbc3d89b6cc388190e2ed3@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 02/12] cgroup: kill a child forked while cgroup.kill runs
+In-Reply-To: <20261204184041.1489976-3-shakeel.butt@linux.dev>
+References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-3-shakeel.butt@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,233 +57,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 05/12] net: phy: phy_mux: Add port selection
- logic
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
- edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
- gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
- christophe.leroy@csgroup.eu, herve.codina@bootlin.com, f.fainelli@gmail.com,
- vladimir.oltean@nxp.com, kory.maincent@bootlin.com, o.rempel@pengutronix.de,
- nicveronese@gmail.com, horms@kernel.org, marcin.s.wojtas@gmail.com,
- daniel@makrotopia.org, dimitri.fedrau@liebherr.com,
- frank.wunderlich@linux.dev, p.ameruoso@live.it, f@lex.la
-References: <20261204110622.1106492-6-maxime.chevallier@bootlin.com>
- <179647310990.3146.3411864447818810188@kernel.org>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <179647310990.3146.3411864447818810188@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
+Hello,
 
+On Fri, Dec 04, 2026 at 10:40:31AM -0800, Shakeel Butt wrote:
+...
+> @@ -7208,7 +7220,8 @@ void cgroup_post_fork(struct task_struct *child,
+>  		 * child down right after we finished preparing it for
+>  		 * userspace.
+>  		 */
+> -		kill = kargs->kill_seq != cgrp_kill_seq;
+> +		kill = kargs->kill_seq != cgrp_kill_seq ||
+> +		       (kargs->kill_seq & 1);
 
-On 12/5/26 13:18, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 3 · Low: 4
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] phy_mux_start() (drivers/net/phy/phy_mux.c) sets mux->state =
->   PHY_MUX_STARTED and then calls phy_mux_select(mux, port), but it…
-> - [Medium] phy_mux_attach() now runs phy_mux_port_deselect() on every
->   port right after phy_attach_direct().
-> - [Medium] net: phy: unlocked phy_mux_detach() races with unregister and
->   ethtool
-> - [Low] Concern: phy_mux_unregister() calls pops->detach() and only then
->   phy_mux_stop(), so a deselect callback could reach a parent that has…
-> - [Low] The mux's own bookkeeping, phy_mux_port_set_parent_phy(), depends
->   on which optional parent callbacks exist, and the two directions check…
-> - [Low] Concern: phy_mux_start() does not check that the mux is attached.
-> - [Low] Concern: phy_mux_detach() and phy_mux_stop() read mux->state with
->   no lock under a conditional rtnl contract, so a phy_mux_start() coming…
-> 
+Odd while the walk is in progress and a reader that fails if it was odd
+or changed is a seqcount. Can this use one instead of open coding it?
+Something like:
 
-[...]
+	/* __cgroup_kill() */
+	raw_write_seqcount_begin(&cgrp->kill_seq);
+	/* walk the tasks */
+	raw_write_seqcount_end(&cgrp->kill_seq);
 
-> [Severity: Medium]
-> This loop calls phy_mux_phy_power_down() -> phy_suspend() on every PHY
-> right after phy_attach_direct() resumed it with phy_resume(). On genphy
-> that sets BMCR_PDOWN.
-> 
-> phy_mux_port_ops has no select or resume op, so the mux never powers a
-> PHY back up itself. Later in the series this only happens in
-> phylink_mux_select() -> phy_start(), which runs from phylink_start() ->
-> phy_mux_start() -> state_work.
-> 
-> Also later in the series, phylink_attach_mux() passes PHY_F_RXC_ALWAYS_ON
-> to fwnode_phy_mux_attach() when pl->config->mac_requires_rxc is set. Does
-> this power-down cancel out that flag?
-> 
-> phylink_fwnode_phy_connect()
->   phylink_attach_mux()          /* flags |= PHY_F_RXC_ALWAYS_ON */
->     fwnode_phy_mux_attach()
->       phy_mux_attach()
->         phy_attach_direct()     /* phy_resume() */
->         phy_mux_port_deselect()
->           phy_mux_phy_power_down()
->             phy_suspend()
-> 
-> Some MACs need the PHY's RX clock between connect and phylink_start(),
-> for example for a DMA soft reset in ndo_open. Behind a mux, such a MAC
-> could fail to open.
-> 
-> The only user so far (mvneta on Turris Omnia) doesn't set
-> mac_requires_rxc. The failure also depends on the PHY stopping RXC while
-> powered down.
+	/* cgroup_css_set_fork() */
+	kargs->kill_seq = raw_seqcount_begin(&dst_cgrp->kill_seq);
 
-I have never seen a mux on RGMII, even less so on stmmac...
+	/* cgroup_post_fork() */
+	kill = read_seqcount_retry(&cgrp->kill_seq, kargs->kill_seq);
 
-The ones I've seen are on RMII or serialized MII.
+Thanks.
 
-> 
-> [ ... ]
-> 
->> +void phy_mux_start(struct phy_mux *mux)
->> +{
->> +	struct phy_mux_port *port;
->> +	unsigned long id = 0;
->> +
->> +	mux->state = PHY_MUX_STARTED;
->> +
->> +	port = xa_find(&mux->ports, &id, ULONG_MAX, XA_PRESENT);
->> +	phy_mux_select(mux, port);
->> +}
-> 
-> [Severity: Medium]
-> What happens here if the parent's ->select() fails?
-> 
-> __phy_mux_select_port() rolls back netdev->phydev and phy_link_change.
-> phy_mux_select() then returns the error without setting
-> mux->current_port. phy_mux_start() drops that return value, and it is
-> declared void in include/linux/phy_mux.h, so the parent can't see the
-> failure either.
-> 
-> The mux is left in PHY_MUX_STARTED with current_port == NULL. Every PHY is
-> still powered down from phy_mux_attach(), and nothing retries the
-> selection.
-> 
-> The rest of the series doesn't change this. phy_mux_start() later only
-> queues state_work, and phy_mux_state_machine() also ignores the result of
-> phy_mux_select(mux, phy_mux_choose_port(mux)). The only later re-trigger
-> is an SFP availability change.
-> 
-> With phylink as the parent, phylink_mux_select() fails if
-> phylink_bringup_phy() fails. That can happen when port->interface fails
-> validation, or on an MDIO error from phy_eee_rx_clock_stop(). The
-> interface would then be up with no PHY and no link until it is taken down
-> and brought up again.
-> 
-> Should the error be returned to the caller, or should the selection be
-> retried?
-
-For now, this works well with phylink. I don't know if retrying brings
-anything ?
-
-> 
-> [ ... ]
-> 
->> @@ -188,13 +281,15 @@ EXPORT_SYMBOL_GPL(fwnode_phy_mux_attach);
->>   * phy_mux_detach() - Detach the mux from its parent
->>   * @mux: The mux
->>   *
->> - * The PHYs behind the mux are detached.
->> + * The mux is stopped and its PHYs are detached. Caller must hold rtnl when
->> + * the mux was started.
->>   */
->>  void phy_mux_detach(struct phy_mux *mux)
->>  {
->>  	if (!mux->netdev)
->>  		return;
->>  
->> +	phy_mux_stop(mux);
->>  	phy_mux_detach_phys(mux);
->>  
->>  	if (mux->devlink) {
-> 
-> [Severity: Medium]
-> This kernel-doc makes rtnl optional for phy_mux_detach() as long as the
-> mux is stopped. In that case phy_mux_detach() does all of the following
-> without holding rtnl or phy_mux_mutex:
-> 
-> - runs phy_mux_detach_phys()
-> - calls device_link_del(mux->devlink)
-> - clears mux->pops, mux->parent_priv and mux->netdev
-> 
-> phy_mux_unregister() drops phy_mux_mutex right after list_del(). It
-> then relies only on rtnl to read mux->netdev and mux->pops and to call
-> mux->pops->detach(). An unlocked phy_mux_detach() therefore shares no
-> lock with it.
-> 
-> The two can also run at the same time. The device link added in
-> phy_mux_attach() is DL_FLAG_STATELESS, so unbinding the mux driver
-> doesn't unbind the MAC first. mii_mux_auto_remove(), later in the
-> series, can then run phy_mux_unregister() and phy_mux_free()
-> concurrently with MAC removal.
-> 
-> Later in the series, phylink_destroy() calls phylink_detach_mux() ->
-> phy_mux_detach() without rtnl, since phylink_destroy() must not be
-> called with rtnl held. That path is reachable with a stopped mux, for
-> example:
-> 
-> mvpp2_open()
->   phylink_fwnode_phy_connect()   /* mux attached, PHY_MUX_STOPPED */
->   request_irq() fails            /* no phylink_disconnect_phy() */
-> ...
-> mvpp2_port_remove()
->   phylink_destroy()
->     phylink_detach_mux()
->       phy_mux_detach()           /* no rtnl */
-> 
-> ucc_geth ends up in the same place when ucc_geth_open() fails in
-> ucc_geth_init_mac() or request_irq() and ucc_geth_remove() runs
-> later.
-> 
-> If the mux driver is unbound at that point, both CPUs can be inside
-> phy_mux_detach(). One of them gets there through mux->pops->detach()
-> -> phylink_mux_detach(). Possible results are:
-> 
-> - a double phy_detach() and device_link_del()
-> - a NULL dereference of mux->pops
-> - a use-after-free of the phylink passed as parent_priv
-> - a use-after-free of the mux and its ports after phy_mux_free()
-> 
-> ucc_geth registers its netdev with devm_register_netdev(), so it is
-> still NETREG_REGISTERED when phylink_destroy() runs. Two things follow:
-> 
-> - phy_detach() reaches the rcu_dereference_protected() on dev->hwprov
->   in phy_detach_internal() without rtnl, and lockdep will complain.
-> - phy_link_topo_del_phy() kfree()s the phy_device_node while an
->   ethtool netlink request in ethnl_req_get_phydev() may be looking it
->   up under rtnl.
-> 
-> The attach side doesn't help either. fwnode_phy_mux_attach() only
-> takes phy_mux_mutex, and callers such as dsa_user_create() and
-> ocelot_probe_port() don't hold rtnl. phy_mux_detach() takes neither
-> lock. So mux->netdev, mux->pops, mux->parent_priv and mux->devlink
-> have no single lock covering attach, detach and unregister.
-> 
-> Triggering this needs a privileged driver unbind or module unload on
-> top of an ndo_open() error path, so it isn't easy to hit. Nothing
-> later in the series changes it, though.
-> 
-> Should phy_mux_detach() always require rtnl, with phylink_destroy()
-> taking it around phylink_detach_mux()? Or should phy_mux_mutex protect
-> the mux state across attach, detach and unregister?
-
-Already answered on the previous patch, I'll add RTNL requirement here
-
-> 
-
+--
+tejun
