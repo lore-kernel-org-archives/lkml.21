@@ -1,55 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796591460;
-	b=RFzTIlyjyXn518iEw5Gs3Y6eOE5wzlNQAlW4E94rhxZu2MEObF1fS0WBA1QXz4Ro15lm
-	 h+fiGeRS9OpkzZTjNp6gJMqpl2+96BhJP6guWJIj9FKRSg8tB3nXYeNksYDnQok1fuNpT
-	 MXqB/y4swgdk48478DgGcvv6w9OeT9dYrXwVC/oNB1PIXRC8uFPiIRHEu7q5jV5hGsnje
-	 RMwb7f4GhdmMZ92hqMFK1nqD3tuYX3abT9d56H12svpRuzs1lw+x9CbYqdhgEmOY789uv
-	 1K3VMz2aMK5LF6DZudI10pigz0X8aSTSyfpUJvR+JM8VzgCmEcAr4UBpIUyoxTQL18w==
+	t=1796591489;
+	b=UViAyXydmGSISkMkcwHtkDrSV5IMHB2isRtW2z7cEBDVN1KFagDiioN7UMjZi1SKmFHi
+	 qJJEFKT/WtCZ98cRxHjydf1ytVVQFnZOH4rC52ZHJB2ZHWKwA2pMZkfD6N+mYBKoB2nbV
+	 tDBQ9ZOVO7k4E6CzS02fWRaMywfayMU/2v6Vb22JYW56FlWraTqSpXKgtLE4Z6mv58S1z
+	 0DNu7V2bV0CS++2EBnrXTVnF+5CGAhOWJaqCtTX0GW2p6tysTnQzNsoFccDVMp74/WUPW
+	 pTK1cji9rdWMksu7/192u+569e8GcPLvkrT3Sf2g3SHGXt86WKaiTb4lhmttdC7lmwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796591460;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CSTf2gVb2nW8PWV3e7e/TlDXKdpB9P3HTD6xqKTzSvo=;
-	b=jcrMLnrFu09V+5FY5WZimZXtzocy/6+qaxxs82KwzEfwOQeAnXOfIzQLSYSQfrDDaavY
-	 F0Lm8ny2wtnvKzx53P0KhVfvWISUGfz1IJxtpacAGCacLuNozEfJrbVWKX+Cb7D7MylaB
-	 0ff4q+WrzGxWJcWWvCjkJau77lcMNFbcBnF8lqsGQoMAp9j4RGPLeNzBM2f62rICaLqb5
-	 LFne+g2Cfhq6ghd4Pl2/4vClhgv+BixNYOwqGb15Pic/RJ/HXw2gIGwELYumtInD9WKLb
-	 4AB/9U56UXtNo9xPybRKv5qcSdmmJdJPi6KUs0NtsPITensR+LSyVry1GkHFmpEyz3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796591489;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WxWoA4qV4xMyV9or0ZFOy9bPmTcHljfmOhG7G9UNphY=;
+	b=LyfWEk+2J2mEU6fydzXTE6QQXHJyUCUmvJXMXm4Em8CDjNsFq058BGxAq43VlzF09GG+
+	 XdG71O4q+NHqUCXTvKoijU6F6oCSMCMzrrie1a/69/qumxz0HksfNiZ8N4QdgH9DZogTq
+	 CSXr9xxKGdCG6ECj6hFtndBdCEhFY5JW8B0mtsuiJhaXySDcmi4tuW1Q8cNqGiYulGSJK
+	 pQYjDHkBRRkwG9eUkYQTdBO+BZ3M845CKnpxeiquBjOAbwUxTWegtrrjHApOROnFKgrIB
+	 ACdb7r+8po7ED/zEJDtGTcoWh7Vw5fHwjzOq0vyYkt4FqQiotbNq9ERoidOOFNikD6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BP/lEKyY";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cidEQ8b1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3082E606A324
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 61231606A321;
+	Sun,  6 Dec 2026 21:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BP/lEKyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5F2D1F00A12
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:10:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cidEQ8b1
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F2A11F0093B;
+	Sun,  6 Dec 2026 21:11:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796591459;
-	bh=CSTf2gVb2nW8PWV3e7e/TlDXKdpB9P3HTD6xqKTzSvo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BP/lEKyYc5RhaVHjeRd7sq7+p7ovef8dpeCyQAbl3srGQx9gszXLm7JZQRv6/k3ZV
-	 W+0TgMaudSEQCaip51q9ILrgg8pHsU9OtCRjvIHqeKiHj2ti2m/rhBzeGHM+jpXzFC
-	 mUQDIRbIZoq8hfUQs7d+CNXusBYIQnmm/YOnjlcl5NHchsMMy1zHCAkL5mGAparmwO
-	 uOaTqf9fgaf2m7nZgpAHVreeKOJREnNGm18u0pB+qnGyKq+PEaE1/knq3JGYNrnoE5
-	 YB4oyrAtiv8WcH30FZrvxot9DTBHt33KQ0M4wqILfEvOkL0ZSGERSWmUBaQcc/1N5U
-	 zvqDDMhpRMV/w==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ace304021eso28006331fa.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 13:10:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHV4kIxlsAyRc5L18WXTfkn0tajmA3hv3YNrxHcKhwINvv8ViiJfb0oyisVZem1r0kk4z3LCA9le5gmb8o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCKQjkFXzKKQfTYrTaa19q/PNjaBIJdV4dJymWJ/86zrCbSRNZ
-	SpaVntXw2PQqSnnBmlGIor1h/9f4H7NIFX1InCWL+LdZH7TYPcKKcluo3hlaCziox3uhSFadDX2
-	HxVHg76LFY1Ex8VitPnCsJfGYiTPg1hw=
-X-Received: by 2002:a05:6512:1116:b0:5c3:3a8b:9e8 with SMTP id
- 2adb3069b0e04-5c3861d050cmr2057051e87.63.1796591458506; Sun, 06 Dec 2026
- 13:10:58 -0800 (PST)
+	s=k20260515; t=1796591489;
+	bh=WxWoA4qV4xMyV9or0ZFOy9bPmTcHljfmOhG7G9UNphY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cidEQ8b1Hb7/WKV1o7qhU2WR1ssRuyATLHA/RP1d/M2zvpc6ikN0QZk6wcyhdruOr
+	 507IBX5+XxvmWGNtg8OGV6cOsLKN6H6WTinMRStANVyoW3JgOH3Ev/XeTW+Sk7Kv+E
+	 4DR5G3oSgzJUeOmwQymagfwR8HXe4WW8WzTjp4pXjESQeMeCOrLB33ksLoTC5C+q3n
+	 8lGLBZNTDUtjPkU64Mg2RLHtH7eo7vNOruHQCtBWIHF1hDhI4qULcPnSa8Bd9wnqdI
+	 GYz2Mh8jqlLuD9v7cHFQ+c+M5ktxkfvLxSMmUDk2Y5uV+6xR/wObIATPtTnVXhNCEJ
+	 myTXtxN2X9ZlA==
+Date: Sun, 6 Dec 2026 23:11:25 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, jgg@ziepe.ca, david.quigley@intel.com,
+	lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com,
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <axXPfQwlEwKsXy0-@kernel.org>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,41 +69,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206172221.3910807-1-irogers@google.com>
-In-Reply-To: <20261206172221.3910807-1-irogers@google.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 6 Dec 2026 22:10:44 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=SqWovFNEjtqeEFjOx3g_1P6fK947swLtJC2O2zV-=Mw@mail.gmail.com>
-X-Gm-Features: Aa3M54oPNRUSqkBvcDsKhYfAdUAgiK8PikqK8_na1Ksy_GOLtIf1SxeUWtbIRiQ
-Message-ID: <CAD++jL=SqWovFNEjtqeEFjOx3g_1P6fK947swLtJC2O2zV-=Mw@mail.gmail.com>
-Subject: Re: [PATCH] power: supply: ab8500_fg: Put kobject and wait for
- release on sysfs exit
-To: Ian Rogers <irogers@google.com>
-Cc: Sebastian Reichel <sre@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261113160838.2512652-1-jiri@resnulli.us>
 
-On Sun, Dec 6, 2026 at 6:22=E2=80=AFPM Ian Rogers <irogers@google.com> wrot=
-e:
+On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
+> From: Jiri Pirko <jiri@nvidia.com>
+> 
+> Linux has several attestation interfaces, each tied to one technology.
+> Extending a measurement takes device-specific flows for TPM, CCA, TDX
+> and SEV, none of them discoverable, and requesting a signed quote takes
+> another set, SPDM included. A new root of trust has no logical home
+> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
+> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
 
-> ab8500_fg_sysfs_exit() only called kobject_del(&di->fg_kobject) without
-> kobject_put(), leaking the kobject name allocation on unbind, and
-> ab8500_fg_ktype lacked a .release callback while struct ab8500_fg is
-> devm-allocated. On probe failure or unbind, devm frees struct ab8500_fg
-> without waiting for final kobject cleanup (for example under
-> CONFIG_DEBUG_KOBJECT_RELEASE=3Dy).
->
-> Add a completion-based release callback to ab8500_fg_ktype and call
-> kobject_put() followed by wait_for_completion() in ab8500_fg_sysfs_exit()
-> and the error path of ab8500_fg_sysfs_init().
->
-> Fixes: 13151631b5bd ("ab8500-fg: A8500 fuel gauge driver")
-> Signed-off-by: Ian Rogers <irogers@google.com>
+Here's my initial thoughts on TPM2. I considered this additionally from
+SGX perspective too but that hits the wall: the trust boundary i.e.,
+kernel TCB is untrusted in the enclave threat model.
 
-Wow, thanks for fixing this so thoroughly Ian!
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+This one possible breakdown for ctlv-attestation-tpm2.
 
-Yours,
-Linus Walleij
+Protocol
+========
+
+/dev/attestation/* should be auth and policy session free and statelss
+meaning operations such as TPM2_Quote, TPM2_ReadPublic, TPM2_PCR_Extend
+but not operations such as TPM2_Create, TPM2_EvictControl an
+TPM2_ActivateCrendetial.
+
+Signing
+=======
+
+TPM2 has no implicit quote key and EKs cannot sign (they can only bless
+AKs).
+
+Using pre-provisioned empty-auth persistent siging keys (i.e., AK/IAK's
+blessed by an EK) is what I see as the only possible option.
+
+Evidence 
+========
+
+Initial right of the bat specs:
+
+- signed: TPM2_Quote over active PCRs/banks, and bound to its signing
+  key object.
+- auxiliary: signing key TPM2B_PUBLIC.
+- event-log: firmware TCG2 log (base spec should use a generic TCG2
+  name rather than 'ccel').
+- cert-chain: EK X.509 certs from TCG NV indices.
+
+E.g., in this laptop:
+
+	$ tpm2sh memory
+	HANDLE     CLASS      DETAILS
+	01c00002   nv-index   rsa-2048:sha256
+	01c0000a   nv-index   ecc-nist-p256:sha256
+
+	$ tpm2sh memory 01c0000a | openssl x509 -text -noout | head
+	Certificate:
+	    Data:
+		Version: 3 (0x2)
+		Serial Number: 1298017026 (0x4d5e2b02)
+		Signature Algorithm: ecdsa-with-SHA256
+		Issuer: C=DE, O=Infineon Technologies AG, OU=OPTIGA(TM), CN=Infineon OPTIGA(TM) TPM 2.0 ECC CA 042
+		Validity
+		    Not Before: Sep 16 22:18:38 2020 GMT
+		    Not After : Sep 16 22:18:38 2035 GMT
+		Subject:
+
+The drawback: while I think certs at NV indexes are common, they are not
+unconditionally there. However where I've seen them being loss, is
+mostly gaming desktop PCs, and I see this like a data center feature for
+the most part. So would not think this as a show stopper either.
+
+Measurement registers
+=====================
+
+Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
+when the current locality is not allowed to extend a register.
+
+Open questions
+==============
+
+device-get assumes the list of evidence objects is fixed for the
+lifetime of the device, whereas user space may make an attestation key
+persistent with TPM2_EvictControl after boot.
+
+Should a provider be able to update its evidence objects dynamically?
+
+Br, Jarkko
