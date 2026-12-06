@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796562895;
-	b=WFngs4A2K3bd4yvOXvmnKiAZoiI/i1gUSzeYJek6MrEa4b67vM7HDQ7t88B1k8I90pDC
-	 vNLDEYv+EEdxamMmB3ms7MnPXapaVTh05Po41JiJ8KSw8+ZZnVBVwjZGLboNyAf4PzDvB
-	 aK31iyUAx4uUKvSeqXjN3yDcncVW3dR2TeNXAQxHdrTFHmDeLdKkotbmFsfdHcPPp7bDI
-	 JpFjSwNT/lmbCWxPL2RXEyCwNTqfghiuqzC9MJwCAfJr4R98O1pd3sz6kG2p/kLD98a2W
-	 /O3Wl4kPdcbNlK1lNphgHSQPz1lT0maMgsulyySLieUgFvBH23QDHRO1UEDvUzdMuUA==
+	t=1796562980;
+	b=qB/vrgzBt3iC6Bt0lHrLH8URzqH7yGaiSnugPr5jJb11T0We3eJTGE5pV2K0C+dpbIRy
+	 MEvsvh7bsj1Vow4nguJrs7ldvKb4aYXn8uMw96d3RaR4DQFH+vpAEhMRD3fYRgl3I3hLp
+	 o4M9c8iyZ2XGCgiM271mFExS/CP6yNhRcTqQJNsH75aw/er13HelqzTXfbaDidJhjjLxo
+	 Bu0ODaIFyquAQN8wM55dnQ5hn72plPhSg1KyJlGBkqgndIGP/q70BbkmzMgIHa8IFmmow
+	 aRWb2JC4fPI186Fnb1llJo24AEUuvNtt+p1t7WA5pCuyEaVJ32IRWi9R7UdCgvG9tKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796562895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796562980;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FoA0TkSgJJsZeMNZfZgTaFDdLrlEOxzYS3PX0lc81UE=;
-	b=ETbESW2QsYgs49iZGIFNhTfk8tqJE/sF/gsg3OLq4hPDHVolGjihlTmTjf4pCZoJMCqI
-	 LicwjpHQFSc9dPfhixR3qtnRy5WweAZqP+Ggu2b2JlNapGsq9mEmAf4sJCfMH3CEa/if/
-	 68gH2XB9EN+3sr6WGC0swl4BkVtoBKw7MiwYbiS6WDWgja6qvaOMWU74tG9AFObV/tUxA
-	 dR1EyaWclrP1lpZXqFaBMR2HqybODkrbHFUMXqqIIonKPJfBOtY5EdLcN0C+z0+e8CjKB
-	 isqnPsqM/LtgQkHN5eLVQ7mLOwh5gOxYQWKa3aDl6g97x6x/FkulClMus0jwb0Xno9A==
+	bh=KbER1wiVyTw0DqtdExwVBea/fQeQ/Dk8ayx1u4XEPws=;
+	b=0Rz5QgK8dWCJgbiQpk3G9miX9GFS79irpB2qdLUl1jEjceZNT4KP0HONRNKun7uR4I8K
+	 9X/CjNT6u1CIE3IPudC0PgWUbG0zw/PEIwRuEIBR4BlrITf1vHkY42wG26hThHNTmDtYC
+	 pmExgu+9cFT/qI/eq6qs33vSVfXsEF9dH2oBLPFe6jlftyPnmztB884tYq0clkzP6V2Eq
+	 wgnQXuQl70Xm8OboktQszHHytEN57zcty6vJCDzdztj+1+qpl8J5K9WT4PYSPTD1+WQp1
+	 7IKzKb75dTmv8DPIZBPDkdj0I7w5MNEFbWpcP0nbFtkeamJER4CnncsG+LWFGoQkucA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4mCX1zK;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AZKFomG/";
+	arc=none smtp.remote-ip=74.125.229.2
+Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBBE606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 13:14:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EBBE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF48F606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 13:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF48F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4mCX1zK
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-36a6ce64b95so1158492eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 05:14:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZKFomG/
+Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso2873871eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 05:16:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796562894; x=1797167694; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796562979; x=1797167779; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FoA0TkSgJJsZeMNZfZgTaFDdLrlEOxzYS3PX0lc81UE=;
-        b=R4mCX1zKnZjpbzGfZie7J2fS0OaB8/MQhE3diMoDPXN6E1MFyO9ezZIEZju2sstY6z
-         nQSPB0ZEo4faIO5ShGIvo2yUexk2daY9VWzjAimTGwS/M+d/3SAH03quDPWKLKvPuHNF
-         YNfeMirhguZa3+dshdJ6Nxqp9qAMN5jujv6rXRtMAqTVoHE+V4lL/DNjfO4LizZZk3tE
-         aPXeo76pI8wPxbSJHeLlWp640HYp+Iyt2toMiHaz8ULvzwyihkYa1zXFk6krUtgGg889
-         fVDvQX8sogSlawbyB5eJrH6Uvp4fg925MJ6qGMPeTa07gup8IYTFwq6NSTbeQEi07IA3
-         j+Cg==
+        bh=KbER1wiVyTw0DqtdExwVBea/fQeQ/Dk8ayx1u4XEPws=;
+        b=AZKFomG/OAn+DosqoxliHLALzw57OPOt+guUfNrTk82WMpb+JsC/BwnrYKtpbz2emp
+         PZoFPUoigr1hqHmEfd2Mj5OwEoVdY4J4aM+3Coe/uOZRfrshMPPuenQy+TaSwFBo29/C
+         mT+R7xzy+NyyRTSXP7vjqaDceoGois6L6/5ZENQgpDKFx404PXH75MY1d+XCfqhTSRGu
+         +m4xZi6KyxZp3WQR8YJbswLRLrkUyg5RmVvYLvLjdPHWryExxx/ppEPBxKds/Ik+wfm/
+         9PWspW1Unugdy8NXIIGYX5lnYbfNmEIZ2y1lwdnwa7EheMJL564su98HpVkj3BxJkSfh
+         I7wQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796562894; x=1797167694;
+        d=1e100.net; s=20260707; t=1796562979; x=1797167779;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FoA0TkSgJJsZeMNZfZgTaFDdLrlEOxzYS3PX0lc81UE=;
-        b=vqze2SbhaGzGMh8gz7XcziYHVwRrKPLHDQ/AyxTYs0h9tWe1xomQ97y5XCU9w7xMJg
-         hMbzDBD3oJmLOQ1H0JNT6fP58nj5cLG/y+YnQqiHcvE/avvRaiudWti61sQGHV47ow0F
-         JDXrBJepL7RTmgK1j2/buiruF3B1/FMhgvmW1QNWHrqFGoyB43gFWzJgjnC4p5wkQfNB
-         ldwLke7gp/BDVU+dyruVmUwEi4P5YtJmiO6tR+6q5QGmd52/A4p8lJbodKZIuIgUzR0f
-         bAhGo9TH0ryQoXsqbbNxRA36dvEWwnNapLv6MNtih4jKPzXW5lPOr74hNtVPKNdBBZSf
-         KetQ==
-X-Forwarded-Encrypted: i=1; AL+hErEK9SXRVNwZdLVwCyQ/VzS8FPErOjFdSfQe5p0t+42gUJ+Wgw5EXVt9IVbGUO2PMT9dqWjEJ39JA3A0Dro=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQQl3vivN8TNGxg/hfCKJbyD4+R9XfJZhlSEPE9F/n4FZg/L4C
-	zLfYJQ7II5cnqEzz19c5vm+h8H1U9ij+m6v+lFDlAXSM2BsABYJ1H0A7ydHgFiWf
-X-Gm-Gg: AZFdTZckukAQQjqkrACsMxsHyBktEN+Mkjxhrt0kHQzaLC3NTYqyRR3dnOEO4lKw6JV
-	TtjMj8MjuRJaJkJ7Z6XLth9jJmCe+ygSLelkU2nQ8MNtRrC67oM6UcHiDPOmTayPNy5J7etKiyy
-	1oucpL7blXRAhE2u7RBIuLTOIHLSfeeuqnkdB9Q8LRje5TsA96RGmoJcCg43s/BOG3ywVGjpy86
-	c7G0J98Te/RCLs+37Lko8tG50sYVCRwmO6aXiDGXV2mvTCEVt60KozohPjAv9+cauiiUWlDtfjb
-	DGDkPblmXR/0ka7cI2iYxFv8eohz7jUJrKrVCDVGM7bzizZkYMbsD0mM4uhSYzYAbEUo2JX0QPx
-	9pXbx4Ae1p+p8HvqmbVOYjSxBGr3dvQMwkGGpkuZICM4qzF7aaYMXjFsgZ78rAVmcg+83TPbUCO
-	RStWypX+XO8gFouIanRh+pK+T+H28Lnu4tmZWWP+toJFVOYutfmJJk8/i5VUd/QswuSLVncMCZX
-	dornFuMnyZ/u/vuaTwcyJCCodkBCodyopjPEw8V9WcSOX0tqUlpuEe4eJ2JJ54hs69kshaPLyoy
-	Ru9s64FjlHBi1oouu43awzLeqselz+M1X+USAMCDHH7tBB9tOlObILxFWWqLMsCuHhJyb8NEh0J
-	LEA==
-X-Received: by 2002:a05:7300:8811:b0:386:a70b:75dc with SMTP id 5a478bee46e88-3875212b893mr8531320eec.11.1796562894221;
-        Sun, 06 Dec 2026 05:14:54 -0800 (PST)
+        bh=KbER1wiVyTw0DqtdExwVBea/fQeQ/Dk8ayx1u4XEPws=;
+        b=LzQ0lZObntMHEWa9JCZMjmzvGXeFTA7gdjbDyJqbyiHpxwaH9ksDa8jGcBjnijAQiy
+         hANOgg7Jnk+cDDlKtymJLs2zEa6cHYSAUHcaEi6AoVlfveQXaFqffgcEfAiKQpPjglpa
+         Y2kqUVVYVz/61JcPZooS8bIbVRv2q4itthUQHc52CY8u5DN+Tgz6NkjRwafh89PpZkJo
+         jenys0basxarNgOcLuZk3CFNaUdrkINVT9WsSgPD70HAXaxrhSRzguzg8ZVFSYDFWM46
+         kBPmVWMZ3DeUA0b6T2pukpVaFXjQmhYjemO7MUBrvfMr5qJjhQ/tYwQiINb+KBeFqlIE
+         qWpw==
+X-Forwarded-Encrypted: i=1; AL+hErEmwcZJGj2/mbhQ814kvPWBUuNhXi9UC2W2yCODaTqBlGXXQvXQ311BpUHOnfcaCNeYFF650l78+CgdZIc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHXcMuVrKDVEhX4mGKwKs47sLqbSJvlHpkCKQUzk0CI7a36bIh
+	ukHagBAWZTig28QnXoA2xPXULA+R02nuZqT2jq81Wa9/2U5r+mK8YEDd
+X-Gm-Gg: AZFdTZc38xKcljC3Zd6gBrjBIEnmH0pDqdiT1ltBMVKEixt0zWYDwhJ2vce8UJ4k00C
+	45yvhk/sbOXsnypWVSUfpWaoWtTFw1rIat9baN1RvV6wEk4R3UqH/yFLEDnUIRRtPivLOoEUsB3
+	XZ7uJtuzfyS9czPwIUEtzRm8XAp8TL2NKgzVObWncU3gOn/WwmmE+KfCs4zaWjSYwXvLmuKvGev
+	6wUeHI7mxGgpJqGrGj65qC2jho3aOpJ+l7ned5ExH7ETzWbcSQkTDjxKkwyHQc9S4398F19QNra
+	uaZ7Ej3TGlje3EcefFhhTPXImLijL9fgUI1Z3HyC9k0tNTb4Q/AE6ahH6wmgMBzVeHWBlDEvgpJ
+	IwYsvSSPM0jbNd2YWEshH9RldDptF2SWKzGoYvFWGMDwpVhjnNKjiPwSsH1iA23zjTGVXy5Bkhl
+	5LcSfHBs1LJVNOcW1yolJYNX030pFXX4gFi2dgC6lNNpqiKzit+whl6loIYy5ncOK2rcD30UeOw
+	ktY9EB3bGsAsLg5WWnDJxlUpB2cUD2OGJ1+re2i6jXJjAXcglXqUTTxP7FKNvD4q10p6xx5mPh7
+	dy+eyahL/T+FOW6i6QDYycYzxcaa37F0q8KDtrrOeZsESvA56nkpJD4U
+X-Received: by 2002:a05:7301:279f:b0:387:4ea2:b362 with SMTP id 5a478bee46e88-387521de23amr8252897eec.30.1796562978542;
+        Sun, 06 Dec 2026 05:16:18 -0800 (PST)
 Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm34056793eec.11.2026.12.06.05.14.50
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm30321690eec.24.2026.12.06.05.16.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 05:14:52 -0800 (PST)
+        Sun, 06 Dec 2026 05:16:17 -0800 (PST)
 From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Shay Drory <shayd@nvidia.com>,
-	linux-rdma@vger.kernel.org,
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Winter Wang <wente.wang@nxp.com>,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	syzbot+9a9d0804227064a915d3@syzkaller.appspotmail.com,
+	syzbot+4d1ffdc8360c3ce80fea@syzkaller.appspotmail.com,
 	syzkaller-bugs@googlegroups.com
-Subject: [PATCH] RDMA/cma: Cancel the route query before dropping handler_mutex on removal
-Date: Sun,  6 Dec 2026 13:14:41 +0000
-Message-ID: <20261206131441.1767711-1-zhangjiayi1014@gmail.com>
+Subject: [PATCH] usb: gadget: f_mass_storage: don't hold opts->lock across unregister_gadget_item()
+Date: Sun,  6 Dec 2026 13:16:09 +0000
+Message-ID: <20261206131609.1790879-1-zhangjiayi1014@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -101,116 +100,110 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When an RDMA device is removed, cma_send_device_removal_put() moves the
-ID to RDMA_CM_DEVICE_REMOVAL, delivers the event to the ULP, drops
-handler_mutex and then calls cma_cancel_operation() with the previous
-state.
+fsg_lun_drop() takes fsg_opts->lock and, when the function is linked
+into a configuration, calls unregister_gadget_item(), which takes
+gi->lock. config_usb_cfg_link() and config_usb_cfg_unlink() take the
+two locks in the opposite order: they hold gi->lock across
+usb_get_function() and usb_put_function(), which end in fsg_alloc() and
+fsg_free(), and both take fsg_opts->lock:
 
-The ULP may destroy the ID as soon as handler_mutex is dropped; ucma
-does this from its close_work. destroy_id_handler_unlock() sees
-RDMA_CM_DEVICE_REMOVAL, leaves the cancel to the removal thread, and
-_destroy_id() calls cma_release_dev(), which sets id_priv->id.device to
-NULL. The reference held by the removal thread keeps id_priv alive, but
-if the previous state was RDMA_CM_ROUTE_QUERY, cma_cancel_route() then
-reads the cleared device:
+  CPU0 (rmdir lun.1)                  CPU1 (rm c.1/mass_storage.0)
+  fsg_lun_drop()                      config_usb_cfg_unlink()
+    mutex_lock(&fsg_opts->lock)         mutex_lock(&gi->lock)
+                                        usb_put_function()
+                                          fsg_free()
+                                            mutex_lock(&fsg_opts->lock)
+    unregister_gadget_item()
+      mutex_lock(&gi->lock)
 
-  KASAN: null-ptr-deref in range [0x0000000000000798-0x000000000000079f]
-  RIP: 0010:rdma_cap_ib_sa include/rdma/ib_verbs.h:3563 [inline]
-  RIP: 0010:cma_cancel_route drivers/infiniband/core/cma.c:1924 [inline]
-  RIP: 0010:cma_cancel_operation drivers/infiniband/core/cma.c:1979 [inline]
-  RIP: 0010:cma_send_device_removal_put drivers/infiniband/core/cma.c:5356 [inline]
-  RIP: 0010:cma_process_remove+0x6ae/0xc50 drivers/infiniband/core/cma.c:5372
-  Call Trace:
-   cma_remove_one+0x18a/0x340 drivers/infiniband/core/cma.c:5479
-   ...
-   nldev_dellink+0x3a4/0x440 drivers/infiniband/core/nldev.c:1906
+Both tasks then sleep forever. The rmdir task also holds
+gadget_subsys.su_mutex, so every later mkdir and rmdir under usb_gadget
+hangs too. Linking the function into a second configuration instead of
+the unlink deadlocks the same way through fsg_alloc(). lockdep reports
+the dependency:
 
-Before commit 3647a28de1ad ("RDMA/cma: Using the standard locking
-pattern when delivering the removal event"), the removal path cancelled
-the operation before it delivered the event, so a destroy that the
-event itself triggers, such as ucma's close_work, could not run first.
-That commit moved the cancel to after handler_mutex is dropped. Since commit
-889d916b6f8a ("RDMA/core: Don't access cm_id after its destruction"),
-cma_release_dev() also clears id.device, which turns the late cancel
-into a NULL pointer dereference.
+  WARNING: possible circular locking dependency detected
+  ...
+  -> #1 (&opts->lock){+.+.}-{4:4}:
+         fsg_alloc+0x92/0x200 drivers/usb/gadget/function/f_mass_storage.c:3569
+         usb_get_function+0x63/0xb0 drivers/usb/gadget/functions.c:61
+         config_usb_cfg_link+0x148/0x260 drivers/usb/gadget/configfs.c:469
+         configfs_symlink+0x59a/0x1030 fs/configfs/symlink.c:196
+         ...
+  -> #0 (&gi->lock){+.+.}-{4:4}:
+         ...
+         unregister_gadget_item+0x31/0xd0 drivers/usb/gadget/configfs.c:2087
+         fsg_lun_drop+0xa8/0x270 drivers/usb/gadget/function/f_mass_storage.c:3362
+         configfs_rmdir+0x85f/0x950 fs/configfs/dir.c:1567
+         ...
 
-Cancel the route query before handler_mutex is dropped. rdma_destroy_id()
-takes handler_mutex before it releases the device, so id.device is still
-set at that point. ib_sa_cancel_query() does not wait for the query
-callback, and the callback does not take handler_mutex (it queues the
-work that does), so it can be called with the mutex held.
-rdma_addr_cancel() waits for the address resolution work, which takes
-handler_mutex, so it stays after the unlock.
+Drop fsg_opts->lock across unregister_gadget_item(), as ffs_closed()
+does in f_fs, and take it again for the LUN removal. Nothing the lock
+protects changes in between: link and unlink only change refcnt, which
+is not read again, and the stall and num_buffers attributes refuse
+writes while the function is linked. The LUNs of this function cannot
+be created or removed meanwhile, because configfs_rmdir() holds the
+inode lock of the function directory and su_mutex, and the attributes
+of the LUN being removed already return -ENODEV. fsg_opts and the
+gadget stay allocated: the function directory cannot be removed while
+its inode is locked and it still has this LUN, and the gadget cannot be
+removed while it has the function.
 
-The other case of cma_cancel_operation(), RDMA_CM_LISTEN, only acts on
-a wildcard listener. A user listener on the device's list has a
-specific address, and the wildcard per-device listeners on that list
-return non-zero from cma_listen_handler() for the removal event, so
-they are destroyed above and never get here. Calling
-rdma_addr_cancel() directly therefore does not change the behaviour
-for that state.
-
-Fixes: 3647a28de1ad ("RDMA/cma: Using the standard locking pattern when delivering the removal event")
-Fixes: 889d916b6f8a ("RDMA/core: Don't access cm_id after its destruction")
-Reported-by: syzbot+9a9d0804227064a915d3@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b14cd41.7375a9b9.1d867b.10ff.GAE@google.com/
+Fixes: cee51c33f52e ("usb: gadget: configfs: add mutex lock before unregister gadget")
+Cc: stable@vger.kernel.org
+Reported-by: syzbot+4d1ffdc8360c3ce80fea@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=4d1ffdc8360c3ce80fea
 Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 ---
-The patch applies to rdma/for-next as well; cma.c there is the same as
-in mainline.
+syzbot reported this on linux-6.6.y and reproduced it on mainline
+7f063b2f17ea with the same C reproducer; the lockdep excerpt above is
+from the mainline run. The patch applies to usb-testing, linux-next and
+linux-6.6.y.
 
-syzbot posted the report with a C reproducer; the tests below were done
-before that, without it. Tested in QEMU (2 CPUs, the
-syzbot config, kernel 693c2e04e3f1) with a test program that creates an
-rxe device on eth0 through RDMA netlink, resolves 64 ucma IDs to the
-local address, and then issues RESOLVE_ROUTE on all of them in one
-thread while another thread deletes the rxe device, in a loop. Without
-a delay the window is too narrow (no crash in 3 instances of 10
-minutes). Two test-only delays widen it: msleep(50) after the unlock in
-cma_send_device_removal_put() when the old state is
-RDMA_CM_ROUTE_QUERY, and msleep(20) at the start of cma_work_handler()
-for route resolution work, so that more IDs are still in
-RDMA_CM_ROUTE_QUERY when the device goes away. With the delays the same
-null-ptr-deref (same address and call path) happened in all 5
-instances; with this patch and the same delays, in none of 5 instances
-of 10 minutes, and there was no other crash. The config has lockdep
-enabled. rxe is RoCE, so the test covers the NULL dereference but not
-ib_sa_cancel_query() with handler_mutex held; that part rests on the
-code: it only takes spinlocks and queues the callback.
+Writing UDC can bind the gadget again between unregister_gadget_item()
+and the LUN removal; that window already exists without this patch
+(the bind path does not take fsg_opts->lock), and this patch does not
+change it.
+
+Tested in QEMU (2 CPUs, mainline 7f063b2f17ea, syzbot's upstream config:
+PREEMPT_RT, lockdep, KASAN), 5 instances of up to 10 minutes each:
+- syzbot's C reproducer, which is single-threaded and only creates the
+  lock dependency: lockdep reported it in 5 of 5 instances without the
+  patch and in none of 5 with it.
+- a test program that runs, in each round, rmdir of lun.1 in one thread
+  against removal of the c.1 link or a link into a second configuration
+  in another: without the patch all 5 instances reported the circular
+  dependency; on a non-RT 7.4-rc3 kernel both threads also stayed
+  blocked in the first round and the hung task detector reported them.
+  With the patch, 5 instances ran it in a loop for 10 minutes each with
+  no report.
+- with the gadget bound to dummy_udc, rmdir of lun.1 unbinds the gadget
+  and writing UDC binds it again: 5 rounds on each of 5 instances with
+  the patch, no report.
+
+Build tested with GCC 8.5.0 and W=1 (drivers/usb/gadget/function/
+f_mass_storage.o, drivers/usb/gadget/configfs.o): no warnings.
 
 AI tools assisted with the analysis, the code and the changelog.
 
- drivers/infiniband/core/cma.c |   11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/usb/gadget/function/f_mass_storage.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
-index 337a49d..6b36d98 100644
---- a/drivers/infiniband/core/cma.c
-+++ b/drivers/infiniband/core/cma.c
-@@ -5347,13 +5347,22 @@ static void cma_send_device_removal_put(struct rdma_id_private *id_priv)
- 		_destroy_id(id_priv, state);
- 		return;
+diff --git a/drivers/usb/gadget/function/f_mass_storage.c b/drivers/usb/gadget/function/f_mass_storage.c
+index 52314a0..3676be4 100644
+--- a/drivers/usb/gadget/function/f_mass_storage.c
++++ b/drivers/usb/gadget/function/f_mass_storage.c
+@@ -3372,7 +3372,10 @@ static void fsg_lun_drop(struct config_group *group, struct config_item *item)
+ 		struct config_item *gadget;
+ 
+ 		gadget = group->cg_item.ci_parent->ci_parent;
++		/* config_usb_cfg_link/unlink() take gi->lock before fsg_opts->lock */
++		mutex_unlock(&fsg_opts->lock);
+ 		unregister_gadget_item(gadget);
++		mutex_lock(&fsg_opts->lock);
  	}
-+
-+	/*
-+	 * Cancel any pending SA route query while handler_mutex is still held
-+	 * so a concurrent destroy_id_handler_unlock() cannot clear
-+	 * id_priv->id.device via cma_release_dev() first.
-+	 */
-+	if (state == RDMA_CM_ROUTE_QUERY)
-+		cma_cancel_route(id_priv);
- 	mutex_unlock(&id_priv->handler_mutex);
  
- 	/*
- 	 * If this races with destroy then the thread that first assigns state
- 	 * to a destroying does the cancel.
- 	 */
--	cma_cancel_operation(id_priv, state);
-+	if (state == RDMA_CM_ADDR_QUERY)
-+		rdma_addr_cancel(&id_priv->id.route.addr.dev_addr);
- 	cma_id_put(id_priv);
- }
- 
+ 	fsg_common_remove_lun(lun_opts->lun);
 -- 
 2.53.0
 
