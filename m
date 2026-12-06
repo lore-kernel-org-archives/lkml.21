@@ -1,127 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796519609;
-	b=WJlxfehG6Luyc49LOEidhzSe4ErYYq9kLGKgdHwk4o7dnr0265teT+xloxmGe2Tqq6Yu
-	 XFX0SRSV6hF0sf7+iGePTSnnfZgzcgDAZhIMHpRvvAh3q129q6IS8FNCbZNcqj8zIadvl
-	 QctbSDx3bpkZi6LhhDDXiUHy0UM8Lu+HTe1uKM3/d1YmVCfyuE5cdRatbi6wD5jVNwaH/
-	 2h6NFD/81a+OHwGPkU1dFYzpZRkZzgjLpueWcybV9/joj7asoeILDHKWXi52QssxHSDnn
-	 PDhQCVPr/Qc4iFq5M4FM4vFHBJdYs+2SoHt/YS5FMoKRwni4ScD2X3pj4WN/ToOFQcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796519609;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:
-	 Message-ID:From:To:Cc:Subject:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=NUarZYo9g4rNwKu7d0glbt8+qtMarf32EzxdqGyRvsc=;
-	b=oe/c9hyp5uZw+ZSxkKYRIcURuTYDVSTO1587aTVSD5fbbHy6s5kVGGT57zJHmwVxUOkE
-	 BHsxh2TstwfeuRftwCKLMfW04dyPFITHhEfmjSak0MQibuid9xLWSBW7TnJ0BBU6pi/FW
-	 W93g6qqydClGQ0B+e0ckJ+SxvON71PKgmt1cTh1pkX7v1EDjPOP21je//jyg9+4WX1fcL
-	 mdUpErLny8tpHd+XXyUv48SHwKQjyDpQI4neS6rhagcrwHXvub90ZxE1yDoWAV1iglZbz
-	 oYwbksTvdVqdlcaPhmgmyJ0P8Nh51bFCLAfSvYjh+6TqRQ/xZ+mAk4DrARBwl0xuwVQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B1LEYk1T;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UNWzzVAM;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796519872;
+	b=FUvG3ZrI2GX9X0hOPlRNFMHtKYVpJ67wlUmFIYsQpl+WaJVmrydl9x3HTI1TGTPvmjNl
+	 paANTJX4YOujl7BA/eNRBeiHawKe5SEM0f3cOdNakSSApLqnKvDigs0WVuwNRvOeiwSRd
+	 WqDEcUJs3T7j4OtkRw9tGQDY7FEKhkwKk0e9yMmcxoy0/hB9ZBxK0TwfUUjFWi8AVUq1S
+	 +Gw2DtDu9NVlGZkWF2X6Kp13lPKitHRO0KoYDpkszdAFJhrMOyj75it5A/uwo+SMJjBBd
+	 s3nCl8oIC9UMgs350vRAUmpz5cEu+Dj20mfJRZN7+JFJGl2ixUIbYovVCiDtVXIr+XQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796519872;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=7N38hqPIxM3L8xrLJoN59WTt7yOY5AfeTrFf9ozVDwY=;
+	b=MEG5v+N2sakJHdqdRur+VisMS0yIZMejGCWkluycdlVVGyum/8zSxOTvDNbQW/r3kVr2
+	 o+R6oDulk+7ClIvxDqmweYpFUHBfWxuHZN2cKG0YjUUC8QTfe1/Nz8Aj11q2EhVDjNsNV
+	 ZcJcqER4xczHEZEtyyYKtrguEr/kHnwrKwLWqw8EQUw1vvvpUvNDMjDrxLnhza5p7sKYv
+	 mTSeXbPT0zdAffpps+xkhvf+CxWHx50RBsVBrorpjs7MT1NT1xKRg6reaW4f4nbfMFsRI
+	 WClFG8QxQu2Fg2Gb8PpI59Iq4hR4FP1rtbFdF0kvijAyaLkKXITWBk2egBdfQltu0UA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mag2DqvG;
+	arc=fail smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A85606A321;
+	Sun,  6 Dec 2026 01:17:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mag2DqvG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796519872;
+	b=b/Arj7Y8T/eJgQMATHC7bM2lvCQlYPND4b/0b78sdDLsvdpP13Sf8fUjnBvtSLdBeOrM
+	 //ijSf8K/X6FWfklNwFi+7oT6loTfx70xFjaR25tkrmymy8PaPiB+S8Z+T74ymO4Hqfbp
+	 9WM7iVFcDjorY4HUkmd33p8TNEdq52sD1VvgmEZW1S80ADdiVNPEX1ALkayDSTkLZKcV8
+	 7uDuHEeEqj62JPUoWdrfxp1JPN0lfUh2JQzGvjd4VmXox6TXMAF4GBsmo8rD5DVgaPkTH
+	 imoQmY2MjAjQJhV95hMRIHW4L24nmOkCADYqRc3hqMPx2U/+0evJHwanPJKoZlZOR6Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796519872;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=7N38hqPIxM3L8xrLJoN59WTt7yOY5AfeTrFf9ozVDwY=;
+	b=fdfUWrDQOMl2mIh+83QaZ0Tmr4lRgGz2u+kXy7NbZJ4jQTx4+KVh+0TeHJ0z4+L9gg1W
+	 tm4CVSWAyp3nDtTPbe8h1UPKmRDY+XMl/UCS6+8hzH3MGGrnKq9lzAaGaObSfmakCM7zK
+	 zKOBzaAanWX9OptwtdlLjv6PaPoHOgJqGMLyv+ksYPA+UY/O33miDAvo/JsHH9vDPcTrq
+	 3+EeXONsYoc8Ic6GSwZAS4QvSHCHIomCE7iHT6SQfVfNnZYbj3rjSWSK+Z0u5vbRRJ8hW
+	 CTBdzx5iK4QDBtIgaSAP3k5A6YVT3fpMT2zI/2H8dwv5xADnW254b2UUCYYRu+lVvjA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B6EB606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 01:13:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B6EB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B1LEYk1T;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UNWzzVAM
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5Na7iM2212741
-	for <linux-kernel@vger.kernel.org>; Sun, 6 Dec 2026 01:13:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	NUarZYo9g4rNwKu7d0glbt8+qtMarf32EzxdqGyRvsc=; b=B1LEYk1TXlCdYfMS
-	BoqRgM7n7zc9o6EJs/UWL2ha062WBB8pxoC9MONt5N1BmVuE3AnHfP5bc+67BpZo
-	8TeGjO2knSN2fXL67csRRUNPRNMZ96c8Nnq3XGCWsKI94SbVqAcfypGWvcpUQNIy
-	PZcn+UwTklrIisSTjKP/Th5XKWRqusw7IX7dTasfm2UvhImR2Skc4joqUpqBMw6a
-	2ErwWAEvAaRnfyhna6mbP/eizkmICW0tYzKwJO5/0WIdMZoMIbl8sSu4U9aVyBnR
-	h4579WlAm13IPNJjE3D0eMSb/0dQ4sCypxQ/rt1rCwZt3gakIb5sbDA0+i62SuH2
-	t24E0g==
-Received: from mail-yx1-f72.google.com (mail-yx1-f72.google.com [74.125.224.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbw8ah0q-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 01:13:28 +0000 (GMT)
-Received: by mail-yx1-f72.google.com with SMTP id 956f58d0204a3-67db2bc1b82so2675166d50.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 17:13:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796519607; x=1797124407; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NUarZYo9g4rNwKu7d0glbt8+qtMarf32EzxdqGyRvsc=;
-        b=UNWzzVAMbuw9IY8R6gb9aH/0sGVxXHJw27O+8sGOtiDwdA5fy+SqoPuoxMmJb8vzmN
-         e7mYPWfjry3M2VkqxbBXqgLeUkRYtqkDBKDZxGKT7wLx4EXjAR1NjOVcnRXY7dKlIf81
-         5gDu6+5UQMFI+Aq1Z67sRwrXyHH35r1S8WoUdD52j0y1ZCwkC82yq22UD68hpTUDs8N8
-         /6JHUiij624w2DEi/bv1IazTorq2ilzKmflviwd+fLfAwbdmTlouTO/xBhq6EDlHbtd5
-         FmZeAziebRkNjibPxOtlZNWYsXAVjN/vZymx2I/470gmeDTKnFaMM6xrfCTYP+RjyWm0
-         Dptg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796519607; x=1797124407;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NUarZYo9g4rNwKu7d0glbt8+qtMarf32EzxdqGyRvsc=;
-        b=zeKLv1IQTLLIUrPzyw5vcBO7phsmrGbrY7UABKWCm4POBHWK3UaZu/dt3xnkmgZHgD
-         MXR4uEb+OXV0SyMGDt2BrZqu+nLR5Hw4oRaB8pdZZMrlMjJTe7o+PyzBuhJt9M9g9e5v
-         PE47wT4gk0U8s4bpiAdiJEdfMp6IjXCQXgq15E+BdpMBdyMyHwWPvbORjBvWbtIFfPqV
-         AfLj24LV1HBwj4wcYAvEAEGXa0Yj8QpqExhzCXgGXrQo20uioNyhQHDD4Wvu79ScupxX
-         TCXwXizh9UjD61+1aartx3DPZcTpHAdMbmyphqJ3PYeJevox9Sz/SuzWLcKWvqLMSc5p
-         tgjg==
-X-Forwarded-Encrypted: i=1; AL+hErFivUe3PcCCyigujRR6+oWbs9PyOxtoScwY1zU2lSKWV+CpUXfCbanWMLEYRf5yGpH0KkIZq1VUoS7Sh0w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjENJDXqzlNvpUwAPk/7zxe2y3wdlSml/WQy+ab8B5XCnrw8yW
-	UnxFdFRpFU8OW7OkW3CIBuge8ZkLaaFeIg39uAWC60JuubZ05sc59mKGx8GfFacO5q8vkJ8jECZ
-	M+9UIMHHYCY0HbbmHS8wL/8irPm3r6Q2x1r51SBMsDv3ovKW4vB1n2gDY8GWJd7uZjQw=
-X-Gm-Gg: AZFdTZeE/PbENMLkFhYflKE4WDGlpcMIx/slc4Y+HY86Uvd8tt6NpeyFEvK268N/HEL
-	KUYjc/eYZHFARfQov4ioRixYrImmx1wlc6ReTVg5CxDVVMORo3KFH92+gvWnfpXOaLSkYhC1iAi
-	f3o1v7YkXQXoAlbBrcHquSLdmt+BtU9R7dsS0doctfKwMidYOUpMZ/H2hZR88NEsNNibi7ubsDD
-	yekXeGgG2HHat6s6DWELl44AhHNkgqEuxACLW7cqx+ikI6rvbSsAa2UOHOplpQITtPytaBcj+Vh
-	QUQSO0Co1SsocWqrTF2+feIZHLhHSvE7X/ILnLTEromJR4FO8yBf2RGHWBjM4fppLOC2Ab94i8c
-	0/vWm7rSKg3OvEPYNS7Pq3ITsJkPAGafmlmewgSGRBlXV8UQZO57y+3x6zW2q9Gb2kv6aIV5Dnj
-	zPgcUBZt8Qpg==
-X-Received: by 2002:a05:690e:a44:b0:67c:6d5c:1a1 with SMTP id 956f58d0204a3-67f6ec641a0mr2354645d50.22.1796519607428;
-        Sat, 05 Dec 2026 17:13:27 -0800 (PST)
-X-Received: by 2002:a05:690e:a44:b0:67c:6d5c:1a1 with SMTP id 956f58d0204a3-67f6ec641a0mr2354639d50.22.1796519606846;
-        Sat, 05 Dec 2026 17:13:26 -0800 (PST)
-Received: from localhost ([120.244.9.50])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd0779asm2672253d50.13.2026.12.05.17.13.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 17:13:26 -0800 (PST)
-Date: Sat, 05 Dec 2026 20:13:22 -0500
-Message-ID: <03d3e9a6b433be6efdc0ed8841c03574.guodong.xu@oss.qualcomm.com>
-From: Guodong Xu <guodong.xu@oss.qualcomm.com>
-To: Ian Rogers <irogers@google.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
-        Simona Vetter <simona@ffwll.ch>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>
-Subject: Re: [PATCH v2] drm/msm/dp: Return MODE_ERROR in dp_display and drop
- dead eDP check
-In-Reply-To: <20261201174206.1431879-1-irogers@google.com>
-References: <20261201174206.1431879-1-irogers@google.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.kernel.org (Postfix) with ESMTPS id CB6A81F0092B;
+	Sun,  6 Dec 2026 01:17:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796519872;
+	bh=7N38hqPIxM3L8xrLJoN59WTt7yOY5AfeTrFf9ozVDwY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Mag2DqvGFLQhxpOukHO162BibrxKHkIYOw2a3pSbcZi+vJIzddYJps9C31WAYSabR
+	 M58briHvyGQ/W9zJ6b6QG0TATb9ZzytZaeHTK8/DNUP/xjHdWxUvhVoM81/L3qZbCM
+	 cDpwKXrHxPufHJ+inAFY03zBds7/xQ0tjwZSWrobUsrk1rIWKExr5fcAZW+8dlvVa7
+	 0n4AjDjzbFBapLsb17+j2hO3cw6wG3LFBAVMCQdru15tzzIDZ5mFJmeEYiwIVzxA+I
+	 do9bi7zRZhOhlX19OKc+wWl45SyjbFqj5lPaY0hEO6m/Qi8eHjuxz2QoT8gJYPJO+D
+	 hNxV74DDei+bA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5D8F55053D;
+	Sun,  6 Dec 2026 01:17:51 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH v3 0/4] iommu/rockchip: page fault and reset handling fixes
+Date: Sun, 06 Dec 2026 01:17:50 +0000
+Message-Id: <20261206-iommu-rockchip-faults-v3-0-c74f38a3b6eb@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,56 +83,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAwNCBTYWx0ZWRfX7t9kcnCvgT/I
- 0CzRv754h+MFsuCoU2bdAanoCVAKjqWNfVWktwChL4C6BkxiDOrXRS7LHVzv04IeVL6IWlXr+4h
- tiVhz415lzEJOlNuDABYj9JHSeVuFUg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAwNCBTYWx0ZWRfX1FzKYh41IGHg
- t+9iTZPOeSf/IZdyH52fhFFF5PcKb4btwi1Umb9Ej7DK+rUdwbpEtqWG37H6qG5ZiDqddGJGZxq
- yQAvxQ+JB199JF8elJQp+qtJT1ezeCXD9k9xHU3O0TW6Jrgbik01DL4UWqG2TSnLLFpJspypPv/
- 3U9tSJPFY76I6O+gHGmETC/1waRZ9F9fNPV6Q08Bva/mL33NzXUw2ndZWap4d+XPft4mCX/7t1E
- AWSVR3Y5LhPiHrWwIexRqKGjLzOWh7wDMwpYxMgDNdOMTqJWriVgLHXU6Cssc6rYqB4H599urdr
- P4LfvYlSteSuKJ/BBS3Uk4E5525FQYjRXWs14rPQvCmdHydxppG4z1Ot7D+ehoMtG0+i3vlNvQJ
- HG6lv3Bh3R0VixovrbsAJ/pM4gUpjx6LnxWXFl3S+CBm3yJ4cr5i6xdglrQpHhX5o1OFANBv9Ph
- sN3WQCNlUDtvfm/bLyQ==
-X-Proofpoint-GUID: OnjuyPWa5rdGEc4AgBYT0L7TRIOmYN5V
-X-Authority-Analysis: v=2.4 cv=b7cncdGx c=1 sm=1 tr=0 ts=6b14b6b8 cx=c_pps
- a=VEzVgl358Dq0xwHDEbsOzA==:117 a=38Z97H8LnFdPCfNg/9Oelg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=1XWaLZrsAAAA:8 a=EUspDBNiAAAA:8 a=LJKu8t2rbkKdDDFMqM8A:9 a=QEXdDO2ut3YA:10
- a=uujmmnXaIg8lM0-o0HFK:22
-X-Proofpoint-ORIG-GUID: OnjuyPWa5rdGEc4AgBYT0L7TRIOmYN5V
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_07,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 impostorscore=0 malwarescore=0 adultscore=0
- spamscore=0 bulkscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060004
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNwQ6CMBAFf4X0bE23RTGe/A/jAdpFVoGSFhoN4
+ d9t8aAX43GS92Zm5tERenbMZuYwkCfbR1CbjOmm7K/IyURmUsg9AAhOtusm7qy+64YGXpdTO3o
+ uNGAOWik0BYvfwWFNj9V7vrzZT9UN9ZhkadGQH617ruEAafevEYALXoEx5a7ITVUdTteupHarb
+ cdSI8iPRQr1yyKjJRcIgAqUxPrbsizLC0pF+doSAQAA
+X-Change-ID: 20261110-iommu-rockchip-faults-0c1e41c33ed7
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, Heiko Stuebner <heiko@sntech.de>, 
+ Jeffy Chen <jeffy.chen@rock-chips.com>, Tomasz Figa <tfiga@chromium.org>
+Cc: Simon Xue <xxm@rock-chips.com>, iommu@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796519870; l=2446;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=1pK+g1ixdHpkdd014++UAbHgQElKJq8XkiZSuwuRmWw=;
+ b=h+BQmeDAnmEylvwW7dCSG4pieMt6NjNsrg95KzhLLzfK94BPnUFaEj85bQV+BN+YLYfWo95HC
+ qDj48xUrRKZDiO1/xLSh/LSj5Xq9FpGK2wV/GexjAPPN/Q8wZxGAFjW
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 
-Hi Ian,
+Fixes for the Rockchip IOMMU, found on an Orange Pi 5 (RK3588S) with
+codec jobs that fault (Hantro VEPU121 JPEG encoder, rkvdec VDPU381).
 
-On Tue, 1 Dec 2026 09:42:06 -0800, Ian Rogers wrote:
-> msm_dp_display_mode_valid() and msm_edp_bridge_mode_valid() return
-> enum drm_mode_status, yet both returned -EINVAL (-22) on an invalid
-> parameter check for !dp || !mode_pclk_khz || !dp->connector.
->
-> Today neither check can trigger because drm_mode_validate_basic()
-> rejects mode->clock == 0 before bridge .mode_valid() runs, and dp and
-> dp->connector are initialized before mode validation. Keep the guard in
-> the shared msm_dp_display_mode_valid() helper but return MODE_ERROR
-> instead of -EINVAL, and drop the unreachable check from the static
-> msm_edp_bridge_mode_valid() callback.
->
-> Found with Clang's -Wassign-enum on an x86_64 allyesconfig build; Gemini
-> helped analyze the callers and prepare the patch and commit message.
-> Compile-tested on dp_display.o and dp_drm.o with LLVM=1 W=1 (-Werror)
-> and -Wassign-enum; not runtime-tested because Qualcomm Snapdragon
-> DP/eDP hardware is not available.
->
-> Signed-off-by: Ian Rogers <irogers@google.com>
+Patch 1 fails probe when an MMU bank cannot be mapped.
+Patch 2 rate-limits the page fault reports, not BUS_ERROR.
+Patch 3 fixes the swapped poll period and timeout of FORCE_RESET.
+Patch 4 makes the stall and paging helpers work per bank.
 
-Reviewed-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
+The faulting encoder job itself is recovered by the Hantro series
+"media: verisilicon: Recover the Rockchip VPUs from faults and
+timeouts":
+https://lore.kernel.org/r/20261113-hantro-robust-v3-0-82383c722ad2@gmail.com
 
-Guodong
+Tested on the Orange Pi 5. In a page fault storm from bad JPEG encode
+jobs the page fault reports are rate-limited (10 runs). With a
+devicetree in which one of three banks cannot be mapped, probe fails.
+
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages; I reviewed every change.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Changes in v3:
+- New patch 1: fail probe if an MMU bank cannot be mapped.
+- Patch 2: don't rate-limit BUS_ERROR (Joerg Roedel).
+- Patch 4: rewrite the commit message, problem first (Joerg Roedel).
+- Link to v2: https://patch.msgid.link/20261203-iommu-rockchip-faults-v2-0-40e11e3132ef@gmail.com
+
+Changes in v2:
+- Drop v1 patch 1 (log_iova() on a reset IOMMU): superseded by
+  b62f4603b0d5 ("iommu/rockchip: do not walk the page tables of a
+  disabled MMU").
+- Drop v1 patch 5 (hold the master in a fault storm): it masked the
+  fault interrupt, and Sashiko found races in it; the cause is fixed in
+  the Hantro series above.
+- Rebase on iommu next.
+- Add a Fixes tag to the bank patch (Sashiko).
+- Shorter commit messages and comments.
+- Link to v1: https://patch.msgid.link/20261110-iommu-rockchip-faults-v1-0-b1dda574dbb8@gmail.com
+
+---
+Arun Iyengar (4):
+      iommu/rockchip: Fail probe if an MMU bank cannot be mapped
+      iommu/rockchip: Rate-limit the page fault reports
+      iommu/rockchip: Fix the poll period and timeout of FORCE_RESET
+      iommu/rockchip: Don't skip a bank whose state differs from the others
+
+ drivers/iommu/rockchip-iommu.c | 79 ++++++++++++++++++++++++++++++------------
+ 1 file changed, 56 insertions(+), 23 deletions(-)
+---
+base-commit: 052bac98639386c83fc5d6d74a645fd993855fbc
+change-id: 20261110-iommu-rockchip-faults-0c1e41c33ed7
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
+
