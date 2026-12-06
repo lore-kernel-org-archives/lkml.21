@@ -1,116 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796536994;
-	b=GYynGitKitxC7VZ4GEbMoU8Bualj0Tor1TjcqjKCWsc9kAWMlbZapjdHVkbfQC/yQ1OB
-	 XKfo0084OlqohYmhtVhIK/VMTriNGO7wctzvm4bEabzQDRMNJV2EgU+85zm32qBE8TRwT
-	 P6eydZ5/EQmtyLVnrd9Sr5fFASdPYGVqWEy/GaVx5eLzL8r4+tiSqQcBzYfwxdIh0OKwJ
-	 1egOdsVCvkoSXGejrEwUQPFpSD8JHKRLoXYQkNdRxIxf+MlGDh+E2QjgcKlLgN+uXnzPd
-	 0oWy7kG//ftr2azavyhAMB4ch4KUsBGA2DqMcuc8VTzSIPfesZgdZNX/UDoi6ozVT8w==
+	t=1796537225;
+	b=kYusWPhf3qqceatOU8ADdhyvl0vBBmzfXyfqNjxlJk4hlOn6NGw8Qpk8Z9EoohpHbh2I
+	 ROYPiUbF3BvJRS1R7Bm75Hs4y9HEq3szreKdctc7lIJ1CTZTqSdA5atxyjfwyh7j9vfSy
+	 xQqMNNcaoNVLuvespIjPf49gb3Fy0OBccbmPgi0D0b1RnE/tyvIc5g6gJa+QQXEfbx2Jh
+	 ZKwxOLV6KLuNPBCSbk47op4mNSuBj6gcbZE4WGWw7X/5cMG0UhEGf+ed9bTAn1mHGlzq7
+	 lk9EF8e5wREJ5/69j3X3+BtWUelSIW29l3SYIlrCJXU8bOs6TZO6tS+7+Odai7S4K5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796536994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796537225;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=9LR4gd/qSmEyrWL0VYOyZU32KfMMuTu2BRYAU7CqVHc=;
-	b=z/xePxL+oKMcM4QPm97u3wtMplK/hx4IDlnsziKRdzroWPs3V818jjlUoF8MrnloOrNU
-	 sqtlWYZZpAw4bNkIx5XCeEu+o6hoDbNGusqX/iDArRXWi99if6inr5RkpvbaW4XMlre2c
-	 jqhVhln2ymqWG0M+JNDmOmdsf1kArSr4K34y86eRRKettxsqtAb5GkPmcx9JjNWrAuURT
-	 cY2C+aumfOHXXNBGWSpeMipPJkofa1mSlVMvQrrDM7/SPP1lfTefzApo7BRT63Cw8CZTg
-	 PfkxQm3k+IKzsTR0sr2/I2UajKsjwjJ87aacEtqbX9t007SPShxnjhwK+Y8ZgyZiN7g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WQqnJOhEr+x1eHrNwvo3raih9d+USRWMci+nU0Rv2Cs=;
+	b=psZ1Fq82W02DTyJePswwtmNlw5ULjtkpaJpojb4nECoyKaXRMpFfwO8ifPsCna1rGRf0
+	 UvaOxs8KnqXMK2AXGtYZPV9NqX1bwwW97x74i8VvHrlywttqPwzbtoLd09ou/BRjyk4CE
+	 YXHKyFayvJl2W0fLU3SG38Y782Xi/1/6Z+DGu3pgj4HnCim5Bj6tDzIqvHZ7SdLgtgO3F
+	 mPwiql9nyvq1Q0b8E1y5t5bAvq9ymjDUI/wJdSPL6stlWQuSF7nlBvdQ8Bvu6wVE3qZ1V
+	 xDeNtuv4FTVRRN55QIftJdnLA1rTxz67ZRmdg04W6GxabSPLoad1pPLHnPKGB9bsNZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VDAV4Vo8;
-	arc=none smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaRB6IPY;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11C9606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:03:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11C9606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8527B606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8527B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VDAV4Vo8
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5eaaa9b1591so1776650e0c.3
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 22:03:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaRB6IPY
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce13249fff8so470963a12.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 22:07:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796536993; x=1797141793; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9LR4gd/qSmEyrWL0VYOyZU32KfMMuTu2BRYAU7CqVHc=;
-        b=VDAV4Vo8VucmKytF4uWaaHeg2PY4sH7mTQBL6Skna+tONN7GmOdJ68LZbtXmsE1jlP
-         scdzDZXqYh0vECRO9oTDnMkmpJW4YHrqRHy6Whb3FYENPGzVrfBCoAZJIcnxTJ9mOBgX
-         2gyRvHNHLNEiCneWDjUSGCE91cW1coMaN4X8QWzK1SL7gvulothbA+OWxU9o5b4uXtsn
-         aR74O9vJWXyyKQiQPf90/afOh28H134IgNeUVhgyyxBADrm19jBtROBskFvYiAucNIMb
-         7w7UhBD4P5PNGzXUM3TSj7CRmf6IKkFQmt6QsvsWE+Hp5gDmca3mCi/kSqWe3DTWOFZf
-         CNyQ==
+        d=gmail.com; s=20260707; t=1796537225; x=1797142025; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WQqnJOhEr+x1eHrNwvo3raih9d+USRWMci+nU0Rv2Cs=;
+        b=IaRB6IPYhcwhUTzbuLclA+s9febA2WTvhga0q8rhniFmkOBMiZvWINv5A1RhqBGYU3
+         gTwDZ0qDcXlVVIh71xP1m8mmqTC698umZpAfz2rVLG0IBDI7fWfERqxklRSZPpKScU1Y
+         gUoA3Voxw0RB0v9y20YfaN7GyIltIuk4HZ2qEVvpLVNxW4CoLJAoq0+fwDfbwrXOXlbE
+         olVw4SXiEG677Kj2sioqFq+Vgow9L+iyqebwyYZPGl1hrltSrLvvu25oB8kpjSK1W1UF
+         D1nGo/Wbj6zm6YJAfziM5b7LBSn6d62MLz8BuAvovoqncN7j+MJfda4ebIY6MTkQPsCj
+         +rBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796536993; x=1797141793;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9LR4gd/qSmEyrWL0VYOyZU32KfMMuTu2BRYAU7CqVHc=;
-        b=CNAHUQIj23+WQlt00zOkPAyP/cNLAls9azm8LDvlzbnJgC/EfVuL8PLnndYvStOt6i
-         CZThhkjAV+RG2bHX5yzBjGCRxEhFF7THsgHFKPCOu3e/cXF336uipvFnUWyriM8nPkj0
-         P5VB0/C8MXEDVGJH0BNUK969TgujNBXezCbpeepsvYxvV5x/U23LMXoideDT1uE8iqyn
-         66pF943jBaxR80nkBRb4RGkCLJlgCcLu2KmtKfdWNNWOGktEwuaYVavPboUPJ6mP9Py4
-         6pR6swEF0p48onFK6346olkWZrjd2RvlZWfQPSqyFyEC3kl5tjiErlBJotD95Nz2INf/
-         f2lA==
-X-Forwarded-Encrypted: i=1; AL+hErG/9zaNFctkUtNdoI1laVCpCJcOmFev/bpntppK4Ir5XX+Cq/oZqef6H4sZopbcNMNwViA2/W5Jt55pt0E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG09QJRloTWIxqIY6oUH+ThmK//zx/trVIaZ4daiEKeFhc8ARaF
-	oj3G3F5UOPlTobyzMUkQ7rMvU4g7nM80hOsgrEkUaHzA6axXWK92DpRV
-X-Gm-Gg: AZFdTZdAnyDIZVtUhqUcEmoGjbzF+dDU/3QNz8+dutZ0rL8FcrFDwUuiud4kpevAD0j
-	S5MWIlEM92RUg2OHTRik4Eev7juYK4AdhdJViIYkXXZ6lf12G1dlel/SfSvWoCM2jo66Ag+/0xW
-	LYIylC9OgwynnmOpDreXOfuSgzgvYUWFZR/cOkDekOtynFCJ7rHWu0mKL50mMOnAq5dCMbdeTS4
-	VMksVo/M31KP0MTZqhUFRDmp0CbT7InxBRS8LGzB4vfhv3vvwlNhdXYkhBgk/w14UxtLH0MxnFG
-	buIQ6eZARQ3WiVFlXEqClQN0cIv5qO3hPMFk7qJwNScM4hXnUOr3j+JFzgpOXhgyzkkIpw00zhB
-	XdsobYP/BUQ7LWCpI+m0g9YNZS3QGN7PUl5+Ic9lQ+dyQtK4wNdN/P5FFcJqRwPD6VIGmp4VTjf
-	dbmn4whv9cT7u+pcQHuJ3kC0MATmwAMrxYuR+f9ZfNjqmBOJiXIa6TOKUBquj6H+qp993vVdHNd
-	3F5wqLhssh24LRPmlIsYxE5qEADLpyHX0/oxtXucdcSMDcrsW1QtcQhy6dEYtCpLvWYnYOAsSrI
-	2oAEevfYZ3cRCcO86ZffuHDrm08K9//U+fhy8aFxUWVefRqWcGH7hQhPxZ2ZC6mcl0Dpmgr3YM7
-	PZWnkfA==
-X-Received: by 2002:a05:6122:431a:b0:5f0:12b6:1d8e with SMTP id 71dfb90a1353d-5f01ce940e4mr5999029e0c.6.1796536992689;
-        Sat, 05 Dec 2026 22:03:12 -0800 (PST)
-Received: from AMD.home.internal (dhcp-9-244-10-60.gobrightspeed.net. [9.244.10.60])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f0354d5201sm538412e0c.16.2026.12.05.22.03.10
+        d=1e100.net; s=20260707; t=1796537225; x=1797142025;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WQqnJOhEr+x1eHrNwvo3raih9d+USRWMci+nU0Rv2Cs=;
+        b=GfBXQl0HDx28i+ly/RPNl4LjqJrH+EA7nSn8GDIWkrpFYUkgfYUzMwvlpYcJuNMcQv
+         AmYLbkNafV+ZUW6mrW1r+0AAuS+KcwfG0ttAiqOd2tWw6Ht6+snUiq+3CmpvUgL8veot
+         Bc0D1G7a72BI5xTOsI7Mm/2XUL3pf2VIVXfB6Dug5OaHiRqgS8l+oU48/3kTbc1uplYT
+         vSnaOpi2GEsCu68ujlJ5kqWlmmj408L1b4W0hxoE6IPRBaHSG3XtN3tjCUBl8Xlxdv3w
+         S+Fi9rpIOe1hbLme53e2K/C0Lc4mWFmFwwTrXJNBHjVSXw88/Ud3SCGrH5lQpZpHg78R
+         1W+w==
+X-Forwarded-Encrypted: i=1; AL+hErGrUJ56qIGCM7gR5RNWqNyvMKrN0bzWXb9wDRT2gng6WhPCu6vXlS1uvA8Yol7QrYNhZTXhSMlH+qhufaE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGRt3t413ha5bt9wgCGku3e8LjcqvlKtSOqiUrhrc3SMyM3lC5
+	F6VicOZ87P3XUs01KPxOFt/Z3zD+zvj8laPcWWcDrUTr1aaBGoJkALCo
+X-Gm-Gg: AZFdTZc+QFMXNIklOTRQ2xYCQGpbV87U9XLVmySVHDtM2U/QHzOKOzDlRayPzMCJFwr
+	dgdZpzJdWp4rKdEudmDos6mGYnkIsRdT1l9NcKjgt7/lJHkyGQBv6lZv8+Kd7R893v5ukMiUevE
+	2yrjYdJUjf86tZ3K1UKy/U1fE9l+EUAml72kxKQOB2q8L3E1+leXqVDEoQs6ZlTs5JL7zSwJDjI
+	cVJJh6kh7JX+XtXk5nYkcoBQri5WK1KMuMleDx7f337WYRaAqOhWlr6ArrMUNeKweBkrYj9Dm3+
+	bwMeA3nWlHbFYVucWxylabsdCqrKKOjFAJlQEW6zdUDU+dcRQOqBZIhjk8MDdDH6kZ5Sj3eFlg8
+	qA3mLh+uCuaSfBfCu+6CXPt/ErsSBBSzW3fT/9uZ6KemZvzflztg0NnjGl2tEyDH9eMoGuyUbmq
+	IUKWtRxU0x6s4a9AD4jUKBjJv22Ljb7iYYO74L/4/qSVDO+Xjlva34kt3NA6Uv2nhis6xq53vjD
+	mXlC8ZxjG/UeuBxXvpiLjKFpKJ0Qsn4S8DMpH0Z2mcHg1Wvf5OWHAO4tIu1mt1QKxqDw5XURqXw
+	4O6H6x4kKjFDHbuKeYlnYJmXoMgeaSLdeeSUgpIAiZ0=
+X-Received: by 2002:a17:90b:4cd0:b0:3b1:d40:2c4e with SMTP id 98e67ed59e1d1-3b5e047a18amr4608106a91.0.1796537224746;
+        Sat, 05 Dec 2026 22:07:04 -0800 (PST)
+Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13397305sm4177700b3a.44.2026.12.05.22.06.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 22:03:12 -0800 (PST)
-From: Enzo Adriano <enzo.adriano.code@gmail.com>
-To: wens@kernel.org
-Cc: andre.przywara@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	Maxime Ripard <mripard@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+        Sat, 05 Dec 2026 22:07:03 -0800 (PST)
+From: Jiaming Zhang <r772577952@gmail.com>
+To: David Sterba <dsterba@suse.com>,
+	linux-btrfs@vger.kernel.org
+Cc: Chris Mason <mason@kernel.org>,
+	Daniel Vacek <neelx@suse.com>,
 	linux-kernel@vger.kernel.org,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Pablo Mazzini <pmazzini@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	Alexander Sverdlin <alex@sverdlin.org>,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Cristian Filipescu <filipescu.cristian@gmail.com>,
-	Norman Herms <dockseed@proton.me>,
-	Daniel Golle <daniel@makrotopia.org>,
-	"Alastair D'Silva" <alastair@d-silva.org>
-Subject: Re: [PATCH v7 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
-Date: Sun,  6 Dec 2026 01:03:09 -0500
-Message-ID: <20261205-a733-dt-v7-11-reply@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
-References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com> <20261203-a733-cubie-a7s-dt-v7-5@gmail.com> <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
-Content-Type: text/plain; charset="us-ascii"
+	Jiaming Zhang <r772577952@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] btrfs: free old device name after releasing device_list_mutex
+Date: Sun,  6 Dec 2026 14:06:52 +0800
+Message-ID: <20261206060652.4101624-1-r772577952@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,21 +100,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> > +                       dcdc7 {
-> > +                               /* Voltage set by DRAM init routine */
-> > +                               regulator-name = "vcc-dram";
-> > +                               regulator-min-microvolt = <1050000>;
-> > +                               regulator-max-microvolt = <1100000>;
->
-> This is vcc-dram on the SoC side and VDD2H on the LPDDR5 DRAM side.
-> There's no given range for the SoC side, but for VDD2H it is 1.01 ~ 1.12V,
-> and nominally at 1.05V.
->
-> At least we should align the max with the other boards at 1.12V? Not sure
-> why the bootloader is pushing it so hard though. If nothing else comes up
-> I can fix it while applying.
+When a device scan updates a Btrfs device's path, device_list_add()
+replaces device->name under RCU while holding device_list_mutex.  Since
+commit e8d58aef119a ("btrfs: open code RCU for device name"), it frees
+the replaced name string with kfree_rcu_mightsleep() before dropping
+the mutex, assuming that sleeping there is safe:
 
-Yes, please. 1.12 V matches the A7S, which uses 1.05-1.12 V for the
-same VDD2H rail.
+	rcu_assign_pointer(device->name, name);
+	kfree_rcu_mightsleep(old_name);
 
-Enzo
+However, device_list_mutex cannot be held across GFP_KERNEL allocations
+that may enter memory reclaim (fs_reclaim).  During reclaim, evicting an
+unlinked Btrfs inode in evict_refill_and_join() joins a transaction and
+takes the superblock freeze lock (sb_internal), while write_all_supers()
+locks device_list_mutex under sb_internal to write superblocks.
+
+Unlike two-argument kfree_rcu(), single-argument kfree_rcu_mightsleep()
+passes a NULL rcu_head to kvfree_call_rcu(), allowing a tracking page to
+be allocated in add_ptr_to_bulk_krc_lock().  When kfree_rcu_sheaf()
+declines the pointer (e.g., KFENCE or remote-NUMA) and the bulk-page
+cache is empty, it calls __get_free_page(GFP_KERNEL | ...).
+
+This creates a deadlock cycle and triggers a lockdep circular locking
+warning: a device scan holding device_list_mutex can enter direct
+reclaim and block evicting an unlinked Btrfs inode on a filesystem
+freeze or committing transaction, while an fsync() or transaction commit
+blocks waiting for device_list_mutex.
+
+Triggering this requires CAP_SYS_ADMIN to update a mounted device path
+via BTRFS_IOC_SCAN_DEV or BTRFS_IOC_DEVICES_READY (for example, udev
+renaming /dev/root after boot without an initramfs) alongside memory
+reclaim evicting an unlinked Btrfs inode.
+
+Move kfree_rcu_mightsleep(old_name) after releasing device_list_mutex in
+device_list_add(), initializing old_name to NULL at function scope since
+kfree_rcu_mightsleep() ignores NULL.  Because old_name is already detached
+from device->name, deferring it needs no lock and also avoids holding
+device_list_mutex across a fallback synchronize_rcu() wait.
+
+Fixes: e8d58aef119a ("btrfs: open code RCU for device name")
+Closes: https://lore.kernel.org/all/CANypQFYW2+Bph9unThdrYXsfHBF_-pQZjB4ry+_mNS8GGAX7Og@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Assisted-by: Antigravity:Gemini
+Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+---
+ fs/btrfs/volumes.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index d297acfcf2fa..a78001fdf273 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -791,6 +791,7 @@ static noinline struct btrfs_device *device_list_add(const char *path,
+ 	struct btrfs_device *device;
+ 	struct btrfs_fs_devices *fs_devices = NULL;
+ 	const char *name;
++	const char *old_name = NULL;
+ 	u64 found_transid = btrfs_super_generation(disk_super);
+ 	u64 devid = btrfs_stack_device_id(&disk_super->dev_item);
+ 	dev_t path_devt;
+@@ -899,8 +900,6 @@ static noinline struct btrfs_device *device_list_add(const char *path,
+ 
+ 	} else if (!device->name || device->devt != path_devt ||
+ 		   should_rename_device(device)) {
+-		const char *old_name;
+-
+ 		/*
+ 		 * When FS is already mounted.
+ 		 * 1. If you are here and if the device->name is NULL that
+@@ -982,7 +981,6 @@ static noinline struct btrfs_device *device_list_add(const char *path,
+ 		old_name = rcu_dereference(device->name);
+ 		rcu_read_unlock();
+ 		rcu_assign_pointer(device->name, name);
+-		kfree_rcu_mightsleep(old_name);
+ 
+ 		if (test_bit(BTRFS_DEV_STATE_MISSING, &device->dev_state)) {
+ 			fs_devices->missing_devices--;
+@@ -1006,6 +1004,7 @@ static noinline struct btrfs_device *device_list_add(const char *path,
+ 	fs_devices->total_devices = btrfs_super_num_devices(disk_super);
+ 
+ 	mutex_unlock(&fs_devices->device_list_mutex);
++	kfree_rcu_mightsleep(old_name);
+ 	return device;
+ }
+ 
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.43.0
+
