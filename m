@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796573192;
-	b=QjJKUdYW6marT6I/LTrJ5LqMTXLleG5RX1EOVsZs8i8Sx70+jrsus16/s8HHsJ81e4sX
-	 UL0a5MLpfS8IoTK4yC0VxdR3Ngv0xa8fOxFPpnxgcReb4LMUno3Jj3IFIziS/q4nCIm6E
-	 yEICr+/JDB75zNxm5qGxI6EUQFJaLO94UiVFFEgaLm3PwotH9gQIBl2ai96ovVeTyb1r5
-	 nX9muuaEnF4JxiOZ4S3Y7JErYxbjCKeN9x+DsmkTot24GLzLT1Ghgjius57yWgGaQWqzY
-	 ztvtIJaaBCECDKCz8ceLdND5n8vcodK22FL99Z4/V/yyRvGmcwOs79rj948qNeXS8vw==
+	t=1796573246;
+	b=wka//1SZ6e15USn4Qay4eJJrMe0WYL9x3ai5Li/76QGc63R75PAHXl9+v/z3/XUAZV94
+	 PSeWijJJLfDmdSDQ4H/PH2JOCCrS+YjdMjuS4Y1+WQwevHqJ6ZAVM/v/B0WuLPHcqqT7n
+	 lNatiQ+3nw65qoVzzKzJ/BOf0yQwQZVShDSGJ7/s3k1l3FYp+qQmjqJx1oSPASf6zvZwq
+	 kWEKPmUN+BrkLM4LM5DLd/qvcoZMcYzCAJ0eGQOHWeyQI4/hJ1QFk/YdDlEUKrgTrnzjR
+	 z5USrJ6FdzfH4nQI/IEoigIzaf1qenB3ce4jcW6zIlKKoRe0cvuM/gagtttwc9yJlZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796573192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796573246;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2lXt9agc4x9yMbCXgjcy05t62LwtEfKaoEYR+rRG0Ww=;
-	b=QgrvXh3GRvOOrQ1PX2hJBIjr8IaY7D2yPfksBOe11Gz61MX4J490UMcCiLdi3X2IW6wm
-	 +zm+27MVMiNqUzfPs5SUmi8CncgkMu2qDuy4btKgOgT1IOGywEO7uCtNy5by1F8WVOIOY
-	 DMpH4uLLGo3OKIRAQiqTauG9QMET/mB7DLdXULEmOElHJIf8tysjV6UI72582vJV6Gg2w
-	 XVwyeYf7BbdR/Fu1E2YyILvp6tI3nmkf/vc5WS6l5RTCDcTxKPcgm4nvWO+534T9RFwQ9
-	 wmEnR/YUKkqHIZ9JYf88L8AETtJKjwysUr69M1kGlvohO7HUDGSEv8g+RPgYtEVhMBA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oWeHAQs+2LYsmRYgbGKlwWMYIV0u1bSAc/gHF1QWBH4=;
+	b=1369eGpQwf7hSXDMdpkVvJFD30jqVkrC6vd2OYBbYQa2GL09W/pCTiYYujEQyX5dlrFg
+	 SUtTxjInZbrmAhOXDiIDDOfGAB0gdBPrIlflALZ5wg3BEl2A5NO5uyitBHA0kTpvKM9Ea
+	 Z13QD+xPwDMTfbqQDA3aq4kDSz+VUfzCeV53qh9iEQqarZo26yHTz2x4F1Y1Ff+yoBbxz
+	 6Ds4igkIAdyIvZtOCtbrPFZSrae6SzzBvyQnP/TukTCzff9CjscH/Qv1pMTBAQQiKDtUi
+	 Pu8Y85G/fj0s/OiahSdikUIwHN4Ba/zp2dEGJe414Nt4vEoipl3K1emWizRhZKAYwZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IeMhLJm8;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S6oUDHd+;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E77606A322
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:06:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3E77606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87993606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:07:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87993606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IeMhLJm8
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso22483395e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:06:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S6oUDHd+
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5e3f5d4b7so537787c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:07:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796573190; x=1797177990; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2lXt9agc4x9yMbCXgjcy05t62LwtEfKaoEYR+rRG0Ww=;
-        b=IeMhLJm8L5W1F43hs6KgwURi84onWsHtDp4jggLtPWKKFNaKeMPkyYhSA9PoZ6ny0f
-         70hwCg2XKYiD7Ao80zgruaAvIWQHqXuhxti/9+OJLYbEWi2W956rdeQ/ZUm3Tl/bhMiN
-         c6Bn7Ue3fgYcSOTUXZ2F4f8TgYbe5g9Y8ymBEMHF9DzcWizAyJFdpRbBJG3GMhwOGQUb
-         rt8KNDW1Ilo8vQZXeLVjReu317nq5J7iwCq86h4nnX7k52X2357dTxUpLLM2zgqmIQy1
-         4VV362U7xt5QXvMLtsuzTQd3c4lpwU21GjjK/Wjt5VhYJGWo0D0ynfCmIGZVB2WMti9Z
-         0Dog==
+        d=gmail.com; s=20260707; t=1796573245; x=1797178045; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oWeHAQs+2LYsmRYgbGKlwWMYIV0u1bSAc/gHF1QWBH4=;
+        b=S6oUDHd+HxTS+Uv/wCkrHDq+Smtb4q4Yo5JmoopQozuV9TFE/PQcvbGMFbTRA/Qs+m
+         O1U4zLjy30P7mW1ndS2xUFFQF4f/r+CZc37jIaahVprViaQmiYfvtWdcR0g5uA2np+f6
+         p5Jrm21DaK8mw6wi90VP/12tcNQfoccis0VvBR4LY0qOkeVoJ9kPCNcqaWnOVoOEpZ+F
+         3Rue+xLv7FembKAH5xCqv6c3FkeWIRVTQwLtSu7ys9pFLnTZP3+JEC6UxJbayGzL98IU
+         TLO+PqRzWYyKdTFKHb9HDevMYA1Hf0AInGFc4JgLQGqhU3dVNXVU5C8qm/Q1BYpoCgL9
+         4UVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796573190; x=1797177990;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796573245; x=1797178045;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2lXt9agc4x9yMbCXgjcy05t62LwtEfKaoEYR+rRG0Ww=;
-        b=jNJCVDCr9xSnG8yzgBfEKwScZ+7OldNIlcSq/NSrwbkYy5xNAC8/zYhCNdFyVmsKox
-         qMBuzwRl5Ey4SuJ5z9472SX69c1feoyXQ/0OBI58HYbcsjEfd+QWX84M4dcmIrIpng28
-         oAR5XSqIy4DCPr0QCj4C8TIH4eTnrZKKCmHyqIkI1VDp0H6UlYPL8e8qoZ3atWptJv1d
-         OMYLb0EPVKVN16hUxV4DlGwZRAOU1grHCIRXaNsqNMncIe4NhauAoK9jYr80wKoURQH6
-         yVdQxnSxSeZTeOoqHYdZ8XUsw/P08RQYvQEh4OPEPVnLr1rz0UjxJOAenjNINOeQfSZE
-         MOAg==
-X-Gm-Message-State: APuU4Z/nSmNccRnLpzGx3v/cLjVUnwR5pTP3yj+g8xEp/9Uj/Oaw+Q4f
-	DeIF+RLTv/MqoNJLmXOMNbwlGg3QdpPPKSo9hIspfvpTji2B/DFCD5N7
-X-Gm-Gg: AZFdTZeCk29F/WAu7a7tTvRnyxj5PDzLhdK4wQFvhr2FRMvPYCn5wJVNhONeayTdT9E
-	JJIEislc9xpgRAuekgofGqtfHRhq6m3bsyVqI0uG5c303TaA/fCEJbqhUn+6iaM4g1UkPiktpvk
-	2HIyV2VYJTr4zLsfRxXULQgsn0ofLxcK2Le1lPmTA5Rb7BeFDd+LiSh5ntubtmwtgVDKVJWSkfX
-	8xan5HHB/9o5eC+Jo+9dLlqdcM8kFuMJbbrtYIJBaCyKHJD993GQ2blxJ8rsA3YmqB0THb/ZKdd
-	UNiWkP4HBTMFL7PmJHNd+kvvRFIx5k1GqqEGo8+biEGQd3nauj62d49/SYy6JrE+Z0KpRJ9DVB5
-	p7PdyMr0hpTHaG6ZVXhqBUxHxVa3kQKvIzM4lrKr+tm5DUcgHnKcmfIcT9WYvxl11G83PThflAI
-	dBJIF5PI1KcbY5xakjVDqNec6qJFv7WLqp9q/nPmoQrdPd/SL7PrrphpEDhU2yqYIj+yOrLfITP
-	mzIsZDbUewiQX96fHW2eAplN6mI+d1KWALD5y2/g6DU9QTyME7aIkF2m6q5tpryGLlmjO/Um55J
-	kUNn7KfmvMUmy2xVoiVp24aD+P3lz2r67on35GCR+8y3h/3T8xLl5qMWZ4H8tN2PkFb9/GLXz+g
-	=
-X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bbeb8ae760mr146565475e9.22.1796573190143;
-        Sun, 06 Dec 2026 08:06:30 -0800 (PST)
-Received: from ?IPV6:2a0d:e487:419d:c934:db1f:58a0:980:8f76? ([2a0d:e487:419d:c934:db1f:58a0:980:8f76])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm408022845e9.1.2026.12.06.08.06.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 08:06:29 -0800 (PST)
-Message-ID: <48cb7d1c-bf33-4c7c-ad9c-4c5ad54a70bf@gmail.com>
-Date: Sun, 6 Dec 2026 17:06:27 +0100
+        bh=oWeHAQs+2LYsmRYgbGKlwWMYIV0u1bSAc/gHF1QWBH4=;
+        b=uO0hTCNMaEf26FeCYvTe3K7s7OoSgr40j2XbyiPxT4LzRM0jDrSUNyqXn76uC5OVgg
+         0Gax4nTlyJC4rArShNuEOlKhhps/90P4dTEoQzAeru/tWhjsrmeFdlL1zTYqvCcwqBpJ
+         PMOSiD8YVcx8udnx3MmHt+BkyYAKjULYu3wKZGZ0u8qze5GdiWAxe786IAjw1TXMzKY4
+         YFPRg8DQVrNyhD+N5EmhWxN1ZiqUQQiWpB1G88aKEyuXFB5UX3ZLnWM+TbgHPyzMF4zr
+         967IJT9MUEVKI3SljNTPMyMxZ+HGfBHyXURvrqWcyE9Laq9H5/FHXta0cuI9YBCwBav8
+         65DA==
+X-Forwarded-Encrypted: i=1; AL+hErFq3xsjD8+hagEqxWT8UyGxpqlU5lwQOxf/kw3a3kv6SFHM2xT1OHeoninWJtAV25k+uazM9ecqlk/h9d4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/R8LKBd/tmToJ61m8RZwayPhLgXoQb9b/RPHUE1UKNvhQB6At
+	5lFpGRgDhrFyNcz2K+26g/st9V+l9EuEiH3KtB9vWATj3AlAhr4jdi9XtMnYOS8nO4128Q==
+X-Gm-Gg: AZFdTZe0ewFtblSZrMR2dbj53jgBQnoWt06gND74l+xIgKibzlkMT77w3gA2R6RX518
+	fGNpk2SWTqRWPlSMyS5FWv6BUg5aqT8mQZZa3Q1oPKZ2VMXy7LY8aB4XyqZHLOZv+cQNusFmW9+
+	SbvBbNEi5Gvct8VAao3G5j0aHxE72EzosC4sPIeUVyfudbEZK+1RQquj04G0ju3ghPMJkAccq+I
+	SbQ9CDQk4/+foHRZHY1iCYKXKCqMeyZ5QHE6pOEC0cNK1YjUK6zriiM/M0+fi6UBHzUQwQ4oJ8H
+	jx5YVZqGu4K3LwgiO49i425johF0b7TLq9zzgufAkRVsNEaLT8JjkKajekJYsX3qvECNFuUXDSz
+	5SAvMa5kF+oYaoH82yhmvYnjQ6uHjus0CaPResGe00sG6CirSrxDeBKMKjds5VXhFaFpxBWrJfa
+	C/poP7cwKr1l50lmZaMj9PMlCeHYXOMDQ2NjU14Tmd3jS8zyyExp/t8aiz7T2fb3X5Vg/nIgKJs
+	0N3ao4+bFyZjg9bK/AWXLt1X1WHxwjSm2Xu+cRrRyNRgF1SQiP1ETwVM5eIO/B4JSoPHURk7TrK
+	cF/z4teZ6xUADxO0FlSVU4aorG/mXFSKRDeqTzVV1j/AeA7tfjasaqjevHm7cfLAzAhC1IwBHvh
+	fNIY0l80cXblYPQLfPPYwT/CQFQpu0LNqKSNmdPUT4sYL9En0r8eVSFSXupTGoMLOYkj2Ubr6K5
+	DDbtGsK5BRxvSD9DNh80UL8OwHhqd67A23C5Lmsa36mA==
+X-Received: by 2002:a05:7022:1718:b0:1b5:b7c8:2607 with SMTP id a92af1059eb24-1b5d70fe51dmr7986377c88.15.1796573245012;
+        Sun, 06 Dec 2026 08:07:25 -0800 (PST)
+Received: from kapoor.iiserb.ac.in ([203.18.51.239])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm30491798c88.8.2026.12.06.08.07.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 08:07:24 -0800 (PST)
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Gwendal Grignou <gwendal@chromium.org>,
+	Stephen Boyd <swboyd@chromium.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] iio: proximity: sx93xx: reject fractional event values
+Date: Sun,  6 Dec 2026 21:37:15 +0530
+Message-ID: <20261206160718.219937-1-kapoorarnav43@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,291 +102,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [libc-coord] [PATCH v9 14/14] selftests/futex: Expand for
- get_robust_list2()
-To: libc-coord@lists.openwall.com, =?UTF-8?Q?Andr=C3=A9_Almeida?=
- <andrealmeid@igalia.com>, Ingo Molnar <mingo@redhat.com>,
- Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>,
- Davidlohr Bueso <dave@stgolabs.net>, Arnd Bergmann <arnd@arndb.de>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>,
- Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-api@vger.kernel.org, kernel-dev@igalia.com
-References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
- <20261204-tonyk-robust_futex-v9-14-743d68d488b5@igalia.com>
-Content-Language: en-US
-From: Gabriel Ravier <gabravier@gmail.com>
-In-Reply-To: <20261204-tonyk-robust_futex-v9-14-743d68d488b5@igalia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 12/4/26 5:15 PM, André Almeida wrote:
-> Reuse the same selftest for the original set_robust_list() syscall for
-> the new set_robust_list2() syscall. Use kselftest variants feature to
-> run the relevant tests for both interfaces. Create a new test case to
-> get different lists from the same task.
-> 
-> Signed-off-by: André Almeida <andrealmeid@igalia.com>
-> ---
->   .../selftests/futex/functional/robust_list.c       | 157 ++++++++++++++++++---
->   1 file changed, 136 insertions(+), 21 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/futex/functional/robust_list.c b/tools/testing/selftests/futex/functional/robust_list.c
-> index 8723f8a3606c..143e36473539 100644
-> --- a/tools/testing/selftests/futex/functional/robust_list.c
-> +++ b/tools/testing/selftests/futex/functional/robust_list.c
-> @@ -51,6 +51,7 @@
->   
->   #ifndef SYS_set_robust_list2
->   # define SYS_set_robust_list2 473
-> +# define SYS_get_robust_list2 474
->   
->   #define FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY	0x1
->   #define FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY	0x2
-> @@ -109,6 +110,12 @@ static int robust_list2_get_list_limit(void)
->   	return limit;
->   }
->   
-> +static int get_robust_list2(int pid, struct robust_list_head **head,
-> +			    unsigned int index, unsigned int flags)
-> +{
-> +	return syscall(SYS_get_robust_list2, pid, head, index, flags);
-> +}
-> +
->   static bool robust_list2_support(void)
->   {
->   	if (robust_list2_get_list_limit() == -1)
-> @@ -230,6 +237,23 @@ static int modify_list(struct robust_list_head *head, int index)
->   	return set_robust_list2(head, index, 0);
->   }
->   
-> +static int get_list(pid_t pid, struct robust_list_head **head, bool robust2, int index)
-> +{
-> +	int ret;
-> +
-> +	if (!robust2) {
-> +		size_t len_ptr;
-> +
-> +		ret = get_robust_list(pid, head, &len_ptr);
-> +		if (sizeof(**head) != len_ptr)
-> +			return -EINVAL;
-> +
-> +		return ret;
-> +	}
-> +
-> +	return get_robust_list2(pid, head, index, 0);
-> +}
-> +
->   /*
->    * A basic (and incomplete) mutex lock function with robustness
->    */
-> @@ -431,40 +455,45 @@ TEST(test_set_robust_list2_inval)
->   /*
->    * Test get_robust_list with pid = 0, getting the list of the running thread
->    */
-> -TEST(test_get_robust_list_self)
-> +TEST_F(robust_api, test_get_robust_list_self)
->   {
->   	struct robust_list_head head, head2, *get_head;
-> -	size_t head_size = sizeof(head), len_ptr;
-> -	int ret;
-> +	bool robust2 = variant->robust2;
-> +	int ret, index = 0;
->   
-> -	ret = set_robust_list(&head, head_size);
-> -	ASSERT_EQ(ret, 0);
-> +	ret = set_list(&head, robust2, 0);
-> +	ASSERT_GE(ret, 0);
->   
-> -	ret = get_robust_list(0, &get_head, &len_ptr);
-> +	ret = get_list(0, &get_head, robust2, 0);
->   	ASSERT_EQ(ret, 0);
->   	ASSERT_EQ(get_head, &head);
-> -	ASSERT_EQ(head_size, len_ptr);
->   
-> -	ret = set_robust_list(&head2, head_size);
-> -	ASSERT_EQ(ret, 0);
-> +	ret = set_list(&head2, robust2, &index);
-> +	ASSERT_GE(ret, 0);
->   
-> -	ret = get_robust_list(0, &get_head, &len_ptr);
-> +	ret = get_list(0, &get_head, robust2, index);
->   	ASSERT_EQ(ret, 0);
->   	ASSERT_EQ(get_head, &head2);
-> -	ASSERT_EQ(head_size, len_ptr);
->   }
->   
-> +struct child_arg_struct {
-> +	struct robust_list_head *head;
-> +	bool robust2;
-> +};
-> +
->   static int child_list(void *arg)
->   {
->   	struct child_args *cargs = arg;
->   	struct __test_metadata *_metadata = cargs->_metadata;
-> -	struct robust_list_head *head = cargs->arg;
-> +	struct child_arg_struct *child_arg = (struct child_arg_struct *) cargs->arg;
-> +	struct robust_list_head *head = child_arg->head;
-> +	bool robust2 = child_arg->robust2;
->   	int ret;
->   
->   	free(cargs);
->   
-> -	ret = set_robust_list(head, sizeof(*head));
-> -	ASSERT_EQ(ret, 0)
-> +	ret = set_list(head, robust2, 0);
-> +	ASSERT_GE(ret, 0)
->   		TH_LOG("set_robust_list error");
->   
->   	/*
-> @@ -484,23 +513,25 @@ static int child_list(void *arg)
->    * parent
->    *   2) the child thread still alive when we try to get the list from it
->    */
-> -TEST(test_get_robust_list_child)
-> +TEST_F(robust_api, test_get_robust_list_child)
->   {
->   	struct robust_list_head head, *get_head;
-> +	bool robust2 = variant->robust2;
-> +	struct child_arg_struct child = {.robust2 = robust2, .head = &head};
->   	int ret, wstatus;
-> -	size_t len_ptr;
->   	pid_t tid;
->   
-> +
->   	ret = pthread_barrier_init(&barrier, NULL, 2);
->   	ret = pthread_barrier_init(&barrier2, NULL, 2);
->   	ASSERT_EQ(ret, 0);
->   
-> -	tid = create_child(_metadata, &child_list, &head);
-> +	tid = create_child(_metadata, &child_list, &child);
->   	ASSERT_NE(tid, -1);
->   
->   	pthread_barrier_wait(&barrier);
->   
-> -	ret = get_robust_list(tid, &get_head, &len_ptr);
-> +	ret = get_list(tid, &get_head, robust2, 0);
->   	ASSERT_EQ(ret, 0);
->   	ASSERT_EQ(&head, get_head);
->   
-> @@ -1050,9 +1081,9 @@ static int child_lock_holder32(void *arg)
->   	struct child_args *cargs = arg;
->   	struct lock_struct32 *locks = cargs->arg;
->   	struct __test_metadata *_metadata = cargs->_metadata;
-> -	struct robust_list_head32 *head;
-> +	struct robust_list_head32 *head, *head_ptr;
->   	pid_t tid = gettid();
-> -	int i, ret;
-> +	int i, ret, index;
->   
->   	head = mmap((void *)0x10000, sizeof(*head), PROT_READ | PROT_WRITE,
->   		    MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-> @@ -1065,10 +1096,15 @@ static int child_lock_holder32(void *arg)
->   	head->list.next = (uint32_t)(uintptr_t) &head->list;
->   	head->list_op_pending = (uint32_t)(uintptr_t) NULL;
->   
-> -	ret = set_robust_list2((struct robust_list_head *) head, 0,
-> +	index = set_robust_list2((struct robust_list_head *) head, 0,
->   				FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY |
->   				FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY);
-> +	ASSERT_GE(index, 0);
-> +
-> +	/* Test get list */
-> +	ret = get_robust_list2(0, (struct robust_list_head **)&head_ptr, index, 0);
->   	ASSERT_GE(ret, 0);
-> +	ASSERT_EQ(head, head_ptr);
->   
->   	/*
->   	 * Take all the locks and insert them in the list
-> @@ -1181,4 +1217,83 @@ TEST(test_32bit_lists)
->   	munmap(locks, sizeof(*locks) * CHILD_NR);
->   }
->   
-> +/*
-> + * Test setting and getting multiple head lists
-> + */
-> +TEST(set_and_get_robust2)
-> +{
-> +	struct robust_list_head *head = NULL, *heads;
-> +	int list_limit, ret, *index, i, j;
-> +
-> +	if (!robust_list2_support()) {
-> +		SKIP(return, "robust_list2 not supported\n");
-> +		return;
-> +	}
-> +
-> +	list_limit = robust_list2_get_list_limit();
-> +	ASSERT_GT(list_limit, 1);
-> +
-> +	heads = malloc(list_limit * sizeof(*heads));
-> +	ASSERT_NE(heads, NULL);
-> +
-> +	index = malloc(list_limit * sizeof(*index));
-> +	ASSERT_NE(index, NULL);
-> +
-> +	/*
-> +	 * Insert various elements into the lists
-> +	 */
-> +	for (i = 0; i < list_limit; i++) {
-> +		ret = set_list(&heads[i], true, &index[i]);
-> +		ASSERT_GE(ret, 0);
-> +		ASSERT_EQ(i, index[i]);
-> +	}
-> +
-> +	for (i = 0; i < list_limit; i++) {
-> +		ret = get_list(0, &head, true, index[i]);
-> +		ASSERT_EQ(ret, 0);
-> +		ASSERT_EQ(head, &heads[i]);
-> +	}
-> +
-> +	/*
-> +	 * Modify the list, adding the elements in the other ordering
-> +	 */
-> +	for (i = 0, j = list_limit; i < list_limit; i++, j--) {
-> +		ret = modify_list(&heads[j], index[i]);
+sx9310, sx9324 and sx9360 ignore val2 in write_event_val(). All their
+event values (threshold, period, hysteresis) are integers and read back
+as IIO_VAL_INT, but writes are parsed as IIO_VAL_INT_PLUS_MICRO, so 1.5
+is stored as 1 and -0.999999 is accepted as 0. Each patch returns
+-ERANGE for a non-zero val2, once at the top of the callback, so it
+covers every event value and not only the hysteresis.
 
-Accesses heads[list_limit] (off-by-one heap hosing) and never heads[0]
+This is the follow-up Jonathan suggested on v3 of the gain/threshold
+series:
+https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/
 
-> +		ASSERT_EQ(ret, index[i]);
-> +	}
-> +
-> +	for (i = 0, j = list_limit; i < list_limit; i++, j--) {
-> +		ret = get_list(0, &head, true, index[i]);
-> +		ASSERT_EQ(ret, 0);
-> +		ASSERT_EQ(head, &heads[j]);
-> +	}
-> +
-> +	/*
-> +	 * Delete all elements
-> +	 */
-> +	for (i = 0; i < list_limit; i++) {
-> +		ret = modify_list(NULL, index[i]);
-> +		ASSERT_EQ(ret, index[i]);
-> +	}
-> +
-> +	for (i = 0; i < list_limit; i++) {
-> +		ret = get_list(0, &head, true, index[i]);
-> +		ASSERT_EQ(ret, 0);
-> +		ASSERT_EQ(head, NULL);
-> +	}
-> +
-> +	/*
-> +	 * Recreate the list. It should support the same number of elements as
-> +	 * before, given that we just cleared the list.
-> +	 */
-> +	for (i = 0; i < list_limit; i++) {
-> +		ret = set_list(&heads[i], true, &index[i]);
-> +		ASSERT_EQ(ret, index[i]);
-> +		ASSERT_EQ(i, index[i]);
-> +	}
-> +
-> +	free(heads);
-> +	free(index);
-> +}
-> +
->   TEST_HARNESS_MAIN
-> 
+Changes in v2:
+- Return -ERANGE instead of -EINVAL, and test val2 != 0 (Andy)
+- Rebase on the current iio testing branch
+- Link to v1: https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/
+
+Compile-tested only (W=1 for every patch, checkpatch --strict clean); I
+don't have SX93xx hardware.
+
+Arnav Kapoor (3):
+  iio: proximity: sx9310: reject fractional event values
+  iio: proximity: sx9324: reject fractional event values
+  iio: proximity: sx9360: reject fractional event values
+
+ drivers/iio/proximity/sx9310.c | 4 ++++
+ drivers/iio/proximity/sx9324.c | 4 ++++
+ drivers/iio/proximity/sx9360.c | 4 ++++
+ 3 files changed, 12 insertions(+)
+
+
+base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
+-- 
+2.53.0
 
