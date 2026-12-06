@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796575880;
-	b=WqCCLg0qI8Bhd1XOHKDr7Y9aHd6Y7Wu57X6Qutku391lLc+35vpqQbd3WCfBZcohyksj
-	 U/8EddmRcp1zw9oSnXKY4G1a5JkmXUiZo0Xhwg5Evv5Ilvsf0LHorWAmMxw8BRJnz374M
-	 UG/Cd+bLtdpVp+5c9PtYEoOKdMLuOZcfITZndCvZZDWXc2SGF0h0Z+V22qk+NxKodjkhG
-	 1+USVxDyd8FiFOEHDwJ/vq/io61nNgUJQQsrdqTreGdDAldo1AVdENXGYE8Gue5zZ2r+f
-	 cFZBdnQRQfVUvIIldM2Q9mr3M1/tAmyaYdHVrlFgiYdtNUTiYtE1BqCso3sInTe6yog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575880;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=Of6mmr7ENcQIasb0+vFpjg5tTNET3LoRqhlILrzC3Ww=;
-	b=yVbRLL+6CUAc9j0ZkfERgtlLvhwyBOOblnHpvLmF080y7oo3lQfCsbFmcAs+z25hJUgE
-	 wF1K/byu/02S0ran0WW27d28ZE9YXPdtAAyaT+QM2nAYhiK5MXn1TxdN7ARjX2TpSv5Ea
-	 GlnBkfZnLigvZ5R55j5mawmmMprVVW8bGDeq9cjKQuSlSrzQncKRazicRRxoxvydOvxn3
-	 SSiA974n43wqOes8mB/rZvf6aqwUW/+F3ngT9kaR2b70YVZ9uOvFxWRy+W3Wt9AN5GzZo
-	 FWfZ7PEXzagRvh/uA6dbhcFuqIXw6Q+c+Rsmji+2SmcUtPUCvQGJ4iwm2l83wWwHzwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Iq+6BJ3U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796575922;
+	b=aOU1eBs8TSHCb4DRePZZ2ylZP/AMyk8OcUgEvdAHnJUcWFl/kEZsTToHVzuNpMjE4GrO
+	 27by5fRnzJn4tDoVz6WQQQoghg+wQ/utX5aNln37rNtKfVj0zal3/1acFqiGW4n898lSC
+	 qI84k4O1WOoZ4XRCXl5sZeRGRd3xF82cmvZfUT+e5AnDjlFR5l90QSmUpu39e9ZYGQzLH
+	 tJ0yk8U0c2KN9ewgcto6s9qSUi7cjNeqk2Lp0wDb2o+wiTutTlRuSCepm8yRXWVwd3TjW
+	 E7G4Nn+Dl4hg5Dp+cBpLHd0XanK3Nxthonjq5gwDak7LlFZNmUjQgSlKq5HE/Oun1ag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575922;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=0RVkMkGRUW8+/N/ADWzyzk7+EfK1voGtMUlPZ1WRpWQ=;
+	b=ex+qJaLxfNwg3sd2nyTqaNlNp+DpFgXP8ZzYlHfpuoSuwLDtd/2+z7CNJZVLXmebFUfC
+	 MIcr8ka6pnN2cJRvYb13Zki5TZJoKPAS3i5fTEH3mpLT5GGAP2CcPgOceZYRhKtoh3AtH
+	 rpoIPP2BtbrkDt7pXsCACCGhMFEHGeD5QUBPZ20+6tBiZr3SQi7cIQFg1Eidcz3sflYyR
+	 1XPWefLXO7KzMnnIp+zwxxGtNYLQBJ+7rPuUFfd4IhcHGSXnW/rW7DjZi5ErMkZQ/XgNe
+	 zYsMJ3YEIIK//KV4yY4gZmWX4FkIIwE9QAnrM5Ny8j6DahtK1I4TRjnDZKYUDfIBYHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvyqP0sd;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 136E7606A31F;
-	Sun,  6 Dec 2026 16:51:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 136E7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B37606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B37606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Iq+6BJ3U
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 43E7420179C;
-	Sun, 06 Dec 2026 17:51:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796575878;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Of6mmr7ENcQIasb0+vFpjg5tTNET3LoRqhlILrzC3Ww=;
-	b=Iq+6BJ3UdMO4DFUsZAh0z2mxOpg+rSV2YRQbC2QnSQLxzWFFz2PbuHdCiMZnTr1G7YveL7
-	NNCrXvUvZ5hAC/s4AbPzuQcEOIVv5G13NO3U9XVd9AGFkkIZkVxPQ0w62BKGqtqgy7ggtc
-	jrRlHiN42Nvz6ZH1AgRW3PSDfkiJTe/ePqDBduf8BN/fHXFGLjp2BOE8vGeJva3vMkFRJB
-	H7oMX8jkeDRYcHV/WrFz6WnamCSdRSGlaKCM2xKm3KSPBRYJE38R9LUYaXt7YLyfG3L/p7
-	/cwuVZAvrJO85ebGrKTlL4mwY/Z9j8e62659zFZ+F06H7BDt37H+1Fa85aHKVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796575878;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Of6mmr7ENcQIasb0+vFpjg5tTNET3LoRqhlILrzC3Ww=;
-	b=SWQnRrtuJ1Y+pFJpA6Di4nSNb10nr7djG5GGwUxQSEwQGGgqTlOHjZW/vHTYDQ7OeVOWje
-	YHpZNAllEk7ZaMIe4Q4f9wHHycVl9UA7k6zmnaLp+LYORdRP0v5gid5Q0WtSS/HHZ0YZOO
-	iMVxUxfngIPmYBmni8CqFXrbZWVgyblaDQ6e8XtMiBx5WZMTen1Me3azOjB6Lf8UPMPAxr
-	6YPZWIFyQM8diSYzvTwrRzpc6PZWYxeo357B2XVinAt38qWGhexPKpXgZLEkgSAsw3JuqL
-	HeWMNUhR8GHbvjyXr6hJua9MocpENC0ooV4taTQhwzvzHUkOCViSLIVY/1EOXw==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796575878; a=rsa-sha256;
-	cv=none;
-	b=I9j+QEDWu9dwXD7ZCA0Uimnt8P9Fd4IbT+jE9OO3MXTYrRq4JFjA5A7AfMfqn5tt41O4Nt
-	qhwHKCqN9w6Fr++1j0Xmwp3qUr6Z7bfDbBWLf+E66lapAyH11q3Z3nzBGUZ5T0fyfTY6BQ
-	eYNh+SSNspDSF4xKhJm9gCv9IdHnrm/bTsnn3hRds6AvYc52GU3u3Q2SZM6nX3pUoxUOZ9
-	qu6aJD0VCEzCv32sxSyGjCzLqisxq1toqmmRHCloPQcnwqisHlYIYEGMPaGXi+mZLYfaSh
-	gc0kn24gnOzTOCPLroA6rKBjS6oAJQ8jrb9Kf7N9a7+mGQ6BjvoPqDsvTKz7Yg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 16F7A1BF919; Sun, 06 Dec 2026 17:51:18 +0100 (CET)
-Date: Sun, 6 Dec 2026 17:51:18 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Kory Maincent <kory.maincent@bootlin.com>
-Cc: netdev-bot+sashiko@kernel.org, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, roman@damex.org, maxime.chevallier@bootlin.com,
-	thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH net-next 1/8] dt-bindings: pse-pd: ti,tps23881: Add VDD
- and VPWR regulator supply
-Message-ID: <axWShgj4dFtRrIV9@pengutronix.de>
-References: <20261202-feat_tps23861-v1-1-7d8320369817@bootlin.com>
- <179630770202.3146.9149495969686010628@kernel.org>
- <65035acd-20a4-46af-bc6d-6cef5b10b5af@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvyqP0sd
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1201000a91.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:52:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796575921; x=1797180721; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0RVkMkGRUW8+/N/ADWzyzk7+EfK1voGtMUlPZ1WRpWQ=;
+        b=XvyqP0sdU3QP8064SJJyV5aVtN8GsW6h1HuOVmUI2xUjvUEWDdmQb/r04/8vxxDaTR
+         r01WHBpuu/EBGVBCZL/xLKalGphjh4cos2QBb3gUdJGQ9cWmcM+rRhHMG1fSVPKlTd17
+         crZHSGxoZNg8ONtevUU1zmb9ErYbRqvfy3fiAQM801y5lYNu5nDoHNoiIdDUlzQdG8dQ
+         gL1meCJZnry34LU7scrrlWIhnzUxA7S7h087l7TeoGiRJuiHiA4UKdP+7GSv1SxCT/F8
+         lOQni4ALv1qNbiZI5DTkE4GhVk8dxIC6EtabsFOyDMY05/mrvgQHIlv+1OhQFp1menu9
+         lZ+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796575921; x=1797180721;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0RVkMkGRUW8+/N/ADWzyzk7+EfK1voGtMUlPZ1WRpWQ=;
+        b=qrGg+crmYVQ0wwPsYgVbds4dxZASuWadoPMLV0fu1w5A2YZJI90x7krf0Kt9ZJGmby
+         OjKuHWMdGNWyjcxqu4RQK/8jRZRyk3VtwTo7F0fwc5Mqgh4mrenMM6eo1em7xN+7jbxD
+         sshl6gbLniNAeaeFIFJjw4yMeEqAP1pqW2AgNEkKJf8xWKXlNv2tijqD5amVKuGl8EM5
+         jmx8JRLwfiyPMssdn7ZFQpBP6TCdOa//HNXnNe/REbGcFwu98G8zGwetSviOyyQD8xQA
+         TQBwAzbXUHG2Td1J4b5AVsu4irryXLakB3JpbGLh7vnxVPGc1pnlyK3J37Xk4YU26FgW
+         Kkkg==
+X-Forwarded-Encrypted: i=1; AL+hErFHV6q3QQRdQIe4edrgLU6Q7jLxpxyVhQ5KxiLa2LhCbjpCzKs0szV4vPD1KuQBZvKUprL3VRbd+/fmcuA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAyZGRqA5U4vS/jit5pawVvA26zMcxzw1VKdfS7jSxHzJ/7gk6
+	JGjxE8IUeLcXxwsvju79ETeTZaLmasEoeDN5PE9rLuzV2KBxhxz8bYNY
+X-Gm-Gg: AZFdTZd5Whofm3JkHlzjxGfaXomz17EEC+6078nV67xEEcfwob7O1f8XT4CQjP9t3EO
+	A/ciUGFZVIOw+DH2eeabvEpcy5XIKdcUFW+H/xFQgitmpx1lazh8I1I0C5Zxdb5J72XoiU+UZqu
+	ypcvC3xjjoT4SpBx2rx3fp/c5lMFuvYXtWDG+egvq7xUJ6s6dU34+0FCS5mOLJoqYoUQjW3iMpF
+	8bLU6GrXmvagnPjraTlYJqAwt2RJcYDF7jHdFXiDhuaXbwXyKC0bt4n2Z+PNItSWLrnYvueKf04
+	OqtNeuN6Tz/BBFEG8En4TmYXLK1s5KErn5TAamTFQC+7qiWty2Odk56t3KWy336rvnLmzKl8xaV
+	gn/a/3VoC/Q4JQES/Zqn0bUwyb02VfXigSCTw/HySPw5tK6sronqN4UpB6vqgDyjNjfjy20kCHI
+	f1NWx5w5yOkF++NJlwA7l0DcPJZ4MogjwWmM4j3ylY/bTv7RwQbBqKjCs1L8/L8+n4F+AFlTysD
+	KFvBFUFiEa6heG/DvmE7ADZTzrb1HXR0dk0fRPqbXrRZltqAY/hFDNqZwNknk+uaXuyaGFR1VO0
+	b3KONkF94NZtqrDgXhxH49Wr//k/qJI=
+X-Received: by 2002:a17:90b:4c81:b0:3aa:f2c4:12e9 with SMTP id 98e67ed59e1d1-3b5e0567a58mr7345168a91.3.1796575921078;
+        Sun, 06 Dec 2026 08:52:01 -0800 (PST)
+Received: from skinsburskii ([76.135.114.51])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm18510210a91.0.2026.12.06.08.52.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 08:52:00 -0800 (PST)
+Date: Sun, 6 Dec 2026 08:51:57 -0800
+From: Stanislav Kinsburskii <skinsburskii@gmail.com>
+To: Bernd Schubert <bernd@bsbernd.com>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+	Robert Byrnes <byrnes@wildpumpkin.net>, fuse-devel@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] fuse: add negotiated per-inode open and release
+ suppression
+Message-ID: <axWSrW-Xst-5tm9E@skinsburskii>
+References: <20261008-fuse-per-inode-no-open-v3-0-99cfd3dbc06b@gmail.com>
+ <20261008-fuse-per-inode-no-open-v3-1-99cfd3dbc06b@gmail.com>
+ <5d69dce1-ba9b-4eca-8949-94f4a29cea57@bsbernd.com>
+ <asl4BJhIO6aIZnIm@skinsburskii>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,59 +104,401 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <65035acd-20a4-46af-bc6d-6cef5b10b5af@bootlin.com>
+In-Reply-To: <asl4BJhIO6aIZnIm@skinsburskii>
 
-On Thu, Dec 03, 2026 at 03:55:50PM +0100, Kory Maincent wrote:
->
->
-> On 12/3/26 15:21, netdev-bot+sashiko@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue(s) to consider.
-> >
-> > Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> >
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchwork
-> > know by including "pw-bot: cr" as a separate line at the end of your reply
-> > (one such reply per series is enough).
-> >
-> > - [Medium] The binding adds a controller-level `vpwr-supply`
-> >    (ti,tps23881.yaml lines 36-37).
-> >
-> > --
-> >
-> > dt-bindings: pse-pd: ti,tps23881: Add VDD and VPWR regulator supply
-> >
-> > This adds vdd-supply and vpwr-supply properties to the TPS23881 binding.
-> > They describe the 3.3V VDD supply and the 54V VPWR supply of the chip.
-> >
-> > > diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-> > > index 0b3803f647b7b..6e1438e5eb32a 100644
-> > > --- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-> > > +++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-> > > @@ -30,6 +30,12 @@ properties:
-> > >     reset-gpios:
-> > >       maxItems: 1
-> > > +  vdd-supply:
-> > > +    description: Regulator that provides 3.3V VDD power supply.
+On Fri, Oct 09, 2026 at 04:25:59PM -0700, Stanislav Kinsburskii wrote:
+> On Fri, Oct 09, 2026 at 08:34:30PM +0200, Bernd Schubert wrote:
+> > 
+> > 
+> > On 10/8/26 21:20, Stanislav Kinsburskii wrote:
+> > > Filesystems serving cached content may not need per-open state for most
+> > > inodes, while still relying on OPEN for control files. The connection-wide
+> > > no-open behavior selected by ENOSYS cannot express this distinction.
+> > > 
+> > > Add FUSE_PER_INODE_NO_OPEN to INIT negotiation and FUSE_ATTR_NO_OPEN to
+> > > inode attributes. For marked inodes, use the existing zero-handle defaults
+> > > and normally omit OPEN/OPENDIR and the corresponding RELEASE/RELEASEDIR.
+> > > Remember whether each handle was opened locally, so later attribute updates
+> > > do not determine the release behavior of existing handles.
+> > > 
+> > > Retain RELEASE after a successful remote flock operation, even when OPEN
+> > > was skipped, so FUSE_RELEASE_FLOCK_UNLOCK can clean up server-side locks.
+> > > Servers negotiating remote flock must accept this RELEASE with a zero file
+> > > handle and no preceding OPEN, including after an explicit unlock.
+> > 
+> > fuse_file_put() would get a lot easier if FUSE_PER_INODE_NO_OPEN is ignored 
+> > when FUSE_PER_INODE_NO_OPEN gets ignore if FUSE_FLOCK_LOCKS is set. 
+> > I personally don't like the idea of release without an open.
+> > 
+> > Do you really need flock and this per-inode no-open feature?
+> > 
+> 
+> I'm fine with making remote flock and per-inode open suppression mutually
+> exclusive for a given handle. However, FUSE_FLOCK_LOCKS is negotiated per
+> connection, while FUSE_ATTR_NO_OPEN applies per inode. Disabling the new
+> capability at INIT would also prevent suppressing opens on cached content
+> files when remote flock is needed only for unmarked control files.
+> 
+> Would keeping both capabilities, but rejecting remote flock on handles
+> opened locally through FUSE_ATTR_NO_OPEN, be acceptable?
+> That would avoid RELEASE without OPEN while preserving remote flock for
+> other files.
+> 
+
+A gentle ping on the proposal above.
+
+Would rejecting remote flock on handles whose OPEN was suppressed, while
+preserving it for server-opened handles on the same connection, address
+your concern about RELEASE without OPEN?
+
+I'd appreciate your feedback before preparing the next revision.
+
+Thanks, Stanislav
+
+> > > 
+> > > Keep the release argument allocation for regular files, which pins the
+> > > inode while asynchronous I/O completes. Honor the hint for internal opens
+> > > used by file-attribute ioctls as well. The capability check excludes CUSE
+> > > before accessing its non-FUSE inode as a fuse_inode.
+> > > 
+> > > The per-inode hint does not suppress OPEN for atomic O_TRUNC, since the
+> > > server must perform the truncation. CREATE retains its existing handle
+> > > lifecycle. Connection-wide no-open/no-opendir behavior selected by ENOSYS
+> > > continues to take precedence.
+> > > 
+> > > Update the cached hint from LOOKUP, GETATTR, SETATTR and READDIRPLUS
+> > > attributes. Preserve it across STATX replies, which do not carry
+> > > fuse_attr.flags.
+> > > 
+> > > Document negotiation, cache and handle semantics, and the server's
+> > > responsibilities. No additional access-time or open-reference accounting
+> > > is introduced.
+> > > 
+> > > Signed-off-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
+> > > ---
+> > >  Documentation/filesystems/fuse/fuse-no-open.rst | 49 +++++++++++++++++++++++++
+> > >  Documentation/filesystems/fuse/index.rst        |  1 +
+> > >  fs/fuse/file.c                                  | 26 ++++++++++---
+> > >  fs/fuse/fuse_i.h                                | 17 ++++++++-
+> > >  fs/fuse/inode.c                                 |  9 +++++
+> > >  fs/fuse/ioctl.c                                 |  3 +-
+> > >  include/uapi/linux/fuse.h                       | 13 ++++++-
+> > >  7 files changed, 110 insertions(+), 8 deletions(-)
+> > > 
+> > > diff --git a/Documentation/filesystems/fuse/fuse-no-open.rst b/Documentation/filesystems/fuse/fuse-no-open.rst
+> > > new file mode 100644
+> > > index 000000000000..2e0cf43f9ef7
+> > > --- /dev/null
+> > > +++ b/Documentation/filesystems/fuse/fuse-no-open.rst
+> > > @@ -0,0 +1,49 @@
+> > > +.. SPDX-License-Identifier: GPL-2.0
 > > > +
-> > > +  vpwr-supply:
-> > > +    description: Regulator that provides 54V VPWR power supply.
-> >
-> > [Severity: Medium]
-> > Will this controller-level vpwr-supply get mixed up with the per-PI
-> > vpwr-supply? pse-controller.yaml already defines a property with the same
-> > name under pse-pis/pse-pi@N, and those PI nodes are children of this same
-> > TPS23881 node.
->
-> The VPWR for the PIs and the chip are the same, so IMHO I should keep it
-> like that. I will add some note explaining it in the description.
-
-Agreed
-
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
-
+> > > +Per-inode open suppression
+> > > +==========================
+> > > +
+> > > +A filesystem can avoid OPEN and RELEASE requests for individual inodes by
+> > > +negotiating FUSE_PER_INODE_NO_OPEN in INIT and setting FUSE_ATTR_NO_OPEN in
+> > > +``fuse_attr.flags``.  For directories, the flag suppresses OPENDIR and
+> > > +RELEASEDIR instead.  This allows, for example, cached content files to avoid
+> > > +open round trips while control files on the same connection retain their
+> > > +open handlers.  Without the negotiated capability the attribute is ignored.
+> > > +
+> > > +The kernel updates the hint when it accepts attributes in replies such as
+> > > +LOOKUP, GETATTR, SETATTR and READDIRPLUS.  STATX replies do not carry
+> > > +``fuse_attr.flags`` and leave the hint unchanged.  The hint is cached inode
+> > > +state; it is not independently revalidated on every open.  A server changing
+> > > +the hint must arrange for fresh attributes to reach the kernel and tolerate
+> > > +concurrent opens using the previous value.
+> > > +
+> > > +For an open served locally, the file handle is zero, FOPEN_KEEP_CACHE is
+> > > +set, and directories also have FOPEN_CACHE_DIR set.  Subsequent requests
+> > > +identify the object by the node ID and may carry a zero file handle.  The
+> > > +server must support these requests without per-open state.  Whether OPEN was
+> > > +sent is recorded for each handle and is not changed by later attribute
+> > > +updates.  An existing server-opened handle still receives its matching
+> > > +RELEASE if the inode hint subsequently becomes set.
+> > > +
+> > > +Remote flock locking is an exception to RELEASE suppression.  When
+> > > +FUSE_FLOCK_LOCKS is negotiated and a handle has successfully performed a
+> > > +server-side flock operation, its final close sends RELEASE with
+> > > +FUSE_RELEASE_FLOCK_UNLOCK and the lock owner, even if OPEN was suppressed.
+> > > +The server must accept this RELEASE with a zero file handle and no preceding
+> > > +OPEN, and use the node ID and lock owner to remove any remaining flock locks.
+> > > +This also applies after an explicit unlock, since the kernel records whether
+> > > +a flock operation succeeded rather than tracking the server's current locks.
+> > > +
+> > > +When FUSE_ATOMIC_O_TRUNC is negotiated, an open with O_TRUNC still sends
+> > > +OPEN and receives a matching RELEASE, so the server can perform truncation.
+> > > +CREATE also retains its usual open and release semantics.  Connection-wide
+> > > +no-open behavior selected by an ENOSYS response continues to take precedence.
+> > > +
+> > > +The hint does not make an inode immutable, grant permissions, or suppress
+> > > +other operations such as FLUSH, FSYNC, locking or data I/O.  Servers supporting
+> > > +remote flock must implement the RELEASE cleanup described above.  A server must
+> > > +only set it when its access policy and file semantics permit the default
+> > > +open behavior described above.  Servers needing per-open authorization,
+> > > +nonzero handles, direct I/O, passthrough or other OPEN reply flags must keep
+> > > +handling OPEN for those inodes.  No additional access-time or open-reference
+> > > +accounting is performed by this feature.
+> > > diff --git a/Documentation/filesystems/fuse/index.rst b/Documentation/filesystems/fuse/index.rst
+> > > index 3dada6c4057a..6dd9192f74fe 100644
+> > > --- a/Documentation/filesystems/fuse/index.rst
+> > > +++ b/Documentation/filesystems/fuse/index.rst
+> > > @@ -12,4 +12,5 @@ FUSE (Filesystem in Userspace) Technical Documentation
+> > >     fuse-io
+> > >     fuse-io-uring
+> > >     fuse-passthrough
+> > > +   fuse-no-open
+> > >     uapi/fuse-uapi-io-uring
+> > > diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+> > > index 3d209e2b71ba..31c22ff5c8c1 100644
+> > > --- a/fs/fuse/file.c
+> > > +++ b/fs/fuse/file.c
+> > > @@ -108,8 +108,9 @@ static void fuse_file_put(struct fuse_file *ff, bool sync)
+> > >  			fuse_file_io_release(ff, ra->inode);
+> > >  
+> > >  		if (!args) {
+> > > -			/* Do nothing when server does not implement 'opendir' */
+> > > -		} else if (args->opcode == FUSE_RELEASE && ff->fm->fc->no_open) {
+> > > +			/* No release needed when OPENDIR was skipped. */
+> > > +		} else if (args->opcode == FUSE_RELEASE &&
+> > > +			   (ff->fm->fc->no_open || (ff->no_open && !ff->flock))) {
+> > >  			fuse_release_end(args, 0);
+> > 
+> > I think this could be become
+> > 
+> > if (!args) {
+> >         /* No release needed when OPENDIR was skipped. */
+> > } else if (ff->no_open) {
+> >         fuse_release_end(args, 0);
+> > } else if (sync) {
+> > 
+> > just in fuse_file_open() you could set ff->no_open for the -ENOSYS condition and
+> > if FUSE_PER_INODE_NO_OPEN gets ignored when FUSE_RELEASE_FLOCK_UNLOCK is set.
+> > 
+> > 
+> > What do you think?
+> > 
+> 
+> I agree.
+> 
+> Thanks,
+> Stanislav
+> 
+> > 
+> > Thanks,
+> > Bernd
+> > 
+> > 
+> > >  		} else if (sync) {
+> > >  			fuse_simple_request(ff->fm, args);
+> > > @@ -130,13 +131,26 @@ static void fuse_file_put(struct fuse_file *ff, bool sync)
+> > >  	}
+> > >  }
+> > >  
+> > > +static bool fuse_open_needed(struct fuse_conn *fc, unsigned int open_flags,
+> > > +			     bool isdir, bool no_open)
+> > > +{
+> > > +	if (isdir ? fc->no_opendir : fc->no_open)
+> > > +		return false;
+> > > +
+> > > +	/* Atomic truncation must still be performed by the server's OPEN. */
+> > > +	if ((open_flags & O_TRUNC) && fc->atomic_o_trunc)
+> > > +		return true;
+> > > +
+> > > +	return !no_open;
+> > > +}
+> > > +
+> > >  struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
+> > > -				 unsigned int open_flags, bool isdir)
+> > > +				 unsigned int open_flags, bool isdir, bool no_open)
+> > >  {
+> > >  	struct fuse_conn *fc = fm->fc;
+> > >  	struct fuse_file *ff;
+> > >  	int opcode = isdir ? FUSE_OPENDIR : FUSE_OPEN;
+> > > -	bool open = isdir ? !fc->no_opendir : !fc->no_open;
+> > > +	bool open = fuse_open_needed(fc, open_flags, isdir, no_open);
+> > >  	bool release = !isdir || open;
+> > >  
+> > >  	/*
+> > > @@ -152,6 +166,7 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
+> > >  		return ERR_PTR(-ENOMEM);
+> > >  
+> > >  	ff->fh = 0;
+> > > +	ff->no_open = !open;
+> > >  	/* Default for no-open */
+> > >  	ff->open_flags = FOPEN_KEEP_CACHE | (isdir ? FOPEN_CACHE_DIR : 0);
+> > >  	if (open) {
+> > > @@ -189,7 +204,8 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
+> > >  int fuse_do_open(struct fuse_mount *fm, u64 nodeid, struct file *file,
+> > >  		 bool isdir)
+> > >  {
+> > > -	struct fuse_file *ff = fuse_file_open(fm, nodeid, file->f_flags, isdir);
+> > > +	struct fuse_file *ff = fuse_file_open(fm, nodeid, file->f_flags, isdir,
+> > > +					    fuse_inode_no_open(fm->fc, file_inode(file)));
+> > >  
+> > >  	if (!IS_ERR(ff))
+> > >  		file->private_data = ff;
+> > > diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+> > > index 87e2bd9d4bb1..76157a84db22 100644
+> > > --- a/fs/fuse/fuse_i.h
+> > > +++ b/fs/fuse/fuse_i.h
+> > > @@ -257,6 +257,8 @@ enum {
+> > >  	 * or the fuse server has an exclusive "lease" on distributed fs
+> > >  	 */
+> > >  	FUSE_I_EXCLUSIVE,
+> > > +	/* Server does not need OPEN/OPENDIR for this inode */
+> > > +	FUSE_I_NO_OPEN,
+> > >  };
+> > >  
+> > >  struct fuse_conn;
+> > > @@ -322,6 +324,9 @@ struct fuse_file {
+> > >  
+> > >  	/** @flock: Has flock been performed on this file? */
+> > >  	bool flock:1;
+> > > +
+> > > +	/** @no_open: Open was served locally without an OPEN/OPENDIR request */
+> > > +	bool no_open:1;
+> > >  };
+> > >  
+> > >  struct fuse_release_args {
+> > > @@ -556,6 +561,9 @@ struct fuse_conn {
+> > >  	/** @no_opendir: Is opendir/releasedir not implemented by fs? */
+> > >  	unsigned no_opendir:1;
+> > >  
+> > > +	/** @per_inode_no_open: Honor FUSE_ATTR_NO_OPEN */
+> > > +	unsigned per_inode_no_open:1;
+> > > +
+> > >  	/** @no_fsync: Is fsync not implemented by fs? */
+> > >  	unsigned no_fsync:1;
+> > >  
+> > > @@ -833,6 +841,13 @@ static inline struct fuse_inode *get_fuse_inode(const struct inode *inode)
+> > >  	return container_of(inode, struct fuse_inode, inode);
+> > >  }
+> > >  
+> > > +static inline bool fuse_inode_no_open(struct fuse_conn *fc, struct inode *inode)
+> > > +{
+> > > +	/* CUSE uses a non-FUSE inode and cannot negotiate this capability. */
+> > > +	return fc->per_inode_no_open &&
+> > > +		test_bit(FUSE_I_NO_OPEN, &get_fuse_inode(inode)->state);
+> > > +}
+> > > +
+> > >  static inline u64 get_node_id(struct inode *inode)
+> > >  {
+> > >  	return get_fuse_inode(inode)->nodeid;
+> > > @@ -1261,7 +1276,7 @@ void fuse_file_io_release(struct fuse_file *ff, struct inode *inode);
+> > >  
+> > >  /* file.c */
+> > >  struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
+> > > -				 unsigned int open_flags, bool isdir);
+> > > +				 unsigned int open_flags, bool isdir, bool no_open);
+> > >  void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+> > >  		       unsigned int open_flags, fl_owner_t id, bool isdir);
+> > >  
+> > > diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+> > > index cbb10e19e7e8..63924d95caa3 100644
+> > > --- a/fs/fuse/inode.c
+> > > +++ b/fs/fuse/inode.c
+> > > @@ -299,6 +299,11 @@ void fuse_change_attributes_common(struct inode *inode, struct fuse_attr *attr,
+> > >  	 * anyway. Its less efficient but should be safe.
+> > >  	 */
+> > >  	inode->i_flags &= ~S_NOSEC;
+> > > +
+> > > +	/* STATX replies do not carry fuse_attr.flags. */
+> > > +	if (fc->per_inode_no_open && !sx)
+> > > +		assign_bit(FUSE_I_NO_OPEN, &fi->state,
+> > > +			   attr->flags & FUSE_ATTR_NO_OPEN);
+> > >  }
+> > >  
+> > >  u32 fuse_get_cache_mask(struct inode *inode)
+> > > @@ -1432,6 +1437,8 @@ static void process_init_reply(struct fuse_args *args, int error)
+> > >  
+> > >  			if (fuse_syncfs_enable(fc, flags))
+> > >  				fc->sync_fs = 1;
+> > > +			if (flags & FUSE_PER_INODE_NO_OPEN)
+> > > +				fc->per_inode_no_open = 1;
+> > >  		} else {
+> > >  			ra_pages = fc->max_read / PAGE_SIZE;
+> > >  			fc->no_lock = 1;
+> > > @@ -1510,6 +1517,8 @@ static struct fuse_init_args *fuse_new_init(struct fuse_mount *fm)
+> > >  	if (fuse_uring_enabled())
+> > >  		flags |= FUSE_OVER_IO_URING | FUSE_HAS_IO_URING_BUFPOOL;
+> > >  
+> > > +	flags |= FUSE_PER_INODE_NO_OPEN;
+> > > +
+> > >  	ia->in.flags = flags;
+> > >  	ia->in.flags2 = flags >> 32;
+> > >  
+> > > diff --git a/fs/fuse/ioctl.c b/fs/fuse/ioctl.c
+> > > index ce1807704da6..7fc11bb3eee9 100644
+> > > --- a/fs/fuse/ioctl.c
+> > > +++ b/fs/fuse/ioctl.c
+> > > @@ -492,7 +492,8 @@ static struct fuse_file *fuse_priv_ioctl_prepare(struct inode *inode)
+> > >  	if (!S_ISREG(inode->i_mode) && !isdir)
+> > >  		return ERR_PTR(-ENOTTY);
+> > >  
+> > > -	return fuse_file_open(fm, get_node_id(inode), O_RDONLY, isdir);
+> > > +	return fuse_file_open(fm, get_node_id(inode), O_RDONLY, isdir,
+> > > +			      fuse_inode_no_open(fm->fc, inode));
+> > >  }
+> > >  
+> > >  static void fuse_priv_ioctl_cleanup(struct inode *inode, struct fuse_file *ff)
+> > > diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
+> > > index 10a7f31c4bdf..1b5699407e11 100644
+> > > --- a/include/uapi/linux/fuse.h
+> > > +++ b/include/uapi/linux/fuse.h
+> > > @@ -251,6 +251,9 @@
+> > >   *
+> > >   *  7.47
+> > >   *  - add FUSE_HAS_SYNCFS opt-in flag for privileged userspace servers
+> > > + *
+> > > + *  7.48
+> > > + *  - add FUSE_PER_INODE_NO_OPEN and FUSE_ATTR_NO_OPEN
+> > >   */
+> > >  
+> > >  #ifndef _LINUX_FUSE_H
+> > > @@ -286,7 +289,7 @@
+> > >  #define FUSE_KERNEL_VERSION 7
+> > >  
+> > >  /** Minor version number of this interface */
+> > > -#define FUSE_KERNEL_MINOR_VERSION 47
+> > > +#define FUSE_KERNEL_MINOR_VERSION 48
+> > >  
+> > >  /** The node ID of the root inode */
+> > >  #define FUSE_ROOT_ID 1
+> > > @@ -473,6 +476,7 @@ struct fuse_file_lock {
+> > >   *		with CAP_SYS_ADMIN in the initial user namespace (the same
+> > >   *		privilege that mounting virtiofs or fuseblk requires).
+> > >   *		Insufficiently privileged servers ignore it.
+> > > + * FUSE_PER_INODE_NO_OPEN: honor FUSE_ATTR_NO_OPEN in inode attributes
+> > >   */
+> > >  #define FUSE_ASYNC_READ		(1 << 0)
+> > >  #define FUSE_POSIX_LOCKS	(1 << 1)
+> > > @@ -522,6 +526,7 @@ struct fuse_file_lock {
+> > >  #define FUSE_REQUEST_TIMEOUT	(1ULL << 42)
+> > >  #define FUSE_HAS_IO_URING_BUFPOOL (1ULL << 43)
+> > >  #define FUSE_HAS_SYNCFS		(1ULL << 44)
+> > > +#define FUSE_PER_INODE_NO_OPEN	(1ULL << 45)
+> > >  
+> > >  /**
+> > >   * CUSE INIT request/reply flags
+> > > @@ -605,9 +610,15 @@ struct fuse_file_lock {
+> > >   *
+> > >   * FUSE_ATTR_SUBMOUNT: Object is a submount root
+> > >   * FUSE_ATTR_DAX: Enable DAX for this file in per inode DAX mode
+> > > + * FUSE_ATTR_NO_OPEN: Skip OPEN/OPENDIR and matching RELEASE/RELEASEDIR;
+> > > + *                   requires FUSE_PER_INODE_NO_OPEN. Atomic O_TRUNC opens
+> > > + *                   still go to the server. RELEASE is also sent after a
+> > > + *                   successful remote flock operation to clean up locks,
+> > > + *                   even when OPEN was skipped and the file handle is zero.
+> > >   */
+> > >  #define FUSE_ATTR_SUBMOUNT      (1 << 0)
+> > >  #define FUSE_ATTR_DAX		(1 << 1)
+> > > +#define FUSE_ATTR_NO_OPEN	(1 << 2)
+> > >  
+> > >  /**
+> > >   * Open flags
+> > > 
+> > 
