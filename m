@@ -1,78 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796592763;
-	b=nJo5CpcTEB1p0HpTqa8KUkay358RkGWGFF3NDk/feGaen4rGU/wcZH0+pfpi0FBBtfSR
-	 bx6c+Jc+mYmyYWj/NixneOySHssPFVbe28cGrGt6gvXSu+dqb8uLVgz/H+czD2NoKA3Hx
-	 0yPySJEI7iOMxRTYfY9lYRG1K7iAEUJgNSYPbslDIIxvl54ODb8t0Hk229K3GlIWrrAzB
-	 uEFlY9yb2bj/Zw/NnSpMH9oxfWEPLoOSgOpH/sSdg7tV4/A0UC+f3lGJ6ToHKI90NkcA8
-	 W3ZJ/EAPMure4cjj/f9rABAl4ptOFhLL7AYEpltjrlLxQNwlIbOitHirSQ3oqcByfUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592763;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q2LcB36JqnNq6LDnH7a4LKOgMFq6+Q1yW+ffJce5yIk=;
-	b=elZG0VgejKdYT3gn212KJf2Fz0Hv+0ajgHynWPHOUeWzaX59PIESoUtGilvgxOCyvw0A
-	 aow6c8eJZv0fzuRxtyUxrTSe99J0u6uBQ6xPLvlG2AevtElBf0alyFDPbUNSKI+dF1j/S
-	 eE++Wd35oBWlHy3GjEWDeItk/cKEgabbdiunhQ19eLse6pdYrXmkcaaS+CxXwwjXpMD57
-	 iYDElmsfZrVNf382NHdu/Bn/G6vKS5d4WKReE9VlwW+G75H8BTeBR1zviTR/LlmBvSK+b
-	 SoxbyQzXwClkqltfJLL7DKM5EZVtg23KAUkUoweQagtt/Ll+MTrwbyEiefXGJtqbkdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXPc6prB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84693606A334
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:32:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXPc6prB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796592763;
-	b=fk6w5EwpRGXSdT0Opp273LCv/Zvaju8HqvoMeX9p2Xnv5ytSkpnNx9sJ6n9JsRMa60Vg
-	 cVJY52RMGpA5nik//lxXGFwPYWa6thqmjRffRH3kjHvb+yvrPjkS/vQAbW6PgbMSvMZEL
-	 YIbBPC5IBaczackNJzayRZSdxQLnraPYMin7ZBlsObIbct99XHhpdpQhQ0Ax//f4Gi4Cq
-	 92mk7mNCIwRJ+7Lr6qDW16Uu+gYVIpSqXOD2EBmj/yEPbO1J5O8iosCRaf8qUpSTi0qHD
-	 qFlee8jQPw/sRKLlMq3ndkLiaTLIqTED27v33SoZq0Fdfh3Ahc1vxwLSavXZA4GFkaA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796592763;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796592756;
+	b=Rk/GGVDXVM5aGbLQUoXJNgSR64Zv41kfxOBwyHfEu6zOWngXkFgJuLTrVWIRk/7s7xt4
+	 ZnWKscthT9woxOdWyKZ1vEhx67ZXv9vnlmWUVGvtjmKnqup0rLWc77KLGYAAUumbilGQL
+	 PxNFXFwpTZz7vpBCxhMehBKatQWzMMmQcfJWriHQZfc07v1pIJ20LzR9rmflgVkwWwuUZ
+	 ptESef3RzYjQCGTiOF0QQ4fb1lz+v3fcfKANyPq5GQftQJruI0UOP09mrfnXqjgXWIA73
+	 8GEbCeLszA/9tjozUgrmq+y5Zw8BIMjJvJaRNJBHIXyeTGZDPnqg9aBBAGf/PdT76qA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592756;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=q2LcB36JqnNq6LDnH7a4LKOgMFq6+Q1yW+ffJce5yIk=;
-	b=kjiFhlEzZ7/wkiHSEe5eOJDogW381k+saK7hmycw5mQsqQ4MXcIIQ7mhbQK74DNZNxei
-	 skcA9XHcqbdsYTEEtXl1V8KpQGzefHQ68v6gVHww35XssVed2ckACUI4kPo8Dsk8oXxTr
-	 YkmTgUYW5oxC0ZOh1tc//0oPEAWsaZ51v3tVqXiVU3x3YPDwLSlwFRRRz1oGDloOVsV6n
-	 2DkD8om6esC/NHgbd+LBOxp1ye58hF/yAtBAJ0MnTyE7naUCK27Z48m59XbVsSJNY65za
-	 g7jbnFgqwV6V9U2mc6YbS3aE6dHeRFBwIMhTxbCr2q763n+91FuFXh4o3ncOJvWZs2Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	bh=rmveTg/1bkhbtmwBxdC39RqGz0V+09ZRU/z12RUr4fI=;
+	b=0qQwgxc1ohHBFiKdA7O4vInY1+1xQyidWCkOfzUjV9aW2DObYOXbx6qGjtVCtoa2Ycsf
+	 oz8SWSYN70kZORjbYXMk3yq7e0jJshgyeQ7uGsjAIzZ8ByieUHM5dILv1sYwa/sLrYAWD
+	 XAsEMEXb98FIaDE4pzbXssoSmc6F0gKGPwEHJtqhyWOlwolcTDS80KIdRB0YbO5kvURSe
+	 bjnN+ET0FV43YyMb7+NZSKVYYr6GlLv3zp8hrDRFaWnT+ssLRj1sk18r2wdYCwCMou/3r
+	 CLCsr4mO9WTiUvv+t/Lq8R6FEEifJLlNYXEBRS3BZ0vWbdylWrsTXMgjuiLmsA+UVAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=GvkMSVJ9;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A86321F0092B;
-	Sun,  6 Dec 2026 21:32:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796592763;
-	bh=q2LcB36JqnNq6LDnH7a4LKOgMFq6+Q1yW+ffJce5yIk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=bXPc6prBu8/Ued47b/Yjp8Q7U8w4/h1UZyUNkj0rddIXB9TQI5X4nEtA57+mww+d5
-	 6pio5LTL9A4MrxQrTp7MHY35mxgB6gRxVrsT6SxNKzVmz8ygvcLAcQN69kKM6LoKxY
-	 +ylvDg+sH0i+zIWKRkaNA12rdnFqcpsYISOdd8q89Yhj7kT/ZfIZ4WlU2pVN1sxAGt
-	 JhCNMvyEFodRurqCs/OTQhsPs/ZSWPd1dHUDxqERYR49eni7eQRLzG5wFb9uPqwxLV
-	 CZijsvdusAiSqn1b0izjZ8Pq66y03JVNsGGPhSDXIeVh0Myu6QbYSWNK/7fbkFarhX
-	 +ucvxZtaajDxw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 36C2A5095F;
-	Sun,  6 Dec 2026 21:32:42 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Sun, 06 Dec 2026 21:32:41 +0000
-Subject: [PATCH] alarmtimer: Define wakeup_ctl only with CONFIG_RTC_CLASS
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C94F606A31F;
+	Sun,  6 Dec 2026 21:32:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C94F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=GvkMSVJ9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=rmveTg/1bkhbtmwBxdC39RqGz0V+09ZRU/z12RUr4fI=; b=GvkMSVJ9eWQyOY24lIpXkvSga5
+	SRHuGz18jkYTvJzt6K8Kd+8lFuIqfnwgoBfSfxTL53gKSAdlHNbXDyBtpCYRsFqSeffo8ks4RYHjM
+	Z8kPYm8nsAo9ATih2+OM06KraMMY6BNDelnXqtAgbP5fyAYlmiOca6V1yaMYZ8hcHy7CFO1vATVnA
+	EXeeOzoNVUvlKmnw8oQxHQjrOsYjVuznimFs43VynV9XVS0mGmYg3HdYtIWYQTTtu6wYHh2lgs5Jo
+	xQ4ze2HJCE0XzqdSzWhwkF1dAvGMf8YML+bqvne1WzoJCjsYlshrBBHwJ16vc6grHqcbTCjrFp1vJ
+	Q7UGVX/Msjfr4s0stLAXAEOJ+IcF57EfnlODob9/WXhoRX0Vt75+yz25pQXUlbi+vgAfQz/sbDbOb
+	Pzn0UtiEe0H0NGtvfy2jm3950o8oiMSmvnfcqf2EWbzGDdl5tDzJ2C0EFWqHMXUYJTfLeU4CAk+8J
+	fbYCL6Ept5S3q0DeO4Fmt6E7;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xaJqR-00000000q9e-20H4;
+	Sun, 06 Dec 2026 21:32:31 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 08/14] smb: client: add cifs_server_wait_for_exit_ms()
+Date: Sun,  6 Dec 2026 22:31:27 +0100
+Message-ID: <fbcbb6cbd7fe6038da37c5f1486c043581c78fb5.1796592506.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796592506.git.metze@samba.org>
+References: <cover.1796592506.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,79 +75,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-alarmtimer-unused-wakeup-ctl-v1-1-046e3a811a93@iav.lv>
-X-B4-Tracking: v=1; b=H4sIAHjUFWsC/x3MQQ6CMBAF0KuQWTsJbZCAVzEuSvuFiVDJlKIJ4
- e42Lt/mHZSggkS36iDFLknescBcKvKTiyNYQjHZ2rbG1i272emyyQLlHHNC4I97Ia/st5mbrvM
- Ivbn2dqBSrIqnfP/9/XGeP7XS0ShuAAAA
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: linux-kernel@vger.kernel.org, kernel test robot <lkp@intel.com>, 
- Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1609; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=Z92Zn1/Br2Ysf7hQaT1nK3Pp4BVv8m3FrGtRfQJP9YA=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmiVyob9MRDrhzsbs92PWg9SevlrCcszSyfL/YVp38zf
- hjSqX+no5SFQYyLQVZMkWXCIY1bGUuu/vX3MH8AM4eVCWQIAxenAEykagkjw3+2nO9F96Yl7Xn6
- hvfO/s3Kitue5sxJYtzm79X+mGVPqg4jw1bGb6zHFT6Hru7KnMG8Wrp/bs6J3bwv/+TLOW7wCFl
- 4gQkA
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Igor Velkov <iav@iav.lv>
+It sleeps for at most the given time, but stops early once the
+server is exiting, as cifs_put_tcp_session() and
+clean_demultiplex_info() wake up server->response_q after setting
+CifsExiting.
 
-Since commit c82831781ec2 ("alarmtimer: Replace the freezer delta with
-per type expiry times") all users of wakeup_ctl are under
-CONFIG_RTC_CLASS. A build with CONFIG_POSIX_TIMERS=y and
-CONFIG_RTC_CLASS=n warns:
+Use it to replace the msleep() calls in the demultiplex thread,
+which retries after a failed buffer allocation and waits after a
+negative RFC 1002 session response, so that they don't delay the exit
+of the server.
 
-  kernel/time/alarmtimer.c:66:26: warning: 'wakeup_ctl' defined but not used [-Wunused-variable]
+This is also a prerequisite for "smb: client: use
+cifs_server_wait_for_exit_ms() for the replay back-off", so it carries
+the Fixes tag of that patch as well.
 
-Define it only with CONFIG_RTC_CLASS.
-
-Fixes: c82831781ec2 ("alarmtimer: Replace the freezer delta with per type expiry times")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261206215200.6PPpY1Jg-lkp@intel.com/
-Signed-off-by: Igor Velkov <iav@iav.lv>
+Fixes: b8643e1b5253 ("[PATCH] cifs: Do not use large smb buffers in response path")
+Fixes: 665e18794804 ("cifs: Improve handling of NetBIOS packets")
+Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- kernel/time/alarmtimer.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ fs/smb/client/cifsproto.h |  2 ++
+ fs/smb/client/connect.c   |  6 +++---
+ fs/smb/client/misc.c      | 17 +++++++++++++++++
+ 3 files changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
-index 02cba70b36ec..281b24bc71e8 100644
---- a/kernel/time/alarmtimer.c
-+++ b/kernel/time/alarmtimer.c
-@@ -53,7 +53,7 @@ static struct alarm_base {
- 	ktime_t			freezer_expires;
- } alarm_bases[ALARM_NUMTYPE];
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index 402446435105..c9ae85422f10 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -450,6 +450,8 @@ void cifs_wake_ses_waiters(struct cifs_ses *ses);
+ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
+ 				   struct cifs_tcon *tcon, int aborts,
+ 				   bool nowait);
++bool cifs_server_wait_for_exit_ms(struct TCP_Server_Info *server,
++				  unsigned int msecs);
  
--#if defined(CONFIG_POSIX_TIMERS) || defined(CONFIG_RTC_CLASS)
-+#ifdef CONFIG_RTC_CLASS
- /**
-  * struct rtc_wakeup - State for waking the system from suspend on alarms
-  * @rtc:	RTC programmed on suspend, NULL if none
-@@ -67,9 +67,6 @@ struct rtc_wakeup {
- };
+ static inline void cifs_put_smb_ses(struct cifs_ses *ses)
+ {
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index ff26b1980bb7..c5fa675e6a11 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -690,7 +690,7 @@ allocate_buffers(struct TCP_Server_Info *server)
+ 		server->bigbuf = (char *)cifs_buf_get();
+ 		if (!server->bigbuf) {
+ 			cifs_server_dbg(VFS, "No memory for large SMB response\n");
+-			msleep(3000);
++			cifs_server_wait_for_exit_ms(server, 3000);
+ 			/* retry will check if exiting */
+ 			return false;
+ 		}
+@@ -703,7 +703,7 @@ allocate_buffers(struct TCP_Server_Info *server)
+ 		server->smallbuf = (char *)cifs_small_buf_get();
+ 		if (!server->smallbuf) {
+ 			cifs_server_dbg(VFS, "No memory for SMB response\n");
+-			msleep(1000);
++			cifs_server_wait_for_exit_ms(server, 1000);
+ 			/* retry will check if exiting */
+ 			return false;
+ 		}
+@@ -976,7 +976,7 @@ is_smb_response(struct TCP_Server_Info *server, unsigned char type)
+ 			 * mount context will fail at all.
+ 			 */
+ 			if (rc != 0)
+-				msleep(2000);
++				cifs_server_wait_for_exit_ms(server, 2000);
+ 		} else {
+ 			cifs_server_dbg(VFS, "RFC 1002 negative session response (unexpected)\n");
+ 			cifs_reconnect(server, true);
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index a0e7818d3c8d..197f39c23119 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -1078,6 +1078,23 @@ int cifs_inval_name_dfs_link_error(const unsigned int xid,
+ }
+ #endif
  
- static struct rtc_wakeup wakeup_ctl;
--#endif
--
--#ifdef CONFIG_RTC_CLASS
- 
- /**
-  * alarmtimer_has_rtcdev - Check whether an RTC can wake the system for alarms
-
----
-base-commit: cf991ba56293172546a929eac2ce2a40d80975b4
-change-id: 20261206-alarmtimer-unused-wakeup-ctl-488ced91592b
-
-Best regards,
++/*
++ * Sleep for at most @msecs, but stop early once the server is exiting,
++ * cifs_put_tcp_session() and clean_demultiplex_info() wake up
++ * server->response_q after setting CifsExiting.
++ *
++ * Returns true if the server is exiting.
++ */
++bool cifs_server_wait_for_exit_ms(struct TCP_Server_Info *server,
++				  unsigned int msecs)
++{
++	wait_event_timeout(server->response_q,
++			   READ_ONCE(server->tcpStatus) == CifsExiting,
++			   msecs_to_jiffies(msecs));
++
++	return READ_ONCE(server->tcpStatus) == CifsExiting;
++}
++
+ static bool reco_wait_done(struct TCP_Server_Info *server,
+ 			   struct cifs_tcon *tcon, int aborts)
+ {
 -- 
-Igor Velkov <iav@iav.lv>
-
+2.43.0
 
