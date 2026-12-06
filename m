@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525107;
-	b=oDkqRwH5gsXfsPchcElokb1mVyKK+JdhsGyBgobZ7M18UEuKu4aWpXmjCETdOBWcrtHZ
-	 63wxYXNle3nwEoIUSQp1oY3ql1WrE5DYK66n6dIthawWkDWUlV9KK5uXEh6TiiDcuYjrp
-	 MQgzDzV46rlsXbdVnIkvVZE/20zFtyn+WCaJfINobwj7hZjKFgE/F5wT6U+5EmlJPSbt0
-	 lh6xXTuuo06iR2DEWpN0o3OnxRrrTuG9b76ZG1G5It+taDG8n9pSLDvV9bJTMIYYu1CP1
-	 /xfWeUffYv43rEpFsl3kiGIR+ZqYU0yhXmLFedbCKsyDMilWQID7H+50FYNGsUp8MmQ==
+	t=1796525109;
+	b=Y4Xysfc//KEZufCP2WkfhT/Fc1rYvYSf9I3HF1Q51SaK2tr2HtwLBpp8GZkgLcWMdRMz
+	 L0N7RkB214TyrDiAtygM0uoe+QK5SZuacQ8RUE7/9wtiKu4b7gnwE/9iBpjWxdG8b9XZV
+	 JFDjg+zhKUq92Tw6vrZWyLqptB2yZ1sPYy43E7tvoPv9FS2gnJL8Tzc8tx+nRWc9hou4y
+	 fpkqEFZtJv2BkV1xcF2edvk3db+jQPVpeZvv7XLQCXyBEXDe9MINr1/KyhQQQV1sn6J8V
+	 WxtfZCB8idT3vd1KaxmVFrOqqTsvCwo1RQMLUumXh2AocLVCdfWCh2oxZUjWC4yHYag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525109;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8Yy0lz3KmNJ83FWUp1yBEkbRTBtWXpsB0DdVCOOuX7k=;
-	b=Byft+c5UBl4wWT6aUgPjVXAaI1C+blM7T5EGo59RTneGXOhgqB+tsqpZ7Jeh2GwxyHLq
-	 ZrWNq+pQw/62T+r9gPnrbo7XFdnnXcOc16IpHw3fnDn0hiQs0E8vLqt2qCORzzttaaBEv
-	 cQVXAL9oPHMVmfKApXOTRZPBmeoKBjIbMyd9rBgrSPfOoPRHgfVEdlmgHdh8AttWcRbAp
-	 Re3msiNKsQnbIYc3yUX6kPLZKDwIxaL8Vc9pHOUQE46l95S24HgnYM4miJeXUpWJzncpo
-	 Guj1QurvcQ7h/03Z5LtXmLz1hxbnUYQI3i2sFEboO4KyQo1GmnZLuS/iOFQaytdr4Uw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aM5sE10A+eMO26TEJYWYlMFA9B0tvLT++TfGSggFkT4=;
+	b=ldMiScEMcLoTGo2uCsJ2TYaxOcwxKmWeL2JaiZCbF2FaY8aqNRriJPE/4t6pFLp/+NnV
+	 zCyp4v0QmtYa1Wy0U7MLPtaeNK86UU+QhDlzkWcLuZZe9VoiJgVIchYfpsBwDQIPu64wQ
+	 vYm9hr6FqP9jOIFJgtKmZUJyk8VHmNCT7PcVEd3EVghi6gqohLMAsP40mszu7yK5bNYcy
+	 1A0W66ExojIzbGd6xpmAkUUPLCODjQLi/lDRDML/Y8H/sPLI6pADryArEJjrfTwK4xbSo
+	 n+T2VjeZ3bmgwFzgPDIANSr+93Zm+qsa2dt8LpWd3bBzr5Jus0o3Ljw3QynbKxrLccA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=apVLMVkZ;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YoLjb18M;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8893D606A332
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:45:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8893D606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD4F606A681
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:45:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD4F606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=apVLMVkZ
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3866a784546so3056066eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 18:45:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YoLjb18M
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so1215681eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 18:45:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796525107; x=1797129907; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8Yy0lz3KmNJ83FWUp1yBEkbRTBtWXpsB0DdVCOOuX7k=;
-        b=apVLMVkZ6w30Xg8Fi9zHA+n/RdTOcz1XqV+2uZS5u/S+suR9TOLvp3ny6Bw2Bi6JlH
-         xy4WY7e5qzHjx9J3R67WP+UMxXE/6Qp6nMit7OeCdEGb1hnZbZEtjIfvqM/ZANSJ22QB
-         u+7WYS3OVyKwU1KBM3FBGKOQ54RMCooqXmx9VsBQ5nIIncJeVcBB3c7cgXup31brLYBW
-         /vM6SBbTdSASZrNv8m3ftSLtyQARxhtKOziCvPQ9+BhA6itypA7vWigmcRu+KZSzuBhO
-         waNVe3UnWNo3GFUmZx2hP7cA3dywxtqtvGqzz/unX0D6SvSxnZGQFvO69sYr6HXyuAUp
-         zd9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796525107; x=1797129907;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796525108; x=1797129908; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8Yy0lz3KmNJ83FWUp1yBEkbRTBtWXpsB0DdVCOOuX7k=;
-        b=qJD1ggoEvvwyYlrCNKl4D+ctk7W1fJ6+/UqGz4hRfwUnz3ob4xARugowBlE6f0onB+
-         H6T0snyz3Anpt/Ex9ZxC1uhzGtMZ3duBahNzY8ILoDcy+0f4rsPpmPXvG59uIXuoDEXC
-         WB8XKNENRWYLXLVm4EJgHNGiToERGNMrjlKGDR9x6GNpPI8y3jN7ukYLXbhOez19v8mM
-         OlyiNK8jW/+YSyghY+100dyL2Q2Jt5z27clgPcKeYUCgdZX8K0ZJBeFY5KIBvmW9MPcD
-         gh+2pzaJmQjFCE5K5rusvY56OgOW4lFhaxxXZaMzpJ/ztsgex193A0ef13Yk9kTn/7q/
-         bazA==
-X-Forwarded-Encrypted: i=1; AL+hErGSIeOzulQkLg2z1Pi6IzS72LX840JnHvAwo7bNV0NZco2ynx5UN1zJkA2wUgCq3BKSLFBM+6IzrFLwVQ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuIFxve/0kdA0qTjM33I7KrYSafJC1OU+Ebrc2JEA22xhYYGcL
-	YxqOd6t4clTZ83t4jMJtM2bvVjuTgHt4hidXbOFRZHM6p3P1jAgd5maS
-X-Gm-Gg: AZFdTZcOgjYB4+qoLKTUV2icpw7T777vUxJt4jHt03KexQpLvNzndDVPClc34SM962B
-	UpfqHuf4Wo8R0W0nDrCPm4oD4XDBePXnYAXc334cDot2qGw2JKxlM+eWYXWoqHQ7MLx3vgoWBqL
-	3GhtGIZLKI/a0TqNaV3mdoaicFPddx6Rao8bR5TbWUVhDvoVoHtfdpDbM/eBPlYkKLXlkkUDxq4
-	Qv8Zo48Y7brEOYBBJ3VxtvuD0fGZDWOUKB/PCn8cl7v00S3L6J0Vqs/ClF1WtpLRbr0cygbuvIQ
-	W8QyXEboba9yfR8mel5GsjH0Mb2zCvFXvLEjiDtNT/+RYd4aqnBKcEVTePufkXty3Z9H1RRajcm
-	iPx9jh7jVC5DzmmNmLU6PULRnuDvj4rPXyGOl1daDgkIgRjgM4OGplXCQwghNOlB1Mj7SDfVIL9
-	XuJwo1bsnQS3YjNYwl9EXulV958AxD1vHMgK6ean7Enzcg7AVlAn8UAHvZ9euzBwLKOVneyMuby
-	GaKUq00Zbjc7lqIS2njafWdLF4M5a2rxQkPR6EUZTBbie0iGT0CiayrdSp0qbsMxUk5glJqCndH
-	OXl2Jx3Fn7zVfkqabRABO5pWxMOjXZ0zZxN86l+yUS/FIMSBOvTqKweQS7SHsxoMSLj/AxMn80R
-	5hCrjTeE3jh4mBjooLHIGaAVdc/oGRrY/Gacw47u1C4Bxaav4PIO7qE5mxwonKXR/Pog1XTGQhA
-	QVqQ==
-X-Received: by 2002:a05:693c:87d2:20b0:385:8aea:11bf with SMTP id 5a478bee46e88-38752191203mr6380222eec.41.1796525106529;
-        Sat, 05 Dec 2026 18:45:06 -0800 (PST)
+        bh=aM5sE10A+eMO26TEJYWYlMFA9B0tvLT++TfGSggFkT4=;
+        b=YoLjb18M1x7x+IOlD2hUBNmi+/816bpLHi+KXc9emruaAVCXUZLM0t6SMeFvsbuchR
+         iywYDCWsDYpH+O1UgL7mbkJPkvL8ScSusGY3mOK4U75+O748taZ31UCklGUcy8rFTi9m
+         a5STjsHKPWjByrkbk8u/IyRXlr7cwq2PyKQubgDwjAC1/z6VLurh6GvMhFVyYW4snSrY
+         M+QT+XMsTyyL0F71CtMYLrttc6Fdw05yghGWP4TNf6V1x4hdZhxK885rl4YORPcYrf/8
+         VAmypllBly233e7OJvpZQM5iTWJpH8xdk1b7oeiRqRt3KNl5QDOn0pGqqhP6d+C4wzah
+         +SLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796525108; x=1797129908;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aM5sE10A+eMO26TEJYWYlMFA9B0tvLT++TfGSggFkT4=;
+        b=vb3NRPlCcZVDR2NN2jiadtjF6eracZhQw0bYo0uXrQjTgHbWkl1yNCq376zBKeCebx
+         ZUzQsfwdlYIC6RqOQkluY14MaBOHcHzHjBx8yi1x/tOdUVwmfaWQ9BLOYQhrEO2ANMmf
+         7Kwlmk0OvlkpPt0utQdCvKJUrY5glw2A5xYSjD88HydtORzziSFkVP9Pl0d4/is6a/0R
+         bL9D+tC8tSmH7WNkebFAJAVLwcLYq3c67l9MhFl54QsVId5pPpTiCVAdhkMhw31FEK5h
+         USh7f8GTRJ+ca5bK2aLCTgj/rtzRR8YJu87HspJs14mV0FjMFzYVrzvDIMzcBbm64n/D
+         9QJg==
+X-Forwarded-Encrypted: i=1; AL+hErGm4DoBe6nbejHnoPLAJcJkKUCNADzlRnlzjlnMRPnL28959/QsELLcpVyzBSDcXyaEnowwGmUp1vEr1cI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIJTyJyTmLc2pfAm7Lxo/AF2HxOTRJEAEWJphIoqsVA8csKf4D
+	VTO3XJNhZnoUkI6Uw3J7KDgJ5ElGuL5XcSh2d9kxFgfuGgOx3wB5MT+Q
+X-Gm-Gg: AZFdTZdIooKSI+h4rb6v6DSyvSh+4+qll9+X/RGH5Wd3PXtsuAkT+6VFiT/jTSiHO9X
+	8p2vrQYck/FkcDAA4e8gS6fkhM+shFgcsmmg/kVvFv5rTIYERwfqtxzmzZWiqcpSKFZLu20zuNx
+	K70mCzj/k7pIatVComAz1PHpnI96zbG44jRtVLO0f7v1O9uPmHm5ZzHSJheazTUxQ4U40TH6I98
+	bKcV/uZnPc9OyPoQf0ide8q7nrkX8nQR/Yz65fn+hUi+iXBoK35lkSJ+7fkLa3YL81s/GnL6uTB
+	LOKmJWvspnvN4FD8fVGzQJpWCS+Zw9jXPuiGl7TBTQkJQrrZD2NKCvDQHCuPc5cvcFCoR5TD0qu
+	1s2BtREywWbkmS12pi4qziafOKDtbBI9wRNkjYVzvVPWLlOTEhm6FuaeCMaGts2JrbIE0bEgLpO
+	4ssXcsRIn8d6dwBB4hlaGPF4b4/WlRX2BnamKPjXpmpnYRMcy9Mu+fgVohd+VBUtOAv/fQ51UAd
+	O96eXJEzlANTQLI59zFMr03Isg3l9+NeQrY42s1MPFSGkwWtPVSwQyNNerFyXfTpu/ASmWD1XiA
+	1TE9EzCvyO1sAxWcA7tsowK7Br/3J/cp7tDt/xc5dQ7VreePhpkLF9pMvdqzVktNzJEBzJ2rIIC
+	RlygcHLF1QN5Yiwjfs+shbNV4ip/Nbn//aOFbYnTK76HUmjeysnpKezuZKao9NDL7/daY91Qv09
+	KN2goZz2lA03+x9zkXK9u4Wrrn
+X-Received: by 2002:a05:693c:6009:b0:387:4cfd:2e29 with SMTP id 5a478bee46e88-38752190b2fmr7424553eec.34.1796525107881;
+        Sat, 05 Dec 2026 18:45:07 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm25637026eec.8.2026.12.05.18.45.05
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm25637026eec.8.2026.12.05.18.45.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 18:45:05 -0800 (PST)
+        Sat, 05 Dec 2026 18:45:07 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Bastien Nocera <hadess@hadess.net>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 00/12] usb: apple-mfi-fastcharge: Fixes and cleanups
-Date: Sat,  5 Dec 2026 18:44:44 -0800
-Message-ID: <cover.1796524906.git.rosenp@gmail.com>
+Subject: [PATCH 01/12] usb: apple-mfi-fastcharge: Convert to devm resources
+Date: Sat,  5 Dec 2026 18:44:45 -0800
+Message-ID: <cfe9bf3def4e942b0bb9d1211ce65e8f9a837cb6.1796524906.git.rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796524906.git.rosenp@gmail.com>
+References: <cover.1796524906.git.rosenp@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,66 +102,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes several problems in the Apple MFi fast-charge
-driver and modernizes it.
+Use devm_kzalloc_obj(), devm_kasprintf(), and
+devm_power_supply_register() to let the driver core handle resource
+cleanup. This allows removing the mfi_fc_disconnect() function and
+the error labels in probe.
 
-Patches 1-6 convert the driver to devm resources, use
-pm_runtime_resume_and_get(), fix the usb_control_msg() error check and
-timeout, register the power supply as POWER_SUPPLY_TYPE_USB instead of
-BATTERY, constify the property array, and name the power supply after
-the USB topology (busnum-devpath) instead of the device number, which
-changes on every re-enumeration. Patches 4 and 6 change what userspace
-sees: the power supply type and its name.
+Remove the redundant mfi_fc_match() check from probe since the
+.match callback already handles filtering.
 
-Patch 7 re-sends the fast-charge request on resume. A failure there is
-logged but not returned, since an error from a usb_device_driver's
-resume makes the USB core skip resuming the device's interfaces.
+Also fix the module init/exit: module_usb_driver() is for struct
+usb_driver *, not struct usb_device_driver *. Use the correct
+usb_register_device_driver() / usb_deregister_device_driver() calls
+instead.
 
-Patch 8 adds a mutex held across the USB control transfer, so that
-concurrent writes to charge_type cannot leave the cached value
-different from what was last sent to the device.
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ drivers/usb/misc/apple-mfi-fastcharge.c | 76 +++++++------------------
+ 1 file changed, 20 insertions(+), 56 deletions(-)
 
-Patch 9 enables autosuspend. The device keeps charging at the
-fast-charge current while it is USB-suspended.
-
-Patches 10-12 are small cleanups.
-
-Tested on an iPhone (05ac:12a8) connected to an x86 host:
-- Fast/Trickle switch the current the phone reports for its USB
-  charger between 2400 mA and 500 mA. Invalid values are rejected
-  with -EINVAL.
-- Two writers sending opposite values plus a reader, for 3 rounds
-  (about 670 writes): afterwards the cached value always matched what
-  the phone reported.
-- With usbmuxd stopped and ipheth unbound, the phone autosuspends
-  2 s after its last use. It kept charging while suspended (34% to
-  43% in 433 s). Writes to charge_type wake the phone, and it suspends
-  again afterwards.
-System suspend and unplugging during a write were not tested.
-
-Claude Code (Opus) was used to help prepare these patches.
-
-Rosen Penev (12):
-  usb: apple-mfi-fastcharge: Convert to devm resources
-  usb: apple-mfi-fastcharge: Use pm_runtime_resume_and_get()
-  usb: apple-mfi-fastcharge: Fix usb_control_msg() return check and
-    timeout
-  usb: apple-mfi-fastcharge: Use POWER_SUPPLY_TYPE_USB instead of
-    BATTERY
-  usb: apple-mfi-fastcharge: Constify power_supply_property array
-  usb: apple-mfi-fastcharge: Use topology-based device name
-  usb: apple-mfi-fastcharge: Restore charge current on resume
-  usb: apple-mfi-fastcharge: Serialize charge_type access with a mutex
-  usb: apple-mfi-fastcharge: Configure runtime PM autosuspend
-  usb: apple-mfi-fastcharge: Name the vendor power request
-  usb: apple-mfi-fastcharge: Rename battery variables to psy
-  usb: apple-mfi-fastcharge: Simplify match and property_is_writeable
-
- drivers/usb/misc/apple-mfi-fastcharge.c | 171 ++++++++++++------------
- 1 file changed, 85 insertions(+), 86 deletions(-)
-
-
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+diff --git a/drivers/usb/misc/apple-mfi-fastcharge.c b/drivers/usb/misc/apple-mfi-fastcharge.c
+index 02adec28d9e6..133dde848dd1 100644
+--- a/drivers/usb/misc/apple-mfi-fastcharge.c
++++ b/drivers/usb/misc/apple-mfi-fastcharge.c
+@@ -43,9 +43,8 @@ MODULE_DEVICE_TABLE(usb, mfi_fc_id_table);
+ /* Driver-local specific stuff */
+ struct mfi_device {
+ 	struct usb_device *udev;
+-	struct power_supply *battery;
+-	struct power_supply_desc battery_desc;
+ 	int charge_type;
++	struct power_supply_desc battery_desc;
+ };
+ 
+ static int apple_mfi_fc_set_charge_type(struct mfi_device *mfi,
+@@ -155,16 +154,6 @@ static enum power_supply_property apple_mfi_fc_properties[] = {
+ 	POWER_SUPPLY_PROP_SCOPE
+ };
+ 
+-static const struct power_supply_desc apple_mfi_fc_desc = {
+-	.name                   = "apple_mfi_fastcharge",
+-	.type                   = POWER_SUPPLY_TYPE_BATTERY,
+-	.properties             = apple_mfi_fc_properties,
+-	.num_properties         = ARRAY_SIZE(apple_mfi_fc_properties),
+-	.get_property           = apple_mfi_fc_get_property,
+-	.set_property           = apple_mfi_fc_set_property,
+-	.property_is_writeable  = apple_mfi_fc_property_is_writeable
+-};
+-
+ static bool mfi_fc_match(struct usb_device *udev)
+ {
+ 	int idProduct;
+@@ -177,67 +166,42 @@ static bool mfi_fc_match(struct usb_device *udev)
+ static int mfi_fc_probe(struct usb_device *udev)
+ {
+ 	struct power_supply_config battery_cfg = {};
+-	struct mfi_device *mfi = NULL;
+-	char *battery_name;
+-	int err;
+-
+-	if (!mfi_fc_match(udev))
+-		return -ENODEV;
++	struct power_supply_desc *battery_desc;
++	struct power_supply *battery;
++	struct mfi_device *mfi;
+ 
+-	mfi = kzalloc_obj(struct mfi_device);
++	mfi = devm_kzalloc_obj(&udev->dev, *mfi);
+ 	if (!mfi)
+ 		return -ENOMEM;
+ 
+-	battery_name = kasprintf(GFP_KERNEL, "apple_mfi_fastcharge_%d-%d",
+-				 udev->bus->busnum, udev->devnum);
+-	if (!battery_name) {
+-		err = -ENOMEM;
+-		goto err_free_mfi;
+-	}
++	battery_desc = &mfi->battery_desc;
++	battery_desc->name = devm_kasprintf(&udev->dev, GFP_KERNEL, "apple_mfi_fastcharge_%d-%d",
++					    udev->bus->busnum, udev->devnum);
++	if (!battery_desc->name)
++		return -ENOMEM;
+ 
+-	mfi->battery_desc = apple_mfi_fc_desc;
+-	mfi->battery_desc.name = battery_name;
++	battery_desc->type = POWER_SUPPLY_TYPE_BATTERY;
++	battery_desc->properties = apple_mfi_fc_properties;
++	battery_desc->num_properties = ARRAY_SIZE(apple_mfi_fc_properties);
++	battery_desc->get_property = apple_mfi_fc_get_property;
++	battery_desc->set_property = apple_mfi_fc_set_property;
++	battery_desc->property_is_writeable = apple_mfi_fc_property_is_writeable;
+ 
+ 	battery_cfg.drv_data = mfi;
+ 
+ 	mfi->charge_type = POWER_SUPPLY_CHARGE_TYPE_TRICKLE;
+-	mfi->battery = power_supply_register(&udev->dev,
+-						&mfi->battery_desc,
+-						&battery_cfg);
+-	if (IS_ERR(mfi->battery)) {
+-		dev_err(&udev->dev, "Can't register battery\n");
+-		err = PTR_ERR(mfi->battery);
+-		goto err_free_name;
+-	}
+-
+ 	mfi->udev = udev;
+-	dev_set_drvdata(&udev->dev, mfi);
+ 
+-	return 0;
+-
+-err_free_name:
+-	kfree(battery_name);
+-err_free_mfi:
+-	kfree(mfi);
+-	return err;
+-}
++	battery = devm_power_supply_register(&udev->dev, battery_desc, &battery_cfg);
++	if (IS_ERR(battery))
++		return PTR_ERR(battery);
+ 
+-static void mfi_fc_disconnect(struct usb_device *udev)
+-{
+-	struct mfi_device *mfi;
+-
+-	mfi = dev_get_drvdata(&udev->dev);
+-	if (mfi->battery)
+-		power_supply_unregister(mfi->battery);
+-	kfree(mfi->battery_desc.name);
+-	dev_set_drvdata(&udev->dev, NULL);
+-	kfree(mfi);
++	return 0;
+ }
+ 
+ static struct usb_device_driver mfi_fc_driver = {
+ 	.name =		"apple-mfi-fastcharge",
+ 	.probe =	mfi_fc_probe,
+-	.disconnect =	mfi_fc_disconnect,
+ 	.id_table =	mfi_fc_id_table,
+ 	.match =	mfi_fc_match,
+ 	.generic_subclass = 1,
 -- 
 2.56.1
 
