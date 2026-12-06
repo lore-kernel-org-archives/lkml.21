@@ -1,96 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.34
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796547219;
-	b=VLu0SalZs5ElXIi1hsAJzLgwxa/36nQNU6Gpdnu0S6HIkcqksOScs9FoFjDwoCgHwMUG
-	 ky4CSSzT0SQspmwBEwAYdsLxG665oO2Hue0T17xQLoDDeZeG71K2d/V7S+PF9ti6CW2FF
-	 wiZyo4/5gpeJkb5hN/RJhC2XL+05i7W4MlW9MhCHxAWFkwgqAPiGM9Bz1gDJf7a/CRJ6M
-	 PUVFku5HjDQcO68XEfzYC49rfG2c0wzSCMr/UMzxjYGsIyr95/wa2cTNWuIGiNa9KdoH6
-	 exWKihfqxL/hM/OtXWySlg4tys3forswhF+hduiRXhwe78qfR21npkm8r9u4OAGRqGQ==
+	t=1796547279;
+	b=KWv6yZjjwq8Z4i9KEhJFnsxRi6QVaArCbwoEoicbGMZ6BkoRjeYqTkw24aGD6bgB5S3C
+	 u6IiQX8j6waaOQjwC/MRJohRxege4FJbJ5l2w8bsnOuuAoNoAh0RL1SsaeNfhNWL2FiGF
+	 nYw2RfOfN5Ui2TDySSA49Rlb9yRoktbD+o3AjQNQEphm77WLcHsFDSLeoGaefwu1uz262
+	 2uZ28qE9+ILUzpc756fvpiCzB/s6QuVXPRoe/OEffg1MszE1sfr+cfOH224xZaYfF6xt1
+	 l9ntvUgPyt3U/M3LDrBZeuTEzNtFpyrYeBzrfcHke4ztsAwCDb+w5OuK/Lvz0zhHhUQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796547219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=5ezKUr1wWQASKg+GQamhZ8UYYG3/xsMyCAHJrSrAYsI=;
-	b=03nRp0u+5lC8uo6ec7xd4D1CJPMgSuvoLAVvmtG163XWW7xB0IGMOWxZ27O/AeOX6LYq
-	 SBWzz7walddorZaRST1ZGN9FXUUJU6sHtizxhO6PG4rgMf+zQJtp73Y4gcRe115R3MOuI
-	 QzdZ6x7ghhjqxvU2ongNmlEwjn+LpOz9QS+pCybyuiJdTmfOxXfWTP/+a6J5yEptCU/es
-	 sN8sWQuSDqtO/6AzhHA1ig/n80DqxvUAfjH7eYYYyC6Je34qhyJWlVhZktmsRsZdehlSz
-	 /z4TLhRsEC5SacvmVQOp43w70KE1R3faL35xxZ566VDKiya/4il5xd0QJ5u8xv+6Jtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796547279;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=CmeabaS8jRCD2used4DOWOxr1zuAcdOoO6qRtJu0HcE=;
+	b=NRoxK6Q4tJf61gC5bCExkh8Jqb4TgP+a+5oq5cCnORkmmgfF1v1oghbxxqIMcX90uxAe
+	 zHYWz+WGm1WiiFIgZyPw8OrGMUuIMiLMvBhzDgQOCqE2Cqr0uBDI96j6P0bFxV0jwHb0D
+	 9U75cPGS1Nkhbt6/CtpLIPnP7OoSiX9HJba0NTlAHx0jSnACqlYlFqxkWBeNlrovIAxLH
+	 t3xVQ+QZ8YvJjA7ITJvU4vQIT2K3mVSyE0Pih9hDPuk9nkM7BwtsLp/Qo66ZRrNXRZbRG
+	 Qu0u8joV1xzhmqVFMVXIbIGZa1njJmoPKlHEagix5lYXoVNKW+b4cajT/7AHsz9XCIg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=bnAwabfk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=mobileye.com;
+	spf=pass smtp.mailfrom=mobileye.com;
+	dkim=pass header.d=mobileye.com header.i=@mobileye.com header.a=rsa-sha256 header.s=selector1 header.b=k3zasopc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.34
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010034.outbound.protection.outlook.com [52.101.84.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22174606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:53:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22174606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327D8606A33F;
+	Sun,  6 Dec 2026 08:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 327D8606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mobileye.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mobileye.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=bnAwabfk
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b589050416so2380860c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 00:53:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796547217; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AVcWLcZW3AOfxJjhpHsXhiLjiv38H1eNFNQ4Tgll5kqbvezXjMwk4hqf7Uvm2ZllyN
-         Rfio4RO8wJqg4m6BgFM6TVGxeTyrnqvWptUOjiJPBqsZC6bIyWzSGpMr6NXNixiAFJV1
-         P7NR6cnlGfJU2QU5SB+QtOVEuJIX6Pt6UC2yOBxtoXNZhYvBOMeBhk46XoAH0cv2I1YE
-         3v3WeYo4yuUbOOwosiwqlhAets1AKay+fN9FHIvLuP95ojszSMtkD8AlY+DjKRN1TZgo
-         a8gmXVRHmX272NMIpLaXfaRBhVx5NncnepEDYWFtZ61BFr7cwlZXlGM2GmM4h4Hwifd9
-         CcfQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=5ezKUr1wWQASKg+GQamhZ8UYYG3/xsMyCAHJrSrAYsI=;
-        fh=Lo+U0n5au6+v5QgWSzGWczUtUwowQYMWlHZ4QAYFbyw=;
-        b=XZPadWb9dcrntGBOPz0tYYIcKl4ZKGDATIlbT+GhZn83dm8bUWNvbmWk7lXAYENLG9
-         +wWqJEH3NwXA3TwKWjnfgjNFHCKSNLrby8tCWekKCVWSOp+aHapUEBLdW7Yu17HraMsQ
-         +5Mgeab8/scS5G24kAzRqt8KQuEpOzaGyWQc1H+QxNLRzuQ5uc9EOonPsDDpPfrVWPLG
-         Xx3aOqqR3PUeThh9IhKUeyY0VvExa6ifNt3JkqCLEa8EChGBKI4N8jRd9GvDusbriv+n
-         ARQD22HLhdqrFAVsUQiEI7oXyEd/Yh8OMnznS7nrx8tVEBOQnf7YUqgAlyu0F90zlo07
-         Iq9A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1796547217; x=1797152017; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5ezKUr1wWQASKg+GQamhZ8UYYG3/xsMyCAHJrSrAYsI=;
-        b=bnAwabfkooZQ/UGjHEa1egTaztmD1L5C8Pnoqf9Og9qYO2V5QyVZkNpTAEbQlvSYI3
-         +kNWaWNRn2LnIKYYqBT0Gr1kuzsaB5cDpeD8ldGQhs/eIZY+77LqFe+qDxYR7yQjATL3
-         zthP/71C4i4lQfhQYrGfUDBDRh3B/YaXrU5j4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796547217; x=1797152017;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5ezKUr1wWQASKg+GQamhZ8UYYG3/xsMyCAHJrSrAYsI=;
-        b=2YIUCQDerVuVAiUSY0eUb7ECZGbwcZgM+tAi+8iUjZ30UTucaSJtInhBjPJ1hr2caq
-         o5KuvPE35b9y+7VJdUtMQZFUxAZy1C0Py8H9gcu/xp5lY+NoTcvBKIuAh8brEzLLEWDg
-         laMOnKtXHhilm1AbxdSjkBHewI9MV+wlspUshyhKtTgLm3ZNv7u/Sr8oxk5vk+ikrFnG
-         VQ9NHQ5O5hIqM6FHmMtuNJQrReBQHyda2jGsa1PtOdUGrvCGGUBp0I7A1DvcBDViwS17
-         HUFcBa3vJAZTKeDSIookhSFNrZBqSKHX2FFM9JdXdvPoX+qSWdIidC5wX/ff5+fnCRdK
-         4Iig==
-X-Forwarded-Encrypted: i=1; AL+hErEqT+B8fxuYIBgw9RTMK8P6brDtMwSD2jPF2SdfNzNx3YXWRyUoxdNeUQ2NcVyTPj+2VKOuQJHihcJ3k6U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91FKazXnvD6oC1siTWmQKtO97/vahpCv31KNLiNmABn+dbF/nd
-	etFPdBNKqoqjVSh6sOzDhjkD1kQmhsWcBfb1l3Mabqs28GIIPb44o6wgyq9VNLayTArcn84vwdJ
-	aXAvsMKa/dbuCeaN7L4HuL7e3YsF2pwcodRkWUK0pIg==
-X-Gm-Gg: AZFdTZfEPQX6JA0iuTKkHbtArO0Vm3/puNaEeu5dm9zdLtwqBTDgMgWsK0/6epYkCSM
-	D+zbeudgZdqBmzywx7cRFMoXBSNXNPaCPA+TWgtTFWLMg09I943qFSRWzh6bm6xdm5yI2XahyOe
-	q6DXxaSiJvTpxQM+LdYCt7ULlfT07f+ElbTT9U2L1rv/m81IzMKuJhZWZ4LQIKePrg+lCbbuKOU
-	awEDWsF1QdfdVZzqqwpOzmsvKDu+T82eqg4CSz1+1vJhBlixmlw3QtlTqFlX6m6tKWSo1G2+IcL
-	ODqpJbNk/po1cVMszS6sjkk9xTcKU3YCNWAkqOeRBTqdj5LigPs90s4MIT5h4dQnyZwma/KpqSZ
-	C5j6RPM9IjArQRHSc6O2LY1sDSVxz5M5TbP8c+A==
-X-Received: by 2002:a05:701a:845a:20b0:189:d6bf:7eaa with SMTP id
- a92af1059eb24-1b5d70e16c8mr6805694c88.16.1796547216891; Sun, 06 Dec 2026
- 00:53:36 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mobileye.com header.i=@mobileye.com header.a=rsa-sha256 header.s=selector1 header.b=k3zasopc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Sd2BENWrJUGeUTwncdEnjsNK3VAWRii+XrsuKRsNpRvkBhBIcPUnXLrmMkSjegp80PE6HfBnRn+wkRRhfMnc7FZcKkPF/0zfWTxYg6fvjiIGnz22XCWDOj/DC5IUvZTbnPPj7s33daqc/aX1z7FYVh15Rj1kE9fZ92WIMS7OUKt/+JgY/6yvvl2/tjbEsENT9HMbwzMzn3CEzqe7AnNrbXn6SaaGRPGqa4icD29lJBCAu58cJNU6og+NkhBIoc+V9921UmACcF0kUr+IrJ8cHZgKtlnq10agDYfXTkjBKr6pUF9+wK5jsQ2Ugzh1VKCbArIS0yIGkbGWAdUGZMtC2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CmeabaS8jRCD2used4DOWOxr1zuAcdOoO6qRtJu0HcE=;
+ b=PzfROljc0C7AtquOEf2tXjCOGLAaAgQFTim820/8d8I/gOtTzuaZFwEWDWGd1cjOS7EmSJ8/C+d6qMQ2g0dG3q+lmrUuJb0AdJxdVWLQ4Y2M8wr8yvYJGbNfAb5bX/XhVi07pjvyZo2sGZQ0fkRMpDFyqH8SjcOsE3+aK1ipMYzd1KnKCgls91NfNW8TcByu+XLHl+IvFnX9d5iBII8T4LfbLat63ZueeKnMaC5IJPqVlQcoTUQxQKs7ujmeec3NQFzCfBQ8GjlI3LCE3R9nqK+EuZj9hfg3SOptWS8vQC0mtfjxNPol+w6bZzfDvlxRwwRMf2Tgv0hjlTAm54zbMQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mobileye.com; dmarc=pass action=none header.from=mobileye.com;
+ dkim=pass header.d=mobileye.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mobileye.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=CmeabaS8jRCD2used4DOWOxr1zuAcdOoO6qRtJu0HcE=;
+ b=k3zasopcvKTzSxKboLPJJNTob3g0ttrlH2VFAMciKzEhc8DW8bS/EDiTmV30opJ0LzPx7hU1742C++ybmM5u8AXTxf8NZiyqtY+LHXx6y6uk9ncXoim6J9/aBN+fC29DAHlZ2xujHNVB5Hs6QoPNz4ZDj99vXRZnjZ5pR2TPMic=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=mobileye.com;
+Received: from ZR6PR09MB889505.eurprd09.prod.outlook.com
+ (2603:10a6:910:e0::22) by VI3PR09MB828996.eurprd09.prod.outlook.com
+ (2603:10a6:800:382::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
+ 2026 08:54:31 +0000
+Received: from ZR6PR09MB889505.eurprd09.prod.outlook.com
+ ([fe80::9006:1164:b51f:23a2]) by ZR6PR09MB889505.eurprd09.prod.outlook.com
+ ([fe80::9006:1164:b51f:23a2%4]) with mapi id 15.21.0688.013; Sun, 6 Dec 2026
+ 08:54:31 +0000
+Message-ID: <c1bdb364-56f9-4979-b27e-f9738c6a6765@mobileye.com>
+Date: Sun, 6 Dec 2026 10:54:27 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] Add EyeQ6H I2C support
+To: Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+ =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ linux-mips@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+ Negev Hanoch <Negev.Hanoch@mobileye.com>
+References: <20261127-b4-eyeq6h-i2c-v1-0-d3232984fe83@bootlin.com>
+Content-Language: en-US
+From: Vladimir Kondratiev <Vladimir.Kondratiev@mobileye.com>
+In-Reply-To: <20261127-b4-eyeq6h-i2c-v1-0-d3232984fe83@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL2P290CA0002.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::12) To ZR6PR09MB889505.eurprd09.prod.outlook.com
+ (2603:10a6:910:e0::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,29 +106,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <tencent_1C2EB0529BA7F35EC3D29801F15479667909@qq.com>
- <CAFr9PX=FkxtxrdO8NojnZ7Qa2QWY2rO0r0msQ3G-4yhgzXb1-A@mail.gmail.com> <tencent_D1C7D789B41EC050D5E659830BB4D4EEE907@qq.com>
-In-Reply-To: <tencent_D1C7D789B41EC050D5E659830BB4D4EEE907@qq.com>
-From: Daniel Palmer <daniel@0x0f.com>
-Date: Sun, 6 Dec 2026 17:53:25 +0900
-X-Gm-Features: Aa3M54qohr5m3fc2MN50obgjwTSZBEBE6mR7zy0fR_azETH3knQHWIo74VqHzgM
-Message-ID: <CAFr9PX==YbzXJ3=XVx8sLacmnudd0PJ4Yx_6+mpbtrSCTJqMew@mail.gmail.com>
-Subject: Re: [PATCH] mtd: spinand: foresee: Add support for FS35ND01G-S1Y2
-To: Pengji Li <wjjsn@qq.com>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>, linux-mtd@lists.infradead.org, 
-	Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZR6PR09MB889505:EE_|VI3PR09MB828996:EE_
+X-MS-Office365-Filtering-Correlation-Id: cba04424-6263-454b-15fe-08df53768ab6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|7416014|23010399003|1800799024|11063799006|261009223027099003|921020|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	eDX9oCPDq7HMAh+XuCGvN43uA3VyKvMOSpmdF9xsr5AgcZkV8o/7GTecrKX2kyvpgNwneulbKZcHcMGCdu8l+A6GLmAUu+v3H1mnU3RIH6LbOlWsACi9IRUSb95kGLGcV8aHCv3Bv1UT65aWFTM74d4CB2PsM+wYgVSuSrMbqN0YEE62FKTXXV/mAOPC0VljiOWOJP48UUijFE7M955BzgbS2eYBL2DHwSQi+rMGf4zsfKRJCMgmCgj3dX34eRnMXx06LjMfW/sbpibv1hGqte+cX5VN6PEK7ltEMPDPIMotZdLdGpziI9Bn1bDwmRb3Mytd4TjFUMhs0Qv06XPwhTw7v7zZ5o/Q90CQcAjpDVrIrG8BxkhoP7Yfi1PDAJj9PTDUnKRh0J9J0f+OJbzF8SmgZlPEUd4SbX80cePLlW6azcdaR8+rO468ChQjdpUFmk4EbWT/Tt5Temys+oFwIHGSH+0tHt1CV8W586WkmxwT+cpqtf/qOj/S3jmCI/3xS0j7crlifFcMS9kqYiZv7JgzdPSR341F3avnQl6tkdmmDVEYpnLdiwB2Q3lJL5K7tRBZxS2aFA2zwyrGBiVUBlCT7gr5pNXGHLk75bM2HyoWZH/PC6/TWfNlyenZCeuffwrcZo63tKaax5JoCSclAQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZR6PR09MB889505.eurprd09.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(7416014)(23010399003)(1800799024)(11063799006)(261009223027099003)(921020)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VVZoL2xZSUMvY0E2dFJTRTZmZlc0SE1SZ1FhcTEzTGJFRDNPdHpxQ2R3akdr?=
+ =?utf-8?B?MWFLL0xtcjl4SzJGMENjMnErd0dTWkwraUlJcS9Bd3lURjhMZ2dwNkZVV2ls?=
+ =?utf-8?B?ekJCbm8rRFFRNG9LNE5QVE1janFXb2p2QURpMW9WVEZmMGYwcUVhMHRQdGoz?=
+ =?utf-8?B?allwZm1ZWEIzQ3lOd0VKOXZZeFpwWk14eVcrWU91QVBHbFJUbG5XUmxzTG14?=
+ =?utf-8?B?eDQxQWFyLzI1MlVQdkt1Vk5Sd0J3SjljQW1tSlRXT1NZWnBiUlZuSmRKanhY?=
+ =?utf-8?B?SWFVWktsVFlCTy9KL21kdVNVb2lub2JCMnZSZkg5ZWdqN3QxdGJMcWNQa1lG?=
+ =?utf-8?B?TjROTHd6V0J6UktjdGludEdydGh5R1BBRmV0SlRvdzBSVFZFQXlwQVNzQTlP?=
+ =?utf-8?B?Mzl4emttcVBjWUdnQTF2SUJJVkZIQVJoYzdyMFlKeDJJWGU2bElnclZZRml2?=
+ =?utf-8?B?ekpJekhRN2kvZENBVVR2Qm1yWlBQK05TbDExck9NVTgyM0tscys0eFJ5S1BW?=
+ =?utf-8?B?OFovYlJ0NW0yQklXcnNNSFRwejZtdHlPdEthV0ZQbTJTQ2w2bi9jbldBUFhX?=
+ =?utf-8?B?bEF3bFpUcnhwdGxzVWc5Vlo5TWxqVlNhWnlzOXJtMEFMd0N3Q0c2cUhXcnh6?=
+ =?utf-8?B?UzM5S2Z4RE1WTGd2TWNXc1VIQlV4c2o5VmE3eXh2NWpFcmV3YURIc3lWWCtO?=
+ =?utf-8?B?YS9JVHlRdkxnQXJ0WVJUNzRQQUVORFBpb0Q2M0hVdEIzQWx5SGFkS3QzVktV?=
+ =?utf-8?B?ZXFJVXk1b3A3cGJ6T1BqUTg2WWgzMk56N00wSC96VGt3alVvMkNoVERZMVFx?=
+ =?utf-8?B?dG5BdXdIU0FsQjFxeGZPL09IT2VCNkt0RGVvU2VXWDJxdXdKajllenJNK1FI?=
+ =?utf-8?B?WjBQT1pYQzF0SjlqbE82bmZub1llYmtqZ3BIeFczb29Vcmd1MENOWTFUMGJX?=
+ =?utf-8?B?ZXFLVklCVExZY2dWT3BjMm4rUHE3OFV6aU9LL2pCTDJ0ZGpkeVhacXpvazYx?=
+ =?utf-8?B?aThvcUEzZWRWY2RXRFd5TTMxZ0Z2L1luNFRna2U1dWRMTXBFUnhKcnJNMjh5?=
+ =?utf-8?B?OHhONE1rY244Tnp1SnNLNlF0Wk5XelJtMzUrN25zSXdmNE5DSnFTeUZBT21s?=
+ =?utf-8?B?QzdnVW83T1NqY1lTdXAwQkpHaC9kODZyMmdqdS8zOHcvOTc4bzQvajZUTnpn?=
+ =?utf-8?B?QzRDaWZwZkdRcEhOOFJCU1FMSS9VczVDLzNEeXkxVk91cVVjTTlQT2dGU25p?=
+ =?utf-8?B?Q3BtRE9uN2J2Z00zSDF6OEtJZGZYQnlTamd1dTdzRFJXTnhscGJCSktHRysx?=
+ =?utf-8?B?WHI3ZUxiNE1TNFJ4b2N3Tno1cENlM20yeCt5MERsOU54QUZSTFlrblkwZ24x?=
+ =?utf-8?B?L2V6ZHVhMHd5UXQydzhZRjF4a3pKY0h1OEZrdVBaOXpiUTRISDJJZ3ovQ1o0?=
+ =?utf-8?B?aGNlcldRSDhPcEoycmJUcmloZVRKbFlPaWQ5ZTlmMy9FYXpOTittQmwrY0kv?=
+ =?utf-8?B?RDBiSXc0ekNMZVZDQzFtZjZHbWJ6QnBaRk1PNk1qd0o2a1VIWTF1ZXFKRHdq?=
+ =?utf-8?B?all5bS9iMEpIbUM1RGdVa3dUb1I0eHNxaFUzUkxnWkFZTUE5aGVuUHZRQUs3?=
+ =?utf-8?B?Qk5naXlYTXU0V1R4VFVqbGJjZHR4MmtoWW5hTTI4bDZmWm5zUHpmbXpMeVpm?=
+ =?utf-8?B?dEFlU2R4dUJVM0hzcjVVNnFiVEorZHk2bXFxNmFxVnRsVTBUMk96Y2N2VEwr?=
+ =?utf-8?B?TkkwaUY1ZzkvdEpqaWJ0R0JNM3ZzbjFSbjRWNVVXbDZzWmNYUWtBeUxZSER4?=
+ =?utf-8?B?VXBuVzErZE9ab2NPaHJCSG9ENXNaVGVxZnJ0SnRkZmwrbFJ1dW9vQWJGL3Qw?=
+ =?utf-8?B?dVc4UlZjSStTc1dUM1hMVExmZ0JWd0lkaUI5c2p6Vk5XSWxtNFdld1pQWlR1?=
+ =?utf-8?B?SHQ1R0wyVWxWcWlWTVl1R1JaaHpQOTBoN1lKdlA4QmVNSFowam1od1Q0cXJG?=
+ =?utf-8?B?a3lhVnEwTVhWczJWa2QrNXhjNExOc2tsOWxmZm1EaUJBWEZ0b0FXN3Nid2w4?=
+ =?utf-8?B?Q3hONVB4RjNISnF2MWdIL25tdEtCVzZ5NkVuVGVRNEFDY1Y1dUFFeFJrMHZM?=
+ =?utf-8?B?am1YdGZ4Q0p0bUhtcW9oc09vMmhySGh6M1UwVmF1bWp3Wml5d3ZKQ3N2eDFQ?=
+ =?utf-8?B?RWRqNVB2S0c3eXFDV1dxUzhoN2dUanZBd0RTVU1RVTBEMWdaUGtlaVV3Mk1L?=
+ =?utf-8?B?M1pJOTd1TDAvM1BsL0hJOUcxbFdFemlyeElJZXVlZVdxbS9LVHIzQldBOU9W?=
+ =?utf-8?B?WE5ERTNUYk5HN0JqcUlyUXRoMEc2Y2hMTTJhbWhnRGQ5b2QxZXV0UT09?=
+X-OriginatorOrg: mobileye.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cba04424-6263-454b-15fe-08df53768ab6
+X-MS-Exchange-CrossTenant-AuthSource: ZR6PR09MB889505.eurprd09.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 08:54:30.9295
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f85ba13-6953-46a6-9c5b-7599fd80e9aa
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: W6OEC8aCWN9Sii+1tZAb3nYf1B3019VMqgBzlKlZ20HcfhA8COKy4Ff9VaOd4uUkZI8mpWqp2mdkEEig8/PCqA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI3PR09MB828996
 
-Hi Pengji,
+On 11/27/26 18:09, Gregory CLEMENT wrote:
+> EXTERNAL EMAIL: Do not click any links or open any attachments unless you trust the sender and know the content is safe.
+> 
+> This series adds I2C support for the EyeQ6H SoC.
+> 
+> While working on the series I did a little cleanup of the device tree
+> with the first patch.
+> 
+> The second patch adds the clock IDs needed by the I2C controllers, the
+> third adds the I2C serial and peripheral clocks to the clock driver,
+> and the last one adds the four I2C controller nodes and enables I2C3 on
+> the EPM6 board with its on-board TMP101 sensor.
+> 
+> Tests on the EPM6 board:
+>  - All four I2C controllers probe.
+>  - The TMP101 sensor reads temperature values at 100kHz and 400kHz.
+>  - Raw i2cget and i2ctransfer accesses work.
+> 
+> The series is based on v7.4-rc1.
+> 
+> Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+> ---
+> Gregory CLEMENT (4):
+>       MIPS: mobileye: dts: eyeq6h: clean up to follow dt-check-style
+>       dt-bindings: clock: add Mobileye EyeQ6H I2C clock indexes
+>       clk: eyeq: add EyeQ6H I2C clocks
+>       MIPS: mobileye: dts: eyeq6h: add I2C controllers
+> 
+>  arch/mips/boot/dts/mobileye/eyeq6h-epm6.dts    |  14 +++-
+>  arch/mips/boot/dts/mobileye/eyeq6h.dtsi        | 107 ++++++++++++++++++++-----
+>  drivers/clk/clk-eyeq.c                         |   6 +-
+>  include/dt-bindings/clock/mobileye,eyeq5-clk.h |   5 ++
+>  4 files changed, 112 insertions(+), 20 deletions(-)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261118-b4-eyeq6h-i2c-2ff3a6b0818e
+> 
+> Best regards,
+> --  
+> Grégory CLEMENT, Bootlin
+> Embedded Linux and Kernel engineering
+> https://bootlin.com
 
-On Sun, 6 Dec 2026 at 17:49, Pengji Li <wjjsn@qq.com> wrote:
-> Would you be happy with the following tags in v2?
->
-> Co-developed-by: Daniel Palmer <daniel@0x0f.com>
-> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+Tested on the actual eyeq6h hardware.
 
-Yep, fine with me.
-
-Thanks,
-
-Daniel
+Tested-by: Negev Hanoch <Negev.Hanoch@mobileye.com>
