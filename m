@@ -1,66 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796541933;
-	b=5S+00kfveQoZcmeFvFln3WSzq4gm7GnN1chprsA4FLRbzh+3YUUG0+PzmxR8FQYenyLa
-	 QZ4wMQyYOaRPVn3eiHaugDgGYRoUYhCVmw5wckPb47HbtKR4l2PGuYYMbjMoEgY+LtEjC
-	 EOcC7dRtqFRnUEzpaXkRw75HFYmUpVQHZmxDcW5yKg3eCBNDxRmVju4DdPI7j6rUMtUoM
-	 PZ0JBbLL4rej7v/9j5q6DCNsdkPqHRG2L1HswANuTb9rm/9Kr7a+gZUx6faDYF7enBdog
-	 hXvJBpD0PLtwHz4XKeovtGocy+iHKh70iP45w8UugwcSAwrljPnFrFf4i3P+7ZVST+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541933;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=rZD177Evvb20eN6WxPAwAjZ/5JcDz1pxbhqGbHwEDFs=;
-	b=XWboOroCT4yYwS5A/ZUqk6q2tU0XkNBqepbBaYnn1qmiZx3UJIxgAyzOMziIA1aV7l9T
-	 33QyggScZVN088u6wfPzBwjzxtBCFPzmae++IOsEq+9t+9bdwsxGIdzYxLZ2t8t4PloXc
-	 fgDFb9zHQBZXJCVRCWcWa0JXVOl5S5+CNIM1lN30QanSwk6ImYtR/W8uQmqn0JS+CmwLk
-	 V+ZLbqRi9S6LZzs3BEjyOSu82lEvmraK0jChV5Xb3f0EZDlP8Hq5KAMvbmvSoQKXPDXhy
-	 Iohoi4TZHHHUI9KM2JhAF6BVIZ38W7KElfGUA9BsrvEUmiTcYxvg4yTsLm1PVMB+YBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=KlrM9Zgu;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796542009;
+	b=yPtv1ebLOXfREedLxzMTcbh7EfQrXH9ISswJwNtNDUZ1ZvV4WR4icuJ1JEmVuFqVs7dn
+	 VoLZVyvcsDnAG+RskIFgm4VpGcsc6Zi0K+l1J/6CPT/XwJGtWxdpD7bMDGFH9B+8LpYgA
+	 U/U1qTyMnldoqXPi54yl1CgJf8XN5yLV6oZ4TzdJga1JnE5cCTWAQsOZNNz05WqA8up5R
+	 dxGF/uwLd6n4T0RbTGmOlTEYZANzkz1O3nCLvsUg2roOHXrjf8jY5BrpdoW8RDjmReT7K
+	 nHHdkfu+mC1I/8okVMQVW+nHmvtUj4ojt+6lmvZ8nFFNzHQkBd3alMYwTTfDJ+s1RnQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796542009;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
+	b=yS0Gqasq8ulpHXScS8MF9HvCV/TNj7Los6uuH8hVPSLLoWeY8/wNyrgCLLXBatxmhL34
+	 4WWk6gw60+Arv7HdjQ2NY5tDqnBBDvHF0r7wa/zo0AfiEncdDtzSuSzEAy/Hb/H8HoRUC
+	 5mpTyryOdPgGcqBpZisX7t8Q6Odbpy4sQuE9WtFm6Oid8TfGFTnVyn5eZRneYiWEH2rXD
+	 XhY0po3oO1lMs5BFOgq+yerR312taWgWhl73BTDxu1WuIy3kcyVf2PZqKnPJHtuFA3kMv
+	 Eoc9U1Xj/lbn4OujydYbPkWdUEWvP5FQz9NHOSi1YrEFMTzY/+etf7ppf7OLY7A0sHg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxaBYSZn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
+Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A34606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 07:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7A34606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BAD606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 07:26:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96BAD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=KlrM9Zgu
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 16402C3D;
-	Sun,  6 Dec 2026 08:22:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796541768;
-	bh=IX+ZNFFkEFW+q6j7hH7runVRX9OPqRqfbCEX8sfo2oQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=KlrM9Zgu6Zd+yhq7f8TwYdE2CEyHHbimHRQAwg2rQr+vD62jszECkGiFIPHOpoQM+
-	 LP1p4DCVgoJTaF5KLMBO7P6dgMJj/BEuoj0m3KHdQEsm+RERAs74TZ4yTp2F3k8kqS
-	 6j4UCKJvimu/xfuK/y/hPR5CplCVb84u3lBSeU3s=
-Date: Sun, 6 Dec 2026 16:25:25 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after renice
- under SCX
-Message-ID: <20261206072525.GA1047183@killaraus.ideasonboard.com>
-References: <20261204093507.424049cf@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxaBYSZn
+Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-4932b13c4ccso1321076fac.3
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 23:26:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796542007; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BpcVun7G7eYCwisVM3ewI7WZo/0Do/wNrj87eDr1psMPZqCJPeDE1yDV++L0iE231z
+         PatkdU9I6axErg/qcRgoUv3iyR77mQLgfsCIN105K8jIISCfdLlg/cPmJr1oIEhIibcd
+         PrfM5HggsDFvaTcJohMN/xrCShvw7uLRIe2hNNv+OookctxOPiOQInmb1IkaZaMWjLCo
+         7lfRpWvgbgNWMdT9AC5naMHpJ0uC17zMBhObd3/UeGGtfCsxJyUTrw5hRhErDe4mf45S
+         1AK+7X6ZlYiCmP8fGSYznr+JKnbhbdX9TczKG6oy9FUojhkuboocVPVcGE2SZaEBut6D
+         NA3Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
+        fh=ykyv5LAEiZqGmAq5PAoYHYxPgqZ6Kk0i/W3gJ8VW0Kg=;
+        b=EtDDGcLBxkN08YHHVN18IcxQzm2BbdzXp5Ap1ToHCLakK53ihw9rUBmDrlLm7UpaDt
+         onqHfzq6SNg34XKI+KCxSyL4Loq9kB65B9uALiDezuxbI88P0DkjyeuOykoecEXsAge1
+         x+hRRV+yB0NBgewt9fgYodbSJP+XLWHQDGycmY/bAw8ItZ7uDCkfwb7oQE5h3rGQ5Hgx
+         VjHXAnOU+vHTGgp04zauljeIRXlsocUaQTF/nBc4KYWQCR5WIVx7XtcgNS/spYiuAhZC
+         3Djtr6VqG0mORLtRihyd4kvgsw+9USVctBsYgZgcrATKXK5He9P5mX8P/fw44TZiQkLq
+         TVrw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796542007; x=1797146807; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
+        b=uxaBYSZnFHiwSZTiIU14DIxGp+MneLSS4WiVpSRx/hHBtf3/M5B+IQ39DrSgtx0CWS
+         gcVO9YMJhUS56XfEo3fLpsdWdX2G3FyMmZkoFLBT6Uraoaf7tQOZc5GG7VS2Lta0zELV
+         StAhGnUPWh88ne9Xtq4uVdUjssuuY2r1yMDq9+CxEptMlbE8h5ZsItg+p5oWfeznUR4D
+         DhF+w3Wc0+IkYMoDVTX/mJU8TrUnL8SDZRKOX/nvg9ey+8xB3WoTw8XT3THMZfRXVKhG
+         k34swNWV/Qw8qeLKgSCorXvQRMSOIomQtVPdYr3zX5v8siA3Rqf+NaQ8MUtMCcKY45Mr
+         P0gA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796542007; x=1797146807;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
+        b=KnPsa9FyEgqr7ZLesK0SiA1mxl0u6b5A48RB0UIoqvL3ZUQzscO/nWNqWxuQlUi+7R
+         GT3MT35vvZRM7ZY/kIH6LdTZtk1WCJhHo8tSMQ4LOofAMBMUwP79kAK9gwwpvO1jicqs
+         4s5yVA3jBICx7Rikzpqy1PSXPw7Q5HaD8o1WQJSs8vWEOLIzMHg348hVDVxLftFvj0b8
+         IlpO1bTDBf7dhDs1C8ZfN7mIHv3GvTxQJ2gYnvvPdIKd501kJ0pi6MKHr7Xvclyhq2jr
+         eglDIq9Q1td+67raKPD5/AmAqeB3q/qZSOy6rKSQjVXFxXNa1c35YZQ7iKquUCHds7Ym
+         OmAA==
+X-Forwarded-Encrypted: i=1; AL+hErGrQTeH/7U/kPvcGpzoXkDDkG51FFybfCDlVrc2Bao87tJZFeO9PZSz15aNFesUexlN80VHBdsmicCfjsc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+VaIqz8DacU9tLjc6gn3mCaZrjFQLrla3EQ5HC6s1zb8GPC+qv
+	/hhHAHJ7Jbq6MClAyCD/ROCPNPEaUuAQ6s64zXLZoglPI0T/XTEl4Gqz22Fhl8cI2BMg7lk81I+
+	CtakYLAOGSqoS4V1fFrH0q/cMVnjBcRo=
+X-Gm-Gg: AZFdTZfAKFMD9m6AzGupVUv6ZBtyaW2PbHGFmighyZzs99/b/0Ovrqq5alKF0JkT1ul
+	Ge9MwqmB+ubmYvpDWX5iodYGfEafXmK+0FO+pqYFSOz4V2nXDaQNAMVAhea4kL3SuEyKxBgvmSj
+	HVBXWP14fsfDWom2zasxhTFUpbubP4d9SKdU7EnAfv6Upsp1nu6iz6KEYV6Q6zWYs+j6W2oF5N9
+	D6LkqWsomZp9whepeD+1/LjWBLYHS+Z8UDxr0vuoIsMHpO4TE52nE1PKXUw7e1LAXGAMB+5g7sP
+	jyHYR0XTDDSl9baSvPPwNSDHJ4xzonKDZP9qLAQdB1mDThteQLkmMSOwjAStdCSioNWvzkbdaHm
+	3/JNZfn4AddK78E9uMGRxAkXX4DNG/Z7l7TkmKfEI1G/1WiL0LG+L8D3xCaMH+GkoMN4sKB5uAi
+	6Av0/viqv346Ijs07QfGZa7HjvKzcawbk=
+X-Received: by 2002:a05:6870:9d9c:b0:4a9:4cd1:416 with SMTP id
+ 586e51a60fabf-4e3d6612109mr5653110fac.23.1796542007604; Sat, 05 Dec 2026
+ 23:26:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,197 +104,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204093507.424049cf@gandalf.local.home>
+References: <20261204143652.386911-1-wafgo01@gmail.com>
+In-Reply-To: <20261204143652.386911-1-wafgo01@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Sun, 6 Dec 2026 15:26:11 +0800
+X-Gm-Features: Aa3M54oEGw4wH_fksqTkck3ZzfKDzye9qY57xMYIsbL5X3vT6Coq2sU8uvL4jAI
+Message-ID: <CABOQOSVfr-ryxK4WW22Dpnj64DsoyxLeB5+=V1QMxsXLakwuZA@mail.gmail.com>
+Subject: Re: [RFC PATCH net-next 0/2] Add Broadcom BCMBCA SYSTEMPORT driver
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	William Zhang <william.zhang@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
+	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Russell King <linux@armlinux.org.uk>, bcm-kernel-feedback-list@broadcom.com, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 04, 2026 at 09:35:07AM -0500, Steven Rostedt wrote:
-> From: Steven Rostedt (LLM) <rostedt@goodmis.org>
-> 
-> While working on my scheduler governors using Claude, it discovered a bug
-> with the sched_ext reweight_task_scx() function. It wrote up the change
-> log and created a patch. The change log is below which is mostly from
-> Claude, but I did tweak it a little.
-> 
-> set_load_weight() hands a changed weight to the class's ->reweight_task
-> and only writes p->se.load itself when the class has no such hook:
-> 
-> 	if (update_load && p->sched_class->reweight_task)
-> 		p->sched_class->reweight_task(task_rq(p), p, &lw);
-> 	else
-> 		p->se.load = lw;
-> 
-> reweight_task_fair() updates se.load as part of reweighting, but
-> reweight_task_scx() only updates p->scx.weight. So a task whose nice
-> value changes while it is in the ext class keeps the fair load weight it
-> had before, and nothing refreshes it when the task goes back to fair:
-> neither switched_from_scx() nor scx_disable_task() does, and fair never
-> recomputes a task's weight when it switches in. Forks copy the stale
-> se.load too.
-> 
-> There are two ways to hit it:
-> 
->  - renice a task while a BPF scheduler runs it, then unload the
->    scheduler (or move the task out of SCHED_EXT);
-> 
->  - move a task from SCHED_EXT to SCHED_NORMAL and change its nice value
->    in the same sched_setattr(). set_load_weight() then runs while the
->    task is still in the ext class but already disabled, and
->    reweight_task_scx() returns before it gets anywhere.
-> 
-> Reproduced on v7.4-rc5 under QEMU with scx_simple (switch-all) for the
-> first case and scx_qmap -p for the second. Two CPU-bound tasks pinned to
-> one CPU, nice 0 and nice 10, measured for 3s after the nice-10 one was
-> reniced under SCX and the scheduler unloaded:
-> 
-> 	                          nice 0    nice 10   ratio  nice-10 weight
-> 	no sched_ext (control)    2711ms     290ms    9.33   112640
-> 	reniced under sched_ext   1500ms    1501ms    1.00   1048576 (nice 0)
-> 	... with this patch       2708ms     292ms    9.29   112640
-> 
-> In the sched_setattr() case, a SCHED_EXT task switched to SCHED_NORMAL
-> with nice 5 kept weight 1048576 (nice 0) instead of 343040.
-> 
-> The stale weight survives wakeups and is only corrected by a later
-> set_load_weight() for the task, such as another renice while in fair.
-> 
-> Store the new weight in se.load at the top of reweight_task_scx(),
-> before its early returns, so that the sched_setattr() case is covered
-> too: storing it next to the p->scx.weight update fixes the first case
-> but not the second. The task is not on a cfs_rq while it is in the ext
-> class, so this is the same plain store set_load_weight() already does for
-> rt, dl and idle-policy tasks.
-> 
-> The bug was found by Claude Code while working on unrelated scheduler
-> changes. It also wrote the QEMU reproducer, the fix and this changelog.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-> ---
-> 
-> This is my first completely vibe coded patch. Working on my scheduler
-> governors project using Claude Max (thank you Anthropic for the tokens!),
-> the agent discovered this bug in sched_ext. It asked me if I wanted to send
-> it upstream. I first asked it to make sure that it was still an issue with
-> v7.4-rc5 as the tree I was working on was at v7.2. It looked at v7.4-rc5
-> and told me that it didn't find anything to address the bug. It then built
-> v7.4-rc5, booted it in qemu, created a test for it, and found that it was
-> still a bug.
-> 
-> I told it to fix it, which it did, but the first patch was a bit invasive
-> in the core scheduler code. I asked it if it could fix it in the sched_ext
-> code, where it said "That's a great idea" and created this one-line patch.
-> It then wrote the change log and told me how to send it and who to send it
-> to. It even asked me if I wanted it to send it! I told it "No!". (Does this
-> mean I've been talking with AI bots directly with no human in the loop?? I
-> thought they were simply cut-and-pasting the output :-/).
-> 
-> It noticed that the "Assisted-by" tag is no longer needed, but I insisted
-> that it included it. As I looked at the "From:" line, I thought to myself,
-> it's going to say that I'm the author of this patch. THAT IS A LIE!!!!
-> 
-> <RANT>
-> 
-> This is my first full experience with an AI agent doing code. It was not
-> much different than working with junior developers that I have mentored in
-> the past.
+Hi,
 
-I'm currently in Japan (I will present at OSSJ next week). A week ago I
-spent a few days of vacation in Teshima with a colleague of mine, who
-started working for my company when they were a junior straight out of
-university. Every time I hear someone comparing a coding agent to a
-junior developer, I think how sad it would be to travel, dine and go out
-for drinks with the sole company of an LLM. I think it's our collective
-responsibility (as a society, not just in the kernel) to fight against
-this dystopian narrative and refuse the future sold by AI companies.
-
-> I just told it what to do. It found a bug. It created a test case
-> and proved it to be true. I just sat back and watched the token counter rise.
-> Now it expects this patch to be sent with me as the author. I can't! God
-> Dammit! I entered open source programming because I loved looking at the
-> output from very talented programmers. I learned from them so one day I
-> could be just as talented and show off what I could do. Open Source is a
-> great place to find like minded individuals who are talented and you can
-> work together teaching and learning at the same time. I've always said that
-> my code was my art. I'm a huge advocate of "giving credit where credit is
-> due". If I got something from someone, I always gave them credit even when
-> it went against my interests. I love showing off the work of others too.
-> 
-> I didn't write this patch. Putting my name on it is exactly the same as
-> going to ChatGPT and having it create a picture and say that I drew it.
-> The picture is art and so is code. I will not claim any code created by an
-> agent as my own. For this patch, I'm adding "(LLM)" to my "From:" line to
-> point out that this came from an agent and not from me. I only supervised
-> it, I didn't create it.
-> 
-> God help us for the future of programming if most people entering are just
-> using AI agents and not ever writing the code themselves. The first version
-> of this patch worked perfectly fine. It was my decades of experience that
-> told me it wasn't proper engineering to do it that way. People who just
-> vide code will never get the experience for proper engineering. AI agents
-> could possibly handle these bad coding choices, but they are going to
-> compound and eventually these bad decisions AI makes will become an issue
-> even for AI. The reason I know these were bad decisions is because of
-> decades of experience in making bad decisions and understanding their
-> impact. I learned this the hard way and I'm much better because of that
-> now. AI makes mistakes all the time (I even saw in the logs that it tried
-> something and it accidentally deleted something it didn't mean to and had
-> to redo it). But the engineering design mistakes it makes now will require
-> destroying the entire project and rewriting later. Maybe AI could handle
-> that but will people understand what was wrong with the design if they were
-> not the ones that created it? It's going to be costly regardless. Tokens
-> had better become cheaper by then!
-
-Amen. This is a well documented issue, you're far from the first one to
-raise it. It honestly puzzle me to see so many people burrying their
-head in the send in response to AI, embracing the technology while
-refusing to see the vast amount of problems it generates. I'm cautiously
-optimistic though, I see an increasing number of maintainers who were
-quite positive about coding agents slowly realizing that this is not
-sustainable.
-
-> Anyway, I'm keeping the Assisted-by tag and marking my authorship with
-> "(LLM)" to make it obvious that I did not write this code. I wasn't invited
-> to the last Maintainers Summit so I couldn't voice my opinion on the matter
-> when they decided to get rid of the "Assisted-by" tag. One of the
-> complaints was people who vide coded didn't add that tag and we couldn't
-> enforce it. Well, to me, those that do that are no better than those using
-> ChatGPT to create artwork and calling it their own!
-> 
-> </RANT>
-
-This experience seems to have left a bitter taste in your mouth. I'm
-curious to know why you decided to inflict upon yourself something you
-described in such a negative way. Or maybe I'm misreading you and you
-didn't find it that negative overall.
-
->  kernel/sched/ext/ext.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
-> 
-> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-> index efa1d01d03af..81404b37fbd1 100644
-> --- a/kernel/sched/ext/ext.c
-> +++ b/kernel/sched/ext/ext.c
-> @@ -5019,6 +5019,15 @@ static void reweight_task_scx(struct rq *rq, struct task_struct *p,
->  
->  	lockdep_assert_rq_held(task_rq(p));
->  
-> +	/*
-> +	 * set_load_weight() leaves se.load to the class when it has
-> +	 * ->reweight_task. Keep it current: it is the weight the task takes
-> +	 * back to the fair class. This must come before the early returns
-> +	 * below, as a task switching from SCX to fair through
-> +	 * sched_setscheduler() is reweighted here after scx_disable_task().
-> +	 */
-> +	p->se.load = *lw;
-> +
->  	if (task_dead_and_done(p))
->  		return;
->  
-
--- 
-Regards,
-
-Laurent Pinchart
+On Sun, 6 Dec 2026 at 15:15, Wadim Mueller <wafgo01@gmail.com> wrote:
+>
+> This is a driver for the SYSTEMPORT Ethernet controller in BCM47622
+> family SoCs (BCM6755 on ASUS RT-AX56U).
+Vendor sources note this as systemport v2, but since there is no name
+collision with bcmsysport, I guess it can drop the v2 part and just
+use bcmbca_sysport.
+> UniMAC is the same as in bcmsysport, but the DMA engine is different
+> (DDR descriptor rings, 32 byte RX status block, TX completion written to
+> memory, other register layout). I made a new driver and share only
+> unimac.h, like genet and bcm4908_enet do.
+>
+> Questions:
+> - Is a separate driver ok, or do you want this in bcmsysport?
+> - The controller is reset by the PMC in the vendor code. I use the
+>   TOPCTRL flush instead. Is that acceptable for now?
+It might not be not fine with TX frames still in flight.
+> Only one RX queue and one TX ring, no Broadcom tag yet. Tested on the
+> WAN port of RT-AX56U.
+>
+> The board DTS using this is in a separate series:
+> "ARM: bcmbca: Add BCM47622 SMP and ASUS RT-AX56U".
+>
+> Wadim Mueller (2):
+>   dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+>   net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
+>
+>  .../net/brcm,bcm47622-systemport.yaml         |  57 ++
+>  MAINTAINERS                                   |   7 +
+>  drivers/net/ethernet/broadcom/Kconfig         |  13 +
+>  drivers/net/ethernet/broadcom/Makefile        |   1 +
+>  .../net/ethernet/broadcom/bcmbca_sysport.c    | 891 ++++++++++++++++++
+>  5 files changed, 969 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+>  create mode 100644 drivers/net/ethernet/broadcom/bcmbca_sysport.c
+>
+>
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> --
+> 2.56.1
+>
+>
