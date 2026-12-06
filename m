@@ -1,104 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796530921;
-	b=l2CPuO+QwdNSuGUTraSo1E4tU7hjMv7xI1mWgWpx7Oje/rK3zuQ73lZ8pg+/6rfJE+li
-	 aBTRHtRBAqzRNUPks79UTDyPaq8AcK8ohSWFUWwwR10RKZFE+rQuytbceU6hE23Yuh+nl
-	 G1mOm6FSpqUBgUyKaQHnRfzu0if71yU5/vdGrPlTHi4JCFKXTVxqs9xrh4DRh9uxSXOsp
-	 TId2cjXMbaLSxEejHemwj2NqWPHytkgtrY19IcFnhe4wt0QKCFAyE2cp6Oh4dwTXb86tZ
-	 iFNIz6ElnoqU5ot2mUktOq1pZrWNQvfWviODD1N8El+2BC5zjhFe48aBn01izAU0lcA==
+	t=1796530964;
+	b=G7fA9BV7mK68YQsHHGX0GMa6ClYcpXQGuENZwKFO2PoCSPEJxh9mEsvWB7CdtdJ+hBV0
+	 oC34veCb440dOvqXZygvmaRe17vw6aoP8UBiFs0JgT+8orXRr44fdIdQPfaZJSBplmt30
+	 +nhvKH/yi+ilACS0C4oROiEaXmE9OkWi3jTktQ75pvcYqTSc+Bhuv+CiZxXGqxWTKSINS
+	 yUSzeU4S6HGFN/zx3ZcceYqnzHDhaHRZyz8Vn104JxSdA7HxRIvH5H7ngdPGjbq9jFgIy
+	 fqVhZBRiP7zCzGDxpfy0xhKm6GIBofLXzb8bVOwqWbjOiRCMlSAk2tONNiGEC8RtufA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796530921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=In3nX5z1wvHGAvaNUEckwqhLuN+HB57cm3BNVay8CtU=;
-	b=eXrU45aDZ4s8ewsVQpR2tp9xt6VvZb+Fn8HijHnrvXdx1PwtAnTjsn4pBsizYLcFqzBS
-	 pFpPXp4dTZo5d6RIAJt99d+a65OmCP+PUoQkwtZqIL631eOSQ+Y199eQtaIAJBe6nXW91
-	 zXkfgIJnbySeVD8QsezLL2PPbuPO9PdjJ/gwgI+idZ8dj9Ji/IVEPvQMZ7ozYcbz91F1m
-	 RTST8lRWfST/qr2EZhXDmFablwueFG3JUPemrhhSLjlIIoIpQ1N5YDywF38L/st0gGDkG
-	 8JT1mtiHASts9CQWfXHiDBcHBftGYoKxsT/AwTxNbM9mpW0W4LXMm3phLX4esG+gWwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796530964;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=NsEFRpRJ4Q+4eeePV8WgUomX6e+0bl8Ongbu9Gh090M=;
+	b=1eO1xUg0wffFo8Yljb4UtRLVQyBCP99x6YxmUMZR7VG54SZwCgvk5dLaRmqaHIAnOTeX
+	 DWakJgBW/KJghx4ApdonJcbpGmflXl4DfBTXcpUwGv6jZnoadfY4V+Q4+uEdJqHJ+kU/5
+	 2lMrAVWmG+sgAF8GcxcOMwP/lnLkP7liJYHEDdm4bed4nS3KHAmJM7UPiYvt9ZQaUl9lL
+	 XgdOvYphW7hQRzBBGCQ4dZsjacivWsKzTJOA2+PMhwaePjHl/p1u0yuZ1TEXnc4mLuR5k
+	 QPsU/7ojFv9ukA6HQwWZPC6jBGpkkXAPHA1BTVMSv+v7sUwjY/hnGMVwCWJ2qthbF9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeyNdBSV;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hzBEM9rQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="CvP4S5d/";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847A8606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 04:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 847A8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FE0606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 04:22:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71FE0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeyNdBSV
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38747f42472so3680255eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 20:22:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hzBEM9rQ;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CvP4S5d/
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B63QEiZ1815990
+	for <linux-kernel@vger.kernel.org>; Sun, 6 Dec 2026 04:22:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=NsEFRpRJ4Q+4eeePV8WgUomX
+	6e+0bl8Ongbu9Gh090M=; b=hzBEM9rQHQY7R7KftxGjLwrvAYKrOO5807FNijf0
+	MwWNSKmNbEZfQN9WH4SeE1aBsrVvHG9LgGLnSOWMaf6PET0LhiL2qjFS10PITWFH
+	maM+sfgjaKeU0OJmqYR2z0kFvRoJEY0jue89zCV9M42Ck87uxJpg6shPsp4aHhwJ
+	P8VdJonM9HKbs2mo2pw9/JtEOpPbv0toY2uJgOIwSyshWDd8Lxj8F5pyUlgM0Fe/
+	GsCwv5w1nhkXl7Hl4hPhqCjTc0aqpl/S40vQZ/blqbsh3yZtP8hwZzMUQI5IwrIi
+	8a1m7ub1g6a1nGeYkuwwIPkvBybC9WhmRvWshYRn/+XE/g==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbshjrhn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 04:22:43 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-30bcb065bfdso3020703eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 20:22:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796530921; x=1797135721; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=In3nX5z1wvHGAvaNUEckwqhLuN+HB57cm3BNVay8CtU=;
-        b=jeyNdBSVPSC3TsOUHCMVh6MV7BEfUkFK+9TvxDQuW1wFPf5/dCUHlzGmV7pFbZ8zyl
-         BwhILV6H3+aBD+Uh6PzXdyEMj7IhUCUSoXKHiIVahzhlQgeuVOJH69TFMnJzKJWfcLAm
-         bRzRcuE2oedap5zniNWqDQq9epAtHtGYjx90IwjZsARtngRaemYEITCFpTisczOcGrmC
-         2r7LEwA6CI+IC1dZ5K5Vf2x7t2aqkWivnSlPzvJGj0PLMOggs7/zKiRmCPZH1mqWbObr
-         4Sr+mlSGaXti2238+flgmA2KdYhbRkl0Q7vQvTATP54G1EG8q8iTumN5P1fKDRvZtn05
-         9U/w==
+        d=oss.qualcomm.com; s=google; t=1796530963; x=1797135763; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NsEFRpRJ4Q+4eeePV8WgUomX6e+0bl8Ongbu9Gh090M=;
+        b=CvP4S5d/b8WADkNv4Tk5Qxo/DBzZTTNV7pDhZlKRrkWb+QMd9BGBtmaM0711xCJofv
+         t83PG87mHolOXIBkfrMkMfLqQCkNEIapffVuDwWuZiExRJq67UfT7H94j5E94u6dyaMZ
+         LRorsgwpntqcWMB9M2UF/BCyVMUmmYQNP68attkcYMdZsCdZ/FUFfo0Rbax9Ryrqgf6H
+         aMBK2S+mnwuFNqV7K78RqdLWcNoAyGfNmSdmZ1SWhfUAwBBDMCok9CubexLZ33ZOQhCc
+         4Ssm2ZW/EFSKDH9P6PWBYBXHNnKjVwv8rKw3KxZbYoMsXqWkTEYr0mH91Cv0l1JM2fz+
+         tlOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796530921; x=1797135721;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=In3nX5z1wvHGAvaNUEckwqhLuN+HB57cm3BNVay8CtU=;
-        b=tEF/T6AK8w9qJO0sr00WzLZfqEXzI7R5ciSNaCPABtNW47bp1R32o6aq7F7nui/yVL
-         UfQdnCS0NnWhfEp5mAvck4S/6shy7lqd5fvFsG0YvTppYqi5lmBDryfjkIOa8lUzWEKZ
-         Dj2pPmJivSoEqnm3gcBU/yQGX6WH8C9ZiS5zMtyUcM6RGzET/Y3xtDsMvpeO1SDEJE0S
-         I39LkpmPXd2wbE3UC3BJckH4DzUFtulnpcMbgMJbdAGZ55NonCQa3RJTFuWDEXekAuuP
-         OSupLVeZNzoylVl+rvwSnY+N10t6RjUh6E5tJg6CWvedFmDGjWn3p4ockn5yHs85XqLX
-         FQyg==
-X-Forwarded-Encrypted: i=1; AL+hErHilWCWs20MZL1yrMfSRL8Ehxam5stwjcTM5zSVXghZJ6e7neUoluxqaMDwmcH6jFCleRA7KPYA0/5q0do=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxionwp6Cqhk7XjeiuHjvKyVr4aduopSY7bIxLVO+ehAvzZxoX
-	NLI0Sn4N2b+HZ2ZANt2vc/JYMXLW644XBoTrxvGHATQyDBgL+iIZO88B
-X-Gm-Gg: AZFdTZfPR52ceFN2EYW02uIGb1idJjUnmPZV/hJgBy1yHyfXkXyhXLmBrP9wK8iqsuP
-	igPcmlvt/ZmuDB44lKjPHPATXcg0VFTvioPEyl07mwA9YLZnkR0/2TnqTk0uYqtGmOUGSkdY9dI
-	ufD+Sx4qkZ1HjER5UAQC/hfe3uwkzLiVM0AyX4E+udH0ipeyi6d8O/Q2C1EzrfvfYa1Ll7OCMLB
-	IhBDfdUNg0dgBKN5oCtvNXKei+c7fCjteJj3jYga1qJoDTGV4UJNyFcRkzxdS6Tj5tntGL3Un3t
-	AdM0dGFpmtpcyQty7panHFJvQBbQW/9dKmOpTYwrQnVDSQk6HbiS0js38sSf0y/MlqXIML6YoU+
-	cg1eBWntAK/gjQ9kVRwZTxtpG2oaI9jIsZJ/z4X2uPTfzyi4pWTmEyjs7ACThnScnncq2XZYhlc
-	wyOk3sOGj4YX3eqSD6Kj6cE0FFtynMp4wW5yINmrzkBMjyE6lLpB+b4joh8hFqsWx8tt7Vh29kN
-	9s7GJNUwfK9OtOEoyAydTEKSKNA0VWhKMIb144NilE82YqughYZIJbmQXv2nC4IfdbkWBbX7ECG
-	6m6vWdm61Lb7tPHS29S9JFYj59lTv4YRadFHjrtseUDP/jf70vN8f9Q1EfJoNiayaw==
-X-Received: by 2002:a05:7300:e116:b0:386:b429:fe0 with SMTP id 5a478bee46e88-387521656bcmr7441758eec.16.1796530920508;
-        Sat, 05 Dec 2026 20:22:00 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm28661760eec.3.2026.12.05.20.21.56
+        d=1e100.net; s=20260707; t=1796530963; x=1797135763;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NsEFRpRJ4Q+4eeePV8WgUomX6e+0bl8Ongbu9Gh090M=;
+        b=J60MI21c0IjFpqLFqYbvTqb9rizNYgTj/OwtCxKzLEgIdQirBhKtjh4dP5N79XBQ9X
+         Ezf+3MNE/HIPD78ZFXd6n29wmXRJw2D4P6xX5dhdRNFYBojqTug1UhUGBFQ85j0PGX72
+         RC5hCYsl0aCaxgeawLlHgRr/Nf7M2i4qmIUquuolS8+fu6gp5SDYNND78mWlgv+wJVtq
+         //Y0+Dao08n/M4uWka5Qf8+moerKTDHegTDdHOMfeLI+f7aa+Wa5Vpih8CWL9cwCrCH4
+         TzRedVJZGVDOwpqahlkH8K6ZWxpoETgHUxGXHtX8VMJgdGerKSYRx6Utt9o9YVkRRhHt
+         UFxw==
+X-Forwarded-Encrypted: i=1; AL+hErGSIaUzAFs8frd+7GrVAdAYndN1egniIb1AmvXDFnTw+j12nTLwJXBLJzydgYVXq9BlVQa2CT+jKnk8Lxo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmsBPIUp16CnAh/eLntwGi+hCExESx72NdP9AXuu+VajiV90Dl
+	L3Q5W0S+cmNDFKsrhgDswv4NFQRfYcGGyGW4/KhUc1hVco/KqUkbBYLPh452kB3fwAnDwCe/fuZ
+	2+bcImrm2/p9wUAcl6Qh1zSPPSNKXK3S7UGILtLt53a0lhVJWEupvpayxNGSY31kNJsY=
+X-Gm-Gg: AZFdTZewZsoyvSXbrAJ9z0r6e0D/mnuDQtIIxqlV3C+/03KxeTzgDS0whub1CDRFGke
+	Aw1nBgbh52N67LMuUJuKKgIoJDUjxsg+1XYqJr8m6foyr15FA07+9eRUZJXIpOuxedk6qA878M+
+	XoBv3vq1N2nhccbx/R5PDER13JJQN8UW/PBUI6EqF51Gpn6DpNY0qI9RE8bZJdM93fLwGe1pXx2
+	kApndocGujFniNwnSvhGUbBO7LnNSOc15mcKoiBgJItHryHCk4kwMPYvyv6JsQ5px24eGnePr90
+	v66RvjwJ3hsgOs1NOnL6cfJfsDHKFuPijVI5xhxj9gULic+H5cqdm31oeDj0tfbe765n0+pdQlT
+	PXfoWyuRKVB19JoHrqZJMnQTG56W1g/HhbUjpYuSNoJDmoqouecyn7McTRjv3hX/DaHgKAzub5D
+	AyOxc/bKE5X2KF98rF1tBm
+X-Received: by 2002:a05:7300:430b:b0:386:b7d0:adb3 with SMTP id 5a478bee46e88-387521e1bcemr9373024eec.30.1796530962717;
+        Sat, 05 Dec 2026 20:22:42 -0800 (PST)
+X-Received: by 2002:a05:7300:430b:b0:386:b7d0:adb3 with SMTP id 5a478bee46e88-387521e1bcemr9372985eec.30.1796530962161;
+        Sat, 05 Dec 2026 20:22:42 -0800 (PST)
+Received: from hu-petche-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm24545576eec.6.2026.12.05.20.22.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 20:22:00 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Kairui Song <kasong@tencent.com>,
-	Kefeng Wang <wangkefeng.wang@huawei.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] mm/mincore: check each page's own swap slot in a large shmem entry
-Date: Sun,  6 Dec 2026 04:21:54 +0000
-Message-ID: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Sat, 05 Dec 2026 20:22:41 -0800 (PST)
+Date: Sat, 5 Dec 2026 20:22:39 -0800
+From: Peter Chen <peter.chen@oss.qualcomm.com>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Johan Hovold <johan@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Udipto Goswami <udipto.goswami@oss.qualcomm.com>,
+        Jack Pham <jack.pham@oss.qualcomm.com>,
+        Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
+        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+        Prashanth K <prashanth.k@oss.qualcomm.com>,
+        Elson Serrao <elson.serrao@oss.qualcomm.com>,
+        "cros-qcom-dts-watchers@chromium.org" <cros-qcom-dts-watchers@chromium.org>,
+        "linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+        "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 0/1] usb: dwc3: qcom: Keep wakeup option default off
+Message-ID: <axTjD5Ha5j81qjRx@hu-petche-lv.qualcomm.com>
+References: <20261110092157.2989350-1-peter.chen@oss.qualcomm.com>
+ <avUMs981FKk7Kr3a@vbox>
+ <avV0Y5dLG0HOD1ny@hu-petche-lv.qualcomm.com>
+ <awT8VH-ZccQXmw-G@vbox>
+ <awZoaJ6Wlfuxvuit@hu-petche-lv.qualcomm.com>
+ <axDSf7Fdaht9Qd9D@vbox>
+ <axFVN1Hexh9T9WmH@hu-petche-lv.qualcomm.com>
+ <axIqBQ5A2xrEd4XD@vbox>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,106 +140,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axIqBQ5A2xrEd4XD@vbox>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAxNSBTYWx0ZWRfXwF9Xb15QpOf8
+ kkTw+rUviP7TbahtOXISCPlxHP8o41Bg9l6FRi+USSJK2Chk4yA+zDrSqXO6zoMjxW4mfB/78vT
+ qbmEtk9pNeFIVtZeGfvF2LIKxt6tSwI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAxNSBTYWx0ZWRfX2WOe0kOOiZKp
+ zoaWw7glIvUacoNgkhATbHmIhCqhkFrK/1jyuwWbYJ+NR2pyq8rpEIQMmYZiHqXkC1wEjhIAssu
+ E+R9KtYF3VbRv7PxoeyM4pw7DGhM+GrLpL5Bnqs2XQHx+GTExYKvOtJdUGN80Adxya3kfpdZ77X
+ Ukwjyg2XfpIbIip83FxLVKVJD5XcY67kZ1n/HRFG1QrkDQ+B3EsEEBu6VdDiqOVUGfdfMd//lQ0
+ IYS9Xqklavc1sdrUxvCExssCoBtLb+lcEKKiM3ofhdr3zwqHdskEnaTbTIxZAEeZNV560oq9lLP
+ IDOhvaLPY42zETqYnrHsvnu2SmKJGa7gNeL8QW1oy7QDDzHk2bvu8wvxUuKkVg73xx5yOKYBBnJ
+ lErvEHNFj4U/E+loEifqItT0XqOjTk8DckGeXDX/syCjEfEjBAcSOYfaU2C8HhTX5l6Xt3TYjLs
+ GQCO7ZAbek8j3CQISAA==
+X-Authority-Analysis: v=2.4 cv=ONiyTiaB c=1 sm=1 tr=0 ts=6b14e313 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=OCQ_-0m32_B1aKyM6iYA:9 a=CjuIK1q_8ugA:10 a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-ORIG-GUID: 2xN_YzlIcjjQlxSnV_hEylJJLKqPWySW
+X-Proofpoint-GUID: 2xN_YzlIcjjQlxSnV_hEylJJLKqPWySW
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-06_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
+ impostorscore=0 adultscore=0 clxscore=1015 bulkscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060015
 
-When a large shmem folio is swapped out, the page cache holds one
-multi-index swap entry with the swap slot of the first index.
-mincore_page() gets this entry for every index the entry covers and
-looks up that first slot in the swap cache, so every page of the entry
-gets the answer for the first page.
+On 26-12-04 03:12:35, Thinh Nguyen wrote:
+> > 
+> > If both wakeup capability and wakeup option are decided by glue layer,
+> > there is no reason dwc->sys_wakeup existed for dwc3 core, and there is
+> > no glue layer user for that. But there are behaviour changes, I am not
+> > sure if there is a regression.
+> 
+> We should keep sys_wakeup. It tracks the platform default setting at
+> probe, which the gadget start/stop needs. The pm_prepare() change only
+> affects xhci in host mode.
+> 
 
-The swap cache can hold some slots of a large entry but not others.
-MADV_WILLNEED on shmem reads in only the first slot of a large entry:
-once a 2M tmpfs huge folio has been swapped out and has left the swap
-cache, MADV_WILLNEED on its range makes mincore() report all 512 pages
-resident, but touching page 255 or page 510 still takes a major fault.
+First, whether the USB is as system wakeup source may be decided
+by user at runtime, assume there is a system option at user menu
+for wakeup setting, the user could change it at any time, the
+default setting is not the final setting, do we align this?
 
-Add the page's offset in the entry to the swap slot, as
-shmem_swapin_folio() does, after checking that the entry is still
-there.
+If the sys_wakeup tracks default wakeup setting:
 
-Found, fixed and tested by Claude Code, I handled the review process.
+- At device mode, if the default wakeup option is off, the wakeup option 
+can't control it at gadget start/stop, the wakeup option will be totally
+decided by user option (/sys/../power/wakeup), could you accept this?
 
-Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
----
-Tested on mm-unstable 2d2d9f22c9c7 in a KVM guest with KASAN and
-lockdep, swap on a loop device, zswap off and a huge=always tmpfs. A 2M
-file is swapped out with MADV_PAGEOUT and memory.reclaim, then gets
-MADV_WILLNEED. In three runs on each kernel, mincore() reports 512 of
-512 pages resident without the patch and 1 of 512 with it, and touching
-page 255 or 510 first takes a major fault on both. With huge=never both
-kernels report 512 of 512 and take no major fault, and the mincore
-selftest passes on ext4 on both.
+- At host mode, the user decides runtime wakeup setting and we don't need
+to block any wakeup setting at code, and xhci follows dwc3 core's setting
+at pm_prepare(), the sys_wakeup isn't needed, do you agree?
 
-This only tests that pages whose slot isn't in the swap cache are no
-longer reported resident. I couldn't get a slot other than the first
-into the swap cache while the entry stays large: MADV_WILLNEED reads
-only the first slot, and with swap on a loop device a fault on a later
-page splits the entry. So a later page being reported resident from
-its own slot is untested.
+> > 
+> > - At host mode: anything the user writes to xhci's own power/wakeup is
+> > overwritten at every prepare. Before, it could be set independently of the parent.
+> 
+> That's intended. The controller's power/wakeup is the one that we should
+> check. The xhci platform device is recreated on role switch, so the
+> value written to it doesn't persist anyway.
 
-This leaves MADV_WILLNEED as it is: it still reads only the first slot
-of a large entry. The patch applies down to 7.3; 6.18 and 6.12 need
-their own versions, which I can send.
+Agree, although there could be pre_suspend script do that too.
 
- mm/mincore.c | 33 ++++++++++++++++++++++++++++++++-
- 1 file changed, 32 insertions(+), 1 deletion(-)
+> > 
+> > - At device mode, current wakeup option depends on whether gadget start/stop
+> > or without binding gadget driver. If delete dwc->sys_wakeup, it
+> > totally depends on glue layer. For commit f9aa41130ac6 ("usb: dwc3: Properly set
+> > system wakeup"), it describes a bug of enabling wakeup when gadget driver
+> > is not bound, it seems some other places enable wakeup option, and read dwc3 wakeup
+> > option, do some settings later. So, I am afraid there may be regression
+> > for platforms which set wakeup option default on and rely on dwc3 gadget driver
+> > disable it.
+> 
+> It's not affected if we keep sys_wakeup. For qcom, device_init_wakeup()
+> should be moved before dwc3_core_probe() so sys_wakeup matches the
+> glue's setting.
+> 
 
-diff --git a/mm/mincore.c b/mm/mincore.c
-index 0fe50f8a7e62..249078990071 100644
---- a/mm/mincore.c
-+++ b/mm/mincore.c
-@@ -85,6 +85,36 @@ static unsigned char mincore_swap(swp_entry_t entry, bool shmem)
- 	return present;
- }
- 
-+/*
-+ * A large shmem swap entry holds the swap slot of its first index. If the
-+ * entry at @index is still @radswap, return the slot of @index in it;
-+ * otherwise return the slot @radswap holds.
-+ */
-+static swp_entry_t mincore_shmem_entry(struct address_space *mapping,
-+				       pgoff_t index, void *radswap)
-+{
-+	swp_entry_t entry = radix_to_swp_entry(radswap);
-+	XA_STATE(xas, &mapping->i_pages, index);
-+	int order = 0;
-+	void *cur;
-+
-+	if (!softleaf_is_swap(entry))
-+		return entry;
-+
-+	rcu_read_lock();
-+	do {
-+		cur = xas_load(&xas);
-+		if (cur == radswap)
-+			order = xas_get_order(&xas);
-+	} while (xas_retry(&xas, cur));
-+	rcu_read_unlock();
-+
-+	if (order)
-+		entry = swp_entry(swp_type(entry), swp_offset(entry) +
-+				  index - round_down(index, 1 << order));
-+	return entry;
-+}
-+
- /*
-  * Later we can get more picky about what "in core" means precisely.
-  * For now, simply check to see if the page is in the page cache,
-@@ -109,7 +139,8 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
- 	if (xa_is_value(folio)) {
- 		if (!shmem_mapping(mapping))
- 			return 0;
--		return mincore_swap(radix_to_swp_entry(folio), true);
-+		return mincore_swap(mincore_shmem_entry(mapping, index, folio),
-+				    true);
- 	}
- 	present = folio_test_uptodate(folio);
- 	folio_put(folio);
+Yes, if wakeup option is default on, the device mode driver sets
+wakeup option at gadget start/stop and without bound gadget driver
+situations correctly.
 
-base-commit: 2d2d9f22c9c7ae457ba93480ba82ebf57cbf0df8
 -- 
-2.53.0
 
+Thanks,
+Peter Chen
