@@ -1,103 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796534132;
-	b=BqAy4U/F1GYqeRnZ7dRy+HL7OFnKFoHy17hFfrpmCKftYPdH6IVbsH9yIMLRP1LNs/E5
-	 rceodi0LfRFHVVWbhcRa5hJiTZyNXA41cztWNy0SVM0o47SvM+JON12cK6vn0QlPkaAbS
-	 cGTsHL7v0Xo+dVUqDLluxm1U5Wh9JlMRaHa0+1dv+nCsArtS8PiZbJ9eqiJOwyKBC2T72
-	 I1S/EapXOtx8mUqCoq9CwC9jYi8lqQQzrr1Y7rW+ELMvp55jwUuUwKzA0YTIXnTW2f916
-	 az9ZseRY38Cv0worJRjUArEA6QnEHRk9NlPRbpBKcMYg4WkCh91wY6wCTvSRzrLoN+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534132;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6DaVfJAkn4B1cULfV4lI6e09Qf2K25nf3ReLgVE8/3I=;
-	b=0/t9fvOc+5dZmETJPJefMUkGw0V8+Ym53C/umUYPRC/6T3YJny/FNPrsLH4WVFRV/neE
-	 8DwEjPYySl5DLQ7F2JkusaXXwWGMi8sHXKuC19KELMSsRoxGnzPa2Rme/r4ZHdR9ObB+v
-	 tsj+bR5KcyCJgY5KK6njKbfAe21O5k1ozhpwzLVRJZ162m5L36OvMKwMmSXD67eJoYv1Q
-	 QvMwij4NkjF8dzqx3jlQnl7i5Ib28q+D/xXkhO47Ex9Q0CV2/4NKC9i2ckVeRtwcLhgwq
-	 A4Xh+eSA1SM4FoXDpEJKW+CcM2HYyOOCukngzr0hetOLQe0iimDl/QsSQN7PP+RbkbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=35t7MS2N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.56
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013056.outbound.protection.outlook.com [40.93.201.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796534137;
+	b=sYqKwXyThKtzyDAbXwsmzT7AZMX2gmFOeE/97zJ4TePDcqxjEA0h7fgYnzWhLjTKKTxi
+	 8GzW4GAwGVPbzXPlgxgTpsMHoLqaNuaQyjYhDLyyEI3CY5DXIpFKx3DB5SM1kgJsGLWfU
+	 nuupRjlc1wxpAGr766jh+mbdrBXzCoEhTOJqbUVCvgoserJ8F1xLN0ZqMQMRQe0bpLAU2
+	 8GistocA3fQXut+z+fen/RpjcAtoTPQB6QrEsl8DeYfgp1Y5quJO0H7f1IgQsXUpXKdNu
+	 CZ8WO2CLx9PaJTDXkGJdBuZ+8mikrDQbT3H6Y37rxn0imp48HnYx4GmMpHbmGpilP5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796534137;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=FoTrO3z5IJYWUUxKXcN4NoJnVjQSQRF43iX87cBbyEk=;
+	b=q9b2Ir5U94+Ify+6t89a9potc7a3y5glffsMVEylTjPJXd2NF1bbqHFWvCkrF+BfWzZd
+	 w1iao10yQsmTSSHtCYcE9GR22+3Yzr/1+F623WPVRTqJQF3qLlOBv26yXX8bIx7YmbEug
+	 cK2twy5TfWRPbjGL0s/HHNur4ILPnMWo4GrwSZcvFlQ4JrMkrzM0D/8SpGB+3OqFqyp24
+	 hjFtagCPDVz0iIyk777XVMYQM8EgiCZy7LyCP+KeZBjqTumhW8YsI/f6E6UzXBtXh4+1I
+	 ZUgMEe9/5zXvAD2QbN2uY08QEbPoSf3QBP0EzPEgBBz83jG1dw++91G5h1WuEd+q1Mg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ejl4rTdQ;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92945606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:15:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92945606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52289606A685
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:15:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52289606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=35t7MS2N
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=voSTyo1FlagoiDHMEEB2XNhJbFFKC0ckG+QoP/IVU3C1kaRDL4L90sfLdgYk67IUBm/5CwkFueCmBT8F5REaghVE4jFhQtsK9IYbhkMJC6xuTOwsVuse2EvJldyrAcWhoj6753ZCtJ+1b3epfA+vmh+BszIY0uhVSNO03g6bP2aj+tPsR0jCwFkirIgBTn4H6Bx5m80uQf4NR+2p+4RfBB6tVLm9R5IRJZbsU15IPLnichTPPA7hT4aK7BFEGcLx/o4TusheA+dOlPHaEn8H2+19G+x1RmX3+uX2gxj9EnUiOP5V17xFePKFzk7qTTKB87EtTQcTTta19UWNfbszqQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6DaVfJAkn4B1cULfV4lI6e09Qf2K25nf3ReLgVE8/3I=;
- b=IEVoGCMMslfgihoVrJXdXynswIPTIwflHQLV9C4EIQfxkq1qCFNNjXRh3sxhOEIQdiYTsEr9AUTq9hfV1pA/dTFTCQsE9DCCC0NOxSBrg4EfKZ+JLYUP0BN32GzmoIZRCLZPP5mpEjpIVd5V4WZqyTl5b3kD1Kn6jvc4sgifJV9bc/PZ0XeE8JAgDV9J4DXMgpB6yyh+LUb29ia1kIMwceYwSPMFwn0QlRFiK+11QEheKhtSZXRUejqcmn0/kkj52Ml3S+QjdpCLG8hbSwXDKlTZYSDGkzjd4ZRvrZlKbpvmZ216Ot4Omjve69pAJG4aVqcKPoV0sBKW7KzDcZGdsQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6DaVfJAkn4B1cULfV4lI6e09Qf2K25nf3ReLgVE8/3I=;
- b=35t7MS2NKa5oWUPDTbqFqsMbt6jdMRP3Vy6QjvUbMv+A0+KzBJf/498ep0GjXZz2k+lXcALholpN4Jjs4jNsDy1jkju1h0/ak/I2VDK1mlqpLcETU1Gyo3IQftGjeDnImSB/fPPdVSuYJpyJ+wnFTb3IbXuBoubtU4WoCRtv1VE=
-Received: from CH0PR04CA0002.namprd04.prod.outlook.com (2603:10b6:610:76::7)
- by CH3PR12MB9027.namprd12.prod.outlook.com (2603:10b6:610:120::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
- 2026 05:15:28 +0000
-Received: from CH1PEPF0005BD62.namprd02.prod.outlook.com
- (2603:10b6:610:76:cafe::5e) by CH0PR04CA0002.outlook.office365.com
- (2603:10b6:610:76::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Sun, 6
- Dec 2026 05:15:28 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CH1PEPF0005BD62.mail.protection.outlook.com (10.167.244.251) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Sun, 6 Dec 2026 05:15:28 +0000
-Received: from purico-9dcchost.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sat, 5 Dec
- 2026 23:15:27 -0600
-From: Melody Wang <huibo.wang@amd.com>
-To: <x86@kernel.org>
-CC: LKML <linux-kernel@vger.kernel.org>, Tom Lendacky
-	<thomas.lendacky@amd.com>, <ardb@kernel.org>, Melody Wang
-	<huibo.wang@amd.com>
-Subject: [PATCH v7 09/10] x86/sev: Allow the guest to configure interrupt vectors for the hypervisor
-Date: Sun, 6 Dec 2026 05:13:11 +0000
-Message-ID: <4007c93239e0ba37e4ae0abe28917b1090d277a5.1796524449.git.huibo.wang@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796524449.git.huibo.wang@amd.com>
-References: <cover.1796524449.git.huibo.wang@amd.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ejl4rTdQ
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38699cf08dfso3311363eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 21:15:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796534135; x=1797138935; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FoTrO3z5IJYWUUxKXcN4NoJnVjQSQRF43iX87cBbyEk=;
+        b=Ejl4rTdQehH9pVGmUg2Y/GISduv3dsSUUlgOHtkGkUnIjjtFIHAtJxWf2dMeAg+MXt
+         8nzybU/tI17V/a+DK+3QPd93P3YTNPoKDg+2C95Jl071W8iA2e95QZBSifVFVbI/ZsDH
+         IkBT17IPvfp3PErToLnr7rPEDBDDlr7rWTkKDYGxMGkr/OvaIeY7pZwzxvl+tEjxi9+T
+         eyofe/Y32g1MD0IwA/k+0gcsY9eeBBvLgbSteh4lgTKogRUMhdkkmXc/WRrM+l6emciB
+         cFLvJmVvQG1QCgsWSlrfEyu+4B4t1osrHwwFTttt6iIedAZteKwDJHyr4V9ewCKj3zem
+         fCfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796534135; x=1797138935;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FoTrO3z5IJYWUUxKXcN4NoJnVjQSQRF43iX87cBbyEk=;
+        b=w1c0un4LMPX6l+paLeCbEu8/a5z/Wm12bNEw0NniFvLnGdhPnIf7mnfupQrolL0iwz
+         wdYZ56ip1TqDJ9UOCkV1/o7wnLmn2bgWPsEh4gLGV5/0gPyJSP4a2j4NABv+RIx1OdKR
+         6OvySKtfBQQFVIyQ0GMNQthPjcKEJJ2EkT4bK7Kzd2FIYTYZFc22o38zUhbhxbxYKS9U
+         Owl04tt2ExUM7/WG8Dxlw8nETseR8xAJ+5NKixiy9xA7rN7+KJCaL7rNYNxxrm5tpjI8
+         PmsvsBU3lzj6wPhHA3RbCNwrtkmvvmwID4BPHvprI1erJIcPatty++Tdd4hZ3Znvk+Ca
+         Wbxw==
+X-Forwarded-Encrypted: i=1; AL+hErEGmi2sTqYHP1ayjLti7WkRhVvKz1C1RDNz52Q0XS1s/dK5t5JtWwRXOnK8ZHLDeUTIwbdlnlu6Sit9awk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwt7sV0H/jRYnLfqK16yntgaHmc7WxOgQM5MbYXyV0Xp20y60j
+	8pS6YS7LLDS8kvUdghz5iGYVpGYtX8TnoWjGspu6qhl3ViWCj0AVIYjr
+X-Gm-Gg: AZFdTZdNS5yWEnBzkcU86JshVYW6GmxcHLmBcCipVTznq2jQ3GtZ9j2+wJyi4g6F2FB
+	p6dVW75IhkcPv9ijbGca02nbESfIzWMaSUi308efbbnl39pKHJLSjC627zI20FKEb+VLorozy57
+	sr1I18MT46zV1fEpjX2g7FCealfpLJwmBEOUnFRfFt939a6bo5F0VLfbGenDzWtMmSobNF8rPmg
+	B0txVsYyVo2QwH61b3l01A/kIhpLApeNLZ81OZumoeedyJyxuionQmmnXkp5IUFP241kNvcxcwy
+	9OZd0kMgIbyzC1I1cOo0QBmxxcx6ciHytrdlvvrtSM9VoqEpvRcGBbuKs3nGHqRqMwYkK71Q9fD
+	/60zwLq7nX6wRF0qvbjmxJ3pN4zY+2ZPa/rERAZhpY8W8VoBasVRwPsUCEjEnXwTqemDE7yAPyN
+	DWRL3RQxZVnsZiXWeAbBYt2MFFzEkOCdCkRfIOxShbXHgOk4bWaaZ0LvmikjzWE2qwbkg5qgqfu
+	nCUtmYW9HPNixy/5oDBX4XdoyDISQX+nI5tgKpN2cxFx18GZYQnbURUjw/70KKTIRLeKogS/zzR
+	WcEp75ACv7Sp99xQZKc3mJbub0OmI+TGlfl+ssAJSUMzivctM1wDgcGsRc0xMefAAT5Cb+yg5qr
+	u4rPeGqpGAlPfp6iigvV+fAX8tYi2OQ==
+X-Received: by 2002:a05:7300:b590:b0:387:435c:c225 with SMTP id 5a478bee46e88-38752149c19mr9642437eec.24.1796534135015;
+        Sat, 05 Dec 2026 21:15:35 -0800 (PST)
+Received: from Sobhana.localdomain ([152.59.222.253])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm42643132eec.18.2026.12.05.21.15.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 21:15:34 -0800 (PST)
+From: Sreeshankar K <sreeshankar0910@gmail.com>
+Date: Sun, 06 Dec 2026 05:15:12 +0000
+Subject: [PATCH v18 1/8] dt-bindings: clock: Add SM7250 global clock
+ controller
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,131 +94,252 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD62:EE_|CH3PR12MB9027:EE_
-X-MS-Office365-Filtering-Correlation-Id: c12ff42e-3e1a-47c7-8abb-08df5357f135
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|23010399003|376014|11063799006|3023799007|22082099003|18002099003|56012099006|261021123027099003|261021121427099003|261028144727099003|261102123227099003|261026121527099003|261022105027099003|261026140227099003|261022075727099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	9n7nOnSjYrI7W+9NMZyirkRTlZQjFis/AxYoOUCjvb4+m18keFgp4ifb1ZqFjYU9+RrgyR7Eu3W/D4hbAyLpIAw0eI/DfCgmx9xRTSl6rcNPDS5lZwslsVkuKArqKXtOoej7L2LiM7sIJgCmpocNdgyyHKHIskVIiO/z1e0Yqi7PO/iHAmMOtIpk+0cXDDa8gBXV3C2YPbDSdTyC/ZvBcn7B/ZmYkmlz+zw4uJ5X/ZmMmyndfK+LIjIXwmxIoX8uG+YXu2i5HjdT4PL1otN+jKqphTLUAfjyIj4Y3+bRPI6iNqeYgDxksweGp0cTg2a3/zO8Yxyu+0mejuves3WfPvkQ+6Ykg2P5yuG55O4lN+GjfguVA5SWhL9XI/tP8qvRs3OdE4ZqZVtuciSzGVuPpKBZtUVKIRQeOArcGoov+c68FXMhqLL1RNNUzR0BHKS6gXV9lN9AAbowB1sQqKdlvr2TSvAJka4n2ujtNQATmtB4xKGsw6i/+mzClP8Nh2+N8zNiqgzKhW/ghUIBSk3jWJ+EO+OTJ6G7bYd/hxSbjLDopXw0AVR/2EQclE4yTx/kNWxiXml2x4gTYR5g59zgJsZysUYnX2VmYd5nw9DA3AVA2N9/4/+k8qq9iQJfYCLONp3nCkv7ROeJzCzYKcq4ysAMDo2yQ3xZClm1Uz/lDp/nsma7/u5b/qyZQRjJUfHfVqwpOYlNQclOwXy0Au+H8A==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(23010399003)(376014)(11063799006)(3023799007)(22082099003)(18002099003)(56012099006)(261021123027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022075727099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	ljDXQQ464shtONho121G4TOvPsqbw+pVjU9NcdFoJZbAHMIVGo1NNQWhjeqsHSQgr1H+1kzhKAYIRG/+hvS9zXTQVHqsWfn4vx8UzFPP/YwB5RWHQe4J0hey7XuUVNVVgOZhwqGZI2ztWRDL5qZFjwpOHWib3PKb7bPz6rlX+ASV8nWMK07wDnGEnzRIkPByiG30P+YfaWo945CM51vv7QqrXrLYo8I7rYrrHEmodmLlWFjjO99q95VXeNVKL8vUNa5fghXNsPshAdzM9QHCmLAknttbRZSwNRRo5eR3NlFcYYn54H5X+0YkFrOvrxkCyEiHFbD0o9BzPvPpw+/pT0j0kHu2PaDPiBiYFQpnLwecxD9qCmPGLRCZRTwAJy4iZPif3BtlqjWwJ435p6Yy1m/MxsZSh0S1D+IsYGqnWAs+FbwDw+JrIbAhKGvr+LnE
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 05:15:28.3429
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c12ff42e-3e1a-47c7-8abb-08df5357f135
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH1PEPF0005BD62.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9027
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-sm7250-v18-1-954befb935bb@gmail.com>
+References: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
+In-Reply-To: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
+To: Taniya Das <taniya.das@oss.qualcomm.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Amit Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, Sreeshankar K <sreeshankar0910@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Petr Vorel <pvorel@suse.cz>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796534114; l=7996;
+ i=sreeshankar0910@gmail.com; s=20261029; h=from:subject:message-id;
+ bh=0Z+il6GKSbYmKN52Pey+4LdJOilT4Nr01vtWPdQbLZQ=;
+ b=ODjlweG8B44ApM+NYt1ruC2t4cq9ltVkhUYh30xDVugLF/dDuNCVTTdr63Nx92DTU8bXGOaD1
+ IL6PwOgoH+8DTR5WI/1+PeX8M/cjWA90P5m/FAjxwFJlyultMM+rENc
+X-Developer-Key: i=sreeshankar0910@gmail.com; a=ed25519;
+ pk=CGSHduvtn2hwLCNRXRc9s/fh6X8PH/zNdp08zC8hOuQ=
 
-The SVSM APIC protocol supports 5 API calls. SVSM_APIC_CONFIGURE_VECTOR
-(shortened to SVSM_APIC_CONFIG_VECTOR for brevity), call 4, provides for
-the guest to designate an interrupt vector permissible or impermissible
-for hypervisor to deliver.
+Add device tree bindings for global clock controller on SM7250 SoC.
 
-Implement this call, and make the default interrupt setting permissive
-when detecting an SVSM.
-
-Signed-off-by: Melody Wang <huibo.wang@amd.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Petr Vorel <pvorel@suse.cz>
+Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
 ---
- arch/x86/boot/startup/sev-startup.c | 20 ++++++++++++++++++++
- arch/x86/boot/startup/sme.c         |  3 +++
- arch/x86/include/asm/sev.h          |  9 +++++++++
- 3 files changed, 32 insertions(+)
+ .../devicetree/bindings/clock/qcom,gcc-sm6350.yaml |  13 +-
+ include/dt-bindings/clock/qcom,sm7250-gcc.h        | 163 +++++++++++++++++++++
+ 2 files changed, 172 insertions(+), 4 deletions(-)
 
-diff --git a/arch/x86/boot/startup/sev-startup.c b/arch/x86/boot/startup/sev-startup.c
-index 789e99d38d17..bf11e5420dd2 100644
---- a/arch/x86/boot/startup/sev-startup.c
-+++ b/arch/x86/boot/startup/sev-startup.c
-@@ -191,6 +191,26 @@ static void __init svsm_setup(struct cc_blob_sev_info *cc_info)
- 	boot_svsm_caa_pa = pa;
- }
+diff --git a/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml b/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml
+index 098a108b8..b0ec4af4a 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml
+@@ -4,20 +4,25 @@
+ $id: http://devicetree.org/schemas/clock/qcom,gcc-sm6350.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
  
+-title: Qualcomm Global Clock & Reset Controller on SM6350
++title: Qualcomm Global Clock & Reset Controller on SM6350 and SM7250
+ 
+ maintainers:
+   - Konrad Dybcio <konradybcio@kernel.org>
++  - Sreeshankar K <sreeshankar0910@gmail.com>
+ 
+ description: |
+   Qualcomm global clock control module provides the clocks, resets and power
+-  domains on SM6350.
++  domains on SM6350 and SM7250.
+ 
+-  See also: include/dt-bindings/clock/qcom,gcc-sm6350.h
++  See also:
++    - include/dt-bindings/clock/qcom,gcc-sm6350.h
++    - include/dt-bindings/clock/qcom,sm7250-gcc.h
+ 
+ properties:
+   compatible:
+-    const: qcom,gcc-sm6350
++    enum:
++      - qcom,gcc-sm6350
++      - qcom,sm7250-gcc
+ 
+   clocks:
+     items:
+diff --git a/include/dt-bindings/clock/qcom,sm7250-gcc.h b/include/dt-bindings/clock/qcom,sm7250-gcc.h
+new file mode 100644
+index 000000000..ae81f445c
+--- /dev/null
++++ b/include/dt-bindings/clock/qcom,sm7250-gcc.h
+@@ -0,0 +1,163 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
 +/*
-+ * Configure all interrupts as permissive by default for Alternate Injection
-+ * enabled SNP guest.
++ * Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2026, Sreeshankar K <sreeshankar0910@gmail.com>
 + */
-+void __init svsm_config_alt_inj_vectors(void)
-+{
-+	struct svsm_call call = {};
-+	int ret;
 +
-+	if (sev_status & MSR_AMD64_SNP_ALTERNATE_INJ) {
-+		call.caa = rip_rel_ptr(&boot_svsm_ca_page);
-+		call.rax = SVSM_APIC_CALL(SVSM_APIC_CONFIG_VECTOR);
-+		call.rcx = SVSM_IRQ_ENABLE_ALL << 8;
++#ifndef _DT_BINDINGS_CLK_QCOM_GCC_SM7250_H
++#define _DT_BINDINGS_CLK_QCOM_GCC_SM7250_H
 +
-+		ret = svsm_call_msr_protocol(&call);
-+		if (ret)
-+			sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_ALT_INJ_FAIL);
-+	}
-+}
++/* GCC clocks */
++#define GPLL0							0
++#define GPLL0_OUT_EVEN						1
++#define GPLL6							2
++#define GPLL9							3
++#define GCC_AGGRE_UFS_PHY_AXI_CLK				4
++#define GCC_AGGRE_USB3_PRIM_AXI_CLK				5
++#define GCC_BOOT_ROM_AHB_CLK					6
++#define GCC_CAMERA_AHB_CLK					7
++#define GCC_CAMERA_HF_AXI_CLK					8
++#define GCC_CAMERA_SF_AXI_CLK					9
++#define GCC_CAMERA_XO_CLK					10
++#define GCC_CFG_NOC_USB3_PRIM_AXI_CLK				11
++#define GCC_CPUSS_AHB_CLK					12
++#define GCC_CPUSS_AHB_CLK_SRC					13
++#define GCC_CPUSS_GNOC_CLK					14
++#define GCC_CPUSS_RBCPR_CLK					15
++#define GCC_DDRSS_GPU_AXI_CLK					16
++#define GCC_DISP_GPLL0_CLK_SRC					17
++#define GCC_DISP_AHB_CLK					18
++#define GCC_DISP_HF_AXI_CLK					19
++#define GCC_DISP_SF_AXI_CLK					20
++#define GCC_DISP_XO_CLK						21
++#define GCC_GP1_CLK						22
++#define GCC_GP1_CLK_SRC						23
++#define GCC_GP2_CLK						24
++#define GCC_GP2_CLK_SRC						25
++#define GCC_GP3_CLK						26
++#define GCC_GP3_CLK_SRC						27
++#define GCC_GPU_CFG_AHB_CLK					28
++#define GCC_GPU_GPLL0_CLK_SRC					29
++#define GCC_GPU_GPLL0_DIV_CLK_SRC				30
++#define GCC_GPU_IREF_CLK					31
++#define GCC_GPU_MEMNOC_GFX_CLK					32
++#define GCC_GPU_SNOC_DVM_GFX_CLK				33
++#define GCC_NPU_AXI_CLK						34
++#define GCC_NPU_BWMON2_AXI_CLK					35
++#define GCC_NPU_BWMON_AXI_CLK					36
++#define GCC_NPU_BWMON_CFG_AHB_CLK				37
++#define GCC_NPU_CFG_AHB_CLK					38
++#define GCC_NPU_DMA_CLK						39
++#define GCC_NPU_GPLL0_CLK_SRC					40
++#define GCC_NPU_GPLL0_DIV_CLK_SRC				41
++#define GCC_PDM2_CLK						42
++#define GCC_PDM2_CLK_SRC					43
++#define GCC_PDM_AHB_CLK						44
++#define GCC_PDM_XO4_CLK						45
++#define GCC_PRNG_AHB_CLK					46
++#define GCC_QMIP_CAMERA_NRT_AHB_CLK				47
++#define GCC_QMIP_CAMERA_RT_AHB_CLK				48
++#define GCC_QMIP_DISP_AHB_CLK					49
++#define GCC_QMIP_RT_DISP_AHB_CLK				50
++#define GCC_QMIP_VIDEO_CVP_AHB_CLK				51
++#define GCC_QMIP_VIDEO_VCODEC_AHB_CLK				52
++#define GCC_QUPV3_WRAP0_CORE_2X_CLK				53
++#define GCC_QUPV3_WRAP0_CORE_CLK				54
++#define GCC_QUPV3_WRAP0_S0_CLK					55
++#define GCC_QUPV3_WRAP0_S0_CLK_SRC				56
++#define GCC_QUPV3_WRAP0_S1_CLK					57
++#define GCC_QUPV3_WRAP0_S1_CLK_SRC				58
++#define GCC_QUPV3_WRAP0_S2_CLK					59
++#define GCC_QUPV3_WRAP0_S2_CLK_SRC				60
++#define GCC_QUPV3_WRAP0_S3_CLK					61
++#define GCC_QUPV3_WRAP0_S3_CLK_SRC				62
++#define GCC_QUPV3_WRAP0_S4_CLK					63
++#define GCC_QUPV3_WRAP0_S4_CLK_SRC				64
++#define GCC_QUPV3_WRAP0_S5_CLK					65
++#define GCC_QUPV3_WRAP0_S5_CLK_SRC				66
++#define GCC_QUPV3_WRAP1_CORE_2X_CLK				67
++#define GCC_QUPV3_WRAP1_CORE_CLK				68
++#define GCC_QUPV3_WRAP1_S0_CLK					69
++#define GCC_QUPV3_WRAP1_S0_CLK_SRC				70
++#define GCC_QUPV3_WRAP1_S1_CLK					71
++#define GCC_QUPV3_WRAP1_S1_CLK_SRC				72
++#define GCC_QUPV3_WRAP1_S2_CLK					73
++#define GCC_QUPV3_WRAP1_S2_CLK_SRC				74
++#define GCC_QUPV3_WRAP1_S3_CLK					75
++#define GCC_QUPV3_WRAP1_S3_CLK_SRC				76
++#define GCC_QUPV3_WRAP1_S4_CLK					77
++#define GCC_QUPV3_WRAP1_S4_CLK_SRC				78
++#define GCC_QUPV3_WRAP1_S5_CLK					79
++#define GCC_QUPV3_WRAP1_S5_CLK_SRC				80
++#define GCC_QUPV3_WRAP_0_M_AHB_CLK				81
++#define GCC_QUPV3_WRAP_0_S_AHB_CLK				82
++#define GCC_QUPV3_WRAP_1_M_AHB_CLK				83
++#define GCC_QUPV3_WRAP_1_S_AHB_CLK				84
++#define GCC_SDCC1_AHB_CLK					85
++#define GCC_SDCC1_APPS_CLK					86
++#define GCC_SDCC1_APPS_CLK_SRC					87
++#define GCC_SDCC1_ICE_CORE_CLK					88
++#define GCC_SDCC1_ICE_CORE_CLK_SRC				89
++#define GCC_SDCC2_AHB_CLK					90
++#define GCC_SDCC2_APPS_CLK					91
++#define GCC_SDCC2_APPS_CLK_SRC					92
++#define GCC_SDCC4_AHB_CLK					93
++#define GCC_SDCC4_APPS_CLK					94
++#define GCC_SDCC4_APPS_CLK_SRC					95
++#define GCC_SYS_NOC_CPUSS_AHB_CLK				96
++#define GCC_UFS_1X_CLKREF_CLK					97
++#define GCC_UFS_PHY_AHB_CLK					98
++#define GCC_UFS_PHY_AXI_CLK					99
++#define GCC_UFS_PHY_AXI_CLK_SRC					100
++#define GCC_UFS_PHY_ICE_CORE_CLK				101
++#define GCC_UFS_PHY_ICE_CORE_CLK_SRC				102
++#define GCC_UFS_PHY_PHY_AUX_CLK					103
++#define GCC_UFS_PHY_PHY_AUX_CLK_SRC				104
++#define GCC_UFS_PHY_RX_SYMBOL_0_CLK				105
++#define GCC_UFS_PHY_RX_SYMBOL_1_CLK				106
++#define GCC_UFS_PHY_TX_SYMBOL_0_CLK				107
++#define GCC_UFS_PHY_UNIPRO_CORE_CLK				108
++#define GCC_UFS_PHY_UNIPRO_CORE_CLK_SRC				109
++#define GCC_USB30_PRIM_MASTER_CLK				110
++#define GCC_USB30_PRIM_MASTER_CLK_SRC				111
++#define GCC_USB30_PRIM_MOCK_UTMI_CLK				112
++#define GCC_USB30_PRIM_MOCK_UTMI_CLK_SRC			113
++#define GCC_USB30_PRIM_SLEEP_CLK				114
++#define GCC_USB3_PRIM_CLKREF_CLK				115
++#define GCC_USB3_PRIM_PHY_AUX_CLK				116
++#define GCC_USB3_PRIM_PHY_AUX_CLK_SRC				117
++#define GCC_USB3_PRIM_PHY_COM_AUX_CLK				118
++#define GCC_USB3_PRIM_PHY_PIPE_CLK				119
++#define GCC_VIDEO_AHB_CLK					120
++#define GCC_VIDEO_XO_CLK					121
++#define GCC_VIDEO_AXI_CLK					122
 +
- bool __init snp_init(struct boot_params *bp)
- {
- 	struct cc_blob_sev_info *cc_info;
-diff --git a/arch/x86/boot/startup/sme.c b/arch/x86/boot/startup/sme.c
-index 2d5cb3f7eee6..f11dbf901b09 100644
---- a/arch/x86/boot/startup/sme.c
-+++ b/arch/x86/boot/startup/sme.c
-@@ -566,6 +566,9 @@ void __init sme_enable(struct boot_params *bp)
- 	physical_mask	&= ~me_mask;
- 	cc_vendor	= CC_VENDOR_AMD;
- 	cc_set_mask(me_mask);
++/* GCC resets */
++#define GCC_DPM_BCR						0
++#define GCC_GPU_BCR						1
++#define GCC_MMSS_BCR						2
++#define GCC_NPU_BWMON_BCR					3
++#define GCC_NPU_BCR						4
++#define GCC_PDM_BCR						5
++#define GCC_PRNG_BCR						6
++#define GCC_QUPV3_WRAPPER_0_BCR					7
++#define GCC_QUPV3_WRAPPER_1_BCR					8
++#define GCC_QUSB2PHY_PRIM_BCR					9
++#define GCC_SDCC1_BCR						10
++#define GCC_SDCC2_BCR						11
++#define GCC_SDCC4_BCR						12
++#define GCC_UFS_PHY_BCR						13
++#define GCC_USB30_PRIM_BCR					14
++#define GCC_USB3_DP_PHY_PRIM_BCR				15
++#define GCC_USB3_PHY_PRIM_BCR					16
++#define GCC_USB3PHY_PHY_PRIM_BCR				17
++#define GCC_USB_PHY_CFG_AHB2PHY_BCR				18
 +
-+	if (snp_vmpl && IS_ENABLED(CONFIG_AMD_ALTERNATE_INJ))
-+		svsm_config_alt_inj_vectors();
- }
- 
- #ifdef CONFIG_MITIGATION_PAGE_TABLE_ISOLATION
-diff --git a/arch/x86/include/asm/sev.h b/arch/x86/include/asm/sev.h
-index d916a5dcd6af..dec4c6b217f0 100644
---- a/arch/x86/include/asm/sev.h
-+++ b/arch/x86/include/asm/sev.h
-@@ -34,6 +34,13 @@ enum es_result {
- 	ES_RETRY,		/* Retry instruction emulation */
- };
- 
-+enum svsm_vec_enable {
-+	SVSM_IRQ_DISABLE_SINGLE,
-+	SVSM_IRQ_ENABLE_SINGLE,
-+	SVSM_IRQ_DISABLE_ALL,
-+	SVSM_IRQ_ENABLE_ALL,
-+};
++/* GCC power domains */
++#define UFS_PHY_GDSC						0
++#define USB30_PRIM_GDSC						1
++#define HLOS1_VOTE_MMNOC_MMU_TBU_HF0_GDSC			2
++#define HLOS1_VOTE_MMNOC_MMU_TBU_HF1_GDSC			3
++#define HLOS1_VOTE_MMNOC_MMU_TBU_SF0_GDSC			4
 +
- struct es_fault_info {
- 	unsigned long vector;
- 	unsigned long error_code;
-@@ -518,6 +525,7 @@ void snp_set_memory_shared(unsigned long vaddr, unsigned long npages);
- void snp_set_memory_private(unsigned long vaddr, unsigned long npages);
- void snp_set_wakeup_secondary_cpu(void);
- bool snp_init(struct boot_params *bp);
-+void svsm_config_alt_inj_vectors(void);
- void snp_dmi_setup(void);
- int snp_issue_svsm_attest_req(u64 call_id, struct svsm_call *call, struct svsm_attest_call *input);
- void snp_accept_memory(phys_addr_t start, phys_addr_t end);
-@@ -626,6 +634,7 @@ static inline void snp_set_memory_shared(unsigned long vaddr, unsigned long npag
- static inline void snp_set_memory_private(unsigned long vaddr, unsigned long npages) { }
- static inline void snp_set_wakeup_secondary_cpu(void) { }
- static inline bool snp_init(struct boot_params *bp) { return false; }
-+static inline void svsm_config_alt_inj_vectors(void) { }
- static inline void snp_dmi_setup(void) { }
- static inline int snp_issue_svsm_attest_req(u64 call_id, struct svsm_call *call, struct svsm_attest_call *input)
- {
++#endif
+
 -- 
 2.43.0
 
