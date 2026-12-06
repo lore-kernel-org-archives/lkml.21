@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575922;
-	b=aOU1eBs8TSHCb4DRePZZ2ylZP/AMyk8OcUgEvdAHnJUcWFl/kEZsTToHVzuNpMjE4GrO
-	 27by5fRnzJn4tDoVz6WQQQoghg+wQ/utX5aNln37rNtKfVj0zal3/1acFqiGW4n898lSC
-	 qI84k4O1WOoZ4XRCXl5sZeRGRd3xF82cmvZfUT+e5AnDjlFR5l90QSmUpu39e9ZYGQzLH
-	 tJ0yk8U0c2KN9ewgcto6s9qSUi7cjNeqk2Lp0wDb2o+wiTutTlRuSCepm8yRXWVwd3TjW
-	 E7G4Nn+Dl4hg5Dp+cBpLHd0XanK3Nxthonjq5gwDak7LlFZNmUjQgSlKq5HE/Oun1ag==
+	t=1796576193;
+	b=r1GvS5sY6GCPLjFigyznIwcTB/+Dl7t68njkXrkVJ2vnCAkbUuf42F24sPMcuvB3vukT
+	 ljFckh09khU/w/atmIcYHxtHh1N8HQar3avv8QNkO9detHqlLMSOv6mWxsiIPRUnZtjJS
+	 IPVkquun1MC7WsfREWe0UsLAl279kY0ae33Ob94ydAtfMStQi/GDQqR6hjQl3In1BptBH
+	 95xKEkGZXW5mAl97mNSSxZ+0u+Ef+hs1vg4IcDwcemoSsE2qha+M6wYbiimnKKrYdpTkD
+	 Wo6j0A0nhrWlhZbp2pzMIxKu/vHU7UAz7OoD3NMS0U6wwjKKiSW5L0/A+lS0HVYITbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575922;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=0RVkMkGRUW8+/N/ADWzyzk7+EfK1voGtMUlPZ1WRpWQ=;
-	b=ex+qJaLxfNwg3sd2nyTqaNlNp+DpFgXP8ZzYlHfpuoSuwLDtd/2+z7CNJZVLXmebFUfC
-	 MIcr8ka6pnN2cJRvYb13Zki5TZJoKPAS3i5fTEH3mpLT5GGAP2CcPgOceZYRhKtoh3AtH
-	 rpoIPP2BtbrkDt7pXsCACCGhMFEHGeD5QUBPZ20+6tBiZr3SQi7cIQFg1Eidcz3sflYyR
-	 1XPWefLXO7KzMnnIp+zwxxGtNYLQBJ+7rPuUFfd4IhcHGSXnW/rW7DjZi5ErMkZQ/XgNe
-	 zYsMJ3YEIIK//KV4yY4gZmWX4FkIIwE9QAnrM5Ny8j6DahtK1I4TRjnDZKYUDfIBYHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576193;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=q+ofGP1zJeSRcRImJ8NGwAHfjkJM3m6MGVP/l/WOLXM=;
+	b=XZOSxTkk8oQtO3FD6LWMlLLV+AHUlatoFrlx2IixDMOwoYT7jx5JsjexdTFzZiIKdte+
+	 QYty6GEwUB96JX88EnpVk032TPkwPUPuDLxdHhOEoyCN/0aPS2BUIMAWwU8FH+Tcx4Pa1
+	 6TUb4Gq/csDBChNyGVbKMRNGXaBOm0jt+qvJXRomIA2tJv+Dto2By+MdByCKetJqb1hXE
+	 VyEzdw2eX+L42uSNRKAO6mQjNc0ldVJ2EwPDo6uijMDM1NTcHZ7kT4c8HiY0d0R5BYroV
+	 B+jLjR6uZbh4RuTZTiZWKgq+vaNnUIrMwxZJHGReRWT0x28bS8wsIfGG+UyRnQLE/Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvyqP0sd;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=DQEuqMdd;
+	arc=none smtp.remote-ip=212.227.15.4
+Received: from mout.web.de (mout.web.de [212.227.15.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B37606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B37606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3BE606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D3BE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvyqP0sd
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1201000a91.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:52:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796575921; x=1797180721; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0RVkMkGRUW8+/N/ADWzyzk7+EfK1voGtMUlPZ1WRpWQ=;
-        b=XvyqP0sdU3QP8064SJJyV5aVtN8GsW6h1HuOVmUI2xUjvUEWDdmQb/r04/8vxxDaTR
-         r01WHBpuu/EBGVBCZL/xLKalGphjh4cos2QBb3gUdJGQ9cWmcM+rRhHMG1fSVPKlTd17
-         crZHSGxoZNg8ONtevUU1zmb9ErYbRqvfy3fiAQM801y5lYNu5nDoHNoiIdDUlzQdG8dQ
-         gL1meCJZnry34LU7scrrlWIhnzUxA7S7h087l7TeoGiRJuiHiA4UKdP+7GSv1SxCT/F8
-         lOQni4ALv1qNbiZI5DTkE4GhVk8dxIC6EtabsFOyDMY05/mrvgQHIlv+1OhQFp1menu9
-         lZ+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575921; x=1797180721;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0RVkMkGRUW8+/N/ADWzyzk7+EfK1voGtMUlPZ1WRpWQ=;
-        b=qrGg+crmYVQ0wwPsYgVbds4dxZASuWadoPMLV0fu1w5A2YZJI90x7krf0Kt9ZJGmby
-         OjKuHWMdGNWyjcxqu4RQK/8jRZRyk3VtwTo7F0fwc5Mqgh4mrenMM6eo1em7xN+7jbxD
-         sshl6gbLniNAeaeFIFJjw4yMeEqAP1pqW2AgNEkKJf8xWKXlNv2tijqD5amVKuGl8EM5
-         jmx8JRLwfiyPMssdn7ZFQpBP6TCdOa//HNXnNe/REbGcFwu98G8zGwetSviOyyQD8xQA
-         TQBwAzbXUHG2Td1J4b5AVsu4irryXLakB3JpbGLh7vnxVPGc1pnlyK3J37Xk4YU26FgW
-         Kkkg==
-X-Forwarded-Encrypted: i=1; AL+hErFHV6q3QQRdQIe4edrgLU6Q7jLxpxyVhQ5KxiLa2LhCbjpCzKs0szV4vPD1KuQBZvKUprL3VRbd+/fmcuA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAyZGRqA5U4vS/jit5pawVvA26zMcxzw1VKdfS7jSxHzJ/7gk6
-	JGjxE8IUeLcXxwsvju79ETeTZaLmasEoeDN5PE9rLuzV2KBxhxz8bYNY
-X-Gm-Gg: AZFdTZd5Whofm3JkHlzjxGfaXomz17EEC+6078nV67xEEcfwob7O1f8XT4CQjP9t3EO
-	A/ciUGFZVIOw+DH2eeabvEpcy5XIKdcUFW+H/xFQgitmpx1lazh8I1I0C5Zxdb5J72XoiU+UZqu
-	ypcvC3xjjoT4SpBx2rx3fp/c5lMFuvYXtWDG+egvq7xUJ6s6dU34+0FCS5mOLJoqYoUQjW3iMpF
-	8bLU6GrXmvagnPjraTlYJqAwt2RJcYDF7jHdFXiDhuaXbwXyKC0bt4n2Z+PNItSWLrnYvueKf04
-	OqtNeuN6Tz/BBFEG8En4TmYXLK1s5KErn5TAamTFQC+7qiWty2Odk56t3KWy336rvnLmzKl8xaV
-	gn/a/3VoC/Q4JQES/Zqn0bUwyb02VfXigSCTw/HySPw5tK6sronqN4UpB6vqgDyjNjfjy20kCHI
-	f1NWx5w5yOkF++NJlwA7l0DcPJZ4MogjwWmM4j3ylY/bTv7RwQbBqKjCs1L8/L8+n4F+AFlTysD
-	KFvBFUFiEa6heG/DvmE7ADZTzrb1HXR0dk0fRPqbXrRZltqAY/hFDNqZwNknk+uaXuyaGFR1VO0
-	b3KONkF94NZtqrDgXhxH49Wr//k/qJI=
-X-Received: by 2002:a17:90b:4c81:b0:3aa:f2c4:12e9 with SMTP id 98e67ed59e1d1-3b5e0567a58mr7345168a91.3.1796575921078;
-        Sun, 06 Dec 2026 08:52:01 -0800 (PST)
-Received: from skinsburskii ([76.135.114.51])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm18510210a91.0.2026.12.06.08.52.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:52:00 -0800 (PST)
-Date: Sun, 6 Dec 2026 08:51:57 -0800
-From: Stanislav Kinsburskii <skinsburskii@gmail.com>
-To: Bernd Schubert <bernd@bsbernd.com>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
-	Robert Byrnes <byrnes@wildpumpkin.net>, fuse-devel@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] fuse: add negotiated per-inode open and release
- suppression
-Message-ID: <axWSrW-Xst-5tm9E@skinsburskii>
-References: <20261008-fuse-per-inode-no-open-v3-0-99cfd3dbc06b@gmail.com>
- <20261008-fuse-per-inode-no-open-v3-1-99cfd3dbc06b@gmail.com>
- <5d69dce1-ba9b-4eca-8949-94f4a29cea57@bsbernd.com>
- <asl4BJhIO6aIZnIm@skinsburskii>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=DQEuqMdd
+DKIM2-Signature:  i=1; m=1; t=1796576190;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:MPGrjqI5JlyOOYKGMzsNmz4JnWSW
+   CTs3P59Y2i17fAaMsF2GJVRZhoUhvzOkUM7dcqM2SecLodzKN5QDl39Gkku2B+nQsPLmD3okrIw
+   +AduSm0OPS1a7gwQB7TAzDlVqZ5keD/QMWVBShPldF/v2dtzJiywXOGKvhEvMSH8QbIhP0e9WE3
+   EynxNA527XnA+2RWO/A0HCj9iTA5tCKcR9+dLjxAtu3kBp6NjjSRHkzCTSLJxEIoj+APH0iw4Wq
+   s8r/6mecHlZE/kaYSlevAYkxEdzH+kmRSK0tVsZdSUHskTqGDiAq+RHmc1s7D6/+M0GDy8ARnbc
+   +O8Xvuq20nEIoQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   gwU9vXQr3auJAf8/NfPAM7yG4oKuzZkDbWyXbQAFig8=:
+   q+ofGP1zJeSRcRImJ8NGwAHfjkJM3m6MGVP/l/WOLXM=,
+  sha512:
+   pJlHPkEMKGDnG9RMsDBRjbxKFD888VJjvBSmSXnAj1abRK44btH/qRCDSva0DWOqzKdYDXpNWrOpO/4RR/YcGA==:
+   bKXqNoHFWNm92Y7OIUasTnGHXI9qJkUH3EZS2lYkGF1lGQWxgGCY9QOmisMqaJClqhpNUnfCO8Lfy7qHC/BZnA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796576186; x=1797180986; i=markus.elfring@web.de;
+	bh=q+ofGP1zJeSRcRImJ8NGwAHfjkJM3m6MGVP/l/WOLXM=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=DQEuqMdd5qMniirTx7J5hdRbsJj5JhDayEjtobGqNXmJpmMdtKtJ0uoL6vc/3gXS
+	 7rbuddqJeTpa4UgWqzVBNGap6ZQM99OQcyeFRSdilWvV8JMcYh6K4ap+Ex0Rxrx17
+	 gZ8D4gSSTeBopWsxuEf4vAS5/zwHGjpE+YUjdCC2xBIY8B3SRJFn8/8mfcfw6rLMP
+	 AU+8c9po3At6YK7X2QZ+GE0o9ESL76UbL8AhGLUqjKquSPeQl0RDc25IPtq6kXIDF
+	 uRFQ0Z378zP/z/CWVoPUsIla6fE6nxj0T+Rxqsnv4oayPVpEmEMoDDhSWPvvGbfx5
+	 u7ZDxJ/MobjugKUgnQ==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb006
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1N3Gkg-1yaMIa293K-00yTaJ; Sun, 06
+ Dec 2026 17:56:26 +0100
+Message-ID: <7b8541dc-5689-49f8-9ad0-0193cc23ecf1@web.de>
+Date: Sun, 6 Dec 2026 17:56:22 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,401 +81,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <asl4BJhIO6aIZnIm@skinsburskii>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [cocci] [RFC] Detecting unchecked return values (with SmPL)?
+To: Julia Lawall <Julia.Lawall@inria.fr>, cocci@inria.fr
+Cc: tools@kernel.org, kernel-janitors@vger.kernel.org,
+ LKML <linux-kernel@vger.kernel.org>
+References: <1c9f48d5-4d49-4dbb-ac3b-092435fb3589@web.de>
+ <D12141C6-106F-4935-9B7C-39A1ADFB99E6@inria.fr>
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <D12141C6-106F-4935-9B7C-39A1ADFB99E6@inria.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:AS6fLZ/AeZC8oWhZnpkG/xLf6+Kq4/g3ZPggWgO4bss7dWFE/tY
+ UL44rimNALCEnAgczXmIwlEVuXcDESJvQf1DJgz0LbWDeyZFtw7yGzWjrUdJD4AGNuL+hn2
+ JAzjlZLSi6/15DOfnwZoBJBIcHGs3Wal+MlB9bAFHF8+bOuoEFeWPfZHe57mlqtOItzcDrf
+ TXV4EU4GKoSyoOfLiZjIw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:ZKE/4y69sSA=;3pm8HWgMOt/XETASLzfro4OnmK0
+ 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
+ ==
 
-On Fri, Oct 09, 2026 at 04:25:59PM -0700, Stanislav Kinsburskii wrote:
-> On Fri, Oct 09, 2026 at 08:34:30PM +0200, Bernd Schubert wrote:
-> > 
-> > 
-> > On 10/8/26 21:20, Stanislav Kinsburskii wrote:
-> > > Filesystems serving cached content may not need per-open state for most
-> > > inodes, while still relying on OPEN for control files. The connection-wide
-> > > no-open behavior selected by ENOSYS cannot express this distinction.
-> > > 
-> > > Add FUSE_PER_INODE_NO_OPEN to INIT negotiation and FUSE_ATTR_NO_OPEN to
-> > > inode attributes. For marked inodes, use the existing zero-handle defaults
-> > > and normally omit OPEN/OPENDIR and the corresponding RELEASE/RELEASEDIR.
-> > > Remember whether each handle was opened locally, so later attribute updates
-> > > do not determine the release behavior of existing handles.
-> > > 
-> > > Retain RELEASE after a successful remote flock operation, even when OPEN
-> > > was skipped, so FUSE_RELEASE_FLOCK_UNLOCK can clean up server-side locks.
-> > > Servers negotiating remote flock must accept this RELEASE with a zero file
-> > > handle and no preceding OPEN, including after an explicit unlock.
-> > 
-> > fuse_file_put() would get a lot easier if FUSE_PER_INODE_NO_OPEN is ignored 
-> > when FUSE_PER_INODE_NO_OPEN gets ignore if FUSE_FLOCK_LOCKS is set. 
-> > I personally don't like the idea of release without an open.
-> > 
-> > Do you really need flock and this per-inode no-open feature?
-> > 
-> 
-> I'm fine with making remote flock and per-inode open suppression mutually
-> exclusive for a given handle. However, FUSE_FLOCK_LOCKS is negotiated per
-> connection, while FUSE_ATTR_NO_OPEN applies per inode. Disabling the new
-> capability at INIT would also prevent suppressing opens on cached content
-> files when remote flock is needed only for unmarked control files.
-> 
-> Would keeping both capabilities, but rejecting remote flock on handles
-> opened locally through FUSE_ATTR_NO_OPEN, be acceptable?
-> That would avoid RELEASE without OPEN while preserving remote flock for
-> other files.
-> 
+>>> CWE-252: Unchecked Return Value
+>>
+>> How will development interests evolve further if it could be determined=
+ also
+>> with the help of another script variant (like the following) for the se=
+mantic
+>> patch language that the software =E2=80=9CLinux next-20261204=E2=80=9D =
+contains at least
+>> 75 function calls (in 35 source files) where the return value was not i=
+mmediately
+>> stored in a variable according to a single selected identifier?
+>>
+>> @display5@
+>> expression var;
+>> statement is, es;
+>> @@
+>> (if (request_resource(...)) is else es
+>> |if (request_resource(...) < 0) is else es
+>> |var =3D request_resource(...)
+>> |
+>> *if (request_resource(...) =3D=3D 0) is
+>> |
+>> *request_resource(...)
+>> )
+>>
+>>
+>> Can any coccicheck script variations become more helpful for similar us=
+e cases?
+>=20
+> I don=E2=80=99t see why you need both of the last two cases.
 
-A gentle ping on the proposal above.
+Please take another look at involved case distinctions.
 
-Would rejecting remote flock on handles whose OPEN was suppressed, while
-preserving it for server-opened handles on the same connection, address
-your concern about RELEASE without OPEN?
+Return values are checked at some source code places already.
 
-I'd appreciate your feedback before preparing the next revision.
 
-Thanks, Stanislav
+> Why isn=E2=80=99t the last one enough?
+Did you try out to reproduce corresponding difference displays?
 
-> > > 
-> > > Keep the release argument allocation for regular files, which pins the
-> > > inode while asynchronous I/O completes. Honor the hint for internal opens
-> > > used by file-attribute ioctls as well. The capability check excludes CUSE
-> > > before accessing its non-FUSE inode as a fuse_inode.
-> > > 
-> > > The per-inode hint does not suppress OPEN for atomic O_TRUNC, since the
-> > > server must perform the truncation. CREATE retains its existing handle
-> > > lifecycle. Connection-wide no-open/no-opendir behavior selected by ENOSYS
-> > > continues to take precedence.
-> > > 
-> > > Update the cached hint from LOOKUP, GETATTR, SETATTR and READDIRPLUS
-> > > attributes. Preserve it across STATX replies, which do not carry
-> > > fuse_attr.flags.
-> > > 
-> > > Document negotiation, cache and handle semantics, and the server's
-> > > responsibilities. No additional access-time or open-reference accounting
-> > > is introduced.
-> > > 
-> > > Signed-off-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
-> > > ---
-> > >  Documentation/filesystems/fuse/fuse-no-open.rst | 49 +++++++++++++++++++++++++
-> > >  Documentation/filesystems/fuse/index.rst        |  1 +
-> > >  fs/fuse/file.c                                  | 26 ++++++++++---
-> > >  fs/fuse/fuse_i.h                                | 17 ++++++++-
-> > >  fs/fuse/inode.c                                 |  9 +++++
-> > >  fs/fuse/ioctl.c                                 |  3 +-
-> > >  include/uapi/linux/fuse.h                       | 13 ++++++-
-> > >  7 files changed, 110 insertions(+), 8 deletions(-)
-> > > 
-> > > diff --git a/Documentation/filesystems/fuse/fuse-no-open.rst b/Documentation/filesystems/fuse/fuse-no-open.rst
-> > > new file mode 100644
-> > > index 000000000000..2e0cf43f9ef7
-> > > --- /dev/null
-> > > +++ b/Documentation/filesystems/fuse/fuse-no-open.rst
-> > > @@ -0,0 +1,49 @@
-> > > +.. SPDX-License-Identifier: GPL-2.0
-> > > +
-> > > +Per-inode open suppression
-> > > +==========================
-> > > +
-> > > +A filesystem can avoid OPEN and RELEASE requests for individual inodes by
-> > > +negotiating FUSE_PER_INODE_NO_OPEN in INIT and setting FUSE_ATTR_NO_OPEN in
-> > > +``fuse_attr.flags``.  For directories, the flag suppresses OPENDIR and
-> > > +RELEASEDIR instead.  This allows, for example, cached content files to avoid
-> > > +open round trips while control files on the same connection retain their
-> > > +open handlers.  Without the negotiated capability the attribute is ignored.
-> > > +
-> > > +The kernel updates the hint when it accepts attributes in replies such as
-> > > +LOOKUP, GETATTR, SETATTR and READDIRPLUS.  STATX replies do not carry
-> > > +``fuse_attr.flags`` and leave the hint unchanged.  The hint is cached inode
-> > > +state; it is not independently revalidated on every open.  A server changing
-> > > +the hint must arrange for fresh attributes to reach the kernel and tolerate
-> > > +concurrent opens using the previous value.
-> > > +
-> > > +For an open served locally, the file handle is zero, FOPEN_KEEP_CACHE is
-> > > +set, and directories also have FOPEN_CACHE_DIR set.  Subsequent requests
-> > > +identify the object by the node ID and may carry a zero file handle.  The
-> > > +server must support these requests without per-open state.  Whether OPEN was
-> > > +sent is recorded for each handle and is not changed by later attribute
-> > > +updates.  An existing server-opened handle still receives its matching
-> > > +RELEASE if the inode hint subsequently becomes set.
-> > > +
-> > > +Remote flock locking is an exception to RELEASE suppression.  When
-> > > +FUSE_FLOCK_LOCKS is negotiated and a handle has successfully performed a
-> > > +server-side flock operation, its final close sends RELEASE with
-> > > +FUSE_RELEASE_FLOCK_UNLOCK and the lock owner, even if OPEN was suppressed.
-> > > +The server must accept this RELEASE with a zero file handle and no preceding
-> > > +OPEN, and use the node ID and lock owner to remove any remaining flock locks.
-> > > +This also applies after an explicit unlock, since the kernel records whether
-> > > +a flock operation succeeded rather than tracking the server's current locks.
-> > > +
-> > > +When FUSE_ATOMIC_O_TRUNC is negotiated, an open with O_TRUNC still sends
-> > > +OPEN and receives a matching RELEASE, so the server can perform truncation.
-> > > +CREATE also retains its usual open and release semantics.  Connection-wide
-> > > +no-open behavior selected by an ENOSYS response continues to take precedence.
-> > > +
-> > > +The hint does not make an inode immutable, grant permissions, or suppress
-> > > +other operations such as FLUSH, FSYNC, locking or data I/O.  Servers supporting
-> > > +remote flock must implement the RELEASE cleanup described above.  A server must
-> > > +only set it when its access policy and file semantics permit the default
-> > > +open behavior described above.  Servers needing per-open authorization,
-> > > +nonzero handles, direct I/O, passthrough or other OPEN reply flags must keep
-> > > +handling OPEN for those inodes.  No additional access-time or open-reference
-> > > +accounting is performed by this feature.
-> > > diff --git a/Documentation/filesystems/fuse/index.rst b/Documentation/filesystems/fuse/index.rst
-> > > index 3dada6c4057a..6dd9192f74fe 100644
-> > > --- a/Documentation/filesystems/fuse/index.rst
-> > > +++ b/Documentation/filesystems/fuse/index.rst
-> > > @@ -12,4 +12,5 @@ FUSE (Filesystem in Userspace) Technical Documentation
-> > >     fuse-io
-> > >     fuse-io-uring
-> > >     fuse-passthrough
-> > > +   fuse-no-open
-> > >     uapi/fuse-uapi-io-uring
-> > > diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-> > > index 3d209e2b71ba..31c22ff5c8c1 100644
-> > > --- a/fs/fuse/file.c
-> > > +++ b/fs/fuse/file.c
-> > > @@ -108,8 +108,9 @@ static void fuse_file_put(struct fuse_file *ff, bool sync)
-> > >  			fuse_file_io_release(ff, ra->inode);
-> > >  
-> > >  		if (!args) {
-> > > -			/* Do nothing when server does not implement 'opendir' */
-> > > -		} else if (args->opcode == FUSE_RELEASE && ff->fm->fc->no_open) {
-> > > +			/* No release needed when OPENDIR was skipped. */
-> > > +		} else if (args->opcode == FUSE_RELEASE &&
-> > > +			   (ff->fm->fc->no_open || (ff->no_open && !ff->flock))) {
-> > >  			fuse_release_end(args, 0);
-> > 
-> > I think this could be become
-> > 
-> > if (!args) {
-> >         /* No release needed when OPENDIR was skipped. */
-> > } else if (ff->no_open) {
-> >         fuse_release_end(args, 0);
-> > } else if (sync) {
-> > 
-> > just in fuse_file_open() you could set ff->no_open for the -ENOSYS condition and
-> > if FUSE_PER_INODE_NO_OPEN gets ignored when FUSE_RELEASE_FLOCK_UNLOCK is set.
-> > 
-> > 
-> > What do you think?
-> > 
-> 
-> I agree.
-> 
-> Thanks,
-> Stanislav
-> 
-> > 
-> > Thanks,
-> > Bernd
-> > 
-> > 
-> > >  		} else if (sync) {
-> > >  			fuse_simple_request(ff->fm, args);
-> > > @@ -130,13 +131,26 @@ static void fuse_file_put(struct fuse_file *ff, bool sync)
-> > >  	}
-> > >  }
-> > >  
-> > > +static bool fuse_open_needed(struct fuse_conn *fc, unsigned int open_flags,
-> > > +			     bool isdir, bool no_open)
-> > > +{
-> > > +	if (isdir ? fc->no_opendir : fc->no_open)
-> > > +		return false;
-> > > +
-> > > +	/* Atomic truncation must still be performed by the server's OPEN. */
-> > > +	if ((open_flags & O_TRUNC) && fc->atomic_o_trunc)
-> > > +		return true;
-> > > +
-> > > +	return !no_open;
-> > > +}
-> > > +
-> > >  struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
-> > > -				 unsigned int open_flags, bool isdir)
-> > > +				 unsigned int open_flags, bool isdir, bool no_open)
-> > >  {
-> > >  	struct fuse_conn *fc = fm->fc;
-> > >  	struct fuse_file *ff;
-> > >  	int opcode = isdir ? FUSE_OPENDIR : FUSE_OPEN;
-> > > -	bool open = isdir ? !fc->no_opendir : !fc->no_open;
-> > > +	bool open = fuse_open_needed(fc, open_flags, isdir, no_open);
-> > >  	bool release = !isdir || open;
-> > >  
-> > >  	/*
-> > > @@ -152,6 +166,7 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
-> > >  		return ERR_PTR(-ENOMEM);
-> > >  
-> > >  	ff->fh = 0;
-> > > +	ff->no_open = !open;
-> > >  	/* Default for no-open */
-> > >  	ff->open_flags = FOPEN_KEEP_CACHE | (isdir ? FOPEN_CACHE_DIR : 0);
-> > >  	if (open) {
-> > > @@ -189,7 +204,8 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
-> > >  int fuse_do_open(struct fuse_mount *fm, u64 nodeid, struct file *file,
-> > >  		 bool isdir)
-> > >  {
-> > > -	struct fuse_file *ff = fuse_file_open(fm, nodeid, file->f_flags, isdir);
-> > > +	struct fuse_file *ff = fuse_file_open(fm, nodeid, file->f_flags, isdir,
-> > > +					    fuse_inode_no_open(fm->fc, file_inode(file)));
-> > >  
-> > >  	if (!IS_ERR(ff))
-> > >  		file->private_data = ff;
-> > > diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-> > > index 87e2bd9d4bb1..76157a84db22 100644
-> > > --- a/fs/fuse/fuse_i.h
-> > > +++ b/fs/fuse/fuse_i.h
-> > > @@ -257,6 +257,8 @@ enum {
-> > >  	 * or the fuse server has an exclusive "lease" on distributed fs
-> > >  	 */
-> > >  	FUSE_I_EXCLUSIVE,
-> > > +	/* Server does not need OPEN/OPENDIR for this inode */
-> > > +	FUSE_I_NO_OPEN,
-> > >  };
-> > >  
-> > >  struct fuse_conn;
-> > > @@ -322,6 +324,9 @@ struct fuse_file {
-> > >  
-> > >  	/** @flock: Has flock been performed on this file? */
-> > >  	bool flock:1;
-> > > +
-> > > +	/** @no_open: Open was served locally without an OPEN/OPENDIR request */
-> > > +	bool no_open:1;
-> > >  };
-> > >  
-> > >  struct fuse_release_args {
-> > > @@ -556,6 +561,9 @@ struct fuse_conn {
-> > >  	/** @no_opendir: Is opendir/releasedir not implemented by fs? */
-> > >  	unsigned no_opendir:1;
-> > >  
-> > > +	/** @per_inode_no_open: Honor FUSE_ATTR_NO_OPEN */
-> > > +	unsigned per_inode_no_open:1;
-> > > +
-> > >  	/** @no_fsync: Is fsync not implemented by fs? */
-> > >  	unsigned no_fsync:1;
-> > >  
-> > > @@ -833,6 +841,13 @@ static inline struct fuse_inode *get_fuse_inode(const struct inode *inode)
-> > >  	return container_of(inode, struct fuse_inode, inode);
-> > >  }
-> > >  
-> > > +static inline bool fuse_inode_no_open(struct fuse_conn *fc, struct inode *inode)
-> > > +{
-> > > +	/* CUSE uses a non-FUSE inode and cannot negotiate this capability. */
-> > > +	return fc->per_inode_no_open &&
-> > > +		test_bit(FUSE_I_NO_OPEN, &get_fuse_inode(inode)->state);
-> > > +}
-> > > +
-> > >  static inline u64 get_node_id(struct inode *inode)
-> > >  {
-> > >  	return get_fuse_inode(inode)->nodeid;
-> > > @@ -1261,7 +1276,7 @@ void fuse_file_io_release(struct fuse_file *ff, struct inode *inode);
-> > >  
-> > >  /* file.c */
-> > >  struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
-> > > -				 unsigned int open_flags, bool isdir);
-> > > +				 unsigned int open_flags, bool isdir, bool no_open);
-> > >  void fuse_file_release(struct inode *inode, struct fuse_file *ff,
-> > >  		       unsigned int open_flags, fl_owner_t id, bool isdir);
-> > >  
-> > > diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-> > > index cbb10e19e7e8..63924d95caa3 100644
-> > > --- a/fs/fuse/inode.c
-> > > +++ b/fs/fuse/inode.c
-> > > @@ -299,6 +299,11 @@ void fuse_change_attributes_common(struct inode *inode, struct fuse_attr *attr,
-> > >  	 * anyway. Its less efficient but should be safe.
-> > >  	 */
-> > >  	inode->i_flags &= ~S_NOSEC;
-> > > +
-> > > +	/* STATX replies do not carry fuse_attr.flags. */
-> > > +	if (fc->per_inode_no_open && !sx)
-> > > +		assign_bit(FUSE_I_NO_OPEN, &fi->state,
-> > > +			   attr->flags & FUSE_ATTR_NO_OPEN);
-> > >  }
-> > >  
-> > >  u32 fuse_get_cache_mask(struct inode *inode)
-> > > @@ -1432,6 +1437,8 @@ static void process_init_reply(struct fuse_args *args, int error)
-> > >  
-> > >  			if (fuse_syncfs_enable(fc, flags))
-> > >  				fc->sync_fs = 1;
-> > > +			if (flags & FUSE_PER_INODE_NO_OPEN)
-> > > +				fc->per_inode_no_open = 1;
-> > >  		} else {
-> > >  			ra_pages = fc->max_read / PAGE_SIZE;
-> > >  			fc->no_lock = 1;
-> > > @@ -1510,6 +1517,8 @@ static struct fuse_init_args *fuse_new_init(struct fuse_mount *fm)
-> > >  	if (fuse_uring_enabled())
-> > >  		flags |= FUSE_OVER_IO_URING | FUSE_HAS_IO_URING_BUFPOOL;
-> > >  
-> > > +	flags |= FUSE_PER_INODE_NO_OPEN;
-> > > +
-> > >  	ia->in.flags = flags;
-> > >  	ia->in.flags2 = flags >> 32;
-> > >  
-> > > diff --git a/fs/fuse/ioctl.c b/fs/fuse/ioctl.c
-> > > index ce1807704da6..7fc11bb3eee9 100644
-> > > --- a/fs/fuse/ioctl.c
-> > > +++ b/fs/fuse/ioctl.c
-> > > @@ -492,7 +492,8 @@ static struct fuse_file *fuse_priv_ioctl_prepare(struct inode *inode)
-> > >  	if (!S_ISREG(inode->i_mode) && !isdir)
-> > >  		return ERR_PTR(-ENOTTY);
-> > >  
-> > > -	return fuse_file_open(fm, get_node_id(inode), O_RDONLY, isdir);
-> > > +	return fuse_file_open(fm, get_node_id(inode), O_RDONLY, isdir,
-> > > +			      fuse_inode_no_open(fm->fc, inode));
-> > >  }
-> > >  
-> > >  static void fuse_priv_ioctl_cleanup(struct inode *inode, struct fuse_file *ff)
-> > > diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
-> > > index 10a7f31c4bdf..1b5699407e11 100644
-> > > --- a/include/uapi/linux/fuse.h
-> > > +++ b/include/uapi/linux/fuse.h
-> > > @@ -251,6 +251,9 @@
-> > >   *
-> > >   *  7.47
-> > >   *  - add FUSE_HAS_SYNCFS opt-in flag for privileged userspace servers
-> > > + *
-> > > + *  7.48
-> > > + *  - add FUSE_PER_INODE_NO_OPEN and FUSE_ATTR_NO_OPEN
-> > >   */
-> > >  
-> > >  #ifndef _LINUX_FUSE_H
-> > > @@ -286,7 +289,7 @@
-> > >  #define FUSE_KERNEL_VERSION 7
-> > >  
-> > >  /** Minor version number of this interface */
-> > > -#define FUSE_KERNEL_MINOR_VERSION 47
-> > > +#define FUSE_KERNEL_MINOR_VERSION 48
-> > >  
-> > >  /** The node ID of the root inode */
-> > >  #define FUSE_ROOT_ID 1
-> > > @@ -473,6 +476,7 @@ struct fuse_file_lock {
-> > >   *		with CAP_SYS_ADMIN in the initial user namespace (the same
-> > >   *		privilege that mounting virtiofs or fuseblk requires).
-> > >   *		Insufficiently privileged servers ignore it.
-> > > + * FUSE_PER_INODE_NO_OPEN: honor FUSE_ATTR_NO_OPEN in inode attributes
-> > >   */
-> > >  #define FUSE_ASYNC_READ		(1 << 0)
-> > >  #define FUSE_POSIX_LOCKS	(1 << 1)
-> > > @@ -522,6 +526,7 @@ struct fuse_file_lock {
-> > >  #define FUSE_REQUEST_TIMEOUT	(1ULL << 42)
-> > >  #define FUSE_HAS_IO_URING_BUFPOOL (1ULL << 43)
-> > >  #define FUSE_HAS_SYNCFS		(1ULL << 44)
-> > > +#define FUSE_PER_INODE_NO_OPEN	(1ULL << 45)
-> > >  
-> > >  /**
-> > >   * CUSE INIT request/reply flags
-> > > @@ -605,9 +610,15 @@ struct fuse_file_lock {
-> > >   *
-> > >   * FUSE_ATTR_SUBMOUNT: Object is a submount root
-> > >   * FUSE_ATTR_DAX: Enable DAX for this file in per inode DAX mode
-> > > + * FUSE_ATTR_NO_OPEN: Skip OPEN/OPENDIR and matching RELEASE/RELEASEDIR;
-> > > + *                   requires FUSE_PER_INODE_NO_OPEN. Atomic O_TRUNC opens
-> > > + *                   still go to the server. RELEASE is also sent after a
-> > > + *                   successful remote flock operation to clean up locks,
-> > > + *                   even when OPEN was skipped and the file handle is zero.
-> > >   */
-> > >  #define FUSE_ATTR_SUBMOUNT      (1 << 0)
-> > >  #define FUSE_ATTR_DAX		(1 << 1)
-> > > +#define FUSE_ATTR_NO_OPEN	(1 << 2)
-> > >  
-> > >  /**
-> > >   * Open flags
-> > > 
-> > 
+Regards,
+Markus
