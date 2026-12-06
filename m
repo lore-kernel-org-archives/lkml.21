@@ -1,53 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796566464;
-	b=DkytQgrLoDrI571B3kuTVYdvMtGpTAZOHlxFBRRQvAGO7xSGO4An/2GKschcMo+Lzy89
-	 g71MMb+Q2mFz4ucmOGzOcag2ngq2n6XbdOncIrQTtdzehSzr2I6yuZAicbBiLyBrEpa/q
-	 SzMN+Tzc8T9frlGSYPt3WhQ/43jwUGblgfdug3Mr+PGCXSl3vbinAPaMZl1YfoR7Gt7cy
-	 5gRUAjtK0f8/q91Il/fst+I0hMLgqLX/SvUk23A0810Ds4AjSm+P+LJHM4QZBW3dHQ/5r
-	 g2s5pMqo53eCju0yVKFgg+lRVQL12JD4MpEfLsTatJDj9Z+Ege8/F3h691SxxqQgnGw==
+	t=1796566635;
+	b=gsmSHb/4VglZB9EwxCh8pTZ/SA9k7RfldhdpznXnvHy88M6afI+sJjOfKtj11qU7Uvc8
+	 5BeiALMo1U8w1NzvP0nSkZp4F/WP5iQwazPvYS6D185f37cNLt5iDhKAjCgkMw7AYVuNU
+	 N0BwRzN0iabyBihKuTJscDehXFoPydGlIuWWAxF8yaTauJcPjZ8D0ABxCA3U7dwC6KNuZ
+	 SpYm3PmM7P7SoiruvnHvecEl5IaQ6G1o/T/xwtQjTBWBdEd3YtIMonLxKoQDmtkfL6Ofb
+	 WDRXD1yLLU7dh0e7CAt8XlH15cEx9EFLtlxLkYSgc9SwVBiYnqY5hoqx9RF8TQMKnpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796566464;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8OW5zmNR4tGiEMxITHZLs+L6huTIwaX6ZjWkPF1a2fM=;
-	b=LpUOOef6Bf1N+OwHhwHU6UvmgcJVgFR46TOYz4e0tBQQwGFAB3ZmZ0KoDgeT/nPaQqYp
-	 yY0SI5khrr1KBchxfteFZKHKXXa2Hqal29XIRldnd/JfEz8fDQ9k9jLqWV3h1OGMxv1p6
-	 bqN5hURAF6LWamFMqkaVMOgOWpcwkggxKR44VbrNul3MRFxe81QdL9HA66hF6Pg31ih5c
-	 Fe4VDpJ24WKcFBpXtcKga2t0U+Rax/bkljIQf4nSqOptfFPqrtTnWzFVJqOZqU6JXj9zU
-	 ffGUFBv37MQVOHq/Dnvg5lfrE7Kd2/IsUymyryDUrnbO6904ByDPWMWYnzZnTiCuIFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796566635;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=BvvC1LlADeII5FajloonZww3TqWgPnI2807HfNlSsZRfG9VCaQSGci7R5Ikalf9KgUWC
+	 t0UWldPPyyDabD2DGOw+9RmWFiEnV4VWNZs7CH/9HRNEexTLZ9O6aTGf3iEMI3/SenCaH
+	 rgxabHzgrAw0D5gmRrW/dk7PUZTNFbyyQPCQAnWokqPycTNLBmpbocLEDG8nfvxtpVac3
+	 m9UZpVjQBH6XIxTcixHiWs3yphsPLvINmPdBCGxTxa2wyOsYia3EQaeiRArDpNPFcGXvu
+	 MgNses7IRSvqoPxrzvsDCrt8RuHdONfMrckvmqjw7ZHzT8Zv1XoooQucwRy8PGEvyBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkskzSe3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYJdmptC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27FA606A31F;
-	Sun,  6 Dec 2026 14:14:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCBA2606A330;
+	Sun,  6 Dec 2026 14:17:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkskzSe3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82F71F0092B;
-	Sun,  6 Dec 2026 14:14:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYJdmptC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 252D61F00A10;
+	Sun,  6 Dec 2026 14:17:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796566464;
-	bh=8OW5zmNR4tGiEMxITHZLs+L6huTIwaX6ZjWkPF1a2fM=;
-	h=From:To:Cc:Subject:Date;
-	b=AkskzSe3pxvHjcU4ICL5DoZIoZ6TpQxU/2Up4QSore3Hts4FEOUKa3GAh5ZghOyvl
-	 iY7biMff2v8BsjZFk4PjjMuefAX2cK88khLrGS5YKCYCTH9rO2NELpOHvpIznOFKPl
-	 OTm6/rhKV1NBpHv99uBueRxWLy+mZsQ8g9mwDoXUf7Tk2CnrlBgS1UJ11vLwR1MTDJ
-	 WORnAm9qEBWdxx6gbw7UKeHvup5c+B5a5yJhlrAUeNVGTp2lwdknOx/H1vLZHktn9H
-	 7g60kL40uxQeSddiMp1Wxyv2Qv6C9xyPYCdBsSbhS9Ne0mzJ7FcMTS1gCnrbNK36Rz
-	 yQHRDkUIqekLA==
-From: Sasha Levin <sashal@kernel.org>
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Cc: Johannes Berg <johannes.berg@intel.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH iwlwifi-next] wifi: iwlwifi: mld: annotate iwl_mld_rx_with_sta() as called under RCU
-Date: Sun,  6 Dec 2026 09:14:22 -0500
-Message-ID: <20261206141422.4042246-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1796566635;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=dYJdmptCQCXlAa85WWmEr5LTf95fvwjDG6/EwE+qyZTvmVOVbUO81uExlveVpSuLF
+	 sf7VptM5Uo6RrdJZ1FoaiS6BrjylHtxmCE+WyQ6HQgKlnAJHK+S41T004xp2RHjfkN
+	 i2UA74ScXDura/cHZd7RpNQqJa6y98YAarVdyR0iRcHyFtzfwDvCa8ob64CbPFrBwy
+	 ibqgsabJTubojbeEOwmEy0pHPCd2fFQmuciSwidBFG33bcomkjQLVJ4FfTuCZcOBy2
+	 GajilK/rvoYsR5qRg2OzGJC5ghc/+2CR4r4/XRqvMhWSbUAFxJKKdbHryb4ybyR+xt
+	 qyHI+E4Juj3cg==
+From: netdev-bot+sinfo@kernel.org
+To: Jiaming Zhang <r772577952@gmail.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ Simon Horman <horms@kernel.org>, Cong Wang <cong.wang@bytedance.com>,
+ Peilin Ye <peilin.ye@bytedance.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: 
+ Re: [PATCH] netdevsim: bound port_count and num_queues in new_device_store()
+Date: Sun, 06 Dec 2026 14:17:14 +0000
+Message-ID: <179656663468.3307.11499309691064967391@kernel.org>
+In-Reply-To: <20261206141144.713822-1-r772577952@gmail.com>
+References: <20261206141144.713822-1-r772577952@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,41 +66,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Commit 96aa5f62691f ("wifi: iwlwifi: mld: enable context analysis")
-turned on context analysis for the mld driver. With CONFIG_WERROR, clang
-23 now fails to build it:
+Hi!
 
-  drivers/net/wireless/intel/iwlwifi/mld/rx.c:2368:9: error: calling function 'ieee80211_find_sta_by_ifaddr' requires holding __ctx_lock_RCU 'RCU' [-Werror,-Wthread-safety-analysis]
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-iwl_mld_rx_with_sta() has one caller, iwl_mld_rx_mpdu(), which calls it
-after rcu_read_lock() and uses the returned link_sta before
-rcu_read_unlock(). Annotate the function with __must_hold_shared(RCU),
-the way mac80211 annotates its RX handlers.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261206004254.7NpcIF6K-lkp@intel.com/
-Fixes: 96aa5f62691f ("wifi: iwlwifi: mld: enable context analysis")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/net/wireless/intel/iwlwifi/mld/rx.c | 1 +
- 1 file changed, 1 insertion(+)
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/rx.c b/drivers/net/wireless/intel/iwlwifi/mld/rx.c
-index 0401b19f8b091..1993b5a2b4aeb 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/rx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/rx.c
-@@ -2343,6 +2343,7 @@ iwl_mld_rx_with_sta(struct iwl_mld *mld, struct ieee80211_hdr *hdr,
- 		    struct sk_buff *skb,
- 		    const struct iwl_rx_mpdu_desc *mpdu_desc,
- 		    const struct iwl_rx_packet *pkt, int queue, bool *drop)
-+	__must_hold_shared(RCU)
- {
- 	struct ieee80211_sta *sta = NULL;
- 	struct ieee80211_link_sta *link_sta = NULL;
-
-base-commit: 2e38426836d729a3999223fe4c9a9fb0d2f6153b
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.53.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
