@@ -1,73 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796538072;
-	b=17G1HcAnejRgDKmAO5R3/QCMKeTdZ8EW/gL8FYJNh53KIsCH1vEUclgEv9eZh9mkigSa
-	 WUzepfl2dzraTrLMp8mIPOzyZKjicb/m8kXzj3yVE8dY+i9Cq/NUuNb6nfCNJUEaqK8z/
-	 Rmwe1FC8wTO2b0nWEVKu7/lFMBmka3mC7liWnWX92gO0K4+ZW25N+/OLP6WArRmSrEz57
-	 8H2vVBnP4x7M48lMA02wO83Y/0mXT6qQmQih2sEPHxpK4MAu4WUYuxDP0Tb0F3vo9vjmW
-	 oO9fNcK+KleBa2QTaz83FMg9yHwqmwho+mu2A2eRdGoyKT8Hc02YOCEWB76Lp4OCKhQ==
+	t=1796538150;
+	b=UucYhI/u/rTeW2r1dLKMj/HhvmQ6sOeVtCvYbC4ow+Moo33atSDsuz3HvMUIhrPp1pd2
+	 65LR2T6+SCqKTgwckRhGPtiTOjJJgvHrjsRBgv1dzzkospMbG5bEqgSgazStH7I0rsGMq
+	 72gwsz5BOnnKHaCrOyu0fiatpKzC8/gPZJfvzY1em7pji6qW0ITHQ45/DgK/K9vwUo//9
+	 khwLQGzs7/Rr3vN6Z3Yw3krWCHHiOQW2Py1GZOUEJMLAifduFKFEMBAZiUTxowW/79U6j
+	 euOX0i0Bd1l/MxSjRJ9AExSCO91BvPTJ+aLBhHE4y11fCnzQUdJE90ciloWURz84OdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796538072;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mucQiwfoWWcnKPAYIzfqaIXr2JMQZ+fPApTs0LDDRjw=;
-	b=IEk7RWtdQq6Sv0DTDkUMHnyuNWnzIRiaLu+LCKuseoV4yMGji2c9Axhy5dtVMZW3yL7l
-	 QpRj9VK4GRrzukOHl++uGkuGNT0A37qTo4TvsrbyNKPSz8VNGsegjZgYwkE7tEil5C2Lu
-	 13DMdWG03vktReJTk6cFJxc1wsycgO5ZkMophA6nnitWh5H5fD53r2EEcJov8prY0cGQR
-	 GuncVXLpjt7FMbVQrkzfBpTGwtJmmz0nrOtGO7+hOirO8oVxo1iDBvJnWm22MV/I2FSIw
-	 bpGZrOm5I5a1mQWgFLzAdwCaIXQaEmuLlZRm2yOgb6V0tTLZ68CZxFbwNNTh/YbJCXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796538150;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=TzvzWKOdgXwzciM7bRlgmM/7KhVFCqY5QBtLQ6ctgVI=;
+	b=w0GuhhF+b0RjQFU0Xq+j4ZVvbQWEbgKzGNpyIw3ST5S0gP3rlAJC/bMGGxzAtU1GiVdz
+	 x33hap+F1yUkTauTkGu9ocBaFP6HjEKM31yIOKp9/+qGELhfhPFEb27vmX9jU2yc2JlXX
+	 iNPzvDbBFX9JycFgUCOWUa47kVWh+qOMBYTl2zbT+J03l5vIzmqUlMXuKkBVh7zalkKzG
+	 UrtWClvEog5g/41NVEq0x41NbjKZ5zQrFxFGChSA2cMUZT708CVG8U9N69ql1ougk9EKW
+	 MobI5GSppjwfVYfmFttS+CB5KsgLn/RiV8DS43E9w4QNE4oQpLAuS2zg/sg6WAp33ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LepE00Pu;
-	arc=none smtp.remote-ip=203.205.221.155
-Received: from out203-205-221-155.mail.qq.com (out203-205-221-155.mail.qq.com [203.205.221.155])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="WQ+G3y/p";
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6163B606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6163B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEA4606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:22:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EEA4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LepE00Pu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796538062; bh=mucQiwfoWWcnKPAYIzfqaIXr2JMQZ+fPApTs0LDDRjw=;
-	h=From:To:Cc:Subject:Date;
-	b=LepE00Pud1/4dZaVdPyidepoX/vnFfElVZwn9jxOlAHnT2Xz4unr9zxaXOumHXWjG
-	 7BYi3x7ulOCy9hyC2lhUlCrd3B8R9yhSbNL/IqiraHDCUzZ703BneKaZoPOAYHGV7T
-	 nTKUf3VkDM4GSvZJEsmS9X3u1wu9QMGSlpB2U5Co=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 540264E1; Sun, 06 Dec 2026 14:21:00 +0800
-X-QQ-mid: xmsmtpt1796538060tepp1nf60
-Message-ID: <tencent_C3E0AE894D4C98B8274827B1B0CB2B379D0A@qq.com>
-X-QQ-XMAILINFO: MS1AjjpKGz7z0KL58h0s8kxuSfqVdZE4tmr/YfyenNsHGydLv+4h1U16jnNH6W
-	 b17fPz4l52Gm8OrPdHefUEVe53YFRRexFtfDGTT3lmNJqpFIQL3q6PH9ziWHlHdeBKpu4yELwYyL
-	 mWr4YfpF9EAldY9Guondqhvv32CB9fOSoR774hU67/ofQ5fK+Sx9/LDfgsVP4QtDR/NmFhCKd8Dm
-	 HdFSaMTOfziPJ1487IsA/c0vjhDabADisbXBmsOyPZfUDL5YBhAtYGYbVMjiLS5UDsxyoAH4QyiJ
-	 zF3webdZ1gguegssPYFLTRcY9h0V44dzOieHo+hrotpjMAv+wlYDIeNMThuqzlc4F6O8hzxLzm8r
-	 zlZaC6g931emenhDdh3cjGziMzgha3Jr20GMBVzeV9SC/Yx8WIPFTxUNyf/nqNCKD1nByGQoWE6t
-	 BM0ffGCKsKB/YeqAuIuNQOCyEUzD/5X0sYYT3rUaP3Uzohj1jDSMLeX2Bi1UPUKEM4RT7WiDVHr2
-	 Caw1vxYhqx+eq013j5mXTMgrqjL3Lrkwy91RYTeYLqtmDGhwYPix9yeFiUEolOC8x7y69fosXEoM
-	 G/808jBE1bgMyJtrxX/7LAIAA+QHzdRVpw9wvbnZ+jyprBYPGlSxRlsxQ50O+cf+767NULe0eliP
-	 OCfoCaYTbh0ZDIVWbjP25haETk33C7W2EU5kncWy7L5148DPVBX2w0CxCm0vgmIwrAiw+qB/7XBz
-	 /iEPYIctV8jhtLVcbU7jiuCOZnn8aHtotmy3YM80TrDlYXvsXayKSKLJCn2SbcOZvjCVA1qIEuM2
-	 TIbc1UGy8J8aT9c6PMVuzaGg3UPWTNmD7x3XpFS4Qi+M5xHLr41sdi8z7rLp354W+8zdmZflxhVy
-	 HecJUmcVvSDVZEYqLsdbkrmIzZQeFHd0hZUzFk1Ho++oi1/l/TfqXzxYGxYBOUHqo6fgAboksyv4
-	 RYfnibhDHaspt43Y82WmuaeIsD6CojdSw/fYRM0yRyh30o8DKG1deYfyosMj0xti90m8KGEk0hi0
-	 fZoDTHAdxpJd2bpcJI5GgY/7bvNKPmqVeRs1o851AHnYcAGRKPoVjqKpz73JEPXmsCtrVekQ==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Shuai Liu <847807867@qq.com>
-To: Dave Kleikamp <shaggy@kernel.org>
-Cc: jfs-discussion@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	syzbot+5e630048345c54c4d7f4@syzkaller.appspotmail.com
-Subject: [PATCH] jfs: fix UAF of log in remount-ro path
-Date: Sun,  6 Dec 2026 14:21:00 +0800
-X-OQ-MSGID: <20261206062100.2040137-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WQ+G3y/p
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5adf7eacdso1156859c88.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 22:22:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796538149; x=1797142949; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TzvzWKOdgXwzciM7bRlgmM/7KhVFCqY5QBtLQ6ctgVI=;
+        b=WQ+G3y/pR94f94yEscxB7SQie3RKRrG8P7tv8QPOZaMfADLRqUy2Lm9rsAeyfysWTp
+         RoJ8LAnstynCYoYkuSvxBevnj9XPQXofLhyqg5GTCity8++cz/yF1UPSSTCurfSTpQxo
+         4gzotsoGDCdDknsgBRhnEnx9IALEh3l5YlNW0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796538149; x=1797142949;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TzvzWKOdgXwzciM7bRlgmM/7KhVFCqY5QBtLQ6ctgVI=;
+        b=fQ+vL5KPUS8myxJb7PsOrm/eTE1qmOyt4fCJJaWvmGepwSHtIt/O4YkzTMCmWXkSU8
+         GEpfYwC2rSnwIt6rU3O+A+ue7MVc4LcyHSkXamIFNn1uIXs/E0UFam4cKWW+vuuo7uEV
+         9WzaN/XbZco6/H/tbh1MlH6q1Cf33K8knylmKoYTOJlZeD0d0jJAPvQohmkFiLX3utK+
+         OkSsoBa7GObQDxplY89DxobdJwNuuUkxO/mnHa8PyWhrVxWBVtLLxwrO6k5j73HJujzC
+         dLcJWx0Pdqs4jo5tOXorLA8xbsedmKaKIT/9X9uV3HSSBRPl42VfV5pQjc4hEdTjoI1J
+         Ntfw==
+X-Forwarded-Encrypted: i=1; AL+hErGr1aGazAfoU3qabVGenASrIQ5xP9/s0wSAFTsS9CExZ7E5c3maSxiebV53f5AZcH8fjfsybWgKLWytRkI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kdi96pbSKgFl3gMr5WaPYOTxSnyEoOFktlkiYpmuiRN7yKA5O
+	pCkKYH1dKvMfq/lwMkmGExcxv5ev0BTEJrYoe8cFhMselYMIr3Q5FQP/6Qibk8jZLA==
+X-Gm-Gg: AZFdTZfcrRdZ7elutQZ22sxQs/iIGgFIoZys8gugQkjKg92IINJac88yMQwLBzGc02C
+	UslYVF/KPyu+w0iUDcNxSyDjq3p1SkcuLY/MJVCze3bZhA7hDhybJXXNLI3nARBS6eqqu4oA7IX
+	ecSSY5FALqS5lR+mDThOlOvjVvbIGzqQ2V/je6q7/ZGwLFSOooNaYip433PO7FZOH8p9Ef9Tpmg
+	vagKiahmOoSfu7zzHg0cciJ3tOm7KT/G8zymAXtY9Dbn4HLek94nufsGyag28MNKbX891fVZzw1
+	MPNS1zobZ4OgNXZhMeoHo3JVS2pLuXV4jFXb6pgR1ZfnLBLe8PKspYTrHpvmE6xOm/pK1sTsioU
+	02FGzYBTCiYy4g9Iu+MI2G11/mNxNvjoCHBYydW93IZoBoBTylB+G6NqC6HM20L/6OVFJ2aHoMa
+	TE6tDWqd+4m4csr7m3P3nTF3TklzQwJ/Xd/2KWueCHsqLmxmNa6H6VjybF63W2KyhOOxOLXnoEa
+	oMwAnXBa2zo4KYmtyN1rqAPWm9RL7tdaY0OIICMp1vtDcEXpraXWDRKswwYgolihP4dB9mgHYB6
+	39kC2qJdtPgHC0zB3z9rCqUxv9yhbsa8KlgZteOpMyKY+TaDuWw5yjUK/G+ISaIeSySA
+X-Received: by 2002:a05:7300:dd04:b0:386:a5d0:15d9 with SMTP id 5a478bee46e88-38752199c01mr6529310eec.37.1796538149331;
+        Sat, 05 Dec 2026 22:22:29 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:b038:d139:bc86:b03e])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm28423206eec.4.2026.12.05.22.22.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 22:22:28 -0800 (PST)
+Date: Sun, 6 Dec 2026 15:22:24 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Barry Song <baohua@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Hongfeng Chen <chenhongfeng0212@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Yosry Ahmed <yosry@kernel.org>, Brian Geffon <bgeffon@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	linux-mm@kvack.org, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] zram: keep the hot statistics per CPU
+Message-ID: <axT_AeA9CDrvtmW-@google.com>
+References: <20261123054746.2579253-3-senozhatsky@chromium.org>
+ <20261204035642.582133-1-chenhongfeng0212@gmail.com>
+ <axTcYGKlBli05jpe@google.com>
+ <CAGsJ_4xHMgozbKKShorVBjeh2G+iTjOW1eQskkH2QuvsaCS6-g@mail.gmail.com>
+ <20261206052928.1523132-1-chenhongfeng0212@gmail.com>
+ <axTzkF6jZLzhC9aP@google.com>
+ <CAGsJ_4y8c3+yvMGqFYGWvmRTzTxLm5HZQ5areqX+z36osgmwjA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,76 +102,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAGsJ_4y8c3+yvMGqFYGWvmRTzTxLm5HZQ5areqX+z36osgmwjA@mail.gmail.com>
 
-Remounting read-only closes the log via jfs_umount_rw(), and for
-inline logs lmLogClose() frees it, while in-flight transactions may
-still hold on to the log pointer.  A transaction that has begun but
-not yet reached lmLog() is invisible to jfs_flush_journal(), which
-only drains log->cqueue and log->synclist; such a transaction later
-dereferences the freed log in lmLog(), resulting in a
-slab-use-after-free, as reported by syzbot.
+On (26/12/06 14:19), Barry Song wrote:
+> > > diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+> > > index cadce71c2d2a..820e693f0593 100644
+> > > --- a/drivers/block/zram/zram_drv.c
+> > > +++ b/drivers/block/zram/zram_drv.c
+> > > @@ -106,7 +106,9 @@ static void zram_stat_add(struct zram *zram, enum zram_pcpu_stat item,
+> > >  {
+> > >       struct zram_pcpu_stats *stats = get_cpu_ptr(zram->pcpu_stats);
+> > >
+> > > -     local64_add(amount, &stats->stat[item]);
+> > > +     u64_stats_update_begin(&stats->syncp);
+> > > +     __local64_add(amount, &stats->stat[item]);
+> > > +     u64_stats_update_end(&stats->syncp);
+> >
+> > I did a combo of syncp and s64 [1]
+> 
+> Nice, thanks!
+> That's exactly the approach Hongfeng proposed in his original RFC:
 
-Extend txQuiesce() to block until log->active drops to zero: txEnd()
-wakes log->syncwait when the last transaction completes with
-log_SYNCBARRIER set.  Call it from jfs_umount_rw() before flushing
-and closing the log.  An inline log is private to its mount, so no
-txResume() is needed; external logs are shared between mounts and are
-not freed by lmLogClose(), so they are left untouched.
-
-This also closes the same window in the freeze path, which uses
-txQuiesce() followed by lmLogShutdown().
-
-Reported-by: syzbot+5e630048345c54c4d7f4@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=5e630048345c54c4d7f4
-Signed-off-by: Shuai Liu <847807867@qq.com>
----
- fs/jfs/jfs_txnmgr.c | 11 +++++++++++
- fs/jfs/jfs_umount.c |  9 +++++++++
- 2 files changed, 20 insertions(+)
-
-diff --git a/fs/jfs/jfs_txnmgr.c b/fs/jfs/jfs_txnmgr.c
-index 083dbbb0c3268..3a4e5defabb10 100644
---- a/fs/jfs/jfs_txnmgr.c
-+++ b/fs/jfs/jfs_txnmgr.c
-@@ -2855,6 +2855,17 @@ void txQuiesce(struct super_block *sb)
- 	}
- 	TXN_UNLOCK();
- 
-+	/*
-+	 * Block until all in-flight transactions complete.  txEnd()
-+	 * wakes this wait queue when the last transaction completes
-+	 * with log_SYNCBARRIER set.
-+	 */
-+	set_bit(log_SYNCBARRIER, &log->flag);
-+	TXN_LOCK();
-+	while (log->active)
-+		TXN_SLEEP(&log->syncwait);
-+	TXN_UNLOCK();
-+
- 	/*
- 	 * We may need to kick off the group commit
- 	 */
-diff --git a/fs/jfs/jfs_umount.c b/fs/jfs/jfs_umount.c
-index 18569f1eaabdb..6683ebf67a2d9 100644
---- a/fs/jfs/jfs_umount.c
-+++ b/fs/jfs/jfs_umount.c
-@@ -136,6 +136,15 @@ int jfs_umount_rw(struct super_block *sb)
- 	if (!log)
- 		return 0;
- 
-+	/*
-+	 * lmLogClose() frees the log for inline logs, while in-flight
-+	 * transactions may still hold on to the log pointer.  Quiesce
-+	 * them first.  External logs stay alive for other mounts and
-+	 * must not be quiesced without a matching txResume().
-+	 */
-+	if (test_bit(log_INLINELOG, &log->flag))
-+		txQuiesce(sb);
-+
- 	/*
- 	 * close log:
- 	 *
--- 
-2.43.0
-
+Yes, kudos to Hongfeng.
