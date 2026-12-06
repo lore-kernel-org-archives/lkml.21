@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585850;
-	b=2b9h51j//+hToGyJVC2sxlQHY4kWp9YevLOuqXCgnecrl5PBZj62/3QGpli3nimFJ1FN
-	 Oc2qp3OUYsyB6ksrgGGt127hApflLgs3gx1/cU5P0rW0yPgGESsRW6xVwMHWHIR/ju/LV
-	 cvidv+gUqemfxDKXxVlMuK1dJ3Wu/6rckijSianvDuzbWJNv0JvE7eF1hv11rdmLTcoo8
-	 OIXZhFbD4HQ87oWtmWvZfWBu1pFGjSVm4pyE7LF036+v0ZG6FhJxjTVeGRk6Zb3lPtFLt
-	 pr/dAEub7zDnTTKiAzeZTlnahK5fbVRMVxipvWJe9zvI8dfwJPnXTAUs9fsT4o2D9IQ==
+	t=1796585852;
+	b=E33cZ7uI7vJGVBEQxPl214kMEFoMKY6B94Yt0N06y7n8VfLI7MNU02n9mC2OsCwIM/ed
+	 V2PZ0RCiF1+/cjLtmkIBaayHbxQTjY4CWsx1SreOHgMergnFmzYyUeuXVLwSUyW/WxwHa
+	 rc/aeNXOIEVQZKYgi41V8EYcjErRObuMxbIa9Y8Qbfp9yWTb99UbjE1tb75MQ+rF/njti
+	 VFfVsKoNfLMgQcEYYBABl604uT5KZqFLY7owimquS6l3N+6EvFuaRYHKfamCig2CRiPHd
+	 ZVdHR+mHaTrNha7X6DkgYCvpt5Nmt6+1pqTvAc/C24QUPjMfBI4F+MhjyQ/z92Fuybg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585852;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bANff8PPXrZeNhL1D+2f9W6bIaaSjn35UY5g8xK3e+4=;
-	b=a/oy3SHdi5QXeWgBdnTmFeZlXAImorwcf0o3DMJHmnmQfxQwDz5Zw3uetNg55QwXC++i
-	 OQtVIwmsvj/++GninIh8ZFGde5m3NDGcmyzerlHUqmT2LiapIrHKpmi8GTLEyODtQJC7x
-	 4rx9f9nSz+rrW5EFrMrxU8Z/DtPv22o59bRyl5aV/zgFBhURXD6PlN1xy5+Xm4Q5pdigr
-	 5E5a5dKkgEeBE7LKCXYQwb6zCmAcGpzdd/+l2Pn5breyB0UiVDsPMrQqHDY/B5VDj5gQH
-	 y0cgZm8f5VQqvuLE2dD6J4MqJpZGL7i1asDyqce8SVcSD6ifYlxa/bHUxLvW3aPSIcg==
+	bh=twrtOfMe4P5OY/FRh9QwNXhlFrTZSRrR0fHoDLsAev4=;
+	b=gWBshdO3yW9tzZwVof+sD4IQgQIS4qHKgRUoko+YngQ0dbNbGzUezGzq9TTX6UanIpxG
+	 smazYsT0sLZ5Ewv01TiHwI4aX0ZNKQZTqJFygCC4hCymKro/OrNyxtn1UImZzi1SHYpbj
+	 QGOi/mJpyPbf9Fa8aB2AsXmSHWHFEQ6nj0TPsjfytJrJvwKF+NioFi2sk/jbChfsGEy80
+	 GZnEn790IrQfabgszSgRfExYjjKkeTFvD50JFuoglLyZnwTMNPmYU1b0cVI0uP7A6ZCmb
+	 FXr5u4F7E7GGX6py9N9att+ZiUOK1NXpaK7rk/o/pDpwoG4ShcvpdUPSm5pBAH2sNBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4Ud0f3F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPTB0CQt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6EE5606A321;
-	Sun,  6 Dec 2026 19:37:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE19606A322;
+	Sun,  6 Dec 2026 19:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4Ud0f3F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5471F00A07;
-	Sun,  6 Dec 2026 19:37:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPTB0CQt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DDE01F00A10;
+	Sun,  6 Dec 2026 19:37:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585850;
-	bh=bANff8PPXrZeNhL1D+2f9W6bIaaSjn35UY5g8xK3e+4=;
+	s=k20260515; t=1796585852;
+	bh=twrtOfMe4P5OY/FRh9QwNXhlFrTZSRrR0fHoDLsAev4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B4Ud0f3FiS/LUNFQ40VaQMRfWw37PY/2NUsrZSkDZPq2p0w93tInOzcNelCj0MIIc
-	 S8fhD+oWcIOnSWzVeXr/hZOYSWH8GnaLx6lihkTlRLyAKRy7ZEJL7DJp4YvSknBExT
-	 GK+uexgysy1tSMbReKT6+LGbZI+qEe9a4za4gXBgzxuzqB5hAJuQe9BNLekJrHPueR
-	 qFMYw9xnOIKuen2Wepmyl0GxQ30BiJ8SPH7IOlTXvJVVPowJB2eUB4KeXJ6AGtajP9
-	 rSH8GuM9Vo9kD0cfLx9nH3ZlBKrs58PZAz/k9MSfd5xhl+5aKd2zuLqbO7lPOoHBCy
-	 cPNEdaFFi3ZpA==
+	b=dPTB0CQtMf+i46If+X6sKrAC91u8SeR2oYhqX8ijQ0SQmkgSXJdLnY/rw6ZKlMeYx
+	 HMkUbN4c6tMNNCyli2pglr4bVXJwxWLHk4UlazKhosM4vcxeFaEed6+NSzn8L4zSov
+	 tCHhvRgPfI8aRawOX5/7XI7Cl05dTTLu9R6EFXPXXYCgDyf3aPeabfmGc08tqIzeGl
+	 i7plxDyJz5YiviNpQ06F4hDnkedbO/Rm3kJfsq5t4fBXarFKsT9icplDkGaHlF12bg
+	 PnFKJ/gR/nKbqz9tDqSH/udyBA5+8qmvIHeOnwOL+weDu7kc2xphr5poaZV0UlILZB
+	 FYN6wfb6keLrQ==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	Yige Jiang <yigejiang86@gmail.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v2 0/3] arm64: dts: qcom: Add Lenovo IdeaPad Slim 5x 14Q8X9
-Date: Sun,  6 Dec 2026 13:37:22 -0600
-Message-ID: <179658584176.2764422.8592952509675572925.b4-ty@b4>
+	stable@vger.kernel.org
+Subject: Re: [PATCH] soc: qcom: llcc-qcom: Unregister the EDAC device on unbind
+Date: Sun,  6 Dec 2026 13:37:24 -0600
+Message-ID: <179658584171.2764422.12885292387026692695.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261129-x1-ideapad-slim5x-v2-0-2afd9ddee194@oldschoolsolutions.biz>
-References: <20261129-x1-ideapad-slim5x-v2-0-2afd9ddee194@oldschoolsolutions.biz>
+In-Reply-To: <20261202233909.fe2f84b3eae2.llcc-edac@gmail.com>
+References: <20261202233909.fe2f84b3eae2.llcc-edac@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,34 +66,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sun, 29 Nov 2026 23:01:44 +0100, Jens Glathe wrote:
-> Add device-tree support for the Lenovo IdeaPad Slim 5 14Q8X9
-> (machine type 83HL) on Snapdragon X Plus X1P42100 (Purwa). In
-> some regions the laptop is sold as "IdeaPad Slim 5x"; the "x"
-> is Lenovo's Qualcomm suffix (i = Intel, a = AMD, x = Qualcomm).
+On Thu, 03 Dec 2026 03:15:46 +0800, Yige Jiang wrote:
+> qcom_llcc_probe() registers the qcom_llcc_edac platform device but
+> keeps the returned pointer only in a local variable. Nothing unregisters
+> the child when the LLCC driver is unbound.
 > 
-> Working:
-> - keyboard and HID-over-I2C touchpad (several vendor ICs)
-> - eDP (LCD PWM backlight and OLED)
-> - HDMI
-> - USB-C including DP altmode
-> - USB-A
-> - NVMe
-> - microSD on PCIe3
-> - WCN7850 Wi-Fi and Bluetooth
-> - lid switch
-> - Adreno GPU
-> - speakers, headphone jack, internal DMICs, DP outs
-> - battery / charging
-> - camera (on usb_2)
-> - fingerprint (on usb_1_ss2)
+> The child's platform data contains pointers to the LLCC device's
+> managed regmaps. Those are freed on unbind while the EDAC device
+> remains bound, so its polling work or interrupt handler can access
+> freed memory. The remaining child also prevents its replacement from
+> being registered on a subsequent bind.
 > 
 > [...]
 
 Applied, thanks!
 
-[3/3] arm64: dts: qcom: Add Lenovo IdeaPad Slim 5x 14Q8X9
-      commit: 3aacab7e565ecdd591d174b67a33e07d5da23ed5
+[1/1] soc: qcom: llcc-qcom: Unregister the EDAC device on unbind
+      commit: 1e5bbf63105d0b367efc6df0bf87c7fde0f91995
 
 Best regards,
 -- 
