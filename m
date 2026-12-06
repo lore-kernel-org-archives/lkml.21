@@ -1,99 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796540274;
-	b=aBOClpbeD606ze0rz6zmhUup3Kjqw1npFu0l6ZgHynEu9c3g0wscI+4mokLKpPYpksM0
-	 GpagjyaZB51/wW1qcEqs14ejqmECFBHi7aa9k2+o8Dw1BaoqW0m/QYhYCjCRce0Gg6N+P
-	 AaIgSgTgbWcuY8iwnUD6gb01POvtWjDyEJpfyI65NirV0vy8cB4nt+9BVvzo3wMMt0Ffv
-	 XGhSaosTVwc+8m2nu2tOWtgZaFQwtbxp3GAUVxLUzCe2DSsBZJy8n46BXm/l7emNzzmKO
-	 30IDcAOoFsypN35PsOOyJnxamkrAgpV21VyAR3TgGOgW9ni5QTe/n1uUX53bqsGeinA==
+	t=1796540344;
+	b=MS7ug/1SLPjL/nYpJC56+d1Rrnk3anoL6S4tOIa9Oj5LMXo0ZQ/PTkqGtre/OdQDs5Gp
+	 1s7q+pceDHnL4CR3WCB4ioK5BBFw7FsjJRod/axx231Hk0brZtTr97rqwSxG6JZ7wwCDq
+	 X/QJvpn9F3nfkKU2kk5wQFYxj79/pVU6SdGlDrBqzJdg1kuOyODnU7uZy5r2pm9BEfFTm
+	 9NFuZ/TSJQ8I2pNk/MX4k+bhHr7/XG/PybU3+NaYwK9Yf6QW66xbYgdXEuLfwUkIUzyuB
+	 678hCbOHPyyJLEoEGZbIART9UzUF+zspFYwca1Zx46yg/SU4Kio857q9QWLg1v5GFew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796540274;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0fDijxueeoWDBK/2szOod8V+L4v4WaTZ7qy3ZwF1uXY=;
-	b=fskQQtaTl5a+mzURm/3T1dR22zVSCk7HUZvnAssa3C2EsmlqFTwDU2tFxiaPhs69DRTP
-	 E9k3grdpa1aqxvTlCfWBmz/v8RNgdv1lMyWdyFWa8ipOL0+fIRG39E/jBpbFeqaWEC4ZV
-	 G76Rip5AIQkWA3Q441aLqnZ6sEJYYzFAxIqn3k4afzDVvuhVwKKEUb8hjTMENh1W7j330
-	 2Rhx8Z70Z5VfsrEH++NRGC1Kk3FYWwSLr8B2+tPYwn+MIMEyPLhE41unoUn2SAGiI6eNh
-	 SqwJyPo7H+e4eZh6Vknfdk3dspfvmPDm8BGQhwrEjKgA/fKpsC/aiWeDjAmLmFqM8aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540344;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=W14GpWiPzZX7a9bGZy1TwsZKnzIT4vFHPib+cI82d8I=;
+	b=LXkpgVy3LqevUU6VIfD2umpvxXrk9SKTwU6Jpu2orU4iugWX9zcMZaXaCL+iKn3RqXNf
+	 lEPmTPTI8lf9W2cIDA057Q+dt0shfGU90TUHBvguAVWNVRYUJavwo/iazC/XTKR/OPi/a
+	 l2W1mc/xrFjUlcliLZm0eD3wKUfXX7EGamgl6NRkBISzoT5XY7Akl37jpldnZ4ODcdA//
+	 bN4T/Ts2XK7ZXiufCEBiAcYpEynLAd6qc9jK7l+5hENnOSHjLqFdNtwXfzJnzlor7aNpd
+	 AQgncBbDuBtn48WAJJvIoBcVnnf9WR9ubQRIa6FEG9dpmrNG78uPn9hbuMYSpSIRbkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kuMOyhpY;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GebtPHT6;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918EE606A683
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:57:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 918EE606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4834606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:59:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4834606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kuMOyhpY
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b546061d58so5323698c88.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 22:57:53 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GebtPHT6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796540273; x=1797145073; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0fDijxueeoWDBK/2szOod8V+L4v4WaTZ7qy3ZwF1uXY=;
-        b=kuMOyhpYxn8+/4yV8ONBJSYEmmQtYS07aT+VKL4nMuPeSnoLbGGLKYzTSOv19VT6QB
-         i07eT4BfTjnbU/Kkwi02btEMwXDuMcLCRnRKpgXBvVdIdOsCTaeStvLpB+nLWzotbH5u
-         caZyG0g1ivI/JMU1kUCkyfQf4GKyQz69wFS+LMWYgk89ebY6JmSJRr5Euj9aTRx2sKZh
-         fNkCIiuwyZKv974pef6pYBiQZzpNqx00m00m6bJrb1gwCa0osUO8aojvZWnoIE3tFYDb
-         bU5b1bHCo7+eZS4sFO8iF7HgS3Jru5MVnK/LruynFOTranVAMCyjCXl6Hp5gqiOQT1Q3
-         MxCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796540273; x=1797145073;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0fDijxueeoWDBK/2szOod8V+L4v4WaTZ7qy3ZwF1uXY=;
-        b=lEaIOz89KeQkHgsSJJp8Sr7TQAB4m3DaK5rz1WkhFiY3YPz6w4IUZGm7hGqbsLM/Wo
-         b0LSOM/y+SmJkQReQFBJtVRM47a9V85xT80SYZ1SBsycdAa1kzUTfvqIohGavczXz1eE
-         Mc2EokvL2iAZJA754GqrORzmQ3INRx1fSpy/oo5eg97J9UjaMU2LP44UPbVhwZ1uoX77
-         eWm2J4NM/w12t/1yVB7W9vQl4PVKIbvUI+QNyT1vRvx/nKzp2JRr0Hq6k8PKcahJMiJP
-         /VYcZbUr5e0vHm5C/NYd+IQo9KfqYHNap6mDivoXPdzqvi0LjehHVUM/OWqwmaCBeFRh
-         ZRBQ==
-X-Forwarded-Encrypted: i=1; AL+hErEo0a5Z2rVUZwn+fxTy/qaoVjGBNx3NvvsV2bxWkPAqXlv+CAsXaWdYSlQp+Cwg6VUV/uSEVpqV8gSwTL4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8BecK1vqsjgEk9TdsVqitgRp5B4aIO30Sil5UT/ed5nd2NBMXW
-	Jqfn8czz2xJohc9SzG46hEa6AdrmhW4sTMxaN5GbP21QwqjPg4YB5UiL
-X-Gm-Gg: AZFdTZdTjH+KHPtHJy7ERBz7A20ymeA7le8ZByixxY+gAswpUNBhPnNtS84X1k5fOdw
-	9UEXfQI8NztoEadv8XK3wvZkigMoaLxj+l35/cCC5cplinmZU3oF2kOZ6MQigibScR+pe38aYYV
-	r/4nMI5jsfytDbj7MftBDQ4QyguSRl5BtxndINCZLI62k8k1lSTb9+Z2b0cgSsmdFd/5nY08dM1
-	EUcIlIDsdMsGOTup7KxoKWbd9cGSWP3NClUhQxrnpYyOCI1TR3Pp4j7mSejkW+pDcg8kz07mHnT
-	3Xzv2eQzfifqWWbdsVavREs5qIgHn8Ex9SIGnanUvk4CFgTWRIQY5XgTuM51+s4G0f0/C9B9GhB
-	o+7ysDmmG6COZrI6E/3C3r+vgDgvH7TjOXXvriFZXOXAH4/YnpLayY7WNwPWvdcrW3RaTU4PL9W
-	emBbggt6DrH/ec+mcdPBUX2t8w9fruBfe+woJFVc8Q3iTXCFQUmDhIpaJRHSa+saeoZjtFc2vxR
-	49Nr3T0RcdnMyTl+eHQoUONGxLmkFO4ruGllKEALIPmPB84QjVhSHwx0wVctqbyNawsslBnwPf/
-	AheDfGvl87ceQ8bS4R1jnZNH+4PwFAEiXUX/XghVj7st/DO7BtAs9SIEJUYO+3gMR/ULKR8tNy9
-	t+unDr+hNJmet/Hr3Q40nTE5OtQOzJPhyLyfDwleU2WhT61s6C0j0DnUiw93ZBiGbCLjFGVxRnO
-	x5lmI/579dC7JQCCLq74Ij/qEhohASnNFk5RMDdpkrwoh5bYWJX8GrmCu8T611Gjz7zhEj76hFH
-	Zscr/X52BXJISLm7QwOfEc+2vswprGKus8OIdZGP9arDr2P82b3Qrb5tfk9qCatfRGw7XJRgBql
-X-Received: by 2002:a05:7023:e4f:20b0:1b5:d5fc:eed6 with SMTP id a92af1059eb24-1b5d7108a88mr7057422c88.28.1796540272504;
-        Sat, 05 Dec 2026 22:57:52 -0800 (PST)
-Received: from localhost.localdomain (14-201-175-51.tpgi.com.au. [14.201.175.51])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm24830242c88.0.2026.12.05.22.57.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 22:57:52 -0800 (PST)
-From: Daniel Wade <danjwade95@gmail.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Jeffin Philip <jeffinphilip14@gmail.com>,
-	Shuangpeng Bai <shuangpeng.kernel@gmail.com>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 3/3] RDMA/iwpm: keep the port-mapper request data inside the request
-Date: Sun,  6 Dec 2026 17:27:23 +1030
-Message-Id: <20261206065723.147-4-danjwade95@gmail.com>
-X-Mailer: git-send-email 2.39.0.windows.2
-In-Reply-To: <20261206065723.147-1-danjwade95@gmail.com>
-References: <20261206065723.147-1-danjwade95@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796540345; x=1828076345;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=W14GpWiPzZX7a9bGZy1TwsZKnzIT4vFHPib+cI82d8I=;
+  b=GebtPHT6jylslggdfv5AezBARjfdEzGqjuHt6TlPY0Os02k6zpp6TL0i
+   kDauei1AbKK9zz53sCsF0MLd29KHQUwRRp74hokfooZOq1KGc0LeI/0Po
+   O80ZyMmE84FbBY/mGXfJ0aIBnB3eqQFNEBNtuhz7kb4xPb1kGDkWH3RJZ
+   q/cgPIhIyDGjRZHuLGtWVseF2v5u/1dDh9dhWETjjhsT2jGblNbeFs1Wr
+   zxwb6lP16ZifyvsWjEXV0154NU5GSoyhxWMz2gNdaZel4+X7/mUN5s5w9
+   UTr5tYv1MqWvpdBhM79tXTvRfwuM9NMERXJ4jnruscl7bm+kgLgrO0kAH
+   A==;
+X-CSE-ConnectionGUID: pfawec/qQ4ql1A00+o0P4w==
+X-CSE-MsgGUID: lm1E1sDbQE6994+PnjxTUA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5449509"
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="5449509"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 22:59:04 -0800
+X-CSE-ConnectionGUID: ejQsYwzvQ/+9teCuSrDV+Q==
+X-CSE-MsgGUID: GgJ9RsN+SiSb3icAZScjUA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="14648437"
+Received: from unknown (HELO localhost.png.intel.com) ([10.107.243.221])
+  by fmviesa003.fm.intel.com with ESMTP; 05 Dec 2026 22:59:01 -0800
+From: Ning Sun <ning.sun@intel.com>
+To: Thomas Gleixner <tglx@linutronix.de>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>
+Cc: Frederic Weisbecker <frederic@kernel.org>,
+	x86@kernel.org,
+	tboot-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Ning Sun <ning.sun@intel.com>
+Subject: [PATCH v3] x86/tboot: Fix AP wait count and timeout reporting
+Date: Sun,  6 Dec 2026 14:58:56 +0800
+Message-ID: <20261206065856.8459-1-ning.sun@intel.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <b7a73c94-07cc-47a8-9666-7bd028effde6@intel.com>
+References: <b7a73c94-07cc-47a8-9666-7bd028effde6@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,167 +89,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-iw_cm_map() keeps pm_reg_msg and pm_msg on its stack and publishes their
-addresses in req_buffer, where any netlink callback can reach them. The
-kref pins the request, not the frame. So after the ten second timeout
-the producer returns and unwinds, and a callback that already took a
-reference still writes through req_buffer into a frame that has gone.
+On Intel TXT systems using tboot, offlining the last secondary CPU
+can busy-wait until the AP wait timeout expires. The hotplug core then
+reports that the x86/tboot:dying callback failed with -EBUSY, although
+the CPU still goes offline.
 
-Move the data into the request itself. The op check added by the previous
-patch is what keeps each callback on the member its producer wrote. Copy
-the answer back to the caller after the wait returns. The caller now
-drops its own reference once it has copied, so iwpm_wait_complete_req()
-no longer drops it.
+This was found while reviewing Frederic Weisbecker's patch,
+"[PATCH 46/47] x86/boot/tboot: Move CPUHP_AP_X86_TBOOT_DYING post
+stop_machine()".
 
-iwpm_register_pid() also set req_buffer only after the multicast, so a
-reply that arrived first found it NULL. The data is now in place before
-the message goes out.
+The wait target includes the outgoing CPU, which has not yet entered
+tboot's wait-for-SIPI (WFS) state. The target also increases on every
+offline operation but is never reduced when a CPU comes back online.
 
-Fixes: 30dc5e63d6a5 ("RDMA/core: Add support for iWARP Port Mapper user space service")
-Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Replace the counter with a cpumask. Clear a CPU's bit in the starting
+callback and use the mask weight before setting the outgoing CPU's bit
+as the wait target.
+
+Also fix the inverted timeout warning condition and use a single final
+WFS count check for both the warning and the return value.
+
+The exact count comparison and timeout budget are unchanged. APs
+parked by tboot but never brought online by Linux, and failures before
+the starting callback, remain accounting limitations.
+
+Tested on an Intel TXT system with tboot 1.12.2 running Linux 6.18.64
+by performing three complete secondary CPU offline/online cycles.
+The stall and -EBUSY warning no longer occur. S3 was not tested because
+the platform supports only s2idle.
+
+Signed-off-by: Ning Sun <ning.sun@intel.com>
 ---
+Changes in v3:
+- Replace ap_wfs_count with a cpumask cleared from a new starting
+  callback so the wait target tracks offline/online cycles.
+- Exclude the outgoing CPU by reading cpumask_weight() before
+  setting its bit.
+- Base both the timeout warning and -EBUSY return on a single final
+  WFS count check.
+- Shorten the commit message, describe the user-visible failure, and
+  omit the unverified Fixes tag.
 
-Notes:
-    v2: new patch. This is the stack use-after-return raised against v1 1/2,
-      https://lore.kernel.org/all/sashiko-outbox-251664@kernel.org/
-    removed at the source rather than guarded.
-    
-    Tested on the same kernel with both a success and an error reply to
-    ADD_MAPPING, so the copy-out runs under KASAN: twelve stale probes all
-    report no matching request, and KASAN stays silent.
+ arch/x86/kernel/tboot.c | 39 ++++++++++++++++++++++++++++-----------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
 
- drivers/infiniband/core/iwpm_msg.c  | 19 +++++++++++++------
- drivers/infiniband/core/iwpm_util.c |  1 -
- drivers/infiniband/core/iwpm_util.h |  9 +++++++--
- 3 files changed, 20 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/infiniband/core/iwpm_msg.c b/drivers/infiniband/core/iwpm_msg.c
-index 1d77349db51e5..ecf7e12674732 100644
---- a/drivers/infiniband/core/iwpm_msg.c
-+++ b/drivers/infiniband/core/iwpm_msg.c
-@@ -106,6 +106,7 @@ int iwpm_register_pid(struct iwpm_dev_data *pm_msg, u8 nl_client)
- 		goto pid_query_error;
- 
- 	nlmsg_end(skb, nlh);
-+	nlmsg_request->data.dev = *pm_msg;
- 
- 	pr_debug("%s: Multicasting a nlmsg (dev = %s ifname = %s iwpm = %s)\n",
- 		__func__, pm_msg->dev_name, pm_msg->if_name, iwpm_ulib_name);
-@@ -117,8 +118,8 @@ int iwpm_register_pid(struct iwpm_dev_data *pm_msg, u8 nl_client)
- 		err_str = "Unable to send a nlmsg";
- 		goto pid_query_error;
- 	}
--	nlmsg_request->req_buffer = pm_msg;
- 	ret = iwpm_wait_complete_req(nlmsg_request);
-+	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	return ret;
- pid_query_error:
- 	pr_info("%s: %s (client = %u)\n", __func__, err_str, nl_client);
-@@ -195,7 +196,7 @@ int iwpm_add_mapping(struct iwpm_sa_data *pm_msg, u8 nl_client)
- 	}
- 
- 	nlmsg_end(skb, nlh);
--	nlmsg_request->req_buffer = pm_msg;
-+	nlmsg_request->data.sa = *pm_msg;
- 
- 	ret = rdma_nl_unicast_wait(&init_net, skb, iwpm_user_pid);
- 	if (ret) {
-@@ -205,6 +206,9 @@ int iwpm_add_mapping(struct iwpm_sa_data *pm_msg, u8 nl_client)
- 		goto add_mapping_error;
- 	}
- 	ret = iwpm_wait_complete_req(nlmsg_request);
-+	if (!ret)
-+		*pm_msg = nlmsg_request->data.sa;
-+	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	return ret;
- add_mapping_error:
- 	pr_info("%s: %s (client = %u)\n", __func__, err_str, nl_client);
-@@ -286,7 +290,7 @@ int iwpm_add_and_query_mapping(struct iwpm_sa_data *pm_msg, u8 nl_client)
- 	}
- 
- 	nlmsg_end(skb, nlh);
--	nlmsg_request->req_buffer = pm_msg;
-+	nlmsg_request->data.sa = *pm_msg;
- 
- 	ret = rdma_nl_unicast_wait(&init_net, skb, iwpm_user_pid);
- 	if (ret) {
-@@ -295,6 +299,9 @@ int iwpm_add_and_query_mapping(struct iwpm_sa_data *pm_msg, u8 nl_client)
- 		goto query_mapping_error;
- 	}
- 	ret = iwpm_wait_complete_req(nlmsg_request);
-+	if (!ret)
-+		*pm_msg = nlmsg_request->data.sa;
-+	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	return ret;
- query_mapping_error:
- 	pr_info("%s: %s (client = %u)\n", __func__, err_str, nl_client);
-@@ -414,7 +421,7 @@ int iwpm_register_pid_cb(struct sk_buff *skb, struct netlink_callback *cb)
- 		kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 		return -EINVAL;
- 	}
--	pm_msg = nlmsg_request->req_buffer;
-+	pm_msg = &nlmsg_request->data.dev;
- 	nl_client = nlmsg_request->nl_client;
- 	dev_name = (char *)nla_data(nltb[IWPM_NLA_RREG_IBDEV_NAME]);
- 	iwpm_name = (char *)nla_data(nltb[IWPM_NLA_RREG_ULIB_NAME]);
-@@ -493,7 +500,7 @@ int iwpm_add_mapping_cb(struct sk_buff *skb, struct netlink_callback *cb)
- 		kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 		return -EINVAL;
- 	}
--	pm_msg = nlmsg_request->req_buffer;
-+	pm_msg = &nlmsg_request->data.sa;
- 	local_sockaddr = (struct sockaddr_storage *)
- 			nla_data(nltb[IWPM_NLA_RMANAGE_ADDR]);
- 	mapped_sockaddr = (struct sockaddr_storage *)
-@@ -577,7 +584,7 @@ int iwpm_add_and_query_mapping_cb(struct sk_buff *skb,
- 		kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 		return -EINVAL;
- 	}
--	pm_msg = nlmsg_request->req_buffer;
-+	pm_msg = &nlmsg_request->data.sa;
- 	local_sockaddr = (struct sockaddr_storage *)
- 			nla_data(nltb[IWPM_NLA_RQUERY_LOCAL_ADDR]);
- 	remote_sockaddr = (struct sockaddr_storage *)
-diff --git a/drivers/infiniband/core/iwpm_util.c b/drivers/infiniband/core/iwpm_util.c
-index 2b336e1781b33..c0218e93ab7da 100644
---- a/drivers/infiniband/core/iwpm_util.c
-+++ b/drivers/infiniband/core/iwpm_util.c
-@@ -379,7 +379,6 @@ int iwpm_wait_complete_req(struct iwpm_nlmsg_request *nlmsg_request)
- 	} else {
- 		ret = nlmsg_request->err_code;
- 	}
--	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	return ret;
+diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
+index 46b8f1f16676..cc5265f3055c 100644
+--- a/arch/x86/kernel/tboot.c
++++ b/arch/x86/kernel/tboot.c
+@@ -314,7 +314,8 @@ static int tboot_extended_sleep(u8 sleep_state, u32 val_a, u32 val_b)
+ 	return -ENODEV;
  }
  
-diff --git a/drivers/infiniband/core/iwpm_util.h b/drivers/infiniband/core/iwpm_util.h
-index 007d232982c84..860f953f47c55 100644
---- a/drivers/infiniband/core/iwpm_util.h
-+++ b/drivers/infiniband/core/iwpm_util.h
-@@ -64,11 +64,14 @@
- struct iwpm_nlmsg_request {
- 	struct list_head    inprocess_list;
- 	__u32               nlmsg_seq;
--	void                *req_buffer;
- 	u16                 nl_op;
- 	u8	            nl_client;
- 	u8                  request_done;
- 	u16                 err_code;
-+	union {
-+		struct iwpm_dev_data dev;
-+		struct iwpm_sa_data  sa;
-+	} data;
- 	struct semaphore    sem;
- 	struct kref         kref;
- };
-@@ -127,7 +130,9 @@ struct iwpm_nlmsg_request *iwpm_find_nlmsg_request(__u32 echo_seq);
-  * iwpm_wait_complete_req - Block while servicing the netlink request
-  * @nlmsg_request: Netlink message request to service
-  *
-- * Wakes up, after the request is completed or expired
-+ * Wakes up, after the request is completed or expired.
-+ * The caller keeps its reference, so nlmsg_request->data stays
-+ * readable until the caller drops it.
-  * Returns 0 if the request is complete without error
-  */
- int iwpm_wait_complete_req(struct iwpm_nlmsg_request *nlmsg_request);
+-static atomic_t ap_wfs_count;
++/* CPUs expected in tboot WFS after offline, cleared on CPU startup. */
++static struct cpumask tboot_wfs_cpus;
+ 
+ static int tboot_wait_for_aps(int num_aps)
+ {
+@@ -327,19 +328,35 @@ static int tboot_wait_for_aps(int num_aps)
+ 		timeout--;
+ 	}
+ 
+-	if (timeout)
++	if (atomic_read((atomic_t *)&tboot->num_in_wfs) != num_aps) {
+ 		pr_warn("tboot wait for APs timeout\n");
++		return -EBUSY;
++	}
++
++	return 0;
++}
+ 
+-	return !(atomic_read((atomic_t *)&tboot->num_in_wfs) == num_aps);
++static int tboot_starting_cpu(unsigned int cpu)
++{
++	/* tboot drops this CPU from num_in_wfs when it is woken by SIPI. */
++	cpumask_clear_cpu(cpu, &tboot_wfs_cpus);
++	return 0;
+ }
+ 
+ static int tboot_dying_cpu(unsigned int cpu)
+ {
+-	atomic_inc(&ap_wfs_count);
+-	if (num_online_cpus() == 1) {
+-		if (tboot_wait_for_aps(atomic_read(&ap_wfs_count)))
+-			return -EBUSY;
+-	}
++	/*
++	 * This callback runs on the outgoing CPU, which enters tboot's
++	 * wait-for-SIPI only later from play_dead(). Exclude it from the
++	 * wait target.
++	 */
++	int num_aps = cpumask_weight(&tboot_wfs_cpus);
++
++	cpumask_set_cpu(cpu, &tboot_wfs_cpus);
++
++	if (num_online_cpus() == 1)
++		return tboot_wait_for_aps(num_aps);
++
+ 	return 0;
+ }
+ 
+@@ -417,9 +434,9 @@ static __init int tboot_late_init(void)
+ 
+ 	tboot_create_trampoline();
+ 
+-	atomic_set(&ap_wfs_count, 0);
+-	cpuhp_setup_state(CPUHP_AP_X86_TBOOT_DYING, "x86/tboot:dying", NULL,
+-			  tboot_dying_cpu);
++	cpumask_clear(&tboot_wfs_cpus);
++	cpuhp_setup_state_nocalls(CPUHP_AP_X86_TBOOT_DYING, "x86/tboot:dying",
++				  tboot_starting_cpu, tboot_dying_cpu);
+ #ifdef CONFIG_DEBUG_FS
+ 	debugfs_create_file("tboot_log", S_IRUSR,
+ 			arch_debugfs_dir, NULL, &tboot_log_fops);
+
+base-commit: 28a23309c8e40d651faf4cc3cc9b71458a11b987
+-- 
+2.53.0
+
