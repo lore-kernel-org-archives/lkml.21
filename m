@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796526538;
-	b=MM7PQpBw7M/ozeGaaX9q5RMuydH7zqZJ2YiogP0cN2tPaEgNYbfT8716K9kGu0Q8BCCx
-	 Fh1riJodGzAWrJgY1XftCaVO2qh2UydZOi7QFio95bE9SXcxJzv6g2i3Smz92cTK2ubJU
-	 JIfQnIau1FCHrn1CQ+Hhf6cKrBrne7Riu3bLE+D0C144BatprC/fKU4yyvja20d6frazK
-	 PAEYKNhwrgUrU4Wd+TKImK6ueLq5cqa8cZ/mfQQVirZD0SGiGPFTAnKE3eupSASDVe4Z0
-	 euU8v0EqSJ+3BMcPqZ3M8MWBSsakoqzlFFpEv9bT0KVBSSWc1DnFZdARKPsvVu8kIuA==
+	t=1796526539;
+	b=OM1eOPcMagFNK6/lpLjP6R5fZHZnARb+MEFEOMyhS9fm7MB7LMMR9dcmHH++2GN5ewKK
+	 yKhePue/zk5xYgr/HcRHultC4XBtlqoujuDWWjRC072LSfDSJ32i6ySm34cLvZMTCFbNS
+	 476utqKboTOG699+SzTOvdcuN9RMjy9Q7Ghk6O1GmgAl1N9643qrB5RUEO9WHBn7j7cgO
+	 C0xh0LsQjuZpkfITA8Y0cAka/m5jR5fVUNwijdSBg6wWJgTMZXDOkPYV/3R1T5/IoUYl8
+	 bhTaCYFVLeCUZT5743Dkku8Ig4y8AgZ3VNxs4Ti4Y74mwGQtk22EtMaQcAF9fCIPitg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526539;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=FYsifbZzFlvUje6kPlrOWhiljfIZA2OrsAg4scESip4=;
-	b=FNFn4/V8mMMetMbpWo8O0EaiIzPGa3wKoVHSLgEAe7T8rQz0AV1qr0UF0subHR8M5mjg
-	 kEhfzuf2uMowsR2wQnVzuTV6uyrt1lMayg2akN2d+3TFXfu5B/EHnS9tZO8Lbcl59hitj
-	 7xhBWZcIb7nEMHz9LB7Kgljp4TfiutvqgUNjLtjuc4JlSySDK2hECtgqltYrG+iITbVm8
-	 G6YIrmG7n7t0XIap5bDaDx78pEzywNBkDucR6zmIGn3vYMrWDdb4RxcR9f33vBZfmi0vF
-	 wFdefU/87jIzt8/jjhBfIzKy2PExdI2Ve2Z1jyHshCFwFmTwZPR5FTNAcnbWrq/nCOg==
+	bh=z+yykFFZsf5IONryJBJ11O4YKmZ5slNMsmIt8+0xUMo=;
+	b=lJM0gv9xecRlk+X1+jRzTWiiijDFe0Ro+o3qvej5c440l3Q32rps9gvd6w8lsj5Bsce0
+	 7hQMFNL3PCvQ5NXyWGtCb05EJrqrjaefkbB+cUljLC++JEsxCO1CvrGaoRl2KTvauNJdt
+	 8GptJlZLdUmvc8C4/hOBEMnr+bZ6tub/IfXFLI4NCqIkzelO8Vj+EkhvgFxNyOEvswyy1
+	 4jh8Mz2xSJW+I499Xd0AuSOn70h31hUpSt00mpJRoElorx8syXRpk1ZaoooHT7XwYAUL1
+	 qbbGrwYsywXYaOkJSe/ebVjJb/X6ffcpvZT7p7Ng28ZdkpzqIyCp91xgDeRxyy4xGzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rytn3wpm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsEpX+wL;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2721606A332;
-	Sun,  6 Dec 2026 03:08:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E43606A6AB;
+	Sun,  6 Dec 2026 03:08:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rytn3wpm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsEpX+wL
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796526538;
-	b=VCz/V1szklhLDcv/r2hBRv5Zgu9tSoZAFeXX8X3s6KkvuMfUI0yK3cW39NEdLBRSnyoC
-	 W9TuNww2FYp3FLUvhEt/3a34Ip0baTxobSK93pkrqnyik42kD22/ykN6kaPynBrRj9flf
-	 Kw5IlpWo+If0oHEQa2fh4VAiT9F0DHUc8OwhOpUiPfEnRNMhaHBhe2L/D6ZD2V67LjQse
-	 2GzG9EKqzZXgEAV6j0sYWOc8FvewwOVqyTIgNEfBUhhZiWVuzyRD8OpFg37snNRb0HNiS
-	 XD8H29hq79WkW1APnwTLIS6gZDXF5RgfX+9gIzPUDDGCIt0lkRxmvbRIq4ydvUwO9+A==
+	t=1796526539;
+	b=qua8YEJaQeoRjzU5IQYTo4GPzHYMQwWCYjTYS/WFGUzQuquAecDUdJ2JdiaZyG5rDzcf
+	 E2PTpsIwyjib3L+f73kEu3zD1NMpX1hTd15qyyvu2f3Qsk8hCLnQFlK84bBnO19aAISgt
+	 1Qo+FQ3tjNP10qduTBGJJqLWZMwb28hsWpDlcjdxUJ7Hogp5TUlLTeznJMnejZpLkHKws
+	 CIxZxJ81baI2SaT9H4l0tzyYufBo2rI/Xe6wmYK++IdT98xYZsjlXhv6rNA3oldFE1nE7
+	 mg0ZEH0Pasu5X6HuFBAo14OPHX0S0LXvPvc+Y/GwcrhiuEPOA5QSFPNVs+kNn7DO2Ow==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796526538;
+	c=relaxed/relaxed; t=1796526539;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=FYsifbZzFlvUje6kPlrOWhiljfIZA2OrsAg4scESip4=;
-	b=01W0UPDXpeFLLR5Yb0dqxxg8mKWkXZuxHd7/Pi9Gwe4IhYUxEgAaJbP424b3Rag8asy2
-	 FbYQg4+LvdcJjD+8be8HeOn6pdY7EKUD66wYy0RTPifC+NgZ/qJIg8UegxgBdksjgvu5X
-	 BHWtvw13+BpUnbtAEkSsRu3JmnIrZ+/FyUvIMLLX7nrY5fIKXcD+jVH4uo3iNlbWkmCQH
-	 gAE3guf2PoVFS0zIiGVga6dFp0wmBlPxOfb0KF9LRsYmV8clPEH/OKBAvJL/WAZMLS3j5
-	 nM8KvKBxlbcX0rHMbDsYn3BtQ8fEzaEwvQH2w5HsV5qbLCtDlbThHGdtPg2t7AmsRCw==
+	bh=z+yykFFZsf5IONryJBJ11O4YKmZ5slNMsmIt8+0xUMo=;
+	b=jMAPLwWRZvAxjr8rIYi6gCJChsfmWqTkjL/Z8o+cSH/pqBu/qPRZW+G/HkSMaNht3tkT
+	 NRTQ63/2xTbQzharrmK0t+5shFOxPJsC4ym2oXq+B4WBVsAhaeMFWqM3R8wvcEggu8Eh1
+	 +90FdHasTckfocsQh7nSxOKOWA90gjRkgBu9xBLpl+AgUUsraVe2cPv9BC+QZWam7wzi+
+	 OVMtneNGBDpxApIQSt8vkvSoN90HgZF/pdIiReAF+O7B9Uv//op5E04ww3dZtMIMGEOwQ
+	 /o2kwxn9927FPzS3e3DBcxJpIfsEjJcnsdXd+LvW3BpYK6rDNbzziVyva+QtAObA1Iw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 06F501F00A1E;
+	by smtp.kernel.org (Postfix) with ESMTPS id 78F471F00A07;
 	Sun,  6 Dec 2026 03:08:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796526538;
-	bh=FYsifbZzFlvUje6kPlrOWhiljfIZA2OrsAg4scESip4=;
+	s=k20260515; t=1796526539;
+	bh=z+yykFFZsf5IONryJBJ11O4YKmZ5slNMsmIt8+0xUMo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Rytn3wpmd0rr6N9g5PA1E9ky/UnFQpn/wqlPgnTkcrzFTyM7sMtGddw0i3nCZww35
-	 TvHw+/eIzZrRq7fmvLyOmI4siGvUK9F7Qn+NZpEKzV3bkL9jlTYBLjXCB5F3+E+BQM
-	 hTOyqOOfq6NR1f26Hx/XJKpl98nZSAzWr0RjbiQnG+1MIl4qV3hhPFomnIXox+BxFI
-	 oAzGmdJq9opPDptQkeYpv390t+/i0hPk8+PvCMZH5Oa0rnSAo671fRLHfqFU4xHSFj
-	 YG9dt/NrxWdT0ExifDNWpMf/qBKUwU43+dchEf6w95nqzAEVhcLQAkGd4V0Fkn6wc0
-	 JeycGYgHwLmVg==
+	b=hsEpX+wLXEbgrxF0duqbDiaEKNIA0uXnyg5/NbwCJUd5GsMrNdICofRS1GSu+3R2N
+	 HrIDhSrL4e2gBTkF5+bSjiFjIov27k1/hpJhrsg2BF9QhPmYYUnZMzA8Tb9V/+g+Ni
+	 PcGBSEEttSoB8Mca7e3T7gRBIpEaGw7eIgw4EMJIP9dLi5DFAnF21iPgc2ud2rlrkf
+	 IVj9gtVCF2SGybJtJQsfzGTzAGkGfMM53Eb2ZMYM059ec+udgUJBbMO8H6VmxtX9LV
+	 zrArEP7gSq0izjzXMq2kK2rQMoMZqAoxfSIA+8YxmoPzGWjikBCee/7WcCOCqH2R0g
+	 svyFYeY7WKOAQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 876B4505A2;
+	by lkml.kernel.org (Postfix) with ESMTP id B2394505A6;
 	Sun,  6 Dec 2026 03:08:56 +0000 (UTC)
 From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+matemolnar88.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 04:08:56 +0100
-Subject: [PATCH v7 4/9] power: axp20x_battery: Add constant charge current
- table
+Date: Sun, 06 Dec 2026 04:08:57 +0100
+Subject: [PATCH v7 5/9] power: axp20x_battery: Support battery status
+ without fuel gauge
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261206-axp192-v7-4-0200fc77da53@gmail.com>
+Message-Id: <20261206-axp192-v7-5-0200fc77da53@gmail.com>
 References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
 In-Reply-To: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -104,11 +104,11 @@ Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
  Alex Bee <knaerzche@gmail.com>, 
  =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526534; l=4376;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526534; l=3431;
  i=matemolnar88@gmail.com; s=20261206; h=from:subject:message-id;
- bh=D5ti3GIYhSUEohzAorgIlBk6Ij2FsVmivq5onb5mcM0=;
- b=LHxLWjD+K245EQo4bd4MZHXgzxBgfCz79hFaAjDgtyCpUw2GACuI/JHhS0jyciqI84ZVosy+5
- ZIzHX4esMPjBkRvfh9bvYRuc84B8vJdz6gaopymRRP6IL8KkETEm3DH
+ bh=VrjYBKS/vVtYCZnCha3sxBNctnfLASAsDmOz6G2K9kg=;
+ b=rQQIep2KKNUHHjBGWi4fMz36WFch+b0w0PHPbEQQsygnlavV/QPAHlUOSxHjs5NzpCCzVTJw1
+ 7naQUJaR1QzB+mhOwinDwTBz5LjRElwxRS9H/y/lmQd1xl8Z1pzPM5a
 X-Developer-Key: i=matemolnar88@gmail.com; a=ed25519;
  pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
 X-Endpoint-Received: by B4 Relay for matemolnar88@gmail.com/20261206 with
@@ -118,129 +118,98 @@ Reply-To: matemolnar88@gmail.com
 
 From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
 
-Add a table-based lookup method for constant charge current,
-which is necessary when the setting cannot be represented as
-a linear range.
-
-This also replaces the hard-coded 300 mA default ccc setting
-if the DT-specified value is unsupported; the minimum value
-for the device is now set exactly instead of relying on the
-value being rounded down to a supported value.
+Add a "has_fg" flag to indicate that the chip has a fuel gauge.
+Report battery full status on chips with no fuel gauge using the
+battery voltage.
 
 Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
 [Molnár Máté: rebased onto the current driver, which now has per-variant
  descriptors and callbacks; dropped the review tags because of the rework]
 Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
 ---
- drivers/power/supply/axp20x_battery.c | 59 ++++++++++++++++++++++++++++-------
- 1 file changed, 47 insertions(+), 12 deletions(-)
+ drivers/power/supply/axp20x_battery.c | 34 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply/axp20x_battery.c
-index 4af1a209c..f31b735ed 100644
+index f31b735ed..f7485ac6a 100644
 --- a/drivers/power/supply/axp20x_battery.c
 +++ b/drivers/power/supply/axp20x_battery.c
-@@ -98,6 +98,14 @@ struct axp_data {
- 	int		ccc_offset;
- 	unsigned int	ccc_reg;
- 	unsigned int	ccc_mask;
-+	/*
-+	 * Lookup table for constant charge current, if provided this is used
-+	 * instead of ccc_scale/ccc_offset.
-+	 *
-+	 * The table is indexed by the field AXP20X_CHRG_CTRL1_TGT_CURR so it
-+	 * must have AXP20X_CHRG_CTRL1_TGT_CURR+1 elements.
-+	 */
-+	const int	*ccc_table;
+@@ -106,6 +106,7 @@ struct axp_data {
+ 	 * must have AXP20X_CHRG_CTRL1_TGT_CURR+1 elements.
+ 	 */
+ 	const int	*ccc_table;
++	bool		has_fg;
  	bool		has_fg_valid;
  	const struct	power_supply_desc *bat_ps_desc;
  	int	(*get_max_voltage)(struct axp20x_batt_ps *batt, int *val);
-@@ -253,7 +261,10 @@ static int axp20x_get_constant_charge_current(struct axp20x_batt_ps *axp,
+@@ -289,7 +290,7 @@ static int axp20x_battery_get_prop(struct power_supply *psy,
+ 				   union power_supply_propval *val)
+ {
+ 	struct axp20x_batt_ps *axp20x_batt = power_supply_get_drvdata(psy);
+-	int ret = 0, reg, val1;
++	int ret = 0, reg, val1, val2;
  
- 	*val &= AXP20X_CHRG_CTRL1_TGT_CURR;
+ 	switch (psp) {
+ 	case POWER_SUPPLY_PROP_PRESENT:
+@@ -323,6 +324,34 @@ static int axp20x_battery_get_prop(struct power_supply *psy,
+ 			return 0;
+ 		}
  
--	*val = *val * axp->data->ccc_scale + axp->data->ccc_offset;
-+	if (axp->data->ccc_table)
-+		*val = axp->data->ccc_table[*val];
-+	else
-+		*val = *val * axp->data->ccc_scale + axp->data->ccc_offset;
- 
- 	return 0;
- }
-@@ -675,16 +686,35 @@ static int axp717_battery_set_max_voltage(struct axp20x_batt_ps *axp20x_batt,
- 				  AXP717_CHRG_CV_VOLT_MASK, val);
- }
- 
-+static int axp20x_get_constant_charge_current_sel(struct axp20x_batt_ps *axp_batt,
-+						  int charge_current)
-+{
-+	int i;
++		/*
++		 * If the chip does not have a fuel gauge, we check battery full status
++		 * using voltage instead.
++		 */
++		if (!axp20x_batt->data->has_fg) {
++			ret = axp20x_batt->data->get_max_voltage(axp20x_batt, &val1);
++			if (ret)
++				return ret;
 +
-+	if (axp_batt->data->ccc_table) {
-+		for (i = AXP20X_CHRG_CTRL1_TGT_CURR; i >= 0; i--) {
-+			if (axp_batt->data->ccc_table[i] <= charge_current)
-+				return i;
++			ret = iio_read_channel_processed(axp20x_batt->batt_v, &val2);
++			if (ret)
++				return ret;
++
++			/* IIO subsystem reports voltage in mV but we need uV */
++			val2 *= 1000;
++
++			/*
++			 * According to the AXP192 datasheet, charging will restart if
++			 * the battery voltage drops below V_rch = V_tgt - 0.1 V, so we
++			 * report the battery is full if its voltage is at least V_rch.
++			 */
++			if (val2 >= val1 - 100000)
++				val->intval = POWER_SUPPLY_STATUS_FULL;
++			else
++				val->intval = POWER_SUPPLY_STATUS_NOT_CHARGING;
++			break;
 +		}
 +
-+		return -EINVAL;
-+	}
-+
-+	i = (charge_current - axp_batt->data->ccc_offset) / axp_batt->data->ccc_scale;
-+	if (i > AXP20X_CHRG_CTRL1_TGT_CURR || i < 0)
-+		return -EINVAL;
-+
-+	return i;
-+}
-+
- static int axp20x_set_constant_charge_current(struct axp20x_batt_ps *axp_batt,
- 					      int charge_current)
- {
- 	if (charge_current > axp_batt->max_ccc)
- 		return -EINVAL;
- 
--	charge_current = (charge_current - axp_batt->data->ccc_offset) /
--		axp_batt->data->ccc_scale;
--
--	if (charge_current > AXP20X_CHRG_CTRL1_TGT_CURR || charge_current < 0)
-+	charge_current = axp20x_get_constant_charge_current_sel(axp_batt, charge_current);
-+	if (charge_current < 0)
- 		return -EINVAL;
- 
- 	return regmap_update_bits(axp_batt->regmap, AXP20X_CHRG_CTRL1,
-@@ -714,14 +744,14 @@ static int axp20x_set_max_constant_charge_current(struct axp20x_batt_ps *axp,
- {
- 	bool lower_max = false;
- 
--	charge_current = (charge_current - axp->data->ccc_offset) /
--		axp->data->ccc_scale;
--
--	if (charge_current > AXP20X_CHRG_CTRL1_TGT_CURR || charge_current < 0)
-+	charge_current = axp20x_get_constant_charge_current_sel(axp, charge_current);
-+	if (charge_current < 0)
- 		return -EINVAL;
- 
--	charge_current = charge_current * axp->data->ccc_scale +
--		axp->data->ccc_offset;
-+	if (axp->data->ccc_table)
-+		charge_current = axp->data->ccc_table[charge_current];
-+	else
-+		charge_current = charge_current * axp->data->ccc_scale + axp->data->ccc_offset;
- 
- 	if (charge_current > axp->max_ccc)
- 		dev_warn(axp->dev,
-@@ -972,7 +1002,12 @@ static void axp209_set_battery_info(struct platform_device *pdev,
- 	if (ccc <= 0 || axp20x_set_constant_charge_current(axp_batt, ccc)) {
- 		dev_err(&pdev->dev,
- 			"couldn't set ccc from DT: fallback to min value\n");
--		ccc = 300000;
-+
-+		if (axp_batt->data->ccc_table)
-+			ccc = axp_batt->data->ccc_table[0];
-+		else
-+			ccc = axp_batt->data->ccc_offset;
-+
- 		axp_batt->max_ccc = ccc;
- 		axp20x_set_constant_charge_current(axp_batt, ccc);
- 	}
+ 		ret = regmap_read(axp20x_batt->regmap, AXP20X_FG_RES, &val1);
+ 		if (ret)
+ 			return ret;
+@@ -1062,6 +1091,7 @@ static const struct axp_data axp209_data = {
+ 	.ccc_offset = 300000,
+ 	.ccc_reg = AXP20X_CHRG_CTRL1,
+ 	.ccc_mask = AXP20X_CHRG_CTRL1_TGT_CURR,
++	.has_fg = true,
+ 	.bat_ps_desc = &axp209_batt_ps_desc,
+ 	.get_max_voltage = axp20x_battery_get_max_voltage,
+ 	.set_max_voltage = axp20x_battery_set_max_voltage,
+@@ -1075,6 +1105,7 @@ static const struct axp_data axp221_data = {
+ 	.ccc_reg = AXP20X_CHRG_CTRL1,
+ 	.ccc_mask = AXP20X_CHRG_CTRL1_TGT_CURR,
+ 	.has_fg_valid = true,
++	.has_fg = true,
+ 	.bat_ps_desc = &axp209_batt_ps_desc,
+ 	.get_max_voltage = axp22x_battery_get_max_voltage,
+ 	.set_max_voltage = axp22x_battery_set_max_voltage,
+@@ -1100,6 +1131,7 @@ static const struct axp_data axp813_data = {
+ 	.ccc_reg = AXP20X_CHRG_CTRL1,
+ 	.ccc_mask = AXP20X_CHRG_CTRL1_TGT_CURR,
+ 	.has_fg_valid = true,
++	.has_fg = true,
+ 	.bat_ps_desc = &axp209_batt_ps_desc,
+ 	.get_max_voltage = axp813_battery_get_max_voltage,
+ 	.set_max_voltage = axp20x_battery_set_max_voltage,
 
 -- 
 2.43.0
