@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.107
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796557151;
-	b=0blMPePv4c9wH0VjfZFB2n0F02G29rvIGzVaCKmfgDiTmenj/0kompzy6ijLrm6tn/dr
-	 Z8vCWXojfbSq4DV15Y++I6tcXfpuMG0RExHfWrLR0HtPW2Nzo2RO8iTydPdVa4T1E+bvm
-	 UmuRJUxZoqnVPuDwRiNDatQT8j/ZleLFGHOUv2kSAUGuKnQbNymQYp1/gNkhgUUA0s4Wp
-	 j8RbdK898BYCLkTQQ6C+rEY2coq4ooDSJs6xv4jHGCHKKrbRvmfQtIRFDXT928kvv/c/h
-	 snS4RwNGDa6KzBK8KyyD1BNJ4RMepP/VUL42pSn9pbBS/3ewAydtJRVEEfic7f+Pxww==
+	t=1796557169;
+	b=aZ8uV5ryKTAzMT+xUbo9Tcn9Y14fhpbhrqY6G3fsNTbx1bPR0nRK+FTceOT4bAAUFGQN
+	 05jk9FnhILlOVfkSa/Bv47qav3jJ2+AntVd8Jn0mjhmasVcapm93blSVKq20LYKxuwNOb
+	 ar0kIdb7H/AY2RcmDVrGe/v5ql62kwWe+G0E9sBRIcCFOIeqnAiOZA7WiQvVcuyArVcg7
+	 kXClR/QwC3z4PiVMpFVWBS7bDFmcc+5jeoCsLC0wUOQLau9vP3eBhVTrXFV0w5UHUrsK7
+	 v4xWJK7HrqYqN5RcUlgjABwc9vrH9wswlcqSNp/4xkKp9hLYjdg/fnJcUgUeelUiHag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796557151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796557169;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=kUgmMz96VsXVNt+5+J1GD/gDMCoW9hj/n7I714eG0cU=;
-	b=IY1PTpjdd2urdkqQvht2/b2XRpAzkmLIcJn3XElKUQ5giew9rzkDyZFyPlp8Oo708ReZ
-	 OOrXO9pQDTPmba6XLqFdrS2NUnsMr7R+wICHA93g3jVCg6pdIDlAH9S6nG/IWzNH5zsVh
-	 T2ycyVJJpdmeCkLcOOYfk1DgUTEPEQzSa52DnCeYB0KinjvPtD5DpKyX8ajWcMSi8Go3e
-	 ujLgpK8/uzURLedBazBToW7ALTcmgT9XY9ITIAahNB4gjLeUwYZ6/65ZXtVus7y92M0+v
-	 uyyUm6vcnbFS2kI6+kbVejXOF4hGNtNgLcIeAeNW/IS7E7WY5rOJwaf4xT2qHdbuhFg==
+	bh=wg5+CT2o4OPwLq1vmxFdgNYedGSBYO5keqjG87PqPUg=;
+	b=Zsihwg0OO/ZtrSieDWyp9zme44CBZzNDCOhcEeJ+nykqWzIK9LGUIaIUwWGP7qmndFuz
+	 w5stQ7+sT6nbhOPpIO60SNyILXddht4MbWqIRHATGmCpzv8bK4VyLKClUgrWQG3Rs/21T
+	 RNzgq602Vkg4iuTJ22/hyO2FsYdXT6LQAvDxNWTREE2AebB6wanBtBWs+7XL8qX/jeztf
+	 aJrsUJgVlMdpoQeucUvPbwJqP61+L8eUovAc7U/wiMRkB39aVDl9wIimGiedpkE5HBA29
+	 CLKidRU7SwRMHXqX8fUzoIflA6ORmCXF4Rl0Xj6HfxtmqxnShV/EEuwYI3tZZd8rC8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O6Nt5QXY;
-	arc=none smtp.remote-ip=95.215.58.100
-Received: from mta1.migadu.com (out-100.mta1.migadu.com [95.215.58.100])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tmIBFjDk;
+	arc=none smtp.remote-ip=95.215.58.107
+Received: from mta1.migadu.com (out-107.mta1.migadu.com [95.215.58.107])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A21B6606A33A
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 11:39:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A21B6606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A57D606A33F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 11:39:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A57D606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O6Nt5QXY
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tmIBFjDk
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kEMYR9dmHrwUlDiOoWFmk9+PIsFFbGqICszv//ArM1g=;
+DKIM-Signature: a=rsa-sha256; bh=LwA0ZkLvwytrNYSoUF6/CVY2KXw/EaRoYT0JsoniCXc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796557147; v=1; x=1797161947;
- b=O6Nt5QXYRvTfL95wiHtMgM+73SvQhFbIf/z6GOaTe0YxVJhP8GNg4law3P0QZ1JoOprfcDQi
- KBqWB2STxAadtlvfxWfR8cR8CqHZyHSgwGA7ug8mCvojh7Pxb5b7r06hP0jIxAnwiq6rU828boZ
- kYBfxJaVjauu3I3OhGDj90f8=
+ t=1796557158; v=1; x=1797161958;
+ b=tmIBFjDkswHcUmHEuGynvzvvaUcA1xMLUTgrClRdgSJzyWVtT8CacI/1nXQ4J4nW62TWhcHx
+ J5ovWT8B9l6A4jeZkmjgq7UCb76R5k+AhplwqDIOgfOd1hqc2iM/YiW9HbiBGbRV4m4xhM+bz1B
+ BPr0SPMJPamnqKuiIupM9JlE=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 930f9f0d9be15e11;
-	Sun, 06 Dec 2026 11:39:06 +0000
-X-Mizu-Trace-ID: 930f9f0d9be15e11
+Received: by smtp.migadu.com with ESMTPS id cc9e04e99b7c4b69;
+	Sun, 06 Dec 2026 11:39:18 +0000
+X-Mizu-Trace-ID: cc9e04e99b7c4b69
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Sun, 06 Dec 2026 06:38:39 -0500
-Subject: [PATCH 2/8] sched/numa: Cover hugetlb mappings with accessed-bit
- sampling
+Date: Sun, 06 Dec 2026 06:38:40 -0500
+Subject: [PATCH 3/8] sched/numa: Extend accessed-bit sampling to DAX
+ mappings
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-feat-numab-series-v1-2-2af21ad24718@linux.dev>
+Message-Id: <20261206-feat-numab-series-v1-3-2af21ad24718@linux.dev>
 References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
 In-Reply-To: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -80,150 +80,139 @@ Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
  linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
 X-Mailer: b4 0.13.0
 
-task_numa_work() skips hugetlb VMAs entirely: hugetlb pages are not
-migrated by NUMA balancing, so there is no point in making them fault.
-Guest memory of virtual machines is commonly backed by hugetlb pages.
+DAX mappings point straight at persistent memory or other device memory.
+Their pages are not on the LRU and are never migrated, and
+vma_migratable() makes task_numa_work() skip such VMAs.
 
-As with pinned memory, skipping them leaves the scheduler blind to where
-that memory lives. A vCPU or any other task working on hugetlb memory
-gets no preferred node from it and can stay on the far side of the
-machine indefinitely.
+Where that memory sits still matters to the task using it. A task
+working on a DAX file whose device is attached to one node gets no
+placement signal from it and may run on the other package for good.
 
-Sample hugetlb VMAs instead: test and clear the accessed bit of each
-present huge page in the scanned range and account the accessed pages as
-faults on their node, without changing the protection. Such sample-only
-ranges are charged to the virtual scan budget only, like ranges where no
-PTE was updated, so they do not slow down the scanning of migratable
-memory.
+Treat DAX VMAs like hugetlb ones: sample every folio in the range rather
+than only pinned ones, and account the pages found accessed as faults on
+the node of the device memory, without changing the protection.
 
-A task copying within 4 GiB of 2 MiB hugetlb pages on node 0 of an
-8-node VM (2 packages of 4 nodes, 8 vCPUs and 4 LLCs per node, SLIT
-10/15/25/27, guest memory on host huge pages), started on node 1, 4 or
-5, 3 runs of 40 s per start node, alternating with the kernel without
-this patch; time of the last copy. A copy takes 244 to 248 ms anywhere
-in the package of the memory and 394 to 520 ms on the other one. With
-the patch every run settled on node 0, within 3.4 to 5.6 s:
+A task copying within a 3 GiB file on ext4 mounted with dax=always on
+emulated pmem (memmap=4G!8G) of node 0 in an 8-node VM (2 packages of 4
+nodes, 8 vCPUs and 4 LLCs per node, SLIT 10/15/25/27, guest memory on
+host huge pages), started on node 4, 3 rounds of 2 runs of 40 s
+alternating with the kernel without this patch; time of the last copy.
+With the patch every run settled on node 0, within 1.4 to 1.8 s:
 
                                  before          after  change
-  runs settled on node 0             0/9            9/9
-  runs ending off package            5/9            0/9
-  slowest run (ms)                   520            248    -52%
-  median run (ms)          394 (245-520)  246 (244-248)    -38%
+  runs settled on node 0             0/6            6/6
+  runs ending off package            6/6            0/6
+  slowest run (ms)                   362            189    -48%
+  median run (ms)          298 (292-362)  186 (183-189)    -38%
 
 Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- kernel/sched/fair.c | 20 +++++++++++++-------
- mm/mempolicy.c      | 34 ++++++++++++++++++++++++++++++++--
- 2 files changed, 45 insertions(+), 9 deletions(-)
+ include/linux/mm.h  |  3 ++-
+ kernel/sched/fair.c | 11 ++++++++---
+ mm/mempolicy.c      | 16 ++++++++++++----
+ 3 files changed, 22 insertions(+), 8 deletions(-)
 
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index d887d74d54975..df33d4519fae0 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -5030,7 +5030,8 @@ void vma_set_file(struct vm_area_struct *vma, struct file *file);
+ unsigned long change_prot_numa(struct vm_area_struct *vma,
+ 			unsigned long start, unsigned long end);
+ unsigned long numa_sample_range(struct vm_area_struct *vma, unsigned long start,
+-				unsigned long end, unsigned long *node_pages);
++				unsigned long end, unsigned long *node_pages,
++				bool all);
+ #endif
+ 
+ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *,
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 14a4a15ac2747..eaf8b77ecb6ac 100644
+index eaf8b77ecb6ac..520728ada00fb 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -4292,6 +4292,7 @@ static void task_numa_work(struct callback_head *work)
- 	bool vma_pids_forced = false;
- 	unsigned long *node_pages = NULL;
- 	unsigned long nr_sampled;
-+	bool sample_only;
- 	int nid;
- 
- 	WARN_ON_ONCE(p != container_of(work, struct task_struct, numa_work));
-@@ -4350,9 +4351,8 @@ static void task_numa_work(struct callback_head *work)
- 	if (!pages)
- 		return;
- 
--	if (mm_flags_test(MMF_HAS_PINNED, mm))
--		node_pages = kcalloc(nr_node_ids, sizeof(*node_pages),
--				     GFP_KERNEL | __GFP_NOWARN);
-+	node_pages = kcalloc(nr_node_ids, sizeof(*node_pages),
-+			     GFP_KERNEL | __GFP_NOWARN);
- 
- 	if (!mmap_read_trylock(mm)) {
- 		kfree(node_pages);
-@@ -4378,8 +4378,11 @@ static void task_numa_work(struct callback_head *work)
+@@ -4378,8 +4378,12 @@ static void task_numa_work(struct callback_head *work)
  	}
  
  	for (; vma; vma = vma_next(&vmi)) {
--		if (!vma_migratable(vma) || !vma_policy_mof(vma) ||
--			vma_is_hugetlb(vma) || !vma_is_mm_managed(vma)) {
-+		/* Hugetlb pages are not migrated but their accesses are sampled. */
-+		sample_only = node_pages && vma_is_hugetlb(vma);
-+		if (!sample_only &&
-+		    (!vma_migratable(vma) || !vma_policy_mof(vma) ||
-+		     vma_is_hugetlb(vma) || !vma_is_mm_managed(vma))) {
- 			trace_sched_skip_vma_numa(mm, vma, NUMAB_SKIP_UNSUITABLE);
- 			continue;
- 		}
-@@ -4475,9 +4478,12 @@ static void task_numa_work(struct callback_head *work)
- 			start = max(start, vma->vm_start);
- 			end = ALIGN(start + (pages << PAGE_SHIFT), HPAGE_SIZE);
- 			end = min(end, vma->vm_end);
--			nr_pte_updates = change_prot_numa(vma, start, end);
-+			nr_pte_updates = 0;
- 			nr_sampled = 0;
--			if (node_pages)
-+			if (!sample_only)
-+				nr_pte_updates = change_prot_numa(vma, start, end);
-+			if (sample_only || (node_pages &&
-+					    mm_flags_test(MMF_HAS_PINNED, mm)))
+-		/* Hugetlb pages are not migrated but their accesses are sampled. */
+-		sample_only = node_pages && vma_is_hugetlb(vma);
++		/*
++		 * Hugetlb and DAX pages are not migrated but their accesses are
++		 * sampled.
++		 */
++		sample_only = node_pages &&
++			      (vma_is_hugetlb(vma) || vma_is_dax(vma));
+ 		if (!sample_only &&
+ 		    (!vma_migratable(vma) || !vma_policy_mof(vma) ||
+ 		     vma_is_hugetlb(vma) || !vma_is_mm_managed(vma))) {
+@@ -4485,7 +4489,8 @@ static void task_numa_work(struct callback_head *work)
+ 			if (sample_only || (node_pages &&
+ 					    mm_flags_test(MMF_HAS_PINNED, mm)))
  				nr_sampled = numa_sample_range(vma, start, end,
- 							       node_pages);
+-							       node_pages);
++							       node_pages,
++							       sample_only);
  			if (nr_sampled)
+ 				vma_set_access_pid_bit(vma);
+ 
 diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index d11c38828ee87..fcdcf69f8e6c7 100644
+index fcdcf69f8e6c7..e69a4b38b136e 100644
 --- a/mm/mempolicy.c
 +++ b/mm/mempolicy.c
-@@ -996,9 +996,39 @@ static int numa_sample_pmd_entry(pmd_t *pmd, unsigned long addr,
- 	return 0;
- }
- 
-+#ifdef CONFIG_HUGETLB_PAGE
-+static int numa_sample_hugetlb_entry(pte_t *pte, unsigned long hmask,
-+				     unsigned long addr, unsigned long end,
-+				     struct mm_walk *walk)
-+{
-+	struct hstate *h = hstate_vma(walk->vma);
-+	struct numa_sample_walk *sw = walk->private;
-+	unsigned long psize = huge_page_size(h);
-+	spinlock_t *ptl;
-+	pte_t entry;
-+	int nid;
-+
-+	ptl = huge_pte_lock(h, walk->mm, pte);
-+	entry = huge_ptep_get(walk->mm, addr, pte);
-+	if (pte_present(entry) && pte_young(entry)) {
-+		nid = folio_nid(pfn_folio(pte_pfn(entry)));
-+		entry = huge_ptep_get_and_clear(walk->mm, addr, pte, psize);
-+		set_huge_pte_at(walk->mm, addr, pte, pte_mkold(entry), psize);
-+		sw->node_pages[nid] += pages_per_huge_page(h);
-+		sw->nr_young += pages_per_huge_page(h);
-+	}
-+	spin_unlock(ptl);
-+
-+	return 0;
-+}
-+#else
-+#define numa_sample_hugetlb_entry	NULL
-+#endif
-+
- static const struct mm_walk_ops numa_sample_ops = {
- 	.pud_entry	= numa_sample_pud_entry,
- 	.pmd_entry	= numa_sample_pmd_entry,
-+	.hugetlb_entry	= numa_sample_hugetlb_entry,
- 	.walk_lock	= PGWALK_RDLOCK,
+@@ -935,8 +935,14 @@ unsigned long change_prot_numa(struct vm_area_struct *vma,
+ struct numa_sample_walk {
+ 	unsigned long *node_pages;
+ 	unsigned long nr_young;
++	bool all;
  };
  
-@@ -1009,8 +1039,8 @@ static const struct mm_walk_ops numa_sample_ops = {
++static bool numa_sample_folio(struct numa_sample_walk *sw, struct folio *folio)
++{
++	return folio && (sw->all || folio_maybe_dma_pinned(folio));
++}
++
+ static int numa_sample_pud_entry(pud_t *pud, unsigned long addr,
+ 				 unsigned long next, struct mm_walk *walk)
+ {
+@@ -962,7 +968,7 @@ static int numa_sample_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 
+ 		folio = pmd_present(pmdval) ?
+ 			vm_normal_folio_pmd(vma, addr, pmdval) : NULL;
+-		if (folio && folio_maybe_dma_pinned(folio) &&
++		if (numa_sample_folio(sw, folio) &&
+ 		    pmdp_test_and_clear_young(vma, addr, pmd)) {
+ 			sw->node_pages[folio_nid(folio)] += HPAGE_PMD_NR;
+ 			sw->nr_young += HPAGE_PMD_NR;
+@@ -982,7 +988,7 @@ static int numa_sample_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 			continue;
+ 
+ 		folio = vm_normal_folio(vma, addr, ptent);
+-		if (!folio || !folio_maybe_dma_pinned(folio))
++		if (!numa_sample_folio(sw, folio))
+ 			continue;
+ 
+ 		if (ptep_test_and_clear_young(vma, addr, pte)) {
+@@ -1038,6 +1044,7 @@ static const struct mm_walk_ops numa_sample_ops = {
+  * @start: Start of the range.
   * @end: End of the range.
   * @node_pages: Per-node counters, indexed by node id.
++ * @all: Sample every folio instead of pinned folios only.
   *
-- * Test and clear the accessed bit of pinned folios and add the pages found
-- * accessed to @node_pages for the node they reside on.
-+ * Test and clear the accessed bit of hugetlb pages and of pinned folios and
-+ * add the pages found accessed to @node_pages for the node they reside on.
-  *
+  * Test and clear the accessed bit of hugetlb pages and of pinned folios and
+  * add the pages found accessed to @node_pages for the node they reside on.
+@@ -1045,9 +1052,10 @@ static const struct mm_walk_ops numa_sample_ops = {
   * Return: The number of pages found accessed.
   */
+ unsigned long numa_sample_range(struct vm_area_struct *vma, unsigned long start,
+-				unsigned long end, unsigned long *node_pages)
++				unsigned long end, unsigned long *node_pages,
++				bool all)
+ {
+-	struct numa_sample_walk sw = { .node_pages = node_pages };
++	struct numa_sample_walk sw = { .node_pages = node_pages, .all = all };
+ 
+ 	/*
+ 	 * Like the MGLRU page table walk, clear the accessed bits without flushing
 
 -- 
 2.43.0
