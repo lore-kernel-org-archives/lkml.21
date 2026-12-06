@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796534013;
-	b=LUBtruU13wFMVkva0MCnq2bCXuzF7oh0uk8lNJgS4GTsCR4E2vSqJ9sRdP5NaviPoMzO
-	 GVmoQF6DBvDo9aOReXy/FR+DQ/+LLqTZfhvc3RzU2BEG+AfygXzZiuAxK5xJ+196xU1bk
-	 JcqgSd1TgCZQbywHD1mOe2wxknRTili0rJxfGZiXbUw0OZAo72t61BR+Xh3CPs/B8cfit
-	 yVYo7VVLuTU7+Tnpfj2S5QWxLtnoxIzj9lRHgOplmyF8BnyfySQCC9kPu4w5KRsDdU7dP
-	 MQzw/Mjyx1isrokXzlsxt7S0G2j9Fha2rz3m5S7DT2QrYFTjhgZzW0W/WdN2Gtvf+hg==
+	t=1796534033;
+	b=UajIHOEPHWWjlIcxDf5smOtWvWYNyUa8gHLGObIKig66LHtlUG7hveEwwcIYCWI3YPw8
+	 ec92o++VHTZkVmmn6aH4URmqNAqAO2mD5dcjfd22gwuItDG8KaobPHdPHRSoZJQ8SfMVE
+	 B+uLeL9MMcKpg1BYyYPxJvHFzAfyUBcH5k4QhxA13PcAb7LOIO3ZxR2T9n8KbauZrRIXi
+	 ULvkLd8orPIJIw3YFuaxuWKH/oyPa4puLPSfDOYMu/vnHfVvdZQvTRkXlXSUbpmpfV+jM
+	 hWsQF0RFzal+TLSc9tu58L9eBFmEfLDlm80NX7xlllLAGqOQ4esB4e0G7LEztGbOhNg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796534033;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iCFMzjgjz5gOpGAk427IDjYtKLkwNHTuvkmU/LLCpYU=;
-	b=XxCJXfbvQ5U04MOb30fxFqjw7KCDexhjySFpe7By41aotDAAugjW9h2W+4vKDcRjVnsQ
-	 xjJnaCZjqDud780g2yLVovD1EAnpLaQe3eRHUKD9RJIdjLUgy1yQG5X8pd7Ji8NX3pU5c
-	 RCi0xbXl29a88J1euqUtFcDBK5MeaHhn3ucN+8oZ4ZqNlTw96C2Iw0zwBBmbKNRdkqs9z
-	 Cs/Mb+sJZf7hFRGVH1x/Yb4lqFdf4yYOZ6eGBwQFBSKoBgM8AaymhbRofKYR6WlK4JbL7
-	 REO7Jx8nQ6MVyd/cZ3n9dcj2LQxjNPOVD8rKtz3CjxC6+Js0WLF3hgyOlEUDV0kBR9g==
+	bh=iMriaQWUifmTBDdwTKAHcFxZiVDNiQ6EQFsONyXgnz8=;
+	b=ONmaCnj8qW+DoxMLHWb1JekmdmSaB7iDJVT1gU7Jt65BudJqRxqhyN+ky+8u7J8jWzTv
+	 KHdbx2Rm/AoYdaMhjTK6h7xhdhWVLbg6o2j6eYPHApCMDNbGm4dWDPKU6Hjd1IaZlD/Gp
+	 z6lL8F4KUsA6c+dL28a1FLs/u6kTDcznyIMSlQgbBdzq7RI3U2yF1qQ9DqQmCwxC4w8yG
+	 x77D5D1LPeZAlgbN4MuqRbjj/lS+jjvdFZ3lzFiTl3gjIp2Ump4uN/4k0bZU/88iqRiJ+
+	 ra/JZfguBnyBU/lgeEHk73qraaEizeZePLRg+4ru6U+h6Ry3CTQC3Alxtp5W2fdtg5Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ec3ZwKJs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.51
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011051.outbound.protection.outlook.com [52.101.57.51])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=40x1NLdU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.12
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010012.outbound.protection.outlook.com [52.101.46.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2912606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:13:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2912606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA655606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA655606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ec3ZwKJs
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=40x1NLdU
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=P27xBMWxue4vwzjR4SuadoUunsFqxF2lvObFenZbptAgZ2axm1BDp7/fb/QP3SYOKh3PuiUsh0yXIccSToaxIIawsVB/ZXaR31xRjCM7LBm3X7BE9M7NWkpO38Xw4tYuqt2kAaO57DVX+5EZaToxvaOw4EfShU33amlrenaeN1nNHsoLTSsYi4J6h77M4hcMOtUD/FT5HKELpAHR9x835EEe6JffFRXO7rcGhxQKan0Y6nO555G1WwNPJl7Mfbio0zs76VP59ACq0f0opTVYGQZUxO1yaqev45FxNSQrXDedsSERfJrwLO2oAoWZnHoFH+CaFZXhp996ALslcciKIw==
+ b=WEEJ1s0PL/yDRBLJZ2+Rue5Qt9fyoffzmA5FLikwz38aE7C8nEKXnRssR4WpXSysjvyN41KX+kSJwuryno2F4MBX3F+dBnO9qkOhE0O3VFlLrIvfUOm3DB4FJ8eS1pdCgBrnilcm3+7RhJnovMbrXA9OpFmZ7z69M9Le8LsWxYn8TCnsDmaGgIBIg+diJ3ooW3vwq9pHnbGaFUblWmT4LVSnDPxTaVq5fmzXyvIHTqXqarcpp9KExyPIAQ9cGf1gIYKw8ApvcAqfQuZxm1qWF+pa729tkefeVGuT3B0HmDm+ycyQV7SYwd0K7+iZulzmrljocc8V34a2PbxtDjkDOA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iCFMzjgjz5gOpGAk427IDjYtKLkwNHTuvkmU/LLCpYU=;
- b=bjUPH68g1XCZWxn8k/zGWvD7v/fF77/yBTRhhpRE6+bQgWc9fFkJAlSOCmX1/jCYY8k2hMsLuZ5KBlHkj+5ma+wNDT9lh/nRga/VFNGpLG0Rezv0p5qaWkao9+D4zdO/p2ya8zRF0LaMbCPW377dzD1gGB/CoMIdQQLmY7NK/T5hTPdnq6tNrJAlgaEt8//sNpdEUucW7+in7HKrvTllnqD1DaPF1pL6XORDcp2Fl8h4eTzDNLOBJ645ITxZ39yawryTMD0aH5NgV4aQsL2EgaT9E8FCQbFsVedE5UHMLyZ78MA/ddAE+auIZFnaXDh8kKy3X3HG4DTvAtnXBbnvJg==
+ bh=iMriaQWUifmTBDdwTKAHcFxZiVDNiQ6EQFsONyXgnz8=;
+ b=pCyM0EE9WsOgbsuD+5V/OQXk8io5tF6zedL9mABQqUQgaYpbcV5jgzM4FoRHKYzC70YWxRA0DSol87cnevuELwIkRJDMZyPA/CAkuzPBT5IV4jYH3WH+3wWDurspI3O/UWVAyJ9MGqcWXHxesRVjoLuKAfQqZNmlvNp04oMRa3L4V8RiOFIAnMLZZCIuhvYYxZoU2HXbqxQez9xOtR/9iPtGjr4mrim01ttKI8IiAyoB1lZ3KIAjgftK10rfhfHShSpm6t0s2TCyiYGuZrgA1+lyBCgTCjm6K9So6RqB07QzvtRpRloAlvP7fxdCW7Le/k10e/tnkkBPDEfx7ehO0g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iCFMzjgjz5gOpGAk427IDjYtKLkwNHTuvkmU/LLCpYU=;
- b=Ec3ZwKJsNtpojyzQOrkJ9SmuO5pm/tDAFDtrD8y9r5f+D2J0jBeqka7K6zr+ox4OjXFm/AMAUCM/SBvX/jkSCX4a+4yYhPHJjvVXwQYh71A24/yQj1EoSZpQl0bSezsKf9glEtXKQJ31w7SdX76r/oQKUAiwzeg7bEYxhAnLXsg=
-Received: from CH0PR07CA0026.namprd07.prod.outlook.com (2603:10b6:610:32::31)
- by CH3PR12MB8355.namprd12.prod.outlook.com (2603:10b6:610:131::12) with
+ bh=iMriaQWUifmTBDdwTKAHcFxZiVDNiQ6EQFsONyXgnz8=;
+ b=40x1NLdUzIVyGV8e/Bpc6uKRwGwiF7dJk9cAVE2lmrJCi+87v20zSv8AKvlFXXiElAnRt7zog0MF6Hs+3zF+ZAyhfMmwJMmBX3uRziqgsGU5e4VnM163m93KEDTt+7yfBBfdK2ObxKzgRCBXWTpj7WGkEj1dkjRGZ7tsQPaWkyw=
+Received: from CH8P220CA0005.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:25d::35)
+ by PH8PR12MB6721.namprd12.prod.outlook.com (2603:10b6:510:1cc::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
- 2026 05:13:28 +0000
-Received: from CH1PEPF0005BD5B.namprd02.prod.outlook.com
- (2603:10b6:610:32:cafe::49) by CH0PR07CA0026.outlook.office365.com
- (2603:10b6:610:32::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sun, 6 Dec
+ 2026 05:13:38 +0000
+Received: from CH1PEPF0005BD5D.namprd02.prod.outlook.com
+ (2603:10b6:610:25d:cafe::78) by CH8P220CA0005.outlook.office365.com
+ (2603:10b6:610:25d::35) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Sun, 6
- Dec 2026 05:13:28 +0000
+ Dec 2026 05:13:38 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,22 +80,24 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- CH1PEPF0005BD5B.mail.protection.outlook.com (10.167.244.244) with Microsoft
+ CH1PEPF0005BD5D.mail.protection.outlook.com (10.167.244.246) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Sun, 6 Dec 2026 05:13:27 +0000
+ 15.21.709.6 via Frontend Transport; Sun, 6 Dec 2026 05:13:38 +0000
 Received: from purico-9dcchost.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sat, 5 Dec
- 2026 23:13:26 -0600
+ 2026 23:13:37 -0600
 From: Melody Wang <huibo.wang@amd.com>
 To: <x86@kernel.org>
 CC: LKML <linux-kernel@vger.kernel.org>, Tom Lendacky
 	<thomas.lendacky@amd.com>, <ardb@kernel.org>, Melody Wang
 	<huibo.wang@amd.com>
-Subject: [PATCH v7 00/10] Alternate Injection: Secure Interrupt Delivery for SEV-SNP Guests - Guest Support
-Date: Sun, 6 Dec 2026 05:13:02 +0000
-Message-ID: <cover.1796524449.git.huibo.wang@amd.com>
+Subject: [PATCH v7 01/10] x86/sev: Add per-CPU CA runtime data and CA get/put helpers
+Date: Sun, 6 Dec 2026 05:13:03 +0000
+Message-ID: <74ca13f71d6eb43aa85ff906d33f27e469b5f163.1796524449.git.huibo.wang@amd.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796524449.git.huibo.wang@amd.com>
+References: <cover.1796524449.git.huibo.wang@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,217 +113,187 @@ X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD5B:EE_|CH3PR12MB8355:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5207b0d6-0ace-409b-d99d-08df5357a968
+X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD5D:EE_|PH8PR12MB6721:EE_
+X-MS-Office365-Filtering-Correlation-Id: c82d24dd-3056-4ba2-ee2e-08df5357afa2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|23010399003|1800799024|36860700016|11063799006|6133799003|261009223027099003|261021135927099003|261021121427099003|261021123027099003|261021130227099003|3023799007|18002099003|56012099006|261102130727099003|261102123227099003|261026121527099003|261026140227099003|261022115727099003|261026130827099003|261022113327099003|261022075727099003|261022105027099003|261028144727099003|10067099003;
+	BCL:0;ARA:13230040|376014|23010399003|1800799024|36860700016|82310400026|18002099003|22082099003|10067099003|261102123227099003|56012099006|261022075727099003|261026121527099003|261022105027099003|261026140227099003|261028144727099003|261021121427099003|261009223027099003|5023799004|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	HImHylufqIl7SIoXl/VR5W2GwFcYH43A6ne0OWHr4rzAkleA0xQGI9IWz5I1TZvFJRBlT1yvTNHb0f+O5H+BYeeC/JVbg6g1t+FjQ9K5/XGwsfNc+CRbwGm9FeZbqx17tsd5ktL/aPSoB7ts/sgYiVKgdUGP30tgq9F7rltAXc5L1E/3294ZMCUhWprihdzEJxMd2qPKCTI9jNe2VBFC0YFn3fwfaA9FM+q6xRYbhMYYaiZKuP3j1UA+XAd7TYaR62C7M/IoZZGGBURi8q2Pmrav9HBNAKZKN5amJA1cdMAIxY3CEAgkeEWK9sse0l01UDo7UBDbcOubUqPkxAJr9iWILhCpcvVBpFzxdKCkkgLTavQimkVN7oq4A/+ZQcyVYEpsfPVXyDQD/4UAni+9wua8l7wUu1NUD6PHVj3CikvWBVri05076crXdacUhOXdseE+AOVmaF3z1iHUUSMgSMFSZzPV2RzOfRucPzedW5Wzx5mr42j75URsG0oGFmqUdyoS2s+pbmtIhvdTOed2npG/b8wPdPgk4Ab5q9pFxmE6hhxRuY3aFcxFN1YQYY+YjgP56KD5vpo2GuLdYtFO8WckBotUpDCP68TA59JgEy3tayHw6Ee3zHg6YJc35coPGqYTSIXSrUClxziYFwYK5uW8Om1DY9AAkc17WtnPOysWm0WRdsqj3W0hkkoH8Km2MtR3wljsPiBDpWFmfDEUZg==
+	+sFPQYMukry80iS9KM31s1FpUaFnhVftqIK+YGYZuA+82ynoGDEB7dvzJ/bMhvlPVBsEL52FtBRXoRBMxNydJ4OOaYiy/pfEwcuzZmipSMs43WWLsydbnkodn3eq/heM6W++NZcEGli0gAzUYs2cC4aBqqVopVc5rhESiz1P+QPxo8fhcwijji15wrmTRLEret2O3ouBLxmRS419U20dN2FCJLc9volJ2oxi5tdawfb3hxZXY9CzqyiZtZregNYZz9bD5F24ITIfl9gBxdGPd+Y8z1zBIqgvdde2pld1jZyrrFCB/D9cypxDvpnwW8YGo4IKUbZpVKSe5FUOEtmXzL8MzByUgxEi/oUqNPrxAr63sT+CjF5GWStQMlseJQYvqHmLv+tv87t9qX/MoRaHucW86bpLjdO8b6SgJDfUHV2JpoZhzMQZqsTsQA3dWUnfFk2uyD4E1/0H8frK0HomuwykQfVZIvsRDQLvJOxD8sFhbaSxpIPEI2n8fHTwB+Zxhrbwvb+xu5NDVvgfR1yDUIL2ONU2o2RZUmIOPCLlxRmnt3MO7bmSxNU8vJbFXaeUGEN55j24BZjx3uyQVMsNO51aAVsv9lk0IU1iwEsZMc5p7bXJVPbOT1OHSo/Q09+DnMG4tfIOAEff4NxkvrFwfLrXmSNID70X9GmR8asIfbgQvBe51PTbr9LQigyprffek3GB5K3Q9V6icAXuyU3Z9g==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(23010399003)(1800799024)(36860700016)(11063799006)(6133799003)(261009223027099003)(261021135927099003)(261021121427099003)(261021123027099003)(261021130227099003)(3023799007)(18002099003)(56012099006)(261102130727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022115727099003)(261026130827099003)(261022113327099003)(261022075727099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(36860700016)(82310400026)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261022075727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261028144727099003)(261021121427099003)(261009223027099003)(5023799004)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	cf1uZHq3V/NYW1CSRn7/QpRT3yn6Rq8gmUUO1lY17T/edYsV/WGsQZLwcCYYnAUFo5Fn/H5L2fNg34RlURs+aWj08ViHDFwaHEBnEV+prHsV4R8iDSpAp4kQAVt5ac1YMPdGbRVSSafiG0FmIe3WEJ5HaICSU6+i+0AKmya5AY3vdFcj8y7Sr7yKWyzidEzNC2TAslCNFszZKfAWjrz9+M+2DBUmApZ//Wuq+Dc5eqSKHSgZs47esxXdEqEOmUj7ycDVQl2i9LMxDLhjVjDJGRw1PHJ65e6yWOYrqpy2QWauCGMRluOoyzPF0jx+YuPHBIVhoARiht0+EX9qG2xaAfd8F+z0yZxGBJ6eFrfCY45OXjNInGW2ZAFYNIwQxIKQc0SHuLYjvl1A+OscyOeH5g7+wkyoC+jwO7qmxUXQqVIHB8Nwn/YjgOFkeVqCHIox
+	XppowzeeKLwBz48lg7k9Bd5aWGJOTdexVEfhstuwHDVO1t0Q6Cm+wqb/bXtjsTkTQ2NvuMm4+DvN9a+RE/vOw245CbowBmeLfo3oqwMGBzUBkYF/mC7wnZG2jyQeNgWk5cUgEjTFgnDO95brxMqOJmj49/7F6WEzxqlTik7DwD3/TNFgGbTGeWchw9HlvENAsRjThYcQghWLAJiPAguHPAeR2QqSqIF/+JFKM1HhdZnRmPGU4HQwfU5VmfzhbwbokOkwieD5ms1u1XnCniNcjTiOFJ2WH0Ml0MRkVtzVHO+DRaHmMWw4b6v8hozUK2ExPBuh3HC6dIVNPRWi6LvyHGz9Nmpvg2yt1Z4jYtRfLXBflCcF7V5t4WzvV5TrbZuJG+5doKPhleu78IVfURd+7uH8DXIg19lyMrpm3CY9Vk8D0nGRN5UECWTqIytlJscA
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 05:13:27.8794
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 05:13:38.3278
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5207b0d6-0ace-409b-d99d-08df5357a968
+X-MS-Exchange-CrossTenant-Network-Message-Id: c82d24dd-3056-4ba2-ee2e-08df5357afa2
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH1PEPF0005BD5B.namprd02.prod.outlook.com
+	CH1PEPF0005BD5D.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8355
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6721
 
-Hi all,
+SVSM calls pass their arguments through a Calling Area (CA). The CA is
+per-CPU, so a nested SVSM call on the same CPU clobbers the arguments of
+the call it interrupted.
 
-This revision addresses all review comments from version 6.
+This can happen in the SVSM CALL -> NMI -> SVSM CALL case: the NMI hits
+while the interrupted context is using the CA, and the NMI handler
+itself raises a second SVSM call which overwrites the CA contents the
+first call still needs. Interrupts are already disabled around SVSM
+calls, but that does not keep NMIs out.
 
-1. Added three pre-patches to fix the problem that a nested SVSM call on the same
-   CPU clobbers the arguments of the call it interrupted.  
+The GHCB has the same problem and solves it with a per-CPU backup page
+plus an in-use flag. Do the same for the CA.
 
-2. Changed some commit messages for better understanding.
+No functional change for guests running without an SVSM.
 
-3. Some minor code fixes from the review comments of Tom and Boris.
+Signed-off-by: Melody Wang <huibo.wang@amd.com>
+---
+ arch/x86/coco/sev/internal.h | 39 ++++++++++++++++++++++++
+ arch/x86/coco/sev/noinstr.c  | 57 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 96 insertions(+)
 
-Thanks,
-Melody
-
-Changelog:
-v6
---
-
-This revision addresses all version 5 review comments from Sashiko.
-
-Key Changes
-
-1. svsm_apic driver cleanups: Removed the read-only MSR from the SVSM APIC
-   filter in svsm_apic_msr_write(), and the write-only MSR from
-   svsm_apic_msr_read(). 
-
-2. Clarified and updated the commit message for patch 5 to improve readability
-   and context.
-
-v5
---
-
-This revision addresses all review comments from version 4.
-
-1. As Ard suggested, used a bool as return value for svsm_register_alt_inj()
-   instead of int. Adjusted code with it.
-
-2. Added more comments here for better understanding.
-
-v4
---
-
-This revision addresses all review comments from version 3.
-
-1. As Ard suggested, handed over the registeration of kernel guest for
-   Alternate Injection with the SVSM to the OVMF insteading of calling the
-   SVSM for registration from kernel guest before ExitBootsService().
-
-2. Added a common function for SVSM APIC ICR read and write.
-
-3. Added a common function for sev_apic_ghcb_msr_read/write.
-
-4. Changed some comments for better understanding.
-
-5. Patch "Make-SVSM-calls-preemption-safe.patch" was merged to the tip tree.
-
-v3
---
-
-This revision addresses all review comments from version 2.
-
-The changes include:
-
-1. Moved sev_prepare() from decompressor to EFI stub.
-
-2. Changed "Register Alternate Injection" and "configure all interrupt
-   vectors" as two APIs located in compressed/sev.c since they are
-   self-contained, avoiding exporting functions. 
-
-3. Added more comments for better understanding.
-
-v2
---
-
-This revision fixes all the review comments from version 1.
-
-The changes include:
-
-1. Changed a few comments for better understanding, deleted some unnecessary
-   code, corrected some typos, and some minor code fixes from the review
-   comments by Sashiko and Boris.
-
-2. Unified sev_apic_ghcb_msr_write() and sev_apic_ghcb_msr_read(). 
-
-3. Move x2apic_svsm.o after x2apic_savic.o so that the secure AVIC gets
-   preferred on machines supporting it.
-
-4. Reworked svsm_apic_probe() as Boris suggested.
-
-5. Updated tools with renamed MSR_AMD64_SNP_ALTERNATE_INJ_BIT and
-   MSR_AMD64_SNP_ALT_INJ for completeness' sake.
-
-6. Changed svsm_apic_send_IPI_self() with writing to the dedicated
-   APIC_SELF_IPI instead of writing to APIC_ICR.
-
-v1
---
-
-The revision fixes all of the review comments from version 0.
+diff --git a/arch/x86/coco/sev/internal.h b/arch/x86/coco/sev/internal.h
+index 2e2ff48a7aae..96e89977fc2a 100644
+--- a/arch/x86/coco/sev/internal.h
++++ b/arch/x86/coco/sev/internal.h
+@@ -7,6 +7,36 @@
+ extern u64 sev_hv_features;
+ extern u64 sev_secrets_pa;
  
-The changes include:
++struct svsm_ca_runtime_data {
++	/*
++	 * The CA registered with the SVSM for this CPU: the boot CA for the
++	 * BSP, registered via SVSM_CORE_REMAP_CA during early boot, and the
++	 * CA for each AP via SVSM_CORE_CREATE_VCPU.
++	 *
++	 * Unlike the GHCB, whose GPA is handed to the hypervisor on every
++	 * VMGEXIT, the CA GPA is registered state inside the SVSM. It cannot
++	 * be swapped for another page on the fly, only its contents can be
++	 * saved and restored.
++	 */
++	struct svsm_ca *ca_page;
++	u64 caa_pa;
++
++	/*
++	 * Mark the per-cpu CAs as in-use to detect a nested SVSM call.
++	 * There is no need for it to be atomic, because nothing is written to
++	 * the CA between the read and the write of ca_active. So it is safe
++	 * to use it when a nested SVSM call happens before the write.
++	 *
++	 * This is necessary for example in the SVSM CALL->NMI->SVSM CALL case
++	 * when the NMI happens while the first SVSM call uses the CA. When the
++	 * NMI code raises a second SVSM call it might overwrite the contents of
++	 * the CA written by the first SVSM call. To avoid this the content of
++	 * the CA is saved and restored when the CA is detected to be in use
++	 * already.
++	 */
++	bool ca_active;
++};
++
+ /* #VC handler runtime per-CPU data */
+ struct sev_es_runtime_data {
+ 	struct ghcb ghcb_page;
+@@ -42,12 +72,18 @@ struct sev_es_runtime_data {
+ 	 * is currently unsupported in SEV-ES guests.
+ 	 */
+ 	unsigned long dr7;
++
++	struct svsm_ca_runtime_data *ca_runtime_data;
+ };
  
-1. Changed a few commit messages, new file names, variables name and order,
-   function names and more comments for better understanding.
+ struct ghcb_state {
+ 	struct ghcb *ghcb;
+ };
  
-2. Added a pre-patch to fix the problem that in two functions in the the SVSM
-   vTPM guest implementation do not disable preemption when fetching CAA. It
-   is moving the CAA fetching operation inside svsm_perform_call_protocol().
-
-   This series relies on this fix too.
-
-
-3. Removed svsm_do_call() helper function and some intermediary layer
-   functions in SVSM APIC driver.
-
-4. Removed the Secure AVIC check in SVSM APIC driver since it will never be
-   touched. 
-
-5. Terminate boot when Alternate Injection is enabled in vmpl0.
-
-6. Added a common function for SVSM APIC read and write.
-
-7. Added a new SEV_TERM_SET_LINUX value for Alternate Injection and APIC ghcb
-   msr read/write.
-
-8. Reworked sev_prepare() to reflect the error conditions correctly. 
-
-9. Moved allowing all of interrupts right after registering the SVSM APIC
-   protocol.
-
-v0
---
-
-Alternate Injection is a method to provide secure interrupt delivery for
-SEV-SNP guests against malicious injection attacks. By handing over the
-control of the interrupt injection to the guest itself, the security is
-applied. Alternate Injection use Secure VM Service Module (SVSM), and APIC
-emulation in the SVSM to secure interrupt delivery.
-
-This is the guest side patches. The patch set includes the following:
-1. Add support for enabling Alternate Injection.
-2. Add support for the SVSM APIC protocol which uses a subset of the
-   X2APIC MSRs.
-3. Add support to allow the guest OS to request Alternate
-   Injection.
-
-
-Melody Wang (10):
-  x86/sev: Add per-CPU CA runtime data and CA get/put helpers
-  x86/sev: Switch the CA from per-CPU variables to the per-CPU runtime
-    data
-  x86/sev: Implement backup CA
-  x86/sev: Add a config option for Alternate Injection
-  x86/apic: Add an SVSM APIC driver
-  x86/sev: Route unsupported APIC register accesses to the hypervisor
-    APIC emulation
-  x86/sev: Add a function to contain all SEV-specific setup operations
-  x86/sev: Register Alternate Injection protocol during OVMF boot
-  x86/sev: Allow the guest to configure interrupt vectors for the
-    hypervisor
-  x86/sev: Indicate that Alternate Injection is supported in the guest
-
- arch/x86/Kconfig                        |  14 ++
- arch/x86/boot/compressed/sev.c          |  11 +-
- arch/x86/boot/startup/sev-startup.c     |  20 ++
- arch/x86/boot/startup/sme.c             |   3 +
- arch/x86/coco/core.c                    |   3 +
- arch/x86/coco/sev/core.c                |  96 +++++-----
- arch/x86/coco/sev/internal.h            |  74 +++++--
- arch/x86/coco/sev/noinstr.c             |  76 ++++++++
- arch/x86/coco/sev/svsm.c                |  17 +-
- arch/x86/coco/sev/vc-handle.c           |   4 +-
- arch/x86/include/asm/msr-index.h        |   4 +-
- arch/x86/include/asm/sev-common.h       |   2 +
- arch/x86/include/asm/sev.h              |  26 ++-
- arch/x86/kernel/apic/Makefile           |   1 +
- arch/x86/kernel/apic/x2apic_savic.c     |   8 +-
- arch/x86/kernel/apic/x2apic_svsm.c      | 245 ++++++++++++++++++++++++
- drivers/firmware/efi/libstub/efistub.h  |  11 ++
- drivers/firmware/efi/libstub/x86-stub.c |  45 ++++-
- include/linux/cc_platform.h             |   8 +
- include/linux/efi.h                     |   2 +
- tools/arch/x86/include/asm/msr-index.h  |   4 +-
- 21 files changed, 591 insertions(+), 83 deletions(-)
- create mode 100644 arch/x86/kernel/apic/x2apic_svsm.c
-
++struct caa_state {
++	struct svsm_ca *caa;
++};
++
+ extern struct svsm_ca boot_svsm_ca_page;
+ 
+ struct ghcb *__sev_get_ghcb(struct ghcb_state *state);
+@@ -105,6 +141,9 @@ static inline u64 svsm_get_caa_pa(void)
+ 		return boot_svsm_caa_pa;
+ }
+ 
++struct svsm_ca *__svsm_get_caa(struct caa_state *state);
++void __svsm_put_caa(struct caa_state *state);
++
+ static inline void __pval_terminate(u64 pfn, bool action, unsigned int page_size,
+ 				    int ret, u64 svsm_ret)
+ {
+diff --git a/arch/x86/coco/sev/noinstr.c b/arch/x86/coco/sev/noinstr.c
+index 8ff556d28780..fb178ee1e60a 100644
+--- a/arch/x86/coco/sev/noinstr.c
++++ b/arch/x86/coco/sev/noinstr.c
+@@ -190,3 +190,60 @@ noinstr void __sev_put_ghcb(struct ghcb_state *state)
+ 		data->ghcb_active = false;
+ 	}
+ }
++
++/*
++ * Nothing shall interrupt this code path while holding the per-CPU
++ * CA. The backup CA is only for NMIs interrupting this path.
++ *
++ * Callers must disable interrupts around it.
++ */
++noinstr struct svsm_ca *__svsm_get_caa(struct caa_state *state)
++{
++	struct svsm_ca_runtime_data *data;
++	struct svsm_ca *caa;
++
++	WARN_ON(!irqs_disabled());
++
++	if (!sev_cfg.use_cas) {
++		state->caa = NULL;
++
++		return rip_rel_ptr(&boot_svsm_ca_page);
++	}
++
++	data = this_cpu_read(runtime_data)->ca_runtime_data;
++	caa = data->ca_page;
++
++	if (unlikely(data->ca_active)) {
++		/* CA is already in use - save its contents */
++		/* Backup CAA content */
++		*state->caa = *caa;
++	} else {
++		state->caa = NULL;
++		data->ca_active = true;
++	}
++
++	return caa;
++}
++
++noinstr void __svsm_put_caa(struct caa_state *state)
++{
++	struct svsm_ca_runtime_data *data;
++	struct svsm_ca *caa;
++
++	WARN_ON(!irqs_disabled());
++
++	if (!sev_cfg.use_cas)
++		return;
++
++	data = this_cpu_read(runtime_data)->ca_runtime_data;
++	caa = data->ca_page;
++
++	if (state->caa) {
++		/* Restore CAA from backup */
++		*caa = *state->caa;
++
++		state->caa = NULL;
++	} else {
++		data->ca_active = false;
++	}
++}
 -- 
 2.43.0
 
