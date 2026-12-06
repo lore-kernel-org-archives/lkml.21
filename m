@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796561092;
-	b=i7baIsGjiEQvXgOZ0tfpfXT1xskNvGduOrGQ1O8oV74+jZotqUMlsnmdQDw0qKS+7xhT
-	 q/AqkkBLjRWMbW4oNocLta/9oFABVWD1X6718xh/OFcR4Ite8rNCWOOg0upJZU+Vlehaa
-	 RLXfGgYVNA3xYCO7CvW4hhbNFa/GD4vJX8P0LgxStPz83aVmiIV647BfpIphj8hvTywlp
-	 0ImKAZMKcdxf9ZCkank8ZJIRhpL9nFNi6v88scUEkQcg8F21ar4n7mVv197WoJdE1AGtu
-	 uRDfwDTO3ieSESc+nCGl7ZZwTZK+tBIfiPmscZu/x7jInDQnsoyo20D34H0ff4bOn8Q==
+	t=1796561173;
+	b=gFcraIXgslm1Ir1/tE6r7ado7kKB7Hy+l5738fwRfNNpvi1kITcmmugCliG/HOxMkceR
+	 EF2BmKMdCduReDlWChwgzjoqNqnSAznyOnBuwuM4lX0dA03sF79LgwQJ97X2ec26BpSLc
+	 1UkTG0DEadZxWz3nyKXzSzhzVhYNPcVK3f2oEzEpKJUCQbZatWIeDJeEDzqlvzpiEaA+k
+	 OsWajypdimrHKJ0fTVycnqAOuqt7bt5pHhPmJredwpN1xZrHnBg6bMK1IWhHbRi5/tcv8
+	 RDDn1Sz7kIqmQOHiQlHKTuO+pCcgF5A+Z3FhnS0nJiI7H57LRBJqGE4xPkUcfgvD/8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796561092;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gesZplDevD09Qvye8x7yqZpRa895MkH/DPHXBtvnBhQ=;
-	b=SrqmjLokhC42Eho5QVYli7sA79vsf09x5C3hmqLYa9Gs/88tYhq34R/bnbC9IWerbyR2
-	 7YBSLcI0H26wNCcL51BRS2/lu+rqIHPOKyRiUJ7zHCnTuF63UKkiAVIRRMB8L07Hp7gXs
-	 nkGlA/X8Z39xnj3rKLz4BFCiLT4iqV4wHLlY981aoiJlyBy1lGDLypScL9O3cicgaUI1D
-	 etrQHt2vqpJExI7Hz66tuAnfp+E6YJCWBCtwpW/ebqv7YHJpQe7N6Lin9Jk8093OfyQQ2
-	 BjTj6DWqvs4ZzqfacPWK9zvvMYuEvrjmelhYZQialEDljb3J3SumgvNlpFE7X2lEm/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796561173;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=YRxMUPmnNV9/lDk82uV5RaaDwxwFEEeVsI++33kf9vg=;
+	b=nxasUfX8mbjNE8c8ws4aRjVfTUsOIyJYTRlDmPVyAWM2Jtlki7igWXf3QctGVSTDzTiz
+	 qUM/P4pmrBUtDAWxxiFeCR6vC84b54Q9PP/t4HA3AZ+A0a6cGhI6rtsN7S4xEbNVDEUsP
+	 wnrstUBbSFQX8BulZUz+Osq4p8YOZFDl+nFow+dITNQrXrqzGM6zBo4MeCdOyBQk0obvx
+	 zQa4j22K8cVjTZ4bR8gZmKN6cnwW2jqa6+GXW+1yUsH2fa0F600PJ+tGth7ClOp7o69Uo
+	 o9Ff/h144TAClG5iPh5Cccv8p3SvHgKtnc1OLQVKdS5E1L0PbRJPrmHLI4JJc6uypVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BFScnPhg;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LLCK+RyF;
+	arc=none smtp.remote-ip=95.215.58.151
+Received: from mta1.migadu.com (out-151.mta1.migadu.com [95.215.58.151])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED7AE606A681
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 12:44:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED7AE606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC5D606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 12:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AC5D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BFScnPhg
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2781814c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 04:44:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796561088; x=1797165888; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gesZplDevD09Qvye8x7yqZpRa895MkH/DPHXBtvnBhQ=;
-        b=BFScnPhgAIxoH6ELIbXgiW5hA5Lj8Yo/C/GQezZL0YK/DvbQ+VusrQBigYfW4+MTav
-         kOnRLwtQvySpT2AbC7z1VphD5ZuZUcZ3y7RiItf13OIdf2fXx8WcL9GheCcHA90NFqhh
-         ivm7IZVj+msXhop/D3kzkikdEfEn6tiYqohiU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796561088; x=1797165888;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gesZplDevD09Qvye8x7yqZpRa895MkH/DPHXBtvnBhQ=;
-        b=XgywKIIo+nsyfvh6XEeFJ4a/WncK5YdduhqIzovPBZtBdHjCO3erVgVsynsOdkv893
-         1pM07NEWxu+v9oBYp8VbT+cDyJERchaVRdtjisWPV98aHstmIMs7YeWf8S52y3y7z/7t
-         5+NM+kJe2n7sf05y6YF3YdocTplPVOxS6KghdUgaWlu0DYq0dZQ4GGFRhHMZ+EjeZQ6K
-         zk4I4mJDqEgXp9bJeExxG3g0ORR2yqO8GSKhFppVfbatIaUnm4SW/dfv5O1ve+jYkRbW
-         COeE1+4lxEDZEMkm/otq8M3Y+CVnpGUL8f71rMLX4ig/9Ag+zfw83Z2mCUtlsD9gPtuF
-         rQrQ==
-X-Forwarded-Encrypted: i=1; AL+hErFQvN6AoosycA+EgiI/Fp0TdD7NgTgaQf0d1UzXimqhq033dS+N0ahyod1+7ca/SyiR1RV0H/BOt7LDApY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cZamRvN0iruA0BXS3jLNOYiXfNMF1HRhmlzQyiDatuEceMrUu
-	3/dmu5DUO/8bEiHLv1lB/zr6qrS+yAiwkaFbLVWJTQL+74k+QWN4hzU5tHO6rZpX+Ls=
-X-Gm-Gg: AZFdTZdJ6xUuEh69vFxo84pSUkIZ9c3lHQzvCB9KOiH5uQrIQCmONGVgVb6XPL2EV4Y
-	OeU15UhkUaBX1Rgz7uzPGQWKiodhwXzZotQQQT5EEb54Ja3HGa9/9EiowCaiFi5+9xwP82Bf73n
-	AH3WzETo/nze2pz5Kmiq9qkbzpEAtv8nxE4V4kT57LTyUkSbZZYMlv97/BfGLRwNUrJ/nZ3/wDl
-	wfFV9cep5G4Zdk4LEGJ2KVd8WlJypr8K4iLNKPCIQsC2pWn1duOR7AwCPhlIkG8xzS9imQr2/3a
-	1XnTS+CgEiucC6DO43UueIrI4vrz577HyBFjv8+eccctN5JeW4EWWJQZhL97srGmLJBcSYa85cK
-	R1E2Glr0zX0+7A+JiHzwNtLYNQqjMx+ZNvAN3bMvvXveCJBWZ3qL6LOSDF8jxBD0fgvZQ1XdERV
-	puAd0TmNwCbBHBauTyZAMSp7ctD7GzfdyTG2jzen/u3GbgmmiSi/ap8MHuM5dNmVy8z3ebGliOC
-	xNZIa3Z2GuF2k85v1lS/Z203WLRaSd1W+PX2nNVT+/NiwXvJdJpZnNZCZqgkGyRun3UshunXPa/
-	aNTqoCrAWQxWjwIsPUDFdjCFZ7LDHRC0FyZ6jyJ9Vj9OudW8UP8rROozVpSEYCbi88c7//EXTB6
-	VhLDgeZFnvwYsOqB2Jswjn9gv6S6rpDvyHOKOD5xVoltX+0Zx4FUpfUCs6suqhsw/
-X-Received: by 2002:a05:701b:2052:10b0:1b5:cae0:473c with SMTP id a92af1059eb24-1b5d712839fmr6990646c88.33.1796561088051;
-        Sun, 06 Dec 2026 04:44:48 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6451976sm23802762c88.10.2026.12.06.04.44.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 04:44:47 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Carlos Maiolino <cem@kernel.org>,
-	linux-xfs@vger.kernel.org
-Cc: "Darrick J . Wong" <djwong@kernel.org>,
-	Dave Chinner <dchinner@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] xfs: count the inodes an inode buffer holds in its verifier
-Date: Sun,  6 Dec 2026 18:14:42 +0530
-Message-Id: <20261206124442.1312055-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <xfs-inode-buf-verify-count.20261206@iiitd.ac.in>
-References: <xfs-inode-buf-verify-count.20261206@iiitd.ac.in>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LLCK+RyF
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=p36zpBT5zt7qnbOYHunNicscc7okBisKvlvADLXI22k=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796561171; v=1; x=1797165971;
+ b=LLCK+RyFCBs5WCG/W6UeJdXqsZuhAYUB1PjdcSJTKXXknEXyDcMho8ZC3ggax34/ejLQJ5L+
+ 8HPyKa+UII5vyfR5IevUuzrlSOXIXpZfCKE9d8FADT4pCEGGR5aMK/dAt6M2sXD8dpUuWlMIZDO
+ wvQ7pwec5MZBd23rXDaf32PM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aa0171c6f518511a;
+	Sun, 06 Dec 2026 12:46:10 +0000
+X-Mizu-Trace-ID: aa0171c6f518511a
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Sun, 06 Dec 2026 07:46:01 -0500
+Subject: [PATCH] selftests/sched: skip cs_prctl_test without core
+ scheduling support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,78 +60,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-fix-selftests-sched-cs-prctl-skip-v1-1-b8bf6e7cd711@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAAhZFWsC/x2NQQqEQAwEvyI5GxiHxYNfWTxoJq5BcYfpQQTx7
+ xv2WNDVdRO0mIKG5qaip8G+h0PXNiTrdHyULTlTDLHvYuh5sYuh+1IVFQxZNbGAc5G6MzbLLGE
+ OPp3mJC/yn1zUpX/jPT7PD/ROW3lzAAAA
+To: Shuah Khan <shuah@kernel.org>, Peter Zijlstra <peterz@infradead.org>
+Cc: Chris Hyser <chris.hyser@oracle.com>, 
+ Sinadin Shan <sinadin.shan@oracle.com>, Yifei Liu <yifei.l.liu@oracle.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-xfs_inode_buf_verify() checks the magic, version and di_next_unlinked
-of every inode in an inode buffer, and counts them by rounding the
-buffer's length up to whole filesystem blocks:
+PR_SCHED_CORE fails with ENODEV when SMT is not active, and with EINVAL
+when the kernel is built without CONFIG_SCHED_CORE. In both cases core
+scheduling cannot be tested.
 
-	ni = XFS_BB_TO_FSB(mp, bp->b_length) * mp->m_sb.sb_inopblock;
+cs_prctl_test does not check for either and runs anyway, so it reports a
+failure on any machine without SMT or with such a kernel:
 
-An inode buffer read through the inode geometry is whole blocks, but
-log recovery reads one at the length a log item gives: an inode item's
-ilf_len, in xlog_recover_inode_ra_pass2() and
-xlog_recover_inode_commit_pass2(), and a buffer item's blf_len when
-xlog_recover_validate_buf_type() gives an inode buffer its ops.  An
-inode item with ilf_len 1 on a filesystem with 1 KiB blocks has the
-readahead verifier read the second inode of a 512-byte buffer when a
-crafted image is mounted:
+  Not a core sched system
+  tid=2445, / tgid=2445 / pgid=2445: ffffffffffffffff
+  ...
+  (283) FAILED: get_cs_cookie(0) == 0
+  ...
+  (cs_prctl_test.c:287) - core_sched create failed -- PGID: Invalid argument
 
-  BUG: KASAN: slab-out-of-bounds in xfs_inode_buf_verify+0x13c/0x2f0
-  Read of size 4 at addr ffff888050551660 by task kworker/1:0/26
-  Workqueue: xfs-buf/loop0 xfs_buf_ioend_work
-   xfs_inode_buf_verify (fs/xfs/libxfs/xfs_inode_buf.c:59)
-   xfs_buf_ioend (fs/xfs/xfs_buf.c:1141)
-   process_one_work (kernel/workqueue.c:3497)
-  The buggy address is located 96 bytes to the right of
-   allocated 512-byte region (kmalloc-rcl-512, xfs_buf_alloc() for
-   xlog_recover_inode_ra_pass2())
+Read the cookie of the test itself before anything else and exit with
+KSFT_SKIP on ENODEV or EINVAL, saying which one applies. Any other error
+still fails the test.
 
-Count the inodes in the buffer's own length, as the check this
-verifier replaced did (BBTOB(imap->im_len) >> sb_inodelog in
-xfs_imap_to_bp()).
-
-We found this with a syzkaller-based fuzzing harness driven by an AI tool.
-
-Fixes: af133e8606d3 ("xfs: verify inode buffers as they are read from disk")
-Closes: https://lore.kernel.org/r/xfs-inode-buf-verify-count.20261206@iiitd.ac.in/
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Fixes: 9f26990074931 ("kselftest: Add test for core sched prctl interface")
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
-Tested on ksmbd-for-next (d70570cf8003), whose fs/xfs is identical to
-mainline master (9437ee8b6cf6) and to xfs/for-next (ab1a77ab136c),
-where this applies as is; KASAN, the same config and image
-before and after.  A dirty log with one field changed and the record
-CRC recomputed:
+Sinadin Shan [1] and Yifei Liu [2] posted fixes for this before, and
+neither was merged. [2] returns 1 after reporting the skip, so the
+runner still counts a failure, and it does not cover kernels without
+CONFIG_SCHED_CORE. [1] probes with pid_max + 1 and treats any error but
+ESRCH as unsupported. This one reads the test's own cookie and skips
+only on ENODEV or EINVAL.
 
-  before   an inode item with ilf_len 1 on a 1 KiB-block filesystem:
-           KASAN at xfs_inode_buf.c:59 in 2 of 2 runs
-  after    no report, alone and with our other log recovery fixes; the
-           verifier checks only the inode the buffer holds, which in
-           our image failed it, and the mount fails with EUCLEAN
+[1] https://lore.kernel.org/r/20250225200910.260569-3-sinadin.shan@oracle.com
+[2] https://lore.kernel.org/r/20251120230235.2857291-1-yifei.l.liu@oracle.com
+---
+ tools/testing/selftests/sched/cs_prctl_test.c | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
- fs/xfs/libxfs/xfs_inode_buf.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/fs/xfs/libxfs/xfs_inode_buf.c b/fs/xfs/libxfs/xfs_inode_buf.c
-index 8c9d296ebfe9..e0540022824d 100644
---- a/fs/xfs/libxfs/xfs_inode_buf.c
-+++ b/fs/xfs/libxfs/xfs_inode_buf.c
-@@ -47,9 +47,11 @@ xfs_inode_buf_verify(
- 	int		ni;
+diff --git a/tools/testing/selftests/sched/cs_prctl_test.c b/tools/testing/selftests/sched/cs_prctl_test.c
+index 52d97fae4dbd8..727cbe0459816 100644
+--- a/tools/testing/selftests/sched/cs_prctl_test.c
++++ b/tools/testing/selftests/sched/cs_prctl_test.c
+@@ -20,6 +20,7 @@
+  */
  
- 	/*
--	 * Validate the magic number and version of every inode in the buffer
-+	 * Validate the magic number and version of every inode in the buffer.
-+	 * Count the inodes the buffer holds: log recovery reads inode buffers
-+	 * at whatever length a log item gives, not always whole blocks.
- 	 */
--	ni = XFS_BB_TO_FSB(mp, bp->b_length) * mp->m_sb.sb_inopblock;
-+	ni = BBTOB(bp->b_length) >> mp->m_sb.sb_inodelog;
- 	for (i = 0; i < ni; i++) {
- 		struct xfs_dinode	*dip;
- 		xfs_agino_t		unlinked_ino;
+ #define _GNU_SOURCE
++#include <linux/types.h>
+ #include <sys/eventfd.h>
+ #include <sys/wait.h>
+ #include <sys/types.h>
+@@ -32,6 +33,8 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#include "../kselftest.h"
++
+ #if __GLIBC_PREREQ(2, 30) == 0
+ #include <sys/syscall.h>
+ static pid_t gettid(void)
+@@ -109,6 +112,24 @@ static void handle_usage(int rc, char *msg)
+ 	exit(rc);
+ }
+ 
++/* Skip unless this kernel can do core scheduling on this machine */
++static void check_core_sched(void)
++{
++	/* Keep it aligned or PR_SCHED_CORE_GET fails with EINVAL */
++	__aligned_u64 cookie;
++
++	if (!prctl(PR_SCHED_CORE, PR_SCHED_CORE_GET, 0, PIDTYPE_PID,
++		   (unsigned long)&cookie))
++		return;
++
++	if (errno == ENODEV)
++		ksft_exit_skip("core scheduling needs SMT, which is not active\n");
++	if (errno == EINVAL)
++		ksft_exit_skip("core scheduling is not supported (CONFIG_SCHED_CORE)\n");
++
++	handle_error("core_sched get failed");
++}
++
+ static unsigned long get_cs_cookie(int pid)
+ {
+ 	unsigned long long cookie;
+@@ -270,6 +291,8 @@ int main(int argc, char *argv[])
+ 	if (keypress)
+ 		delay = -1;
+ 
++	check_core_sched();
++
+ 	srand(time(NULL));
+ 
+ 	/* put into separate process group */
+
+---
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+change-id: 20261206-fix-selftests-sched-cs-prctl-skip-c0b0120abdc4
+
+Best regards,
 -- 
-2.34.1
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
