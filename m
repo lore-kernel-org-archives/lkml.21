@@ -1,65 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601266;
-	b=E52+aH4IWBXBdBlEF0RvsqELrKKcDgzZ1AuDzQxzOk/fNHtEmW9QrZaZN9KQJ7WVATen
-	 DC32TgBbSQpDewnuctHcmby/69l+iqUBgLG/ScRyoITNRc+ln3NaH3tAhigDVjO7lfUdv
-	 oSjhYwzRAo+4lq/+Qv1sRZ9WqOhJ8WwC/98XVAQl3rfRwy5lIuC8y+vwEZIp5MuXsqiCw
-	 0Z1c/9ToU1b0O28p0laBp+w7oClEB1dsX1EnJC4c3Yf1047fY3ZUA/aKDZjdFKpc5PuMW
-	 YHORhoZK/fHp5MFH+wGv8NZs1B+DvAHvgViMLObsUUYZrONfZ/IZEGqv2sX9MeGK+SA==
+	t=1796601447;
+	b=r+zFAKsdrVTYNBK+lABT5HTyEjYV5Tejpel4qFyw4XrmSR+PBSM9b4TPJvsYmKh8Xtl+
+	 Pl8GPdomczlyv0XhB87kP7TDe0bQ196NOt8rvfTrlf/optnchbAE3EKgjAlH/aocdP4OZ
+	 Du6d5mOvij5Qs8kba3jD+IJqV9LrSzW8gEEhz0r8q2NHhbdHLuGrwnqw2NzB/VPUeDrx6
+	 JMY6jIg0sXtpqNXTV8ImLrYH700FNC3/q33gk5WAMc8orMY0KLCWpRn77ZBPxAxx3PKSI
+	 401dONdB6/uyZnKHhNdELvgStRaVsFoaOFyF7sRNmBiXE7zyEInmIM2n4eGFyNBkfJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601266;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=3++iZxAfeKXEK95nZ5WYWoUJ9Hx/t4HKLRVnnpkC0J0=;
-	b=zKBKJ6cx3jWj+4LnH17JLF84JNHyh2s/0Y38xVih42HX7hrIscrgd978mHzKoPtl4Rvy
-	 E0dAvQV63YoaLGJwrwkzm98zw+GT65gCIBhbisivFOAJeoYmarvhwKZ2w2xAMao/w9hCs
-	 kkFEmGTV+x23SP1TrX9SP4hZAtgQ8FF4yeNaP8t9X3KZqN/RYJzgX3Br5ELHwLkIsBdhM
-	 hDqlMt5UERkOYcqVzn2usRBXj8ckMJggepVlFkr7BCjHdX43/cFc75N4JJwNaPMBIy9hf
-	 T4loPxMB6KGV8SBMpCTMS1aEorCzZZzhen9hjTABW1URYbQPN7fgkwszMsCuAO8T0yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796601447;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=e8bupz/rYNE+RnROG5pINvO63PfkO34dlnqYj3PtBKk=;
+	b=hP35hUkvdUKk2kVp16z2IBn9U0vPXuASRJ9zmWdolfi+0euJ4Yhdl19ewkUBRCO677SE
+	 AtHOXcrKq0t6R6pOd6Oz108Z+PyD5WvU2KQhkuMF8/ttUSY3mqp4ddECbuYwmP1bXzVtU
+	 ApSRd5mePzWh6veNWHGeLyRdT/Fx60ISQz6Yl6DxooA1qid65bbHqn+6nABdR/awrbzYw
+	 o3Bkh5ILEZfUh7kOt+dXtxRP0ESjWwNHGgkvfMMQDAswzAz33rmgw5edUEdbAThqQKbjX
+	 WeRbpxdXyyYzHsbyqt4veuIN+MgfOVuQiWkePGM0BVrTz7ho2JJrFtBtH8oWlFTA+5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="f2R/LA/t";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C384D606A31F;
-	Sun,  6 Dec 2026 23:54:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C384D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=URN4xjp3;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C78606A32F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:57:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C78606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f2R/LA/t
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 23640497;
-	Sun,  6 Dec 2026 15:54:22 -0800 (PST)
-Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B36883F86F;
-	Sun,  6 Dec 2026 15:54:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796601264; bh=Dg7Op41ubjJsnDrkWZxGibGHLsF+RGUVFnH7NmSrw6M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=f2R/LA/t/BcHLCWezJLujBMRO/yRV5XhHDkJAVuasWpIk63SjANDtm1UIqGzLg1P/
-	 kYJ+JcoY01rO9M/Qb+ncvOQbH8y2VysamVGbGKZrfZh/3bqp/IzJ3AE2SOqtTWyEW8
-	 RRQ1sElcZMfHzVm0iipN0QdAAEI43XQ+AmVCiTxU=
-Date: Sun, 6 Dec 2026 23:54:08 +0000
-From: Wei-Lin Chang <weilin.chang@arm.com>
-To: Jia He <justin.he@arm.com>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>
-Cc: nd@arm.com, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, 
-	Shuah Khan <shuah@kernel.org>, Sascha Bischoff <Sascha.Bischoff@arm.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Dan Carpenter <dan@pereq.eu>, 
-	Yao Yuan <yaoyuan@linux.alibaba.com>, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before
- first run
-Message-ID: <oqqh3xwyszpkern4hrpvrl6ydcl2c7sncito4p3c27smv5wvis@547m3aowjrbi>
-References: <20261206031105.497206-1-justin.he@arm.com>
- <20261206031105.497206-2-justin.he@arm.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=URN4xjp3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796601446; x=1828137446;
+  h=date:from:to:cc:subject:message-id;
+  bh=e8bupz/rYNE+RnROG5pINvO63PfkO34dlnqYj3PtBKk=;
+  b=URN4xjp3xmcEExbsN7XDbpjyes0w81Kn1m06EhP/BGKsWNt223KlbFHR
+   5tDhR1pffu6hS+CLEYYpXP4j91oVaQH88uDInSyy6oFxfl0yT55H6kgJk
+   kTF20PhLT+HFGdX6tNCWOM5ETyQX3M9mZLnUFBWpmW+7LSEeXAKYHZ8Rd
+   nj13EiEzv6a4IyiZc9VURz3ApLSeCVljdz2oKMbe9QDZgq40b2dtepZ5a
+   WRzh3wUNgL6nTYXDNBkbaw5qr2/ceeGAzq+MXuXFdcmejNiYFAF+4S8fN
+   p+uuy8aspIeV2lN60zlBHx0txikC2J5J/dh9vgT90PXs5jV0Bf2guMYrx
+   g==;
+X-CSE-ConnectionGUID: Ae8Yls5ZQgSsbvG1QI7h5A==
+X-CSE-MsgGUID: 1mnimJHRTp+Ex745MvbazA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5607076"
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="5607076"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 15:57:25 -0800
+X-CSE-ConnectionGUID: iQ7HKlKmQwWvBaeusfZfbw==
+X-CSE-MsgGUID: mUkMSXtBR2yHGgkRDg9zcw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="14765814"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa001.jf.intel.com with ESMTP; 06 Dec 2026 15:57:23 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xaM6b-000000005H8-0zSE;
+	Sun, 06 Dec 2026 23:57:21 +0000
+Date: Mon, 07 Dec 2026 00:57:00 +0100
+From: kernel test robot <lkp@intel.com>
+To: David Woodhouse <dwmw@amazon.co.uk>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ x86@kernel.org, Thomas Gleixner <tglx@kernel.org>
+Subject: [tip:timers/core 34/47] timekeeping.o:undefined reference to
+ `__udivdi3'
+Message-ID: <20261207004857.RXNm4tE5-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,142 +80,25 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206031105.497206-2-justin.he@arm.com>
 
-On Sun, Dec 06, 2026 at 03:11:04AM +0000, Jia He wrote:
-> KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load() before
-> the first KVM_RUN, whereas arm64 only initialises sysreg_masks, trap
-> configuration, vncr_tlb and nested vGIC state on the first KVM_RUN in
-> kvm_arch_vcpu_run_pid_change().
-> 
-> Running the full vcpu_load() path early reads unsanitised guest sysregs
-> and touches uninitialised nested state. For instance, if userspace
-> clears ID_AA64MMFR4_EL1.NV_frac to 0 (so vncr_tlb is never allocated),
-> sets HCR_EL2.NV=1 at EL1 and calls either ioctl, kvm_vcpu_load_hw_mmu()
-> queues KVM_REQ_MAP_L1_VNCR_EL2. The first KVM_RUN then dereferences a
-> NULL vncr_tlb in kvm_map_l1_vncr() with preemption disabled and
-> kvm->mmu_lock held for read:
-> 
->   [   73.636014] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000078
->   [   73.801972] pc : kvm_map_l1_vncr+0x48/0x2d0
->   [   73.884820] Call trace:
->   [   73.887253]  kvm_map_l1_vncr+0x48/0x2d0 (P)
->   [   73.891422]  check_nested_vcpu_requests+0xb8/0x168
->   [   73.896200]  check_vcpu_requests+0x2a0/0x428
->   [   73.900458]  kvm_arch_vcpu_ioctl_run+0x2d8/0x6d8
->   [   73.905062]  kvm_vcpu_ioctl+0x388/0xaf0
-> 
-> Neither ioctl needs hardware vCPU state loaded before the first run.
-> kvm_arch_vcpu_pre_fault_memory() only populates &kvm->arch.mmu and only
-> needs generic vcpu_load() to set kvm_running_vcpu for dirty-ring
-> tracking. KVM_SET_VCPU_EVENTS has nothing to put before the first run,
-> and the first KVM_RUN loads the updated state.
-> 
-> Skip the arch vcpu_load()/vcpu_put() callbacks until vcpu_has_run_once()
-> is true. In KVM_RUN, vcpu->pid is set under vcpu->mutex after
-> kvm_arch_vcpu_run_pid_change() succeeds and before vcpu_load(). Also
-> skip kvm_pmu_nested_transition() before the first run, otherwise
-> KVM_SET_VCPU_EVENTS injecting a nested exception calls
-> kvm_vcpu_pmu_restore_guest() while kvm_arch_vcpu_put() skips
-> kvm_vcpu_pmu_restore_host(), leaking VHE PMU EL0 counter filtering.
-> 
-> With kvm_running_vcpu now set without VHE state on the CPU, an MMU
-> notifier triggered during pre-faulting (e.g. by concurrent or direct
-> reclaim) for another stage-2 MMU would cause VHE enter_vmid_context()/
-> exit_vmid_context() to save and load vcpu->arch.hw_mmu even though it
-> was never loaded. Use host_ctxt->__hyp_running_vcpu instead, matching
-> nVHE.
-> 
-> Fixes: 34cfa9b3af17 ("KVM: arm64: Implement KVM_PRE_FAULT_MEMORY")
-> Fixes: 5651590be08a ("KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS")
-> Signed-off-by: Jia He <justin.he@arm.com>
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git timers/core
+head:   fc9bb1facaa463c378537ce07feb6932ba08f6c2
+commit: 740289e8596538a6b24ffca848bc4c997fa8bb71 [34/47] timekeeping: Reinstate proportional correction of ntp_error
+config: microblaze-randconfig-2200-20261206 (https://download.01.org/0day-ci/archive/20261207/20261207004857.RXNm4tE5-lkp@intel.com/config)
+compiler: microblaze-linux-gcc (GCC) 15.3.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207004857.RXNm4tE5-lkp@intel.com/reproduce)
 
-[following v1's discussion]
-Just sharing:
-I don't really like this partial loading, e.g.
-kvm_running_vcpu != __hyp_running_vcpu does not look clean to me, but I
-struggle to find another way. I was thinking we could finalize the vCPU
-before the vcpu_load()s in the two ioctls but that doesn't seem to work
-as it gets hacky and affects API (because finalization can fail).
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261207004857.RXNm4tE5-lkp@intel.com/
 
-Thanks,
-Wei-Lin Chang
+All errors (new ones prefixed by >>):
 
-> ---
->  arch/arm64/kvm/arm.c         | 17 +++++++++++++++--
->  arch/arm64/kvm/hyp/vhe/tlb.c |  3 ++-
->  arch/arm64/kvm/pmu-emul.c    |  2 +-
->  3 files changed, 18 insertions(+), 4 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index 21cd872ea394..a18e2ee26583 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -811,6 +811,16 @@ static void pkvm_vcpu_load(struct kvm_vcpu *vcpu)
->  void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
->  {
->  	vcpu->cpu = cpu;
-> +
-> +	/*
-> +	 * KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load()
-> +	 * before the first KVM_RUN has finalised the VM and vCPU state in
-> +	 * kvm_arch_vcpu_run_pid_change(). Neither needs the hardware vCPU
-> +	 * state on the CPU.
-> +	 */
-> +	if (unlikely(!vcpu_has_run_once(vcpu)))
-> +		return;
-> +
->  	vcpu->arch.vcpu_ops->vcpu_load(vcpu);
->  
->  	if (!cpumask_test_cpu(cpu, vcpu->kvm->arch.supported_cpus))
-> @@ -862,8 +872,11 @@ static void pkvm_vcpu_put(struct kvm_vcpu *vcpu)
->  
->  void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
->  {
-> -	vcpu->arch.vcpu_ops->vcpu_put(vcpu);
-> -	vcpu_clear_on_unsupported_cpu(vcpu);
-> +	if (likely(vcpu_has_run_once(vcpu))) {
-> +		vcpu->arch.vcpu_ops->vcpu_put(vcpu);
-> +		vcpu_clear_on_unsupported_cpu(vcpu);
-> +	}
-> +
->  	vcpu->cpu = -1;
->  }
->  
-> diff --git a/arch/arm64/kvm/hyp/vhe/tlb.c b/arch/arm64/kvm/hyp/vhe/tlb.c
-> index 33ac9a8c954e..98df0bb0a05c 100644
-> --- a/arch/arm64/kvm/hyp/vhe/tlb.c
-> +++ b/arch/arm64/kvm/hyp/vhe/tlb.c
-> @@ -20,11 +20,12 @@ struct tlb_inv_context {
->  static void enter_vmid_context(struct kvm_s2_mmu *mmu,
->  			       struct tlb_inv_context *cxt)
->  {
-> -	struct kvm_vcpu *vcpu = kvm_get_running_vcpu();
-> +	struct kvm_vcpu *vcpu;
->  	u64 val;
->  
->  	local_irq_save(cxt->flags);
->  
-> +	vcpu = host_data_ptr(host_ctxt)->__hyp_running_vcpu;
->  	if (vcpu && mmu != vcpu->arch.hw_mmu)
->  		cxt->mmu = vcpu->arch.hw_mmu;
->  	else
-> diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
-> index 388a6244e7b2..cea7ac065125 100644
-> --- a/arch/arm64/kvm/pmu-emul.c
-> +++ b/arch/arm64/kvm/pmu-emul.c
-> @@ -1342,7 +1342,7 @@ void kvm_pmu_nested_transition(struct kvm_vcpu *vcpu)
->  	unsigned long mask;
->  	int i;
->  
-> -	if (!vcpu->arch.pmu.created)
-> +	if (!vcpu->arch.pmu.created || !vcpu_has_run_once(vcpu))
->  		return;
->  
->  	mask = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0);
-> -- 
-> 2.34.1
-> 
+   microblaze-linux-ld: kernel/time/timekeeping.o: in function `accumulate_nsecs_to_secs.constprop.0':
+>> timekeeping.o:(.text+0x48e4): undefined reference to `__udivdi3'
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
