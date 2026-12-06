@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796564907;
-	b=atgOMpC3tBrjJahsRLWMaQNEOZ9uh8SLb/3R5nC0a6ndFTYg7abpRPhVd5tjgpeZw2PO
-	 /FK211mSR2narWC6vSwwJ1mR5843qN6IYSIbdQsQU3Xj26fjUaqxdq2HIjQzAweTQrfbZ
-	 VBc+H7fYb3fMKVl+gfeoGrChVrwDXdVXyM9Kc7hi4XutJRzu/mYFwakWWJrLjF+YJ2ZSW
-	 7ZzWIOtDd/Y1qpyk1flVPEz3+rMDw1oZCwp77WqG4NgUQk8ftIRdroCZjYkxZbbmIadl/
-	 EYxFzhiGgJJSPbG940YhzPwCULjS792ken0t64teaZ+n96rTjC4CQeoyS6U7DGWXB/w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796564907;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796564966;
+	b=PkCXAmSv8xveWWSNXDKTUThsl9Ol8VCCk1F2qL1Qb15e5KCOCcqehFwhmo14s7oxc3R/
+	 TM3OpPHUTP7/LyVmpdfVa3DuGT7Vanm4b45hKdlmFfzE/PoJ4GQYIfflZ65GmqYBXQI2B
+	 a9bRKrVrdpqXwXC0X08llAOTGc5+A9JgJAJDujLsHS0YjZzV9aRwL2vSZucgcXyE81OYr
+	 0joma9b6hpefxHnC4nwpQh7DED0CwLOZ5BCawCWkOyDLYSsmGfDBNyMy4GLgDTElbZ9GC
+	 xTvDbylCcN/MBD9N3pjoyJEdTagpSLF9bGeXw+gQgRf54xi5DAloS9ZOY/QejCgefyA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796564966;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=azy560duWpvH4N23x/8DfEoLQM+GAXi3rOXmWJ981w0=;
-	b=QlEKDDrsiyK5+4L0uF2vRrI7W8OGpDCFQ3mbIgBhXSvRJcEDgUH6zntCHvYQAwitwVex
-	 AyrKja2CLvOkN6AV37NVIfGvabDox23wCkLGknzj/CrlILAaZZWEtJbr0qtO0LfSP7CxP
-	 NNFgHbDBkTitJOglm9jA8GwsxuRlVLvc6Z2JKo04WywO9zd7FuWcJ6kDq5wMrx/7sfS/3
-	 dlfyt+yxfeynjEjXpQfrzoeOfIJRWu5PTZ7qFnQgft/4wMwpQQrMcqBnf80loIxHYZahz
-	 VXttivpT601vyA2j0UH9EidbhZD3nypBeVZuuC6gypBlUjpy3Wm1voDqg7gbC4Z06Gw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=minyard.net;
-	spf=pass smtp.mailfrom=minyard.net;
-	dkim=pass header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=bCu1PjBx;
-	arc=none smtp.remote-ip=209.85.160.47
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cQUGuPz5uzh+NJJRLejQj2schX1q7Ur6wQitgN0GSPo=;
+	b=wsvl/On2KEEcrtU3kFh3sdbAUOn/oFf1/yiBKnIxFSMXDcgCyZg5peoe6FifdNHXjyiZ
+	 2vM7uIpOPy1/xuh8M6Qy7/kjXkzq+sb+ga5VWdRQr9j736buTV9cnmUwGRykq+9ep01oL
+	 tlX2Xg0xd9ABnQZ6oJJNdCY41ELEcksMgzw0LGlwAkEDkMmbPthfxtMV+LembU18gQUxn
+	 IcXGzYrl18LkAkWr6ypdZye4fsyLZFX31wbsTMPEJ+vGp6xhbJMRa5CMb5cEtWuzp3sRD
+	 NeR4gV/i93W/nHhZmHD5avDliwxyig8mToznMu+MHL7hrtHJAuPIZ6L4DZFJHMTDr5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vYs5olmt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7F6606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 13:48:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F7F6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=minyard.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=minyard.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C84606A680
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 13:49:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56C84606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=bCu1PjBx
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-4d3dc583029so1586720fac.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 05:48:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vYs5olmt
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso3017285a12.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 05:49:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796564963; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AdPFgZM3enZzPQybmBvLG7f1JXqrWdvIw6c/5W1K0YAu5dOeeE3M3akRtXvQJp7WBb
+         Meya2i29EEAj5g/BcN6UqEyWWLEKcXKy+ftB6AYeMC6LyGKlH01qz1L6I9xj4z/ARPXF
+         p6s51OlMohV6qQBVjJ4gLB8L6CaI1fcMZVIPs6TEDCSvcKzJm2b4HxEk7/UVvjS72fDn
+         Ju9hFWk/vTjPrC6s+/nR4sHdB6M7J/5gEI2r8XiDAApixmHOf6+v2gGJvRhorwO4Jxsr
+         Z7J9nggyjH6USyWC76cv+Vk22nWT1V3YXmicH8rnOmwReUWCQVzSA9Ut76dqgMflXZHH
+         p5JQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cQUGuPz5uzh+NJJRLejQj2schX1q7Ur6wQitgN0GSPo=;
+        fh=yfcIdWcSjIkRJ4F45Oz/VTbl14eVVCWQ+gVEwWR17n4=;
+        b=kc3RPrmwj2GTOdw33p7bT0vaxGLHG3ogu1e/MvOCS9JEkLXkzYvAg9xi4i7q/CPHtB
+         oK7zqH3x1sH47pvI8mtL4uVku26Iwx0YJqgvDGMfZ8SrCx8r+EY16mJEjWhRlN1seo4U
+         FY7ACnF4gf9iT+nYZ4GV5z3IFA++EDd8LnLi1Q7aeXlXCrWaDzQdJjxec0mkh3giRzeE
+         doTedzbdrX8BpuY5CQZPGgpkXPRjVJKg08dayHDC0GlqQ/RHZZ5yWwYzxK4DCbYl1DjN
+         Ifvn6Ckg49bcheja3ptsjiPjFka+bn7Qsnn65BSZvFArpFUSxfQdsCMXlmb/0okWRyHU
+         T01w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=minyard.net; s=google; t=1796564906; x=1797169706; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:reply-to:message-id:subject:cc:to:from:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=azy560duWpvH4N23x/8DfEoLQM+GAXi3rOXmWJ981w0=;
-        b=bCu1PjBxHztRiJJb/ZjTTfO9wGgVCbvinZ0uZ1UF5fiooc9aOYo4UZ/RWKggtQvbtP
-         Mjq/7ovHGJ8+eU0r5W2y7NM7jdXem0KqX7t+9hEIZCvqWyEIlqnmF5zw7owd/9EFV/hb
-         Lr3Fi12DRwERE2HZBMgsNFTMagT+ereQ3sJW/WfezIn44tEUkziOp2KHr2z9Ho6fQC23
-         cl0toFqECQbkUJzoAluCz4X9rOTGkhpOswJzgP8g2qAwxDPa74q/oyW0DBSFLIpKht7y
-         pqed+kFncTkFdr4QyqdBm5xuxSXyDGzcECAa20W5TntawTZC3Y7NOWOFMf48+NWkoxyj
-         zDNg==
+        d=gmail.com; s=20260707; t=1796564963; x=1797169763; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cQUGuPz5uzh+NJJRLejQj2schX1q7Ur6wQitgN0GSPo=;
+        b=vYs5olmtiCLM6dHUfIB36mvEv70YpOTTylxUPTGFfCEhS0T5dtuI040xv+qUPuKsWX
+         eHv6tAb9f7pbjr3HUHJi7D7AbLn9KZdVU+qcd8AJw7uRbdCqVzhZdb+6LnQRsLvlXkWi
+         wkj1eNROFCvbg36Pt6HTDF0DAZbb/HKkT1ocax9ll3m/HH3Efwlc/rCVx+FB5BBQAmam
+         gZkJPeAoELVkEPzujLUyE+/sOwyWy26HwNKDFta4cvTMKkVIJko/DyYsTL7+YztOMR/O
+         IaiJheyo2OADA81ok/SGLLTPBNmSBEK1wodDxPy4qAXFOQRBevTGz/bYOZOTjAmEf344
+         4bfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796564906; x=1797169706;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796564963; x=1797169763;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=azy560duWpvH4N23x/8DfEoLQM+GAXi3rOXmWJ981w0=;
-        b=Hh/27CF+04Xwo+fJI10SceUfMGjPYYPp5iVC2d4ZON/Okxzg729Aqu4ozcCqo0LkaR
-         /a1AKKXBkvCBz+7iSKz/XeZnw3jjUiSpDs8oiJiPrQ41aAI4kymzKa2jHFSHbEpfjSjG
-         rjzEIrQZw7+Sx2YCov+LsPm3exfi1TVqZ7Wk1JmISklqv6BveEh/4ZPjZj3zUgQRXunO
-         5FYVD8pbDcaAQZv0Gq7Yn3Qrd8gKB37U8dUi/MYkh3MmKpfHUCR41x9iRK3MWHhxruJT
-         u5xunqA1Pkv+Idmooz4nVw1mNFGXDdYy0nmKJp1/0xg87C/08tfQCtCK9R3DqQMjpiKp
-         xjkQ==
-X-Forwarded-Encrypted: i=1; AL+hErHkqsBGReWDxlP3qBAPfr4eJLiq2v9Rr8PRCOCJs3G7daMGtvvcJX9esShoID7dWasNlwejfli2/eRa9fM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8uZUs9mNq/tFeKAHJTNX+v4SOWq4WQivEgK/cljyzmst5DqAi
-	MyxGujhVZmBCRZD9KwyryzS3RLSdZnbTahuKGQTcr8c/uwBTxCotGI8t6yJXvuuO5sM=
-X-Gm-Gg: AZFdTZcfF1n0hcRmoRP2eBw3NdVNy5De94DX3sA/TFhtUoPynBA+6yDsFwdFZjcB0Mf
-	md5onGBp7/1fa5RthvaSD7G6ZrwrkSon9knrXCu/6JO/8SnyguFuOrv+EtlTZag8nQHIV4RkWuh
-	tZ6dPYrnN9AOu+AIygHx43ZNEo1T/0bpy4AEmKsejGiCuuWU0mTwGqKYLbWc3QVLr2iB7lL356R
-	NznXIqoYpyb3F543NykxdGB/RXnbCLpRxSEqrPIiLhmLNnMgFU/KcIocNrj9TZdPqia13gKeSVe
-	TgzkRoneyoHaU47lso6WQqBNgMuiZzCqj4/eIGxvrvhtk91GptPTK/4sKssiztwm2RZhgq1JcRG
-	DiiqVLqQwtqCw05pQSwaEetJK58awzX/n8lJJ7pj4ikaPnnbPG9HcEvJ3bo68SrVNbN7RT289Ws
-	f+9Tk25vU8WTA7st8T5beKXSTZaeCiKb+eKE7yIL/MkSxmBvbpJJYuivV/gWLcltyNyMysB4Pz2
-	+mKcUM56ohwS+FQSEWxaUsXUlIbtlIGE25X7D4iXS7jVvtU3oKvueYuUFxOOrCfc7ucx5UR4h+Q
-	wSJGHWNciRC8Rzd9DSvoSayHTutv+mHj2vXBTLTdfGQX/v9x4XtnKjglBdBuztRKaEU829+NGeH
-	gou2UvglXOYR0PIRcqzWbj4q6u2Qa19y0ojPFXQLvYRjNz9N1fobZ2jAWalrdF7TZ0vn9vQ==
-X-Received: by 2002:a05:6870:218c:b0:4a9:5bde:8484 with SMTP id 586e51a60fabf-4e3d7db6fcdmr6520943fac.51.1796564905975;
-        Sun, 06 Dec 2026 05:48:25 -0800 (PST)
-Received: from mail.minyard.net ([2001:470:b8f6:1b:e12b:df64:db65:69b3])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3bfdb1747sm5608972fac.7.2026.12.06.05.48.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 05:48:25 -0800 (PST)
-Date: Sun, 6 Dec 2026 07:48:19 -0600
-From: Corey Minyard <corey@minyard.net>
-To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
-	Quan Nguyen <quan@os.amperecomputing.com>
-Cc: openipmi-developer@lists.sourceforge.net, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ipmi: ssif_bmc: keep received bytes inside the part
- buffer
-Message-ID: <axVno3OTh-TR-zOn@mail.minyard.net>
-Reply-To: corey@minyard.net
-References: <20261203050134.3568574-1-ericyunlinchiang@gmail.com>
+        bh=cQUGuPz5uzh+NJJRLejQj2schX1q7Ur6wQitgN0GSPo=;
+        b=um97GLWCP0fTI+jvK0w9je0WbmKHbCwCWaGQYtPTXJyL1H4UxRFLdOlKlp77w1CIRY
+         5QxABJ8oq9GR4kGDymB5D+Oh/huwfFjqsHTe6dFFQGGd7uHsFReYdOdDnrwJslbW7c8c
+         LVAO30l7eh2A+l+bCL2tejQNQ4zckzxCqzk3fOAybk8zYCdW6rCXUZQhNk0mA/oAog+R
+         Sq8h41aAlzJjisV3UJ65AduaOVHHZFSDirkrfHQYp+wQF9OOSLyDxwjd6rTBWJYjl3wh
+         oV9B0vVGVCW8qYnE18kK69/jMBJylza1FzRRixD/Rv42NS3b1qTBd3CyzQfpxqqF1T4O
+         RI/w==
+X-Forwarded-Encrypted: i=1; AL+hErEBr2jHYa8RTURdjCzq9wwLlbkMgqcB23q4dyN8IhOtke0HhsHDbEQWE+OvMciobIkWWoV1K0RXOCa/Tdg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFITgTEOd7daVyO1O9+TaYf3VwotQH7oJ5n3UcejyZgS5vrLRd7
+	NYd6uR19ekLsiXIgO6iXDYHvIukK7gr1t7hs/u1NS/POTNmX4UWLn4tvymn76ESSXc7Sev9sOSs
+	LrR0BMnglJY2s6AwyV8koTZSsPIftJM0=
+X-Gm-Gg: AZFdTZetknc7uRG+xZo2hY2lsFeKwiUz6tPCNknHjSijoPEGqqSLI5ys5Z4IYevYAKE
+	NSFmMxVpv6aQTXUHrPGu3KBnVM7OJkI8JTx7+cpG3mhxr1cD9Cs4/M5Bc3LeagVPnTsCAmR9FqR
+	5TNlaNv4uKPK11jeSzqu/jnQN2nL2sLai1PCpKvS38eU5Kz2I57d1kCsWNHZnU3FhNULCCoF1F2
+	fm4ABIAyyB07wVLJwKESUzjCVpwYfn31XgX8RjduxHBGNanZA1HdqJ1rX+PZMEqtRdKIAa/fG0a
+	UbxTxsEQmF5vWTwuacjX/C6vSf+tQh23NsD7dn4l+SxbCnyPTXjosGTqjigEc++m2iv0UHM7mvS
+	JHrsGUYBa6vs+OtPa/Q+F8mSByRxvLzfmofvwwjv1SGFZjPqhmrcWkv62pgzZ6VcxJuDmAQ==
+X-Received: by 2002:a05:6402:909:b0:6ba:8541:e530 with SMTP id
+ 4fb4d7f45d1cf-6bcc213d29cmr4018351a12.45.1796564962476; Sun, 06 Dec 2026
+ 05:49:22 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,103 +104,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203050134.3568574-1-ericyunlinchiang@gmail.com>
+References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-4-koray.fra@gmail.com>
+ <CAOQ4uxiuzwfhXMNFFvKL6ad43VU3pD7goY-SvntruazWEB9D3g@mail.gmail.com> <DND71XDB6WWM.2PTVHQZ6269O0@gmail.com>
+In-Reply-To: <DND71XDB6WWM.2PTVHQZ6269O0@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sun, 6 Dec 2026 14:49:11 +0100
+X-Gm-Features: Aa3M54qMlH8pqH6-oHOCiKCbgX1uavBt0p1aeDPUmP8tja-Onm1r8TVzZiFHLJo
+Message-ID: <CAOQ4uxhjiQxtWAbUUs5M+rJRiucczPaZAn-8j5V8AhhCbw97ag@mail.gmail.com>
+Subject: Re: [PATCH v5 03/12] fs: move fileattr sizes out of uapi and factor
+ out set_preserve()
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 01:01:34PM +0800, Eric Yun Lin Chiang wrote:
-> The handle_write_received() stores every byte after the length byte
-> into part_buf.payload[] for as long as msg_idx is at most
-> MAX_TRANSACTION (36). msg_idx is 1 on the length byte, so up to 35
-> bytes go into the 32-byte payload: the 33rd lands in the pec field,
-> the 34th in part_buf.index itself, and the next one at payload[index],
-> where index is now the value the SMBus master just sent. A master that
-> writes a few bytes more than the protocol allows can therefore place a
-> byte up to 255 bytes past the payload, in the response and request
-> buffers that follow part_buf in struct ssif_bmc_ctx.
-> 
-> A valid 32-byte part with a PEC relies on the same layout: the PEC is
-> stored in payload[32], which is the pec field, and
-> validate_request_part() reads it back from there.
-> 
-> Give the PEC its own slot in payload[]. Stop storing once the buffer
-> is full but keep counting, so a part longer than its length byte still
-> fails validation. Reject a length larger than
-> MAX_PAYLOAD_PER_TRANSACTION before the payload is used, since the
-> count alone no longer catches it.
+On Sun, Dec 6, 2026 at 12:39=E2=80=AFAM koraynilay <koray.fra@gmail.com> wr=
+ote:
+>
+> On Sat Dec 5, 2026 at 11:15 PM CET, Amir Goldstein wrote:
+> > On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com>=
+ wrote:
+> >>
+> >> Move FILE_ATTR_SIZE_* constants from the user-facing
+> >> include/uapi/linux/fs.h to the internal include/linux/fileattr.h.
+> >>
+> >> Move old flags preservation from vfs_fileattr_set() to a dedicated
+> >> helper in preparation for the addition of masks to the fileattr API.
+> >
+> > This is a combination of two very random unrelated things so no.
+> Fair.
+> > Please move the move of flags to the definition of VER1 unless
+> > you have a good reason otherwise.
+> Yeah, I did it like this because the robot suggested it and I thought it
+> was a fine since it's a preparatory patch.
+> (Moved the SIZE changes to the uapi patch now)
+>
+> >
+> >>
+> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> >> ---
+> >>  fs/file_attr.c           | 26 +++++++++++++++++---------
+> >>  include/linux/fileattr.h |  4 ++++
+> >>  include/uapi/linux/fs.h  |  3 ---
+> >>  3 files changed, 21 insertions(+), 12 deletions(-)
+> >>
+> >> diff --git a/fs/file_attr.c b/fs/file_attr.c
+> >> index cc1621d3b710..77e2f1bc22ad 100644
+> >> --- a/fs/file_attr.c
+> >> +++ b/fs/file_attr.c
+> >> @@ -175,6 +175,22 @@ static int copy_fsxattr_from_user(struct file_kat=
+tr *fa,
+> >>         return 0;
+> >>  }
+> >>
+> >> +static void fileattr_set_preserve(struct file_kattr *fa,
+> >> +                                 const struct file_kattr *old_ma)
+> >> +{
+> >> +       if (fa->flags_valid) {
+> >> +               /* FS_IOC_SETFLAGS */
+> >> +               fa->fsx_xflags |=3D old_ma->fsx_xflags & ~FSX_COMMON;
+> >> +               fa->fsx_extsize =3D old_ma->fsx_extsize;
+> >> +               fa->fsx_nextents =3D old_ma->fsx_nextents;
+> >> +               fa->fsx_projid =3D old_ma->fsx_projid;
+> >> +               fa->fsx_cowextsize =3D old_ma->fsx_cowextsize;
+> >> +       } else {
+> >> +               /* FS_IOC_FSSETXATTR or file_setattr */
+> >> +               fa->flags |=3D old_ma->flags & ~FS_COMMON_FL;
+> >> +       }
+> >> +}
+> >> +
+> >
+> >
+> > Excellent way to make the code more readable and break into
+> Nice.
+> > understandable pieces but this non trivial helpers needs a comment to
+> > explain what it does, similar to the not trivial comment that you added
+> > above FSX_COMMON.
+> Ah yeah, makes sense.
 
-This looks correct to me.  Adding Quan for comment, but I have
-queued this for next release.
+And for just the factor out of preserve (with matching subject), feel
+free to add
 
--corey
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
 
-> 
-> Fixes: dd2bc5cc9e25 ("ipmi: ssif_bmc: Add SSIF BMC driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-> ---
-> Notes (not for the changelog):
-> 
-> - Testing: KUnit on UML with KASAN (CONFIG_SSIF_IPMI_BMC_KUNIT_TEST),
->   with three new cases that are kept out of this patch and are
->   available to the maintainers on request:
->   - a 32-byte part followed by four more bytes: before, the bytes after
->     part_buf change and part_buf.index ends at 49; after, unchanged;
->   - a length byte of 34 followed by 34 bytes: before, rejected only
->     because the index had been overwritten; with the storage change
->     alone it is accepted and copied out of a 33-byte buffer; with the
->     length check, rejected;
->   - a full 32-byte part with a valid PEC: accepted before and after.
->   The nine existing cases pass. KASAN reports nothing before or after,
->   since every write stays inside struct ssif_bmc_ctx.
->   Built for ARM (aspeed_g5_defconfig plus SSIF_IPMI_BMC) with W=1, no
->   new warnings. Not run on hardware.
-> - Tool use: found, and this change and its test drafted, with the help
->   of an AI coding assistant (Claude).
-> 
->  drivers/char/ipmi/ssif_bmc.c | 15 +++++++++++++--
->  1 file changed, 13 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/char/ipmi/ssif_bmc.c b/drivers/char/ipmi/ssif_bmc.c
-> index 545c9cb78..b21a09b5e 100644
-> --- a/drivers/char/ipmi/ssif_bmc.c
-> +++ b/drivers/char/ipmi/ssif_bmc.c
-> @@ -53,7 +53,8 @@ struct ssif_part_buffer {
->  	u8 address;
->  	u8 smbus_cmd;
->  	u8 length;
-> -	u8 payload[MAX_PAYLOAD_PER_TRANSACTION];
-> +	/* room for the PEC byte that follows a full part */
-> +	u8 payload[MAX_PAYLOAD_PER_TRANSACTION + 1];
->  	u8 pec;
->  	u8 index;
->  };
-> @@ -500,7 +501,12 @@ static void handle_write_received(struct ssif_bmc_ctx *ssif_bmc, u8 *val)
->  		ssif_bmc->part_buf.length = *val;
->  		ssif_bmc->part_buf.index = 0;
->  	} else {
-> -		ssif_bmc->part_buf.payload[ssif_bmc->part_buf.index++] = *val;
-> +		struct ssif_part_buffer *part = &ssif_bmc->part_buf;
-> +
-> +		/* Keep counting past the buffer so validation sees the length mismatch. */
-> +		if (part->index < sizeof(part->payload))
-> +			part->payload[part->index] = *val;
-> +		part->index++;
->  	}
->  
->  	ssif_bmc->msg_idx++;
-> @@ -513,6 +519,11 @@ static bool validate_request_part(struct ssif_bmc_ctx *ssif_bmc)
->  	u8 cpec;
->  	u8 addr;
->  
-> +	if (part->length > MAX_PAYLOAD_PER_TRANSACTION) {
-> +		ret = false;
-> +		goto exit;
-> +	}
-> +
->  	if (part->index == part->length) {
->  		/* PEC is not included */
->  		ssif_bmc->pec_support = false;
-> -- 
-> 2.53.0
-> 
+Thanks,
+Amir.
