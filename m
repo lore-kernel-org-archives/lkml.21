@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583674;
-	b=PtS1N/QrlgKaRAODnLovpDpOe0WMaPnmWHI6XSL1zQ8RB1iwJBSH6ALzkY+kvMfC29Oq
-	 B9uYp0bPbvKaGEJoFFikDlm/14bXK+3hfUwedDgbvg2JY4nLGlVwXtENJbNXJOTMEYvlx
-	 MXd02pZRDStBxf80pLoxSJpxpxOHO74Gl5y+ugF2BMEWIVygjGqzcWLbhWj4J/VebUQ3V
-	 WDxVluySMSBBPhKIm+G0jE3MgliskNmtB8wVRdqD6r0oyzuL2wUBo7QxfEr0e0CEin8sd
-	 KlERIDVxrwlMrhszWQiKu1MqIdgW70MMk453GnavctF0HqIm8e9dzEJUdMLAV8C5AUw==
+	t=1796583678;
+	b=sgQ6V0EGPDp0iXIoTjWMTxeB7Zs3Li8J2NIhn8sawZ52eeqD4s6HS5/1I7bdCe/UeLpZ
+	 onRalulrSnkaYNGtLOkhb59Cpqc5ltTe8SBQ9ZIwqumYcqJAsbtgsO4Ab2BrrB+QOh1fN
+	 R4DtQuZyHxSfr6FCICHC7TRxKoB18Ciya6RasTN+YuxCK9xK4jQBQCabkZHpHJqf3GToV
+	 jclmE3KhVBpaZAIspqm0gOzB6psqX120JDs3JjmY/rP6oMybez3QoU1uTIbJOdcbyLfN4
+	 Qf/S+ECIJkcJr0wEXP6j15icMRO9LEf6NcIJfY7MzU+Cn0RZShY0pwGljPnx2BXYNiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583678;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=KU4HLP1l67eM+iIIitJav8tobjDtBIrNDlxh6LIAQG8=;
-	b=tMzgoEiSNrW10WfOF4xQ2Q//rQLZm1vvf3i4+vQXKgN2sBx4RV3b1Ci71mNhxx+gyc/+
-	 iRFGeOUqRcu7N0Y03na5jnJvzfFULiLoxlU1/jVwh6JrhGjzq/E3wUonZmENP8t5Utsug
-	 2BgkpFUdbD2iErrV+4ueOU0dk7lUNU9Z8MQN/tXGstwjekOtQVI7eKTDs8EEzNNydUKCE
-	 w7o9P49bPkamQuwrrH0qR5AuxexaeJ9E/PF6zbya/SZ25YHlMJ7fEzEqoX8Sq9ESZ24jw
-	 RxzZu36JMjTKaHDRlQ7wJg+UfvdOAvTGY0zwCU3yUnVkHS0WOEgiMaP4+Hq/JmRELqw==
+	bh=mWHGE0u7RRVJn/0doh2IG8jpSR5TMb8y9Qzd9//pv7M=;
+	b=cmxPXIxPRBxdRphqirG77Sl7wX6WYdBJlOJyKCjtuLVrFbUCsgOb2xc4ebmu0Z0imlpX
+	 3VeDvQBjVxWQsyrFwCJlMOfQvvbRDPZWYJu9R4oTTY5jixJ9pj+mSIgh4rbpNLNEprvmH
+	 +7ZCIUjAXUq21BnnpWCT0yoVkNL0IwW5IEO3knybSdo/GzB+9WJhUg0o8RrBVp9xLcMYM
+	 /OHPktUVhSTdgeSuWc6J4XO3L/h2a7Pwmma2NXjaBETeLRGolFcqKDqQgaRUipUSN4meh
+	 gpCMka4QzSzL0/XYDm7iR2O/z84W0m7nDkjkfLY0X9g4W7WEfZ1NvHuB97mHsKppDYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n7c4AwU7;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CtNo5BFR;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E0F606A330
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:01:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35E0F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA24606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:01:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA24606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n7c4AwU7
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-375bac6bd21so3490282eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:01:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CtNo5BFR
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5f81059so2387677c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:01:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796583673; x=1797188473; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796583677; x=1797188477; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KU4HLP1l67eM+iIIitJav8tobjDtBIrNDlxh6LIAQG8=;
-        b=n7c4AwU7Yhb+kgSh/BHEQ9Qdvak4MV4KKgbeQTx3w5GRFp2ubpqo26AbWKuB2YCDLF
-         Vzj48BbFxli3plYlq7wNiknTMoydmdcsDpyjBfEIQI73/MnS3/NMLGwB3pTSk/ZbFInL
-         7EU66q+cA8WhDFAYXJsEAk7eerN6m8LDUWpR5LnP2zNVUpolKVakdD4QEzogeGah6U++
-         h2xrHhmzW35cjlksIjmO1r+6xGztXFZWGcJG8y4XWGbGb7TfgGDo2dzc+6m4CPvqaLYA
-         XdJ98h3UoeAu5Yz8A3q+FhR2FU2Y1uhIrH3atGvs/8CQ5WcwPbXjuzIBwTlicRYn4LFT
-         b67g==
+        bh=mWHGE0u7RRVJn/0doh2IG8jpSR5TMb8y9Qzd9//pv7M=;
+        b=CtNo5BFRenNN0IJx+1PQJ1en7IInXDi9anmC00EkTZ0UAWv1Ht7fuulxD6uDl+jP0k
+         VcAicgtnsQh5BuZQhZmWGdRSbyvDMOBFsqwuXzVlP+M9Wj0TlW7vURl70Vr1/jeem5kz
+         GO4N1S7O1hCzgnxKgOKr1cgOVwrQZLnT94uMHAjjxKpM8P3tC4PKf4tRa9oMKfj099GA
+         l5dAH7ALkeekEH65rp0n1E1O+XVbsIFCBUyfRmIiWNdh2e4wl+5+Tm1t8vaNfGdknKN5
+         s1sQYN7se2kuV2AvnBnyT6LPuWdqbpWjnWMjkaeatbTZMQnENFqcCtUZ8UTWy0WezKhP
+         xrtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796583673; x=1797188473;
+        d=1e100.net; s=20260707; t=1796583677; x=1797188477;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KU4HLP1l67eM+iIIitJav8tobjDtBIrNDlxh6LIAQG8=;
-        b=CHzqNX/bZEvpLJKizelpRxX+WGMyfOazeHqF0NtB0luOjmkEaXM1wyOhrYyOxNBev0
-         rFGhBexuLxPdSyPlzFCWdBcsMnqrRmKTZXeK6dYqR+N7IXyrCM7OueD/oWZUAIaKNrtm
-         WX7FsKsPjpYjlXj4VnmSACiIOy5WkvMSqizwAYpkWLKXVipEUTP2KpI6H10gesL5P/Be
-         vQu2d+pmSmX2BdWs1wOFYcXUf0HssiuknkAKNovcZdw+JCy4/9Xj8Md9PBslvIjli1AU
-         63swd+b9iTQREMLTPYdWCnlcJGZkDR0mYxsEqs+FWTjkd212kfiG6cKy3N//ItIeS5kz
-         lkMQ==
-X-Forwarded-Encrypted: i=1; AL+hErECmmQMU0Z6OL6GEud1n5eNSt5m8FMpNKKnRw8j5OMzdIj95OV3PRgHcCnbbrCbKSwmpzGQzOmnJxfV81w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFijz22FqodjysTaPRg8BeIShvZ1evPrpvS1N8Jttn+q33PQhUn
-	RBgyNBW3v/ncYtU3CuLkRgrywOQXqcOmRu2epXAtjuqoEj646OCGJoAJ5fqGnw00m/8W4grSxA0
-	WNXNIlyzPwA==
-X-Received: from dyin9.prod.google.com ([2002:a05:7300:2449:b0:36a:ead:4dcc])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:cf94:b0:386:d466:51f1
- with SMTP id 5a478bee46e88-38742cf7ce6mr10927449eec.4.1796583673010; Sun, 06
- Dec 2026 11:01:13 -0800 (PST)
-Date: Sun,  6 Dec 2026 11:00:45 -0800
+        bh=mWHGE0u7RRVJn/0doh2IG8jpSR5TMb8y9Qzd9//pv7M=;
+        b=yQAfA3JMoYa3xwQWSIQiVMF0oVf04MTD8ssVGKpBuspZAJ5NgTaW5d+CF+3sc31SuI
+         mLvyyDSPmuiwwAWfUNsD7omKPrTLvFV5XUgaeaxhnMxAEp4/75jP79nLYIAJtuJjSeWR
+         Zq7u5ICks5P6KAp6Zrl0shb/S09dErZG2m4lNBcBkmXVy5mFq469TymvqUzDoQNVLBu7
+         FkEK704Fv++h5NbXrIWRVibuymZ1nqnd9iMF4acVaJ8ztxOPi0WFaE/YpoBfr5xOcJqB
+         HLcTNpyQf1/2gg5BQ0Y6NhZjBa7MjLRCvuLLslwpy8kHYrs0VeowBfgcfl21Aw6BsgZY
+         E3fQ==
+X-Forwarded-Encrypted: i=1; AL+hErG31ZzkdiDLvS9Dn7cRn8vDslsQ0xTdR/rJdskXcN2LMQSZIkA0ZpWiltkVkAyVxdXrM5xgC88cfQ4Y1fc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z92Zl6RjCvLvguJdSWXlYX+TPOvSVycL0n96YIsZoBLgkg0NTBP
+	qRHJv81wwe8cUubFYlfiByImy7LUEzQ2Vo/tflJFIzyhPiy/ospIfdKIxEA71YUWByj2ZxOFf2K
+	YcZQLYzSbxg==
+X-Received: from dlgj19-n2.prod.google.com ([2002:a05:7023:e53:20b0:1b5:1d0c:b35a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:c9ca:20b0:1b2:557a:aa12
+ with SMTP id a92af1059eb24-1b5d7114ec7mr7694874c88.15.1796583676769; Sun, 06
+ Dec 2026 11:01:16 -0800 (PST)
+Date: Sun,  6 Dec 2026 11:00:46 -0800
 In-Reply-To: <20261206190053.3584-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261206190053.3584-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206190053.3584-5-irogers@google.com>
-Subject: [PATCH v12 04/12] perf dso: Synchronize dso_cache access and make
- dso->loaded atomic
+Message-ID: <20261206190053.3584-6-irogers@google.com>
+Subject: [PATCH v12 05/12] perf symbol: Add symbols__shrink() and symbols__try_delete_unannotated()
 From: Ian Rogers <irogers@google.com>
 To: Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
 	Alireza Haghdoost <haghdoost@uber.com>, Ian Rogers <irogers@google.com>
@@ -94,193 +93,107 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Prepare struct dso for concurrent cache and symbol shrinking:
-- Split __dso_cache__free() out of dso_cache__free() with
-  __must_hold(dso__lock(dso)) so rb_first() is read under dso__lock(dso),
-  and hold dso__lock(dso) across __dso_cache__find() and
-  dso_cache__memcpy() in dso_cache_io(), re-looking up after
-  dso_cache__populate() reacquires the lock.
-- Make dso->loaded an _Atomic bool accessed with acquire/release ordering,
-  and avoid redundant dso__set_loaded() writes when dso__load() finds the
-  DSO already loaded under dso__lock(dso).
+Add symbol-container memory shrinking helpers to struct symbols:
+- symbols__shrink(): Reclaims the secondary name-sorted index
+  (symbols_by_name, rebuilt on demand by dso__sort_by_name()) and trims
+  unused over-allocated tail capacity in symbols->symbols while keeping
+  all live struct symbol entries intact.
+- symbols__try_delete_unannotated(): Deletes all symbols under
+  symbols->lock when none have entries in the annotations hashmap, running
+  an optional pre_delete callback before freeing the symbols.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/dso.c    | 48 +++++++++++++++++++++++++---------------
- tools/perf/util/dso.h    |  5 +++--
- tools/perf/util/symbol.c |  5 ++++-
- 3 files changed, 37 insertions(+), 21 deletions(-)
+ tools/perf/util/symbol.c | 61 ++++++++++++++++++++++++++++++++++++++++
+ tools/perf/util/symbol.h |  3 ++
+ 2 files changed, 64 insertions(+)
 
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 5a549c7feca6..1bbb0a943336 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -3,6 +3,7 @@
- 
- #include <assert.h>
- #include <errno.h>
-+#include <stdatomic.h>
- #include <stdlib.h>
- 
- #include <asm/bug.h>
-@@ -1094,12 +1095,12 @@ static int bpf_size(struct dso *dso)
- #endif // HAVE_LIBBPF_SUPPORT
- 
- static void
--dso_cache__free(struct dso *dso)
-+__dso_cache__free(struct dso *dso)
-+	__must_hold(dso__lock(dso))
- {
- 	struct rb_root *root = &dso__data(dso)->cache;
- 	struct rb_node *next = rb_first(root);
- 
--	mutex_lock(dso__lock(dso));
- 	while (next) {
- 		struct dso_cache *cache;
- 
-@@ -1108,10 +1109,18 @@ dso_cache__free(struct dso *dso)
- 		rb_erase(&cache->rb_node, root);
- 		free(cache);
- 	}
-+}
-+
-+static void
-+dso_cache__free(struct dso *dso)
-+{
-+	mutex_lock(dso__lock(dso));
-+	__dso_cache__free(dso);
- 	mutex_unlock(dso__lock(dso));
- }
- 
- static struct dso_cache *__dso_cache__find(struct dso *dso, u64 offset)
-+	__must_hold(dso__lock(dso))
- {
- 	const struct rb_root *root = &dso__data(dso)->cache;
- 	struct rb_node * const *p = &root->rb_node;
-@@ -1262,27 +1271,30 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
- 	return cache;
- }
- 
--static struct dso_cache *dso_cache__find(struct dso *dso,
--					 struct machine *machine,
--					 u64 offset,
--					 ssize_t *ret)
--{
--	struct dso_cache *cache = __dso_cache__find(dso, offset);
--
--	return cache ? cache : dso_cache__populate(dso, machine, offset, ret);
--}
--
- static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
- 			    u64 offset, u8 *data, ssize_t size, bool out)
- {
- 	struct dso_cache *cache;
- 	ssize_t ret = 0;
- 
--	cache = dso_cache__find(dso, machine, offset, &ret);
--	if (!cache)
--		return ret;
-+	mutex_lock(dso__lock(dso));
-+	cache = __dso_cache__find(dso, offset);
-+	while (!cache) {
-+		mutex_unlock(dso__lock(dso));
-+		cache = dso_cache__populate(dso, machine, offset, &ret);
-+		if (!cache)
-+			return ret;
-+		mutex_lock(dso__lock(dso));
-+		/*
-+		 * Re-lookup under dso__lock(dso) in case dso__shrink() freed
-+		 * the cache while the lock was dropped.
-+		 */
-+		cache = __dso_cache__find(dso, offset);
-+	}
- 
--	return dso_cache__memcpy(cache, offset, data, size, out);
-+	ret = dso_cache__memcpy(cache, offset, data, size, out);
-+	mutex_unlock(dso__lock(dso));
-+	return ret;
- }
- 
- /*
-@@ -1841,7 +1853,7 @@ int dso__name_len(const struct dso *dso)
- 
- bool dso__loaded(const struct dso *dso)
- {
--	return RC_CHK_ACCESS(dso)->loaded;
-+	return atomic_load_explicit(&RC_CHK_ACCESS(dso)->loaded, memory_order_acquire);
- }
- 
- bool dso__sorted_by_name(const struct dso *dso)
-@@ -1879,7 +1891,7 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
- 		dso->binary_type = DSO_BINARY_TYPE__NOT_FOUND;
- 		dso->dbginfo_type = DSO_BINARY_TYPE__NOT_FOUND;
- 		dso->is_64_bit = (sizeof(void *) == 8);
--		dso->loaded = 0;
-+		atomic_init(&dso->loaded, false);
- 		dso->rel = 0;
- 		dso->has_srcline = 1;
- 		dso->a2l_fails = 1;
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 75483598e093..a4eb00750e68 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -6,6 +6,7 @@
- #include <linux/types.h>
- #include <linux/rbtree.h>
- #include <sys/types.h>
-+#include <stdatomic.h>
- #include <stdbool.h>
- #include <stdio.h>
- #include <linux/bitops.h>
-@@ -386,7 +387,7 @@ DECLARE_RC_STRUCT(dso) {
- 	u8		 is_64_bit:1;
- 	u8		 bintype_searched:1;
- 	u8		 debuginfo_searched:1;
--	bool		 loaded;
-+	_Atomic bool	 loaded;
- 	/* Under the DSO lock. */
- 	enum dso_lazy_names lazy_names;
- 	u8		 rel;
-@@ -644,7 +645,7 @@ static inline enum dso_load_errno *dso__load_errno(struct dso *dso)
- 
- static inline void dso__set_loaded(struct dso *dso)
- {
--	RC_CHK_ACCESS(dso)->loaded = true;
-+	atomic_store_explicit(&RC_CHK_ACCESS(dso)->loaded, true, memory_order_release);
- }
- 
- static inline enum dso_lazy_names dso__lazy_names(const struct dso *dso)
 diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index c5f4b6ef0af0..c3cdcbfa5582 100644
+index c3cdcbfa5582..57f975ec2c65 100644
 --- a/tools/perf/util/symbol.c
 +++ b/tools/perf/util/symbol.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <dirent.h>
- #include <errno.h>
-+#include <stdatomic.h>
- #include <stdlib.h>
- #include <stdio.h>
- #include <string.h>
-@@ -2474,8 +2475,9 @@ int dso__load(struct dso *dso, struct map *map)
- 	/* check again under the dso->lock */
- 	if (dso__loaded(dso)) {
- 		ret = 1;
--		goto out;
-+		goto out_unlock;
- 	}
-+	atomic_store_explicit(&RC_CHK_ACCESS(dso)->loaded, false, memory_order_release);
+@@ -275,6 +275,67 @@ void symbols__exit(struct symbols *symbols)
+ 	exit_rwsem(&symbols->lock);
+ }
  
- 	kmod = dso__is_kmod(dso);
++bool symbols__try_delete_unannotated(struct symbols *symbols,
++				     void (*pre_delete)(void *ctx), void *ctx)
++{
++	down_write(&symbols->lock);
++	for (unsigned int i = 0; i < symbols->cnt; i++) {
++		if (symbol__annotated(symbols->symbols[i])) {
++			up_write(&symbols->lock);
++			return false;
++		}
++	}
++
++	if (pre_delete)
++		pre_delete(ctx);
++
++	symbols__delete_locked(symbols);
++	up_write(&symbols->lock);
++	return true;
++}
++
++/*
++ * Reclaim auxiliary memory from @symbols without freeing live symbol
++ * entries (whose lifetimes are owned by the containing struct dso):
++ * - Free the secondary name-sorted index (@symbols_by_name), which is
++ *   rebuilt on demand by dso__sort_by_name().
++ * - Trim unused over-allocated tail capacity in @symbols->symbols.
++ *
++ * Returns the number of buffers reclaimed/shrunk.
++ */
++size_t symbols__shrink(struct symbols *symbols)
++{
++	size_t freed = 0;
++
++	down_write(&symbols->lock);
++
++	if (symbols->symbols_by_name) {
++		zfree(&symbols->symbols_by_name);
++		freed++;
++	}
++
++	if (symbols->cnt == 0) {
++		if (symbols->allocated > 0) {
++			zfree(&symbols->symbols);
++			symbols->sorted_cnt = 0;
++			symbols->sorted_tail_cnt = 0;
++			symbols->allocated = 0;
++			freed++;
++		}
++	} else if (symbols->cnt < symbols->allocated) {
++		struct symbol **shrunk = realloc(symbols->symbols,
++						 symbols->cnt * sizeof(struct symbol *));
++		if (shrunk) {
++			symbols->symbols = shrunk;
++			symbols->allocated = symbols->cnt;
++			freed++;
++		}
++	}
++
++	up_write(&symbols->lock);
++	return freed;
++}
++
+ /*
+  * Order symbols by start address only, preserving insertion order among
+  * symbols sharing the same start address (matching the previous rbtree
+diff --git a/tools/perf/util/symbol.h b/tools/perf/util/symbol.h
+index 0e27fa434990..0201da24480e 100644
+--- a/tools/perf/util/symbol.h
++++ b/tools/perf/util/symbol.h
+@@ -166,6 +166,9 @@ void symbol__delete(struct symbol *sym);
+ void symbols__init(struct symbols *symbols);
+ void symbols__exit(struct symbols *symbols);
+ void symbols__delete(struct symbols *symbols);
++bool symbols__try_delete_unannotated(struct symbols *symbols,
++				     void (*pre_delete)(void *ctx), void *ctx);
++size_t symbols__shrink(struct symbols *symbols);
+ void symbols__sort_read_lock(struct symbols *symbols) __acquires_shared(&symbols->lock);
  
-@@ -2655,6 +2657,7 @@ int dso__load(struct dso *dso, struct map *map)
- 		ret = 0;
- out:
- 	dso__set_loaded(dso);
-+out_unlock:
- 	mutex_unlock(dso__lock(dso));
- 
- 	return ret;
+ /* Pairs with the release in symbol__set_loaded_name(). */
 -- 
 2.56.1.915.g69d5ec7298-goog
 
