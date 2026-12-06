@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585741;
-	b=DqTy/+iVyjIBi5DnYfD91gL0z8k9qhDLEiMxWY6ERj5oZ2WjQdS8t4FWJfBgSer/DDCi
-	 UG5ZNhyr3ez4hfKoH7Pun8RGjNMIcya9uVRjy1aFNLndD6MvU5qGKs4y10i2mi1gxORQz
-	 G7oqbnBzBYP2RvGx80qoBdkTyLH/uJ4wKnM9mfiZW4RuW4wSAYutlSfU6mkpdpvnd+66W
-	 Vx08OpcfIf6JNlQuZz+Fbquc5tqfJFdmXnij7r2BMHJJuNCEninEY2dkuB0oxdqqz3do2
-	 87Z+ejPmYJBBZmmd8a8hiVX5f6ftrlRsGAoHOaz/Q59znwVbrbWj3Zxl3F1uxYzImXg==
+	t=1796585771;
+	b=ronCcWtUTD4WX3xpCpWRwmiL7mLLW+zF72nfcN5nfmXWs3nQK+V7ICSxgPn02GyGNYfx
+	 HdzAXTokUpXwKm8A0jAA97SYJAP6uH89F870sNsVGZISqgwq+SXE7gr4zC5KeMP2SQmqv
+	 DWFmMcsT0flKQD6E5XI7XZ7dDDzfeUXNGs/CbMFB6/M22Ug6SqebYMcdiBCPu0bvIL4Ql
+	 NnrVcgVvnFDxza8QjylL3+B7PAYK5C+A9jnBWbtn6+bgDV0cfAPcW7ouv6aqAgdCADVOm
+	 T2pOMWtzpIZ/rAkfuOJ7e54uMZbHzTq3S9naI3pE/9varCg7Byx4rSyah4MTDGHdB9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585771;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=830a62MbN2fmsR/LyuqPjtnnTMPY5IhHeb7RbYPZoWU=;
-	b=yKYRLNGhLml4eZ3KuRh4Ivp+gfqvjNX+pTir/ZMsihXawGWRrbPeHg3EXAmNirsFy3pl
-	 BGHoGPACJXikIAWtD8C3zqxVo5NQ1FW0ZOW7OTofCU3Nc2ip+7vLs4uADt1tJdlkWJADF
-	 PvUhHhlrcumXHwAGFWbBWBkuHfqByRmLyy+cC/ObhVacWGvyMOCA4UPLDCXYGue6EOsa8
-	 LZabGeCfOdU/B1oVSfwp37iIi4qjfNGBgjbyNH+LhKcOaouD1vMA1PSyt2tR8zINTdlhv
-	 MAcUH5MnG1acHs6HNgfkaxlS+ugXxeiHzHUOxubMf2Gx4miHi3ooTB1Sy4RuUE8FvRg==
+	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0Z8NVbrkXZHasz2Fj0EMXWOjsqlkH6Z4cnN7unk045M=;
+	b=Tjoa3EzqBXLUczL2ozSkCaJmvTvQUCZD80FvO1sm0DN/70uNTQShg8hhWJ0T5IwLjA8x
+	 3LQ/BAfiU+/1Lqn5SGICgdPV0D0ieBx+9KqMaeGVyMUM/yl8n+tDcmOmC09xGH+AGlETI
+	 IqwhtfDNDFTmHFfl/M1KKalzaKUi9Ed6lrEGoZWq68AxEIYAT5XKoNDXMpPzZmeRrxzIi
+	 WlYnzuU4QWdb8oND0CAdJfE1aHJ/jEuEYqKWG+fBjPqASU1juaX28s8ggUbaElcm9pw/W
+	 yhbKKvyy4Nh1rDJRgPeSE/Jb0RxQntsigj2wq8gL8gw0a19aNArXDh4NeFOaZHnI6CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCT0ecJs;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WNC+59Ke;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC3E606A683
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:35:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECC3E606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF988606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:36:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF988606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCT0ecJs
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo1805103f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:35:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WNC+59Ke
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso2470621f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:36:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796585739; x=1797190539; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=830a62MbN2fmsR/LyuqPjtnnTMPY5IhHeb7RbYPZoWU=;
-        b=nCT0ecJsG9E+S622x7w/YMtDufz41mek3B+rS1FFMo3HpWjScsb2YJRcBAGbPertSn
-         aKK6EhGjo9ongHxoQFhyWvZu917XK8qEkD2qtk5l/t8Qjnu1Tmc2SMyh4FKwRZJC0nC+
-         GrK2CDuF7g4JnAIbYdrF3CMSSKX7XRklUwcxZtY7gSROmkUkOAPJjzunt2qgN5JWB4oZ
-         65YxPFL/Z0JEavDzPaUDVW7nI19Wa8huNfQ+eXNyLpL1fAaujTBQX9gKaThSBinvEnWO
-         oBRhESq5NMB2ptCyKQ2RAUNbUHp/1t1PyKKqO4+A+wOrs0r8oT00lQNsFU5DRXDhkdTL
-         a8Hg==
+        d=gmail.com; s=20260707; t=1796585769; x=1797190569; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0Z8NVbrkXZHasz2Fj0EMXWOjsqlkH6Z4cnN7unk045M=;
+        b=WNC+59Kepcg8eZQ8B1ObM+LS0R7YxxiqExK3Vzp/ztNsXxuypnVJofs4s8FHd9JQcn
+         YtbmVVO2M31LDw8/nUe3WoMLB2u0BTqib+Z/xqum76S63N2m0SJghJ5MtZAtW3BcTIig
+         NWF/pVXfWihTZNKLQjfhhatyGCzkN6JCC3ltp/9FVyL1MoM0VwDjEt4oPxgpw1KgUGuO
+         D6Pfd7jpTaBZ+iG+6NOT3cVYeISvQ/t9ZN522AqIEWmxBQg6P6qYthBWQKKkzIooeVAH
+         UIzTO+wapkBJSgE8UoVqX5FrzJrIH2lNP929mj8HwCcY5HvOYzzKRZUIM/QNXufqsstU
+         9HxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796585739; x=1797190539;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=830a62MbN2fmsR/LyuqPjtnnTMPY5IhHeb7RbYPZoWU=;
-        b=AZTT+QVXKh9MGgboyQPTUE3uPmnNVPw/yW/YCjY2gueFeJZv0uAkqMEq4Dey/iuQn1
-         iYj407+PoyOYZTUEZWy1HjH+a7IovY4nERIA1YYLD9cbQVcvg2pVT1qdoOkl3DCb8oXn
-         FfYLNuBQuL7+gNSWzR8aj7AZKA5edndhGodzCTqd/V6yA9nUwo6mbAEUZ10FclHE3wVd
-         lD0EL/NlBUPRg5tJjJamxnNDOZiC9x7fYu7zQBiXO6FyV4lzUvcsPkBnQCpGOee2trPB
-         XUTbiMeITBNhwoCPURbruSFcsTPePU5YQvSlmGK8s95NxeHhwCtoe5KfKgBHeDFIh5nZ
-         3WmA==
-X-Forwarded-Encrypted: i=1; AL+hErFr9axIeq9KphG0Hdr+d3M7Ow7UhBsfGgp0FestnNH/YAXymZ6rDloPVoQ8TT/EdJ4iRlf9GEIGUQqGmQU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuDSPrR0oBu1La8bsMyguGaDiS1mD3f1M/NI7/opVfrNz6w0ve
-	MOvYFbBIQpJyE6yMzFuCKM7u9VnKP40bsYTsD7z9wWmaqVmDmvW0KeRY
-X-Gm-Gg: AZFdTZdGpsRQqxJxNsq9WSZBfUKogjSU8+Pcwlse8lEd2PYE9/1wCDxC8xEWHnX+K15
-	mO7THT53+vlRAFbLR1UmQ3DfTVqdy34mxhnSW38ZvwMkYeOFHt4LGTQmbds1nuMVtioEbq3ejPI
-	HuM5ZV6bbWpk4MmDzf2nv9UuQAn6R/iNf6SWWssduJOzWJUK6t1RruuRBbz4WSBhDCWsVUu6bha
-	Z6JD28DgRyNxGWdg/0yjKTuolCFZpgVRVkYxLRX2h3Ac3rD215Jrug1mGX/adCF697KewY+B81g
-	X9wglmnoP34J8P4iWJnCXthsCLhKPrPvm58nIWXyNYyeRA1Ss4MMyKWDZZZrgNCHyh6klIo/lgl
-	21Sjrc6+dlf0VFTxq1xd+SFIOq3Po07JYYfZBd5oht951WqAfpFpEunYi5ffyl0IwJzqd234QV7
-	B94zq5rHzBlvVCJpf7V++RuP+rDyZXaWTeCJIv91xiywZbhI0YXCwo4tmURTFApQqUn9SplAntB
-	BXW5KsyLfcYrhOkxA7EvVy7ky71oxF23QJIYtJlpD2OXRzlEeUGbY5++r5Uk9e3Az6ac08JpBaH
-	wK9GvkYo0rUQvqG13xdna9yjrA==
-X-Received: by 2002:a5d:5d12:0:b0:4cf:fdcd:68dc with SMTP id ffacd0b85a97d-4cffdcd6b0amr25214427f8f.31.1796585739347;
-        Sun, 06 Dec 2026 11:35:39 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm18977134f8f.22.2026.12.06.11.35.38
+        d=1e100.net; s=20260707; t=1796585769; x=1797190569;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0Z8NVbrkXZHasz2Fj0EMXWOjsqlkH6Z4cnN7unk045M=;
+        b=kUjgAaAhinMIUuzbu7QxwBHCjpj00krElx+Z1vWEhrd8RA/d43kaePcbLd0yG0MYL/
+         EPF+zx9gH5QkkkXXNbdp8HxLz++MSQP8SZGQDB0xLUC88nEThKBVJE228v0fHnZecYND
+         Se/iY1QhAiCRvMjHFc/4RUEVJBVEoQG/EyCX82yXgbzmm47yiWFnklt4Gz944vdnl/NS
+         h8Z5wI2O5ZpIDGylEwh1Q5WRk1vSQp1Lu5ZptnDGHCx8CntHOgfzegE7DLjpAVg7Yfvk
+         QHaV+zL42Td8qkIaG61RU2IEX5ev8PFrfl6XBqtU+5e34XuyFjfYCc+A5N5K4USmxhhZ
+         U0bQ==
+X-Forwarded-Encrypted: i=1; AL+hErGpX5TeHDx4+R/A3V/GYXTx0v9po03foBrOzfQ5o9AR/41ABGklQ/XydKnf4GpPVEOQ8OocFTlGlJdJHTk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQJttqK/4rb6ev57YkzX78jDJlwM8GfgiZpIlTDhDLwrGi9haT
+	Ib25Wgom3bjfmLRmDBzDqqUD2hVd5k3Lu2OEPVcZGLDZfMvLn7sqP8Ht
+X-Gm-Gg: AZFdTZepvEAk2ajn5b9zu87fQR7H8kTxQto0klJUGJ78ZpOjm45k/DgBp3csQFicyTa
+	/AV+NDAGGOWzW/FLUFi2MD14Nabt7+u/us67sItCyYcwWhNQ0S3QKLKdsPMSvdoynuAVYwm+kJh
+	Zl03yVe/LGI6GFLbsZ7xo3UJTnN47EMwrulWEO7mxvnociEuTceOY5GcTjWxwxkHrh4gNBzuFEM
+	sFA1vTTj6E/2nGvQy9wEfWmw1otM1PSxivXkrasnYtRRaDAhVWy7/T/iKrOP5rkyO0ugOu8Q7qW
+	46bBsTp77ROxBMAj3KnEO9RR4/JRjroo/10WVc/hZBwt3ZCdAOX0xLxPWiv8nLLFYyQ6d4gSJ4p
+	2p61zBgeqGJ2RrSQN5JfkIkW34abYn/fHtLbgnIV8bMbn8BlKcZdkuEo2tT2g5Wfr2iiG5VTdYC
+	aCChjgG8FAT5oRBBrHpd8fS3KmSRn4gwIUbg+CqcmHA/NnZYwnrvPQs5U9YsnT7IVkt4Mg5P63Q
+	rVyODS4807xqzUqn1vre2yCidxiLMW/aSsd+NqnAlgQzXE2tVtQqwIW3ZsFjfkyU3++uizYJB42
+	BlIX5wVnnziF1dqZQxh7PidrJenQL28LypKXvkEakkVieeYo21sfWsdJ1lqqhAJfIzVxqBG/TI7
+	q7KKhfuBuGxvDbR3E2jMi+b56h7sOFNFDh79uokE=
+X-Received: by 2002:a05:6000:2308:b0:4a6:9f2f:414b with SMTP id ffacd0b85a97d-4d1ea1d5dccmr18525665f8f.32.1796585769187;
+        Sun, 06 Dec 2026 11:36:09 -0800 (PST)
+Received: from nixos-office (195-23-151-163.net.novis.pt. [195.23.151.163])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d168a63852sm18641661f8f.0.2026.12.06.11.36.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 11:35:39 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Jie Feng <hjf3108@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	mfd@lists.linux.dev,
+        Sun, 06 Dec 2026 11:36:08 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+From: Julian Braha <julianbraha@gmail.com>
+To: chenhuacai@kernel.org
+Cc: kernel@xen0n.name,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mark.rutland@arm.com,
+	guodongtai@kylinos.cn,
+	lianyangyang@kylinos.cn,
+	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH v2 4/4] ARM: dts: broadcom: Add ASUS RT-AX56U
-Date: Sun,  6 Dec 2026 20:35:28 +0100
-Message-ID: <20261206193528.136838-5-wafgo01@gmail.com>
+	linux-trace-kernel@vger.kernel.org,
+	Julian Braha <julianbraha@gmail.com>
+Subject: [PATCH v2] LoongArch: cleanup dead static ftrace files
+Date: Sun,  6 Dec 2026 19:35:45 +0000
+Message-ID: <20261206193545.14291-1-julianbraha@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206193528.136838-1-wafgo01@gmail.com>
-References: <20261206193528.136838-1-wafgo01@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,170 +107,266 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-BCM6755, 512 MiB RAM, 256 MiB NAND, CFE bootloader.
+Linux v6.17 removed static ftrace for architectures that support dynamic
+ftrace in commit 9b4d5d330fcd ("ftrace: Make DYNAMIC_FTRACE always enabled
+for architectures that support it"). Now, the DYNAMIC_FTRACE config option
+can not be disabled when FUNCTION_TRACER=y, which makes ftrace.c and
+mcount.S dead code. Accordingly, the '#ifndef CONFIG_DYNAMIC_FTRACE'
+static condition in arch/loongarch/include/asm/ftrace.h will always be
+false.
 
-Working: serial, 4 CPUs, watchdog, reboot and NAND (read-only, stock
-layout). The base MAC address in the CFE NVRAM is described as an NVMEM
-cell for the Ethernet controller, which will be added together with its
-binding.
+Let's remove this dead code.
 
-Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
 ---
- arch/arm/boot/dts/broadcom/Makefile           |   1 +
- .../dts/broadcom/bcm6755-asus-rt-ax56u.dts    | 132 ++++++++++++++++++
- 2 files changed, 133 insertions(+)
- create mode 100644 arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+Changes since v1:
+- cleanup the dead '#ifndef CONFIG_DYNAMIC_FTRACE' (sashiko/Jinyang)
 
-diff --git a/arch/arm/boot/dts/broadcom/Makefile b/arch/arm/boot/dts/broadcom/Makefile
-index 2552e11b5e31..84e5d0d049cb 100644
---- a/arch/arm/boot/dts/broadcom/Makefile
-+++ b/arch/arm/boot/dts/broadcom/Makefile
-@@ -38,6 +38,7 @@ dtb-$(CONFIG_ARCH_BCM2835) += \
- 	bcm2835-rpi-zero.dtb \
- 	bcm2835-rpi-zero-w.dtb
- dtb-$(CONFIG_ARCH_BCMBCA) += \
-+	bcm6755-asus-rt-ax56u.dtb \
- 	bcm6846-genexis-xg6846b.dtb \
- 	bcm947622.dtb \
- 	bcm963138.dtb \
-diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
-new file mode 100644
-index 000000000000..cad20ec1bf5b
---- /dev/null
-+++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
-@@ -0,0 +1,132 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * ASUS RT-AX56U (BCM6755, BCM47622 family)
-+ *
-+ * Stock CFE has no PSCI, so the SoC uses brcm,bca-smp for the secondary CPUs.
-+ */
-+
-+/dts-v1/;
-+
-+#include "bcm47622.dtsi"
-+
-+/ {
-+	model = "ASUS RT-AX56U";
-+	compatible = "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcm47622",
-+		     "brcm,bcmbca";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x0 0x20000000>;
-+	};
-+};
-+
-+&{/psci} {
-+	status = "disabled";
-+};
-+
-+&CA7_0 {
-+	enable-method = "brcm,bca-smp";
-+};
-+
-+&CA7_1 {
-+	enable-method = "brcm,bca-smp";
-+	cpu-release-addr = <0xff800568>;
-+};
-+
-+&CA7_2 {
-+	enable-method = "brcm,bca-smp";
-+	cpu-release-addr = <0xff800568>;
-+};
-+
-+&CA7_3 {
-+	enable-method = "brcm,bca-smp";
-+	cpu-release-addr = <0xff800568>;
-+};
-+
-+&uart0 {
-+	status = "okay";
-+};
-+
-+&mdio {
-+	status = "okay";
-+
-+	wan_phy: ethernet-phy@8 {
-+		reg = <8>;
-+	};
-+};
-+
-+&nand_controller {
-+	brcm,wp-not-connected;
-+	status = "okay";
-+};
-+
-+&nandcs {
-+	brcm,nand-ecc-use-strap;
-+
-+	/* stock layout */
-+	partitions {
-+		compatible = "fixed-partitions";
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+
-+		partition@0 {
-+			label = "cferom";
-+			reg = <0x0 0x100000>;
-+			read-only;
-+
-+			nvmem-layout {
-+				compatible = "fixed-layout";
-+				#address-cells = <1>;
-+				#size-cells = <1>;
-+
-+				base_mac_addr: mac@106a0 {
-+					reg = <0x106a0 0x6>;
-+				};
-+			};
-+		};
-+
-+		partition@100000 {
-+			label = "image";
-+			reg = <0x100000 0x5f00000>;
-+			read-only;
-+		};
-+
-+		partition@6000000 {
-+			label = "image_update";
-+			reg = <0x6000000 0x5f00000>;
-+			read-only;
-+		};
-+
-+		partition@bf00000 {
-+			label = "misc1";
-+			reg = <0xbf00000 0x800000>;
-+			read-only;
-+		};
-+
-+		partition@c700000 {
-+			label = "misc2";
-+			reg = <0xc700000 0x2f00000>;
-+			read-only;
-+		};
-+
-+		partition@f600000 {
-+			label = "misc3";
-+			reg = <0xf600000 0x100000>;
-+			read-only;
-+		};
-+
-+		partition@f700000 {
-+			label = "data";
-+			reg = <0xf700000 0x800000>;
-+			read-only;
-+		};
-+	};
-+};
+Link to v1:
+https://lore.kernel.org/all/20261203193302.2572186-1-julianbraha@gmail.com/
+---
+ arch/loongarch/include/asm/ftrace.h |  10 ---
+ arch/loongarch/kernel/Makefile      |   9 +--
+ arch/loongarch/kernel/ftrace.c      |  73 --------------------
+ arch/loongarch/kernel/mcount.S      | 101 ----------------------------
+ 4 files changed, 2 insertions(+), 191 deletions(-)
+ delete mode 100644 arch/loongarch/kernel/ftrace.c
+ delete mode 100644 arch/loongarch/kernel/mcount.S
+
+diff --git a/arch/loongarch/include/asm/ftrace.h b/arch/loongarch/include/asm/ftrace.h
+index f4caaf764f9e..27260eb4135d 100644
+--- a/arch/loongarch/include/asm/ftrace.h
++++ b/arch/loongarch/include/asm/ftrace.h
+@@ -16,14 +16,6 @@
+ 
+ #ifndef __ASSEMBLER__
+ 
+-#ifndef CONFIG_DYNAMIC_FTRACE
+-
+-#define mcount _mcount
+-extern void _mcount(void);
+-extern void prepare_ftrace_return(unsigned long self_addr, unsigned long callsite_sp, unsigned long old);
+-
+-#else
+-
+ struct dyn_ftrace;
+ struct dyn_arch_ftrace { };
+ 
+@@ -39,8 +31,6 @@ static inline unsigned long ftrace_call_adjust(unsigned long addr)
+ 
+ void prepare_ftrace_return(unsigned long self_addr, unsigned long *parent);
+ 
+-#endif /* CONFIG_DYNAMIC_FTRACE */
+-
+ #ifdef CONFIG_HAVE_DYNAMIC_FTRACE_WITH_ARGS
+ struct ftrace_ops;
+ 
+diff --git a/arch/loongarch/kernel/Makefile b/arch/loongarch/kernel/Makefile
+index 6260c15adaba..afc2c3dc0f1e 100644
+--- a/arch/loongarch/kernel/Makefile
++++ b/arch/loongarch/kernel/Makefile
+@@ -27,13 +27,8 @@ CFLAGS_traps.o		+= $(call cc-disable-warning, override-init)
+ CFLAGS_perf_event.o	+= $(call cc-disable-warning, override-init)
+ 
+ ifdef CONFIG_FUNCTION_TRACER
+-  ifndef CONFIG_DYNAMIC_FTRACE
+-    obj-y += mcount.o ftrace.o
+-    CFLAGS_REMOVE_ftrace.o = $(CC_FLAGS_FTRACE)
+-  else
+-    obj-y += mcount_dyn.o ftrace_dyn.o
+-    CFLAGS_REMOVE_ftrace_dyn.o = $(CC_FLAGS_FTRACE)
+-  endif
++  obj-y += mcount_dyn.o ftrace_dyn.o
++  CFLAGS_REMOVE_ftrace_dyn.o = $(CC_FLAGS_FTRACE)
+   CFLAGS_REMOVE_inst.o = $(CC_FLAGS_FTRACE)
+   CFLAGS_REMOVE_time.o = $(CC_FLAGS_FTRACE)
+   CFLAGS_REMOVE_perf_event.o = $(CC_FLAGS_FTRACE)
+diff --git a/arch/loongarch/kernel/ftrace.c b/arch/loongarch/kernel/ftrace.c
+deleted file mode 100644
+index 8c3ec1bc7aad..000000000000
+--- a/arch/loongarch/kernel/ftrace.c
++++ /dev/null
+@@ -1,73 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0
+-/*
+- * Copyright (C) 2022 Loongson Technology Corporation Limited
+- */
+-
+-#include <linux/init.h>
+-#include <linux/ftrace.h>
+-#include <linux/syscalls.h>
+-#include <linux/uaccess.h>
+-
+-#include <asm/asm.h>
+-#include <asm/asm-offsets.h>
+-#include <asm/cacheflush.h>
+-#include <asm/inst.h>
+-#include <asm/loongarch.h>
+-#include <asm/syscall.h>
+-
+-#include <asm-generic/sections.h>
+-
+-#ifdef CONFIG_FUNCTION_GRAPH_TRACER
+-
+-/*
+- * As `call _mcount` follows LoongArch psABI, ra-saved operation and
+- * stack operation can be found before this insn.
+- */
+-
+-static int ftrace_get_parent_ra_addr(unsigned long insn_addr, int *ra_off)
+-{
+-	int limit = 32;
+-	union loongarch_instruction *insn;
+-
+-	insn = (union loongarch_instruction *)insn_addr;
+-
+-	do {
+-		insn--;
+-		limit--;
+-
+-		if (is_ra_save_ins(insn))
+-			*ra_off = -((1 << 12) - insn->reg2i12_format.immediate);
+-
+-	} while (!is_stack_alloc_ins(insn) && limit);
+-
+-	if (!limit)
+-		return -EINVAL;
+-
+-	return 0;
+-}
+-
+-void prepare_ftrace_return(unsigned long self_addr,
+-		unsigned long callsite_sp, unsigned long old)
+-{
+-	int ra_off;
+-	unsigned long return_hooker = (unsigned long)&return_to_handler;
+-
+-	if (unlikely(ftrace_graph_is_dead()))
+-		return;
+-
+-	if (unlikely(atomic_read(&current->tracing_graph_pause)))
+-		return;
+-
+-	if (ftrace_get_parent_ra_addr(self_addr, &ra_off))
+-		goto out;
+-
+-	if (!function_graph_enter(old, self_addr, 0, NULL))
+-		*(unsigned long *)(callsite_sp + ra_off) = return_hooker;
+-
+-	return;
+-
+-out:
+-	ftrace_graph_stop();
+-	WARN_ON(1);
+-}
+-#endif	/* CONFIG_FUNCTION_GRAPH_TRACER */
+diff --git a/arch/loongarch/kernel/mcount.S b/arch/loongarch/kernel/mcount.S
+deleted file mode 100644
+index b6850503e061..000000000000
+--- a/arch/loongarch/kernel/mcount.S
++++ /dev/null
+@@ -1,101 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-/*
+- * LoongArch specific _mcount support
+- *
+- * Copyright (C) 2022 Loongson Technology Corporation Limited
+- */
+-
+-#include <linux/export.h>
+-#include <asm/ftrace.h>
+-#include <asm/regdef.h>
+-#include <asm/stackframe.h>
+-
+-	.text
+-
+-#define MCOUNT_S0_OFFSET	(0)
+-#define MCOUNT_RA_OFFSET	(SZREG)
+-#define MCOUNT_STACK_SIZE	(2 * SZREG)
+-
+-	.macro MCOUNT_SAVE_REGS
+-	PTR_ADDI	sp, sp, -MCOUNT_STACK_SIZE
+-	PTR_S		s0, sp, MCOUNT_S0_OFFSET
+-	PTR_S		ra, sp, MCOUNT_RA_OFFSET
+-	move		s0, a0
+-	.endm
+-
+-	.macro MCOUNT_RESTORE_REGS
+-	move		a0, s0
+-	PTR_L		ra, sp, MCOUNT_RA_OFFSET
+-	PTR_L		s0, sp, MCOUNT_S0_OFFSET
+-	PTR_ADDI	sp, sp, MCOUNT_STACK_SIZE
+-	.endm
+-
+-SYM_FUNC_START(_mcount)
+-	la.pcrel	t1, ftrace_stub
+-	la.pcrel	t2, ftrace_trace_function	/* Prepare t2 for (1) */
+-	PTR_L		t2, t2, 0
+-	beq		t1, t2, fgraph_trace
+-
+-	MCOUNT_SAVE_REGS
+-
+-	move		a0, ra				/* arg0: self return address */
+-	move		a1, s0				/* arg1: parent's return address */
+-	jirl		ra, t2, 0			/* (1) call *ftrace_trace_function */
+-
+-	MCOUNT_RESTORE_REGS
+-
+-fgraph_trace:
+-#ifdef CONFIG_FUNCTION_GRAPH_TRACER
+-	la.pcrel	t1, ftrace_stub
+-	la.pcrel	t3, ftrace_graph_return
+-	PTR_L		t3, t3, 0
+-	bne		t1, t3, ftrace_graph_caller
+-	la.pcrel	t1, ftrace_graph_entry_stub
+-	la.pcrel	t3, ftrace_graph_entry
+-	PTR_L		t3, t3, 0
+-	bne		t1, t3, ftrace_graph_caller
+-#endif
+-
+-SYM_INNER_LABEL(ftrace_stub, SYM_L_GLOBAL)
+-	jr		ra
+-#ifdef CONFIG_FUNCTION_GRAPH_TRACER
+-SYM_INNER_LABEL(ftrace_graph_func, SYM_L_GLOBAL)
+-	bl		ftrace_stub
+-#endif
+-SYM_FUNC_END(_mcount)
+-EXPORT_SYMBOL(_mcount)
+-
+-#ifdef CONFIG_FUNCTION_GRAPH_TRACER
+-SYM_FUNC_START(ftrace_graph_caller)
+-	MCOUNT_SAVE_REGS
+-
+-	PTR_ADDI	a0, ra, -4			/* arg0: Callsite self return addr */
+-	PTR_ADDI	a1, sp, MCOUNT_STACK_SIZE	/* arg1: Callsite sp */
+-	move		a2, s0				/* arg2: Callsite parent ra */
+-	bl		prepare_ftrace_return
+-
+-	MCOUNT_RESTORE_REGS
+-	jr		ra
+-SYM_FUNC_END(ftrace_graph_caller)
+-
+-SYM_FUNC_START(return_to_handler)
+-	/* Save return value regs */
+-	PTR_ADDI	sp, sp, -PT_SIZE
+-	PTR_S		a0, sp, PT_R4
+-	PTR_S		a1, sp, PT_R5
+-	PTR_S		zero, sp, PT_R22
+-
+-	move		a0, sp
+-	bl		ftrace_return_to_handler
+-
+-	/* Restore the real parent address: a0 -> ra */
+-	move		ra, a0
+-
+-	/* Restore return value regs */
+-	PTR_L		a0, sp, PT_R4
+-	PTR_L		a1, sp, PT_R5
+-	PTR_ADDI	sp, sp, PT_SIZE
+-
+-	jr		ra
+-SYM_FUNC_END(return_to_handler)
+-#endif /* CONFIG_FUNCTION_GRAPH_TRACER */
 -- 
 2.56.1
 
