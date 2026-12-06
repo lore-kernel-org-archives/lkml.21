@@ -1,70 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.208.246.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796536145;
-	b=S+5vUjjQ5dbpXrS2r5IEaAqaiyJCIZh9P05ETbDWDY/BF45aZatgfcAH5gn1D7Q9ZF8Y
-	 FdTtOqG1Ty1ej/Bbsy7ry/xlMK+8FqNecXTcadOpe8PKH/BSqRCn2zIMAcsV6oBGqbKLe
-	 7bMblAFsC+ag+aXlG6JYN27QG5aiKgUu2SmEoym0Gx5kUFpi9kNukp6D3tYSKHp1usumD
-	 Mb2F3JfgCgBKTjREv2HQqCzzKefDgHw4wT47nxqr+/7QPW4V/nHQpEL2aLCn4X9Righ6x
-	 a/YI0WOpdeX23TkVphQyrD490DPd2lcEJ6yK4bd49bt8fpeFuUkcPtQfxuE6MhwiN/w==
+	t=1796536303;
+	b=CwDXJHu8TetW/bkIDvH0nodNPyuTlJl2anmW98v/gyFj3wYQfX0DkrmTXmxJz2TMUNaA
+	 qsJXMNQnAoVXcIFfn/OMWKq8U5PkI50NBp2EJo9QHR+oWfYbyt3ARYnx6Uo7/yQdtBetu
+	 gW18GIc4SyAX2bdAsReCztVzjng9QhJO/hIDEed4C1EmC3JaWkV876O817tlcpHASc4Ak
+	 c/ISsuklbH06rLHSpwCsGzBDhsdk41p16SdpLd66nPsHW/P5v/OE8Y4mwgnM5qImmLveQ
+	 HRVy4lkpjSXnoi3ByAHh77YkK8C5VQ92NSKm5x5d1/JOrAlMciQOpm7jTc8HB7m1scA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796536145;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=zje15FHeQBXtalAHRXyo4wJIGmBbrcdgZwIY1d0dHas=;
-	b=I7IKy9EuJCqJ/u3KasmYstQNQ2rInDx21iq5UKE3ka44tJ19+M3jZiAAfgBpXUoGrVD/
-	 eWF0tjmZZTx1E2DPYiKtp68343ZLI6xPWptrTsrkFmwUbQfdnCFzFwLRa1cm+JSFSxmYd
-	 SmhZ1JN6ghnxaXFrvbBmHnOEwc4CX/iH9tK0aD5hfnFSQFTFApZS/81PrRd0KUISQYnvX
-	 phWvnMeiWcyIBYHBRroIEdKLBeVlR0wsMvsviqlazKphyz87x0yUthxA8tdNQeVv+ElpP
-	 iNJq9uaqnGnROV6HggbkjO9i67g9V/kHwS7MMAAdPydpB3jD1nH7Zj9gdroyuMsuhLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796536303;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
+	 Content-Type;
+	bh=XoEfokDcgaLBXDfRsLrtPzvJTUJ6GcaIZpOohzPpEwY=;
+	b=ayPNWHn0J5GvVwBG+p04Y7VM2akZ1YWgld416bApelhmvx9JTs2stwTar9o2w5hGX8Np
+	 Zo1RuBdanFs9OAKRrRiu++sz+zLFMaxZxaKWjxPOnT25m0HMzUwvg/nEooyeYdKneon5W
+	 L3MR/TeLY5UMQx7ocG093aNNQo1Q5lF2GPNPSB0WSLA5EOMSq7psT8tVO1Luy2O8yTkqU
+	 KObrw7TDxXgoRYfsx7liCmNzgcgh8Ovottid2+zGbGOe8URt7A2EjZcwx/vbFQbYOJUn+
+	 UxMuNJQRI0BwIpvaSXqj43Ms4Or6F+RunR1+0cbYcaSY4daE7FNkgTtH/QGue0zoThA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xry111.site;
-	spf=pass smtp.mailfrom=xry111.site;
-	dkim=pass header.d=xry111.site header.i=@xry111.site header.a=rsa-sha256 header.s=default header.b=AThTTVY6;
-	arc=none smtp.remote-ip=89.208.246.23
-Received: from xry111.site (xry111.site [89.208.246.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110FB606A31F;
-	Sun,  6 Dec 2026 05:49:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 110FB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xry111.site
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xry111.site
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xry111.site header.i=@xry111.site header.a=rsa-sha256 header.s=default header.b=AThTTVY6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xry111.site;
-	s=default; t=1796536138;
-	bh=zje15FHeQBXtalAHRXyo4wJIGmBbrcdgZwIY1d0dHas=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=AThTTVY6Ti2QmuPlNjh66LvV0OAJH5o399nIhEq+MfSfLh4GQmIYQWEz2o3Zxyxoq
-	 w2xmveWYsy6Ph7qcG0T23qklkkNfJkjDIC8y3x+ltGxDc62+3JDpIqRs5ltZfM8BHl
-	 UoUaTl0kwFkgo/jPyn+5A2aTDinCFLiTcV7e1DHA=
-Received: from [IPv6:2408:824e:f07:fc0:1509:e891:d4ba:c559] (unknown [IPv6:2408:824e:f07:fc0:1509:e891:d4ba:c559])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (secp384r1) server-digest SHA384)
-	(Client did not present a certificate)
-	(Authenticated sender: xry111@xry111.site)
-	by xry111.site (Postfix) with ESMTPSA id 51C5065EC4;
-	Sun,  6 Dec 2026 00:48:52 -0500 (EST)
-Message-ID: <091ad7fd9efa362f0983d69096212c6509b0e9f9.camel@xry111.site>
-Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
-From: Xi Ruoyao <xry111@xry111.site>
-To: zhangtianyang <zhangtianyang@loongson.cn>, Huacai Chen
-	 <chenhuacai@kernel.org>
-Cc: Huacai Chen <chenhuacai@loongson.cn>, loongarch@lists.linux.dev, Xuefeng
- Li	 <lixuefeng@loongson.cn>, Guo Ren <guoren@kernel.org>, Xuerui Wang	
- <kernel@xen0n.name>, Jiaxun Yang <jiaxun.yang@flygoat.com>, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Sun, 06 Dec 2026 13:48:41 +0800
-In-Reply-To: <cd076e4f-5bdf-98ee-3074-3c0f51d1dd64@loongson.cn>
-References: <20261203025641.2002830-1-chenhuacai@loongson.cn>
-	 <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
-	 <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
-	 <cd076e4f-5bdf-98ee-3074-3c0f51d1dd64@loongson.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8666E606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:51:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8666E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-4f61e12e8e0so307182b6e.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 21:51:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796536301; x=1797141101;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XoEfokDcgaLBXDfRsLrtPzvJTUJ6GcaIZpOohzPpEwY=;
+        b=HBmKYwuglaZJqwSFZdnUrRpgVFDYX9FGODkIUjkP+hRErbY94GHzTFDjHDQ/73u6Q3
+         44qmGuzP6NBN4six07UPVmDJMgfXb3v6VtW0kUoqOool6lc2phj25jCdBd1A4qMZw1Xz
+         ypwBJhcdywvoi8LjwseWs4wEWDIkn6q03BW/ayfQNb3XtNiDM/i7QH4Jyf22NILYI/ZN
+         k9UrnC9HmrUAfNo32vT4f723jd0VaxSRGO4X/p8yDY+5wXMTaIfmSUHIVSm9btIZ8Fxw
+         30V4vxURHw+fSbTAwldiJOicIUxDlFEH8nuqwx+oeXqwuo6MEDeHxePqrBwxN5BJM50w
+         XsyQ==
+X-Gm-Message-State: APuU4Z9nZ2EM3AZtRraaN1ZANlnF+m24hmHVpqLeGCS+lRfGM+dR+V0y
+	AVdAPivKWtjL2KTH7lh44l9tB+6g3MMEHG8bVEMaC49L3Kw60ldGVJkKrUKYFVRNztvTgQxOsO8
+	p2ZeSUvuzYGXvm4Jq4JbwUKtjX6fvzYaghOY+osTWN3qZ3/eY7oDYHWqzh4yQ/A==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,119 +57,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:6716:b0:53c:5052:ea07 with SMTP id
+ 5614622812f47-57f20423689mr6097795b6e.5.1796536301503; Sat, 05 Dec 2026
+ 21:51:41 -0800 (PST)
+Date: Sat, 05 Dec 2026 21:51:41 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b14f7ed.fe9f304b.d2479.00dc.GAE@google.com>
+Subject: [syzbot] [media?] general protection fault in dmx_section_feed_release_filter
+From: syzbot <syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com>
+To: linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+	mchehab@kernel.org, mchehab@redhat.com, obi@linuxtv.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, 2026-12-04 at 09:42 +0800, zhangtianyang wrote:
-> HI, Ruoyao
->=20
-> =E5=9C=A8 2026/12/3 =E4=B8=8A=E5=8D=8811:09, Huacai Chen =E5=86=99=E9=81=
-=93:
-> > On Thu, Dec 3, 2026 at 11:08=E2=80=AFAM Xi Ruoyao <xry111@xry111.site> =
-wrote:
-> > > On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
-> > > > PCIe host controller from Loongson-3B6000/3C6000 and newer revision=
-s
-> > > > of LS7A2000 supports WriteCombine (WUC) now.
-> > > We've accidentally enabled WriteCombine in AOSC OS kernel configurati=
-on
-> > > and we still observed display artifacts with AMD GPUs and crashes wit=
-h
-> > > Intel GPUs on 3B6000/3C6000.=C2=A0 I don't think this is real.
-> Thanks for the report. The symptoms you observed with WriteCombine enable=
-d
-> are real =E2=80=94 but they are not evidence that WC is broken on LoongAr=
-ch. We have
-> root-caused this class of issues on 3C/D6000.
->=20
-> x86 write-combining (PAT WC type) comes with architecturally documented
-> drain events (Intel SDM vol.3A =C2=A711.3.1): LOCK-prefixed instructions,=
- reads/
-> writes to uncached memory, interrupts, SFENCE/MFENCE =E2=80=94 all flush =
-the core's
-> WC buffers. Note that every atomic RMW on x86 is LOCK-prefixed (lock xadd=
-/
-> cmpxchg, or implicitly-locked xchg) =E2=80=94 there is no un-locked atomi=
-c RMW on
-> x86 at all. So every mutex/atomic handoff in userspace incidentally drain=
-s
-> WC buffers, and the kernel doorbell MMIO write (a UC access) drains the
-> submitting core before ringing. Mesa therefore never needed explicit fenc=
-es
-> except in tight same-function windows (e.g. the mfence in the amdgpu
-> user-queue submit path).
->=20
-> LoongArch expresses WC via the page-table MAT field as WUC (weakly-ordere=
-d
-> uncached). Now, the hardware implements the fine-grained dbar
-> hints, so ordering-class barriers do what they say =E2=80=94 and nothing =
-more:
->=20
-> =C2=A0=C2=A0 - C11 release/acquire compile to ordering-class "dbar 0x12/0=
-x14";
-> =C2=A0=C2=A0 - atomic RMW lowers to amadd_db / LL=C2=B7SC with "dbar 0x70=
-0" (LL/SC
-> =C2=A0=C2=A0=C2=A0=C2=A0 same-address barrier);
-> =C2=A0=C2=A0 - none of these drain the WUC write-merge buffers;
-> =C2=A0=C2=A0 - completion-class barriers (like dbar 0, i.e. kernel mb(); =
-or wmb() =3D
-> =C2=A0=C2=A0=C2=A0=C2=A0 dbar 0x0a) guarantee the buffered writes are pus=
-hed out.
->=20
-> For the issue you observed, the cause is that CPU writes to WC-mapped
-> VRAM/GTT (command buffers, shader code, batch buffers) may still be sitti=
-ng
-> in the core's WUC merge buffer when the GPU is signalled =E2=80=94 either=
- by a
-> doorbell/userq ring, or by another CPU whose release/acquire handoff does
-> not drain the writer's buffer. The GPU then reads stale data: exactly the
-> display corruption you saw on AMD, and the same structural failure applie=
-s
-> to the Intel driver stack. (Kernel-side LoongArch is mostly fine because
-> device-facing wmb()/mb() are completion-class on LoongArch; the risk
-> concentrates in userspace UMDs.)
->=20
-> We prepared Mesa patches that add a completion barrier ("dbar 0", guarded
-> by DETECT_ARCH_LOONGARCH64) at every CPU=E2=86=92GPU-visibility boundary.
->=20
-> This kernel change is a forerunner and does not force WC on. The platform
-> will carry one firmware bit indicating whether WC is supported/validated =
-on
-> that machine; actual enablement is deferred until the ecosystem=20
-> (userspace fixes
-> like the above, validation on 3B6000/3C6000) is mature; and it remains
-> user-tunable
-> =E2=80=94 LoongArch already supports the "writecombine=3D" kernel command=
--line option
-> and CONFIG_ARCH_WRITECOMBINE, so distros and end users keep final say.
->=20
-> So there is no forced behaviour change: default stays conservative, the
-> firmware bit only opens the door when the platform is ready, and anyone c=
-an
-> override it locally.
->=20
-> We believe WC is worth having on LoongArch =E2=80=94 the GPU performance =
-gap
-> between cached-UC and WC mappings is significant =E2=80=94 and the right =
-path is
-> to fix userspace, not to keep WC off forever. Other feedback and testing
-> is very welcome.
+Hello,
 
-I agree but the general policy of kernel is not to break the userspace
-(even if the userspace only "happens to work").  IMO it's better to
-change the CONFIG_ARCH_WRITECOMBINE option to tri-state (off,on,auto)
-and explicit state "auto" can be only used if the userspace is fixed,
-and "on" can be used if the userspace is fixed and the hardware is new
-enough.
+syzbot found the following issue on:
 
-There's also a possible subtle issue even with the barriers fixed: in
-Mesa we have:
+HEAD commit:    007722b8211f Merge tag 'net-7.4-rc6' of git://git.kernel.o..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+console output: https://syzkaller.appspot.com/x/log.txt?x=148c9fbd580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d101084bd46d029c
+dashboard link: https://syzkaller.appspot.com/bug?extid=504c8fb32a90d697fc6a
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=128c9fbd580000
 
-#define p_atomic_cmpxchg(v, old, _new) \
-   __sync_val_compare_and_swap((v), (old), (_new))
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-007722b8.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/0a575c832bb3/vmlinux-007722b8.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/31f4d8a73be5/bzImage-007722b8.xz
 
-This will be compiled to LL-SC (unless -mamcas).  I hope Mesa does not
-use p_atomic_cmpxchg on device memory because our LL instruction has
-unpredictable result with WUC (anything other than CC per the manual).
+The issue was bisected by AI to:
+
+commit 1cb662a3144992259edfd3cf9f54a6b25a913a0f
+Author: Andreas Oberritter <obi@linuxtv.org>
+Date:   Tue Jul 14 23:28:50 2009 +0000
+
+    V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=48f7f65f-cc0e-41a6-bfed-71167b888559
+
+AI-generated root cause summary:
+In dvb_dmxdev_start_feed() (drivers/media/dvb-core/dmxdev.c), when tsfeed->set()
+or tsfeed->start_filtering() fails, release_ts_feed() is called without
+resetting feed->ts to NULL, leaving a dangling pointer on the dmxdev_filter's
+feed.ts list. A concurrent open demux handle can reallocate the freed
+dvb_demux_feed and dvb_demux_filter slots as a section feed (DMX_TYPE_SEC),
+after which dvb_dmxdev_remove_pid() (DMX_REMOVE_PID) uses the dangling feed->ts
+pointer to stop and prematurely release that active section feed via
+dvbdmx_release_ts_feed(). A third handle can then reallocate the same feed and
+filter slots, causing two open handles to share ownership; closing them
+sequentially unlinks the filter on the first close (leaving dvbdmxfeed->filter
+== NULL while dvbdmxfilter->feed still points to dvbdmxfeed) and causes
+dmx_section_feed_release_filter() (drivers/media/dvb-core/dvb_demux.c) to
+dereference NULL->next at offset 0x70 on the second close.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=504c8fb32a90d697fc6a
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 1cb662a31449 ("V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID")
+
+dvb_demux: dvb_demux_feed_del: feed not in list (type=0 state=0 pid=ffff)
+Oops: general protection fault, probably for non-canonical address 0xdffffc000000000e: 0000 [#1] SMP KASAN NOPTI
+KASAN: null-ptr-deref in range [0x0000000000000070-0x0000000000000077]
+CPU: 2 UID: 0 PID: 6300 Comm: syz.2.177 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:dmx_section_feed_release_filter+0x11a/0x2b0 drivers/media/dvb-core/dvb_demux.c:1044
+Code: 11 00 00 49 bc 00 00 00 00 00 fc ff df 48 39 dd 75 08 e9 08 01 00 00 48 89 c3 e8 a1 65 c9 f9 48 8d 7b 70 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 0f 85 3f 01 00 00 48 8b 43 70 48 39 e8 75 d9 e8 7d
+RSP: 0018:ffffc9000e9c7bd0 EFLAGS: 00010002
+RAX: 000000000000000e RBX: 0000000000000000 RCX: 0000000000000001
+RDX: ffff88802804a580 RSI: ffffffff8845611f RDI: 0000000000000070
+RBP: ffffc900060b1090 R08: 0000000000000001 R09: fffff52001d38f6c
+R10: 0000000000000003 R11: 0000000000000000 R12: dffffc0000000000
+R13: ffff88802f4044b0 R14: ffff88802f404428 R15: ffffc9000ccb2180
+FS:  0000555581b9f500(0000) GS:ffff8880d4658000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f414e9932c0 CR3: 0000000053785000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ dvb_dmxdev_filter_stop+0x17e/0x390 drivers/media/dvb-core/dmxdev.c:565
+ dvb_dmxdev_filter_free drivers/media/dvb-core/dmxdev.c:856 [inline]
+ dvb_demux_release+0x92/0x560 drivers/media/dvb-core/dmxdev.c:1256
+ __fput+0x3fb/0xb50 fs/file_table.c:512
+ fput_close_sync+0x118/0x250 fs/file_table.c:618
+ filp_close_sync+0x75/0xa0 fs/open.c:1574
+ __range_close+0x4a6/0x8b0 fs/file.c:919
+ __do_sys_close_range fs/file.c:1003 [inline]
+ __se_sys_close_range fs/file.c:954 [inline]
+ __x64_sys_close_range+0x1f8/0x430 fs/file.c:954
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f73bb7a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffe83a0e5d8 EFLAGS: 00000246 ORIG_RAX: 00000000000001b4
+RAX: ffffffffffffffda RBX: 00007ffe83a0e6c8 RCX: 00007f73bb7a9c99
+RDX: 0000000000000000 RSI: 000000000000001e RDI: 0000000000000003
+RBP: 0000000000010462 R08: 0000000000000001 R09: 0000000000000000
+R10: 0000001b31020000 R11: 0000000000000246 R12: 00007f73bba35fac
+R13: 0000000000000000 R14: 00007f73bba35fa8 R15: 00007f73bba35fa0
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:dmx_section_feed_release_filter+0x11a/0x2b0 drivers/media/dvb-core/dvb_demux.c:1044
+Code: 11 00 00 49 bc 00 00 00 00 00 fc ff df 48 39 dd 75 08 e9 08 01 00 00 48 89 c3 e8 a1 65 c9 f9 48 8d 7b 70 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 0f 85 3f 01 00 00 48 8b 43 70 48 39 e8 75 d9 e8 7d
+RSP: 0018:ffffc9000e9c7bd0 EFLAGS: 00010002
+RAX: 000000000000000e RBX: 0000000000000000 RCX: 0000000000000001
+RDX: ffff88802804a580 RSI: ffffffff8845611f RDI: 0000000000000070
+RBP: ffffc900060b1090 R08: 0000000000000001 R09: fffff52001d38f6c
+R10: 0000000000000003 R11: 0000000000000000 R12: dffffc0000000000
+R13: ffff88802f4044b0 R14: ffff88802f404428 R15: ffffc9000ccb2180
+FS:  0000555581b9f500(0000) GS:ffff8880d4658000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f414e9932c0 CR3: 0000000053785000 CR4: 0000000000352ef0
+----------------
+Code disassembly (best guess):
+   0:	11 00                	adc    %eax,(%rax)
+   2:	00 49 bc             	add    %cl,-0x44(%rcx)
+   5:	00 00                	add    %al,(%rax)
+   7:	00 00                	add    %al,(%rax)
+   9:	00 fc                	add    %bh,%ah
+   b:	ff                   	lcall  (bad)
+   c:	df 48 39             	fisttps 0x39(%rax)
+   f:	dd 75 08             	fnsave 0x8(%rbp)
+  12:	e9 08 01 00 00       	jmp    0x11f
+  17:	48 89 c3             	mov    %rax,%rbx
+  1a:	e8 a1 65 c9 f9       	call   0xf9c965c0
+  1f:	48 8d 7b 70          	lea    0x70(%rbx),%rdi
+  23:	48 89 f8             	mov    %rdi,%rax
+  26:	48 c1 e8 03          	shr    $0x3,%rax
+* 2a:	42 80 3c 20 00       	cmpb   $0x0,(%rax,%r12,1) <-- trapping instruction
+  2f:	0f 85 3f 01 00 00    	jne    0x174
+  35:	48 8b 43 70          	mov    0x70(%rbx),%rax
+  39:	48 39 e8             	cmp    %rbp,%rax
+  3c:	75 d9                	jne    0x17
+  3e:	e8                   	.byte 0xe8
+  3f:	7d                   	.byte 0x7d
 
 
---=20
-Xi Ruoyao <xry111@xry111.site>
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
