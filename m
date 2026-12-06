@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598314;
-	b=B66R7eb7FU2n/+s383yV05IW001uXK5sxPF4rAR/fvfBuHETl+JMiA1RBA/YkFQBpLz+
-	 Ptn1rtM8GEsMQgsBjtLetn3ICKSD34Kqtkec/7zHHrDRcl46u/UNbNxMfpFcgroD2oord
-	 tUs+B+hYi42NtP9Y6mKHYd7kLim8QzngBLPOUiLDx2V9dvhzJPIUITlDEG6g2ZYcfaGZy
-	 QqnCFgIjIWFUHQ3A4T3iOV3iMbsngXsqP1Cx4RyAZfWWt2qCmc3IqvRnm1x9XftIIsmpI
-	 dJHDdoFsC5yI73QNrWxic6RJyJy8tvMrJaBicYV8wdyvrEyLsroKEsVcOxFaQwMfw1Q==
+	t=1796598317;
+	b=Of/0O7+P1De4YLHVHC/MuzKP+LKXldzkI+TUxSu6UtAA7lJRe9cK4jdCSopR3Z6Sf5Db
+	 D2PelnmyoEEt9yqx/RaXtaUfDtaYwLHV6DaO4hDuHpT3aP4RIa8ufCr7Y8wS2ElKDIncD
+	 r10tr/3dijnNMs/Px1KDwOSPYxt4/Q67rU7qZelbz5UyGczJU6dbe/rDuOK7FkNSRky6O
+	 5nYdRQw9/FS/cquuIhXsi1c/vACn8TXWl1ugAX0NnXRH/lXu04xVTDzrTMXvWuyjaC9rx
+	 JV5GOLwwUchEXJQ2/aDikGyFuHv/K10AQIFy0pladn6jZIJchJmaYAvEReMNcDeJNiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598317;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Nwvbt2pwP5znGR2sETRD7dwTID+/d6ChtZ7624wUO8I=;
-	b=HgMUXPzQXjvpeDNLPS0j8IMF4zibbty8RjFalzO+3yvUZdFPpQ4jyOzmiQXdizvI41u4
-	 017bw9aC3G7yAAffb2SSXPNo43JZIVOhsRkoktxHWvqPxWC9PIzPE7qj/7xZH10pS04w7
-	 G3GzI6YftJvos1j5GCmgRX0dIk457MeI9cx2pFk2wHufrUMHmdHeJXRsCHQh2WTYimDBf
-	 FX5e6q8gwuO5f/cBFsM6t+s9ZV0hkdHBTPdxRmnDNIGFn3ousjQ4/lCcCN5DRwfmN3vn8
-	 64yyE7g1CbFlaERGuUymfNkYnxV10homsrebmK09LZqftY8gRM6rDO1Zy2AEcmCszWQ==
+	bh=MY0FeB+PyPVbg3B/1C+lVtG8PKnq1bpmzVenEu9YYKo=;
+	b=hz5mEMyKw8gmH04B4zEeyUBXamoQN5JSUHX8nt8Yjnu6q8riVONPRnLP+sEyeupbQ7JR
+	 bTGhnBCv0WnjUYfHVWirefWxqQmlIxRIuqHgCQkRmTgUNNpXzX8ElU9EZAyfyTPwzJ2bp
+	 fpONaRI1yNA50J+jDnoSAEfVjJFfD2VJCp+l7lAqpjdbV42/6rh+/a+YT/M/ghr6jH0Mu
+	 8N1TbdUNWXOGyGYw7gmizDGqvb4d2HZ1odem/BTwF3LlBdk2vIm7VSSgToGcYorbnaPET
+	 KWc94Q3JC9Ucj560bzzWorSO7+1VA0W3W15s56o3LV4wc46Dzk1NSOuHCGovcUhB+rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=L84fVfZB;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="Bzv/D7nB";
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D89AA60A3809
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:05:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D89AA60A3809
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AAB960A3810
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:05:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AAB960A3810
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=L84fVfZB
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so2741828a12.3
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:05:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Bzv/D7nB
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c516a574bffso426535166b.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:05:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796598312; x=1797203112; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796598315; x=1797203115; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nwvbt2pwP5znGR2sETRD7dwTID+/d6ChtZ7624wUO8I=;
-        b=L84fVfZBEtlddPV4k/4ee/UOLMMWXb00aoxc530RHkN/BCviYaKnFixC28cCB41GR7
-         fo2d9kF5G/fndTnohUs4LGa+OqZSLIXrHGK6POqLD2BNxVl/6fGCxgiNu+mz3HKQ4yB6
-         Z4rcSu5CeRit72fGQ3yXSBNQPgWzHsF+DnedHkpxzCZlJ2x3+F0xyafMDZtiBgdeaRM6
-         BFvwEvVYtxl7IfsqH0FOCb1UadN4Cml0+CIZjuKENunB9qFH3PGLhWFBHV+gLmKvgEie
-         BApOCMzh/UvrOXyAkB8ZYgYWoEU6QWgVs1dGW7ucIw18QMJGe09CmQENcYZ5PgaG29f+
-         0a2g==
+        bh=MY0FeB+PyPVbg3B/1C+lVtG8PKnq1bpmzVenEu9YYKo=;
+        b=Bzv/D7nB+hPqquxx2qQkbm9WjfSlKK08pxwE+6UzkzS5nmDaHDFpy8yZ0hP5cog+xA
+         si3qEPaxydoOywvfKbnb0VfxqEbIaiTl+B5js2bpSeM/Sd8T3+G42J1mavTyEsyhFgLC
+         xQ2TBsoCe4K3vRMZiXAdGnjaKqcSow9hfvLzQde29tPBMLtvJ9AhHKo9uFCt5VA7ix1M
+         D9r0SJm8itcrWiua3DsYdO7eWpncDFJuS6AT4n7YdGrk7is5Pv2xVWrgMPPQXyFZtwe7
+         f6ew14pxak0CamVeJvoNgvGPjVhcYmLe5gQlyfl43SaEZK43P0W4sltxKKCAhdeytmDP
+         AMWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598312; x=1797203112;
+        d=1e100.net; s=20260707; t=1796598315; x=1797203115;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Nwvbt2pwP5znGR2sETRD7dwTID+/d6ChtZ7624wUO8I=;
-        b=XgLBBZd7IFZBNwFaG6CY3YTzgTznNe7+pwKVGgTlbOr8UN25R8uXVpSF8OW24HVveQ
-         hjfuwIBccTYVXBMRpYNLkN9odK78PpF8sMYDvK8ZU/AFeXHStLbJx+RxvRPtCJTWqpFD
-         nKtw+iSQWqcRyG1W6o2WmUk7ulob2rsS71XVqpamocf+gaKJjPjfFXoIo/9s2QdVZshy
-         cSertyiNHD4Q8xUB1XNfZ3g4Ydo9he4nO4x5dmB+kID8DoEFGUtIOLJ3Ui7GLrNxfbgo
-         mbiBD4G14ABPeK6gVHbeWue93OZXWXAKtDJtwUq4h7bsqjVyFvhxzRXB/ZeJXHkwS5YE
-         GCAw==
-X-Forwarded-Encrypted: i=1; AL+hErEiZC6QXA0jPe5jFitjoTrCXqOhp8P9xIuLFAzzg32e16q8iTJpv0b00cPkNaql/w6DlDGpWD9qBMsj3zw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTQcoPsvMXMbt4l5z58AkCpcODEQHguVRhBd1gYQP0U51WriWZ
-	Qr2Kv8ydHxOTcfJp1B8BclyPQevS0gHkmuTKQiJTYefFw7RW4ecO4BAWbayq9lv4buLniXzmXwP
-	oIchfmy7g
-X-Gm-Gg: AZFdTZeI2PdqbIUKmxrTRjKX4NyxfcIm7/wEsiS5hgHso7GAGsQd1UgxunPuSwDg0VD
-	n8uEZaHmgc2jYRdrR/jJWbrluFOiXo/Mep5+H5FQ19e6xxxLcTvJkVOcA42aCJmqUo/kF4ki54j
-	RZPVV35tm4H2klsJMQlmH4jCZnOlFC1qSWybEEhzQK9KvuVRrNeEEM959GIVXUnF8MTzyee7bbv
-	j7N+l1Rgr+CeJiohLCSPzYuDehYwQGNVn3ppBlhPacw0K0XUUWQQvPNLn4RHtWU9bEXT9H4TUR7
-	C6kI7L0aN/pomrFFpwpHbSGIxNeynXBKd5W3r+MFR1Vi2U1q9pL20cZa8EW+TFJBFUH/YIrinwY
-	QdDuLwaymkv8jDWUaLoLGl9H/vgxTRCIatXQTBhUlXmSAXSe9OBjIxsj7lJqcwjkx37qRQiM+TR
-	urypbBE4rDK4+A0zftLEQL2763hCUPGOuIzQ2UnoMU591Lpg+P69Q/PdlFB/kPYwV/e2XFtmJQF
-	AZD+GzBmibXXB9y8vut2KB7LhHWgtBXnpnsURS1gC6XQmOnzCzBVb9yjbde4qPzYWcpzmRaORwa
-	8BKkk4lk+R0vbyxT3eGptj5BsxzWamwLAgwC66FvhgQbUTD7b7Wio6Wsod/gP3DdsY72+fVP3ap
-	Jvxvj/WCrF1sGfovQhtBOYlCtiWypMJTD4mqaI85jJowr7320NwL/l5XDWFQOfkVYDJSqoJRFQB
-	KRXP6E0Fqef4JDhbrbJ5TSSA6+ZeMfDVYJhVyUCgbQoMhyotF+M20rEu72xybCqWxGAodau7MEP
-	/n0g5TtkrOC+ML4vdjB6YUjoesKbk+1XVFapA0EEiqIxh6bAuRdA0OXnei9Kktbv4kS/e0p1Yr5
-	LJPnw9DmFicgKy8Yx4q4UyVeU0msnGPWmguhg2GyBnJu
-X-Received: by 2002:a05:6402:c746:b0:6bc:2470:e2f3 with SMTP id 4fb4d7f45d1cf-6bcc1c0cdebmr4766154a12.31.1796598312364;
-        Sun, 06 Dec 2026 15:05:12 -0800 (PST)
+        bh=MY0FeB+PyPVbg3B/1C+lVtG8PKnq1bpmzVenEu9YYKo=;
+        b=h1ryqlnoppdo4Fo+D0QFbWQRVAQcEl3XCZ5x7guV5Et8bPl0Uv+4RwxnvsL1LOlHN+
+         5LXEwT0tkzSNjk4PmMn2TThMnkTjlRqonttkf1dlxDzmyMOnj8YhOwffXelLUcrEQNW5
+         RvmyXt8qrqeH6PmhnHmOM3UZz+rL4Gdoc3KByCiHEQwz6ioUedlPeli+VTZTeHwUPiTl
+         FkbXJ40BZOe6PTkupYYO+DV5naEoRfFawDI47/MoHZYVipdw0WaWKB9Ny4nOhSo9K0Ap
+         kWOWEd8lkgWTCvUr+rPXdIVv5dOuk2jF1IAn8Xn1XRfJpCDLcgmks9OrOICs7O5OQZJ0
+         T+lA==
+X-Forwarded-Encrypted: i=1; AL+hErEo9DMS565uYuQ7V/dArFsdM9jYt2hNTj/BNdLCLPncfhXGQN5C4MNGcPexctr7aXWiD5MrOsHHpIZGKP8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/vFb5Cpg/TEWHdGa3if4aVjfYK7pqUZt7mEVUe35BX63A583Sv
+	/dn4CmnaquovSLC8FujfGYg8uzk26MszKI/RLqDFdY12KzW4dBzeOcIsbFW0TgriDw==
+X-Gm-Gg: AZFdTZf9LdqW/ga7x7ak3H5YhsZF4p50RrvvymtBo1p1IKLqLxE4UPD+KtUle9qqZzH
+	DH0sSwvzOFGzateV1BhdfOHCTZAv1Qd9nUN7dWVNf/7aC23PPhU6iuFL/75YEMPYPjFB5ze/QTc
+	QFlPHdY2PJjAo+4Os8f3vusrz0E6eJ/ROu3kBC44O+8JxdGL1PQdzgwzda2zq12V9SptGYfCSBL
+	jYwdbXwyABFdmj+riAOVfxNzJR2XKIw+TaxH72cdo1FJAax66zEIsm/w8K1mdxWobyjxCGeuMKB
+	I+0LP4L7T5ka6LGrXNS1z5LOCIw0IuLhYdjBHVLMuTnajTnuCHj+y1lvZUHHWOG4Km1gE50phSE
+	7s0GbZxGAoK4cmIAT2DMtNNWIDk6HYNH9FmWMNsDi6I2R0ysv+Q+h/irA8OD3DTs0VjLjvzVlA/
+	8By8TCkEMtVVL4Kn7kpPMwEoCJ+AMHtGPIduNo7Sq693236LEIXZ8iLcOKdq0FyPweO6T+sUtnG
+	t00oGblpa25++RVKa/j8p9w0TR4DHg+ey102oxX5GTboHakfy4bJnTBKKQoQTSGPNDK69x5CR40
+	jrrc32eBYCs7Q7USihzOdEFy99pLshDT0rZHy5aZg7dTn37p28vC6ABDrnjCZVq+jUD9tmakqMu
+	M4YZnE1w0TkjJfAqbEyJKjJk55Ask5XZZyPnNFwEWpsf/k8ZeaaARlGh7Su15XT51aO1ALvUkoP
+	LQxgt4xh6gMj0O3XjkvWL5PZah+OpsQxVxljY6oaGybMv/gbqEo9xfCLAkaWHswOA9gajJng7gX
+	h/GNi3y/I+h843RpZGPFJNsjsWUdVvHsoeCNtXWWSGfvNgnaCHEBxSezy4Xo9TZFyMHCEPQ+PoA
+	NQGbfM5lygcGlBoBfr9wjiJe6FbCzPvtgvRM5DvkfUQ=
+X-Received: by 2002:a17:907:a894:b0:c2a:34fe:ea4d with SMTP id a640c23a62f3a-c52622084famr500497066b.25.1796598315462;
+        Sun, 06 Dec 2026 15:05:15 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3eb9ebsm368108866b.47.2026.12.06.15.05.10
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b825csm368829966b.43.2026.12.06.15.05.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:05:11 -0800 (PST)
+        Sun, 06 Dec 2026 15:05:14 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
+To: linux-hyperv@vger.kernel.org
+Cc: haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	kys@microsoft.com,
+	stephen@networkplumber.org,
+	gregkh@linuxfoundation.org,
+	juvazq@linux.microsoft.com,
+	linmq006@gmail.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] mailbox: qcom-apcs-ipc: do not unbind the APCS device
-Date: Mon,  7 Dec 2026 00:05:10 +0100
-Message-ID: <20261206230510.629957-1-julius@bairaktaris.de>
+Subject: [PATCH] Drivers: hv: vmbus: free a channel once when its sysfs setup fails
+Date: Mon,  7 Dec 2026 00:05:14 +0100
+Message-ID: <20261206230514.631151-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -101,57 +107,182 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The APCS IPC device carries the doorbell the RPM, GLINK, SMD and SMP2P
-edges ring to signal the remote processors, and on several SoCs it
-registers the CPU clock controller as its child. Unbinding it through
-sysfs cannot be undone safely: a mailbox client that is not unbound
-first (no device link to it, as with fw_devlink=permissive) keeps a
-pointer into mbox_chans of the devm-allocated driver data and passes it
-to mbox_send_message() after it has been freed. Removing the module,
-possible while no client holds a channel, unregisters the clock
-controller the CPUs run from.
+The channel is freed by the release callback of its kobject, which
+vmbus_add_channel_kobj() initializes. When kobject_init_and_add() or
+sysfs_create_group() fails there, it calls kobject_put(), which frees
+the channel (kfree_rcu()). Its callers then use the channel and free it
+again: vmbus_add_channel_work() unlinks and unmaps it under
+channel_mutex and calls free_channel(), which puts the kobject a second
+time, and vmbus_device_register() unregisters a device whose driver may
+still close the channel.
 
-Do as qcom-ipcc does: suppress the bind attributes and drop the module
-exit. remove() stays, as the device is still unbound when a supplier
-it has a device link to (its PLL) is unbound, and the clock controller
-has to go before the regmap it uses.
+On the other error paths of vmbus_add_channel_work(), where the kobject
+was never initialized, free_channel() puts an uninitialized kobject:
+the kobject core warns and the channel is never freed.
 
+When vmbus_device_register() fails, putting the device runs
+vmbus_device_release(), which passes the channel to
+hv_process_channel_removal(). For a channel the host has not rescinded
+that hits BUG_ON(!channel->rescind); for one it has, the channel is
+unlinked and freed there and then again by vmbus_add_channel_work().
+
+Initialize the kobject when the channel is allocated, so that it holds
+the reference that free_channel() drops on every path, and leave that
+reference to the caller when adding it fails. Remove the attribute group
+only from a channel that is in sysfs. Detach the channel from the
+device before vmbus_device_register() puts it on failure, so that
+vmbus_add_channel_work() alone frees the channel.
+
+Fixes: c2e5df616e1a ("vmbus: add per-channel sysfs info")
+Fixes: 8bc69f86328e ("Drivers: hv: vmbus: Fix memory leak in vmbus_add_channel_kobj")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-Found while reading the unbind paths of a CPR power domain driver that
-takes its APM regmap from this device. Built with W=1 for arm64 with
-QCOM_APCS_IPC=y and =m; the module has no cleanup_module.
+Found while reading the sub channel offer path for a netvsc fix; every
+path it changes needs an allocation failure (kobject_add(),
+sysfs_create_group(), kset_create_and_add() or device_register()) to be
+reached. Built with W=1 (x86_64), clean.
 
 I used Claude (Anthropic) to help write these patches.
 
- drivers/mailbox/qcom-apcs-ipc-mailbox.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ drivers/hv/channel_mgmt.c |  8 +++----
+ drivers/hv/hyperv_vmbus.h |  2 ++
+ drivers/hv/vmbus_drv.c    | 49 +++++++++++++++++++++++++--------------
+ 3 files changed, 36 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/mailbox/qcom-apcs-ipc-mailbox.c b/drivers/mailbox/qcom-apcs-ipc-mailbox.c
-index 1a42b4712ba5c..b7d5f224b8262 100644
---- a/drivers/mailbox/qcom-apcs-ipc-mailbox.c
-+++ b/drivers/mailbox/qcom-apcs-ipc-mailbox.c
-@@ -179,6 +179,7 @@ static struct platform_driver qcom_apcs_ipc_driver = {
- 	.driver = {
- 		.name = "qcom_apcs_ipc",
- 		.of_match_table = qcom_apcs_ipc_of_match,
-+		.suppress_bind_attrs = true,
- 	},
- };
+diff --git a/drivers/hv/channel_mgmt.c b/drivers/hv/channel_mgmt.c
+index c42def04ac417..25814dbeb17d3 100644
+--- a/drivers/hv/channel_mgmt.c
++++ b/drivers/hv/channel_mgmt.c
+@@ -368,6 +368,8 @@ static struct vmbus_channel *alloc_channel(void)
  
-@@ -188,11 +189,5 @@ static int __init qcom_apcs_ipc_init(void)
+ 	hv_ringbuffer_pre_init(channel);
+ 
++	vmbus_init_channel_kobj(channel);
++
+ 	return channel;
  }
- postcore_initcall(qcom_apcs_ipc_init);
  
--static void __exit qcom_apcs_ipc_exit(void)
--{
--	platform_driver_unregister(&qcom_apcs_ipc_driver);
--}
--module_exit(qcom_apcs_ipc_exit);
+@@ -662,11 +664,7 @@ static void vmbus_process_offer(struct vmbus_channel *newchannel)
+ 		if (newchannel->offermsg.offer.sub_channel_index == 0) {
+ 			mutex_unlock(&vmbus_connection.channel_mutex);
+ 			cpus_read_unlock();
+-			/*
+-			 * Don't call free_channel(), because newchannel->kobj
+-			 * is not initialized yet.
+-			 */
+-			kfree(newchannel);
++			free_channel(newchannel);
+ 			WARN_ON_ONCE(1);
+ 			return;
+ 		}
+diff --git a/drivers/hv/hyperv_vmbus.h b/drivers/hv/hyperv_vmbus.h
+index 33923621a5a3f..9ae5138065df6 100644
+--- a/drivers/hv/hyperv_vmbus.h
++++ b/drivers/hv/hyperv_vmbus.h
+@@ -413,6 +413,8 @@ int vmbus_add_channel_kobj(struct hv_device *device_obj,
+ 
+ void vmbus_remove_channel_attr_group(struct vmbus_channel *channel);
+ 
++void vmbus_init_channel_kobj(struct vmbus_channel *channel);
++
+ void vmbus_channel_map_relid(struct vmbus_channel *channel);
+ void vmbus_channel_unmap_relid(struct vmbus_channel *channel);
+ 
+diff --git a/drivers/hv/vmbus_drv.c b/drivers/hv/vmbus_drv.c
+index c8330fffb138c..bfdd942caa88d 100644
+--- a/drivers/hv/vmbus_drv.c
++++ b/drivers/hv/vmbus_drv.c
+@@ -980,9 +980,12 @@ static void vmbus_device_release(struct device *device)
+ 
+ 	hv_debug_rm_dev_dir(hv_dev);
+ 
+-	mutex_lock(&vmbus_connection.channel_mutex);
+-	hv_process_channel_removal(channel);
+-	mutex_unlock(&vmbus_connection.channel_mutex);
++	/* No channel when vmbus_device_register() failed: its caller frees it */
++	if (channel) {
++		mutex_lock(&vmbus_connection.channel_mutex);
++		hv_process_channel_removal(channel);
++		mutex_unlock(&vmbus_connection.channel_mutex);
++	}
+ 	kfree(hv_dev);
+ }
+ 
+@@ -2095,22 +2098,19 @@ int vmbus_add_channel_kobj(struct hv_device *dev, struct vmbus_channel *channel)
+ 	u32 relid = channel->offermsg.child_relid;
+ 	int ret;
+ 
++	/*
++	 * The kobject holds the reference that keeps the channel alive, taken
++	 * in vmbus_init_channel_kobj(). On failure it stays with the caller,
++	 * which frees the channel with free_channel().
++	 */
+ 	kobj->kset = dev->channels_kset;
+-	ret = kobject_init_and_add(kobj, &vmbus_chan_ktype, NULL,
+-				   "%u", relid);
+-	if (ret) {
+-		kobject_put(kobj);
++	ret = kobject_add(kobj, NULL, "%u", relid);
++	if (ret)
+ 		return ret;
+-	}
+ 
+ 	ret = sysfs_create_group(kobj, &vmbus_chan_group);
 -
- MODULE_LICENSE("GPL v2");
- MODULE_DESCRIPTION("Qualcomm APCS IPC driver");
+ 	if (ret) {
+-		/*
+-		 * The calling functions' error handling paths will cleanup the
+-		 * empty channel directory.
+-		 */
+-		kobject_put(kobj);
++		kobject_del(kobj);
+ 		dev_err(device, "Unable to set up channel sysfs files\n");
+ 		return ret;
+ 	}
+@@ -2125,7 +2125,16 @@ int vmbus_add_channel_kobj(struct hv_device *dev, struct vmbus_channel *channel)
+  */
+ void vmbus_remove_channel_attr_group(struct vmbus_channel *channel)
+ {
+-	sysfs_remove_group(&channel->kobj, &vmbus_chan_group);
++	if (channel->kobj.state_in_sysfs)
++		sysfs_remove_group(&channel->kobj, &vmbus_chan_group);
++}
++
++/*
++ * vmbus_init_channel_kobj - initialize the kobject that owns the channel
++ */
++void vmbus_init_channel_kobj(struct vmbus_channel *channel)
++{
++	kobject_init(&channel->kobj, &vmbus_chan_ktype);
+ }
+ 
+ /*
+@@ -2179,8 +2188,7 @@ int vmbus_device_register(struct hv_device *child_device_obj)
+ 	ret = device_register(&child_device_obj->device);
+ 	if (ret) {
+ 		pr_err("Unable to register child device\n");
+-		put_device(&child_device_obj->device);
+-		return ret;
++		goto err_put_device;
+ 	}
+ 
+ 	/*
+@@ -2218,7 +2226,12 @@ int vmbus_device_register(struct hv_device *child_device_obj)
+ 	kset_unregister(child_device_obj->channels_kset);
+ 
+ err_dev_unregister:
+-	device_unregister(&child_device_obj->device);
++	device_del(&child_device_obj->device);
++
++err_put_device:
++	/* The caller frees the channel, vmbus_device_release() must not */
++	child_device_obj->channel = NULL;
++	put_device(&child_device_obj->device);
+ 	return ret;
+ }
+ 
 
-base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+base-commit: d5b89d55a322b632e2b465b392a4c1d9d338db9c
 -- 
 2.53.0
+
