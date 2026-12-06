@@ -1,82 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796560899;
-	b=5QfNae1gg9OJqIX42AI6MNxHv9fzDE2LIAJI/gSaqJYlxama5ExPMYtOyqUbuZ5QbaEp
-	 EHqO2IycGtBRRMy2h/bYrAYBVrK1VpG3j1gA0/kgwOCPi4bUc6+mK8iEwzNkxTRp9Go9/
-	 nHjP469rszcK6QQVgfe1RW5hJsMWsMqMWRFcY9qgSSj6ESreCWC2Rrt0uKiIwEvB4lKSA
-	 EuUadmLrgzXBwPiIaEXem3WOFKNxAaHq1sfjiNRjEOZXr2n9obJqib3EvVpA/zzVH4ld1
-	 xOLZWTIzPsV8x6KI6Li8JGPGqQ9tFaH98fdBDocqb4IomW08Sj5xsJyaii51CwEJICQ==
+	t=1796560904;
+	b=KRR5IwWZx+Hw1LoYHCgzaF8banTM8SdSBEy6SexM94ksiP8/g+T8wLcjuNG6Gkz2WZW0
+	 tgsOl0rOcurh+/UV4Ja7Byz/7E/TyQ083rPXs3yyRC3oE1HgQnFMZEUrUBQY7L0HJB7kt
+	 kQvmFQ4fONn0GmZRRvfbVnZ49jIZSNyFRB/VP4pb7TDdjidTC9qNXCl37NhivTkG0txnK
+	 32Ax9+VQiDJUuWH3A3qnYEMlqJn3/7+95VKMvtFicgChqdR44jnPOYa/iLBvGYMxyHNjs
+	 PZ96b5PvOA25DQdHqnwPtxZirKqVcgg7xPctqkjsx0D0PVgihT5VQm6ZsztgLhMU2vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796560904;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3gkULCcYd+3gsR6CX9U1MSJxadwdgMt1ucQbe+SIdm0=;
-	b=fAxLTgdafK8F6a7FX2yUArg3uxC70g41FpqmjBeL7xS+I7BURiou7QDHtqW9maQHNzZV
-	 YDhDZPiMMxMDQ16L5F3DjVciM/Cmv8GI+L/WqNJXTJMVFuKhKdJS39SwDmQxuPqvTl01r
-	 06nsp3Lb+oGlIeFWm/noD0KKH4rLwouB+j+XqpY6RLvaSuKctpqFBlIbzkjOebjJAI1mj
-	 SViqd+ahozt/Sy1uf5F61sKXjE5bkYAELr2o4US+kacdB6WryjT4Niz65LJxSb1ltwn/S
-	 wigIKoiQM2CElfSiT73BK2lXRNPl9yh2JfQxyOMm9cHrXHPgy/Q4M6XDXCQ0U2bfEIg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9/aBuvSjrtshc5FCqbJSo0gpIbnpurREC1PFDaXM0hw=;
+	b=nIYOZclFBstkvbVGzD7veQFm7nyQVak93snGy2Fqn39S+RphfpeBPC7WCtJWrIer9Zwz
+	 y1vuIUof87+EJwSK2aJrlXQ0kltn+A54LesjtC31+Q+sZpOGSnpzOM8n6AOuVmYndZEy0
+	 38oYk1gi3VVRxJHlIjSFc7iynJ4AHFwN2c9Y8kJzgSdt5IsDcI7D5Kp6qOfXPP0KK8dQg
+	 EChxVzy84bN6aWEmglfifmHL1MInlwIew6tm8Y4hBnc7fmZcNoyLgOf9jn+kjUB2wssQz
+	 hZXUUArCl1Ar+EreJ15wftEZ8bZ82HCwa8vut31W7NLAFvpDewhV1UrjAZkIn5T9Wbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iiitd.ac.in;
 	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=NyvzmT4t;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=UPq2WkRE;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A254606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 12:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A254606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C6A606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 12:41:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08C6A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=NyvzmT4t
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-385d8a00598so3445643eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 04:41:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=UPq2WkRE
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3282db206d3so1937164eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 04:41:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796560897; x=1797165697; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3gkULCcYd+3gsR6CX9U1MSJxadwdgMt1ucQbe+SIdm0=;
-        b=NyvzmT4tltIfL/IsTAbgwTLDyYiM0H5dxzUrwL4XLnemcGpXzDkRkwI4rO1kAIpMWu
-         ZKD5qGw4vA1hIvOuGxbOzPOvlVRs3eZFn7Zc1q7ZScn4BFNta/jGOEOw+PrNqteqEVSl
-         PJoQeEYjG2zBKCgoQnHjF/1uCq1Cp94QW5h6M=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796560897; x=1797165697;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=iiitd.ac.in; s=google; t=1796560903; x=1797165703; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3gkULCcYd+3gsR6CX9U1MSJxadwdgMt1ucQbe+SIdm0=;
-        b=rb37r9p+vf/wR6g3kGA7ybhDAtR19YyaggpwcAKB+CS8SNiKrqJIUmMMbEEoi4IsK/
-         7QYenr9RvoVcRbDCoFmTDWCCrfrblbsJtlryxpD3aIG9a6G7uFfT1P3jgfgWt1w6CdXY
-         HcfckjVFFCcLEpHY9ArJ+Rr7u2G7LBuGXCdKghJ16JVH/Iq1xgXHCWjnSEV6x9XMiZX7
-         yhEeryfiQAnRU2UDnRMyirJwlgxn0ykqIyfEkoUU+LXXf+saXDE/5pTSlk/ywtPFmE2i
-         sTw2nmrTLPQMjYvcJdmX35WZkZVHn9iMkn3oR5VJXQS935i1vNzen0FBZ0je2AZsFmu5
-         R7+w==
-X-Forwarded-Encrypted: i=1; AL+hErH400w5llvSSdWe7QQrrkjrF7E4FGGzdxctqwofKjxfcpq1MPnoD3HtKMTgRyNcUaFSRfprmaaVImUX9xE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFIka4ja5lNkAiv1aJjwrPJmLaNuj38RkfDGCRXhkm0JziAKF0
-	dMD3xccnbK45qC7S5AW3s7AOCwtuiESHjRjLYxU6aXZs1015RV59a2XegP6MjmDv2PC93S9fRVE
-	hHaY8nPGM7Q==
-X-Gm-Gg: AZFdTZdFekGuSwOdP/jNDZ5w/rR5N1WomN7952n1jPausOczqZXlJgJOYM0J3oc3jYc
-	bWh0hUdYNsJx99IMDvxNZi6nYdB+K6e4yCq9FgJyoLSpYD9MVj1jPs9ZwC1q7BN7ItQyiPLLvyo
-	FvKJ4ixpxtr4u+HOOJeo4kXMjLQNUCGWeAoBYeo2eZPBNEromPIN9NkT42aw/RTDK87wWGPB4rP
-	krtyj+c+h+0/IOmldC1Rog4J6dHbfjCLbPC633KRxVNe/9y791LDkxB/0NhYiJ4uqFsD1oslWWO
-	JarWTLpkdEpa1MAjX2Sku9FcjzULFOChebHQ9iX3gnjfGiSjDUgHerhRLbfbcRo6YlDfvocwnsc
-	OlB1VDL+ylApXtFXFInT/Ug0wXOKGtmWazSG24IOV6XfKvDKyV3jNC1AKVBA5osjalh4RCORzQl
-	WXmnOm/Wwh3MnYlzLqzt2alp4/wXp5Cgulw80rJihaiSeztlaNnXctH9Qu9NCqw0fbEMgc0ueFw
-	TwCuxf0Lycswytr0XlRZD1fZ4D2OSKd0w+8ItWxQXxp9L+qvQQ1+q3u1ab5SWGM8ZtDJ7PRmYd7
-	S52x5iIqQNRPmUqrrI+IMDKFUop1dlSzK+HGBV2aPYo6u7UXn5wtB45hOOn0KsuH9SozneOu7mS
-	fMcAGY6TP0FC3V+wR1qk36x0KCgR18K3i02L5QoiK/6HjqDKjD1yncYxm5e8OlwqmEqBKzMLWhC
-	pcIKLaKTKFQg==
-X-Received: by 2002:a05:7301:f24:b0:386:b0ea:327d with SMTP id 5a478bee46e88-38751fc5337mr8273392eec.5.1796560897395;
-        Sun, 06 Dec 2026 04:41:37 -0800 (PST)
+        bh=9/aBuvSjrtshc5FCqbJSo0gpIbnpurREC1PFDaXM0hw=;
+        b=UPq2WkREePSQNNRqLQvcb8LJXEQHkvQsS4utWOv9oX4Xq/aQdI+inEllEQ3kJAikHu
+         2FTHFfVmKbWXXlu6iHk3IY2ETndSGDGopDF0Pln4IqwTTjLVkfJjjQaKrjFNmwZqMbzO
+         xIayW936LCQDkdSEdP8L+2A4oWpFGsEc19a3Y=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796560903; x=1797165703;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9/aBuvSjrtshc5FCqbJSo0gpIbnpurREC1PFDaXM0hw=;
+        b=nAh/RoTeXWa/rUIr80bD09JkRA9Wb2bjEISxtyjbtZl79YjvqTHqmd2k13alyIva4V
+         IXtJmxMKqh3K4DwVFnrQR4q4Ud4uNkc+sicW2YO91CnFAdOwgY2C06bbZnMw2XP5upQj
+         d/Wwku+Z6KlulQRHdwYBJkR8PcjhnO/jN46Jr7VBIj8P9/ikCs7pRUffLJ2sfrVAjnYD
+         1IxzCN9dvgdQvSHa8gMeQ9s1o0tdxRKm6fFeYx6+bSACSUjk7OcJqFBJQ8xyACGLA0BQ
+         4zYc4cPc7Cl97wtxX3C4tg0gSjHYLdLQp3LMAbKoSbXkbsJVTCMNqB/KgvJm0o3kRzNa
+         ul+w==
+X-Forwarded-Encrypted: i=1; AL+hErFFQlmZIPh7tc+hMiKxxxSKx3W79zsCYOo0mg9P9jqFRQuSPEfmh751ATLLP8GdyxHD7ZfJdJjnp9C35SU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFY9MHp0ofKRnpM3tdvLWlhG3htlaftIFblolwMRv5HW8mrMHyg
+	pRL0DiB1xCY0M1A/MFHjHAeyIq+Uy8+Vi5TP9sdPPsSmlm2SNpQFhc6llWUlhtbP+2o=
+X-Gm-Gg: AZFdTZfz1AKEP+D1leL4IWnd8kBac0D47sE8zzc43bu4Nt1SEEWXT24j6YdrhOctrau
+	n2Gwdt59QrlPjuiGPYhZ5JssvhY8NqHWIEOKzoF/f3p39rypUgQkKIQR6hALfW2rRnHQbryKIVA
+	y8SO7EOU2VboFnYKMF5lak9r5nql+LQX2HBIwPZqElF0AFVh4p0z+P5HpXLpXw7C4MGjFBRP8b+
+	5647PtyTiVx52wlUw3QLSdSPrdmRl1SnEcgnT2iFEv++R91ldS2U6OkuEnCzPThcnao62ZmebM6
+	s53X/iGRJuxQRmoSxq6allZIOCLTDGqaKoKiT2qjij3bePQJVWecTtgQzvPPTE9VZ/zzLIdFpAr
+	sJkOYWckesR/iCsThbj8IXNUCF/B6aee4PvtmRoydkhXR+yhOKVnrpyB107hGUPWxlBu43fFEUO
+	FWo4PUB62VTlaA5DXzNM/tCRotMO2AH/NKqeAL4+fePMACMw5vx2NvvD2b0Zy2U0Z+9szSQ7ya1
+	YP/MUPvFiDt1XM9P/n01ECO7sTA7dxLNaot6E+3k6hl2YWtC2/y0z1l7ObQKX6GYVx7+gl+SS9k
+	YqQcZZb+Std+CEzjlzcm25PGA0IOiyE103J19jN/9U/v0annRr9ScSRWvC87429k/z6hj+qlNPE
+	JRZCfAeASx4VG35FPR/TCHGCqGu1x4EDhHeLWnK6IHh5Vvu/I2HSNYgGly0wPhr8w
+X-Received: by 2002:a05:7301:4307:b0:386:e4ce:7524 with SMTP id 5a478bee46e88-38752199bd4mr7085067eec.36.1796560903101;
+        Sun, 06 Dec 2026 04:41:43 -0800 (PST)
 Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm30002415eec.24.2026.12.06.04.41.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm33550289eec.19.2026.12.06.04.41.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 04:41:36 -0800 (PST)
+        Sun, 06 Dec 2026 04:41:42 -0800 (PST)
 From: Piyus Kedia <piyus@iiitd.ac.in>
 To: Carlos Maiolino <cem@kernel.org>,
 	linux-xfs@vger.kernel.org
@@ -84,10 +83,12 @@ Cc: "Darrick J . Wong" <djwong@kernel.org>,
 	Ibrahim Hashimov <security@auditcode.ai>,
 	linux-kernel@vger.kernel.org,
 	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [BUG] xfs: buffer log item recovery indexes regions by the dirty bitmap without a bound
-Date: Sun,  6 Dec 2026 18:11:31 +0530
-Message-Id: <xfs-log-buf-regions.20261206@iiitd.ac.in>
+Subject: [PATCH] xfs: check buffer log item regions against the dirty bitmap in recovery
+Date: Sun,  6 Dec 2026 18:11:38 +0530
+Message-Id: <20261206124138.1307637-1-piyus@iiitd.ac.in>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <xfs-log-buf-regions.20261206@iiitd.ac.in>
+References: <xfs-log-buf-regions.20261206@iiitd.ac.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,48 +100,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+xlog_recover_do_reg_buffer() copies one logged region per run of set
+bits in a buffer log item's dirty bitmap, and
+xlog_recover_do_inode_buffer() reads each di_next_unlinked from the
+region of the run that covers it.  Both find the region by counting
+runs into item->ri_buf[], but ri_buf[] has as many entries as the
+item's blf_size asked for when xlog_recover_add_to_trans() sized it,
+the item may have been committed with fewer, and nothing ties either
+number, or a region's length, to the bitmap.  Only ASSERTs check them.
 
-Mounting an XFS image whose log is dirty replays the buffer items in
-the log, and both ways a buffer item is replayed find the logged
-region for each run of set bits in the item's dirty bitmap by counting
-runs into item->ri_buf[], without checking that the region exists or
-that it is as long as its run.  Our fuzzer found two out-of-bounds
-reads this way, both inside mount(2).  The code is identical in
-7.4-rc5, mainline and xfs/for-next, and the line numbers below hold
-for all three.
-
-xlog_recover_add_to_trans() sizes item->ri_buf[] by the item's
-blf_size (xfs_log_recover.c:2235), and the item is committed with
-however many regions arrived, ri_cnt <= ri_total; 2094dab19d45 ("xfs:
-fail recovery on a committed log item with no regions") rejects only
-ri_cnt == 0.  Each image below is one filesystem whose dirty log has a
-field of its items changed and the record's CRC recomputed; the same
-log written back unchanged recovers and mounts on every kernel we ran.
-
-xlog_recover_do_reg_buffer() copies one region per run of set bits in
-blf_data_map, and nothing bounds i:
-
-  fs/xfs/xfs_buf_item_recover.c:480
-	i = 1;  /* 0 is the buf format structure */
-	while (1) {
-		bit = xfs_next_bit(buf_f->blf_data_map, ...);
-		...
-		if (item->ri_buf[i].iov_len < (nbits << XFS_BLF_SHIFT))
-			nbits = item->ri_buf[i].iov_len >> XFS_BLF_SHIFT;
-		...
-		memcpy(xfs_buf_offset(bp, (uint)bit << XFS_BLF_SHIFT),
-		       item->ri_buf[i].iov_base, nbits << XFS_BLF_SHIFT);
-		i++;
-		bit += nbits;
-	}
-	/* Shouldn't be any more regions */
-	ASSERT(i == item->ri_total);
-
-813f8136a2ce ("xfs: bounds-check buffer log item's dirty bitmap")
-bounds each run by the buffer, not by the regions.  A buffer item with
-one data region (blf_size 2) and a bitmap of every other 128-byte
-chunk:
+Commit 813f8136a2ce ("xfs: bounds-check buffer log item's dirty
+bitmap") bounded the bitmap by the buffer.  A buffer item with one
+region and a bitmap of several runs still reads ri_buf[] past its end
+when a crafted image is mounted:
 
   BUG: KASAN: slab-out-of-bounds in xlog_recover_do_reg_buffer+0x235/0x580
   Read of size 8 at addr ffff8880216d70e8 by task x/9437
@@ -149,36 +121,13 @@ chunk:
    xlog_recover_items_pass2 (fs/xfs/xfs_log_recover.c:2020)
    xlog_recover_commit_trans (fs/xfs/xfs_log_recover.c:2089)
    ...
-   xlog_recover (fs/xfs/xfs_log_recover.c:3506)
    xfs_log_mount (fs/xfs/xfs_log.c:621)
-   xfs_mountfs (fs/xfs/xfs_mount.c:1051)
   The buggy address is located 8 bytes to the right of
-   allocated 32-byte region (kmalloc-32: ri_buf[] of two entries,
-   xlog_recover_add_to_trans(), xfs_log_recover.c:2236)
+   allocated 32-byte region (kmalloc-32, xlog_recover_add_to_trans())
 
-That is ri_buf[2].iov_len; ri_buf[2].iov_base, the 8 bytes after the
-array (without KASAN, the start of the next kmalloc-32 object), is
-then the memcpy() source at :549, and in all three of our runs and
-both of the fuzzer's it was not a valid pointer:
-
-  Oops: general protection fault, ... non-canonical address 0x9a025400000010
-  RIP: 0010:memcpy_orig+0x16/0x140
-   xlog_recover_do_reg_buffer (fs/xfs/xfs_buf_item_recover.c:549)
-
-xlog_recover_do_inode_buffer(), for XFS_BLF_INODE_BUF items, counts
-runs the same way into item_index and reads each inode's
-di_next_unlinked from its run's region, at its offset in the run:
-
-  fs/xfs/xfs_buf_item_recover.c:700
-		logged_nextp = item->ri_buf[item_index].iov_base +
-				next_unlinked_offset - reg_buf_offset;
-		if (XFS_IS_CORRUPT(mp, *logged_nextp == 0)) {
-
-Neither item_index nor the offset is checked against what was logged.
-The unlink of a file logs one 128-byte region of its 16 KiB inode
-cluster buffer; with that item's bitmap moved to chunks 3 and 4, inode
-1's di_next_unlinked (buffer offset 608) is read 224 bytes into the
-region:
+and then memcpy()s from the iov_base it read there.  In
+xlog_recover_do_inode_buffer() a run longer than its region has
+di_next_unlinked read past the region:
 
   BUG: KASAN: slab-out-of-bounds in xlog_recover_do_inode_buffer+0x29a/0x4c0
   Read of size 4 at addr ffff88801cd77fe0 by task poc/9456
@@ -186,96 +135,88 @@ region:
    xlog_recover_buf_commit_pass2 (fs/xfs/xfs_buf_item_recover.c:1100)
    xlog_recover_items_pass2 (fs/xfs/xfs_log_recover.c:2020)
   The buggy address is located 96 bytes to the right of
-   allocated 128-byte region (kmalloc-128: the logged region,
-   xlog_recover_add_to_trans(), xfs_log_recover.c:2209)
+   allocated 128-byte region (kmalloc-128, the logged region)
 
-With chunks 1 and 4 instead (two runs, one region) ri_buf[2] is read
-past its end at :700 and its iov_base dereferenced, a general
-protection fault as above.  The fuzzer set XFS_BLF_INODE_BUF on 4 KiB
-buffer items of one 128-byte region with a run over chunks 1 to 31:
-the read was 480 bytes into the region, and KASAN called it
-use-after-free once and out-of-bounds once, after what lay there.
+and a second run with no region left reads ri_buf[2] past its end, as
+above.
 
-Impact - who can trigger it
+Stop at a run that has no region left in both, and check that
+di_next_unlinked lies inside the region it is read from.
 
-  - A crafted XFS image with a dirty log has to be mounted; all of the
-    above happens inside mount(2), before the filesystem can be used.
-    XFS is not FS_USERNS_MOUNT, so mount(2) needs CAP_SYS_ADMIN in the
-    initial user namespace: root, or a service that mounts on a user's
-    behalf.  We have not tested whether desktop auto-mounting of
-    removable media mounts such an image.  Recovery runs at every mount
-    of a dirty log but -o norecovery (which has to be read-only); a
-    read-only mount (MS_RDONLY) replays the log too (we measured that
-    with a dquot item).  The image chooses its own geometry and
-    contents.
+We found this with a syzkaller-based fuzzing harness driven by an AI tool.
 
-  - What is read, and what it feeds:
-    1. xlog_recover_do_reg_buffer(): one 16-byte struct kvec per run
-       beyond the item's regions, past ri_buf[] (16 * blf_size bytes,
-       kmalloc).  Its length and pointer become the length (at most
-       the run, which 813f8136a2ce keeps in the buffer) and the source
-       of a memcpy() into the metadata buffer being recovered.  Every
-       run of ours and the fuzzer's ended in a general protection fault
-       there.  By the source, if the bytes past the array hold a kernel
-       pointer, the memcpy() copies that kernel memory into the buffer,
-       which recovery then writes to the image if the buffer's verifier
-       passes; we have not tested that.
-    2. xlog_recover_do_inode_buffer(): 4 bytes at the region plus the
-       field's offset in its run, up to the buffer's length (16 KiB
-       here) past a region of 128 bytes, or a struct kvec past ri_buf[]
-       as in 1.  A non-zero value is stored as that inode's
-       di_next_unlinked, the inode's CRC recomputed and the buffer
-       written back (by the source); in our runs it read 0, which XFS
-       rejects, and the mount failed.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Closes: https://lore.kernel.org/r/xfs-log-buf-regions.20261206@iiitd.ac.in/
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Tested on ksmbd-for-next (d70570cf8003), whose fs/xfs is identical to
+mainline master (9437ee8b6cf6) and to xfs/for-next (ab1a77ab136c),
+where this applies as is; KASAN, the same config and image before and
+after.  A dirty log with one field changed and the record CRC
+recomputed:
 
-Seen on 7.4.0-rc5 (each read twice) and REPRODUCED ON UPSTREAM: on
-ksmbd-for-next (d70570cf8003, 2026-12-04), our upstream base, whose
-fs/xfs is identical to mainline master (9437ee8b6cf6), with KASAN.
-fs/xfs/xfs_buf_item_recover.c is also unchanged in mainline
-c3500c5ef648 (2026-12-04) and in xfs-linux for-next (ab1a77ab136c),
-where the patch applies as is.
+  before   buffer items of one region given a bitmap of every other
+           128-byte chunk: KASAN at :518 in 3 of 3 runs, then a general
+           protection fault in the memcpy(); the unlinked-list inode
+           buffer item's bitmap moved to chunks 3-4: KASAN at :702 in
+           3 of 3; chunks 1 and 4: KASAN at :700 and a fault, 1 of 1
+  after    no report; the mount fails with EUCLEAN and the messages
+           added
+  control  the same logs written back unchanged: both kernels recover
+           and mount
 
-Same config and image before and after, the patch the only change;
-one boot per run, the fuzzer's own program included where it had one:
+ fs/xfs/xfs_buf_item_recover.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-  without the patch                                    KASAN report
-    reg_buffer: bitmap of every other chunk           3 of 3, + fault
-    inode buffer: run 96 bytes past the region        3 of 3
-    inode buffer: two runs, one region                1 of 1, + fault
+diff --git a/fs/xfs/xfs_buf_item_recover.c b/fs/xfs/xfs_buf_item_recover.c
+index 57929f115055..5b973aebbe44 100644
+--- a/fs/xfs/xfs_buf_item_recover.c
++++ b/fs/xfs/xfs_buf_item_recover.c
+@@ -486,6 +486,19 @@ xlog_recover_do_reg_buffer(
+ 		nbits = xfs_contig_bits(buf_f->blf_data_map,
+ 					buf_f->blf_map_size, bit);
+ 		ASSERT(nbits > 0);
++
++		/*
++		 * Each run of the bitmap is copied from the next logged region,
++		 * but the number of regions is the item's own blf_size, and
++		 * nothing ties it to the bitmap.  Do not index past the regions
++		 * the item has.
++		 */
++		if (XFS_IS_CORRUPT(mp, i >= item->ri_cnt)) {
++			xfs_alert(mp,
++				  "Too few regions (%d) for buffer log item bitmap at daddr 0x%llx.",
++				  item->ri_cnt - 1, xfs_buf_daddr(bp));
++			return -EFSCORRUPTED;
++		}
+ 		ASSERT(item->ri_buf[i].iov_base != NULL);
+ 		ASSERT(item->ri_buf[i].iov_len % XFS_BLF_CHUNK == 0);
+ 		/*
+@@ -688,6 +701,22 @@ xlog_recover_do_inode_buffer(
+ 		if (next_unlinked_offset < reg_buf_offset)
+ 			continue;
+ 
++		/*
++		 * di_next_unlinked is read from the logged region of this run,
++		 * at its offset in the run.  Neither the number of regions nor
++		 * their lengths are tied to the bitmap, so make sure the field
++		 * lies inside a region the item has.
++		 */
++		if (XFS_IS_CORRUPT(mp, item_index >= item->ri_cnt ||
++				   next_unlinked_offset - reg_buf_offset +
++				   sizeof(xfs_agino_t) >
++				   item->ri_buf[item_index].iov_len)) {
++			xfs_alert(mp,
++				  "No logged region for inode buffer offset %d at daddr 0x%llx.",
++				  next_unlinked_offset, xfs_buf_daddr(bp));
++			return -EFSCORRUPTED;
++		}
++
+ 		ASSERT(item->ri_buf[item_index].iov_base != NULL);
+ 		ASSERT((item->ri_buf[item_index].iov_len % XFS_BLF_CHUNK) == 0);
+ 		ASSERT((reg_buf_offset + reg_buf_bytes) <= BBTOB(bp->b_length));
+-- 
+2.34.1
 
-  with the patch, kasan_multi_shot on: no report, alone in two
-  boots that each ran every trigger above (and the fuzzer's bitmap),
-  and together with our other log recovery fixes in three more (one
-  of them the fuzzer's own programs).  Each mount fails with EUCLEAN
-  after an XFS_IS_CORRUPT() report and one of
-
-    Too few regions (1) for buffer log item bitmap at daddr 0x0.
-    No logged region for inode buffer offset 608 at daddr 0x24c0.
-
-  controls, the same logs written back unchanged: both kernels recover
-  and mount.
-
-Not covered by the patch, by the source and not run: the buffer
-format's blf_flags is read by xlog_recover_buf_reorder() before
-xfs_buf_log_check_iovec() checks the format region's length in pass 1,
-and xlog_recover_add_to_trans() reads the size field of a first region
-that may be 1 to 3 bytes long.  We can send a patch for those.
-
-A patch follows in reply to this mail.  In both functions it stops at
-a bitmap run that has no region left, and in
-xlog_recover_do_inode_buffer() it checks that di_next_unlinked lies in
-the region it is read from; the mount then fails with EUCLEAN and the
-corruption report.
-
-We are reporting four related log recovery bugs separately, each with
-its own patch: inode items whose fork regions are missing, an
-unchecked inode ilf_boffset, an unchecked dquot qlf_boffset, and the
-inode buffer verifier's inode count.
-
-This was found by AI-driven fuzzing built on top of syzkaller; its
-analysis was then checked by hand against the code, and every access
-above was reproduced.  The reproducer is one program that carries its
-filesystem image, and we are happy to send it on request.
-
-Kapil Vaswani
-Piyus Kedia
