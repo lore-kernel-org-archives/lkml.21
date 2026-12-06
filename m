@@ -1,100 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796564966;
-	b=PkCXAmSv8xveWWSNXDKTUThsl9Ol8VCCk1F2qL1Qb15e5KCOCcqehFwhmo14s7oxc3R/
-	 TM3OpPHUTP7/LyVmpdfVa3DuGT7Vanm4b45hKdlmFfzE/PoJ4GQYIfflZ65GmqYBXQI2B
-	 a9bRKrVrdpqXwXC0X08llAOTGc5+A9JgJAJDujLsHS0YjZzV9aRwL2vSZucgcXyE81OYr
-	 0joma9b6hpefxHnC4nwpQh7DED0CwLOZ5BCawCWkOyDLYSsmGfDBNyMy4GLgDTElbZ9GC
-	 xTvDbylCcN/MBD9N3pjoyJEdTagpSLF9bGeXw+gQgRf54xi5DAloS9ZOY/QejCgefyA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796564966;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796565134;
+	b=KswjBiFWYa3zBdd4QOJtaYYW90w5Fz3UsW+2TWMf+0Fv0ryFxKMTKveHiVTgD3dWkLcO
+	 GZWOj0HlM3kBfvXejYiQXP4dl5xp5+VdUc5rZeaEDm7sMPDvuJmeus/TZ3zUpap7800W8
+	 eOD3VpK6myqyoAxkrbgeJNJzg0XQc2BdsJBRtGnPUdCt5DCtAXblauks3nHEBB38/MobC
+	 Vmvek4lkF+HEZirdnmFQ1Z4HvEV/3rrXgEKFfJN9xQaCWH0lqx3XeFcTbJFp7iTI0yHW8
+	 qkuobCzAeQG3Z7XQsbbdf9m9MBsQXG2Ote4cI2MS37Hi6Bk/5vPjgSkSg4Q7atYn0hg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cQUGuPz5uzh+NJJRLejQj2schX1q7Ur6wQitgN0GSPo=;
-	b=wsvl/On2KEEcrtU3kFh3sdbAUOn/oFf1/yiBKnIxFSMXDcgCyZg5peoe6FifdNHXjyiZ
-	 2vM7uIpOPy1/xuh8M6Qy7/kjXkzq+sb+ga5VWdRQr9j736buTV9cnmUwGRykq+9ep01oL
-	 tlX2Xg0xd9ABnQZ6oJJNdCY41ELEcksMgzw0LGlwAkEDkMmbPthfxtMV+LembU18gQUxn
-	 IcXGzYrl18LkAkWr6ypdZye4fsyLZFX31wbsTMPEJ+vGp6xhbJMRa5CMb5cEtWuzp3sRD
-	 NeR4gV/i93W/nHhZmHD5avDliwxyig8mToznMu+MHL7hrtHJAuPIZ6L4DZFJHMTDr5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vYs5olmt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=5D6SHiixSRkUTGTYp+OVZPiqyP5C/J1QJJ43NXm8MLM=;
+	b=z5DcxWY1REZ68+OmavXguzas9GiMW4c9Qf0HXsn9zcc85vDpdcJvcG1bnH5Pp3tK1h+O
+	 eQk8vCU0ORd00aZvOkqoK/7pLf+aXwy4H/cAnUXWFEsILkW/GhklfZ440G3I6bLhWkIbo
+	 ZjjafaYulzfQSnWePrlS//FsSLg4AfF9MnFMdxEb0LOrt4i9o/4OzEcHI6q8LrqRh76j5
+	 VOacN0EwRKw8XSv2lVH93jZtYh/MZuLVHAy65dmryP/S19ZdPET2iR1EA+I3vAUe8f1Mx
+	 PEjIVIN5HxLuSZgbpZiEA1df+O1Is86H+132oF+/MVlSyyEllKjAK+QbQPvLjGQgbsw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Bju68uDJ;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C84606A680
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 13:49:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56C84606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81BB1606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 13:52:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81BB1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vYs5olmt
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso3017285a12.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 05:49:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796564963; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AdPFgZM3enZzPQybmBvLG7f1JXqrWdvIw6c/5W1K0YAu5dOeeE3M3akRtXvQJp7WBb
-         Meya2i29EEAj5g/BcN6UqEyWWLEKcXKy+ftB6AYeMC6LyGKlH01qz1L6I9xj4z/ARPXF
-         p6s51OlMohV6qQBVjJ4gLB8L6CaI1fcMZVIPs6TEDCSvcKzJm2b4HxEk7/UVvjS72fDn
-         Ju9hFWk/vTjPrC6s+/nR4sHdB6M7J/5gEI2r8XiDAApixmHOf6+v2gGJvRhorwO4Jxsr
-         Z7J9nggyjH6USyWC76cv+Vk22nWT1V3YXmicH8rnOmwReUWCQVzSA9Ut76dqgMflXZHH
-         p5JQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cQUGuPz5uzh+NJJRLejQj2schX1q7Ur6wQitgN0GSPo=;
-        fh=yfcIdWcSjIkRJ4F45Oz/VTbl14eVVCWQ+gVEwWR17n4=;
-        b=kc3RPrmwj2GTOdw33p7bT0vaxGLHG3ogu1e/MvOCS9JEkLXkzYvAg9xi4i7q/CPHtB
-         oK7zqH3x1sH47pvI8mtL4uVku26Iwx0YJqgvDGMfZ8SrCx8r+EY16mJEjWhRlN1seo4U
-         FY7ACnF4gf9iT+nYZ4GV5z3IFA++EDd8LnLi1Q7aeXlXCrWaDzQdJjxec0mkh3giRzeE
-         doTedzbdrX8BpuY5CQZPGgpkXPRjVJKg08dayHDC0GlqQ/RHZZ5yWwYzxK4DCbYl1DjN
-         Ifvn6Ckg49bcheja3ptsjiPjFka+bn7Qsnn65BSZvFArpFUSxfQdsCMXlmb/0okWRyHU
-         T01w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Bju68uDJ
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c526cd606f0so241504766b.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 05:52:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796564963; x=1797169763; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=bairaktaris.de; s=google; t=1796565133; x=1797169933; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=cQUGuPz5uzh+NJJRLejQj2schX1q7Ur6wQitgN0GSPo=;
-        b=vYs5olmtiCLM6dHUfIB36mvEv70YpOTTylxUPTGFfCEhS0T5dtuI040xv+qUPuKsWX
-         eHv6tAb9f7pbjr3HUHJi7D7AbLn9KZdVU+qcd8AJw7uRbdCqVzhZdb+6LnQRsLvlXkWi
-         wkj1eNROFCvbg36Pt6HTDF0DAZbb/HKkT1ocax9ll3m/HH3Efwlc/rCVx+FB5BBQAmam
-         gZkJPeAoELVkEPzujLUyE+/sOwyWy26HwNKDFta4cvTMKkVIJko/DyYsTL7+YztOMR/O
-         IaiJheyo2OADA81ok/SGLLTPBNmSBEK1wodDxPy4qAXFOQRBevTGz/bYOZOTjAmEf344
-         4bfA==
+        bh=5D6SHiixSRkUTGTYp+OVZPiqyP5C/J1QJJ43NXm8MLM=;
+        b=Bju68uDJlkrLCQ5X6sc2oN/aEKZxBPaBliiJijuqn2svjGfm/yQpBdi2Bo0/9UV1EG
+         SMA+IRMqiK+aMH94ZEx2Wz/k/ymY0kUSJAERT19x9pNu1BfvCzeqF16wsUs8fs/icq0p
+         muaUVgql9+FJBeXHsunvp5JsHKx1qhadXsU7ROSaCeu6hW+78ITl1jGfCRqr9h/B4u5q
+         3B20mPL3R3jRvuQPrw/AxhdoJn8z0S7NOYNklVgaE6CUfsSNJh1ULm5GKzQkaA9ofnRG
+         r91A7YJsQlRzZrncE3fVbNdhMObIq9DDxpwHJDFp5EIh4ja9vEC1FEkyjUzD3YcDj6D7
+         aWxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796564963; x=1797169763;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796565133; x=1797169933;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cQUGuPz5uzh+NJJRLejQj2schX1q7Ur6wQitgN0GSPo=;
-        b=um97GLWCP0fTI+jvK0w9je0WbmKHbCwCWaGQYtPTXJyL1H4UxRFLdOlKlp77w1CIRY
-         5QxABJ8oq9GR4kGDymB5D+Oh/huwfFjqsHTe6dFFQGGd7uHsFReYdOdDnrwJslbW7c8c
-         LVAO30l7eh2A+l+bCL2tejQNQ4zckzxCqzk3fOAybk8zYCdW6rCXUZQhNk0mA/oAog+R
-         Sq8h41aAlzJjisV3UJ65AduaOVHHZFSDirkrfHQYp+wQF9OOSLyDxwjd6rTBWJYjl3wh
-         oV9B0vVGVCW8qYnE18kK69/jMBJylza1FzRRixD/Rv42NS3b1qTBd3CyzQfpxqqF1T4O
-         RI/w==
-X-Forwarded-Encrypted: i=1; AL+hErEBr2jHYa8RTURdjCzq9wwLlbkMgqcB23q4dyN8IhOtke0HhsHDbEQWE+OvMciobIkWWoV1K0RXOCa/Tdg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFITgTEOd7daVyO1O9+TaYf3VwotQH7oJ5n3UcejyZgS5vrLRd7
-	NYd6uR19ekLsiXIgO6iXDYHvIukK7gr1t7hs/u1NS/POTNmX4UWLn4tvymn76ESSXc7Sev9sOSs
-	LrR0BMnglJY2s6AwyV8koTZSsPIftJM0=
-X-Gm-Gg: AZFdTZetknc7uRG+xZo2hY2lsFeKwiUz6tPCNknHjSijoPEGqqSLI5ys5Z4IYevYAKE
-	NSFmMxVpv6aQTXUHrPGu3KBnVM7OJkI8JTx7+cpG3mhxr1cD9Cs4/M5Bc3LeagVPnTsCAmR9FqR
-	5TNlaNv4uKPK11jeSzqu/jnQN2nL2sLai1PCpKvS38eU5Kz2I57d1kCsWNHZnU3FhNULCCoF1F2
-	fm4ABIAyyB07wVLJwKESUzjCVpwYfn31XgX8RjduxHBGNanZA1HdqJ1rX+PZMEqtRdKIAa/fG0a
-	UbxTxsEQmF5vWTwuacjX/C6vSf+tQh23NsD7dn4l+SxbCnyPTXjosGTqjigEc++m2iv0UHM7mvS
-	JHrsGUYBa6vs+OtPa/Q+F8mSByRxvLzfmofvwwjv1SGFZjPqhmrcWkv62pgzZ6VcxJuDmAQ==
-X-Received: by 2002:a05:6402:909:b0:6ba:8541:e530 with SMTP id
- 4fb4d7f45d1cf-6bcc213d29cmr4018351a12.45.1796564962476; Sun, 06 Dec 2026
- 05:49:22 -0800 (PST)
+        bh=5D6SHiixSRkUTGTYp+OVZPiqyP5C/J1QJJ43NXm8MLM=;
+        b=OZpQy9y65ZXxg81aTZJ/P8TDKOoNv5Ua2OzdjFK/xWlIn+7+yZUmvmmbpxdVLCELAC
+         q+W81SDdM0AzNyE2tFkdegRmzBeNBUfc8gPONvw+M/RBYepjthHkg04VeUoAeRMO+3uB
+         RhuOulElMZh1Duu1OpCfocXzrcFhq8bN/XjGN9KJRTM0aHNHimF3SR5cP6L1F6X7T57b
+         Px5fGbYaF/DLR39/ZYpIGn5Pu67EdtPSw6vs1Rm0/L/s3JdbEYBtIo/8V8Bqi7cJ1Kwu
+         Jffj2m9SCmvrKGucS3KUYYFkMZCEo6ulGhqLJVoTqwluYjLFE+Rz2/64q35LAYcTmJe8
+         oMLg==
+X-Forwarded-Encrypted: i=1; AL+hErGebyLHd4c5WYXotlzM+mXdsfGMdJzovCvgMKfSUFXR8zg8fp7r3f64UAblgG3dF46ZJTDCZIUhE7vURPc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8XDfGLJo8PDmFvyOcYlhdjJJbVWrqY9KwI1KOeXhr8UQ0KghfM
+	ZLj6iFuQgDIqOwoEvhzRRpKG40NAyWYdw1SZExCnrIagjliQzIU7r3ul9W4j6C5hMQ==
+X-Gm-Gg: AZFdTZdnYZza1nOWnE1+dtsND1I8bamZLfTzSEIYaocJ/Zoif7IGn0bnZA1oTHczbFP
+	8tx4k1NaH6ZOFJsMuj+cml8LOONU3zqyx/FZ/OgddLKr4ml0/Uz4JTVK9+yBg2rFO5Xd5mNVQhY
+	FaE3lOEkoe5fd8/3/qmDwi2uVzUT5/hwRLPa4+X+4jtkfTpzHIczAJe5x1ZNM5p+5AOuBN4NORG
+	oDqUsCPVr44WipxuqMceUvsBsz0yfY842Ks5A7ukJvgkgFoHBGipmwVp5a8vu9jidUMdFMLn7+b
+	H96Q8dOYeHBNRgOrbX9QVaDIPSZMMutRNyvA62jDDm4AEy3Ac3ByXMEVaaV2XoE5OLmeL7oSArW
+	/B7m0O/CJ9npY/jcFmQTWRbHn+GU+3Bmv+/27a+oV4lceKnldASFI26dEMvm1S8hpoDjr+R/6p4
+	GRL7MPhsCTKA8JJUSjHIh+QZU6a/41eshB+4TNUhvjAb9ta1+pgg6Z5V59+bHKtEOPqcxgDcRQZ
+	UgM5zxiOBzIiUXLLiYAxujT3Qjc49H2PHgcmaFs00VK76W1OqGZWh08pFF3n6nvcvTaN1+jbWkY
+	EKeZL3sjvlJTrGnoBigdTSP/JWHCsNJY98Q523DnyrlxZb/FpUnDzV6JeYteh9Kfi+iYmKDEZtF
+	uECoQO9/RodThFwi7G5G/k7zoqJqAcH/bD1pApKY/gS/C5MC3dTt1RL6aDJb3Tl6PY+GQWPKBKI
+	7k7rt6gfdDIAvxvyjVik38BXibUwGahbWyeB8C1yTMthBmGIcYl+fqPw46H3xVIEhWCgxwuYDgv
+	RoWU87XgeA1W/RJz8//EX/GcDVuzEKzDNjF9y//vNsbQ4xfk5ySR8/6uVXz7RjZDT6MVGgZ6sCD
+	tZ0JSEzh4s8jNmWAvDQYmeaHeQYm6Iy/FajfEfYp3eKfU15/BptAmWTzezBIh/py
+X-Received: by 2002:a17:907:3ea0:b0:c50:aa10:d888 with SMTP id a640c23a62f3a-c52624bf93fmr405566266b.40.1796565132916;
+        Sun, 06 Dec 2026 05:52:12 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff98b.dip0.t-ipconnect.de. [84.175.249.139])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b825csm338142166b.43.2026.12.06.05.52.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 05:52:12 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: lee@kernel.org
+Cc: amitk@kernel.org,
+	thara.gopinath@gmail.com,
+	rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	priyansh.jain@oss.qualcomm.com,
+	lina.iyer@linaro.org,
+	edubezval@gmail.com,
+	quic_rjendra@quicinc.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 09/10] thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
+Date: Sun,  6 Dec 2026 14:52:10 +0100
+Message-ID: <20261206135210.3803328-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203195529.3063246-10-lee@kernel.org>
+References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-10-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,100 +114,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-4-koray.fra@gmail.com>
- <CAOQ4uxiuzwfhXMNFFvKL6ad43VU3pD7goY-SvntruazWEB9D3g@mail.gmail.com> <DND71XDB6WWM.2PTVHQZ6269O0@gmail.com>
-In-Reply-To: <DND71XDB6WWM.2PTVHQZ6269O0@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sun, 6 Dec 2026 14:49:11 +0100
-X-Gm-Features: Aa3M54qMlH8pqH6-oHOCiKCbgX1uavBt0p1aeDPUmP8tja-Onm1r8TVzZiFHLJo
-Message-ID: <CAOQ4uxhjiQxtWAbUUs5M+rJRiucczPaZAn-8j5V8AhhCbw97ag@mail.gmail.com>
-Subject: Re: [PATCH v5 03/12] fs: move fileattr sizes out of uapi and factor
- out set_preserve()
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 6, 2026 at 12:39=E2=80=AFAM koraynilay <koray.fra@gmail.com> wr=
-ote:
->
-> On Sat Dec 5, 2026 at 11:15 PM CET, Amir Goldstein wrote:
-> > On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com>=
- wrote:
-> >>
-> >> Move FILE_ATTR_SIZE_* constants from the user-facing
-> >> include/uapi/linux/fs.h to the internal include/linux/fileattr.h.
-> >>
-> >> Move old flags preservation from vfs_fileattr_set() to a dedicated
-> >> helper in preparation for the addition of masks to the fileattr API.
-> >
-> > This is a combination of two very random unrelated things so no.
-> Fair.
-> > Please move the move of flags to the definition of VER1 unless
-> > you have a good reason otherwise.
-> Yeah, I did it like this because the robot suggested it and I thought it
-> was a fine since it's a preparatory patch.
-> (Moved the SIZE changes to the uapi patch now)
->
-> >
-> >>
-> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> >> ---
-> >>  fs/file_attr.c           | 26 +++++++++++++++++---------
-> >>  include/linux/fileattr.h |  4 ++++
-> >>  include/uapi/linux/fs.h  |  3 ---
-> >>  3 files changed, 21 insertions(+), 12 deletions(-)
-> >>
-> >> diff --git a/fs/file_attr.c b/fs/file_attr.c
-> >> index cc1621d3b710..77e2f1bc22ad 100644
-> >> --- a/fs/file_attr.c
-> >> +++ b/fs/file_attr.c
-> >> @@ -175,6 +175,22 @@ static int copy_fsxattr_from_user(struct file_kat=
-tr *fa,
-> >>         return 0;
-> >>  }
-> >>
-> >> +static void fileattr_set_preserve(struct file_kattr *fa,
-> >> +                                 const struct file_kattr *old_ma)
-> >> +{
-> >> +       if (fa->flags_valid) {
-> >> +               /* FS_IOC_SETFLAGS */
-> >> +               fa->fsx_xflags |=3D old_ma->fsx_xflags & ~FSX_COMMON;
-> >> +               fa->fsx_extsize =3D old_ma->fsx_extsize;
-> >> +               fa->fsx_nextents =3D old_ma->fsx_nextents;
-> >> +               fa->fsx_projid =3D old_ma->fsx_projid;
-> >> +               fa->fsx_cowextsize =3D old_ma->fsx_cowextsize;
-> >> +       } else {
-> >> +               /* FS_IOC_FSSETXATTR or file_setattr */
-> >> +               fa->flags |=3D old_ma->flags & ~FS_COMMON_FL;
-> >> +       }
-> >> +}
-> >> +
-> >
-> >
-> > Excellent way to make the code more readable and break into
-> Nice.
-> > understandable pieces but this non trivial helpers needs a comment to
-> > explain what it does, similar to the not trivial comment that you added
-> > above FSX_COMMON.
-> Ah yeah, makes sense.
+On Wed, Dec 03, 2026, Lee Jones wrote:
+> Drop __init from ops init callbacks
 
-And for just the factor out of preserve (with matching subject), feel
-free to add
+On an IPQ8074 board (Xiaomi AX3600), unbinding qcom-tsens and binding it
+again through sysfs oopses at init_common+0x0 on 7.3.7. With this patch
+backported to 7.3 (the eight callbacks that exist there; 04/10 and 05/10
+are not needed on that tree), five unbind and bind cycles complete and
+all thermal zones read sane temperatures after each bind, with nothing
+in dmesg.
 
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-
-Thanks,
-Amir.
+Tested-by: Julius Bairaktaris <julius@bairaktaris.de> # IPQ8074, backported to 7.3
