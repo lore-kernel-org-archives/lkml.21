@@ -1,68 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.182.66.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796555103;
-	b=RgUlWDnuHSxsFwzrSWxJOa5hnIbxcRCE4FUeorJDau4qUFZ42u7HPdwyfr8vgqrHZxkv
-	 fx76mo/CSA9TR2GL4XATQWq1bZIpjUQBostuyaLxVWg/nNHyatle9EwnPktMjylYWuWKP
-	 3pN+FGjs30NWvm9oZbhtAYOioJW2JKXsD7VZOWgzVSFSMt8Bo6PSDjVmrqh6rGlla0cYD
-	 ETDw5vOgCwgwyb+G2hbH3QscLLpN0sMzBtnbC+G4bHFq/MkmmuczceK5r2+pHABY4ZfTX
-	 OFk9jvVNchAb0s3JFrIVuu8OoEDgoMRwr8IpSZlZ9WICbO+oh1ZOhmPk7evMj1L3jnw==
+	t=1796555243;
+	b=bRnwa/YeJPZgAgFsxc+yzPWCU7Ly+m8tSD5mXGGaAm9LzjTa2YgF3mbvDCUt8i8nkmrP
+	 aJQXFg+tPT+4mL0Mf6qBRFz7zDFXiu5MinlSWcURj76NtSbUL7dLqzSc/XaAS8Lh4rl6W
+	 gNHXWwayb2kGA5R+t4M0WXkRBT5Z7XMBKz0NCUAIh7aASiU9XAA/erknYXUrsJi+4/iyy
+	 USrCaT24JJ31n5BC3CXXaPqNO8vLWOAR5103TVnULEPJEv18hsNIshVxZdR9vYoF6MSwR
+	 pBUGmG/17i3rdgaviIE34jtLVNqIbu/9NVL4tHqFUJXEFeW5+ouJMLiPu/f1Ad4AGdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796555103;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spamd-Result;
-	bh=Q9tpT+nmaJEKx0INfz0HcxWopbXiMGo3i4QqHrHpIDg=;
-	b=sQcKpMHTlGeEs9mEZWSEql/oZV9vKIlZJSE4a/BH9/GvLiAUrvRsGsSZRh4T0Tw4BOeP
-	 +iCYVCxWFj3e0vIUDl1cHDs2J7IE6JzKdHZq1zCkmeeCJzSJ6tMrrt4G3FdpqKyskPc3x
-	 s7WPyNFk9pfDasaVn0mZjn4oTwHa+fR711opJSB16xjeRwuSyR8Mi5m613xoFiQTWhkKd
-	 G5E/aqB4dgD7GfAK4Y22Xp4zYJ+nJbfTt3d+rlh48hCDmGFWvUkvbY4guCO4ns7rvLEGe
-	 wdrUhx8G6Xb+cpHSTFzNcU0WOIlP1Ge15Csdd1Erft4qOpChpkMenRDTpgkS8/Ht1+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796555243;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=xYo1zMQFB3cIzyZElglDsMZ7CRWGVzJLnRDgw0ajyHI=;
+	b=SY7PVvsgWDRG10FQBN+g5f7pIRavLY3/6EtDzQl7oYLdOia2KIMAB0ZVmKNgo9b224WI
+	 tpTZzXuhNCjrP5fftFLnO2PzvYao6V+hpFrjiKtZO4TEaQw9yqoOsQT65ar/5afFor7Ch
+	 G+zYTAXyPQwV4qIMDaUlLYxsUL6l7McdkwMjH/1sJ6NOpOxkbrZBFFLOcJgZLt1Y1he/o
+	 ikBhttu1IxEs5ehsLJVXcLk/W37LGH5XtKExl/7YfB4ejYvyc34arVT3KfBZTMTY8u7jc
+	 n+40t/s+Yu700ao1yfRWc2l/GGkQxGXxvTxzJhzQXN8aguJxGpKx+0bvJOV2ez2v2Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aosc.io;
-	spf=pass smtp.mailfrom=aosc.io;
-	dkim=pass header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=hMYEPxgp;
-	arc=none smtp.remote-ip=217.182.66.161
-Received: from relay3.mymailcheap.com (relay3.mymailcheap.com [217.182.66.161])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zcFasE3Z;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VIR6Kbo0;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDFA606A321;
-	Sun,  6 Dec 2026 11:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BDFA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aosc.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aosc.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD5AB606A31F;
+	Sun,  6 Dec 2026 11:07:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD5AB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=hMYEPxgp
-Received: from nf2.mymailcheap.com (nf2.mymailcheap.com [54.39.180.165])
-	by relay3.mymailcheap.com (Postfix) with ESMTPS id 8B6103E9A2;
-	Sun,  6 Dec 2026 11:04:55 +0000 (UTC)
-Received: from mail20.mymailcheap.com (mail20.mymailcheap.com [51.38.223.107])
-	by nf2.mymailcheap.com (Postfix) with ESMTPSA id 722C840073;
-	Sun,  6 Dec 2026 11:04:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aosc.io; s=default;
-	t=1796555093; bh=Q9tpT+nmaJEKx0INfz0HcxWopbXiMGo3i4QqHrHpIDg=;
-	h=From:To:Cc:Subject:Date:From;
-	b=hMYEPxgprXWvTov2i/33yoJPQjSndWxbgYAzhOtRpYhTiKVHn7LzQzZQiuTHB5JF8
-	 cJl3l3VbbFEFhhyaGoaqtLckVfeDmS5HogCyYpJagZoDsKjzrYxB8j5jSQ9pmJwa/m
-	 LDrvkooIZiaynw1ocE3TsElbldeHpZqKSsy9jgJE=
-Received: from aosc-loongarch (unknown [113.200.174.85])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by mail20.mymailcheap.com (Postfix) with ESMTPSA id F3B2FE1E54;
-	Sun, 06 Dec 2026 11:04:49 +0000 (UTC)
-From: Haoyu Sun <shyliuli@aosc.io>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Haoyu Sun <shyliuli@aosc.io>,
-	stable@vger.kernel.org
-Subject: [PATCH] LoongArch: Avoid livelock when saving sctx_info in signal frame
-Date: Sun,  6 Dec 2026 19:04:41 +0800
-Message-ID: <20261206110441.7802-1-shyliuli@aosc.io>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zcFasE3Z;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VIR6Kbo0
+Date: Sun, 06 Dec 2026 11:07:19 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796555241;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xYo1zMQFB3cIzyZElglDsMZ7CRWGVzJLnRDgw0ajyHI=;
+	b=zcFasE3ZJNraMoF8RwwQhUJ8mNvAYXcRhCW0zV5GmpWzPsixCG6TWwo5GIs0lcJ/q2777g
+	HI9O79ru8GTUJdqhWpDXfJExOSblvNh3siMLDRw161hlbn/Zml8kXxSmpFhwKRkjQr41Jj
+	r4Jg4SX5/TUsUQSd66WKQYMOffr6r4xDmdk2fiWfqVgTXbrOTR5AIM0OgmYVxf5JFhVjW+
+	KkWBFm50PRD4QaYl25mlvwyLqjTm472S32qwDnpsp2Yawwhk50s6/i9/52Y+yrbrXM/0i7
+	HUH2wgvJNvkTDhbMPuz4Cw18CF4iFUnpyZ+4tRUPrmsgU8Jrdq+1euM2NEybag==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796555241;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xYo1zMQFB3cIzyZElglDsMZ7CRWGVzJLnRDgw0ajyHI=;
+	b=VIR6Kbo0GfqrmqaZD46gY6sskjGExnKAELl9l/s9/6V7ShUkpJdeCfHtgVdMLBGt5ptGRZ
+	VyYVt3JOJgA7+DCA==
+From: tip-bot2 for Thomas =?utf-8?q?Wei=C3=9Fschuh?= <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: timers/vdso] powerpc/vdso: Directly include the generic vDSO
+ implementations
+Cc: thomas.weissschuh@linutronix.de, Thomas Gleixner <tglx@kernel.org>,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261204-vdso-generic-include-v1-5-8f4ed31bfbbd@linutronix.de>
+References: <20261204-vdso-generic-include-v1-5-8f4ed31bfbbd@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,325 +78,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 722C840073
-X-Rspamd-Server: nf2.mymailcheap.com
-X-Rspamd-Action: no action
-X-Spamd-Result: default: False [1.20 / 10.00];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	MIME_GOOD(-0.10)[text/plain];
-	R_DKIM_ALLOW(-0.10)[aosc.io:s=default];
-	R_SPF_ALLOW(-0.10)[+mx];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	R_DKIM_ALIGNED(0.00)[strict];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	ASN(0.00)[asn:16276,ipnet:51.38.0.0/16,country:FR];
-	ARC_NA(0.00)[];
-	RCVD_COUNT_ONE(0.00)[1];
-	DMARC_POLICY_ALLOW(0.00)[aosc.io,quarantine];
-	DKIM_TRACE(0.00)[aosc.io:+];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	RCVD_TLS_ALL(0.00)[];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	LOCAL_OUTBOUND(0.00)[];
-	TEXT_WORDS_TRUNCATED(0.00)[sampled=1]
+Message-ID: <179655523957.2286038.11227499205896137610.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-In a LoongArch signal frame, each optional extended context (FPU, LSX,
-LASX, and LBT) is laid out with a 16-byte sctx_info header immediately
-preceding the context body:
+The following commit has been merged into the timers/vdso branch of tip:
 
-struct extended_context {
-  // unwritable page!
-  struct sctx_info info;
-  // --- page boundary ---
-  struct {fpu,lsx,lasx,lbt}_context ctx;
-}
+Commit-ID:     4e4e41a843c8daa54672c2298c47c6687a438afb
+Gitweb:        https://git.kernel.org/tip/4e4e41a843c8daa54672c2298c47c6687a4=
+38afb
+Author:        Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
+AuthorDate:    Fri, 04 Dec 2026 08:30:32 +01:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Sun, 06 Dec 2026 12:03:02 +01:00
 
-Currently, protected_save_{fpu,lsx,lasx,lbt}_context() write info->magic
-and info->size inside the while (1) retry loop, after unlocking FPU/LBT
-ownership. When a page boundary falls between info and ctx, with info
-on an unwritable page and ctx on a writable page, saving ctx succeeds,
-__put_user() to info->magic fails with -EFAULT, and then the retry path
-only probes ctx on the writable page. That probe succeeds and resets
-err to 0, causing an infinite livelock in kernel mode.
+powerpc/vdso: Directly include the generic vDSO implementations
 
-While one could also touch info in the retry path, the retry loop only
-exists because saving the hardware context runs inside
-lock_{fpu,lbt}_owner() with page faults disabled, so resolvable faults
-such as COW cannot be handled inline. Writing sctx_info, however, runs
-with page faults enabled: resolvable faults are handled transparently
-by do_page_fault(), so an -EFAULT here is already unrecoverable and
-should never be retried. Move the __put_user() calls for info->magic
-and info->size before the while (1) loop and return immediately
-on error.
+The inclusion of the generic vDSO implementation through compiler
+arguments is complicated and non-obvious.
 
-Found with a signal frame page-boundary scanner while investigating
-related LBT signal frame fault-handling issues:
-https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aosc.io/
+Directly include the .c files instead.
 
-I tested this patch on Loongson-3B6000 (bare metal and KVM).
-
-Antigravity assisted with writing the reproducer and translating this
-commit message.
-
-Fixes: b74baf4ad05b ("LoongArch: Add signal handling support")
-Fixes: 616500232e63 ("LoongArch: Add vector extensions support")
-Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
+Signed-off-by: Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Link: https://patch.msgid.link/20261204-vdso-generic-include-v1-5-8f4ed31bfbb=
+d@linutronix.de
 ---
-Based on top of the LBT signal frame fault handling series [1] (already
-applied). The scanner below sweeps signal-frame page boundaries across
-all save and restore paths.
+ arch/powerpc/kernel/vdso/Makefile        | 10 +---------
+ arch/powerpc/kernel/vdso/vgetrandom.c    |  2 ++
+ arch/powerpc/kernel/vdso/vgettimeofday.c |  2 ++
+ 3 files changed, 5 insertions(+), 9 deletions(-)
 
-Tested together with [1] on mainline on Loongson-3B6000 (bare metal and
-KVM): all four modes complete cleanly with other=0 and hang=0. Note that
-if you run this scanner with only this patch applied (without [1]),
-save_lo passes cleanly, while save_hi will still hit the kernel oops in
-_save_ftop_context() fixed by [1], which is expected.
-
-[1] https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aosc.io/
-
-Reproducer (scan_sigreturn.c):
-
-  #define _GNU_SOURCE
-  #include <errno.h>
-  #include <signal.h>
-  #include <stdint.h>
-  #include <stdio.h>
-  #include <stdlib.h>
-  #include <string.h>
-  #include <sys/mman.h>
-  #include <sys/prctl.h>
-  #include <sys/syscall.h>
-  #include <sys/wait.h>
-  #include <unistd.h>
-
-  void *g_prot_addr;
-  size_t g_pgsz;
-
-  /*
-   * if (g_prot_addr != NULL)
-   *     mprotect(g_prot_addr, g_pgsz, PROT_NONE);  // syscall 226
-   * rt_sigreturn();                                // syscall 139
-   */
-  extern void raw_handler(int sig);
-  __asm__(".text\n"
-          ".globl raw_handler\n"
-          "raw_handler:\n"
-          "  la.local $t0, g_prot_addr\n"
-          "  ld.d     $a0, $t0, 0\n"
-          "  beqz     $a0, 1f\n"
-          "  la.local $t0, g_pgsz\n"
-          "  ld.d     $a1, $t0, 0\n"
-          "  ori      $a2, $zero, 0\n"
-          "  ori      $a7, $zero, 226\n"
-          "  syscall  0\n"
-          "1:\n"
-          "  ori      $a7, $zero, 139\n"
-          "  syscall  0\n");
-
-  static void run_one(int mode, size_t off)
-  {
-      /*
-       * Disable coredumps for expected SIGSEGV children so systemd-coredump
-       * does not slow them down and cause false-positive hang timeouts.
-       */
-      prctl(PR_SET_DUMPABLE, 0);
-      g_pgsz = (size_t)sysconf(_SC_PAGESIZE);
-      char *base = mmap(NULL, 2 * g_pgsz, PROT_READ | PROT_WRITE,
-                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-      if (base == MAP_FAILED)
-          _exit(99);
-      memset(base, 0x41, 2 * g_pgsz);
-
-      if (mode == 2) {
-          if (mprotect(base + g_pgsz, g_pgsz, PROT_NONE) != 0)
-              _exit(98);
-          g_prot_addr = NULL;
-      } else if (mode == 3) {
-          if (mprotect(base, g_pgsz, PROT_NONE) != 0)
-              _exit(98);
-          g_prot_addr = NULL;
-      } else if (mode == 0) {
-          g_prot_addr = base;
-      } else {
-          g_prot_addr = base + g_pgsz;
-      }
-
-      stack_t ss = { .ss_sp = base, .ss_size = g_pgsz + off, .ss_flags = 0 };
-      if (sigaltstack(&ss, NULL) != 0)
-          _exit(97);
-
-      struct sigaction sa = { 0 };
-      sa.sa_handler = raw_handler;
-      sa.sa_flags = SA_ONSTACK | SA_SIGINFO;
-      if (sigaction(SIGUSR1, &sa, NULL) != 0)
-          _exit(96);
-
-      /* Activate FPU, LASX, and LBT state */
-      __asm__ volatile("movgr2fr.d $f0, $zero\n"
-                       "xvldi      $xr0, 0\n"
-                       "movgr2scr  $scr0, $zero\n");
-
-      raise(SIGUSR1);
-      _exit(0);
-  }
-
-  int main(void)
-  {
-      setvbuf(stdout, NULL, _IONBF, 0);
-      size_t pgsz = (size_t)sysconf(_SC_PAGESIZE);
-      const char *names[4] = { "restore_lo", "restore_hi", "save_hi", "save_lo" };
-      printf("Page size: %zu bytes\n", pgsz);
-
-      for (int mode = 0; mode < 4; mode++) {
-          int n_ok = 0, n_segv = 0, n_other = 0, n_hang = 0;
-          printf("=== mode: %s ===\n", names[mode]);
-          for (size_t off = 16; off <= 2048; off += 16) {
-              pid_t pid = fork();
-              if (pid == 0)
-                  run_one(mode, off);
-              int status = 0, waited = 0;
-              for (int i = 0; i < 50; i++) {
-                  if (waitpid(pid, &status, WNOHANG) == pid) {
-                      waited = 1;
-                      break;
-                  }
-                  usleep(10000);
-              }
-              if (!waited) {
-                  n_hang++;
-                  printf("[%s] off=%4zu: HANG/LIVELOCK!\n", names[mode], off);
-                  kill(pid, SIGKILL);
-                  usleep(50000);
-                  waitpid(pid, &status, WNOHANG);
-              } else if (WIFSIGNALED(status)) {
-                  int s = WTERMSIG(status);
-                  if (s == SIGSEGV)
-                      n_segv++;
-                  else {
-                      n_other++;
-                      printf("[%s] off=%4zu: sig=%d\n", names[mode], off, s);
-                  }
-              } else if (WIFEXITED(status) && WEXITSTATUS(status) != 0) {
-                  n_other++;
-                  printf("[%s] off=%4zu: exit=%d\n", names[mode], off,
-                         WEXITSTATUS(status));
-              } else {
-                  n_ok++;
-              }
-          }
-          printf("[%s] summary: ok=%d segv=%d other=%d hang=%d\n",
-                 names[mode], n_ok, n_segv, n_other, n_hang);
-      }
-      printf("DONE\n");
-      return 0;
-  }
-
- arch/loongarch/kernel/signal.c | 36 +++++++++++++++++++---------------
- 1 file changed, 20 insertions(+), 16 deletions(-)
-
-diff --git a/arch/loongarch/kernel/signal.c b/arch/loongarch/kernel/signal.c
-index 57231a4d580d..843607173935 100644
---- a/arch/loongarch/kernel/signal.c
-+++ b/arch/loongarch/kernel/signal.c
-@@ -373,6 +373,11 @@ static int protected_save_fpu_context(struct extctx_layout *extctx)
- 	uint64_t __user *fcc	= &fpu_ctx->fcc;
- 	uint32_t __user *fcsr	= &fpu_ctx->fcsr;
- 
-+	err |= __put_user(FPU_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->fpu.size, &info->size);
-+	if (err)
-+		return err;
+diff --git a/arch/powerpc/kernel/vdso/Makefile b/arch/powerpc/kernel/vdso/Mak=
+efile
+index 0d1a495..386eb37 100644
+--- a/arch/powerpc/kernel/vdso/Makefile
++++ b/arch/powerpc/kernel/vdso/Makefile
+@@ -11,19 +11,11 @@ obj-vdso64 =3D sigtramp64-64.o gettimeofday-64.o datapage=
+-64.o cacheflush-64.o not
+ obj-vdso32 +=3D getrandom-32.o vgetrandom-chacha-32.o
+ obj-vdso64 +=3D getrandom-64.o vgetrandom-chacha-64.o
+=20
+-ifneq ($(c-gettimeofday-y),)
+-  CFLAGS_vgettimeofday-32.o +=3D -include $(c-gettimeofday-y)
+ # Go prior to 1.16.x assumes r30 is not clobbered by any VDSO code. That use=
+d to be true
+ # by accident when the VDSO was hand-written asm code, but may not be now th=
+at the VDSO is
+ # compiler generated. To avoid breaking Go tell GCC not to use r30. Impact o=
+n code
+ # generation is minimal, it will just use r29 instead.
+-  CFLAGS_vgettimeofday-64.o +=3D -include $(c-gettimeofday-y) $(call cc-opti=
+on, -ffixed-r30)
+-endif
+-
+-ifneq ($(c-getrandom-y),)
+-  CFLAGS_vgetrandom-32.o +=3D -include $(c-getrandom-y)
+-  CFLAGS_vgetrandom-64.o +=3D -include $(c-getrandom-y)
+-endif
++CFLAGS_vgettimeofday-64.o +=3D $(call cc-option, -ffixed-r30)
+=20
+ # Build rules
+=20
+diff --git a/arch/powerpc/kernel/vdso/vgetrandom.c b/arch/powerpc/kernel/vdso=
+/vgetrandom.c
+index cc79b96..e164e20 100644
+--- a/arch/powerpc/kernel/vdso/vgetrandom.c
++++ b/arch/powerpc/kernel/vdso/vgetrandom.c
+@@ -7,6 +7,8 @@
+ #include <linux/time.h>
+ #include <linux/types.h>
+=20
++#include "../../../../lib/vdso/getrandom.c"
 +
- 	while (1) {
- 		lock_fpu_owner();
- 		if (is_fpu_owner())
-@@ -380,10 +385,6 @@ static int protected_save_fpu_context(struct extctx_layout *extctx)
- 		else
- 			err = copy_fpu_to_sigcontext(fpu_ctx);
- 		unlock_fpu_owner();
--
--		err |= __put_user(FPU_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->fpu.size, &info->size);
--
- 		if (likely(!err))
- 			break;
- 		/* Touch the FPU context and try again */
-@@ -442,6 +443,11 @@ static int protected_save_lsx_context(struct extctx_layout *extctx)
- 	uint64_t __user *fcc	= &lsx_ctx->fcc;
- 	uint32_t __user *fcsr	= &lsx_ctx->fcsr;
- 
-+	err |= __put_user(LSX_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->lsx.size, &info->size);
-+	if (err)
-+		return err;
+ ssize_t __c_kernel_getrandom(void *buffer, size_t len, unsigned int flags, v=
+oid *opaque_state,
+ 			     size_t opaque_len)
+ {
+diff --git a/arch/powerpc/kernel/vdso/vgettimeofday.c b/arch/powerpc/kernel/v=
+dso/vgettimeofday.c
+index 4b712fb..11a6941 100644
+--- a/arch/powerpc/kernel/vdso/vgettimeofday.c
++++ b/arch/powerpc/kernel/vdso/vgettimeofday.c
+@@ -5,6 +5,8 @@
+ #include <linux/time.h>
+ #include <linux/types.h>
+=20
++#include "../../../../lib/vdso/gettimeofday.c"
 +
- 	while (1) {
- 		lock_fpu_owner();
- 		if (is_lsx_enabled())
-@@ -452,10 +458,6 @@ static int protected_save_lsx_context(struct extctx_layout *extctx)
- 			err = copy_lsx_to_sigcontext(lsx_ctx);
- 		}
- 		unlock_fpu_owner();
--
--		err |= __put_user(LSX_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->lsx.size, &info->size);
--
- 		if (likely(!err))
- 			break;
- 		/* Touch the LSX context and try again */
-@@ -518,6 +520,11 @@ static int protected_save_lasx_context(struct extctx_layout *extctx)
- 	uint64_t __user *fcc	= &lasx_ctx->fcc;
- 	uint32_t __user *fcsr	= &lasx_ctx->fcsr;
- 
-+	err |= __put_user(LASX_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->lasx.size, &info->size);
-+	if (err)
-+		return err;
-+
- 	while (1) {
- 		lock_fpu_owner();
- 		if (is_lasx_enabled())
-@@ -530,10 +537,6 @@ static int protected_save_lasx_context(struct extctx_layout *extctx)
- 			err = copy_lasx_to_sigcontext(lasx_ctx);
- 		}
- 		unlock_fpu_owner();
--
--		err |= __put_user(LASX_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->lasx.size, &info->size);
--
- 		if (likely(!err))
- 			break;
- 		/* Touch the LASX context and try again */
-@@ -599,6 +602,11 @@ static int protected_save_lbt_context(struct extctx_layout *extctx)
- 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
- 	uint32_t __user *ftop	= &lbt_ctx->ftop;
- 
-+	err |= __put_user(LBT_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->lbt.size, &info->size);
-+	if (err)
-+		return err;
-+
- 	while (1) {
- 		lock_lbt_owner();
- 		if (is_lbt_owner())
-@@ -610,10 +618,6 @@ static int protected_save_lbt_context(struct extctx_layout *extctx)
- 		else
- 			err |= copy_ftop_to_sigcontext(lbt_ctx);
- 		unlock_lbt_owner();
--
--		err |= __put_user(LBT_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->lbt.size, &info->size);
--
- 		if (likely(!err))
- 			break;
- 		/* Touch the LBT context and try again */
--- 
-2.56.0
-
+ #ifdef __powerpc64__
+ int __c_kernel_clock_gettime(clockid_t clock, struct __kernel_timespec *ts,
+ 			     const struct vdso_time_data *vd)
