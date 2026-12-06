@@ -1,82 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597725;
-	b=IpGcTcJgGYIqcCV56vfvUlIILkgDYS9UK9agAPVl48kSCY8l/fnFMtRze7vS5Mh9zrhX
-	 NQZO6QsPX8BktzmcRzDJZiYGKB6BD7eznYisLTmvMG2LlUgCQIM4TGyQrSHk2txqTOk1F
-	 WyJZJ9ZMGLmg6t6q2JvjtJRsZYlui9TINFGIWTnlJxWMgiP4MaOlwk2CFZMCcWd5ANVZf
-	 NaB+Pe6nOGvfa70xZ5TasE4b4O803YCTj1z42YoBFXusZD6nURXHO+3Ljxv3jKAMbwQgt
-	 4lJO9INKR2PWolLBIZApDxUacQKiWLPNQLYzhBr5SAH4eEQiclZQ5Qy+KKy13XLlUtg==
+	t=1796597785;
+	b=PtGSFA86Jj6qTn0mPVfPL0Xto3m9P/l2oM+dR0LjDMZAu2QdfgMSil9OQJa4XON3h0h4
+	 B1TN8KiDUhEUMpDy8xa5nnJ93tYRRBsoDOeevoKY6Nfxw6YEkEIS+wgFfVZoIJJBgcikS
+	 melrLYMMi6bJBN8c18b6TRJmPDft9uMDsAFveyh+mm6DQ5AqKu9GNqpjRNHZTNiyJead3
+	 foqg1VgpyQk1O7mhV1rDR/wfd6fHgeVWZwXYlPfVmcDVuVodFpU1CqoIPgIfb0AtjZmfR
+	 J91Ykf1QAQI/Mnis/pNy1FKUiWGdH+78+2cGs1V6ibqHWaADy+aDBFty3w/JnYV2K4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597725;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
-	b=Mu3hZRuw5iJq6g5ClWXoixhN0g/JI7uVWvwjd69xc8gn6t2fPiChvtx+mlSCruf4hKnb
-	 kiVXD9TKFvcccmHdiLJFwrSajcTPZq38JzqcdsMbTfHM459N4qBAn45ltUMaWxD+qT4wM
-	 rPrYf2fn9qOt/AIx0ePXZ7vv/U8S3XZH8gqY3TlNDknMSfSC4rhnkC4925uLwqvk08qfZ
-	 JoUdFKUnXAy7eFiOemwYJd8xHqwPNrA/71xJ0nWPXI8vAe9GbOLkvNYmUgZ5BcALgjyQs
-	 kxITzBZUDK7GXOd1HYIs3r9W0f4rJkQsBc0es8V+rYygaVkoi7emprXGEWqOesOW7HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597785;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=W8eZSsZ8PTjo09F8BWwysOA0uP/04a21DIEe1DSCYRQ=;
+	b=vSJlwzKIiVZF/trDV+naqXH0izGb5TDM7Pq77TyYhTQXOX7mDRDtFrR6AsKM5Kqd1bBj
+	 JOs50fmnmdkavw79zK2lRxM8b1n4AE86X471VfCNhRCxW0Xn6yV8xAN7rPebEuwpq5+2k
+	 rmsYiK48CF1uHDfTouC4BpCha9tlEagfMAFGEY4+kp6h3/DKQav5QaJ3KGCfcCWGge5Eh
+	 ZU3WycqupwOqH5hXhw0FVp7HOF0iuCJc1azRghgY6mGN6bJYRpB7k0J7UiSg6B97T0gad
+	 lOeRQIp5fZuLmaS9gz3Vl3pvDF69r4fSPhbE8aJfTANQJm8cJ5wIQSJMjGUeMvjf/og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="AOoRtw/n";
+	arc=none smtp.remote-ip=95.215.58.141
+Received: from mta1.migadu.com (out-141.mta1.migadu.com [95.215.58.141])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3879F606A31F;
-	Sun,  6 Dec 2026 22:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17CB5606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:56:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17CB5606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC29E1F0092B;
-	Sun,  6 Dec 2026 22:55:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796597725;
-	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=I2oLdLhr/tePMgG1H5HaCGNYW1G53/NiRYb5MwE0rKJxjk+xoiO7nIPIdZL0WIAFQ
-	 +fVnIp6ifp+7eAm59mxM9ZzvgzoOcuDk1Q6SKXHRADD+ZI7LoMmArbhh9hOUV3hsGz
-	 jVSUE9HmjEYQk1bMrjiNcOIubRr1uAMk/3uURUHlH7fDT4/iX345pndsexf449EnBc
-	 6THA1EbgVDIWI+LFutZ9XWCcAEFGcYZbxRw8NPT3hTFkpN5zZvda97lgi0eLsufPU9
-	 iTtmg46CFCEShusje/STtR5XNVK1TPC1Juoeb8qkZi9vE1s0VTyef2FmjL2/IZ1Q3C
-	 mwZk46Ee7jCkw==
-Date: Sun, 6 Dec 2026 22:55:10 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
- <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
- <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
- <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
- <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
- <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
- =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
- <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
- Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
- Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
- <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
- <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
-Message-ID: <20261206225510.5bda292a@jic23-hlaptop>
-In-Reply-To: <20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-	<20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AOoRtw/n
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xypzsXU3ijD7IRbVrWAwFOUirp+PiIAMJGwSrc3n4Fo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796597782; v=1; x=1797202582;
+ b=AOoRtw/nDkX9KyAgKicwAHr3LsF64hWKS1Z6WpiSWHKHTVs3RuXXvm9LGV6aM+En4t3Zx0XV
+ F3Wi8Qm2JAFYu/QaNqwJ778UZgqKE96yhuBhoJ0M3w9ePU7LUYL4ewANgnuk1LqclPdRWWdvJzR
+ pkeX7X0Ity6uopVqpLA1HD6c=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c5deccc4f63d0ccf;
+	Sun, 06 Dec 2026 22:56:22 +0000
+X-Mizu-Trace-ID: c5deccc4f63d0ccf
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 6 Dec 2026 14:56:20 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Chris Mason <mason@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
+	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, Dave Chinner <david@fromorbit.com>, 
+	Kairui Song <kasong@tencent.com>, Muchun Song <muchun.song@linux.dev>, 
+	Qi Zheng <qi.zheng@linux.dev>
+Subject: Re: [PATCH 1/2] mm: list_lru: fix XArray node leak at destroy
+Message-ID: <axXn_xGiwVkg0C2r@linux.dev>
+References: <20261204173929.2355221-1-hannes@cmpxchg.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,95 +67,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204173929.2355221-1-hannes@cmpxchg.org>
 
-On Fri,  4 Dec 2026 08:12:44 -0500
-Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
-
-> Add a driver for the ambient light sensors, exposed through
-> the standard IIO interface with left and right channels.
+On Fri, Dec 04, 2026 at 12:39:28PM -0500, Johannes Weiner wrote:
+> From: Chris Mason <mason@kernel.org>
 > 
-> This replaces the light sensor support in applesmc.
+> memcg_destroy_list_lru() tears down lru->xa by erasing its entries,
+> and relies on the XArray to free each node once its last entry is
+> gone. That is not how an XArray is torn down. A node can exist
+> without entries, and nothing frees that one; it also keeps the count
+> of its parent up, so the parent and everything above it stay
+> allocated as well. The API has xa_destroy() for this: free the
+> entries, then call it to free the nodes.
 > 
-> Tested-by: Ihor Odainyi <pv4k@odayny.com>
-> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-> ---
-Hi,
+> Empty nodes come from a store that gave up partway. xas_create()
+> builds the path to a new index one level at a time, and links each
+> node into the tree before it allocates the next. If that allocation
+> fails, the linked node stays. This is by design: once xas_nomem()
+> has refilled the cache, the retry descends into the node and
+> completes the path, and later stores reuse it too. But if the retry
+> cannot allocate either, the store returns -ENOMEM and the node stays
+> empty. __memcg_list_lru_alloc() gets there with GFP_NOWAIT when the
+> page cache allocates a node under memory pressure.
+> 
+> The leak is small, a few nodes per list_lru, and shows at umount.
+> 
+> Fix it by calling xa_destroy() once the entries are freed.
+> 
+> Fixes: bbca91cca9a9 ("mm: list_lru: replace linear array with xarray")
+> Cc: Dave Chinner <david@fromorbit.com>
+> Cc: Kairui Song <kasong@tencent.com>
+> Cc: Michal Hocko <mhocko@kernel.org>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Qi Zheng <qi.zheng@linux.dev>
+> Cc: Roman Gushchin <roman.gushchin@linux.dev>
+> Cc: Shakeel Butt <shakeel.butt@linux.dev>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
 
-This had an RFC I think?  There should be a change log either
-here (always my preference as focused on individual patches!) or
-in the cover letter (which can work better if big changes spanning
-lots of the series).
-
-
-Otherwise this is looking good to me.  One suggestion inline
-that we might be able to generalize the notifier devm stuff so
-we don't need to keep open coding that!
-
-> diff --git a/drivers/iio/light/macsmc-light.c b/drivers/iio/light/macsmc-light.c
-> new file mode 100644
-> index 000000000..12d88035a
-> --- /dev/null
-> +++ b/drivers/iio/light/macsmc-light.c
-
-
-> +
-> +static void macsmc_light_unregister_notifier(void *data)
-> +{
-> +	struct macsmc_light *drv = data;
-> +
-> +	blocking_notifier_chain_unregister(drv->smc->event_handlers,
-> +					   &drv->nb);
-
-See below.  Feels like this driver alone justifies a general solution!
-
-> +}
-
-> +
-> +static int macsmc_light_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct macsmc_light *drv;
-> +	struct apple_smc_key_info info;
-> +	int ret;
-> +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*drv));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	drv = iio_priv(indio_dev);
-> +	drv->smc = dev_get_drvdata(dev->parent);
-> +
-> +	ret = apple_smc_get_key_info(drv->smc, SMC_KEY(ALV0), &info);
-> +	if (ret < 0)
-> +		return -ENODEV;
-> +
-> +	if (info.size < 3 || info.size > 10)
-> +		return -ENODEV;
-> +
-> +	drv->size = info.size;
-> +	drv->single_sensor = info.size == 10;
-> +	drv->indio_dev = indio_dev;
-> +	drv->nb.notifier_call = macsmc_light_event;
-> +	ret = blocking_notifier_chain_register(drv->smc->event_handlers, &drv->nb);
-
-This turns up quite a bit with devm_ actions added to unregister it again.
-Can we perhaps consider a standard devm_blocking_notifier_chain_register().
-I would be a little more complex as it would need to allocate storage for
-the two pointers needed to unregister but not too hard and there
-are a lot of devres examples that do this to copy.
-
-If that's for some reason not acceptable outside this driver you could
-still have a local version.
-
-
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_add_action_or_reset(dev, macsmc_light_unregister_notifier, drv);
-> +	if (ret)
-> +		return ret;
-
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
