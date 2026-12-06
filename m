@@ -1,76 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796556601;
-	b=qB1YHeZtKIjWiSHi6txhhN7c9NeFf6T6d05kqbduOIIUWDlmVXcwlAL0s+Nw9NSvL2s/
-	 gn+qsTj1D+oSL6p/ZjeXUPRDM1Z4HL8zg5kaYcW2I5hBTY3D586sRug6yLVASL4oVZg1m
-	 NAL5micw//e6OJUSROq1J6GULHgH8JHFWztdhMlKhzY2ZUaRSdK5nohnGI9V1TG/SCB5g
-	 3Yy/vSOD90SGZ4fktM3H87+NmhSbBN1j3fJLI7FcZ+hRcDYyBo0ppp5GhkQHwTmmy8gMr
-	 cpnUtyFOgyCa9wvijaqK7EY/B5g6OzrESBssMjXmdjtSVr0FikbIHN9u5P0DObCCyrw==
+	t=1796556849;
+	b=G7zTKPtTg3aJgAhOZ85wp1917e+uVBjgXJtw80VzxpBLLwz6JBXLWT77CUc64RScYqe2
+	 GKLqqEGX4O/XIVn9WIJTxE/6VTnKAHqfhIrupzYr2vbHK4B042wkYJf0cwNoYsukaxA+0
+	 yZOngqGgwKpvPD1E/HxuoTTO93z68sMqlOe57t7ZT7geKTl/qpjnf1vl/kveep85eW+oN
+	 xMQhCEIODdxkC7OXFifOfmm/UDknoFwQ3bdO/9Xt1Q6n7XoepcwL617KQQI1X9sc5hIzK
+	 9bVovH24zNz2WzeZafyntb4U4R9vNlTGIFg0FmRMC7Hnmgxe/5WM3JlDFwQymQelR1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796556601;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=8uiIt6vR/qTUzoOAWPfXoG3Sm+fBSL3xF4FBuQ/AsV4=;
-	b=qlYChp31obuk6TwDHN8MAzoDg82oKa5uhmdZokgF68LxK1EeKaB6T3pXH/+FH5ZKuard
-	 15OZxXqxSNzKPTwSQQKJ+WXlJ3i43yZXCyCl6NZNIG+S9gkPpNNfLuLGb5zr9deLqo9PY
-	 7OVjByPomrA99K0Gwm+EE3YbzEeoRLqZY5RVe9V7zxvsnN1R5UccH0GV/43XJkdcfy36l
-	 aaqjJBUyFHMBoOTLuZ+fn2lWpk2uU1C/8Zxa9sfDbDm+47Sz1vMNJHn+TvOXKf3jK6O9A
-	 5h1zMEswPn7j4wZks+Aotj4AlUw8ruBL8mCKX2+LiLoU9I95mCnvfqW/ZyFu0pE4vFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796556849;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=5fDjS/Ytgre/ddisWLC+ayUAXiq43x3yH6s5DzeDrgk=;
+	b=TnzSOw0JPQt0aCLayMtLDkues+rtkuiEPiRwK39w4Z1t95VhRWbLcPLOKTwg8qG1HIyU
+	 q57rjUYL0CBanaQ6Xi0uib1ZNYEEj2+beJJylY1YGviuGXPO8hRiTI13sBELDYkuV4cHD
+	 YGKC32fHIJzuzeFGaGGBM0gCEkb7b6Q4IxWx9EHjh6ApgptZbBo6y9BR2hM2g/TA03p4n
+	 bWByBzxNY4X70PLmmzmqBfZXx5+Lz7XW/ll2CZglf4naZXoMhrJGCx5OtbuX5MA5Le2IT
+	 eFwYneKBm/7r+EVrxJ1GiAlvn2i8dTwEcybVVAdq9BZXHGSiN84SresZYLVOF5tcpwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f8XYfRK7;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F6qJkVEO;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BKPAnXAS;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587FE606A684
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 11:30:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 587FE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15769606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 11:34:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15769606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f8XYfRK7
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F6qJkVEO;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BKPAnXAS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796556847;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5fDjS/Ytgre/ddisWLC+ayUAXiq43x3yH6s5DzeDrgk=;
+	b=F6qJkVEOLk9OW9npD6S6J6wpeEKbWQEk2CK51uyZORWSs2NC9EFv/cHBqvPJwN89Gl3Apo
+	Dq8yG/mTZT5yRrqqihHLeOqYThF1zZHMj8OttOemOJ8vqsosSo/nnBiwu7UsP7qVxxtk7V
+	CRyFYlphg5AIosz3cgUIzCfduDp48+Q=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-686-SUROwfr6PPCbILV02WF-IQ-1; Sun, 6 Dec 2026 11:34:04 +0000
+X-MC-Unique: SUROwfr6PPCbILV02WF-IQ-1
+X-Mimecast-MFC-AGG-ID: SUROwfr6PPCbILV02WF-IQ_1796556843
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4ba01393800so13416405e9.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 03:34:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796556600; x=1828092600;
-  h=date:from:to:cc:subject:message-id;
-  bh=8uiIt6vR/qTUzoOAWPfXoG3Sm+fBSL3xF4FBuQ/AsV4=;
-  b=f8XYfRK7vXLKpg1BBtjZX1qSaYulzbKtIXeCez7aU3VxlpvbF7in5JpV
-   uAcEyvCQgfYzxVTfeYpnNWiGYvPft/3BQ9x+OJbkQHQHCRIoHODLxYpBw
-   YdLJlInPI8aTtmyP3p7CvKZUESK9jgxlYtTtMqjpo2vtdrBx2H/qyzA79
-   mux/wYEgrUxnWfRwiGomlWmkmNLxTWr/1aLojqu5lAEnhivh40+G9lcag
-   SpGo665M3MQX3ZA1w1aTO0R1ZUwE4yVfZXrMiBxgPzRz2eWy5sNKCx7lK
-   PIPUFmccXWiOxpODjOf1NoI6dJEFz20b0cxFf6S2335DecWHKXgupxTPo
-   A==;
-X-CSE-ConnectionGUID: ZwO8g5zaQF6+2o9uCi88Ew==
-X-CSE-MsgGUID: BqS4Dpu8T+2yuxixPsp05A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5455629"
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5455629"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:29:59 -0800
-X-CSE-ConnectionGUID: ztdPxDxnT0CkHjupbobAug==
-X-CSE-MsgGUID: pd/3JF4rRYyBUmQrfnn21w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14693678"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 06 Dec 2026 03:29:57 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaARH-000000004zy-1vtX;
-	Sun, 06 Dec 2026 11:29:55 +0000
-Date: Sun, 06 Dec 2026 12:28:51 +0100
-From: kernel test robot <lkp@intel.com>
-To: Johan Hovold <johan@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: drivers/usb/phy/phy-fsl-usb.c:110:9: sparse: sparse:
- incorrect type in argument 2 (different address spaces)
-Message-ID: <20261205113546.YyWCgPW4-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=redhat.com; s=google; t=1796556843; x=1797161643; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5fDjS/Ytgre/ddisWLC+ayUAXiq43x3yH6s5DzeDrgk=;
+        b=BKPAnXASCniJPLBnQ60C74uV2o0XUAeB48WTwKBYTwQPFX9WVQIFcM/d3Pv0wndv8e
+         rev4ZgqJMfufwZTMWfvgibq14vTVVaxPAPYDcPtGaRgA9ZEx7Nqi+oQAWKD5kx/ST8nK
+         KqVRELqs0yqEgnb1QQ63DY/I7REbBCWMkIxL5FUSM3AFhoQLoFop/zT+MJRknd0mHA3J
+         xGnlFofFL2cqvURtNnWY61HOItk5o3GfTHkYiWhfIY3tolNnpaKLGbvL9mjbNey6aS27
+         mfoaveWZx0WoDo3W75dVsXrsweH0atAPtFF5xz2TodXgkWsHHt6VBmr084wNn5+eJX1x
+         2I7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796556843; x=1797161643;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5fDjS/Ytgre/ddisWLC+ayUAXiq43x3yH6s5DzeDrgk=;
+        b=UiOxJwfjnBeakOBB+6R+W+5Wd9VBtVlK+DdugobskVi/L7OPFKu5mZNQIauK+bSD77
+         Izv83x1TKa7k9ygI8kPdloevIdV4TAQgLOdXu+eEi2TrzwUyNQL58kQs1KiYz3Ky12dt
+         f9KgRkNi0fGsaew47fLniWlXksnQm4gjvxK5/BH/ARlKVq44Ovog/363Hqpdsx8GOJHD
+         cWgWiWNgK6A2AUp9E7u2Um57gSLT6CI5he/4NRDt4nptZKb8XAxpdvjoLxDlaMfbw43w
+         giJE3lZdsT67U6LlVodNW33iZi/wrESDeoSjIf0ojvWGMUbZ5WIKKX22G4e78OQnbLz6
+         9wQg==
+X-Forwarded-Encrypted: i=1; AL+hErGGvTQaNvvrzM1Ofs+pDKYsmK5TQCpwiXgdCnqLqkjXeuVt2qOA8UI/nbDP3AFAgCQ3dNxarFe5R1VUIZY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9RSEYRDCIYk9BAZWdmfT62Rb9G73PyMyWvfKSAWozPPco5qvvG
+	gcGMS7U6pLNkY0QzyMp3DV5wh+bKaPTLZXVHX7l5D1qYiuiUK5qSkEE7aPpcgsx9txU3Ns89jHw
+	v5JJH4VW3Fhnb5OmOX2/deXOoR89ifys6xj1FQzxqIkO6IzBwdIbGxUB/jMlVOdVa+w==
+X-Gm-Gg: AZFdTZcseYKRvBenOcJNUqi4KZ9kYorz8PyaRDYLMybB3+1fRt1P387pod1y7jVj85m
+	wL3/WG00aXGlxVZaJBYq0cBo8VcQk1axXZyHzww86j6b9A8O7mDvI/cw+4FjqFcvPhMf2eiFW/P
+	d79n/3DLugEWxJAChIgf6FbqAKELaSgRv+OtmltEzSkh3QWtOc7K9xvtW3csMUySReArY5zkPkT
+	23Y+EHX+kv5fdnDxkBeXgsCx19fw5OJt1pO2GkDnKpHWm6tKCcj61toqOJxyJB7G0ls9MAoRKo6
+	WOmljSo+IxN/KfPHxKzX28q/ws4zxdC3FvDSvl/ybq1lpzlJ5vWPetPp6kMcVY9ZODciWlUbpCh
+	r9znwT7wuTzjvQUmEhwbkyZCHpIC1//Kp6Aj4Yuv9
+X-Received: by 2002:a05:600c:a086:b0:4a2:526b:d410 with SMTP id 5b1f17b1804b1-4bbeb8c8e84mr137852545e9.13.1796556842885;
+        Sun, 06 Dec 2026 03:34:02 -0800 (PST)
+X-Received: by 2002:a05:600c:a086:b0:4a2:526b:d410 with SMTP id 5b1f17b1804b1-4bbeb8c8e84mr137852055e9.13.1796556842335;
+        Sun, 06 Dec 2026 03:34:02 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150c:9500:cd8:4b56:5c18:ebdc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e113sm17072607f8f.52.2026.12.06.03.34.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 03:34:01 -0800 (PST)
+Date: Sun, 6 Dec 2026 06:33:58 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Peng Fan <peng.fan@linux.dev>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH] virtio: reset the device when probe fails
+Message-ID: <20261206062620-mutt-send-email-mst@kernel.org>
+References: <20261205-virtio-reset-v1-1-c2203390b005@nxp.com>
+ <20261205073228-mutt-send-email-mst@kernel.org>
+ <axVA3PHCzLGm7jux@fedora>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,265 +120,176 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axVA3PHCzLGm7jux@fedora>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   28a23309c8e40d651faf4cc3cc9b71458a11b987
-commit: a71f5aef1be98fb10f00e66a0ac4ef23ba9c877f USB: gadget: fsl-udc: enable compile testing
-date:   5 months ago
-config: arm-randconfig-r2303-20261205 (https://download.01.org/0day-ci/archive/20261205/20261205113546.YyWCgPW4-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project c99f32ca9e5361a2006927ca6839a4eb93832d0e)
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205113546.YyWCgPW4-lkp@intel.com/reproduce)
+On Sun, Dec 06, 2026 at 07:02:52PM +0800, Peng Fan wrote:
+> On Sat, Dec 05, 2026 at 07:35:04AM -0500, Michael S. Tsirkin wrote:
+> >On Sat, Dec 05, 2026 at 06:27:26PM +0800, Peng Fan wrote:
+> >> From: Peng Fan <peng.fan@nxp.com>
+> >> 
+> >> A driver probe can fail after the transport has already enabled the
+> >> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
+> >> modern delete path does not clear it, so a failed probe leaves the queues
+> >> enabled. Because register_virtio_device()'s reset is not repeated on a
+> >> later sysfs bind,
+> >
+> >what is a sysfs bind?
+> 
+> It is something below:
+> ret = writef("/sys/bus/virtio/drivers/virtio_probe_test/bind", "%s\n", dev);
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: a71f5aef1be9 ("USB: gadget: fsl-udc: enable compile testing")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261205113546.YyWCgPW4-lkp@intel.com/
+why are you trying to do this?
 
-sparse warnings: (new ones prefixed by >>)
-   drivers/usb/phy/phy-fsl-usb.c:49:20: sparse: sparse: symbol 'otg_suspend_state' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:60:22: sparse: sparse: symbol 'a_wait_vrise_tmr' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:60:41: sparse: sparse: symbol 'a_wait_bcon_tmr' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:60:59: sparse: sparse: symbol 'a_aidl_bdis_tmr' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:61:9: sparse: sparse: symbol 'b_ase0_brst_tmr' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:61:27: sparse: sparse: symbol 'b_se0_srp_tmr' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:64:22: sparse: sparse: symbol 'b_data_pulse_tmr' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:64:41: sparse: sparse: symbol 'b_vbus_pulse_tmr' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:64:60: sparse: sparse: symbol 'b_srp_fail_tmr' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:65:9: sparse: sparse: symbol 'b_srp_wait_tmr' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:65:26: sparse: sparse: symbol 'a_wait_enum_tmr' was not declared. Should it be static?
->> drivers/usb/phy/phy-fsl-usb.c:110:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:110:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:110:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:105:5: sparse: sparse: symbol 'write_ulpi' was not declared. Should it be static?
->> drivers/usb/phy/phy-fsl-usb.c:122:15: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:122:15: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:122:15: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:132:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:132:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:132:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:118:6: sparse: sparse: symbol 'fsl_otg_chrg_vbus' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:140:15: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:140:15: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:140:15: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:150:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:150:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:150:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:136:6: sparse: sparse: symbol 'fsl_otg_dischrg_vbus' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:159:23: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:159:23: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:159:23: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:160:17: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:160:17: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:160:17: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:162:23: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:162:23: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:162:23: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:164:17: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:164:17: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:164:17: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:154:6: sparse: sparse: symbol 'fsl_otg_drv_vbus' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:176:15: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:176:15: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:176:15: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:183:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:183:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:183:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:172:6: sparse: sparse: symbol 'fsl_otg_loc_conn' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:195:15: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:195:15: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:195:15: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:201:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:201:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:201:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:191:6: sparse: sparse: symbol 'fsl_otg_loc_sof' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:212:15: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:212:15: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:212:15: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:214:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:214:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:214:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:206:6: sparse: sparse: symbol 'fsl_otg_start_pulse' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:222:6: sparse: sparse: symbol 'b_data_pulse_end' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:241:6: sparse: sparse: symbol 'b_vbus_pulse_end' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:254:6: sparse: sparse: symbol 'b_srp_end' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:269:6: sparse: sparse: symbol 'a_wait_enum' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:279:6: sparse: sparse: symbol 'set_tmout' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:285:5: sparse: sparse: symbol 'fsl_otg_init_timers' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:342:6: sparse: sparse: symbol 'fsl_otg_uninit_timers' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:450:19: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:450:19: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:450:19: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:452:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:452:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:452:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:453:16: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:453:16: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:453:16: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:446:6: sparse: sparse: symbol 'otg_reset_controller' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:475:20: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:475:20: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:475:20: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:458:5: sparse: sparse: symbol 'fsl_otg_start_host' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:525:5: sparse: sparse: symbol 'fsl_otg_start_gadget' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:582:23: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:582:23: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:582:23: sparse:     got unsigned int *
->> drivers/usb/phy/phy-fsl-usb.c:618:31: sparse: sparse: Using plain integer as NULL pointer
-   drivers/usb/phy/phy-fsl-usb.c:713:18: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:713:18: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:713:18: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:717:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:717:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:717:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:707:13: sparse: sparse: symbol 'fsl_otg_isr' was not declared. Should it be static?
->> drivers/usb/phy/phy-fsl-usb.c:858:21: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct usb_dr_mmap *static [toplevel] usb_dr_regs @@     got void [noderef] __iomem * @@
-   drivers/usb/phy/phy-fsl-usb.c:858:21: sparse:     expected struct usb_dr_mmap *static [toplevel] usb_dr_regs
-   drivers/usb/phy/phy-fsl-usb.c:858:21: sparse:     got void [noderef] __iomem *
->> drivers/usb/phy/phy-fsl-usb.c:860:21: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void [noderef] __iomem *regs @@     got void * @@
-   drivers/usb/phy/phy-fsl-usb.c:860:21: sparse:     expected void [noderef] __iomem *regs
-   drivers/usb/phy/phy-fsl-usb.c:860:21: sparse:     got void *
-   drivers/usb/phy/phy-fsl-usb.c:884:30: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *io_addr @@     got struct usb_dr_mmap *dr_mem_map @@
-   drivers/usb/phy/phy-fsl-usb.c:884:30: sparse:     expected void volatile [noderef] __iomem *io_addr
-   drivers/usb/phy/phy-fsl-usb.c:884:30: sparse:     got struct usb_dr_mmap *dr_mem_map
-   drivers/usb/phy/phy-fsl-usb.c:891:16: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:891:16: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:891:16: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:893:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:893:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:893:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:896:16: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:896:16: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:896:16: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:898:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:898:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:898:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:901:16: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:901:16: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:901:16: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:906:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:906:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:906:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:909:16: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:909:16: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:909:16: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:924:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:924:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:924:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:928:42: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:928:42: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:928:42: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:930:42: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:930:42: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:930:42: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:934:16: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:934:16: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:934:16: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:937:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:937:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:937:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:944:13: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:944:13: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:944:13: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:955:16: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:955:16: sparse:     expected void const volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:955:16: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:958:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
-   drivers/usb/phy/phy-fsl-usb.c:958:9: sparse:     expected void volatile [noderef] __iomem *addr
-   drivers/usb/phy/phy-fsl-usb.c:958:9: sparse:     got unsigned int *
-   drivers/usb/phy/phy-fsl-usb.c:833:5: sparse: sparse: symbol 'usb_otg_start' was not declared. Should it be static?
-   drivers/usb/phy/phy-fsl-usb.c:995:18: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *io_addr @@     got void * @@
-   drivers/usb/phy/phy-fsl-usb.c:995:18: sparse:     expected void volatile [noderef] __iomem *io_addr
-   drivers/usb/phy/phy-fsl-usb.c:995:18: sparse:     got void *
-   drivers/usb/phy/phy-fsl-usb.c:1005:24: sparse: sparse: symbol 'fsl_otg_driver' was not declared. Should it be static?
+> >
+> >> setup_vq() then rejects the still-enabled queue and the
+> >> device can never be bound again.
+> >> 
+> >> Reset the device in virtio_dev_probe()'s error path before marking it
+> >> FAILED, so a failed probe leaves the device in a clean state for rebind.
+> >> 
+> >> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+> >> ---
+> >> A driver probe can fail after the transport has already enabled the
+> >> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
+> >> modern delete path does not clear it, so a failed probe leaves the queues
+> >> enabled. Because register_virtio_device()'s reset is not repeated on a
+> >> later sysfs bind,
+> >> setup_vq() then rejects the still-enabled queue and the
+> >> device can never be bound again.
+> >> Reset the device in virtio_dev_probe()'s error path before marking it
+> >> FAILED, so a failed probe leaves the device in a clean state for rebind.
+> >
+> >why is this repeated?
+> 
+> Hope I not missunderstand. If you are asking a repeated reset,
 
-vim +110 drivers/usb/phy/phy-fsl-usb.c
+I am asking why did you repeat the same message twice in the commit log.
 
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   58  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   59  /* FSM timers */
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  @60  struct fsl_otg_timer *a_wait_vrise_tmr, *a_wait_bcon_tmr, *a_aidl_bdis_tmr,
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   61  	*b_ase0_brst_tmr, *b_se0_srp_tmr;
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   62  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   63  /* Driver specific timers */
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  @64  struct fsl_otg_timer *b_data_pulse_tmr, *b_vbus_pulse_tmr, *b_srp_fail_tmr,
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   65  	*b_srp_wait_tmr, *a_wait_enum_tmr;
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   66  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   67  static struct list_head active_timers;
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   68  
-f1b19006f4c9e8 drivers/usb/phy/phy-fsl-usb.c Nishka Dasgupta  2019-08-19   69  static const struct fsl_otg_config fsl_otg_initdata = {
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   70  	.otg_port = 1,
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   71  };
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   72  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   73  #ifdef CONFIG_PPC32
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   74  static u32 _fsl_readl_be(const unsigned __iomem *p)
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   75  {
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   76  	return in_be32(p);
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   77  }
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   78  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   79  static u32 _fsl_readl_le(const unsigned __iomem *p)
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   80  {
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   81  	return in_le32(p);
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   82  }
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   83  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   84  static void _fsl_writel_be(u32 v, unsigned __iomem *p)
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   85  {
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   86  	out_be32(p, v);
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   87  }
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   88  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   89  static void _fsl_writel_le(u32 v, unsigned __iomem *p)
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   90  {
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   91  	out_le32(p, v);
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   92  }
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   93  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   94  static u32 (*_fsl_readl)(const unsigned __iomem *p);
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   95  static void (*_fsl_writel)(u32 v, unsigned __iomem *p);
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   96  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   97  #define fsl_readl(p)		(*_fsl_readl)((p))
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   98  #define fsl_writel(v, p)	(*_fsl_writel)((v), (p))
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18   99  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  100  #else
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  101  #define fsl_readl(addr)		readl(addr)
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  102  #define fsl_writel(val, addr)	writel(val, addr)
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  103  #endif /* CONFIG_PPC32 */
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  104  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  105  int write_ulpi(u8 addr, u8 data)
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  106  {
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  107  	u32 temp;
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  108  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  109  	temp = 0x60000000 | (addr << 16) | data;
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18 @110  	fsl_writel(temp, &usb_dr_regs->ulpiview);
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  111  	return 0;
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  112  }
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  113  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  114  /* -------------------------------------------------------------*/
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  115  /* Operations that will be called from OTG Finite State Machine */
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  116  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  117  /* Charge vbus for vbus pulsing in SRP */
-da8cc16724da29 drivers/usb/phy/phy-fsl-usb.c Anton Tikhomirov 2013-10-03  118  void fsl_otg_chrg_vbus(struct otg_fsm *fsm, int on)
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  119  {
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  120  	u32 tmp;
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  121  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18 @122  	tmp = fsl_readl(&usb_dr_regs->otgsc) & ~OTGSC_INTSTS_MASK;
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  123  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  124  	if (on)
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  125  		/* stop discharging, start charging */
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  126  		tmp = (tmp & ~OTGSC_CTRL_VBUS_DISCHARGE) |
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  127  			OTGSC_CTRL_VBUS_CHARGE;
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  128  	else
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  129  		/* stop charging */
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  130  		tmp &= ~OTGSC_CTRL_VBUS_CHARGE;
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  131  
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  132  	fsl_writel(tmp, &usb_dr_regs->otgsc);
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  133  }
-0807c500a1a6d7 drivers/usb/otg/fsl_otg.c     Li Yang          2011-04-18  134  
+> the reset in
+> register_virtio_device() happens only when the virtio device is first registered:
+> /* in register_virtio_device() */
+> virtio_reset_device(dev);
+> ...
+> device_add(&dev->dev);   /* triggers the initial probe */
+> 
+> A later sysfs bind does not re-run register_virtio_device(); it goes through
+> driver_probe_device() -> virtio_dev_probe() only. So if the first probe failed
+> after virtio_find_vqs() left queue_enable set, the next bind has no reset to
+> clear it.
+> 
+> The added reset is only in virtio_dev_probe()’s error path, so it is not on
+> the normal bind path and not repeated per bind - it runs once when a probe
+> fails. Successful probes are unchanged.
+> 
+> Maybe the commit message wording is confusing.
+> 
+> BTW: Sashiko reported an issue in current patch, I think I may need to update
+> patch as below(not tested):
+> 
+> --- a/drivers/virtio/virtio.c
+> +++ b/drivers/virtio/virtio.c
+> @@ -274,6 +274,21 @@ static int virtio_dev_probe(struct device *_d)
+>  	u64 device_features;
+>  	u64 driver_features;
+>  	u64 driver_features_legacy;
+> +	unsigned int status;
+> +
+> +	/*
+> +	 * Driver initialisation must start from a freshly reset, acknowledged
+> +	 * device. A previous probe may have failed and
+> +	 * left VIRTIO_CONFIG_S_FAILED set: FAILED is sticky, only a reset
+> +	 * clears it. The device may also have been unbound without being
+> +	 * reset. Start over in both cases -- the reset additionally clears
+> +	 * any queue_enable left behind by the failed probe.
+> +	 */
+> +	status = dev->config->get_status(dev);
+> +	if (status != VIRTIO_CONFIG_S_ACKNOWLEDGE) {
+> +		virtio_reset_device(dev);
+> +		virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
+> +	}
+>  
+>  	/* We have a driver! */
+>  	virtio_add_status(dev, VIRTIO_CONFIG_S_DRIVER);
 
-:::::: The code at line 110 was first introduced by commit
-:::::: 0807c500a1a6d7fa20cbd7bbe7fea14a66112463 USB: add Freescale USB OTG Transceiver driver
+This adds an extra status read on data path.
 
-:::::: TO: Li Yang <leoli@freescale.com>
-:::::: CC: Greg Kroah-Hartman <gregkh@suse.de>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> @@ -362,6 +377,18 @@ static int virtio_dev_probe(struct device *_d)
+>  	return 0;
+>  
+>  err:
+> +	/*
+> +	 * Reset the device so a failed probe does not leave enabled queues
+> +	 * behind (virtio-pci queue_enable can only be cleared by reset),
+> +	 * which would otherwise make a later rebind fail in setup_vq().
+> +	 */
+> +	virtio_reset_device(dev);
+> +	/*
+> +	 * Status is 0 after the reset: re-acknowledge before flagging the
+> +	 * failure, otherwise the status field jumps straight from 0 to
+> +	 * FAILED and the next probe has to build on an unacknowledged,
+> +	 * failed device.  Same order as virtio_device_restore_priv().
+> +	 */
+> +	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
+>  	virtio_add_status(dev, VIRTIO_CONFIG_S_FAILED);
+>  	return err;
+>  }
+> 
+> >
+> >> 
+> >> My test code as below, two parts: a test ko, and a userspace program.
+> >> 
+> >> ---------------Driver-------------------------
+> >> // SPDX-License-Identifier: GPL-2.0
+> >> 
+> >> static bool fail_first = true;
+> >> 
+> >> static int vpt_probe(struct virtio_device *vdev)
+> >> {
+> >> 	struct virtqueue_info info = {
+> >> 		.name = "vptest",
+> >> 		.callback = NULL,
+> >> 	};
+> >> 	struct virtqueue *vq;
+> >> 	int ret;
+> >> 
+> >> 	ret = virtio_find_vqs(vdev, 1, &vq, &info, NULL);
+> >> 	if (ret) {
+> >> 		pr_err("VTTEST find_vqs failed: %d\n", ret);
+> >> 		return ret;
+> >> 	}
+> >> 
+> >> 	virtio_device_ready(vdev);
+> >
+> >This is the bug, is it not?  If you call virtio_device_ready you must
+> >reset?
+> 
+> ah, right. That test hook was only a minimal trigger for the core error path,
+> not a model of correct driver behavior, so I've dropped it.
+> 
+> A real path in virtio_input:
+> 
+> err = virtinput_init_vqs(vi);        /* find_vqs(): queue_enable = 1 */
+> ...
+> vi->idev = input_allocate_device();  /* can fail */
+> if (!vi->idev) {
+>     err = -ENOMEM;
+>     goto err_input_alloc;
+> }
+> ...
+> err_input_alloc:
+>     vdev->config->del_vqs(vdev);     /* no reset */
+> 
+> On modern virtio-pci, del_vqs() does not clear queue_enable, so a later bind
+> fails in setup_vq().
+> 
+> I replaced my test with a failslab reproducer that fails
+> input_allocate_device() in the real virtio_input driver.
+> 
+> Hope it is clear now.
+> 
+> Thanks
+> Peng
