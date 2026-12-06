@@ -1,97 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551544;
-	b=oss9+pyFloXtTt44LjSDMD2b3xkdVrtw+qH5+gjJmgfRXFFg42V+clhyXbES0pgJaUc2
-	 d7jOHWFKZyqLVqBQIY0a6vLA+w6SEqH3ZUNXA2hnDJ4295vFnuNNyO98o2UP/V2nIfjzB
-	 1SlC7XFGFOAW2YEJNkxFbHpASnAwJr7IiYr+4wvpDdBtsbj7tQiyg6hzb6Gi8Hj0Xx/l7
-	 drQCY3XleZrnjvRgbYWZ/xQv0QCAhQLOyDe5Xh0O6VYHmwRKslw+zjt1+ep8t06K6cro7
-	 p7QLhs5XUyHRqgmame3bGn0z55OkiI4BdbUEyKD2FWRYbvNGYapUHfke5KRbRMNqW0g==
+	t=1796551571;
+	b=ES5Tos9P1I2BVZaI8Tjuiso73q0C5YA/xfY5OgWkzIurnqtq9mgej8XZpl+KuqDxZNQ+
+	 T4qMqFEBA713ENXF2RUGqon7EoN/4PXhoJsParvGp09YW4lh+IRttYho6MWpMTxFxmSVk
+	 E8h5EyKciuX/LrJKGeA2ppEtHMKYAVfCFajsDHyGzNRcXSERKEWelKRhZkQct6g2mqQXl
+	 ymQhVxXJl0NMENyVWxxL7KATnYcj0untDUgzPsGKyxfvHu6r06h8TAl3hROM3h1B7GQUt
+	 rN3XEbwFXdr+l88G1pWf9GnSXuHAbahfBudgxhHFNSxyaCmGxmJgN6611YtzUvIJGuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551544;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2k7iWPyPRrheqdxd6JeJQqaUUlXWHZVJFFiD9oIGCmQ=;
-	b=d5VmYXwOf0dGlIbkGcOJAgjnrNsYx4ltivnsKfQM7PctAYXevfKldsouYCgnm70424aA
-	 y4wNnDaKVvjUpBYaqTiVP83P90c8Zjr+7o8zVk9EBNs0piE2BJ2EstbCCPtEKmst9VPFp
-	 VuYZ38Y+UppHXj/aFcDs23DnYoxZTxmyUjeBxz/uMyOhIHZ66kRVG8YYQVw6CB3vnoVm+
-	 KIV0ctn+gnLDoJA9YHX654ML1Fpioc9WVny54fsH8OKCHO1AM+xaaKeyuMlow7VAKf/vy
-	 65KuSuM6p14e7BaE1gXL55zbjBb/su2PaMBzsh1gYq22PLnSWDxf8+c+M7EDry7c18g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796551571;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qRT3UqBkD3Q5r13n8ozEiCh+SbIN5hNA57MIGdso4mI=;
+	b=GpYi+ZBoJT011bE5VfcOkA2XmrRBp+DyupGa7IIk/M1Bq0FUGpWkfvW/EBh2ZQtSyAzE
+	 vbd4iudsqDsZ+AmO4ANzVAnPrJNy81UcI8/PkZqFzq3/UF37tgHlvItdtUs8AULO05cNR
+	 AaD0zRgxh0kmgkOzZceat7Xtp8gNlZXhXDHWUvjtcKVvyYorVRL4xMjPDAIcwVWLXmhum
+	 BXNzD3R1MNLS91tm7TchXQZfj7Ndy59yeTnd4UrAeQJTXQxq+BXhZD3lswbexlT71NaD1
+	 1tfZzfowCqbf75dYpH1H3DL6lk96hZ3CsNuOd0/+7XG7D5cifnmvypmEFkcCS1htdmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KeoI6qy9;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J9tqtmK6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="O/u0rfHd";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 496C8606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 10:05:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 496C8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB03606A324
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 10:06:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CB03606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KeoI6qy9
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so8006a12.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 02:05:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J9tqtmK6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O/u0rfHd
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B66a8OV4079783
+	for <linux-kernel@vger.kernel.org>; Sun, 6 Dec 2026 10:06:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=qRT3UqBkD3Q5r13n8ozEiC
+	h+SbIN5hNA57MIGdso4mI=; b=J9tqtmK6/eA/kjn20W3BN8l1crGHz2mUQ6bm5e
+	kQrnZ5tofKaLLSqFPJPDTvKtlDJRoNOYfGlcyOkJxBdHXZGqpqORQvDWbiXj/tWh
+	vFMIvTAiLqlOYNPhBZGsDQfTksQYPmvg/WJQ+/17m14uecKHiDpE9/YKmCOLaNvT
+	f9YWvyIvXDMtBNSF0cjgbpGAaG6XZAZiZPjLd530t6K3WidzsHpYPJKC8vgh3nB4
+	T5tMgHTkYRtK6f3FCHXLcnR7gyD9/BItEjC+KgkOlM6iBA0BRCPg2VMNy+MqDy57
+	o3juwWomC7H3xwEG6fv5JG9/dYzAEpojN+52mrKreXBohJEg==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbpc39yy-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 10:06:10 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38531c1a566so7219695eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 02:06:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796551544; x=1797156344; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2k7iWPyPRrheqdxd6JeJQqaUUlXWHZVJFFiD9oIGCmQ=;
-        b=KeoI6qy9DYOtqDvHU28gTfgcMx0wr2UtPWlhYepZDDPU9PeMrTpwuis1wHNkxHy4vN
-         DR8/idyKU0wnKq4PsEjTpsjnJ0oySHAjlRQhpzcdfhSlifktlts7aM9XdZiHJbpRPm7X
-         tzRnE56YunAsOwiuqzh1nqBOe+y+FFp+6dB+jfTARC65eGG3X06dUW44iRZipvqai6C9
-         nvgYtDypD7JuYAlquRx3M7kggIFZan2yVKnzHCqqYuYeZzRpdh/NHMrr5XkeLnI/vRgS
-         Lvbai2wuaOTZeh6G5yMSYmSiEPH4nXA9P5yd4Aly1KhyvdBbo2RZgXK4s/T2Qu1muQCL
-         LHUA==
+        d=oss.qualcomm.com; s=google; t=1796551569; x=1797156369; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qRT3UqBkD3Q5r13n8ozEiCh+SbIN5hNA57MIGdso4mI=;
+        b=O/u0rfHdlDxumodFVPWJXu9u26E+mZE15G6WtXHSkCxvA4/rYU8l5TPKeciGe9/tX/
+         0hoD7+k9VEKRrx5J7KBM+NLQPrY58G/nB/JeKF+Mz+qDaWiBl99qMD05CoDPUA8VA67a
+         10BFiYgNS2Lfi9PvwZUhohQyjBgLCcTxBVe8USoIvkfQz5Q6GSOQ1vYQPw8cC4CF8ft9
+         AMPrUoNKIBe54HMzX92AUVkfHdiAjE6Tf5Mfy2sc1GWHmjmzI/at3bvYDbp/dtWhgwyx
+         6+JD8UELss7BG5Sfjytwp9dZdmwDpqW5+HkwzD3i4WftQaDnYDxY4LhSAqwbG5diwvfk
+         ok+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796551544; x=1797156344;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2k7iWPyPRrheqdxd6JeJQqaUUlXWHZVJFFiD9oIGCmQ=;
-        b=cpfMAhfUDMlC5R9prv09YT7kdoSQQRt+o1Kz9vaMQR/rba2RTOOfdVaAxYIY42cDUG
-         ESKWEDc3qd7ZekwFceKx07URC3qu0zozO8SsdAvCo8ZiKvdJFRk3RGoTEd3cROPRYvdZ
-         mbtKPYVUFyP8Io4suqxdV0Jy8uruhfGa3qgwgBPIjyZeIoC3BirQr1uSb21HDVVw7VDL
-         FgpVHq70HCsovPk8hv/BfKnhcyKn27Hwl6NPnsaMlyb3ckRV8yommGRaaG09k+ftT6lM
-         i6i4RkEzLuj59kfj+bq8aYOS/IEXetU6hSEJHcsynYRmhXCgRbJh5k5HiEbiFEhTFTWM
-         22+A==
-X-Forwarded-Encrypted: i=1; AL+hErGWTyfJcVbJ6Pu6GH1DmK2uOdtLDWoSSM5pJ7+9F48TJwekQF0d14J82nKQKJeLMIQTuPEKcu2X1yJHmvU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/csGQYUjTeRvuIPd5Sz6MuBL9uNX33fdxlDRt+JzZPQOlQs48Z
-	NWWzPBK4H1o1nsO22aMswD74/7HzeA2bHadNllZdLFOERVX0hOU0lZ5X
-X-Gm-Gg: AZFdTZclF1qEe2mcV6dJ/6eYIG2NJWwy1YeWvmK6HLfqe5Q4xcyUwm5LKdsxeBTDIMR
-	Fx5u7a/2fqufggL6XrUBpo/Ygw8xAwvW08UWccKZpL0Ej/b0EevoIBVmJ2nInBpupvGF2K/usXe
-	NPtOtN6l1B9x6ke/T57t0TwZKZb+V5FgLLcJzYsJQWH+u0Pv/55V9jkYSnemumbEfLkTiuQhwJ1
-	ya7jsQILxkg5iPAoq3ykArrgAv5DG34A7RKT6IdvoOK3vTY505O9EfvpJk2MaS8pmJ9kD9gs7PS
-	3Pr+PrZ6wAurP1ABEqlA/o0VJu9cyhMWTWfdLPXy3CX8oB6grEnWUQV/spD6JI9cDaaRuVg+Igi
-	SGwPBslaogkLkC7UKBVGNH9HfrBVngJctARjBgiBXFbeoHvvHCK/Ae+uVCVUX/JXKYaVSnakU25
-	JAPJcK02U1maJdY8iGz3X/6SsAn9ArCeOUB25Lf3JO4u7QgacUsXpLNMkwPGRp09sMkvf0KitLq
-	NoI8UKoVb8SwCLmXkRg4DXJ0PZ2kHy2Cdt37FR2VQ5b40LSCVN/KjrboAxppdIoCiJyZy16Ty8U
-	hzHGrdaM+URbymB7riXfwcmigu+Jf/73TJLu9IpxXU6taWlPG29r+b4+f/nGIOQ=
-X-Received: by 2002:a05:6a21:6e97:b0:3fa:df2d:d3e2 with SMTP id adf61e73a8af0-4156193a7d7mr7242787637.16.1796551543712;
-        Sun, 06 Dec 2026 02:05:43 -0800 (PST)
-Received: from localhost.localdomain ([114.84.101.251])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123809ea1sm3773783a12.30.2026.12.06.02.05.40
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 02:05:43 -0800 (PST)
-From: Wenqiang Zhao <berringtoni36@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>
-Cc: David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Lothar Rubusch <l.rubusch@gmail.com>,
-	linux@analog.com,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Wenqiang Zhao <berringtoni36@gmail.com>
-Subject: [PATCH] iio: accel: adxl345: check ACT_INACT_CTRL for activity axes in IRQ
-Date: Sun,  6 Dec 2026 18:05:13 +0800
-Message-ID: <20261206100513.89195-1-berringtoni36@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        d=1e100.net; s=20260707; t=1796551569; x=1797156369;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qRT3UqBkD3Q5r13n8ozEiCh+SbIN5hNA57MIGdso4mI=;
+        b=vvqExKoqNNFt7i7jzjG6mzZzM4CemkEBStAhIchkITEN2q8RBbiYFhyLM9AWIA+ZsA
+         dbr0MTVwzj2Q/W79/Vqc8PNT6bNd3Xs6+NEtDoyA5fQgtLkuyKjbOHcSJ9zFD226cCsn
+         ImaNGbKMEGSnp2FlbkQn9SKv4kwVpbQ3QHOGiRRMLKM3lf4lL/Axk2EccL1d09oln/37
+         DfXBMEL/1Iw1943PG7cg5Gz2aCZIjIRUfECL2+8Wv5DngsNjh94bQV01nCxHlQuQUXGM
+         gxG8nRbvmcM9crimoaBxUuiwMp5lywSmdwWN7Bq3sAloGf68DFJDgfkC+OZdvzEbbH9A
+         pa8A==
+X-Forwarded-Encrypted: i=1; AL+hErGylzs5n7UFJsn54MU6XRiyQBfStXQ0K8Y27wbalTTwsFYGlMsT4lQRa/Sf/l/tvNR6XOeQ03QmceNvq4o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZEjBtPmpaw7JZe1EFmrikbMwgyDok0g0N7HAaPHbEQwSBi43h
+	YXvjg1qMBm0D+9jj+bOzied5LHmkQNbzMI3QJgz2gH0ZEavvKLbcDgWevMTt8dzAbsVT3luURtf
+	ixXJBatvbcuQK3PpAPTD8jEH9fKXPObfOI4/C+UrooYQWwYeBD6Z/K5b935fZAORqG34=
+X-Gm-Gg: AZFdTZdmGYds/VFjol7/gi/sEs+pVHSGtB+xoU1ICV+ZvNpp7rIddqv1pyj6DRtaf1k
+	hUH4CURcihtC79TVXPuRk4U/K2N5aJAdV+27WFMN9CxzgQ1Hy3f/mlNvHqAhEiXVcWP4PiFIwVi
+	kVwX2tyhvZ6vIzBKgWoSgZgTm1vaIECPxMxgNWnbyrt08DOj0CLMCiW0ivBvZoWIfqfKt0zcdyb
+	iJlubtfSUNOgulkBUHAIfqONx9AVxi9Uh4ODq1H+YCaV5s1mUtgTeWFgm2U937lCqCAA/UQdgUi
+	VBYA4+Uh7ycazAGmWYni0QfxQLOuA3bjfg67kxwcyaDPbD6DnRp5PH4zEKTfUNTgIZ/whetjLbV
+	qHFwuiCWDZhlW5w27KU/qBKJ1iBlc2iIppzJksr/LzpygFUehxjB02rVvWXBOzw==
+X-Received: by 2002:a05:693c:63cf:b0:387:4332:d3d1 with SMTP id 5a478bee46e88-387521a1addmr7462843eec.41.1796551568980;
+        Sun, 06 Dec 2026 02:06:08 -0800 (PST)
+X-Received: by 2002:a05:693c:63cf:b0:387:4332:d3d1 with SMTP id 5a478bee46e88-387521a1addmr7462814eec.41.1796551568231;
+        Sun, 06 Dec 2026 02:06:08 -0800 (PST)
+Received: from [192.168.19.100] ([38.129.139.37])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm31929807eec.19.2026.12.06.02.06.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 02:06:07 -0800 (PST)
+From: Ze Huang <ze.huang@oss.qualcomm.com>
+Subject: [PATCH 0/3] selftests: riscv: expand vector ptrace coverage
+Date: Sun, 06 Dec 2026 18:05:44 +0800
+Message-Id: <20261206-wip-riscv-v-ptrace-expansion-v1-0-51d0c099d4ac@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,78 +114,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NwQ6CMBBEf4Xs2TXQGFB+xXAo66JrAtRtKSSEf
+ 7eIxzeZebOCZxX2UGcrKEfxMg4JilMG9LLDk1EeicHkpixMXuIsDlU8RYzoglpi5MXZYR9iRV1
+ bpqi7XQ0khVPuZPnp783BfmrfTGF3/hvKnyn9hqMGrfWMNPa9hDqL1fmCSgaabfsC97PvYKwAA
+ AA=
+X-Change-ID: 20261206-wip-riscv-v-ptrace-expansion-7cfb6acef982
+To: Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+        Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+        Alexandre Ghiti <alex@ghiti.fr>,
+        Sergey Matyukevich <geomatsi@gmail.com>
+Cc: linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org,
+        linux-kernel@vger.kernel.org, Ze Huang <ze.huang@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796551560; l=1221;
+ i=ze.huang@oss.qualcomm.com; s=20260704; h=from:subject:message-id;
+ bh=uXkIrLkr5pNd/hIiwffu+Ku6xD58x8OoCEP0F2Mymj4=;
+ b=8KtI8RTvjiuCHC9ZEAsrCju0UjMdquoEhiVR7u50VAQioYIQUefFo1JcU16XrJVUjtjx5a0tA
+ A6k/Psnx4/MDXCn7TFIVmDxxOfk32Y6xm4RPQoxjJGepunjtmnnVtUG
+X-Developer-Key: i=ze.huang@oss.qualcomm.com; a=ed25519;
+ pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzMyBTYWx0ZWRfX/SVl+OcfQpPB
+ uFqQ7LtjOgWj7wL9KDlNw/fPePUlYn0h5kUCjpuEtR7Sd6M0URVunSijw3+xdqkMGc2WC2NeT/6
+ 2neuWVyB/B63lVHO8/JuuIP5M5v4fQM=
+X-Proofpoint-ORIG-GUID: l4K6O5VDRTes4Gw96rBtduo7N9bvTDal
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzMyBTYWx0ZWRfXwCn14j+06cBu
+ KC+xhJQhUvQKdVhOkwKWipWFyy59T3tRg3ZGHg3iybKoTgMjaVeeZe20Kfm1kj9B/pj6VsZfNdn
+ h6W8nx1Inef7qb80vY8peMZueCD4VcP8UrPOKtmFZId4qnSKKqcFFrLRPO++1ShMf39CKU0GruH
+ +XO2WwTruwzOq+GQ7+FukXL4y7BVjBodds/IjK7d4lPgDsWsI4NWYiuny+/YeYgR3bPmoCweY5P
+ W7hp2bpE9sedA9a+0D/wIUHOuYM0F6RIb2xQENyfeIgn/vy5zx5QswY5kcHBAHAbSEVcZI1ybfE
+ jET0D8m/lAbfWMLerTpDQ1o4s/lKyw4tuGwoF7qH3wz1THgyEuWWh8xNk6JUqOxP203nXVXLy2i
+ DCC7ApcSoloh+grVjbgJkCcukyKa81BF4rJPNFYClZd9YG6pwgucGqE9qckfpIU9MPhtTOMfwBC
+ G9ktHvikcNEsUz41HwA==
+X-Proofpoint-GUID: l4K6O5VDRTes4Gw96rBtduo7N9bvTDal
+X-Authority-Analysis: v=2.4 cv=BI8mP1QG c=1 sm=1 tr=0 ts=6b153392 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=dv2lm53mTTgya1ymT83kTg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=ZlvNzxXQ60koJzHj1eMA:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-06_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0 priorityscore=1501
+ lowpriorityscore=0 bulkscore=0 adultscore=0 impostorscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060033
 
-In adxl345_irq_handler(), checking whether to read the volatile
-ADXL345_REG_ACT_TAP_STATUS (0x2B) register before ADXL345_REG_INT_SOURCE
-clears the interrupt mistakenly tests ADXL345_ACT_XYZ_EN against
-axis_ctrl, which was read from ADXL345_REG_TAP_AXIS (0x2A).
+Fix a false pass in the vector CSR selftest. On hardware that does not
+support e32,mf4, the test can mistake a SIGILL stop for a breakpoint.
+Use e8,mf4, which Zve32x guarantees, and require SIGTRAP at each
+expected breakpoint.
 
-In the ADXL345 register map, ADXL345_REG_TAP_AXIS only contains tap axis
-enable bits in bits 2:0 and TAP_SUPPRESS in bit 3, while bits 7:4 are
-reserved and read as 0. The activity axis enable bits
-(ADXL345_ACT_XYZ_EN, bits 6:4) reside in ADXL345_REG_ACT_INACT_CTRL
-(0x27). As a result, FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl) always
-evaluates to 0, so whenever activity detection is enabled without tap
-detection, ADXL345_REG_ACT_TAP_STATUS is never read and pushed activity
-events always carry IIO_NO_MOD instead of the triggering X/Y/Z axis.
+Check that SETREGSET returns ENODATA when the tracee has not enabled
+vector state.
 
-Read ADXL345_REG_ACT_INACT_CTRL into a separate variable and check
-ADXL345_ACT_XYZ_EN against it. ADXL345_REG_ACT_INACT_CTRL is non-volatile
-and initialized during adxl345_core_probe(), so reading it in the IRQ
-handler is served from regcache without extra bus transactions.
+The existing vstate_ptrace test checks only the first 32-bit element
+of v31. Add a test to write and read back all 32 vector registers and
+verify that a header-only SETREGSET updates vl without changing the
+register contents.
 
-Fixes: 66a1af6d8a63 ("iio: accel: adxl345: add activity event feature")
-Signed-off-by: Wenqiang Zhao <berringtoni36@gmail.com>
+Based on v7.4-rc2. Tested on SpacemiT K1, K3 and qemu.
+
+Signed-off-by: Ze Huang <ze.huang@oss.qualcomm.com>
 ---
-Testing and limitations:
-- Linux kernel Kbuild compile-tested on x86_64 (Linux v7.4-rc5, GCC 11.4.0,
-  CONFIG_ADXL345=m, CONFIG_ADXL345_I2C=m, CONFIG_ADXL345_SPI=m) with
-  `make W=1` and objtool:
-  * drivers/iio/accel/adxl345_core.o, adxl345_i2c.o, adxl345_spi.o built
-    with 0 warnings and 0 errors.
-- Host reproducer extracting production adxl345_push_event() and
-  adxl345_irq_handler() compiled with clang -std=gnu11 -Wall -Wextra
-  -Wno-unused-parameter -Werror -fsanitize=undefined:
-  * Unpatched fixes-togreg (23c47e17ad8c): 6/14 passed, 8/14 failed (all
-    6 DC/AC activity-only X/Y/Z cases lost axis modifier, reserved
-    TAP_AXIS upper bits triggered spurious status read, and
-    ACT_INACT_CTRL read error was not checked).
-  * Patched: 14/14 passed with no UBSan diagnostics.
-- Verified clean apply on jic23/iio.git fixes-togreg (23c47e17ad8c),
-  testing (27bae9cc834c), and Linux v7.4-rc5 (fe6ff8d5d675); full-tree
-  checkpatch.pl --strict reported 0 errors, 0 warnings, 0 checks.
-- Not tested on physical ADXL345 hardware.
+Ze Huang (3):
+      selftests: riscv: Fix false passes in vector ptrace CSR tests
+      selftests: riscv: Check inactive vector SETREGSET returns ENODATA
+      selftests: riscv: Check vector ptrace payload and header-only writes
 
- drivers/iio/accel/adxl345_core.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../selftests/riscv/vector/validate_v_ptrace.c     | 175 +++++++++++++++++----
+ 1 file changed, 147 insertions(+), 28 deletions(-)
+---
+base-commit: fd9230005e85472b81c1c7c16afe93dd878996b1
+change-id: 20261206-wip-riscv-v-ptrace-expansion-7cfb6acef982
 
-diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
-index 6c9080d88..66d96c230 100644
---- a/drivers/iio/accel/adxl345_core.c
-+++ b/drivers/iio/accel/adxl345_core.c
-@@ -1789,6 +1789,7 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
- {
- 	struct iio_dev *indio_dev = p;
- 	struct adxl345_state *st = iio_priv(indio_dev);
-+	unsigned int act_ctrl;
- 	unsigned int regval;
- 	enum iio_modifier tap_dir = IIO_NO_MOD;
- 	enum iio_modifier act_dir = IIO_NO_MOD;
-@@ -1800,8 +1801,12 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
- 	if (ret)
- 		return IRQ_NONE;
- 
-+	ret = regmap_read(st->regmap, ADXL345_REG_ACT_INACT_CTRL, &act_ctrl);
-+	if (ret)
-+		return IRQ_NONE;
-+
- 	if (FIELD_GET(ADXL345_REG_TAP_AXIS_MSK, axis_ctrl) ||
--	    FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl)) {
-+	    FIELD_GET(ADXL345_ACT_XYZ_EN, act_ctrl)) {
- 		ret = regmap_read(st->regmap, ADXL345_REG_ACT_TAP_STATUS, &regval);
- 		if (ret)
- 			return IRQ_NONE;
--- 
-2.50.1 (Apple Git-155)
+Best regards,
+--  
+Ze Huang <ze.huang@oss.qualcomm.com>
 
