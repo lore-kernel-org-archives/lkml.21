@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796552664;
-	b=M3KywGVuduGVBmGsC8vTG8jBOs1dndJPisVoFKIu7Y54J9H1q/naJg1pFNAlVZogSt1B
-	 1Ac7oBrJcmOnESeaJqCfotUYSy1W8zoWGPKZY3u5ePalpOMGIn0yLrR0mWjhmZh7iEl/K
-	 aCJq0043LarILYqVaXL3FFaRcGKu6sRB4SHwV0Q74GWsGqPNEZTl7BJB+OZktwydBqVjd
-	 obAZE1vPohzcJVKPIhKpJbNK9inW1UmKcBj+/tu2T8JoklQg0f3OHaG8wqzSLWFr4uNs2
-	 jqzMi8qNTYpm/n9YAJ8OWZy4jc2UZ9sbMquFOKI0GrBQTRDFYsLMT3lmkD2H6ofVWdA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796552664;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=anjC6TiYuQc9tJRR49GWh8j4z/8BbwHzm3gDLi1W5jQ=;
-	b=PPQLmeGQKIREuwt2XEYAiG5IbBPahTBHfsU5KcpQSKC2b3TSOkdeS0Njr35PgwyrUTEv
-	 FCk+GSx7nMc6oqgeJcnSbYOzfSuDScwmasaVc6f4kNoSbIucmttGLHkZT3nsMrQWx3WOf
-	 P+MKk20teWmFWbFE8im15Bt1VUvNyfN+inHvfuyiQqn+/YJ+5FePgyoDdHGv+lh1EDT70
-	 nN4CppqyW1Cu4P8RlcvrUXMjYfzAqFLXl6vHumwQYSmSCbbt7X6TfwGSjQR+9RlfFAEMW
-	 6R0g7I/BKtOeJUoyUwvVOg8DvwFI07yNZAl5orgZJP1GNAz5nbXSUWQ76Wo35oaC27w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkCTVCiG;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796552680;
+	b=AFazvch2w8lhc5/8JX++NIM62O3I1SCjC5ihXy8bxBSL9N2w2wV8Ln9vcl5B/yiTi8eg
+	 pseJfZACDpxOwlUnqULKK7AuBjREXMtmhoifCRL04zsGZpV/R45Kphligy2jJSq79gvIJ
+	 dbHk7HcTVkos2FZWTs8MwBv+VvJMwOBUJLvfIarMiv4OmBEOekCWMjQ7z+bG1UUWPbd7e
+	 T+4wZFKYkV2uSWRHKOhOo190Y+56ERBNaHMXnhSr+QoRMQFfcmXp9hyNT+ivqD1d3uDJ1
+	 C84cDTZ1zhzrjvgUmnoXwisI6hBR/wVjhrSKLfsWlJCJDOywYewLG3TcksrAh7gMpcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796552680;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qbk18rymkFcBSfuaelKGrHhrKPq/xEjILBXOGFI1v5Q=;
+	b=GaRN84qOExawv+JprlIdpHYWZRz3ihBdzHjq/Oi1jWrprAytHPxIkirO+tvWJwH18Oj4
+	 BzYfk7bzwY9OD65BoiurSzDK7sp7OLFCku3gRU6tE0TQrRD7nDHDl6UgycNvvZaYb1ekG
+	 OxxwwegC0pXhgQ9dX+TthLGPLgrCXgY6c04nYXV6WYR8hKhtRXwBfdGwSjko93Cyd78UT
+	 SuHV9xTSkoNdEpLkF068VJVpmq/R88WRFA04L+nPJaEvbYALo1751u0bjEaP1A+ymkcDL
+	 TZ1izxcGxipWq145IZiRy3pMsW7Mt3INzuqaJBUmbI2MIayiUDGVDTusSn/ledy6njQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnqp5a3b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFE0606A31F;
-	Sun,  6 Dec 2026 10:24:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD0A6606A326;
+	Sun,  6 Dec 2026 10:24:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkCTVCiG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F263D1F0093B;
-	Sun,  6 Dec 2026 10:24:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnqp5a3b
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796552680;
+	b=xGg0Yf07PdqbmJWXQ/c+vIO3YDNJpUDurTEEJDQjxVqZscJYjLIFq6Tm2QU97NHzy6vQ
+	 Vb/TEXyrHi+R6HLeh45qFdY/JAY9CU5y2uRAnbAxz9RDU5P04atkBwpmCzMC6E0gKVoU4
+	 WJY+feT9lFfBmlKdqrDRvO84WDm12SiyuPt80ZuEjAIB7xHT0uCO3dEFBYJHth/o+41ya
+	 OUYadkgeLBR183qz1/aiis6l0HNKCQ/ty8+Mawn0+skqCSSP761pMomIA51pLCMFA3Ldz
+	 oOdo2+RoxL9zfJv6cddlT5PNSwdmlEUeM0ScsUHe/dWxdB6gxONobPxTXNpPbcrb4+A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796552680;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qbk18rymkFcBSfuaelKGrHhrKPq/xEjILBXOGFI1v5Q=;
+	b=IW9r017/DLaWY/e9xNXvge0BuqHO1TzCwkHfBRXuij92uZ7a/a/A+p+uPKK4WUn0jyyG
+	 pAObnjpkw3eXp3nKxlwQpizbplPJKvXUQLDGgG7+SxA1/4DWJ71U9QEOVjwa7m8JZ/sIy
+	 IBtXn+smfZEcvNBF0O7LWSbkwqce10F5o+btbrFtYNLsSNO6lE5ZDQp9JKXIabarDkbZL
+	 JSq8atyIC0gYbwe1mG6KiygI6jLXMflv4679rJ4JwcJuOJwZJL4b2Fp/2tbwrNh+yFWJ4
+	 5ezVFVoLcW7/KemnmUTDJb7pwHmAycKuZeXavBNj8Ql3cA6ANfioxKUdHjJ0BCZJw0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0653D1F0092B;
+	Sun,  6 Dec 2026 10:24:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796552663;
-	bh=anjC6TiYuQc9tJRR49GWh8j4z/8BbwHzm3gDLi1W5jQ=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=IkCTVCiGU8B4vdYIDi3U6LoEXPgnQYw72W0kUPbZS/jGwu1HplMqaBmSNHkTHWraf
-	 Xly5Hxud5Nu0uaslp4X0nSMED5gPAhbg9npDwvvyP4qcgj4J2mJXhtxx8I5H/SICHw
-	 3Draq0dWQV7NmOBGIvYfRscZUjEdOve1DmwnYgo0slVRJQHUfnVnimrSHBNv+lWsrz
-	 lkNeRBMrGkkKgMXvgMjBML26oetf6sac/LuFQiznaPzmZ0Tx43hBlwO683Umbn9M5v
-	 Uo06xce0JKzGP+w5MFUqpcBRer/3pfY7izHq89+XnC2+xkLLGqlkbNdXM/tWUEGQ5e
-	 /bZ8qzixxd2xw==
-Message-ID: <25a83b1f-e615-4dcf-bcf0-4e49e3d00e6b@kernel.org>
-Date: Sun, 6 Dec 2026 11:24:20 +0100
+	s=k20260515; t=1796552680;
+	bh=qbk18rymkFcBSfuaelKGrHhrKPq/xEjILBXOGFI1v5Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fnqp5a3bpOpm3bIHJBBG7g+y4Gemh70G8xkGYBuXilBpLSOTGHyevp9XDdtlEFxE7
+	 U/QMlXmEBSMsMiBCbg9qe352G2CaVysyowAwHSYm9/2HLVrtO3tKAXt6c15wN9MLKt
+	 Tn34DLdLobFogWOdxmOUrFzICIyGH7xsMGY+xoo/QhwFM4T74isVlimy3FIvhAH/nO
+	 rI9ZZtTbadQ6UaxntXfipZDXlOSpHZTLpr1blH0MZPYjX1046cqxBaFkRR3UpZ0FFp
+	 frNGpks/O/H7Ud+G9ogc0xBKD7sDC/D79bdxmWu0j2YGeACcEFjlYA7C+P54nwjwmZ
+	 5oxM+ARqb9uMw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 87E38506F4;
+	Sun,  6 Dec 2026 10:24:39 +0000 (UTC)
+From: Ramses de Norre via B4 Relay <devnull+ramses.well-founded.dev@kernel.org>
+Date: Sun, 06 Dec 2026 12:24:37 +0200
+Subject: [PATCH net-next v3 1/2] bonding: reseed the ARP monitor when it
+ starts
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,139 +83,212 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] media: i2c: ov08x40: Do not expose the broken
- 1928x1088 binned mode
-From: Hans de Goede <hansg@kernel.org>
-To: =?UTF-8?Q?Edvinas_=C5=A0ulcas?= <edvinas.sulcas@gmail.com>,
- Pierre PINON <pierre@pinon1.fr>, Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Jason Chen <jason.z.chen@intel.com>, Jimmy Su <jimmy.su@intel.com>,
- linux-media@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-kernel@vger.kernel.org
-References: <c09eb409-a7df-4d9e-8a18-944382a6cf0f@pinon1.fr>
- <20261017132953.45183-1-edvinas.sulcas@gmail.com>
- <24f42252-43ee-429b-a70f-e13ecade1545@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <24f42252-43ee-429b-a70f-e13ecade1545@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-bonding-arp-reseed-v3-1-fb916bc02d26@well-founded.dev>
+References: <20261206-bonding-arp-reseed-v3-0-fb916bc02d26@well-founded.dev>
+In-Reply-To: <20261206-bonding-arp-reseed-v3-0-fb916bc02d26@well-founded.dev>
+To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Jiri Bohac <jbohac@suse.cz>, 
+ Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Nikolay Aleksandrov <razor@blackwall.org>, 
+ Hangbin Liu <hangbin.liu@linux.dev>, Shuah Khan <shuah@kernel.org>, 
+ Ramses de Norre <ramses@well-founded.dev>, 
+ Hangbin Liu <hangbin.liu@linux.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796552678; l=6890;
+ i=ramses@well-founded.dev; s=20260817; h=from:subject:message-id;
+ bh=wt5Y48JjqmHLIYD0qnSoDEMn3AjknhM8yBCPhY94Cgc=;
+ b=KrAGxlGY3gnr6t+ialcPyHJ/NiKTqiiDZm2K4ONxIY/e9GHXPMz2rLB9bjwqu0Sp/ofs6IdYL
+ Y636JsaJQJGAbVLbL+oMwPa5L9TVUNOFMOOYjLIfjrjhIcX6ED0KhCC
+X-Developer-Key: i=ramses@well-founded.dev; a=ed25519;
+ pk=1vBXHBVeJBMaC+2Zuonl0QQhEgGIQHERyF5RZNnrCmw=
+X-Endpoint-Received: by B4 Relay for ramses@well-founded.dev/20260817 with
+ auth_id=957
+X-Original-From: Ramses de Norre <ramses@well-founded.dev>
+Reply-To: ramses@well-founded.dev
+Content-Transfer-Encoding: 7bit
 
-Hi All,
-On 30-Nov-26 15:15, Hans de Goede wrote:
-> Hi,
-> 
-> On 17-Oct-26 15:29, Edvinas Šulcas wrote:
->> Hi,
->>
->> I can confirm this on a second CVS machine, and I think the data
->> supports what Jimmy wrote about CVS and Sakari's suggestion to deal
->> with it on the CVS side.
->>
->> Machine: Dell XPS 14 DA14260 (Panther Lake), OV08X40 (OVTI08F4) behind
->> the CVS chip (ACPI INTC10E1, USB 06cb:0701), 2 data lanes. Ubuntu
->> 7.0.0-38-generic with the in-tree intel_ipu7 and ov08x40 (the latter
->> built out of tree from v7.0 for the tests), intel_cvs from
->> intel/vision-drivers at 845d6f8.
->>
->> - 1928x1088 (2 lanes, 749 MHz link frequency): the kernel logs "error
->>   group 3 code 18 details [0 0]" about twice per frame, which is
->>   INSYS_MSG_ERR_CAPTURE_HW_ERR_BAD_FRAME_DIM as Pierre found. A raw
->>   dump with libcamera's raw stream (stride 3904 bytes) has data only in
->>   line 0 (samples 42-90); the other 1087 lines are entirely 0xffff.
->>   Pierre saw the first and the last line; my buffer has 1088 lines, so
->>   a 1089th line would not fit. In the 3856x2176 mode all 2176 lines
->>   carry data and there are no errors.
->>
->> - It does not depend on the extra registers of the binned list. That
->>   list writes about 110 registers the 3856x2176 list never touches
->>   (0x3a1a-0x3b06, 0x4911-0x497f, 0x49e0-0x49f1) and differs in 0x4501,
->>   0x4542, 0x3894 and 0x5000/0x5001. With a debug parameter that drops
->>   each group alone, all of them, and with 0x4501/0x4542 forced to the
->>   full-mode values, 20 captured frames at 1280x720 gave the same number
->>   of errors (43 or 44) in every case. That fits Jimmy's description
->>   that CVS only handles 1928x1088 as sHDR while the driver programs it
->>   as linear: changing details of the linear programming does not help.
->>
->> - It is not CPU frequency either (all CPUs at 4.3 GHz instead of
->>   400 MHz while capturing, the idea from libcamera issue #328): same
->>   errors.
->>
->> - Pierre's patches 1/2 and 2/2 applied to ov08x40.c from v7.0 (2/2 with
->>   fuzz 1) work here: 640x480, 1280x720, 1920x1080 and 3840x2160 all run
->>   at 28.6 fps with zero ISYS errors, and libcamera no longer complains
->>   about the missing crop rectangles. I have been using it in video
->>   calls. For patch 2/2 as posted:
->>
->>   Tested-by: Edvinas Šulcas <edvinas.sulcas@gmail.com>
->>
->> Oleg's report that the mode streams fine on a Yoga Slim 7x without a
->> vision chip in between points the same way: the mode itself works, it
->> is the combination with CVS that does not. Hiding it unconditionally
->> would take a working mode away from boards without CVS. So I think the
->> better place is on the CVS side, as Sakari suggested: either only make
->> the mode unavailable when the sensor is behind CVS (for example the
->> CVS driver restricting the sizes a sensor may use), or program the
->> sHDR variant of 1928x1088 for that case, which I cannot do without
->> documentation of the sensor's sHDR setup. Until one of these exists,
->> 2/2 is a fine workaround for the affected machines.
->>
->> I can test patches or run experiments on this machine, for example
->> logging the ISYS CSI-2 frame/line counts with dyndbg, or trying a
->> larger minimum size from the CVS driver. I can also send the lsusb
->> output if useful.
-> 
-> So it looks like this is not going anywhere (wrt finding a solution
-> for this) and in the mean time more and more x86 laptop users are
-> being bitten by this, see .e.g:
-> 
-> https://bugzilla.redhat.com/show_bug.cgi?id=2415297
-> 
-> At this point I think it would be best to disable the non max-resolution
-> modes but on x86_64 only.
-> 
-> So basically wrap the lower-res/binned modes in a:
-> 
-> #ifndef CONFIG_X86
-> #endif
-> 
-> pair with a short comment explaining te problem + a link to this kernel
-> thread.
-> 
-> This then would need to be done with both the hi556 and ov08x40 drivers,
-> since there are bug reports for both not working when a binned mode is
-> selected on some x86_64 devices.
-> 
-> Doing this might cause problems for the out of tree proprietary IPU6 psys
-> support, but with that being out of tree I consider that not a problem,
-> while the current status quo is hurting mainline kernel users.
-> 
-> Sakari would wrapping #ifndef CONFIG_X86 .. #endif around the trouble-
-> some modes be an acceptable solution to you ?
+From: Ramses de Norre <ramses@well-founded.dev>
 
-Sakari, it has now also been (re)confirmed that the binned modes on
-hi556 also are broken on some IPU6 laptops from HP, see:
+The ARP monitor timestamps are seeded at enslave time. When the monitor
+starts later, on bond up or when arp_interval replaces miimon, those
+seeds can be arbitrarily old. The first monitor run then takes the UP
+slaves down before a single probe went out. With
+primary_reselect=failure the bond can stay on the backup.
 
-https://github.com/intel/ipu6-drivers/issues/202#issuecomment-7440464235
+systemd-networkd hits this with ActivationPolicy=manual.
 
-These are the same HP models which need the long handshake GPIO
-delays. I suspect these have an ivsc / cvs Intel chip with only
-the handshake GPIO connected (or at least only that GPIO described
-in ACPI). So that this is the same issue. But here a fix at the ivcs
-driver level cannot work since the ivcs is not described in the ACPI
-tables.
+Reseed the slaves when the monitor starts. Only a slave that is UP and
+running gets fresh timestamps. The timestamps of the others only move
+back, so an active slave that is not UP cannot look like it got a reply.
 
-Which brings me back to my suggestion to just disable binned modes with
-#ifndef CONFIG_X86 ... #endif on some sensor drivers. For the HP case
-this is the only way how I see we can fix this.
+Link: https://lore.kernel.org/netdev/20261030-bonding-last-rx-v5-0-0b9b653f2f94@well-founded.dev/
+Signed-off-by: Ramses de Norre <ramses@well-founded.dev>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+---
+ drivers/net/bonding/bond_main.c    | 83 ++++++++++++++++++++++++++++----------
+ drivers/net/bonding/bond_options.c |  6 ++-
+ include/net/bonding.h              |  1 +
+ 3 files changed, 68 insertions(+), 22 deletions(-)
 
-Regards,
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 754048ef4835d..4c1605f60ea9f 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -1888,6 +1888,65 @@ void bond_xdp_set_features(struct net_device *bond_dev)
+ 	xdp_set_features_flag(bond_dev, val);
+ }
+ 
++/* Too old for the up test in the ARP monitors. */
++static unsigned long bond_arp_down_seed(struct bonding *bond)
++{
++	return jiffies - (2 * msecs_to_jiffies(bond->params.arp_interval) + 1);
++}
++
++/* Keep a slave that is not UP down until it receives traffic. Give a slave
++ * that is UP a full arp_missed_max window.
++ */
++static void bond_arp_seed_slave(struct bonding *bond, struct slave *slave)
++{
++	unsigned long seed;
++	int i;
++
++	if (slave->link == BOND_LINK_UP) {
++		slave->last_link_up = jiffies;
++		seed = slave->last_link_up;
++	} else {
++		seed = bond_arp_down_seed(bond);
++	}
++
++	WRITE_ONCE(slave->last_rx, seed);
++	for (i = 0; i < BOND_MAX_ARP_TARGETS; i++)
++		WRITE_ONCE(slave->target_last_arp_rx[i], seed);
++	WRITE_ONCE(slave->last_tx, seed);
++}
++
++static void bond_arp_age(unsigned long *ts, unsigned long seed)
++{
++	if (time_after(READ_ONCE(*ts), seed))
++		WRITE_ONCE(*ts, seed);
++}
++
++/* Only a slave that is UP and running gets a fresh seed. The timestamps of
++ * the others only move back, see bond_arp_rcv(). recv_probe may already be
++ * set, a racing receive is harmless.
++ */
++void bond_arp_reseed_slaves(struct bonding *bond)
++{
++	unsigned long seed = bond_arp_down_seed(bond);
++	struct list_head *iter;
++	struct slave *slave;
++	int i;
++
++	ASSERT_RTNL();
++
++	bond_for_each_slave(bond, slave, iter) {
++		if (slave->link == BOND_LINK_UP && bond_slave_is_up(slave)) {
++			bond_arp_seed_slave(bond, slave);
++			continue;
++		}
++
++		bond_arp_age(&slave->last_rx, seed);
++		for (i = 0; i < BOND_MAX_ARP_TARGETS; i++)
++			bond_arp_age(&slave->target_last_arp_rx[i], seed);
++		bond_arp_age(&slave->last_tx, seed);
++	}
++}
++
+ /* enslave device <slave> to bond device <master> */
+ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 		 struct netlink_ext_ack *extack)
+@@ -1896,7 +1955,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 	const struct net_device_ops *slave_ops = slave_dev->netdev_ops;
+ 	struct slave *new_slave = NULL, *prev_slave;
+ 	struct sockaddr_storage ss;
+-	int res = 0, i;
++	int res = 0;
+ 
+ 	if (slave_dev->type == ARPHRD_CAN ||
+ 	    slave_dev->type == ARPHRD_IEEE802154 ||
+@@ -2158,26 +2217,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 					  BOND_SLAVE_NOTIFY_NOW);
+ 	}
+ 
+-	/* The ARP monitor's up test includes arp_interval/2 of slack, see
+-	 * bond_time_in_interval(). Seed a slave that starts DOWN outside
+-	 * that window, so it stays DOWN until it receives traffic.
+-	 */
+-	if (new_slave->link == BOND_LINK_DOWN) {
+-		new_slave->last_rx = jiffies -
+-			(2 * msecs_to_jiffies(bond->params.arp_interval) + 1);
+-	} else {
+-		/* Give a slave that starts UP a full arp_missed_max window.
+-		 * Not seeding it later than last_link_up keeps bond_arp_rcv()
+-		 * from trusting ARPs on backup slaves before the active one
+-		 * got a reply.
+-		 */
+-		new_slave->last_link_up = jiffies;
+-		new_slave->last_rx = new_slave->last_link_up;
+-	}
+-	for (i = 0; i < BOND_MAX_ARP_TARGETS; i++)
+-		new_slave->target_last_arp_rx[i] = new_slave->last_rx;
+-
+-	new_slave->last_tx = new_slave->last_rx;
++	bond_arp_seed_slave(bond, new_slave);
+ 
+ 	slave_dbg(bond_dev, slave_dev, "Initial state of slave is BOND_LINK_%s\n",
+ 		  new_slave->link == BOND_LINK_DOWN ? "DOWN" :
+@@ -4415,6 +4455,7 @@ static int bond_open(struct net_device *bond_dev)
+ 		queue_delayed_work(bond->wq, &bond->mii_work, 0);
+ 
+ 	if (bond->params.arp_interval) {  /* arp interval, in milliseconds. */
++		bond_arp_reseed_slaves(bond);
+ 		queue_delayed_work(bond->wq, &bond->arp_work, 0);
+ 		WRITE_ONCE(bond->recv_probe, bond_rcv_validate);
+ 	}
+diff --git a/drivers/net/bonding/bond_options.c b/drivers/net/bonding/bond_options.c
+index 9efadeff6a223..1f40adc0b7fb1 100644
+--- a/drivers/net/bonding/bond_options.c
++++ b/drivers/net/bonding/bond_options.c
+@@ -1128,6 +1128,8 @@ static int bond_option_use_carrier_set(struct bonding *bond,
+ static int bond_option_arp_interval_set(struct bonding *bond,
+ 					const struct bond_opt_value *newval)
+ {
++	bool start = !bond->params.arp_interval && newval->value;
++
+ 	netdev_dbg(bond->dev, "Setting ARP monitoring interval to %llu\n",
+ 		   newval->value);
+ 	WRITE_ONCE(bond->params.arp_interval, newval->value);
+@@ -1150,9 +1152,11 @@ static int bond_option_arp_interval_set(struct bonding *bond,
+ 				WRITE_ONCE(bond->recv_probe, NULL);
+ 			cancel_delayed_work_sync(&bond->arp_work);
+ 		} else {
++			cancel_delayed_work_sync(&bond->mii_work);
++			if (start)
++				bond_arp_reseed_slaves(bond);
+ 			/* arp_validate can be set only in active-backup mode */
+ 			WRITE_ONCE(bond->recv_probe, bond_rcv_validate);
+-			cancel_delayed_work_sync(&bond->mii_work);
+ 			queue_delayed_work(bond->wq, &bond->arp_work, 0);
+ 		}
+ 	}
+diff --git a/include/net/bonding.h b/include/net/bonding.h
+index 5980df71a358e..fbd49a52b7378 100644
+--- a/include/net/bonding.h
++++ b/include/net/bonding.h
+@@ -708,6 +708,7 @@ int bond_release(struct net_device *bond_dev, struct net_device *slave_dev);
+ u32 bond_xmit_hash(struct bonding *bond, struct sk_buff *skb);
+ int bond_set_carrier(struct bonding *bond);
+ void bond_select_active_slave(struct bonding *bond);
++void bond_arp_reseed_slaves(struct bonding *bond);
+ void bond_change_active_slave(struct bonding *bond, struct slave *new_active);
+ void bond_create_debugfs(void);
+ void bond_destroy_debugfs(void);
 
-Hans
+-- 
+2.56.1
 
-
-
-> 
-> Regards,
-> 
-> Hans
 
