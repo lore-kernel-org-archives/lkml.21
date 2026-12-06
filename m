@@ -1,78 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796532743;
-	b=hsz6kYomyTgO5ErWN4H5gbRk03Kfg/cr2KDnJmpYscnaPb/6gHnASPcBFa3DEph3dIWQ
-	 5DBAr2xrwpV1mALWDa8lFcJ54J7NP638JySpN25iKz6dPfHgM0JvkdQDBW4LURQqO8p4W
-	 xb6pgQmPnvrpwFaa5+Oluyb5o/Isr2hWcRK7E4lJM7Eie1eImasiIvGBbDU9FkTFJ5R7L
-	 lpTeXt7sEDD4CvzKfkqU3rOsbTwXTnt9HBXJsAEn7EA9n6dAt7RLHnYNXQmnj9tNwboZN
-	 SAgqW3/aiVsKz5ZMe0rHTkloQ6W8OJKZZok6+3+sV+3AEDWLSMyscuYJHkFphQMzK9Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796532743;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c3jCwg7kg4vP8QSqj86bRDfCqEdQR1eYFz2KDl6o9OE=;
-	b=Rx8he8b4+ka/7voACfjUPVN0zZhq4/7N2A5yypr1eIR804UcSVJgMBCIIOExOOLJLNpv
-	 nwfbgm/h2qlDu4LIPJ07dOKjn+VTZxJp7GLv5shIuxuh7PKwdqb1jPnbuhr4d7wGzD8aF
-	 UG4Wo/bHbIWWmnCKg/x32A1dlljVtaszO2mmryjiYPl80mmPQQp1iNKIZQstKpIQywaH7
-	 2R3gXU4h7jXnbA3n/VK63TKk/B8QYfVWbexxHv9F594dXabTtfeIiNf5C4lVy2cjIp3OU
-	 Cis7pCX0m3iQwHkPGF9ZwWbajTSyl6sAae/N3sRCfNbd3Ashf4Rwba/2Nel9iYYYfSA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBqXBw+9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796532797;
+	b=Qtve2wdX/mANT/agVXx6W1kuZYnNoEOjO3KDj5utD3oekEpqGmjujy/ELFFTrvSB0QTk
+	 q+rhS+cF7Npj87dVWkpeUfPDbS3FbAt5bvc0wYJ2frJSoh7maPwTOvGk/5yQXnGTFXnrG
+	 VBR6cjhX+f7BdgvKlZgk4uXD1T7egQ95qeG5XnjOSyEdk+ls1+qBEXmrox9deTVvgtfcl
+	 vCZA8izadluooaVo/soqvE/I1+jm0wlr6OBWXqTXfx2N41+x0ysE9b5OFwMG8w4K5l9Bo
+	 zMjYvGr/n4ja61NGeWcY5NPT7oxD26Unm2XKCVm9hyv8fde4NxbY4mu6Qge5awTK/Eg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796532797;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
+	b=hZMtg/T+1+yHm3X8qaoRsOngQrfr+ygMIE3eY1Lqk2b4ob2gRrLxtCK8O9yZFF1PlXmE
+	 N6b4TgRomRnycdLm+Y00yDsjcYDQNJESLC/fFKMzTYJjxRd4yJlmJKJkU3LDv5yd0mQjN
+	 cv31qUDCO5ZB4bmSXf+LevvRJYjReC5raqty+biy/iSw8IdqJ/ZY5OfcgRv6/+a9Jd7r3
+	 YnpBV/+8ofPHuK1KvNUhHqjxp4SebRFDACHt67JOcOChDaaVuvCcGLSdjaz1oqgOpoVP9
+	 w5tGnKzAB4RvrCA4bhu2aybcvqKzLJt8A24Q0ORIqDXiYPb6GLGAtsjorHKxzPddmFw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9op2LXj;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F9E606A685
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 04:52:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6C75606A31F;
+	Sun,  6 Dec 2026 04:53:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBqXBw+9
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796532742;
-	b=13rbSXR+OlGX//CENy1TnUNxwqLOKBN1gYW/IHrBYeVtW8jeBU+07amn8SwXe7jM8c1x
-	 uYLMwzqctRjg75WLTQ70mypoPadKOk3ZLK4UNF0EW6MNNj4jZYCzMkbUGy+u8GfpHvKwj
-	 NZxorn5slgMrQhXRds2pbGB7CeM3TSaZsAFFm9UHh7lzgJfQiWTv3Msuc2W2q/z03C7JS
-	 Y0IKjIlJQxdl0h4mdLe14PXKsk4EPI5xYUDqaTNJKtUmfEvMv2jrlYHJiqHNCvIYli//X
-	 Rw6tBBMOg9jRxEaZdvSMiwGiFOmZGCIoBS9GatP+UsNK/OATr1IXpNMRS/ivLrjQwzQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796532742;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c3jCwg7kg4vP8QSqj86bRDfCqEdQR1eYFz2KDl6o9OE=;
-	b=o3CQ865v6qJgSxsZFuGJzO1qc8MUmZ+zShqj+6P7CLx/GCv7zY+HvstKgdT4bsgfOab9
-	 yKayTBYkiS4SpTP8v6eQjEfcnuYUgpZIX19HipiThq7nHPAYdLZib7K0romu5v73lb2ac
-	 eogH8YPiuqVoqSo3KbxUYbjv7nQOk5Sydlr5XekVPde36GMUQJwBb2trdDD/UfBrEBJn5
-	 J+z3jLczWhdkn/TSK4SfeVoD0BTaLPyV0W31DMI+bUPQst29DEJw14m71CbYGeijqvyau
-	 N0qk/aA+h5mPOgXFiPE8jCRhb8O8rmIRHT/MFe9lgb65cUCmqpz3sdWrGu3lw5NwyGw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 18E231F00A07;
-	Sun,  6 Dec 2026 04:52:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9op2LXj
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 857D71F0092B;
+	Sun,  6 Dec 2026 04:53:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796532742;
-	bh=c3jCwg7kg4vP8QSqj86bRDfCqEdQR1eYFz2KDl6o9OE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cBqXBw+9fOMMxbSYjhsCzhVJ6JjGmHbJ9lZsUmiIY+DKUapy19/ewFLAv6RHxFddb
-	 TW2esETIRwAu6hMMPWq7N+SEFDiHeuxJcuIuFnvFKm7upyD1PdGqZG4RAlNgjbpQgh
-	 lN9DcRF5j7PACwCaM19CKLaUJvZhOqXIDbLzxalXstlBupAKfTbjW7nEeiYhAt3bFc
-	 l92JDa1C0bmACZd+kiM4oMfPFf7qrOVETj2AE1SNoRLA4v+fZZuyjwuBqU/4dxCk6o
-	 rH+Q2bxZglkvMIwJiQ6YxCR2IqxViOOQmzahrhgvlzowL+/7HDMJ7200/gpNsiq5za
-	 sYqinDSeSE87w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9C304505E5;
-	Sun,  6 Dec 2026 04:52:20 +0000 (UTC)
-From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
-Date: Sat, 05 Dec 2026 23:52:05 -0500
-Subject: [PATCH v3 2/4] drm/amd/pm: show the smu8 overdrive sclk table
+	s=k20260515; t=1796532797;
+	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U9op2LXjIQ86QkSu2Y0Do1G82CjBBE4b/PIJTh0WycIeRaEltf5bI09Kub5vAQEoP
+	 ioz8mZqqq8zm6GVvrGrrAdAQRiigJzwcJdgjCnQRU4Ayw5YyFfDZgl68qS4leNlei+
+	 zG3G7WVFRhB1o0hlbKMwYrfZ7F00Mt+4zO+fWXcs2fJ5W58190hldxzNXqTtavBkX8
+	 FUFgGcGYskT3L8Uy5SCdUcbDMnr26uImJ1idozTbaSwv/2UgqIHDcpk72MoSt9wlZZ
+	 86vMSO2kdReZ/MnWjLwsTauFzrQjEigFMxkh3OJn7OuBR9VQFlY/GmG/OFarz9LyoH
+	 bomLVdHhDRTRA==
+Date: Sun, 6 Dec 2026 06:53:13 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axTqOcDc2MuGtrGa@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <20261205032633.1702772-28-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,195 +118,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-smu8-overdrive-v3-2-46890aa116e7@etsu.edu>
-References: <20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu>
-In-Reply-To: <20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- Kenneth Feng <kenneth.feng@amd.com>
-Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
- Lijo Lazar <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Joshua Horne <hornejd@etsu.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796532739; l=6141;
- i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
- bh=QSajfDrJU9dcYyIF1n1CczR6fjNMF3eTt3A7WKx8oP0=;
- b=82s0SaJIRPqDly+KQsNiPiP5PvTNFLzl5wAgl7s4bP4HxDUfgZRFi2mVf7O+9xBVKRm/bayQx
- +2upHTBdfa9CyZQUQfsPe+kV98SUnS2TDhAg6yG6UAW6Lp8YtJ2gDln
-X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
- pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
-X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
- auth_id=1469
-X-Original-From: Joshua Horne <hornejd@etsu.edu>
-Reply-To: hornejd@etsu.edu
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205032633.1702772-28-jarkko@kernel.org>
 
-From: Joshua Horne <hornejd@etsu.edu>
+On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
+> Add a page that pulls in existing kernel-doc and link it from the
+> userspace API index.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Carrizo and Stoney upload up to eight graphics DPM levels to the SMU,
-each with an engine clock, a VDDGFX voltage (GfxVid) and an NB voltage
-(GnbVid) from the VBIOS dependency tables.
+Documentation has been extensively refined:
 
-Prepare overdrive support for them in the pp_od_clk_voltage format of
-smu7: keep the VBIOS levels and the user's edits in struct
-phm_odn_clock_levels as smu7 does, and print the edits as OD_SCLK and
-the allowed ranges as OD_RANGE. Only the levels that the SMU enables
-(PPSMC_MSG_GetMaxSclkLevel) are used, as the VBIOS table can list
-levels above the fused maximum of the part.
+https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
 
-The engine clock may range from the lowest level up to the overdrive
-limit of the VBIOS. Without a limit, the highest enabled level is used,
-so only underclocking is possible, as smu7 and vega10 do since
-commit 46defdd6fff7 ("drm/amd/pp: Allow underclocking when od table is
-empty in vbios"). The voltage is limited to the range the VBIOS uses
-for these levels and kept in mV as on smu7 and vega10, converted from
-the VID with convert_to_vddc().
+It contains a lot of datasheet type of tabular information and lists for
+checking up things, and is actually a useful guide now to navigate all
+of this.
 
-Overdrive stays disabled on these APUs until a later patch.
+The kdoc inclusions from other subsystems than runfd have been removed
+as a result. Also associated kdocs have been rewritten in the style
+and conventions of the respective subsystems.
 
-Signed-off-by: Joshua Horne <hornejd@etsu.edu>
----
- .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c    | 75 +++++++++++++++++++++-
- .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h    |  7 ++
- 2 files changed, 81 insertions(+), 1 deletion(-)
+The supplemental documentation I added fully supplements it (and more),
+and kdoc-inclusions are only used for runfd API.
 
-diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-index a19f7a258c67..0bfb9ef72151 100644
---- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-+++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-@@ -1078,6 +1078,54 @@ static int smu8_apply_state_adjust_rules(struct pp_hwmgr *hwmgr,
- 	return 0;
- }
- 
-+static void smu8_init_od_settings(struct pp_hwmgr *hwmgr)
-+{
-+	struct smu8_hwmgr *data = hwmgr->backend;
-+	struct phm_clock_voltage_dependency_table *vddc_table =
-+				hwmgr->dyn_state.vddc_dependency_on_sclk;
-+	struct phm_clock_voltage_dependency_table *vdd_gfx_table =
-+				hwmgr->dyn_state.vdd_gfx_dependency_on_sclk;
-+	struct phm_odn_clock_levels *od = &data->od_default_sclk;
-+	struct amdgpu_device *adev = hwmgr->adev;
-+	uint32_t i, mv;
-+
-+	if (!vddc_table || !vdd_gfx_table || !vddc_table->count ||
-+	    vddc_table->count > ARRAY_SIZE(od->entries) ||
-+	    vdd_gfx_table->count != vddc_table->count) {
-+		dev_info(adev->dev,
-+			 "OverDrive not supported by the sclk tables\n");
-+		hwmgr->od_enabled = false;
-+		return;
-+	}
-+
-+	/*
-+	 * Only expose the levels that the SMU enables: the VBIOS table can
-+	 * list levels above the fused maximum of the part.
-+	 */
-+	od->num_of_pl = min(vddc_table->count, smu8_get_max_sclk_level(hwmgr));
-+	data->od_min_vddc = U32_MAX;
-+	data->od_max_vddc = 0;
-+	for (i = 0; i < od->num_of_pl; i++) {
-+		mv = convert_to_vddc((uint8_t)vdd_gfx_table->entries[i].v);
-+		od->entries[i].clock = vddc_table->entries[i].clk;
-+		od->entries[i].vddc = mv;
-+		od->entries[i].enabled = true;
-+		data->od_min_vddc = min(data->od_min_vddc, mv);
-+		data->od_max_vddc = max(data->od_max_vddc, mv);
-+	}
-+
-+	/*
-+	 * Without an overdrive limit in the VBIOS only allow underclocking,
-+	 * as smu7 and vega10 do. The voltages are limited to the range that
-+	 * the VBIOS uses for these levels.
-+	 */
-+	if (!hwmgr->platform_descriptor.overdriveLimit.engineClock)
-+		hwmgr->platform_descriptor.overdriveLimit.engineClock =
-+			od->entries[od->num_of_pl - 1].clock;
-+
-+	data->od_edit_sclk = *od;
-+}
-+
- static int smu8_hwmgr_backend_init(struct pp_hwmgr *hwmgr)
- {
- 	int result = 0;
-@@ -1105,6 +1153,9 @@ static int smu8_hwmgr_backend_init(struct pp_hwmgr *hwmgr)
- 
- 	hwmgr->platform_descriptor.hardwareActivityPerformanceLevels =  SMU8_MAX_HARDWARE_POWERLEVELS;
- 
-+	if (hwmgr->od_enabled)
-+		smu8_init_od_settings(hwmgr);
-+
- 	return result;
- }
- 
-@@ -1518,7 +1569,8 @@ static int smu8_emit_clock_levels(struct pp_hwmgr *hwmgr,
- 	struct smu8_hwmgr *data = hwmgr->backend;
- 	struct phm_clock_voltage_dependency_table *sclk_table =
- 			hwmgr->dyn_state.vddc_dependency_on_sclk;
--	uint32_t i, now;
-+	const struct phm_odn_clock_levels *od = &data->od_edit_sclk;
-+	uint32_t i, now, clk;
- 	int size = *offset;
- 
- 	switch (type) {
-@@ -1549,6 +1601,27 @@ static int smu8_emit_clock_levels(struct pp_hwmgr *hwmgr,
- 				(SMU8_NUM_NBPMEMORYCLOCK - i == now) ? "*" :
- 								       "");
- 		break;
-+	case OD_SCLK:
-+		if (!hwmgr->od_enabled)
-+			break;
-+		size += sysfs_emit_at(buf, size, "%s:\n", "OD_SCLK");
-+		for (i = 0; i < od->num_of_pl; i++)
-+			size += sysfs_emit_at(buf, size, "%u: %10uMHz %10umV\n",
-+					      i, od->entries[i].clock / 100,
-+					      od->entries[i].vddc);
-+		break;
-+	case OD_RANGE:
-+		if (!hwmgr->od_enabled)
-+			break;
-+		size += sysfs_emit_at(buf, size, "%s:\n", "OD_RANGE");
-+		clk = data->od_default_sclk.entries[0].clock;
-+		size += sysfs_emit_at(buf, size, "SCLK: %7uMHz", clk / 100);
-+		clk = hwmgr->platform_descriptor.overdriveLimit.engineClock;
-+		size += sysfs_emit_at(buf, size, " %10uMHz\n", clk / 100);
-+		/* VDDC is the graphics (VDDGFX) rail of these APUs */
-+		size += sysfs_emit_at(buf, size, "VDDC: %7umV %11umV\n",
-+				      data->od_min_vddc, data->od_max_vddc);
-+		break;
- 	default:
- 		break;
- 	}
-diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h
-index 05a06083e1b8..490fcc352a8f 100644
---- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h
-+++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h
-@@ -25,6 +25,7 @@
- #define _SMU8_HWMGR_H_
- 
- #include "cgs_common.h"
-+#include "hardwaremanager.h"
- #include "ppatomctrl.h"
- 
- #define SMU8_NUM_NBPSTATES               4
-@@ -306,6 +307,12 @@ struct smu8_hwmgr {
- 
- 	uint32_t max_sclk_level;
- 	uint32_t num_of_clk_entries;
-+
-+	/* overdrive: the VBIOS levels, the user's edits, the VDDGFX range */
-+	struct phm_odn_clock_levels od_default_sclk;
-+	struct phm_odn_clock_levels od_edit_sclk;
-+	uint32_t od_min_vddc;		/* in mV */
-+	uint32_t od_max_vddc;		/* in mV */
- };
- 
- #endif /* _SMU8_HWMGR_H_ */
+I made these changes because documentation was not in par with the
+implementation anymore, and any interleaving between subsystem
+changes should be wiped away as spotted.
 
--- 
-2.56.1
+The documentation contains detailed information of all phases of the
+container life-cycle and various constraints affecting them.
+There's also code examples.
 
-
+Br, Jarkko
