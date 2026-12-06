@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796576828;
-	b=DdruauLG/8uyBdLIKZFSg0mC2OuEivswhwRsK9Vfljvw8dFP+I7xGjtjtbdq3RSnPa85
-	 Uq/njSauNAzY1cEIOCoc8cwUI8JWLjyTbQbMG4xL8ovAH6sOxMcFtCid8AE1cx4uCz5m3
-	 2cot2kvCNWpbXaRQAatH/zDY9fS08zW78aEqKvRLSwlGOIdWpiKz0k+zpqHZA5UwfzN0H
-	 XDjPRcK0iUSPS3LTyOE2SqBhAUHO0X7VTblVD5Iky0qCjic8WKJkOSRdO/KXbgUmiTwcZ
-	 +fwbdmd4smvLm6Z4DfnXDQUr6dLB4FMrmyZXkJTVP9/zD1z5WZiGImF/VnyD/OcVHlg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576828;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7yMf6gX6IYPM5sFrbTizXMg1epVXknR4LI8eR50QqH4=;
-	b=pmtfXpt2QJWjQmptP/5Gh2hCykRZ8ELKtOrA35NGrVq5f6CJmDn5XnLM8eyHBeFh4sbR
-	 9JCbDLYefZHunmfBL/BRkYWiBD9TUH9prTyWDJjll3u6GYTIqPD3FFyQgMo3tOPX0Ame3
-	 hNrjc2vAq13pRSgRL096Dn8poWJWeEkljxwvVE5lGohCA09beeahlBBTHdWJuQ4L3Blpo
-	 OIet7FVgdvcTwrGKUiynPxW4W7JhIJyDlrwo8kyojDSWkroEe8pueu8rb9udEGrt1dokX
-	 Fh91Sz0xtWxUHfxPLfq+lshO+TSH0SyoHXjxq+8+3EYq5KOwwFJRrJBD6uF2YID6WcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYAfevxI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796576825;
+	b=yf3dpNXNIUjk1Z7QMqKx3AWSt9Xr3D+92/f2sDuXlaD2h4IlsiP1gcAA27GAs0VvW3pY
+	 sywYHlRFhs1BrjS6qzJPZxFwFfkISG7TEybbNwcl/3i8zp1wMErVO1xkrcL96iAGD2EVk
+	 FYrdWfnsdJRrbpv94T8l/hjwgBfuDg/tSMdyImpZT3wBIqxgU2Im/SADXjY8flhMBqkAP
+	 0zp54eB/bQ6cgsrP7rQo2nCAoRQUTReUSgkEbBj0kNiqigs9jdicYZB1er+I99oKkVkhh
+	 DwtTjp51kc9cvA3mZhF9+ZL2aauk1aG3eNLIEF/MersqpDrV7o0mTzK7VCDJi/y8jjw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576825;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=c3hLpOpcLJ391s9PkN3/zsgRcqVQaI1fLE/i1iWk3mw=;
+	b=no+HRBdXp6THJ8/IX5S4fydBRZ3lET95psAl0ExzGrnANZ/Pnc3zX1B0RudRmlbbVsHM
+	 EcrZRb0vZ2JwFYjo80IDWzahrSA6ZkTj8YMki1IFOW7TB8WqQBVYY4gwT73Wwf/KsYL7D
+	 awalNxkC07oNtOE9EegIJzbX6eCwopzGvFPbQTvW43Jqcxum9lw5RyfR/VJIAsPDSDU2D
+	 Fg0ZAwASJLbZE7p4qAnoUv24ItA4geR9SbwHiac39S7+PnrR4QisVwNiXQsMjhA4xq+Hf
+	 ppxfMuZrK10hL5ZTbvN8mo+zz95NoTNwsODiy0RBCqoJG/K2b4odXFB2ht37lEokT+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zwp0ne01;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6541E606A324
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:07:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6541E606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA91B606A31F;
+	Sun,  6 Dec 2026 17:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA91B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYAfevxI
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso5782976a12.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:07:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796576827; cv=none;
-        d=google.com; s=arc-20260327;
-        b=d8YoyY1p+9SaJaoaCehceac5lA9inAMmKIvPpR81CieBN8P8zCcW+yAij/rqZkntJM
-         cEcD8vPGm982UEryR0Zi3qoDC0qM9nUgR03vE7NzXPXHiqPrFS3mpqh5G7qk4+CIx6Si
-         DzzcfhSLYjPj2uSQREZ/j/j7rVTmfkjmRJKDh8nHAiRM/E0ITLUhvg/LOeddwz/fCtAY
-         aoYJBCDU2EcgXGJl4r7+IdGQ62shLx+xu+HxZiUsbqhHgIYHsvhT0txbqHUeJ9xQCt0i
-         8qMRUII+9S/ge+1lOnlsBIOTjufsmbLwmUG0/vd8/r4aPMWwKWwWEwMXpqAioedZS/Iy
-         M+6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=7yMf6gX6IYPM5sFrbTizXMg1epVXknR4LI8eR50QqH4=;
-        fh=2zB2pAG5WJxmPcqCDpf6tFUd+HIYgxC4udTRHLe6htk=;
-        b=Fep0m+P07zOHDGq9duWG9KSbHdZzhuaGmeds7iI73xNF4KEDEMgffWQj7TS7dQRJJv
-         EPaw+mHzu7K1bn/8Tn2cpHKznSZr8uxsKbQQQ7NcvtAfmNa7EUkcSzQeSxD41/Ns9wAM
-         XtZbMGd3nkkSLAAzL4Yb8I1DjU8kAYbeZPYkTyBgk8vKJRBEkSe3zZ40Gt6sV1QbusI3
-         C2sy/AsjBBYvUzVBO9wnbAnH2qntRzAVRJERDB4LAP3lzP2u8CjLHPelA0RbCDzGbvcn
-         HuO78SalbBEf0yDQ+52SlXPvVXDdjKnGvGlRa+ZmteQ15lt54sOcNzVoVzA5OsDieSlL
-         +cyQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zwp0ne01
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796576827; x=1797181627; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7yMf6gX6IYPM5sFrbTizXMg1epVXknR4LI8eR50QqH4=;
-        b=jYAfevxIJl1OKkOOHAKU1T39v+QBSJaaXqiIKs6Etivz0qEExL6ZX372PlCIFr9Mtv
-         N0yk0LsePdBnjzVxOmAzkqk8/IbiPttO8iFrpfGcwEtGa9SpBCGClqTZPpaAj/ScRxUv
-         tfarE2izfurhjfes0Tlm3wMR+rq8KrRT8+6V2BYHKjgcVbH+0CqGOMo6vH+V/liOB9py
-         TC87LXb+RUM4jGPIHYHNyJqUCu61rfyww6hWl4wXnRhsyDYHDcAfl1AdHf2h0HTNmnUH
-         z+NFOjGJGlWhZBjgP1PjjN6OGAoi3y2hFXayTNVPuYH8vsUB+IC3mSd9caugrMYSEYPT
-         /1OQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796576827; x=1797181627;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7yMf6gX6IYPM5sFrbTizXMg1epVXknR4LI8eR50QqH4=;
-        b=sItGTLaDG8NSUUg4CZJG2VF4VphwELbeO7u56gRkLBJMknUsUA7HSdxzwDZMSv/w8b
-         T+oHgn+AzMEwaG07zl7Audl+IP6mdIrsh6XlznYA6ZJL1x2Qr7S3cG0zF5enjx/aMCnT
-         Ft65qbioyucj4rBhI8w/2vw1tN2Wr9BBONxn5VxnpKz/3eo1w/3gpTMCrGxNdSQY4jDe
-         JF/RSvafArLn5wQMX8X3MiPsxutu3PJzvm6vbzaewWWO3T94NIZzxeYJTi1kSCdbrPz3
-         fAZ20iitfAOkpsG7fM7Jaq3zwVxdbWa51JsC4d5AK2Ww7NWq5D32V1/s/HAnMQbwD6Tx
-         5mRA==
-X-Forwarded-Encrypted: i=1; AL+hErExqN+/0s0xgIEh/U4KKyqY2kjqg9sCHqfSdbJHIfwcwMBdDUI2VgY6pvI+OZHNRFAnUVCdmECxuKvB8ug=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hb4/vmFxboOaCkyVn9m7xPmkiB/MF5n5o9xbwtRXj6yWibd0f
-	kd9rW93OKJ1jYkinhzgcEt3IpvHVqJAfV71jJYBsrDy3zeVPldB398ua0SyW9Pg25jdMEKF7206
-	n/lPbO+V3ihmZCZD38C8saSjTYsx9Qzc=
-X-Gm-Gg: AZFdTZfezQiNZHY4qR6U7qhGBe6V7nvWY/1WxDj/mo/0mOzR/tF4tLp2RX/BTYGPNOy
-	zES8ZdEccn3PH7ZR8h+uuRsySrA4Um7XWTwKG3qeXWrNmFDi7dUxs3srLd4/khW5nUZTN9gn3UK
-	NFTzZylkAdSZ1ZCNFKCnuy5Ak6HxgIZ1poWPv4Og6LeeDi+blMdV0dD7AEzKhQ5LUCbCylH3FUE
-	PHga0XUd3HD8sbVnr4d8zwg+ELmzQ1/1jLvF3womqu2ZF2PLZz+eSgzqrRiu8VdCVKgRr8iWM5/
-	rw5G5yCZ/YoiNvDOPZeTHdwVEyhM1lDgMKM2j4+8Ov7D4A0CQ9bp45kOWL8VF5vA3RQwDk6Oso0
-	p3ajIa0jlXl1oUtp910Y7fFrt0dKM5Jqndy4SO2vry/ZtFDH7cnT1BiNm54E=
-X-Received: by 2002:a17:906:4fcf:b0:c52:6be9:86fc with SMTP id
- a640c23a62f3a-c526be987efmr441829566b.32.1796576826727; Sun, 06 Dec 2026
- 09:07:06 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796576825; x=1828112825;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=c3hLpOpcLJ391s9PkN3/zsgRcqVQaI1fLE/i1iWk3mw=;
+  b=Zwp0ne01Rd0xmu8ih3SjfjALGfVC6MCzAhpBeruYHRpEc555oc73cpDm
+   fN/olBpN96TUkVAUoaUpbVboN72lEXQgtxZALoSbXYf7y1Tr3f1mcdpoI
+   Y/K7hd+iWBUm0kvVqX+mpPA6Vf1mXBtxn9Rc+HlOaLTORQwB33DD+AFvM
+   nNgZc3eFRqf3eqhlCYngBN6Ue4/bpJS/fp46eknmi/80xt4/fuIZ/EyQg
+   vo0pC/Z0gxryLmqh1u/GNWBi2Od77VtjNVFKHMwo0bEjYN/Q/055bctL3
+   GVd+QdfszD4gCx2IaHWU0xgPOqbUx7UGmPPhw2Mj9NOYfR27t0g/U9vFa
+   w==;
+X-CSE-ConnectionGUID: MACh46FpRou0KsMJRJAkYQ==
+X-CSE-MsgGUID: JqJvUe4aRu+ahKft6/Hwdg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5595510"
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="5595510"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 09:07:05 -0800
+X-CSE-ConnectionGUID: Bs/Z+lu9RuS90277pSxRcw==
+X-CSE-MsgGUID: ahwFVbRBTLiW/LOei+xX5A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="15074268"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.192])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 09:07:03 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Sun, 6 Dec 2026 19:07:00 +0200 (EET)
+To: Yifei Yao <donplat@barrensea.org>
+cc: Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v6] uniwill: Add support for MECHREVO WUJIE Series 15 X
+ Pro
+In-Reply-To: <8733scv1sg.fsf_-_@barrensea.org>
+Message-ID: <c60490fe-9e5f-fec6-2b3f-d4f5b307c299@linux.intel.com>
+References: <87mrr1iejp.fsf@barrensea.org> <75dd6d6b-41b6-4da0-bb50-c82f397901a7@gmx.de> <8733scv1sg.fsf_-_@barrensea.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,89 +79,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206051225.298193-1-ebiggers@kernel.org> <20261206051225.298193-2-ebiggers@kernel.org>
-In-Reply-To: <20261206051225.298193-2-ebiggers@kernel.org>
-From: Jiaming Zhang <r772577952@gmail.com>
-Date: Mon, 7 Dec 2026 01:06:29 +0800
-X-Gm-Features: Aa3M54oXvF7EWRSz0XNwC86a5ZJ4xuq9pE_QJ9dpVw_9sXB75ySmP7bfQvkewyQ
-Message-ID: <CANypQFbJ2B94B88hqgQ8EESfsesM8KSJgDFfpeAR855tq87C3Q@mail.gmail.com>
-Subject: Re: [PATCH 1/4] x86/fpu: Check for missing CET_USER xstate component
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: x86@kernel.org, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, linux-kernel@vger.kernel.org, 
-	Christoph Hellwig <hch@lst.de>, Dapeng Mi <dapeng1.mi@linux.intel.com>, 
-	Kan Liang <kan.liang@linux.intel.com>, Peter Zijlstra <peterz@infradead.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
 
-Eric Biggers <ebiggers@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=886=E6=97=
-=A5=E5=91=A8=E6=97=A5 13:12=E5=86=99=E9=81=93=EF=BC=9A
->
-> If the CPU enumerates shadow stack support, verify that the CET_USER
-> xstate component is also enumerated.  If not, warn and clear
-> X86_FEATURE_SHSTK.  Also make X86_FEATURE_USER_SHSTK depend on
-> X86_FEATURE_SHSTK so that X86_FEATURE_USER_SHSTK gets cleared as well
-> (both here and if XSAVE is later disabled).
->
-> Previously, on a buggy CPU or hypervisor that enumerated SHSTK and
-> XSAVES without enumerating the CET_USER xstate component,
-> X86_FEATURE_USER_SHSTK remained enabled even though XFEATURE_CET_USER
-> was absent from the kernel's xstate mask.  An unprivileged process could
-> then enable shadow stacks via arch_prctl() and trigger a WARNING in
-> get_xsave_addr() (e.g. via ssp_get() during a core dump or ptrace()).
->
-> This fixes the warning and allows kernel code to assume that
-> X86_FEATURE_USER_SHSTK (or X86_FEATURE_SHSTK) together with
-> X86_FEATURE_XSAVES implies XFEATURE_MASK_CET_USER.
->
-> Reported-by: Jiaming Zhang <r772577952@gmail.com>
-> Closes: https://lore.kernel.org/r/CANypQFbh+s+dORvfGnJ=3DWp-2VDQPCJ7_wFWi=
-VkVacdJA_U=3D6Ww@mail.gmail.com
-> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+On Sat, 5 Dec 2026, Yifei Yao wrote:
+
+> Armin Wolf <W_Armin@gmx.de> writes:
+> 
+> >
+> > Sorry for taking so long to respond, i totally forgot about this :/
+> >
+> > The patch looks good to me now so you can add:
+> >
+> > Reviewed-by: Armin Wolf <W_Armin@gmx.de>
+> >
+> > Please send a v6 version of the patch with the above tag an rebased on
+> > top of for-next. 
+> >
+> > Thanks,
+> > Armin Wolf
+> Thanks.  I've rebased and attached.
+
+Please do a new version submissions into own thread each.
+
+-- 
+ i.
+
+> >From 583a8058bf5826e68ec6dd03d600fb0d865704f7 Mon Sep 17 00:00:00 2001
+> From: Donjuanplatinum <donplat@barrensea.org>
+> Date: Sat, 5 Dec 2026 11:21:24 +0800
+> Subject: [PATCH] platform/x86: uniwill-laptop: Add support for MECHREVO WUJIE
+>  Series 15 X Pro
+> 
+> Add support for the MECHREVO WUJIE Series 15 X Pro (WUJIE
+> Series-X5SP4NAG).
+> 
+> Signed-off-by: Yifei Yao <donplat@barrensea.org>
+> Reviewed-by: Armin Wolf <W_Armin@gmx.de>
 > ---
->  arch/x86/kernel/cpu/cpuid-deps.c | 1 +
->  arch/x86/kernel/fpu/xstate.c     | 7 +++++++
->  2 files changed, 8 insertions(+)
->
-> diff --git a/arch/x86/kernel/cpu/cpuid-deps.c b/arch/x86/kernel/cpu/cpuid=
--deps.c
-> index acbcec394ef16..a1a7b2c1b2f07 100644
-> --- a/arch/x86/kernel/cpu/cpuid-deps.c
-> +++ b/arch/x86/kernel/cpu/cpuid-deps.c
-> @@ -89,6 +89,7 @@ static const struct cpuid_dep cpuid_deps[] =3D {
->         { X86_FEATURE_AMX_BF16,                 X86_FEATURE_AMX_TILE  },
->         { X86_FEATURE_AMX_INT8,                 X86_FEATURE_AMX_TILE  },
->         { X86_FEATURE_SHSTK,                    X86_FEATURE_XSAVES    },
-> +       { X86_FEATURE_USER_SHSTK,               X86_FEATURE_SHSTK     },
->         { X86_FEATURE_FRED,                     X86_FEATURE_LKGS      },
->         { X86_FEATURE_SPEC_CTRL_SSBD,           X86_FEATURE_SPEC_CTRL },
->         { X86_FEATURE_LASS,                     X86_FEATURE_SMAP      },
-> diff --git a/arch/x86/kernel/fpu/xstate.c b/arch/x86/kernel/fpu/xstate.c
-> index da303714379cd..346aa126e1730 100644
-> --- a/arch/x86/kernel/fpu/xstate.c
-> +++ b/arch/x86/kernel/fpu/xstate.c
-> @@ -861,6 +861,13 @@ void __init fpu__init_system_xstate(unsigned int leg=
-acy_size)
->                 }
->         }
->
-> +       if (boot_cpu_has(X86_FEATURE_SHSTK) &&
-> +           !(fpu_kernel_cfg.max_features & XFEATURE_MASK_CET_USER)) {
-> +               pr_err(FW_BUG
-> +                      "x86/fpu: Disabling SHSTK support due to missing x=
-state feature\n");
-> +               setup_clear_cpu_cap(X86_FEATURE_SHSTK);
-> +       }
+>  drivers/platform/x86/uniwill/uniwill-acpi.c | 23 +++++++++++++++++++++
+>  1 file changed, 23 insertions(+)
+> 
+> diff --git a/drivers/platform/x86/uniwill/uniwill-acpi.c b/drivers/platform/x86/uniwill/uniwill-acpi.c
+> index e2a6a704e942..ca945f94fbe9 100644
+> --- a/drivers/platform/x86/uniwill/uniwill-acpi.c
+> +++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
+> @@ -2797,6 +2797,20 @@ static struct uniwill_device_descriptor mechrevo_yilong15pro_descriptor __initda
+>  	.kbd_led_max_brightness = 4,
+>  };
+>  
+> +static struct uniwill_device_descriptor mechrevo_wujie15xpro_descriptor __initdata = {
+> +	.features = UNIWILL_FEATURE_FN_LOCK |
+> +		    UNIWILL_FEATURE_SUPER_KEY |
+> +		    UNIWILL_FEATURE_CPU_TEMP |
+> +		    UNIWILL_FEATURE_PRIMARY_FAN |
+> +		    UNIWILL_FEATURE_SECONDARY_FAN |
+> +		    UNIWILL_FEATURE_BATTERY_CHARGE_MODES |
+> +		    UNIWILL_FEATURE_KEYBOARD_BACKLIGHT |
+> +		    UNIWILL_FEATURE_AC_AUTO_BOOT |
+> +		    UNIWILL_FEATURE_USB_POWERSHARE,
+> +	.kbd_led_single_color = false,
+> +	.kbd_led_max_brightness = 4,
+> +};
 > +
->         if (fpu_kernel_cfg.max_features & XFEATURE_MASK_APX &&
->             fpu_kernel_cfg.max_features & (XFEATURE_MASK_BNDREGS | XFEATU=
-RE_MASK_BNDCSR)) {
->                 /*
-> --
-> 2.56.1
->
-
-After 10 minutes execution with the reproducer, the issue didn't trigger ag=
-ain.
-
-Tested-by: Jiaming Zhang <r772577952@gmail.com>
+>  static struct uniwill_device_descriptor mechrevo_jiaolong_series_x6xr55xk __initdata = {
+>  	.features = UNIWILL_FEATURE_FN_LOCK |
+>  		    UNIWILL_FEATURE_SUPER_KEY |
+> @@ -3166,6 +3180,15 @@ static const struct dmi_system_id uniwill_dmi_table[] __initconst = {
+>  		},
+>  		.driver_data = &machenike_l16p_descriptor,
+>  	},
+> +	{
+> +		.ident = "MECHREVO WUJIE Series 15 X Pro",
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
+> +			DMI_EXACT_MATCH(DMI_BOARD_NAME, "WUJIE Series-X5SP4NAG"),
+> +		},
+> +		.driver_data = &mechrevo_wujie15xpro_descriptor,
+> +	},
+> +
+>  	{
+>  		.ident = "MECHREVO Yilong15Pro",
+>  		.matches = {
+> 
