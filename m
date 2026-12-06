@@ -1,55 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796540049;
-	b=E9epYYggFwTR7aWGzw1WlYqfwHxuAjhLGUAT3ZydD4/KXT99osaPkVsi8GNQaWIxPdxH
-	 orA+k/erpRLUSkh0SnAHrgmSEX2pfoIbN0M0s0N8kHd3/miFUG9ZhtB4BdBPgiXX3kOV9
-	 89XNIfE+eiydApQl62alcTKiyAbwawWyjYyXg9v2RxLnUCXyzXRBRQsro4poIIBNrD/sI
-	 1CnfY8Rd3osebjumXZlytVrtOuNLxswj2cZQ3y/VzibTGk0kVK5Mqn6ODHMmsRenyO0N9
-	 1xsdVpnnwlqBX/FdXZcVyIkb7MZZWvSEe6SUkUFWZePFOITXQ6puoKL2cLLP6BEP2yw==
+	t=1796540264;
+	b=PApGQscIzztArKkUGomyueWyRSp6PSjF0H9y6oCkjyZusjM0XzUEq+zY3oDbW9+IPMzb
+	 SIem8c4o3ggcyHMAYnKx7lAqDBi5zE3KJgPBiqwt61cZJXi654nXQohE8Ou7CAFVYBlhp
+	 EBv8r4GegO8S5OaA5NhppoHj/PbH+m29tdVPIG2unPUnsQ46VJBLmcK/HQbj98uoi+6A7
+	 AunYklZb9gYPoLzcYBe8BzLgsJlWQJ4/46Uz2p5dEbAP6WZIRsG+mfr6dINcVVenqE6i6
+	 KbEGWIrDpEfyjS7ikXBA5C/3fhCg1/Yt0EfiVcg6eqbebVr/yCsgjdSalXABr+cOnAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796540049;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7uW1nsO+xX4olBWqFEWbpJ6M9U+h/YEE7ToE8rp8vGk=;
-	b=tiOuDg4dBlGkPS9GSILXseWcjlRS+YjW5RcHFFwrlqg0LwUiCNxodnQQjT86XFPX1ZhR
-	 sQxPzyn6ZQi2pLuHQaWjKC9j/zvA7hVd8zYLXMbTtWb7depAfT1ApQiDa8TdhQQWwfLMM
-	 yT7RMKJhjx6H68L88ZbhA8CjpzzOjdMd3rjwli1s/IjiC1DIa6bcsfdM65crKse4nHJNr
-	 scDTugTSf8mq4oXyVyto5xizKm3vDT4LdlErTXQR4/QXzsrgACMqEH+mpFk6UoolZpr/t
-	 xe9z/QOiGGM1o2/Zw3R5tmKdeVG9Mdxgspd2CBHcTOP0a6JumcrJKPjtONGGvCVxqSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540264;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EGurHfOf3loR0hF8AXpXAo9PCMC8DOXBcFnQwm8b0Rg=;
+	b=V5XyeoDbb+CDpoUr+VF302GrHuyG4NKvJL3XCiIapZCX00P+ey2cSiq9+elZPYZWR7GL
+	 glhwcvQqSvIFe1VczDejXA7X7QYGlby900JpZ6VYUcPfUAOenoWVba6UuLLQ5zl/EBoNk
+	 jvijYI6un8WCCW0mgsumcrAWfee/3FaGmjB0fHJcUJCTWEylilNdarC7pxI0GiTmGSWq0
+	 aFdFc1c8AhOKUQJO9/7zfNP4a797M4X9YvAU87jxUbvcF0gOTWZqIJH3isQQZP4KH9bk3
+	 TM7b8/k69xwEhPHpv2jpM+/lvNN79PNDxoYoi6rJYiCBW+T+3e+dJBDFA7jTPKAcfaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnciyjpw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JhgOCFnz;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD262606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:54:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D73A8606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D73A8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnciyjpw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C23B1F00A12
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:54:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796540044;
-	bh=7uW1nsO+xX4olBWqFEWbpJ6M9U+h/YEE7ToE8rp8vGk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gnciyjpwdsGigMml4e7CVc6d/JJNDo7yuZgtY161+Sarjwk3i6l7Q8+iDwduMp8eQ
-	 T2CjBhCbMOiJR1nlcjKGiQD4KODA39G7pPYtlC1NilhEijTfeIfGuacSWqqRixaAey
-	 Ge+G9UPZRkl2oZ/qjHJdv+yhGSHLe+Tctr0pNjoNb/RSKRZ06QAzEjXKOUZATu3g1H
-	 pCJc/KlOHg4ylz2yNgCozZ5QRKgMoDciHUUvBMDqX8WwxfIrz49eqgxrxf0vasdUNR
-	 trbpsYYF0hiT8zNbJuxccdzXlVfDuSlNbc4DbcR/S9EhwBwbKsyjSCon8CQ1AQPvz8
-	 CM6jdX/8BEL9g==
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94999a08973so213788585a.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 22:54:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHzec6nD/fbia3C1PKxWntVSkbiumJsN6Z4hpu9pfTALpDy7EgCV8JlYNVFQOj1SHPOYuxQsKEIZlNYGC4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wvlTSdDn0I8TgLjo7EvHdjX7ZdF70VKVkEzD8/alBLjBO6PKC
-	px+ZcCxKEW6aRahWkOG2r9z5SKotOonrCI1W/jlJplQmPJip/8Y6l4iT6pz/VlGt+6jHpVUVvXv
-	4rYqzRzqyHkRyeQG1adCaQrOIUM0k5yU=
-X-Received: by 2002:a05:620a:130f:b0:949:7b40:5678 with SMTP id
- af79cd13be357-94a82ae8372mr1050704185a.53.1796540043767; Sat, 05 Dec 2026
- 22:54:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JhgOCFnz
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2644266c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 22:57:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796540263; x=1797145063; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EGurHfOf3loR0hF8AXpXAo9PCMC8DOXBcFnQwm8b0Rg=;
+        b=JhgOCFnzXklrpiZXtA5qSmbJknWuE2f6oytok5Q1E4KfCpJuEe5p1IGYkc+wjJi9en
+         eACYWOg0F94oOvrKQ1KJskk+mPlk6l1E6Fzorcnn88IL5O6k7K4vVhr6StIHFS7kp+Pe
+         iLfm4LGwKChs/5nIBmcD8kYxXK4z0/iPw4zeyiEP2gLzpaB8As64m94jA4GxQYldB2+Z
+         cGjAmieWyyXoGlj+O/ZyLlPMETxz2QbtwQQwuTeft+qD8vTIDTk+Maw30l/sL1WTrH4c
+         ENqJEv0UPuxfzPG+z5krqcj65Bp5rzc8Tgh8fVCcTHzdTm249BE/nlTn4LZIthKDg2ad
+         +lJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796540263; x=1797145063;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EGurHfOf3loR0hF8AXpXAo9PCMC8DOXBcFnQwm8b0Rg=;
+        b=KSQSIrkp0nIRLYz4B0Wvn7/pS/TFGhiF8HpKBL1INnAv/bfbBw/qcFj+ri6FW7Sho5
+         WAInwOeyA5SPUOcNeIbFf19uZVnAWhmqLazeG+AP0CKOdzhL8G8I2DvyW+/mjIZa03X1
+         lZZNhJ1KCBUZ9KO/uav0iGNl6xLpHT0492hBa1nGwWvTxd5u7iX1TSoB1Tao3/F/trG8
+         /oc5CqKiGHpC14sX159rBnwQcq+XVLjCpoGMF5nmcfmP5XTGBxxuvbf8x5goxPtv46zE
+         y0VzzqnU5YMOM2bZm2XV9HnK/Wc5C/rLCta8xrBsThmex/kuXr4AG+FeFGUDNFL+LLoG
+         ZmBA==
+X-Forwarded-Encrypted: i=1; AL+hErFWII+QfL7fX82Kltnb4ZCZ98noxmwbA29Qx0Xpux8quxUA3KSpZI5w0I8ypCWatypmBofvy/lVXNngScQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HzWRjMLBYijcguwOaQBQUi0T2c4A8FFUe+VDOjV5wakoghtDQ
+	XObBbq2Xl89HKnzfp3Sd0P9+YC9o0I7nGwViovyZT00WOUZVvoOds/B6
+X-Gm-Gg: AZFdTZeZovMlyW/bJd4e6biJZBsoti7p4CamsZ1zr0bRGZP4wVfNFoGWQqnyBbTX1eS
+	U29TejuwlHVN+65OF0XQ5EpF1pTeM6G51QT/b7kRESencRsGky8D2IEzGqlxtJX116t/AxwS9If
+	Xr2o6x6GwFGYTDqmxxbWCX++swDlGL4OPldEqQ88nKdeZ8ytrRg45/ddbbes1Q6GuzW4HueSA4N
+	Oa+Rusi1UAQqLFzj+VIYFLGst9p915ba7yR0duiKMiAIwXdzOvwUscL2YzhIIKU4eN0sw+g5Glv
+	HuPKy9RtHspJe7AOIuLKy2GzbfrnSRzCK9F6d4LKp3e8SuB5KNL0FBSxFibjhZm3zL/8f37qQgk
+	PqzS7Yds3S5j3VDReW7q+lZkK0J/eXuO1kb6eLACUGJw0OykvIney7bBdulFI+CcWTUlNRUuxRq
+	6uIxfyfNVTm0WomV5pOvXcVILgQ5Ojd36HqOwaoHfXZMumOhQH6jY0BRezEY1ei6tOy4cCWnysM
+	ZSFaGI9nWGQ+L8n7rlrmNlEY8OS6j2Dx/N9pIBKpQuVjAOo8NE379ORFBocKkJKJaT0IFiXKO9k
+	baESgwx4K478NRtieJAhEe//txAhG+zLMfmrgDOzR1NN43kQzyMmBKVtn9y8U+wKW3cVu85XdaE
+	wZKuLDXKUuEUXEmxhY++UmP/AqSfNwadsSbkWW3L+TNBUMN2PaaU3r7rHmcRrn0bzP6zXQ2K/uX
+	xZMw90FWapWWVhN0SbK7YQjQH62kE81jsI/giKsNHcKOVrb7MGcsgMC/QWWPEDJ6UWWmRqdM3FI
+	cp4ntaOjvsxe9ukCovvtuTqSu3ZMGs/EQ2VwYoLMiRHR89tB1sgfms=
+X-Received: by 2002:a05:701a:c9c1:10b0:1b3:bae1:f5f3 with SMTP id a92af1059eb24-1b5d70ccb54mr6253106c88.6.1796540262675;
+        Sat, 05 Dec 2026 22:57:42 -0800 (PST)
+Received: from localhost.localdomain (14-201-175-51.tpgi.com.au. [14.201.175.51])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm24830242c88.0.2026.12.05.22.57.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 22:57:42 -0800 (PST)
+From: Daniel Wade <danjwade95@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Jeffin Philip <jeffinphilip14@gmail.com>,
+	Shuangpeng Bai <shuangpeng.kernel@gmail.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] RDMA/iwpm: fix the port-mapper request lifetime
+Date: Sun,  6 Dec 2026 17:27:20 +1030
+Message-Id: <20261206065723.147-1-danjwade95@gmail.com>
+X-Mailer: git-send-email 2.39.0.windows.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,128 +100,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124001128.7408D1F000C6@smtp.kernel.org> <20261206052927.2499698-1-senozhatsky@chromium.org>
-In-Reply-To: <20261206052927.2499698-1-senozhatsky@chromium.org>
-From: Barry Song <baohua@kernel.org>
-Date: Sun, 6 Dec 2026 14:53:52 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4yBPX1f5rvrcN+OMdW_S+tcWB8A+6533pnn8PYq0HqaJg@mail.gmail.com>
-X-Gm-Features: Aa3M54rHisk4EqNItMHctQh0rJfUUh6DnNj5q3DQlyO72hfTSyjdlX_FGKETB2A
-Message-ID: <CAGsJ_4yBPX1f5rvrcN+OMdW_S+tcWB8A+6533pnn8PYq0HqaJg@mail.gmail.com>
-Subject: Re: [PATCH v2] zram: keep the hot statistics per CPU
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
-	Minchan Kim <minchan@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 6, 2026 at 1:29=E2=80=AFPM Sergey Senozhatsky
-<senozhatsky@chromium.org> wrote:
->
-> When several processes free swapped out memory at the same time, e.g.  on
-> munmap() or exit, all CPUs update pages_stored, compr_data_size,
-> same_pages, huge_pages, huge_pages_since and notify_free stats, so the
-> cachelines bounce a lot [1].  Keep the six counters per CPU instead, as
-> s64 + u64_stats_sync updated with preemption disabled.
->
-> munmap() test:
->                   before     after
->   4 x 256 MiB     18.69 ms   14.12 ms   (-24%)
->   8 x 128 MiB     14.82 ms   10.09 ms   (-32%)
->
-> Link: https://patch.msgid.link/20261123054746.2579253-3-senozhatsky@chrom=
-ium.org
-> Link: https://lore.kernel.org/20261017031542.3504947-1-hongfengchen@xiaom=
-i.com [1]
-> Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
-> Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
-> Co-developed-by: Hongfeng Chen <hongfengchen@xiaomi.com>
-> ---
+Patch 1 gives the request a single owner. Patch 2 records which reply
+each request expects. Patch 3 uses that to keep the data inside the
+request, so no stack address reaches a netlink callback. Patch 3 needs
+the field patch 2 adds.
 
-The patch looks good to me:
+Only patch 1 is tagged for stable.
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+v1: https://lore.kernel.org/all/20261205144111.8366-1-danjwade95@gmail.com/
+v2: document @nl_op, which kernel-doc warns about at W=1;
+    new patch 3, which removes the stack pointer raised against
+    v1 1/2.
 
-One thing, though: the original patch was part of a series, but
-only one patch has been updated this time. I suspect this might
-have confused Sashiko, as it reports "Failed To Apply".
 
-Also, I'm not sure how Andrew will update the changelog, as he
-usually says things about the entire series.
+Daniel Wade (3):
+  RDMA/iwpm: fix use-after-free of the netlink request object
+  RDMA/iwpm: reject a port-mapper reply meant for another request type
+  RDMA/iwpm: keep the port-mapper request data inside the request
 
->  drivers/block/zram/zram_drv.c | 116 ++++++++++++++++++++++++++--------
->  drivers/block/zram/zram_drv.h |  27 ++++++--
->  2 files changed, 110 insertions(+), 33 deletions(-)
->
+ drivers/infiniband/core/iwpm_msg.c  | 65 ++++++++++++++++++++---------
+ drivers/infiniband/core/iwpm_util.c | 10 ++---
+ drivers/infiniband/core/iwpm_util.h | 14 +++++--
+ 3 files changed, 62 insertions(+), 27 deletions(-)
 
-[...]
-
-> @@ -1962,20 +2004,20 @@ static ssize_t mm_stat_show(struct device *dev, s=
-truct device_attribute *attr,
->                 zs_pool_stats(zram->mem_pool, &pool_stats);
->         }
->
-> -       orig_size =3D atomic64_read(&zram->stats.pages_stored);
-> +       orig_size =3D zram_stat_read(zram, ZRAM_STAT_PAGES_STORED);
->         max_used =3D atomic_long_read(&zram->stats.max_used_pages);
->
->         ret =3D sysfs_emit(buf,
->                         "%8llu %8llu %8llu %8lu %8ld %8llu %8lu %8llu %8l=
-lu\n",
->                         orig_size << PAGE_SHIFT,
-> -                       (u64)atomic64_read(&zram->stats.compr_data_size),
-> +                       zram_stat_read(zram, ZRAM_STAT_COMPR_DATA_SIZE),
->                         mem_used << PAGE_SHIFT,
->                         zram->limit_pages << PAGE_SHIFT,
->                         max_used << PAGE_SHIFT,
-> -                       (u64)atomic64_read(&zram->stats.same_pages),
-> +                       zram_stat_read(zram, ZRAM_STAT_SAME_PAGES),
->                         atomic_long_read(&pool_stats.pages_compacted),
-> -                       (u64)atomic64_read(&zram->stats.huge_pages),
-> -                       (u64)atomic64_read(&zram->stats.huge_pages_since)=
-);
-> +                       zram_stat_read(zram, ZRAM_STAT_HUGE_PAGES),
-> +                       zram_stat_read(zram, ZRAM_STAT_HUGE_PAGES_SINCE))=
-;
->
-
-I'm wondering if batching multiple counter updates and reads would
-help further, along the lines of what Hongfeng originally proposed
-(with the code adapted to Sergey's new implementation, of course):
-
-+     stats =3D get_cpu_ptr(zram->pcpu_stats);
-+     u64_stats_update_begin(&stats->syncp);
-+     WRITE_ONCE(stats->pages_stored, stats->pages_stored + pages);
-+     WRITE_ONCE(stats->compr_data_size, stats->compr_data_size + bytes);
-+     WRITE_ONCE(stats->same_pages, stats->same_pages + same);
-+     WRITE_ONCE(stats->huge_pages, stats->huge_pages + huge);
-+     u64_stats_update_end(&stats->syncp);
-+     put_cpu_ptr(zram->pcpu_stats);
-
-and
-
-+static void zram_pcpu_sum(struct zram *zram, struct zram_stats_sum *sum)
-+{
-+ ...
-+
-+ stats =3D per_cpu_ptr(zram->pcpu_stats, cpu);
-+ do {
-+     start =3D u64_stats_fetch_begin(&stats->syncp);
-+     pages =3D READ_ONCE(stats->pages_stored);
-+     bytes =3D READ_ONCE(stats->compr_data_size);
-+     same =3D READ_ONCE(stats->same_pages);
-+     huge =3D READ_ONCE(stats->huge_pages);
-+     notify =3D READ_ONCE(stats->notify_free);
-+ } while (u64_stats_fetch_retry(&stats->syncp, start));
-+
-+ ...
-+ }
-+}
-
-Hongfeng, do you have any performance data on this? If batching does
-help, I guess we could address it in a follow-up patch. If the numbers
-show no meaningful improvement, there's probably no need to add
-extra complexity.
-
-Thanks,
-Barry
