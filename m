@@ -1,75 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584923;
-	b=jlnu+UF5ptboenDgRrYF+3JYigIQnGRjRHy/TQfg0f4oV9sPuBfUMujZ0OKx7fi8oWmv
-	 Ha1KEUWulEO0RuC+VQE4JK+HdqNjDczOmuT+Uzb2bd6i/A3Z5hK020O3OyBsm71N+ykgN
-	 WBMnEyO60WzVAkBV0yHC3J5Jnen3zw51hrrZrLabbzrogjyIb1Zx5VKlLZd/bHZdFKJWq
-	 yyqdeyd2zmlGeGm6FWyqupBWrmRlatj/zJpTir9E8NW2C6ca/X2o08okhzN3nttq6D/Or
-	 KXP6sUknbl5OnTlccgp/Pkw+4fzFE6DRl/dIG9FBKCruHZM/OKw1WjJK22xJxl1eNJw==
+	t=1796584928;
+	b=qmB7UGBkBS9TXnQzFsHXTiC3PdewBebBkh0+lxBc5kTUKn8F6z6ig/9JGzAYHn9/78qG
+	 TPSxUCMDup2gQQf5WkVpaxre+RooHO2xYYn54OyN5yJBtTLybnCcKFjZNmHPECKpC/FIb
+	 PyE+hxJZTo1WGJs3k0ncvXa28/trnpy/SCMp6QJ+V0L8NhOHcQ7Cw0zmgZ2QDlQCaY+Tg
+	 O5dNhK9j7KnsmywqwsWQWb/1dm02MMXwWRzPDHFpO7vwZeH59XzQ2H6dlM0SSBwX0+P+N
+	 GqFkI55lA6DexjPAeI6bM44u8uz/pO1I68rhWx/KN/mMrUrYKKF720RbFpoyxaXMu3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796584928;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=ExJBgZoY8ycuAsYuTgN8i28cQFiYlwpvkfAKfMaszu8=;
-	b=FEyzaTxIM2CxzBvFrTrs4rJ5IKdlGn75xa9SCHSgGbsUsImMIngP1jZEDqpV+/cp3g/p
-	 oApZMMxD+DkrZ/+uCZToDM6bv4+Witmush3rWJCb59xen5oBBqHymwNbZICbldZwzPhQH
-	 5o/6WVhFOHZbgXFNj/nwC6SDj3ENMMjvYocGZ9KLKUAiWcaZIT41pFOQwitVQ1EfxMyb1
-	 R/bE9mLGPquWUozSqSRwMlnQMJtV9vkF9rPSoHKjiJ9WDCBZSCQUQY7Me9PSx01xG13QW
-	 hCrZ/ZjgQSgiF6uhjsLsBkq3UDB/hI7HbjTOWZuZBJv364pLyeIxZjUo1ke4Y6x+AdQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3TFw35xWbduCPfUTdiLGbNxn3l9+JTDjv+aU/5yo48s=;
+	b=IAodDjVCUylnv7elBrSU/ucwM/HmReG77ztwyaaRBi7/0gciWoOXD9rGPp8ncQZGsW6c
+	 F17m/e9kBOCFjFfO8IHwP02vx/l0FcurJF9PhcwVFoUWj+h70JC6tnvHem5kVqVuUUjik
+	 IyQz/vv8fiKVu+Cw2tMEejMaXPP2LMPpkv2o7pVGdZLrAHEOfpLNiEei/Lczz9pyd450J
+	 F2ZHTHezgjACm60/+DMp/QghY4kGb406B3Ik5t9wnpOM0HnM1ycGRJPk3nCL3XkMa5Qhp
+	 2U2YUxqyduMpCuP/8Zq8xeXoYBtcYANg8Fj8I6P7xVHRMsozB8+egP/m1nBGP2jcNpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KtWsXm4U;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TBLw/t9o";
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05DD606A681
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:22:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F05DD606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0EF606A33C
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C0EF606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KtWsXm4U
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3869865a304so8360244eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:22:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TBLw/t9o
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b01c2f2aa1so6652071fa.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:22:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796584922; x=1797189722; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ExJBgZoY8ycuAsYuTgN8i28cQFiYlwpvkfAKfMaszu8=;
-        b=KtWsXm4UDPRT7Xp49rz7GMjYGPGk/Kr0wDJ4lPdDdzhk3QjIc0TwPti4wqBHpZ7wiW
-         akisXlsh1ZlVzltnvNkp75w+GzU3JZzN0uxlhClWNjMrxjraiZMZOYkAqrE6/9hwArV2
-         0mrj5uKVokxfkeJRSItR9ha2GgkFrJwhUfzQD8zdKZ5Z9VgQtvGQYLClKnId85BB3k07
-         G6fBthimLuxOzsytXCty4j4KY38waCgSBltTBkEtJRjQEc4FhSk5b+h8w57EuyzuLf8B
-         8V2G806T+2p/t+jalwqeF9omjIH7bUleRRrBsRLrKoCjppurY+pN4uV1QWor8aiRzmht
-         qr2A==
+        d=gmail.com; s=20260707; t=1796584925; x=1797189725; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3TFw35xWbduCPfUTdiLGbNxn3l9+JTDjv+aU/5yo48s=;
+        b=TBLw/t9oeFIRberi4CLI3VnlFCxru/4skVdgICDmIo+CFKA0EUCkdN7CSyxpe6VZlc
+         ALpyiGLx6A3/443SRALUowzYuVYL4U6i8RreQlUgvrqbl4Q9MvxvrgrAajztRVXF5plI
+         PDXxN3fbSx6cWCEUKzzUjlnOJ5+FnOIy2ygIACfA7d2CHtOdpNOBV04DYEXimK1Wn9mL
+         wUsoi84jgqinSAvzWdFD7+34/P3sfdYU4YbVRuPuidG6sH7xo7bKigJTh7yfXMfMk6kS
+         Y3MNzo8TtzpMPgOokDS6TWqfVIntXaiLf4Xy5VINJOnPMWsyoPM41LUpTXT39Xgug49N
+         GiOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584922; x=1797189722;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796584925; x=1797189725;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ExJBgZoY8ycuAsYuTgN8i28cQFiYlwpvkfAKfMaszu8=;
-        b=EH1m8OJVE/no15PmLGgPOqTKqDC3Y3zt6HCC7veTWcsTkIB6l2LtEePTCoXwFF6ofu
-         xuuj3phR85EUquPCagCYtK4+g/kEQOIM+0oHSz2/yTeswzWbwLM/xtMaG9IngSmpYo8B
-         K05drHa7A9+p1k7r/OR2N4t1RNvYUNo2XpvsVescYYgpqhKPTU5ud7kd4aVtT7l+nYk5
-         YUAdPHLwmx2X15Z+xh5AnqcnHkTndmLhMea0hGhuvovVOh4k6Jn9sfRU1bw/XXcEic12
-         ysMk4hwqD0PXl4lDcBWnLXZoOZQ9uTU2kJwciXXoo4jKM71ZY2ZV5BdFsMvGeHTiDLZM
-         4SKQ==
-X-Forwarded-Encrypted: i=1; AL+hErEILxRmrDk6GhsRSHsrFrB4SFItAWNF/YkWpa0dHvei4SeQ9no2ZLr9fPeqi0z4EY4XVJh1/FS/53Q80wo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xKXVoyeUFHMovUDFNJRIOfkBDKgJnaDVLb4wWL4WXyhuGofLl
-	119lgC/acHHIIO/SOuXwPkx+Ez+y5UcDhCdhTvbDhEKv/cfZTKouSccYlbBcxLmOvpU1wHJS70d
-	n6fnsVrCx6A==
-X-Received: from dycuf14.prod.google.com ([2002:a05:7300:10e:b0:37b:806f:5de2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:42dc:b0:386:9b72:274
- with SMTP id 5a478bee46e88-38752199d2fmr8097108eec.39.1796584921598; Sun, 06
- Dec 2026 11:22:01 -0800 (PST)
-Date: Sun,  6 Dec 2026 11:21:14 -0800
-In-Reply-To: <20261206192116.139444-1-irogers@google.com>
+        bh=3TFw35xWbduCPfUTdiLGbNxn3l9+JTDjv+aU/5yo48s=;
+        b=sxg/RiAK9FZl3Jqdi9WTbmsKuHP3q4seZY9N8Nb6Pywn62wlGuxoAVBN9xNSIl+m22
+         BHCc3FPTK4CrsEgv3XbUEP8RcJ5vzKwk3S19tkv0o1NFl21hCDgT+XgTHUn8lL+xa962
+         d3ncd5sik0laDspqtq0HVuiJljxWb1BUolo3ZNAsfzHsPl5m1Vtm2Rv9SS/VId6t9vIB
+         iivJrgcp86a3TUvq1f/X/4Cs2iAGSmxktW7D4IWJV9+bZ+RhrQfctVonXIwhBLnxzYyo
+         yfrbDT9sazONUPHGhhpbGN9eo03gfWEDinEYNeNWOAt/K8tTnbNkylBS/4dtwDBuhpRc
+         /oFg==
+X-Forwarded-Encrypted: i=1; AL+hErHOQtC4Cy5kmp/YI3ZKdTqRfniL1VLyy9amVK0aPxsU+LGcp5GRkMv3Sk9NfZYQGgMb8zVzjx+05khA8GQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQQptlVx7tvNqicAlX5stGgYM21hZevDXj0gpcoHmDe794fKZF
+	1dShZQxRARnYHed3CsFrECA7fwsIuHQ/AYtvfvrMCwzhmmsLF7i6SWXQ
+X-Gm-Gg: AZFdTZfloV+dG4iPJOpqLQK57c+HMQqd4IM1O1EHPU/rhM6205gqdQc3TdVw5u2qhJI
+	L80jvO4KNwMpy00S+Dh7q8mRWQ+4OxfPvSecG51LY4MN+cxSS8RVAL8sKw69XpKc0W3OxPe3kqg
+	znnp3rDJwJzVFlggW/cwk67Ojwg7z17K+UOdR/uEfBHPTKfA9f9t/cMWA6oj2ou0CsgIOnaxMtf
+	xfqjKPg1bwPinyqRsuU2z9mNKp1tliJxIB6sS1jqsL8ZZnc8ch3Yy9fBxlxvznpaVdcgB8f99si
+	5+4IhcH8r+KxxZxukWGvGhtOAVaAfTv+z6NBdkawtoJd3Sj7zRccJc2BrwPkMJEc9Mmp9yUkOIX
+	IcuBwHeFoqYy0rgq7Kcpwv+Gl51vaWVRzgpc/vGBThfXsz+SS/DDncubM0PtkSBDTzYXDKyeLau
+	lHJ2Z7+vX0516RVnNXOzA6+GP8jnoJCON2/0uwmToe+QXUZLU1rultmMuHCh3kujQfQKXWBbHtX
+	2s0KqWkRBSb4QtypgXDr/wfT/Q2fM9SxJFNrKJfdQXEIb3GAP4bWWi7h5PibjsvNwyoUkvoybvI
+	hHAxNp4F9Iimxtu5ZdEUtWR/zG+gfyZ7YZWD4Fa1pJjgDC+bYYhvpW1JFRZuJYzUuXGEuvHWjZj
+	2/w==
+X-Received: by 2002:a2e:ae1a:0:b0:3b0:2508:20bc with SMTP id 38308e7fff4ca-3b025082880mr3243971fa.15.1796584925190;
+        Sun, 06 Dec 2026 11:22:05 -0800 (PST)
+Received: from Thor.lan (nb6bp2luucgh1ubvhqb-1.v6.elisa-laajakaista.fi. [2001:99a:a58:9b00:9119:221d:45f0:de83])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037d8608sm29446781fa.30.2026.12.06.11.22.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 11:22:03 -0800 (PST)
+From: "Maxin B. John" <maxin.john@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] gpiolib: fix kfree() of an error pointer in for_each_hwgpio_in_range()
+Date: Sun,  6 Dec 2026 21:22:01 +0200
+Message-ID: <20261206192201.389134-1-maxin.john@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,799 +96,48 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261206192116.139444-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206192116.139444-13-irogers@google.com>
-Subject: [PATCH 12/13] perf test: Split base_report into self-contained
- component subtests
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jakub Brnak <jbrnak@redhat.com>, 
-	Veronika Molnarova <vmolnaro@redhat.com>, Michael Petlan <mpetlan@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-base_report/test_basic.sh currently depends on a separate setup.sh script
-having recorded perf.data and perf.data.1 into a shared directory, and
-runs 9 full perf report invocations (plus header-only checks and tar/xz
-roundtrips) sequentially in a single script. On systems with large
-vmlinux debuginfo, loading kernel symbols 9 times in one test exceeds the
-default 120s perf test timeout.
+gpiochip_dup_line_label() returns ERR_PTR(-ENOMEM) when kstrdup() fails
+to allocate memory for a line label.
 
-Move the perf.data and perf.data.1 recording steps from
-base_report/setup.sh into sourced prepare_report_data() and
-prepare_latency_data() helpers in common/init.sh (using -F 99 for
-system-wide recording to avoid lost samples and IO/CPU overload, and
-skipping cleanly with exit 2 when perf record lacks permission), delete
-base_report/setup.sh, scope CURRENT_TEST_DIR per script invocation in
-common/settings.sh so concurrent subtests never race even when
-PERFSUITE_RUN_DIR is exported, and split test_basic.sh into 7 standalone
-subtest scripts:
-- test_basic.sh: help message, basic run, --show-nr-samples (exclusive)
-- test_cpu_utilization.sh: --showcpuutilization (exclusive)
-- test_header.sh: --header-only and header timestamps (exclusive)
-- test_latency.sh: latency header, default and --latency reports
-- test_parallelism.sh: --hierarchy parallelism histogram
-- test_pid.sh: --pid= filtering (exclusive)
-- test_symbols.sh: --symbols and --symbol-filter (exclusive)
+In for_each_hwgpio_in_range(), the loop increment unconditionally passes
+_label to kfree(). When an allocation fails, _label holds an error
+pointer, resulting in a crash as the iterator advances. Because
+for_each_hwgpio() and for_each_requested_gpio*() are both implemented on
+top of this helper, callers of both macro families are affected.
 
-The five system-wide (-a) subtests remain (exclusive) so they do not
-saturate CPUs or hit proc-map-timeout during parallel pass 1, while
-test_latency.sh and test_parallelism.sh run in parallel in pass 1 and
-pass even as non-root. Each subtest records only the sample file it needs
-into its own isolated directory and executes at most two full perf report
-runs.
+This was reproduced by forcing the kstrdup() to fail with CONFIG_FAILSLAB
+while a pinctrl driver using for_each_hwgpio() dumped its GPIO lines.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
+Commit dae739137441 ("gpiolib: don't report -ENOMEM for a requested line
+without a label") fixed the case where unlabelled lines returned an error
+pointer, but a genuine kstrdup() failure under memory pressure can still
+return -ENOMEM.
+
+Don't pass an error pointer to kfree() in the loop increment.
+
+Fixes: 6fd9c9933475 ("gpiolib: use gpiochip_dup_line_label() in for_each helpers")
+Cc: <stable@vger.kernel.org> # v6.8+
+Signed-off-by: Maxin B. John <maxin.john@gmail.com>
 ---
- tools/perf/tests/shell/base_report/setup.sh   |  52 -----
- .../tests/shell/base_report/test_basic.sh     | 178 +-----------------
- .../shell/base_report/test_cpu_utilization.sh |  48 +++++
- .../tests/shell/base_report/test_header.sh    |  77 ++++++++
- .../tests/shell/base_report/test_latency.sh   |  70 +++++++
- .../shell/base_report/test_parallelism.sh     |  46 +++++
- .../perf/tests/shell/base_report/test_pid.sh  |  43 +++++
- .../tests/shell/base_report/test_symbols.sh   |  63 +++++++
- tools/perf/tests/shell/common/init.sh         |  60 ++++++
- tools/perf/tests/shell/common/settings.sh     |   3 +-
- 10 files changed, 412 insertions(+), 228 deletions(-)
- delete mode 100755 tools/perf/tests/shell/base_report/setup.sh
- create mode 100755 tools/perf/tests/shell/base_report/test_cpu_utilization.sh
- create mode 100755 tools/perf/tests/shell/base_report/test_header.sh
- create mode 100755 tools/perf/tests/shell/base_report/test_latency.sh
- create mode 100755 tools/perf/tests/shell/base_report/test_parallelism.sh
- create mode 100755 tools/perf/tests/shell/base_report/test_pid.sh
- create mode 100755 tools/perf/tests/shell/base_report/test_symbols.sh
+ include/linux/gpio/driver.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/perf/tests/shell/base_report/setup.sh b/tools/perf/tests/shell/base_report/setup.sh
-deleted file mode 100755
-index bb49b0fabb11..000000000000
---- a/tools/perf/tests/shell/base_report/setup.sh
-+++ /dev/null
-@@ -1,52 +0,0 @@
--#!/bin/bash
--# perftool-testsuite :: perf_report
--# SPDX-License-Identifier: GPL-2.0
--
--#
--#	setup.sh of perf report test
--#	Author: Michael Petlan <mpetlan@redhat.com>
--#
--#	Description:
--#
--#		We need some sample data for perf-report testing
--#
--#
--
--DIR_PATH="$(dirname $0)"
--
--# include working environment
--. "$DIR_PATH/../common/init.sh"
--
--TEST_RESULT=0
--
--test -d "$HEADER_TAR_DIR" || mkdir -p "$HEADER_TAR_DIR"
--
--SW_EVENT="cpu-clock"
--
--$CMD_PERF record -asdg -e $SW_EVENT -o $CURRENT_TEST_DIR/perf.data -- $CMD_LONGER_SLEEP 2> $LOGS_DIR/setup.log
--PERF_EXIT_CODE=$?
--
--"$DIR_PATH/../common/check_all_patterns_found.pl" \
--	"$RE_LINE_RECORD1" "$RE_LINE_RECORD2" < $LOGS_DIR/setup.log
--CHECK_EXIT_CODE=$?
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "prepare the perf.data file"
--(( TEST_RESULT += $? ))
--
--# Some minimal parallel workload.
--$CMD_PERF record --latency -o $CURRENT_TEST_DIR/perf.data.1 bash -c "for i in {1..100} ; do cat /proc/cpuinfo 1> /dev/null & done; sleep 1" 2> $LOGS_DIR/setup-latency.log
--PERF_EXIT_CODE=$?
--
--echo ==================
--cat $LOGS_DIR/setup-latency.log
--echo ==================
--
--"$DIR_PATH/../common/check_all_patterns_found.pl" \
--	"$RE_LINE_RECORD1" "$RE_LINE_RECORD2" < $LOGS_DIR/setup-latency.log
--CHECK_EXIT_CODE=$?
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "prepare the perf.data.1 file"
--(( TEST_RESULT += $? ))
--
--print_overall_results $TEST_RESULT
--exit $?
-diff --git a/tools/perf/tests/shell/base_report/test_basic.sh b/tools/perf/tests/shell/base_report/test_basic.sh
-index 64031f170d2e..bb989ee53d1d 100755
---- a/tools/perf/tests/shell/base_report/test_basic.sh
-+++ b/tools/perf/tests/shell/base_report/test_basic.sh
-@@ -1,6 +1,6 @@
- #!/bin/bash
--# perf_report :: Basic perf report options (exclusive)
- # SPDX-License-Identifier: GPL-2.0
-+# perf_report :: Basic perf report options (exclusive)
+diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
+index 4077dc678cae..dd5a8b9bd3dd 100644
+--- a/include/linux/gpio/driver.h
++++ b/include/linux/gpio/driver.h
+@@ -556,7 +556,7 @@ DEFINE_CLASS(_gpiochip_for_each_data,
+ #define for_each_hwgpio_in_range(_chip, _i, _base, _size, _label)			\
+ 	for (CLASS(_gpiochip_for_each_data, _data)(&_label, &_i);			\
+ 	     _i < _size;								\
+-	     _i++, kfree(_label), _label = NULL)					\
++	     _i++, kfree(IS_ERR(_label) ? NULL : _label), _label = NULL)		\
+ 		for_each_if(!IS_ERR(_label = gpiochip_dup_line_label(_chip, _base + _i)))
  
- #
- #	test_basic of perf_report test
-@@ -18,6 +18,8 @@ TEST_RESULT=0
- # include working environment
- . "$DIR_PATH/../common/init.sh"
- 
-+prepare_report_data
-+
- 
- ### help message
- 
-@@ -106,180 +108,6 @@ CHECK_EXIT_CODE=$?
- print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "number of samples"
- (( TEST_RESULT += $? ))
- 
--
--### header
--
--# '--header' and '--header-only' should show perf report header
--$CMD_PERF report -i $CURRENT_TEST_DIR/perf.data --stdio --header-only > $LOGS_DIR/basic_header.log
--PERF_EXIT_CODE=$?
--
--REGEX_LINE_TIMESTAMP="#\s+captured on\s*:\s*$RE_DATE_TIME"
--REGEX_LINE_HOSTNAME="#\s+hostname\s*:\s*$MY_HOSTNAME"
--REGEX_LINE_KERNEL="#\s+os release\s*:\s*${MY_KERNEL_VERSION//+/\\+}"
--REGEX_LINE_PERF="#\s+perf version\s*:\s*"
--REGEX_LINE_ARCH="#\s+arch\s*:\s*$MY_ARCH"
--REGEX_LINE_CPUS_ONLINE="#\s+nrcpus online\s*:\s*$MY_CPUS_ONLINE"
--REGEX_LINE_CPUS_AVAIL="#\s+nrcpus avail\s*:\s*$MY_CPUS_AVAILABLE"
--# disable precise check for "nrcpus avail" in BASIC runmode
--test $PERFTOOL_TESTSUITE_RUNMODE -lt $RUNMODE_STANDARD && REGEX_LINE_CPUS_AVAIL="#\s+nrcpus avail\s*:\s*$RE_NUMBER"
--"$DIR_PATH/../common/check_all_patterns_found.pl" \
--	"$REGEX_LINE_TIMESTAMP" "$REGEX_LINE_HOSTNAME" "$REGEX_LINE_KERNEL" \
--	"$REGEX_LINE_PERF" "$REGEX_LINE_ARCH" "$REGEX_LINE_CPUS_ONLINE" \
--	"$REGEX_LINE_CPUS_AVAIL" < $LOGS_DIR/basic_header.log
--CHECK_EXIT_CODE=$?
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "header"
--(( TEST_RESULT += $? ))
--
--# '--header' and '--header-only' should use creation time
--OLD_TIMESTAMP=`$CMD_PERF report --stdio --header-only -i $CURRENT_TEST_DIR/perf.data | grep "captured on"`
--PERF_EXIT_CODE=$?
--
--( tar -C $CURRENT_TEST_DIR -c perf.data | xz > $CURRENT_TEST_DIR/perf.data.tar.xz ; xzcat $CURRENT_TEST_DIR/perf.data.tar.xz | tar x -C $HEADER_TAR_DIR )
--(( PERF_EXIT_CODE += $? ))
--
--NEW_TIMESTAMP=`$CMD_PERF report --stdio --header-only -i $HEADER_TAR_DIR/perf.data | grep "captured on"`
--(( PERF_EXIT_CODE += $? ))
--
--test "$OLD_TIMESTAMP" = "$NEW_TIMESTAMP"
--CHECK_EXIT_CODE=$?
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "header timestamp"
--(( TEST_RESULT += $? ))
--
--
--### show CPU utilization
--
--# '--showcpuutilization' should show percentage for both system and userspace mode
--$CMD_PERF report -i $CURRENT_TEST_DIR/perf.data --stdio --showcpuutilization > $LOGS_DIR/basic_cpuut.log 2> $LOGS_DIR/basic_cpuut.err
--PERF_EXIT_CODE=$?
--
--REGEX_LINES_HEADER="#\s*Children\s+Self\s+sys\s+usr\s+Command\s+Shared Object\s+Symbol"
--REGEX_LINES="\s*$RE_NUMBER%\s+$RE_NUMBER%\s+$RE_NUMBER%\s+$RE_NUMBER%\s+\S+\s+\[kernel\.(?:vmlinux)|(?:kallsyms)\]\s+\[[k\.]\]\s+\w+"
--"$DIR_PATH/../common/check_all_patterns_found.pl" \
--	"$REGEX_LINES_HEADER" "$REGEX_LINES" < $LOGS_DIR/basic_cpuut.log
--CHECK_EXIT_CODE=$?
--"$DIR_PATH/../common/check_errors_allowlisted.pl" \
--	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/basic_cpuut.err
--(( CHECK_EXIT_CODE += $? ))
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "show CPU utilization"
--(( TEST_RESULT += $? ))
--
--
--### pid
--
--# '--pid=' should limit the output for a process with the given pid only
--$CMD_PERF report --stdio -i $CURRENT_TEST_DIR/perf.data --pid=1 > $LOGS_DIR/basic_pid.log 2> $LOGS_DIR/basic_pid.err
--PERF_EXIT_CODE=$?
--
--grep -P -v '^#' $LOGS_DIR/basic_pid.log | grep -P '\s+[\d\.]+%' | \
--	"$DIR_PATH/../common/check_all_lines_matched.pl" "systemd|init"
--CHECK_EXIT_CODE=$?
--"$DIR_PATH/../common/check_errors_allowlisted.pl" \
--	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/basic_pid.err
--(( CHECK_EXIT_CODE += $? ))
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "pid"
--(( TEST_RESULT += $? ))
--
--
--### non-existing symbol
--
--# '--symbols' should show only the given symbols
--$CMD_PERF report --stdio -i $CURRENT_TEST_DIR/perf.data --symbols=dummynonexistingsymbol > $LOGS_DIR/basic_symbols.log 2> $LOGS_DIR/basic_symbols.err
--PERF_EXIT_CODE=$?
--
--"$DIR_PATH/../common/check_all_lines_matched.pl" \
--	"$RE_LINE_EMPTY" "$RE_LINE_COMMENT" < $LOGS_DIR/basic_symbols.log
--CHECK_EXIT_CODE=$?
--"$DIR_PATH/../common/check_errors_allowlisted.pl" \
--	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/basic_symbols.err
--(( CHECK_EXIT_CODE += $? ))
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "non-existing symbol"
--(( TEST_RESULT += $? ))
--
--
--### symbol filter
--
--# '--symbol-filter' should filter symbols based on substrings
--$CMD_PERF report --stdio -i $CURRENT_TEST_DIR/perf.data --symbol-filter=map > $LOGS_DIR/basic_symbolfilter.log 2> $LOGS_DIR/basic_symbolfilter.err
--PERF_EXIT_CODE=$?
--
--grep -P -v '^#' $LOGS_DIR/basic_symbolfilter.log | grep -P '\s+[\d\.]+%' | \
--	"$DIR_PATH/../common/check_all_lines_matched.pl" "\[[k\.]\]\s+.*map"
--CHECK_EXIT_CODE=$?
--"$DIR_PATH/../common/check_errors_allowlisted.pl" \
--	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/basic_symbolfilter.err
--(( CHECK_EXIT_CODE += $? ))
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "symbol filter"
--(( TEST_RESULT += $? ))
--
--
--### latency and parallelism
--
--# Record with --latency should record with context switches.
--$CMD_PERF report -i $CURRENT_TEST_DIR/perf.data.1 --stdio --header-only > $LOGS_DIR/latency_header.log
--PERF_EXIT_CODE=$?
--
--"$DIR_PATH/../common/check_all_patterns_found.pl" \
--	", context_switch = 1, " < $LOGS_DIR/latency_header.log
--CHECK_EXIT_CODE=$?
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "latency header"
--(( TEST_RESULT += $? ))
--
--
--# The default report for latency profile should show Overhead and Latency fields (in that order).
--$CMD_PERF report --stdio -i $CURRENT_TEST_DIR/perf.data.1 > $LOGS_DIR/latency_default.log 2> $LOGS_DIR/latency_default.err
--PERF_EXIT_CODE=$?
--
--"$DIR_PATH/../common/check_all_patterns_found.pl" \
--	"# Overhead   Latency  Command" < $LOGS_DIR/latency_default.log
--CHECK_EXIT_CODE=$?
--"$DIR_PATH/../common/check_errors_allowlisted.pl" \
--	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/latency_default.err
--(( CHECK_EXIT_CODE += $? ))
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "default report for latency profile"
--(( TEST_RESULT += $? ))
--
--
--# The latency report for latency profile should show Latency and Overhead fields (in that order).
--$CMD_PERF report --latency --stdio -i $CURRENT_TEST_DIR/perf.data.1 > $LOGS_DIR/latency_latency.log 2> $LOGS_DIR/latency_latency.err
--PERF_EXIT_CODE=$?
--
--"$DIR_PATH/../common/check_all_patterns_found.pl" \
--	"#  Latency  Overhead  Command" < $LOGS_DIR/latency_latency.log
--CHECK_EXIT_CODE=$?
--"$DIR_PATH/../common/check_errors_allowlisted.pl" \
--	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/latency_latency.err
--(( CHECK_EXIT_CODE += $? ))
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "latency report for latency profile"
--(( TEST_RESULT += $? ))
--
--
--# Ensure parallelism histogram with parallelism filter does not fail/crash.
--$CMD_PERF report --hierarchy --sort latency,parallelism,comm,symbol --parallelism=1,2 --stdio -i $CURRENT_TEST_DIR/perf.data.1 > $LOGS_DIR/parallelism_hierarchy.log 2> $LOGS_DIR/parallelism_hierarchy.err
--PERF_EXIT_CODE=$?
--
--"$DIR_PATH/../common/check_all_patterns_found.pl" \
--	"#           Latency  Parallelism / Command / Symbol" \
--	< $LOGS_DIR/parallelism_hierarchy.log
--CHECK_EXIT_CODE=$?
--"$DIR_PATH/../common/check_errors_allowlisted.pl" \
--	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/parallelism_hierarchy.err
--(( CHECK_EXIT_CODE += $? ))
--
--print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "parallelism histogram"
--(( TEST_RESULT += $? ))
--
--
--# TODO: $CMD_PERF report -n --showcpuutilization -TUxDg 2> 01.log
--
- # print overall results
- print_overall_results "$TEST_RESULT"
- exit $?
-diff --git a/tools/perf/tests/shell/base_report/test_cpu_utilization.sh b/tools/perf/tests/shell/base_report/test_cpu_utilization.sh
-new file mode 100755
-index 000000000000..84eadad80acf
---- /dev/null
-+++ b/tools/perf/tests/shell/base_report/test_cpu_utilization.sh
-@@ -0,0 +1,48 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf_report :: Show CPU utilization (exclusive)
-+
-+#
-+#	test_cpu_utilization of perf_report test
-+#	Author: Michael Petlan <mpetlan@redhat.com>
-+#
-+#	Description:
-+#
-+#		This test tests --showcpuutilization of perf report command.
-+#
-+#
-+
-+DIR_PATH="$(dirname "$0")"
-+TEST_RESULT=0
-+
-+# include working environment
-+. "$DIR_PATH/../common/init.sh"
-+
-+prepare_report_data
-+
-+
-+### show CPU utilization
-+
-+# '--showcpuutilization' should show percentage for both system and userspace mode
-+$CMD_PERF report -i "$CURRENT_TEST_DIR/perf.data" --stdio --showcpuutilization \
-+	> "$LOGS_DIR/basic_cpuut.log" 2> "$LOGS_DIR/basic_cpuut.err"
-+PERF_EXIT_CODE=$?
-+
-+REGEX_LINES_HEADER="#\s*Children\s+Self\s+sys\s+usr\s+Command\s+Shared Object\s+Symbol"
-+REGEX_LINES="\s*$RE_NUMBER%\s+$RE_NUMBER%\s+$RE_NUMBER%\s+$RE_NUMBER%"
-+REGEX_LINES+="\s+\S+\s+\[kernel\.(?:vmlinux)|(?:kallsyms)\]\s+\[[k\.]\]\s+\w+"
-+"$DIR_PATH/../common/check_all_patterns_found.pl" \
-+	"$REGEX_LINES_HEADER" "$REGEX_LINES" < "$LOGS_DIR/basic_cpuut.log"
-+CHECK_EXIT_CODE=$?
-+"$DIR_PATH/../common/check_errors_allowlisted.pl" \
-+	"$DIR_PATH/stderr-allowlist.txt" < "$LOGS_DIR/basic_cpuut.err"
-+(( CHECK_EXIT_CODE += $? ))
-+
-+print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "show CPU utilization"
-+(( TEST_RESULT += $? ))
-+
-+# TODO: $CMD_PERF report -n --showcpuutilization -TUxDg 2> 01.log
-+
-+# print overall results
-+print_overall_results "$TEST_RESULT"
-+exit $?
-diff --git a/tools/perf/tests/shell/base_report/test_header.sh b/tools/perf/tests/shell/base_report/test_header.sh
-new file mode 100755
-index 000000000000..08a155bb695e
---- /dev/null
-+++ b/tools/perf/tests/shell/base_report/test_header.sh
-@@ -0,0 +1,77 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf_report :: Header options (exclusive)
-+
-+#
-+#	test_header of perf_report test
-+#	Author: Michael Petlan <mpetlan@redhat.com>
-+#
-+#	Description:
-+#
-+#		This test tests --header-only and header timestamp handling
-+#	of perf report command.
-+#
-+#
-+
-+DIR_PATH="$(dirname "$0")"
-+TEST_RESULT=0
-+
-+# include working environment
-+. "$DIR_PATH/../common/init.sh"
-+
-+prepare_report_data
-+
-+test -d "$HEADER_TAR_DIR" || mkdir -p "$HEADER_TAR_DIR"
-+
-+
-+### header
-+
-+# '--header' and '--header-only' should show perf report header
-+$CMD_PERF report -i "$CURRENT_TEST_DIR/perf.data" --stdio --header-only \
-+	> "$LOGS_DIR/basic_header.log"
-+PERF_EXIT_CODE=$?
-+
-+REGEX_LINE_TIMESTAMP="#\s+captured on\s*:\s*$RE_DATE_TIME"
-+REGEX_LINE_HOSTNAME="#\s+hostname\s*:\s*$MY_HOSTNAME"
-+REGEX_LINE_KERNEL="#\s+os release\s*:\s*${MY_KERNEL_VERSION//+/\\+}"
-+REGEX_LINE_PERF="#\s+perf version\s*:\s*"
-+REGEX_LINE_ARCH="#\s+arch\s*:\s*$MY_ARCH"
-+REGEX_LINE_CPUS_ONLINE="#\s+nrcpus online\s*:\s*$MY_CPUS_ONLINE"
-+REGEX_LINE_CPUS_AVAIL="#\s+nrcpus avail\s*:\s*$MY_CPUS_AVAILABLE"
-+# disable precise check for "nrcpus avail" in BASIC runmode
-+if [ "$PERFTOOL_TESTSUITE_RUNMODE" -lt "$RUNMODE_STANDARD" ]; then
-+	REGEX_LINE_CPUS_AVAIL="#\s+nrcpus avail\s*:\s*$RE_NUMBER"
-+fi
-+"$DIR_PATH/../common/check_all_patterns_found.pl" \
-+	"$REGEX_LINE_TIMESTAMP" "$REGEX_LINE_HOSTNAME" "$REGEX_LINE_KERNEL" \
-+	"$REGEX_LINE_PERF" "$REGEX_LINE_ARCH" "$REGEX_LINE_CPUS_ONLINE" \
-+	"$REGEX_LINE_CPUS_AVAIL" < "$LOGS_DIR/basic_header.log"
-+CHECK_EXIT_CODE=$?
-+
-+print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "header"
-+(( TEST_RESULT += $? ))
-+
-+# '--header' and '--header-only' should use creation time
-+OLD_TIMESTAMP=$($CMD_PERF report --stdio --header-only \
-+	-i "$CURRENT_TEST_DIR/perf.data" | grep "captured on")
-+PERF_EXIT_CODE=$?
-+
-+(
-+	tar -C "$CURRENT_TEST_DIR" -c perf.data | xz > "$CURRENT_TEST_DIR/perf.data.tar.xz"
-+	xzcat "$CURRENT_TEST_DIR/perf.data.tar.xz" | tar x -C "$HEADER_TAR_DIR"
-+)
-+(( PERF_EXIT_CODE += $? ))
-+
-+NEW_TIMESTAMP=$($CMD_PERF report --stdio --header-only \
-+	-i "$HEADER_TAR_DIR/perf.data" | grep "captured on")
-+(( PERF_EXIT_CODE += $? ))
-+
-+test "$OLD_TIMESTAMP" = "$NEW_TIMESTAMP"
-+CHECK_EXIT_CODE=$?
-+
-+print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "header timestamp"
-+(( TEST_RESULT += $? ))
-+
-+# print overall results
-+print_overall_results "$TEST_RESULT"
-+exit $?
-diff --git a/tools/perf/tests/shell/base_report/test_latency.sh b/tools/perf/tests/shell/base_report/test_latency.sh
-new file mode 100755
-index 000000000000..163d4facd71f
---- /dev/null
-+++ b/tools/perf/tests/shell/base_report/test_latency.sh
-@@ -0,0 +1,70 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf_report :: Latency profiling
-+
-+#
-+#	test_latency of perf_report test
-+#	Author: Dmitry Vyukov <dvyukov@google.com>
-+#
-+#	Description:
-+#
-+#		This test tests latency profiling report output of perf report.
-+#
-+#
-+
-+DIR_PATH="$(dirname "$0")"
-+TEST_RESULT=0
-+
-+# include working environment
-+. "$DIR_PATH/../common/init.sh"
-+
-+prepare_latency_data
-+
-+
-+### latency profiling
-+
-+# Record with --latency should record with context switches.
-+$CMD_PERF report -i "$CURRENT_TEST_DIR/perf.data.1" --stdio --header-only \
-+	> "$LOGS_DIR/latency_header.log"
-+PERF_EXIT_CODE=$?
-+
-+"$DIR_PATH/../common/check_all_patterns_found.pl" \
-+	", context_switch = 1, " < "$LOGS_DIR/latency_header.log"
-+CHECK_EXIT_CODE=$?
-+
-+print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "latency header"
-+(( TEST_RESULT += $? ))
-+
-+# The default report for latency profile should show Overhead and Latency fields (in that order).
-+$CMD_PERF report --stdio -i "$CURRENT_TEST_DIR/perf.data.1" \
-+	> "$LOGS_DIR/latency_default.log" 2> "$LOGS_DIR/latency_default.err"
-+PERF_EXIT_CODE=$?
-+
-+"$DIR_PATH/../common/check_all_patterns_found.pl" \
-+	"# Overhead   Latency  Command" < "$LOGS_DIR/latency_default.log"
-+CHECK_EXIT_CODE=$?
-+"$DIR_PATH/../common/check_errors_allowlisted.pl" \
-+	"$DIR_PATH/stderr-allowlist.txt" < "$LOGS_DIR/latency_default.err"
-+(( CHECK_EXIT_CODE += $? ))
-+
-+print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "default report for latency profile"
-+(( TEST_RESULT += $? ))
-+
-+# The latency report for latency profile should show Latency and Overhead fields (in that order).
-+$CMD_PERF report --latency --stdio -i "$CURRENT_TEST_DIR/perf.data.1" \
-+	> "$LOGS_DIR/latency_latency.log" 2> "$LOGS_DIR/latency_latency.err"
-+PERF_EXIT_CODE=$?
-+
-+"$DIR_PATH/../common/check_all_patterns_found.pl" \
-+	"#  Latency  Overhead  Command" < "$LOGS_DIR/latency_latency.log"
-+CHECK_EXIT_CODE=$?
-+"$DIR_PATH/../common/check_errors_allowlisted.pl" \
-+	"$DIR_PATH/stderr-allowlist.txt" < "$LOGS_DIR/latency_latency.err"
-+(( CHECK_EXIT_CODE += $? ))
-+
-+print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "latency report for latency profile"
-+(( TEST_RESULT += $? ))
-+
-+# print overall results
-+print_overall_results "$TEST_RESULT"
-+exit $?
-diff --git a/tools/perf/tests/shell/base_report/test_parallelism.sh b/tools/perf/tests/shell/base_report/test_parallelism.sh
-new file mode 100755
-index 000000000000..6edb9296c08e
---- /dev/null
-+++ b/tools/perf/tests/shell/base_report/test_parallelism.sh
-@@ -0,0 +1,46 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf_report :: Parallelism histogram
-+
-+#
-+#	test_parallelism of perf_report test
-+#	Author: Dmitry Vyukov <dvyukov@google.com>
-+#
-+#	Description:
-+#
-+#		This test tests parallelism histogram output of perf report.
-+#
-+#
-+
-+DIR_PATH="$(dirname "$0")"
-+TEST_RESULT=0
-+
-+# include working environment
-+. "$DIR_PATH/../common/init.sh"
-+
-+prepare_latency_data
-+
-+
-+### parallelism histogram
-+
-+# Ensure parallelism histogram with parallelism filter does not fail/crash.
-+$CMD_PERF report --hierarchy --sort latency,parallelism,comm,symbol \
-+	--parallelism=1,2 --stdio -i "$CURRENT_TEST_DIR/perf.data.1" \
-+	> "$LOGS_DIR/parallelism_hierarchy.log" \
-+	2> "$LOGS_DIR/parallelism_hierarchy.err"
-+PERF_EXIT_CODE=$?
-+
-+"$DIR_PATH/../common/check_all_patterns_found.pl" \
-+	"#           Latency  Parallelism / Command / Symbol" \
-+	< "$LOGS_DIR/parallelism_hierarchy.log"
-+CHECK_EXIT_CODE=$?
-+"$DIR_PATH/../common/check_errors_allowlisted.pl" \
-+	"$DIR_PATH/stderr-allowlist.txt" < "$LOGS_DIR/parallelism_hierarchy.err"
-+(( CHECK_EXIT_CODE += $? ))
-+
-+print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "parallelism histogram"
-+(( TEST_RESULT += $? ))
-+
-+# print overall results
-+print_overall_results "$TEST_RESULT"
-+exit $?
-diff --git a/tools/perf/tests/shell/base_report/test_pid.sh b/tools/perf/tests/shell/base_report/test_pid.sh
-new file mode 100755
-index 000000000000..7072bf7e25a4
---- /dev/null
-+++ b/tools/perf/tests/shell/base_report/test_pid.sh
-@@ -0,0 +1,43 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf_report :: Filter by PID (exclusive)
-+
-+#
-+#	test_pid of perf_report test
-+#	Author: Michael Petlan <mpetlan@redhat.com>
-+#
-+#	Description:
-+#
-+#		This test tests --pid= filtering of perf report command.
-+#
-+#
-+
-+DIR_PATH="$(dirname "$0")"
-+TEST_RESULT=0
-+
-+# include working environment
-+. "$DIR_PATH/../common/init.sh"
-+
-+prepare_report_data
-+
-+
-+### pid
-+
-+# '--pid=' should limit the output for a process with the given pid only
-+$CMD_PERF report --stdio -i "$CURRENT_TEST_DIR/perf.data" --pid=1 \
-+	> "$LOGS_DIR/basic_pid.log" 2> "$LOGS_DIR/basic_pid.err"
-+PERF_EXIT_CODE=$?
-+
-+grep -P -v '^#' "$LOGS_DIR/basic_pid.log" | grep -P '\s+[\d\.]+%' | \
-+	"$DIR_PATH/../common/check_all_lines_matched.pl" "systemd|init"
-+CHECK_EXIT_CODE=$?
-+"$DIR_PATH/../common/check_errors_allowlisted.pl" \
-+	"$DIR_PATH/stderr-allowlist.txt" < "$LOGS_DIR/basic_pid.err"
-+(( CHECK_EXIT_CODE += $? ))
-+
-+print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "pid"
-+(( TEST_RESULT += $? ))
-+
-+# print overall results
-+print_overall_results "$TEST_RESULT"
-+exit $?
-diff --git a/tools/perf/tests/shell/base_report/test_symbols.sh b/tools/perf/tests/shell/base_report/test_symbols.sh
-new file mode 100755
-index 000000000000..85cfa06abb4e
---- /dev/null
-+++ b/tools/perf/tests/shell/base_report/test_symbols.sh
-@@ -0,0 +1,63 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf_report :: Symbol filtering (exclusive)
-+
-+#
-+#	test_symbols of perf_report test
-+#	Author: Michael Petlan <mpetlan@redhat.com>
-+#
-+#	Description:
-+#
-+#		This test tests --symbols and --symbol-filter options
-+#	of perf report command.
-+#
-+#
-+
-+DIR_PATH="$(dirname "$0")"
-+TEST_RESULT=0
-+
-+# include working environment
-+. "$DIR_PATH/../common/init.sh"
-+
-+prepare_report_data
-+
-+
-+### non-existing symbol
-+
-+# '--symbols' should show only the given symbols
-+$CMD_PERF report --stdio -i "$CURRENT_TEST_DIR/perf.data" \
-+	--symbols=dummynonexistingsymbol \
-+	> "$LOGS_DIR/basic_symbols.log" 2> "$LOGS_DIR/basic_symbols.err"
-+PERF_EXIT_CODE=$?
-+
-+"$DIR_PATH/../common/check_all_lines_matched.pl" \
-+	"$RE_LINE_EMPTY" "$RE_LINE_COMMENT" < "$LOGS_DIR/basic_symbols.log"
-+CHECK_EXIT_CODE=$?
-+"$DIR_PATH/../common/check_errors_allowlisted.pl" \
-+	"$DIR_PATH/stderr-allowlist.txt" < "$LOGS_DIR/basic_symbols.err"
-+(( CHECK_EXIT_CODE += $? ))
-+
-+print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "non-existing symbol"
-+(( TEST_RESULT += $? ))
-+
-+
-+### symbol filter
-+
-+# '--symbol-filter' should filter symbols based on substrings
-+$CMD_PERF report --stdio -i "$CURRENT_TEST_DIR/perf.data" --symbol-filter=map \
-+	> "$LOGS_DIR/basic_symbolfilter.log" 2> "$LOGS_DIR/basic_symbolfilter.err"
-+PERF_EXIT_CODE=$?
-+
-+grep -P -v '^#' "$LOGS_DIR/basic_symbolfilter.log" | grep -P '\s+[\d\.]+%' | \
-+	"$DIR_PATH/../common/check_all_lines_matched.pl" "\[[k\.]\]\s+.*map"
-+CHECK_EXIT_CODE=$?
-+"$DIR_PATH/../common/check_errors_allowlisted.pl" \
-+	"$DIR_PATH/stderr-allowlist.txt" < "$LOGS_DIR/basic_symbolfilter.err"
-+(( CHECK_EXIT_CODE += $? ))
-+
-+print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "symbol filter"
-+(( TEST_RESULT += $? ))
-+
-+# print overall results
-+print_overall_results "$TEST_RESULT"
-+exit $?
-diff --git a/tools/perf/tests/shell/common/init.sh b/tools/perf/tests/shell/common/init.sh
-index cd63f1a58869..dff9302f5a77 100644
---- a/tools/perf/tests/shell/common/init.sh
-+++ b/tools/perf/tests/shell/common/init.sh
-@@ -169,3 +169,63 @@ check_sdt_support()
- {
- 	$CMD_PERF list sdt | grep sdt > /dev/null 2> /dev/null
- }
-+
-+# base report utility
-+prepare_report_data()
-+{
-+	local sw_event="cpu-clock"
-+	local perf_exit_code check_exit_code
-+
-+	$CMD_PERF record -asdg -F 99 -e "$sw_event" -o "$CURRENT_TEST_DIR/perf.data" \
-+		-- $CMD_LONGER_SLEEP 2> "$LOGS_DIR/setup.log"
-+	perf_exit_code=$?
-+
-+	if [ "$perf_exit_code" -ne 0 ] &&
-+	   grep -qE "Access to performance monitoring|Permission denied|Operation not permitted" \
-+		"$LOGS_DIR/setup.log"; then
-+		print_overall_skipped
-+		exit 2
-+	fi
-+
-+	"$DIR_PATH/../common/check_all_patterns_found.pl" \
-+		"$RE_LINE_RECORD1" "$RE_LINE_RECORD2" < "$LOGS_DIR/setup.log"
-+	check_exit_code=$?
-+
-+	if ! print_results "$perf_exit_code" "$check_exit_code" \
-+		"prepare the perf.data file"; then
-+		print_overall_results 1
-+		exit 1
-+	fi
-+}
-+
-+prepare_latency_data()
-+{
-+	local perf_exit_code check_exit_code
-+
-+	# Some minimal parallel workload.
-+	$CMD_PERF record --latency -o "$CURRENT_TEST_DIR/perf.data.1" \
-+		bash -c "for i in {1..100} ; do cat /proc/cpuinfo 1> /dev/null & done; sleep 1" \
-+		2> "$LOGS_DIR/setup-latency.log"
-+	perf_exit_code=$?
-+
-+	if [ "$perf_exit_code" -ne 0 ] &&
-+	   grep -qE "Access to performance monitoring|Permission denied|Operation not permitted" \
-+		"$LOGS_DIR/setup-latency.log"; then
-+		print_overall_skipped
-+		exit 2
-+	fi
-+
-+	echo ==================
-+	cat "$LOGS_DIR/setup-latency.log"
-+	echo ==================
-+
-+	"$DIR_PATH/../common/check_all_patterns_found.pl" \
-+		"$RE_LINE_RECORD1" "$RE_LINE_RECORD2" < "$LOGS_DIR/setup-latency.log"
-+	check_exit_code=$?
-+
-+	if ! print_results "$perf_exit_code" "$check_exit_code" \
-+		"prepare the perf.data.1 file"; then
-+		print_overall_results 1
-+		exit 1
-+	fi
-+}
-diff --git a/tools/perf/tests/shell/common/settings.sh b/tools/perf/tests/shell/common/settings.sh
-index ac88753142f0..d47c251b8435 100644
---- a/tools/perf/tests/shell/common/settings.sh
-+++ b/tools/perf/tests/shell/common/settings.sh
-@@ -99,7 +99,8 @@ fi
- #     dirs will be used for that
- PERFSUITE_RUN_DIR=$(readlink -f "$PERFSUITE_RUN_DIR")
- export PERFSUITE_RUN_DIR
--export CURRENT_TEST_DIR="$PERFSUITE_RUN_DIR/$TEST_NAME"
-+CURRENT_TEST_DIR="$PERFSUITE_RUN_DIR/$TEST_NAME/$(basename "$0" .sh).$$"
-+export CURRENT_TEST_DIR
- export MAKE_TARGET_DIR="$CURRENT_TEST_DIR/examples"
- export LOGS_DIR="$CURRENT_TEST_DIR/logs"
- export HEADER_TAR_DIR="$CURRENT_TEST_DIR/header_tar"
+ /**
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.47.3
 
