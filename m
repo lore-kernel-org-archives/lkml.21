@@ -1,176 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796568495;
-	b=3Gy/RAHv+0mJjJhgPAUyt7MY6wV1nRIgNOG/wGcFV9TGMdWYJ0Fya5fupOdtpIv7w1I2
-	 jVoDrX3oY4mZj56HyNJTIrOh1W7c2G2Fw/r3RhXDLvZlyoXD21bBR8MCBTr+ryaLKZTil
-	 EVLN2lKwpw7rmJLGMnPaX88xSWHdMUi+HU0gu353++9Ky3aehc5rLpXopf6h2+DNmTEsy
-	 9Xre51bv/wc3tDvATmqQ/lCpZ/PCfvE11DxgbEWBb61GAyoNUsMfMhOaEAuUsu+FWQUQJ
-	 a+gw+xXL9pKAa2eqIXrFlem2C5wvNvJCt30jrGYbd8A9mMSxFMCSOe0MQJDhLhnoOBg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568495;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LbROpgK0ve8LqsgdOc1clJT0gio52cA6dX8728qAHXE=;
-	b=ejo21y3cJ/BICEAl69lEeeZkkIvrFtMwxa0viVmkF9GroaAaNc0lHPVSVrs1PRl02uLU
-	 UH7RohRHJNp87Hj1Pz1Yte6ZPjsZYp9pAswwXQ5t9t+5wo+GxuZnh58ndQn0XvXf1WX0K
-	 gqCXyj5lEn4aBqoKcj2iveOnBvNXqcCA+7+WQECBe9KHTNBANhyj7zfAlcE9xWvEInhGe
-	 YFENgMzlu/YJeZYDKL2Gn+4a0TFwmOaU1yUtWp7iYkdaf7zVKrFOuuDckgPomFpJapalv
-	 riX+H/L8FHMXnddFCFso+hlhmgZagR6zaRLyCKF8q3+1MeKKvNl0HnB5T7C6Y8V8q7Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SAIniaow;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.22
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013022.outbound.protection.outlook.com [40.107.201.22])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796568564;
+	b=iv1Wvej3o6FAGZsEL+3xmfFCHCOD/UZ3AY7FPf2WVJU+pCy91GtDWJ72tZV3RATQunbk
+	 mDAuqz1qUbS2hfd2Ka2hXkcr34/j73Zkhzs7pNYYolGjRMVpDYeMHVJjsmwGrqZlWz/jZ
+	 0fWn3Y9o5U9ESKxmLFnVWtdYgxmDLqkLtaFgZrL5ShMA+ILlWiIeyXz2JT6i8GiD+/uK1
+	 urz427Le9K8aPDaL85kGxqAUbRESb6jJ7Sk6dcP5Me90Sv+iqhlEh+b81n9poICT/x1hW
+	 zXJu9qnrVxCb4dRX5qAIZ5Xlify0UwyZpnd4NU5zhkoKKcI6mHRHWTQfA2swx6DbqVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568564;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=Ntaj8DJ5YXSQ8Z8lg5xN75mT/hTaGphesqUlp6LgWjM=;
+	b=mZUVvTaS1vEh9lTu5WATTJYQm2govvx1zp0leBZDML4yLxF6kR5y/2k2MmDeJ8dEPOK7
+	 nkrPvl7ys9Orax70CgBOzl2qeEVI2D6S8GeskqPmqlNqiJh0+h+BLdV/PYneOp5VjyNs5
+	 x1BQuxWEnve3O/E0Ce8sR2j/bf+XLMBshZO46PTtJHoKZcjZMNrZouSfg6mqDO4tVGRLA
+	 M+eH5MMHThnjzgRrlF79RBWZ0mLRNWLXv4EFVoKMBmGZQPtLPIt6ps6ydVEFod0PIZf6y
+	 HF6mCbtzjGP70dCORbQStcw+7cqPr/R5S6zzEvfgrpvAaqzQ8FXPFuNTM7VO5NxwA3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xFBDE07x;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F3E606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:48:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13F3E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718CA606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 718CA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SAIniaow
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mHXCSWaakM7tibTkst7XWnEQgTShYAr0SE3SkiV9y26UUv9WHrNq4a+B2i8D7/WH2XMGW0n1ovQR+TJtFss4u5cvpziEmYNBvfd68z+vtDJskYBP4Rpp9dSO0RVaJiRaTxSCLf/7h5hI177sdqku8Se4I3eh/58IYCMk/FYH8UOw0tv+JsQ111Q+G+Kcxps5CLdNQyl8DrwHmPhZoO4/BPgrfkzSUZDStIb9lB3DA3EciAkOrpfHjFnpo9j60rKkIvgSclYIE+j9rp40J4yTZq/7m5lRt8S00rfBtn0ukXdV+aFgRdxAmza14RewBxp9JgBgVeOPaq5sjLav8y5ARg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LbROpgK0ve8LqsgdOc1clJT0gio52cA6dX8728qAHXE=;
- b=LbW8uRWa/7zaTHmiqTX05fRid41GcvtQ+njfKdmoxQL3zWPTl4KO/OuBPdBiFf7ucEYLKBPLaAMBjpHfIRqjomiv5ncnIubHmPoL5SKaW73icakCWfuInLkOeyedgVlLHjBWZbt5LSnf7BN45Y9tWJkUr4sSAFSWqiMEj+8iY+/ZxYKWQ/W7X7scfY4QhSCDUBOXggd1Ize2mEUdlAw4Wj3xG811uj1XLL9wVXz9Kmt9boKK0xsfnq+0vbkwdS2pbQ5l21WHgsNxfbN9zGp8OfHFVfcNnSNCe1gDFHKl+yMzevQw+gKGlnLIYfEsVFOdGKzv+s/yykkkVFzHVxuL3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LbROpgK0ve8LqsgdOc1clJT0gio52cA6dX8728qAHXE=;
- b=SAIniaowY2Hx/r3Bq/2HWg2sp4FqriMiv4us05E0mnUMtMhg7WLe63okNbxPKoXyau9Lnw3f9I1Dzw6dZKHl2LsVsdiAJC8zIf65awTHLZlINmTEjQ7LyTk9oSERT9Y62diP1JsCxCPtTl6yfD4TfMwVKRCVxFu0Ox39k1b4c5E=
-Received: from BN9PR12MB5259.namprd12.prod.outlook.com (2603:10b6:408:100::17)
- by SA1PR12MB999085.namprd12.prod.outlook.com (2603:10b6:806:4a2::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
- 2026 14:48:11 +0000
-Received: from BN9PR12MB5259.namprd12.prod.outlook.com
- ([fe80::122c:cca7:c2b3:90ed]) by BN9PR12MB5259.namprd12.prod.outlook.com
- ([fe80::122c:cca7:c2b3:90ed%6]) with mapi id 15.21.0688.013; Sun, 6 Dec 2026
- 14:48:11 +0000
-From: "Garg, Shivank" <shivankg@amd.com>
-To: "jiangtianfeng@linux.alibaba.com" <jiangtianfeng@linux.alibaba.com>
-CC: "david.laight.linux@gmail.com" <david.laight.linux@gmail.com>,
-	"torvalds@linuxfoundation.org" <torvalds@linuxfoundation.org>,
-	"ying.huang@linux.alibaba.com" <ying.huang@linux.alibaba.com>, "Salunke,
- Hrushikesh" <Hrushikesh.Salunke@amd.com>, "usama.arif@linux.dev"
-	<usama.arif@linux.dev>, "ryan.roberts@arm.com" <ryan.roberts@arm.com>,
-	"david@kernel.org" <david@kernel.org>, "mhocko@suse.com" <mhocko@suse.com>,
-	"pfalcato@suse.de" <pfalcato@suse.de>, "tglx@kernel.org" <tglx@kernel.org>,
-	"rientjes@google.com" <rientjes@google.com>, "lance.yang@linux.dev"
-	<lance.yang@linux.dev>, "peterz@infradead.org" <peterz@infradead.org>,
-	"liam@infradead.org" <liam@infradead.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "catalin.marinas@arm.com"
-	<catalin.marinas@arm.com>, "Rao, Bharata Bhasker" <bharata@amd.com>,
-	"tianruidong@linux.alibaba.com" <tianruidong@linux.alibaba.com>,
-	"x86@kernel.org" <x86@kernel.org>, "bp@alien8.de" <bp@alien8.de>,
-	"rppt@kernel.org" <rppt@kernel.org>, "baolin.wang@linux.alibaba.com"
-	<baolin.wang@linux.alibaba.com>, "dev.jain@arm.com" <dev.jain@arm.com>,
-	"surenb@google.com" <surenb@google.com>, "nhuhuan@google.com"
-	<nhuhuan@google.com>, "will@kernel.org" <will@kernel.org>, "hpa@zytor.com"
-	<hpa@zytor.com>, "mingo@redhat.com" <mingo@redhat.com>,
-	"nico.pache@linux.dev" <nico.pache@linux.dev>, "baohua@kernel.org"
-	<baohua@kernel.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "ziy@nvidia.com" <ziy@nvidia.com>,
-	"vbabka@kernel.org" <vbabka@kernel.org>, "tejavojjala@google.com"
-	<tejavojjala@google.com>, "ankur.a.arora@oracle.com"
-	<ankur.a.arora@oracle.com>, "linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"akpm@linux-foundation.org" <akpm@linux-foundation.org>, "kas@kernel.org"
-	<kas@kernel.org>, "dave.hansen@linux.intel.com"
-	<dave.hansen@linux.intel.com>, "ljs@kernel.org" <ljs@kernel.org>
-Subject: Re: [PATCH v4 1/6] mm/highmem: introduce copy_mc_can_batch() and
- __copy_mc_pages()
-Thread-Topic: [PATCH v4 1/6] mm/highmem: introduce copy_mc_can_batch() and
- __copy_mc_pages()
-Thread-Index: AQHdgW5Nnh0dp5rib0qD3HLSIuRHC7dMQOoAgAPd14A=
-Date: Sun, 6 Dec 2026 14:48:10 +0000
-Message-ID: <d070009c356f7c7093555f1950efff19197285bb.camel@amd.com>
-References: <20261201-batpagecopy-v4-1-dd82a573e573@amd.com>
-	 <20261204034522.302814-1-jiangtianfeng@linux.alibaba.com>
-In-Reply-To: <20261204034522.302814-1-jiangtianfeng@linux.alibaba.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BN9PR12MB5259:EE_|SA1PR12MB999085:EE_
-x-ms-office365-filtering-correlation-id: 39be70ca-f08a-4cf4-ec21-08df53a7f2e9
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|366016|7416014|23010399003|376014|18002099003|22082099003|20052099010|38070700021|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261009223027099003|4143699003|11063799006;
-x-microsoft-antispam-message-info:
- L1lSA4mx5ys/doIEcRYmRVZW32dyL+rBBWWKJsuasqB7OYgR/HFDArqPcS441vfc4jEvDIE1KK6jTb7VusfwntZqsi5PMIqibDEdnY0IiE+b1Tg16/Wfrzgs3Cya7afntc2YjPXACzj8+Nv/rvtTQWjoRidk8ywhHqourDu83pN5Ts7kwGu8VLUpddWvNNarOSbmfSawL/3arFxpbQfYLJ0fbQaecz2PD1v2SuWsPA8o9x0FOUlQ2K8epp/uwvP3Wce3wXcCz5ncp5GQAYIg3D1ZEHx4JceYmM26ccLOKUkGJsiWDZ2c2iXXRAQcZSR6OJtjaxjwEMvIkIwXAbxl5W/tBqnc8FfZ4ixUK7L8NHYcILINmdFqBwn54yz+LDBcT/P8o6gVcQYzzNMELSKp4UzVNWOryRrBR95bhOoObu3a4ZUDV3dOO360g/u7CVAljjh5drNfNP2qf6dD+AFkr+yJKL+mwPR/u90rQmLA+6FQ7zdzzARjUJ9uhN9BuppfllrR3nenZTL/CLcNonN2SsQnTE4szL663iBRQ+LP64L7mjbL7hI3mHRXwmK7FjthixhN+8eWBjO7mbr87a3d+QhEn10DO82K/HTJJaii8SPger7APt2ohsI4Eyf82rn3xWwYvieP/eJ5Jso277wqiFYWe5M3utc0DvbQnOOKiio=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR12MB5259.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(7416014)(23010399003)(376014)(18002099003)(22082099003)(20052099010)(38070700021)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?cFJEVkpFaVdKRHY4RGpIU2lDdlJtdTY4RnFURkZsd2gxVm5SWnNGV09MMzYx?=
- =?utf-8?B?NHhvREYzbmVtVU5NZkdqVks2NG4yN3VNZmFPMWxIempGanNtNGY2ZzJVclpQ?=
- =?utf-8?B?ekRuMEs0M09KUzBpQllEeWJaLzA3dkttMFZjT0pNaGRHRm03Qi9Qblp3R2pI?=
- =?utf-8?B?K1ROMTRrOW02bVlybU04RitnMWp3cGpRVjYrOStXc0FkSkJCdU9FMWNUYm5v?=
- =?utf-8?B?NWNlN3dxbTd4V2NadjVHeGp1RzVPRE9zSU5JR3RmUy9aTGlPZXVpN0hURWpM?=
- =?utf-8?B?cGJIeXNqVGJQeWY5Z01ocUNMbnE3OGJhL25CODMrYTd5WTlBeE9BWW56TzlI?=
- =?utf-8?B?RDRYSFNmTTJNZ3BnZ29RSmxNcXdERVZLWnRPSVQ2SVFMUlhZeGl6Rlg4aDEy?=
- =?utf-8?B?a0JlNmtzTm1GL1gzdUtZRUZDekVYR1lUY29vcU95YXBzMGFvcVlLVVc1REVY?=
- =?utf-8?B?ek1zQ1hidU1zLytmY0V4cnFjNG5tcmswSEhWMU5xUlRWVFRrdXRiQk12T0xZ?=
- =?utf-8?B?am0rVDF5Tm5ZVURYUFU5NUpFRktqZU1YZWgrOUZ1a1FhUlBXcVh0TEwzcjM4?=
- =?utf-8?B?N1lMUCtqL1lCcm9aRUw0YVFqbENhWUJ5dFZ0ZC9nK2I3bXcwazh1S1hkNno3?=
- =?utf-8?B?M2RmUVpveDBzVVFYTGMvTDhCdTBYc3VxTlh4MWdjWkttcmtLKzZoeW8rcWtR?=
- =?utf-8?B?ZmFadVp5cWJ5RjdHOHRCaXF0bXpURUJ0SWVleUVyeUVPcWFWSC9FbCtOUmFL?=
- =?utf-8?B?UjNCNGFmQ2d3OUJsQS81MkUrbE5wNnFuS1hnZnpMRmp0YUtpeG5qQ1BsUFNE?=
- =?utf-8?B?L3FPVm9xSzdPKzF3RnhHVGNSN0hJdXduS2FRSlJlVXY0SHlobjFvNXBjTHcv?=
- =?utf-8?B?bWtPL1VkRndIS09WUTdVV1ZLZ1RuRFE3NXhPRFBNZTc0UGFWS25QWXpiZENH?=
- =?utf-8?B?blUwTnFlWWk3Slc2N3ZRYzVvTUg4QVFlUDI0OWpHYi80MGpmQSttSWhMS1Zs?=
- =?utf-8?B?SGhxaFhhWTdIbjU0MnZRK2RxQkFnM00rUVExUC92MkZBT0lwYW9lWDdIMGFS?=
- =?utf-8?B?NXI5RHJiVm9Sd0hUNzM1R0thWGV3MUJMd01BTnpydTZPT3FoVnA4WnJpbVlD?=
- =?utf-8?B?dWo5SjJMTk84V3ZCeVNGNkNUVUZmcmhPTTFrb2gyeEdzdktQS2piaDI4bjdy?=
- =?utf-8?B?MDJlYVh3bFlJR1pGa3RlRlZWRW5DUFE1bXhmOUtwZi81eVM2MG5DT2F5RVBz?=
- =?utf-8?B?V3hnN29EQ3pXZFV2dFp3RW0vbmVlZ01xLzZKcUJ0UWJvcktubXVUVlRZb3Z4?=
- =?utf-8?B?eU9NTVVDWVA0TEt3R2J5dzBhTklUYzQ1c041UHpKdVQ3dWtVUDQ0dm9aZFhW?=
- =?utf-8?B?VlRrQ3h1aEt5cEE3dk84c3M2ZFliRmlBS0pLbmNBRm1YaEdnaEN0UVFvMm5h?=
- =?utf-8?B?MWdzbVVVeE8vdERYZm5mdm5SN1dTZVl5aTZKd0xyV2JsR3RzbjJJZVJwMmJu?=
- =?utf-8?B?dDV1RkxuZ1JtN2JUaTk2R3p6SWxxRGo3NWZEK0ErbG5aOVI4MDIyKzBnTzZO?=
- =?utf-8?B?UFdaR3pFdUw2WWZpNEFzR21Sbmh0RmRhdW5EdG5nWUMzdi85K3RteWNCMWd1?=
- =?utf-8?B?cHAzNDNlaUw4dnZ4Y1ZSbzhGcmJqTmV2bVF2U0lwVmwvb0ZQU0p6MHVYdVVS?=
- =?utf-8?B?TC80Y0pmY0tYYlU0STlSbGxqMlRoZk93dzV1SmdodGsvcm5KcmNQVCtyd2o5?=
- =?utf-8?B?WHZYckNvY0I5eHp1OHVHbWNkNEZuUXJwSGlNM3BtYjdyRWJEUGtxK0MyMEpO?=
- =?utf-8?B?cWUrcjloM1lQd3RrbUJ3aWRQTEE5MWQxY2l4cGRaNHIwc3IyWUFpd2NjS2dX?=
- =?utf-8?B?VlNJMjV0MUx0T210ckh1dXdrQ2crN29ndHd6WUMrMzkvVUxBRlpIaGk1MHlX?=
- =?utf-8?B?bDRmTGpqeHFDU0YwR2lRcUZqZFpwL2IzNzJYVGZaL3M3UHpaTWJlK1paU1c3?=
- =?utf-8?B?eUxQdlk1UHp5eklXRVZxNEIvQlVzemVHelpsL05lQ2tMaXk5N2tDMnNLaGox?=
- =?utf-8?B?cHFEVzNiWGwwdWpWeW1xLzlscUhIMHRnUFRIajI2SUt6OEJKM3dlT2RwQXRM?=
- =?utf-8?B?NnhCY1VHaFg4MzlhbitpczFLemplcnlLeDNpUWJMNWNvZ0tQOGQxU1RsY2hL?=
- =?utf-8?B?K2VpSzJaNXNRaFp3aSs3OWVnTFhMR3IxQVVmMGV4RURpV2w4S1l1cEFibHl5?=
- =?utf-8?B?YTBCeCtrS0loUEkwc281OTdtcWZTM1JUTUhmdS9lblo3MGwrUzRiaGhpSlpX?=
- =?utf-8?B?M1NiSXo2QStLNCs0UjBwcWNNTEdIQmYxdmJFNjNJNmgvOElXMGlhZz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <9CF804688B0C9B4589B2B6BA7DDF5CF9@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xFBDE07x
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 0614CC026D8;
+	Sun,  6 Dec 2026 14:49:34 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2A4EA604C0;
+	Sun,  6 Dec 2026 14:49:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2066311EA178D;
+	Sun, 06 Dec 2026 15:49:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796568559; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=Ntaj8DJ5YXSQ8Z8lg5xN75mT/hTaGphesqUlp6LgWjM=;
+	b=xFBDE07xGr6yQrTbGmVymU+H5f4IL8dvUYXSRRaFQJx7kgQsFbKxZKkT8/8pQGvZGdbF71
+	8nxc/wGwA546i3EAONhaYU+8VSr3VxHkajD/FpvzTKB2pDtYiqplQcvKixyej6o1U8bAoT
+	SmYemik0Eeu8Sstu+0x46reReYLx1uoaSfStS9MJnCNOph9lXoZ9dwNyHCPKcXNA3RZ/V6
+	wdH3eOFo/evJRK+/MBbxlTuWn0t404z375yeWKKuZtYNEzjnrZk5LC0UMpRJIKw4l+8olG
+	4cYZO5qlljHmU+RTEb+/8E1PrmLZfl2sCMqQrUWh5TDM+bK4EF/AASmFjM++bw==
+Message-ID: <4759d07e-aa4b-406f-b080-09bce6af8cf3@bootlin.com>
+Date: Sun, 6 Dec 2026 15:49:08 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -180,88 +62,469 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BN9PR12MB5259.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 39be70ca-f08a-4cf4-ec21-08df53a7f2e9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 06 Dec 2026 14:48:10.9771
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: l24N0rZMh263AfwLLCI6Q0OnW7IjZ8w/ZYlvPMXWtdcDXMkyF1ORc5fkNg7eCPMW0BEN98vvSgQnFi4U1pMO7g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB999085
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 09/12] net: phylink: Support PHYs reached through
+ a phy_mux
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
+ edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
+ gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
+ conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+ christophe.leroy@csgroup.eu, herve.codina@bootlin.com, f.fainelli@gmail.com,
+ vladimir.oltean@nxp.com, kory.maincent@bootlin.com, o.rempel@pengutronix.de,
+ nicveronese@gmail.com, horms@kernel.org, marcin.s.wojtas@gmail.com,
+ daniel@makrotopia.org, dimitri.fedrau@liebherr.com,
+ frank.wunderlich@linux.dev, p.ameruoso@live.it, f@lex.la
+References: <20261204110622.1106492-10-maxime.chevallier@bootlin.com>
+ <179647311481.3146.4575966133992501685@kernel.org>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <179647311481.3146.4575966133992501685@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-T24gRnJpLCAyMDI2LTEyLTA0IGF0IDExOjQ1ICswODAwLCBKaWFuZ3RpYW4gRmVuZyB3cm90ZToN
-Cj4gW1NvbWUgcGVvcGxlIHdobyByZWNlaXZlZCB0aGlzIG1lc3NhZ2UgZG9uJ3Qgb2Z0ZW4gZ2V0
-IGVtYWlsIGZyb20gamlhbmd0aWFuZmVuZ0BsaW51eC5hbGliYWJhLmNvbS4gTGVhcm4gd2h5IHRo
-aXMgaXMgaW1wb3J0YW50IGF0IGh0dHBzOi8vYWthLm1zL0xlYXJuQWJvdXRTZW5kZXJJZGVudGlm
-aWNhdGlvbiBdDQo+IA0KPiBIaSBTaGl2YW5rLA0KPiANCj4gPiBBZGQgY29weV9tY19jYW5fYmF0
-Y2goKSwgd2hpY2ggdGVsbHMgd2hldGhlciBhIHBhZ2UgcmFuZ2UgY2FuIGJlIGNvcGllZA0KPiA+
-IHdpdGggYSBzaW5nbGUgY29weV9tY190b19rZXJuZWwoKSBjYWxsLCBhbmQgX19jb3B5X21jX3Bh
-Z2VzKCksIHdoaWNoDQo+ID4gZG9lcyB0aGF0IGNvcHkuDQo+IA0KPiBUaGVyZSBpcyBhIHBlbmRp
-bmcgaW50ZXJhY3Rpb24gd2l0aCB0aGUgYXJtNjQgY29weV9tYyB3b3JrLiBJIGFtDQo+IHByZXBh
-cmluZyBhIHJlc3BpbiBvZiBSdWlkb25nJ3MgdjE1IHNlcmllczoNCj4gDQo+ICAgaHR0cHM6Ly9s
-b3JlLmtlcm5lbC5vcmcvYWxsLzIwMjYwNjE4MDkyMTI0LjM5MDEyMzAtMS10aWFucnVpZG9uZ0Bs
-aW51eC5hbGliYWJhLmNvbS8NCj4gDQo+IFRoZSByZXNwaW4gc2VsZWN0cyBBUkNIX0hBU19DT1BZ
-X01DIHdoZW4gQUNQSV9BUEVJX1NFQSBpcyBlbmFibGVkIGFuZA0KPiBwcm92aWRlcyBhcmNoaXRl
-Y3R1cmUtc3BlY2lmaWMgY29weV9tY19oaWdocGFnZSgpIGFuZA0KPiBjb3B5X21jX3VzZXJfaGln
-aHBhZ2UoKSBoZWxwZXJzLiBDb25zZXF1ZW50bHksIEFSQ0hfSEFTX0NPUFlfTUMgd291bGQNCj4g
-YWxzbyBlbmFibGUgdGhpcyByYXctcmFuZ2UgZmFzdCBwYXRoIG9uIHByZWVtcHRpYmxlIGFybTY0
-IGtlcm5lbHMuDQo+IA0KPiBZb3VyIHJhbmdlIHdyYXBwZXJzIGhhbmRsZSBLTVNBTiBtZXRhZGF0
-YSwgYnV0IHRoZSBhcm02NCBoZWxwZXJzIGhhdmUNCj4gYWRkaXRpb25hbCBzZW1hbnRpY3MuIFdo
-ZW4gZW5hYmxlZCwgdGhleSByZXNldCB0aGUgZGVzdGluYXRpb24gS0FTQU4NCj4gaGFyZHdhcmUg
-dGFnIGFuZCBjb3B5IE1URSB0YWdzIGFuZCB0aGVpciBwYWdlL2ZvbGlvIHN0YXRlLiBUaGUgdXNl
-cg0KPiB2YXJpYW50IGFsc28gbWFpbnRhaW5zIHRoZSBkY2FjaGUtY2xlYW4gc3RhdGUgbmVlZGVk
-IGZvciBsYXRlcg0KPiBpY2FjaGUvZGNhY2hlIHN5bmNocm9uaXphdGlvbi4gVGhleSBxdWV1ZSB0
-aGUgYWN0dWFsIHNvdXJjZSBwYWdlIHdoZW4NCj4gZWl0aGVyIHRoZSBkYXRhIG9yIE1URS10YWcg
-Y29weSBmYWlsczsgdGhlIGxhdHRlciBmYWlsdXJlIGhhcyBubw0KPiBjb3B5X21jX3RvX2tlcm5l
-bCgpIHJlc2lkdWFsIGZyb20gd2hpY2ggdG8gZGVyaXZlIGEgUEZOLiBUaGUgcmF3IGZhc3QNCj4g
-cGF0aCB3b3VsZCBieXBhc3MgdGhlc2Ugb3BlcmF0aW9ucy4NCj4gDQo+IENvdWxkIHdlIHNlcGFy
-YXRlIHJhdy1yYW5nZSBiYXRjaGluZyBmcm9tIEFSQ0hfSEFTX0NPUFlfTUMgd2l0aCBhbg0KPiBl
-eHBsaWNpdCBvcHQtaW4sIGZvciBleGFtcGxlIEFSQ0hfSEFTX0NPUFlfTUNfQkFUQ0g/IFRoZSBL
-Y29uZmlnIGhlbHANCj4gc2hvdWxkIHN0YXRlIHRoYXQgc2VsZWN0aW5nIGl0IHJlcXVpcmVzIHRo
-ZSBhcmNoaXRlY3R1cmUncyBwZXItcGFnZQ0KPiBoZWxwZXJzIHRvIGhhdmUgbm8gYWRkaXRpb25h
-bCBzZW1hbnRpY3MgYmV5b25kIHRoZSByYXcgY29weSwgS01TQU4NCj4gbWV0YWRhdGEgYW5kIHJl
-c2lkdWFsLWJhc2VkIHNvdXJjZS1wYWdlIHF1ZXVlaW5nLiBUaGF0IGRlc2NyaXB0aW9uIGlzDQo+
-IG9ubHkgYWJvdXQgcmF3LXJhbmdlIGVxdWl2YWxlbmNlOyB0aGUgb3JkaW5hcnkgY29weV9tY190
-b19rZXJuZWwoKQ0KPiBjb250cmFjdCByZW1haW5zIHVuY2hhbmdlZC4NCj4gDQo+IGNvcHlfbWNf
-Y2FuX2JhdGNoKCkgd291bGQgdGhlbiBjaGVjayBBUkNIX0hBU19DT1BZX01DX0JBVENIIGluc3Rl
-YWQgb2YNCj4gQVJDSF9IQVNfQ09QWV9NQy4geDg2LTY0IGFuZCBwcGM2NCBjYW4gc2VsZWN0IHRo
-ZSBuZXcgc3ltYm9sIGFsb25nc2lkZQ0KPiBBUkNIX0hBU19DT1BZX01DLCBwcmVzZXJ2aW5nIHRo
-ZSBmYXN0IHBhdGggY292ZXJlZCBieSB0aGlzIHNlcmllcy4NCj4gT3RoZXIgYXJjaGl0ZWN0dXJl
-cyByZXRhaW4geW91ciByYW5nZSBoZWxwZXJzIGFuZCBjYWxsZXIgY29udmVyc2lvbnMsDQo+IGJ1
-dCB0YWtlIHRoZWlyIGV4aXN0aW5nIHBlci1wYWdlIGZhbGxiYWNrLiBObyBhcm02NCBleGNsdXNp
-b24gaXMgbmVlZGVkDQo+IGZvciByYXcgYmF0Y2hpbmcuIFRoZSByYW5nZS1vcmRlciBjaGFuZ2Ug
-YW5kIGl0cyBmYWlsdXJlLW9yZGVyIGVmZmVjdHMNCj4gcmVtYWluIGEgc2VwYXJhdGUgcmV2aWV3
-IGl0ZW07IHRoaXMgb3B0LWluIG9ubHkgcHJldmVudHMgYnlwYXNzaW5nIHRoZQ0KPiBhcmNoaXRl
-Y3R1cmUgaGVscGVycy4NCj4gDQo+IFRoaXMgc2VlbXMgcHJlZmVyYWJsZSB0byBtYWtpbmcgYXJt
-NjQgZGlzYWJsZSBQUkVFTVBUSU9OIG9yIGRyb3BwaW5nDQo+IHRoZSBnZW5lcmljIHJhbmdlIHdv
-cmssIGFuZCBsZWF2ZXMgcm9vbSBmb3IgYSBmdXR1cmUgYXJtNjQgcmFuZ2UgaGVscGVyDQo+IHRo
-YXQgaGFuZGxlcyBpdHMgdGFnL2NhY2hlL2ZhaWx1cmUgc2VtYW50aWNzIGV4cGxpY2l0bHkuIHg4
-Ni02NCBhbmQNCj4gcHBjNjQgd291bGQgcmV0YWluIHJlc3BvbnNpYmlsaXR5IGZvciB2YWxpZGF0
-aW5nIHRoZWlyIHJlc3BlY3RpdmUgcmF3DQo+IGZhc3QgcGF0aHM7IGFybTY0IHdvdWxkIHZhbGlk
-YXRlIHRoZSBwZXItcGFnZSBmYWxsYmFjay4NCj4gDQo+IFdvdWxkIHRoYXQgc3BsaXQgd29yayBm
-b3IgdjU/IEkgdGhpbmsgdGhlIHNlbGVjdG9yIGFuZCB0aGUgeDg2L3BwYw0KPiBzZWxlY3Rpb25z
-IGJlbG9uZyBpbiB0aGlzIHNlcmllcywgc28gdGhhdCBhZGRpbmcgYSBuZXcgQVJDSF9IQVNfQ09Q
-WV9NQw0KPiBhcmNoaXRlY3R1cmUgY2Fubm90IHNpbGVudGx5IG9wdCBpbnRvIHJhdyBiYXRjaGlu
-Zy4gSWYgeW91IHByZWZlciBhDQo+IGRpZmZlcmVudCBvd25lcnNoaXAgb3Igb3JkZXJpbmcgZm9y
-IHRoZSBwcmVyZXF1aXNpdGUsIHBsZWFzZSBsZXQgbWUNCj4ga25vdyBzbyB3ZSBkbyBub3QgcG9z
-dCBjb21wZXRpbmcgdmVyc2lvbnMuDQo+IA0KDQpIaSBKaWFuZ3RpYW4sDQoNClRoYW5rcyBmb3Ig
-Y2F0Y2hpbmcgYW5kIGFsZXJ0aW5nIG1lIG9uIHRoaXMuDQoNCkluc3RlYWQgb2YgaW52ZW50aW5n
-IG5ldyBLY29uZmlnIHN5bWJvbCBBUkNIX0hBU19DT1BZX01DX0JBVENILCBob3cgYWJvdXQgSQ0K
-cmV1c2UgX19IQVZFX0FSQ0hfQ09QWV9NQ3tfVVNFUn1fSElHSFBBR0UgY2hlY2tzIHRoYXQgeW91
-J3JlIGFkZGluZ1sxXT8NCg0Kc3RhdGljIGlubGluZSBib29sIGNvcHlfbWNfY2FuX2JhdGNoKHZv
-aWQpDQp7DQojaWYgZGVmaW5lZChfX0hBVkVfQVJDSF9DT1BZX01DX0hJR0hQQUdFKSB8fCBkZWZp
-bmVkKF9fSEFWRV9BUkNIX0NPUFlfTUNfVVNFUl9ISUdIUEFHRSkNCglyZXR1cm4gZmFsc2U7DQoj
-ZWxzZQ0KCXJldHVybiBJU19FTkFCTEVEKENPTkZJR19BUkNIX0hBU19DT1BZX01DKSAmJg0KCSAg
-ICAgICBJU19FTkFCTEVEKENPTkZJR19QUkVFTVBUSU9OKSAmJiAhSVNfRU5BQkxFRChDT05GSUdf
-SElHSE1FTSk7DQojZW5kaWYNCn0NCg0KVGhhdCB3YXkgYmF0Y2hpbmcgaXMgb25seSB1c2VkIHdo
-ZXJlIGl0IGlzIHRoZSBnZW5lcmljIGhlbHBlciByZXBlYXRlZA0Kb3ZlciB0aGUgcmFuZ2UsIGFu
-ZCBhcmNoLXNwZWNpZmljIENPUFlfTUMgY2FzZXMsIGZhbGxzIGJhY2sgdG8gdGhlIHBlci1wYWdl
-IGxvb3ANCndpdGhvdXQgaGF2aW5nIHRvIGtub3cgYWJvdXQgYmF0Y2hpbmcuIEl0IGFsc28gbmVl
-ZHMgbm8geDg2IG9yIHBvd2VycGMgY2hhbmdlcy4NCg0KSWYgeW91IHByZWZlciBhbiBleHBsaWNp
-dCBBUkNIX0hBU19DT1BZX01DX0JBVENIIGluc3RlYWQsIEknbSBmaW5lIHdpdGggdGhhdA0KdG9v
-LiBMZXQgbWUga25vdyB5b3VyIHRob3VnaHRzLg0KDQpbMV0gaHR0cHM6Ly9sb3JlLmtlcm5lbC5v
-cmcvbGludXgtbW0vMjAyNjEyMDUwMTI0MzUuMTQwNjI1NS03LWppYW5ndGlhbmZlbmdAbGludXgu
-YWxpYmFiYS5jb20NCg0KLS0NClRoYW5rcywNClNoaXZhbmsNCg0K
+
+
+On 12/5/26 13:18, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 8 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 1 · Medium: 5 · Low: 2
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [High] net: phylink: phylink_mux_select() configures suspended PHY
+> - [Medium] With a mux, phylink has no PHY every time the interface is
+>   down, not only before the first selection as the commit message says.
+> - [Medium] The patch changes what
+>   phylink_fwnode_phy_connect()/phylink_of_phy_connect() guarantee on…
+> - [Medium] On MACs that set mac_requires_rxc (stmmac sets it
+>   unconditionally), the PHYs behind a mux are left in BMCR power-down…
+> - [Medium] With a mux, phylink_suspend() with PHY-handled WoL breaks the
+>   wake path.
+> - [Medium] net: phylink: missing rtnl_lock() in phylink_destroy() mux
+>   detach
+> - [Low] The kernel-doc for phylink_of_phy_connect() still says "Actions
+>   specified in phylink_connect_phy() will be performed": attach the PHY,…
+> - [Low] phylink_mux_select() writes `pl->link_config.interface =
+>   port->interface;` with only rtnl held, after phylink_bringup_phy() has…
+> 
+> --
+> 
+> net: phylink: Support PHYs reached through a phy_mux
+> 
+> This makes phylink act as the parent of a phy_mux. When the MAC node has
+> a mii-mux-handle property, phylink_fwnode_phy_connect() attaches to the
+> mux instead of connecting a PHY. phylink starts and stops the mux along
+> with the interface, and the select/deselect parent ops bring up or stop
+> the selected port's PHY and reconfigure the MAC.
+> 
+>> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+>> index 03e255f5ceb17..702614adcb945 100644
+>> --- a/drivers/net/phy/phylink.c
+>> +++ b/drivers/net/phy/phylink.c
+> 
+> [ ... ]
+> 
+>> @@ -2494,6 +2510,34 @@ int phylink_of_phy_connect(struct phylink *pl, struct device_node *dn,
+>>  }
+>>  EXPORT_SYMBOL_GPL(phylink_of_phy_connect);
+>>  
+>> +static const struct phy_mux_parent_ops phylink_mux_ops;
+>> +
+>> +static int phylink_attach_mux(struct phylink *pl,
+>> +			      const struct fwnode_handle *fwnode, u32 flags)
+>> +{
+>> +	struct fwnode_handle *mux_fwnode;
+>> +	int ret;
+>> +
+>> +	if (pl->mux || !IS_ENABLED(CONFIG_PHY_MUX))
+>> +		return 0;
+>> +
+>> +	if (pl->config->type != PHYLINK_NETDEV)
+>> +		return 0;
+>> +
+>> +	mux_fwnode = fwnode_find_reference(fwnode, "mii-mux-handle", 0);
+>> +	if (IS_ERR(mux_fwnode))
+>> +		return 0;
+>> +
+>> +	if (pl->config->mac_requires_rxc)
+>> +		flags |= PHY_F_RXC_ALWAYS_ON;
+>> +
+>> +	ret = fwnode_phy_mux_attach(mux_fwnode, pl->netdev, flags,
+>> +				    &phylink_mux_ops, pl);
+> 
+> [Severity: Medium]
+> On MACs that set mac_requires_rxc, can the PHYs behind the mux still be
+> powered down when the MAC runs its DMA reset?
+> 
+> phy_mux_attach() resumes each PHY through phy_attach_direct(), but then
+> deselects every port:
+> 
+> drivers/net/phy/phy_mux.c:phy_mux_attach() {
+>     ...
+> 	xa_for_each(&mux->ports, id, port)
+> 		phy_mux_port_deselect(port);
+>     ...
+> }
+> 
+> For PHY ports this ends up in phy_mux_phy_power_down() -> phy_suspend().
+> phylink_fwnode_phy_connect() then returns with pl->phydev == NULL.
+> 
+> phylink_prepare_resume() is the helper that guarantees RXC for these
+> MACs, and it only looks at pl->phydev:
+> 
+> 	if (pl->config->mac_requires_rxc && phydev && phydev->suspended)
+> 		phy_resume(phydev);
+> 
+> stmmac sets mac_requires_rxc unconditionally. __stmmac_open() calls
+> phylink_prepare_resume() and then stmmac_hw_setup(), both before
+> phylink_start(), so no PHY gets resumed. On resume, phylink_suspend() ->
+> phylink_stop() -> phy_mux_stop() has already cleared pl->phydev, so the
+> same thing seems to happen there.
+> 
+> If the PHY stops RXC in power-down, wouldn't the DMA reset fail, so that
+> open or resume fails with "Hw setup failed"?
+> 
+> stmmac takes this path when its node has both phy-handle and
+> mii-mux-handle. No in-tree DT pairs stmmac with a mux today.
+> 
+>> +	fwnode_handle_put(mux_fwnode);
+>> +
+>> +	return ret == -EPROBE_DEFER ? -ENODEV : ret;
+>> +}
+>> +
+>>  /**
+>>   * phylink_fwnode_phy_connect() - connect the PHY specified in the fwnode.
+>>   * @pl: a pointer to a &struct phylink returned from phylink_create()
+>> @@ -2501,7 +2545,7 @@ EXPORT_SYMBOL_GPL(phylink_of_phy_connect);
+>>   * @flags: PHY-specific flags to communicate to the PHY device driver
+>>   *
+>>   * Connect the phy specified @fwnode to the phylink instance specified
+>> - * by @pl.
+>> + * by @pl, or attach to the PHY multiplexer it refers to.
+> 
+> [Severity: Low]
+> This isn't a bug, but phylink_of_phy_connect() forwards to this function,
+> and its kernel-doc still says:
+> 
+>  * Connect the phy specified in the device node @dn to the phylink instance
+>  * specified by @pl. Actions specified in phylink_connect_phy() will be
+>  * performed.
+> 
+> With mii-mux-handle, none of those actions (attaching the PHY,
+> restricting its advertisement, starting it, enabling interrupts, updating
+> the supported/advertising masks) happen until phylink_mux_select() runs
+> after phylink_start().
+> 
+> Should that comment be updated as well? It is still unchanged at the end
+> of the series.
+> 
+>>   *
+>>   * Returns 0 on success or a negative errno.
+>>   */
+>> @@ -2516,6 +2560,13 @@ int phylink_fwnode_phy_connect(struct phylink *pl,
+>>  	if (!phylink_expects_phy(pl))
+>>  		return 0;
+>>  
+>> +	ret = phylink_attach_mux(pl, fwnode, flags);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	if (pl->mux)
+>> +		return 0;
+> 
+> [Severity: Medium]
+> This changes what a successful phylink_fwnode_phy_connect() or
+> phylink_of_phy_connect() guarantees. Are the existing callers ready for
+> pl->phydev to be NULL here?
+> 
+> mvneta_mdio_probe() queries WoL right after connecting:
+> 
+> drivers/net/ethernet/marvell/mvneta.c:mvneta_mdio_probe() {
+>     ...
+> 	int err = phylink_of_phy_connect(pp->phylink, pp->dn, 0);
+>     ...
+> 	phylink_ethtool_get_wol(pp->phylink, &wol);
+> 	device_set_wakeup_capable(&pp->dev->dev, !!wol.supported);
+>     ...
+> }
+> 
+> The Turris Omnia WAN port is an mvneta, and the DTS change in this series
+> gives it mii-mux-handle. There, wol.supported would be 0 and the netdev
+> would be marked not wakeup-capable, even though the 88E1514 behind the
+> mux supports WoL.
+> 
+> stmmac_init_phy() also calls phylink_ethtool_get_eee()/set_eee() right
+> after connecting, to program the PHY's tx_lpi_timer. With a mux that
+> would silently do nothing.
+> 
+> Also, stmmac_init_phy() only calls phylink_fwnode_phy_connect() when
+> fwnode_get_phy_node() finds a phy-handle:
+> 
+> 	if (!phy_fwnode || IS_ERR(phy_fwnode)) {
+> 		int addr = priv->plat->phy_addr;
+> 
+> So a MAC node that only has mii-mux-handle, like the mii-mux-auto.yaml
+> example, never reaches phylink_attach_mux(). It fails with "no phy found"
+> when phy_addr < 0.
+> 
+> Should these callers be adapted along with this change?
+> 
+>> +
+>>  	phy_fwnode = fwnode_get_phy_node(fwnode);
+>>  	if (IS_ERR(phy_fwnode)) {
+>>  		/* PHY mode requires a PHY to be specified. */
+> 
+> [ ... ]
+> 
+>> @@ -2727,6 +2787,8 @@ void phylink_stop(struct phylink *pl)
+>>  {
+>>  	ASSERT_RTNL();
+>>  
+>> +	if (pl->mux)
+>> +		phy_mux_stop(pl->mux);
+> 
+> [Severity: Medium]
+> The commit message says phylink has no PHY "between the time it attaches
+> to the mux and the first selection". Doesn't every phylink_stop() also
+> drop the PHY?
+> 
+> phylink_stop()
+>   phy_mux_stop()
+>     phy_mux_select(mux, NULL)
+>       __phy_mux_deselect_port()
+>         phylink_mux_deselect()
+>           phylink_clear_phydev()
+> 
+> After that, phy_mux_port_set_parent_phy(..., false) sets netdev->phydev
+> to NULL.
+> 
+> While the interface is down, phylink_ethtool_ksettings_set() with
+> cfg_link_an_mode == MLO_AN_PHY and no PHY falls through to the branch
+> commented "All that is left are in-band links". It stores speed, duplex
+> and advertising in pl->link_config and returns 0.
+> 
+> On the next open, phylink_mux_select() -> phylink_bringup_phy()
+> overwrites pl->link_config.advertising with phy->advertising. The PHY
+> itself was never reprogrammed.
+> 
+> So would an ethtool -s, or a systemd .link file applied while the device
+> is down, be accepted and then silently lost?
+> 
+> In the same state, phylink_ethtool_set_wol() and phylink_ethtool_set_eee()
+> return -EOPNOTSUPP, and phylink_ethtool_get_wol() reports no support.
+> ksettings_get reports the leftover pl->supported/advertising of whichever
+> PHY was selected last.
+> 
+>>  	if (pl->sfp_bus)
+>>  		sfp_upstream_stop(pl->sfp_bus);
+>>  	if (pl->phydev)
+> 
+> [ ... ]
+> 
+>> +static int phylink_mux_select(struct phy_mux *mux, struct phy_mux_port *port,
+>> +			      void *priv)
+>> +{
+>> +	struct phylink *pl = priv;
+>> +	struct phy_device *phy;
+>> +	int ret;
+>> +
+>> +	if (port->type != PHY_MUX_PORT_PHY)
+>> +		return -EOPNOTSUPP;
+>> +
+>> +	if (pl->phydev)
+>> +		return -EBUSY;
+>> +
+>> +	phy = port->phydev;
+>> +
+>> +	ret = phylink_bringup_phy(pl, phy, port->interface);
+>> +	if (ret) {
+>> +		phy->phylink = NULL;
+>> +		return ret;
+>> +	}
+>> +
+>> +	pl->link_config.interface = port->interface;
+> 
+> [Severity: High]
+> Is the PHY still suspended when phylink_mux_select() runs?
+> 
+> phy_mux_attach() deselects every port right after phy_attach_direct().
+> For PHY ports that ends in phy_mux_phy_power_down() -> phy_suspend(),
+> and every later deselection suspends the port again. Nothing in
+> phy_mux.c resumes the PHY before it calls pops->select().
+> 
+> phylink_mux_select() then calls phylink_bringup_phy() and
+> phylink_mac_initial_config() on that suspended PHY. Only the final
+> phy_start() goes through __phy_resume(). Before that point:
+> 
+>  - phylink_bringup_phy() does MDIO accesses through phy_support_eee(),
+>    phy_eee_tx_clock_stop_capable() and phy_eee_rx_clock_stop()
+> 
+>  - phy_request_interrupt() -> phy_enable_interrupts() calls
+>    config_intr()
+> 
+>  - phylink_major_config() calls phy_config_inband()
+> 
+> Without a mux this ordering doesn't occur, because phy_attach_direct()
+> resumes the PHY before phylink_bringup_phy() is called.
+> 
+> Several in-tree drivers don't tolerate register accesses in that
+> state:
+> 
+>  - bcm54xx_resume() notes that writes to registers other than BMCR
+>    are ignored until PDOWN is cleared, and resume can soft-reset and
+>    re-run config_init
+> 
+>  - kszphy_resume() says leaving power-down generates an internal
+>    global reset
+> 
+>  - rtl821x_suspend() gates priv->clk while suspended
+> 
+> On those PHYs, the interrupt enable written by config_intr(), or the
+> inband and EEE clock-stop settings, could be ignored or wiped by the
+> resume in phy_start(). phylib would then believe interrupts are
+> enabled and stop polling while the hardware still has them masked.
+> The link would never come up. If config_intr() fails outright, the
+> PHY is silently downgraded to PHY_POLL.
+> 
+> Should the PHY be resumed before phylink_bringup_phy(), either here
+> (and suspended again if select fails) or by phy_mux before it calls
+> pops->select()?
+
+Ah I missed that yeah, OK this needs addressing.
+
+pw-bot: cr
+
+> 
+> [Severity: Low]
+> Can this store race with phylink_resolve()?
+> 
+> phylink_mux_select() runs from the mux state work after phylink_start()
+> has cleared PHYLINK_DISABLE_STOPPED. phylink_bringup_phy() has already
+> published pl->phydev at this point. This line writes
+> pl->link_config.interface with only rtnl held.
+> 
+> phylink_resolve() can be queued at the same time by phylink_pcs_change(),
+> phylink_mac_change() or phylink_phy_change(). It reads and writes the
+> same field under state_mutex:
+> 
+> drivers/net/phy/phylink.c:phylink_resolve() {
+>     ...
+> 	if ((mac_config && link_state.interface != pl->link_config.interface) ||
+> 	    pl->force_major_config) {
+> 		...
+> 		pl->link_config.interface = link_state.interface;
+>     ...
+> }
+> 
+> Could resolve compare against a stale interface and run an extra major
+> config while select is changing it?
+> 
+> Later in the series, this same unlocked block also gets
+> clear_bit(PHYLINK_DISABLE_LINK) and a pl->req_link_an_mode store.
+> 
+>> +	phylink_mac_initial_config(pl, false);
+>> +	phy_start(phy);
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static void phylink_mux_deselect(struct phy_mux *mux,
+>> +				 struct phy_mux_port *port, void *priv)
+>> +{
+>> +	struct phylink *pl = priv;
+>> +	struct phy_device *phy;
+>> +
+>> +	if (pl->phydev != port->phydev)
+>> +		return;
+>> +
+>> +	phy = port->phydev;
+>> +
+>> +	if (phy_is_started(phy) || phy->state == PHY_ERROR)
+>> +		phy_stop(phy);
+>> +
+>> +	phylink_clear_phydev(pl);
+>> +
+>> +	if (phy_interrupt_is_valid(phy))
+>> +		phy_free_interrupt(phy);
+> 
+> [Severity: Medium]
+> phylink_destroy() is called without rtnl held. Both of its neighbours
+> here, sfp_bus_del_upstream() and phylink_destroy_sfp_cage_port(),
+> take rtnl_lock() themselves. phylink_detach_mux() takes no lock at
+> all, but the paths it can race with rely on rtnl:
+> 
+>  - phy_mux_unregister() takes rtnl_lock() before it checks
+>    mux->netdev and calls pops->detach(). That ends in
+>    phylink_mux_detach(), which clears pl->mux.
+> 
+>  - phy_mux_state_machine() runs phy_mux_select() under rtnl.
+>    phy_mux_stop() only does cancel_work(), not cancel_work_sync(), so
+>    rtnl is the only thing keeping the work from running alongside
+>    detach.
+> 
+> If pl->mux is still set when phylink_destroy() runs, could
+> phylink_destroy() and phy_mux_unregister() both detach the same mux,
+> so that phy_detach() and device_link_del() run twice? Could a state
+> work item that is already running still dereference pl after the
+> kfree(pl) at the end of phylink_destroy()?
+> 
+> If the mux was started, the chain phy_mux_detach() -> phy_mux_stop()
+> -> phylink_mux_deselect() -> phylink_clear_phydev() also hits
+> ASSERT_RTNL().
+> 
+> Most drivers call phylink_disconnect_phy() under rtnl before
+> phylink_destroy(). So this needs a teardown or error path where the
+> mux is still attached at destroy time.
+> 
+> Should phylink_destroy() take rtnl_lock() around phylink_detach_mux(),
+> and should phylink_detach_mux() get an ASSERT_RTNL()?
+> 
+> [Severity: Medium]
+> With a mux, does PHY-based Wake-on-LAN still work across suspend?
+> 
+> When the PHY handles WoL, phylink_suspend() calls phylink_stop(). That
+> now goes through phy_mux_stop() -> phylink_mux_deselect(), which reaches
+> this phy_free_interrupt().
+> 
+> phy_free_interrupt() calls config_intr(PHY_INTERRUPT_DISABLED) and then
+> frees the IRQ. Some PHYs signal WoL through their interrupt enable
+> register: at803x writes 0 to AT803X_INTR_ENABLE, and Marvell clears the
+> IMASK register that holds WOL_EIE. On those PHYs this disables the wake
+> source.
+> 
+> phy_suspend() in the port deselect returns -EBUSY because WoL is enabled.
+> The PHY therefore stays powered but can no longer raise a wake.
+> 
+> Without a mux, phylink_stop() only calls phy_stop(), which leaves the
+> interrupt configuration and the IRQ in place.
+> 
+> phylink_suspend() then does:
+> 
+> 	} else {
+> 		phylink_stop(pl);
+> 	}
+> 
+> 	if (phylink_phy_pm_speed_ctrl(pl))
+> 		phylink_speed_down(pl, false);
+> 
+> phylink_phy_pm_speed_ctrl() needs pl->phydev, and deselect has already
+> cleared it. When wol_phy_speed_ctrl is set, wouldn't phylink_speed_down()
+> be skipped, leaving the PHY at full link speed during WoL suspend?
+> 
+>> +
+>> +	phy->phylink = NULL;
+>> +}
+> 
+> [ ... ]
+> 
+
