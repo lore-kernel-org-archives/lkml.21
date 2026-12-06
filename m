@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.253
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586064;
-	b=ANTKxG7jybOBvNBU9pm0peuTjGnLMNX83e2KhravH7tKIDCvDP2dXKQ1sAy8XLgtFH4n
-	 BWlASCNLA21yACLy8rOyE183cXmMMZaHhWlthwc0YUFjFDZVrF7iyX2b9QE498yp93G83
-	 /rvGNg/IXbR6KYKgZP+RrTL3Qpy3Ls37Cay4lOcy13CSnlB52sg0IXLvuuCY6gr5JlWlO
-	 EKEWyCO8y56p0O9i4AwXMwJIRvOavTcI59BY2X0LMPraQfnEHmjMktNmgk7VBGb63hoYX
-	 LzXVrJ+QV3ZMAADzdzYN8jn7HSZIfPmgG22XHTCh/hgm5hhMtFVc+vGkblEQH80RWZg==
+	t=1796586168;
+	b=4nJiaAI3tzr3CJ/xR77SPtblD2j5YUtmvGjX+vWHq4Mbmbp4OWuAbH/mYLLwbDkz225n
+	 oUo9l5P4p6veLYAC3X1OP4kJr+jnhbZFUdKgY1Y0N2IujN3Z/u6OwfPH8zJaUfzxO9218
+	 6f9raedI8rw2ewgTSS4TkcG6zBpNebIpkV9zvGOXA3v8tnNzhBYP7q0WHcTom9EanJ1dv
+	 kylswfOa3VWOJoeyGgnRDlOS/NTQJ4nyADoevDq2VL2SrAJuKbeTPYzwyOE3ft4ldTxkh
+	 +0Ji04wW+o4e5+xRUtB2zWXoakv/24nOX4F7vs+AG1tAfqYgirMglhrUfGsaGfjNJ5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586064;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VYxhqYugsmgDE68XViUA70I6CdmrkcT7PO84Y8oXmWc=;
-	b=z1xXNG1hAY6sGej9Zxtw7iPgRY4SyRzqe8lSNkRZ/yNeLz3k/P/hr65HmiVrAah8iTzt
-	 V7GedRfI7kRVUCqcfvTAqSlWxVngoapYch5JabNbBDZESYAghqFhohQmlA6Ayf+/4P5lx
-	 CEKCYOFyB9mo7MdtCyiXb003+G0KhVI30nujkktDYLHkEfar+nnsREtXi21kvTspSnEzQ
-	 UWi+9NcTgA057QwDRp8n93YnIHmU2X9cojd1PLncsJ3qROuisrGZwnGwMfTy17Gu+hDku
-	 Fsv1CwCKRJEcB+eBROdOaOBDqgJEYxSM4GHM7d+7hvUxy5fkwSMUS1A3H7zj8clCkoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796586168;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=84NaO/Bpg8Up8LqgMZODODq8XmMgHXNeMycPpKHKmSI=;
+	b=Zknjkszgooe66dP38esTZ4N/1nr0Gr7c/eeMc/Vxominqhd9eJ+6FntDio6e1VLXqPyp
+	 mS1XkS8Mc0X06mdm9NRxHSDcVT2CX9oDVUf2TzTFDslMSdsVD4sypHySs3Digr5jdzWx9
+	 FpNzNshfSbAL15lYardggNDvfc59kO44ZMIqPGll95djkHYuPxH2k+o74aHxI9D4NB3fk
+	 99Rf0sjBdsIGkbpQ+Xlyfj3b066nkNaQmuI8CflvX0wjaARCE960lePNfgLyFEeK9EFzy
+	 Er4v+u3CpQgmovEcMQlZ2L8fPho1H2P2mM902cRnbuKvPM4j1vjWBrqlZdlam3sDwqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TEOOm8KY;
-	arc=none smtp.remote-ip=91.218.175.253
-Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmf3ydpb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB737606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB737606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 55926606A31F;
+	Sun,  6 Dec 2026 19:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TEOOm8KY
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4c32oRo9iZQZQIeF/z0DimaCf49CBSQmWPQu0c0PUEs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796586060; v=1; x=1797190860;
- b=TEOOm8KYgEcWobHkcYq42wnHRc5s4CfKQMuBUznu0xp4CK5L2pSiwMBspiTB6SLp0h3zlwfQ
- TK+aZ9aLGavRWxgGTCzln72WT33IIsFiLulRFvD0xuMIJi+W4iBnc9BWn2AYa3eRDRrD9ofo/XS
- VrOKZ+xaXDcJ7UyV2eels5q8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 89913b8bf3d4066c;
-	Sun, 06 Dec 2026 19:41:00 +0000
-X-Mizu-Trace-ID: 89913b8bf3d4066c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <02d2d545-7acd-447d-bd2d-3182d43bc77b@linux.dev>
-Date: Sun, 6 Dec 2026 20:40:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmf3ydpb
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9AEFF1F0092B;
+	Sun,  6 Dec 2026 19:42:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796586168;
+	bh=84NaO/Bpg8Up8LqgMZODODq8XmMgHXNeMycPpKHKmSI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mmf3ydpbd3OMpUMDnvBOMVfh6xrwfKYELjx9Q5/9m/OhRN0oyp3h+Qn4XXM2kH117
+	 CgIzf/w/cL7XlXuyk0E/5wDh2pIVZE5xoN0kiJcITB5sxhexeBV0tsWU4y3o1EinqB
+	 lLtJPz+Vee4CVkGWlslpY9BDf/uUaxUtkSkqxrJmyFKf7YDcMhS2oQ+lHOdJJQeQt2
+	 AzQYnna2th7lcl79VZpQkNs98tkIkD/KbQfj7FZFxEN1nFFSCQ6TtTmdA4hkfdGRHg
+	 cSsOG9cLfxvbA3CoCr6vuh2CDggqIczwgpf696udJIFkgtlIteKe6QZNg86yatK8WJ
+	 Z9kL4rys7hguA==
+Date: Sun, 6 Dec 2026 20:23:20 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, linux-m68k@lists.linux-m68k.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Greg Ungerer <gerg@uclinux.org>, Sam Ravnborg <sam@ravnborg.org>
+Subject: Re: [PATCH] kbuild: m68k: Use target specific temporary files
+Message-ID: <axW2KJXo72cUJMh6@levanger>
+Mail-Followup-To: Geert Uytterhoeven <geert@linux-m68k.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	linux-m68k@lists.linux-m68k.org, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Greg Ungerer <gerg@uclinux.org>, Sam Ravnborg <sam@ravnborg.org>
+References: <20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com>
+ <4e1e924c-f81c-44cc-9a2f-fe45ba311c60@app.fastmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,109 +66,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] RISC-V: KVM: Flush TLBs before dropping mmu_lock when
- yielding
-To: Anup Patel <anup.patel@oss.qualcomm.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
- Atish Patra <atish.patra@linux.dev>, Andrew Jones <andrew.jones@linux.dev>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Anup Patel <anup@brainfault.org>,
- kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
- Kyle Zeng <kylebot@openai.com>, stable@vger.kernel.org,
- Sean Christopherson <seanjc@google.com>
-References: <20261206132617.1644596-1-anup.patel@oss.qualcomm.com>
-Content-Language: en-US
-From: Clement Leger <clement.leger@linux.dev>
-In-Reply-To: <20261206132617.1644596-1-anup.patel@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="XSrGQ1/wOrmLlZdS"
+Content-Disposition: inline
+In-Reply-To: <4e1e924c-f81c-44cc-9a2f-fe45ba311c60@app.fastmail.com>
 
 
+--XSrGQ1/wOrmLlZdS
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On 12/6/26 14:26, Anup Patel wrote:
-> From: Kyle Zeng <kylebot@openai.com>
-> 
-> When unmapping a GPA range, flush TLBs for the processed GPA range *before*
-> dropping mmu_lock. The ENTIRE point of holding mmu_lock is to ensure other
-> MMU operations will either see the present stage-2 PTEs, or can rely on any
-> references to the old PTEs being fully zapped.
-> 
-> E.g. if a MMU notifier invalidation event runs while the zapping task
-> has dropped mmu_lock and yielded, then the MMU notifier task observe
-> the missing PTE and return without issuing its own TLB flush, resulting
-> in a use-after-free (if the to-be-invalidated page was freed or moved).
-> 
-> Fixes: 60aa6734f542 ("RISC-V: KVM: Batch stage-2 TLB flushes")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kyle Zeng <kylebot@openai.com>
-> [sean: rewrite changelog and drop the comment]
-> Signed-off-by: Sean Christopherson <seanjc@google.com>
-> [anup: updated kvm_riscv_mmu_iounmap()]
-> Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
-> ---
->   arch/riscv/kvm/gstage.c | 9 ++++++++-
->   arch/riscv/kvm/mmu.c    | 5 ++---
->   2 files changed, 10 insertions(+), 4 deletions(-)
-> 
-> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
-> index 241f4c19ca18..8e011fe74977 100644
-> --- a/arch/riscv/kvm/gstage.c
-> +++ b/arch/riscv/kvm/gstage.c
-> @@ -480,8 +480,15 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
->   		 * If the range is too large, release the kvm->mmu_lock
->   		 * to prevent starvation and lockup detector warnings.
->   		 */
-> -		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end)
-> +		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end &&
-> +		    (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
-> +			if (flush) {
-> +				kvm_flush_remote_tlbs_range(gstage->kvm, start >> PAGE_SHIFT,
-> +							    (addr - start) >> PAGE_SHIFT);
-> +				flush = false;
-> +			}
->   			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
-> +		}
->   	}
->   
->   	return flush;
-> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-> index e92d564f9c77..aa42876ce487 100644
-> --- a/arch/riscv/kvm/mmu.c
-> +++ b/arch/riscv/kvm/mmu.c
-> @@ -94,11 +94,10 @@ void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
->   
->   	write_lock(&kvm->mmu_lock);
->   	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-> -	write_unlock(&kvm->mmu_lock);
-> -
->   	if (flush)
->   		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
->   					    size >> PAGE_SHIFT);
-> +	write_unlock(&kvm->mmu_lock);
->   }
->   
->   static bool need_topup_split_caches_or_resched(struct kvm *kvm, int count)
-> @@ -211,10 +210,10 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
->   
->   	write_lock(&kvm->mmu_lock);
->   	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-> -	write_unlock(&kvm->mmu_lock);
->   	if (flush)
->   		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
->   					    size >> PAGE_SHIFT);
-> +	write_unlock(&kvm->mmu_lock);
->   }
->   
->   static void mmu_split_memory_region(struct kvm *kvm, int slot)
+On Sun, Dec 06, 2026 at 07:38:26PM +0100, Geert Uytterhoeven wrote:
+> On Fri, Dec 4, 2026, at 16:59, Nicolas Schier wrote:
+> > Use target specific temporary files in possibly concurrently run
+> > targets vmlinux.gz and vmlinux.bz2 to prevent mangling and build
+> > breakage.
+> >
+> > A later beautification may provide a central cmd_strip macro in
+> > scripts/Makefile.lib and use that combined with cmd_gzip or cmd_bzip2
+> > here.
+> >
+> > Fixes: 281eff5322fd ("m68k: merge mmu and non-mmu arch Makefiles")
+> > Reported-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
+> > Closes: https://lore.kernel.org/r/axLT1tUkIwtwx4W7@monoceros
+> > Signed-off-by: Nicolas Schier <n.schier@fritz.com>
+>=20
+> Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
+> i.e. will queue in the m68k tree for v7.5, with the Fixes-tag corrected.
 
-Hi Anup,
+Thanks!
 
-LGTM,
+--=20
+Nicolas
 
-Reviewed-by: Clément Léger <clement.leger@linux.dev>
+--XSrGQ1/wOrmLlZdS
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Thanks,
+-----BEGIN PGP SIGNATURE-----
 
-Clément
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsVtigACgkQB1IKcBYm
+Emkd5xAA7hBQcIi6CKgLSiapnKGTjrmRRvR36EdYD5hYA5XyOKO7Mv8aXCLQva01
+nAchNMOJf7TDc9gg9udZXttRtx6iUj0n1F6Gu6ZWvvOUHmJON+LAgorsZq4X6nfB
+9fFZCeBTIDfIBDum6hPfhpqeQqhw3U/WxLWUaRDBnmPlM972MMYk9QcgaMbfJbhN
+PGj1aptlIb1MZFDRVxKdwl/331YbfcdYQUXG5ibqb0Tcm7Qwgxw1AA5aXTGpuB3x
+/Bz8sIy/n60vunl/RzHMvsTNeHb7PQAGixNnQja84OXNyV03x8Sv0BpGuoNSMv0f
+5rY1FNXpviFO7W9ZlYJi3HK302ZJiRP7jp3i/aov5FtkH7Bbbb/lXwHWFK2xBjlI
+iFmiFrHlSy0au9NwtTyYCiUyjb++w2aBVVIeMPTPnImSVZXoML9soQpwDwHw6QZL
+/MwEV9ISmMi9U4EpNGGrnBYZCWu7iJgJZSSsR+sSaAAdkhx5pjYO0T/aNozqdwOe
+mqqaN0QhaD3j9dyA8gwF5EYq3dF2U9URvEuSDf/trZYLr8ZusLL899gqyd+0ZVfR
+ogKW7Us4WQ+UgVzzYSYVDFN82RjBnPjEKQvt+For2EgzMknDZfpNlHWJbiwJMfoB
+78QUprabeDh4RGDThFAUsRvz2N6V/M0Xc6hQXERK7WiB/TVr99o=
+=lSGH
+-----END PGP SIGNATURE-----
 
+--XSrGQ1/wOrmLlZdS--
