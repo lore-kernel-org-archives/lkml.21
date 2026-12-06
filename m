@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796568017;
-	b=RMLKK8uxUAZL0XjH0Q1xNUeL9bCH/TM6wrFVhjIjP+Jr5QXmXAtiDsmSTiB9odtA9fDQ
-	 5ui7ZkFKef41RX/muql6z+WnCVlJvTaYaI6Xy1kAtwsmQQbqijDmwKvoxZ4aQqIzclmYn
-	 pvA5aLSgkWFPiUTqvrQ0SpvuVAOFvunGNJZYuuqey7nr3Z6kUByypugsiBBIvYEViTXez
-	 WhJZ1lvWOiL25ghRcOa+yR/b2e1yGD/bwbMpouz06v8cmmVL1gLdmzMBegngs4+Gpzr0P
-	 p1R2/zgWTviRzLVk28WzR2nsbKHXgtJRn0o4fgtvWt1owP9EgO12nSWFRRbWRE0S+Hg==
+	t=1796568055;
+	b=C9IlSgJYHarsjF96LxCxrRQYNP7rXgcJwlofGmfFiZr7fEROrdG36SDTJ/eD22g4WkDk
+	 EriqyS2FIOGSFDBTHWTIBkQXN1S9gSXObq2LJ1BqFgX5lgN41vE1RKXTcuCBUEpt2H35W
+	 QirG4isytb1brM9sGevWTB9XNdDQd4wzjPFyybBWM/U6xpQV94holloIpKcZUoG2s/Gdz
+	 6+EBInwPNriP5g6o0A0CHo0l6EDDyiCCn4mZ2scRrm9UJ0gThxA0ENrqO5PaW7BbMkrqD
+	 4yNeY8+MuIO7XnvRyT39oogCACCDpwll+7uG1ZPOe3t+Bp62HdJh4aDfTeWlpsG/GTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568017;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=7+MoBgrlmdRO2e8v4aHkGsWu67Bc0ZVybep14OcXuCY=;
-	b=eMpZ38XO7Uu/r6MsxkUtbhZsjFMuLz+/Uuvj+X1QVTHHpHpZEAUCWCZ4IOfqRZ33XhGv
-	 q51+LXlVFXYivgfEWJol2oblDrVklvOBg/VwW2EKQ5d3tpXKtnUaI+8ws3q3QvyTVAG/w
-	 tzWYS4aMus7qIZZWU0j3xn1D0xrKorfeDbNQpMSGLUGXUnwODk0QxicUDfkS81tysRffQ
-	 725A8Ch7H3KwHQJ/s7fzOc2f1DZLxQE5xa/X4oT1Ub0YGgmLZUTJC/qUELyi/xqRKmlUd
-	 iby/vQ5FKhtqzpKYe6hVx8mTrb69cRs1UoRzrHrrF+jfY/2eAaBhp6+umttPY9IVjFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568055;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mcaX+Pkcp3bE1w5HiIV8VhyO+JvOmdZgyee92xrYR8c=;
+	b=C1Jb4kcn9knU6gc/+rdU8W7frZfaQ1oRlZk3Cy72htflD6ANqEeEfrbiBev8H2uua+BC
+	 dg0ZQlmujYqY1nJa9Qm/isOOZKpFtV7awbQBWxqSxpE750ZPvcbs0zFmLAben+xSyPKF1
+	 ccNA+tYrvRa+tAV9ytCTuxp+tu29iRbrBkgWU0QcbersArv7hbP1MzkVLMuWkyXYz/B6J
+	 EEz4Z+tbpopjXbEcfzWCObQjcfX2MG7WWpTEobI3rcKxF1eATwLyl37iYMq3qe6xrks3P
+	 CADLVKgqDsoEHtHUIKsGDgFHcNtb/wZIdBwSsGyYWohtNgQpCCvNc2s9yH/iRmY0xGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="EM/RsZUG";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8d8cKe9;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8AF606A324
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C8AF606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E44606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:40:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E44606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EM/RsZUG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796568016;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7+MoBgrlmdRO2e8v4aHkGsWu67Bc0ZVybep14OcXuCY=;
-	b=EM/RsZUG00ja7dmNHtMOLQUj9AQKRdwGG5GmJpuP8QYQK+vjaKKtZKn4wT4VlzlF5nn7db
-	hw2IzrV4ssIw3xiqzgMdU4sUkotoZWIX3/8NZFj0UZPikkRugun8HF30jt18Ls8luI9BtW
-	KEYc+M2zC2PzpSU+5AjxuQIn8RAiVJA=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-587-aN5oaIEmMUOkBp8csXiYtw-1; Sun,
- 6 Dec 2026 14:40:11 +0000
-X-MC-Unique: aN5oaIEmMUOkBp8csXiYtw-1
-X-Mimecast-MFC-AGG-ID: aN5oaIEmMUOkBp8csXiYtw_1796568007
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E701F1955D8C;
-	Sun,  6 Dec 2026 14:40:05 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 735E11955F1E;
-	Sun,  6 Dec 2026 14:39:57 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sun,  6 Dec 2026 15:40:05 +0100 (CET)
-Date: Sun, 6 Dec 2026 15:39:56 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Chris Mason <mason@kernel.org>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
-	andrii@kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
-	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
-	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
-	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
-	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
-	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
-	emil@etsalapatis.com, ihor.solodrai@linux.dev,
-	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
-Message-ID: <axVzvMlqygT2xz5V@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <20261204233428.14861-9-mason@kernel.org>
- <axQsx5oQQZVvd39o@redhat.com>
- <axVANhbORkGcrITl@redhat.com>
- <1796557165.1.218.0@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8d8cKe9
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387486ad5abso4123550eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 06:40:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796568053; x=1797172853; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mcaX+Pkcp3bE1w5HiIV8VhyO+JvOmdZgyee92xrYR8c=;
+        b=g8d8cKe92h+NzG3tPK08UN/bSKEBaWrAfuZMkDveDsvbp9pZDMoW/PRuAgciyfCCns
+         Jb3owQY0aNgX6ilRo2c/p18NCr3A254dwfdv3eFZRdHb1Ca4DUDsToyjRM0010j5mIvE
+         ZCG+Vz9JNN/GeVHdiZZz2uJFTNzQlhYyQlfw/LfS9v10Tf+/Eyl+U3GVXoWxBBGF+j1e
+         f5fuwT28fwg4gKD1sfgFr7qrtLVuyNYG5gBYGUqzBVFJ6rgbR3r9JKNOPaf/wP1Cwd9C
+         8PN7vO6BF1+qGDgzIK2IIhW2GYz0QeqMDLpQpLm17up2MzbRze1Q4DPBy/g+Vuk3IpGD
+         jdPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796568053; x=1797172853;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mcaX+Pkcp3bE1w5HiIV8VhyO+JvOmdZgyee92xrYR8c=;
+        b=PYITwtAUyD+65x2BU+y2TkfuP3ccd4itlggROHYQSnFSOr76XpKlIw2lDiIXTFiowa
+         XL8J2FD4dGCRj+23T5jOJ1F+z0iibUyod9uRTqdJ6EZdRRWGvJehaDDcU6GQA6FpbJhd
+         BJhDnZ7zrWSxu0++VbxoQXM/RbPiTnQQ1S8ZtLzALIptkTyKw8dpfrJtSVgbGEmA7bXk
+         vkU27ckmam1zEMrZZRO09l9vqdOWLPRFYcyBK4+ZlnuI0OWC79NhpfOH99MpiruH4c61
+         ISBzTDtRbb9uPfVR5NwNbQ979HtLrlPiA4st2WRiFBT8AI7BawANKtbG5jvtMKeJxrVF
+         uLrg==
+X-Forwarded-Encrypted: i=1; AL+hErGLzfX2nT6WkLDw98Jd96qAk1xD8159HrfW1NMxV8PC7CpqfCM8zdZ+IYLP9kMyjVtb0mbVz0IOrIsO4/A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUN5iqg7YA63XoeGjqrZsS8E0s6gxyBHjD4oWF8zTRHaxVkIOp
+	OPDntdLOpvNjJr4byAfn8SNpormwKQ8WSrHijnmmWnvZOO7vLK+w6NpL
+X-Gm-Gg: AZFdTZec+AGnu5T6GWQz1qAcbaEd6ze8uGw2QAyIeM3N7cXOlglNsqMc8UJ1/24Dv4x
+	2Xn4wpBwQspa/w4rn2K1NGG5dN+yk+POGtc9VZv3LgW5EWNUyRhQOaOYhltBuRrGxmHbKUeDRrJ
+	eZpqxBru4DEXYG6ssuuYfpVXJ72w6UpBgExnZXagpI9/KbbhsZeg6hj4wKyPXfghGEckqS76kcH
+	G4bPcbKufWDMhWd5GC3/KuKaPuc5rT/0KNAKZdoMaSbD+JfS8+hTZDBuYQIwTBZrzL7CEMoc4MV
+	6MC8Zpr35IOPRtWaghfeTmEr//GfbCxSNGfo56m/irBOYcJqs9noJ69gP4CLsJ8z/SJRjT2bYVZ
+	CbXLBy4Az5V41rFC/sS+aFEBXTREB4cZxFXaOMCm2lnP8/uqIwoB061SDsG01/2DHzYqigknM2l
+	361t/hng44jt4jGZkkfVL2Og6f1HDmajC8wFbHeoadF2nPI+leyZmeq1X7V/hCGmvlUMPjPlXai
+	Bs5ggySJVu7JkLCwhIVBt83uy4PTw7NOeRxt8gvanMRmKwHUOotWjLvTA9FEYgf4jJigpWDY09w
+	EDmhHW6bEpB2ImDF0kRSN6DuV3vY5czpzZ23kQ==
+X-Received: by 2002:a05:7301:10c7:b0:387:4c27:ccf4 with SMTP id 5a478bee46e88-38751fe211cmr10658589eec.4.1796568053361;
+        Sun, 06 Dec 2026 06:40:53 -0800 (PST)
+Received: from user.. ([2405:201:c052:b08b:98e7:3869:1e42:af48])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm34992750eec.14.2026.12.06.06.40.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 06:40:52 -0800 (PST)
+From: pavankumaryalagada@gmail.com
+To: anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+e0abb1d45ac291ebebeb@syzkaller.appspotmail.com,
+	kohei@enjuk.jp,
+	aleksandr.loktionov@intel.com,
+	Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>
+Subject: [PATCH iwl-next v5] e100: prevent shift-out-of-bounds in EEPROM access
+Date: Sun,  6 Dec 2026 20:10:38 +0530
+Message-ID: <20261206144039.7882-1-pavankumaryalagada@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,35 +105,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1796557165.1.218.0@kernel.org>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Content-Transfer-Encoding: 8bit
 
-On 12/06, Chris Mason wrote:
->
-> On Sun, Dec 6, 2026, at 6:00 AM, Oleg Nesterov wrote:
-> > OK, this won't work if somebody increments signal->sigcnt, but probably
-> > __put_task_struct() can check tsk == tsk->signal->group_leader before
-> > put_signal_struct(). Still not sure...
->
-> The last put_signal_struct() frees the leader, so others can hold a sigcnt
-> too.  The end of free_task() becomes:
->
-> 	if (tsk != sig->group_leader)
-> 		free_task_struct(tsk);
-> 	put_signal_struct(sig);
+From: Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>
 
-Not sure...
+When reading the EEPROM address length, e100_eeprom_read() can return
+an invalid length. This value is then used as a shift count when
+calculating eeprom_wc, resulting in a shift-out-of-bounds UBSAN warning.
 
-> The catch is that BPF programs can still reach the leader in the meantime, so
-> its ->cgroups, ->exec_state and ->bpf_storage can't be left stale any more.
+Validate addr_len after reading it from the EEPROM in both
+e100_eeprom_load() and e100_eeprom_save(), accepting only the supported
+6-bit and 8-bit address lengths and returning -EIO otherwise. Also,
+check that addr_len remains unchanged during EEPROM loading.
 
-Yes, this was my main concern...
+Reported-by: syzbot+e0abb1d45ac291ebebeb@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=e0abb1d45ac291ebebeb
+Signed-off-by: Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>
+---
+v5:
+- Validate addr_len against supported 6-bit and 8-bit EEPROM sizes.
+- Check that addr_len remains unchanged during EEPROM loading.
+- Address issues raised in Sashiko review.
 
-Chris, I can't work today (can't even think) but I'll try to make/send another
-just-for-discussion RFC. IMO, we also need to simplify the transition from
-task->group_leader to signal->group_leader.
+v4:
+ - Squash the v1-v3 changes into a single standalone patch.
+ - Prevent addr_len underflow during EEPROM probing.
+ - Validate addr_len in e100_eeprom_load() and e100_eeprom_save().
+ - Use BIT() and cast the result to u16 for eeprom_wc.
+ - Target iwl-next as requested by Tony Nguyen.
 
-Oleg.
+v3: https://lore.kernel.org/all/20260816113754.22900-1-pavankumaryalagada@gmail.com/T/
+
+v2: https://lore.kernel.org/all/20260810083355.21631-1-pavankumaryalagada@gmail.com/T/
+
+v1: https://lore.kernel.org/all/20260807145626.52692-1-pavankumaryalagada@gmail.com/T/
+---
+ drivers/net/ethernet/intel/e100.c | 44 +++++++++++++++++++++++++++----
+ 1 file changed, 39 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/e100.c b/drivers/net/ethernet/intel/e100.c
+index 29960762e64a..1f7578fa402f 100644
+--- a/drivers/net/ethernet/intel/e100.c
++++ b/drivers/net/ethernet/intel/e100.c
+@@ -744,7 +744,14 @@ static __le16 e100_eeprom_read(struct nic *nic, u16 *addr_len, u16 addr)
+ 		 * complete address.  Use this to adjust addr_len. */
+ 		ctrl = ioread8(&nic->csr->eeprom_ctrl_lo);
+ 		if (!(ctrl & eedo) && i > 16) {
+-			*addr_len -= (i - 16);
++			u16 len = i - 16;
++
++			if (len > *addr_len) {
++				*addr_len = 0;
++				break;
++			}
++
++			*addr_len -= len;
+ 			i = 17;
+ 		}
+ 
+@@ -761,14 +768,33 @@ static __le16 e100_eeprom_read(struct nic *nic, u16 *addr_len, u16 addr)
+ /* Load entire EEPROM image into driver cache and validate checksum */
+ static int e100_eeprom_load(struct nic *nic)
+ {
+-	u16 addr, addr_len = 8, checksum = 0;
++	u16 addr, addr_len = 8, eeprom_addr_len, checksum = 0;
+ 
+ 	/* Try reading with an 8-bit addr len to discover actual addr len */
+ 	e100_eeprom_read(nic, &addr_len, 0);
+-	nic->eeprom_wc = 1 << addr_len;
++
++	if (addr_len != 6 && addr_len != 8) {
++		netif_err(nic, probe, nic->netdev,
++			  "Invalid EEPROM address length %u\n", addr_len);
++		return -EIO;
++	}
++
++	eeprom_addr_len = addr_len;
++	nic->eeprom_wc = (u16)BIT(addr_len);
+ 
+ 	for (addr = 0; addr < nic->eeprom_wc; addr++) {
+-		nic->eeprom[addr] = e100_eeprom_read(nic, &addr_len, addr);
++		__le16 data;
++
++		data = e100_eeprom_read(nic, &addr_len, addr);
++
++		if (addr_len != eeprom_addr_len) {
++			netif_err(nic, probe, nic->netdev,
++				  "Invalid EEPROM address length %u (expected %u)\n",
++				  addr_len, eeprom_addr_len);
++			return -EIO;
++		}
++
++		nic->eeprom[addr] = data;
+ 		if (addr < nic->eeprom_wc - 1)
+ 			checksum += le16_to_cpu(nic->eeprom[addr]);
+ 	}
+@@ -791,7 +817,15 @@ static int e100_eeprom_save(struct nic *nic, u16 start, u16 count)
+ 
+ 	/* Try reading with an 8-bit addr len to discover actual addr len */
+ 	e100_eeprom_read(nic, &addr_len, 0);
+-	nic->eeprom_wc = 1 << addr_len;
++
++	if (addr_len != 6 && addr_len != 8) {
++		netif_err(nic, hw, nic->netdev,
++			  "Invalid EEPROM address length %u\n",
++			  addr_len);
++		return -EIO;
++	}
++
++	nic->eeprom_wc = (u16)BIT(addr_len);
+ 
+ 	if (start + count >= nic->eeprom_wc)
+ 		return -EINVAL;
+-- 
+2.43.0
 
