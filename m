@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796559155;
-	b=1NsFet5yFb/ArCqlh6gZpLm5pkU81myr13rlRaOvjxmLB3XiKHJ+rYkZYsIgOmVcg049
-	 BsxDUzuteVDow8Y5Iwc0IUdlH+0wBj/HyEHJ4dB2SAiTphFAtLCr5WlcwGbKzn4zp2B2Z
-	 RTCPvxtAzHzDO96q5z1A5gHkczged0zuAWAKsdf2/oOPjuQ1/VbxvSRWFpV43Ou+DevIj
-	 miZ8E8noxLY8jZ6fG+DI7oOQ7jUvvHn0eGDEzyKnkDUL2qCk+xHVHHI64D9AjIZ2NujBJ
-	 ft2/0ZJDDQtA2mVVfAnl8A1gkvYgYZ6cT/RKyImW44T2J3XnaEIFnLGC30q4sLCGvSg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796559155;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796559224;
+	b=NTME9RS9PcN+YRkiXlCn3Of/6QzqsiMhVeMiNLO/zjH0jxgcIQsRMV/P0M2928NDoGhI
+	 sqDPVK3clXEM8aPFxiFzkWkJj3Azc2suAcXfAGwfrs1dT2OZgDg+lIrcR3wH5jUKQ0n7n
+	 ST5A07kzeNoTtHSoXiiExFdFhIVBcad18hubYxYPRa6VW3aAQOakUx6ZKxA/lFQzj2Dpd
+	 iLnMZx1+iTaJGM2tNM27oBRh0E1X8kepgdyQQEOZEphkXclPLUGOfAv/391zcqD5eRnW7
+	 X/KtotLG3hs6PqsFwiOwB3GGK5kPbPlY0iwaZnx1tQUjDGJXjMYaYQHGZsl1+8iZn4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796559224;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Qoh946x6mBHx3ZEORqbJZKHZ69Qnfqv3JE3An/LLH/g=;
-	b=wSvkAd488rVBYOEUu8avRZAin3g/4xCVjEVZHdQs1J8US6lKsb1KfMg+7rX1xyDKdyx6
-	 xxuYum96zvTxwNgnc7M3vcACiiNy6jC+wO3h3pxyVJSkiKikPP5pM0qCtZBu32giu4bpI
-	 59hzN4DZRle7SoTp7VNZjsbyL+ypWzhF1YlMmkXaYiyIjMXyRThDwqcq6niZTRgVyUaHZ
-	 ID+Av4wzAOZ0nunMQ/4UFPJFc4WWUUgt2tR94tb7yjz/b+F19UmVj88RX+Pk7QUHgDTc4
-	 AeVvsh1covfb63VKHcMTIq5iBFIIP7XrYlr2/cwnxcKb6TIIXFbIR1+4K1OzGrsVpUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=N/46iJqBsLYEFeImPrHDgyjYAnvKrNRTyRkOJKCAHHE=;
+	b=RnOGE2yS5N/ddUAzNMjjaQ2JQZ0mO8NBWxCSLeNd5SGOO0UE8IVXQ6KUtstSuvCgeC0Y
+	 JZ/vytFFcd/hMltecMovIh3l6dD2Eq8OHO4rq1iAtZC6MUKsPTdHpj6azbVsf4iYgB1qU
+	 ryjUaIgczqtyoYYmRu+F0FvHX0QMX+IFDzl2utXROLZzJLhHJQTR/IT36QyA0BrfB4znb
+	 ZazbFotivKTsKyaZQA5rKMqqelEiLgxWieJtnUUHXJx+K2meDDSUocLq5bLx9d2JWKunT
+	 +KzC55fBNTMLQkBJKLWEeRmNYMqA2J+LwYwn1MtDuRu4AeNjm86VUyF5RGs3JyUfONw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rTkaIdF2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sdpab5CS;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA8E606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 12:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA8E606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4E1606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 12:13:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4E1606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rTkaIdF2
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3adfcafaabbso17979081fa.3
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 04:12:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796559153; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xoe8VZHPtUenRiLbnVVZ+DXDAEb1kTfddCEpAqA7fme2mX3ZWA4QVKvgzF6/VF95jG
-         lDoEw1encnEUJuRCzmUs1fFbPtCfHga4u2uAi+mguf8ip4tOjhGbcvoDyOI/SpTmumDD
-         KCJWRjW9aURRwNzj4hyxzOx7ZKAealZdvqCh+mgXuyNvlLeNKG7VByCm8K2AtNll/Hu7
-         DIZBtaAKsaeuSw/yMQhRUSZt49U9HP3Y7ilpsvtKysjjOxf41RcHou8yd6q7p1fDu6SO
-         6y0N3Il/phSiJkBJM+XXXc2ntt/E8CMKefSn/9rnss42TEbtQZuC9YpJOaUQrsmNqK2b
-         yNcQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Qoh946x6mBHx3ZEORqbJZKHZ69Qnfqv3JE3An/LLH/g=;
-        fh=LKeE6fOG1LP4bREM2jkSV11vAKscx2nDt5YfP+doHi4=;
-        b=LFwj3HK9QoILu0eigQ/D6FRWgwo23JkxsdKBjR5p3BTi9ncOPh+PYW2fvSCxkUekSn
-         3sBNhYfGauNdYT6dLZQTRBypKfp+EFctWzwtQOng2OTUGliCNd8f+qsWEHJ2Ve8+3U4a
-         rGVhltCxDU9p0l0JkbyHm0KP09ELDW7g6oZcOrHcA1bgSV9TwVG4Qw/ozS0wiBm+jRHz
-         D4ioPywNhBJiTvhGH20J+OSBcIc/emq006bfcOR7RLCy0Y7XX6qOLaKtR0G4N+/puxfj
-         MW9KSFbzvtcSDVtPwRijuSh3QcKVsLUuLIgWyDDdE8h3CBIWATfjmvRRjylHnyNJKYdH
-         X7+Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sdpab5CS
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f046b0adc0so16185985ad.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 04:13:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796559153; x=1797163953; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qoh946x6mBHx3ZEORqbJZKHZ69Qnfqv3JE3An/LLH/g=;
-        b=rTkaIdF2Rahq2CQbyBmgRS/MRoc8SyBL2Pq/zfW70U1tnqv8av81F8rT8+NE0xKSgd
-         3v+AqjbJJurWbIxzRYAes7bXYqfbSz1g5G8jdph7gkdi8Lial2dq1UXcX+RF3Pk+8017
-         tnuYg5UFiFNv1lSQw8O1qnQOtUydSuI7goOmysGHj4m1DNLyPQt7vATSo7bcw3mJCPF8
-         FU0FrYA9dInsxdfiffjxROhaCGiNUlcx/iHtKn2q2Q5z1xw4FQdV4CbrixU/yYRuK7mW
-         eC58wA+3VSXN3ZzmeGDhRvKqAs4OqN/FqD4tF0hIXhi+60O0BWRtZP4cJSkxmGVjYfzX
-         Yicw==
+        d=gmail.com; s=20260707; t=1796559223; x=1797164023; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N/46iJqBsLYEFeImPrHDgyjYAnvKrNRTyRkOJKCAHHE=;
+        b=Sdpab5CS83uAFRn27v1OJJyV5i9ncwsFT8ybXF583zIxvOIYg7YI25SCJdfC3jSqGq
+         d8zgj8p05pDkJdRf6y45ZZMVPaoJzTlnZdIYdjxkADAnXyfNkcmO2dfJeyOF+3KDVREp
+         6R3W+FtDh63f9N1LlnDBNGg2Ntsj/dLmQMghPmXO7xm5kkbxqBXg1HBFbrx/eepF+fJM
+         dThkdUg3/O4FmGJuls+Oer23IgNdLoFajn8xlW8pidK3CAhjSy49apUHLeFLEC/Hpu46
+         cW1bbLqYfvgX7kduVXmjasfsN6w4TFofHrAnL2oQp0Ik6ebrWZPuW+RgUruHPRxBbptc
+         xTRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796559153; x=1797163953;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Qoh946x6mBHx3ZEORqbJZKHZ69Qnfqv3JE3An/LLH/g=;
-        b=nyPsPiliMyZa3kLDtaTXmt3lFplkfo4uSFjyxFT4KpeEXiAOdla1sHODJa2x0TmgE/
-         41sGqwLZ334VtD1XKLqiUxSafjhfrW5HrHWzTpRs0D30rmdb4P7XfX3xhKvRs9YWXn7B
-         pewF4FIjDTX6BqL8rh1r+n2JQ3itgRVcy/Ly+HUhAFVvkW5IzWqbPdtIQJQPolJddOLt
-         Yv3SBk1QNJwFagoMLWgB3zW7XpCf41ltQwwe/wuILEt6fqeRJU1maRZOSWhtLudM2/ri
-         X8MYzepylQXk38olk+oTwp5/yJuz3DjiRtRjWp1GZqKLcAnG/lVShsAJoT05+maBQAqc
-         G+2w==
-X-Forwarded-Encrypted: i=1; AL+hErHKCfS6pYVU/0n9DLsokDGF5aUr6ZXOJzZZssI0BF6blkB6twJVVFZSxKh8CBqq3qONj7GMiVTogOKY5vQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFa5cT2PylhGYS1pMSARQpMrVzmhQkmxsIqJfeJLWmkT0J3+sq7
-	jLxyBYjTygytBaP+EP5SwdwcsK4NKlE4BfrjO7TLbwkrujlx8jJ8ky8xCpnFCjX6aSj4DuI6eoY
-	F2cn270CpXvG3/sqqprYimG2fBLDiEHk=
-X-Gm-Gg: AZFdTZc9hWafbSDTNuMsdN47CMPwcLziUY+pqZSRSaWrjM8r7BFJUDrBXGhUQt545to
-	6TrG/GeA06XUvQkZNMMo8gI9yNePqUVaY0UhFytPE33Lc9F8W/v19929D/4b5NE60HApb1P2BXY
-	hcxDISkVmoRZX5Qp+Hj9hj3Nhj6e/BAM5ebMWwFJgK/ved6a8I8MGLDSdAdMzmgBjAPDw3m7Tx3
-	haxyEsvQZF2FWt9xL/GOzx9XU8Kt4L2SXOInW0QIt776vGmtw8zgh/elMADNirelm9r+RdviWRN
-	vmcUez/veJ7zqX7bMcDpHXqVnYMBlIbWOXQMkFJMtTFvTSePvxDaPtvmn3Tq9/dVrFqaTbks148
-	qQ2yFhOBSupYeXkDnjJcojRIdVJlzYiGFMstlFXEe8u3dBTiJ9bCAZESv
-X-Received: by 2002:a05:6512:110c:b0:5c1:4f6f:564c with SMTP id
- 2adb3069b0e04-5c3861ae785mr1676968e87.39.1796559152965; Sun, 06 Dec 2026
- 04:12:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796559223; x=1797164023;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N/46iJqBsLYEFeImPrHDgyjYAnvKrNRTyRkOJKCAHHE=;
+        b=wLusRhQgIMv0IFOFoHxl5Qi1CrnIDcTMfUxWSamAtya7fT356jwShY0ith3P+kK9WA
+         uAOROlaStHGZAmoqth2CcU/AMiF2JafjiNt99GAfBVzj1BrZ4JRPr6fANzvqD0IUPQO+
+         6qLMnaxX4pq3lwV9Z036iO3puZZQ5GB6TCQ0d0ehN3onPB1jc17RYzlD+FlB3Po70zLC
+         RLu9THchG45JVEAL9cjN/bUef0KeKmUmJFCMG33efMnUOikV06QgMmjigwMoJlLds4Ut
+         Db4pDcFnResHB3b0hGaKcamKw4Rwd3UbNs1cAnIuDzEO5IfD7W0gRqkXckaO4inzWH+E
+         bp5Q==
+X-Gm-Message-State: AB4q+uE2EzA29u8kzaySIZt1rUa2LZCNgzjbEpgAxDzI2WK8DgzjHC3F
+	6RhapDEQ5USd2uCJMqkGcwvxjcSopaidc/+8uB6R0xEgMeoIMLxuxdwU
+X-Gm-Gg: AZFdTZf0bWanJJI1Gk08Hf+6ZTA7GY5HMBKcXkf+u1YDaa4WEAFvTXJdDelgVxyNawP
+	GpZ/dHuEts1r9YnGLnulI9bNFvXn/xEVvTmfFVWn8Hv+GhxMFNfJ11/qjWz+q6NT2tCt2eSVeoq
+	t1Sm5dRzSRcwN3hGf1RddWkccpE6irguJoRRfl6KWsN20kccZVI3ojy7DwBjqqKH0kKq6cgey7L
+	5/est9m/LrHdLevGH99LZngTw+32XGfUEwRzoDs3jptGPYh3/ErRi83ofdWeRh9bZR5+34qpluz
+	oO9Dt31inOkJY3SgSlWyENM0VTwhBdYJIsF3A+tP9qCUHsr3IhQwjB5ngBJ1V4Bt4RY22M1UGYj
+	JS3bDnwT7JAnrsK6CIQEyseSvzKTiZ8TQJvgXhMWeJf3QgyW5Gx6MQnaZtipcNEcKG7YgI66xlf
+	LSRdav4JQPBRTcsVlGKmEsykUCv97O5X+THOyCRnxk9r0ZnYxebgYkgPcEawiGBHZVliiyUXynL
+	2vWQx/FhZE4l5EB/vjKlZrN4VN0ESKrb7p4MxHg2PDRhTT1hjiSo/Uks63q7+X1RGrlh9a2m/8r
+	YaDjnEmgMpL+u3vE6H0TXND5Xrez8IeFa8AXmBov9Xg=
+X-Received: by 2002:a17:90b:6c8:b0:3ac:a203:e092 with SMTP id 98e67ed59e1d1-3b5e054f7ffmr6331935a91.1.1796559223398;
+        Sun, 06 Dec 2026 04:13:43 -0800 (PST)
+Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm12173781a91.11.2026.12.06.04.13.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 04:13:42 -0800 (PST)
+From: Jiaming Zhang <r772577952@gmail.com>
+To: Andreas Gruenbacher <agruenba@redhat.com>,
+	gfs2@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org,
+	Jiaming Zhang <r772577952@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] gfs2: validate quota inode mode and jdata flag at mount time
+Date: Sun,  6 Dec 2026 20:13:33 +0800
+Message-ID: <20261206121333.492868-1-r772577952@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,38 +94,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129-regmap-kunit-val-bits-v3-0-499917221d04@gmail.com>
- <20261129-regmap-kunit-val-bits-v3-1-499917221d04@gmail.com> <axE-k8qzXfr0lCP8@ashevche-desk.local>
-In-Reply-To: <axE-k8qzXfr0lCP8@ashevche-desk.local>
-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-Date: Sun, 6 Dec 2026 12:12:21 +0000
-X-Gm-Features: Aa3M54rJsQ8skXgr4LHUUnchxyA_Bh6cSZVY2e2ZUE02-vwUixWFZ045rV2EMio
-Message-ID: <CAJsKa+5ub9gvgXt+K-kT7-MuvGLCAWhs4OC4dQqYHQMCkSdXLA@mail.gmail.com>
-Subject: Re: [PATCH v3 1/3] ASoC: codecs: nau8360: set val_bits to the widest
- register size
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Mark Brown <broonie@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-sound@vger.kernel.org, 
-	Neo Chang <YLCHANG2@nuvoton.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, 3 Dec 2026 at 10:04, Andy Shevchenko
-<andriy.shevchenko@intel.com> wrote:
-> I was asking last round (and sorry if I don't remember the answer) if we can
-> use val_bits == 0 in this case like other custom cases use?
+GFS2 assigns gfs2_jdata_aops (buffer_head-backed folio->private) to
+regular inodes with GFS2_DIF_JDATA set and gfs2_aops (iomap-backed
+folio->private, storing struct iomap_folio_state *) otherwise.  The
+quota writer gfs2_write_buf_to_page() assumes the hidden "quota" system
+inode always uses buffer heads:
 
-val_bits == 0 would work for the writes, but the users I found that
-leave it at 0 (ad4130, ad4170-4, phy-cadence-sierra) have no cache,
-while nau8360 uses a maple cache. With val_bits == 0, cache_word_size
-and val_bytes become 0: the debugfs registers file prints the values
-with a width of 2 * val_bytes, so they would disappear from the dump,
-and regcache_get_val()/regcache_set_val() BUG() on a word size of 0.
-nau8360 does not reach those today since it has no raw bus, but it
-seems fragile, so I would prefer to keep val_bits = 32, the size of the
-widest register.
+	bh = folio_buffers(folio);
+	if (!bh)
+		bh = create_empty_buffers(folio, bsize, 0);
 
-Best regards,
-Raffaele
+During mount, init_inodes() looks up sdp->sd_quota_inode without
+instantiating it or validating its on-disk mode and flags.  Since
+commit 2164f9b91869 ("gfs2: use iomap for buffered I/O in ordered and
+writeback mode"), clearing GFS2_DIF_JDATA on the quota dinode makes
+gfs2_set_aops() assign gfs2_aops instead of gfs2_jdata_aops.
+
+During quota sync, gfs2_unstuffer_folio() queues the quota inode on
+sd_log_ordered and gfs2_write_buf_to_page() attaches a buffer_head to
+folio->private.  When do_sync() flushes the log, gfs2_ordered_write()
+enters iomap_writepages() and iomap_clear_range_dirty(), casting that
+buffer_head to struct iomap_folio_state and locking &ifs->state_lock.
+
+Treating a buffer_head as a spinlock and dirty bitmap corrupts the
+buffer_head and triggers BUG: spinlock bad magic (or a lockdep warning)
+in iomap_clear_range_dirty().  Triggering this requires mounting a
+crafted GFS2 image with quotas enabled (CAP_SYS_ADMIN) and performing
+a quota-tracked write before unmount or quota sync.
+
+Lock sdp->sd_quota_inode shared in init_inodes() so its on-disk mode
+and flags are instantiated even when the directory entry carries DT_REG,
+verify S_ISREG() and gfs2_is_jdata(), and reject corrupt images at
+mount time with -EINVAL.
+
+Fixes: 2164f9b91869 ("gfs2: use iomap for buffered I/O in ordered and writeback mode")
+Closes: https://lore.kernel.org/lkml/CANypQFa2=8_kKc4KpY=tAdaDq+p8TyL-wtEQPEfp2aewCXbTjQ@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Assisted-by: Antigravity:Gemini
+Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+---
+ fs/gfs2/ops_fstype.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/fs/gfs2/ops_fstype.c b/fs/gfs2/ops_fstype.c
+index 6ec47376aecf..62375d367cce 100644
+--- a/fs/gfs2/ops_fstype.c
++++ b/fs/gfs2/ops_fstype.c
+@@ -837,6 +837,7 @@ static int init_inodes(struct gfs2_sbd *sdp, int undo)
+ {
+ 	int error = 0;
+ 	struct inode *master = d_inode(sdp->sd_master_dir);
++	struct gfs2_holder q_gh;
+ 
+ 	if (undo)
+ 		goto fail_qinode;
+@@ -862,6 +863,20 @@ static int init_inodes(struct gfs2_sbd *sdp, int undo)
+ 		fs_err(sdp, "can't get quota file inode: %d\n", error);
+ 		goto fail_rindex;
+ 	}
++	error = gfs2_glock_nq_init(gfs2_inode_glock(sdp->sd_quota_inode),
++				   LM_ST_SHARED, 0, &q_gh);
++	if (error) {
++		fs_err(sdp, "can't lock quota file inode: %d\n", error);
++		goto fail_qinode;
++	}
++	if (!S_ISREG(sdp->sd_quota_inode->i_mode) ||
++	    !gfs2_is_jdata(GFS2_I(sdp->sd_quota_inode))) {
++		fs_err(sdp, "corrupt quota file inode\n");
++		error = -EINVAL;
++	}
++	gfs2_glock_dq_uninit(&q_gh);
++	if (error)
++		goto fail_qinode;
+ 	/*
+ 	 * i_rwsem on quota files is special. Since this inode is hidden system
+ 	 * file, we are safe to define locking ourselves.
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.43.0
+
