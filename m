@@ -1,54 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525619;
-	b=Jl0PNUuv5UFXv42GnT6CLxfvlUQYwwkx+kLMZ0NipvNbMHESYXGXyTuGhHTDC7aB5mgH
-	 sEKKL5GFgFnZzl3cEujbFz8HZJEIMvyMjlegL/JQVUIxYxWTwH+WqGsHEx1L8Iy5RdfIp
-	 P9/5AUbxWUwboZjdcpOZq0Kio/epoxia7pdf2TBJaVfkuCiZoZD1vl0yQxv0cCXUbC65K
-	 HFbbxUor2lciWe2A6RVoEWUomkB2WZVo223i6tOzdOcyj7aXk08uFeqRj10znSD5pj6yF
-	 C4IydVnhcM9NJqZcwbjF+w6IP3cYk/tMCjbt1IZaWrInmhTpVWWizs/uGowBTw3ZQLA==
+	t=1796525667;
+	b=QtemRWHsGwJJmp8n2g33SMulkhbJMjL6BYVxCkQxQ0f2zQjO7z6M3O/ppJSkudEZeYPQ
+	 0joxQbdS2I506JU8Kzlg+KlnRrIFrVvDfIEVSVSiWWfkMUSmtj6RV3MDqLcVT6eZ+dSK+
+	 aQZnqOjo9+pCNFJojUA3PMfj8LXTLxolIlqt9yXtvVOWzB5gQ7cD0evxVMPqYhfHUVsq8
+	 +YQP29xC1TtJr3ft61KsmXvCEgM4qN4Q1+mdnz7sdVbcU21sbg8FNoX10IIawxb+BN+Bg
+	 QaWwDx2XPjbMHnCKi8d/EINU3EtpdyOALYZUqS39oUMwE9z320rGIoMj3f1ChLRzfVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525619;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=TFOlvLBf8TBQGV+Z92zvaxxIBfrppqs7fTCg8vRhEgQ=;
-	b=e1PhLYkoSu54nyH/OK70zOXNWWHiCqiSs+03qmZ20G5zXXbUY8vPPIUuXjTZEO8l67Vq
-	 oJiTbAOExUz3jJ97NEByE5kcxLnCQsnbVlsdKvmn05bt45jQnLaJI2s6JbyP1AxFPAPKN
-	 5+vx3uVtzdRue7YxJenjfQU5yu5pdrzlZJgTrQQ/O0z39o0Rqpjm7Dk3qWR9Flz7Bwmaa
-	 Z9d1nf5s+wTo36EXpJfdb4nabxpF0UFmb8IXk++btdxwh8mjxaWwaj6NNn8SQFKpKeJ/0
-	 zaRl5iXUOy0e607Ax+AGx/drvmJRNF443yK0pPvet6o4cqHVhqGRK94mYEBJsiC23tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525667;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9hpd3lY8Bgm4z6+UgiBAPUW3Ywj606Z24unPU+cax98=;
+	b=dPFL+4cYZWyFTOdtvF7QdZRFFy4/yfqKhcEiMIusEbXXQWM4PD96++kF0x1xJUj+Jqdk
+	 QL3eLTJxG/WI/XWEKULF6BTGNDvr84AACQ0miVsuPIveMthqbPKtE1Sd2VRLIiRqaWr2Z
+	 5RTARmyd2xIEfhEuw6qi81u45sIwq08sSnHNy/kISR3sX86Nb298JRFwQCTUVj98bSvbH
+	 c+G+yHqxb7b8XTiYa2fHQWXhZTArKJYPY50hNLVSPl9XIk84mwEKgJl5DVTO24QfV003M
+	 LvmlVKQyv65TTkBGDP/zdG2ePjQE/PQVgnMUNPhOkDrSZe4xMjLjbR/PvhjtOhyvwfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aGEn9BTH;
-	arc=none smtp.remote-ip=91.218.175.137
-Received: from mta0.migadu.com (out-137.mta0.migadu.com [91.218.175.137])
+	dmarc=pass header.from=furiosa.ai;
+	spf=none smtp.mailfrom=furiosa.ai;
+	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=DxZFYQib;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F53606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:53:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F53606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14EE606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14EE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=furiosa.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=furiosa.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aGEn9BTH
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5NNhGhGeGnDP21k81GdQtSlu/7a8m/gapHb6gyqgMw8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796525616; v=1; x=1797130416;
- b=aGEn9BTHbKRepcqZu5isHaAdwf0vaOWWCbmMAOCHFkGU2pkKj1Krpc/89ns0P787o+D6zPB2
- bIB3rgHeZMNbGODKx5VtTqTNbwbzQJuYOEPtrL1aRhXRxSIBxwSlBVQSfNE+CC9X4JyO0cYl3W7
- 1bpG+XF7REbjdyjT15303qEc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6ab2d6848286c078;
-	Sun, 06 Dec 2026 02:53:36 +0000
-X-Mizu-Trace-ID: 6ab2d6848286c078
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key, unprotected) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=DxZFYQib
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f03f3631b2so14351475ad.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 18:54:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=furiosa.ai; s=google; t=1796525666; x=1797130466; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9hpd3lY8Bgm4z6+UgiBAPUW3Ywj606Z24unPU+cax98=;
+        b=DxZFYQibvdkNgYsDaO1n1cNPOmLCfePVxGJzkiXtGsKbTL+LmWDInb8Zw0zry5jIjE
+         SV3jlwRSqeX9P8ri+0/AjnpjIVt/7vGrD/cRN4nuT9lm3XwEoL9xNGOBCeyTJNn2xcwm
+         vSXj5mzkO+1cs9ho2ZTRturS6vr9cdyeC2AKc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796525666; x=1797130466;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9hpd3lY8Bgm4z6+UgiBAPUW3Ywj606Z24unPU+cax98=;
+        b=zehFFBweMGUhkM2gpovvouiRdpa7+cwSvOjwDoogYBDpD06ogUOzmGz6AWdm8fvHPm
+         KAOQsZ0x8RQj82dHjM5E9XlHbwqiTJk0fIuKOw07uTTgna5Rr4qcJ8KTSksc2rJ+iR4F
+         Fe1odHnN7ZJDLwCrnu/L3J3O4glluZWcQ7xfe+HvD4DAaefD2H66GUjPktRoovfW9cFw
+         MwKmJaiX1Gf8Q0lBA4a22GBOQd6jLA1Grim/QYO6ioPpb5s9VbAuqo4NWglDG1hJO9UE
+         nt2jcbLUeaiVISf/H/vivHJ8lGlnYTOnUoH5zly5UZOQ8aDwiBNhC6YErLmMEMZqaXbX
+         ok3w==
+X-Forwarded-Encrypted: i=1; AL+hErGwMDfIbD6FJ2rhwtJe4lE9Spdi1qndXni/RiQLAiYF10M9vIC/URCiLQPqkVHR0wzp6+5xyKsya+mdZ0I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFsJI8arbNol45Aa+bhjGPcWXRDXmjmu4Imc0UlBJpfeirc3Ic
+	cRZDkIIDmxsrVCSYPKqiREzW0jpkcFgrM/dvZfwQeM9+seEF0xWpVMQUx9HD0a9G/HY=
+X-Gm-Gg: AZFdTZcUiQMKevHGg7Xcs9Ql5gZJFkAJXHqGN82XVHBIW2OSRprI7OTGc95WheHqMWC
+	3G4OL9qP4EWnQY1Y5k20K18jlEUsU2IWJ991w1qwfTv8bm/DHekzj4ug1xYnjOskJ2rCgQ3dL/2
+	9h4KtA1yZys7MwxkuM7WCd8jlaf4u+Opp/i5u6ojOqmlyDld93a1DKqA3fya1oMr3ua1je5jxZX
+	SG5KTxluAWnBMwITXl4URYOr+Qx11mSiwPZYmrD1lYIKIibay9inuwvUsePTuCpXcjyp6OghAGw
+	FkFW5+ZHrisFQRO79h/GvNx8Qvr+9v1seS9DiY8LokHhE+FlsKZdi8fa/orpX1qooq0Td0at8iR
+	s5vmQ3yn7OmfFZGjF7IRHRERg0BQuxbJDris1luUVwK5F99slZ3onTPrmuX9VxoW3PXydHMUx+P
+	AWasdZFHS86rFEvLLkUnzTfnKTjVVLMiC91kB+xd1c0yOuH4WyulELRP90cOuwhWVTASsE9zO51
+	WpcJ2OJoGpcIpZAvxiLtH/JJTGUiIXk4OBLUPmW/VWlItezj8qg3VAqr4nNMno3cQ5qz4lDUiMJ
+	xtCRI6O5AxarCwA6wu+iR9HzWbl87xQJG/DZ+xot3s3BNT/Ue+hAoQsuccJiVEuXimwyYxGpAvC
+	QJMdOQeoeNkfrlQ==
+X-Received: by 2002:a17:903:2284:b0:2dd:c053:82f1 with SMTP id d9443c01a7336-2f1ba13415dmr62046635ad.40.1796525666083;
+        Sat, 05 Dec 2026 18:54:26 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79405d5sm31832785ad.47.2026.12.05.18.54.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 18:54:25 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] accel/rocket: Count a core only after it is initialized
+Date: Sun,  6 Dec 2026 11:54:07 +0900
+Message-ID: <20261206025407.560876-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,55 +95,95 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2] mm/hugetlb: stop hashing address_space pointers for
- fault mutexes
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261206004239.3250411-1-zcliangcn@gmail.com>
-Date: Sun, 6 Dec 2026 10:53:21 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Davidlohr Bueso <davidlohr@hp.com>,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <1CFD7635-D3A6-42F6-9901-9E03FD43D2EB@linux.dev>
-References: <20261206004239.3250411-1-zcliangcn@gmail.com>
-To: Zhengchuan Liang <zcliangcn@gmail.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+rocket_probe() increments rdev->num_cores before rocket_core_init() has
+called drm_sched_init() for that core, and the DRM device is registered
+when the first core probes. An open() during the probe of a later core
+therefore passes an uninitialized scheduler to drm_sched_entity_init().
+That is accepted today, but [1] is going to reject it with -EINVAL.
 
+rocket_job_open() also reads num_cores separately for allocating the
+scheduler list, for filling it and for passing it on, while a probe can
+change it in between.
 
-> On Dec 6, 2026, at 08:42, Zhengchuan Liang <zcliangcn@gmail.com> wrote:
-> 
-> hugetlb_fault_mutex_hash() hashes an address_space pointer and huge page
-> index to select a mutex from a global table. An unprivileged process can
-> exercise it by faulting a HugeTLB memfd mapped with MAP_NORESERVE. The
-> mutex is selected before allocation, so the hash remains reachable when
-> no huge pages are available and the fault returns SIGBUS.
-> 
-> Fault timing under contention reveals whether chosen indices share a
-> bucket. These collisions allow exact recovery of the mapping pointer over
-> the allocator-valid address range. Since address_space is embedded at a
-> fixed offset in struct hugetlbfs_inode_info, the leak also identifies the
-> containing hugetlbfs_inode_cache object and replacement objects if its
-> slab page is later reused.
-> 
-> Hash only the page index and use mapping->host->i_ino as the seed.
-> hugetlbfs assigns each inode a nonzero 32-bit value from get_next_ino()
-> before exposing the inode, and the value remains stable for the inode's
-> lifetime. jhash2() mixes the inode number before reducing the result to
-> the mutex table size; the seed does not need to be unique, random, or
-> secret. This keeps the same mapping and index on the same mutex while
-> varying bucket selection by inode, without encoding a kernel address.
-> 
-> Fixes: 8382d914ebf7 ("mm, hugetlb: improve page-fault scalability")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+Count the core once rocket_core_init() has succeeded and read num_cores
+once in rocket_job_open(). A file that is opened while cores are still
+probing only gets the cores that are ready at that time.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Link: https://lore.kernel.org/r/20261203140128.6813-7-tvrtko.ursulin@igalia.com [1]
+Signed-off-by: Sidong Yang <sidong.yang@furiosa.ai>
+---
+ drivers/accel/rocket/rocket_drv.c | 14 +++++++++-----
+ drivers/accel/rocket/rocket_job.c | 10 ++++++----
+ 2 files changed, 15 insertions(+), 9 deletions(-)
 
-Thanks.
+diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+index 5d7805c41dc3..9252bf51ba34 100644
+--- a/drivers/accel/rocket/rocket_drv.c
++++ b/drivers/accel/rocket/rocket_drv.c
+@@ -181,19 +181,23 @@ static int rocket_probe(struct platform_device *pdev)
+ 	rdev->cores[core].dev = &pdev->dev;
+ 	rdev->cores[core].index = core;
+ 
+-	rdev->num_cores++;
+-
+ 	ret = rocket_core_init(&rdev->cores[core]);
+ 	if (ret) {
+-		rdev->num_cores--;
+-
+ 		if (rdev->num_cores == 0) {
+ 			rocket_device_fini(rdev);
+ 			rdev = NULL;
+ 		}
++
++		return ret;
+ 	}
+ 
+-	return ret;
++	/*
++	 * The DRM device is already registered: count the core only now that
++	 * it can run jobs.
++	 */
++	smp_store_release(&rdev->num_cores, core + 1);
++
++	return 0;
+ }
+ 
+ static int find_core_for_dev(struct device *dev);
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 9dc3c1814ceb..c9aca3fcd2f0 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -533,21 +533,23 @@ void rocket_job_fini(struct rocket_core *core)
+ int rocket_job_open(struct rocket_file_priv *rocket_priv)
+ {
+ 	struct rocket_device *rdev = rocket_priv->rdev;
+-	struct drm_gpu_scheduler **scheds = kmalloc_objs(*scheds,
+-							 rdev->num_cores);
++	/* Cores can still be probing, list the ones that are ready. */
++	unsigned int num_cores = smp_load_acquire(&rdev->num_cores);
++	struct drm_gpu_scheduler **scheds;
+ 	unsigned int core;
+ 	int ret;
+ 
++	scheds = kmalloc_objs(*scheds, num_cores);
+ 	if (!scheds)
+ 		return -ENOMEM;
+ 
+-	for (core = 0; core < rdev->num_cores; core++)
++	for (core = 0; core < num_cores; core++)
+ 		scheds[core] = &rdev->cores[core].sched;
+ 
+ 	ret = drm_sched_entity_init(&rocket_priv->sched_entity,
+ 				    DRM_SCHED_PRIORITY_NORMAL,
+ 				    scheds,
+-				    rdev->num_cores, NULL);
++				    num_cores, NULL);
+ 	if (ret)
+ 		kfree(scheds);
+ 	else
+-- 
+2.53.0
 
