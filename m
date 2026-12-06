@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796585444;
-	b=ArD5rNVV8oLS2Mj/vga3SRhKEU74rWKjEO03OVLardIYe4Kvwkt2SIs0MmBUXk+x3CjJ
-	 +mlc/cMMBSXPXR7u5z6mjjZRYNz8kwHGN/+wHHouqlL4nWSAib3JDLQPGvxCjZSsqQ0MB
-	 curikGxj2bLECR4l4HQtwt3PtrZ19fLA6N9dveR5fRWeguT8n9dXlRY4Fv6h5usZwE9Qg
-	 wQIF7TKpvud8ak4px36/F5/FritjrZCc2P8sw7dd/XR4NGO+0BSUO1iZ/RY+3cUuXhWSA
-	 PN8TTf/FVZ7kWToD0cEIgF+0C2H1IzL0aMZR6O8uJxvxgWXkJMXbJkDX73FOGk6NroQ==
+	t=1796585466;
+	b=F2qYds6aD3GXwffC2AGCDs7uRDXUMomhBv01g/GC6gf71J8WMNzAeUWDlEmzXiINf8Dd
+	 EOVoYToOlupD3G/EwwA7avWwFAftiBCoAChNT7nXEI52RgjmjQPBegZGxlM3m7ltrB1ph
+	 kcB0BlIe8cv2IV9aJMUVt+U/c+8JhlfuSMIy5puTX8/t9D/iCbwR5Wpm+o0XQ8uZICgCg
+	 zifhY2/z2Vwho29KEoYOoZAG4tvn41d+R/gemWvQpk4VOxuHVBZJuosBnPrFKrnQrY0+n
+	 3y9YXa0qoyB0sRTEOKSNVar8JGKeGOInrKVzHG6TBEkBalaUlBysKdQ8uWVZEIOA+tg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585466;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ruhPxUwHrZ5Nj6mQ1KJtGL/MwYXZs3myTkSI/61446M=;
-	b=dcj+BQKeovbUsZ5Us6fUTnDfU/xXP+hoVjimATI0FtItkPhgTDSzCwNIftI3Q20vb8CV
-	 KLIuwaRipUU8HBM1Sffv44W9rypLqWbUH00Wvk5am/JIGN8UiOqSmiRjquDI9s78xzvla
-	 Qt2uzBvrRxvzrvmiZlM9ZzthZD0hSq8svDwU5ypynplsJ7GB2Kd+Q9M/kEqj50fA6mNYm
-	 ZcReW0DlWYxETBzLQ4z85ldkV6cuoa4lnF1fnZpxMin53ih684jfcxt8jFYl8xy7kAkap
-	 yYZSqgfEMh3soJkm5uecfGrlIL/zj5C++uQZGsSL9JpzPHJFURjgmvLqxJft8/otGog==
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
+	b=jspLADaWvtmyGHb3LXwOd7iVAnnIUPk8qcMqQaGp6T7xkAVroAaDl25+yzMtNv6dXSf5
+	 YAp90dELPfxRTiWHTra+DFmcQKvSIrAYklhwKgBYXLmJC2/jrotV1P3MclOCUhUA0wcpb
+	 U3+Mh7s6qMM7LeDiOBeocXRJfT3gF9ftpTOsZYIDdbTsY9gsytUMuHYeAAlqlrG4KK2QJ
+	 nICnd7u+svHmx+xUs4QqsSSJAHwrmldI9eUO48V1xfT4hSBR8r6hQTyd0r1Q5g7vmEWLW
+	 smafNuyrD7b2ZeJuofZ1r5xU18uHdy1trWHcymTUbDvse8lUEVPPxfgklX0wE4flVBg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EijZLKNB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kA3QQ0YQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9611B606A333;
-	Sun,  6 Dec 2026 19:30:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C15606A336;
+	Sun,  6 Dec 2026 19:31:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EijZLKNB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kA3QQ0YQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796585444;
-	b=rt2ixOiGkWdNUBGz2T2/b9P74/mA1x02xoFzkEWFp0hqAYUaDsunUgbjFu/dZ7UnqWbp
-	 QqjQjMrPCpj+KATr8g7BWUvzC45m/W9bjrMIY2BdwhPURT+jdJIrd80OAQyS6BmYH6c1k
-	 Ca4FxU+/GduYt1H4u+f9PM9QscGMf+QGmZ/x5I0Uo+obYGbNCbtMSROjJAlbGQjc1IMOt
-	 5E3HJ4GB/r+WpaoP8PrA++2JkbpHtiaLaaxxVgV5mQDORUxF8tPBzyZeSzUtho5TDmqBQ
-	 P2jf4AYwauAUCKIYviHqQASsRJrRJvNq+sHDIEKJz9kOEtI+FJnPFnNBqUy7iVoflOw==
+	t=1796585465;
+	b=oRIU+PLcY66kjXYbA8GfnG8WTdhoPdtcR3AwMw6id0rJzcoful/onTavAeSH82i5IuNn
+	 dGYaex4fkpqKNX+M2v+m+q0LFNjo1cB5aZgjn/MO1mpejVDtLiFLlS1FiyjwulrLx1jg6
+	 Rz7VF1XwsH/c63Hpfm4KYopNcAdH4SUULhYwmq4RvEwa9wh8B/+BAX+44MnAJ9Kde1efs
+	 VcSGH3TSMSrnIYPpy8ZKxD9/bkMx7TxHVm3WxFHz/M+WbnI58o+S6ha3+pHs1XYJT4MXr
+	 l9SW65gKsuPocuKRp9jOo6EL3/rAWeJ8Ussm9imwUPhG0YUbyzl+kZTlZQ/gpUI0fbw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796585444;
+	c=relaxed/relaxed; t=1796585465;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ruhPxUwHrZ5Nj6mQ1KJtGL/MwYXZs3myTkSI/61446M=;
-	b=nObNUAx+kH/eJmEiSjAzKB2alaNSEv0/To097WLeYnxPX2lqq2L9NwtkRhb1YzqUtGSk
-	 b2N9aRECHNft6HHQzZjFLZs7/TsGVAAk3ckWPcRCTu3yy1UPuRmI+/QDVuMpv/QxFLqeG
-	 IK9nh4Z3z4FO+QqfSzuxGUX0xXYEOkGquBxmwW1XX3MrFsxuAhVPxQjTXJteU2jc/1ZKf
-	 0bTyZVjsMxbCR/DVn+0T/uqD1UURvt0sGk9pskXGT1IUU7cyo39dhQ26lTCGitrjMODL2
-	 rhtkZ6+LjxH3NZjIjFkQ1Qzawsz0Eo8vz0Qt+UjtUtfmOQuB4saOYYm2zuGY2UMwgig==
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
+	b=A8AmWSHH6ooUvzxwHJSqFi0jqKctYxEQJ26Q0h4b1BHeM5uK47/Hpvhe0BHawzVyHwSF
+	 GJ1izOMmd9wuXrwH/yZPjJeNUzW+GHoBsME5TtnzcGIFbZxCi5zw+nszW8xAeS05iO46F
+	 6rjOBGrvoAzmb4UqTC/IFJWYLbFrWg+GOFW2l2/1olWdJAPXYb+uP3mKV0O6g77lMi21K
+	 dEvv5uzdfDlLuFWtM0jVGAmLYbAw2idEDMjJjJizVUUEX8//7OdpGudA/Ueswt+uTOTll
+	 ALfvOUZVNTlG5Kmr8huGWYFog3+0UPJ8OVS3V62jzgB8+ewZNz0bseDrcTseZjZMoXQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A4ED81F0093B;
-	Sun,  6 Dec 2026 19:30:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E06881F00A14;
+	Sun,  6 Dec 2026 19:31:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585444;
-	bh=ruhPxUwHrZ5Nj6mQ1KJtGL/MwYXZs3myTkSI/61446M=;
+	s=k20260515; t=1796585465;
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EijZLKNBQHIz9haRoijnzxEz33TktsClryRbJimcemAOjHXMfKOxRGKqD7vrIp2pH
-	 V5D1IG5tz8YaV/Q8TjHXnS8P3XMnW2NI8WgaR8krUa3PwX01urOgrfDkxYRhZuVIMJ
-	 uc6m+oBtDhR199hvKBRi/ge1odA+laRje9l/KGyd17O+cgiH9ds74Kp6mBFQo366am
-	 p+L1X1zjC3TPps9096uOQlu1Kwfbd6kAE8qpuwBmf5m7o8JFholxE5YxEc64vp8XuN
-	 gIybyBMJ9WIVS4xdrxa8xkXJdngsCKxXRp2w+C9zq2yQGW6UNOT+gIC+UXM/qqGASU
-	 DYsdy6hRbWV2g==
+	b=kA3QQ0YQP55rYkUSbdTnGDk53xeySUHAhJ0CIhslEcfqfhoUeN/SYrudEdcYlvpb2
+	 qlO8uCGeOreD1hnBbJqcaCKlmDhQcxURK8ha8oAVvsx2CL14FNtbt+eUNqZE5Me95r
+	 by0u0WIZMgbiqGK7aGaeRyRtsnUt1X1SAw4JfKYsFu1B+EVm9g6oBy9PcvsVE946RF
+	 1+mf2kiPv+HzN5BxuGkGcxHipC6QuWhWCgd7IInnpC0Y1zoJZa8aDuZ21tqTvbth5U
+	 qt4wpjufB+LUS42tFfFWGRevS7U3bKItRYrT5v4xRGlrroxSSQf/WRaqf8h83WlXQ8
+	 5dJ/BJc939AJg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A273508B3;
-	Sun,  6 Dec 2026 19:30:43 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 75F50508C2;
+	Sun,  6 Dec 2026 19:31:04 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 20:30:41 +0100
-Subject: [PATCH v4 1/3] dt-bindings: sram: document qcom,sc8180x-imem
- compatible
+Date: Sun, 06 Dec 2026 20:31:02 +0100
+Subject: [PATCH v5 1/2] dt-bindings: iio: light: add ams OSRAM TCS3430
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,23 +83,26 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-sc8180x-dts-ipa-v4-1-ec706490b5bc@gmail.com>
-References: <20261206-sc8180x-dts-ipa-v4-0-ec706490b5bc@gmail.com>
-In-Reply-To: <20261206-sc8180x-dts-ipa-v4-0-ec706490b5bc@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Abel Vesa <abelvesa@kernel.org>
-Cc: Alex Elder <elder@kernel.org>, devicetree@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Robert Ijtsma <robertijtsma@gmail.com>
+Message-Id: <20261206-iio-tcs3430-v5-1-2b7a3318913a@gmail.com>
+References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
+In-Reply-To: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Matti Vaittinen <mazziesaccount@gmail.com>, linux-iio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Robert Ijtsma <robertijtsma@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585442; l=818;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585463; l=2459;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=3jnwYkwiw59tjzmjfU/Jr8Zjlc/rNlVli/RAqw571lQ=;
- b=gmqUo40Clp57krOB+ycbk/hM98FLH3js/fyINSry7z4C1QHZhevgSsYTG2hW8/jvkxBA1xsxT
- Nt8+M83XOCyDbKpyJ8E3797hoVVYOOyiEhU8qnP7LcImKsGoNdQKkwB
+ bh=q35jOuAaw6WlLoAipasQOy6RMDi0sHCIbOPMW3iKJuI=;
+ b=tb/BLcfV11af58pqDCf8SjbU6ZQ36kqcVckRWEgkGD8Cr4Zl1wFx9BQFp4MX1+NSuBDTr2wRQ
+ +Fp54diLrVbDQapdR8XlXwCbdALJWitM0AtaCTryIyhznxB5JZ+gQyu
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
@@ -111,26 +113,90 @@ Content-Transfer-Encoding: 7bit
 
 From: Robert Ijtsma <robertijtsma@gmail.com>
 
-Document the compatible string for the on-chip SRAM (IMEM) region on
-Qualcomm SC8180X SoCs under the generic mmio-sram binding.
+Add Devicetree binding schema for the ams OSRAM TCS3430 ambient light
+and CIE 1931 XYZ tristimulus color sensor.
 
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
- Documentation/devicetree/bindings/sram/sram.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ .../devicetree/bindings/iio/light/ams,tcs3430.yaml | 52 ++++++++++++++++++++++
+ MAINTAINERS                                        |  5 +++
+ 2 files changed, 57 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/sram/sram.yaml b/Documentation/devicetree/bindings/sram/sram.yaml
-index 6ee0b1464722..a6353abcc17f 100644
---- a/Documentation/devicetree/bindings/sram/sram.yaml
-+++ b/Documentation/devicetree/bindings/sram/sram.yaml
-@@ -42,6 +42,7 @@ properties:
-         - qcom,maili-imem
-         - qcom,milos-imem
-         - qcom,rpm-msg-ram
-+        - qcom,sc8180x-imem
-         - qcom,shikra-imem
-         - rockchip,rk3288-pmu-sram
-         - samsung,exynos850-acpm-sram
+diff --git a/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml b/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
+new file mode 100644
+index 000000000000..085a70e5557b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
+@@ -0,0 +1,52 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/light/ams,tcs3430.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: ams OSRAM TCS3430 XYZ Tristimulus Color and Ambient Light Sensor
++
++maintainers:
++  - Robert Ijtsma <robertijtsma@gmail.com>
++
++description: |
++  The ams OSRAM TCS3430 is an I2C ambient light and CIE 1931 XYZ tristimulus
++  color sensor with photopic Y, Z, X, and IR channels.
++
++  Datasheet: https://look.ams-osram.com/m/43d518b4cd81e3f2/original/TCS3430-DS000539.pdf
++
++properties:
++  compatible:
++    const: ams,tcs3430
++
++  reg:
++    maxItems: 1
++
++  vdd-supply: true
++
++  interrupts:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        light-sensor@39 {
++            compatible = "ams,tcs3430";
++            reg = <0x39>;
++            vdd-supply = <&vdd_reg>;
++            interrupts = <24 IRQ_TYPE_LEVEL_LOW>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b8..ea8ebd8ccd84 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1489,6 +1489,11 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/iio/light/ams,as73211.yaml
+ F:	drivers/iio/light/as73211.c
+ 
++AMS TCS3430 DRIVER
++M:	Robert Ijtsma <robertijtsma@gmail.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
++
+ AMT (Automatic Multicast Tunneling)
+ M:	Taehee Yoo <ap420073@gmail.com>
+ L:	netdev@vger.kernel.org
 
 -- 
 2.56.1
