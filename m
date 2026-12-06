@@ -1,71 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592750;
-	b=HAvijq1oJgNJdXfBMA7exkdC46t/m9GW/Ohcqt0eZ19w1A1jYRcM4W0wqysnUOeEEyHi
-	 /G17EYL9tC1zGNYP7M6d30m8crVGsCpR0w3ZZfbcfO3ILYFwbAHUru145LU2zOowN3DIc
-	 UghKpr6Li0naB6UuFjcrOPCNHTuFQY7t9JKL9QURJk2f7qgRgJa3To5zk6FBhGSZHBbVS
-	 BHayWPJly0Z4k3GnpCR4mF+Ub+PtTIRsXn7p3Szu4hP0VxR5W+ZvrYfid/+rhjOxMtM2o
-	 Nzt3QnyR3cjdt64m43pHodphrCdX4NCNtQFf03RVU+3g0EvuC8Q7Ilvghc3ERPEtvOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592750;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AtWBhjyC/v4TgFozJzQhG2M3Jm7qVNqqS8pR9MH46o4=;
-	b=Ye7W/s4EH9Rk3zSJ3GAucZDnIK91yxyXeTmyARguayGLzqDtKA4PHNRF6zPYp4sBXRZi
-	 Qsw0NaDXqJgRi3bmhkPsWK80/lXK7wKBh/Kokm7P+QEK6yvEzq5eCGYNs+qm1DVesBuie
-	 Qmn2K/6II61HWQViOabkU3EHxjo8nfT0KdVqIudo41Qn6gqMC3HOIthhmsL/22JcfcwtB
-	 WStKgdkNAzeqB+SnmsdYzks1XSEHNov9pWl083JQ61TsKv8xNulDQ/UNbFPc0Q36pl2DH
-	 npN5PTfiESfA95i2JNnCR0QNr2oMYY2NHdJ6YGv7UrFZ5mm5ufmpfzehO4mB2i8B9EQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=LZ8P4azo;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796592763;
+	b=nJo5CpcTEB1p0HpTqa8KUkay358RkGWGFF3NDk/feGaen4rGU/wcZH0+pfpi0FBBtfSR
+	 bx6c+Jc+mYmyYWj/NixneOySHssPFVbe28cGrGt6gvXSu+dqb8uLVgz/H+czD2NoKA3Hx
+	 0yPySJEI7iOMxRTYfY9lYRG1K7iAEUJgNSYPbslDIIxvl54ODb8t0Hk229K3GlIWrrAzB
+	 uEFlY9yb2bj/Zw/NnSpMH9oxfWEPLoOSgOpH/sSdg7tV4/A0UC+f3lGJ6ToHKI90NkcA8
+	 W3ZJ/EAPMure4cjj/f9rABAl4ptOFhLL7AYEpltjrlLxQNwlIbOitHirSQ3oqcByfUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592763;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q2LcB36JqnNq6LDnH7a4LKOgMFq6+Q1yW+ffJce5yIk=;
+	b=elZG0VgejKdYT3gn212KJf2Fz0Hv+0ajgHynWPHOUeWzaX59PIESoUtGilvgxOCyvw0A
+	 aow6c8eJZv0fzuRxtyUxrTSe99J0u6uBQ6xPLvlG2AevtElBf0alyFDPbUNSKI+dF1j/S
+	 eE++Wd35oBWlHy3GjEWDeItk/cKEgabbdiunhQ19eLse6pdYrXmkcaaS+CxXwwjXpMD57
+	 iYDElmsfZrVNf382NHdu/Bn/G6vKS5d4WKReE9VlwW+G75H8BTeBR1zviTR/LlmBvSK+b
+	 SoxbyQzXwClkqltfJLL7DKM5EZVtg23KAUkUoweQagtt/Ll+MTrwbyEiefXGJtqbkdA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXPc6prB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A5E606A322;
-	Sun,  6 Dec 2026 21:32:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A5E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84693606A334
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:32:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=LZ8P4azo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=AtWBhjyC/v4TgFozJzQhG2M3Jm7qVNqqS8pR9MH46o4=; b=LZ8P4azoNSTK7MWhtIlsLJyi66
-	n2uejMTl7sIPBn0Xa59fmP8ZEuHkYqM1zqdEjqQ63UHvFdsljLEK1Ksnj81uj/dNk2b8PSU8CkRk/
-	eRuLcTxf4U0hUfA1cNstPcdrghj+m/WmaNN7bIpsqXriSmmKjVJwLmTOItbYXlPmRVqqyNxJEKOcr
-	WWqsPzp3KhXHkcOULkN2RS9XmI7+npTA9RrdYQ5lfkmRhawFn7ueb+Ve8Usc/jD97hcFgMQRnx/wN
-	JCZECalTYDsbSxLNbJr8xJl6O5znVq68bZT5wnw8B+w0B6BcqgxHZsuePrFt/6OVs40FCApeoEFcG
-	bV3kQf2HVm7uHN5amYpvtf6xrbpFOV52Wr1np93rqmxvc1BAvSTWZQOPQqUmMnf4FBIuVYOcOAkWM
-	VXUPbfUK1Ek/ZVCJeKyqFz8O+zRNUX3yQXcklBeWAhtnit7vC4wxQ/IP7f4IsIznWovH5eNrqVa/d
-	4AX/grfpdF0axfuH3BXiexF1;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xaJqK-00000000q8h-3hdS;
-	Sun, 06 Dec 2026 21:32:25 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 07/14] smb: client: wait for pending mids instead of sleeping 46 seconds
-Date: Sun,  6 Dec 2026 22:31:26 +0100
-Message-ID: <b16db57d0a6cdf097c730b66f0158d1b0238334c.1796592506.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796592506.git.metze@samba.org>
-References: <cover.1796592506.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXPc6prB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796592763;
+	b=fk6w5EwpRGXSdT0Opp273LCv/Zvaju8HqvoMeX9p2Xnv5ytSkpnNx9sJ6n9JsRMa60Vg
+	 cVJY52RMGpA5nik//lxXGFwPYWa6thqmjRffRH3kjHvb+yvrPjkS/vQAbW6PgbMSvMZEL
+	 YIbBPC5IBaczackNJzayRZSdxQLnraPYMin7ZBlsObIbct99XHhpdpQhQ0Ax//f4Gi4Cq
+	 92mk7mNCIwRJ+7Lr6qDW16Uu+gYVIpSqXOD2EBmj/yEPbO1J5O8iosCRaf8qUpSTi0qHD
+	 qFlee8jQPw/sRKLlMq3ndkLiaTLIqTED27v33SoZq0Fdfh3Ahc1vxwLSavXZA4GFkaA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796592763;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=q2LcB36JqnNq6LDnH7a4LKOgMFq6+Q1yW+ffJce5yIk=;
+	b=kjiFhlEzZ7/wkiHSEe5eOJDogW381k+saK7hmycw5mQsqQ4MXcIIQ7mhbQK74DNZNxei
+	 skcA9XHcqbdsYTEEtXl1V8KpQGzefHQ68v6gVHww35XssVed2ckACUI4kPo8Dsk8oXxTr
+	 YkmTgUYW5oxC0ZOh1tc//0oPEAWsaZ51v3tVqXiVU3x3YPDwLSlwFRRRz1oGDloOVsV6n
+	 2DkD8om6esC/NHgbd+LBOxp1ye58hF/yAtBAJ0MnTyE7naUCK27Z48m59XbVsSJNY65za
+	 g7jbnFgqwV6V9U2mc6YbS3aE6dHeRFBwIMhTxbCr2q763n+91FuFXh4o3ncOJvWZs2Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A86321F0092B;
+	Sun,  6 Dec 2026 21:32:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796592763;
+	bh=q2LcB36JqnNq6LDnH7a4LKOgMFq6+Q1yW+ffJce5yIk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bXPc6prBu8/Ued47b/Yjp8Q7U8w4/h1UZyUNkj0rddIXB9TQI5X4nEtA57+mww+d5
+	 6pio5LTL9A4MrxQrTp7MHY35mxgB6gRxVrsT6SxNKzVmz8ygvcLAcQN69kKM6LoKxY
+	 +ylvDg+sH0i+zIWKRkaNA12rdnFqcpsYISOdd8q89Yhj7kT/ZfIZ4WlU2pVN1sxAGt
+	 JhCNMvyEFodRurqCs/OTQhsPs/ZSWPd1dHUDxqERYR49eni7eQRLzG5wFb9uPqwxLV
+	 CZijsvdusAiSqn1b0izjZ8Pq66y03JVNsGGPhSDXIeVh0Myu6QbYSWNK/7fbkFarhX
+	 +ucvxZtaajDxw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 36C2A5095F;
+	Sun,  6 Dec 2026 21:32:42 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Sun, 06 Dec 2026 21:32:41 +0000
+Subject: [PATCH] alarmtimer: Define wakeup_ctl only with CONFIG_RTC_CLASS
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,132 +82,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-alarmtimer-unused-wakeup-ctl-v1-1-046e3a811a93@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAHjUFWsC/x3MQQ6CMBAF0KuQWTsJbZCAVzEuSvuFiVDJlKIJ4
+ e42Lt/mHZSggkS36iDFLknescBcKvKTiyNYQjHZ2rbG1i272emyyQLlHHNC4I97Ia/st5mbrvM
+ Ivbn2dqBSrIqnfP/9/XGeP7XS0ShuAAAA
+To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
+Cc: linux-kernel@vger.kernel.org, kernel test robot <lkp@intel.com>, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1609; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=Z92Zn1/Br2Ysf7hQaT1nK3Pp4BVv8m3FrGtRfQJP9YA=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmiVyob9MRDrhzsbs92PWg9SevlrCcszSyfL/YVp38zf
+ hjSqX+no5SFQYyLQVZMkWXCIY1bGUuu/vX3MH8AM4eVCWQIAxenAEykagkjw3+2nO9F96Yl7Xn6
+ hvfO/s3Kitue5sxJYtzm79X+mGVPqg4jw1bGb6zHFT6Hru7KnMG8Wrp/bs6J3bwv/+TLOW7wCFl
+ 4gQkA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-If there are still mids on pending_mid_q after the demultiplex thread
-shut down the others, clean_demultiplex_info() did msleep(46000) in
-order to give the waiting threads time to exit, even if they removed
-their mids much earlier.
+From: Igor Velkov <iav@iav.lv>
 
-Wait on server->response_q for pending_mid_q to become empty instead,
-still with 46 seconds as maximum. delete_mid(),
-cifs_sync_mid_result() and the dequeue in __smb2_find_mid(), e.g.
-from smb2_decrypt_offload(), wake it up once they removed the last mid
-while the server is exiting.
+Since commit c82831781ec2 ("alarmtimer: Replace the freezer delta with
+per type expiry times") all users of wakeup_ctl are under
+CONFIG_RTC_CLASS. A build with CONFIG_POSIX_TIMERS=y and
+CONFIG_RTC_CLASS=n warns:
 
-This relies on "smb: client: let in-flight requests hold a
-TCP_Server_Info reference": the thread that removes the last mid wakes
-cifsd while it still uses the server, which is only safe because its
-mid and the request itself hold server references.
+  kernel/time/alarmtimer.c:66:26: warning: 'wakeup_ctl' defined but not used [-Wunused-variable]
 
-Fixes: 31ca3bc3c569 ("[PATCH] cifs: Do not init smb requests or block when sending requests")
-Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Define it only with CONFIG_RTC_CLASS.
+
+Fixes: c82831781ec2 ("alarmtimer: Replace the freezer delta with per type expiry times")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261206215200.6PPpY1Jg-lkp@intel.com/
+Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- fs/smb/client/cifsproto.h |  1 +
- fs/smb/client/connect.c   |  4 +++-
- fs/smb/client/smb2ops.c   |  2 ++
- fs/smb/client/transport.c | 24 ++++++++++++++++++++++++
- 4 files changed, 30 insertions(+), 1 deletion(-)
+ kernel/time/alarmtimer.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index f6c95a47525b..402446435105 100644
---- a/fs/smb/client/cifsproto.h
-+++ b/fs/smb/client/cifsproto.h
-@@ -82,6 +82,7 @@ char *cifs_build_path_to_root(struct smb3_fs_context *ctx,
- 			      struct cifs_tcon *tcon, int add_treename);
- char *cifs_build_devname(char *nodename, const char *prepath);
- void delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid);
-+void cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server);
- void __release_mid(struct TCP_Server_Info *server,
- 		   struct mid_q_entry *midEntry);
- void cifs_wake_up_task(struct TCP_Server_Info *server,
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index a9531b487e82..ff26b1980bb7 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -1211,7 +1211,9 @@ clean_demultiplex_info(struct TCP_Server_Info *server)
- 		 * response and going ahead and killing cifsd.
- 		 */
- 		cifs_dbg(FYI, "Wait for exit from demultiplex thread\n");
--		msleep(46000);
-+		wait_event_timeout(server->response_q,
-+				   list_empty_careful(&server->pending_mid_q),
-+				   46 * HZ);
- 		/*
- 		 * If threads still have not exited they are probably never
- 		 * coming home not much else we can do but free the memory.
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 3dbc70cb52ff..0ba6345ed656 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -426,6 +426,8 @@ __smb2_find_mid(struct TCP_Server_Info *server, char *buf, bool dequeue)
- 			if (dequeue) {
- 				list_del_init(&mid->qhead);
- 				mid->deleted_from_q = true;
-+				/* e.g. smb2_decrypt_offload() while exiting */
-+				cifs_wake_up_mid_queue_empty_locked(server);
- 			}
- 			spin_unlock(&server->mid_queue_lock);
- 			return mid;
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index 0fefb84fcd0e..04e1e0f668e8 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -120,6 +120,28 @@ void __release_mid(struct TCP_Server_Info *server, struct mid_q_entry *midEntry)
- 	cifs_tcp_server_put(server);
- }
+diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
+index 02cba70b36ec..281b24bc71e8 100644
+--- a/kernel/time/alarmtimer.c
++++ b/kernel/time/alarmtimer.c
+@@ -53,7 +53,7 @@ static struct alarm_base {
+ 	ktime_t			freezer_expires;
+ } alarm_bases[ALARM_NUMTYPE];
  
-+/*
-+ * clean_demultiplex_info() waits for the pending mids to
-+ * be removed once the server is exiting.
-+ */
-+void
-+cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server)
-+{
-+	lockdep_assert_held(&server->mid_queue_lock);
-+
-+	/*
-+	 * Order the removal of the mid before reading tcpStatus,
-+	 * clean_demultiplex_info() sets CifsExiting before it checks
-+	 * pending_mid_q in wait_event_timeout(), which has the barrier
-+	 * on its side, otherwise both may see the old values and it
-+	 * would wait the full time.
-+	 */
-+	smp_mb();
-+	if (READ_ONCE(server->tcpStatus) == CifsExiting &&
-+	    list_empty(&server->pending_mid_q))
-+		wake_up_all(&server->response_q);
-+}
-+
- void
- delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid)
- {
-@@ -128,6 +150,7 @@ delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid)
- 	if (!mid->deleted_from_q) {
- 		list_del_init(&mid->qhead);
- 		mid->deleted_from_q = true;
-+		cifs_wake_up_mid_queue_empty_locked(server);
- 	}
- 	spin_unlock(&server->mid_queue_lock);
+-#if defined(CONFIG_POSIX_TIMERS) || defined(CONFIG_RTC_CLASS)
++#ifdef CONFIG_RTC_CLASS
+ /**
+  * struct rtc_wakeup - State for waking the system from suspend on alarms
+  * @rtc:	RTC programmed on suspend, NULL if none
+@@ -67,9 +67,6 @@ struct rtc_wakeup {
+ };
  
-@@ -832,6 +855,7 @@ int cifs_sync_mid_result(struct mid_q_entry *mid, struct TCP_Server_Info *server
- 		if (mid->deleted_from_q == false) {
- 			list_del_init(&mid->qhead);
- 			mid->deleted_from_q = true;
-+			cifs_wake_up_mid_queue_empty_locked(server);
- 		}
- 		spin_unlock(&server->mid_queue_lock);
- 		cifs_server_dbg(VFS, "%s: invalid mid state mid=%llu state=%d\n",
+ static struct rtc_wakeup wakeup_ctl;
+-#endif
+-
+-#ifdef CONFIG_RTC_CLASS
+ 
+ /**
+  * alarmtimer_has_rtcdev - Check whether an RTC can wake the system for alarms
+
+---
+base-commit: cf991ba56293172546a929eac2ce2a40d80975b4
+change-id: 20261206-alarmtimer-unused-wakeup-ctl-488ced91592b
+
+Best regards,
 -- 
-2.43.0
+Igor Velkov <iav@iav.lv>
+
 
