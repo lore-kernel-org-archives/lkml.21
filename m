@@ -1,86 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796523418;
-	b=dEJ8fgfscXhcqRrbGdzFznkhhtZXRjvOQS/4g9t6lSen9n4x+Iuk6v1vefDGNfoi+Fao
-	 VEHHBjqnzzxDPrhxiVv/jFPkX3zFuhvagDM80qjO8cds95dwY5KIjtDsjynTB5jUdAI2H
-	 8yppn67zUb9Aqnq7qtZqcjti9hTk0NM+XR2yb85UbYUDPA69BmZpX9iLf7mLB1F/HPV3H
-	 5+RVlAoWqA92xTEot7H0qxC9d9mt9VCMgi6H4YeS2ycgfN8yQYWOOXtWydElLftyCGhaZ
-	 ZV2mWs4xDZwpM3umIli8HjIs6U2OMIFGSiCtyXW77uiKiHM4VMJcZ2a3b5ulYvhUWfA==
+	t=1796523835;
+	b=fH08V+yDSG2B+PqsqyHkJDyis8ujNx6bDnUhkqdZggdBUc82fOnbvQq9VpSwS5Hrx0lW
+	 ny7+3JOlA8S6jcis0qY2VY0tMqXmbH5aTGRRPC1JkryQNWEqoCz/xD601YRV7IYZskXK7
+	 DHPCxhV42JIADRBONwHdL7RV50pjZsUTx3ra7KH//I6FbDMLhbiSnSB8LaUmr8yZshkIr
+	 QlKxwS5+WgHW/lo146LGtD8zqn+YiUbXA3p6uARVnz/bK09p6JqiWF0y5kussHAovD8JT
+	 UaKStQwoZqLsmzNr+P8xgSW1Se9NUXZ1HhHOuhCkisve9zihsBsoqaEykFNkMdWr9Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796523418;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=SDr5dtMH5dCI6UYErGjWGxOLw7e3WhtBtkhZALb19Uc=;
-	b=hnnpo/PEP1iIH0oTSBW5316eziy8Cd/+hhcJPns2zRxyDDEjrCnrhy87AotiiOpf2fEr
-	 SsqyqzE+/n72ee0W7nc8uyQP6WUqAtZPDTkjXjfVC3pJ5gqAuw7GF+K4sekUYzuv2UMs3
-	 BBSetUhqJUV0WGvQemAxSZ196u6jYce4I51RkjXYPOnytwnR95MB5nZslSGBnWAVepxgl
-	 xdQYADMyrNKk0eB53/n2FCA8xhBsJ2mram455n2O/s4beei+aWzZ409veLHw8zbZrk2uT
-	 TRd0xvzAYwbJrDsoj8slLuK0oG/MgxWDEvb7vu3N1gvlmomRqrDXKIuDLqRWwGgfpEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796523835;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9oB9i/1vIXgnZwuFWR1IHm6XLWmycJ+gP5xAVPkkns8=;
+	b=ui6yizhI7KCR1is49pafkee4LlWX9KOp+ZyLuSm4/GU6eaxuZ4VNQwsTh8VQF/6DKdP1
+	 C3t5cWpMv5ZphKplk4vc/Y2CHi1En31rtWtsXRiVgI6m+y7WCbJgXyGA7hjumfSK98hSB
+	 Y6w3sJgJ8rEVK1QcKXPjybJ42ddaAUoWYicFT5WkrL9QtN1QPvCuTA2Zxefjse6UWKjRn
+	 WZCExanDzYDU05u87hbZWZWvGMhqL4x+cj49wi2AzzlPj/T4wkmgMCKc4V0X4bJUWD+VH
+	 HJb8vyx+I460kDWijV1v8s9uDQR+Cmm+bA7iqB6N3odvBwlei665AkLVTI2zgCOKeyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=hycvkx4h;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CT+HT5+t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578E6606A31F;
-	Sun,  6 Dec 2026 02:16:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 578E6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957B5606A31F;
+	Sun,  6 Dec 2026 02:23:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=hycvkx4h
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B62GeXP24039851, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796523400; bh=SDr5dtMH5dCI6UYErGjWGxOLw7e3WhtBtkhZALb19Uc=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=hycvkx4hECLsmR5FgM2yTB7lcxyy9GQJhlOiuK5bt2e48JSHD7/JjBu2jHfsgM/GB
-	 ahH7uujJwgrKhTghZkkIOJQPzZlzTaOBxSl2QG7z2YW1YKpS1hLZ0yDUUxj/Xfx672
-	 5TlNhvT27KumD9JUi9/rf7C2U9QUt6b85Zsp0ZUKrBTdYv1WyNqvfsRlpTkPOkKvI2
-	 buodK6lcTnu+0FV8lisstlFFTGAVjjVc3i/uDDqx2fLR0YvGDaBGkdb8veGFOxaxey
-	 PwDJyK8InU571b7QSGTxzVjofFlMbTzWvPbhjK5l+JfabooQ7u8eYpPiyOzYl+g+Bu
-	 jWLwOSEYkJ9TA==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B62GeXP24039851
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Sun, 6 Dec 2026 10:16:40 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 6 Dec 2026 10:16:40 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 6 Dec 2026 10:16:40 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Sun, 6 Dec 2026 10:16:40 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Mehmet Fide <mehmet.fide@gmail.com>
-CC: Luka Gejak <luka.gejak@linux.dev>, Bitterblue Smith
-	<rtl8821cerfe2@gmail.com>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "mehmet.fide@screeningeagle.com"
-	<mehmet.fide@screeningeagle.com>
-Subject: RE: [PATCH rtw-next v18 2/3] wifi: rtw88: support channel switch in
- AP mode
-Thread-Topic: [PATCH rtw-next v18 2/3] wifi: rtw88: support channel switch in
- AP mode
-Thread-Index: AQHdg9EwVPE5hvpt7UubJuPc4UpXjbdPR+yw
-Date: Sun, 6 Dec 2026 02:16:40 +0000
-Message-ID: <fa63723b921f45a9bbb9fb2d22bf19e4@realtek.com>
-References: <20261204092347.2233531-1-mehmet.fide@gmail.com>
- <20261204092347.2233531-3-mehmet.fide@gmail.com>
-In-Reply-To: <20261204092347.2233531-3-mehmet.fide@gmail.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CT+HT5+t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10A7A1F0092B;
+	Sun,  6 Dec 2026 02:23:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796523835;
+	bh=9oB9i/1vIXgnZwuFWR1IHm6XLWmycJ+gP5xAVPkkns8=;
+	h=From:To:Cc:Subject:Date;
+	b=CT+HT5+t3ZV08Av3n4oXDf6LjS4Wy8EOLvX2r5YYpJImHNV8BIyZIwNkxhCPSxO78
+	 uVzmaVaaD4EZnObv0jded3aIzjIBurFle6GupXh6G5EQwedb8cvoEw6C2uF+apAlJY
+	 DuYblYbg3B1WujyBPO5f0iOqitOt21ShX5BDkiPJJTmitt+tZt1/SQPve7pg0w4tDh
+	 G53JpQJihKJrNgLyb1X8hTL2PqE3CK8AM+nia/cwWZcK76AMRqEd5/NqAQIdScxkmw
+	 LIgD5Y5jwOrYOX6PbSDEjSP05GfAGOwv1Pme6Nxhm4qrv7AfM01wAo7xuGnBLhlzC6
+	 a1TCmn2RdsVtg==
+From: Peter Chen <peter.chen@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Pawel Laszczak <pawell@cadence.com>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Peter Chen <peter.chen@kernel.org>
+Subject: [PATCH] MAINTAINERS: Move myself to reviewer for Cadence USB3 DRD driver
+Date: Sat,  5 Dec 2026 18:23:53 -0800
+Message-ID: <20261206022353.2969462-1-peter.chen@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,17 +58,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Mehmet Fide <mehmet.fide@gmail.com> wrote:
-> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
->=20
-> The firmware repeats the beacon of the first reserved page, so the
-> driver has to count a channel switch down itself. Do it in a delayed
-> work that downloads the page once per beacon interval, set
-> WIPHY_FLAG_HAS_CHANNEL_SWITCH, and calibrate after the channel change.
-> An AP refuses a switch while a second interface is up.
->=20
-> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Pawel Laszczak from Cadence maintains the Cadence USB3 DRD IP driver.
+Move me from maintainer to reviewer.
 
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Also remove the T: entry. My git tree is no longer kept up to date, and
+Cadence USB patches will go through the USB tree.
+
+The CADENCE USB3 DRD IP DRIVER and CADENCE USBSSP DRD IP DRIVER entries
+both cover drivers/usb/cdns3/ and have the same maintainer and mailing
+list. They are only split by X: exclusions. Merge them into one entry,
+which also adds the reviewers for the cdnsp driver.
+
+Signed-off-by: Peter Chen <peter.chen@kernel.org>
+---
+ MAINTAINERS | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 5383f1070c81..a01fd659fa1f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -5936,15 +5936,13 @@ F:	Documentation/devicetree/bindings/mtd/cdns,hp-nfc.yaml
+ F:	drivers/mtd/nand/raw/cadence-nand-controller.c
+ 
+ CADENCE USB3 DRD IP DRIVER
+-M:	Peter Chen <peter.chen@kernel.org>
+ M:	Pawel Laszczak <pawell@cadence.com>
++R:	Peter Chen <peter.chen@kernel.org>
+ R:	Roger Quadros <rogerq@kernel.org>
+ L:	linux-usb@vger.kernel.org
+ S:	Maintained
+-T:	git git://git.kernel.org/pub/scm/linux/kernel/git/peter.chen/usb.git
+ F:	Documentation/devicetree/bindings/usb/cdns,usb3.yaml
+ F:	drivers/usb/cdns3/
+-X:	drivers/usb/cdns3/cdnsp*
+ 
+ CADENCE USBHS DRIVER
+ M:	Pawel Laszczak <pawell@cadence.com>
+@@ -5952,14 +5950,6 @@ L:	linux-usb@vger.kernel.org
+ S:	Maintained
+ F:	drivers/usb/gadget/udc/cdns2
+ 
+-CADENCE USBSSP DRD IP DRIVER
+-M:	Pawel Laszczak <pawell@cadence.com>
+-L:	linux-usb@vger.kernel.org
+-S:	Maintained
+-T:	git git://git.kernel.org/pub/scm/linux/kernel/git/peter.chen/usb.git
+-F:	drivers/usb/cdns3/
+-X:	drivers/usb/cdns3/cdns3*
+-
+ CADET FM/AM RADIO RECEIVER DRIVER
+ M:	Hans Verkuil <hverkuil@kernel.org>
+ L:	linux-media@vger.kernel.org
+-- 
+2.43.0
 
