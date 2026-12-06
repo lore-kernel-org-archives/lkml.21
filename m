@@ -1,107 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796555051;
-	b=BhoZE6SP4sY152g0ywmqV9ef8YDhBoXOsZY2AhSCoVcDlGwtq6hjZCkx+AauQEFg6VS2
-	 eSiKMv0Pweny7HUtKSGQvuhENDIp4nevji8ei9CoRs+QQjvrncdt3aXMXAjzinI9yN5sY
-	 AsBaegQmgWia9DDy61d9papMWxiltC0xwzE9hL7UbY0VIzEsFtRfDMicZlIgl213yWa56
-	 KI/amp1woDqsa/JfpzBEPXvOwZcmSsf2ENeaCW71TRUjmMWJausToYt9sBtTMoWbVk3C3
-	 u9rbaTUBjVElW1nsBFGmmMk+huVnzuJE8Xw0RJF3ndI962Ui401dUXALIyeHxK22e3g==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796555046;
+	b=Ne4J9XyPFzOaT1SukPUb2AB0b7STAaAfkTxTu1a3t6lQkXv9QFMQfyxnDKm/MjDUtijI
+	 n+2ZWHcRuspLGAMgfzaVkWj2RkS42fngGPYAaNXx3NV+XyvYl1NmefbIbUKK6PYuv+hQX
+	 gPfmAZ0/E+NC+x4zvFSwBJvrxkz28W067COudI0EmPhxUX51spVI6rWADWkgfeVcXOVhu
+	 W+XO2K5R00+GYsBG6S5x4eq6P24A0uNRzUXZR3yaLmna0Yv9j6+hp964wGcC342qtmENk
+	 kd6UIYnCUV5uxl+A/1DaDZt3EPWrK7oI8Q8Zq3FwDBj5rZsiawAoTStSZ78lqHuxsaQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796555051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796555046;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=g7kQCg7z4TETNV1pkpv2hAHId5cFTJXz7kPUVFMLEOQ=;
-	b=JryVhY4n49cYfrZiIhnWG3CsOG9CP9Ut2pyUikCsZQlb13MZI/bydrKo46blxECO+S69
-	 qnKeQc5w+P8QbSehs6XJVUE6PhsZUDHqrxBx1asumEdL9ipjCa+fG+kl16/ocWaxTFWmk
-	 l1M6rBTaUcd3ggTasZ8NrUgQisU4zFOH88xb6m06vMWrOFU0k1Gneqr6QfAQ+kmmQxSRT
-	 xoolDRtcEcoGcgAfrwUN+yLNDdFijIO2MrsEv5p4uYJPBUoEA5NIpjmj8yBzZoS8fc1gq
-	 nG4UNXhW9mjmyaKbp1ZKfWVcNfdQuE9DsXcGBpwLBNkosWtU3fVjNCcWZYGqHNFg/sQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Yyx7mjYrIb4mtg29aTmv1g362qjs19BUYbz4l+r+GwU=;
+	b=v9Jiyt+6M8EFQZEtNQ5K9GsxdDijCL7gPpqPchz7UWQoCaGgO2jMwzDUBAv4+YN+Vh3d
+	 v7ZjB8X1fKTv8X4AmGSlzZBWa2gD8ukhIUj5yZxMRNNBBUqNRiNZPKPumDw6j9A0wMPnG
+	 uLRz04+b7RgFD7ZXkl9k1PJf1OpeZSAcW0hdlOGybWkvgQQWyA573VwkHMggXS1D/NvmC
+	 pZyrMnN185Gpe7bh+Ui+wdsjIDGy+a4Na0Hu1eBIVdFbnrWeBALHUcIUFu9s6GRPBLxWc
+	 hM6AU4uWTbEBeuJNHpaZi+kl4arlqCgfKY1IarDIppakvmwm0LMlQ5PlcYUsPGZ0zCw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nM2m7+dZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LZeclsGr;
+	arc=fail smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F2E0606A332
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 11:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F2E0606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 713EF606A32F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 11:04:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 713EF606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nM2m7+dZ
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso1820097e87.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 03:04:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796555049; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LZeclsGr
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso23769195e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 03:04:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796555045; cv=none;
         d=google.com; s=arc-20260327;
-        b=EjIemj74yQ3e2/h2RFrhO9/0eAgNVIDmMM2Aq5kngZV5lumbtWk1dXHHwv9+lnMzR/
-         iWPNPX+uViM/8FHJGU0pM6jatxQ6+RWLNGEo06vDimxba87EENQbJW2t0O3JwYuo1Ow1
-         DTvqNOS967TbteG11N1R0a1EqFOiRfTIYT2zqLrtUkBlTZPIU5hvgwVA9rgFPE5L64G/
-         LS6uetUhtxOk42tFbqSBVNZZ7IdzhYBZL6o9lR/7EnG4tTJl/8N12CL8+I/IQhqCc00r
-         cA41OXAGP01mLmMmEAUx+79sBwLVCNR6eQfpe44VAbxjkcNzdQznnhXrY11LRhoF6Vla
-         zsTg==
+        b=fivXbkRoOkR47wzdO8Ku4Y0ctg+q92ce3zYzmZ0MbJXs8LfXyIQsh3eSgn9gbMP+vd
+         9u1qjAqu9w5PJD1y2CCAJzhvC1fbGMgEY4HzIe+gumdKvbmDjol66bJ2c6OCdWbweMXf
+         uADzql4iGJTE490tQsWRe4Yz3CvL1wUK8EfYUkl28d2yB3AJykP24nJ5J5zPdrzXYctw
+         kqXl9aRb417uFkNdLBq9FsZNLsp5vr/9jdmET8YcCph8osggs/J8B5XJWJGmkU6CFgd5
+         GO21iELsHZqaOgnPW1h49yZs3QquXmGc9yuAabsvN4oCMB+1Nr3l1pQzvYPOPf3fPQJc
+         hiaw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=g7kQCg7z4TETNV1pkpv2hAHId5cFTJXz7kPUVFMLEOQ=;
-        fh=nRl+/BYij2bz2g98wuF0eWg/MdY76HSWfGsk0YHA7d4=;
-        b=GVD0V6OIPIUbbiKYaJfU4AN0LIxoJF0YtSOGW+yfT2rTkidWjrbgKWlGnQtZySBw5f
-         2a1E7OYsov84ldRywBI1c7yIfKxnIEkNYOJA3kWdABCnsAdp68FetFYj+mZAhJZG35o0
-         g9YZUsCCwKywzsfwXFx4QJwuCR64TtFaQ7QXkff6YL0u8Pe4uLdZgdrkzuCbikS2WegA
-         CSeLVuE1zV5CEbDEwikOfaaTTVIv/70D0KdzvjlRpkII6/qClCRf0+KoQ4MwQ9E9JDxp
-         Frbm8RbA2g8Aexf4Q8WASrDXsSgjpbVas8RZINEFt0UPQ/vHqXvgAi1VqG2GJRrPht7L
-         vTUA==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Yyx7mjYrIb4mtg29aTmv1g362qjs19BUYbz4l+r+GwU=;
+        fh=k7GCzgjsOEdjIyh/c8SoAZxFx5oqwrFDYVXpo+dIDNI=;
+        b=W+lhyGA2AqiIQBt5yZ8lZxoK6BsdSoRJlCXOrPSexl02+M0OSpvFooYmiDIOE+oFSk
+         IEyQ2CL9/p7jSJApmbEYMhADkboQUtDYka0OUqwpYwQ+0EsuX3jOtrVsp+OGb3JqQT4z
+         W00heR7NKvqSSfSROgPv6kpQhWA0OF1T0gykCbLqhkrzcjP3hqcyM8Obp87y5ERAYUk7
+         60kY0BYfnrgfSpQAc2XoRgRkywu7KoaDJJTi2vxis5KIX+dNdCLk8rgFBM644PN853yN
+         0WqRxz9BmmX8xiFVEzjAeRdePkY6w4WziUD+bxTh+V6zQtQmi7mCnWIrnKVJnIctvJml
+         XP4w==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796555049; x=1797159849; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g7kQCg7z4TETNV1pkpv2hAHId5cFTJXz7kPUVFMLEOQ=;
-        b=nM2m7+dZO7O2/ZUmcRmX32yVCBuR/Nmu/AttnXpJGhQGWbwuDoTHKRVE71ufvFOO0D
-         aQyA7S8NyNj2tuCfH6rOSlb0qZoz6A3/3cP4J3hjX7u8lzcpjKRnM3y4myrPkoPE4KHO
-         WmlP4xRGWzjFAwlbCxxn7xsr/VhKAgw4iKATRsGZPDF+YRYx6l0nvqA5mH8kFKVJF9C7
-         x/sXlxw5PSL+0mwg5RCCmu1ONpS95nSP3XAJ2jWW4gpgfkD7NhrZkVvyO2LY+k4hnbgH
-         D2AQ7Rs9rpFrKFTh6Yvp3NgSlwKKPEap8dAkB/U+CXdj/puQhDWlH2LmZzCafV5EUxTC
-         VfkA==
+        d=gmail.com; s=20260707; t=1796555045; x=1797159845; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Yyx7mjYrIb4mtg29aTmv1g362qjs19BUYbz4l+r+GwU=;
+        b=LZeclsGrdJ5UTivUuVgNIlBmz0oyedcWKntQQ8WheLxGTIKQWWnjkEwfEB6IFH7kLR
+         LKwpqIMkUajtTJFzCRIFj2roPBrTNn9v1Nj+9S2RI8lF+wHM38ZWNClT7vekrzZSJG+X
+         8IOKGsCx9R68UM56Q6Z+JmExw0b1SYz5kqJYggMRTIYC53Zqp0KAcNp+67tIlGfqtXtM
+         ZokRO2YQHThbF1mEkyQvJNLfQGMmJKsSUI9Ba4aQ9juhMeMUhrv2fAPt75QJ7FVVcXQl
+         phWyFHHCCm4AyyYdhjven/n0WKlYkBDnfC4UM9lPmN5KThD+3D9aYBY3vcI8SUwYPAy3
+         rr0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796555049; x=1797159849;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=g7kQCg7z4TETNV1pkpv2hAHId5cFTJXz7kPUVFMLEOQ=;
-        b=opLXaBYVSsD9QfZHZhsokffMCgn/WOl/hXnMSmws3qyyiyBFaHpQ5uB50Yd+f7y3n7
-         bbbdCErGbyyOlHGKbax9n9DGlZoIG+AF5n381+Ns0fJvSXxILpASKVx0bQOai3cOfiGR
-         mzrOpTSJOsPPBxksmvQCgCLX0Wi6eUrG/Y6UhTUQEipceVvj52e1NIqNmAhFwW/4/U6M
-         nIJtNdpWrNfb/UXutD3z1mJS2nPTc9FDB7kT87D7rR7bBZgvRyklCpSK6cQCoetZsVbg
-         e9y0CFWFQPxA2vIgpI6T5WfHPhuRULYbwMY12bEYFUFTkVYyP3LSSz0uSRLXhbkRHeCz
-         fdWw==
-X-Forwarded-Encrypted: i=1; AL+hErFOZwWzvoarGCA5X9DTxLmqaWQDCHZd42avc/I2Sg0FNfRm2RcmveAjOchBLsQkNDWQJ8equBl953cpa30=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJ4VGsZVUS22K3/hSuJUekK3edLMShtKGFoPod82+s9x0OvO7M
-	QxSI6UQRVcVzM5tRzjaiurcbhx6THDfFnGM7PTrOovaVuHH10uVqMS1UImI+QzByTWBVXeOT40m
-	MbJEPYC7TpGtOjIcDw0PtZ7UmcV96oYg=
-X-Gm-Gg: AZFdTZeYp5n7DRDDJmun6YHBtNcG5ZBv7ILAszU3uhZslRCEwNZdl6HF7ozP8PyX3FQ
-	4zPaV2NDuEE/C2Q3Tjcz0IYbbdUaF0Hg+o4BK9ZQvpH1/QB9uqloD/CRM4wgUxqGq3s/fvkOQq8
-	Dl65enEVaRMHuvylLhCQ86pZrk+A/J9A/tBu+VidLL68HdMWkTv2UepbMpa/l0TRqpIeMbJgvYs
-	ZyWtIdnWD2dSvX5ZbK1f/HmemPCp+iqvSSBYPTbgGqpAgzzxKlL29kgf9Ww4+YFy4UePZGeH33U
-	CuF9OkwvUisgFzo7i73iVuejxn60GJCBvsY6LOaX3vVtqKtyVnW+UU5nvfebfIABEwcRfPHwIU9
-	yKw/Vgt1TAd3cb21NypvSLgbzWT0eyYL8WY861JpbrgjT85oowOitZYNcP6NymR0kTfajEJv7Dv
-	uNDM+DXAZRtWQ9DLG/pQRPBT2aFKH9jEIPHSnBeEkXWz1lhReuCozar2ECwumRLL/V4DBd4B/7w
-	P5s469HlSCh+zN5RGCh6g==
-X-Received: by 2002:a05:6512:3d27:b0:5c1:ac31:b13b with SMTP id
- 2adb3069b0e04-5c386188688mr1757075e87.32.1796555049083; Sun, 06 Dec 2026
- 03:04:09 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 6 Dec 2026 05:04:08 -0600
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 6 Dec 2026 05:59:45 -0500
-In-Reply-To: <179655462622.3307.9541314615601036808@kernel.org>
-References: <20261206105215.479-1-luob87709@gmail.com> <179655462622.3307.9541314615601036808@kernel.org>
+        d=1e100.net; s=20260707; t=1796555045; x=1797159845;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Yyx7mjYrIb4mtg29aTmv1g362qjs19BUYbz4l+r+GwU=;
+        b=Vro14Jl72qfo7dSdilEjpEtiByxXjcNEMyABFRg8vUVno7IiUhFAzlOdfhFA2beiJs
+         7yyCvF4N08ZpYX483nu8G3cMltgjMwmUeAsTn6jhBHH52GfrtxPRsi9eRUP4xMTEnz3a
+         jbn1r2gKSFNogCZ0Ey6gj0yco69+IL59qi7UTp/UhbQTkUd+xOP0ZhyaL0jQKM9hs/3I
+         g9e4C0zKb/OUL94CKxP1j8HubjWfpJPLf/+rLEn0Im1CYwk4+7aVH2m888uLSbBigmjM
+         726cDAwlIdL5N+5FD0JFODuZ+zfvTnZw7VtxcJHBxbKEAQwna+uExL6JFlHhrMLhgwc/
+         PWaQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQzllPwdEVl7D7barmksqqVzdf/RFlgUsIhjNrexPwoi8RdxbN0FbaC+sGua8EDkOSvNFTZq+5o+wOm34=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8M96zKfLAWxlnz967DooWWusqYH8ya9XW7/1tOXpWCkTkSGwXC
+	Kfaep6RtHuSTBevTle2rCsyBHatOMtMqFUCkrNouPrb0MllFH4/14LuMBh5VgpGu/JtoIR54bWZ
+	j4w0JdWnFn6g0XjEUN4gYp6t7RnLx39A=
+X-Gm-Gg: AZFdTZfva1u6f6IJ0APxAfMzWptVEHCyd7ovfOOon79y/2/1HU0LsA52D7femgPDOll
+	b9v1wVYBJdQm3CR03SIcgnwiQgvomn0+lH0hQiC7WIwFE1t5IjZn7VuvWwiusMYDLh2KhOlAKmw
+	vbiaBmUQ3Aa/eOC8SEqYY6zZE/uEjtf2vU+K+gdTnP/h6mlKNlSA2LxehvKJzEUhnWL5g0AHoUB
+	5mXHiRd7/4x0hRJE2S9AD/12pgCsH6srp3O35LCiNSyCcHewpc7J2hpoDuGADdWwm6h9zfPYnlm
+	LF1RWwwQXT7QeS+qnZKIGxA3nrgZC6tU2DS8ZDGNIpBDwqgcVILAafXEVOIxh0on5j1p36SduAA
+	tosIQ2hFua3uNpY5DttEdhiTCuGBHXbPBhcZtPYYDZFNX8KEYMQ3fDDWTdko=
+X-Received: by 2002:a05:600c:4703:b0:4bb:e561:dda3 with SMTP id
+ 5b1f17b1804b1-4bbeb8c031bmr160637675e9.23.1796555044559; Sun, 06 Dec 2026
+ 03:04:04 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,55 +104,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bin luo <luob87709@gmail.com>
-Date: Sun, 6 Dec 2026 05:04:08 -0600
-X-Gm-Features: Aa3M54qv7kp-ccFgxEqgLCmWzNuo38hhQkEThhY56OSWnpCtonGYi48tE1qz5b0
-Message-ID: <CALa7h7FbseMt91MpFfbreHfxiBuL96P_=-bExSWK6-JJObFZug@mail.gmail.com>
-Subject: Re: [PATCH net v3 0/3] nfc: fix LLCP, nfcsim, and digital teardown
- ordering races
-To: netdev-bot+sinfo@kernel.org, Bin Luo <luob87709@gmail.com>
-Cc: David Heidelberg <david@ixit.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <179653694340.214440.15590580887677535982@skku.edu>
+In-Reply-To: <179653694340.214440.15590580887677535982@skku.edu>
+From: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+Date: Sun, 6 Dec 2026 20:03:47 +0900
+X-Gm-Features: Aa3M54rn9r2yaAckvp8ako5P14B3QrYgZwVujx7yLd5zp8sKboqn-axWim4_j_U
+Message-ID: <CAKFNMo=x9wOcaaU=onYGB9JsCt2kboNXLT4BtOhgbdfQ5=7eFw@mail.gmail.com>
+Subject: Re: [PATCH v2] nilfs2: validate segment summary sizes before recovery
+To: Kyuwon Cho <kyuwon.cho@skku.edu>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: linux-nilfs@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Sun, Dec 6, 2026 at 5:04=E2=80=AFPM Kyuwon Cho wrote:
+>
+> Recovery trusts ss_bytes as the initial offset into the segment summary.
+> A corrupted value larger than the filesystem block size reaches the
+> BUG_ON() in nilfs_read_summary_info(). The ss_sumbytes field can likewise
+> place the recovered data past the logical segment.
+>
+> Validate that the header fits in its first block and that the complete
+> summary starts after the header and fits in the declared log. Document wh=
+y
+> the lower header-size bound permits the historical format without ss_cno.
+>
+> Fixes: 8b94025c00f9 ("nilfs2: refactor recovery logic routines")
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+> Changes in v2:
+> - Fix the NIFLS kernel-doc typo and document the historical ss_cno lower
+>   bound before validating the segment summary size, as requested by
+>   Ryusuke Konishi.
+>
+> v1: https://lore.kernel.org/all/179621427629.2668950.8242567196312880856@=
+skku.edu/
+> Review reply: https://lore.kernel.org/all/179643157802.1720721.3384841973=
+123776085@skku.edu/
+>
+> The issue was found by an LLM-guided test generator that we are
+> developing as a research prototype.
+>
+> A reproducer is available on request.
 
-Here is the discovery and reproduction summary for this series:
+Acked-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
 
-- Patch 1/3 ("nfc: llcp: fix work and timer teardown order in
-  local_cleanup()"):
-  * Discovery: static analysis and AI-assisted code review.
-  * Reproduction: theoretical / not triggered into a standalone crash
-    without delay injection.  Regression-tested in QEMU KVM (KASAN,
-    LOCKDEP, DEBUG_OBJECTS_TIMERS, DEBUG_OBJECTS_WORK) across 200
-    nfcsim load/unload cycles with active LLCP links and against
-    tools/testing/selftests/nci/nci_dev (8/8 passed).
+Hi Viacheslav,
 
-- Patch 2/3 ("nfc: nfcsim: stop link and works before unregistering
-  digital device"):
-  * Discovery: static analysis and live QEMU KVM testing.
-  * Reproduction: triggered live in QEMU KVM on an unmodified kernel
-    without delay injection while unloading nfcsim during active LLCP
-    traffic:
+Could you please apply this patch directly to the nilfs2 tree?
 
-      BUG: KASAN: slab-use-after-free in digital_send_cmd_complete+0x76/0xa0
-      Write of size 8 at addr ffff888007d9bb20 by task kworker/3:4/66
-      Workqueue: events nfcsim_recv_wq [nfcsim]
+Thanks,
+Ryusuke Konishi
 
-    Verified fixed across 200 nfcsim load/unload cycles (29s total,
-    zero KASAN/LOCKDEP/ODEBUG warnings, zero teardown stalls) and 30
-    rapid back-to-back insmod/rmmod cycles (1s).
-
-- Patch 3/3 ("nfc: digital: stop works and drain commands before
-  nfc_remove_device()"):
-  * Discovery: static analysis and AI-assisted code review after
-    observing nfc_llcp_recv() callbacks running during nfcsim unload.
-  * Reproduction: the nfc_llcp_local use-after-free was not triggered
-    into a standalone KASAN splat without delay injection; regression-
-    tested across the same 200 nfcsim load/unload cycles and
-    tools/testing/selftests/nci/nci_dev (8/8 passed).
-
-Best regards,
-Bin Luo
+>
+>  fs/nilfs2/recovery.c | 16 +++++++++++++++-
+>  1 file changed, 15 insertions(+), 1 deletion(-)
+>
+> diff --git a/fs/nilfs2/recovery.c b/fs/nilfs2/recovery.c
+> index c384325a57d0..f5e0d86abb0d 100644
+> --- a/fs/nilfs2/recovery.c
+> +++ b/fs/nilfs2/recovery.c
+> @@ -208,7 +208,7 @@ nilfs_read_log_header(struct the_nilfs *nilfs, sector=
+_t start_blocknr,
+>   * Return: 0 on success, or one of the following internal codes on failu=
+re:
+>   * * %NILFS_SEG_FAIL_MAGIC         - Magic number mismatch.
+>   * * %NILFS_SEG_FAIL_SEQ           - Sequence number mismatch.
+> - * * %NIFLS_SEG_FAIL_CONSISTENCY    - Block count out of range.
+> + * * %NILFS_SEG_FAIL_CONSISTENCY    - Block count or summary size out of=
+ range.
+>   * * %NILFS_SEG_FAIL_IO                    - I/O error.
+>   * * %NILFS_SEG_FAIL_CHECKSUM_FULL  - Full log checksum verification fai=
+led.
+>   */
+> @@ -217,6 +217,7 @@ static int nilfs_validate_log(struct the_nilfs *nilfs=
+, u64 seg_seq,
+>                               struct nilfs_segment_summary *sum)
+>  {
+>         unsigned long nblock;
+> +       unsigned int header_bytes, summary_bytes;
+>         u32 crc;
+>         int ret;
+>
+> @@ -234,6 +235,19 @@ static int nilfs_validate_log(struct the_nilfs *nilf=
+s, u64 seg_seq,
+>                 /* This limits the number of blocks read in the CRC check=
+ */
+>                 goto out;
+>
+> +       /*
+> +        * Validate header and summary sizes.  Allow the header size down=
+ to
+> +        * the offset of the ss_cno field for the earlier format lacking =
+it.
+> +        */
+> +       header_bytes =3D le16_to_cpu(sum->ss_bytes);
+> +       summary_bytes =3D le32_to_cpu(sum->ss_sumbytes);
+> +       if (unlikely(header_bytes < offsetof(struct nilfs_segment_summary=
+,
+> +                                            ss_cno) ||
+> +                    header_bytes > nilfs->ns_blocksize ||
+> +                    summary_bytes < header_bytes ||
+> +                    summary_bytes > (u64)nblock << nilfs->ns_blocksize_b=
+its))
+> +               goto out;
+> +
+>         ret =3D NILFS_SEG_FAIL_IO;
+>         if (nilfs_compute_checksum(nilfs, bh_sum, &crc, sizeof(sum->ss_da=
+tasum),
+>                                    ((u64)nblock << nilfs->ns_blocksize_bi=
+ts),
+> --
+> 2.43.0
+>
