@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796599042;
-	b=thbgQ75wSqCWL2HE/uoi0Ly10M5XKjpV0/JOHeAnMFnjzvDObjYoI51CA43iJ5aNjHGk
-	 XqVyKfIWKKI6oP4tYruJvlZMxFfQJ+uBIoOeVFKu7KmSQ7mV7qv3GSsS3OzAVja/+/aKE
-	 CQoepEeGs/mJKwehVMRlqMXiYrFzSo03DEEQgR2KXmrcpHcgSEWWE+80jV2yjQ7SNK4wW
-	 uD8dXjmIZJ/vC0J1HKlOlyLyJwnF5MVCjkLYC5OnnOEIPFc5fJcTo3XtwH0XiUPGPUbLx
-	 95jlME6t4ez8bAs+/ZS6fLrKC87QiMRtLr16iJNfiRuDS3eaSKSyvl6ow7tvAkQ1LWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796599042;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3pBNL9ACE26eF1AsThxEl8zyYCA16ez0oxaVTpGLBvU=;
-	b=sDle1f0lmfWfA3Z9fa44E3riSixeqlrVrkabYaEoQwbnNehntiLLlQdTEOqZwL2G8bbG
-	 Oda2yPy8Rb9Xuato6+hFfFkzlum2Reu89tiTrSKOLWBs6R4bN7NN8cFjvVvNL8W3R5S6I
-	 BtqPrv9s3Lg5YD4A/6Q3PtXsO+rHRSeuuOF/1sdDBN81Owcpr7n9FjJXPnZrbV6eaoty9
-	 6g5AozVXd+dfRS0RXUG9WYIHoqcpP1GCu0RgQqZGU35GyB8X2dcHc6F41epDJ5xQ0u6eE
-	 nMspynkqaq+2rH9rlTa+JsyIWZOzW2BnZcEPU3waYCm7KtoJ3EpOjUFjtLAgE1nbkrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CymHG7lo;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796599043;
+	b=44sHLiI1n/iiQCih4F0vRciV/ZKVfn8ulJOtsTofB6rSNu6FnYoQGiVHzukkbjgNJ8jT
+	 vNkLMtSvfs3KAYkNPZSyo9A87o4d2J5HiLQROF12SY25MFsfOxJybOwWi4Zio55jL+LLT
+	 9jwF+QLTTs3UJnSYCVoxnNc+guI7ySV3O6PTKfqJBIkvKkyn4j174ZmMOd8cOY3oxHS+d
+	 0aOSIU7Vd7YhTUmGWQjuyJJH8mdUTkXVWjPGVy7qHSTGaUqs/hP7/VN+HBzI2ZOb2Cx4o
+	 CKiu3MzL32G/4bJ8/SGSNL660x05k0UAFfJEXatUtWHjr5YSXRuF9LntPZYt1/vBJZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796599043;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AipVokrVZRi7v9HBJ1Zfgjszsa0CLvivcHlOeml4FhI=;
+	b=aEDNvxMC70hYSDz5fQr/ioaw4leatpqSij/M4Z81Q3zbo+lQUqn7MV70LzESQGFx29Qc
+	 A3WN0GTfQEXC+sj7BbHx7N/8Gz3wx846S1V6WhGNe39F/cKho7tbMTKpTFCAO4OAPRoHA
+	 tilLbddds3aJcPzHnUVOzR+oIRGLYNlAlBShEwsULWiW+OkaH2a/xSvibY2uzxAYfTBC3
+	 23gWA8X5yTFdglm078nLrPAgGAzmazd61Dw3TwR0HrTl2X19/lBgqhYhCdZy1bAleEcJN
+	 BNdaFbj3t3CHpk3eEO4I9WxjhlXkh1XPa/zag8BnSx9GGcWfvARm+f1RmO5x9YfFwoQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H17KjV56;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66CF606A322;
+	Sun,  6 Dec 2026 23:17:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H17KjV56
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796599043;
+	b=rLrWA2K1oXk7CYssByQaKwsbAMXhtLo7vsoTwAgN0x7G1PcSYGWo/0ORpBS7aNsjS2ME
+	 HqzLgdPqnJfGgdXOQ2Ko6c4ncQ1aTZUwts6gGdGQBCl4L9NV56Fzp+AoATZH3XIicQXuT
+	 hwY7ewptbCPtC6g+3qC1o+QVCKd+IvF2LAlB6OAXHyH487LYFsgitsWVL0hlqX9ifOPFo
+	 NQfrJpThpbMu1i8eIJExEE7eiKLweGUXlPrUT2BZ8zIJbkGv2QCJ3TpagpM4bPq9MRug6
+	 Mflg70mujQ1H8ZYM9AYjqKJ0PXQDuJMD7YaBG3jEXUyxjbF/ZcZwU1SXHfPuC1cJxvw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796599043;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AipVokrVZRi7v9HBJ1Zfgjszsa0CLvivcHlOeml4FhI=;
+	b=0/KaJbA0HhAXh7GvHWnLQfpD4LZLhM+MurTNEWWuhRfT6mn7d4zz93weoimHASWcXx9B
+	 uh3qKIdyb1pBvsYHjOxIZ11NVtpOUnIUjYyzjbwfLx96Fzo9s1bvAxSaoCn8nLmGNRU5i
+	 LtdoobNqMP/nT7Pg2wwX3ZrapLI06a4YTB+3SKWLrhXGBw9hhSVbIGuStjZnWA+Ubp/HQ
+	 8LvTDSmi0iKp+rjQJcUq6ZYpeDkZOtp/cUOprP9umtgAaH1Wt3V9QxsBeo0li02fYKs2d
+	 1r4HLSc9a1VtCD30hANokha9Qcxpk/Iy90WrGj6KJVA4Pnj7rZVzwibeZio5oohvmyQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A344606A336
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:17:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A344606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CymHG7lo
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so28432985e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:17:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796599040; x=1797203840; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3pBNL9ACE26eF1AsThxEl8zyYCA16ez0oxaVTpGLBvU=;
-        b=CymHG7lo2hIV2kyATSLBU0+IcE8mgGRf7qO5F5cflNIWLz8caPVy1zTaUJL7R0uMXz
-         lzpE7b+uRHtHTVewnOA0eXbneQLZtQ2V2BzeaBo5pf3GFc6AHhsH3QZbNUoabL1AgqL4
-         jZbMOAYsX2giSiYWnT4Az3Ffmos0RseOZo5Ow3+bv3chxbMyv3dcgly/AEuXCECOs78j
-         4UchTVh92e9IgRnYqUHAI8MhaE4nyvs5GemV/ygDMuAusP/bq9sF6vO3XWFRja3G8usb
-         SSZ+mqX2JDaQFc4WKcpgFTv/+TNGCYhDwgnwbhe/NUtdqVaBxGMdwnMak+sfokjftZSd
-         7Dsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796599040; x=1797203840;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3pBNL9ACE26eF1AsThxEl8zyYCA16ez0oxaVTpGLBvU=;
-        b=Qw1d2OlSwpGJZUVZLkX/8BxYBEKDyrKWvLpxCRrBMKLS5EXc32Tgny73B7Rkk8z4PQ
-         fdMUsx05STmkJni29Bbfa7FEEttK0ERZAXBZnbPOAYem54aZ6cCy2MGL3LPpYi6ZzWpe
-         uKAupQMycU9Y/ewjEPBYNmIO1TY4/M19e+F8ZbLNh1kS1Wy68wpYtBATjcGv8z+PjlQY
-         qKR/3mXTDNNxJPJ3TfdW44I+FbiOlfqlJSFXUMW7sfrL4bbw08v9/lrqbcztCxQjUfub
-         4hujJ9/TXlS2ppIT5BtanyZrJKrWYNrW2ze/lDRw08lQ9f6ZF2+kKUkIjfe7z7HI39hj
-         n+gQ==
-X-Forwarded-Encrypted: i=1; AL+hErETHUvChKnNa+uh7cP5a7rYjmhicIBgiiJs5CyZMb63SNhiWOnYZQqBlk3c1EAZqk1uRgocpQTuFdhadNg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Jv+nrCDB2L+HmdQ+3wr/9V2Dkl4watGIwU8vq3vnhaXG4DlBu
-	wkxkuhOP4/QlXgVVbnWzwZaoflF+agngHyoPH9VYo8iRAO3Yi8khVDlH
-X-Gm-Gg: AZFdTZdKBM573Lup5dgKdBSnQp0MmC7lMvnlzrBJrjhTtYTHCjopmGKduZcZkRmw9Qc
-	fQZYva+b5oCZlpdjm2z2545nImcNs5+BCnW/lMHQMkylHHlRl0rm5bJlBdA5a4Qcq1eKq2hH4Xi
-	HbBeWeYH2cjTqo2SQwoLeIanO19NSsJddFr769SHTwJGAa1KX3jv35zIqwSdn7/EXlsY74NQmcD
-	6YAJvLLjk/Ku9eVPxtCE6s37FqSPnkJQhok5r+4ie5sbmBFAKTkLXgULkLZlgJUkvWQgUNpPX9z
-	6Fk01BDlJjiTvstzKQa7cHj+UBCJyJwg79PvxU7HzzpOg5j0ey/aAXdF8BP7bx51nsZvB2k2q2X
-	iVOuOQdgyiHbx9k3JhDiUsKD/+oM+mubt4kF/Fc3XY2op4hkAALZQGewndQBZ3R+ZXMUJJpaKeP
-	ZimKrjoHO6jdBLmFsh1Jm3w1ELjgE9E9J66tGpU/ALpjT4sVKvXMxvO5x1mXXl0ACjgZpfFMJUi
-	u4PsKkf5upAvv0Wt6gnKEKZ+j178e0fKgCVeNmBCWDN3u5p4AiNmTJ0bB4zjZ2fr+xcwMVvi0ZU
-	4gyAjcXuZdFTs/3RYWvLWMNF0rgB4DZLhLoC8voSNpEAdvMCn4EO9i4OpNcDoUkBWFeuC+p3uQK
-	bGxfKIS0GTVgG+LNIl3m5K9Qw38bYooG+IN8IFS5UxF7m22lg9iegMyYA6r9v4L40UVSuP372u9
-	//2dJM0Sy0Sz1Wjf0Yb0PPo6hJubWre9IIrv+fPdJQ5a0Cyy+Q286gYOb3/qzg4GPjtn0tWx+5+
-	/kyt5PeY3gJY1fBsg==
-X-Received: by 2002:a05:600c:3b1d:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bbeb8df168mr163015485e9.33.1796599039648;
-        Sun, 06 Dec 2026 15:17:19 -0800 (PST)
-Received: from longitude (2a02-8434-fda5-4201-6c6f-935b-8877-4967.rev.sfr.net. [2a02:8434:fda5:4201:6c6f:935b:8877:4967])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d6asm19709978f8f.25.2026.12.06.15.17.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:17:18 -0800 (PST)
-From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-To: mhiramat@kernel.org
-Cc: rostedt@goodmis.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] tools/bootconfig: Return success for -h
-Date: Mon,  7 Dec 2026 00:17:06 +0100
-Message-ID: <17d6828e190d1e18e7db261d756ff15d27fd0309.1796599025.git.edumucelli@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796599025.git.edumucelli@gmail.com>
-References: <cover.1796599025.git.edumucelli@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 788E91F00A10;
+	Sun,  6 Dec 2026 23:17:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796599043;
+	bh=AipVokrVZRi7v9HBJ1Zfgjszsa0CLvivcHlOeml4FhI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=H17KjV56I0NvCHlW5thKl1MNWBRnZQZO1LmaoRSAOotNPMTTPpYOIBBdJ9BM0DSZ5
+	 9PD/NgHz0ueAVS5+G0iHS4aL3f/IToYXLaqoUC8a629wBry4LFMWlvuSESXQ92/MUF
+	 RKHhT8lWghAwV5VoiCTdSQbmD58T781xQNNnnxicpdm+DlfgbJ3Q/sAzWOVwvRbM2r
+	 W0RHBdw4BIwOc8L8l64iVsiE5pAVebZbhvZJNG7pdsBPk3SnzC2Wigj3np827jj/Xd
+	 WJFxMGN4XnXX34TakUpuLkaRjVLPeTmmxpYU5go+wr4GcKNknQ6ZGSXvEVRTVJIvS7
+	 eL1STJHa58vMg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CBD8E50996;
+	Sun,  6 Dec 2026 23:17:21 +0000 (UTC)
+From: Patrick Fischer via B4 Relay <devnull+admin.tsv-stahl-riesa.de@kernel.org>
+Date: Mon, 07 Dec 2026 00:17:18 +0100
+Subject: [PATCH] ASoC: tegra: Don't report jack events to a freed jack
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,60 +82,250 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-upstream-tegra-asoc-jack-v1-1-462865a0d2cb@tsv-stahl-riesa.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm3CjGZAr2Jc1KFAMQJpB0JCu
+ LujLt/i/x2MVdjgVuygvIrJNGa4UwGxp7FjlCYbfOmDc97jMltSpjcm7pSQbIo4UHxhc3aXOpR
+ VaKsr5HxWbmX7re+Pv215DhzT9wfH8QGmd2oPfAAAAA==
+X-Change-ID: 20261122-upstream-tegra-asoc-jack-d31486076f79
+To: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Ion Agorria <ion@agorria.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
+ Svyatoslav Ryhel <clamor95@gmail.com>, Sheetal <sheetal@nvidia.com>, 
+ linux-sound@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Patrick Fischer <admin@tsv-stahl-riesa.de>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796599041; l=8111;
+ i=admin@tsv-stahl-riesa.de; s=20261020; h=from:subject:message-id;
+ bh=RwEzDUwvWb8DMC5xeGkmHTMvfMbSZnX1RZB38RMT9k4=;
+ b=wZXLXUyOCjobFnIHStELSQQLrS+f7Omisg7YxUFLOLx5rb5TTtyANFyIwZ8NCvw+Go/npT6r7
+ zsThygZRcQPAdNGL24/WG8UbbKNRUOsaPE+1DlA2Na0ifvCE701ISih
+X-Developer-Key: i=admin@tsv-stahl-riesa.de; a=ed25519;
+ pk=D+v6EloYcEY9PIUHFyTM5sqcGIU/fIXzLUdkR8vjAtk=
+X-Endpoint-Received: by B4 Relay for admin@tsv-stahl-riesa.de/20261020 with
+ auth_id=1251
+X-Original-From: Patrick Fischer <admin@tsv-stahl-riesa.de>
+Reply-To: admin@tsv-stahl-riesa.de
+Content-Transfer-Encoding: 7bit
 
-An explicit request for help prints the usage text and exits with the
-same failure status as an invalid command. Shell scripts that check
-whether bootconfig supports -h therefore report a failure after it
-prints help successfully.
+From: Patrick Fischer <admin@tsv-stahl-riesa.de>
 
-Advertise -h in the usage text and return success for this option.
-Keep the current status for invocation errors. Exercise both outcomes
-in the bootconfig test script.
+Unbinding the codec driver while the Tegra sound card is registered
+frees the card and its struct snd_jack, but the jack detection GPIOs
+keep reporting to it: snd_soc_jack_add_gpios() ties the GPIO, its IRQ
+and its delayed work to the platform device of the machine driver,
+which stays bound. On a Tegra Note 7 (Tegra114, RT5639) with a v7.3
+based kernel and slub_debug=FZP, unbinding the codec and then toggling
+the detection GPIO gives
 
-Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+  Unable to handle kernel paging request at virtual address 6b6b6b7b
+  Workqueue: events_power_efficient gpio_work
+  PC is at snd_jack_report+0x3c/0x174
+  LR is at snd_soc_jack_report+0xfc/0x23c
+
+The driver also adds the GPIOs from the DAI link init callback, i.e. on
+every bind of the card. A later bind adds the same GPIO a second time,
+which requests the shared IRQ again and reinitialises a work item that
+may still be pending.
+
+Request the detection GPIOs only on the first bind, point them at the
+new jack on later binds, and stop reporting to the jack from the DAI
+link exit callback, which runs before the card is freed. The core runs
+the exit callback only for a link whose init callback succeeded, so
+call it from the error path of the init callback as well: a GPIO may
+already point at a jack that is freed when the bind fails.
+
+The use-after-free was found with the help of an LLM coding assistant
+(Claude Code), which traced the oops to the freed jack.
+
+Fixes: cc8f70f56039 ("ASoC: tegra: Unify ASoC machine drivers")
+Signed-off-by: Patrick Fischer <admin@tsv-stahl-riesa.de>
 ---
- tools/bootconfig/main.c             | 3 +++
- tools/bootconfig/test-bootconfig.sh | 4 ++++
- 2 files changed, 7 insertions(+)
+Tested with slub_debug=FZP on two boards; the patched kernels had the
+same code as this patch.
 
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index 1a0ac55ba3eaca..7e14ca5999705b 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -544,6 +544,7 @@ static int usage(void)
- 		"Or     bootconfig <CONFIG>\n"
- 		" Apply, delete or show boot config to initrd.\n"
- 		" Options:\n"
-+		"\t\t-h : Show this help\n"
- 		"		-a <config>: Apply boot config to initrd\n"
- 		"		-d : Delete boot config file from initrd\n"
- 		"		-l : list boot config in initrd or file\n"
-@@ -577,6 +578,8 @@ int main(int argc, char **argv)
- 			render_cmdline = true;
- 			break;
- 		case 'h':
-+			usage();
-+			return EXIT_SUCCESS;
- 		default:
- 			return usage();
- 		}
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index 05d88b20a251fc..ddf32cd641353f 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -41,6 +41,10 @@ xfail() { # fail test command
-   NO=$((NO + 1))
- }
+Tegra Note 7 (Tegra114, RT5639): unbind the codec, then toggle the
+detection GPIO. A v7.3 based kernel without the patch gives the oops
+above. A v7.4-rc3 based kernel with it gives no oops and no SLUB
+report, and the jack reports again after the codec is bound again. The
+detection GPIO of this board revision does not toggle, so
+nvidia,hp-det-gpios pointed at the volume-down key for the test.
+
+Nexus 7 2012 (Tegra30, RT5640), v7.4-rc5: unbind the codec, then suspend
+and resume. The PM notifier of snd_soc_jack_add_gpios() queues the
+detection work after resume. Without the patch that gives the same oops
+in snd_jack_report(), with it there is none, and the card comes back
+after the codec is bound again.
+
+The headset and microphone jacks were not tested.
+
+simple-card and audio-graph-card now free the jack GPIOs when the card
+is removed (b59a20808727, 698fdd31522c). That does not work here: the
+driver gets the descriptors with devm_gpiod_get_optional() in probe, and
+with "nvidia,coupled-mic-hp-det" two jacks share one descriptor, so it
+would put descriptors that the driver still holds. Getting them on every
+card bind would be the cleaner rework; I can do that if you prefer it.
+
+Svyatoslav's "ASoC: tegra: Consolidate and update tegra_asoc_machine"
+series changes the same function and would have to be rebased on top of
+this fix.
+
+Tool use: Claude Code also wrote the fix, the test scripts and the
+texts. I reviewed the change; the tests ran on my devices.
+---
+ sound/soc/tegra/tegra_asoc_machine.c | 75 +++++++++++++++++++++++++++++++-----
+ 1 file changed, 66 insertions(+), 9 deletions(-)
+
+diff --git a/sound/soc/tegra/tegra_asoc_machine.c b/sound/soc/tegra/tegra_asoc_machine.c
+index c4e62e2b7fd0..f72ed1321c74 100644
+--- a/sound/soc/tegra/tegra_asoc_machine.c
++++ b/sound/soc/tegra/tegra_asoc_machine.c
+@@ -10,6 +10,7 @@
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
++#include <linux/workqueue.h>
  
-+echo "Help command test"
-+xpass $BOOTCONF -h
-+xfail $BOOTCONF
+ #include <sound/core.h>
+ #include <sound/jack.h>
+@@ -138,6 +139,54 @@ static const struct snd_kcontrol_new tegra_machine_controls[] = {
+ 	SOC_DAPM_PIN_SWITCH("Mic Jack"),
+ };
+ 
++/*
++ * snd_soc_jack_add_gpios() ties the detection GPIO, its IRQ and its work to
++ * the platform device, while the jack it reports to is freed together with
++ * the sound card. The card can be unbound and bound again while the platform
++ * device stays bound, for example when the codec driver is unbound. Request
++ * the GPIOs only on the first bind and point them at the new jack on later
++ * binds.
++ */
++static int tegra_machine_jack_add_gpio(struct snd_soc_jack *jack,
++				       struct snd_soc_jack_gpio *gpio)
++{
++	int err;
 +
- echo "Basic command test"
- xpass $BOOTCONF $INITRD
++	if (gpio->jack) {
++		/* Report the current state to the new jack */
++		schedule_delayed_work(&gpio->work,
++				      msecs_to_jiffies(gpio->debounce_time));
++		return 0;
++	}
++
++	err = snd_soc_jack_add_gpios(jack, 1, gpio);
++	if (err)
++		gpio->jack = NULL;
++
++	return err;
++}
++
++/* Stop reporting to a jack that is going to be freed with the card */
++static void tegra_machine_jack_detach_gpio(struct snd_soc_jack *jack,
++					   struct snd_soc_jack_gpio *gpio)
++{
++	if (!gpio->jack)
++		return;
++
++	WRITE_ONCE(jack->jack, NULL);
++	cancel_delayed_work_sync(&gpio->work);
++}
++
++static void tegra_asoc_machine_exit(struct snd_soc_pcm_runtime *rtd)
++{
++	tegra_machine_jack_detach_gpio(&tegra_machine_hp_jack,
++				       &tegra_machine_hp_jack_gpio);
++	tegra_machine_jack_detach_gpio(&tegra_machine_headset_jack,
++				       &tegra_machine_headset_jack_gpio);
++	tegra_machine_jack_detach_gpio(&tegra_machine_mic_jack,
++				       &tegra_machine_mic_jack_gpio);
++}
++
+ int tegra_asoc_machine_init(struct snd_soc_pcm_runtime *rtd)
+ {
+ 	struct snd_soc_card *card = rtd->card;
+@@ -159,13 +208,13 @@ int tegra_asoc_machine_init(struct snd_soc_pcm_runtime *rtd)
+ 		if (err) {
+ 			dev_err(rtd->dev,
+ 				"Headphones Jack creation failed: %d\n", err);
+-			return err;
++			goto err_exit;
+ 		}
  
--- 
-2.53.0
+ 		tegra_machine_hp_jack_gpio.desc = machine->gpiod_hp_det;
+ 
+-		err = snd_soc_jack_add_gpios(&tegra_machine_hp_jack, 1,
+-					     &tegra_machine_hp_jack_gpio);
++		err = tegra_machine_jack_add_gpio(&tegra_machine_hp_jack,
++						  &tegra_machine_hp_jack_gpio);
+ 		if (err)
+ 			dev_err(rtd->dev, "HP GPIOs not added: %d\n", err);
+ 	}
+@@ -179,13 +228,13 @@ int tegra_asoc_machine_init(struct snd_soc_pcm_runtime *rtd)
+ 		if (err) {
+ 			dev_err(rtd->dev,
+ 				"Headset Jack creation failed: %d\n", err);
+-			return err;
++			goto err_exit;
+ 		}
+ 
+ 		tegra_machine_headset_jack_gpio.desc = machine->gpiod_hp_det;
+ 
+-		err = snd_soc_jack_add_gpios(&tegra_machine_headset_jack, 1,
+-					     &tegra_machine_headset_jack_gpio);
++		err = tegra_machine_jack_add_gpio(&tegra_machine_headset_jack,
++						  &tegra_machine_headset_jack_gpio);
+ 		if (err)
+ 			dev_err(rtd->dev, "Headset GPIOs not added: %d\n", err);
+ 	}
+@@ -198,7 +247,7 @@ int tegra_asoc_machine_init(struct snd_soc_pcm_runtime *rtd)
+ 						 ARRAY_SIZE(tegra_machine_mic_jack_pins));
+ 		if (err) {
+ 			dev_err(rtd->dev, "Mic Jack creation failed: %d\n", err);
+-			return err;
++			goto err_exit;
+ 		}
+ 
+ 		tegra_machine_mic_jack_gpio.data = machine;
+@@ -210,13 +259,19 @@ int tegra_asoc_machine_init(struct snd_soc_pcm_runtime *rtd)
+ 			tegra_machine_mic_jack_gpio.jack_status_check = coupled_mic_hp_check;
+ 		}
+ 
+-		err = snd_soc_jack_add_gpios(&tegra_machine_mic_jack, 1,
+-					     &tegra_machine_mic_jack_gpio);
++		err = tegra_machine_jack_add_gpio(&tegra_machine_mic_jack,
++						  &tegra_machine_mic_jack_gpio);
+ 		if (err)
+ 			dev_err(rtd->dev, "Mic GPIOs not added: %d\n", err);
+ 	}
+ 
+ 	return 0;
++
++err_exit:
++	/* The exit callback only runs for a link that was initialised */
++	tegra_asoc_machine_exit(rtd);
++
++	return err;
+ }
+ EXPORT_SYMBOL_GPL(tegra_asoc_machine_init);
+ 
+@@ -552,6 +607,8 @@ int tegra_asoc_machine_probe(struct platform_device *pdev)
+ 	if (asoc->add_common_snd_ops)
+ 		card->dai_link->ops = &tegra_machine_snd_ops;
+ 
++	card->dai_link->exit = tegra_asoc_machine_exit;
++
+ 	err = snd_soc_of_parse_aux_devs(card, "nvidia,aux-devs");
+ 	if (err)
+ 		return err;
+
+---
+base-commit: f8c9e089ed5c8daf78ca92ff0229ea696a29bcbd
+change-id: 20261122-upstream-tegra-asoc-jack-d31486076f79
+
+Best regards,
+--  
+Patrick Fischer <admin@tsv-stahl-riesa.de>
+
 
