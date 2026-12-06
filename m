@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577657;
-	b=gtGYMoRsIck9ozCZ7fQIZTau6gauFQNRxfezZiPohpfrC7zGoOvAZoUgqoBvgqXbdcX/
-	 u39eVGC97VoskHxsAANBygCx1HoTIZXy4YZ5ZtVMNvV1m8dDdqIlvJMV55HR01FYFKF3N
-	 SMhahV1+0BwOgC0x7P3LgMp0PwK2pFOcj/29uUSDp1P/4kdoIr9PSIp9uDzMO7vBBQRl+
-	 xc4K1EN1bfaCvw8+mNhoOfpDkFeWCO9+ieVi60NZYkTjIxzc8r/qGN1LBCsZkjxXFGoKA
-	 IiKeaVeeRhgioUIqY04MULvZ2aidBeqZZyoYCeo3FJctjUdV9XZI8JebSA2ahV/cb/A==
+	t=1796577659;
+	b=EceqnULgJSiYHfkcIfrjDCeX5bmvW8PiZU1s7dTuCu6meXuDbXciWoso2NliMeWx24la
+	 h4LFN1fLEfQsAlY0rgyIc4EQgrrziM3Q+VXZ9qfJpRUfWuDxEgKjTh1S7rUyLPSf8WC4S
+	 gVeVkAQuod0tdEMW4owKorQxE/fe/7NYIWPjY7Sm41Z0SIL5DdB+2LANP8muXTyuItEc6
+	 qpa3VEtAZvOPRR6ZQtBuBK3NJ5fmN5XuWg++GHFUzE9HW9E31UZY7G3J6ISVS5KGvnQur
+	 qhCuEgmR2yGy8CTtBWh/SZM1xJEX5W8MELqdx6Aun5zHliZVukb6uCquSjpRksHiX2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=bkYfiXMPQbDHHADo6ZYwA0x3Qwnthua9oh9ZMTNSkqI=;
-	b=hxIiW/65kB6zbTvv4Gz6aP24r5jWSVRK77Jxn0ZBE86iYMssnp7sSyK+QTxvWVGlUcG7
-	 9aWSd5V4p/Vpnguh8EXr4V/6SqLCkZlQAYxev3e0ACSVavrI9lM372pLHbmTAEpKygXMC
-	 RXo7KldyHVMvEVneqiaclaLhVaZcRp/iRnjYX/zZ2f1WTnIdvYJhh7hN/Zutd5CzX+WMh
-	 ZsG1KA31pJYvVmvdTW/v4cp39YWgfIRblFg7uxMCF8Bs2zH+flu1DaB4wW7JF2Hbaapbx
-	 PBI+tVdi1WQXqzKX8b54hZEBWiiufqey9BWB0igCMlzqOElAEpv/5nzwd0XV89vexTQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=QDbJnPdDVAfXL6yXGoeJhdnPTFsNMDbg6XymwZs7vMI=;
+	b=qzB9kYa+z3pyyXAGaFt0h1LG6haSKSObK1Kj2KwJ97NrgaICZ97ZCgeXEzP5tChEorr5
+	 SrUkr7GLTFRo/zdio8DOsQ/jFKHc2sEMSt+Fv98PpZGwA5oRFoE1FLSxJUnoSOXG0qV6T
+	 +Fi5S3BwkSOrNzb6UfbxAcKRVvydJyUrCmAWh6XVqfaB3vfbeZze/9SgSHsbeMQph3lc+
+	 PTdMJe/F7LDRcZ+YHCwi3GGKZIdZnPbnoceytAevEWQ0K+htsYrJC0Tzgm61bXlXN7KKg
+	 KTvy6h4rFlVWz3hBtjiD3VQrxZ5JV3MO+UoRu0gQkR18lgju5BLfzKvFLZ3CsXj//kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eHRTwWwH;
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U4t9w83X;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3874606A32F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3874606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F3B606A689
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:20:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30F3B606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eHRTwWwH
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so5249552c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:20:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U4t9w83X
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-387504b29bfso8013555eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:20:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796577656; x=1797182456; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bkYfiXMPQbDHHADo6ZYwA0x3Qwnthua9oh9ZMTNSkqI=;
-        b=eHRTwWwHr+UTYox405soMO5afEL1wVVOgVg//vlOULWslWO8jizWrol6l3x6kEO/nw
-         mMxZXhJKpPkk4gcfRNk5czvbNnikVaHM7L6G4qVwyuKrj0a8MGOxco+z6Z7DP+9usJ08
-         z9LzCu3SNlFNZzdzqEcMb+MgT5TX340kC2wM+oQwh/RETsDjpU2dFjoPVaG0o96bB5+q
-         sl9EVbLP/nG20wlr6U3qpyoLeGU9QuBcefWwSSWv7ZSop5hdeThejtECymvzL7ZX9yYu
-         6Czw3fRD+8/klpOfuI5caxUNpGrDRHFOK2CATYonOD98d6PwTTD8oLIOI6itnpdko3wJ
-         ENXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796577656; x=1797182456;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796577658; x=1797182458; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bkYfiXMPQbDHHADo6ZYwA0x3Qwnthua9oh9ZMTNSkqI=;
-        b=iLSn0VAXVtf2s2BBDAzMgYYWnhYkvc3pSu+p5HJcA2+XgPbbSJaoOp5AB2ZyahA5wx
-         kyJJawHCfNhIM/pD+VBEUsRgHW97KA9Oxgguf9kxgKZdfQhQFoUd88+KlqINAZ3fuAMm
-         PuOgu8v0MqWIDyQ5tduJeADkkSKEYu4lsp41QRlpxNzABkRMFLYo/0zZjM9C+0naQlIb
-         L00mau4kJpPxohOa3IRgQLUfESG5za7ygEFXq1+eO71yGghyoEp4cI/+pBaGxQGllM1a
-         RbQfvQ9e+SWHlrdNB+Be5uh9fw8fOeZRUuYCC3Ujoz0jaMIF7jHt2P/ZJAzA4SHeyLS5
-         678Q==
-X-Forwarded-Encrypted: i=1; AL+hErFZHJi16hs4g8VvRFy60mazaa52l5Cz9h5bSfdQ8oNoqe2tifl+mMeL/un7UAp4DYBIZhfITh0LdaA4HmA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+XPMbH8px+vu0ZepGF6VINaCcg0J48iA7o/ealqq60Y601goCL
-	883mvcsJAbVlHDYwxihf1iJRxHEc4RlEIU3W3fVAB57dM4CTWIJXSdMiC/z/aYOmAwDQjqaYPtX
-	e65go25jIfw==
-X-Received: from dloo28-n1.prod.google.com ([2002:a05:7023:a5c:10b0:199:f7f6:16f2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b14a:20b0:199:4f68:7710
- with SMTP id a92af1059eb24-1b5d7064481mr7655712c88.2.1796577655780; Sun, 06
- Dec 2026 09:20:55 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:20:49 -0800
+        bh=QDbJnPdDVAfXL6yXGoeJhdnPTFsNMDbg6XymwZs7vMI=;
+        b=U4t9w83XovgJsJKKTZwvLk5MvMGbj45CjJ96Y6XAN9KfoIP1SzRGUDh2x2/dSDEX3s
+         r5ADcDMc8ihymbHAUPh2Jkra3s2d4oKMZbpv9TxxXZvR/2LSQ4vO5mzq9zsptrofw8Hu
+         2c4pYr2iAyPGM2Mme8Cr21xCmM7Nsr9kKMCCiYYMVckODD3FAXD12WSznFswg3u1yxMy
+         oBzgjfVBheEppfHbRZZnqcz+XGVc9yVaNUT/uiynkJ6mTaE/jqcY0/RcfUw4lU6yo5B9
+         DvHKcYqW0HW55/IAeThKjXB8Vck8X7yUgU3+xY86a7kMZ3uswwVmDa6txreDmMEzoCUm
+         ZDiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796577658; x=1797182458;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QDbJnPdDVAfXL6yXGoeJhdnPTFsNMDbg6XymwZs7vMI=;
+        b=oLp8kmRrD/dQ4sD3KBGvAeph3rvfPPc2H2oe/uG3sZG0eCMEDsjy5B0B43dNx0Ll8K
+         LO259KE6Qzb1I487IL889YMtVKRhq223iCcNSDf7EmIab7wwn4dLUjJ3TPHD7BYVciCs
+         nCm6FwkDPhFanTCd3VE7jM5LLvue8jvrS1XUinLw6a9Z1Vc3Da1QvNN4Plrnn+0UOPZd
+         tbVZcUoblvm55RYZM2gm1zRQ6hrZgRxqGGsM/jKUlOfjn6NL7OWsFDaW9JQybWL6Xyz9
+         R1QR9GmXDw3CvU2JMBHMGnG1+FVcu6Eo9Wo4dKe8F73+pTtX3vaoHAUw0kXQFSOLq4gr
+         Dasg==
+X-Forwarded-Encrypted: i=1; AL+hErFfV78P+/DyHAyO0QlWzgfCDExr+RaHPLuqAX6IjvZJnpfUr4zGXQBjnESM1as/i30qMC9/1h8n1o04tSI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH01AunGRWSra/K3VCM2fX9v3Xz+VinkDrGhCZZah686Jnl9G/k
+	dHnXZRQdnlww+fxn02A9KBYIEpASiRvpGxcITNQmyPSx9Hu3b4i0VEzOPNsiZLpjfwt46gaPga6
+	BnundYgL7Zw==
+X-Received: from dybfc6.prod.google.com ([2002:a05:7300:3e86:b0:387:4aa3:f8f4])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:8311:b0:36a:1709:458
+ with SMTP id 5a478bee46e88-387521653b8mr7971337eec.27.1796577657829; Sun, 06
+ Dec 2026 09:20:57 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:20:50 -0800
+In-Reply-To: <20261206172052.3906812-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261206172052.3906812-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172052.3906812-1-irogers@google.com>
-Subject: [PATCH 0/3] pinctrl: Set missing .owner = THIS_MODULE in modular pinctrl_desc
+Message-ID: <20261206172052.3906812-2-irogers@google.com>
+Subject: [PATCH 1/3] pinctrl: apple: Set pinctrl_desc.owner = THIS_MODULE
 From: Ian Rogers <irogers@google.com>
 To: "=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?=" <rafal@milecki.pl>, Linus Walleij <linusw@kernel.org>, Sven Peter <sven@kernel.org>, 
 	Janne Grunau <j@jannau.net>
@@ -90,56 +94,46 @@ Content-Type: text/plain; charset="UTF-8"
 
 pinctrl_init_controller() copies pctldesc->owner into pctldev->owner,
 and pin_request() / pin_free() in drivers/pinctrl/pinmux.c call
-try_module_get(pctldev->owner) / module_put(pctldev->owner) to keep pin
-controller modules pinned while consumers hold pinmux reservations.
+try_module_get(pctldev->owner) / module_put(pctldev->owner) to keep the
+pin controller module pinned while consumers hold pinmux reservations.
 
-An audit of all struct pinctrl_desc initializers in drivers/pinctrl/
-found three modular (tristate) drivers that omit .owner = THIS_MODULE,
-leaving pctldev->owner as NULL so try_module_get(NULL) silently no-ops:
+Because apple_gpio_pinctrl_probe() omits initializing
+pctl->pinctrl_desc.owner, pctldev->owner remains NULL and
+try_module_get(NULL) silently succeeds without taking a module
+reference. When built as a module (CONFIG_PINCTRL_APPLE_GPIO=m), the
+driver can be unloaded while consumers are actively using its pins.
 
-  1. pinctrl-apple-gpio (CONFIG_PINCTRL_APPLE_GPIO=m)
-  2. pinctrl-max77620 (CONFIG_PINCTRL_MAX77620=m)
-  3. pinctrl-bcm4908 (CONFIG_PINCTRL_BCM4908=m)
+Set pctl->pinctrl_desc.owner = THIS_MODULE.
 
-All other pinctrl_desc sites without static .owner are either bool-only
-drivers or assign .owner dynamically at probe time.
+Fixes: a0f160ffcb83 ("pinctrl: add pinctrl/GPIO driver for Apple SoCs")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Context:
+  Following the Linux Plumbers Conference discussion [1], the __must_init
+  attribute (wrapping Clang's require_explicit_initialization) has been
+  queued in driver-core-next for v7.5-rc1 (commit b8a53320a885 ("Compiler
+  Attributes: Add __must_init macro"), alongside its initial user on
+  struct kobj_type::release). This bug was found while auditing struct
+  pinctrl_desc::owner initializers across the tree in preparation for
+  follow-up __must_init annotations after v7.5-rc1 lands.
 
-Background: Following the Linux Plumbers Conference discussion [1], the
-__must_init macro (wrapping Clang's require_explicit_initialization
-attribute) has been queued in driver-core-next for v7.5-rc1 (commit
-b8a53320a885 ("Compiler Attributes: Add __must_init macro"), alongside
-its initial user on struct kobj_type::release). Fixing these modular
-drivers now prepares for follow-up __must_init annotations on
-struct pinctrl_desc::owner after v7.5-rc1 lands.
+  [1] https://lpc.events/event/20/contributions/2392/
 
-[1] https://lpc.events/event/20/contributions/2392/
+ drivers/pinctrl/pinctrl-apple-gpio.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Tooling note: An AI coding assistant helped scan struct pinctrl_desc
-call sites, verify Kconfig tristate eligibility and Fixes commits, and
-draft the changelogs. All three drivers were build-tested as modules
-with LLVM=1 (pinctrl-apple-gpio on arm64 allmodconfig; pinctrl-max77620
-and pinctrl-bcm4908 on x86_64 allmodconfig) and checked with
-scripts/checkpatch.pl --strict; not runtime-tested on hardware.
-
-Ian Rogers (3):
-  pinctrl: apple: Set pinctrl_desc.owner = THIS_MODULE
-  pinctrl: max77620: Set .owner = THIS_MODULE in max77620_pinctrl_desc
-  pinctrl: bcm4908: Set .owner = THIS_MODULE in bcm4908_pinctrl_desc
-
- drivers/pinctrl/bcm/pinctrl-bcm4908.c | 1 +
- drivers/pinctrl/pinctrl-apple-gpio.c  | 1 +
- drivers/pinctrl/pinctrl-max77620.c    | 1 +
- 3 files changed, 3 insertions(+)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-prerequisite-patch-id: 966f215f53d656dcba12a732318ffa81f727cb40
-prerequisite-patch-id: 4ee682f4a68b627e44d1974ad553f2575020cb9d
-prerequisite-patch-id: 26f9350dcd783c8ffcac88f7e3e2f1d028a199a5
-prerequisite-patch-id: 982ad0108955f86a3cdc1e2cfe8e15dd9574f8b1
-prerequisite-patch-id: 78896b3cca0ee57ee1f3b5e933db6f5418ab9733
-prerequisite-patch-id: b9293b0b5bca13bafa0bf5eda354a710215d8ebf
-prerequisite-patch-id: dad780e4bdec405329435dd8fbadf4b4b7ba5891
+diff --git a/drivers/pinctrl/pinctrl-apple-gpio.c b/drivers/pinctrl/pinctrl-apple-gpio.c
+index f903d29e8344..a2663d8b05bd 100644
+--- a/drivers/pinctrl/pinctrl-apple-gpio.c
++++ b/drivers/pinctrl/pinctrl-apple-gpio.c
+@@ -496,6 +496,7 @@ static int apple_gpio_pinctrl_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	pctl->pinctrl_desc.name = dev_name(pctl->dev);
++	pctl->pinctrl_desc.owner = THIS_MODULE;
+ 	pctl->pinctrl_desc.pins = pins;
+ 	pctl->pinctrl_desc.npins = npins;
+ 	pctl->pinctrl_desc.pctlops = &apple_gpio_pinctrl_ops;
 -- 
 2.56.1.915.g69d5ec7298-goog
 
