@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575627;
-	b=ASJYxqrsM4/bzvaZOaxGGdPovgv1ROpKE8X65x0bcuMOG62EUyycpKMo/xTXi+00ulKm
-	 KDyO/aVTGEyYjBfVnpwINTCJD4AdBufiXFAEo4sdAXhaM10cZuXPZFLzXfusW3Q7ok442
-	 XBXmuwTbwlINjJy+V9COJ201g/Dq8CFirwQXo3zO395s/KDT9JdY6rba/1SFAU3nlx7Tr
-	 j5YTsqGzVjqN/RlBqWTpS6j4+EyqtinlhW6ERFjkz1WsMn4WNGdv6fjzJQpvjvpEBBfjV
-	 cOrHxpIcFRnk8fpNZMFUW9JwActPVEHlTfur6fiE9MD9RN1e/4qDSP6Ft96QcywZ33w==
+	t=1796575630;
+	b=0IYo3g6TNkNGeMd5vEMpB8S2qj1z6AKxbpuE4fnEVFItSo8hPn1WESPJivNZhhRHxHLi
+	 2qvT24w372qn3t+74SRaLJ0EEDrn/lXXPZaEOtk6DUl5MlaE3GNO4zWU38ZMaLb4MA4SJ
+	 kdaf0jzFHXE057yWeUhLyXMTLcXhMvhS1aEOUlxPAKCpdt1ngtqJOkiZBXQIR5d1VCLeg
+	 SKmfF+4grsh3puPvp8aidM2zohvSDxXWpJP3WTyexf3FsYpHHL2IsxP4ivYot9PdKKH5P
+	 j1SLZvSGsQkGh6wWakJcXxMFB+g7+CSFGhb/l+W6SQq4hbUbesUJMF+WDHnreSEQKSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575630;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x//R5m1YXi9sQvZTEhoNVYxg3TgTpK2B+ehF3R1HtGI=;
-	b=eMk7VXTcb/1rLWrmU0PPrBx9MS+cTBJrKFmA5si8TU8CYFQCntbXAUB0ONGtIuj4VE3/
-	 fHj5Sc3r1McvdmFPWU1TTl9BIYtMt8Vp4v7FNTKZumjMt/oN28vqRm3giNshbl+ox3E4P
-	 G3VTAC9DhYFY1IOj3gebXjLN0ICy7B6dyMIVlDpr5+v2kpPfwuf9FN262Kr0Xs3Qf1IP7
-	 eBEnuxvPLtT/Tc6hzg+oFMYtmmnb3BJs9Jkac3oAfYdZzTYNYfB26erQG9tehcPifBNnB
-	 +iEbdu2NxVwOtrynx2TJ56VPyeaPrdoUGAsUpFUwmRGrUbonA5Ie5I5tf+tCBWQnLBg==
+	bh=EhIlM37b8j5lGa7G3FH4P71UsDNxzjXVBxuRzQjTlsE=;
+	b=R3im0uhIxciWB8/8ELezk5eFeLzDgYoHwlJd3Zp9vgvdjP39ednI2H8BgV3IT5kQ6PkI
+	 Vr2iCd2RP87ZgRGV1/CZxHBfZlDfTZxgPmAVnv4m/5vH1yTcRlDdzmfVRKQpK9Sm8B2Le
+	 GsD4bRLzqtXzYnczC784KAfaKGqhRMy+ue86VwM93Tuoz+eGPcoW9AUkrxs0DACXyw6MJ
+	 spEy0IdE1LdBOnVVmKUy8e9qbnKqqEyggUSgEo6WJYuL8jr8EOiq6/KxJO/xHAnXgGFkK
+	 anfA00qw9Xd6fOn5RCNmqpok2uEQSn6BsbeZorI/7B2xUdX9khlr+AJC8ARFGWD+ZkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QONRLshr;
-	arc=none smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kpu4a1kK;
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB8F606A69C
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:47:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DB8F606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB5260A261D
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:47:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB5260A261D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QONRLshr
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-862b9c2e78aso1356581a34.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:47:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kpu4a1kK
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8633b750a19so1392193a34.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:47:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796575626; x=1797180426; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796575629; x=1797180429; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x//R5m1YXi9sQvZTEhoNVYxg3TgTpK2B+ehF3R1HtGI=;
-        b=QONRLshr+kjSMh8JyQhTWDiq9gqYis4KuyB96sAQ73LdKPsLTVUejmXFbbNR1KJNSJ
-         g7MpTdNLLvpUQGAjrm0uA5HPd4EK2ZzQGWpe3LWUE9Z/KOfeC3DuAZOwBvvwJcgoeMr4
-         YtfPmAELc5wFyhldmlwK+X8SDUzSWv5tw6WLn8Jx8EYH7Q2/uT2x4IOeJmgM8kSGaNAd
-         uJKPdGuRj4DpqQleA1fyelG2jHVRVmPuJA3Cm9bPitWYkMz3n0/5o+g8J3bg67MHgQEy
-         FvvZVek/R5GCghXmmx+6tWTYiZ5GGdm+dlmXXHovmNO2JcreOf4Bf9us5lfPNIVtWuIN
-         xPeQ==
+        bh=EhIlM37b8j5lGa7G3FH4P71UsDNxzjXVBxuRzQjTlsE=;
+        b=Kpu4a1kKiDr8oOmTYZkMGO+OI68r4CHgi2lM3MEQP7CmqtqYyN5LEwQ2ZJZ7Kw504s
+         9Y4fpIZZ/kbBrIStnb2wa9Bl+K1Y4IGB9y0KDItFtEGuGoouZ8kuZKsRBlvyd5JHc/sz
+         i1QCouL0ribsd3DgMr4SJBqQW74etx25MADxFsXJ3sWATloGSUSI3vKg1olZ4GJV5V5b
+         x+V0B+mX8ZLb9UYolOzpO3Odt9f3hhmVQmfr9ZWmsqjJChGeByJ2lt+ZjAEx7xrUsK+n
+         0lIfzv8PAGCnCbX6Z1GKPXlTe1uLN62pjuqqL/uo6Fn0dsHEwv5Ss3N3TRweLeITOjWx
+         0hCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575626; x=1797180426;
+        d=1e100.net; s=20260707; t=1796575629; x=1797180429;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x//R5m1YXi9sQvZTEhoNVYxg3TgTpK2B+ehF3R1HtGI=;
-        b=zkEUovfurcm8ca52Dy/YXLGNb+AToavio/2KIxC/A9FaS3rfBcTYdn3Su/4iOXEN5N
-         kmCN6D5gbUC8nPcBCv+fvqqbwvTM28wnXBL3hiDGtmwGO48MGOuWsc5wSx3LNsKXBH9Z
-         PqhryknF6u6b42auLaGVNKzEqf6CDqSHR2ayASsekE2oFTKX+JplcjPWmGcir53uAvlv
-         svWhqBKVxVb1DDbBz/BGMW7ojpgSm6AswXNvbARHxNtKF/+ypOg4v7ON/lYclqclFTro
-         YvdEq5Ql0MCLuqh0RytQV8KcZPu2HfTuPpk/8Qpj8JsnTK1W1zshvfs70gKUtjhkCaoz
-         xaRw==
-X-Forwarded-Encrypted: i=1; AL+hErFh/yNV9mubaA6iVFbniGQGb4CxjFlzxVP2QmBe2Ns+JqjFXfc1DVNcuVNL3gbBNwu0ATOhRHrquTjNxiY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KmBl5jg/VktNR+JjhGhhiwnxggBSogHkdZResOG7gPdzk2Coo
-	mIfv5hRGERlNeCgVMehK73omjWooahz/rT61tJDvQfqSbH5InHcFQLs7LA11JXGxDD0=
-X-Gm-Gg: AZFdTZeqg4+Qg74f543rpFe+aCrhRcEBzbzj3A74lDWWGxNzfB+/a8JxKt+xHwoGT/2
-	66T/P8amQjtyunb/MGq/9vgF2IjtXTqRd0hnRocqqg0Wdc+QBE28Ln+nO2DiQOLgv1eBn0SnZqM
-	bdoK3ss3MPg+9bYg7TCTdgdp1F/FewiRiShvsCBoqYPXonr9yAUyP/QiQKX3e1RI8ugVcWFyvIz
-	Hi6YR44uxtA7fHbfz2Y25Qk50Gk7inSrQFPhAtH0GsRwtkpLtvWyhf0dM+ay3cDtSI2yAr3J/Sj
-	JS/GxZUUH8linuLw/moDMo5teKputEP/SCpI4Vp2aq3iCCv7w/vyyNXEvEMkpCAJyXhtB6++/17
-	pGD9NKFlefDGi+FMpCQ4xi7SriIHIwCFmjMKPGglk+eWHr2UImo+R2tjRCLShJ6nVQMYJwKVfOV
-	PyFge98MfyHdu99OgdCknQpVc3W4nJuQ5DsmhQMaOaozN3GBYd9BltP8EawprUSmILtbVe3I6oS
-	0ClH+XxpQWaQbU9THq2RLFIEEtQYee/EGcRSYeGgYHVMDfs1H9x1RbYYDBsxRIlhXjpkV9qx4Sb
-	Cvqfex/qyEpxhW8lqyu+0WR5Fbr1hg/GvNmFb+zyTiaTRA==
-X-Received: by 2002:a05:6830:4c18:b0:862:c4ae:7fca with SMTP id 46e09a7af769-863f8a0db53mr8728678a34.26.1796575626173;
-        Sun, 06 Dec 2026 08:47:06 -0800 (PST)
+        bh=EhIlM37b8j5lGa7G3FH4P71UsDNxzjXVBxuRzQjTlsE=;
+        b=mlomWTf1E/ZAEjJMB3pWtGeVF0gc4HSEXu0QGDwkXMSHqTbKe6dVpWgrVpX0kCl6Xl
+         9u10S1IVym+cAs+wrXPnsMOg3MWcXC2eEbhKbte5qEl5fyqCAooAmbac86YJOyJCupA0
+         936nJrSHLjayigAQurf0xWggmxCf4q5NiJS9+6SsNa7Is85mBcYxNnrSA8iMB1AfziiB
+         O0YEwsWmHhJhebPw2l8EJjMBYf+KVOsUgNQF4Cul7UtqN6J9q9hbgjHHvRRUgJ1WVeEJ
+         MDwV32MJZO+tgOp4jbAUdAzi95IhkOYIiMzMuoq0a0Wdcu6bIx9AZToz4i8ILLtFSQJe
+         4Lfw==
+X-Forwarded-Encrypted: i=1; AL+hErGRpirci+2hqSSIfunqd3Bbr2Cl2EBwCyNQs/pgule1P5pbNyUb7wZJ+b9ryHhd4H+VigvEeS0FdGxkMwI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98XtTy1//PecqoUHly32WHx4pUQxEYWuOz5NXAoxj1MFHCCfwk
+	4xRWkfa9IFlqR2Wr0lHb8KbONrltTXI3K/ZVDVsgi3DACpYwY1IkjXoL
+X-Gm-Gg: AZFdTZexVewoogB30pM60FaiJpqtZ/1lTQt3LA4gLcFo8DKyIP08plEbS2J2FockPPk
+	rDw0QGpkh5oEeZPkLNDQmWfiIu7YXkB+TBWblaf0Z0uAnQ9ijsLXqdxf7yaFZ2bidYswD5BlD3F
+	xRcJvu7Vp8+GPNL9YHGqPhP6ttYtwgM3W/lssc0V0JtLANh5Iqysan7TnWe4IeiiDxhnIkIj24G
+	zmvNAjFjlt18QuyHSyyaaL0s7lFb23n6CXBEPepdOrYTRUXEler5c6FzMIQnlYFNgO1Q5WeFo3J
+	PMznDRGIjtoLjwcyZBW3gYjgAzhKIAjKqZqdz7ZhPvzl7nKJLYp+q9o0cYv7iUgH4A0r0GIJIoF
+	/5upfQ1zO7PBgdZKhVfxEK9izZzj0d9wEK3u9TQYqdkPgJOo3L644I64ab2luEpmbztmKnKM5qt
+	GvmdP9mmkR+FAY9jTit/vrzqMSPAH2RpOBBUhijk39zGCs5Vx4/LR9PgyXrYzevq2s1DvYQxDYY
+	nBQW2xFVMRfWxYQ8PBxYHrc6IIk8k3gqFhQE7MTXjfUeANsPZcHA5mpMZmiokDiEcK2TIqJ45K8
+	USVeNulwMLDZxGeAlhjkIId1PASC4R8+l44rFXJaIzgETA==
+X-Received: by 2002:a05:6830:310a:b0:862:c6cb:2e24 with SMTP id 46e09a7af769-863f884b67amr9197525a34.0.1796575629062;
+        Sun, 06 Dec 2026 08:47:09 -0800 (PST)
 Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fc6d4sm7949782a34.11.2026.12.06.08.47.03
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fc6d4sm7949782a34.11.2026.12.06.08.47.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:47:04 -0800 (PST)
+        Sun, 06 Dec 2026 08:47:07 -0800 (PST)
 From: Will Porter <mrwillporter@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>
@@ -86,9 +86,9 @@ Cc: Christian Ruppert <arc@gmx.li>,
 	linux-kernel@vger.kernel.org,
 	Neil Andrews <neil@androos.io>,
 	Nikita Tarasov <nik@tarasov.top>
-Subject: [PATCH v3 16/21] ALSA: mixer_audient: Add a step size to integer controls
-Date: Sun,  6 Dec 2026 10:46:00 -0600
-Message-ID: <20261206164605.3509988-17-mrwillporter@gmail.com>
+Subject: [PATCH v3 17/21] ALSA: mixer_audient: Add enumerated controls
+Date: Sun,  6 Dec 2026 10:46:01 -0600
+Message-ID: <20261206164605.3509988-18-mrwillporter@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261206164605.3509988-1-mrwillporter@gmail.com>
 References: <20261206164605.3509988-1-mrwillporter@gmail.com>
@@ -103,124 +103,204 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The iD14 level controls use s16 values in 1/256 dB. Expose them in
-1 dB steps, matching the volume knob's adjustment. Let a control type
-give a step size: the control then counts steps from the minimum, as
-the generic USB mixer does with the RANGE resolution. A device value
-between two steps reads as the nearest step, clamped to the maximum.
-Types without a step size keep the device value.
+The iD14 has selectors with a fixed set of device values: output
+routing, mono mode, the iD key function, talkback source and the
+digital input mode. Add an enumerated control type with a value list.
+
+A get of a device value outside the list returns -EIO. Mapping it to
+an item would show a wrong value: on the iD14, an unknown routing
+value shown as Main Mix could hide a route that bypasses the speaker
+volume, cut and dim. A write-only value that no transfer has
+confirmed reads as the init value, as a write-only switch reads off.
 
 Signed-off-by: Will Porter <mrwillporter@gmail.com>
 ---
- sound/usb/mixer_audient.c | 57 ++++++++++++++++++++++++++++++---------
- 1 file changed, 45 insertions(+), 12 deletions(-)
+ sound/usb/mixer_audient.c | 139 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 134 insertions(+), 5 deletions(-)
 
 diff --git a/sound/usb/mixer_audient.c b/sound/usb/mixer_audient.c
-index 56a9b9c04b369..12b430ebed9e3 100644
+index 12b430ebed9e3..77f48d9a74917 100644
 --- a/sound/usb/mixer_audient.c
 +++ b/sound/usb/mixer_audient.c
-@@ -53,6 +53,7 @@ static const struct snd_audient_ctrl_type {
- 		long integer;
+@@ -42,6 +42,25 @@ static const DECLARE_TLV_DB_MINMAX_MUTE(snd_audient_tlv_mixer, -12800, 600);
+ #define SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN	BIT(2)
+ #define SND_AUDIENT_CTYPE_FLAGS_CACHE		BIT(3)
+ 
++/*
++ * An enumerated control: item i sends values[i]. A get of a device value
++ * outside the list returns -EIO; it does not show a wrong item.
++ */
++struct snd_audient_enum {
++	const char *const *texts;
++	const u32 *values;
++	unsigned int items;
++};
++
++#define SND_AUDIENT_ENUM(name, texts_, ...)				\
++	static const u32 name##_values[] = { __VA_ARGS__ };		\
++	static const struct snd_audient_enum name = {			\
++		.texts = texts_,					\
++		.values = name##_values,				\
++		.items = ARRAY_SIZE(name##_values),			\
++	};								\
++	static_assert(ARRAY_SIZE(texts_) == ARRAY_SIZE(name##_values))
++
+ static const struct snd_audient_ctrl_type {
+ 	snd_ctl_elem_type_t type;
+ 	unsigned long flags;
+@@ -54,6 +73,7 @@ static const struct snd_audient_ctrl_type {
  	} max;		/* for booleans holds physical int value for true */
  	u32 init;	/* hardware and cache are initialized to this value */
-+	unsigned int res;	/* integers: device units per control step, 0 = 1 */
+ 	unsigned int res;	/* integers: device units per control step, 0 = 1 */
++	const struct snd_audient_enum *enumeration;
  	const unsigned int *tlv;
  	u8 unit;
  	u8 sel;
-@@ -418,6 +419,41 @@ static int snd_ctl_audient_boolean_set(struct snd_kcontrol *kctl,
+@@ -539,23 +559,128 @@ static int snd_ctl_audient_integer_set(struct snd_kcontrol *kctl,
  	return changed;
  }
  
-+/*
-+ * With a step size (res), an integer control counts steps from min:
-+ * 0 ... (max - min) / res. Without one it shows the device value.
-+ */
-+static inline long
-+snd_audient_int_max(const struct snd_audient_ctrl_type *ctype)
++/* The item index of a device value, or -EIO if the value is not in the list */
++static int snd_audient_enum_item(const struct snd_audient_enum *e, u32 value)
 +{
-+	return ctype->res ? (ctype->max.integer - ctype->min.integer) / ctype->res
-+			  : ctype->max.integer;
++	unsigned int item;
++
++	for (item = 0; item < e->items; item++)
++		if (e->values[item] == value)
++			return item;
++
++	return -EIO;
 +}
 +
-+static inline long
-+snd_audient_int_min(const struct snd_audient_ctrl_type *ctype)
++static int snd_ctl_audient_enum_get(struct snd_kcontrol *kctl,
++				    struct snd_ctl_elem_value *ctl_val)
 +{
-+	return ctype->res ? 0 : ctype->min.integer;
++	struct usb_mixer_elem_info *const elem = snd_kcontrol_chip(kctl);
++	struct usb_mixer_interface *const mixer = elem->head.mixer;
++
++	const unsigned int nchan = snd_audient_kctl_channels(kctl);
++	const unsigned int hwchan = snd_audient_kctl_hwchannels(kctl);
++	const struct snd_audient_ctrl_type *const ctype
++						= snd_audient_kctl_type(kctl);
++	const u8 base = snd_audient_kctl_cidxoffs(kctl);
++
++	unsigned int i;
++
++	CLASS(snd_usb_lock, pm)(mixer->chip);
++	if (pm.err < 0)
++		return pm.err;
++	/* serializes the transfers and the cache, also between gets */
++	guard(mutex)(&mixer->lock);
++
++	for (i = 0; i < hwchan; i++) {
++		u32 val;
++		int item;
++		int ret;
++
++		ret = snd_audient_raw_get_one(elem, ctype, base + i, &val);
++		if (ret == -ENODATA)	/* unknown write-only value: init */
++			val = ctype->init;
++		else if (ret < 0)
++			return ret;
++
++		item = snd_audient_enum_item(ctype->enumeration, val);
++		if (item < 0)
++			return item;
++
++		ctl_val->value.enumerated.item[i] = item;
++	}
++
++	for (; i < nchan; i++)
++		ctl_val->value.enumerated.item[i] = 0;
++
++	return 0;
 +}
 +
-+static long snd_audient_int_to_ctl(const struct snd_audient_ctrl_type *ctype,
-+				   long val)
++static int snd_ctl_audient_enum_set(struct snd_kcontrol *kctl,
++				    struct snd_ctl_elem_value *ctl_val)
 +{
-+	val = clamp(val, ctype->min.integer, ctype->max.integer);
-+	if (!ctype->res)
-+		return val;
++	struct usb_mixer_elem_info *const elem = snd_kcontrol_chip(kctl);
++	struct usb_mixer_interface *const mixer = elem->head.mixer;
 +
-+	/* round a device value between two steps to the nearest one */
-+	return min(DIV_ROUND_CLOSEST(val - ctype->min.integer, (long)ctype->res),
-+		   snd_audient_int_max(ctype));
++	const unsigned int hwchan = snd_audient_kctl_hwchannels(kctl);
++	const struct snd_audient_ctrl_type *const ctype
++						= snd_audient_kctl_type(kctl);
++	const struct snd_audient_enum *const e = ctype->enumeration;
++	const u8 base = snd_audient_kctl_cidxoffs(kctl);
++
++	unsigned int i;
++	int changed = 0;
++
++	for (i = 0; i < hwchan; i++)
++		if (ctl_val->value.enumerated.item[i] >= e->items)
++			return -EINVAL;
++
++	CLASS(snd_usb_lock, pm)(mixer->chip);
++	if (pm.err < 0)
++		return pm.err;
++	/* serializes the transfers and the cache, also between gets */
++	guard(mutex)(&mixer->lock);
++
++	for (i = 0; i < hwchan; i++) {
++		const unsigned int item = ctl_val->value.enumerated.item[i];
++		int ret;
++
++		ret = snd_audient_raw_set_one(elem, ctype, base + i,
++					      e->values[item], false);
++		if (ret < 0)
++			return ret;
++
++		if (ret)
++			changed = 1;
++	}
++
++	return changed;
 +}
 +
-+static inline long
-+snd_audient_int_from_ctl(const struct snd_audient_ctrl_type *ctype, long val)
-+{
-+	return ctype->res ? ctype->min.integer + val * ctype->res : val;
-+}
-+
- static int snd_ctl_audient_integer_get(struct snd_kcontrol *kctl,
- 				   struct snd_ctl_elem_value *ctl_val)
+ static int snd_ctl_audient_info(struct snd_kcontrol *kctl,
+ 			    struct snd_ctl_elem_info *uinfo)
  {
-@@ -448,17 +484,12 @@ static int snd_ctl_audient_integer_get(struct snd_kcontrol *kctl,
- 		else if (ret < 0)
- 			return ret;
+ 	const struct snd_audient_ctrl_type *const ctype
+ 						= snd_audient_kctl_type(kctl);
  
--		if (val < ctype->min.integer)
--			val = ctype->min.integer;
+-	uinfo->type = ctype->type;
+-	uinfo->count = snd_audient_kctl_channels(kctl);
 -
--		if (val > ctype->max.integer)
--			val = ctype->max.integer;
--
--		ctl_val->value.integer.value[i] = val;
-+		ctl_val->value.integer.value[i] =
-+			snd_audient_int_to_ctl(ctype, val);
- 	}
- 
- 	for (; i < nchan; i++)
--		ctl_val->value.integer.value[i] = ctype->min.integer;
-+		ctl_val->value.integer.value[i] = snd_audient_int_min(ctype);
- 
- 	return 0;
- }
-@@ -480,7 +511,8 @@ static int snd_ctl_audient_integer_set(struct snd_kcontrol *kctl,
- 	for (i = 0; i < hwchan; i++) {
- 		long val = ctl_val->value.integer.value[i];
- 
--		if ((val < ctype->min.integer) || (val > ctype->max.integer))
-+		if (val < snd_audient_int_min(ctype) ||
-+		    val > snd_audient_int_max(ctype))
- 			return -EINVAL;
- 	}
- 
-@@ -491,7 +523,8 @@ static int snd_ctl_audient_integer_set(struct snd_kcontrol *kctl,
- 	guard(mutex)(&mixer->lock);
- 
- 	for (i = 0; i < hwchan; i++) {
--		s32 val = ctl_val->value.integer.value[i];
-+		s32 val = snd_audient_int_from_ctl(ctype,
-+						   ctl_val->value.integer.value[i]);
- 		int ret;
- 
- 		ret = snd_audient_raw_set_one(elem, ctype, base + i, val,
-@@ -519,8 +552,8 @@ static int snd_ctl_audient_info(struct snd_kcontrol *kctl,
+-	if (ctype->type == SNDRV_CTL_ELEM_TYPE_BOOLEAN) {
++	switch (ctype->type) {
++	case SNDRV_CTL_ELEM_TYPE_ENUMERATED:
++		return snd_ctl_enum_info(uinfo,
++					 snd_audient_kctl_channels(kctl),
++					 ctype->enumeration->items,
++					 ctype->enumeration->texts);
++	case SNDRV_CTL_ELEM_TYPE_BOOLEAN:
  		uinfo->value.integer.min = 0;
  		uinfo->value.integer.max = 1;
- 	} else {
--		uinfo->value.integer.min = ctype->min.integer;
--		uinfo->value.integer.max = ctype->max.integer;
-+		uinfo->value.integer.min = snd_audient_int_min(ctype);
-+		uinfo->value.integer.max = snd_audient_int_max(ctype);
+-	} else {
++		break;
++	default:
+ 		uinfo->value.integer.min = snd_audient_int_min(ctype);
+ 		uinfo->value.integer.max = snd_audient_int_max(ctype);
++		break;
  	}
  
++	uinfo->type = ctype->type;
++	uinfo->count = snd_audient_kctl_channels(kctl);
++
  	return 0;
+ }
+ 
+@@ -592,6 +717,10 @@ static int snd_audient_add_ctrl(struct usb_mixer_interface *mixer,
+ 		knew.get = snd_ctl_audient_boolean_get;
+ 		knew.put = snd_ctl_audient_boolean_set;
+ 		break;
++	case SNDRV_CTL_ELEM_TYPE_ENUMERATED:
++		knew.get = snd_ctl_audient_enum_get;
++		knew.put = snd_ctl_audient_enum_set;
++		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
 -- 
 2.47.3
 
