@@ -1,101 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796593567;
-	b=CV5eYL2qPDKm5WiOEh0ATXB3z2mj8N1QuJxX7rUHM7+3hYyn0f/Tp+lOHwkx9/7M6WnY
-	 9GnAesNsPSptcETHaYZulrMj276b5d2ulHpv3uycYlcROGm5dHL6CLT4g/taVpEeIgpe6
-	 9u38PyhjD9lf48BoB8Jo4nLtOYrgvhGiG8c+93o2D65ph4+FZ8P/tpYNKzp1b55YfnFYI
-	 M5AcBdNuestY4uDJgMgSkwkl22hoUsRvTdrq6W9lrBB59FgqXGJZQ4DVyLcknluufjFEA
-	 36hmNRV+JQ4++usTN7G4Pmex9g4htCH6x6rgF+2M53ddllg6vpImACK6hk8EWO4pvJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593567;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pzHmzdY+u8qp259/hnpaTfRj45ET6hWaP0TNC77WjQs=;
-	b=fslr/zm7ni+5S189sCzqIseV3uA9KYyhtizTLkyWKYR8gjo+ZkYQ/OHUNLoJ7PCURLo0
-	 bimQ37SHhXpTKPR9QaEyfrvpVRL3sCJ98pPdXKO/95BqJXS4w+pexr5zBQovLaZm5zbKI
-	 DwWfqa2kfBh8wCfjscUBXvphe8XBLY33Vl4OuWccAUlq8uJvQGKbzh0/0quovr6QBCN6f
-	 EtH+l3MZXdDXg014/3hBQqlqS/rSiVIpAYrLcC4KeSU8/h2Hj7mJhEBjNdjI/Mbw8u5ms
-	 siql9GJAYWSaSLKkA2PYiUEKFRTlEr4Ic0l8xTvRQK9O/GA3VTvdryUoBVlnNy4U0Yg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r9heURfp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796593659;
+	b=PQYiNgaYOIPYKxCM7yKKtTSlG+O0k2VT2OTfzrLQeL1snkXTJHRswbzJKPWLkrxj7eiM
+	 8yhqAYbyC+DpEoiK/kISs4SaEAMny1rROkY3rONyOaKx/LfK/Q7x2RVsY8COR28XJHaHi
+	 3aUN7v72AE4U3FS5joDcvmHMywo+CfajJEhwc5fkrZxVM7539exq0fSEYnOUtob8jGjYl
+	 T7rkJ75XGuablTNmf9DNavj8nzb3YFjWQhFOKCnNJkEGRB320AffHyoGVrVOwfYSXOzU6
+	 FhMns9UQVj/2BbDa0GSrXX3yejzem+eXfyy71S1+ddD3Hby7rH5ZDVDLNMmhSvpt0uA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593659;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/iZfMdnecTH4HKvrCtaSwJGOte7vKL69YGIHXObYEpw=;
+	b=EhZ8DICoR6mgttAgvWPA/NK20YAvV3pUYO84e7ttktRnRHWbL6Xp2U2qPgnjFkGy/j+2
+	 keBLmdW+oUFDnM9g6Fa7OhPaHYs7JXukjhQA7x6e6TjFr4gu3YygFGMr5q5mwAhx6UGx8
+	 qigxFc8nHUpUaQNL0Zxu9I8VNuyUUy89XV7PAMhsGHKkYLT0VBLI7ybwh6rEMF29jz8aE
+	 M6vh9qpmZoIiK0HOB8ZYMK0+redB8rPZGL8YrQDBZccWBlBoE3KreUvo+uOYB4k1h97nv
+	 Rt2pnhjJEwwmLFXxt0igel05Px9Az2Y3TNX9pt0HasRwOuW0tEnbigm8FaooJKz2xqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcxyNlf2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF6E606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AF6E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA140606A31F;
+	Sun,  6 Dec 2026 21:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r9heURfp
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5df1f13so3243683c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 13:46:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796593566; cv=none;
-        d=google.com; s=arc-20260327;
-        b=r7fLG9/SU1i7NfWnCdZjyZOWNDH9gro0VqD5NvdKHJeXoX9SV4m+Fva0vrt85YQV4v
-         yrJ6wt+bnd6wHs7+7yAdkVhEIVWYiSGHrHJNMD5QJMnt8GslmK4Qc4WERVSWonR2umIC
-         EkJXS2U+38DOOgvTA0K7OXKes23tz+LMrsOOSEo7+ilhVffMavi+azyp49SZRhRkkOj4
-         OBYNo9dcrT4JrrrN59P/AbG9V5PWAG9inaupa6MESpTkjv4eC27JG4AtU1uuEceGSjJB
-         Do9Zz7l/q7W13L6jlb6b5IlzgSARS2z81J9ujlEvjtgGvcS0J+YHof9wl5Q1H/P2dHR8
-         ZFAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pzHmzdY+u8qp259/hnpaTfRj45ET6hWaP0TNC77WjQs=;
-        fh=3maVFiWBgiFY1eG8YpTllsyh30QlHu4OeDBncgKv9P0=;
-        b=f3PK5i4hti8ff9NAfubAKtCGaxgthu4/YE56f4N+iS5SVl8oQsJa31TnR1I72mj/MO
-         IbdMN17Xo+iROSD8gjcPrQoIsRyd7FVQtc3RBByJAKxNxJSUnO0FHVtG2r5C+PbxWE6X
-         m32ycnSntKSiTfMv7su4iI+bedilh4yTaA+OVczU08sysc75gOdMnI4DHxj4L2i5ZlGK
-         VDJ8+6uBCqDz9Lgf4H8LcxGohAc5Rnf+/Udf6PqDsZ8UqpLNveSE2EY+kFhDx4Se10+Z
-         lhr+jT0XVRT9QobvBrM2glcOYGoR7+jmcDiG+eigXMRbCwmZy7L2cI1yM5fGVkq/BK1X
-         +Y6Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796593566; x=1797198366; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pzHmzdY+u8qp259/hnpaTfRj45ET6hWaP0TNC77WjQs=;
-        b=r9heURfppWeRyjQlE4Y0PE7QaPASWwHRRCUXdDEqZqwVBdTdBNXGAPvqjTgjocdXze
-         6cGVFzdZUF4Xw8fc/6OPqStuEvgMk/mUXdwWd0SMZUYmjG0SchjW+fjI7KeJEQtk/NlM
-         4uYyY5xPje+0iTeGNvX6L3AREyGBuj5uj/aM/Gxhs1f1T4IYeSg42O9tT6bd46ep7ynO
-         9Y1huI5hWWbENSyiCTOCT/ofKXPwaklMMvThh6j1W0Lf/0UKCPbnf4xZBEQvtCeExuM9
-         ++BQ7YX/kSlPuZLbEFBSeEyXoe37503Jliobn0vlnnaRnmPKWUGaJ1GAmaxlxfGEonKl
-         nn2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796593566; x=1797198366;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pzHmzdY+u8qp259/hnpaTfRj45ET6hWaP0TNC77WjQs=;
-        b=czbmZwYYcpwZY94eW8w4R6HaOuBbXxX3p25Q3js5eQtDZGWua3o1f8s8TAMJ9TSNwm
-         vDw3mdyLZyboAWw7BK8Q2WtCp9e3fAmVmWE99FXzIeRS0vMXU825NH5vEmbmeR5drXnz
-         BIaZ2SWxMW1eHlzDEnB2g1YDTv0heIpayLzRXwUVg0LI5/VRK+brqdfTsie02zplCuRR
-         M9IL8KMwzfrrwOQMi+mIRDPnT3jNMfK6aGmeO44uqQV4LW4cNdXjLu7jwHmYnVLb8T/v
-         QuZMXoMRrIJ/x8BQLFSJwyFOfe3irBR0zAbyWP8uzkQ9bb78topbZY3KZkZ8aggEAzWo
-         LIKA==
-X-Forwarded-Encrypted: i=1; AL+hErHnossVxQuM+WhsHCF9RWc5AUxNJd4MRkSa7eRi4V3DH6E2+wrCbhoId5EdsWpMyACz9DsvPHbG3bASmZw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Jk5CYyPsOBHNm09A1NLRUdrmtynf2dJUZ7Zq7XZRqpteSM21+
-	s5pepxSNklb1cFVMxhOzrmz+/jeeL5WxEeyo6zDh4QSIwjP2GgPTplr/5cgf1ZJuxQq3KnrMjwD
-	wa9bqsjArcBEgEWnN8Z7btPcHGvofCCw=
-X-Gm-Gg: AZFdTZcgZtZjHEsijZSxzlmRPHp3cCM00257+doPP0aEChkdGU04yI316DzYB0FUmRz
-	NrRLCikXEGDyMRigpXtr5l1svzR6+YsW1o/8LzrFDRQQerhf2o8v+ZRp0UFL+h8fqqVpVr5B8tf
-	s7eYi5akKGfWrY6jrXQnj4AJv4a79lY2ccljcK5sBNaeGsv/AyTzd/gEGkMc+F4rFuL+iXEdkRd
-	okAERxTVExLYm0bBEhkv1fUFHb0T/6mjo3MqXDcpkgH1rV8+R6NmcGiBq4wf6R8jSrBb8LYXZTv
-	ooE7HgGoZc/50QICLfSE8vlygl8GkPyq+sZHF46RUZB/pCV8hksoGd3yRoPtQE0Brg3wl/3Yxjv
-	eu1x/6Bp+e+W40jrN8uiCcgHuclIk8eshOnTl19vSult1PCJwNQx6NCRVSjGdC/gEpKuIMEPvmJ
-	zJ2rnRbkbDopc632BDpeZrAvOM0b9E
-X-Received: by 2002:a05:7022:ea4e:b0:1a9:cad6:5b58 with SMTP id
- a92af1059eb24-1b5d7270c99mr7801054c88.39.1796593566005; Sun, 06 Dec 2026
- 13:46:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcxyNlf2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53EA11F0092B;
+	Sun,  6 Dec 2026 21:47:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796593659;
+	bh=/iZfMdnecTH4HKvrCtaSwJGOte7vKL69YGIHXObYEpw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YcxyNlf2y6cg7Urysr91+vYcBtmIFJnxts7haUI9v9glddSCk7LgRMxKteykJ6YqJ
+	 M2gzR4R4vDwHjQg+oaMi49MbggZo8uqi6DWY2YNroAMjvpCx3EGgnwyJNoNOvv1xuM
+	 DRV+oqdjWlRhtHxNwTdcEH0vLbcFkR7zolvYO9HLTQMuOCM1f5yF8spkfwcbwBpUUP
+	 m0izKk6YMf0/sfU9xqA5Rm8NuFGduhVMnm6Qlzy/J98Rvwdp5eOreNdfVpNmcVxSF/
+	 6b2fOeP7KbBdBOHMbkc29nL/O1YVHvuWDEhrYW+oXgG/szSYRW9vP2sSyHtSrQAuyz
+	 My8NVLN2eEG8w==
+Date: Sun, 6 Dec 2026 21:47:31 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Nicolas Ferre
+ <nicolas.ferre@microchip.com>, Alexandre Belloni
+ <alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+ Maxime Ripard <mripard@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, u.kleine-koenig@baylibre.com,
+ linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, Joshua Crofts
+ <crofts@kernel.org>, Andy Shevchenko <andriy.shevchenko@intel.com>
+Subject: Re: [PATCH v6 0/8] iio: adc: at91_adc: fix NULL trigger dereference
+ and convert to devm
+Message-ID: <20261206214731.793486ae@jic23-hlaptop>
+In-Reply-To: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
+References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,68 +67,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203113106.n3lyAHPh-lkp@intel.com>
-In-Reply-To: <20261203113106.n3lyAHPh-lkp@intel.com>
-From: Mateusz Guzik <mjguzik@gmail.com>
-Date: Sun, 6 Dec 2026 22:45:54 +0100
-X-Gm-Features: Aa3M54qfmRpV1y_XtBU9sf9iMzGgBCHr1-7PVLecMjjgkCjnslT52IIB5BcgmDU
-Message-ID: <CAGudoHFLsd-4KaJReBSUo3xObNnn7Gps_WiaC7SUVGMxNteO6Q@mail.gmail.com>
-Subject: Re: kernel/time/namespace.c:481:10: sparse: sparse: Initializer entry
- defined twice
-To: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Christian Brauner <brauner@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 3, 2026 at 11:33=E2=80=AFAM kernel test robot <lkp@intel.com> w=
-rote:
->
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.gi=
-t master
-> head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-> commit: c0aac5975bafc86f6817b14e9f71dcb5064a9183 ns: pad refcount
-> date:   12 months ago
-> config: i386-randconfig-2301-20261203 (https://download.01.org/0day-ci/ar=
-chive/20261203/20261203113106.n3lyAHPh-lkp@intel.com/config)
-> compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-> sparse: v0.6.5-rc1-94-g0d159c10
-> reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archi=
-ve/20261203/20261203113106.n3lyAHPh-lkp@intel.com/reproduce)
->
-> If you fix the issue in a separate patch/commit (i.e. not just a new vers=
-ion of
-> the same patch/commit), kindly add following tags
-> | Fixes: c0aac5975baf ("ns: pad refcount")
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261203113106.n3lyAHPh-l=
-kp@intel.com/
->
-> sparse warnings: (new ones prefixed by >>)
-> >> kernel/time/namespace.c:481:10: sparse: sparse: Initializer entry defi=
-ned twice
->    kernel/time/namespace.c:483:10: sparse:   also defined here
->
-> vim +481 kernel/time/namespace.c
->
-> 769071ac9f20b6 Andrei Vagin      2019-11-12  479
-> 769071ac9f20b6 Andrei Vagin      2019-11-12  480  struct time_namespace i=
-nit_time_ns =3D {
-> c2bbd2db521b01 Christian Brauner 2025-11-10 @481        .ns             =
-=3D NS_COMMON_INIT(init_time_ns),
-> 769071ac9f20b6 Andrei Vagin      2019-11-12  482        .user_ns        =
-=3D &init_user_ns,
-> afaa7b5ac7c874 Dmitry Safonov    2019-11-12  483        .frozen_offsets =
-=3D true,
-> 769071ac9f20b6 Andrei Vagin      2019-11-12  484  };
-> b36c823b9a4be5 Christian Brauner 2025-09-12  485
->
-> :::::: The code at line 481 was first introduced by commit
-> :::::: c2bbd2db521b018c59fb0ff8e1cdfa8ee907ba88 ns: drop custom reference=
- count initialization for initial namespaces
->
-> :::::: TO: Christian Brauner <brauner@kernel.org>
-> :::::: CC: Christian Brauner <brauner@kernel.org>
->
+On Thu, 03 Dec 2026 19:30:04 +0200
+Abdelnasser Hussein <abdelnasserhussein11@gmail.com> wrote:
 
-This is definitely not mine -- my patch merely shifted things around.
+> This series fixes a NULL pointer dereference during trigger teardown in
+> at91_adc and modernizes the driver to use firmware-agnostic property
+> APIs and device-managed (devm) resources.
+> 
+> When the "atmel,adc-use-external-triggers" property is omitted from the
+> Device Tree, at91_adc_trigger_init() leaves external trigger slots in
+> st->trig as NULL. Patch 1 provides a minimal fix in at91_adc for easy
+> backporting to stable kernels, while the subsequent patches modernize
+> the driver and convert it to devm_* APIs (removing the manual teardown
+> code and the st->trig array altogether).
+
+FWIW I took a look and had nothing to add to Andy's thorough review.
+So hopefully we should be good to go for v7 with those minor changes.
+
+thanks,
+
+Jonathan
+
