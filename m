@@ -1,92 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525667;
-	b=QtemRWHsGwJJmp8n2g33SMulkhbJMjL6BYVxCkQxQ0f2zQjO7z6M3O/ppJSkudEZeYPQ
-	 0joxQbdS2I506JU8Kzlg+KlnRrIFrVvDfIEVSVSiWWfkMUSmtj6RV3MDqLcVT6eZ+dSK+
-	 aQZnqOjo9+pCNFJojUA3PMfj8LXTLxolIlqt9yXtvVOWzB5gQ7cD0evxVMPqYhfHUVsq8
-	 +YQP29xC1TtJr3ft61KsmXvCEgM4qN4Q1+mdnz7sdVbcU21sbg8FNoX10IIawxb+BN+Bg
-	 QaWwDx2XPjbMHnCKi8d/EINU3EtpdyOALYZUqS39oUMwE9z320rGIoMj3f1ChLRzfVw==
+	t=1796525678;
+	b=ChCWosssOYqC8iIVUP3V8mU9GSp/2Y/n77W0IGg2NhSs+FzRE21NdX/w6SVJe0U1raAm
+	 KROzBaK1ZohHtHj/B04ktB/tk/44UmTjDGREhBfgQW5PMjaq9rWeWIebS42iNfWqetwQW
+	 EaDV03L8Jsaj+2/hggHeTESK7nk2qxTiyf3BMC5KE3qGxINElEQejxaw4LnBr98CKVfb5
+	 mjpnca8acAoJAIXWGIMLLyBgbleqtc5cwh2L9XrJLnQYnuMFYvbHks8qfpkRwhLkeIOai
+	 NZGg2t5gsZP+cGfkyhbRJbBrlnFNRdpaK0sEKyTS7ZUBW3lbBiEUKtF3xjisM9F+jzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525667;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9hpd3lY8Bgm4z6+UgiBAPUW3Ywj606Z24unPU+cax98=;
-	b=dPFL+4cYZWyFTOdtvF7QdZRFFy4/yfqKhcEiMIusEbXXQWM4PD96++kF0x1xJUj+Jqdk
-	 QL3eLTJxG/WI/XWEKULF6BTGNDvr84AACQ0miVsuPIveMthqbPKtE1Sd2VRLIiRqaWr2Z
-	 5RTARmyd2xIEfhEuw6qi81u45sIwq08sSnHNy/kISR3sX86Nb298JRFwQCTUVj98bSvbH
-	 c+G+yHqxb7b8XTiYa2fHQWXhZTArKJYPY50hNLVSPl9XIk84mwEKgJl5DVTO24QfV003M
-	 LvmlVKQyv65TTkBGDP/zdG2ePjQE/PQVgnMUNPhOkDrSZe4xMjLjbR/PvhjtOhyvwfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525678;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=VzujnIyHLUHSaod4S4FgKLfzQFj2UXQJbG7YCungiT8=;
+	b=pAvErEbGwEZLi6erAsZkzejd64Wdv29lEPRLHouTbcP7iWiTRz14ZZ4VdizTL3tsJw0q
+	 zQcpZg93TvQA4pPbQqMD5ymioqHpAITnsI8VFFVJrUibxruhoh87sOVjsEXzz2OcnNBAk
+	 c0MfQ3Nu7/Hr3V23Y6NG+LTR1DIwU4TZ6/V/5ufBttNzOoEp0Z1awNtIU6qkUVdRkkf1R
+	 oIlWFfEToNFrMFdpfZVk/HrPGhzHl+vzPpxK3OEGCTuEkhT8NoN+qbRiVT5xF5wQ2UD7/
+	 rq5T12lvfDRIW/+BQIe/TP0XRKn3PoLXjImjWWOmKWqBetSIeJX+dy1hQOhHew3KZQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=furiosa.ai;
-	spf=none smtp.mailfrom=furiosa.ai;
-	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=DxZFYQib;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NRbgvTVQ;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14EE606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:54:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14EE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=furiosa.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=furiosa.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4961A606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:54:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4961A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=DxZFYQib
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f03f3631b2so14351475ad.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 18:54:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=furiosa.ai; s=google; t=1796525666; x=1797130466; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9hpd3lY8Bgm4z6+UgiBAPUW3Ywj606Z24unPU+cax98=;
-        b=DxZFYQibvdkNgYsDaO1n1cNPOmLCfePVxGJzkiXtGsKbTL+LmWDInb8Zw0zry5jIjE
-         SV3jlwRSqeX9P8ri+0/AjnpjIVt/7vGrD/cRN4nuT9lm3XwEoL9xNGOBCeyTJNn2xcwm
-         vSXj5mzkO+1cs9ho2ZTRturS6vr9cdyeC2AKc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796525666; x=1797130466;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9hpd3lY8Bgm4z6+UgiBAPUW3Ywj606Z24unPU+cax98=;
-        b=zehFFBweMGUhkM2gpovvouiRdpa7+cwSvOjwDoogYBDpD06ogUOzmGz6AWdm8fvHPm
-         KAOQsZ0x8RQj82dHjM5E9XlHbwqiTJk0fIuKOw07uTTgna5Rr4qcJ8KTSksc2rJ+iR4F
-         Fe1odHnN7ZJDLwCrnu/L3J3O4glluZWcQ7xfe+HvD4DAaefD2H66GUjPktRoovfW9cFw
-         MwKmJaiX1Gf8Q0lBA4a22GBOQd6jLA1Grim/QYO6ioPpb5s9VbAuqo4NWglDG1hJO9UE
-         nt2jcbLUeaiVISf/H/vivHJ8lGlnYTOnUoH5zly5UZOQ8aDwiBNhC6YErLmMEMZqaXbX
-         ok3w==
-X-Forwarded-Encrypted: i=1; AL+hErGwMDfIbD6FJ2rhwtJe4lE9Spdi1qndXni/RiQLAiYF10M9vIC/URCiLQPqkVHR0wzp6+5xyKsya+mdZ0I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFsJI8arbNol45Aa+bhjGPcWXRDXmjmu4Imc0UlBJpfeirc3Ic
-	cRZDkIIDmxsrVCSYPKqiREzW0jpkcFgrM/dvZfwQeM9+seEF0xWpVMQUx9HD0a9G/HY=
-X-Gm-Gg: AZFdTZcUiQMKevHGg7Xcs9Ql5gZJFkAJXHqGN82XVHBIW2OSRprI7OTGc95WheHqMWC
-	3G4OL9qP4EWnQY1Y5k20K18jlEUsU2IWJ991w1qwfTv8bm/DHekzj4ug1xYnjOskJ2rCgQ3dL/2
-	9h4KtA1yZys7MwxkuM7WCd8jlaf4u+Opp/i5u6ojOqmlyDld93a1DKqA3fya1oMr3ua1je5jxZX
-	SG5KTxluAWnBMwITXl4URYOr+Qx11mSiwPZYmrD1lYIKIibay9inuwvUsePTuCpXcjyp6OghAGw
-	FkFW5+ZHrisFQRO79h/GvNx8Qvr+9v1seS9DiY8LokHhE+FlsKZdi8fa/orpX1qooq0Td0at8iR
-	s5vmQ3yn7OmfFZGjF7IRHRERg0BQuxbJDris1luUVwK5F99slZ3onTPrmuX9VxoW3PXydHMUx+P
-	AWasdZFHS86rFEvLLkUnzTfnKTjVVLMiC91kB+xd1c0yOuH4WyulELRP90cOuwhWVTASsE9zO51
-	WpcJ2OJoGpcIpZAvxiLtH/JJTGUiIXk4OBLUPmW/VWlItezj8qg3VAqr4nNMno3cQ5qz4lDUiMJ
-	xtCRI6O5AxarCwA6wu+iR9HzWbl87xQJG/DZ+xot3s3BNT/Ue+hAoQsuccJiVEuXimwyYxGpAvC
-	QJMdOQeoeNkfrlQ==
-X-Received: by 2002:a17:903:2284:b0:2dd:c053:82f1 with SMTP id d9443c01a7336-2f1ba13415dmr62046635ad.40.1796525666083;
-        Sat, 05 Dec 2026 18:54:26 -0800 (PST)
-Received: from rock-5b-plus ([61.83.209.48])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79405d5sm31832785ad.47.2026.12.05.18.54.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 18:54:25 -0800 (PST)
-From: Sidong Yang <sidong.yang@furiosa.ai>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] accel/rocket: Count a core only after it is initialized
-Date: Sun,  6 Dec 2026 11:54:07 +0900
-Message-ID: <20261206025407.560876-1-sidong.yang@furiosa.ai>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NRbgvTVQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=VzujnIyHLUHSaod4S4FgKLfzQFj2UXQJbG7YCungiT8=;
+	b=NRbgvTVQYsG4oej8pD3MGx5PgiU7bsmZ/GEc2bKsn0F12d3l9Tj66GT2OWZn9E
+	+Wga+cXN8/rXio4MvijyTkWR/G6CwAwDSZ3LGROIJ6Gt3u9SiEdbUgCwnnfQmEVY
+	tvVCznH10hKIPk9QqBIhYoTQIm5IVlFxM+WlQPK1Jornw=
+Message-ID: <fbb93b2d-960c-4759-aebd-1265e4338974@163.com>
+Date: Sun, 6 Dec 2026 10:53:52 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,94 +51,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 0/6] ntfs: synchronize the in-memory size handling
+To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261202054112.1138977-1-zenghongling@kylinos.cn>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261202054112.1138977-1-zenghongling@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgDnU5dAzhRrjS3EKA--.48851S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWFyxJr15Kw17Xw4DZrWkWFg_yoWrJFWkpr
+	W2gF9xKr4qv347Krnakr18JFWFgw4rJFyUXry3KF1xAwn3KF13XFWUt340qrWkArZ3tryq
+	yr4DZ34fCr98ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zR373PUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QGjbmsUzkEozgAA3z
 
-rocket_probe() increments rdev->num_cores before rocket_core_init() has
-called drm_sched_init() for that core, and the DRM device is registered
-when the first core probes. An open() during the probe of a later core
-therefore passes an uninitialized scheduler to drm_sched_entity_init().
-That is accepted today, but [1] is going to reject it with -EINVAL.
 
-rocket_job_open() also reads num_cores separately for allocating the
-scheduler list, for filling it and for passing it on, while a probe can
-change it in between.
 
-Count the core once rocket_core_init() has succeeded and read num_cores
-once in rocket_job_open(). A file that is opened while cores are still
-probing only gets the cores that are ready at that time.
+在 2026/12/2 13:41, Hongling Zeng 写道:
+> The in-memory size fields of an ntfs inode - data_size,
+> initialized_size, allocated_size and the compressed size - are
+> meant to be protected by size_lock, but the iomap readers and the
+> runtime writers reach them without the lock in several paths, and
+> the mmap write fault path extends initialized_size without the MFT
+> record lock every other caller of ntfs_attr_set_initialized_size()
+> holds.
+> 
+> The first two patches fix bugs found while auditing those paths: a
+> resident write whose data can land in an extent record that is
+> never marked dirty, and a failed write that leaves the attribute
+> extended. The remaining four close the races: the iomap paths
+> take a coherent snapshot of initialized_size, the writers publish
+> the sizes under size_lock, the fault path is serialized with the
+> MFT record lock, and the mmap prepare path reads initialized_size
+> under the size lock.
+> 
+> This series is based on ntfs-next.
+> 
+> Compile-tested on x86_64.
+> 
+> Changes in v6:
+> 
+> - 1/6: trim the comments (Hyunchul Lee).
+> 
+> - 2/6: snapshot the old allocation only for a non-resident attribute;
+>    a resident allocated_size counts bytes, not clusters. The whole
+>    series carries Hyunchul's reviewed-by.
+> 
+> Changes in v5:
+> 
+> - 0002: roll the sizes back with __ntfs_attr_truncate_vfs() and
+>    ntfs_attr_set_data_size(): only the clusters the failed write
+>    allocated are freed, the allocation that predates the write is
+>    preserved (Hyunchul Lee).
+> 
+> - 0001: carry the inode of the record the lookup found in
+>    iomap->private, and mark that record dirty in iomap_end, after
+>    the data is copied, so a write that failed before copying
+>    anything leaves an unchanged record alone. Point the Fixes tag
+>    at 5aec1efb11ab, the commit that dropped the extent record
+>    dirtying (Hyunchul Lee).
+> 
+> - Trim the comments across the series (Hyunchul Lee).
+> 
+> Changes in v4:
+> 
+> - 0002: leave the folios beyond the old EOF in place when rolling
+>    back an internal attribute: its callers hold the base mft record
+>    lock there, which the folio locks of truncate_setsize() would
+>    invert against. Recompute the modified flag after the rollback,
+>    so a failed write the rollback restored completely does not
+>    update the base file times of a named stream.
+> 
+> Changes in v3:
+> 
+> - Rebased onto the rewritten ntfs-next tip.
+> 
+> - 0004: merge the i_size_write() upstream added to
+>    ntfs_ir_reparent(), kept outside size_lock like the other
+>    i_size_write() calls.
+> 
+> Changes in v2:
+> 
+> - 0002: defer the non-resident rollback to
+>    ntfs_inode_attr_pwrite(), which truncates without mrec_lock held,
+>    avoiding a deadlock with writeback.
+> 
+> - 0003: reuse the first initialized_size snapshot in the length
+>    adjustment, and take size_lock in ntfs_iomap_read_end_io()
+>    (Hyunchul Lee).
+> 
+> - 0004: hold size_lock across the index root size updates in
+>    ntfs_ir_reparent().
+> 
+> Hongling Zeng (6):
+>    ntfs: mark the record dirtied by a resident write in iomap_end
+>    ntfs: roll back the size update when the attribute lookup fails
+>    ntfs: read initialized_size under size_lock in the iomap paths
+>    ntfs: update the in-memory sizes under the size lock
+>    ntfs: serialize the mmap write fault initialized size update
+>    ntfs: read initialized_size under size_lock in the mmap prepare path
+> 
+>   fs/ntfs/aops.c   |   3 +
+>   fs/ntfs/attrib.c |  49 ++++++++++++++--
+>   fs/ntfs/file.c   |  11 +++-
+>   fs/ntfs/index.c  |   5 ++
+>   fs/ntfs/inode.c  | 143 ++++++++++++++++++++++++++++++++++++++++++-----
+>   fs/ntfs/iomap.c  |  67 +++++++++++++++++-----
+>   6 files changed, 244 insertions(+), 34 deletions(-)
+> 
 
-Link: https://lore.kernel.org/r/20261203140128.6813-7-tvrtko.ursulin@igalia.com [1]
-Signed-off-by: Sidong Yang <sidong.yang@furiosa.ai>
----
- drivers/accel/rocket/rocket_drv.c | 14 +++++++++-----
- drivers/accel/rocket/rocket_job.c | 10 ++++++----
- 2 files changed, 15 insertions(+), 9 deletions(-)
+This series looks good to me. Thanks for the work. 
+  
 
-diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index 5d7805c41dc3..9252bf51ba34 100644
---- a/drivers/accel/rocket/rocket_drv.c
-+++ b/drivers/accel/rocket/rocket_drv.c
-@@ -181,19 +181,23 @@ static int rocket_probe(struct platform_device *pdev)
- 	rdev->cores[core].dev = &pdev->dev;
- 	rdev->cores[core].index = core;
- 
--	rdev->num_cores++;
--
- 	ret = rocket_core_init(&rdev->cores[core]);
- 	if (ret) {
--		rdev->num_cores--;
--
- 		if (rdev->num_cores == 0) {
- 			rocket_device_fini(rdev);
- 			rdev = NULL;
- 		}
-+
-+		return ret;
- 	}
- 
--	return ret;
-+	/*
-+	 * The DRM device is already registered: count the core only now that
-+	 * it can run jobs.
-+	 */
-+	smp_store_release(&rdev->num_cores, core + 1);
-+
-+	return 0;
- }
- 
- static int find_core_for_dev(struct device *dev);
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 9dc3c1814ceb..c9aca3fcd2f0 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -533,21 +533,23 @@ void rocket_job_fini(struct rocket_core *core)
- int rocket_job_open(struct rocket_file_priv *rocket_priv)
- {
- 	struct rocket_device *rdev = rocket_priv->rdev;
--	struct drm_gpu_scheduler **scheds = kmalloc_objs(*scheds,
--							 rdev->num_cores);
-+	/* Cores can still be probing, list the ones that are ready. */
-+	unsigned int num_cores = smp_load_acquire(&rdev->num_cores);
-+	struct drm_gpu_scheduler **scheds;
- 	unsigned int core;
- 	int ret;
- 
-+	scheds = kmalloc_objs(*scheds, num_cores);
- 	if (!scheds)
- 		return -ENOMEM;
- 
--	for (core = 0; core < rdev->num_cores; core++)
-+	for (core = 0; core < num_cores; core++)
- 		scheds[core] = &rdev->cores[core].sched;
- 
- 	ret = drm_sched_entity_init(&rocket_priv->sched_entity,
- 				    DRM_SCHED_PRIORITY_NORMAL,
- 				    scheds,
--				    rdev->num_cores, NULL);
-+				    num_cores, NULL);
- 	if (ret)
- 		kfree(scheds);
- 	else
--- 
-2.53.0
+  
+  
+
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 
