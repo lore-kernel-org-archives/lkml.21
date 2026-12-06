@@ -1,104 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796575464;
-	b=L7hdoKpitZtEkBgSHZ+I6p6VODPoUu16mznLPbxxeKyqZ0tH6+S0DQyHA9ojgkE5HfoL
-	 zbE1WXxgA81lD5uOj/Unb/Wft694i+c63H8FPFXB8Jf0VeCsh6NFavZRc1U7EOctIVV+h
-	 Ct2GnsPEMLmlXnkwJB56fCyCqiy8QH9MFf6Km+T2P7mtFPCHCU1uQpNgdcVIB+Cfoy6zc
-	 cPb7ucRRHTdc0wsZ9r4ppppQ1T4jqBuyLkhIyc7myCzUPSfPxTKFD2J/nHHVyfTsXEGHd
-	 EHr96biVtxGLioiJ1sa27ZtQk4xANQiwehyrGG32Ip8lpksi0a+OX3aT6cANDeOAjWw==
+	b=B9U8h9ISI1nD9YAJuFZvanGbW1LYJYfZPZn8c1QrlNqFRom+/jivMytOEJ3QS0B1MdNj
+	 jtT+0AV33u9uzJC+Na8wA++NpK2ktgSHv/r1DUsgn1XyWG/O+/sFh1/UynToYBsHHtc4U
+	 wFkuwDilhUD9yzNHUufE9le79uo7mDBoG2eMSKIw09mPvYG3M96RjUDurzigLS7hMhI6c
+	 BHFkZJ5WtGCwiKuO+xf3maULe0vUk02974vf//Dd+XG4my5T/RX8gCDRMluOAD2YNn2Is
+	 WwwSNWRlUrIwDpvq/U08HcrLPWXojcgq5iU94jw5ZKtm9gSFwCKNp3xLz39+AJPkMLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796575464;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KbOjVPo2ew5vanI35GN3BGVkCjJ5wi9530CcSIdE2B8=;
-	b=VMZRgZE4t6/Q+MCwwDesN2c0bgmN7RK56hO+mdFsfLz4IuCDEPwGHXLcVuyM/On8julr
-	 oC9m37FfvoLFN+wV7LX0h2Og88OoTj7c5VE5iwESHWncHxeEhZ78nKbDyTs6SeLFdNdFD
-	 4q0vHwighQXyomuIuim8Dpl8/N30aA43XuQSqE3SRLBQ0pnkXtIzy4bCT+akgXH4tZkGA
-	 ug0Tkaa+42C4JOURQnJxgZRCYaIslcfEdb2ObhSHXggASHTdlS6n4ALuHv3e9HBykNCe/
-	 xKjW6389fczEiAlEmrYb+RQjeZvZn6ghbjcHrwTzIr89gEDZOF/NRDrGqxNvZq/9oOg==
+	bh=ZRt/h3Um5+q5Oy1iXz3LD9Id+GbU1YcjC51tj48rblU=;
+	b=Zj+rBWbVt5483L//mrSSZKR22kZ6ckXI2AfLa/cd41GMDPqBNxQMZdZgtfCHBo4REKrb
+	 Hlw9wPfOZ3szYSyU84M/Lfk5taQZ8EaWYy1pfFKdk4rvrqW13QYlHP2v4mZXRpZ5qM4do
+	 yFplEKncOcghtjnMc474QjTjGiXhOiAAs2xyrVf/eJOOr5eyyKCe/LAHJjit91k2jPJqc
+	 GkVwdmoYGhr1Q7IlV6UzsTzz8JDf6CUIpX5S8oA/KMHDqAfEdC1DsAKbfmUGM4QVNkTw4
+	 S1o2tKumaX7TK7VQhO5mSjZFnxikcnIM2sPaiKaQQpdsmMvlu+BohlSY1UtBa6WKjuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNQzrgVU;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=svkfNEv8;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9036606A6B4
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:44:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9036606A6B4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776B7606A32F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:44:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 776B7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNQzrgVU
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5276c2a802so157549666b.3
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:44:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=svkfNEv8
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so3100062a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:44:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796575462; x=1797180262; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796575463; x=1797180263; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KbOjVPo2ew5vanI35GN3BGVkCjJ5wi9530CcSIdE2B8=;
-        b=kNQzrgVUstBGR4mxRst8ju6SFoQT2XEDHomux1O31jEbkV6PdpcVLQLSpBzCPLo9bG
-         UAimHHtCtbbUUGBE+O4eAubHDghJh3KtJAgRrkqlztdvtU0mJkD9ZqUsn6TGqru/uGhO
-         U4Y6KoGSNbgBKm5nPXS4d+riCxIfpCUkrM3XctprmgBganJX/sJMuwiDWrwXgTV8g6km
-         s9EYI30F3R98nzgiHiAKdtdG2uRtrqf9b/6thmd2sZrdO98n/etAAnE+wQURh1vlmrq1
-         UtUbQWb96TBT9knoQv8B/cLfPpfBwmGE9mDQgVNfW5HrnPf1KcsMh1l9cxuSY9/94+ji
-         xaNQ==
+        bh=ZRt/h3Um5+q5Oy1iXz3LD9Id+GbU1YcjC51tj48rblU=;
+        b=svkfNEv8mG7ei20xhJT3flVDZ5dKmCLw1M4OaLel2FuPndOUlAnzaJ6Aqigqyo+SyC
+         jFqIXTsm6ljV0hRVKVjhS2ZMGTF0Dl9fjs+D3GO2Bp/f9pgEsrFq1ee+HNoR25/tor02
+         keVD4QzLGZiuIwZpwCdUvfFZ13y+hQG9moVTWC90MQ+7frw4KVXfxifdDlP399KA0waJ
+         nEf9IATE1AgC7QdC2uogdwiVilD4MI5g6jqIuZu9Fg43hupkHFYfT9qFBlPh/MzLooO7
+         z9fxbxXsff+br2LkplyjNVA1H8oNvByxotc2An8+sCcpxkxqDgBTNanKN4VEzGZ0t7x/
+         NecQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575462; x=1797180262;
+        d=1e100.net; s=20260707; t=1796575463; x=1797180263;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KbOjVPo2ew5vanI35GN3BGVkCjJ5wi9530CcSIdE2B8=;
-        b=P/r5LqPdDXWInyZO9ed8GsFk7wHqvhr6L4xP872kGjWFffmUGz0+b9IA0DKI4+qivJ
-         ryK3RkvgbaOk8tc/u04AoW1wJc5gNy3lMN2dT2UqH/Z8mY1CJXvXroc9/JzJrpfh8Tsv
-         M2t4c5pTf7QUpiwm2HMf2RhL9uePtvkzfflQKV/js869ZwuWHfZIL1rKbL3XbODg1IXA
-         8XKKLsjQG+1vytu64226ujidbptsMFD4p7rWzH3XLwZUS63xGmW1Tl5/r82YKpJB86jF
-         Jb34K3hNwfM1BtunHgYIo4ttpMnKMYQ1Hjlmb+aDwKcPYDV+YV5J1LOi5AvB28wCC1nP
-         6WJQ==
-X-Forwarded-Encrypted: i=1; AL+hErEynkpiBJQUc3WiiSIoylDWECmfh8ZlX8c2GL1Eij2iP0r5FhdurJLwUa+t0RA1EunK5G5oWi0b4TJmKAo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rPNdO2mStjVkXwhPhABTQz9ziGPrmIL9m7vzzvI/zMHp0SEtl
-	PZzAiFCUyrctR/M2wuxFknZ5ivMZjmluDI52OZOkN9kdho7zMegab1/OEVEI49oN
-X-Gm-Gg: AZFdTZdThSDhI5TqnfuJC47tWBY7z6PhmuvTs3KqTc4Ue3YivUkwIJJwD0VrjysV9Hq
-	9k4RDxwtCqO267TT1LM7GqKRU6RHgcTDAFqx5RKDeZn5gbFamiqTlYCn1CbBgyDmpX7PTpfq2OP
-	WXQJad97QAzU7UrgBljjJoJp0RjdqfRlXiAPA4wAafCdOurTskF5RmFEmXvnKh8SF+GppwDc8xA
-	JhEJkbRDGoJOS4WnFGUb3nvMSDoLjQSA4j7BagkUidVG+FJBV8ruW7mmni/9xEsnPYgX3T9v6Fh
-	5+fOhyUz7KNYH+mJUn5tDQpVWnxdWopO47sBLrRAs/hdxBUx9ojL/jqbHepvW7dUxRGmFoh59FM
-	JEO2OChyB5Q4hOBLSaCEyFC72lUJR27WNp/Y3q/FKUOM2CdJ1KJNkt/PCoiwXzM5o5JyUcrsCTf
-	TNbmd/SAD5Omlb6LB9AiqtXR+yzu9HyI+yKddCBTPY+H+Sw715FDi2xfijjlKPEkTh0UaD0GP9J
-	FKg8g1CMku16Y7kT5D4H5GvMmVzcEYLDzhJR7AvM7/oN2HJkKlCIaJ+8f7mj8qN4JbOCBJbNm8D
-	pSrhkpjsSTpgQzvG4hu9YTL7c3JWsLVRe2gxpLzwhiAIGiQ=
-X-Received: by 2002:a17:907:60c9:b0:c51:282b:5489 with SMTP id a640c23a62f3a-c5261a3985fmr488732366b.3.1796575462229;
+        bh=ZRt/h3Um5+q5Oy1iXz3LD9Id+GbU1YcjC51tj48rblU=;
+        b=OWi7zmGYvL3da8HcKxVxQCmGM/UQhq2PFOD66vVa7FSqRJU+/4KLGbW3QtliUHsJrP
+         jkOnhv807NyUs5PnMGl85F68rhJ9xware4qBjUwLKOk9/tgBIQRkogf0WnSwfMNm1Kui
+         OLagTZpmeCp5hvOLqo0YOE1UC90+IUmFa9sEk4jfzoa/wMc8bYNgkrfcCqx2ZqNGfbpH
+         y9ptPXgx2Es9OrnYGSSs/yIdq5ftlSFzMuhVFaIJqWkThPyvTXlL3lw45StgfjXTG/CT
+         h5ttHU3LP4SG1iRvuUuz0GCXc38sGf+NgHv3zAKWKAKrb6PbuL7gJomdYvTqCmhhyKy/
+         VNZA==
+X-Forwarded-Encrypted: i=1; AL+hErGSMeA88TKaBQ3MQ2rJMuyDGAoHX/gStbMnTtYu/qrdGGUuoOB0VoMWAwHPSksOHHEMTLdIDOOIZrA2W+c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQWzSSkm/BU3KWl5AUu6eKXPWmu+9Vbgwzp+jRhVdJxFe4msuX
+	c3oiM6JnAN8j3/T57euHBpwnjdl/+GsVLqEvrGo9ba1GF/M/Co+HcFLaDuIiq+rLzMAwdynY8Xi
+	uXOPQ+BMt
+X-Gm-Gg: AZFdTZegDurj3/QmBFztIXNbeXf1aO9GTlfIWHtxNJM7PeN3fCIGf+YFClChkbXEqzl
+	cVZBoPA1dhGechQZGcZaHLU6d6suyF9XCjUliGt9ftmJCWo8I/hcS+j3eK0Ihce8PvFGRRNeXNg
+	mu55IkYAAlllf47mFbxPY9Qrl3P+aK8nZ+yW1S4D2PuvWJQZsQkt3OT0W4mfcShbj6RibJUwkrH
+	15T7Mpl8pwDsiznMzRomiH7JOCmljByoMEAiD2ijbD56tbU6ZNoRsyL85MuvIaZ34Zf41KqPipu
+	sCdShLEHks2/mRSw43s+A+3nwefCUaTmbztRoR9tt1apep54u1zQaaTzk1nmf7d/Za4fiqtjreZ
+	vQFFC1fBC8xaIrKoSP0aSgTo+ECOlLZqt/AUUhz67ReHhOmOueUIi3rzoxvodN8USSuWr6vnGBj
+	R6k6Z+YZssbGp/eTaRTPhp741hjSVhoGBI349offEIVA4ZcNgpYhXJdbUiddhDkS7eHFN7meOKe
+	zbv02Z0OiV8Kb0ZxNc7/vFprHJW6JoNUZJxHJ8/cj9MQ1Vu8kAhjtYWjJ5aZIwoAileQbwpNAEU
+	XRBRweJ4fBAp6PO8tPC2xSnj20ZbHUa0FBIsqEBT7+14bWQHdpMdpAGZz+ohvZdQ0mKXUmXATgI
+	KA+L5AMIlabkhZSe59fHvvMxBnEd1YPDvbkP3/KmhTpvytyYBndsu1ZKz854Q1ohq5EgU8urvyN
+	VWF/90cluGB/JfocN8+d+wyVPv/+mDaxeg3cYiKPOlBJme227eoi+EkmasSPRKYkPbVnodt3ow0
+	iqNqOkrQ7fp2jeluVQiFOYNdsrwrSDRClJBugyocArILKN4R4Lgs4nk2qo+lq25+S0PpeXaaFYy
+	QCbGZ+qdLEaI8Do0jlInzOxJ+xkMdkF0RBS2xaIIdJF8zlXxx3JGXFfAlouCFpC6
+X-Received: by 2002:a05:6402:909:b0:6ba:8541:e530 with SMTP id 4fb4d7f45d1cf-6bcc213d29cmr4173199a12.45.1796575462813;
         Sun, 06 Dec 2026 08:44:22 -0800 (PST)
-Received: from localhost.localdomain ([195.155.168.196])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b724esm348230866b.42.2026.12.06.08.44.20
+Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbff5263sm2708639a12.24.2026.12.06.08.44.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:44:21 -0800 (PST)
-From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
-	jic23@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org,
+        Sun, 06 Dec 2026 08:44:22 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	crofts@kernel.org
-Subject: Re: [PATCH v4 0/2] iio: proximity: add Imagis ISG5320A (Samsung Galaxy XCover5)
-Date: Sun,  6 Dec 2026 19:44:19 +0300
-Message-ID: <20261206164418.1881017-2-tadilhusrev@gmail.com>
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	John Crispin <john@phrozen.org>,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
+	Muna Sinada <quic_msinada@quicinc.com>,
+	Sowmiya Sree Elavalagan <quic_ssreeela@quicinc.com>,
+	Bhagavathi Perumal S <quic_bperumal@quicinc.com>,
+	Wen Gong <quic_wgong@quicinc.com>,
+	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
+	Jouni Malinen <quic_jouni@quicinc.com>,
+	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
+	Carl Huang <quic_cjhuang@quicinc.com>,
+	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
+	Govindaraj Saminathan <quic_gsamin@quicinc.com>,
+	Sathishkumar Muruganandam <quic_murugana@quicinc.com>
+Subject: [PATCH ath-next v4 06/14] wifi: ath12k: clear RX_FLAG_8023 of the receive status for each MSDU
+Date: Sun,  6 Dec 2026 17:44:04 +0100
+Message-ID: <20261206164412.2654357-7-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axPwm2b85mMpF6CD@ashevche-desk.local>
-References: <axPwm2b85mMpF6CD@ashevche-desk.local>
+In-Reply-To: <20261206164412.2654357-1-julius@bairaktaris.de>
+References: <20261206164412.2654357-1-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,44 +130,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 05, 2026 at 01:08:11PM +0200, Andy Shevchenko wrote:
-> > Andy asked on v1 why this is a brand new driver: mainline has no driver
-> > for this chip or its register map. The two Imagis drivers in the tree,
-> > drivers/input/touchscreen/imagis.c (IST30xx touchscreen controllers)
-> > and drivers/input/misc/isa1200.c (a haptic driver), are for unrelated
-> > devices, and the SAR drivers in drivers/iio/proximity are for chips
-> > from other vendors (Semtech, Awinic, TYHX).
->
-> Right, but sometimes different vendors doesn't mean completely different IPs.
-> Have you checked for similarities? (I think it's implied by "mainline has no
-> driver for this chip or its register map".)
+Since commit c4aa897fe234 ("wifi: ath12k: Handle DP_RX_DECAP_TYPE_8023
+type in Rx path"), ath12k_dp_rx_h_undecap() sets RX_FLAG_8023 in the
+receive status that ath12k_wifi7_dp_rx_process_received_packets()
+keeps for all MSDUs of a REO reap. Before, ath12k_dp_rx_deliver_msdu()
+set it in the copy it hands to mac80211. Nothing clears it, so every
+MSDU after the first one delivered as 802.3 reaches mac80211 with
+RX_FLAG_8023, including those that carry an 802.11 header:
+ath12k_dp_rx_h_undecap() rebuilds one for EAPOL frames, for decrypted
+group-addressed frames and for frames from a 3-address peer with both
+DS bits set, and native Wi-Fi decap delivers one.
 
-Yes, I compared the register map and the programming model against the
-existing IIO SAR/proximity drivers before writing a new one, not just the
-names:
+mac80211 hands such a frame to __ieee80211_rx_handle_8023(), which
+drops it when the station has no fast-RX state, as before its 4-way
+handshake completes, and otherwise handles it as an Ethernet frame
+whose addresses and EtherType are bytes of the 802.11 header. An EAPOL
+frame that follows a data frame of any station in the same reap is lost
+this way, and so is a decrypted group-addressed frame.
 
-  - Semtech sx9310/sx9324/sx9360/sx9500 (sx_common core): status in
-    STAT0/STAT1 with CONVDONE/FAR/CLOSE as an IRQ mask (BIT(3)/BIT(5)/
-    BIT(6)), phase- and PROX_CTRL-based configuration, no protect or
-    soft-reset handshake.
-  - Awinic aw96103: 16-bit register addresses (IRQSRC 0xF080, RESET
-    0xFF0C, CHIPID 0xFF10 reading 0xa961), configured from a firmware
-    blob.
-  - TYHX hx9023s: CHIP_ID 0x1D, PROX_STATUS 0x6B, also firmware-driven.
+Clear RX_FLAG_8023 with the other per-MPDU flags in
+ath12k_wifi7_dp_rx_h_mpdu(), before ath12k_dp_rx_h_undecap() sets it.
 
-The ISG5320A matches none of them. It is an 8-bit register map with a
-single IRQSTS byte (CLOSE/FAR in BIT(4)), a protect-unlock handshake
-(write 0xDE to 0xCD) and soft reset (0xDE to 0xFD), and a two-stage
-coarse/fine (CFCAL via SCANCTRL1) then baseline (BFCAL via SCANCTRL2)
-calibration; a sample is a 16-bit CDC value and its 16-bit baseline. None
-of that register-level behaviour is shared with the Semtech, Awinic or
-TYHX parts. The only thing in common is the generic "capacitive SAR with
-a CLOSE/FAR interrupt" model, which is already abstracted by the IIO
-proximity channel and threshold-event ABI this driver plugs into.
+Found by an LLM review (Claude) of the code.
 
-So there is no register-level IP to reuse, which is why this is a separate
-driver rather than an extension of an existing one. I'll add a short
-version of this to the cover letter in the next revision.
+Fixes: c4aa897fe234 ("wifi: ath12k: Handle DP_RX_DECAP_TYPE_8023 type in Rx path")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+ drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Thanks,
-Adil
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
+index e373534457496..b74ffcd94a876 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
+@@ -417,7 +417,8 @@ static int ath12k_wifi7_dp_rx_h_mpdu(struct ath12k_pdev_dp *dp_pdev,
+ 			     RX_FLAG_MMIC_STRIPPED |
+ 			     RX_FLAG_MIC_STRIPPED |
+ 			     RX_FLAG_ICV_STRIPPED |
+-			     RX_FLAG_PN_VALIDATED);
++			     RX_FLAG_PN_VALIDATED |
++			     RX_FLAG_8023);
+ 
+ 	if (err_bitmap & HAL_RX_MPDU_ERR_FCS)
+ 		rx_status->flag |= RX_FLAG_FAILED_FCS_CRC;
+-- 
+2.53.0
+
