@@ -1,104 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592884;
-	b=mgJ0buusqmZcSkhiioW35VMN11PwZemfwXHHXBN9xPLRtjKacO88Qkv7p+F07N4S3G68
-	 YltX1BtS+/DXssOJtosOW+CFC/3ou1Hpf2XK5zERP3MJvVt4uw19wtBB0KijxzD+99bLM
-	 u3Ydm/Ox2Rqk1N0fsodLHpCOQe46ZDfCS9hwaOog02NiH9ksqtvg+wpAVqaVdpY2eWJ6R
-	 bmxKAr06AbTvF9DmRn36nmaeR7KtnGa2UnHc1LUDjuAi5tY8vjOqd/tcmYdr48PXRHeEc
-	 n9CPzAK8QWyq+ztmCVbsr2SEqsuCOIcBdXG3K2WiryfPOVW0vHARuAi3zDZm+Na+7qQ==
+	t=1796592909;
+	b=CBeKQ1pTfWxFvJ6p5yl0p3dfuysucNspGvkvrCxEBC1N5a6YLitEGST+pDrHeLWWBk/J
+	 30L/TszJak4zVnBEDj8fuKUTBFzV5ZieV3OOvDLVwD0lctkglI8GN+xkcrwMN7RhXYDBY
+	 f4nYVnOjHsmTk4mCQtjSmFW5B0p56wGSpD9yIKcnZdBQlT74Moj54rxVgVcwwwYsrD1Ne
+	 cG2R/aMuJiuI6+A2gWxGvpM2u4q1FxbAzHUmUwnnIak8n0aXGvybk1O0zsSkvp9ejlfyR
+	 iDIP0EezgyufDRGXPcfaSgay3Rc0mJtdrxlTUjtk9bsI4iC43rJxwanK0ixCGgGlG3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592909;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Pw86/vdno8z3VQMSnW/wrEiLMl2o6hJO//CsuKIuRW8=;
-	b=uD1fbgg/ZK4kCRHLvwRv/MdDM/WF5IU+QZXyqC/PC7CdaAG9LSMeJxDnMP0Bk1SBl9kR
-	 olstwTlKQsEeteYZLkSqxLJPKgSjIFd9PT6pfsxPnA7PQXiLD5NL9I95apIPfC6uB+n8o
-	 5xaGTms+Nr2aPljr1rTTUzaXS0SR0Qq+v71+Bay5+XD/vg6GIjbO3Fs8J+vaCM+UACEds
-	 485eyFosL6S5nsbMHfhTDVIIM77CybAD1gec0Yr9cqBkS3RlPwZdeW4DyPBtx0cBjf9RG
-	 iVmVmGMWBdCvYOZYXInGNAGQBMan9sdDjkro3s/62lw4yRpfwzTq5AfZocuV8a1H/1g==
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=Tz/pxdF6f02ovOa73BaYYCRLeD9BZ0tloHvPQYWNUK0=;
+	b=sFd1gBGOffxpqBgBYTJv+O4YhW73KZOBlPg4Vb43KG6+q/ddxcH/JTCOZYE9IxksVxj9
+	 WTWxViT1PlMnpElfB2SdiFvBdyM4QHEqSeySJJwQu5dnSNm/tlbggtJxhKt7D6eWec0S4
+	 1DteUN9YlYOdqyIlHxdGHmJ+IL+Xd0dRSkbIYIIttw3097IOdU7p44YQnReWf1XW4Mqpg
+	 evbGrj06j08Mw8WoO3GLuBXIfA8L9+2uwaAN1EZdN3ali3KjEMuc/PHltTwfj6XYsZGBT
+	 GMYc6ohWy6Z6sTJs4L4AfKfll+rscq9zcbcajxJDAPOyZm1tsrMBAfU/h3Vgl7NthIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ebxz0evw;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rRwzBPNL;
+	arc=none smtp.remote-ip=74.125.224.133
+Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE3A606A6A0
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE3A606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A3E606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A3E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ebxz0evw
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so3390594a12.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 13:34:44 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rRwzBPNL
+Received: by mail-yx2-f5.google.com with SMTP id 00721157ae682-8b4c97d6130so6699137b3.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 13:35:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796592883; x=1797197683; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Pw86/vdno8z3VQMSnW/wrEiLMl2o6hJO//CsuKIuRW8=;
-        b=ebxz0evwww4ej6iMA43aRKc0gBFMFrilljwiKqa+2kGrCd/kiqSaGIY0YaorRnyApT
-         toPWkyTpcTT1vCS819jwZcCceTibfBVdgfzjzpfPVnG0mgBwuMtKn3ksf5NKO35e5Ax+
-         IoUN+/JwEA61xbPJiZIPUsEtZYhQCdov+SZMnw2qbs4QrKegpPh6Ge2NEVYaVR4QzsM/
-         cbWbgO/wQ1jsHftq27k/bIC4geNffaI9DPQ3yE217cxGmjG0Q29gg+yqwhahT0up8d9U
-         SZqT8p1PNFilRhKIaiqScuWl/cuCCn6N5lmk0Qdf8102SCRMKRg8SDCLd+VEyiVcDKna
-         iTCA==
+        d=chrisdown.name; s=google; t=1796592908; x=1797197708; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Tz/pxdF6f02ovOa73BaYYCRLeD9BZ0tloHvPQYWNUK0=;
+        b=rRwzBPNLmRRQ1IcJzie9t7NnMn4BODpoY1bOGAhPQrVuSrU4tddrrbENk0kKZTxZgN
+         7tFhDl+f1CW+miw9kOfE/uiygQ4b0+wYLgDo6GwvFZi0NYk92BQD6sZo3v46KHibeLKZ
+         2zojvCbpWk6WdlZQFon8jYzXCwD2Uu/PwVZbE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796592883; x=1797197683;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Pw86/vdno8z3VQMSnW/wrEiLMl2o6hJO//CsuKIuRW8=;
-        b=jkcKB0YQoMEVGSwFQXEQrILRMqFUhmcUdEEhIiATM1vGD8niqpZOqBS5uEiHs+1mIf
-         DYof0TzerOshBvgqbZgc+ZMGVoLD76qCelvLAqpzlH5oAqxUKs0I19yl6ZmXHrUeYMFf
-         nwWLWq+Ief9iTnK1T39An4IkgyOU39NRYKv6LDEfWOEUJARLxrWfdNI04S+CGetZzj2R
-         tXenZ1Lrh5kHPgIUy7sQQshULPv+4dh9oF81ZzNSmWhdJAmQ7GHAbGbl0W0SLRxRoLNd
-         G4yH8vb/2lfXV0iZkZhFVWwPAJMpNBhrvAeTc95WWX6wJu4zGjbMMotAhI+Z1Li487Fm
-         BzuQ==
-X-Forwarded-Encrypted: i=1; AL+hErEGDBxWkZGURAoNyTWbgnCBguY4SnSngzKy+4hjkwAhzegsM2olPGIKBjDy/fmQbhho4rCqVwgG7KbosXA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDrd5SkUSR2UiObqZuclmHzxt/hMxmOJJKYHqfh5tYJ9Yz9ejJ
-	CCGwZlmmmRlpKBdrsmUSME46QEVq5wGMb+36VwISJ8kvYoYdHwMaJkDogZt8qNavsQ==
-X-Gm-Gg: AZFdTZfE2xNhbHkkmyJMcSf/QArs+hgH1MlwCjVPGKwgJGT7aFhHYTX6fOK7z8lKcIR
-	MFudd8WVJt9e7IYhxolTmt1M7uiJvr6JJTQpo0v9ZLuR2n8g0OqDhkba+9LWENJVihRvo/QUVNM
-	KFjsZNPQd/VT29sPJLtN4OArv4i4Chbmetk75MTOigWLtDbk/Vl1FMGEC4XSIF56icFEPYY7Q0W
-	IYSzpLexMf0Nlc66iEQCN/1YOcv37A1u4047UxW7PQI/jnIhDUuEHfaxaHy25N7BN3l0tBM3ixM
-	cwyqt1tSY6Ceaza+P3uGmP5NobFC8lManjxMnpzZkuxBQ81jy9X9SCmdBBtwLNwE8Whqa8gA82c
-	oJ6sSkzGEdA9aQIwK0opbfiuCVDzXtV1oYg1eVqQ7JenylrDuPBG2g+OAM+xYJsQ12IgNcbhfk9
-	60ydlnRCHX7oQfHEvJr8HdBmsIK2ZcY1znmQPpYyQKXVkwKJ5i28QF3PLMVwdq/MOBPvEAqleZq
-	aRxUvITImOPEWY0Igh0oildX6iG3UL7celGhhYlI3HUuXvnMbZJlddraNK5qLUX0FcFaT3i3hxJ
-	0+vbt7JSjcratPs0HuHB7rSGDr7HEiHoIJFyl7lVLq6Jc9XUkSj8HQmPF3e1TBIHB37tX+iNpWx
-	BthGsVfHe/eS6C8DEpBU4cDs+EDACCeRrwZwFhmTvVpxCgCtQp4WRWLETjzAbFI6B5SIGLYNbGM
-	vDJvIkr85RVuXU7ck1gC3iYz6FmcWcS+yB68ar7Aag2X18hYUGCkbV1/Xu8Yauu2FB3GTkkfqmm
-	BJtnYqlUN79zmBQcwDjFjnHrwQ73j2TlqfV21AZxln892sqFW+xHZEugMTL/OECQV3jG2SQXyUE
-	YX9WHY7Z7PC5BOm6UVVeRzxrgUP2MTeI+Dy6inPcWY9Z
-X-Received: by 2002:a05:6402:1d4d:b0:6bb:7b26:d01a with SMTP id 4fb4d7f45d1cf-6bcc0c58c2emr4498484a12.11.1796592882793;
-        Sun, 06 Dec 2026 13:34:42 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb41a9sm2862046a12.5.2026.12.06.13.34.42
+        d=1e100.net; s=20260707; t=1796592908; x=1797197708;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Tz/pxdF6f02ovOa73BaYYCRLeD9BZ0tloHvPQYWNUK0=;
+        b=U84OIKd71Ey21BPIt1WjNdu/EUciC//YBLNY9IN9BklGky/3zfwnLjk23wy3rTFf11
+         AQe/vkUwmE+ESpXQ4nyMqR/PjBZ1mqFDefP14EyRx5bx2H3Oue4LrhSjtAhGY3wSXkSk
+         5gkLElzERLnPoYHIa9eDP5NC3ZBFhHeLH4SYexz1gfUo8FUmgtZWqCZWiliANo2DmkpT
+         JpVWcG9h0HczprYsk9AR1aFJrCD58FBU489ryess8FnufyxqezocAJ5Mm9r7R14mwIZU
+         gGkIG0dLgb/Cao9OK12mRpaUzUp1xmeMFvxextw9vgXF8BsjmILxE6HRg9zqbfpg4521
+         bpEQ==
+X-Forwarded-Encrypted: i=1; AL+hErErzlej2h3WcHDtqRPqLcqELvgk8SQP2Rjvs4lMd/XX99FFKs0DguTSmcFrp8Kac8GXamig38KSpCubd9Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4knzePGGKkDOseXVCeEOTu9UBf6X5XUWYKbBKoxbBBpP3BB5T
+	vHQ8thpTUsDF8oqFkmqGxxqSHDLJ3IY6tF/8tx0BEZ/usETX4SKawQFZPD9UcVvg3P8=
+X-Gm-Gg: AZFdTZcVnwKJx2FNAxn0Uv1duEAM8+Wwlnz49rxDA0TzppgJbwsHRLuBb9co5z4LEK1
+	kFW9A9DA9821+tO9ocifaCBezhaAV9t29RBubslRTFzfRHxuMi/iz/Yf7TdsTQZ0ib5vYqroLFl
+	mDwxZxT0Tff60YfG6A/lBaqaYJmWiyjzHwd2qu3rcSF30brb2Wn6OMKQRrb2uZo4YLBCzudbkcf
+	IGivSdVhF4QBSZKLlUmOM4xyKCIIVye4OMHlGqcKpLVGyOotWCLelmDlRuxdPyxRPX7lohABrlg
+	Gf/fY8N0cXxJL5zsc46AcB/10iBqlOfKGU7kNCVDkVv7Gp9HkJBdIrLpUx5hBdz5ilJ/QU9Qhmk
+	rUEvst8jNW+m6TeL3ILorp72eJPLsxBvCfcup8gOx+3CMLdGcsvmx+S3pIlZWDvKf3vstFcdIUW
+	auKe0Rlvbwume943cAbdjDcNaXl6kasACGakhSVAN1Lttx7XWAtch2DgckPAhfT65yyk9zfkgp9
+	cOyW5TpyQto9F/i0TKbz6G0kBuQvZwNYRxLLm3yrdrMyeN+hBH1eiyh8H2EI7+uKELKolfCE52T
+	cLoJPtcFExAFbNMRFygLK+v1vDgN/v8jdgTeb6ulBdqCgV2mOsmlHQgJJOqEPdcqBwlFsEzG1dM
+	5lV+moA9yGrlTgFRWmqN80B1pS0bZZupup948c3A42tt4a5/b127spzRjMDMXOM3xwixvMt/CFi
+	butl5lirLWDvQux8//wlJoVwqLDqR991OxfRRA5hvk5uHijtff1YBmtfXdmnqbpVipePcZQZV1V
+	r0QSybtx2OzGJpLaWFs/To=
+X-Received: by 2002:a05:690c:c:b0:8b5:6b8d:13fa with SMTP id 00721157ae682-8b660dc6a7fmr27520487b3.63.1796592907679;
+        Sun, 06 Dec 2026 13:35:07 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6f6990b16sm21009807b3.35.2026.12.06.13.35.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:34:42 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
-	Jeff Johnson <jjohnson@kernel.org>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Felix Fietkau <nbd@nbd.name>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-	ath11k@lists.infradead.org,
-	ath12k@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless-next v3 6/8] wifi: mac80211: take the TID of an 802.3 frame from the driver
-Date: Sun,  6 Dec 2026 22:34:31 +0100
-Message-ID: <20261206213433.2093409-7-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206213433.2093409-1-julius@bairaktaris.de>
-References: <20261206213433.2093409-1-julius@bairaktaris.de>
+        Sun, 06 Dec 2026 13:35:06 -0800 (PST)
+Date: Sun, 06 Dec 2026 13:35:03 -0800
+Message-ID: <cover.1796592593.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [RFC PATCH 0/3] kho: exclude hugetlb_cma areas from bootmem size
+	calculation
+To: Mike Rapoport <rppt@kernel.org>,
+    Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>,
+    "Liam R. Howlett" <liam@infradead.org>,
+    Vlastimil Babka <vbabka@kernel.org>,
+    Michal Hocko <mhocko@suse.com>,
+    linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    Pasha Tatashin <pasha.tatashin@soleen.com>,
+    Pratyush Yadav <pratyush@kernel.org>,
+    Alexander Graf <graf@amazon.com>,
+    kexec@lists.infradead.org,
+    Muchun Song <muchun.song@linux.dev>,
+    Oscar Salvador <osalvador@suse.de>,
+    Frank van der Linden <fvdl@google.com>,
+    Tarun Sahu <tarunsahu@google.com>,
+    Samiullah Khawaja <skhawaja@google.com>,
+    Suseendran Bhaskaran <suseendranb@google.com>,
+    Changyuan Lyu <changyuanl@google.com>,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,73 +112,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-__ieee80211_rx_handle_8023() clears struct ieee80211_rx_data and never
-sets seqno_idx, so ieee80211_rx_8023() counts every frame received with
-RX_FLAG_8023 in rx_stats.msdu[0], whatever its TID. The native path
-takes the TID from the QoS header, which an 802.3 frame no longer has.
+(Suseendran, if you'd prefer not to be credited for patch 1 or would like
+to resend it yourself, please let me know.)
 
-Add a tid field to struct ieee80211_rx_status for the driver to fill,
-and use it as seqno_idx on the 802.3 path. A driver that does not set it
-leaves it 0, which counts the frame on TID 0 as before.
+KHO sizes bootmem from what the kernel has allocated from memblock.
+Importantly right now hugetlb_cma areas count towards that. With "kho: fix
+bootmem sizing" from linux-next, every GiB of hugetlb_cma adds 2 GiB of
+bootmem, which can only be used for movable allocations. In Meta production
+the hosts we want KHO on all boot with hugetlb_cma=6G or more, and on such
+hosts that is about 12 GiB of bootmem.
 
-Fixes: 80a915ec4427 ("mac80211: add rx decapsulation offload support")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v3:
-- No change.
+Boot time HugeTLB pages has had similar issues until fdd843f2be1a ("kho:
+exclude hugetlb memory from scratch size calculation"), and this does
+materially the same for hugetlb_cma. Patch 2 adds
+memblock_phys_alloc_hugetlb(), which takes an alignment and a range and
+returns a physical address, with memblock_alloc_hugetlb() as a wrapper
+around it. Patch 3 makes CMA allocate the hugetlb_cma area with it. KHO
+already subtracts such memory, so the end result is that the next kernel's
+area stays out of bootmem.
 
-v2:
-- No change.
+Patch 1 is a partial extraction of Suseendran's patch [0] which is needed
+by the rest of the series. It is needed because, after a KHO kexec, the
+multi-range fallback can build the area over preserved memory, and with
+patch 3 more next kernels get to that fallback. The 4G part of his patch
+was fixed separately in mm-new [1].
 
- include/net/mac80211.h | 4 ++++
- net/mac80211/rx.c      | 3 +++
- 2 files changed, 7 insertions(+)
+This is based on mm-new for "mm/cma: simplify
+cma_declare_contiguous_multi()". The numbers in patch 3 are with the
+liveupdate tree's next branch merged in, since they need "kho: fix bootmem
+sizing".
 
-diff --git a/include/net/mac80211.h b/include/net/mac80211.h
-index 32c1e68e33d7d..969d96d0bbef9 100644
---- a/include/net/mac80211.h
-+++ b/include/net/mac80211.h
-@@ -1770,6 +1770,9 @@ enum mac80211_rx_encoding {
-  * @ampdu_reference: A-MPDU reference number, must be a different value for
-  *	each A-MPDU but the same for each subframe within one A-MPDU
-  * @zero_length_psdu_type: radiotap type of the 0-length PSDU
-+ * @tid: the TID of a frame received in 802.3 format (%RX_FLAG_8023), or
-+ *	%IEEE80211_NUM_TIDS if it has none; counts the frame in the per-TID
-+ *	statistics of its station. Not read for other frames.
-  * @link_id: id of the link used to receive the packet. Set and used by
-  *	mac80211 internally, it uses @freq set by the driver to identify the
-  *	correct link per vif. Set to %IEEE80211_LINK_UNSPECIFIED for non-MLD
-@@ -1813,6 +1816,7 @@ struct ieee80211_rx_status {
- 	u8 chains;
- 	s8 chain_signal[IEEE80211_MAX_CHAINS];
- 	u8 zero_length_psdu_type;
-+	u8 tid;
- 	u8 link_id:4;
- };
- 
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index a2356cd176914..9fabc9b5a9769 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -5303,6 +5303,7 @@ static void __ieee80211_rx_handle_8023(struct ieee80211_hw *hw,
- 				       struct sk_buff *skb,
- 				       struct list_head *list)
- {
-+	struct ieee80211_rx_status *status = IEEE80211_SKB_RXCB(skb);
- 	struct ieee80211_local *local = hw_to_local(hw);
- 	struct ieee80211_fast_rx *fast_rx;
- 	struct ieee80211_rx_data rx;
-@@ -5313,6 +5314,8 @@ static void __ieee80211_rx_handle_8023(struct ieee80211_hw *hw,
- 	rx.skb = skb;
- 	rx.local = local;
- 	rx.list = list;
-+	/* the MSDU count of the station is kept per TID */
-+	rx.seqno_idx = min_t(u8, status->tid, IEEE80211_NUM_TIDS);
- 
- 	I802_DEBUG_INC(local->dot11ReceivedFragmentCount);
- 
+[0]: https://lore.kernel.org/r/20261202001946.1226273-2-suseendranb@google.com
+[1]: https://lore.kernel.org/r/20261202113910.1412130-1-rppt@kernel.org
+
+Chris Down (2):
+  memblock: add memblock_phys_alloc_hugetlb()
+  mm/cma: keep hugetlb_cma areas out of KHO bootmem
+
+Suseendran Bhaskaran (1):
+  mm/cma: honour memblock flags in multi-range search
+
+ include/linux/memblock.h |  4 +++
+ mm/cma.c                 | 57 +++++++++++++++++++++++-------
+ mm/memblock.c            | 75 +++++++++++++++++++++++++++++-----------
+ mm/mm_init.h             |  2 ++
+ 4 files changed, 105 insertions(+), 33 deletions(-)
+
+
+base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
 -- 
-2.53.0
+2.56.1
 
