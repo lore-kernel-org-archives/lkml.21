@@ -1,88 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524439;
-	b=XGdwfYjCarjNyU18k1kkGFbTZvrAT50luXOqYzfzdT5gUx+xlM6HcLVKtOHEZUGSsTy0
-	 eJru//Fef3Yn+FsyIyB9IUQKbVF3866NdkNwNkZjFQBS3s9obTEl8Xl3SQpmYkVC7vu1o
-	 cZ2bDbXWKlJKJmEgIPLkvLj22YS7H7sohbMSuJbNrcCk29sLkWATDg1F/zvdpcAf7yVDY
-	 m8dUL+l+pJteCmNDI/gvJC60Sawk0bvHZdfaB9c5DUbsRhhpPEy/uft2Wcax7OUoeZTb4
-	 RKQYj+jOFncppARVuVslmNYt0gt9/JCqwNihqgrK0R+o3PotOM2VNZSUlIB/04Z+RNg==
+	t=1796524471;
+	b=M3Ad8mlwTvywQl/QKeZTxBMLOt6U3RUgCCNU4yHJxptRrd0Gwxw2EwgR5/b/WayT5QfX
+	 7BfyOhqGIwsTtKe7w3urdZ7L23qqjBvhR8tgJuSfQnlDaYVlpura0R/MBXCjH41JLKZK2
+	 niX7TbZV3XFLtiJMa3h9XS4AQSR5vQwXDM+8eqekr9HZVyLi2oXfIijIcCfgyzpA36lAV
+	 QlrbFXY5ctNiDiDjGFNlLuGOZ5HGhmr/iFLz3yEwwhchhnHA6iYbw/Ow7qhLq3O+0Eapv
+	 x85yzxf8VpNl9WEPbTAhNy/27kmzstzMXb8NVBdds9NwItwoI/3gZzTGpqjG2Nqby7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524471;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=NCE+/XWtTO8EVCV3fDXPza1033AruO0VXO7TjPRjWpA=;
-	b=oO/Kn+tJno/gOrcRHNv54tPiPRHTjX+5SXLiBB1jJUlxgJezNfqXzKbQa8erd1InWK5p
-	 vuvR1QqZ/VqTm/EYQR/qcK92l4VVGaXOxHPjSbuyTtwf72xvhLeXSfNEiVqy6IoEWIDWe
-	 0P/H6BPOEtJnsXUoO7yjLCucwwNOs0hU8raLYTSKa4ElvCy/1by+ZESC7M+YPoAwemL1h
-	 0PVsYGl1juehAuAt8Tl7icGhHJnGmvpyT7Kf7PXJA2reDKmEQ9VRSxCTufyltKTs7BMvJ
-	 O1l4TpsP5Lzw1CvWSJVc+ZvSLadVeTt3ASfvfJrXy0U4TJbIuk4QhgF7pj/yQZGiyKQ==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=8gHEqANL8QUXzQ5Bm7KDpe/w7Q4RJ+bR6cXRSUMLN3I=;
+	b=OSR7jyftl46eucjKYMpKTlhzJqTZlqPJIIORWcDOg/7EB/N8qnzjcarPD/obSAxIK0lX
+	 vOZTB3MSxY0FaRO3yhKTuD0j31L5f4ZyglP3MoGJKZ6wSGsSEs1YSsWC+iYQXiLqMfHQh
+	 FVgtmnGm62AmP6Jsf4kMqCJq1xaXSpe3O++En6CubtSjwfT1zlmQes/aIKVZCFcZXk1vT
+	 EQcjn1g6HM0QrXyMIEfN0xUSnhW4JhtE/bjB3+bJcYIwB8sRIfeola6H0qzFb2djHoupX
+	 N5rl3z0Zcnz2wEPAeU4Thqgz476O1HQ7NmW61Nd9OSt1xIzrRVFywG1E5ylUHFowhDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KkjSealY;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QDT1gZYP;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4268B606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:33:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4268B606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BED606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:34:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0BED606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KkjSealY
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0b8a221acso3657315ad.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 18:33:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QDT1gZYP
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so4762549eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 18:34:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796524438; x=1797129238; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NCE+/XWtTO8EVCV3fDXPza1033AruO0VXO7TjPRjWpA=;
-        b=KkjSealYWDaoB2CoprvbssNpWTgiHapaaK3t2gjatUZl7ottAW9APA2Wku+IIID/Tp
-         nzYqifhz3ScOZsbTwKXXSANsJ9jMkfjmctVi+Pf5sUdDHPaW9/M0/dL+HYTl6SJly2u9
-         kmrd8ZGvH04qrDsN+ZcLiYMiQOKAjhl3maLgryPhmLQN5qBqb85CXz3CWloxZIVNMpmK
-         J7pen7At6wMzICoi7LL+yxJv10qx8i1DddAc6fBfOmYNxPmqfdWZttDL8q9IFphGtbXr
-         +BqtEFsAps33rECr2zlsznp4zdhTSEw2VuACHzV/p1gOQgJqSRJrttu7TvMwedLMybWG
-         T81A==
+        d=google.com; s=20260707; t=1796524470; x=1797129270; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8gHEqANL8QUXzQ5Bm7KDpe/w7Q4RJ+bR6cXRSUMLN3I=;
+        b=QDT1gZYPslq+IuBCt4UmlDwATCMQEyu1lNWAaPouFfn108MBqpLXKerOk+fz0pMa5y
+         ebKNl8qm5P7bU/4vF4Kiw/PRQG/T7xnv5BjmS4Ov/YIjnMDM/oEmynyT9zGtQmfwm9oN
+         tdxAlKG8S605BMDQWbzq9SFrXLbPE+8Rv7wuyiEfwkqF8grRQXOu3Wieyovj7NkWFQRB
+         OJk8+iiohs2vNVYrpfGcg0CYqJifzxHD8tLnduoTUoW3iwFUNqyEiu1WBd6Q0TxmtZAd
+         xq0llnh1Rz461Rpes8MVJyKcNOQRNBe6Jp8qxyVRpKjBKqleLv4uXPs3rdtwHVLOiVtA
+         rGLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796524438; x=1797129238;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=NCE+/XWtTO8EVCV3fDXPza1033AruO0VXO7TjPRjWpA=;
-        b=Ug3ubjypCPGWLd3BQ38xaFLeoPvkK7e7k+O9DBAQVX+LIew/Yn92rYS2JgSHFW5+5R
-         Cih05i1WOLhBg2vEmtblujhx6C+iihcoFXYugynVMFLEvI3QyrZ437lK5DpEwq7PrcKD
-         KV9RwnhIMO0E5gcJfoBoX58PUv4aYRqEZTbEhpRJBJc/mQ9WxjUX1uCk1ow3VYZbSDjr
-         OaFJlun5BCQZdHcmHaLB+Hh8Zrtuq0dkybXYMEg8ElPiPd+opzrUNo+SQBLefJ9ivIiN
-         CbOVL8uNjKYAzznjnad1Vyhswtpyg66SWMhPXOIYLCLPGEhAHppH8nRGVhSH+sm7ZxPa
-         UNLg==
-X-Forwarded-Encrypted: i=1; AL+hErGmoR8klSWIhcYha1Zaty+goRdEiSdW6b/UL+Tz/yTv0IMxOWYFTjFS+3Gqza9XgtpecrmG0M68B00qT4o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFR6LcdqoknSMhPVmtUbQCKs29cMyVr8zaBUlGMueiBBQsAtH3r
-	ZoUda1IrVfgMSmGpRqYGZ807/IwKn1qxr1dtxhePEJb8a+7qT+3SszjQ
-X-Gm-Gg: AZFdTZdUVSgG7gFjrrPoli7N+MrG7lcdOrn8z8vMrYGjatTiuN4XeqK/dg42Mygs49D
-	YAG0A1K/P4HBZu6OlanrDbpyXcoWytd7T5D9nEdYubhJfIfJABbhePZZq2ZyHOC2+eXyj3O4qkm
-	zAlPhZ9R1qtnh/SmTFabyj0nFQWs6SePKFEys7PYDIjgiipGp428qKuW5nzQ2bkdPaJt9Li+I5k
-	UhwD31U0AmMqeN+Em/SQnW3D7k25KEuQlaZnaEZJAApb38knnAvr2OesHdW+3zRA0vD+uT5qfzM
-	DVtmB4RW5eF69D7xTAv56BHSQyHtMb77chTqhBa/D84ehPPzSIgcMrEIcM0ehJZF+yQvHsaA6lr
-	ohTbbnpEkDVTlnOCcVknox2GYj/M9LAlxDHQjGmLzFqtAj3sH2xZWZ8rtxencSxPA+bfuBAZyPN
-	J5x23OzErREB2J7ph9FHfhcX/xaGEDjrgdzcutGr2Y9urbp9dQt9GM9swC/EzbsiOUfIlFKUQW4
-	ErMc34MUZXjzGh+i/l6Sf85vbAcWDBEQ4JdgZ1iTGRo3igly3TQRE5ySxGW2u5Y1/VH4fXLnzGE
-	jPplAmNU8bdreekYn9Tjn1/m3advfmUl4dCF
-X-Received: by 2002:a17:90b:3912:b0:3b0:9a3e:bf8b with SMTP id 98e67ed59e1d1-3b6124291cbmr6395687a91.6.1796524438494;
-        Sat, 05 Dec 2026 18:33:58 -0800 (PST)
-Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0f450923dsm285978b3a.51.2026.12.05.18.33.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 18:33:57 -0800 (PST)
-From: Masaharu Noguchi <nogunix@gmail.com>
-Date: Sun, 06 Dec 2026 11:33:51 +0900
-Subject: [PATCH v2] lib/tests: extend KUnit test for bitops with bitrev
- APIs
+        d=1e100.net; s=20260707; t=1796524470; x=1797129270;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8gHEqANL8QUXzQ5Bm7KDpe/w7Q4RJ+bR6cXRSUMLN3I=;
+        b=iJBW+6rh4Yr2Iykvz3D0AFQ9wdH1pibslWHKPKREppBPlXMxklBG41WaZq45x0OXhD
+         C+ci0LVRX1ioX7T89WDRk5tTZhNx09rGf7cAxwoxnXu9SXwISaGFba/MVkO+n6tnMtv+
+         AZstFkE7M/UNCLc5itGfaDgUd+cL5bP04AgN5/OwtNBN1wmQnSoH3+ff+MeyqhkmGfxK
+         31/nuUB0PblGx3YLCbe2emoiuCDrjQIg2tOgsGSsI0gC0BpMse4zoqgJP2g8Cz3X/n1I
+         gh0SpC4Mc08cPSuWmYqiQPdFq9CvST74tIj4KwMgISbRdEiwN3h44fTgmc0towpvBlNR
+         9zfQ==
+X-Gm-Message-State: AB4q+uEqE8lZcjQeB5IGUzfVTjUHX/Il9fkxhPxipsJux40kWOn1WPEM
+	OMpFjGS6wnRq90sMusXa5dpxQeTr/Xmf6xvKXQN+rkbbFsHqg9wP8Sth70JhXW12HGG1Hr2ZmUT
+	YXHU+NiWiyA==
+X-Received: from dyvs4.prod.google.com ([2002:a05:693c:42c4:b0:36d:8068:9180])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:ce8f:b0:384:df31:6a07
+ with SMTP id 5a478bee46e88-387521d41a6mr6631167eec.30.1796524469513; Sat, 05
+ Dec 2026 18:34:29 -0800 (PST)
+Date: Sat,  5 Dec 2026 18:34:06 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,308 +74,217 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-bitrev-kunit-v2-1-9d5f63c52774@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XMSw7CIBAA0KuQWYOBif3IynuYLqCdthMtNYBE0
- /Tuxu7dvsXbIFFkSmDFBpEKJ14DWIFSQD+7MJHiAawA1Fgb1JXynCMVdX8Fzko7V6FraGg9ghT
- wjDTy++hunRQwc8pr/Bx7MT/9ExWjjBpb3xisL4b0+Totjh+nfl2g2/f9C4/MFMGoAAAA
-X-Change-ID: 20261205-bitrev-kunit-0aa52a7ed8b2
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Yury Norov <yury.norov@gmail.com>, 
- Rasmus Villemoes <linux@rasmusvillemoes.dk>
-Cc: Yury Norov <ynorov@nvidia.com>, kunit-dev@googlegroups.com, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Masaharu Noguchi <nogunix@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796524436; l=7951;
- i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
- bh=yvwRY22lHSsm3JQqH1OmwwcSvgcmjuScTfhSu8vtSBw=;
- b=OoSYR1fUzxI/x9LGJ9dK3EQUlxdRTDRci1VSVdg1RdL5ZYuWCqWS+tJmhWWvZKdneYtq23qup
- j94RTPXyPh5CzVsTPq60QT+gaCy5itS85SOtbOmIy4ksAHSCOZxhhrj
-X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
- pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261206023413.3078292-1-irogers@google.com>
+Subject: [PATCH v5 0/7] perf synthetic-events: Use PROCMAP_QUERY for mmap synthesis
+From: Ian Rogers <irogers@google.com>
+To: linux-perf-users@vger.kernel.org, acme@kernel.org, namhyung@kernel.org
+Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com, 
+	jolsa@kernel.org, adrian.hunter@intel.com, james.clark@linaro.org, 
+	dsahern@gmail.com, andrii@kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Extend the bitops KUnit test suite (lib/tests/bitops_kunit.c) to cover
-the bit reversal APIs in include/linux/bitrev.h, and have BITOPS_KUNIT
-select BITREVERSE:
+Today perf parses the text of /proc/<pid>/task/<pid>/maps and, for
+each file backed mapping missing from the DSO cache, opens and parses
+the ELF file, within the process' mount namespace, for its build ID.
+PROCMAP_QUERY (Linux 6.11+, used here on Linux 6.19+) returns each VMA
+in binary form, can filter VMAs by permission in the kernel, and
+returns the build ID read by the kernel from the mapped file. This
+works for deleted binaries and binaries in other mount namespaces,
+where perf currently gets no build ID.
 
- - bitrev8() (exhaustive over all 256 u8 values plus involution check)
- - bitrev16(), bitrev32(), and bitrev8x4() (boundary patterns,
-   involution checks, and single-bit / inverted single-bit sweeps)
- - compile-time constant evaluation via BUILD_BUG_ON() and runtime
-   verification of constant expressions
+While PROCMAP_QUERY was being developed, Andrii Nakryiko prototyped
+using it for perf's mmap synthesis and measured it with 'perf bench
+internals synthesize', finding it slightly faster than parsing the
+text, but the perf change wasn't posted for inclusion [1][2]. This
+series differs in letting the kernel filter VMAs, in getting build IDs
+from the kernel, as build IDs in synthesized MMAP2 events have since
+become the default, and in fixing the benchmark, which was failing to
+read build IDs (patch 3).
 
-Runtime tests use OPTIMIZER_HIDE_VAR() to ensure the runtime
-architecture/generic table implementation is exercised rather than
-folded into the compile-time constant path.
+[1] https://lore.kernel.org/all/CAEf4BzbdGJzMuRgGJE72VFquXL37rS9Ti__wx4f_+kt3yetkEg@mail.gmail.com/
+[2] https://github.com/anakryiko/linux/commit/0841fe675ed30f5605c5b228e18f5612ea253b35
 
-Tested under ARCH=um with:
-  ./tools/testing/kunit/kunit.py run \
-    --kconfig_add CONFIG_BITOPS_KUNIT=y 'bitops'
+The series is based on perf-tools-next.
 
-Sample KUnit output:
+Patches 1 and 2 fix pre-existing bugs found by the Sashiko AI review
+tool when reviewing an earlier version of this series. Patch 1 fixes a
+leak in __machine__new_host() when creating the kernel maps fails.
+Patch 2 fixes a data race on DSO build IDs when several threads
+synthesize events, by reading and setting the build ID with the dsos
+lock held, as lookups that compare DSO ids already do. ThreadSanitizer
+reported 8 races on the build ID in 'perf bench internals synthesize
+-t -m 8 -M 8' before the fix and none after it.
 
-    [PASSED] test_bitrev8
-    [PASSED] test_bitrev16
-    [PASSED] test_bitrev32
-    [PASSED] test_bitrev8x4
-    [PASSED] test_bitrev_const
-    ===================== [PASSED] bitops ======================
-    Testing complete. Ran 39 tests: passed: 39
+Patch 3 fixes 'perf bench internals synthesize', which never called
+symbol__init() so every build ID read failed and the DSO cache never
+worked, making the benchmark ~15x slower than real synthesis.
 
-Also verified W=1 compilation of lib/tests/bitops_kunit.o with no
-warnings.
+Patch 4 synchronizes tools/include/uapi/linux/fs.h with
+include/uapi/linux/fs.h and tracks it in tools/perf/check-headers.sh.
 
-Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
----
-Note: An LLM (Gemini) was used to help draft the initial test cases and
-commit message; all changes were reviewed, verified, and signed off by 
-the submitter.
----
-Changes in v2:
-- Merge the bitrev tests into lib/tests/bitops_kunit.c and have
-  BITOPS_KUNIT select BITREVERSE instead of adding a separate
-  bitrev_kunit.c module (suggested by Yury Norov).
-- Link to v1: https://lore.kernel.org/r/20261205-bitrev-kunit-v1-1-f8b712691e04@gmail.com
----
- lib/Kconfig.debug        |   1 +
- lib/tests/bitops_kunit.c | 189 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 190 insertions(+)
+Patch 5 adds the PROCMAP_QUERY path, gated on Linux 6.19+ so both
+per-VMA locks (6.18) and safe __kernel_read() build ID reads (6.19)
+are present. Without data mmaps the kernel returns only executable
+VMAs. With data mmaps (readable or executable VMAs are wanted) a first
+pass gets readable VMAs, skipping guard pages, and a second pass gets
+executable VMAs that aren't readable, such as execute-only memory. The
+DSO cache is consulted first (keyed by device/inode as before), and
+only on a miss is the VMA queried again for the kernel to read the
+build ID, so each file's build ID is read once. If the kernel can't
+give a build ID, the file is read as before, with the existing nsinfo
+handling; no nsinfo or mount namespace work is done when the kernel or
+DSO cache provides the build ID. The text parser remains as a fallback
+on kernels older than 6.19, when the ioctl isn't supported (probed
+once with pthread_once()), or when the first query fails. Shared code
+is in a helper so both paths emit identical events.
 
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638ec13a..d9888fb8852c 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2726,6 +2726,7 @@ config TEST_SYSCTL
- config BITOPS_KUNIT
- 	tristate "KUnit test for bitops" if !KUNIT_ALL_TESTS
- 	depends on KUNIT
-+	select BITREVERSE
- 	default KUNIT_ALL_TESTS
- 	help
- 	  This option enables the KUnit test for the bitops library
-diff --git a/lib/tests/bitops_kunit.c b/lib/tests/bitops_kunit.c
-index 7fd9d697f131..95cdbb1575da 100644
---- a/lib/tests/bitops_kunit.c
-+++ b/lib/tests/bitops_kunit.c
-@@ -5,6 +5,9 @@
-  */
- 
- #include <linux/bitops.h>
-+#include <linux/bitrev.h>
-+#include <linux/build_bug.h>
-+#include <linux/limits.h>
- #include <linux/module.h>
- #include <kunit/test.h>
- 
-@@ -179,6 +182,187 @@ static void test_get_count_order_long(struct kunit *test)
- }
- #endif
- 
-+static u32 reference_bitrev(u32 val, unsigned int bits)
-+{
-+	u32 res = 0;
-+	unsigned int i;
-+
-+	for (i = 0; i < bits; i++) {
-+		res = (res << 1) | (val & 1U);
-+		val >>= 1;
-+	}
-+
-+	return res;
-+}
-+
-+static void test_bitrev8(struct kunit *test)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i <= U8_MAX; i++) {
-+		u8 val = i;
-+		u8 rev;
-+
-+		OPTIMIZER_HIDE_VAR(val);
-+		rev = bitrev8(val);
-+		KUNIT_EXPECT_EQ(test, rev, (u8)reference_bitrev(i, 8));
-+
-+		OPTIMIZER_HIDE_VAR(rev);
-+		KUNIT_EXPECT_EQ(test, bitrev8(rev), (u8)i);
-+	}
-+}
-+
-+static void test_bitrev16(struct kunit *test)
-+{
-+	static const struct {
-+		u16 val;
-+		u16 expected;
-+	} cases[] = {
-+		{ 0x0000, 0x0000 },
-+		{ 0x0001, 0x8000 },
-+		{ 0x8000, 0x0001 },
-+		{ 0x00ff, 0xff00 },
-+		{ 0xff00, 0x00ff },
-+		{ 0x5555, 0xaaaa },
-+		{ 0xaaaa, 0x5555 },
-+		{ 0x0f0f, 0xf0f0 },
-+		{ 0x1234, 0x2c48 },
-+		{ U16_MAX, U16_MAX },
-+	};
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		u16 val = cases[i].val;
-+		u16 rev;
-+
-+		OPTIMIZER_HIDE_VAR(val);
-+		rev = bitrev16(val);
-+		KUNIT_EXPECT_EQ(test, rev, cases[i].expected);
-+
-+		OPTIMIZER_HIDE_VAR(rev);
-+		KUNIT_EXPECT_EQ(test, bitrev16(rev), cases[i].val);
-+	}
-+
-+	for (i = 0; i < 16; i++) {
-+		u16 single = BIT(i);
-+		u16 expected = BIT(15 - i);
-+		u16 inverted = ~single;
-+
-+		OPTIMIZER_HIDE_VAR(single);
-+		OPTIMIZER_HIDE_VAR(inverted);
-+		KUNIT_EXPECT_EQ(test, bitrev16(single), expected);
-+		KUNIT_EXPECT_EQ(test, bitrev16(inverted), (u16)~expected);
-+	}
-+}
-+
-+static void test_bitrev32(struct kunit *test)
-+{
-+	static const struct {
-+		u32 val;
-+		u32 expected;
-+	} cases[] = {
-+		{ 0x00000000U, 0x00000000U },
-+		{ 0x00000001U, 0x80000000U },
-+		{ 0x80000000U, 0x00000001U },
-+		{ 0x0000ffffU, 0xffff0000U },
-+		{ 0xffff0000U, 0x0000ffffU },
-+		{ 0x55555555U, 0xaaaaaaaaU },
-+		{ 0xaaaaaaaaU, 0x55555555U },
-+		{ 0x12345678U, 0x1e6a2c48U },
-+		{ U32_MAX, U32_MAX },
-+	};
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		u32 val = cases[i].val;
-+		u32 rev;
-+
-+		OPTIMIZER_HIDE_VAR(val);
-+		rev = bitrev32(val);
-+		KUNIT_EXPECT_EQ(test, rev, cases[i].expected);
-+
-+		OPTIMIZER_HIDE_VAR(rev);
-+		KUNIT_EXPECT_EQ(test, bitrev32(rev), cases[i].val);
-+	}
-+
-+	for (i = 0; i < 32; i++) {
-+		u32 single = BIT(i);
-+		u32 expected = BIT(31 - i);
-+		u32 inverted = ~single;
-+
-+		OPTIMIZER_HIDE_VAR(single);
-+		OPTIMIZER_HIDE_VAR(inverted);
-+		KUNIT_EXPECT_EQ(test, bitrev32(single), expected);
-+		KUNIT_EXPECT_EQ(test, bitrev32(inverted), ~expected);
-+	}
-+}
-+
-+static void test_bitrev8x4(struct kunit *test)
-+{
-+	static const struct {
-+		u32 val;
-+		u32 expected;
-+	} cases[] = {
-+		{ 0x00000000U, 0x00000000U },
-+		{ 0x01020408U, 0x80402010U },
-+		{ 0x80402010U, 0x01020408U },
-+		{ 0x55555555U, 0xaaaaaaaaU },
-+		{ 0xaaaaaaaaU, 0x55555555U },
-+		{ 0x0f0f0f0fU, 0xf0f0f0f0U },
-+		{ 0x12345678U, 0x482c6a1eU },
-+		{ U32_MAX, U32_MAX },
-+	};
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		u32 val = cases[i].val;
-+		u32 rev;
-+
-+		OPTIMIZER_HIDE_VAR(val);
-+		rev = bitrev8x4(val);
-+		KUNIT_EXPECT_EQ(test, rev, cases[i].expected);
-+
-+		OPTIMIZER_HIDE_VAR(rev);
-+		KUNIT_EXPECT_EQ(test, bitrev8x4(rev), cases[i].val);
-+	}
-+
-+	for (i = 0; i < 32; i++) {
-+		unsigned int byte_shift = (i / 8) * 8;
-+		unsigned int bit_in_byte = i % 8;
-+		u32 single = BIT(i);
-+		u32 expected = BIT(byte_shift + (7 - bit_in_byte));
-+
-+		OPTIMIZER_HIDE_VAR(single);
-+		KUNIT_EXPECT_EQ(test, bitrev8x4(single), expected);
-+	}
-+}
-+
-+static void test_bitrev_const(struct kunit *test)
-+{
-+	BUILD_BUG_ON(bitrev8(0x00) != 0x00);
-+	BUILD_BUG_ON(bitrev8(0x01) != 0x80);
-+	BUILD_BUG_ON(bitrev8(0xa5) != 0xa5);
-+	BUILD_BUG_ON(bitrev8(0x12) != 0x48);
-+	BUILD_BUG_ON(bitrev8(0xff) != 0xff);
-+
-+	BUILD_BUG_ON(bitrev16(0x0000) != 0x0000);
-+	BUILD_BUG_ON(bitrev16(0x1234) != 0x2c48);
-+	BUILD_BUG_ON(bitrev16(0xffff) != 0xffff);
-+
-+	BUILD_BUG_ON(bitrev32(0x00000000U) != 0x00000000U);
-+	BUILD_BUG_ON(bitrev32(0x12345678U) != 0x1e6a2c48U);
-+	BUILD_BUG_ON(bitrev32(0xffffffffU) != 0xffffffffU);
-+
-+	BUILD_BUG_ON(bitrev8x4(0x00000000U) != 0x00000000U);
-+	BUILD_BUG_ON(bitrev8x4(0x12345678U) != 0x482c6a1eU);
-+	BUILD_BUG_ON(bitrev8x4(0xffffffffU) != 0xffffffffU);
-+
-+	KUNIT_EXPECT_EQ(test, bitrev8(0x12), (u8)0x48);
-+	KUNIT_EXPECT_EQ(test, bitrev16(0x1234), (u16)0x2c48);
-+	KUNIT_EXPECT_EQ(test, bitrev32(0x12345678U), 0x1e6a2c48U);
-+	KUNIT_EXPECT_EQ(test, bitrev8x4(0x12345678U), 0x482c6a1eU);
-+}
-+
- static struct kunit_case bitops_test_cases[] = {
- 	KUNIT_CASE_PARAM(test_set_bit_clear_bit, bitops_gen_params),
- 	KUNIT_CASE_PARAM(test_change_bit, bitops_gen_params),
-@@ -188,6 +372,11 @@ static struct kunit_case bitops_test_cases[] = {
- #ifdef CONFIG_64BIT
- 	KUNIT_CASE_PARAM(test_get_count_order_long, order_long_gen_params),
- #endif
-+	KUNIT_CASE(test_bitrev8),
-+	KUNIT_CASE(test_bitrev16),
-+	KUNIT_CASE(test_bitrev32),
-+	KUNIT_CASE(test_bitrev8x4),
-+	KUNIT_CASE(test_bitrev_const),
- 	{},
- };
- 
+Patch 6 adds a 'perf bench internals synthesize --[no-]procmap-query'
+option, a core.procmap-query config option to allow comparison, and
+exports perf_event__procmap_query_supported().
 
----
-base-commit: 0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
-change-id: 20261205-bitrev-kunit-0aa52a7ed8b2
+Patch 7 adds a perf test that synthesizes a stopped child process'
+mmaps both ways and checks all non-gate MMAP2 events are byte for byte
+identical, with and without build IDs and data mmaps, including an
+execute-only mapping.
 
-Best regards,
+Results on an Intel Core i7-14700, 7.1 kernel (usec, lower is better).
+
+ Single threaded, perf process, warm DSO cache, pinned to a P-core CPU,
+ min / median of 10 interleaved runs:
+                        text              PROCMAP_QUERY
+   exec mmaps only    254.1 /  256.9      171.1 /  173.5   (-32%)
+   with data mmaps   1513.4 / 1618.1     1667.8 / 1749.1   (+8%)
+
+ System wide ('-t -m 1 -M 4', ~24,000 events, unprivileged), cold
+ DSO cache as at the start of 'perf record -a', min / median of 5
+ interleaved runs:
+   threads              text              PROCMAP_QUERY
+     1               243754 / 246155     124929 / 126336   (-49%)
+     2               139272 / 143913      79233 /  80165   (-44%)
+     3               207429 / 209567      93290 /  94799   (-55%)
+     4               123863 / 123989      59701 /  62360   (-50%)
+
+PROCMAP_QUERY is not a win everywhere: with data mmaps and a warm DSO
+cache, one ioctl per readable VMA is slightly slower than formatting
+and parsing the text. Splitting data mmap synthesis into the readable
+and execute-only passes avoids querying the ~22% of VMAs that are
+inaccessible guards, cutting the ioctls when walking every process on
+the test machine by 13%, but the time only improved by about 1% as
+those VMAs have no name and are cheap to query. The benefit for
+executable mmaps, the default for 'perf record', comes from the kernel
+filtering VMAs and from not opening ELF files.
+
+Recording with and without core.procmap-query on 'sleep' and a
+python3 process with many libraries, with and without -d, gave
+identical mmap events in 'perf script --show-mmap-events'. For a
+process running a deleted binary, PROCMAP_QUERY gave the build ID
+where the text path only had the device/inode.
+
+Known difference: the gate VMA ([vsyscall] on x86-64, [vectors] on
+32-bit ARM) isn't in the VMA tree, so no map is synthesized for it.
+No symbols were ever resolved for it, as it has no backing file, and
+samples there are now shown as [unknown] rather than [vsyscall] or
+[vectors]. The kernel never emits an MMAP2 event for the gate VMA, so
+processes started during recording already lacked it; PROCMAP_QUERY
+makes pre-existing processes consistent with them.
+
+Tools used: the code, tests and changelogs in this series were
+initially written by an AI coding assistant (Gemini in Antigravity)
+from prompts describing the goal above, and were then reviewed,
+built (GCC and clang), tested ('perf test', the new equivalence
+test, 'perf record'/'perf script' comparisons) and benchmarked by
+me.
+
+v5:
+- Address Sashiko AI review feedback on v4 [6] and harden patch 7:
+  - Initialize a local struct machine with machine__init(&machine, "",
+    HOST_KERNEL_ID) and clean it up with machine__exit() in patch 7's
+    synthesize() helper instead of calling machine__new_host(),
+    avoiding 8 unnecessary kernel-map setups.
+  - Synthesize a fork()ed child stopped with SIGSTOP rather than
+    getpid() so parent allocations, ELF mmaps, or lazy library loads
+    cannot mutate the target VMA tree mid-test (allowing all non-gate
+    mappings, including //anon, [heap], and [stack], to be compared),
+    and temporarily raise proc_map_timeout to avoid load-induced
+    truncation mismatches.
+
+v4:
+- Address Sashiko AI review feedback on v3 [5]:
+  - Gate all PROCMAP_QUERY synthesis (not just build ID queries) on
+    Linux 6.19+ in procmap_query__probe(), avoiding both the
+    data-mmap regression without kernel build IDs on 6.11-6.18 and
+    the mmap_lock contention regression on 6.17 (where text maps had
+    per-VMA locks via commit 5631da56c9a8 before PROCMAP_QUERY gained
+    them in 6.18 via commit d9d1c2d81797).
+  - Export perf_event__procmap_query_supported() in patch 6 so
+    'perf bench internals synthesize' prints the actual mode and
+    patch 7's test reuses the same probe rather than duplicating it.
+
+v3:
+- Address Sashiko AI review feedback on v2 [4]:
+  - Add patch 4 synchronizing tools/include/uapi/linux/fs.h with
+    include/uapi/linux/fs.h and tracking it in
+    tools/perf/check-headers.sh; fix the <linux/fs.h> include comment
+    and commit message in patch 5.
+  - Gate kernel PROCMAP_QUERY build ID queries on Linux 6.19+ (checked
+    via uname() in procmap_query__probe()) so perf never triggers a
+    kernel NULL pointer dereference in filemap_read_folio() on
+    6.11-6.18 kernels lacking commit 777a8560fd29 for mappings without
+    ->read_folio (such as tmpfs, shmem, hugetlbfs, dma-buf, or devices).
+  - Tighten procmap_query__skip_build_id() to also skip /dev/shm/,
+    /memfd:, /dmabuf:, /anon_hugepage, /SYSV, and /[ pseudo-paths on
+    6.19+ kernels.
+
+v2:
+- Address Sashiko AI review feedback on patch 4 [3]:
+  - Skip device nodes (except /dev/shm), pseudo-filesystems (/sys,
+    /proc), and other visible non-regular files before asking the kernel
+    for a build ID, avoiding __kernel_read() warnings on device files
+    and a kernel NULL pointer dereference on 6.11-6.18 kernels lacking
+    commit 777a8560fd29.
+  - Keep addr non-decreasing when retrying Pass 2 queries for VMA names
+    (and guard against non-advancing vma_end) to prevent an infinite
+    loop if a target concurrently mprotect()s a VMA prefix.
+  - Check --proc-map-timeout while skipping readable VMAs in Pass 2 so
+    timeout warnings and PERF_RECORD_MISC_PROC_MAP_PARSE_TIMEOUT are
+    still emitted.
+
+[3] https://lore.kernel.org/linux-perf-users/20261204010452.1937224-1-irogers@google.com/
+[4] https://lore.kernel.org/linux-perf-users/20261204045948.2254888-1-irogers@google.com/
+[5] https://lore.kernel.org/linux-perf-users/20261204062328.2508164-1-irogers@google.com/
+[6] https://lore.kernel.org/linux-perf-users/20261204205854.3973609-1-irogers@google.com/
+
+Ian Rogers (7):
+  perf machine: Fix leak when creating host kernel maps fails
+  perf synthetic-events: Fix race on DSO build IDs when synthesizing
+  perf bench synthesize: Initialize symbols so build IDs can be read
+  tools headers UAPI: Synchronize linux/fs.h with the kernel sources
+  perf synthetic-events: Use PROCMAP_QUERY to synthesize mmap events
+  perf bench synthesize: Add --procmap-query option
+  perf test: Add test comparing PROCMAP_QUERY and /proc/pid/maps
+    synthesis
+
+ tools/include/uapi/linux/fs.h            | 137 ++++-
+ tools/perf/Documentation/perf-bench.txt  |   4 +-
+ tools/perf/Documentation/perf-config.txt |   6 +
+ tools/perf/bench/synthesize.c            |  59 ++-
+ tools/perf/check-headers.sh              |   1 +
+ tools/perf/tests/Build                   |   1 +
+ tools/perf/tests/builtin-test.c          |   1 +
+ tools/perf/tests/synthesize-mmap.c       | 300 +++++++++++
+ tools/perf/tests/tests.h                 |   1 +
+ tools/perf/util/config.c                 |   4 +
+ tools/perf/util/dsos.c                   |  38 +-
+ tools/perf/util/dsos.h                   |   4 +
+ tools/perf/util/machine.c                |   2 +-
+ tools/perf/util/synthetic-events.c       | 610 +++++++++++++++++++----
+ tools/perf/util/synthetic-events.h       |   7 +
+ 15 files changed, 1036 insertions(+), 139 deletions(-)
+ create mode 100644 tools/perf/tests/synthesize-mmap.c
+
+
+base-commit: 22f7d78dc87e43ff4f7c03d23f46f49692c41ad0
 -- 
-Masaharu Noguchi <nogunix@gmail.com>
-
+2.56.1.915.g69d5ec7298-goog
