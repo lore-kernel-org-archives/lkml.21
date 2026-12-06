@@ -1,106 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796546059;
-	b=vAsPqJNY2/S6QLfaFuq84TUGY7CaaIyTAUQ0hYnPErLpUfc/EQvCkO03HTyTo9q3a79O
-	 Qwl+sTADgc+X7R+sSI5WJSuD8GaAkvpS/bsKGr27w/L0FBxJfLSONBEjYpHuuTXbgK7Dg
-	 KCPuuzFVlmX6LgTfcMmxVdwNK/q89ADyaE04jxH5WnZFAeG+91UA3qgGQ4LIxsmrwN0vA
-	 IdJydljoVpDbZApe2e51MDM9M4NDQ6mjlLqjVq/D2uVhM/sxbPg9xsrleH14PnLMStvFK
-	 hAHw1YoprzqjdrvjyaQ8eDFUYDXoy0Hk0AjG6+4ggGDmgiC345l+RjCA29XwSrRM8zQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796546059;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796546075;
+	b=p8IddMqRRyV+86zGwlWqqIJafAddUlJadmJ8BGaO/uaWM3trEpUZzuG23RS/eXoI2ZG0
+	 tHo1vwSQXrq3jXlPLypHxkkrGAVPMCdTLNpPfqZ00jjuk2RwA1p90X3JCLwDcQCRhdbhJ
+	 GoZcdIogmyaQAMxNwuoYalx62jGWhDdAsiMJwkeqPD/Chdrs8vYaYExxIPPN52ZlqLuog
+	 CcckoZAf/AdXGHFCQ+RY9n7g/TcqD59npAhJ6bRVgK4PBubLPlh8psK+7ArIrEKYxgPzf
+	 /mPcBh0yi4iCfx7eC27zCAzFerJf3IGQYB8ttBUyGJz1tmAHkDZhhfpcyMmFRy8HDZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546075;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+90DBDBwYQrc/bzqQcJCK6nWOpN6WfTkDJsTTctd35E=;
-	b=BGqmdGt4Y4bHPRI9MkbXL9hTKe30EKj+VB8X971JYtEwDqfeLlOi85QvWkkGy2VSCLni
-	 lncRXmuu64COWoSnsSPUTV+ERtVFDw4c81IvOHHN8/pXmAAaVkvLto5tb7G7kUST517SQ
-	 XL7INURNsPNGsOfUoe1FSaxI1t4c7x10cNWGQnV8hrdFLylMIkLADpLem4lN7B+SQa0Nz
-	 1Sz4rszMywuJvemgfd0wlGCXpdanWNn8rtF6d/YOHOjPjdip1ptwIjiGazdQ+TFi/7nyc
-	 nyF6N0F0bF2bYvrL0IknaYnOvX/KkO4UOIGr2vbz1MDlehZCAZ5kuyvmIy1vxLDN6Jw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="X9HOSMX/";
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=yK1eIhqjzQdTqboc0oZCC9ym7fRLIWgULkkZd7uFblQ=;
+	b=mqhqoygPg1wInb510Y0Yug2rJZRw7qfimDcKGod8qgHIi91xaXIl0SXXFU81ftNWfxRy
+	 S77h/xHaWwatZcH4C3mCHqpPtWutBjcHcbF8ISmSoOEaSgRpto5qYm9Nltzl62V9NLWuk
+	 g/hJQ9thnyP5RyQIwJRwdkcFWWhhuJqG39qXOykKLkbeMkyAFCjNuH4+DKTanPp1tc0XF
+	 VH+WuY+UIeCJB3H3NQbhuhZnKrQ4CIZRP4OO66ynpyAXHbSvEzj+gZ24Uh7guydDke+67
+	 cl41Zl8uC9CAy3USWUj9Wc86hXkPGFo1w5ZQh6ub8+I2t91pOAUQdP+W+epmJv7eaCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i2DNZooQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C39B606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C39B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956EB606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:34:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 956EB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=X9HOSMX/
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c50aaad19fbso283788566b.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 00:34:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i2DNZooQ
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4fb5d96b3so31469057b3.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 00:34:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796546074; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qUaP8X3kA3cmod+aQUq+gwSh5PNY9jUzSFfKrTn7Xj2bVJtLS5q60RHvGIMHRqVX9O
+         Qyz/kwUrkB4i6vSgSJKkA+K9RlLsLAl/vS0Llw8vGkgIDpyfKCiGwQYlvI5eNPfZI6K5
+         4OKZ88knrWa1oSD8zlV2OyR5vw3YIqhvqwsPe/d1rxeZf7V6ZyPEyQD+2RS5vu8akhw0
+         Rq2UPJ9IMou45MUTSICb/gUwl2+2zZVYs+iyUS+Kh65Kv9LnSFBjUVpFjSVWbDUp/41q
+         TuB9fQA6QKZL0wbMPfswQJZaMYgc7ahkP2GpNAWHbMtqRexMR1zj12ogHKTFfUeicCQd
+         AU3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=yK1eIhqjzQdTqboc0oZCC9ym7fRLIWgULkkZd7uFblQ=;
+        fh=duChkFa/E2kWabgUefIiGPfQ6QToLSVTFmLa2BU06LQ=;
+        b=eIY5GAJKOAdSNrX48kzVzEcnCp3wyVKqckntSg/VV6q/Hlxm4Vtf+Sx4lvZi5au4g8
+         P3wOJxOrcS2NB6fYs2U6Yu16H5G64k7+024YUWcWRsSVdbQoobOWqsy+knGmjGs7lgzo
+         FU6c0bF2hWIBfpe8TcAPSv46IlGGjCgQbVckvzIvvwszgTwDbuiAwb1VUntNTaxlAcR6
+         Blw1oCHuyL7rsg84LKNJIakzN2Fz+YKSIL2lf9SN05CQqTfZFGMJCmNeZTdIdS19Cjgk
+         Jdw7tpU/t3AtPVzSkZkmpEiSAF4zNAcVJkHi1p+EtY3BoB8+LnwE07z2qvRTSbmy/efe
+         f4+w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796546057; x=1797150857; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796546074; x=1797150874; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=+90DBDBwYQrc/bzqQcJCK6nWOpN6WfTkDJsTTctd35E=;
-        b=X9HOSMX/DgwhYhD1RH9VBQfN0sa4eQ6Qv4cLSPk+8McPrfFnItRLIOayqxK36OeWKW
-         FKU1QZe0xrYEP0mDI9zqMTzSc4ePUc0dH80xDRBuSqdXKcmJ1ys5BaK/3mBH4CJoXNI5
-         AMw3GKyTrE+16eAwZu+CcZ1fkketolLONURp76a6E1tNPASOw2WteKlg39BkMcKEze0X
-         1mug29TmnSvBgadYVZy3OUGdqmfoylAVDj8ceOgqECSp95HFDS0z6ld90qh4M5IWsuyT
-         HZYoqwqkus818UwqfCT4mZk742ifK3xBY64GhJPozcDIwXcsJ1GfNDg76qeKPEQWfrdQ
-         pjvg==
+        bh=yK1eIhqjzQdTqboc0oZCC9ym7fRLIWgULkkZd7uFblQ=;
+        b=i2DNZooQihxTODRW5PffYSaXRXNjQeOW5m7lmnVcarvb1mXzE9WTEYVvJurAd7TiCJ
+         0zULZUQ6TyR+OO9H4oRPlOzYyqmgRkO55/hX+TbqRUrP9bGpL5uqWHVNZoLigTpEEdLc
+         zwquprbTDmPId/lJ7ELS5jjeKys/wAw1k8qFyKNKeE3cx+k3Zfq3rcfG9U7aij13gRJW
+         LvhZWod05FSfKN8/7KqD5qylRhliA35cEp/Is9zxnoCuaBPN1XUn2MzSmqXSpmTee7kG
+         wQ6WzgMQRPgOdmIjFJpVYeyRArFBqrDCBlMsyqlTjF15qLcA9BEh63GqBllpz/tcT2J9
+         /asg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796546057; x=1797150857;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796546074; x=1797150874;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+90DBDBwYQrc/bzqQcJCK6nWOpN6WfTkDJsTTctd35E=;
-        b=x2MNLK337pLTwAscC1DTYrouwnbLawtGBqCTDj/Q2kvFyxPjNNgbig0IGLlk+tEKHB
-         ugYnn9rVDRetYOKu/YjULUfD5M0A/L4oIDmVv9BK0sJKq0HFLXfDA4xNoM5QkjdLgsfM
-         3ylI6yjo7tlta5bwtBWeaaBRghVY0vyI/ScNyuT3T/V6pdiocO4McnRoHqTLqeF+MKQI
-         LcZ+vPxzD3vQwWuto8VMFtGJX+KhuXkARKGWMWu6Q3avdWsJawWE3hfYNcNS8K0iPrwz
-         CmFEEQbdVXnCDuKObBSyBA8lsvionLxRQxcqd7NW1VfNmwm+fhoZ5ETKbnL50ExO5iz+
-         6zUQ==
-X-Forwarded-Encrypted: i=1; AL+hErHHejC7DqRFwaf7UoyOqplbbK/SBk/8aHmzic0uzWOmX7FRNKGzNQ1FymjdyQGLJ1BCY24cRlZbq8bXFKk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fTQL0NRJKq2Y0HaAAy2vM8JvT/YDVTrFO43voJAYwuEcKu7VQ
-	1adG7wU2EQQs3JCJdTQwFQ/KcWMqiPa/ixrWaprcOx9DMwBHy0ASNSUZRX2gYZqcJg==
-X-Gm-Gg: AZFdTZc0tAneIQyIqRVTY8pjGKJiR1O0WsR5gE/w1eg4dBFdMsNGNI+qq8w0gsjR2UP
-	UgmAbHaJtMtpnpJxhd/HDGAIeK76IOGpESZOzuQCi7xTDQBIYHDXOoZsQOl5LlQrMSjlrspClzh
-	RUlaaR/ElsHCS5VRhvnqQyldWwmlCcoff1reKeZEZCXNdYZIRVmgBGJXfdZGkYzH91Y8n7Ee4zH
-	gxH2ZOOlW7yp7Cr4W9FvtKxPX1+Motnyu2FoOCQEfBBtD7Lt1BOfsSY8KnEmdBvA10cr+czWfnn
-	ew+dsEzAFq+Sk/8mI1k1AK0DzbAKspSlb6QrKBMkXT240hf/ydwWhZhXYIg+nGTT2a9lM3CQYKv
-	fRur0P9ElwpB+Puw15kmnucVevOi5m5Ba/Xlcl4rw6ICyoNUGELKMvoi5p8kq8NjPknY9BrOoaR
-	es6LYPT5gqvI8rQkMg2dMw2fXsQSjVXWx24yfJJkEGSCMieUPEIde6HSFLAlxSkcAQNBQoOFoJC
-	FB3/RUGYCm3PFCQUs7K5iYvRr0JAaGf+3WM85y8mrpIOZ+4qvXLBKpCYBnvj0qQwPPXSlR4MxqW
-	BTXWUZ39unh55Y5gxoSVxdzAwbBKGT3lXw4j/xB4gtlEoLvbL/vugYIXXZ62rrGkDk5OvzJ5gU4
-	mfohX7VpVe7DrNp5sh8ek1jZkuj4jtPmz94gxyrD+znnMPYzb4BHkXtQ5N+xOZ9/J0TqWInWsHc
-	d8tFAQ04jaFnmqgcI84EjV02eCSKKQ8bXhtl8nQpr74spfslrrkybZm48JlDXenixMCTzI/GHk9
-	B3cyLhSDWhBmuy43x5xPaPOwLgFGskMgMfO2TE2vVx5kUsq9o1BugVXj2ztYk1augSfAkWXVxOW
-	RVlAIMdJRsr+uGtCUfpnwQBjP9E92PUlW1NGXYaMIqPA
-X-Received: by 2002:a17:907:868f:b0:c55:4945:37e4 with SMTP id a640c23a62f3a-c5549453a53mr78779166b.32.1796546057485;
-        Sun, 06 Dec 2026 00:34:17 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (p54affbb4.dip0.t-ipconnect.de. [84.175.251.180])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b40066fsm329236366b.55.2026.12.06.00.34.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 00:34:16 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: willemb@google.com
-Cc: andrew@lunn.ch,
-	olteanv@gmail.com,
-	netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	paweldembicki@gmail.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: dsa: tag_8021q: clear the context when dsa_tag_8021q_register() fails
-Date: Sun,  6 Dec 2026 09:34:14 +0100
-Message-ID: <20261206083415.1894373-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <willemb.102ceb782eaf0@google.com>
-References: <20261128185520.852955-1-julius@bairaktaris.de> <willemb.102ceb782eaf0@google.com>
+        bh=yK1eIhqjzQdTqboc0oZCC9ym7fRLIWgULkkZd7uFblQ=;
+        b=gCQFSYHig7u0B5APKR/ACsv0SDKRkMmwwdIOgIlV14XV1h1mET+NJi0p2JrntQdMxI
+         z/eLofi2UArm2BWniZmCOEEIyRn9bXlS2ENi2/cDVTK3J1Ne8c2rKaz//zP/sJBjNiRC
+         CZ44BKKaeeB36x8PeSExz3AbaJ8KVupU4V+LxtRNiQKkXXFm/QpKOIFv5d5d0bYmMlTN
+         B0zwrqsyoeX6ahFvIxMIzVptDsnhh8neBZiVIkH9iPp87f3gWNttiz1zv4Jr2ihdLMR2
+         JsSzgEWCDHbyvCJr6AFjy3urGk0vGNyYGixeJ/FJx6/AjdIQY43N0pQ4lJ7Lm0CR/MxB
+         4LrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGR5W1I+CRJpcai5gPdQ7jRTos2b6uKF0Ez3Xpr2I1IPFLY52fZlNaCJ5OU0NRGcLLni0FTx/Ee8EFjdSM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsoudIFThyQez1TzwFahz8JMsL1XX+8sS39R/4vZ/yTQuHOyL3
+	kax9g02iuj/gXaMR8tV6tRy1KYYsiY856d/bWxNnf0X/VJuD6lN5oiXpOSiqjtq0XDNITtqoWDJ
+	PADlRrakQMMOeEJKqaQ9iREeDkozbT14=
+X-Gm-Gg: AZFdTZeI788E0Y5joP+0syDrGXrRyoQF4IQvtvFdqj10VFkTqqbHDLEbsFxxVKYqdnx
+	hUM5FirprIIBfOgIXR13Li4L1ermNtbExyoU4ghRvc9QmagQ0uwUOx8tjsu15MYwUq7/0nz7+Bg
+	XaPIc3w73skijACfAx+wkji9K+m610oUs3BdbP+e664BX6eKeqWU8wK8PTZO1ALhHh8IH8vXbJm
+	ZnuafqCfmsFNATUIutc7lz8UifZtju0PeqtjHOHm+HRFIlSa3e1fTjYrOKGw7nD8748loXvSjT/
+	z7xsaoeDtRYJ9gfbEfHQKH4BvT3Dk1uOkSiATRHo3bicm1gWW1c2w0tQJXuNmCTxWHzwioEPq4s
+	G4ALweCdGN2oFJ3yZSgTT3g+KPuRT2WkjdEtFqiSH/GwF5C7bv1RX+I7R3UtK
+X-Received: by 2002:a05:690c:9d:b0:8b4:c1ef:e027 with SMTP id
+ 00721157ae682-8b5f5d02d27mr45762857b3.9.1796546074576; Sun, 06 Dec 2026
+ 00:34:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,32 +104,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+References: <20261202100555.3122236-1-gye976@gmail.com> <29badb49-7a4c-44af-be4d-f464e949452b@ursulin.net>
+ <fe7eedbe-02ff-412e-91c8-f81e937b12d9@ursulin.net> <CAKbEznsUgT=n=eya3gk3d-RTft7FsDh+J2ANh0UNpgN-wgiwSg@mail.gmail.com>
+ <b1106df0b2336466d8fd47241951b4d878d4f3db.camel@mailbox.org>
+In-Reply-To: <b1106df0b2336466d8fd47241951b4d878d4f3db.camel@mailbox.org>
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sun, 6 Dec 2026 17:34:23 +0900
+X-Gm-Features: Aa3M54pYZoKLSuyaZ_jgfLG1TFS6837Yg9lJ7V2arGFo1U3EGSOY7-NAaC-Ujbg
+Message-ID: <CAKbEznuUBefS+dB5ZjaDMZYTm+YGz405TX36vDGY5wBtvo1CtA@mail.gmail.com>
+Subject: Re: [PATCH] accel/rocket: Parallelize independent jobs across cores
+To: phasta@kernel.org
+Cc: Tvrtko Ursulin <tursulin@ursulin.net>, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
+	Oded Gabbay <ogabbay@kernel.org>, Heiko Stuebner <heiko@sntech.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-willemb@google.com wrote:
-> The rollback added here is incomplete: it tears down ports 0..(port - 1) and
-> frees ctx->vlans nodes in software, but never unwinds the ports that already
-> succeeded inside dsa_switch_tag_8021q_vlan_add() during the failing port's
-> own dsa_port_tag_8021q_vlan_add() notification.
+Hi Philipp, Tvrtko,
 
-v2 makes dsa_switch_tag_8021q_vlan_add() delete the VLAN from the ports
-of the switch it already programmed when a later port fails. It is a
-patch of its own, because a failed bridge join leaves the same partial
-add:
-https://lore.kernel.org/netdev/20261206083139.1730290-1-julius@bairaktaris.de/
 
-> if the administrator later retries switching to ocelot-8021q and succeeds,
-> felix_tag_8021q_vlan_add() inserts duplicate filters with identical id.cookie
+Before answering inline, here is how I see the problem. Please correct
+me where I'm wrong.
 
-With that patch, felix_tag_8021q_vlan_del() removes the user port's
-filters when the CPU port's add fails, so a later successful change
-installs them once.
+In short: the entity-to-scheduler step has drm_sched_pick_best(),
+and I think the job-to-entity step needs the same kind of selection.
 
-> err_free only unlinks and kfree()s each struct dsa_tag_8021q_vlan from
-> ctx->vlans without calling ds->ops->tag_8021q_vlan_del()
+1. Why this need is new
 
-The rollback now deletes those entries through the driver; err_free
-frees only what the rollback could not delete.
+- GPUs so far: the hardware spreads the workload of one job over its
+  cores, or firmware assigns the jobs. So the software abstraction
+  could be as simple as one FIFO per client (the entity) feeding one
+  scheduler.
 
-Julius
+- NPUs like rocket: there are N cores and nothing in front of them
+  that distributes jobs. One job runs on one core. So software has to
+  spread the jobs of one client over the N cores, and one FIFO can't
+  do that.
+
+2. What follows from an entity being a FIFO
+
+The jobs of one entity run one after the other. For example, 3
+independent jobs in one entity still run one at a time, even with 3
+idle cores.
+
+-> One entity per core is needed, because jobs that should run in
+   parallel must be in different entities.
+
+-> Each job then needs an entity picked for it. pick_best() can't do
+   this: it attaches an entity to a scheduler, and putting a job into
+   an entity happens before that.
+
+-> The entity-to-scheduler mapping can then be fixed 1:1. Once the jobs
+   are spread over the entities, what runs in parallel is decided, and
+   nothing is left to pick.
+
+Tvrtko, you suggested giving all schedulers to all entities and letting
+drm_sched_pick_best() spread them.
+The above is why I kept them fixed instead.
+
+
+
+On Thu, Dec 3, 2026 at 6:09=E2=80=AFPM Philipp Stanner <phasta@mailbox.org>=
+ wrote:
+
+> On Thu, 2026-12-03 at 13:12 +0900, Gyeyoung Baek wrote:
+> > > > In general, the problem with why a single entity does not work real=
+ly is
+> > > > that drm_sched_entity_select_rq() has this artificial coupling
+> > > > preventing run queue / scheduler changes while there are queued or
+> > > > active jobs in the entity. In the ideal world it should work.
+> > >
+> > > Scratch this, I got confused due context switching. One entity should=
+n't
+> > > execute in parallel to itself is fundamental.
+> >
+> > Yes. So an entity alone can't run jobs that don't depend on each other
+> > concurrently on the cores of hardware like rocket.
+> >
+> > I think drm_sched needs a new queue object, separate from the entity,
+> > that orders jobs only by their dependencies:
+> >
+> > - An entity orders its jobs in two ways:
+> >   1. the dependency fences of each job
+> >   2. the order in which the jobs were queued
+>
+> I don't think that's a formally correct description. jobs within an
+> entity are always ordered as FIFO, hence point 2 from your list.
+>
+> Dependency fences merely determine which entity is runnable.
+
+Right, I was wrong. The dependency fences only decide whether the head
+job can go, and the order is FIFO only. The summary above starts from
+this.
+
+> >
+> > - The problem is 2. Because of it, a job waits for the job queued befor=
+e
+> >   it even without a dependency, so rocket had to work around it with on=
+e
+> >   entity per core.
+>
+> Can you elaborate a bit more how your hardware works. So what other
+> drivers call their ring, for you consists of multiple cores, and each
+> core can process 1 job in parallel?
+
+To be exact, there is one ring (drm_gpu_scheduler) per core.
+A core runs one job at a time, and the cores run in parallel.
+No hardware or firmware in front of the cores distributes jobs.
+
+> If my description above is correct, then it would seem that having one
+> entity per core is the right thing to do. Or do they then not match the
+> user(space) queues?
+
+Agreed, one entity per core is right.
+
+They don't match the userspace queues 1:1. rocket has no queue object;
+one fd is one submission path. That leaves two ways to spread the jobs
+over the entities:
+
+1. Expose one queue per core to userspace, and userspace picks a queue
+for each job.
+2. Userspace submits to one path, and the kernel spreads the jobs.
+
+The problem with 1 is that userspace can't know which core is idle. The
+cores are shared by several processes, and only the kernel sees all of
+the load.
+
+So I think 2 is the right abstraction: userspace only submits jobs, and
+the kernel decides which core runs them. The patch I sent does this.
+
+> > - 1 can express 2: if each job depends on the previous one, we get 2.
+> >   So an interface that orders jobs by 1 alone is the more general one.
+> >
+> > I also think drm_sched should provide this, as other multi-core
+> > accelerators need the same (e.g. the thames driver). I only did it in
+> > rocket to start small.
+> >
+> > Please let me know if I got anything wrong so far. Otherwise I'll send
+> > an RFC.
+>
+> drm_sched is unfortunately not a very stable code base, so if we can
+> avoid a big rework completely re-conceptualizing the concept of an
+> entity, that would be kind of nice :(
+
+Agreed, I don't want to touch entities or run-queues.
+What I have in mind now is a small layer on top of entities,
+which holds one entity per core and picks one for each job.
+
+To sum up:
+the patch I sent implements the job-to-entity selection inside rocket.
+Other N-core hardware with nothing distributing jobs
+needs the same logic, so I think it is better placed in drm_sched.
+
+If nothing above is wrong, I'll send an RFC in this direction.
+
+--=20
+Thanks,
+Gyeyoung
