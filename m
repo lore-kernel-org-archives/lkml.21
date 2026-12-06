@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796567878;
-	b=R3bwc7wOVXiXmOLlHl5qLKrXJ+i8BKe1z3MdW4RudsSSp2VtqEMIBlH8kQHdZVyt3tBk
-	 3OE2tFaB2/FX4AtEEVK0K3oVwzlYj7dU35EZzvp27MdfXfSGlx4q0DQ90uMof3WK2FveC
-	 DtnZH75KEiiV2APlbHZZjSD5YaZK5l3fuCNcalzdyD/8X4UqtRXnJO+PSY+eMs8uIKp1m
-	 FRzfMgiIMiokagPFI+7ntXd18qbhMMwAoa1U7rCCtvjJJjPe147TybU1AjP0+V/gBZVn4
-	 r4FIXlcBg40ZpETo8yugXLFXJ4RRudqaPayYX2khCDavCK1lpkGNbYCha7ttO/BkzQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796567878;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=F551lJn/1Lbn3k2hlFZDP7L2052tW3AbsPmjeYb8jno=;
-	b=cTSFx5W6XxNhmAZPeTElyZ5/Tmn9cQytIEo2E2k1thpu1OA0gu1b+++F17D8D7lBWG5g
-	 V9u7xCV3XxTZ/rNFtN1D0BZ/qsi/nb2ZfdvETemhqw8QeSY5FX/Q8FGRjI+4wJxb8JP5j
-	 Pyc13BTS/w8OaqojD/PbIPMy2/akRy3fvXFZvW/dmNdJXjYJ/8zOCRU/PFnNL7RjvUc51
-	 vYFCYHCjGqjC/gfZw/a2S8BN4P4iC/snnzO57+n5T9m/tFREqi39zQafzg4oLmAlGFuAk
-	 CVuLxctuNe41H+Th5qXtLQAV3pNm55mcYZJCBOJ7YYgdS6Jfsbo/PBSoV3ub5GHc/sg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uj8Suklc;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796567885;
+	b=aWoD7CLmUtbVX1KgiE6PKgR4R8sq/TxTvtgmwidYvicpdekMDSOIqOA0rK2gxGRiiFpR
+	 ekqiXDjOBjbSKLdqsbabHRvEWWbuKuiupzWgNgpJBRaqhEpG9edGvjmFR8LSNuIIpZ23z
+	 f15/mx+fiBenfpqUsQc5NvzOysxP27EYcm9dK17kdA24zOuysCx9P1DFvi2j1B6PGWQtc
+	 QD7MXCQF9eMheuUmBSoeKkArP6di6NLX26uxJfEK69UFqet9DlCQGzCSIU2P14d1Kz4vQ
+	 V2eIvrtyloHk//8MoMKgFxDGvOAQXA9ytKCo+M7BaOaNM5THLmBriDdsltq+6T1KOQg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796567885;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1ahvoh/yBIIAnxdxYWoPH0nsu+gUsmB8U/vfBA9iH4U=;
+	b=bLn4F2lPUpqTaj1EJrnWxLU5+fVQKG7iJh/Me5QSIYRn20Pq+bkMrF/pD/4nWc8RkMuy
+	 ED7Sz4AS5NIbld6C5OFSRqEf0q4BJu3+6LBU0IAHyl2GuKJ5IqiNvtxuqHHqPhTlpvSuq
+	 QzYJHe2Ogi/aDOeleOYfKLGCg6UhRV2ID3Q23P+esPRdQR1c1Zo9MLVoYA5ObDeCaqZ7p
+	 T/KFKKFeSunsksujBHiOaHX4uQzTy+0PhT5uN09GlqrR2jzThKqpj7aXa5cW/XD4dywv7
+	 p7oOp/2VxHMfUxbxiwdOJyir8Ep7pHZhXBaNqMpYHVwWI0xUfBQLTv1n+W/3ML/F3dQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnVMqenD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E05606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:38:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnVMqenD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796567885;
+	b=oyQZyIlWMCKmq5tDaZqu7MLDRZsIgAGhzJpo4nWDBZSXYTDbBkV/zROWTmhnPs3pOLvX
+	 mXcyaX4dbS/rCIIwrh5kSopIMqah/V9zG5B5UaSl0Nl7xqUbz5ct3DitcPEyzPnf5mjAv
+	 srXdrp0QqB3FJI4LEUyldAqZD7eNL3k6lm8l3gPbejHbHKRXAumvj6TF9gYpmT6t0uM4j
+	 wLEq+ydmFh9jYvHSXrj1SFxz7QiKs9wVUcWusf17XuB1OJAyKmExLy0Ayyf9DgjW+atX6
+	 jC5PeThGvg2lJvEIDqUD0ncN+I7aEXKYYq3n9IrO0FVa2Zl9+SVwgmYmB3J7ebQjKig==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796567885;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1ahvoh/yBIIAnxdxYWoPH0nsu+gUsmB8U/vfBA9iH4U=;
+	b=dvCjyiI9Ny/7WM5dtmRUfSWI+qg5cPhzW+VVgd+USFUFrAOcjAqME3PMDyyyiEb9Wom7
+	 Iwo79JarpkHtIcjJFhK6xZC2Dj5Y9t03tNG5r/uYi6+RqeBOTgZP0LXlID33oPR2Vky5e
+	 5CN+CRmiyFxcTtrEEQTc7J4w57ggoU6zFFyzmLWFI7b0clcW1lQcW52h2zJ1UxGBYrC7s
+	 ynaUieucv/lJXcZDksnadu7JCEvdpzJnM64oijslmyeUhE0kee5H6PZ5llHagu3ha3e8F
+	 C5cw8ThwQozu/DmoIo81x7whvSC2Al7GM8+unHFfLcTB166Zu+wS6l1GbJ47FQ/FsSA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 331C4606A31F;
-	Sun,  6 Dec 2026 14:37:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 331C4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uj8Suklc
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 66117C026D8;
-	Sun,  6 Dec 2026 14:38:08 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7CB5C604C0;
-	Sun,  6 Dec 2026 14:37:55 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2A27011EA16D6;
-	Sun, 06 Dec 2026 15:37:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796567873; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=F551lJn/1Lbn3k2hlFZDP7L2052tW3AbsPmjeYb8jno=;
-	b=Uj8Suklc+NTlLBKq9w7gUFBjiHWHZ2wdh/iGnJU2fHPS4LcpVYQJQbhK8ulvve66n32q0r
-	kcAv70yU4dyVPz7xrPYr5VnfSSHyMbQwpCZd/9NrjCCANyh5gTfNawPf0XnHOikycvHkjA
-	iQrVXlj3JRdSlt1kRMlTqlutOcq0lDScvK6zxXyXCp5ONWmpnGhhhl7vIaRUR72acB+kd8
-	1myS67S6rANf/1AgnYrbElwaUmWB59e84Tk7cIqa4ijOvorX/H2NNs+xoHjfD6srOxvtB3
-	VftPwVtJqfzBWpwP3Yt7JiXoI1qTBw+O4UKnzKqzS3TS1sfxw6SeP1DJigHtsQ==
-Message-ID: <a19d46d2-516d-4af4-a0b8-609d3ee229f3@bootlin.com>
-Date: Sun, 6 Dec 2026 15:37:45 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id DCF4D1F00A18;
+	Sun,  6 Dec 2026 14:38:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796567885;
+	bh=1ahvoh/yBIIAnxdxYWoPH0nsu+gUsmB8U/vfBA9iH4U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=PnVMqenDp24BAwHOtajj+OCvZkAHI90IGcKMl5vrbA0jiVz7rk8bs5hhnsRvBYIiD
+	 DQiuyHm3SE1EVK9jjeECZyw50+ldU/2I5tW1KXQkLGpfRbTism4PxlQ5kT4ys+j5R7
+	 ZzRI39u+t7Y7SbuLB2baaiI6smFX7WPa+BkubidG84Kv7gSWusrTqNtjnfUUtqgKVw
+	 pqK7Q0i2KP15LvtiGgPwhb+lLGonxRDtwBYz3p/oY/M9QDydpHOMGgSEZoEBrjYFNh
+	 znzavXnCUW31jAdcCox10RyR1X2Fe7BkuaLvC0LiIjOtqb0cARz1gb/y6p9zmQK87i
+	 B9R7CDK4zbNCA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6CFB5507BE;
+	Sun,  6 Dec 2026 14:38:03 +0000 (UTC)
+From: Jakub Ludera via B4 Relay <devnull+jakub_ludera.tuta.io@kernel.org>
+Date: Sun, 06 Dec 2026 04:30:04 +0100
+Subject: [PATCH v2 3/3] drm/nouveau/hwmon: hide pwm1_enable and make pwm1
+ read-only when PMU controls fan
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,147 +83,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 04/12] net: phy: phy_mux: Allow attaching a mux
- to a net_device
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
- edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
- gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
- christophe.leroy@csgroup.eu, herve.codina@bootlin.com, f.fainelli@gmail.com,
- vladimir.oltean@nxp.com, kory.maincent@bootlin.com, o.rempel@pengutronix.de,
- nicveronese@gmail.com, horms@kernel.org, marcin.s.wojtas@gmail.com,
- daniel@makrotopia.org, dimitri.fedrau@liebherr.com,
- frank.wunderlich@linux.dev, p.ameruoso@live.it, f@lex.la
-References: <20261204110622.1106492-5-maxime.chevallier@bootlin.com>
- <179647310752.3146.1046625871089751112@kernel.org>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <179647310752.3146.1046625871089751112@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-fix-gp100-hwmon-pwm-v2-3-701cd99b3585@tuta.io>
+References: <20261206-fix-gp100-hwmon-pwm-v2-0-701cd99b3585@tuta.io>
+In-Reply-To: <20261206-fix-gp100-hwmon-pwm-v2-0-701cd99b3585@tuta.io>
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Jakub Ludera <jakub_ludera@tuta.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796527802; l=2590;
+ i=jakub_ludera@tuta.io; s=20261205; h=from:subject:message-id;
+ bh=stK9i2961opbZ+T0u8LFR7oMhGaCpmBFzzqjIrd1+gc=;
+ b=Q2D1IydpGMp8dIEz7PiT7ZZ8WsI/sJDlrTXksXA1t9TE3Pe6wW1/vYNCopD7AecNH5iTa78BN
+ Ny6c0fsCPMgDbiDMHXLNL9UUlsA1ygjyqKPXoBG+7Qo72GBMGi5XJ9A
+X-Developer-Key: i=jakub_ludera@tuta.io; a=ed25519;
+ pk=PUqucmFLe292OYjR65M4jI5TnRJKljObf0+4MHb+N7c=
+X-Endpoint-Received: by B4 Relay for jakub_ludera@tuta.io/20261205 with
+ auth_id=1760
+X-Original-From: Jakub Ludera <jakub_ludera@tuta.io>
+Reply-To: jakub_ludera@tuta.io
+Content-Transfer-Encoding: 7bit
+
+From: Jakub Ludera <jakub_ludera@tuta.io>
+
+When fan management is controlled by the GPU's VBIOS/PREOS PMU
+firmware, nvkm_pmu_fan_controlled() returns true and
+nvkm_therm_fan_mode() rejects software transitions to manual or
+automatic fan control with -EINVAL.
+
+Fall back to NVKM_THERM_CTRL_NONE (0) in nvkm_therm_oneinit() when
+NVKM_THERM_CTRL_AUTO fails so therm->mode does not remain at its
+uninitialized -1 value, and check nvkm_pmu_fan_controlled() in
+nouveau_pwm_is_visible() to hide pwm1_enable and expose pwm1 as
+read-only (0444) on PMU-controlled GPUs while preserving manual fan
+control on legacy GPUs without an internal thermal sensor.
+
+Signed-off-by: Jakub Ludera <jakub_ludera@tuta.io>
+---
+ drivers/gpu/drm/nouveau/nouveau_hwmon.c          | 7 ++++++-
+ drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c | 3 ++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nouveau_hwmon.c b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
+index 726397ab035d..549b3c3d80b0 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_hwmon.c
++++ b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
+@@ -33,6 +33,7 @@
+ #include "nouveau_hwmon.h"
+ 
+ #include <nvkm/subdev/iccsense.h>
++#include <nvkm/subdev/pmu.h>
+ #include <nvkm/subdev/volt.h>
+ 
+ #if defined(CONFIG_HWMON) || (defined(MODULE) && defined(CONFIG_HWMON_MODULE))
+@@ -297,15 +298,19 @@ nouveau_pwm_is_visible(const void *data, u32 attr, int channel)
+ {
+ 	struct nouveau_drm *drm = nouveau_drm((struct drm_device *)data);
+ 	struct nvkm_therm *therm = nvxx_therm(drm);
++	bool pmu_fan;
+ 
+ 	if (!therm || !therm->attr_get || !therm->fan_get ||
+ 	    therm->fan_get(therm) < 0)
+ 		return 0;
+ 
++	pmu_fan = nvkm_pmu_fan_controlled(therm->subdev.device);
++
+ 	switch (attr) {
+ 	case hwmon_pwm_enable:
++		return pmu_fan ? 0 : 0644;
+ 	case hwmon_pwm_input:
+-		return 0644;
++		return pmu_fan ? 0444 : 0644;
+ 	default:
+ 		return 0;
+ 	}
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c
+index 224222914f1c..6b3fd1644665 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c
+@@ -366,7 +366,8 @@ nvkm_therm_oneinit(struct nvkm_subdev *subdev)
+ 	nvkm_therm_sensor_ctor(therm);
+ 	nvkm_therm_ic_ctor(therm);
+ 	nvkm_therm_fan_ctor(therm);
+-	nvkm_therm_fan_mode(therm, NVKM_THERM_CTRL_AUTO);
++	if (nvkm_therm_fan_mode(therm, NVKM_THERM_CTRL_AUTO))
++		nvkm_therm_fan_mode(therm, NVKM_THERM_CTRL_NONE);
+ 	nvkm_therm_sensor_preinit(therm);
+ 	nvkm_therm_clkgate_oneinit(therm);
+ 	return 0;
+
+-- 
+2.56.1
 
 
-
-On 12/5/26 13:18, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 3 · Low: 3
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] Only the parent's optional pops->detach can undo an attach.
-> - [Medium] At this commit phy_mux_detach() takes no lock and asserts
->   none, yet it clears mux->pops, mux->parent_priv and mux->netdev and…
-> - [Medium] net: phy: phy_mux: phy_mux_attach() clobbers dev->sfp_bus
-> - [Low] The commit message and kernel-doc describe things this commit
->   does not contain.
-> - [Low] The patch deletes the still-accurate kernel-doc line "The mux
->   still has to be freed with phy_mux_free()" from phy_mux_unregister().
-> - [Low] fwnode_phy_mux_attach() holds the global phy_mux_mutex across
->   phy_attach_direct() for every muxed PHY, across device_link_add(), and…
-
-[...]
-
-> [Severity: Medium]
-> phy_attach_direct() does more than set dev->phydev. When the PHY has a
-> downstream SFP cage, it also does this:
-> 
-> drivers/net/phy/phy_device.c:phy_attach_direct() {
->     ...
-> 	if (dev) {
-> 		phydev->attached_dev = dev;
-> 		dev->phydev = phydev;
-> 
-> 		if (phydev->sfp_bus_attached)
-> 			dev->sfp_bus = phydev->sfp_bus;
->     ...
-> }
-> 
-> The sysfs link creation is skipped when phydev->mux_port is set, but
-> this assignment is not. phy_mux_attach() then resets dev->phydev to
-> NULL and leaves dev->sfp_bus as it is.
-> 
-> Suppose one of the muxed PHYs has its own SFP cage, through an sfp
-> property handled by phy_sfp_probe() as on 88E1510, 88X3310 or QCA807x.
-> Attaching the mux then overwrites whatever dev->sfp_bus already held.
-> That could be the mux SFP cage that phylink_register_mux_sfp() sets up
-> later in the series, or another muxed PHY's cage.
-
-So,
-          /--- SFP
-MAC --- MUX
-          \--- PHY --- SFP
-
-This is creative, we don't handle that no.
-
-> [ ... ]
-
-> [Severity: Medium]
-> phy_mux_detach() clears mux->pops, mux->parent_priv, mux->netdev and the
-> per-port attached state without taking or asserting any lock.
-> phy_mux_attach() writes these fields under phy_mux_mutex. The
-> check-then-call on them in phy_mux_unregister() below holds only rtnl.
-> 
-> Suppose a parent calls phy_mux_detach() without rtnl while the mux driver
-> is being unbound. Could that race with phy_mux_unregister() and cause a
-> NULL mux->pops dereference, or a double phy_detach()/put_device() on the
-> muxed PHYs?
-
-I can add an ASSERT_RTNL here ye
-
-
-
-> [Severity: Medium]
-> Is the optional pops->detach() the only thing that can undo an attach?
-> phy_mux_attach() treats the ops as optional:
-> 
->     if (pops && pops->attach)
->         pops->attach(mux, priv);
-> 
-> fwnode_phy_mux_attach() only returns an int. The parent can therefore
-> only get the mux pointer that phy_mux_detach() needs through
-> pops->attach.
-> 
-> If pops or pops->detach is NULL, or the detach callback does not call
-> phy_mux_detach(), nothing here detaches the PHYs. phy_mux_free() then
-> calls phy_mux_port_destroy() on every port. For ports that still have
-> port->attached set, that only unbinds the PHY and never calls
-> phy_detach():
-> 
-> drivers/net/phy/phy_mux.c:phy_mux_port_destroy() {
->     ...
-> 	case PHY_MUX_PORT_PHY:
-> 		phy_mux_port_unbind_phy(mux_port);
-> 		fwnode_handle_put(mux_port->fwnode);
-> 		break;
->     ...
-> }
-> 
-> Would this leak the references taken by phy_attach_direct(), the
-> link_topo entry and mux->devlink? It would also leave
-> phydev->attached_dev pointing at a netdev that may be freed later.
-> 
-> At the end of the series, the only in-tree parent is phylink. It always
-> passes phylink_mux_ops with all callbacks, and phylink_mux_detach()
-> calls phy_mux_detach(). Triggering this would take a caller that misuses
-> the API.
-> 
-> Could phy_mux_attach() reject NULL attach/detach ops with -EINVAL? As an
-> alternative, phy_mux_unregister() could call phy_mux_detach() itself when
-> mux->netdev is still set after the callback.
-> 
-
-This is defensive programming :(
-
-Maxime
