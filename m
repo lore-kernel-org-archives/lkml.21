@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796526516;
-	b=4Ac2UUGF40IwgiCJviMLWnAgtHGlNKUjs7tJn9bxHDN7ES5hsNugx6a3Yikab0PNYEix
-	 upbm6mZpM+TrNSvLL+nDOwWmjWC68M/j27/JOWBbbAY7GMF4uY8nYDSL3DvAv2TpsdpMB
-	 FV/9DptRlneJg3yX0/LuXF1qmPfvhAz6GyqZrDmqynK49SDuETlBTQEAkSSlJOhMx1pg1
-	 eBDwwNR5AAKEhse/8HYm+AASUzOSq+8XgRlOIwzNncRmppj4LrdoYshuqjQfrV5iK/HwC
-	 1s1ULu5yw48B4dWimhdi94mktevQrZLypob5jqo62OjDmos9kMyMJQ3vaYi6oYaDB4Q==
+	b=fFnJtrJu+GyYCpI2XhBD0Sv2WaUbBKFniP62KO55z38HrxN0fjO7hRLVNE5+pQ17fE+s
+	 qEZHizQhBJ77qUylr8C6J3+VXcD+yuUnLEloymDRAw5Sj9IDtpeIwLz595PXvGjCwjuky
+	 zQqa5+1t3vUyhdKn7vN6p53vpxuO68aWInjZHI1PG/xVvYaWnmGvQmQ9m9M3GvV7B7b7p
+	 OlpwgafjgkNX6wlFlxMN3R4jU+t+Nxd03F30L1yyzjidzB3hP6xiRGiATFXxgzsiLW5o/
+	 1Q5jRutv0gpTVz317AM4+ADG0p94iNsf01nSzGttijNpYTjSoez4mgPfE3HCbAb1h9g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796526516;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sTnZKsGQQolcFp+oF5Qgfkbbph+dBYKCl8M2Xwh3oRg=;
-	b=5QLw3bQpeFdEAw/zwrveaL+LgJ8ZDgHh7ddBR0uxT1RXsTCjQ7VAR5sl4APsaKotyRTQ
-	 vjnkFXm18otWmUpqSrhrHIOVq+kfqI8v8eJcFNUx4emU9D1XOzRzSOP3iOqISy6erHYUC
-	 DMpWByRgTTxgdvwEGlJV7xnXOSSfxGkuTVrWxzgjEDr3IRoHNv6E2MafWXOgTG8Krv266
-	 +UQ01ZI0L3EX4Dg2Rf/FwJXAXaaZ3qWjAWL8py83LCm5816kPEFgV5s1U0m/lA5GkxG80
-	 dpSjVbkL2jHfu5Jy4N2nYNI2kDed25Pho1pOTNGb2IC/NY3t5xzWTO3k0YMetLy2XXw==
+	bh=ALD2/CRNU1XBAoDxPkmGdebCEPp7H6ujvEcDEgHBV74=;
+	b=MPOnp5Bj0jJvS1/HSFLmob39W1yCXuEbTBWcIoypdNPoSIY3EE6v/tsJC6qVXuG+6NeM
+	 Vl+/mAgVyZZ8ZBgqfJQtKUnB0uUSrlgB/43iyPHgjoLbhJr5wm0TZJex89r7OfSkOoy9+
+	 HIp5BXbwB9AgHicY7TluCiqTh5qgT6IG4cyvMxqG1H67Qbj1GE7ownuz/RFLI+KbKqt6s
+	 suhLK17cTwQ7jbWFmvEStB53xa6S7x3fndQ1sfKq4nAytyu6psn2yeoitnIFMQvLU/5Lr
+	 YGpdMji/DVErdfrgbW8L9YpOM79zVo4sEg6lt7wUeesa3mSFtVIy2Waw5aXD63TJsgQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDWgiCol;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVf40pGI;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729DE606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE44B606A33D;
 	Sun,  6 Dec 2026 03:08:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDWgiCol
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVf40pGI
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796526516;
-	b=RlGJWGe1yXSMWVAQ7easVcpa8HcHOyGLSyMXv/0RbonWF9M5V+olNWSddshQuJ5nbX2p
-	 IGQqijn70ejQL2NY4ZxGfp72ev99RSVnV6lAMGJfMMPLCZr7KLwhrmAzAQIjP5If1lsTK
-	 GrU2RyNzvYWgy6vyvJomNcH567XvOks3j7n/oTupPRpRy7N7HnK83kuYO3jqRccuFjR4S
-	 1sE+8wPO92VkV+ak8cH2RnG+IHFOuK2y+BpCx5+0lvsPaGNkkxn56rTn2XGO25oB+U0pj
-	 tHagUBLvzX65r2lbpKCpKSseQGvcQuNdSeT0LzgZ7/voAIzCJveeRp1z+KUw6a+jLiA==
+	b=onG1nxUpmqBZ7MjUCVq6N+zlfeBYz/x3RDbJr3/OZFNYivWZ77GDKjYT9N+Yb85M0xM2
+	 sa0q6e+MXZ0k8aS6D0/wQJH3EQ7IOOAlzVgIVpr4Usaqo/ejO81nFaFY99TWZ0wsAlGjP
+	 5qVD3Vmmo+SE5hHlLVmKrFqeWXaMjMpsA4ScdEBGX8xZVkbyD7iSjfe/0mib/LBAq6OLA
+	 A71IHjWAlAsejNjFhmrODLRdsIDCM3vyWAkvQ40IXdynYpYBddzzznGufbJS5tRiF/rrM
+	 g8u+r6f+qi6GEWze6Pc2hl6uEdSORT/i/1nKEyddgVHmHaIOloQwFECtROAKmbUTpGw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796526516;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sTnZKsGQQolcFp+oF5Qgfkbbph+dBYKCl8M2Xwh3oRg=;
-	b=NVZkxdZv+guTrbjeR1Qq8UAmWrnnZDya0Bd8JjoEOV0vrqOr29/8xPag4s3452XwGZKa
-	 Hv1er0MjAxJV/rHqzzBt3eVtwhncjOlhqGu7suOWvtVYb6s1HUnRxisvRie1lU6buMl4Y
-	 T+sKpRaRbi6O2bsYFHrOub9RYZn2ZlildbU/mq9noXR861IiHK4gzR5CfFnZXtEbplE9u
-	 QvaUig/JGKg6CoJVE21FPfkOCyQL+buOmZW51FmX+VHJjZo05FxN3vr5EA8GOsmOA1HmL
-	 sU8y/HRIn+IRbvQ1V5jiEDT2AXq+eod3bAWlFzZx/kIKT7umqCI2Hg+3Uqcrl6MTM0Q==
+	bh=ALD2/CRNU1XBAoDxPkmGdebCEPp7H6ujvEcDEgHBV74=;
+	b=jys4Bm2sbXDuVypFwFVJAxw81d0f1K92V8xfDimTjtHDzTkdQ02929gsiDagtetH6exp
+	 mcSAbJqJIBGRLdlSo/leW4b5rW44hMek3lCBDVXxNXmsCUTzYTqB0c/dxcCHr/qrv2J6u
+	 U45mdnkHBa2ELk1T39T7zSlYotTgXvTKxr3fqCyewBvpUwtbkwd7N66dgMblj+PgGc/Yo
+	 SENg6o7pPQMxI37ZiR3vWGlKNld7VxQqiGN12MgS5J+dKqAqh6t4J1EtghKz63J367Gxr
+	 bC9KyMuXt7zJYjGlcLw8m48aFVvXLQeRbI9QeUho3iZhKPuQw/isNszuZ9tpWylD8TQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B691D1F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id DEF431F00A12;
 	Sun,  6 Dec 2026 03:08:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796526516;
-	bh=sTnZKsGQQolcFp+oF5Qgfkbbph+dBYKCl8M2Xwh3oRg=;
+	bh=ALD2/CRNU1XBAoDxPkmGdebCEPp7H6ujvEcDEgHBV74=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SDWgiColg95TSDdJPLJeJUeQpHNINeu4q7JwhZQq8+6ajcK1aSnc7vgVIZx7f3cki
-	 vZnU+Bqc4ixxp+9Ao7yfHDXSudyVjTbU3h5nISDofReYVel3zJv5wfUIhAr0oLCF4F
-	 zawdEGafX0VVHgahuhcFq9kVsDdGLzMI4l4K2sxB/zCFPQtt9f2/70DPvpgMzKhLBd
-	 cWt/MFgzG/43gg370VcrBi7MS0tT2jiUS7TIc/QzoZ8lF38hW21IPEeFgCgQMFHY+U
-	 VSGC5rM3X0AeAyfrw2uJe5Gm5xDbqLjSL5nZtAG1dNsHU0A4LiTIDDHT7f9OBvOvMx
-	 nVR9vA3vDuIFw==
+	b=mVf40pGIciMniJBFnN1aSm7BSfpXdfH1UkBU5Di12TsH6mrbA1CCojFHodcYGm8o/
+	 yhwEKEl+l99cDkR/EdyUTSbYDQ31qOtuc8mk+k6OzncGm52WnkhPS4mK8l8D0nsQnY
+	 479XbEpILmlLFiV+cRjrEeivzVlZQddrJrc2/Qk9o0r82v/FL+T9X/dRVBJRyFqE/H
+	 uTF/+YtqaXlLREsT7r6KCM1/d7PX0zAVC6xMgoj5JnK7fDbtFikjcFZflolP+3q9rN
+	 W86ZDCX19Sk/9lqDWpJCb8iByPrXbPt4IbRllMr2G2rn2gxUWCXoXUAMDKLR6F7QMT
+	 iP46rfnFIg0rQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 42B9150588;
+	by lkml.kernel.org (Postfix) with ESMTP id 6A0D95058C;
 	Sun,  6 Dec 2026 03:08:35 +0000 (UTC)
 From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+matemolnar88.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 04:08:33 +0100
-Subject: [PATCH 2/5] dt-bindings: display: rockchip,lvds: Add RK3128 LVDS
+Date: Sun, 06 Dec 2026 04:08:34 +0100
+Subject: [PATCH 3/5] drm/rockchip: vop: Use the RK3126 LVDS output bits for
+ LVDS
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-rk3128-lvds-v1-2-09543f8e1e9f@gmail.com>
+Message-Id: <20261206-rk3128-lvds-v1-3-09543f8e1e9f@gmail.com>
 References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
 In-Reply-To: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -101,11 +102,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
  Neil Armstrong <neil.armstrong@linaro.org>, linux-kernel@vger.kernel.org, 
  =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526513; l=1183;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526513; l=2915;
  i=matemolnar88@gmail.com; s=20261206; h=from:subject:message-id;
- bh=q+jsdtQAJtiN7twADWxyjbS+vKUNTe7+uVFK2KJeCZM=;
- b=+DelCPyvdgisHHkjvYkoopNigcBxWqBHO3CUNkiv9w1I0JJvvkO/f6nz8veLLF80G1TxCD4sm
- RCWyy7G0ioOBrkkjHCzjAe2lWfb3YnD2ZS1x+YtTb0WkCh/KJcC3sz3
+ bh=nbgt69RcRS4WwzX+EgQc4aVAK57Ns4vpBHcL6equiYY=;
+ b=gUjXQ6qQVq8QBlOuok7VpyVsuxp1lU8HFdmGvz6a+ZCCDlf1cubA5S7bmTH6bYYcl02UVkPs9
+ WjQSyIKOSWnDuBpvxXRjFI/GYk8FdSme6cbWwNXaisd/5ZzOvo0CHhv
 X-Developer-Key: i=matemolnar88@gmail.com; a=ed25519;
  pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
 X-Endpoint-Received: by B4 Relay for matemolnar88@gmail.com/20261206 with
@@ -116,38 +117,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Molnár Máté <matemolnar88@gmail.com>
 
-The RK3126/RK3128 LVDS transmitter is the shared MIPI/LVDS Inno D-PHY,
-configured through the GRF, the same as on PX30. It has no register
-block, clock or supplies of its own, so describe it like PX30.
+On RK3126/RK3128 the VOP has a separate output enable and dclk polarity
+bit for LVDS in AXI_BUS_CTRL (bits 26 and 27), next to the RGB ones
+(bits 24 and 25). The driver currently drives an LVDS connector through
+the RGB bits, so the LVDS dclk is never inverted.
+
+The panel then latches data on the wrong clock edge. On a Denver
+TAQ-10162 tablet this shows up as stray dark pixels wherever a channel
+crosses 0x7f/0x80, which looks like banding or a 16-bit picture. Setting
+the LVDS bits, as the vendor U-Boot does (AXI_BUS_CTRL = 0x0c000000),
+gives a clean image.
+
+Describe the two bits for RK3126 and use them for LVDS outputs when the
+VOP has them. Other VOPs keep using the RGB bits.
 
 Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
 ---
- .../devicetree/bindings/display/rockchip/rockchip,lvds.yaml          | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/rockchip/rockchip_drm_vop.c | 6 ++++++
+ drivers/gpu/drm/rockchip/rockchip_drm_vop.h | 2 ++
+ drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 2 ++
+ 3 files changed, 10 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip,lvds.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip,lvds.yaml
-index 03b002a05..249a7402f 100644
---- a/Documentation/devicetree/bindings/display/rockchip/rockchip,lvds.yaml
-+++ b/Documentation/devicetree/bindings/display/rockchip/rockchip,lvds.yaml
-@@ -14,6 +14,7 @@ properties:
-   compatible:
-     enum:
-       - rockchip,px30-lvds
-+      - rockchip,rk3128-lvds
-       - rockchip,rk3288-lvds
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+index 69e72727d..95dd7eb13 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+@@ -1407,6 +1407,12 @@ static void vop_crtc_atomic_enable(struct drm_crtc *crtc,
  
-   reg:
-@@ -87,7 +88,9 @@ allOf:
-       properties:
-         compatible:
-           contains:
--            const: rockchip,px30-lvds
-+            enum:
-+              - rockchip,px30-lvds
-+              - rockchip,rk3128-lvds
+ 	switch (s->output_type) {
+ 	case DRM_MODE_CONNECTOR_LVDS:
++		/* RK3126/RK3128 have separate LVDS output enable and dclk polarity bits */
++		if (VOP_HAS_REG(vop, output, lvds_en)) {
++			VOP_REG_SET(vop, output, lvds_dclk_pol, 1);
++			VOP_REG_SET(vop, output, lvds_en, 1);
++			break;
++		}
+ 		VOP_REG_SET(vop, output, rgb_dclk_pol, 1);
+ 		VOP_REG_SET(vop, output, rgb_pin_pol, pin_pol);
+ 		VOP_REG_SET(vop, output, rgb_en, 1);
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+index f04c9731a..4c9172e73 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+@@ -106,6 +106,8 @@ struct vop_output {
+ 	struct vop_reg mipi_en;
+ 	struct vop_reg mipi_dual_channel_en;
+ 	struct vop_reg rgb_en;
++	struct vop_reg lvds_en;
++	struct vop_reg lvds_dclk_pol;
+ };
  
-     then:
-       properties:
+ struct vop_common {
+diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
+index 72301e0a3..07f46ecec 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
++++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
+@@ -233,6 +233,8 @@ static const struct vop_output rk3126_output = {
+ 	.hdmi_dclk_pol = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 23),
+ 	.rgb_en = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 24),
+ 	.rgb_dclk_pol = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 25),
++	.lvds_en = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 26),
++	.lvds_dclk_pol = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 27),
+ 	.mipi_en = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 28),
+ 	.mipi_dclk_pol = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 29),
+ };
 
 -- 
 2.43.0
