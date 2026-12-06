@@ -1,72 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583096;
-	b=gLyHfwWyTh4SASZYqvV3wmtVoLL3ewCj6G2aqwPOvvKSkNliXHrOzW0N6wa0BIfcLxyL
-	 g7/Sath4fFkIGTNe0utyvTNId9HHkZgtXdXhQ38aXCVbe4rVOoLtcuLu0063shUWqvnmT
-	 gctI4HoahnIWFV93hZZjmpf8+v7bgBEoH9M04x2xLKIPrDllnuLT54d9nhSD3KpMBZuMw
-	 GvVTBGNb8F4UmHM0PJeOSIZ2Ibt1yBCtfPJYrlB4oHwBeOrguBpSiRY9+wEQiB7yDxZZT
-	 5wFwLEQWEuWpROtFkmb1BP4/s+a4THQdGfkDPAzzOFt237ElBA2ndDk+eg8dL2yX2BA==
+	t=1796583098;
+	b=MIgr327hNIBrPs8ez0QXCYmUDd5OXPvhghRhE4qu5cKOcVLohf1hBpisGisFOr/jc8Ss
+	 5kABkCTBBVVBZsckGyI3DiXHkfoQEPe1bkMLGWqI207cYNKzfc9fm/Ha3DtWid6TQo2kw
+	 IyZE04uf9ZEcn1iYcfbW87RYWlN8NCr5G9/KJSe3fI7Uh/WbDhIjbYFuH/L4q6w6Gixwu
+	 K6/q+zGzqVLDGU/9luoxGK+XJpMGNwdYe6WZXJPGO/TgiWZCeYsHBlimyAznwS4IDKclD
+	 0GP24n9DBotbKZPkH3kGOy/ZLdYswA/oudCfnqJrQLsRspNx5avijSBRVqFFLoT67+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583098;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=HQuU66OK0qE4OItMM4jBEmMDV6+CiFbK/Gt/U4ZeTsg=;
-	b=S8AKcyo058gKMwIH/LbC7CqvoBh4N1yPVeYuyzquMIPNB9H98IN3/ONX7dnSCUuoTWyC
-	 KQzS9lLAKyBOawizDmdEsT2azemCrsaVuJ2td5vH0tpLckKkwMDBKtyGnuQVG1L+kQoFY
-	 WnqsdrOG3vW7Z+oJRbIO0odtcDT0kyW5ue3XA7oapG8Fq94GDPbwfqIoOcuPNF/p89Aok
-	 AIRt/fWkWk/xil8essVCEI9zZhK9jPZTFc5HtiK5KP0pOOILYpzPUo4nOpE/whq8CS4T8
-	 +ob2BqSNPIp6UoSFDdsMPUr+Yt2/X7og0KEX7teiY1/wgfwViRcC825VaBLiHpbHvXw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=pXwDy5dQQjYRXqqrnOeysLZ9KFH/kdG1XADzA2O4Fuw=;
+	b=O9l/gFM4kHqt80w2qYYy1Orx+Jxu0bjUzQWtk1NvAUgrxrOOjpznv0/rKIMrDEFxIy6O
+	 vDMjXU+qxiSxABivis1J2EXKtl8JzwqW1Rz7HDT47xTX1bXM92ggHhMqaZ+5Is0B/oUP4
+	 TX114YhxiCNeGeG+vscby/7VQW1ohYQtcgcbPhFk6IAWIf7EkV1oOlQkL94MY3mDJNbfc
+	 Y0eE3uAHMxxEQ+5UjnDgbCwYARaHQTFupzpqIX369hLNgDTi9qNtTXOrkMqDMTeNm0YAC
+	 WkB8mpMHp7tLkh3VcAgma91rilY47e51v6pEFxtrSPFFg9pwhFUurvIibUCR2kqX+lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CmGfTOqv;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cLoweouv;
 	arc=none smtp.remote-ip=74.125.82.69
 Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47D7606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 18:51:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C47D7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 169C4606A326
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 18:51:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 169C4606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CmGfTOqv
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5fa8e99so8367831c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 10:51:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cLoweouv
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b587df8d13so1255643c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 10:51:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796583095; x=1797187895; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HQuU66OK0qE4OItMM4jBEmMDV6+CiFbK/Gt/U4ZeTsg=;
-        b=CmGfTOqvIeMBAI5m/6gJaHEmvRcFzGPnniYVJg352z4Fdd4nlpCFEWFwNQ3/3yw34U
-         7X6OlGjK8otzDVOvQgPqi9TfKZ6WIdKYZc5eNPPKiHSfbl4eCX1XG0p9I9uLmpMWQJEL
-         m8MhfsE+FXiIp9oBP8SrDAUP3VBGff1iNNXhGjer7/R3O6oW6QkrS0jn5M1pj4+T0mM5
-         wICV54WdFDFHN86xv/80WlqTmLxgHTk6RVdXcD9Df3ejmkuRh8i4ZTOuaFH+OVnhTs/q
-         iVDfBVVUsZFuPqjJJtC905bA1/SvqeiyKf8BcaDGCiObSOOJxODhOtJMuZ/RmHkyhte1
-         tVoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796583095; x=1797187895;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796583097; x=1797187897; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HQuU66OK0qE4OItMM4jBEmMDV6+CiFbK/Gt/U4ZeTsg=;
-        b=yZSS/B80hjzIG+MZNC5nG5qAu8AYlXzCUbgM966yKSy7OmVI0b9dKeSskF/S86ZVAD
-         tRdtp2OraJ2gSgfk1nzdtrk1xcPurTXs+Q/cRW+JYi/C0afgYCGs7Z9qxj4uzMghhDq7
-         WkZtZgTi6tG47beuKZPg3mc66+LZL/klBGyjm9guPImjV2DnNmEW8jr12N51goitUff3
-         1K+p/0vQePa1bqwFRwoOHIKlUEXcDAed0BuHmZtm7FRv+KmqarpfmIWilUV8NvYRfvS2
-         AjEreNlvl4W1keRfYRXqWm3rcxyxoF+NlpY+FbZKVweOidnLbjDewrJUCK49bIDvWncN
-         oCew==
-X-Forwarded-Encrypted: i=1; AL+hErGUjOfqy6Df7tbm8rAb3a4Jl8MFgsv40zwbcYBhIU/r5JDZL3A4QZZ1YVltVbzct38N2QcIx7XKoxg5f04=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBib6By9J+ETXbpma4I68lOyJ4uzQSSteoMLrSfBU5DtqhUsMl
-	J1zHQLVHuCojpaDZI8CFbneNXa5zj+h2uRGLz59jmjpg7k3gILHDuq90XF2ST47A38UAeSLwHN+
-	Ca10PtCN8Hg==
-X-Received: from dyvs10.prod.google.com ([2002:a05:693c:42ca:b0:386:c377:5335])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:65ca:b0:36c:b138:651e
- with SMTP id 5a478bee46e88-3875212d2a9mr8185083eec.22.1796583094570; Sun, 06
- Dec 2026 10:51:34 -0800 (PST)
-Date: Sun,  6 Dec 2026 10:51:14 -0800
+        bh=pXwDy5dQQjYRXqqrnOeysLZ9KFH/kdG1XADzA2O4Fuw=;
+        b=cLoweouvRUxMsgUha494iNMc2GviY8Mapxc4F9GozSAGJgzMDwRD/UIuLAoJSkyyKr
+         EolAL4BiDs63Blcc81ZGb900KdnS8NtCsJOmVZwOntkA8iL43OLi0+ROVfui8qFOD9si
+         top5ZUSGA/IdYcI0ZDJOWVWBmIhcsbrOgjpmlpi2EtKrC/hq/hSIsNR0AN+kPbMAuZKg
+         i9N3MilZobmv+wsq1jVym8iITz7DiGaY4L9eJSuI5++RlnqOrymzbClPbilEc8OMYYWv
+         QllLnKgkE3NuFQHKMIfBWHSUNj6FLogGa4I7s37lQsTDKCn0jmdUJ5jApnBT/KMldakf
+         V1SQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796583097; x=1797187897;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pXwDy5dQQjYRXqqrnOeysLZ9KFH/kdG1XADzA2O4Fuw=;
+        b=CI+XeMtZRiE6OCGdETJBKrdoOU6qt0K6CmGQx0EmA+x+MpeNmnKM5oETjgJGI1Kfwe
+         OHfS6WK9srQ6Xz0ETRzirYlXp5tbZK8BSlFmFa3OJgvUAMgIWgBT62Zy5oen+Q4BvYs9
+         R20PacbshzIXOYSdD0Qfn7iP18nlGAZuspJVE4U4fNeE6+o6a68SVRtNCPrBUIKApKjM
+         eQO2+gD1KUnkPwBAQB6kiLz0bA/QKa8tORPuaTrF7demCqXfnxBo8tXONEBP1YN31F++
+         d4n3qeioy8OcZs9Hc3FQ4ZlCc1aCZgtpVhN/PlrEWdrq8d4XyUiJh3xHXVV8cjCRuZd8
+         5gMA==
+X-Forwarded-Encrypted: i=1; AL+hErHpglf0Gs63IxQS0+L5ps1GxGGDkmMyQMs3pHwlP0wngY2DhQAbQZGVLfmS6LJ+x1WejMgwXoYdjS6ZDto=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wbZuiug7F4+NYDutwdopKuka+hMnuR8OKWkVyS2UjafRRtk8f
+	MrCweRL0+ihLLu4juvUR6SzEDfhSnJchlLm9JXe8JaVBZ/faCzGXGwfpsgtg/df364hCrqo67Pb
+	AG2OqnaMLpg==
+X-Received: from dlfd1-n1.prod.google.com ([2002:a05:701a:c9c1:10b0:1b5:22d1:1ece])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:110:b0:1a9:4d51:8c33
+ with SMTP id a92af1059eb24-1b5d710c25cmr11489920c88.18.1796583096782; Sun, 06
+ Dec 2026 10:51:36 -0800 (PST)
+Date: Sun,  6 Dec 2026 10:51:15 -0800
+In-Reply-To: <20261206185123.4143797-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261206185123.4143797-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206185123.4143797-1-irogers@google.com>
-Subject: [PATCH v2 0/9] perf build: Avoid pmu-events copies and improve build parallelism
+Message-ID: <20261206185123.4143797-2-irogers@google.com>
+Subject: [PATCH v2 1/9] perf build: Track dlfilter compiler and linker flags
+ instead of FORCE
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -87,205 +92,74 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-This series fixes unconditional dlfilter rebuilds on incremental
-builds, removes the copy of ~1,013 checked-in pmu-events JSON/CSV files
-into $(OUTPUT) during out-of-tree builds, hardens pmu-events file
-discovery against stray and backup files, and removes several
-serialization bottlenecks in the perf build and build-test:
+Commit 380b5bd2947a ("perf scripts: Add a coverage harness for perf")
+added FORCE to both the $(OUTPUT)dlfilters/%.o and
+$(OUTPUT)dlfilters/%.so rules in tools/perf/Makefile.perf so changing
+compiler or coverage flags in an existing build directory would rebuild
+the dlfilters. Because FORCE makes Make unconditionally run both rules,
+all three dlfilter objects and shared libraries are recompiled and
+relinked on every incremental no-op build.
 
-- Patch 1 (Fixes: avoid unconditional dlfilter rebuilds):
-  * Replace FORCE on the dlfilters/%.o and dlfilters/%.so rules in
-    Makefile.perf with write-if-changed command files
-    (.dlfilters-cc.cmd and .dlfilters-ld.cmd) so unchanged incremental
-    builds do not recompile and relink all 3 dlfilter shared libraries
-    every time, while CC/EXTRA_CFLAGS/LDFLAGS changes still trigger
-    rebuilds.
+Replace FORCE with write-if-changed command tracking files
+($(OUTPUT)dlfilters/.dlfilters-cc.cmd and
+$(OUTPUT)dlfilters/.dlfilters-ld.cmd), updated atomically only when
+CC, EXTRA_CFLAGS, or LDFLAGS change (and already covered by '.*' in
+.gitignore and '-name \.*.cmd -delete' in clean). This skips dlfilter
+rebuilds on unchanged incremental builds while still recompiling when
+CC/EXTRA_CFLAGS change and relinking when LDFLAGS change.
 
-- Patches 2-4 (Fixes & no-copy pmu-events overlay & hardening):
-  * Ignore hidden, backup, non-list, and generated JSON files in
-    metric.py and jevents.py via shared helpers (Patch 2 carries Fixes
-    tags and sits right after Patch 1 for easy cherry-picking).
-  * Refactor jevents.py directory scanning and add --gen-dir,
-    --gen-manifest, and --gen-file overlay options so generated JSONs
-    live in $(OUTPUT)pmu-events/gen/ for both in-tree and out-of-tree
-    builds without copying checked-in sources or polluting the source
-    tree.
-  * Track input file lists with write-if-changed manifests via GNU
-    Make's $(file ...) built-in, derive model lists from mapfile.csv,
-    and drop the 1,013 per-file COPY rules and orphan-pruning logic.
-  * Preserves byte-for-byte identical pmu-events.c and
-    pmu-events-string.c outputs (and Python-free NO_JEVENTS=1 builds).
+Fixes: 380b5bd2947a ("perf scripts: Add a coverage harness for perf")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ tools/perf/Makefile.perf | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-- Patches 5-7 (pmu-events generation & test parallelism):
-  * Scope LoadAllModelEvents() via mapfile.csv so AMD models do not
-    parse Intel event JSONs and vice versa (and ARM stays scoped to its
-    vendor), add --output-dir batch mode to amd_metrics.py,
-    arm64_metrics.py, and intel_metrics.py, and add unit tests in
-    metric_test.py.
-  * Replace 136 per-model/per-file metric generation rules in
-    pmu-events/Build with 3 parallel stamp-gated batch invocations
-    (~0.5 s wall time for all 136 JSONs: 87 ms AMD, 121 ms ARM64,
-    503 ms Intel).
-  * Move EMPTY_PMU_EVENTS_TEST_LOG and METRIC_TEST_LOG off pmu-events.c
-    onto pmu-events-in.o so tests run in parallel with jevents.py and C
-    compilation.
-
-- Patch 8 (header-only prepare dependencies):
-  * Split phony lib{api,bpf,perf,subcmd,symbol}-headers targets running
-    only install_headers out of the full archive rules in Makefile.perf
-    (updating bpf_skel.mak to depend on bpf_helper_defs.h instead of
-    libbpf.a).
-  * Use those header targets in prepare and libperf-headers in
-    LIBPMU_EVENTS_IN so library archive builds run in parallel with perf
-    object compilation and pmu-events.
-
-- Patch 9 (build-test linter deduplication):
-  * Pass NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1 to all targets in
-    tools/perf/tests/make except make_pure and make_pure_O so static
-    checks run once per suite instead of repeating ~291 linter
-    invocations on every build configuration, and chain '&&' in
-    $(run)/$(run_O) so linter failures fail the test cleanly.
-
-Changes in v2
--------------
-Address all Sashiko review findings from v1 and add Patch 1:
-https://lore.kernel.org/linux-perf-users/20261206021147.3036701-1-irogers@google.com/
-
-- Patch 1 (new): Replace FORCE on dlfilter rules with write-if-changed
-  .dlfilters-cc.cmd / .dlfilters-ld.cmd flag tracking (placed first
-  alongside Patch 2 so Fixes commits can be cherry-picked cleanly).
-- Patch 2 (was 1): Add Fixes tags (6bd6c5ef6c7a, e205952db771), extract
-  shared IsValidDirName(), IsValidJsonFilename(), and
-  _iter_event_dicts() helpers in metric.py, and drop redundant
-  dot/filename checks.
-- Patch 3 (was 2): Reuse metric.IsValidDirName() and
-  metric.IsValidJsonFilename() in jevents.py instead of duplicating the
-  filter logic.
-- Patch 4 (was 3): Escape '#' via $(pound) inside $(shell ...) in
-  pmu-events/Build for GNU Make 4.0-4.2 compatibility; guard manifest
-  $(file ...) writes against make -q and -t in addition to -n; clean
-  jevents-*-files.tmp in pmu-events-clean and .gitignore.
-- Patch 5 (was 4): Add "assert _args is not None" in generate_model()
-  in amd_metrics.py, arm64_metrics.py, and intel_metrics.py for
-  stricter mypy versions; use atomic write (sibling temp file +
-  os.replace()) in WriteMetricsOutput().
-- Patch 6 (was 5): Remove any pre-existing stamp and touch $@.tmp
-  before running $(PYTHON), then mv $@.tmp $@ on success (removing
-  $@.tmp on failure) so the stamp mtime is never newer than the
-  generated JSONs (0 no-op remakes instead of 136) and interrupted runs
-  never leave a stale stamp; force stamp regeneration via
-  $(wildcard)/$(filter-out) if any individual generated JSON is
-  missing.
-- Patch 9 (was 8): Chain '&&' from ( eval $$cmd ) through echo into
-  $(call test,$@) / $(call test_O,$@) in $(run), make_with_gtk4,
-  make_static, and $(run_O) so linter failures after perf links fail
-  make_pure / make_pure_O; also pass NO_LINT_OPT to python_perf_target,
-  clean, and feature-dump.
-
-Build performance impact
-------------------------
-Measured on a 28-thread x86_64 host (clean out-of-tree builds from
-identical worktrees, default JEVENTS_ARCH=all):
-- Full default build (including shellcheck, mypy, pylint):
-  * Wall time: 75.98 s -> 65.94 s (-13.2%, -10.04 s)
-  * CPU time:  472.3 s -> 396.6 s (-16.0%, -75.8 CPU-s)
-  * Log lines: 2,423 -> 1,165 (-51.9%)
-- Full build without linters (NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1):
-  * Wall time: 57.83 s -> 44.70 s (-22.7%, -13.13 s)
-  * CPU time:  222.5 s -> 142.0 s (-36.2%, -80.5 CPU-s)
-  * Log lines: 2,125 -> 870 (-59.1%)
-- Cold libpmu-events.a build: net wall time (excluding feature
-  detection) drops from 9.22 s to 4.96 s (-46.2%; gross 13.95 s to
-  8.80 s), COPY rules drop from 1,013 to 0, and build log lines drop
-  from 1,330 to 60 (-95.5%).
-- Metric JSON generation: 136 separate Python processes drop to 3
-  parallel vendor-scoped invocations (~0.5 s wall time total: 87 ms
-  AMD, 121 ms ARM64, 503 ms Intel).
-- prepare / single-object builds: lib{api,bpf,perf,subcmd,symbol}.a
-  no longer serialize perf object compilation or pmu-events (saving
-  ~1 s of libperf.a compile latency before pmu-events starts, and
-  eliminating all 5 archive builds for single-object targets like
-  perf.o or util/symbol.o).
-- build-test (tests/make): a single shellcheck + mypy + pylint pass
-  (187 shell scripts and 52 Python files, 291 invocations) consumes
-  ~272 CPU-seconds (241 s user + 32 s sys); running it once on
-  make_pure_O instead of ~42 times across make build-test eliminates
-  >11,000 CPU-seconds of redundant static analysis.
-
-Tool-generated content disclosure
----------------------------------
-Per Documentation/process/coding-assistants.rst and
-Documentation/process/generated-content.rst, this series was developed
-with AI assistance from Jetski. Across interactive sessions guided by
-the author, Jetski analyzed the pmu-events, prepare, and dlfilter build
-dependencies, drafted the Python, Makefile/Build, unit test, commit
-message, and cover letter changes (including the v2 fixes addressing
-Sashiko review feedback), and ran the verification checks listed below.
-
-Testing
--------
-Tested on x86_64 Linux (GCC, Clang 21.1.8, bpf-gcc 16.1.0, 28 cores):
-- Byte-for-byte comparison of all 137 generated JSONs, pmu-events.c,
-  pmu-events-string.c, and standalone single-model CLI invocations of
-  amd_metrics.py, arm64_metrics.py, and intel_metrics.py against
-  pre-series baselines.
-- Incremental no-op rebuild verified via "make -d" (0 extra-metric
-  targets remade), missing single-JSON recovery (deleting
-  skylake/extra-metrics.json triggers only intel-metrics.stamp and
-  restores byte-identical output), make -n/-q/-t dry-runs (0 .tmp
-  files created), and pmu-events-clean (.tmp manifest removal).
-- dlfilters: verified 0 CC/LINK on unchanged incremental rebuilds, full
-  recompile+relink on EXTRA_CFLAGS and CC=clang coverage flag changes,
-  relink-only (0 CC) on LDFLAGS-only changes, and clean removal of
-  .dlfilters-*.cmd, *.o, and *.so.
-- metric_test.py (8/8 tests including test_MapfileVendorScoping),
-  mypy-pmu-events, pylint-pmu-events, and
-  tools/perf/tests/shell/jevents_bad_key.sh.
-- Out-of-tree and in-tree builds, JEVENTS_ARCH={all,x86,arm64,nds32},
-  NO_JEVENTS=1 (including without python3 on PATH under NO_JEVENTS=1
-  NO_LIBBPF=1), NO_LIBBPF=1, LIBBPF_DYNAMIC=1 (with BPF skeletons),
-  single-object builds (perf.o and util/symbol.o confirming no .a
-  archives compile during prepare), clean, and tests/make
-  (make_minimal_O passing, and MYPY=false make_pure_O confirmed to fail
-  even after perf links).
-- scripts/checkpatch.pl across all 9 patches (0 errors; only the
-  expected "none none" positional args warning in pmu-events/Build).
-
-Not tested:
-- Native builds on non-x86 hosts (arm64, riscv, powerpc, s390),
-  cross-compilation builds, and GNU Make 4.0-4.2 binaries directly.
-- Full end-to-end "make build-test" on this branch (make_gen_vmlinux_h_O
-  hit an unrelated bpf-gcc 16 C23 error on BTF-generated vmlinux.h,
-  which is being fixed separately).
-- Runtime execution of make_kernelsrc and make_kernelsrc_tools
-  (verified by expanded command inspection only).
-
-Ian Rogers (9):
-  perf build: Track dlfilter compiler and linker flags instead of FORCE
-  perf pmu-events: Ignore backup and non-event JSON files in metric.py
-  perf jevents: Support --gen-dir/--gen-manifest overlay and ignore
-    backups
-  perf build: Avoid copying pmu-events JSON files into OUTPUT
-  perf pmu-events: Batch metric generation and scope via mapfile.csv
-  perf build: Batch metric JSON generation in pmu-events/Build
-  perf build: Run pmu-events tests in parallel with jevents.py
-  perf build: Depend on lib*-headers instead of archives in prepare
-  perf tests make: Only run shellcheck, mypy and pylint in pure builds
-
- tools/perf/.gitignore                  |   6 +-
- tools/perf/Makefile.perf               | 109 +++++++----
- tools/perf/bpf_skel.mak                |   2 +-
- tools/perf/pmu-events/Build            | 221 +++++++++++----------
- tools/perf/pmu-events/amd_metrics.py   |  71 ++++---
- tools/perf/pmu-events/arm64_metrics.py |  46 +++--
- tools/perf/pmu-events/intel_metrics.py |  88 +++++----
- tools/perf/pmu-events/jevents.py       | 253 +++++++++++++++----------
- tools/perf/pmu-events/metric.py        | 217 +++++++++++++++++----
- tools/perf/pmu-events/metric_test.py   |  65 +++++++
- tools/perf/tests/make                  |  43 +++--
- 11 files changed, 759 insertions(+), 362 deletions(-)
-
+diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+index 4fc1932b5eeb..a794fe410954 100644
+--- a/tools/perf/Makefile.perf
++++ b/tools/perf/Makefile.perf
+@@ -788,14 +788,35 @@ $(OUTPUT)perf-read-vdsox32: perf-read-vdso.c util/find-map.c
+ 	$(QUIET_CC)$(CC) -mx32 $(filter -static,$(LDFLAGS)) -Wall -Werror -o $@ perf-read-vdso.c
+ endif
+ 
+-$(OUTPUT)dlfilters/%.o: dlfilters/%.c include/perf/perf_dlfilter.h FORCE
++DLFILTER_CC_CMD = $(CC) -c -Iinclude $(EXTRA_CFLAGS) -fpic
++DLFILTER_LD_CMD = $(CC) $(filter-out -static,$(LDFLAGS)) $(EXTRA_CFLAGS) -shared
++DLFILTER_CC_CMD_SQ = $(subst ','\'',$(DLFILTER_CC_CMD))
++DLFILTER_LD_CMD_SQ = $(subst ','\'',$(DLFILTER_LD_CMD))
++DLFILTER_CC_FLAGS_FILE := $(OUTPUT)dlfilters/.dlfilters-cc.cmd
++DLFILTER_LD_FLAGS_FILE := $(OUTPUT)dlfilters/.dlfilters-ld.cmd
++
++$(DLFILTER_CC_FLAGS_FILE): FORCE
+ 	$(Q)$(MKDIR) -p $(OUTPUT)dlfilters
+-	$(QUIET_CC)$(CC) -c -Iinclude $(EXTRA_CFLAGS) -o $@ -fpic $<
++	$(Q)if [ "$$(cat $@ 2>/dev/null)" != '$(DLFILTER_CC_CMD_SQ)' ]; then \
++		printf '%s' '$(DLFILTER_CC_CMD_SQ)' > $(OUTPUT)dlfilters/.dlfilters-cc.tmp.cmd && \
++		mv -f $(OUTPUT)dlfilters/.dlfilters-cc.tmp.cmd $@; \
++	fi
++
++$(DLFILTER_LD_FLAGS_FILE): FORCE
++	$(Q)$(MKDIR) -p $(OUTPUT)dlfilters
++	$(Q)if [ "$$(cat $@ 2>/dev/null)" != '$(DLFILTER_LD_CMD_SQ)' ]; then \
++		printf '%s' '$(DLFILTER_LD_CMD_SQ)' > $(OUTPUT)dlfilters/.dlfilters-ld.tmp.cmd && \
++		mv -f $(OUTPUT)dlfilters/.dlfilters-ld.tmp.cmd $@; \
++	fi
++
++$(OUTPUT)dlfilters/%.o: dlfilters/%.c include/perf/perf_dlfilter.h $(DLFILTER_CC_FLAGS_FILE)
++	$(Q)$(MKDIR) -p $(OUTPUT)dlfilters
++	$(QUIET_CC)$(DLFILTER_CC_CMD) -o $@ $<
+ 
+ .SECONDARY: $(DLFILTERS:.so=.o)
+ 
+-$(OUTPUT)dlfilters/%.so: $(OUTPUT)dlfilters/%.o FORCE
+-	$(QUIET_LINK)$(CC) $(filter-out -static,$(LDFLAGS)) $(EXTRA_CFLAGS) -shared -o $@ $<
++$(OUTPUT)dlfilters/%.so: $(OUTPUT)dlfilters/%.o $(DLFILTER_LD_FLAGS_FILE)
++	$(QUIET_LINK)$(DLFILTER_LD_CMD) -o $@ $<
+ 
+ ifndef NO_JVMTI
+ LIBJVMTI_IN := $(OUTPUT)jvmti/jvmti-in.o
 
 base-commit: 114463420e8acafacaecc4f8caf15d544c3801c8
 -- 
 2.56.1.915.g69d5ec7298-goog
+
