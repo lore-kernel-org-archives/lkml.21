@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796519873;
-	b=WvBn+RBFpAMsDCxDx8g9JjyfWEjGam0t4+mLANDFZMqW9OG4whJQwtKyQGHJSE5N18bX
-	 lM7DyyFs8Pq5bHRn4F6CcDXDjkAjPCoZExiV0gMmPUnRNGmTDnvCoema4uR40s+T4kcxM
-	 OLCaPN263dY7WL8hfqY/O8nlV3Wm+P4D0H0WygRhElcGxp/EgupoWPd2MV773oB3RGxeW
-	 0LfR6w5V4QucZp0QBi8aIT7eq9KUNdUyX8XAfnV97Jcm7w7A0RtnTEmPxs2S3S/J5qj9q
-	 QBwccImk58cFaBHk/5FKYW7Ic8OUU6gVb3fXIYc257ocKM6h5aJ5COI34rGaxZf86qg==
+	b=X2bz6XH1Cxsj/vfAmQUwQz69dTwZaVRXisITFTnAWlgX/s7meX/TK1hOlP2moAeDz7zK
+	 2vi9FVntssUxbs3z9lTjqNw6s5c21BVG150ZKl6h+9GeWiLDlS0fz3eCvud1EEJDL6W4m
+	 m3z6JylEYaBK6mW6vbeUdmypZJdYSXzwE4cqLDEXH2hhSA4UrhaQAw0QJ/L8oZVBne4ED
+	 DJnq5XrgjtvC8EqKD8t/SCSu+MeZWnUO6NfomvmRNA/UJ2A4z0RSsWr4RWtByE+TuX6ug
+	 qSp5BcEIa2th1Ub4JF9PSyrWRgcYvbx0RSR45FaG3mATUOdv7bI45MMTLwWknuQ4APA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796519873;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rIX5sad4+MR78MwMgTHSoNFju5/TM6vxtqT9XJ12W8U=;
-	b=eW2UFGs/DzUOxHSb1oy8yeXVtS2xFtV+EjnEBbxL/+KlA++Z1DNv+DECCjA+XkFCOFHM
-	 OIxHlYgktzXjFIbWzLs1x+PMPJTGZkssbGs47h3MJw7vMXz/av2Ehl17nvDgvE410ewoG
-	 RIMyDr/H9aaBa/4gmYXtzRc2MJAgTb3cEuDkMeIpX27POJRsOZaSY6tzZnmqQ4qLPkFn5
-	 67f9M9A//zmP0R0u21Bj2m28AEv607DCJ18bzj2tdxbfbbGXRYqvsSMBqWvyuFiWPmEXC
-	 wNmMLaVE0/gMtFTHn1jz5u4XHtck/CPIZ7vh6VZkZorNbA+bmv5wOoEHTsguD9pHedg==
+	bh=arNsjnmcQV8fYR0rDaH4hpC4M8qcZqHsIYO8hYoGpLY=;
+	b=NQ86lWK10az5H1uxT0aUgVIBVoN/YvHpeglsYM/HPWatH5kkzyOUHljXySn/EZv6Meht
+	 BPc2ksxWeAAKtKK27gFehAqSHyrPTWoqUfaWpG9NyaE4aIXlImSXEvKcqzQCxEN/natqR
+	 eELjT5wiIPnx2r7NG6EKOJFir9Oeh7/6Ju+4aiPE1YP4AOL8h9AJTTGr495bTsn4XHjWx
+	 3NE3gA4ToOZcr2oNtbqikr11Se7GzHcxarWTYDEBaQM7THoCHybiPhjE0zS9iUxmn+4Oh
+	 kOPvae/lwJ9wx1cxQsaFTi68dTziPOJBC8sA2R3550i4yZDpl6yzWhGhF88qLOo3ncA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Dm4yOE/y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inu9B01C;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE07606A333;
-	Sun,  6 Dec 2026 01:17:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 602BA606A33E;
+	Sun,  6 Dec 2026 01:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dm4yOE/y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inu9B01C
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796519872;
-	b=hvbuwH8ihbhfRY8KD4QiiR7KHJ3hNM9FZ5D1CiqqviqeFN+SBIDbnimpp6+fwfZ/mazm
-	 FOeoRlQTPk79n4VjEGjA8cFCRGXGbSYwq7za+Czm3DJcN/3GC9m/gyw1puluMc6Xzy92I
-	 e/6y7axghzJ8iyhfu7+5kVBNRS71+Zsv3L0trgV2y7cN/ZbDM/5SOJm181Kr5NsnZRmaQ
-	 ljkYNEHRwIue+FWTWlfJ1gl3pM6ohEt6c67MGX5AC+UBZ6OE+Wnu4+APt/ZpZaB681WQF
-	 bSJH3CU71mu8o7jx+7S5qcod8oBCKxLJcXPKghZzuWfWdhd0JqyQs0cSM/cQ5Js32Sg==
+	t=1796519873;
+	b=JkhR1K4Vgo1PNStCg9KxvrMucVqLjX8hE2+eKBZNSF8VrIkxi6iyA+oyjdaxTLDkPpsp
+	 +EWdRiRYSqBMYWVAiwWkdNOMzLXcWovczaeOe2yHzCOhdSkSPSHrHSbQIWzELEoCzSfEr
+	 9F/4F3INTVGFMgvgiqKl/0r4iv8l0JpPpwkv8z/ccLFAvtUk+Tjuk6RYGMqrgYLwDn3aa
+	 ANPHkJM+KkMLcnVqlcTPRpD7nBIMJKxlubdHh2VKGoRnEk8/cLjM8rfOKJQJI/sS7fvSO
+	 4m6B+Pk9htzRvofrNZn+ErS1DgmDxyy8MU0HN+U+KIhfDeejLsF/7ghzTYv9g7jUkEQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796519872;
+	c=relaxed/relaxed; t=1796519873;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rIX5sad4+MR78MwMgTHSoNFju5/TM6vxtqT9XJ12W8U=;
-	b=xYCIi7zVBuLx95y1B2HkhtpxrPrhS9EAsBk3KR5iWZA5la5KszG7YjKfoIU69KQ24IpA
-	 MyTy8b2uAp/VjWHefYK3rJ/BiVsPoyI6WESgq7ud0gzlL+WprvF7dHwQShfJzsK/xWOqK
-	 QICZWH8mA4ozVc6Zcp9ZeOcyX+LxW8XUzRMFpPjbgHZS+LGAb9FMFemJ4TXiTaV6Iyerz
-	 zdqkkd+69INLUH3i6MtomkvkI0hzIRzuS+tDDDJDnnkAaPLlCnS05dw7zMHUpClxikVUg
-	 IaBrQQVQ8sU8vwZhkSCvuOI57E4NJRTUIzWb9VWevhI+FLMReyeJ8F76SpLvEc4WJLg==
+	bh=arNsjnmcQV8fYR0rDaH4hpC4M8qcZqHsIYO8hYoGpLY=;
+	b=twwBufiFiqYbOmUhj5B2TPmLUoTEtDB3DddXBIBU3Q40Hf3MVnYuN4XE0lnfG2qWWnFp
+	 FJTW4bRce6SCAELxjpicaKfhgsg7G8jlyxc5eVf9K3mSOrJPPm4EJkFOF9/q9reN9hurm
+	 GCwwWARG9BF8grpew63Qzf20xXaFyEN0w4nJydLodlhkqUR47S2rtDslDC9luU3ZRb/LA
+	 TJmvXRRYwyyXDjdl+VvKkwzHftD8UN3yU/y3f94vBJokx5fuAPqGvOs0P8BhdYobag2sb
+	 zLwiQ0tUU/5VGZG9vktyeFWqRMuXlNC0GoorCH3kuYrz0P36pGSfzB/8xfjxBkyghEQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 328671F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 97B461F00A13;
 	Sun,  6 Dec 2026 01:17:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796519872;
-	bh=rIX5sad4+MR78MwMgTHSoNFju5/TM6vxtqT9XJ12W8U=;
+	s=k20260515; t=1796519873;
+	bh=arNsjnmcQV8fYR0rDaH4hpC4M8qcZqHsIYO8hYoGpLY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Dm4yOE/yiF7YnVLnCI35Uxj+MlFdDTJHcaXaqn37Yg1aOguzBaic7weJHw+FA2u3L
-	 HT9moR34sEKbJGhLRWTJqlsph7vwvpFoWdEE484aEULveZhENhvSHOzkOKIF953SD9
-	 S82vgOAyq5pC42BUjA29OcmJk/34BJCbQ4MmAS4jOp7P/5pijqn9ejgPRMC1j6qCH4
-	 /PzcvxcJA/hFIO1d+qWoqiLzyRCBwGFpt/WxARfxBt2QjY2NoQ4cIGP7j8dyuR5biB
-	 XHOC0fBefv7N4WkueOp45EaKMLKGR5izfvh/tRKgqPEdwTidIiWjd/1vPDUvn4d8H8
-	 1N88w4UgDHyXw==
+	b=inu9B01CBv9eDBnleb9SODdlM0Y/IbL5397KkxQ89kwPctNz5k2VdyDnniyfG5z7r
+	 5q4hFSqM+bw2au86IMScRcg8qZH8UB1U0V+fj0oMXrbE6kw1RvVf1rwhGGRI48wOrB
+	 vztO+yf2AXJ8ISp7FrP+TEsbQ0xNmrf84CX02DrgbsS8UR3+gqCEhEb/Xg9wxAHZBM
+	 0p+CnQ0De9oUmREyhzsWG8izDCSgcldAXlrQ3hW6cY5CU6qP7szLHh6KDWcohV57NP
+	 AHFpPm77+ikt9pUCo7GyhhZtGNC0ICe7F02XKCMxQhmDI7FvMwQbgDwEuCdQ77iLkB
+	 JByxzp6mpvq9Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B242550548;
-	Sun,  6 Dec 2026 01:17:51 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1EE9950550;
+	Sun,  6 Dec 2026 01:17:52 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 01:17:52 +0000
-Subject: [PATCH v3 2/4] iommu/rockchip: Rate-limit the page fault reports
+Date: Sun, 06 Dec 2026 01:17:54 +0000
+Subject: [PATCH v3 4/4] iommu/rockchip: Don't skip a bank whose state
+ differs from the others
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-iommu-rockchip-faults-v3-2-c74f38a3b6eb@gmail.com>
+Message-Id: <20261206-iommu-rockchip-faults-v3-4-c74f38a3b6eb@gmail.com>
 References: <20261206-iommu-rockchip-faults-v3-0-c74f38a3b6eb@gmail.com>
 In-Reply-To: <20261206-iommu-rockchip-faults-v3-0-c74f38a3b6eb@gmail.com>
 To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
@@ -93,11 +94,11 @@ Cc: Simon Xue <xxm@rock-chips.com>, iommu@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796519871; l=3051;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796519871; l=4520;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=fwvB/RVFzlkFc5G0ZU3tFcWpJLXMyAJHBgL2AXTPwVA=;
- b=pOVgBegy2nxSEyrsXk/MsYgx+K3T48Tm8oIddignapc+PXZpzr0PyIEVoZUJHyc6opanKiuTJ
- eNCZZEMoXcdAoYaKmyPtxEJJaEuS6A8o7N2tctlWQ+nNieb2wAlNABN
+ bh=lIQVelHnwq4swsEAj4ZdAei6mC0GqKByLLXgPeNksFE=;
+ b=7xdy+qX2GFYEuaQzXlJ2ErcO14DHTzz5cxlmF/CZgBNA3RFp7radkSVZIleomNYIIFjPs2S0J
+ Rf6BxxaTjvoAAyxe3laSmI77uTDZQaVK/D63cRToEqnzXbW4WVEqVGz
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -108,87 +109,136 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-rk_iommu_irq() prints three lines per page fault from the hard
-interrupt handler, now with iommu->lock held. A VEPU121 core on RK3588
-that kept faulting took 149 faults in its 2 s timeout, and a 115200
-baud console kept the CPU in the handler for about all of it.
+rk_iommu_is_paging_enabled() and rk_iommu_is_stall_active() return true
+only when every bank of the IOMMU is in that state, and their callers
+skip the command otherwise. When the banks are in different states, a
+bank that needs the command does not get it:
 
-Print at most DEFAULT_RATELIMIT_BURST reports per
-DEFAULT_RATELIMIT_INTERVAL and IOMMU. BUS_ERROR stays unlimited, it is
-not part of the fault storm. report_iommu_fault() is still called for
-every fault.
+ - rk_iommu_disable_paging() sends no DISABLE_PAGING while one bank is
+   in bypass, so a translating bank keeps translating after
+   rk_iommu_disable(), although the driver considers it detached;
+ - rk_iommu_enable_stall() does not stall a translating bank while
+   another bank is in bypass;
+ - rk_iommu_disable_stall() does not release a stalled bank while
+   another bank is not stalled, so the master stays blocked.
 
+The banks do get out of step on RK3588: after a FORCE_RESET timed out
+on a busy video decoder, its IOMMU had bank 0 paging (STATUS 0x11) and
+bank 1 in bypass (STATUS 0x18), and rk_iommu_disable() sent neither
+DISABLE_PAGING nor ENABLE_STALL.
+
+Check each bank instead: stall every translating bank, release the
+stall while any bank is stalled, and disable paging while any bank
+translates. Nothing changes when all banks are in the same state.
+
+Fixes: cd6438c5f844 ("iommu/rockchip: Reconstruct to support multi slaves")
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/iommu/rockchip-iommu.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ drivers/iommu/rockchip-iommu.c | 53 +++++++++++++++++++++++++++++++-----------
+ 1 file changed, 39 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-index c9e1183daa5f..1dc4fb8fb476 100644
+index b54603d294b5..85c11b0699d6 100644
 --- a/drivers/iommu/rockchip-iommu.c
 +++ b/drivers/iommu/rockchip-iommu.c
-@@ -23,6 +23,7 @@
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-+#include <linux/ratelimit.h>
- #include <linux/slab.h>
- #include <linux/spinlock.h>
- #include <linux/string_choices.h>
-@@ -117,6 +118,7 @@ struct rk_iommu {
- 	struct iommu_domain *domain; /* domain to which iommu is attached */
- 	spinlock_t lock;
- 	const struct rk_iommu_ops *rk_ops;
-+	struct ratelimit_state fault_rs; /* for the fault reports */
- };
+@@ -374,16 +374,44 @@ static void rk_iommu_zap_lines(struct rk_iommu *iommu, dma_addr_t iova_start,
+ 	}
+ }
  
- struct rk_iommudata {
-@@ -606,6 +608,7 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
- 	u32 int_status;
- 	dma_addr_t iova;
- 	irqreturn_t ret = IRQ_NONE;
-+	bool print;
- 	int i, err;
++/* Every bank that translates is stalled (a bank in bypass cannot stall). */
+ static bool rk_iommu_is_stall_active(struct rk_iommu *iommu)
+ {
+-	bool active = true;
++	u32 status;
++	int i;
++
++	for (i = 0; i < iommu->num_mmu; i++) {
++		status = rk_iommu_read(iommu->bases[i], RK_MMU_STATUS);
++		if ((status & RK_MMU_STATUS_PAGING_ENABLED) &&
++		    !(status & RK_MMU_STATUS_STALL_ACTIVE))
++			return false;
++	}
++
++	return true;
++}
++
++static bool rk_iommu_is_stall_inactive(struct rk_iommu *iommu)
++{
++	int i;
++
++	for (i = 0; i < iommu->num_mmu; i++)
++		if (rk_iommu_read(iommu->bases[i], RK_MMU_STATUS) &
++		    RK_MMU_STATUS_STALL_ACTIVE)
++			return false;
++
++	return true;
++}
++
++static bool rk_iommu_is_paging_disabled(struct rk_iommu *iommu)
++{
+ 	int i;
  
- 	err = pm_runtime_get_if_in_use(iommu->dev);
-@@ -632,11 +635,14 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
- 			flags = (status & RK_MMU_STATUS_PAGE_FAULT_IS_WRITE) ?
- 					IOMMU_FAULT_WRITE : IOMMU_FAULT_READ;
+ 	for (i = 0; i < iommu->num_mmu; i++)
+-		active &= !!(rk_iommu_read(iommu->bases[i], RK_MMU_STATUS) &
+-					   RK_MMU_STATUS_STALL_ACTIVE);
++		if (rk_iommu_read(iommu->bases[i], RK_MMU_STATUS) &
++		    RK_MMU_STATUS_PAGING_ENABLED)
++			return false;
  
--			dev_err(iommu->dev, "Page fault at %pad of type %s\n",
--				&iova,
--				str_write_read(flags == IOMMU_FAULT_WRITE));
+-	return active;
++	return true;
+ }
+ 
+ static bool rk_iommu_is_paging_enabled(struct rk_iommu *iommu)
+@@ -414,13 +442,10 @@ static int rk_iommu_enable_stall(struct rk_iommu *iommu)
+ 	int ret, i;
+ 	bool val;
+ 
++	/* Stall can only be enabled on the banks that translate */
+ 	if (rk_iommu_is_stall_active(iommu))
+ 		return 0;
+ 
+-	/* Stall can only be enabled if paging is enabled */
+-	if (!rk_iommu_is_paging_enabled(iommu))
+-		return 0;
 -
--			log_iova(iommu, domain, i, iova);
-+			/* A faulting master faults again at once; don't print every time */
-+			print = __ratelimit(&iommu->fault_rs);
-+			if (print) {
-+				dev_err(iommu->dev, "Page fault at %pad of type %s\n",
-+					&iova,
-+					str_write_read(flags == IOMMU_FAULT_WRITE));
-+				log_iova(iommu, domain, i, iova);
-+			}
- 
- 			/*
- 			 * Report page fault to any installed handlers.
-@@ -646,7 +652,7 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
- 			if (domain != &rk_identity_domain)
- 				report_iommu_fault(domain, iommu->dev, iova,
- 						   flags);
--			else
-+			else if (print)
- 				dev_err(iommu->dev, "Page fault while iommu not attached to domain?\n");
- 
- 			rk_iommu_base_command(iommu->bases[i], RK_MMU_CMD_ZAP_CACHE);
-@@ -1278,6 +1284,8 @@ static int rk_iommu_probe(struct platform_device *pdev)
- 
- 	iommu->reset_disabled = device_property_read_bool(dev,
- 					"rockchip,disable-mmu-reset");
-+	ratelimit_state_init(&iommu->fault_rs, DEFAULT_RATELIMIT_INTERVAL,
-+			     DEFAULT_RATELIMIT_BURST);
- 
  	/*
- 	 * Take every clock the devicetree provides.  Most IOMMU instances
+ 	 * Boot firmware can leave a bank in PAGE_FAULT_ACTIVE with no handler
+ 	 * (PAGE_FAULT_ACTIVE & !STALL_ACTIVE & IDLE).  Such a bank ignores
+@@ -452,13 +477,13 @@ static int rk_iommu_disable_stall(struct rk_iommu *iommu)
+ 	int ret, i;
+ 	bool val;
+ 
+-	if (!rk_iommu_is_stall_active(iommu))
++	if (rk_iommu_is_stall_inactive(iommu))
+ 		return 0;
+ 
+ 	rk_iommu_command(iommu, RK_MMU_CMD_DISABLE_STALL);
+ 
+-	ret = readx_poll_timeout(rk_iommu_is_stall_active, iommu, val,
+-				 !val, RK_MMU_POLL_PERIOD_US,
++	ret = readx_poll_timeout(rk_iommu_is_stall_inactive, iommu, val,
++				 val, RK_MMU_POLL_PERIOD_US,
+ 				 RK_MMU_POLL_TIMEOUT_US);
+ 	if (ret)
+ 		for (i = 0; i < iommu->num_mmu; i++)
+@@ -494,13 +519,13 @@ static int rk_iommu_disable_paging(struct rk_iommu *iommu)
+ 	int ret, i;
+ 	bool val;
+ 
+-	if (!rk_iommu_is_paging_enabled(iommu))
++	if (rk_iommu_is_paging_disabled(iommu))
+ 		return 0;
+ 
+ 	rk_iommu_command(iommu, RK_MMU_CMD_DISABLE_PAGING);
+ 
+-	ret = readx_poll_timeout(rk_iommu_is_paging_enabled, iommu, val,
+-				 !val, RK_MMU_POLL_PERIOD_US,
++	ret = readx_poll_timeout(rk_iommu_is_paging_disabled, iommu, val,
++				 val, RK_MMU_POLL_PERIOD_US,
+ 				 RK_MMU_POLL_TIMEOUT_US);
+ 	if (ret)
+ 		for (i = 0; i < iommu->num_mmu; i++)
 
 -- 
 2.55.0
