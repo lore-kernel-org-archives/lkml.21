@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577750;
-	b=V6xUgGtM9g2xuF7J5MwCj/NCp2LXBg+UKLz5CiVtn3EZkeNbdpFUp7ckCfb+pCFEovMc
-	 r4351yzFZGCSg6eFCUfl4moT2XaAu6YxwZ8Ua5YBRxh3nJNLJHGXf7N/zgCLB0HvWcIN2
-	 rOTBB2U33aswQhKZ1QW9B5lDVw06NYkNOdMiEtOysOk9Yf4coxFcAU5i3gH2tMzBg7nzd
-	 UB+uQvNxfyaBlE2Epa2S3hcnC+taITQU6aISHYcdWhF5N0iBjLXSgGK9WEh1bEl46R4MC
-	 UblbCIE171pfwDs1lp185EqIQcBNXD00ulT+Z+tk5KHEhs6Z+JdJH4Nbek4S9O9nhMg==
+	t=1796577754;
+	b=n7SMNidXq2+U0rQyfUA7+6YDh/ADesPTcRRd7+1QvBDgD363rn4lvdpSYTiJVR91gnjy
+	 ZHzagQOMjIIIil+Xs6Xx0B2oM44sTREKJJ66mSbQ9bkzX+oz1UJ4Ihdd3P4GXuM6Pt8eg
+	 ulw9kFfpLrQYXWCwzNlkYrNGlmmZ9DpJ7ARPQoVfICl709kMrNwUHJPpNy6KHBR0auErQ
+	 7+sCcO0ruHBz7imlSmvqaj/CYmDNfcPPlzxHwtlqBI0tD3eCVCvCsZRlBLKucSx816tpm
+	 7QFRswclZNET33mKc6jpMX9vLkfPTGkofBH0553B8yjIHHvfNvv+X1yaLN+wk3xnSPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577754;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ltyjJjvBkEvDyNHk/VBSKCrndupAhcFqu+lZjKxBLM8=;
-	b=D95zObPECpQmDitf1phpr4y0Bw4N/8BJ8yJA89fQANBbRyshJJa394wx1r8I8QQRrY+M
-	 EMz2OA6VyRQIPuv8xjlhRB5+v8lG7nBu6ecSHEPT0CSBM4MSSmmIRx7sy9Dk7+x+Zzm6D
-	 9ZgdpG3AC25Uy0ULowdOtc1oyznv4iUbEoq2CIxt7GFsGjObHgheLhGTvgS+FakLN3P+E
-	 /FMl384KAG7P8zXVgp5ztlWDsUmDB5zF3lIr6qdG102KtG8d54Rr1YfHuRv8SiNSK3Sqk
-	 +UxuetFUL7HsvdKXP5cvK5jAQGKh0BWT2hyfSHuPhJiji1/L3Y0/Lw06oVH1va4RtNA==
+	bh=2t8nAmOWfHnBGXReya24QSJYl5BSbLMo/WMmAD6s+xQ=;
+	b=VywVGzk2e1EX4vD3QirM+M/kPvMAvuxp+z+a9tg+DnmEmGESGAlgSjjBoX3JOVKAGV1r
+	 NeP/Ue1S4vKZMqdM+n3lKCO4g9Mhk6aG5SgLo/t1rGljHVDzhJVRIWPcndyQHFHXXFy9g
+	 /mu8lSTewr9DIOcamdQUGYuob9PrlvLU5Cqh5T7vynRgWoOkH2LIJLscgvk09iigSNyI2
+	 b7AZNpw+Smc4rVRgZ+AVvyYnaGOohICboldcZURzmgQwN+0gzknpNuWKRfl5RF12KPBgq
+	 aD5zlsjBW/LqWkCkwK0M8wT45k2Y4uxt+ETU8GQ0BYtfA/uCBZ810vXUSDGgxo3ykKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OS7NoIEs;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eEg35129;
 	arc=none smtp.remote-ip=74.125.82.199
 Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B1E606A324
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:22:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03B1E606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E28606A324
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:22:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53E28606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OS7NoIEs
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so5503228eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:22:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eEg35129
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso3890524eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:22:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796577749; x=1797182549; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796577753; x=1797182553; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ltyjJjvBkEvDyNHk/VBSKCrndupAhcFqu+lZjKxBLM8=;
-        b=OS7NoIEsA25IBqxzmX6gCbvqE86OvkQ4J9ZI3b7fKbiN/9vWPrXm7Vj4A2xX9xJWR8
-         hcBLMxE8MGjGjgXZkBmK+H+ykJYTJ9PFhX5cMtYD8Xn3cJotBr0MjP0DVeoJmwK7P/Cu
-         HScWGtCqlCiY+a29l4+gqZu7nzE7+wqBvzAkdsJ2yMXreC8jjEZwMxXUVBiCSyTyXSR8
-         cjElA9P0qd8dHuZohpNo9YXh729SJURQIqVk/G8wbLQP635FCq2AwZoBZbv5FlV4ZXE0
-         PaiMA/QfjR1j0NXKd2q4Abxl7zgca8bLZlF4uCt/K6MYBkDaCsYqcmUKQgKIcJ7Sqnvo
-         cgag==
+        bh=2t8nAmOWfHnBGXReya24QSJYl5BSbLMo/WMmAD6s+xQ=;
+        b=eEg35129a8Th6zahRKeRU7Bzkzkk+3Ik+21iq/nv3M+7h2mtxOKW/ikOmKFw4IHW4o
+         cG2o6oGtTeXKVFLzHivcyhzVX5u/RQyFWZGYDSskqwEVwEr87IbXBQARtCcMIhHQr9vx
+         iRR2eE5s9PJ5scJnCaIFucqWZBOH+dMkBEnt2b9ZnosB4FSxfOMcEyDDqZq0AZpjyR0w
+         W4g9Ni17UgLWXqRiC7m8//mlhUxBbJhy/UvSVp7KIen7o5xpiHMIfjPxvjecTQpdezMg
+         D25dr0j6saLkbCq5UC36maIlewDLk8NFoInPf9itqsYiTAhEFF784W75xc/4NH6wLL+Z
+         c3qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796577749; x=1797182549;
+        d=1e100.net; s=20260707; t=1796577753; x=1797182553;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ltyjJjvBkEvDyNHk/VBSKCrndupAhcFqu+lZjKxBLM8=;
-        b=UYaFNXwg5zuRwQ8Brg05S98Pcj9K+lkdpfKzoAsQaD7RXvkLckZYVW8uI7akkVh6ZI
-         DqKOhkuhlh6EQPv58WK/xPfE31gtNF/57H6AcP8ZuyM0GuPFEKOy5vwpIjk9ZZARGdLZ
-         kJQcMCzq4o42LPtU5dkDakzLpK1PjrM8pqDzWsnjSoBvtVaVJWKUahVlsdXh7o9t3DP+
-         qDWE2axje1eUTHqKabe2g1hHcPHrSbTr/iGauKEbNpOHBquyR0MKDuGZdfZSPv4aPZde
-         rYR22eFEVq9q4DWF12ggsdEIwpQG7rpEPLfHBcagmsG0i2iP+V+RU4HVOGCdDwYs6zTE
-         mKkA==
-X-Forwarded-Encrypted: i=1; AL+hErG0/vOZe5vf2ox3TXyzxsTFz9qVlo7b7al7aDpI70GfDj+ZFU+TtdFCTISvtFhYoVsrW0LhW0r6QKmlOqg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSr+xVNgycKFRDvXhrQV/LAxHZLg6dxpyAz3ckw0s6+9Nor+j2
-	EpeTd62RdY7X4fmVTTrHlzUgMK+hI3xxWVlqgIcZ9RWldkjXFu+wc9IyV7GuX/FgW400PC6FOys
-	NZykYh0OAEQ==
-X-Received: from dybmf7.prod.google.com ([2002:a05:7301:907:b0:386:d33:70e9])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:4892:b0:386:a8de:2bfc
- with SMTP id 5a478bee46e88-38752139e71mr7201412eec.6.1796577748928; Sun, 06
- Dec 2026 09:22:28 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:22:25 -0800
+        bh=2t8nAmOWfHnBGXReya24QSJYl5BSbLMo/WMmAD6s+xQ=;
+        b=SoQQ2aOTJWS1heLYiSD+iT0BIhIJXdnjFfybxF7mViNnVE+Ker47dIzWrO0Pyj6AAL
+         uIeA+/YFoPXLkwm4OTSjYTfTgbSYAUN4AQsL5oda+UKJNtjlsZi7v53uXtGMjOwmcJoD
+         Bg4/HsOJNVraKQ1DxIZS7Ukc8g48NGV7B3ZFTyjpBdixp3zcYFgLUiM+dTs+Mt5G150m
+         wNRUpzIIxpN/4o1LeOy2/dQIVxs/F9Yv/vlHWeR6NR3WBDbDM1EEPa6DxC5lJT7A7idW
+         DwJjLBPA3CLztwE53h3jsGXtMxWbN5rO6wY23ooWuQahyaDS/Sg0bZK/2ed8AgLg5DDk
+         ikGg==
+X-Forwarded-Encrypted: i=1; AL+hErENx8pNmP2Jzd4nKdhCuSHbtN9KRQeMM46klHKYz0EnF7L21pwfAnDD0UGkAOkoZEwMQSPyz35ZlexPeaM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJhXUfXufInBVZt7F1GYBqx208uIoOdh8ZDNIrNbVUzdFDlRKt
+	sx0xWvRUFzL4Ygx0aQKsN1jfk46j2EXprIWbqxGO18kWU96vzAVHAIRG8q3rhmBZbnFFbRI/1B3
+	xUjrO9X5xtA==
+X-Received: from dyclw16.prod.google.com ([2002:a05:693c:2110:b0:358:2c8e:30e3])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:618b:10b0:386:cef4:1ffc
+ with SMTP id 5a478bee46e88-3875215e1abmr7401844eec.12.1796577753236; Sun, 06
+ Dec 2026 09:22:33 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:22:29 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,31 +77,30 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172225.3911047-1-irogers@google.com>
-Subject: [PATCH] soc: hisilicon: kunpeng_hccs: Wait for kobject release on unregister
+Message-ID: <20261206172229.3911254-1-irogers@google.com>
+Subject: [PATCH] IB/hfi1: Wait for sdma_engine kobject release on unregister
 From: Ian Rogers <irogers@google.com>
-To: Huisong Li <lihuisong@huawei.com>
+To: Dennis Dalessandro <dennis.dalessandro@cornelisnetworks.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Leon Romanovsky <leon@kernel.org>
 Cc: Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-hccs_port_info, hccs_die_info, and hccs_chip_info embed kobjects in
-devm-allocated arrays, and their kobj_types lacked .release callbacks.
-On driver unbind or probe failure, devm frees the backing arrays right
-after kobject_put() without waiting for final kobject cleanup, causing a
-use-after-free if a sysfs reference is held or under
-CONFIG_DEBUG_KOBJECT_RELEASE=y.
+struct sdma_engine embeds a struct kobject in the dynamically allocated
+dd->per_sdma array, and sde_ktype lacked a .release callback. During
+teardown hfi1_verbs_unregister_sysfs() calls kobject_put() and
+sdma_clean() frees dd->per_sdma via kfree() without waiting for final
+kobject cleanup, causing a use-after-free if a sysfs reference is held
+or under CONFIG_DEBUG_KOBJECT_RELEASE=y.
 
-Add completion-based release callbacks for all three kobj_types. On
-teardown and error unwind, run a first pass of kobject_del() and
-kobject_put() in strict child-before-parent order (port -> die -> chip,
-since kobject_del() drops the parent reference synchronously) followed
-by a second pass of wait_for_completion() so delayed releases under
-CONFIG_DEBUG_KOBJECT_RELEASE=y overlap instead of stacking across the
-topology. hccs_remove() does not hold hdev->lock, so waiting for sysfs
-teardown cannot deadlock with attribute show callbacks.
+Add a completion-based release callback to sde_ktype. In both
+hfi1_verbs_unregister_sysfs() and the error unwind path of
+hfi1_verbs_register_sysfs(), remove and put all kobjects in a first
+pass before waiting on their release completions in a second pass so
+delayed releases under CONFIG_DEBUG_KOBJECT_RELEASE=y overlap.
 
-Fixes: 47f7a25533ce ("soc: hisilicon: add sysfs entry to query information of HCCS")
+Fixes: 0cb2aa690c7e ("IB/hfi1: Add sysfs interface for affinity setup")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
 Context:
@@ -127,267 +126,101 @@ Notes:
   LLVM=1 (x86_64 allmodconfig) and checked with scripts/checkpatch.pl --strict;
   not runtime-tested on hardware.
 
- drivers/soc/hisilicon/kunpeng_hccs.c | 102 ++++++++++++++++++++-------
- drivers/soc/hisilicon/kunpeng_hccs.h |   5 ++
- 2 files changed, 81 insertions(+), 26 deletions(-)
+ drivers/infiniband/hw/hfi1/sdma.h  |  2 ++
+ drivers/infiniband/hw/hfi1/sysfs.c | 38 ++++++++++++++++++++----------
+ 2 files changed, 27 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/soc/hisilicon/kunpeng_hccs.c b/drivers/soc/hisilicon/kunpeng_hccs.c
-index bccd0ba95073..a3eaaa09acb1 100644
---- a/drivers/soc/hisilicon/kunpeng_hccs.c
-+++ b/drivers/soc/hisilicon/kunpeng_hccs.c
-@@ -1037,13 +1037,15 @@ static struct attribute *hccs_port_default_attrs[] = {
- };
- ATTRIBUTE_GROUPS(hccs_port_default);
+diff --git a/drivers/infiniband/hw/hfi1/sdma.h b/drivers/infiniband/hw/hfi1/sdma.h
+index 91dfd5d0c419..ab4849f5488e 100644
+--- a/drivers/infiniband/hw/hfi1/sdma.h
++++ b/drivers/infiniband/hw/hfi1/sdma.h
+@@ -7,6 +7,7 @@
+ #define _HFI1_SDMA_H
  
-+static void hccs_port_release(struct kobject *kobj)
-+{
-+	struct hccs_port_info *port = kobj_to_port_info(kobj);
-+
-+	complete(&port->kobj_unregister);
-+}
-+
- static const struct kobj_type hccs_port_type = {
--	/*
--	 * FIXME: Broken kobject lifetime (needs follow-up fix): hccs_port_info
--	 * is allocated via devm_kzalloc(), and devm frees it on unbind or probe
--	 * failure without waiting for kobject_put(&port->kobj) final cleanup.
--	 */
--	.release = NULL,
-+	.release = hccs_port_release,
- 	.sysfs_ops = &hccs_comm_ops,
- 	.default_groups = hccs_port_default_groups,
- };
-@@ -1115,13 +1117,15 @@ static struct attribute *hccs_die_default_attrs[] = {
- };
- ATTRIBUTE_GROUPS(hccs_die_default);
- 
-+static void hccs_die_release(struct kobject *kobj)
-+{
-+	struct hccs_die_info *die = kobj_to_die_info(kobj);
-+
-+	complete(&die->kobj_unregister);
-+}
-+
- static const struct kobj_type hccs_die_type = {
--	/*
--	 * FIXME: Broken kobject lifetime (needs follow-up fix): hccs_die_info
--	 * is allocated via devm_kzalloc(), and devm frees it on unbind or probe
--	 * failure without waiting for kobject_put(&die->kobj) final cleanup.
--	 */
--	.release = NULL,
-+	.release = hccs_die_release,
- 	.sysfs_ops = &hccs_comm_ops,
- 	.default_groups = hccs_die_default_groups,
- };
-@@ -1224,13 +1228,15 @@ static struct attribute *hccs_chip_default_attrs[] = {
- };
- ATTRIBUTE_GROUPS(hccs_chip_default);
- 
-+static void hccs_chip_release(struct kobject *kobj)
-+{
-+	struct hccs_chip_info *chip = kobj_to_chip_info(kobj);
-+
-+	complete(&chip->kobj_unregister);
-+}
-+
- static const struct kobj_type hccs_chip_type = {
--	/*
--	 * FIXME: Broken kobject lifetime (needs follow-up fix): hccs_chip_info
--	 * is allocated via devm_kzalloc(), and devm frees it on unbind or probe
--	 * failure without waiting for kobject_put(&chip->kobj) final cleanup.
--	 */
--	.release = NULL,
-+	.release = hccs_chip_release,
- 	.sysfs_ops = &hccs_comm_ops,
- 	.default_groups = hccs_chip_default_groups,
- };
-@@ -1601,21 +1607,38 @@ static int hccs_add_misc_sysfs(struct hccs_dev *hdev)
- 	return ret;
- }
- 
--static void hccs_remove_die_dir(struct hccs_die_info *die)
-+static void hccs_put_die_dir(struct hccs_die_info *die)
- {
- 	struct hccs_port_info *port;
- 	u8 i;
- 
- 	for (i = 0; i < die->port_num; i++) {
- 		port = &die->ports[i];
--		if (port->dir_created)
-+		if (port->dir_created) {
-+			kobject_del(&port->kobj);
- 			kobject_put(&port->kobj);
-+		}
- 	}
- 
-+	kobject_del(&die->kobj);
- 	kobject_put(&die->kobj);
- }
- 
--static void hccs_remove_chip_dir(struct hccs_chip_info *chip)
-+static void hccs_wait_die_dir(struct hccs_die_info *die)
-+{
-+	struct hccs_port_info *port;
-+	u8 i;
-+
-+	for (i = 0; i < die->port_num; i++) {
-+		port = &die->ports[i];
-+		if (port->dir_created)
-+			wait_for_completion(&port->kobj_unregister);
-+	}
-+
-+	wait_for_completion(&die->kobj_unregister);
-+}
-+
-+static void hccs_put_chip_dir(struct hccs_chip_info *chip)
- {
- 	struct hccs_die_info *die;
- 	u8 i;
-@@ -1623,18 +1646,35 @@ static void hccs_remove_chip_dir(struct hccs_chip_info *chip)
- 	for (i = 0; i < chip->die_num; i++) {
- 		die = &chip->dies[i];
- 		if (die->dir_created)
--			hccs_remove_die_dir(die);
-+			hccs_put_die_dir(die);
- 	}
- 
-+	kobject_del(&chip->kobj);
- 	kobject_put(&chip->kobj);
- }
- 
-+static void hccs_wait_chip_dir(struct hccs_chip_info *chip)
-+{
-+	struct hccs_die_info *die;
-+	u8 i;
-+
-+	for (i = 0; i < chip->die_num; i++) {
-+		die = &chip->dies[i];
-+		if (die->dir_created)
-+			hccs_wait_die_dir(die);
-+	}
-+
-+	wait_for_completion(&chip->kobj_unregister);
-+}
-+
- static void hccs_remove_topo_dirs(struct hccs_dev *hdev)
- {
- 	u8 i;
- 
- 	for (i = 0; i < hdev->chip_num; i++)
--		hccs_remove_chip_dir(&hdev->chips[i]);
-+		hccs_put_chip_dir(&hdev->chips[i]);
-+	for (i = 0; i < hdev->chip_num; i++)
-+		hccs_wait_chip_dir(&hdev->chips[i]);
- 
- 	hccs_remove_misc_sysfs(hdev);
- }
-@@ -1644,10 +1684,12 @@ static int hccs_create_hccs_dir(struct hccs_die_info *die,
- {
- 	int ret;
- 
-+	init_completion(&port->kobj_unregister);
- 	ret = kobject_init_and_add(&port->kobj, &hccs_port_type,
- 				   &die->kobj, "hccs%u", port->port_id);
- 	if (ret) {
- 		kobject_put(&port->kobj);
-+		wait_for_completion(&port->kobj_unregister);
- 		return ret;
- 	}
- 
-@@ -1662,10 +1704,12 @@ static int hccs_create_die_dir(struct hccs_dev *hdev,
- 	int ret;
- 	u16 i;
- 
-+	init_completion(&die->kobj_unregister);
- 	ret = kobject_init_and_add(&die->kobj, &hccs_die_type,
- 				   &chip->kobj, "die%u", die->die_id);
- 	if (ret) {
- 		kobject_put(&die->kobj);
-+		wait_for_completion(&die->kobj_unregister);
- 		return ret;
- 	}
- 
-@@ -1682,7 +1726,8 @@ static int hccs_create_die_dir(struct hccs_dev *hdev,
- 
- 	return 0;
- err:
--	hccs_remove_die_dir(die);
-+	hccs_put_die_dir(die);
-+	hccs_wait_die_dir(die);
- 
- 	return ret;
- }
-@@ -1694,10 +1739,12 @@ static int hccs_create_chip_dir(struct hccs_dev *hdev,
- 	int ret;
- 	u16 id;
- 
-+	init_completion(&chip->kobj_unregister);
- 	ret = kobject_init_and_add(&chip->kobj, &hccs_chip_type,
- 				   &hdev->dev->kobj, "chip%u", chip->chip_id);
- 	if (ret) {
- 		kobject_put(&chip->kobj);
-+		wait_for_completion(&chip->kobj_unregister);
- 		return ret;
- 	}
- 
-@@ -1711,7 +1758,8 @@ static int hccs_create_chip_dir(struct hccs_dev *hdev,
- 
- 	return 0;
- err:
--	hccs_remove_chip_dir(chip);
-+	hccs_put_chip_dir(chip);
-+	hccs_wait_chip_dir(chip);
- 
- 	return ret;
- }
-@@ -1740,7 +1788,9 @@ static int hccs_create_topo_dirs(struct hccs_dev *hdev)
- 	return 0;
- err:
- 	for (k = 0; k < id; k++)
--		hccs_remove_chip_dir(&hdev->chips[k]);
-+		hccs_put_chip_dir(&hdev->chips[k]);
-+	for (k = 0; k < id; k++)
-+		hccs_wait_chip_dir(&hdev->chips[k]);
- 
- 	return ret;
- }
-diff --git a/drivers/soc/hisilicon/kunpeng_hccs.h b/drivers/soc/hisilicon/kunpeng_hccs.h
-index f0a9a5618d97..ecaadd1ba5ba 100644
---- a/drivers/soc/hisilicon/kunpeng_hccs.h
-+++ b/drivers/soc/hisilicon/kunpeng_hccs.h
-@@ -4,6 +4,8 @@
- #ifndef __KUNPENG_HCCS_H__
- #define __KUNPENG_HCCS_H__
- 
+ #include <linux/types.h>
 +#include <linux/completion.h>
-+
- /*
-  * |---------------  Chip0  ---------------|----------------  ChipN  -------------|
-  * |--------Die0-------|--------DieN-------|--------Die0-------|-------DieN-------|
-@@ -35,6 +37,7 @@ struct hccs_port_info {
- 	u8 max_lane_num;
- 	bool enable; /* if the port is enabled */
+ #include <linux/list.h>
+ #include <asm/byteorder.h>
+ #include <linux/workqueue.h>
+@@ -365,6 +366,7 @@ struct sdma_engine {
+ 	struct list_head flushlist;
+ 	struct cpumask cpu_mask;
  	struct kobject kobj;
 +	struct completion kobj_unregister;
- 	bool dir_created;
- 	struct hccs_die_info *die; /* point to the die the port is located */
- };
-@@ -46,6 +49,7 @@ struct hccs_die_info {
- 	u8 max_port_id;
- 	struct hccs_port_info *ports;
- 	struct kobject kobj;
-+	struct completion kobj_unregister;
- 	bool dir_created;
- 	struct hccs_chip_info *chip; /* point to the chip the die is located */
- };
-@@ -55,6 +59,7 @@ struct hccs_chip_info {
- 	u8 die_num;
- 	struct hccs_die_info *dies;
- 	struct kobject kobj;
-+	struct completion kobj_unregister;
- 	struct hccs_dev *hdev;
+ 	u32 msix_intr;
  };
  
+diff --git a/drivers/infiniband/hw/hfi1/sysfs.c b/drivers/infiniband/hw/hfi1/sysfs.c
+index dc6693822589..7aa9735bd687 100644
+--- a/drivers/infiniband/hw/hfi1/sysfs.c
++++ b/drivers/infiniband/hw/hfi1/sysfs.c
+@@ -607,14 +607,16 @@ static const struct sysfs_ops sde_sysfs_ops = {
+ 	.store = sde_store,
+ };
+ 
++static void sde_kobj_release(struct kobject *kobj)
++{
++	struct sdma_engine *sde =
++		container_of(kobj, struct sdma_engine, kobj);
++
++	complete(&sde->kobj_unregister);
++}
++
+ static struct kobj_type sde_ktype = {
+-	/*
+-	 * FIXME: Broken kobject lifetime (needs follow-up fix):
+-	 * hfi1_verbs_unregister_sysfs() calls kobject_put(&dd->per_sdma[i].kobj)
+-	 * and sdma_clean() frees dd->per_sdma via kfree() without waiting for
+-	 * final kobject cleanup.
+-	 */
+-	.release = NULL,
++	.release = sde_kobj_release,
+ 	.sysfs_ops = &sde_sysfs_ops,
+ };
+ 
+@@ -664,6 +666,7 @@ int hfi1_verbs_register_sysfs(struct hfi1_devdata *dd)
+ 	int i, j, ret;
+ 
+ 	for (i = 0; i < dd->num_sdma; i++) {
++		init_completion(&dd->per_sdma[i].kobj_unregister);
+ 		ret = kobject_init_and_add(&dd->per_sdma[i].kobj,
+ 					   &sde_ktype, &class_dev->kobj,
+ 					   "sdma%d", i);
+@@ -681,12 +684,17 @@ int hfi1_verbs_register_sysfs(struct hfi1_devdata *dd)
+ 	return 0;
+ bail:
+ 	/*
+-	 * The function kobject_put() will call kobject_del() if the kobject
+-	 * has been added successfully. The sysfs files created under the
+-	 * kobject directory will also be removed during the process.
++	 * Remove added kobjects from sysfs and put all initialized ones in a
++	 * first pass before waiting on release completions, so delayed
++	 * cleanups under CONFIG_DEBUG_KOBJECT_RELEASE overlap.
+ 	 */
+-	for (; i >= 0; i--)
+-		kobject_put(&dd->per_sdma[i].kobj);
++	for (j = i; j >= 0; j--) {
++		if (dd->per_sdma[j].kobj.state_in_sysfs)
++			kobject_del(&dd->per_sdma[j].kobj);
++		kobject_put(&dd->per_sdma[j].kobj);
++	}
++	for (j = i; j >= 0; j--)
++		wait_for_completion(&dd->per_sdma[j].kobj_unregister);
+ 
+ 	return ret;
+ }
+@@ -699,6 +707,10 @@ void hfi1_verbs_unregister_sysfs(struct hfi1_devdata *dd)
+ 	int i;
+ 
+ 	/* Unwind operations in hfi1_verbs_register_sysfs() */
+-	for (i = 0; i < dd->num_sdma; i++)
++	for (i = 0; i < dd->num_sdma; i++) {
++		kobject_del(&dd->per_sdma[i].kobj);
+ 		kobject_put(&dd->per_sdma[i].kobj);
++	}
++	for (i = 0; i < dd->num_sdma; i++)
++		wait_for_completion(&dd->per_sdma[i].kobj_unregister);
+ }
 
 base-commit: f62fba71a846ebe59423bfd057af023b418935a0
 prerequisite-patch-id: 0c92fd08a2376cb98bfbdcef5ba7bcb32075d477
@@ -395,6 +228,7 @@ prerequisite-patch-id: 1e2cd2b77bef1c236921c67ffb4806ee7cded3b1
 prerequisite-patch-id: 88457d4b66de450f7202f3723fd8a53cf0b82f4e
 prerequisite-patch-id: dd14276baa6d3a7d32438adbcf5c4e4b750911c6
 prerequisite-patch-id: a49888d5ad816edb2081746af3e4fdaa642f819f
+prerequisite-patch-id: e3f207b10ba4584add241557597d6105c6c851a6
 -- 
 2.56.1.915.g69d5ec7298-goog
 
