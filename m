@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577641;
-	b=jk37NkKIdts9gomzTMHYXsWlVnSdK/5GO28dLjpQfyVMJFiKwejiVF6D3utCFm0VDHUS
-	 MQDQBnBCL7D7fhDp6YdG8LB9O0EQBube/kz2c3xSziFOijmtyq+B4t3s4Sk9C4EjK7LsA
-	 bNg3KgO14e4XFz5Qa7Apl7Gv6+BVwEig/9f//8m8wMoOwYH5z9lBKUGAqMNI6paPYwcvu
-	 DObIbeisnYDXS0qzEwNP8f1dH78mVlRjToC/zpyMufY/Iy3gNpXVm6KdLmOzgOaBXLQK7
-	 DC7V5GOWS3df1VPSegQCK2jLb0V/MnYXHdN1BGHUoMjdneGU+Ss79PbLltNFQ9rZyKQ==
+	t=1796577645;
+	b=xor2iLmPU6zgTT8Ae1zsLO3MZR7/EeMgBUKMhQtYt3Vn/smZSxi3vInylr4GWZ/O8PyB
+	 O6OZoN1qDl8OEre7xJjEUpXVD2iYnb1ZtiL5UHX5t5z0ixsKnSQR6/DzFlwjYHl7YlezV
+	 Tx0lEmTBM3EUY+GV4HqMT0K46lKzWn0AX3gbSVNkDmnnLj103xxIKd6HvBHvGjS9QHNev
+	 4Y0fCFbrltEuBAZIjAVHglj8ImM1NTVnuXHIUYEgoZeix458VTThiM+huyS8iBVN/gdbJ
+	 PsC1EsJuwB8KsienRTPGR7T+3e1ERAH8upW2DPhWcm/GWPJVzu6OpUn7rhCRTlOaSQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577645;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=wtG8cH/+r0YQluLYUBKhLEgAQA0gQhkf9dN4/kRcau0=;
-	b=IzpZuR0Y4lqT74qazwBwuHJxezAhmLXLcg+K+u0tVtefE+KsBoajYHVCnqQM6hBlmzbD
-	 gqCjvdbTT3k52llzg+srJPBKGV3KYE3dTOR7Q+t3Ka0SpMkNvhHO3HbNq3p2ALnAhfQH+
-	 M2miDyI8Ey5IlX04zvnjNfRADpHvjDb8pLdqslGEe7PlTuGAGViHDLn4NzyXjWdD261Nm
-	 4OEFzzmQoefFU0EEWzhpRERaiBKBcTOHkckOhnpHgJmAYiTBVAg97iNcm0OO1nHmcS23a
-	 T2FnjPocC4/rEHb089ooijR3EBg3bbpEoyv6EbERQMHIVqVPODHDcZQSIepdLasVUUg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ROYXeeGF/sLWnbiFccXivsibL6i2Q//tPKLl8z8vQZQ=;
+	b=e//w4fxCdTS/ZDh4OAOfe9ilb4CHrSHMYj6BjydpRRq2guz4F5yRnU31EZy/Rvd/Vssy
+	 KmRWDSAIOG9YCQ+HteXC7d1UDpDy7F6xDjUs0FCleV/HSWlUNSrckAYP7JE503B++DNIO
+	 wfnjg5JnsgNPab8qEHd193CMvujIXlpZyv1phXyb63i5PHPPVCWOSwbjYhBoAMyjKIm5c
+	 5lUA7zBv1mweuGtz3KrWRj4zMNaMZJi0ikb3U6LH1o/gSwlQmF6D9RfQG257JOVljDqxw
+	 onYirAezKxJrGoyhuam9+88x4cA2rh8c2lIfUtRc3+Vj/mbzZEo84Vxg8nGtTzDfs3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jdoz++Qj;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Io7Tko7y;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59500606A335
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:20:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59500606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC8B606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BC8B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jdoz++Qj
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-49e5451d6a5so2468239fac.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:20:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Io7Tko7y
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so5249369c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:20:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796577640; x=1797182440; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wtG8cH/+r0YQluLYUBKhLEgAQA0gQhkf9dN4/kRcau0=;
-        b=Jdoz++Qjtfex6p5owRm4S6dwlx5BrHkVlO0DiwUdUIHJ72hydtmSV3Dqyxy8Syhfvd
-         RRiwBWfmvyI8eZfnXOfcKsHKwfh0H6oJ9BvVhlrIsx9hpZSfeimqNHTk26pqOqnDiIgn
-         YAM/CGcd5UigD9QLT65jP3TOz5K+AR09875xpBbmx4qTBR1bIBDSl+OhW6d5hySBtCmh
-         VF5b7NAL3mXlwBonyQctJjSPm7HWznCkcisMULpeUYsFWNsSuqMl//YxHcg7B0i2Sb+B
-         rjJWYtZN/EK9dRbo3ScynommNzVFOLeUY87oG8GwyU7RjS84YwwLUwxEM8HxDmDFXixB
-         ak5g==
+        d=google.com; s=20260707; t=1796577644; x=1797182444; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ROYXeeGF/sLWnbiFccXivsibL6i2Q//tPKLl8z8vQZQ=;
+        b=Io7Tko7y5XmtvXC4GKnT3YZQHBBqBswckCcXLr0LNwFZK4PjbzmEtW1opSwXRy/fLa
+         M5RLiAFSJkxsYdc1PI/czlA4WbknOvw76Mhsu8tyDo9gUWB1yda2mfTvrDQ9fiiciDkp
+         kVtCvVXRHXh2R3MWIeG48VX7QTcmcWxACy61ET+0Sn1n9kRzglRxB8X0Gc4g/Qy8cs0f
+         oKRk/2y/mfUwFqeQt5+sDqvP3aCV/UvbNTBdBdxBb2Knta1afa40pG7+pQTZHO94/72h
+         hOOWLX5A6dIFMzPgUzV6ADgBZhrGG2MujK8ob9RWRBzmpRh0LXR21gNeFffxm4EGIY3A
+         i4HA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796577640; x=1797182440;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wtG8cH/+r0YQluLYUBKhLEgAQA0gQhkf9dN4/kRcau0=;
-        b=jryZelVk90TGGIpvGeFGDk2Qo3TZiaAukpoS/4CF6h1JhkcTiI92AXcEMBc5eTqxE+
-         GpTvtVq2xr9rYgGRvqZa9CDf1IciPglKqk5y1VcPGP58j9KllXKTTpvwPFCUmqCBuukt
-         qA2MBVHMw/j31SD9FCYL2VFvCpPojPfwNkYK0w6lHSbiR5jcia7cuNNa6MR9eHKyuPxW
-         T8AZpHQ3ql342PCjt2GhGgPhnp7YxW3h7pjBH0SJh+QFc5Mn/oYZ/s2WXVNGpLUjdNdt
-         B5HjGbF/LHFyhc1pPVmRDTv7de8ai4thG6oG69FvBF0jicRZyitVpgS6QLZTMLOKqW5x
-         AL6A==
-X-Forwarded-Encrypted: i=1; AL+hErFo5EDo9zeXFccF4Ys+7SOVlu3s9GDNHn/ohA3l7WCa/EEd95Cfp/tIZP7adwlvsMd2T4OstEiNr5OgMdE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwpO9z7cldvWtFrs32cQ7EqudGuDMkEJmuRw+AyS0GPLQqhxiS
-	L62RM070SAOHzeH7vFJDxA+/sLbfxB3K5Lpymi2gG3Lfn5XfUAvcnT/V8CgZpqtPxc7CxLS0ra6
-	DtsQzSdopcA==
-X-Received: from oaccu26.prod.google.com ([2002:a05:6871:c69a:b0:46a:e400:19f4])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:1c7:b0:4b5:9cb:5a1e
- with SMTP id 586e51a60fabf-4e3cb7dfb03mr6653514fac.0.1796577640019; Sun, 06
- Dec 2026 09:20:40 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:20:31 -0800
-In-Reply-To: <20261206172031.3905475-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796577644; x=1797182444;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ROYXeeGF/sLWnbiFccXivsibL6i2Q//tPKLl8z8vQZQ=;
+        b=iMFRnoEpH3TwIX2f3ayGDxH4twj9INgGDnEYergaQn16kEiZrXc6iGMny/qQHPHT3K
+         mzloi2tc+NDi4KiSlJidyHZj7HE0zf3CrA/uNaM/OxC3SJkKnD8PXuUKXFVeoSYKrNfJ
+         T2kE60LZ8MhTGz8Bb78+Z5QZmd8zIHxEhW/TYOlT7rQxzpMI01253XiG2JXAq/zvzsts
+         vmVa/LKu+SFG1CAVDyvt+IPUJNF+3SswLB/6WdgtaGMRskO6L0wZmLzJOClA7TFvtm4A
+         wq4rBg23xZIUJ7TdWC2z+GyHN4jM8issiR31OZBQmrLdMg3RQuFmUo4pFViGs27+iiTN
+         kV+w==
+X-Forwarded-Encrypted: i=1; AL+hErHRk3LNbNrFGp0g2I40/hIbhrRBtAqBKEIoDRq9Dst74N9KAR4DDxEBacV2Q7Pmr+23Vj56TFHtzuBZ9dE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8LoTvM+34JTxe6dFYk6byKcvhbpuycv+p/r88SUA4qui0DnsRs
+	IrvEvSr7sY5EhN+cMaYcRIdvzAo1X6trRNEadTnarX4U++bFWwnOAYTJU2/SF2Hc1v2M7LXFNpd
+	H5gBsotlzGA==
+X-Received: from dlev17-n2.prod.google.com ([2002:a05:701b:4651:20b0:1b2:4da6:71c1])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b14a:20b0:199:4f68:7710
+ with SMTP id a92af1059eb24-1b5d7064481mr7655319c88.2.1796577644080; Sun, 06
+ Dec 2026 09:20:44 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:20:40 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,36 +76,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261206172031.3905475-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172031.3905475-3-irogers@google.com>
-Subject: [PATCH 2/2] platform/x86: intel_scu_ipcutil: Set .owner = THIS_MODULE
- in scu_ipc_fops
+Message-ID: <20261206172040.3906027-1-irogers@google.com>
+Subject: [PATCH] scsi: esas2r: Set .owner = THIS_MODULE in esas2r_proc_fops
 From: Ian Rogers <irogers@google.com>
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Hans de Goede <hansg@kernel.org>, 
-	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, 
-	Mika Westerberg <mika.westerberg@linux.intel.com>, Andy Shevchenko <andy@kernel.org>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+To: Bradley Grove <linuxdrivers@attotech.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-ipc_module_init() registers a character device via register_chrdev()
-using scu_ipc_fops, and ipc_module_exit() unregisters it on module
-unload. __register_chrdev() sets cdev->owner = fops->owner, and
-chrdev_open() uses both cdev->owner and fops->owner to pin the module
-while the device is open.
+esas2r_info() registers a character device via register_chrdev() with
+esas2r_proc_fops, and esas2r_exit() unregisters it on module unload.
+__register_chrdev() sets cdev->owner = fops->owner, and chrdev_open()
+relies on cdev->owner and fops->owner to prevent the module from being
+unloaded while the character device is open.
 
-Because scu_ipc_fops omits .owner, both cdev->owner and fops->owner are
-NULL. Although scu_ipc_open() calls intel_scu_ipc_dev_get(), that pins
-the underlying SCU IPC provider module rather than intel_scu_ipcutil.ko
-(CONFIG_INTEL_SCU_IPC_UTIL=m). Consequently, rmmod intel_scu_ipcutil
-succeeds while userspace holds an open file descriptor, leaving
-subsequent ioctl() or release() calls to execute freed module text.
+Because esas2r_proc_fops omits .owner, both cdev->owner and fops->owner
+are NULL, allowing rmmod esas2r (CONFIG_SCSI_ESAS2R=m) to unload the
+module while userspace still holds an open descriptor to the character
+device. Any subsequent ioctl() on that descriptor then jumps into
+unmapped module text.
 
-Set .owner = THIS_MODULE in scu_ipc_fops so the character device core
-pins intel_scu_ipcutil.ko while the device is open.
+Set .owner = THIS_MODULE in esas2r_proc_fops so chrdev_open() pins
+esas2r.ko while the character device is open.
 
-Fixes: 5369c02d951a ("intel_scu_ipc: Utility driver for intel scu ipc")
+Fixes: 26780d9e12ed ("[SCSI] esas2r: ATTO Technology ExpressSAS 6G SAS/SATA RAID Adapter Driver")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
 Context:
@@ -122,21 +116,33 @@ Context:
 
   [1] https://lpc.events/event/20/contributions/2392/
 
- drivers/platform/x86/intel_scu_ipcutil.c | 1 +
+Notes:
+  An AI coding assistant helped scan call sites, verify Kconfig tristate
+  eligibility and Fixes commits, and draft the changelog. Build-tested
+  as a module with LLVM=1 (x86_64 allmodconfig) and checked with
+  scripts/checkpatch.pl --strict; not runtime-tested on hardware.
+
+ drivers/scsi/esas2r/esas2r_main.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/platform/x86/intel_scu_ipcutil.c b/drivers/platform/x86/intel_scu_ipcutil.c
-index 69b36ce41fa2..42092b4bf1f5 100644
---- a/drivers/platform/x86/intel_scu_ipcutil.c
-+++ b/drivers/platform/x86/intel_scu_ipcutil.c
-@@ -125,6 +125,7 @@ static int scu_ipc_release(struct inode *inode, struct file *file)
- }
+diff --git a/drivers/scsi/esas2r/esas2r_main.c b/drivers/scsi/esas2r/esas2r_main.c
+index ada278c24c51..fa9c2d855a23 100644
+--- a/drivers/scsi/esas2r/esas2r_main.c
++++ b/drivers/scsi/esas2r/esas2r_main.c
+@@ -608,6 +608,7 @@ static int __init esas2r_init(void)
  
- static const struct file_operations scu_ipc_fops = {
-+	.owner = THIS_MODULE,
- 	.unlocked_ioctl = scu_ipc_ioctl,
- 	.open = scu_ipc_open,
- 	.release = scu_ipc_release,
+ /* Handle ioctl calls to "/proc/scsi/esas2r/ATTOnode" */
+ static const struct file_operations esas2r_proc_fops = {
++	.owner		= THIS_MODULE,
+ 	.compat_ioctl	= compat_ptr_ioctl,
+ 	.unlocked_ioctl = esas2r_proc_ioctl,
+ };
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+prerequisite-patch-id: 966f215f53d656dcba12a732318ffa81f727cb40
+prerequisite-patch-id: 4ee682f4a68b627e44d1974ad553f2575020cb9d
+prerequisite-patch-id: 26f9350dcd783c8ffcac88f7e3e2f1d028a199a5
+prerequisite-patch-id: 982ad0108955f86a3cdc1e2cfe8e15dd9574f8b1
 -- 
 2.56.1.915.g69d5ec7298-goog
 
