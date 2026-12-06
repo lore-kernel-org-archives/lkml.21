@@ -1,97 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584388;
-	b=0P7doc+b01lENLazivh/liNRBpNRfBQ673eP0CGuc28j+jsPTJHI7duYPRMGAtLFjLwj
-	 WhkHuN1ZI1waHAHynC+KcMLfEr1aZZ/t7szDjmbRBOJxVbP5EzCszJrUp5oIeDpYQWe9/
-	 9UF+2kjDPYPY30N3gOq0zLI2xVR83bNawVcL7YpntbidsYXcYamrPq3J6Rzh6YnHck/ff
-	 V0M1ckBURlqqJM7HxpFVm/NGAb7SHLIq5Loe/E5hbgR/FADfpgb4xt9y7K/4ZPwTivsb+
-	 3lpzXPXO7yK8MpaFBursuFwtchUIjAN5Ov8ledx0B26liy8GS/NN3l0POoplDLVwBYA==
+	t=1796584444;
+	b=mE5OAVOyWgoLw5A5Ft/bdopqCDE++v6ZzFlpOa8IJO8rR7lK5HIB0GGVGcD5l4F1dz+M
+	 MPIiTrQiOewGlMOMQOePCqFeJKN/b63cCnO35l9pGrxRN95abIo4gD4r1ns+KVQocHODh
+	 4T014wvc38B9KsehCdNrHs/bc2tFWKQb1NHJwYOubWd0i6oo2LgfGnWQCuUy5I99H+pI1
+	 XSkH++6s8dgkHjECqZ2fw/fI8U3Hhzsqz7lPhnxBlfoLlmhvBqN+wCgSerzQ/o7SS4Ghq
+	 sFw/bA0ZaTKCVqhH1aRjqzFYK9v/RfAjjH47Gp6pLkwVy+BRkvhW1wV6TH/927zyjvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584388;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FOK9R4vUE5dHS/oxpuZ8Z0XKzWF+5330TiM7E8ETy04=;
-	b=p4pO/ZzdEsdtb8E/wlVi2WAXprp6Btsa13/VFKYzSTzrNU49o0pu9npwT62m8QSp630t
-	 k3aozLGwWUMu1JAQAW++EO6uyTVthjIM+uaQVO6N4DozIsXqUOk88mCYwG7Lchxea9Af0
-	 r7DinTxhGDWOLctS4RP0f8+jUWx6DxxFNqsgaLErnzmpSTEz7bzxolWJR99L83MT4y93O
-	 O7elG6qboFZCiGKFKp9RV8hgG7lS3L7SjCXrt0IxLR0U0Sh8YcBbIvddXdxHjvuiwdq1F
-	 8dmCaQEcAnQnALojBOlvFOAqR2519oq3zFnQOytTMNIx+LVKjIGQ7wKYRzkQnBLc8KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796584444;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=U7r6rNdq04OEqeXkgRXyUuKy0Pa+qLTU8CJOrh2XfPQ=;
+	b=zzOS7U2l7BNeWMFGX4EC/z5a7c4l4K1xhKjTtKfBN3ITS4Lh5MfeirueNtZjNb5F5xx7
+	 XEtxiysQC2aULyyOf7VLG3RQjg0TfooADujciIjxi9aUCQ+6hxIgHy7hZ0gmtBCiQZwcH
+	 +Oi1zDX06qs2exFov/TAICqZMb+FDVqUvRddGhefBk+LQvKAAUXCe6uEraxjrXazw0TWX
+	 dGM2WjG+C1qu7wcSISqnoKKQoYbZcJYTVB+fgmKK30K68iCM3VUw4/PgApnJmAsrkkRa4
+	 rbyEabKke7pGVqNODH9yhZbvzGASETMeor1lBVEII5PtS77GZoL/I/cLhnL4YYgkKUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=fail header.from=linux-m68k.org;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NrcYQfZa;
-	arc=none smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	arc=none smtp.remote-ip=209.85.221.182
+Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EF1606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61EF1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE70606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AE70606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NrcYQfZa
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-86210f31496so1723875a34.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:13:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796584387; x=1797189187; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FOK9R4vUE5dHS/oxpuZ8Z0XKzWF+5330TiM7E8ETy04=;
-        b=NrcYQfZalIzi2+zWz3dFkd6/KNzSCq5nVkgbXmdWLV2Xt8RjsfaA9RhWciVTzTekjY
-         06rfAfQhjPb7Os8t9hzJSs7wHV1SjVRpyIMYARri1sWapiP9tCDjVbR0GXzubUmEggab
-         U4mzICuLx2DGtIiWuL+6vDZaVpQCKNPTFDtNpk5nRh/wnSxUrViPc3fzDw41wJ0e+Ftt
-         8iEhb+15gRGS1Chz5HK7N6P1R0mrhA7a9xSOy3laSgSQC0Y39WcRuQWA47vli93oiUZO
-         TIvDE7TMIsLi8kzONhkrEQ0BPdhufSZSu6wMwS4cz89cJTXpZXwirLuYfPIb6eS10yiT
-         0n2w==
+Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f01ca4b3d9so721649e0c.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:14:04 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584387; x=1797189187;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FOK9R4vUE5dHS/oxpuZ8Z0XKzWF+5330TiM7E8ETy04=;
-        b=W8NBBHJ7Vz2u4LqxnW0AiMr/qBObS4u2enVE7vAWaWRR/ePEwRDLidyaWeN0nyK+Cq
-         C4xlSTew93nsIC/SCMmbASvs3+u5DEXYHP2LFhuP/R0RKgFajMLr+3mxf6xpaz1RTGe8
-         6Esi9gjUk7DPO6eJIUb+kM9EbLLq2yF43eUpzaxDrq9TgXPbJNwUwiAboCBQ5WSDMTp+
-         FBFGNw5Ce9flY2hqLVauxpfHqzt7wwhZ6yYARaDIjQRkRITPIbDZPbTKwhTctFoIKCaZ
-         beyNNtzj3t+9Mopil3TK4It3z1cQ7BFDLjjjuKJvSXMpf8mjkoDNlbMrUCQm1N/bjQ5J
-         Vw7w==
-X-Forwarded-Encrypted: i=1; AL+hErEnHWEELLNIZQE5dPEqn+HLJhKD8VsCQ3LHxXapizgTJr2wRMJIemBsMWAYTqgBTkTVJnpYirln1+Cp2x8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+C0UtpTmBANuxjdq8zvKDWk7fLtrayDdQHiYZtwY2VvVPVuRT0
-	j+dvhm1PVAEts9lxVGjBHbLQtPj0DFw5CK/Yv3U8OFbmJcw82qDFckc3vIB3iUIWaB0=
-X-Gm-Gg: AZFdTZfFoy5eehw32pucUPdgOVdN1hBrhqC1GMQaTrxyI9Wxa3S1bk+rhZ0qKSqwM5x
-	v7KtWiF0ntytjpXIr56c7nKpqc59Q2N2hT/gtUA0hRJ2GuZeWrqpw3CN0cguvVFHP2Wa9lPg3KA
-	cTaYABnBIajkKaCmhpkGJPBX2dOKtH5Iv3zM+mWHYJ2nCivuhKdvFAkuLM+CDdhacDBtEfSZotM
-	e1ZtW9vqE0ZaJ670i+5KTZ73Ilxx+Ys1xroqQOOF4bpGuPlW4El5oGU6JktArwc+i6s3ZXvAP1e
-	M51sG1DvMiDHzm/9ZFYHfl5of2px50y+p0ZdUlnHvIxAgTgUjl+RhW8W2kEtlHhR5S0TEbGsj0H
-	1tvVusPyqIx8FNsaluQX6It9Tg5Pd3hJso2LAXVdicxckBzMPNxcHHeun15vi55nnnuCL7Lsa7/
-	wRBM0woLQIC1a8GyRkkcPRsLJzNUfWzYnTFPE8s0ub3BA3ZRhPxPdSHxqYNaxMiKg9+NGC9ERBr
-	4OoOUVXsXQmivpd1htgEw/DdBgVjkMmax+Bcn6a3PpUTaL33ZuSBmb7FYd1kXb6Yb1QV35Qynrj
-	bXq5XEhXb/W4nguGpO7GwsQ58q62VufXdcLOLP93qOqmIA==
-X-Received: by 2002:a05:6830:640c:b0:824:e29:e00e with SMTP id 46e09a7af769-863f89bfa34mr8545591a34.20.1796584387180;
-        Sun, 06 Dec 2026 11:13:07 -0800 (PST)
-Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8312cdbsm8638151a34.15.2026.12.06.11.13.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 11:13:05 -0800 (PST)
-From: Will Porter <mrwillporter@gmail.com>
-To: Christian Ruppert <arc@gmx.li>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Neil Andrews <neil@androos.io>,
-	Nikita Tarasov <nik@tarasov.top>
-Subject: Re: [PATCH v3 00/21] ALSA: usb-audio: Audient driver and iD14 MkI support
-Date: Sun,  6 Dec 2026 13:12:48 -0600
-Message-ID: <20261206191248.3615867-1-mrwillporter@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206164605.3509988-1-mrwillporter@gmail.com>
-References: <20261206164605.3509988-1-mrwillporter@gmail.com>
+        d=1e100.net; s=20260707; t=1796584443; x=1797189243;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=U7r6rNdq04OEqeXkgRXyUuKy0Pa+qLTU8CJOrh2XfPQ=;
+        b=C0wQG1IfjB49ei6KBRHyPyXloVFWRpu7P1o+xnYfj59yVvDWdbuR/P3ooI1WTxQU6U
+         PmYYq50xkSlbaPFyx7TlMmQ1/CM68EZbf34Zm+hBxRpYE8/VDrqUEHWS1crgEy+Gzg8Z
+         WMJqUDx07o8GD1aPnnZmuzhd1jjm/evJDD3qWVnBvWyP3zK1+Br2Sk3QodGzH1TkuORt
+         jtW5ZpYWYScFKPRh1JUeV0Ov+O3wsmMARjno9EK9C+oIjAipTrRhWB52KVHMCnueKuQv
+         3JXWu36n4znyNAWA301oMH1eYkQ3Maqz82xCRSEDFMdrDeqe4l04x4BeUX0U9VJVcPdH
+         ZR1g==
+X-Forwarded-Encrypted: i=1; AL+hErFHElgpAbXbbAsZdPkX0tC3/d7bqlJ/odcylu+oYnwKTzvKmq68xw5oeQaTLHFIMrBxsqNGPJ2rFRKVPuA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcFuJQUyDAl3ZiFw3D4Adq3n4nxLhSYqxHNMhU7DfP11+EdtO1
+	UW+VVc0H04GSVvVb/olZlATRrjgZMmVD3DYY1IC7aDDX17K6YfjqVBMWHdbATKvZ
+X-Gm-Gg: AZFdTZdnEl6TE14UR9nQptFyvj8RwrL/T/76h3PAA+TGGO+Zdk5PRiCkMWzeteLo4YZ
+	s05AxNOR5METvMYH6CbhrQD4Fov52NjOI7l8gaQZ7+OSs//cagWcIQx7xYPuCFw8DovH9lFvUl8
+	CIWpbP618Tc2BSEeODnTwpr8Hj6MhhDzTleEcVEAfE0oKoDpiagkER+7Xh+woiSGOxusALUI0qQ
+	VW0BfXpWtvatW6ufB2lZDFtVv2x2taO7+zgh10rOF8rvY5iF3cZ5jJ5ORGVfNsX142KujghgheL
+	9JeNAjUywAw1Htwn43q06f7ft3MJHP27nRbxxZRCy2kGEwapgYLW1XHW6ZMqmYQ5bMKPZ2dN4Tw
+	BWsr5bp/Ou51jy6TGyJ3ilm5ZvSvyDhnQvq8iye/qr+qESD54Rno39LwIm2yptw+A4dlMvJD3Uj
+	YErHxN2Py0PzqXZmfM+n/3M4muz9R9s0woGeDsXbV9uFsmnSL8UacGGbx/FoV2NlaSaqQ3tTstY
+	eRZNAK5u59tFc2qdF+Q7QTLUjXdXAOfXkWyX8YoVaInMArABKOX1T1m7m+sMV5u6j3l08hm2vMi
+	PA4VipMup5nh3+E5VxMdju2X0DfWfcdHB1fvmk3X9ux7+W49NVwN89zNP9hAMP2oNg==
+X-Received: by 2002:a05:6122:6e09:b0:5ea:9218:eac1 with SMTP id 71dfb90a1353d-5f01d0eb986mr6884103e0c.20.1796584443062;
+        Sun, 06 Dec 2026 11:14:03 -0800 (PST)
+Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com. [209.85.222.52])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d39fd0fsm4726714e0c.4.2026.12.06.11.14.02
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 11:14:02 -0800 (PST)
+Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-98c7798ce74so515547241.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:14:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF3UT+py3WRtut+cvALpLPhJZmMAytJU8OA/Pjr0DsV3uLDXqvlWmg3u4s0yXRwZSa63tCZiQqYvnsY2pE=@vger.kernel.org
+X-Received: by 2002:a05:6102:a19a:10b0:7db:1890:ba72 with SMTP id
+ ada2fe7eead31-7db1890c03cmr761676137.14.1796584442724; Sun, 06 Dec 2026
+ 11:14:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,94 +80,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261106233105.281683-2-blum@kernel.org>
+In-Reply-To: <20261106233105.281683-2-blum@kernel.org>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Sun, 6 Dec 2026 20:13:50 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdUCtrTDd5vHr2mEDiQ=HAtqT7HUYtMAj1WvQjQWA9Miig@mail.gmail.com>
+X-Gm-Features: Aa3M54rv-UzaikGZDKvja-fZkjXmEkUjusAxmuu_rxdYvgMsti5pyfvyZyUftiE
+Message-ID: <CAMuHMdUCtrTDd5vHr2mEDiQ=HAtqT7HUYtMAj1WvQjQWA9Miig@mail.gmail.com>
+Subject: Re: [PATCH] m68k: atari: Use strscpy() in atari_switches_setup()
+To: Thorsten Blum <blum@kernel.org>
+Cc: Michael Schmitz <schmitzmic@gmail.com>, Miro Kropacek <miro.kropacek@gmail.com>, 
+	linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Christian,
+On Sat, 7 Nov 2026 at 00:31, Thorsten Blum <blum@kernel.org> wrote:
+> strcpy() has been deprecated [1] because it performs no bounds checking
+> on the destination buffer, which can lead to buffer overflows.
+>
+> While the current code works correctly, replace strcpy() with strscpy()
+> to bound the copy to the size of the switches buffer.
+>
+> Link: https://www.kernel.org/doc/html/latest/process/deprecated.html#strcpy [1]
+> Signed-off-by: Thorsten Blum <blum@kernel.org>
 
-sashiko-bot reviewed 11 of the v3 patches. About half of its points
-are about commit messages and Fixes tags; five share one missing
-resume callback. Below is what I'd change for a v4, and some
-questions for you.
+Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
+i.e. will queue in the m68k tree for v7.5.
 
-My patches:
+Gr{oetje,eeting}s,
 
-1. Patch 16: the comment on res says "0 = 1", but with 0 the control
-   shows the raw device value, and with 1 it counts from 0. I'd change
-   the comment to "0 = raw value".
+                        Geert
 
-2. Patch 19: the commit message says that the driver reads each
-   crosspoint at probe, and names a force-set flag. Both are left over
-   from before the cache rework. I'd correct them.
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-3. Resume (patches 12, 14, 15, 19 and 21): the driver sets no resume
-   callback. After a reset-resume that keeps the card, the write-only
-   controls are not written again, and a put of the cached value on a
-   mixer crosspoint sends nothing. Patch 21 also drops the restore
-   that the generic FU 12 control did on resume.
-
-   On my iD14 MkI this does not show: on bus power a suspend
-   re-enumerates it, and on mains power it keeps its state across a
-   reset-resume. But a host can also reset-resume a device that lost
-   power. I'd add a patch 22, a resume callback for cached controls:
-   - readable channels (the mixer): clear the cache, so that the next
-     get reads the device and the next put compares against it;
-   - FU 12 on the iD14 MkI: send the cached value again, as the
-     generic control did, so its behaviour on resume stays as before;
-   - other write-only channels: unchanged; their puts always transfer,
-     so a restore from user space repairs them.
-   It takes a lock of its own, shared with our get and put, because a
-   generic put holds mixer->lock while it resumes the device. A
-   transfer error does not fail the resume.
-
-   Apart from FU 12, this follows the vendor: in USB captures of a
-   resume, its Windows driver writes no mixer or control state, and
-   its application writes that state when it starts. On the EVO4 only
-   the mixer is cached, so there the callback only clears the cache and
-   sends nothing.
-
-   The cost: after a reset-resume in which the device lost power, the
-   mixer shows the device's power-on values, and the other write-only
-   controls show the last values sent but are not written again. Only
-   user space can write the user's values back, and the usual udev
-   rules run alsactl restore only when a card is added. An
-   alternative for the mixer is to read each cached channel on resume
-   and write it only where the device differs from the cache. Would you
-   prefer that, or the simpler version?
-
-   I tested it on the iD14 MkI across a system suspend on mains power
-   (card kept): the driver sent the four FU 12 channels again without
-   an error, and the mixer reads went to the device. An earlier version
-   that sent every write-only channel also passed on bus power, on a
-   port where the host does a reset-resume (USB reset, card kept). The
-   device kept its state across that reset, so I could not test a
-   resume after a real power loss, and I could not test a runtime
-   resume.
-
-Your patches:
-
-4. Patch 10: the boolean get now returns 0 for the channels that the
-   device does not have. On the EVO4 this changes Mic Playback Switch
-   channels 2 and 3 from on (unmuted) to off (muted). Is that what you
-   want? If not, I'd read those channels as a device value of 0,
-   which gives the old result.
-
-5. Patch 14: the bot sees a race between the get, which sets a cache
-   bit, and the UAC2 status interrupt, which clears it without
-   mixer->lock. The iD14 MkI control interface has no interrupt
-   endpoint. Does the EVO4 send status interrupts? If not, I'd leave
-   it as it is.
-
-6. Fixes tags: it suggests one on patch 3 (the access flags move out
-   of the info callback, which also fixes a snd_BUG_ON) and on patch 8
-   (the length check). I'd add
-
-	Fixes: 025877a3833d ("Add Audient EVO4 mixer quirks")
-
-   to both. Patch 8 comes after the rename, so a backport would need
-   adapting. It also asks for more detail in the messages of patches
-   3, 4, 5 and 14. Would you like to change any of those?
-
-I'll wait a few days for other comments before I send v4.
-
-Thanks,
-Will
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
