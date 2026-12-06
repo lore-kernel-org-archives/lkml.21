@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577719;
-	b=0uGoSiRuxmTX/AJpD99lCXuBLWB4KwYyg0UGqDYFmabpxq21qaOnZ950lHVATitd0wSq
-	 g1avwmIFwltyjSeh3VflekEy303XBjV0saWBOxegkGRkcCYJwmROv2PUdPRhVVXx4dCwf
-	 o/Z9WufmBlwYyLZssnw5H87ce4i4Zn5wmBS/K9Z0y70jYYUtkfVBIKhqs8EC5Vnz14x6G
-	 55zTwh3j+jaxGWhh93xyqvuJuG5ENUx5FmWrROpaFswvObjA+HdpH1VIOwyQcmetS9fvp
-	 TAg0Y4hAsT26cO+F8u5jfeEYOkkwkZGtLdhRrpWyeD4jDjAaDj/i65vipXie4UJxLNQ==
+	t=1796577742;
+	b=s31xkqlBMGKoY/UQ5b+eMwU6yrsi3QNbpVsdFDUIlVjxcEpwTGBD8PT5MHhCTiOmCU6o
+	 /JrWWdalp5sz9cftsGLE55hBxV7UvQYmu4i8aNNz83NKZVLThQ24EEPRCkAmcvSB4IsK8
+	 5eJDJsEwqST5TM/SJ1BEANIzNMVSgi22AYiXz/7+Xb3tJ/Wr68ArlYkdUHyuUYUoJG02W
+	 vtq/Gyw1eA3DGyUGfoAXVzVi15+LgGARRWPpErrlZkINpHIBHZnAeySmxawNRt5bnk5Sv
+	 Jw6QOcTQz4acgDNhdqa3fiLUfy65GKJVKsUtr61pn83zzEQNBFPtpzzMisOZCxJTyGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577742;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=LnrEK8ECh3JXTtZOVEwYEaZS3X24hMvIrxmefAGDXrI=;
-	b=Jq1dpY1O11ktdzKCQakPvM2iS79wCNYLXZZ4zp0gf0WRqTMogSHyr1EIj9dYvCa+B6K6
-	 A2cW5JKiO3Lyz+oLZXMSdtx5YkME/2+b95JqidiaeyCNBP5BQxWPOysnLnAeAp0/JHuEG
-	 Ji5B9y9uRexbJwOufIm/bCp38tDMNXnggu266t3eUl9Uv2AKC8AVKv+pA/LA0vW4qQObb
-	 dD/4CWhQXvZgXU26bp5U/PllGtBiyO8Z297dUX+rjXDCpo4dHft+6vVjl2E+kE7N4kehT
-	 CGq2ih2wkb5frL9fOJ1SE0gdgk1xwwa+VqPpIGJoONeZ1We0ja61pr4+0kmKJ64NSFQ==
+	bh=hZh04KKHsimWh9KJeu76+BuFQRCo4s7DmysGPn0RXg4=;
+	b=2v3ry/cSiocs5ffnBgmDD5dr8Ir/Gdt2vNMxztGin6fWV+IIInn6CRgP82wbDvHFQO9R
+	 GXxj1kTQumkHWNtoyTRTNnw4Wgj0MXi+np27ruw6Vx0TlCLu70Ucfsay2CsimaGOyRJ33
+	 QwnUzGurVEgkas+zk8Q+ZhI69jFpZQ9T4ZGcpYJtWA777sVExmsIMao7XKIU8gAEilo4p
+	 QbQlWU6mUEk9dCj23BleManz6gJvaMpFAL5azActnBAawUAvOgoTDaIJ7Ud8n7Y5H3290
+	 k0oKGhr0Ejph80w+vuAemUGRCwxZpc1RZMIsWFSQfZ/l3ssdi9p2tuv/3lGe+ld7C/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nwqWKNcu;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jI2sq582;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFB8606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:21:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECFB8606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E22606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:22:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44E22606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nwqWKNcu
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f81059so2362784c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:21:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jI2sq582
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5b37993ecso9778846c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:22:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796577717; x=1797182517; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796577741; x=1797182541; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LnrEK8ECh3JXTtZOVEwYEaZS3X24hMvIrxmefAGDXrI=;
-        b=nwqWKNcu/URtZnzZoTfnap/UjB+tLPOBX1nWc+x9QpRfe5h7OJth+/skTWJ3pdmP/W
-         pmx4xaXnrP6EvOCYBuySoSsTIMXMT5sXZ2BEIfrtENEbxHhFRj3E1GgHVMqOisWUDBCf
-         32FdE3YkRY0pcT7MTuAFmBUxWIr8KUNCL/zSooilugGyjNp2K8C+cRbJkLnCfWShdOH1
-         veI6E0DL43gL0weCjdMvGK9s/drrDQXnrq8pwAdgTGzfsZgIKozlZJzKIlrnbbyNcG7V
-         V8R3VTOIrj69wpK9ewAwMknN8D/o4GkxOj8aAmfAUmVNAsma1fdEMy4Ja/DNZdKMQUm2
-         v5Kw==
+        bh=hZh04KKHsimWh9KJeu76+BuFQRCo4s7DmysGPn0RXg4=;
+        b=jI2sq582eXpQsMwMK3H4e8Etnc9n2Knzxc74wRhBN6oV5qoX2WSo3NDyalu2iqDQow
+         /TBKYcdoMpRphqX0lHzKmmm+1aNT+SWmc0hfgAUfs0WilSVozFfsS7UlzCT1A8Fx4/dH
+         i4K+4p3nQAV9LCn6iZfE37CNeL6i7rQ2vaKI9eI8VZeFW4HFG/ch390EbAymUrtt4Uzi
+         DAu7Ygz57waXx+6ztMiyKbm/4offPXqN5c9PpWgXU5Vplrs4SwCZbrnoBTjl0vIOR7lb
+         UmpYRf6OVCcQN8uQ0wFhq8UitWJyKOsovJwWGNqer2YzRKCwgxNsO0D2pnemofXPkxXA
+         XSCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796577717; x=1797182517;
+        d=1e100.net; s=20260707; t=1796577741; x=1797182541;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LnrEK8ECh3JXTtZOVEwYEaZS3X24hMvIrxmefAGDXrI=;
-        b=VwH5UMYNYFEZ1GLcREXsib7JsenWOvBirYqwgKnuJYvyU5pIAFEc4GEhVdEYQmeMr9
-         +taRuIUgzQJ2uFJjGIGxLVXCeCVrsrU5cDqy3Sl8U7WglRXC+U+YmP2nBYN+KQkLecut
-         lhkz/gHuTpjbw3iutws6CboXOY9se+Nw7cYGG1/S21DYEw96tsMk41Y5xdZdOhMhy4Oz
-         6jD4+uBa++Yj+x8gfnmqSHkeoHj18vPIX5kLtNGEZ2oj0ksurlT2BhTQdIKAicQjYGM3
-         BEroLY+WsXZSghafibmOWu8E+GtLdEOJ2Gim5117LnvpzrdIkTMeVqWj6q1F0IQps3tC
-         qSuw==
-X-Forwarded-Encrypted: i=1; AL+hErGw67pNY2Ogw1Lgh8SNkWaiKGtvscaCJkfQvR2oJ/lCU1yVxsD1jvAxYj5dT3xq9jvfLNiC+SwEfzWgEdw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/wFKAjQxTDnb1jKKa62RduygAYExfD15bVX+Z8IMImRjOQY5oQ
-	1VOXR0vHZwkMxy6m2CyuYsd8zQV4vTGo6PfRrhj+HanJZURuEN56DhYEkOkrsbBqTmilQICG30m
-	Gv+bkRQ1R3A==
-X-Received: from dlgo33-n2.prod.google.com ([2002:a05:7022:b1e1:20b0:1b5:cfa0:47ca])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b150:20b0:1b3:a22e:b74d
- with SMTP id a92af1059eb24-1b5d7262f43mr7423116c88.34.1796577716882; Sun, 06
- Dec 2026 09:21:56 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:21:51 -0800
+        bh=hZh04KKHsimWh9KJeu76+BuFQRCo4s7DmysGPn0RXg4=;
+        b=uLgFPflO2vb+LiZGIqMwTQOUTGJdv+WiFaDriJf9W13ciSui6xjyVTzr4Tq0hTkV61
+         437HHpQY7vOoighOtmX6Vc0bGnQt6LWqHiAJJElzWNsKzDkidBgb3RZp2x16t/WMS0Xr
+         RBCmipJ1OQwnQHlinAjk+jr18CuwfMjgDEwWNT2nSL1TH737VnZW9o2FihA9I/yhJChh
+         R+aKFJTbkfRBJy089n1FILFt7x7vT+UTdKpATTKbWandGp05Y4tnskT3PBYRlrAIBwRG
+         FEy9aTsI31IHcZ0PERb53puI+npOHlysQuBPAdAh6etTqybR16SE8ZAkX6drBgUdLCvm
+         Mv6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHyEr5+bdHLZeL45vFFUzIe6htJ5o0dLl3q7MykCZf06pXzzZFdTqDdvb3hQQoH7flZU2yHPHZYGlb3p2c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBi3lwCarp9bOLujEOZFlnyj90SWnzfuXaQR4l0K5DEc0n//TE
+	QnvvxnqnoKpGKrECeyAAG2itUyaAqWGbVWtZ3+rDJTpIDi7yo/eiGBgQl7QW3x94CfQ2FxyXV0w
+	3lRuZmUn87w==
+X-Received: from dybho21.prod.google.com ([2002:a05:7300:c695:b0:384:e0d0:f88e])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:1:b0:386:a554:1074
+ with SMTP id 5a478bee46e88-387521cecc3mr7762224eec.25.1796577741127; Sun, 06
+ Dec 2026 09:22:21 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:21:57 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,30 +77,28 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172151.3909847-1-irogers@google.com>
-Subject: [PATCH] ocfs2: cluster: Dynamically allocate mlog_kset
+Message-ID: <20261206172157.3910122-1-irogers@google.com>
+Subject: [PATCH] dmaengine: ioatdma: Wait for kobject release in ioat_ktype
 From: Ian Rogers <irogers@google.com>
-To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
-	Joseph Qi <joseph.qi@linux.alibaba.com>
+To: Vinod Koul <vkoul@kernel.org>
 Cc: Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev, 
+	Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-mlog_kset is a static struct kset in tristate module ocfs2_nodemanager
-whose mlog_ktype lacked a .release callback. When unloading the module
-with CONFIG_DEBUG_KOBJECT_RELEASE=y, kobject_delayed_cleanup() can run
-after the module text and static storage have been unmapped. Even with
-a module-resident release callback waiting on a completion,
-free_module() only calls synchronize_rcu() and does not wait for a
-preempted kworker to finish returning from module text.
+struct ioatdma_chan embeds a struct kobject whose ioat_ktype lacked a
+.release callback. During teardown ioat_kobject_del() calls
+kobject_put(&ioat_chan->kobj) and release_ioatdma() frees ioat_chan via
+kfree() without waiting for final kobject cleanup, causing a
+use-after-free if a sysfs reference is held or under
+CONFIG_DEBUG_KOBJECT_RELEASE=y.
 
-Allocate mlog_kset dynamically with kset_create_and_add() and attach
-mlog_default_groups via sysfs_create_groups() using kobj_attribute
-(matching o2cb_kset in fs/ocfs2/cluster/sys.c), so final release runs
-in built-in lib/kobject.c code.
+Add a completion-based release callback to ioat_ktype (the sole ktype
+passed to ioat_kobject_add()) and wait for it after kobject_put() in
+both ioat_kobject_add()'s error path and a second pass in
+ioat_kobject_del().
 
-Fixes: 52fd3d6fea44 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Fixes: 5669e31c5a48 ("ioat: add 'ioat' sysfs attributes")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
 Context:
@@ -126,132 +124,91 @@ Notes:
   LLVM=1 (x86_64 allmodconfig) and checked with scripts/checkpatch.pl --strict;
   not runtime-tested on hardware.
 
- fs/ocfs2/cluster/masklog.c | 85 ++++++++++++++++----------------------
- 1 file changed, 36 insertions(+), 49 deletions(-)
+ drivers/dma/ioat/dma.h   |  2 ++
+ drivers/dma/ioat/sysfs.c | 24 ++++++++++++++++--------
+ 2 files changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/fs/ocfs2/cluster/masklog.c b/fs/ocfs2/cluster/masklog.c
-index 5a30f73d8d67..bd8ce86ebdc5 100644
---- a/fs/ocfs2/cluster/masklog.c
-+++ b/fs/ocfs2/cluster/masklog.c
-@@ -83,18 +83,31 @@ void __mlog_printk(const u64 *mask, const char *func, int line,
- EXPORT_SYMBOL_GPL(__mlog_printk);
+diff --git a/drivers/dma/ioat/dma.h b/drivers/dma/ioat/dma.h
+index e8a880f338c6..1ca44d931e2f 100644
+--- a/drivers/dma/ioat/dma.h
++++ b/drivers/dma/ioat/dma.h
+@@ -6,6 +6,7 @@
+ #define IOATDMA_H
  
- struct mlog_attribute {
--	struct attribute attr;
-+	struct kobj_attribute attr;
- 	u64 mask;
- };
+ #include <linux/dmaengine.h>
++#include <linux/completion.h>
+ #include <linux/init.h>
+ #include <linux/dmapool.h>
+ #include <linux/cache.h>
+@@ -113,6 +114,7 @@ struct ioatdma_chan {
+ 	u64 *completion;
+ 	struct tasklet_struct cleanup_task;
+ 	struct kobject kobj;
++	struct completion kobj_unregister;
  
- #define to_mlog_attr(_attr) container_of(_attr, struct mlog_attribute, attr)
+ /* ioat v2 / v3 channel attributes
+  * @xfercap_log; log2 of channel max transfer length (for fast division)
+diff --git a/drivers/dma/ioat/sysfs.c b/drivers/dma/ioat/sysfs.c
+index ec5a90c7aded..5d648028a65d 100644
+--- a/drivers/dma/ioat/sysfs.c
++++ b/drivers/dma/ioat/sysfs.c
+@@ -88,12 +88,14 @@ void ioat_kobject_add(struct ioatdma_device *ioat_dma, const struct kobj_type *t
+ 		struct kobject *parent = &c->dev->device.kobj;
+ 		int err;
  
--#define define_mask(_name) {			\
--	.attr = {				\
--		.name = #_name,			\
--		.mode = S_IRUGO | S_IWUSR,	\
--	},					\
--	.mask = ML_##_name,			\
-+static ssize_t mlog_show(struct kobject *obj, struct kobj_attribute *attr,
-+			 char *buf)
-+{
-+	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
-+
-+	return mlog_mask_show(mlog_attr->mask, buf);
-+}
-+
-+static ssize_t mlog_store(struct kobject *obj, struct kobj_attribute *attr,
-+			  const char *buf, size_t count)
-+{
-+	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
-+
-+	return mlog_mask_store(mlog_attr->mask, buf, count);
-+}
-+
-+#define define_mask(_name) {					\
-+	.attr = __ATTR(_name, 0644, mlog_show, mlog_store),	\
-+	.mask = ML_##_name,					\
- }
- 
- static struct mlog_attribute mlog_attrs[MLOG_MAX_BITS] = {
-@@ -123,59 +136,33 @@ static struct mlog_attribute mlog_attrs[MLOG_MAX_BITS] = {
- static struct attribute *mlog_default_attrs[MLOG_MAX_BITS] = {NULL, };
- ATTRIBUTE_GROUPS(mlog_default);
- 
--static ssize_t mlog_show(struct kobject *obj, struct attribute *attr,
--			 char *buf)
--{
--	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
--
--	return mlog_mask_show(mlog_attr->mask, buf);
--}
--
--static ssize_t mlog_store(struct kobject *obj, struct attribute *attr,
--			  const char *buf, size_t count)
--{
--	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
--
--	return mlog_mask_store(mlog_attr->mask, buf, count);
--}
--
--static const struct sysfs_ops mlog_attr_ops = {
--	.show  = mlog_show,
--	.store = mlog_store,
--};
--
--static struct kobj_type mlog_ktype = {
--	.default_groups = mlog_default_groups,
--	.sysfs_ops      = &mlog_attr_ops,
--	/*
--	 * FIXME: Broken kobject lifetime (needs follow-up fix): mlog_kset is
--	 * a static struct kset in tristate module ocfs2_nodemanager, and
--	 * mlog_sys_shutdown() calls kset_unregister(); unloading the module
--	 * unmaps the static storage without waiting for final kobject cleanup.
--	 */
--	.release        = NULL,
--};
--
--static struct kset mlog_kset = {
--	.kobj   = {.ktype = &mlog_ktype},
--};
-+static struct kset *mlog_kset;
- 
- int mlog_sys_init(struct kset *o2cb_kset)
- {
- 	int i = 0;
-+	int ret;
- 
--	while (mlog_attrs[i].attr.mode) {
--		mlog_default_attrs[i] = &mlog_attrs[i].attr;
-+	while (mlog_attrs[i].attr.attr.mode) {
-+		mlog_default_attrs[i] = &mlog_attrs[i].attr.attr;
- 		i++;
++		init_completion(&ioat_chan->kobj_unregister);
+ 		err = kobject_init_and_add(&ioat_chan->kobj, type,
+ 					   parent, "quickdata");
+ 		if (err) {
+ 			dev_warn(to_dev(ioat_chan),
+ 				 "sysfs init error (%d), continuing...\n", err);
+ 			kobject_put(&ioat_chan->kobj);
++			wait_for_completion(&ioat_chan->kobj_unregister);
+ 			set_bit(IOAT_KOBJ_INIT_FAIL, &ioat_chan->state);
+ 		}
  	}
- 	mlog_default_attrs[i] = NULL;
- 
--	kobject_set_name(&mlog_kset.kobj, "logmask");
--	mlog_kset.kobj.kset = o2cb_kset;
--	return kset_register(&mlog_kset);
-+	mlog_kset = kset_create_and_add("logmask", NULL, &o2cb_kset->kobj);
-+	if (!mlog_kset)
-+		return -ENOMEM;
+@@ -112,6 +114,12 @@ void ioat_kobject_del(struct ioatdma_device *ioat_dma)
+ 			kobject_put(&ioat_chan->kobj);
+ 		}
+ 	}
++	list_for_each_entry(c, &dma->channels, device_node) {
++		struct ioatdma_chan *ioat_chan = to_ioat_chan(c);
 +
-+	ret = sysfs_create_groups(&mlog_kset->kobj, mlog_default_groups);
-+	if (ret) {
-+		kset_unregister(mlog_kset);
-+		mlog_kset = NULL;
++		if (!test_bit(IOAT_KOBJ_INIT_FAIL, &ioat_chan->state))
++			wait_for_completion(&ioat_chan->kobj_unregister);
 +	}
-+	return ret;
  }
  
- void mlog_sys_shutdown(void)
- {
--	kset_unregister(&mlog_kset);
-+	kset_unregister(mlog_kset);
-+	mlog_kset = NULL;
- }
+ static ssize_t ring_size_show(struct dma_chan *c, char *page)
+@@ -166,15 +174,15 @@ static const struct attribute *const ioat_attrs[] = {
+ };
+ ATTRIBUTE_GROUPS(ioat);
+ 
++static void ioat_kobj_release(struct kobject *kobj)
++{
++	struct ioatdma_chan *ioat_chan = container_of(kobj, struct ioatdma_chan, kobj);
++
++	complete(&ioat_chan->kobj_unregister);
++}
++
+ const struct kobj_type ioat_ktype = {
+-	/*
+-	 * FIXME: Broken kobject lifetime (needs follow-up fix):
+-	 * ioat_kobject_del() calls kobject_put(&ioat_chan->kobj) and
+-	 * release_ioatdma() frees ioat_chan via kfree() without waiting for
+-	 * final kobject cleanup (use-after-free if a sysfs reference is held
+-	 * or under CONFIG_DEBUG_KOBJECT_RELEASE).
+-	 */
+-	.release = NULL,
++	.release = ioat_kobj_release,
+ 	.sysfs_ops = &ioat_sysfs_ops,
+ 	.default_groups = ioat_groups,
+ };
 
 base-commit: f62fba71a846ebe59423bfd057af023b418935a0
 prerequisite-patch-id: 0c92fd08a2376cb98bfbdcef5ba7bcb32075d477
 prerequisite-patch-id: 1e2cd2b77bef1c236921c67ffb4806ee7cded3b1
+prerequisite-patch-id: 88457d4b66de450f7202f3723fd8a53cf0b82f4e
 -- 
 2.56.1.915.g69d5ec7298-goog
 
