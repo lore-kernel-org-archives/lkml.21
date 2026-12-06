@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592880;
-	b=PpSa0t+kIRARxCmVN0OxJBmqmUGOeB9skbqMIYziaJL4stzv4ztiEOKYw/cxEt5PDgpK
-	 F7lk/MEfGuYRl9gPJC2q6PKF4ikqWYlGDlttSz2L9MIZEtjK800FckdAu68mPxGeY+oQ9
-	 igts6PVdofS2JkVjG1M0rYJwRmlgD5te2uuZznXmPCq7vh1X+snrKvVtd2s0rWUUOXBWM
-	 qcH5JYUwXw1rs7HZeuvjHgR3W5Nlh8SgQJiSfNVBFrWvYrycPJQVrRbdBFla7BY0FdQoo
-	 uaOeq5XzxWJtqVomhzo0mTgl/gcuhOLnErVeHBFgNV973kG3lZmMcp2wBVJqgynkHQA==
+	t=1796592882;
+	b=ZCzagjG01ajPQqimzhz1WxeVwwg6lk+eIBScqqC0f1CaYH84Si3LSHe0ywgg+hgS7EEm
+	 9GYt5yzMekej8bWbFq8xV2Ckz2l+YBbOcvCiOlmwJku5AQy2D2fXf/Tc5ldK7op/f3hX9
+	 gP9z7fGb+FrfiUyPfstYFCXMNgKSRkP/ravxpDrtfthjoCbQ/cD1PW6FYQxbq8TqiX5j0
+	 ZLfP5H999XFfZrAj8nKddetp5kgmRE7pCoav6k5gZbvgr9LGg8xxPAgQel9EKzWzJrXuj
+	 inwA4EzZE1Ah6ohhQdd263b1smV8KXifRHFPvi75Pq+8kJ1kbPOGvoKRPoRfJbWzVvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592882;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+6ADfC50tyTyYnZ7pNdjA4HD5Ok5s+tF/NCo42vN7HA=;
-	b=3ewQUJfARR8SN93GhEzC7RXzDq1fnbp1pMd/SKLTLAIynyRPwz4SFFduL1OLfsCNWI0F
-	 PcCBk4UA6ZV4QYyKtkX4vagZ1s/hYDAfkixHPEplcqZ5KLkPMtE5Y0MW0HZtHqK0nTZV9
-	 47n8cgumXEjw6auEghWxFHbGuCmItnvP+0dTzFdQ/JuNHRCucoZfL1G5kehVbsmm9levO
-	 kDVPTVKnPc8zmZNXopp38F/hSNpvpvv/dzOz1diDf5Z93rEaVRrmsZ3/TdycEFgw1ONtQ
-	 4ydFwkL1NXshSaEUJXjUe/XYGdw4vf0HlWUxMwJXxJ6FJQLSx8/uvHbrGiq23iJZong==
+	bh=bycj/7DI0EHGw54agw7aWAqjMmeBMk+cg+O+tziEeKA=;
+	b=ATt8Q0tXmRYcSaWXeo9NHCK86staHJtVL+LU29DkdBolOCpcXy4ClgCpdhFDzfLhhD3f
+	 hV8IjGX71paIhPm2ZK42WOgYw7AW6fxDIfacJVoGl7fmmrgakusyYfTSmB+1tBs6KPEmw
+	 BCt/ducin9DP0p2cGWiUwNMRiJvCQQ+eRX9cpzcSGsbj4J9iHkYd3J8bvL1kMXLXOsrws
+	 HJeeBnm4CjLnjZ80dbhtxivEsvjrxXPz+jwrLS7g31RvIB1z1msa46BL0SaRGU7uAimeP
+	 0huKFsXZMKsPNSEw/MgFgqjGEPLY5jDAcAuGjytqTADz4GIcfQtTW+qicF/aOXCQg1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=b0YOueQ+;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=nLAAxmoK;
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD429606A691
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:34:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD429606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51684606A337
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51684606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=b0YOueQ+
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so2907227a12.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 13:34:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=nLAAxmoK
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso3653794a12.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 13:34:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796592878; x=1797197678; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796592881; x=1797197681; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+6ADfC50tyTyYnZ7pNdjA4HD5Ok5s+tF/NCo42vN7HA=;
-        b=b0YOueQ+MlSWiZWh56zNNMTfbEBG5+aLyOltrzFKSvGaeJ0sD0ixWYt7MMbofsPODf
-         FOR4XoXmrhO4TrXpFTlnCl7w4yjHcA/Z4XgvlyPncSQG4mfjH/Fcu3vAAsqPY4uDZ0Fo
-         KImRIWZrloT4Ixjh2GBYGYvbhY/JzWjQRAkipNzXeETPWifNMmh0DDismPxJIORGPArI
-         DmZ6LJgpC0/CIOBFsz3QjmnoWvepVG3u86LWthpYrUje6tZs4a7bxUz6d8H0dQz2d5X8
-         wt+VLMUduoI5QP/I3QbNfoajXAEejBIw1Wz4BsDYKIxNq5ECpEpMDeCmecE5dl73xQDY
-         RMig==
+        bh=bycj/7DI0EHGw54agw7aWAqjMmeBMk+cg+O+tziEeKA=;
+        b=nLAAxmoKqZJ+ZxlUe8cbXvw32ytF4JERM7zPQKMk22FA+ZEAHG05jcYRRiloxWvWrd
+         OZpr2opIMZwV8eU6e/ZawmCmecDFx7fddPH+hhmychYDwmRVNeSH7fxNiyxRTuIcVY0y
+         5uB6eeTW0M+aeGAhZb4MzjVRzrG33ib3tXB/BQw12EzgskH7+P4pCIQZyforAMx6AL4u
+         P24t1qoM5qR6042mrczb0vcc9goMa/QL7GqxO50LrmvAJJwF6F+9d8oBpQoiSHDO08B8
+         jAyY8kIwfzgCWwiHVs4moX9VXQ9lSL4+EZSQFeyNhkWuJ07bUohcfhnoNzYeO7UaYt2H
+         +lew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796592878; x=1797197678;
+        d=1e100.net; s=20260707; t=1796592881; x=1797197681;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+6ADfC50tyTyYnZ7pNdjA4HD5Ok5s+tF/NCo42vN7HA=;
-        b=cHJbmTJ64F+MyagBES+hzXekpNxbQWdmhMEsceMmKVNPg7DlzokFuSVfKIE0jGVmRG
-         7oDwOkCobmlTYBCtR362l8+LzW+P+RU2DnYTnjkKs6+U1Lx55iiKXWl51KejNw6ymJoT
-         DN7J0OtNJJKNOI5cpHj1AX99QLiKcv74ue+hVkU9a51aYQhjYFkD4ySeLfDbigCAQHr8
-         1P30tHYaw3QDcTrV1fXn0mHPlDxtUyIMYhh14oj8pk7qmqjj1YvCNxhd8wlgY9AvA6f2
-         9x0peMfpogHFpAt8mPXHxrgncHNwEdP3s/dec0gpEc2/YHeXx3PIC75dLWVefIQ24RyH
-         cFhw==
-X-Forwarded-Encrypted: i=1; AL+hErH5BOjqfU6mMR09ErikjgpjPxFUXVpi/Sq9zgfKWGNilj9hOXf9Jydm3Wx7vUHMo2L2ypmeaJ96bLBRqHk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGASAdo6p75Dfa1MGPKmPiPrEFAMRNE45nbSlPDTLBPrfWc8Bk9
-	lsJXWpP3l4r0IGvwkAL32N5NyxbtzU6pQED4OwKlLMzWMFCEvYWa4Hjki7QxZf8Ihw==
-X-Gm-Gg: AZFdTZdLOPEgFo4MwQwEfKbzvbmjDAVXWMDrbXQRGvcBYxeljIJD23Zh20u1iGUwtme
-	yt04HskAvTPuuhnJCtACELju025qvqbq+Hv/1iW6I/Fm/66AxgdcZ3AQpqh1uZbwJDcLtEAbjzj
-	skQCBr22s/+Kt5uRO4XeAWlMLE/iBdPnKLGDJCtuORAMwCRfIbnQPQxTJ8Wx0oW2icv8i9sykG6
-	lBGiBa1/N51d50MlEIOF0hJ4ZLBCO7uYIhb9BMA1C/1G4vxBbely1B9g4IUZcm6WE5XECFY/GY4
-	32L0AlKjhBJby7QdmzSgaXZgbM4dGshTVIGqGiRlVjcCusuZgn9hgmVHgUd7q3UYBAhDFXPJsdy
-	iILhxRh+EyXxm+UJvvDzMmeU0WxrCldq40Rxd09n5RkUzendyd43CiHiLz07PN05qA8hWpYcDpV
-	wtSn1lI3dF1wN0SuWogAX25ylxWAcLqWYx4yIG54ru2lBssYcbkQWEhp3oLBsWnpqZKvKj02yXZ
-	PTEjOp+SxTmRhA/2qn6NpzVVKmls4NR+Mwux/JyC2IA+9+5hX1Jic8tz4MxBJZoEXGZ1B4v2Oaj
-	IB5l4lZZnEoJKdTUMTIS/mpWlylivZjRjeCtZf+Tk3XIwS4epjzqo5FdeLxAojsdxoEJkOnlOKD
-	9hjSqu5rjvMK/VU4GQ9x8NCXQRKw4GnW4n41zY1i/X8gP9NzEo1DM4nmm5n9thdJpsJTgQxd//6
-	eqYBe3gVTFp2mTe++/yEBc66UOCH+h/5HWsPRxtirs2gRJExlBSDeqsKF6u+M6aDyv+7PQVIEse
-	ZllPconV/XEahwaN5PSRRtkf7B+2yH9T0bvRcGmxkQ3PLi7QnnIBQEO17CmcZSdMQAbwE/GrR6I
-	lG9VI3QW6i8ed6aUSJBJIlIB6DqINhDFJNJJFWWIRoZRMP68l6twFXOt+0bYkl7c
-X-Received: by 2002:a05:6402:e02:b0:6b5:646b:2c39 with SMTP id 4fb4d7f45d1cf-6bcc2142432mr4099455a12.30.1796592878270;
-        Sun, 06 Dec 2026 13:34:38 -0800 (PST)
+        bh=bycj/7DI0EHGw54agw7aWAqjMmeBMk+cg+O+tziEeKA=;
+        b=rDcQlw/IMpOG7Onea2L8X013nGnXzIgfBu+tG1BCciJDwKMx2pTVWmtmus0EiExZ4I
+         oO7n50HnQ/6cQrjUs7kgLBlLDJwyTWcUg2ZamsuS5N6+oEgn3UQQiIuwqKzwznjPr1fR
+         mhM2V1JuasrbrU9nAvOjELy/9rcz/ehpUytQ/siu21Qf88B4+fXGRA84CRdZkkvXEFmE
+         IFon3FTsS0Eaj0kC4uOD46rP4ZOnUgDyxORlmDCziobZf0XWVShX2qAaHflDh+JMvKZs
+         qgjXUMPNdkaZmHn86j7sv5quOIv3fEvGFN0Ea13JuMGqsDd+S5H8ZWAMX5jUB0uwuSEs
+         pFZg==
+X-Forwarded-Encrypted: i=1; AL+hErEpo8XbTb37i8PryOeED4D9gwVse2qVqguAJOqCxSmIwKJoviGZGbdX2zR1jGeejb/ELIquQsx+hAXhC2o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGaLMP3cy9gYaxzZ8LGLmEiX4L+1yu+LlwBmTyFCgVGVKrknX00
+	SF3RONrsmrZZehj+VqBpRKh2emwB638OdnLClsbzeV4adWF5i4zlvR+yU1C8ni2fsA==
+X-Gm-Gg: AZFdTZfF+8ELQeIvtC4NEGb3gHyAjIdJT6o24r6pkEGzTcC92t/7jqKEB6K2u3nf1+1
+	QNiUuarHPaNP/P1NNtRIR3/EOOmnkk4wLT30fgj56JyZhSZLW4DWjrSlmgWQX7WKXnD6DM3XYTg
+	wkCaD/4IoP+zMbPnIZX7qmA/+Wlpxgye+/pDzGtFaEIEwkju02J7xopLaRaihfD8+dYH4ERjsQ3
+	3VAXRiqqPDmy15ZJDr34eAnx3SLruX2MIUa+H09xm04MDt0MyUP/Al7Pq2jMrqwE7/wuCyXIeEZ
+	SqrZ6KhM1SuPy4naq2Dr5rgj0+Q6hJtd5VvtKSsdAtkMl/V1lC0eHslQMWm4NQdRa2cHwd4oNdR
+	rlSeHTQFy68bZ2M+XePOE7OU+wRMpZM7W7a1CUrVfQsmGyg92WDaNAWBd4HGE7p0wz0dITo4+Td
+	6Y1V8HOuYyjNbSuq81z4HDEDLRommyweJe5K41wP+w9vYk7M24cS0kRtIapyICOK5fQ3EeNRd9N
+	DR8vr7rJGXjBasJXDYRwj1ENdswHEtlLqulob1pmGTLNAyGRPgeNj9xDG5g0VmF391R4W1yhV/0
+	LoddBbiRBE/m3WJg2cPoOhSF5PZjQzLhcjPxIwFukDZj2+t+q0q0BAltsMArTqOP8k4X3d7sAeX
+	KhSHQyajb0j8O4ElPA2WX7MgmBpxg3d2CBHU+PjOGyQCl99IB/T/3NjphblqbAWWmf2Y0Mx1JRX
+	fZIcsVRzKq/nTYxz6i+RoQ6czosF8Ut832Rw6aMAV5wsL+ZrnttVjESZ2B3HmKmvOR7ZI8ratsj
+	M2irWtbA7BjbVOAIC/1cbHE08vhuB5h92HL2hd4kbqjbzCAgLywR8kGWDhd8kyfJANqiKJasBqT
+	M1SzFgpJUplb6Issozzh8d+wy1pu5/9kBqyvt1Qbmyc=
+X-Received: by 2002:a05:6402:1cc9:b0:6ac:bd53:d29a with SMTP id 4fb4d7f45d1cf-6bcc0bf908fmr4292758a12.3.1796592879917;
+        Sun, 06 Dec 2026 13:34:39 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb41a9sm2862046a12.5.2026.12.06.13.34.36
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb41a9sm2862046a12.5.2026.12.06.13.34.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:34:37 -0800 (PST)
+        Sun, 06 Dec 2026 13:34:39 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
@@ -93,9 +93,9 @@ Cc: linux-wireless@vger.kernel.org,
 	ath11k@lists.infradead.org,
 	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless-next v3 3/8] wifi: mac80211: clamp the AQL airtime estimate before narrowing it
-Date: Sun,  6 Dec 2026 22:34:28 +0100
-Message-ID: <20261206213433.2093409-4-julius@bairaktaris.de>
+Subject: [PATCH wireless-next v3 4/8] wifi: mac80211: need the band only for a legacy rate in the AQL estimate
+Date: Sun,  6 Dec 2026 22:34:29 +0100
+Message-ID: <20261206213433.2093409-5-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206213433.2093409-1-julius@bairaktaris.de>
 References: <20261206213433.2093409-1-julius@bairaktaris.de>
@@ -110,46 +110,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ieee80211_info_set_tx_time_est() takes the estimate as u16 and clamps it
-to 4095 us, but ieee80211_tx_dequeue() passes a u32. An estimate of
-65536 us or more loses its upper bits before the clamp: 65540 us is
-charged as 4 us.
+ieee80211_fill_rate_info() rejects every rate when the wiphy has no sband
+for the band it is given, although only a legacy rate is looked up in the
+bitrate table of the band. HT, VHT, HE and EHT durations come from the MCS
+tables alone.
 
-Take the estimate as u32.
+ieee80211_calc_expected_tx_airtime() takes the band from the channel
+context of vif->bss_conf, which an MLD vif does not have, and uses band 0
+(2.4 GHz) then. On a wiphy without 2.4 GHz the last_rate_info of the
+station is rejected whatever its encoding, and AQL charges each frame
+4 us unless last_rate holds a valid rate. On a wiphy with 2.4 GHz a
+legacy last_rate index is looked up in the 2.4 GHz table, where it names
+a different rate than in the 5 or 6 GHz table it came from.
 
-Found by an LLM review (Claude) of the airtime code.
+Check the band only for a legacy rate. Pass NUM_NL80211_BANDS when the
+vif has no channel context, and look a legacy bitrate up in each band
+then: its duration depends only on the bitrate and on whether it is CCK,
+and cfg80211 marks a bitrate as CCK in every band that has it. A legacy
+last_rate index cannot be resolved without its band, so that fallback
+gives no estimate then.
 
-Fixes: 7a89233ac504 ("mac80211: Use Airtime-based Queue Limits (AQL) on packet dequeue")
+Fixes: 8ed37e791960 ("mac80211: use rate provided via status->rate on ieee80211_tx_status_ext for AQL")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
 v3:
-- No change.
+- New. Found by the hosted Sashiko review of v2, on v2 4/7: on an
+  MLD vif ieee80211_8023_gso_fits() and the AQL charge used band 0.
 
-v2:
-- New.
+ net/mac80211/airtime.c | 52 +++++++++++++++++++++++++++++++++---------
+ 1 file changed, 41 insertions(+), 11 deletions(-)
 
- include/net/mac80211.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/include/net/mac80211.h b/include/net/mac80211.h
-index f768ef9184eba..ba16096fea3a6 100644
---- a/include/net/mac80211.h
-+++ b/include/net/mac80211.h
-@@ -1425,12 +1425,12 @@ struct ieee80211_tx_info {
- };
- 
- static inline u16
--ieee80211_info_set_tx_time_est(struct ieee80211_tx_info *info, u16 tx_time_est)
-+ieee80211_info_set_tx_time_est(struct ieee80211_tx_info *info, u32 tx_time_est)
- {
- 	/* We only have 10 bits in tx_time_est, so store airtime
- 	 * in increments of 4us and clamp the maximum to 2**12-1
- 	 */
--	info->tx_time_est = min_t(u16, tx_time_est, 4095) >> 2;
-+	info->tx_time_est = min_t(u32, tx_time_est, 4095) >> 2;
- 	return info->tx_time_est << 2;
+diff --git a/net/mac80211/airtime.c b/net/mac80211/airtime.c
+index d3b911fb711af..579e77f49e9d8 100644
+--- a/net/mac80211/airtime.c
++++ b/net/mac80211/airtime.c
+@@ -622,15 +622,34 @@ u32 ieee80211_calc_rx_airtime(struct ieee80211_hw *hw,
  }
+ EXPORT_SYMBOL_GPL(ieee80211_calc_rx_airtime);
  
+-static bool ieee80211_fill_rate_info(struct ieee80211_hw *hw,
+-				     struct ieee80211_rx_status *stat, u8 band,
+-				     struct rate_info *ri)
++static bool ieee80211_fill_legacy_rate(struct ieee80211_hw *hw,
++				       struct ieee80211_rx_status *stat,
++				       u8 band, u16 bitrate)
+ {
+ 	struct ieee80211_supported_band *sband = hw->wiphy->bands[band];
+ 	int i;
+ 
+-	if (!ri || !sband)
+-	    return false;
++	if (!sband)
++		return false;
++
++	for (i = 0; i < sband->n_bitrates; i++) {
++		if (bitrate != sband->bitrates[i].bitrate)
++			continue;
++
++		stat->band = band;
++		stat->rate_idx = i;
++		return true;
++	}
++
++	return false;
++}
++
++static bool ieee80211_fill_rate_info(struct ieee80211_hw *hw,
++				     struct ieee80211_rx_status *stat, u8 band,
++				     struct rate_info *ri)
++{
++	if (!ri)
++		return false;
+ 
+ 	/*
+ 	 * ieee80211_get_rate_duration() only handles these widths. Drivers
+@@ -678,13 +697,20 @@ static bool ieee80211_fill_rate_info(struct ieee80211_hw *hw,
+ 	if (stat->encoding != RX_ENC_LEGACY)
+ 		return true;
+ 
+-	stat->rate_idx = 0;
+-	for (i = 0; i < sband->n_bitrates; i++) {
+-		if (ri->legacy != sband->bitrates[i].bitrate)
++	if (band < NUM_NL80211_BANDS)
++		return ieee80211_fill_legacy_rate(hw, stat, band, ri->legacy);
++
++	/*
++	 * The band is not known (an MLD vif). The duration of a legacy rate
++	 * depends only on its bitrate and on whether it is CCK, and cfg80211
++	 * marks a bitrate as CCK (mandatory B) in every band that has it.
++	 */
++	for (band = 0; band < NUM_NL80211_BANDS; band++) {
++		if (band == NL80211_BAND_60GHZ || band == NL80211_BAND_S1GHZ)
+ 			continue;
+ 
+-		stat->rate_idx = i;
+-		return true;
++		if (ieee80211_fill_legacy_rate(hw, stat, band, ri->legacy))
++			return true;
+ 	}
+ 
+ 	return false;
+@@ -727,6 +753,9 @@ static int ieee80211_fill_rx_status(struct ieee80211_rx_status *stat,
+ 	} else if (rate->flags & IEEE80211_TX_RC_MCS) {
+ 		stat->encoding = RX_ENC_HT;
+ 	} else {
++		/* a legacy rate index means nothing without its band */
++		if (band >= NUM_NL80211_BANDS)
++			return -1;
+ 		stat->encoding = RX_ENC_LEGACY;
+ 	}
+ 
+@@ -827,11 +856,12 @@ u32 ieee80211_calc_expected_tx_airtime(struct ieee80211_hw *hw,
+ 	int rateidx;
+ 	bool cck, short_pream;
+ 	u32 basic_rates;
+-	u8 band = 0;
++	u8 band = NUM_NL80211_BANDS;
+ 	u16 rate;
+ 
+ 	len += 38; /* Ethernet header length */
+ 
++	/* an MLD vif has no channel context here, the band is not known */
+ 	conf = rcu_dereference(vif->bss_conf.chanctx_conf);
+ 	if (conf)
+ 		band = conf->def.chan->band;
 -- 
 2.53.0
 
