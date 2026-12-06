@@ -1,102 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796547056;
-	b=Ioj5Wz6M2au9aWHOuT1KuYkkqEaSnoHU9U7gW1NGvy7FGINCDCkNz/b8u0s0fIPbBOZU
-	 D8RAKM14F7FvCKWrIGzEEcAZ5qjcOzU1EZvzsFZEUoqVg6D5G6aN/wUv72fw9eOX6Xt3u
-	 jp69c3l7j4RQA2UwxaIbRXbmH6LBG5qZEBJCG/IixudxDTneu4xVihcTL6NMnYEVuIBsf
-	 6hvejMk5RFflxOo6ns2xbVAcjDSDjCssLGUzAQ1mRT7eRpIXaUuNtjssUHHfsWkdM692w
-	 uWxcZcANWBphaGXmYgplisZG7TVi9CAvYZpXv0RJm8fP8OcUSOaCnJzFSSFUbH5zojA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796547056;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SIRRozEnJhLhLaUo06WgPZjB4i/90WINyp6DCS3FPhU=;
-	b=1GNRMVDGZq9seuCTMpATJH+cRkLw3+pHZAoEXTEe/gRvF7XpKfiqfdbHQKjmQUILsBJY
-	 ExzBPceFy+LlQwIk6Vjb7KMkcVE2qEj/xJ+juo/clvHukWWdNJ399k9TO+f2OQMMBJXJa
-	 f2cBymT5c6T55mnlpIq7RynoPo3/y5XFTPobH7a6gugjR3i3ltdNwQeut2+f4MOM01ws2
-	 gnL6rSWlhwZz6FqTdpXAHLtyl8GIi5C7DW+/EE0TLDDLkwYn4xi/rTc1IPbY+ACd2sg8Q
-	 EFac47X42L6BmbZnYgalXY72aq6NV9QdEBODPP5YiEY1ENbMUBCgBL7Lif1lp4RcWWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MaQAdZQv;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.91
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796547058;
+	b=3Dp88215HMDv4mA2qpz6SNuwiYHCSTzyUbtG1PNBZJ5nXnDNAjMu7scpHO7XTCEozshn
+	 OUaqPZM/bDwMd791E/KiZMdVaZSv0QbQDe+yGPwnN3fjgtsmAUQiBUPvxPHXQxLVC8dws
+	 2vGZ8pCKHjMOjKq167ErhqAzyp/NhBUAc7zesGPn2IBrEAK6d3RCACU31DrkTHoO/4Izk
+	 X/XLTOY2Yx3LZBumaDClXWeDSE4uH7qXcaVI7BA76tCHeUQfn8FZJTQCq2L0lVYOWrA83
+	 uI9kfnmRSrH7dGARZ5CQPztKSxKCr2rcvjq2O2drBRk1lJsCEiV5yWwYDcikYzor6JQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796547058;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VLD3S1pvnvayU8UANz6NSPgC30d38FpHHSTHX9Ku/j8=;
+	b=zXxGWSPUnECi4TW36ga8P4bhHxafJTW1NDcnAfWPMDbUceCMb4LsFIB3hCwoHmKeI0jb
+	 +0m0CqpQ6x0kTZv2ORZOjJckJTaPAICPZwo7B1sk3AQLsgU62SbhHvNNtkhXyJTFVwS1D
+	 3xK0x3XBZqGM1xuU1kOd3F2pc3DVpW+bQ88fn/kvvBRrvx1OuuvShKrMy6ZWYsc3Zycl/
+	 ciON9V+kwmeRlmw8mAWLJP1JR+5TUIV7RP/PxVfEJhMN5SdEB2khdZerDP6+MdUd+vInP
+	 nNBPL+/b5zf6z6yX+Dn5P53IPLDZh6Gg/8M/6J/1McxCApLMigs06xDmKGoThC8SAcw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vaisala.com;
+	spf=pass smtp.mailfrom=vaisala.com;
+	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=PsLckbQK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.91
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11020091.outbound.protection.outlook.com [52.101.69.91])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AED6606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:50:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AED6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43095606A681;
+	Sun,  6 Dec 2026 08:50:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43095606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vaisala.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vaisala.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MaQAdZQv
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-385c497bf94so5910612eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 00:50:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796547055; x=1797151855; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SIRRozEnJhLhLaUo06WgPZjB4i/90WINyp6DCS3FPhU=;
-        b=MaQAdZQvQjSUJAfPjWTTIUfcL0pRAehUBW3tVwJlZWulueX9l1ZR+vnpI0tstgWGPo
-         aQCGcyWeE7nQqIdK5VtwRilIA41l+UasovCCjeCNADa0W2fXJCme8AomCN2jhAYevRdG
-         lXV51LNh3/GJvRN2C8fBmVS+X01mD3ytNZgw4Z/iMPN/EwQtOEISTXfxS4kqH9878gDg
-         kjFVvd6E3S30u/023Ps19qLnaYtTMVPWqDbC2HCDEq8xfQcZ1NTIcus998KDWZBbHmVY
-         rvFgYr3c0tqP8/8hPXdZvkFU8o3DiSYTk6GSWgxEOxqI5GlSSt8gq59nWcXhUzA38MkG
-         vSMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796547055; x=1797151855;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SIRRozEnJhLhLaUo06WgPZjB4i/90WINyp6DCS3FPhU=;
-        b=mjn2TSr+P2bNkDiHCl5z/ZDP6/0H52IxOUlk8XUFkeffL/eNbMJR8Gj9gFEhiGFLDq
-         SgWtaY4JpQo5XeWSXc2A+PbjJnCRMszlW7JRVzfhM53KzqnLMJFr9MXuf/hQKvTCqe3L
-         05nCi6su8SF3Q4dUAhhHFILC6KNyGStK70c/zmzFiLBHfg1WZnJe6bmexcc/H0btgAMZ
-         qtAOULJMtm48u5lDBOPvSk5UH6fnEqy3igJnte0XabgGX3P4rQvpqJqVz8Kqi5pq08Hq
-         G7SYmvXwJURNuuX5GmwiOfjEhbKJFxirQVbGIBxeDgitg/h3tlpZd6gLfCyy5lChnywY
-         HbSA==
-X-Forwarded-Encrypted: i=1; AL+hErFqmAfqGC8VnNYNqrkAOEuAxwP3GONXYwoNTadNGA3ac2mXgqHy0uP1BW3l6sNFvm1TPxnBD2V+NNY1n4U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHN8OPIAhc5vfC+udKxrdeiNj+S9ihj+fFjwayXbPSZN8pdbWo
-	0jOn6pdyQmJIhDj/vL7aiQZ44cc+Oqx/PrHOFYCB3DRyvlFEBeRyL8zN
-X-Gm-Gg: AZFdTZcZ2+PccOEbwZxC4yR1aEWCOt0aOUJCVmNF7LV8IqqJ19H95Zado2R0D6uryjg
-	BqoiWNqzVCG4waXpo0o73G9YK4SX0+xQ8gIaLAPMPKgp2vZWnf45hNrgzzg2YrcXeLXmbzV2EIT
-	UymR0U+DG1Uq7ESxtQKymJeeN9sFlfl7G2s6C49rz/on58HY09QjD7JzkzWz2tz4k6y1U+gZnbR
-	JClG3v2yCNFV9byEIgEF0E7UUnTZBAww5h7jg3EEmRj4jf9d+AQUCY3hWeC8R6cX/5kxr8p+SE+
-	JFGTf53YPKQi3veLBAv2AGKexVzyLu6IRzlZdlkasLDJf2pStpWpbtAaG45sGbhXS/YN0t8whEe
-	0tvey/Im9F3Qt9OCTjHrVpGyik6LNQviRZz1SSx1GfgstOt8D8hBNlIw0rFt/Ismi8ZkELr1UxY
-	eUSoiYHOQw4Cna3fJ0EYECL/+hGjNbwHdpKky40osm4aG/2ASVMfd38pOd7/67BBlOgjPAQwJkj
-	MvXTAwn4ppnpV82hhscsIiI7aIKM57nn91OeULoKJ9ICy9v77I5CmolO3iZ+lXY3waIEuBcvaKy
-	rYXOrXuU1h+SvRiGoaXbQOoVEDY1+zGd/pp0fQ==
-X-Received: by 2002:a05:693c:41d7:20b0:387:6345:48b0 with SMTP id 5a478bee46e88-38763454b30mr4699718eec.31.1796547055232;
-        Sun, 06 Dec 2026 00:50:55 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm29570328eec.23.2026.12.06.00.50.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 00:50:54 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	nouveau@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	kunit-dev@googlegroups.com,
-	linux-kernel@vger.kernel.org,
-	Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH 1/2] drm/nouveau: add KUnit tests for dispnv50 head helpers
-Date: Sun,  6 Dec 2026 05:50:42 -0300
-Message-ID: <20261206085043.76059-2-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206085043.76059-1-muniquefeitoz4@gmail.com>
-References: <20261206085043.76059-1-muniquefeitoz4@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=PsLckbQK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rxiGESL33oQ6GiZt1MaQ3egwzBuQlsWI0ip6bw8tKBRKXNdjUDJmZECuV4KAJpvKPwHBANjVfwRlbIhtty1W0K2yhIf/R4yhXvSzfn7IEC/pOKqDU/WpyEN9JqWDOp6YQzuOGZXr1vjsewRpkcEwYAeCUpNtxG4lvACfdycIvrJ+t+PJx7mdKX+kg6bYsEv5O38Q6y9JSqipuZC+1YP1ijAvoI5MUepoWY4/qZn2dY8OTRxYAnYruBXo+TrK8RhRgOGQ+Be+mTuC43rxhnLzY9SXy6sm7u1b0eZ6ryv80AT4Nwlm3TMBTQbexsCKZU4F2CCoqUdB69T0kKrpDi/jOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VLD3S1pvnvayU8UANz6NSPgC30d38FpHHSTHX9Ku/j8=;
+ b=Q+8H030iD2L9L0ZFiyqEyP+ZaedCWT+AXq4j0DQUsm4FWT7JKTP/CHhxUsHoz/x7MJjAz1l8eBGnSr2S2Wi4UJjHBmPfCjFW//s+6iHAAddW4VcRgcpC+mOWw3c3VH+XnWtxAq9p0KZNjzAmHm6WqWylC9HfwrDpCXtGa9CneRyVrgjfN4fAR+d+8zhqOlnYCidj1m03e1nqc8qO5it1w7DKBC2yVyTZ5hvCbeSznJ0QKoP0J5dObimXJaoikbZzuJoW+Ln7ouAkwGtBatvuF3DtHKov0qhfeXaBrtmii6g2JyFAWuBugbCfbkg/cMS4RMZlPeey2riCrRfLlvzmjg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=vaisala.com; dmarc=pass action=none header.from=vaisala.com;
+ dkim=pass header.d=vaisala.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vaisala.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VLD3S1pvnvayU8UANz6NSPgC30d38FpHHSTHX9Ku/j8=;
+ b=PsLckbQKjxZkJ/9tLMLZ5q4oj4vBvxfJOGys6uEkD8A6HFc6zAgzVWemeptpLIclA+3p0uLyGe1iG7yv5oxeTvQuNwAQ9IwRMrj97d0KJFF+kbfIDt3oF3cLlY3oql71pjiLv3FtrMqx8sldcx8KyJCwhz+fSrOt016jTmPOUaDOd6ZhNtkKtdohKWRhZUO5AdjAIz3rO2oM5AdM8W6cg3pAXU7mHs0p31LshfTwGmI+CQlQSGCcvpKU0Krk3r9UF6hEU+kfiu2Nl5v/XJxvUpBSnYcMbWv6vt4ocxg/nEFbO6Eir79g5koYdNYgeA7jpTb96DVUBXNuIwVRYLcthw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=vaisala.com;
+Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
+ (2603:10a6:20b:819::9) by FR8PR06MB10836.eurprd06.prod.outlook.com with HTTP
+ via P2P; Sun, 6 Dec 2026 08:50:49 +0000
+Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
+ ([fe80::6a5e:f07c:3763:6583]) by AMBPR06MB107719.eurprd06.prod.outlook.com
+ ([fe80::6a5e:f07c:3763:6583%5]) with mapi id 15.21.0662.004; Sun, 6 Dec 2026
+ 08:50:49 +0000
+From: Tapio Reijonen <tapio.reijonen@vaisala.com>
+Date: Sun, 06 Dec 2026 08:50:38 +0000
+Subject: [PATCH RESEND v2 3/3] serial: core: Drive the transceiver
+ interface select GPIO
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-serial-rs485-mode-gpio-v2-3-b9ea0dc2af3a@vaisala.com>
+References: <20261206-serial-rs485-mode-gpio-v2-0-b9ea0dc2af3a@vaisala.com>
+In-Reply-To: <20261206-serial-rs485-mode-gpio-v2-0-b9ea0dc2af3a@vaisala.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Lukas Wunner <lukas@wunner.de>, 
+ Christoph Niedermaier <cniedermaier@dh-electronics.com>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Lino Sanfilippo <l.sanfilippo@kunbus.com>, 
+ Hugo Villeneuve <hugo@hugovil.com>, 
+ Tapio Reijonen <tapio.reijonen@vaisala.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796547046; l=7233;
+ i=tapio.reijonen@vaisala.com; s=20250903; h=from:subject:message-id;
+ bh=G98c9yvhGNxj1XRhzOKqtGzSNZC9fllfwRQJFQqG6T8=;
+ b=aPAN0VSjokVeqhF5hfp1u5lFZhmYZQOWvd7D9WGrc/DXsYw6WEuwuCUznB+X/GR2FbmGhsaBQ
+ dQ+MViCDcKoAf3z/cuEVDvi49771Gr/2DKood5gJOw4Oa6nnkpDj++D
+X-Developer-Key: i=tapio.reijonen@vaisala.com; a=ed25519;
+ pk=jWBz3VD84WbWgfEgIqB5iFFiyVIHZr52zVBPOm7qiGo=
+X-ClientProxiedBy: GV3PEPF0001DBAD.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:158:401::6ed) To AMBPR06MB107719.eurprd06.prod.outlook.com
+ (2603:10a6:20b:819::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,401 +111,240 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|FR8PR06MB10836:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d8ce584b-6de7-4cf6-885f-acf1cfcac25f
+request-id: 13744278-0011-4bd7-1338-08df537606cb
+X-MS-Office365-Filtering-Correlation-Id: 13744278-0011-4bd7-1338-08df537606cb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|52116014|23010399003|38350700014|10067099003|56012099006|261102130727099003|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261021121427099003|261021123027099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	tQ7iIjPEFTLcNe4snM/m7motJbzbWfXUccnensGkWsRAhTfXLXpsYUKkWkGEbxhjolLfBd9zQszcCt9uBcd2+UxhABHd5+sp27JLljIvQNiMO77IJpeMZLS8YtOaJf4KByswvYFgy/MLDUTQqwnlYZ/vpwK05Op6Dzk/nLCEUgcGOwr7RY1X4EB+jJBD80xOMS/ZIbsMORnCLh6EFBxPsIVwb7c554wR9waXo6YmpZq/JZdS9WDpekhOYzUOdbf4xHI0Z/85kZdA59rvp4goaKpjAmMxV9oVYWfLWYKY5EQ2S6QEMTnYyypd998GYuJ8am8z9pFrNwNNERQf4codP2fY6vlVJ8kpEtzIzboMTMN8NfSe+ZGkfhks9lkosPh0aYO3TTfCYDZ0d0vN+2d5aouQmm2+eKL+sKC0kH8EDvygmrk94V+DBVeLjcGajQM7WRR9zQXdUKKZ04tNHB3cUP5RvgDahY3BfKeWXFSvsPlzDmMCRDEymE+NcsrbQzStdOQDr914+oPuAhKi7onhjpDZM3yW5p4wz3o0obFEtnoX8thEPLljdY3pWCvFtIiH1I8QQyKqgLMJQbWiD/AkcNJzUJmdFezsqMk5FIb/AejCek7nmRSiq671WDXhMdJXgCq8HwA1KEJuQy2l8Jt/tU5EqOX004tOwIh5XQBtrq3kgZ1cEwBYqlaTMBt+XMh2+zk3r9ePOLdOxxIm/vjyoFrZQHHfyac0K2YxiwQXM8w=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(52116014)(23010399003)(38350700014)(10067099003)(56012099006)(261102130727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261021121427099003)(261021123027099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?d0s2ZVlEZStza2gwU0haTkR6SmNQZll1a1MrbUdIOXRYOW5Lb0ZYTHprZzN2?=
+ =?utf-8?B?T0R3R016SVhSZU5EeGZkYzRyS2VKSHROUTJDbkQ5eCszZ0J6Nkd4S3FYRHU1?=
+ =?utf-8?B?L1ZsdFQ3Q1MvK3J4aTA0OXo4aDRsTk9WOGJlQ252UFluY05qVWRkOUVnUjUw?=
+ =?utf-8?B?YTJaOFBFYmNHR0dGaWYva3F0RmdsTm45SlF2VE1oRjU3M1lwT25DYnNCS004?=
+ =?utf-8?B?dDBSWGNLbFhXQVpva3VnclZYMjY3UGhBelp5VTNCOUxGVXY2bExFUmNWRnFO?=
+ =?utf-8?B?ZU9ZU2xmenRnQUR2Uzh0Q0ZBWjcyaXlqbzI0VHYyWTR5ZGNMeS9wQXdUMllL?=
+ =?utf-8?B?RGEyNTlGZTRLWXo1ZWM5UXNpS1NqSEQzQXdsWHRtYldhUEJQc0p5UFZJWVRG?=
+ =?utf-8?B?QzZZVEpoWlJJYkdxRlN0blYra1V3dzNIWVFyYzNXLzlqWmFEb0lrK1B1L3dh?=
+ =?utf-8?B?c3hiTGhHMXJCNXB1aFdIeWtZcmszZU41ZmFmeVA3UHNNZ0RPTk1rM1ZjcFpr?=
+ =?utf-8?B?RThnZ0hsOEZ4UWFVMXdXampJcUhyczNNencvWWRJMVdOc1N5eEwxTEdyWUtq?=
+ =?utf-8?B?T3pVZDJ3UGZnZTVnU2twNjB1KzV6YTV0M1k4amF3enphNytQZ3MzUUpDWGV2?=
+ =?utf-8?B?VEMrMjQzbEJpUXBIYkI5cmp2WUxUNHpvYmdzR3NiYzBBR3pISmJXeEtuVkw2?=
+ =?utf-8?B?YjhFUm9MZ3ZMMmpKbDBTbE5SSEJpQXNCNTh4b0c5RUIyakJ0K0VGdjloaFJL?=
+ =?utf-8?B?MjJ3bHVxUmt0QVVGNmNZR0lwZ0pyZG9rYkhmM0tUd0JGTjR4VWVuamJDdW1O?=
+ =?utf-8?B?bnI0bzNzNCtUbjZBb1N4QWpoRzM2QlNuSk95UysvS2lqTEJIZTA5VTQxbjBG?=
+ =?utf-8?B?QWVYUVRYcWZXc2NRNmY5cHRBWTEwNFBJRGNxaU5SVjNHeXpNeDdIMmhEV2pv?=
+ =?utf-8?B?dm8vTFdQTnJVY3l1ZmJvNytvK2lXbzBHRzg5YVNBVlRlZTEzMTNHTUtUQkEv?=
+ =?utf-8?B?ZWllK1QyYzRuZDMzenZ6ZVdvaFlVSHlyK2ZmVUF5VHE2bjhqcmEwNklTamZK?=
+ =?utf-8?B?ajNYTzI4MUxLWTFqM2phaitQUHRBc0NVeHVabTg5OW1JRXQ0cjZiNnROMVYy?=
+ =?utf-8?B?OFpoZHp4emFEbndEZzRBWGpRWElCNlVHWTNWUzBzNXV2ZGMzSGVKUmZtdjlX?=
+ =?utf-8?B?aXJ1a2hkaGJtR000WGd2UEdpY0IwSkxEMEhhWThCVEovOVZ3SFZBV0ttSXBo?=
+ =?utf-8?B?Z3lxelVRL3g1eGY4UHpQZzFaZG1rb3Q1SGQreUxHMitaZS9Wc2VsSkN3NHNH?=
+ =?utf-8?B?K1RPdmhYcUttRVg5ZmtZR1VmaDZUSHZ0cU5PejRaL3craE42aTFkNTByT2J3?=
+ =?utf-8?B?dzMvcTlhdTd3Y0JKWlFTWjc5TVdJUENvOEF2SGgveFFEYjJWQlROWTQzempG?=
+ =?utf-8?B?bHBRWHZEUjIxcTg2UXJSbWp3ZlgwVjNFSVQ3cWNlZ3I3RmFMZHVvTlhiQzVP?=
+ =?utf-8?B?SGNYblJOcU9rYlpkbDNSVFRTczBRbG5lV3hKUjFWUEM0ckhwc3M3TXBpdnNq?=
+ =?utf-8?B?b0lLMHE2dTlVbE14K0QzcHBlZTEzcXRlTnkyQVFHV1Rjclplb09SSmZHcHd6?=
+ =?utf-8?B?eXdIVlI2TnNnSjRZM1JUSnliSFpZbWNUL2p0WWhrUU56QTFhU1RhSHRhRjJ1?=
+ =?utf-8?B?RWRvTlhERW5MZHI4NzduVTZaaGQrYk9yVFR6QjJxV0dBMHc3MFl6dVkzM1hK?=
+ =?utf-8?B?cDNoVUJ6LzRtRnFKZStDVXdEKy9tSUQyZElQNVU2T0JzNGUwc3pZc1JVYnND?=
+ =?utf-8?B?aFJpV2ZXRXd1WXRDaldIRVdJMTRwYWZmN2FwTUpjbHdyQVRUaWNuM1pxQnFn?=
+ =?utf-8?B?S0UyMk1wWUl0dnh0d3lMcVYxcXEyMElPQkZqMU5TT3J3NFNhM2JWMitlYld3?=
+ =?utf-8?B?aC9DMDVxSUxxUlZ4WW9NQXI4Y1FobklvNy9TejZCbEV0d3ZUT09kdDM0bXl1?=
+ =?utf-8?B?L1lnUG43ZnlWSW5xUE5NN3R5NzlxMWN4K3hhYjFqMyttdDZaT0t4cHV5cUlE?=
+ =?utf-8?B?bW5hSUpWZ2d6Zmt0b0ZhendseUQ2L2txTGV5WTN1dlErOVdLN3FLYlRaR3dB?=
+ =?utf-8?B?M1JTTnBvVndBbXd6dFE2dkhibmNabXYwSVZqNUtvU0c4a2ttZDlQb0pLa1dZ?=
+ =?utf-8?B?SXhuR1FteUNSNkpubDVXK1hmTUxMM0trc2lraWI5UE9iQTZxbUptYy9DRHV1?=
+ =?utf-8?B?Zi9sRU1USVEyZHVVYWhnWmU0L2lFRDBFbnVrUGNPZ0NBWURnMXdhZ2kvdnhV?=
+ =?utf-8?B?MW42ZUYyTHkyRnV5ZkpERE9UT3lNS1hOTWY5SlYvR0s4SVYvdkJ0cTM3bHUx?=
+ =?utf-8?Q?MeTWdwlSwpBtVedQ=3D?=
+X-OriginatorOrg: vaisala.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 13744278-0011-4bd7-1338-08df537606cb
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR06MB107719.eurprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 08:50:49.5625
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 6d7393e0-41f5-4c2e-9b12-4c2be5da5c57
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 50XJAct7jxJAG0p7PEixofToibqVLM0Y4swGBYscGpbY0Ea3mQ+YyTdOLhXFRK9TxjNQSDcuATccN9JMD+g3paQTZAIK9lB5ffsZkzbWfWo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FR8PR06MB10836
 
-Add CONFIG_DRM_NOUVEAU_KUNIT_TEST and initial KUnit test suite for
-dispnv50 head mode and view calculations (nv50_head_atomic_check_mode()
-and nv50_head_atomic_check_view()).
+Multiprotocol transceivers such as the LTC2873 provide both an RS232
+and an RS485 interface on the same bus pins and choose between them
+with an interface select input. There is no generic way to drive that
+input today, so a port wired to such a transceiver is stuck in
+whichever interface the pin is strapped to.
 
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+Add the optional rs485-select-gpios property to the GPIOs acquired by
+uart_get_rs485_mode() and drive it from the RS485 configuration state:
+the GPIO is active while RS485 is enabled, which selects the RS485
+interface, and inactive otherwise, which selects the alternative
+interface, typically RS232. RS422 is a mode of SER_RS485_ENABLED and
+therefore selects the RS485 interface as well.
+
+The state is applied in uart_rs485_config() for the boot-time and
+resume paths and in uart_set_rs485_config() for the ioctl path. Unlike
+the termination and RX-during-TX GPIOs, which only matter while RS485
+is enabled, this GPIO must also be driven when RS485 is disabled to
+return the transceiver to its alternative interface. It is deasserted
+when the driver rejects the boot-time configuration, restored to the
+previous setting when the driver rejects an ioctl, and forgotten with
+the other RS485 descriptors on failure and port removal.
+
+Unlike the termination and RX-during-TX lines, whose level is harmless
+before the port is configured, the select line decides which driver sits
+on the bus pins. Driving it to the configured state at request time is
+wrong either way: a port strapped for RS485 would present the
+alternative interface during probe, and a port strapped for the
+alternative interface would select RS485 while probe code such as the
+8250 autoconfig still toggles RTS, the driver enable in RS485 mode.
+Request the GPIO without changing its state and make it an output at the
+level it already has, so the transceiver keeps the interface it was
+strapped for until uart_rs485_config() runs after the driver has placed
+RTS at its RS485 idle level. A line that cannot be read back, as on
+output-only GPIO controllers, starts at the inactive level instead of
+failing the probe. A port that boots with RS485 disabled is switched to
+the alternative interface by uart_rs485_config() as well, after the
+modem-control lines have been deasserted and without involving the
+driver callback.
+
+In RS485 mode RTS is the driver enable of the transceiver. The GPIO is
+therefore driven after the driver callback when RS485 is enabled, so
+RTS already sits at its RS485 idle level when the transceiver switches
+over, and before the driver callback when RS485 is disabled, so the
+transceiver has left RS485 mode before RTS reverts to modem control.
+
+Drivers calling uart_get_rs485_mode() need no change to support such
+transceivers.
+
+Signed-off-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
 ---
- drivers/gpu/drm/nouveau/Kbuild                |   1 +
- drivers/gpu/drm/nouveau/Kconfig               |  10 +
- drivers/gpu/drm/nouveau/dispnv50/head.c       |   7 +-
- drivers/gpu/drm/nouveau/dispnv50/head.h       |  10 +
- drivers/gpu/drm/nouveau/tests/Makefile        |  11 +
- .../gpu/drm/nouveau/tests/nv50_head_test.c    | 260 ++++++++++++++++++
- 6 files changed, 297 insertions(+), 2 deletions(-)
- create mode 100644 drivers/gpu/drm/nouveau/tests/Makefile
- create mode 100644 drivers/gpu/drm/nouveau/tests/nv50_head_test.c
+ drivers/tty/serial/serial_core.c | 45 +++++++++++++++++++++++++++++++++++++++-
+ include/linux/serial_core.h      |  1 +
+ 2 files changed, 45 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/nouveau/Kbuild b/drivers/gpu/drm/nouveau/Kbuild
-index 385d24530d1e60..cee8616bdad649 100644
---- a/drivers/gpu/drm/nouveau/Kbuild
-+++ b/drivers/gpu/drm/nouveau/Kbuild
-@@ -72,3 +72,4 @@ nouveau-y += nvc0_fence.o
- nouveau-y += gv100_fence.o
+diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
+index 9516f50a72139c73d70826f4bb0627aed2d3d310..6c0a6d9dcb851b6db0acd91143e651bcb33ce5ae 100644
+--- a/drivers/tty/serial/serial_core.c
++++ b/drivers/tty/serial/serial_core.c
+@@ -1424,6 +1424,7 @@ static void uart_forget_rs485_gpios(struct uart_port *port)
+ {
+ 	port->rs485_term_gpio = NULL;
+ 	port->rs485_rx_during_tx_gpio = NULL;
++	port->rs485_select_gpio = NULL;
+ }
  
- obj-$(CONFIG_DRM_NOUVEAU) += nouveau.o
-+obj-$(CONFIG_DRM_NOUVEAU_KUNIT_TEST) += tests/
-diff --git a/drivers/gpu/drm/nouveau/Kconfig b/drivers/gpu/drm/nouveau/Kconfig
-index 3b5757aed9c842..7bf606213a633b 100644
---- a/drivers/gpu/drm/nouveau/Kconfig
-+++ b/drivers/gpu/drm/nouveau/Kconfig
-@@ -120,3 +120,13 @@ config DRM_NOUVEAU_SIL164
- 	help
- 	  Support for sil164 and similar single-link (or dual-link
- 	  when used in pairs) TMDS transmitters.
+ static void uart_set_rs485_termination(struct uart_port *port,
+@@ -1446,13 +1447,22 @@ static void uart_set_rs485_rx_during_tx(struct uart_port *port,
+ 				 !!(rs485->flags & SER_RS485_RX_DURING_TX));
+ }
+ 
++static void uart_set_rs485_select_gpio(struct uart_port *port,
++				       const struct serial_rs485 *rs485)
++{
++	gpiod_set_value_cansleep(port->rs485_select_gpio,
++				 !!(rs485->flags & SER_RS485_ENABLED));
++}
 +
-+config DRM_NOUVEAU_KUNIT_TEST
-+	tristate "KUnit tests for Nouveau" if !KUNIT_ALL_TESTS
-+	depends on DRM_NOUVEAU && KUNIT
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This builds KUnit unit tests for the Nouveau DRM driver, covering
-+	  dispnv50 head mode and view calculations without requiring physical
-+	  NVIDIA GPU hardware. This option is not useful for distributions
-+	  or general kernels, only for kernel developers working on Nouveau.
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.c b/drivers/gpu/drm/nouveau/dispnv50/head.c
-index 6a3a93de0cbfe7..a297a59953a9bd 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.c
-@@ -33,6 +33,7 @@
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_edid.h>
-+#include <kunit/visibility.h>
- #include <drm/drm_vblank.h>
- #include "nouveau_connector.h"
+ static int uart_rs485_config(struct uart_port *port)
+ {
+ 	struct serial_rs485 *rs485 = &port->rs485;
+ 	int ret;
  
-@@ -123,7 +124,7 @@ nv50_head_atomic_check_dither(struct nv50_head_atom *armh,
- 	asyh->set.dither = true;
+-	if (!(rs485->flags & SER_RS485_ENABLED))
++	if (!(rs485->flags & SER_RS485_ENABLED)) {
++		uart_set_rs485_select_gpio(port, rs485);
+ 		return 0;
++	}
+ 
+ 	uart_sanitize_serial_rs485(port, rs485);
+ 	uart_set_rs485_termination(port, rs485);
+@@ -1467,6 +1477,8 @@ static int uart_rs485_config(struct uart_port *port)
+ 		gpiod_set_value_cansleep(port->rs485_rx_during_tx_gpio, 0);
+ 	}
+ 
++	uart_set_rs485_select_gpio(port, rs485);
++
+ 	return ret;
  }
  
--static void
-+VISIBLE_IF_KUNIT void
- nv50_head_atomic_check_view(struct nv50_head_atom *armh,
- 			    struct nv50_head_atom *asyh,
- 			    struct nouveau_conn_atom *asyc)
-@@ -220,6 +221,7 @@ nv50_head_atomic_check_view(struct nv50_head_atom *armh,
+@@ -1503,6 +1515,10 @@ static int uart_set_rs485_config(struct tty_struct *tty, struct uart_port *port,
+ 	uart_set_rs485_termination(port, &rs485);
+ 	uart_set_rs485_rx_during_tx(port, &rs485);
  
- 	asyh->set.view = true;
- }
-+EXPORT_SYMBOL_IF_KUNIT(nv50_head_atomic_check_view);
++	/* Leave RS485 before RTS reverts to modem control below */
++	if (!(rs485.flags & SER_RS485_ENABLED))
++		uart_set_rs485_select_gpio(port, &rs485);
++
+ 	scoped_guard(uart_port_lock_irqsave, port) {
+ 		ret = port->rs485_config(port, &tty->termios, &rs485);
+ 		if (!ret) {
+@@ -1519,9 +1535,14 @@ static int uart_set_rs485_config(struct tty_struct *tty, struct uart_port *port,
+ 			!!(port->rs485.flags & SER_RS485_TERMINATE_BUS));
+ 		gpiod_set_value_cansleep(port->rs485_rx_during_tx_gpio,
+ 			!!(port->rs485.flags & SER_RS485_RX_DURING_TX));
++		uart_set_rs485_select_gpio(port, &port->rs485);
+ 		return ret;
+ 	}
  
- static int
- nv50_head_atomic_check_lut(struct nv50_head *head,
-@@ -279,7 +281,7 @@ nv50_head_atomic_check_lut(struct nv50_head *head,
++	/* Enter RS485 only once the driver has parked RTS */
++	if (rs485.flags & SER_RS485_ENABLED)
++		uart_set_rs485_select_gpio(port, &rs485);
++
+ 	if (copy_to_user(rs485_user, &port->rs485, sizeof(port->rs485)))
+ 		return -EFAULT;
+ 
+@@ -3663,6 +3684,28 @@ int uart_get_rs485_mode(struct uart_port *port)
+ 	if (port->rs485_rx_during_tx_gpio)
+ 		port->rs485_supported.flags |= SER_RS485_RX_DURING_TX;
+ 
++	/*
++	 * Keep the strap level until the port has been configured. A line
++	 * that cannot be read back, as on output-only GPIO controllers,
++	 * starts on the alternative interface.
++	 */
++	desc = devm_gpiod_get_optional(dev, "rs485-select", GPIOD_ASIS);
++	if (IS_ERR(desc)) {
++		uart_forget_rs485_gpios(port);
++		return dev_err_probe(dev, PTR_ERR(desc),
++				     "Cannot get rs485-select-gpios\n");
++	}
++	if (desc) {
++		ret = gpiod_get_value_cansleep(desc);
++		ret = gpiod_direction_output(desc, ret > 0);
++		if (ret) {
++			uart_forget_rs485_gpios(port);
++			return dev_err_probe(dev, ret,
++					     "Cannot drive rs485-select-gpios\n");
++		}
++	}
++	port->rs485_select_gpio = desc;
++
  	return 0;
  }
- 
--static void
-+VISIBLE_IF_KUNIT void
- nv50_head_atomic_check_mode(struct nv50_head *head, struct nv50_head_atom *asyh)
- {
- 	struct drm_display_mode *mode = &asyh->state.adjusted_mode;
-@@ -328,6 +330,7 @@ nv50_head_atomic_check_mode(struct nv50_head *head, struct nv50_head_atom *asyh)
- 	asyh->set.or = head->func->or != NULL;
- 	asyh->set.mode = true;
- }
-+EXPORT_SYMBOL_IF_KUNIT(nv50_head_atomic_check_mode);
- 
- static int
- nv50_head_atomic_check(struct drm_crtc *crtc, struct drm_atomic_commit *state)
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.h b/drivers/gpu/drm/nouveau/dispnv50/head.h
-index 8bd2fcb1eff5eb..dbfc8aa9f87dc4 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.h
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.h
-@@ -27,6 +27,16 @@ void nv50_head_flush_set_wndw(struct nv50_head *head, struct nv50_head_atom *asy
- void nv50_head_flush_clr(struct nv50_head *head,
- 			 struct nv50_head_atom *asyh, bool flush);
- 
-+#if IS_ENABLED(CONFIG_KUNIT)
-+struct nouveau_conn_atom;
-+
-+void nv50_head_atomic_check_view(struct nv50_head_atom *armh,
-+				 struct nv50_head_atom *asyh,
-+				 struct nouveau_conn_atom *asyc);
-+void nv50_head_atomic_check_mode(struct nv50_head *head,
-+				 struct nv50_head_atom *asyh);
-+#endif
-+
- struct nv50_head_func {
- 	int (*view)(struct nv50_head *, struct nv50_head_atom *);
- 	int (*mode)(struct nv50_head *, struct nv50_head_atom *);
-diff --git a/drivers/gpu/drm/nouveau/tests/Makefile b/drivers/gpu/drm/nouveau/tests/Makefile
-new file mode 100644
-index 00000000000000..e9e16933295a6a
---- /dev/null
-+++ b/drivers/gpu/drm/nouveau/tests/Makefile
-@@ -0,0 +1,11 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+ccflags-y += -I $(src)/../include
-+ccflags-y += -I $(src)/../include/nvkm
-+ccflags-y += -I $(src)/../nvkm
-+ccflags-y += -I $(src)/..
-+
-+nouveau-kunit-tests-y := \
-+	nv50_head_test.o
-+
-+obj-$(CONFIG_DRM_NOUVEAU_KUNIT_TEST) += nouveau-kunit-tests.o
-diff --git a/drivers/gpu/drm/nouveau/tests/nv50_head_test.c b/drivers/gpu/drm/nouveau/tests/nv50_head_test.c
-new file mode 100644
-index 00000000000000..a54a2cebfed3a6
---- /dev/null
-+++ b/drivers/gpu/drm/nouveau/tests/nv50_head_test.c
-@@ -0,0 +1,260 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <kunit/test.h>
-+
-+#include <drm/drm_connector.h>
-+#include <drm/drm_modes.h>
-+
-+#include "../dispnv50/head.h"
-+#include "../nouveau_connector.h"
-+
-+MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
-+
-+static const struct nv50_head_func test_head_func_with_or = {
-+	.or = (void *)0x1,
-+};
-+
-+static struct drm_display_mode make_1080p_mode(void)
-+{
-+	return (struct drm_display_mode) {
-+		.clock = 148500,
-+		.hdisplay = 1920,
-+		.hsync_start = 2008,
-+		.hsync_end = 2052,
-+		.htotal = 2200,
-+		.vdisplay = 1080,
-+		.vsync_start = 1084,
-+		.vsync_end = 1089,
-+		.vtotal = 1125,
-+		.flags = DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC,
-+	};
-+}
-+
-+static void nv50_head_test_mode_progressive(struct kunit *test)
-+{
-+	struct nv50_head *head;
-+	struct nv50_head_atom *asyh;
-+
-+	head = kunit_kzalloc(test, sizeof(*head), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, head);
-+	asyh = kunit_kzalloc(test, sizeof(*asyh), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, asyh);
-+
-+	head->func = &test_head_func_with_or;
-+	asyh->state.adjusted_mode = make_1080p_mode();
-+
-+	nv50_head_atomic_check_mode(head, asyh);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->mode.h.active, 2200);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.h.synce, 2052 - 2008 - 1);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.h.blanke, 2200 - 2008 - 1);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.h.blanks, (2200 - 2008 - 1) + 1920);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.active, 1125);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.synce, 1089 - 1084 - 1);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blanke, 1125 - 1084 - 1);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blanks, (1125 - 1084 - 1) + 1080);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blank2e, 0);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blank2s, 1);
-+
-+	KUNIT_EXPECT_FALSE(test, asyh->mode.interlace);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.clock, 148500);
-+	KUNIT_EXPECT_FALSE(test, asyh->or.nhsync);
-+	KUNIT_EXPECT_FALSE(test, asyh->or.nvsync);
-+	KUNIT_EXPECT_TRUE(test, asyh->set.or);
-+	KUNIT_EXPECT_TRUE(test, asyh->set.mode);
-+}
-+
-+static void nv50_head_test_mode_interlaced_neg_sync(struct kunit *test)
-+{
-+	struct nv50_head *head;
-+	struct nv50_head_atom *asyh;
-+	struct drm_display_mode mode = make_1080p_mode();
-+
-+	head = kunit_kzalloc(test, sizeof(*head), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, head);
-+	asyh = kunit_kzalloc(test, sizeof(*asyh), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, asyh);
-+
-+	head->func = &test_head_func_with_or;
-+	mode.flags = DRM_MODE_FLAG_INTERLACE |
-+		     DRM_MODE_FLAG_NHSYNC |
-+		     DRM_MODE_FLAG_NVSYNC;
-+	asyh->state.adjusted_mode = mode;
-+
-+	nv50_head_atomic_check_mode(head, asyh);
-+
-+	KUNIT_EXPECT_TRUE(test, asyh->mode.interlace);
-+	/* CRTC_INTERLACE_HALVE_V halves vertical timings before doubling */
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blank2e,
-+			(1125 / 2) + ((1125 / 2) - (1084 / 2) - 1));
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blank2s,
-+			asyh->mode.v.blank2e + (1080 / 2));
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.active, ((1125 / 2) * 2) + 1);
-+	KUNIT_EXPECT_TRUE(test, asyh->or.nhsync);
-+	KUNIT_EXPECT_TRUE(test, asyh->or.nvsync);
-+}
-+
-+static void alloc_view_fixtures(struct kunit *test,
-+				struct drm_connector **conn,
-+				struct nv50_head_atom **armh,
-+				struct nv50_head_atom **asyh,
-+				struct nouveau_conn_atom **asyc)
-+{
-+	*conn = kunit_kzalloc(test, sizeof(**conn), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, *conn);
-+	*armh = kunit_kzalloc(test, sizeof(**armh), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, *armh);
-+	*asyh = kunit_kzalloc(test, sizeof(**asyh), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, *asyh);
-+	*asyc = kunit_kzalloc(test, sizeof(**asyc), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, *asyc);
-+	(*asyc)->state.connector = *conn;
-+}
-+
-+static void nv50_head_test_view_scale_none(struct kunit *test)
-+{
-+	struct drm_connector *conn;
-+	struct nv50_head_atom *armh, *asyh;
-+	struct nouveau_conn_atom *asyc;
-+
-+	alloc_view_fixtures(test, &conn, &armh, &asyh, &asyc);
-+	asyc->scaler.mode = DRM_MODE_SCALE_NONE;
-+	asyc->scaler.full = false;
-+
-+	asyh->state.mode = (struct drm_display_mode) {
-+		.hdisplay = 1280,
-+		.vdisplay = 720,
-+		.vtotal = 750,
-+	};
-+	asyh->state.adjusted_mode = make_1080p_mode();
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.iW, 1280);
-+	KUNIT_EXPECT_EQ(test, asyh->view.iH, 720);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 1280);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 720);
-+	KUNIT_EXPECT_TRUE(test, asyh->set.view);
-+}
-+
-+static void nv50_head_test_view_scale_center(struct kunit *test)
-+{
-+	struct drm_connector *conn;
-+	struct nv50_head_atom *armh, *asyh;
-+	struct nouveau_conn_atom *asyc;
-+
-+	alloc_view_fixtures(test, &conn, &armh, &asyh, &asyc);
-+	asyc->scaler.mode = DRM_MODE_SCALE_CENTER;
-+
-+	/* Smaller input than output: centered 1:1 */
-+	asyh->state.mode = (struct drm_display_mode) {
-+		.hdisplay = 800,
-+		.vdisplay = 600,
-+		.vtotal = 628,
-+	};
-+	asyh->state.adjusted_mode = make_1080p_mode();
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.iW, 800);
-+	KUNIT_EXPECT_EQ(test, asyh->view.iH, 600);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 800);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 600);
-+
-+	/* Larger input than output: clamped to output dimensions */
-+	asyh->state.mode = (struct drm_display_mode) {
-+		.hdisplay = 2560,
-+		.vdisplay = 1440,
-+		.vtotal = 1481,
-+	};
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 1920);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 1080);
-+}
-+
-+static void nv50_head_test_view_scale_aspect(struct kunit *test)
-+{
-+	struct drm_connector *conn;
-+	struct nv50_head_atom *armh, *asyh;
-+	struct nouveau_conn_atom *asyc;
-+
-+	alloc_view_fixtures(test, &conn, &armh, &asyh, &asyc);
-+	asyc->scaler.mode = DRM_MODE_SCALE_ASPECT;
-+
-+	/* 4:3 input on 16:9 output -> letterbox left/right (1440x1080) */
-+	asyh->state.mode = (struct drm_display_mode) {
-+		.hdisplay = 800,
-+		.vdisplay = 600,
-+		.vtotal = 628,
-+	};
-+	asyh->state.adjusted_mode = make_1080p_mode();
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 1440);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 1080);
-+
-+	/* 16:9 input on 4:3 output -> letterbox top/bottom (1024x576) */
-+	asyh->state.mode = make_1080p_mode();
-+	asyh->state.adjusted_mode = (struct drm_display_mode) {
-+		.hdisplay = 1024,
-+		.vdisplay = 768,
-+		.vtotal = 806,
-+	};
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 1024);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 576);
-+}
-+
-+static void nv50_head_test_view_underscan_and_3d(struct kunit *test)
-+{
-+	struct drm_connector *conn;
-+	struct nv50_head_atom *armh, *asyh;
-+	struct nouveau_conn_atom *asyc;
-+
-+	alloc_view_fixtures(test, &conn, &armh, &asyh, &asyc);
-+	asyc->scaler.mode = DRM_MODE_SCALE_FULLSCREEN;
-+	asyc->scaler.underscan.mode = UNDERSCAN_ON;
-+	asyc->scaler.underscan.hborder = 40;
-+	asyc->scaler.underscan.vborder = 20;
-+
-+	asyh->state.mode = (struct drm_display_mode) {
-+		.hdisplay = 1920,
-+		.vdisplay = 1080,
-+		.vtotal = 1125,
-+		.flags = DRM_MODE_FLAG_3D_FRAME_PACKING,
-+	};
-+	asyh->state.adjusted_mode = make_1080p_mode();
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.iW, 1920);
-+	KUNIT_EXPECT_EQ(test, asyh->view.iH, 1080 + 1125);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 1920 - 80);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 1080 - 40);
-+}
-+
-+static struct kunit_case nv50_head_test_cases[] = {
-+	KUNIT_CASE(nv50_head_test_mode_progressive),
-+	KUNIT_CASE(nv50_head_test_mode_interlaced_neg_sync),
-+	KUNIT_CASE(nv50_head_test_view_scale_none),
-+	KUNIT_CASE(nv50_head_test_view_scale_center),
-+	KUNIT_CASE(nv50_head_test_view_scale_aspect),
-+	KUNIT_CASE(nv50_head_test_view_underscan_and_3d),
-+	{ }
-+};
-+
-+static struct kunit_suite nv50_head_test_suite = {
-+	.name = "nouveau-nv50-head",
-+	.test_cases = nv50_head_test_cases,
-+};
-+
-+kunit_test_suite(nv50_head_test_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for Nouveau dispnv50 head helpers");
-+MODULE_LICENSE("GPL");
+ EXPORT_SYMBOL_GPL(uart_get_rs485_mode);
+diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
+index 4eeb8253752aa08b27829e80a259c7db65728e8e..fe90a8aada98cacf5a80f20ec2a91e249c92d0ed 100644
+--- a/include/linux/serial_core.h
++++ b/include/linux/serial_core.h
+@@ -600,6 +600,7 @@ struct uart_port {
+ 	struct serial_rs485	rs485_supported;	/* Supported mask for serial_rs485 */
+ 	struct gpio_desc	*rs485_term_gpio;	/* enable RS485 bus termination */
+ 	struct gpio_desc	*rs485_rx_during_tx_gpio; /* Output GPIO that sets the state of RS485 RX during TX */
++	struct gpio_desc	*rs485_select_gpio;	/* select the RS485 interface */
+ 	struct serial_iso7816   iso7816;
+ 	void			*private_data;		/* generic platform data pointer */
+ };
+
 -- 
-2.56.1
+2.47.3
 
