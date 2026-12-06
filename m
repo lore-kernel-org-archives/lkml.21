@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796588137;
-	b=Kp5A74s3lcotV7/H4wVJGgOBGB3Tgqqa+vLP67A8gzb6vIYU4jQt0a5qBMQfb9clrSDV
-	 Z0irF018PW+/VFq6fJBE5761iW0L2kaMR0jZQNuqF04SuWOKt9dB7BkMj07M+jsLILWPb
-	 qbPuewbAXB4T6JB7RsQJ1RffEA42YTgzsmMyCRLkIliwBi9we53obfRrESj6wDpWoemci
-	 gZQzR06JI6lKNNzvuzpr1sQwQDB9rzmdfqspCiqwbwYB8rIqhEzxwpyHW8i17jQ5pIxQ1
-	 8TbXVe2b2q18fXxRaJBd6vlmUblH/TkK0iKqTZI2pv/SbQI2rS0RgA2BfTU1/ef9pMw==
+	t=1796588679;
+	b=azZ6Gm32uUoBCivAT1Kn6haMHZmk2+CV7SETIhH8go5MOwgpWdRrcHTSRo+d+6Akhu+8
+	 7kjPGjdk5vHyCNUO3qeW5xMSxE5I+T1HuB89xgviN22Eq2sFMEI7uVG5o4KnwjKv3vezC
+	 LPTFVR5OKWrhWXgSU1BlnC6cwYzCyjQUGCEgdGBPFNkPGJknAlQW8lwwBvBPSOcRm5Q0C
+	 gOP5qU1ZXrU11d0VnxYY1AQXmQ36hFHNkZwu8vRek7mkLrQBELkwqfBOuBtmIEBWDtXPj
+	 AR8THhPOKEyVILcAVEMq9Ydt8vCHNloA35t85o81Q3dLZMVrEd7/KdJ3KgVa8cQgTbA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588679;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rPs6t4XQ7ej2IEfTyx7fj9DmxqRm/g+0dowyT5ysus8=;
-	b=nzXUg2yyCjBv/mhcWS+ndYPKxzGVtvjdpubFqw6ibaKUMDo2h8z/R4PauaJn0c1DhTKI
-	 F9yZ5W87erlqwb6kI4vVv8pRvC7LXvuXSNY3awGluiieOkJ6YRunZ30+YuZy5LTaIPxEo
-	 pT89RRu5HaQafBq9wJdgmXtGLo55g/qnybUouXYspNgAmL9vOEFTECpkXU31C095wJ3RZ
-	 mop+dyT2npYB3lIOa2cN9EDIYJjwU5dO1GN1D+MIEXFmV1isQiCNbfnVTiSgLuD9i9Ls+
-	 bBawclCLQt1VKG3ne+JpgJusAbuPYjNDxyOn90ILpBOwuann76ZFXP15XgIOHuMAVyg==
+	bh=sffK4KZgOXwZBHx6nmbRwhcejN9+2agzBtRw3kBScNY=;
+	b=a6K8k73LYEeJ1VLkxEJLqqO6VlzaS9Ko8r1IsZZdJfoR0zSehjEL4fbHdh6cFfQLpccx
+	 dRGFmthXg9xVKrMHupGceJoeDplongmPtuRzwyG6adhnRUDhMnndjTno+FEpvjJ5R6E94
+	 2umkqdejArm82fvHriJGDqSWUuJ75LpKi4VJpt/QXy9tOcaBNCih4IGwl9lSUyHDi9d7r
+	 j37fVckfU1LdP2L+k4XKT4YuQQTX7ugA3BbW3vSwoJckSzeL2P4QwyRvnCAisNadNLs15
+	 fL0RojauGRXblGqX6ivp9TrddTggYHgs2V4qznWmbeT+bPcZjs9LHb1zqOCzd0dvUwQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d6JHsrN/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROHptjMs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 739E3606A333;
-	Sun,  6 Dec 2026 20:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 016B2606A321;
+	Sun,  6 Dec 2026 20:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6JHsrN/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROHptjMs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796588137;
-	b=DegLTC0P21rpm52UrspOlrqgevDIUSt70fHOY+yk5godMEw+cXqSI8jT3noLXTSsMBvn
-	 CjirXzmdKpUbtLRX3hzDfyHxdwmGFt8xUFeVzQ9Z1nbvRjZLq/84NlqjzVRpMCJY4V7YS
-	 uvODU9t8En4DoqXhuB+YK4jZy4Bvfs1dAVnwvM4l/mBfhAOd6Q/774IZzJVuYIZ7cixWu
-	 MFEmW/6GWoBDjp+7VU5SZftH72aU+UC95ZZShz3zfO6LQqeOSYrOWSyz70ujwVk+jVxRn
-	 l3cWdfMraN9ITYHSgumpSdq+j9apenQXK+21wKFe1rERSyKFSF3Ognx3hbFN49h179Q==
+	t=1796588678;
+	b=hkjc0pKxqEW5i/SLnZasMx4TJaEzK4IVKn40uLrL2bb3YJf/RaXP0D4ZumrabISzhFoq
+	 LfD52Wpzw7+AXuICQPyhXvsA+9EaBbjl1F8Q/ZyG1MLmMUViDeaddAKVw36OsDHemONKM
+	 FXj/kho/4STlLgSLj829XPZ7PvjyzkDRO+XUMLZP3+q3ViR/u/IkTf5EXgRVI5F30MFEL
+	 MDr0eGXhyrInh1w+PDqext0tjVDDGMKEwULgRC6NKzPE9/8GpqwqZ1Q1EEeoRCh1ruQtf
+	 nrB7QJ5yJ+19qVzsBXjkMRwPWFHbcG1SECpBXRjQ8EK9f42av7M02098SQnLg/ebw5w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796588137;
+	c=relaxed/relaxed; t=1796588678;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rPs6t4XQ7ej2IEfTyx7fj9DmxqRm/g+0dowyT5ysus8=;
-	b=fVocANPTj28NVZAtlBlnVVw/TgWjk253b+SPA3acas3CujxYUKERU8YCt+L1FGnrbbAW
-	 cTCABBt1KygmBEPUtN7HBrtARnwBaTJyT35tiiHRJb9h85mYwnAL5hy17O7fNi6mnIVym
-	 R000qUS0U2Hu6/1GB9+q7xOYE1gyE3Vm6hXmqzMe0VNT5wAe5r2jf5zNbVnbhXhhU+VLo
-	 /O/Fh0aigeB1qOrjwfbOgOLVru5L9Jg/9lxsJtw4UohMuF5gXkyaOGEoFDk4GGwIB2RJG
-	 7uyLs+P3F7lXUbB0EFutyADNDUcFZJDBd81ZK0gRldH27lGHgJcwEeh78YApi9m50OQ==
+	bh=sffK4KZgOXwZBHx6nmbRwhcejN9+2agzBtRw3kBScNY=;
+	b=nyM2+/fmB2nQny5dqPtTYqniREQASLiWSl/r93ept7KAPScOjNqyUQJ9U8s7xC8u9me6
+	 urPSfK+7pMqQMgpFvFX4hWRr3YFE6S+l4c6hpe7QLVbnAGZ5ETS23d3PV5sZaFwldkqIW
+	 gWsnQXt/Xnu7Cpykp9t3r8JUO57D/62IosyuiKl8s9mUwc0TWFo3nelYifHEsrhV1lo3j
+	 8xIzlVLlhhVZo3bYTQUcXndTtCqDz56wncMgAKXVwSRD6nuRFjSsHFTLvaT0Z+xEvfVzN
+	 j/E07wbyuTQT2AvWhv+KYZD7P3zw338PLh9QkO1X2OT/zvE14FK50bxAhkZX4kgPuUg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 97B7A1F00A12;
-	Sun,  6 Dec 2026 20:15:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1AAA71F00A07;
+	Sun,  6 Dec 2026 20:24:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796588137;
-	bh=rPs6t4XQ7ej2IEfTyx7fj9DmxqRm/g+0dowyT5ysus8=;
+	s=k20260515; t=1796588678;
+	bh=sffK4KZgOXwZBHx6nmbRwhcejN9+2agzBtRw3kBScNY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=d6JHsrN/Vj8paRp3M0Bn5KA20JKSaNSQlzneFnCESCoR0IUmIsVvAU9lWlT/teDFE
-	 E54OVe4vPtGidFEcqam9DvAcFXCcGxvtLSurlRnZZSmchq030SdvvWL7nEYdh4rObw
-	 Fm+rfgM12h0FiUnxhHJpPcL8rz9YkwQarmEVceBpQmKZr0Vw4kgOAJhf4RAh72JC0S
-	 eXLwXfz2Y2Pg1+XvGXfJ8ezq6+OmfvfamnlMuon7FoO7eG7uj7vX3b8xU5ctLTkLl+
-	 5B7VoK2q4Kr/jOmQ+qra6TEzkLqQLzKlR7kGm0Do0VDZsEvYscHd6l7Yo4TpWmYDUN
-	 5/3R4eWJkASDw==
+	b=ROHptjMsB05m1L8dk4bS0hSDErCa52+gtSimZVk9mCaTEdOf8O48TyPaDv135C69i
+	 rdwsiQQ7vpmmkFo257ZsoT5ogsIR9x0DgXKz2fsElu3OnpEgu6p6MBqAgaPPVNRunX
+	 6Ueym8v9d6mZSGpeVvogWywBGoT4pthnt4R7q4kK/aHxmR7Wx8igw0cQhzsZ3UBulR
+	 3za9sVpFoH95ZMNk+keh6XOGa1Vs2noI6OLSNeZYqHtdhs2ks4JL332phdTDhlD972
+	 KyVtv8kC/67OVeNGj9NiPWimt5mQFBsZT8MAATUlPxTNTQ/v8JcgVUKM1MMVq/rgPe
+	 k+aDY4Av9tyvQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 24EDA5090C;
-	Sun,  6 Dec 2026 20:15:36 +0000 (UTC)
-From: John-Michael Mulesa via B4 Relay <devnull+jmulesa.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 15:14:53 -0500
-Subject: [PATCH net-next v2 2/2] net: phy: realtek: add support for the
- RTL8251B 5Gbps PHY
+	by lkml.kernel.org (Postfix) with ESMTP id 9E3B750914;
+	Sun,  6 Dec 2026 20:24:37 +0000 (UTC)
+From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?= <devnull+me.dawidwrobel.com@kernel.org>
+Date: Sun, 06 Dec 2026 21:24:13 +0100
+Subject: [PATCH v4 1/3] dt-bindings: display: panel: novatek,nt36523: add
+ the Mi Pad 5 Pro 5G panel
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,115 +84,66 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-rtl8251b-v2-2-754bb4264ad0@gmail.com>
-References: <20261206-rtl8251b-v2-0-754bb4264ad0@gmail.com>
-In-Reply-To: <20261206-rtl8251b-v2-0-754bb4264ad0@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Daniel Golle <daniel@makrotopia.org>, 
- Markus Stockhausen <markus.stockhausen@gmx.de>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, John-Michael Mulesa <jmulesa@gmail.com>
+Message-Id: <20261206-sm8250-xiaomi-enuma-v4-1-1128494edd0e@dawidwrobel.com>
+References: <20261206-sm8250-xiaomi-enuma-v4-0-1128494edd0e@dawidwrobel.com>
+In-Reply-To: <20261206-sm8250-xiaomi-enuma-v4-0-1128494edd0e@dawidwrobel.com>
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jianhua Lu <lujianhua000@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796588135; l=3457;
- i=jmulesa@gmail.com; s=20261206; h=from:subject:message-id;
- bh=4cOZns5y+QBAurM2/H/kgulGX4MrSQixMVGXOiatVa0=;
- b=br7hqS3qhSrtbYXJLk5LtWkxcARltbwGDeDX6Ix76/C2g4D0ly4W5sLosqQaMMuVuk1Kq8q/I
- gOfBH0k1Kt/AC4goiiNAHpVmp39pHQj3QEqRwmWibMrmAj0x3Z6yi1K
-X-Developer-Key: i=jmulesa@gmail.com; a=ed25519;
- pk=hDIT5BRaH6tSc8yLh0uxKDfmJnrTP69RaxfO3tW+YME=
-X-Endpoint-Received: by B4 Relay for jmulesa@gmail.com/20261206 with
- auth_id=1769
-X-Original-From: John-Michael Mulesa <jmulesa@gmail.com>
-Reply-To: jmulesa@gmail.com
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1225; i=me@dawidwrobel.com;
+ h=from:subject:message-id;
+ bh=Ey/jhIR5yOsA1qck4RWHlD0dxU1yOjKgKa2nbGW9qWE=;
+ b=kA0DAAoWynV8R6nV7u0ByyZiAGsVxITI6JNTmCJatWdEj+8O3jIvglj44qNupKGTZsQ/WTl01
+ Yh1BAAWCgAdFiEELmZSvDpT6ffu6PtXynV8R6nV7u0FAmsVxIQACgkQynV8R6nV7u1fbQD/dhAy
+ VuZYw2oYU6niAMGzleyNKP8AceGfYr8KsVOcu0QA/1pLRDyJgZn++Pnyxm62UsPkJfRtVEvJzm0
+ S9n/ApbEB
+X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
+ fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
+X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
+ auth_id=901
+X-Original-From: =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
+Reply-To: me@dawidwrobel.com
+Content-Transfer-Encoding: 8bit
 
-From: John-Michael Mulesa <jmulesa@gmail.com>
+From: Dawid Wróbel <me@dawidwrobel.com>
 
-The mass production RTL8251B reports the PHY ID 0x001cc86a, unlike the
-RTL8251BE engineering sample (0x001cc862) the driver already supports.
+The Xiaomi Mi Pad 5 Pro 5G (enuma) ships the same CSOT panel as the Mi
+Pad 5 Pro (elish), so it falls back to the elish compatible. Give it a
+device-specific one in front, so a later difference does not need a
+device tree change.
 
-On the Sirivision SR-S5G3008, an RTL9303 switch with eight RTL8251B,
-the switch's MDIO buses run Clause 45 only and Clause 22 accesses fail.
-Without a matching driver the PHYs bind to the generic Clause 45 driver.
-As devices-in-package bit 0 is set, phylib then falls back to Clause 22
-autonegotiation, which fails and leaves the PHY in the error state.
-
-Add a Clause 45 driver built from the helpers the RTL8224 driver already
-uses: standard MMD 7 advertisement and link status, with the 1000BASE-T
-registers and the resolved speed read through the vendor register
-mirror in MMD 31. Clear devices-in-package bit 0 in probe, because
-phy_restart_aneg() also falls back to Clause 22 when it is set, which
-breaks "ethtool -r" and EEE changes.
-
-The driver doesn't configure the host SerDes. On this board it comes up
-in USXGMII mode, which doesn't change with the link speed.
-
-Tested on the SR-S5G3008 with OpenWrt's 6.18 kernel. All eight PHYs bind
-to the driver. On the connected port the link comes up and passes ping
-traffic at 5, 2.5 and 1 Gbit/s, and "ethtool -r" and EEE changes work.
-
-The code and this changelog were drafted with the help of an AI coding
-assistant (Claude, claude-opus-5-5).
-
-Signed-off-by: John-Michael Mulesa <jmulesa@gmail.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
 ---
- drivers/net/phy/realtek/realtek_main.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
-index ece327d3c..460184e1e 100644
---- a/drivers/net/phy/realtek/realtek_main.c
-+++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -265,6 +265,7 @@
- #define RTL_8221B_VB_CG				0x001cc849
- #define RTL_8221B_VM_CG				0x001cc84a
- #define RTL_8251BE				0x001cc862
-+#define RTL_8251B				0x001cc86a
- #define RTL_8261C				0x001cc890
- #define RTL_8261C_CG				0x001cc898
- #define RTL_8261CE_CG				0x001cc899
-@@ -2924,6 +2925,23 @@ static int rtl8251be_c45_match_phy_device(struct phy_device *phydev,
- 	return rtlgen_is_c45_match(phydev, RTL_8251BE, true);
- }
- 
-+static int rtl8251b_c45_match_phy_device(struct phy_device *phydev,
-+					 const struct phy_driver *phydrv)
-+{
-+	return rtlgen_is_c45_match(phydev, RTL_8251B, true);
-+}
-+
-+static int rtl8251b_c45_probe(struct phy_device *phydev)
-+{
-+	/* The PHY reports Clause 22 registers in devices-in-package, but the
-+	 * MDIO bus may only support Clause 45. Clear the bit so that phylib
-+	 * restarts autonegotiation through MMD 7.
-+	 */
-+	phydev->c45_ids.devices_in_package &= ~MDIO_DEVS_C22PRESENT;
-+
-+	return 0;
-+}
-+
- static int rtlgen_resume(struct phy_device *phydev)
- {
- 	int ret = genphy_resume(phydev);
-@@ -3409,6 +3427,15 @@ static struct phy_driver realtek_drvs[] = {
- 		.resume		= rtlgen_resume,
- 		.read_page	= rtl821x_read_page,
- 		.write_page	= rtl821x_write_page,
-+	}, {
-+		.match_phy_device = rtl8251b_c45_match_phy_device,
-+		.name		= "RTL8251B 5Gbps PHY",
-+		.probe		= rtl8251b_c45_probe,
-+		.get_features	= rtl822x_c45_get_features,
-+		.config_aneg	= rtl822x_c45_config_aneg,
-+		.read_status	= rtl822x_c45_read_status,
-+		.suspend	= genphy_c45_pma_suspend,
-+		.resume		= rtlgen_c45_resume,
- 	}, {
- 		.match_phy_device = rtl_internal_nbaset_match_phy_device,
- 		.name		= "Realtek Internal NBASE-T PHY",
+diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml
+index b9300a1f2646..2f3f34d08f29 100644
+--- a/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml
++++ b/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml
+@@ -22,6 +22,10 @@ properties:
+               - xiaomi,elish-boe-nt36523
+               - xiaomi,elish-csot-nt36523
+           - const: novatek,nt36523
++      - items:
++          - const: xiaomi,enuma-csot-nt36523
++          - const: xiaomi,elish-csot-nt36523
++          - const: novatek,nt36523
+       - items:
+           - enum:
+               - lenovo,j606f-boe-nt36523w
 
 -- 
 2.56.1
