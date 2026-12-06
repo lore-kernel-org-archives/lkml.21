@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577648;
-	b=P9eJ777Elt9CcE4eZhjzexxsGIdxCDQsm+NNwRVZmNllldEt50oc7HoSVExz9urDdK4n
-	 7oP2CdkchVQJ7LWM4gOgDSc/8amKmNvmFNVSf2vYJJwzxqNjx+EKDKI99FbH/MoQnDLbp
-	 FfrBR2O2bizsiSPObuImoz5Ldp0rPZnjdXqa6mr7xbDjYE/vVXjNmgwSgCsYrIjRr5i4S
-	 6HUd1Z9xnagyUkCXy22XfBT2bFx/eChrJjQHnsRqtvKyAheqf0YvKb4ypayK0nAolOcow
-	 jJgpYCJkyMqVgZQeIAUH/NMnCwClnd/2OpLwaMC+mVVm3kzoMZevoaEEmuTlzL+evjg==
+	t=1796577651;
+	b=iUO0nsDvqM8j29L/hTNN5j5pV0Tl/7RoICK5fwHto4PIB6+O3P3z5OAKduUbU7faBJZL
+	 UjK7gaUfo2WSumYmAMWW8bGZd0UHM6s4zGkEvRXunXmzFM3AV+In4RKU3OUZ7izsINzXO
+	 gAiOE5Qme7Ius2+KvOycSdOqd1vjLxFLT9vCVnPiCT0BAUGFloLBevIjxxMGRkTsHhV5b
+	 Ud29PLpyi6O90ZjlVRr36CrS4wCqhR2HDYTx+WijDEzYRQ0sxTOggHLmTlTGg4inDHF7t
+	 frZIoPxbp6MgXBe6A4h7GNPU8O40+eK8BR4O74fH/4W8aa5lbLXiiZeHk2y7/EiJQgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577651;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=DBejXkFnVUTOW0cWqI4VaJwt2pENqXp3ndcv69k328c=;
-	b=cUoIcDELgm4/wiCy+f0hTPOZuhjuI5vC48v06W8F5WlOQbM3d2/GqQ2T/2QS8zHRVCyS
-	 gXxb3XNT+JkAQIaOkWCC5qM47KH/by1pjrttBh6mdc7VWy/cdv8qio8fpK+q1iwKdiah2
-	 nF/NKV4hKSLWeB6DSXd2JC18+iaak/8D+K9jeKq0Pfff7s2MIBU0KmxP1yJrnDgrHg19J
-	 4tFFzOF3OYpjuKcpLUL/hsE/6RYSwK6FHtQQvtJ/sMNSthPKMye+CMO/vxBES00eP8fEr
-	 YBc2nW36c6Ot1iw3rmWp5Zn3H5fepugaDcrZKiZ9vx+eIAp13+svzMFMoVAOjK/vWlw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=NGDOq8wT3DCMluZn/uuW/BqEOFWSzBxce1WhbE8XF3Q=;
+	b=ZW7CG6E4s1e0e32W1O2QFP4seTWCVAfYMNOHVOdmWaeRAVH+iAIiVA3+vQuY05BUuOo4
+	 8OXGYNg1kuBjvfUW2M5wDtTf5j5vXHOPaY8U4BCp+/j2M0RjI8Wf4cidmrQiyOYuw0Y+1
+	 j7J5hTQ90LYSXgzUnolLk4jZwz1mU1nc+Zh4nR7xuop8OCS9oglZaQfwkHxHFWydH30LU
+	 4YznPouzM13tbZGDGQYvS+2ibEmAxAoPV0lJUSjgA6e01/AbU4dzTbyWFWty4X6X4Hb4B
+	 XgCb3XDkxX31H4pdG+fJ4Kwrwejxu9eb/gmP+HnyYQiFtVVechYlgmNjk/91x8tWIKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RwpGy40f;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RsNN1CCT;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77AB1606A333
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77AB1606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FF4606A334
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:20:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00FF4606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RwpGy40f
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so5502032eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:20:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RsNN1CCT
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so5249421c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:20:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796577648; x=1797182448; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DBejXkFnVUTOW0cWqI4VaJwt2pENqXp3ndcv69k328c=;
-        b=RwpGy40fuTWyure98WF3hSfFluFeqxHiPDIvLT3Zsun8NskH9+bNAD+cqXzFGhzSpc
-         YJpt7zd196chUxXJHSn3WlLfX3pqtUlBIGHzugd4eJPiAZpyW6LYgGx7qvhVAMC7BIpl
-         +mSgsRWl5QGe7qO4AqGPAshPiDpX04956QcZZLdGVKBO2pxG/bzuO8LDGP7Gb3EsPaGW
-         Lja3KPtrejP6Y8mfQ6zKJTT9KlHpVysA2LFCNskwuJ0YBWne1ph6dzVksZajwHQ2OVFz
-         GCB5eEu8+Pkq3O8/8fcyXr2nwnWjFwEe8n+08Yv43z1d9ltuR4yIGHqmvDybMTM72dYo
-         S06Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796577648; x=1797182448;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796577650; x=1797182450; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DBejXkFnVUTOW0cWqI4VaJwt2pENqXp3ndcv69k328c=;
-        b=dJlipJjE8Mzx875FzgQQduhZMKCm/kp61HdNQAJKZACrITZj8NexUiT0oDXgm49Yjl
-         g0RkDH+39so58jrzeN3RNB7oQVmCuE+4zOdGClrtM7d4Jr47ND+AQyvaZXAlCjrlkj3/
-         odSuaX7LTDmZub+xsmQQRZNVkTB+GZIkz5ce4bE8trADTi7J26MD/ez7fEE2Hm1u1b8U
-         xO3b1W3w4PR0GKhI0SDF8S0h+CruQFTJ8srt4kwdTMOYDZ5AX7dVeocE2p5zi61UOH5h
-         EQjIqf+KwNjsdn6L7k8wLkY8jkff1FUO9ipfSe29ehqz0bTb8+vx354lYz5zdYI0aDEf
-         rmyA==
-X-Forwarded-Encrypted: i=1; AL+hErG7+IC2YRl2pujfyZz2pNQ81uvnD8RKTT7bPw2qDNmkOPZFh9biOD0kFdasGt6IB4yoOfAxnp6Ccm96NSY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5S99neskQUKgC6vUj40WcyYo7HxnzR9j0ZRYPN9KnJ/r2LWEw
-	8lI0Dcr6Iy05hUFYzf0YzOu1Zxw4T4/LOH+m+vyHiiltJdP3MISVfrG+CUJ0pXq6JtsdrzXhdoi
-	uYzzdOO7jyQ==
-X-Received: from dyp6.prod.google.com ([2002:a05:693c:65c6:b0:380:c63f:6b75])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:5f8a:b0:387:4e3b:1f69
- with SMTP id 5a478bee46e88-38752139c13mr10772806eec.14.1796577647211; Sun, 06
- Dec 2026 09:20:47 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:20:42 -0800
+        bh=NGDOq8wT3DCMluZn/uuW/BqEOFWSzBxce1WhbE8XF3Q=;
+        b=RsNN1CCTGLlS1WMXuR0DeWUFtRiAjfy/OUwMOesgKRtAOFrsoH16HHSwTtOhCwkGhe
+         vh4Zeq5XzIktDdYg2kbR2AC68umxdwVjCML48Bf7JmHbWHFWC8rL7Av/uSvoHCYqK+eB
+         0d9xpUZ6zMAs2kX64vp4uWcJOoekNh/rOxiNwTi7DMwKq061wXbt0EKbf6YEbEyfgcOK
+         B2Tvf+t8xOg5ZiJXUB7dg+MD79a8bfLfEb9cdE8buDuoS9XkmgpAwNev53tFIdARuwE9
+         Tn8nB2se6nEFqESLN6nwJA/DtvEBOuTy1p9mQVGMCnZPxJIkqneUdunISTZtf7Ytic7z
+         vYcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796577650; x=1797182450;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NGDOq8wT3DCMluZn/uuW/BqEOFWSzBxce1WhbE8XF3Q=;
+        b=bp08KztZL2MKkkkeK82u3xtedjQkzQ6xC4H3/CkT7w3upHUhSXqbtyA6Jh2lR1YMmH
+         j5Qm4qMpwT+WkwKo8BtprK0tHf60oyqQDeLB7kDSLvHPMsL4/WFp/0B55OczPwA7B3cI
+         yP1V2jxIRdIH9xjbcVwfDWucxGgLxwNCYmyzu5Egp0D68OdlB10UvBm1uG8VFiBN2s5n
+         kFTwryJcSYkyQ3AFE+P1+kVht4Udnbl9tX3sEHhkk1sVacZpYCiLMGuIrluDf7MpVHXR
+         QdEbCl0EKH1crROUFG0ohH3oqN3IYNfCFn8v7AyyPx/fSNIhRZFFXF1hIQQXGxepG6DL
+         78EA==
+X-Forwarded-Encrypted: i=1; AL+hErE02VuNPMx/T2goxex2e105K+IQpV/g5+R9mIxlkFAerLdzRHbW5UQT5+MtnpOzzgy5mydN0AjGXncjfHE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/6bht0mWnerrxSrtRv/FmgtlE4oRHh+PW6K75CAC0qIxyUUp8q
+	QRLyAPvASgGc42wccazhdNoSlwityQFGcYExQIJwqpFZpzXA3h4zVR++ZO81SptXQ9rwghu/h9e
+	LXhES9wM/kQ==
+X-Received: from dlbts19-n1.prod.google.com ([2002:a05:7022:b053:10b0:1b5:b9d1:d71a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:fc0a:b0:1b5:dc3:209b
+ with SMTP id a92af1059eb24-1b5d70ed353mr6597830c88.22.1796577649577; Sun, 06
+ Dec 2026 09:20:49 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:20:43 -0800
+In-Reply-To: <20261206172044.3906249-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,10 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261206172044.3906249-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172044.3906249-1-irogers@google.com>
-Subject: [PATCH 0/2] auxdisplay: Set missing .owner = THIS_MODULE in
- miscdevice fops
+Message-ID: <20261206172044.3906249-2-irogers@google.com>
+Subject: [PATCH 1/2] auxdisplay: panel: Set .owner = THIS_MODULE in keypad_fops
 From: Ian Rogers <irogers@google.com>
 To: Andy Shevchenko <andy@kernel.org>, Willy Tarreau <willy@haproxy.com>, 
 	Ksenija Stanojevic <ksenija.stanojevic@gmail.com>
@@ -87,51 +90,50 @@ Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-kernel@vger.kernel.org,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Two modular auxdisplay drivers register miscdevices without setting
-.owner = THIS_MODULE on their struct file_operations:
+panel_attach() registers /dev/keypad via misc_register() using
+keypad_fops, and panel_detach() deregisters it when the module is
+unloaded. When userspace opens /dev/keypad, misc_open() calls
+fops_get(iter->fops), which executes try_module_get(fops->owner) to pin
+the owning module while the file descriptor is open.
 
-  1. panel (CONFIG_PARPORT_PANEL=m) registers /dev/keypad with
-     keypad_fops, allowing rmmod panel while /dev/keypad is open.
-  2. charlcd (CONFIG_CHARLCD=m) registers /dev/lcd with charlcd_fops,
-     allowing rmmod charlcd after frontend detach while /dev/lcd is
-     still open.
+Because keypad_fops omits .owner, try_module_get(NULL) silently succeeds
+without taking a module reference. As a result, rmmod panel
+(CONFIG_PARPORT_PANEL=m) can unload panel.ko while /dev/keypad is open,
+causing subsequent read() or release() calls to execute freed module
+text.
 
-Because misc_open() relies on fops_get(iter->fops) ->
-try_module_get(fops->owner), omitting .owner lets try_module_get(NULL)
-succeed without pinning the module.
+Set .owner = THIS_MODULE in keypad_fops so misc_open() pins panel.ko
+while /dev/keypad is open.
 
-Background: Following the Linux Plumbers Conference discussion [1], the
-__must_init macro (wrapping Clang's require_explicit_initialization
-attribute) has been queued in driver-core-next for v7.5-rc1 (commit
-b8a53320a885 ("Compiler Attributes: Add __must_init macro"), alongside
-its initial user on struct kobj_type::release). These standalone fixes
-were found while auditing .owner fields across kernel registration
-structures and miscdevice/chrdev file_operations ahead of follow-up
-__must_init work after v7.5-rc1.
+Fixes: 7005b58458e4 ("Staging: add lcd-panel driver")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Context:
+  Following the Linux Plumbers Conference discussion [1], the __must_init
+  attribute (wrapping Clang's require_explicit_initialization) has been
+  queued in driver-core-next for v7.5-rc1 (commit b8a53320a885 ("Compiler
+  Attributes: Add __must_init macro"), alongside its initial user on
+  struct kobj_type::release). This bug was found while auditing .owner
+  fields across kernel registration structures and miscdevice/chrdev
+  file_operations ahead of follow-up __must_init work after v7.5-rc1.
 
-[1] https://lpc.events/event/20/contributions/2392/
+  [1] https://lpc.events/event/20/contributions/2392/
 
-Tooling note: An AI coding assistant helped scan call sites, verify
-Kconfig tristate eligibility and Fixes commits, and draft the
-changelogs. Both drivers were build-tested as modules with LLVM=1
-(x86_64 allmodconfig) and checked with scripts/checkpatch.pl --strict;
-not runtime-tested on hardware.
+ drivers/auxdisplay/panel.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Ian Rogers (2):
-  auxdisplay: panel: Set .owner = THIS_MODULE in keypad_fops
-  auxdisplay: charlcd: Set .owner = THIS_MODULE in charlcd_fops
-
- drivers/auxdisplay/charlcd.c | 1 +
- drivers/auxdisplay/panel.c   | 1 +
- 2 files changed, 2 insertions(+)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-prerequisite-patch-id: 966f215f53d656dcba12a732318ffa81f727cb40
-prerequisite-patch-id: 4ee682f4a68b627e44d1974ad553f2575020cb9d
-prerequisite-patch-id: 26f9350dcd783c8ffcac88f7e3e2f1d028a199a5
-prerequisite-patch-id: 982ad0108955f86a3cdc1e2cfe8e15dd9574f8b1
-prerequisite-patch-id: 78896b3cca0ee57ee1f3b5e933db6f5418ab9733
+diff --git a/drivers/auxdisplay/panel.c b/drivers/auxdisplay/panel.c
+index 2a567a075e2b..4101037a6853 100644
+--- a/drivers/auxdisplay/panel.c
++++ b/drivers/auxdisplay/panel.c
+@@ -1063,6 +1063,7 @@ static int keypad_release(struct inode *inode, struct file *file)
+ }
+ 
+ static const struct file_operations keypad_fops = {
++	.owner   = THIS_MODULE,
+ 	.read    = keypad_read,		/* read */
+ 	.open    = keypad_open,		/* open */
+ 	.release = keypad_release,	/* close */
 -- 
 2.56.1.915.g69d5ec7298-goog
 
