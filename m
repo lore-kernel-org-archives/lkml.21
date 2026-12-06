@@ -1,75 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583601;
-	b=k7rVDfDRg+fAku0tfUCMb/79jy8z2AADgOcup1hSJz0ADIYb4rDer2gpdrjhil72Z3cN
-	 B3DcMdQRrwy1wYaFnGfXGCYKTJwS71pGoLYe5qxQf32fxuE5iVR4F3HXLLm9CgSWUaZvd
-	 VzdN+HCd2/zRJD55/iiWlzio2WGf/QniGhqHiFui1ZNJMd5Ew/DOsMMPjnbsZW63mkO/u
-	 WECvq3zOuFtUwt8qBjjCE+hT0i9L0WYcCXSpYyMI6nmb4E+Q/1MSbNz4TupQgnQlOlBPH
-	 2v2QR6eyk1uivnI8ytm0BGRjgY6la8vYRMao6W6VA5m3yZPGWvsdkPCWJnbzYgDSPNA==
+	t=1796583602;
+	b=Qa+ZXQz1SdiyR33ZtR7Dbo6Goh7hfqQh4tvJIx4DdzT6spS9+FAUEWxSjzyXIyQzOJZ1
+	 F04qE3oPb9b89VnEsdWETn16DAagilZJA+a3sGr307j4rW8EAKXujFrn+gGKADYXjJ64Q
+	 mIkTqpkgaKFN1SDswvb6wA04UapGctunD0zaw/9q4d3sJZiY5S7dlFdzJVzNKV8hLM0HC
+	 6By5s8dSibcaiY3NaFj+QoDPwDiUZcE5EM109Ll8W4a0Ui2iMJzYoKHB7OVydYrv5CuOn
+	 8mKY61HM79oArPGbXjyLQHEPnaS/fEexLLBjl+/ypTvwL/L2uTERXyNEtS/YJe7aLEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583602;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=JpmHEXBHiqrDZaFWXUkKMlGVvFmUYsxxJOcsRCnHZhc=;
-	b=vxKXOwo0s9ibo5PqCfOBbx6cfisABzdPkW8+uYhHv+RkQS4NewPmeRZwjPEdeA7G6cc0
-	 2+u9cV1nvGSb8n27reaxJl0jBGPxx1+Wfh1K1vsDTYa2UFEXQ/iChy3i/cm68ymoC+mOB
-	 0P2AESIF7Nv5mCPy7qE2tY2zamQ945H4kwJQGa9PN323ughsYb/WrpIEt+nQNzQ4r+GUv
-	 4JkNfvihVF7D+QpHNHrVBa5gHfpRD3L3vA33K0ZjKENhoMqNaX3dnBB16g7RojsN7fJwg
-	 YD8Xuw57+5VWJPKb2i8VNEVt+CbjmbeaP5yOmpVMp8Td14n7eyZvVhS3Hxi67wzs8MQ==
+	bh=NCsSW8leIgCZnbX37HRYOcny7DFx/VblDkSZNVAymto=;
+	b=2212HE096VmLZwtmapTnUzJIG53dhcq7Lj08X89YQ7aVRHbOMEDXjXmV/MlLFXponEyA
+	 GobgwsCW/ES7G+L6bhuzvSBa+DLaGDuWGFPjgUYO9iKX6Nyt7ROdsW+a4nAhPxtGmr7TS
+	 5C3qRUf0OyCn8ScnpAERucTMtWuiZomRFoIef33VeJ0BUXJ2dXcZqVdPWGkj5q9ewFJ2d
+	 qtzjMIuXW2jdD5b2LCEjLcONuCyRYdn7HyJv0GyzJ7zzKEeNzcZBwcKb54g/h0fLs/HDp
+	 fYNcwi29CnXjipQ/+RYP574ZOI0y1mRCp0PHElj/5p0hGp2B6Gb0cEafqZF2HUFW3sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NxGuRP4R;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZQdjbW8H;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JIjPXqGl;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=UJQC89KW;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B948860A2622;
-	Sun,  6 Dec 2026 19:00:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B948860A2622
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425BE60A2630;
+	Sun,  6 Dec 2026 19:00:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 425BE60A2630
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NxGuRP4R;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZQdjbW8H
-Date: Sun, 06 Dec 2026 18:59:57 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JIjPXqGl;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=UJQC89KW
+Date: Sun, 06 Dec 2026 18:59:59 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796583599;
+	s=2020; t=1796583600;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=JpmHEXBHiqrDZaFWXUkKMlGVvFmUYsxxJOcsRCnHZhc=;
-	b=NxGuRP4RhOlacn9gAYS+hIkvdPhSDFgWVWkTqebBpoCOJ7WVYeri5JHyvKzqlfP1Wat5t9
-	Vy7+z7oW3X3a7kUP6byg2uvbzGb/kAc0XyHw5OFItanO7CkaCE5lqKLcPxCiC8rKWmLoEg
-	6KOqM1e9xq/H1NLdipLtgHUtEvWn1eh5AAAKqEUgUr7vOJAx3oJuuAWvYW7WtrKvO3C+Ok
-	DBjbXK2mw4J+kJ6FbEZTJes4MYuzjLdWNBdY7GE1U9Nt3kW4vZmDMSUQMRV4AMAknZthKs
-	/uBbnmj3IeapEUUAimTbQqzaeGl/mFvQGlVjruOqAtd2GSJcyfB8mT2SDTIoJw==
+	bh=NCsSW8leIgCZnbX37HRYOcny7DFx/VblDkSZNVAymto=;
+	b=JIjPXqGlRO+AlLIpdZ5GZvtJsbGmQZNkDqVMHIRJIMwL6qDeyISdvLk2prRYPKYF1WDj/7
+	rTQUCEPiNipypdA/CJKsGVeFV0eDQ8e3fcneezI3Mf6SN7+UFrfOP3Y5a7wglVRzXbzvig
+	hkVNEzLHPTurGbvrm6sfqvJcu67/yK/9o2J4kq+SDpVsPbILtnD70qKhNbsHxmZN0mdUPM
+	6e4GMa8Hk/5mw2/sE0VtEdmjdPWZ9pvWJ3CfDySQ3xoudFsNexc78CcCEBLeF92wB4Ub09
+	hPqbXy1O2bRtmv/LzU8zh52qCqo3HahKTkTWIdZ9HSPbirCZ4apXAY0yxKtzzQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796583599;
+	s=2020e; t=1796583600;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=JpmHEXBHiqrDZaFWXUkKMlGVvFmUYsxxJOcsRCnHZhc=;
-	b=ZQdjbW8H36+D6R9WEboQ+RRetAfDaJOKtdUyDjj0PNKK2jrTd63oIbh3BuFGg+7yu4Wo04
-	Pno64vuoffvy50Cg==
+	bh=NCsSW8leIgCZnbX37HRYOcny7DFx/VblDkSZNVAymto=;
+	b=UJQC89KW2JBHxHHjRHW1kP2AvV0l7zeCOC9AzWxoh3BKeiKDsvK6TCiHjHDn2GzGN+fWTL
+	uHDxMeGjOnz0W2DQ==
 From: "tip-bot2 for Chris Down" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject:
- [tip: timers/core] selftests: timers: Add a test for CLOCK_TAI timerfds
+Subject: [tip: timers/core] timerfd: Support CLOCK_TAI
 Cc: Chris Down <chris@chrisdown.name>, Thomas Gleixner <tglx@kernel.org>,
  x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: =?utf-8?q?=3Cbf93ffe454e1992c583e0c5823688f7ed0f80304=2E1795855?=
+In-Reply-To: =?utf-8?q?=3Cf7d42197b65bd98166440c75fff0d42d366fc377=2E1795855?=
  =?utf-8?q?037=2Egit=2Echris=40chrisdown=2Ename=3E?=
-References: =?utf-8?q?=3Cbf93ffe454e1992c583e0c5823688f7ed0f80304=2E17958550?=
+References: =?utf-8?q?=3Cf7d42197b65bd98166440c75fff0d42d366fc377=2E17958550?=
  =?utf-8?q?37=2Egit=2Echris=40chrisdown=2Ename=3E?=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -80,7 +79,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179658359732.2286038.13650274868614139303.tip-bot2@tip-bot2>
+Message-ID: <179658359910.2286038.17314776453897682694.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -90,255 +89,128 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the timers/core branch of tip:
 
-Commit-ID:     babcb5cb4754bdb86f990ff0b47f301d58feb4b5
-Gitweb:        https://git.kernel.org/tip/babcb5cb4754bdb86f990ff0b47f301d58f=
-eb4b5
+Commit-ID:     2cc845f406273d30586473dfc9282227e5281f01
+Gitweb:        https://git.kernel.org/tip/2cc845f406273d30586473dfc9282227e52=
+81f01
 Author:        Chris Down <chris@chrisdown.name>
-AuthorDate:    Sat, 28 Nov 2026 01:37:02 -08:00
+AuthorDate:    Sat, 28 Nov 2026 01:36:59 -08:00
 Committer:     Thomas Gleixner <tglx@kernel.org>
 CommitterDate: Sun, 06 Dec 2026 12:28:33 +01:00
 
-selftests: timers: Add a test for CLOCK_TAI timerfds
+timerfd: Support CLOCK_TAI
 
-Add timerfd-tai. It checks that an absolute CLOCK_TAI timer expires once
-CLOCK_TAI reaches its expiry time, and what setting the clock does to
-timers which were armed with TFD_TIMER_CANCEL_ON_SET:
+Despite hrtimer and POSIX timers both accepting CLOCK_TAI,
+timerfd_create() rejects it. This usually corners userspace into one of
+two bad options:
 
- - A step of CLOCK_REALTIME has to cancel CLOCK_REALTIME and CLOCK_TAI
-   timers.
- - A change of the TAI offset has to cancel CLOCK_TAI timers only.
- - Injecting an offset of zero has to cancel neither.
+1. Convert TAI deadlines through CLOCK_REALTIME, which reintroduces the
+   leap second exposure the application was trying to avoid in the first
+   place.
+2. Abandon timerfd entirely and use POSIX timers or busy wait approaches
+   that do not compose well with epoll based event loops.
 
-The test steps CLOCK_REALTIME by a second and changes the TAI offset by
-one. It puts both back afterwards, but that still makes it a destructive
-test. It is skipped where timerfd_create() rejects CLOCK_TAI.
+Avoid these bad outcomes by allowing timerfd to support CLOCK_TAI.
+timerfd arms hrtimers directly and hrtimers already have a CLOCK_TAI
+base, so nothing else is needed to queue and expire the timers.
+
+TFD_TIMER_CANCEL_ON_SET has to work for them as well. CLOCK_TAI moves
+along when CLOCK_REALTIME is set, and it also moves when
+adjtimex(ADJ_TAI) changes the TAI offset. timerfd_clock_was_set()
+cancels a timer when the offset between CLOCK_MONOTONIC and
+CLOCK_REALTIME differs from the one recorded for the timer. That is the
+wrong offset for a CLOCK_TAI timer in two cases:
+
+ 1. adjtimex(ADJ_TAI) moves CLOCK_TAI, but not CLOCK_REALTIME.
+ 2. A leap second moves CLOCK_REALTIME, but not CLOCK_TAI.
+
+Compare against the offset of the clock which the timer is on instead,
+and put CLOCK_TAI timers on the cancel list. clock_was_set() already
+notifies timerfd when the TAI offset changes, so the timekeeping side
+needs no change.
+
+With this, epoll based applications can arm TAI based file descriptor
+timers natively, and can have them cancelled when CLOCK_TAI is set.
 
 Signed-off-by: Chris Down <chris@chrisdown.name>
 Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Link: https://patch.msgid.link/bf93ffe454e1992c583e0c5823688f7ed0f80304.17958=
+Link: https://patch.msgid.link/f7d42197b65bd98166440c75fff0d42d366fc377.17958=
 55037.git.chris@chrisdown.name
 ---
- tools/testing/selftests/timers/.gitignore    |   1 +-
- tools/testing/selftests/timers/Makefile      |   2 +-
- tools/testing/selftests/timers/timerfd-tai.c | 183 ++++++++++++++++++-
- 3 files changed, 185 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/timers/timerfd-tai.c
+ fs/timerfd.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/timers/.gitignore b/tools/testing/selfte=
-sts/timers/.gitignore
-index bb5326f..ef56c8b 100644
---- a/tools/testing/selftests/timers/.gitignore
-+++ b/tools/testing/selftests/timers/.gitignore
-@@ -20,3 +20,4 @@ valid-adjtimex
- adjtick
- set-tz
- freq-step
-+timerfd-tai
-diff --git a/tools/testing/selftests/timers/Makefile b/tools/testing/selftest=
-s/timers/Makefile
-index 0e73a16..7a97806 100644
---- a/tools/testing/selftests/timers/Makefile
-+++ b/tools/testing/selftests/timers/Makefile
-@@ -9,7 +9,7 @@ TEST_GEN_PROGS =3D posix_timers nanosleep nsleep-lat set-time=
-r-lat mqueue-lat \
+diff --git a/fs/timerfd.c b/fs/timerfd.c
+index fe845af..8c09099 100644
+--- a/fs/timerfd.c
++++ b/fs/timerfd.c
+@@ -55,6 +55,13 @@ static inline bool isalarm(struct timerfd_ctx *ctx)
+ 		ctx->clockid =3D=3D CLOCK_BOOTTIME_ALARM;
+ }
 =20
- DESTRUCTIVE_TESTS =3D alarmtimer-suspend valid-adjtimex adjtick change_skew \
- 		      skew_consistency clocksource-switch freq-step leap-a-day \
--		      leapcrash set-tai set-2038 set-tz
-+		      leapcrash set-tai set-2038 set-tz timerfd-tai
++static ktime_t timerfd_get_mono_offs(struct timerfd_ctx *ctx)
++{
++	if (ctx->clockid =3D=3D CLOCK_TAI)
++		return ktime_mono_to_any(0, TK_OFFS_TAI);
++	return ktime_mono_to_real(0);
++}
++
+ static void __timerfd_triggered(struct timerfd_ctx *ctx)
+ {
+ 	lockdep_assert_held(&ctx->wqh.lock);
+@@ -98,14 +105,17 @@ static void timerfd_alarmproc(struct alarm *alarm, ktime=
+_t now)
+  */
+ void timerfd_clock_was_set(void)
+ {
+-	ktime_t moffs =3D ktime_mono_to_real(0);
++	ktime_t moffs_tai =3D ktime_mono_to_any(0, TK_OFFS_TAI);
++	ktime_t moffs_real =3D ktime_mono_to_real(0);
+ 	struct timerfd_ctx *ctx;
+ 	unsigned long flags;
++	ktime_t moffs;
 =20
- TEST_GEN_PROGS_EXTENDED =3D $(DESTRUCTIVE_TESTS)
+ 	rcu_read_lock();
+ 	list_for_each_entry_rcu(ctx, &cancel_list, clist) {
+ 		if (!ctx->might_cancel)
+ 			continue;
++		moffs =3D ctx->clockid =3D=3D CLOCK_TAI ? moffs_tai : moffs_real;
+ 		spin_lock_irqsave(&ctx->wqh.lock, flags);
+ 		if (ctx->moffs !=3D moffs) {
+ 			ctx->moffs =3D KTIME_MAX;
+@@ -154,7 +164,7 @@ static bool timerfd_canceled(struct timerfd_ctx *ctx)
+ {
+ 	if (!ctx->might_cancel || ctx->moffs !=3D KTIME_MAX)
+ 		return false;
+-	ctx->moffs =3D ktime_mono_to_real(0);
++	ctx->moffs =3D timerfd_get_mono_offs(ctx);
+ 	return true;
+ }
 =20
-diff --git a/tools/testing/selftests/timers/timerfd-tai.c b/tools/testing/sel=
-ftests/timers/timerfd-tai.c
-new file mode 100644
-index 0000000..803937d
---- /dev/null
-+++ b/tools/testing/selftests/timers/timerfd-tai.c
-@@ -0,0 +1,183 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Tests for timerfd timers on CLOCK_TAI.
-+ *
-+ * The TFD_TIMER_CANCEL_ON_SET tests run on CLOCK_REALTIME too, because a
-+ * change of the TAI offset has to cancel the timers on one clock but not on
-+ * the other. They step CLOCK_REALTIME and change the TAI offset, and put bo=
-th
-+ * back afterwards.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <poll.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <time.h>
-+#include <unistd.h>
-+#include <sys/timerfd.h>
-+#include <sys/timex.h>
-+
-+#include "clock-helpers.h"
-+#include "kselftest.h"
-+
-+static int tai_offset;
-+
-+static void set_tai_offset(int offset)
-+{
-+	struct timex tx =3D { .modes =3D ADJ_TAI, .constant =3D offset };
-+
-+	if (adjtimex(&tx) < 0)
-+		ksft_exit_fail_perror("adjtimex(ADJ_TAI)");
-+}
-+
-+static void step_realtime(int sec)
-+{
-+	struct timex tx =3D { .modes =3D ADJ_SETOFFSET, .time.tv_sec =3D sec };
-+
-+	if (adjtimex(&tx) < 0)
-+		ksft_exit_fail_perror("adjtimex(ADJ_SETOFFSET)");
-+}
-+
-+static long long timespec_to_ns(const struct timespec *ts)
-+{
-+	return ts->tv_sec * NSEC_PER_SEC + ts->tv_nsec;
-+}
-+
-+static void check_expiry(void)
-+{
-+	struct pollfd pfd =3D { .events =3D POLLIN };
-+	struct itimerspec its =3D {};
-+	struct timespec now;
-+	uint64_t ticks;
-+	bool pass;
-+
-+	pfd.fd =3D timerfd_create(CLOCK_TAI, 0);
-+	if (pfd.fd < 0)
-+		ksft_exit_fail_perror("timerfd_create()");
-+
-+	if (clock_gettime(CLOCK_TAI, &its.it_value))
-+		ksft_exit_fail_perror("clock_gettime()");
-+	its.it_value.tv_sec++;
-+
-+	if (timerfd_settime(pfd.fd, TFD_TIMER_ABSTIME, &its, NULL))
-+		ksft_exit_fail_perror("timerfd_settime()");
-+
-+	pass =3D poll(&pfd, 1, 5 * MSEC_PER_SEC) =3D=3D 1 &&
-+	       read(pfd.fd, &ticks, sizeof(ticks)) =3D=3D sizeof(ticks) && ticks =
-=3D=3D 1;
-+
-+	if (clock_gettime(CLOCK_TAI, &now))
-+		ksft_exit_fail_perror("clock_gettime()");
-+	pass &=3D timespec_to_ns(&now) >=3D timespec_to_ns(&its.it_value);
-+
-+	close(pfd.fd);
-+	ksft_test_result(pass, "%s %s\n", __func__, clock_name(CLOCK_TAI));
-+}
-+
-+/* Arm a timer which is too far away to expire while the test runs */
-+static int arm_timer(clockid_t clockid)
-+{
-+	struct itimerspec its =3D {};
-+	int fd;
-+
-+	fd =3D timerfd_create(clockid, TFD_NONBLOCK);
-+	if (fd < 0)
-+		ksft_exit_fail_perror("timerfd_create()");
-+
-+	if (clock_gettime(clockid, &its.it_value))
-+		ksft_exit_fail_perror("clock_gettime()");
-+	its.it_value.tv_sec +=3D 3600;
-+
-+	if (timerfd_settime(fd, TFD_TIMER_ABSTIME | TFD_TIMER_CANCEL_ON_SET, &its, =
-NULL))
-+		ksft_exit_fail_perror("timerfd_settime()");
-+
-+	return fd;
-+}
-+
-+/*
-+ * A cancelled timer is readable and the read fails with ECANCELED. One which
-+ * was left alone is not readable.
-+ */
-+static bool check_timer(int fd, bool cancelled)
-+{
-+	struct pollfd pfd =3D { .fd =3D fd, .events =3D POLLIN };
-+	bool readable =3D poll(&pfd, 1, 0) =3D=3D 1;
-+	uint64_t ticks;
-+
-+	if (readable !=3D cancelled)
-+		return false;
-+
-+	if (read(fd, &ticks, sizeof(ticks)) >=3D 0)
-+		return false;
-+
-+	return errno =3D=3D (cancelled ? ECANCELED : EAGAIN);
-+}
-+
-+static void check_clock_step(clockid_t clockid)
-+{
-+	int fd =3D arm_timer(clockid);
-+	bool pass;
-+
-+	/* CLOCK_TAI is stepped along with CLOCK_REALTIME */
-+	step_realtime(1);
-+	pass =3D check_timer(fd, true);
-+	step_realtime(-1);
-+	pass &=3D check_timer(fd, true);
-+
-+	/* Injecting no offset counts as setting the clock, but it moves nothing */
-+	step_realtime(0);
-+	pass &=3D check_timer(fd, false);
-+
-+	close(fd);
-+	ksft_test_result(pass, "%s %s\n", __func__, clock_name(clockid));
-+}
-+
-+static void check_tai_offset(clockid_t clockid)
-+{
-+	/* The TAI offset only moves CLOCK_TAI */
-+	bool cancelled =3D clockid =3D=3D CLOCK_TAI;
-+	int fd =3D arm_timer(clockid);
-+	bool pass;
-+
-+	set_tai_offset(tai_offset + 1);
-+	pass =3D check_timer(fd, cancelled);
-+	set_tai_offset(tai_offset);
-+	pass &=3D check_timer(fd, cancelled);
-+
-+	close(fd);
-+	ksft_test_result(pass, "%s %s\n", __func__, clock_name(clockid));
-+}
-+
-+int main(void)
-+{
-+	struct timex tx =3D {};
-+	int fd;
-+
-+	ksft_print_header();
-+
-+	fd =3D timerfd_create(CLOCK_TAI, 0);
-+	if (fd < 0 && errno =3D=3D EINVAL)
-+		ksft_exit_skip("timerfd does not support CLOCK_TAI\n");
-+	if (fd < 0)
-+		ksft_exit_fail_perror("timerfd_create()");
-+	close(fd);
-+
-+	if (adjtimex(&tx) < 0)
-+		ksft_exit_fail_perror("adjtimex()");
-+	tai_offset =3D tx.tai;
-+
-+	/* Setting the TAI offset to what it already is only checks permissions */
-+	tx.modes =3D ADJ_TAI;
-+	tx.constant =3D tai_offset;
-+	if (adjtimex(&tx) < 0 && errno =3D=3D EPERM)
-+		ksft_exit_skip("Changing the clocks needs CAP_SYS_TIME\n");
-+
-+	ksft_set_plan(5);
-+
-+	check_expiry();
-+	check_clock_step(CLOCK_REALTIME);
-+	check_clock_step(CLOCK_TAI);
-+	check_tai_offset(CLOCK_REALTIME);
-+	check_tai_offset(CLOCK_TAI);
-+
-+	ksft_finished();
-+}
+@@ -162,7 +172,8 @@ static void timerfd_setup_cancel(struct timerfd_ctx *ctx,=
+ int flags)
+ {
+ 	spin_lock(&ctx->cancel_lock);
+ 	if ((ctx->clockid =3D=3D CLOCK_REALTIME ||
+-	     ctx->clockid =3D=3D CLOCK_REALTIME_ALARM) &&
++	     ctx->clockid =3D=3D CLOCK_REALTIME_ALARM ||
++	     ctx->clockid =3D=3D CLOCK_TAI) &&
+ 	    (flags & TFD_TIMER_ABSTIME) && (flags & TFD_TIMER_CANCEL_ON_SET)) {
+ 		if (!ctx->might_cancel) {
+ 			ctx->might_cancel =3D true;
+@@ -434,6 +445,7 @@ SYSCALL_DEFINE2(timerfd_create, int, clockid, int, flags)
+ 	    (clockid !=3D CLOCK_MONOTONIC &&
+ 	     clockid !=3D CLOCK_REALTIME &&
+ 	     clockid !=3D CLOCK_REALTIME_ALARM &&
++	     clockid !=3D CLOCK_TAI &&
+ 	     clockid !=3D CLOCK_BOOTTIME &&
+ 	     clockid !=3D CLOCK_BOOTTIME_ALARM))
+ 		return -EINVAL;
+@@ -459,7 +471,7 @@ SYSCALL_DEFINE2(timerfd_create, int, clockid, int, flags)
+ 	else
+ 		hrtimer_setup(&ctx->t.tmr, timerfd_tmrproc, clockid, HRTIMER_MODE_ABS);
+=20
+-	ctx->moffs =3D ktime_mono_to_real(0);
++	ctx->moffs =3D timerfd_get_mono_offs(ctx);
+=20
+ 	ret =3D FD_ADD(flags & TFD_SHARED_FCNTL_FLAGS,
+ 		     anon_inode_getfile_fmode("[timerfd]", &timerfd_fops, ctx,
