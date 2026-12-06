@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796517137;
-	b=H23tLvdJ8nz25gTojI2f1JeXi/siQVnWL6XUimSO/N+vVOSMzHoKDP6KupIVGKI82v+K
-	 Tj8rgjZ31S8HJvQUPlEWak79u15pcbQSuHVFPFtKUQddXdoVgkGa4Utq49ar1xXp+x3g3
-	 Z5rYPBB+jeoNjNFTunEFhJFYfZv7AMaxAAq1s8MGY78eK5zgqtkXKcFnWRgmVw3T745Qs
-	 yIZj6YbWN+pharrs2pw1e1pEN70OnaAM7/m3AKF/U9rdLFZ2dEM07qr5VNLrFokquU9cZ
-	 0gckQcb0l/7xLk9/bmh2pCyvoeDDSdLtbPvzsquMKkYjhHf35UAJwN2btvZ8J6wBcKQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796517137;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796517184;
+	b=ANDqdnK3bbCgz+felF9GZi7bvyNbTsA8TE62S7+7jMFa2Y4JDqhjaQeQB0EuNLRjtGrO
+	 X9qV5tMBG5v/e8OISoESTUXdk/YwOLPzlXmNH7OC6lbjxoefnmb6J7h3ywC3Gg2NsTz7J
+	 Cckp+h8q7GyepiARx/kDryw5mJG5KCHlGRfjjsfF8jHi7ROf+1ihD+l/TNMTUr036e8Uf
+	 WHCTDPyU5y5DizKy6KZ0aC6lTR/2razse+GMy0+nlXDISVdvPOF62/3XDhrDtW7Ma+gM8
+	 gY29651v37nEkKZtSVy/PRk1PJpw0GLspMCenDU/fvtxJ7xKY3tcsN/fV+Z32gwZB7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796517184;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Xzn+ujBpvq7sk8yZflMGQgNAKApgsxlzD6en68H2CC8=;
-	b=QBJh67bCer7Lq2VyDLXxdh+/Wx6J/5yWikgSWPNC8tmdMdWWk8sAqNXOu/CLsB5nWHwe
-	 MAZpzcVyPrvWANVUF6HTLOUR20+SedMucVGlVjoJJqFY6IQgydxDS4fiDIC855SL+YI+r
-	 Hl12zadM2NSBUAveC++g9PUo/d6DxyZOK/Sk22IpjXcW1m2MVRKOUuQd7b3dgd3GtMjZA
-	 Joz2pKwdzVkHmLKrTqEHJJGn50XStx+NHo4xRVNPcrD1Dd0KeVXWXdI12vyxvihM8JWDL
-	 iP/zsXl/V34s8GFjzTmuLFO4B5NIoGYujHs86sSzIZJ2IKLg447sdb0wUjR/HNyuE0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=kRpjRB4HtS/mWtqZD1K4NsIYgTpW8R4SrpbsjTDmlX4=;
+	b=eh7j7WvxfRKIvzRwJ4JrKqMIvtlciFJB4P7vC316yhyfG9PCn+aTvP+UeMtRWTgLBAmC
+	 NZbnOHTvORI5Hq7wtOaHn+26fUypxmWXGdRtW6PcLaBvfOYlUQFPO+TRCt4Qozgx08RyZ
+	 A6BZJBkXyA94kdHDkaUbrmP7DanIkHO98durQ+HtmknIO72xOD8OFeG8z5Jz632hTA0Ll
+	 hWDUbvmUS41B+IA/DPQDZwNubzt++OkDGTtNb2223bZQe0grSfH4COF5G+/8Z7ijgoZ4L
+	 BBHVmEshusi4wyC6aZd/PV0tt93QScO2wB45C8fXien1y/sdp+dlLreRpMk/N/6IO6g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXPGiqFY;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ro3+L+na;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7392B606A32F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 00:32:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7392B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202E2606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 00:33:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202E2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXPGiqFY
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so21643215e9.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 16:32:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ro3+L+na
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5235be7be9so328630466b.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 16:33:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796517182; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ivsEddp9JkGPiziv2QqX4qGPU/dlaHq3IVT/ugYAf1dvuVoP790ktCihnVcw+whzmd
+         p7q0L3JgEV9MmLrWSrzD+HBIW8N9OvqmgmObbo+x2a8a+FfERMV8MXFfvypvcZEqmtId
+         uLsTsbzpAv2zGdktVNyZabIN8uB37FpM24oNf1f1xqLBgN/LX1C+zyGpRlfD9m1wnZaX
+         H1aKDPa51bwAC9mJGan68dx6rDT6jpvR4/J8QXTmYfSLurJNHlBow9x60YGbw9RwK1Zz
+         KSEJ0azuVjQzRijcA9k23ue42HyK2ZoZCApQ7xXHBPtuxbmRlwFtyn6drlQXVakzlI2k
+         P9Gg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kRpjRB4HtS/mWtqZD1K4NsIYgTpW8R4SrpbsjTDmlX4=;
+        fh=OC5Q7Mxjzi/aYu7wr4/1GdmZPQlrYXmPQMeDSBpD2bc=;
+        b=gzDcvQm1r9cQ8vQKLwlC46WX8BI2GQg3yXQ85AZUH8dyB5z93MHUuQP4IH3mkTR4Gh
+         5wW+MNbOYH6HJIjB+18+zhXp+oN4lwqnHcGE1aIeJQwwTziwoovpD7dY3Oxbc7kO31Sn
+         +LJwBWzVtNvZNsjeH5EBJ60FCkIsAPWJXaxQRDVS810PAeNh9ZL1t5ZsqOlB5lOPc+CV
+         FvhVCFCxg11SLy6ydn41oJfepAsKo8XnIFNv4DRzKwsuLcjW3QU2Znl5IQR+Hk/1FnHZ
+         73HegCM44vhjNoV/CwQsThDFMUMr7lUh8a5OqvjjLtATa7cIE7cMrY06KZCTrQxyDwFh
+         AvFw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796517136; x=1797121936; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Xzn+ujBpvq7sk8yZflMGQgNAKApgsxlzD6en68H2CC8=;
-        b=dXPGiqFYyDNVqcwKoBQw2mvJZQCD1FQeYnuezU2+jLuv78HkixmYxbPUL8HW+izBf/
-         4NV+wKUX3WW9ocPOr9/YdAHaF7XCYICYJr+BN6nMxhdDCmFFrTbngLFRigsPKBkmM9Si
-         0YVuIu0A+dwXZTuzNVs3bcWN6QkihGlvzg7euy2/gJsjfonHhHit+7CmnAt+1onEGQLO
-         Br00HTy06U3L98d8hbSRLfdxxf5Cd/XYz/2Eua0URI8LCopicB6ua31qaz2O9Abxk0fv
-         I+IZv9StV1XNTjwWLC5PM3bgjR2U1nhyjz0+j8TaoozaDC+miJMwYW4De8KpqJZRHS9f
-         GqTw==
+        d=gmail.com; s=20260707; t=1796517182; x=1797121982; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kRpjRB4HtS/mWtqZD1K4NsIYgTpW8R4SrpbsjTDmlX4=;
+        b=Ro3+L+na7PrYu2NhfJ6jpGS+2Anu4f9E80M1ZNoMStC8ZfVY89dqmzkwePLk3CPjVG
+         bhMiEurK4hrGLV2mu38clppFo7Pi520gkpHRDr9HG28OUVCT9HYU6Nnq237AE4+ycxad
+         26NxutRBMo9FvoFmms6PoItV9g03YJZIXE+QtKnyxlq3QI06wPx5r4qPdfOOhT6H99jP
+         3ln2ItLmMpR5gyKzRGqyyWNJMMHKF1L9BM5TMTaUptijyhxy+ucIvxFUoqtnXZPSuc22
+         aJbdk1Sq2qvezmHwpj1NCR6aRZGQ9Jj7DlWdKzTd+Ba5qf87W1sDxzK6P3+ih4sFm4QO
+         +nyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796517136; x=1797121936;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Xzn+ujBpvq7sk8yZflMGQgNAKApgsxlzD6en68H2CC8=;
-        b=JgEDnwViS0RetH9OH8pwJdRpTuc8DMK4PvferDRBdUJwxrsWVifkbYiobWQZLO9n+h
-         iCnMQhl5gsTSf7GHXhBzrBCNf4WVV4ZLCoav+ht3O3I+OvtUUXopaRGBldQJ2ld+iS8C
-         3zzN1hs+iINayaA1xyPr4/rsBY/I6ECbmkKYjZlBekq6LoMhoyxNKT34JnzAEfO2bBcW
-         5AxZTV63A8f/JulHhjbhjLMSiQNMitJMKayTpQpok0PNMTSyeO3tnURLrriZUK469eWz
-         4Z9PMSof6DWLucSeJg6WDa/7tGAf4jCHfssygGGLUb8I/rq8WZJG2qjUlIdHctAor95L
-         Yj7g==
-X-Forwarded-Encrypted: i=1; AL+hErH/6ze4aKDpAcJhYNeMlt0NWJd+E/h1qEblxgvyvVFeEe98WUgJrf5CJwatNDxWtBGT+21TT3hMHUqYSZU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8JQIMOqvbMKELidNOt5kivNUAT1qQB2zvc1h7gyJb3w8mfJ1hk
-	htpFxqMtccsjtKKzawe/AtDrtK07IbKUeDDQyQGbM9opDMC1x/RmpYiwykydY85O
-X-Gm-Gg: AZFdTZe/qS1Pi4DRYWJ0vigUCtJTtdTFYYDkARfBMZN5PWBsrB0ZEArsY0JTE+YjMEA
-	amjt+zXDc3/vKz5jZp1/Rmp/JDEAfrnwSF/96GlkIvztifY6NDJ8KL/nL1fkI7N2GaZl2BFjNVb
-	9au2aqN+1f1BT5an2uGgr8ki60jauDLM/AJXTlBBtakpJJDOIheuEFndDIIYNzWljBcz08gAXPb
-	NJKl7FnqdWukJLmCBu3taD/zLEMIsE0m0JohlhqCpevFc12p0iMzedwWVQ+9ClC4KwbaSo1Kxmf
-	0YAphUGi27Vs8z+U7BLrIFppLdhOttAgvJGt7imEZVHY7hCnc4cfY03PGMTBeCcQpX5wJOSLCAn
-	i3HkSKGm+BZmF9T2vxeLKFjwMrKxq9KmwgvKWbmZnaxIdhTxFLhVt2YvPHyu2R1PIAOLb1Oyde3
-	pt1BwHcwJ/iMq5jC2TxEVdQ0xH2FUdyQI5O3yV0ScHLliW/4usDN73W/dK2d2ormEY6AN7v7uyf
-	3kAMDxzCx+vVTlkERw4Lrx4I1pJSIaCcOyXQxT/HBzbQqN8TdZtr5CS6f8gUkETZ37wtAgM/56j
-	QwW1l6H2d3S6XJMY13n1KYM=
-X-Received: by 2002:a05:600c:a02:b0:4bb:76d6:1f5d with SMTP id 5b1f17b1804b1-4bbeb6ec6a7mr129067135e9.2.1796517135678;
-        Sat, 05 Dec 2026 16:32:15 -0800 (PST)
-Received: from kali ([169.224.126.250])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm276945375e9.15.2026.12.05.16.32.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 16:32:15 -0800 (PST)
-From: Ali Firas <alishmery18@gmail.com>
-To: luiz.dentz@gmail.com,
-	marcel@holtmann.org
-Cc: linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	iam@sung-woo.kim,
-	pav@iki.fi,
-	stable@vger.kernel.org
-Subject: [PATCH v2] Bluetooth: SCO: avoid deadlock in sco_conn_free()
-Date: Sun,  6 Dec 2026 03:32:03 +0300
-Message-ID: <20261206003203.76893-1-alishmery18@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796517182; x=1797121982;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kRpjRB4HtS/mWtqZD1K4NsIYgTpW8R4SrpbsjTDmlX4=;
+        b=QTX1KaGyoXGAeLh+8n8VRtEpDPZXXvAgN1nHvWsmR63DV4yLrlYKaug0zZyBWfU3qr
+         q5pfYoyMkD2pwTEDqj7TMYkWB/Ml2D7vBSntEteNOfm6GxCmC9Lo8qN4+tY6Q0Q0texz
+         g56t2JluB4NhvLedWunnzzDCAhD4TMRxElTMhFCLvTCT92TrIA5K7aQRRS6CDmK+1qq/
+         zMXMo+/ilNevSVePDpPRGL7E0YE1YP61rDUgmHUdthyqzdPuFzP52jfzNUfwKH1hbIU7
+         csv5RVo5dGFm3vRAPH3maESyNJi96yUz49qAW0DNmdwyPZoM152EGoPLS5IqYIepT7fa
+         YQ6A==
+X-Forwarded-Encrypted: i=1; AL+hErE9IIbdub2NB9JM691qiCe/kC07IwsacduWzY99W1dheZZO9vZ2dbIuw0REovrOD3lPREd/8VTKlwHEUbk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Kbth7mH/7Xl0+FB6+5DBUp4+vKo+dK+eJ3cIUK4ZRIzFcUeGW
+	3rF5t9dc8K4/fAghFndJBPgUwErsvZkUGiLpUtEN1kgFq14KvJyu5UX+hIkqVQfqYtP8c151UY9
+	BpqjKc6Cx5s7q5e/4dc2P1ieNfcef8Lg=
+X-Gm-Gg: AZFdTZc9C+NB5745Jt11ViDMnQma8tN1c2I9ET3BRS8iChUYVNB2ttgWFW1xbCfiwnw
+	lHAdc9L0CbpiastRqxdn5x1Wu48B5l7PS+1pa3Y1eNtdG1t5vGjw9NC/ME27vORbI85hcWWflaf
+	wztSYmxyFGGcCjUjrjPTfiE00wspMN6sEnsfjxYhVxOCPD4/Czda0ID6mbtb8GCR6WYIBRnPdpw
+	GdB/PO/apsda9k88nUBeNxhHN+kztyTI4a3sij3WWZ4K5xJkfXIxHPaVezxZ4Y96crMSEWLyhSB
+	UxU3QMqxnTewZfI4yYYfUkKotL/2wr1ZATIvETgQiTM3of4XE5b7dgpBPR1jCwcURTGI/UpccKy
+	73wrAZHZFfRTSJ1ts3St3LA5WKsOsPuWjN+TREugAVSo6ZCOhZ2I6CY8bjSgquefFin2/Lo7ld3
+	vqZcVUFLnz1e6XdaC28BDQZT6xwCyGQi3VwuXmAXdVWKpg
+X-Received: by 2002:a17:907:3f96:b0:c49:df95:f0dc with SMTP id
+ a640c23a62f3a-c52624b518emr420625566b.19.1796517182544; Sat, 05 Dec 2026
+ 16:33:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,280 +105,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261205-alpha-rpcc-smp-v1-0-084c39baee43@gmail.com>
+In-Reply-To: <20261205-alpha-rpcc-smp-v1-0-084c39baee43@gmail.com>
+From: Magnus Lindholm <linmag7@gmail.com>
+Date: Sun, 6 Dec 2026 01:32:50 +0100
+X-Gm-Features: Aa3M54qeG3Ysj56CMAaXSQH7S3jzz3Pf0WgGBKIgnMn4Gtn6lpankSg9HwN1e6o
+Message-ID: <CA+=Fv5SoCT7L-YMwQ9KBUKGUT-7W_XAgwU9wTZZ3FsNMYMrBYQ@mail.gmail.com>
+Subject: Re: [PATCH 0/2] alpha: Use rpcc as the clocksource on SMP and without WTINT
+To: Matt Turner <mattst88@gmail.com>
+Cc: Richard Henderson <richard.henderson@linaro.org>, linux-alpha@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-sco_conn_free(), the struct sco_conn kref release, cancels the connection
-timeout work synchronously with disable_delayed_work_sync().  It runs in
-whatever lock context drops the last reference.  sco_sock_timeout(), the
-work it cancels, takes lock_sock(sk).  When the last reference is dropped
-under lock_sock(sk) while the work is running, disable_delayed_work_sync()
-waits for the work and the work waits for the socket lock: an AB/BA
-deadlock.
+Hi Matt,
 
-Commit 0f8a5dcc6664 ("Bluetooth: sco: Fix a race condition in
-sco_sock_timeout()") moved the cancel out of lock_sock() on the
-sco_sock_close() path.  sco_conn_del() still drops the last reference under
-the socket lock: it holds lock_sock(sk) across sco_chan_del(), which
-releases the socket's sco_conn reference, and on the teardown paths that is
-the last one.  This happens on a failed outgoing link, shown here as
-hci_conn_complete_evt() -> hci_sco_setup() -> sco_connect_cfm() ->
-sco_conn_del().  The Disconnection Complete path (sco_disconn_cfm()) and
-sco_sock_shutdown() reach sco_conn_free() under lock_sock(sk) the same way,
-by inspection.
+On Sat, Dec 5, 2026 at 6:33=E2=80=AFAM Matt Turner <mattst88@gmail.com> wro=
+te:
+>
+> Alpha registers the rpcc clocksource only on uniprocessor machines and
+> only without CONFIG_ALPHA_WTINT, which most SMP configurations enable.
+> Every SMP machine other than QEMU therefore runs on the jiffies
+> clocksource.
+>
+> Patch 1 makes the WTINT restriction a runtime decision. Not all PALcode
+> implements WTINT; where it does not, do_entIF() already turns the call
+> into a no-op, so the counter never stops and rpcc is safe to use. The
+> Marvel firmware's Tru64 PALcode is one of these.
+>
+> Patch 2 lifts the uniprocessor restriction by measuring a per-CPU offset
+> between the CPUs' cycle counters, as proposed for parisc's cr16 [1].
+> Firmware zeroes each counter separately when the CPU starts and only
+> PALcode can write it, so the counters cannot be aligned directly.
+>
+> Tested on an ES47 (Marvel) with two 1.3 GHz EV7s, CONFIG_ALPHA_WTINT=3Dy:
+>
+>   rpcc: CPU1 offset 607373602 cycles (reference CPU0, round trip 963 cycl=
+es)
+>   clocksource: Switched to clocksource rpcc
+>
+> Two threads pinned to different CPUs, passing CLOCK_MONOTONIC readings
+> back and forth, saw no backward step in 3 million round trips, both
+> right after boot and after 21 minutes.
+>
+> A draft that remeasured the offsets every minute saw them move by at
+> most 275 cycles over 20 minutes, with no trend, so the series measures
+> only once, at boot.
+>
+> If the parisc patch lands too, the measurement could move into common
+> code; I'm happy to do that as a follow-up.
+>
+> [1] https://patch.msgid.link/20261204-parisc-cr16-smp-v2-1-1e37fc62aae2@g=
+mail.com
+>
+> ---
+> Matt Turner (2):
+>       alpha: Use rpcc when WTINT is configured but not implemented
+>       alpha: Synchronize rpcc across CPUs on SMP
+>
+>  arch/alpha/include/asm/hwrpb.h |   1 +
+>  arch/alpha/kernel/proto.h      |   1 +
+>  arch/alpha/kernel/time.c       | 235 +++++++++++++++++++++++++++++++++++=
++++---
+>  arch/alpha/kernel/traps.c      |   4 +
+>  4 files changed, 227 insertions(+), 14 deletions(-)
+> ---
+> base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+> change-id: 20261204-alpha-rpcc-smp-5929dd41d2a7
+>
+> Best regards,
+> --
+> Matt Turner <mattst88@gmail.com>
+>
 
-This is reachable by an unprivileged local user.  The stuck hci_rx_work
-holds hdev->lock and hci_cb_list_lock, so Bluetooth stays unusable until
-reboot.
+When you spin v2, could you base it on my for-next? The generic-entry
+changes there moved the WTINT handling into handle_entIF(), so 1/2
+needs a small context fix in traps.c. With that resolved, 2/2 applies
+cleanly.
 
-On a PROVE_LOCKING kernel (bluetooth-next, 7.3.0-18264-gf57f78086ab5)
-lockdep reports:
-
-  WARNING: possible circular locking dependency detected
-  kworker/u9:0 is trying to acquire lock:
-   ((work_completion)(&(&conn->timeout_work)->work)), at: __flush_work
-  but task is already holding lock:
-   (sk_lock-AF_BLUETOOTH-BTPROTO_SCO), at: sco_conn_del
-
-  -> #1 (sk_lock-AF_BLUETOOTH-BTPROTO_SCO):
-         lock_sock_nested
-         sco_sock_timeout
-         process_one_work
-
-  -> #0 ((work_completion)(&(&conn->timeout_work)->work)):
-         __flush_work
-         disable_delayed_work_sync
-         sco_conn_put
-         sco_chan_del
-         sco_conn_del
-         sco_connect_cfm
-         hci_sco_setup
-         hci_conn_complete_evt
-         hci_event_packet
-         hci_rx_work
-         process_one_work
-
-   Possible unsafe locking scenario:
-         CPU0                    CPU1
-         ----                    ----
-    lock(sk_lock-AF_BLUETOOTH-BTPROTO_SCO);
-                   lock((work_completion)(&(&conn->timeout_work)->work));
-                   lock(sk_lock-AF_BLUETOOTH-BTPROTO_SCO);
-    lock((work_completion)(&(&conn->timeout_work)->work));
-
-   *** DEADLOCK ***
-
-   locks held by kworker/u9:0:
-    #2 (&hdev->lock), at: hci_conn_complete_evt
-    #3 (hci_cb_list_lock), at: hci_sco_setup
-    #4 (sk_lock-AF_BLUETOOTH-BTPROTO_SCO), at: sco_conn_del
-   Workqueue: hci0 hci_rx_work
-
-Fix it the way the ISO transport did in commit 200fa1629c57 ("Bluetooth:
-ISO: avoid deadlocks in iso_sock_timeout"): move timeout_work out of the
-refcounted struct sco_conn, which is freed under the socket lock, and into
-struct sco_pinfo, so its lifetime follows the socket.  sco_conn_free() no
-longer cancels the work; sco_sock_disable_timer() does the synchronous
-cancel outside lock_sock() in sco_conn_del(), sco_sock_kill() and
-sco_sock_close(), and asserts the socket lock is not held.
-
-Pauli Virtanen proposed moving timeout_work into sco_pinfo in an RFC
-("Bluetooth: SCO: remove sco_conn and simplify locking scheme").
-
-Reproducer available on request.
-
-Fixes: e6720779ae61 ("Bluetooth: SCO: Use kref to track lifetime of sco_conn")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ali Firas <alishmery18@gmail.com>
----
-
-Notes:
-    v2 base: bluetooth-next f57f78086ab5
-    v1: https://patchwork.kernel.org/project/bluetooth/list/?series=1149255
-    
-    Since v1: rebased; the changelog explains the remaining teardown
-    paths; the lockdep trace is from the current tree. The only
-    conflict was comment-only, against 816fb1590a4c.
-    
-    Tested in QEMU (PROVE_LOCKING, KASAN) with a /dev/vhci controller:
-    unpatched, the deadlock reproduced 20/20 with a Page Timeout on an
-    outgoing connect, and 1/6 with an injected early link failure;
-    patched, 0/6 and 0/12. A debug WARN for a socket freed with its
-    timeout_work still armed fired 0/12 (4/4 with the cancel removed).
-    sco-tester was not run locally.
-
- net/bluetooth/sco.c | 76 +++++++++++++++++----------------------------
- 1 file changed, 28 insertions(+), 48 deletions(-)
-
-diff --git a/net/bluetooth/sco.c b/net/bluetooth/sco.c
-index 8be48ca9f4c5..b553f3ab57a8 100644
---- a/net/bluetooth/sco.c
-+++ b/net/bluetooth/sco.c
-@@ -46,8 +46,6 @@ struct sco_conn {
- 	spinlock_t	lock;
- 	struct sock	*sk;
- 
--	struct delayed_work	timeout_work;
--
- 	unsigned int    mtu;
- 	struct kref	ref;
- };
-@@ -69,6 +67,7 @@ struct sco_pinfo {
- 	__u16		setting;
- 	struct bt_codec codec;
- 	struct sco_conn	*conn;
-+	struct delayed_work	timeout_work;
- };
- 
- /* ---- SCO timers ---- */
-@@ -91,9 +90,6 @@ static void sco_conn_free(struct kref *ref)
- 	 * left to release towards hcon here.
- 	 */
- 
--	/* Ensure no more work items will run before the connection is freed */
--	disable_delayed_work_sync(&conn->timeout_work);
--
- 	kfree(conn);
- }
- 
-@@ -140,53 +136,45 @@ static struct sock *sco_sock_hold(struct sco_conn *conn)
- 
- static void sco_sock_timeout(struct work_struct *work)
- {
--	struct sco_conn *conn = container_of(work, struct sco_conn,
--					     timeout_work.work);
--	struct sock *sk;
--
--	conn = sco_conn_hold_unless_zero(conn);
--	if (!conn)
--		return;
--
--	sco_conn_lock(conn);
--	if (!conn->hcon) {
--		sco_conn_unlock(conn);
--		sco_conn_put(conn);
--		return;
--	}
--	sk = sco_sock_hold(conn);
--	sco_conn_unlock(conn);
--	sco_conn_put(conn);
--
--	if (!sk)
--		return;
-+	struct sco_pinfo *pi = container_of(work, struct sco_pinfo,
-+					    timeout_work.work);
-+	struct sock *sk = &pi->bt.sk;
- 
- 	BT_DBG("sock %p state %d", sk, sk->sk_state);
- 
- 	lock_sock(sk);
--	sk->sk_err = ETIMEDOUT;
--	sk->sk_state_change(sk);
-+	if (!sock_flag(sk, SOCK_ZAPPED)) {
-+		sk->sk_err = ETIMEDOUT;
-+		sk->sk_state_change(sk);
-+	}
- 	release_sock(sk);
--	sock_put(sk);
- }
- 
- static void sco_sock_set_timer(struct sock *sk, long timeout)
- {
-+	lockdep_assert(lockdep_sock_is_held(sk));
-+
-+	cancel_delayed_work(&sco_pi(sk)->timeout_work);
-+
- 	if (!sco_pi(sk)->conn)
- 		return;
- 
- 	BT_DBG("sock %p state %d timeout %ld", sk, sk->sk_state, timeout);
--	cancel_delayed_work(&sco_pi(sk)->conn->timeout_work);
--	schedule_delayed_work(&sco_pi(sk)->conn->timeout_work, timeout);
-+	schedule_delayed_work(&sco_pi(sk)->timeout_work, timeout);
- }
- 
- static void sco_sock_clear_timer(struct sock *sk)
- {
--	if (!sco_pi(sk)->conn)
--		return;
-+	BT_DBG("sock %p state %d", sk, sk->sk_state);
-+	cancel_delayed_work(&sco_pi(sk)->timeout_work);
-+}
-+
-+static void sco_sock_disable_timer(struct sock *sk)
-+{
-+	lockdep_assert(!lockdep_sock_is_held(sk));
- 
- 	BT_DBG("sock %p state %d", sk, sk->sk_state);
--	cancel_delayed_work(&sco_pi(sk)->conn->timeout_work);
-+	disable_delayed_work_sync(&sco_pi(sk)->timeout_work);
- }
- 
- /* ---- SCO connections ---- */
-@@ -210,7 +198,6 @@ static struct sco_conn *sco_conn_add(struct hci_conn *hcon)
- 
- 	kref_init(&conn->ref);
- 	spin_lock_init(&conn->lock);
--	INIT_DELAYED_WORK(&conn->timeout_work, sco_sock_timeout);
- 
- 	hcon->sco_data = conn;
- 	conn->hcon = hcon;
-@@ -293,9 +280,10 @@ static void sco_conn_del(struct hci_conn *hcon, int err)
- 	if (!sk)
- 		return;
- 
-+	sco_sock_disable_timer(sk);
-+
- 	/* Kill socket */
- 	lock_sock(sk);
--	sco_sock_clear_timer(sk);
- 	sco_chan_del(sk, err);
- 	release_sock(sk);
- 	sock_put(sk);
-@@ -577,6 +565,8 @@ static void sco_sock_kill(struct sock *sk)
- 
- 	BT_DBG("sk %p state %d", sk, sk->sk_state);
- 
-+	sco_sock_disable_timer(sk);
-+
- 	/* Sock is dead, so set conn->sk to NULL to avoid possible UAF */
- 	lock_sock(sk);
- 	if (sco_pi(sk)->conn) {
-@@ -619,23 +609,11 @@ static void __sco_sock_close(struct sock *sk)
- /* Must be called on unlocked socket. */
- static void sco_sock_close(struct sock *sk)
- {
--	struct sco_conn *conn;
--
--	lock_sock(sk);
--	conn = sco_pi(sk)->conn;
--	if (conn)
--		sco_conn_hold(conn);
--	release_sock(sk);
--
--	if (conn)
--		disable_delayed_work_sync(&conn->timeout_work);
-+	sco_sock_disable_timer(sk);
- 
- 	lock_sock(sk);
- 	__sco_sock_close(sk);
- 	release_sock(sk);
--
--	if (conn)
--		sco_conn_put(conn);
- }
- 
- static void sco_sock_init(struct sock *sk, struct sock *parent)
-@@ -667,6 +645,8 @@ static struct sock *sco_sock_alloc(struct net *net, struct socket *sock,
- 	sk->sk_destruct = sco_sock_destruct;
- 	sk->sk_sndtimeo = SCO_CONN_TIMEOUT;
- 
-+	INIT_DELAYED_WORK(&sco_pi(sk)->timeout_work, sco_sock_timeout);
-+
- 	sco_pi(sk)->setting = BT_VOICE_CVSD_16BIT;
- 	sco_pi(sk)->codec.id = BT_CODEC_CVSD;
- 	sco_pi(sk)->codec.cid = 0xffff;
-
-base-commit: f57f78086ab54f3b3122fbaeba2c842ba7bb6d00
--- 
-2.53.0
-
+Thanks,
+Magnus
