@@ -1,82 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524605;
-	b=0Ph9znYWNx76pQesvdjckl059QauMHjrSiZbeStRxI2Mu6EpiOjVZiR9nIcOsEKv6i6g
-	 hG07yv2wNolTeGYsKYocJOPqTgsKwYxlxn9qQ6CaGnZ7+vmLkX6DZuSbdru04vaK6fBNX
-	 DcZOOOPZkxwu858RpYBe0khdIkgRx3UnB93lrhyVMemQgrGoW8NedJ7W2+zQ8mTA9oWo4
-	 wg2r6Jyl1GCyDKKhCV1vuIDDxTUi5ZNZZNVGBPGy7RyTBvvCCcs3dE7/hnr1blO/Zp8EY
-	 zdQALtDeYC5oLDF/wR2OmUMCdgdIl5VgC/pbDKhojkOT/dh62PtihCWIXJWgiNByCvQ==
+	t=1796524654;
+	b=VseX0Df9oXSGQ1Bue87YKtfDLqrsmF725TU6h8xLIVUIdSMY/DIYzn4DWRQqZHGYAg95
+	 nYQmxrq/PWgSxaYLu0IvPgVCq53OiU9S4CAeIrrSKejVznHLP6pepQiGCJXw80maU0Sgu
+	 mooymCcXnLrI5O3GSqSelvCakGcbQpIUbeK2Qawv+FNicoiJCr0kK7kY8hYuOZ3J5cyi6
+	 cZ4DTLIFVXAjBeDEWNhpfT4KkDLtXuiS/3ycFhMqWFQ1Fa94NB1kFE5ihJ5LWWEoKjvV+
+	 rlsN2nbfj53//nq85QTzNThfzFJD6sdX8eA7sBkyW3pvVZCira+D6Kpnf/zFfC8NmKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524605;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=fo/RO3dNhG3mNOeOeFaBw/6Ljw2bEhKGqq6JeUIr8Lw=;
-	b=Ysf3IHzNZI/JUtnW+VSZKctWTed+nde4d0fcO+YOqsEEW+8r0hHs52R68WDJSneZpQy/
-	 Zc55DZz5r9vB7s8RZY2nhnSXVxcUKKnUT5wHo1e70awUBgCo303wrB/shcQDkXCpc4lgm
-	 BAjFpz6C/TSIwjKTAtLdpgcj+J4tMHEfeyAqGvPz/XtY6UglG/1XSyMLNSuBHL4Lpann0
-	 t1OSlwGijIFBEvcfT1RslMJ7WDV1ZWUnWEMXfm9RZqg4KZs1lW6KiPbLQLsdIk6BZYxw0
-	 EpGXMY2UguiJIjAE3FGoYSh0cLfDs8PSy8m9v0ylN7EZYQXzBjkRfqysS0htn91XFMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524654;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=bEsVnAysUzflWVBKEhFcq+Ubx4wjG7r1sRqU9UrjlD0=;
+	b=JutYF3N6zNr2jCjbWUo7FfChfmzKhcyfHhwVDjJp+XtVNBFy5pSje7VRnsvO4tMdFYcS
+	 fAEGvN7itne77JTQdq3XzwUvGmV6qDz/FXquGWVB9ei05jHYXFNl7cFLp2JoWJyKQ1FZh
+	 aEYAGqaYNldZ+gi5HT7PrOQsK58ZRmz3/MFIMZunthjWxrsa9P9+hA8RkDebiV9AmN8P1
+	 qDoa+AP7SWYkYGj6HXr45u3gQgnKweUFpTv56SJ8rbBEvniMXJ5t2bwJ7RjhP4us/od2M
+	 IiKEeLjCM7jv5LhXB3k8t1h2DUlhqtnP+7/dA3zY2FVzIj4UpYXy8r9MYL0EmJS0B8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=VBl1hsjZ;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akyOEGBG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19E2606A31F;
-	Sun,  6 Dec 2026 02:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F19E2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C95606A338
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:37:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=VBl1hsjZ
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B62aY3H14044070, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796524594; bh=fo/RO3dNhG3mNOeOeFaBw/6Ljw2bEhKGqq6JeUIr8Lw=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=VBl1hsjZAA22+/PZ/txBE8Y+0BHXvLBKyTN/BhMh553l6NuQomGftdEB/pOEXZQab
-	 ued36Ufa9DDi/ReHUSTbWfvg6rOC/IcHRbPc6sQnFVjNcCtl7afnOPs9I2e6TJ6KTl
-	 rZlRRB5w++sj/rbxRFeTtYNPbS9tjU2fXY/WiQLf7z3SlKTc1OWSihy19VHoA1094o
-	 44CJ9lUNYW952wuALSN7j/sRcf4noTuCIU6W9WHTqVvlLFnde77pdT6Yb70zvoO+2p
-	 2NiDALAewYSuc1YHNEaNOAtFQybjUqUyP6933z92pouuSCwDt1fNtksIc02swCFPWc
-	 F1sWIDbCE7D3g==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B62aY3H14044070
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Sun, 6 Dec 2026 10:36:34 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 6 Dec 2026 10:36:34 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 6 Dec 2026 10:36:34 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Sun, 6 Dec 2026 10:36:34 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Luka Gejak <luka.gejak@linux.dev>, Augusto Carneiro <gutoohk@gmail.com>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Augusto
- Carneiro" <gutoohk@gmail.com>
-Subject: RE: [PATCH] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
-Thread-Topic: [PATCH] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
-Thread-Index: AQHdhEhQKQYgFP6fL0WV8iJxKJXoLbdOHSOAgAEutXA=
-Date: Sun, 6 Dec 2026 02:36:34 +0000
-Message-ID: <2d97d45420c745268ecf7cfa9e5134f0@realtek.com>
-References: <20261204233611.3062683-1-gutoohk@gmail.com>
- <6f97860c1e1a57321cd647caeb4c08c69b481763@linux.dev>
-In-Reply-To: <6f97860c1e1a57321cd647caeb4c08c69b481763@linux.dev>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akyOEGBG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E381F0093B;
+	Sun,  6 Dec 2026 02:37:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796524654;
+	bh=bEsVnAysUzflWVBKEhFcq+Ubx4wjG7r1sRqU9UrjlD0=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=akyOEGBG6vxbRwFuT8tCzSQLPl0E4RNmjpFET/RuqXv8YjP5talVtDayFTZLfP/3i
+	 ye87vEwM1sOEB7QG/sbn4542VnDuhmtOCzS+DznDU83akSuOVILDLHAsFSk0+OE0Os
+	 AG6YRFCdkwLb2nvfIyQGaiHSZbB2YAUBSHElP/ySMjEdLQqT4VNIOwUOCaAgx+ribC
+	 Xaq7idSzeuNEr50W0aVK5k0WzOeTufwhsvMwLf9OP2qmOXK+MqCJaO6Q2GioUpeX1V
+	 m9Pif77yl2s4jcZAQBdk2RCfd7GlpiL7rFstHxr+3BAugAyvCCKPTePk9h/YgDn/C1
+	 DhAMMIUiYi4aQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BC63808236;
+	Sun,  6 Dec 2026 02:37:34 +0000 (UTC)
+Subject: Re: [GIT PULL] firewire fixes for v7.4-rc6
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261206015837.GA122439@sakamocchi.jp>
+References: <20261206015837.GA122439@sakamocchi.jp>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261206015837.GA122439@sakamocchi.jp>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/ieee1394/linux1394.git tags/firewire-fixes-7.4-rc6
+X-PR-Tracked-Commit-Id: dc6e8c0b700a8ffc7b1fd5731c8fe8e6727ebc0e
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+Message-Id: <179652465289.2447158.14155942606815774563.pr-tracker-bot@kernel.org>
+Date: Sun, 06 Dec 2026 02:37:32 +0000
+To: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Cc: torvalds@linux-foundation.org, linux-kernel@vger.kernel.org, linux1394-devel@lists.sourceforge.net, zihengw03@163.com, kaloz@kernel.org, sprystaiko@gmail.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,30 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-THVrYSBHZWphayA8bHVrYS5nZWpha0BsaW51eC5kZXY+IHdyb3RlOg0KPiBIaSBBdWd1c3RvLA0K
-PiANCj4gVGhhbmtzIGZvciBsb29raW5nIGludG8gdGhpcy4gVHdvIGNvbW1lbnRzIGJlbG93Lg0K
-PiANCj4gT24gRGVjZW1iZXIgNCwgMjAyNiA4OjM2OjExIFBNIEdNVC0wMzowMCwgQXVndXN0byBD
-YXJuZWlybw0KPiA8Z3V0b29oa0BnbWFpbC5jb20+IHdyb3RlOg0KPiANCj4gWyAuLi4gXQ0KPiAN
-Cj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OC9wY2ku
-YyBiL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODgvcGNpLmMNCj4gPiBpbmRleCBk
-NjEyYTZiM2EuLjVlMGVmMGVkZiAxMDA2NDQNCj4gPiAtLS0gYS9kcml2ZXJzL25ldC93aXJlbGVz
-cy9yZWFsdGVrL3J0dzg4L3BjaS5jDQo+ID4gKysrIGIvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVh
-bHRlay9ydHc4OC9wY2kuYw0KPiA+IEBAIC0xODEwLDYgKzE4MTAsMTYgQEAgc3RhdGljIGNvbnN0
-IHN0cnVjdCBkbWlfc3lzdGVtX2lkIHJ0d19wY2lfcXVpcmtzW10gPSB7DQo+IA0KPiBbIC4uLiBd
-DQo+IA0KPiA+ICsgICAgIHsNCj4gPiArICAgICAgICAgICAgIC5jYWxsYmFjayA9IHJ0d19wY2lf
-ZGlzYWJsZV9jYXBzLA0KPiA+ICsgICAgICAgICAgICAgLmlkZW50ID0gIkhQIExhcHRvcCAxNy1i
-eTR4eHgiLA0KPiA+ICsgICAgICAgICAgICAgLm1hdGNoZXMgPSB7DQo+ID4gKyAgICAgICAgICAg
-ICAgICAgICAgIERNSV9NQVRDSChETUlfU1lTX1ZFTkRPUiwgIkhQIiksDQo+ID4gKyAgICAgICAg
-ICAgICAgICAgICAgIERNSV9NQVRDSChETUlfUFJPRFVDVF9OQU1FLCAiSFAgTGFwdG9wIDE3LWJ5
-NHh4eCIpLA0KPiA+ICsgICAgICAgICAgICAgfSwNCj4gDQo+IEFzIGZhciBhcyBJIGNhbiBzZWUs
-IHRoaXMgbWF0Y2hlcyBhbnkgU0tVIHRoYXQgdXNlcyB0aGlzIERNSSBwcm9kdWN0DQo+IG5hbWUu
-IFRoZSBjb21tb24gUENJIHByb2JlIHNldHMgYm90aCBvcHRpb25zIGZvciBhbnkgcnR3ODggUENJ
-IGNhcmQgaXQNCj4gZmluZHMgb24gYSBtYXRjaGluZyBsYXB0b3AuIENvdWxkIHdlIHN0YXJ0IHdp
-dGggdGhlIHRlc3RlZCBTS1UsIGFzIHRoZQ0KPiBQM1M5NUVBI0FDQiBlbnRyeSBkb2VzLCBhbmQg
-d2lkZW4gaXQgaWYgb3RoZXIgU0tVcyBuZWVkIGl0IHRvbz8NCg0KSSBkb24ndCBsZWFuIHRvIGxp
-c3QgU0tVIG9yIG5vdCwgYnV0IHRoZSBzYW1lIHByb2R1Y3Qgd2l0aCBkaWZmZXJlbnQgU0tVDQpt
-aWdodCBiZSBleGlzdGluZyB0aGUgc2FtZSBwcm9ibGVtLiBGb3Igbm9ybWFsIHVzZXJzLCBJIGd1
-ZXNzIHRoZXkgZG9uJ3QNCmhhdmUgZGF0YSB0byBrbm93IGFib3V0IHRoaXMuDQoNClBpbmctS2UN
-Cg0KDQo=
+The pull request you sent on Sun, 6 Dec 2026 10:58:37 +0900:
+
+> git://git.kernel.org/pub/scm/linux/kernel/git/ieee1394/linux1394.git tags/firewire-fixes-7.4-rc6
+
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
