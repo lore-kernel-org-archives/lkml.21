@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796530810;
-	b=f8T4NYebvBTOzP+mHd7kvQKA2db6psk+dhQ8U94jjAmb8j/lMgEjIRfKOI9Td30Xlc15
-	 ZqcmMDsgfKr6BaWfp6ajMAuLaCUsiLvTa8Ck56VYpdJewdindTm3GlD8LSC32Te3oBJtp
-	 wyJiBHDwtEsYpOdlucEUGFktj+KHO/t1t07DaZaP2JRr46zuwsScrWwbCZ4KWRjwFMwPx
-	 pz+CrZ4R3iISLHCkOYaBMGPcW1826baxhtOlE867ZIiIGRvwGSJoI+VrcFl86zkHxR2Ck
-	 vGUImxobQGoW1ud4dEg6Pzwu2b0gXAZDLGn84qA/7hsMRUXv+M96iRqT/zYSYFJR3RA==
+	t=1796530816;
+	b=k+nzD/1NREcdoWBcPAs9MSz9q09CEJZCCe78ARIDguvYHo/c/bhxkr0OkAPNeGJKKuVA
+	 z93wNGhtTkJ4SC9NC8zl9IIPr9a2L/EJ0sjgCTgj9C+QHwJJzrqTU39hMGYYufIr/uqZe
+	 MXPoyTwjqhfcbeGQGpNtJk+jeD1bUMyew9NJjo/ZzAzr9jAxq0PT79gjET8FPt+YlkvmF
+	 imz7gdxaPVczkQkkjCr0B3ddv8vZTcPnJuoox3b0AeYx/iVlgrZAdA5TvU3H3Q8hqTBI+
+	 hgh5Mo+31Y/sVBgQPV0QV4TNTGpp0BXqFitPdBJLXflw15g4qvTB5rzNmEA5R6BBlUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796530810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796530816;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=NliV3whPBXkO3bGH1N6TbljtP2ep/Wn4QZLAE36D55A=;
-	b=LS9nPnVNgbWd/3Gye33ctPq5lhTzgSnUqNRbxYeuCYI45ovPh3eOiePGS73/Yj3vujOJ
-	 jTQv35soLRlvKV7syVf5U1j/AvQDVW6x3G7mNCpX/QGFU1SvDqoFsRv0niDAHtkzO0p7i
-	 UrVquJlju4EojknWnxeQgAlB7WH+NcP4eJbFlE1vq0ruITSzqXNxH59oAAObD5nsytnGs
-	 mtGKuPZVhkmWv0SwIkQa/cCJ/sclvJYqj8oQK+gq73V/aoJMzPpbj5IjhYLGbjYTt301q
-	 /CIeAVAuTJDCrk6CrA1mqkSSNCLu80Nn/HhIsoEA1zHPbk6mvlcYiue0VsZI/bp0sKw==
+	bh=vvjp+2hOmF/a+noppERTuGL8AjZX1HKaUyfw70GhGls=;
+	b=yVJMvsgfSy+ttKYhWFMsTqk7OViMuPxODcjPNEXMjvsnRLxfqoGKVcvQHJe01MvgCZc2
+	 hHKntX1wgk+yXQYLCFJLR7grlQlC9jQ2Wh2oW4gE0fQQ1GDhZQf/z7Yq6KMbEQpmZO+AG
+	 KZhQkAErid/P0aTDiDGvVYM7k5dvi/nVCoNnEnmzc/4tjD+HH92rxNUNbLN4aHGVRpgO2
+	 ykGT/R6LaP7/p+jRS9k0R4GQ/WrP9vlo5y0F9JO+qcmEO0+uASZcTjBDPTTq0PWpUc4x3
+	 ppapXvLn6YHcPDLJKb82YX812/1FglzdOTJsZwKcummGyaN40qs8EMRSd7jEEIHToAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IT2rk6+4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dhs87T14;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 529E3606A33A;
-	Sun,  6 Dec 2026 04:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536A7606A68A;
+	Sun,  6 Dec 2026 04:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IT2rk6+4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC9911F00A07;
-	Sun,  6 Dec 2026 04:20:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dhs87T14
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE2051F00A20;
+	Sun,  6 Dec 2026 04:20:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796530809;
-	bh=NliV3whPBXkO3bGH1N6TbljtP2ep/Wn4QZLAE36D55A=;
+	s=k20260515; t=1796530815;
+	bh=vvjp+2hOmF/a+noppERTuGL8AjZX1HKaUyfw70GhGls=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=IT2rk6+4qAooOcZ5lupPa+yR4qxzgcB9M3D9sjkpT1XESqqdv4zW4kil29bXX27pn
-	 KosMrux5MtaxB66BiJZ+qy5uUhr6tH9cZDpAMRjRjhTiqo8H4ZbmelqXU4xhYQVTwb
-	 aVr2bTOA1lS6iwdun6hw9KE4oYB+sBxp3q9ABKFXyYrt1c9Jv+EVdWlyFf1alMhZRX
-	 /I1TcIy24K3IHIuBFX+4uHxy5Bp55Blvm1NQ2gilFgcRZykW3A8/bLkOzIIC9UJF4Z
-	 qWeMuJc37Wv/DEGdW94NfJiWXeVHt7WZPia6JWMAMJ1I12U0q75TbggCBYt1vj9kKP
-	 +TlEg+kwUfCvg==
+	b=Dhs87T14KbRlygSsxaRP3euga3bOXCLyxWDGds9LcY0p7rmODPM9Yxa4bRvJfwQsN
+	 mnvEvizkOMrwth+hS09USWMmehhEcn2Oe0uiFo+DwSLLjk/YZMx0ANEoUKmuRz4omG
+	 XKoQTNl00Uf7ARZ3kxGkJGVi6W2veDuy6oMiWXDDrdZ8MHdIBTAlNZupOpE61GOGol
+	 zihqaFGjVLDnBKi/5oTI2g+BP/S6Kg6tvT14+Ds1bHShQUjX2MFdXPp+F9p+rDCJyT
+	 zAZYsWdccH9ZfDDQ+CDz0TLCUar939ZkE2zlewapOXrxf7XWcGAxCrfENd30RMgxHk
+	 cZqZeQ9D5Wf+g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B7E3808236;
-	Sun,  6 Dec 2026 04:20:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BD03808236;
+	Sun,  6 Dec 2026 04:20:15 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,42 +54,44 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3] bonding: check XDP support before enslaving
- changes state
+Subject: Re: [PATCH net-next v3 0/2] net: stmmac: dwmac-motorcomm: shutdown
+ hook
+ and Wake-on-LAN from S5
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179653080840.2477196.66618126197108530.git-patchwork-notify@kernel.org>
-Date: Sun, 06 Dec 2026 04:20:08 +0000
-References: <20261130-bond_xdp_fix-v3-1-49be5fcd9376@kylinos.cn>
-In-Reply-To: <20261130-bond_xdp_fix-v3-1-49be5fcd9376@kylinos.cn>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, razor@blackwall.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org
+ <179653081439.2477196.13316243298222188132.git-patchwork-notify@kernel.org>
+Date: Sun, 06 Dec 2026 04:20:14 +0000
+References: <20261130101700.1715598-1-magnusleatti@kernelriot.com>
+In-Reply-To: <20261130101700.1715598-1-magnusleatti@kernelriot.com>
+To: Magnus Leatti <magnusleatti@kernelriot.com>
+Cc: me@ziyao.cc, maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ saikrishnag@marvell.com, g.nespolino@gmail.com, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 30 Nov 2026 12:47:09 +0800 you wrote:
-> From: Hangbin Liu <liuhangbin@kylinos.cn>
+On Mon, 30 Nov 2026 07:16:58 -0300 you wrote:
+> YT6801 accepts "ethtool -s eth0 wol g" today, but ignores magic packets.
+> This series makes S5 Wake-on-LAN work. My patches here touches only the
+> glue.
 > 
-> The XDP capability checks in bond_enslave() - ndo_bpf/ndo_xdp_xmit
-> presence and whether the slave already runs an XDP program - run only
-> after the slave has been opened, linked and published to the
-> datapath. On failure the slave may already be bond->curr_active_slave
-> or reachable through bond->slave_cnt and the upper device list, so a
-> lot of state has to be undone, and bond_xdp_xmit() can observe the
-> slave before its capability was ever verified.
+> v1 called stmmac_suspend() from .shutdown and Yao rejected that [1].
+> This is the design proposed by Yao, remove the device at shutdown, reset
+> the chip and let it arm itself.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v3] bonding: check XDP support before enslaving changes state
-    https://git.kernel.org/netdev/net-next/c/88aad5958aed
+  - [net-next,v3,1/2] net: stmmac: dwmac-motorcomm: remove the device at shutdown
+    https://git.kernel.org/netdev/net-next/c/3f8cb720740a
+  - [net-next,v3,2/2] net: stmmac: dwmac-motorcomm: support Wake-on-LAN from S5
+    https://git.kernel.org/netdev/net-next/c/4cc65f8c010b
 
 You are awesome, thank you!
 -- 
