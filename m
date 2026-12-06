@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796533829;
-	b=QepUg5N0BKGikeATY/KpBS6yNthP2leyQUZ2QASyBUAyRKW1khEQafSUB4dMlJ+EM7ii
-	 uMB5jbbUgzGd1WOlm3vL5pHFu6R6MKZroVDmqpALj3cMZDCKM/ckvGVQlEoOIb/RhqvEg
-	 SyA0y/r1YUPzsT1aO9asZK0e0t3hIh4PUlMV0zsxiFaUHK5QaO8LTzYHyP1HI7tjG/fnb
-	 Sm2UnIHNGuFraaNKU/QXdETU24mLBz9xRT9/Pf2uZe1TDo5wr+z0SAPScM7VF0R0wzxTr
-	 r9smR+5VuNS5GZu8cUqaAzQmZbD+6o6GMqI5tJ1vCZ30jR7zGi6WoAczAovp7M2c1XA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796533829;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EyNwRBrQvphFw7jEC3Lgip1XIf3oDcDUx/WU51zbBXg=;
-	b=OUvnuabnOUyQbDyPYP0j1S1g5T7VektnptM3jhSDfqFhjCs4VSVF5SPczOEPXIOyvdpE
-	 CpBS3A7/ESMuA+2Ufo6a2geJfI0nmq28/i5w9oiZQ/ZeClGxdrUZUmZ/MDewrD+UX6g/Y
-	 D2NjNJ7LbdsSgxt3cqO4oKqAWe3CWaaJoh9E2qEzHoJRhEjo/WDuM7IPCZ5tBLDVV2CD5
-	 57LN2aUq75kQJnBznTegIQ71+/wCeNpiKAMLrk/ar1O96kL12lmX7PFt/+WIG01rij6dr
-	 EXjZPCH6HSLcv0nqoBybPz4ewrQm9Zd9nnTkZP+WWBex4bZjhCcGIswaVbZcJR835Qg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAXZKsm7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796533975;
+	b=2PmLrhEplUqr1ESlk9JaKVc2GRNEOyTPhPpZ8pl+DIxGOYUiQTUlUjta3ZM4QjQBF1DH
+	 qUQmsB15WnMlm3XkppTin92XJ71eeheo0sZ2SEi0WhN2Ngj/fmKIrQf21RaKoAZM2TOxi
+	 d788hjjptusuDQBnOX6ANPCX7+vFR5vjSq6qeCF+EYlN9KqlW8p7kcvBbL4kNyvQinW0U
+	 dlonVq9Y4aDY3hlU7AfkuZytUltMAsiqfBN0OxwTXQu0JfjdKuY2Ui4zImFQBvwdsS5z+
+	 B3oMcWnWw+nS12Jgv+/x/qbb/2SmJ4/2FGkL0FIU6vm2Phm3ypBhMKRl4ORotkC+WOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796533975;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4dketo1uGB5NXuapFpA1fDtvDt6Drq5ACnnk29dTjhE=;
+	b=BI1ev5Hvo35MB9jn4kEmFH3apTBZ65/xcnZha2nN6GQuvMt0v3Wpw0PlVeVmue/t/Dsi
+	 7zCkhVySarcN86Yx3M4JrEjI5sT+pOB1DawOMKqIhd6w26JLAoFXeLa1SLdMrW6xfoaZG
+	 ywJT6lKqZ9pJHB58ImAG8Ucn7hV84x73CItyPMdM4mFlp4hqz9m6PjqQoSPMGqEIfizoW
+	 iDSEkipgNfNwRLsMufwhY/QlfIBY8kbTSQYpSgXOmw5wgl5l+CJVuqUSMiQTMgIJDGUU4
+	 bdXreV4NyX/Kh5teJXHGp6wmkc3O1rsTbnd1iBdWL+dVlAMR4LZeqppA4yOwLjg/2bw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcIrtxs5;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15355606A31F;
-	Sun,  6 Dec 2026 05:10:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E2BC606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAXZKsm7
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796533828;
-	b=KZW0tHEpJDHZ2pCEXPzZLCN1a2ItuPQhbnWVpVivdYPzUaEdBaTz5wFfTmpZ4HfKfF8y
-	 caOL8HE/cVEvIcDB7Yi9ptPV4XeE+BqsYzUXwhBXoygSS1AVnwqqsf1R8ihl+D6fDqC3q
-	 umcnEZylRX8CI7a9QgP9aJrscZ8vCRHZeczUFBzzhMrhIcEiR8DHqzfZaibwO1Vepbwst
-	 1K/w8o4fD/Bg5ePDzAVqfDI/9cx0GRhfUAS81QHQyFU18puoEHZTCW9GEcY12dMKCJ5jg
-	 Jx7XO0JFKPKvtObfOF9ZQakdZA5MdjnykV62Pn62fa+VTU6wBroIuX0A3soQKfhUz+Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796533828;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EyNwRBrQvphFw7jEC3Lgip1XIf3oDcDUx/WU51zbBXg=;
-	b=xHoMUfPBiLLyO/zRRHCpV7rdxxBJDwtU4onVobm1ui1qQlA+2dQ0uuhWI9b8xl2gQOeN
-	 yCZWh8Gzmexhoieff4NG3fdI08MZrpnSDgkrfFT+bobf25a6Ohp2/q4UXFclwoVD3/dw7
-	 5NQ39ScChFqCsonK3aHZf4HZlL4ArCOX+R/c6Sj+SazoR7qvLUW+fHl/uMWm0CUSD8KHC
-	 Ga3wrgfGNICGYSL5rra2F4/E0yHf+99ew5FpNCFZQgWEy/jwhd5BptDXG/y4P9DwdMXyv
-	 8DPNqfig/Azl3ep9IvK0gmGTndd8P7fmSeOoHUud9ffI+AAPAqpDBslNI9/bBDEUfMg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 20D181F0092B;
-	Sun,  6 Dec 2026 05:10:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcIrtxs5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 491271F0092B;
+	Sun,  6 Dec 2026 05:12:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796533828;
-	bh=EyNwRBrQvphFw7jEC3Lgip1XIf3oDcDUx/WU51zbBXg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lAXZKsm7y8q5TR9OQqCwsBcu1Wf/SlOl9ZgPZ2EdMCHbJ92SdfMR303+st305tMlb
-	 ZDfXSbjmVvsjhHCAxRY8KVKTLBg4WHU4XEMJJlhfHCUzv2HU4qtJB0pjEN6ViPkulc
-	 SdhXAvv3/qj/0xVf5FpMO32DDrP1fJqYD3WDDljgbKW3wJV1bLxSaGjoV6AeOGKoFe
-	 E6GJKmyIuJlG/wqfl0iiJkYEDUw0L9ft+GdOA6hwfbdt9btSpyfrgAXDVDbV4DQ/3t
-	 1aR8c78dmyOSb+NhkfJ+RoVa6H1X1G7xXcbqFrKPbfqAOLpM6A2qOJhrXf54f3FWUa
-	 1+LFiGUniZLcw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7448D505F7;
-	Sun,  6 Dec 2026 05:10:27 +0000 (UTC)
-From: Jakub Ludera via B4 Relay <devnull+jakub_ludera.tuta.io@kernel.org>
-Date: Sat, 05 Dec 2026 19:02:05 +0100
-Subject: [PATCH] drm/nouveau: fix NULL pointer dereference in
- nouveau_abi16_ioctl_get_zcull_info
+	s=k20260515; t=1796533974;
+	bh=4dketo1uGB5NXuapFpA1fDtvDt6Drq5ACnnk29dTjhE=;
+	h=From:To:Cc:Subject:Date;
+	b=WcIrtxs5PsPYGzp4XmQp1yPI4Nm4b1IiRKWEnAw/ZjabBpXgS1IP6tOt3NXDU39wQ
+	 G1dLh1J3GV0XVp6fmAhi6Wl1ckHSxB8ZOmk8KBRq7DVeH5MQKWLfdcyt/2SBMSgZYP
+	 /lrygLNW/7eWIGRd7OMhPe5rtSzetCuMHwsrKKVetSgsIjNAKeUy5LH34QeWgRn20X
+	 1gJUMLVDy3uWskV0fbrvxLvlPS42pWY6nZ9xpLttjk877rGfuUokUTmH36KUdzrdjv
+	 WbR/rTtq5WJdFCVCry5Pa0N/E9O9ZbzG/LnCZ880FB4Vu8UsSURP5UYA6rxo5USxhy
+	 BynPwKKp7ifNQ==
+From: Eric Biggers <ebiggers@kernel.org>
+To: x86@kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>
+Cc: linux-kernel@vger.kernel.org,
+	Christoph Hellwig <hch@lst.de>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Jiaming Zhang <r772577952@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH 0/4] x86/fpu: Complete the removal of cpu_has_xfeatures()
+Date: Sat,  5 Dec 2026 21:12:21 -0800
+Message-ID: <20261206051225.298193-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,71 +65,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-drm-misc-next-v1-1-c650fab79cf9@tuta.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrE1SjVq4ilhoOxiJkg4iEXdXL
- N/i/wuEIpNAnV0Q6WDhJSQUeQZu7MJAyD4ZtNJVoZVBH2ecWRwGOjc01tveqtKUvoPUrJF6Pr9
- f0/6W3U7ktncC9/0AniX2RXEAAAA=
-X-Change-ID: 20261205-drm-misc-next-5bdbfb0454da
-To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Mel Henning <mhenning@darkrefraction.com>
-Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Jakub Ludera <jakub_ludera@tuta.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796493743; l=1409;
- i=jakub_ludera@tuta.io; s=20261205; h=from:subject:message-id;
- bh=oEyV1chq+Lvx4mCrPalE+GjP4u/bq0bP27nUiJjFlfA=;
- b=LJuamRgbxlyK/UwnqNYWrJ24pjC9jw4Dk9kunkldaQ8fvqWab3NRjZX1d/1OYNw8STzRsdiK7
- 0DwBArx7SXgBr/FieLRVkJVYjnKTTiIGWy9e/B6PWAdJAecjE1+5HM3
-X-Developer-Key: i=jakub_ludera@tuta.io; a=ed25519;
- pk=PUqucmFLe292OYjR65M4jI5TnRJKljObf0+4MHb+N7c=
-X-Endpoint-Received: by B4 Relay for jakub_ludera@tuta.io/20261205 with
- auth_id=1760
-X-Original-From: Jakub Ludera <jakub_ludera@tuta.io>
-Reply-To: jakub_ludera@tuta.io
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jakub Ludera <jakub_ludera@tuta.io>
+This series completes the removal of cpu_has_xfeatures(), which was
+originally attempted in
+https://lore.kernel.org/all/20260901145740.42337-1-ebiggers@kernel.org/
+but the actual removal was delayed because a new caller appeared.
+Patches 1-3 address that new caller, then patch 4 removes
+cpu_has_xfeatures().
 
-When the Graphics (GR) engine fails to initialize (for example, when
-the required signed firmware blobs are unavailable), nvxx_gr(drm)
-returns NULL. Calling DRM_IOCTL_NOUVEAU_GET_ZCULL_INFO from userspace
-then dereferences a NULL pointer when checking gr->has_zcull_info.
+Patch 1 also happens to fix the get_xsave_addr() warning reported by
+Jiaming Zhang.  (I know it's debatable whether it's really a "bug", as
+it requires a buggy CPU or hypervisor.  I'll let the x86 maintainers
+decide whether they want to add Fixes and Cc stable to patch 1.)
 
-Check that gr is non-NULL before dereferencing it so the ioctl cleanly
-returns -ENOTTY instead of triggering a kernel Oops.
+This applies to next-20261204.
 
-Fixes: 196b2b95fec4 ("drm/nouveau: Add DRM_IOCTL_NOUVEAU_GET_ZCULL_INFO")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jakub Ludera <jakub_ludera@tuta.io>
----
- drivers/gpu/drm/nouveau/nouveau_abi16.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Eric Biggers (4):
+  x86/fpu: Check for missing CET_USER xstate component
+  x86/fpu: Check for missing APX xstate component
+  perf/x86/intel: Remove redundant cpu_has_xfeatures() checks
+  x86/fpu: Remove cpu_has_xfeatures()
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.c b/drivers/gpu/drm/nouveau/nouveau_abi16.c
-index edf867c1fdcb..2bd5fe874e3b 100644
---- a/drivers/gpu/drm/nouveau/nouveau_abi16.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_abi16.c
-@@ -340,7 +340,7 @@ nouveau_abi16_ioctl_get_zcull_info(ABI16_IOCTL_ARGS)
- 	struct nvkm_gr *gr = nvxx_gr(drm);
- 	struct drm_nouveau_get_zcull_info *out = data;
- 
--	if (gr->has_zcull_info) {
-+	if (gr && gr->has_zcull_info) {
- 		const struct nvkm_gr_zcull_info *i = &gr->zcull_info;
- 
- 		out->width_align_pixels = i->width_align_pixels;
+ arch/x86/events/intel/core.c     | 22 ++++--------
+ arch/x86/include/asm/fpu/api.h   |  9 -----
+ arch/x86/kernel/cpu/cpuid-deps.c |  1 +
+ arch/x86/kernel/fpu/xstate.c     | 60 ++++++++++----------------------
+ 4 files changed, 25 insertions(+), 67 deletions(-)
 
----
-base-commit: b5a1ab58fb6535064d79c26f3d53936e88769339
-change-id: 20261205-drm-misc-next-5bdbfb0454da
 
-Best regards,
---  
-Jakub Ludera <jakub_ludera@tuta.io>
-
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+-- 
+2.56.1
 
