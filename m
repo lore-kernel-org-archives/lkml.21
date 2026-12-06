@@ -1,94 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796537225;
-	b=kYusWPhf3qqceatOU8ADdhyvl0vBBmzfXyfqNjxlJk4hlOn6NGw8Qpk8Z9EoohpHbh2I
-	 ROYPiUbF3BvJRS1R7Bm75Hs4y9HEq3szreKdctc7lIJ1CTZTqSdA5atxyjfwyh7j9vfSy
-	 xQqMNNcaoNVLuvespIjPf49gb3Fy0OBccbmPgi0D0b1RnE/tyvIc5g6gJa+QQXEfbx2Jh
-	 ZKwxOLV6KLuNPBCSbk47op4mNSuBj6gcbZE4WGWw7X/5cMG0UhEGf+ed9bTAn1mHGlzq7
-	 lk9EF8e5wREJ5/69j3X3+BtWUelSIW29l3SYIlrCJXU8bOs6TZO6tS+7+Odai7S4K5A==
+	t=1796537239;
+	b=I0htEXqlG7mes8EVXJUQEha9+4c+feSjoeGt4SreW5He8K4OJbCfubYG8WWTxkLzQEBX
+	 Ukuv3f19y3cf5r1Pg76riFUw9V774tjr8Fx+fWhs28h/PUBqHo6aNRx/nFinHlG0/+1IR
+	 FrtZ/LA3xJqOrWFSWPgTDdiipd4JnL8g6XwRHDzlD0D5ojTGo+67OnGReKFFb20s56jlq
+	 qSaymV4hq7pUXJQuvOxwKqtJpzEw3T613yCj91f54r7PfTcHtpysgttubwQ2hYacs4tj4
+	 idNWFIvYH0yuPO1Qf2m4liIFL55qkiE0qUw+ZiGsIwyxD4WtToIypRzkLHZfN0NGXhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796537225;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WQqnJOhEr+x1eHrNwvo3raih9d+USRWMci+nU0Rv2Cs=;
-	b=psZ1Fq82W02DTyJePswwtmNlw5ULjtkpaJpojb4nECoyKaXRMpFfwO8ifPsCna1rGRf0
-	 UvaOxs8KnqXMK2AXGtYZPV9NqX1bwwW97x74i8VvHrlywttqPwzbtoLd09ou/BRjyk4CE
-	 YXHKyFayvJl2W0fLU3SG38Y782Xi/1/6Z+DGu3pgj4HnCim5Bj6tDzIqvHZ7SdLgtgO3F
-	 mPwiql9nyvq1Q0b8E1y5t5bAvq9ymjDUI/wJdSPL6stlWQuSF7nlBvdQ8Bvu6wVE3qZ1V
-	 xDeNtuv4FTVRRN55QIftJdnLA1rTxz67ZRmdg04W6GxabSPLoad1pPLHnPKGB9bsNZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796537239;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=o0nneX+GqSPiachJ6bk3FLpyDkWwA1BgtBwbvPSy2XQ=;
+	b=wnmg71ZAe3V1AufORSMKyU/alBDILcqFp+ZmXi8bxIBfAg9hBYy++lI0DcXTOk9Tm99e
+	 iDA7jhZwb2GA6NVrGo8F3cKRC0HqYuq10faWZuw6iLLuohqatr4TIjUXJkQnZrHBtrw4W
+	 n+JWNukFATcAnR/SPtnKyuT1OxSr9sBiDXyxnIw4hbEt2q2BCJ0miMDdXvQABVDqsZlBq
+	 NtKD5Bp/dy8KOOmCSWzGJoMyr+DtspRx/jgJEgBB1LqKT3590fLJAAJK+CY78AsUirifG
+	 3zfYk7CCWdgWo8DyfwPRw6HoqC5YnVssqPqBlDqVAKnxq80uzup6qHyKKvrgpVBVvww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaRB6IPY;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OpiymL2F;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8527B606A322
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:07:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8527B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66668606A321;
+	Sun,  6 Dec 2026 06:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66668606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaRB6IPY
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce13249fff8so470963a12.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 22:07:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OpiymL2F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796537225; x=1797142025; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WQqnJOhEr+x1eHrNwvo3raih9d+USRWMci+nU0Rv2Cs=;
-        b=IaRB6IPYhcwhUTzbuLclA+s9febA2WTvhga0q8rhniFmkOBMiZvWINv5A1RhqBGYU3
-         gTwDZ0qDcXlVVIh71xP1m8mmqTC698umZpAfz2rVLG0IBDI7fWfERqxklRSZPpKScU1Y
-         gUoA3Voxw0RB0v9y20YfaN7GyIltIuk4HZ2qEVvpLVNxW4CoLJAoq0+fwDfbwrXOXlbE
-         olVw4SXiEG677Kj2sioqFq+Vgow9L+iyqebwyYZPGl1hrltSrLvvu25oB8kpjSK1W1UF
-         D1nGo/Wbj6zm6YJAfziM5b7LBSn6d62MLz8BuAvovoqncN7j+MJfda4ebIY6MTkQPsCj
-         +rBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796537225; x=1797142025;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WQqnJOhEr+x1eHrNwvo3raih9d+USRWMci+nU0Rv2Cs=;
-        b=GfBXQl0HDx28i+ly/RPNl4LjqJrH+EA7nSn8GDIWkrpFYUkgfYUzMwvlpYcJuNMcQv
-         AmYLbkNafV+ZUW6mrW1r+0AAuS+KcwfG0ttAiqOd2tWw6Ht6+snUiq+3CmpvUgL8veot
-         Bc0D1G7a72BI5xTOsI7Mm/2XUL3pf2VIVXfB6Dug5OaHiRqgS8l+oU48/3kTbc1uplYT
-         vSnaOpi2GEsCu68ujlJ5kqWlmmj408L1b4W0hxoE6IPRBaHSG3XtN3tjCUBl8Xlxdv3w
-         S+Fi9rpIOe1hbLme53e2K/C0Lc4mWFmFwwTrXJNBHjVSXw88/Ud3SCGrH5lQpZpHg78R
-         1W+w==
-X-Forwarded-Encrypted: i=1; AL+hErGrUJ56qIGCM7gR5RNWqNyvMKrN0bzWXb9wDRT2gng6WhPCu6vXlS1uvA8Yol7QrYNhZTXhSMlH+qhufaE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGRt3t413ha5bt9wgCGku3e8LjcqvlKtSOqiUrhrc3SMyM3lC5
-	F6VicOZ87P3XUs01KPxOFt/Z3zD+zvj8laPcWWcDrUTr1aaBGoJkALCo
-X-Gm-Gg: AZFdTZc+QFMXNIklOTRQ2xYCQGpbV87U9XLVmySVHDtM2U/QHzOKOzDlRayPzMCJFwr
-	dgdZpzJdWp4rKdEudmDos6mGYnkIsRdT1l9NcKjgt7/lJHkyGQBv6lZv8+Kd7R893v5ukMiUevE
-	2yrjYdJUjf86tZ3K1UKy/U1fE9l+EUAml72kxKQOB2q8L3E1+leXqVDEoQs6ZlTs5JL7zSwJDjI
-	cVJJh6kh7JX+XtXk5nYkcoBQri5WK1KMuMleDx7f337WYRaAqOhWlr6ArrMUNeKweBkrYj9Dm3+
-	bwMeA3nWlHbFYVucWxylabsdCqrKKOjFAJlQEW6zdUDU+dcRQOqBZIhjk8MDdDH6kZ5Sj3eFlg8
-	qA3mLh+uCuaSfBfCu+6CXPt/ErsSBBSzW3fT/9uZ6KemZvzflztg0NnjGl2tEyDH9eMoGuyUbmq
-	IUKWtRxU0x6s4a9AD4jUKBjJv22Ljb7iYYO74L/4/qSVDO+Xjlva34kt3NA6Uv2nhis6xq53vjD
-	mXlC8ZxjG/UeuBxXvpiLjKFpKJ0Qsn4S8DMpH0Z2mcHg1Wvf5OWHAO4tIu1mt1QKxqDw5XURqXw
-	4O6H6x4kKjFDHbuKeYlnYJmXoMgeaSLdeeSUgpIAiZ0=
-X-Received: by 2002:a17:90b:4cd0:b0:3b1:d40:2c4e with SMTP id 98e67ed59e1d1-3b5e047a18amr4608106a91.0.1796537224746;
-        Sat, 05 Dec 2026 22:07:04 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13397305sm4177700b3a.44.2026.12.05.22.06.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 22:07:03 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: David Sterba <dsterba@suse.com>,
-	linux-btrfs@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>,
-	Daniel Vacek <neelx@suse.com>,
-	linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] btrfs: free old device name after releasing device_list_mutex
-Date: Sun,  6 Dec 2026 14:06:52 +0800
-Message-ID: <20261206060652.4101624-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796537239; x=1828073239;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=o0nneX+GqSPiachJ6bk3FLpyDkWwA1BgtBwbvPSy2XQ=;
+  b=OpiymL2FojinpPy0uZ8nZwSxI09KQx9fvHJmBz8A6rRpzpPxoWKI62Z4
+   EhCsUNuIkk+3OBWFDOAUQXR+NpznaDrITj3KzqHqmi+PwxB8RknePaSsP
+   QUUGmGk1dYNFzirhUknMUC61BLqL0f4AXKwVn8JZoI8Pj4sYGdteuJQs7
+   Lf5QhXQGQsEeapzbLZRGyYlB9+zBMHsDTSWbBWteaomJj4zQ467vJe0IP
+   bKylxg+mcYIUQdn/f6ttE94dPD+SvMXuzeXQ8OC//AU+HgKpfZNRuEAUM
+   xLazsewoTAq59x8Ger4tVGzzp/D8N9yg2z69Q1zI3XQPsQGUw7J15qXOL
+   w==;
+X-CSE-ConnectionGUID: HZW241o/TESMYwbq/sFxJA==
+X-CSE-MsgGUID: sm9MXvg0RbeDeXq5NDzeww==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5355635"
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="5355635"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 22:07:17 -0800
+X-CSE-ConnectionGUID: RnJFcp1YRMmmQH7qE2R8+Q==
+X-CSE-MsgGUID: WipZ19e4TPmrs9mAJyx0kw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="14202357"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 05 Dec 2026 22:07:13 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xa5Ov-00000001nTr-2Iwm;
+	Sun, 06 Dec 2026 06:07:09 +0000
+Date: Sun, 6 Dec 2026 14:06:54 +0800
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, willy@infradead.org,
+	mathieu.desnoyers@efficios.com,
+	David Laight <david.laight.linux@gmail.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	akpm@linux-foundation.org, Yafang Shao <laoar.shao@gmail.com>,
+	andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com,
+	Petr Mladek <pmladek@suse.com>
+Cc: oe-kbuild-all@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
+	kernel-dev@igalia.com, linux-mm@kvack.org,
+	linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>
+Subject: Re: [PATCH v9 3/7] treewide: Prepare for expanding comm length
+Message-ID: <20261206140116.zrAx71sd-lkp@intel.com>
+References: <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,94 +96,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
 
-When a device scan updates a Btrfs device's path, device_list_add()
-replaces device->name under RCU while holding device_list_mutex.  Since
-commit e8d58aef119a ("btrfs: open code RCU for device name"), it frees
-the replaced name string with kfree_rcu_mightsleep() before dropping
-the mutex, assuming that sleeping there is safe:
+Hi André,
 
-	rcu_assign_pointer(device->name, name);
-	kfree_rcu_mightsleep(old_name);
+kernel test robot noticed the following build errors:
 
-However, device_list_mutex cannot be held across GFP_KERNEL allocations
-that may enter memory reclaim (fs_reclaim).  During reclaim, evicting an
-unlinked Btrfs inode in evict_refill_and_join() joins a transaction and
-takes the superblock freeze lock (sb_internal), while write_all_supers()
-locks device_list_mutex under sb_internal to write superblocks.
+[auto build test ERROR on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
 
-Unlike two-argument kfree_rcu(), single-argument kfree_rcu_mightsleep()
-passes a NULL rcu_head to kvfree_call_rcu(), allowing a tracking page to
-be allocated in add_ptr_to_bulk_krc_lock().  When kfree_rcu_sheaf()
-declines the pointer (e.g., KFENCE or remote-NUMA) and the bulk-page
-cache is empty, it calls __get_free_page(GFP_KERNEL | ...).
+url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/treewide-Get-rid-of-get_task_comm/20261205-223915
+base:   1f9c740f15dae336d5dea23faf51e451e7e9f55b
+patch link:    https://lore.kernel.org/r/20261205-tonyk-long_name-v9-3-98244983d8b3%40igalia.com
+patch subject: [PATCH v9 3/7] treewide: Prepare for expanding comm length
+config: csky-randconfig-1001-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206140116.zrAx71sd-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206140116.zrAx71sd-lkp@intel.com/reproduce)
 
-This creates a deadlock cycle and triggers a lockdep circular locking
-warning: a device scan holding device_list_mutex can enter direct
-reclaim and block evicting an unlinked Btrfs inode on a filesystem
-freeze or committing transaction, while an fsync() or transaction commit
-blocks waiting for device_list_mutex.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261206140116.zrAx71sd-lkp@intel.com/
 
-Triggering this requires CAP_SYS_ADMIN to update a mounted device path
-via BTRFS_IOC_SCAN_DEV or BTRFS_IOC_DEVICES_READY (for example, udev
-renaming /dev/root after boot without an initramfs) alongside memory
-reclaim evicting an unlinked Btrfs inode.
+All errors (new ones prefixed by >>):
 
-Move kfree_rcu_mightsleep(old_name) after releasing device_list_mutex in
-device_list_add(), initializing old_name to NULL at function scope since
-kfree_rcu_mightsleep() ignores NULL.  Because old_name is already detached
-from device->name, deferring it needs no lock and also avoids holding
-device_list_mutex across a fallback synchronize_rcu() wait.
+   In file included from include/linux/bitmap.h:13,
+                    from include/linux/cpumask.h:11,
+                    from include/linux/smp.h:13,
+                    from include/linux/interrupt_rc.h:18,
+                    from include/linux/spinlock.h:60,
+                    from include/linux/sched.h:38,
+                    from include/linux/ratelimit.h:6,
+                    from include/linux/dev_printk.h:16,
+                    from include/linux/device.h:15,
+                    from include/linux/pm_runtime.h:11,
+                    from drivers/hwtracing/stm/core.c:10:
+   drivers/hwtracing/stm/core.c: In function 'stm_char_write':
+>> include/linux/string.h:115:29: error: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+     115 |         const char *__src = (src);                                      \
+         |                             ^
+   include/linux/string.h:83:9: note: in expansion of macro 'sized_strscpy_pad'
+      83 |         sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +        \
+         |         ^~~~~~~~~~~~~~~~~
+   include/linux/args.h:25:24: note: in expansion of macro '__strscpy_pad0'
+      25 | #define __CONCAT(a, b) a ## b
+         |                        ^
+   include/linux/args.h:26:27: note: in expansion of macro '__CONCAT'
+      26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+         |                           ^~~~~~~~
+   include/linux/string.h:146:9: note: in expansion of macro 'CONCATENATE'
+     146 |         CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
+         |         ^~~~~~~~~~~
+   drivers/hwtracing/stm/core.c:637:17: note: in expansion of macro 'strscpy_pad'
+     637 |                 strscpy_pad(comm, TASK_COMM_LEN);
+         |                 ^~~~~~~~~~~
+--
+   In file included from include/linux/bitmap.h:13,
+                    from include/linux/cpumask.h:11,
+                    from include/linux/smp.h:13,
+                    from include/linux/interrupt_rc.h:18,
+                    from include/linux/spinlock.h:60,
+                    from include/linux/sched.h:38,
+                    from include/linux/ratelimit.h:6,
+                    from include/linux/dev_printk.h:16,
+                    from include/linux/device.h:15,
+                    from include/linux/pm_runtime.h:11,
+                    from core.c:10:
+   core.c: In function 'stm_char_write':
+>> include/linux/string.h:115:29: error: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+     115 |         const char *__src = (src);                                      \
+         |                             ^
+   include/linux/string.h:83:9: note: in expansion of macro 'sized_strscpy_pad'
+      83 |         sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +        \
+         |         ^~~~~~~~~~~~~~~~~
+   include/linux/args.h:25:24: note: in expansion of macro '__strscpy_pad0'
+      25 | #define __CONCAT(a, b) a ## b
+         |                        ^
+   include/linux/args.h:26:27: note: in expansion of macro '__CONCAT'
+      26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+         |                           ^~~~~~~~
+   include/linux/string.h:146:9: note: in expansion of macro 'CONCATENATE'
+     146 |         CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
+         |         ^~~~~~~~~~~
+   core.c:637:17: note: in expansion of macro 'strscpy_pad'
+     637 |                 strscpy_pad(comm, TASK_COMM_LEN);
+         |                 ^~~~~~~~~~~
 
-Fixes: e8d58aef119a ("btrfs: open code RCU for device name")
-Closes: https://lore.kernel.org/all/CANypQFYW2+Bph9unThdrYXsfHBF_-pQZjB4ry+_mNS8GGAX7Og@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Assisted-by: Antigravity:Gemini
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
----
- fs/btrfs/volumes.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index d297acfcf2fa..a78001fdf273 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -791,6 +791,7 @@ static noinline struct btrfs_device *device_list_add(const char *path,
- 	struct btrfs_device *device;
- 	struct btrfs_fs_devices *fs_devices = NULL;
- 	const char *name;
-+	const char *old_name = NULL;
- 	u64 found_transid = btrfs_super_generation(disk_super);
- 	u64 devid = btrfs_stack_device_id(&disk_super->dev_item);
- 	dev_t path_devt;
-@@ -899,8 +900,6 @@ static noinline struct btrfs_device *device_list_add(const char *path,
- 
- 	} else if (!device->name || device->devt != path_devt ||
- 		   should_rename_device(device)) {
--		const char *old_name;
--
- 		/*
- 		 * When FS is already mounted.
- 		 * 1. If you are here and if the device->name is NULL that
-@@ -982,7 +981,6 @@ static noinline struct btrfs_device *device_list_add(const char *path,
- 		old_name = rcu_dereference(device->name);
- 		rcu_read_unlock();
- 		rcu_assign_pointer(device->name, name);
--		kfree_rcu_mightsleep(old_name);
- 
- 		if (test_bit(BTRFS_DEV_STATE_MISSING, &device->dev_state)) {
- 			fs_devices->missing_devices--;
-@@ -1006,6 +1004,7 @@ static noinline struct btrfs_device *device_list_add(const char *path,
- 	fs_devices->total_devices = btrfs_super_num_devices(disk_super);
- 
- 	mutex_unlock(&fs_devices->device_list_mutex);
-+	kfree_rcu_mightsleep(old_name);
- 	return device;
- }
- 
+vim +115 include/linux/string.h
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+e6584c3964f2ff Kees Cook        2023-09-20   71  
+e6584c3964f2ff Kees Cook        2023-09-20   72  /*
+e6584c3964f2ff Kees Cook        2023-09-20   73   * The 2 argument style can only be used when dst is an array with a
+e6584c3964f2ff Kees Cook        2023-09-20   74   * known size.
+e6584c3964f2ff Kees Cook        2023-09-20   75   */
+e6584c3964f2ff Kees Cook        2023-09-20   76  #define __strscpy0(dst, src, ...)	\
+559048d156ff33 Kees Cook        2024-08-05   77  	sized_strscpy(dst, src, sizeof(dst) + __must_be_array(dst) +	\
+559048d156ff33 Kees Cook        2024-08-05   78  				__must_be_cstr(dst) + __must_be_cstr(src))
+559048d156ff33 Kees Cook        2024-08-05   79  #define __strscpy1(dst, src, size)	\
+559048d156ff33 Kees Cook        2024-08-05   80  	sized_strscpy(dst, src, size + __must_be_cstr(dst) + __must_be_cstr(src))
+e6584c3964f2ff Kees Cook        2023-09-20   81  
+8366d124ec937c Kees Cook        2024-02-02   82  #define __strscpy_pad0(dst, src, ...)	\
+559048d156ff33 Kees Cook        2024-08-05   83  	sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +	\
+559048d156ff33 Kees Cook        2024-08-05   84  				    __must_be_cstr(dst) + __must_be_cstr(src))
+559048d156ff33 Kees Cook        2024-08-05   85  #define __strscpy_pad1(dst, src, size)	\
+559048d156ff33 Kees Cook        2024-08-05   86  	sized_strscpy_pad(dst, src, size + __must_be_cstr(dst) + __must_be_cstr(src))
+458a3bf82df4fe Tobin C. Harding 2019-04-05   87  
+e6584c3964f2ff Kees Cook        2023-09-20   88  /**
+e6584c3964f2ff Kees Cook        2023-09-20   89   * strscpy - Copy a C-string into a sized buffer
+e6584c3964f2ff Kees Cook        2023-09-20   90   * @dst: Where to copy the string to
+e6584c3964f2ff Kees Cook        2023-09-20   91   * @src: Where to copy the string from
+e6584c3964f2ff Kees Cook        2023-09-20   92   * @...: Size of destination buffer (optional)
+e6584c3964f2ff Kees Cook        2023-09-20   93   *
+e6584c3964f2ff Kees Cook        2023-09-20   94   * Copy the source string @src, or as much of it as fits, into the
+e6584c3964f2ff Kees Cook        2023-09-20   95   * destination @dst buffer. The behavior is undefined if the string
+e6584c3964f2ff Kees Cook        2023-09-20   96   * buffers overlap. The destination @dst buffer is always NUL terminated,
+e6584c3964f2ff Kees Cook        2023-09-20   97   * unless it's zero-sized.
+e6584c3964f2ff Kees Cook        2023-09-20   98   *
+e6584c3964f2ff Kees Cook        2023-09-20   99   * The size argument @... is only required when @dst is not an array, or
+e6584c3964f2ff Kees Cook        2023-09-20  100   * when the copy needs to be smaller than sizeof(@dst).
+e6584c3964f2ff Kees Cook        2023-09-20  101   *
+e6584c3964f2ff Kees Cook        2023-09-20  102   * Preferred to strncpy() since it always returns a valid string, and
+e6584c3964f2ff Kees Cook        2023-09-20  103   * doesn't unnecessarily force the tail of the destination buffer to be
+e6584c3964f2ff Kees Cook        2023-09-20  104   * zero padded. If padding is desired please use strscpy_pad().
+e6584c3964f2ff Kees Cook        2023-09-20  105   *
+e6584c3964f2ff Kees Cook        2023-09-20  106   * Returns the number of characters copied in @dst (not including the
+e6584c3964f2ff Kees Cook        2023-09-20  107   * trailing %NUL) or -E2BIG if @size is 0 or the copy from @src was
+e6584c3964f2ff Kees Cook        2023-09-20  108   * truncated.
+e6584c3964f2ff Kees Cook        2023-09-20  109   */
+e6584c3964f2ff Kees Cook        2023-09-20  110  #define strscpy(dst, src, ...)	\
+e6584c3964f2ff Kees Cook        2023-09-20  111  	CONCATENATE(__strscpy, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
+458a3bf82df4fe Tobin C. Harding 2019-04-05  112  
+8366d124ec937c Kees Cook        2024-02-02  113  #define sized_strscpy_pad(dest, src, count)	({			\
+8366d124ec937c Kees Cook        2024-02-02  114  	char *__dst = (dest);						\
+8366d124ec937c Kees Cook        2024-02-02 @115  	const char *__src = (src);					\
+8366d124ec937c Kees Cook        2024-02-02  116  	const size_t __count = (count);					\
+8366d124ec937c Kees Cook        2024-02-02  117  	ssize_t __wrote;						\
+8366d124ec937c Kees Cook        2024-02-02  118  									\
+8366d124ec937c Kees Cook        2024-02-02  119  	__wrote = sized_strscpy(__dst, __src, __count);			\
+8366d124ec937c Kees Cook        2024-02-02  120  	if (__wrote >= 0 && __wrote < __count)				\
+8366d124ec937c Kees Cook        2024-02-02  121  		memset(__dst + __wrote + 1, 0, __count - __wrote - 1);	\
+8366d124ec937c Kees Cook        2024-02-02  122  	__wrote;							\
+8366d124ec937c Kees Cook        2024-02-02  123  })
+8366d124ec937c Kees Cook        2024-02-02  124  
+
 -- 
-2.43.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
