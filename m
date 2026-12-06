@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583113;
-	b=dLjUTGIIziLZv2x1lVqjw/AqglOJwOZST8idP4+d8lx6KXpjxsrn3AJN4xL7COxxpzsu
-	 b1WOtrfOTnEf0ersxyFhkEr1lOy0J4w118f4uhZvQ+Jey5bQlh0OuIOhLCg0wE9EDiDYQ
-	 z+jKDw2i7kbxSBtT6Vhp6EmS579G+8nvpfUlgGLYnadSOTAjktzJcdYxQ6M+MxrNI6ITq
-	 yNr6UE6PWOlceZVzNd568bInLTuqqnLkPwx1Vm520guvpb953Xd7uVOyjRaZ1KE2ZTzUS
-	 KSIRSkzw8nYUHfrd11vDKvfr+gh8UlBd0rLpkbPbOcYNS18SSmBe2oJrWHiNwrkdbdg==
+	t=1796583116;
+	b=TPNGvDSWqZTi2H5SgaH+G1M4b3PzPiSQ5QCsADEmg5fjxl0ZCi0x0NUaRcN2JxI6NqcD
+	 NW+VLrIimSCEVnJAtWtPuTLH7cF0owmbhr7YDYJglFIi5cSQMUsiwbyy3c3bsn/OYIlBP
+	 t13dnRLjyraRSTndMzik3OnzbpsgI9IMLj+1XJ0u2oDtGffczCoAmIP00h5GbFuNsvz3W
+	 6BnVLtdPlZwhMSI5u+Qacwx6jvfqaKTsqxRTawyHiO88ahG0kth+/worg3poDToJVCeZ5
+	 fzed9j2tElm+tt8HLVZvUOFjQUDAxAZoikN86S6lNkcYd2zqqzUgR6cq7sZGiWAbqXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583116;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=RiQZ/KjHmd+JCl2NKIiB+66megbnLJYpZG2HNhW2Cms=;
-	b=HSS5pzBVgP/MKa+BpdUntfIdocmxGOeD7BFoY84rW62FAYBR0yueGw/jpchlLXmZ2Liz
-	 TlqcW47fOehUuRwC7gygmOGM9OORtdLp4sgPpE1YgW5K+6jgxZcsls0p1sIshdTE4pUyH
-	 VpUwQc6qlqDpsaLp+UQcQBN4S2E119HGB+jpYyMLV+PEHhhJT2umxyBUVrnnrnlt5eqVG
-	 j9xi79wum8Fhp8Dj7cF6O7+nBIk04hKkf7RIK1qeFB6JX98eRQvJ3hx+wQIXxURFVut3m
-	 eu+L/tpYokUKgtGFRq/HpMCuifwyv0rU+k9zYPfk10gZDU844mNtsO+GL7+QAiczIjw==
+	bh=grOfaszbiM+mZ6v6Ga0PkyInpZABEncRnDftHS52MAI=;
+	b=Uo6sEC9CRD1MhYsdHFbkbz3d+2+oYpPOqsR+HAqstwm4U4Z98lRCqvRUpfmU9RuUOr1h
+	 ALrditeSMpz7KntgmFz/D83x8hWyvGaSA6PppghkN2Fd7opLxwwCVIH+2g1RvKj98JIVr
+	 dQTriRRe0PYOTxlVSICWT+2vF93GOlcTdO8plRHC0zjlElc5O1H1fTtztueewXJ3+4B6h
+	 DdH7NKAFnyyVM1a5w+FNyolz+cYeVI37M/cwMdOhmPa55JtiVuOzWP/Qfdq41phtXdZ1D
+	 VpByBtk5Yqd6M34pTGVaDZ3HoOKd1XIU5CTX/j9pMJFWGukUWAr5cy4NJf3vFcQZSdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="EWbMp0/q";
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=chxHVI1j;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E9D606A335
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 18:51:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22E9D606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7946606A337
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 18:51:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7946606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EWbMp0/q
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3846d5f54c1so2928205eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 10:51:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=chxHVI1j
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so5564931eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 10:51:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796583112; x=1797187912; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796583115; x=1797187915; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RiQZ/KjHmd+JCl2NKIiB+66megbnLJYpZG2HNhW2Cms=;
-        b=EWbMp0/q9GjJVO5dFCrqaTRb1OpadeawB6K1kGSRZw/PNufjsdKdjSbY7wSRBDgc0C
-         nCZ1fBCk9Um2BBZKOrcWuGGYifRYl7M+gVG2R6HBKXOtHvhbosHWjFcmlL2Fx5v6WfOP
-         +L3GhRyW1FG846CLQBrJY/UhPfaxYnoPuwmFyV9hizqdNYChjZ/iBgUHZ+Em4n0+3fCs
-         fVjGHuoBIj9b2+4m22oHLEqDM9yGT4Dq+WnRcVxo+q1Ub2Ts7p17YMXog8DrJ0jRr43A
-         coI2bKK7cU3ADFxvZ4DzUF5Xl0opMlNq7/tcLsXU8uz6DhnifFEWKGbTJ04Fc6KY+0sT
-         iZQg==
+        bh=grOfaszbiM+mZ6v6Ga0PkyInpZABEncRnDftHS52MAI=;
+        b=chxHVI1j7bmPHeQbNloD5XOwGeZYuvbs4kXbUnBN2ewNsfD/6IrK9EE7JwBHdHJgRA
+         kKFrLjpfDp1rjAbiacfAQdzXSbrQflnsUCg0rzG81NVCJ4q1xnpfIIm6HBLnwN1Bu1O/
+         Rg0UiLWYRAE2qYrBLb/gpygHjyKXruogTD/ZqGppEaJCBGIxdhr+4uc4F545hgIaslLw
+         JC5i96MJ+/AIcb3O1IuxvUAVg1aCqAGKE1ajug127V4bjuv3WIJQJ1yO/IuWawDeB58t
+         /KOYK9hfhi9vLNhU42reFCWroBdu+VKZrLnYjP3qFJP7FlPlv5KVFtwxsjozl9G5xGB2
+         rY3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796583112; x=1797187912;
+        d=1e100.net; s=20260707; t=1796583115; x=1797187915;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RiQZ/KjHmd+JCl2NKIiB+66megbnLJYpZG2HNhW2Cms=;
-        b=dz66kl4tts9Ah3o/WxmyOF5o5zAFX3Ol2x22EET0H8IqwMe68f0UuDvqesuHCth8TL
-         wi3t6VmSYY6N3ArTKRQIEjcxjxIz0PqM+hMXCPpgYPKATJ3uaP4HgFpLeaVk03IYPmgi
-         oJaME/+xwVTd86f1ArAKirKVBCpagY3xOYQ3t7PQnuLiGzsbldaWfVxeFLoT1atil2nd
-         4YNhRcHbGqTcmFH/vDCN19wQ2kdb5n+++NBVgrEdO4jO4+0UhjvGGmec7f72xEtRZHkw
-         FtosIUetJfgWMvQkjKHRFByYREBdp1IkCl+mBiejRlnFmGHQzw9zXpbuNt7LiVeUARXe
-         LamA==
-X-Forwarded-Encrypted: i=1; AL+hErF1N+bCxbBLRUm8NZPOy0SkcNPVyXT+TjCyZDCJQ+Da5p3k5D1bgXGPZziBySxVGIhQ4R7K784hyxNm72E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/0vbA1G4VFMQBy6Glxl7Hh0eImeWDBod7xino/kQXaCVtG45fg
-	rgwvWQIYsTt/elHlD8XFz7iXXKz+TBDgN6Werh5MggtAZaM3FSVgsVJOxN06a6xFzbhhUh4Vd0B
-	bH+dLALb27A==
-X-Received: from dli25-n1.prod.google.com ([2002:a05:7022:299:10b0:184:6cc9:b13c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2044:20b0:1b5:4401:9d69
- with SMTP id a92af1059eb24-1b5d70f9600mr8313123c88.25.1796583112040; Sun, 06
- Dec 2026 10:51:52 -0800 (PST)
-Date: Sun,  6 Dec 2026 10:51:21 -0800
+        bh=grOfaszbiM+mZ6v6Ga0PkyInpZABEncRnDftHS52MAI=;
+        b=c9Ugoy/6MOZCyrzK9lKf9LqUOoItES34kicS6iiyLJvEUto9llV2kMUhWTmlt3+TZp
+         NliEuzQfJpzEUKoMsvVHln8no7oJDYRPgTbqpSQhII3IpU84JkRE+IMNypTcY1coXHBb
+         NEG5EV3eljalCHSUNOpjg9oDavZM2jCXyeoo5FvUI2BePW4w5AjRuNxfcjdSMnjEhuNj
+         24yIr1ATx1JN5xhVleJ716SlFu1iQNgLuXHBoc7XYDwrNdgr6Ssil/bhQadr29Hz2ny+
+         XwrbneqsE3Y6cSdVvrV/4Um3dHtcsexv3Ma4/VcIaAiNKjNdyFbD/l8W9h9l/V9HI5Y/
+         OIEg==
+X-Forwarded-Encrypted: i=1; AL+hErFJXlODo2Bs62YDUo/ZqcXtbeJ2JQpYFU2ScVsxN3VRv4YW8ZK0RyR6s+jOWbHJC4i4cB9SdvSHQrLKoXo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZ7ovzJC+S/NN/FtWVlDeUx9hPfYVchKSMgp4wIZVHdrRtztzl
+	dZek0z/7WvBUfSnq8bsL1i7fdq1DZ+egUc+945nguuO5Is00HYRHdAjhEZmUzcc+5bTrKUQRxWM
+	mfeswhl5STg==
+X-Received: from dyba7.prod.google.com ([2002:a05:693c:63c7:b0:387:27c3:7fd9])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:c009:b0:386:a8a1:9855
+ with SMTP id 5a478bee46e88-38751fc4070mr7817741eec.1.1796583114657; Sun, 06
+ Dec 2026 10:51:54 -0800 (PST)
+Date: Sun,  6 Dec 2026 10:51:22 -0800
 In-Reply-To: <20261206185123.4143797-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261206185123.4143797-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206185123.4143797-8-irogers@google.com>
-Subject: [PATCH v2 7/9] perf build: Run pmu-events tests in parallel with jevents.py
+Message-ID: <20261206185123.4143797-9-irogers@google.com>
+Subject: [PATCH v2 8/9] perf build: Depend on lib*-headers instead of archives
+ in prepare
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -91,45 +92,201 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Currently $(EMPTY_PMU_EVENTS_TEST_LOG) and $(METRIC_TEST_LOG) are
-prerequisites of $(PMU_EVENTS_C), forcing jevents.py (and subsequent C
-compilation of pmu-events.c and pmu-events-string.c) to wait for the
-test-empty-pmu-events.c generation and diff check to complete first.
+All five internal tools/lib libraries (libapi, libbpf, libperf,
+libsubcmd, and libsymbol) expose standalone install_headers targets that
+install (and for libbpf, generate bpf_helper_defs.h) headers without
+compiling any C objects. Previously, tools/perf/Makefile.perf made the
+prepare target depend on the full $(LIBAPI), $(LIBPERF), $(LIBSUBCMD),
+and $(LIBBPF) archives, made $(LIBPMU_EVENTS_IN) depend on $(LIBPERF),
+and made $(LIBPERF_UTIL_IN) and $(LIBPERF_BENCH_IN) depend on
+$(LIBSYMBOL) (since commit 96e808e5671d ("perf build: Move libsymbol
+dependency out of prepare step")), serializing compilation of perf's
+objects and pmu-events behind library compilation even though
+compilation only needs headers.
 
-Move $(EMPTY_PMU_EVENTS_TEST_LOG) and $(METRIC_TEST_LOG) onto
-$(OUTPUT)pmu-events/pmu-events-in.o instead so the tests run in parallel
-with jevents.py and C compilation while still gating the pmu-events
-link step.
+Split out phony libapi-headers, libbpf-headers, libperf-headers,
+libsubcmd-headers, and libsymbol-headers targets that run only
+install_headers, and have each $(LIB*) archive target depend on its
+corresponding lib*-headers target (removing install_headers from the
+archive recipe so headers are installed once without racing):
+- Make prepare depend on libapi-headers, libperf-headers,
+  libsubcmd-headers, libsymbol-headers, and (under LIBBPF_STATIC)
+  libbpf-headers.
+- Make $(LIBPMU_EVENTS_IN) depend on libperf-headers instead of
+  $(LIBPERF) so pmu-events generation and compilation start immediately
+  in parallel with libperf and bpf-skel-prepare.
+- Remove $(LIBSYMBOL) from $(LIBPERF_BENCH_IN) and $(LIBPERF_UTIL_IN)
+  now that prepare provides libsymbol-headers (which also fixes
+  single-object builds like util/symbol.o from a clean output dir).
+- Update tools/perf/bpf_skel.mak so BPF object compilation depends on
+  $(LIBBPF_INCLUDE)/bpf/bpf_helper_defs.h (when $(LIBBPF) is set)
+  instead of $(LIBBPF), since $(LIBBPF) is no longer built before
+  util/Build and bench/Build run.
+
+All link targets ($(OUTPUT)perf, libperf-gtk.so, perf-%, and the Python
+extension) already depend on $(PERFLIBS) / $(PERFLIBS_PY), which still
+depend on all full library archives.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/pmu-events/Build | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ tools/perf/Makefile.perf | 63 +++++++++++++++++++++++++++++-----------
+ tools/perf/bpf_skel.mak  |  2 +-
+ 2 files changed, 47 insertions(+), 18 deletions(-)
 
-diff --git a/tools/perf/pmu-events/Build b/tools/perf/pmu-events/Build
-index 227b02ff0bb4..8bcf7223ed73 100644
---- a/tools/perf/pmu-events/Build
-+++ b/tools/perf/pmu-events/Build
-@@ -233,13 +233,14 @@ $(EMPTY_PMU_EVENTS_TEST_LOG): $(EMPTY_PMU_EVENTS_C) $(TEST_EMPTY_PMU_EVENTS_C)
- 	$(call rule_mkdir)
- 	$(Q)$(call echo-cmd,test)diff -u $^ 2> $@ || (cat $@ && false)
+diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+index 60830a2a5f81..7ee4761d0c75 100644
+--- a/tools/perf/Makefile.perf
++++ b/tools/perf/Makefile.perf
+@@ -613,7 +613,7 @@ build := -f $(srctree)/tools/build/Makefile.build dir=. obj
+ $(PERF_IN): prepare FORCE
+ 	$(Q)$(MAKE) $(build)=perf
  
--# Dependencies for jevents.py
-+# Dependencies for jevents.py. Test logs run in parallel with jevents.py and
-+# C compilation, gating pmu-events-in.o instead of pmu-events.c.
- JEVENTS_DEPS := $(SRC_JSON) $(GEN_JSON) $(JEVENTS_SRC_MANIFEST) $(JEVENTS_GEN_MANIFEST) \
--		$(JEVENTS_PY) $(METRIC_PY) $(EMPTY_PMU_EVENTS_TEST_LOG) $(METRIC_TEST_LOG) \
--		$(JEVENTS_FLAGS_FILE)
-+		$(JEVENTS_PY) $(METRIC_PY) $(JEVENTS_FLAGS_FILE)
+-$(LIBPMU_EVENTS_IN): FORCE $(LIBPERF)
++$(LIBPMU_EVENTS_IN): FORCE libperf-headers
+ 	$(Q)$(MAKE) -f $(srctree)/tools/build/Makefile.build dir=pmu-events obj=pmu-events
  
--# Finally, the rule to build pmu-events.c using jevents.py. All test
--# and inputs are dependencies.
-+$(OUTPUT)pmu-events/pmu-events-in.o: $(EMPTY_PMU_EVENTS_TEST_LOG) $(METRIC_TEST_LOG)
+ $(LIBPMU_EVENTS): $(LIBPMU_EVENTS_IN)
+@@ -621,7 +621,7 @@ $(LIBPMU_EVENTS): $(LIBPMU_EVENTS_IN)
+ 
+ # The $(LIBPERF_UTIL) dependency is to ensure bpftool and vmlinux.h
+ # aren't racily built for bench/bpf_skel/bench_uprobe.bpf.c
+-$(LIBPERF_BENCH_IN): FORCE prepare $(LIBSYMBOL) | $(LIBPERF_UTIL)
++$(LIBPERF_BENCH_IN): FORCE prepare | $(LIBPERF_UTIL)
+ 	$(Q)$(MAKE) $(build)=perf-bench
+ 
+ $(LIBPERF_BENCH): $(LIBPERF_BENCH_IN)
+@@ -639,7 +639,7 @@ $(LIBPERF_UI_IN): FORCE prepare
+ $(LIBPERF_UI): $(LIBPERF_UI_IN)
+ 	$(QUIET_AR)$(RM) $@ && $(AR) rcs $@ $<
+ 
+-$(LIBPERF_UTIL_IN): FORCE prepare $(LIBSYMBOL)
++$(LIBPERF_UTIL_IN): FORCE prepare
+ 	$(Q)$(MAKE) $(build)=perf-util
+ 
+ $(LIBPERF_UTIL): $(LIBPERF_UTIL_IN)
+@@ -746,12 +746,13 @@ bpf-skel-prepare:
+ prepare: $(OUTPUT)PERF-VERSION-FILE \
+ 	arm64-sysreg-defs \
+ 	bpf-skel-prepare \
+-	$(LIBAPI) \
+-	$(LIBPERF) \
+-	$(LIBSUBCMD)
++	libapi-headers \
++	libperf-headers \
++	libsubcmd-headers \
++	libsymbol-headers
+ 
+ ifdef LIBBPF_STATIC
+-prepare: $(LIBBPF)
++prepare: libbpf-headers
+ endif
+ 
+ $(OUTPUT)%.o: %.c prepare FORCE
+@@ -830,46 +831,73 @@ endif
+ 
+ $(patsubst perf-%,%.o,$(PROGRAMS)): $(wildcard */*.h)
+ 
+-$(LIBAPI): FORCE | $(LIBAPI_OUTPUT)
++libapi-headers: | $(LIBAPI_OUTPUT)
+ 	$(Q)$(MAKE) -C $(LIBAPI_DIR) O=$(LIBAPI_OUTPUT) \
+ 		OUTPUT=$(LIBAPI_OUTPUT)/ DESTDIR=$(LIBAPI_DESTDIR) prefix= subdir= \
+-		$@ install_headers
++		install_headers
 +
-+# Finally, the rule to build pmu-events.c using jevents.py.
- $(PMU_EVENTS_C): $(JEVENTS_DEPS)
++$(LIBAPI): libapi-headers FORCE | $(LIBAPI_OUTPUT)
++	$(Q)$(MAKE) -C $(LIBAPI_DIR) O=$(LIBAPI_OUTPUT) \
++		OUTPUT=$(LIBAPI_OUTPUT)/ DESTDIR=$(LIBAPI_DESTDIR) prefix= subdir= \
++		$@
+ 
+ $(LIBAPI)-clean:
+ 	$(call QUIET_CLEAN, libapi)
+ 	$(Q)$(RM) -r -- $(LIBAPI_OUTPUT)
+ 
+-$(LIBBPF): FORCE | $(LIBBPF_OUTPUT)
++ifdef LIBBPF_STATIC
++libbpf-headers: | $(LIBBPF_OUTPUT)
+ 	$(Q)$(MAKE) -C $(LIBBPF_DIR) FEATURES_DUMP=$(FEATURE_DUMP_EXPORT) \
+ 		O= OUTPUT=$(LIBBPF_OUTPUT)/ DESTDIR=$(LIBBPF_DESTDIR) prefix= subdir= \
+-		EXTRA_CFLAGS="-fPIC $(EXTRA_CFLAGS)" $@ install_headers
++		install_headers
++
++$(LIBBPF): libbpf-headers FORCE | $(LIBBPF_OUTPUT)
++	$(Q)$(MAKE) -C $(LIBBPF_DIR) FEATURES_DUMP=$(FEATURE_DUMP_EXPORT) \
++		O= OUTPUT=$(LIBBPF_OUTPUT)/ DESTDIR=$(LIBBPF_DESTDIR) prefix= subdir= \
++		EXTRA_CFLAGS="-fPIC $(EXTRA_CFLAGS)" $@
++endif
+ 
+ $(LIBBPF)-clean:
+ 	$(call QUIET_CLEAN, libbpf)
+ 	$(Q)$(RM) -r -- $(LIBBPF_OUTPUT)
+ 
+-$(LIBPERF): FORCE | $(LIBPERF_OUTPUT)
++libperf-headers: | $(LIBPERF_OUTPUT)
+ 	$(Q)$(MAKE) -C $(LIBPERF_DIR) O=$(LIBPERF_OUTPUT) \
+ 		OUTPUT=$(LIBPERF_OUTPUT)/ DESTDIR=$(LIBPERF_DESTDIR) prefix= subdir= \
+-		$@ install_headers
++		install_headers
++
++$(LIBPERF): libperf-headers FORCE | $(LIBPERF_OUTPUT)
++	$(Q)$(MAKE) -C $(LIBPERF_DIR) O=$(LIBPERF_OUTPUT) \
++		OUTPUT=$(LIBPERF_OUTPUT)/ DESTDIR=$(LIBPERF_DESTDIR) prefix= subdir= \
++		$@
+ 
+ $(LIBPERF)-clean:
+ 	$(call QUIET_CLEAN, libperf)
+ 	$(Q)$(RM) -r -- $(LIBPERF_OUTPUT)
+ 
+-$(LIBSUBCMD): FORCE | $(LIBSUBCMD_OUTPUT)
++libsubcmd-headers: | $(LIBSUBCMD_OUTPUT)
++	$(Q)$(MAKE) -C $(LIBSUBCMD_DIR) O=$(LIBSUBCMD_OUTPUT) \
++		OUTPUT=$(LIBSUBCMD_OUTPUT)/ DESTDIR=$(LIBSUBCMD_DESTDIR) prefix= subdir= \
++		install_headers
++
++$(LIBSUBCMD): libsubcmd-headers FORCE | $(LIBSUBCMD_OUTPUT)
+ 	$(Q)$(MAKE) -C $(LIBSUBCMD_DIR) O=$(LIBSUBCMD_OUTPUT) \
+ 		OUTPUT=$(LIBSUBCMD_OUTPUT)/ DESTDIR=$(LIBSUBCMD_DESTDIR) prefix= subdir= \
+-		$@ install_headers
++		$@
+ 
+ $(LIBSUBCMD)-clean:
+ 	$(call QUIET_CLEAN, libsubcmd)
+ 	$(Q)$(RM) -r -- $(LIBSUBCMD_OUTPUT)
+ 
+-$(LIBSYMBOL): FORCE | $(LIBSYMBOL_OUTPUT)
++libsymbol-headers: | $(LIBSYMBOL_OUTPUT)
++	$(Q)$(MAKE) -C $(LIBSYMBOL_DIR) O=$(LIBSYMBOL_OUTPUT) \
++		OUTPUT=$(LIBSYMBOL_OUTPUT)/ DESTDIR=$(LIBSYMBOL_DESTDIR) prefix= subdir= \
++		install_headers
++
++$(LIBSYMBOL): libsymbol-headers FORCE | $(LIBSYMBOL_OUTPUT)
+ 	$(Q)$(MAKE) -C $(LIBSYMBOL_DIR) O=$(LIBSYMBOL_OUTPUT) \
+ 		OUTPUT=$(LIBSYMBOL_OUTPUT)/ DESTDIR=$(LIBSYMBOL_DESTDIR) prefix= subdir= \
+-		$@ install_headers
++		$@
+ 
+ $(LIBSYMBOL)-clean:
+ 	$(call QUIET_CLEAN, libsymbol)
+@@ -1123,6 +1151,7 @@ FORCE:
+ .PHONY: clean config-clean strip
+ .PHONY: shell_compatibility_test please_set_SHELL_PATH_to_a_more_modern_shell
+ .PHONY: .FORCE-PERF-VERSION-FILE TAGS tags cscope FORCE prepare bpf-skel-prepare
++.PHONY: libapi-headers libbpf-headers libperf-headers libsubcmd-headers libsymbol-headers
+ .PHONY: python_perf_target
+ 
+ endif # force_fixdep
+diff --git a/tools/perf/bpf_skel.mak b/tools/perf/bpf_skel.mak
+index 7b7edf506509..e19ba8a49ee3 100644
+--- a/tools/perf/bpf_skel.mak
++++ b/tools/perf/bpf_skel.mak
+@@ -95,7 +95,7 @@ else
+ endif
+ 
+ # Consolidated Pattern rule for $(dir)/bpf_skel/
+-$(SKEL_TMP_OUT)/%.bpf.o: $(srctree)/tools/perf/$(dir)/bpf_skel/%.bpf.c $(LIBBPF) $(VMLINUX_H) $(OUTPUT)PERF-VERSION-FILE util/bpf_skel/perf_version.h
++$(SKEL_TMP_OUT)/%.bpf.o: $(srctree)/tools/perf/$(dir)/bpf_skel/%.bpf.c $(if $(LIBBPF),$(LIBBPF_INCLUDE)/bpf/bpf_helper_defs.h) $(VMLINUX_H) $(OUTPUT)PERF-VERSION-FILE util/bpf_skel/perf_version.h
  	$(call rule_mkdir)
- 	$(Q)$(call echo-cmd,gen)$(PYTHON) $(JEVENTS_PY) --compress=$(JEVENTS_COMPRESS_ARG) \
+ 	$(QUIET_BPF_CC)
+ 	$(Q)$(BPF_CC) -g -O2 \
 -- 
 2.56.1.915.g69d5ec7298-goog
 
