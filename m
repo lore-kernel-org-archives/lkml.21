@@ -1,83 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796566060;
-	b=o5oE2CNj+4MORqOx8+9RW6Mtgz58k4q7Q0jwbEKtl+bWDsWs8CJyAzVW5xeUhU6mJzx2
-	 2opT6cVj60staCVxc2938qd06UbQQeiukjqqsVWTLZccz9Xv36ZLG8zHQxmFIUrIS9BoV
-	 5kiEDWE5Dk5oufhlwbeojOd/M07V8YdCrd30HF1g55ngj9C63kibKeIFevrr00hku6Lcv
-	 IclDRlKtyRdXAFvMbjeE8b/8i624QylO+Ld8LTgZxMrOJOVkO/Ji1SHWC568IlBP97VTH
-	 N7RjqY46lRyYrl2+eroNr72/NXGuC5x07SYa0/4tz5LVIi1YSQNy3ta8dVuFIK5QTNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796566060;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796566145;
+	b=EkrnPLRigG7bUPk53xZ+cXMpEdS727C/EI7fomXTb37ZVjIH6LfXyT0zsOOrGU7imf8W
+	 80rZu6GCFEfPSWfFtPTqOTYDb02tWeX5089roKf7z1OGv6l5dAVbfOwVXLpMSxmElqs4F
+	 4gcrvLhtNtfAkFqcK5MjXEazeMAasMTp0c0a4bEt6Nmk44o2UrTHoIORLgcYQEQBEcNZQ
+	 dFri/hvUcCBaFPkHH7LXHYBZGgPPkY6fZRXGijMijrHkio/R6wv0yYGjb95cR6Buxk7T2
+	 XLLhfmL2hT++8Ler0GKCQYeFOXZAx6c4xjJ5LCvpQvo9uSvwlwzGJUaEhZ6dKA6deVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796566145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:
-	 References:In-Reply-To;
-	bh=NIfq5wxvt7dtjYXQEsH+V1X5F3RBHOBqcfg7nQ3MWCk=;
-	b=2Qr6ni3unPUgMEo30T1J/k1+Vn8QGURCDZXbSULAcs9A+B49t7Q/6EwqgfJWORd5fSBM
-	 pGJjLIcIQQPI597Ke7U5oJot6KfqbTWH0zFwab4PpxGe1Af7S4W/URnz1kZdPUjWsmOHz
-	 Q5WUbkgjB38FDZ8RZP5DYJbUoLWcIvgtBipV3CN5vl0UZBpAnpLVr7vD+EQfOYPLY56Wd
-	 X2VYq2XWFK+HL9XU9/ZEvNvVJOCrgQRz83KBwA8CGRNchZaRGu0U6rbiYTSmq1A3PrFKj
-	 rblL5CN5vpQbnwUX24+R5Jx6ST5hSZrDoDcboV0KQ4cKZwm3Yqn3zrOmktyj5R6TIJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ihfXsyUJ81GR7J2KZSY0+TZ6CC6LpY+x29hRbDnOAEw=;
+	b=JGrXtASLzh8USJJjgQMuReUHV5rwxLWG6JVZw9ctOS4Ke/q66OtqSYYrGp0VBr2evhhO
+	 kKTX9myF3Ffk6SJ6EbzAfp4RXsBxN+YaD28XLbiD65OvvQ59xWFQr5Fqb6K/O6j9Auxk1
+	 rv8WiBMyLjsfH91tcLqNlj4f6FmEMgcuOlcJAHVE8b7Ya3IocQQdCKNBz2VcVDbgl0kKa
+	 3bNFSUg+aZCgn+49nu2HdH+IKy+OUg4vJmnqtlcpYc2pTJ0l43iybsHfomi/LuL+i4yjP
+	 tG288CTHf0d9rHVtqNoclAng1ugTkYHiwZ8RVHWoQvlQrJIMUX8+rrcI+mFjazgRLYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jH9OSXEA;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cqd9Ygp+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C13606A33B
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:07:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C13606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12425606A332
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:09:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12425606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jH9OSXEA
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1453217f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 06:07:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cqd9Ygp+
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so3535561a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 06:09:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796566143; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pNVS5kju+45hrXGTkr8XCzvLw9jxD3LfXdHg6ZMs4NK8eqiL52pkYYi8H31NSNlvqT
+         wXrvEXuf9b7ZGNHhN6dLzFqE6M0i1Bg3yFG33gflrY1Ady2AH709b8YApRIx3TlIFiDZ
+         LFYwMO+9wv6rpJWG9xju3oSxGBoFFmNPQEz2Ygpqd0f4yQzfl/NMMVF5Bu3nkkFYcVx7
+         aYoc/2AwjE5dF7vyxZ2n84N22Cg1T3JTg9D988iSg+9UgCcPtSyX2UvK/8R01IMxSjEJ
+         pnssFOsXt0mIIRvkhODSPGw6sZogqzT2X/57pd8sjHn3l5OYnEUzc0BL/TBT5gIPqwqv
+         OhIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ihfXsyUJ81GR7J2KZSY0+TZ6CC6LpY+x29hRbDnOAEw=;
+        fh=VKZSy12ZMD/Ttju+jxdbQncbvDwSsgNdusWGH43VXpo=;
+        b=WbmqWpLlVlb8t7n7yVAbZKBUDoRXCzH6dH+081VZCP2r3/hNqnXKlbmTNeFG3mwfpQ
+         cJ8WKUZKNPZFLrVahPDK52FcEWy53w23a13oTmH35KpjxBbNmbFtEPhRLZxAXKoNSNOH
+         sbvd8NP/pdai8fqQTGKN2lTd7mAs47yhpYJa1L5xmeVAVkKxo8dgtkAwpecr3hwmGQfp
+         jvKxRBbn+GPW2MclG+JDZdb4MNWa1KqCwG/AbMysUqxfO/J189i/PiGQb2UgwVjh1Pm1
+         RKWG5s1Mhz4gUuS/LHty5fnYKrnKd9rNyq7ca9pxI0J7WqrXKw+t0nOfGL0SpIUwW5Zt
+         EAIw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796566058; x=1797170858; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NIfq5wxvt7dtjYXQEsH+V1X5F3RBHOBqcfg7nQ3MWCk=;
-        b=jH9OSXEAm6FT2Rhwr08aMXNx/7IXwzQQoY6NzKxHiOqxf2OYGtNZhWWf4LSjdwg+Df
-         Caa4YCinUhUHtdOugaFICFIMNTq3hXO4VgwlF3Jr2KUekOf3tFIUjMi8JC1iioWnDema
-         TDkM6+RZ0obWXJYMwgs4UvI0Z86buHDxXv5hAoQ86ShBTyrEgmDt0XRJDZXS7rpOPTiT
-         LI/qdTF/YJjDaNmM/Y4RJjgqlw0/gcP5jsyFwVS2dashX2SJIL8wODpGrvkN9KXCosMb
-         mYkdgZXPlEnfDNT+I72l/RO/0FFGiJUjP6t4+458vS/48InokUrrVQu8UrF+Ylwvt6JV
-         54WQ==
+        d=gmail.com; s=20260707; t=1796566143; x=1797170943; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ihfXsyUJ81GR7J2KZSY0+TZ6CC6LpY+x29hRbDnOAEw=;
+        b=cqd9Ygp+MHM31dgK0mRb5YGO1K7Svi690LHFESA9ouBBhEMiKy7jQU3FGjMEDAvFBq
+         KaTELCq2cRTcHRnMPusKZcdmSphMnPGvc7FkHZ9fqUOIxSjsEQFw52WCgnb9RIVrKjNS
+         FTRLHP+LBENDPoVCLEFMaGVmcnJRLxQNFLz0N6KhGJV7UfKB9E94ubneyLohsnMWfJPT
+         oHn4rVJth2JNxdaH6M5IGoR8+7bPOXJe4XAZHkp94Cpu+56DibyNiaxsg7B4ap18gATT
+         ZQMgs29P6R7C/YtiwNlpxSqxhto/wHnsKiVdbCLptVwbbiddA/UhYQIqrhlbWvZWTTsS
+         kGBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796566058; x=1797170858;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=NIfq5wxvt7dtjYXQEsH+V1X5F3RBHOBqcfg7nQ3MWCk=;
-        b=lMRROwereyp19rsYPyhvXTVlWz90HZDVsbyfV+PWcjrhrFyyCUpsXBX9zo3Z8b+ebe
-         6p0jcM87YwFhogYZfoCIKK1PF7h5exjvfQ7SEK1gJf3/7e+ZQ5yQqIYiyup0GNbHGcOe
-         uvfQctrmWZ+b0SbGxGyxlgQ2SYhsRr/HdOXnMlJe9+HizY1Yn54qQbFDdoqtG5Cdshob
-         M1HOhNWrcn0/sQvvuEaVbniQnojIhyUaXl8YKz8tj09003s/pon3BrEV42geanVaGeIv
-         zYimvnnaMPo2VhPrv8etOf1qYnkSppcAqtMEL+hq1Hj9HUtefQ34FnnDYCWkBmVGpvod
-         Z3cQ==
-X-Forwarded-Encrypted: i=1; AL+hErHCarBKlri7idiZgUXjjH1tkUBeDddVz/O2S0q3f/8MMG3YI29pPN53eDmoYEb28117NLjCRXvRmZ6a9/k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGxeUlhKCcd5kJS83rFcR5ii5IOlpABWr+0aj8Qgn9dwwlBlWy
-	W7N8FNSeVxXBjHTKbIGzm1n1Cz9iBKfwwby0D3Odiu9iJ9I0f22CwKSL
-X-Gm-Gg: AZFdTZf1xQbYAsw6gWfsjOZ+18dzsuoeaYA27eEEEsHDmLSClXkWMVT1gwsJzJQp3tr
-	XC8h4llMq0cSDRsWCkzsDIm75dcW9T7qDar24xMn8Yt78DYrejEYcpaWnuCRM5hHdKoWBrg5eUZ
-	S54Jx+BgVuZ5QbJ+sE+4L793F4+Tn+7IMYHZdZDZbgO7W2EWiJThWjLTgDPxPcS7k2L6uS7e7hl
-	zAh6jUUCnau88RqTerXbEeOqCXSkOixvTvlhgum90vdGfRmMm6Xi0FhstuDv4F5YJzwZhGxrxtG
-	tUVO2s9pFwLVgLmKiF2wdkrUhuL3v76TES66MWFdfHCtrfx9q0ekC0BEzQ2MnmZAD2evAACeekw
-	D7ghMgyq5LIpv/AJnVbB6u0bDPZSpO4XhfGFWIWl33wXt8pAHSg0LjGJ/W12cxyFqo2n3XM2/TR
-	yuyc4g/tvP7NGwBQ+5NmViEJ5mKZ9+tvNyKgL4kWithMyLE8TlD5kauHV5JPwSkZM0HNYd00mlF
-	q8z+99L0W4NvfbaxteH8YRz+H+CHycGSsW51ev+MYUCi3y6f1LQjbj5jiKptdGPl81uYxtHJxsf
-	p94CVlOJLvmq7rt22sBykm2Gdg==
-X-Received: by 2002:a05:6000:2f87:b0:490:71a7:6f51 with SMTP id ffacd0b85a97d-4d1ea5a8a51mr14871615f8f.45.1796566058225;
-        Sun, 06 Dec 2026 06:07:38 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e021sm16956832f8f.50.2026.12.06.06.07.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 06:07:37 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796566143; x=1797170943;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ihfXsyUJ81GR7J2KZSY0+TZ6CC6LpY+x29hRbDnOAEw=;
+        b=y10Dpq+Z0masoBIX0CjivY+/CCrsHyzIdDleV/3c5R1kZD2xpn1cxpZ6A9LZ0/PSob
+         zT1+rhIvg9cG+wrc4ucTz79UjSbl8pnT7uj3P1CcncAFlV9guChWibCYgGbYZqbKa3+E
+         5Ozmxtl/+B5cf3u+TBge1AGqWkK9y4y9ImN8Vv+4djn4lBGrQdl9X90QaBG9VwSjtaQo
+         ige0omJnbPorPYDXv6D22Tp5eA1bMsn00QvK07iRPwQ61XUmfnIZjJfFtxL5t2hItSww
+         0uJTCg8F4BGPSOIsEqXxIYXhP7hwzw50r0d7W0GC7K5hMLiw3zGrCsjulft3FClM3cRo
+         aH2Q==
+X-Forwarded-Encrypted: i=1; AL+hErHREIiAiBe5FvtYf9/e0SirwDtmWDnkFjm9Xq7EggPt78b/v+B4HeSI9aeQCYRSsfQHer2cUlaqIDyo5AQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBShOWhA+nqegl9zPLky1WGtCOILDq2DDQHB8ohDg9zDmtdoj8
+	ZBFjfNEFqSLgTzMV2raK/YOasKa/ZvLgupK5weWXflcs56SperSSu1QXv4eIDSIJAokelhPJtW5
+	NaLImVfvLPLT9qChWMkD+9P4s24BFhdQ=
+X-Gm-Gg: AZFdTZf4rUvOSu8baHd5YCwUE9dabY/fiPHL8A+B4C+Bgm6/d/UEf3KZt1t3vVWjCBd
+	ROJIyjyTNWcPGm9YRwaa0q20O+axchtvhO5frDlTXk2TjDNByYLus8HzxTg0Ey52Op+vYiUssZo
+	lM78go1r6AJEUcOYqSnPRsRpz0m36WZ5kfEDSGRVIKV+zRitU8C2e1PbdRh+dGmEn38cdLdJ8oU
+	MSeM4PDTOmgdoy+qds4/PPRZkzwvbiXzGsOIFnJiQONRiu2v3VACW4AbW9rNUlrD6e/NXI9qrkm
+	8GlEQcV2GaWqIqVo+3+y78D1kMGJ3L+sy0BK1e9pVUqnFcR7FlRPP+65jzkAoTUOMwaYtNTkTq7
+	JKEPXY1xxERQDtkn/9wKWog3AO4qCfY589Hoc73ndqBXAaFxxIxktHFga7kBFNEXckzdIMA==
+X-Received: by 2002:a05:6402:4441:b0:6bb:1354:220f with SMTP id
+ 4fb4d7f45d1cf-6bcc2252c8bmr4692805a12.36.1796566143330; Sun, 06 Dec 2026
+ 06:09:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,154 +103,165 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=0c72347b9d303144d49995b0820c9afee41f71d286bf4f6763a3a1f80d2c;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 06 Dec 2026 15:07:35 +0100
-Message-Id: <DNDPIK3GGUT7.17PNKOZFIFVS3@gmail.com>
-Subject: Re: [PATCH v5 04/12] fs: switch fileattr_set_prepare() to xflags
- and refactor projid check
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261205142411.164484-1-koray.fra@gmail.com>
- <20261205142411.164484-5-koray.fra@gmail.com>
- <CAOQ4uxj3aP3pc7hhBe7FeQvcAuhq0HpHqKjudLYfEQT553actA@mail.gmail.com>
- <DNDPDAPAYIGC.3BI81Y22Q8QNT@gmail.com>
- <CAOQ4uxhkD4aQ8=gvh=3LXsmePyFEpifO1E-cWQkd5z4vgCjumQ@mail.gmail.com>
-In-Reply-To: <CAOQ4uxhkD4aQ8=gvh=3LXsmePyFEpifO1E-cWQkd5z4vgCjumQ@mail.gmail.com>
-
---0c72347b9d303144d49995b0820c9afee41f71d286bf4f6763a3a1f80d2c
+MIME-Version: 1.0
+References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-13-koray.fra@gmail.com>
+ <CAOQ4uxjtk4co38fiRQY_7TQ2vJwUgGHA4xsrLtaoQ6Orr0+cgA@mail.gmail.com> <DND5GOIOHJU9.1BMA9RXXZL35F@gmail.com>
+In-Reply-To: <DND5GOIOHJU9.1BMA9RXXZL35F@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sun, 6 Dec 2026 15:08:51 +0100
+X-Gm-Features: Aa3M54ocJqBJ7cnj9FKqHQ_WaHMapGItpS40Cv5iO58BVwf4nq28l5kv256rrYY
+Message-ID: <CAOQ4uxjYcggYvcAsWUFOTfu6dFXSPMgu3NS+ffCwK10x4s040A@mail.gmail.com>
+Subject: Re: [PATCH v5 12/12] docs: add fileattr API documentation
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
 
-On Sun Dec 6, 2026 at 3:04 PM CET, Amir Goldstein wrote:
-> On Sun, Dec 6, 2026 at 3:00=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
-rote:
->>
->> On Sun Dec 6, 2026 at 1:19 PM CET, Amir Goldstein wrote:
->> > On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com=
-> wrote:
->> >>
->> >> In preparation for the addition of masks to the fileattr API, switch
->> >> fileattr_set_prepare() checks from using FS_*_FL flags to FS_XFLAG_*
->> >> xflags and refactor project ID value check to be cleaner.
->> >>
->> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> >> ---
->> >>  fs/file_attr.c | 30 ++++++++++++++++++++----------
->> >>  1 file changed, 20 insertions(+), 10 deletions(-)
->> >>
->> >> diff --git a/fs/file_attr.c b/fs/file_attr.c
->> >> index 77e2f1bc22ad..c1a0272f1a83 100644
->> >> --- a/fs/file_attr.c
->> >> +++ b/fs/file_attr.c
->> >> @@ -74,6 +74,14 @@ void fileattr_fill_flags(struct file_kattr *fa, u3=
-2 flags)
->> >>  }
->> >>  EXPORT_SYMBOL(fileattr_fill_flags);
->> >>
->> >> +static u32 xflags_to_flags(u32 xflags)
->> >> +{
->> >> +       struct file_kattr tmp =3D {};
->> >> +
->> >> +       fileattr_fill_xflags(&tmp, xflags);
->> >> +       return tmp.flags;
->> >> +}
->> >> +
->> >>  /**
->> >>   * vfs_fileattr_get - retrieve miscellaneous file attributes
->> >>   * @dentry:    the object to retrieve from
->> >> @@ -201,17 +209,20 @@ static int fileattr_set_prepare(struct inode *i=
-node,
->> >>                               const struct file_kattr *old_ma,
->> >>                               struct file_kattr *fa)
->> >>  {
->> >> +       u32 changed =3D (fa->fsx_xflags ^ old_ma->fsx_xflags) & FSX_F=
-SXATTR_MASK;
->> >>         int err;
->> >>
->> >>         /*
->> >>          * The IMMUTABLE and APPEND_ONLY flags can only be changed by
->> >>          * the relevant capability.
->> >>          */
->> >> -       if ((fa->flags ^ old_ma->flags) & (FS_APPEND_FL | FS_IMMUTABL=
-E_FL) &&
->> >> +       if (changed & (FS_XFLAG_APPEND | FS_XFLAG_IMMUTABLE) &&
->> >>             !capable(CAP_LINUX_IMMUTABLE))
->> >>                 return -EPERM;
->> >>
->> >> -       err =3D fscrypt_prepare_setflags(inode, old_ma->flags, fa->fl=
-ags);
->> >> +       err =3D fscrypt_prepare_setflags(inode,
->> >> +                                      xflags_to_flags(old_ma->fsx_xf=
-lags),
->> >> +                                      xflags_to_flags(fa->fsx_xflags=
-));
->> >
->> > Why is this needed?
->> > fa->flags and old_ma->flags are kept in sync with fsx_xflags by the
->> > VFS in all paths,
->> Right,
->> > including the masks conversions,
->> > and fscrypt only cares about a newly set CASEFOLD flag.
->> > I think this hunk can be dropped and xflags_to_flags() can be introduc=
-ed
->> > in the patch that first needs it.
->>
->> but wouldn't it be better to keep it for consistency, since from now on
->> set_prepare should only handle xflags, and not rely on the assumption
->> that flags is kept up to date?
->>
->> Though since right now it is kept up to date in all paths, we would just
->> need to be careful in later patches and wait until fscrypt_prepare_setfl=
-ags
->> is switched to xflags (?).
->>
+On Sat, Dec 5, 2026 at 11:24=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
+ote:
 >
-> I think it need to be switched to xlags with signature and name change
-> as we discussed in v2, but for now, I think it is a bit of an overkill, s=
-o
-> a simple TODO: comment will do and no need for the xflags_to_flags().
+> On Sat Dec 5, 2026 at 10:14 PM CET, Amir Goldstein wrote:
+> > On Sat, Dec 5, 2026 at 3:25=E2=80=AFPM koraynilay <koray.fra@gmail.com>=
+ wrote:
+> >>
+> >> Add documentation for the fileattr API.
+> >>
+> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> >> ---
+> >>  Documentation/filesystems/fileattr.rst | 465 ++++++++++++++++++++++++=
++
+> >>  Documentation/filesystems/index.rst    |   1 +
+> >>  Documentation/filesystems/vfs.rst      |  19 +-
+> >>  3 files changed, 477 insertions(+), 8 deletions(-)
+> >>  create mode 100644 Documentation/filesystems/fileattr.rst
+> >>
+> >> diff --git a/Documentation/filesystems/fileattr.rst b/Documentation/fi=
+lesystems/fileattr.rst
+> >> new file mode 100644
+> >> index 000000000000..dc52edee0ecf
+> >> --- /dev/null
+> >> +++ b/Documentation/filesystems/fileattr.rst
+> >> @@ -0,0 +1,465 @@
+> >> +.. SPDX-License-Identifier: GPL-2.0
+> >> +
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +Fileattr API
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +
+> >> +Overview
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +
+> >> +The fileattr API provides a modern way to query and modify file attri=
+butes and
+> >> +it should be used instead of the older ``FS_IOC_[GS]ETFLAGS``
+> >> +(:manpage:`fs_ioc_getflags(2const)` / :manpage:`fs_ioc_setflags(2cons=
+t)`) and
+> >> +``FS_IOC_FS[GS]ETXATTR`` (:manpage:`ioctl_xfs_fsgetxattr(2)` /
+> >> +:manpage:`ioctl_xfs_fssetxattr(2)`) ioctls.
+> >> +
+> >> +The "file attributes" that this document refers to are an overlap of =
+the ones
+> >> +reported by :manpage:`statx(2)` in its ``stx_attributes`` field (e.g.=
+ immutable
+> >> +or append-only). Not to be confused with "Extended attributes", which=
+ are
+> >> +the ones managed by :manpage:`getxattr(2)` and :manpage:`setxattr(2)`=
+.
+> >> +
+> >> +.. note::
+> >> +    For usage by userspace, see :manpage:`file_getattr(2)`,
+> >> +    :manpage:`file_setattr(2)` and :manpage:`file_attr(2type)`.
+> >> +
+> >> +Userspace API Summary
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +
+> >> +struct file_attr is versioned by size:
+> >> +
+> >> +- ``VER0``: The base structure, equivalent to struct fsxattr.
+> >> +- ``VER1``: Adds the ``fa_xflags_rw_mask`` and ``fa_xflags_ro_mask`` =
+fields,
+> >> +  see :ref:`Masks <masks>` for more details.
+> >> +
+> >> +.. kernel-doc:: include/uapi/linux/fs.h
+> >> +   :identifiers: file_attr
+> >> +
+> >> +.. _fileattr_flags:
+> >> +
+> >> +Flag Reference
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +
+> >> +This is the full list of currently implemented ``FS_XFLAG_*`` and ``F=
+S_*_FL``
+> >> +flags.
+> >> +
+> >> +.. note::
+> >> +   Each ``FLAG`` name in the Flag column corresponds to a ``FS_XFLAG_=
+FLAG``
+> >> +   and/or ``FS_FLAG_FL`` macro in ``include/uapi/linux/fs.h``.
+> >> +
+> >> +   The ``Flag`` and ``XFlag`` columns show how each flag can be handl=
+ed,
+> >> +   respectively, through ``FS_IOC_[GS]ETFLAGS`` and
+> >> +   ``FS_IOC_FS[GS]ETXATTR``/``file_[gs]etattr()``:
+> >> +
+> >> +   - ``RW``: Read-write.
+> >> +   - ``RW/M``: Read-write only with :ref:`masks <masks>`.
+> >> +   - ``RO``: Read-only.
+> >> +   - ``-``: Not supported by that API.
+> >> +
+> >> +   Filesystem support may still vary.
+> >> +
+> >> ++-----------------------+-----------+------+-------------------------=
+-------------------------+
+> >> +| Flag                  | XFlag     | Flag | Description and Constrai=
+nts                      |
+> >
+> > Flag |....| Flag |
+> >
+> > That's weird. Maybe | Attribute | ....
+>
+> Ah, yeah, definitely.
+>
+> > Also I wanted to say last time and forgot - might be good to add a Valu=
+e column
+> > where fsx_projid and friends are documented (?)
+>
+> Yeah, I agree, something like
+>
+>  | Attribute | XFlag    | Flag   | Value Field | Description  and Contrai=
+nts |
+>  | IMMUTABLE | FS_XFL.. | FS_I.. |             | .....
+>  | PROJID    | FS_XFL.. | -      | fsx_projid  | ....
+>
+> so empty value (or maybe - as the other columns?) for no value field and
+> the name of the field if it has one.
+>
+> Or would it be better just as X if it has a value field and empty (or -)
+> of it has none?
+>
 
-Ok that makes sense, will do that.
+- is good
+
+> > Either way feel free to add
+> >
+> > Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+>
+> Thanks, btw I forgot to update the live html, now it's updated:
+> https://koraynilay.neocities.org/vfs-masks/fileattr
+
+Looks nice!
 
 Thanks,
-koraynilay
-
-> Thanks,
-> Amir.
-
-
-
---0c72347b9d303144d49995b0820c9afee41f71d286bf4f6763a3a1f80d2c
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxVsJwAKCRDmj22qf5IG
-XPMbAP9L29QaPNfMoLPeUMR3NSY0m9o7tENmtYfvuy97RuVsZQD/V7S601zK3WQM
-y1pfOYONDSndF1xD/5sSi00KrE7XcA8=
-=+Cwu
------END PGP SIGNATURE-----
-
---0c72347b9d303144d49995b0820c9afee41f71d286bf4f6763a3a1f80d2c--
+Amir.
