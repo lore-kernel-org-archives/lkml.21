@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583506;
-	b=5lskr6iBQMzTvoKew8zwsSaMSxNlHJIYkps3wpmeMZTRf+BggTiNH7tgP0Gj3KpB9qgd
-	 zdFhQkWayG4PApcaVOUhjURHPDkEMt9/ejAYVI53jNCJLmIby3U8JwqXyymSTQzKXn4Cl
-	 ww9UjWFE9BkNm+26LumK9wGyOX0nrnG0y8Pi1DTCCYR/vlGWUiEppLX5K1PQpYSaLaupi
-	 +jtoPa3JXlV/j+RAhOf8Av3fDsYxEtpYz4cx67YiOycUFqHI0sticAGyBRLIukOI36EtN
-	 CITZ03FdEKoi2bJ8vz30/yDMQFknDXgEZnZf1I0jVJQEwUgXRKnuarSoXYialfbp3Eg==
+	t=1796583570;
+	b=UKiZpge0/RglK9jPlOYcqBzaxqM8CuD5DUOaqY8a5S2Ej8BrGi83O8rLn8HZKAxfhDrA
+	 FU46d+He+N0SaR8A2/+WSvCj9t9M+frdCiHtzRobnoHcRyjdd84FRtBqUyd5ldTsF45SU
+	 t5RxF+plUfKqDW7egdPTq85K9Os0fdoVPENbbQcNuCvdcTy1jq7UpNIK5iWZi8RuI9+c2
+	 RZqBsQcO6Poeib5xpM6ox0Op3aCw2v0x2lHOFdM6DiQ3AdsK1UF6umsDWijFE+IH+x4Fm
+	 ipAPJ5GVaws5ntA9yEDoRKXfqa29WwZjsTAp7NCG63y29UcvCRzG/MKY4iFyJvo+Tuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583570;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=ke1Eyjwe4S0Men3yrgew3C73fPZRI0DTjV6lP8dGLUU=;
-	b=g7BvL2xMnwjkqjn0jX8nAq1OEr2zLY1lqHTRENazLzSrMBuhR5oxKxKcd2GMJJFEqQsD
-	 TwKKAeVWyRvDHDpEC/9GUR41MYvbKA9XD5ZyydMbWurK0cgJIfq8uANI8E1Utm1L73gV1
-	 pYZIJR+HhSH9BJTk3S8LGza+4WqIY56L+Njl6Zw1EjqySjoy9+1JZ6OkQEg6XG9zDiL74
-	 PHYLmUfwY4CGewO9/AAJJxthpUxxtqLL2m72BkuGlZAey6U39y3gLIp3hcQHWd8459wml
-	 97eQMGSR0d4mMjxSl+LLF/E81tRRM1QeVFfA+A2DtXK/Ukp5CPNhnxKsVsaVkLf35WA==
+	bh=ApFd9GwiFNaAwU/bjFXZ20gg9E7oTr8p81I+lxXh6Q0=;
+	b=pNw7uujTHAD4sIOEAY+RVimku1sd+iyg/MK5wf3KyTZKn+9J8Zxpsh4nON0I87V6fJqF
+	 Rro7icSlH/2jn8Bo/YqmsGCcmThMaSEHYh/klXVqw5wBLA7G9l8NOSRlt+4bgVcNEDqE2
+	 Luw2wPiMgziB0MmDOlvFxM3taER/ihF8nE/ACkfuTptieqlx3V/FfnzylfNgRz/BdcQr5
+	 NlkYJz/LEFmwgDYoJRdgMd/5xn7wMT8nRermYW5iZXkXuyQU672Q7WCuv0nWC++s1l8m/
+	 Ayz7+8hYXneYsMFL0io/6iUc289/PlWPfZh0MFdM73b3RKhO7Q4lKmZc/DSrgrAYm0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmNJ4O8t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jizkowq1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8881C606A31F;
-	Sun,  6 Dec 2026 18:58:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F718606A31F;
+	Sun,  6 Dec 2026 18:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmNJ4O8t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80C311F0092B;
-	Sun,  6 Dec 2026 18:58:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jizkowq1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 083781F0092B;
+	Sun,  6 Dec 2026 18:59:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796583506;
-	bh=ke1Eyjwe4S0Men3yrgew3C73fPZRI0DTjV6lP8dGLUU=;
+	s=k20260515; t=1796583569;
+	bh=ApFd9GwiFNaAwU/bjFXZ20gg9E7oTr8p81I+lxXh6Q0=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=VmNJ4O8t/22B60rGyd9KMxYRzt1Ar1OWjSD66pgfbqqwLWWwbOIRSm02lMFImYT/R
-	 w9OTgmwg3dtksgwvrNfD4XcwyCOU2hd7yR3DXE7gdSLTEQhi/LAyAAWd/CT/0C2uv6
-	 XDwrYgxYpCwF8j5Aehp4xsGqxubHqqc/wgftfJpJ3C1ZUId1CG1cprUjlBW5cSKERk
-	 elwX21WhH86roIowf66ch6lkZslEPQGWZLUbCFQx8q0bivtnidQoxLYm+oBa3UIvoX
-	 ZQt3nsID1lBrS6lO2JqvRxJ0FzUyudrYdOZv/fOHl8A+EdPPIBruzWh8wLMqBYu6sj
-	 pEMwWWcRoW8yw==
+	b=jizkowq1y+giGm+z+cCyzSJHLOlAP0ZHU3X9lt0IYOW/7t80e7jBxJTTAEoFlVR47
+	 l8QdvJ53SeIZBqhzi6phMWGZeMauBIz+DnU9KrP9tWyZ5HuIbLDyEMbyzvE/DL8dxJ
+	 CVWrzuA5If1bYASseUzWGYKPjmtLncSKwu+iqYlGrSipqkMP4uiBluFr32Bo9YBvYd
+	 W14srWrGEhisYT/2cfF5IraV0ucAts/vfh2PwWsdGCv+VHBU8VzQ8LcxB35AJF5ZU1
+	 OPRUx1SKwtH4By54NHt4g/lxx8zH5xhBXEdPN09KsVruCZmL75DDIfwSTeFYfFqSkj
+	 8yYpmIyElGE8w==
 From: Thomas Gleixner <tglx@kernel.org>
-To: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>, John Stultz
- <jstultz@google.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>,
- Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl
- <martin.blumenstingl@googlemail.com>, linux-rtc@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, Igor
- Velkov <iav@iav.lv>
-Subject: Re: [PATCH v2 3/8] alarmtimer: Replace the freezer delta with per
- type expiry times
-In-Reply-To: <20261116-b4-alarmtimer-rtc-priority-v2-3-b2c69721e489@iav.lv>
-References: <20261116-b4-alarmtimer-rtc-priority-v2-0-b2c69721e489@iav.lv>
- <20261116-b4-alarmtimer-rtc-priority-v2-3-b2c69721e489@iav.lv>
-Date: Sun, 06 Dec 2026 19:58:22 +0100
-Message-ID: <87ld62kzht.ffs@fw13>
+To: Samuel Wu <wusamuel@google.com>, John Stultz <jstultz@google.com>,
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
+Cc: linux-pm@vger.kernel.org, rafael@kernel.org, Samuel Wu
+ <wusamuel@google.com>, kernel-team@android.com,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/4] alarmtimer: Reject suspend earlier when alarm is
+ imminent
+In-Reply-To: <20261201061304.2825419-6-wusamuel@google.com>
+References: <20261201061304.2825419-6-wusamuel@google.com>
+Date: Sun, 06 Dec 2026 19:59:27 +0100
+Message-ID: <87ik16kzg0.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,23 +62,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-On Mon, Nov 16 2026 at 00:25, Igor Velkov via wrote:
-> Unlike your sketch and what I wrote, this keeps the frozen expiry per
-> type and compares it with the queue head in the suspend scan instead of
-> queueing alarms: such an alarm would exist only to be read back, and if
-> it fires in between, alarmtimer_fired() drops it and suspend proceeds
-> without the wakeup. A version with alarms came out 44 lines longer.
+Samuel!
 
-Fair enough. But putting that array into rtc_wakeup makes no sense
-then. freezer_expires can simply be put into the alarm_base and
-protected with alarm_base::lock. That removes the extra lock and
-simplifies suspend().
+On Mon, Nov 30 2026 at 22:13, Samuel Wu wrote:
+>   alarmtimer: Bound wakeup source timeout on suspend abort
+>   alarmtimer: Extract alarmtimer_get_next_delta() helper
+>   alarmtimer: Reject imminent-alarm suspend in PM_SUSPEND_PREPARE
+>   alarmtimer: Hold wakeup source on resume for imminent alarms
 
-I've applied the first three patches and did the above modification so I
-could adopt a unrelated patch series, which fiddles with the suspend()
-function too.
-
-I have a few comments on the rest.
+I've applied the lot on top of other changes which fiddle in the same
+area. So I had to adapt them. Can you please double check whether I got
+that right?
 
 Thanks,
 
