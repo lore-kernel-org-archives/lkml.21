@@ -1,59 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.9.28.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585679;
-	b=F2xiJsiYrxaU+snb+YP41aqTw3OUrDMXQmS3FCxS+0ftTC1f/Pn+nh4Sd6deTLWnmB4r
-	 N2cJkXCg1qYuBuiaFBBSxjm7Bmfb0K5t1jBu+gXpy3sEc72xKg48hsX97cKCOI9mme3XH
-	 nR47oMBiOwz7HkW27OJwgeZXaUXTh4uNBjnG/2Dh+TxyRslrcYrC+OvP7E8wExeZVqaeO
-	 kIkU/lGe07tdeN7wxQBAyXk2Otv2boYKhnfhB3MUHOnBT0WkQ6VSh9Gpww8R58nyPiFcT
-	 6I1MDKofqWrmBa893hGq+kbBlWAfBPHyIik8DwT0LsBSis7SqZrwVjCx7yPs3Wtgx9Q==
+	t=1796585717;
+	b=AmsvRjhnTNDaE38vCU6s9V1sJYViP5gyZ+IHlEzPVpFJjigXATU/rmiyPawyxGezVP9s
+	 7HpO16aMx9QYHm8XliyS9dLIXeYZe43VDj3hngDy4KEtA89HZkpsVT3e8rnEDp+dFL+j4
+	 UL5+UiAsAeb9yJZvFm2CokDF2TFDJIzHGx8rlRCBGiFuy3LRKfO9y6D7/ArS1+EdUww1r
+	 c3wV8vsAIxu8R+eqadkm0Vg1thmzuY1K/j/8qa0ElWsXKmoWBVg81ndMSBpFL/f6qrK3a
+	 v3e9NQJZY3+MS43EZ76weuD8l1FX2oFhgVhRr8G0NMiWmSqZJgZS4Qua8NeSaLiodmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585679;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=kxJQmHFIeRLd9Lm1713zz4AQQyQ/zAoyy7n5BZiVTf0=;
-	b=bnPcTwET8omGU8RWF67Pnl7wpa19u8V4RfeW/Wx8gl8IAEa09H0lcSnEJx78mzJbLa4b
-	 cTUMxMk1yzmSTwIy6gnMXpuQmv7oIKXZuylhApSsh2TOIO4YpaO1Clhr8tLegrYPGtlSL
-	 lfNeJR4wiVfZ+mkvA5rFnnk8Fd1EUX2yk5xmHEtKH0FGEsx+ySsSJZXZ3blqXJdkTdivY
-	 WiJy5covh/N85DLIQhLAWTHQFS8x6U37tkWuOEl3XP+tfMZ7MlUQMGWaoO92qltKYHGI7
-	 tfLRGoY5eafsdGX39TjHJKK15YwBxEuUAjezpJYXK1+YDFXNHtULJ+EYnWt99PO4v4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585717;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=K8rjBOgKiKfmvqdzCcs9bB6AqamJobmnWts3Rr6/LNw=;
+	b=yn/0BNN/tgjuYwUEyD7Mxtb2tzlgyrWtD2K0vYuAwu7vGUaJ1y8H2DSU3l3aWlOKmzue
+	 DSCJnzhReNHbb5O+yr3Bwm40Wk12Oy5dxj0D7QyLn/BLAtlAdMSOTtdhLUyJ9VtbBx3Iu
+	 Hz0eQdCLzexc1iyKtp/IqCsqqKgYqhJMsrM0LVGVizOWgw64NkTNR5y3f2J5hPIkhpuPh
+	 wyj+KGSDtWbgdUjSn4wpG9wLtEatMoDcMcDqTSq7QnEcRW5q10uazj+EQ6AjUHFH3dWec
+	 jmtZMwli5dk15nCxx2TffiRB7Drv9riSukTLwq+LeG+0socWc6PGFI/wXolSsKXuKYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=siFgdyX5;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=mit.edu;
+	spf=pass smtp.mailfrom=mit.edu;
+	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=i3t0SpVy;
+	arc=none smtp.remote-ip=18.9.28.11
+Received: from outgoing.mit.edu (outgoing-auth-1.mit.edu [18.9.28.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E472A606A688;
-	Sun,  6 Dec 2026 19:34:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E472A606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE65606A324
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:35:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE65606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=siFgdyX5
-Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 6F2421C4244;
-	Sun,  6 Dec 2026 19:34:30 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id 7C97520028;
-	Sun,  6 Dec 2026 19:34:27 +0000 (UTC)
-Date: Sun, 6 Dec 2026 14:34:26 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Chris Mason" <mason@kernel.org>
-Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
- mathieu.desnoyers@efficios.com, jolsa@kernel.org, petr.pavlu@suse.com,
- mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, Luis Chamberlain <mcgrof@kernel.org>, Daniel
- Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
- Tomlin <atomlin@atomlin.com>
-Subject: Re: [PATCH] tracing: Reject event references on coming modules
-Message-ID: <20261206143426.6f1d5b35@gandalf.local.home>
-In-Reply-To: <20261204130200.15208-1-mason@kernel.org>
-References: <20261204130200.15208-1-mason@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=i3t0SpVy
+Received: from macsyma.thunk.org (pool-173-48-102-184.bstnma.fios.verizon.net [173.48.102.184])
+	(authenticated bits=0)
+        (User authenticated as tytso@ATHENA.MIT.EDU)
+	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6B6JXnMw029815
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 6 Dec 2026 14:33:50 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
+	t=1796585633; bh=K8rjBOgKiKfmvqdzCcs9bB6AqamJobmnWts3Rr6/LNw=;
+	h=Date:From:Subject:Message-ID:MIME-Version:Content-Type;
+	b=i3t0SpVyGEWhD+BqYqo9HcLlo003lLv5HroC9fBkE2WR2hjCGNo0lI5x3i/B+sAAT
+	 KXTYc7mRAF8Cw6rhmpo6uureV6gtMhWNQBO3QZvqj6Sf9GveSOr8YrfFmlge43p9JC
+	 QRmSAF+aIWrv5vHOMwpHxTgsfsdrVQqeQ7Tu31iU4GAfEo6ZtbqDIPVb/XM1QufUWs
+	 hXmR+Xc8gEk8MhiChKGGVxVJCgtz4aFPke1sLr9TLNRbmHcdrG9LTDtCqjic1GBn6l
+	 1SiU9p9YxBT/8c+vm45v8n0p1/SpecR2qagV/lBNE/E8rvy9qPdCmGWl+/HH8UBv6T
+	 h3utULdenSfGw==
+Received: by macsyma.thunk.org (Postfix, from userid 15806)
+	id 60BCC2B46D73; Sun,  6 Dec 2026 14:33:49 -0500 (EST)
+Date: Sun, 6 Dec 2026 14:33:49 -0500
+From: "Theodore Tso" <tytso@mit.edu>
+To: Piyus Kedia <piyus@iiitd.ac.in>
+Cc: linux-ext4@vger.kernel.org, Andreas Dilger <adilger.kernel@dilger.ca>,
+        Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+        Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Zhang Yi <yi.zhang@huawei.com>, linux-kernel@vger.kernel.org,
+        Kapil Vaswani <kapil@presceralabs.ai>
+Subject: Re: [PATCH] ext4: check dot and dotdot of the htree root before
+ readdir uses them
+Message-ID: <axW2tY-HL3xuDjPB@mit.edu>
+References: <ext4-htree-dotdot.20261206@iiitd.ac.in>
+ <20261206130012.1327058-1-piyus@iiitd.ac.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,96 +72,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 7C97520028
-X-Stat-Signature: c59fzh4w4ryn9n8hmqe8jxsckp9crfum
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+5sgZpuLVckOMfCS3SdGtI2HDnh+hIPbI=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=kxJQmHFIeRLd9Lm1713zz4AQQyQ/zAoyy7n5BZiVTf0=; b=siFgdyX5ktAc6YE1yGNW+LQ7pmNmVSOTjs6ebE8y9jV0x0VlaZlLcI4cHzpIi2GF4bdvKXKkRvAhRNPLsYonNM0FTWVy9A2qk3nEvOMPGn1+i+zitPN97mg3xGn/SH5adi7xMRUYUwCXI1hHbnpSlKNMJ0xSfxTptQ1hXYhiJQ0=
-X-HE-Tag: 1796585667-97381
-X-HE-Meta: U2FsdGVkX18Q/VnSDskiIrXe+PrnZKJdjGGgmEt4G+Md56UQ3oBGfGevW+0xhMXqPtF7mobrH1GSe2uwi7twMLIoahJlWdXPa/4TJ5ZPXRmbEcVJG0s8G2IX19Y/TVYBwJTVTrclI81DKiVZV1J3OCgKE8DUSU4R5yir2RG6dcfYPQ3/DuITNyTpsXa+o8/j6384ijkRpM7s7zGFnFi8/s6WBgf5w8UQALIDSBxPD5vWIPcBGdWRtIUCYyzqYKStQ3dSYajJA4YWzSZtDvgmqFqslN9Qesp84D5YChcabjtefjU4AL4PUmYBR/tpfV0nBcsPOEO08SsPtzSHjddwWLTBjn2GuLO4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206130012.1327058-1-piyus@iiitd.ac.in>
 
-On Fri, 04 Dec 2026 10:03:49 -0500
-"Chris Mason" <mason@kernel.org> wrote:
+There is a large amount noise with syzkaller created bullsh*t failures
+(which we consider super low priority, BTW --- see [1] for more
+details) which results from messing with '.' and the '..' directory
+entries.
 
-> perf_trace_destroy() hits a use-after-free on p_event->tp_event if the
-> trace event's module fails to load after the perf event was opened.
-> 
-> tp_event points into the module's data, and the perf event holds a
-> module reference to keep it valid. But a failed load frees the module
-> without checking refcnt, and try_module_get() in
-> trace_event_try_get_ref() succeeds for a module in MODULE_STATE_COMING:
-> 
->     module load                       perf event
->     ===========                       ==========
->     prepare_coming_module()
->       trace_module_notify()
->         trace_module_add_events()
->                                       perf_trace_init()
->                                         trace_event_try_get_ref()
->                                         p_event->tp_event = tp_event
->     do_init_module()
->       mod->init() fails
->       free_module()
->                                       perf_trace_destroy()
->                                         tp_event->class
->                                           /* use after free */
-> 
-> The fix used here is to take the module reference only once the module
-> is live.
-> 
-> Fixes: 1c024eca51fd ("perf, trace: Optimize tracepoints by using per-tracepoint-per-cpu hlist to track events")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
-> This is an AI generated fix, on top of v7.4-rc5.  Jiri flagged this
-> as a potential bug in a different thread:
-> 
->   https://lore.kernel.org/all/axKQe6swZjR5d65A@krava/
-> 
-> AI generated tests reproduce it with KASAN, and it's gone with this patch.  The
-> ftrace selftests give the same results as before.
-> 
-> While a module is loading, perf_event_open() on its trace events now fails with
-> EINVAL.
-> 
->  include/linux/trace_events.h | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-> index 7a0aa23825de4..93fe5ffc43e3f 100644
-> --- a/include/linux/trace_events.h
-> +++ b/include/linux/trace_events.h
-> @@ -428,10 +428,16 @@ static inline bool trace_event_dyn_busy(struct trace_event_call *call)
->  
->  static inline bool trace_event_try_get_ref(struct trace_event_call *call)
->  {
-> +	struct module *mod;
-> +
->  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
->  		return trace_event_dyn_try_get_ref(call);
-> -	else
-> -		return try_module_get(call->module);
+[1] https://docs.kernel.org/process/threat-model.html
 
-Hmm, isn't this a bug in the module code?
+So I think we should be a bit more strict, namely:
 
-I mean really? It's not up to the callers to know the module state to know
-that it got a reference or not. If it returns true, the caller should
-assume that the module WILL NOT GO AWAY!
+ 1. We require that '.' and '..' must be the first two directory
+    entries in the directory (in that order). and they must fit in the
+    first directory block.
+ 2. If there are any other '.' or '..' directory anywhere else in the
+    directory, which because of (1) means they are duplicate entries.
+    we also declare the file system corrupted.
 
--- Steve
+Directories which violate these two rules should never exist in the
+real world (and syzkaller fuzzers are not the real world), so adding
+changes to e2fsck and the ext4 kernel driver to enforce these rules
+shouldn't be problmatic.
 
+This also becomes easier for us to validate up front, and should
+reduce significantly a large number of syzbot and security researcher
+breathlessly reporting BUG!  BUG!  BUG! (while ignoring the kernel
+security threat model[1]).
 
-> +
-> +	mod = call->module;
-> +	/* A failed load frees the module despite references */
-> +	if (mod && mod->state != MODULE_STATE_LIVE)
-> +		return false;
-> +	return try_module_get(mod);
->  }
->  
->  static inline void trace_event_put_ref(struct trace_event_call *call)
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+What do folks think?
 
+					- Ted
+
+P.S.  This was discussed at last week's ext4 weekly video chat; this
+is just an e-mail confirming the direction that we are planning to
+move into.  Anyone who has any concerns, please let us know ASAP.   Thanks!!
