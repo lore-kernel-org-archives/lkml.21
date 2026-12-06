@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796596832;
-	b=dBLO6JRhP29elgq5k0BnK8hCkb2NTnur3+kTx4Z8dgOU+zI6VO16ZG5730XSU8F7a082
-	 3pZpQMgb5pLY9HHwMn0TTGwxosZmhzen3lmJ7nTFpcAVI+gPHAXYK1hoMGhUuP22e+iVS
-	 7UpFfeP960p5pOg1k6LwEvA63Plwn1hIdVx5ordcvDszbkfvQDS5Nr5ZgcLWmFAsy5Ihh
-	 Ph+ooT4IPZPFmHQTGiOpIsOfc/vRGSAiEVTB1Kpz8fz6/ohOoxy5q5ryIA/3664LwxJlI
-	 gChTgGPPwsf5hoXxToCa095JqV9LJDB6tlQxfOVNOk3qVKyzCdwJP0q6uXEhp1n0EJw==
+	t=1796596841;
+	b=S2HSEGeq5zZAGy3BwZZKwQaC8wAy4hRqTiqiai9LcUDNBSxd2DCvSJCPOvv0ycQJougs
+	 VRwWibkaG4ROTMLOUJYMMr/tbvJMr2PBjg4AQzlaYjjYhvPcI8ydAY9hy4JdyX9tFa/D5
+	 aytNwBSUtZH53NOOl0/DnLSzHa7MBuZQMrcxUfCtoALCe4Zy+xrtdVepQrFqRKUttRqKn
+	 2GHY3vdPmn6ZqGFqwuLo5N9jCtNOXc5gNdj7qzGSNIdCD1B30hxWW0pgKp+wDgYfiZYHK
+	 zCbyHudyomAW8s1Bc1ExmB3zoWIYIGIROD+r/z/fxCVXY+5S4EhiL8aQE3Rq5b4sLgw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596841;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NDviQnJRelJl3MV5qVZ+CP/v+sMgXjpCzLJ/0dccYm0=;
-	b=dSp/+7YyR6yYHiqazcyOHT6OaeNIB+a+aWvC1WSmcsSRg+hY4Qn/MMJk73h45W+y2BBB
-	 iZnNzqNwgYShtQkkZcL+TDPl6pulGdnN2aNe2KAQH2MXXW2UfsrWPFAPRPzpKuZ38Gg3c
-	 eiGw64siGsG2MM36lQj8Sd9BmC6KQgbwKq/BybTFoLC+VFoXovnFtMtxg0fnnAslFtZf2
-	 5wW4vGPaTxGZVdAYU7DRC3yrLb/OtsT5RpvWKio+JuG/m+7jIMEP5BmHiILxG/W2EMSA8
-	 mEPPTjq7BcyVoORFPbeVqJbPJKiZ8GfXhL75pmXNk6x18hnPDLShSIpMG613J0KLnrw==
+	bh=pQIGembZrOhrOIwUIvzw/0Ke3PTWdIUyrNCuALQjJeI=;
+	b=Z5P+Epood/ONAKPlPbagUnNiuxG1CQrUDxrkuDM3eovzSXOB0PtNiBG9zCA5ghM98O7x
+	 2Oxhq3xGFZejXLzc7qy8zs0OpqGs1YqxeqNacbdBdCWCtKAQF2vrNp/BNYKphxifAmZmJ
+	 9chafelzr/ugsVr6EhrNsf+TwDY4Vv5GTTYWpgOdS4+9gqMsbg4gmbi0IN9VIJ8eWgjy3
+	 h5r38c92qVL81JlPUpnfax504gUrBPlKMr8k1B246lqiCoo3aWuttODqwhBm0wotk83n0
+	 vwaNSEdBYUHGm9JBWvxfTK2fcNJiM+joejvzVeZ1mP2NBco56nPbgF4NcaiU7gf1BWQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMEn5B3W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Takd/aFd";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7EF606A31F;
-	Sun,  6 Dec 2026 22:40:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E692606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:40:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMEn5B3W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Takd/aFd
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796596832;
-	b=BwVW43oiOXLagHSYCB/cHq4grDQhBvheOyNCG8ER9Ug/qt+7psV7oUuKXn+BuUZWM8OG
-	 BCIBhMbtMK3Bv7f97nY++T0th04yIaMc16Wdd0St2Q9jQUoDt5/Kw3fMLnaVJfcDRqWT0
-	 Q0qoKHRLR1JuUGz1kUtQVnjBthAOCs6okIHiJhL2y3Fif3xdfbeKJfh7ewghQcB78P8vv
-	 6tfwmZ7LBgxhk5QRORjfn7qpwMyiSiwSt9XqIvPhf2zE5qWNtPWLheAdLsopQUHSsbrTW
-	 DPnNzc6JYIbV1govQnh3ycNwXLnV3pIwDet05uV74nQOh5NcZ841Z1noTIhBNOz64+A==
+	t=1796596841;
+	b=M57U61JHAeuM6WHLmQvbneg3ifGreYLg5ITHAmj1Q7cmGJAHApPyEBMPQXhuUe1TnRNe
+	 KuPxSo6nLU5gc1Cv4tGdJcbBBfMJt/HpNA2QrqHmhNAn7J1oVKKjDfKjI3k+uqJ9f8OVw
+	 sJByodpccg879YOx57TokhYPVikDhHyOxI/eB0Vkh6+v0xpucBvUnxT2nlw0z834V6H46
+	 5dXhdIGusNWRxCYwhVBwBMMazDDFLhuyU3hVDv/NFaYUr8qybytwwMQwEcrwfiK+j4YGM
+	 ALGD7uIp0cSHFephvLz7UAYjE6L5U420ysTMaYixYxGfBkFOGbezJHukcA5k15XTm+g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796596832;
+	c=relaxed/relaxed; t=1796596841;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NDviQnJRelJl3MV5qVZ+CP/v+sMgXjpCzLJ/0dccYm0=;
-	b=FPTAJqfcwtvFQOqhEzw7AswoeQid+rWJP+ww3jsau4XHv5aFrk38iusKkPmPhff2UnAX
-	 rMpqrr3tJrMoBYqrYGFjJAZXZuD+0zGCx0OerInIfoYaO7rlfUFEQpXAQDRtfn9+rxdz0
-	 AiwUFOiAbjSwnP5WT997rUaWnV3NVTSPkKVT4CN4aBY4Y4PJxsYCQMjOygNqVsq8EXeTz
-	 Gms5T2AeFP4ix2tTZSc/6cMIztzotfhEldg8dCyVxH4sx8klu0f9a2uD3sq6Da5KAgeqV
-	 4bSEzSgaXG9QZvsBO2L+hvnn0SnYOlRls8L08Pd1R64QxG87FpICIEv50tO0N+1xH9A==
+	bh=pQIGembZrOhrOIwUIvzw/0Ke3PTWdIUyrNCuALQjJeI=;
+	b=PVhXKHj9idHYU7ENuJKHJHXxY6AtS8PSBMLOamQiOUCQAjxFOLp8ODsa49J141whirb8
+	 ipTGEAb03VZOaCEFajuDdRFJ8j9ZeZJ46PfZlqyUzZ25ETFFalxKC1dOb7uIO3u3pjYoS
+	 XzxrLT9SSG6FJ1HM2l7rpmUSNVg2gnJ7W6yG+quETK0BSfLm2ek9EiI7TRNWfts+AqoCZ
+	 YCRTOZeaSWdYwhbQm2HFYvwGtJ1+KoLeFo6Jr7IEYJGHFvP+Z8/YBOGsLtQKM7V/+RiXQ
+	 HOSVpK+dUUoYy2QPLOV7ZFzxU/cpJWQkBGqfmv9EQUfuACDmx7mzYxXTB6wvJBh0pvg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9F0911F0093B;
-	Sun,  6 Dec 2026 22:40:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 71ACD1F0092B;
+	Sun,  6 Dec 2026 22:40:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796596832;
-	bh=NDviQnJRelJl3MV5qVZ+CP/v+sMgXjpCzLJ/0dccYm0=;
+	s=k20260515; t=1796596841;
+	bh=pQIGembZrOhrOIwUIvzw/0Ke3PTWdIUyrNCuALQjJeI=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=AMEn5B3WRDi0bcLF4CDYxN/g8ixD/bJ7/tv4UPKwqY+oV3ZNoRIRV8NVYU6NCxUcy
-	 nckmCZhmWw1N/c7ALyVn831+XY3x2m58Fx/xDWLA8sNNXYVlqZOl0unkPQ5B+lCwwx
-	 qKSzOcTQUw5XUfgzdYY4hbX6eDyBUIwwWGenDpsgMPTVsNWP5aBw30dW+govGOXnTA
-	 gf1OygJFOgXt1kqkan5E1gfFUwt93gLBW9+OZSaXd3BtPbs9P2utCECpRWs2wl37Of
-	 XC6gCtJV1iAA6fVgNISx14Zc7fBkQ6JB98dQrBWMY5/lTz+EsWC8Lget9zT2mfYmR2
-	 caykWjyEg8yjA==
+	b=Takd/aFdz95QwMBAonOZ1sNR879N1eSn6f3gOYS1WsaB70cboy7+LTYkIItW5j1IZ
+	 VOVklBYFq4BHf4/fkXEadTirwsYMiajqPweTaqjByH+YeGEVf6mjMMHE9DEtiLg4d+
+	 h7wwGlNJiFBUCxN30kjcE8NJiMBA4wSaaZD7nyE43wLutx78Hp+4IAaQEcIDYk/0gs
+	 cRddSQrkZJ/ET2rexx6EwXP4NL8otKeiTS2mPfeMb0O3eqJG4c3BWIb0bk7uNt0uDe
+	 F6dxbTHmu7pUA+6/o9Rpmdi/Skzx43gxn88et30WtS7q4URsWxbgAebGTkAYorKKzV
+	 WYXCG5Kb1KwbQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 033215098B;
-	Sun,  6 Dec 2026 22:40:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0846B50980;
+	Sun,  6 Dec 2026 22:40:40 +0000 (UTC)
 From: Yihan Yang via B4 Relay <devnull+yihany5.illinois.edu@kernel.org>
-Date: Sun, 06 Dec 2026 16:40:31 -0600
-Subject: [PATCH] apparmor: fix NULL dentry deref in policy_get_link()
+Date: Sun, 06 Dec 2026 16:40:40 -0600
+Subject: [PATCH] most: configfs: reject link names that do not fit in
+ mdev_link->name
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,24 +84,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-kbug-l1060-apparmor-v1-1-9e7c13239775@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAF7kFWsC/yXMQQqDMBBA0avIrB2YRBDsVcRFEkcdWzVMaimId
- 2+qy7f4/4DEKpzgURyg/JEk25phygLC5NaRUfpssGRrY8ng0+8jvgzVhC5Gp8um6N3Q9L6yVaA
- GchmVB/le17a7nXY/c3j/V3CeP4GB/3Z3AAAA
-X-Change-ID: 20261201-kbug-l1060-apparmor-baf9db323c09
-To: John Johansen <john.johansen@canonical.com>, 
- Georgia Garcia <georgia.garcia@canonical.com>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
- "Serge E. Hallyn" <serge@hallyn.com>, 
- Seth Arnold <seth.arnold@canonical.com>, apparmor@lists.ubuntu.com, 
- linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Yihan Yang <yihany5@illinois.edu>
+Message-Id: <20261206-kbug-l964-most-common-make-item-v1-1-5a5cc6d167c1@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAGfkFWsC/yXNQQrCMBCF4auUWTuQhtCgVxEXaTKtY00imVSE0
+ rs36vKDx/82ECpMApdug0JvFs6poT914O8uzYQcmkErPfRaGVzGdcbneTAYs1T0OcacMLqlLSt
+ FtIG08aSsswFa5VVo4s/v4Xr7W9bxQb5+s7DvB/P0K2aDAAAA
+X-Change-ID: 20261204-kbug-l964-most-common-make-item-7de24ce07a7d
+To: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+ Christian Gromm <christian.gromm@microchip.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ linux-kernel@vger.kernel.org, Yihan Yang <yihany5@illinois.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796596830; l=3092;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796596839; l=3580;
  i=yihany5@illinois.edu; s=20261202; h=from:subject:message-id;
- bh=j3bQ/0Q8W5qpdMMzJc0VtIXR7X3Gsm/wSZ06nfw5U0k=;
- b=AJz2qkyzcreS1lgbYLgDXOb893yf3HWM6Yp+qu0lynogBbudS0jUw0XkYcErIB6HZILxiaeQ+
- ctANSJPyCwgAFZdwPZ4vazLsMeOrwwkDdaEfQ8xvwIanP/+xX26Qy5D
+ bh=e23OtQZgAnM/sCKJkJ30lyE0A26yBVXoj1+juH2BnmA=;
+ b=umPSqZjj4k/o9FAiS+sjdA6RafQcZj7vyZCTeVjZ1RVh/xWAhxFi9g0YA991fiYq3/8zmU/Nt
+ 2SuXpA1zOWRAl3rnmyNBUQnFFOtcso/mKlgaeB0AOGGoWZghVJP/Gs4
 X-Developer-Key: i=yihany5@illinois.edu; a=ed25519;
  pk=ARRu2uE58lMxOa0a0T9PhX70oHN1wkRQMsWDfHrM3tE=
 X-Endpoint-Received: by B4 Relay for yihany5@illinois.edu/20261202 with
@@ -111,81 +109,99 @@ Content-Transfer-Encoding: 7bit
 
 From: Yihan Yang <yihany5@illinois.edu>
 
-policy_get_link() jumps to the directory of the caller's policy
-namespace with dget(ns_dir(ns)), without holding ns->lock and without
-checking the result. When a namespace is removed, __aafs_ns_rmdir()
-clears ns->dents[] under ns->lock, so a task whose label still
-resolves to the removed namespace gets a NULL dentry here.
-nd_jump_link() then dereferences path->dentry->d_inode and the kernel
-oopses on a lookup of the apparmorfs "policy" link.
+most_common_make_item() and most_snd_grp_make_item() copy the name of
+the new configfs directory into mdev_link->name with strcpy(). The
+field is MAX_STRING_SIZE (80) bytes, but the name comes from mkdir(2)
+in configfs and can be up to NAME_MAX (255) bytes. Nothing checks its
+length before the copy.
 
-This happens without any race with nested namespaces: destroying a
-child namespace redirects its unconfined label to the parent's, and
-aa_get_newest_label() follows only one proxy hop, so a task labelled
-in the removed child resolves to the removed parent, whose dents have
-been cleared. It can also happen when the lookup races with the
-removal.
+A name of 80 characters or more therefore writes past name[] into the
+device and channel fields that follow it in the same object, and a
+name of 240 characters or more also into comp. With
+CONFIG_FORTIFY_SOURCE the copy is caught and the kernel BUG()s:
 
-  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
-  RIP: 0010:nd_jump_link+0x15b/0x320
+  strcpy: detected buffer overflow: 201 byte write of buffer size 80
+  kernel BUG at lib/string_helpers.c:1044!
   Call Trace:
-   policy_get_link+0xd3/0x1a0
-   pick_link+0xa4e/0x1390
-   step_into_slowpath+0x77f/0xf10
-   path_lookupat+0x480/0xa70
-   filename_lookup+0x1d1/0x560
-   vfs_statx+0xb3/0x340
+   __fortify_panic
+   most_common_make_item
+   configfs_mkdir
+   vfs_mkdir
 
-Read ns_dir() and take the dentry reference under ns->lock, and fail
-the lookup with -ENOENT if the namespace directory is gone.
+Without it, the overflow goes unnoticed: in most_common_make_item()
+the component name set just before the copy can be overwritten, and
+in both callbacks the name stored for the link runs on into the
+device field.
+
+Reject such names with -ENAMETOOLONG before allocating anything, and
+use strscpy() for the copy.
 
 Found by a static analysis tool.
 
-Fixes: a481f4d91783 ("apparmor: add custom apparmorfs that will be used by policy namespace files")
-Cc: stable@vger.kernel.org
+Fixes: c3bb9d883f1a ("staging: most: configfs: reduce array size")
 Signed-off-by: Yihan Yang <yihany5@illinois.edu>
 ---
-Tested on next-20261201 (x86_64, KASAN, QEMU): with :foo: removed while a task
-confined in :foo//bar: stats /sys/kernel/security/apparmor/policy, the unpatched
-kernel hits a KASAN null-ptr-deref from policy_get_link() and panics; patched,
-stat() fails with ENOENT. A control run without the removal is clean on both.
+Tested on next-20261201 (x86_64, FORTIFY_SOURCE + KASAN, QEMU): mkdir of
+a 200-character name under /sys/kernel/config/most_cdev triggers 'strcpy:
+detected buffer overflow: 201 byte write of buffer size 80' without this
+patch; with it, mkdir fails with ENAMETOOLONG. A short name works on both.
 
 The fix and the changelog were drafted with AI assistance (Claude Code,
 with a second review by OpenAI Codex), then reviewed by the submitter.
 
 Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  security/apparmor/apparmorfs.o; no new warnings.
+- Compile-tested on x86_64 (allmodconfig, W=1): drivers/most/configfs.o;
+  no new warnings.
 - checkpatch.pl --strict: no errors or warnings.
 ---
- security/apparmor/apparmorfs.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/most/configfs.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/security/apparmor/apparmorfs.c b/security/apparmor/apparmorfs.c
-index a99366467217..a4bbd47613c8 100644
---- a/security/apparmor/apparmorfs.c
-+++ b/security/apparmor/apparmorfs.c
-@@ -2872,8 +2872,15 @@ static const char *policy_get_link(struct dentry *dentry,
- 		return ERR_PTR(-ECHILD);
+diff --git a/drivers/most/configfs.c b/drivers/most/configfs.c
+index 8f5158d95bc3..039c1f8d8465 100644
+--- a/drivers/most/configfs.c
++++ b/drivers/most/configfs.c
+@@ -426,6 +426,9 @@ static struct config_item *most_common_make_item(struct config_group *group,
+ 	struct mdev_link *mdev_link;
+ 	struct most_common *mc = to_most_common(group->cg_subsys);
  
- 	ns = aa_get_current_ns();
--	path.mnt = mntget(aafs_mnt);
-+	/* ns->lock serializes against __aafs_ns_rmdir() clearing ns->dents */
-+	mutex_lock_nested(&ns->lock, ns->level);
- 	path.dentry = dget(ns_dir(ns));
-+	mutex_unlock(&ns->lock);
-+	if (!path.dentry) {
-+		aa_put_ns(ns);
-+		return ERR_PTR(-ENOENT);
-+	}
-+	path.mnt = mntget(aafs_mnt);
- 	error = nd_jump_link(&path);
- 	aa_put_ns(ns);
++	if (strlen(name) >= sizeof(mdev_link->name))
++		return ERR_PTR(-ENAMETOOLONG);
++
+ 	mdev_link = kzalloc_obj(*mdev_link);
+ 	if (!mdev_link)
+ 		return ERR_PTR(-ENOMEM);
+@@ -443,7 +446,7 @@ static struct config_item *most_common_make_item(struct config_group *group,
+ 		strcpy(mdev_link->comp, "net");
+ 	else if (!strcmp(group->cg_item.ci_namebuf, "most_video"))
+ 		strcpy(mdev_link->comp, "video");
+-	strcpy(mdev_link->name, name);
++	strscpy(mdev_link->name, name);
+ 	return &mdev_link->item;
+ }
  
+@@ -526,13 +529,16 @@ static struct config_item *most_snd_grp_make_item(struct config_group *group,
+ {
+ 	struct mdev_link *mdev_link;
+ 
++	if (strlen(name) >= sizeof(mdev_link->name))
++		return ERR_PTR(-ENAMETOOLONG);
++
+ 	mdev_link = kzalloc_obj(*mdev_link);
+ 	if (!mdev_link)
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	config_item_init_type_name(&mdev_link->item, name, &mdev_link_type);
+ 	mdev_link->create_link = false;
+-	strcpy(mdev_link->name, name);
++	strscpy(mdev_link->name, name);
+ 	strcpy(mdev_link->comp, "sound");
+ 	return &mdev_link->item;
+ }
 
 ---
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261201-kbug-l1060-apparmor-baf9db323c09
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+change-id: 20261204-kbug-l964-most-common-make-item-7de24ce07a7d
 
 Best regards,
 --  
