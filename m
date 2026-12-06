@@ -1,60 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796545808;
-	b=xs4+3fm0P7rJ5CwfFsTF8DEp4PAshJgtwl7YhJKFqEoyqeghq37gOj4U59MnUTuEYuRT
-	 1u3Onu6D6vKq3dUC34Y+A1mgnQxG/jOUnNaQrqNDuuEg8qd6Q4g3MMUl3LTa73ZgWMbwf
-	 llsYrgN+n0JlPgbeBk023DDb+w9wAQ7RsKqw8SDkshc1c0cFBMkkcBGtqCFD+zGTVkHYM
-	 NmT+cCcaFkeJ/egk7jbLg8/Z6Ozir8kDPLkvNmLrNf9ChxRhgWUmTCpYq3xEAFP3sbMid
-	 irCcZkW8LUezznrpR/sLpD+HUeQO7qiaSbvEaG1SMU9pCqpLsme2dKnzc4OlQ/quU5g==
+	t=1796545818;
+	b=SMCTHCaegVqjskPXQzJoA2sHN7loAjxg39m1R9kIrzITF2WU2tvIHKnAO1ZPj8EYcYIS
+	 WcSomDzNmWmxs9eeczlf7pDEWNRSBRI9qWdzeBbMCvArGSf6b+KeqIxBLHJqJVqpJInbd
+	 AXs6lFNEC6kSkQrawU28SzrILiTanPAvyC/EgJTp/7+plEzCz+G2gLgapEgJa+xOLyWUT
+	 0M5LNKTdPdkzP0ZkJ5SQd9eFldo+KEO6/uoZ/R9TeONqvC82yDjrc3wlrdK03WSukkD0O
+	 UMmSVky6ySzf07pAN50HfkTdgssYy1B8STTpni77CV87d7PaKz9ipUE0/pygiizRq0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796545808;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=gctpWWajVFSF6pO/zzIUD0rqVlVvyjs3K6MCIujOEsQ=;
-	b=WyozC+2cY22K+NhIDpS8GE9NjLxZazzJuaf/j9kABc3AwccZEKtLY7CKSKWsl1HVlukC
-	 KvCfSmrOJPtbzmSKWOsMMX7lhgk7dA3s7zt3JnE6rN/iSsFPyjlFlsZG6eQuBglaJr5KP
-	 4hhwNRlqtdN0Q/Pu1LKx/gQBHwnPnWS+dFik1s4Om6i0e5BkbsCQoYdrmyNLWboIKUEr9
-	 nU8s2CCSQyArFTRJ/uW1RGOiMhc2BHfYK5OoP5eh2hyZ5lVHsjNS5rrZOtlhV67NOA7bo
-	 4IyjTFEDYooHFshtC35j53sPAD5g0/FD3/ScTV7FOvHfrT8tBDSzouws6GcpwAh58ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796545818;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=134ncTlD+3kebjdULMB5PfsLJugm7Ak/86HJd7QEt8k=;
+	b=Q+MlaS669fRHMYzzvYnI2tr9N+3wClhBAsECn8Ju9wcrd/LnaiDc3Sx+3I5GdLBlT1im
+	 0WOLQVgynfrS3G0SbTkQChNW8W1idRLRrJ5KINhWWjWsfhQEfEnkL6qUCwt7GJVY0WHxu
+	 4OCN3NihJ9/GJYGBtI3UMUO6zRIQm8rYCHioR5MnK/APjLn8BTiT9km9iR4MIQ7AEKKV4
+	 Z5waJ4wd5jcQLU1qvbYlBZOY02vTCYYWrn6lRc+qWkcpYuWbTot3PYdgGRdbBv+A8rXqu
+	 mtR7BgkPQy3pG2o+PHZxrgv1Sf/yDW82Freuw7sXNCiWoOiocs41oZlnvGJhUfgn4hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Qj/M1UTo";
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DX6lFkD1;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C952B606A330;
-	Sun,  6 Dec 2026 08:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C952B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00930606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:30:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00930606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qj/M1UTo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=gc
-	tpWWajVFSF6pO/zzIUD0rqVlVvyjs3K6MCIujOEsQ=; b=Qj/M1UToA1+4akWu/A
-	s+XlDet1onv56CAiu3qyHIT/hGWhSjpXDBCnitVQVCp5Vx2rQDXDNpWOmYAr1Bay
-	SVTZmDxXwQy7ZyuLGyTMYlolVRokndLiu8RosvpSgQ46FRDMuPIThV9Gkxp3w4LA
-	kyOl8oRNT2/iiRsmpfF5b6lZY=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDH2pT2HBVrjJOvKA--.30494S2;
-	Sun, 06 Dec 2026 16:29:43 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Kishon Vijay Abraham I <kishon@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] PCI: endpoint: check epf->epc and epf->sec_epc under locks in pci_epc_add_epf()
-Date: Sun,  6 Dec 2026 16:29:42 +0800
-Message-ID: <20261206082942.1296-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DX6lFkD1
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so17665325e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 00:30:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796545816; x=1797150616; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=134ncTlD+3kebjdULMB5PfsLJugm7Ak/86HJd7QEt8k=;
+        b=DX6lFkD1PZJKF++9QgVx/ZAIH9fSdeVQ01K974JW0bbYXoDER60DnXpeo7OT40jYW+
+         RumPTKDCdwGnkBN0KwWV3FxGzB2ktzphK8iNHX4+eMwlcKlYXuoCZ1Paynd+/GBjzVGh
+         L9MBDQTgGEAe0q/wpWBs0Bbw9P1tu2w2U9w0gAgZXaT3K44WvzzpRjqXdohy5BkEl2oY
+         5NdgWPa8GvNI0BKbkFgTmm+kM9LrEwAJjGGmWt0+gjZekw6t5H9Mxm8PuMZ72V3jUJj8
+         kFkpyATpO4elmEFHixv5rzhYgPgofbm5lMwFMPQKk2ppDp5/zT+o+Zc7E0FXGVjxZ5dk
+         /new==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796545816; x=1797150616;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=134ncTlD+3kebjdULMB5PfsLJugm7Ak/86HJd7QEt8k=;
+        b=DZcHSCcjFA82G73dzxg+DGoLcqxKvZYbK5yBE8kgEoHZcfqQxAsrwG6GWvKVs0mfeH
+         Ca8WW6TXr/QEmMp0mhZbHNxB+YRWTTMS/AGVL4h9CC9c4lso/slqka5vTg8qsiynZeOJ
+         oSxdOyyXhspG3Px3x3HC0liN+KOn5dVoEfVvosUsGdnox7P/R4Z8mdnCLOs2d7QdsRes
+         QwbTabgKOMyBLMHNetvWdeKGdCEHo8StI4dqO8zmWzaby/cd5t6SrLcH0Zo9bPEpfdHI
+         bLlM8SpZLArRjLWAKPTbOJFB7y4opE5jMNPE9l9L3oR9aaPaIFjR/2a6LAliG1qd9Wsp
+         U4Gg==
+X-Forwarded-Encrypted: i=1; AL+hErFXfYlbLKQ1UXFPbFS5wAGV+yn0I4Ti7UENjM/6fuqBGhs0UT2EB/vaO9UNJwqiyauGT4i/Au7k5WZlHls=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/sqUhL//LjZpEeizwXuQQR/StS7Zayw83ORcqfQvgPLUOxe3Ff
+	nwCphJpTsAjmU5YrxQ2zTvvBfpJJBumi/vshNlgpIr54oFLlV0OcTOSN
+X-Gm-Gg: AZFdTZc+gn2ARrLREjOaAab1cw+itBWCAOrs+YFWACMO0TY9PW3biIuWu0abNNGoAqf
+	HZTFQ9Sa/zZ/Zc1S4H/8n9hXOrAnZXLwXibbpsFaDswDikPTDvXdCk/QwriDYcBnv45elVQEXCf
+	2SiJEn0wRbtoDennCrMTNO4dakYH52Qtold8UDN9ipWZ6tERFzgu24/0EBuJc61+3h0CXPQVTDc
+	1qMh7vEwn+2KguUpc3D7wnH7S+FCrFpIIw5vcdHGD+BPRm1Ybl9L3GbsqmiS5Fmg7CC2D5KiaVf
+	7AhI6z+qcQmu23cRMWGaVi0vmErzPMUwT3Sl+PCb59y+GFC4r2NXBT/bHkmgYupdX6y9iDN0LMA
+	QQg1+fD5kO8nTrazjaZlf5pHIMfk38xOxhkJjQvX61v5LTtktzN3ZTBfvBJ8s7UYmQ7QoWD1Q7y
+	PVQ2gRgB98XJBTWQq8a+v1Ep4OLFPhNPeFTWC1rSAR0yZXQ6ka0IxuR4uOrENlDLJOFnUGms/6m
+	vnL3DbHjnhaA+27AaOZSyRF8ZfWM2jVymTiezIMsclV0fWqieCggtQHWPQ1rSI2kSrUtWB2C5M/
+	wadF7ceubwlUUefMiWGSA2eeslLoe85pNhEN
+X-Received: by 2002:a05:600c:3145:b0:4bb:7347:d5df with SMTP id 5b1f17b1804b1-4bbeb8cdd1amr153613615e9.13.1796545816243;
+        Sun, 06 Dec 2026 00:30:16 -0800 (PST)
+Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2ac2afsm194028965e9.12.2026.12.06.00.30.15
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Sun, 06 Dec 2026 00:30:15 -0800 (PST)
+Date: Sun, 6 Dec 2026 09:30:16 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Mathias Nyman <mathias.nyman@intel.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Nicolai Buchwitz <nb@tipi-net.de>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: xhci: Relax high-speed bulk max packet size rules
+Message-ID: <20261206093016.1f242dbc.michal.pecio@gmail.com>
+In-Reply-To: <20261028104329.3d1c8029.michal.pecio@gmail.com>
+References: <20261028104329.3d1c8029.michal.pecio@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,85 +97,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDH2pT2HBVrjJOvKA--.30494S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAr4fXryfGr18AF13Gw17KFg_yoW5GF17pr
-	13JFy8Gr1kGw4xXw4UXw4DuasxZw1kWFy09w1xG3ZIkF1avF4IkF1Yv3WI9FyrtrsxXa17
-	tF43K343ZrWUA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jKdgAUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hdktGsVHPeVgQAA3o
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-pci_epc_add_epf() checks epf->epc and epf->sec_epc before acquiring
-epc->list_lock or epf->lock.  Concurrent calls binding the same EPF via
-configfs can both pass the unlocked check, allocate two function numbers,
-and call list_add_tail() twice on the same list_head, corrupting
-epc->pci_epf.
+On Wed, 28 Oct 2026 10:43:29 +0100, Michal Pecio wrote:
+> Nicolai reported multiple dodgy high-speed devices still being made
+> which declare out-of-spec bulk wMaxPacketSize and actually require
+> the host to use it for correct operation. Apparently, Windows copies
+> this field to the EP Context verbatim and other Linux HCDs like EHCI
+> and DWC2 do similar things for compatibility's sake.
+> 
+> We are also aware of devices like astronomical cameras which use 1KB
+> to reduce protocol overhead, and audio devices with MIDI endpoints
+> that specify unusual MPS like 8 or 4 (the latter was full-speed) and
+> work with larger sizes just fine because they never do multi-packet
+> transfers where MPS really matters.
+> 
+> I found that sensible (power of two, 8 - 512) MPS are usable on many
+> xHCI controllers from vendors like AMD, ASMedia, Fresco, NEC/Renesas,
+> and VIA. Nicolai also tested two Raspberry Pi SBCs and a modern Intel
+> machine running Windows 11 and 64B endpoints worked.
+> 
+> OTOH, Etron rejects Configure Endpoint if MPS != 512. For such cases,
+> commit e4f47e3675e6 ("USB: xHCI: override bogus bulk wMaxPacketSize
+> values") sets HS bulk MPS to 512, which obviously breaks those dodgy
+> devices that perform multi-packet transfers with other size.
+> 
+> Problematic devices known so far use power of two MPS of at least 64,
+> so try to recognize them with this heuristic. Non power of two or
+> small MPS seems to indicate a clueless device which treats bulk like
+> interrupt and specifies intended transfer size; we will use standard
+> MPS here to avoid trouble with potential other HCs like Etron.
+> 
+> Reported-by: Nicolai Buchwitz <nb@tipi-net.de>
+> Closes: https://lore.kernel.org/linux-usb/20261020-fix-usbtmc-short-packets-v1-0-903f4d029193@tipi-net.de/
+> Link: https://lore.kernel.org/linux-usb/93d5aeb4-f1c7-9342-7bc5-4b277b4ec55e@veikia.lt/
+> Link: https://lore.kernel.org/alsa-devel/CAE-xCyPhrS6pgY0T9SG0TCubSi0CE2Yd5H=ttOzBmvgrR8fTPA@mail.gmail.com/
+> Link: https://lore.kernel.org/linux-usb/348c50de-f922-8295-ef87-cf5cdea5c7f4@gmail.com/
+> Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
 
-Acquire epc->list_lock followed by epf->lock (matching the lock order in
-pci_epc_linkup() and the other EPC notification helpers) before checking
-and updating epf->epc and epf->sec_epc, and hold epf->lock symmetrically
-in pci_epc_remove_epf().
+Hi,
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+Gentle ping about this one. I'm not a big fan of out-of-spec, but this
+seems to be widely accepted as necessary evil (we can also add NVIDIA
+Tegra K1 and Texas Instruments TUSB7340 to the tested list).
 
-Fixes: 5e8cb4033807 ("PCI: endpoint: Add EP core layer to enable EP controller and EP functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/pci/endpoint/pci-epc-core.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Windows seems to take this for granted so much that it can't configure
+my DIY 64B maxpacket device on Etron - it looks like they don't make an
+exception for Etron, we will.
 
-diff --git a/drivers/pci/endpoint/pci-epc-core.c b/drivers/pci/endpoint/pci-epc-core.c
-index 831b40458..14deff2cb 100644
---- a/drivers/pci/endpoint/pci-epc-core.c
-+++ b/drivers/pci/endpoint/pci-epc-core.c
-@@ -797,13 +797,15 @@ int pci_epc_add_epf(struct pci_epc *epc, struct pci_epf *epf,
- 	if (IS_ERR_OR_NULL(epc) || epf->is_vf)
- 		return -EINVAL;
- 
--	if (type == PRIMARY_INTERFACE && epf->epc)
--		return -EBUSY;
-+	mutex_lock(&epc->list_lock);
-+	mutex_lock(&epf->lock);
- 
--	if (type == SECONDARY_INTERFACE && epf->sec_epc)
--		return -EBUSY;
-+	if ((type == PRIMARY_INTERFACE && epf->epc) ||
-+	    (type == SECONDARY_INTERFACE && epf->sec_epc)) {
-+		ret = -EBUSY;
-+		goto ret;
-+	}
- 
--	mutex_lock(&epc->list_lock);
- 	func_no = find_first_zero_bit(&epc->function_num_map,
- 				      BITS_PER_LONG);
- 	if (func_no >= BITS_PER_LONG) {
-@@ -830,6 +832,7 @@ int pci_epc_add_epf(struct pci_epc *epc, struct pci_epf *epf,
- 
- 	list_add_tail(list, &epc->pci_epf);
- ret:
-+	mutex_unlock(&epf->lock);
- 	mutex_unlock(&epc->list_lock);
- 
- 	return ret;
-@@ -855,6 +858,7 @@ void pci_epc_remove_epf(struct pci_epc *epc, struct pci_epf *epf,
- 		return;
- 
- 	mutex_lock(&epc->list_lock);
-+	mutex_lock(&epf->lock);
- 	if (type == PRIMARY_INTERFACE) {
- 		func_no = epf->func_no;
- 		list = &epf->list;
-@@ -866,6 +870,7 @@ void pci_epc_remove_epf(struct pci_epc *epc, struct pci_epf *epf,
- 	}
- 	clear_bit(func_no, &epc->function_num_map);
- 	list_del(list);
-+	mutex_unlock(&epf->lock);
- 	mutex_unlock(&epc->list_lock);
- }
- EXPORT_SYMBOL_GPL(pci_epc_remove_epf);
+The only in-spec alternative seems to be queuing a sequence of 64B TDs.
+This should work fine on OUT, but there seems to be no way to stop on
+short transfers for IN, besides queuing the TDs one by one from IRQ.
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
-
+Regards,
+Michal
