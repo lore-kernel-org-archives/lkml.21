@@ -1,106 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581495;
-	b=3e7M2lrWh/FvtSz4Phsk5xY7zejKq+Zyz/1vcT3dAC2PJOMmwqw1PHEzbo5AQU6460vw
-	 vyfcFZNmglfmLGa7921vUyKOkFaSzMzWv0K+mvyai9GWgXJxAiUU5Tpg+QmoQ1dBqHej4
-	 lIFrC0gpvzc9u6VKlHu31TkKX8xFhjG5RUD1RxeGrQoT0BlvCXxbBzffC0yCXwaFShT24
-	 FjHmmvYQni1Zxu+gkz/8MrIOgR+25h+B7Rzg3/+EAOnIVjFGKcDEd7ciJoJ9zpRSIGDTS
-	 siXyIbxzis8POJSKQYIKIplR/cIiKP37mC4CBDqMTQTW7OuvjUgYoMvZkueLMZOUjkA==
+	t=1796581515;
+	b=ccY3lf7aMCs5e7ZUltYqBBBE9ysB2J/RFk7OswjpAF49nx/5bIks33Ap6h935s3FKnF3
+	 f5ePmB8IDdSLL2v/c9vC3rfQHoLGQZM8IXIxRFlQ0uxXoYTz5KgD3nlgj4vF/5bAVgne+
+	 +9/jNayJ6z9A0o2smS4d/hIQ9+M7Lgl+cvdHjarT1HFd5d5eClinRVDLmkUeP92hvIk3j
+	 HdkLbSi6cRIOYq4bx/5YItsV+3Zx9U6zgBFTt2FfsBcLoUSSGy79hPAalWQrmyc4V694s
+	 rjgS0DWInG3MRwW/KgR/JEVl4tQ/neLe1d9+c3ydGOYrUWz5UZISZSplEyVJ2kXIhmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581495;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=;
-	b=gQu1kIInR8QWMdE6EHpzraaR42BdWepkJO+bFjMJeHJjduKOHVEEYnWcogUTqnQx4hbm
-	 vtzNPcukunXVwgi3CR0PoygB5xCcAIZRWiBxOwMmnuVzKTxE6PgvWzYzSvLzK3vkJ02ZD
-	 VNDWkiRQjT6rjGc4yG3WLPhdHJof2XWFr36AWttQfrNwrqstrnSB+wuUNP1SfIHmIXq18
-	 19NQ8NB/q5sgQDfrBqY0TC5Iq8qmROGueEIQWj1OfCWDWf4I4kxi25IK+Uo9yTJVHPned
-	 XydgfAkD6fA/E3AK3J46XcFUURuaLkbHZ9hxtLrjevi7agcturkyFY6En8bdwDnzDvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581515;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=psxhbi+uTnairvtG25VkoDNKWlanpWBWoooJsGUfzAU=;
+	b=0Llq6buN7l7oXMUjti05bvtzujcXOBKr66XUwPFipvlbgmMnMTveAwILFGeFcBrzBuLo
+	 n6yI2+3chync8iQYHe1ycsnSpYuiopgSFmfvEMq8cQl6jQrcl4WmG6F8wUZ88jCBW80+n
+	 T9TToWE2HVxks/wkepCCdselfCVbJb3MmTYPbg+fdyuIBfbpddtowNuEMaKi+65+u/0id
+	 jwEa50JqDVkjUxUedkdp4A+xjh2UfL5E3SLqpo8fWCaBWZ2imA6qdNygqvAUZxnAdylBv
+	 KBJVdILToIAkMSAFilOvbGH1T/jmbUEisWftJM+kZ60aFD3S1iYeXHwFp43SE3DGRnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNK5Y7hx;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhxCFRrc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C9C606A324
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 18:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C9C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48436606A31F;
+	Sun,  6 Dec 2026 18:25:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNK5Y7hx
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5789059eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 10:24:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796581495; x=1797186295; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=;
-        b=SNK5Y7hxpzg6dBAOgD3C/NU6LVZpbS34Rwr7fbnjs/f7OIOipBEKTS/8tal3Egit79
-         TTiDTcifCQhiJYT7nUspKEzJBCWY7WNXrN6yID0Fy0eyp9Nif1iAADp0oNFpCX1cDLBN
-         82CSd2TcUWb6Stc1p5TwwPVVQIMhoxOkFwve9fzqPxsh4g6azlVa+eRVJga6fflXC6Qj
-         DBhGTpKEZTpXuIvfJD/gnofPtxwpvrYG/x0bclZStHPejR6BkyifovK/euZD7vPmKuVf
-         5xJb3cpfd4Uj8y3ZoqS10zpZY5Ao7nzkwCWfI0kSGbJjLOW2sqyIDgrljT/JPcFPoVk7
-         YoSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796581495; x=1797186295;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=;
-        b=WMP3hrQRp5ay1E5WAFb2ywF3OTcfoZs0VRLPq8dVKrOySbf5aHtRJFeCX8lrDOHa19
-         FyNgw5kOeztvsys8PkE4KOq5+w+SFzBAzcld9Xmm89BXRJMsqFQ7Q4AFsQPpV15G/Hlu
-         UQrSwde7rqM0A/7Py9fPLl1uo8bWcqwUQ+Fey+T6EjfSfJinlthapdyiUuJvXqvB5KEy
-         OaABe0FFB9CY0eS2N6J9z2vZjOueb1NbNXyfj9I/UmTWlyjobqv9jHSHuaA+X/N9LOTm
-         hRnntDB4DRCUEz41eg4SXeE+JtkAN3G3lwsu04Ircw9aeQ5ygJL37esQ2z0x3SFoUj49
-         Lmdg==
-X-Forwarded-Encrypted: i=1; AL+hErGikLSMy6bLw/zzmFKSkmIrher8O/0RzjmOt+aLLsrvUe1EDtauWpWY5sHsMcYEDRSaXag+VDFch5lbNOA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7UqQu12FtB5MEuPV9y5Jr/tjfkVDkNha2PNVvPFO3W2aHSwe5
-	EySJ9vyBUaJTz8yVIsAwG9l0FVLzc3mn/1j2yhvGsdXLVHRksZ0pBj7n
-X-Gm-Gg: AZFdTZdhx4QZuGnm7tAHeCwzcbV83dkNz1XX0TPHxwSHxjVUirHotenOHiGRKbklulq
-	8gUcuolT90ZFbgtRPbGxKADi0/lJsac42k88eV36mlCosT9/FuRnTKF3cLi+76kEzx9J5pJR2s2
-	ZwTiT8mBtyrU6lmUHeIok4cxUQNTx6GMRhQSxchqHnE2sLH4rq2X83K/Un6KEEnqYNWdnnW6OQj
-	8LtKUeJO9HqRrb7O1XmvOVEl4JG4KbECq7mKpLC1roreFlL7uIdmTYS1jvgKctT3y+Uf+Uv9RTT
-	EFHcd+oiwXktqUKsjYQrdVMzHa+s+SIArdG+q8qD7Cn/JN3uUSks02qiXsB90MKPJNBwcKmf5ii
-	eIoeBOnnq/LYSX5N1rvy6C5tI+1ds0clYpdPMdTWLzfzovIxzlJfMT7wewVEywZ1E2+t3W/WCDt
-	zk9J08liu+TIAnVj3TOwVXQkFOcKqm8tnr1hFWgLy7JtLq18jmM0EnC/Om6vwckRCKSc2Aksce2
-	IIdQKwRCxVTT1w/ZbXJiIvfQPaqIq8U3HeOY/iFS1irPRCBLSuKQk+K0PSC/LuSph9R5W5N+1ah
-	oDx/HvHsSO40gMHHJ6toO6mLR39lwSrC5+GaOpD17GxLh4o=
-X-Received: by 2002:a05:693c:8843:b0:381:c532:3d88 with SMTP id 5a478bee46e88-3875212ff71mr9425800eec.23.1796581494501;
-        Sun, 06 Dec 2026 10:24:54 -0800 (PST)
-Received: from debian.prasanth ([103.175.135.204])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 10:24:54 -0800 (PST)
-From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-To: linux-remoteproc@vger.kernel.org
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Shuah Khan <shuah@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v1 6/6] ARM: dts: aspeed: Add opt-in B650D4U SSP lab DTB
-Date: Sun,  6 Dec 2026 23:53:04 +0530
-Message-ID: <20261206182304.105150-7-prasanth.padarthi10@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
-References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhxCFRrc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3361F0093B;
+	Sun,  6 Dec 2026 18:25:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796581514;
+	bh=psxhbi+uTnairvtG25VkoDNKWlanpWBWoooJsGUfzAU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RhxCFRrc7mh/QeDSVimd1DDS/3qfV4rJKk29TzD+dri8nbSPyM8Hxc/zIpW4gpVLm
+	 DbDEyKUu22swY0ABJLdSxenruUpXA9kjIsBz5rZllZYqw/313rQXT6P74T3lpCPj59
+	 sVk/bvFaAjbuBh7sEcv2IaSOTII9ju76iAJzJrW/V5awWuBye+HWsGfI2OsCyNDkTx
+	 zcagM3pO5aJeOwk090lupa/iaSfWuok0XCw9gwKsa8c2UD5lYoElDJYrfKcE+KXF3D
+	 2aHwSG1AAFXYAlgWMBw3pB52cvkG0nJ4S7C+be4JIv0v0bzhjaP0aki6QhfbVC+CUp
+	 QoWKQJIYVuUtA==
+Message-ID: <a68a2407-ad3d-4be9-9b64-1cf47a19c99b@kernel.org>
+Date: Sun, 6 Dec 2026 18:25:09 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,50 +51,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC bpf-next 01/31] x86/ptrace: Add
+ regs_get_dwarf_register function
+To: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>
+Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, x86@kernel.org, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
+References: <20261202123035.10335-1-jolsa@kernel.org>
+ <20261202123035.10335-2-jolsa@kernel.org>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261202123035.10335-2-jolsa@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Add an explicitly built lab DTB with a dynamic, no-map SSP DDR
-reservation. Keep the search window below the CMA ranges observed on
-the B650D4U and let memblock select an available base.
+On 12/2/26 12:30 PM, Jiri Olsa wrote:
+> Add regs_get_dwarf_register function that returns value of the register
+> specified by its DWARF register number from pt_regs.
+> 
+> It will be used in following changes to read arguments of inlined
+> functions, where the argument location is described in inline BTF
+> with DWARF register numbers.
+> 
+> The x86_64 version maps the DWARF register numbers as defined by
+> psABI, other archs get the generic version that returns -EOPNOTSUPP.
+> 
+> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 
-Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
----
- .../aspeed-bmc-asrock-b650d4u-ssp-lab.dts     | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
+looks great! one question below..
 
-diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
-new file mode 100644
-index 000000000000..c4f96953fa3f
---- /dev/null
-+++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
-@@ -0,0 +1,26 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include "aspeed-bmc-asrock-b650d4u.dts"
-+
-+/ {
-+	model = "ASRock Rack B650D4U BMC (SSP lab)";
-+
-+	reserved-memory {
-+		ssp_memory: ssp-memory {
-+			/*
-+			 * SDK window size and alignment. Keep the allocation
-+			 * below the live board's video and graphics CMA pools.
-+			 */
-+			size = <0x02000000>;
-+			alignment = <0x01000000>;
-+			alloc-ranges = <0x80000000 0x1c000000>;
-+			no-map;
-+		};
-+	};
-+
-+	secondary-service-processor {
-+		compatible = "aspeed,ast2600-ssp";
-+		aspeed,scu = <&syscon>;
-+		memory-region = <&ssp_memory>;
-+	};
-+};
--- 
-2.47.3
+> ---
+>  arch/x86/include/asm/ptrace.h |  8 +++++++
+>  arch/x86/kernel/ptrace.c      | 42 +++++++++++++++++++++++++++++++++++
+>  include/linux/ptrace.h        | 10 +++++++++
+>  3 files changed, 60 insertions(+)
+> 
+> diff --git a/arch/x86/include/asm/ptrace.h b/arch/x86/include/asm/ptrace.h
+> index 7bb7bd90355d..56e8aa589d35 100644
+> --- a/arch/x86/include/asm/ptrace.h
+> +++ b/arch/x86/include/asm/ptrace.h
+> @@ -317,6 +317,14 @@ static __always_inline bool regs_irqs_disabled(struct pt_regs *regs)
+>  /* Query offset/name of register from its name/offset */
+>  extern int regs_query_register_offset(const char *name);
+>  extern const char *regs_query_register_name(unsigned int offset);
+> +
+> +#ifdef CONFIG_X86_64
+> +/* Get value of the register specified by DWARF register number. */
+> +extern int regs_get_dwarf_register(struct pt_regs *regs, unsigned int regno,
+> +				   unsigned long *value);
+> +#define regs_get_dwarf_register regs_get_dwarf_register
+> +#endif
+> +
+>  #define MAX_REG_OFFSET (offsetof(struct pt_regs, ss))
+>  
+>  /**
+> diff --git a/arch/x86/kernel/ptrace.c b/arch/x86/kernel/ptrace.c
+> index 953d577ebadd..3c9f1dab294a 100644
+> --- a/arch/x86/kernel/ptrace.c
+> +++ b/arch/x86/kernel/ptrace.c
+> @@ -147,6 +147,48 @@ const char *regs_query_register_name(unsigned int offset)
+>  	return NULL;
+>  }
+>  
+> +#ifdef CONFIG_X86_64
+> +/* DWARF register numbers as defined by x86-64 psABI. */
+> +static const unsigned int dwarf_regs[] = {
+> +	offsetof(struct pt_regs, ax),
+> +	offsetof(struct pt_regs, dx),
+> +	offsetof(struct pt_regs, cx),
+> +	offsetof(struct pt_regs, bx),
+> +	offsetof(struct pt_regs, si),
+> +	offsetof(struct pt_regs, di),
+> +	offsetof(struct pt_regs, bp),
+> +	offsetof(struct pt_regs, sp),
+> +	offsetof(struct pt_regs, r8),
+> +	offsetof(struct pt_regs, r9),
+> +	offsetof(struct pt_regs, r10),
+> +	offsetof(struct pt_regs, r11),
+> +	offsetof(struct pt_regs, r12),
+> +	offsetof(struct pt_regs, r13),
+> +	offsetof(struct pt_regs, r14),
+> +	offsetof(struct pt_regs, r15),
+> +	offsetof(struct pt_regs, ip),
+> +};
+> +
+> +/**
+> + * regs_get_dwarf_register() - get register value from its DWARF number
+> + * @regs:	pt_regs from which register value is gotten.
+> + * @regno:	DWARF register number.
+> + * @value:	the register value is stored here.
+> + *
+> + * regs_get_dwarf_register() stores value of the register specified by its
+> + * DWARF register number @regno in @value and returns 0. If there's no
+> + * value for the register in @regs, this returns -EOPNOTSUPP;
+> + */
+> +int regs_get_dwarf_register(struct pt_regs *regs, unsigned int regno,
+> +			    unsigned long *value)
+> +{
+> +	if (regno >= ARRAY_SIZE(dwarf_regs))
+
+Do we need to handle BTF_LOC_PARAM_FBREG (0xffffffff) here too?
+(we use a clearly out of range register number for it to ensure
+it doesn't clash with other register numbers)
+
+
+> +		return -EOPNOTSUPP;
+> +	*value = regs_get_register(regs, dwarf_regs[regno]);
+> +	return 0;
+> +}
+> +#endif
+> +
+>  /*
+>   * does not yet catch signals sent when the child dies.
+>   * in exit.c or in signal.c.
+> diff --git a/include/linux/ptrace.h b/include/linux/ptrace.h
+> index 2839d5c8eaa0..04f6e0fa7447 100644
+> --- a/include/linux/ptrace.h
+> +++ b/include/linux/ptrace.h
+> @@ -398,6 +398,16 @@ static inline void user_single_step_report(struct pt_regs *regs)
+>  #define exception_ip(x) instruction_pointer(x)
+>  #endif
+>  
+> +#ifndef regs_get_dwarf_register
+> +/* Get value of the register specified by DWARF register number. */
+> +static inline int regs_get_dwarf_register(struct pt_regs *regs,
+> +					  unsigned int regno,
+> +					  unsigned long *value)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +#endif
+> +
+>  extern int task_current_syscall(struct task_struct *target, struct syscall_info *info);
+>  
+>  extern void sigaction_compat_abi(struct k_sigaction *act, struct k_sigaction *oact);
 
