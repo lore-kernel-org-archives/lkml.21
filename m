@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583713;
-	b=M7BCWBuonsNvhMQhCem37Ku+Iw4hFW4i3yqgV25+Hpot4M20i3U3zMsXB4vxp0nM8tnJ
-	 8JznjDCN0bZueg0edQQHeze4EuQcru68BhItsmMpkZMEnBMnYIwbthJu5znC6dYHz3UKP
-	 0P3uP7IYMRPKGcgvgiqcCE129KVacULQrqZd+U4T+5VDg4FKciMtOdhfbGJ0mPshoBTVI
-	 5KZiaXHRolpIX69sg8zCvNrVFi0IlJMaCLIntr/bWGLZku7f/Qg9hiEECr1/Xxs+nHz3S
-	 tMQ5pvylltUVSRAtiton9PSf1Hii/MGUOD1TU1nlfMxJjQ2gugXLn4F7ozo3vs1xj9A==
+	t=1796583739;
+	b=4r9SKqbepL4lV2ZA8cQXKyS4Rp13f1jXSEyTUCXDnSvMtYDRpY4KEyfL8Ywg+ACu26wI
+	 8byqFn1I6d08x+Vrkbph+huUoNusBN51xnXB8b3JxmeFJ/2DQKhtYkvCny/AwBRQqSoCK
+	 QgybclPZTAM5RcxKjvJgXUTAIFkhWOc7n5nKAS8LDgSq2z6OdCQf1zq114dq1wFvr31yi
+	 fDXbchtZU6Knf2EEmCc85+rCCghP2v5cY2HxQWR3IyxqX1ewgZSpffBfLXoqbIk662NyL
+	 p9ruQPQI4a1ZaFo7ZomEAFMTgqFi6o6rfpSN54JmOeZZtxRDLgKmYttaoTFWymmFvjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583713;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=cVRRk7hjj9OFpuzUfO8aPBTpkBUTbhoXytejRR8Usvc=;
-	b=5jmjDD8l3IN93W33vCtYnjg1CeDifo6PEHag7904ErOiXCaQc4DHJS5XhKfVWsaK0JYQ
-	 55bu9XnGrih2WANzmcKkhjVJuuL007fas1EvBSenp7zdQvyrndvBc7OpqhmbxgWdXZALm
-	 BuNzaUY9pNMY+jiVECUjKk/8fQ8OHmhMfE2VkpmCqQVK7crJtcuFlSs+hV2pHI8IqAf4g
-	 oFwHDG/dptsJ/iGYkStX+YZS09UshBon1UTWVdeuYmQr9HxtW0/rb70Bm9XSyOxP938hL
-	 uaiGB1wlHjgdeBAYZLvLbVohYCTwFs8MJ2BtvwolMl0fV0PHqwQ8Vp31k9nZAG6JktA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583739;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=GnGaVyaJ0kAc51tgqkB+unSRlsyhLOZgrRkuAp8DKH4=;
+	b=jzkqRIV1FVokGr8+FOb2o6vktpu0Vs2hqQwJ4zKeA55hc8q1mYMFuRybWpS0mBPcYNlG
+	 ypDg6xZJLa5WkOUBy5Kq5BpC5R4tWE67ZkaipaQhCAPPwNPy9rgcQ/uHcUnuKp+woK0hM
+	 L32/orqqWR536EUIJ5HDUZsceJv9Z6bSO9Vzt9Nh+pbsblcax5K9tOyX47hqY/FvVoM2i
+	 5X2vh1RHVhoIGGevAMtGzZTn6zlu2OwdINeRHs1yaSMTZXKNy2JxwOtDKe/WKMB4+96So
+	 NpNqof5ljWML1uOWypf57XIn6dktZP0INF8E8js/eez2UL1AOtJ7KsBulQOQ+lZ5Mjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ecLklnMR;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.176
+Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA9E606A33E
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:01:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EA9E606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ecLklnMR
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5f81059so2388236c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:01:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796583712; x=1797188512; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cVRRk7hjj9OFpuzUfO8aPBTpkBUTbhoXytejRR8Usvc=;
-        b=ecLklnMRjbMj6TFHV7yDGV+GxHixgnU30ocotLXdJItPHBulJiw0NvpO7AE9xlNGq+
-         LAcSDZsivEI05vtfZ7cyzLEEIx6Ls6pKQsytFz6CIIDJxs16+fEGiQJfzZ7VTV2XZw8R
-         dMldqzS/xvcf9ygxn5DnOCvpLUwbYFXSKLnjf5Psvu9wD6dt4rXxvdofO95+8mILwu5a
-         aIzXMF7hIkULCTyqivko28zkzVQWHsp14l23nGLnMNeEmSD+Lw4RVBdqRYt/72dJQ8kQ
-         ZyQuzJwYpjRh8DAWJNDWfd9Tpvz+F5W+IHBb6DQe0CG6VCJWoF0D7osAssdv/ldmVLZQ
-         Y02g==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C8C0606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:02:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C8C0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5eae1276409so928632e0c.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:02:19 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796583712; x=1797188512;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cVRRk7hjj9OFpuzUfO8aPBTpkBUTbhoXytejRR8Usvc=;
-        b=wvKJ0fb42HMon18T7M1hVgciW7POUHU8y9T54hg9K6TQsitBBZ/a0job6wnc17Daxi
-         WtU/SUkr+PafYmg/DPWEq6AZ6bRkpesq7WQeg9yHoVgM9aF4wRlCaSPS4CkXU/1Vhbgy
-         5/2nOe8PeBGldCwxOHKXzLtPecT3dm0S1uLsaFhP9QUVOvUqMhGQAUqhRnlUQk6XvmcY
-         W+6ERqNmYJ/uE9exzflV+P2M0g8Fcs4xXuibPlo8AO1jJ4EBrJRChqCBjk+zIhJkaRMh
-         mhWh64QRIOmT9pUTSaQPJwJ1Pc6gWg2J9OVO4rY7vtBiPFrOkXXVYUkeKw7HuaFq0OI9
-         1Q/Q==
-X-Forwarded-Encrypted: i=1; AL+hErHdVqVH8pp0APjHwcHqjzAG+nd/QfBBc/swWYrnpRlISNXdC6kRbrm1MkleMjKoFk8Un4GRHMZQEjlqpo4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tLh6hFjyGqqvTC+UKQ6+OOG2sz4TnBKG2FaH39ksex6IrwDEb
-	uAJPPlRiSmVT9otZu69EZaOm6eG1oIBDw1YelLZfKOAsVjpA4GSCcFR1UWUyuSH3w5B7uv+EXED
-	FkSkeQgi0Xg==
-X-Received: from dlec19-n2.prod.google.com ([2002:a05:701b:4293:20b0:184:b43a:63ac])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2812:b0:1b2:4c54:d976
- with SMTP id a92af1059eb24-1b5d7253e1fmr6685633c88.31.1796583711295; Sun, 06
- Dec 2026 11:01:51 -0800 (PST)
-Date: Sun,  6 Dec 2026 11:00:53 -0800
-In-Reply-To: <20261206190053.3584-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796583738; x=1797188538;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=GnGaVyaJ0kAc51tgqkB+unSRlsyhLOZgrRkuAp8DKH4=;
+        b=Y9YmDHHN5JoHr2l1eW/eluvT55Inp0TDAyn8roMKNVlKaoPHSJNH9JfRRPCIZd+OcE
+         JyfLfa/JNLTFWBB76sKnmsK2eJz2+fxqBYi79cnqzbv2m1I8wL+/1x4aGb6Abv3rnjtB
+         GkFoiG2DvXbW00wzg+oQ+vBvI2GCwTMMR1Ac6OZ1zHNUS9/5mVgZxxI/P0+7QsqidQKY
+         /rw3ZBspKkASTHYjp8DGpb990hZZyHa827ax2OfB4DpN30K4k1EPZrCVJ99n6JxwzK7A
+         KnV6J91gBMPyyGEiFzOjqBov6dixvLc+JIw5+yluaaHG7s38lpaRzXaXuzQQfhu8OhPB
+         3JsQ==
+X-Forwarded-Encrypted: i=1; AL+hErFIOSiCO5TGwHJvDqgmhcpecwtJc40APV5TwMZpy7M2sQlIQ+ypz5JrK4yUyfZ9q/vyU6HrGwRb40XD4eY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZNk0fv+1qOS+kw513k4Ws/wsnoN9sI3zYJzHbGeQGGgpJBAH+
+	laB1Gwx7LtQk11yc45m0V868sWXCte5qhTDS8nWTzkvTZPJu1riJhn77JiJgrjNK
+X-Gm-Gg: AZFdTZfchd5pXUNpIxxWBPdxoGnJL5xo6sBLMugiENXYBBsaYEDjzKZaLyjNd6A0Nei
+	YpL+hMhUnVuanKsEs/Uerp4pmNuynwRSCDR5BzLD7VANySLlGq7NK8pHVInCbh3hDjEUPpqqdxM
+	bHOCoETGxJCk+krjRUnzy2sfbhwJYWshuimhWCu0BLVN5l3ou4Cx3wal1sDTVfxD1ZWZQ9WC/BR
+	SNBttONYr6hkhvP66jems4ohGsb9XK6VoO4dlp6iAwMWs/7DEBPyi7sa2LcOLUZdHq2vkcO7twD
+	YXmOT7pevOdEFZPmawlJLyIT2K8144uK4eef8niuK448szJPG6er5kR/jSQ0yYp5Xej4jOGIdtH
+	Wd5tNXijLyaRyTl6GZHyk9ySPrkARj6naG4voTU6+71B37iBUxt96FHpVjhQ91cqQ6AAgRDUpmR
+	Y3rPQaCTZp50fKK49h6qsJ3qNBsh6/FSSTskp5/pF9J3OQON0sBxV2A2rQaAtEuViw5YxUdvBo0
+	3QOIj/vJvxKs4WhG0xzMb8VKHsvafKEgi9ZUd4GwMT3tjBhL7+QwSeX7Jicod6mYdpHp2LihQ2n
+	uxscRusqyDcCZqgnxJlQNm67cigNZcRayENM4AnjqSVxz42UzBmZQYVNJ82sa9fkIHWC8g==
+X-Received: by 2002:a05:6122:4201:b0:5f0:3c86:b775 with SMTP id 71dfb90a1353d-5f03c86b8d6mr336040e0c.19.1796583738469;
+        Sun, 06 Dec 2026 11:02:18 -0800 (PST)
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com. [209.85.221.173])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f0354d5201sm1372285e0c.16.2026.12.06.11.02.18
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 11:02:18 -0800 (PST)
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f03ccb1e11so16180e0c.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:02:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErExQVKuib1+i4DcLFhfnKcTMxRD8RC0DZm6Ep+zq8MxYbCPQstdwtKytCy11CJ+VNoZtXHWGf5CifZmXr8=@vger.kernel.org
+X-Received: by 2002:a05:6122:6b17:b0:5f0:3ce7:832d with SMTP id
+ 71dfb90a1353d-5f03ce786d1mr172912e0c.22.1796583738072; Sun, 06 Dec 2026
+ 11:02:18 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,295 +79,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261206190053.3584-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206190053.3584-13-irogers@google.com>
-Subject: [PATCH v12 12/12] perf symbol: Enable lazy symbol loading by default
-From: Ian Rogers <irogers@google.com>
-To: Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	Alireza Haghdoost <haghdoost@uber.com>, Ian Rogers <irogers@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+MIME-Version: 1.0
+References: <20261108134501.404852-3-blum@kernel.org>
+In-Reply-To: <20261108134501.404852-3-blum@kernel.org>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Sun, 6 Dec 2026 20:02:07 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdWpyaOxdqSQuRUb64uKCdMLUyzaY2q02r7Vupic7zOi7A@mail.gmail.com>
+X-Gm-Features: Aa3M54prFA0rRAaJvrMU45NBWSl05pNdZO84v_Eet8fHGI7ZabHkhJ2bzj0UDcc
+Message-ID: <CAMuHMdWpyaOxdqSQuRUb64uKCdMLUyzaY2q02r7Vupic7zOi7A@mail.gmail.com>
+Subject: Re: [PATCH 1/2] m68k: amiga: Mark sine_data as __initconst
+To: Thorsten Blum <blum@kernel.org>
+Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Default symbol_conf.lazy_load_symbols to true so perf avoids eagerly
-reading and demangling every userspace ELF symbol name when samples only
-reference a fraction of a binary's symbols. Users can restore eager
-loading with --no-lazy-load-symbols.
+On Sun, 8 Nov 2026 at 14:46, Thorsten Blum <blum@kernel.org> wrote:
+> sine_data is only read by the __init function amiga_init_sound().
+>
+> Signed-off-by: Thorsten Blum <blum@kernel.org>
 
-Update:
-- tools/perf/util/symbol.c: initialize .lazy_load_symbols = true.
-- tools/perf/builtin-{report,script,top}.c and Documentation: document
-  default-on behavior and --no-lazy-load-symbols.
-- tools/perf/bench/symbols.c: expose --[no-]lazy-load-symbols so the
-  symbols benchmark can measure both lazy (default) and eager loading.
-- tools/perf/tests/shell/lazy_load_symbols.sh: pass
-  --no-lazy-load-symbols for the eager baseline (and verify it emits no
-  lazy-name debug lines) and compare against default invocation.
+Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
+i.e. will queue in the m68k tree for v7.5.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/Documentation/perf-report.txt    | 13 +++++----
- tools/perf/Documentation/perf-script.txt    | 13 +++++----
- tools/perf/Documentation/perf-top.txt       | 14 +++++-----
- tools/perf/bench/symbols.c                  |  9 +++++-
- tools/perf/builtin-report.c                 |  2 +-
- tools/perf/builtin-script.c                 |  2 +-
- tools/perf/builtin-top.c                    |  2 +-
- tools/perf/tests/shell/lazy_load_symbols.sh | 31 +++++++++++++--------
- tools/perf/util/symbol.c                    |  1 +
- 9 files changed, 53 insertions(+), 34 deletions(-)
+Gr{oetje,eeting}s,
 
-diff --git a/tools/perf/Documentation/perf-report.txt b/tools/perf/Documentation/perf-report.txt
-index b8c34bb4cd74..58722761b4de 100644
---- a/tools/perf/Documentation/perf-report.txt
-+++ b/tools/perf/Documentation/perf-report.txt
-@@ -349,12 +349,13 @@ OPTIONS
- 
- --lazy-load-symbols::
- 	Read and demangle userspace ELF symbol names only when perf needs
--	them. By default, perf reads every symbol name from each binary
--	referenced by a sample. This option reduces memory use when samples
--	reference only a small fraction of a large binary's symbols. The
--	names are read from the binaries while perf report runs, so the
--	binaries must not change in the meantime. If a binary cannot be
--	opened when a name is needed, perf shows that symbol as unknown.
-+	them. Enabled by default, disable with --no-lazy-load-symbols to read
-+	every symbol name eagerly from each binary referenced by a sample.
-+	Lazy loading reduces memory use when samples reference only a small
-+	fraction of a large binary's symbols. The names are read from the
-+	binaries while perf report runs, so the binaries must not change in
-+	the meantime. If a binary cannot be opened when a name is needed,
-+	perf shows that symbol as unknown.
- 
- -G::
- --inverted::
-diff --git a/tools/perf/Documentation/perf-script.txt b/tools/perf/Documentation/perf-script.txt
-index 844167017521..5c70ba94f20c 100644
---- a/tools/perf/Documentation/perf-script.txt
-+++ b/tools/perf/Documentation/perf-script.txt
-@@ -345,12 +345,13 @@ include::itrace.txt[]
- 
- --lazy-load-symbols::
- 	Read and demangle userspace ELF symbol names only when perf needs
--	them. By default, perf reads every symbol name from each binary
--	referenced by a sample. This option reduces memory use when samples
--	reference only a small fraction of a large binary's symbols. The
--	names are read from the binaries while perf script runs, so the
--	binaries must not change in the meantime. If a binary cannot be
--	opened when a name is needed, perf shows that symbol as unknown.
-+	them. Enabled by default, disable with --no-lazy-load-symbols to read
-+	every symbol name eagerly from each binary referenced by a sample.
-+	Lazy loading reduces memory use when samples reference only a small
-+	fraction of a large binary's symbols. The names are read from the
-+	binaries while perf script runs, so the binaries must not change in
-+	the meantime. If a binary cannot be opened when a name is needed,
-+	perf shows that symbol as unknown.
- 
- --ns::
- 	Use 9 decimal places when displaying time (i.e. show the nanoseconds)
-diff --git a/tools/perf/Documentation/perf-top.txt b/tools/perf/Documentation/perf-top.txt
-index 9ec039c8e0b9..3e7580d23350 100644
---- a/tools/perf/Documentation/perf-top.txt
-+++ b/tools/perf/Documentation/perf-top.txt
-@@ -220,13 +220,13 @@ Default is to monitor all CPUS.
- 
- --lazy-load-symbols::
- 	Read and demangle userspace ELF symbol names only when perf needs
--	them. By default, perf reads every symbol name from each binary
--	referenced by a sample. This option reduces memory use when samples
--	reference only a small fraction of a large binary's symbols. The
--	names are read from the binaries while perf top runs, so a binary
--	that is updated in the meantime can show wrong names. If a binary
--	cannot be opened when a name is needed, perf shows that symbol as
--	unknown.
-+	them. Enabled by default, disable with --no-lazy-load-symbols to read
-+	every symbol name eagerly from each binary referenced by a sample.
-+	Lazy loading reduces memory use when samples reference only a small
-+	fraction of a large binary's symbols. The names are read from the
-+	binaries while perf top runs, so a binary that is updated in the
-+	meantime can show wrong names. If a binary cannot be opened when a
-+	name is needed, perf shows that symbol as unknown.
- 
- --ignore-callees=<regex>::
-         Ignore callees of the function(s) matching the given regex.
-diff --git a/tools/perf/bench/symbols.c b/tools/perf/bench/symbols.c
-index c5043fc08198..93a62c50ac40 100644
---- a/tools/perf/bench/symbols.c
-+++ b/tools/perf/bench/symbols.c
-@@ -41,6 +41,8 @@ static const struct option options[] = {
- 		     "Number of incremental symbol appends per iteration (default: 200)"),
- 	OPT_BOOLEAN(0, "no-demangle", &no_demangle,
- 		    "Disable symbol demangling during ELF load"),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when needed (disable with --no-lazy-load-symbols)"),
- 	OPT_END()
- };
- 
-@@ -238,17 +240,21 @@ int bench_symbols(int argc, const char **argv)
- 	char exe_buf[PATH_MAX];
- 	const char *path;
- 	bool orig_demangle;
-+	bool orig_lazy = symbol_conf.lazy_load_symbols;
- 	bool skipped = false;
- 	int err;
- 
- 	argc = parse_options(argc, argv, options, bench_usage, 0);
- 	if (argc) {
-+		symbol_conf.lazy_load_symbols = orig_lazy;
- 		usage_with_options(bench_usage, options);
- 		exit(EXIT_FAILURE);
- 	}
- 
--	if (symbol__init(NULL) < 0)
-+	if (symbol__init(NULL) < 0) {
-+		symbol_conf.lazy_load_symbols = orig_lazy;
- 		return -1;
-+	}
- 
- 	orig_demangle = symbol_conf.demangle;
- 	if (no_demangle)
-@@ -268,6 +274,7 @@ int bench_symbols(int argc, const char **argv)
- 		err = do_synthetic_symbols_bench();
- 
- 	symbol_conf.demangle = orig_demangle;
-+	symbol_conf.lazy_load_symbols = orig_lazy;
- 	symbol__exit();
- 	return err;
- }
-diff --git a/tools/perf/builtin-report.c b/tools/perf/builtin-report.c
-index 8ca54463a84b..baedc3dec6db 100644
---- a/tools/perf/builtin-report.c
-+++ b/tools/perf/builtin-report.c
-@@ -1415,7 +1415,7 @@ int cmd_report(int argc, const char **argv)
- 		    "anything beyond the specified depth will be ignored. "
- 		    "Default: kernel.perf_event_max_stack or " __stringify(PERF_MAX_STACK_DEPTH)),
- 	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
--		    "Read symbol names only when they are needed"),
-+		    "Read symbol names only when needed (disable with --no-lazy-load-symbols)"),
- 	OPT_BOOLEAN('G', "inverted", &report.inverted_callchain,
- 		    "alias for inverted call graph"),
- 	OPT_CALLBACK(0, "ignore-callees", NULL, "regex",
-diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-index 88aaf9cfd132..67aceb651304 100644
---- a/tools/perf/builtin-script.c
-+++ b/tools/perf/builtin-script.c
-@@ -4288,7 +4288,7 @@ int cmd_script(int argc, const char **argv)
- 		     "anything beyond the specified depth will be ignored. "
- 		     "Default: kernel.perf_event_max_stack or " __stringify(PERF_MAX_STACK_DEPTH)),
- 	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
--		    "Read symbol names only when they are needed"),
-+		    "Read symbol names only when needed (disable with --no-lazy-load-symbols)"),
- 	OPT_BOOLEAN(0, "reltime", &reltime, "Show time stamps relative to start"),
- 	OPT_BOOLEAN(0, "deltatime", &deltatime, "Show time stamps relative to previous event"),
- 	OPT_BOOLEAN('I', "show-info", &show_full_info,
-diff --git a/tools/perf/builtin-top.c b/tools/perf/builtin-top.c
-index 02363e5c6460..636be34ecc87 100644
---- a/tools/perf/builtin-top.c
-+++ b/tools/perf/builtin-top.c
-@@ -1590,7 +1590,7 @@ int cmd_top(int argc, const char **argv)
- 		    "Set the maximum stack depth when parsing the callchain. "
- 		    "Default: kernel.perf_event_max_stack or " __stringify(PERF_MAX_STACK_DEPTH)),
- 	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
--		    "Read symbol names only when they are needed"),
-+		    "Read symbol names only when needed (disable with --no-lazy-load-symbols)"),
- 	OPT_CALLBACK(0, "ignore-callees", NULL, "regex",
- 		   "ignore callees of these functions in call graphs",
- 		   report_parse_ignore_callees_opt),
-diff --git a/tools/perf/tests/shell/lazy_load_symbols.sh b/tools/perf/tests/shell/lazy_load_symbols.sh
-index 79d04442191d..044ab6ade7f5 100755
---- a/tools/perf/tests/shell/lazy_load_symbols.sh
-+++ b/tools/perf/tests/shell/lazy_load_symbols.sh
-@@ -3,7 +3,7 @@
- # Lazy symbol loading tests (exclusive)
- #
- # Verifies that perf script and perf report print the same output with
--# --lazy-load-symbols as with the default eager loader.
-+# the default lazy loader as with --no-lazy-load-symbols.
- 
- set -e
- 
-@@ -31,6 +31,7 @@ passed=0
- temp_dir=$(mktemp -d /tmp/__perf_test.lazy_load.XXXXX)
- perfdata="${temp_dir}/perf.data"
- eager_out="${temp_dir}/eager.out"
-+eager_err="${temp_dir}/eager.err"
- lazy_out="${temp_dir}/lazy.out"
- lazy_err="${temp_dir}/lazy.err"
- ns_pid=
-@@ -52,9 +53,16 @@ trap_cleanup() {
- trap trap_cleanup EXIT TERM INT
- 
- # check_lazy_names CASE
--# Return whether perf was loaded with lazy names. If not, report CASE as
--# skipped when perf's symbol table cannot have them, and as failed otherwise.
-+# Return whether perf was loaded with lazy names by default and eagerly with
-+# --no-lazy-load-symbols. If not, report CASE as skipped when perf's symbol
-+# table cannot have lazy names, and as failed otherwise.
- check_lazy_names() {
-+	if grep -F "${perf_path}: " "${eager_err}" | grep -Eq "${lazy_names}"
-+	then
-+		echo "$1 [Failed --no-lazy-load-symbols still used lazy names]"
-+		err=1
-+		return 1
-+	fi
- 	if grep -F "${perf_path}: " "${lazy_err}" | grep -Eq "${lazy_names}"
- 	then
- 		return 0
-@@ -81,8 +89,9 @@ test_lazy_load_identical() {
- 		return 0
- 	fi
- 
--	if ! perf script -vv -i "${perfdata}" 2> /dev/null > "${eager_out}" || \
--	   ! perf script -vv --lazy-load-symbols -i "${perfdata}" \
-+	if ! perf script -vv --no-lazy-load-symbols -i "${perfdata}" \
-+		2> "${eager_err}" > "${eager_out}" || \
-+	   ! perf script -vv -i "${perfdata}" \
- 		2> "${lazy_err}" > "${lazy_out}"
- 	then
- 		echo "Lazy-load identical [Failed perf script error]"
-@@ -126,9 +135,9 @@ test_lazy_load_report() {
- 	for mode in "--no-children -g none" "--children"
- 	do
- 		# shellcheck disable=SC2086
--		if ! perf report -vv --stdio ${mode} -i "${perfdata}" \
--			2> /dev/null > "${eager_report}" ||
--		   ! perf report -vv --stdio ${mode} --lazy-load-symbols \
-+		if ! perf report -vv --stdio ${mode} --no-lazy-load-symbols \
-+			-i "${perfdata}" 2> "${eager_err}" > "${eager_report}" ||
-+		   ! perf report -vv --stdio ${mode} \
- 			-i "${perfdata}" 2> "${lazy_err}" > "${lazy_report}"
- 		then
- 			echo "Lazy-load report [Failed perf report ${mode} error]"
-@@ -201,9 +210,9 @@ test_lazy_load_mount_ns() {
- 		echo "Lazy-load mount namespace [Skipped record or build-id cache failed]"
- 		return 0
- 	fi
--	if ! perf --buildid-dir "${buildid_dir}" script -vv -i "${nsdata}" \
--		2> /dev/null > "${eager_out}" ||
--	   ! perf --buildid-dir "${buildid_dir}" script -vv --lazy-load-symbols \
-+	if ! perf --buildid-dir "${buildid_dir}" script -vv --no-lazy-load-symbols \
-+		-i "${nsdata}" 2> "${eager_err}" > "${eager_out}" ||
-+	   ! perf --buildid-dir "${buildid_dir}" script -vv \
- 		-i "${nsdata}" 2> "${lazy_err}" > "${lazy_out}"
- 	then
- 		echo "Lazy-load mount namespace [Failed perf script error]"
-diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index 57f975ec2c65..b4dc120f662c 100644
---- a/tools/perf/util/symbol.c
-+++ b/tools/perf/util/symbol.c
-@@ -69,6 +69,7 @@ struct symbol_conf symbol_conf = {
- 	.try_vmlinux_path	= true,
- 	.demangle		= true,
- 	.demangle_kernel	= false,
-+	.lazy_load_symbols	= true,
- 	.cumulate_callchain	= true,
- 	.time_quantum		= 100 * NSEC_PER_MSEC, /* 100ms */
- 	.show_hist_headers	= true,
+                        Geert
+
 -- 
-2.56.1.915.g69d5ec7298-goog
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
