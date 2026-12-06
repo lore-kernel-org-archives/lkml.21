@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796518303;
-	b=nCuVZ7j+AwB8bgkP6HY2mUgV2Jzrhr2NHbKCVSy4fRVoF/woCg5CBdKBbS0mjp7R6N6c
-	 a4NmhB4fxrKXl8TOc7ylw703zRhU1nRalQ8c9U3XSHPuubOYMNF/nsUs9k0OhN2ZPptex
-	 dNTIN9goGah0n6WFbSb19MmfYk4HO3uwyedQdzwOuVIXm8mOPhgel/x1QKaVc5eUGdrch
-	 IM3gdJ+fhMBnos88GQkPxP0OA726U9YQLO1QJFaq+GKGDyOsHmW+8/LmXBxByofCrm7Zr
-	 s0wagCT7LaxlNCmJVHR1GxOe0d5OTKrHjljZRo/EL4OMbDclf4XuV/NL8V5yxY7Jj6Q==
+	t=1796518563;
+	b=jectMmo+DLzO7Ox8oi3h580KrB3WuUZ8SH8Z1ZX0NJJEBG0HjEmbV9rYn1cKPTxW2Ana
+	 436CyIEk98acOud8iJnuRpneo3reYta8Hj0FCz7TIMhmhLdkS5D7yM16XByEWX4uKt+Hn
+	 wG+TYIpo4pdleiORKPyTDN2++CNQHRjF9gyxBKnNyTNsHx/UQqdHydGcaHKia7rXKRY6O
+	 N/DAH9I05Eu+PfCsHryKlhIFrOm4u+WG4HZRFDlrJtYic3/UlSUE3FV0x+L+O34QgFyX8
+	 3gK+m9BVWnRNxr3AXjaI91hpE0kDnXzKtI4FBMTNgOgJgNmQR1bLqUvkm8CUzdaBQXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796518303;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JRSwiwp9PxWxP86ry/yaEHLI6WQA7fRAzzb3z4QbEGg=;
-	b=Og/+5008mSuixZKaiepp8gfldgKgdlTyrgjAl4hsDf19F90W29aSX7H1npIrIYpM/UIx
-	 fFcG7X0sheYMPIi/UF61EInKqKkdZfO0CGRWe9hweBFu6dGjK15RtvEaYLGKAggk9s7dY
-	 zLSOOObWiw3sN3pAeV1wmxmTAJuVkU8sG0jLwBMx4bEfcNGsF5HBCv+ZYzGqaKsNw/3WB
-	 vDyBPj9oOIYbZXFFFnKpZJNp+4Fs9HwhId9ockKWLJi4Suob2BebkA9nbY24kaeJGOZL2
-	 d5JnEe4LZ+bzNEqHOmvVTZTuC/jbu88WsjSMuj7OV2lCxHsrccL/3gdVLI6l3gsdOyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796518563;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=8TarRWSsK81KYAiQfOpd+iHAMEiJhIETsR2qY1Fumog=;
+	b=Y8eaIfDY4Pt76sGD98HPEjy1TOp7MgyKSUMdK1rq3mgAOOJW3BIz7/ujjXbeAqusMiRh
+	 9gaXG1+ehc2syFYiSodNA5xxvZPvZI/n6WG8pl9CapE8IpmBjNarqirhhfs9kvtjOho6i
+	 kw/6Uvb0wdTYqXjVv/OzP2TlfyxLF90mqyfVdGSUroR52k+4jsTusPjI2xzqUq4vnL2uA
+	 AIbQT70WAFoIe8E6yzMe0bLVrdXNfpbt7z24y7N75YAgC4N7aWmkGlOlIMnx4PQ4WykXW
+	 pUZfR4sIDWmTNMJUQVV0kPbcPmF2kDDDhZfnbW15vI86plsD5Munm+v3CQtPOrZ0fqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DmwqeRdb;
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ISTvQvA6;
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7D3606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 00:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D7D3606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D120606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 00:56:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D120606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DmwqeRdb
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796518300; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=JRSwiwp9PxWxP86ry/yaEHLI6WQA7fRAzzb3z4QbEGg=;
-	b=DmwqeRdbd/OVrGKuWt5lXxvU9RSa+FCBLmLF3nd/6wGbYOH9YtNAupP0Y4mAXJ8GatBZc9kjgVucD/PYZmXfiwIzKTHrZa11Hb5st212HEW81ojXBIdPjUorftSq0czLEonvWbIajjmz+bB0xUEsA8mx25I1e6pakj8Uo/ccxRE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R231e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGKVBzS_1796518298;
-Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGKVBzS_1796518298 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sun, 06 Dec 2026 08:51:39 +0800
-Message-ID: <bda4aac9-5b86-4cfc-a9f3-99ba4a461aa9@linux.alibaba.com>
-Date: Sun, 6 Dec 2026 08:51:37 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ISTvQvA6
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-6df5e315bd1so2253222eaf.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 16:56:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796518562; x=1797123362; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8TarRWSsK81KYAiQfOpd+iHAMEiJhIETsR2qY1Fumog=;
+        b=ISTvQvA64j2/a7mSkCIm/s+/YGlBYKuTMwoFPgD9EC6HIYnSbKvxKae51VS2Ht2W6J
+         p/4PrSsKLmTMJMR8FULzyPes4qk17Jj8/7zh5jDLr3KA6Ilhf3wuKDcZ3MpuZZgPJm89
+         aBEJEvmnMhzvNdf5ocsGyjgqC3cfBSNBgv/AVTjg1zcoaBYPhwvDSZeVXItW/Kc8SOJ4
+         JVCGCv6WY9Xy2LultsNoH5MeJD4MWb4wMSVUehHu0oxM5TG3EYOCVM70wkZSMND0q9Vv
+         LIjzH0S4rBQ28GBRvesP0nLPUIsfnF5EMPJNcDQf9VW2UxnRQH3Y8f5e4tjuI3FD5vJn
+         oqmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796518562; x=1797123362;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8TarRWSsK81KYAiQfOpd+iHAMEiJhIETsR2qY1Fumog=;
+        b=P5JY35XAHtTHN041xUz+j42BL2vWFWF7EFYrBRHgIohULfsP4N74cleBaD6AzkdNQr
+         oCrw2eYZ9R7KIKFyBA0/eYv1ApBMlcgv9caaAjQLEikWggwJB9XGIPHhU3kOMSzyy+UF
+         5wd1rDFoHUjcKopee55xt2a1Onx4QqNS2m15B2YRv1h0AM86sihEAFMVShEwK4BeuD0k
+         vAwbS/DPt252RoqW7VoMOD5snFq3fYmLh76wyB1IfRtLjcxrrKLeosh7R1sXzrmArh3i
+         BKP2EUx4PjdZKnjasZL8Krt3ieGW2aeU0Zx7ozce43vmHJxZXN+Ylmvox30AKF7wHgQb
+         ifww==
+X-Forwarded-Encrypted: i=1; AL+hErG76TCJJKprwZ/Bidr7RTGGEp5TQREngU1pNTPweDY9AyE8CrCeSbHFNXFyVk7Rzt8IoLlJLHQ5n1HeP30=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vAM0b93+wheEBczkrO8rDgVbIsE4hO/DF5w5DmfVwFqfDYIcU
+	nd1cbhMGf67IXnqbHftIZ5AGLpFib+Np1FTaNe1to7Xxxd+sfSMuLnYR9w7yBA==
+X-Gm-Gg: AZFdTZcvO06AHmRbbWwRqQleGRKmq6uvJz/1bhZ3jHLAaTNj3dHEKV7NUyvZypJGP+A
+	yocJHw+Hf2/XThBRwQbf0y0wp7ZUY2WV4Jt2+IZeddDEqVgcgRFABu90TyYrzqS3TuiadADr9z3
+	qwqh8KYKLzzQjHxOjj/BJlrf/RyWoAG2zzLJSB7aWQhqUHBy0DM1wAJI+/2RCusrIbgZubJCcDk
+	Zp8c1Z5yS/HW0PJL+Cz2n74vxNlIUs5vrV60UF6tW8rWrOX/RYT6HH/FbW+9+yaqlvOaDm/gftm
+	UdBF1qc0w/G3mCVqLhyZuYZ0cyZb3hriAnIyst767U3zk/GvYAD8aRmDPpT9Au6+ApUEIFZEK6E
+	YI/t/iA/CJ/uNm6UT8xNy9fjHAFOiWno6x/S8ORjws7SHnQObTJ54fndPP/tEsx4+ALWW61JYeZ
+	BawSH5bC/T37fNP9fPSHc3/LT1P6WNcwdrS4X9eewPdw1/274SrR+VAm98wtIZP41C56PfSIGF+
+	75QShVMHJzAoU37KXvkmlQxq22LdTMjceT6qQzT/BMYp3Mj7XhiUOjXg/nBu4PftbHKTh1BS0SU
+	aEr9IHDY2NNH0jnIImKYlDt8imNPFzIWGiayLjwfqHrS+25OFT/IBbsK9Mg4OBwNPSBNCLca3Jz
+	uDW8XOrCdU1i61Ul7WAjoMA==
+X-Received: by 2002:a05:6820:1354:b0:6d8:d121:a970 with SMTP id 006d021491bc7-71bf20b6a37mr5952453eaf.76.1796518562110;
+        Sat, 05 Dec 2026 16:56:02 -0800 (PST)
+Received: from runnervm5g69j.bijf4uddmdxu5kgpny0fkvq54f.gx.internal.cloudapp.net ([20.221.63.97])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e39ef2b990sm4434467fac.0.2026.12.05.16.56.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 16:56:01 -0800 (PST)
+From: TAKANO Mitsuhiro <takano32@gmail.com>
+To: Willem de Bruijn <willemb@google.com>, Joe Damato <joe@dama.to>
+Cc: Jesper Dangaard Brouer <hawk@kernel.org>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ David S. Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ TAKANO Mitsuhiro <takano32@gmail.com>
+Subject:
+ Re: [PATCH] net: page_pool: Drop fast and slow from the params kernel-doc
+Date: Sun, 06 Dec 2026 00:56:00 +0000
+Message-Id: <179651856094.2056.13986224623372902619@gmail.com>
+In-Reply-To:
+ <179636042015.834438.17668997268021609083.git-patchwork-notify@kernel.org>
+References: <20261125184640.2407270-1-takano32@gmail.com>
+ <awdsddjX8STuJ4WR@devvm20253.cco0.facebook.com>
+ <179565591347.2620653.10113500685531469666@gmail.com>
+ <179636042015.834438.17668997268021609083.git-patchwork-notify@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,84 +109,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v18 00/10] migrate ocfs2 DIO from buffer_head to iomap
-To: sashiko-reviews@lists.linux.dev, Andrew Morton
- <akpm@linux-foundation.org>, Heming Zhao <heming.zhao@suse.com>,
- Christoph Hellwig <hch@lst.de>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261205143959.704982-1-joseph.qi@linux.alibaba.com>
- <sashiko-outbox-251683@kernel.org>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-251683@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
+Hi Willem,
 
+Sorry for the confusion, and thanks for picking this up -- however, as
+discussed earlier in the thread with Joe Damato, this patch was
+withdrawn because the right fix is in kernel-doc itself (Omokefe's
+"docs: kdoc: fix struct_group_tagged() parsing regression", currently
+at v4), which makes @fast and @slow valid tags again.
 
-On 12/5/26 11:17 PM, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 10-patch series:
-> 
-> - Patches 1-5: no issues found.
-> - Patch 6 ("ocfs2: rework the direct write context for multi-clu..."): 3
->   potential issues (1 Medium, 2 Low)
-
-The 1 Medium finding:
-O(w_clen·M) ip_lock scan in populate_write_desc, deferred performance improving.
-
-> - Patch 7 ("ocfs2: switch dio write path from buffer_head to iomap"): 9
->   potential issues (4 High, 4 Medium, 1 Low)
-
-The 4 High findings:
-unlocked page truncation race in wr_map_blocks, described in limitation 1.
-unlocked truncate_inode_pages_range in cleanup_range, also described in limitation 1.
-iomap_begin checks i_datasync_tid before mapping, seems false postive.
-stranded OCFS2_DIO_ORPHANED_FL, described in limitation 2.
-
-The 4 Medium findings:
-unaligned/short range in cleanup_clusters, described in limitation 1.
-order-5 kvcalloc churn / O(N²) scans, described in limitation 3.
-redundant sync/journal commit on IS_SYNC DIO, pre-existing performance issue.
-unbounded upfront prefault under EX locks, deferred fix in follow-ups.
-
-> - Patch 8 ("ocfs2: keep sub-page overwrites of written blocks on..."): 4
->   potential issues (1 High, 2 Medium, 1 Low)
-
-The 1 High finding:
-subpage probe maps blocks without inode lock, seems false postive.
-
-The 2 Medium findings:
-probe uses PAGE_SIZE over s_clustersize, deffered cleanup.
-probe clamps map.len / over-probes ends, deffered cleanup.
-
-> - Patch 9 ("ocfs2: write the dio zeroed head/tail buffers out be..."): 4
->   potential issues (1 High, 3 Medium)
-
-The 1 High finding:
-AB-BA deadlock write_zero_folios vs mpage_writepages, seems false postive.
-
-The 3 Medium findings:
-waits on I/O under JBD2 handle and locks, by design.
-one 1-bvec bio per buffer_head, deffered cleanup.
-redundant jbd2_inode_add_write per folio, deffered cleanup.
-
-> - Patch 10 ("ocfs2: make buffered writes wait for in-flight direc..."):
->   2 potential issues (1 Medium, 1 Low)
-> 
-
-The 1 Medium finding:
-per-page ip_unwritten_list scan in write_begin, deffered cleanup.
-
-> Detailed reviews have been sent as separate replies to patches 6-10.
-> 
-
-In summary, the left high findings are all known limitations. And for some
-medium findings, we'll fix them in follow-ups.
-
-So let's get this series into linux-next for testing. And I'd like this is
-a candidate for the upcoming 7.5-rc1.
+Could you please drop or revert commit e35fcde45de3 ("net: page_pool:
+Drop fast and slow from the params kernel-doc") from net-next?
 
 Thanks,
-Joseph
+Mitsuhiro
