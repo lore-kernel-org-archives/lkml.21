@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796541434;
-	b=VZh+bS2dPaDGzc0JlBjPtseUR0K62ZfNHIxexoLme93vgMLin5xC0XyCfsJe4ZHoB2cj
-	 fQSTWyo5BYJe2v/bd6cLAHFNp3iOvH7rcZtFPeVtpCP4mgHGYiAtEkeY/pEyjk33wGcKg
-	 DvuxZ3gYT/CQwIcrWIKA3GZRWskZQG8QE3qD08AoxeGz5eqM1NoTYrR0YKxIYjRBQi30P
-	 Nv2QcrFEciWorsITZZAuyixwcPRJu1OVulXS4CWfpmT7T7KOr78YJgaSb3WzpvYU9M+W4
-	 wslmNwNAOEXiJEdGPhNd0qRbXnIiJcC0AWelANTVQpvbZho8xYBVL9A0yGDmwmI1H5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541434;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yJKHmugBLq/fPNCx4zdSCCgaRhnEiWM4VJ8FKmeNjTo=;
-	b=Up36Q7OpMvTdzzTyGVQuchcPXMFmzH/Pf/WdtajdjyzlFDgSpi4T2xCyPbA8ymONReqt
-	 uWVgqpfQMYaAec+XNmqgYJuJ0U69lcmujbgR4QQEnipSMSi0/IttBBi15bqdDQY5mNX1A
-	 w8rJRmuT+sat4c87BYGSZOQuSFZgfT6ha9nbSqxKzUpdXE8CTK5D3n03mLjKwFqUIEtVX
-	 jK5rVfAoFZKfm8hYms7O89P9nhdTk+CuKfNLh0senUUbb7iQPqxQij2qlfr87bXXcOOEi
-	 BpY6F7Lh1vC3KUwxcxCT+DMm6m2Zp5kSvjEXheVeW+tAGnM6TCJ8yBpYuw08D6uXiJA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tp6wZLIs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796541517;
+	b=XRSqdgii5vtleoX4qFDZbJ0aKl2QRyptbQv7ZtaRcq6MRGGPOQaanHaqkGQdOQHk3fOA
+	 svGzMH2q+329DEd9q3x7nSWSmPkFO7lKD/Kng5LNYI2+mrpCQMXyJlLyAV4T+souGF/c0
+	 8fCa1QuwtyePAsIn/ycDCQZDr7xR7Cj7m5EoneyyM8DzLvonNNNPZ9TQ7OxZ1kzJtUuTy
+	 wAU0/Zz6EEC4jVADT478FTIgfjQyQIgWdU9UFp3QIRrg2FS7nLismrlvXlMJTqQpWQlUS
+	 9gRZzEFsg7DFfzGSL2nB1M/rqe92HVcV2lbYHoSv84M0FzKJj3J9l6Pl7cgKBxcRGlw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541517;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=jCpMUkDElUpwKQ8OKLrQqOcQL/wX7L1L2E7DEFjdT98=;
+	b=2TDcpQ43svW1nAU5w/hnsFUguU8QpJNINtczxeE+2YJntVwSA7oHZ9m3q3tQrwz9swpU
+	 qOoorZPoawzZ5k87ozcmF/I8RkFdokKZTYvckxTHnMUKi02F0Ef1qjyAK5rk+n8DN08LU
+	 G+PIqJIOL+7CaiUKxKf2XIUFDocR3j2BQ9dQLQsDTV8p3AujMd7jaZvFr8ciB1G4IYImy
+	 fMH52HIthDSI2CxaFzjYFEnIfYRbAH3N8vAeL/QKCLC9EUvBnctb+FXZiuPHoYQAYFJDh
+	 ZEl577B9HspUuNpkFu6hmYweoGgHe04zyPufJF2Q1uHARprihkstOHLsK63ba4zTIww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWsUbQoh;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C7B5606A336;
-	Sun,  6 Dec 2026 07:17:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD034606A31F;
+	Sun,  6 Dec 2026 07:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tp6wZLIs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796541434;
-	b=2SH6Hf91yFwaar8N70WiuoBbIJEb0aM0nYqKJ7+hY6g8EGXoQutsX4kE7MLOAOOcolPf
-	 0ioAHDIvJx5wCNzWCPhmOX6YjERR94XpQH+SdamvWkLGUBanTo1wk1a3l7Lm15V8u1BnR
-	 MPwZNBsqu27f95H8JR9ZDGo84xHXc3AFmm5T0N1gNN8tTSDw1dd2LMVk3HuGaJX5X3i7c
-	 okY0HXHgbxr3JlWuOYE0yMJYnBv75Q6/lNz4TDbIUcJAyIXbimR5rEShInnAZLyNNI8rB
-	 m7rZPelfrgOOehmXEYjvnGXd4bM9eY4h2D8nETwhrUP3RgiMiaUpSzgIu7XpaT+f9Iw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796541434;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yJKHmugBLq/fPNCx4zdSCCgaRhnEiWM4VJ8FKmeNjTo=;
-	b=rK9lrkK0Y8ncjQ1bHXOgt0Fxm/o0FtOixma3BTOlmNJW8gBxQELN4rAhUQcz61GIcVr9
-	 uRA7Ghlilv4/kEg20E6r/tY4W8JShRbCi8KStfBockNgbEV1wXklMXuZ8f2gasjwQNchV
-	 m5ldsYRVVeRS5fTsjhwyrYvxYFjVY4JPWO6mpe5RxIjDheIDRkcRcvalo1Eklp7eKYLLY
-	 pufMWG7uYIoF4sYA6c24iN5QYSXHeX2NGS3WR9NQNF22T/rTVXCGw/d5CUmsMPwiSemjJ
-	 E70c3YWkIbsueUeqwqorMds71NmxbcW19dWN0uChIi4dAgVAxjlXwGZ9YXGujbLnN9w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 87DC81F00A10;
-	Sun,  6 Dec 2026 07:17:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWsUbQoh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67EB1F0092B;
+	Sun,  6 Dec 2026 07:18:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796541434;
-	bh=yJKHmugBLq/fPNCx4zdSCCgaRhnEiWM4VJ8FKmeNjTo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Tp6wZLIsrae5Nm0irD0eUfiJMg85xjAAcZdDHThL9gQHg8LPZGJtI5Sh/Tlu84GgG
-	 s+xn4mVkOKtp0uRXP2kR37Pwfu/Zlbf+w5+nVxV+Fq0bBG63Q5jsPaI2jP9/EjnDny
-	 IAiVX1IhvRQ0vTWHvZGwifwoC5HsUdmzePHc/mx+LfKES/qFRtRfE1s1/mpMQDOUeh
-	 Ef3MUBs4poTZte6vui0RA8bhqLYuP1cFcs2vStzmY7GwG2SG77FbC/g5cxhCeZQwu7
-	 qB2MdLrDf3N2Y/ksNT92VIy/lLowix+CgkWxu9JWWQmCcE75VD4ZwZZj9YpJAhrjkB
-	 0jNvaf8sfCmgQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 101C45067D;
-	Sun,  6 Dec 2026 07:17:13 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 07:17:14 +0000
-Subject: [PATCH v4 3/7] accel/rocket: Stop the scheduler before releasing
- the IOMMU group
+	s=k20260515; t=1796541517;
+	bh=jCpMUkDElUpwKQ8OKLrQqOcQL/wX7L1L2E7DEFjdT98=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=HWsUbQohT+EMc1H31NdHIP7NyX2DOHEUOsgtkLwD/XQMSgYC9vRWpuOEShz9gAApQ
+	 KCAGWk1c5kn4aFjUDN5HcT08a/C9Qzi9hHv+mwBo4267Ts2XYFwdvaiGz4OYRJ7CmD
+	 3pIHKwAF6BSnJOJg0UA1lWFPhSjlusOV2bXfVxYgCNzxJ3RYfYGq9GXBeUErH7QWGV
+	 /Z+7nO6pDQs5LZKOltbaonKrbIwJz6UqJnECuJIkassSughNhbDLZVvEDS1F5ihcHo
+	 xO29rU+ukKT6I8Ext+La35pmXB8eg/sLbMMTDCE+slKnh0Q5vX1rZGlI91w+AAvNjs
+	 roChgmEFAIcew==
+From: Namhyung Kim <namhyung@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Ian Rogers <irogers@google.com>, Sasha Levin <sashal@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+In-Reply-To: <20261204164752.853673-1-sashal@kernel.org>
+References: <20261204164752.853673-1-sashal@kernel.org>
+Subject: Re: [PATCH] perf build: Do not use the mypy cache
+Message-Id: <179654151587.3099664.17751006330912880418.b4-ty@b4>
+Date: Sat, 05 Dec 2026 23:18:35 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,70 +64,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-rocket-fixes-v4-3-75a6279bce98@gmail.com>
-References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
-In-Reply-To: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Igor Paunovic <royalnet026@gmail.com>, Midgy BALON <midgy971@gmail.com>, 
- Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796541431; l=1124;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=i7Xfg0zWal1dPfJL3gRqdysN3DcbX4kdYv4hnZpnvME=;
- b=0/VA5U4TDTi1ssf9XUXahgIJAFXDhnlmZDS0AD8xT5+1olVmh81WcsyaH6+cX4zd6HND7uKn4
- NeM324ufDf0Ay8XB/pgOJwBd+R+fgT9iiZqPskJEwVWXlSZdFLDUrsI
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On Fri, 04 Dec 2026 11:47:52 -0500, Sasha Levin wrote:
+> The build runs one mypy process per Python file, in parallel, and since
+> commit b3e9c396d0ac ("perf build: Make mypy build test opt-out
+> (NO_MYPY=1)") it does so whenever mypy is installed. All of them use
+> the default cache, .mypy_cache in tools/perf of the source tree.
+> 
+> Since mypy 1.20 that cache is an SQLite database by default. mypy 2.4.1
+> sets the journal mode of the database every time it opens it, and that
+> fails if another process has the database locked at that moment:
+> 
+> [...]
 
-rocket_core_fini() disables runtime PM and drops the IOMMU group before
-it stops the scheduler. A job that times out in between runs
-rocket_reset(), which detaches a NULL group and drops a runtime PM
-reference of a disabled device.
+Applied to perf-tools-next, thanks!
 
-Stop the scheduler first.
-
-Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/accel/rocket/rocket_core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
-index d4c06ad4ba95..e51b64845a8b 100644
---- a/drivers/accel/rocket/rocket_core.c
-+++ b/drivers/accel/rocket/rocket_core.c
-@@ -100,11 +100,11 @@ int rocket_core_init(struct rocket_core *core)
- 
- void rocket_core_fini(struct rocket_core *core)
- {
-+	rocket_job_fini(core);
- 	pm_runtime_dont_use_autosuspend(core->dev);
- 	pm_runtime_disable(core->dev);
- 	iommu_group_put(core->iommu_group);
- 	core->iommu_group = NULL;
--	rocket_job_fini(core);
- }
- 
- void rocket_core_reset(struct rocket_core *core)
-
--- 
-2.55.0
+Best regards
+Namhyung
 
 
