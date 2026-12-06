@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796573907;
-	b=oJtSSQffD3IixKmV1GVi6PWl0zdCxh6fBWrHaloyqYCMGlfpakM/We5+IzNNuirLnIUL
-	 p4un6/SzvtJ4ESYVec7rVtb+B1rXGdXp9EixtL+PsGvGA09HWzmEN2gV85azRvFro8xYW
-	 8df/kDzqkyN1QMZld3Wdm8dOtb7dOuGnbF0hlzgKgv5M6bzlMWyl9fenslJP8szAPe+lD
-	 I0xmXNaA4eLYR54x34KC/nOKqD8G3tXvtlF8Ahcv3IKgWpfurd5jaZWi3vFGtCNLWjWy5
-	 KEcWYC11ALzVrkLoiIl3KjCqWH1fF9Hun1QZ3fH6zysUZC+FjyQLuDmCtOSSCVjBgXg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796573907;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oWeHAQs+2LYsmRYgbGKlwWMYIV0u1bSAc/gHF1QWBH4=;
-	b=LD4Uel5yo0aHcqv+fuvkVobfXyvwE6vhLu5uqI7mrvCoHEbiJJCHYZ/97PsvbQuZXLLZ
-	 z7fgrUVpkfBwdRk7JB61iXH4rFlmZeUlsFGUX1J/8RNa5jibQJo8zvDDRfvZkg3XjZZ1w
-	 GylEuTYeYJwGg1dd10s1szh1ra3KmT1CI4tG2qstamKE/YUIDu89Kqznp2y9AtNAghPJF
-	 RN1i9kFQfB47lMkiO6ZxtGGb8KEOeBs7rsSm6pOZpZZeW8en7fiUs/YK12KopA70rnkcA
-	 AxtPEGpneA4eVei5np9doowoXimhYN0tVecRmlgjR5EJ4tN+yjF76NGLKr3f+WsxMXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="psbk108/";
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796573910;
+	b=FpK5Ss7HTamxQMlL91bivprYN+NbQ1tZO4htul2YLAG8LNZEwF8Phs4g+2xnELaQTIvL
+	 ziuVg6rHdWswnrfK6ODV67koqFgsfSM09Wz0m/DXFBCPz5NomRN4+Dd1Rc5inrJSVT0mc
+	 9eUaDsjuIZBT71BI6iQuBD89ke0TK9jn5xhLfekHHnqQe/mWKF3mbZIwGWgPxO+tHBgSM
+	 59NuVc8OBDtGqKbI/LakwkjTy4AufDPjE6JgdUOI5mheBS0+zLB0rznweEU+G9xp0UBWa
+	 F2jeWs/jo4uFaCCzM8YoeKlMSvJBud8ZPo4OAGw2FpTDiUOEzys+hr+p8C9p/MqjyBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796573910;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=167OY019TCsOYPVKm5qajN5ivhxIUkY4aX+zJQ8EO8k=;
+	b=5tbHg7U250pE89iyVofke2S6dUxnTZuDqWtt+Xhk4ePK7bA0EeMx2YtI1ofdRAD3Yt7U
+	 5kq5PIB0h9nX+lmq2YnvIJY3P21s2+e2QQnV1WaJ4NVHqjKETqWsdkWOiVqzY7MYNjYga
+	 SEJEJ3ES0aHhX/uEVQkGuGINZ/bZo5sn4uQp+9ZlK33flnEsBLtKy3a4iilfBgcfonIX4
+	 aJruJuT5PGYOQbIrEeRt7xnTJrPmjEI4NSk+koiwVQhsQuVKNd9dR/TQks28wJ34716ba
+	 Vw2sg8wHY1/chy1WneyOEJRkxhwpizHPGXPwXflhwPfMlqO3bnktLVzj5ffZfPugIBg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TahMFigz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96109606A681;
+	Sun,  6 Dec 2026 16:18:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TahMFigz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796573910;
+	b=ZofFEzrQMIoC49FXam+fhLxRwKbTKqT46SpZlARm2Ce4irJRINTd6eEigNP4LVspy55E
+	 MMVrOWaoc9BwUgEPwBUTcilWXKr5OcT7WYyCadZmT6BNv7EYe9XLsaqNFkAACqghjRI19
+	 /reEZg9zltfIQSK58h8IywUbwIfgGd2E2z1AAY7+/vcR8Q3X7KMyQHRh9Tf0vwwIAxUPl
+	 7vUA85M4TBocG5N/PW5G522x9yZG6L8P1jwe8IDFi+Mfmsduuk+mtT6340NA4twJC9OlT
+	 B+mNhpwUDQUpdjTA207+Fm+eqDenfTEvLqeoNgj/x8qxmkltywnvNlyy/LLRKep2yeg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796573910;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=167OY019TCsOYPVKm5qajN5ivhxIUkY4aX+zJQ8EO8k=;
+	b=jLL2DQFIrLHVnwnYxSfLaSL28VJgZUh+dOhvY4FPCtUiXs/tsCnECNM3TUOpTO2xYgCI
+	 pwGxCEte3vBF0/zwRkWpN3Tr76mKo8wISAYUZ0e8SBhEVYgXK+phdHNa+ZMWAwBR/SAeJ
+	 r+yQoZLllJ9XpKXOY4WwDdmhbldpyLEbyowOeiv1vJtZsTD0kiUNliI2H4WblrZX0Ylqh
+	 Yp5Iu/rDeli+cnDX1ZrQ+RaQ8zbepoFYQtQNrtbYVj+WBGaB+xxRJMjlxzrKmiY+pXPIC
+	 +KuU0G1W5xn+4IdkP7aayDDYXpp3go98TSlIsfxpwY+2zoMR1EKCG3YqOBA4VmBuyyQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729C0606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:18:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 729C0606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=psbk108/
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5658385eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:18:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796573906; x=1797178706; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oWeHAQs+2LYsmRYgbGKlwWMYIV0u1bSAc/gHF1QWBH4=;
-        b=psbk108/RnyUbTBDHbhPD3KPY49KEdl7BlJjCFtzvpuik6OEEhQ1fe29YQ+qfdynt5
-         kKVIYSHKF5Q8G8FtAeYD3j7JAmGCGLklyw1xSalC44NS+saF/itJqGsjABqKX962zgPm
-         Ramukh8p6AqHDkgaSzbRMPVPX86qOuwT8qKulIcmzvfE08k1y+yYzGxS8ilqGAaAM5C8
-         yFTPO7PBC+ZYEzlboHSvtYIEPsoIpgJMPN5ncWfCMX4Biq8YSbB1ydoZT9GzeWd7cgE5
-         VccE/NVYw/taS6wO4hd7+UEokWtQwzQavCV0QFnWYiSLPa78OYvBDMr+h2BgGQPo7XfM
-         3oLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796573906; x=1797178706;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oWeHAQs+2LYsmRYgbGKlwWMYIV0u1bSAc/gHF1QWBH4=;
-        b=UrjLo+5qsnhR96RuBtpBSOvBSOUWnNBD70vD5tvZ25xyyXt/MoyqedBDH2ShM+a5lH
-         JxSGWFUrNEKnH0Tw69xbe3RYaOSZKBdhKenh3hMDb1Cf8+BTFg3OrtmdZyI971MoS0gM
-         T+jJkN/ylVqF0Zi6GfiXaNmpmTrrYueRT4NPgAVsrUD47US1hJNrkV/ejZ6lxNy/exov
-         PxzGqtQ6kQPzLBe0KWUtBkJZ/JpGKUxD9kGWlEphz5b836iTdA0lVHkRatuZ+6ce38H8
-         9Lr1EpGjQCiXnd8cVWKThM2gfVV1dunjVGpS2g7QqRet+s7NvdszY7/pI3P0Ik1mNoRV
-         TTXA==
-X-Forwarded-Encrypted: i=1; AL+hErGUq6E2k9Fxe1gFRSI+Z7oXbvDAP0ZV6N1qFLpWyZ56X/a841urJckpnW94gEmS1DzHIO9WuPBdZtDAG70=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFaVJzQm9//K5u2FdQ45eoimqr0641X0IoDrgBYgfwKSgugdcYp
-	ZQoQc8FiIyPq8SaG2Y5KKI6SodE9/uoCdM9KN2U5mjiXqv6D0al+xn37
-X-Gm-Gg: AZFdTZdmwjX1Jwib4ngKL6Z+h7AL7FqiGquh29ZNqGTr9HdgVD9KRsXORbMmhSdYt/p
-	h5yQktjLbQqBn/bNpuVSqfN2g8siNI/V5x9A4BHp37GVETSIELtEWRU2WQ275PduvjpPTLjsfQx
-	Vrq/V56uxCZHyF4PwZBB+GYGCClL7pThlS7XvuQFOL08nC1LqyfpH22gCJ1IW6fpmJneaWrcsxf
-	EkAzPvgejGEnffzdSVi30ekDLh1OoUUUiAI4UfCV1ag78XL1HVbKu6hPso3hPwhSxgnE2QeDPFm
-	1/g6NBoiYzGOz4dFkaePLfXkKa/7jcC+z805lRbU4ndF1Qbf4wYhUsZNwiLqsVBJpeVdgi4d+RK
-	morVlcYwO3MiqlYmiQAGeMqCFZ5O9R8tJmY9bYs0MxbqlrUjaohX/KlKMYfiZXJv/GrZ+lsr+vq
-	e7Mll76wQ4nynQAbOwdFVTo3fWC8jGUQ2TH+5fyESnYZsbScz9XB8bqPgXx4HqcUHGPddZcAbhc
-	Y7MnlMr/2/SFr2uoXDrl/raGtlWDTBbERoznlrJt5rZfhum1/C4AwDquKq3OmDKR07mUD4c4Kky
-	JmlZGEq/1WhaY38XtV6utYkTtS4swYoA/WfnvHW6huZuMbOBGHF74ox2X5GPeVFTnV2MoR5TLul
-	4NkyMOkeLnUwB7nBgtC4qlQ7/3MPyOAPi2C7pmTi/Ya7vhw8G/nYZRDPHbhgLaKLo/lOMYbnB9y
-	l5uJS2kUYabJbuYVAJQIhvbyBHz2GpEa9iMJbQZb2oZA==
-X-Received: by 2002:a05:7301:6185:10b0:389:9cff:a14 with SMTP id 5a478bee46e88-3899cff1a82mr470901eec.0.1796573906412;
-        Sun, 06 Dec 2026 08:18:26 -0800 (PST)
-Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm35902339eec.3.2026.12.06.08.18.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:18:25 -0800 (PST)
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Gwendal Grignou <gwendal@chromium.org>,
-	Stephen Boyd <swboyd@chromium.org>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/3] iio: proximity: sx93xx: reject fractional event values
-Date: Sun,  6 Dec 2026 21:47:47 +0530
-Message-ID: <20261206161819.300987-1-kapoorarnav43@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id BFA371F00A13;
+	Sun,  6 Dec 2026 16:18:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796573910;
+	bh=167OY019TCsOYPVKm5qajN5ivhxIUkY4aX+zJQ8EO8k=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TahMFigz7bAieTbLYsoO7bLECvSjnleSU0M6J2mZ/Z/HTCigaF7Oi9OF6Qg+uQERu
+	 l2SsZsdJmDJkbU5//ZJuVu6wMAyc2jFuRJEaSoknwWiknAUfbSe2Mbx5DW4dpBq6bX
+	 x9zijLYIhHPjjhHxIvYruaTeL7imJlUB2TPIWQVCWKYkcGJ2kX7d9P/93r6dcRV9lv
+	 JgtKvag4mk5p+VE4b/DK5oBt4E5ZMhDs1LtjjD8GDoOsdZKjkcctcheIpoJscG8hw2
+	 bPHVStYjhEHq6F2snW7VrTTvITQ1DmpVL6p98Y4ry1ATKl6jDBT/DY9WaYnZ6Lx1SG
+	 gdci1pKmF+kGA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4EBA6507EE;
+	Sun,  6 Dec 2026 16:18:29 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sun, 06 Dec 2026 16:16:46 +0000
+Subject: [PATCH 6.12.y] power: supply: Use
+ power_supply_external_power_changed() in __power_supply_changed_work()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,39 +83,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-psy-guard-612b-v1-1-81b8efd7bc14@certik.com>
+X-B4-Tracking: v=1; b=H4sIAG2KFWsC/1WNTQ6CMBBGr0Jm7SCtSUWvQly00xFqTCEdMBLC3
+ W115fK9fD8bCKfAAtdqg8SvIGGMGdShAhps7BmDzwy60UbpxuAkK/aLTR4zO9SOqG1PZ2suBLk
+ 0Jb6H93ewA1MrXa9w+3lZ3INpLmsl6awwumQjDUUJRz+P4xOLP/6/wL5/AJsH7k+pAAAA
+X-Change-ID: 20261206-psy-guard-612b-2bcc8837a69c
+To: stable@vger.kernel.org
+Cc: hdegoede@redhat.com, sebastian.reichel@collabora.com, sre@kernel.org, 
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796573805; l=3224;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=BWoJdpFBm3Jn217IONsIx8mUkSmWIBKbWslmOli6CZk=;
+ b=TtVHOnQA3u1j6Ao2mTVuRvkrrq24L9UCZg9QwRP3GA2Mv0dnY+kgEfCqO1HHF3uZZxo8itfRm
+ kvTIqyAluRNAxIMWNERN60E1GMLWGug+xAxt7y/MbNeGpqzmsQna1P3
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-sx9310, sx9324 and sx9360 ignore val2 in write_event_val(). All their
-event values (threshold, period, hysteresis) are integers and read back
-as IIO_VAL_INT, but writes are parsed as IIO_VAL_INT_PLUS_MICRO, so 1.5
-is stored as 1 and -0.999999 is accepted as 0. Each patch returns
--ERANGE for a non-zero val2, once at the top of the callback, so it
-covers every event value and not only the hysteresis.
+From: Hans de Goede <hdegoede@redhat.com>
 
-This is the follow-up Jonathan suggested on v3 of the gain/threshold
-series:
-https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/
+commit 04d9741493e7a1d17d2109f4c9ea21f3314666b4 upstream.
 
-Changes in v2:
-- Return -ERANGE instead of -EINVAL, and test val2 != 0 (Andy)
-- Rebase on the current iio testing branch
-- Link to v1: https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/
+The power-supply core is designed so that power-supply driver callbacks
+such as get_property() and external_power_changed() will not be called
+until the power-supply's parent driver's probe() function has completed.
 
-Compile-tested only (W=1 for every patch, checkpatch --strict clean); I
-don't have SX93xx hardware.
+There is a race where power_supply_changed() can be called for a supplier
+of a power-supply which is being probed after the device_add() in
+__power_supply_register() but before the parent driver's probe() function
+has completed. Hitting this race breaks the power-supply core's design
+to not call power-supply driver callbacks before probe() completion.
 
-Arnav Kapoor (3):
-  iio: proximity: sx9310: reject fractional event values
-  iio: proximity: sx9324: reject fractional event values
-  iio: proximity: sx9360: reject fractional event values
+This problem is caused by __power_supply_changed_work() calling
+the external_power_changed() directly rather then going through
+the power_supply_external_power_changed() helper which correcly checks
+psy->use_cnt .
 
- drivers/iio/proximity/sx9310.c | 4 ++++
- drivers/iio/proximity/sx9324.c | 4 ++++
- drivers/iio/proximity/sx9360.c | 4 ++++
- 3 files changed, 12 insertions(+)
+Switch to using power_supply_external_power_changed() to fix this race.
 
+Signed-off-by: Hans de Goede <hdegoede@redhat.com>
+Link: https://lore.kernel.org/r/20241215172133.178460-2-hdegoede@redhat.com
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+This is a prerequisite for the CVE-2026-99444 fix 5c1c602463d5
+("power: supply: sbs-battery: disable polling before supply teardown"),
+whose 6.6.y backport needs it. 6.12.y already has the SBS poll-work
+fix (3146e3774517), but its core still calls external_power_changed()
+directly from __power_supply_changed_work(), so a supplier event can
+reach a supply that is still probing (use_cnt still 0) and queue SBS
+polling. 6.18.y and 7.3.y have this commit; 6.12.y does not. Clean
+cherry-pick.
 
-base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
--- 
-2.53.0
+Tested on v6.12.120 (no power_supply changes in v6.12.121):
+- x86_64 W=1 build of drivers/power/supply/power_supply_core.o, base
+  vs patched, no new warnings
+- booted base and patched kernels under QEMU/KVM: an sbs-battery on an
+  i2c-stub bound, reported status and unbound cleanly, and the
+  power_supply kselftest on test_power gave 17 passes, 16 optional
+  property skips and no failures on both. The probe-time race itself
+  was not reproduced.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ drivers/power/supply/power_supply_core.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index 9610ea1c341d..0e113f40ff96 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -70,10 +70,8 @@ static int __power_supply_changed_work(struct power_supply *pst, void *data)
+ {
+ 	struct power_supply *psy = data;
+ 
+-	if (__power_supply_is_supplied_by(psy, pst)) {
+-		if (pst->desc->external_power_changed)
+-			pst->desc->external_power_changed(pst);
+-	}
++	if (__power_supply_is_supplied_by(psy, pst))
++		power_supply_external_power_changed(pst);
+ 
+ 	return 0;
+ }
+
+---
+base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+change-id: 20261206-psy-guard-612b-2bcc8837a69c
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
