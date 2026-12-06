@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598456;
-	b=nBo3GCNymqvAuVdrhSnY3iLvDaEW+FpuUODFh8VjP0bEPXlvFCvoTeH42JwVlm2+zH4l
-	 OwaVR9QvvZ5HeecShpOPtvPnNitrCsB9DUadnDTTevx2swndfMiLGPUnt8pFghI44m095
-	 8xItbspGUMNiPzg0Rl8DzBvJKHVln5y8hTFwBrz/762f8oyjN7sZMqYcjare12YUryMBw
-	 AVVnC2eBTiDXJFElEqnNOB2qydriiInFiw9p9U+IdcuW+kKWPuUSwq4/EMvCmuNc6hWD9
-	 hJyeO3jYUwn0wYhngVE4MmyJO1p7F/IR0qIhqc4vgqQZcE99RJ4yQdVxiabeUD12mcA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598456;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=TfbxZMs4/+/zx7OEkCu2uqMBCV7UhTBSQmk61mCrEec=;
-	b=kZzHW+kQwq+q9pgMASe0cnC3BccCVtf07X5E/PQCoqvLYDOIcQDi1vHxdy661ds48KII
-	 kn+SRWPFTEm76kXWKGZiAc5yGNmKUNv4ByKKEBKol841vmb/BYEbwe6mmTDpMX68utkqQ
-	 T1h10meWM2XcZtf1fgPuRm5rsx6o4O4l3uOaEV+P2TOGR2+e6yLVI+FQvA5X2bMz4IJT/
-	 nP4flda9HOnNstsG6RzI4arJVtZ+Na2B3E9l12ndtaI0ZW/9cUmpz9kRvziUhWYtH0IwH
-	 Mb1ZHgnRUu90Pac9X5Ql8zpBv41ykcUDjwPC6pGvrGxRlKKMw5Ia2uVsg/7PxhEShkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uaciBc7A;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=EYOmYgMT;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796598471;
+	b=5HYW6yjQNKdsOiWcfk0uaZrxKseQPBU/wANrOuENVOfU8V3ZvEFmHFWo6ShDCdte2BW6
+	 u7TK5uXFhTuIiywWg4ySTo3x/BHummL47oYyFpTxuJ9PxBZPCIxFYmRTPmHGj6XNBLnQN
+	 YLi7Ph2wrig2OxFKETapovW31fOD1IRU5OSJQymL9AUxqiV+T9bCDUl/gUgGwZ+AzB16c
+	 mj4KuC2RNfFZylljI81sq2TAAfyOJo6WFZeazNoDm//xKqt5XFE2bJdmeyMnFrBnzzQFS
+	 qapBbtrfFVwTdck0XnpFFAg1s5p/Fm4Ku0+fYr9B2oS7tfU30sqhZfvTkffufpMDHZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598471;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=HdnapGXKHgm1ABrBnJ0UKJQNzV5RXauFB8Mfspdk324=;
+	b=oMdg3KH+60Kn484PdiGufGQ9oClzVuXY5JTpmg24fVj6KQHoZeat9E0hodeidFzsNj2+
+	 LdxGT4oc8q43PCvtSDwFSPhJMQ1fyePH/gdDusiAAY7P1Rta027HzP7PsxxQEze5L02QY
+	 8Wild51ZHTr4bAkHJTwXVDwpgV4r+LdgwWOSQp9opCsUibM5UiZaoeHdyt4UYhEuEPK85
+	 Dl0vsgCJamx0RaEs4nYtiHBk+Zakav8k8/Qo0pUiLyH0NpjHcEsL5QBMWVXfF38OG2xtg
+	 DhDLwisD23zdOdo3ByaSBWkTliHwWxckbDfIQJIaYwHlfj1S8i52afQ2DAuouBBs1AQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VS3SLkF9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2C3606A31F;
+	Sun,  6 Dec 2026 23:07:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VS3SLkF9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796598471;
+	b=hlFmreV0uPSD1abZcxTXVciS/1EHjP191C6/Ye9vQEsEfjWhm5ZIrM7uB64zS9wGagPU
+	 PgdEnTuQxa7MHQ574ku3Jg7nEsYMWe5aMZHBhjzgv00tn4EidjSYk/K4huPh49vIKtea+
+	 X7eu5FjdwgLe9iHCWVHCN8MyishcKg1Wj5U4xaAEP1K0/VC9eez4OumwnbhITwcIHKIbp
+	 4XkNGKH7sD8LvwBWKqk8cjYrsLEN+itjN9lL3A334ZrATuLKASom6nnCcms5V7RtT3Ly/
+	 Oa06RZoHiprvUYu7M+2aw/8tFz8scKs7T6GO8ledHNy7GiANi3S0pCqEl4jqCBYdIIw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796598471;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=HdnapGXKHgm1ABrBnJ0UKJQNzV5RXauFB8Mfspdk324=;
+	b=OtB+MEAHLOMAQBevrRHCYDelpL9pwZ7nZD7+/96s8UIBNjxwDxtFT/icyBODfNXJXkU2
+	 1rQqsh/VIIZwwFRnGiK+OaL9TadJ00cNtxOShYglr5ZTOD3knXqy4XmHtKgBBwBlPKJS3
+	 l1lC0Gp0LgD9fU4eFehXc1Rmcl0lcpXpgBWMhk1FB56OxMc2xyzOGtM0et59h+Kq4x0aH
+	 +vbedBuy1MuIQUByJkulgKH/5p7AlAuMRrTItWo/1XtkAYEdiPmhjP+KLIVVXcaq6iBFN
+	 JGRwR/QMldArv95BUmkZo+3n2KMMwtS9CdxoiZVseMWIUf+6MIhhAVBP63QJxIH9xIg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B20AC606A321;
-	Sun,  6 Dec 2026 23:07:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B20AC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uaciBc7A;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=EYOmYgMT
-Date: Sun, 06 Dec 2026 23:07:32 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796598454;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TfbxZMs4/+/zx7OEkCu2uqMBCV7UhTBSQmk61mCrEec=;
-	b=uaciBc7AWx/m9bopF7g3liIlm3vFHHETDAgAfd/iw+cZS4yzHbB7rEpnJfoWGrTrK28gvp
-	qX0o+4D+5kG/0PoQZ0BHIxXjYcZZXcX1wXYIJ3MU5deuDr0GDCqM20Ifu7E4PGMlF3ChHC
-	OaFPHC/ItTklW2Yk8vmGieCdcm8urlGBvTXB94JpDO+u+edqsqv5UZ1LejcoiqtZ7ZPmVJ
-	9R6ov6ea98L0Ad/iMmb8l3Xlt/LDrYJ1yAUa/b2X4Ill5FFLSmieB2XprZIKy2+8RHLkNp
-	BCwGoksr4BNpotOWu9znL92M+xG05KgL3ejAutbpnskAX+p9OobICSrGAS6kOQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796598454;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TfbxZMs4/+/zx7OEkCu2uqMBCV7UhTBSQmk61mCrEec=;
-	b=EYOmYgMTQC59vzOsfy8vuLg8Lcb7Nz6408lS2mcNcUlYBePO+RbOalLpd/vJBz4mve7kvJ
-	Va/yF0SDjOTuZHBw==
-From: "tip-bot2 for Samuel Wu" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: timers/core] alarmtimer: Reject imminent-alarm suspend in
- PM_SUSPEND_PREPARE
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Samuel Wu <wusamuel@google.com>,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
- x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261201061304.2825419-9-wusamuel@google.com>
-References: <20261201061304.2825419-9-wusamuel@google.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E21591F00A07;
+	Sun,  6 Dec 2026 23:07:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796598471;
+	bh=HdnapGXKHgm1ABrBnJ0UKJQNzV5RXauFB8Mfspdk324=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VS3SLkF9OJwBlhdobZNjlCQxM3QfmgjUIozBI4TnhaWIlelCyzZS4JYKgO7fi2dj8
+	 nEfyiUXHeLlrD72xqGBMaSBi7lrubh9D75FuWSshKBZbP3Cjnd5CsMKqi4GUdAsQ8l
+	 UiWiJOx8j6hgLYzcS9I9SsMQEgo+jdcP7/+xeJHNytyIYAVHZUeCHzhCZZQLbUsFr6
+	 oE7bGgWaPC6fTQw/Qry3g8zj6+v2oFpsK4PWGa/bZL5oqOjCiTD9koc7eieJhTVCKm
+	 /9ZF7rtPrJkowRUrR+SRoIe/kbC6NVRxRVEmOUEU2fj4UEFP+No57XFt1FXTbXYf1Q
+	 I8cggNYi2GaKQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5D5115099C;
+	Sun,  6 Dec 2026 23:07:49 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] arm64: dts: qcom: Add initial OnePlus Pad 3 support
+Date: Mon, 07 Dec 2026 00:07:46 +0100
+Message-Id: <20261207-arm64-dts-sm8750-oneplus-erhai-v2-0-e905e28a1857@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,158 +83,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179659845260.2286038.5372617223647074795.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMLqFWsC/42OSw6CMBRFt2I69pn2lfJx5D4Mg1IK1FBK+oBoC
+ HsXcAMOT3Jyz10Z2egssftlZdEujlwYdsDrhZlOD60FV+/MkGMqkKego08TqCcC8nmmOITBjv1
+ MYGOnHZhCy6poEqWEZPvIGG3j3mfgWf6Y5uplzXSsHkbnaArxcz5YxOH9HVsEcFDYIMqskJirR
+ +u1628meFZu2/YFmhH9bt4AAAA=
+X-Change-ID: 20261206-arm64-dts-sm8750-oneplus-erhai-c9a3b9f45513
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796598468; l=1863;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=MpXlwsrvb3pDmdI2JOCmhpPok0nFNeFyBW1/gtGcZ7g=;
+ b=a2tOsMGRR+otCJJ5f7wZA15yxaJ+7EG3AbGHUkIwXhG6RKoaLzy/MxY8povFN5jKo1KgXvlNc
+ 77B7Ry82MsYD327LQSRQeg0KOvZW34eWB+vhFhu1qGUf7AjLJrD6STx
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
 
-The following commit has been merged into the timers/core branch of tip:
+Add the DT binding entry and initial board Devicetree for the OnePlus
+Pad 3 (codename erhai), a tablet powered by the Qualcomm Snapdragon 8
+Elite (SM8750) SoC.
 
-Commit-ID:     d3289736003b41f76498a5b8a5bdb472948b04d9
-Gitweb:        https://git.kernel.org/tip/d3289736003b41f76498a5b8a5bdb472948=
-b04d9
-Author:        Samuel Wu <wusamuel@google.com>
-AuthorDate:    Mon, 30 Nov 2026 22:13:07 -08:00
-Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Mon, 07 Dec 2026 00:02:37 +01:00
+This initial series covers the core platform components already
+supported in mainline: PMICs and RPMh regulators, buttons, UFS storage,
+USB-C (DWC3, M31 eUSB2 PHY, PMIH0108 repeater, QMP USB3/DP PHY,
+WCD9395 USBSS, PMIC GLINK), ADSP remoteproc, PMK8550
+VADC channels, and UART7 console. Display panel, touchscreen, cameras,
+wireless, and audio speakers will follow in separate series once their
+driver bindings land upstream.
 
-alarmtimer: Reject imminent-alarm suspend in PM_SUSPEND_PREPARE
+Validated with dt_binding_check and dtbs_check (W=1) and hardware-tested
+on OnePlus Pad 3.
 
-The imminent alarm check is in the device suspend stage, which occurs after
-freezing tasks, preparing devices, and suspend devices. For a suspend
-attempt aborted by an imminent alarm, the kernel goes through a relatively
-expensive operation of processing several suspend stages and then unwinding
-those same operations.
+Tooling note: patch formatting, upstream linux-next verification, and
+changelog drafting were assisted by Antigravity (Gemini 4 Neon).
 
-Register a PM notifier to check for imminent alarm earlier in the suspend
-sequence, at the PM_SUSPEND_PREPARE stage of suspend. This earlier imminent
-alarm check reduces redundant work such as freeze, prepare, and thaw.
-
-This significantly drops imminent-alarm suspend abort time:
-  - ~220 ms to ~20 ms on Pixel 9 (v7.3)
-  - ~90 ms to ~0.1 ms on Pixel Watch (v6.12)
-
-[ tglx: Move the device pointer into struct rtc_wakeup ]
-
-Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
-Signed-off-by: Samuel Wu <wusamuel@google.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Acked-by: John Stultz <jstultz@google.com>
-Link: https://patch.msgid.link/20261201061304.2825419-9-wusamuel@google.com
 ---
- kernel/time/alarmtimer.c | 48 ++++++++++++++++++++++++++++++++++-----
- 1 file changed, 43 insertions(+), 5 deletions(-)
+Changes in v2:
+- Leave &iris disabled because only the device-specific vpu35_4v.mbn firmware is hardware-tested and the generic vpu35_p4.mbn differs.
+- Drop unused &qupv3_2 and &gpi_dma2 overrides.
+- Rename vph-pwr-regulator node to regulator-vph-pwr to match fixed-regulator binding conventions.
+- Drop unused <dt-bindings/input/gpio-keys.h> include.
+- Link to v1: https://patch.msgid.link/20261206-arm64-dts-sm8750-oneplus-erhai-v1-0-52f223793285@gmail.com
 
-diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
-index fcbc280..91264fb 100644
---- a/kernel/time/alarmtimer.c
-+++ b/kernel/time/alarmtimer.c
-@@ -24,6 +24,7 @@
- #include <linux/posix-timers.h>
- #include <linux/workqueue.h>
- #include <linux/freezer.h>
-+#include <linux/suspend.h>
- #include <linux/compat.h>
- #include <linux/module.h>
- #include <linux/time_namespace.h>
-@@ -57,10 +58,12 @@ static struct alarm_base {
-  * struct rtc_wakeup - State for waking the system from suspend on alarms
-  * @rtc:	RTC programmed on suspend, NULL if none
-  * @timer:	RTC timer started on suspend
-+ * @alarm_dev:	Pointer to the alarmtimer (platform) device
-  */
- struct rtc_wakeup {
- 	struct rtc_device	*rtc;
- 	struct rtc_timer	timer;
-+	struct device		*alarm_dev;
- };
-=20
- static struct rtc_wakeup wakeup_ctl;
-@@ -106,6 +109,8 @@ static int alarmtimer_rtc_add_device(struct device *dev)
- 	WRITE_ONCE(wakeup_ctl.rtc, rtc);
- 	/* Hold a reference so it doesn't go away */
- 	get_device(dev);
-+	/* Store it for the PM notifier check */
-+	WRITE_ONCE(wakeup_ctl.alarm_dev, &pdev->dev);
-=20
- 	return 0;
- }
-@@ -245,7 +250,6 @@ static ktime_t alarmtimer_get_next_delta(ktime_t *expires=
-, int *type)
- 				next_expires =3D base->freezer_expires;
- 				next_type +=3D ALARM_REALTIME_FREEZER;
- 			}
--			base->freezer_expires =3D KTIME_MAX;
- 		}
-=20
- 		if (next_expires =3D=3D KTIME_MAX)
-@@ -254,8 +258,10 @@ static ktime_t alarmtimer_get_next_delta(ktime_t *expire=
-s, int *type)
- 		delta =3D ktime_sub(next_expires, base->get_ktime());
- 		if (delta < min_delta) {
- 			min_delta =3D delta;
--			*expires =3D next_expires;
--			*type =3D next_type;
-+			if (expires)
-+				*expires =3D next_expires;
-+			if (type)
-+				*type =3D next_type;
- 		}
- 	}
- 	return min_delta;
-@@ -325,9 +331,37 @@ static int alarmtimer_resume(struct device *dev)
- 	return 0;
- }
-=20
-+static int alarmtimer_pm_notify(struct notifier_block *nb,
-+				unsigned long mode, void *unused)
-+{
-+	struct device *dev;
-+
-+	if (mode !=3D PM_SUSPEND_PREPARE)
-+		return NOTIFY_DONE;
-+
-+	/* Clear stale freezer expiries. The freezer has not yet run. */
-+	for (int i =3D 0; i < ALARM_NUMTYPE; i++)
-+		alarm_bases[i].freezer_expires =3D KTIME_MAX;
-+
-+	dev =3D READ_ONCE(wakeup_ctl.alarm_dev);
-+	if (!dev)
-+		return NOTIFY_DONE;
-+
-+	if (alarmtimer_keep_awake(dev, alarmtimer_get_next_delta(NULL, NULL)))
-+		return notifier_from_errno(-EBUSY);
-+
-+	return NOTIFY_DONE;
-+}
-+
-+static void __init alarmtimer_pm_notifier_setup(void)
-+{
-+	pm_notifier(alarmtimer_pm_notify, 0);
-+}
-+
- #else
- static int alarmtimer_suspend(struct device *dev) { return 0; }
- static int alarmtimer_resume(struct device *dev) { return 0; }
-+static inline void alarmtimer_pm_notifier_setup(void) { }
- #endif
-=20
- static void __alarm_init(struct alarm *alarm, enum alarmtimer_type type,
-@@ -875,8 +909,12 @@ static int __init alarmtimer_init(void)
- 		return error;
-=20
- 	error =3D platform_driver_register(&alarmtimer_driver);
--	if (error)
-+	if (error) {
- 		alarmtimer_rtc_interface_remove();
--	return error;
-+		return error;
-+	}
-+
-+	alarmtimer_pm_notifier_setup();
-+	return 0;
- }
- device_initcall(alarmtimer_init);
+---
+Lorenzo Golluscio (2):
+      dt-bindings: arm: qcom: Add OnePlus Pad 3
+      arm64: dts: qcom: Add OnePlus Pad 3
+
+ Documentation/devicetree/bindings/arm/qcom.yaml   |   1 +
+ arch/arm64/boot/dts/qcom/Makefile                 |   1 +
+ arch/arm64/boot/dts/qcom/sm8750-oneplus-erhai.dts | 589 ++++++++++++++++++++++
+ 3 files changed, 591 insertions(+)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261206-arm64-dts-sm8750-oneplus-erhai-c9a3b9f45513
+
+Best regards,
+--  
+Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+
+
