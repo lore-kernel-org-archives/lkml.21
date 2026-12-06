@@ -1,70 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524531;
-	b=sRm6do7Sm/lD6LpzhSBT20UtUVgYELIprLeb7P34Gb+KRrGfqIgknpb7JOTX9uz19B8f
-	 XVx2vJlKpIem133g1fMvKWiGoGlVKaPXTZm63hihCH7RfdYGPxSHI5yZhkSSa1GkXpLOM
-	 w4WDkf6F1GXW+ARfrOLndmqJcqpP7C57R+UxyPX5gDCK+/4rFJTL43sVQbsw2NBKY4v4c
-	 oy0zAU7EBx88bMPs3XqTCEH9jUpCo/yUpiJlgHzu9xCsuMMX9y8JO6U0xTtFo0vRezDX1
-	 vsi6sp+Cu79H2s3/cP25r6/MlKiz4LzKqLWDE3oujLGecwr+j+rzQhF7y+QvujzSUog==
+	t=1796524605;
+	b=0Ph9znYWNx76pQesvdjckl059QauMHjrSiZbeStRxI2Mu6EpiOjVZiR9nIcOsEKv6i6g
+	 hG07yv2wNolTeGYsKYocJOPqTgsKwYxlxn9qQ6CaGnZ7+vmLkX6DZuSbdru04vaK6fBNX
+	 DcZOOOPZkxwu858RpYBe0khdIkgRx3UnB93lrhyVMemQgrGoW8NedJ7W2+zQ8mTA9oWo4
+	 wg2r6Jyl1GCyDKKhCV1vuIDDxTUi5ZNZZNVGBPGy7RyTBvvCCcs3dE7/hnr1blO/Zp8EY
+	 zdQALtDeYC5oLDF/wR2OmUMCdgdIl5VgC/pbDKhojkOT/dh62PtihCWIXJWgiNByCvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524531;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=2MHKQgTeBUHa2nj5kjxZ0ZXsrqMB2XhBeTn12p4+04c=;
-	b=e7XfyDT8Ew+pXGHBI1PxVxSVadZ/OLJ130aKZDXEAKUbSYq3SBuJxWgxlJiT31dAlCy9
-	 LutX7bGv2Mx+XTF1d2nO7lNrsqTnzPD1UJPwgVlNt18GgRKTfQXuoxmxVoB9D7+eEc3l3
-	 wkPRNUVbP5Sgrj5FPRWs7sPIgbqX9Hd2XXU4EbVEjSU9ewFzAxPrqcdgulpkHUImjE6xW
-	 +HBKT248KL/XoadA7uCXuCNRNYtSQV+4IfVkydADbSXMC4r2MYabVt8N4jRIA9nR29GSw
-	 lA2CkDiRHJ6kSPSO+1M4XKfsbbgBpZbPi51m6CWeuGcJfo8On2bhpFIkUQFWJqKm3MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524605;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=fo/RO3dNhG3mNOeOeFaBw/6Ljw2bEhKGqq6JeUIr8Lw=;
+	b=Ysf3IHzNZI/JUtnW+VSZKctWTed+nde4d0fcO+YOqsEEW+8r0hHs52R68WDJSneZpQy/
+	 Zc55DZz5r9vB7s8RZY2nhnSXVxcUKKnUT5wHo1e70awUBgCo303wrB/shcQDkXCpc4lgm
+	 BAjFpz6C/TSIwjKTAtLdpgcj+J4tMHEfeyAqGvPz/XtY6UglG/1XSyMLNSuBHL4Lpann0
+	 t1OSlwGijIFBEvcfT1RslMJ7WDV1ZWUnWEMXfm9RZqg4KZs1lW6KiPbLQLsdIk6BZYxw0
+	 EpGXMY2UguiJIjAE3FGoYSh0cLfDs8PSy8m9v0ylN7EZYQXzBjkRfqysS0htn91XFMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=z4iR9vJ5;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=VBl1hsjZ;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699EE606A31F;
-	Sun,  6 Dec 2026 02:35:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699EE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19E2606A31F;
+	Sun,  6 Dec 2026 02:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F19E2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=z4iR9vJ5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=2MHKQgTeBUHa2nj5kjxZ0ZXsrqMB2XhBeTn12p4+04c=; b=z4iR9vJ57cIWHDzOdaoIsZsmUI
-	5J7aSWgoP8J2u/F0+ijLGDMcDcKqfjCquyW2Cin79BWfmakLGjZ6zAw1v2z9wrd1cVbsLasKJHGd0
-	trBDXHo4nD9X1U+mzYakjnHy0tbNu+WrtwDtwoDm8rvFeHX2lbzlNzPlNBWVN/vdC8WI=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xa25X-003Tow-D1; Sun, 06 Dec 2026 03:34:55 +0100
-Date: Sun, 6 Dec 2026 03:34:55 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Hee-Suk Kim <hskim@dilluti0n.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	netdev@vger.kernel.org, Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>, nic_swsd@realtek.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org,
-	javen <javen_xu@realsil.com.cn>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>
-Subject: Re: [PATCH net-next v2 1/4] net: ethtool: add 500baseT2 link mode
-Message-ID: <c7081f74-9e08-4fc2-936b-0219bcbd3b4a@lunn.ch>
-References: <20261205-giga-lite-v2-0-5b84410edb9f@dilluti0n.com>
- <20261205-giga-lite-v2-1-5b84410edb9f@dilluti0n.com>
- <31418f01-3ec4-413e-8842-2717e04fefe7@bootlin.com>
- <87qzfvzofl.fsf@dilluti0n.com>
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=VBl1hsjZ
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B62aY3H14044070, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796524594; bh=fo/RO3dNhG3mNOeOeFaBw/6Ljw2bEhKGqq6JeUIr8Lw=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=VBl1hsjZAA22+/PZ/txBE8Y+0BHXvLBKyTN/BhMh553l6NuQomGftdEB/pOEXZQab
+	 ued36Ufa9DDi/ReHUSTbWfvg6rOC/IcHRbPc6sQnFVjNcCtl7afnOPs9I2e6TJ6KTl
+	 rZlRRB5w++sj/rbxRFeTtYNPbS9tjU2fXY/WiQLf7z3SlKTc1OWSihy19VHoA1094o
+	 44CJ9lUNYW952wuALSN7j/sRcf4noTuCIU6W9WHTqVvlLFnde77pdT6Yb70zvoO+2p
+	 2NiDALAewYSuc1YHNEaNOAtFQybjUqUyP6933z92pouuSCwDt1fNtksIc02swCFPWc
+	 F1sWIDbCE7D3g==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B62aY3H14044070
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Sun, 6 Dec 2026 10:36:34 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sun, 6 Dec 2026 10:36:34 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sun, 6 Dec 2026 10:36:34 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
+ 15.02.2562.056; Sun, 6 Dec 2026 10:36:34 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Luka Gejak <luka.gejak@linux.dev>, Augusto Carneiro <gutoohk@gmail.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Augusto
+ Carneiro" <gutoohk@gmail.com>
+Subject: RE: [PATCH] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
+Thread-Topic: [PATCH] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
+Thread-Index: AQHdhEhQKQYgFP6fL0WV8iJxKJXoLbdOHSOAgAEutXA=
+Date: Sun, 6 Dec 2026 02:36:34 +0000
+Message-ID: <2d97d45420c745268ecf7cfa9e5134f0@realtek.com>
+References: <20261204233611.3062683-1-gutoohk@gmail.com>
+ <6f97860c1e1a57321cd647caeb4c08c69b481763@linux.dev>
+In-Reply-To: <6f97860c1e1a57321cd647caeb4c08c69b481763@linux.dev>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,18 +86,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87qzfvzofl.fsf@dilluti0n.com>
 
-> A third option would be to switch the Giga Lite capable chips in r8169
-> to PHY_INTERFACE_MODE_INTERNAL, but I couldn't find what the GMII/MII
-> labeling there is for, so I'm hesitant to drop it. Heiner or Javen may
-> know more.
-
-Since it is internal to the SoC, and magical,
-PHY_INTERFACE_MODE_INTERNAL would be appropriate. That also allows us
-to postpone the decision if a dedicated PHY interface mode is needed,
-until an external PHY with this capability is found.
-
-	Andrew
+THVrYSBHZWphayA8bHVrYS5nZWpha0BsaW51eC5kZXY+IHdyb3RlOg0KPiBIaSBBdWd1c3RvLA0K
+PiANCj4gVGhhbmtzIGZvciBsb29raW5nIGludG8gdGhpcy4gVHdvIGNvbW1lbnRzIGJlbG93Lg0K
+PiANCj4gT24gRGVjZW1iZXIgNCwgMjAyNiA4OjM2OjExIFBNIEdNVC0wMzowMCwgQXVndXN0byBD
+YXJuZWlybw0KPiA8Z3V0b29oa0BnbWFpbC5jb20+IHdyb3RlOg0KPiANCj4gWyAuLi4gXQ0KPiAN
+Cj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OC9wY2ku
+YyBiL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODgvcGNpLmMNCj4gPiBpbmRleCBk
+NjEyYTZiM2EuLjVlMGVmMGVkZiAxMDA2NDQNCj4gPiAtLS0gYS9kcml2ZXJzL25ldC93aXJlbGVz
+cy9yZWFsdGVrL3J0dzg4L3BjaS5jDQo+ID4gKysrIGIvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVh
+bHRlay9ydHc4OC9wY2kuYw0KPiA+IEBAIC0xODEwLDYgKzE4MTAsMTYgQEAgc3RhdGljIGNvbnN0
+IHN0cnVjdCBkbWlfc3lzdGVtX2lkIHJ0d19wY2lfcXVpcmtzW10gPSB7DQo+IA0KPiBbIC4uLiBd
+DQo+IA0KPiA+ICsgICAgIHsNCj4gPiArICAgICAgICAgICAgIC5jYWxsYmFjayA9IHJ0d19wY2lf
+ZGlzYWJsZV9jYXBzLA0KPiA+ICsgICAgICAgICAgICAgLmlkZW50ID0gIkhQIExhcHRvcCAxNy1i
+eTR4eHgiLA0KPiA+ICsgICAgICAgICAgICAgLm1hdGNoZXMgPSB7DQo+ID4gKyAgICAgICAgICAg
+ICAgICAgICAgIERNSV9NQVRDSChETUlfU1lTX1ZFTkRPUiwgIkhQIiksDQo+ID4gKyAgICAgICAg
+ICAgICAgICAgICAgIERNSV9NQVRDSChETUlfUFJPRFVDVF9OQU1FLCAiSFAgTGFwdG9wIDE3LWJ5
+NHh4eCIpLA0KPiA+ICsgICAgICAgICAgICAgfSwNCj4gDQo+IEFzIGZhciBhcyBJIGNhbiBzZWUs
+IHRoaXMgbWF0Y2hlcyBhbnkgU0tVIHRoYXQgdXNlcyB0aGlzIERNSSBwcm9kdWN0DQo+IG5hbWUu
+IFRoZSBjb21tb24gUENJIHByb2JlIHNldHMgYm90aCBvcHRpb25zIGZvciBhbnkgcnR3ODggUENJ
+IGNhcmQgaXQNCj4gZmluZHMgb24gYSBtYXRjaGluZyBsYXB0b3AuIENvdWxkIHdlIHN0YXJ0IHdp
+dGggdGhlIHRlc3RlZCBTS1UsIGFzIHRoZQ0KPiBQM1M5NUVBI0FDQiBlbnRyeSBkb2VzLCBhbmQg
+d2lkZW4gaXQgaWYgb3RoZXIgU0tVcyBuZWVkIGl0IHRvbz8NCg0KSSBkb24ndCBsZWFuIHRvIGxp
+c3QgU0tVIG9yIG5vdCwgYnV0IHRoZSBzYW1lIHByb2R1Y3Qgd2l0aCBkaWZmZXJlbnQgU0tVDQpt
+aWdodCBiZSBleGlzdGluZyB0aGUgc2FtZSBwcm9ibGVtLiBGb3Igbm9ybWFsIHVzZXJzLCBJIGd1
+ZXNzIHRoZXkgZG9uJ3QNCmhhdmUgZGF0YSB0byBrbm93IGFib3V0IHRoaXMuDQoNClBpbmctS2UN
+Cg0KDQo=
