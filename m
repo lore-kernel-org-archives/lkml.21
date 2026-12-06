@@ -1,114 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796532797;
-	b=Qtve2wdX/mANT/agVXx6W1kuZYnNoEOjO3KDj5utD3oekEpqGmjujy/ELFFTrvSB0QTk
-	 q+rhS+cF7Npj87dVWkpeUfPDbS3FbAt5bvc0wYJ2frJSoh7maPwTOvGk/5yQXnGTFXnrG
-	 VBR6cjhX+f7BdgvKlZgk4uXD1T7egQ95qeG5XnjOSyEdk+ls1+qBEXmrox9deTVvgtfcl
-	 vCZA8izadluooaVo/soqvE/I1+jm0wlr6OBWXqTXfx2N41+x0ysE9b5OFwMG8w4K5l9Bo
-	 zMjYvGr/n4ja61NGeWcY5NPT7oxD26Unm2XKCVm9hyv8fde4NxbY4mu6Qge5awTK/Eg==
+	t=1796532918;
+	b=VnYH4T0aRFYkQ+Pbg5P6kKqNZOgpAvd6XJZEM1hqVR6i1U/8QZtUKMcJdoWv9xvX3ocU
+	 9/cOEhZydGNXbgzq2hC2MrHwZhizNnk0yGXAmmrfs+L7XJaQuXZFSnEXIrgUZJyBWVQkr
+	 zxrAYAPWqgcOxSMmxXdjTphQwNQM7dELQGouz/MRfqJMKAuYEWorwxSW8hxXs2BZhk5mA
+	 inMSMilM8v3+SqHCrJBtm58Zi68yq5yOIFi+BJ3J2gfrv9mM7RXqeNn9mqKw45R5bdGJi
+	 7J1dN3y96gUAfsYLJlQua976XLbk8w2V0xfdnPRU7mHJteQ4IQS24rXOUoOngI4DJNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796532797;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
-	b=hZMtg/T+1+yHm3X8qaoRsOngQrfr+ygMIE3eY1Lqk2b4ob2gRrLxtCK8O9yZFF1PlXmE
-	 N6b4TgRomRnycdLm+Y00yDsjcYDQNJESLC/fFKMzTYJjxRd4yJlmJKJkU3LDv5yd0mQjN
-	 cv31qUDCO5ZB4bmSXf+LevvRJYjReC5raqty+biy/iSw8IdqJ/ZY5OfcgRv6/+a9Jd7r3
-	 YnpBV/+8ofPHuK1KvNUhHqjxp4SebRFDACHt67JOcOChDaaVuvCcGLSdjaz1oqgOpoVP9
-	 w5tGnKzAB4RvrCA4bhu2aybcvqKzLJt8A24Q0ORIqDXiYPb6GLGAtsjorHKxzPddmFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796532918;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=a6E2/t1bv/kK08qXLWB7o7npPE7KJxvq+WVDuzDGE/E=;
+	b=KH6Kf0FEDUSA4McmqWZibR1TrOju5UDxVJgnJw+UObQFT8HB9FcgZJu4nAyjEXG0Iusi
+	 x3BpKF2s9kVC1oUFVnHVYBJv7IhE0bjfmMKtwawUTN+1+YbQSsH4ICucASQXMdgxhS97w
+	 2vIl0bg6tH0bbI+fzHGHFERN5uh89/gcSMiz9BlI2A8+iIXcOUlTT/gMur3Lie0AzPhwx
+	 7ikTO7iIA3qbX+SWXorJ+gP1JNyRI7Gg2IZnloCOn6EeF1TFtgjrtrhHO2vl2/V0h3vED
+	 US3e0p3hhXPo3AUDYSe2bXdulEvyF1Cq1X2D7WF42jJH9krs0WwpQGt2XQ5nm+2czXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9op2LXj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=htbibr09;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6C75606A31F;
-	Sun,  6 Dec 2026 04:53:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5B0606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 04:55:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F5B0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9op2LXj
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 857D71F0092B;
-	Sun,  6 Dec 2026 04:53:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796532797;
-	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U9op2LXjIQ86QkSu2Y0Do1G82CjBBE4b/PIJTh0WycIeRaEltf5bI09Kub5vAQEoP
-	 ioz8mZqqq8zm6GVvrGrrAdAQRiigJzwcJdgjCnQRU4Ayw5YyFfDZgl68qS4leNlei+
-	 zG3G7WVFRhB1o0hlbKMwYrfZ7F00Mt+4zO+fWXcs2fJ5W58190hldxzNXqTtavBkX8
-	 FUFgGcGYskT3L8Uy5SCdUcbDMnr26uImJ1idozTbaSwv/2UgqIHDcpk72MoSt9wlZZ
-	 86vMSO2kdReZ/MnWjLwsTauFzrQjEigFMxkh3OJn7OuBR9VQFlY/GmG/OFarz9LyoH
-	 bomLVdHhDRTRA==
-Date: Sun, 6 Dec 2026 06:53:13 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=htbibr09
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8ca6a12efd9so1236824b3a.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 20:55:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796532916; x=1797137716; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=a6E2/t1bv/kK08qXLWB7o7npPE7KJxvq+WVDuzDGE/E=;
+        b=htbibr09h1jDw+8N4sciGjD575j6d+meiRrKqZq+JCarF0qzLKvYoh09YPoWJ9ChxM
+         kfNGP/5jQsTINQeaz1JNB2uTgRFb2xPlSu0hQkkc/mLXqNt1ws/wQQ7bdffAXmup7idZ
+         Xwn0t2c8Z6tThkQm7duj2CDM1HBJhvmVE/9y3Sb+hDzbLCG00xAbl3BwMVk6whKWjqr3
+         BgX2y4AGMiw5CetF9bo5SPpvELETe+Su//uN1/gNKKaImciqv2lySYXZNKGxHHUCOyNg
+         vK59NpLbNex+kDyDyEVMNuM87fvsVyiyfSoH1vWFK0HtB9GUAcZVnWPx1ixB1VllsO2l
+         i1dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796532916; x=1797137716;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=a6E2/t1bv/kK08qXLWB7o7npPE7KJxvq+WVDuzDGE/E=;
+        b=MhlkhIG2oDAFhvReqYFUpmdyP6V/wl0Sicscan4Lyv2BMKOtfadiwXuFZHObW5jMhY
+         Vz3JmpiEijpWdPsv5DLHufy+qd4B7E1+rEatPsikLM3k0W6eLf3cyW4OwT2RZVB/KXTF
+         hT+DoKCh+Z/a77P2S2LAUvPY5BAlApDl0sISSWbXip+cBXdxhYKkmgtYsE8TDwARSJCG
+         1z5zIDZkp5LMaTrvU6AEyXW/ieSmvhaoJGiHEY3hWjL35fAercK1L2+ZV4aQo4tbzmTL
+         sp0V850WUs59tum2+t3Sy71KEPZc+pGE3nAIjjxlxgVmEU1rmQ447VEDQcR7jlKBar0/
+         rd1w==
+X-Forwarded-Encrypted: i=1; AL+hErGEuFnZPqYxe1Qmc5sBnB/aKzhs9plKCk3v9j6uX8DSCPaEziWixs4dMPQRLBEfL+5pfZ8K90VSLDTtM84=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYqaLD8pEJFoVHlVD57hOiz14Er6j0byYqK8spr4ewze/UHHMN
+	3I/vq50Od98AfsIN9BGsLjBXxEI/2wvu/MnrUSOqyZ9WOFbFt5oA3GQb
+X-Gm-Gg: AZFdTZexxaUbMD3jGAOPja6Lyx8vDEvBJ6YYtKjUr2RjUvBB+KqJiM0bNQlXcYvTQCm
+	Uo0Vd3LXB6TKJOuAxKLXqFtIO75nf3XowsgoV+UcCKQ8CncmaJ/ikgV/WSDGQvNbdJWDrcdoerK
+	QZjtUie5NAc8X5vuuPANt+ESGAbhAWDJI+QCxAo+0nc/jk8/UJ1KN7Sw6iFyt9Z7MlogzEOsFwU
+	pmniKnpdGsqzyHkNBnBrmSSf9aErTtt3SCVVug2BSb3DplnG0ibvjEkT5gxMcIvIFGtERlIlZ/X
+	A8bSGoiiui0U+iRlV21nTrn3gbjan9MRdjdAhm47YP98PGzmVaYZalXPUleqgTB1dBRtSNOXUiW
+	r+1bYmPWGTW4yST+xWlaU+iGmxUVVnXI8KA3PHTJUEERzXUxhR/orZA8kBTca2sQv+IC/l0lc/d
+	V0aOVssT5WCEKQKhkWazVvTP2+y13jsmxrAk4qVlK0lTpZiVnCSfWswyZPSkh9FcuyVvZ56gLuO
+	ba/nizvS036PZZ7ut0KUB0bv4Nck+sII0EENeYiDXGLvRhF35J7osDvBWqmWXc+MRwbFKGm/U34
+	pq2Z2QymWNkIPGwKIB2tPqKqatCl+WJvqSvfCov26n28eIKuvweCnYxzfCDdli0=
+X-Received: by 2002:a17:90b:5292:b0:3b4:ac3:8af2 with SMTP id 98e67ed59e1d1-3b5e0622d21mr4993409a91.27.1796532916125;
+        Sat, 05 Dec 2026 20:55:16 -0800 (PST)
+Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d911casm17062118a91.15.2026.12.05.20.55.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 20:55:15 -0800 (PST)
+From: Jiaming Zhang <r772577952@gmail.com>
+To: Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org
+Cc: "H. Peter Anvin" <hpa@zytor.com>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
 	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
- userspace API manual
-Message-ID: <axTqOcDc2MuGtrGa@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-28-jarkko@kernel.org>
+	"Chang S. Bae" <chang.seok.bae@intel.com>,
+	Andrei Vagin <avagin@google.com>,
+	linux-kernel@vger.kernel.org,
+	Jiaming Zhang <r772577952@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] x86/fpu: Disable shadow stack when xstate support is missing
+Date: Sun,  6 Dec 2026 12:55:05 +0800
+Message-ID: <20261206045505.4051381-1-r772577952@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,37 +104,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205032633.1702772-28-jarkko@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
-> Add a page that pulls in existing kernel-doc and link it from the
-> userspace API index.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+On x86-64, user shadow stacks keep their settings and stack pointer in
+supervisor registers saved across context switches via XSAVES under the
+XFEATURE_CET_USER xstate component.  Callers reading that state, such as
+ssp_get() on core dump or ptrace(), expect XFEATURE_CET_USER to be
+enabled whenever a task has shadow stacks on, and call get_xsave_addr():
 
-Documentation has been extensively refined:
+	if (WARN_ON_ONCE(!xfeature_enabled(xfeature_nr)))
+		return NULL;
 
-https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
+During boot, however, identify_boot_cpu() runs before
+fpu__init_system().  Since commit 0dc2a76092d9 ("x86/cpufeatures: Enable
+CET CR4 bit for shadow stack"), setup_cet() sets X86_FEATURE_USER_SHSTK
+from X86_FEATURE_SHSTK before fpu__init_system_xstate() reads the CPU's
+XSAVE state mask from CPUID leaf 0xD.
 
-It contains a lot of datasheet type of tabular information and lists for
-checking up things, and is actually a useful guide now to navigate all
-of this.
+When fpu__init_system_xstate() checks that mask, it disables AVX and
+AVX-512 if their xstate bits are missing, but leaves X86_FEATURE_SHSTK
+set when XSAVES or XFEATURE_MASK_CET_USER is absent.  Also, cpuid_deps[]
+lacks a dependency from X86_FEATURE_USER_SHSTK to X86_FEATURE_SHSTK, so
+clearing SHSTK or XSAVE later leaves X86_FEATURE_USER_SHSTK enabled.
 
-The kdoc inclusions from other subsystems than runfd have been removed
-as a result. Also associated kdocs have been rewritten in the style
-and conventions of the respective subsystems.
+On a CPU or VM guest advertising SHSTK without XFEATURE_MASK_CET_USER
+or XSAVES, any unprivileged 64-bit task can turn on shadow stacks via
+arch_prctl().  Context switches then neither save nor restore the
+shadow-stack MSRs, leaking them to other tasks, while core dumps, thread
+clones, or ptrace() hit the warning in get_xsave_addr().
 
-The supplemental documentation I added fully supplements it (and more),
-and kdoc-inclusions are only used for runfd API.
+Record X86_FEATURE_USER_SHSTK as depending on X86_FEATURE_SHSTK in
+cpuid_deps[], and clear X86_FEATURE_SHSTK in fpu__init_system_xstate()
+when XSAVES or XFEATURE_MASK_CET_USER is missing, matching the AVX and
+AVX-512 checks.  Placing this check before the xsave_cpuid_features[]
+loop also masks out XFEATURE_CET_KERNEL if present.
 
-I made these changes because documentation was not in par with the
-implementation anymore, and any interleaving between subsystem
-changes should be wiped away as spotted.
+Fixes: 0dc2a76092d9 ("x86/cpufeatures: Enable CET CR4 bit for shadow stack")
+Closes: https://lore.kernel.org/lkml/CANypQFbh+s+dORvfGnJ=Wp-2VDQPCJ7_wFWiVkVacdJA_U=6Ww@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Assisted-by: Antigravity:Gemini
+Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+---
+ arch/x86/kernel/cpu/cpuid-deps.c | 1 +
+ arch/x86/kernel/fpu/xstate.c     | 9 +++++++++
+ 2 files changed, 10 insertions(+)
 
-The documentation contains detailed information of all phases of the
-container life-cycle and various constraints affecting them.
-There's also code examples.
+diff --git a/arch/x86/kernel/cpu/cpuid-deps.c b/arch/x86/kernel/cpu/cpuid-deps.c
+index acbcec394ef1..a1a7b2c1b2f0 100644
+--- a/arch/x86/kernel/cpu/cpuid-deps.c
++++ b/arch/x86/kernel/cpu/cpuid-deps.c
+@@ -89,6 +89,7 @@ static const struct cpuid_dep cpuid_deps[] = {
+ 	{ X86_FEATURE_AMX_BF16,			X86_FEATURE_AMX_TILE  },
+ 	{ X86_FEATURE_AMX_INT8,			X86_FEATURE_AMX_TILE  },
+ 	{ X86_FEATURE_SHSTK,			X86_FEATURE_XSAVES    },
++	{ X86_FEATURE_USER_SHSTK,		X86_FEATURE_SHSTK     },
+ 	{ X86_FEATURE_FRED,			X86_FEATURE_LKGS      },
+ 	{ X86_FEATURE_SPEC_CTRL_SSBD,		X86_FEATURE_SPEC_CTRL },
+ 	{ X86_FEATURE_LASS,			X86_FEATURE_SMAP      },
+diff --git a/arch/x86/kernel/fpu/xstate.c b/arch/x86/kernel/fpu/xstate.c
+index da303714379c..6982913f2f00 100644
+--- a/arch/x86/kernel/fpu/xstate.c
++++ b/arch/x86/kernel/fpu/xstate.c
+@@ -861,6 +861,15 @@ void __init fpu__init_system_xstate(unsigned int legacy_size)
+ 		}
+ 	}
+ 
++	if (boot_cpu_has(X86_FEATURE_SHSTK)) {
++		if (!boot_cpu_has(X86_FEATURE_XSAVES) ||
++		    !(fpu_kernel_cfg.max_features & XFEATURE_MASK_CET_USER)) {
++			pr_err(FW_BUG
++			       "x86/fpu: Disabling shadow stack support due to missing xstate features\n");
++			setup_clear_cpu_cap(X86_FEATURE_SHSTK);
++		}
++	}
++
+ 	if (fpu_kernel_cfg.max_features & XFEATURE_MASK_APX &&
+ 	    fpu_kernel_cfg.max_features & (XFEATURE_MASK_BNDREGS | XFEATURE_MASK_BNDCSR)) {
+ 		/*
 
-Br, Jarkko
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.43.0
+
