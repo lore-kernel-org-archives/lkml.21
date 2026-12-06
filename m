@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796588679;
-	b=prV0UfkkBKXsC1ixH3Qs7mssJ29iJIDjWbfT1EeNWvlw7fBhSY4TKJxvy52DDR3LcOe7
-	 +xswwgoymrVxl7wU76zT9RajSgCjSIAhCQUy2KVS1l5+c62gBVAgd/NvEFvHyWJ6gJuMP
-	 0zY+TgMjdbzzwpNMPQS1bb/fvd85hM/mJD4f0aOa4/JcFXt4utxOsGAvedY700fVfmQHe
-	 ppLwm3fr5e8UxUZhyryVPBvjpoU97Zkq+8ICdtkwjsEhUoSavDFk/dSEsnZGDUwLIL2zm
-	 A1iLPeiEWlH+O5tOCi/JRaGfhmQTPmrI8MTWvCrQvIwbzV+MhUfd9VBOkzzDYJzb1dw==
+	t=1796588687;
+	b=S3hZtnOWvOq79GlKQqkVhmtTC+KCr2qJf3Cpje4uC3UA8UxGl7jZq0FafV2znymamuiA
+	 Q8dbnBXJDHbjz1nbASQbi1+2Eo90n801TiCgvXGSd67Hx9UwLHcr+8BzvZTfikaceZ3fN
+	 HTgkcyAoDu1kqhYRG+TtqpmO7MvIDo3ZEj0GrWvW1Wcz5NMbiOCuXAFDqEdfPmWkYOGX7
+	 VjZ7wO4AHsPvjy1CAId96TuWNNHTFDVCSqouRrNwHf+OAsb50sNopWU1OQkpFANU5MW5c
+	 uVBPXITk6h8F5tXaL1VsQO55BJi0gPoAIIIM91/9qRTU33fDiKXafThBlYgXzQ4PboA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588679;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BMvbJOOJDXrMjja5J6BBJtfGfDGS7+KvEGhTVf/63bw=;
-	b=AZ7o3Yt/wJQ5a9kqtp1BLhZHcM8iPRaTKr1jEbpIrZqjNozQEfvfuTvTloarXGEQZCNX
-	 bTg5I9Zrs9HdLpjJb/g8/Cz2d2gcyrLMLHns4f21YNDXNkeFeEvmankBl6aUH8jwlWVCV
-	 eSgXSlNZsBUa6CqH0Y/32WjA901JGJXSndUqf+VxQfZV5sba4/cq6uKuYn9eMCbfjFLGc
-	 /kiOtRKc3n5J4y6Px2oWhPZSV8n/BDs+ntR9LizXhFIMopRGWyv78v9IcZZ7yVWSG04Mh
-	 Q3NZgCcbBSviTTIrz52Qe9Rx8RJP/E/WNtGCVQiTIhPGBaw5aYrPCoWQE3lIm8wem0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588687;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=NdhTgLJDAfhUkV/epzA3qqZXZYmzYzhOMhV+/mDI8oA=;
+	b=BwUYDVte767T4seVON0jGdxHcX3YsvM/prhfKqIlf3Xos2S5UNHaDtBNWc3U4hKlyzma
+	 4/d1Dn7KSrgYgRM5F9g0WjJSGNVZBO0c/R3iw6XYQ8wePbP+zg6uaBaP1unCZFgYLc4Pl
+	 7HovS+TfVn7lxW92PTy7s8RGgorjD3g3eSWVXhQNeDxGTFzgClJw6eurGcfCAmOC8s4ER
+	 k/artmq9iZRwR0IRQVqkow6jj5zhC2b0sKMZx8j+5tNgJ6Tov6aLoZQupasj/EuCibQvM
+	 rdIqlc0MmsUI+p9R64FhmCTScxeBGuK6pCEfClUjR/S4KkLroO0k14eMGMCr2QTkTYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0jUKyDH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+iYUpN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ECF3606A322;
-	Sun,  6 Dec 2026 20:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F1D606A682;
+	Sun,  6 Dec 2026 20:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0jUKyDH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+iYUpN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796588678;
-	b=WhGIZyTBa9W4NNQ0ZYNX+rknckunIaPCM5tlJ6KRPgfq9Ys848gm9Gw64Cz44exVhhqt
-	 aUk+DyGkvE1glZ+6g63q03Q4a+8MYdzuH9peGpITcTnlMWwmimn5EGb6Ngua4x649DLz3
-	 ZIdcZteqIIElz2FOLoBsOwwJjWN0zaBnAb+zO9I7kXuLpsbMVmUvxtEbYiu/C6tI4FSiP
-	 nGaZ2vFlUS1amumsoOnKab2H6YCalQPowtZFSU+tku4NMmE915HgvrwgjI6TH+b0oz4Ku
-	 Ta2k5Q0ogk2pCHdCJUUgwP24OENjA78G/UchCHSNEJKyNSLqd1OAT1DwFZL29FbHXdw==
+	t=1796588686;
+	b=Rrgc1QUjxFPkSEEVazEoP2N0IUOvVA6A9Me+zN2AAIdUDeuxGp38V4Wh9NXg4wQILusW
+	 Vm+OXU0U4AsibPlNuEGP/Kw+cW0yRLiX5ZlkGG4QcmvzuI7RA/phHFpEFi+SNROwKPz7L
+	 73Ej0YD9PWTiE3LpRxQm2o/vAhqHNO+Z5DONgFFjo87U/7xSldbSLQnQj8WnEZB9q31Si
+	 uakFLbN3PPbmKQLESkIQuImJXt7WGzURWku9Jn4nJ3LU0g12lxIgoeJZQgRRif6tm3U8j
+	 KiH7vNNLU9NyesBbqv8a8PcaEnxcCwrAS2LmnSniExy5oXH+YeHk+bolDAvvd+Hjyiw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796588678;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BMvbJOOJDXrMjja5J6BBJtfGfDGS7+KvEGhTVf/63bw=;
-	b=Ah7Y4S1w4GHz/sJ12frUHj2ypjsNEKbU8VIhXteX7s12Y+0gYy4ZnwTEoyi/KtwKWA/V
-	 mDTwaAFcoJpp1CYmJoFO0zq7kxKObd0NdHMmV3A4RrhaY8luAtVygYCcVrFp2wc9kWvLo
-	 K30LG/bfFp1KLQ3GXnDC77ZIQV/uAObG1/AZryxEgS3wVEpMxNphhY613wJ2s2Fig6Vux
-	 L6A69Oz629qZPg2lnpejWIn3YtIC3/tH8ZSr0geD7eVJNQlLDiabLLHLVXwNECiqnRjeO
-	 jGNrEfWZpG5IhTC7vg/UjD1qVPBzUgqaMicmAMr3WjgIiAJWRzEXQTRjeX7e3hdbbBg==
+	c=relaxed/relaxed; t=1796588686;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=NdhTgLJDAfhUkV/epzA3qqZXZYmzYzhOMhV+/mDI8oA=;
+	b=GCNrXv74bgb+d1koE//tS9bTvs34Peq5q3Tc//ULrN4H7LYdb0fluX+iXu/mHk0rg6D7
+	 lAg7/h0lTZByy1XNYq7/aRb7LNlwCAzjTlpgGwqCX1idgYB8fOHdaPhdi8x1bieAMQSh5
+	 l6OQStm6n8uwjbJRHHLb97KGUV3jLbM9hBjdw+ImMDGjSZNM+iMCOu/r/FUEqPhol4KDj
+	 sAxJR41N/b79e9HFHYsmK77jzU/C6hv+HvC3MoY2KpxT+tvNXmjkk++gZgWiP0R+bXD4E
+	 x1yUwk+hQTz0uapXz+v7u9IR3ov3GThDtUdAlFRXCJZCXqU3oU50cC8SMIpuehgTWSA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4559D1F00A10;
-	Sun,  6 Dec 2026 20:24:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id ECE511F00A1A;
+	Sun,  6 Dec 2026 20:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796588678;
-	bh=BMvbJOOJDXrMjja5J6BBJtfGfDGS7+KvEGhTVf/63bw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=h0jUKyDHOfE+tGmg/99CTBwcuY7kKHhWh7Ykh4uzCtClHU5JZr9VwBQJ4sJ8lHWCL
-	 aj+0kLb8Yp/WYh7n5C9+MyjwFdVOLAjgEGHVWcywkj/rH6EALzeU0FoTxzANTxRzT+
-	 ca522mBpEtPv1e0dFVMw6kJelEpNW9jkA/xJeY65DMtRQZ5xwK6IYZ511mk4gIAfjN
-	 78yhVcipASnAkY8ujOtC5wZXEE+16dK0PqaW4gtp6IFBWfubeTB47IBBSbMgEuOKOw
-	 lFRRV9zLo7Fhh6Sdz97EjBiHPThcPE/w9Q6kpjJvD2ncmLIFfRmYePYlBb/5M0aCFC
-	 aQrTOI7heI90A==
+	s=k20260515; t=1796588686;
+	bh=NdhTgLJDAfhUkV/epzA3qqZXZYmzYzhOMhV+/mDI8oA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ED+iYUpNuAfO8eRofLQVBN9W2Ux/YjwLYlweeIAHSO3I+kTK4n62nUp41f1/DcYg0
+	 KxeqSjtq098xaAK0BWdxUU0u3RPxkXP5lpDYvHtI2G4fyA4Uqf+RGhaSXMBRg1utwp
+	 mFq9jsl3voh79kadByr+Ah/oa1O0QEyWsJPsaO35pQqq48bGX896pnVbCgtQryZxPx
+	 u59s7Xuz3F0moDq3vRp2xNgBVTsBo5dym/pqOe5w0ZF3V1gjPiHBFZahVbW76+osV4
+	 Gq9mxXYCSDIjqpwiQks6h2Lx+0W4oVH5uFWtUMUav/29sYMHva5FESWfkADUmo8eOT
+	 CgO/0WhSQ75qQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C9C9050917;
-	Sun,  6 Dec 2026 20:24:37 +0000 (UTC)
-From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?= <devnull+me.dawidwrobel.com@kernel.org>
-Date: Sun, 06 Dec 2026 21:24:14 +0100
-Subject: [PATCH v4 2/3] dt-bindings: arm: qcom: add the Xiaomi Mi Pad 5 Pro
- 5G
+	by lkml.kernel.org (Postfix) with ESMTP id 7D54B5090C;
+	Sun,  6 Dec 2026 20:24:45 +0000 (UTC)
+From: John Iliopoulos via B4 Relay <devnull+jxftw2424.gmail.com@kernel.org>
+Subject: [PATCH 0/3] HID: amd_sfh: Fix MP2 v2 cold-boot and companion
+ response handling
+Date: Sun, 06 Dec 2026 22:24:40 +0200
+Message-Id: <20261206-hp-envy-15-eu0xxx-v1-0-1a989fda86e5@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,68 +85,92 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-sm8250-xiaomi-enuma-v4-2-1128494edd0e@dawidwrobel.com>
-References: <20261206-sm8250-xiaomi-enuma-v4-0-1128494edd0e@dawidwrobel.com>
-In-Reply-To: <20261206-sm8250-xiaomi-enuma-v4-0-1128494edd0e@dawidwrobel.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jianhua Lu <lujianhua000@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrDIBAF0KsMf50BR6igVyldpHGazMYEpcEiu
+ Xsh7wBvoGk1bUg0UPW0ZntBIpkIyzaXVdkyEsE7H8S7wNvBWs4fy4P163rvHOeYYxZ556CYCEf
+ Vj/X7fL6u6w+l+Ro1YwAAAA==
+X-Change-ID: 20261206-hp-envy-15-eu0xxx-9a9d9d11bd6e
+To: Basavaraj Natikar <basavaraj.natikar@amd.com>, 
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, 
+ Nehal Shah <nehal-bakulchandra.shah@amd.com>
+Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>, 
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ John Iliopoulos <jxftw2424@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=967; i=me@dawidwrobel.com;
- h=from:subject:message-id;
- bh=C8nOzdktGc+QOV6KIjH5WmD+j+KJrT916aV86bNGbe8=;
- b=kA0DAAoWynV8R6nV7u0ByyZiAGsVxITIPu3gkrS4SqAt+JX0HRYBEhvcSpybZqZXU62R3FV4B
- 4h1BAAWCgAdFiEELmZSvDpT6ffu6PtXynV8R6nV7u0FAmsVxIQACgkQynV8R6nV7u3rdgEAxR8E
- 0T3yGZXL7LP1RuvxFWN7YMCgpwpkMK6i8ZoxQVoBAPuAAVEjq/2jiDevcCxHkXOqMSOpHwq75Zq
- CuIRF+pEJ
-X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
- fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
-X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
- auth_id=901
-X-Original-From: =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
-Reply-To: me@dawidwrobel.com
-Content-Transfer-Encoding: 8bit
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796588684; l=2999;
+ i=jxftw2424@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=cfObVUS+9cfK9Okoa9FV/W84DAaquTLVC+0RFG6QUhA=;
+ b=sr4Ta7+JsYpQrkJZHWhzuR4AW4aSucelVGpdWYn4hRd+R+DKHsBZy8olIENTPzTKguzFRG5Vt
+ d2dy2m338OiBkgZrOmpNhgOBQ/zOldXI/353ZYrBiORcrlowZ4GpktC
+X-Developer-Key: i=jxftw2424@gmail.com; a=ed25519;
+ pk=kokTwlnFtTcpG8liv3lGUg+Y2tGGGteb56/A5axd8ps=
+X-Endpoint-Received: by B4 Relay for jxftw2424@gmail.com/20261206 with
+ auth_id=1770
+X-Original-From: John Iliopoulos <jxftw2424@gmail.com>
+Reply-To: jxftw2424@gmail.com
 
-From: Dawid Wróbel <me@dawidwrobel.com>
+On an HP ENVY x360 Convertible 15-eu0xxx (Ryzen 7 5700U / Lucienne,
+BIOS F.18, MP2 1022:15e4), automatic screen rotation fails on cold boot
+(accel_3d missing until amd_sfh is reloaded), gyroscope and tablet-mode
+detection (amd_sfh_tabletmode) intermittently fail to initialize, and
+driver unload/suspend can stall for 10 seconds.
 
-The Mi Pad 5 Pro 5G (enuma) is the modem-equipped variant of the Mi Pad
-5 Pro (elish) and shares its board design, so it falls back to the elish
-compatible.
+Tracing AMD_P2C_MSG(0)/(1) during sensor enable/disable shows three
+underlying bugs in the MP2 v2 command path of amd_sfh_pcie.c:
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
+1. amd_stop_all_sensor_v2() writes uninitialized stack bits in
+   cmd_base.ul to AMD_C2P_MSG0.
+2. MP2 v2 firmware auto-enables/disables internal companion sensors
+   (sid 0x15 with gyroscope sid 0x1; sid 0xd with operating-mode
+   sid 0xf) and overwrites the single AMD_P2C_MSG(0) register, causing
+   10-second timeouts that drop gyro_3d / amd_sfh_tabletmode or stall
+   unload/suspend.
+3. On cold boot, MP2 v2 latches the first ENABLE_SENSOR command
+   (flipping discovery status from 0 to 3 in AMD_P2C_MSG(1)) but leaves
+   AMD_P2C_MSG(0) at 0 until a second C2P doorbell arrives, causing a
+   10-second timeout and missing accel_3d.
+
+Rather than adding model-specific DMI quirks, this series fixes the
+MP2 v2 command/response handling directly.
+
+Testing & QA (HP ENVY x360 15-eu0xxx, BIOS F.18, on hid/for-7.5/amd-sfh):
+- True power-off cold boot: all four sensors (accel_3d, gyro_3d,
+  magn_3d, amd_sfh_tabletmode) initialize cleanly in ~3.5 s (2 s
+  cold-boot retry + ~1.5 s MP2 completion).
+- Warm reboot: all four sensors active; screen rotation (monitor-sensor)
+  and SW_TABLET_MODE verified via libinput and Hyprland.
+- Suspend/resume (s2idle): 0.166 s device suspend (no 10 s hang) and
+  clean sensor resume.
+- 20/20 consecutive modprobe -r / modprobe reload cycles passed,
+  including verified recovery from a live 0x000d0348 companion-sensor
+  overwrite.
+- Build & static checks: clean with checkpatch.pl --strict --codespell,
+  sparse (W=1 C=1), KCFLAGS=-W, checkstack.pl, and
+  CONFIG_AMD_SFH_HID={y,m,n}.
+
+Tooling disclosure (per Documentation/process/generated-content.rst):
+An AI coding assistant was used during register diagnosis, patch
+drafting, and commit message/cover letter editing. All register traces
+and hardware tests were run on the real device, and all code has been
+reviewed by the submitter.
+
+Signed-off-by: John Iliopoulos <jxftw2424@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/qcom.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+John Iliopoulos (3):
+      HID: amd_sfh: Zero-initialize cmd_base in amd_stop_all_sensor_v2()
+      HID: amd_sfh: Handle MP2 v2 companion sensor response overwrites
+      HID: amd_sfh: Re-trigger stalled first MP2 v2 enable command on cold boot
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index 23d12e07e20f..872c5b49816f 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -1200,6 +1200,11 @@ properties:
-           - const: xiaomi,elish
-           - const: qcom,sm8250
- 
-+      - items:
-+          - const: xiaomi,enuma
-+          - const: xiaomi,elish
-+          - const: qcom,sm8250
-+
-       - items:
-           - enum:
-               - microsoft,surface-duo2
+ drivers/hid/amd-sfh-hid/amd_sfh_common.h |  2 +
+ drivers/hid/amd-sfh-hid/amd_sfh_pcie.c   | 88 +++++++++++++++++++++++++++++---
+ 2 files changed, 84 insertions(+), 6 deletions(-)
+---
+base-commit: a7d5d1e3925598724aa63b64d25c1bbff718b081
+change-id: 20261206-hp-envy-15-eu0xxx-9a9d9d11bd6e
 
+Best regards,
 -- 
-2.56.1
+John Iliopoulos <jxftw2424@gmail.com>
 
 
