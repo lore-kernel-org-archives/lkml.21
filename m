@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796595740;
-	b=C9ttog5WfbaYcERNo8qU1t290fHWDP8nBec4ymNhxDvi+QlDJ2nETdQu8tFfsWbN7WrJ
-	 A7vB6I0DldAzvkE9B3SHyTyhlT73Uf5uyZ+/eOykDH4+kfBriWXVb6IJIXpTjpS7YUJQp
-	 qkncb8enSr7I46T2weiXmUCgik389wLJDsR0S6EUaTJI3NxUOszRzXkejKCBr8mmhoUVw
-	 zZiXXs8WpsBiBeKcrt2MbidncLXsRGzYac0xR4Et+/IbBnflsN7tYWGKSQmYHoq9HawaR
-	 ok4FOHysH35RQYQL7tfoFYH7EIwtrdWJj5bs7C8clPyWtXX7k8/vMG0PnXgB9wfG2pA==
+	t=1796595759;
+	b=4yEJdfUMrWaO/abrr+VDSvC3C59RzcYDMchkpU28N7O812E2MvSeIrm0C42XoQx2/bVx
+	 kS2zFMoYHude2XV7E7JcXggj7/GpCnJ0qi4t9IBLK5SlxGNn9UHG1XW82OGAIvosV6RCS
+	 NUrEZslX08mbRw9mS6xxNChAIRzGaJb6Use/dggYcERNxBml1UDNuaFZDqkllEat9fgfe
+	 ohioyodhwoeWo1Z28pt2CRz2eSvhe84qH8BDo98j1LYus8fuy9XPrB/tC6QNNn5mxkm0F
+	 ApuDPI+Sfp4lH+WGJRtGsJa+N0ZN34Rk5XQ3znXI7w8zFTPcGzRTqOEKvY0WB7wMnyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796595740;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=LxsgksArWI0K2QtXXrUv9JNSdDcAzcXAL7xG4X/sTTU=;
-	b=p7HULnPvNbnlCLYsXY2jN+E2S5RhRY+w/a6HKPZ1P9SW/hQ6iFmvLsvLCH8JJYQ31JXy
-	 +jSGdjRVRHXDPhIOX9qxryIwWpZnhNmExy3sbJfZ+/G+sZv5eI2pKaRaemlIO/ky6fruN
-	 6BVFirUsFaQ3BDFonRMni3cPBfcLCryPev+Cs2Dmez6UPbB/alwh+xdgE7e8/xvdJFZQw
-	 S91hn+LGBw+uqviO4YiykaMorOXY7HqpRNELlvv3UNRbgw7Mrk7SjxzylIjU+5s6jlT+6
-	 /+Uc53LRBrVpGOWqpVWsqqTG6KhCs36Rncr10zO+44tt6sDmlcltWdR14ZgFiwrPgHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595759;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kr4Iaj6fhf8v/iTqZEf5zgy0YauKHYdlHuBnJ8+s4X4=;
+	b=LQtB7Aj7cl8ZGCIdbiWYv5a+TrXrkuTbPGFl+5MH3Uyv22C8oXRBHftal7Cjn9QAZann
+	 gcgyugtHRVP3uHti2vc8QBzKcNjd1kQudvasZRGy+g8+wAmzaSefibUceTkvQm1rlx1Hq
+	 FrYh9ZeeG6haMv4k4jfd9T3zkThXPLcvS8RMQWNPart668lWIlefnk917u5PCyW47WX25
+	 zChkjC2yc7CiXJBUMgpnJdg2Ts2hhUgJXv9A0/B6LfBtighhuPVnAnaJjyysFh25uUKQP
+	 8h6s8MV29r2qqYapSBtvSvUxOVHOqW4SRv/tNPM2yXPk4vwLoj/jQ86pLbDD1eujJTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=reusswig.codes;
-	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=D+COkGkP;
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I7zz0K93;
+	arc=none smtp.remote-ip=95.215.58.16
+Received: from mta1.migadu.com (out-16.mta1.migadu.com [95.215.58.16])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E89606A68E;
-	Sun,  6 Dec 2026 22:22:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67E89606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0014606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0014606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=D+COkGkP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1796595738; x=1796854938;
-	bh=LxsgksArWI0K2QtXXrUv9JNSdDcAzcXAL7xG4X/sTTU=;
-	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=D+COkGkPavA1NwfG2YyQTCQwoxAR9Bad5sxvjxKS8c8rscwNj0gHBkXRPTtoFd3+V
-	 pIBwfQezItBoWzMr2STCYp4j5Pekwmi3PvGY7ie3vk+AdWkollNJ4GxhQjNpPSf8Lc
-	 jikPbDRcs6OygHZIy4EI/wT8bSAtCsGbR1heFRepi+w7I6cRo6edt3EKXe6fuVwF6Q
-	 Tw1WoVgpn5VYaB6JYqiYU07HY+YOF5eJPFByj10cvsYnENAx7yleIqlez/bS9C0E1C
-	 b6zjXSV9TJriHU2T+qtPDoGolmPoTBCB7A4HfVyt8P1sKrbEvZGojl7skMt+kBsFEI
-	 06fohGA1VBn4w==
-X-Pm-Submission-Id: 4jjKTz3bPtz2ScP2
-From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Sun, 06 Dec 2026 23:21:24 +0100
-Subject: [PATCH v2 10/10] KVM: selftests: Check VMX capabilities for CET in
- L2 with MBEC
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I7zz0K93
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=1oqy1rBQ0CP3/Emq3ODMjon0Tz+IzbKcNmGBEeJq3vM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796595756; v=1; x=1797200556;
+ b=I7zz0K93RZEzMMsoDNWZhNIext574sLN9E3+5pTRzaZHWH2WK3PqwViucWZYG8AZ3J2w5iqZ
+ gcohkH8si01xnCVPv6kZ+c07IGQO63aIqHKssHf69j7b7OJYiRGkkHcR4aluWFbrAa538q4Vy9X
+ tAkSZ+Dn6NfufjU56V2HxuBk=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e0a9cfb183a1331d;
+	Sun, 06 Dec 2026 22:22:36 +0000
+X-Mizu-Trace-ID: e0a9cfb183a1331d
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 6 Dec 2026 14:22:35 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
+	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 02/12] cgroup: kill a child forked while cgroup.kill
+ runs
+Message-ID: <axXfOVnjZMvCOqEH@linux.dev>
+References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
+ <20261204184041.1489976-3-shakeel.butt@linux.dev>
+ <1ad048b68bbbc3d89b6cc388190e2ed3@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,222 +72,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261206-nested-sss-v2-10-851d1ce6f418@reusswig.codes>
-References: <20261206-nested-sss-v2-0-851d1ce6f418@reusswig.codes>
-In-Reply-To: <20261206-nested-sss-v2-0-851d1ce6f418@reusswig.codes>
-To: Sean Christopherson <seanjc@google.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Jon Kohler <jon@nutanix.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Chao Gao <chao.gao@intel.com>, Maxim Levitsky <mlevitsk@redhat.com>, 
- Vitaly Kuznetsov <vkuznets@redhat.com>, 
- Panayotis Katsaloulis <panayotis@panayotis.com>, 
- =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6682; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=AdV/bwmv20rstEv7YcCs8VyAbrgNQhRf+C1DeLwaCGU=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrFd/yyRG/iSnFACm0jdKjZSyIiBOoFidViv6af
- RDjheMflkmJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxXf8gAKCRBgbnKEZUxr
- ghrUD/982Lr+/DoCDbh7JLWaGFzO7hUEpNMGlmPxbY4NIVAfKjlw9K2tRLIVGTUSA/S0n77en0z
- DogJVgiJXZ2CLvJ96hvfydV9fhV/itU88Erkm2OnIoabqQtpXmEmo2mg+D0nW5O/0uNTn+YedBw
- xVOvq5cEL7zh8WzNdfqiZZCJfDvUlqR+eC79eHIrk2b+STQnamPMYK04jF97ZQDMRTDk12yR5SO
- y5BJiNIHeuvCz3Sain10ENELWHFcC876y96ZnLr6esqVhl9pBz147q4hl22G8C7WDXLIYr5/26o
- lgkrYjVIRroSqoNaqE7qDNtLesiFUcVw7Rmfy4C3GZQ+oT1V1ccNs0prlj8eABvKuGftG6ddlgm
- 6ODJ22nEFx+mnZFR5QRdZZYxZAbqBBjkOx9oCcV5MpMswum3yNp1v1aeTVwcSz9lDXsUxH6RQPw
- TGHKfTqPZtf5AjeM0ZZkd4ofgPlSV4TYNFnjpepIA/QliO/vwgguUR70rhk2dbbDKPSmxH68m1A
- 9zS9h5Q4A71sk4dyynNGwIU7xl+kLfDqwCgvsmqIdJFJ6KZbaqoB/YCg9gN/6ELPiXVdOjWLXH9
- ST7uHRwCVJh8n94ksha2+xvgsTytl6CtgkzWYvMzMmFepD+fves38xJNFQ8Yjp76LT3zzh0q5zC
- Tmj8cqibmJBUVWg==
-X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
- fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1ad048b68bbbc3d89b6cc388190e2ed3@kernel.org>
 
-Hyper-V enables CET for its guests when L1 is offered mode-based
-execute control.  It then needs supervisor shadow-stack control for
-nested EPT and the VM-entry and VM-exit controls that load CET state,
-with and without the enlightened VMCS.  Read the capabilities from L1,
-once without and once with eVMCS, since KVM filters the control MSRs
-for eVMCS only for reads by the guest.
+On Sun, Dec 06, 2026 at 04:44:21AM -1000, Tejun Heo wrote:
+> Hello,
+> 
+> On Fri, Dec 04, 2026 at 10:40:31AM -0800, Shakeel Butt wrote:
+> ...
+> > @@ -7208,7 +7220,8 @@ void cgroup_post_fork(struct task_struct *child,
+> >  		 * child down right after we finished preparing it for
+> >  		 * userspace.
+> >  		 */
+> > -		kill = kargs->kill_seq != cgrp_kill_seq;
+> > +		kill = kargs->kill_seq != cgrp_kill_seq ||
+> > +		       (kargs->kill_seq & 1);
+> 
+> Odd while the walk is in progress and a reader that fails if it was odd
+> or changed is a seqcount. Can this use one instead of open coding it?
+> Something like:
+> 
+> 	/* __cgroup_kill() */
+> 	raw_write_seqcount_begin(&cgrp->kill_seq);
+> 	/* walk the tasks */
+> 	raw_write_seqcount_end(&cgrp->kill_seq);
+> 
+> 	/* cgroup_css_set_fork() */
+> 	kargs->kill_seq = raw_seqcount_begin(&dst_cgrp->kill_seq);
+> 
+> 	/* cgroup_post_fork() */
+> 	kill = read_seqcount_retry(&cgrp->kill_seq, kargs->kill_seq);
+> 
 
-KVM can offer them only if the host has them, so take the expectations
-from the host's VMX capability MSRs through /dev/cpu/0/msr, and skip if
-they cannot be read.  This keeps the test from failing where the host
-itself is a guest of a hypervisor that does not offer them.
+Thanks for taking a look. Will switch to seqcount in next version. I will wait
+for your take on remaining fixes before sending out the next version.
 
-Without the fixes in this series the test fails: supervisor
-shadow-stack control is missing, and with eVMCS also the CET controls.
-
-Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
----
- tools/testing/selftests/kvm/Makefile.kvm           |   1 +
- .../selftests/kvm/x86/vmx_nested_cet_caps_test.c   | 140 +++++++++++++++++++++
- 2 files changed, 141 insertions(+)
-
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 2b502c9ec7cb..9e62ed2bec1a 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -148,6 +148,7 @@ TEST_GEN_PROGS_x86 += x86/vmx_invalid_nested_guest_state
- TEST_GEN_PROGS_x86 += x86/vmx_nested_la57_state_test
- TEST_GEN_PROGS_x86 += x86/vmx_nested_mbec_test
- TEST_GEN_PROGS_x86 += x86/vmx_nested_sss_test
-+TEST_GEN_PROGS_x86 += x86/vmx_nested_cet_caps_test
- TEST_GEN_PROGS_x86 += x86/apic_bus_clock_test
- TEST_GEN_PROGS_x86 += x86/apic_id_routing_test
- TEST_GEN_PROGS_x86 += x86/xapic_ipi_test
-diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_cet_caps_test.c b/tools/testing/selftests/kvm/x86/vmx_nested_cet_caps_test.c
-new file mode 100644
-index 000000000000..67e6f8f6ba8d
---- /dev/null
-+++ b/tools/testing/selftests/kvm/x86/vmx_nested_cet_caps_test.c
-@@ -0,0 +1,140 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * VMX capabilities that L1 needs to run L2 guests with CET.
-+ *
-+ * Hyper-V enables CET for its guests when L1 is offered mode-based execute
-+ * control (MBEC).  It then needs supervisor shadow-stack control for nested
-+ * EPT (IA32_VMX_EPT_VPID_CAP bit 23) and the VM-entry/VM-exit controls that
-+ * load CET state, with and without the enlightened VMCS.  KVM can offer them
-+ * only if the host has them, so the expectations come from the host's VMX
-+ * capability MSRs, read through /dev/cpu/0/msr.  KVM filters the control
-+ * MSRs for eVMCS only when the guest reads them, so L1 reads them itself.
-+ */
-+#include <fcntl.h>
-+#include <unistd.h>
-+
-+#include "test_util.h"
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "hyperv.h"
-+#include "vmx.h"
-+
-+static void guest_code(u64 expect_cet_ctls, u64 expect_sss)
-+{
-+	u64 ctls2 = rdmsr(MSR_IA32_VMX_PROCBASED_CTLS2);
-+	u64 ept_cap = rdmsr(MSR_IA32_VMX_EPT_VPID_CAP);
-+	u64 exit_ctls = rdmsr(MSR_IA32_VMX_TRUE_EXIT_CTLS);
-+	u64 entry_ctls = rdmsr(MSR_IA32_VMX_TRUE_ENTRY_CTLS);
-+
-+	/* Without MBEC, Hyper-V does not enable CET and nothing is required. */
-+	if (!((ctls2 >> 32) & SECONDARY_EXEC_MODE_BASED_EPT_EXEC))
-+		GUEST_DONE();
-+
-+	if (expect_cet_ctls) {
-+		__GUEST_ASSERT((exit_ctls >> 32) & VM_EXIT_LOAD_CET_STATE,
-+			       "MBEC offered but the VM-exit control to load CET state is not, exit controls 0x%lx",
-+			       exit_ctls);
-+		__GUEST_ASSERT((entry_ctls >> 32) & VM_ENTRY_LOAD_CET_STATE,
-+			       "MBEC offered but the VM-entry control to load CET state is not, entry controls 0x%lx",
-+			       entry_ctls);
-+	}
-+
-+	/* Supervisor shadow-stack control needs advanced VM-exit information. */
-+	if (expect_sss && (ept_cap & VMX_EPT_VPID_CAP_ADVANCED_VMEXIT_INFO))
-+		__GUEST_ASSERT(ept_cap & VMX_EPT_VPID_CAP_SSS,
-+			       "MBEC offered but supervisor shadow-stack control is not, EPT capabilities 0x%lx",
-+			       ept_cap);
-+
-+	GUEST_DONE();
-+}
-+
-+static bool read_host_msr(int fd, u32 msr, u64 *val)
-+{
-+	return pread(fd, val, sizeof(*val), msr) == sizeof(*val);
-+}
-+
-+/* Returns false if the host's VMX capability MSRs cannot be read. */
-+static bool host_expectations(u64 *expect_cet_ctls, u64 *expect_sss)
-+{
-+	u64 ept_cap, exit_ctls, entry_ctls;
-+	bool ok;
-+	int fd;
-+
-+	fd = open("/dev/cpu/0/msr", O_RDONLY);
-+	if (fd < 0)
-+		return false;
-+
-+	ok = read_host_msr(fd, MSR_IA32_VMX_EPT_VPID_CAP, &ept_cap) &&
-+	     read_host_msr(fd, MSR_IA32_VMX_TRUE_EXIT_CTLS, &exit_ctls) &&
-+	     read_host_msr(fd, MSR_IA32_VMX_TRUE_ENTRY_CTLS, &entry_ctls);
-+	close(fd);
-+	if (!ok)
-+		return false;
-+
-+	*expect_cet_ctls = ((exit_ctls >> 32) & VM_EXIT_LOAD_CET_STATE) &&
-+			   ((entry_ctls >> 32) & VM_ENTRY_LOAD_CET_STATE);
-+	*expect_sss = (ept_cap & VMX_EPT_VPID_CAP_SSS) &&
-+		      (ept_cap & VMX_EPT_VPID_CAP_ADVANCED_VMEXIT_INFO);
-+	return true;
-+}
-+
-+static void run_test(bool evmcs, u64 expect_cet_ctls, u64 expect_sss)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
-+	if (evmcs) {
-+		vcpu_set_hv_cpuid(vcpu);
-+		vcpu_enable_evmcs(vcpu);
-+	}
-+
-+	vcpu_args_set(vcpu, 2, expect_cet_ctls, expect_sss);
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-+
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+		break;
-+	case UCALL_DONE:
-+		break;
-+	default:
-+		TEST_FAIL("Unexpected ucall %lu", uc.cmd);
-+	}
-+
-+	kvm_vm_free(vm);
-+}
-+
-+int main(int argc, char *argv[])
-+{
-+	const char *no_host_caps = "cannot read the host's VMX capabilities from /dev/cpu/0/msr";
-+	u64 expect_cet_ctls, expect_sss;
-+
-+	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_VMX));
-+	TEST_REQUIRE(kvm_cpu_has_ept());
-+	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_SHSTK));
-+	TEST_REQUIRE(kvm_cpu_has_secondary_exec_control(SECONDARY_EXEC_MODE_BASED_EPT_EXEC));
-+
-+	ksft_print_header();
-+	ksft_set_plan(2);
-+
-+	if (!host_expectations(&expect_cet_ctls, &expect_sss)) {
-+		ksft_test_result_skip("without eVMCS: %s\n", no_host_caps);
-+		ksft_test_result_skip("with eVMCS: %s\n", no_host_caps);
-+		ksft_finished();
-+	}
-+
-+	run_test(false, expect_cet_ctls, expect_sss);
-+	ksft_test_result_pass("VMX capabilities for CET with MBEC, without eVMCS\n");
-+
-+	if (kvm_has_cap(KVM_CAP_HYPERV_ENLIGHTENED_VMCS)) {
-+		run_test(true, expect_cet_ctls, expect_sss);
-+		ksft_test_result_pass("VMX capabilities for CET with MBEC, with eVMCS\n");
-+	} else {
-+		ksft_test_result_skip("with eVMCS: eVMCS not supported\n");
-+	}
-+
-+	ksft_finished();
-+}
-
--- 
-2.53.0
-
+Shakeel
