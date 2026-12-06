@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796571819;
-	b=t78+iSaLYSB/nZ1nGSJDrNOwG8imMUGUjq9rU2nQsDPEvE8kA+6ooz0j6LCxE8RNEMfF
-	 lDVHJgNnvTGBIuj4hNXw+2xx5O6/DA95BfTH371O2QSO0WAlrwrhsMfibkxVM5jeiwrXy
-	 IRc63DaS1LXiTVJrgXDgy9DXdEqsD1L1mAFnldJy2jru6bN3rQGTKDxIOtEF72hX8BgAu
-	 tTR9dhzp9xizWIkIIFC2iNi5buGbQ6HNEH8lwFoaFMzvMcRYzS3ICL3PlaZjOKx64rm0t
-	 rjLrTKfXBhAutEw2h87oKlyslxGt1WdrumGYVoDpShK+I0tnc07beSDErg00fz/wteA==
+	t=1796571870;
+	b=a18xHTQ2yuM+Nnqr5ok3HrfTQyXXxFw3lIpai6h5wrQyZeRlnPnjoLZoREhdAbRBoETU
+	 8yOiddFIu5We8st/1CTpEn8tHcxc8/3+dFr2cXYOypBH9hSnduJKKF9Pu1fVbbzn+wn0w
+	 +/h3boONtDwKaRnJ8sgCntPNspNDQ5sL9eJhlxprffy6PesuXTYulmeln8Zb6YM/cFjqo
+	 PPUcn1SXW17dKPmOEO1pCsJ+vdAA5BcttBEQkXNAhO+hrnIFJdB/fcpSxxX1Vg1wy8VI2
+	 sBY2M+FJbkSibEJVHZZUfG1Wwxg9HEOx5dHUWbkuWsQ63yZX/MsHnd7ekaQccRQeXvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796571819;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jp+zDCUBgrxRzOVnzN0SLQYI68pEW0JFfkekHBZF/Ak=;
-	b=kmLukyn+O6+9N/196F2C6yFG7xfx+schGdBkar99/9B1nrcNMIG1Jxa76tF+VbNjRXCx
-	 yNr3MzblRdOApkyl3txyyjWXlOUcy2ai4wp5k4WI3boSpVzxDirC2expeaoUjVUAbvwL/
-	 Z7H+X/Ix/BF9gejduas1kMuRVpweuXZxReK+AZ/IJ3CbAtMpcj+zA97aLvYxKCnVB/hKc
-	 9an5JcJtUbDjlPIGvB2QAX/3a2Ul0kmmV+QWPZkaS+GrtJLXsiRE5PpZJw0FYoihOBA48
-	 QswOeq9Zaa/A0OfL+QZNkqjdxtbDVzmsS+O15/wD54VpeJ+1o+joIhmDiJCDfIxwYzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796571870;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dvCw+5V7QB8j1o5KRa/eTIyvq0BuYpWPXjm4ZpYUE/U=;
+	b=vFnrDxceb9gyI7nn4Z0XQ5+h6izDS1iHwW7u374vcNSgiDDjQzbutKtY2/qz13Og0RA5
+	 DQr5UxQDvbEMcUR8oqnwl7CGrfdIox+Dpj4qsTn4oq6omUkWpbgu4bMgvA4Vw9hPYg02N
+	 6Q/+s3jjte5Cu6LoKo12GJM8LJ27QAJ4JMBCzh5nAOBeYI3WFeq3VA2LqXBp1TowCKilH
+	 5VmoMGBeKzoT+mwO4FpsYX3D7MRQOm/ibstXt5P40lxVK+hdPbJs21XLQA/Fmyw4cmIbD
+	 0RmCU0/0G2I6SlWF9T7a0P2RMxATB+pKRHAmjA+mS/mvkisEdb+VjvpS2GIP+tfXn4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Q6gzEyCf;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlxruFbo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E707606A322
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 15:43:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E707606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBADD606A31F;
+	Sun,  6 Dec 2026 15:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Q6gzEyCf
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so1381703a91.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 07:43:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1796571818; x=1797176618; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jp+zDCUBgrxRzOVnzN0SLQYI68pEW0JFfkekHBZF/Ak=;
-        b=Q6gzEyCfqqVj9+zqmY2NzeGY7M2mP+r69kbKbP31atHzKo4i2oL0aaY48lCBjaKJ9D
-         eEIykRMEfCHx5T20SbK44EMCYJrhkIHNAl9Y2OaEQA+a8mmHockqbmBqQbDKDBptvjw8
-         hojTvvm/0f+US+ZzK7e9oVajEjvTupNErBvzuGWA2aHGKqrhddegqEaM/6tuIsmvNmR4
-         4bmdpMB4mElXqA2ntyxC/nJyatXkhoFAiI2K6q+uoNQ5gD7zAjKVNZIyB6hgo/jG4imf
-         nLJlluZZPYo8uXRP2BhdjJGovq77y6nf5bDyro+vLrJqR6GMhZQtoKZLFt2hXpFNT/NJ
-         6png==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796571818; x=1797176618;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jp+zDCUBgrxRzOVnzN0SLQYI68pEW0JFfkekHBZF/Ak=;
-        b=ArP8hnT20rOT+VLjs4BRc4yFfZAhrBfa9ZVN9g27OEC+xXAGfhYuvp5qZbKs6HWVJh
-         OGtLKgtgjGKc1idzyVr9c9SeVSwHKKm1/RyCJAN94f7dGBh5bNdJFG0Bp1mE3dd5Uupd
-         R3RyM4fhFXDYj7QH3s0Nkg52UXKh0g+haHPwW1oO8nJKVIgdrcYGlcdJ4KHbupi6D+3r
-         bCvX/3BPoNBcKBTTEb4sjpjIDRiuv0l7VnXry5DiXJE+blGBEWjKLOaGgluJ6VYeFkHG
-         m00LP8hizhhZ5OG9dUOhzYeBGGIczTebNEyEp16eR6KuNTBNH79/peWgiktyC6aHdlOH
-         I9Ew==
-X-Forwarded-Encrypted: i=1; AL+hErEObknacMmFaN9MWy+fhZHXtGYeATn6OnnEN4BGfwAKrnM1Mr7R16nkvp3AYhplezYIg6b7eO13savhEOc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3YZTJyLScATHVHTHLnAcT/fvgdrm1Jb4x/8vZR+Qt32x0EAis
-	aidH8w1aMqymSb8sDvTfdg7IqJmjWcifCxLWFrQ1LvCDEMHrh0jPr/G4KNoel2w74xXF51mIJT0
-	WQeit9s9jMKiVNZsWzcdVjZI972k06OSS+7EL
-X-Gm-Gg: AZFdTZfOMY1yeXgrvxTwnTyH0vTBzOHPE9pBbTWpuFYk3Cv/xojlCHJzyX/tm/sqrdw
-	7+Bs/BsWR4+OAgzbnPeMR/33FtjRsnijfJJkf8SxXCZTVOkm51KpCb2LkBZtHju75ym4gaY/60T
-	5K4MN6LFGBjZkSg8JXUpoCy1I6VFoEbe3T3iA9kCdh4G26N0VvpaRLD1VhVxjwVt9MrzpzqDNcC
-	tsCtzi0Ypd7BToOZIgcLPJOvmfs+tMkcSLob76CdChRksrV9Wna5G5HofWWdYwiM2P7ovdVfG0s
-	lZAKGUg3kWaP8syPV1ENHeXWRUYelYjVYb1XwidFeNnC16XAgfiq19swrTb/+TPIbVzAPc7+/XE
-	k8DZ7bUieD6QCRiJZ5Yd5FvhmhFcTUND+4A3uDKM=
-X-Received: by 2002:a17:90b:4b86:b0:3ac:96a3:77d5 with SMTP id 98e67ed59e1d1-3b5e06392f9mr6622780a91.36.1796571817634;
-        Sun, 06 Dec 2026 07:43:37 -0800 (PST)
-Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b6166d6b8asm1607377a91.2.2026.12.06.07.43.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 07:43:37 -0800 (PST)
-X-Relaying-Domain: everpuredata.com
-Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id D9B2934067E;
-	Sun,  6 Dec 2026 07:43:35 -0800 (PST)
-From: Tim Menninger <tmenninger@everpuredata.com>
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Tim Menninger <tmenninger@everpuredata.com>
-Subject: [PATCH net] selftests: fib_nexthops: Reset rc before the no valid neighbor tests
-Date: Sun,  6 Dec 2026 15:43:25 +0000
-Message-ID: <20261206154325.791727-1-tmenninger@everpuredata.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlxruFbo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF56B1F0092B;
+	Sun,  6 Dec 2026 15:44:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796571870;
+	bh=dvCw+5V7QB8j1o5KRa/eTIyvq0BuYpWPXjm4ZpYUE/U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZlxruFbocOkPpdtPV8HdinveEq5rbvT71yAh09vB5MtlKn8YsDfsX9tQunKov7L3b
+	 Y3ytIHw5Mr8pLKWFbKkp8rglGO9S6ZADXVgL/JQFYO+K60wZUJs53i+tEaZ5ROTtCc
+	 aiDqOKALnaGizb1kzKc3YB7ZNjlGcwI87rG2bsjNatN2zwmk4XwYVPjkVao1azgft9
+	 ixJoXUoMXcSPqh+q8uMhAOGVzL1H6PbP2DoQNYb3CT1aF7ZPATUecX/3N775cM2LRD
+	 pkLyDIK+QxB5Qmm2xveC8Vnme7N4brDdhNMYN3nI/ZFrpkGDCLby7MSZulqVWwI+1a
+	 2dyhWbghH8MQw==
+Date: Sun, 6 Dec 2026 23:44:25 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	tzungbi@kernel.org
+Subject: Re: [PATCH v16 4/4] reset: Leverage revocable for accessing struct
+ reset_controller_dev
+Message-ID: <axWC2agcFUrD573E@tzungbi-laptop>
+References: <20261201130303.14530-1-tzungbi@kernel.org>
+ <20261201130303.14530-5-tzungbi@kernel.org>
+ <sashiko-outbox-243364@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,38 +68,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-243364@kernel.org>
 
-The "Multipath selection with no valid neighbor" tests in
-ipv4_mpath_select() and ipv6_mpath_select() don't set rc themselves,
-so they report the result of the test before them. Reset rc first.
+On Tue, Dec 01, 2026 at 01:15:05PM +0000, sashiko-bot@kernel.org wrote:
+> > diff --git a/drivers/reset/core.c b/drivers/reset/core.c
+> > index 0bff49d9b5586..afc17a3c698af 100644
+> > --- a/drivers/reset/core.c
+> > +++ b/drivers/reset/core.c
+> [ ... ]
+> > @@ -197,27 +197,29 @@ void reset_controller_unregister(struct reset_controller_dev *rcdev)
+> >  		 * Numb but don't free the remaining reset control handles that are
+> >  		 * still held by consumers.
+> >  		 *
+> > -		 * Hold a temporary reference on rstc before clearing rstc->rcdev:
+> > -		 * once rstc->rcdev is NULL, a concurrent reset_control_put_internal()
+> > -		 * will not acquire rcdev->lock and could otherwise free rstc.
+> > +		 * Hold a temporary reference on rstc before revocable_revoke():
+> > +		 * once revocable_revoke() clears the resource pointer, a concurrent
+> > +		 * reset_control_put_internal() will not acquire rcdev->lock and
+> > +		 * could otherwise free rstc.
+> >  		 */
+> >  		list_for_each_entry_safe(rstc, pos, &rcdev->reset_control_head, list) {
+> >  			kref_get(&rstc->refcnt);
+> > -			rcu_assign_pointer(rstc->rcdev, NULL);
+> >  			list_move(&rstc->list, &reset_control_head);
+> >  		}
+> >  	}
+> >  
+> >  	/*
+> > -	 * Run synchronize_srcu() outside rcdev->lock to avoid a circular
+> > +	 * Run revocable_revoke() outside rcdev->lock to avoid a circular
+> >  	 * locking dependency with paths that acquire rcdev->lock inside
+> > -	 * the rstc->srcu read-side critical section.
+> > +	 * the revocable access critical section.
+> >  	 */
+> > +	revocable_revoke(rcdev->revocable);
+> > +	revocable_put(rcdev->revocable);
+> 
+> [Severity: Medium]
+> Can moving all handles off rcdev->reset_control_head before
+> revocable_revoke() allow a concurrent reset_control_acquire() to succeed
+> on an already-acquired exclusive reset line?
+> 
+> Previously, rcu_assign_pointer(rstc->rcdev, NULL) was executed under
+> rcdev->lock alongside list_move().  Now the resource pointer is not
+> cleared until revocable_revoke() runs after rcdev->lock is dropped:
+> 
+> CPU0                                  CPU1
+> reset_controller_unregister()         reset_control_acquire(rstc)
+>                                         revocable_try_access_or_return()
+>                                           // gets valid rcdev
+>   lock(&rcdev->lock)
+>   list_move(&rstc->list, ...)
+>   unlock(&rcdev->lock)
+>                                         lock(&rcdev->lock)
+>                                         // rcdev->reset_control_head is empty
+>                                         rstc->acquired = true;  <-- bypasses check
+>                                         unlock(&rcdev->lock)
+>   revocable_revoke(rcdev->revocable)
+> 
+> Because rcdev->reset_control_head has already been emptied,
+> reset_control_acquire() does not see the other exclusive handle with
+> rc->acquired == true and returns 0 instead of -EBUSY.  If the second
+> consumer then calls reset_control_reset(), reset_control_assert(), or
+> reset_control_deassert() before revocable_revoke() clears the pointer, it
+> can also manipulate the reset line while the first consumer still holds
+> exclusive control.
 
-Fixes: c7e95bbda822 ("selftests: net: Add test cases for nexthop groups with invalid neighbors")
-Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
----
- tools/testing/selftests/net/fib_nexthops.sh | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/tools/testing/selftests/net/fib_nexthops.sh b/tools/testing/selftests/net/fib_nexthops.sh
-index adbec51917eb..264ac202d188 100755
---- a/tools/testing/selftests/net/fib_nexthops.sh
-+++ b/tools/testing/selftests/net/fib_nexthops.sh
-@@ -814,6 +814,7 @@ ipv4_mpath_select()
- 	done
- 	log_test $rc 0 "Use valid neighbor during multipath selection"
- 
-+	rc=0
- 	run_cmd "$IP neigh add 172.16.1.2 dev veth1 nud incomplete"
- 	run_cmd "$IP neigh add 172.16.2.2 dev veth3 nud incomplete"
- 	run_cmd "$IP route get 172.16.101.1"
-@@ -867,6 +868,7 @@ ipv6_mpath_select()
- 	done
- 	log_test $rc 0 "Use valid neighbor during multipath selection"
- 
-+	rc=0
- 	run_cmd "$IP neigh add 2001:db8:91::2 dev veth1 nud incomplete"
- 	run_cmd "$IP neigh add 2001:db8:92::2 dev veth3 nud incomplete"
- 	run_cmd "$IP route get 2001:db8:101::1"
--- 
-2.53.0
-
+Verified that this is a valid point.  Will fix it in the next version if
+there is one.
