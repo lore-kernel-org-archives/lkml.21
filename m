@@ -1,55 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796540687;
-	b=KImaN6jDXBgc8wh3LRYrmPbxPkLtb2h2o2Exxub+3awtrM6y2JrWQXxiRM/krp4ddo4i
-	 y5wQt36YSXByCY8svU6c7tzlFBIIynN68WPxHenLO2j+nXNMqw0IY7eVgEys0JHTJcTHN
-	 v2eujVylIvyHLxgBQCmSuJ3Xf9jZpNdC6j1hSZ7eybIkvQVmx6KrNbrK6W0zDu5q6PQMe
-	 ez5XO+8aPcf73NuOuv3v+ZCDku9MidEN+3rjgTH057rNprVlgh1baS5v0M4RwZFHVP8fo
-	 03IN/MYwT2n946XhKV0lgKjys6j1jWVXWwD3XsnP25VwcBafC4O7d0k5lpXIF4DnanQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796540687;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0ZMIe8mksE/NtJ/EG9qaRtnhapfeiYd75wBwljqN7fg=;
-	b=pjJJn5eI/bNA8j7/AksTpSI0cf6/Dv1aYy4Hd30BOq9wq3sbK/6HBqsxT9zrxMZXg9VB
-	 U3WMKJwI5CR6Xw5FHiVnqJh9s1OjF5PoGjAYCw9U+45HsedRpF53RwwK16GwYjDLuzbuq
-	 Ke/nAkbLAm5HmtKc5pc0x0qdhEhOS6UZN7YbAuzeLD+wWLlvKLeTgu19JO0eak1zlZtEe
-	 lRmycYYISQIfbC6rd0RyITCzigE/zdAPTuTYeM0q0VEYSYcE+SUR8+TCdZtexr3RC8LIo
-	 4m69kRkvQJkwOtlEy3lmmjF1hIYfBSNR1dB7UQ6aSJeHI3Vor7/8VGqBR0BIFcUJK0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKQV6a4W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796540785;
+	b=D/I60Cuo7gEoq6Gi2uGw6z6E0CPLnpo2ciiBmj6P4anHs30+bmh/P4qPJOZcoc0Pr7/9
+	 Dy5XQEQ7/5USsaoJeKbZVV8VsqzPRfeVNdf1hcM8UopgWHcjqpE0Iq21i3HN2iou2AR57
+	 eSUmx1nuFkXgvyIwWDaXPGhnp6+cKFhPChkdloy8U8SkziZI6Iooi5221QJ8CV4f6Nz9q
+	 j9sP8ye9X8F/51sMBSK8aqGx9Yr+eMWktDQgLZnVd/wqk9Hq1+pwv2L+UdXOAiH17wGZ4
+	 djq4aN+lB+QEzWezhd2H6UsuJgRgB+itvszYjM1JEfSTvo6rAmQcBLYSBFIPWLZDwiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540785;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=HzppWyy2JA+1ChMiFTFNfHEhZSffpxAhR8c4Lp/k/4Q=;
+	b=Ycp0UFbrLEJViFAnQ2JAq6f/nKQ9Fzd1SVVeX6ZiV/WAuxSUcILJix0+xathrsas+sWD
+	 P5/fRlpjusGPwcwdAzFaD2007drbX0v9RF8exvhZdZWlZnf5Cpl4Flp+OPL+bYN6k0vPg
+	 arTPGg5Cthn4Y1w14jdc8E8641ErfVweV5CyRKqVit5rMN5RzX/f5iRickMljPuBPklKU
+	 r4iQUqMCTuyf7pBY9msBeUXsMunjYkGd1+EdUr61fmAVOLu+rzH7PIeZZET4N/cxnX/CB
+	 u3x8YOuJExTUqroa84QIl/6aEaPBXgnOtaCu+FPXHDZRf7oXNeyZ82mhTSr6GDdugFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goldelico.com;
+	spf=pass smtp.mailfrom=goldelico.com;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=RZ2D2QJH;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=7JRs2Izr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C679606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 07:04:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E9A606A31F;
+	Sun,  6 Dec 2026 07:06:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53E9A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKQV6a4W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E443F1F00A11
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 07:04:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796540686;
-	bh=0ZMIe8mksE/NtJ/EG9qaRtnhapfeiYd75wBwljqN7fg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OKQV6a4W395Ypwt9Ogp4HbBQVIbxdKOK7IA8X4UwvpBOSbTm2Z4fBRGvGDRsm20Vi
-	 ZGfv1Q4xsbj+JuxoVScKJfsyOAAdKquuPOwaOHOiNYu1gEZfHKzdqV+/GrY/Fq+ooK
-	 Tipvn4XbGzOfxPKYJLDzvomAOIfZxKmobFCzSdoT0YU739IxspCEV1ACOlRRK75ptM
-	 FhprokPAPUx/sRYKevfCwTMZamNQ7/IjQq9yv9CxbFU0ZwpQOJCIAf0un1ALgMFlXV
-	 faNfOcE4r61qbIfLhVscFHNC+e1crJVr1tLMlapdoNhCIrXbpmaW9P15t8s7cegHak
-	 nVQBDRWDZv54Q==
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55435ba668so82778066b.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 23:04:46 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGrk1kxjQa1Jgo0ik1SNtNzydSwLi0m38bR3law8ggXWNqi6VUrLDmUJH55ytjgmM9MbGr1TeIB7k0l1fo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z80karHcW8n52aZ6g8iZ7Gr4M6K+eo8QX9c6IJwzy4Xl8GjPCNz
-	+qYRJ0s7fIe3csHK3V03BF8Y8qH1d3yhM8Otfm4EiBPiJOdSCSb5RCOd2xxyV3fGo49W5JNIOuK
-	a3V9i449Vh4n4QsPxnccuqIog838Bg0E=
-X-Received: by 2002:a17:907:60c9:b0:c51:c6e1:3cf4 with SMTP id
- a640c23a62f3a-c5261ecb436mr454322066b.6.1796540685542; Sat, 05 Dec 2026
- 23:04:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=RZ2D2QJH;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=7JRs2Izr
+ARC-Seal: i=1; a=rsa-sha256; t=1796540760; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=KYGwF6nXbgkjWARRFtq5rembKXotg1AGD2mZWpL5d/fHZaZAFZy/GTR6TJrdUymu3S
+    TyBKjehixRKDs+SjkC5M87JNLGffPTxqcHtYEdLI7twsJaF/vV2nnjFUFFE2pvkTuv/v
+    EV3XNr+koP3/6VDJdZbxFGAJK3JKyOeTCNtix6bIYw1uOach2duy4ZuoHGKzctzAD0Uu
+    A67mbWq8Yo7Rl5IUTHocTVgvhl24Z77Ew9F5VHbW+zSS4y9GFCZC+ZYE4LIw2nRGPa5u
+    QruoDdKMSsU8E6eRBy26gjIWgGNE3PnElpBn2QHhNyA879BKw3IiZTQkKA972NCRmVAG
+    QiQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796540760;
+    s=strato-dkim-0002; d=strato.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=HzppWyy2JA+1ChMiFTFNfHEhZSffpxAhR8c4Lp/k/4Q=;
+    b=C6Xrkp96cBAAT1U7MlO00n+KswtTFJMKmdStc5Ro8xyuaItVd0ao9fPaAZmyjh0il5
+    WZIbRIApYmDEnjgh7YM/u5rSQVRECLquRpyq4DMrEbr9+RUh6r53fLl2C6kBblFCqLzN
+    09qAAzVTYMqEOF/Y3p0fTQsWmHu0adBKY1CkjooClxoZk1WuFqhXqIbVmBPMgJjG5FMP
+    oDS1wz5ERiFZZSNZLKKp0s5LlFSws3zxm5i6vpzZSJkeThk1fvzuZ/ZqayZnCacrBslj
+    eOSbcp5ss7jyxGrbuRKk+37hbeU1cMvkPM1DrzWg0ESZqZXJiTLFnPnx/KI9ZvKCNhZc
+    SwBA==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796540760;
+    s=strato-dkim-0002; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=HzppWyy2JA+1ChMiFTFNfHEhZSffpxAhR8c4Lp/k/4Q=;
+    b=RZ2D2QJHnqbAsrCz2tM7jm0rNR08ZGyIale6V1vlVh8CuWGTWjDjp6T5iI6xXTsY+/
+    0FO67Q28r3xSnAgxOCqwClyr9oMQdQBTtciLy9pRMJqJPYkaWVUrV605/YwD9feO295C
+    uSg8DvYf9PnsMXPW9csL1vOkFXgmS8KrfC4b8uozTDTmy2KNWtFMvz0fQL0Fr0VMGOal
+    d/RiWibYU1DPWdgr/lOv/NBN+hqnwhrmdqjmehcK2XbgP9tE8zAvjREvfXuca8IIXi7V
+    ag7npbXDKZdtQe/dptQm1s1vfmarESJ7LmrDovRZTtzTkk3/lq1+9DxvcB0MDhssx58s
+    mPrQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796540759;
+    s=strato-dkim-0003; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=HzppWyy2JA+1ChMiFTFNfHEhZSffpxAhR8c4Lp/k/4Q=;
+    b=7JRs2IzrJJTvqNbOIpDyboYLJIwH5wh7vgBkl0h4XX9ZILeV+ic2wSWKMox8UULDoR
+    oZXQ3kc8pL+VezO3RmBQ==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrS2JoMmsiNASEHg902U7CwF9u7ujScEnOV2g=="
+Received: from smtpclient.apple
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Qb56a22B675wss8
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
+	(Client did not present a certificate);
+    Sun, 6 Dec 2026 08:05:58 +0100 (CET)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,95 +93,82 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <ksmbd-match-pattern-overread.20261205@iiitd.ac.in> <20261205195745.508424-1-piyus@iiitd.ac.in>
-In-Reply-To: <20261205195745.508424-1-piyus@iiitd.ac.in>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 6 Dec 2026 16:04:33 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9GQDecLjuzH2v+fDUijDp6FSBj2_99hOhHY8ryPDDTvw@mail.gmail.com>
-X-Gm-Features: Aa3M54poOxLMHLcAb-Vhx0cXUE1daWsLw6CnrBUYQUaQ1VJ_6YWX3ngZ-M-DECg
-Message-ID: <CAKYAXd9GQDecLjuzH2v+fDUijDp6FSBj2_99hOhHY8ryPDDTvw@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: do not read past a directory entry name in __query_dir()
-To: Piyus Kedia <piyus@iiitd.ac.in>
-Cc: linux-cifs@vger.kernel.org, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
+Subject: Re: [PATCH v3 8/8] MIPS: Ingenic: Expand Kconfig by MACH_JZ4730
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+In-Reply-To: <axPcHvvn17dTTW0t@alpha.franken.de>
+Date: Sun, 6 Dec 2026 08:05:27 +0100
+Cc: Hunter Laux <hunterlaux@gmail.com>,
+ Paul Cercueil <paul@crapouillou.net>,
+ Paul Burton <paulburton@kernel.org>,
+ Pengpeng Hou <pengpeng@iscas.ac.cn>,
+ Takashi Iwai <tiwai@suse.de>,
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+ David Heidelberg <david@ixit.cz>,
+ Paul Boddie <paul@boddie.org.uk>,
+ "Maciej W. Rozycki" <macro@orcam.me.uk>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>,
+ linux-mips@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ letux-kernel@openphoenux.org
 Content-Transfer-Encoding: quoted-printable
+Message-Id: <4D81BABF-A4F7-43E9-8E04-24582943907F@goldelico.com>
+References: <cover.1795886445.git.hns@goldelico.com>
+ <fb77b09fe64aab86a81aa139e3dfe30d955cc07f.1795886445.git.hns@goldelico.com>
+ <a8706b933ed64eee14bcceaccda292a7e2ddf0a2.camel@crapouillou.net>
+ <179606858453.2075982.13438930379264622106@gmail.com>
+ <034CDC5A-2A58-494B-B2E2-568FECD96711@goldelico.com>
+ <axPcHvvn17dTTW0t@alpha.franken.de>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+X-Mailer: Apple Mail (2.3826.700.81.1.11)
 
-On Sun, Dec 6, 2026 at 4:57=E2=80=AFAM Piyus Kedia <piyus@iiitd.ac.in> wrot=
-e:
->
-> __query_dir(), the iterate_dir() actor of SMB2 QUERY_DIRECTORY, gets
-> each entry as a name and a length, and the name need not be
-> NUL-terminated: ext2, ext4 without dir_index, xfs, btrfs, f2fs and fuse
-> pass a pointer into their own directory buffers.  Three of its checks
-> read it as a C string:
->
->  - strcmp() against "." and "..";
->
->  - ksmbd_share_veto_filename(), whose match_wildcard() walks the name
->    up to a NUL;
->
->  - match_pattern(), which is given the length but walks
->    while (*s && len), and decrements len only when a character is
->    consumed by a match.  A mismatch after a '*' restarts the comparison
->    one character further on (str++; s =3D str;) and leaves len alone, so
->    after a mismatch at the first character of an attempt len
->    overstates what is left, and the walk goes on to a NUL; after a
->    partial match of two or more characters it understates it, and the
->    walk stops early.
->
-> On ext4 without dir_index, an inline directory's names are emitted
-> from a kmalloc()ed copy of the inline data, and a 48-byte name ends at
-> the end of that 60-byte buffer.  A search pattern of "*Z" then reads
-> past it in match_pattern(), and on a share with a veto list such as
-> "*.tmp" any QUERY_DIRECTORY reads past it in match_wildcard():
->
->   BUG: KASAN: slab-out-of-bounds in match_pattern (fs/smb/server/misc.c:3=
-6)
->   Read of size 1 at addr ffff88801bbff8bc by task kworker/0:2/55
->   Workqueue: ksmbd-io handle_ksmbd_work
->    match_pattern (fs/smb/server/misc.c:36)
->    __query_dir (fs/smb/server/smb2pdu.c:6841)
->    ext4_read_inline_dir (fs/ext4/inline.c:1539)
->    ext4_readdir (fs/ext4/dir.c:165)
->    iterate_dir (fs/readdir.c:114)
->    smb2_query_dir (fs/smb/server/smb2pdu.c:7034)
->
->   BUG: KASAN: slab-out-of-bounds in match_wildcard (lib/parser.c:290)
->   Read of size 1 at addr ffff888048c3823c by task kworker/1:1/53
->   Workqueue: ksmbd-io handle_ksmbd_work
->    match_wildcard (lib/parser.c:290)
->    ksmbd_share_veto_filename (fs/smb/server/mgmt/share_config.c:370)
->    __query_dir (fs/smb/server/smb2pdu.c:6839)
->    ext4_read_inline_dir (fs/ext4/inline.c:1539)
->
->   (both: 0 bytes to the right of a 60-byte region in kmalloc-64,
->    allocated by ext4_read_inline_dir() at fs/ext4/inline.c:1439)
->
-> What lies past the name also decides the answer: in an ext4 directory
-> without dir_index, "file.txt" followed by another entry is not listed
-> for "*.txt", because the walk takes in the next entry's inode number.
-> And the miscount gets terminated names wrong as well: "aaab" does not
-> match "*aab", and "aaaaab" matches "aa*aa".
->
-> Make all three checks go by the length.  Use name_is_dot_dotdot() for
-> "." and "..".  Add ksmbd_share_veto_filename_len(), which matches the
-> veto patterns with a copy of match_wildcard() bounded by the length, so
-> the veto rules themselves do not change; the open and rename paths,
-> whose names are NUL-terminated, keep ksmbd_share_veto_filename().  And
-> bound match_pattern() by a pointer to the end of the name instead of a
-> count, so that restarting the comparison needs no bookkeeping.
->
-> We found this with a syzkaller-based fuzzing harness driven by an AI tool=
-.
->
-> Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-> Closes: https://lore.kernel.org/linux-cifs/ksmbd-match-pattern-overread.2=
-0261205@iiitd.ac.in/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-Applied it to #ksmbd-for-next.
-Thanks.
+Hi Thomas,
+
+> Am 05.12.2026 um 10:40 schrieb Thomas Bogendoerfer =
+<tsbogend@alpha.franken.de>:
+>=20
+> On Mon, Nov 30, 2026 at 09:38:41PM +0100, H. Nikolaus Schaller wrote:
+>> Oh great!
+>>=20
+>> It is just a little misplaced in this patch (jz4730 kconfig, and my =
+fault to add it to the notes here during editing).
+>>=20
+>> Will check and we can write an update patch (or the whole series??).
+>=20
+> So should I wait for a new series ?
+>=20
+
+No, please go ahead with v3 as it in addition solves some concerns =
+raised
+a while ago by Pengpeng [1, 2] about missing MACH_ definitions for =
+pinctrl.
+
+The misplaced notes in patch 8/8 belong to patch 5/8 and do not affect =
+the
+actual patches.
+
+Hunter's benchmark results are very helpful. In the meantime, our =
+ongoing
+investigations into XBurst II and X2600 stability have also provided =
+some
+additional insights into the CCA settings and their hardware-specific =
+semantics.
+
+I think it is better to investigate this separately and submit a =
+follow-up
+patch once we have a sufficiently understood and tested solution, rather
+than delay the current series.
+
+Many thanks to Paul for reviewing the patches and to Hunter for the =
+additional
+measurements!
+
+BR and thanks,
+Nikolaus
+
+[1] =
+https://lore.kernel.org/all/20260625060959.17290-1-pengpeng@iscas.ac.cn/
+[2] =
+https://lore.kernel.org/all/20261203040116.70981-1-pengpeng@iscas.ac.cn/=
