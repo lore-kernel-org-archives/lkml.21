@@ -1,63 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796595358;
-	b=wuycit58ZYHB5EXJo+CqnJy8NbxjeggTHKswyfk7VuWKDdjuBsAScLsUHPLFlamboptf
-	 DwdSY5+aRtdHU2H5+dhhMEc1+i4y6ml5mbQOZ7q6WjGgRX9P6BQcAV62lmpNodWzuDtY9
-	 oRfSnWtJDoS03kTnXpm6oe16rX2brrCj/xHw6k8XyHvJTcsWGx9oEbdnvh5zSaeNSO3VL
-	 WeXUhI4L9lwQS2Tt5VCKL09uWC3ZbYPinHM6Xjv3T5xFL+NWeV5eIXsWrYFtXAKymEnbH
-	 7GR9r+r9s6a8MOZHZERhukAZPRdMfi5sJhxnPKAvYVg5vDMvNTLwAun0SBxJ6FJIRRQ==
+	t=1796595381;
+	b=Yc8WfnMl/D5bAO0IiFbYlOCtEm0TAswhd3SKMtEtS4JVvxjc56h3zj5dIKV5EwkVCzN5
+	 9s6qnDBRJIubHaCAXoJnfAZjuFwxfYbjQ9FdrtvOvUOdpNou3lkE0pnS8/6os8DLxZQzi
+	 lZXwGciY1+FFPueSHY/I9XvLsqAyRDheG/bI1lQ6al+w+bValcOgNbh8NW0RdeBno8Rqq
+	 VBjpzkcNIB81KJuOyQtjpfG1AicSm7RI9QEbvQBaQ4vZ+C/daAO9KT2OF0dZWhSD9uRg9
+	 /QF9Pr6zYtT6r8y2KpySSRxkqqsLABZLj7t2vVH9yCoUxMAG1eboMSsTNpvTGUaW4HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796595358;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Last-TLS-Session-Version;
-	bh=9bdhdNdH8RU9jHABvHw233wCqWmMpVoylB4pJD7yuLg=;
-	b=qSCEKI+mUKK3UowjMoTclnLwvpLkbQgQobt5Jod8ph6NkFxE9pLW/MBfB2nE7zGuMG8C
-	 C8vneKV/UzANheVmuIk9JWT6kloTSH18UhcIUY0YVFvDCmI5FxHn97nEotmSeGyZMwEQW
-	 kTQEhlMYQFC2HNc/l4F9tAUjDhRJhj/2WS772lIK8lt15873Eh8z0Y73+WzfHxMvpZjhQ
-	 n1C+9hkltJNurVBAXBIyV47dgIX4cF5xP2NnxbnpWx6x4tUGyINpo7nPOpN2TO7Ynfwog
-	 0A69P4N0uo7/Hxoir5AwHcTze8x7su4d9VQQbdxX/l9g/GSsdNdQ1XOOizqoStJ27nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595381;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=icm3bkDLH0zM1gSWiUdyKfECauhOn03y3GFLKe5+Z9k=;
+	b=MTsL7iRyYzeE1uorq/du2rAcCnBoK3tDoVDUbfovpyEjxyTV3XXd6ZsDZaQIyu4zGxk5
+	 Xy3GQ5fhQYZ4zu2Gugzjgh0YfNKmnjyaWaZfWAMt5rxOM83f1MZd1Ug4Jeni07Ni2pcog
+	 9MoalricxbwHz3Rzt5LP6DrrVs/FMQ2h1o9ScBXD0xN8/5W3fwvJfcpG6DFEyQFz8Iadp
+	 QGNEybisL9Nxnvvh27fZIueKs9Le997BiwAGITjjlLPaEhnVghvL0fggKPjbEPI6tqFO3
+	 e3+WtbDD1jRGpvph08OM0Ericu5PF5/j753Wi4dhzdMxI8Jzkd1h4czig1cIjuTJ9Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=hhgez0no;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yu4X9Prs;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F24E6606A31F;
-	Sun,  6 Dec 2026 22:15:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F24E6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E296F606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E296F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=hhgez0no
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A02EB110F1F;
-	Sun, 06 Dec 2026 23:15:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1796595345;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=9bdhdNdH8RU9jHABvHw233wCqWmMpVoylB4pJD7yuLg=;
-	b=hhgez0no2EC3faVrQD3gbDm0EXRpdrc5lkRS19h0/QUbanHwUWF052JatQThaeRHruuOE5
-	nuDXY3RgMLLpLyligUR1NeVvc3yIuaXs7YDlhPCpt0DzEArFTX0TYO2xvn0GKbtMmOg/rX
-	RgPXnuStw5xwXkmKhiwlzUBfLTnP4BxUVGqnAEB2yVDhj5hLvw4HyWX2F4IHlnV4tHIO6g
-	bg4Vt9PsSJv91l6AU6vh7DmeuCfhAoOGLT5CNbH9o50U8SLeYrhzJ5OsjdruiJ2mDdL/vb
-	Fs2zPVsoZ76KDktUOTDSLi9D4PA2A8vjiTyWVEcH51aYtZPfJDwS4LU0l1dP9g==
-Date: Sun, 6 Dec 2026 23:15:41 +0100
-From: Pavel Machek <pavel@nabladev.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 7.3 000/742] 7.3.8-rc1 review
-Message-ID: <axXejSDJeFUIlhiX@duo.ucw.cz>
-References: <20261204100635.034361255@linuxfoundation.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yu4X9Prs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796595380; x=1828131380;
+  h=date:from:to:cc:subject:message-id;
+  bh=icm3bkDLH0zM1gSWiUdyKfECauhOn03y3GFLKe5+Z9k=;
+  b=Yu4X9PrsrUjRSCPwk3QUph8TzNP1AhBwtGE2hn3CXm8sH8oOKLjvrFBy
+   JEYEgNjdZFOoUo6r5ehAOBCGx0PLE3buuqZ/i+5dbKL8FB/gU52x+7TBR
+   ul6InssT7/bJXpeVf4tVlXHJ45UXTNVTD2InsgmbR6C6UvunGZVPjXElG
+   wBA+6AKBWAI4cYKfZ7eLmKUgQrRPpBqhYz4eym1/ThZV3dM9GFOEU993+
+   ZO2VHZy0/i2B5xAFTcXM4Yq9dQZrOSZ+Pilunaf3QBsAev1+9qR2Ip/OK
+   sw5PEjG7ivDKepzQW6NlzNBPRJ80jHzZ3qw3ROup7rjw5Qi/HxjFCFlT9
+   Q==;
+X-CSE-ConnectionGUID: pKXssg99T1GJMaw7CiYNuA==
+X-CSE-MsgGUID: v27WYjIhT3qVkBSDCxwI6A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5479435"
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="5479435"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 14:16:19 -0800
+X-CSE-ConnectionGUID: eN+8+uTNS96JM5QbWOvITQ==
+X-CSE-MsgGUID: FqL6gC5xRO6CtWbL/8bYiQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="14462759"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa006.jf.intel.com with ESMTP; 06 Dec 2026 14:16:17 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xaKWl-000000005DO-23J6;
+	Sun, 06 Dec 2026 22:16:15 +0000
+Date: Sun, 06 Dec 2026 23:16:01 +0100
+From: kernel test robot <lkp@intel.com>
+To: Igor Velkov <iav@iav.lv>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ x86@kernel.org, Thomas Gleixner <tglx@kernel.org>
+Subject: [tip:timers/core 43/47] kernel/time/alarmtimer.c:66:26:
+ warning: unused variable 'wakeup_ctl'
+Message-ID: <20261206231130.vPgxytQj-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,42 +80,40 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="Mv7PlIwxIxD0K8mW"
-Content-Disposition: inline
-In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
-X-Last-TLS-Session-Version: TLSv1.3
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git timers/core
+head:   cf991ba56293172546a929eac2ce2a40d80975b4
+commit: c82831781ec2dca16e0474cce9ef2858ec0d5d8a [43/47] alarmtimer: Replace the freezer delta with per type expiry times
+config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261206/20261206231130.vPgxytQj-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 41615e87e7aabd6a85e3cb2f1bbfaced36e0f9fb)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206231130.vPgxytQj-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261206231130.vPgxytQj-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> kernel/time/alarmtimer.c:66:26: warning: unused variable 'wakeup_ctl' [-Wunused-variable]
+      66 | static struct rtc_wakeup wakeup_ctl;
+         |                          ^~~~~~~~~~
+   1 warning generated.
 
 
---Mv7PlIwxIxD0K8mW
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+vim +/wakeup_ctl +66 kernel/time/alarmtimer.c
 
-Hi!
+2c988df1fc8c35 Igor Velkov     2026-11-16  65  
+2c988df1fc8c35 Igor Velkov     2026-11-16 @66  static struct rtc_wakeup wakeup_ctl;
+b6b3b80fceb175 Thomas Gleixner 2017-05-27  67  #endif
+c008ba58af24dc John Stultz     2011-06-16  68  
 
-> This is the start of the stable review cycle for the 7.3.8 release.
-> There are 742 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+:::::: The code at line 66 was first introduced by commit
+:::::: 2c988df1fc8c35cf406f25cd22fc673f0b4f53a7 alarmtimer: Move the wakeup state into struct rtc_wakeup
 
-CIP testing did not find any problems here:
+:::::: TO: Igor Velkov <iav@iav.lv>
+:::::: CC: Thomas Gleixner <tglx@kernel.org>
 
-https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-7.3.y
-
-Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
-
-Best regards,
-                                                                Pavel
-
---Mv7PlIwxIxD0K8mW
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxXejQAKCRAw5/Bqldv6
-8uPJAJwKlJ6po5M69c10p1SKtz9mmr9+lgCgn1tNIOhFDxSJZcZHZ2LkZhKYRDY=
-=rYAB
------END PGP SIGNATURE-----
-
---Mv7PlIwxIxD0K8mW--
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
