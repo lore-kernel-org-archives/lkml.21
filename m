@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583667;
-	b=WaJmtderPGbAcyxGezT37IQfMpJJCLYi7pv2B1Mup3MREHmHpVzLTGgGHQ51wf0TY+WX
-	 1CW5rTVJ/4xkdF7b39461bONynFw5CFnjGbAwFLRu8qLwyjiu/4Tchikib/hSHLfSzw1F
-	 BFOKkAGTvIJZl8wt3OGW/3yF2Iw62i4pjRcZwFvnilnUZC0SMkDs1vRzMUWLP15w+zyKs
-	 X5cPHNG8Tku94mdXYVTIIfwlNvqf7l2rF3TS3UeI6Hp8ZUtkDlrFJRg9SSsyeu4U9FEl9
-	 TH4SZ/lZ/ws4MU+M3+IIigct9fkpfYabGBukjohUeYSdU1cTjZiJudFQD4kItG4tsAg==
+	t=1796583671;
+	b=dcV9uke5bUkxN57moYx0NX8pGAksOfdnmD+aLe/bvgsyBgRIO/R/9XQ2vhjK7O7k482Q
+	 B1pIOUXBVebxrS/SmpTNF4EQaTWD2OkIFu8jX7aOhJ0oanQ/0KJt1o1pCzoNRf3IgPPmQ
+	 KVsXuqE+1PaRloGKbF7x1icf03C/LZH6fuMXU8qp1oxYS0gPN2UUO2XyaXUHbvkRxPIOw
+	 h6bq/zdTve/6iyzkWkZlcykO5fdh7HJJ4GY4MjWFg2Ut7p/Ud88pbRGLq/dm25jIuFQ1K
+	 k6FfhHXlXZZK1yuSgVnRRwFf949GFltBBQVTbMR84xPpNyp1K32x8HzmOhCu2CYAJfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583671;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=Hx8GuJszL4bA30BeqUhzrHyDsPr+z0ESy6Iu/4rN2xY=;
-	b=U4DHHf4AtyOyq80XLRa2Pkh+wvtSFSkgnG129QrQvvkUIKHkMDS0fw7WsX3tYqPg8eFG
-	 EfOvKq2x+H5xAgRXeTSRORMLMDdaxvT9Tv0dQyPtNTPAL0LaOMYn53gJn1+uKGdtXbukA
-	 k/ZR69yatzy7OjYOuCVhkJrxAeLp9++CzcEXCwQohErK5GU3uIrUIcicPn5457NJXOLJv
-	 +WqYeybtnyi0dCq+RYRgEXK1DTmU9sX/59SQWPQwKibZXKEOV5sXSzPWfhQtISmrrm3bd
-	 uoKqDxlto7D/TVrxTC+cOsQd6QDGjqsC2Z8isnDRiVLJS743+lNS9hxtf3O2XQQMPig==
+	bh=BgI+G9hE9EV3S2at9eBBqDvbDRn3hSDOxgUjzlTKJk0=;
+	b=uy1EFGc/NRXzJ8aMtkt6sY4JP2Z9JcYePAUpK9iHtD1YY/dS0FkjMS/s8r8zs+FUFYcC
+	 uXJ+MbJ25cXjiXFua/xPkTxDWo/7WaTJZtoq80ugD9E13h9GwVjuVvf2grPfFBbP09K0f
+	 znuKhW1A4XOrfZxkklYUlgbr7gdGsJaRTu89iZMX++ykGHlePFZmHvvfuhOeTuskV04nx
+	 c9ICVJMB1DzU5YWzYCkn/4wvN57D5qCp1+ZNV7k0004swjh8rnMgvzPaJeZWJOcyPfiU/
+	 HNj8gvxeOY6GNG4y17n2kJhc+5GbAkaQluV6tDIkkKqHKRuEMj/cAN6HhiumMNZH5LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PR6d2yHD;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZYgK2jH1;
 	arc=none smtp.remote-ip=74.125.82.200
 Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F37606A682
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:01:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8F37606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776D0606A324
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 776D0606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PR6d2yHD
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38531c1a566so7856720eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:01:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZYgK2jH1
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso4503715eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:01:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796583666; x=1797188466; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796583671; x=1797188471; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Hx8GuJszL4bA30BeqUhzrHyDsPr+z0ESy6Iu/4rN2xY=;
-        b=PR6d2yHDQ9lZxldlweJFaFOHf5vflz+vf0rNXVnRCMGmfaDnhMHlt1N3slqePy5PiM
-         k0dBftDPLAg9tF0+zC+jYfKxawWtTk2sFMCpZcQSnrz7lhPBItmxEsIqQKRc8ZpkgeYQ
-         AG01VQ6eCzTucTnvNNCZPPS75qSaLYf7/BAASyT1UXu8qt2SHiq9cRKHa1WZUEz1U5np
-         e67Go8fo8iYJ6/VMm59TsImrwSSLTuiyHt1+hbIUqw0sbCWC110iwGTyiG6k5PwbEmQ7
-         8ECBRa9zvZ3zAFDhYHUx0ui55gC/dtfxd3IL+7TK2RtwRzuXV1w+yOS97BvjsQmBYiZz
-         bqfw==
+        bh=BgI+G9hE9EV3S2at9eBBqDvbDRn3hSDOxgUjzlTKJk0=;
+        b=ZYgK2jH1c6MoeNuRrm1YR2ActVkUnpVvGMBLUtwFcDB3CYyVO0SaBj4T5EoD/eEudR
+         XRktqPp6cQ4kRml9E58TcGEjekuTlk2EhZt+BwMaX93T58KNukZQV+OO+WNSr8QLy3Sz
+         3h3QO7IWY/3mIFD2RpIZ1KlIJ9qDto65wG33SbN7P9bv7vxlSY5TlKsnyEiQN2Ts2cZi
+         nkRA10tdHKC4obGGwuqKQhvoNy4VSx/O9km80e+metb6uoVbC3qaiW+32GdviQKiUVUB
+         zvEGiLxgJjzrY1GKK9XgZ2LlZ2X6pIoxLwHFGH5stFvKoKh6qzPffap13lr1v03UO40i
+         jrVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796583666; x=1797188466;
+        d=1e100.net; s=20260707; t=1796583671; x=1797188471;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Hx8GuJszL4bA30BeqUhzrHyDsPr+z0ESy6Iu/4rN2xY=;
-        b=lgaoD5rHbizlp+SnFcGBwLSiOO0TEbHzjp/wAFZc6XTcS0YTVMX9mAl1ONmhQgNNrs
-         dUQV7Th5Vo9NVfvLv1SKtqDDJL0sGc//YyR12VeZGv1vPjJhMu+Sp2pQOoXSZ8e+B0Ay
-         x+HfT0rQO2VUeNoy0pHg+e+YNs4WjeiJ9IcBYSUAAicERH0KTIHbZPdvTiS0o5bEs5Cc
-         bn1UIXlsS1pZEpPW6GxTJYQcU7GCgHKHzsE5wlx/zDyn3CyjNpNbN4W0Fbv2/B+mJg6l
-         OwgBZLp9frgWKJoKlNn2Z/Lpr6t3jRoSCc0pkUeJIMiyyMRQz3MqhMPqjGZUSP1BhDl1
-         imVg==
-X-Forwarded-Encrypted: i=1; AL+hErGUBHgD/raOurmw9NQjIVr/PDWkXA99CLqn+SH3+AMEix+vR42DDRH676QafTvgbok8pR7GO4dXQw/ju/g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEj2JKADWZqDPiZ8+caSSPKSCTdZqoBj3wBcvXIqcc+f8oaW5Pw
-	yJdYF9VYtrg4OhPlUE0n+eWb+eZeRHbhiPwWeBr6pfuQNUrmr5YDQ0AU9lKIR9fnZIpFbjMUmB1
-	SZtKOxTUgdA==
-X-Received: from dyvt7.prod.google.com ([2002:a05:7301:d807:b0:386:c50a:cdf0])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:23ca:b0:386:a915:8b97
- with SMTP id 5a478bee46e88-387521537c9mr8783655eec.27.1796583665513; Sun, 06
- Dec 2026 11:01:05 -0800 (PST)
-Date: Sun,  6 Dec 2026 11:00:43 -0800
+        bh=BgI+G9hE9EV3S2at9eBBqDvbDRn3hSDOxgUjzlTKJk0=;
+        b=YP33SPJiRA3S1ea02rli7XzKEfyzrUFPO2+zmGpQ07SPon7PdLVFsuAvIZJC/fO70C
+         KWnTlAg4ADgCcJtxyx7lAGEJBbzqAspZ6lUx6siGWHugg2IZXnlc91HknG9NrLsiJKBz
+         Z3cAHJPrF4zFTCLjMLDuJHeKnhaJFdbQdO+Tez4BJ21Ql6ABHDktrjOjBGQ9fQWDAnzU
+         WReqmqq/e2L6U/+CNT83ny6A8jNNRhkDtkQcE/bdGyfsGe4apIc/k8tQy1+KI0QulVVC
+         K/E151v7+LHGqb2ppX1c+0u5W1gU3ciid4T3JcXr35o1Jg7Xp+QNZiN4yS53+nzvaBen
+         BjwQ==
+X-Forwarded-Encrypted: i=1; AL+hErEXxW9VyBScXZR/L7HqPYaJ1tzVz614lh/eHtIUBgWxM+DiHtwsckSwlK8zO/PjFJiR0L2JXxKHx0nlaKU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNVb5phrnM5fGGFVU5xgXA3gGklv7bKoAcWWQhmdTNEJPuWsaM
+	zVPbmRnI4WDGJFFY1KWXwEmvXjIa5elUVLqbJjx8pUbZycx/EhinUIRk94hVAIz5NpGvHvZp2Fj
+	L4dnLrHIjEA==
+X-Received: from dycmb8-n2.prod.google.com ([2002:a05:693c:20c8:20b0:387:717e:6b6f])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:ed85:b0:387:43ad:1d4c
+ with SMTP id 5a478bee46e88-387520b0abbmr11173045eec.7.1796583670221; Sun, 06
+ Dec 2026 11:01:10 -0800 (PST)
+Date: Sun,  6 Dec 2026 11:00:44 -0800
 In-Reply-To: <20261206190053.3584-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261206190053.3584-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206190053.3584-3-irogers@google.com>
-Subject: [PATCH v12 02/12] perf callchain: Use deterministic DSO comparison in match_chain_dso_addresses()
+Message-ID: <20261206190053.3584-4-irogers@google.com>
+Subject: [PATCH v12 03/12] perf test lazy_load_symbols: Normalize vDSO temp
+ path in report diff
 From: Ian Rogers <irogers@google.com>
 To: Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
 	Alireza Haghdoost <haghdoost@uber.com>, Ian Rogers <irogers@google.com>
@@ -93,59 +94,51 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-match_chain_dso_addresses() compared map__dso() pointers directly with
-left_dso != right_dso and ordered distinct DSOs by raw heap address
-(left_dso < right_dso). This has two problems:
-1. Under REFCNT_CHECKING=1 (e.g. ASan/LSan builds), map__dso() returns a
-   reference-checking wrapper handle rather than the underlying struct
-   dso pointer, so two distinct maps referencing the same DSO fail to
-   match in callchains.
-2. When two sibling branches in a callchain have equal cumulative hits
-   and belong to different DSOs, rb_insert_callchain() preserves
-   rb_root_in order, making perf report --children output depend on
-   allocator heap order (which can differ across runs or between eager
-   and lazy symbol loading).
+test_lazy_load_report() runs perf report with -vv so stderr prints
+lazy-name debug lines, and then compares stdout between eager and lazy
+runs. With verbose > 0, _hist_entry__dso_snprintf() prints
+dso__long_name(dso) instead of dso__short_name(dso). When a sample or
+--children callchain frame hits [vdso], vdso__find_or_create_dso() sets
+dso__long_name(dso) to a per-invocation mkstemp() path
+(/tmp/perf-vdso.so-XXXXXX), causing consecutive perf report -vv runs to
+differ even when both use the eager loader.
 
-Use RC_CHK_EQUAL() for DSO identity and order distinct DSOs by their
-immutable dso__name() (falling back to RC_CHK_ACCESS() only when two
-distinct struct dso instances share the same name) so the rb-tree order
-remains a strict total order while being deterministic across runs.
+Normalize /tmp/perf-vdso.so-XXXXXX paths before cmp -s (preserving the
+24-character column width) and print a short diff -u snippet if a real
+mismatch occurs.
 
-Fixes: ee756ef7491e ("perf dso: Add reference count checking and accessor functions")
+Fixes: 801c7c455acf ("perf test: Add lazy symbol loading shell tests")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/callchain.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ tools/perf/tests/shell/lazy_load_symbols.sh | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/tools/perf/util/callchain.c b/tools/perf/util/callchain.c
-index 4e4696cfa6d4..466bd0e4f4a3 100644
---- a/tools/perf/util/callchain.c
-+++ b/tools/perf/util/callchain.c
-@@ -772,11 +772,21 @@ static enum match_result match_chain_dso_addresses(struct map *left_map, u64 lef
- 	struct dso *left_dso = left_map ? map__dso(left_map) : NULL;
- 	struct dso *right_dso = right_map ? map__dso(right_map) : NULL;
- 
--	if (left_dso != right_dso)
--		return left_dso < right_dso ? MATCH_LT : MATCH_GT;
-+	if (!RC_CHK_EQUAL(left_dso, right_dso)) {
-+		int cmp;
-+
-+		if (!left_dso || !right_dso)
-+			return !left_dso ? MATCH_LT : MATCH_GT;
-+
-+		cmp = strcmp(dso__name(left_dso), dso__name(right_dso));
-+		if (cmp != 0)
-+			return cmp < 0 ? MATCH_LT : MATCH_GT;
-+
-+		return RC_CHK_ACCESS(left_dso) < RC_CHK_ACCESS(right_dso) ? MATCH_LT : MATCH_GT;
-+	}
- 
- 	if (left_ip != right_ip)
-- 		return left_ip < right_ip ? MATCH_LT : MATCH_GT;
-+		return left_ip < right_ip ? MATCH_LT : MATCH_GT;
- 
- 	return MATCH_EQ;
- }
+diff --git a/tools/perf/tests/shell/lazy_load_symbols.sh b/tools/perf/tests/shell/lazy_load_symbols.sh
+index 19f0b3c0e9f1..79d04442191d 100755
+--- a/tools/perf/tests/shell/lazy_load_symbols.sh
++++ b/tools/perf/tests/shell/lazy_load_symbols.sh
+@@ -136,11 +136,18 @@ test_lazy_load_report() {
+ 			return
+ 		fi
+ 		# -q would turn off the debug output, so drop the header,
+-		# which has a random tip.
+-		if ! cmp -s <(grep -v '^#' "${eager_report}") \
+-			    <(grep -v '^#' "${lazy_report}")
++		# which has a random tip, and normalize random vDSO temp
++		# filenames printed when -vv shows long DSO names.
++		grep -v '^#' "${eager_report}" |
++			sed 's|/tmp/perf-vdso\.so-[^[:space:]]\{6\}|/tmp/perf-vdso.so-XXXXXX|g' \
++			> "${eager_report}.norm"
++		grep -v '^#' "${lazy_report}" |
++			sed 's|/tmp/perf-vdso\.so-[^[:space:]]\{6\}|/tmp/perf-vdso.so-XXXXXX|g' \
++			> "${lazy_report}.norm"
++		if ! cmp -s "${eager_report}.norm" "${lazy_report}.norm"
+ 		then
+ 			echo "Lazy-load report [Failed ${mode} output differs from eager]"
++			diff -u "${eager_report}.norm" "${lazy_report}.norm" | head -n 40 || true
+ 			err=1
+ 			return
+ 		fi
 -- 
 2.56.1.915.g69d5ec7298-goog
 
