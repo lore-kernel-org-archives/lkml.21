@@ -1,94 +1,120 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598276;
-	b=JxSY09Nwsm3s77W2i1IM6ld6nftkJcIu8INZVRHp3Q2tyrcyyJW5d9pWryOKNPT4WNe/
-	 b2BOcTmOQMLej0GcHjI/N26VLUmUZ5rhWDzjuYXMh4ST6wInQqxmLm8oyw+nxkM4RHVS5
-	 PNpfeu+zTE/4UEwbzujofdRitwqCskSNuV1ef94x2AJ9q0ML3BlQX96QKdh3Qg5xc4UXd
-	 wa/a17mVnY95nBZLV+ueA1Li7Lj9i7Vguj5pMxnA2EpXn6Sk3SD5AKcDh1qWo2tcgMHN8
-	 3zqUVQAgoJdGNamyZYB9SMYIDF8m6dOTSqQY+mKWInX+LiCnKH8PJUBee35g8H4Eo4g==
+	t=1796598280;
+	b=buM/uEeKAbRds2LflQD3v3ggJJydXwONN6AGouVWxAnIm9uA5pn8cFUmQfHiZ8wRqBU9
+	 bldqUvi0QLzsuseu4ud1mc+ss3BUQskQQuhsqp/YlTHmWNB84XxL5w5myKxJPJ1NXuK4V
+	 3hjpz+D/rTiy1ZJxiBH+zqoRqocXWGX88VJnf+y46aHAdtTiBLZl9b2GHIbv0qBfa3+89
+	 CUNlpQ2tABa9XaiaLva2OzDGjeDwecp49RnylW5LGeHZt4eqWtdkFYYtt0Zu3mNFv+BlS
+	 3mRe08JEJz8XDV+d30/FT6qNoJkAuOVSXeFJ+yxCl//fSBJlwzwMgzLDVxblE+E2J/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598280;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cG01X/EVm3hrIb5WQAw4OG6nUQExNWcwYlOdPJSSZeA=;
-	b=JBzrCont61D7nfdggB99tIMO8UAWuHWsHJMog+I7Ieq8QXv7jeze6Q+EmebtgLQLCTn3
-	 P7fDO/TeoC0SDj4+sT2DP+DV3jFtCHt+ogQ8lQy1v2X0ZuueRmHhRDrkm9zlFAgBe+/YK
-	 Y7uKq5chwgKXfZJn9aL58ZTiL1EOlJkTJuPNEuxg8EerwTiZSj34FpOpXUqhbv7Y6bGp0
-	 zYsPSC6xVPz7XzOalaJNfzLSsytUpl1laIH93zkppzkX/lq6gBkRe8LyR1A2rP4OuNVCX
-	 MstzZt8rWroUOQ3oYBhn37jrCwOmlHVAZ5vVjzBTLk0MtvZmiwmGHmgE+Dgz7bB9LuA==
+	bh=Njt0NDBgplh3bt23G6LdvxD4iHMFx96j1BQ/j0jGY2g=;
+	b=u9ujaJMmjn7A3WTWlY9Wxewd5pGQUZnwj+FFIpfNOKWpid5WNuTS8f0HuAeZ1meKd3BU
+	 Ox3Xb7tLz7cOAYfc4u0e0p6KYaV1zMwRstKO3PJWA6Xqi7RUKgITNUm1qR0Uu1LhJOSsl
+	 RoOfmHPRf75h5mhlfFkVE4QV+w0RSLk2gzQF3TUalnmHGljfXMruU6GSl8uamLlyUAmas
+	 CGzcPZhWvL4BDucGfbde8BiGluxkMvUh8ChCRlc5Qn45brj2MRRvNttab0CD67YEAlO7L
+	 3v67lOajiTJ6ZyjpE+nLIaR0AWW8iDYCtiGiNS8kYwfAvCvCK9+0+Q7HzZu2VRy/szg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ji0TGjVU;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=pFsTODCX;
 	arc=none smtp.remote-ip=209.85.218.43
 Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C571606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:04:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C571606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B352606A688
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:04:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B352606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ji0TGjVU
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c516a574bffso426479566b.3
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:04:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=pFsTODCX
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5545be03dcso123196766b.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:04:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796598274; x=1797203074; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796598278; x=1797203078; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cG01X/EVm3hrIb5WQAw4OG6nUQExNWcwYlOdPJSSZeA=;
-        b=ji0TGjVUcjOKdsQwy8bNH01HgH5iZYiVbGXr7ku8l6G+FrBoU4xZjmDyWEvvfxATtU
-         i6YZvp5zUrRlfZpg+0dL/Sr9jYq5mnsYqyJ1t/PazX0Q2O5d9jLjb/uGacLNCIqzD7yG
-         ySD7gi9iyawnZ21kfEw3GgGTKc0bbqU06J5lj0GsbZa8d0qzm0NwPJZQYMVPX/QJ+EHM
-         edw1DVswQLEgqNY0RJ5yEoeGpBX80USARov9mh9VX43AyhB+Yx460AYd2k95qhAtDHFh
-         8TEqwD1vNyR33M4lBa1sdQgGoVMLUh3batDXFmgeaVxK799ti0zAK6r6kaMHzk0hUCbw
-         WCvg==
+        bh=Njt0NDBgplh3bt23G6LdvxD4iHMFx96j1BQ/j0jGY2g=;
+        b=pFsTODCXrjky9eJThvO9iGUnVe4NekuX+j9l1xbAyPbxt2UdgHWGb+Bg4OAl08pRyF
+         KoWa1uLOtx04NF4QUo8Y4iw5wPf01Z5yOJxyr+ii9MlZ24IagALnItb/5kKsBlay6dS8
+         OjFmszasBZU/xgqUlfeyLe+to4IDioWMZKG1pft9anR1rHJY6ugcIgFWm3z8vKKoM6an
+         Kr7JFk38wmUPVYttKG11kIuOP7nWeqr5PJ+AlJk4Xich8Q7w1xdvQLVccn4DmC9OtrIK
+         qXBo8CYY4IpCHSfDXgVdq5HKJfjscffChPV59e3b3jSq4yZPVu72akljitZrgLiFsuxW
+         0YHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598274; x=1797203074;
+        d=1e100.net; s=20260707; t=1796598278; x=1797203078;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cG01X/EVm3hrIb5WQAw4OG6nUQExNWcwYlOdPJSSZeA=;
-        b=vu2buaUepzeKj3MlzWUlR+bywft7RjkSPTnDL/Dh6X3tEw9DJzqgsF9Xgs4xCtb/lq
-         51JyPbIhHD9xBleFgXBF3QVQO31lXaXm9QqVl8C8xm4GkouLncNVwKV5+xZo7Ody+xxc
-         hyCHS7wRdpyS7QiGGIiepz8bGGkXdTb978W6hJhgso0oIXiFL4HspllpCKUdIkDRB6aN
-         GFrzicObX0TRFKpeabEnCDXUrnV1dtK7iYKLaAWDj3CTPtz/PJrhvsQK1iVIcOEFYBaE
-         nybTi7YgDgpMHmUPSzavPsEh1wEq37zlf/WkKVMBkJSdUAupMJq+28BZ2iIwI5OrewyB
-         +rfQ==
-X-Forwarded-Encrypted: i=1; AL+hErGYOpXGm0q7CNY30kIBqQthS2DxPW6z7p0f05fVmjucs29VgvWHLsGnE5rcK9udLaA2tc/9tWFYjxsYsP8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pVFWlDljwwX8KDd239X4F2WShPxfP41xwzEwU2BPbVkDp3i1+
-	FS9fn+EqPYNZYU5uI+UxSN0orpQiCqEnrHd2LQap1zLjsSyG3SKUJ2MoK8dvv+Z6BQ==
-X-Gm-Gg: AZFdTZekeSYUW0aa6FXy2PrfV3dNFIVbQsptscfkytZAD5yq0rdwa6jpN849zLI89zV
-	+jPJzaEKyFegTK9H4eOiyBQNHDrTwn6IgENVG/HXzjVcay5dnpbFvAHPgEpokN5CpT/lSfx88Eq
-	AZVNXmYU11GHwRZ5Gu0ra/DY6V/ytqvJgdi+XrAn3H6zRIxB8JDexmuO4STb2GdXh2v6wrSp3o+
-	1NWIMWGOwDay0dn8QTFLJBOLRNS43pMnchOvyuX068/rRxk9x3k3b2msG/AMvcy8ZDAkQZcLFdl
-	ykLrnZ/xvNeNsOk8a/Z1rt1HRJBRniyAp1o9zQ5FIdjFuQDnrkEijSR0PpQtNYkx33ErOBj+4Zu
-	YU0AfnGCtmbid8n6FPosmMdRRgn/EdA0Wn3C1NSxlse7UgvnnbhTEG6ZB1nPfFLP1fm/K5/hMwV
-	Cktr712olEox+2TDW4fHANqNPUFYP9INe5IPiKBwPHv50oj8bf75sqJxQC6BYvgCd85/d+g7dN5
-	PCpszVAfoPtW2jVOSuHUprTOSWfij0F0QfLXJI70OnOdIWUTMyCd8Q/9OhVlq1y8ZDRKI1T5Llt
-	jfzRsBOBAscfv+I3WtZl1UfP+WYb78Uglsj/sWEgha+WiuJSXTDxpy54Q2so19egh17MzqjU8EY
-	pLwfROvQNNiBA2nyA3kUvDujvTnEELPmYQIqzMYylis4/jZQAl/gnhbLY233yEmeMJwBG9BUjzg
-	mjhY33gFtFGOnOmczhN85tNr9DpcMxRYPu0cvWnMZkC0kYc2TbOPAurtYFWlJfI4fnblt2ksSWg
-	NSIEpHykQ8lrLHeDVTAqWEAzK8kKUabNhJk2Fq6nIxrXZCiSeYoJVQ50rOku+DQiTCj2nUYFaCZ
-	bSm3qz+iQrZQkEfAwOf02iMaMzSos98ar2vezDxvC7A=
-X-Received: by 2002:a17:907:8e08:b0:c55:5db6:a65d with SMTP id a640c23a62f3a-c555db6a796mr91024166b.41.1796598274592;
-        Sun, 06 Dec 2026 15:04:34 -0800 (PST)
+        bh=Njt0NDBgplh3bt23G6LdvxD4iHMFx96j1BQ/j0jGY2g=;
+        b=NDlsRDjRgEJsG94UYEgTgv1eX07/Ww1bRJs8Sdu0of4v1vgONNcgC825FepjULW3qD
+         nRFTO3twL5go4/n50DIhZu+cMGHFzXLwGBWM7DD9gTcDPs6HXIlPjENMZPnu/Ngp5VSN
+         9B7J28liAli920runhaDTOAdKwi3+Xivpi5cMiioc+MIciQS4d9yS61QcEaMTDP44gmH
+         0qY4txVD03YWCScntnV41BaJZRmQXX7U7ulDbOie8PWycgKXY2Din33psDx8XGGIk837
+         ERhmMz8EpREX0v1dTk6hQBkT182iwDR2lWzujO0vcutE9tUoCnzlMHU50jfpB1PzkKAo
+         AWnQ==
+X-Forwarded-Encrypted: i=1; AL+hErGDMczSxqjj0FdSgbGteF6J4H4yKFFXalMRE/+1c149hZuKBICJkcdzP4cq3JaRkJ/8KUNFz8u5hs+IvU8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7prDcD9Dq+ZprPARhsRwplPxm24FKorJkRsfLJeaWulsH8K2h
+	ROtIOb4kZ7aDzyTLB+NIi5u67g9xFMrd0is1dhcZSZVKk8F8MKQjxh32ze0+FbxX7Q==
+X-Gm-Gg: AZFdTZebQ9LHFpPbEL2rjUyssWNCAQONrbUUqJcpfD2v+irqhoKosz0Yxh7MPW8/rBA
+	TDeH1/FoebQzQ80SCfOm7cnBynlC0nNUDVGl0QWpemMnTU8FLYFuvYPDaVxRp6iPJCOBgFZ/i4Z
+	OPdJLFYoeoyit6f73nf4fryvrnsTm50Tp3qzwjD928dpJrfEToMJYy4OdPqM37oXLmPbwexSNf0
+	ZTsblRMMhp+EuWsTPh87LXfp1TinLa0l/sUQKSXbP01SPq2neeaO0YnpQTMUjVUGhUtvmAiwqdc
+	s/KyG41Cqn3cLVKOb/1J9NZGCOy8Ok8Vwmy0WDBQt4fDDzfNGU6sqJ0nFjvX7WxdpN3LDId/WKn
+	ELonrQp4kbL/mQ404CCjjvNLUOlZ8b7qaHuqeFO/ZHu7ZhUHgWrx5nfky/UUEOLHdAD8MKuabrq
+	58xuHWEJapAg2X7cHQiHLV0uwVGA2w7M9FqIsQxS+02rWTuPDdZTEt0ys/IKNuMNpxz77HIAnlK
+	tf2vf1cbalN13W4n8RZ9R5zIdx/XCpQqGvFmO/1zHHT1Y1R4enC8K72FyY1kvF2yFvQ7yVsfkwU
+	1GKC+2JDabr5g6Q4/Ke59W2btuSqRkGRivetJb8HYBKzVlpmN81DN/o9RR3TSEv7fzD4iwyu++T
+	1o3YJhHVB+uj7ZRC3ffqxLHDFmVgpXcW6b2F0DDKF6EP4YGHfq+FwZ4vlfxkNv4f9sp8+mPGxPo
+	VHSQtI80KHPJLOpAkAp7sNTFAQ2NmAJKrBPRBMmt/6CCxOxDbOQsxJFT0VhVZJKwtGIlcr5jwYi
+	mjk9PbjdY1BFBT2Bat17H5EPLEZ2Ffx/Lk0MvqrQtNNAMojIxHd9KhXygOlkZgpoqlX0UvtTcHT
+	5+eueOZlnA4dULUJkb1JPGmG9cSBXGjxiOI+/4eGnX0=
+X-Received: by 2002:a17:906:c110:b0:c55:61d3:383 with SMTP id a640c23a62f3a-c5561d30531mr44570366b.33.1796598277852;
+        Sun, 06 Dec 2026 15:04:37 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b4013a8sm371375666b.56.2026.12.06.15.04.33
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b75fdsm379513966b.3.2026.12.06.15.04.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:04:34 -0800 (PST)
+        Sun, 06 Dec 2026 15:04:36 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	ath11k@lists.infradead.org
-Subject: [PATCH wireless-next] wifi: mac80211: let a restart supersede a running reconfig
-Date: Mon,  7 Dec 2026 00:04:33 +0100
-Message-ID: <20261206230433.619549-1-julius@bairaktaris.de>
+	Florian Maurer <fmaurer@disroot.org>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Muhammad Usama Anjum <usama.anjum@arm.com>,
+	John Crispin <john@phrozen.org>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Jiale Yao <yaojiale02@163.com>,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
+	Muna Sinada <quic_msinada@quicinc.com>,
+	Wen Gong <quic_wgong@quicinc.com>,
+	Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>,
+	Aishwarya R <aishwarya.r@oss.qualcomm.com>,
+	Shashidhar Lakkavalli <slakkavalli@datto.com>,
+	Carl Huang <quic_cjhuang@quicinc.com>,
+	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
+	Bhagavathi Perumal S <quic_bperumal@quicinc.com>,
+	Ramya Gnanasekar <quic_rgnanase@quicinc.com>
+Subject: [PATCH ath-next 00/13] wifi: ath11k/ath12k: reset and teardown fixes
+Date: Mon,  7 Dec 2026 00:04:23 +0100
+Message-ID: <20261206230436.620621-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -101,219 +127,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A driver whose firmware crashes again while ieee80211_reconfig() runs
-calls ieee80211_restart_hw(), which stops the queues, sets in_reconfig
-and queues restart_work again. The running reconfig carries on: driver
-calls fail on the dead firmware, ieee80211_reconfig_stations() warns for
-every station state it cannot restore, a failing ->start() or
-->add_interface() makes mac80211 shut all interfaces down although a
-restart is already queued, and the end of the reconfig clears
-in_reconfig and wakes the queues that the new request stopped. Until
-the queued restart_work runs, frames are transmitted to the dead
-firmware, and ieee80211_rx_list() no longer drops received frames.
+Reset and teardown fixes for ath11k, mostly for PCI devices and
+WCN6750, and the matching reset fixes for ath12k, found by an LLM
+review (Claude) of the code. They were written with the firmware crash
+recovery fixes [1] and are sent apart because of that series' size;
+5/13 and 6/13 change ath11k_core_reset() next to the lines that 15/15
+of its v5 changes.
 
-wlcore, for one, gets there: wl12xx_init_fw() sets its state back to on
-when the reconfig adds the first interface again, a firmware error after
-that queues its recovery work, and that work calls ieee80211_restart_hw()
-holding only the driver's own mutex while the reconfig still runs.
+1/13: the IRQs requested before a failure in the PCI IRQ setup are not
+freed. 2/13: WCN6750 leaves its wake CE interrupt enabled across a
+firmware recovery, which then enables it a second time. 3/13, 4/13: the
+RX replenish timer survives the CE cleanup in the PCI stop and in a
+firmware recovery, and the restart work survives the PCI removal and
+shutdown.
 
-Treat a reconfig as superseded when restart_work is pending again, and
-document that a driver may request a restart this way. A failing
-->start() or ->add_interface() then ends the reconfig without the
-failure handling and without a warning; the interfaces rolled back after
-a failing ->add_interface() are not warned about until the queued
-restart adds them again. A station that cannot be restored is not warned
-about either, and at its end the reconfig keeps in_reconfig set and the
-queues stopped for the queued restart. ieee80211_restart_work() sets
-in_reconfig and stops the queues itself as well, since a reconfig that
-ends between the two steps of ieee80211_restart_hw() still clears what
-the first step set. A resume keeps its failure handling, which also ends
-the resume.
+5/13, 6/13: ath11k_core_reset() waits for every radio to reach
+ath11k_mac_op_start() before it power cycles the device, but each
+mac80211 restart holds the RTNL there, so with two radios the first
+one gives up after 10 s and reconfigures a firmware that was not reset
+yet; and a reset with a radio that is not started never ends.
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
+7/13: ath11k fails station state changes down the list when the
+firmware does not answer, and mac80211 warns on each.
+
+8/13: when the firmware crashes again while mac80211 restarts a radio
+for an earlier crash that the QMI SERVER_EXIT handler recovers (AHB
+devices such as IPQ8074), ath11k does not tell mac80211, which goes on
+against the dead firmware, warns, and on a failing start or interface
+add shuts the interfaces down; if the firmware is back before that
+restart ends, the radio is marked wedged and never restarted. 8/13
+requests another restart at once. That mac80211 then ends the running
+one without warnings or failure handling is the mac80211 patch "wifi:
+mac80211: let a restart supersede a running reconfig", sent to
+linux-wireless with this series.
+
+9/13, 11/13: a reset ends by decrementing reset_count before it
+clears is_reset, so a reset that starts in between has its is_reset
+cleared and runs as if none were in progress. Both drivers now clear
+it first and order the stores before the decrement.
+
+10/13: PCI devices recover from a crash with ath11k_core_reset(). When
+the firmware crashes again while mac80211 restarts a radio for that
+reset, the new reset waits for the one in progress, whose restart goes
+on against the crashed firmware, reports the radio recovered and ends
+that reset; the new reset then skips itself and the firmware stays
+crashed. With 10/13, a crash reported after the firmware of the
+previous reset is back starts a new reset in place of that one, and a
+restart during which the firmware crashed no longer ends the reset.
+12/13 does the same for ath12k. ath12k asks mac80211 for a restart
+only once the firmware is back, and its reset waits for a running
+restart on the wiphy lock before it halts the radios. In both drivers,
+a crash that makes the restart's ->start() or an interface add fail
+still has mac80211 shut the interfaces down, as before; 10/13 and
+12/13 cover a crash after that point.
+
+13/13: as 6/13 for ath11k, an ath12k reset with a hw that is down
+never ends; every later crash then counts as a failed recovery, and
+after five of them no reset runs until the driver is reloaded.
+
 I used Claude (Anthropic) to help write these patches.
 
- include/net/mac80211.h |  9 +++++++
- net/mac80211/main.c    | 10 ++++++++
- net/mac80211/util.c    | 56 +++++++++++++++++++++++++++++++++++-------
- 3 files changed, 66 insertions(+), 9 deletions(-)
+[1] https://lore.kernel.org/r/20261121230731.1206043-1-julius@bairaktaris.de
 
-diff --git a/include/net/mac80211.h b/include/net/mac80211.h
-index f768ef9184eba..30f4aa13f9869 100644
---- a/include/net/mac80211.h
-+++ b/include/net/mac80211.h
-@@ -5421,6 +5421,15 @@ void ieee80211_free_hw(struct ieee80211_hw *hw);
-  * calling the ->start() operation. The driver will need to reset all
-  * internal state that it has prior to calling this function.
-  *
-+ * The driver may also call this function while mac80211 reconfigures the
-+ * device for an earlier restart, for example from an operation of that
-+ * restart that found the hardware gone again. That reconfiguration is
-+ * then superseded: a failing ->start() or ->add_interface() ends it
-+ * without shutting the interfaces down and without a warning, a station
-+ * that cannot be restored is not warned about, the queues stay stopped
-+ * when it ends, and mac80211 starts over with the ->start() operation of
-+ * the new restart. This does not apply to the reconfiguration on resume.
-+ *
-  * @hw: the hardware to restart
-  */
- void ieee80211_restart_hw(struct ieee80211_hw *hw);
-diff --git a/net/mac80211/main.c b/net/mac80211/main.c
-index e03c2dbf4fb84..24bcc08a32272 100644
---- a/net/mac80211/main.c
-+++ b/net/mac80211/main.c
-@@ -483,6 +483,16 @@ static void ieee80211_restart_work(struct work_struct *work)
- 	rtnl_lock();
- 	/* we might do interface manipulations, so need both */
- 	wiphy_lock(local->hw.wiphy);
-+
-+	/*
-+	 * ieee80211_restart_hw() set these, but a reconfig that ended after
-+	 * it ran and before it queued this work cleared them again.
-+	 */
-+	ieee80211_stop_queues_by_reason(&local->hw, IEEE80211_MAX_QUEUE_MAP,
-+					IEEE80211_QUEUE_STOP_REASON_SUSPEND,
-+					false);
-+	local->in_reconfig = true;
-+
- 	wiphy_work_flush(local->hw.wiphy, NULL);
- 
- 	WARN(test_bit(SCAN_HW_SCANNING, &local->scanning),
-diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index 155c4b66cfac1..070299fb50230 100644
---- a/net/mac80211/util.c
-+++ b/net/mac80211/util.c
-@@ -1747,6 +1747,16 @@ static void ieee80211_assign_chanctx(struct ieee80211_local *local,
- 	}
- }
- 
-+/*
-+ * The driver requested another restart while this reconfig ran, see
-+ * ieee80211_restart_hw(): its calls may fail, and the queued restart_work
-+ * reconfigures the device again.
-+ */
-+static bool ieee80211_reconfig_superseded(struct ieee80211_local *local)
-+{
-+	return work_pending(&local->restart_work);
-+}
-+
- static void ieee80211_reconfig_stations(struct ieee80211_sub_if_data *sdata)
- {
- 	struct ieee80211_local *local = sdata->local;
-@@ -1757,14 +1767,17 @@ static void ieee80211_reconfig_stations(struct ieee80211_sub_if_data *sdata)
- 	/* add STAs back */
- 	list_for_each_entry(sta, &local->sta_list, list) {
- 		enum ieee80211_sta_state state;
-+		int err;
- 
- 		if (!sta->uploaded || sta->sdata != sdata)
- 			continue;
- 
- 		for (state = IEEE80211_STA_NOTEXIST;
--		     state < sta->sta_state; state++)
--			WARN_ON(drv_sta_state(local, sta->sdata, sta, state,
--					      state + 1));
-+		     state < sta->sta_state; state++) {
-+			err = drv_sta_state(local, sta->sdata, sta, state,
-+					    state + 1);
-+			WARN_ON(err && !ieee80211_reconfig_superseded(local));
-+		}
- 	}
- }
- 
-@@ -1916,6 +1929,7 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 	bool sched_scan_stopped = false;
- 	bool suspended = local->suspended;
- 	bool in_reconfig = false;
-+	bool superseded;
- 
- 	lockdep_assert_wiphy(local->hw.wiphy);
- 
-@@ -1973,6 +1987,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 	 * the error.
- 	 */
- 	res = drv_start(local);
-+	if (res && !suspended && ieee80211_reconfig_superseded(local))
-+		return 0;
- 	if (res) {
- 		if (suspended)
- 			WARN(1, "Hardware became unavailable upon resume. This could be a software issue prior to suspend or a hardware issue.\n");
-@@ -2013,7 +2029,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 		/* in HW restart it exists already */
- 		WARN_ON(local->resuming);
- 		res = drv_add_interface(local, sdata);
--		if (WARN_ON(res)) {
-+		if (res) {
-+			WARN_ON(!ieee80211_reconfig_superseded(local));
- 			RCU_INIT_POINTER(local->monitor_sdata, NULL);
- 			synchronize_net();
- 			kfree(sdata);
-@@ -2030,8 +2047,10 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 		if (sdata->vif.type != NL80211_IFTYPE_AP_VLAN &&
- 		    ieee80211_sdata_running(sdata)) {
- 			res = drv_add_interface(local, sdata);
--			if (WARN_ON(res))
-+			if (res) {
-+				WARN_ON(!ieee80211_reconfig_superseded(local));
- 				break;
-+			}
- 		}
- 	}
- 
-@@ -2050,10 +2069,22 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 			    ieee80211_sdata_running(sdata))
- 				drv_remove_interface(local, sdata);
- 		}
-+		/*
-+		 * The interfaces rolled back are no longer in the driver, the
-+		 * others are as after a restart request; operations on them
-+		 * until the queued restart runs must not warn.
-+		 */
-+		if (!suspended && ieee80211_reconfig_superseded(local)) {
-+			local->reconfig_failure = true;
-+			return 0;
-+		}
- 		ieee80211_handle_reconfig_failure(local);
- 		return res;
- 	}
- 
-+	/* all running interfaces are in the driver again */
-+	local->reconfig_failure = false;
-+
- 	/* add channel contexts */
- 	list_for_each_entry(ctx, &local->chanctx_list, list)
- 		if (ctx->replace_state != IEEE80211_CHANCTX_REPLACES_OTHER)
-@@ -2349,7 +2380,13 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 	if (local->open_count && (!suspended || reconfig_due_to_wowlan))
- 		drv_reconfig_complete(local, IEEE80211_RECONFIG_TYPE_RESTART);
- 
--	if (local->in_reconfig) {
-+	/*
-+	 * A restart requested meanwhile stopped the queues and needs RX kept
-+	 * off until its own reconfig has run.
-+	 */
-+	superseded = ieee80211_reconfig_superseded(local);
-+
-+	if (local->in_reconfig && !superseded) {
- 		in_reconfig = local->in_reconfig;
- 		local->in_reconfig = false;
- 		barrier();
-@@ -2363,9 +2400,10 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 		}
- 	}
- 
--	ieee80211_wake_queues_by_reason(hw, IEEE80211_MAX_QUEUE_MAP,
--					IEEE80211_QUEUE_STOP_REASON_SUSPEND,
--					false);
-+	if (!superseded)
-+		ieee80211_wake_queues_by_reason(hw, IEEE80211_MAX_QUEUE_MAP,
-+						IEEE80211_QUEUE_STOP_REASON_SUSPEND,
-+						false);
- 
- 	if (in_reconfig) {
- 		list_for_each_entry(sdata, &local->interfaces, list) {
+Julius Bairaktaris (13):
+  wifi: ath11k: free the IRQs requested before a failure in PCI IRQ
+    setup
+  wifi: ath11k: disable the wake CE interrupt for a firmware recovery
+  wifi: ath11k: stop the RX replenish retry timer in the CE cleanup
+  wifi: ath11k: cancel the restart work on PCI removal and shutdown
+  wifi: ath11k: power cycle on a reset once the first radio waits
+  wifi: ath11k: end a reset when the radios it restarted are back
+  wifi: ath11k: do not fail a station state change down the list
+  wifi: ath11k: restart a radio whose firmware crashes during its
+    restart
+  wifi: ath11k: clear is_reset before a reset ends
+  wifi: ath11k: do not skip the reset for a crash during a restart
+  wifi: ath12k: clear is_reset before a reset ends
+  wifi: ath12k: do not skip the reset for a crash during a restart
+  wifi: ath12k: end a reset when the radios it restarted are back
 
-base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
+ drivers/net/wireless/ath/ath11k/ahb.c  |   1 -
+ drivers/net/wireless/ath/ath11k/ce.c   |   1 +
+ drivers/net/wireless/ath/ath11k/core.c | 158 ++++++++++++++++++++++---
+ drivers/net/wireless/ath/ath11k/core.h |  13 +-
+ drivers/net/wireless/ath/ath11k/mac.c  | 146 +++++++++++++++++++----
+ drivers/net/wireless/ath/ath11k/mhi.c  |   5 +-
+ drivers/net/wireless/ath/ath11k/pci.c  |   8 ++
+ drivers/net/wireless/ath/ath11k/pcic.c |  47 ++++++--
+ drivers/net/wireless/ath/ath11k/qmi.c  |   4 +
+ drivers/net/wireless/ath/ath12k/core.c |  91 +++++++++++---
+ drivers/net/wireless/ath/ath12k/core.h |   5 +
+ drivers/net/wireless/ath/ath12k/mac.c  |  23 ++--
+ 12 files changed, 425 insertions(+), 77 deletions(-)
+
+
+base-commit: 68963d5cbe90d8d8a1d96b298ac86774267fa89c
 -- 
 2.53.0
+
