@@ -1,62 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593873;
-	b=Hco5HGq265aDXkB3Vh/qOlZF7xcv8VcxIEktNc8fGV5NfRMg4O3A+reefxuTIbRPz9wm
-	 HA6EYq2W/hXunkd42PGxpoAFJoMKS+/9lf0DdxoKeePcTYZeL3T1a5r9TM5wLwF/6ccoG
-	 xZF04+IaBZUMMme8qkoQelx9QbK9WaqUtbmkLkMDWK0SDVnpVEWQyKgsyDvOUREi1ZMOa
-	 ISBIdlagWFERHSAaSTlRtd5NGt5eSHryedU29eUwNruw53thdR/scRrDaemt0tGGIw5N/
-	 TxtQC+FMla4hj71i5toe1+v0dXJ6Vt4djf/jKagI1yQsHKg+/uxdZvBhcmWQ4iKdDZA==
+	t=1796593979;
+	b=ztqcrLDleUEWLk2rXBhbj3gP1e0AOcSsiwxfpAMkL2BYVSQRoPpn7GotEioWcCH3fYUQ
+	 iUIebgMU2N1accvWsddCzHcKQ0hRxqJ32b3p6OtpASC7xxFIGpSzVBapse35jVZY6FwPR
+	 +wA93J28GYipPF6dX+GJD6rxSbzWVSSjEXhBD7f7rPVQywQmZI7eSlwhcSz8Pv5O8uKXs
+	 tFh3iHJBaV1R7UyNH6awfB94oSp7cEyl+6qH9YqLgNKMjzdTkyAB5Ou3sexGVsfDjF+8T
+	 CbBJdK5siPaJ8fXfPGH1jjayTcMk9H3XiF3gp4RkNdMGN55IzpKzRmpT726G0H2ecIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593873;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=iWjElC7hgL4z4rRhsBS5xXW1DFQL+ZImUZ8wrLrCIA4=;
-	b=Xa7vaWpow5tW+yWVTQvGvgWPQ8cc1eH/3r+q2tScAX2ubH27glIGuFWOSJGmn9ngCrZE
-	 OOXBXLlWfHPSlYFf7hWFw17eFg5wLoHLJ9CbiHohRh4xNvG8io5i1ysQMVKislRt0NxSx
-	 eOjNh+kNzFzMXYw64ybrGwHwlTaOYsOIj33Jd4g8e6eQRd2e46a4A7jMc2qm87z7DiyRh
-	 fd3DjTNf9v7e+drkRwuhQsi+cDU0/tuvwnOe4Y9KWGs6tt57EzErbUT1wGyE/aoVdTY7k
-	 pAq7DfVKpSoJZvYb2dak2NmnjRz5nMFQqGIYNPLIM2jsupat7okQ6uBUqDZYuwHg7WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593979;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=mAIZlGrt7r6aEp7gVlAEvEWkgMx7AM87xcd1h4khmUY=;
+	b=S7x9KhDeSodY2/lzT/ubtvfSaaul/fffRJYnkIAWOYHHts8s28NG9ROPODmnRrlgeqss
+	 kshQjoes3MQLUQ7HeWQrH0z+lehlu2ZXTF9u8sEV1scgVnK7VAoMeNCQ4BLEbo7PD6pTF
+	 lEe0+kJE5rCN5MN1u6+M4hwkl0pANiC6J1zRPhDDHVLEk/g2/GU3BfdiBc3qtYSyvll9/
+	 +BSZ21bR7bCrSKAXjV//HGkVrlA1KhcU9Bk+2Jj4xXfTLkRR6hj/tc+UTv3TFAp/GvN3K
+	 WEZRGH3wzRQ7CEew8PCIHhT9qMhq1s6z9w2MJPxm7e+k1BfiEPBqDvtafWjid17bhtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9dQON+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=cxi+VUc8;
+	arc=none smtp.remote-ip=74.125.224.131
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4284606A321;
-	Sun,  6 Dec 2026 21:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202DD606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:52:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202DD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9dQON+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 089551F0093B;
-	Sun,  6 Dec 2026 21:51:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796593873;
-	bh=iWjElC7hgL4z4rRhsBS5xXW1DFQL+ZImUZ8wrLrCIA4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=NT9dQON+K0teR8VKXCReZj2VkwyW0CiabAx559P+kHq83fKsVvbEq/gby93Iu3UcQ
-	 X58rC6neRzHWZM5Pih9H+SxGN50rYS6PMk5AqCRKEPWYPrq7mxapnywduwgCi1eamo
-	 eDypQUBqBM6mlxdkg1Qft9WDpUM0IN1otS8+DX0jrBhybswsAszmL2yPmzrzsMiQm3
-	 uYC4oOvkJJG768+iH7DY5RI8xkKHA6iWUEeejArzMNrkF+QcB5kY9Gu+uT+mH6fiPa
-	 EQ1+aoFrNDjrRmmFTs2Uq4Y2QiPLW7g+MZfBDTr52I5Cu0k83kY5CVTUHu1LRpJTTC
-	 BNh+S1344dW0Q==
-Date: Sun, 6 Dec 2026 15:51:11 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	linux-kernel@vger.kernel.org,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alex Dubov <oakad@yahoo.com>,
-	Dominik Brodowski <linux@dominikbrodowski.net>,
-	linux1394-devel@lists.sourceforge.net, linux-mmc@vger.kernel.org,
-	Maxim Levitsky <maximlevitsky@gmail.com>,
-	Sascha Sommer <saschasommer@freenet.de>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: Re: [PATCH 00/11] PCI/CardBus: Disable properly when CARDBUS=n & fix
- some issues along the way
-Message-ID: <20261206215111.GA1259962@bhelgaas>
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=cxi+VUc8
+Received: by mail-yx2-f3.google.com with SMTP id 956f58d0204a3-67eb1a27e56so1065999d50.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 13:52:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796593978; x=1797198778; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mAIZlGrt7r6aEp7gVlAEvEWkgMx7AM87xcd1h4khmUY=;
+        b=cxi+VUc8SlCuaDjH8lhvLeoPEC+UgWIyPKDx5cjfTnsCf4yFUsRYdapUBT0RVg9XxW
+         PKkpeEzrcmPqGe7TfCmrij7qgRW82NWR52J/kFr6LsH+6hJIoXDsNpZqeJUQtxyadtLf
+         UlFqqbYjNYMvzEzkfSwOBUAatZ1H5e/d0Plus=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796593978; x=1797198778;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mAIZlGrt7r6aEp7gVlAEvEWkgMx7AM87xcd1h4khmUY=;
+        b=iY7nygbpuRFs4/sb4C3NVS3+svuo7SxWbimIk7RTHosg7UJMBiKW6QLuNUIUGrZtdi
+         zxGMtkor/NAG6Ii2etoy7POXznwfVTVwItetwgccZvxroCA6gSVEHF/3ooeHvhzbp5zL
+         LLvHCjvJoUvdCmNzIPtp5+rNVEDQfwBLb7Ly4y/4CwCrQuoptAIHC/ev+t/2B110unBO
+         dch4nMqrOvugw1Tw4jCyPHnjApR28y34orIaPOYAnd9JC9OZbeZq3x2uaBQIrZcuJxxG
+         MPgZRzNqU6piOsf5zDYCTU1kXgd2cMThS2S9NQd0MGXXItayf8mIv1+6C+W6xO1tPi60
+         w2UQ==
+X-Forwarded-Encrypted: i=1; AL+hErEtOsVkWNxt/FZtaIwjlOn9FfYJKeDrSVGc5iBpl36yT9RBm4z9n+nAOm1O9/hpBk+awcnydhqMlXalwG8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFq471IObaGytKEITaQYrl6W2WaYzxtr5pajGxrimNp7HHshsiD
+	g01kqSGmg5SyDb/s/AdB2rAP75zQ41jAXuAcZTMajeoCMIRgohMR3UrtHGfV61gP3os=
+X-Gm-Gg: AZFdTZfkoFcNM2x3+/QT23wcnVMGxGh514KjkNn20jcmQxT0//YxDtCUJcKnU9kKNXN
+	IPbNQIBMJWOuzezl3BrK7Pat3Dc0rM+ghtGoueg/WjyAiqAn2GvMf4bv3AIdU7SDjex4aCtGvWG
+	XsjxdZkrsaOSqyM2JUMP6KW6xp9w/oc8FSqW+wv9kW5YQkEuw566ZjeZLwF4AHXSGxQmJrIapIT
+	/HsibPgPXj9KExh0q3Ukb9dHn9oTt391+Z9MaLpVlhTHl7L+Qxb4TsVVj0GQhEIinUNZ6Y26wm9
+	HIe/oO7hxMKJVMrlKq9REDBDc8tRbqM0nrxGUwD52QftuhWS86Ghu3x0sUtGYWQ4NMwNkj1DjEY
+	7uCM+2I6oXG45fmpyordB9U702jeifB46Yi4rCaCGzonuCdpwXsuTmcfRwX4vWIAwtQYEEvxtal
+	1X9NHue2mGu8Vb463qsNyWmocTJ/P8aTrEslBN3WsgoQQCyxlb/soo7RJW9zsOkcmwGrgG985F8
+	IL3vkiWu57OHmq+5435eun4rsFtW4hr5/94vkPb9NwYhl+iniHkWpdIKTGA13PDMMUR29LQTE9j
+	t/lNRUwRzqYP8dRMLSHnNadd2lRUFWZ43jjDRpd5jZlE+TpyYF7GKWU9A7bGSk8Z2rbpd7VqAVV
+	c5XGfTW83yaUg/TYD/jE/CVUNvtgm31/L2XDslj3EwSxHqMoIPwPJ/yzINlGvgNH58sYi2RemSd
+	GN5h6U2AvqcqL3WvNT81plH5BSPiPUUNUHKcVBO8POB2/uj5+lu870hGWwJcLUdV6kaGra2vdDr
+	XgQLR82qUlOw0DGgnBZc20=
+X-Received: by 2002:a05:690c:e3ca:b0:8b4:ccfc:e38a with SMTP id 00721157ae682-8b660d50c89mr44423567b3.25.1796593978180;
+        Sun, 06 Dec 2026 13:52:58 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d36a34sm36968077b3.11.2026.12.06.13.52.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 13:52:56 -0800 (PST)
+Date: Sun, 06 Dec 2026 13:52:54 -0800
+From: Chris Down <chris@chrisdown.name>
+To: tarunsahu@google.com
+Cc: Samiullah Khawaja <skhawaja@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
+	Alexander Graf <graf@amazon.com>, "Andersen, Tycho" <Tycho.Andersen@amd.com>,
+	Anthony Yznaga <anthony.yznaga@oracle.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>, David Hildenbrand <david@kernel.org>,
+	David Matlack <dmatlack@google.com>, "Heyne, Maximillian" <mheyne@amazon.de>,
+	James Gowans <jgowans@amazon.com>, Jason Gunthorpe <jgg@nvidia.com>,
+	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
+	Praveen Kumar <kpraveen.lkml@gmail.com>, Sagi Shahar <sagis@google.com>,
+	Vipin Sharma <vipinsh@google.com>, Vishal Annapurve <vannapurve@google.com>,
+	"Woodhouse, David" <dwmw@amazon.co.uk>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	Jork Loeser <jloeser@linux.microsoft.com>,
+	Chenghao Duan <duanchenghao@kylinos.cn>, Zhu Yanjun <yanjun.zhu@linux.dev>,
+	Sourabh Jain <sourabhjain@linux.ibm.com>, linux-mm@kvack.org,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: KHO bootmem without pre-reservation (was: Re: [Hypervisor Live
+	Update] Notes from November 16, 2026)
+In-Reply-To: <9huzcxrinsu4.fsf@tarunix.c.googlers.com>
+References: <20261124205808.4097419-1-pasha.tatashin@soleen.com>
+	<axB_E-nx98Y57s8q@chrisdown.name> <9huzcxrinsu4.fsf@tarunix.c.googlers.com>
+Message-ID: <axXZNnaCJGSmC4aK@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,82 +114,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261109210714.3862-1-ilpo.jarvinen@linux.intel.com>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Mon, Nov 09, 2026 at 11:07:00PM +0200, Ilpo Järvinen wrote:
-> Hi all,
->  
-> When CARDBUS=n, there are still leftovers in the bridge setup code that
-> add annoying corner cases by confusing CardBus bridges with normal PCI
-> devices. This series attempts to truly disable CardBus bridges when
-> config asks to do so as it seems the most reasonable way to prevent
-> those corner cases. That is, this series removes ability to select only
-> "partial CardBus support", full support for CardBus remains in kernel
-> and can still be enabled with CONFIG_CARDBUS. The alternative to this
-> would be to sprinkle pci_is_cardbus_bridge() everywhere to work around
-> the corner case is not reasonable given CardBus is quite old and rarely
-> used legacy technology.
->  
-> Disabling CARDBUS also implies the entire Multi-Function Device is lost
-> because CardBus bridge at Function 0 gates enumeration of the rest of
-> the functions that are not CardBus related (multiple drivers affected).
-> This is intentionally not addressed with Kconfig dependencies; see the
-> changelogs for the rationale. Towards the end, part of the patches are
-> marked as RFC because they might have an impact on existing configs for
-> that reason.
-> 
-> The series first fixes a few issues in PCI core and CardBus integration
-> (4 patches, the first one is totally unrelated to CardBus but CardBus
-> integration will use the same label in a later change). The fixes can
-> be applied on their own if needed. After that, there are some
-> preparatory changes and the main move of CardBus setup into
-> setup-cardbus.c. Finally, the series moves a few CardBus specific
-> quirks and the resource name getter into setup-cardbus.c to keep them
-> out of the other PCI core code.
-> 
-> 
-> Cc: Adrian Hunter <adrian.hunter@intel.com>
-> Cc: Alex Dubov <oakad@yahoo.com>
-> Cc: Dominik Brodowski <linux@dominikbrodowski.net>
-> Cc: linux1394-devel@lists.sourceforge.net
-> Cc: linux-mmc@vger.kernel.org
-> Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>
-> Cc: Maxim Levitsky <maximlevitsky@gmail.com>
-> Cc: Sascha Sommer <saschasommer@freenet.de>
-> Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-> Cc: Ulf Hansson <ulfh@kernel.org>
-> 
-> 
-> Ilpo Järvinen (11):
->   PCI: Free device name when pci_setup_device() fails
->   PCI: Use Header Type in __pci_bridge_assign_resources()
->   PCI: Use Header Type to detect CardBus bridges in
->     pci_resource_alignment()
->   PCI: Fix off-by-one in CardBus resource names
->   PCI: Move pci_read_bases() wrapper with BUILD_BUG_ON() to pci.h
->   mmc: sdricoh_cs: Depend on CARDBUS
->   pcmcia: yenta_socket: Always select CARDBUS
->   PCI: Move CardBus device setup to setup-cardbus.c
->   PCI: Move CardBus legacy mode quirk to setup-cardbus.c
->   PCI: Move Ricoh RL5C476 MMC quirk to setup-cardbus.c
->   PCI: Move CardBus resource names to setup-cardbus.c
-> 
->  drivers/mmc/host/Kconfig    |  2 +-
->  drivers/pci/pci.c           | 25 +---------
->  drivers/pci/pci.h           | 23 ++++++++-
->  drivers/pci/probe.c         | 27 +++++-----
->  drivers/pci/quirks.c        | 45 -----------------
->  drivers/pci/setup-bus.c     |  6 +--
->  drivers/pci/setup-cardbus.c | 99 +++++++++++++++++++++++++++++++++++++
->  drivers/pci/setup-res.c     |  2 +-
->  drivers/pcmcia/Kconfig      |  2 +-
->  9 files changed, 144 insertions(+), 87 deletions(-)
+Hi Tarun,
 
-I applied these (except "PCI: Use Header Type in
-__pci_bridge_assign_resources()", which I understand to be superceded
-by "PCI: Consistently use Header Type to detect bridge headers" at
-https://lore.kernel.org/all/20261201155844.2278-5-ilpo.jarvinen@linux.intel.com/k)
-to pci/cardbus for v7.5, thank you!  Sorry for the delay.
+Thanks for getting back!
+
+tarunsahu@google.com writes:
+>I am not sure if CMA migration work will solve the problems with KHO
+>having large CMA size, but certainly it will improve how kernel manage
+>memory. I have posted a discussion thread here [1]. I would be keen to
+>know what problems specificaly you are seeing that stops the KHO from
+>enabling.
+
+Apologies for replying to these a little out of order :-) This week has
+been chaos.
+
+So, I went a little into what we saw in my reply to Yanjun [0], and I've
+just posted an RFC to leave hugetlb_cma out of the bootmem sizing [1].
+
+I more or less agree that the migration work wouldn't solve this on its
+own, but I think based on what I'm seeing in prod, both are needed.
+
+Fundamentally, even with Mike's fixes and the RFC bootmem is still twice
+what the kernel reserves at boot by default, and all of it is MIGRATE_CMA.
+A number of the reports I looked at had memory stranded free in CMA and
+from my testing it looks like this would still significantly help on hosts
+with KHO enabled.
+
+I'll also reply about the rest in your RFC thread.
+
+Thanks!
+
+Chris
+
+[0]: https://lore.kernel.org/r/axTNg2I4HQ0QUmOm@chrisdown.name
+[1]: https://lore.kernel.org/r/cover.1796592593.git.chris@chrisdown.name
