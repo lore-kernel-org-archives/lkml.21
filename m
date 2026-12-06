@@ -1,50 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.56.97.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796547885;
-	b=pggAoPDdCa8fXsGimKJCJfGgM16gqim+KYGzhpc8gHxkkW25OiPTsX/ltYgR7pJRzEqz
-	 1JO+M5u+JNVp3kF7MqhV6Y1P12436GkryFot3igBTxh4XlEZ2Hlvzakod9y711+t7494A
-	 9pym5o3i+OcggDRIHgZsej0IxU31u/za1EuK2foYwRDh22SpiMDbk5Ce7zQqpqwcOYMUc
-	 7Avvw9ogy17Pt+884vjwLrdew1yKF4y5LVIPzySsca4YeisB3hbbYM+FcN2/oD7WTSO9p
-	 VCYPdmAIMZU+l+iIWG51dJnwCOWVNFZadpNWqBaqvqztvlnQMwAHkK9TJgxDPwgbUcw==
+	t=1796547887;
+	b=E2rY2eK1E6P+uQlruInBvXmweVYWfNOSjn6mhqVDhKSMOX6TQ/yhmwjp+mJTdk2GrsDm
+	 58oDENRGHtC+HP6gL9KR7/Rly3y9jrxFdvEKWWvBt/LAuD9hjge7ytYbE905+EhGeAsA2
+	 xBLJApEa70VIhYYaimRrS7bYuuGKRGLXlxLpgTQ/Qoa+wMenrrgX9R0hjgP6VTv1C7HU/
+	 XO2XTo7XZpj1soVgGeNkD9h8CwlwszcHs73GLWV1eMz6jhgDpqJXXwroIb5Qau/kr+VBn
+	 8hjT/NtEU3FNPSins0aRjKyYl8l3EX1mxFFCmhjZvEirvZK15SGwoeftRc5pwoB1JSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796547885;
-	h=DMARC-Filter:DKIM-Signature:To:Subject:Mime-Version:Cc:User-Agent:
-	 Content-Transfer-Encoding:In-Reply-To:X-Original-From:From:
-	 X-Lms-Return-Path:Content-Type:Date:Message-Id:References:Received;
-	bh=/YT6WutJUctLpbzX1gfBxchSQbHlyK6eTXbs0Xm9UHA=;
-	b=tdF92isPqEw1hUzNWisr3jakinOCEzAbBlX2duTgMNutpdzsMHyV/mEG1PyoIXaW9GCQ
-	 Wt7yYn69VakgiNpMHuusvNluPrq+gFuRAjhEYzhYEZjbsaNBnAtFm0kAQLXrS+IjCCNuz
-	 05ks0YwudHneT1+YFs/VMRlLXw4OnbF9G6eQUuWL2PIm872fiuwPQ/XF7RwCC/Wy2REuc
-	 CtIDmkz1LbMCcBAGVEXp/2KdGBlS2ob0Gsp74PvRvHRVh3i6bAuuE6M/6JQVzULhI47I2
-	 DhhJi7IGeAQse7MVkswUx4nxuj/1S+3vNOAgk7Fa93v54JCErrhlKiMUC8psre/XK7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796547887;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-Rspamd-Queue-Id:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spamd-Result;
+	bh=Dt8kqd6V6TA6cQHYUixkiabYxpJgQlYXTq/29F+RN80=;
+	b=RBeTtSOwWroVJD+FVQxnKFylVKr4wSHMZNo36+ulQ66V9SYsgyssvEC0ZvPlSYqeyvWY
+	 Hb9RbLXP7oijWXR8QINGvl/buQtV589+1NoPiPG++PQGIQrdME+a2IvNA0XOMyUAhHRjD
+	 qESAMiNtYh1My46RZdtHqzwNkVbFET0aGuitpp/Tum2+u6mB9kpoKW3yaR7cvHRWV5Rp+
+	 LtviYyE2kTiInSJIS0oLPR+eIgbeCSMkXMajjI/J8JWKUe3yEI7TDLPCJA4sztEb1IlIX
+	 MJi0aj5YFDFgW9n3Xjvr6IzyZQQ/Rd/bhBxnaehhMWkGam3QKbG9bcNKNtJ0iJLDrXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=VIKgoOj+;
-	arc=none smtp.remote-ip=209.127.231.28
-Received: from va-2-28.ptr.blmpb.com (va-2-28.ptr.blmpb.com [209.127.231.28])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=aosc.io;
+	spf=pass smtp.mailfrom=aosc.io;
+	dkim=pass header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=Dni3o4Wl;
+	arc=none smtp.remote-ip=149.56.97.132
+Received: from relay1.mymailcheap.com (relay1.mymailcheap.com [149.56.97.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6C8606A322
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 09:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D6C8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC1C0606A688;
+	Sun,  6 Dec 2026 09:04:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC1C0606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aosc.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aosc.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=VIKgoOj+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1796547879; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=/YT6WutJUctLpbzX1gfBxchSQbHlyK6eTXbs0Xm9UHA=;
- b=VIKgoOj+QcCeyYMCrmRkxpWfWGd043LngbKr49Rpe/4lJ7QLphxhT9l6CY6iivi1QyxJjQ
- KdYdjOGCFB9m+oa+qgminBR/PanuW9YdHaUwrPyWo8E+t8Zx+TWMoprkz/dAOIUSW+jIx5
- KhnFZjXPqSKy1NI1PNJKWfV62V9rspz8RpoP3Wf42euUgf2NOK41QjZ6NzkwYkoi/UrPVi
- ep5quU5s+1oGVO/b4Jbs30ZDmGygXJSUv/0Y3xQz1t5gKmkAM1gn1SbGnim5ou+l409OuK
- OXChrYc6bxuZ8aF6lvThpvQqVT7MbHe05jNtHUWsSXOPGQI6PM+s61u/tE9RRg==
-To: <netdev-bot+sashiko@kernel.org>
-Subject: Re: [PATCH v2 04/11] net/xsc: query HCA capabilities and reset function
+	dkim=pass (1024-bit key, unprotected) header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=Dni3o4Wl
+Received: from nf2.mymailcheap.com (nf2.mymailcheap.com [54.39.180.165])
+	by relay1.mymailcheap.com (Postfix) with ESMTPS id E18EA3E98D;
+	Sun,  6 Dec 2026 09:04:39 +0000 (UTC)
+Received: from mail20.mymailcheap.com (mail20.mymailcheap.com [51.38.223.107])
+	by nf2.mymailcheap.com (Postfix) with ESMTPSA id 1897B40073;
+	Sun,  6 Dec 2026 09:04:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aosc.io; s=default;
+	t=1796547878; bh=Dt8kqd6V6TA6cQHYUixkiabYxpJgQlYXTq/29F+RN80=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=Dni3o4WlBUOh9fjXPmeZ2aXw4NQ9545FvzWP4lENyd+HLfFpkEh/6MSXEjuP6rIiZ
+	 2r+qQrTK4UpyViM+V7lVBt3ZO2tcveTS3HorQQRhDYxZdTqMIujK6an+COTKvaLpuE
+	 WLmz8lDGeZV11gXaYGMvBGftYMe/ozWjaBI6WQNI=
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.103.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by mail20.mymailcheap.com (Postfix) with ESMTPSA id BBFD3E1EFA;
+	Sun, 06 Dec 2026 09:04:32 +0000 (UTC)
+Message-ID: <591607deba0be8543cc6cca549f796cbf826950a.camel@aosc.io>
+Subject: Re: [PATCH v5 RESEND 0/3] Add Nsiway NS2009 resistive touchscreen
+ support
+From: Icenowy Zheng <icenowy@aosc.io>
+To: founder@crepuse.com, dmitry.torokhov@gmail.com
+Cc: krzk+dt@kernel.org, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, conor+dt@kernel.org, robh@kernel.org, 
+	devicetree@vger.kernel.org, Icenowy Zheng <uwu@icenowy.me>
+Date: Sun, 06 Dec 2026 17:04:28 +0800
+In-Reply-To: <179624792144.94024.11185562601429753102.ns2009-v5-resend-0@crepuse.com>
+References: 
+	<179624792144.94024.11185562601429753102.ns2009-v5-resend-0@crepuse.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,311 +75,102 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
-	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
-	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
-User-Agent: Mozilla Thunderbird
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <179579507336.3135.5729346813922191216@kernel.org>
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
-From: "Xin Tian" <tianx@yunsilicon.com>
-X-Lms-Return-Path: <lba+26b152525+394a6f+vger.kernel.org+tianx@yunsilicon.com>
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 6 Dec 2026 17:04:35 +0800
-Message-Id: <31a17e26-cb06-48eb-8a2c-e3360307984c@yunsilicon.com>
-References: <20261126145721.70868-5-tianx@yunsilicon.com> <179579507336.3135.5729346813922191216@kernel.org>
-Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 17:04:36 +0800
+MIME-Version: 1.0
+X-Rspamd-Queue-Id: 1897B40073
+X-Rspamd-Server: nf2.mymailcheap.com
+X-Rspamd-Action: no action
+X-Spamd-Result: default: False [1.20 / 10.00];
+	SUSPICIOUS_RECIPS(1.50)[];
+	R_SPF_ALLOW(-0.10)[+mx];
+	R_DKIM_ALLOW(-0.10)[aosc.io:s=default];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	ASN(0.00)[asn:16276,ipnet:51.38.0.0/16,country:FR];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_ONE(0.00)[1];
+	DMARC_POLICY_ALLOW(0.00)[aosc.io,quarantine];
+	TO_DN_SOME(0.00)[];
+	TAGGED_RCPT(0.00)[dt];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	R_DKIM_ALIGNED(0.00)[strict];
+	RCVD_TLS_ALL(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_TO(0.00)[crepuse.com,gmail.com];
+	LOCAL_OUTBOUND(0.00)[];
+	ALIAS_RESOLVED(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	DKIM_TRACE(0.00)[aosc.io:+]
 
-On 11/27/2026 11:57 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 1 =C2=B7 Low: 3
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] In xsc_pci_init()
->    (drivers/net/ethernet/yunsilicon/xsc/pci/main.c), the new=E2=80=A6
-> - [Medium] net/xsc: missing in.hdr.ver initialization in
->    xsc_cmd_query_hca_cap()
-> - [Low] xsc_cmd_query_hca_cap() in
->    drivers/net/ethernet/yunsilicon/xsc/pci/main.c computes=E2=80=A6
-> - [Low] The subject line is split across two lines.
-> - [Low] xsc_cmd_query_hca_cap()
->    (drivers/net/ethernet/yunsilicon/xsc/pci/main.c) takes an unneeded=E2=
-=80=A6
->
-> --
->
-> net/xsc: query HCA capabilities and reset function
->
-> During probe, this commit queries the firmware HCA capabilities (CQ size,
-> segment counts, MSI-X range, port and PF identifiers). It stores them in
-> struct xsc_caps and struct xsc_core_device, then sends the firmware
-> FUNCTION_RESET command to reset the function's resources.
->
->> net/xsc: query HCA capabilities and reset function
->>
->> resources
-> [Severity: Low]
-> This isn't a bug, but the subject line looks like it was wrapped onto two
-> lines. Git will use "net/xsc: query HCA capabilities and reset function"
-> as the subject, and "resources" will become the first paragraph of the
-> body.
->
-> The cut-off shortlog also reads like a PCI function-level reset. The patc=
-h
-> actually sends the firmware XSC_CMD_OP_FUNCTION_RESET command.
->
-> Could the subject be joined back into a single line?
+=E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 21:45 +0000=EF=BC=8CMizuno Miotsuki =
+via B4 Relay=E5=86=99=E9=81=93=EF=BC=9A
+> Add the Nsiway vendor prefix, hardware binding and standalone polling
+> input driver for the NS2009.
+>=20
+> Changes since v4:
+> - Remove the review-attribution sentence from the binding commit message.
+> - Add Conor Dooley's Reviewed-by to the binding. No code changes.
+>=20
+> Changes since v3:
+> - Require vdd-supply following Conor Dooley's review; keep vref-supply
+>   optional, including for the 10-pin package without a VREF pin.
+> - Manage declared supplies over the input open/close lifecycle and retain
+>   an outstanding enable reference if disabling fails.
+> - Use a named I2C device-ID initializer following the bot review.
+> - Preserve Conor's Acked-by on the unchanged vendor-prefix patch.
+>=20
+> Tested on UNIHIKER M10 V1.2 with the real vcc_io regulator: touch, releas=
+e,
+> dragging, open/close and inhibit/uninhibit passed. Tests used a validatio=
+n
+> module and a temporary live-DT supply property; the final DTB has not bee=
+n
+> booted. s2idle resume passed; deep wake remains unresolved.
+>=20
+> TSC2007 reuse was investigated, but polling and raw-contact handling stil=
+l
+> need separate policy and TI hardware regression coverage is outstanding.
 
-Fixed, same SMTP folding as P01
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/ne=
-t/ethernet/yunsilicon/xsc/pci/main.c
->> index 9b08580f52f38..42c5a1baed23b 100644
->> --- a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
->> @@ -29,6 +29,63 @@ static int xsc_set_dma_caps(struct pci_dev *pdev)
->>   	return err;
->>   }
->>  =20
->> +static int xsc_cmd_query_hca_cap(struct xsc_core_device *xdev,
->> +				 struct xsc_caps *caps)
->> +{
-> [ ... ]
->
->> +	xdev->glb_func_id =3D be32_to_cpu(out->hca_cap.glb_func_id);
->> +
->> +	caps->max_cqes =3D 1 << out->hca_cap.log_max_cq_sz;
-> [Severity: Low]
-> log_max_cq_sz is a u8 that comes straight from firmware, and nothing
-> checks its range. The 1 here is a signed int, so a value of 31 shifts int=
-o
-> the sign bit, and a value of 32 or more is undefined behaviour.
->
-> Later in the series, xsc_eth_build_queue_param() does:
->
->      min_t(int, XSC_RQCQ_ELE_NUM, xdev->caps.max_cqes)
->
-> A max_cqes of 0x80000000 would become INT_MIN there and give a negative
-> queue size. log_max_qp_depth is also stored unchecked, and the same
-> function uses it in BIT(xdev->caps.log_max_qp_depth) for rq_size with no
-> upper clamp.
->
-> Would it make sense to use 1U << n (or BIT()) here, and reject or clamp
-> out-of-range exponents?
+I originally only implemented polling because the hardware I used then,
+Lichee Pi Zero, didn't have the IRQ pin connected.
 
-Declined. Firmware caps these exponents at 15, so the shift cannot
-overflow, and the resulting depths get clamped to the CQ capacity /
-max_cqes anyway.
->> +	caps->send_ds_num =3D out->hca_cap.send_seg_num;
->> +	caps->recv_ds_num =3D out->hca_cap.recv_seg_num;
->> +
->> +	caps->nic_caps =3D (caps->nic_caps & ~XSC_CAP_MAC_PORT_MASK) |
->> +			 FIELD_PREP(XSC_CAP_MAC_PORT_MASK,
->> +				    out->hca_cap.mac_port & 0xff);
->> +	xdev->mac_port =3D FIELD_GET(XSC_CAP_MAC_PORT_MASK, caps->nic_caps);
-> [Severity: Low]
-> This isn't a bug, but is the round trip through caps->nic_caps needed?
-> Packing mac_port with FIELD_PREP() and then unpacking it with FIELD_GET()
-> gives the same result as:
->
->      xdev->mac_port =3D out->hca_cap.mac_port;
->
-> As far as I can tell, nothing else in the series reads caps->nic_caps. Th=
-at
-> leaves the nic_caps field and XSC_CAP_MAC_PORT_MASK otherwise unused. The
-> other capability fields are read by later patches, so this applies only t=
-o
-> nic_caps.
->
-> The & 0xff masks on the u8 fields mac_port and log_max_qp_depth also have
-> no effect.
+BTW please Cc uwu@icenowy.me if this patchset will be updated again. The
+aosc.io spam filter works so bad that the mailbox is flooded with spams, so
+I now rarely check it.
 
-Fixed. mac_port is assigned directly, the field/mask round-trip and the
-dead & 0xff are gone.
-> [ ... ]
->
->> @@ -90,6 +147,19 @@ static int xsc_pci_init(struct xsc_core_device *xdev=
-,
->>   		goto err_cmd_cleanup;
->>   	}
->>  =20
->> +	err =3D xsc_cmd_query_hca_cap(xdev, &xdev->caps);
->> +	if (err) {
->> +		pci_err(pdev, "failed to query hca caps: err=3D%d\n", err);
->> +		goto err_cmd_cleanup;
->> +	}
->> +
->> +	err =3D xsc_reset_function_resource(xdev);
->> +	if (err) {
->> +		pci_err(pdev, "failed to reset function resource: err=3D%d\n",
->> +			err);
->> +		goto err_cmd_cleanup;
->> +	}
-> [Severity: High]
-> What happens to the device's DMA if one of these commands times out and
-> probe takes the err_cmd_cleanup path?
->
-> On a timeout, xsc_cmd_invoke() leaves the entry registered, and
-> _xsc_cmd_exec() leaves both mailboxes owned by the device:
->
-> drivers/net/ethernet/yunsilicon/xsc/pci/cmd.c:xsc_cmd_invoke() {
->      ...
-> 	if (!wait_for_completion_timeout(&ent->done, timeout)) {
-> 		cmd->cmd_status =3D XSC_CMD_STATUS_TIMEDOUT;
-> 		...
-> 		/* the entry stays registered for the completion handler */
-> 		return -ETIMEDOUT;
-> 	}
->      ...
-> }
->
-> drivers/net/ethernet/yunsilicon/xsc/pci/cmd.c:_xsc_cmd_exec() {
->      ...
-> 	err =3D xsc_cmd_invoke(xdev, inb, outb, &status);
-> 	if (err =3D=3D -ETIMEDOUT)
-> 		/* the command owns both mailboxes now */
-> 		return err;
->      ...
-> }
->
-> The device still holds out->next->dma through lay->out_ptr. It also still
-> has cq_buf and cmd_buf programmed as DMA targets.
->
-> xsc_cmd_cleanup() then stops only the polling kthread. It frees all of
-> that memory while bus mastering is still enabled:
->
-> drivers/net/ethernet/yunsilicon/xsc/pci/cmd.c:xsc_cmd_cleanup() {
->      ...
-> 		xsc_free_msg(xdev, cmd->ent_arr[i]->in);
-> 		xsc_free_msg(xdev, cmd->ent_arr[i]->out);
->      ...
-> 	dma_free_coherent(&xdev->pdev->dev, PAGE_SIZE, cmd->cq_buf, cmd->cq_dma)=
-;
-> 	dma_free_coherent(&xdev->pdev->dev, PAGE_SIZE, cmd->cmd_buf, cmd->dma);
-> 	dma_pool_destroy(cmd->pool);
->      ...
-> }
->
-> pci_clear_master() only runs later, at err_clr_master, after
-> pci_iounmap(). If the firmware finishes the timed-out command late, can i=
-t
-> DMA the response and completion entry into memory that has already gone
-> back to the page allocator or the dma_pool?
->
-> The comment in xsc_cmd_cleanup() describes a response that "may never
-> come", which suggests the driver expects a late response is possible.
->
-> This ordering comes from the earlier "net/xsc: add the command queue"
-> patch in this series. The xsc_cmd_version_check() error path can already
-> reach it, and xsc_pci_fini() also calls xsc_cmd_cleanup() before
-> pci_clear_master(). This patch adds two more probe paths into it.
-> FUNCTION_RESET is a firmware resource teardown, so it seems likely to run
-> long and time out.
->
-> Should the device's cmdq be quiesced, or bus mastering cleared, before
-> the mailboxes and rings are freed?
-
-Same root cause as the P03 High, fixed there: the pci_clear_master() in
-xsc_cmd_cleanup(). The new error paths in this patch go through the same
-cleanup.
-> [ ... ]
->
->> @@ -29,6 +29,63 @@ static int xsc_set_dma_caps(struct pci_dev *pdev)
->>   	return err;
->>   }
->>  =20
->> +static int xsc_cmd_query_hca_cap(struct xsc_core_device *xdev,
->> +				 struct xsc_caps *caps)
->> +{
->> +	struct xsc_cmd_query_hca_cap_mbox_out *out;
->> +	struct xsc_cmd_query_hca_cap_mbox_in in;
->> +	int err;
->> +
->> +	out =3D kzalloc_obj(*out, GFP_KERNEL);
->> +	if (!out)
->> +		return -ENOMEM;
->> +
->> +	memset(&in, 0, sizeof(in));
->> +	in.hdr.opcode =3D cpu_to_be16(XSC_CMD_OP_QUERY_HCA_CAP);
->> +	in.cpu_num =3D cpu_to_be16(num_online_cpus());
->> +
->> +	err =3D xsc_cmd_exec(xdev, &in, sizeof(in), out, sizeof(*out));
->> +	if (err)
->> +		goto err_free;
->> +
->> +	xdev->glb_func_id =3D be32_to_cpu(out->hca_cap.glb_func_id);
->> +
->> +	caps->max_cqes =3D 1 << out->hca_cap.log_max_cq_sz;
->> +	caps->send_ds_num =3D out->hca_cap.send_seg_num;
->> +	caps->recv_ds_num =3D out->hca_cap.recv_seg_num;
->> +
->> +	caps->nic_caps =3D (caps->nic_caps & ~XSC_CAP_MAC_PORT_MASK) |
->> +			 FIELD_PREP(XSC_CAP_MAC_PORT_MASK,
->> +				    out->hca_cap.mac_port & 0xff);
->> +	xdev->mac_port =3D FIELD_GET(XSC_CAP_MAC_PORT_MASK, caps->nic_caps);
->> +
->> +	caps->msix_base =3D be16_to_cpu(out->hca_cap.msix_base);
->> +	caps->msix_num =3D be16_to_cpu(out->hca_cap.msix_num);
->> +
->> +	caps->log_max_qp_depth =3D out->hca_cap.log_max_qp_depth & 0xff;
->> +
->> +	xdev->pcie_no =3D out->hca_cap.pcie_no;
->> +	xdev->pf_id =3D out->hca_cap.pf_id;
->> +
->> +	kfree(out);
->> +	return 0;
->> +err_free:
->> +	kfree(out);
->> +	return err;
->> +}
->> +
->> +static int xsc_reset_function_resource(struct xsc_core_device *xdev)
->> +{
->> +	struct xsc_function_reset_mbox_out out;
->> +	struct xsc_function_reset_mbox_in in;
->> +
->> +	memset(&in, 0, sizeof(in));
->> +	in.hdr.opcode =3D cpu_to_be16(XSC_CMD_OP_FUNCTION_RESET);
->> +	in.glb_func_id =3D cpu_to_be16(xdev->glb_func_id);
->> +
->> +	return xsc_cmd_exec(xdev, &in, sizeof(in), &out, sizeof(out));
->> +}
->> +
->>   static int xsc_pci_init(struct xsc_core_device *xdev,
->>   			const struct pci_device_id *id)
->>   {
-> [Severity: Medium]
-> The input mailbox is zeroed by memset(), and only in.hdr.opcode and
-> in.cpu_num are filled in, so in.hdr.ver goes to the firmware as 0.
-> xsc_cmd.h defines XSC_CMD_QUERY_HCA_CAP_V1 as the hca_cap mbox
-> version, but nothing in the driver uses it.
->
-> This matters because the function then reads out->hca_cap.pcie_no and
-> out->hca_cap.pf_id without any check. Those fields are part of the
-> versioned extension of struct xsc_hca_cap, and later in the series
-> xsc_core_eth_modify_raw_qp() uses them to set up raw QP port routing.
->
-> The firmware might validate hdr.ver, or fill in the extended fields
-> only for a V1 request. In that case a version 0 request could fail
-> the query and abort probe. It could also leave pcie_no and pf_id at
-> zero from the kzalloc. In that second case probe succeeds and the raw
-> QPs are set up with the wrong port routing, and nothing is logged.
->
-> Should this set in.hdr.ver =3D cpu_to_be16(XSC_CMD_QUERY_HCA_CAP_V1)?
-> If the firmware is meant to return the full structure for version 0,
-> could the commit message say so, and the unused define be dropped?
-
-Fixed: in.hdr.ver =3D XSC_CMD_QUERY_HCA_CAP_V1.
 Thanks,
-Xin
+Icenowy
+
+>=20
+> The board DTS is a separate Rockchip series depending on this binding and
+> the previously submitted common I2C2 enablement.
+>=20
+> Signed-off-by: Mizuno Miotsuki <founder@crepuse.com>
+> ---
+> Mizuno Miotsuki (3):
+>       dt-bindings: vendor-prefixes: add Nsiway
+>       dt-bindings: input: touchscreen: add Nsiway NS2009
+>       Input: add Nsiway NS2009 resistive touchscreen driver
+>=20
+>  .../bindings/input/touchscreen/nsiway,ns2009.yaml  |  79 +++++++
+>  .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+>  MAINTAINERS                                        |   7 +
+>  drivers/input/touchscreen/Kconfig                  |  10 +
+>  drivers/input/touchscreen/Makefile                 |   1 +
+>  drivers/input/touchscreen/ns2009.c                 | 230 +++++++++++++++=
+++++++
+>  6 files changed, 329 insertions(+)
+> ---
+> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+> change-id: 20261013-review-self-ns2009-v4-20261013-693ff98b425f
+>=20
+> Best regards,
+> -- =20
+> Mizuno Miotsuki <founder@crepuse.com>
+>=20
+>=20
+>=20
+>=20
