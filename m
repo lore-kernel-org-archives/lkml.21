@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796591246;
-	b=Np2HipYWH+RiaBk7uXahPHqMQz/jY6hy700ybuJzUzGa+9ZXjusC0SQxp+ARrFkMGosr
-	 D5kv1NKveBOKQ/4NfqXLYgUSVkSXhb24HtQ3utvvCCWjqx3ffXlh07uEvsuQkDx/pkX5N
-	 W3+TQ6pTA/b8JGQr2Hjgq9o4xb8qRH2M48CTq+e0MhdvjaCikQd2aNrTGjIAkz6X/ERTB
-	 LnVG2YGF6LOWxnfKrgNri6W3aGHQ6IEm6o7eUzLJChwDe9Ez6PhSEYtdGSm9k7XEDO89N
-	 bZlZfKPS/y9sCFfoGTCbUggn8e6Vg13FMFpaFlKGhLBAB7r4dlIOTvfss27IJarYReQ==
+	t=1796591311;
+	b=TO9diRqIH59OufTMSzpT9ebZPV4qxqGsihX3uAykMoqosIzPEP5orYan0RYr9yBw0rQg
+	 bGgMEL0VeFRgpKI5MGXVJEYykmWgdcWPurB2eTEfTB2KR+saUvQvG6jRBdClOF+TySJxA
+	 e47/Xnu2B5g+eO8KuqGFDjd/3WAcXJ1ywfguX0tuUU/gnSu+RsXfYYcuIaLrBj9MsxVQy
+	 MJqOHlSZZ2iTYwNTIb4qgDfRsa0QA5Frr7eUMiHaC1ZSsmuUFmUPscGYQowSaUhJJMSW3
+	 NauM3ko+8zVd8oCYSLvTPeiy2B69WgwYnviY+ligcBlltbCkETu0zeL62FSvvN+EarA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796591246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796591311;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8sV39vqHW4ACk9PpiNtp1qz0ya60ZYRXhSDlIfWz1Vg=;
-	b=rHaOwlzqodkegeaEl59KDlmchej1TVQ8ts38IrGxVPG/96WU6x5TKalsPLkfSC2fQXC2
-	 PIi6ZPDrw54fUDGu4ExncrtWhFMjAJGvfCkaZ9ENF21Rdww0GRwdTXGtxT8oJXg01mEy/
-	 pAIT6Egrx7b0S8EVWoWC0l8WJxrosGX53DMEgn6lY1Ah4xNs7h3zF8M7B37t7aS+FEcDe
-	 kfjSGak/KqonDxc58l3JywT4WUEsnTbfKa9PMqwtqheOdWPtQxsT32YHhmf1/7JFPU2yo
-	 zxLg1AcPPH8HZxSeLvxABu0qT2POf+J7H9pTc4H7qmAdhsdztg2GWuW/6WDDvEBUSng==
+	bh=BghqLpNW4nWZZvxYDZOYxmlY+KZxmGWp5w1wnSh2MMw=;
+	b=rBiZ0vqyzQ12tA5qsnywryY8gSzNDmV6W4CLiJH+ITDf8UAjlMqIX/RlBJn3fNkSAmcQ
+	 RKqVO1qc3X0Y0UBe1smslgZfPrPR5eHFRIuBLlQ3n2Yh+YxS1ZxQdXfK+F9zzhxAI9U1l
+	 q0xWeg/PMK4+cs8WV/fTfVcsE2eg+gynlSthy2PZhZGgLL+8RPiO39ln3mRgUp+EFXS+I
+	 RNAIE1fLOZUHtebEtPVo4Uj/yiyAef7tUW81IKXeGDa7DJFQYk/cT03tZWBxpUSWBmx/S
+	 obRQSBRv0SEOa7lzmx78k11Vp4YVGDQoCJgixdavjm5IitZpHwu8TScf58f6GTpLyQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzkyPkRT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrZZg3Zg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D5A606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:07:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F51606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzkyPkRT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C7D1F00A20
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:07:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrZZg3Zg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88A581F00A21
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:08:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796591246;
-	bh=8sV39vqHW4ACk9PpiNtp1qz0ya60ZYRXhSDlIfWz1Vg=;
+	s=k20260515; t=1796591311;
+	bh=BghqLpNW4nWZZvxYDZOYxmlY+KZxmGWp5w1wnSh2MMw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZzkyPkRTA3ifA6hZsL79yULTGEY8Zwz3hxYbAJHhqB7LDCdDre7RlXQ5UQx6cxALc
-	 0Q9EpK7AgS3X28Ui/cJ9GvFGdNkCRH/yXjjNJvhwR9WOzBmvILr37ABOE1pKMPUGXu
-	 fVNe9if+YE5aBdVdJ/rh7Wj1X8SP0Ai4A0zIEIvOQRvRLFxmD2mfSeSskPkThIPesh
-	 jtXBQ1P6qqC4eO7Jrnh7EdJMgd1A4oXORWS+iVvLz4Zpg4fhxOQbAD7+VQRbSWAClX
-	 2VEJV7emh5H5MW91UdECwMyx9P5GDgpL7Y8MiMEhh/Q3QC7Ca8S2fGYEmHEyswawJS
-	 f17MQ4TgJev3Q==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b00804c30aso19109581fa.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 13:07:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHlaBPU9oupzP9RHzk+izJRDG60ysinyeP27KfoK1wVWIO4CU17CrDIS4TISsuuEDJ+V152P4fw6ems5ww=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8kwNmuKApWG2UNvf41mzHR7Z4iKxWnkfYu4btZEprtpCXRo9u
-	nG+pWcpP7kCVfI/XCsYFzAsutgy3UvOA8/yK8f/RKY7bB7M+LiiPAbipY5309ogFHJ+SEUH6Fvd
-	NjvXXUzZTGiRAErcWtXB+zmmlXtxqoug=
-X-Received: by 2002:a05:6512:124e:b0:5c1:ac33:5a45 with SMTP id
- 2adb3069b0e04-5c37988e483mr2637090e87.4.1796591245272; Sun, 06 Dec 2026
- 13:07:25 -0800 (PST)
+	b=XrZZg3Zghk+wk032ovGtnBu2wLB1s9z+u7LDzs0HzKuXPgS92mpadRImjWnANMaoi
+	 gaGfVHuI4W1rQG8+n2y5IhgyDu73yjNWlgz+ck9vXYIyA4Cn+qDYSO43uNcGVXJkY0
+	 JsRb0eOJuSRgAuyE9CocBtgQVe1YBg+gFo0idV9EDSKj2PXY10Kvg0KCYcvn+kS56B
+	 vxYQ/eEh1IdnIw8kPH67Rar997OSN3T3Eqwhlf4vWXY5Pmj8M03E5gmTv5INc6a07c
+	 OOWec1UHR7c4VWBewmZqnfNPsndd/aOwBy+sGktR4WwmC0KfEwRRcUmHFcsQUd1W24
+	 DxQGu4bGnnH5g==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so3067436e87.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 13:08:31 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEV/OJ7NNGTql6Pi+Jq8BetavlNX83ZgYQh0jdkoDhMLda/rO2aTfbbsOh9nkMicoVLEwP2/gb9E125+QY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzDUHW7HT9mTLcVKVgxvOxJKuldlHDh1129krATgDZAOFsQnC4
+	aYZ4h0xgVF6PjVtQZwWLpiUbaGtp8reDF2MHfMSM9A5xXnGk3N87kMe/8yO9vSDQ1zbqoWINCC7
+	ijd6L3F/4E5qYuqd+l9qwkKQ5ruqgiK0=
+X-Received: by 2002:a05:6512:3e1c:b0:5c3:99ae:a5b5 with SMTP id
+ 2adb3069b0e04-5c399aea81dmr564390e87.17.1796591310328; Sun, 06 Dec 2026
+ 13:08:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,14 +59,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206193528.136838-1-wafgo01@gmail.com> <20261206193528.136838-2-wafgo01@gmail.com>
-In-Reply-To: <20261206193528.136838-2-wafgo01@gmail.com>
+References: <20261206193528.136838-1-wafgo01@gmail.com> <20261206193528.136838-3-wafgo01@gmail.com>
+In-Reply-To: <20261206193528.136838-3-wafgo01@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 6 Dec 2026 22:07:11 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnaF7uAppoachDVd4Zzy8xm0Q0bHAz6fDLG7Fn3ADLLLg@mail.gmail.com>
-X-Gm-Features: Aa3M54pAy9RLjVZzMg_7leC9Rbn28d7kRB2qX4pmEgp3mmjbEcCbHZ23xpAuf6A
-Message-ID: <CAD++jLnaF7uAppoachDVd4Zzy8xm0Q0bHAz6fDLG7Fn3ADLLLg@mail.gmail.com>
-Subject: Re: [PATCH v2 1/4] dt-bindings: mfd: brcm,twd: Add BCM47622
+Date: Sun, 6 Dec 2026 22:08:18 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=SyhddG5aX7J9JmtZsT4VNBGP7tcHYgTEzhAqpwfxxuQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ryIqhp8JvwdfQte17KVaYPOh4e8mTfprbDoNj7nQX3yc2tjqEaZXaNjVg
+Message-ID: <CAD++jL=SyhddG5aX7J9JmtZsT4VNBGP7tcHYgTEzhAqpwfxxuQ@mail.gmail.com>
+Subject: Re: [PATCH v2 2/4] ARM: dts: broadcom: bcm47622: Add TWD, reboot and MDIO
 To: Wadim Mueller <wafgo01@gmail.com>
 Cc: linux-arm-kernel@lists.infradead.org, 
 	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
@@ -81,28 +81,42 @@ Cc: linux-arm-kernel@lists.infradead.org,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Sorry, I missed this:
+Hi Wadim,
+
+thanks for your patch!
 
 On Sun, Dec 6, 2026 at 8:35=E2=80=AFPM Wadim Mueller <wafgo01@gmail.com> wr=
 ote:
 
-> BCM47622 has the same timer/watchdog block as BCM4908 but a larger
-> register window (0x100 instead of 0x4c), so it cannot fall back to
-> brcm,bcm4908-twd.
+> Add timer/watchdog block, reboot via its soft reset bit and the MDIO
+> controller.
 >
 > Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 (...)
+> +               twd: timer-mfd@400 {
+> +                       compatible =3D "brcm,bcm47622-twd", "simple-mfd",=
+ "syscon";
+> +                       reg =3D <0x400 0x100>;
+> +                       ranges =3D <0x0 0x400 0x100>;
+> +                       #address-cells =3D <1>;
+> +                       #size-cells =3D <1>;
+> +
+> +                       watchdog@80 {
+> +                               compatible =3D "brcm,bcm6345-wdt";
+> +                               reg =3D <0x80 0xc>;
+> +                       };
+> +
+> +                       reboot {
+> +                               compatible =3D "syscon-reboot";
+> +                               offset =3D <0x8c>;
+> +                               mask =3D <0x1>;
+> +                               value =3D <0x1>;
+> +                               priority =3D <128>;
+> +                       };
 
-> +  reboot:
-> +    $ref: /schemas/power/reset/syscon-reboot.yaml
-
-Don't do this, let the watchdog handle the reboot.
-
-The following patch is already applied:
+Skip this reboot hack, use the patch mentioned:
 https://lore.kernel.org/linux-watchdog/20261015-genexis-xg6846-watchdog-res=
 et-v1-1-9577d65223d5@kernel.org/
-
-I don't think you need any other patch so drop this.
 
 Yours,
 Linus Walleij
