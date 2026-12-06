@@ -1,67 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796584601;
-	b=WPcXLOKZ2KQAQiRLEcrwpNJn3c951lEQx6PnCE05Ha6OkoW5e/7MmM2FoSXTFnh9n0s4
-	 C+dkvjxAmhOm1Q9SiUcwcgpytjECCKoYm42Yw7FqzaUa0yVqzOzaxt/gk36T6HC0QtC/6
-	 E50K5K/QH/xDacREASHCg5FjxlTRnw23DGTITAybn4SD6uQEGhBPZhVNHVdf+BIIeO8p4
-	 wDpkkZD1ecTy4y9ecbXijZVjw35Qp8f3m6wnhFaFdiD4Na894xAszAcoXE22ti5RTcRN1
-	 QQhzZwG31uj4mcnea0+0czYvHRv2wkzgjhSFKanavtLZn1gtKg3yRbCgRLyTUtAEEmw==
+	b=Zpu2DYxfvYFG+ZQx8TZdqoMVUkT0KnY7biUeq+JmEKD/RMjpMM1Eg5IzGxhtQQXjFu2e
+	 K6ZPAcOWiiTbn7o6GcFZqnreKyKbMEnBbjshxtMzIpj95qVcU94sVFpDYJBK87yw1hL8E
+	 IZdkbFNA/6IthFlNU/kr0jKv1EffbViLiXzKhFgblKSvIhlaNX+tjrhIWQ6HNECr5OG2H
+	 fl0RSJObXzXKT2ARgMb1wJ2NKhWc40/wZ7EJNT8YcFH/YbYkweFCRtxi7ixt07F+cnush
+	 271WSxgdISR0Dyjkqb7TRd5/qQipsUS+E3ZbyUYBHyUT7PZWpl+Babo72lkiHeyzM/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796584601;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
-	 X-SRS-Rewrite;
-	bh=rx2NGQbOZtJTXaYsRhX+edUQzRoevsLUyM6v1oWgLqA=;
-	b=pIeAo6JKpyutyC62K7MsihhQLu7q3EHAipKQ5bswaPBMMrT5Ibxey/0iN3Z9HOdRyAUn
-	 l6p+6Q0HKwA+VJ05JBRz8K724FYznyS9eNhgiF/p0g/bAsW8gIigKDgoLfjwG/Ev9g1uu
-	 H/4fMprI/FpHkdXDBqQSAHN0fhbuRfK81C7j52/xZAUF1mDnZHjDecaXwzrgHgJNJ0Q6j
-	 CpXCWw6ZKCv+65ei9qfGdCRnH9hf+ZDS/mjFyUKbbFLFQscul3zqNtxk16IO6w4s0us32
-	 qYUq0FTHGAL9IyCaVKJxAqmMFpqsrGLniEypJhREwUY/ukDf/ssNwl4Ct7MqCB+xeuA==
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=iKAjLOVqDURlsQr9eBd40wIc6RtID53U8B9Ris0alS8=;
+	b=fcGIHamGrxGWSTeJfGJjCxoW0MD0p5CUmqcCoEPvgkHWCNMTc8YH5cHL0IcaoIfcR/ps
+	 Zv9CA3YD9PDLntnnPOZg/3NribMVEiEzZyfYyk6KLM4y0GMuEt+m5uWN/Dw+Cm0dG3mtD
+	 ErZNEQdVbJrwjKUnua8VQ1a1MqPFBWtdPCHkaV9QXzad8dPdxTDOfatLhyZWNlvWTqGWT
+	 LS5Z9qtq+0w+RZmsymmNGDAGHbdBPGh8yP7qqO9q0Nc/Gf7tTAS17J5n6i0aNGJetZ2bW
+	 YzUq6HvZ+1DuJgy4Wvvdd9Mxp0lS7CShPrXi+mHgaUhaeqrQVjZHdZKoLwAwn9v+K6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b="mh24/g42";
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=none header.from=joshtriplett.org;
+	spf=pass smtp.mailfrom=joshtriplett.org;
+	dkim=pass header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm1 header.b=nMYBxs1y;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zCBu8gsW;
+	arc=none smtp.remote-ip=202.12.124.153
+Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E59606A31F;
-	Sun,  6 Dec 2026 19:16:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30E59606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=casper.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22AE606A324
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:16:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F22AE606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshtriplett.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=joshtriplett.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=mh24/g42
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=rx2NGQbOZtJTXaYsRhX+edUQzRoevsLUyM6v1oWgLqA=; b=mh24/g42USM/k/XfSxiDTbnLgZ
-	qKNnnSZuTJs4L9tR9gsTNHHk7KHaWapOuIHzdIGGBrVEx6wdcNZK3gAy/3V2iTHA1AzvJdk8/JJq1
-	ooiJdoRgatSAw9pgDqHYqRYBKULgV7aaRzkJIxXwyDJ4H2EQrT0C7+QpA1GmHjKDfJ8dA88Um6sRw
-	gVy1Ce3Qnq4zRPsV8ix8rIrdFlIvkfNJW3nh2no9mgYZN3wRGSs6K9omfD01azLp/uzC4NeS+0k+0
-	DDnj0Kv0kOlljoZwYTnvZmRpfkjvsl0Rw099ZCwGpmLYbqsiJR+U0jQPKbsDS868C63u9MkOg1zFs
-	zmsaZapw==;
-Received: from [2001:8b0:10b:5:27c5:a1e:a867:f38f] (helo=u09cd745991455d.ant.amazon.com)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaHin-00000009jc1-0Qkj;
-	Sun, 06 Dec 2026 19:16:29 +0000
-Message-ID: <15610dd793ac1e25b60b2ef8ca547609620aacbd.camel@infradead.org>
-Subject: Re: [tip: timers/core] timekeeping: Apply extrapolated ntp_error to
- clock snapshots
-From: David Woodhouse <dwmw2@infradead.org>
-To: linux-kernel@vger.kernel.org, linux-tip-commits@vger.kernel.org, Rodolfo
- Giometti <giometti@enneenne.com>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Yuan Wang <yuan1.wang@intel.com>, 
-	x86@kernel.org
-Date: Sun, 06 Dec 2026 19:16:27 +0000
-In-Reply-To: <179658360242.2286038.15053600888074730832.tip-bot2@tip-bot2>
-References: <20261106030856.2538039-7-dwmw2@infradead.org>
-	 <179658360242.2286038.15053600888074730832.tip-bot2@tip-bot2>
-Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-9R34a/++V+rbE46k8/fa"
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
+	dkim=pass (2048-bit key, unprotected) header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm1 header.b=nMYBxs1y;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zCBu8gsW
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 7DA957A01B2
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:16:40 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Sun, 06 Dec 2026 14:16:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	joshtriplett.org; h=cc:content-type:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm1; t=1796584598; x=1796670998; bh=iKAjLOVqDU
+	RlsQr9eBd40wIc6RtID53U8B9Ris0alS8=; b=nMYBxs1y2NlssF77Mp7smDShKl
+	tEhPw44tnEduyR3Dg3uN5LmjoTkrOTLLNRZAIjF6qsPI0FlI1G2HerbqkIttISCY
+	ef/ZnrSmjbfkYRge2zOGUSoNrp2iF+RzUgukctk/vlvQur9X5pnjpa120i+ZjwhF
+	hbmlMotL4NAYF/n2+7Q7EOiMxUe6PTA+4bBTfuV46QKjcC5IaXrpFdSa/QlCDEzP
+	Hm5ZcLZ2LTsOJv6Xrsp/itPKA17jFv/oCfiU0Cm9dnihNgh0L783sKwtgpeR8CFS
+	F7DpFCQKDN+cKyj5jY1xkFWeWnxgYmzrFT1xUDfZxvIDYKdLsDNwQrNycZkg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:message-id
+	:mime-version:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796584598; x=
+	1796670998; bh=iKAjLOVqDURlsQr9eBd40wIc6RtID53U8B9Ris0alS8=; b=z
+	CBu8gsWMiiCnm/ksgd8kvBTSRhzwy/wYkqv0AdaW1gStREwlmFywGu9QejVu9oG0
+	pjPx6IplBmtfcyPpd/n0vvaXDPcS1MNkzrOKfEjBad5R3fGkpj8ePbgmM9WKyB8c
+	wOWlcjTve7ayvk9ImnHtG7ObKaSpcCce00gV9KsVaCAy4rdUIczrg0HcU3tHH6oH
+	fvOHI7zXLQw9UYXlhQB4HNxkjeKq2AmIqZM7dAH9SE6marq+S8KyKN7bl49nfg2c
+	TC8T7OPdjivejt+bw5Q2EteLhXaPHpmLeGxlC2Xi65mT6I3Gzip/UfnaRKzmXiDZ
+	zkidimKbuwKkcijXbdlMg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=joshtriplett.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796584598; d=joshtriplett.org;
+	mf=PGpvc2hAam9zaHRyaXBsZXR0Lm9yZz4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:h3nbcLJgy3Guf/OnKhQCGOdwfkPLGjxVDisJboB0P7/ZYxj
+	k99oWFmUq81TRdSqylR+qtPtESOdyvpjN8j4YhVEVA4RVSlB4EJFDHJ0p4XL8I9S
+	PU9mJSt2/ABeEUXN0Ei7vh+Wl3F/QOyq1jti49p/l9WV6G3/kJwHu+iYXpn4pZDn
+	VDMT71gbmlBR1e++nP1dohMfR9qxndPW05/mU8gPk7JzVOiaZMhyjoce5DiDJXCI
+	fDrE6aa1oSWnPW214GA661SGfot4PZxmtBhixTgBbCsS7E6Bg4DSHfXU1y2rr98T
+	t7AsMa35yfS/GmRf7O7gZQ/XDMC8CAdHlKB6knQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=content-disposition,content-type,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:HSZL5KDPVf/khPIHB4TTFf/uQ01isozUJICXWRI/eok=:n7xgDwVu4hGKMBmA8n1arA6uM05NRkWBUvGvuCLRVVc=;
+X-ME-Sender: <xms:lbQVa7b3GZ-jRkkpn-wwjZuRX3KL7qy-7hWQnz0JZYNZav2DdVUf-w>
+    <xme:lbQVa61vDnblbA0WqJTd-K-HTdxqDMJJQdwrm1cbualf2NCaSY7qDbKoV6SJGlXcF
+    -jsH3FxoYP6xrtc1CtSp_5IF4zCA4hHGTFGJVkoLkAbHHKCXxpxSNTH>
+X-ME-Received: <xmr:lbQVa9tq2pa3qEeVStYH7WRwvelBwuWiJIOgOwphoDU7dKsnZOtLRQKEHA>
+X-ME-Proxy-Cause: dmFkZTFbND9n3tQUIpXyoCp1YrjcErygIZnaXuT92a2Vau02u2+28tDfn7MC/gTcSY5Pbm
+    A1FGsFzeukw78uSVqc87eUXnG+u8P1FQiugng5pmCR684AsPWvDGS3oNos7uYXFZ3YXDZM
+    Z9qeKNTEgUa31WdaWqyx/+qrmvdwUxJq53x+4xXvxNHgy3wKuVeJHhFEt2nvMYW3SmPR7f
+    Xvvq/34T3uqkREjujGwTl2n5q5gXWeu8Ft2zdiS6h2og+M2grN71IKhL5+22ze38MiDMfM
+    QpEI7QG8sKkGWnFf+1L0iMtyJWoDvfZn4VyjNYt+eSuZlriVpU1LTI7/14PsNve2+CRhrO
+    YogzeOlhMx2Kg+Wyu3S0cyVG+RghGI2DB9mA2j9+xDrzV/kPG2DkyU5ctxefBpi7E4sY27
+    ZY90rJGxUfzYZQ6lmwPh9BF6tLQMtwecEbqJmtzEby0PuMSrAEjKp2zq5M6OyI2LIQ4o6T
+    u+h00qCpwffljYk49082yOp6EEiOdJkf6EeMtehZF1QpBkAHfmNpdECfbeB6VTrK2FlpWW
+    bceHPl70QSy0ZOWkzAhzoLEcakufXchA5Q5GzK0wHhrjlt+CFjyCp7cbbgc+LvZIRVCX09
+    gdRcEdvjUKjyPLw9hpu6TLZ3pka8R+scTbZ5Hd0ENOpqGBDgmy3zuh8GIQEw
+X-ME-Proxy: <xmx:lbQVa-AQdjlIXlQm5gP_J1svRe2VM-4ZlCKgg-tlwqgqtbWcDTyLYw>
+    <xmx:lbQVawZ6mXO4_RVx1PXWQjJEKcsrhOkcuIZxyc1MDEMDF9sUcg67Dw>
+    <xmx:lbQVaw-4NYHK1Okybh_WlsiCXpFRwggOwppqHu4y2vexjyK2S69rYg>
+    <xmx:lbQVa0hgYgvTAX0IjMkueZjOJs_6_yAyI0SDYAM79ECDRLfcf0SvvQ>
+    <xmx:lrQVa77xiOMKIdQYCAdY15M0UFvcT6LJ9U4Yoe-ZJ0p4B1aFf5xBMEdQ>
+Feedback-ID: i83e94755:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 6 Dec 2026 14:16:35 -0500 (EST)
+Date: Sun, 6 Dec 2026 11:16:34 -0800
+From: Josh Triplett <josh@joshtriplett.org>
+To: Borislav Petkov <bp@alien8.de>, Bjorn Helgaas <bhelgaas@google.com>,
+	Lukas Wunner <lukas@wunner.de>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
+	x86@kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] pci: Prefer MMCONFIG for all config space accesses on
+ x86-64, if available
+Message-ID: <70e179ed86b4e3068a2ea1e5a5ed93b0dde2c961.1796583540.git.josh@joshtriplett.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,153 +126,194 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
+Even when MMCONFIG is available, PCIe currently defaults to IO-based
+accesses for the first 256 bytes of config space.
 
---=-9R34a/++V+rbE46k8/fa
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+IO-based accesses are serialized, and can cause substantial scalability
+issues when initializing a large number of devices on a system with many
+CPUs. (Those often coincide, because many systems have PCIe devices per
+CPU.) On x86-64, MMCONFIG doesn't require serialization.
 
-On Sun, 2026-12-06 at 19:00 +0000, tip-bot2 for David Woodhouse wrote:
-> The following commit has been merged into the timers/core branch of
-> tip:
->=20
-> Commit-ID:=C2=A0=C2=A0=C2=A0=C2=A0 152d4e676ee93bf56444ed1f7659560606eb3c=
-b5
-> Gitweb:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0
-> https://git.kernel.org/tip/152d4e676ee93bf56444ed1f7659560606eb3cb5
-> Author:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 David Woodhouse <dwmw@a=
-mazon.co.uk>
-> AuthorDate:=C2=A0=C2=A0=C2=A0 Thu, 05 Nov 2026 19:08:55 -08:00
-> Committer:=C2=A0=C2=A0=C2=A0=C2=A0 Thomas Gleixner <tglx@kernel.org>
-> CommitterDate: Sun, 06 Dec 2026 12:07:39 +01:00
->=20
-> timekeeping: Apply extrapolated ntp_error to clock snapshots
+Prefer MMCONFIG on x86-64, even for the first 256 bytes of config space.
 
-I had conceded to Rodolfo that we'd sit on that one for a little
-longer.
+Some K8 systems have a BIOS that advertises MMCONFIG, but it fails for
+northbridge devices; disable this on such systems. Also disable it on
+any system with a pre-2015 BIOS.
 
-That said, I think it's technically fine (although I might have
-bikeshedded the commit message a little more) and it doesn't look like
-we'll get any answer from the ntpd side, so unless he or Miroslav
-screams (I've added them to Cc) I'm inclined to let it remain.
+Provide a `pci=no_prefer_mmconf` in case people encounter any issues.
 
-Thanks.
+Tested on an AWS c8i.48xlarge system, with 192 CPUs, over five boots
+with and five boots without.
 
---=-9R34a/++V+rbE46k8/fa
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
+Without:
+PCI init 266ms
+Boot to minimal /init 726ms
 
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
-ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
-AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
-BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
-MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
-AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
-DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
-q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
-S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
-Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
-72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
-CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
-mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
-h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
-CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
-GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
-v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
-MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
-CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
-b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
-Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
-A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
-vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
-0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
-jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
-FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
-HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
-IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
-MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
-MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
-sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
-tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
-EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
-6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
-ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
-bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
-Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
-02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
-sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
-ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
-JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
-LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
-BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
-LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
-hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
-SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
-c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
-RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
-AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
-EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
-ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
-+3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
-+icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
-McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
-LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
-nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
-gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
-Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
-CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
-QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
-Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
-SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
-YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
-kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
-pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
-v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
-vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
-PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
-REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
-lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
-aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
-D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
-bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
-MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
-oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
-TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
-bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
-BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
-MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
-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
-uahQfqnToMk00/Z6/BRkzcAAAAAAAAA=
+With:
+PCI init 213ms (~20% faster)
+Boot to minimal /init 661ms (~9% faster)
 
+Signed-off-by: Josh Triplett <josh@joshtriplett.org>
+---
+v3: Disable on x86-32, where mmcfg takes pci_config_lock. Disable with a
+    pre-2015 BIOS out of caution, as suggested by Lukas Wunner.
 
---=-9R34a/++V+rbE46k8/fa--
+v2: Remove Kconfig option, as suggested by Borislav Petkov. Add quirk
+    for K8 systems.
+
+ .../admin-guide/kernel-parameters.txt         |  2 +
+ arch/x86/include/asm/pci_x86.h                |  6 ++
+ arch/x86/pci/common.c                         | 58 ++++++++++++++++++-
+ arch/x86/pci/init.c                           |  2 +
+ 4 files changed, 65 insertions(+), 3 deletions(-)
+
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 0b3c140babd9..871b1f189291 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -5079,6 +5079,8 @@ Kernel parameters
+ 				disable the use of PCIE advanced error reporting.
+ 		nodomains	[PCI] Disable support for multiple PCI
+ 				root domains (aka PCI segments, in ACPI-speak).
++		no_prefer_mmconf	[X86] Don't prefer use of MMCONFIG for
++				base (<256) config space accesses.
+ 		nommconf	[X86] Disable use of MMCONFIG for PCI
+ 				Configuration
+ 		check_enable_amd_mmconf [X86] check for and enable
+diff --git a/arch/x86/include/asm/pci_x86.h b/arch/x86/include/asm/pci_x86.h
+index 70533fdcbf02..eca53d27e99d 100644
+--- a/arch/x86/include/asm/pci_x86.h
++++ b/arch/x86/include/asm/pci_x86.h
+@@ -138,6 +138,12 @@ static inline int pci_direct_probe(void) { return -1; }
+ static inline  void pci_direct_init(int type) { }
+ #endif
+ 
++#ifdef CONFIG_PCI_MMCONFIG
++extern void pci_quirk_no_prefer_mmconf(void);
++#else
++static inline void pci_quirk_no_prefer_mmconf(void) { }
++#endif
++
+ #ifdef CONFIG_PCI_BIOS
+ extern void pci_pcbios_init(void);
+ #else
+diff --git a/arch/x86/pci/common.c b/arch/x86/pci/common.c
+index 63105b29fbf5..3f3b110fae31 100644
+--- a/arch/x86/pci/common.c
++++ b/arch/x86/pci/common.c
+@@ -26,6 +26,9 @@ unsigned int pci_probe = PCI_PROBE_BIOS | PCI_PROBE_CONF1 | PCI_PROBE_CONF2 |
+ 
+ static int pci_bf_sort;
+ int pci_routeirq;
++#ifdef CONFIG_PCI_MMCONFIG
++static int pci_no_prefer_mmconf;
++#endif
+ int noioapicquirk;
+ #ifdef CONFIG_X86_REROUTE_FOR_BROKEN_BOOT_IRQS
+ int noioapicreroute = 0;
+@@ -40,9 +43,20 @@ const struct pci_raw_ops *__read_mostly raw_pci_ext_ops;
+ int raw_pci_read(unsigned int domain, unsigned int bus, unsigned int devfn,
+ 						int reg, int len, u32 *val)
+ {
++	bool tried_mmconf = false;
++
++#ifdef CONFIG_PCI_MMCONFIG
++	if (!pci_no_prefer_mmconf && raw_pci_ext_ops == &pci_mmcfg) {
++		int ret = raw_pci_ext_ops->read(domain, bus, devfn, reg, len, val);
++
++		if (ret != -EINVAL)
++			return ret;
++		tried_mmconf = true;
++	}
++#endif
+ 	if (domain == 0 && reg < 256 && raw_pci_ops)
+ 		return raw_pci_ops->read(domain, bus, devfn, reg, len, val);
+-	if (raw_pci_ext_ops)
++	if (!tried_mmconf && raw_pci_ext_ops)
+ 		return raw_pci_ext_ops->read(domain, bus, devfn, reg, len, val);
+ 	return -EINVAL;
+ }
+@@ -50,9 +64,20 @@ int raw_pci_read(unsigned int domain, unsigned int bus, unsigned int devfn,
+ int raw_pci_write(unsigned int domain, unsigned int bus, unsigned int devfn,
+ 						int reg, int len, u32 val)
+ {
++	bool tried_mmconf = false;
++
++#ifdef CONFIG_PCI_MMCONFIG
++	if (!pci_no_prefer_mmconf && raw_pci_ext_ops == &pci_mmcfg) {
++		int ret = raw_pci_ext_ops->write(domain, bus, devfn, reg, len, val);
++
++		if (ret != -EINVAL)
++			return ret;
++		tried_mmconf = true;
++	}
++#endif
+ 	if (domain == 0 && reg < 256 && raw_pci_ops)
+ 		return raw_pci_ops->write(domain, bus, devfn, reg, len, val);
+-	if (raw_pci_ext_ops)
++	if (!tried_mmconf && raw_pci_ext_ops)
+ 		return raw_pci_ext_ops->write(domain, bus, devfn, reg, len, val);
+ 	return -EINVAL;
+ }
+@@ -455,6 +480,30 @@ void __init dmi_check_pciprobe(void)
+ 	dmi_check_system(pciprobe_dmi_table);
+ }
+ 
++#ifdef CONFIG_PCI_MMCONFIG
++void __init pci_quirk_no_prefer_mmconf(void)
++{
++	/*
++	 * Disallow this on 32-bit, where mmcfg serializes on pci_config_lock.
++	 */
++	if (IS_ENABLED(CONFIG_X86_32))
++		pci_no_prefer_mmconf = 1;
++
++	/*
++	 * Some K8 systems advertise MMCONFIG but it fails for the northbridge.
++	 */
++	if (boot_cpu_data.x86_vendor == X86_VENDOR_AMD &&
++	    boot_cpu_data.x86 == 0x0f)
++		pci_no_prefer_mmconf = 1;
++
++	/*
++	 * Out of caution, only allow this for sufficiently new systems.
++	 */
++	if (dmi_get_bios_year() < 2015)
++		pci_no_prefer_mmconf = 1;
++}
++#endif
++
+ void pcibios_scan_root(int busnum)
+ {
+ 	struct pci_bus *bus;
+@@ -551,7 +600,10 @@ char *__init pcibios_setup(char *str)
+ 	}
+ #endif
+ #ifdef CONFIG_PCI_MMCONFIG
+-	else if (!strcmp(str, "nommconf")) {
++	else if (!strcmp(str, "no_prefer_mmconf")) {
++		pci_no_prefer_mmconf = 1;
++		return NULL;
++	} else if (!strcmp(str, "nommconf")) {
+ 		pci_probe &= ~PCI_PROBE_MMCONF;
+ 		return NULL;
+ 	}
+diff --git a/arch/x86/pci/init.c b/arch/x86/pci/init.c
+index 0bb3b8b44e4e..f452adc25c37 100644
+--- a/arch/x86/pci/init.c
++++ b/arch/x86/pci/init.c
+@@ -13,6 +13,8 @@ static __init int pci_arch_init(void)
+ 
+ 	type = pci_direct_probe();
+ 
++	pci_quirk_no_prefer_mmconf();
++
+ 	if (!(pci_probe & PCI_PROBE_NOEARLY))
+ 		pci_mmcfg_early_init();
+ 
+-- 
+2.55.0
+
