@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796534642;
-	b=eYECgx9f7fPVnq0mGnzxcdyd2VEFeXPXq6m/6mn72a2GbHY1eehzu2px4pDFnGYUIDak
-	 cwZ82wLqRyT1u624Soh+PnEa75ghGwB0MP969l9dsSd6FF3343R9cRJhrHi67C0hy4j73
-	 Z0PjWVByPU1Kavm474n5RgqGguWCcefzgDZuI43/SFKKv0HePnmJFFMf2+B1zyKDeMLNT
-	 D45kpfla0M88Ooqystv8ZHQGvNlGvEvRbNoYm3soVcedQ1S683IBs/aycAtAKvlzzr2Pn
-	 QCJk/sj7UhjmO/44ztK41cQzyQtqS5SCj0DnJFHQj2d8gpXV4w5v0M5It6fNPd53tRA==
+	t=1796534645;
+	b=LkXo8GejqHN/AgtGXWtRb3G8atbEFxceUBoBSd4qQETMowyl6E1Hl1dewZeXYII1Re62
+	 /eJoQRjvbTNOcSgUsncExAMtoPtydTd98NELrSC/5TQ+H2o5n+5tdpiIgDIPvxxEqn12c
+	 FdP27yOCfagXo9xiEFGosuuCPYdiPa7a3Xg6LpVxoNlm3DJzXCrLzc6bt14dR2hjTl1PK
+	 Kt/TUp5gHTpMDbl1L7Vv/F5L1Nu77rVL+hRze1JDyIb/rlTXDcbh0G4SE2qzyIMcXTQ6x
+	 YMXK4PHVAo3DJ+SuVPgRDbSFwHcc7aEYCBt7z19WvPumXr2XfbcAlOQfGShFP5Ye2Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796534645;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UHcHahtHt9O8JFr6eTpHlvNxIAKq8l5++1X9PcYBN9I=;
-	b=uNeeaQOvxwb2sG1Jydm3C7j61kAExLfcRnbqoKBMuB5bEsJW9DWRiBpZtOSS2dOeFg1X
-	 NyZaSaS1TTmMXt87b9GHwBJpuoswTk0jUFP3bghvus4GkfhGdTT+bir9uIFeFXvMH2d1o
-	 oXsjmjQZcmRypucPbTXXltyUNUjosoLvdzNYHNlJZwV3HsfZth94Vectg/glOI4jYSEo2
-	 fibP5tKgJlOAovrXvYH+FIEZsV2POmPLbnNjjfuUmrRIMbRbU96iOuefiWcg4PYvi+DLG
-	 9DDdokTlDgmbE9XN7A1A/xxg7d8N6/JF15MaBxnZlp7ZCJZ0cKJvZR82qwgnBKshVdg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fRJTjzhvzhYT4CYnjtpbaKqeXmnraPjETPNnbtr9Q24=;
+	b=lsCDYRCwuKk3BWDQRJQGchUfq2AhMSkYwz4rEfH9ha1BLOcCmgNzq/T9Vb5lIX7DFdd2
+	 2+YHpzcTC2jrZzK05Yz63WGmyUyOoYuLXeI7U14nZNnHO31hjvW08v2aDIuF4kaAa8Z4V
+	 FIDn0YVB5du2pv5z6EyoVIcRMB2cBmznhYzjuDHdnhvOvutxz56LvskDtpAux4fhrJ0t6
+	 d4WEw8gbM4474gw72ywBZHafKNILx+dAPDJhGC0zYn/TOmoJ9eK2O6zJBKEMcxMPZwalX
+	 EpWY2ky6syIxGkqq9Un0YwTj+XxcjD05lbIUX9ZAkU1/9IhGxUV+YQZtt+P8BFkCL3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qarBQT+Y;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h5v7AIBA;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF57D606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF57D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B3AB606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B3AB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qarBQT+Y
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f04b676219so14928755ad.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 21:24:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h5v7AIBA
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f03eeda984so13197275ad.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 21:24:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796534641; x=1797139441; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UHcHahtHt9O8JFr6eTpHlvNxIAKq8l5++1X9PcYBN9I=;
-        b=qarBQT+YVqgZY5WUvlQSv3UOuIzRrtDH7zZNfkG7AcDZkFpwLbysy5dTcoogTAMNZX
-         dVSNGAkmhaN1HwHGkn8RKsHTX+MC1OfcysLPaZ8AJmgAB3IiAenzegAycTkQzlrSMznE
-         RjQ23ri4sP6mJP9NDuQk8HBIDrM0DqwtcpDb+cgxw4isMBjF+4/MXpMY7qF6SL/sQPEV
-         qF/UD3aMK26m/DRcFGixqEzrhXMWjkrxvS6fnHg13nTJ/jAo3rxUz1TRRFsWOmtthXDH
-         JgGV4GctwcA9+zXgacfJZsDHtSqrUFQ7yBsZ6PyupfHqsdBDBafGXabpLhkgOnO1yz8z
-         e4UQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796534641; x=1797139441;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796534645; x=1797139445; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UHcHahtHt9O8JFr6eTpHlvNxIAKq8l5++1X9PcYBN9I=;
-        b=Uv0aNqwROQD7XSC1f2KekE78viUMgyowndJU1u0VKFXaKim2SFEx7o/45P9CVXgxpj
-         tiBFDvNqEZwFcmE/q8NQXOno50DjXISEAUkRcxSkulFwjA1z/OxrvSOi1oiZihw6CrrF
-         W/z6LjgXqJeK7sD8R07OL/ipe5rN4lF4LaOEv4G8XbUfh8D+HgvZiV/nG59cdH3G2gF2
-         p5Y/h4Bqdr1uah0LJNtm0XhsdPzQQyr45czEG47yjqFXY/Z63p1it7iXA7bKAYQ3wncq
-         4GaM/ZznUcgs67oSLHiNRhdjSpMHdBskxD13ww74qa01QeOF/E5mANabpQJ0FAqFavc5
-         jUdA==
-X-Forwarded-Encrypted: i=1; AL+hErF/AJo0zklWBGv9oyDoAtoonVzJW1/+DKf4Re7JvkjWQWgsQADnI7uGuecj0bhs4BuN+qNYp5Yy2EI3rzs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFWPskoNK/lBnpFkoWyhsH22e6Cm3zYP+HV70cwKbDvWgff2ocN
-	+98lpWuWm6YiJ/sK/5s3ZmNgIqX4zjUEdOfB+c0ZhI0UCBDLdJqQA2gr
-X-Gm-Gg: AZFdTZd0942EoE0+BnbfN8YgxmmMeCVOz4VjZYcCVlV72rxUelBMy0xg15sml3BYe09
-	YcQY48ei28yD9Ji9AbRTWEOFdzSGXog/QRw5ANscISBCftvsfF+ILVWdAsrVv1NmMWmPRqlLq8y
-	Ui0p3UX64bdU4DZ3aO6JozbCBw0C93Zp+qSnYUAk2GUrOkgLx8sT4Zc0wVjfsC46pkuNXzI1TLV
-	aBhRC930I7CyJfllipHqUd+J/RGtHr80GaYgUtWnVbyjkonWRodLwKH5btCGFfAxX6SjQeZ6Jxe
-	3WM1GjYPEgrL7GS54MKFd4WJ8HWWJD03y7J53QdNX4x7HXP90DS40qpUGRchFvoycy5RAslCH2W
-	NcIrSN6VRHeAniUMlEXyxovz9YDkOmr/PIOs3o2yy78pmBrGpIcgNKrXo8GrL+x3Pda3l/ZAnFG
-	qveHqF+2ZAJki5FnA6ysosmotNJTrc4y9vhuPwWXw1pvV1QD8B8MXJs2r4q05lKzX9SAWof60pM
-	5+oJxQkw2DtYTuVccQJHDgZSq7GGTdf8/FK4qr9Snu3RNk9Fv8Z2siZhsdeqOZPQanr77WPx2mb
-	fdXnRrnQUhn+c5Q+UwuIiBvU/38yswhtDG0a0/nedH5A02i2rJbD22iI7cCloGWSNNS1ml4iXus
-	SuGxyn6OzWx3o7DvCzrswF+R8hBJfRJPojy4LDsAlwrEt2vK9L6BhI49ULD6XMOUWa4Sr+ZsBcT
-	Zd
-X-Received: by 2002:a17:902:e891:b0:2e8:6ae2:75db with SMTP id d9443c01a7336-2f1ba196706mr62029625ad.41.1796534641175;
-        Sat, 05 Dec 2026 21:24:01 -0800 (PST)
+        bh=fRJTjzhvzhYT4CYnjtpbaKqeXmnraPjETPNnbtr9Q24=;
+        b=h5v7AIBA7+RmXseJSLMQVq5nMUjq419ODlZdGEb1171YGjupnbIW/JYgo99yeOvBXb
+         xHpzkqEOj5Bokc3i5N+CeIJp83ECRQWIQX0pHyREGey6iTycwNNJVajQqxgEpfBjRofs
+         xBWXjmbUpok/TrMy04ZZbCZVXexo06Onhs3u3ADKyaT213AmIsaVP08WfxHSLHFFalnQ
+         h/QukG+ZC3qtOkaGJU4yBUrpUqtqAqYqI4EIAfAvZXYkRxRjDSVFHk168TNShergIasn
+         wDQtkWSuWMYInuV0VAlGOReiE7ppfsjdtCCermbJ8kflzTY4nAO97wFxRvr1ZFCgxraP
+         rCeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796534645; x=1797139445;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fRJTjzhvzhYT4CYnjtpbaKqeXmnraPjETPNnbtr9Q24=;
+        b=QKvvh2pet5vrr0jQFSdmc6YymTIrcYnryK20eTwbt3FQjOoe15Ai2thWyiS6+jQJB5
+         nfA8nZ3epUs+J0dedpL2B0KNWKY0OJysvl1OFhyDtPxbR0QArNOZHl5STOiVJFjJiCc+
+         AtEgBrem5szgXQtp5/AOq0AHRrvbhUoCGulEhdaYloDS3f+Uvc1DDpR0IPiQkmHzaWDg
+         f+pDO9l6UxCLk5ZrQgYMZ1gd3UR9JpIcp27Iy35FCkJKqA1vAiZaif+Df2vpXsm45qSO
+         klPnJ1xzZ+/SVffhT4chpox7F3Jgqcemo7bnblnk5de2HYYw8bbNamSHhpD8hpdYKLj5
+         jZDw==
+X-Forwarded-Encrypted: i=1; AL+hErExWdlqQ0akJRi0dCscytvesZWdF9Xq5CK7bf2hvhosxLXAuNArcmI+y/UFi7m95AgQGkAQyJsfeKcDcac=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECglVxX3SeaB6Cklwiv59mrb/ILfyQZlImjN4sGsgoOxUF//2J
+	9SzL1QKDBWdawCMcYviNz7fhPxtze+stukxwl/+ga0rfvjPKq+2duca2
+X-Gm-Gg: AZFdTZez8sQbP5UxKLLpoAvbgAgyQrquAeK4pUqZIHAN+kYbeFxE6WfjUatQi9Ed0G7
+	ebRQ6t3EioTXM2MTG73XUCkAgSxr9KOXsqqt+bKGvDbWDdMjuQQx25MIh5e6Wd5DTpkFZinlqi9
+	nPeGzsWfyOceai+AQCInkPlPhRHIfBPHTgtTD+q5v6P8fA+GJlOHt4zm18wypf67YM0Aye+nUvA
+	X7w9peEratcqL74VcHOgG9LDUCt9kXu1U+G/WqSW5iGfi7XS5VTdYyNj9WtzhoDGXGPpamnyBpt
+	8LFlCDrH1GwRZXExDTzneZXN75f4geVukUHo6KzI8KWXZGT3hb8HvbhDEmkNcWkEb727KFBes1r
+	4bEYfi/DLdf2MF7++1Olu3ZpOWVennuHZbeSOfx41GH6TzLTXaQ8l/5+MNxclMMyPcJ2m0kpfb6
+	QEjVLYMDBl/0t+pjrimHYEsTLjygEaVi6HStW+o1siXCE0JBZk46UBWaspZMnc4aEK83WNXmSLM
+	05j0nXvsF5plr8XFEqsAZ1aLbB31UE47OLtKlGEUrIQLlAKayI54Qo3Wzsg3yf/JMlPmHQMJJyZ
+	OJbkIlZzAtc7IsCnIjRJrmrIBHJIhQMlXrZuF/MZbZNh3tSNMp799b9WyzXn7za+QBQ6tOrAUEp
+	YxBELw2n2E8psFAIcDaAWrv9VdGyCKfMTIgUqjgJN1Y9lpbadkR4W6xSMX7qe2dvZDoJHqn8W3a
+	l9GTL1o/g0OXN7YDc4OjvK1A==
+X-Received: by 2002:a17:902:fc8e:b0:2f0:3e48:8ce9 with SMTP id d9443c01a7336-2f1ba24fe83mr65887805ad.61.1796534644685;
+        Sat, 05 Dec 2026 21:24:04 -0800 (PST)
 Received: from NB150512.ADVANTECH.CORP (2001-b011-6c00-3d99-5949-ff2c-3381-93b7.dynamic-ip6.hinet.net. [2001:b011:6c00:3d99:5949:ff2c:3381:93b7])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941759sm33497645ad.51.2026.12.05.21.23.57
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941759sm33497645ad.51.2026.12.05.21.24.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 21:24:00 -0800 (PST)
+        Sat, 05 Dec 2026 21:24:04 -0800 (PST)
 From: Hsieh Hung-En <hungen3108@gmail.com>
 To: neil.armstrong@linaro.org,
 	jesszhan0024@gmail.com,
@@ -93,11 +94,14 @@ Cc: dmitry.baryshkov@oss.qualcomm.com,
 	simona@ffwll.ch,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	Hsieh Hung-En <hungen3108@gmail.com>
-Subject: [PATCH v2 0/3] drm/panel: Convert nt37705 and rm69220 prepare() to _multi()
-Date: Sun,  6 Dec 2026 13:23:52 +0800
-Message-ID: <20261206052355.259501-1-hungen3108@gmail.com>
+	Hsieh Hung-En <hungen3108@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v2 1/3] drm/panel: novatek-nt37705: Fix prepare error cleanup
+Date: Sun,  6 Dec 2026 13:23:53 +0800
+Message-ID: <20261206052355.259501-2-hungen3108@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261206052355.259501-1-hungen3108@gmail.com>
+References: <20261206052355.259501-1-hungen3108@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,45 +113,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Both the Novatek NT37705 and Raydium RM69220 panel drivers already use
-the mipi_dsi_*_multi() helpers in their *_on() and *_off() routines,
-but still use the non-_multi DSC helpers in prepare(). This series
-fixes a prepare() error cleanup bug in NT37705 and finishes converting
-the remaining prepare() DSC setup sequence in both drivers:
+If mipi_dsi_picture_parameter_set() or mipi_dsi_compression_mode() fails
+in nt37705_prepare(), the error is returned directly without asserting
+reset_gpio or disabling the regulators. Because drm_panel_prepare() does
+not mark the panel as prepared on failure, nt37705_unprepare() will not
+be called, leaving reset deasserted and leaking the enable count on all
+three supplies (vddio, dvdd, vci) so they can no longer be powered off.
 
-- Patch 1 fixes nt37705_prepare() so that failures in
-  mipi_dsi_picture_parameter_set() or mipi_dsi_compression_mode()
-  assert reset_gpio and disable the regulators instead of leaking
-  their enable counts.
-- Patch 2 converts the DSC setup sequence in nt37705_prepare() to
-  mipi_dsi_picture_parameter_set_multi(),
-  mipi_dsi_compression_mode_multi(), and mipi_dsi_msleep().
-- Patch 3 applies the same conversion to raydium_rm69220_prepare().
+Route all failure paths after nt37705_reset() through a shared error
+cleanup path that asserts reset_gpio and disables the supplies.
 
-The existing *_on() helpers already use their own
-mipi_dsi_multi_context and are left untouched to keep the diffs
-minimal.
+Fixes: 9ffe0df0262b ("drm/panel: Add driver for Novatek NT37705 panel")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-165407@kernel.org
+Signed-off-by: Hsieh Hung-En <hungen3108@gmail.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+---
+ drivers/gpu/drm/panel/panel-novatek-nt37705.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Compile-tested on arm64 with W=1, building each patch individually;
-not tested on hardware.
-
-Changes in v2:
-- Patch 1: Collect Reviewed-by from Neil Armstrong.
-- Patches 2-3: Return early when dsi_ctx.accum_err is clear and fall
-  through to the err label on failure, as suggested by Neil Armstrong.
-- Link to v1: https://lore.kernel.org/r/20261203051011.447841-1-hungen3108@gmail.com
-
-Hsieh Hung-En (3):
-  drm/panel: novatek-nt37705: Fix prepare error cleanup
-  drm/panel: novatek-nt37705: Use mipi_dsi_*_multi() in prepare()
-  drm/panel: raydium-rm69220: Use mipi_dsi_*_multi() in prepare()
-
- drivers/gpu/drm/panel/panel-novatek-nt37705.c | 28 ++++++++-----------
- drivers/gpu/drm/panel/panel-raydium-rm69220.c | 21 +++++---------
- 2 files changed, 19 insertions(+), 30 deletions(-)
-
-
-base-commit: d7248c50b2b09f2680071b0b6d02ce9c2a569f5f
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt37705.c b/drivers/gpu/drm/panel/panel-novatek-nt37705.c
+index 342e58591bab..a37bbd569ee5 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt37705.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt37705.c
+@@ -209,9 +209,7 @@ static int nt37705_prepare(struct drm_panel *panel)
+ 	ret = nt37705_on(ctx);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to initialize panel: %d\n", ret);
+-		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+-		regulator_bulk_disable(ARRAY_SIZE(nt37705_supplies), ctx->supplies);
+-		return ret;
++		goto err;
+ 	}
+ 
+ 	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
+@@ -219,18 +217,23 @@ static int nt37705_prepare(struct drm_panel *panel)
+ 	ret = mipi_dsi_picture_parameter_set(ctx->dsi, &pps);
+ 	if (ret < 0) {
+ 		dev_err(panel->dev, "failed to transmit PPS: %d\n", ret);
+-		return ret;
++		goto err;
+ 	}
+ 
+ 	ret = mipi_dsi_compression_mode(ctx->dsi, true);
+ 	if (ret < 0) {
+ 		dev_err(dev, "failed to enable compression mode: %d\n", ret);
+-		return ret;
++		goto err;
+ 	}
+ 
+ 	msleep(28); /* TODO: Is this panel-dependent? */
+ 
+ 	return 0;
++
++err:
++	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++	regulator_bulk_disable(ARRAY_SIZE(nt37705_supplies), ctx->supplies);
++	return ret;
+ }
+ 
+ static int nt37705_unprepare(struct drm_panel *panel)
 -- 
 2.43.0
 
