@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584927;
-	b=zH/l96ih8WmgEXA7szDjYiFi+mwx1SEwAuCra2w9dOZTD/nHlxa6zotJl5nLdLX0Pe0m
-	 buHJu9D/pQDVFX34nc727PU7j0CIaWzdkO/90GGdcglfg6wYKv1zt9pE8LPdoB4EVuLJP
-	 HJzkmbqi4z5786ybBWpaf807Hrz7Yry0KFQawHGZMUdpEUxBfOFO8dMornU81quV2O50e
-	 5SvdGNi2gT//HTNWXlpVOXwgivaf7C1Svr0or6yQeaER/ReVtimbu18poHWcbFH56JWn4
-	 HNZOn5mwDQP/pJwoOlclSs4cBM1+MpZID5JyKnhypwj0SmZGGgj2FnVd2OTPRj1pO1A==
+	t=1796585180;
+	b=XYNBcZV0c3NSbj6aSS0ywjt2ETMe7DuaNTi9JJ/d8+deto8HlVgfThcfvsSMDXw3mHUn
+	 vWwHztCuWNiwaXrVDOcNOkZnFlQsCHsn2DOHHtKxvMnrJb6c/RXSXLjP8l4MircvZj7ED
+	 tjeoDoHwBHHL5kaV8TwM76dChmyz8EndLqHTM8CtTflsJz1KXkqkTp+XB7s7e5Rb0nPSu
+	 QOMk2TjkbTwyeJpZjrdDCuoKm3/snb/zmgauzQF36EoY2+9jm/7fUgIB6eeTARuJi2dpV
+	 qsBoTqDWhyCV+oxmFHQiOn4dL/mlm3LpQO75Fwg2PfDOjwzugmGTuVyxwvNzNpb9KBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584927;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=tCnDIBDARC0mEheJrAoOjuO5uZMxgZJVjS4ZYJW4f2g=;
-	b=JMWpO72Q3miGspU114agd1y9hQC3zjG5y2oeObja/xe1Mq+TKqVpuNTQETSAKXKM/6WK
-	 jy90HWsbTnwVel0nlqAfOh9uzJQKozOe4NkJTSvIijshtj+3Yu1jl857ap5balx38WWKu
-	 3JAAbkrBA+zNo9qKpv2OmaiLC3tC9XDW4TwnF6lRCFEe1O+rnfDQOituQtrq78OXQS3e3
-	 4pCCwMbgpqA0np36S5bv2r6AEtDkXfNKVxr5wacTxeMmidx85F5YI9FUHCcpddXkoWZ3e
-	 SC0XLPxvNShoAYzU66h4lQulpeId9iCgNBmFLXMUPi7Zxr5H9U8IHmK29GKC3N5Eq7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585180;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=jhfjyv6A9CQrC5hOhsMfuP/wVno0pFL8VrUPKppRLFo=;
+	b=f1ieaS2Ua0qJv35BhkcoBIExYyd26eWoyMX36/0gpQcKLhXbZKCILh2gXHomAAZuEVm8
+	 jIrCmubFZ2Ro6CD/2HT+5dNpxJqe3ShmYbRs5s2IfUmBEFaIdpn85kGuWGWpvdxbPuSlg
+	 wxW9aUXShtQqkaYNN1zowtg22TuammkfkTKBopN9MbIODRFqqZPRu7KUdzhC+ZGYtt2jq
+	 Ax4BEBaEI/PknR5fevojARcs8HJCeWqMe8X5w2he74sdqvWTl9Cg2y3/kY8EUAjq7gnPA
+	 atXKcfl0hhSadESxst0xpY295D49oQnv0CY+FevKVfd7m+C/WrT4uwoI7E7ATjjpDBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DNFWZt2d;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1HWieo25;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5284C606A33A
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:22:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5284C606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C06606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:26:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C06606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DNFWZt2d
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3869accaac2so2394996eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:22:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796584925; x=1797189725; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tCnDIBDARC0mEheJrAoOjuO5uZMxgZJVjS4ZYJW4f2g=;
-        b=DNFWZt2dkQBpPJwzyfP5Xo74kvLsJj3+5itpIOOx+bUqI7T9WYkt24IDwXfujqdIsC
-         n3KOR6/VUHCa0/Dj7lrj0VZERqcAmTe9cwBzWQZyPzqJWY2lAtR9v1NxzTOeAmV6v5wZ
-         jm1WgUBHyscTcYoxAhrcsbLluiWOTutrDOLqtZ8SvrvCeOQ+pGuMCbrMT0mJAmYTwx5g
-         WzMhsjVzDGv1Tg9RGOBORuv2wMSwGFaUfN/k1ehmyM+4kdTYtwjM9RfC0aoyU22JJ/jF
-         OSQ7r+JHCXnV5Jh+LbAiXtkfSNUVpw+xKD6xxCAqKSRQJfM5zcy3RkjzO3+hc7RKrg8O
-         xUCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584925; x=1797189725;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tCnDIBDARC0mEheJrAoOjuO5uZMxgZJVjS4ZYJW4f2g=;
-        b=owqSaKqALzupm1w8NV51Nmr7xGXI8+JoT8xzVsnlrTBpylc34KZjKquxR8wKXBGHq4
-         Mx4aGpUInoQ5ulmitTnKv5v/+PTlqkfXVC8scD44XWB3CxOKb2iq3UHTBmk+gTM7tFmW
-         4C8NVOxReXpwpFTfPaWPxj5hV/EWR6mEBhN4IzRBUrAS1dW/pm8IuSrpL2nAHfP+ua9V
-         HB07BOpBRXyhByKWpQRthZBMKiyfltBeinukea0lnk7NpziwopzpysmcqDoxKb7OmaP1
-         n6TEzWYVcKOZB+EjhwvjYRZRPPF8HKIf753AzcaQsXz0vaavRlaA/cvbplflzyEU9B5r
-         oN1Q==
-X-Forwarded-Encrypted: i=1; AL+hErGupT1tveUCRV5qZqGpmybYYFg6wkeUDl1JAPDeo6cWCI78RtdT9hUKaLILtaplssry1SLETRNAerJw66g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGe3T4Wp35T4lwTfgdKlq5adg1lzTXhNWzlp5DonlpE7b8/+3Xu
-	SnPUZWeU4FLORuOFmS1M29+HBVjNzfEreNZdlfVETuj+jTtdCMm2Z1LTjLAyc2htfFPnBl9gu9I
-	TudRbBdAnaA==
-X-Received: from dybzy15.prod.google.com ([2002:a05:7301:e10f:b0:386:a06c:3241])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:8212:b0:386:a75c:4a78
- with SMTP id 5a478bee46e88-38742d6a693mr11810878eec.15.1796584925182; Sun, 06
- Dec 2026 11:22:05 -0800 (PST)
-Date: Sun,  6 Dec 2026 11:21:15 -0800
-In-Reply-To: <20261206192116.139444-1-irogers@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1HWieo25
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id C7F1513801E9;
+	Sun,  6 Dec 2026 14:26:18 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 14:26:19 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796585178; x=
+	1796588778; bh=jhfjyv6A9CQrC5hOhsMfuP/wVno0pFL8VrUPKppRLFo=; b=1
+	HWieo25aTFQPl7oZtRIOZq/k74q2RXaKmCnw192PEhSyPrGygWr2Gho/BeuqiWzZ
+	c/Mds2WGPNdyZn1Ghr/NYqQGtriXQEna9Cj1B/G7UnwO+jvY+bGqKUgYYMsKZT9Q
+	gHqZwl2mjB88J5fJnkeF3yevv1DrdHKDmnS0AqEKompWP2dOOExu6mULvqJef1xZ
+	2lScTSND1FhdIwQu07oaSWHCBZ+M7GJM52Msh1UntyL/+BQPeYnc2oupTL26J9PS
+	jdAmG+qbZFL3X71LZjYc0lLhBVCsjUqEBhz8JzqImWJoZWCYa6TOljOKzhStEq5N
+	3kGP/xL4n2lIfVekOly5w==
+X-ME-Sender: <xms:17YVa_rlHvdbAF6U3GBaBW1xiPxM1QEhrD-giDvXK9nk7MjB0e8s7Q>
+    <xme:17YVa0dbzaTggT5xE3SPlLEPfHi8Ll9nTuN6o30e-a00kD5doibZNl5AYm0a5taJp
+    p-bGX8SVJbLpF6Exyg5n_r9FJEE3wnbEBNAPZV82BTykHLHvnrbv1o>
+X-ME-Proxy-Cause: dmFkZTEFmMvHvx5LL4jIP6/Mt5KNIhVwsXsUQ7mUSjwUUbUXZBMlFxm8Tuyy4KeJS1RHAF
+    1ARFfNFh+XU102zJwfEXiHqFbvLk4sF+pasf2KpOwkSG3vPZdqd5VnxLTfg5W12jv9iiuw
+    eAI6WOM3zkaIw7th9d78ECx+TTnGaY5y5+rXGD4zWanEkBA3apa30jJ41nfn6St+gs9mVz
+    XQHWrQYIadpftLJZ1+dqOi4v7dFwnDGJuYEbKULI7cGczjIoAv+jjw9TN2uHcjtq8mAwj/
+    eeLlQpglT2iohLm7C2J+pm45ZRujb9YHIXiU2d7nXUf2kgQje7auRVxodu0s5Xn2PjBCbn
+    74MJD4CeaG+n2x+2dtjnLEGyLVHWKxgVvi5fWvmhEqMtonOWSr5qRKMIt6WoZqpkTG778L
+    3y7F3mBn0gszrwztgwokWTWHtQhT0hEDZfrIkkE5cXlk2rKw6HXJeKGCBGqN0JFvKXq/rX
+    rhwO99TpFOfRTNGq22obiiJAIyCktfxopsPrptujRkn00UT+5BDmHDf+KhiDdmKA/U83t1
+    zpnDFyiTERYMikD6BL+lLFODfDCs6D2K3z9Ds71j5lCiOaUsKBJioQZtRDWyu8ZmVCHsZC
+    St9SfbehXhNBCdBOQEEdW+w40gx5Hs38kLoouVGi7nT3kdKuphCifP8fhazw
+X-ME-Proxy: <xmx:2LYVa4TCdlsstHKmr-EY7roa8rff3dn1c06lAMnZT_QrHNUHB9EMjg>
+    <xmx:2LYVaxO4mbzXnDw5NuivZQ22ZHsX_I_BYoUaz4yowpJ0Sd5k8dBPbg>
+    <xmx:2LYVa5WFQxzACfN71NR2AJM4PiFP0EtTvDlx_gvv0km2jS8lTnf2yQ>
+    <xmx:2LYVawelTCktSao1tka1yNkQXMI68c8Xp9tdSAQ21OcD9xsLMVYRfQ>
+    <xmx:2rYVa71EmjQhq3pyHuhYUigtX9vzLv_1o80Q6IhNYI3PMYOSgOmtvpua>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8CE44F8009C; Sun,  6 Dec 2026 14:26:15 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,119 +82,74 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261206192116.139444-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206192116.139444-14-irogers@google.com>
-Subject: [PATCH 13/13] perf test: Remove perftool-testsuite drivers
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jakub Brnak <jbrnak@redhat.com>, 
-	Veronika Molnarova <vmolnaro@redhat.com>, Michael Petlan <mpetlan@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-ThreadId: Ai7BhWdQCPRB
+Date: Sun, 06 Dec 2026 20:25:55 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Graeme Harker" <graeme.harker@gmail.com>
+Cc: "Finn Thain" <fthain@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <9327edda-202e-4c89-8231-8cc29d577c9c@app.fastmail.com>
+In-Reply-To: <20261205082807.1348564-1-graeme.harker@gmail.com>
+References: <31cf41a9-a2c2-6ae6-b12e-50e54875d0d1@linux-m68k.org>
+ <20261205082807.1348564-1-graeme.harker@gmail.com>
+Subject: Re: [PATCH] m68k: delay: Fix rounding of short udelay() and ndelay()
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-From: Jakub Brnak <jbrnak@redhat.com>
+Hi Graeme,
 
-The perf test harness now groups shell test subdirectories into
-structured test suites, and all base_probe and base_report scripts are
-self-contained with their own temporary run directories, privilege
-checks, and sample recording helpers.
+On Sat, Dec 5, 2026, at 09:28, Graeme Harker wrote:
+> Finn has measured the patch on his LC 630 (thanks again, Finn) and has
+> left the remaining choice to you, so here is what I would like to send
+> as v2, if you are happy with it.
+>
+> His numbers bear out the udelay() half: every udelay() is longer than
+> before and close to what was asked, the remaining 2% shortfall with
+> interrupts off being calibrate_delay(), which this patch does not touch.
+>
+> For ndelay(), the patch is faster than the old code from 100 ns to 4 us
+> (1.17 against 2.49 us at 100 ns, 5.63 against 6.07 us at 4 us), and
+> never short, but it has one real flaw: the constant 5 that I copied from
+> x86 is 16.4% more than 2^32 / 10^9, so long ndelay()s run about 16% long
+> (46.9 against 39.2 us at 40 us). With his loops_per_jiffy of 107776 the
+> patch's formula predicts 46.6 us there.
 
-Remove the perftool-testsuite_probe.sh and perftool-testsuite_report.sh
-wrapper drivers together with the condition skipping base_ directories so
-the component test cases are discovered and executed natively by perf
-test.
+Taking longer than requested is fine; returning too early is much worse.
+Simplicity (and similarity to other architectures) is IMO more important.
 
-Signed-off-by: Michael Petlan <mpetlan@redhat.com>
-Co-developed-by: Veronika Molnarova <vmolnaro@redhat.com>
-Signed-off-by: Veronika Molnarova <vmolnaro@redhat.com>
-Signed-off-by: Jakub Brnak <jbrnak@redhat.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- .../tests/shell/perftool-testsuite_probe.sh   | 24 -------------------
- .../tests/shell/perftool-testsuite_report.sh  | 23 ------------------
- tools/perf/tests/tests-scripts.c              |  3 ---
- 3 files changed, 50 deletions(-)
- delete mode 100755 tools/perf/tests/shell/perftool-testsuite_probe.sh
- delete mode 100755 tools/perf/tests/shell/perftool-testsuite_report.sh
+> For v2 I would keep udelay() as it is and change only the ndelay()
+> constant, using shifts so that it adds no multiply:
+>
+> 	static inline void ndelay(unsigned long nsec)
+> 	{
+> 		/* 4 + 1/4 + 1/32 + 1/64 = 4.296875, close to 2^32 / 10^9 */
+> 		__xdelay(nsec * 4 + (nsec >> 2) + (nsec >> 5) + (nsec >> 6));
+> 	}
+>
+> That is 0.044% over 2^32 / 10^9 rather than 16.4%. The shifts truncate,
+> so a very short ndelay() can ask for a fraction of a loop less than the
+> exact figure, under a nanosecond; __delay()'s extra loop covers that.
+> I have checked the loop counts on the host against the exact figure for
+> loops_per_jiffy of 17792 (my 68030), 107776 (Finn's LC040) and
+> 170000000. As before, ndelay() is good up to about 250 ms, where
+> xloops * 4 overflows.
+>
+> Short ndelay()s still pay for the 64-bit multiply in __xdelay(): on the
+> LC040 ndelay(20) went from 0.40 to 0.61 us. If you would rather avoid
+> that, the other choice is to drop the ndelay() change altogether and
+> send v2 as a udelay() fix only.
 
-diff --git a/tools/perf/tests/shell/perftool-testsuite_probe.sh b/tools/perf/tests/shell/perftool-testsuite_probe.sh
-deleted file mode 100755
-index 3863df16c19b..000000000000
---- a/tools/perf/tests/shell/perftool-testsuite_probe.sh
-+++ /dev/null
-@@ -1,24 +0,0 @@
--#!/bin/bash
--# perftool-testsuite_probe (exclusive)
--# SPDX-License-Identifier: GPL-2.0
--
--[ "$(id -u)" = 0 ] || exit 2
--test -d "$(dirname "$0")/base_probe" || exit 2
--cd "$(dirname "$0")/base_probe" || exit 2
--status=0
--
--PERFSUITE_RUN_DIR=$(mktemp -d /tmp/"$(basename "$0" .sh)".XXX)
--export PERFSUITE_RUN_DIR
--
--for testcase in setup.sh test_*; do                  # skip setup.sh if not present or not executable
--     test -x "$testcase" || continue
--     ./"$testcase"
--     (( status += $? ))
--done
--
--if ! [ "$PERFTEST_KEEP_LOGS" = "y" ]; then
--	rm -rf "$PERFSUITE_RUN_DIR"
--fi
--
--test $status -ne 0 && exit 1
--exit 0
-diff --git a/tools/perf/tests/shell/perftool-testsuite_report.sh b/tools/perf/tests/shell/perftool-testsuite_report.sh
-deleted file mode 100755
-index a8cf75b4e77e..000000000000
---- a/tools/perf/tests/shell/perftool-testsuite_report.sh
-+++ /dev/null
-@@ -1,23 +0,0 @@
--#!/bin/bash
--# perftool-testsuite_report (exclusive)
--# SPDX-License-Identifier: GPL-2.0
--
--test -d "$(dirname "$0")/base_report" || exit 2
--cd "$(dirname "$0")/base_report" || exit 2
--status=0
--
--PERFSUITE_RUN_DIR=$(mktemp -d /tmp/"$(basename "$0" .sh)".XXX)
--export PERFSUITE_RUN_DIR
--
--for testcase in setup.sh test_*; do                  # skip setup.sh if not present or not executable
--     test -x "$testcase" || continue
--     ./"$testcase"
--     (( status += $? ))
--done
--
--if ! [ "$PERFTEST_KEEP_LOGS" = "y" ]; then
--	rm -rf "$PERFSUITE_RUN_DIR"
--fi
--
--test $status -ne 0 && exit 1
--exit 0
-diff --git a/tools/perf/tests/tests-scripts.c b/tools/perf/tests/tests-scripts.c
-index 3be49d6fb87b..45017946492a 100644
---- a/tools/perf/tests/tests-scripts.c
-+++ b/tools/perf/tests/tests-scripts.c
-@@ -525,9 +525,6 @@ static void append_suites_in_dir(int dir_fd,
- 		if (!is_directory_fd(dir_fd, ent))
- 			continue;
- 
--		if (strncmp(ent->d_name, "base_", 5) == 0)
--			continue; /* Skip scripts that have a separate driver. */
--
- 		/* Scan subdir for test cases */
- 		fd = openat(dir_fd, ent->d_name, O_PATH);
- 		if (fd < 0)
--- 
-2.56.1.915.g69d5ec7298-goog
+Avoiding 64-bit multiplication in short loops is definitely a good
+thing on m68k.
 
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
