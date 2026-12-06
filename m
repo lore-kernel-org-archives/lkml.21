@@ -1,54 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796596203;
-	b=IaJcULKQZDnA3IW5PsX5KY73wXMjxSy+c8Pt3FqBE51wImji16JR7T/CDgl/GnIXH+dr
-	 b2VKdPGnuDKBh0C+NDjN27fUStQrmeYDNZBe3jMR0xk5LfrwvVICRUI6pC7VpTEUSpZHw
-	 vgWa7IJYUpQMEIBMcRIOeUTpXsFa1WUXH3FJt1iC7epJ9KHLkdRTrosyQM2vVe01Bdjiw
-	 zokGRBDtoMzZ7OXlqzuAsUZw/t1wZa9jOfr4NLxZGmLqbcMdZ7oBRJorxljnBvNVS9FRc
-	 boEecPhWeF7eY/3uEepge7fmmqraXe58EonKQX5O9bdegVQfcRjjtWVeYotv01tOgTA==
+	t=1796596268;
+	b=XQgTXty8yij5g7s1SoeCVg7yLRPFBl98MbOIc/VF8Fr0shuibBjlBuSkfzKdbPpSyoRe
+	 VHbaVgkhSUN3vsfDyXKDFu8aW7XVRovKq0I1hRP36UBGes41pNuMXKoalXWUTy0EI1BzD
+	 vE4C06ABJSO8Uk4ZKagezPQV+H5JnKvbeYBK5qWaR8v6VNWY+5QbMFYW/qbuP9NxLJV8V
+	 p7xpYpLO3a/8A0FO4FJMF49ieH25Dr9pYPj95m6Kwp2mVlBbi6ShcMiDwDmT0N4Qx0VJV
+	 23544aJF/KoDc2nI5nv7kbOVyPLwdOD0m05dqlwxVfatcJIOeO+Um23kzcQJlfBFXOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596203;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JWZpHp6GvjgU4D5EyeM68/hHXp+KVyLfFImA2UHqxno=;
-	b=aaPx0OwighhzoK8lpWUsg2ui0TpM6Ng7vR+6nrPjsjHTkVe2Iv2YTV85Cr1QxKh/QPF0
-	 PeOXo8A5c9BqiWGgeuVcXCkQsMFw/RODS4s0ZkTPdYXedVsv2DkTI/072BRJILEJCM69H
-	 y1KdY4nV5PYWsQ9J8TfKdaOeBiiYdtZzFzZP3GaqiLNltMVh9yRmC9ZNDZKhnOqOzI+KB
-	 amiu4YwlhKuYqoE5Y8W5o8SXPYoRSaP+T3Vq7tOuzFzNQnk01dIjWfa5mWrFyejWch0Nb
-	 kymdKjuQ+CEqUBM/MO2Y9mS3FfQ/JFH0qNazpIRviRpmaDM9AP8FJ7TUrKrdvtESBIg==
+	bh=LKVWcT5I+jqjNnoZ0VGeBaMnEzhlOozO3tqjHAkNPvg=;
+	b=EhBDMs+mESQZ1Dq0fBZOyIuzLRx0SZjDceK4tTvqcfRGlvb7C1W9w6TwL+Ihp7laa7Jl
+	 3moGIYmLqdQB4FcZHbk5EWaQodZ4jERtdLjRN9YBKKBHu8Unfer8UqJb/KIosJHxvyfdF
+	 jbLf+3WyB5rQwzNPX2EtGBKQ64qsCaTnyCJsKiW2tEONeO6YJlVykSUCeBDk6gahhQkZT
+	 ZmnhxJ98Bqt63cT3xznZhHeoI1FOLfEK8Lg8jQ3H4mx+xCcjunzhAXGEuWPV3IBZe1S02
+	 OFq4m0I/AUPpscG1O1SBNWdW9Eh03R60DZFtGThRSi575tEsr29gFq5GrMVPyhVylbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyBpSAlE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hlfRQqB7;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30907606A324;
-	Sun,  6 Dec 2026 22:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C21A606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:31:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C21A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyBpSAlE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 890101F0092B;
-	Sun,  6 Dec 2026 22:30:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796596203;
-	bh=JWZpHp6GvjgU4D5EyeM68/hHXp+KVyLfFImA2UHqxno=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oyBpSAlEcKXnBrNHVjfcK/TqSb44oMrt1rmY466AHZRsuS3uJZIG3X5A9Mm3lhf/v
-	 li2QxfZtj7fVIRWHMY7p6T5fyiu93l9tCjGj/+PYcoKdUetgssdPnxoMvQOOCwGHZq
-	 qCVb41W4/Ewr6kO5XMXq+26wJYJqeypl33MzztyZcObX4o9ITpTToJYkViFisz6rGy
-	 S31TlpRShpwWJwDs9VtPHR3r6Gfwg+nGDuOnI6Wi+ChZGpKR/jCNgNOpiXulwJR0Da
-	 O1KyvLFbM9Gtkj9ioPtOFaJPNqukI8KZl96E6UUKKZQ8INuu+n41/49DeMkgR1eWM8
-	 MnGVE27Q5VBeg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 4/4] tracing: Roll back soft-mode and trigger-mode refs on register failure
-Date: Mon, 07 Dec 2026 07:30:00 +0900
-Message-ID: <20261206215935.55714-5-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261206215935.55714-1-mhiramat@kernel.org>
-References: <20261206215935.55714-1-mhiramat@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hlfRQqB7
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso31328925e9.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 14:31:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796596266; x=1797201066; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LKVWcT5I+jqjNnoZ0VGeBaMnEzhlOozO3tqjHAkNPvg=;
+        b=hlfRQqB7xruzirzsrt0E4+THBn9ylrxOhRu9UOUGfUaZmzrW7tWZqyIP4IHWmZ9ZPL
+         d1I1FMRBdfPABIky0gx4inM9VAfsCaJP3xdkjDmZnpj9rxp2m2l5ExIXuK0IAF2SNo+j
+         GwIZAeqJO2j2EcQJnY53wFeN6TmXyW2sZfmjyvg/D0o372iDBHiqWGyZqTVTDtkpwMUp
+         KUTWfI00BWSCfJNnuXzJGsUyhqO52oGiDOrH5C13jOxXtDDFDZp4IzHysnQU8mKTTNe8
+         UkVkcSbJHFpFc8+QcKV2Zqz5ZSO/0X8wbphIgjaYAcOVaME4v0j+qmcQlEP9Uzte4ETO
+         b5SQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796596266; x=1797201066;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LKVWcT5I+jqjNnoZ0VGeBaMnEzhlOozO3tqjHAkNPvg=;
+        b=P6lC/LTED+S8zzL0cjsbnEjqFaTEpB2LuoIKue9FbSU28CJfJ4aKF03sloNoxK3Hj0
+         WQYAPei8Vm5QRGDsO9/icZ8tWeHjNIDxnf7FlskszER0BuIUCFHnq4RqhcBzFLb/VCFK
+         9sFKtb1JBDYj6HJs0lY5pGMpaCfIgte0uYfEd6nGxyvyCEtw4CQkf7mNKLSdDdRYXdOi
+         +dN6qGXleNqv8iUnS7SLUYb4JghBYE/GvsNS6O6kxuVqsgX03qfazDgfe7nRsPPXxYS5
+         HzEhsPN1k02KqKX9c2jejvO5ez3BYCAfUXEBiyMThVWmM/978rHDf+urMfk8z6baU4/n
+         iP7Q==
+X-Forwarded-Encrypted: i=1; AL+hErH76Zvw8UmBTa9SrB1dAKaatRraR1L9w1O4maw4MrQ6a6nzbDDYXV0I5LWVfJmuDTPcqKQFWp+pMT6MlVA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9EKcjsgrXB8oL3pw5bvzcK1i9MmytjUuzg7WDfSAm7Y1eEfMNQ
+	3GdB8ZL0RFa4j01lizJRvHoZOSxHV4PShfgyN6y2J8pnGInUOrCqScd2
+X-Gm-Gg: AZFdTZfqTRc0jFsVhPGsnBz0BY0iN9jeUfwkWfmmqDZsfZlWjSuJLV9hGLbAMx4W21y
+	1+lPFIgtchfZP1lgT/CYd/5VtFs4e6dE/gG97xeotqLJoH+qDvAQWsp03ZHs4MsXbwsIfVj4ZKD
+	OT7mAqWTUTy5+E5bPJniI2gScEqw4LVQreT7TBwDYbNHEFhmFPqldu6d/4h/kGhgHzaiF5iCTqD
+	/jghAdWy+cxyemrXGQJtt6zRQ/juVfabkunW3Q9LFLXAv8ey6OO0Mono38j+heStpUlRJraFiI+
+	3B9vf0QWiZWZkGgP3bExrHIDIPqsmOUU0xrSxx4JLyc6McqCI8RMLvysXigl4q0Pi+I5qXiJRgb
+	KH0jniKYTY3zRCiKcIf84lGAbhKYb19dDT7ohQHS7/pVJcxN0DPEj8HD1U1NeShnVSPCqEAu5GS
+	Uo9zUJD81q5hmBrMQxx5YYFDlXyBsw8jvD8IDre9PofmI9frSFS2qHSOlvM69MGtVSgmCPKTBVP
+	DkgXxGxq/cqyeu6qS0j/pQtXzwubTt2S93vdVq9VNl23akGxe0icyIJhXa1boDHWQItjk+/fBz3
+	7djNCOqtr6VGkOyt8bhlA1fZzX28FO2r
+X-Received: by 2002:a05:600c:1d8e:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bbeb89ba77mr177625745e9.19.1796596265509;
+        Sun, 06 Dec 2026 14:31:05 -0800 (PST)
+Received: from localhost ([2001:4bb8:19b:27fa:69d7:65fa:80bd:f7da])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf172107bsm67536215e9.1.2026.12.06.14.31.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 14:31:05 -0800 (PST)
+From: Elias Sayed Jamshedi <eliasbrrbrr@gmail.com>
+To: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>
+Cc: linux-ext4@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] docs: fix various typos and grammar issues in ext4/journal.rst
+Date: Sun, 06 Dec 2026 23:30:59 +0100
+Message-ID: <20261206233059.82791-1-eliasbrrbrr@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,219 +93,206 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In __ftrace_event_enable_disable(), when enabling an event in soft mode
-(soft_disable == 1), file->sm_ref is incremented,
-trace_buffered_event_enable() is called, and
-EVENT_FILE_FL_SOFT_DISABLED_BIT is set before calling
-call->class->reg(call, TRACE_REG_REGISTER, file). If reg() fails, those
-soft-mode updates are never rolled back.
+Fix a misspelled field name and several minor spelling, grammar, and
+reStructuredText issues in Documentation/filesystems/ext4/journal.rst:
 
-Similarly, trace_event_trigger_enable_disable() increments file->tm_ref
-and sets EVENT_FILE_FL_TRIGGER_MODE_BIT before calling
-trace_event_enable_disable(file, 1, 1), leaving them leaked on error.
+  * "commmit_block" -> "commit_block"
+  * "is normal (but hidden) file" -> "is a normal (but hidden) file"
+  * "kept within are size of the journal" -> "are the size of the journal"
+  * "CSUM_V2 or CSUM_V3 are set" -> "CSUM_V2 or CSUM_V3 is set"
+  * "revoke_header_s``, are at least" -> "``, and are at least"
+  * "in the beginning which stores" -> "at the beginning which stores"
+  * it needs "enforce" this state -> it needs to enforce this state
+  * "Consider following sequence" -> "Consider the following sequence"
+  * "replay of last inode 11 tag" -> "replay of the last inode 11 tag"
+  * "It returns error" -> "It returns an error"
+  * lowercase "Ext4" to "ext4" for consistency
+  * drop a stray semicolon after "s_feature_compat"
+  * remove double spaces after periods and trailing whitespace
+  * fix a too-long section underline
 
-This leak allows a subsequent trigger registration on the same file to
-bypass TRACE_REG_REGISTER via the refcount fast path (> 1). Moreover, if
-the event is later enabled and the trace instance is removed,
-event_trace_del_tracer() sees a stale sm_ref > 0, skips
-TRACE_REG_UNREGISTER, and frees trace_event_file while it is still
-linked to the event, causing a use-after-free.
+No functional change.
 
-Deferring trace_buffered_event_enable() until after call->class->reg()
-succeeds also avoids per-CPU page allocation and IPI/RCU teardown under
-event_mutex on failure; trace_event_buffer_lock_reserve() safely falls
-back to __trace_buffer_lock_reserve() if trace_buffered_event is NULL.
-
-Note that commit 92383cef6679 ("tracing: Undo the registration when
-enabling the histogram trigger fails") and enable_eprobe() previously
-called trace_event_trigger_enable_disable(file, 0) on failure to pair
-the leaked refs, so those callers must be updated atomically in this
-patch to avoid underflowing tm_ref and sm_ref.
-
-Reproducer (using trace-events-sample module to fail register_fprobe()):
-
-  cd /sys/kernel/tracing
-  modprobe trace-events-sample
-  echo 'f:fprobes/testfp sample_timer_cb' >> dynamic_events
-  rmmod trace-events-sample
-  mkdir instances/B
-  echo 'traceon' > instances/B/events/fprobes/testfp/trigger
-  cat instances/B/events/fprobes/testfp/enable
-  echo 'traceon' > instances/B/events/fprobes/testfp/trigger
-
-  # UAF / leaked-file reproducer (skip the second trigger write above):
-  modprobe trace-events-sample
-  echo 1 > instances/B/events/fprobes/testfp/enable
-  rmdir instances/B
-  sleep 2
-  echo > dynamic_events
-
-Before:
-  1) After the first failed trigger write (-ENOENT),
-     `cat instances/B/events/fprobes/testfp/enable` prints:
-       0*
-  2) The second `echo 'traceon' > .../trigger` bypasses TRACE_REG_REGISTER
-     via tm_ref > 1 and succeeds (exit status 0).
-  3) In the UAF sequence, `rmdir instances/B` skips TRACE_REG_UNREGISTER
-     due to stale sm_ref == 1 and frees trace_event_file while it is still
-     linked to testfp, causing a use-after-free when sample_timer_cb fires
-     and leaving `echo > dynamic_events` failing with -EBUSY.
-
-Expected:
-  1) After the first failed trigger write (-ENOENT),
-     `cat instances/B/events/fprobes/testfp/enable` prints:
-       0
-  2) The second `echo 'traceon' > .../trigger` also fails with -ENOENT.
-  3) `rmdir instances/B` cleanly unregisters testfp before freeing
-     trace_event_file, and `echo > dynamic_events` succeeds with no
-     warnings or use-after-free.
-
-Defer trace_buffered_event_enable() until after registration succeeds,
-roll back sm_ref, tm_ref, and mode flags on failure, and update
-hist_trigger_enable() / event_hist_trigger_parse() and enable_eprobe()
-so they do not double-decrement tm_ref.
-
-Fixes: 1cf4c0732db3 ("tracing: Modify soft-mode only if there's no other referrer")
-Fixes: 85f2b08268c0 ("tracing: Add basic event trigger framework")
-Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Elias Sayed Jamshedi <eliasbrrbrr@gmail.com>
 ---
- kernel/trace/trace_eprobe.c         |  1 -
- kernel/trace/trace_events.c         | 16 ++++++++++------
- kernel/trace/trace_events_hist.c    | 28 +++++++++++++++-------------
- kernel/trace/trace_events_trigger.c |  4 ++++
- 4 files changed, 29 insertions(+), 20 deletions(-)
+ Documentation/filesystems/ext4/journal.rst | 44 +++++++++++-----------
+ 1 file changed, 22 insertions(+), 22 deletions(-)
 
-diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
-index 61733cefc4d6..88ea0ca3083d 100644
---- a/kernel/trace/trace_eprobe.c
-+++ b/kernel/trace/trace_eprobe.c
-@@ -597,7 +597,6 @@ static int enable_eprobe(struct trace_eprobe *ep,
- 		struct event_filter *filter = rcu_access_pointer(trigger->filter);
+diff --git a/Documentation/filesystems/ext4/journal.rst b/Documentation/filesystems/ext4/journal.rst
+index 6e8fb2d..b927291 100644
+--- a/Documentation/filesystems/ext4/journal.rst
++++ b/Documentation/filesystems/ext4/journal.rst
+@@ -12,7 +12,7 @@ data transaction is fully written to the disk and flushed from the disk write
+ cache, a record of the data being committed is also written to the journal. At
+ some later point in time, the journal code writes the transactions to their
+ final locations on disk (this could involve a lot of seeking or a lot of small
+-read-write-erases) before erasing the commit record. Should the system
++read-write-erase cycles) before erasing the commit record. Should the system
+ crash during the second slow write, the journal can be replayed all the
+ way to the latest commit record, guaranteeing the atomicity of whatever
+ gets written through the journal to the disk. The effect of this is to
+@@ -28,20 +28,20 @@ metadata are written to disk through the journal. This is slower but
+ safest. If ``data=writeback``, dirty data blocks are not flushed to the
+ disk before the metadata are written to disk through the journal.
  
- 		list_del_rcu(&trigger->list);
--		trace_event_trigger_enable_disable(file, 0);
- 		tracepoint_synchronize_unregister();
- 		if (filter)
- 			free_event_filter(filter);
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index f33fd00d2604..294f1688a8b1 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -884,12 +884,8 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
- 		 */
- 		if (!soft_disable)
- 			clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
--		else {
--			if (atomic_inc_return(&file->sm_ref) > 1)
--				break;
--			/* Enable use of trace_buffered_event */
--			trace_buffered_event_enable();
--		}
-+		else if (atomic_inc_return(&file->sm_ref) > 1)
-+			break;
+-In case of ``data=ordered`` mode, Ext4 also supports fast commits which
++In case of ``data=ordered`` mode, ext4 also supports fast commits which
+ help reduce commit latency significantly. The default ``data=ordered``
+ mode works by logging metadata blocks to the journal. In fast commit
+-mode, Ext4 only stores the minimal delta needed to recreate the
++mode, ext4 only stores the minimal delta needed to recreate the
+ affected metadata in fast commit space that is shared with JBD2.
+ Once the fast commit area fills in or if fast commit is not possible
+-or if JBD2 commit timer goes off, Ext4 performs a traditional full commit.
++or if JBD2 commit timer goes off, ext4 performs a traditional full commit.
+ A full commit invalidates all the fast commits that happened before
+ it and thus it makes the fast commit area empty for further fast
+ commits. This feature needs to be enabled at mkfs time.
  
- 		if (!(file->flags & EVENT_FILE_FL_ENABLED)) {
- 			bool cmd = false, tgid = false;
-@@ -922,6 +918,11 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
- 						  &file->flags);
- 					tracing_stop_tgid_record();
- 				}
-+				if (soft_disable) {
-+					clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
-+						  &file->flags);
-+					atomic_dec(&file->sm_ref);
-+				}
- 				pr_info("event trace: Could not enable event "
- 					"%s\n", trace_event_name(call));
- 				break;
-@@ -931,6 +932,9 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
- 			/* WAS_ENABLED gets set but never cleared. */
- 			set_bit(EVENT_FILE_FL_WAS_ENABLED_BIT, &file->flags);
- 		}
-+		if (soft_disable)
-+			/* Enable use of trace_buffered_event */
-+			trace_buffered_event_enable();
- 		break;
- 	}
+ The journal inode is typically inode 8. The first 68 bytes of the
+ journal inode are replicated in the ext4 superblock. The journal itself
+-is normal (but hidden) file within the filesystem. The file usually
++is a normal (but hidden) file within the filesystem. The file usually
+ consumes an entire block group, though mke2fs tries to put it in the
+ middle of the disk.
  
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index 7f5ec9ff19e5..6fdcfd804a65 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6704,18 +6704,17 @@ static int hist_register_trigger(char *glob,
- static int hist_trigger_enable(struct event_trigger_data *data,
- 			       struct trace_event_file *file)
- {
--	int ret = 0;
-+	int ret;
+@@ -64,9 +64,9 @@ Generally speaking, the journal has this format:
  
- 	list_add_tail_rcu(&data->list, &file->triggers);
+    * - Superblock
+      - descriptor_block (data_blocks or revocation_block) [more data or
+-       revocations] commmit_block
++       revocations] commit_block
+      - [more transactions...]
+-   * - 
++   * -
+      - One transaction
+      -
  
- 	update_cond_flag(file);
+@@ -94,9 +94,9 @@ superblock.
+      - ext4 Superblock
+      - Journal Superblock
+      - descriptor_block (data_blocks or revocation_block) [more data or
+-       revocations] commmit_block
++       revocations] commit_block
+      - [more transactions...]
+-   * - 
++   * -
+      -
+      -
+      - One transaction
+@@ -158,7 +158,7 @@ Super Block
+ ~~~~~~~~~~~
  
--	/*
--	 * On failure the caller undoes the registration, and
--	 * hist_unregister_trigger() can only find the trigger here.
--	 */
--	if (trace_event_trigger_enable_disable(file, 1) < 0)
--		ret--;
-+	ret = trace_event_trigger_enable_disable(file, 1);
-+	if (ret < 0) {
-+		list_del_rcu(&data->list);
-+		update_cond_flag(file);
-+	}
+ The super block for the journal is much simpler as compared to ext4's.
+-The key data kept within are size of the journal, and where to find the
++The key data kept within are the size of the journal, and where to find the
+ start of the log of transactions.
  
- 	return ret;
- }
-@@ -6992,8 +6991,15 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
- 		goto out_free;
+ The journal superblock is recorded as ``struct journal_superblock_s``,
+@@ -215,7 +215,7 @@ which is 1024 bytes long:
+      - The remaining fields are only valid in a v2 superblock.
+    * - 0x24
+      - __be32
+-     - s_feature_compat;
++     - s_feature_compat
+      - Compatible feature set. See the table jbd2_compat_ below.
+    * - 0x28
+      - __be32
+@@ -249,7 +249,7 @@ which is 1024 bytes long:
+    * - 0x50
+      - __u8
+      - s_checksum_type
+-     - Checksum algorithm used for the journal.  See jbd2_checksum_type_ for
++     - Checksum algorithm used for the journal. See jbd2_checksum_type_ for
+        more info.
+    * - 0x51
+      - __u8[3]
+@@ -324,7 +324,7 @@ The journal incompat features are any combination of the following:
  
- 	ret = hist_trigger_enable(trigger_data, file);
--	if (ret)
--		goto out_unreg;
-+	if (ret) {
-+		struct hist_trigger_data *td = trigger_data->private_data;
-+
-+		if (td->enable_timestamps)
-+			tracing_set_filter_buffering(file->tr, false);
-+		if (trigger_data->cmd_ops->free)
-+			trigger_data->cmd_ops->free(trigger_data);
-+		goto out;
-+	}
+ .. _jbd2_checksum_type:
  
- 	se = find_synth_event_call(file->event_call);
- 	if (se)
-@@ -7003,10 +7009,6 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
- 		hist_err_clear();
+-Journal checksum type codes are one of the following.  crc32 or crc32c are the
++Journal checksum type codes are one of the following. crc32 or crc32c are the
+ most likely choices.
  
- 	return ret;
-- out_unreg:
--	event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
--	/* The unregister frees trigger_data, skip out_free */
--	goto out;
-  out_free:
- 	remove_hist_vars(hist_data);
+ .. list-table::
+@@ -489,7 +489,7 @@ following. The size is 8, 12, 24, or 28 bytes:
+        field.
  
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index 96203ba72ab9..34943c648fa8 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -610,6 +610,10 @@ int trace_event_trigger_enable_disable(struct trace_event_file *file,
- 			return ret;
- 		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
- 		ret = trace_event_enable_disable(file, 1, 1);
-+		if (ret < 0) {
-+			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
-+			atomic_dec(&file->tm_ref);
-+		}
- 	} else {
- 		if (atomic_dec_return(&file->tm_ref) > 0)
- 			return ret;
+ If JBD2_FEATURE_INCOMPAT_CSUM_V2 or
+-JBD2_FEATURE_INCOMPAT_CSUM_V3 are set, the end of the block is a
++JBD2_FEATURE_INCOMPAT_CSUM_V3 is set, the end of the block is a
+ ``struct jbd2_journal_block_tail``, which looks like this:
+ 
+ .. list-table::
+@@ -531,7 +531,7 @@ mistakenly thought. Any block being added to a transaction will cause
+ the removal of all existing revocation records for that block.
+ 
+ Revocation blocks are described in
+-``struct jbd2_journal_revoke_header_s``, are at least 16 bytes in
++``struct jbd2_journal_revoke_header_s``, and are at least 16 bytes in
+ length, but use a full block:
+ 
+ .. list-table::
+@@ -561,7 +561,7 @@ the superblock advertises 64-bit block number support, or 4 bytes
+ otherwise.
+ 
+ If JBD2_FEATURE_INCOMPAT_CSUM_V2 or
+-JBD2_FEATURE_INCOMPAT_CSUM_V3 are set, the end of the revocation
++JBD2_FEATURE_INCOMPAT_CSUM_V3 is set, the end of the revocation
+ block is a ``struct jbd2_journal_revoke_tail``, which has this format:
+ 
+ .. list-table::
+@@ -635,7 +635,7 @@ Fast commits
+ ~~~~~~~~~~~~
+ 
+ Fast commit area is organized as a log of tag length values. Each TLV has
+-a ``struct ext4_fc_tl`` in the beginning which stores the tag and the length
++a ``struct ext4_fc_tl`` at the beginning which stores the tag and the length
+ of the entire field. It is followed by variable length tag specific value.
+ Here is the list of supported tags and their meanings:
+ 
+@@ -703,11 +703,11 @@ state as a "series" of outcomes:
+ - Unlink dirent a
+ - Inode 10 with valid refcount
+ 
+-Now when recovery code runs, it needs "enforce" this state on the file
++Now when recovery code runs, it needs to enforce this state on the file
+ system. This is what guarantees idempotence of fast commit replay.
+ 
+ Let's take an example of a procedure that is not idempotent and see how fast
+-commits make it idempotent. Consider following sequence of operations:
++commits make it idempotent. Consider the following sequence of operations:
+ 
+ 1) rm A
+ 2) mv B A
+@@ -733,12 +733,12 @@ If we crash after (3) we will have file A linked to inode 11. During the second
+ replay, we will remove file A (inode 11). But we will create it back and make
+ it point to inode 11. We won't find B, so we'll just skip that step. At this
+ point, the refcount for inode 11 is not reliable, but that gets fixed by the
+-replay of last inode 11 tag. Thus, by converting a non-idempotent procedure
++replay of the last inode 11 tag. Thus, by converting a non-idempotent procedure
+ into a series of idempotent outcomes, fast commits ensured idempotence during
+ the replay.
+ 
+ Journal Checkpoint
+-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++~~~~~~~~~~~~~~~~~~
+ 
+ Checkpointing the journal ensures all transactions and their associated buffers
+ are submitted to the disk. In-progress transactions are waited upon and included
+@@ -749,7 +749,7 @@ the journal_t structure.
+ A journal checkpoint can be triggered from userspace via the ioctl
+ EXT4_IOC_CHECKPOINT. This ioctl takes a single, u64 argument for flags.
+ Currently, three flags are supported. First, EXT4_IOC_CHECKPOINT_FLAG_DRY_RUN
+-can be used to verify input to the ioctl. It returns error if there is any
++can be used to verify input to the ioctl. It returns an error if there is any
+ invalid input, otherwise it returns success without performing
+ any checkpointing. This can be used to check whether the ioctl exists on a
+ system and to verify there are no issues with arguments or flags. The
 -- 
-2.43.0
+2.56.1
 
