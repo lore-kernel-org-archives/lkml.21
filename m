@@ -1,78 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796585665;
-	b=R0pdaU/zBO2UKYeyle4XicjttRriWjUh2YYAAe6cbnFD+WGy4TtCrkSHcIE3AuccNfIE
-	 vLmDyphvUf4wp9yA0xegoYLLg4C5wAkz2KEvNNy0/H30oicfisGBB7cOtB4YUI0SaPwdT
-	 WgcOgxXwmcZifp/nnaBoAHC36wLMQyxXDSiew8Uel8zv21kSi57YzttZjszeP9YvKs87u
-	 9nFh75JDLhSWR+zNWZYqCYNdAW1/ybhDZhBg5ZeCP68lQgjDTNAIDv9gWWWByHsOvlj31
-	 QK1JsypXzScnFlBV4l38n9cH8lGsV/sx4t17sZjfm1A7PNbwl0qSbATfaJ3noec7u7Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585665;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=njjXkHwiNxGX4V8JsVj0n5oWsSeYmXSyydFbVMihSEw=;
-	b=rpjU7tKsESOmy333r42JwIXCsC+oHXq/RJcht0ePc1TfmZIeO/JPTUTjgtTkINOOF343
-	 0jBtO8slje8ERKdjx9OKO23KLrcXYJkzTRDqtDYUzFx1YLxmoERGBREwtYRHVxw6WI8jF
-	 ewhXHryDX290Jh3BKEPoXOCxbT+lSoUHil5+2eOTpRgE/YeRjWIyvvK/YOpgY2fhOdJSS
-	 jpQKF8Z0FIrwD3fgjkgUna2nqMRmUNx6mg25HYhbTdoyglEcCuBnhxaugcV/H+vmfeX8B
-	 OJO31dZfOQs6sCFJh9xi/iQ4SrsglttTQQdDC/+HKLasqzRb/9MAQVLtot6PPXjnDmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiGnZGom;
-	arc=fail smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796585666;
+	b=vl7vvDgai7LnTfUumiFr+4cKR/kJSubSUMwtmYQM83LkWLNarD1jSnKVulbr16Hy4aeX
+	 s+qoEqxhVcghKcQZBi3nt4PMo4g+fXcRm2vPmczJgPOO+lN9K3F1UsutygDLQPbH/F6NP
+	 3hb0EfRe8cHFLt5EXmG6O80AKw/zOPWJlCI65l4f+00QTr/UiPrhnvrE9cz7vDyrn+WM/
+	 lmp5mGnQSJxCxA4sGRBWER9dEsH8KIGzXLUOXSMYKj9XnC1Pj7R3GXnC7tFPINLQxrztp
+	 09xuJL95ISgAPTyM6I3WT39ft1+La17VosDe50zF8Sx9srH0pIKPYjfF3SVKbKtd6Bg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585666;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=R9dLF5pzcP7HdRtSgQUMj85VV/6QZX9FK8t8vyG/sTA=;
+	b=iLKXQpNE1wLgFryj+AbTHsU9InitkfhXo1/ITwm+lNgZQr6FSGkltadjIZmflyLZ6IC+
+	 K6Lkz19cCART3xAYCX13sF8jPZWN25iyrP/5enJf/IcO1aM1lGCBXrTpxat/1LyQ3jrdt
+	 XWjsSzdKNARFXZt2OPGjMgGkgEBqwyCjN2M4GO7HGoFcpQPXDUxqtRAVDaAM6JqK8f9JA
+	 e20b+IT2sas9Z4BlmyX+TR0QaNJ6CzNhRfaFijXWOFb+oBTpiwY8wDIT9HMqCBMJIZ+wT
+	 XRWgCG02eDG2XNmMiLz0fmGRP8p6svCSh4B+q6tPZrbrHPdKYha9+87A5pDAhPnpn/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fi4BB25T;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A75E606A321;
-	Sun,  6 Dec 2026 19:34:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415C0606A337
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:34:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiGnZGom
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796585665;
-	b=vR4pOupf6RmkiKUaATPDb3hxZFMHorsSGaB76ojyunMznQQOvKjTazAYe02bKmTL46DI
-	 Zf6jTwWoGgkyXENcgrFmNJnIcmS88b+uLaXGjcAVaRU/dOWT0hUMjvDmqPbrG+elI42Qb
-	 nYLDQ1tx7cHBfJFvvqyui5HK0oxcl1jmZAqK48b6V4tp/S1IfnsfuCLSMUX/gqG6NZcDa
-	 BLCIYrsIqtaiTI75s5F8VMCXdmtzten2EWFmT3hdJIZAGn9zN3SgeKnS32E2RM2IOXoRA
-	 tU5NqAWKfh1IIqPzDlumoZEwX4tS8U8DbiRaSTXYWHlhT7ahqjKDFRGCYxtHTTbGzug==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796585665;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=njjXkHwiNxGX4V8JsVj0n5oWsSeYmXSyydFbVMihSEw=;
-	b=OWPxiiD6LJpDc8msaDrAPSuFwdw4EzfnKW1gSjqgGgrMH2z4pYnKUOp6V9YNT1htcqUL
-	 N0sYbBHgDin86lXT4nLlc+RAF93FSIXo9VDSYcUl9NnVPyozhvIQIJrIJg9SENMatnqy9
-	 y0F40DKNxPZouWVsm9SF9d7N5PXhD7nKEXQIOgLbP6JS3KaA9dYPB2Ux+gK3wwj1reIDj
-	 gmUMVlPb8ORongJqHtCOL2Fg29/NU+TqsUAPmV460trdfmPV4EE+UMF2pQ7KCZqJ538nB
-	 WldlRIG9Jom4vWBzceBcOLp9P8UF2ms7yAYJFD0dERxmRfOPdR3JZpAFZNUMz2oV/0g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 90A271F0093B;
-	Sun,  6 Dec 2026 19:34:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fi4BB25T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13DC11F00A17
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:34:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585665;
-	bh=njjXkHwiNxGX4V8JsVj0n5oWsSeYmXSyydFbVMihSEw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DiGnZGommX3f9t2vPjQ3X7EJrQoJixEpOenZbRdY935pBG+l0UrOznWgO9U4W0K8O
-	 F8CKjWmxVlPqA6y9RbRZMnPNzedT6ptSKQTlH14mIfKJVo3qm++AHAAkbULYvVRSb9
-	 r8YJ3r18+MvBVeha0I81SHpDlaP00QJZVhnbVE2iaYlvjNHnp3Knzx0oXhfKkUigGD
-	 UGNGexl4JhkjYnG+PjptY40CbN2J6h8k+hBNLtInQaPmMtZLU2ydAD3zPy6Y6Y+mDh
-	 dGc+oFv544utbx4M20bpXtEeonL6XSpiNMa+SpDHh0FI1LPIcLLd0wFZVl7I6XpRFL
-	 rCHrpjB0Ggfxw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 25A2D508DE;
-	Sun,  6 Dec 2026 19:34:24 +0000 (UTC)
-From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 20:34:18 +0100
-Subject: [PATCH 1/2] dt-bindings: arm: qcom: Add OnePlus Pad 3
+	s=k20260515; t=1796585666;
+	bh=R9dLF5pzcP7HdRtSgQUMj85VV/6QZX9FK8t8vyG/sTA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fi4BB25TMqJWy7FWQyQM+lGWaMim2qi6d2XLHQCmKoYnjAlx/YC1NcTswye/dMwFa
+	 6n0PJPGvPCn2Aopz1eyXj9UvdjdSxwljCw17VukJxcu8L8vcg1M0/AJhQ3CzHcJouM
+	 D4Y+FYz6TRlqbY25SNGE2G1Ve1sR2vynnhYCN8YrWCG4LkxLwOHenTQegMPkNkCb51
+	 tX9hvzxH/1wUtpdu6pdAi5ObFC5CSYpz58J/6voAs+nASeKtmTosjimIC5WfAJ/ar2
+	 l1vf7KjJHL9qdsP6zjmLbAKivgQ2mKyt4ktBs9SoEYZBpw4xxsP5q2q0jxbJKQHZPi
+	 AYtsrkuBA07Ug==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c39cf38c31so199370e87.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:34:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFAinDL+vPsuA7OWK88rAmRQWu1cEhXTCQdggwbD/bDg0wiiLsqm2KboT5NqEPJV+enHY6LvYWLVloJ5gk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFukQX/URUzwVCoImF2b2bQgVfgxSNC6VKUXH9vWZElUumR0PCO
+	+/RTKaCRqJdNISkkPEdfTmM3vyECN/ahXQnYYvZoAWtLu/Gw1mYthnPI574RU9ijq4cNqHe/lep
+	+Z/rrtFTiB1N8b4oQeIj0VoGzu4Mbgwc=
+X-Received: by 2002:a05:6512:b06:b0:5c1:78e5:2003 with SMTP id
+ 2adb3069b0e04-5c38618dae0mr1983191e87.33.1796585664350; Sun, 06 Dec 2026
+ 11:34:24 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,55 +59,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-1-52f223793285@gmail.com>
-References: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-0-52f223793285@gmail.com>
-In-Reply-To: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-0-52f223793285@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585663; l=778;
- i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
- bh=jDw2NlIiSaPmulgRjW+FQtaCLuxlKuHhv22iMapbKl8=;
- b=v/nud/0iw3qbHUTCMJuFBC4zt/J8QYceO3PTBNcKGhprBaLdt7Ll4z5rvcn+mRwSPndKO/2rl
- wbihzTJIjBYBJtIY71O4Qb1RykKFpawnQbPCRx6aN3Yi1KOdlROLhrd
-X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
- pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
-X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
- with auth_id=1767
-X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Reply-To: gollusciolorenzo@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261205040625.15636-1-26031212468@stu.xidian.edu.cn>
+In-Reply-To: <20261205040625.15636-1-26031212468@stu.xidian.edu.cn>
+From: Filipe Manana <fdmanana@kernel.org>
+Date: Sun, 6 Dec 2026 19:33:47 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H7gw6Dj9LTimLLe9fSn9QrCGTRoCfMmxngUVCixF+JEYw@mail.gmail.com>
+X-Gm-Features: Aa3M54o9q-lkOboLdmQir2fKmmIrQltGv94HpLMGE76ct_e18RkiZrwdpkmjV10
+Message-ID: <CAL3q7H7gw6Dj9LTimLLe9fSn9QrCGTRoCfMmxngUVCixF+JEYw@mail.gmail.com>
+Subject: Re: [PATCH] btrfs: grab delalloc inode before dropping lock
+To: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+Cc: dsterba@suse.com, mason@kernel.org, linux-btrfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+9b287ab048073bea5a2c@syzkaller.appspotmail.com, 
+	25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+On Sat, Dec 5, 2026 at 4:06=E2=80=AFAM Haoli Zhang
+<26031212468@stu.xidian.edu.cn> wrote:
+>
+> During transaction cleanup, btrfs_destroy_delalloc_inodes() removes an
+> inode from the delalloc list while holding root->delalloc_lock, but drops
+> the lock before calling igrab(). Inode eviction can then clear the
+> delalloc state and free the inode before igrab() has acquired a reference=
+.
+>
+> Call igrab() before releasing root->delalloc_lock. This serializes the
+> reference acquisition with the delalloc cleanup performed during
+> eviction. Keep page invalidation and iput() after unlocking, as they may
+> sleep.
+>
+> Fixes: fe816d0f1d4c ("btrfs: Fix delalloc inodes invalidation during tran=
+saction abort")
+> Reported-by: syzbot+9b287ab048073bea5a2c@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D9b287ab048073bea5a2c
+> Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+> Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
 
-Document the compatible string for the OnePlus Pad 3 (codename erhai),
-a tablet based on the Qualcomm Snapdragon 8 Elite (SM8750) SoC.
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
 
-Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
----
- Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
- 1 file changed, 1 insertion(+)
+I've pushed it to the for-next branch on github with a slightly
+updated change log.
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index badf99e92..4aaffa765 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -1270,6 +1270,7 @@ properties:
- 
-       - items:
-           - enum:
-+              - oneplus,erhai
-               - qcom,sm8750-mtp
-               - qcom,sm8750-qrd
-           - const: qcom,sm8750
+I also changed the subject to be more specific:
 
--- 
-2.56.1
+"btrfs: grab inode before dropping lock in btrfs_destroy_delalloc_inodes()"
 
+Thanks.
 
+> ---
+>  fs/btrfs/disk-io.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+>
+> diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+> --- a/fs/btrfs/disk-io.c
+> +++ b/fs/btrfs/disk-io.c
+> @@ -4470,10 +4470,10 @@ static void btrfs_destroy_delalloc_inodes(struct =
+btrfs_root *root)
+>                 btrfs_del_delalloc_inode(btrfs_inode);
+> -               spin_unlock(&root->delalloc_lock);
+>
+>                 /*
+>                  * Make sure we get a live inode and that it'll not disap=
+pear
+>                  * meanwhile.
+>                  */
+>                 inode =3D igrab(&btrfs_inode->vfs_inode);
+> +               spin_unlock(&root->delalloc_lock);
+>                 if (inode) {
+>                         unsigned int nofs_flag;
+> --
+> 2.43.0
+>
+>
