@@ -1,110 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796555245;
-	b=FlkxsN+IeCjLp2AFcSSfB2AenOCsb3vTNBpmi86NYFl61Ul0EEV2+F2ku82aZwxLRXBM
-	 RPtATVruBWfelVESq5sRS0RrkA4/GX6319gglQ9+qXn5+l8FPO/R3WHp+Rzn905AeR+bQ
-	 0wmxh6FEfJlpoeaeReQSnj6l/eo36tNsgJwmOpIjM1yQDJg4/B80NRhGvsW2XeeCJDSM9
-	 2ITPCojRLAkPkL/Qbs132W/+Jux6uPC3LTUZC93NY3Gxzoht/zisHHHtg3zY1C7YRbDYV
-	 cPxNkhOR5LO9DT9ePIXgmHdjHic5UETkoqqS2bQUtylx9gDHtHXkpmVC62qdegFsYug==
+	t=1796555249;
+	b=gMQa53SDxtDqg1c+2Yl06w5HB1PMfZZSE7vAo9TMyjwvAITquURj5ybFGoKUR0IpVpoQ
+	 AADwAWAlfncQOzGvQcLiMy6EXwOofugLxn/2N7kkHA+FAnbF8BjOfvrN9ej689ARP84te
+	 sx75TBqdYIQg2eDVn52VjmrJ2LtMsTlD9sbDl++vE7/q/jziFzFHD7175ojyPocbDh5Mx
+	 gUNXbO17G5qXlmZb1hDEtIgYs8BsM5XkDXEs0pVr61u0ZLyp0YnwkMQ8EQTDKali6uqdI
+	 zXQBqgzBRla0q5hu9or6A9G38p1+Yx3ycZLBpMbPXE7rTgO6HOs8IWBtBn7e2zsF/Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796555245;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=qDCklwEdQ2GprmeULBb5NRm32RvSUE2xU3EVqzqtv/M=;
-	b=X23iooaIxOE3ynb5QyabQWNlJ8yhN63L0le6wtrqNh73s8IKgCO6LPSGywCeklvQDyow
-	 YzTY6yPGMkGKxAwrO6VGAU4Kum42R2wSugKsC79uQQZJgaSJo8SrWs7OG8PGUH96ZGiCl
-	 HJ1IvomHy/6oQT4xj6GZC8z5SwJREEYZo4z3c+UElFNrNz4IRQIWXCrUGoC7ffLbZZxgM
-	 irlYFbbQno1z/IY5K96VaQkyUtsnSFCRgRfP6EHwH0nICT/ZhOwdSx9KmwytVF7tbugFq
-	 odqGc4xkv2xZDQDyc568KeXHMos1eFc9mGsZUxypAw57dh0c47l2PlkLsFyWHBCeIfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796555249;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=rJoKs1zNJTyX+myd0Ii37OU6pj8nOV2PF/P0ofk1rgg=;
+	b=pVYp6JyQBdZXnq3ryYRa++sqMcdPPsXasBn5q+SiL4en4AGbHlNgBLdXmk1tttqta2xb
+	 QHIo7RMAFZmCHUlXKvTefaMOn8n4CP/1cCzGG6B9R9FTT/5OE8TBLyqnaOAVgwcdUFwUz
+	 svndUEAhWKgyDBW3PP9XlfU/FYLEoWos35lJQ/CQ6d01q6To01RHvO1yJbfD5kqUeAr/L
+	 rsrRDXL245jvxPmcpjeGU4kITzmt/ufUPiq80Coep85RZtZtmcIKyZ7wky2rNrZ1UlaLz
+	 jm9xVaJEo0+bJjG1hKVRgkloRyDEjX1HfQQwz8fTVAe0H2cniCIUlOCgjfAqCXsVg2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=sj6g8Th3;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TGXglZ+z;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iQZ2hSFq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UKICtLzA;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=38M+ypla;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=mcoqXrev;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CAC9606A699;
-	Sun,  6 Dec 2026 11:07:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CAC9606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFBAA60A2638;
+	Sun,  6 Dec 2026 11:07:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFBAA60A2638
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=sj6g8Th3;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TGXglZ+z;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iQZ2hSFq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UKICtLzA
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id A2F2137572;
-	Sun,  6 Dec 2026 11:07:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796555243; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=38M+ypla;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=mcoqXrev
+Date: Sun, 06 Dec 2026 11:07:25 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796555247;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qDCklwEdQ2GprmeULBb5NRm32RvSUE2xU3EVqzqtv/M=;
-	b=sj6g8Th3J09XHMwFUpi8zDM9Fgc3CS2ZBLLTDfsHqHLi05mWKOo3QYwTAiNk77JYqJwjLa
-	8Uh1CiHJiNGRVMY1CGk0Fgd5iV+AcqMlT9ZwA4y7MXwHPudXdiJSQQ8hyeg9L393hxYfch
-	79Ui7BEo11wTq/yd4N06w4+8ZBK+KGM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796555243;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
+	bh=rJoKs1zNJTyX+myd0Ii37OU6pj8nOV2PF/P0ofk1rgg=;
+	b=38M+yplatgCSfAEFEvq4JIveYSw/D6I0y8il0qjDGujofbx4o5J/yaEl3IAz0DMIjpZKux
+	+YhdQRfnAa9wLZ6aomfwzJObOfE1OYOvfyDKSaiQQrg1NTMDXdkN125Kr/7gbWebOKoETh
+	13SIefWVvcB22/uvsVgWk4p14SwWeeluAiVebDR2HOJYtqXjLHwiNZRMsOnEYKT7oSN6C8
+	V5sYUDCjZFPUbYI87ScQKnJS8BEzBtool8eR4O3Ll614m+zcNblfGOoxzu0ipQgh3vF70X
+	IQNnxnbrNPH5/OP5BJQrZZf6E80EjKruSjPX8hPi6+tMi5JXsL3Lu0xvjFxnFA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796555247;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qDCklwEdQ2GprmeULBb5NRm32RvSUE2xU3EVqzqtv/M=;
-	b=TGXglZ+zWP+491l1PtO32MUPvwupUVTISDvlT4d5QzAgT0vhtG5Uoeyd5tswZOHhg89MKk
-	1aSJpqV30YtcjYDA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796555242; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qDCklwEdQ2GprmeULBb5NRm32RvSUE2xU3EVqzqtv/M=;
-	b=iQZ2hSFqr9CiUubjUuTCRDUPbQjhXcXZeZsPsn9m5yLzhqM+q86bxxTmhu2EHAH22/10H4
-	NSVspcEP/2pHkaCvF01plCTw3YI+rDkLs5mo5CeTakymU9OGkXJHPTOqUuT/nQDT0vYP50
-	x/AesHSIi7PTX++vn9e6JOP0lkQ0NmU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796555242;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qDCklwEdQ2GprmeULBb5NRm32RvSUE2xU3EVqzqtv/M=;
-	b=UKICtLzA+2WxKxmvIr8ad957+swjQm3VrmkZ74xBlshx5m2Ujn/4I0+tqO02zquzo9ZVcP
-	D63DtLRZZxWfiDAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 23D3C1352B;
-	Sun,  6 Dec 2026 11:07:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 8CrfOelBFWsDfQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sun, 06 Dec 2026 11:07:22 +0000
-Date: Sun, 06 Dec 2026 12:07:21 +0100
-Message-ID: <87cxresm52.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Cc: Daniel Mack <zonque@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: Re: [PATCH v2] ALSA: caiaq: Serialize audio stream start and stop
-In-Reply-To: <20261205171946.8410-1-25031212351@stu.xidian.edu.cn>
-References: <20261205171946.8410-1-25031212351@stu.xidian.edu.cn>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	bh=rJoKs1zNJTyX+myd0Ii37OU6pj8nOV2PF/P0ofk1rgg=;
+	b=mcoqXrevPMWAriuLvoaqUsqwtBPjHNAwEoLjtRXow6ZgWvMXCmau81jRejvf2xf3bxypnE
+	yKXY2dMm3oG5PVCw==
+From: tip-bot2 for Thomas =?utf-8?q?Wei=C3=9Fschuh?= <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: timers/vdso] csky/vdso: Remove all gettimeofday() remnants
+Cc: thomas.weissschuh@linutronix.de, Thomas Gleixner <tglx@kernel.org>,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261204-vdso-generic-include-v1-1-8f4ed31bfbbd@linutronix.de>
+References: <20261204-vdso-generic-include-v1-1-8f4ed31bfbbd@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,65 +76,62 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[gmail.com,suse.de,perex.cz,vger.kernel.org,xidian.edu.cn];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Message-ID: <179655524572.2286038.15233459556932435292.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 05 Dec 2026 18:19:46 +0100,
-YuanZhe Liu wrote:
-> 
-> The caiaq PCM driver shares a single "streaming" flag and one set of
-> isochronous URBs among all substreams, but stream_start() and
-> stream_stop() are not serialized.  The PCM core allows prepare() to run
-> concurrently for the playback and capture substreams, and close() may
-> run concurrently as well.
-> 
-> stream_stop() clears cdev->streaming before it kills the URBs.  A
-> concurrent prepare() then sees streaming == 0 and starts submitting the
-> same URBs while they are still active or being killed.  This triggers
-> "URB ... submitted while active" in usb_submit_urb() and returns
-> -EBUSY, or -EPERM when the URB is being killed.
-> 
-> In addition, when stream_start() fails part-way, it only clears the
-> flag and leaves the already submitted URBs active.  The following
-> stream_stop() becomes a no-op, and the next prepare() resubmits the
-> still-active URBs, hitting the same warning.
-> 
-> Serialize the stream state machine with a mutex and stop the stream
-> when a submit fails, following the same pattern as the usb6fire
-> driver.
-> 
-> Fixes: 523f1dce3743 ("[ALSA] Add Native Instrument usb audio device support")
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+The following commit has been merged into the timers/vdso branch of tip:
 
-Applied to for-next branch.  Thanks.
+Commit-ID:     589315f2f454608d37b5c230f58c56820c7fb8b1
+Gitweb:        https://git.kernel.org/tip/589315f2f454608d37b5c230f58c56820c7=
+fb8b1
+Author:        Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
+AuthorDate:    Fri, 04 Dec 2026 08:30:28 +01:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Sun, 06 Dec 2026 12:03:01 +01:00
 
+csky/vdso: Remove all gettimeofday() remnants
 
-Takashi
+The CSKY vDSO does not support gettimeofday() anymore.
+
+Remove the remaining, dead build integrations.
+
+Fixes: cf12469600fe ("csky/vdso: Remove gettimeofday() and friends from VDSO")
+Signed-off-by: Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Link: https://patch.msgid.link/20261204-vdso-generic-include-v1-1-8f4ed31bfbb=
+d@linutronix.de
+---
+ arch/csky/kernel/vdso/Makefile |  9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/arch/csky/kernel/vdso/Makefile b/arch/csky/kernel/vdso/Makefile
+index a304228..77c7085 100644
+--- a/arch/csky/kernel/vdso/Makefile
++++ b/arch/csky/kernel/vdso/Makefile
+@@ -1,19 +1,12 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+=20
+-# Include the generic Makefile to check the built vdso.
+-include $(srctree)/lib/vdso/Makefile.include
+-
+ # Symbols present in the vdso
+ vdso-syms  +=3D rt_sigreturn
+=20
+ # Files to link into the vdso
+ obj-vdso =3D $(patsubst %, %.o, $(vdso-syms)) note.o
+=20
+-ifneq ($(c-gettimeofday-y),)
+-	CFLAGS_vgettimeofday.o +=3D -include $(c-gettimeofday-y)
+-endif
+-
+-ccflags-y :=3D -fno-stack-protector -DBUILD_VDSO32
++ccflags-y :=3D -fno-stack-protector
+=20
+ # Build rules
+ targets :=3D $(obj-vdso) vdso.so vdso.so.dbg vdso.lds vdso-dummy.o
