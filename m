@@ -1,53 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796536303;
-	b=CwDXJHu8TetW/bkIDvH0nodNPyuTlJl2anmW98v/gyFj3wYQfX0DkrmTXmxJz2TMUNaA
-	 qsJXMNQnAoVXcIFfn/OMWKq8U5PkI50NBp2EJo9QHR+oWfYbyt3ARYnx6Uo7/yQdtBetu
-	 gW18GIc4SyAX2bdAsReCztVzjng9QhJO/hIDEed4C1EmC3JaWkV876O817tlcpHASc4Ak
-	 c/ISsuklbH06rLHSpwCsGzBDhsdk41p16SdpLd66nPsHW/P5v/OE8Y4mwgnM5qImmLveQ
-	 HRVy4lkpjSXnoi3ByAHh77YkK8C5VQ92NSKm5x5d1/JOrAlMciQOpm7jTc8HB7m1scA==
+	t=1796536474;
+	b=bxHk01P4iD1ObYyvL/V3sj+yMkCn0HNPu4JG1VqGr2OmkGfPaz+5BBP67+dWtNpw2hJR
+	 kFNHKRIKb0C/cV5dmAUI9hCy4kMbMiXrp+7yzYpe4bLkQcIhjWuP0HtXKeGVBFWwDx0tb
+	 xFuVqHPhTr+KjHE2f+FVp0Ub+ftZ1JugG7JzQRt/nD+Trk9Ya7HrgzzUn4QV566ST8yHs
+	 XdnWesI8oHeqG4WN+LuDY9Xsz6ohDwoxaRZP6gHyaLzNRdxHBFufYzYLMEKAQjoyO0DB5
+	 VJX4dKEwWvhteNldCJuVbX8UlOIyyQtw+BwTzXTuVhGs2B4QcK8c2cBHlM7lpQsEedA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796536303;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
-	 Content-Type;
-	bh=XoEfokDcgaLBXDfRsLrtPzvJTUJ6GcaIZpOohzPpEwY=;
-	b=ayPNWHn0J5GvVwBG+p04Y7VM2akZ1YWgld416bApelhmvx9JTs2stwTar9o2w5hGX8Np
-	 Zo1RuBdanFs9OAKRrRiu++sz+zLFMaxZxaKWjxPOnT25m0HMzUwvg/nEooyeYdKneon5W
-	 L3MR/TeLY5UMQx7ocG093aNNQo1Q5lF2GPNPSB0WSLA5EOMSq7psT8tVO1Luy2O8yTkqU
-	 KObrw7TDxXgoRYfsx7liCmNzgcgh8Ovottid2+zGbGOe8URt7A2EjZcwx/vbFQbYOJUn+
-	 UxMuNJQRI0BwIpvaSXqj43Ms4Or6F+RunR1+0cbYcaSY4daE7FNkgTtH/QGue0zoThA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796536474;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uF2Y+khVSfyjYU86H8CVs8wBr/XzuveIqW76XXEUSpw=;
+	b=u9kQrVvulIhR2jMinWEvEPHyndGrkkV2iOtA/o54oMjt2+beq8Z/Fi2g88BfVZS73xNa
+	 Q1EOvlgKzJukPNXdUJZrm7FlvSh1hy6dMmk1q+at7sPYt8x9K1LiyCY8YVXhB00IrIlSu
+	 Zl4iGlQoUpTBpfLB3R2Xi4iJ/1htmX5fd4aqvI1JPtJv5ftZ8fnZb3iTDtUuEtnA+3QGr
+	 P+DjWK6ilLsNidcQ6S4RuvdHjePLGNGp+BEMCUrOij1/fK/6s8HgP4gXDq9tbiIlwwcfr
+	 hFSnudhQtCcmENKm8MwSaXRa2AGhtSkc6VAfIFDPvzXOxzJ0q3eP87Kj6pbBRDqyWow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HICJMeZ5;
+	arc=none smtp.remote-ip=95.215.58.44
+Received: from mta1.migadu.com (out-44.mta1.migadu.com [95.215.58.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8666E606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:51:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8666E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-4f61e12e8e0so307182b6e.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 21:51:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796536301; x=1797141101;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XoEfokDcgaLBXDfRsLrtPzvJTUJ6GcaIZpOohzPpEwY=;
-        b=HBmKYwuglaZJqwSFZdnUrRpgVFDYX9FGODkIUjkP+hRErbY94GHzTFDjHDQ/73u6Q3
-         44qmGuzP6NBN4six07UPVmDJMgfXb3v6VtW0kUoqOool6lc2phj25jCdBd1A4qMZw1Xz
-         ypwBJhcdywvoi8LjwseWs4wEWDIkn6q03BW/ayfQNb3XtNiDM/i7QH4Jyf22NILYI/ZN
-         k9UrnC9HmrUAfNo32vT4f723jd0VaxSRGO4X/p8yDY+5wXMTaIfmSUHIVSm9btIZ8Fxw
-         30V4vxURHw+fSbTAwldiJOicIUxDlFEH8nuqwx+oeXqwuo6MEDeHxePqrBwxN5BJM50w
-         XsyQ==
-X-Gm-Message-State: APuU4Z9nZ2EM3AZtRraaN1ZANlnF+m24hmHVpqLeGCS+lRfGM+dR+V0y
-	AVdAPivKWtjL2KTH7lh44l9tB+6g3MMEHG8bVEMaC49L3Kw60ldGVJkKrUKYFVRNztvTgQxOsO8
-	p2ZeSUvuzYGXvm4Jq4JbwUKtjX6fvzYaghOY+osTWN3qZ3/eY7oDYHWqzh4yQ/A==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D92606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5D92606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HICJMeZ5
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=6b3qEn1YMj4UxT2p3dCOtgac8jR3FeNzkgMLJTKgm24=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796536471; v=1; x=1797141271;
+ b=HICJMeZ5cLbIBFX++ze8iFp0jGQ2xrNNsXLDL76moPxb3fBUu5lbezwJQ3JEvBRBlJDdVDGK
+ 7e+ynN6Da3pilOOAx0IpGok3S4mwF6mUZHd3YYYHmDHkT3cw2v+KhsIA3cXATYrfEqqYTPd699a
+ A4FN828oc8tEDPfFozqumwJk=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 67502aba75d346cc;
+	Sun, 06 Dec 2026 05:54:31 +0000
+X-Mizu-Trace-ID: 67502aba75d346cc
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f8c00b8a-0bb5-4e36-8288-33c8015523b2@linux.dev>
+Date: Sun, 6 Dec 2026 13:54:24 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,167 +58,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:6716:b0:53c:5052:ea07 with SMTP id
- 5614622812f47-57f20423689mr6097795b6e.5.1796536301503; Sat, 05 Dec 2026
- 21:51:41 -0800 (PST)
-Date: Sat, 05 Dec 2026 21:51:41 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b14f7ed.fe9f304b.d2479.00dc.GAE@google.com>
-Subject: [syzbot] [media?] general protection fault in dmx_section_feed_release_filter
-From: syzbot <syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com>
-To: linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
-	mchehab@kernel.org, mchehab@redhat.com, obi@linuxtv.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, Jan Kara <jack@suse.cz>,
+ Seth Forshee <sforshee@kernel.org>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Bradley Morgan <bradley.morgan@linux.dev>,
+ linux-fsdevel@vger.kernel.org, containers@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] userns: skip id map lookup for init_user_ns
+To: Li Qiang <liqiang01@kylinos.cn>, Christian Brauner <brauner@kernel.org>,
+ Alexander Mikhalitsyn <alex@amutable.com>
+References: <20261205095025.185272-1-liqiang01@kylinos.cn>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <20261205095025.185272-1-liqiang01@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Hello, Qiang,
 
-syzbot found the following issue on:
+在 2026/12/5 17:49, Li Qiang 写道:
+> Converting a UID, GID or project ID in init_user_ns calls
+> map_id_down()/map_id_up(), executes smp_rmb(), and walks a single
+> immutable identity extent. Return the input directly in the six
+> make_k*() and from_k*() helpers when the namespace is init_user_ns,
+> avoiding the call overhead and barrier. For (u32)-1, this returns the
+> same value as a failed lookup.
+> 
+> An earlier equivalent version measured on a 256-CPU Hygon C86-4G
+> running a 6.6 kernel with user namespaces and return thunks enabled
+> gave:
+> 
+>   Workload                     Baseline      Patched     Delta
+>   getuid()                     141.8 ns     128.5 ns     -9.4%
+>   getresuid()                  366.1 ns     326.6 ns    -10.8%
+>   setfsuid(-1)                 167.1 ns     141.6 ns    -15.2%
+>   fstat() on tmpfs             437.4 ns     413.0 ns     -5.6%
+>   fstat(), 256 threads       447.3 Mop/s  485.3 Mop/s    +8.5%
+>   fstat() in a child userns    437.6 ns     437.6 ns      0.0%
+> 
+I tested v2 on top of your base 007722b8211f (7.4.0-rc5), KVM guest
+on a Hygon host with rethunk active, gcc 12.3 build. Medians over
+3 boots x 3 rounds:
 
-HEAD commit:    007722b8211f Merge tag 'net-7.4-rc6' of git://git.kernel.o..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-console output: https://syzkaller.appspot.com/x/log.txt?x=148c9fbd580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=d101084bd46d029c
-dashboard link: https://syzkaller.appspot.com/bug?extid=504c8fb32a90d697fc6a
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=128c9fbd580000
+  getuid()              100.2 -> 95.9 ns    (-4.3%)
+  getresuid()           265.5 -> 251.1 ns   (-5.4%)
+  setfsuid(-1)          108.2 -> 100.9 ns   (-6.8%)
+  fstat() on tmpfs      326.1 -> 319.2 ns   (-2.1%)
+  fstat(), 16 threads   +13.9%
+  fstat(), child userns unchanged
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-007722b8.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/0a575c832bb3/vmlinux-007722b8.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/31f4d8a73be5/bzImage-007722b8.xz
+A getpid() control run in between stayed flat.
 
-The issue was bisected by AI to:
+FWIW these numbers are with gcc, which keeps the extent lookup
+out-of-line. clang inlines it into make_kuid()/from_kuid(), so
+there v2 only drops the single-extent loop (~1 ns per call,
+measured from a module) and the syscall numbers are within noise.
+Maybe mention the compiler in the commit message?
 
-commit 1cb662a3144992259edfd3cf9f54a6b25a913a0f
-Author: Andreas Oberritter <obi@linuxtv.org>
-Date:   Tue Jul 14 23:28:50 2009 +0000
+Otherwise looks correct to me. (u32)-1 falls outside the identity
+extent so the early return matches the lookup failure value, and
+from_kuid_munged()/kuid_has_mapping() go through from_kuid()/
+make_kuid() anyway.
 
-    V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID
+Tested-by: Tao Cui <cuitao@kylinos.cn>
+Reviewed-by: Tao Cui <cuitao@kylinos.cn>
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=48f7f65f-cc0e-41a6-bfed-71167b888559
+Thanks,
+Tao
+> Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
+> ---
+> Changes in v2:
+> - Drop the two three-argument wrappers. Check for init_user_ns in each
+>   conversion function so the fallback uses that ID type's map (Alex).
+> - Drop the long comment (Alex, Bradley) and clarify the (u32)-1 case
+>   in the commit message.
+> - Identify the 6.6 kernel used for the v1 measurements.
+> 
+> v1: https://lore.kernel.org/r/20261204064759.49001-1-liqiang01@kylinos.cn
+> 
+>  kernel/user_namespace.c | 24 ++++++++++++++++++------
+>  1 file changed, 18 insertions(+), 6 deletions(-)
+> 
+> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> index cd748e1cbace..6bfd7a0d1ad2 100644
+> --- a/kernel/user_namespace.c
+> +++ b/kernel/user_namespace.c
+> @@ -422,7 +422,9 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
+>   */
+>  kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
+>  {
+> -	/* Map the uid to a global kernel uid */
+> +	if (ns == &init_user_ns)
+> +		return KUIDT_INIT(uid);
+> +
+>  	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
+>  }
+>  EXPORT_SYMBOL(make_kuid);
+> @@ -441,7 +443,9 @@ EXPORT_SYMBOL(make_kuid);
+>   */
+>  uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
+>  {
+> -	/* Map the uid from a global kernel uid */
+> +	if (targ == &init_user_ns)
+> +		return __kuid_val(kuid);
+> +
+>  	return map_id_up(&targ->uid_map, __kuid_val(kuid));
+>  }
+>  EXPORT_SYMBOL(from_kuid);
+> @@ -490,7 +494,9 @@ EXPORT_SYMBOL(from_kuid_munged);
+>   */
+>  kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
+>  {
+> -	/* Map the gid to a global kernel gid */
+> +	if (ns == &init_user_ns)
+> +		return KGIDT_INIT(gid);
+> +
+>  	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
+>  }
+>  EXPORT_SYMBOL(make_kgid);
+> @@ -509,7 +515,9 @@ EXPORT_SYMBOL(make_kgid);
+>   */
+>  gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
+>  {
+> -	/* Map the gid from a global kernel gid */
+> +	if (targ == &init_user_ns)
+> +		return __kgid_val(kgid);
+> +
+>  	return map_id_up(&targ->gid_map, __kgid_val(kgid));
+>  }
+>  EXPORT_SYMBOL(from_kgid);
+> @@ -557,7 +565,9 @@ EXPORT_SYMBOL(from_kgid_munged);
+>   */
+>  kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
+>  {
+> -	/* Map the uid to a global kernel uid */
+> +	if (ns == &init_user_ns)
+> +		return KPROJIDT_INIT(projid);
+> +
+>  	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
+>  }
+>  EXPORT_SYMBOL(make_kprojid);
+> @@ -576,7 +586,9 @@ EXPORT_SYMBOL(make_kprojid);
+>   */
+>  projid_t from_kprojid(struct user_namespace *targ, kprojid_t kprojid)
+>  {
+> -	/* Map the uid from a global kernel uid */
+> +	if (targ == &init_user_ns)
+> +		return __kprojid_val(kprojid);
+> +
+>  	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
+>  }
+>  EXPORT_SYMBOL(from_kprojid);
+> 
+> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
 
-AI-generated root cause summary:
-In dvb_dmxdev_start_feed() (drivers/media/dvb-core/dmxdev.c), when tsfeed->set()
-or tsfeed->start_filtering() fails, release_ts_feed() is called without
-resetting feed->ts to NULL, leaving a dangling pointer on the dmxdev_filter's
-feed.ts list. A concurrent open demux handle can reallocate the freed
-dvb_demux_feed and dvb_demux_filter slots as a section feed (DMX_TYPE_SEC),
-after which dvb_dmxdev_remove_pid() (DMX_REMOVE_PID) uses the dangling feed->ts
-pointer to stop and prematurely release that active section feed via
-dvbdmx_release_ts_feed(). A third handle can then reallocate the same feed and
-filter slots, causing two open handles to share ownership; closing them
-sequentially unlinks the filter on the first close (leaving dvbdmxfeed->filter
-== NULL while dvbdmxfilter->feed still points to dvbdmxfeed) and causes
-dmx_section_feed_release_filter() (drivers/media/dvb-core/dvb_demux.c) to
-dereference NULL->next at offset 0x70 on the second close.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=504c8fb32a90d697fc6a
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 1cb662a31449 ("V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID")
-
-dvb_demux: dvb_demux_feed_del: feed not in list (type=0 state=0 pid=ffff)
-Oops: general protection fault, probably for non-canonical address 0xdffffc000000000e: 0000 [#1] SMP KASAN NOPTI
-KASAN: null-ptr-deref in range [0x0000000000000070-0x0000000000000077]
-CPU: 2 UID: 0 PID: 6300 Comm: syz.2.177 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:dmx_section_feed_release_filter+0x11a/0x2b0 drivers/media/dvb-core/dvb_demux.c:1044
-Code: 11 00 00 49 bc 00 00 00 00 00 fc ff df 48 39 dd 75 08 e9 08 01 00 00 48 89 c3 e8 a1 65 c9 f9 48 8d 7b 70 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 0f 85 3f 01 00 00 48 8b 43 70 48 39 e8 75 d9 e8 7d
-RSP: 0018:ffffc9000e9c7bd0 EFLAGS: 00010002
-RAX: 000000000000000e RBX: 0000000000000000 RCX: 0000000000000001
-RDX: ffff88802804a580 RSI: ffffffff8845611f RDI: 0000000000000070
-RBP: ffffc900060b1090 R08: 0000000000000001 R09: fffff52001d38f6c
-R10: 0000000000000003 R11: 0000000000000000 R12: dffffc0000000000
-R13: ffff88802f4044b0 R14: ffff88802f404428 R15: ffffc9000ccb2180
-FS:  0000555581b9f500(0000) GS:ffff8880d4658000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f414e9932c0 CR3: 0000000053785000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- dvb_dmxdev_filter_stop+0x17e/0x390 drivers/media/dvb-core/dmxdev.c:565
- dvb_dmxdev_filter_free drivers/media/dvb-core/dmxdev.c:856 [inline]
- dvb_demux_release+0x92/0x560 drivers/media/dvb-core/dmxdev.c:1256
- __fput+0x3fb/0xb50 fs/file_table.c:512
- fput_close_sync+0x118/0x250 fs/file_table.c:618
- filp_close_sync+0x75/0xa0 fs/open.c:1574
- __range_close+0x4a6/0x8b0 fs/file.c:919
- __do_sys_close_range fs/file.c:1003 [inline]
- __se_sys_close_range fs/file.c:954 [inline]
- __x64_sys_close_range+0x1f8/0x430 fs/file.c:954
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f73bb7a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007ffe83a0e5d8 EFLAGS: 00000246 ORIG_RAX: 00000000000001b4
-RAX: ffffffffffffffda RBX: 00007ffe83a0e6c8 RCX: 00007f73bb7a9c99
-RDX: 0000000000000000 RSI: 000000000000001e RDI: 0000000000000003
-RBP: 0000000000010462 R08: 0000000000000001 R09: 0000000000000000
-R10: 0000001b31020000 R11: 0000000000000246 R12: 00007f73bba35fac
-R13: 0000000000000000 R14: 00007f73bba35fa8 R15: 00007f73bba35fa0
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:dmx_section_feed_release_filter+0x11a/0x2b0 drivers/media/dvb-core/dvb_demux.c:1044
-Code: 11 00 00 49 bc 00 00 00 00 00 fc ff df 48 39 dd 75 08 e9 08 01 00 00 48 89 c3 e8 a1 65 c9 f9 48 8d 7b 70 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 0f 85 3f 01 00 00 48 8b 43 70 48 39 e8 75 d9 e8 7d
-RSP: 0018:ffffc9000e9c7bd0 EFLAGS: 00010002
-RAX: 000000000000000e RBX: 0000000000000000 RCX: 0000000000000001
-RDX: ffff88802804a580 RSI: ffffffff8845611f RDI: 0000000000000070
-RBP: ffffc900060b1090 R08: 0000000000000001 R09: fffff52001d38f6c
-R10: 0000000000000003 R11: 0000000000000000 R12: dffffc0000000000
-R13: ffff88802f4044b0 R14: ffff88802f404428 R15: ffffc9000ccb2180
-FS:  0000555581b9f500(0000) GS:ffff8880d4658000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f414e9932c0 CR3: 0000000053785000 CR4: 0000000000352ef0
-----------------
-Code disassembly (best guess):
-   0:	11 00                	adc    %eax,(%rax)
-   2:	00 49 bc             	add    %cl,-0x44(%rcx)
-   5:	00 00                	add    %al,(%rax)
-   7:	00 00                	add    %al,(%rax)
-   9:	00 fc                	add    %bh,%ah
-   b:	ff                   	lcall  (bad)
-   c:	df 48 39             	fisttps 0x39(%rax)
-   f:	dd 75 08             	fnsave 0x8(%rbp)
-  12:	e9 08 01 00 00       	jmp    0x11f
-  17:	48 89 c3             	mov    %rax,%rbx
-  1a:	e8 a1 65 c9 f9       	call   0xf9c965c0
-  1f:	48 8d 7b 70          	lea    0x70(%rbx),%rdi
-  23:	48 89 f8             	mov    %rdi,%rax
-  26:	48 c1 e8 03          	shr    $0x3,%rax
-* 2a:	42 80 3c 20 00       	cmpb   $0x0,(%rax,%r12,1) <-- trapping instruction
-  2f:	0f 85 3f 01 00 00    	jne    0x174
-  35:	48 8b 43 70          	mov    0x70(%rbx),%rax
-  39:	48 39 e8             	cmp    %rbp,%rax
-  3c:	75 d9                	jne    0x17
-  3e:	e8                   	.byte 0xe8
-  3f:	7d                   	.byte 0x7d
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
