@@ -1,54 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598648;
-	b=QkbVlqv8T8NXoC3bVGZn0g5YjdRnF2zNBJLvf1DAv5Az/YS2UkMENNsJwZ7W1Jizd8pW
-	 Eud3bJoxS2cqQ6+mqm85YG6XK/4RmDMmo8q+QamMT3FjgRofxyrdeBgi3zAeA7OyjEfA9
-	 BBS0p/utgL++vdCuNzwdv5F7Vnm3acozn+L/hg6hPA15RfxwLwMnwgyKedJ2tCCSLVzIx
-	 4IIxySdwRr58ilL+dn1F0CltXyzrFgEmS+Ez5mNY00SOnkCR8BZhCuuJhQfDWdpG5ne/o
-	 4jmwvDhs+nhegEcv4OZWrZ9bQ/u2aAFtKkmNBYoJ7a++9QAKtUC4SoY+v+7pwo9f6iA==
+	t=1796598698;
+	b=Fpoy15wDuHGmCQmzvO4IRJjy0/yboidFLg35Gz5oQghwZ14v8+0dgmLCfqBSxjhbfJgI
+	 fpgWOWn3YIwnWQJJaKZAix7PW4A7x6ZZlHHMxCUeqMfFVyscJVzaj1rJA1p3mjMAf+XQW
+	 fhhDTH5ChZD5u1pgpZH9sx8eBzhhn4V9XfUhztT4dp0Q9NQfZ1GaLcCjmyNb1kcAxeIpj
+	 m8O3f0txZpLsKeYl7Dfey8h+ApLXf1JEaLPkQWF3SYQC+m0aVrOXTpz/wcKT/P5UivHEF
+	 6lWYboSeUdKOksK+Q9A7f49yJM/XjY80tXA3mpeTGH+pIlHIhtju4DePJ9NuzqY10eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598698;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Uu8JyE5giv53ryggavKoOEoCeyKSfPg5JVtlU1ByuqM=;
-	b=qRpBsGghUBRdq7tpxXQCzdaoaFbrxjlF49E+7SsDIAPATkeerLGgXgkoFZvWTFY38fXk
-	 hE1AW2/M0r1mTTIiq5WxWMYpauyh9MDpfkSgD3ziwV023hgAWmVQniAJNONf7zyvN1ij8
-	 dJcm7B/F+jlMkb4hLG7ofVOnJCUGIlNkqT1akhrPLa7ItUlU1qqGws+lBKVPu4QWgL9q8
-	 HiIU+kXVFYIHQ23e9LdjMv4bWa98+8yc5PwA5mKuxtB7r5j3iniBMuUSpvo78QL10pi6B
-	 NcIihL9jp6PK0b6K6DrVd8bjx44R8a+fE26a2suHtatZUthfLlHhz5XBswXyr6/bl4A==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GMOyH1oaDD3mBxfz1iljlT3OWvDc9dXxtFpmdxckEIc=;
+	b=gUVge0OZZsbk2urfNA11+/drZbpo5NZ6fmPIkoY2+N3sp+qA9VmP4jzmay+ikeNYNKlA
+	 wHAeDU1ZiYqRXNKE0EP08ScWjpCo2kqExCGbirqZDHKzqesbRZm9pX0EQdmSCXZeMSGoo
+	 T76fd3pXgKpZEYQuK6RCge1zutiK+KAN2yHLtwS89Nrjzcl7rVkSPRtMv6jW8KrLMudBo
+	 I7WCUTKwFZQg5JDhsx/mxOjIyBRq8y9eahiDLzGaO2d0hHCbXQ0p5xnJZ14qQmDMdCfeq
+	 j8RhyOcd6ALgTpm/aYPck8Y9wsEEThF1YTYvsTgHmExWhb8h9BBS0GNvq0d/3XpTUUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVJwrkf3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OtSo2/Cx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060A3606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:10:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574D4606A31F;
+	Sun,  6 Dec 2026 23:11:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVJwrkf3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4311D1F00A07;
-	Sun,  6 Dec 2026 23:10:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796598647;
-	bh=Uu8JyE5giv53ryggavKoOEoCeyKSfPg5JVtlU1ByuqM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bVJwrkf3yG/b8SAL8CbiGT/8JydLeyDEjxozi8XRbCj4YWK6WRRZ8UdauaVVhuN04
-	 ZR+mZ7IXy7HOyC1SfJwi3vbgrHaQx9oyUMpv8WRhp/cHLf+F2Xsnc6EW7i1aiTQ3pc
-	 l8J8DMcpnXI6zb33UnclEwhCt/rJj4KCS2W/IYQU=
-Date: Mon, 7 Dec 2026 08:10:42 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Danilo Krummrich <dakr@kernel.org>, amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] drm/amdgpu: Wait for xcp sysfs kobject release on
- fini
-Message-ID: <2026120735-outskirts-caloric-4743@gregkh>
-References: <20261206172242.3911853-1-irogers@google.com>
- <20261206172242.3911853-2-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtSo2/Cx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9B6E1F0092B;
+	Sun,  6 Dec 2026 23:11:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796598698;
+	bh=GMOyH1oaDD3mBxfz1iljlT3OWvDc9dXxtFpmdxckEIc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=OtSo2/CxhS1DE7sFurC00yYXw/lyKW5IyLZM+KslrNCUitBFkJ2bjBZMQpP/vRieU
+	 /lOUUsmQ21XOfNdTBgsmFF1U8wUUqaLVdXSLixfNR0iLhbpFLEj/nGPJlpxntS6OQL
+	 VUqQRJXLSHZXgk93lTZqLycQBxcKKdsskD55KJP4ouoirs0RjXFiqlfigTAoXl8s9D
+	 3+9ziDa9X/DAEPw/QmSNToETridTlo1cYcCbN4n4HewixSXFccjHNrVX8OmxeNbbf0
+	 psoRXaea/O6UMOCsvVKpYW7xfhTf9Ax+ZiMJitd+Kf929XYAhAvdFVp3f5CicAKLjV
+	 vqsRPjfCwElWQ==
+Date: Sun, 6 Dec 2026 17:11:36 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Narayana Murty N <nnmlinux@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Radu Rendec <radu@rendec.net>, sbhat@linux.ibm.com,
+	harshpb@linux.ibm.com, gautam@linux.ibm.com,
+	Nam Cao <namcao@linutronix.de>, Nilay Shroff <nilay@linux.ibm.com>,
+	Vivian Wang <wangruikang@iscas.ac.cn>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	"Rafael J . Wysocki" <rafael.j.wysocki@intel.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Farhan Ali <alifm@linux.ibm.com>,
+	Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
+	Yuanhe Shu <xiangzao@linux.alibaba.com>,
+	Vidya Sagar <vidyas@nvidia.com>, Hans Zhang <18255117159@163.com>,
+	Miles Krause <mileskrause5200@gmail.com>,
+	Randy Dunlap <rdunlap@infradead.org>, linuxppc-dev@lists.ozlabs.org,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] PCI/MSI: Allow opt-in domain teardown for pSeries
+ RTAS
+Message-ID: <20261206231136.GA1287832@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,34 +79,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261206172242.3911853-2-irogers@google.com>
+In-Reply-To: <20261204164141.20530-4-nnmlinux@linux.ibm.com>
 
-On Sun, Dec 06, 2026 at 09:22:41AM -0800, Ian Rogers wrote:
-> struct amdgpu_xcp_res_details (embedded in struct amdgpu_xcp_cfg) and
-> struct amdgpu_xcp (embedded in adev->xcp_mgr) each embed a struct
-> kobject whose kobj_types lacked .release callbacks. On teardown or
-> kobject_init_and_add() error unwind, the enclosing structures can be
-> freed before final kobject cleanup completes (for example under
-> CONFIG_DEBUG_KOBJECT_RELEASE=y).
+On Fri, Dec 04, 2026 at 10:11:42PM +0530, Narayana Murty N wrote:
+> PCI per-device MSI domains normally remain in place after their
+> MSI/MSI-X vectors are freed. This allows a later allocation to reuse
+> the domain, but can leave firmware-managed MSI state out of sync with
+> the device when the vectors are disabled and re-enabled across a reset
+> or reconfiguration.
 > 
-> In addition, amdgpu_xcp_sysfs_entries_init() adds xcp->kobj for every
-> slot with xcp->ddev set (regardless of xcp->valid, which dynamically
-> controls attribute visibility via amdgpu_xcp_attrs_is_visible()), while
-> amdgpu_xcp_sysfs_entries_fini() previously skipped !xcp->valid slots and
-> amdgpu_xcp_sysfs_entries_init()'s error path did not unwind earlier
-> slots.
+> Commit daaa574aba6f ("powerpc/pseries/msi: Switch to
+> msi_create_parent_irq_domain()") moved pSeries RTAS MSI release from
+> the legacy msi_post_free() callback to the per-device domain's
+> msi_ops->msi_teardown() callback. Freeing the vectors does not normally
+> destroy that domain. Consequently, neither the firmware teardown nor a
+> subsequent msi_ops->msi_prepare() is guaranteed to run across complete
+> vector disable/re-enable cycles while the device remains present.
 > 
-> Add completion-based release callbacks to xcp_cfg_res_sysfs_ktype and
-> xcp_sysfs_ktype, remove/put/wait on teardown and error unwind, and key
-> amdgpu_xcp_sysfs_entries_fini() / amdgpu_xcp_sysfs_entries_update() off
-> xcp->kobj.state_in_sysfs.
+> This series adds a PCI-specific, opt-in domain teardown policy and
+> enables it for pSeries. For providers that request it, the domain is
+> removed after normal MSI/MSI-X disable and on terminal allocation
+> failure, so subsequent allocation creates a new domain and re-runs
+> firmware preparation. The domain is retained during internal retry with
+> fewer vectors attempts. Providers that do not opt in retain the
+> existing behavior.
+> 
+> The issue was investigated while debugging missing MSI-X delivery,
+> NVMe timeouts and subsequent EEH recovery in a pSeries guest with
+> a physical NVMe device assigned through VFIO. With the series applied,
+> testing on Linux 7.4.0-rc5+ in QEMU/KVM pSeries using direct KVM MSI-X
+> completed NVMe initialization and an XFS filesystem mount. The QEMU
+> MSI-X shadow changes used during these tests were held in the test
+> configuration; the result should not be interpreted as an isolated
+> kernel-only A/B comparison.
+> 
+> The first patch provides the opt-in PCI/MSI infrastructure. The second
+> selects it for pSeries to match the RTAS resource lifetime to the MSI
+> vector lifetime.
+> 
+> 
+> Narayana Murty N (2):
+>   PCI/MSI: Allow opt-in teardown of per-device MSI domains
+>   powerpc/pseries/msi: Release RTAS MSI state on vector disable
+> 
+>  arch/powerpc/platforms/pseries/msi.c |  3 +-
+>  drivers/pci/msi/api.c                |  2 ++
+>  drivers/pci/msi/irqdomain.c          |  7 +++++
+>  drivers/pci/msi/msi.c                | 36 ++++++++++++++++-------
+>  drivers/pci/msi/msi.h                |  1 +
+>  include/linux/msi.h                  |  4 +++
+>  kernel/irq/msi.c                     | 43 ++++++++++++++++++++++++++--
+>  7 files changed, 82 insertions(+), 14 deletions(-)
 
-Ick, can you rewrite all of this in your own words?  It's a lot of
-function names that are pointless in a changelog, right?
-
-Just describe why you are doing this.  And of course, please test as
-again, using a completion for a kobject is usually not a good idea...
-
-thanks,
-
-greg k-h
+Thomas, let me know if you want me to take this (after your
+review/ack).  Otherwise I assume you'll deal with it.
