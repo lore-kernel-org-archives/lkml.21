@@ -1,110 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565134;
-	b=KswjBiFWYa3zBdd4QOJtaYYW90w5Fz3UsW+2TWMf+0Fv0ryFxKMTKveHiVTgD3dWkLcO
-	 GZWOj0HlM3kBfvXejYiQXP4dl5xp5+VdUc5rZeaEDm7sMPDvuJmeus/TZ3zUpap7800W8
-	 eOD3VpK6myqyoAxkrbgeJNJzg0XQc2BdsJBRtGnPUdCt5DCtAXblauks3nHEBB38/MobC
-	 Vmvek4lkF+HEZirdnmFQ1Z4HvEV/3rrXgEKFfJN9xQaCWH0lqx3XeFcTbJFp7iTI0yHW8
-	 qkuobCzAeQG3Z7XQsbbdf9m9MBsQXG2Ote4cI2MS37Hi6Bk/5vPjgSkSg4Q7atYn0hg==
+	t=1796565146;
+	b=bYhj59JC6BWJuTR/16Rg2MesQBUWTclSaKGnmpwXAaDRg2gVBW4i7eukYwoKFX+EV1xq
+	 Gky0vhcFv/l6n5XH2ugJHhER8hN/osfeRwgyv3gbEuMCefMLpjO3PEMX0K3JHtrStxW28
+	 srZ6xSMa3wx4fcFhiYUhSpy6c5zT7uTnenr2seWD7Sm5INWaHCaylI6nuVUsUhZt6nBSd
+	 uJ/slYJaPoCKYSq0YWGfYvOrIeGE9C44VNxV21S1OYVhy4oeqbxprUl7U9Q1Cmf+wG+8p
+	 5OooxRzjirXZo+KGCASjeRxDxXcyaBF9PiePb8hgI62q408/Hu7fuC4oUg7sFOBSKiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565146;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5D6SHiixSRkUTGTYp+OVZPiqyP5C/J1QJJ43NXm8MLM=;
-	b=z5DcxWY1REZ68+OmavXguzas9GiMW4c9Qf0HXsn9zcc85vDpdcJvcG1bnH5Pp3tK1h+O
-	 eQk8vCU0ORd00aZvOkqoK/7pLf+aXwy4H/cAnUXWFEsILkW/GhklfZ440G3I6bLhWkIbo
-	 ZjjafaYulzfQSnWePrlS//FsSLg4AfF9MnFMdxEb0LOrt4i9o/4OzEcHI6q8LrqRh76j5
-	 VOacN0EwRKw8XSv2lVH93jZtYh/MZuLVHAy65dmryP/S19ZdPET2iR1EA+I3vAUe8f1Mx
-	 PEjIVIN5HxLuSZgbpZiEA1df+O1Is86H+132oF+/MVlSyyEllKjAK+QbQPvLjGQgbsw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DADB1XO/YMlrKYoEmUVsyKj1/Lf/NVZ7Wp5vDaZW9GE=;
+	b=rYKj2TUt1XDrnSgn9+uFprh0gfKi9fe9tUGZY1dutSc6hiMdQrfNCKdVL5GqvsH6RXrJ
+	 OvPiCP3bJt2epkLeq+zXeLaeXMNHt7QfN/fUZlK/eqyMAI9TYY58I6gqaa3bEn4gHO/gG
+	 C3Mqmu1AjjBx95pISU1PHpCP/mZf817UQnOrloybmYqpmFNFxUZ7Jvwkvb6cvd9OKgl4H
+	 vPbvgQLRU+gSWee6geM9HocTb6ixZdF/bJX50zcqa0vDF8ChzDCXkbIKG4JwN6/SHJ4IB
+	 j0ur3vZ2/0bBXE5m4bbWPR+b/jr3vwZQeNmI8aOlLBh7+lEGAIHbBBOCuYca87db4aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Bju68uDJ;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uJUp+RUm;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81BB1606A322
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 13:52:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81BB1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366D6606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 13:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 366D6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Bju68uDJ
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c526cd606f0so241504766b.3
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 05:52:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uJUp+RUm
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-49d05d51553so16267915e9.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 05:52:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796565133; x=1797169933; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5D6SHiixSRkUTGTYp+OVZPiqyP5C/J1QJJ43NXm8MLM=;
-        b=Bju68uDJlkrLCQ5X6sc2oN/aEKZxBPaBliiJijuqn2svjGfm/yQpBdi2Bo0/9UV1EG
-         SMA+IRMqiK+aMH94ZEx2Wz/k/ymY0kUSJAERT19x9pNu1BfvCzeqF16wsUs8fs/icq0p
-         muaUVgql9+FJBeXHsunvp5JsHKx1qhadXsU7ROSaCeu6hW+78ITl1jGfCRqr9h/B4u5q
-         3B20mPL3R3jRvuQPrw/AxhdoJn8z0S7NOYNklVgaE6CUfsSNJh1ULm5GKzQkaA9ofnRG
-         r91A7YJsQlRzZrncE3fVbNdhMObIq9DDxpwHJDFp5EIh4ja9vEC1FEkyjUzD3YcDj6D7
-         aWxw==
+        d=gmail.com; s=20260707; t=1796565145; x=1797169945; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DADB1XO/YMlrKYoEmUVsyKj1/Lf/NVZ7Wp5vDaZW9GE=;
+        b=uJUp+RUm4HGGgvfE8INB+2fla+r9KG7RIKKMXiJCd7FJe3/JfEOSON4P12TlX/ciw3
+         y2cMhhztpwlssymS+dIeHkGMKSF9WCEfldAOrBgr82AP0N22FmDr0sKjNmMQ0kvC+X+y
+         f7DNLUTIy9UHfC2vbZ7d9WvwBOGPOpZsm4FIdZPr3reB4gechCdrP4MyPjsSiL4fEbb0
+         BCtJqoA8pALy3k+4O1xfMQ0e2VD2CjtQVIhofmGnIhGEhzZ03w4T7mRhoVjG5+58Gn4d
+         QPRL8+w6iw+s+YcVSsGf82blxVB2+ve/Q9q5NaMIF+ygNdcmh7TQW7J/lR53vw7roaml
+         0hbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796565133; x=1797169933;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5D6SHiixSRkUTGTYp+OVZPiqyP5C/J1QJJ43NXm8MLM=;
-        b=OZpQy9y65ZXxg81aTZJ/P8TDKOoNv5Ua2OzdjFK/xWlIn+7+yZUmvmmbpxdVLCELAC
-         q+W81SDdM0AzNyE2tFkdegRmzBeNBUfc8gPONvw+M/RBYepjthHkg04VeUoAeRMO+3uB
-         RhuOulElMZh1Duu1OpCfocXzrcFhq8bN/XjGN9KJRTM0aHNHimF3SR5cP6L1F6X7T57b
-         Px5fGbYaF/DLR39/ZYpIGn5Pu67EdtPSw6vs1Rm0/L/s3JdbEYBtIo/8V8Bqi7cJ1Kwu
-         Jffj2m9SCmvrKGucS3KUYYFkMZCEo6ulGhqLJVoTqwluYjLFE+Rz2/64q35LAYcTmJe8
-         oMLg==
-X-Forwarded-Encrypted: i=1; AL+hErGebyLHd4c5WYXotlzM+mXdsfGMdJzovCvgMKfSUFXR8zg8fp7r3f64UAblgG3dF46ZJTDCZIUhE7vURPc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8XDfGLJo8PDmFvyOcYlhdjJJbVWrqY9KwI1KOeXhr8UQ0KghfM
-	ZLj6iFuQgDIqOwoEvhzRRpKG40NAyWYdw1SZExCnrIagjliQzIU7r3ul9W4j6C5hMQ==
-X-Gm-Gg: AZFdTZdnYZza1nOWnE1+dtsND1I8bamZLfTzSEIYaocJ/Zoif7IGn0bnZA1oTHczbFP
-	8tx4k1NaH6ZOFJsMuj+cml8LOONU3zqyx/FZ/OgddLKr4ml0/Uz4JTVK9+yBg2rFO5Xd5mNVQhY
-	FaE3lOEkoe5fd8/3/qmDwi2uVzUT5/hwRLPa4+X+4jtkfTpzHIczAJe5x1ZNM5p+5AOuBN4NORG
-	oDqUsCPVr44WipxuqMceUvsBsz0yfY842Ks5A7ukJvgkgFoHBGipmwVp5a8vu9jidUMdFMLn7+b
-	H96Q8dOYeHBNRgOrbX9QVaDIPSZMMutRNyvA62jDDm4AEy3Ac3ByXMEVaaV2XoE5OLmeL7oSArW
-	/B7m0O/CJ9npY/jcFmQTWRbHn+GU+3Bmv+/27a+oV4lceKnldASFI26dEMvm1S8hpoDjr+R/6p4
-	GRL7MPhsCTKA8JJUSjHIh+QZU6a/41eshB+4TNUhvjAb9ta1+pgg6Z5V59+bHKtEOPqcxgDcRQZ
-	UgM5zxiOBzIiUXLLiYAxujT3Qjc49H2PHgcmaFs00VK76W1OqGZWh08pFF3n6nvcvTaN1+jbWkY
-	EKeZL3sjvlJTrGnoBigdTSP/JWHCsNJY98Q523DnyrlxZb/FpUnDzV6JeYteh9Kfi+iYmKDEZtF
-	uECoQO9/RodThFwi7G5G/k7zoqJqAcH/bD1pApKY/gS/C5MC3dTt1RL6aDJb3Tl6PY+GQWPKBKI
-	7k7rt6gfdDIAvxvyjVik38BXibUwGahbWyeB8C1yTMthBmGIcYl+fqPw46H3xVIEhWCgxwuYDgv
-	RoWU87XgeA1W/RJz8//EX/GcDVuzEKzDNjF9y//vNsbQ4xfk5ySR8/6uVXz7RjZDT6MVGgZ6sCD
-	tZ0JSEzh4s8jNmWAvDQYmeaHeQYm6Iy/FajfEfYp3eKfU15/BptAmWTzezBIh/py
-X-Received: by 2002:a17:907:3ea0:b0:c50:aa10:d888 with SMTP id a640c23a62f3a-c52624bf93fmr405566266b.40.1796565132916;
-        Sun, 06 Dec 2026 05:52:12 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (p54aff98b.dip0.t-ipconnect.de. [84.175.249.139])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b825csm338142166b.43.2026.12.06.05.52.11
+        d=1e100.net; s=20260707; t=1796565145; x=1797169945;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DADB1XO/YMlrKYoEmUVsyKj1/Lf/NVZ7Wp5vDaZW9GE=;
+        b=uWk9tiduD1GQXMhlea8IF7Wx9G+w7hbioiUYcF5aWhPELNuN/RGmATq4veKGAgeh5/
+         UKPkflo4JilS9+HJjbLjiYHOd2xKo6t9E6IsYw3yzwJKwwWbBwEz/WNbPIwmIYeKZr8m
+         VfQ9kY7r9+XjMh6v57bVSgG0gVyp2LdRxgk4l8KFGDCGrp9CVDEE70nDnI9SHbAn9cOm
+         YFljhciQm7Ma+8jRAE1rcJPhuLewKwqsWzHLePdmwHVOjrSF7OklGb9JpX3wJlRbMSa8
+         rXlatnBZ0TKLtZAj72Q6CyJajB6Ct+oDLDS0jC1T8rZx7JUSxag1/D6YasEoQkvCQuGP
+         1AGA==
+X-Forwarded-Encrypted: i=1; AL+hErFVx+wDy2fZEeZvv6/q5wSVBYpmcuW6obycO4ClRfT8+tZ6HU64JPmV7zCI+c14Vp/1DYN9fv5Y0HsOtEI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9arlUm5a682yJQcIDXxoVzTI9HHBP0xiHfn/JGO/mxPSiD8hKn
+	Wr2A3kKErEIyo7YHUeIbqdNfhgUGuEehtxukAOiWRo2a5NeDE9izUraQ
+X-Gm-Gg: AZFdTZfoziBeaachdV9l/GUUYYvhiTULFckuE++szlv9DzGGUTPnUBqAOkHdu5uitL1
+	h3u63V5IPq+Txrylyp0iPyE1Ei6WDO2yPcJoEJ+MJeaa6turKfZBNP5TrAFf4N+A6fDEcV0O/1L
+	a1np91xHJ3lrQP5KCsRTgFf6ury2IdLklC29LhAp82r6weOiMe/rTXT696eIpKmPmi8VU00mIMa
+	Gvzqdau4BNE0BdM1BN/YtQfxJNbc8tLP8zhQGH1vmsAvGmiI6+hHSCZN7zf/lzKKFkfIJGP8wWP
+	VxC87ScK1hCMzQY1kwo1mS73IgNamLjVyc1h5zh6f1PeC1kQTIU3LlDwv0bYi2XWffhfQc9GLY+
+	AyDLQd3kJ21GzkO55wfEQdGUKiXDopldKLevx3dHN3LNMZrQFfpLqATZP/5oBp6TkX6OSAMgoGy
+	9pJw5Yykc9A8YvSiBvXi5Gs4d8JYnEup4BvLUknadMyJwXknlT0b4a0MSUNjxM9chgP3EZnz6UB
+	c8Ujjd5DPAqB5zLDVvqWEChRpgMpGBrfaC+cE0PwhKNwOhklkelO8dCNukITTOA8QLuxjULSrhN
+	Q2ITKo/TC3oDD5UMDzehrEMpPAYn
+X-Received: by 2002:a05:600c:a55:b0:4bb:e5d9:d42 with SMTP id 5b1f17b1804b1-4bbeb91f3e1mr156598975e9.35.1796565144459;
+        Sun, 06 Dec 2026 05:52:24 -0800 (PST)
+Received: from fedora ([2a0e:424:154a:0:edd7:fad2:eec4:4c5b])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ab8sm17132693f8f.20.2026.12.06.05.52.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 05:52:12 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: lee@kernel.org
-Cc: amitk@kernel.org,
-	thara.gopinath@gmail.com,
-	rafael@kernel.org,
-	daniel.lezcano@kernel.org,
-	rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	priyansh.jain@oss.qualcomm.com,
-	lina.iyer@linaro.org,
-	edubezval@gmail.com,
-	quic_rjendra@quicinc.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
+        Sun, 06 Dec 2026 05:52:23 -0800 (PST)
+From: Alessio Maroni <alessiomaroni0@gmail.com>
+To: Yury Norov <yury.norov@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Michael S . Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	virtualization@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 09/10] thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
-Date: Sun,  6 Dec 2026 14:52:10 +0100
-Message-ID: <20261206135210.3803328-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203195529.3063246-10-lee@kernel.org>
-References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-10-lee@kernel.org>
+	Alessio Maroni <alessiomaroni0@gmail.com>
+Subject: [PATCH 0/2] bitmap: add bitmap_all_set()/bitmap_all_clear() and use in virtio-mem
+Date: Sun,  6 Dec 2026 14:52:18 +0100
+Message-ID: <20261206135220.153130-1-alessiomaroni0@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,17 +102,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 03, 2026, Lee Jones wrote:
-> Drop __init from ops init callbacks
+This series introduces bitmap_all_set() and bitmap_all_clear() to check
+whether all bits in an arbitrary [start, start + nbits) range are set
+or clear, and uses them to clean up open-coded find_next_*_bit() checks
+in virtio-mem.
 
-On an IPQ8074 board (Xiaomi AX3600), unbinding qcom-tsens and binding it
-again through sysfs oopses at init_common+0x0 on 7.3.7. With this patch
-backported to 7.3 (the eight callbacks that exist there; 04/10 and 05/10
-are not needed on that tree), five unbind and bind cycles complete and
-all thermal zones read sane temperatures after each bind, with nothing
-in dmesg.
+Patch 1 adds the two helpers in include/linux/bitmap.h (with compile-time
+fast paths for zero, single-bit, and small single-word ranges) along
+with selftest coverage in lib/test_bitmap.c.
 
-Tested-by: Julius Bairaktaris <julius@bairaktaris.de> # IPQ8074, backported to 7.3
+Patch 2 replaces the manual find_next_zero_bit() / find_next_bit()
+expressions in drivers/virtio/virtio_mem.c, resolving the existing TODO
+comments.
+
+Tested with lib/test_bitmap selftests (all 454551 tests passed) and
+memory hotplug/unplug cycles on QEMU x86_64 with virtio-mem-pci, as
+well as W=1 builds and checkpatch.pl --strict.
+
+Alessio Maroni (2):
+  bitmap: add bitmap_all_set() and bitmap_all_clear()
+  virtio-mem: use bitmap_all_set() and bitmap_all_clear()
+
+ drivers/virtio/virtio_mem.c | 11 ++-------
+ include/linux/bitmap.h      | 47 +++++++++++++++++++++++++++++++++++++
+ lib/test_bitmap.c           | 38 ++++++++++++++++++++++++++++++
+ 3 files changed, 87 insertions(+), 9 deletions(-)
+
+-- 
+2.56.1
+
