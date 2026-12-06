@@ -1,99 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796540267;
-	b=VfFaZlZhZLaid8Zi2DGMO4vovRwPjfpVuQrk8RQM9fSxJuCm2Yn7UKBxXM1KcGNoM0RK
-	 55O7NfTYSTXro9lNF1KxhoRJtqr+6DkBjsxcTWjDpp2YX1ip3db4swqnq+Ohi1CAleIIo
-	 3T+nlBgXh5jcIR7J9YyE8WDk4FGNgadbKDbRiIzrJMkKdbY1NY9Jj48FUVIoLlIaOrjL8
-	 M5RWc7T2UhLKR1tFF9XHLl2xiN8ioxfhlORtnp/LeOJEVydRFxCJRtn5CWxygy/aKhh6k
-	 5UYK1tFe0NEvGhcsOG8g7EMzJi6Lakpw9cxriI4ussksn0uyep/v0wCortLIHQfVq6g==
+	t=1796540269;
+	b=CaeCqz+SMEYfYpnHJRQS5nOioXxRHS5SLIg86pj3ZrR1Fu0MCSbHABLvSBqIT1wkduJj
+	 TvtIrLmAGORsbikAHc13wiJ0XibQA9e++n+iZyPBoA19l2nNe0gi/mgL6VzW04wu8+5OC
+	 s78tXgpcB+zxeag7xiIewSgNtFd62nW5mJH/glqYOQ26LX3QwZMn62A0QSTiMrKuTi1p/
+	 ZN8fZZ0urwvtPGN+a2mwpVDyQXygtbj+udhTpx116klzljImX6pyiqaaMQd+8m4INuFTs
+	 bc4tn/3QLZ6lT2m40xJ1jA7yOkJngxVmnszWuSq1ra4sMKjjb0vkw7WVfI/+2c1UQag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796540267;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OsmAdGT+R9Ftb0fl8SlFjuNH1DS0IjK3U785Vo3zeM8=;
-	b=LuxFotEAuJB3CWGsYdUPBGpSI+laKQKmqAFj1wbyrdvkU4kFbMulkFJEp5kNbO927HSQ
-	 VR4bh22CXyiiAvjePRI0RA9YUQJbOIEfOQgDyEwzaaur5pJZD/0XMgRUxD1PqSkWLlhk5
-	 CHJICH2BasoHGSK9S41cssrIMD/9mXv+Fx2A9+UvdaD6Dylnkv2saN/TTfAiT27Qp5UR1
-	 6uhy7w5h5JJa4CiiL5XN1kTZWFlxQWadOgEI9k36prSesupBzz9+0UFzbf3sJt6ZttET/
-	 bTMRLqPit4DzUNx443XI+jYylMRZcEr8LjQqQHR4ujQKW5mlMLtVkkRcE/mbh4fpWwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540269;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Assisted-by:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=5LULr3dAAPDC4zDq47kUcsB26bsv0fxF/bnXToQQhPw=;
+	b=CNFYL8n00XGKCu+qg068akaOV2EHbSc0Nugzl7+XYz5eKMn5twlwnvy0+H0kpJnxl+n3
+	 xUpj+utk6lWCgbgYEtlKzCb3bBBGu5j0ecr8vnOT6aEWW5YSq1+AwIZOlTw55WJKgWdsC
+	 U5+QWGuP5WQJ5zx3AkHOGwriXsQaco8e3toLsOhVs4rt5q30qzClgDkM4Uh1RF78wZa4a
+	 nEANGU5yATY8cXs7W9A7pF76/LzR4uiWKx9ZquKt39xc3wevdmLf//1wRuZDe8P8Ws5uY
+	 kOmNB2Wv3qZYp6DS2FZxg5iJjG9UDnNrTt0n7UUfyKzgkV5lfpb0xcwypX8SSd4KJXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AcmIS4pe;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b="cKQK1/Bp";
+	arc=none smtp.remote-ip=104.207.68.11
+Received: from out-93wp-a11.jellyfish.systems (out-93wp-a11.jellyfish.systems [104.207.68.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E12B606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E12B606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A604606A33C
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A604606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AcmIS4pe
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-18818daa3e7so2291561c88.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 22:57:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796540266; x=1797145066; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OsmAdGT+R9Ftb0fl8SlFjuNH1DS0IjK3U785Vo3zeM8=;
-        b=AcmIS4pe1h2J14L+YCoHyDRxSLWO3V8wEvvJPvP8gil0QlaU0w++jDRsGDJ4KqvIVY
-         RTIe55j3Qo8zVng+RZOhwf5uz0CMhkPGzf7HRAWiCmXbIyaXZUFAzA2Tz4SJiHFFz0DH
-         t8FM5YYANiI7esu1qT9mtLuXi6TpZAu+JLe5put2HljXFY3rSHaZgZApcDNGBMXMj0yn
-         UqwcwNYLMza+ills5nZ5nFHasBG6nJ4eBIZdha6GVlFj2z9IOnXCD7OPRciuO8Ko9bHb
-         r7BNQbchmVSrZqKowwkP1L65Gnv4LtbDgEr3Zq6xkDPTlI7u3NOg5PslzDQZYE3DETJ3
-         dO5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796540266; x=1797145066;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OsmAdGT+R9Ftb0fl8SlFjuNH1DS0IjK3U785Vo3zeM8=;
-        b=lI9/ujejsWKmxLUChQZSYHvenEGt6YqNV0GrQLQva1easjBFNxJAaxfUIXhL/Ybsnc
-         F0+M+q1KKz9tuVXsJuDf4w6PDT494G6d3R8KUtg1jY+JeTGiFu4NLIEnKjXhMEg/VuUe
-         +hTmrIkvyPQBS8kZH5ewjQ8V/K0hPhVuvuMiCucP/BHgh443wWUUYa4v5FnQJiqxPLaf
-         5/vPRYu4TxZit4YkHnZVre0WsivfMEpxkuiXsGlabsPWqatzpOpfWkx18Ti4WKxUySd9
-         fis1RkMLoUyiFk4IUchS0HRpr2vEKcYSQVyED2ls5JrkA7W80XjPhplC4rbHQV5skxr7
-         ONdQ==
-X-Forwarded-Encrypted: i=1; AL+hErFRT8Pj4L6woZiP3MOpO35+LLTB/51GkAva2vKNNpO7oRyFPMjqcRrXAtiS+BZ+zhGt8szyPQg0xJhS/r0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+r4P5ce3FsvPdpbDAEohWFz5zGlLbI6HxIEQedUC288cbqkUql
-	S9y6AP3ydzIxBC3M5xhbKfwjtdBit5u56EugW0RIrK72LT311fCXBRxA
-X-Gm-Gg: AZFdTZf4Cx4UnFkM5l+x5iHk9t5oqoWSv5iHpIW02Za2YjyUwCGTQ6mT9Rhuy2D1paR
-	jjBVBni91fSiH80u4wHHw/pNfMcaDZFGsQGd3UP9/0WM1HJG1WZf8kHFEP2hvl1UcFzvWf2Flu3
-	jiXsDlIRjBv5TZg22PDEKj4lNKcvjDcEfM01GVn2k1/HcbydSezx6sVxGUpWClMchmciPqU7lfD
-	9cy1737RK2U94i16l6aG7JQpyIpUyBGwwQGeocx+42IAgGzCSIdsN7B+MbcJIwPQFCzYNudtv4v
-	qPaVDYwq00XqUaAvBT/aHZyMCqXbVT3ZRbi5nXh9K9ZgJAdYWEpD42lX5RGt/f3rNHU1zMn/xYZ
-	93L1uS+iAxLZYQaB9ZBEaV6Ot/RCZXu3phccPN4RlYCuB3XdKpRhXCp8xhrO9b4mYxn9I9msDuz
-	mQOA1QADWavIR35z8jxvrUVfHJyZ/73/ioxNeG8UuJeXAJKoqSr8D7o6Icp6kpbHFXP+vsqOg0S
-	3gHrV8x9KhjUzVGtopTRh3PfmTZcI0T7zASi5yGVk+galgyJfeUMAA3ck9z8vzQEHZx42v/DyOU
-	TAXncOyjBsc/kyyhsgE+Hhc4j2t2ODumYRtNDoeFIMpwztfc9+5DhSJ7kwNpy/ayGFwExD7U6sK
-	S4SZktBsep3wN1CoS0CA9/vrCDZPa5WAVYN+DWLobtIETediC9POHIUauQKjGVE/iM/bNPcwYBN
-	aKHHE93wxjg0cuzDXVAEkKQ/lT4WRwS9vdOGv9ZTiQZsuwoJT3JotK1ZHeEUNZ/eG7CNJGe0FTa
-	x1lAEoAeVQeOwxNeLdNp8DvkVsbADS0TsSK45LVIJd9PUtMupntWiM=
-X-Received: by 2002:a05:7022:b1d5:20b0:182:d0a8:d1a9 with SMTP id a92af1059eb24-1b5ceba919emr8335759c88.0.1796540265993;
-        Sat, 05 Dec 2026 22:57:45 -0800 (PST)
-Received: from localhost.localdomain (14-201-175-51.tpgi.com.au. [14.201.175.51])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm24830242c88.0.2026.12.05.22.57.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 22:57:45 -0800 (PST)
-From: Daniel Wade <danjwade95@gmail.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Jeffin Philip <jeffinphilip14@gmail.com>,
-	Shuangpeng Bai <shuangpeng.kernel@gmail.com>,
-	linux-rdma@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=cKQK1/Bp
+Received: from fedora (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jhwz22CWgz2x9B;
+	Sun, 06 Dec 2026 06:57:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1796540257;
+	bh=5LULr3dAAPDC4zDq47kUcsB26bsv0fxF/bnXToQQhPw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=cKQK1/Bp4kjYyUmRqPMvPcHeXaNJbr/A5bk4MvpPXrfyww0AXBlc247xHiYlUaNzJ
+	 gPvLnVnY6zSa77jUFRKaX4M7BEkAYsJZvm2P40M4Ki9HUp0BWPpANaYORz9U08ew0i
+	 oNhk2Ee9HqF3dRJiy3N7xcJTk2rP1PRhg0HRTviB0nfhNiCdqOU9wn2dZQH3NSCA/Y
+	 cggWhCbsAyedw9WqkCWD2nTB2N6upmNTxMqpf25OaxIM8baBFaWzoP1hxaUUecLbCh
+	 5O26Dq3W/dI7NK/mDnFjc5o7vNV0Po7hMgXyfdQXvN0bv17lVMnfm1BJ/pbLwHw7YI
+	 7Cz5Y5C/glxlA==
+From: Tianyi Chen <hi@tychen.cc>
+To: Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>
+Cc: Tianyi Chen <hi@tychen.cc>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/3] RDMA/iwpm: fix use-after-free of the netlink request object
-Date: Sun,  6 Dec 2026 17:27:21 +1030
-Message-Id: <20261206065723.147-2-danjwade95@gmail.com>
-X-Mailer: git-send-email 2.39.0.windows.2
-In-Reply-To: <20261206065723.147-1-danjwade95@gmail.com>
-References: <20261206065723.147-1-danjwade95@gmail.com>
+Subject: [PATCH] filelock: trace the conflicting lock when a request is refused or deferred
+Date: Sun,  6 Dec 2026 15:57:27 +0900
+Message-ID: <20261206065727.16871-1-hi@tychen.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,168 +76,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Assisted-by: LLM
 Content-Transfer-Encoding: 8bit
+X-Envelope-From: hi@tychen.cc
 
-iwpm_get_nlmsg_request() takes two references but only one is ever
-dropped, so the request is never freed. It stays on iwpm_nlmsg_req_list
-with req_buffer still pointing at iw_cm_map()'s stack frame.
+A SQLite writer retrying F_SETLK never joins the kernel wait queue.
+When a frozen process held the conflicting lock in my test, the writer
+got EAGAIN but /proc/locks showed no waiter. The new event identified
+the blocker on byte 120. A later F_GETLK can only describe a conflict
+at query time, not the one that caused the refusal.
 
-The three producer error paths get rid of it by calling
-iwpm_free_nlmsg_request() directly. That frees the object while a
-netlink callback is still holding it, and the callback then calls up()
-on the semaphore inside it.
+Trace the request and conflicting lock together while fs/locks.c still
+holds the file-lock context lock. This also records blocking requests
+that are deferred and POSIX deadlock refusals; it does not change lock
+or freezer policy. For OFD and flock locks, blocker_pid is the recorded
+PID, not the identity of every task that can release the lock.
 
-A reply can quote the sequence number of a listen that has already
-returned. That finds the stale request and reads through req_buffer
-into another function's frame:
+This patch was developed with coding-assistant help.
 
-  BUG: KASAN: stack-out-of-bounds in iwpm_compare_sockaddr+0x1d5/0x1f0
-  Read of size 2 at addr ffff888008227678 by task init/1
-  CPU: 1 UID: 0 PID: 1 Comm: init Not tainted 7.4.0-rc3 #1 PREEMPT(lazy)
-  Call Trace:
-   <TASK>
-   iwpm_compare_sockaddr+0x1d5/0x1f0
-   iwpm_add_and_query_mapping_cb+0x1fb/0x680
-   netlink_dump+0x48f/0x11a0
-   __netlink_dump_start+0x652/0x8c0
-   rdma_nl_rcv_msg+0x3ee/0x4e0
-   rdma_nl_rcv_skb.constprop.0.isra.0+0x21d/0x370
-   netlink_unicast+0x68f/0x940
-   netlink_sendmsg+0x810/0xf20
-   __sys_sendto+0x337/0x390
-   __x64_sys_sendto+0xdb/0x1b0
-   do_syscall_64+0xdf/0x4c0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
-  This frame has 1 object:
-   [32, 88) 'nltb'
-
-Take one reference. Look the request up with kref_get_unless_zero() and
-release it with kref_put() on every path. Wake the waiter before the
-callback drops its reference.
-
-Reported-by: Shuangpeng Bai <shuangpeng.kernel@gmail.com>
-Closes: https://lore.kernel.org/all/20261105233640.1667884-1-shuangpeng.kernel@gmail.com/
-Fixes: 30dc5e63d6a5 ("RDMA/core: Add support for iWARP Port Mapper user space service")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Tianyi Chen <hi@tychen.cc>
 ---
+No code changes since the RFC. Added Jeff Layton's Reviewed-by.
 
-Notes:
-    v2: unchanged from v1.
-    
-    Reproduced on v7.4-rc3 with CONFIG_RDMA_SIW and KASAN, on an unmodified kernel
-    with no inserted delay and no error injection. Before the patch four completed
-    requests were still findable and the stale lookup tripped KASAN; after it all
-    twelve probes report no matching request and KASAN is silent.
+Link: https://lore.kernel.org/linux-fsdevel/20261201163611.467129-1-hi@tychen.cc/
 
- drivers/infiniband/core/iwpm_msg.c  | 22 +++++++++++-----------
- drivers/infiniband/core/iwpm_util.c |  5 ++---
- 2 files changed, 13 insertions(+), 14 deletions(-)
+Built and tested on mainline 19cc08c1a6a6 (v7.4-rc5) in one KVM boot
+(no dmesg warnings): no event on uncontended acquisition and release;
+the expected conflicts appeared for POSIX, OFD and flock refusals,
+deferred POSIX and flock requests, a POSIX deadlock, and the frozen
+SQLite writer case.
 
-diff --git a/drivers/infiniband/core/iwpm_msg.c b/drivers/infiniband/core/iwpm_msg.c
-index 1b10f2973ad9d..d050aa0db30fb 100644
---- a/drivers/infiniband/core/iwpm_msg.c
-+++ b/drivers/infiniband/core/iwpm_msg.c
-@@ -122,7 +122,7 @@ int iwpm_register_pid(struct iwpm_dev_data *pm_msg, u8 nl_client)
- 	pr_info("%s: %s (client = %u)\n", __func__, err_str, nl_client);
- 	dev_kfree_skb(skb);
- 	if (nlmsg_request)
--		iwpm_free_nlmsg_request(&nlmsg_request->kref);
-+		kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	return ret;
- }
- 
-@@ -207,7 +207,7 @@ int iwpm_add_mapping(struct iwpm_sa_data *pm_msg, u8 nl_client)
- add_mapping_error_nowarn:
- 	dev_kfree_skb(skb);
- 	if (nlmsg_request)
--		iwpm_free_nlmsg_request(&nlmsg_request->kref);
-+		kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	return ret;
- }
- 
-@@ -296,7 +296,7 @@ int iwpm_add_and_query_mapping(struct iwpm_sa_data *pm_msg, u8 nl_client)
- query_mapping_error_nowarn:
- 	dev_kfree_skb(skb);
- 	if (nlmsg_request)
--		iwpm_free_nlmsg_request(&nlmsg_request->kref);
-+		kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	return ret;
- }
- 
-@@ -431,10 +431,10 @@ int iwpm_register_pid_cb(struct sk_buff *skb, struct netlink_callback *cb)
- 	iwpm_set_registration(nl_client, IWPM_REG_VALID);
- register_pid_response_exit:
- 	nlmsg_request->request_done = 1;
--	/* always for found nlmsg_request */
--	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	barrier();
- 	up(&nlmsg_request->sem);
-+	/* always for found nlmsg_request */
-+	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	return 0;
- }
- 
-@@ -503,10 +503,10 @@ int iwpm_add_mapping_cb(struct sk_buff *skb, struct netlink_callback *cb)
- 
- add_mapping_response_exit:
- 	nlmsg_request->request_done = 1;
--	/* always for found request */
--	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	barrier();
- 	up(&nlmsg_request->sem);
-+	/* always for found request */
-+	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	return 0;
- }
- 
-@@ -601,10 +601,10 @@ int iwpm_add_and_query_mapping_cb(struct sk_buff *skb,
- 			"query_mapping: Mapped remote sockaddr:");
- query_mapping_response_exit:
- 	nlmsg_request->request_done = 1;
--	/* always for found request */
--	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	barrier();
- 	up(&nlmsg_request->sem);
-+	/* always for found request */
-+	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	return 0;
- }
- 
-@@ -800,10 +800,10 @@ int iwpm_mapping_error_cb(struct sk_buff *skb, struct netlink_callback *cb)
- 	atomic_set(&echo_nlmsg_seq, cb->nlh->nlmsg_seq);
- 	nlmsg_request->err_code = err_code;
- 	nlmsg_request->request_done = 1;
--	/* always for found request */
--	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	barrier();
- 	up(&nlmsg_request->sem);
-+	/* always for found request */
-+	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
- 	return 0;
- }
- 
-diff --git a/drivers/infiniband/core/iwpm_util.c b/drivers/infiniband/core/iwpm_util.c
-index 51af8c1c49f9e..639ea80373ea6 100644
---- a/drivers/infiniband/core/iwpm_util.c
-+++ b/drivers/infiniband/core/iwpm_util.c
-@@ -315,7 +315,6 @@ struct iwpm_nlmsg_request *iwpm_get_nlmsg_request(__u32 nlmsg_seq,
- 		return NULL;
- 
- 	kref_init(&nlmsg_request->kref);
--	kref_get(&nlmsg_request->kref);
- 	nlmsg_request->nlmsg_seq = nlmsg_seq;
- 	nlmsg_request->nl_client = nl_client;
- 	nlmsg_request->request_done = 0;
-@@ -357,8 +356,8 @@ struct iwpm_nlmsg_request *iwpm_find_nlmsg_request(__u32 echo_seq)
- 	list_for_each_entry(nlmsg_request, &iwpm_nlmsg_req_list,
- 			    inprocess_list) {
- 		if (nlmsg_request->nlmsg_seq == echo_seq) {
--			found_request = nlmsg_request;
--			kref_get(&nlmsg_request->kref);
-+			if (kref_get_unless_zero(&nlmsg_request->kref))
-+				found_request = nlmsg_request;
- 			break;
+ fs/locks.c                      | 16 +++++++---
+ include/trace/events/filelock.h | 55 +++++++++++++++++++++++++++++++++
+ 2 files changed, 66 insertions(+), 5 deletions(-)
+
+diff --git a/fs/locks.c b/fs/locks.c
+index 6e4ff7fce..5c3ab48c3 100644
+--- a/fs/locks.c
++++ b/fs/locks.c
+@@ -1178,10 +1178,12 @@ static int flock_lock_inode(struct inode *inode, struct file_lock *request)
+ 		if (!flock_locks_conflict(&request->c, &fl->c))
+ 			continue;
+ 		error = -EAGAIN;
+-		if (!(request->c.flc_flags & FL_SLEEP))
+-			goto out;
+-		error = FILE_LOCK_DEFERRED;
+-		locks_insert_block(&fl->c, &request->c, flock_locks_conflict);
++		if (request->c.flc_flags & FL_SLEEP) {
++			error = FILE_LOCK_DEFERRED;
++			locks_insert_block(&fl->c, &request->c,
++					   flock_locks_conflict);
++		}
++		trace_filelock_conflict(inode, request, fl, error);
+ 		goto out;
+ 	}
+ 	if (request->c.flc_flags & FL_ACCESS)
+@@ -1260,8 +1262,11 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
+ 			if (conflock)
+ 				locks_copy_conflock(conflock, fl);
+ 			error = -EAGAIN;
+-			if (!(request->c.flc_flags & FL_SLEEP))
++			if (!(request->c.flc_flags & FL_SLEEP)) {
++				trace_filelock_conflict(inode, request, fl,
++							error);
+ 				goto out;
++			}
+ 			/*
+ 			 * Deadlock detection and insertion into the blocked
+ 			 * locks list must be done while holding the same lock!
+@@ -1279,6 +1284,7 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
+ 						     posix_locks_conflict);
+ 			}
+ 			spin_unlock(&blocked_lock_lock);
++			trace_filelock_conflict(inode, request, fl, error);
+ 			goto out;
  		}
  	}
+diff --git a/include/trace/events/filelock.h b/include/trace/events/filelock.h
+index f11284be0..93a1f064b 100644
+--- a/include/trace/events/filelock.h
++++ b/include/trace/events/filelock.h
+@@ -120,6 +120,61 @@ DEFINE_EVENT(filelock_lock, flock_lock_inode,
+ 		TP_PROTO(struct inode *inode, struct file_lock *fl, int ret),
+ 		TP_ARGS(inode, fl, ret));
+ 
++TRACE_EVENT(filelock_conflict,
++	TP_PROTO(struct inode *inode, struct file_lock *req,
++		 struct file_lock *blocker, int ret),
++
++	TP_ARGS(inode, req, blocker, ret),
++
++	TP_STRUCT__entry(
++		__field(u64, i_ino)
++		__field(loff_t, req_start)
++		__field(loff_t, req_end)
++		__field(loff_t, blocker_start)
++		__field(loff_t, blocker_end)
++		__field(fl_owner_t, req_owner)
++		__field(fl_owner_t, blocker_owner)
++		__field(dev_t, s_dev)
++		__field(pid_t, req_pid)
++		__field(pid_t, blocker_pid)
++		__field(unsigned int, req_flags)
++		__field(unsigned int, blocker_flags)
++		__field(int, ret)
++		__field(unsigned char, req_type)
++		__field(unsigned char, blocker_type)
++	),
++
++	TP_fast_assign(
++		__entry->s_dev = inode->i_sb->s_dev;
++		__entry->i_ino = inode->i_ino;
++		__entry->req_owner = req->c.flc_owner;
++		__entry->req_pid = req->c.flc_pid;
++		__entry->req_flags = req->c.flc_flags;
++		__entry->req_type = req->c.flc_type;
++		__entry->req_start = req->fl_start;
++		__entry->req_end = req->fl_end;
++		__entry->blocker_owner = blocker->c.flc_owner;
++		__entry->blocker_pid = blocker->c.flc_pid;
++		__entry->blocker_flags = blocker->c.flc_flags;
++		__entry->blocker_type = blocker->c.flc_type;
++		__entry->blocker_start = blocker->fl_start;
++		__entry->blocker_end = blocker->fl_end;
++		__entry->ret = ret;
++	),
++
++	TP_printk("dev=0x%x:0x%x ino=0x%llx req_owner=%p req_pid=%d req_flags=%s req_type=%s req_start=%lld req_end=%lld blocker_owner=%p blocker_pid=%d blocker_flags=%s blocker_type=%s blocker_start=%lld blocker_end=%lld ret=%d",
++		MAJOR(__entry->s_dev), MINOR(__entry->s_dev), __entry->i_ino,
++		__entry->req_owner, __entry->req_pid,
++		show_fl_flags(__entry->req_flags),
++		show_fl_type(__entry->req_type),
++		__entry->req_start, __entry->req_end,
++		__entry->blocker_owner, __entry->blocker_pid,
++		show_fl_flags(__entry->blocker_flags),
++		show_fl_type(__entry->blocker_type),
++		__entry->blocker_start, __entry->blocker_end,
++		__entry->ret)
++);
++
+ #define show_lease_break_flags(val)					\
+ 	__print_flags(val, "|",						\
+ 		{ LEASE_BREAK_LEASE,		"LEASE" },		\
+
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+-- 
+2.56.1
+
