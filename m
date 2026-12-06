@@ -1,51 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796594828;
-	b=y4LDh19h/UpvV0iQutiKMnP47pZpwadV2wF9nTJVkQOEUbEHSmOZvPCNYBaN16yk5gtj
-	 S/GY+PzAVy1ocxI80hVN9zSX3NUf4F/4vgwy1AwY1G26oo4fDpVmDqrLaE+oAxQBzDASR
-	 abNKL2PMnLQhq2Mr0CvOvIrA/xy96QZDemjSEK4ajrrJqMDR2gN9Y5YPKQW6LkG+OLjvT
-	 VRRWckSlxHaJ8Vyz/GmdP3+tZGAW+uVr2MMbU6UyvLElMxgr2e2hdxnE0EU+Kslg/Ufyz
-	 NmI0L6X2VnxcpaSWYgAcTFsSZ+PjfE6EFwT9W6P/dOuwIwgzYPMM+THAIxVhsx4AuOg==
+	t=1796594850;
+	b=wMARDScQUSjjspxkCFn6M0DF1HKkPG7LuJlv3d6jhMgZp2pEEiYRYK2pYoduEMHvrN1Y
+	 2fIqK5/MK76sqj3Aey4AyjTYKgWppHhIk6osUVYG73Pa6YLUCaT9sLJGZ1WfmDptd5OKm
+	 7l6hS+cpfWqNUHVGcY08hfkH0tlJwb41XS3PNHp9Q6I6EWA2DDeA468tsCegGzB+TNsW7
+	 KwcO4AQ8WNlQCV4OnvJJMsctosCJtXPae4yThS5a+ppfvQSHjIttUS53gY9rstEx8oIGR
+	 hByu8mhpzyichGEq2lnzFUhkqPB5hdJ4WAQ3rmh7/homyIt85gjvUCVQ7hZBd5QFIjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796594828;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=N78430IzSlXsUF5ZFQNZ6o+8byXiNIxnv3R9x9mnR68=;
-	b=vl4rG1diZz3EVDEy02PawJyDp0LHgwHRqBingB4l3LMCV5R1xoV2F9ZzXg+VE+C0zmrT
-	 FqOebHQdUW1X2x7EAoIm1AKw7UGdRB8vlTyhu7xg95rqtEUGTzxsNjzrcCbpfCO1ueU4j
-	 htHebsrugAxVCQavgZl+M6XKtTN6noJCnU1zSZB2SikIg6zEc1Irao3OLgMNK0NBuByI5
-	 Xba8sce8vuYXxIFwf66b3aoNNsjLtVg1Ga5O2VZJpqOTJUimlsGrWQ6MY7oJDxEqHdgPC
-	 IsntA7MfTbidomX0D5Kkc+gh0abYmlU7S9XHD9BIeXVj8HfPZ8Gq1Wx2l+idZXg02ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594850;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=pE8f1k8PE+EpP2yrIsPRKDC0FCUl3mme7epRVo9dnfU=;
+	b=hhKZfQeX9PAoejXtAhsRIYFYbcYAlurYU81rvG0wSE6N64alQzssgL4PtNZCStubFgHM
+	 XPDI5eml1ny+XDzVDYNdNJZ1NiG4nK7KokTp/gz11uysqqDAqkLips70uvrcCT04C/cZJ
+	 N61e3PRdUzaomx6uYbRp7HgTMy7bVhrRSbFgInxPoNCLM+7FV+Ax7SfMYGbUhX5GOrENO
+	 fvtr8CAlL6ZC/KQ8lJAmleScsTqTWBrR8fFWdzarDKzpsQqYaJYxxZvkmgtIzTAfVQQBg
+	 9Y3RhVkYwB+5mM/0sGbOJX7I8KG5YwNQn1vqto4i9sCtgmBSXPXOWahQmpNe5vxgX0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yMT5M9dN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=WkAUtVlj;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68A7606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:07:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8C7606A31F;
+	Sun,  6 Dec 2026 22:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF8C7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yMT5M9dN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 090D61F0092B;
-	Sun,  6 Dec 2026 22:07:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796594828;
-	bh=N78430IzSlXsUF5ZFQNZ6o+8byXiNIxnv3R9x9mnR68=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=yMT5M9dNuIuoy2KDtG4nUmAmbT97CFdMvpAWul9isPWz4JaN6obmvjIS+kGINn0XP
-	 GkDhPJ1OaY7j4r0yz/FQ8FdRSRcAF/eS/OEjednwduNY08HrrSuTxxB5mQMCL3I6D0
-	 CCHWUGss1Tr7+9WNqWGn1Qw3R/XZFak0zH83tgy0=
-Date: Sun, 6 Dec 2026 14:07:07 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: himanshu bakshi <himanshu.bakshi478@gmail.com>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] btree: improve performance of merge function
-Message-Id: <20261206140707.b0348f47258c40eae2203614@linux-foundation.org>
-In-Reply-To: <20261206131852.57945-1-himanshu.bakshi478@gmail.com>
-References: <20261206131852.57945-1-himanshu.bakshi478@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=WkAUtVlj
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=pE8f1k8PE+EpP2yrIsPRKDC0FCUl3mme7epRVo9dnfU=; b=WkAUtVljcP5gGUP2/JXtYX1E9R
+	YigfyrQnRIUPv3wEM82eCWLsYoQoCq1GFbL1MqCqLItahCV4YKXcjJX+bIVr8udWCtQmTzNQ/btIP
+	WVENCBCEdOeDuU/NxriKolSyoNp7/z8lWblNhJRkjZNj2+TmIlwfoXtLJwddggwR+sZ8=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xaKNr-003ZVL-OR; Sun, 06 Dec 2026 23:07:03 +0100
+Date: Sun, 6 Dec 2026 23:07:03 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Frank <Frank.Sae@motor-comm.com>, Jijie Shao <shaojijie@huawei.com>,
+	Chukun Pan <amadeus@jmu.edu.cn>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: phy: motorcomm: Take the MDIO bus lock in the
+ YT8521 LED callbacks
+Message-ID: <15d25a96-f377-4cd8-9342-81e26f0783e3@lunn.ch>
+References: <20261204184945.1687040-1-praneethb2002@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,23 +67,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204184945.1687040-1-praneethb2002@gmail.com>
 
-On Sun,  6 Dec 2026 18:48:52 +0530 himanshu bakshi <himanshu.bakshi478@gmail.com> wrote:
+> This was discovered by a static analysis tool: Clang context analysis
+> checking the locking rule in the comments of ytphy_read_ext() and
+> ytphy_write_ext() (an LLM was used to turn the comments into rules).
 
-> From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
-> 
-> Add a remove leaf helper function that doesn't balance the tree and
-> address the TODO.
-> 
+Did you LLM also found the comments which are wrong and result in a
+deadlock if you did actually do what you say? I know of one case which
+has corrected recently. It would be interesting to know if there are
+more.
 
-btree_merge() has no callers.  Nothing in the tree uses btree_merge(),
-btree_merge32(), btree_merge64() or btree_merge128(), and the one user
-of lib/btree.c (qla2xxx) never merges trees.  So this makes no kernel
-faster, and with "compile tested only" and the lack of a selftest the
-new code has never been executed by anyone.
+I actually don't recommend comments about locks, at least not in slow
+paths. It is better to use lockdep_assert_held() since that is
+actually tested, and so a lot less likely to be wrong.
 
-I'd prefer to get qla2xxx using something else so we can remove btree
-altogether.
+> Fixes: 355b82c54c12 ("net: phy: motorcomm: Add support for PHY LEDs on YT8521")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+
+    Andrew
