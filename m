@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796532416;
-	b=v7JaJhiXwUId0mazKRLsFjbUefmSstMXaeAo+W9k0FNb2TzevC77vWnHZsNVn+ccznX+
-	 MDeDWuiy+gLTd1nybTH1BbKgy+TesO6dNlaf91D9YO6id8Eu2UhF39LxbDdIKcRBqvGGM
-	 c+ZO6pUhl75qONSxaHpOve+UkhbPa9TDd510tLdYzGBbNrRsMyzSQb9UG7juqGr21VqyS
-	 h5COTQo0ArIe54ZDtlekRSxb1GAcovuSXW4uly98CcfMg/2AN3FYUUbmUG8LvQgApkF4C
-	 SOTcy9bu/QICT+1ioDkufFTGSBI1qmCsXMIJeDY9kJxpbB9oAxfUXKflVI2ye/MeXSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796532416;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8hRv4wXnEpjlBLHkWbGSv3wEhkwS300qjaWRo/5Pl8s=;
-	b=2Dg6hsexA09gxT0ghObsYfNjDPTRQrL0d1xY883cAgcacPi6PbX9KdmLT2EeVYPenFV7
-	 xAwOU4Vv/QRsabh3Dk5pMEhF9ODp3C4bjKNfmT5DdyAopEuo+ES3GMOCbkcQaX3AbJU8Z
-	 TVh2NNarldfysPeaWk9kBiZP29qau7zTfYrZfgRp7zWG1Qz8ectZZKWhDAACM2FVDMDRo
-	 9S6RAIUXFjFG93bmpeVXsZZldVL78aVvWboIV7jHMie7oqdyNsNP+LiHQyjw0f3WvVfqG
-	 bWTZsi/WRAawa0KIhrUu22tf1x2BmjTzYWO6wfCTVxezroF/Twn/c0kQkLlsftTUC7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gzymk8h2;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796532741;
+	b=szduoijCMiM4C2LSiuoGhj7RusXz4OoFBpgm+c5mIPI+8fK/5VtzCDJK80hvpuhmJBtB
+	 EF40YMJpY9IFozUCzoCG0R8jwxQPHBMv/kQV15HL41R4B5OOImttMcZdVKxahMBs2TaTf
+	 opBG+AkayZ/0dw3jWt81HH+xr8Os6pgrcP1C1CeshzuYCpwMYeyBGa+mjcPM7xoni8heV
+	 mYvdhE8kRaQjphZ9GK/CJv6qM0v+AsDzrT0xUjQ54T0cDxEJIXKBMToPdAJzkpqti5TFA
+	 GkzPqaslO+QBJcb+1WxQWEIknjTdI6wXdvmqJZvumOWJWOd54FiKbcPy5kBsLDmUlAg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796532741;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p5g0k6yHfx9aEpE0ZqCH2YjkNPQ80mgt80+6VZgVx8k=;
+	b=NDu2QXQRaj5P2rK2MdbkZFP1/99UP6qxmfu9ECtkMuF6sb6CAkExZ4J7OmILdwZC6c5r
+	 H9Ns5Ud81oaAF+T0N46M2GTQGn/tqCG6OZiiee7KwQooXpCsEDicsanva+quDemVJXAEF
+	 YjzcKCBrvn4f5I+JW2EelAlBp8XQaBaFqEOASzsj3z9BLQjhs8LmWGbvr2ddFQH3j4qZ4
+	 L2qKwo1c9NiIiVWiHYNkmYr60tmHPqo2ZsdV/bweD/xpvMipkwpCYNNtjEUJhcqkJIor0
+	 7CzC/NAXC+EP8yUxeFcIhqHxetthh4o0aB3K0Q5e5Vr77qc1CwrKYqzB5F3o+TimQaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQzPBfeg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C89F606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 04:52:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQzPBfeg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796532741;
+	b=1fqq6ANqarlDOtRoUx01ADsyGLPLmh7Ed5T9Iqa27sj0C7DwLWmUjlL3apv3Az58bQzv
+	 1d0MNBNWjwuUiSP+fgXO4bqHK5zRILJS5MUxtTIYje3dOotB+7ChvZuJNcwaswG6JAEPS
+	 UA4634r8nF/ZLF7beJ4NpHM4rurUCHvmGR5ErFQ91EA2fgGbBIRPVruo2dpwAcf/3NBIe
+	 bzKdqqBloUM7CGbR39JilW1nzrmKDN+9yQS3rmIr7WUWEjlwbu41EwBLwyVxPdm8WKoTv
+	 qB91eLjp8vRiHIgG7/+n+9rDfjYbUqN/05UWkyU2On2StSuSucTXQHz80dGlsc+ZQoA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796532741;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p5g0k6yHfx9aEpE0ZqCH2YjkNPQ80mgt80+6VZgVx8k=;
+	b=YKFxNT+9TYGatBjQvIrperoF53JLMRlkBvushBKMuq42oHRNPhZ59Uiqusih5IqH1QsE
+	 lBzGcIvyvrVAgiiVfkheSa5OY2HZX24p6vc6LlIaR7M3UYkIQYBFVmwL/fcESZFM6d15w
+	 oquKZR2fHEYiRdYDU3RgqdotVndqaJZ1Lln8baFY9XQDTxAKLRIUZ+xzdqwzm3W0jlaLQ
+	 osmjSQklOa57xnnDvG8ak68vZ2mw3D5I83mjugvzDNjFy0kBXvZZ40egE4ZhIA3al0XTD
+	 5eAH+SU8fStmFgkH0n1EDRgKZBBYrDFzrRGl5T0tC/maLSaUxnWP4oWz1va4RDr7ksg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B47606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 04:46:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B47606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gzymk8h2
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-385c497bf94so5658016eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 20:46:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796532415; x=1797137215; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8hRv4wXnEpjlBLHkWbGSv3wEhkwS300qjaWRo/5Pl8s=;
-        b=gzymk8h2/e7Xkslcsf3S6MtN/2LbuOe+eVS55dh3LF6B1SB625KMHeeib6nN1EJZ5Q
-         QqgLnyBg0QwzOGE76xDGcvU8RglCwaPfQa1WfXeAg3rrH3UV2bckL8wI2RQGwKOP9wQU
-         Wz/YTrf2UeSxkuv2XAAplSMGv0Wsk5pxQ8p8a9Dvaetz61gnOI1/tCoeaF0/XKOVeR2a
-         ABPW+FOQux/5Bd7NpWgjSebN//oJzPEclus/PtfkarnF5rSMQbR3rJnV22bIazM8M8iP
-         G/AbTm613WBaBC4K6Z7pt2mnxndl5KXq952+X8Zl1LlYAxyVqOtCEK57wuaT8GVlymMn
-         GNAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796532415; x=1797137215;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8hRv4wXnEpjlBLHkWbGSv3wEhkwS300qjaWRo/5Pl8s=;
-        b=tWO0kcjjVXVQND002HRbKqiyy8+yr9UFCQnWolLzml8PJfLvG8o+5oSZcB9a3A2vsK
-         3yDCg04kZAOQXgO/goujUFVWbY1FvQ4rrwAABJl4ojo4FQr2KW41H4o1FwBoREgwwG84
-         dug/o4ccJl6m0GW3HjezKMMnHR7iERpW0MvlmMGLDNmzgxF5YM8pmMSP2uzeGfLFMvRM
-         pkfJIcH1hMEWiqsPZRhqpW6Z3CFP/sDI79kxKE6qPiowsur1XUbdMfaNeuY16PqMPcSV
-         vjZxzwHCHKf+xiF6bvmk6w2/54cYmcQOehjfvSYMN2EXPb/9X+QaZ2Gsg12sXGNQpSIS
-         9Xlw==
-X-Forwarded-Encrypted: i=1; AL+hErFVpC8FcGEfDu9+KXE5I54GW5W1OoeoO7CizTC5rJukD9VO4aj3s61s/QQ3cVNBsE5mqVjRyPCf/hFOt48=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRODHFPw8A0d8D45vBbaBgjVcCowE9oiWKo95VBeeyjSYWxEi0
-	ZRSvzvN7Ix9A761PRFcrI0u6EgU/4qGpelWhohCqAupTwCBSYFw2Wd0Fvq866g==
-X-Gm-Gg: AZFdTZetSl0QScvk5kcXiK43qCYl7ahusO4k3iWvX3yYt0uKmVZXSb+qcnvWOo9hQU5
-	C7Batuc6yapWViG7i3Ze4nZDVpY1KPfKsE6VoYHUNLetmF4EG9MRDW3qY+kizxEji4NPuLYn3qq
-	4wozOom2+mkq7Q6riwd/btcjmfZmUr/JxKh3UxRrGB5Cc0c4ybVp8oA3EC/6u/daM/5K89LT/+7
-	6XmnVR1gT+3ZxwQsVK0zRCO5vhUvCbe2h1rS7j4PpvvhOU+BgQyUs5Ksr/W+ed9+G93SgVquh1H
-	mAksPYHg+AjdewspaFnIBpWyZxcN77TkbM4X3K+FXkJuODOvARyyp+OnueapsKXUii8DRlf0Fgh
-	CjyLje5tLtXus0FvAlwYioK9SLcfmwwj6nH/DXYPNYSDMZfG4R83r5xiTYsMgKGWzszWTwFX0RN
-	c4jAZFljqpzA2pEjOaoNm0vZGpTZM/HEjqGArJLvRYnIOzb4xsiYkZwrn1w5kM/OJjUNJ9RIBTl
-	TS0cBFafd5e/jONYHb16/gQdOsVVGxnlsn0ippNpTKmmrVELZo4sS+cpeO4oC2Jua+OsOPMf5VS
-	Xg0NtmP9FFQ9d7ID1sj6jynmkdjvAG9nvn64a6G+IwV604stmiscSTGMWO3LMWbYO3c=
-X-Received: by 2002:a05:693c:41d7:20b0:387:6345:48b0 with SMTP id 5a478bee46e88-38763454b30mr4289976eec.31.1796532414826;
-        Sat, 05 Dec 2026 20:46:54 -0800 (PST)
-Received: from d4082dd914b5.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm42175438eec.18.2026.12.05.20.46.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 20:46:54 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] md: reject inconsistent reshape state during assembly
-Date: Sun,  6 Dec 2026 13:46:50 +0900
-Message-ID: <179643369147.1996725.14454060339934285854@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E317A1F0093B;
+	Sun,  6 Dec 2026 04:52:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796532741;
+	bh=p5g0k6yHfx9aEpE0ZqCH2YjkNPQ80mgt80+6VZgVx8k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=SQzPBfegNP+p/+Hg0CtrQ/tqnYNWo287irTUWYyUO2JST+KNJblOWwBb55P+/uksV
+	 +me5rkeQ0Cw8aTndEDpN1zOkfnCyN1VgSfrWTYmSxdy65p8QZo25VIpjMiXpHlP2Iv
+	 tzleXk+ovdGTJY8Z2QKO63Lmq6BeY2GtBtfYzkZDTyL/0aPoH+fLpeMSg9cLOLVf6e
+	 ECxAs4F6yixpDh+AFHYD/QiIQvnb2T2+XLnQFCinJkt+7nnIJpnNOay4cJj6EF5vWd
+	 6tzp74kqPH7Q50VEdDZcd/MKnViwau0HErmmhFgL26E4gPPVt1eGKhC+1a78IbM8Ce
+	 A2FjIB+VKFcTw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 72C80505DD;
+	Sun,  6 Dec 2026 04:52:20 +0000 (UTC)
+From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
+Date: Sat, 05 Dec 2026 23:52:04 -0500
+Subject: [PATCH v3 1/4] drm/amd/pm: move smu8_populate_umdpstate_clocks()
+ up
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,115 +83,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-smu8-overdrive-v3-1-46890aa116e7@etsu.edu>
+References: <20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu>
+In-Reply-To: <20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu>
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ Kenneth Feng <kenneth.feng@amd.com>
+Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
+ Lijo Lazar <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Joshua Horne <hornejd@etsu.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796532739; l=1904;
+ i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
+ bh=PCWpX+CW92Anf/RAJLEp81jlsXZ3DWP7pVorDkUSiqo=;
+ b=bisCp8ME0PAPNVlsTBUR3ekDuZAZcCkERWy62d8hedfEg9msVFdzxasX5bwM+NDmqiN6/VbUI
+ Gn3DcIsXlkMDurUONtrKAfyKQTl/Wki+oJNVXx5fUR6BgTOj1zaLZym
+X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
+ pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
+X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
+ auth_id=1469
+X-Original-From: Joshua Horne <hornejd@etsu.edu>
+Reply-To: hornejd@etsu.edu
+Content-Transfer-Encoding: 7bit
 
-slot_store() permits a slot below raid_disks + delta_disks while a
-reshape prepares additional slots. The v0.90 and v1.x validators can
-copy a nonzero delta_disks from a superblock whose reshape_position is
-MaxSector. The stale delta lets slot_store() pass an out-of-range slot
-to a personality whose table was allocated for raid_disks only.
+From: Joshua Horne <hornejd@etsu.edu>
 
-KASAN reports:
+The overdrive support added next updates the UMD pstate clocks from a
+new helper placed before smu8_set_power_state_tasks(). Move the function
+above it, so that no forward declaration is needed.
 
-  BUG: KASAN: slab-out-of-bounds in raid10_add_disk (drivers/md/raid10.c:2106)
-  Call Trace:
-   raid10_add_disk (drivers/md/raid10.c:2106)
-   slot_store (drivers/md/md.c:3370)
-   rdev_attr_store (drivers/md/md.c:3788)
+No functional change.
 
-Validate each metadata format's raw reshape state while loading the
-superblock, before it can be copied into rdev or mddev. Reject zero-disk
-v1.x metadata and inactive reshape state that carries changed geometry,
-direction, or data-offset fields.
-
-Fixes: ba1b41b6b4e3 ("md: range check slot number when manually adding a spare.")
-Closes: https://lore.kernel.org/linux-raid/179489219553.3099317.5403557298223708081@gmail.com/
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Signed-off-by: Joshua Horne <hornejd@etsu.edu>
 ---
-Changes in v3:
-- Validate inactive reshape state in each format's load path, reject zero
-  raid_disks and stale NEW_OFFSET/RESHAPE_BACKWARDS flags in v1.x, and
-  compare the raw new_layout that super_1_validate() copies.
-- Keep Fixes: ba1b41b6b4e3: the suggested f67055780caa introduced reshape
-  loading, but ba1b41b6b4e3 made stale delta_disks admit the out-of-range
-  slot involved in this OOB. These changes address the Sashiko AI review:
-  https://lore.kernel.org/all/sashiko-outbox-250602@kernel.org/
+ .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c    | 24 +++++++++++-----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-Changes in v2:
-- Validate the raw superblock before committing its geometry to mddev, so a
-  failed RUN_ARRAY retry cannot skip the check.
-- Canonicalize an implicit RAID0 layout to -1 on both sides of the comparison.
-- Keep Fixes: ba1b41b6b4e3 because that commit made stale delta_disks expand
-  slot_store()'s accepted index range. These changes address the Sashiko AI
-  review:
-  https://lore.kernel.org/all/sashiko-outbox-248433@kernel.org/
-
-v2: https://lore.kernel.org/all/179637501342.1425433.17124866246346683813@gmail.com/
-v1: https://lore.kernel.org/all/179631974158.3729010.8619704387637000613@gmail.com/
-
-The bug was found with an LLM-guided test generator. The original report is at
-https://lore.kernel.org/linux-raid/179489219553.3099317.5403557298223708081@gmail.com/.
-A reproducer is available on request.
-
- drivers/md/md.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index c71c3b043496..076992ec8fc5 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -1415,6 +1415,13 @@ static int super_90_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor
- 		goto abort;
- 	}
+diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+index 5a3f697a37a2..a19f7a258c67 100644
+--- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
++++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+@@ -846,6 +846,18 @@ static int smu8_update_low_mem_pstate(struct pp_hwmgr *hwmgr, const void *input)
+ 	return 0;
+ }
  
-+	if (sb->minor_version >= 91 && sb->reshape_position == MaxSector &&
-+	    (sb->delta_disks != 0 || sb->new_level != sb->level ||
-+	     sb->new_layout != sb->layout || sb->new_chunk != sb->chunk_size)) {
-+		pr_warn("md: inconsistent reshape state on %pg\n", rdev->bdev);
-+		goto abort;
-+	}
++static void smu8_populate_umdpstate_clocks(struct pp_hwmgr *hwmgr)
++{
++	struct phm_clock_voltage_dependency_table *table =
++				hwmgr->dyn_state.vddc_dependency_on_sclk;
 +
- 	rdev->preferred_minor = sb->md_minor;
- 	rdev->data_offset = 0;
- 	rdev->new_data_offset = 0;
-@@ -1817,6 +1824,7 @@ static __le32 calc_sb_1_csum(struct mdp_superblock_1 *sb)
- static int super_1_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor_version)
++	hwmgr->pstate_sclk = table->entries[0].clk / 100;
++	hwmgr->pstate_mclk = 0;
++
++	hwmgr->pstate_sclk_peak = table->entries[table->count - 1].clk / 100;
++	hwmgr->pstate_mclk_peak = 0;
++}
++
+ static int smu8_set_power_state_tasks(struct pp_hwmgr *hwmgr, const void *input)
  {
- 	struct mdp_superblock_1 *sb;
-+	u32 features;
- 	int ret;
- 	sector_t sb_start;
- 	sector_t sectors;
-@@ -1867,6 +1875,21 @@ static int super_1_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor_
- 			rdev->bdev);
- 		return -EINVAL;
- 	}
-+
-+	features = le32_to_cpu(sb->feature_map);
-+	if (!le32_to_cpu(sb->raid_disks))
-+		return -EINVAL;
-+
-+	if ((features & MD_FEATURE_RESHAPE_ACTIVE) &&
-+	    le64_to_cpu(sb->reshape_position) == MaxSector &&
-+	    (le32_to_cpu(sb->delta_disks) != 0 ||
-+	     sb->new_level != sb->level || sb->new_layout != sb->layout ||
-+	     sb->new_chunk != sb->chunksize ||
-+	     (features & (MD_FEATURE_NEW_OFFSET |
-+			  MD_FEATURE_RESHAPE_BACKWARDS)))) {
-+		pr_warn("md: inconsistent reshape state on %pg\n", rdev->bdev);
-+		return -EINVAL;
-+	}
- 	if (le64_to_cpu(sb->data_size) < 10) {
- 		pr_warn("md: data_size too small on %pg\n",
- 			rdev->bdev);
-@@ -3915,7 +3938,6 @@ static struct md_rdev *md_import_device(dev_t newdev, int super_format, int supe
- /*
-  * Check a full RAID array for plausibility
-  */
+ 	int ret = 0;
+@@ -986,18 +998,6 @@ static void smu8_reset_acp_boot_level(struct pp_hwmgr *hwmgr)
+ 	data->acp_boot_level = 0xff;
+ }
+ 
+-static void smu8_populate_umdpstate_clocks(struct pp_hwmgr *hwmgr)
+-{
+-	struct phm_clock_voltage_dependency_table *table =
+-				hwmgr->dyn_state.vddc_dependency_on_sclk;
 -
- static int analyze_sbs(struct mddev *mddev)
+-	hwmgr->pstate_sclk = table->entries[0].clk / 100;
+-	hwmgr->pstate_mclk = 0;
+-
+-	hwmgr->pstate_sclk_peak = table->entries[table->count - 1].clk / 100;
+-	hwmgr->pstate_mclk_peak = 0;
+-}
+-
+ static int smu8_enable_dpm_tasks(struct pp_hwmgr *hwmgr)
  {
- 	struct md_rdev *rdev, *freshest, *tmp;
+ 	smu8_program_voting_clients(hwmgr);
+
 -- 
-2.43.0
+2.56.1
+
 
