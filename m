@@ -1,79 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796588688;
-	b=Y1aS8Nd7OCEp7bRdWHOTt+OBkd8r64iIxmSBD2NFk/Qv6W4LP8kXmQ+xIUALialTKPk1
-	 j0kgXc9SQYbf4BuwAAkDlxZt2pibUbvM2YSHJL8Osgx5T9gPiSu19EWHrzTap8j7Gm8if
-	 F/fgN4DDdULqPJq2dDzwo5OauqW8cj16sFn338DroCe9aCjUsLX8gXgeZmMjm4nG+6wwb
-	 YKKbqT18rtLeKaBllfe47w8PeGElectLB+6rGs3VhK271PyN+WFEVKCiGCZEsyacHg2In
-	 HNtGVCa4Aa0KM/wJnG4MHzTBTkH5GWgpRRVD01rEoGiMvkTAGcSFNvPSwsmncSKjfIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588688;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vM3q3VC+qb5tZGsnpY8cZe4YJG7vkWmC5T0wAoZ+du8=;
-	b=mLHXaFMttas43Yz5Bh41OIcA2+25JRPUgObClQ7xdhaDEjINI3yKr5XfkzP3j7Q34/nS
-	 9P1FZvufskV9jK2EtbUkjr8yI19zvaP8nN2BFytnaR057oqp+Vp7af15/RDeFwtrI4u56
-	 QLON96PIUYE/pJepJeWq2bx/BZYJale4o7lfegMBLZ+JnQr34+VlUng4pSb0vI17W4bH7
-	 XRatBk3AGcURybojVlPiNfpK6XtDkqi6W81SemdvCXHhi0NnQFepnx9iLsF3gvVfjZIxh
-	 m4WdHo5RNev10trRx+bOMdHu1KRnSktDef68p7mwdIwAE+eE3aai+LQYj3t0QeoJ+rQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XD5cNgyB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB5A606A69B;
-	Sun,  6 Dec 2026 20:24:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XD5cNgyB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796588687;
-	b=dLWE7nu3zM4ePEOoeigNC1D0FNZDD/JMAjCxoCeW8Lkx0XqKcMN8zf6OzfDcl6FWxG+h
-	 IahiQsuKL8GTgmA0JG3g4k1+byH3jzsVRMJbINI5q+rMFP3Fws5BGtUCa3lgYgqVIU7wG
-	 IsdguGI2fJKLsLWgS3Tx58DD9nOCnum6J3Yfw3E53CW2NkNR5yMtBoXTa9Cpcmbk+W2pB
-	 rWyNcvTXe9IBPemSYSQLigXpxBHo9PgK8BQREVEO7esKYfeUk8HHmI/w5jvAgZXhBb0C4
-	 aiyteKD/RKc+AwqpLdfVVJpRIFQdtizNNjcm8iP4LNOGrT6U9vbx8/6L1K1Lz35gmyg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796588687;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vM3q3VC+qb5tZGsnpY8cZe4YJG7vkWmC5T0wAoZ+du8=;
-	b=AXhlm2GVVwc1EUjSGr2vwHvmv9xdSw94hr/CjbtoqPXBFSiS34GGi6KkJCsj4CBDlK/t
-	 bWCaD750rvOBgquSyIoNsR4Ty/pdwxFR5F2dHL3xVYyuCBfq1gyYshuR5svqKiWtugx+V
-	 58ZXFd7oYI+uc3yDnrKw/awB+Fq1snUZ8Gf74xV6VyK0UGMlUwJIpJ5EmTKmLCe/C3yil
-	 Fw9LCNfdoSByOdWR7U4EiYhqxymFtyr/ZN6tHchi3eyOYQUtHm7yqJnZObErsxQKNPyYk
-	 Z7bGDiyDWgkCJgoXXs37EAEPGcOLGnkFiPq84Bp7lXSA4QGi5O9Ka6xWXGGqcpImt/g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796588696;
+	b=D52oyAIVNd1AGZoz49HpfRW4PqkSxHrD2fHIGuuMTFIMQ9jqkz6wgP6Ri6rz0jV87I6m
+	 zBlvS8m34kk5mOtr/gCSeVsrBpTCuZZgJgwuit5HnOrYIocmsq2a+Z6L5DbMIifKY4/Of
+	 EF5bre+yla1JsE/1I+rIAEjX13RjYTTJaDse4HHT3OBkiFBvWZke3h3X7DC+4Kso9uHKZ
+	 QqZii9Cqg4Kpe1HgAasZsUG5xAnlGpqD853UBoflNOoQohusVxMQNZtXRm2nL/1DlwP7v
+	 ktRQ8fiYK8w9jkd9T+enk2/rmJT/zPKYnDl1b1WYewtbKD4/yJ4jG9uzRRPcSFJsU5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588696;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=t/XtdlvN7Wa7mqy7M+UlrfGsH63zqeG7+7eIUq9g/vE=;
+	b=x/U/beissioy6MfbCDdt2/VvKya9kah11+mZ0NXVIQVPNi/JKO1ZIbEPquteWDDQa7xI
+	 LPwY8iwqd6hc6GzwDhX8VeLCva48ccilKaYRBPAEH8ghYxWNeHlLBnWHO4IWsjI3Jlkip
+	 Dlh5Z+2vYp+9zSOH7qnaXXdpSIJQaS7dgusCzjkadFyyXL7sOXegcz6AlbBV9CA4F6cyL
+	 fDsdOKe7Y95FCh6b+yXBTsBs9wl+uzsP1dH9S3a/kswhw/tl4+vrgSHd6Zyhzqx3mPOJ6
+	 5V1PfKbGiTsdpoQMu20z+hPB67TggnaGHOsZGJMgNrG4uAm80+b51wdZz41rxkXVQZw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.217.41
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 777B11F00A22;
-	Sun,  6 Dec 2026 20:24:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796588687;
-	bh=vM3q3VC+qb5tZGsnpY8cZe4YJG7vkWmC5T0wAoZ+du8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XD5cNgyB1OPXS8iRymZYSwruMHnMGucGkCyh/SK3xkB7aoXG+HFUjYM+a94/yUGM0
-	 M2JbzZ2yIR7oo9TJut6x5jlZMMuLpBodJtD1PgSQQcV2aUDdj072KHr7ScYZ7zbWAF
-	 19XvPvF7ZRoj+EDk2+WjjZp94fwAD0e7MI0LXGgwVoRwkV/xhgA+hRcvq3+129zHuN
-	 okMnYDKAzbBod6zliSHFHPUyP554o3W3pOGGkIMk7Kdhq3XK3oAWyX9UDjgRxF+zvD
-	 7nf2xFpcxfdDLWsDOD7DzezwHX3VHKUTqVlDXNXSnVUna++2SxOIb0yxdz24dNnQiB
-	 z4WH+gE1n72Mg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 080B050927;
-	Sun,  6 Dec 2026 20:24:46 +0000 (UTC)
-From: John Iliopoulos via B4 Relay <devnull+jxftw2424.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 22:24:43 +0200
-Subject: [PATCH 3/3] HID: amd_sfh: Re-trigger stalled first MP2 v2 enable
- command on cold boot
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6824606A334
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 20:24:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6824606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7d2eba2b74aso1469401137.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 12:24:55 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796588695; x=1797193495;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=t/XtdlvN7Wa7mqy7M+UlrfGsH63zqeG7+7eIUq9g/vE=;
+        b=NgKqWLrxelqnGGf9o49DAm9IvHgf7PQrBIRvz7n7Fr5NoDJQHdw/P4x8xidaaP3zOa
+         HZY3IUNmf/TeG2Hur/eiLmkSS6EX5rzDzCuRC3sBEoXjT+T58oyk5/ARoPPbsi67b0wx
+         x28BssEeCy7KuyI5prS46kRPS9K61TpvfxD3A1yyKD1b1Rp8rKx0zleZNcf+kWVrLUX9
+         vCy6mE3AgtRsIMXz9vqwVcB/Qp1VS8uI67gt7tKVXsQnDpjvRtKLSjBCc9u2MMCKOynX
+         XgsrlkytG+Y1Es0gcC9V/4hWSN3sFpF84WJwS8A1vJteuMyQl/3aOgzlZbk7cuMn3O6t
+         +W4Q==
+X-Forwarded-Encrypted: i=1; AL+hErFheMTwevcuvt5mWNhceplmUiXBkG1L9NQC7sq4LEO58dVhaaxO788SdCPyKzGXObt+iZlOLlcNFy04xY4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjSvgviqJ0VuHWH1SlzWbpAZqfdTnxgxLuyNzFPaQFUtljKfdd
+	Dc2jl+9m7XWc5GazSN5XI+Pbcd8PQXDST6gZj2pU+rbKcjsGHVyjDBmjX2OAun/U
+X-Gm-Gg: AZFdTZel5Cc8QBPq/1YF1ehblUC85IyYRhEXwbjvxByqIixbwm8+6bnt1ziKRlHD+QE
+	fz6cT94P6CEILK1opOR0lPo95Iw2okc2n2kf+5xuxU/rUcgbycz0y22edcnaaRIAL4B831U6aJu
+	hCQy8XJ8rRs0qU71/DprRpgQZaHuO1xc1cPOO4F1IkVehteyGM/1xyWCpUciFCmCs3LQf6rvQ08
+	oOSQjvAfwrbb6SghqJM2mSmDKgLJjSrWLsK/P5I5yhwXtw1NuAQjfZ1g52EgAdF6rC/yiyd+Mk8
+	oxt9l9aCIUgqSQYyhKZOlhBhcgKifvlDOAWZkin1aNXZx6f+dVfheShQQrqbxaF7nY2wEDF7t7L
+	q7aQY8iXg9Bs4njnpL4mvY/TZI/Jkl4EEZaGJ1n2m+/wEL+dsYY416enaCFgN8uYzmZ5nGMalmv
+	+HY981P1yTzHFFAQ6VwToPdoPhbNALujbsja1EmplaxxC8iXpNgWJchItKCX8LHbDY+HB78XqpU
+	MRXyPqVny244AmNqfFzQBTig01EcP804/LGwQjqD3+iAR5vFJKTT/R2gHcfnKF/QtQs5oTncM9S
+	Y9tcGMkhGiZ3qzElT/fqLFftK3inShrAkF0pxepInjCnSG40574kYBgpg6i/zwfC2SbGyg==
+X-Received: by 2002:a05:6102:3e8d:b0:7da:d322:1188 with SMTP id ada2fe7eead31-7daec7d65a1mr8084437137.22.1796588694755;
+        Sun, 06 Dec 2026 12:24:54 -0800 (PST)
+Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com. [209.85.221.172])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dae97498c9sm4616274137.7.2026.12.06.12.24.54
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 12:24:54 -0800 (PST)
+Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f031bfe1c6so490946e0c.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 12:24:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHsfY+HDz21oJZjDyZ8aVBK+or94iN6s6d4JsLO0KVAIIEJIknBjLem9iYUCQ27+G5PsEw600VCaVqgGLA=@vger.kernel.org
+X-Received: by 2002:a05:6122:431a:b0:5ea:9ec6:72b1 with SMTP id
+ 71dfb90a1353d-5f01d1756femr8243891e0c.23.1796588693875; Sun, 06 Dec 2026
+ 12:24:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,125 +80,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-hp-envy-15-eu0xxx-v1-3-1a989fda86e5@gmail.com>
-References: <20261206-hp-envy-15-eu0xxx-v1-0-1a989fda86e5@gmail.com>
-In-Reply-To: <20261206-hp-envy-15-eu0xxx-v1-0-1a989fda86e5@gmail.com>
-To: Basavaraj Natikar <basavaraj.natikar@amd.com>, 
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, 
- Nehal Shah <nehal-bakulchandra.shah@amd.com>
-Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>, 
- linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
- John Iliopoulos <jxftw2424@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796588684; l=3813;
- i=jxftw2424@gmail.com; s=20261206; h=from:subject:message-id;
- bh=CJbsNNgBLjPGYXTuztiDqrThbYtY6UnXMNtRo6vHYdY=;
- b=NuJjiaJIfrZlES/hdte8i2nya2QgOhubZH/B322xfJQQiiW0bjEhpsaZtlxC8CKbon/2KL1ie
- 6p1DqjQ7OKGB0MKqSsUETCAr71roil1z18byUc3ho9sp6jty1GFFm9g
-X-Developer-Key: i=jxftw2424@gmail.com; a=ed25519;
- pk=kokTwlnFtTcpG8liv3lGUg+Y2tGGGteb56/A5axd8ps=
-X-Endpoint-Received: by B4 Relay for jxftw2424@gmail.com/20261206 with
- auth_id=1770
-X-Original-From: John Iliopoulos <jxftw2424@gmail.com>
-Reply-To: jxftw2424@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261111163735.227286-1-p.pisati@gmail.com>
+In-Reply-To: <20261111163735.227286-1-p.pisati@gmail.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Sun, 6 Dec 2026 21:24:42 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdU8FDeKGPXT6npYPpZCMa+fwqVzE32TMYVjpuJFRTn_tA@mail.gmail.com>
+X-Gm-Features: Aa3M54rK0EYgwdx2KmoQ4FAVKdyBdtDcGAzFLAurAdwFVOlFQPJeD33dgWAqjJ4
+Message-ID: <CAMuHMdU8FDeKGPXT6npYPpZCMa+fwqVzE32TMYVjpuJFRTn_tA@mail.gmail.com>
+Subject: Re: [PATCH v1 0/7] zorro: add a CS-Lab Warp 1260 MFD
+To: Paolo Pisati <p.pisati@gmail.com>, Lee Jones <lee@kernel.org>
+Cc: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>, 
+	linux-m68k@lists.linux-m68k.org, linux-ide@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-From: John Iliopoulos <jxftw2424@gmail.com>
+Hi Paolo,
 
-On cold boot on some AMD Renoir/Lucienne platforms (observed on HP ENVY
-x360 Convertible 15-eu0xxx with BIOS F.18, MP2 PCI ID 1022:15e4),
-AMD_P2C_MSG(0) is 0x00000000 and AMD_P2C_MSG(1) has discovery status 0
-(0x10055803) when amd_sfh probes. Sending the first ENABLE_SENSOR
-command transitions AMD_P2C_MSG(1) to discovery status 3 (0x1005581b)
-within ~2 ms, but MP2 leaves AMD_P2C_MSG(0) at 0x00000000 for the full
-10-second timeout until a second C2P doorbell arrives. When the next
-sensor's ENABLE_SENSOR command is sent after the timeout, MP2 completes
-both the first sensor (~733 ms later) and the second sensor (~734 ms
-later).
+On Wed, 11 Nov 2026 at 17:37, Paolo Pisati <p.pisati@gmail.com> wrote:
+> The CS-Lab Warp 1260 is an A1200 trapdoor multifunction accelerator: it
+> contains a 68060, an FPGA, an ARM co-processor and several sub-devices
+> hanging off them. The 68k drives the IDE interface and the RTG display
+> controller directly, through the FPGA; the ARM owns most of the rest -
+> USB, SD card, WiFi, audio, the Kickstart slots, the CPU clock, fan
+> control and the board telemetry - and the 68k reaches it through a
+> dual-port RAM mailbox.
+>
+> pata_cswarp, merged in 7.4-rc1, binds the board's Zorro device for the
+> IDE window alone. This series puts an mfd parent on the device
+> instead, hands the IDE window to pata_cswarp as a cell, and uses the
+> mailbox for a first set of board functions, exposed as sysfs
+> attributes on the Zorro device:
+>
+>   1-3  the mfd parent, pata_cswarp as its first cell, defconfig
+>   4    the dual-port RAM command channel and the board identity
+>   5-7  voltages and temperatures, fan duty cycle, Kickstart slot
+>        selection
+>
+> The layout - an mfd parent in drivers/zorro/ handing cells to the
+> function drivers - is modelled on Geert's Zorro MFD experiments [1],
+> which were the inspiration for this series.
 
-This affects whichever sensor is enabled first (normally accelerometer,
-sid 0x0), causing amd_sfh to mark it SENSOR_DISABLED after 10 seconds
-and skip registering accel_3d, breaking automatic screen rotation until
-the module is reloaded.
+Thanks for your series!
 
-When waiting for SENSOR_ENABLED while AMD_P2C_MSG(0) was zero prior to
-the command, split the 10-second timeout into an initial 2-second poll
-followed by a single re-write of AMD_C2P_MSG0 and an 8-second poll if
-AMD_P2C_MSG(0) is still zero. Systems that respond normally within 2
-seconds see no behavioral change, and the overall 10-second maximum
-timeout is preserved.
+> The RFC [2] got no replies, so its questions still stand:
+>
+> - Geert, does this fit where you wanted to take the Zorro MFD work?
 
-Fixes: 173709f50e98 ("HID: amd_sfh: Add command response to check command status")
-Cc: stable@vger.kernel.org
-Signed-off-by: John Iliopoulos <jxftw2424@gmail.com>
----
- drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 27 ++++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+Yes, looks nice.
 
-diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-index a2ddd1b5b1e5..8eb001963d46 100644
---- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-+++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-@@ -46,6 +46,7 @@ MODULE_PARM_DESC(intr_disable, "override the interrupt disable sensor bit");
- 
- #define AMD_SFH_POLL_INTERVAL_US	50
- #define AMD_SFH_COMPANION_WAIT_US	50000
-+#define AMD_SFH_COLD_RETRY_US		2000000
- #define AMD_SFH_RESP_TIMEOUT_US		10000000
- 
- static bool amd_sfh_resp_v2_matches(union cmd_response resp, u8 sid, u32 sensor_sts)
-@@ -68,15 +69,20 @@ static int amd_sfh_wait_response_v2(struct amd_mp2_dev *mp2, u8 sid, u32 sensor_
- {
- 	union cmd_response cmd_resp;
- 	u32 prev_p2c0 = mp2->prev_p2c0;
-+	u32 timeout_us = AMD_SFH_RESP_TIMEOUT_US;
-+	bool cold_boot = sensor_sts == SENSOR_ENABLED && !prev_p2c0;
- 	bool retried = false;
- 
- 	for (;;) {
-+		u32 poll_us = (!retried && cold_boot) ?
-+			      AMD_SFH_COLD_RETRY_US : timeout_us;
-+
- 		if (!readl_poll_timeout(mp2->mmio + AMD_P2C_MSG(0), cmd_resp.resp,
- 					amd_sfh_resp_v2_matches(cmd_resp, sid, sensor_sts) ||
- 					(!retried &&
- 					 amd_sfh_resp_v2_is_companion(cmd_resp, prev_p2c0,
- 								      sid, sensor_sts)),
--					AMD_SFH_POLL_INTERVAL_US, AMD_SFH_RESP_TIMEOUT_US)) {
-+					AMD_SFH_POLL_INTERVAL_US, poll_us)) {
- 			if (amd_sfh_resp_v2_matches(cmd_resp, sid, sensor_sts))
- 				return cmd_resp.response_v2.response;
- 
-@@ -100,6 +106,25 @@ static int amd_sfh_wait_response_v2(struct amd_mp2_dev *mp2, u8 sid, u32 sensor_
- 			continue;
- 		}
- 
-+		/*
-+		 * On cold boot, some MP2 v2 firmwares latch the first ENABLE_SENSOR
-+		 * command without writing P2C_MSG0 until a second C2P doorbell arrives.
-+		 * Re-trigger once if P2C_MSG0 is still zero after the initial wait,
-+		 * then poll for the remainder of the overall timeout.
-+		 */
-+		if (!retried && cold_boot) {
-+			if (cmd_resp.resp == 0) {
-+				dev_dbg(&mp2->pdev->dev,
-+					"sid 0x%x cold-boot command stalled, retrying\n",
-+					sid);
-+				writel(readl(mp2->mmio + AMD_C2P_MSG0),
-+				       mp2->mmio + AMD_C2P_MSG0);
-+			}
-+			retried = true;
-+			timeout_us -= poll_us;
-+			continue;
-+		}
-+
- 		break;
- 	}
- 
+>   Should the parent stay in drivers/zorro/, as in your experiments,
+>   or move to drivers/mfd/? Lee, I have Cc'd you for this one.
+
+I had expected drivers/mfd/, but apparently there are already lots
+of "select MFD_CORE" outside that directory.
+
+Lee?
+
+> - Would you rather see the voltages, temperatures and fan in hwmon
+>   than as plain sysfs attributes?
+
+Yes please: sysfs is only a last resort. So please use hwmon or IIO.
+
+> - Writing kickslot makes the ARM reset the machine on the spot. Is a
+>   sysfs attribute acceptable for that?
+
+Not really.
+
+I haven't looked into the full details of the code yet, but perhaps
+the mbox and remoteproc subsystems might be helpful?
+
+Gr{oetje,eeting}s,
+
+                        Geert
 
 -- 
-2.56.1
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
