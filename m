@@ -1,103 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796518699;
-	b=A3ESTjAdYx7tDX0Muetrxy7zy2Xd08tA5B7gaAddEMsf4fhcRljCT5GhNiV8ovAdd1Ot
-	 pwCWi8yX3rnkPIHs/lOvyWwoDIHiNQoAkDJxKFo59LFRTCXGepDC17JjPrCPo1HkQhbRJ
-	 QzDgpCNYxIxw9zs1EMqTmNEMSL7eY8zyptnKY2GfTybRZGRo/KTKvx5M5L8Ma/k2iPCK8
-	 O63AHgVXI7N0z1ZlEgORrs56De7s1+nnSHjcAfC1iTK5alKYumtZi/4ZDlmwjNrxnHs19
-	 d8XlZR4/gRz4m3Xi3dkDbOtB/6KzMhnzi8w5Z6KsEW0a1umCzv4/Y1twEr6+3EdUokQ==
+	t=1796518827;
+	b=2+bA17TcT2lAelMftlNH/YF9uQkuI+IooMEEF/iw8tdQ2RyyXxVXWUDPktTmT3P3XwsT
+	 WQUNkR97nIN5E+WHxXIcpXxgFsaccO0KEXOKJr7OIuGTSJPIn7G8VGoG+lMXrioEHbf19
+	 k/qWfou3X5Tz7puRJHh8AzuCYG69fvBkHs3MA2IairqB5zXTpwXlvDHdidHO1xewUeN4h
+	 0DM07kF61GgU30KdnPQZJ6Jso8VCoRHnuPwAG3wyE4AECdm6ueDJ3R2XeOIBTezEDMTS4
+	 uGUP7VVZaUo/X0NknSxKXeBc+2cLThKXVSPqK+reG6pLu70NuYm/EsY9pJAdd/fau1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796518699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796518827;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nKAFCVUj25vr4LNM91fNEUof4E8h3KDKn1/TWnlJV3g=;
-	b=1oENwCXga+oezE7WZJQ0YczwaiVSSoLws7WV2liR9Eog/mljYJQA0px01h6oGp67zo3N
-	 kmSDE/ZW/TcN4KmWCLMg+uJLHjvUhjDCqJJ8NtpmAH1Yf+2CgZ0EjB+8u01j6eYj7h/UB
-	 pWzXDJ/IoFOEIfbTvANx9/owGFlAXER2GL620jerPiJWtf3VwzDM70wcjPLIu6lWCkNLw
-	 ssZzDBEzZGWY4NLUpNn0cjQzzeX3LOa7C6qfKD0ZxexnJbV5mCg326SQxPIyID1krmzb6
-	 KEdg7g/rEUK8dhRYe2eTxJN0H3aKKyO9L+GJX6wmXwnFoXFqhjBjS5XZ8Z2MiJeWW8Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=K/iJHYgbhvw0NyQ7d2ICNwyIiBnW8aLwhtGJN/wned0=;
+	b=YkPQt/CnTjvYOTkz1COV4Rg3dK3KoA07U06hqZeytsxpbBmAYr02PvV1YyayVdR1zOE1
+	 rpWzJ/nE8JTLg8aH6Cu+4A6xCwKt1M/LIUyzEdMBe2uSQIxpCuQiNDvmZ0yDNflAaCfw1
+	 GlqiJMCu8UCEuD6dLG8RRQwnLZPnE2DEX6aLiP6QIM8sEGAm7KT2Z+wEQjJEiKfSTLRYt
+	 SWQAlGhU/o07pMmADjgOJUoilOQWtpXr2K5EmKYw/L7zHNVA4TzENO3LXnkTY+kbeyRms
+	 hYSM9a/GQW3B/DwYN2jZdQEAr6hu/B9Pyg8wTYVifbl9KY9iy5DXgsiEljhMpWt7Dug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jqDChZeC;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K8sG7tEb;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71296606A322
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 00:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71296606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C453C606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 01:00:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C453C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jqDChZeC
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2503998c88.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 16:58:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K8sG7tEb
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3875029077eso7104697eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 17:00:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796518697; x=1797123497; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nKAFCVUj25vr4LNM91fNEUof4E8h3KDKn1/TWnlJV3g=;
-        b=jqDChZeCuzmxXv+if/m4uZgzjiFa/tMo/5KzsMWfVEVFg77q3AjnEa2B9DO3SUp08r
-         QHrdlLgwdO+7TKNu6MeHYJNokzGCqL/CJk1MmIj0I/3rsdJeYy/ouA0D43DObhBHQBCb
-         fRue4bssowxY9JWm3soxnaQ51g/AUDWjZO15xiFEJB8vBBZw7MB4lGzlRbT2792WyKCX
-         uxOYCgYXy1FwR2WD0DpAHfwah6HMkqnp5VYY5hrtzOnvPZOlfXWGR0Md4SNHm2Yol+RO
-         LPCGunRn5mDIPIms3m+SpDOvevynaEzCjSLSN8ZwZBtUaheg/j7nUKGCawQAIDLXkzoP
-         2Niw==
+        d=google.com; s=20260707; t=1796518826; x=1797123626; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K/iJHYgbhvw0NyQ7d2ICNwyIiBnW8aLwhtGJN/wned0=;
+        b=K8sG7tEb+OuOAF67IBAye92RelTWrOpf4lDhrMNaYdaV9rmd674FyvwP+OiT7n+uQV
+         4aSP5ZZeT7ctpgdO7vigneDNuFh2CJjGYp4AAGImz15RFHjQOAGaqBteu5OZe0hLVgoJ
+         rCg/SgcBPcUYJ3Rgrd2a/k1b/0gY0Mje9Og/UxMGhGMF5MM+S6fcQByF5pvpE1Ib9wuc
+         yR2Th8aSlAuIKTJ8NblcalAUqnEI+OJSV6SgG966OdCvNR8hxxIVhVYfRzhw8wSHE5H2
+         HIwF8mqG1aKj5yTLU8HyZbqWEjOETYuZO1njxOCG0wjrn8wdvm9kg88tI0SSQlF7ZSH+
+         gGwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796518697; x=1797123497;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nKAFCVUj25vr4LNM91fNEUof4E8h3KDKn1/TWnlJV3g=;
-        b=D0EDHBEHRrWU7xx3eOGy+iCSjmRt6MVf63YWJTHQKQm3XEJMmaLO+aJvh4VbOIdTlQ
-         1f/E+du/xyC0t6TA3NVKYKKrbjWgO78K42Zxd5cuhBJb9qRllgJWLKDrPgVSC22BMRYf
-         nOyLCtI2aCw42Dl658AqzuCaVSDvU8qRQWoej/aoAnjBpR2dJ7JJ20VND5Ug3CzY+7im
-         8QD7U0paNNgVyxhzuOVwmp9o0Ny6Du9RyTcJbpOS73CPcNRoBPqCbyvQ38lxjjI9VsC/
-         IHrNQ64TVRdoWizqe8EglkKKwwt5pfhxG2X6qFWTXgM4ZOMNGrbIdQH74MlKhLQ7A/kU
-         PBnw==
-X-Forwarded-Encrypted: i=1; AL+hErHdeyX3fPwNsWT4q+y01UFg7d6darjWA5LWBMT+Nax8Is9AfiBfv6qOwzBuufN5Hnjor8Scq5aU2mhp3cY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+y8PfKAERvp2D0YI/YjjEHggA5iRi4phxntMqtqqu1SzJ26RmX
-	1f+vXysDc+aNgpU0aelPvBtXe9OVS33eIM9fC1GnNAXZnrsefNX2qjyIK+RinTDb
-X-Gm-Gg: AZFdTZdJ+6iZ2i4XtW+IaMpoGz3hNcWlmZFLTdBnklnEBoChq+SYuLxk/GLb0pFI4Mh
-	TpmpC++XCUCsXJzUCVc8+1yPyPL0ilGlcRim22f5lPMXqlHs8UkzsvDj2zUCiCEcvvG1tz145ux
-	pPM9BW7tP9W3qrwE7xo39hEL4FrdAlB72m4JdwwnCxIcoVkMz/HoebAd1Gf3Af5+XRfLnmfUD+W
-	kR206wMxGsgACa1fSr1IljmKfzzpHj2i1QSt+VPy0yGMERrwwHXciyLgENKR0PY+X7eYoQ7+NKT
-	vIB9vJSuEjhyIgutaTN0OoSu1Go+EMFtJMGsZETP5tPbAHAhxgMODokBFII0IEBhDjMQ21BZyzg
-	xhsRT/Qchc4Jm6XXtkL3dPBqkW111kOCyMa5xzpz+NHHx581V0T2GQGijfitlg9PpwPCj5cozFn
-	swLZuJBpUVxsNBpD5OJoxZ/r7dGnZxLwoA2njEgFAZEY8MdVN8v6WKTrm28Ce3xxH4fXx5LI4sK
-	hFYO848zFUZO+j1qsHmqtLO/NGUoSjGQ2ovQz5hORwm27im0RjbXizkL0L8Kt6erdE8FEVVLLiN
-	Op3VVvXRMw/0M6B/KfLz
-X-Received: by 2002:a05:7022:5f0a:b0:1b5:330f:6209 with SMTP id a92af1059eb24-1b5d70e0ffdmr5394301c88.20.1796518697475;
-        Sat, 05 Dec 2026 16:58:17 -0800 (PST)
-Received: from cachybull ([2a09:bac5:49f8:372d::57f:56])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646ce0fsm19367296c88.12.2026.12.05.16.58.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 16:58:16 -0800 (PST)
-From: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Daniel Scally <djrscally@gmail.com>,
-	mfd@lists.linux.dev,
-	driver-core@lists.linux.dev,
-	linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mfd: core: Remove software node after unregistering platform device
-Date: Sat,  5 Dec 2026 16:57:55 -0800
-Message-ID: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796518826; x=1797123626;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K/iJHYgbhvw0NyQ7d2ICNwyIiBnW8aLwhtGJN/wned0=;
+        b=lOOpb6tmnL/o34b80NEkcbq0WFBr3tmyx3HLDTWKhBc2aT8Yx8up4bX0ZOL0820cWR
+         XEhahM94rkyQQxWn1IWvdKjx9TodzLURRrxbQ7xYLc6/L+Itc7GKAAp1DoiFBuffIW1R
+         Yqfxy3aqGsSxSsE5k6fAOMK5LAK/FKile3pKhenrwmkBkPncUfH7gCmnQCdjykfgQbvx
+         Ex6cMGBNOnfWlXGsLe6vjStYbTAEjUFX7FMZAfHB/u1lcM1Op4U0kHbRNAmG9d9IO2Vz
+         rqbH4LVCwIeHCFx+MYeWNl16X6nLWaF6yAoISKDNJ59CXj1n/dkpgP52xXjRzTKkRBzz
+         v5PA==
+X-Forwarded-Encrypted: i=1; AL+hErHyJ9hQdO+i4Tuh9LrQfmxmAYbksyPE1HNO5WOkJy1FOREXNcLWLUhrh1tpT5tJXVeSQtiBGetJZHkMqYU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFi6+OEVefUOjwVHvRlqgo3cgqoZViKKti0J5hs0rM8WoLldU7j
+	W18UyWqhrhSlvm5n8swl9vP5caetT1z2haA+SrQNgD1POVgeDRA/8ELN1Phm2JKQcV1Nkvw5M81
+	QXDfNWlnL9w==
+X-Received: from dyx21.prod.google.com ([2002:a05:693c:8215:b0:386:c6ca:4211])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8804:b0:386:8bd2:da2c
+ with SMTP id 5a478bee46e88-38751fc5ff1mr7409882eec.2.1796518825322; Sat, 05
+ Dec 2026 17:00:25 -0800 (PST)
+Date: Sat,  5 Dec 2026 17:00:21 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,105 +75,276 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261206010021.2830750-1-irogers@google.com>
+Subject: [PATCH v3] perf build: Fix bpf-gcc skeleton codegen and CO-RE relocations
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@gcc.gnu.org, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	bpf@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-mfd_add_device() attaches cell->swnode before calling
-platform_device_add(), but mfd_remove_devices_fn() calls
-device_remove_software_node() before platform_device_unregister().
+When building perf with CC=gcc and bpf-gcc installed, commit
+63bdd143c589 ("perf build: Support building BPF skeletons with bpf-gcc")
+selects bpf-gcc -O2 by default for tools/perf BPF skeletons. Several
+BPF skeletons fail to compile with GEN_VMLINUX_H=1 under bpf-gcc >= 15
+or fail at runtime during libbpf relocation or kernel BPF verification:
 
-If the child driver propagates dev_fwnode() to a sub-device (for
-example, i2c-designware sharing its fwnode with the i2c_adapter
-device on Intel LPSS), removing the software node first clears
-fwnode->secondary while the sub-device is still registered. When
-platform_device_unregister() subsequently tears down the child,
-software_node_notify_remove() sees dev_to_swnode() == NULL on the
-sub-device and skips cleanup, leaking a swnode reference and
-leaving a stale sysfs symlink that triggers a warning on rebind:
+1. -fivopts strength-reduces bounded array loops over BPF map values
+   and stack arrays (such as sample_filter.bpf.c and bperf_cgroup.bpf.c)
+   into PTR_TO_MAP_VALUE / PTR_TO_STACK end-pointer comparisons. In
+   kernel/bpf/verifier.c, is_branch_taken() returns unknown for
+   non-packet pointer comparisons, causing the verifier to explore one
+   iteration past the array end and reject the program with -EACCES.
+   Pass -fno-ivopts so bpf-gcc preserves scalar loop induction variables.
 
-sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+2. -fipa-sra and -fpartial-inlining outline cold tails of static BPF
+   functions into .isra/.part subprogram clones (such as
+   task_traced.part.0 in augmented_raw_syscalls.bpf.c and do_exit.part.0
+   in syscall_summary.bpf.c) without .BTF.ext func_info entries, causing
+   libbpf call relocation to fail with -ENOENT. Pass -fno-ipa-sra and
+   -fno-partial-inlining.
 
-Move device_remove_software_node() after platform_device_unregister()
-so the secondary software node link stays intact until the child
-driver and any sub-devices have been torn down, while still detaching
-cell->swnode synchronously before mfd_remove_devices() returns rather
-than deferring to platform_device_release().
+3. -ftree-loop-im and -fmove-loop-invariants treat CO-RE LDIMM64
+   relocation builtins as pure loop-invariant constants and hoist them
+   out of bpf_core_field_exists() conditional blocks into enclosing loop
+   preheaders (such as cgrp_old->ancestor_ids in bperf_cgroup.bpf.c).
+   When the guarded field is absent on the running kernel, libbpf
+   poisons the hoisted LDIMM64 with call 195896080 on an unconditionally
+   reachable path. Pass -fno-tree-loop-im and -fno-move-loop-invariants.
 
-With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
-acpi_unbind_one() moves the secondary node attached by this device
-onto dev->fwnode and clears the shared fn->secondary, so the
-subsequent device_remove_software_node() drops the reference taken in
-mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
-so device_remove_software_node() clears the secondary node directly.
+4. In sample_filter.bpf.c, accessing members inside the anonymous inner
+   structs of union perf_sample_weight and union perf_mem_data_src
+   through preserve_access_index kctx->data causes bpf-gcc to emit CO-RE
+   relocations rooted at anonymous struct types, which libbpf rejects
+   with -EINVAL. Read the named union words (.full and .val) into local
+   union variables before extracting the subfields, and drop the
+   redundant __builtin_preserve_field_info(data->mem_hops,
+   BPF_FIELD_EXISTS) check (mem_hops landed in v5.16, whereas
+   perf_sample_filter() already requires data->sample_flags from v6.1
+   and bpf_cast_to_kern_ctx() from v6.2).
 
-This change strictly depends on "driver core: swnode: only release
-owned secondary software nodes"; without it, reordering leaves a
-shared ACPI primary node with a dangling fn->secondary
-(use-after-free on rebind).
+5. In lock_contention.bpf.c, collect_zone_lock() and collect_lock_syms()
+   use C offsetof() on preserve_access_index structs (pglist_data, zone,
+   rq___new, and rq___old), which bpf-gcc evaluates to compile-time
+   offsets without emitting CO-RE field offset relocations (computing
+   offset 0 for struct rq___new.__lock). Use the 1-argument
+   bpf_core_field_offset(ptr->field) and bpf_core_field_exists(ptr->field)
+   forms via typed NULL pointers so bpf-gcc emits BTF CO-RE relocations.
 
-Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
-Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+6. -fif-conversion, -fif-conversion2, -fssa-phiopt, -fschedule-insns,
+   and -fschedule-insns2 convert pointer NULL checks into branchless
+   (-ptr | ptr) >> 63 pointer ALU (rejected with "pointer |= pointer
+   prohibited") or schedule non-trapping pointer offsets (such as
+   rq + lock_off in collect_lock_syms) ahead of their NULL or bounds
+   checks (rejected with "pointer arithmetic on ptr_or_null_
+   prohibited"). Disable those passes for bpf-gcc builds.
+
+7. GCC 15 and newer default to C23 (-std=gnu23), where bool, true, and
+   false are keywords. When building perf with GEN_VMLINUX_H=1 and
+   bpf-gcc >= 15, vmlinux.h dumped from kernel BTF emits
+   'enum { false = 0, true = 1 };' and 'typedef _Bool bool;', causing
+   compilation to fail. Pass -std=gnu11 when invoking $(BPF_CC) in
+   tools/perf/bpf_skel.mak (before $(BPF_OPTIONS) and $(EXTRA_BPF_FLAGS)
+   so callers can still override it), matching the kernel build and
+   tools/testing/selftests/bpf/Makefile.buildvars.
+
+Fixes: 63bdd143c589 ("perf build: Support building BPF skeletons with bpf-gcc")
+Signed-off-by: Ian Rogers <irogers@google.com>
 ---
-Danilo offered to take this patch through the driver-core tree on top
-of Dmitry's series if Lee is fine with providing an Acked-by [2].
+Changes in v3:
+- Fold in -std=gnu11 for $(BPF_CC) in tools/perf/bpf_skel.mak to fix
+  GEN_VMLINUX_H=1 builds with bpf-gcc >= 15 (which defaults to C23 where
+  bool/true/false are keywords).
+- Clarify item 1 to cite both map-value (sample_filter.bpf.c) and stack
+  (bperf_cgroup.bpf.c) bounded array loops (Sashiko).
+- Cc Jiayuan Chen, Ihor Solodrai, and bpf@gcc.gnu.org from the v2
+  discussion.
+- v2: https://lore.kernel.org/linux-perf-users/20261204011619.1955782-1-irogers@google.com/
 
 Changes in v2:
-- Rebased on top of Dmitry Torokhov's series "driver core: swnode: fix
-  release with shared primary fwnode" [1], which tracks secondary
-  software node ownership via DEV_FLAG_SWNODE_ADDED and handles
-  detaching shared primary fwnodes automatically in set_primary_fwnode().
-- Dropped the shared_fwnode / set_secondary_fwnode(dev->parent, NULL)
-  workaround from v1, which leaked cell->swnode on non-ACPI shared
-  primary fwnodes.
-- Documented why the reorder is safe with DEV_FLAG_SWNODE_ADDED and
-  its hard dependency on Dmitry's patch 1/3 in the commit message, and
-  added an inline comment in mfd_remove_devices_fn().
-- Tested on Lenovo IdeaPad Slim 5 16IRL8 (Intel LPSS / i2c-designware,
-  ELAN06FA:00 touchpad: 10 intel-lpss + 3 i2c_designware unbind/bind
-  cycles) and KUnit (platform-device-swnode, property-entry,
-  software-node-links).
+- Drop the redundant __builtin_preserve_field_info(data->mem_hops,
+  BPF_FIELD_EXISTS) check for both compilers instead of guarding it with
+  #ifdef __clang__, and document why in the commit message (Sashiko).
+- Drop the redundant barrier_var(rq) in collect_lock_syms(), already
+  handled by -fno-schedule-insns{,2} (Sashiko).
+- v1: https://lore.kernel.org/linux-perf-users/20261203221459.1567050-1-irogers@google.com/
 
-v1: https://lore.kernel.org/r/20261204181605.22364-1-cesarcibrian.ai@gmail.com
-[1] https://lore.kernel.org/r/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com
-[2] https://lore.kernel.org/r/DND6CYGDKSSC.1ZXTPX17DK3GF@kernel.org
+ tools/perf/bpf_skel.mak                       | 22 ++++++++-
+ .../perf/util/bpf_skel/lock_contention.bpf.c  | 14 ++++--
+ tools/perf/util/bpf_skel/sample_filter.bpf.c  | 49 +++++++++++--------
+ 3 files changed, 58 insertions(+), 27 deletions(-)
 
- drivers/mfd/mfd-core.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
-index 16ad4fd26..c425efce7 100644
---- a/drivers/mfd/mfd-core.c
-+++ b/drivers/mfd/mfd-core.c
-@@ -368,9 +368,6 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
- 	if (level && cell->level > *level)
- 		return 0;
+diff --git a/tools/perf/bpf_skel.mak b/tools/perf/bpf_skel.mak
+index 7b7edf506509..ea158fb47b84 100644
+--- a/tools/perf/bpf_skel.mak
++++ b/tools/perf/bpf_skel.mak
+@@ -32,7 +32,25 @@ ifeq ($(CONFIG_PERF_BPF_SKEL_BPF_GCC),y)
+   QUIET_BPF_CC = $(QUIET_BPF_GCC)
+   IS_LITTLE_ENDIAN := $(shell $(CC) -dM -E - </dev/null | \
+ 			grep 'define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__')
+-  BPF_OPTIONS = -Wall -mcpu=v3 -fno-ident -DBPF_NO_PRESERVE_ACCESS_INDEX -Wno-attributes \
++  # Disable GCC passes that emit BPF code rejected by libbpf or the verifier:
++  # - -fno-ivopts: keep scalar loop counters instead of pointer-equality
++  #   latches (PTR_TO_MAP_VALUE / PTR_TO_STACK) that is_branch_taken() cannot
++  #   bound.
++  # - -fno-ipa-sra -fno-partial-inlining: avoid .isra/.part subprogram clones
++  #   that omit .BTF.ext func_info records.
++  # - -fno-tree-loop-im -fno-move-loop-invariants: keep CO-RE relocations
++  #   inside bpf_core_field_exists() guards instead of hoisting them into loop
++  #   preheaders where libbpf poisons missing-field relocations.
++  # - -fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt
++  #   -fno-schedule-insns -fno-schedule-insns2: prevent converting pointer
++  #   NULL checks into branchless (-ptr | ptr) >> 63 pointer ALU or hoisting
++  #   pointer arithmetic above NULL / bounds checks.
++  BPF_OPTIONS = -Wall -mcpu=v3 -fno-ident \
++		-fno-ivopts -fno-ipa-sra -fno-partial-inlining \
++		-fno-tree-loop-im -fno-move-loop-invariants \
++		-fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt \
++		-fno-schedule-insns -fno-schedule-insns2 \
++		-DBPF_NO_PRESERVE_ACCESS_INDEX -Wno-attributes \
+ 		-D__TARGET_ARCH_$(SRCARCH) $(if $(IS_LITTLE_ENDIAN),-mlittle-endian,-mbig-endian)
+   BPF_SYS_INCLUDES = $(call get_sys_includes,$(CC),)
+ else
+@@ -98,7 +116,7 @@ endif
+ $(SKEL_TMP_OUT)/%.bpf.o: $(srctree)/tools/perf/$(dir)/bpf_skel/%.bpf.c $(LIBBPF) $(VMLINUX_H) $(OUTPUT)PERF-VERSION-FILE util/bpf_skel/perf_version.h
+ 	$(call rule_mkdir)
+ 	$(QUIET_BPF_CC)
+-	$(Q)$(BPF_CC) -g -O2 \
++	$(Q)$(BPF_CC) -g -O2 -std=gnu11 \
+ 	  $(BPF_OPTIONS) $(EXTRA_BPF_FLAGS) $(BPF_INCLUDE) $(TOOLS_UAPI_INCLUDE) \
+ 	  -include $(OUTPUT)PERF-VERSION-FILE -include util/bpf_skel/perf_version.h \
+ 	  -fms-extensions \
+diff --git a/tools/perf/util/bpf_skel/lock_contention.bpf.c b/tools/perf/util/bpf_skel/lock_contention.bpf.c
+index 0d9c6f55050e..03456e292f31 100644
+--- a/tools/perf/util/bpf_skel/lock_contention.bpf.c
++++ b/tools/perf/util/bpf_skel/lock_contention.bpf.c
+@@ -925,12 +925,14 @@ struct rq___new {
  
--	if (cell->swnode)
--		device_remove_software_node(&pdev->dev);
+ static void collect_zone_lock(void)
+ {
++	struct pglist_data *pgd_null = NULL;
++	struct zone *zone_null = NULL;
+ 	__u64 nr_zones, zone_off;
+ 	__u64 lock_addr, lock_off;
+ 	__u32 lock_flag = LOCK_CLASS_ZONE_LOCK;
+ 
+-	zone_off = offsetof(struct pglist_data, node_zones);
+-	lock_off = offsetof(struct zone, lock);
++	zone_off = bpf_core_field_offset(pgd_null->node_zones);
++	lock_off = bpf_core_field_offset(zone_null->lock);
+ 
+ 	if (contig_page_data_addr) {
+ 		struct pglist_data *contig_page_data;
+@@ -979,13 +981,15 @@ static void collect_zone_lock(void)
+ SEC("raw_tp/bpf_test_finish")
+ int BPF_PROG(collect_lock_syms)
+ {
++	struct rq___new *rq_new = NULL;
++	struct rq___old *rq_old = NULL;
+ 	__u64 lock_addr, lock_off;
+ 	__u32 lock_flag;
+ 
+-	if (bpf_core_field_exists(struct rq___new, __lock))
+-		lock_off = offsetof(struct rq___new, __lock);
++	if (bpf_core_field_exists(rq_new->__lock))
++		lock_off = bpf_core_field_offset(rq_new->__lock);
+ 	else
+-		lock_off = offsetof(struct rq___old, lock);
++		lock_off = bpf_core_field_offset(rq_old->lock);
+ 
+ 	for (int i = 0; i < MAX_CPUS; i++) {
+ 		struct rq *rq = bpf_per_cpu_ptr(&runqueues, i);
+diff --git a/tools/perf/util/bpf_skel/sample_filter.bpf.c b/tools/perf/util/bpf_skel/sample_filter.bpf.c
+index e5666d4c1722..cc77eb20503e 100644
+--- a/tools/perf/util/bpf_skel/sample_filter.bpf.c
++++ b/tools/perf/util/bpf_skel/sample_filter.bpf.c
+@@ -124,14 +124,19 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
+ 		return kctx->data->period;
+ 	case PBF_TERM_TRANSACTION:
+ 		return kctx->data->txn;
+-	case PBF_TERM_WEIGHT_STRUCT:
++	case PBF_TERM_WEIGHT_STRUCT: {
++		union perf_sample_weight weight = {
++			.full = kctx->data->weight.full,
++		};
++
+ 		if (entry->part == 1)
+-			return kctx->data->weight.var1_dw;
++			return weight.var1_dw;
+ 		if (entry->part == 2)
+-			return kctx->data->weight.var2_w;
++			return weight.var2_w;
+ 		if (entry->part == 3)
+-			return kctx->data->weight.var3_w;
+-		/* fall through */
++			return weight.var3_w;
++		return weight.full;
++	}
+ 	case PBF_TERM_WEIGHT:
+ 		return kctx->data->weight.full;
+ 	case PBF_TERM_PHYS_ADDR:
+@@ -142,35 +147,39 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
+ 		return kctx->data->code_page_size;
+ 	case PBF_TERM_DATA_PAGE_SIZE:
+ 		return kctx->data->data_page_size;
+-	case PBF_TERM_DATA_SRC:
++	case PBF_TERM_DATA_SRC: {
++		union perf_mem_data_src src = {
++			.val = kctx->data->data_src.val,
++		};
++
+ 		if (entry->part == 1)
+-			return kctx->data->data_src.mem_op;
++			return src.mem_op;
+ 		if (entry->part == 2)
+-			return kctx->data->data_src.mem_lvl_num;
++			return src.mem_lvl_num;
+ 		if (entry->part == 3) {
+-			__u32 snoop = kctx->data->data_src.mem_snoop;
+-			__u32 snoopx = kctx->data->data_src.mem_snoopx;
++			__u32 snoop = src.mem_snoop;
++			__u32 snoopx = src.mem_snoopx;
+ 
+ 			return (snoopx << 5) | snoop;
+ 		}
+ 		if (entry->part == 4)
+-			return kctx->data->data_src.mem_remote;
++			return src.mem_remote;
+ 		if (entry->part == 5)
+-			return kctx->data->data_src.mem_lock;
++			return src.mem_lock;
+ 		if (entry->part == 6)
+-			return kctx->data->data_src.mem_dtlb;
++			return src.mem_dtlb;
+ 		if (entry->part == 7)
+-			return kctx->data->data_src.mem_blk;
++			return src.mem_blk;
+ 		if (entry->part == 8) {
+-			union perf_mem_data_src___new *data = (void *)&kctx->data->data_src;
 -
- 	scoped_guard(mutex, &mfd_of_node_mutex) {
- 		list_for_each_entry_safe(of_entry, tmp, &mfd_of_node_list, list)
- 			if (of_entry->dev == &pdev->dev) {
-@@ -383,6 +380,14 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
- 					       cell->num_parent_supplies);
+-			if (__builtin_preserve_field_info(data->mem_hops, BPF_FIELD_EXISTS))
+-				return data->mem_hops;
++			union perf_mem_data_src___new src_new = {
++				.val = src.val,
++			};
  
- 	platform_device_unregister(pdev);
-+
-+	/*
-+	 * Sub-devices may share our fwnode; drop the software node only after
-+	 * they are gone (device_for_each_child_reverse() holds a ref on dev).
-+	 */
-+	if (cell->swnode)
-+		device_remove_software_node(&pdev->dev);
-+
- 	return 0;
- }
- 
-
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
-prerequisite-patch-id: ed0efd312ca226c19c3c6916586712f824a1b169
-prerequisite-patch-id: 81bc64d09d9fff08f990ad2644078b100f3ee30d
-prerequisite-patch-id: 411121a99a0e343557184b4b20615ca0b5ceab02
+-			return 0;
++			return src_new.mem_hops;
+ 		}
+ 		/* return the whole word */
+-		return kctx->data->data_src.val;
++		return src.val;
++	}
+ 	case PBF_TERM_UID:
+ 		return bpf_get_current_uid_gid() & 0xFFFFFFFF;
+ 	case PBF_TERM_GID:
 -- 
-2.56.1
+2.56.1.915.g69d5ec7298-goog
 
