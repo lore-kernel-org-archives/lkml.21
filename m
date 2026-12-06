@@ -1,70 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796527619;
-	b=5o7IKP8zaAzQaF6oZJukQDJCSy6StLX18fpePoA1RUb1QUSFO2+nAlL4c5ImLAeXWyf8
-	 SjL+qHw4f/z+XeY52SwkMsdesLWBIn9KzAwicPydb73pDhNo+oLWaLLHbN/0YT52oSWea
-	 mQMh1LMfQOvjvlOZSOtkQ1Fr6GLmwVEih2ybc/kRr6C1OXhcUJXm1jAA5lGWguokFDdMT
-	 4ihbJAB+5vcht3fI6/jyMCTnh5TKYnIRxPvQNZXBL1NYqhqwcSQ9KwSE10YzBkcwwO1sK
-	 bxD/1+0BT1nKgVOig65najWs1KBK5VpWRz66aPHlWAvEe70OTq//grW/4veAaoBme/Q==
+	t=1796527623;
+	b=lzJy0P7+cOixD3rXX2wLgv/OwACUR4F8IEeH9lJ59RGwbhGx6IT9r1a1Wrm3awTLkdlK
+	 auU7PjAgnB7ZkzH3yAF0JLISfCYJVxDUW0NH03079BJyhb82+u9pGth7IuHx2t3jsWWk2
+	 GXjj8AdWo4xYARJsRVj9yZGRcoBXGEUuqhu8BHk4vEnnVWhQ5AuXz/Tgx3LWUz0XDUHwY
+	 zq0GEDO2cgQ35tMiChyis8fEJb57LNAdahmgqMm5VOsn3adZvBTx2FU39Z4r2w1biMJ8b
+	 wnqBiFaXO8Peo4DtUdQj4A8cbmUMX28wcQw2/Rmseux/Fcx1WB8juIvDnv/nOW9/hIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796527619;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=jVRMZBSdlpXuSDBuxMvPY0//4wIg+k/b7Aze5vbPzrA=;
-	b=ZckYGJrnjBtA48iQm/JgO33cHKmM2QfupfMeLecwX6G5XHiOG/BAJpw4Y8pM1SCS6o69
-	 48wHrJhFk322ZQLSXMHs1Bz8SrcMHsYbPOSaYT54aKD5v5G1eqDuA4W+uLqL6CxOXJdkp
-	 CiYFViWhr0QRz0pDpYcPmHZ/dA5fEW2WeyAdoMTs/5XF/x5JVYwpiGJsP69QBq1ahfiAa
-	 HHP1hI5/qNA09lWUPvYJVmD2O4B8/iOOhjBula65PAkTkdfya2Q3HCOfjOATjKWTpHgs6
-	 MuhwxVVhXOOzUzvyd2nCmZL7FJaDvC6npro6xHo0DuD/xrT8fTN6Rfd/rXGEhwxBSZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796527623;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Rpb3+H4KpmrlHjJaSc8MrZ51I8i6i+NMDK4ADdSsmMU=;
+	b=Gm3gCeq/qEbu/zkOaJT5okmDPttINt635tRUuqibcEIq+wMrYEtoAf2pkiT/X3o6EAhQ
+	 nbLgKDuTGptcyWFxdl51akLB1VaPNnFelVzBR4XCg1KRewz7LTqjPwyotm0ejc33CqvtK
+	 R9IYUxqMzi8n5nDPi0qYt6j1dxOQqqOSPkIUmNHZbhHXZMqm6orLNRkC5vNHfq2B8veVv
+	 QQqYbaHBP1S2EGJfc+52cC5S2pIoVPnHXR3NHZ1ec6/sQ/s7jKpy6cv3Ms2v69JEyUpSk
+	 LeKF3P2lL90y6HQjDK0nCnaYnvKHwhncQuIhZX9D2t4Jp/ESOJcdxcNfe3r6KXJKHtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vvKjJUYe;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWl8QG1G;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDB6606A31F;
-	Sun,  6 Dec 2026 03:26:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FDB6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 228CE606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 03:27:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 228CE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vvKjJUYe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=jVRMZBSdlpXuSDBuxMvPY0//4wIg+k/b7Aze5vbPzrA=; b=vvKjJUYexi/S0o1SRsSJPq/ZtT
-	f9JYHIJDGtpml0omdfpO30+O3bbFmskiKnTZfnH6ZtHvJUYXNaq0xUmB1SRDx6TEFhn+oVxMHrfCu
-	ZepBHaJSVhK6SbbcgAgFnzj1R1ndp/yBOI3l1VYw7sBlLUT7rk2RJt4LOWj2i2PlalV0=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xa2th-003U4g-1s; Sun, 06 Dec 2026 04:26:45 +0100
-Date: Sun, 6 Dec 2026 04:26:45 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	Georg Hackel <georg.hackel@9elements.com>
-Subject: Re: [PATCH net-next 4/5] net: ethernet: add HPE GXP UMAC driver
-Message-ID: <d5596001-c5b5-4862-b42a-4e5abd3d8a02@lunn.ch>
-References: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
- <20261205-umac-v1-4-0796aa6e51c7@9elements.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWl8QG1G
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so1252349eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 19:27:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796527622; x=1797132422; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Rpb3+H4KpmrlHjJaSc8MrZ51I8i6i+NMDK4ADdSsmMU=;
+        b=OWl8QG1Gw1rjClqYoOewYINJuZbKUDtTmvEBrT1cm5m0LCpY2wLaUxS2y2q1+qk3/9
+         Ukh+h7NZUx6USOWBS4nwIzNiU/KNw8yOas1pDsGgWcu86UUlXR+5afuB+PYHqVRXVvxM
+         Ted5YmgegVnKAXjBVjvuTbTNrrS6i8sd1z//kBZ3q03vdQWIgq+vWYdUrZCeaoa+/XOL
+         1bXPtectSFAazHKUYkWBMib/VE1bQZ5XrcNXDOEG0Q+LE6mfg+wDJwC+KQO6tVIwfFOa
+         wzqCDHDyOh3WV3VxQbvwkgHdHf1ukbmf2UqOKfpqAPgRbni3NHSaKnRYS/CJKUU8dkn8
+         C1dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796527622; x=1797132422;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Rpb3+H4KpmrlHjJaSc8MrZ51I8i6i+NMDK4ADdSsmMU=;
+        b=tzR5s43bDAq2NZLlidjl7QHWicsDmObG6NCiXbL96rFuSNOy9M30Y7CYUiqbgtdpbM
+         eFTaS04bUdBzJwrI1FXhxIKt6vPORmqZ6G2MCRjiNGvXxmrCwHWns04dzPHZA7tB+QM9
+         cuLODeOJAPAEmo+26Un5q9HzZ3Bb0oSCniB0znPvS57lIT+Vu34dmJuJudmXPKMevDRQ
+         9CzlnCGcdPysVbRJm2QaTYNqSkUXGm+2rMw9orhNIXJ+cegpEn7OpwgjukGVUc9Nez6z
+         CgMl5cPoyTCoSj4Pa/+8P+tqBsS1jJlAIxWUf5lnHa5nfr+EdybKzffFTorjR5RTgKpu
+         kZqw==
+X-Forwarded-Encrypted: i=1; AL+hErEzAOD7aPPuNxgy+l8K5IJL4z07ipP7Qrf6wrgvIlyy3pKONDJfvm8uSOHxaDnfi/wbFRsBVAHWgBNBWcA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSkIZGM/UthMOQ2GB2j4Q9Q/1DGJzV6gyYOu5K4VZM6OcHzOj/
+	YykYd3VqGJPSeYFTxkOs52lgwNaSY9cPOYmwew3vFKUM5EfXf8Y4R7L4XzSTvMCP
+X-Gm-Gg: AZFdTZfWxPciE2+dbrWpvZijyfcoKcxfwqFCIm2kGwHs2pjyWfj3Q6Ds7guSGqPMpeP
+	WHq13nyNn5oKGWMTwtTIxgbVicNhn+wilbDL2WOguu9kYXeWRgLsePsh6KsoVdydTOgNEr2e7un
+	nBd3g+fon6QDIdfpjbzeT4kgkcuWVxGqew4R9tKdgGkOz7rmnoIRui1QBIBfugPRJLjQirNRX3N
+	IvVVmXS7AYQYua1eNCvwYJs1g4WEcPNkRXENCCtYDe5KeX5Gu0p9ygpVQ97hjRZjwFj0FmorUqO
+	lOcEiWZui6VcnpFYCUp30fgHcGYV9Dz9qiQV8dp3oiytrhdNYGE/YK/WvUjtGV3iZTIArrSFzxg
+	Tr0b4uPcWlpCf+iG2D6eGk+/g+13nWLMjP55jNu57FzIZCEuWLSjco5TQgs1nmZR43N2Egw4d10
+	1eYUpRWW0yntafGtv5Mpb8PEivtVhxb5PT5hpuZABnrTkcrpf7Y+5bB7w56YnT9/vDgLqZ7I7qF
+	uHs6vH8nzfSeO6Y42ufqWjGqYR7LHyq3/Lzz1xG4sha7ZBPB+zbdGn0ymG+KftXcLM8DDfqP4an
+	tZSdnqR60TbtLFf8ykBDL4EZtneYUlyDE/cLz3t4ZugIEXOsxKGdcpc=
+X-Received: by 2002:a05:7301:d806:b0:386:a0cc:b97d with SMTP id 5a478bee46e88-38751fc5a8amr6755514eec.4.1796527622112;
+        Sat, 05 Dec 2026 19:27:02 -0800 (PST)
+Received: from kurosuda.i.sslab.ics.keio.ac.jp ([131.113.100.7])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875220c35asm26631125eec.22.2026.12.05.19.27.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 19:27:01 -0800 (PST)
+From: Hiroki Nakajima <3na7nanana@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] gpio: cadence: Restore irqsave locking for the generic chip lock
+Date: Sun,  6 Dec 2026 12:26:08 +0900
+Message-Id: <20261206032608.4004905-1-3na7nanana@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,91 +95,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205-umac-v1-4-0796aa6e51c7@9elements.com>
+Content-Transfer-Encoding: 8bit
 
-> +	/* For phylink ops */
-> +	struct mutex cfg_lock;
+Commit 76045e90400b ("gpio: cadence: use lock guards") replaced
+raw_spin_lock_irqsave() with guard(raw_spinlock), and commit
+47ecff3839ca ("gpio: cadence: use new generic GPIO chip API") carried
+this over as guard(gpio_generic_lock). The plain guard leaves local
+interrupts unchanged while cdns_gpio_request() and cdns_gpio_free()
+hold the generic GPIO chip lock.
 
-phylink does its own locking. What is this actually protecting.
+cdns_gpio_irq_set_type() takes the same lock, and the IRQ core calls it
+with the interrupt descriptor lock held. The GPIO interrupt flow handler
+(handle_level_irq()) takes the descriptor lock in hard interrupt
+context. If a GPIO interrupt arrives on a CPU that holds the chip lock
+in cdns_gpio_request() or cdns_gpio_free(), while another CPU holds the
+descriptor lock of that interrupt in irq_set_irq_type() and waits for
+the chip lock, the two CPUs deadlock:
 
-> +static int umac_alloc_rings(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	struct platform_device *pdev = umac->pdev;
-> +	int err;
-> +
-> +	err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
-> +	if (err) {
-> +		dev_warn(&pdev->dev, "No suitable DMA available\n");
+  CPU0                              CPU1
+  ----                              ----
+  lock(&chip->lock)                 lock(&desc->lock)
+  <GPIO interrupt>                  lock(&chip->lock)
+    lock(&desc->lock)
 
-Is this a warning, or is it a fatal error? dev_err()?
+Use guard(gpio_generic_lock_irqsave) to restore the original locking.
+cdns_gpio_irq_set_type() already runs with interrupts disabled, but it
+is converted as well for consistency.
 
-> +static void umac_drop_tx(struct umac_priv *umac)
-> +{
-> +	int ret;
-> +
-> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
-> +
-> +	/*
-> +	 * Disabling MAC when a transfer is in progress can leave it in a
-> +	 * state where the first frame after re-enabling is lost. Thus reset
-> +	 * here.
-> +	 */
-> +	mutex_lock(&umac->reset_lock);
-> +	ret = reset_control_assert(umac->rst);
-> +	if (!ret) {
-> +		usleep_range(10000, 20000);
-> +		ret = reset_control_deassert(umac->rst);
-> +	}
-> +	mutex_unlock(&umac->reset_lock);
-> +
-> +	if (ret)
-> +		netdev_err(umac->ndev, "MAC reset failed: %d\n", ret);
-> +
-> +	umac_free_tx_skbs(umac);
+Found by static analysis; compile-tested only (not tested on hardware).
 
+Fixes: 76045e90400b ("gpio: cadence: use lock guards")
+Cc: stable@vger.kernel.org
+Assisted-by: Gemini, Claude and OpenAI Codex
+Signed-off-by: Hiroki Nakajima <3na7nanana@gmail.com>
+---
+ drivers/gpio/gpio-cadence.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-If you cannot get the device out of reset, isn't it dead? Not
-returning an error here seems odd.
+diff --git a/drivers/gpio/gpio-cadence.c b/drivers/gpio/gpio-cadence.c
+index 6baa5d6cd167..e8b5ebd8d294 100644
+--- a/drivers/gpio/gpio-cadence.c
++++ b/drivers/gpio/gpio-cadence.c
+@@ -55,7 +55,7 @@ static int cdns_gpio_request(struct gpio_chip *chip, unsigned int offset)
+ {
+ 	struct cdns_gpio_chip *cgpio = gpiochip_get_data(chip);
+ 
+-	guard(gpio_generic_lock)(&cgpio->gen_gc);
++	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
+ 
+ 	iowrite32(ioread32(cgpio->regs + CDNS_GPIO_BYPASS_MODE) & ~BIT(offset),
+ 		  cgpio->regs + CDNS_GPIO_BYPASS_MODE);
+@@ -67,7 +67,7 @@ static void cdns_gpio_free(struct gpio_chip *chip, unsigned int offset)
+ {
+ 	struct cdns_gpio_chip *cgpio = gpiochip_get_data(chip);
+ 
+-	guard(gpio_generic_lock)(&cgpio->gen_gc);
++	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
+ 
+ 	iowrite32(ioread32(cgpio->regs + CDNS_GPIO_BYPASS_MODE) |
+ 		  (BIT(offset) & cgpio->bypass_orig),
+@@ -102,7 +102,7 @@ static int cdns_gpio_irq_set_type(struct irq_data *d, unsigned int type)
+ 	u32 mask = BIT(d->hwirq);
+ 	int ret = 0;
+ 
+-	guard(gpio_generic_lock)(&cgpio->gen_gc);
++	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
+ 
+ 	int_value = ioread32(cgpio->regs + CDNS_GPIO_IRQ_VALUE) & ~mask;
+ 	int_type = ioread32(cgpio->regs + CDNS_GPIO_IRQ_TYPE) & ~mask;
 
-> +static int umac_init_hw(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	unsigned long flags;
-> +	unsigned int value;
-> +
-> +	umac_channel_disable(umac);
-> +	if (umac_wait_idle(umac, UMAC_STS2_IDLE_MASK)) {
-> +		netdev_warn(ndev, "MAC failed to stop\n");
-> +		return -EBUSY;
-> +	}
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+-- 
+2.43.0
 
-umac_wait_idle() returns ETIMEDOUT. You should not replace one error
-with another, it makes it harder to work backwards to the source.
-
-Also, if you cannot stop the make, is that a fatal error?
-netdev_err()?
-
-Please check all your warnings and see if they should actually be
-errors.
-
-> +static void umac_mac_link_up(struct phylink_config *config,
-> +			     struct phy_device *phy, unsigned int mode,
-> +			     phy_interface_t interface, int speed, int duplex,
-> +			     bool tx_pause, bool rx_pause)
-> +{
-> +	struct net_device *ndev = to_net_dev(config->dev);
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	int err;
-> +
-> +	mutex_lock(&umac->cfg_lock);
-> +	umac->speed = speed;
-> +	umac->duplex = duplex;
-> +	umac->link = true;
-
-Does the MAC support flow control. rx_pause and tx_pause are ignored
-here.
-
-	Andrew
