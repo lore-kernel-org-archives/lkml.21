@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796546075;
-	b=p8IddMqRRyV+86zGwlWqqIJafAddUlJadmJ8BGaO/uaWM3trEpUZzuG23RS/eXoI2ZG0
-	 tHo1vwSQXrq3jXlPLypHxkkrGAVPMCdTLNpPfqZ00jjuk2RwA1p90X3JCLwDcQCRhdbhJ
-	 GoZcdIogmyaQAMxNwuoYalx62jGWhDdAsiMJwkeqPD/Chdrs8vYaYExxIPPN52ZlqLuog
-	 CcckoZAf/AdXGHFCQ+RY9n7g/TcqD59npAhJ6bRVgK4PBubLPlh8psK+7ArIrEKYxgPzf
-	 /mPcBh0yi4iCfx7eC27zCAzFerJf3IGQYB8ttBUyGJz1tmAHkDZhhfpcyMmFRy8HDZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796546075;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yK1eIhqjzQdTqboc0oZCC9ym7fRLIWgULkkZd7uFblQ=;
-	b=mqhqoygPg1wInb510Y0Yug2rJZRw7qfimDcKGod8qgHIi91xaXIl0SXXFU81ftNWfxRy
-	 S77h/xHaWwatZcH4C3mCHqpPtWutBjcHcbF8ISmSoOEaSgRpto5qYm9Nltzl62V9NLWuk
-	 g/hJQ9thnyP5RyQIwJRwdkcFWWhhuJqG39qXOykKLkbeMkyAFCjNuH4+DKTanPp1tc0XF
-	 VH+WuY+UIeCJB3H3NQbhuhZnKrQ4CIZRP4OO66ynpyAXHbSvEzj+gZ24Uh7guydDke+67
-	 cl41Zl8uC9CAy3USWUj9Wc86hXkPGFo1w5ZQh6ub8+I2t91pOAUQdP+W+epmJv7eaCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i2DNZooQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796546234;
+	b=JWckZj44bHWPrG5UaqmoMju+1Hh6nnROD/LB0aSK58seewaxemzHOcD3gon/L1kZ3++8
+	 l6gjYddZvNQogd1M7YlEesOZ/EX0lDtgTy6LFFEX1MakSl0uBULsktYBObhMLBIUS1m67
+	 gsmCmS0+MxwTtbGxdP39T1k2ebeGUOHOnEY5ByWy8RlDQUIrPR7W8PiP6FFwdQVO5SL5a
+	 MUc7DKY8iKA8v8yumRlr99liEvKVaZQQrohDr06cdcLdLkJPATI0AhNIclre4rg1QFoDu
+	 rrD+9TZnwXI7sRdzqDa+GnDbCCYIF8fid3rxYs/gaDLUgjLKPp6YSmipS90lnoeFSKw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546234;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=wSc8tfS/ytY1w44B/lpyuOhaGFFMqBOjwZy5ZO4RgRU=;
+	b=4jDWEGxR2qdhAxUgun0BOt+Y3VNYik6f1neQatbEv3uQIFPj4yY/NxoXECdYJvyLdKj/
+	 5e4WO7xcYrbQ0CuhWacfAcR+KckERPPkSSQPpV+zCJ7kiZf+DQTdnqts6X7IujLiQGJ0N
+	 gvhgTZ6k/baHKJKr1hjV2qJnKV4g4FHnslA1TcVHEyHq2m8NK5W7FnOh4UOqrhzdtdAv5
+	 FyhjVku/40KzEkLFVy1GnrQSv3Tbwcz80Lc2TJKJ381S4+7esMCF+5UYBIo9nM7KAHQyA
+	 CmAkbSaq85lKRIgZVMFCnESqrsUBvnEJ+jngOYEH6FXyldNF3kWh5mTPaF/nE8oL2bA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=dmP+aRns;
+	arc=none smtp.remote-ip=212.227.17.12
+Received: from mout.web.de (mout.web.de [212.227.17.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956EB606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 956EB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32EFB606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:37:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32EFB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i2DNZooQ
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4fb5d96b3so31469057b3.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 00:34:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796546074; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qUaP8X3kA3cmod+aQUq+gwSh5PNY9jUzSFfKrTn7Xj2bVJtLS5q60RHvGIMHRqVX9O
-         Qyz/kwUrkB4i6vSgSJKkA+K9RlLsLAl/vS0Llw8vGkgIDpyfKCiGwQYlvI5eNPfZI6K5
-         4OKZ88knrWa1oSD8zlV2OyR5vw3YIqhvqwsPe/d1rxeZf7V6ZyPEyQD+2RS5vu8akhw0
-         Rq2UPJ9IMou45MUTSICb/gUwl2+2zZVYs+iyUS+Kh65Kv9LnSFBjUVpFjSVWbDUp/41q
-         TuB9fQA6QKZL0wbMPfswQJZaMYgc7ahkP2GpNAWHbMtqRexMR1zj12ogHKTFfUeicCQd
-         AU3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=yK1eIhqjzQdTqboc0oZCC9ym7fRLIWgULkkZd7uFblQ=;
-        fh=duChkFa/E2kWabgUefIiGPfQ6QToLSVTFmLa2BU06LQ=;
-        b=eIY5GAJKOAdSNrX48kzVzEcnCp3wyVKqckntSg/VV6q/Hlxm4Vtf+Sx4lvZi5au4g8
-         P3wOJxOrcS2NB6fYs2U6Yu16H5G64k7+024YUWcWRsSVdbQoobOWqsy+knGmjGs7lgzo
-         FU6c0bF2hWIBfpe8TcAPSv46IlGGjCgQbVckvzIvvwszgTwDbuiAwb1VUntNTaxlAcR6
-         Blw1oCHuyL7rsg84LKNJIakzN2Fz+YKSIL2lf9SN05CQqTfZFGMJCmNeZTdIdS19Cjgk
-         Jdw7tpU/t3AtPVzSkZkmpEiSAF4zNAcVJkHi1p+EtY3BoB8+LnwE07z2qvRTSbmy/efe
-         f4+w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796546074; x=1797150874; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yK1eIhqjzQdTqboc0oZCC9ym7fRLIWgULkkZd7uFblQ=;
-        b=i2DNZooQihxTODRW5PffYSaXRXNjQeOW5m7lmnVcarvb1mXzE9WTEYVvJurAd7TiCJ
-         0zULZUQ6TyR+OO9H4oRPlOzYyqmgRkO55/hX+TbqRUrP9bGpL5uqWHVNZoLigTpEEdLc
-         zwquprbTDmPId/lJ7ELS5jjeKys/wAw1k8qFyKNKeE3cx+k3Zfq3rcfG9U7aij13gRJW
-         LvhZWod05FSfKN8/7KqD5qylRhliA35cEp/Is9zxnoCuaBPN1XUn2MzSmqXSpmTee7kG
-         wQ6WzgMQRPgOdmIjFJpVYeyRArFBqrDCBlMsyqlTjF15qLcA9BEh63GqBllpz/tcT2J9
-         /asg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796546074; x=1797150874;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yK1eIhqjzQdTqboc0oZCC9ym7fRLIWgULkkZd7uFblQ=;
-        b=gCQFSYHig7u0B5APKR/ACsv0SDKRkMmwwdIOgIlV14XV1h1mET+NJi0p2JrntQdMxI
-         z/eLofi2UArm2BWniZmCOEEIyRn9bXlS2ENi2/cDVTK3J1Ne8c2rKaz//zP/sJBjNiRC
-         CZ44BKKaeeB36x8PeSExz3AbaJ8KVupU4V+LxtRNiQKkXXFm/QpKOIFv5d5d0bYmMlTN
-         B0zwrqsyoeX6ahFvIxMIzVptDsnhh8neBZiVIkH9iPp87f3gWNttiz1zv4Jr2ihdLMR2
-         JsSzgEWCDHbyvCJr6AFjy3urGk0vGNyYGixeJ/FJx6/AjdIQY43N0pQ4lJ7Lm0CR/MxB
-         4LrQ==
-X-Forwarded-Encrypted: i=1; AL+hErGR5W1I+CRJpcai5gPdQ7jRTos2b6uKF0Ez3Xpr2I1IPFLY52fZlNaCJ5OU0NRGcLLni0FTx/Ee8EFjdSM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsoudIFThyQez1TzwFahz8JMsL1XX+8sS39R/4vZ/yTQuHOyL3
-	kax9g02iuj/gXaMR8tV6tRy1KYYsiY856d/bWxNnf0X/VJuD6lN5oiXpOSiqjtq0XDNITtqoWDJ
-	PADlRrakQMMOeEJKqaQ9iREeDkozbT14=
-X-Gm-Gg: AZFdTZeI788E0Y5joP+0syDrGXrRyoQF4IQvtvFdqj10VFkTqqbHDLEbsFxxVKYqdnx
-	hUM5FirprIIBfOgIXR13Li4L1ermNtbExyoU4ghRvc9QmagQ0uwUOx8tjsu15MYwUq7/0nz7+Bg
-	XaPIc3w73skijACfAx+wkji9K+m610oUs3BdbP+e664BX6eKeqWU8wK8PTZO1ALhHh8IH8vXbJm
-	ZnuafqCfmsFNATUIutc7lz8UifZtju0PeqtjHOHm+HRFIlSa3e1fTjYrOKGw7nD8748loXvSjT/
-	z7xsaoeDtRYJ9gfbEfHQKH4BvT3Dk1uOkSiATRHo3bicm1gWW1c2w0tQJXuNmCTxWHzwioEPq4s
-	G4ALweCdGN2oFJ3yZSgTT3g+KPuRT2WkjdEtFqiSH/GwF5C7bv1RX+I7R3UtK
-X-Received: by 2002:a05:690c:9d:b0:8b4:c1ef:e027 with SMTP id
- 00721157ae682-8b5f5d02d27mr45762857b3.9.1796546074576; Sun, 06 Dec 2026
- 00:34:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=dmP+aRns
+DKIM2-Signature:  i=1; m=1; t=1796546231;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:avpMG/14kugXxCCe7I33Y9G7YXCR
+   ePwX1QitcYAkg/9NtNwOh0rmu2AsFUTI8raea3k4FAx6mWzmEA0dmysi8E4Qdn/fZdnkX1UoTJP
+   LhCSpSiDXDKXq0fubbFM0Y429knjN4ZMvhhSuE7ls73Kq/QDUyEmv8pLa+KSodW8GJ3tFhP/bVd
+   zKA8pCLw2R4ESsCxVd0m/1EBZZ2P2bbMvOqykTVF9FaRoSgqF+LF7hApvfUoAJ6mcfPzRv9W2MM
+   rEh4fx0Emr+YqGQox3dtwgOwTZYNDnyk75TYvTfJkOqwboF/g3Ty1+kXw9Qp2y7qdQAG3PCXxfK
+   YbTtHfpqm9nUUg==;
+Message-Instance:  m=1;
+ h=sha256:
+   D91T9eZ16t6Km+2XbhCj0kCg4iX47j5xmVHpkaxLq+8=:
+   wcVMK4Sr0vwzIVjshXJqawgJssW6Al+RA0p15vW/xJ8=,
+  sha512:
+   a5oUkNSg5MWhaj7bDk4RjHmauH3lKwqmy7jVCT9w0sCOUFYsBpbZxBs4k4SMtFR1SnFCy0SAJ6Sw4nL9pX0urg==:
+   N1IBQZuKT94T6mvEWC5xlw/IQHrE0MODgDukAYZnhG2WcMOC/NTKejYCOAiHaehDvWvsqVcd2Y3qmMGconUGXg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796546217; x=1797151017; i=markus.elfring@web.de;
+	bh=wSc8tfS/ytY1w44B/lpyuOhaGFFMqBOjwZy5ZO4RgRU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=dmP+aRns4Vimf/bukIm4amGOeyq97972dZ5b5S+LxIdOEGvGfjx+bsu2MsYjoAiQ
+	 YUMc2UlL0oVxvzF9pMuqJAZX5DYy8SsykrlZhsdP2ycvx9eDVNF2CRxsHlK7Qdc/P
+	 s1ut/F6wj+4LIXDIc2t6HbC8V69fWsfJrFnxrOuOVEosLuUp6uZWFZ4dFHtDAR3Bj
+	 JRpUU9x17Mqn05eeYwXCf9bolXWW2Js2dxnDeIR6UDg1jOOeGrtNNeuVUWJ6NSFdY
+	 w0LDjDNe2zqWNxHaL/Rc9dQsxbbqQkRhJ/rnsRrA5oMF8eOl4LFq/1TSyYlnMyWPQ
+	 PR8yBEOA8esXvgtZyQ==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1McIgY-1yAXsz23dU-00q7Ij; Sun, 06
+ Dec 2026 09:36:57 +0100
+Message-ID: <f029b3dd-359b-457d-b3c9-9da78b620de9@web.de>
+Date: Sun, 6 Dec 2026 09:36:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,164 +79,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202100555.3122236-1-gye976@gmail.com> <29badb49-7a4c-44af-be4d-f464e949452b@ursulin.net>
- <fe7eedbe-02ff-412e-91c8-f81e937b12d9@ursulin.net> <CAKbEznsUgT=n=eya3gk3d-RTft7FsDh+J2ANh0UNpgN-wgiwSg@mail.gmail.com>
- <b1106df0b2336466d8fd47241951b4d878d4f3db.camel@mailbox.org>
-In-Reply-To: <b1106df0b2336466d8fd47241951b4d878d4f3db.camel@mailbox.org>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sun, 6 Dec 2026 17:34:23 +0900
-X-Gm-Features: Aa3M54pYZoKLSuyaZ_jgfLG1TFS6837Yg9lJ7V2arGFo1U3EGSOY7-NAaC-Ujbg
-Message-ID: <CAKbEznuUBefS+dB5ZjaDMZYTm+YGz405TX36vDGY5wBtvo1CtA@mail.gmail.com>
-Subject: Re: [PATCH] accel/rocket: Parallelize independent jobs across cores
-To: phasta@kernel.org
-Cc: Tvrtko Ursulin <tursulin@ursulin.net>, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
-	Oded Gabbay <ogabbay@kernel.org>, Heiko Stuebner <heiko@sntech.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+To: =?UTF-8?Q?Jo=C3=A3o_Guilherme_da_Silva_Freitas_Lima?=
+ <joaoanandalima@gmail.com>, linux-efi@vger.kernel.org,
+ Ard Biesheuvel <ardb@kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
+References: <20261205184743.1195-1-joaoanandalima@gmail.com>
+Subject: Re: [PATCH] efi: fix memory leak in efi_mem_reserve_iomem()
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261205184743.1195-1-joaoanandalima@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:HvnPNC3LKZCJMRqenM61BmA5o0Q7VRIwOuY64cJLweDlsdtGldo
+ /pr6tm4THyPgTBCgV70t+3WMq4Cz+m6DiVAkRqvTH5X/Rml5A05eOFPCaI3DenCOktKmyLv
+ AForU+pMfSq7Tc/RAVAQntlH2b5785JxHDSRB38yyTwSNCJQGl6/3SaO6sjDOm4RqvnyQkm
+ E9lBG/IhgBXKuAlw9ixHQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:RSElpw/4sg0=;QwH+lijrLUR3kpTAQrtvMhF+Gsy
+ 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
+ 4Pc=
 
-Hi Philipp, Tvrtko,
+> Hi efi subsystem,
+
+Please take another look at information for the canonical patch format.
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
+cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n640
+
+Greetings are probably not needed there.
 
 
-Before answering inline, here is how I see the problem. Please correct
-me where I'm wrong.
-
-In short: the entity-to-scheduler step has drm_sched_pick_best(),
-and I think the job-to-entity step needs the same kind of selection.
-
-1. Why this need is new
-
-- GPUs so far: the hardware spreads the workload of one job over its
-  cores, or firmware assigns the jobs. So the software abstraction
-  could be as simple as one FIFO per client (the entity) feeding one
-  scheduler.
-
-- NPUs like rocket: there are N cores and nothing in front of them
-  that distributes jobs. One job runs on one core. So software has to
-  spread the jobs of one client over the N cores, and one FIFO can't
-  do that.
-
-2. What follows from an entity being a FIFO
-
-The jobs of one entity run one after the other. For example, 3
-independent jobs in one entity still run one at a time, even with 3
-idle cores.
-
--> One entity per core is needed, because jobs that should run in
-   parallel must be in different entities.
-
--> Each job then needs an entity picked for it. pick_best() can't do
-   this: it attaches an entity to a scheduler, and putting a job into
-   an entity happens before that.
-
--> The entity-to-scheduler mapping can then be fixed 1:1. Once the jobs
-   are spread over the entities, what runs in parallel is decided, and
-   nothing is left to pick.
-
-Tvrtko, you suggested giving all schedulers to all entities and letting
-drm_sched_pick_best() spread them.
-The above is why I kept them fixed instead.
-
-
-
-On Thu, Dec 3, 2026 at 6:09=E2=80=AFPM Philipp Stanner <phasta@mailbox.org>=
- wrote:
-
-> On Thu, 2026-12-03 at 13:12 +0900, Gyeyoung Baek wrote:
-> > > > In general, the problem with why a single entity does not work real=
-ly is
-> > > > that drm_sched_entity_select_rq() has this artificial coupling
-> > > > preventing run queue / scheduler changes while there are queued or
-> > > > active jobs in the entity. In the ideal world it should work.
-> > >
-> > > Scratch this, I got confused due context switching. One entity should=
-n't
-> > > execute in parallel to itself is fundamental.
-> >
-> > Yes. So an entity alone can't run jobs that don't depend on each other
-> > concurrently on the cores of hardware like rocket.
-> >
-> > I think drm_sched needs a new queue object, separate from the entity,
-> > that orders jobs only by their dependencies:
-> >
-> > - An entity orders its jobs in two ways:
-> >   1. the dependency fences of each job
-> >   2. the order in which the jobs were queued
+> I reading the code of efi.c and, is noted a small memory leak:
 >
-> I don't think that's a formally correct description. jobs within an
-> entity are always ordered as FIFO, hence point 2 from your list.
+> In this line:
 >
-> Dependency fences merely determine which entity is runnable.
-
-Right, I was wrong. The dependency fences only decide whether the head
-job can go, and the order is FIFO only. The summary above starts from
-this.
-
-> >
-> > - The problem is 2. Because of it, a job waits for the job queued befor=
-e
-> >   it even without a dependency, so rocket had to work around it with on=
-e
-> >   entity per core.
+> 	ret =3D parent ? request_resource(parent, res) : 0;
 >
-> Can you elaborate a bit more how your hardware works. So what other
-> drivers call their ring, for you consists of multiple cores, and each
-> core can process 1 job in parallel?
+> If ret =3D=3D 0, is success. But, if not is 0 (ret !=3D 0) ?	This patch =
+added a verification=20
+> to this case, removing res for evits a memory leak and return the ret.
 
-To be exact, there is one ring (drm_gpu_scheduler) per core.
-A core runs one job at a time, and the cores run in parallel.
-No hardware or firmware in front of the cores distributes jobs.
+Would an imperative wording approach be preferred for an improved change d=
+escription?
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
+cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n94
 
-> If my description above is correct, then it would seem that having one
-> entity per core is the right thing to do. Or do they then not match the
-> user(space) queues?
+Would you like to add error detection and the corresponding exception hand=
+ling
+according to a failed request_resource() call in another function implemen=
+tation?
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
+cumentation/process/coding-style.rst?h=3Dv7.4-rc5#n526
 
-Agreed, one entity per core is right.
-
-They don't match the userspace queues 1:1. rocket has no queue object;
-one fd is one submission path. That leaves two ways to spread the jobs
-over the entities:
-
-1. Expose one queue per core to userspace, and userspace picks a queue
-for each job.
-2. Userspace submits to one path, and the kernel spreads the jobs.
-
-The problem with 1 is that userspace can't know which core is idle. The
-cores are shared by several processes, and only the kernel sees all of
-the load.
-
-So I think 2 is the right abstraction: userspace only submits jobs, and
-the kernel decides which core runs them. The patch I sent does this.
-
-> > - 1 can express 2: if each job depends on the previous one, we get 2.
-> >   So an interface that orders jobs by 1 alone is the more general one.
-> >
-> > I also think drm_sched should provide this, as other multi-core
-> > accelerators need the same (e.g. the thames driver). I only did it in
-> > rocket to start small.
-> >
-> > Please let me know if I got anything wrong so far. Otherwise I'll send
-> > an RFC.
->
-> drm_sched is unfortunately not a very stable code base, so if we can
-> avoid a big rework completely re-conceptualizing the concept of an
-> entity, that would be kind of nice :(
-
-Agreed, I don't want to touch entities or run-queues.
-What I have in mind now is a small layer on top of entities,
-which holds one entity per core and picks one for each job.
-
-To sum up:
-the patch I sent implements the job-to-entity selection inside rocket.
-Other N-core hardware with nothing distributing jobs
-needs the same logic, so I think it is better placed in drm_sched.
-
-If nothing above is wrong, I'll send an RFC in this direction.
-
---=20
-Thanks,
-Gyeyoung
+Regards,
+Markus
