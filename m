@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796529292;
-	b=zit/l4Zs3w4ka+7XRY9LvCRSjuxcYxwUFEL7y96U96mAbCaNWx9RcVMD3Vzq/klCPuvA
-	 UHwUj6s1H8CXc+mKV/kR1/HwJwUn0SNtm9V2QGRukT8YndH08DGFeLB7uG1SV3FL9Nq2w
-	 MCDW+DbVqQPS7pwyQJtbGr6NVuIrW2boEQnFub7RvylY62+rncQ2nZe03Xjho9q+mJGQO
-	 zlqO/qVEbUku+7b4vqDb+muqy5qhg5d8Rf88NKulO6PDSYCsYXWe/9WqV1a58OFgTadR8
-	 9PCtAV1a7rRbiXwNJDf8JjUmnYQqPfH9CcxPXAuYrfz2EMQIxmasEGfSNRvDKUs1g5g==
+	t=1796529320;
+	b=Ol/QdLvPx91GNK82gcdsN0KqJ+iuLS+4NNhVVIk6hMrHigGvvh/OB9yZPe82Xnyujenk
+	 HJbb0L0t7Nu3658vC5hISAClnD3u5IDajK7D8WQ4Zu7yiJO0yItpRD5+EGaf7JP5nt6WH
+	 TJyDYLmTQT+DBM9eHJO8o3DSoBMr20d+OaB0XgvE4+lohW7CDtbY3CESOlZjQ1L3TtBEZ
+	 WdzXU+6OU6No/nKKT1NaAOx5jaW5PdyxKqEzINDg6ElIkcvIUkAOnz5+dpJvHRvUsBfB6
+	 wlsvcruUqJLBjXJirsLYuYRwevultxUFIPOYVIrYowiROcz38qfsAgCeUlr6/yTKc8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796529292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796529320;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=cE+yEgdMFtFHaGJaWLZ0+anj+KxY6U6L8dS1twsf7bs=;
-	b=HW4a5O7iEZwQKeqPYRHNGms+I5zjXnyc7aYukeK6WWUYzXtpiDvORCoZWNHNF9XoSdY0
-	 eCqYJyNcaTeM7FVmonDlc32IkUro5/mpYmhTlFuHsCYLmlr4LsXCga7/ESwvyJBpDpuwV
-	 i/rc6oVCXxqDRw1aKJ0iKVKu8goO0WhNSHEl/0fHCDXEJ7Nvzv1b/38UPDJlqqjFVofoQ
-	 vzLGMC10RcyauohKSvcbfAuptx4L5X9TJgTAGFoGMLf7sfCZpCEG158SJQxnpFlDG4y/D
-	 9n+sj+/mBQRN97QxqhPyiSrBKiYqKbeLcmnW8IrHM0jngkhDs5Dl+z9Nw2EEeiKB67A==
+	bh=hc+e8ibP2ASqMJHhXdcTSlj3qHPQ4e2NKKu4f8CQWso=;
+	b=sc67aOhqnNDwZT/fQAemPnH6/uEfCiWe7kEDRxEzFC2fi0igN1uEryE759n2jtiJcyhk
+	 TT+ViwLgjmHgeZh+7KID0N8OAzd2ANXUnLm5bML15gur0QV8P4ZiBUystTDlaJ7yyN0fm
+	 jxVAVJiyNUFDfTTzyjMRs8uTzWqoc6a8KoqhEI3ANIDB7jos+Wgfdb5IR12+xfneGhGF8
+	 W8B+Wyznbm5rvT1tkQM8fs7KH7Hi9KTCWt3utbxiAZN1qUjBsPWsKDZEiOlVnZaYj7hzX
+	 fclGnStTSLLfFhECvfZbcKBq29prDs2eiPU+SQxYpm1uwd7YO8+QnP0RkgK+EOLfdzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jb1glzVs;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ncrq+o0k;
 	arc=none smtp.remote-ip=209.85.160.199
 Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5625606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 03:54:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5625606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0346E606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 03:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0346E606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jb1glzVs
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55db3f05536so53550121cf.3
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 19:54:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ncrq+o0k
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-544019b1831so40732111cf.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 19:55:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796529290; x=1797134090; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796529319; x=1797134119; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cE+yEgdMFtFHaGJaWLZ0+anj+KxY6U6L8dS1twsf7bs=;
-        b=jb1glzVsdAkKILqcjvUvDNVQfNBuU+Ksy8tdoNYEwXHe/1GoV6n3dXC/LGZaOTP4Rp
-         Yi/tPb1fvo7Kf3tVnoFA2ybkmoFuqkHlTYGOrOoZZKD/OwCoUGKWk8VN1s2HgbaAfZu7
-         jlM2+5Ked6dAQCL3KPNZMJKHpDqNZPCJO6Ow0mttY4VsTH61TVdMBsNeeCg2F53WBPqc
-         Yk7PxeCXJjLj5pKmbcFSfbsjanCrbcLPhwgZqR2yr+jYfrMBGYs1/dEgh7f8qWmlzKIz
-         BpDelwmaQbvFsuNYX/fcRZQmOj22L0ZfncsWk+GYOoW9Ff2cahPXwuXDSFDSJrrFoPZf
-         QxAg==
+        bh=hc+e8ibP2ASqMJHhXdcTSlj3qHPQ4e2NKKu4f8CQWso=;
+        b=Ncrq+o0kwsA7NtHfgBjPZejR7A6/F+RBX2RYtKOtolNimJo0whdqpPOE89huYr6Hw3
+         sNSVhSF0ZBltxjhWNvawsB3gk3T0mEvC+zxCP/BcfeLFM6FfXBimtl0s+9P8JnbmdIBR
+         6VoCCvaLcR89WXfubHhBHwMFfhZnVynxekHXH3Pydm1dAFj1K0fTTO1Mc7GUtD7QP7uz
+         b0uEWpaWdje4geAcc+mlO3Ca8gjmFb8PFqJGEvdedYJtn+x3ZVKE510QCYq8I9x6JPBc
+         nlORV7HpQM4qKj0ZmFB+hYcWAHPMUgQiXq16kT6R9H/quA1M7TPuUZ5J7C4RUgpWOufz
+         W0hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796529290; x=1797134090;
+        d=1e100.net; s=20260707; t=1796529319; x=1797134119;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cE+yEgdMFtFHaGJaWLZ0+anj+KxY6U6L8dS1twsf7bs=;
-        b=SWHiBUGWbhAG3uCqUl9emx58hK0EI87Khte/mjShWrB+YHhrnAI+o6UY2QhWN2i5yX
-         wMQNXDf9mWvFihyQ541keI00WsJmEjdxBwIqm4CBjA5MaX+MCy0yeWTYF9oUnqztH1c3
-         vBPY7ZUPwI5XtX3b70zz1BaUgty3T6/kqPmLL7X1zuGxeJG9/rf6OlI3n3E/4NSqTfYB
-         Gvr39DKtH4Ta77PVXvpjMoYfS6dPwPLaXVVPmWQlheOkKrDekkIeqtdJd/4U8bq3kmyW
-         inoxhM6u3uGkOC2aPNBqVUTz0zUR0cLTvsopqgGG8P/1I2GvRrSdNpEr1DfLQ1MJWuGC
-         VrGQ==
-X-Forwarded-Encrypted: i=1; AL+hErGjRHTdT0k6r3yLGmHpYbOFQbDTg59PKzvu4oOrKpZTuh5u3zaBVRe6Yw3d1S5OCCNNM9JJ7fzpaXrlAW8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/S6LD/60BQuYzNYquN7KsbxEQFsIvhHgTBUAb8VQeRjj6dCaop
-	g1fumET8BV700vcBJGN1X39f6Gs92eaT42A62t9hrpo2Zg5z4MeITUz9fO5xFZrX3eJM1DxvGjj
-	wH1FJcsOp5Q==
-X-Received: from qkss29.prod.google.com ([2002:a05:620a:81d:b0:946:7d9:9d53])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4147:b0:93f:2aa8:c555
- with SMTP id af79cd13be357-94a82dffc1amr1008533485a.57.1796529290383; Sat, 05
- Dec 2026 19:54:50 -0800 (PST)
-Date: Sat, 05 Dec 2026 22:54:49 -0500
-In-Reply-To: <20261128165206.3248835-3-julius@bairaktaris.de>
+        bh=hc+e8ibP2ASqMJHhXdcTSlj3qHPQ4e2NKKu4f8CQWso=;
+        b=hOX1Xv/4n2CJ4YcJ1TP9WvFk3/pPfSKEFMQ0ydvaRkaUbesKgH5uReDLWD0Ng5af/7
+         J4ldsYuHl7tB58RYRIaW4Yhd9jivkab+ksTNse9Ksy4QYaynXtkkGlpYZJupIZhCB8uk
+         RG4OW20DVo6hvc4YdRVy5o0AKtIW70lZEGMyYD8UfpQ+5H4CFAz3fsDW3pmpnA5rd/cW
+         Pb+L3C6EDcKesD4ynHEQ+wJzjdC+ulvlx6bsU6S01G3q2VXU1ljSiDV2lNmptRUQ95Dm
+         hCs1CN+Nz5IwQS0fLUtfsPdse3soHoxRmGB6ONES0IrqOy05yEzuMYSyZUD0HSzBAbJ1
+         2Lbg==
+X-Forwarded-Encrypted: i=1; AL+hErHrhc4rHLcac78gZ2DV2cgYNq5baAUncJkBgViLE77IGW+nuzSKUnHr6y+0M4H//k4QZYc8SjTc7A7qnIE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8o9i/QUdA5xT4lJgleiZMf4WKapAN/jXMuRb10byqHxkwoe+CS
+	Z7xlJ/znzU1LI0ggMnM2LAhcjs7sdgM8azXUrD1lNWEkvAAGXQz9IeAlSDPBipGs/HOuE97hDSD
+	4O7D/8MzIJw==
+X-Received: from qtzz17-n1.prod.google.com ([2002:a05:622a:ab11:10b0:55e:2e27:f6b8])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:5448:b0:55b:df9e:369a
+ with SMTP id d75a77b69052e-55e3859885dmr100642341cf.11.1796529318731; Sat, 05
+ Dec 2026 19:55:18 -0800 (PST)
+Date: Sat, 05 Dec 2026 22:55:18 -0500
+In-Reply-To: <20261128165206.3248835-4-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,10 +78,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261128165206.3248835-1-julius@bairaktaris.de> <20261128165206.3248835-3-julius@bairaktaris.de>
-Message-ID: <willemb.31d0813aae567@google.com>
-Subject: Re: [PATCH net 2/6] net: dsa: tag_sja1105, tag_vsc73xx_8021q: read
- the bridge once in xmit
+References: <20261128165206.3248835-1-julius@bairaktaris.de> <20261128165206.3248835-4-julius@bairaktaris.de>
+Message-ID: <willemb.460768b100c@google.com>
+Subject: Re: [PATCH net 3/6] net: dsa: tag_dsa: send a marked frame of an
+ unbridged port from the CPU
 From: willemb@google.com
 To: Julius Bairaktaris <julius@bairaktaris.de>, Andrew Lunn <andrew@lunn.ch>, 
 	Vladimir Oltean <olteanv@gmail.com>, netdev@vger.kernel.org
@@ -95,61 +95,69 @@ Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
 Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
 Julius Bairaktaris wrote:
-> A frame received on a port that offloads a bridge carries
-> offload_fwd_mark (dsa_default_offload_fwd_mark()). A tc mirred redirect
-> or mirror, or an nft netdev fwd or dup, from that port to a standalone
-> port of the same switch keeps the mark, and vsc73xx_xmit() and
-> sja1105_imprecise_xmit() then look up the bridge of the standalone port:
-> dsa_port_bridge_dev_get() returns NULL and br_vlan_enabled() dereferences
-> it, in softirq, for every such frame. The same happens when a port leaves
-> its bridge while a frame that the bridge marked is still queued for it.
-> Both taggers also read dp->bridge twice, once for the device and once
-> for the number.
+> dsa_xmit_ll() sends a frame with offload_fwd_mark as a FORWARD frame on
+> behalf of the port's bridge, with the bridge number taken from
+> dsa_port_bridge_num_get(). The port need not be in a bridge: a frame
+> received on a bridged port keeps the mark through a tc mirred redirect
+> or an nft netdev fwd to a standalone port of the same switch, and a
+> frame that the bridge marked can still be queued for a port that has
+> left the bridge. The bridge number is 0 then, and the frame goes out as
+> FORWARD from device dst->last_switch, port 0, instead of FROM_CPU to the
+> port. The function also reads dp->bridge twice, once for the number and
+> once for the device.
 
-> Read dp->bridge once. When the port is not in a bridge, it is a
-> standalone port, so send the frame in its standalone VLAN, to the port
-> alone, with the PCP of its TX queue, as for a frame without
-> offload_fwd_mark.
-
-> Both drivers are fixed in one commit because they share the mechanism.
+> Read dp->bridge once, and send FORWARD only while the port is in a
+> bridge; otherwise the frame goes FROM_CPU to the port, as a frame
+> without the mark does.
 
 > Found by an LLM review (Claude), and reproduced in QEMU with dsa_loop.
 
-> Fixes: b6ad86e6ad6c ("net: dsa: sja1105: add bridge TX data plane offload  
-> based on tag_8021q")
-> Fixes: 6c87e1a47928 ("net: dsa: vsc73xx: introduce tag 8021q for vsc73xx")
+> Fixes: d82f8ab0d874 ("net: dsa: tag_dsa: offload the bridge forwarding  
+> process")
 > Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 
-- net/dsa/tag_sja1105.c:221-224 (sja1105_imprecise_xmit):
-   When skb->offload_fwd_mark is set and !bridge, the new fallback inside
-   sja1105_imprecise_xmit() immediately sends the frame through  
-dsa_8021q_xmit()
-   in the port's standalone tag_8021q VLAN, bypassing  
-sja1105_is_link_local(skb)
-   in both sja1105_xmit() (lines 289-295, SPI management routes via
-   sja1105_defer_xmit()) and sja1110_xmit() (lines 320-351, in-band control
-   extension header/trailer). SJA1105/SJA1110 hardware matches  
-01:80:C2:xx:xx:xx
-   and PTP 01:1B:19:xx:xx:xx (include/linux/dsa/sja1105.h:22-26) in its
-   management filters, so link-local or PTP frames carrying offload_fwd_mark
-   (e.g., redirected from another switch's bridged port or bridge-forwarded  
-with
-   group_fwd_mask / PTP multicast right before port leave) must take the  
-control
-   path, not dsa_8021q_xmit(). Fix cleanly by checking READ_ONCE(dp->bridge)  
-in
-   sja1105_xmit() and sja1110_xmit() and only calling  
-sja1105_imprecise_xmit(skb,
-   netdev, bridge) when bridge != NULL, letting !bridge fall through to the  
-normal
-   standalone path (which also removes the extra pcp parameter).
+   net/dsa/tag_dsa.c:143 (dsa_xmit_ll):
+   The new guard `if (skb->offload_fwd_mark && bridge)` only verifies that  
+the
+   egress port belongs to a bridge; it fails to check bridge->tx_fwd_offload  
+(or
+   bridge->num != 0). In drivers/net/dsa/mv88e6xxx/chip.c:4008-4010 and
+   3071-3077, mv88e6xxx_setup() only sets ds->max_num_bridges and
+   mv88e6xxx_port_bridge_join() only sets *tx_fwd_offload = true when
+   mv88e6xxx_has_pvt(chip) is true. On all 7 non-PVT mv88e6xxx chips  
+(MV88E6020,
+   MV88E6071, MV88E6095, MV88E6131, MV88E6185, MV88E6220, MV88E6250), a  
+bridged
+   port has dp->bridge != NULL with bridge->num == 0 and  
+bridge->tx_fwd_offload
+   == false. Under the exact same tc mirred / nft netdev fwd redirect from  
+any
+   bridged ingress port (where dsa_default_offload_fwd_mark() sets
+   skb->offload_fwd_mark = 1), dsa_xmit_ll() STILL takes the DSA_CMD_FORWARD
+   branch and sets tag_dev = dst->last_switch + 0 (dst->last_switch),  
+tag_port =
+   0, impersonating physical switch dst->last_switch port 0. Additionally,  
+during
+   dsa_port_bridge_join() on PVT chips, dp->bridge is published before
+   mv88e6xxx_map_virtual_bridge_to_pvt() sets dp->bridge->tx_fwd_offload =  
+true.
+   dsa_xmit_ll() must check bridge && READ_ONCE(bridge->tx_fwd_offload) (and
+   bridge->num != 0, with WRITE_ONCE() in dsa_port_bridge_join()).
 
-- tag_vsc73xx_8021q) net/dsa/tag_sja1105.c:282,313,  
-net/dsa/tag_vsc73xx_8021q.c:19:
-   Same root architectural gap as Patch 3/6: tc mirred and nft netdev  
-fwd/dup do
-   not clear RX skb->offload_fwd_mark on egress redirect, so redirecting  
+   net/dsa/tag_dsa.c:139-143 (dsa_xmit_ll):
+   skb->offload_fwd_mark carries no bridge/hwdom identity and is overloaded
+   between RX ("already hardware-forwarded in ingress hwdom") and TX ("bridge
+   requests TX forwarding offload"). Neither tcf_mirred_to_dev()
+   (net/sched/act_mirred.c:254-335) nor nf_do_netdev_egress()
+   (net/netfilter/nf_dup_netdev.c:17-41) clears skb->offload_fwd_mark when
+   redirecting/mirroring to egress. Consequently, redirecting an RX frame  
 from a
-   bridged ingress port to a *bridged* sja1105/vsc73xx port (e.g. in another
-   bridge) still enters imprecise bridge-wide TX forwarding (or returns an
-   untagged/wrong-VLAN frame
+   bridged port on br0 (or any other switchdev NIC) to a bridged port on br1
+   causes dsa_xmit_ll() to transmit DSA_CMD_FORWARD on behalf of br1  
+(flooding
+   and learning SA on br1) instead of DSA_CMD_FROM_CPU to the target port.
+   Clearing skb->offload_fwd_mark on egress redirect (while keeping tagger  
+RCU
+   and tx_fwd_offload checks for concurrent bridge leave) fixes the root  
+cause
+   rather than only standalone targets.
