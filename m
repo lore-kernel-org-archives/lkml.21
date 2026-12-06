@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796516067;
-	b=thrr977kxqsD7t1x+iNOwPFZkSVIc35i+P9U/z63LnNz2ENj1yxXPFSJa9xM3sgDUAW6
-	 8faPMfgVHBaVOzxX1hBWLqAbFGaSa7XaeTpgGuwx5KKnoXWwlNscMfQAsgc+pxrNgv830
-	 jf0Gc0cr/8qtzVMypVzZUxsfsTBj45h8LCFSK0tlk80g9AR6O0nSZvqBmB+iNrubFD+LE
-	 j8ElDEqer4XorJKAuHiipnqyPaq41Aw//zZyI33+wuLjoiaIFiZHFUmybq892SVId9dG7
-	 Z+emGJg9RxNQBMILW1VsljsHot3808JW26HT7BCTBkVc/Zhm86vep1elz44fvblqoSQ==
+	t=1796516329;
+	b=3aA9vbh00lCEQvtIGDquL1vv60Ie7pYUHNymH47SBz0HsPTmaXYj8x7Hgdms7xQmEaen
+	 7vrF6z9OWVRAY1S90kfBtIMguCvRVcVf44cYxFiCTJZELU4kMMsP2tVIj9DpcJdVwIBl/
+	 DfxXu0OcJjFVkqyOSmdyR8BOfmvXjBDJmVgLhu4z//isGUupsMqUzON4qDZ4OuKidxMQp
+	 PCoXTMO6qYTJ0qWcIaVsvr3iz+t9/73KGhPICc5oObSFq7g13gJNI2Xn/ThoZfeS5KYxg
+	 EKRlrP5/yQT5hWsOmPR5P8+En0ZYgGf4TJ6zb7V+QYm9afP5LAOPagW25tx4TEyIZEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796516067;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796516329;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xNjvrE8UbFbN7KyRJDhnikRl2zSUp4dw0f6d3zBB/0E=;
-	b=f26JvtwP5o209EbEmdYxQwJ7hL2UwO0nXbV9EV6XRtxhYZfiKl5jLRD35dXgaA6CLGph
-	 bk0sosnBbmnPfL2kvp9ylnFWzWqh0s7eK9GeN52MH2BM1DLobwysjIWKX2OFg4deskQ/f
-	 EXVDk0RlfKZi+3MeKRGlL8gTRikA+bbYVfsadJcjlWpVg2EZ81A5UnFB5eG6jSoQHZ+lm
-	 I55BRU/6xtJ9u0cjRPKocA2aHiHz9IxaYCXyra0CM0HQwS/J0pBCHZyiv+c0XLWGnr7O6
-	 rID4/V7TYv0pS/WXVjz4pYEDmvGzEAEMFS/JLQh2ah2sHvopOdKA9pjEZaZOHt1ocKQ==
+	bh=EilV/TMcqjvBlQT88o3qZjTkAySrDu5JMGwpjDbuCRw=;
+	b=MqY2qAuIc5OMnqFZ8yXgi7GrF2x6xtCxr3i1Ddg9PjKn7mNvTM41UQUKMDU9jflfwcNL
+	 Gu6g4GHsNSwqmcBJGLx4fMcvjfYmlD0eHbmg/mbydRZ5RPEjeKyp98KrZJHumjljCMULQ
+	 UD6EDh9m62k4CMIo9hg0eXW3AV+RNnY/tnyqib4xoe49C8FhHat+OFQWD1U64Ad22VXxr
+	 8DR75CS/ZxBxKiSXYDq/MhPkpNJ8rNLcpGCc+c/zPT6rXI5ZUTzKVS/0lnMyv2j4lTZvo
+	 oSqpvI1ilzMQvukF//jbxxvIdIc6u5pOy8fZYcHXpsxHbgZ1YNBWOfeUce63u3GZziA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deWHHDjz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="h/PJ6Pg5";
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9866F606A31F;
-	Sun,  6 Dec 2026 00:14:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECEA5606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 00:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECEA5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deWHHDjz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5F551F0092B;
-	Sun,  6 Dec 2026 00:14:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796516067;
-	bh=xNjvrE8UbFbN7KyRJDhnikRl2zSUp4dw0f6d3zBB/0E=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=deWHHDjzAwH/hYtE2ZBwPRLUQcqdQINf5q9uOVpPcLTG5wdAiHBPR+H5x7syGGIiX
-	 BW8lkG9zsGcAELMY33SvzDFh3Z+pwSAdDXM2BBzhZULoGIANBZPJtSDk3XEMy4KUH3
-	 U1heTZao33bm/ogZPMiOpUpg3VWU/z9fMLdnFZn8/gyZfLQFMJKHBnQ17yG1B1TIWi
-	 PJ/iaSou1cSUsrojMNkDVD6JI8l6UohKXZE+cOvVLK1YaWdOlfoTYgqCKL/HMbx4wU
-	 9UV0F1tzVVZ8n5ay0aSd2kPvLvTe4QFbNrGNLaKElyYDZ8YvDWm8CxGWQq6QULNyPo
-	 ZzxzR7UKIs95w==
-Date: Sun, 6 Dec 2026 00:14:22 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
- dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
- joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
- u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- akhileshpatilvnit@gmail.com, akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <20261206001422.1e54c47b@jic23-hlaptop>
-In-Reply-To: <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
-References: <cover.1796211342.git.akhilesh.patil@linux.dev>
-	<8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h/PJ6Pg5
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso5195433a12.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 16:18:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796516327; x=1797121127; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EilV/TMcqjvBlQT88o3qZjTkAySrDu5JMGwpjDbuCRw=;
+        b=h/PJ6Pg57TPLY3pXLcWGeDupdvXJmcrENmDQYr/rONvRIF/b7RXaVN1e2FJyFwkW9F
+         y7SIERH34HLPysp/I609f9TGdlfb+JoUUZuNNq2JXFcKCWOJgohq9WEbyGmYV5Y8E4AY
+         IVairvE5lXObVIymeqJe4L2W8w5tbE2CLjD2afhQttVsr+P2v537d3F2Zy85uDsULa/K
+         0l1rVOj9t8MNfORxYzcrRinvT8/YVk9EunkdPVFjzGS7mHV/tpYG8gbB9xIsXvr9XTqZ
+         2N3yykoNiV7MvNyjuYKDcEAicjElpfnLBRCHLkVme6nfyMcbZj2OkmGue452VIvE036Q
+         LWFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796516327; x=1797121127;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EilV/TMcqjvBlQT88o3qZjTkAySrDu5JMGwpjDbuCRw=;
+        b=ckKzYYCGvFRN60Fpf8J8MXqrU+E1a2Slb1GYKO4yZnbIEnOPDuvpQX+Opc8zLk+HVX
+         1cJHSgXDfTM9vIdRRyg6iIik7SzB3zVES6xcgV/aMHX2pknUxuE6Yj7eESLQCElQohEs
+         Iq7VlhN3V776zVH9uBid2pA+W1f3J1/E2/DZaj8YEqVR+YLU2DEdclSr0AmYvwh3E111
+         Wwzcmmf5yrUHGxrT02Ksz2Qz6hVFzRJp6Lfw3bkq9s6cxGV7S6OaC80+jbFVOLJ0kznb
+         0/FgglRaTFoYOod/3LN6mo0Fki8PB+OqIwX+TdqANPe9u3fyWmNiToi6N3tBq0N9dpsR
+         USRg==
+X-Forwarded-Encrypted: i=1; AL+hErEgXt/NHUHRTYRvtecinqekbDWKfYSvnoP5LEWCaouNMao6EFAhG/kFopS/MUm+0u0ZVWb4bGFcO0cX94M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9T/ZgveepbCyoqiAUug0sHPMX8LWUYenxb14v7nvuo4ideHOek
+	uwI1RmS85N1D0o0sxmL5xBMUbz54Z0rkfGIEUaiTsHURiIQTjf9UsdiF
+X-Gm-Gg: AZFdTZcuHP8YJNaRyTEq242uKjfqAAktEI5ugQPPA731nuWxnzy5KYCNxcKWPr98BUd
+	hz0stiBX9v+6bC3nb++S6HwydzYOWg4DAz/MehUgRGKplG2PbeP4nZ99XmnK5tgXCDjQZYi/jvL
+	AuUBAJuc8t6tgU0VamQYfg6SABOb0XpCRJfcN4UdDROdF9wGN21bhLW6yodGJdh+wNrGs4BNPxY
+	kxzVT1Gwwh2BLNclmfXUiiiFd9E6NfCjgug53dgw3DdKz+X4g2UfVGP9yy7GwTbqO3y5Rdqe06v
+	dxZg8OLJWAY7L4xV0F/BnEsCllkeK60ole/P19OdqehnPOMAWUBAhVDhsyt9XL9ROWInHpoOw/3
+	tdyhrbv/50f62tYS+KxvXx/70STr9PrD6DbW+hPiyYWiQ5nj0neujSFkPSrCUjBCxYdcEUcxHvF
+	r/SGQI3bGjDlS8vgj4yFh+WH7sNifJCc9ayagKNSWHepDwGLHHvk7OOKnuxg76oCLTyt+aqkiqq
+	bWlHUll0xz0L05RlKCJNn0VTy2u4jYt4AocX3m3Mjex2oPHqQXUC3/mqPAe7tMwJAFh8VqaG6BX
+	nhg+XLTSJY4RO5nEzVRYUVmw8v4oOvrx8oc4godKhohAXBJCetNJBakebQsztuNk7bMXdmhdETF
+	EHSwb2/yzLYm/bw6kdxCkW8sDhU50IWhrUwufzvpFb6FnkjU5Ys5ZCzCDkn8ia2tP0Z/pwgB3S6
+	0bqZg2W9wdyvawgvI8IgWAHlhUD/Lw/uyGd/fdmtHiJKE6X50lO2c/GZoLxG0mQOQYeQ==
+X-Received: by 2002:a17:907:72ca:b0:c52:51cc:db8a with SMTP id a640c23a62f3a-c52624b6a59mr456987166b.20.1796516327281;
+        Sat, 05 Dec 2026 16:18:47 -0800 (PST)
+Received: from Mac.localdomain ([188.146.22.246])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b724esm290077766b.42.2026.12.05.16.18.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 16:18:46 -0800 (PST)
+From: Mateusz Sikora <ms1qaz@gmail.com>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mateusz Sikora <ms1qaz@gmail.com>
+Subject: [PATCH 0/2] USB: serial: ch341: fix character loss at high line speeds
+Date: Sun,  6 Dec 2026 01:18:42 +0100
+Message-ID: <20261206001844.14858-1-ms1qaz@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,99 +98,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026 12:25:22 +0000
-Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
+The CH340 has 32-byte bulk endpoints and with the two read urbs used by
+the generic implementation it loses characters at 921600 baud as soon as
+completion of the read urbs is delayed by more than about 0.7 ms. Two
+endpoint-sized urbs, 64 bytes, are far less than what other drivers keep
+queued: 1 KiB or more for cdc-acm, 1 KiB for ftdi_sio and 512 bytes for
+cp210x and pl2303.
 
-> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> Use serdev interface to communicate with sensor over UART.
-> Implement read co2, get software revision, get instrument number
-> commands.
-> 
-> Tested on TI am62x sk board on UART5 with 1200 baud rate.
-> 
-> Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
-There is one bit off feedback from sashiko.
-https://sashiko.dev/#/patchset/cover.1796211342.git.akhilesh.patil%40linux.dev
+Willy's earlier fix, which used 512-byte buffers, had to be reverted as
+these devices do not send zero-length packets [1]. This series instead
+lets drivers use more read urbs and makes ch341 use 32 endpoint-sized
+ones, 1 KiB in all, each still completing with every packet. WCH's own
+out-of-tree driver [2] also reads in endpoint-sized urbs, four of them.
 
-I think it is a 'yes but we don't care' case but please take
-a look and confirm if so.
+I found this on a Raspberry Pi 4 (6.18.50) recording ESP32 boards at
+921600 baud, and reproduced it on an x86 laptop (Ubuntu's 7.0 kernel),
+both with the in-tree xhci-hcd, by creating and removing Docker networks
+and containers in a loop; on x86 the largest gaps correspond to about
+7 ms of data. Lines lost by a CH340 receiving 24-byte lines, per run
+(about 220 seconds on the Pi, with two CH340 devices in each run and two
+runs with 32 urbs, and 180 seconds on x86):
 
-Just a couple of other small things to add to Uwe's comments
+                    stock      16 urbs    32 urbs
+  RPi 4, 921600     392, 398   -          0, 0 / 0, 0
+  x86, 921600       436, 335   13, 6      0, 0
+  x86, 1500000      703, 681   237, 279   0, 0, 0
 
-Thanks
+With continuous iperf3 traffic through the bridge instead, x86 at
+1500000 baud lost 74 to 127 lines per run with the stock driver and
+nothing in three runs with 32 urbs. 1 KiB lasts about 7 ms at that rate,
+so there is little margin left there. No read urb completed with -EPIPE
+in these runs, so this is unrelated to the stalls reported in [3].
 
-Jonathan
-> diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
-> new file mode 100644
-> index 000000000000..a77dde636ea7
-> --- /dev/null
-> +++ b/drivers/iio/chemical/acd10.c
+Bursts of 32 to 128 bytes followed by a pause were held back for 200 to
+800 ms with 512-byte buffers, while this series delivered every burst as
+quickly as the stock driver.
 
-> +struct acd10_state {
-> +	struct serdev_device *serdev;
-> +
-> +	/* Lock to acquire during CMD/RESP sequence */
-> +	struct mutex lock;
-> +	struct completion buf_ready;
-> +
-> +	/* Single buffer to hold tx and rx data */
-> +	u8 buf[16];
-> +	u8 buf_idx;
-> +	u8 rx_expected_len;
-> +
-> +	u8 sw_rev[16];
+Hardware flow control is no option on these boards either: the CH340 is
+soldered on, and its RTS output drives the ESP32's reset through the
+auto-reset circuit, so with CRTSCTS set on a LOLIN32 the board was held
+in reset.
 
-Noted below that this is only used in one function, don't
-store it in here. If you need it at all, it is small enough to
-have on the stack.
+The series is built on top of usb-next with W=1 for x86_64 and i386
+without warnings, and the tests ran with the same changes applied to the
+6.18 and 7.0 kernels. I can share the test firmware and scripts if that
+helps.
 
-> +	u8 inst_num[16];
-> +};
+I used an AI assistant (Claude) to help track the problem down and to
+draft the patches and descriptions. I've reviewed and tested them
+myself.
 
-> +
-> +static int acd10_get_sw_rev(struct iio_dev *indio_dev)
-> +{
-> +	struct acd10_state *drv_state = iio_priv(indio_dev);
-> +	struct device *dev = &indio_dev->dev;
-> +	int ret;
-> +
-> +	guard(mutex)(&drv_state->lock);
-> +
-> +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_SWREV);
-> +	if (ret)
-> +		return ret;
-> +
-> +	memcpy(drv_state->sw_rev, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
-> +	drv_state->sw_rev[10] = '\0';
+[1] https://lore.kernel.org/all/20210824121926.19311-1-johan@kernel.org/
+[2] https://github.com/WCHSoftGroup/ch341ser_linux
+[3] https://lore.kernel.org/all/CA+ycdsQ-k3ZnN9t9x4AeVRPgmT2eFWkOzHVChbaPY0ogJEcO6A@mail.gmail.com/
 
-No point in keeping a copy around as only used for this print.
+Mateusz
 
-> +
-> +	dev_dbg(dev, "Software revision: %s\n", drv_state->sw_rev);
+Mateusz Sikora (2):
+  USB: serial: allow drivers to use more read urbs
+  USB: serial: ch341: use more read urbs
 
-Can you use
-	dev_dbg(dev, "Software revision: %.10s\n", &drv_state->buf[ACD10_FRAME_DATA_START_IDX]);
-to get same result?
+ drivers/usb/serial/ch341.c      |  1 +
+ drivers/usb/serial/usb-serial.c | 13 ++++++++++++-
+ include/linux/usb/serial.h      | 10 ++++++++--
+ 3 files changed, 21 insertions(+), 3 deletions(-)
 
-> +
-> +	return 0;
-> +}
-
-
-> +
-> +static IIO_DEVICE_ATTR_RO(serialnumber, 0);
-> +
-> +static struct attribute *acd10_attrs[] = {
-> +	&iio_dev_attr_serialnumber.dev_attr.attr,
-> +	NULL,
-
-No trailing comma on a terminating entry like this.
-Nothing can come after it, so let us not make it easy for anyone to
-make a mistake and add something there!
-
-> +};
-
+-- 
+2.54.0 (Apple Git-157)
 
