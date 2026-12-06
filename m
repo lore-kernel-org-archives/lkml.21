@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796594850;
-	b=wMARDScQUSjjspxkCFn6M0DF1HKkPG7LuJlv3d6jhMgZp2pEEiYRYK2pYoduEMHvrN1Y
-	 2fIqK5/MK76sqj3Aey4AyjTYKgWppHhIk6osUVYG73Pa6YLUCaT9sLJGZ1WfmDptd5OKm
-	 7l6hS+cpfWqNUHVGcY08hfkH0tlJwb41XS3PNHp9Q6I6EWA2DDeA468tsCegGzB+TNsW7
-	 KwcO4AQ8WNlQCV4OnvJJMsctosCJtXPae4yThS5a+ppfvQSHjIttUS53gY9rstEx8oIGR
-	 hByu8mhpzyichGEq2lnzFUhkqPB5hdJ4WAQ3rmh7/homyIt85gjvUCVQ7hZBd5QFIjA==
+	t=1796595187;
+	b=ZdvqGPoI918XaZov+LWSSLv5a4s0/NySOmB9iUKLtU7+TakhsnPjQPBSTMHuJ9JXRPWz
+	 P5TcoXsVEgxvSFvQTKivT3GYEkyKYjhyf9RphR6Kfl7nbi/uj+zZ/cO2zm2c3uuxoNbzz
+	 L56QRMXgazjRqn0AI8uj43/ayYRQfyna7wCwpDWiBpVtI/P3x8QlJbphbczhUcfJOTiKz
+	 quRuaa1YLEh+Wy/1JUfilwbQiplnyRqxqP2leZrKjhj47EACtlqfF9QuEwgOu4SDwWNHQ
+	 O/NH3m8+jsbN4ZTSNJfHTp3UVCyIQj5b0QGicA7QEumzqH+SxWXVySrU4l5xtDW4t+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796594850;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=pE8f1k8PE+EpP2yrIsPRKDC0FCUl3mme7epRVo9dnfU=;
-	b=hhKZfQeX9PAoejXtAhsRIYFYbcYAlurYU81rvG0wSE6N64alQzssgL4PtNZCStubFgHM
-	 XPDI5eml1ny+XDzVDYNdNJZ1NiG4nK7KokTp/gz11uysqqDAqkLips70uvrcCT04C/cZJ
-	 N61e3PRdUzaomx6uYbRp7HgTMy7bVhrRSbFgInxPoNCLM+7FV+Ax7SfMYGbUhX5GOrENO
-	 fvtr8CAlL6ZC/KQ8lJAmleScsTqTWBrR8fFWdzarDKzpsQqYaJYxxZvkmgtIzTAfVQQBg
-	 9Y3RhVkYwB+5mM/0sGbOJX7I8KG5YwNQn1vqto4i9sCtgmBSXPXOWahQmpNe5vxgX0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595187;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YFumOlPIk3kgFcUd2KVe/HtgL735KxbjCk7zPYFNH74=;
+	b=opLj+xMZM7+G5GQ/AsWs8LiWEcwKzIePZJSCHMZVzhS1Wspn/RPNyitNeexBjqJn0L4A
+	 ZZLAxsHgzUtusFzsx+6jcWosxs/+N+xT9/pqlGwxFi8t+M3sreA1GiDs/iWYh4XNk80He
+	 8aUSsBfqh9eY2tdCKWPAbmwePUGHrL/HS+Udjx2jhA/vfnka/fxL+VQMtuj1BzGfmfS36
+	 uzmRebMqyV+1zeIjtPbMw8L1yN+wMUkogiUy440UBrly8qDROQNOL7sqcSHAS+/3SCMjE
+	 KQgtN0XU/ljKRr2FwfYgn4zKXQG8bkUCR+ZRxoBsCufRmiJHC4VwqI+Sh0LazBuap/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=WkAUtVlj;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzmdBwI8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8C7606A31F;
-	Sun,  6 Dec 2026 22:07:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF8C7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA34606A31F;
+	Sun,  6 Dec 2026 22:13:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=WkAUtVlj
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=pE8f1k8PE+EpP2yrIsPRKDC0FCUl3mme7epRVo9dnfU=; b=WkAUtVljcP5gGUP2/JXtYX1E9R
-	YigfyrQnRIUPv3wEM82eCWLsYoQoCq1GFbL1MqCqLItahCV4YKXcjJX+bIVr8udWCtQmTzNQ/btIP
-	WVENCBCEdOeDuU/NxriKolSyoNp7/z8lWblNhJRkjZNj2+TmIlwfoXtLJwddggwR+sZ8=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xaKNr-003ZVL-OR; Sun, 06 Dec 2026 23:07:03 +0100
-Date: Sun, 6 Dec 2026 23:07:03 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Praneeth Balasubramanian <praneethb2002@gmail.com>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Frank <Frank.Sae@motor-comm.com>, Jijie Shao <shaojijie@huawei.com>,
-	Chukun Pan <amadeus@jmu.edu.cn>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: phy: motorcomm: Take the MDIO bus lock in the
- YT8521 LED callbacks
-Message-ID: <15d25a96-f377-4cd8-9342-81e26f0783e3@lunn.ch>
-References: <20261204184945.1687040-1-praneethb2002@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzmdBwI8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B5C1F0092B;
+	Sun,  6 Dec 2026 22:13:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796595186;
+	bh=YFumOlPIk3kgFcUd2KVe/HtgL735KxbjCk7zPYFNH74=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=LzmdBwI8oolNld6+sHxCyj4AhO8eL5Xkp75brEPWc1RIRnC3j4pNgNFk1kBqJ2Cg8
+	 PDKv51CLCLOLiISd75fNq8ifkOOiCuTHDT7fyR/TtHUBPhwBc8d+xD5gCmyE1Rk+dO
+	 xoJJGn91PJAHtbRBXfCjzXedLxIzoFXPSfWNFLR+HOfxfLN2pY8WOiU5VBC9uxTn8h
+	 HW6CG7/KuuG6PZKKBbR/phUDhq1rY6cLW024tXxheUZYh+3zeBTrzbXWkNwlV9eXas
+	 6SDw+d36U24QrfJkKxQL8M1yB0mZu9kt8aCiEBJ5OWv0i6InvDhWz4Zxiuk7qMm/qd
+	 9Ax+b0lK8m3fQ==
+Date: Sun, 6 Dec 2026 22:12:57 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Siratul Islam <siratul.islam@linux.dev>
+Cc: Donggeun Yoo <donggeunyoo.kernel@gmail.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] iio: proximity: Add driver for ST STHS34PF80
+Message-ID: <20261206221257.566c5d33@jic23-hlaptop>
+In-Reply-To: <3D4803A8-74A3-400C-BD19-5F8EC604CDE8@linux.dev>
+References: <20261203005055.26666-1-donggeunyoo.kernel@gmail.com>
+	<20261203005055.26666-3-donggeunyoo.kernel@gmail.com>
+	<3D4803A8-74A3-400C-BD19-5F8EC604CDE8@linux.dev>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,27 +65,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204184945.1687040-1-praneethb2002@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> This was discovered by a static analysis tool: Clang context analysis
-> checking the locking rule in the comments of ytphy_read_ext() and
-> ytphy_write_ext() (an LLM was used to turn the comments into rules).
+On Mon, 7 Dec 2026 02:01:16 +0600
+Siratul Islam <siratul.islam@linux.dev> wrote:
 
-Did you LLM also found the comments which are wrong and result in a
-deadlock if you did actually do what you say? I know of one case which
-has corrected recently. It would be interesting to know if there are
-more.
+> > On Dec 3, 2026, at 6:50=E2=80=AFAM, Donggeun Yoo <donggeunyoo.kernel@gm=
+ail.com> wrote:
+> >=20
+> > Add a driver for the STMicroelectronics STHS34PF80, an infrared sensor
+> > for presence and motion detection, connected over I2C.
+> >=20
+> > Each read triggers a one-shot measurement. The driver exposes the
+> > ambient temperature and the object temperature. The object temperature
+> > is not linear in the raw readings. The driver computes it from the raw
+> > object and ambient readings and the sensitivity stored in the device,
+> > as described in AN5867, and reports it as a processed value.
+> >=20
+> > Presence and motion detection, the interrupt, buffered capture and SPI
+> > are not supported yet.
+> >=20
+> > Datasheet: https://www.st.com/resource/en/datasheet/sths34pf80.pdf
+> > Assisted-by: LLM
+> > Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+> > --- =20
+> ...
+> > +
+> > + ret =3D regmap_read(regmap, STHS34PF80_REG_WHO_AM_I, &whoami);
+> > + if (ret)
+> > + return dev_err_probe(dev, ret, "Failed to read WHO_AM_I\n");
+> > +
+> > + if (whoami !=3D STHS34PF80_WHO_AM_I_VAL)
+> > + dev_info(dev, "Unknown WHO_AM_I: 0x%02x\n", whoami); =20
+> How about say here something more conventional like unknown "device id"=20
+> instead of naming the register? Users would have to look into datasheets=
+=20
+> to know what's "WHO_AM_I".
+> This is also, I think, serious enough to at least deserve a "dev_warn" in=
+stead of "dev_info"#
 
-I actually don't recommend comments about locks, at least not in slow
-paths. It is better to use lockdep_assert_held() since that is
-actually tested, and so a lot less likely to be wrong.
+Nope. dev_info() is the most this should print.  If we are hitting this we
+mostly assume that is down to a new part that is fully compatible (up
+to the WHO_AM_I) and hence using a fallback compatible in DT.
 
-> Fixes: 355b82c54c12 ("net: phy: motorcomm: Add support for PHY LEDs on YT8521")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+The print is just there in case that isn't the case.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Thanks,
 
-    Andrew
+Jonathan
+
+> > + =20
+> ...
+> > +
+> > +MODULE_AUTHOR("Donggeun Yoo <donggeunyoo.kernel@gmail.com>");
+> > +MODULE_DESCRIPTION("STMicroelectronics STHS34PF80 presence and motion =
+sensor driver");
+> > +MODULE_LICENSE("GPL");
+> > --=20
+> > 2.53.0
+> >=20
+> >  =20
+> Best regards,
+> Sirat
