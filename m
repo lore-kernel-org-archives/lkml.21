@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796526540;
-	b=ohqA5Tu3IeLtu7GVRbpxyjVJZrFxim34mYOxi5dZoaStubzdXiB4gyIwQaL+L94+m934
-	 08WX1RoMNttg1uc41LD/rG/nXGm0fZ0xBcZIJZUOHQUwG4wPYZMNhJZHhP9Zk6D+WLs3L
-	 qyshDOzSr0Vm+A9QFZbimU78VFxvALNpN24hFT5pnp73Sl5gdQLU+orJ82fKCQ8LaEEsh
-	 hdC63QysIykNbCUxU46yyEgcUlDqm676FRmnwHhnq8B/KEN+P7hgypw+N9PdsYy1yyypA
-	 tlg4Qi4UHAXF/kKp/ubf+MnJWqv00Efct4xxR8BZ9zttTR4LHdrL+J2elyBmtXmqiYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526540;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mVhe+eTGwHbFqP/L1lng55OAtd8r4iOzADoQAY8wKT0=;
-	b=kofmA79Uptu8TCi3SzH0PR6DXCumAog5Kh+gpkJBkj0ghOGPA2FNi99mwWokqMFIXr/l
-	 0k+reJaQpgIyQI1+uyjZlDi2SeAgqBcU6QkjWMRVRR24AOaHMpGHF3ZpJqd1HNl3YsVAT
-	 7r4W7U81BSsmbVF4lXn7hGd2oRCvvx1mlbdWO7l92r+gbvnNekUvrRg0ujO0ELLWbb0Gr
-	 UHLNiROce3YoYI3eXm3BVKnian+KD2OWMEN5phZuUNurqM/iP+g74oVWxSJoZHP0VNjNr
-	 2pmDiNigWuIxivsjquCp7BUaPzgQ7qIbJlTWQ9qanFRUOlNjDLwodsG9IOb2xnGV4Pw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FalKX8YZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FAC606A33B;
-	Sun,  6 Dec 2026 03:09:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796526692;
+	b=CJ0T/AEwu7GHIQs3EvKub/9NI4f8vPEV36WuZVDzRgX2ipgIF4vaeQ27wKL+Y8qI7cMB
+	 /bE0l55zwN/kWiwu2ohpVYiY146F3HE8aOOVPjSKVIiw/BHsRkzZ/rmWmbxaMCXMxn3Vk
+	 ggpBe2v/XMpltKsKx3q2GjXLQNr6YdKsty0EBxIYT6qvGg2AjjAkbWswS7TUerGrih5/f
+	 ScM51KoWhnNLwK0JYPuTi2obzRmHOHY8t4lUQqa0TQD+QeMmQ5fiHlzhlcYMyJB8JdGD1
+	 A/TWXJsjN3aQYFkAZsO8UnWvXSUXk4QYbin7HsjsQK8JH2kx/EOfMs6yY5T9U+YBe/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526692;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kZsrAaWo2j3Dp+TdOtfzw73iQ/yybhMLs++Zua+n9ro=;
+	b=JHM0bPnudvrAt8OEh+ASiPe0CQQz2ilDkrMlApaZs/XTNiGvWtzTx/0tHHYwTcIB0kTQ
+	 gxru8iylfvG72BMmtNmFn3zWLKxTuc1sSsBt9KIuH6uHWWpFO67T8abmw81V1k2qJqS4m
+	 koNl+4klGwzc4sgMLuonm5OGXy6ruTsDUnIsGtZ3tgpzi7qzzxnhyTFoI+yLhRW05ZB2/
+	 fRLtDyQndCRsrxPYKKsW/aqbQDWVPPSKNzPRayHljFHoG9oXAQ5nCGl+kLBXzWXiKpPpW
+	 0u+Ox1RP090c3J9nMg02vCppNozeNg96U8m34VAXaSQpTbWRjcB/7t9Em2BkqD1grQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lPJpYSr8;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31B63606A335;
+	Sun,  6 Dec 2026 03:11:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31B63606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FalKX8YZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796526540;
-	b=0JjvCLFUhQ7JRA1k9wuXy19+urn/KzH7w51dyczzJo3MdEtkL9BAy2N4xB2OlwD+d1kc
-	 QL+S5Xu1dml9rB5FmauB7Y/lrZPw/2oddZ5quqrJU9qUMPffksqBunDVsu0PPmn3BvlUJ
-	 9oHtSWw2bPZ8xBMP9IsYMC2Ve/0wpLZNe59XzktWOsktOSCcHYer1gyQXjIHmxJZGphvk
-	 bybHbNahIXuL+mziVxhCHbktVQ+BV+Cw5VXLOsBElcctOIjA8xUPrqwzFUbKBWhak7xfy
-	 2bi1FHELFLwSJ3HMJG13/8nyvTkmYAtaFI61G7KczoWwk9AEQW6MiEfOtPJh1GUFeow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796526540;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mVhe+eTGwHbFqP/L1lng55OAtd8r4iOzADoQAY8wKT0=;
-	b=EiLo8LAll8LPh9XJMV8fjc2q4AvmCjo4ibub92+tpoPF2waxYDCBErW1GSpz9qaD8thU
-	 IKwYdwugE+0vDrkSLkcxpknFRbJUZ+n3z3Y60MVeVeSwJzFQ/mQxN6130VfQaNDRRU+Xw
-	 6KvMOk9d+HsciSec6b9xl9PPM5vGcOb4Z4HJXJeoljpqZCAbc6uHxObHNJZDRdG3vOhw3
-	 NUjht1bpzgGytDYcZuIFScQrg42TUKxsHLuvNqXRYcPZTIoCsMZtw4688uIaiTo/gboBK
-	 30oJtYorTnvz8gbbrCaeIk/1PLK7zGVpQs/gAJYNH1R+TRj/iqgSsO9p8sGkWEslXPQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 42DED1F00A1C;
-	Sun,  6 Dec 2026 03:08:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796526540;
-	bh=mVhe+eTGwHbFqP/L1lng55OAtd8r4iOzADoQAY8wKT0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FalKX8YZ4uyFxtvZPXCOKQkf/aqq9quIX1i9R2ujo1H/gdO70XSHAwJ4XVhD0i0Q9
-	 0ehltZNQD4wnRtHEGE+FyuEHQNebpdWN9UHmP1brVFEFLtojbGmjFSm/AFciB4XFhR
-	 quypb4Pd7KeG06xpmp2t0RC5twQQWoMInDNbWWZxfdnNwpTAVHml1DuYXnm60LiqE9
-	 d3Z7LUk94XYC2atl6mkOm6uUnnGa17jn9DAImXMfVsRp5bMqoBvw7uiPSSqgKTN+FR
-	 74Kh8LtqlZCWLluDexlfp4doX2PwiKbHKi9Wp9Jpedoy/egzuNeE/c/BfLgdlBQnbs
-	 AQpTsTmepb0bg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3F74C505B1;
-	Sun,  6 Dec 2026 03:08:57 +0000 (UTC)
-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+matemolnar88.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 04:09:00 +0100
-Subject: [PATCH v7 8/9] Input: axp20x-pek: Add AXP192 support
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lPJpYSr8
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B40ED14BF;
+	Sat,  5 Dec 2026 19:11:27 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8481D3F86F;
+	Sat,  5 Dec 2026 19:11:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796526690; bh=1V1kltsSFeun/tnmyIiOXL85Wp5MT2Hfr4uVLZXUjPs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=lPJpYSr8LUBzjjlU5CnA35OVGrMbeSsEUrhKLvwk6Hpsqfj1xJD47IHGQEd3pBPHe
+	 BHykYela2ZkE875wv7xrOK0hrq2N6nutf+N5sG+cmOAwGuHJ4/rY4H9fcjt+/1G8KA
+	 nHvFUYOiHTT+lvtND8SEhA+ZXEyPEyWAWnKs7UrY=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Yao Yuan <yaoyuan@linux.alibaba.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before first run
+Date: Sun,  6 Dec 2026 03:11:04 +0000
+Message-Id: <20261206031105.497206-2-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261206031105.497206-1-justin.he@arm.com>
+References: <20261206031105.497206-1-justin.he@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,131 +82,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-axp192-v7-8-0200fc77da53@gmail.com>
-References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
-In-Reply-To: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
- linux-input@vger.kernel.org, mfd@lists.linux.dev, 
- Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, 
- Alex Bee <knaerzche@gmail.com>, 
- =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526534; l=3029;
- i=matemolnar88@gmail.com; s=20261206; h=from:subject:message-id;
- bh=+KawJarnPsmhvG1dFfaATe5aO5ZoWuT3oKIkM/GrjZ8=;
- b=tKd0LqbUNpW/7IuD4+SAUllEIzMT4GHVmrREbqEHo9WNzOIK0jjxdsN545Aac//+1lXNYoqeg
- grTB18G4I64AqQTrlD+TzTGHJZZlmsAyYVm1O5KahCpg2SJxjdG4QWQ
-X-Developer-Key: i=matemolnar88@gmail.com; a=ed25519;
- pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
-X-Endpoint-Received: by B4 Relay for matemolnar88@gmail.com/20261206 with
- auth_id=1759
-X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
-Reply-To: matemolnar88@gmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Molnár Máté <matemolnar88@gmail.com>
+KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load() before
+the first KVM_RUN, whereas arm64 only initialises sysreg_masks, trap
+configuration, vncr_tlb and nested vGIC state on the first KVM_RUN in
+kvm_arch_vcpu_run_pid_change().
 
-The AXP192 has no rising/falling edge interrupts for the power key.
-It only raises short-press and long-press events, after the key has
-been released. Add an axp192-pek variant that reports each of those as
-a complete press, so userspace sees a normal KEY_POWER press/release.
+Running the full vcpu_load() path early reads unsanitised guest sysregs
+and touches uninitialised nested state. For instance, if userspace
+clears ID_AA64MMFR4_EL1.NV_frac to 0 (so vncr_tlb is never allocated),
+sets HCR_EL2.NV=1 at EL1 and calls either ioctl, kvm_vcpu_load_hw_mmu()
+queues KVM_REQ_MAP_L1_VNCR_EL2. The first KVM_RUN then dereferences a
+NULL vncr_tlb in kvm_map_l1_vncr() with preemption disabled and
+kvm->mmu_lock held for read:
 
-Set the variant info before the input device is registered, as the
-interrupt handler now uses it.
+  [   73.636014] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000078
+  [   73.801972] pc : kvm_map_l1_vncr+0x48/0x2d0
+  [   73.884820] Call trace:
+  [   73.887253]  kvm_map_l1_vncr+0x48/0x2d0 (P)
+  [   73.891422]  check_nested_vcpu_requests+0xb8/0x168
+  [   73.896200]  check_vcpu_requests+0x2a0/0x428
+  [   73.900458]  kvm_arch_vcpu_ioctl_run+0x2d8/0x6d8
+  [   73.905062]  kvm_vcpu_ioctl+0x388/0xaf0
 
-Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
+Neither ioctl needs hardware vCPU state loaded before the first run.
+kvm_arch_vcpu_pre_fault_memory() only populates &kvm->arch.mmu and only
+needs generic vcpu_load() to set kvm_running_vcpu for dirty-ring
+tracking. KVM_SET_VCPU_EVENTS has nothing to put before the first run,
+and the first KVM_RUN loads the updated state.
+
+Skip the arch vcpu_load()/vcpu_put() callbacks until vcpu_has_run_once()
+is true. In KVM_RUN, vcpu->pid is set under vcpu->mutex after
+kvm_arch_vcpu_run_pid_change() succeeds and before vcpu_load(). Also
+skip kvm_pmu_nested_transition() before the first run, otherwise
+KVM_SET_VCPU_EVENTS injecting a nested exception calls
+kvm_vcpu_pmu_restore_guest() while kvm_arch_vcpu_put() skips
+kvm_vcpu_pmu_restore_host(), leaking VHE PMU EL0 counter filtering.
+
+With kvm_running_vcpu now set without VHE state on the CPU, an MMU
+notifier triggered during pre-faulting (e.g. by concurrent or direct
+reclaim) for another stage-2 MMU would cause VHE enter_vmid_context()/
+exit_vmid_context() to save and load vcpu->arch.hw_mmu even though it
+was never loaded. Use host_ctxt->__hyp_running_vcpu instead, matching
+nVHE.
+
+Fixes: 34cfa9b3af17 ("KVM: arm64: Implement KVM_PRE_FAULT_MEMORY")
+Fixes: 5651590be08a ("KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS")
+Signed-off-by: Jia He <justin.he@arm.com>
 ---
- drivers/input/misc/axp20x-pek.c | 29 +++++++++++++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
+ arch/arm64/kvm/arm.c         | 17 +++++++++++++++--
+ arch/arm64/kvm/hyp/vhe/tlb.c |  3 ++-
+ arch/arm64/kvm/pmu-emul.c    |  2 +-
+ 3 files changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/input/misc/axp20x-pek.c b/drivers/input/misc/axp20x-pek.c
-index a02cdabcf..739da57ca 100644
---- a/drivers/input/misc/axp20x-pek.c
-+++ b/drivers/input/misc/axp20x-pek.c
-@@ -35,6 +35,11 @@ struct axp20x_info {
- 	unsigned int startup_mask;
- 	const struct axp20x_time *shutdown_time;
- 	unsigned int shutdown_mask;
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 21cd872ea394..a18e2ee26583 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -811,6 +811,16 @@ static void pkvm_vcpu_load(struct kvm_vcpu *vcpu)
+ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ {
+ 	vcpu->cpu = cpu;
++
 +	/*
-+	 * The PMIC only reports short and long presses after the button is
-+	 * released, not the edges, so each event is a complete press.
++	 * KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load()
++	 * before the first KVM_RUN has finalised the VM and vCPU state in
++	 * kvm_arch_vcpu_run_pid_change(). Neither needs the hardware vCPU
++	 * state on the CPU.
 +	 */
-+	bool press_events_only;
- };
- 
- struct axp20x_pek {
-@@ -78,6 +83,14 @@ static const struct axp20x_info axp20x_info = {
- 	.shutdown_mask = AXP20X_PEK_SHUTDOWN_MASK,
- };
- 
-+static const struct axp20x_info axp192_info = {
-+	.startup_time = startup_time,
-+	.startup_mask = AXP20X_PEK_STARTUP_MASK,
-+	.shutdown_time = shutdown_time,
-+	.shutdown_mask = AXP20X_PEK_SHUTDOWN_MASK,
-+	.press_events_only = true,
-+};
++	if (unlikely(!vcpu_has_run_once(vcpu)))
++		return;
 +
- static const struct axp20x_info axp221_info = {
- 	.startup_time = axp221_startup_time,
- 	.startup_mask = AXP20X_PEK_STARTUP_MASK,
-@@ -200,6 +213,15 @@ static irqreturn_t axp20x_pek_irq(int irq, void *pwr)
- 	struct input_dev *idev = pwr;
- 	struct axp20x_pek *axp20x_pek = input_get_drvdata(idev);
+ 	vcpu->arch.vcpu_ops->vcpu_load(vcpu);
  
-+	if (axp20x_pek->info->press_events_only) {
-+		input_report_key(idev, KEY_POWER, true);
-+		input_sync(idev);
-+		input_report_key(idev, KEY_POWER, false);
-+		input_sync(idev);
-+
-+		return IRQ_HANDLED;
+ 	if (!cpumask_test_cpu(cpu, vcpu->kvm->arch.supported_cpus))
+@@ -862,8 +872,11 @@ static void pkvm_vcpu_put(struct kvm_vcpu *vcpu)
+ 
+ void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
+ {
+-	vcpu->arch.vcpu_ops->vcpu_put(vcpu);
+-	vcpu_clear_on_unsupported_cpu(vcpu);
++	if (likely(vcpu_has_run_once(vcpu))) {
++		vcpu->arch.vcpu_ops->vcpu_put(vcpu);
++		vcpu_clear_on_unsupported_cpu(vcpu);
 +	}
 +
- 	/*
- 	 * The power-button is connected to ground so a falling edge (dbf)
- 	 * means it is pressed.
-@@ -311,6 +333,7 @@ static int axp20x_pek_probe(struct platform_device *pdev)
- 		return -ENOMEM;
+ 	vcpu->cpu = -1;
+ }
  
- 	axp20x_pek->axp20x = dev_get_drvdata(pdev->dev.parent);
-+	axp20x_pek->info = (struct axp20x_info *)match->driver_data;
+diff --git a/arch/arm64/kvm/hyp/vhe/tlb.c b/arch/arm64/kvm/hyp/vhe/tlb.c
+index 33ac9a8c954e..98df0bb0a05c 100644
+--- a/arch/arm64/kvm/hyp/vhe/tlb.c
++++ b/arch/arm64/kvm/hyp/vhe/tlb.c
+@@ -20,11 +20,12 @@ struct tlb_inv_context {
+ static void enter_vmid_context(struct kvm_s2_mmu *mmu,
+ 			       struct tlb_inv_context *cxt)
+ {
+-	struct kvm_vcpu *vcpu = kvm_get_running_vcpu();
++	struct kvm_vcpu *vcpu;
+ 	u64 val;
  
- 	if (axp20x_pek_should_register_input(axp20x_pek)) {
- 		error = axp20x_pek_probe_input_device(axp20x_pek, pdev);
-@@ -318,8 +341,6 @@ static int axp20x_pek_probe(struct platform_device *pdev)
- 			return error;
- 	}
+ 	local_irq_save(cxt->flags);
  
--	axp20x_pek->info = (struct axp20x_info *)match->driver_data;
--
- 	platform_set_drvdata(pdev, axp20x_pek);
++	vcpu = host_data_ptr(host_ctxt)->__hyp_running_vcpu;
+ 	if (vcpu && mmu != vcpu->arch.hw_mmu)
+ 		cxt->mmu = vcpu->arch.hw_mmu;
+ 	else
+diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
+index 388a6244e7b2..cea7ac065125 100644
+--- a/arch/arm64/kvm/pmu-emul.c
++++ b/arch/arm64/kvm/pmu-emul.c
+@@ -1342,7 +1342,7 @@ void kvm_pmu_nested_transition(struct kvm_vcpu *vcpu)
+ 	unsigned long mask;
+ 	int i;
  
- 	return 0;
-@@ -393,6 +414,10 @@ static const struct platform_device_id axp_pek_id_match[] = {
- 		.name = "axp20x-pek",
- 		.driver_data = (kernel_ulong_t)&axp20x_info,
- 	},
-+	{
-+		.name = "axp192-pek",
-+		.driver_data = (kernel_ulong_t)&axp192_info,
-+	},
- 	{
- 		.name = "axp221-pek",
- 		.driver_data = (kernel_ulong_t)&axp221_info,
-
+-	if (!vcpu->arch.pmu.created)
++	if (!vcpu->arch.pmu.created || !vcpu_has_run_once(vcpu))
+ 		return;
+ 
+ 	mask = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0);
 -- 
-2.43.0
-
+2.34.1
 
