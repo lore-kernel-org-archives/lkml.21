@@ -1,80 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796570149;
-	b=ohaB+b/bjxos6VuXhGUSavE06fBS/kDDPdc483yX1fJQQmN1tcQmDJetsW+zr1a15LXh
-	 pK8Q2nwCN/zqqBRU2dENXXhVjzKqCQM+K1s7FynWhN94s8Mp2ddwAaBcW1b7/hQ/js93P
-	 KM1egXQlQv43QyRDV4TKSzfIj+MS52JOCtM5UuY8xVqq+gDAdPdAKoEFAtCORK+CWYKFa
-	 o5EXC7dAMquDw+sW139KYC5yIKDio8rOFsjt3IN77IO1Q3NGy1YxYwOAqUSNj0KUxKB/G
-	 dJvrLlq2kvUGdUtWW9mlYGPLHKM9qodTBeM0HZDJJR8PvRq5zxZ9rrHKPq/ZSEkw5mQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796570149;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ovw4RBbGPzeyCGMy2kHnKQI1MdJpFkSsrvzmzfve5z8=;
-	b=dvtQMkMyv/+zxcor2s3J1cPl9YxjdHGiQHYLwdqGJ9W5hO2tcbrlII1Debsx4xWRgpM6
-	 c6NFbqvV058q0bSVH7d8NqjqEiKe2I7dDRkFkpLUIPVuJNPdymCrPMB6M3RR+h1cgB0yS
-	 /l9NmHp8VISd3OmqnUDOV62EEItPFi5jefnpnhFteCtHKZDdm1ilXtw0sIxTLMtSn42Ul
-	 1J8F40IRCnJwHt6bKLJwq4CuKn8KZKiZiHBXbcenr3LqL7t9GMKdUXQOqNpdllcfKqjN0
-	 xhN89cXj2FYxyp/kS+BS3GQthk0bOiNqSLboKGijVMIvbVdwUElEaY02Cg4ZRtaoWfg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMGFYzCb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296CC606A31F;
-	Sun,  6 Dec 2026 15:15:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMGFYzCb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796570149;
-	b=B0Aa8C07a1MSl8WhVR/jQi3lLCQOxMZNdmk8fQ+XlhnzJNYttkwX4IiI0LSZyCEjp2F3
-	 B0mYW7i1UYkLvHbwBypUd5AUoNLl6RLUoIRi+oey22Gjn7Zgmyzex5K9DWy7E2BZj4ieD
-	 ODH/bBz2I/0KmkfAAbUwlwV5mj+iJ8IT6QwKG/DnzX3N5CJ43CdX6xpVaSDUS8o4RzZzf
-	 R8lUaP6+v+lY560Yt7+u5QUq0BdNAZ5eFSI4j9BNCknE41MU30myNMTW8UDotGT2vCIQ6
-	 sp7UPYN4Rro9GjkC7O4qIdqzLTeorFAUIENjCpvJ1odfghvrJBDz+TGmKUEOLWZ2log==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796570149;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ovw4RBbGPzeyCGMy2kHnKQI1MdJpFkSsrvzmzfve5z8=;
-	b=wr0WKe2uflncRMZr21y0NMKp5r/fS/nvCVdqXyZci8X9G4domZPVc9SV/pIPrIyxi/BA
-	 /KcPGPcYs8NiMp1LjIZVAWggEyymGdcfQBrtjf5KDbqVC39lr7I6xZQnGzZhH3Aw9t7H3
-	 9ZetOI3Oc023LuwzdWYlXMqzdxi64KJe8fW4vwj5GkZulS2/NQPS5RjdB26bRrFhj8Tf0
-	 8p9hlioA2LKNgNRrT/aZ4EK1y4YKnwFcfwOpvqIfYxPuxmY8lRvtLpq+eqjCbuH9HZCDz
-	 1OL2n2l8+0UPI3W7y+O5Q1N1UAyFF8EWnywAuP5oqBAMIXOR3gose813p5RAzcd61xg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796570335;
+	b=glzLGHtXFomIj9oRYLRT3b0UQLfOrvASxENAs+8zdUdTKK/zZmmGT45CuCFHNV4cHZWI
+	 j41Ez0XUyVuti/l04iFZDGc/3X7jv/PblRszyv/Vbo+meZo4ZDFC8bFbURr8OgnwJK1YF
+	 br5//8+lbEdIjDWnTFX1YVwGum3bVGDrCS5PEcna6N3ODbXinNKgbCu2+NorTb7qelPr5
+	 3L99WJQMkuK0CB3cF8fJx4rKe6ZKssZJVn4wA4jcSxDu7phkJYotusMFaM98q3d+m98yn
+	 elc6P612OJGgRPu/jAFq2FrHPXI34xTYCuVRqqpXUfnwZnKJM+G6GKoFfccMaY5Sv9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796570335;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=zCSUfr8kvncNCXxrKyg2x6qRB3X6AdX6qOtWIkxlio8=;
+	b=ET8isLv1f7Q7WuslSmfB1qISY/jCPfafVyNUE5M2xtQwCP47lT+BsZ6wWjWFiR4alqIo
+	 TgR2N3ti+ROQNaHRkkmWbbCptAjIomO5Rbuhgn9rRcWOaxOSa8cSEwKAUwo4VVSjMbG1Q
+	 ascc8T3XG1u8kby22/1tHia7IbtxaZwpI825Um+s70ttConpQoin+ISxKE2Hdyf7zL5vO
+	 Wadm6xn9VHfzpGYyfGTvI6zeJGPf35rWcUsFmrajeMcVrEM4oyOeZN/m7DelZaIq6UCOU
+	 MlVIY5bSUzukkqI2Syys5rvZGd5vj4TYAat72m0yTb/6CrhOAYiCalE4/O/BD9KPeng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6CTVBiV;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 085FC1F0092B;
-	Sun,  6 Dec 2026 15:15:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796570148;
-	bh=ovw4RBbGPzeyCGMy2kHnKQI1MdJpFkSsrvzmzfve5z8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=fMGFYzCb4hiALt1KqYS4/IAE4kBAJC90/iPxL4I4nk4sshPOTFKYPgpmVeRod1BJ6
-	 6vTYyLX8JnY8JG6QFYsNGH/IhqP+uN2Nj4n0Gj3aq/hxJcZ/DMDc7n5IoOgOJwrFFS
-	 gN2PdAJWkNdwgmvlIKvBit7dzKczDwFsU9vGM0MBLl5ggfUmPAqjdi6XLxVjAX/ULk
-	 o5f/aBHfdjWddOCIau/Yrz2Hm1NftSy2ry1frmlkQ0hhbmrql9Jzh+db7c7Ld/B5AB
-	 vp1T9ToLTwU/x8efmfIzmPbfZXPu7d9yc5QwETZixy95kGyhXvrL00nkdz/hcDrnm8
-	 NMTrDRskfv6JA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5E268507CD;
-	Sun,  6 Dec 2026 15:15:47 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH net-next v10 0/3] Add Cortina Systems CS7542 network engine
- support
-Date: Sun, 06 Dec 2026 18:15:33 +0300
-Message-Id: <20261206-b4-cs7542-ethernet-v10-0-d78a9c49c6e9@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F95E606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 15:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F95E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6CTVBiV
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so1452776f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 07:18:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796570332; x=1797175132; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zCSUfr8kvncNCXxrKyg2x6qRB3X6AdX6qOtWIkxlio8=;
+        b=K6CTVBiVIKuyCWNHllCL2w5OSluxzUojt/2ALOsTTXUew9SqyRFp5MKJLJ4+cROsD8
+         1D/DN4OCpZWc3qF7e50AG0N7+MiH2JbWiXtFRMQqm8VwAdCtJ+gJaxqXtsFkoR2PbSAw
+         Phh8/pg2XdEBbTnqRFV/nnBKcI4U+/FFMo19enqXa7VfSe9Joc6wInauhZWhikNI9UhH
+         ep34H9Jg52oAR7HJNGTDrMjWJxbsMsQpgsXnZ8X5mzzn06c0yC8CBxDqHZxmlTlLtwo7
+         R6Ns80ByHMa+MjqnVzygdc1eACq9pwwlfnOmgjw3uDdGM0jKJujcO70e5uOSLovd+eEC
+         FsHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796570332; x=1797175132;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zCSUfr8kvncNCXxrKyg2x6qRB3X6AdX6qOtWIkxlio8=;
+        b=oR+opTTeHUysQX4j5aHGEcAd/xk0khv9jDqdOybN+o9DawI+k0QmZQ14e8szAjUGpt
+         pEvPzRFt/hml2I1fm/fwWS7oGkP8FfrLY6H0gocHw0bOH9mJ/XBD8jl0Tpt40V+XWw0k
+         7W8PHahHsFBd0wbG0FjvNueCd6qchglFcGfpfFRb/mwEeVXacDpmoWMfazQBFwvuf6dp
+         Baewzh1iSxRy5wlrP+qwUlukKNevARs6Dn/k4qJq9EC79A+atrYzLt2ptSA0YCG0aMoC
+         ndN40ANAE4BQqdGyMBgth54YAhOamebzM3Juw61zt1woSaZxOv8clJ0wUKIYzaY0+zpI
+         HalQ==
+X-Gm-Message-State: APuU4Z9amwH5a/UtPGsWMwPfX8DbBrZ/gK9KRt/6GaibzAyPwZoXnbrn
+	9w9cswYztwYQgxMC/OHwMxkklXxIadeSB0Oee1brJ8RpOy2gSDwpVogzszw/NcRfUs6EKg==
+X-Gm-Gg: AZFdTZcxdKaNMHqkqp2i1eVRYhfFbcVoJIelFYaWZR/Om6pBfQgezdHqLA00ohlZ+aB
+	+k2k3hAbeFwgZztv51qvr7MV5YN8mTZ4u63QRI496Hq5yZpWkdFiyJBXPB97RZ+AmI13lxRRsJq
+	1ZyopX1Q91/w3on5dCW73v0v04VPBI6ouq+H2jOQtwPJNxsGYWI+oShzGKjUoLrboXAsCaSd2h0
+	7VjcZn1z01jMhdlTvdYK+ItvKbR8z7zSKb6zGsLZ3Sd4Bzq93zWz4Ej/P9hlB3LO6Lv70N1396x
+	L1z7MvhcN9qwNsuFVwVelH7lY+6DZy1njrS6K7T7XcOtE9A8uj6Uy90hQdROtdmu+aMh5qB3nli
+	x5cj/19OX9inQIvECVfnFWItHJsh+7QzDg0W8G/O0hF2fwosLmfqER6Ce0fbsTCNQNZgQESqlTp
+	AnyPXE3DROfgaYLl7EsLL0TxZWG+9qmEdHflGt0O1R0gt7y2Ux1CJCimvx2Z/xyCxqsruuO7jP6
+	g9nqsvg6/ZuwfzZqZSHPamfr58Ov5aqSyp6X+M4EgQNSQreP3tfrIl3VNWiPJbXFbr8ltWaIWOw
+	BFzYxGppzXNN36h/4CGfPe9sCHlqwpxBMVCxFb+4StKu9pkPc66c4HLEF8AnCLkkZbl31zJnQzA
+	=
+X-Received: by 2002:a05:600c:3ac5:b0:4bb:647d:dabe with SMTP id 5b1f17b1804b1-4bbeb6fc0e2mr155501855e9.3.1796570332273;
+        Sun, 06 Dec 2026 07:18:52 -0800 (PST)
+Received: from ?IPV6:2a0d:e487:419d:c934:db1f:58a0:980:8f76? ([2a0d:e487:419d:c934:db1f:58a0:980:8f76])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm214535095e9.11.2026.12.06.07.18.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 07:18:51 -0800 (PST)
+Message-ID: <e841aa9a-2deb-4904-9bbb-2eadf8636881@gmail.com>
+Date: Sun, 6 Dec 2026 16:18:48 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,210 +91,250 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33RS07DMBAG4KtUWWPk96NCiHsgFvZ4TINICnEat
- ap6d5xQ1BAilrbHn//xnKuMXY252m7OVYdDnet9WxaM3m0q2Pn2FUkdy0bFKdeMcUGCJJCNkpx
- gv8OuxZ4oB0zFAAYNVuXiR4epPk7qczUWtHjsq5fvk3wIbwj9aF5rO/w8lIf764XgMxLYN03db
- zcevY7okw4CrOdUcsm9BM9SDFyjRSMjqgQj1WDOfgq83Txc87qfsPmUYd+SQRNKlBIRJFAmNX1
- 6bXz9fl/ee5wS7urc77vT9CEDmwL91/rAileyKLTAo6L25k3cwOeEWiV4ISJFL0BjEEYtCTEn9
- Cohxq5KiigMRxbikpBzwqwSshDoZbQQNSb2pxF1Izhlq4QqBAVqXHJgAwtLQs8JvkqM4/EWmKM
- Kk3dpSZg5sT4RM/2F8zolE8DpJWHnhFwlbCFk0FwBuoSWLwk3J9aH6gphU0gGhWDS/xrq5XL5A
- oDyQWF5AwAA
-X-Change-ID: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
- Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
- Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796570144; l=9605;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=jn0tDpBscPMAjL8ka8NYQFjjrXLE9sfICJ+RC7Y9oXA=;
- b=UGf7FLOzakCTVbcKf23boheh+OaITYMSfUnoVe+R7fwU7gm5NsTal3BIzHJOuQXX8My7n9TYw
- 17+yMOJRXloBuS8aTMC09IBVahVaxd4Hy+LfCKZWALc9wBCvfpM5l3X
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [libc-coord] [PATCH v9 06/14] futex: Use the multi-robust list
+ infrastructure for current syscalls
+To: libc-coord@lists.openwall.com, =?UTF-8?Q?Andr=C3=A9_Almeida?=
+ <andrealmeid@igalia.com>, Ingo Molnar <mingo@redhat.com>,
+ Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>,
+ Davidlohr Bueso <dave@stgolabs.net>, Arnd Bergmann <arnd@arndb.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>,
+ Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-api@vger.kernel.org, kernel-dev@igalia.com
+References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
+ <20261204-tonyk-robust_futex-v9-6-743d68d488b5@igalia.com>
+Content-Language: en-US
+From: Gabriel Ravier <gabravier@gmail.com>
+In-Reply-To: <20261204-tonyk-robust_futex-v9-6-743d68d488b5@igalia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Add the CS7542 CPU network datapath with phylink for three GMACs.
-Almond+ connects two GMACs to QCA8337 CPU ports handled by DSA.
+On 12/4/26 5:15 PM, André Almeida wrote:
+> Use the multi-robust list infrastructure for the current system calls and
+> drop robust_list and robust_list32 from struct futex_sched_data, relying
+> solely on the robust_lists member. Make use of the reserved array positions
+> for the current system call and the compat entry point.
+> 
+> For the robust_list_clear_pending() functions, walk the array of robust
+> list heads checking which one, if any, matches the pop address.
+> 
+> Syscall set_robust_list() now can return -ENOMEM in case the allocation
+> fails.
+> 
+> Signed-off-by: André Almeida <andrealmeid@igalia.com>
+> ---
+>   include/linux/futex.h       |  4 ----
+>   include/linux/futex_types.h |  4 ----
+>   kernel/futex/core.c         | 58 +++++++++++++++++++++++++++++++--------------
+>   kernel/futex/syscalls.c     | 24 +++++++++++++++----
+>   4 files changed, 59 insertions(+), 31 deletions(-)
+> 
+> diff --git a/include/linux/futex.h b/include/linux/futex.h
+> index 0da95f94cfe9..75a83f262d1c 100644
+> --- a/include/linux/futex.h
+> +++ b/include/linux/futex.h
+> @@ -72,10 +72,6 @@ static inline void futex_init_task(struct task_struct *tsk)
+>   	INIT_LIST_HEAD(&tsk->futex.pi_state_list);
+>   	tsk->futex.state = FUTEX_STATE_OK;
+>   	mutex_init(&tsk->futex.exit_mutex);
+> -	tsk->futex.robust_list = NULL;
+> -#ifdef CONFIG_COMPAT
+> -	tsk->futex.robust_list32 = NULL;
+> -#endif
+>   	tsk->futex.robust_lists = NULL;
+>   }
+>   
+> diff --git a/include/linux/futex_types.h b/include/linux/futex_types.h
+> index 20123110c80d..a2b4ec0cb125 100644
+> --- a/include/linux/futex_types.h
+> +++ b/include/linux/futex_types.h
+> @@ -21,10 +21,6 @@ struct robust_list_head;
+>    * @state:		Futex handling state to handle exit races correctly
+>    */
+>   struct futex_sched_data {
+> -	struct robust_list_head __user		*robust_list;
+> -#ifdef CONFIG_COMPAT
+> -	struct robust_list_head32 __user *robust_list32;
+> -#endif
+>   	uintptr_t				*robust_lists;
+>   	struct list_head			pi_state_list;
+>   	struct futex_pi_state			*pi_state_cache;
+> diff --git a/kernel/futex/core.c b/kernel/futex/core.c
+> index d15906f3c80c..a0a391330408 100644
+> --- a/kernel/futex/core.c
+> +++ b/kernel/futex/core.c
+> @@ -1223,7 +1223,8 @@ static void exit_robust_list(struct task_struct *curr,
+>   
+>   static bool robust_list_clear_pending(unsigned long __user *pop)
+>   {
+> -	struct robust_list_head __user *head = current->futex.robust_list;
+> +	uintptr_t *rl = current->futex.robust_lists;
+> +	unsigned int i;
+>   
+>   	if (!put_user(0UL, pop))
+>   		return true;
+> @@ -1237,8 +1238,24 @@ static bool robust_list_clear_pending(unsigned long __user *pop)
+>   	 * task exits.  Better a few stale futexes than corrupted memory. But
+>   	 * that's mostly an academic exercise.
+>   	 */
+> -	if (pop == (unsigned long __user *)&head->list_op_pending)
+> -		current->futex.robust_list = NULL;
+> +	if (!rl)
+> +		return false;
+> +
+> +	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
+> +		struct robust_list_head __user *head;
+> +
+> +		if (!rl[i] || rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT)
+> +			continue;
+> +
+> +		head = (struct robust_list_head __user *)
+> +		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+> +
+> +		if (pop == (unsigned long __user *)&head->list_op_pending) {
+> +			rl[i] = (uintptr_t) NULL;
+> +			break;
+> +		}
+> +	}
+> +
+>   	return false;
+>   }
+>   
+> @@ -1342,14 +1359,31 @@ static void exit_robust_list32(struct task_struct *curr,
+>   
+>   static bool robust_list_clear_pending32(u32 __user *pop)
+>   {
+> -	struct robust_list_head32 __user *head = current->futex.robust_list32;
+> +	uintptr_t *rl = current->futex.robust_lists;
+> +	unsigned int i;
+>   
+>   	if (!put_user(0U, pop))
+>   		return true;
+>   
+>   	/* See comment in robust_list_clear_pending(). */
+> -	if (pop == &head->list_op_pending)
+> -		current->futex.robust_list32 = NULL;
+> +	if (!rl)
+> +		return false;
+> +
+> +	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
+> +		struct robust_list_head32 __user *head;
+> +
+> +		if (!rl[i] || !(rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT))
+> +			continue;
+> +
+> +		head = (struct robust_list_head32 __user *)
+> +		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+> +
+> +		if (pop == (unsigned __user *)&head->list_op_pending) {
+> +			rl[i] = (uintptr_t) NULL;
+> +			break;
+> +		}
+> +	}
+> +
+>   	return false;
+>   }
+>   #else
+> @@ -1514,18 +1548,6 @@ static void futex_cleanup(struct task_struct *tsk)
+>   	if (unlikely(tsk->futex.robust_lists))
+>   		exit_robust_lists(tsk);
+>   
+> -	if (unlikely(tsk->futex.robust_list)) {
+> -		exit_robust_list(tsk, tsk->futex.robust_list);
+> -		tsk->futex.robust_list = NULL;
+> -	}
+> -
+> -#ifdef CONFIG_64BIT
+> -	if (unlikely(tsk->futex.robust_list32)) {
+> -		exit_robust_list32(tsk, tsk->futex.robust_list32);
+> -		tsk->futex.robust_list32 = NULL;
+> -	}
+> -#endif
+> -
+>   	if (unlikely(!list_empty(&tsk->futex.pi_state_list)))
+>   		exit_pi_state_list(tsk);
+>   }
+> diff --git a/kernel/futex/syscalls.c b/kernel/futex/syscalls.c
+> index 4a45bace75fc..8e7aec8fe03b 100644
+> --- a/kernel/futex/syscalls.c
+> +++ b/kernel/futex/syscalls.c
+> @@ -27,21 +27,31 @@
+>    */
+>   SYSCALL_DEFINE2(set_robust_list, struct robust_list_head __user *, head, size_t, len)
+>   {
+> +	uintptr_t *rl = futex_get_robust_lists();
+> +
+>   	/* The kernel knows only one size for now. */
+>   	if (unlikely(len != sizeof(*head)))
+>   		return -EINVAL;
+>   
+> -	current->futex.robust_list = head;
+> +	if (!rl)
+> +		return -ENOMEM;
+> +
+> +	rl[FUTEX_ROBUST_LIST2_NATIVE_IDX] = (uintptr_t)head;
+>   	return 0;
+>   }
+>   
+>   static inline void __user *futex_task_robust_list(struct task_struct *p, bool compat)
+>   {
+> +	uintptr_t *rl = p->futex.robust_lists;
+> +
+> +	if (!rl)
+> +		return NULL;
+> +
+>   #ifdef CONFIG_COMPAT
+>   	if (compat)
+> -		return p->futex.robust_list32;
+> +		return (void __user *)rl[FUTEX_ROBUST_LIST2_COMPAT_IDX];
+>   #endif
+> -	return p->futex.robust_list;
+> +	return (void __user *)rl[FUTEX_ROBUST_LIST2_NATIVE_IDX];
+>   }
+>   
+>   static void __user *futex_get_robust_list_common(int pid, bool compat)
+> @@ -76,7 +86,7 @@ static void __user *futex_get_robust_list_common(int pid, bool compat)
+>   	up_read(&p->signal->exec_update_lock);
+>   	put_task_struct(p);
+>   
+> -	return head;
+> +	return (void __user *)((uintptr_t) head & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+>   
+>   err_unlock:
+>   	up_read(&p->signal->exec_update_lock);
+> @@ -481,11 +491,15 @@ SYSCALL_DEFINE4(futex_requeue,
+>   COMPAT_SYSCALL_DEFINE2(set_robust_list, struct robust_list_head32 __user *, head,
+>   		       compat_size_t, len)
+>   {
+> +	uintptr_t *rl = futex_get_robust_lists();
+> +
+>   	if (unlikely(len != sizeof(*head)))
+>   		return -EINVAL;
+>   
+> -	current->futex.robust_list32 = head;
+> +	if (!rl)
+> +		return -ENOMEM;
+>   
+> +	rl[FUTEX_ROBUST_LIST2_COMPAT_IDX] = (uintptr_t)head | FUTEX_ROBUST_LIST2_ENTRY_32BIT;
+>   	return 0;
+>   }
+>   
+> 
 
-This series depends on the combined CS7542 global controls v6 series.
-The consumer exclusively acquires NI, FE, TM, SCH, QM, DMA and NI-XRAM
-reset controls. Board DTS support is separate. The verified 64 MiB
-no-map queue-manager reservation is required. NAND uses PIO; a separate SSP DMA consumer cannot run
-concurrently with the shared DMA reset domain.
+Can't this UAF?
 
-Use normal NAPI weight 64 and external-DDR QM/TM setup, with no module
-parameters. Support scatter-gather TX and multi-buffer RX, bounded
-initialization, tracked DMA ownership, shared NI register serialization
-and protective reset before freeing active mappings. No checksum/NAT
-offload or performance capability is added.
+As in:
+- Reader holds exec_update_lock plus task ref
+- Does rl = p->futex.robust_lists; if (!rl) ...; then references rl[i]
+- In the meantime, the target task does exit/exec and goes to
+   futex_cleanup() (exit never takes exec_update_lock, and exec cleans up
+   in exec_mmap before down_write)
+- Reader now dereferences rl[i] simultaneously to a kfree(rl)
+   (exit_robust_lists in patch 5) -> 8-byte heap info leak to userspace
 
-The port byte counters previously wrapped at 4 GiB on 32-bit ARM.
-Use the network core's 64-bit per-CPU totals and preserve the existing
-error and drop counters. Allow independent MAC addresses on each
-netdev. With PAUSE temporarily enabled for testing, QCA8337 PAUSE
-frames stopped transmission on both GMACs with different addresses.
-The MAC accepts PAUSE on full-duplex fixed links to a partner described
-as asymmetric-only. The board DTS change uses the standard asym-pause
-property and is separate. On Almond+ with TX PAUSE enabled for testing,
-no outgoing PAUSE frames were observed when the CPU RX ring filled on
-either GMAC. Leave hardware generation disabled and omit symmetric
-PAUSE from the advertised MAC capabilities.
-
-The driver exposes no MAC-level Wake-on-LAN support. The NI
-magic-packet comparator uses the shared MAC prefix and cannot follow
-arbitrary independent netdev MAC addresses. PHY-based wake support can be considered separately once
-the PHY capability and board wake path are verified.
-
-The driver builds for ARM with W=1 and warnings as errors, both as a
-module and built in. Full allmodconfig and allyesconfig builds complete
-with W=1 after leaving pre-existing base-tree warnings non-fatal.
-On Almond+, an OpenWrt RAM build exercised LAN1 over each QCA8337
-CPU port with the standard two-byte QCA tag. Five two-packet ICMP
-exchanges succeeded while assigning and changing different MAC
-addresses for the two GMACs. RX/TX counters increased on the
-selected GMAC in each case. All MTD partitions were read-only and
-the watchdog returned to OpenWrt.
-
-Earlier combined-kernel Almond+ checks covered reset/probe/removal, LAN1
-protected-data transfers and automatic watchdog return to normal OpenWrt.
-Separate earlier fixtures checked 600 UDP echoes, 20 ICMPv6 replies and
-448 scatter-gather/jumbo frames. Protected-region hashes and flash layout
-matched; unrelated concurrent settings activity was excluded from any
-unchanged-settings claim. These observations predate the new retry/context
-fixes and are integration/functional checks, not throughput or offload
-results.
-
-The v10 driver also builds on ARM with W=1 and -Werror. In a native
-Linux RAM boot, Almond+ passed bidirectional TCP and UDP and ICMP on
-both external ports. LAN passed 8000-byte ICMP and UDP payloads.
-All NAND partitions were read-only and the board returned to the
-installed system automatically.
-
-Changes in v10:
-- Reject frames above the TX descriptor limit before DMA mapping.
-- Map TX buffers before taking the shared ring lock and consume completed
-  SKBs after dropping it. Initialize the TX lock once during probe.
-- Retain the pending RX refill deadline, use bottom-half locking and
-  batch DMA buffer reposting.
-- Validate XRAM links and buffer pools. Use order-zero pages for jumbo
-  RX payload and recheck the write pointer after clearing IRQ status.
-- Preserve the receive calendar slots of enabled GE2 ports.
-- Link to review: https://lore.kernel.org/all/sashiko-outbox-252467@kernel.org/
-- Link to v9: https://patch.msgid.link/20261205-b4-cs7542-ethernet-v9-0-8fbf7e3314a5@gmail.com
-
-Changes in v9:
-- Disable netpoll for the shared TX lock and acquire the GMAC OF node
-  through phylink and netdev teardown.
-- Use standard drop/error counters and sleepable RX pool allocation.
-- Drain RX from the refreshed write pointer and preserve the vendor
-  tail settle time.
-- Write little-endian TX descriptors, publish the head after the full
-  mapping succeeds and program the shared DRR shaper once per port.
-- Honour RX PAUSE on fixed asymmetric links. In an Almond+ register
-  A/B/A test with a congested receiver, the TCP retransmit counts were
-  1838 with RX PAUSE off, 75 with it on, and 1066 with it off again.
-- Publish consumed RX descriptors in eight-packet batches. In paired
-  200 Mbit/s receive tests on the combined image, the ring was nearly
-  full in 3.80% and 0.89% of samples, with 142 and 38 TCP retransmits.
-  The combined image includes the board DTS and downstream support.
-- Link to the v8 review: https://lore.kernel.org/all/sashiko-outbox-251080@kernel.org/
-- Link to v8: https://patch.msgid.link/20261204-b4-cs7542-ethernet-v8-0-4b625ce9fe82@gmail.com
-
-Changes in v8:
-- Rebase onto current net-next (Willem de Bruijn).
-- Anchor MAINTAINERS independently of the global-controls entry.
-- Pick up Rob Herring's Reviewed-by on the unchanged binding.
-- Link to v7: https://patch.msgid.link/20261203-b4-cs7542-ethernet-v7-0-5d9a6ff7bc96@gmail.com
-
-Changes in v7:
-- Address Andrew Lunn's review. Simplify the FE return path and order
-  local declarations. Separate RX packet handling from the NAPI loop.
-- Allow independent MAC addresses, retain NVMEM probe deferral and
-  leave hardware pause disabled.
-- Link to v6: https://patch.msgid.link/20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com
-
-Changes in v6:
-- Keep zero-budget NAPI polling limited to TX completions.
-- Link to v5: https://lore.kernel.org/r/20261201-b4-cs7542-ethernet-v5-0-0c079f9c8b1b@gmail.com
-
-Changes in v5:
-- Use the network core's 64-bit per-CPU packet and byte totals.
-- Pack the MAC register value with get_unaligned_le32().
-- Update the global-controls dependency to v6.
-- Link to v4: https://lore.kernel.org/all/20261127-b4-cs7542-ethernet-v4-0-ea4d8cd6ef18@gmail.com/
-
-Changes in v4:
-- Bound DMA-owned RX head polling and defer retries with the IRQ masked.
-- Schedule NAPI with bottom halves disabled from process context.
-- Link to v3: https://lore.kernel.org/all/20261126-b4-cs7542-ethernet-v3-0-5db5d372e1bd@gmail.com/
-
-Changes in v3:
-- Include FCS in RX buffer recycling and retry transient descriptor ownership.
-- Validate the shared MAC prefix and reject sibling-clobbering changes.
-- Drop the RESET_CONTROLLER select from the Ethernet consumer.
-- Rely on reset provider error propagation instead of redundant status reads.
-- Use bulk deassert on bring-up; preserve all protective assertions on teardown.
-- Link to v2: https://patch.msgid.link/20261125-b4-cs7542-ethernet-v2-0-d0ea3c6eb375@gmail.com
-
-Changes in v2:
-- Use the common parent provider and all seven exclusive reset lines;
-  remove the virtual reset child, duplicate provider and consumer hook.
-- Assert and verify every line without protective-assert rollback;
-  retain active DMA allocations on any error and deassert in reverse order.
-- Use rgmii-id in the binding example for switch-inserted RX/TX delays.
-- Remove module parameters and unused internal-buffer mode; retain the
-  previous default external-DDR initialization policy.
-- Use NAPI weight64, plain static MMIO helpers and goto-based open cleanup;
-  retain the lock-protected publication and stopping gates.
-- Serialize shared NI RMW and stop on the first scheduler command error.
-- Keep MAC preflight before hardware cleanup registration and preserve
-  a late NVMEM probe defer instead of replacing it with a random MAC.
-- Recycle bounded RX fragments also when the frame is dropped.
-- Poll already queued RX after open and retain safe closed-port TX reaping.
-- Review Sashiko 231860: existing NI/SCH/NAPI fixes address the older v1;
-  temporary BM initialization bypass clearing follows the vendor sequence.
-- Link to v1: https://lore.kernel.org/all/20261123-b4-cs7542-ethernet-v1-0-fdb5e8c2d508@gmail.com/
-
----
-Fil Dunsky (3):
-      dt-bindings: net: Add Cortina CS7542 network engine
-      net: cortina: Add CS7542 CPU network datapath
-      MAINTAINERS: Add CS7542 network engine support
-
- .../bindings/net/cortina,cs7542-ethernet.yaml      |  162 ++
- MAINTAINERS                                        |    7 +
- drivers/net/ethernet/cortina/Kconfig               |   13 +
- drivers/net/ethernet/cortina/Makefile              |    3 +
- drivers/net/ethernet/cortina/cs752x_fe.c           |  475 +++++
- drivers/net/ethernet/cortina/cs752x_ne.c           | 2002 ++++++++++++++++++++
- drivers/net/ethernet/cortina/cs752x_ne.h           |   13 +
- drivers/net/ethernet/cortina/cs752x_sch_tm.c       |  689 +++++++
- 8 files changed, 3364 insertions(+)
----
-base-commit: aea6deaf6b3c8a204242a4ca1fdb26e8e74de5fc
-change-id: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
-prerequisite-message-id: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
-prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
-prerequisite-patch-id: ae69b5cca6f4604972300a89411bdca0ea19ab57
-prerequisite-patch-id: 55dc4f1e91fc85340c4422438225f50fdf636799
-prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
-prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
-prerequisite-patch-id: 01ece2c91e080d5cae6af81944159373776484ca
-
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
-
-
+Patch 5 says robust_lists is always empty, which, sure, at that point, 
+but this patch populates it :)
+(patch 9 makes futex_task_robust_list take an index but the 
+load-then-deref pattern stays the same)
