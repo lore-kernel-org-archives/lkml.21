@@ -1,64 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524219;
-	b=KjaiVy49MG9MUHC2RwHzHclY/56U+1Mi2VUY9kpwSSSjfa54crpJFS+xEYZevEigg4Zr
-	 trrLXuorCEpwcR3T5HoOUygx9ECyvJdc48zfHrpyu6F+uJwZlRDxwBbwXG0Rnpi+VUPTr
-	 fYq9wObOLVRKyx8sgGx9UkTye7qLWtHv6dn1RzxDWC+Qn3ceq7oTpUsX5bglImomAk8k1
-	 PEsAeZP2aPuzVsMKRMjuN/Gfipipg6KyOJXSEKPAr96mn4x/4+DRyp8PpYgKDyupMN+9r
-	 zetnnvZyxJEtAMUdhu19HDfBXVIgbb/dJdjKXrAxJjRipFngaBTwBqJeAqAQX7bU45g==
+	t=1796524245;
+	b=YLPE16pXzWkGchcdpZQGWZ4aYtg2oaE1maPtpQbb+NH0lIpqthK9Z20O6lLT1wEYsALT
+	 fOY+AxKmmvYxWZWig05bdQIfBDE7b8NfJGIn73iwf1WOgHMEJFUEImU+A4s0WqgHreBIf
+	 YDNtAKV5x7rcjx6IZ9A2qlbfwLSQvhNnH7UdqCykddUp/AdlKAaQ8+zablKEbm4E8Xpy5
+	 E3ydcgwmA2QK8t/nKFOzNne7LRjaVvLufpM0vbsK8XM94H3KwLKKKIARdIgad1i7BJy+N
+	 OKM9+4d1HBtBNISoAcpX8ZAeysJr9kXxONfuZbVA9Rn4tq0I/5XcpT/Ttkq9IHVswbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524219;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=L/a1EvxvZhtdCK+BjVObALTH6bkg+G3plZ8gIAJs+w0=;
-	b=pzGPJL3jZFNb9aIik2BchAY6e3ckujoKnwxIQXodhImYJmIplcDnBXQEJWLlRfVeknvT
-	 1hwu23wzcEgaqb4+2DkUckHrDjdSLL8pr43+J2t5M/4JqmFrvBXk+PaK2usRIc6FW0GAT
-	 bUfDkl/dJtLL8gilRSElw+P4eCPAbgXIErwFlMF2n6p687dleYqGXVBEiNommG3Pb6P2g
-	 7biPhcJUp1xUYr+RmCNlWr45DB0nrzvgC3mNET/TgD9CiTWv3XGaB/KKzUBZfyqB2Ebg2
-	 U53WuKCr5xyp2MFeSx0B4FkC34hsPy6U2ZOd+Lk/ny/+ZSyRZPq8YX4GsolX32qjIsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524245;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iEKpVFQI2JNDFllkulPA8da6eQo09jJz+7OOu9tcXVE=;
+	b=lP7W1n8IGIfUpin0mRTOmvUlS37EawrJJb3Xt5wA+4gM76fwdiAyPHmxpFy/YBnoW3qy
+	 3YLFxp5ZvqnwZpEHODodiozbtb0Cny405tXJLSAUU0UMBAzRIoqmD2aLY7Chyv+HuY7Cs
+	 ubtGnvu9/mDSV95C5puGfm49g6IdgOBUduGvrQsWzDPpdVEaF83zavnvtAEeuHC2R5NFN
+	 6YoFjtW2LE6bJMEj8bKRnYP/+9YVi/j385rzNGaD3KX35S2cwjezkrtgENfEWsNa4B6Az
+	 C3yGWMlC1hXKvo22hk6tpk8TiHSQldgHM3v21U6wXZEW41RFCQaNueR3gbIQF99hYGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rendec.net;
-	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=QqHYlcvy;
-	arc=none smtp.remote-ip=80.86.107.70
-Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m13xSjNQ;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF9C606A322;
-	Sun,  6 Dec 2026 02:30:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF9C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 996DD606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:30:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 996DD606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=QqHYlcvy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796524209;
-	bh=T/2X/EIPla8Wr/tyaQi4hzEvGPevNGxfWr69jkle8zo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=QqHYlcvyPiy6975B/rf6EkAoCKkzEK+GBBcwO42mfnYrNXFGxXWa6BrgYvjUPhnYi
-	 OagweLl73s9iSN+aR1WT7hkpXsPiko3F3EHyu8eiVtmo8Q6dv6OZTaBqrF1UOWF7kO
-	 W/ufamRqp53WM0m/b7Fl0PeDy+w0rvQgYuvhbn0qjggf3ccAU05B5+1H4UoEqYGtJK
-	 KPl7MTR/x0ZovATRmWhvYkwE8kdVCRet7BOoVnZkHmjUwZ4UhRmqZVSUWEriHoAPGi
-	 E5zMLGUyNLAL98znUFxSVon8NBFB4n+XknxAGNsXKapJeFN1iUUMF26coVF+f7kT8J
-	 nJ0jrUNl12GZA==
-Received: from [172.16.1.1] (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id EBE871C00FA;
-	Sun, 06 Dec 2026 04:30:08 +0200 (EET)
-Message-ID: <1efb1571c28144ad5ea5604ad7e7256fd254c260.camel@rendec.net>
-Subject: Re: [PATCH] irqchip/renesas-rzv2h: Fix potential stale state on
- probe failure
-From: Radu Rendec <radu@rendec.net>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, tglx@kernel.org
-Cc: prabhakar.mahadev-lad.rj@bp.renesas.com, linux-kernel@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org
-Date: Sat, 05 Dec 2026 21:30:06 -0500
-In-Reply-To: <20261202-85cdeb22ca-irqchip-renesas@mail.sdu.edu.cn>
-References: <20261202-85cdeb22ca-irqchip-renesas@mail.sdu.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m13xSjNQ
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8a07078200fso1193044b3a.2
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 18:30:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796524245; x=1797129045; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iEKpVFQI2JNDFllkulPA8da6eQo09jJz+7OOu9tcXVE=;
+        b=m13xSjNQ1oYkpKtLFDowRtZGeDIoIAYttCxe1EzjMNaZFhWtkQdOyZcrAR88C8418q
+         SgjEAzAZVwegfZW5q8jZrlJpCBTqiqPpo3ZU9U6JXlFlVHz7HrWpw+O0nd8rikkBF+HR
+         JlqQRhesREJ7KxPtyH6Ivkp2hv3BxaH7k33jNIGLIc3wnO1+VWClRiLMq9PcAr+FiOu1
+         sxv8A3hJhRFm32bdtWn/zq3PJkrLRmniIueYB+zjI9hS7SZdZSyS6BDxnoPYgXUpzEKD
+         3VRbzsqkTK1ICbKTjJKZzRk+zSpQKKKhisx1Y6GynSjae9k9kwSRHzhcqvXfwXhDCC4V
+         9pQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796524245; x=1797129045;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iEKpVFQI2JNDFllkulPA8da6eQo09jJz+7OOu9tcXVE=;
+        b=rAuT5hYOHsKR4BZlSmJnkiDhEKUTuPd4XVyyqvZhTMFUOhoDZQmPPVo/8wrbt7o7VC
+         /HMgPKPPC92gLlIQwkfg8Lb6VS/8zyLNygMD6dwnhhjHuxqzeiLdpP12HLEL1sXbtwWW
+         vytA2pMCKEBCgoxSr+xS3axRIrWW5f9KbJYaOqmJWx9W+YMV8JO2W4+rgHaKp559X/d4
+         qFEoIP22IKhf+1vsdP0CDi6+OlODDpCjpWgYi6pSGvq0P8pI5/e12meuktMXPaVIxTXc
+         w/KjlOXrvq9AaxTyH0sXgaytqoENcLyWmfUkQf4n11raOWVc0Ipxl+xwS2bPvSJEhV3l
+         bNyA==
+X-Forwarded-Encrypted: i=1; AL+hErEca7UKiq3cnqm/6kHGOSRqVvzSNh2dvUFfCk1wQWCVBN+pPgUjAXgAjhd6laOAEr68VXRTSn4Tzq+NX5I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9B3HQFM6xDatWviceJg7PKm3l/Due4gChegRYBudHRsbE19Zxm
+	DxBHeCeORjhIU621AgHh8qncfIC/fP4ewg/2OEUZJKUNkuOw6xL+oGm6WSePBFtD
+X-Gm-Gg: AZFdTZfI9GdcQYdKg7F5XwXA/wIA78gsELZvwHf+3qkt/UEVHDCaXOUx2hNKZFvsWdI
+	iBH53u1VzZnnaqWvIBEBam2DJrMFmbKVVofGZsDk2MGzzRbdllP0okzQFGarKm4OgCppw09/KVX
+	Kh3wOGtDeVcPSCnrzrkKHYgbDtsfF0CUrV+wKGSjiJzLLvC7RM+4NGJsQTHP0/Tw3zG8KT0l/XH
+	+zgXpwva5hmGbE5+45ZHRs9ZMtNCZrB2/ZyPDsLbwfLjlCVJdWW6mYPknsTnwe2odzZYCq/RYlR
+	dLrTp7ixe2NXf1+scMnwqb/SHAf5oyBlSoP/vrTc/8qMIeidttfWyVAGrHck4ZJA+6Gd5cg9MSY
+	m4tRg11Xy9FoIJb+jZa5Hk6HL5OEuE+lBPG+mfHTWui6yHqA1DM4/myYMwrf6VTnftFzUqVTWSg
+	QQh8GTVYU8jAwhSK5CZC6nOKzQKqF0xKXUwuf728XCsatWRNaYMCOv/qchPGvWpmtm+zwHNCoJG
+	du+Qs0NyHf9RXR1B9LFD4RlZBC0SKEhBAd8g1Z8oLOgBSR65Plhy9r/iaxOyzwhsUFNe+GFEJeM
+	RVQXjPe8MWeTS4Qh/jqoy+rZMQqJ1rzpL/0Vso1zYpHfxd43iOhmAzCLNXuilleNd/BWVHoq1Hk
+	FpivEbKygn4QeZJ7Gx3z6k1M=
+X-Received: by 2002:aa7:8892:0:b0:8e0:91dc:994c with SMTP id d2e1a72fcca58-8e091dc9b1fmr1441276b3a.22.1796524244798;
+        Sat, 05 Dec 2026 18:30:44 -0800 (PST)
+Received: from LDYT9Q2G2M ([2a09:bac5:cad4:154b::21f:db])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128c254asm3911247b3a.23.2026.12.05.18.30.39
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 18:30:43 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Emil Renner Berthing <kernel@esmil.dk>,
+	Hal Feng <hal.feng@starfivetech.com>,
+	Drew Fustini <drew@beagleboard.org>,
+	linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhiqi Zhang <zhiqizhangg@gmail.com>
+Subject: [PATCH v3 0/2] pinctrl: starfive: jh7100: validate pins/pinmux groups
+Date: Sun,  6 Dec 2026 10:30:33 +0800
+Message-ID: <20261206023035.36598-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,121 +103,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-02 at 19:30 +0800, Guangshuo Li wrote:
-> An IRQ setup failure releases the managed controller data but leaves its
-> domain and syscore callbacks registered. Partially created IRQ mappings
-> also retain controller pointers.
->=20
-> Dispose of each mapping after its managed handler is released, then
-> remove the domain. Register the syscore callbacks only after IRQ setup
-> succeeds.
->=20
-> This issue was found by our static analysis tool under development.
->=20
-> Fixes: 61adc4813d67 ("irqchip/renesas-rzv2h: Add CA55 software interrupt =
-support")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
-> =C2=A0drivers/irqchip/irq-renesas-rzv2h.c | 28 ++++++++++++++++++++++++++=
---
-> =C2=A01 file changed, 26 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/irqchip/irq-renesas-rzv2h.c b/drivers/irqchip/irq-re=
-nesas-rzv2h.c
-> index 806be528b6d4..d9b9d82e44c2 100644
-> --- a/drivers/irqchip/irq-renesas-rzv2h.c
-> +++ b/drivers/irqchip/irq-renesas-rzv2h.c
-> @@ -793,6 +793,16 @@ static irqreturn_t rzv2h_icu_swint_irq(int irq, void=
- *data)
-> =C2=A0	return IRQ_HANDLED;
-> =C2=A0}
-> =C2=A0
-> +static void rzv2h_icu_remove_domain(void *data)
-> +{
-> +	irq_domain_remove(data);
+The JH7100 binding documents each pin group as using exactly one of
+"pins" or "pinmux". This series encodes that rule in the schema and
+keeps a small driver-side validation helper so unvalidated DTs do not get
+silently accepted.
 
-This has the same problem I flagged a week ago when I reviewed your
-other series: it removes the domain without disposing of the irq
-mappings. When it's called because probe() fails, it's probably not an
-issue because no downstream interrupts exist at that point. But the
-devres binding survives the probe(), so at least in theory your remove
-callback can be called later with active mappings.
+OpenAI Codex helped draft this revision, and I reviewed the result.
 
-> +}
-> +
-> +static void rzv2h_icu_dispose_mapping(void *data)
-> +{
-> +	irq_dispose_mapping((unsigned long)data);
-> +}
-> +
-> =C2=A0static int rzv2h_icu_setup_irqs(struct platform_device *pdev, struc=
-t irq_domain *irq_domain)
-> =C2=A0{
-> =C2=A0	const struct rzv2h_hw_info *hw_info =3D rzv2h_icu_data->info;
-> @@ -815,6 +825,11 @@ static int rzv2h_icu_setup_irqs(struct platform_devi=
-ce *pdev, struct irq_domain
-> =C2=A0					=C2=A0=C2=A0=C2=A0=C2=A0 "failed to create int-ca55-%u IRQ map=
-ping\n", i);
-> =C2=A0		}
-> =C2=A0
-> +		ret =3D devm_add_action_or_reset(dev, rzv2h_icu_dispose_mapping,
-> +					=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (void *)(unsigned long)virq);
-> +		if (ret)
-> +			return ret;
-> +
-> =C2=A0		ret =3D devm_request_irq(dev, virq, rzv2h_icu_swint_irq, 0, dev_n=
-ame(dev),
-> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (void *)(uintptr_t)i);
-> =C2=A0		if (ret)
-> @@ -844,6 +859,11 @@ static int rzv2h_icu_setup_irqs(struct platform_devi=
-ce *pdev, struct irq_domain
-> =C2=A0	if (!virq)
-> =C2=A0		return dev_err_probe(dev, -EINVAL, "failed to create icu-error-ca=
-55 IRQ mapping\n");
-> =C2=A0
-> +	ret =3D devm_add_action_or_reset(dev, rzv2h_icu_dispose_mapping,
-> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (void *)(unsigned long)virq);
-> +	if (ret)
-> +		return ret;
-> +
-> =C2=A0	ret =3D devm_request_irq(dev, virq, rzv2h_icu_error_irq, 0, dev_na=
-me(dev), rzv2h_icu_data);
-> =C2=A0	if (ret)
-> =C2=A0		return ret;
-> @@ -901,14 +921,18 @@ static int rzv2h_icu_probe_common(struct platform_d=
-evice *pdev, struct device_no
-> =C2=A0		goto pm_put;
-> =C2=A0	}
-> =C2=A0
-> -	rzv2h_icu_data->info =3D hw_info;
-> +	ret =3D devm_add_action_or_reset(dev, rzv2h_icu_remove_domain, irq_doma=
-in);
+Tested with:
+- scripts/checkpatch.pl --strict --ignore UNKNOWN_COMMIT_ID --git HEAD~2..HEAD
+- gmake DT_SCHEMA_FILES=starfive,jh7100-pinctrl.yaml dt_binding_check
 
-I understand why you did this, but I personally don't like the
-proliferation of explicit devm_add_action_or_reset() calls.
+Changes in v3:
+- Fix the dt-bindings patch Fixes tag to cite the binding commit.
 
-I'm working on a patch series that adds a devres managed variant of
-irq_domain_create_hierarchy() and attempts to also solve the automatic
-disposal of irq mappings. I hope to be able to post it within the next
-couple of days, so perhaps it's better to wait for it.
+Changes in v2:
+- Add schema validation requiring exactly one of "pins" or "pinmux".
+- Factor the driver property presence/count checks into a static helper.
 
-> +	if (ret)
-> +		goto pm_put;
-> =C2=A0
-> -	register_syscore(&rzv2h_irqc_syscore);
-> +	rzv2h_icu_data->info =3D hw_info;
-> =C2=A0
-> =C2=A0	ret =3D rzv2h_icu_setup_irqs(pdev, irq_domain);
-> =C2=A0	if (ret)
-> =C2=A0		goto pm_put;
-> =C2=A0
-> +	register_syscore(&rzv2h_irqc_syscore);
-> +
-> =C2=A0	/*
-> =C2=A0	 * coccicheck complains about a missing put_device call before ret=
-urning, but it's a false
-> =C2=A0	 * positive. We still need dev after successfully returning from t=
-his function.
->=20
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Zhiqi Zhang (2):
+  dt-bindings: pinctrl: starfive,jh7100: Require pins or pinmux
+  pinctrl: starfive: jh7100: Reject malformed pin properties
+
+ .../pinctrl/starfive,jh7100-pinctrl.yaml      |  6 ++
+ .../starfive/pinctrl-starfive-jh7100.c        | 61 +++++++++++++------
+ 2 files changed, 49 insertions(+), 18 deletions(-)
+
+-- 
+2.54.0 (Apple Git-157)
+
