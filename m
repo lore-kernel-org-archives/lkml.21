@@ -1,55 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796521363;
-	b=HhNlfWkpDjXW1/yo2dXZKPjfUn2o0lYMNpOfGQmN8Oq4tbwuCLSktj/uWCr77pKsdwTL
-	 FoDD0PfAKdlZZa3hBTx2iUXpGrNy2xWhs/Y8ILfSwzSlV3oKqXzrEQl1iPl5xm/z7NxvJ
-	 7y5n8H1kPQDbnyJ4IR1w8Y4YV25QsJHcMSdvbZJ6udhL81b0v0YgQ2QPwB6utmXuMxNVZ
-	 JByAgP6cYPlh8HddpNw8sCgdUba+PWwQ8GryUXDMrsc09MQorm8L7bfGNFYVCRmg9R92l
-	 ibOBa5H52jbr5zfS+KYkh5Aos9OD1JNgsUwLBP+Yrw7UKF0nWf1GFypvJof09lUV7hw==
+	t=1796521480;
+	b=FPZ1JzvXnFmR6VV6Q4Bgaee8m+WD33Ey2Eb8GFz6k0nMOhyjhIoRSKiWZB5fhUqCxoXd
+	 JrN2GYO8pemM6GUEwOSXGNHWOTUMOO5XUvsprgmrPUfb24ay1AUYteE7zswKlB9ygflqL
+	 Ysh7N8HwIwdd30SgBCt41upTUEv89QkJRet3+Mj/Gfd0RVFWmBGKt5BM6P2VzbADV+zOE
+	 NYlW+ImorMlQM1ruRN01OTZkB54JyZWExPxDiPXxgDn2+DUzcfCVFMcvp1GIINzsc04aH
+	 5FUWMJvnOi1HAnjhuSK8pJMZs5WKh9yh8uW/Sy/+kLi7e4cywZaX1fcAR9kczoe/AaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796521363;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=afWkyjsL3ixNr55Ezqjd/bxLHAnokP4ozXpQYL47dfc=;
-	b=ymH9Ceqkw4wP9MRinpUIvN8jE1IIEn+aGaQo7uQkxLjcjNTImMvyHluVfj3vCCareKWm
-	 mBVn27j8uGF5/CZgglehQ7HG7/smZ2Pn9LLvwW/s2fpAaAh/tqLptwu/o7F1Eqd6Ruv8w
-	 /U7/3RDGmvsQDJmxh/nHkSopiu0tIPAHZDeb4dsdSZaVYA9TvhZ5BhTJDawKcKJ/lUaVq
-	 aLg0ifzCBLa3+g3/pVNsToez7WUlFkDKooBnt/FzdvJ0Ln17MQDpdtrf4oUhiNiR3bIHq
-	 9sGjLhisIGajYeU8n3zZibZdHL33Kotj7zHVj8BoK1ag89mwU4K45ZalPdbvRBFhv/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796521480;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:
+	 Message-ID:From:To:Cc:Subject:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=cVnjz2L80fC79iZzPh+gdyVtv3S+OJ/I9XBnKXnzZEo=;
+	b=3UePnltCyWn9yPCobZr8iGIlH25IQc7P1v7jyCG1ppx1o00yKL48VJoPia8b9QoxE3ls
+	 i7hy8oDtUUaZ9ovQgLtMcpOL4SpH4HxueRzDA92eO6CykUkZ+jKgO1ofklSPQ95KdlElf
+	 S4oruAZ2Q+HAk639qEsn13JjWScP2FuvdI75tKbzbJKe8qGjVzUwNUrglRlkI6qpv14zW
+	 qIXAkiYvQuqdGjHgw1+djc40e5Qal59QTqWedIJG5pZtnjiOSF4Scy0O1fGPKBwscNeG8
+	 IsZlt/11WgpjUrdCYHdKub9k1U9aPoH3P+FGMpvp1tlHB40WCy4fLmAD32KorZ8TQOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=fbf3wUvW;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OXvmgGvR;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RKCQ9NzZ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B208C606A321;
-	Sun,  6 Dec 2026 01:42:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B208C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DFD606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 01:44:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64DFD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=fbf3wUvW
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fdb36f3e;
-	Sun, 6 Dec 2026 09:42:38 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: sboyd@kernel.org
-Cc: bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	andriy.shevchenko@linux.intel.com,
-	lee@kernel.org,
-	mika.westerberg@linux.intel.com,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
-Date: Sun,  6 Dec 2026 09:42:38 +0800
-Message-Id: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OXvmgGvR;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RKCQ9NzZ
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5Na2ss2669546
+	for <linux-kernel@vger.kernel.org>; Sun, 6 Dec 2026 01:44:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	cVnjz2L80fC79iZzPh+gdyVtv3S+OJ/I9XBnKXnzZEo=; b=OXvmgGvR5/m3I1E9
+	D1h4z3LqpuQvUqsOGM1Np5h090JzIJaGSfqwuQIm8x8DjW0T8VqqlWI6MBA4JwPx
+	6O94nn7tcJTLRNtXrJp6swfYp1/7ZRJgKMfQKMPhMy041W13avPAKOWOc1cwCLYo
+	OKaF+XEiE5bHk18N/nPw5j1Vs8DYOwG6Z9VcKa2u351hLUBfX79VelDXMVWSolYt
+	WS20tzJlNafVYQNlT4mLvTAQg/ZeP5Wz+CHMTzjgbYPVV0V5tFPhogU1pNuugTKr
+	p7WIJzedd1bNUyhWVqruav4sP6xbhnUN7mRlpUOfnYj31PiiIBEVFRuvcJa6+Cbx
+	2UkO6A==
+Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnj2het-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 01:44:38 +0000 (GMT)
+Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b0e878f574so35858927b3.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 17:44:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796521478; x=1797126278; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cVnjz2L80fC79iZzPh+gdyVtv3S+OJ/I9XBnKXnzZEo=;
+        b=RKCQ9NzZ8UsQQO6S0F1qUedQclXHo2ZOPsq+hY5k4HmAMVgA5OZMylW2rboReovnQr
+         M6IAImOwaaHCosiqGoXVaB8aU22nkTdNFMq+ekG2xJ0ZN30j9tXREusKilx2C8QgnkPv
+         /1r35wderpMUMPmi/JxJ2MTf6o+e2P7wlRNUPntyAFpojuWjgC96AOjQ3fPK9LV7DOHQ
+         cd993/cFiLLm3fPhHrt2mfp5qM8S38suex/rKQkEMEkDbyAhzFsvC5PLZGeH3+QF8ohm
+         L97OC/c6Al1vL1FcpQsQvALkIVtDXaHAKDzwBSHsr+R7jeIFgRvjLWu7Qpjmf1ljiYfV
+         BKJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796521478; x=1797126278;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cVnjz2L80fC79iZzPh+gdyVtv3S+OJ/I9XBnKXnzZEo=;
+        b=sDLak+doUEBSo89bW1xDRilARYVZdcZrOAdcvQP39+GLj6ZSZtS20jNCiyDCqoYr4x
+         WXkmNecZlkHlTXmMuFMr46Kcv7YfhKVcxO63eL9HRmqE/N0cpuE4Bn+urOiXPjsd7fuM
+         QoB7L4l22VpjOXpvGa0vH7S7G3YP0o5+UoAJtafel3W4I2OMUXV038arcX4bPDlZ+Mjt
+         2+P3QsVbMkUOPOplXbu3EpWbedzFnBYWcC8XKzlLQj+ex5/diINWYgrpR1novlCZTz6T
+         dyGK2SYvGx6GXR0p9ka4a6mRk52w8BaCb62oBpl62TdJQp1u8ccWjmfPKkOOUjfVIESc
+         Csug==
+X-Forwarded-Encrypted: i=1; AL+hErHb4YgqYjkfyyO9a114eiPJpsiKyXrj9QsuGuk+E/9gMv+TnjMAztlmIluIOoaHY1mQQF4dKe0eGkH+xaA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZmpI7huVZ9Wrq5rpxYzUloFbKIcPHWl3DcWRkJ9Rqu3Sf9Li0
+	q7gK9m25x5EjNr5m86CERtF+rfvl/NyAAFC6X37YTb4ncBXDAHy4XiHc12zL81HoPTuh5hMEvLW
+	pLIIWZKf0xtFBWeNNfMM/muY+/j+UCdwQKqDQ3wfP/DhsgGGnuiiLmdXDeZW0Sbi57sk=
+X-Gm-Gg: AZFdTZe17MsuplYxyViH1O4NsrdqQDZGgxiwmnGhHbG9bFNtmPaJ8zNa4BOtQntupor
+	cEuKWAVhIf1zbt6ERQqja5heNiDnebONkHiG+3crC05B80sZw4kdlqASDmd3ywGbJYpsEwJEeEm
+	gejCeLiz8kOF8AorPFEEOyRmz4z3d80meYYuoW+luT8pglPTbTEl5VbM2/86JYdUkTI/Q0dZcKN
+	IwLe0/y0KFpdBCCVrtPYW/CL7AcrE6F8h18YJ9419M2s51S3rLNKanlYzPnDvQPY1KYQmAgZCTB
+	EwogUL+oJWfO3/ciDO3JhYSjdInyaGw83417jxbunfztKecO7568dJKNEAXQnw8/Qecv54rtiWs
+	FfIsKs1ammKSElOQxFdAoMUIGg8q33JX5ZzrhwdZ2Yycv6iiDzsxI+kipbPfffYvrsOnVSsXWPK
+	MHcLCvhQQ5eA==
+X-Received: by 2002:a05:690c:87:b0:8a8:8945:c41a with SMTP id 00721157ae682-8b5f596dd5amr44264227b3.3.1796521477462;
+        Sat, 05 Dec 2026 17:44:37 -0800 (PST)
+X-Received: by 2002:a05:690c:87:b0:8a8:8945:c41a with SMTP id 00721157ae682-8b5f596dd5amr44264137b3.3.1796521476867;
+        Sat, 05 Dec 2026 17:44:36 -0800 (PST)
+Received: from localhost ([120.244.9.50])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d57031sm28174207b3.18.2026.12.05.17.44.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 17:44:36 -0800 (PST)
+Date: Sat, 05 Dec 2026 20:44:33 -0500
+Message-ID: <dfb0571716996d88db4c6fd0528c262f.guodong.xu@oss.qualcomm.com>
+From: Guodong Xu <guodong.xu@oss.qualcomm.com>
+To: Radim =?utf-8?b?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>
+Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+        Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Alexandre Ghiti <alex@ghiti.fr>,
+        Samuel Holland <samuel.holland@sifive.com>,
+        Andy Chiu <andybnac@gmail.com>, Zong Li <zong.li@sifive.com>,
+        Charlie Jenkins <thecharlesjenkins@gmail.com>,
+        Andy Chiu <tchiu@tenstorrent.com>
+Subject: 
+ Re: [PATCH v2 1/6] riscv: hwprobe: Report FP extensions only when available
+In-Reply-To: <20261110175048.82208-2-radim.krcmar@oss.qualcomm.com>
+References: <20261110175048.82208-1-radim.krcmar@oss.qualcomm.com>
+ <20261110175048.82208-2-radim.krcmar@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,139 +130,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24904759603a2kunm2fb0104798abf
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSE9LVkIfGk8fQk8ZHRgaT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=fbf3wUvWwXl5pQqY3SohUmt8n4QoDmyH/DTCmWxNYUUj8lNOvgX1+WYCzOZQRe4/FaPSlY+Oz4gjubg5l9aW6AOZFWI7uTBRWRPXofM6TvWtvRg2gg24pOWql1zQAbc4/TjwKRFbWXgieOhNVdAVF288ozXRWcJa90fsz2r9Ytw=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=afWkyjsL3ixNr55Ezqjd/bxLHAnokP4ozXpQYL47dfc=;
-	h=date:mime-version:subject:message-id:from;
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAwNiBTYWx0ZWRfX57EVj7pWKVn+
+ jWtimmY/Z+8a5r5vHSSNp5AggN0/v9PLpqmuPgCc/x5gw7JCgBEvQaHtpscAlv7nWgq9ZoedjEN
+ eqI3iI2FewbTFAesVHhCmgxcRkDkBAE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAwNiBTYWx0ZWRfX1p7IwMLgQMX6
+ qmR5RGJsCIKVroPvuT9wyQVBzH+PePW5sbchx5bGEEk9Z9StC2Q/85XDJTVN+eDU3PPGqgdL1d0
+ qge1qyKvkE+3jQe3vCsG4144L36bqNLXIDITs1gpgWBU2hmGkqZP9D45bRciZRwtvfq41XSvKBn
+ r6X2/8Bv8J96G68lo1/y3ATeGXJL6KzsoAEHaQTwSnzJ9xuPAbIhZ/h21L5gXVQknGN2ijRKkZw
+ fWBhuVjTtt3tUuXocT75Ouz7KVCIChWyZyjZSmPk5ojmK2XvNqjiwNLyNFFRuenZ0MPDzbLgJAJ
+ 6uSrUKMw4T6X+o0l5gTiKuuwJgcJU8WVxAZ0+PPyFE51K94OqEj/ZmHZwNxue9Qu/KeRsACHVc1
+ u0/kQBFUt2Fa+JhaCv+eiJ+mBrxdtwpacIjVv6lpfUpOYGmSb71jPt0vk2defg6O2ULE+OEiTrn
+ iXAVuD8Q5aTXSqZt8aw==
+X-Proofpoint-ORIG-GUID: 6pzHByaL4py6PTWZZQs7vx3_OCvMSzDm
+X-Authority-Analysis: v=2.4 cv=LJbz05W9 c=1 sm=1 tr=0 ts=6b14be06 cx=c_pps
+ a=g1v0Z557R90hA0UpD/5Yag==:117 a=38Z97H8LnFdPCfNg/9Oelg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=t9496tuAAAAA:8 a=EUspDBNiAAAA:8 a=yKTjZOk7vXKTgSIRYZQA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=MFSWADHSvvjO3QEy5MdX:22 a=4wQ91nGE5lQcD7eh5OX0:22
+X-Proofpoint-GUID: 6pzHByaL4py6PTWZZQs7vx3_OCvMSzDm
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_07,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 phishscore=0 spamscore=0 suspectscore=0
+ impostorscore=0 bulkscore=0 clxscore=1015 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060006
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Hi Radim,
 
-Clock cleanup walks the parent chain with clk_unregister(), which
-does not free the separately allocated providers. It also misses the
-enable gate when divider registration fails before updating the chain
-head.
+On Tue, 10 Nov 2026 18:50:43 +0100, Radim Krčmář wrote:
+> User-mode use of floating-point extensions requires non-Off sstatus.FS,
+> which we set only when has_fpu() (CONFIG_FPU and D on all harts).
+> The vector floating-point extensions require non-Off sstatus.FS too, but
+> hwprobe gates them only on has_vector() (CONFIG_ISA_V and Zve32x on all
+> harts).
+>
+> CONFIG_ISA_V depends on CONFIG_FPU, because V extension implies Zve64d,
 
-Track each successful registration and use its matching destructor in
-reverse order. Export the fractional-divider destructor for modular
-LPSS users.
+Nit: CONFIG_ISA_V is CONFIG_RISCV_ISA_V, here and above.
 
-This issue was found by our static analysis tool under development.
+> but has_vector() only requires Zve32x, so has_vector() doesn't imply
+> has_fpu(), hence we can boot on a machine where all harts have Zve32x,
+> but not all harts have D.
+>
+> hwprobe currently reports the extensions from the per-hart ISA bitmaps
+> alone, so it can advertise extensions that are always disabled in
+> user-mode.  Report correct environment to user-mode.
+>
+> Fixes: 2e2cf5581fcc ("riscv: cpufeature: add validation for zfa, zfh and zfhmin")
+> Fixes: de8f8282a969 ("riscv: hwprobe: add zve Vector subextensions into hwprobe interface")
+> Fixes: 5dadda5e6a59 ("riscv: hwprobe: export Zvfh[min] ISA extensions")
+> Fixes: a4863e002cf0 ("riscv: hwprobe: export bfloat16 ISA extension")
+> Reviewed-by: Andy Chiu <tchiu@tenstorrent.com>
+> Signed-off-by: Radim Krčmář <radim.krcmar@oss.qualcomm.com>
 
-Fixes: 4b45efe85263 ("mfd: Add support for Intel Sunrisepoint LPSS devices")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/clk/clk-fractional-divider.c |  1 +
- drivers/mfd/intel-lpss.c             | 29 ++++++++++++++++++----------
- 2 files changed, 20 insertions(+), 10 deletions(-)
+Reviewed-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
 
-diff --git a/drivers/clk/clk-fractional-divider.c b/drivers/clk/clk-fractional-divider.c
-index 1c5fdcb..eea7ca7 100644
---- a/drivers/clk/clk-fractional-divider.c
-+++ b/drivers/clk/clk-fractional-divider.c
-@@ -330,3 +330,4 @@ void clk_hw_unregister_fractional_divider(struct clk_hw *hw)
- 	clk_hw_unregister(hw);
- 	kfree(fd);
- }
-+EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
-diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss.c
-index 63d6694..d4edb14 100644
---- a/drivers/mfd/intel-lpss.c
-+++ b/drivers/mfd/intel-lpss.c
-@@ -81,6 +81,10 @@ struct intel_lpss {
- 	const struct intel_lpss_platform_info *info;
- 	enum intel_lpss_dev_type type;
- 	struct clk *clk;
-+	struct clk *clk_root;
-+	struct clk *clk_enable;
-+	struct clk *clk_divider;
-+	struct clk *clk_update;
- 	struct clk_lookup *clock;
- 	struct mfd_cell *cell;
- 	struct device *dev;
-@@ -283,15 +287,16 @@ static void intel_lpss_init_dev(const struct intel_lpss *lpss)
- 		writel(value, lpss->priv + LPSS_PRIV_SSP_REG);
- }
- 
--static void intel_lpss_unregister_clock_tree(struct clk *clk)
-+static void intel_lpss_unregister_clock_tree(struct intel_lpss *lpss)
- {
--	struct clk *parent;
--
--	while (clk) {
--		parent = clk_get_parent(clk);
--		clk_unregister(clk);
--		clk = parent;
--	}
-+	if (lpss->clk_update)
-+		clk_unregister_gate(lpss->clk_update);
-+	if (lpss->clk_divider)
-+		clk_hw_unregister_fractional_divider(__clk_get_hw(lpss->clk_divider));
-+	if (lpss->clk_enable)
-+		clk_unregister_gate(lpss->clk_enable);
-+	if (lpss->clk_root)
-+		clk_unregister_fixed_rate(lpss->clk_root);
- }
- 
- static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
-@@ -307,6 +312,7 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
- 				lpss->priv, 0, 0, NULL);
- 	if (IS_ERR(tmp))
- 		return PTR_ERR(tmp);
-+	lpss->clk_enable = tmp;
- 
- 	snprintf(name, sizeof(name), "%s-div", devname);
- 	tmp = clk_register_fractional_divider(NULL, name, __clk_get_name(tmp),
-@@ -316,6 +322,7 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
- 	if (IS_ERR(tmp))
- 		return PTR_ERR(tmp);
- 	*clk = tmp;
-+	lpss->clk_divider = tmp;
- 
- 	if (lpss->info->quirks & QUIRK_CLOCK_DIVIDER_UNITY) {
- 		ret = clk_set_rate(tmp, lpss->info->clk_rate);
-@@ -329,6 +336,7 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
- 	if (IS_ERR(tmp))
- 		return PTR_ERR(tmp);
- 	*clk = tmp;
-+	lpss->clk_update = tmp;
- 
- 	return 0;
- }
-@@ -348,6 +356,7 @@ static int intel_lpss_register_clock(struct intel_lpss *lpss)
- 				      lpss->info->clk_rate);
- 	if (IS_ERR(clk))
- 		return PTR_ERR(clk);
-+	lpss->clk_root = clk;
- 
- 	snprintf(devname, sizeof(devname), "%s.%d", cell->name, lpss->devid);
- 
-@@ -373,7 +382,7 @@ static int intel_lpss_register_clock(struct intel_lpss *lpss)
- 	return 0;
- 
- err_clk_register:
--	intel_lpss_unregister_clock_tree(clk);
-+	intel_lpss_unregister_clock_tree(lpss);
- 
- 	return ret;
- }
-@@ -384,7 +393,7 @@ static void intel_lpss_unregister_clock(struct intel_lpss *lpss)
- 		return;
- 
- 	clkdev_drop(lpss->clock);
--	intel_lpss_unregister_clock_tree(lpss->clk);
-+	intel_lpss_unregister_clock_tree(lpss);
- }
- 
- int intel_lpss_probe(struct device *dev,
-
-base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
--- 
-2.53.0
-
+Guodong
