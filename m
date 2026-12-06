@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579039;
-	b=wOCrorDgyD7/8A16KtMuR3Sng93+LV1SQc1GxT30WpihDADK8P4pomuS533gFEbrVgcE
-	 MOMG7Jr4kvQx92dmiWSTLW2nmLkhvE5vHAmdHNpR/r3lnfJSqE+Mj5QDRn/T5IVK4HGcn
-	 mmL+wjzmvCbEMmB6appcnxrstGiI98pSCn1tnd+dkgydkMVZ01juyU6re6818Z1ooi4rN
-	 716FAoUbA3Uz4qmE62Y6o8UM23/ePkmlXNRVkY+ZmCu0JEyC/wb6OhrMQBEv7+Kt+Kg5W
-	 5mDtaJZDigJCnNy/vFNm2isvRROdhMN8VO/6KIXkLy8PJ2p4Y43zjq3QkFTTEpaJLbg==
+	t=1796579084;
+	b=evH/CQqmYLwtz8RNC5yzM3BESSQKPz4dk3bJh5t2p6pINJrjm58m+oHVNWW1vRIvCY9R
+	 fQIddUlFJEpdYSPaivyvpdO58zx5hjllM6b+wwBb4sVsozkHEGahzsjK27d3vkE4vPiOU
+	 vZBuCpF8WrteK7VoPzJpPU0TGOeKxGdTsxUKDjzzbGol7VzKpJuALIvyR1eLKaIqVAOCZ
+	 17YpGXD5GutRGxFI43Lue25zmAivyDkYu72v+jmE/uBB5WPkpNokPj+ZLEf6XXeG4cSrl
+	 dajvbAXcGafYWIAEqPGKnCeux0zuFhjrkikYgaR5uFS50Z3qcGtRSptqPOKtg5Lowig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579039;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=0dtJI7wjXe38t+Ra+KDqfKvSq7T94+BZclaFDNKySFQ=;
-	b=abGfBKmnMuJl725h5LzQdk4PuWM5z2qOf+Kr3eXBIdU6PLUe72eJxix+tVJ86OiFG+d6
-	 tlavNWQEq5I4JryvQ/0no/CkV24EPfSkaZWGrgi0wJdB6TlOwRf2/WdnGRJykhduburk2
-	 W+NBpj3Cy3HFRwJoIAYxWVn8FUrSkK1OJueOmkBDe8TjnKhxX2LWMZPND6WoUKIE2g/pq
-	 7xBuxjr9gLpvM3pJhS3rdD2iAoOOQbF8ib7MXcbMEIChFcI6yHPs5WCEW13ZqX8GrbkjT
-	 xKtp0uDg4wsdFxp5bjpGbukN05rH+QBmXoFVHIcA8AkXc/x7Ay0qAEttYAvqFmFOOuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796579084;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=xnhkUMUyX684/m1RIf5J2BZWZfkUSSON9U7qNlw5hmc=;
+	b=ZRuErdipLmCaoKpu6VmeeoKmms7ShTMN1OGDK5y9COdyu6rCGih+tkBY4EU2XuBmcMKP
+	 SfxOFcwzgT67kBD3gI1lFOKtwo5q08hSVQ7cZ2MYCJWiR9hSoHn6j8dzrxtzz+7GXYVSy
+	 HAX5iqKjX9qK55u7xIxJPVBob4xuOWl35fxiXSIXiQ5HAQqD2Yvefcm5Y7gq6Xh17nTCF
+	 dHnBN3yEqPasJXoy7QIic+sXaL67+/HL4HvnIrfEXKUquIyDgcLgQ6bp19Yp3nrwtTjUB
+	 DPIZxknsooHGmV8M3YmgPLXNwonIX/BvDaeIcdSardFjjMxN9FPVk31CkskyC9kqD/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYmeJIJT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4241606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:43:59 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=rAlqBSbG;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 486EC606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:44:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 486EC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYmeJIJT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427011F00A07;
-	Sun,  6 Dec 2026 17:43:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796579039;
-	bh=0dtJI7wjXe38t+Ra+KDqfKvSq7T94+BZclaFDNKySFQ=;
-	h=Date:From:To:Cc:Subject;
-	b=KYmeJIJTxdspAAb/hoY5Zj8Yv/mjLdyZ7rAh4lw33LsCPr5vTLtos1HYPWHbvEJLT
-	 I5H953ayke5GsqncQzMfHRFux8cOXtg47Wcgyf5jzwLhwMTjaxIYixgoiengfWIM/j
-	 5O49/YRJrpIHdynRmLLHrNmiTddsdoX1MaU4IoB92gGsCvBvHCdYOQsRIuEWiiB/V+
-	 TavoKPG9RU/yxEMqjlu7t4Q1EyNwfrKB1IoL5pXaQvISK5dmt+foPG8ywt31kHjFkk
-	 0/N58Ueeaaf4egwIsPZ2OUwYspUrjEtZCGNnsVbPHFIiAjAzEg6jjq40mUC1u/WAYK
-	 fDKoOK8XQjY6A==
-Date: Sun, 6 Dec 2026 18:43:48 +0100
-From: Ingo Molnar <mingo@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Mel Gorman <mgorman@suse.de>,
-	Tejun Heo <tj@kernel.org>, Valentin Schneider <vschneid@redhat.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>
-Subject: [GIT PULL] scheduler fixes
-Message-ID: <axWe1AH5Ww7UEtHr@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=rAlqBSbG
+Received: by linux.microsoft.com (Postfix, from userid 1127)
+	id 8C65020B7178; Sun,  6 Dec 2026 09:44:36 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 8C65020B7178
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796579076;
+	bh=xnhkUMUyX684/m1RIf5J2BZWZfkUSSON9U7qNlw5hmc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=rAlqBSbG6SlRXFyz9Q9pMU729uy7VRvuAw2L5dvgSIvvN0gZbyr6Gndo31ffNfhMU
+	 ZjzDfasD/Q3nJLbcy6rKSBDZheho5d9rorROPc69W2CdRZ0GjMtp1elhF1gW2ebvJH
+	 OHtDsrzNtGzCrtfQvOMvKTUhX/r+9Vn1wiuaqCWw=
+From: Saurabh Sengar <ssengar@linux.microsoft.com>
+To: tj@kernel.org,
+	jiangshanlai@gmail.com,
+	linux-kernel@vger.kernel.org
+Cc: ssengar@microsoft.com,
+	Saurabh Sengar <ssengar@linux.microsoft.com>
+Subject: [PATCH] workqueue: Skip unrelated pools in workqueue_online_cpu()
+Date: Sun,  6 Dec 2026 09:44:05 -0800
+Message-ID: <20261206174405.427455-1-ssengar@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,38 +58,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Linus,
+workqueue_online_cpu() walks every worker pool and takes
+wq_pool_attach_mutex even for pools bound to other CPUs. Repeating
+this for every CPU makes the bound-pool walk quadratic at boot.
 
-Please pull the latest sched/urgent Git tree from:
+Walk only the incoming CPU's worker pools and the unbound pool hash.
+The per-CPU iterator skips BH pools. The hash and the IDR contain the
+same unbound pools while wq_pool_mutex is held.
 
-   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git sched-urgent-2026-12-06
+On a 640-vCPU Hyper-V guest the walk took 277 us per online, or 177 ms
+in total during smp_init(). The new loops take 7.5 us per online.
 
-for you to fetch changes up to c1fd8d5070db39f6c222ca2c06235313fc972c55:
+                               Before     After      Change
+  Pool walk, 639 onlines     177.1 ms    4.8 ms   -172.3 ms
+  smp_init()                  1005 ms    830 ms     -175 ms
 
-Scheduler fixes:
+As the cost grows quadratically with the number of CPUs, larger machines
+save more.
 
- - Fix race between set_cpus_allowed_ptr() and CPU hot-plug,
-   and preparatory restructuring (Peter Zijlstra)
+Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
+---
+ kernel/workqueue.c | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
- Thanks,
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index 803d2eb30bb3..b06ab33d7405 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -6959,22 +6959,21 @@ int workqueue_online_cpu(unsigned int cpu)
+ {
+ 	struct worker_pool *pool;
+ 	struct workqueue_struct *wq;
+-	int pi;
++	int bkt;
+ 
+ 	mutex_lock(&wq_pool_mutex);
+ 
+ 	cpumask_set_cpu(cpu, wq_online_cpumask);
+ 
+-	for_each_pool(pool, pi) {
+-		/* BH pools aren't affected by hotplug */
+-		if (pool->flags & POOL_BH)
+-			continue;
++	for_each_cpu_worker_pool(pool, cpu) {
++		mutex_lock(&wq_pool_attach_mutex);
++		rebind_workers(pool);
++		mutex_unlock(&wq_pool_attach_mutex);
++	}
+ 
++	hash_for_each(unbound_pool_hash, bkt, pool, hash_node) {
+ 		mutex_lock(&wq_pool_attach_mutex);
+-		if (pool->cpu == cpu)
+-			rebind_workers(pool);
+-		else if (pool->cpu < 0)
+-			restore_unbound_workers_cpumask(pool, cpu);
++		restore_unbound_workers_cpumask(pool, cpu);
+ 		mutex_unlock(&wq_pool_attach_mutex);
+ 	}
+ 
+-- 
+2.43.0
 
-	Ingo
-
------------------->
-Peter Zijlstra (3):
-      sched/core: Introduce __set_cpus_allowed_force()
-      sched/core: Introduce __select_fallback_rq()
-      sched/core: Absorb pi->lock into set_cpus_allowed_force()
-
-Peter Zijlstra (Intel) (1):
-      sched/core: Fix race between set_cpus_allowed_ptr() and CPU hot-plug
-
-
- include/linux/sched.h  |  1 +
- kernel/cgroup/cpuset.c |  2 +-
- kernel/kthread.c       |  6 ++---
- kernel/sched/core.c    | 73 ++++++++++++++++++++++----------------------------
- 4 files changed, 36 insertions(+), 46 deletions(-)
