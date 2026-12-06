@@ -1,95 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581024;
-	b=z+a7+U0iCIQsr74NivzR1X/+fiiIrLHiDFCHIMFkWCn6Y035bnNCAQxg+dONw5ptZQQX
-	 9fxfwfmidH43FmQjv5tzo6jpUbkbX8ev13KKgvZeZSh91vDzBmZp8ZfcqNlt4PWZFf9xM
-	 V4pfFUHZZSrFX4nLXExECU6kbCMj5K4+jlnvwyVInyoN0NC4kK9PJJH3nzfP4IWqgKRmb
-	 RVUtfuTcAytFQlffOQypw2/AA5RyrTfHgOHlMUFkV0rF4EWM4xLtjDcucFw7PDeH5UVHL
-	 TM0lcXbd6IyJ4Kj7Sf0Mnw88s5frW4OPkqEVrw4RRW8ya0GVwBhF2fO2KD3Qc6wJnXQ==
+	t=1796581289;
+	b=wt+LtQ3HGoYraveEMk3pZy/tZr1eTDozH8gMuqD0kodO2/VihzW4PDj4gq7JHq9vpe8P
+	 NnRDIczuXBbnNQ74wODyCWpCJ9c4ivYb9mOukpeYXj5ejKiqjmE9wZ1NQ8cWtFN3roKaA
+	 ojyIRShAag2+krbsCjz+PT8M+mbAsky2JwWPjMJ0rZdRIfRpNEdmYWHpYYEoh9ywRGhQl
+	 U3vf0/I0Dv+y7jwNo0Qy3Hv8sd0iSO/imi4zcNQWMoNaqHA17mbv+oZ8/yrS6/pWBH/Ht
+	 iELELjNC2bsR6m3ZetLD2D7jsMhg1w9zCfgfYtIEeobXn+uqPXwxIrZV+E608E8p2Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581024;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pEiN7c0dgSDbLbfRWJ4g1pTtGzlDq2OglVtGHNYf1pU=;
-	b=VI9BrFJ5/SF0g7T3mnVLSFkRU3Jur62vH1iUoixiypPes0iinQ+6Gbc2/uybD+fhJFXL
-	 Rs8M0nlLdzMyBR5JqPPVVo629g0p+EDlhVtrFVYbesUWMoVa6q10M3G5IrRlC2kXToSSo
-	 qc2E8AUf7VHUDqTuzSpn0QVraKxDw6s+LF8P8DVDO+t7/e0HohotjSlMJi/6IWk2Yv3r9
-	 dLcSHc6GfGGZ2xfneDmRvEO2lWE0sI+k7tsAcm3FrqGX9zWc963cZtTvw2GPeHgfZjo1t
-	 jzthKnKYJov50lRYKHdvnYruDBJNeHALVqZZ5aCmmXsd6Oovin9y+fNNyfKq7a9CAMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581289;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=TVEKUafliNmo8heLK+yM2Ft4db9a5Tu4ViMBWVBX5+g=;
+	b=Yr/chsv9NZWWT6Obw1LqjvTv+EorzYEC4kbfTMgWywnoKJea0fdt5hNieozSESszaT9r
+	 cwmVmAvLh9Jh9jFucb4HXs7sVwKJt6J7+ootBRflaNM3oTr7p40ABTHllwRoDT9d/Qzkz
+	 L/W8xEQ9RPKGjSfhRZNyvh7sqzKKkw04upVyYqnmXeOExskkf2ptjr0QdzpnX8Tm13F3/
+	 9PKAvYe4QwhivXCl1c7BYbNOc6NLJRhuFiZJp2CGK0iIralRUr8bPsPB4en8HjAA6wDPo
+	 sMDLf3AIwt4UYGVlnN3zVQyqpk3rUR2D+rT0XtuvzzZU/4jRoKhyQQsPYAo7GRJftXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8EE4mhx;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=U17KP3nf;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8317C606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 18:17:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8317C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA72606A31F;
+	Sun,  6 Dec 2026 18:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA72606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8EE4mhx
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cc758830601so1876940a12.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 10:17:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796581023; x=1797185823; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pEiN7c0dgSDbLbfRWJ4g1pTtGzlDq2OglVtGHNYf1pU=;
-        b=Y8EE4mhxIIS2f1dvO5cFuq94iB6rTZ37xnkw/kgq2P0LYrEJ4auuytCYEefVl7bmy1
-         y+UT/pb/J5K+/4pnqgsyuWgHujr3WZnNreyrkXu+QIglC6Rck3vtgaJv+mY/3B5C940g
-         rzMcWRV6pxbDFh+WZyEemwznAQ2lopyKHEnJii3ir0dUzLBcKpcsUS8sIkXudnHr+T6z
-         2wQ9I5c+lt4m21wSk0GbWe6qobivRuVCZajoLDm62V3mOVemSKrX7prhjNW1xmX3QxtC
-         K4J3hWSNFIEQa5pZYAWC+9AxAjJi1sWQ/k1MRettS6/84yEsy26fVHOD4J0ckF6N3MMY
-         CH2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796581023; x=1797185823;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pEiN7c0dgSDbLbfRWJ4g1pTtGzlDq2OglVtGHNYf1pU=;
-        b=xGhCLqMS8Vb8fwOUkFsqSbrTTqZzAJRs0ZCthxKB3oHGKGdVzIrq9sAjQcEk/HCZFj
-         zcgB2jZASVmWVlxYMHWYaeIiT3N7x2bMGvDq6wzx2UDmggWthz94VdedK/ofj30Vh3e5
-         zV5nkAY1jaXgKkRKO1fJkevel4xWlW2EyKXogh/sqsITQ6PgkD3ECKzpJaSMlCcR41Lk
-         dkzR/M8DkF0y6HsqzuJ8/NiW4GxWAPYMIYPyTx/wIZ91ylnGTDgK3dGUyFGLP3WJEsoo
-         pc28ciad6vSP/hfijqPeNScwybeYrOYA2syN2RpEi5guTwhR4QnKMalAWmrhRaJxwp/X
-         623g==
-X-Forwarded-Encrypted: i=1; AL+hErGcvLsEPFYzFUv1Il25KnTOulqtwXnizlJeQAF9NWLTCoT7FPKXM9AEPdjRGqroAcPI94Wkxh741kwZGhw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9FjUtRa183rhr4HZJ3dcrpwCzDvW3peyPyUPPtcWUDWJQnWJ4s
-	JfVkNc/xgyC0AYXlGNNtTZVz/uk4oT4WAvr11vbgZBgp72uesdD6iYSf
-X-Gm-Gg: AZFdTZfisHIbPJNVKoyepCGOSVAwlnM/aBvOi7g4W8tR3ZSby6cgDTqb3iddvd4X3V7
-	rTFBz50gmDjvbjtHiJC/RE89SADCbM4HwMDW8wdr/dOlmwrFuVtu5b7cFIljoJ3VujW9Gwl2a5F
-	oTyjr1Y0nw7AMWowisIcrUU+e6UyIJZNaiVAF3SFTKaMM+EV5K/YhuQVcx8+uXHsgeoJecwFzY4
-	saHYWoko+QXEFVk/0wh0E2TIsNQrhuUYOLu6WkPdK08vBZqcaqxHn6oZd7COxDnoKq5P5g82Ef1
-	k7av+L2tddVK0UvinWidA8gR6RglWv8rjPJqkXf+JmYRAV4Mw5x9Kf1gs1rO8IDzWnpDYhp/dEu
-	L34wff0lio8DM79Gq3hFcZ27LpykyM0Ny0xsj+culOG38n/KWIFEqzQ0M0W9VTg1+wxhKXohGlo
-	92PTvGDIAAHq6+mS6PJLwxuWB8FKtuA4AcOGy6rfUSRotTW8ORcmHTYKi636QJaKYS5VzyMMW4P
-	8BmblpRs0Cmz60eNSdLnsD3icLYlekSfPYR61ssUgp3b1fadle+EhsSGgXzi8p3bhl3aT7fMvES
-	BByHCcG5gGNx0BF2HcNKvBxF7ZupW4EztLjlPXH1tg==
-X-Received: by 2002:a05:6a21:888e:b0:3eb:aeb4:2c2c with SMTP id adf61e73a8af0-4155f313174mr8048339637.4.1796581022592;
-        Sun, 06 Dec 2026 10:17:02 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123461bcbsm3982072a12.3.2026.12.06.10.16.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 10:17:01 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: David Sterba <dsterba@suse.com>,
-	linux-btrfs@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>,
-	Filipe Manana <fdmanana@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] btrfs: drop __GFP_NOFAIL for extent buffer allocs under PF_MEMALLOC
-Date: Mon,  7 Dec 2026 02:16:53 +0800
-Message-ID: <20261206181653.1707485-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=U17KP3nf
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8C86040E023A;
+	Sun,  6 Dec 2026 18:21:26 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id wtPmKOEkMutQ; Sun,  6 Dec 2026 18:21:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796581283; bh=TVEKUafliNmo8heLK+yM2Ft4db9a5Tu4ViMBWVBX5+g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=U17KP3nfFhWbfE2nYmkrhSEoMAM+1Y5OBY9go3Osf6iZTu4+OtbKLYhn1dypven+d
+	 1wzqiiE7j2mzeL2TpU0tqizC1VHTIkxkI4vuqJJ18SLEyBMnyaCfOM5Fe8hHOrOVq8
+	 16naU6oR/J7XtYjFq5ryrOfLzmxDacp5gEZP4GEcl7kI7U1n5RBgJ77xRf8CGIdpjD
+	 46xJwYEGQnDcGswTV1pJVZoCUX6hllInGByKpZz0pzxDEEipBOeNgrrj7lmx0tiJDz
+	 8vVYXOssspuEj/K1pg/Pn4UJYNMEaHUFaXD9aMKqgdXnRoPl2nJuaz8sv7qRox05dI
+	 smjdfWSY/KuOZz8zb77sgh09XTrN31SedjYkMQMIt4CRpXzzKP2DwuKryZpSd/Ub4u
+	 UmKKBUic2xX8aJa6JpRNfDV8fDBPE2QCFBag6BZh2K4dO/LuMqBReRyJCzkSAetQsE
+	 hd3Tnbo9r/ajknM+o0i62vc5Pa8Q677+prPDf6ShwwBgOuiu7N9cIvRVP9TXpkyvKB
+	 att9pNpfEsKGolxf3Fcg54PhGOYZS7nmRnnbQqVqCW5yc68ovQn+XWtvbeMjvr9RWD
+	 3R3mvZjD6n0aQR7eNhsoirqjP2qbzTC3xk5NDNdzg80kSwS7tB4NJRspusa55MjfN1
+	 0Nxk5tbTtiA7tmbFh8rvHxkY=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id C41BB40E0222;
+	Sun,  6 Dec 2026 18:21:16 +0000 (UTC)
+Date: Sun, 6 Dec 2026 10:21:14 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Aibing Chen <chenaibing@cmss.chinamobile.com>,
+	Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] EDAC/octeon: enlarge the L2C error message buffer
+Message-ID: <20261206182114.GBaxWnmi8K5943Qrm3@fat_crate.local>
+References: <20261114121516.1306-1-chenaibing@cmss.chinamobile.com>
+ <axP2Vz4eg87Tybol@alpha.franken.de>
+ <20261205181924.GAaxRVrOE5VXIlb8n1@fat_crate.local>
+ <axRsZT8JY1vsCps4@alpha.franken.de>
+ <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
+ <axVCb8cPgDKIr-3u@alpha.franken.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,140 +85,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axVCb8cPgDKIr-3u@alpha.franken.de>
 
-To prevent early transaction aborts under low memory, Btrfs allocates
-extent buffers in btrfs_init_eb_prealloc() and inserts their folios into
-the btree mapping using __GFP_NOFAIL whenever blocking allocation is
-allowed, assuming the caller is not running memory reclaim:
+On Sun, Dec 06, 2026 at 12:09:35PM +0100, Thomas Bogendoerfer wrote:
+> [    4.656628] EDAC MC: Ver: 3.0.0
+> [    5.024039] EDAC DEVICE0: Giving out device to module octeon-cpu controller cache: DEV octeon_pc_edac (INTERRUPT)
+> [    5.034536] EDAC DEVICE1: Giving out device to module octeon-l2c controller octeon_l2c_err: DEV octeon_l2c_edac (POLLED)
+> [    5.045544] octeon_lmc_edac octeon_lmc_edac.0: Disabled (ECC not enabled)
 
-    gfp_t gfp = nowait ? GFP_NOWAIT : GFP_NOFS | __GFP_NOFAIL;
-
-Since commit d1b5c5671d01 ("btrfs: Prevent from early transaction
-abort"), extent buffer allocation and page-cache attachment have passed
-__GFP_NOFAIL unconditionally (now in btrfs_init_eb_prealloc() and
-attach_eb_folio_to_filemap()).  However, kswapd and direct-reclaim tasks
-run with PF_MEMALLOC set while shrinking dentries in shrink_dentry_list().
-
-When dcache reclaim evicts an unlinked inode (i_nlink == 0),
-btrfs_evict_inode() truncates its B-tree items, triggering copy-on-write
-via btrfs_init_new_buffer() and alloc_extent_buffer().  Because
-btrfs_init_new_buffer() sets supports_nowait to false, both
-btrfs_init_eb_prealloc() and attach_eb_folio_to_filemap() use __GFP_NOFAIL.
-
-A PF_MEMALLOC task cannot run direct reclaim for itself, so low free
-memory sends that __GFP_NOFAIL request into __alloc_pages_slowpath(),
-hitting WARN_ON_ONCE(current->flags & PF_MEMALLOC) and risking a lockup
-if reserves run out:
-
-    current->flags & PF_MEMALLOC
-    WARNING: mm/page_alloc.c:4837 at __alloc_pages_slowpath+0x129f/0x12c0 mm/page_alloc.c:4837, CPU#1: kswapd0/94
-    CPU: 1 UID: 0 PID: 94 Comm: kswapd0 Not tainted 7.4.0-rc5 #62 PREEMPT(full)
-    RIP: 0010:__alloc_pages_slowpath+0x129f/0x12c0 mm/page_alloc.c:4837
-    Call Trace:
-     <TASK>
-     __alloc_frozen_pages_noprof+0x3f8/0x450 mm/page_alloc.c:5523
-     __alloc_pages_noprof+0x10/0x100 mm/page_alloc.c:5545
-     alloc_pages_bulk_noprof+0x6d5/0x8f0 mm/page_alloc.c:5362
-     btrfs_alloc_page_array fs/btrfs/extent_io.c:691 [inline]
-     alloc_eb_folio_array+0xfc/0x410 fs/btrfs/extent_io.c:715
-     btrfs_init_eb_prealloc+0x1de/0x3c0 fs/btrfs/extent_io.c:3790
-     alloc_extent_buffer+0x1538/0x26f0 fs/btrfs/extent_io.c:3863
-     btrfs_init_new_buffer fs/btrfs/extent-tree.c:5264 [inline]
-     btrfs_alloc_tree_block+0x27c/0x1110 fs/btrfs/extent-tree.c:5377
-     btrfs_force_cow_block+0x573/0x1d10 fs/btrfs/ctree.c:501
-     btrfs_cow_block+0x3cf/0xa80 fs/btrfs/ctree.c:696
-     btrfs_search_slot+0xd49/0x2ca0 fs/btrfs/ctree.c:-1
-     btrfs_truncate_inode_items+0x44d/0x1ec0 fs/btrfs/inode-item.c:498
-     btrfs_evict_inode+0x91d/0xe50 fs/btrfs/inode.c:5650
-     evict+0x66b/0xb90 fs/inode.c:829
-     dentry_kill+0x22e/0x9b0 fs/dcache.c:857
-     shrink_kill fs/dcache.c:1317 [inline]
-     shrink_dentry_list+0x209/0x310 fs/dcache.c:1334
-     prune_dcache_sb+0x10e/0x180 fs/dcache.c:1416
-     super_cache_scan+0x36f/0x4b0 fs/super.c:225
-     do_shrink_slab+0x6e7/0x1100 mm/shrinker.c:452
-     shrink_slab_memcg mm/shrinker.c:569 [inline]
-     shrink_slab+0x7f4/0x1170 mm/shrinker.c:647
-     shrink_one+0x2fa/0x780 mm/vmscan.c:5327
-     shrink_many mm/vmscan.c:5388 [inline]
-     lru_gen_shrink_node mm/vmscan.c:5466 [inline]
-     shrink_node+0x57f4/0x60a0 mm/vmscan.c:6472
-     kswapd_shrink_node mm/vmscan.c:7265 [inline]
-     balance_pgdat mm/vmscan.c:7436 [inline]
-     kswapd+0x1496/0x2eb0 mm/vmscan.c:7712
-     kthread+0x38c/0x480 kernel/kthread.c:436
-     ret_from_fork+0x509/0xb70 arch/x86/kernel/process.c:158
-     ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-     </TASK>
-
-Omit __GFP_NOFAIL in btrfs_init_eb_prealloc() and
-attach_eb_folio_to_filemap() when PF_MEMALLOC is set on current->flags,
-and propagate non--EEXIST errors from filemap_add_folio().  Callers
-already handle -ENOMEM, and btrfs_evict_inode() stops truncation cleanly
-so mount-time orphan cleanup handles the inode later.
-
-Fixes: d1b5c5671d01 ("btrfs: Prevent from early transaction abort")
-Closes: https://lore.kernel.org/lkml/CANypQFaT-R48PR04tTZRETT+QHN2T4rUD2vfg2Si5gb4_W2eCg@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Assisted-by: Antigravity:Gemini
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
----
-Changes in v2:
-- Remove the mount/CAP_SYS_ADMIN note from the changelog.
-- Include the stack trace in the changelog.
-- v1: https://lore.kernel.org/lkml/20261206122013.496614-1-r772577952@gmail.com/
-
- fs/btrfs/extent_io.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index b2739838c646..12918ecd331f 100644
---- a/fs/btrfs/extent_io.c
-+++ b/fs/btrfs/extent_io.c
-@@ -3646,6 +3646,7 @@ static int attach_eb_folio_to_filemap(struct extent_buffer *eb, int i,
- 	struct address_space *mapping = fs_info->btree_inode->i_mapping;
- 	const pgoff_t index = eb->start >> PAGE_SHIFT;
- 	struct folio *existing_folio;
-+	gfp_t gfp = GFP_NOFS;
- 	int ret;
+Tony had a valid question recently:  that driver should not even load when ECC
+is disabled.
  
- 	ASSERT(found_eb_ret);
-@@ -3653,12 +3654,16 @@ static int attach_eb_folio_to_filemap(struct extent_buffer *eb, int i,
- 	/* Caller should ensure the folio exists. */
- 	ASSERT(eb->folios[i]);
- 
-+	if (!(current->flags & PF_MEMALLOC))
-+		gfp |= __GFP_NOFAIL;
-+
- retry:
- 	existing_folio = NULL;
--	ret = filemap_add_folio(mapping, eb->folios[i], index + i,
--				GFP_NOFS | __GFP_NOFAIL);
-+	ret = filemap_add_folio(mapping, eb->folios[i], index + i, gfp);
- 	if (!ret)
- 		goto finish;
-+	if (ret != -EEXIST)
-+		return ret;
- 
- 	/* ret == -EEXIST: a folio already lives at this index. */
- 	existing_folio = filemap_lock_folio(mapping, index + i);
-@@ -3751,9 +3756,12 @@ static int attach_eb_folio_to_filemap(struct extent_buffer *eb, int i,
- int btrfs_init_eb_prealloc(struct btrfs_fs_info *fs_info,
- 			   struct btrfs_eb_prealloc *pa, bool nowait)
- {
--	gfp_t gfp = nowait ? GFP_NOWAIT : GFP_NOFS | __GFP_NOFAIL;
-+	gfp_t gfp = nowait ? GFP_NOWAIT : GFP_NOFS;
- 	int ret;
- 
-+	if (!nowait && !(current->flags & PF_MEMALLOC))
-+		gfp |= __GFP_NOFAIL;
-+
- 	ASSERT(!pa->eb, "unexpected non-null eb: %p", pa->eb);
- 	ASSERT(!pa->bfs, "unexpected non-null bfs: %p", pa->bfs);
- 	pa->needs_prealloc = false;
+> while it's disabled in this box, I do have (offline) machines with ECC.
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+The point being "offline". Are you going to actually power them up and do some
+work on them? I know, I konw, I'm asking the wrong guy...
+
+:-) :-) :-)
+
+In any case, we have been marking obsolete EDAC drivers as orphaned because
+there really is no point in supporting them: no one has hardware anymore and
+even if they do, it is not really a practical thing to actually use them. 
+
+But your call - I can pick up the occasional *tested* patches for this one
+until you wake up and send all that obsolete metal and sand for recycling.
+
+:-)
+
+Thx.
+
 -- 
-2.43.0
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
