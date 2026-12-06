@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796575610;
-	b=2dn3edxF/NCZMNPF1AlUmyNszdXe/G8bxtnCivMcpKwy90ebo52AnolHNe1h9cW8i/6a
-	 hYPlecP7eefPnvaptEPkdsp/pqTRhrPS4L9JTMnDNBr5zyDIwRYkRJivW+Jyufmr7XMnV
-	 6NXNB5MW4c2BVb2Zw6LRqGppNtPwVOY/YdGwt1lekwOgRswCd+7tziFAcOfNjYDZ9lKfC
-	 PMh8PqccrWzy8InF4Ai/uzVdafdDTAEi7vNVoJ8+/Gw3O1n7h/iV3/ah+vQvKBhu0dfZt
-	 rGZ+6J7UDhHn78I/W+OOoPXxvOt8cS7RbQ9/CsXPy0PCFxl2ZWelWg/VXgRK+qY4KPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575610;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=J99GAnp7o0RpiEw8zziRYKaShPzRNESoelEDq/F3Hls=;
-	b=E3xNGFA/wJjytCS80Ari/SFSo5aRK1rCx88DPgXflgS7JreSqNHmcPnJXQQ6XjD+iqwC
-	 i3oVoySYNP2gfBwAnlDjdfucsovn/CKQpbJd62dgqrw680994dKOELRmdh0zAPrYaz2qO
-	 f0RbX2MW8dm51/GbiJ8faQZFa3kCe4LIgXul1vXVKd2U5/zyHkpYjLOjXGmh2dTfQua84
-	 aJ4Piu9Eb2RxO7tXxRlrYJNu6qlGOBkqt07NiqCJ0CD6i+tmyri4e7D+32R0lVZEMhfWf
-	 YgVk7sAOZjnEglUr4Z0eBzr6mMpz/kExEC8r0XV+3otKevPdQEx8jMsD4c+JRVkGANw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FAz7r+F6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796575612;
+	b=tRLpwMflFhFSubj7xYhqe8YnDcUFzWfvq96w0kximUyq+IB8tIL9C63YpnXcF2npnEcQ
+	 mfsan+cRxrTCmZwfCwN//qIbxKO3DV8f9IrrsIwS9Ibw5jqYIdPm1/op3TqBXLfOKZ24A
+	 lk6ePZhNOAEYeo6WNQGMWNaqd/4SU69zReYutcxAcEqQ8+WcweaquR0ZMxJ3096FVm4A/
+	 MNl5P4itJQIhlRRdtQp8RwbxJZq4mEvSL0y5rHhKkjO6R+0fC+QESmpQSQgmiH6fuK6a8
+	 jW+Tis5YRi68bUuyCT6gGQsmLT4pV2xUe1GEZ7aa/mKS4R3DYmDwdRE3GamF6nMPqqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575612;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1fc7pTvY0WaAjvo9J/lt7U+WlYK8rrO4Hbs1CsHD304=;
+	b=ER+Aj+xBYThQMkx9Z1XQEUazvZM2Opu1JW5I/QXwYIc1CBLCO1JCDTcFL1RNJe9vjEbe
+	 m2tvRYBz7jGb0P7SgN3UeiKLMYkMbHNvhr5fR8TJzWphAqlM34gmCMAFxqLyYG7xveBiT
+	 aqrTu/TQfIh8AD5HyBTaHgFz4sh5jwZ+KWM38dZYtw1cZGa2GYaOQORMlSsUp64/y59EW
+	 azD7oQ6Knbf7OdANMYWkGV/bh5/pKHFV4L+UYjZ2Hv1ELFUA6CED8DAqsViijvjcuQnol
+	 K7tdKvaQPP1M/wj0SAVyDfxE3xP+JmRmw0FolTXjFUEeOAdpvhDq1LX4+Vxxm6NMOkg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ncNVd7Kg;
+	arc=none smtp.remote-ip=209.85.161.42
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EE3606A33F;
-	Sun,  6 Dec 2026 16:46:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91EE3606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815F6606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:46:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 815F6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FAz7r+F6
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CA444201E6E;
-	Sun, 06 Dec 2026 17:46:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796575607;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=J99GAnp7o0RpiEw8zziRYKaShPzRNESoelEDq/F3Hls=;
-	b=FAz7r+F6sgklT1xdDnhmDzmIluPfm5GgP8YXT1PKYLzGtJ9K/su7j4tS0sllFdpuS2xCev
-	eZeIetTXEYSAJEA7EDili4KKpVFktXGZr0XfQZQPuCaetdNRO2hIVfc3j8V2KLN9GGxL+M
-	jgrCFljk2d/gunnGEOR94qGmJRp9HcanuFI+RlSnVA+U9PFQzXE9DIqsHh8gAJ7iNjnaOh
-	a4/q0uZsg2DW7YlIWcDfpWWmf7JDiESJ+CPLkzjft25ifL8ejXF/5lfq9hhtoMAtzjTzt9
-	vrh+Og+LAEIwCZKCQcEzz5rTh1yeQpEkk4RvLJqwah0VDwn5dtf78jaZhxM6EQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796575607;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=J99GAnp7o0RpiEw8zziRYKaShPzRNESoelEDq/F3Hls=;
-	b=XoK2XlEySyfpPYjXrfV//qjz41/cWcmdvDtj9Qhzj2QVX/ASGns1UQZPYGA1734IkrCwTs
-	7galVuZ5WXe4sgGwR2yQZ+UC4A3JVM/suKAsKKBXRyT1tnfFJTHxKm4sOkhTsG8bb8XJGr
-	aK9/326Kx80qb70euV2Yh57gkj+LBHfhBDQaF05sht/P6vjCSZwCzBB22lEGy3xm/E+X4w
-	npwfEUr+HwxyWCKTQIWHddRiuH6TwK9PRkqoEYjCUzYacSBxZmjaMrmg0OppJVrhJDxYJB
-	WHVKivtuQ7tAXOaL8gVLOJEcZBgbzhgPH1+WprIwuNRymiXpdH6sDV0nwxbAhg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796575607; a=rsa-sha256;
-	cv=none;
-	b=SEdmxDgJS0ocROFXzZnbe3x2U3m+MkeH2b26QOGSjiGxQcKMy0kmmKvMnr2Fo6DT08/3nC
-	8HrcCc7+C/UcQmISJPeAHyvEuG2rdfLkDfZRo9DkszmMkzr/XV6sDyHRpBNQP24qU1Vg+6
-	/QsLFX10yCzm98xqMHNUetj+5DEx0frso6V+nIRUtGOFnt/CJWD7BlRcdkW7bH9k2lo0ea
-	dU5PBArPaLSgyHwiTSQlUP1LL8thMmDHE7HkxwBlZ+sST3SXRyS9ssAJqgNuyFxfcL7JaO
-	p4LJTOOhOrMdIV//qoU09774tGkbg6+cK3HmmhBhp17iHhYd/YdmhKiwkT/IGQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id B55541BF919; Sun, 06 Dec 2026 17:46:47 +0100 (CET)
-Date: Sun, 6 Dec 2026 17:46:47 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
-	maxime.chevallier@bootlin.com,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-Subject: Re: [PATCH net-next 6/8] net: pse-pd: tps23881: Factor out power
- policy configuration
-Message-ID: <axWRdwYviz_nqfL1@pengutronix.de>
-References: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
- <20261202-feat_tps23861-v1-6-7d8320369817@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ncNVd7Kg
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-70b875f6f13so2192818eaf.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:46:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796575611; x=1797180411; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1fc7pTvY0WaAjvo9J/lt7U+WlYK8rrO4Hbs1CsHD304=;
+        b=ncNVd7KgAG1FPdW/1k969ZiYm8ZX0TVYekfndFWO6rcxOBqzX6lTODryypQTxi4vRk
+         iS9D9k7jJDXdMCrkc9B+G58r20QKbhivEpoy/AG7k8lyS7uMoL0gQd/q412TMyxd/ZUY
+         SwODUrrIEGEouhK4H1rNpLrYDrdg3wTyOk6yeOuCw1hPIwwje1lzBwnyP77NAevAtzKb
+         IwmrazngWwx9egNNXWrA8LWTgvqM/sW0K+PucBb9ulz8kZ0ynH0j1w5Ht73jHLx4FjCN
+         CecTQpZZ0vH5HrsHTlH9o8xA9z31/G6Drcr/4OWgZj0mFBXxPALroquNVaHDdX6kqJui
+         KZNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796575611; x=1797180411;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1fc7pTvY0WaAjvo9J/lt7U+WlYK8rrO4Hbs1CsHD304=;
+        b=uLZiofvgsdttvGPUugfO3t7BmC1oySelaTgYFFIuRZ4sfIlP5nG/ij+hQCO4tmfjuq
+         aE1Za6m9j7Zu0OBy6XvRfDsdHEe5d3t/6b7S81qHxLngP6u0yVkYXkLdyVl6KFJD0rvo
+         d5dj6NTo/Sbxw0iW5u+UUhILnn3rg6C41XU76ZXQYryTXSPrCfOGRAsA4sjjFjuNLYc6
+         75UwzhViQp3VP2JqA4NOgujYh0VbJ1XsD3fdN0ou56dN01yAigHNecw+hgCO5EU71+87
+         804gui2MM8tRkZjQewvOUvL8BZ0aHEhGPVcDgjKyYhYR9KMMrgQrz/PEfptRfETDGG6S
+         +fDQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfU4PnaU9qWdqurlUgSQVnBqPe2KxpXp1U3OBSQ0bAC1Q06KwbjAFmiYvD/Y/rRoiqp2fHVQVZj1pSJDs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gclPjkiputRJJqEnHaH2fzfm6wUkPEGi9CySSdyeJVsVGHfHX
+	JG7GLBHEGozQdy2buOqzJIgvOYpsLa6SHNKzdC/JRTZe49KTAFpH1Du8sEBuUCbBssU=
+X-Gm-Gg: AZFdTZfJ7wDKbVChCWvtVoqJcPygUcn8SWXXYGLQPaU/FczWlPuh9G3mwdsKeghsEL5
+	gK9YTphzZ4sknMPz1SOBIZj/+6/zm2Ke1QuHljLuBxb1eYimsFtJnRbKKyNCngW2tHANxXiUyyC
+	EwJaxo9V7vDCl4y31MqPB2atiRt5IloiXQeNHwP2KyTFpHMpCj5NbS/YsTHKn2pmAmFeWbKhzet
+	cutqkNN83ppsMW8bvnFhGEP9Ct9GY7V59GiCMMkgeNqT3LT2wLHhuM3tx/oaOM+qDOYcU/Gs0J6
+	t1LWVyGFcleOxWt1YlPanvW0s2hvjNQ3bdmH0vgC1q0qP//4r4cFr4dmsA+7KJJ+oVm3qTRqIvm
+	lU1a+XGpClt2RPD3D3H72HfFvebDyogTDc488AANE11/JdEOWuaTIcU7TpIpnIYS9n4DXo8GEt3
+	nm0O3XNJo8IRIIqai9IwVI9mJwlvHG8e5aSUe10H4adkX2Ymo+tNjeHJaikzhvcgO4NeSV9BGLX
+	M08vH/tagBEsXB7HdrQXnSFURc5mUfJOdAB2NU/vjJ0EVPMnOnhYD+F3F64Wa7daY2MTOTof/vd
+	THVHq4l880HgOgk0Yzc4Jl+R4pVtmnmNwtwOYJgjN/Td1aGu3dvnHO5qIiAPW5D9BOk=
+X-Received: by 2002:a05:6820:3391:20b0:71b:790a:9eb7 with SMTP id 006d021491bc7-71bf207be50mr4933663eaf.55.1796575611592;
+        Sun, 06 Dec 2026 08:46:51 -0800 (PST)
+Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fc6d4sm7949782a34.11.2026.12.06.08.46.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 08:46:50 -0800 (PST)
+From: Will Porter <mrwillporter@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: Christian Ruppert <arc@gmx.li>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Andrews <neil@androos.io>,
+	Nikita Tarasov <nik@tarasov.top>
+Subject: [PATCH v3 11/21] ALSA: mixer_audient: Add integer range checks
+Date: Sun,  6 Dec 2026 10:45:55 -0600
+Message-ID: <20261206164605.3509988-12-mrwillporter@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206164605.3509988-1-mrwillporter@gmail.com>
+References: <20261206164605.3509988-1-mrwillporter@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,16 +101,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261202-feat_tps23861-v1-6-7d8320369817@bootlin.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 03:08:13PM +0100, Kory Maincent (AddSecure) wrote:
-> The sequence that enables the manual power policy and then programs the
-> power policy limit is duplicated in tps23881_pi_disable() and
-> tps23881_irq_event_over_current(). Factor it out into a new
-> tps23881_pi_conf_pw_pol_limit() helper.
->
-> Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+From: Christian Ruppert <arc@gmx.li>
 
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Add range checks to integer parameters to improve error management:
+- Reject out-of-range write attempts with -EINVAL
+- Prune out-of-range values returned by the device to the range limits
+
+Signed-off-by: Christian Ruppert <arc@gmx.li>
+Signed-off-by: Will Porter <mrwillporter@gmail.com>
+---
+ sound/usb/mixer_audient.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/sound/usb/mixer_audient.c b/sound/usb/mixer_audient.c
+index 4b20db9a82e24..433bb5479d8ef 100644
+--- a/sound/usb/mixer_audient.c
++++ b/sound/usb/mixer_audient.c
+@@ -44,10 +44,10 @@ static const struct snd_audient_ctrl_type {
+ 	unsigned long flags;
+ 	size_t len;		/* datatype size, can be 1, 2 or 4 bytes */
+ 	union {
+-		int integer;
++		long integer;
+ 	} min;		/* for booleans holds physical int value for false */
+ 	union {
+-		int integer;
++		long integer;
+ 	} max;		/* for booleans holds physical int value for true */
+ 	const unsigned int *tlv;
+ 	u8 unit;
+@@ -425,6 +425,12 @@ static int snd_ctl_audient_integer_get(struct snd_kcontrol *kctl,
+ 		if (ret < 0)
+ 			return ret;
+ 
++		if (val < ctype->min.integer)
++			val = ctype->min.integer;
++
++		if (val > ctype->max.integer)
++			val = ctype->max.integer;
++
+ 		ctl_val->value.integer.value[i] = val;
+ 	}
+ 
+@@ -448,6 +454,13 @@ static int snd_ctl_audient_integer_set(struct snd_kcontrol *kctl,
+ 	int changed = 0;
+ 	int i;
+ 
++	for (i = 0; i < hwchan; i++) {
++		long val = ctl_val->value.integer.value[i];
++
++		if ((val < ctype->min.integer) || (val > ctype->max.integer))
++			return -EINVAL;
++	}
++
+ 	CLASS(snd_usb_lock, pm)(mixer->chip);
+ 	if (pm.err < 0)
+ 		return pm.err;
+-- 
+2.47.3
+
