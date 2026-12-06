@@ -1,64 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796553236;
-	b=PFa8w9vKWxLNKNr+2+L25NY+mwJmYPx3XyEtzNv24FOAtoGi2bUrf3z84PdKRQSrGz8a
-	 hbQlcjDZEY2F77LVI7QRJr3mBzLPe1XJn3B2PeIO+NVFaIzp52QmOZZrNysw6phJ5ZJAB
-	 NVfcqU/n2zr/N+hRS2Caq99XdUDK/LxJV8OGNdyfqck7JMLS4cYbkTYHuD1lnqYAMnC51
-	 iX9jaBbjSRkHbcFJF79waX0jweE8O9k+z/Qb3PIIBDrrEah5cHx/j3HAn6cTojyvKuSOp
-	 JRgfKI7xIspdDTZOaNAduNkx0urvdxRRfuEIMF5/vTkU8tCzo49bSHibTj3SrubYHKg==
+	t=1796553405;
+	b=T58NZSAT5xdI7SEiBHAMJ7jLmjidauKDZt912fGhuPxMU1dgRZbCVJMTagEcWk8S8Gks
+	 o7TH5v0/8ZseNumowPqLF1ZETRSPjnNvhjm1t1jca0T69ETrIlNqHajfJdbvEiwhTQVGM
+	 8z3TjQ9q4NA2vjsfVkNq7V8Zgsqvrx8F4P5cUkBAv101ScRlTa33Wj3GEigrYqX/EEGZF
+	 3ehhhzkCFalfJklG0eBWlDCxS6X4bRhGrD8oM7TmHdNDq2jwhF9bCLDHwjHnx+HtHN5AW
+	 dDs/WHUMJSRYgR+KRLM/bn+h44lg15/NQsojRne+LzsQjV6GvqGE7mcQQoTTuyVpbNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796553236;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
-	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
-	 In-Reply-To:X-QQ-mid;
-	bh=d/Oje3eSEfYzPduiSkPdgmo3XjVFRfMDG1vovJPyAZI=;
-	b=P7hKeqHq+oHpAqfqoibtdGulQKvgbGmvUpODhm55mnzvFzOrISwbIig4o8yuBlyK8fJF
-	 uoj9SEHXEt9gyRhQUlSq5lqNpYzi04VRylAZHljqjXrWo2GPaaqZ14Job6hbfh1jAdrGL
-	 G76KgDlfdjyMOYAEdvrLCoWR23EN5p9HqDOklOg89ZrzXhcRsCr71FjZMXWfWJnSwLZqi
-	 hDrKEOgNCmlKau13u9qdHcyHpoQNg43G/WCBOEgtxQoEGdyXJUepe9c1rDqobVxxoS3GR
-	 kQE0zXBGw0gLz3Eu5s0qDpA8Ywfp/+EFF0KYzI8VXS/lfcGTpdK+rEBiK/+Luk1FZSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796553405;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+ru0gYYc8ZTKtQ04a9/GiKfhzo1l4Q3pmXxziNw9X0U=;
+	b=U50wOIIPR92QBM2JXu8CV7G1G/Qi0QKx16uTXazaHrU3ceCpJjVAwqHVtSjgSnyj1Rnx
+	 jATXgQjTIMFqzBJF3NWzHMZMQW89Xj2FNUlf0jfyGMgiMMArKTvA3olg4Y2d3L44I/Ag7
+	 Jftz+T/8/m6XZCnffvmst8e1B92uAuctystkqgP5n65t1ZbzOyZk8diHSSIYnKF0Xt/3J
+	 3DU4gIaCRaxHDxITMO12rbua6MbqA85Kq8pzaqHRGUgUcdj5CR2IT6eBMEXtidq1ateGx
+	 sEPKL5T4tbhOT74NMje8/GEvXkC2AQ8VWvfLlGgWx26uCFD3c1bjzU4QX7FuHDPWwBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Dmdk6Yqx;
-	arc=none smtp.remote-ip=203.205.221.155
-Received: from out203-205-221-155.mail.qq.com (out203-205-221-155.mail.qq.com [203.205.221.155])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jz+u9uR0;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10898606A321;
-	Sun,  6 Dec 2026 10:33:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10898606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA01606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 10:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA01606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Dmdk6Yqx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796553232; bh=d/Oje3eSEfYzPduiSkPdgmo3XjVFRfMDG1vovJPyAZI=;
-	h=From:To:Cc:Subject:Date:References:In-Reply-To;
-	b=Dmdk6YqxONKsX9ijM06uXyMFNw+tj7SNZyLuppSWsj7GcuUMcH4Zwx18mSRLFAQRy
-	 R+dK+86ygEMwDXkZSQjnIs5B6bok8fILJwQxXhOVpe+DW04E510BQu+LqVzzz5LqlD
-	 NINA0VGpm56O+o9DW4UIeqXQdC10A9fHJmlipILM=
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-XMAILINFO: NcaYPc/ymW283S5mbBEISC3o48kDRnOwkj5jT9Oh9M3yhL/tEiZIRvPEONmbAD
-	 Fq4QJw/jRB5CTozvBd4mrqloinBofYB52JXuXztnEZCQzTMov4/V3z42vvwPkb9FeCgaTeVyfUECh
-	 Sc2yoJnSj8k9qFP7Pu0QdsuD4Dh1urKJEC26Pr5BX+nbziKQhTm0VAdJvvFH/Q8wgBygqueHWyqkk
-	 eOxNZE0My0L1ZMsm0YSgJLKTm3g7pFIB1gXlk7UgFh+jc88uvPwfdrOqs245ZtF80iwm8lK0hpQxD
-	 KLTASK7/ktJvztAJmO3uko2vsYIlo++TQ+s+15JKu4QXlOgZxTlc/qXVXAM7uoQqgAv8pYxEOlv3O
-	 PKmLS6UwnJQhviSG9885cow73irhq4WBrkD8SSD5GpXbezc2mvCeHMLnXMIHh87LfS9frJEEczsoW
-	 kFi4RZphkCUxUieuZIFOHL1DBbugB5G8Pg5QvyD4+QahpI/Mm8ijLosO9Xiz7rw632wDdCr+nBkl5
-	 zaBUJ+4HsDMFBjEJ+oSKm61xGWNvW5lTgJukzL8BdcbjW+XK0oQdR5o6/Q4nE/xPoeqimflwaYBZM
-	 9aKN/s4397rToUnsIwkhfr+8GbId4wSQuupiZuMt3GyeFAdCK0XaIxZzEN7ysZYcrsdqheyI0QvVb
-	 Lz7CnYvS0eBgWL/cC7xi06VgAGVB8XfylD6QOegGmX/TfnB+RYXYA6+DUssvJbNCue7rhyQWQIaGU
-	 ve7UCpRSPz2pNgsdEu/i1EHhWamy8y0XBWtVpQqXNlJjvZJ0kbKOwizazwZ5TGeQOffRt7SZSsF/j
-	 YCi5RxKIXAaReBaosGiVO2a2fTmKWFio2skFh7yDzTz1eRpAqrDVvlOZyqKpUjfJswmxpCC3u7YRd
-	 sUyVTvaDVIUlxWilO9BbLip13tRcY5ih7Nf2cEsIFcXcTnk+wC15QJ/HvxdQpdIL4CoiKFiLVKZ+p
-	 5lv0Yh8xH1Nn74JWuLfFhd0o0IX5ueLC0y+z/a/9kWH/Aph66kS8QZrS8eNNsncIV+wlgreK4GHL4
-	 pfHAwoFyVUsfz+h3c7fmtEVovwFxEkSWbJHnOxgntO+7U/7q51B2H+sV8wUF4Exb7h99J
-From: "=?utf-8?B?44G+44Gg5pil44KS5b6F44Gk?=" <1691565877@qq.com>
-To: "=?utf-8?B?YWxtYXouYWxleGFuZHJvdmljaA==?=" <almaz.alexandrovich@paragon-software.com>, "=?utf-8?B?bnRmczM=?=" <ntfs3@lists.linux.dev>
-Cc: "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?c3RhYmxl?=" <stable@vger.kernel.org>, "=?utf-8?B?cmVncmVzc2lvbnM=?=" <regressions@lists.linux.dev>
-Subject: Re: [REGRESSION] ntfs3: delalloc support reintroduces infinite loop in ntfs_compress_write
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jz+u9uR0
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4039963c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 02:36:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796553404; x=1797158204; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+ru0gYYc8ZTKtQ04a9/GiKfhzo1l4Q3pmXxziNw9X0U=;
+        b=jz+u9uR0voIXN70GA6OXprJO+LVbJlaMax9r6ebcmI3IxtUlHE5223z+8AmGHAwTfL
+         DQ+8U5i42EWkq0u/qccMvGphLC0DRDPgj9jDvzr7iSvOoWLWHhN7SuKeSgkJvlTQBgjj
+         wUp6km3pfRtJhwEKJi8HuAP4vYfBuiIrf5bYvbZUkUT7MSvu+Pxt6V9ESnF529eOHlk/
+         4IXKqG2zClEMD3R6YAVDf0skKnzeMdTAVIYSRGrftqRhlWq5+vQwtQsG5mgcWZqjspLm
+         VIGz98iz8FbeVmMFACU1Vg9TilLqlON7Z+3eFbdGQy7Z8MD5wt5oSI0izdQ3ZD7cFbmT
+         IqeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796553404; x=1797158204;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+ru0gYYc8ZTKtQ04a9/GiKfhzo1l4Q3pmXxziNw9X0U=;
+        b=KRdLUdIS0ju0BtEgBe82tMJhnMDiadlyoObRkNlAtFqE8hOIk0funOggCC9R9GggVE
+         KpUEFFvxF2842nwh00xr7hKWjslA7z8F7xv/ryd7+EJEcOOC2jTeX2dF7/V4MnrxwZ05
+         gf2mhaMD1J8Wqg9r+c/J1S+rbqYqIDOfd4Q4/v7VhNvJ9v7elm5wWBSUGN7R0RH0QewH
+         GOWPzMZzXr3gR4R8MQvuORoHJjyhGw5R1Weg0BsepW4oBFDNSld4PbWBPlJjwqS3huu8
+         fKhtQAb3jUzAnFgQtosVQyjnXUXwbikJ16KEx6DH/F4BJqcoytN7+baWiI46HC9qBrDo
+         wU2w==
+X-Gm-Message-State: AB4q+uE6eeQFxIQMBLHHRwWSs5RlSSqa6ub3jLl3ATEXVjOIgoSe8Em9
+	e8XgfRwV+fDFqD9cuGidtrL1jgSoKQf7uHP43/RClc0aZfZAmvFNfGYQ
+X-Gm-Gg: AZFdTZfHyJSAmZYMlNyHvlOIx/OlW7C0AQdqfzf5tnjxtIdz8QtiEQ4T6HLpDNC2md3
+	F57URtveqnuUOxkWbaEWBQRYMluSTGmjhEKlTmg4/uoKQHrGxHLLjwngyKHB8feY+YQWCXlFBqR
+	VMYQlE+NwN1in+JLo9k330/bRpCc/UCiQ8G4Hb6a8G+YAmsNCR7EpdwLKCybv8wiX2+rI+ACSDh
+	6oqkaRMnK3c0Oo+xUxO4Uamn6fJ8HWBZgLEyUjRCMW3lf+ivmmvtD5l4JDwPNBwTugbDdlbrtL+
+	Tpo3xw3Vtj4Xo7l4ZlvXxOtVpF5Ps8AbqgGLjxQkURTGLkenG6Y2HNk8J3TRjD46ZT1NocdYu2X
+	nHFA3MSXbb65VztJFtOVudIbyt6vVJ1oR98FehECeIu8dpqynvWSzX4tv/zMXlGcul5cwYKSCyl
+	9VdBxLo3Pa0GJaCrkco+2+qdnrXttohaO0AX81QqxgF3IrNFrOGc6RrrDWWd0rJyMo0QoTndclt
+	inzia2xEPCNnxc4/YrMql1UY5YI03iWmHU+Wk7ax1eS/esfpRzz7WTky2YkwnZ2e9MnNRK1iB9L
+	Agvhd8qj2wZD7iWv0yUjbCu1jk1V6+N7zT1TwaPtle0s3OYpmA==
+X-Received: by 2002:a05:7300:d0a1:b0:387:490c:a366 with SMTP id 5a478bee46e88-387521e4fedmr7668303eec.41.1796553403911;
+        Sun, 06 Dec 2026 02:36:43 -0800 (PST)
+Received: from localhost.localdomain ([103.170.55.80])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm32498862eec.11.2026.12.06.02.36.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 02:36:43 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: sreekuttan2156239@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.de
+Cc: linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org
+Subject: [PATCH v2] ALSA: hda: Use readl() to read PPCTL register
+Date: Sun,  6 Dec 2026 10:35:49 +0000
+Message-ID: <20261206103549.3322-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261206101500.2818-1-sreekuttan2156239@gmail.com>
+References: <20261206101500.2818-1-sreekuttan2156239@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,32 +97,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Date: Sun, 6 Dec 2026 18:33:48 +0800
-X-Priority: 3
-Message-ID: <tencent_F31E96AE584E62A61E12C0C2B708EF777705@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-References: <tencent_A3771C56A07857C2A65E1D20D15702CF6605@qq.com>
-In-Reply-To: <tencent_A3771C56A07857C2A65E1D20D15702CF6605@qq.com>
-X-QQ-mid: xmseub15-2t1796553228t9wlq2zgx
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-SGkgS29uc3RhbnRpbiwKCkEgY29ycmVjdGlvbiB0byBteSBlYXJsaWVyIHJlcG9ydDogdGhl
-IG9yaWdpbmFsIHN5emJvdCBoYW5nCmJjZjllMTg2OGMxYTBjN2UwNGYxIHdhcyBhc3NpZ25l
-ZCBDVkUtMjAyNi00NTg2NCBhbmQgZml4ZWQgYnkKMjdiNzVjYTRlNTFlLiBUaGUgdjcuMy43
-IGlzc3VlIGlzIGEgcmVncmVzc2lvbi9yZWludHJvZHVjdGlvbiBvZiB0aGF0CmZpeCwgbm90
-IGFuIHVuYXNzaWduZWQgbmV3IGJ1Zy4KClRoZSBjdWxwcml0IGlzIHN0aWxsIDEwZDdjOTVh
-ZjA0MyAoImZzL250ZnMzOiBhZGQgZGVsYXllZC1hbGxvY2F0aW9uCihkZWxhbGxvYykgc3Vw
-cG9ydCIpLCB3aGljaCBkcm9wcGVkIHRoZSBpX3ZhbGlkIHByb2dyZXNzIGd1YXJkLiBBIGZp
-eApzaG91bGQgY2Fycnk6CgpGaXhlczogMTBkN2M5NWFmMDQzICgiZnMvbnRmczM6IGFkZCBk
-ZWxheWVkLWFsbG9jYXRpb24gKGRlbGFsbG9jKSBzdXBwb3J0IikKCiNyZWd6Ym90IGludHJv
-ZHVjZWQ6IDEwZDdjOTVhZjA0M2I0NWE4NWRjNzM4YzMyNzFiZjc2MGZmMzU3N2UKI3JlZ3pi
-b3QgdGl0bGU6IG50ZnMzOiBkZWxhbGxvYyBzdXBwb3J0IHJlaW50cm9kdWNlcyBDVkUtMjAy
-Ni00NTg2NCBpbmZpbml0ZSBsb29wIGluIG50ZnNfY29tcHJlc3Nfd3JpdGUKI3JlZ3pib3Qg
-bGluazogaHR0cHM6Ly9zeXprYWxsZXIuYXBwc3BvdC5jb20vYnVnP2V4dGlkPWJjZjllMTg2
-OGMxYTBjN2UwNGYxCgpUaGFua3MsCmtrVTE0NDQKMTY5MTU2NTg3N0BxcS5jb20K
+The PPCTL register is a 32-bit register, but
+snd_hdac_ext_stream_decouple_locked() currently uses readw()
+to read it.
+
+This reads only the lower 16 bits of the register. As a
+result, PROCEN bits above bit 15 cannot be detected, causing
+the function to incorrectly determine the stream decoupling
+state on hardware that implements these bits.
+
+Use readl() instead of readw() to read the full 32-bit
+PPCTL register. This allows the function to correctly check
+all implemented PROCEN bits across supported hardware
+generations.
+
+Fixes: 09a8bf812c66 ("ALSA: hda: check stream decoupled register state")
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+---
+v2:
+ - Add Fixes trailer.
+
+ sound/hda/core/ext/stream.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/hda/core/ext/stream.c b/sound/hda/core/ext/stream.c
+index 1f96e0484660..23fe9291c04d 100644
+--- a/sound/hda/core/ext/stream.c
++++ b/sound/hda/core/ext/stream.c
+@@ -143,7 +143,7 @@ void snd_hdac_ext_stream_decouple_locked(struct hdac_bus *bus,
+ 	u32 val;
+ 	int mask = AZX_PPCTL_PROCEN(hstream->index);
+ 
+-	val = readw(bus->ppcap + AZX_REG_PP_PPCTL) & mask;
++	val = readl(bus->ppcap + AZX_REG_PP_PPCTL) & mask;
+ 
+ 	if (decouple && !val)
+ 		snd_hdac_updatel(bus->ppcap, AZX_REG_PP_PPCTL, mask, mask);
+-- 
+2.55.0
 
