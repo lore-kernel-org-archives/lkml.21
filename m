@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796574941;
-	b=fOYa6cJE+1jy+ws99j9tKJoOZkGzHMv8wykuXAxXh5Ip4SkzDqf/i6BPRYTJuj9DqLE8
-	 S6Zek+KQtv6am2IJ03KXId8iIirtM4hdLZKH7lIzVP1bL6cmhukfkC7/aOwSFx3zmeKzQ
-	 tIs2lBgk7fAl90YId8dGC04IV1r/koHMI0VnrJSR+gl4zPI9z5hpAuq03Q36fKM9E6SiS
-	 iEUEz2IfY8/iZX0zuKmSMdKUVBvEZoXHd4ld+H43LB242+oU6Gk23kT7s5yTiuQZpJxcS
-	 TNPfdJ2XGEY3+dbdqroY9Rrbq1D5fxBes+FWkaMuowZCwisXluWzgHJCRKlHOexcW4Q==
+	t=1796574972;
+	b=uH4xEPR7170djvoLKbTPAM4RRshOdBers9x9Up3RzXeWzLZ9IwftHQ28or48Cavz5Wt/
+	 /uxu+053eIRC0lpLyCNJTfmlKtsY3iC36oXW/Uzstor94G2583V3JCpCZu/y2cp1ttLBr
+	 u0kpiZmbNcqQHKH9uwgLZytioGoTvR0EAaHmhKbP+M8Ejd6P91lmIm3d6Em2B9CG4cA3N
+	 TgJPUaFt4zsWbXkoMTjDC+JeIhV4VSPOplX4AfbeEK8HKZC3C4DR1YRrpdKe9Sfh6OALf
+	 apT71mchubjupMt52MQTANJ1wgHVPNdLvmQCOQ2ZR4OFwHoqUGJmklkdU4DTKENoHhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796574941;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
-	bh=8QVWwvkyYPMrNJ21qIP+EgSOvvuPsKLUdVNnHQaXACo=;
-	b=3vwzCc4Ohw4St5A+4RpBXVs5EwzGyZuEZyrgmV+eo2eRlu0zRcHbkUqPWojMvihMKenK
-	 WMrNSBZS50HPWbOqVv2rD6ttjr3ZSmHRrJeTsKy5VzEuyh8K89NVg+/OqdAmB0rNgCK7J
-	 FUJP5Li1mehwbL97/bb1bdgQKe3BWCx+SJWoDIN7enVu8lUySoPbLYmqayeQjNk4GAgDG
-	 0bih2RQtx9aVdYaXp0tDRKLx05gOYc2IeJrk6RIOOSPfP/tkCInI7QJuhompVQ9gXf02X
-	 eHk8nzBh/Ml5hY8VoYU6ETF7Ce3PMfkUMzNx0eM9umuBHQGWnALpzv3uvFt4g1OvtUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574972;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=tbtluP4rnTOK+lv1EallxLcMruW4YsWi4Tby4iJDCRo=;
+	b=2cO8m+SwM9KQKG9xcCqtb1/TkV6xka3QjlbIAcsxO2UCQ7iq0vBKhFnyt07hjm4ycDvw
+	 8+MIMs20MLsLMABLc2LP6C7HJMEuCWzQ4wvHiRJcSALQsrk3xhQoyKc8C5OSGwD7fvWcK
+	 OeE6v3/ccT80C5aJZ/UG3Bo1ZKLWoqvhtP4ZCYcBOjbR30Jg5icus7Kk8VwsrhY4EMe02
+	 u6pcjX6iM/auDs3FmeK1z60addfoHLWnDUsfLCt+7i+qV5qH58wD1aDGViOYDpklLTTs6
+	 Q3kskZDpmG3oZ/jdYPmR/gruPXFRXzpnjpxhvpRY8o28gG/KyUFZqeymI5FVzFYZz1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2604F606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:35:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2604F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-574d803e863so1107825b6e.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:35:39 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796574939; x=1797179739;
-        h=content-transfer-encoding:content-type:to:from:subject:message-id
-         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8QVWwvkyYPMrNJ21qIP+EgSOvvuPsKLUdVNnHQaXACo=;
-        b=tTfVtRRPX9NacK3I4ASBV5Qh1cggJhEdeqnl6WBICpxsp2GtT4zpd6qIa9ZB0jDeWs
-         55fvBqySOiT8q3cYdLUoPGWsN4Uv2HId42o8C2sz7ppijOica+n7uja7gRB/iAQXA9VK
-         f7iI2CxiRUYiMESpu6D4zwhS9pm/iyoJvXimiJ2FRBgDbr7jZuR/rnKSPRyvy1HfK9OV
-         PlIrYHdTQ3HjJQmHPJecoPlhb9rCCK4RPZFaNZ30AQbgZy7s0cxEPkapD2QGexQggFVk
-         47QX2ta6UsJS/hBm1N34+MboiTBx1BejtgQYnFyG5pY0jPH5rH6rJHRzIIcg0REDLymr
-         uP1Q==
-X-Forwarded-Encrypted: i=1; AL+hErFxNVBUgMKSISzsbhcVmNLvdSnU+m+ZJWI6fGY2CAy5Fp6I5UovT2dSXr0x591POnsgGrlw3veDK+Xz+aU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9p97arpTmZ0UVh7hcJtwQJ2beFCCou/4v8gWa3oEOa1EGayjTA
-	/ulTuvQkT9cLodXO3C5Ll1vE7rZ+NRGh8VKArsQKYumGpMUohbAOnMLmVCaFZEfT59etOiEtDBR
-	TnPpWx1LubpoktM5+geLmOKjX8FIlZfk5wsG1/Gil0V1Kf2xGSgyVBktTzdc=
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF3EC606A680;
+	Sun,  6 Dec 2026 16:36:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF3EC606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=tbtluP4rnT
+	OK+lv1EallxLcMruW4YsWi4Tby4iJDCRo=; b=yskdIFkkog5jKaJBb9eDtgpiZG
+	vdLp+shfY9npQJ83PIqyRrXH8XpjHhgiNP0OXk62JsUvdotsknf20G1Rpy/Qzka9
+	eHjBtDCzgSrqyPQiFJ9h9tqysq37VEZKft1MCJ29jQrgyAAGrSJapc9WeOO5C2Sj
+	83oOK+ylGhimAJmrU=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAWPJL2jhVrn4AAAA--.471S2;
+	Mon, 07 Dec 2026 00:36:06 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] USB: serial: cypress_m8: fix write URB double-submission race
+Date: Mon,  7 Dec 2026 00:36:05 +0800
+Message-Id: <20261206163605.3589-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,718 +58,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:16a4:b0:4fa:8d48:3a5a with SMTP id
- 5614622812f47-57f2077be3emr6955048b6e.38.1796574939127; Sun, 06 Dec 2026
- 08:35:39 -0800 (PST)
-Date: Sun, 06 Dec 2026 08:35:39 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b158edb.fe9f304b.d2479.0118.GAE@google.com>
-Subject: [syzbot] [ext4?] INFO: task hung in ext4_fc_commit (2)
-From: syzbot <syzbot+4ee057e61dec17f56dd3@syzkaller.appspotmail.com>
-To: harshadshirwadkar@gmail.com, jack@suse.cz, linux-ext4@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, tytso@mit.edu
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkAWPJL2jhVrn4AAAA--.471S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCw1UXFW7Jr48tw47tw4kXrb_yoWrWF43pF
+	WSkaySyaykZr4jvwsxJr4jqr4UA3Z8Xry3Cry8G395AwsxA34UKw1Skr90gFy5Jr9aq3yY
+	vF4qvrW8C3yUArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
+	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
+	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxU3b4fDUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUTD2sVd14JzgAAsL
 
-Hello,
+cypress_send() is called from both the tty write path and the
+interrupt-out URB completion handler.  It uses priv->write_urb_in_use to
+ensure that only one write URB is in flight, but the flag is checked in
+one critical section and set again in another, after the shared
+transfer buffer has been prepared.
 
-syzbot found the following issue on:
+Two concurrent callers can therefore both observe the flag as clear and
+submit the same URB twice.  The host controller then tracks two
+transfer descriptors for one URB and the second urb_priv overwrites
+urb->hcpriv.  When the first transfer descriptor completes, the
+giveback frees the second urb_priv while its transfer descriptor is
+still queued on the endpoint ring.  The next submission then writes
+through the stale ring entry:
 
-HEAD commit:    d14d00a5fea1 Merge tag 'firewire-fixes-7.4-rc6' of git://g.=
-.
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/li=
-nux.git master
-console output: https://syzkaller.appspot.com/x/log.txt?x=3D16370265580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=3Dfc1834b4a2e3ba5=
-4
-dashboard link: https://syzkaller.appspot.com/bug?extid=3D4ee057e61dec17f56=
-dd3
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=3D16056fbd58000=
-0
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=3D1758c265580000
+  BUG: KASAN: slab-use-after-free in prepare_transfer
+  Write of size 8 at addr ffff888012dd1908
+  ...
+  prepare_transfer
+  xhci_queue_bulk_tx
+  xhci_urb_enqueue
+  usb_hcd_submit_urb
+  cypress_send
+  cypress_write_int_callback
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/feace93cc091/disk-=
-d14d00a5.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/18c2ebfb3762/vmlinux-=
-d14d00a5.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/ec343562d5a0/bzI=
-mage-d14d00a5.xz
-mounted in repro: https://storage.googleapis.com/syzbot-assets/e12661cde27c=
-/mount_0.gz
-  fsck result: OK (log: https://syzkaller.appspot.com/x/fsck.log?x=3D126bf5=
-d9580000)
+The stale transfer descriptor later causes a general protection fault
+in xhci_td_cleanup().
 
-The issue was bisected by AI to candidate commits (most relevant first):
+Keep priv->lock across the in-use check, buffer setup, and draining of
+the write FIFO, and only set write_urb_in_use when a transfer is going
+to be submitted.  Data and line-control updates are queued under the
+same lock, so a concurrent cypress_send() either makes it into this
+transfer or sees the flag clear and submits the data itself; no wakeup
+is lost, and the URB can no longer be submitted twice.
 
-commit 857d32f2618166765ce9306a246d0745afc76859
-Author: Harshad Shirwadkar <harshadshirwadkar@gmail.com>
-Date:   Thu May 8 17:59:03 2025 +0000
-
-    ext4: rework fast commit commit path
-
-commit 2729cfdcfa1cc49bef5a90d046fa4a187fdfcc69
-Author: Harshad Shirwadkar <harshadshirwadkar@gmail.com>
-Date:   Thu Dec 23 20:21:37 2021 +0000
-
-    ext4: use ext4_journal_start/stop for fast commit transactions
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=3D45c3dd91-5239-4b6=
-8-b3a1-34ba7929c26a
-
-AI-generated root cause summary:
-A three-way circular deadlock occurs between ext4 fast commit, JBD2 update
-barriers (journal->j_barrier), and kjournald2 transaction commit. In
-ext4_fc_commit(), jbd2_fc_begin_commit() sets JBD2_FAST_COMMIT_ONGOING with=
-out
-acquiring journal->j_barrier, deferring jbd2_journal_lock_updates() until S=
-tep 4
-of ext4_fc_perform_commit(). A concurrent operation (such as EXT4_IOC_RESIZ=
-E_FS)
-calls jbd2_journal_lock_updates() which acquires journal->j_barrier and the=
-n
-calls jbd2_journal_flush(), blocking in jbd2_log_wait_commit() waiting for
-kjournald2 to commit the running transaction. However, kjournald2 in
-jbd2_journal_commit_transaction() blocks waiting on j_fc_wait for
-JBD2_FAST_COMMIT_ONGOING to clear, while the fast commit task reaches Step =
-4 and
-blocks trying to acquire journal->j_barrier, creating an unresolvable circu=
-lar
-dependency that permanently hangs the filesystem.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3D4ee057e61=
-dec17f56dd3
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit=
-:
-Reported-by: syzbot+4ee057e61dec17f56dd3@syzkaller.appspotmail.com
-
-INFO: task syz.3.40:6296 blocked for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:syz.3.40        state:D stack:21768 pid:6296  tgid:6293  ppid:5820   t=
-ask_flags:0x400140 flags:0x00080002
-Call Trace:
- <TASK>
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x1760/0x5ba0 kernel/sched/core.c:7437
- __schedule_loop kernel/sched/core.c:7514 [inline]
- rt_mutex_schedule+0x76/0xf0 kernel/sched/core.c:7779
- rt_mutex_slowlock_block+0x540/0x6a0 kernel/locking/rtmutex.c:1670
- __rt_mutex_slowlock kernel/locking/rtmutex.c:1747 [inline]
- __rt_mutex_slowlock_locked kernel/locking/rtmutex.c:1787 [inline]
- rt_mutex_slowlock+0x2d4/0x780 kernel/locking/rtmutex.c:1827
- __rt_mutex_lock kernel/locking/rtmutex.c:1842 [inline]
- __mutex_lock_common kernel/locking/rtmutex_api.c:562 [inline]
- mutex_lock_nested+0x163/0x1d0 kernel/locking/rtmutex_api.c:580
- jbd2_journal_lock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
- ext4_fc_perform_commit fs/ext4/fast_commit.c:1408 [inline]
- ext4_fc_commit+0xff5/0x37a0 fs/ext4/fast_commit.c:1643
- ext4_do_fallocate+0x5ec/0xac0 fs/ext4/extents.c:5015
- ext4_fallocate+0x29a/0x410 fs/ext4/extents.c:5074
- vfs_fallocate+0x663/0x7f0 fs/open.c:338
- ksys_fallocate fs/open.c:362 [inline]
- __do_sys_fallocate fs/open.c:367 [inline]
- __se_sys_fallocate fs/open.c:365 [inline]
- __x64_sys_fallocate+0xbf/0x110 fs/open.c:365
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f1e8a0b9c99
-RSP: 002b:00007f1e8970e028 EFLAGS: 00000246 ORIG_RAX: 000000000000011d
-RAX: ffffffffffffffda RBX: 00007f1e8a345fa0 RCX: 00007f1e8a0b9c99
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000004
-RBP: 00007f1e8a14b18b R08: 0000000000000000 R09: 0000000000000000
-R10: 000000000008ffff R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f1e8a346038 R14: 00007f1e8a345fa0 R15: 00007fff9f6b4338
- </TASK>
-INFO: task syz.3.40:6310 blocked for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:syz.3.40        state:D stack:28408 pid:6310  tgid:6293  ppid:5820   t=
-ask_flags:0x400140 flags:0x00080002
-Call Trace:
- <TASK>
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x1760/0x5ba0 kernel/sched/core.c:7437
- __schedule_loop kernel/sched/core.c:7514 [inline]
- schedule+0x164/0x2b0 kernel/sched/core.c:7529
- jbd2_log_wait_commit+0x2c5/0x4d0 fs/jbd2/journal.c:688
- jbd2_journal_flush+0x224/0xd40 fs/jbd2/journal.c:2469
- __ext4_ioctl fs/ext4/ioctl.c:1654 [inline]
- ext4_ioctl+0x3003/0x4bb0 fs/ext4/ioctl.c:1959
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:598 [inline]
- __se_sys_ioctl+0xff/0x170 fs/ioctl.c:584
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f1e8a0b9c99
-RSP: 002b:00007f1e896ed028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007f1e8a346098 RCX: 00007f1e8a0b9c99
-RDX: 0000200000004f40 RSI: 0000000040086607 RDI: 0000000000000003
-RBP: 00007f1e8a14b18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f1e8a346130 R14: 00007f1e8a346098 R15: 00007fff9f6b4338
- </TASK>
-INFO: task jbd2/loop3-8:6302 blocked for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:jbd2/loop3-8    state:D stack:27504 pid:6302  tgid:6302  ppid:2      t=
-ask_flags:0x240040 flags:0x00080000
-Call Trace:
- <TASK>
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x1760/0x5ba0 kernel/sched/core.c:7437
- __schedule_loop kernel/sched/core.c:7514 [inline]
- schedule+0x164/0x2b0 kernel/sched/core.c:7529
- jbd2_journal_commit_transaction+0x5c2/0x5ce0 fs/jbd2/commit.c:444
- kjournald2+0x3bc/0x740 fs/jbd2/journal.c:201
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-INFO: task syz.1.58:6380 blocked for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:syz.1.58        state:D stack:21768 pid:6380  tgid:6378  ppid:5808   t=
-ask_flags:0x400140 flags:0x00080002
-Call Trace:
- <TASK>
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x1760/0x5ba0 kernel/sched/core.c:7437
- __schedule_loop kernel/sched/core.c:7514 [inline]
- rt_mutex_schedule+0x76/0xf0 kernel/sched/core.c:7779
- rt_mutex_slowlock_block+0x540/0x6a0 kernel/locking/rtmutex.c:1670
- __rt_mutex_slowlock kernel/locking/rtmutex.c:1747 [inline]
- __rt_mutex_slowlock_locked kernel/locking/rtmutex.c:1787 [inline]
- rt_mutex_slowlock+0x2d4/0x780 kernel/locking/rtmutex.c:1827
- __rt_mutex_lock kernel/locking/rtmutex.c:1842 [inline]
- __mutex_lock_common kernel/locking/rtmutex_api.c:562 [inline]
- mutex_lock_nested+0x163/0x1d0 kernel/locking/rtmutex_api.c:580
- jbd2_journal_lock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
- ext4_fc_perform_commit fs/ext4/fast_commit.c:1408 [inline]
- ext4_fc_commit+0xff5/0x37a0 fs/ext4/fast_commit.c:1643
- ext4_do_fallocate+0x5ec/0xac0 fs/ext4/extents.c:5015
- ext4_fallocate+0x29a/0x410 fs/ext4/extents.c:5074
- vfs_fallocate+0x663/0x7f0 fs/open.c:338
- ksys_fallocate fs/open.c:362 [inline]
- __do_sys_fallocate fs/open.c:367 [inline]
- __se_sys_fallocate fs/open.c:365 [inline]
- __x64_sys_fallocate+0xbf/0x110 fs/open.c:365
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f354f689c99
-RSP: 002b:00007f354ecde028 EFLAGS: 00000246 ORIG_RAX: 000000000000011d
-RAX: ffffffffffffffda RBX: 00007f354f915fa0 RCX: 00007f354f689c99
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000004
-RBP: 00007f354f71b18b R08: 0000000000000000 R09: 0000000000000000
-R10: 000000000008ffff R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f354f916038 R14: 00007f354f915fa0 R15: 00007ffd6dff5d68
- </TASK>
-INFO: task syz.1.58:6392 blocked for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:syz.1.58        state:D stack:28144 pid:6392  tgid:6378  ppid:5808   t=
-ask_flags:0x400140 flags:0x00080002
-Call Trace:
- <TASK>
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x1760/0x5ba0 kernel/sched/core.c:7437
- __schedule_loop kernel/sched/core.c:7514 [inline]
- schedule+0x164/0x2b0 kernel/sched/core.c:7529
- jbd2_log_wait_commit+0x2c5/0x4d0 fs/jbd2/journal.c:688
- jbd2_journal_flush+0x224/0xd40 fs/jbd2/journal.c:2469
- __ext4_ioctl fs/ext4/ioctl.c:1654 [inline]
- ext4_ioctl+0x3003/0x4bb0 fs/ext4/ioctl.c:1959
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:598 [inline]
- __se_sys_ioctl+0xff/0x170 fs/ioctl.c:584
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f354f689c99
-RSP: 002b:00007f354ecbd028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007f354f916098 RCX: 00007f354f689c99
-RDX: 0000200000004f40 RSI: 0000000040086607 RDI: 0000000000000003
-RBP: 00007f354f71b18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f354f916130 R14: 00007f354f916098 R15: 00007ffd6dff5d68
- </TASK>
-INFO: task jbd2/loop1-8:6384 blocked for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:jbd2/loop1-8    state:D stack:27504 pid:6384  tgid:6384  ppid:2      t=
-ask_flags:0x240040 flags:0x00080000
-Call Trace:
- <TASK>
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x1760/0x5ba0 kernel/sched/core.c:7437
- __schedule_loop kernel/sched/core.c:7514 [inline]
- schedule+0x164/0x2b0 kernel/sched/core.c:7529
- jbd2_journal_commit_transaction+0x5c2/0x5ce0 fs/jbd2/commit.c:444
- kjournald2+0x3bc/0x740 fs/jbd2/journal.c:201
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-Showing all locks held in the system:
-locks held by rcuc/0/20: 4, last CPU#0:
- #0: ffffffff8f255c60 (local_bh){.+.+}-{1:3}, at: __local_bh_disable_ip+0x3=
-d/0x420 kernel/softirq.c:186
- #1: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: __local_bh_disable_i=
-p+0x3d/0x420 kernel/softirq.c:186
- #2: ffffffff8f3c1860 (rcu_callback){....}-{0:0}, at: local_bh_disable incl=
-ude/linux/bottom_half.h:20 [inline]
- #2: ffffffff8f3c1860 (rcu_callback){....}-{0:0}, at: rcu_cpu_kthread+0x217=
-/0x1700 kernel/rcu/tree.c:3000
- #3: ffff88813fffc4d8 (&zone->lock){+.+.}-{3:3}, at: spin_lock include/linu=
-x/spinlock_rt.h:45 [inline]
- #3: ffff88813fffc4d8 (&zone->lock){+.+.}-{3:3}, at: free_one_page+0x44/0x2=
-a0 mm/page_alloc.c:1564
-locks held by kworker/1:1/38: 2, on CPU#1:
- #0: ffff888012e68d40 ((wq_completion)wg-crypt-wg1#7){+.+.}-{0:0}, at: rcu_=
-lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff888012e68d40 ((wq_completion)wg-crypt-wg1#7){+.+.}-{0:0}, at: rcu_=
-read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff888012e68d40 ((wq_completion)wg-crypt-wg1#7){+.+.}-{0:0}, at: proc=
-ess_one_work kernel/workqueue.c:3472 [inline]
- #0: ffff888012e68d40 ((wq_completion)wg-crypt-wg1#7){+.+.}-{0:0}, at: proc=
-ess_scheduled_works+0x99a/0x1650 kernel/workqueue.c:3590
- #1: ffffc90000af7c40 ((work_completion)(&({ do { const void __attribute__(=
-(btf_type_tag("percpu"))) *__vpp_verify =3D (typeof((worker) + 0))((void *)=
-0); (void)__vpp_verify; } while (0); ((typeof((__typeof_unqual__(*((worker)=
-)) *)(( unsigned long)((worker)))))((unsigned long)((__typeof_unqual__(*((w=
-orker))) *)(( unsigned long)((worker)))) + (((__per_cpu_offset[(cpu)])))));=
- })->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 =
-[inline]
- #1: ffffc90000af7c40 ((work_completion)(&({ do { const void __attribute__(=
-(btf_type_tag("percpu"))) *__vpp_verify =3D (typeof((worker) + 0))((void *)=
-0); (void)__vpp_verify; } while (0); ((typeof((__typeof_unqual__(*((worker)=
-)) *)(( unsigned long)((worker)))))((unsigned long)((__typeof_unqual__(*((w=
-orker))) *)(( unsigned long)((worker)))) + (((__per_cpu_offset[(cpu)])))));=
- })->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [in=
-line]
- #1: ffffc90000af7c40 ((work_completion)(&({ do { const void __attribute__(=
-(btf_type_tag("percpu"))) *__vpp_verify =3D (typeof((worker) + 0))((void *)=
-0); (void)__vpp_verify; } while (0); ((typeof((__typeof_unqual__(*((worker)=
-)) *)(( unsigned long)((worker)))))((unsigned long)((__typeof_unqual__(*((w=
-orker))) *)(( unsigned long)((worker)))) + (((__per_cpu_offset[(cpu)])))));=
- })->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inli=
-ne]
- #1: ffffc90000af7c40 ((work_completion)(&({ do { const void __attribute__(=
-(btf_type_tag("percpu"))) *__vpp_verify =3D (typeof((worker) + 0))((void *)=
-0); (void)__vpp_verify; } while (0); ((typeof((__typeof_unqual__(*((worker)=
-)) *)(( unsigned long)((worker)))))((unsigned long)((__typeof_unqual__(*((w=
-orker))) *)(( unsigned long)((worker)))) + (((__per_cpu_offset[(cpu)])))));=
- })->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x1650 kernel/wo=
-rkqueue.c:3590
-locks held by pr/ttyS0/40: 3, on CPU#1:
- #0: ffffffff8f29b138 (console_srcu){....}-{0:0}, at: rcu_try_lock_acquire =
-include/linux/rcupdate.h:314 [inline]
- #0: ffffffff8f29b138 (console_srcu){....}-{0:0}, at: srcu_read_lock_nmisaf=
-e include/linux/srcu.h:538 [inline]
- #0: ffffffff8f29b138 (console_srcu){....}-{0:0}, at: console_srcu_read_loc=
-k+0x30/0x60 kernel/printk/printk.c:291
- #1: ffffffff9b17bd98 (&port_lock_key){+.+.}-{3:3}, at: nbcon_emit_one kern=
-el/printk/nbcon.c:1137 [inline]
- #1: ffffffff9b17bd98 (&port_lock_key){+.+.}-{3:3}, at: nbcon_kthread_func+=
-0x6ac/0x8d0 kernel/printk/nbcon.c:1271
- #2: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire inc=
-lude/linux/rcupdate.h:309 [inline]
- #2: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock includ=
-e/linux/rcupdate.h:849 [inline]
- #2: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kerne=
-l/locking/spinlock_rt.c:50 [inline]
- #2: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0=
-x400 kernel/locking/spinlock_rt.c:57
-locks held by khungtaskd/41: 1, on CPU#0:
- #0: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire inc=
-lude/linux/rcupdate.h:309 [inline]
- #0: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock includ=
-e/linux/rcupdate.h:849 [inline]
- #0: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: debug_show_all_locks=
-+0x2e/0x180 kernel/locking/lockdep.c:6871
-locks held by kworker/u8:7/177: 2, on CPU#0:
- #0: ffff888034986140 ((wq_completion)bat_events){+.+.}-{0:0}, at: rcu_lock=
-_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff888034986140 ((wq_completion)bat_events){+.+.}-{0:0}, at: rcu_read=
-_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff888034986140 ((wq_completion)bat_events){+.+.}-{0:0}, at: process_=
-one_work kernel/workqueue.c:3472 [inline]
- #0: ffff888034986140 ((wq_completion)bat_events){+.+.}-{0:0}, at: process_=
-scheduled_works+0x99a/0x1650 kernel/workqueue.c:3590
- #1: ffffc9000419fc40 ((work_completion)(&(&bat_priv->mcast.work)->work)){+=
-.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000419fc40 ((work_completion)(&(&bat_priv->mcast.work)->work)){+=
-.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000419fc40 ((work_completion)(&(&bat_priv->mcast.work)->work)){+=
-.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
- #1: ffffc9000419fc40 ((work_completion)(&(&bat_priv->mcast.work)->work)){+=
-.+.}-{0:0}, at: process_scheduled_works+0x99a/0x1650 kernel/workqueue.c:359=
-0
-locks held by klogd/4965: 1, on CPU#0:
- #0: ffffffff8f3b3738 (syslog_lock){+.+.}-{4:4}, at: syslog_print+0x4a8/0x6=
-10 kernel/printk/printk.c:1663
-locks held by getty/5364: 2, last CPU#0:
- #0: ffff888037b780a0 (&tty->ldisc_sem){++++}-{0:0}, at: tty_ldisc_ref_wait=
-+0x25/0x70 drivers/tty/tty_ldisc.c:243
- #1: ffffc900044f32e0 (&ldata->atomic_read_lock){+.+.}-{4:4}, at: n_tty_rea=
-d+0x460/0x1360 drivers/tty/n_tty.c:2211
-locks held by kworker/1:4/5795: 3, on CPU#1:
- #0: ffff88813fe02540 ((wq_completion)events_power_efficient){+.+.}-{0:0}, =
-at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88813fe02540 ((wq_completion)events_power_efficient){+.+.}-{0:0}, =
-at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88813fe02540 ((wq_completion)events_power_efficient){+.+.}-{0:0}, =
-at: process_one_work kernel/workqueue.c:3472 [inline]
- #0: ffff88813fe02540 ((wq_completion)events_power_efficient){+.+.}-{0:0}, =
-at: process_scheduled_works+0x99a/0x1650 kernel/workqueue.c:3590
- #1: ffffc9000490fc40 ((gc_work).work){+.+.}-{0:0}, at: rcu_lock_acquire in=
-clude/linux/rcupdate.h:309 [inline]
- #1: ffffc9000490fc40 ((gc_work).work){+.+.}-{0:0}, at: rcu_read_lock inclu=
-de/linux/rcupdate.h:849 [inline]
- #1: ffffc9000490fc40 ((gc_work).work){+.+.}-{0:0}, at: process_one_work ke=
-rnel/workqueue.c:3472 [inline]
- #1: ffffc9000490fc40 ((gc_work).work){+.+.}-{0:0}, at: process_scheduled_w=
-orks+0x99a/0x1650 kernel/workqueue.c:3590
- #2: ffffffff8ff2e658 ("ratelimiter_table_lock"){+.+.}-{3:3}, at: spin_lock=
- include/linux/spinlock_rt.h:45 [inline]
- #2: ffffffff8ff2e658 ("ratelimiter_table_lock"){+.+.}-{3:3}, at: wg_rateli=
-miter_gc_entries+0x5d/0x470 drivers/net/wireguard/ratelimiter.c:63
-locks held by kworker/u9:3/5816: 4, last CPU#0:
- #0: ffff888042300140 ((wq_completion)hci7){+.+.}-{0:0}, at: rcu_lock_acqui=
-re include/linux/rcupdate.h:309 [inline]
- #0: ffff888042300140 ((wq_completion)hci7){+.+.}-{0:0}, at: rcu_read_lock =
-include/linux/rcupdate.h:849 [inline]
- #0: ffff888042300140 ((wq_completion)hci7){+.+.}-{0:0}, at: process_one_wo=
-rk kernel/workqueue.c:3472 [inline]
- #0: ffff888042300140 ((wq_completion)hci7){+.+.}-{0:0}, at: process_schedu=
-led_works+0x99a/0x1650 kernel/workqueue.c:3590
- #1: ffffc9000489fc40 ((work_completion)(&hdev->cmd_sync_work)){+.+.}-{0:0}=
-, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000489fc40 ((work_completion)(&hdev->cmd_sync_work)){+.+.}-{0:0}=
-, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000489fc40 ((work_completion)(&hdev->cmd_sync_work)){+.+.}-{0:0}=
-, at: process_one_work kernel/workqueue.c:3472 [inline]
- #1: ffffc9000489fc40 ((work_completion)(&hdev->cmd_sync_work)){+.+.}-{0:0}=
-, at: process_scheduled_works+0x99a/0x1650 kernel/workqueue.c:3590
- #2: ffff88803f45cf80 (&hdev->req_lock){+.+.}-{4:4}, at: hci_cmd_sync_work+=
-0x242/0x430 net/bluetooth/hci_sync.c:339
- #3: ffff88803f45c0b0 (&hdev->lock){+.+.}-{4:4}, at: hci_abort_conn_sync+0x=
-9d1/0x1170 net/bluetooth/hci_sync.c:6484
-locks held by syz.3.40/6296: 3, last CPU#1:
- #0: ffff888057790528 (sb_writers#4){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #0: ffff888057790528 (sb_writers#4){.+.+}-{0:0}, at: vfs_fallocate+0x5e9/0=
-x7f0 fs/open.c:337
- #1: ffff88806141e9b0 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #1: ffff88806141e9b0 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: ext4_f=
-allocate+0x1e3/0x410 fs/ext4/extents.c:5061
- #2: ffff88805c2821b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.3.40/6310: 2, last CPU#1:
- #0: ffff888057790528 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0=
-x63/0x210 fs/namespace.c:575
- #1: ffff88805c2821b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.1.58/6380: 3, last CPU#1:
- #0: ffff8880565cc528 (sb_writers#4){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #0: ffff8880565cc528 (sb_writers#4){.+.+}-{0:0}, at: vfs_fallocate+0x5e9/0=
-x7f0 fs/open.c:337
- #1: ffff88805ae947d8 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #1: ffff88805ae947d8 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: ext4_f=
-allocate+0x1e3/0x410 fs/ext4/extents.c:5061
- #2: ffff888026e2e1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.1.58/6392: 2, last CPU#1:
- #0: ffff8880565cc528 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0=
-x63/0x210 fs/namespace.c:575
- #1: ffff888026e2e1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.0.77/6467: 3, last CPU#1:
- #0: ffff88805a5ca528 (sb_writers#4){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #0: ffff88805a5ca528 (sb_writers#4){.+.+}-{0:0}, at: vfs_fallocate+0x5e9/0=
-x7f0 fs/open.c:337
- #1: ffff888044fec7d8 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #1: ffff888044fec7d8 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: ext4_f=
-allocate+0x1e3/0x410 fs/ext4/extents.c:5061
- #2: ffff888060c581b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.0.77/6481: 2, last CPU#0:
- #0: ffff88805a5ca528 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0=
-x63/0x210 fs/namespace.c:575
- #1: ffff888060c581b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.2.94/6587: 3, last CPU#1:
- #0: ffff888057560528 (sb_writers#4){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #0: ffff888057560528 (sb_writers#4){.+.+}-{0:0}, at: vfs_fallocate+0x5e9/0=
-x7f0 fs/open.c:337
- #1: ffff888061401ab8 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #1: ffff888061401ab8 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: ext4_f=
-allocate+0x1e3/0x410 fs/ext4/extents.c:5061
- #2: ffff8880605aa1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.2.94/6600: 2, last CPU#1:
- #0: ffff888057560528 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0=
-x63/0x210 fs/namespace.c:575
- #1: ffff8880605aa1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.4.101/6631: 3, last CPU#1:
- #0: ffff88803c7ac528 (sb_writers#4){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #0: ffff88803c7ac528 (sb_writers#4){.+.+}-{0:0}, at: vfs_fallocate+0x5e9/0=
-x7f0 fs/open.c:337
- #1: ffff888061403148 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #1: ffff888061403148 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: ext4_f=
-allocate+0x1e3/0x410 fs/ext4/extents.c:5061
- #2: ffff88803bfba1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.4.101/6642: 2, last CPU#1:
- #0: ffff88803c7ac528 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0=
-x63/0x210 fs/namespace.c:575
- #1: ffff88803bfba1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.6.139/6930: 3, last CPU#0:
- #0: ffff88805db9c528 (sb_writers#4){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #0: ffff88805db9c528 (sb_writers#4){.+.+}-{0:0}, at: vfs_fallocate+0x5e9/0=
-x7f0 fs/open.c:337
- #1: ffff8880616074f8 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #1: ffff8880616074f8 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: ext4_f=
-allocate+0x1e3/0x410 fs/ext4/extents.c:5061
- #2: ffff8880402da1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.6.139/6938: 2, last CPU#0:
- #0: ffff88805db9c528 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0=
-x63/0x210 fs/namespace.c:575
- #1: ffff8880402da1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.8.153/7044: 3, last CPU#1:
- #0: ffff88803c38a528 (sb_writers#4){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #0: ffff88803c38a528 (sb_writers#4){.+.+}-{0:0}, at: vfs_fallocate+0x5e9/0=
-x7f0 fs/open.c:337
- #1: ffff88805acb0428 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #1: ffff88805acb0428 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: ext4_f=
-allocate+0x1e3/0x410 fs/ext4/extents.c:5061
- #2: ffff8880681201b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.8.153/7047: 2, last CPU#1:
- #0: ffff88803c38a528 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0=
-x63/0x210 fs/namespace.c:575
- #1: ffff8880681201b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.5.173/7153: 3, last CPU#1:
- #0: ffff8880388f0528 (sb_writers#4){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #0: ffff8880388f0528 (sb_writers#4){.+.+}-{0:0}, at: vfs_fallocate+0x5e9/0=
-x7f0 fs/open.c:337
- #1: ffff8880615a5320 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #1: ffff8880615a5320 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: ext4_f=
-allocate+0x1e3/0x410 fs/ext4/extents.c:5061
- #2: ffff88805f0fe1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.5.173/7164: 2, last CPU#1:
- #0: ffff8880388f0528 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0=
-x63/0x210 fs/namespace.c:575
- #1: ffff88805f0fe1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.7.174/7156: 3, last CPU#1:
- #0: ffff88805f2d2528 (sb_writers#4){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #0: ffff88805f2d2528 (sb_writers#4){.+.+}-{0:0}, at: vfs_fallocate+0x5e9/0=
-x7f0 fs/open.c:337
- #1: ffff8880615a0f70 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #1: ffff8880615a0f70 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: ext4_f=
-allocate+0x1e3/0x410 fs/ext4/extents.c:5061
- #2: ffff8880354ea1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.7.174/7166: 2, last CPU#0:
- #0: ffff88805f2d2528 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0=
-x63/0x210 fs/namespace.c:575
- #1: ffff8880354ea1b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.9.193/7262: 3, last CPU#1:
- #0: ffff88805a8fa528 (sb_writers#4){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #0: ffff88805a8fa528 (sb_writers#4){.+.+}-{0:0}, at: vfs_fallocate+0x5e9/0=
-x7f0 fs/open.c:337
- #1: ffff88805ac874f8 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #1: ffff88805ac874f8 (&sb->s_type->i_mutex_key#10){++++}-{4:4}, at: ext4_f=
-allocate+0x1e3/0x410 fs/ext4/extents.c:5061
- #2: ffff88805a8f81b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.9.193/7269: 2, last CPU#1:
- #0: ffff88805a8fa528 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0=
-x63/0x210 fs/namespace.c:575
- #1: ffff88805a8f81b0 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
-ock_updates+0x2cc/0x370 fs/jbd2/transaction.c:886
-locks held by syz.0.520/8074: 1, on CPU#0:
- #0: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire inc=
-lude/linux/rcupdate.h:309 [inline]
- #0: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock includ=
-e/linux/rcupdate.h:849 [inline]
- #0: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: class_rcu_constructo=
-r include/linux/rcupdate.h:1216 [inline]
- #0: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: unwind_next_frame+0x=
-8f/0x2550 arch/x86/kernel/unwind_orc.c:495
-locks held by syz.1.521/8076: 4, on CPU#0:
- #0: ffff888037451128 (&f->f_pos_lock){+.+.}-{4:4}, at: fdget_pos+0x11e/0x1=
-60 fs/file.c:1413
- #1: ffff88801d6ee528 (sb_writers#5){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #1: ffff88801d6ee528 (sb_writers#5){.+.+}-{0:0}, at: vfs_write+0x231/0xbb0=
- fs/read_write.c:663
- #2: ffff88803c71ec90 (&sb->s_type->i_mutex_key#15){+.+.}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #2: ffff88803c71ec90 (&sb->s_type->i_mutex_key#15){+.+.}-{4:4}, at: shmem_=
-file_write_iter+0x82/0x120 mm/shmem.c:3716
- #3: ffff88803c71edc8 (&xa->xa_lock#7){+.+.}-{3:3}, at: spin_lock_irq inclu=
-de/linux/spinlock_rt.h:96 [inline]
- #3: ffff88803c71edc8 (&xa->xa_lock#7){+.+.}-{3:3}, at: shmem_add_to_page_c=
-ache+0x76f/0xc10 mm/shmem.c:1152
-locks held by syz.2.522/8078: 5, on CPU#0:
- #0: ffff888036c76928 (&f->f_pos_lock){+.+.}-{4:4}, at: fdget_pos+0x11e/0x1=
-60 fs/file.c:1413
- #1: ffff88801d6ee528 (sb_writers#5){.+.+}-{0:0}, at: file_start_write incl=
-ude/linux/fs.h:2765 [inline]
- #1: ffff88801d6ee528 (sb_writers#5){.+.+}-{0:0}, at: vfs_write+0x231/0xbb0=
- fs/read_write.c:663
- #2: ffff8880422c1a10 (&sb->s_type->i_mutex_key#15){+.+.}-{4:4}, at: inode_=
-lock include/linux/fs.h:1027 [inline]
- #2: ffff8880422c1a10 (&sb->s_type->i_mutex_key#15){+.+.}-{4:4}, at: shmem_=
-file_write_iter+0x82/0x120 mm/shmem.c:3716
- #3: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire inc=
-lude/linux/rcupdate.h:309 [inline]
- #3: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock includ=
-e/linux/rcupdate.h:849 [inline]
- #3: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: class_rcu_constructo=
-r include/linux/rcupdate.h:1216 [inline]
- #3: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: unwind_next_frame+0x=
-8f/0x2550 arch/x86/kernel/unwind_orc.c:495
- #4: ffff8880b843cfa0 (&rq->__lock){-...}-{2:2}, at: raw_spin_rq_lock_neste=
-d+0x2d/0x160 kernel/sched/core.c:705
-locks held by syz.4.523/8080: 3, on CPU#0:
- #0: ffff88804252b588 (vm_lock){++++}-{0:0}, at: lock_vma_under_rcu+0x1d1/0=
-x500 mm/mmap_lock.c:338
- #1: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire inc=
-lude/linux/rcupdate.h:309 [inline]
- #1: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock includ=
-e/linux/rcupdate.h:849 [inline]
- #1: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: __pte_offset_map+0x2=
-9/0x200 mm/pgtable-generic.c:302
- #2: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire inc=
-lude/linux/rcupdate.h:309 [inline]
- #2: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock includ=
-e/linux/rcupdate.h:849 [inline]
- #2: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kerne=
-l/locking/spinlock_rt.c:50 [inline]
- #2: ffffffff8f3c1740 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0=
-x400 kernel/locking/spinlock_rt.c:57
-
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-
-NMI backtrace for cpu 0
-CPU: 0 UID: 0 PID: 41 Comm: khungtaskd Not tainted syzkaller #0 PREEMPT_{RT=
-,(full)}=20
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
-gle 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- nmi_cpu_backtrace+0x274/0x2d0 lib/nmi_backtrace.c:123
- nmi_trigger_cpumask_backtrace+0x17d/0x390 lib/nmi_backtrace.c:66
- trigger_all_cpu_backtrace include/linux/nmi.h:164 [inline]
- __sys_info lib/sys_info.c:157 [inline]
- sys_info+0x135/0x170 lib/sys_info.c:165
- check_hung_uninterruptible_tasks kernel/hung_task.c:377 [inline]
- watchdog+0x1073/0x10f0 kernel/hung_task.c:598
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-Sending NMI from CPU 0 to CPUs 1:
-NMI backtrace for cpu 1
-CPU: 1 UID: 0 PID: 40 Comm: pr/ttyS0 Not tainted syzkaller #0 PREEMPT_{RT,(=
-full)}=20
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
-gle 11/25/2026
-RIP: 0010:io_serial_in+0x77/0xc0 drivers/tty/serial/8250/8250_port.c:425
-Code: e8 fe a1 51 fc 44 89 f9 d3 e3 49 83 ee 80 4c 89 f0 48 c1 e8 03 42 80 =
-3c 20 00 74 08 4c 89 f7 e8 ef ae c5 fc 41 03 1e 89 da ec <0f> b6 c0 5b 41 5=
-c 41 5e 41 5f e9 ca 78 08 06 cc 44 89 f9 80 e1 07
-RSP: 0000:ffffc90000b178b8 EFLAGS: 00000202
-RAX: 1ffffffff362f700 RBX: 00000000000003fd RCX: 0000000000000000
-RDX: 00000000000003fd RSI: 0000000000000000 RDI: 0000000000000000
-RBP: dffffc0000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffffff85767450 R12: dffffc0000000000
-R13: 0000000000000000 R14: ffffffff9b17bdc0 R15: 0000000000000000
-FS:  0000000000000000(0000) GS:ffff8881247f6000(0000) knlGS:000000000000000=
-0
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f40ddb58000 CR3: 0000000035786000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- serial_in drivers/tty/serial/8250/8250.h:134 [inline]
- serial_lsr_in drivers/tty/serial/8250/8250.h:156 [inline]
- wait_for_lsr+0x190/0x300 drivers/tty/serial/8250/8250_port.c:2036
- serial8250_fifo_wait_for_lsr_thre drivers/tty/serial/8250/8250_port.c:3294=
- [inline]
- __serial8250_console_fifo_write+0xd0/0x3f0 drivers/tty/serial/8250/8250_po=
-rt.c:3369
- serial8250_console_fifo_write drivers/tty/serial/8250/8250_port.c:3402 [in=
-line]
- __serial8250_console_write drivers/tty/serial/8250/8250_port.c:3456 [inlin=
-e]
- serial8250_console_write+0xaa2/0x1220 drivers/tty/serial/8250/8250_port.c:=
-3520
- nbcon_emit_next_record+0xef5/0x1a90 kernel/printk/nbcon.c:-1
- nbcon_emit_one kernel/printk/nbcon.c:1157 [inline]
- nbcon_kthread_func+0x6d9/0x8d0 kernel/printk/nbcon.c:1271
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+v2: Keep priv->lock across the in-use check, buffer setup and FIFO
+    drain, and only set write_urb_in_use when a transfer is going to
+    be submitted.  Setting the flag before draining could strand data
+    or line-control updates queued by a concurrent cypress_send().
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisec=
-tion
+ drivers/usb/serial/cypress_m8.c | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+diff --git a/drivers/usb/serial/cypress_m8.c b/drivers/usb/serial/cypress_m8.c
+index 78fb1389b34c..560f25866d28 100644
+--- a/drivers/usb/serial/cypress_m8.c
++++ b/drivers/usb/serial/cypress_m8.c
+@@ -703,13 +703,11 @@ static void cypress_send(struct usb_serial_port *port)
+ 		spin_unlock_irqrestore(&priv->lock, flags);
+ 		return;
+ 	}
+-	spin_unlock_irqrestore(&priv->lock, flags);
+ 
+ 	/* clear buffer */
+ 	memset(port->interrupt_out_urb->transfer_buffer, 0,
+ 						port->interrupt_out_size);
+ 
+-	spin_lock_irqsave(&priv->lock, flags);
+ 	switch (priv->pkt_fmt) {
+ 	default:
+ 	case packet_format_1:
+@@ -730,17 +728,18 @@ static void cypress_send(struct usb_serial_port *port)
+ 	if (priv->cmd_ctrl) {
+ 		priv->cmd_count++;
+ 		dev_dbg(dev, "%s - line control command being issued\n", __func__);
++		priv->write_urb_in_use = 1;
+ 		spin_unlock_irqrestore(&priv->lock, flags);
+ 		goto send;
+-	} else
+-		spin_unlock_irqrestore(&priv->lock, flags);
++	}
+ 
+-	count = kfifo_out_locked(&priv->write_fifo,
+-					&port->interrupt_out_buffer[offset],
+-					port->interrupt_out_size - offset,
+-					&priv->lock);
+-	if (count == 0)
++	count = kfifo_out(&priv->write_fifo,
++				&port->interrupt_out_buffer[offset],
++				port->interrupt_out_size - offset);
++	if (count == 0) {
++		spin_unlock_irqrestore(&priv->lock, flags);
+ 		return;
++	}
+ 
+ 	switch (priv->pkt_fmt) {
+ 	default:
+@@ -751,13 +750,12 @@ static void cypress_send(struct usb_serial_port *port)
+ 		port->interrupt_out_buffer[0] |= count;
+ 	}
+ 
+-	dev_dbg(dev, "%s - count is %d\n", __func__, count);
+-
+-send:
+-	spin_lock_irqsave(&priv->lock, flags);
+ 	priv->write_urb_in_use = 1;
+ 	spin_unlock_irqrestore(&priv->lock, flags);
+ 
++	dev_dbg(dev, "%s - count is %d\n", __func__, count);
++
++send:
+ 	if (priv->cmd_ctrl)
+ 		actual_size = 1;
+ 	else
+-- 
+2.34.1
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
