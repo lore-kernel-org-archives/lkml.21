@@ -1,57 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796519128;
-	b=E5uq7ugTRbKcnPWM/HLAoQcru1oJaW6o9gNBJYQd/xsFUyMLZMOr235RjELgMoMioZht
-	 WPDUg3ia1xY63XYY/SiUx8Lx9J5kNhqT3yN5UJ6K7Loi1ex4kKDA5ryoxT+feJ+D+zc+Z
-	 QyFx0ceiBqa10kwEp5hrv7x7YhJ4uyb6QYNMl8zMRNW6lsV9wh+0pnAVmULw3EEhWF1ex
-	 OyzUFh4I27QLViG2VaH8i99pU6miTsqvIA1jLpDcbVUJuMvsPQZZ6zITmdEaM9pjiL4dx
-	 xVhw6KWnvFvGJxLbcDi2SDslmwIm193A1vAN4IY0oErbxlwo6Wsu9vl213AS/LcqR+w==
+	t=1796519325;
+	b=VgHnxYU2XaF3B66+6nI7EeWrXKU4ztWgQKERFA5+RjDH5L1Y9qw0lIVfMRoyZKalDL8/
+	 czDyua5sZ+M1f0nDJ1hTDcTsaoEZKFF2HfvvJuI34xuSEDO5QcYdW6QWZdAW58WHn9wVI
+	 79UGRaAEewli1ZzfxRrSCPumdFKyLFwBaAN/4E2RYFuklf2jofKTgy1tjSIbh3qatq3HI
+	 8E+KsXVXTolM+a7U0M3uRrPnnHOteasRNKl6SAdijZh8M7fiTwmXJ5lyY9jMYseGEqX6G
+	 UC6NZ9QzY0PmFQLsqGjbzp/mAQqAi8h6xDUMo/Jhkj0xD7OjiQKARRdDlCsoDPmzy7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796519128;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WTfPV1OcdOOJchAXf+zpEQqHAXdexfMNDK6J3onaGPI=;
-	b=jbwWDzN/Hdgjhd/rj63Lc5YMNqRfpr6sfta36wGKlnVimbjT6kWPud2zx2ETgbKklxnT
-	 CDGq26D6NhZcCP99M6Ja7IzyN6/yJ5n89SuSqi1DigHeco5g693klYdnDbbDuw6nAma6k
-	 OIx3A51wd8qT5IVQUnzWeip8TmUZ6W09FQ79cYslHDwP0V+uz460hHQi7rPrTsxgferrc
-	 zML3kMCwo1doA2bp4LPNOwK3+hAhCrELkjyi5KOphzVJ2eWmP8pDI97lXMDyUAw8Pp7fI
-	 RS3LnR950z2fhx+QaN59CYW5yNsocimv1FRWQWRyvm0i2pJYE6+rCsMeaHEHFwZF8+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796519325;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rwTOMtoexMJn3us2xxBOSU+CHduPXIzvXOcxrJX9R9M=;
+	b=A/JN/kydxGsbyQpgWSjJCGBh+uJMxDXJGF/7sP9tUYBVaA3pQW9SqlQeS0c5NhdfXl+l
+	 NoabezCTqTPrx5Y+s33BwWLgNdBD3KgmfZz1S3DCCtrWeHdrgoZ4o2V+dMovzbay2ww22
+	 44R9nbU0zSztTU2fwVdq0p/Hz4d69AXM0f0fcXnI5cpfFz81Lq4Olr5BEKM2yvk/nmFZD
+	 FOcraYFuOlkvZi7n8qaECWikifZqHrCrFRNCGhPd3Lrru+LycYncXPO0TNaD+p2NYPe38
+	 UfIaKJaTvAkLWqoGAE3ueaTutw65xpMA0/oPkBRDw5d8TbdsQXl3n0cuMuig7me8qPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jITnhON7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=AvoBUxVP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WlpDsWs3;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6775B606A31F;
-	Sun,  6 Dec 2026 01:05:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66049606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 01:08:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66049606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jITnhON7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418611F0093B;
-	Sun,  6 Dec 2026 01:05:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796519128;
-	bh=WTfPV1OcdOOJchAXf+zpEQqHAXdexfMNDK6J3onaGPI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jITnhON76Ge6z9ffrsdwnpMzuIkfAfG5EziEmeZO/ijzneCVTwy/oyRVXFi/t/LIa
-	 f2hF+i4U+s4CXolC7xsrtO6Kz/fkg0Xjf521/9dnI5tXrqt3tXDHSZhmBs00543r2S
-	 W4mdtbtg9KxilNIC3WOYXKTP4oK/KJmPHA0H3DqIluRdrc3Ua5VJTemo1NO6BFys95
-	 xQVwUnDhbU9Peo9Pcrna6KnD+k/3ltNllaefXWjKqABeui9yjvTGnw84s2lrIRGUiw
-	 EMMUYzDsGn+GtvQVrpbNepgvPsDc5fwisqGAaTBnGi7+/g2wgvZugjyk2Ou1UyuFFJ
-	 jjnw3cCOW+eYg==
-Date: Sun, 6 Dec 2026 01:05:25 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Rickard Andersson <rickard.andersson@axis.com>
-Cc: <hvilleneuve@dimonoff.com>, <dlechner@baylibre.com>,
- <nuno.sa@analog.com>, <andy@kernel.org>, <linux-iio@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <kernel@axis.com>
-Subject: Re: [PATCH v2 0/3] [PATCH v2 0/3] iio: adc: ti-ads7924: Fix
- hardware reset
-Message-ID: <20261206010525.6413b3b8@jic23-hlaptop>
-In-Reply-To: <20261204121458.744588-1-rickard.andersson@axis.com>
-References: <20261204121458.744588-1-rickard.andersson@axis.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=AvoBUxVP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WlpDsWs3
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 74FFD1400100
+	for <linux-kernel@vger.kernel.org>; Sat,  5 Dec 2026 20:08:43 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Sat, 05 Dec 2026 20:08:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1796519323; x=
+	1796605723; bh=rwTOMtoexMJn3us2xxBOSU+CHduPXIzvXOcxrJX9R9M=; b=A
+	voBUxVPkv85lvT6833FOgyIGkX5bZd2UdHldNd4bFsfLGE34kAIaGpd1OISITukt
+	8qPeUky/aWtJ1UplADnBZ0wCs+C0mxNHZn4Dchhn407bDsZEY5sgjZ+pU2cttrcT
+	6GaEpk4VIR+SyMxkFa1JRJlIes9qwk2ZU53O1tcmXqA40uI6lP68yn1KIth50K1C
+	+qrrYfToRd/5GtMKO32hKa5EbcKo0WYGFRLZfTO3Lta6B8SPwZbe0N9YN8HpDASe
+	kXSKHaUMO1rFCJ+qWcbUE+xjaVUCzFLW1leqIVyh9/J0di1MM0OBsrDU9pi7fuCu
+	6GQDA4hbfkYYEdBrOqhDA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796519323; x=1796605723; bh=rwTOMtoexMJn3us2xxBOSU+CHduPXIzvXOc
+	xrJX9R9M=; b=WlpDsWs35SUIvI13CY7bfEHw3EDJGCtKGcL60qsAAJjRJbtaiBi
+	PeX5t0PewpBdKKBm1/3lj5vOMz1qln0oin96SIGhVn4T9wXec0YXjLIqKvRhGd3f
+	1xXsIz6GsUl0MC/kXbsCvzRCqHzWWfkr4nnzDSsOX8nhD5MTmNJrC4QTs7rumfv0
+	61eBalEi5qm4RtCxGrj6NH+mpSPlT5tRtv33k+PwfhweTV+6n0+lSc2WdKeoUZpl
+	EuuyxIsTvX/pAVmcYU5pxhRVo0XEKqQN6RtKyER5awV338O4W8lyOighgaDgJx3r
+	SCF9uyvqnmsrXehfNj1nKwqPcxHZ1u8RJsA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796519323; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:dQR/to1khpjfcCEg45eWkAN50l/gr9GE/Cku53I1aLsaVMt
+	YnKbTXJQunolpZw8WQW3TZwIqoaMR7EvC70Y2LwhVoKZAERTZFeIBZpOhK2xpR9w
+	Je5MUHWdTl/8ciWYmVNY7JS3auGFOonsv0sgwQAYLqSzBzck1ETdQLY1AU/iBvaz
+	R+ykeOS6wYwvyEmFf46hmmhUorkKrcKGJwGf57KO3KfauDg2nxRBKGkT8fcHPwd5
+	QC0o4Id2OWr91UKqLVAio8dPBWc2QlifBGRBisEaSy7nelYDGR0SzZwV1SxT5CUA
+	hZVNIubrsQzFHqzNX7DT7jnAPIE0VQaze2PI5xw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,mail-followup-to,message-id,mime-version,references,
+	subject,to;
+Message-Instance: m=1; h=sha256:kBy+RIvDI/GHJohP4DQau6qWWThjE2JaDrYRu5xWzKE=:p3ENvFrTnTIgHc1YH9SkXkJ1nO+6yW4G9JtL5RitcIQ=;
+X-ME-Sender: <xms:m7UUa5UCbwRz2Tp7g3NWkV2nqs6FphOyNoI1O-76q7Jhds7SQkRMBQ>
+    <xme:m7UUa3hAzF77llLBNQWtdAX6iwbJe9VLEVkQtirX-WVn7N1UDYo9LSLhlpq7p2I-L
+    VbThXsjG1R9oRq8-B3dCN2qDXiW64FGkIojRQX7VoRKN2eGHsWHhQ>
+X-ME-Received: <xmr:m7UUa8_ASUdsYOLRRsHBqUbDmpOXjWuZZz78x5yw1y93r4vcvNdFWQRFxLJjXPJ5R4BICRA6H20RM5uAYECL-7dDIsYu87A>
+X-ME-Proxy-Cause: dmFkZTFgDzyU8gLnAFF7R2Y8ZCIFT5uqTaC4te4s6zjfjmNSM20NzZyXsoq6ZB0C+VWi0N
+    /W2rcbYMWSq2x4nXmXJTix6x0ehKGhW89P61bcVADLKAICGWOjAyGdJbkNzdu+5N5ZdsxN
+    n7yE3SUM3F0ZwX/idL9pumn0jH3Frdgxcj6u8XJDSC5MXVazhFAOSux39BtBp/49Yy3poH
+    fNQvQ7mFeFDVZUKa+FNKewdhFX06mDNJWnoHEwX8GbeDaG+LtjXWQPN/WiuxRKdluq03CO
+    UVs/Or3wAzUCG3YCvnr6soYCBOxkO+Gv7ryBTdFFVtuO16zdiQ5bBZNTqmVV6bRkYXpVtQ
+    AoPNXdRpGbRCnQKXMzqzwXHkmnHnFekji7RL2LYyFt3FnP70zctbnZ5k9xVgLqJBqrIm1g
+    6VE21Rvj58JXH5U400RjzKT/XwpumERm2s8pp2Ib5dbTuHvKjUJi9KwBWVgJdZBoQGu6P8
+    jCDGmsFRZtLVNtUaM1JrAJAtoUnYSL9Ebslr1zd0xt5L3t44mDYdrjR0l/I/hkWGvpfTKa
+    y0uVx2ms7x/UyFeUgjqNppYhcNfhovCfXYvC04ebiNwR8xws77ZvUY1E+2YBgk018Qa1qT
+    XZG29XqunaiJN3SrozNlUyvSGBA0zmJLbCjngUx043p/GwrwZooHa8CibPBQ
+X-ME-Proxy: <xmx:m7UUa5D9DHxr4-oG0Fg6UC9CQjiJyioTc6UQD5OTpihwSYGBJJT9zA>
+    <xmx:m7UUaxIJrPl_SWo4lG4IREFe1rFZWnyaleeXvbELyWmbG8Yon1Iasw>
+    <xmx:m7UUa0kA0IieuRhAi7N3z--gg7FhPN1k35fNXgDbYVSt5eT9wSjRDg>
+    <xmx:m7UUa3G9m-Zi7WIXPNZYYn2mTLWrzHP9JnYDXmudbcRs6B4O6PfgKQ>
+    <xmx:m7UUa5pppwQyGYE-8TFgE_XZetkYDEG6fBQDy1iioFhnksaupA2ScNR2>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 5 Dec 2026 20:08:42 -0500 (EST)
+Date: Sun, 6 Dec 2026 10:08:39 +0900
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+To: linux1394-devel@lists.sourceforge.net
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] firewire: core: use macro instead of magic number for
+ mismatched gap count
+Message-ID: <20261206010839.GA93461@sakamocchi.jp>
+Mail-Followup-To: linux1394-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+References: <20261205080243.73769-1-o-takashi@sakamocchi.jp>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,40 +125,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205080243.73769-1-o-takashi@sakamocchi.jp>
 
-On Fri, 4 Dec 2026 13:14:55 +0100
-Rickard Andersson <rickard.andersson@axis.com> wrote:
-
-> From: Rickard x Andersson <rickard.andersson@axis.com>
+On Sat, Dec 05, 2026 at 05:02:42PM +0900, Takashi Sakamoto wrote:
+> GAP_COUNT_MISMATCHED represents a gap count of 0. Use it instead of the
+> magic number.
 > 
-> Changes in v2:
-> - Replace "Allow sleepable GPIO for reset" with a conversion to the
->   reset controller API, as suggested by Andy Shevchenko. The
->   reset-gpio driver already uses the _cansleep() GPIO calls.
-> - Use msleep() instead of fsleep() for the 100 ms reset pulse
->   (delays of 20 ms or more should use msleep()).
-> - Move "Wait after hardware reset" first, since it is a fix.
-> - Use func() notation in commit messages.
-> - Collect Reviewed-by from Joshua Crofts on patch 1.
+> Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+> ---
+>  drivers/firewire/core-card.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Given there is a software fallback, I'm not going to wait
-for discussion around dependencies for patch 3 to resolve.
+Applied to for-next branch.
 
-Applied to the testing branch of iio.git.
-
-Thanks,
-
-Jonathan
-
+> diff --git a/drivers/firewire/core-card.c b/drivers/firewire/core-card.c
+> index df1e25548a5f..9b0a3e71a2af 100644
+> --- a/drivers/firewire/core-card.c
+> +++ b/drivers/firewire/core-card.c
+> @@ -548,7 +548,7 @@ static void bm_work(struct work_struct *work)
+>  		 * may treat it as two, causing a gap count inconsistency
+>  		 * again. Using a long bus reset prevents this.
+>  		 */
+> -		reset_bus(card, card_gap_count != 0);
+> +		reset_bus(card, card_gap_count != GAP_COUNT_MISMATCHED);
+>  		/* Will allocate broadcast channel after the reset. */
+>  	} else {
+>  		struct fw_device *root_device = fw_node_get_device(root_node);
 > 
-> Rickard x Andersson (3):
->   iio: adc: ti-ads7924: Wait after hardware reset
->   iio: adc: ti-ads7924: Use msleep() for reset pulse
->   iio: adc: ti-ads7924: Use reset controller for hardware reset
-> 
->  drivers/iio/adc/ti-ads7924.c | 33 +++++++++++++++++++++------------
->  1 file changed, 21 insertions(+), 12 deletions(-)
-> 
+> base-commit: 33fc113b2ccb4e34a504f59d0af017ac313ddc8a
+> -- 
+> 2.55.0
 
+Regards
+
+Takashi Sakamoto
