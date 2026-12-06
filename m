@@ -1,91 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796554339;
-	b=bIsqpPdi2HudKybOcFBLuQ4dv+ii68xPL5ayj10QFJaG+7Io3xWOHwxW5Zy+itS2MY+K
-	 MSf2//23Jk3EDCaNBHt/A7AYNY0xPoTcyb42qzaG+5QrYi5gKj2ItXBUJNc6vfLKmCbx0
-	 S8GSwgA6Qbo2MPU4HASdxvkBtYd4YD3EaflWf5Tp6MtgQ+nuh5CByBK5Nf48yRLVj9gwS
-	 Idz5X3k6P7L6HBXidUmrR/DRhNvBVNdN0kAM6YasTjiLZa8ZPZrA8isUOJQfNxFJSX1X4
-	 K6hGsDvcTMCOKmiOI0ADJukxdgxNj8BbH/MZg5nNTfzzvQXysX9kuM35bdfQsjS5Pdw==
+	t=1796554335;
+	b=n2BjePnS+OMTL7doMqCq2z5ARg9a/0EAUJBIPVl6joYcQxiKgEmB+vpnljyPL2bPSsYZ
+	 lGE9Mm9p3/UEjh+ZNjRPZ1DeWgPL9OL8nRMxNV1W06KWxuTdSKLfwhJ6px+iDcyvfUEZO
+	 WnMR4EwoEwGQRn/h5/Tj3muRR+7YtMSbVH6ntLpmz30hSU8IAdMF680rsjTJIzBwuLhKx
+	 3add6kxkap1objJ8BnQ31jK397/3FTt3mXuDwNjtqXZWufE5KRU/t0ZGSjbdT+Byqyux1
+	 PWFjq5C+yQLnJVlp3hHoVKV38gI8gtdD3RcSnN/cEXGV1tc5WzVtI7e0CESllzUV7XA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554335;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=hk/x7jBb71HQPrJ/Kuh9L7VPK4i5fu3H29cPgJVhjrE=;
-	b=aDtGeVwhkJN/6R5QfMe2QLfdeGy6QqAlpyWr3c6CaJmaQsVTw3Fs8bgO54pigyk0y/e4
-	 IiD1eq1r/Ik30emLMxn7609d5yRDoZBtQGzv8SmdsHB3j71c4kH7HpAMgHFfqdw5fz27K
-	 SwB9i78Gx1gFuyljaURIsGMV4Pv9vNzUaWNSPkaZISNjgKKvlkS/XkFkgEdmFEoUul1Eu
-	 b9VAOS2D+hgAuF7PE+GXPtZLvE5RgBeDU4bPYnonfY12uaJ/kWl5gEhP/XIyTeEeKCfyi
-	 Y4bk5/bc2d13pIU3+3t2OLsDND2m34WXsIEMTuSt+QHgP09/dTRCzJ/VCeWkx79MLNQ==
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ovayCl5TGtoogx6hl7AZZ7Xy4bhEyCd0WkUHYykv9F0=;
+	b=qBsJSkFs2Bx5WJjrzlxJ9Oiw/zcl8JQyWQdC+blkQsZvn2X0eG7tDWDXVWBjY4OOv3xv
+	 chG/Vc3QgJEPxIY66qxSv+DMrczth9RDDi9f93AonnpP7ZN5NgkWMybRMl1mDGXCj6XdC
+	 1TxtFNgNN7Ag3UV0D+L49XlUbsqoU+4Lfq+qcrgiGkYlTg5/xV3etZQGq6gchwoo7mrn5
+	 VWdyA2na9JbIZWzRsgDy7rWmJ/otdt73JQ+CTvnVpX6b+IDXVxJ7xeueX89jhLF9TLyrg
+	 kwAipBe7wXTcPsGN/Tm5qcVB41Cywtj01H+9TUKVxmrVQM2qSMbWocY9Y2TIitZlZ5Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEx5IY2U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BH431A0U;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6AC606A68D;
-	Sun,  6 Dec 2026 10:52:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F535606A33C;
+	Sun,  6 Dec 2026 10:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEx5IY2U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BH431A0U
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796554338;
-	b=ZQxdIOFyR7aqTCyR7PhC8royIJfXfC6AHXu9A+6K+1IGucxwrfLlXlZLuBphvdx+SQnp
-	 r5H0HOFH90FHYmwMjQeP7qOflboHJ5beDE+J4o98fdz+fGtcMvL583bkeEW5GNu8wXcnz
-	 dO3H1FBZIkPkIbNnzfOdEbPQp2zN6jcX1A9+UxTkzgiVsKxJNN16fb1DWfidjKjt+BvsI
-	 jdo1hw6+Wyw1HXD4ZWnGTLIB5NO8o3mUeNoxCU/OLfhPh2HIoULlYMQgupDVYiuFwbEsu
-	 9PgntMwz1ZcmNsrn3rk83ZMaXGwT3Bl2VCf8nswBJdw/yvhyGJQXE4hnRuWQDUF7ceA==
+	t=1796554334;
+	b=lmOtJVv6MwF0mrAKpJk2O6VZ7NL//86fZDaZndNkhnSeXgCVHJQUgC9MeXEJBBxZUslu
+	 ZvA++6o04AUqZhPcmken0wliRz6vC8cuySvf9c81TmbAZt4UXLbcbsuEmyOLhoTLdhyHa
+	 mbHWLeu9wlHhSll8MBhb3KwCuGUh0gRxBcU87NK1x3W56VO8JoJpfjuZbj3hCIVJ5mDaU
+	 LIo3tx5s/t0frXNslaOqSQETjAjQCFX7GXCi+sPIQ0vTSW7Z631kb/yB3YSHCoEvgY6wH
+	 MoPEuQ95/VQOAAI5g5WQu5XIYfFb7KQxdI2S7I2oKR2Kz+SE/5XpXU29q6/K55dW4Lg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796554338;
+	c=relaxed/relaxed; t=1796554334;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=hk/x7jBb71HQPrJ/Kuh9L7VPK4i5fu3H29cPgJVhjrE=;
-	b=1Ev1qAmWvj4DJxQWkaODf6BHOgJ9TNHRo6MORTwZnGbLJnDngAGwmfbRW9eJ010og1Sa
-	 kjV48dtGtEvA8uOOy/ezJAUL2mb03CeStXz7ssq2h0V+Mk3e/pZ0ZWJ+CNHfujTEa+bgj
-	 0jn3CkiRn9tGVbCj5q9tVehIJZdbmGT4IWhqNlQU1XEZQtNvw4LnOXH5iJ3TiU4zawuPL
-	 xLgw07w4tzYVSNiA7jG/VxRvyr1i9WPjz+W0IBj3tu8nSSqgqsvaUC+/XARY9Hy00hYcY
-	 CAj/I1Ho4+fRLGYzRc4Et9w05VYGSVzRD2ALHsC0QlCeSffD5VkPqwnBXODHQAW5DCw==
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ovayCl5TGtoogx6hl7AZZ7Xy4bhEyCd0WkUHYykv9F0=;
+	b=2Ea8s1m8n0oGSKqNTHUbS89gz0fxRwS9yi0bkeuETIKSCmjQ9r+B1RePK6kp7qtp62Ri
+	 9betnQUAm+ZsVUybubzwR0HUjPjewrLAZIn1r/nbgNtd+LkguGeDX5JxYHFis741kbiAA
+	 pkfB/SfIl7yHnO+mgeve8HhZHlzT8TISSJlbWCV35Oh0/vzV0/B9IPdqDP9iQMGcP80xu
+	 ZQLhI2Zssx/plw+shbxv0/xe56CFf36yUtLrz8QGil8QAS+Lz7k9sMt3UvX50wWKgndvZ
+	 NFcs3uG/QdwkObMYgiX7uUVAskTf+7ggmxJNJyGEiEK90YaSH1NarcFGar5ZbfBoiDg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ADE721F00A13;
-	Sun,  6 Dec 2026 10:52:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 519451F0093B;
+	Sun,  6 Dec 2026 10:52:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796554338;
-	bh=hk/x7jBb71HQPrJ/Kuh9L7VPK4i5fu3H29cPgJVhjrE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=LEx5IY2UfCrxbkj/z8jp0kmpeARHP3uE9y+wZ0UUk+VnuO4XKVc6Pk86x4lOZ9nmL
-	 mWRqmTGwwmFK6EmRDXs4zDZvPxWm4OMRo+NGtFgPJm/rAGXDzVf048ZDNPwgxGFSWU
-	 jB1dmrbfKuf42n/6xSjslSefjr6+PtK2PZLHD/27AImU7hepEx7pWPCVGSlItBYYWJ
-	 /kI34Z7V4s1Z4XjiSHaAvp4y7Ps3b8G+DNeHQConfexk2CSXXn5zElJdbKfa0F9Q5s
-	 An6sBn6I2zzbiERyZZbiuS0CwlOJ1NW5DhHwz+yMW9XOfigV7DJJR+w+nRslTOztKp
-	 jt0G7MiHeYhig==
+	s=k20260515; t=1796554334;
+	bh=ovayCl5TGtoogx6hl7AZZ7Xy4bhEyCd0WkUHYykv9F0=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=BH431A0Urbltq3a55Gwah1qO/NVTuuwRd89Zh8M2yDVr4LHP02u2H06aXt/eKuKcx
+	 xw3INFyN1tL0bvFK2iljZAvvcdwIZIsY3Lsu3gUkSZy4W8amxdcaYvTRLXO67qwZiS
+	 8sQWCGK4RfJPktHs8QoxyfeS/uc9fjK5hnLD+6SlPJiuBnHRA9knPh4pWKSbQokxCe
+	 Qb+tdoaCSL1IsYZm1e123/iKCSYhgTJ6WppxMqmViF6dk8RQjivLLg++hQ4XJ9iXrk
+	 8TarRCj54DBegxvV/ZQkzHnRSF+lDniuelDgqgR09ZaIcu3ndToqew0hWKHcMi9Mph
+	 /pMl4V2Ftv3Xg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A7AF50724;
-	Sun,  6 Dec 2026 10:52:17 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A97E850713;
+	Sun,  6 Dec 2026 10:52:13 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
 To: David Heidelberg <david@ixit.cz>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
  Simon Horman <horms@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH net v3 3/3] nfc: digital: stop works and drain commands
- before nfc_remove_device()
-Date: Sun, 06 Dec 2026 10:52:15 -0000
-Message-ID: <20261206105215.479-4-luob87709@gmail.com>
-In-Reply-To: <20261206105215.479-1-luob87709@gmail.com>
-References: <20261206105215.479-1-luob87709@gmail.com>
+Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH net v3 0/2] nfc: rawsock: fix teardown races and
+ destruct-time deactivation deadlock
+Date: Sun, 06 Dec 2026 10:52:11 -0000
+Message-ID: <20261206105211.379-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,11 +93,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796554335; l=3833;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796554331; l=1479;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=PcSlztWI+vXhgX6qgwqf4NO1OichIhBMZWvH7E51f5o=;
- b=wO9ZRKZ8R4m2aUwdnvC+UfvMzyQ9YA0Hni3cFJNafla6ZO5TZe1R78Mo1Fu6z/CnWaUbWLd2L
- sbtzKFCvf5iAES4k9l1AsaeqGjsZYUvu8iSos3/DPTEjQAjPityNJ60
+ bh=hjWlfkU+U6LerXq1sm/iWlv/x7SMvY4LsqvldqwxZRk=;
+ b=e5k1gdA+xsc+qEd7HmW7ej6Q0HE+EcKAar6i8xtJ64TbcKjukX/cCR6aNJZTVwkBeD3cIOBOW
+ z7TjQ8yytdzDE30NTAz7VrupN0Um3stAeShuubu7yda2RF2DSC/qKF2
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -108,102 +105,37 @@ X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
 X-Original-From: Bin Luo <luob87709@gmail.com>
 Reply-To: luob87709@gmail.com
 
-From: Bin Luo <luob87709@gmail.com>
+This 2-patch series fixes socket teardown races and a 30-second
+ndev->rx_wq self-deadlock in net/nfc/rawsock.c:
 
-nfc_digital_unregister_device() currently calls nfc_unregister_device()
-before cancelling poll_work, cmd_work, and cmd_complete_work and before
-draining ddev->cmd_queue.
+1. Patch 1 serializes SEND_SHUTDOWN updates/checks, write-queue purging,
+   and tx_work scheduling under sk->sk_write_queue.lock, and ensures
+   sk->sk_err is written before purging so woken writers observe the NFC
+   error rather than -EPIPE.
+2. Patch 2 removes synchronous nfc_deactivate_target() from
+   rawsock_destruct() (which deadlocks when called from ndev->rx_wq) and
+   tracks tx_in_flight under sk_write_queue.lock so close() deactivates
+   synchronously when idle or defers deactivation to a dedicated unbound
+   rawsock_wq work item once the in-flight data exchange completes,
+   preventing any race with driver completion handlers (e.g. pn533
+   resp_q).
 
-nfc_unregister_device() calls nfc_llcp_unregister_device(), which
-tears down and releases struct nfc_llcp_local (dropping its reference
-and scheduling local_release_work() to kfree(local)).  Afterwards, a
-still-running cmd_complete_work delivering a valid response invokes
-cmd->cmd_cb(ddev, cmd->cb_context, cmd->resp) -> nfc_llcp_recv(local,
-skb, 0) -> __nfc_llcp_recv(local, skb), dereferencing a struct
-nfc_llcp_local pointer that has already been unregistered and may
-already be freed.  In addition, digital_wq_cmd_complete() can
-re-schedule cmd_work after cancel_work_sync(&ddev->cmd_work) returns.
-
-Mirror nci_unregister_device(): call nfc_unregister_rfkill() first to
-set dev->shutting_down and prevent new core operations, permanently
-stop poll_work, cmd_work, and cmd_complete_work with
-disable_delayed_work_sync()/disable_work_sync(), defensively drain
-cmd_queue while LLCP is still registered, and finally call
-nfc_remove_device().
-
-While draining cmd_queue, also free cmd->req when !cmd->pending (the
-command was never handed to the driver, e.g. chained from a final
-cmd_complete_work after cmd_work was disabled) and free cmd->resp when
-!IS_ERR_OR_NULL(cmd->resp) (a valid response was queued but
-cmd_complete_work was cancelled and replaced with ERR_PTR(-ENODEV)),
-avoiding sk_buff leaks on teardown.
-
-Regression-tested in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) across
-200 nfcsim load/unload cycles and against
-tools/testing/selftests/nci/nci_dev (8/8 passed).
-
-Fixes: 59ee2361c924 ("NFC Digital: Implement driver commands mechanism")
-Fixes: 82e57952869f ("NFC: digital: Call pending command callbacks at device unregister")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
 Changes in v3:
-- In the cmd_queue drain loop, free cmd->req when !cmd->pending and
-  free cmd->resp when !IS_ERR_OR_NULL(cmd->resp) to avoid skb leaks.
-- Clarify the commit message to distinguish the live cmd_complete_work
-  UAF path from defensive drain reordering.
-- Fix first Fixes tag to 59ee2361c924 ("NFC Digital: Implement driver
-  commands mechanism").
-- Normalize From:/Signed-off-by: author metadata.
+- Address all Sashiko AI review comments: defer deactivation until after
+  in-flight driver completion finishes (Critical), set sk->sk_err via
+  WRITE_ONCE() prior to write-queue purge (Medium), fix race 2 commit
+  description and Fixes tag to 23b7869c0fd0 (Low), and normalize
+  From:/Signed-off-by: author metadata (Low).
 
-Changes in v2:
-- Resend cleanly via b4 web relay and include all three NFC teardown
-  fixes as a threaded series.
+Bin Luo (2):
+  nfc: rawsock: serialize SEND_SHUTDOWN and write queue teardown
+  nfc: rawsock: avoid synchronous target deactivation in
+    rawsock_destruct()
 
- net/nfc/digital_core.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ net/nfc/nfc.h     |   3 ++
+ net/nfc/rawsock.c | 115 ++++++++++++++++++++++++++++++++++++----------
+ 2 files changed, 95 insertions(+), 23 deletions(-)
 
-diff --git a/net/nfc/digital_core.c b/net/nfc/digital_core.c
-index 1823622..77e2fec 100644
---- a/net/nfc/digital_core.c
-+++ b/net/nfc/digital_core.c
-@@ -836,15 +836,15 @@ void nfc_digital_unregister_device(struct nfc_digital_dev *ddev)
- {
- 	struct digital_cmd *cmd, *n;
- 
--	nfc_unregister_device(ddev->nfc_dev);
-+	nfc_unregister_rfkill(ddev->nfc_dev);
- 
- 	mutex_lock(&ddev->poll_lock);
- 	ddev->poll_tech_count = 0;
- 	mutex_unlock(&ddev->poll_lock);
- 
--	cancel_delayed_work_sync(&ddev->poll_work);
--	cancel_work_sync(&ddev->cmd_work);
--	cancel_work_sync(&ddev->cmd_complete_work);
-+	disable_delayed_work_sync(&ddev->poll_work);
-+	disable_work_sync(&ddev->cmd_work);
-+	disable_work_sync(&ddev->cmd_complete_work);
- 
- 	list_for_each_entry_safe(cmd, n, &ddev->cmd_queue, queue) {
- 		list_del(&cmd->queue);
-@@ -856,9 +856,16 @@ void nfc_digital_unregister_device(struct nfc_digital_dev *ddev)
- 		if (cmd->cmd_cb)
- 			cmd->cmd_cb(ddev, cmd->cb_context, ERR_PTR(-ENODEV));
- 
-+		if (!cmd->pending)
-+			kfree_skb(cmd->req);
-+		if (!IS_ERR_OR_NULL(cmd->resp))
-+			kfree_skb(cmd->resp);
-+
- 		kfree(cmd->mdaa_params);
- 		kfree(cmd);
- 	}
-+
-+	nfc_remove_device(ddev->nfc_dev);
- }
- EXPORT_SYMBOL(nfc_digital_unregister_device);
- 
 -- 
 2.43.0
 
