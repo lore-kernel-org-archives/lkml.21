@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586660;
-	b=cR19fi7ktBsou18w6qLFq/foy5hk7vpRSaMotNAXzJHGpErpv+Vz5kwiRs0cVmWZqU99
-	 VCfVnH9PlvE45WbSScV7RjUm8AUkmRI0kfmBE3svjB3rGMsgkfEMdnOGUY3R/g+2SX+ur
-	 WMUuIctUKtVXc82WKgmkwvZyC8S/fYiA8VikaMIKtgliHFEvT6V6NexsTQffjplv6SRY9
-	 w92JZ4xY2MqtmVtkpeiFBaBqC8MXn8sl3IXfhnYfd2fVJRpiMJpGSOpPmLQELpSRYu1lh
-	 DgPDBwPGOoT7Kz5ZgQwRMW7TxIogemI3sWk2KXsoZhgStXjmUwYSq0/6hVZFyLj4D6Q==
+	t=1796586977;
+	b=2xv+c0tIDeZKAlL3DHIXTJwrd0jQo0wtHi5s5ft53RQvD/6WvL8tOK7BFmcL2qSukoTs
+	 vHIiDAhC58ckVKriSmsxzTz+bwLctjwD7pSMDD33cFtZNx1IlqHHkRAY5u+vAJPF8FLvN
+	 k57EGsWn6oGwHxvWdlaqk9e5/GQFsylja/Rt5SQeaupw9yJtzcaBYuuWxK2d15dU9/PRE
+	 AzonwK2rSFBoLrDCo7lOXyrA0qy19bE+1G20ZUJ3nNPfOR2h+9JbsraCyEx751eAOo6p/
+	 nuvFnuuh7qwVfzrYCBL0XkIn3sX8+f7z2hlUFAQ6Wyu9CJRazNJEBTi6QgGcR/Wmw8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586660;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796586977;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=SDePSZ/9QOfh0OVZE8QQxTsIvdf4ZlBSRbs/scYtSAs=;
-	b=QiPEXC8ijCmcSjM7YYvFpru+Kp3t7E/i44uKBv0uO1O/aPsVg8RYp3tKwzFTmcZu93gh
-	 DiEXSgBJWMmIRg6doh0boPO+prn3HoSEVOn7arxV6NT+O/ggpk/Dsm483pF5DdU+a4SsE
-	 Mme5QarB7nuiA3OAJhTSsb31yhjhGWxDwctqjgIHtlPY1v1gr8FtYrmAH20gUTi9iyS3e
-	 FLkSkN9cA9wK5yZb2paqyJmFt7M511AlWRQsvnUb2/Ht0lOkw5iLjtyqoE9ALK9JqwARh
-	 g2960DBEjG4oqJtnMgAM+R/uPLOrVFJm/l/4Qo6gAuGyTHE1RS8rFv6SNGedF7kz3xw==
+	 Content-Transfer-Encoding;
+	bh=MPjPxgFbgloEqdFalFSyJYqWnJSU1iM+3qnCdjrZ0RY=;
+	b=TcRmTdEzA02iR92N4U1e7zjEWvGZOU0eTsvg1TeG7joyUR4MPSQo0Zq9qMIzmBNrxPSk
+	 oWwlqSJuOSdBVMAbPbvG29P/FMehTgDhUU0UBCuU6HZYRpF1RPaHQsixEOwL4/3pn4LOB
+	 Vq/5fbi1IonjnEFDLlSA2KpBXl66JTARyt+rfFI2NSLxqNuAU5KLsRjt1VgV+1hib6HSx
+	 9imATnzuzEm6JvtrXtJkKj5K01Q4zqPqjZYhxMunXrSk9BLaDlkYhvteDau+Hhol79WnF
+	 SX3hRc+24EbAjXMrY6zIbYJu/HmjoFxx9zIF5qRAhBgxUsD6NzP54bI+d4igw7AnLkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=tV6a2Lhb;
-	arc=none smtp.remote-ip=216.40.44.12
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YNXq/vqO";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB73606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:50:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB73606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A221606A31F;
+	Sun,  6 Dec 2026 19:56:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=tV6a2Lhb
-Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 4044FA0701;
-	Sun,  6 Dec 2026 19:50:52 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id 6A77632;
-	Sun,  6 Dec 2026 19:50:50 +0000 (UTC)
-Date: Sun, 6 Dec 2026 14:50:49 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: linux-kernel@vger.kernel.org
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Andrew Morton <akpm@linux-foundation.org>, David Carlier
- <devnexen@gmail.com>
-Subject: Re: [for-linus][PATCH 0/4] tracing: Fixes for v7.5
-Message-ID: <20261206145049.7f027677@gandalf.local.home>
-In-Reply-To: <20261206194313.417562191@kernel.org>
-References: <20261206194313.417562191@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNXq/vqO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07AE81F0092B;
+	Sun,  6 Dec 2026 19:56:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796586977;
+	bh=MPjPxgFbgloEqdFalFSyJYqWnJSU1iM+3qnCdjrZ0RY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YNXq/vqOiwKHW7ZtyuD3HYT0KjRHDepBvZMNl3ArZikdMcccPvB9fly31+Su/xUUR
+	 Q+pvRwrbGTz9YxCSvL8JbESSd/Nc73lHdjMOhOFdQXiKfHo2Y6cpLHWC7vJfQfqWa1
+	 9sgsJ834m8FwrXUa6ccZ0MtRoRtiQzjaRkgzXfawgOq69q07vwNXMqDp6Hm2c4iGVb
+	 mNbkCM/yBlub+JCEnPmi2m1rl7ktxZbTYyo1AP5pgla+vsEOLmmr1tx5fU8McGb2Xf
+	 0ZV79tTbqe5hQ84/q1VOaIsfzTWWqZGDhbtXSFV/5Q6yjGb2avCqUslfIW2P3bkldi
+	 4psH26Yt+PH6g==
+Date: Sun, 6 Dec 2026 19:56:09 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, "Ana-Maria Cusco"
+ <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
+ <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH 05/18] iio: adc: ad4170-4: Fix out-of-bounds accesses to
+ pins_fn[]
+Message-ID: <20261206195609.125562a3@jic23-hlaptop>
+In-Reply-To: <20261203-ad419x-release-v1-5-18578ab50524@analog.com>
+References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+	<20261203-ad419x-release-v1-5-18578ab50524@analog.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,22 +70,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: 6A77632
-X-Stat-Signature: dd7e8o1psfkb7tn3htxgfuxhf9kxort1
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18M1/5AZEEQcUjKcXleLvfG6uSFdKW4tPE=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=SDePSZ/9QOfh0OVZE8QQxTsIvdf4ZlBSRbs/scYtSAs=; b=tV6a2Lhbc/JOvhSBvkMDyCn6VUF+9CZZ+CILvEynMa3kZA4UWJ/o/kiVfpI/F4Dl1ORlvKXGGJFE017Q9ItyoPQhirULw5bBQMdwYD9jsO80QiySiBpGoealCyvXP2SeZcYR50EQs6kZCtD40cRgftquXr2uB6zh2S5r7JUQsuo=
-X-HE-Tag: 1796586650-106619
-X-HE-Meta: U2FsdGVkX1/T74miVCuWUBJ0DXXsPCc2dwG0++nNSS2/ComKjMRVrxZCSfS5p2s4FscdyEgcovNigQ3ftg7Qn9B3EOAppysx6S4cikg8n8aHa8fiAq3p14V2LcjY1rZkwmvIMd+VtsmSqsV413JfKGsxMtHrn9JgoN2RhzWY6wBAqxUlD4mIbjTR4Mt1FV7VzKTbWRvBkvIirBdhj+yMFdErywY3vu2gL2izi2Zz9VffWHtAdhkjU65CIRL4cmtHdHX3rahPZpHaoMljicM6t8VTB6+FcWxL/Wt9Dn79wK2xfVd+M+GUmQxY3dHXWQ57HdY0BctoAtBT2+i5ZGHtaxSimEA9Dtk/cVNxDxPqk2zu6VJCx8MCZQ==
 
-On Sun, 06 Dec 2026 14:43:13 -0500
-Steven Rostedt <rostedt@kernel.org> wrote:
+On Thu, 3 Dec 2026 16:19:45 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
 
-> More tracing fixes for v7.5:
+> pins_fn[] has one entry per analog input pin, but it is indexed with
+> unchecked devicetree values. Special inputs such as AVSS and REFOUT are
+> encoded as 17 to 29, so the VBIAS tests in ad4170_get_ain_voltage_uv()
+> and ad4170_parse_external_sensor() read past the end of the array
+> whenever a channel uses one.
+
+I'm  a little unclear on this.  Are those special values things that are
+allowed by the dt-binding?  If this is protecting against values
+we never expect to see then make that clear. It may affect decisions on 
+whether people backport this or not. It is also a bit borderline for those
+cases whether we consider it a fix or hardening against bad firmware.
+
+
+Thanks,
+
+Jonathan
+
+> 
+> Bound the two VBIAS tests and reject out-of-range adi,vbias-pins.
+> 
+> Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, thermocouple, and RTD sens")
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+> ---
+>  drivers/iio/adc/ad4170-4.c | 14 +++++++++++---
+>  1 file changed, 11 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
+> index a04ab03f3938..9bad480e69d7 100644
+> --- a/drivers/iio/adc/ad4170-4.c
+> +++ b/drivers/iio/adc/ad4170-4.c
+> @@ -984,7 +984,8 @@ static int ad4170_get_ain_voltage_uv(struct ad4170_state *st, int ain_n,
+>  	 * So, we do AVDD - AVSS to compute the DC voltage generated by the bias
+>  	 * voltage generator.
+>  	 */
+> -	if (st->pins_fn[ain_n] & AD4170_PIN_VBIAS) {
+> +	if (ain_n < AD4170_NUM_ANALOG_PINS &&
+> +	    st->pins_fn[ain_n] & AD4170_PIN_VBIAS) {
+>  		int v_diff = st->vrefs_uv[AD4170_AVDD_SUP] - st->vrefs_uv[AD4170_AVSS_SUP];
+>  		*ain_voltage = v_diff / 2;
+>  		return 0;
+> @@ -2144,7 +2145,8 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
+>  	ac_excited = fwnode_property_read_bool(child, "adi,excitation-ac");
+>  
+>  	if (s_type == AD4170_THERMOCOUPLE_SENSOR) {
+> -		if (st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
+> +		if (chan->channel2 < AD4170_NUM_ANALOG_PINS &&
+> +		    st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
+>  			reg_val = BIT(chan->channel2);
+>  			ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, reg_val);
+>  			if (ret)
+> @@ -2568,8 +2570,14 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
+>  			return dev_err_probe(dev, ret,
+>  					     "Failed to read vbias pins\n");
+>  
+> -		for (i = 0; i < num_vbias_pins; i++)
+> +		for (i = 0; i < num_vbias_pins; i++) {
+> +			if (vbias_pins[i] >= AD4170_NUM_ANALOG_PINS)
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "Invalid vbias pin %u\n",
+> +						     vbias_pins[i]);
+> +
+>  			st->pins_fn[vbias_pins[i]] |= AD4170_PIN_VBIAS;
+> +		}
+>  	}
+>  
+>  	ret = ad4170_parse_channels(indio_dev);
 > 
 
-Oops, I meant fixes for 7.4. This was against v7.4-rc5 so my mind saw that
-'5' and made it v7.5 :-p
-
--- Steve
