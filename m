@@ -1,49 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796527209;
-	b=2b2JDvbcVDPYH7nqdmpMC30zsFzMEXu+O9jqP67DewckA6HIUIOB550ELXY4gAFQEGqF
-	 jNFlmMbq682OAmBrhXBId5zaHolPEG8WjX3G6wqBXAdRSewxOiyCPTZRjfIINJu8YwMEC
-	 dyGm7AkSDqjQt/avPEGC7LkucsLPj70gc1H/PoXS91apBA4gMopTllayRctgE+mis0seb
-	 eQ/x36Axg84ap8tz+uI9fi0v9efyTRkZ4VaUYW+mONR+Wy7wKlod3NmiwuMGq4KxpL4hZ
-	 IOe06rajJA5Zkz5ZpGtN0aoXanGlphAXNxqmV1oWWcsMgc6ClRoGmwo9JDC17JsCktQ==
+	t=1796527481;
+	b=PISx41eT7BeL19dYt1/0AqiN42nMF6mgbKTDZrIXRv+bUHbM3EYtmHy/YhiyqJO9xEep
+	 Ec1+bK3FcZN9sQ2es+td+a7f1dsrLfA36rHEZR9gRJxADwkygNYeC8nDs9VVfgSK2LCIs
+	 NiJLc+i+Ycd0uwe0cWvVh3W4aRnfST2Rv451zeO3SBKz14AiwRK4e2Lvth9QLpKo5m1bZ
+	 xNHJ+YNodwoQK2IyWQ42P2lVykEAwCG33H0PdtH5lqY8+70n6JgX6lA/8AzjNM9rX5rtk
+	 b+zlAH8m/vAjHSGcF+KbfBYgDAEoYL2VuUNK5WfQE4YZKm1W3gNTKYSoyktFBH4WySQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796527209;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=6eCo5zOtP4n2YLvnUG3YQrOfAp0azQfUuff/mbj+KU0=;
-	b=Ik3l1o3m+dIRRYTG0uCoUN0+1Uf6TuXecEX6H6m8zWYc2qrhweBEL2mC8t9vq67Nbcsn
-	 S1YK4foHnMOm4Qkl7/0OPpEq0fSa0ZgJ1d/QbK2h2nePCZiQbbs/2IVSPNUsUYz/BBVJ2
-	 +iCUBw310c+yUUQYqfyRqrkHyxDQ6AG2VjRmgEKtQCGxcE6EXBX5rVN8mmANo6uebWUY1
-	 N5OPSvub+nA7dEUGWnpTz1AghzR/4V4/9BPd+q88JhZmNxpyCuNscpJBZumPpElbqCuk+
-	 cs/iCDNyNDlJQpatUOQ2Tfn1HFd1FOgkKIVUyx5oCG4YNDluTQsbynzMXnEKPEVYzhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796527481;
+	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=AJFaM2M+eLBUOA/PT8ToRB55Q1z11hPoyltKnoPbSeg=;
+	b=t0zzIZwY1I5+qIbea4MzwJe1tEm6Mn4DyT3k7/vE18tzPES62pKSPYnEvOCT75xzkbY9
+	 uM3o6gRGRKOjU+qGCBqAEHp239p8Np83WMLbqn6q/pitELNcQ47D2kjLMzw/LmtiYjz9o
+	 fIBYobZXo4P9oIY6OCemg1uw4DdZLokjv1/0vfItCrQ3WicuZ7nvx9vhSMJk5gzUKd0Xz
+	 8QaWatN0z+MwkCR7C9R6CI9UzqPwGHND0Q49wkAB8sWfwlCP1F9y2c5ty/JswxL7Zl2vu
+	 hYdJ7ONW4zZEpjzBgb/zLhzQuEeNWCpioH3IkoINcaIyDeGd46KIMAvWZRJIW1dcMtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5fEXEsS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A08B606A31F;
-	Sun,  6 Dec 2026 03:20:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5fEXEsS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2466D1F00A12;
-	Sun,  6 Dec 2026 03:20:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796527209;
-	bh=6eCo5zOtP4n2YLvnUG3YQrOfAp0azQfUuff/mbj+KU0=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=X5fEXEsS0jCcSBD1ECiXGit/cgVprJO5MQOJjCzeHF8yx8FY4jeDa3VhHRyql542Y
-	 yBnxUH1nTZL/XR5Z3v/I8nqcOOp1oqsvldMovQvg4/TzKw2n6dLjRrD9Xed+SO3zg9
-	 zNAhyXleWyiOb/T3ygruB68SEYaxeS0jopjPmNH1bYfJStjS1LAHHSgcd3KvWaThQq
-	 ZhUjsV+9RD3kXPP9jc9isFFk1J7xPrmYq/xFYnEZvoy/Akbp79Ba3A3yL/iIEDpVkQ
-	 sAAdg9IYRy5lzOSQWdOWAQf4MTXrV6ySlpt+DQKvkic/0Ssfj2BHuNzboZW+lWIw/h
-	 ENX01pEBl+H+g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CBF03808236;
-	Sun,  6 Dec 2026 03:20:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 006C1606A31F;
+	Sun,  6 Dec 2026 03:24:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B303C1F0092B;
+	Sun,  6 Dec 2026 03:24:40 +0000 (UTC)
+Received: by venus (Postfix, from userid 1000)
+	id 19A6D18205E; Sun, 06 Dec 2026 04:24:39 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, "Andrew F. Davis" <afd@ti.com>, 
+ "Mark A. Greer" <mgreer@animalcreek.com>, 
+ =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Anish Kumar <yesanishhere@gmail.com>, Anton Vorontsov <cbou@mail.ru>, 
+ Arun R Murthy <arun.murthy@stericsson.com>, 
+ Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>, 
+ Grazvydas Ignotas <notasas@gmail.com>, 
+ Hans de Goede <johannes.goede@oss.qualcomm.com>, Ian Molton <spyro@f2s.com>, 
+ Johan Palsson <johan.palsson@stericsson.com>, 
+ Jonathan Cameron <jic23@kernel.org>, 
+ Karl Komierowski <karl.komierowski@stericsson.com>, 
+ Ladislav Michl <ladis@linux-mips.org>, Lars-Peter Clausen <lars@metafoo.de>, 
+ Linus Walleij <linusw@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-pm@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Rhyland Klein <rklein@nvidia.com>, Sebastian Reichel <sre@kernel.org>, 
+ Svyatoslav Ryhel <clamor95@gmail.com>, Tony Lindgren <tony@atomide.com>, 
+ Xu Rao <raoxu@uniontech.com>
+In-Reply-To: <20261203161316.319090-1-lee@kernel.org>
+References: <20261203161316.319090-1-lee@kernel.org>
+Subject: Re: (subset) [PATCH 00/10] power: supply: Fix Critical and High
+ issues reported by Sashiko
+Message-Id: <179652747908.338070.18131460890241041725.b4-ty@b4>
+Date: Sun, 06 Dec 2026 04:24:39 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,47 +65,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] vsock: only undo SS_CONNECTING when connect()
- fails
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179652720765.2462900.1780100258302866038.git-patchwork-notify@kernel.org>
-Date: Sun, 06 Dec 2026 03:20:07 +0000
-References: <20261130-vsock-connect-close-v3-1-7a9abc4e3474@meta.com>
-In-Reply-To: <20261130-vsock-connect-close-v3-1-7a9abc4e3474@meta.com>
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: sgarzare@redhat.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, georgezhang@vmware.com,
- acking@vmware.com, dtor@vmware.com, willemb@google.com,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, kylebot@openai.com, mhal@rbox.co
+X-Mailer: b4 0.16.0
 
-Hello:
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Mon, 30 Nov 2026 16:52:53 -0800 you wrote:
-> vsock_connect() sleeps with the socket unlocked. Meanwhile the transport
-> can complete the handshake, setting sock->state to SS_CONNECTED, and then
-> reset the connection, e.g. in vhost_vsock_reset_orphans(),
-> virtio_vsock_reset_sock() or vmci_transport_handle_detach(). When
-> connect() gets the lock back, it finds sk_err set and moves the socket
-> back to SS_UNCONNECTED. Userspace can then connect() the socket again,
-> and a connect() to a CID on another transport makes
-> vsock_assign_transport() release the transport the socket was connected
-> on.
+On Thu, 03 Dec 2026 16:12:21 +0000, Lee Jones wrote:
+> These issues were reported by Sashiko.
+> 
+> Cc: "Andrew F. Davis" <afd@ti.com>
+> Cc: "Mark A. Greer" <mgreer@animalcreek.com>
+> Cc: "Pali Rohár" <pali@kernel.org>
+> Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
+> Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+> Cc: Anish Kumar <yesanishhere@gmail.com>
+> Cc: Anton Vorontsov <cbou@mail.ru>
+> Cc: Arun R Murthy <arun.murthy@stericsson.com>
+> Cc: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+> Cc: Grazvydas Ignotas <notasas@gmail.com>
+> Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
+> Cc: Ian Molton <spyro@f2s.com>
+> Cc: Johan Palsson <johan.palsson@stericsson.com>
+> Cc: Jonathan Cameron <jic23@kernel.org>
+> Cc: Karl Komierowski <karl.komierowski@stericsson.com>
+> Cc: Ladislav Michl <ladis@linux-mips.org>
+> Cc: Lars-Peter Clausen <lars@metafoo.de>
+> Cc: Linus Walleij <linusw@kernel.org>
+> Cc: linux-arm-msm@vger.kernel.org
+> Cc: linux-pm@vger.kernel.org
+> Cc: Neil Armstrong <neil.armstrong@linaro.org>
+> Cc: Rhyland Klein <rklein@nvidia.com>
+> Cc: Sebastian Reichel <sre@kernel.org>
+> Cc: Svyatoslav Ryhel <clamor95@gmail.com>
+> Cc: Tony Lindgren <tony@atomide.com>
+> Cc: Xu Rao <raoxu@uniontech.com>
 > 
 > [...]
 
-Here is the summary with links:
-  - [net,v3] vsock: only undo SS_CONNECTING when connect() fails
-    https://git.kernel.org/netdev/net/c/a2966c7be52f
+Applied, thanks!
 
-You are awesome, thank you!
+[01/10] power: supply: bq27xxx: Check for short i2c_transfer() in bq27xxx_battery_i2c_read()
+        commit: bf889e236ec13a2d7dc6658adf5af3985ab9b9b6
+[02/10] power: supply: generic-adc-battery: Initialise bat_work before registering supply
+        commit: 6cd6acab0fb4ec9a4604dd6e777f8493a6fc1228
+[03/10] power: supply: bq24190: Manage teardown order with devm to prevent UAF
+        commit: 5de4ff68ecb2cf0d13be79124c7760c3f081030a
+[04/10] power: supply: gpio-charger: Avoid printing uninitialised chargetype
+        commit: f315f8b0c63194fc231da91681ef4d4c03c7d09f
+[05/10] power: supply: ab8500_btemp: Remove unused global device list
+        commit: 58a2b093a5e9ee023a9aaf569ab12788b66d66be
+[07/10] power: supply: core: Reject empty ocv-capacity-table properties
+        commit: e33ae4d33e925d8edd2f14f19e3ec441867a3749
+[08/10] power: supply: cpcap-battery: Release battery info in cpcap_battery_update_battery_data()
+        commit: bb82a5e3ec04fafc832dabfd5f0ee35c4f2df19b
+[09/10] power: supply: qcom_battmgr: Hold battmgr->lock in qcom_battmgr_enable_worker()
+        commit: 82d5c85ec288d23ea382644348e9d263b93cdc5a
+[10/10] power: supply: sbs-battery: Always cancel delayed work on suspend
+        commit: 6cc36e057f0a7f61007bc8373fd47a21c2053a1c
+
+Best regards,
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Sebastian Reichel <sebastian.reichel@collabora.com>
 
