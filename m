@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796585422;
-	b=RRfjejIrmg+yl1J7jhtUbItK9mTWjktd31LI7ySbMKRvHa4pU9tEFKo8WikdjBF5UHg9
-	 tTlZMGXMyg9xuXLAjq+BfdcgnuqzpzPcd4jnY0ZwLKhAcSFVQ5hyBIYB2lX69mS2hg5+F
-	 aI09i/WHKqDNsb6ePQvS7afqR5XBAKGKsjo2Cdx9pFt2QVThaoyXv4BPLrGkymsVCeqB4
-	 1R2OwCAi36/iPPKbbxfiR9ddwBNJOrhBtRQf2RYqOYHq2UqOpoChCqP+ALxyEjwmaGa+e
-	 M2o7n8kYCQtXuvmE2Qe83YlHOpjY5c1j56nOeJfvZ3tY3mHlCshTfjE5ciEJ1+hNjAA==
+	b=PvAdo0Aya+/PuGuXZhM5YOGo/WJSaClWtYKFCWXem5UB3ZdIq7dbmcglCELsjiyPt2Td
+	 DoqcQAW9KBvDVhpj8aNKr21ZgZ0Uiu1VDTMi8hz0kIN4csJRtN7W635qUJrSTyAIZX90T
+	 9nJzXnSM9MUkD86uOnmpltf63X+xOm8oJvZKmsj9afbqobf8S0dWxvq+KFxUaGqLEf+Yn
+	 A/7E5O5e+ZqgKkiJciZAfI+LCnt6U5V+j18+L2cpah3256bCbPKRCFPn2eTog50FWxa/d
+	 VJ6omj588tZpCUB/h1RW9tYB6WqAHvmn5VCnyoQl83fFfKA4TogGYwEfJn/e9oqwong==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796585422;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qOrW5B0+cQFZ9he8t6GMEQD2zE6gPiw2uyRjt6Ej8u0=;
-	b=EaNcat9Vtz4/weSa2Msb07cZUKsLMn16IeHuVphX/4uhmR4iRN/jeRiRmPNP7IH7mv5+
-	 LCXnDuUibZxE2nA1RmfCBICTm3BYIw6sMuDuDXDSRoIuSwihyGUeGn5duiSbAEgqS1cYl
-	 tlPcA+tKdKHn8zOm1sXf3AnHVsM7uHXE5mWN+E74jpWbEcat3YHBV0nJI6DNTkn8XtTCo
-	 VAgLcaOg31QHD7vJQtqtilFiobUxiT9ZUuiXpSeS74mgzgVzSmPlfUC8FGDGAK6emooAZ
-	 LG6WV2k++QlcAqrnHpMtTzir3j5ZbXVwWpxGYPD7Yw1IVtz+ceTprwL5QPjdVmwxzqA==
+	bh=xSmHbdD1+Z+JvpctSpl1Pyr6aALFzOV5JMTWr20c2YI=;
+	b=RlvlZgzwt7+SdIQuHiPkN8OXsxKb1wkbRMpX/OTcmYTbro+41ukhgSshvKFw5b6aTY6Q
+	 yGByvx4ZOOTV+EIEkB7I2HIj6NTZ6eMVIUqTwO5L/yQmiiQj3rnjS/424jySQl1NMeaW+
+	 nFYIZ2PMVL00TT8MPWPLqBQ//YZSBVQSAxOPU1TgthAdx/VMCAB/2S1X8bT2jc0HO9tGu
+	 acbjbewdLgT32Pi1kwRB4HB54yI+X+QvGn6Mlv2SVb13h09a/fue1pQNwoApofVSDHuWf
+	 jh5kcutgcT0fKxvr+c7Pg2sj32khKJ7G0E8102PSvboQ+c81PKP4nS7NErxFAffC9sg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7tlLrHk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U1wr/Svl";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59131606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79028606A336;
 	Sun,  6 Dec 2026 19:30:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7tlLrHk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1wr/Svl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796585422;
-	b=HRqQtSYvkzl0jyyzoL3x7Byvwr5WfqBpEhWwvMYi9cH2T31kl48xK9h4QW/4o5VO1G3d
-	 QH/9331ATaWQ2CeQ3wmcKlidtggktCMIE6rc5dzkCuUsqlq2rMtMITmVX+GfsvQfc3q2T
-	 Wn3puyCP0t1wNXcSwaHytfeliZGT+pM8RDaJgrkFks2dj4X1tHHUYANDzzVmrn2nYM49X
-	 cDdDU4E76p62/S6pR6i61JSYSOR/LbCLYMGfd3NFsNxBtsCTVq4MBXnuqiYeBy7hCKNp7
-	 1kuHZtcJdX9y83vATSoKWAQCFmTh/Y6wEHsoECEsQJ8ON/7ZcshjbNWu2O18AIOJYyA==
+	b=23fxEkYyMajbDO15Z6eLq7MPJdvzLy+v3UAxeC7IESLxqhZUvH4hRk8tfIlTfRRkaSLo
+	 YLFCJ+JLI1PPfk/n4FMjxMZ2nA1fPJ80R1iNm4cgcIn8Z/aNd6rsIqo37PxhZlz+VqbF/
+	 EcCTx9lCkTlenCqEUAlk67VMaV8D4cEBYuWbv/F6RtpIsC4Fm/5mXo/oN3wgC3l+JlSxF
+	 bwaGF0W/5lpO//kc9hojq4RLvEAMPw7laRRtFf1K/gL9ndpo/Uxbr4O3lXhMipdA7Hyln
+	 a0zpBn1J+5hLJAqFpVaXB1E7NlRugv0M/xWBGlGnZ0C6MhDDRtS07uS2t6oJ/TsXPcg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796585422;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qOrW5B0+cQFZ9he8t6GMEQD2zE6gPiw2uyRjt6Ej8u0=;
-	b=U6gTHcLwxqGkIyk6UGrKAU0xuOMLn2CioEdyfhO8q7HmSH5gcWmRdWIr1Wj9fKtdvFA9
-	 J4DDKZQrFy3vqPEqIRkKf6MDpdyT0gzXlvFl9AIrmfs0y/1jiAlG8O76U1PO1lHPyosw/
-	 sookKGWw/qsMUz828UpkQtAkXT1SIPZMREt/WrYr/1U0tvfVdI68qUfoaj9Pl4RQ87gPh
-	 q77IqKUDZVwe0ZfWE72O5+HEwIdHkCp8h9tImeO0KGlmlW4R9kHHg4G84g3Lm1HF6n2OC
-	 Ki2VkoDa2M3S0UH3Xln7Df0VNGHD4/R1hno8dtjQjQdd7P02UWxN3svg2ES8OWdNwNg==
+	bh=xSmHbdD1+Z+JvpctSpl1Pyr6aALFzOV5JMTWr20c2YI=;
+	b=NJ3HoezGkE4NnlgytRpV52aeyHB1rkI3gUqQHQhwUMbL2nr2xoICqGwcj8ZtDZ1nLrSf
+	 6/2uyd6j75JTRuFDT3Y67rZxHb3Pw1IwlvrZznrOBo5vqzciMOnsbPIHpED0JPvCgJdOJ
+	 +354J8Zzj392aIbsc5N7JRLxJo+0hXtfxHaN+7spQde/8kbov+P/ASPvtDpTVlVRp2jFW
+	 IPNCqh0Rpz2tqhD2/EFFE1Wa9KfhJGd4Le0YLbcbl440PFr6MkzJLU9aBkLqpTC5gOtxH
+	 AR2rDeUwgAvEMM6HJzFhEXj6EgKijF+fDjorG3U7JMEcwyJHZ/RXn1+CjVKYz8sNZ0A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 83CAC1F00A12;
+	by smtp.kernel.org (Postfix) with ESMTPS id AC7721F0092B;
 	Sun,  6 Dec 2026 19:30:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796585422;
-	bh=qOrW5B0+cQFZ9he8t6GMEQD2zE6gPiw2uyRjt6Ej8u0=;
+	bh=xSmHbdD1+Z+JvpctSpl1Pyr6aALFzOV5JMTWr20c2YI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a7tlLrHkxjrSEttF4S0IEJ3r2Yqxd5i4bHBZo628OVzkjRy/UMcpjV2+vURet/XXj
-	 msz+wd0k0VCUUchOG7K9w8ovhz4ww+dfxNjKOYGhncitGPs4yE4o0OwGlVQE/4SOq6
-	 BZO6uyHC8xzefkMoaxlz/cSZXbf0B3pSyIxrJuyttzt6ttDHvSqynwx/ZsZdCjvgsn
-	 ckTQaW/48KNflbJjX/XTm+qICxIbSiiuQshCBuAvhaOIYz4KzUnEyB75GUe5vtxnKC
-	 6qgSy8/N/pDlVxxZWipLPfz4ZbUwLp38paVXFEKC3N/FIkWz8s+FSFvPZD6sE+ZRIM
-	 0DRVLRtZIpN6Q==
+	b=U1wr/Svl1YeM9QHsLUgrp8e1yzBOCjnOtGcDQbyTDsTyQiVvNOVrGZqWdhqlSrC3r
+	 D5lqHfY0wai49WaL2hOv6zvwr6uxam/toopZQl5l2DCrXlqJRO9yAAlGCT3N2JuW6p
+	 iyG4etUgRc6sfN5zeiF8ncOuIY4fya+Xr111/Tcz2yH5WeadosKbWZma9iHj6XDgk7
+	 hZnglgh0Urc67HqYd8gckdJDspSYtdKa5X63oMiyxZUX7x/5b/iEcBluDCKLIlf9Hj
+	 NHNBvJSLXEDmJgGQWSdynRft1VUYIDwllbEYBeo2yGADd8hFWeIt+axkq/GEzB4SD/
+	 1kmaXBDzhpCDg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1755A508AB;
+	by lkml.kernel.org (Postfix) with ESMTP id 405AB508AF;
 	Sun,  6 Dec 2026 19:30:21 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 20:30:20 +0100
-Subject: [PATCH v4 3/4] drm/msm/dp: allow AUX reset when internal HPD is
- not used
+Date: Sun, 06 Dec 2026 20:30:21 +0100
+Subject: [PATCH v4 4/4] drm/msm/dp: reset and recalibrate AUX on hardware
+ DP_AUX_ERR_TOUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-drm-msm-dp-aux-resume-v4-3-d5de744e8e45@gmail.com>
+Message-Id: <20261206-drm-msm-dp-aux-resume-v4-4-d5de744e8e45@gmail.com>
 References: <20261206-drm-msm-dp-aux-resume-v4-0-d5de744e8e45@gmail.com>
 In-Reply-To: <20261206-drm-msm-dp-aux-resume-v4-0-d5de744e8e45@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
@@ -98,11 +98,11 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Robert Ijtsma <robertijtsma@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585420; l=1999;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585420; l=1385;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=2Z3RfzRZHinJpz+/k+nLxBFv/lsbv45XQ/6A4c9DJQw=;
- b=AUMsFZd4EXizRnfXboZQfNb3v0vBUflqU8RWt1pqMCsqIVSWpHEZF6jvoOr8GDMJxQPlp23JB
- 3iWyav1Yh7cC3y1XBNf8i1/zPuqqUu4sCSCTlXN/lWkHWalSVYlh0R4
+ bh=rj3wffNSLJ6vHY3UpO/6OXb+QwkF0npBycIR8Np3bW4=;
+ b=BwisO+GptYECOWBllWS0PJF8AT20Zy7fvE950NPgkSQGiRx77mYdoRlE3iE5siDSrm61aLBd0
+ iNbDsOyJntoA1wp2HQyw/fU5Qa5G+KS9V5KSbGXXAv5uYykSkqTcBPp
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
@@ -113,54 +113,38 @@ Content-Transfer-Encoding: 7bit
 
 From: Robert Ijtsma <robertijtsma@gmail.com>
 
-msm_dp_aux_transfer() only resets the AUX controller after a failed
-transfer when msm_dp_aux_is_link_connected() returns true. However,
-msm_dp_aux_is_link_connected() inspects REG_DP_DP_HPD_INT_STATUS, which
-always reports disconnected on eDP panels without internal HPD wired and on
-DP ports driven via an external HPD bridge (drm_bridge_hpd_notify()).
+When an AUX transaction signals a hardware timeout interrupt
+(DP_AUX_ERR_TOUT), msm_dp_aux_cmd_fifo_tx() completes without hitting a
+software completion timeout and returns 0. msm_dp_aux_transfer() then
+takes the non-error branch, resets aux->retry_cnt to 0, and returns
+-ETIMEDOUT without calibrating the PHY or resetting the AUX controller.
 
-Introduce msm_dp_aux_should_reset() to allow resetting the AUX controller
-on eDP unconditionally, check msm_dp_aux_is_link_connected() when internal
-HPD_CTRL is enabled, and otherwise fall back to aux->enable_xfers.
+Convert hardware DP_AUX_ERR_TOUT completions to -ETIMEDOUT before the
+ret < 0 check so hardware AUX timeouts go through retry accounting,
+periodic phy_calibrate(), and msm_dp_aux_reset() just like software
+completion timeouts.
 
+Fixes: e305f678e987 ("drm/msm/dp: Handle aux timeouts, nacks, defers")
 Fixes: 0b324564ff74 ("drm/msm/dp: reset aux controller after dp_aux_cmd_fifo_tx() failed.")
-Fixes: 542b37efc20e ("drm/msm/dp: Implement hpd_notify()")
 Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
- drivers/gpu/drm/msm/dp/dp_aux.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/msm/dp/dp_aux.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/gpu/drm/msm/dp/dp_aux.c b/drivers/gpu/drm/msm/dp/dp_aux.c
-index f16717fb328c..5ef67b93173b 100644
+index 5ef67b93173b..bf27f87c1c6b 100644
 --- a/drivers/gpu/drm/msm/dp/dp_aux.c
 +++ b/drivers/gpu/drm/msm/dp/dp_aux.c
-@@ -118,6 +118,17 @@ static void msm_dp_aux_disable(struct msm_dp_aux_private *aux)
- 	msm_dp_write_aux(aux, REG_DP_DP_HPD_REFTIMER, reftimer);
- }
+@@ -426,6 +426,9 @@ static ssize_t msm_dp_aux_transfer(struct drm_dp_aux *msm_dp_aux,
+ 	}
  
-+static bool msm_dp_aux_should_reset(struct msm_dp_aux_private *aux)
-+{
-+	if (aux->is_edp)
-+		return true;
+ 	ret = msm_dp_aux_cmd_fifo_tx(aux, msg);
++	if (ret >= 0 && aux->aux_error_num == DP_AUX_ERR_TOUT)
++		ret = -ETIMEDOUT;
 +
-+	if (msm_dp_read_aux(aux, REG_DP_DP_HPD_CTRL) & DP_DP_HPD_CTRL_HPD_EN)
-+		return msm_dp_aux_is_link_connected(&aux->msm_dp_aux);
-+
-+	return aux->enable_xfers;
-+}
-+
- static int msm_dp_aux_wait_for_hpd_connect_state(struct msm_dp_aux_private *aux,
- 					     unsigned long wait_us)
- {
-@@ -422,7 +433,7 @@ static ssize_t msm_dp_aux_transfer(struct drm_dp_aux *msm_dp_aux,
- 				phy_calibrate(aux->phy);
- 		}
- 		/* reset aux if link is in connected state */
--		if (msm_dp_aux_is_link_connected(msm_dp_aux))
-+		if (msm_dp_aux_should_reset(aux))
- 			msm_dp_aux_reset(aux);
- 	} else {
- 		aux->retry_cnt = 0;
+ 	if (ret < 0) {
+ 		if (aux->native) {
+ 			aux->retry_cnt++;
 
 -- 
 2.56.1
