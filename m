@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796528767;
-	b=ElWI0HnNbOvHua94axQ66GdTypITTf8B64p15rh9FadLa6oxXw2KDjQY0QM8FiiS4tik
-	 lyKW8afo2UAbFHykACberCYVR9Rc5NgMT+rza1YhjpJzJWZlTVCvvdYpDXoiULH5dV4hx
-	 bQW4yS/n8H8YfaHyUq4IBLvZX4mscyHKs7WkTryXHhZ25lCJqUOSZMjbE1/4j4ktCPAla
-	 1ve87CmmsIxU2Du88E78a/RWoTD2vPV/UjMJv6Gmvc/WgZ/sycHkbILSeS4Q83aisFYvT
-	 HXLkpIxQwZ7SyQABURNx4vVzJ5KrZBY3WMPCOEw0gtYSP2NPvCihkZHlhfHCXxoueOw==
+	t=1796528779;
+	b=3Jy6qIhXlVlcmuZukbgAZQffoDm9Q1MzxXROb4uWC0wWaZK1V7kJ5MoTxPFFyHp7pSre
+	 v6gqShJC1m+9DpZqn06J7pwFqCnweMiBsK59QzIVcCpI3+f37PvVkwVqhkZMBD3SUJsFT
+	 CDlFtdl71U9YQrGJOVL4DjCOv1I0w8yAdsTj15zKLkBKIAmnb5O2rt08Jh3LwIK/ASPci
+	 RCL1HqnmftMOPOZd/UQvLvD5ZwcX4ARmR5UugfbEIjC496946zHDON1lbbMcWNMKWhAwc
+	 gf7NqK0AjlegGDhhUPrKQ2HcerjXSzOLQI1HOnjkPAvgBm+56u9iIAmyT0LDTHqKe3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796528767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796528779;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wMNUXMNVavgWc3ExIFO7A/8IAbIRGm8vt47/ifQLMh8=;
-	b=SZUIKjOdcBwNJo9d2p8MK0+w/8ZESjys7A4N5Y0xLdEHZy+TxnW7brmNxDxMUhZN6QjY
-	 xmEO6bLpGAV3Nrwyi6vkS9cn2je7esRdN8sdFvZ1CIG7lZejpgMPLeWvUfJHlB4t27EGG
-	 OBiE+EUAKQMwIxDosZ/qnCeQsjxiu/GTy0nJVqLemjHOv53imBb7SmJtnmnE/1Y51Tppi
-	 LKqBFCqP2EZtRtTN7xn5BIsPMH5K/krktXKUElrtYdwWpCRsIRiFdRzvkFyoiDE6hSTJT
-	 /Mi04GJNyORcYKyJVhXQBS4DKb/isfGg1KGcYsEawd2vh7whngldAbuj9QWBny+nkmQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ExvFOAGZj4KVqB13l039WpZhwsLBY37YXDKho4QJyDc=;
+	b=mqHljcijBSzwvpb+QaeNdTR7FwdHJWn7TxVoQ2w7j47H4miIl4ao3YznFz0hHWOePGkA
+	 uYwyAXluWDX6i1z1Mr9gW9kS8n81YplSFjnVYXlcl7f2cUnwJAH0NJWZOkxMPE0vjF5BP
+	 V5xK7qjBtMfOsGF/VbcJf+sEIr5r01qQYItZ1i4ey1iV54DmoH8pHhcw4uMLqz/yjphpB
+	 GyRYeAk5SNd+BfG4+7udkgWiuSzp2PZJSWXlzgD4ZxQjiKs9XWkrijh8C0tk89L1ix+Ze
+	 Wdvic+B7apvxIiOlMobz3tr1qz54cVEFBtAsavaAz0V9JgCDhHfgc7GYa8fBodtPRHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bC0gWaXI;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cn+A12CV;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97686606A32F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 03:46:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97686606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9C7606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 03:46:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC9C7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bC0gWaXI
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso4422333c88.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 19:46:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cn+A12CV
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b48847e58bso368733a91.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 19:46:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796528766; x=1797133566; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wMNUXMNVavgWc3ExIFO7A/8IAbIRGm8vt47/ifQLMh8=;
-        b=bC0gWaXIgio6isU6rWXZo9cLtjDGv8OVVJJ7Kw/mHrbVv6bO32Bhds8Nwrkof1Tvfp
-         MEs5opjc1QToGmSHeYERt/BPHVgJzBMuZuBfri2h6F86TDpuyg2zUg3b4fGwQyP2MW1D
-         CcW6XFitoP4Gqsc0FH6HmEsayF0aSNTiHZXGyhl5u2NCrlz9xNm2g5s3uOT7QT6yiqhI
-         7+nTzVfPTe4vbwKAL/ljPPSeBp2xXn+h2PQxEN0MsDcaJIvzoGcswGXmTdMEEgt4WsIm
-         8AR9M9lAlZQziKZa/3uIf05rtxVLVmt9wqbDo9dB9hVnS1eirKQId/rDdTym/v91FeDp
-         Sh/Q==
+        d=gmail.com; s=20260707; t=1796528778; x=1797133578; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ExvFOAGZj4KVqB13l039WpZhwsLBY37YXDKho4QJyDc=;
+        b=cn+A12CV+8dQO8iJxUNuwlujNe6UdIYwi4Ll6/mHcTp6aT10sEHrWKpL3t842NTWPz
+         1cWgXKxOAu8o/iRqu9wv0WDI8UB74srenGkykDPDNBn1DXViOwqwUQxdb7wOQ3QdfDYF
+         qrImTXU3XnuY/tV0JrPc1ZB5pACLtdu2XP7NvR6hB7Ohd97LyEd+kaFpcwhDFv7T0Zkc
+         3AZ4V+G9ljH06kbkVeYw4ZiEiJnNvcj+euRRDq4GVmvdvUW9PqjydIS1SECjuaxkwaYH
+         UDTOLI1Jwfltch5DHTzrl5mu1QptW912yETmL8n+ez5/U8sytS3FbfQ5BhpEPRFX79o8
+         uRdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796528766; x=1797133566;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wMNUXMNVavgWc3ExIFO7A/8IAbIRGm8vt47/ifQLMh8=;
-        b=fbnRyDaeCq1NnEp+K/olyOpgqXdRR9rJe+MeW/+d8wna96evF8lLFEmIqUOHRuiWbo
-         bLjdWNoGbYKARL+YNhTFfsCQEoQcq+hrm+1PC2IAqSxDTLMyu2rmt/wkbJaGks0+b6Sb
-         etG3jGa2F6XnNuqmsNCmVoHsnf5TADuFxENxHGU2Vzq5MO99XnnLCRadEJBVPKD8T+AY
-         pIvjyi5qvclCFaNSSXPG6e6alr71r0hR6ASTUpgOr1PGFLEMV/JHvNrJLFB4Vf3PjwE7
-         DZXB2bKr78VTRDlLynOlIWL2AM9NYhCB4NKAYGcHeZCaopJ9a6GMSSTTzbPArxRd0TPJ
-         nyug==
-X-Forwarded-Encrypted: i=1; AL+hErGgEVuGrklnKOU81E00c1FCAZfjCBAeUhXNLmryXN4Pz1Zcqq4we4V6KAxIgSSXQJo5ruUZEt+fdpWpOCY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/aUWcqx0w7JA6eApivE4BgoB0014z8VmeRFQCGaPjPkssDJWBe
-	eksk/cTY/HJrkkEYU26qrlG0i4wi2GFTUuGkUuiUQ0rs5Umbh6D/GxKM
-X-Gm-Gg: AZFdTZfxe2sFflQbrRLZV2KEf3CDcI8acNwsq5PMLxuSgcPHyvroCbPMdNd2619uh0D
-	sXUgiMUuNr+h+ruO4sYjhp/lKlKcguyAJXNRvpba0qCzrSnv7Brx8crOfQa8VsHOrZJgql26KU/
-	8XOY1St2kJVnzR4Yp34xyrlrzST4f+dUL6DX88CrY4bHk9qIGBRHB3dtTOF0HWXlWXe1m/TQjWD
-	RkijVm7eKhqMzy5opbiPYujv9NVCeVLXQUQefY6QniDlCmLyBjmyjxmjAaKdJqPQ1StCsv3n4dO
-	NpVLxXwv/TCYCnt/nU88V+bt9N7FKRb+2fNhDfHAFiDldp5blPkdeNggafsFDfIlG2CkGPn61+i
-	qtB2fFNzujlCugE9lSU0gdXlcCiTzraKDBRvEVkMSWKosVVWiqpkaTeBJvnljta9s7aYjOikH/Q
-	q6zGtN0O9zpCUVrmWq8HX9fsAeFoDVe8/7WuyV2itkU2MHxPh1fPc5Z66ge4ndBwBmUBwcgsZZu
-	iTmxoFGMYjVtOZG2daTkLz9kymekY97gvCWlQovNGzLXpui8Nu/oHUanwPKieRl8nyRrr8+zf+F
-	EO04nOZzMOhT3OGgeqYvKgqYiGoY/MGj9jUIOys=
-X-Received: by 2002:a05:701b:2509:b0:1ac:91b6:8dfd with SMTP id a92af1059eb24-1b5d710622dmr8169300c88.31.1796528765579;
-        Sat, 05 Dec 2026 19:46:05 -0800 (PST)
-Received: from arch.localdomain ([152.175.35.65])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm21586625c88.13.2026.12.05.19.46.02
+        d=1e100.net; s=20260707; t=1796528778; x=1797133578;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ExvFOAGZj4KVqB13l039WpZhwsLBY37YXDKho4QJyDc=;
+        b=mlCgKWXzsb0K3xcwpU8Tq8ajxTx0gp1yShX6t3U5SpxP9sDVz6xc1H4wW6/T4cIKIt
+         nfr+iLxLpatHMTeP8CUgs5jPAVK8QR7TgvZ6MGKaMcjDYnpuza6FzxkjxhPRvwyS1GwI
+         D8GUlrAsgNqydGMdT/bwymf9OIPE8i2ZZ8tSsUDeayyzBBTT6w/2HPF4PjctpwSokJCe
+         fb5TfwraVDT1ZOxBMhUFyNFyiS/Oc7TYIqvYXAEXMZDePXbDb+ASIqyhqY1Q0uI6+nID
+         +4pPM/K3iPM5CxJt1qcLaZ6IAeEEMyVodcTLcXJTPNfrVtut7LLgduxy7i9PUm4gE3Ok
+         vwVw==
+X-Forwarded-Encrypted: i=1; AL+hErESmayfudn7ShV0wMpefMmD5k+SJlZOm0tPjudHS223psHIF1sM17uelTgNelBe6kxaw8i0vrYiyK+49iM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfmPsmaQvGgeuAyfgek8Weu3mVClzGF3vvkqDHugzct0E19psv
+	ysVEFllyYHKuoiV+hL4zufzmswtJolx/+vr4pUtBAM86VLYnCQt13jhsGOd6qw==
+X-Gm-Gg: AZFdTZf08kt0x//NRnDL0a4EHlLCXkzqia9mMsqzl+mP5w5wPXah7CVEDUQHqTkIgHG
+	ftOS0BprHE8KZXYknP8AF2D/0db1gJXor78s4me/r/58Qe1GtDDas3wdW5VkwJ4aDBoW/9BBNuu
+	URfa3azA66x9StVuGG19fLYweXeD9q4kGHEwItLzoP4LAZniVg4KLsU4Na77sDzmruZywXVYyLc
+	YjO50CVortLuppwOti9MGp8Uy6Aiq2uE+DyynOvM1a0kPZQvyXfym7mNzdoTpQ+Rr2QddPCJ0WQ
+	yo1Ygr1FExgRdqoWww7Tl1o3W5k4mlx2zEEFosz6hihZfx6/RhZaHN0hUoOXX2OTln7A4pIpTsM
+	uiWVYgPACNo+ska0kP5/HmQsh/lvK/HZ00U7MfhUXJWKOrWGVPLA58QtRECtcNsEBzL2DyTDzAm
+	XDtmyq7HxYj6zKoM5ZzgxFUpjBaaog7C87W8mukd9e/om+3Zy4sSZoLN5u40w8oQ/PRAYXJjiOm
+	6yulsgDl1fGEcQH2+rIcGzlIIflWb2bMjrxbFubORFsMAPl5WeH0bu8bVwYYghefhXnrkbo+7ov
+	F/dwAP9CL/c3MQ7TM/0mBFzaeg==
+X-Received: by 2002:a17:90b:3889:b0:3a4:c895:570 with SMTP id 98e67ed59e1d1-3b61177fc20mr7543591a91.4.1796528778217;
+        Sat, 05 Dec 2026 19:46:18 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm10710410a91.11.2026.12.05.19.46.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 19:46:05 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
+        Sat, 05 Dec 2026 19:46:17 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: intel-xe@lists.freedesktop.org,
+	matthew.brost@intel.com,
+	thomas.hellstrom@linux.intel.com,
+	rodrigo.vivi@intel.com
+Cc: dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>
-Subject: [PATCH v2 3/3] arm64: dts: rockchip: rk3328: Add Meibeike BeikeYun P1
-Date: Sun,  6 Dec 2026 11:45:45 +0800
-Message-ID: <20261206034545.183825-4-jerrysteve1101@gmail.com>
+	Li Sheng <wirsbf@gmail.com>
+Subject: [PATCH] drm/xe: Lock BO in xe_bo_dma_unmap_pinned()
+Date: Sun,  6 Dec 2026 11:46:13 +0800
+Message-ID: <20261206034613.558542-1-wirsbf@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206034545.183825-1-jerrysteve1101@gmail.com>
-References: <20261206034545.183825-1-jerrysteve1101@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,307 +100,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a device tree for the BeikeYun P1, an RK3328 based set-top box from
-Meibeike.
+xe_bo_dma_unmap_pinned() is invoked via xe_bo_apply_to_pinned() during
+PCI device removal (xe_bo_pci_dev_remove_pinned()) and driver teardown
+(xe_bo_pinned_fini()). xe_bo_apply_to_pinned() drops xe->pinned.lock
+before calling the callback without holding the BO reservation lock, so
+every other xe_bo_*_pinned() callback acquires the BO lock internally.
 
-The device tree is based on unifreq's out-of-tree Linux v6.18 device
-tree:
+xe_bo_dma_unmap_pinned() omits xe_bo_lock():
 
-https://github.com/unifreq/linux-6.18.y/blob/main/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-1296mhz.dts
+- For pinned external BOs on xe->pinned.late.external (pinned via
+  xe_dma_buf_pin() -> xe_bo_pin_external()), reading ttm_bo->ttm and
+  freeing xe_tt->sg without the BO lock races with concurrent TTM
+  unpopulate/destroy paths (xe_ttm_tt_unpopulate() -> xe_tt_unmap_sg()
+  and xe_ttm_tt_destroy()), leading to double-unmap, double-free of
+  xe_tt->sg, or use-after-free of tt.
+- In the ttm_bo_type_sg branch, calling dma_buf_unmap_sgt() without
+  holding the BO reservation lock (aliasing import_attach->dmabuf->resv)
+  violates dma_resv_assert_held().
 
-It has been reworked to follow the mainline bindings and conventions.
+Acquire xe_bo_lock(bo, false) before reading ttm_bo->ttm and unlock
+afterwards, matching xe_bo_restore_pinned() and
+xe_bo_notifier_unprepare_pinned().
 
-Hardware description:
-
-- SoC: RK3328 (no PMIC)
-- RAM: 1G DDR3L
-- Storage: 8G eMMC
-- Gigabit Ethernet port
-- HDMI port
-- USB 3.0 via a GL3520 4-port USB hub
-- USB 2.0 OTG
-- Two GPIO LEDs
-
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
 ---
- arch/arm64/boot/dts/rockchip/Makefile         |   1 +
- .../boot/dts/rockchip/rk3328-beikeyun-p1.dts  | 258 ++++++++++++++++++
- 2 files changed, 259 insertions(+)
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
+ drivers/gpu/drm/xe/xe_bo.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-index 9cbe2730e116..346700d2ff9d 100644
---- a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/Makefile
-@@ -28,6 +28,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go2.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go2-v11.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go3.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-a1.dtb
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-beikeyun-p1.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-evb.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-nanopi-r2c.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-nanopi-r2c-plus.dtb
-diff --git a/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts b/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-new file mode 100644
-index 000000000000..0748ee148d8a
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-@@ -0,0 +1,258 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+// Copyright (C) 2026 unifreq
-+// Copyright (C) 2026 Jun Yan <jerrysteve1101@gmail.com>
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index c89b39b50..febfda241 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -1878,7 +1878,10 @@ int xe_bo_restore_pinned(struct xe_bo *bo)
+ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
+ {
+ 	struct ttm_buffer_object *ttm_bo = &bo->ttm;
+-	struct ttm_tt *tt = ttm_bo->ttm;
++	struct ttm_tt *tt;
 +
-+/dts-v1/;
-+
-+#include <dt-bindings/leds/common.h>
-+#include "rk3328.dtsi"
-+
-+/ {
-+	model = "BeikeYun P1";
-+	compatible = "meibeike,beikeyun-p1", "rockchip,rk3328";
-+
-+	aliases {
-+		ethernet0 = &gmac2io;
-+		mmc0 = &emmc;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial2:1500000n8";
-+	};
-+
-+	gmac_clkin: clock-125m {
-+		compatible = "fixed-clock";
-+		clock-frequency = <125000000>;
-+		clock-output-names = "gmac_clkin";
-+		#clock-cells = <0>;
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_RED>;
-+			function = LED_FUNCTION_DISK_ACTIVITY;
-+			gpios = <&gpio2 RK_PD2 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "mmc0";
-+		};
-+
-+		led-1 {
-+			color = <LED_COLOR_ID_WHITE>;
-+			function = LED_FUNCTION_STATUS;
-+			gpios = <&gpio2 RK_PC7 GPIO_ACTIVE_HIGH>;
-+			default-state = "on";
-+		};
-+	};
-+
-+	vcc_sys_12v: regulator-12v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_sys_12v";
-+		regulator-min-microvolt = <12000000>;
-+		regulator-max-microvolt = <12000000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vcc_sys_5v: regulator-5v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_sys_5v";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vcc_sys_12v>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vccio_1v8: regulator-1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vccio_1v8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&vcc_sys_5v>;
-+		regulator-always-on;
-+	};
-+
-+	vccio_3v3: regulator-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vccio_3v3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&vcc_sys_5v>;
-+		regulator-always-on;
-+	};
-+
-+	vdd_arm: vdd-arm {
-+		compatible = "pwm-regulator";
-+		pwms = <&pwm0 0 5000 1>;
-+		regulator-name = "vcc_arm";
-+		regulator-min-microvolt = <950000>;
-+		regulator-max-microvolt = <1400000>;
-+		regulator-settling-time-up-us = <250>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vdd_logic: vdd-logic {
-+		compatible = "pwm-regulator";
-+		pwms = <&pwm1 0 5000 1>;
-+		regulator-name = "vcc_log";
-+		regulator-min-microvolt = <900000>;
-+		regulator-max-microvolt = <1300000>;
-+		regulator-settling-time-up-us = <250>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&cpu0 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu1 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu2 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu3 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&emmc {
-+	bus-width = <8>;
-+	max-frequency = <150000000>;
-+	cap-mmc-highspeed;
-+	mmc-hs200-1_8v;
-+	non-removable;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&emmc_clk>, <&emmc_cmd>, <&emmc_bus8>;
-+	vmmc-supply = <&vccio_3v3>;
-+	vqmmc-supply = <&vccio_1v8>;
-+	status = "okay";
-+};
-+
-+&gmac2io {
-+	assigned-clocks = <&cru SCLK_MAC2IO>, <&cru SCLK_MAC2IO_EXT>;
-+	assigned-clock-parents = <&gmac_clkin>, <&gmac_clkin>;
-+	clock_in_out = "input";
-+	phy-handle = <&rtl8211f>;
-+	phy-supply = <&vccio_3v3>;
-+	/* TX and RX delays are applied by the MAC, see tx_delay/rx_delay. */
-+	phy-mode = "rgmii";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&rgmiim1_pins>;
-+	snps,aal;
-+	snps,pbl = <0x4>;
-+	tx_delay = <0x26>;
-+	rx_delay = <0x11>;
-+	status = "okay";
-+
-+	mdio {
-+		compatible = "snps,dwmac-mdio";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		rtl8211f: ethernet-phy@0 {
-+			compatible = "ethernet-phy-id001c.c916";
-+			reg = <0>;
-+			reset-assert-us = <30000>;
-+			reset-deassert-us = <50000>;
-+			reset-gpios = <&gpio2 RK_PC1 GPIO_ACTIVE_LOW>;
-+		};
-+	};
-+};
-+
-+&gpu {
-+	mali-supply = <&vdd_logic>;
-+};
-+
-+&hdmi {
-+	status = "okay";
-+};
-+
-+&hdmi_sound {
-+	status = "okay";
-+};
-+
-+&hdmiphy {
-+	status = "okay";
-+};
-+
-+&i2s0 {
-+	status = "okay";
-+};
-+
-+&io_domains {
-+	vccio1-supply = <&vccio_3v3>;
-+	vccio2-supply = <&vccio_1v8>;
-+	vccio3-supply = <&vccio_3v3>;
-+	vccio4-supply = <&vccio_1v8>;
-+	vccio5-supply = <&vccio_3v3>;
-+	vccio6-supply = <&vccio_3v3>;
-+	pmuio-supply = <&vccio_3v3>;
-+	status = "okay";
-+};
-+
-+&pwm0 {
-+	status = "okay";
-+};
-+
-+&pwm1 {
-+	status = "okay";
-+};
-+
-+&tsadc {
-+	rockchip,hw-tshut-mode = <0>;
-+	rockchip,hw-tshut-polarity = <0>;
-+	status = "okay";
-+};
-+
-+&uart2 {
-+	status = "okay";
-+};
-+
-+&u2phy {
-+	status = "okay";
-+};
-+
-+&u2phy_host {
-+	status = "okay";
-+};
-+
-+&u2phy_otg {
-+	status = "okay";
-+};
-+
-+/*
-+ * The OTG port is routed to through-holes on the board and is used
-+ * for factory firmware download, so keep it in peripheral mode.
-+ */
-+&usb20_otg {
-+	dr_mode = "peripheral";
-+	status = "okay";
-+};
-+
-+&usb_host0_ehci {
-+	status = "okay";
-+};
-+
-+&usb_host0_ohci {
-+	status = "okay";
-+};
-+
-+/* A Genesys Logic GL3520 4-port USB 3.0 hub is connected to this port. */
-+&usbdrd3 {
-+	dr_mode = "host";
-+	status = "okay";
-+};
-+
-+&vop {
-+	status = "okay";
-+};
-+
-+&vop_mmu {
-+	status = "okay";
-+};
++	xe_bo_lock(bo, false);
++	tt = ttm_bo->ttm;
+ 
+ 	if (tt) {
+ 		struct xe_ttm_tt *xe_tt = container_of(tt, typeof(*xe_tt), ttm);
+@@ -1897,6 +1900,7 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
+ 			xe_tt->sg = NULL;
+ 		}
+ 	}
++	xe_bo_unlock(bo);
+ 
+ 	return 0;
+ }
+-- 
+2.56.1
+
