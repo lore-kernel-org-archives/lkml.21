@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.188
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796557131;
-	b=PScnQ+WK+Oc+E4mHT5pBWnTzBFLMb+KNI7WoffW0ekfCq81DVh0ic3iCXjfz4yZsEMLT
-	 Hsdf3WAnsjlCPwYy5PFvvRwERGfG6yjjJ/H15te0igEc4FndTwnOeij1nfAqEnaU+wsL7
-	 c568IFcbCQlvHzMfNNT1HHEzx4ESx/NhatG6zkGJerO+wxmNDwYWyt+9owoKoiVLxVr44
-	 YAYYzw9rZ8wgWddztw5ZzF+kwycWRYThu2oaFbCSRHPqONuN9/ByUcOZVTrabU1jU0CpH
-	 /LyYEtVaYmjx5pWEunOoh3qbanAnzV8kHqWy/xOMUe8bt1UMDHoTBkAFhCtwX5uWRrQ==
+	t=1796557139;
+	b=puRcb+tHS82S2z0/kaSFKvw4ds5B+xLpZDaoBSRRNQt3H/+oPFA2yetelGmCvCY1nOZG
+	 y6xqSVRzsOyGhIjqmXPwwE9sENXfUMUrf4qphiYppPKCUAsKbgR4/0vGsqazwaJs6e4fn
+	 OndasbvommcqDxiOuAD/ANPstcsMAYcShmW6JZR3oPd+edbQsRu4VdNacQmaex7tEmTk7
+	 88l9TJFtMqjAbloXDNhM5pJYnJYQBDrK40POnk4+b/61dgoZlQUw5p53axibQ07lnXNh7
+	 hKWWZugE0V4KCzGwxUR8HWK3ptD/ajpGOIMdzVTEp27tGi1dg0rHJGjXx34BeKOCcYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796557131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796557139;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer;
-	bh=YS1evtXL3xBMMj+WXEbCHu02RxmkZTyVHliDYPaBUpI=;
-	b=A44bvVD41d1xbFSepf0YJXk0TQH2lhyLV6ccQFjQfMaiAuKaVSjTnEkWJS0aigm8qoPk
-	 UTZ5G/4Vpr8THZ9R5ZzL9hlh9kAzydfhyRkTz38HGlzp1/I1H80tfIguYWllb5+Kc2fpX
-	 kZiXVHqEUJrWvLXHI0pXS4Pu9P9peaBTbM+5RrtDAt6kbiQoKqvwvjUEfPYjbk0SzjDCW
-	 1IDxf2d+NTxxMtvrjdtUquklCUMypD4zf4Le/vv40k0otHDSRSsps4W/dGdekVWvlNBkD
-	 TR6ciVDh0dsD3wv1xdGXu5zDUImWIETG+aKjMgt7NdMWz6NyHG7HPQLE9y+NovuH15Q==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=Bw4vTM0to187QaYtemiSUm4kgupq6ZEQKvaLPOJuHeY=;
+	b=1s9XnWipVVBdT54XWyEp50NdMbKRhw0q8dNKQJIjlyEaEESQoVwVkySmgMMU1B2NRu22
+	 sPD9ImBQG3J8biq3/C/75sK0lBbqMy4BeIUx9RBvBMh9BwvawMcuFxLT9NU0YP44EvO8w
+	 R6Anw5zrpTOVCPie+p2pbaGYQmDgeFbspyurNv6mqARtZzdFojpx56hZGNsiclqYRljnn
+	 hIqzwRgtvk1EUsPdjL+X8ls+dtbpsYU7q5jvtrdql9lR5uI+7QrUT4tiCR8pbMYrmQpak
+	 6x9hUjzzbCerUnQ4uhjDOlr55VCLz+ssNySxbi6VgwNbwG10o37I4rkRayM+wWhSSGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sPeb1soR;
-	arc=none smtp.remote-ip=91.218.175.188
-Received: from mta0.migadu.com (out-188.mta0.migadu.com [91.218.175.188])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ULpa9ZJz;
+	arc=none smtp.remote-ip=91.218.175.192
+Received: from mta0.migadu.com (out-192.mta0.migadu.com [91.218.175.192])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCC4606A33F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 11:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCC4606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ADC7606A33E
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 11:38:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ADC7606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sPeb1soR
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ULpa9ZJz
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ze8a8We7eFl4LSH9eWauSsj2Dj+C7kXvcvloAH4MJWs=;
+DKIM-Signature: a=rsa-sha256; bh=i1ksAwJrXA1K8nwkgYQe9PgNMvYdJ4w2LzCMjFpuy1c=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796557126; v=1; x=1797161926;
- b=sPeb1soRToyRmjttMfbyInL2Upfxv128uPejYX7RDHcT0FCkCpGKpxqIGNiGnLKngxdvq9i2
- 70/GygoF/PPBLSsxdHKBpYdH/2h/tC3s+nWFRto8dwtwEEsptEp5yE037PZBiEQ8nr5/JuQxO1A
- HeFW7nje2zD7tTp+hjrxVkF8=
+ t=1796557135; v=1; x=1797161935;
+ b=ULpa9ZJzWWeNBQnljVYdquAHj3XUzX4f+AduJJMWH5uyYt98iy8YaRJR4utYNAS+6K/AgMXh
+ dalLrID0kdl4K1aLPbU55GT0lHb5eP6sKQoJ9/qsLBlbCBwDZtqKvz5FWjQdzZUTPJmBluJcGkT
+ QQlo/Ly3JoqMMVImNgvdram0=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 661171ca58590d01;
-	Sun, 06 Dec 2026 11:38:46 +0000
-X-Mizu-Trace-ID: 661171ca58590d01
+Received: by smtp.migadu.com with ESMTPS id 5d2c2d2edf275f0c;
+	Sun, 06 Dec 2026 11:38:55 +0000
+X-Mizu-Trace-ID: 5d2c2d2edf275f0c
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Subject: [PATCH 0/8] sched/numa: Placement signal for memory that NUMA
- balancing cannot migrate
-Date: Sun, 06 Dec 2026 06:38:37 -0500
-Message-Id: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
+Date: Sun, 06 Dec 2026 06:38:38 -0500
+Subject: [PATCH 1/8] sched/numa: Sample the accessed bits of pinned memory
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,9 +61,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAD1JFWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwND3bTUxBLdvNLcxCRdiFZdU7MkSxPjtDQjgzRTJaC+gqLUtMwKsJn
- RsbW1ANEuVbtjAAAA
+Message-Id: <20261206-feat-numab-series-v1-1-2af21ad24718@linux.dev>
+References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
+In-Reply-To: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
  Juri Lelli <juri.lelli@redhat.com>, 
  Vincent Guittot <vincent.guittot@linaro.org>, Mel Gorman <mgorman@suse.de>, 
@@ -81,108 +79,230 @@ Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
  linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
 X-Mailer: b4 0.13.0
 
-NUMA balancing finds out where the memory of a task lives through
-hinting faults, so it has nothing to go on for memory it never makes
-fault: DMA pinned folios (VFIO, RDMA, io_uring registered buffers),
-hugetlb pages and DAX mappings. A task working on such memory gets no
-preferred node from it, and the load balancer moves it wherever CPUs are
-idle, often to the other package, where every access stays remote
-because the memory cannot follow.
+NUMA balancing learns where the memory of a task lives from hinting
+faults: task_numa_work() makes PTEs inaccessible with change_prot_numa()
+and task_numa_fault() records the node of each page that faults. Since
+commit 03aa8e4f2732 ("mm: mprotect: always skip dma pinned folio in
+prot_numa_skip()") DMA pinned folios, such as VFIO, RDMA and io_uring
+registered buffers, are left alone because they cannot be migrated.
 
-This matters most on machines with several NUMA nodes per package, where
-every die has its own memory controller (SLIT 10/15/25/27 for 2 packages
-of 4 dies), and for workloads that pin or use hugetlb memory by design:
-VMs with hugetlb and VFIO, RDMA and io_uring users, DAX.
+That skip also removes the only signal of where the task should run. A
+task whose working set is pinned takes no faults on it, gets no
+preferred node from it, and the load balancer is free to move it away
+from that memory for good.
 
-Patches 1-4 sample the accessed bits of such memory from
-task_numa_work() instead of making it fault: no hinting PTE is installed
-and nothing is migrated, which keeps the reason for commit 03aa8e4f2732
-("mm: mprotect: always skip dma pinned folio in prot_numa_skip()"), and
-the accessed pages are accounted as faults on their node. Secondary MMUs
-are tested, not cleared. Patches 5-7 record when most faults of a task
-hit memory that cannot move, and keep such tasks inside the lowest NUMA
-domain around their preferred node, in NUMA placement and in load
-balancing alike; within that domain they are still spread as usual.
-Patch 8 shares the samples between the threads of a process, so that all
-of them get the signal and the protection, not only the one that ran the
-scan.
+Sample the pinned folios instead of protecting them. In mms that have
+pinned pages, test and clear the accessed bit of the pinned folios in
+the range being scanned and account the pages found accessed as faults
+on their node. No hinting PTE is installed and nothing is migrated, so
+the reason for the skip still holds. Like the MGLRU page table walk, the
+TLB is not flushed after clearing the bits.
 
-Tested in a VM with 2 packages of 4 nodes (8 vCPUs and 4 LLCs per node,
-SLIT 10/15/25/27, guest memory on host huge pages), all numbers from one
-run alternating the kernels. Single tasks copying within 3-4 GiB of
-pinned, hugetlb or DAX memory on another node (patches 1-3) settle on it
-in every run, and the slowest of 6-9 runs copies 43-52% faster. A nested
-guest copying in the part of its hugetlb memory on the other package
-follows it there in every run and copies 35% faster (patch 4). Patches
-5-7 act only on threads that have samples of their own, so in
-multi-threaded processes their effect shows together with patch 8.
+A task copying within 4 GiB of io_uring registered buffers on node 0 of
+an 8-node VM (2 packages of 4 nodes, 8 vCPUs and 4 LLCs per node, SLIT
+10/15/25/27, guest memory on host huge pages), started on node 1, 4 or
+5, 3 runs of 40 s per start node, alternating with the kernel without
+this patch; time of the last copy. A copy takes 245 to 252 ms anywhere
+in the package of the memory and 393 to 442 ms on the other one. With
+the patch every run settled on node 0, within 1.6 to 2.7 s:
 
-For processes where each thread pins 1 GiB on node 0 or maps it from
-hugetlb and times 2^20 dependent loads through it starting from node 4,
-the table compares mainline with the whole series: median (range) of
-per-thread means over 3 alternating rounds of 25 s, cache-aware
-scheduling off; "worst" is the slowest thread. Copy loops over the same
-memory, bound by bandwidth, change by -14% to +0%, and hackbench with 16
-groups takes 0.957 s against 0.959 s. With cache-aware scheduling on,
-the medians change by -34%, -38%, -9% and -26% and the worst threads by
--49%, -36%, -43% and -42%, with 92-95% of run time on the package:
-
-                    before          after  median   worst  on package (%)
-  threads       chase (ms)     chase (ms)  change  change   before  after
-  pinned 4   211 (111-229)  122 (117-130)    -42%    -43%       31     96
-  pinned 8   212 (122-231)  142 (131-149)    -33%    -35%       41     94
-  hugetlb 4  126 (115-222)  115 (113-125)     -9%    -44%       62     96
-  hugetlb 8  132 (116-223)  124 (116-130)     -6%    -42%       61     92
-
-Cache-aware scheduling (CONFIG_SCHED_CACHE) aggregates the threads of a
-process in one LLC by their CPU time and steps aside for processes whose
-footprint exceeds the LLC; this series is about which node holds DRAM
-the task uses, typically gigabytes. They meet in can_migrate_task(),
-where migrate_strands_memory() is checked before migrate_degrades_llc().
-
-Tried and dropped:
-- Packing such tasks onto the memory node by allowing an imbalance up to
-  imb_numa_nr instead of NUMA_IMBALANCE_MIN. On top of this series it
-  leaves pointer chasing within 2% and makes copy loops 10-19% slower.
-- Clearing accessed bits of secondary MMUs instead of testing them: the
-  same placement and copy times (133 ms against 134 ms) when the L1
-  memory is backed by huge pages, but with a 4K-backed L1 copy rounds of
-  about 285 ms in the L2 guest took 406-841 ms every 2.5-4.8 s.
-- Device memory mappings (VM_IO/VM_PFNMAP, e.g. VFIO BARs) through a new
-  vm_operations_struct callback: implemented, not pursued.
-
-Limitations:
-- Measured in VMs only, on an AMD host; same-package remote latency
-  there is 5-13% over local.
-- Threads that share pinned memory cannot be told apart, so the samples
-  are split evenly: when each thread uses memory on a different node,
-  every thread gets the same mixed signal.
+                                 before          after  change
+  runs settled on node 0             0/9            9/9
+  runs ending off package            5/9            0/9
+  slowest run (ms)                   442            252    -43%
+  median run (ms)          393 (245-442)  247 (245-252)    -37%
 
 Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
-Qiliang Yuan (8):
-      sched/numa: Sample the accessed bits of pinned memory
-      sched/numa: Cover hugetlb mappings with accessed-bit sampling
-      sched/numa: Extend accessed-bit sampling to DAX mappings
-      mm/mempolicy: consult secondary MMUs when sampling accessed bits
-      sched/numa: Track whether the memory of a task can follow it
-      sched/numa: Keep tasks near memory that cannot follow them
-      sched/fair: Avoid pulling tasks away from memory that cannot follow them
-      sched/numa: Share sampled accesses between the threads of a process
+ include/linux/mm.h  |  2 ++
+ kernel/sched/fair.c | 28 +++++++++++++++-
+ mm/mempolicy.c      | 97 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 126 insertions(+), 1 deletion(-)
 
- include/linux/mm.h                   |   3 +
- include/linux/mm_types.h             |  10 ++
- include/linux/sched.h                |  11 ++
- include/linux/sched/numa_balancing.h |   1 +
- kernel/fork.c                        |   7 ++
- kernel/sched/fair.c                  | 218 ++++++++++++++++++++++++++++++++++-
- mm/mempolicy.c                       | 154 +++++++++++++++++++++++++
- 7 files changed, 400 insertions(+), 4 deletions(-)
----
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-change-id: 20261201-feat-numab-series-56b943ff20f5
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 040cff64381bf..d887d74d54975 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -5029,6 +5029,8 @@ void vma_set_file(struct vm_area_struct *vma, struct file *file);
+ #ifdef CONFIG_NUMA_BALANCING
+ unsigned long change_prot_numa(struct vm_area_struct *vma,
+ 			unsigned long start, unsigned long end);
++unsigned long numa_sample_range(struct vm_area_struct *vma, unsigned long start,
++				unsigned long end, unsigned long *node_pages);
+ #endif
+ 
+ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *,
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 8a55571b9719d..14a4a15ac2747 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -4290,6 +4290,9 @@ static void task_numa_work(struct callback_head *work)
+ 	struct vma_iterator vmi;
+ 	bool vma_pids_skipped;
+ 	bool vma_pids_forced = false;
++	unsigned long *node_pages = NULL;
++	unsigned long nr_sampled;
++	int nid;
+ 
+ 	WARN_ON_ONCE(p != container_of(work, struct task_struct, numa_work));
+ 
+@@ -4347,9 +4350,14 @@ static void task_numa_work(struct callback_head *work)
+ 	if (!pages)
+ 		return;
+ 
++	if (mm_flags_test(MMF_HAS_PINNED, mm))
++		node_pages = kcalloc(nr_node_ids, sizeof(*node_pages),
++				     GFP_KERNEL | __GFP_NOWARN);
+ 
+-	if (!mmap_read_trylock(mm))
++	if (!mmap_read_trylock(mm)) {
++		kfree(node_pages);
+ 		return;
++	}
+ 
+ 	/*
+ 	 * VMAs are skipped if the current PID has not trapped a fault within
+@@ -4468,6 +4476,12 @@ static void task_numa_work(struct callback_head *work)
+ 			end = ALIGN(start + (pages << PAGE_SHIFT), HPAGE_SIZE);
+ 			end = min(end, vma->vm_end);
+ 			nr_pte_updates = change_prot_numa(vma, start, end);
++			nr_sampled = 0;
++			if (node_pages)
++				nr_sampled = numa_sample_range(vma, start, end,
++							       node_pages);
++			if (nr_sampled)
++				vma_set_access_pid_bit(vma);
+ 
+ 			/*
+ 			 * Try to scan sysctl_numa_balancing_size worth of
+@@ -4522,6 +4536,18 @@ static void task_numa_work(struct callback_head *work)
+ 		reset_ptenuma_scan(p);
+ 	mmap_read_unlock(mm);
+ 
++	/* Account the sampled accesses as faults on the nodes of the pages. */
++	if (node_pages) {
++		for (nid = 0; nid < nr_node_ids; nid++) {
++			if (!node_pages[nid])
++				continue;
++			task_numa_fault(-1 & LAST_CPUPID_MASK, nid,
++					node_pages[nid],
++					nid == task_node(p) ? TNF_FAULT_LOCAL : 0);
++		}
++		kfree(node_pages);
++	}
++
+ 	/*
+ 	 * Make sure tasks use at least 32x as much time to run other code
+ 	 * than they used here, to limit NUMA PTE scanning overhead to 3% max.
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index ffe4e45cc97d1..d11c38828ee87 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -931,6 +931,103 @@ unsigned long change_prot_numa(struct vm_area_struct *vma,
+ 
+ 	return nr_updated;
+ }
++
++struct numa_sample_walk {
++	unsigned long *node_pages;
++	unsigned long nr_young;
++};
++
++static int numa_sample_pud_entry(pud_t *pud, unsigned long addr,
++				 unsigned long next, struct mm_walk *walk)
++{
++	/* Leave huge PUD mappings alone instead of having the walk split them. */
++	if (pud_leaf(pudp_get(pud)))
++		walk->action = ACTION_CONTINUE;
++
++	return 0;
++}
++
++static int numa_sample_pmd_entry(pmd_t *pmd, unsigned long addr,
++				 unsigned long next, struct mm_walk *walk)
++{
++	struct numa_sample_walk *sw = walk->private;
++	struct vm_area_struct *vma = walk->vma;
++	pte_t *start_pte, *pte, ptent;
++	struct folio *folio;
++	spinlock_t *ptl;
++
++	ptl = pmd_trans_huge_lock(pmd, vma);
++	if (ptl) {
++		pmd_t pmdval = pmdp_get(pmd);
++
++		folio = pmd_present(pmdval) ?
++			vm_normal_folio_pmd(vma, addr, pmdval) : NULL;
++		if (folio && folio_maybe_dma_pinned(folio) &&
++		    pmdp_test_and_clear_young(vma, addr, pmd)) {
++			sw->node_pages[folio_nid(folio)] += HPAGE_PMD_NR;
++			sw->nr_young += HPAGE_PMD_NR;
++		}
++		spin_unlock(ptl);
++		return 0;
++	}
++
++	pte = pte_offset_map_lock(walk->mm, pmd, addr, &ptl);
++	if (!pte)
++		return 0;
++	start_pte = pte;
++
++	for (; addr != next; pte++, addr += PAGE_SIZE) {
++		ptent = ptep_get(pte);
++		if (!pte_present(ptent))
++			continue;
++
++		folio = vm_normal_folio(vma, addr, ptent);
++		if (!folio || !folio_maybe_dma_pinned(folio))
++			continue;
++
++		if (ptep_test_and_clear_young(vma, addr, pte)) {
++			sw->node_pages[folio_nid(folio)]++;
++			sw->nr_young++;
++		}
++	}
++	pte_unmap_unlock(start_pte, ptl);
++	cond_resched();
++
++	return 0;
++}
++
++static const struct mm_walk_ops numa_sample_ops = {
++	.pud_entry	= numa_sample_pud_entry,
++	.pmd_entry	= numa_sample_pmd_entry,
++	.walk_lock	= PGWALK_RDLOCK,
++};
++
++/**
++ * numa_sample_range() - Sample accesses to memory that takes no hinting faults
++ * @vma: The VMA to sample.
++ * @start: Start of the range.
++ * @end: End of the range.
++ * @node_pages: Per-node counters, indexed by node id.
++ *
++ * Test and clear the accessed bit of pinned folios and add the pages found
++ * accessed to @node_pages for the node they reside on.
++ *
++ * Return: The number of pages found accessed.
++ */
++unsigned long numa_sample_range(struct vm_area_struct *vma, unsigned long start,
++				unsigned long end, unsigned long *node_pages)
++{
++	struct numa_sample_walk sw = { .node_pages = node_pages };
++
++	/*
++	 * Like the MGLRU page table walk, clear the accessed bits without flushing
++	 * the TLB: a stale TLB entry only hides some accesses until it is evicted,
++	 * and a flush here would interrupt every CPU running the mm.
++	 */
++	walk_page_range_vma(vma, start, end, &numa_sample_ops, &sw);
++
++	return sw.nr_young;
++}
+ #endif /* CONFIG_NUMA_BALANCING */
+ 
+ static int queue_pages_test_walk(unsigned long start, unsigned long end,
 
-Best regards,
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+2.43.0
 
