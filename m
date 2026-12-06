@@ -1,69 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796554933;
-	b=BR509r8WTqu4PkmcicKUCLI67JpHIPcR97CyHWsLr9bD7mcWeTpi8H71PdUnPOCP04Mw
-	 84nQpx0hyD9pk1L7nFqaUtPdaivkQUts4OfagA5dWPfboSjXtVFfEljjr7XD498mrFIHc
-	 gNER5H86Fdp+3TQhTpb6lnpJIAkoC9r8PVEyZ0BpPTtvbOnlbUVQ8fJRz0rS8MBLmCq9P
-	 ijonl9k9u8PvJxMeqilB8vgO/uJ7Mo1l07qqI+sWtI5cgpaZid24l2rOkQX3ziRngmi/7
-	 Z6PXEGVBCksLev2fX9L/+fdrhEbb2pBoBUPe5qKOVFRvs63xODeyCK6xMcZ/IUESx8w==
+	t=1796554982;
+	b=OZqsf8SQ//OMZzsKbOvPbs46er0dqZAeyeLEtVzTCyNaSP9sKYoHYWarjmb74PyhpdpK
+	 VpfBq3vi7IlC5LPQDs7iJ76V5M3AXhogIHywcJka7syKvJNJ7dLaATR+4h07+Y318epzL
+	 3VV4uibZBH2FI+oOEx/+IPXFRd4IOAatvkrz2epEAoqe9TNLRP20nGRM/O/JWxk7OGY/c
+	 +MJYCMs+TcE9BeXCvCQbbLOKAUWQ1b2uXcWWjwKwU/eVzVA5PUeaeTc1nNDUa6eYfJGmA
+	 edmXvBeWYP2/AXfhZdajyrO+tgnICs4ywB7jzbyPHXqZCXD8HWPhB3j91DbEKpa6Ccw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554933;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=j1YcKDmDvQ1Erzg+vcd/RQFexHkJjmX43eeVVYIBojY=;
-	b=Sqr/rjHvF18t/Q85ZDVVlrwZ4qsvGa/EZIA+vL/qtWOD1Tvb2Y9g12fuCnTW/MHB/uR9
-	 oA9XLjpxYqftIigE++/ZlCVPGr6+TQ/H0DXY9D87LJ+jQOt2MQQJ4wHTsrigSrODwmKFB
-	 BClhYIbeKBo8Fl8vtKXNTWgpG5YMagCFFNEKAbLyXQc9Cw78BqPlYvPMacwkqSm7/87Sm
-	 U+0tZkt6NN2W3RSejjmTBd6PrqcIxYS8vz/wTIh/Y42poAjDKkCtHST4T2jM9vpjERU9v
-	 bKK9kTy3uolkd5zEpzqFAwuDnh6fa8To/Utj/YtJU86QwD8scckF8H6aBkax5MWGkng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554982;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=RuYSpk9dFh/ouhKSMXcQtaY7TAxmvl2lYqNpQaBS4Iw=;
+	b=U4vb4NqEZIZzeuVM024MHDvECJ4diOABQ4jFNeZhYxCh512D7M+ubdDQSQoNXN2x3wjP
+	 fvRaNveYF+r1+FhzePxwjrtNUKh+zJOOlN7Yy+6mm44/THVP+9OwuuLEDFUK7SDLZDLjT
+	 FoM+inDBLsqHNOuC19/r17SR33j+esSuPX/PE5xxm4nLyecbr94cTmu9mhSVc5XmHTyYF
+	 qkSTmd3esmPSe6drcgGyb7Ef0UXaG9lI9y76eFeYhs5GMhxUj/P/HbMAH7MFiFtCH6DNI
+	 FfQaFqAQcMFMULXjQuD4z1vKP00/8oOIOzYbQM+Kq5CoN8swvzcSdVldspdA4x22V9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNJHqsIt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W3SKFTDC;
+	arc=none smtp.remote-ip=95.215.58.157
+Received: from mta1.migadu.com (out-157.mta1.migadu.com [95.215.58.157])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABD1606A31F;
-	Sun,  6 Dec 2026 11:02:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C060606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 11:02:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C060606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNJHqsIt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD89A1F0093B;
-	Sun,  6 Dec 2026 11:02:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796554932;
-	bh=j1YcKDmDvQ1Erzg+vcd/RQFexHkJjmX43eeVVYIBojY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aNJHqsItJvsisBMOZD1Si4WezAWYWfEcLZS938v2j7YcduPG9h1x5hAbvi5gJpMv/
-	 PwzQZNQaMqkDIpa/Yszc7ImM2oUkiWg8bszwCaaKf2Y99sOE3lz0EenqjfWhwWgKN1
-	 WO7iPUATtKTZ6iLAGT8rl1DrHBuXIxHjN3wlgG2rcTfdF7KATDZ76qL0tl3otVEWWQ
-	 MxgcaqrarNtp3PVhyRScOOtmxG3WcxPlB0X3FEl7dk/T73lLsuS6ojsvtecH4dzDd2
-	 EYt9gg2liwcn20qVk2fflnn1g3uHoXAGF053KUvWwYwF9vcOqA0jz9oftsxKk+/HFu
-	 vLuh1d3osrCWg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaA0P-00000007jbQ-3Lj5;
-	Sun, 06 Dec 2026 11:02:10 +0000
-Date: Sun, 06 Dec 2026 11:02:09 +0000
-Message-ID: <86o6aywu32.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Christopher Obbard <chris.obbard@oss.qualcomm.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	linux-efi@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC] efi/libstub: arm64: Disable pointer authentication on the ThinkPad X13s
-In-Reply-To: <20261205-wip-obbardc-qcom-x13s-nopauth-v1-1-913a21a18286@oss.qualcomm.com>
-References: <20261205-wip-obbardc-qcom-x13s-nopauth-v1-1-913a21a18286@oss.qualcomm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W3SKFTDC
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ojBNP+oUVImMkBSMHs9Mzhky9a7bNANtiD6H+EuQ5uk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796554978; v=1; x=1797159778;
+ b=W3SKFTDCOOD7eAXgoN+Djh+Xc7JcswkUz+Vj0i/PJXWl/Pmf5qPqaG7RUg3LsZrAqemyLMEg
+ QMm4WiAIReMTIHW+isBz7ugiKJd12qmFzvBcnXsq05HoC8QFROXX6Y8zdv950HyGAbG8Z30qpN6
+ 62BOTmIc9X4KQIbD5fhsq59M=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a69ff099756f32bd;
+	Sun, 06 Dec 2026 11:02:58 +0000
+X-Mizu-Trace-ID: a69ff099756f32bd
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 6 Dec 2026 19:02:52 +0800
+From: Peng Fan <peng.fan@linux.dev>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH] virtio: reset the device when probe fails
+Message-ID: <axVA3PHCzLGm7jux@fedora>
+References: <20261205-virtio-reset-v1-1-c2203390b005@nxp.com>
+ <20261205073228-mutt-send-email-mst@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,70 +67,166 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: chris.obbard@oss.qualcomm.com, ardb@kernel.org, ilias.apalodimas@linaro.org, andersson@kernel.org, johan@kernel.org, linux-efi@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261205073228-mutt-send-email-mst@kernel.org>
 
-On Sat, 05 Dec 2026 18:50:43 +0000,
-Christopher Obbard <chris.obbard@oss.qualcomm.com> wrote:
-> 
-> The Lenovo ThinkPad X13s (sc8280xp) firmware appears not to let the
-> kernel use pointer authentication, and the kernel is not known to boot
-> if it tries. Today every user has to know to add arm64.nopauth to the
-> command line, and the X13s wiki, the Ubuntu X13s GRUB settings and the
-> Debian installation guide all tell them to. This is still the case with
-> BIOS 1.67 (N3HET95W) and 1.68 (update N3HUJ26W), the latest at the time
-> of writing.
-> 
->   ARM Pointer authentication is not working (needs firmware fixes,
->   disabled via kernel commandline).
-> 
-> The stub can already identify the machine from SMBIOS in
-> check_platform_features(), but has no way to pass an option on to the
-> kernel. Add efi_quirk_cmdline, which check_platform_features() can set,
-> and put it in front of the command line before the kernel is booted.
-> On arm64 the command line goes into /chosen/bootargs, which the early
-> idreg override code reads, so this works for options such as
-> arm64.nopauth that have to take effect before the kernel proper
-> starts. The options go first, because anything after "--" is passed
-> to init. If the new command line cannot be allocated, warn and boot
-> with the original one.
-> 
-> Set it to arm64.nopauth on the X13s, identified by a manufacturer of
-> "LENOVO" and a family of "ThinkPad X13s Gen 1" in the SMBIOS type 1
-> record, as reported by the 21BX, 21BY and 4810 machine types. Check
-> the record length before reading the family field, which older SMBIOS
-> versions do not have. Only do it when the kernel is built with pointer
-> authentication support, since the option does nothing otherwise.
+On Sat, Dec 05, 2026 at 07:35:04AM -0500, Michael S. Tsirkin wrote:
+>On Sat, Dec 05, 2026 at 06:27:26PM +0800, Peng Fan wrote:
+>> From: Peng Fan <peng.fan@nxp.com>
+>> 
+>> A driver probe can fail after the transport has already enabled the
+>> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
+>> modern delete path does not clear it, so a failed probe leaves the queues
+>> enabled. Because register_virtio_device()'s reset is not repeated on a
+>> later sysfs bind,
+>
+>what is a sysfs bind?
 
-I think there is a misunderstanding about the purpose of the override
-command line options. They *are* the mitigation for indigent firmware,
-and should never be added by the kernel itself, stub or otherwise.
+It is something below:
+ret = writef("/sys/bus/virtio/drivers/virtio_probe_test/bind", "%s\n", dev);
 
-The manufacturer could easily fix their FW and be done with it (in
-most cases, this is a single bit to flip in SCR_EL3), but decided
-against it. This is their call, but I can't see why it should be the
-kernel's job to paper over this. And if they decided to fix it
-tomorrow, we'd have to add some more tracking to allow the feature.
+>
+>> setup_vq() then rejects the still-enabled queue and the
+>> device can never be bound again.
+>> 
+>> Reset the device in virtio_dev_probe()'s error path before marking it
+>> FAILED, so a failed probe leaves the device in a clean state for rebind.
+>> 
+>> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+>> ---
+>> A driver probe can fail after the transport has already enabled the
+>> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
+>> modern delete path does not clear it, so a failed probe leaves the queues
+>> enabled. Because register_virtio_device()'s reset is not repeated on a
+>> later sysfs bind,
+>> setup_vq() then rejects the still-enabled queue and the
+>> device can never be bound again.
+>> Reset the device in virtio_dev_probe()'s error path before marking it
+>> FAILED, so a failed probe leaves the device in a clean state for rebind.
+>
+>why is this repeated?
 
-Do you see how this completely fails to scale? Because this is not
-only this particular Lenovo laptop. It is *all* Qualcomm machines,
-which have varying degrees of broken firmware (pauth for all pre-X1
-implementations, cntpoff for X1, and I'm willing to bet my own weight
-in cheese that we will get something on X2 in the coming weeks).
+Hope I not missunderstand. If you are asking a repeated reset, the reset in
+register_virtio_device() happens only when the virtio device is first registered:
+/* in register_virtio_device() */
+virtio_reset_device(dev);
+...
+device_add(&dev->dev);   /* triggers the initial probe */
 
-At the end of the day, this is about vendors acting irresponsibly, and
-the user should know about that. Forcing them to insert the override
-serves as a reminder that they are using a sub-par machine, and that
-they can make their money talk next time they decide to buy something
-to run Linux on.
+A later sysfs bind does not re-run register_virtio_device(); it goes through
+driver_probe_device() -> virtio_dev_probe() only. So if the first probe failed
+after virtio_find_vqs() left queue_enable set, the next bind has no reset to
+clear it.
 
-Thanks,
+The added reset is only in virtio_dev_probe()’s error path, so it is not on
+the normal bind path and not repeated per bind - it runs once when a probe
+fails. Successful probes are unchanged.
 
-	M.
+Maybe the commit message wording is confusing.
 
--- 
-Without deviation from the norm, progress is not possible.
+BTW: Sashiko reported an issue in current patch, I think I may need to update
+patch as below(not tested):
+
+--- a/drivers/virtio/virtio.c
++++ b/drivers/virtio/virtio.c
+@@ -274,6 +274,21 @@ static int virtio_dev_probe(struct device *_d)
+ 	u64 device_features;
+ 	u64 driver_features;
+ 	u64 driver_features_legacy;
++	unsigned int status;
++
++	/*
++	 * Driver initialisation must start from a freshly reset, acknowledged
++	 * device. A previous probe may have failed and
++	 * left VIRTIO_CONFIG_S_FAILED set: FAILED is sticky, only a reset
++	 * clears it. The device may also have been unbound without being
++	 * reset. Start over in both cases -- the reset additionally clears
++	 * any queue_enable left behind by the failed probe.
++	 */
++	status = dev->config->get_status(dev);
++	if (status != VIRTIO_CONFIG_S_ACKNOWLEDGE) {
++		virtio_reset_device(dev);
++		virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
++	}
+ 
+ 	/* We have a driver! */
+ 	virtio_add_status(dev, VIRTIO_CONFIG_S_DRIVER);
+@@ -362,6 +377,18 @@ static int virtio_dev_probe(struct device *_d)
+ 	return 0;
+ 
+ err:
++	/*
++	 * Reset the device so a failed probe does not leave enabled queues
++	 * behind (virtio-pci queue_enable can only be cleared by reset),
++	 * which would otherwise make a later rebind fail in setup_vq().
++	 */
++	virtio_reset_device(dev);
++	/*
++	 * Status is 0 after the reset: re-acknowledge before flagging the
++	 * failure, otherwise the status field jumps straight from 0 to
++	 * FAILED and the next probe has to build on an unacknowledged,
++	 * failed device.  Same order as virtio_device_restore_priv().
++	 */
++	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
+ 	virtio_add_status(dev, VIRTIO_CONFIG_S_FAILED);
+ 	return err;
+ }
+
+>
+>> 
+>> My test code as below, two parts: a test ko, and a userspace program.
+>> 
+>> ---------------Driver-------------------------
+>> // SPDX-License-Identifier: GPL-2.0
+>> 
+>> static bool fail_first = true;
+>> 
+>> static int vpt_probe(struct virtio_device *vdev)
+>> {
+>> 	struct virtqueue_info info = {
+>> 		.name = "vptest",
+>> 		.callback = NULL,
+>> 	};
+>> 	struct virtqueue *vq;
+>> 	int ret;
+>> 
+>> 	ret = virtio_find_vqs(vdev, 1, &vq, &info, NULL);
+>> 	if (ret) {
+>> 		pr_err("VTTEST find_vqs failed: %d\n", ret);
+>> 		return ret;
+>> 	}
+>> 
+>> 	virtio_device_ready(vdev);
+>
+>This is the bug, is it not?  If you call virtio_device_ready you must
+>reset?
+
+ah, right. That test hook was only a minimal trigger for the core error path,
+not a model of correct driver behavior, so I've dropped it.
+
+A real path in virtio_input:
+
+err = virtinput_init_vqs(vi);        /* find_vqs(): queue_enable = 1 */
+...
+vi->idev = input_allocate_device();  /* can fail */
+if (!vi->idev) {
+    err = -ENOMEM;
+    goto err_input_alloc;
+}
+...
+err_input_alloc:
+    vdev->config->del_vqs(vdev);     /* no reset */
+
+On modern virtio-pci, del_vqs() does not clear queue_enable, so a later bind
+fails in setup_vq().
+
+I replaced my test with a failslab reproducer that fails
+input_allocate_device() in the real virtio_input driver.
+
+Hope it is clear now.
+
+Thanks
+Peng
