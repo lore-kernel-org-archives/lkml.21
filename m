@@ -1,102 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796588111;
-	b=toDN8+qM/YL0IQzNIPOyMyITqkx3l1CULaSnu2C8cZRXnjt4ZgYTGGhACvKNjnZsEg91
-	 Gbj9gwAtGjOGAr6Jf8V0iAlq8rjfXPkqs2dbyQs/d9RARKGKw5WEgI9puZBT62XAasLB9
-	 HYTWxCalF5zeRGaB8+EQ/a2ITs3733PCR1oVbfuKZKiaFsRYN6y/m+GIDFgq3Zgm7AA82
-	 7RwN/A/B2nREemZ8jGiBoY86ub9UJaFREd3HmrAaBb/C4OkcP6NHamwUJI0zWDUV6T/X0
-	 Mg6HG+6lGh9arRYumJsh4oQUj+mQKS55RRhzZFkJ+i55UAfKKMG/YnPniWVDqA+Cjrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588111;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nu1K7G2E3v286kT+ltQZOUEuwXcbnL48XE8Xo9+5bGY=;
-	b=gJrG6twTAdmlBsGCyuU4W+257tb7O3f3IcItHipt/MI+KXsQb0je/JsllTy5eefkwlbD
-	 hvxGtAS6iwUHlp/7XbMwueRJSJs0hLecyMTDpkUrAceskXDoBblS+1Z2RovaP4+K5BTxc
-	 KMUPvvLQJt3aS6nma9KKbWlB/mg3qeRod1RDVURdwYXGpGSzziH3MtPOG+Qv/RbGNUILk
-	 Y6SXuAXGCOJFmGk09j52nJmy4oYXuz9suzUButiWBAFruygnmu5oaAv5GpP36Dc5p4SAU
-	 yC3z79cX5jbQqJNda/6G30QIwxbwK4x40HDLzQgDN8+m0M0cT+jFpgnr5mAB/Pt/EXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RujjDrlg;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796588137;
+	b=Ma5q3ifTNjVXBI3krYCpjcMN41i+NDxXxOjqPQgSGJHnZtUj+JQoXw1b9GkCtZo1MxR5
+	 amUXO4zlKrY/v60pf2KQyOFOoJVbAtIGTOSfBCYEG/+QGn4c5yL1j7edP+5+wipMYjHpd
+	 sHkDmILt95oyb0/KaJhfXPAvgXoEdMBNP7vlpAxXJXFy1s9e44pzu2dfRbQBGOzokPxW7
+	 czid8jm/yEjegfnGjr+GJcjG7rV4eqigVbI78aCcwxKiplcFagDekm/fwPxXCDPK0tSfM
+	 nRfQMa8SmfbqvkBHbN33MuefUuP8j7XefVVTJfh2WL5cd6EeaY3mis7nGJ9mBrkaWPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588137;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=4P9YS+0fr8lSsKIw3MPzYYj4L3FoEX2S4NY16FqDWbA=;
+	b=PscGTas/3uYC5URVea3H+8yBIXzDo9E/3a5BNp9adlYHJbIUOZLXyhYPlQn0JKdElPEI
+	 V0MMPeAJaVLXRYlMaMbfe+INo4fwzZS9xrbV3E0fREWwJqAm4RHWCWobCU7N/7GxDxpNr
+	 MwCl8wjc8ExO4y2efSxiWkfjluwYItaANTzb97pzc0ijVmAePW4ntxpEHJ8713btJiVvi
+	 CxsNcok5X4N3kWooAubeStTYlrGuBsR8ZdXS1HWmb84285WeNQvPIkBSTWvWLeWgp3Pum
+	 GayJVtt0jeaJawyOlTHt640qKk5NbALoj0xkk4PSkjC44SMWI9LOUDPRIR/meh6Q+2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jxq0Xj+l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6549606A31F;
+	Sun,  6 Dec 2026 20:15:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jxq0Xj+l
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796588136;
+	b=o8u62x6apNj/oVN3Qy8gleVV/6RZZL4USTh11yxSw0s8IF1tqVfYNXqEpd1+7b3/gpJj
+	 VrO0jDiV1PWCg49WdKxKWPlArhpdx8uwyAMNJdf+tJOIU3GNDGXoCHTy2ER8p/oU64HcR
+	 dPlJl+B2PMt1DxKl/IzQUk5e4pr0m0X0FDchwLucqS7/8sWg//+XJoqRO5pg5yvHQVRTv
+	 GfHNvET2CsgoG+mdZetGtwIKp6mXseIssanMXnsnOYbwl7LiX6MA1xwlt7OBPkA4aoUeR
+	 Z0ODqhfCeZZ29L+4o57fh2GPZuM25igstgdPfkuHITLRSi/Y/d+MY93CK7QSSYw/Adw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796588136;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=4P9YS+0fr8lSsKIw3MPzYYj4L3FoEX2S4NY16FqDWbA=;
+	b=jtUvgbxq14IYUCscjKdO3ncmMgVaPfGGxfxDUaKiWJRV5u29jAVAc4YTB7KIehOX8csf
+	 TWJQp3nNP6luLbXu0oJXN+om54yFAZMbuMLOZ2A202wxZTXNSV8cRBkhjx1lQh1j8aAxS
+	 BJe95YoyUKDLwHLTNTUgRlmc5NQG8VdA2Rp1onYWsYbl4mL7h6uAyGuU43/35LAuLzS00
+	 96Tf1RxyIEWxPWP6XgJMXYqzRFGCjmXqxInXwcP8zwzNNaGtndtExNutap22wvG4B6igz
+	 W8c18l4sjXmglQyyTUE1dz/HEByi/YIMVALaNYsuTxjEmuGdIybIRtxMRa5API7iJXQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03FA4606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 20:15:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03FA4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RujjDrlg
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386c71feeeaso3398665eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 12:15:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796588110; x=1797192910; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nu1K7G2E3v286kT+ltQZOUEuwXcbnL48XE8Xo9+5bGY=;
-        b=RujjDrlg9PafFbDYRCeU1Za3ksw0AppI921XtcZqE2wcqgzYtfrXtvLEFx9e8lddLE
-         GYPkxHQhcAASVOsGpGoClOKexQSTOXEOeTXy7qT4moMClkOyFdMKU6ubvAw97rVekaLL
-         snyPAdxpVeSCcQaayFL1un+EHwQQPAmHIiVXemkuDRFlxxyYOudw1k1747/YxyEyQ8mi
-         EuDToiNTnOKc5zzLnneLtJFjin3wUKSUG2ZoazoftkBxXomYgy3tQNSZ/TZGBpdZ8m+Q
-         qCXRcGzVtKYlP8woUScSqZEkftS1EWqZMFaNK4TY1VOL7RPniyeg2X/crDxtsp5YOnGz
-         sBvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796588110; x=1797192910;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nu1K7G2E3v286kT+ltQZOUEuwXcbnL48XE8Xo9+5bGY=;
-        b=MoUw1hHyUayp+ARv9acTiKmwMQg3Le18l56Tp5TwJNMKlIfTX+gbVLA/l3bjq+d7QG
-         dAyMpRSwZtobhjs+mgQTP9ZV6nzCMOoWKmDDjPryrVcQ05T4wStNJR0AfAdIczmD4T7Q
-         BeGJ/C833bFT7Cvz7mjacm35NMNaMHChzvwWq3Unbz5WfUyyVgUcNfFxlCGyNirDD+mF
-         UMiA3Cq5TLPckjzMdLSlbyaRm+S3qdxRYDwQQDLKf+CJkEaO5IN9sHAHR6tbtLlKs55e
-         xLrzLZfdI1+6fpS0t/L1uKXs2X7iJpQYUUG+6t1/7y1b8Rb6A2J44m9yfHRaFZg1tyAO
-         9Bag==
-X-Forwarded-Encrypted: i=1; AL+hErHaEqdbBhWYMvNgxX8m9BELgklc5LTVDiui1hjavFpmqvG3nqSitX+c1VrvGIijHKp9iMye8X1tbY5JHVs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbEwmInzSmnJzvCipWWr/6Rdxf36hlmUUYjmgljE56Je9NsAqj
-	MCh2IuHaKD734L4JpMOb+6w216ll3XnUoooKpNZRc3gz3kim9p74Ftb2vPZPtNLL
-X-Gm-Gg: AZFdTZcoatQMpuHccLXEbUSKbVZoeRccVhr1JU2BmgRcD5SqY2UCNvMeBjQVwockG0u
-	HLpEnVCqAkCyUGYZWJwvJvYtwNYhKdHvQQTaIjZMmBFpVVU0EQX1X3+vhISpeiKgOrH4uXnmV77
-	sf98imd7WrIRbiJGaWtIZK/Eaz/yQdiijN8Cfec4KJa/9FmZwJvuHJikjmUaxYbp5Tyzw5A3FnB
-	iEVpPdr9QNDzKWKk1vvmbXRZxYxsyX0TXfYh65Op6T4jfWUjBbfaINbBLSqx4KPzsbdCPs753gk
-	JZd8fgD/uC0ccAAyX84CEnpkh1JxfCwE/tTzuVUVqKiWwD2dSfVwG8W+vP1pjDWTFxnXpTZiCv4
-	vMqhdxmhSuFLQe1OGkfjiRIIeDFiWhNpmGHQRtOUw4FPIBGHLoaQie7D+h7Nf9k0CPZuQ2mlsTQ
-	SwqTJNO/So8LYyIZDW73xLHVPCO/FXZz2g0CVRgiI5tI8sZqhBuoKCawgyqAyjH8B/WWYzkfZFi
-	pzOSO0vK9DnpwN7kOqJvulXcIApoMdJLp/PJVmgiHu2q0Jo0Zli4BFEt7yQ18gqg/B/7UtrqLPi
-	POMPrGPdeCdSvUca8sLyEh37zz7lvwASogQLlA==
-X-Received: by 2002:a05:7301:1804:b0:376:203e:7d7b with SMTP id 5a478bee46e88-38752015b25mr8846740eec.2.1796588109943;
-        Sun, 06 Dec 2026 12:15:09 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm37576780eec.19.2026.12.06.12.15.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 12:15:09 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	nouveau@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH v6 2/2] drm/nouveau/dispnv50: read back hardware mode timings on probe
-Date: Sun,  6 Dec 2026 17:14:57 -0300
-Message-ID: <20261206201457.19052-3-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206201457.19052-1-muniquefeitoz4@gmail.com>
-References: <20261206180008.3847-1-muniquefeitoz4@gmail.com>
- <20261206201457.19052-1-muniquefeitoz4@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id EDA0E1F0092B;
+	Sun,  6 Dec 2026 20:15:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796588136;
+	bh=4P9YS+0fr8lSsKIw3MPzYYj4L3FoEX2S4NY16FqDWbA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Jxq0Xj+l6AhZ4sD66KDY08z37yNqspSwzxtD14L0KL3LSijZHUAOUOQ3Aq54HeCDe
+	 BjJOpgxyRSX5O5uqj9jQp0MrUMQnXnt8tnz6AN5JabVxDvQXl4ZJy5zKhu0KLgXjVb
+	 rcXWZRiG6RQB0c1fVoQxkTQwKo8yrDYG7C1p1arbAvqtLRumjJDl+tgw4M0Md284rV
+	 aiuNoE5XQcwTN2ObVr1X43fNCmoDmfSBQ16jsfpIEzhm7jwWuNHGtjjl7WstWkLT0W
+	 a7z7kwcS9k8fKRijlI6x50RAObmnO0MFFhbnEgGxeA2XWbMNu+00RYJ1+A6pAkMlgI
+	 AqA4t608Q/hdw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5968250908;
+	Sun,  6 Dec 2026 20:15:35 +0000 (UTC)
+From: John-Michael Mulesa via B4 Relay <devnull+jmulesa.gmail.com@kernel.org>
+Subject: [PATCH net-next v2 0/2] net: phy: realtek: add the mass production
+ RTL8251B
+Date: Sun, 06 Dec 2026 15:14:51 -0500
+Message-Id: <20261206-rtl8251b-v2-0-754bb4264ad0@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,315 +84,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrDIBAF0KsMf62gA5HUq4QuopmmA8UGlSKE3
+ D3Qd4B3oklVaYh0ospPm34LIrEh5PdadrG6IRLYcfDsgq39M/Pkk12ddynnR8hpgyEcVV46/tW
+ CIt0WGR3P67oBQpySF2QAAAA=
+X-Change-ID: 20261206-rtl8251b-a010bcc96cbd
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Daniel Golle <daniel@makrotopia.org>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, John-Michael Mulesa <jmulesa@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796588135; l=1760;
+ i=jmulesa@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=zvd+8qxGufwrKC2+dU9v9zdpWdL4zrsR4lllv/K80Uk=;
+ b=gwytUxH/8C71EKj0ea/MZgSrhesR9HmqfjyaKhotl8kT+Dp78xgjKyAZ/Nfve/13toIv0E1Qf
+ 01b9qANwibOAKUsInIr4PkuNm+z5UNKxe8xKxJ9D3D5cQdzk8LQfcTi
+X-Developer-Key: i=jmulesa@gmail.com; a=ed25519;
+ pk=hDIT5BRaH6tSc8yLh0uxKDfmJnrTP69RaxfO3tW+YME=
+X-Endpoint-Received: by B4 Relay for jmulesa@gmail.com/20261206 with
+ auth_id=1769
+X-Original-From: John-Michael Mulesa <jmulesa@gmail.com>
+Reply-To: jmulesa@gmail.com
 
-When inheriting an active firmware display output in
-nv50_display_read_hw_or_state(), reconstruct the CRTC's mode and
-adjusted_mode from the head state reported by nvif_head_state(),
-install mode_blob via drm_atomic_set_mode_for_crtc(), initialize the
-timestamping constants and enable vblank handling. A commit that does
-not modeset and runs before the first modeset therefore no longer sees
-a zero dotclock.
+The driver matches the PHY ID 0x001cc862 as the RTL8251B. Realtek's SDK
+driver names that ID RTL8251BE, an engineering sample, and gives the
+mass production RTL8251B the ID 0x001cc86a. Patch 1 renames the
+existing driver to RTL8251BE, patch 2 adds the production RTL8251B as a
+Clause 45 PHY.
 
-Fill in the private head atom the way nv50_head_atomic_check() would for
-a modeset (raster timings, view, sync polarities, OR depth and bpc), so
-that later commits that don't modeset don't push zeroed state to the
-hardware. The depth is taken from the head itself rather than from the
-connector, whose display_info and DP link parameters are not valid yet
-this early in probe. Interlaced rasters and the fixed VGA clocks are
-handled, and the readout is validated so that the timestamping
-constants and the vertical blanking duration cannot overflow.
+Tested on a Sirivision SR-S5G3008 (RTL9303 switch with eight RTL8251B)
+running OpenWrt's 6.18 kernel with both patches backported. All eight
+PHYs report 0x001cc86a in MMD 1 and bind to the new driver. On the
+connected port the link came up at 5 Gbit/s, and at 2.5 and 1 Gbit/s
+with the advertisement limited through ethtool, and passed ping traffic
+at each speed. I have no hardware reporting 0x001cc862, so the rename
+itself is only build-tested (W=1).
 
-If the readout fails, don't mark the head active and release the OR that
-was inherited, instead of leaving an enabled CRTC without a mode blob.
-Skip the readout when armh->state.active is already set on cloned
-firmware heads.
+Both patches were written with the help of an AI coding assistant
+(Claude, claude-opus-5-5), which also compared the IDs against
+Realtek's SDK driver, ran the tests and drafted the changelogs. I
+reviewed the result.
 
-Also program HEAD_SET_HEAD_USAGE_BOUNDS for all heads at init on
-Volta through Ada, as is already done on Blackwell. It was only pushed
-as part of a modeset, but with an inherited mode the first commit can
-use the cursor or the output LUT without one.
+Changes in v2:
+- Patch 2: clear devices-in-package bit 0 in probe, so that phylib
+  doesn't restart autonegotiation through Clause 22 (Sashiko)
+- Patch 2: mention the host SerDes and the testing in the changelog
+  (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261201203114.1274260-1-jmulesa@gmail.com
 
-Fixes: 1b477f42285e ("drm/nouveau/kms: Add INHERIT ioctl to nvkm/nvif for reading IOR state")
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
 ---
- drivers/gpu/drm/nouveau/dispnv50/corec37d.c |  16 ++-
- drivers/gpu/drm/nouveau/dispnv50/corec57d.c |  17 ++-
- drivers/gpu/drm/nouveau/dispnv50/disp.c     | 142 +++++++++++++++++++-
- drivers/gpu/drm/nouveau/dispnv50/head.c     |   2 +-
- drivers/gpu/drm/nouveau/dispnv50/head.h     |   2 +
- 5 files changed, 173 insertions(+), 6 deletions(-)
+John-Michael Mulesa (2):
+      net: phy: realtek: rename the 0x001cc862 PHY to RTL8251BE
+      net: phy: realtek: add support for the RTL8251B 5Gbps PHY
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-index 83eec2f091f02e..80f6f694f9a293 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-@@ -128,10 +128,13 @@ static int
- corec37d_init(struct nv50_core *core)
- {
- 	struct nvif_push *push = &core->chan.push;
-+	const unsigned long head_mask = core->disp->disp->head_mask;
- 	const u32 windows = 8; /*XXX*/
-+	const u32 heads = hweight_long(head_mask);
- 	int ret, i;
- 
--	if ((ret = PUSH_WAIT(push, 2 + windows * 5)))
-+	ret = PUSH_WAIT(push, 2 + windows * 5 + heads * 2);
-+	if (ret)
- 		return ret;
- 
- 	PUSH_MTHD(push, NVC37D, SET_CONTEXT_DMA_NOTIFIER, core->chan.sync.handle);
-@@ -153,6 +156,17 @@ corec37d_init(struct nv50_core *core)
- 			  NVDEF(NVC37D, WINDOW_SET_WINDOW_USAGE_BOUNDS, UPSCALING_ALLOWED, FALSE));
- 	}
- 
-+	/* Head usage bounds must be in place before anything that uses the
-+	 * cursor or output LUT is pushed, which can happen from a commit that
-+	 * doesn't modeset (eg. on a head inherited from firmware).
-+	 */
-+	for_each_set_bit(i, &head_mask, sizeof(head_mask) * 8) {
-+		PUSH_MTHD(push, NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS(i),
-+			  NVDEF(NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS, CURSOR, USAGE_W256_H256) |
-+			  NVDEF(NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS, OUTPUT_LUT, USAGE_1025) |
-+			  NVDEF(NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS, UPSCALING_ALLOWED, TRUE));
-+	}
-+
- 	core->assign_windows = true;
- 	return PUSH_KICK(push);
- }
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/corec57d.c b/drivers/gpu/drm/nouveau/dispnv50/corec57d.c
-index 39be576eadcb79..e56f31af2a62ea 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/corec57d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/corec57d.c
-@@ -31,10 +31,13 @@ static int
- corec57d_init(struct nv50_core *core)
- {
- 	struct nvif_push *push = &core->chan.push;
-+	const unsigned long head_mask = core->disp->disp->head_mask;
- 	const u32 windows = 8; /*XXX*/
-+	const u32 heads = hweight_long(head_mask);
- 	int ret, i;
- 
--	if ((ret = PUSH_WAIT(push, 2 + windows * 5)))
-+	ret = PUSH_WAIT(push, 2 + windows * 5 + heads * 2);
-+	if (ret)
- 		return ret;
- 
- 	PUSH_MTHD(push, NVC57D, SET_CONTEXT_DMA_NOTIFIER, core->chan.sync.handle);
-@@ -55,6 +58,18 @@ corec57d_init(struct nv50_core *core)
- 			  NVDEF(NVC57D, WINDOW_SET_WINDOW_USAGE_BOUNDS, UPSCALING_ALLOWED, FALSE));
- 	}
- 
-+	/* Head usage bounds must be in place before anything that uses the
-+	 * cursor or output LUT is pushed, which can happen from a commit that
-+	 * doesn't modeset (eg. on a head inherited from firmware).
-+	 */
-+	for_each_set_bit(i, &head_mask, sizeof(head_mask) * 8) {
-+		PUSH_MTHD(push, NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS(i),
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, CURSOR, USAGE_W256_H256) |
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, OLUT_ALLOWED, TRUE) |
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, OUTPUT_SCALER_TAPS, TAPS_2) |
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, UPSCALING_ALLOWED, TRUE));
-+	}
-+
- 	core->assign_windows = true;
- 	return PUSH_KICK(push);
- }
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index e91130f93db670..64360a788e1e3f 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -38,6 +38,7 @@
- #include <drm/display/drm_scdc_helper.h>
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_atomic_uapi.h>
- #include <drm/drm_edid.h>
- #include <drm/drm_eld.h>
- #include <drm/drm_fixed.h>
-@@ -2685,6 +2686,132 @@ nv50_display_fini(struct drm_device *dev, bool runtime, bool suspend)
- 		cancel_work_sync(&drm->hpd_work);
- }
- 
-+static int
-+nv50_head_read_hw_mode(struct drm_crtc *crtc, struct nv50_head_atom *armh)
-+{
-+	struct drm_display_mode mode = { };
-+	struct nvif_head_state hw;
-+	u32 vtotal, vdisplay;
-+	u32 hsync_start, hsync_end, vsync_start, vsync_end;
-+	u64 clock, frame_size;
-+	int ret;
-+
-+	ret = nvif_head_state(&nv50_head(crtc)->base.head, &hw);
-+	if (ret)
-+		return ret;
-+
-+	/* Interlaced rasters are programmed as (2 * field vtotal) + 1 lines,
-+	 * with all other vertical values in field units.
-+	 */
-+	if (hw.interlaced) {
-+		if (hw.vtotal <= 1 || !(hw.vtotal & 1))
-+			return -EINVAL;
-+		vtotal = (hw.vtotal - 1) / 2;
-+	} else {
-+		vtotal = hw.vtotal;
-+	}
-+
-+	if (!hw.htotal || !vtotal || !hw.hz ||
-+	    hw.hblanks <= hw.hblanke || hw.vblanks <= hw.vblanke ||
-+	    hw.hblanks >= hw.htotal || hw.vblanks >= vtotal ||
-+	    hw.hblanke + 1 >= hw.htotal || hw.vblanke + 1 >= vtotal)
-+		return -EINVAL;
-+
-+	vdisplay = hw.vblanks - hw.vblanke;
-+
-+	/* nv50_head_atomic_check_mode() needs at least two lines of vertical
-+	 * blanking to compute a non-negative blanking duration.
-+	 */
-+	if (vtotal < vdisplay + 2)
-+		return -EINVAL;
-+
-+	hsync_start = hw.htotal - hw.hblanke - 1;
-+	hsync_end = hsync_start + hw.hsynce + 1;
-+	vsync_start = vtotal - hw.vblanke - 1;
-+	vsync_end = vsync_start + hw.vsynce + 1;
-+
-+	if (hsync_end > hw.htotal || vsync_end > vtotal)
-+		return -EINVAL;
-+
-+	/* drm_calc_timestamping_constants() uses signed 32-bit arithmetic. */
-+	clock = DIV_ROUND_CLOSEST_ULL(hw.hz, 1000);
-+	frame_size = (u64)hw.htotal * vtotal;
-+	if (!clock || clock > INT_MAX || frame_size > INT_MAX ||
-+	    div_u64(frame_size * 1000000ULL, clock) > INT_MAX)
-+		return -EINVAL;
-+
-+	mode.hdisplay = hw.hblanks - hw.hblanke;
-+	mode.hsync_start = hsync_start;
-+	mode.hsync_end = hsync_end;
-+	mode.htotal = hw.htotal;
-+
-+	if (hw.interlaced) {
-+		mode.vdisplay = vdisplay * 2;
-+		mode.vsync_start = vsync_start * 2;
-+		mode.vsync_end = vsync_end * 2;
-+		mode.vtotal = hw.vtotal;
-+		mode.flags |= DRM_MODE_FLAG_INTERLACE;
-+	} else {
-+		mode.vdisplay = vdisplay;
-+		mode.vsync_start = vsync_start;
-+		mode.vsync_end = vsync_end;
-+		mode.vtotal = vtotal;
-+	}
-+
-+	if (hw.sync_valid) {
-+		mode.flags |= hw.nhsync ? DRM_MODE_FLAG_NHSYNC : DRM_MODE_FLAG_PHSYNC;
-+		mode.flags |= hw.nvsync ? DRM_MODE_FLAG_NVSYNC : DRM_MODE_FLAG_PVSYNC;
-+	}
-+	mode.clock = clock;
-+	mode.type = DRM_MODE_TYPE_DRIVER;
-+	drm_mode_set_name(&mode);
-+	drm_mode_set_crtcinfo(&mode, CRTC_INTERLACE_HALVE_V | CRTC_STEREO_DOUBLE);
-+
-+	ret = drm_atomic_set_mode_for_crtc(&armh->state, &mode);
-+	if (ret)
-+		return ret;
-+
-+	drm_mode_copy(&armh->state.adjusted_mode, &mode);
-+	nv50_head_atomic_check_mode(nv50_head(crtc), armh);
-+
-+	armh->view.iW = mode.hdisplay;
-+	armh->view.iH = mode.vdisplay;
-+	armh->view.oW = mode.hdisplay;
-+	armh->view.oH = mode.vdisplay;
-+
-+	/* Take the output depth from what the head is actually scanning out
-+	 * rather than from the connector, whose display_info and DP link
-+	 * parameters are not yet valid this early in probe.  Heads before
-+	 * GF119 don't report a depth: assume 8bpc and leave the OR depth to
-+	 * be set by the encoder.
-+	 */
-+	switch (hw.depth) {
-+	case 30:
-+		armh->or.bpc = 10;
-+		armh->or.depth = NV907D_HEAD_SET_CONTROL_OUTPUT_RESOURCE_PIXEL_DEPTH_BPP_30_444;
-+		break;
-+	case 24:
-+		armh->or.bpc = 8;
-+		armh->or.depth = NV907D_HEAD_SET_CONTROL_OUTPUT_RESOURCE_PIXEL_DEPTH_BPP_24_444;
-+		break;
-+	case 18:
-+		armh->or.bpc = 6;
-+		armh->or.depth = NV907D_HEAD_SET_CONTROL_OUTPUT_RESOURCE_PIXEL_DEPTH_BPP_18_444;
-+		break;
-+	default:
-+		armh->or.bpc = 8;
-+		armh->or.depth = 0;
-+		break;
-+	}
-+
-+	armh->set.mask = 0;
-+	armh->state.mode_changed = false;
-+
-+	drm_calc_timestamping_constants(crtc, &armh->state.adjusted_mode);
-+	drm_crtc_vblank_on(crtc);
-+	return 0;
-+}
-+
- static inline void
- nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
- 			      struct nouveau_encoder *outp)
-@@ -2747,11 +2874,20 @@ nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
- 	if (drm_WARN_ON(dev, !found_conn))
- 		return;
- 
-+	if (!armh->state.active) {
-+		ret = nv50_head_read_hw_mode(crtc, armh);
-+		if (ret) {
-+			drm_warn(dev, "Failed to read back hw mode for %s: %d\n",
-+				 crtc->name, ret);
-+			return;
-+		}
-+		armh->state.active = true;
-+		armh->state.enable = true;
-+		pm_runtime_get_noresume(dev->dev);
-+	}
-+
- 	armh->state.encoder_mask = encoder_mask;
- 	armh->state.connector_mask = drm_connector_mask(conn);
--	armh->state.active = true;
--	armh->state.enable = true;
--	pm_runtime_get_noresume(dev->dev);
- 
- 	outp->crtc = crtc;
- 	outp->ctrl = NVVAL(NV507D, SOR_SET_CONTROL, PROTOCOL, proto) | BIT(crtc->index);
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.c b/drivers/gpu/drm/nouveau/dispnv50/head.c
-index 6a3a93de0cbfe7..265cd3784442a1 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.c
-@@ -279,7 +279,7 @@ nv50_head_atomic_check_lut(struct nv50_head *head,
- 	return 0;
- }
- 
--static void
-+void
- nv50_head_atomic_check_mode(struct nv50_head *head, struct nv50_head_atom *asyh)
- {
- 	struct drm_display_mode *mode = &asyh->state.adjusted_mode;
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.h b/drivers/gpu/drm/nouveau/dispnv50/head.h
-index 8bd2fcb1eff5eb..dcee8931db2b81 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.h
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.h
-@@ -26,6 +26,8 @@ void nv50_head_flush_set(struct nv50_head *head, struct nv50_head_atom *asyh);
- void nv50_head_flush_set_wndw(struct nv50_head *head, struct nv50_head_atom *asyh);
- void nv50_head_flush_clr(struct nv50_head *head,
- 			 struct nv50_head_atom *asyh, bool flush);
-+void nv50_head_atomic_check_mode(struct nv50_head *head,
-+				 struct nv50_head_atom *asyh);
- 
- struct nv50_head_func {
- 	int (*view)(struct nv50_head *, struct nv50_head_atom *);
+ drivers/net/phy/realtek/realtek_main.c | 35 ++++++++++++++++++++++++++++++----
+ 1 file changed, 31 insertions(+), 4 deletions(-)
+---
+base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
+change-id: 20261206-rtl8251b-a010bcc96cbd
+
+Best regards,
 -- 
-2.56.1
+John-Michael Mulesa <jmulesa@gmail.com>
+
 
