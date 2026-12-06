@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593659;
-	b=PQYiNgaYOIPYKxCM7yKKtTSlG+O0k2VT2OTfzrLQeL1snkXTJHRswbzJKPWLkrxj7eiM
-	 8yhqAYbyC+DpEoiK/kISs4SaEAMny1rROkY3rONyOaKx/LfK/Q7x2RVsY8COR28XJHaHi
-	 3aUN7v72AE4U3FS5joDcvmHMywo+CfajJEhwc5fkrZxVM7539exq0fSEYnOUtob8jGjYl
-	 T7rkJ75XGuablTNmf9DNavj8nzb3YFjWQhFOKCnNJkEGRB320AffHyoGVrVOwfYSXOzU6
-	 FhMns9UQVj/2BbDa0GSrXX3yejzem+eXfyy71S1+ddD3Hby7rH5ZDVDLNMmhSvpt0uA==
+	t=1796593873;
+	b=Hco5HGq265aDXkB3Vh/qOlZF7xcv8VcxIEktNc8fGV5NfRMg4O3A+reefxuTIbRPz9wm
+	 HA6EYq2W/hXunkd42PGxpoAFJoMKS+/9lf0DdxoKeePcTYZeL3T1a5r9TM5wLwF/6ccoG
+	 xZF04+IaBZUMMme8qkoQelx9QbK9WaqUtbmkLkMDWK0SDVnpVEWQyKgsyDvOUREi1ZMOa
+	 ISBIdlagWFERHSAaSTlRtd5NGt5eSHryedU29eUwNruw53thdR/scRrDaemt0tGGIw5N/
+	 TxtQC+FMla4hj71i5toe1+v0dXJ6Vt4djf/jKagI1yQsHKg+/uxdZvBhcmWQ4iKdDZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593873;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/iZfMdnecTH4HKvrCtaSwJGOte7vKL69YGIHXObYEpw=;
-	b=EhZ8DICoR6mgttAgvWPA/NK20YAvV3pUYO84e7ttktRnRHWbL6Xp2U2qPgnjFkGy/j+2
-	 keBLmdW+oUFDnM9g6Fa7OhPaHYs7JXukjhQA7x6e6TjFr4gu3YygFGMr5q5mwAhx6UGx8
-	 qigxFc8nHUpUaQNL0Zxu9I8VNuyUUy89XV7PAMhsGHKkYLT0VBLI7ybwh6rEMF29jz8aE
-	 M6vh9qpmZoIiK0HOB8ZYMK0+redB8rPZGL8YrQDBZccWBlBoE3KreUvo+uOYB4k1h97nv
-	 Rt2pnhjJEwwmLFXxt0igel05Px9Az2Y3TNX9pt0HasRwOuW0tEnbigm8FaooJKz2xqQ==
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=iWjElC7hgL4z4rRhsBS5xXW1DFQL+ZImUZ8wrLrCIA4=;
+	b=Xa7vaWpow5tW+yWVTQvGvgWPQ8cc1eH/3r+q2tScAX2ubH27glIGuFWOSJGmn9ngCrZE
+	 OOXBXLlWfHPSlYFf7hWFw17eFg5wLoHLJ9CbiHohRh4xNvG8io5i1ysQMVKislRt0NxSx
+	 eOjNh+kNzFzMXYw64ybrGwHwlTaOYsOIj33Jd4g8e6eQRd2e46a4A7jMc2qm87z7DiyRh
+	 fd3DjTNf9v7e+drkRwuhQsi+cDU0/tuvwnOe4Y9KWGs6tt57EzErbUT1wGyE/aoVdTY7k
+	 pAq7DfVKpSoJZvYb2dak2NmnjRz5nMFQqGIYNPLIM2jsupat7okQ6uBUqDZYuwHg7WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcxyNlf2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9dQON+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA140606A31F;
-	Sun,  6 Dec 2026 21:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4284606A321;
+	Sun,  6 Dec 2026 21:51:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcxyNlf2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53EA11F0092B;
-	Sun,  6 Dec 2026 21:47:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9dQON+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 089551F0093B;
+	Sun,  6 Dec 2026 21:51:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796593659;
-	bh=/iZfMdnecTH4HKvrCtaSwJGOte7vKL69YGIHXObYEpw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YcxyNlf2y6cg7Urysr91+vYcBtmIFJnxts7haUI9v9glddSCk7LgRMxKteykJ6YqJ
-	 M2gzR4R4vDwHjQg+oaMi49MbggZo8uqi6DWY2YNroAMjvpCx3EGgnwyJNoNOvv1xuM
-	 DRV+oqdjWlRhtHxNwTdcEH0vLbcFkR7zolvYO9HLTQMuOCM1f5yF8spkfwcbwBpUUP
-	 m0izKk6YMf0/sfU9xqA5Rm8NuFGduhVMnm6Qlzy/J98Rvwdp5eOreNdfVpNmcVxSF/
-	 6b2fOeP7KbBdBOHMbkc29nL/O1YVHvuWDEhrYW+oXgG/szSYRW9vP2sSyHtSrQAuyz
-	 My8NVLN2eEG8w==
-Date: Sun, 6 Dec 2026 21:47:31 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Nicolas Ferre
- <nicolas.ferre@microchip.com>, Alexandre Belloni
- <alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>,
- Maxime Ripard <mripard@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, u.kleine-koenig@baylibre.com,
- linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, Joshua Crofts
- <crofts@kernel.org>, Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v6 0/8] iio: adc: at91_adc: fix NULL trigger dereference
- and convert to devm
-Message-ID: <20261206214731.793486ae@jic23-hlaptop>
-In-Reply-To: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
-References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796593873;
+	bh=iWjElC7hgL4z4rRhsBS5xXW1DFQL+ZImUZ8wrLrCIA4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=NT9dQON+K0teR8VKXCReZj2VkwyW0CiabAx559P+kHq83fKsVvbEq/gby93Iu3UcQ
+	 X58rC6neRzHWZM5Pih9H+SxGN50rYS6PMk5AqCRKEPWYPrq7mxapnywduwgCi1eamo
+	 eDypQUBqBM6mlxdkg1Qft9WDpUM0IN1otS8+DX0jrBhybswsAszmL2yPmzrzsMiQm3
+	 uYC4oOvkJJG768+iH7DY5RI8xkKHA6iWUEeejArzMNrkF+QcB5kY9Gu+uT+mH6fiPa
+	 EQ1+aoFrNDjrRmmFTs2Uq4Y2QiPLW7g+MZfBDTr52I5Cu0k83kY5CVTUHu1LRpJTTC
+	 BNh+S1344dW0Q==
+Date: Sun, 6 Dec 2026 15:51:11 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
+Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	linux-kernel@vger.kernel.org,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alex Dubov <oakad@yahoo.com>,
+	Dominik Brodowski <linux@dominikbrodowski.net>,
+	linux1394-devel@lists.sourceforge.net, linux-mmc@vger.kernel.org,
+	Maxim Levitsky <maximlevitsky@gmail.com>,
+	Sascha Sommer <saschasommer@freenet.de>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: Re: [PATCH 00/11] PCI/CardBus: Disable properly when CARDBUS=n & fix
+ some issues along the way
+Message-ID: <20261206215111.GA1259962@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,27 +66,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261109210714.3862-1-ilpo.jarvinen@linux.intel.com>
 
-On Thu, 03 Dec 2026 19:30:04 +0200
-Abdelnasser Hussein <abdelnasserhussein11@gmail.com> wrote:
-
-> This series fixes a NULL pointer dereference during trigger teardown in
-> at91_adc and modernizes the driver to use firmware-agnostic property
-> APIs and device-managed (devm) resources.
+On Mon, Nov 09, 2026 at 11:07:00PM +0200, Ilpo Järvinen wrote:
+> Hi all,
+>  
+> When CARDBUS=n, there are still leftovers in the bridge setup code that
+> add annoying corner cases by confusing CardBus bridges with normal PCI
+> devices. This series attempts to truly disable CardBus bridges when
+> config asks to do so as it seems the most reasonable way to prevent
+> those corner cases. That is, this series removes ability to select only
+> "partial CardBus support", full support for CardBus remains in kernel
+> and can still be enabled with CONFIG_CARDBUS. The alternative to this
+> would be to sprinkle pci_is_cardbus_bridge() everywhere to work around
+> the corner case is not reasonable given CardBus is quite old and rarely
+> used legacy technology.
+>  
+> Disabling CARDBUS also implies the entire Multi-Function Device is lost
+> because CardBus bridge at Function 0 gates enumeration of the rest of
+> the functions that are not CardBus related (multiple drivers affected).
+> This is intentionally not addressed with Kconfig dependencies; see the
+> changelogs for the rationale. Towards the end, part of the patches are
+> marked as RFC because they might have an impact on existing configs for
+> that reason.
 > 
-> When the "atmel,adc-use-external-triggers" property is omitted from the
-> Device Tree, at91_adc_trigger_init() leaves external trigger slots in
-> st->trig as NULL. Patch 1 provides a minimal fix in at91_adc for easy
-> backporting to stable kernels, while the subsequent patches modernize
-> the driver and convert it to devm_* APIs (removing the manual teardown
-> code and the st->trig array altogether).
+> The series first fixes a few issues in PCI core and CardBus integration
+> (4 patches, the first one is totally unrelated to CardBus but CardBus
+> integration will use the same label in a later change). The fixes can
+> be applied on their own if needed. After that, there are some
+> preparatory changes and the main move of CardBus setup into
+> setup-cardbus.c. Finally, the series moves a few CardBus specific
+> quirks and the resource name getter into setup-cardbus.c to keep them
+> out of the other PCI core code.
+> 
+> 
+> Cc: Adrian Hunter <adrian.hunter@intel.com>
+> Cc: Alex Dubov <oakad@yahoo.com>
+> Cc: Dominik Brodowski <linux@dominikbrodowski.net>
+> Cc: linux1394-devel@lists.sourceforge.net
+> Cc: linux-mmc@vger.kernel.org
+> Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>
+> Cc: Maxim Levitsky <maximlevitsky@gmail.com>
+> Cc: Sascha Sommer <saschasommer@freenet.de>
+> Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+> Cc: Ulf Hansson <ulfh@kernel.org>
+> 
+> 
+> Ilpo Järvinen (11):
+>   PCI: Free device name when pci_setup_device() fails
+>   PCI: Use Header Type in __pci_bridge_assign_resources()
+>   PCI: Use Header Type to detect CardBus bridges in
+>     pci_resource_alignment()
+>   PCI: Fix off-by-one in CardBus resource names
+>   PCI: Move pci_read_bases() wrapper with BUILD_BUG_ON() to pci.h
+>   mmc: sdricoh_cs: Depend on CARDBUS
+>   pcmcia: yenta_socket: Always select CARDBUS
+>   PCI: Move CardBus device setup to setup-cardbus.c
+>   PCI: Move CardBus legacy mode quirk to setup-cardbus.c
+>   PCI: Move Ricoh RL5C476 MMC quirk to setup-cardbus.c
+>   PCI: Move CardBus resource names to setup-cardbus.c
+> 
+>  drivers/mmc/host/Kconfig    |  2 +-
+>  drivers/pci/pci.c           | 25 +---------
+>  drivers/pci/pci.h           | 23 ++++++++-
+>  drivers/pci/probe.c         | 27 +++++-----
+>  drivers/pci/quirks.c        | 45 -----------------
+>  drivers/pci/setup-bus.c     |  6 +--
+>  drivers/pci/setup-cardbus.c | 99 +++++++++++++++++++++++++++++++++++++
+>  drivers/pci/setup-res.c     |  2 +-
+>  drivers/pcmcia/Kconfig      |  2 +-
+>  9 files changed, 144 insertions(+), 87 deletions(-)
 
-FWIW I took a look and had nothing to add to Andy's thorough review.
-So hopefully we should be good to go for v7 with those minor changes.
-
-thanks,
-
-Jonathan
-
+I applied these (except "PCI: Use Header Type in
+__pci_bridge_assign_resources()", which I understand to be superceded
+by "PCI: Consistently use Header Type to detect bridge headers" at
+https://lore.kernel.org/all/20261201155844.2278-5-ilpo.jarvinen@linux.intel.com/k)
+to pci/cardbus for v7.5, thank you!  Sorry for the delay.
