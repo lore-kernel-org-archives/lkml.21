@@ -1,101 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565152;
-	b=nQlIDzm1eLAUbQWMaiQG9Em4RjDCzO4Lrph/v3WWeFvNOW/U9oAMNkplaLkGUwgZqPCl
-	 CTCJjGVEQ6vQ9Qkxlm6fnm8zwHgGyRGR/2Gz2KElEuhcuajGKJCrXyAzwKijwyLhAgOYt
-	 qvF0v8jeDOBPkUJGDoY4VJ0tv9KqAaN6gV/LV/O6rTOBtWzu6o4VHGdF/N9sknYTFcnYc
-	 oa6/OSZlLigmax1LOy3zCIgVMGXTfccWqy2cmBvvTQ/bXtkTPrsWzdQVfaE77EnPd1uTr
-	 8+uBb6ky/umYikTZVoXvzNqan8PRiMJiWmh5tyFY9VP7akSIVbN8CyLxXagH7j4JrIA==
+	t=1796565252;
+	b=vTPL6+U0ch1bVKvBu9yp4+H7om+Gc83K4qVbryRhXsnSIUF8GDUZzdWL6DYUF8LECL4P
+	 XVjv7RY+LCw3c+hkV/QKaKnsgnuxuWuzRSy2zKwJUsZX/FvbExH4ebTxrUjh7eKUwbDwe
+	 S7ZGKfJa543F0hahW2lZSXdH/1Y5w2DlXdQFT8dpP4tVotEIfD2XLlIE/4e3MZ97i0MnS
+	 jskdK4iljoZe/qT2PC3IKKZLFB/7Y9m4gXqbZFjJM+pBR8o1htKa37Su47Dz/kDxMcGCy
+	 7Mya6HD5Vgs01eA9IlsE3Zg6jMVndjdjapa66xwhwzTmuZkoWjsjZo4NyuFIsEVBElg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565152;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pPI2gitWIPSVlP752sNglIVpn//g/8gn0BY4tEN7XLk=;
-	b=sczOJOo2wynNI/stovPWgc2Gqm4jA246ucstURF8e8mH9K+oaIBRM5I2ubI3ZewBCeFh
-	 UxgesiBQiiwtsDC3kA8dk4l3bm8FJjiZO7KX7mOB2bfnwpacp6uDtIWlhG9JNfuZYhXv5
-	 92WiVFrnwKQ9aAoDWCxuvao82I0BPGP3TvPaHrH/7UCJFwS+0Xu7UiPlGV5UyCCY9YlEs
-	 ld1lD7pLeauB0iamAPqlN5JAIVJg/wLKuMKiiZ2KFueAiMB+HoWyjEc+NEv3ucZdVwlNt
-	 Rv5Dhxz2xetqLMQL2rLbsgN61OnkJpB1rMraJc63ZTQWNV9/ejOHvDJYHDHO8W6d0Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565252;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=y45O7ejyAMyUoxJsbIjHjcu+tluEAW8T/+lF/jkYQVI=;
+	b=P2zFcrZZIVBw52EFTYhNhh+1apISqXUXfb7geAr2bz7mKhQvxRFdkOseEVCDy3MDh1Rp
+	 6ZookY1K5sYIHfjZVjk82bcqx/vDVu7ENuk6iw/cNk89JrjROmGVpaTTRquxMIPgIhbFr
+	 e/WKqxsrIed8+UlJY0U+0N5PUeEQ/04VwW+pfQ8HxZ5+dq5fYKtFjxfVRrr8Y7UKotMlp
+	 8WWFsESX9OovOyd16tYAQBF03llA73z7GkbU1jexei6JL0umtZOgRuoAS95K6GFg1f3de
+	 NYk9t76MLc455xUXS+5xm/zQYZ1f25cdrdQEZmb9im4q0dR1g9jr5/qtoNejyz3uG6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gVia3VyG;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D752F606A330
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 13:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D752F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="s/c5env4";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC8E2606A33F;
+	Sun,  6 Dec 2026 13:54:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC8E2606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gVia3VyG
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492f0a1b685so2147529f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 05:52:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796565150; x=1797169950; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pPI2gitWIPSVlP752sNglIVpn//g/8gn0BY4tEN7XLk=;
-        b=gVia3VyGWMJrN0bSj6HxXm0EkyBLzXGeCiD7BngovA4EDL67od959flKjCH6i4gPx2
-         /7Pz12RhH8/ccv0HF21Uc4OhUnIfsyl9bLa5NaKl8u6p3aEQ5kaoUBOYfsSzCP5DZ4R7
-         k3bnt+KK+B6RQc2/OqXgGcO1dXUh2q3s4C2Kx96nWIz4DH7na5+SCwtr5evayULls0o/
-         R04bw9ZE5lbLqrvbzzP5oZ/1WohG72coXD2qExvc/RYjgAk/Wye+T8kVJhoGYnt6kfDS
-         dhHjtaHfbmKGpWzTF+hVnkwzX+iwJWVAaj+0pNHwasdoGghP5Jf+EO+3Qwj5LKt1DejU
-         SIWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796565150; x=1797169950;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pPI2gitWIPSVlP752sNglIVpn//g/8gn0BY4tEN7XLk=;
-        b=aQBh1Jx1umD74iaRVq2I1D9tUmYiPAIv29tqffhu09zF5lj0bLiF/Te3kispfjerh7
-         P8nMkOGTzkrOuVHZwH5gLI0vY5UF4qBLnerfX+9XrusIWWF9xey630RfRQiiwjk+MZI1
-         EoNrNqwR+ULlZeK+PN+vjKAq7sP1w/9zD+oXcZetIAeJNTKVERkAqcStMii1fnIWhYeL
-         vXIGgOhA1IB8fRvq1oWj2kE+k4XFM045fl7ZuDU2WJJg82/YgsJrYpTTwWr9lzRAEkGB
-         KTf3Z+xuzW4hIQcQXqy/VehUdNZKNhQjThyEGpCaiMKfXzbuHZCpceZ70WvXcmMQknQv
-         tiLQ==
-X-Forwarded-Encrypted: i=1; AL+hErF3zz5aCuy4Vj6DRqrmNrVQgsoddeBxLmHMPoEQV9PmzBtnzSlMSpC2aiAugb5VL7uDYfT5cPx4W2uk9to=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzCcovvT806y4RKvHo40XfdkK7rQ/W0e1m5U6yI+/LbbFzo2MQ
-	BmW2kRhQE/OZ8kR8Bh/ImCS03OV3ff7BZ6tV+z9ErbeosFeFsvuQuA0z
-X-Gm-Gg: AZFdTZeYKE6lnCuK30+S28xlUXWo6QnCgPwcE5YfyI7J2Gw1zOGFVLSBSKuvWsMv+C0
-	LJ8MXwQe4B/DjhZs+hEtr5kx67FzGdUi10TqFEEEHxAGMFO4lLFrmc3ueqnzWUjAeQZ7WsEiNQa
-	bQm1c45nY72M6OHEEbFuXWrVPmnCWxm46MQvRjQkqSvZh7ORZqi7XjGRNhNk+/GLT7XNkjrRggB
-	7W/i+ini7lsM05l83fgB04Wv2vcDeQ2BnzpvreyyDafGMqAJCNReLwBpa85/1VRVL3LbHTrd22f
-	l1rAr2wClW773DKcJyDARAtHumGHhyPrbJ7HVam0dA3NwqnFag8lVz3FwjxJieXawl6hcmcso3k
-	dAOlX9+kr2tvsLP5kQRJMqJ2A2LgcQarjPl5UHcMhcDK0BTdZOoLmlhKaVoPAORA4fCcHMxUjGP
-	6LFGXR5Rj5YecBUOy33N9M5J65PWZ9LYUH7Pqf/zmkndZaMoQVCdCm68MPxWl7jlVz6xy8BFMNs
-	s2CURw9iQ5ond2e+z0cHRSuY+UbtWIogcQwT1JX/7daXLOtQXpLgXHUpWaPE2vAjbQtvR395/jd
-	VaeTYcuWiy8v50QKYRn7DRvI3JaZx5i5uo+j8jj0YZq75bh2
-X-Received: by 2002:a5d:5e8b:0:b0:491:92e5:b5c2 with SMTP id ffacd0b85a97d-4d1e89e595emr14518244f8f.15.1796565150251;
-        Sun, 06 Dec 2026 05:52:30 -0800 (PST)
-Received: from fedora ([2a0e:424:154a:0:edd7:fad2:eec4:4c5b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ab8sm17132693f8f.20.2026.12.06.05.52.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 05:52:29 -0800 (PST)
-From: Alessio Maroni <alessiomaroni0@gmail.com>
-To: Yury Norov <yury.norov@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
-	"Michael S . Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Alessio Maroni <alessiomaroni0@gmail.com>
-Subject: [PATCH 2/2] virtio-mem: use bitmap_all_set() and bitmap_all_clear()
-Date: Sun,  6 Dec 2026 14:52:20 +0100
-Message-ID: <20261206135220.153130-3-alessiomaroni0@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206135220.153130-1-alessiomaroni0@gmail.com>
-References: <20261206135220.153130-1-alessiomaroni0@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=s/c5env4
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DAF2A1477;
+	Sun,  6 Dec 2026 05:54:06 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id A6FB63F632;
+	Sun,  6 Dec 2026 05:54:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796565249; bh=avwWOl3KKAt0cGJEpF6DcEOFS2HJ0VtIbul6fWqufYY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=s/c5env4OzMfWXrDahASMPUrf6Lbl80NCw9+9hwjWRFBHEawRuTiO0zV7aPuN0L0q
+	 7y5dV6sZs+NTCKOL/8niZ36rBdH9UscO1jfa2g2oCmNa7PS8joENyvVkQchiz5qxkq
+	 JOJGV+fTa3XdkGdaf7c0VB/l/YZO2xI4hhj2maSw=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Radu Rendec <radu@rendec.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Ricardo Koller <ricarkol@google.com>,
+	Andrew Jones <andrew.jones@linux.dev>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 00/10] KVM: arm64: GICv4.1 vSGI error handling and VGIC state fixes
+Date: Sun,  6 Dec 2026 13:53:44 +0000
+Message-Id: <20261206135354.1519499-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,45 +78,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace the open-coded find_next_zero_bit() and find_next_bit() checks
-in virtio_mem_sbm_test_sb_plugged() and
-virtio_mem_sbm_test_sb_unplugged() with the new bitmap_all_set() and
-bitmap_all_clear() helpers, resolving the TODO comments.
+This series fixes GICv4.1 vSGI error handling and VGIC state
+synchronisation bugs.
 
-Signed-off-by: Alessio Maroni <alessiomaroni0@gmail.com>
----
- drivers/virtio/virtio_mem.c | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+Patches 1-4 handle ITS and redistributor failures in the vSGI code.
+Previously, KVM ignored failed pending queries and only logged command
+queue errors, including failures to clear pending state when moving a
+vSGI to SW. On failure, KVM now keeps interrupt state consistent and
+marks the VM dead.
 
-diff --git a/drivers/virtio/virtio_mem.c b/drivers/virtio/virtio_mem.c
-index b28d2da7d5b6..19362d3107a7 100644
---- a/drivers/virtio/virtio_mem.c
-+++ b/drivers/virtio/virtio_mem.c
-@@ -547,12 +547,7 @@ static bool virtio_mem_sbm_test_sb_plugged(struct virtio_mem *vm,
- {
- 	const int bit = virtio_mem_sbm_sb_state_bit_nr(vm, mb_id, sb_id);
- 
--	if (count == 1)
--		return test_bit(bit, vm->sbm.sb_states);
--
--	/* TODO: Helper similar to bitmap_set() */
--	return find_next_zero_bit(vm->sbm.sb_states, bit + count, bit) >=
--	       bit + count;
-+	return bitmap_all_set(vm->sbm.sb_states, bit, count);
- }
- 
- /*
-@@ -564,9 +559,7 @@ static bool virtio_mem_sbm_test_sb_unplugged(struct virtio_mem *vm,
- {
- 	const int bit = virtio_mem_sbm_sb_state_bit_nr(vm, mb_id, sb_id);
- 
--	/* TODO: Helper similar to bitmap_set() */
--	return find_next_bit(vm->sbm.sb_states, bit + count, bit) >=
--	       bit + count;
-+	return bitmap_all_clear(vm->sbm.sb_states, bit, count);
- }
- 
- /*
+Patches 5-7 fix missed or unwanted interrupts when enabling the
+distributor or switching vSGIs between HW and SW, for both guest writes
+and userspace restore:
+
+- Patch 5: interrupts made pending while the distributor is disabled
+  were not delivered after re-enabling it.
+- Patch 6: SGI enable/disable writes from the guest or userspace did
+  not reach the ITS for direct vSGIs.
+- Patch 7: userspace writes to GICD_CTLR did not switch vSGIs between
+  HW and SW (depends on patch 6 because userspace restores GICD_CTLR
+  before the SGI enable bits).
+
+Patches 8-10 update the KVM selftests: patch 8 fixes GIC write-one
+register helpers in the selftest library, and patches 9 and 10 add
+selftests for the fixes above.
+
+Patch 2 touches drivers/irqchip and is needed by the following KVM
+patches. I'd suggest taking the whole series through the kvmarm tree,
+with an ack from the irqchip side.
+
+Testing (on GIC-700 / GICv4.1):
+
+- Existing and new vgic selftests plus guest boot and vSGI traffic pass.
+- vgic_dist_reenable fails without patch 5 (SPI, vtimer PPI, and LPI
+  are not delivered).
+- vgic_sgi_restore fails without patch 6 or 7: without patch 6 the
+  guest takes a disabled SGI in enable-warm and enable-guest (and in
+  enable-cold with patch 7 applied). Patch 8 was verified separately.
+- Patches 1-4 and patch 6's error paths were tested with local fault
+  injection failing the Nth pending query, activation, pending
+  transfer, or VSGI command on a 4-vCPU VM (triggered by userspace
+  GICD_CTLR write or guest toggle under concurrent SGI traffic).
+  Without patch 4 or patch 6's error handling, the guest takes an SGI
+  twice after switching to SW or takes a disabled SGI. With them, the
+  userspace write or KVM_RUN returns -EIO, the VM is marked dead, and
+  no warnings or leaked IRQs occur.
+
+Jia He (10):
+  KVM: arm64: Preserve vSGI state when pending queries fail
+  irqchip/gic-v3-its: Propagate vSGI command queue failures
+  KVM: arm64: Stop vSGI enablement on state transfer errors
+  KVM: arm64: Check clearing the pending state of vSGIs moved to SW
+  KVM: arm64: vgic: Queue pending interrupts when the distributor is
+    enabled
+  KVM: arm64: vgic: Pass the enable state of HW SGIs to the ITS
+  KVM: arm64: Synchronize vSGI state when restoring GICD_CTLR
+  KVM: arm64: selftests: Avoid read-modify-write for GIC write-one
+    registers
+  KVM: arm64: selftests: Add vgic_dist_reenable test
+  KVM: arm64: selftests: Check SGI delivery after VGIC restore
+
+ arch/arm64/kvm/vgic/vgic-mmio-v2.c            |   4 +-
+ arch/arm64/kvm/vgic/vgic-mmio-v3.c            |  36 ++-
+ arch/arm64/kvm/vgic/vgic-mmio.c               |  69 ++--
+ arch/arm64/kvm/vgic/vgic-v4.c                 |  71 ++--
+ arch/arm64/kvm/vgic/vgic.c                    |  38 +++
+ arch/arm64/kvm/vgic/vgic.h                    |   3 +-
+ drivers/irqchip/irq-gic-v3-its.c              |  26 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |   2 +
+ .../selftests/kvm/arm64/vgic_dist_reenable.c  | 228 +++++++++++++
+ .../selftests/kvm/arm64/vgic_sgi_restore.c    | 306 ++++++++++++++++++
+ .../testing/selftests/kvm/lib/arm64/gic_v3.c  |  14 +-
+ 11 files changed, 740 insertions(+), 57 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
+
+
+base-commit: eedaa7d61f1ec8ae053a9ece0d553785350ac486
 -- 
-2.56.1
+2.34.1
 
