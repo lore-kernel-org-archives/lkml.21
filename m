@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585737;
-	b=hze+VX8iG1llIX2rAO73q3F6IzS0UBhSPB7Q2kehiBUW9MaIW3T44bv5O3WJe2SKIjsN
-	 /fGZcvJD1nhqImkdyFo05h+iaggxQwDyOY92C0uGCsvsQbRCZ+KOxjFVH0lrqi15KZtv6
-	 I38hq82zqjpx95jd68tkxkI04QXBntPPNjgkFiPuqmksbbGS61922kS8fd6XEQWP8T0E4
-	 bBJfxO1MUtlu9z20lU7M5Squr8eoC6ZAfvsxf3aF3NQlp0h1mhwnTfisB6nUJq0ZCuhzi
-	 uPTXG0zcWzxBUUxkoXyUHESSabQNlT2ZeyrGzGty27Ot6nnhc5T+/IXCQaF1Y/aWezA==
+	t=1796585740;
+	b=0zROcPLYHeYARaqc76K+3UgNep1sFNql/8BehOyFtPeHo2n2bL3ihay0G2XG7z7ibAjB
+	 Ccuz9muI+LwpuTS+VN+bMYWINSXRS8UxSz0MwWlalSd9TM2gUsGDtaw2+PZu+siY0Dmpo
+	 BYSqDjR+B5Iu/NAKJ/UnYb/gBAZV4AO9kI+g+hiAyUFUPETS0VJ1LBDPkQmPbHd1kE0tp
+	 9IX9vJVeXALX9EetBbuecfv13ZKqZRo+dIWvf/kQeYriykd9TeQVKbEH3zNIiNFh585Rs
+	 aT6GYLMhl7FYzhqakUjnXpptAhtEYSHZBs/hU9KAOWI0v798LGCx30lDxJFghcShsww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585740;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i3Sw3xYvPwsa8TT/aksj+dolgqgrEHIy4y4rkaC/qpI=;
-	b=Kps/QiYkuK2b1anzBY12Q3G3BiWwP69LXWPNJufD+v9X8IzE37/981A3NTF8Z0aJm2rw
-	 GqqLKH5DvArC3tHizW1b84KFo4mg/xmXDdmUOsQ5dFN15ueNcdl4YyKf3Y5X1xeaI30zf
-	 cIAsV2W8jLakuzYcYtK2cSVtwxPRm8F3wNEKLFlZAjkzg4L03ZvcgIsRWRN16Ugp0zu+Q
-	 mB1eO9bfda9Idh4jZWpLv8BjDk7eFtmmxwq0lIzjSy1yKrutwpvx7V+XEWpRg+RUrx3O+
-	 Vy0DA1QfNR/G5FQSX1MgHJ/mrtK5jRTedO8Uu8mDhVvFLOngci7Eh3OJ+tIeEd+WyxA==
+	bh=xtuNWb5hPGJirwpOzC5/jJMIRjIixxz84I9DTUyGKj0=;
+	b=U5oSUkwHu9nHykhSs1bDTuN6SxXEDPkolzYaMIZId1GfbE7wA7PMrOuMFH6NhpxrNb7y
+	 gu1sq1ieah+yVphDKBMST8sExzl8ZQ0mm22stsvLWhlCIXA3VaXJJ3Fdyv3dwBN+xcwX4
+	 k7FZ3YyUpO7aLFpDgjXs3p6p6/Lp68Ru3L8T+vXByv4xQEgu0zd/qNygsftKcqAY/ya3U
+	 /vZNXOl7+iGkm/hS5BGvLHhWpFuMTkS8FP52/kZRyZteypO0SBawKnVkv5WEBvKC9tscw
+	 69m55xH5jZ+9ZSex0OR/PvkoqstrPYzrl8d4LoS5DfcwOM0uyYln0uE3NwG1oLawnrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WhVjH3k0;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wkppRDqF;
 	arc=none smtp.remote-ip=209.85.221.51
 Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7A9606A333
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C7A9606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219E7606A326
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:35:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 219E7606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WhVjH3k0
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-49412eb1474so1370640f8f.3
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:35:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wkppRDqF
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1071469f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:35:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796585735; x=1797190535; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796585738; x=1797190538; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=i3Sw3xYvPwsa8TT/aksj+dolgqgrEHIy4y4rkaC/qpI=;
-        b=WhVjH3k0Ds/HVBtrvwiZjrLdFhXhc3i8ZwKwTLb7sQLsN5GVg7oxlt026vGRYWCaZv
-         D3gZQRqJLyXO544f/mt62wK6Wz7uPIfrixREY4s0nvIwjScdPFKNYrMP6u94xabAEe11
-         i7QD4f3KRPW34VE+SfEqiWPi38I9ly5i4xbLwO39LJ8Ueb4iVFU/WMoau5YVyNzDrwei
-         KhW2hasH202or5D3W4ErQqH+tv35POsobfr7bbUubf8y0PMvUETyhC78TJJymczCwtbG
-         KPAsQxmvhhDjuU15QgAPW4bfQXVBycMBm02paivxJaY/aZYfv19I/EztR/m301DMXDII
-         c1NQ==
+        bh=xtuNWb5hPGJirwpOzC5/jJMIRjIixxz84I9DTUyGKj0=;
+        b=wkppRDqFlbpbcNzmT5phS4N6ktXr8v70FFYbbr1IOwGnIcGy2/rJcUiQbvMDtmmmjg
+         U6REhhIzy2bm3HhhgfoZL618Zwv3LYH5yWnyh/aWOmRbuhokFmF8y4otbjJwTiDbJveg
+         qBLbZl4ZF51HGPXMQrD9S2BKGcq8xerLkhcf6qucNdTM4b2sIdW7/zVjTCLPM3uxRn/P
+         9/6+11ZEUmqCeLZApiG1HXapYCz9Zm9GKpzJ12amOD78YRjjlgUUtI48NpYmVi8Ee9Ak
+         EVMKB9K6Vdv+CBLDTkIW4eO/PEyqcRDPVD1pvnuF7fzJm0tqFXMC0bo+NqtF6GXNZIt2
+         u+eQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796585735; x=1797190535;
+        d=1e100.net; s=20260707; t=1796585738; x=1797190538;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i3Sw3xYvPwsa8TT/aksj+dolgqgrEHIy4y4rkaC/qpI=;
-        b=O2/zHlqI6m4/wPTkYL6xlcTqoRzgutMP1w1dclwtrpuyLkSrIIHXaL0dWciF2HPUpJ
-         gzw7QEsjJBHow49Qg2iumrqe0LjS8HdG81bqVq4CVL/GBEH/yq3vZEINQHbBp2zSp4gg
-         rD2+WfndRMCGRnQQeIZdxsVlIM7gUamgASrS+SFRUvt86L38PfqdsbU+C4ngPWfm3nlZ
-         RI/LysQUbr0aHaeeVnED+F5sPIJrCdU6JgSjQhMgaY1kROYmXRM98JPldp6e64/b1hJ+
-         3KHq6ClCJrBTe4A8l2Y6RiyoBSdT7+SAfKkOqRMKkK6BYD5vNw2IA1oy2FgyXyraky3d
-         pGTQ==
-X-Forwarded-Encrypted: i=1; AL+hErGvQzwcisWmfmdxSOONLooUiWeIf/9DRuesYJM/TGAZeAjrzG3lr7xgEoQlPgK0nBlhemNA/pkG/CYKbmc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGKFLZq1l5nd1lPMtLos6iZgxxt/GeM4ryqPOtJiywzmyCJuto
-	hSx2WwQWq8rd6E30DJEnJbPjk5dPuyBYtiTkwrYqEQgjCr1z2YZ5Aj0x
-X-Gm-Gg: AZFdTZfmQHsXTDFIEXT94ksHHeM7vEYu17PhxPQmik9O21ch+KjCABhIqJF4ijonHe6
-	lzqkHm9mYQzsUr5qk/M/3mUIdpMqmP2oO34tuiMwDxBFNxmPtYCeeyuk1ZaH6fk9A2OO4YwMeq/
-	+fbiU10xACaZxuxzYWbv/yB/p8biqGL7NabpQp9t1SBdCFqdkNKgtbtDX3ps3d6JKtPkErcYfm3
-	wgw+BlV3wXWgR3SAyJ68dNO7kZoyDdcQF2dSLvZ1Re37n+kFMzTCNyt6sUnWLx17tFaGFS+8I//
-	rasi730W2wHhiIj2obO8qAdBfzDl7Ebz0Blgs21jJBf2PlAEcdx2dit6xzZ96kmEtHT21VvjXd8
-	/Q9Clq7Iyar7NysXm+xDdxRchUni/py+uSAHdLdEhSNcXXAoR0L0xx7PlL4jDsVqI7zsV/El38l
-	i1vtte4JoqQbjL4k7FurBZKOxOIrpKT2LHAG3JDdsrq60cejkwfdmI3AsRDFa4ony3ri9ovLXK7
-	v+RyO1rk4xvxxENYkVH1ZxT4SaUoJ7SnU0xKthLqyVVSpTkycl/vqGemuuKVtfzhLpvq9UxKtXW
-	BRYIZjGOiCdJv6s5yPCCtHIYsMYY2bSGivsmIKqeaar8CL4=
-X-Received: by 2002:adf:e19a:0:b0:4bc:9b4e:62a0 with SMTP id ffacd0b85a97d-4d1ea4b2cbemr16296059f8f.32.1796585735510;
-        Sun, 06 Dec 2026 11:35:35 -0800 (PST)
+        bh=xtuNWb5hPGJirwpOzC5/jJMIRjIixxz84I9DTUyGKj0=;
+        b=NsXYOPxJ18v/9ZR4wT9og2spclRyQXVZVxZyoLZLzt3VR3v9II0/RwJinre9484Zg4
+         Uis0hGoyI6cjRa3NJBAFNfk8panE0SGqT13dE0Qnd7IVrqsrfJLpsnc8zr2pkLMyFA9l
+         UCMUAdVsIcc6MmG6q1C4B9IYgt91f34gD/Cbxh1vi924nJnobsC8eer2tovPnEpAutM3
+         djM0qh4KQU92gw7YWBiAWbYd/XMc+O9svb9Xlb0BIjLPgx5fxuNc/JQiBOO0m6A95Qww
+         A/MB+DIqFuAGLp9jX5mgoUc5ZjCPWNawAZqWrez/wSfBtoabqHsWStB/zoZzm/fPsBD/
+         Z0Ng==
+X-Forwarded-Encrypted: i=1; AL+hErGfrrcU3xKCPM0I1mpGWOu43NTPeJccOLjPP5blmDaOWSucIPOIo9Oux0c+BbdogkeA70MAntmdi+LxaEM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTT8ASZMUwDuLpArUIgNmvMw6uwR9iV+/mO7ZuPZGvGrs2qdN0
+	qt4ZJTHYcF88TsHzvtgGGXHN5xRt6dUTwDvjnBVxgsjIue1T7tAgYBXk
+X-Gm-Gg: AZFdTZdSW5Q9cPNpDuvcDTIYa7rvanpEpLGfLc0aOdO90SbySyWvWhyk2bfMy+livxC
+	fLqR3sTata5FyR5wY/yQodTiQMQEnRk7xBz+TQXtCY6LWi5NuO+EFR2732fm4IfEtb9WRo7f9CT
+	E8DkOu9RsOkzhJIwU2vk7ZVHRTgMC5draWMvFtj12dvWKLmbdNDbF3Do44nJznlUsGqqXIvXvGy
+	LnROVliIDx/qph6CoMStJZ3ejRZGcfAXzrq+CliEczIwAbvlYsloeVmG6a5bsjES+Mb2jdmw0s9
+	/VkIj1XiZYcMcYko3eW7FsuimF2eUb9+lqTHX/XYXHmDfvgIy6e5Ca7mx5Py7crrNPfll5XS4jj
+	hFjEONkTDJfs/dof12UyGgKx+otX024dRrDMjRcx9pFAxe+3w3/ZqWPvs/3DvLVnhBdlZnz07qK
+	uVNqMAdPaWsHqXQX2Q8xBR9cCLtsrwyRLYuUQKlAhbyU6IaTswztkoAqv5yEuvOO0MzPbQTwC1G
+	rU9bU6GeYCHK2XhPwFaFhw5Fbu2MYmrCGhIxU780GaT2MsURlWg//xKuXKE22I12x8EzmeHM0AA
+	rBeCO1328J3OFgG27sHEeBHkng==
+X-Received: by 2002:a05:6000:3102:b0:4a3:7954:ac75 with SMTP id ffacd0b85a97d-4d1ea4b2cb1mr17755450f8f.37.1796585738457;
+        Sun, 06 Dec 2026 11:35:38 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm19731292f8f.37.2026.12.06.11.35.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm19730078f8f.53.2026.12.06.11.35.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 11:35:35 -0800 (PST)
+        Sun, 06 Dec 2026 11:35:38 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-arm-kernel@lists.infradead.org,
 	Florian Fainelli <florian.fainelli@broadcom.com>,
@@ -100,9 +100,9 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH v2 2/4] ARM: dts: broadcom: bcm47622: Add TWD, reboot and MDIO
-Date: Sun,  6 Dec 2026 20:35:26 +0100
-Message-ID: <20261206193528.136838-3-wafgo01@gmail.com>
+Subject: [PATCH v2 3/4] dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
+Date: Sun,  6 Dec 2026 20:35:27 +0100
+Message-ID: <20261206193528.136838-4-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261206193528.136838-1-wafgo01@gmail.com>
 References: <20261206193528.136838-1-wafgo01@gmail.com>
@@ -117,61 +117,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add timer/watchdog block, reboot via its soft reset bit and the MDIO
-controller.
+RT-AX56U is based on BCM6755 from the BCM47622 family.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- arch/arm/boot/dts/broadcom/bcm47622.dtsi | 29 ++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ .../devicetree/bindings/arm/bcm/brcm,bcmbca.yaml          | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/arch/arm/boot/dts/broadcom/bcm47622.dtsi b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-index 485863f9c420..df341bc7595b 100644
---- a/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-+++ b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-@@ -102,6 +102,14 @@ psci {
- 		method = "smc";
- 	};
+diff --git a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
+index 354bb1420cdd..10635b056610 100644
+--- a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
++++ b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
+@@ -98,6 +98,14 @@ properties:
+           - const: brcm,bcm63178
+           - const: brcm,bcmbca
  
-+	mdio: mdio@80411300 {
-+		compatible = "brcm,unimac-mdio";
-+		reg = <0x80411300 0x10>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		status = "disabled";
-+	};
++      - description: BCM6755 based boards
++        items:
++          - enum:
++              - asus,rt-ax56u
++          - const: brcm,bcm6755
++          - const: brcm,bcm47622
++          - const: brcm,bcmbca
 +
- 	axi@81000000 {
- 		compatible = "simple-bus";
- 		#address-cells = <1>;
-@@ -126,6 +134,27 @@ bus@ff800000 {
- 		#size-cells = <1>;
- 		ranges = <0 0xff800000 0x800000>;
- 
-+		twd: timer-mfd@400 {
-+			compatible = "brcm,bcm47622-twd", "simple-mfd", "syscon";
-+			reg = <0x400 0x100>;
-+			ranges = <0x0 0x400 0x100>;
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+
-+			watchdog@80 {
-+				compatible = "brcm,bcm6345-wdt";
-+				reg = <0x80 0xc>;
-+			};
-+
-+			reboot {
-+				compatible = "syscon-reboot";
-+				offset = <0x8c>;
-+				mask = <0x1>;
-+				value = <0x1>;
-+				priority = <128>;
-+			};
-+		};
-+
- 		hsspi: spi@1000 {
- 			#address-cells = <1>;
- 			#size-cells = <0>;
+       - description: BCM6756 based boards
+         items:
+           - enum:
 -- 
 2.56.1
 
