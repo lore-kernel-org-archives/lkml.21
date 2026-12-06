@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524484;
-	b=c1pQdvs8p3wrdxvnLPDgzFtpTaFUV1R29x8PiNOcT20g0Y0kO34kyfaJsx1ViVUgkIWf
-	 TCeW88JESTho2l5YQElSnVrx61jcRApYnrGLFpoojDPplh44ohue1v3XztbNn5102QBH9
-	 wHVGjVnDGOeE63592SaF3eWvOo2IV3hQaY9su5O6p8ozpZT+Az4ckQnpjpIIS1iAVxFwV
-	 7VUGntb73Ux12J0ruePvkfK1DuLvu0ASguA3i3yWD+lGtCb4kh6pzOCOVJd9xmYHlrApS
-	 Rl0Wd5GPlxT5ZfPa1ITGDtM7/3kyu9gVineJJJpfjbTPzqKFXWQL6gdIGqWnkl26GXg==
+	t=1796524490;
+	b=5Rkgshn3vErzy5qbRbammv0Kux5gePkuMOPYSqPJxB55CkCDFqgbZn6HOwMyRXCrWXSd
+	 VwcBmW8dZsl6w5b1qSXN42h3kCYoPXcBu7hhPJ8fLzmD42QG2kIxYUX+Oo0Q1xxXgVWCm
+	 SKoZ7+LepKHoSCrQt/bY6iifo2eWk2SqZDx3zMZggF1eNRUVHk+IGOqtPgKUn9pyry0z3
+	 vlwsZNiwZ1S34TcSmEMRbYzBWCL64I2SsF9Kz+48JaKS3s3WZySR7hv7xw8xRwhRlwKc9
+	 r0MOXLTyJ+jx2xgAWnsnBKEJliTUJhDx+G9dqZBex67HXlU728/nNdt3Hx+rwLhTD8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524490;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ZOLtoiHggcvV4u4vTb01VKaZhFnkX14aVHB/4arYn4Y=;
-	b=EGjIM41pSPRSOfbmEVT6e2MevmkuL7F9tqtX4+OWwCROUbgQyF0BcAxEwelYU99DcHcj
-	 LzlWpCWoSPiGzbDuBwKBnx2ea4usq3ArTurHWUvmTOh9b7zpXgb/yz9S5+nWh+li/pj8D
-	 zSgpIQ7Vgj2vLP2j6jLE6Nxl/oj5JwHFc1gs1qt2ctPK8nSjFtwVjAji4Bm+rTOawPqwg
-	 /yYGkgpjcU4rPCJvyaXnzKp8v+k5lMaPP00lI58Vpi47/RncfADyj8wmUFWicITtTAUsx
-	 t+I4c1mBvFCRgPZ3UogNoRusTYzLxMpzSVZkIdzK3cbGAyDOpaGVpSb1z7XdCFTguAQ==
+	bh=x8VeM+E1ZkvCbCpUcNFRCQWKjWV/BvC39wWdM/UJDmM=;
+	b=TzZfkvCSFIRl3REjbDQs6eNoCwe66w0L+pivALxo24JkMgPNLG6B5qq2dY8QXz4gctLg
+	 4bUfURzkbJ8LxstMlKmc+9BGf1t9J6m1vwd0Q4sWBc1cA/bBorw0E8FP3nFkaujwdbGtS
+	 BVV5qSednyrsDlKrK++9peJ72vt0xC1D+REWZ+pmwjQStR/I3bUVu6O4lTuGU4gMAyjms
+	 MQdjL7fjqat4+kRtYPGwZSNBDb2AhQgxQ54YtkyAW8U/yCPVkozEya5YjTqtG3orKxIlK
+	 JRJT1FX7Z6e+eVRaFM6zWSfntFTBd+GEPCyHDt5Yv9AnMCAxfC6KqpZOOVlT3qU1GfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kSlZEia8;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="M/9juVUe";
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7017E606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7017E606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F22606A332
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:34:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F22606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kSlZEia8
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41b099809so1955913a91.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 18:34:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M/9juVUe
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b56c696405so6841596c88.1
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 18:34:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796524484; x=1797129284; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796524489; x=1797129289; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZOLtoiHggcvV4u4vTb01VKaZhFnkX14aVHB/4arYn4Y=;
-        b=kSlZEia8vpy8uVfnVMMpndAwKZoc9Rd+UPg8FNwVFlML6ETQ+lv0QNX8Ma3iLBUNry
-         7AmbzwzzrMxH5n7YJAPwLr6P6NW4jBadwDv7GYvwZ7vS0xtr0t/SyMp+SRX+TSTNz9el
-         7uG0OvelxxyHWVN9EjRmkTIKH0J8RF3qxIJRScKfaVCLbXm5DOj2K9CQVfvYFafb/0c6
-         61hhJ2baREoc3cBWMsZ1HyEpUH8O4FkmuZqWZGekXWDOYhH8WIzSLaCBUfC8l61TLVcr
-         ySvFxi2Jlpde0qk+89J9+fDPcLF7coSBostcZ8XrezOoHKlY0zeIv97sf2piTy+VU2bC
-         uJbA==
+        bh=x8VeM+E1ZkvCbCpUcNFRCQWKjWV/BvC39wWdM/UJDmM=;
+        b=M/9juVUerDWUuIP324l+wq1VXVIQENQ8DVFiKxTh/xqxFjkcMKFqZIFgpDpuoZrY/M
+         i47vSXMyK24ATrB+K1l5hwBIeHsg7FnFcDYIS4dclnN9s+H/EwX74qhAmHed6eGD3Rwh
+         iiUFK/CPdL+E3kZC3kp+B3ygRLeMNLgYcyuCvzr+ec/1TlLOivixmAXRqJUjCLPQniDz
+         r0D/MGWxC5KGTql1VhQXyXOeROi7DQV7ukvEitkIG7fUdC8tDUbUlfYs0NMqlgleDFt5
+         8yE8vFs+Hhe+0jJBYqllzZXZanbRRi1OyyqRTS8M/CkoeaCzLuOORmjvvB7RCJzVbUt1
+         dgbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796524484; x=1797129284;
+        d=1e100.net; s=20260707; t=1796524489; x=1797129289;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZOLtoiHggcvV4u4vTb01VKaZhFnkX14aVHB/4arYn4Y=;
-        b=avB0AEHlT0T6zJH08mSVTT1GjYutAyv8yfSThQ0gW6PTyV2bhuXkHWmhHKdkES/+os
-         ri72XgY6Xl8Sxr4EqzHrJsyqgPRjh2Oc3vsdX+gU7YZyFHoFKSYafSX+g3O9i+n5vhks
-         RpsZ5wNutrFjRuhQhzoKvugNLmsknI+dX5sRbrepwpFSKL2/LT0s890Z9QHp2aA1Jp28
-         GCcoXyDin/Cn6SvTkPqG3Ai9293Ui+tGG4qQOcIHKpx7qPf89hmUeLFivzsY5VR10zg9
-         OJVBc+S6CiONoiu/SlYkr4OZuppSV2C6slTN1m5FzG75SJlZCneZYrD/kuKQZyFetJ84
-         LgRA==
-X-Gm-Message-State: AB4q+uEpWEo9V3Dg6edbb2cbbfvTXOHXXNT7Z6qH0Cyu4d3X4h/uug5e
-	VlDiAktcqKCqOGm8xb0LKcm8QbCACegS0IH907BRCSn7JKCT2j17IuGtjcrtdQEj9ypFg4O4LyL
-	MGRGioAjO5w==
-X-Received: from pjot17.prod.google.com ([2002:a17:90a:9511:b0:3a8:8d0:61eb])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3ccf:b0:3b0:a511:fb75
- with SMTP id 98e67ed59e1d1-3b5e0697bf8mr5823586a91.40.1796524483447; Sat, 05
- Dec 2026 18:34:43 -0800 (PST)
-Date: Sat,  5 Dec 2026 18:34:09 -0800
+        bh=x8VeM+E1ZkvCbCpUcNFRCQWKjWV/BvC39wWdM/UJDmM=;
+        b=uD7MmVGoSJbauiWKIHW8tyqKrt9u5ixs28cu3KGHswDftT/nhoSWUy/ZqrnoKbyy/n
+         r9F0DU499JIkK1DceDNqYbyGEl8kS5KoIdFJooKdH6hLT2svFKxZ22x1Ees+TYBsXx2f
+         zXlPabB3A/gHKs/VCHPuqOaefQR48zvN1dxvmYuljgNhaltuc9bi7xE0HaQhaxy0TFCC
+         m53V3ZMWS3Nf840UfRSyuoOXfnUyfq0Hz0sVPiAxm5/oZlZWcaS/JExJ05Mz6dEDnI46
+         9cI0AOvVnavUYeQPVyX0oRiBlCbr6BqTIXWfDvxfNgH9lPjs7DC8FnSigk5b68hRlvwA
+         MN5w==
+X-Gm-Message-State: APuU4Z9MTmFOHc57pkUeFsg9ij5B+XVyECgunperq27kZk7RUp+2N8Ct
+	myniMeivPAZW6CD4Z5tGCBtUwIz43LMLscz+M7jrrdA1U71LV94YH+tuIrBpb4Z2gyZYamNreIj
+	NIHiW2EJpug==
+X-Received: from dlgx29-n1.prod.google.com ([2002:a05:701a:ccdd:10b0:1a2:e6ba:5856])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:ccd4:10b0:1b5:d483:8351
+ with SMTP id a92af1059eb24-1b5d70d1a20mr6782870c88.14.1796524488298; Sat, 05
+ Dec 2026 18:34:48 -0800 (PST)
+Date: Sat,  5 Dec 2026 18:34:10 -0800
 In-Reply-To: <20261206023413.3078292-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -79,9 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261206023413.3078292-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206023413.3078292-4-irogers@google.com>
-Subject: [PATCH v5 3/7] perf bench synthesize: Initialize symbols so build IDs
- can be read
+Message-ID: <20261206023413.3078292-5-irogers@google.com>
+Subject: [PATCH v5 4/7] tools headers UAPI: Synchronize linux/fs.h with the
+ kernel sources
 From: Ian Rogers <irogers@google.com>
 To: linux-perf-users@vger.kernel.org, acme@kernel.org, namhyung@kernel.org
 Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com, 
@@ -89,178 +89,249 @@ Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com,
 	dsahern@gmail.com, andrii@kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Since build IDs became the default in synthesized MMAP2 events, the
-synthesize benchmark reads the build ID of every mapped file. The
-benchmark never called symbol__init(), so elf_version() was never
-called, elf_begin() fails and every build ID read fails. As no build ID
-is found the DSO build ID cache is never populated, and so every mapping
-re-opens its file and enters the mount namespace again on every
-iteration. This made the benchmark measure a failure path that doesn't
-occur in 'perf record', for example on an Intel Core i7-14700:
+Synchronize tools/include/uapi/linux/fs.h with include/uapi/linux/fs.h
+and add it to FILES in tools/perf/check-headers.sh so future changes
+are tracked alongside the trace beauty copy. Upcoming perf
+PROCMAP_QUERY synthesis code compiles directly against
+tools/include/uapi/linux/fs.h.
 
-Before:
-  Average synthesis took: 3876.387 usec (+- 13.053 usec)
-  Average data synthesis took: 24886.623 usec (+- 1238.682 usec)
-
-After (median of 10 runs):
-  Average synthesis took: 258.8 usec
-  Average data synthesis took: 1621.8 usec
-
-Create a single host perf_env in bench_synthesize(), pass it to
-symbol__init() so libelf is initialized and vmlinux paths match the
-host, and share it with the sessions the single and multi-threaded
-benchmarks create rather than each creating their own.
-
-Fixes: 53b00ff358dc ("perf record: Make --buildid-mmap the default")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/bench/synthesize.c | 52 +++++++++++++++++++----------------
- 1 file changed, 29 insertions(+), 23 deletions(-)
+ tools/include/uapi/linux/fs.h | 137 +++++++++++++++++++++++++++++++---
+ tools/perf/check-headers.sh   |   1 +
+ 2 files changed, 129 insertions(+), 9 deletions(-)
 
-diff --git a/tools/perf/bench/synthesize.c b/tools/perf/bench/synthesize.c
-index 265d49a913d9..fdc5465db3f0 100644
---- a/tools/perf/bench/synthesize.c
-+++ b/tools/perf/bench/synthesize.c
-@@ -12,6 +12,7 @@
- #include "../util/debug.h"
- #include "../util/session.h"
- #include "../util/stat.h"
-+#include "../util/symbol.h"
- #include "../util/synthetic-events.h"
- #include "../util/target.h"
- #include "../util/thread_map.h"
-@@ -108,23 +109,20 @@ static int do_run_single_threaded(struct perf_session *session,
- 	return 0;
- }
+diff --git a/tools/include/uapi/linux/fs.h b/tools/include/uapi/linux/fs.h
+index f0a26309b6d5..a46c33692aa2 100644
+--- a/tools/include/uapi/linux/fs.h
++++ b/tools/include/uapi/linux/fs.h
+@@ -28,8 +28,8 @@
+  * nr_file rlimit, so it's safe to set up a ridiculously high absolute
+  * upper limit on files-per-process.
+  *
+- * Some programs (notably those using select()) may have to be
+- * recompiled to take full advantage of the new limits..
++ * Some programs (notably those using select()) may have to be 
++ * recompiled to take full advantage of the new limits..  
+  */
  
--static int run_single_threaded(void)
-+static int run_single_threaded(struct perf_env *host_env)
- {
- 	struct perf_session *session;
- 	struct target target = {
- 		.pid = "self",
- 	};
- 	struct perf_thread_map *threads;
--	struct perf_env host_env;
- 	int err;
+ /* Fixed constants first: */
+@@ -60,6 +60,17 @@
+ #define RENAME_EXCHANGE		(1 << 1)	/* Exchange source and dest */
+ #define RENAME_WHITEOUT		(1 << 2)	/* Whiteout source */
  
- 	perf_set_singlethreaded();
--	perf_env__init(&host_env);
- 	session = __perf_session__new(/*data=*/NULL, /*tool=*/NULL,
--				      /*trace_event_repipe=*/false, &host_env);
-+				      /*trace_event_repipe=*/false, host_env);
- 	if (IS_ERR(session)) {
- 		pr_err("Session creation failed.\n");
--		perf_env__exit(&host_env);
- 		return PTR_ERR(session);
- 	}
- 	threads = thread_map__new_by_pid(getpid());
-@@ -149,12 +147,12 @@ static int run_single_threaded(void)
- 		perf_thread_map__put(threads);
- 
- 	perf_session__delete(session);
--	perf_env__exit(&host_env);
- 	return err;
- }
- 
--static int do_run_multi_threaded(struct target *target,
--				unsigned int nr_threads_synthesize)
-+static int do_run_multi_threaded(struct perf_env *host_env,
-+				 struct target *target,
-+				 unsigned int nr_threads_synthesize)
- {
- 	struct timeval start, end, diff;
- 	u64 runtime_us;
-@@ -163,18 +161,14 @@ static int do_run_multi_threaded(struct target *target,
- 	int err = 0;
- 	struct stats time_stats, event_stats;
- 	struct perf_session *session;
--	struct perf_env host_env;
- 
--	perf_env__init(&host_env);
- 	init_stats(&time_stats);
- 	init_stats(&event_stats);
- 	for (i = 0; i < multi_iterations; i++) {
- 		session = __perf_session__new(/*data=*/NULL, /*tool=*/NULL,
--					      /*trace_event_repipe=*/false, &host_env);
--		if (IS_ERR(session)) {
--			err = PTR_ERR(session);
--			goto err_out;
--		}
-+					      /*trace_event_repipe=*/false, host_env);
-+		if (IS_ERR(session))
-+			return PTR_ERR(session);
- 		atomic_set(&event_count, 0);
- 		gettimeofday(&start, NULL);
- 		err = __machine__synthesize_threads(&session->machines.host,
-@@ -185,7 +179,7 @@ static int do_run_multi_threaded(struct target *target,
- 						nr_threads_synthesize);
- 		if (err) {
- 			perf_session__delete(session);
--			goto err_out;
-+			return err;
- 		}
- 
- 		gettimeofday(&end, NULL);
-@@ -208,12 +202,10 @@ static int do_run_multi_threaded(struct target *target,
- 
- 	printf("    Average time per event %.3f usec\n",
- 		time_average / event_average);
--err_out:
--	perf_env__exit(&host_env);
--	return err;
-+	return 0;
- }
- 
--static int run_multi_threaded(void)
-+static int run_multi_threaded(struct perf_env *host_env)
- {
- 	struct target target = {
- 		.cpu_list = "0"
-@@ -239,7 +231,7 @@ static int run_multi_threaded(void)
- 		printf("  Number of synthesis threads: %u\n",
- 			nr_threads_synthesize);
- 
--		err = do_run_multi_threaded(&target, nr_threads_synthesize);
-+		err = do_run_multi_threaded(host_env, &target, nr_threads_synthesize);
- 		if (err)
- 			return err;
- 	}
-@@ -249,6 +241,7 @@ static int run_multi_threaded(void)
- 
- int bench_synthesize(int argc, const char **argv)
- {
-+	struct perf_env host_env;
- 	int err = 0;
- 
- 	argc = parse_options(argc, argv, options, bench_usage, 0);
-@@ -264,11 +257,24 @@ int bench_synthesize(int argc, const char **argv)
- 	if (!run_st && !run_mt)
- 		run_st = true;
- 
-+	/*
-+	 * Initialize libelf, otherwise reading build IDs fails and the DSO
-+	 * build ID cache is never populated.
-+	 */
-+	perf_env__init(&host_env);
-+	err = symbol__init(&host_env);
-+	if (err < 0) {
-+		perf_env__exit(&host_env);
-+		return err;
-+	}
++/*
++ * The root inode of procfs is guaranteed to always have the same inode number.
++ * For programs that make heavy use of procfs, verifying that the root is a
++ * real procfs root and using openat2(RESOLVE_{NO_{XDEV,MAGICLINKS},BENEATH})
++ * will allow you to make sure you are never tricked into operating on the
++ * wrong procfs file.
++ */
++enum procfs_ino {
++	PROCFS_ROOT_INO = 1,
++};
 +
- 	if (run_st)
--		err = run_single_threaded();
-+		err = run_single_threaded(&host_env);
+ struct file_clone_range {
+ 	__s64 src_fd;
+ 	__u64 src_offset;
+@@ -77,7 +88,7 @@ struct fstrim_range {
+  * We include a length field because some filesystems (vfat) have an identifier
+  * that we do want to expose as a UUID, but doesn't have the standard length.
+  *
+- * We use a fixed size buffer beacuse this interface will, by fiat, never
++ * We use a fixed size buffer because this interface will, by fiat, never
+  * support "UUIDs" longer than 16 bytes; we don't want to force all downstream
+  * users to have to deal with that.
+  */
+@@ -91,6 +102,63 @@ struct fs_sysfs_path {
+ 	__u8			name[128];
+ };
  
- 	if (!err && run_mt)
--		err = run_multi_threaded();
-+		err = run_multi_threaded(&host_env);
++/* Protection info capability flags */
++#define	LBMD_PI_CAP_INTEGRITY		(1 << 0)
++#define	LBMD_PI_CAP_REFTAG		(1 << 1)
++
++/* Checksum types for Protection Information */
++#define LBMD_PI_CSUM_NONE		0
++#define LBMD_PI_CSUM_IP			1
++#define LBMD_PI_CSUM_CRC16_T10DIF	2
++#define LBMD_PI_CSUM_CRC64_NVME		4
++
++/* sizeof first published struct */
++#define LBMD_SIZE_VER0			16
++
++/*
++ * Logical block metadata capability descriptor
++ * If the device does not support metadata, all the fields will be zero.
++ * Applications must check lbmd_flags to determine whether metadata is
++ * supported or not.
++ */
++struct logical_block_metadata_cap {
++	/* Bitmask of logical block metadata capability flags */
++	__u32	lbmd_flags;
++	/*
++	 * The amount of data described by each unit of logical block
++	 * metadata
++	 */
++	__u16	lbmd_interval;
++	/*
++	 * Size in bytes of the logical block metadata associated with each
++	 * interval
++	 */
++	__u8	lbmd_size;
++	/*
++	 * Size in bytes of the opaque block tag associated with each
++	 * interval
++	 */
++	__u8	lbmd_opaque_size;
++	/*
++	 * Offset in bytes of the opaque block tag within the logical block
++	 * metadata
++	 */
++	__u8	lbmd_opaque_offset;
++	/* Size in bytes of the T10 PI tuple associated with each interval */
++	__u8	lbmd_pi_size;
++	/* Offset in bytes of T10 PI tuple within the logical block metadata */
++	__u8	lbmd_pi_offset;
++	/* T10 PI guard tag type */
++	__u8	lbmd_guard_tag_type;
++	/* Size in bytes of the T10 PI application tag */
++	__u8	lbmd_app_tag_size;
++	/* Size in bytes of the T10 PI reference tag */
++	__u8	lbmd_ref_tag_size;
++	/* Size in bytes of the T10 PI storage tag */
++	__u8	lbmd_storage_tag_size;
++	__u8	pad;
++};
++
+ /* extent-same (dedupe) ioctls; these MUST match the btrfs ioctl definitions */
+ #define FILE_DEDUPE_RANGE_SAME		0
+ #define FILE_DEDUPE_RANGE_DIFFERS	1
+@@ -148,6 +216,24 @@ struct fsxattr {
+ 	unsigned char	fsx_pad[8];
+ };
  
-+	symbol__exit();
-+	perf_env__exit(&host_env);
- 	return err;
- }
++/*
++ * Variable size structure for file_[sg]et_attr().
++ *
++ * Note. This is alternative to the structure 'struct file_kattr'/'struct fsxattr'.
++ * As this structure is passed to/from userspace with its size, this can
++ * be versioned based on the size.
++ */
++struct file_attr {
++	__u64 fa_xflags;	/* xflags field value (get/set) */
++	__u32 fa_extsize;	/* extsize field value (get/set)*/
++	__u32 fa_nextents;	/* nextents field value (get)   */
++	__u32 fa_projid;	/* project identifier (get/set) */
++	__u32 fa_cowextsize;	/* CoW extsize field value (get/set) */
++};
++
++#define FILE_ATTR_SIZE_VER0 24
++#define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER0
++
+ /*
+  * Flags for the fsx_xflags field
+  */
+@@ -167,6 +253,14 @@ struct fsxattr {
+ #define FS_XFLAG_FILESTREAM	0x00004000	/* use filestream allocator */
+ #define FS_XFLAG_DAX		0x00008000	/* use DAX for IO */
+ #define FS_XFLAG_COWEXTSIZE	0x00010000	/* CoW extent size allocator hint */
++#define FS_XFLAG_VERITY		0x00020000	/* fs-verity enabled */
++/*
++ * Case handling flags (read-only, cannot be set via ioctl).
++ * Default (neither set) indicates POSIX semantics: case-sensitive
++ * lookups and case-preserving storage.
++ */
++#define FS_XFLAG_CASEFOLD	0x00040000	/* case-insensitive lookups */
++#define FS_XFLAG_CASENONPRESERVING 0x00080000	/* case not preserved */
+ #define FS_XFLAG_HASATTR	0x80000000	/* no DIFLAG for this	*/
+ 
+ /* the read-only stuff doesn't really belong here, but any other place is
+@@ -212,10 +306,9 @@ struct fsxattr {
+ #define BLKROTATIONAL _IO(0x12,126)
+ #define BLKZEROOUT _IO(0x12,127)
+ #define BLKGETDISKSEQ _IOR(0x12,128,__u64)
+-/*
+- * A jump here: 130-136 are reserved for zoned block devices
+- * (see uapi/linux/blkzoned.h)
+- */
++/* 130-136 and 142 are used by zoned block device ioctls (uapi/linux/blkzoned.h) */
++/* 137-141 are used by blk-crypto ioctls (uapi/linux/blk-crypto.h) */
++#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
+ 
+ #define BMAP_IOCTL 1		/* obsolete - kept for compatibility */
+ #define FIBMAP	   _IO(0x00,1)	/* bmap access */
+@@ -249,6 +342,8 @@ struct fsxattr {
+  * also /sys/kernel/debug/ for filesystems with debugfs exports
+  */
+ #define FS_IOC_GETFSSYSFSPATH		_IOR(0x15, 1, struct fs_sysfs_path)
++/* Get logical block metadata capability details */
++#define FS_IOC_GETLBMD_CAP		_IOWR(0x15, 2, struct logical_block_metadata_cap)
+ 
+ /*
+  * Inode flags (FS_IOC_GETFLAGS / FS_IOC_SETFLAGS)
+@@ -300,7 +395,16 @@ struct fsxattr {
+ #define FS_DAX_FL			0x02000000 /* Inode is DAX */
+ #define FS_INLINE_DATA_FL		0x10000000 /* Reserved for ext4 */
+ #define FS_PROJINHERIT_FL		0x20000000 /* Create with parents projid */
+-#define FS_CASEFOLD_FL			0x40000000 /* Folder is case insensitive */
++/*
++ * FS_CASEFOLD_FL indicates case-insensitive name lookup. The
++ * bit is most often reported on directories, where it controls
++ * lookups of entries within. Filesystems that derive
++ * case-insensitivity from mount or volume state may also report
++ * it on non-directory inodes; userspace must not assume the bit
++ * is directory-only. FS_XFLAG_CASEFOLD reports the same
++ * information read-only via FS_IOC_FSGETXATTR.
++ */
++#define FS_CASEFOLD_FL			0x40000000
+ #define FS_RESERVED_FL			0x80000000 /* reserved for ext2 lib */
+ 
+ #define FS_FL_USER_VISIBLE		0x0003DFFF /* User visible flags */
+@@ -344,10 +448,13 @@ typedef int __bitwise __kernel_rwf_t;
+ /* buffered IO that drops the cache after reading or writing data */
+ #define RWF_DONTCACHE	((__force __kernel_rwf_t)0x00000080)
+ 
++/* prevent pipe and socket writes from raising SIGPIPE */
++#define RWF_NOSIGNAL	((__force __kernel_rwf_t)0x00000100)
++
+ /* mask of flags supported by the kernel */
+ #define RWF_SUPPORTED	(RWF_HIPRI | RWF_DSYNC | RWF_SYNC | RWF_NOWAIT |\
+ 			 RWF_APPEND | RWF_NOAPPEND | RWF_ATOMIC |\
+-			 RWF_DONTCACHE)
++			 RWF_DONTCACHE | RWF_NOSIGNAL)
+ 
+ #define PROCFS_IOCTL_MAGIC 'f'
+ 
+@@ -567,4 +674,16 @@ struct procmap_query {
+ 	__u64 build_id_addr;		/* in */
+ };
+ 
++/*
++ * Shutdown the filesystem.
++ */
++#define FS_IOC_SHUTDOWN _IOR('X', 125, __u32)
++
++/*
++ * Flags for FS_IOC_SHUTDOWN
++ */
++#define FS_SHUTDOWN_FLAGS_DEFAULT	0x0
++#define FS_SHUTDOWN_FLAGS_LOGFLUSH	0x1	/* flush log but not data*/
++#define FS_SHUTDOWN_FLAGS_NOLOGFLUSH	0x2	/* don't flush log nor data */
++
+ #endif /* _UAPI_LINUX_FS_H */
+diff --git a/tools/perf/check-headers.sh b/tools/perf/check-headers.sh
+index caa7ab26968c..790abfe9f929 100755
+--- a/tools/perf/check-headers.sh
++++ b/tools/perf/check-headers.sh
+@@ -7,6 +7,7 @@ NC='\033[0m' # No Color
+ declare -a FILES=(
+   "include/uapi/linux/const.h"
+   "include/uapi/linux/bits.h"
++  "include/uapi/linux/fs.h"
+   "include/uapi/linux/fscrypt.h"
+   "include/uapi/linux/genetlink.h"
+   "include/uapi/linux/if_addr.h"
 -- 
 2.56.1.915.g69d5ec7298-goog
 
