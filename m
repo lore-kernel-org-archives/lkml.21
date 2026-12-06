@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.159
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525887;
-	b=rIVL8ohDUBcTEhziNRkYtzIf0gshmoA9/OFn3Gw9a/VsHg9T7l9H6IxQ6htG49GRbfAX
-	 9gZKOmIozEkAo737JUxxhL9Xmi/yoTsCSBrgn3UwDoOT6sQuC5s+zVwirTEUv3UDUGr/R
-	 7Zveho8M4b1ylREbnXAH6cqGHlIXTTXz6komAxDyd44E18bc6MKNvvxGGP6d1ls5kjLhz
-	 g6EGDccUl3d40B8D7B/iKiJ8oOQJxuP4XeBCxPPiM0+H0NC0fnYdyyEsATG3/kAn3Sgol
-	 p6bZqEFJyIT2V2dMTGjpFtGgsIuOVASc+IMaK60XXtcODCDBEp00Rtd9OrjWEEI2rKA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525887;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=Q4Das3xGa2HYvKG99kB03E2qf/ZN9/M0qsQdz9a4xDU=;
-	b=UJt/07dI4K0olDlJK0kWrkXGO5r24nj6GJpVhhaURqPy8As78X87xpWMwDZfj1LuRDOn
-	 klSo3E8WypjZUDMmjTWK5lMibh++tf53+TFS+ZCj84h04lDkv16hm83AXQ9GDMO5JRtvZ
-	 uiAkfillyj3TmK8CbTDYLXrO92vKIcRiLhsC27jDH4rq/uYyrw8cUdcMCAgq9ganJgRfn
-	 Es+dkfixiw4LouuY1D96j0NaLH99Hs8mlGYkLkFxWgLwNSxhmw4jM7XLzEdAP+SopPYyL
-	 Y6ZIp8Vpj1Xi0IpVPlZm2rUACQGq9ic4A1H9UT6k4ONItPzJI+VKWP5XzhqzQY5rEAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=auSjzWi1;
-	arc=none smtp.remote-ip=91.218.175.159
-Received: from mta0.migadu.com (out-159.mta0.migadu.com [91.218.175.159])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796526516;
+	b=4Ac2UUGF40IwgiCJviMLWnAgtHGlNKUjs7tJn9bxHDN7ES5hsNugx6a3Yikab0PNYEix
+	 upbm6mZpM+TrNSvLL+nDOwWmjWC68M/j27/JOWBbbAY7GMF4uY8nYDSL3DvAv2TpsdpMB
+	 FV/9DptRlneJg3yX0/LuXF1qmPfvhAz6GyqZrDmqynK49SDuETlBTQEAkSSlJOhMx1pg1
+	 eBDwwNR5AAKEhse/8HYm+AASUzOSq+8XgRlOIwzNncRmppj4LrdoYshuqjQfrV5iK/HwC
+	 1s1ULu5yw48B4dWimhdi94mktevQrZLypob5jqo62OjDmos9kMyMJQ3vaYi6oYaDB4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526516;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sTnZKsGQQolcFp+oF5Qgfkbbph+dBYKCl8M2Xwh3oRg=;
+	b=5QLw3bQpeFdEAw/zwrveaL+LgJ8ZDgHh7ddBR0uxT1RXsTCjQ7VAR5sl4APsaKotyRTQ
+	 vjnkFXm18otWmUpqSrhrHIOVq+kfqI8v8eJcFNUx4emU9D1XOzRzSOP3iOqISy6erHYUC
+	 DMpWByRgTTxgdvwEGlJV7xnXOSSfxGkuTVrWxzgjEDr3IRoHNv6E2MafWXOgTG8Krv266
+	 +UQ01ZI0L3EX4Dg2Rf/FwJXAXaaZ3qWjAWL8py83LCm5816kPEFgV5s1U0m/lA5GkxG80
+	 dpSjVbkL2jHfu5Jy4N2nYNI2kDed25Pho1pOTNGb2IC/NY3t5xzWTO3k0YMetLy2XXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDWgiCol;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729DE606A333;
+	Sun,  6 Dec 2026 03:08:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDWgiCol
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796526516;
+	b=RlGJWGe1yXSMWVAQ7easVcpa8HcHOyGLSyMXv/0RbonWF9M5V+olNWSddshQuJ5nbX2p
+	 IGQqijn70ejQL2NY4ZxGfp72ev99RSVnV6lAMGJfMMPLCZr7KLwhrmAzAQIjP5If1lsTK
+	 GrU2RyNzvYWgy6vyvJomNcH567XvOks3j7n/oTupPRpRy7N7HnK83kuYO3jqRccuFjR4S
+	 1sE+8wPO92VkV+ak8cH2RnG+IHFOuK2y+BpCx5+0lvsPaGNkkxn56rTn2XGO25oB+U0pj
+	 tHagUBLvzX65r2lbpKCpKSseQGvcQuNdSeT0LzgZ7/voAIzCJveeRp1z+KUw6a+jLiA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796526516;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sTnZKsGQQolcFp+oF5Qgfkbbph+dBYKCl8M2Xwh3oRg=;
+	b=NVZkxdZv+guTrbjeR1Qq8UAmWrnnZDya0Bd8JjoEOV0vrqOr29/8xPag4s3452XwGZKa
+	 Hv1er0MjAxJV/rHqzzBt3eVtwhncjOlhqGu7suOWvtVYb6s1HUnRxisvRie1lU6buMl4Y
+	 T+sKpRaRbi6O2bsYFHrOub9RYZn2ZlildbU/mq9noXR861IiHK4gzR5CfFnZXtEbplE9u
+	 QvaUig/JGKg6CoJVE21FPfkOCyQL+buOmZW51FmX+VHJjZo05FxN3vr5EA8GOsmOA1HmL
+	 sU8y/HRIn+IRbvQ1V5jiEDT2AXq+eod3bAWlFzZx/kIKT7umqCI2Hg+3Uqcrl6MTM0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDEEF606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDEEF606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=auSjzWi1
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=n5TaEyaWnMEk0GMMFGEee/e4w7CWviszp7l7QFISukc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796525884; v=1; x=1797130684;
- b=auSjzWi1lEVwkf5/H1H7twBt52xB57lGA5HLd/Og/qwazaG+tqTbWPAWTiABjttmqMwd37Qo
- ReaxLIvYTKuHSkE1n5SOD3tdONfFLYH+cO9euL77jHwtUfWOFmasOW3j27raj0gCQgPmLrjXWBw
- FMab5OnffWVOqoi90ENK8i1w=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b0f03a0d41e70b45;
-	Sun, 06 Dec 2026 02:58:04 +0000
-X-Mizu-Trace-ID: b0f03a0d41e70b45
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	by smtp.kernel.org (Postfix) with ESMTPS id B691D1F00A07;
+	Sun,  6 Dec 2026 03:08:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796526516;
+	bh=sTnZKsGQQolcFp+oF5Qgfkbbph+dBYKCl8M2Xwh3oRg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=SDWgiColg95TSDdJPLJeJUeQpHNINeu4q7JwhZQq8+6ajcK1aSnc7vgVIZx7f3cki
+	 vZnU+Bqc4ixxp+9Ao7yfHDXSudyVjTbU3h5nISDofReYVel3zJv5wfUIhAr0oLCF4F
+	 zawdEGafX0VVHgahuhcFq9kVsDdGLzMI4l4K2sxB/zCFPQtt9f2/70DPvpgMzKhLBd
+	 cWt/MFgzG/43gg370VcrBi7MS0tT2jiUS7TIc/QzoZ8lF38hW21IPEeFgCgQMFHY+U
+	 VSGC5rM3X0AeAyfrw2uJe5Gm5xDbqLjSL5nZtAG1dNsHU0A4LiTIDDHT7f9OBvOvMx
+	 nVR9vA3vDuIFw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 42B9150588;
+	Sun,  6 Dec 2026 03:08:35 +0000 (UTC)
+From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+matemolnar88.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 04:08:33 +0100
+Subject: [PATCH 2/5] dt-bindings: display: rockchip,lvds: Add RK3128 LVDS
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,71 +81,75 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 1/2] mm: list_lru: fix XArray node leak at destroy
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261204173929.2355221-1-hannes@cmpxchg.org>
-Date: Sun, 6 Dec 2026 10:57:48 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Chris Mason <mason@kernel.org>,
- David Hildenbrand <david@kernel.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- linux-mm@kvack.org,
- cgroups@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dave Chinner <david@fromorbit.com>,
- Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>
-Content-Transfer-Encoding: 7bit
-Message-Id: <C935ACCB-02D5-40EA-90EE-DAF71D667E99@linux.dev>
-References: <20261204173929.2355221-1-hannes@cmpxchg.org>
-To: Johannes Weiner <hannes@cmpxchg.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-rk3128-lvds-v1-2-09543f8e1e9f@gmail.com>
+References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+In-Reply-To: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ Albert Esteve <aesteve@redhat.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526513; l=1183;
+ i=matemolnar88@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=q+jsdtQAJtiN7twADWxyjbS+vKUNTe7+uVFK2KJeCZM=;
+ b=+DelCPyvdgisHHkjvYkoopNigcBxWqBHO3CUNkiv9w1I0JJvvkO/f6nz8veLLF80G1TxCD4sm
+ RCWyy7G0ioOBrkkjHCzjAe2lWfb3YnD2ZS1x+YtTb0WkCh/KJcC3sz3
+X-Developer-Key: i=matemolnar88@gmail.com; a=ed25519;
+ pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
+X-Endpoint-Received: by B4 Relay for matemolnar88@gmail.com/20261206 with
+ auth_id=1759
+X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
+Reply-To: matemolnar88@gmail.com
+Content-Transfer-Encoding: 8bit
 
+From: Molnár Máté <matemolnar88@gmail.com>
 
+The RK3126/RK3128 LVDS transmitter is the shared MIPI/LVDS Inno D-PHY,
+configured through the GRF, the same as on PX30. It has no register
+block, clock or supplies of its own, so describe it like PX30.
 
-> On Dec 5, 2026, at 01:39, Johannes Weiner <hannes@cmpxchg.org> wrote:
-> 
-> From: Chris Mason <mason@kernel.org>
-> 
-> memcg_destroy_list_lru() tears down lru->xa by erasing its entries,
-> and relies on the XArray to free each node once its last entry is
-> gone. That is not how an XArray is torn down. A node can exist
-> without entries, and nothing frees that one; it also keeps the count
-> of its parent up, so the parent and everything above it stay
-> allocated as well. The API has xa_destroy() for this: free the
-> entries, then call it to free the nodes.
-> 
-> Empty nodes come from a store that gave up partway. xas_create()
-> builds the path to a new index one level at a time, and links each
-> node into the tree before it allocates the next. If that allocation
-> fails, the linked node stays. This is by design: once xas_nomem()
-> has refilled the cache, the retry descends into the node and
-> completes the path, and later stores reuse it too. But if the retry
-> cannot allocate either, the store returns -ENOMEM and the node stays
-> empty. __memcg_list_lru_alloc() gets there with GFP_NOWAIT when the
-> page cache allocates a node under memory pressure.
-> 
-> The leak is small, a few nodes per list_lru, and shows at umount.
-> 
-> Fix it by calling xa_destroy() once the entries are freed.
-> 
-> Fixes: bbca91cca9a9 ("mm: list_lru: replace linear array with xarray")
-> Cc: Dave Chinner <david@fromorbit.com>
-> Cc: Kairui Song <kasong@tencent.com>
-> Cc: Michal Hocko <mhocko@kernel.org>
-> Cc: Muchun Song <muchun.song@linux.dev>
-> Cc: Qi Zheng <qi.zheng@linux.dev>
-> Cc: Roman Gushchin <roman.gushchin@linux.dev>
-> Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
+Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
+---
+ .../devicetree/bindings/display/rockchip/rockchip,lvds.yaml          | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip,lvds.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip,lvds.yaml
+index 03b002a05..249a7402f 100644
+--- a/Documentation/devicetree/bindings/display/rockchip/rockchip,lvds.yaml
++++ b/Documentation/devicetree/bindings/display/rockchip/rockchip,lvds.yaml
+@@ -14,6 +14,7 @@ properties:
+   compatible:
+     enum:
+       - rockchip,px30-lvds
++      - rockchip,rk3128-lvds
+       - rockchip,rk3288-lvds
+ 
+   reg:
+@@ -87,7 +88,9 @@ allOf:
+       properties:
+         compatible:
+           contains:
+-            const: rockchip,px30-lvds
++            enum:
++              - rockchip,px30-lvds
++              - rockchip,rk3128-lvds
+ 
+     then:
+       properties:
 
-Thanks.
+-- 
+2.43.0
+
 
