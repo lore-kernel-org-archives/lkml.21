@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796555837;
-	b=w8aVEO0h6K4w6pkY7W2kLFPSFHmiU1vpCM/eXnz3JUgkphLgIAhcDBQ/OFUzVKuwbqPR
-	 p78wOTvlFZpYNEhjdkD6ssX4Vbuu+y3CX3rrr0ofodewKxVRkitavVyEAQ4iJVUBNeYOy
-	 crUOJ/+/X7oAxN9Ymv+lc8zzb3tcWNuFuHzHeuBB+75NJCwKpOY1bx7M46LAfOa1kOZpc
-	 7D6UHqEKGULv9SzHRAf4uR3u82ELitC7sv54kI1EdkmWnnmFAO3ZodCYhxZZhDJp10Vg5
-	 Uhb9K4MTDExMZQ9Jj5eZuL+f+2ERZH5hFs9g5/KsFN2EsaxoBQ1JUb2TsDqblzPK6Xw==
+	b=r3huS+iIk+SHI0Zh98UqEfFOo419Ch1OejaKGXagl6kby07+znj0AkOiEIoinpksKBrq
+	 j2DQRshiyNtWwRPBWUZFAhtsuWpp57cYy9hFa1DRKCdSUi5pbgi/i3p+HzLh3cFM2MmcM
+	 kE9l2cPu/Jj+fk7XkpTtoct2IgWbCNQzvNJSWZ4eTp8umdQYl8YKSkM8QtZyrOeFZWk4E
+	 Z3doYjxUVtP9cvqqL+uDQ5FUawAw3lOsq3nKe+52ZcGZTmM5ffS3qW+8wF8n8jVLzxP95
+	 4cpYC58i51hF2kuvIv1eoojwHqdfjsqdXu/Noq6s3ANb4l9kb1YUFaTFEfdN8rY4o1w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796555837;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hLkxJsP+YBA8lD3/0pV+dBzFl6aGVfi4KB6rTgw1YLg=;
-	b=fdVLRaTWKMiqtiD8lMNqBDgQTwX7peaNHXkjihICm/RZw40KV4YdGOOTRH/OXYGmlRw1
-	 vjR0Hj+F4AXYqmwoP0Enywh76vvWPVpQ0z/BUK3JxFgqcuMeNTkWYgbk464hR+89aa2wW
-	 nEFq3/3Zg2OSHy3dKspCQu/+rWHwR34PSOZnYYZhWTgm6XQ6c8WlxaoebHhjx5jbmm3d7
-	 SwgveloPNULzHtzPr633rhluX4pEKSiA9RcGkkqtjCa8UoWKtQZLMhSjPvW3vuV2N9Mui
-	 g4ApIMxSI0wJ1+tnbIZN4JXmIQHFCTSATYYqbDijzl3DHW9n/V8fCBh//oMfojrdskQ==
+	bh=W+nW8JSSE/KiALuFe2AScsd83TTRKbl1YpegFWaLhFA=;
+	b=VoOAQ2p6a4UJkMYfFjU85t76+EkJM69FLlR3u+iKFVuWse1lhlX6vU2FeQ7ULZymEn49
+	 3YcybHsjW3/ajlDpkyLnE81Y00bt96M0DTDabjSjf4ywaK8nvpQFeZdI8eYtuiBhLP9kv
+	 PoCe5N5ibHsx21INlvPPhoNTIvtlpXKaa0h+0PpGwkMiRoKLvNRigA3oT6SvqkvQShsw8
+	 QKE9BkA3RRu9Q6xNT+l/3fy6jshMxOSdn7SOMTEJOCMs6uENS0aNWtjpxz+5O2L+wcpPg
+	 89ZNmKMgEC08LvxVpdZYjeizHfEnFCBUb/ktio8ktJgv6NXtgPYDeMSmfQORx928JLg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GuTDLPjc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZEvnvfN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AD8606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C504606A335;
 	Sun,  6 Dec 2026 11:17:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GuTDLPjc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZEvnvfN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796555837;
-	b=aMCVsDosTAfmjYl9feQp9sw9mX/pDl+L3h366S87cICxHYZJFYf7y9y8VUh2AhitNQgw
-	 A8vPT5kHUT/ezwYFyKEpzR0dlslsQM+qd6nkuoTboL1siyXvmmizSs8Wv+htmWoqeVwUW
-	 5dEd3lDspG5sZJ/T9F0ganWj1ulIshAayx7zdrPfN/ClHhGICgM7JBVqvTt/cQ6KzVBWw
-	 HPLqh8usIdN85kB4ivRl60QjjUmw5wetpLfSQJAQWATUuMo36N+ZcQDUx2N6ogwCoeq9M
-	 w7x7AiS6Kt1p6jYQEEvHs9Hf5lQqM1c22u7ni+3DSDNOW6d6/tH2B653bucPAkQ8VNg==
+	b=QV1mt4n6gzarVzS2zKgO/fqKtCG7jde3i0zUYyjzzz7PfnXeZIM8/CtDoJzL+wBzoptE
+	 erikUfXoxBGEGRGS/ZqalF0SqFygU+Gei5bPw7Kz1X4jVuXfhLwIpaRJszGtzLVc9A0yp
+	 0BZYz0tst9pICdgB7X0UtlNDc/bihpzvU+UBnzKnwkezYDcMIyAnxDzXgzdBxm1kkkXco
+	 BcxgHZDWO1FieRf/UCzQiLzwPxN/FXfelcBbzdIvCb0vo/LWXvCurkS0ectK71lyBB2VA
+	 ieFvQkM5fJkXUkIxjRygKoLDh07bb38PorXhgxqPMuvyNK3AmjjIR/6G3iZ4M4l620w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796555837;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hLkxJsP+YBA8lD3/0pV+dBzFl6aGVfi4KB6rTgw1YLg=;
-	b=pxRrJpRIJfS5uom0y7y5yRv7MmtBqhl6KLgVf+JpJhfpKGbvt5PmFZJdtviqrKwUz3MN
-	 k/STAvTxuadxznJed4E9q0RVJ6tE6s9uwK/qh0E6cHKaA8hmrhAEL9aTlyCeCvZRZ4IJV
-	 Z+4L2IWhdWZKYBsF2EEI38HPw58rDrkr60kHqwCFmkTyl6Yy9rV9QWfxgeRQ6hNxHKQFU
-	 xCQPOkGBkPC4nskUBpwosF8lBGkBmGe/8X2qOBeED6MVZrc6fVi4U02qFXr6IlUgCE6PB
-	 iIYVWwtplaFdl/lKzSDNO/JLm+WEoGPQZHI8d5U3uw4VrSm6Kg7C1jJFSi290WDQiQw==
+	bh=W+nW8JSSE/KiALuFe2AScsd83TTRKbl1YpegFWaLhFA=;
+	b=jHfnHF+y3OrPpk/71eAw7fYG/sshaaj/1WfjGpiSzE9YBZ12pyMyXoTJkNVBFUeawDg6
+	 Gcp+Ju4mQb7e3zVH3NFuzo2wKuhgrLiTW9NsDxyfZlu3HqGn2lb6t2a2NK8pIN7zXteZe
+	 wf34ipmaoaQ3umCzpNvJlYr8qvcyuF6/CFdlTZvpauuLfVS3jhD4Tw8+xDIRoNIQepqMa
+	 VcFhimdUnpHZmKID/z6PtTD7vZjdUKtGIF7Fkb8XO8jOqMejHlDzeLL0cJbI3QhKaehRo
+	 RSBr7B9Bi+8eOU0ZbzADX41byXB8fZ+jI2iR4KlRzNBsbePSJtMu8GD/RDZ8K2khIMA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 85E521F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id D62FC1F00A10;
 	Sun,  6 Dec 2026 11:17:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796555837;
-	bh=hLkxJsP+YBA8lD3/0pV+dBzFl6aGVfi4KB6rTgw1YLg=;
+	bh=W+nW8JSSE/KiALuFe2AScsd83TTRKbl1YpegFWaLhFA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GuTDLPjcSkirelxxrzLC3vYm7QZ3tChLG4ngwbwptMQZFUSkBYnFpLQfO7T5fx/AT
-	 OMEAJ2lvWdFHMHyylOo1vnjwKH38BnU12GWXtQtGFkF5vJGWyPEsNp0ZyXQ2tA9Ufo
-	 C3JQ5oIfu/bpF8VgPxGrCejGZqRecS4FMQPk2A30iZ6kZlyKg0IL8uD6QUj62LLEm8
-	 apUofFHTWgyQXBUhxmy8kT/3q1y84YbgAAxXGOyVPDWlIm7xNg3HJhiSm591jh9wFa
-	 eTkSyYyzp3CaNsI6RAQdg1RtSK7bHv0PhuhQYN4tXzxXrWmRx/3OKlhUnMqezMlrfB
-	 pbRY4hpikl7Gg==
+	b=PZEvnvfNbmfrtmgJF+l7vnL0/NfiwO7YvMkfStfCECevFv0XoYoxgIKnklIe4SVUJ
+	 kOYVhAglmOe5TypCRlGAxANO0GoBLamsoKO6w69EY3twnm2oL8ZbXMZ5DFk118x3dJ
+	 eA+ojlarnaUzZ7tDg+Jw8A3gHzlI9F1joKYBbz6l9+ybq0VD1wErHoK55Fn7YVOiHN
+	 /X1gCZMrBNkSGEHB8p8qW6dlp++he/JBFhKjExiZT6MU3lhENr0KA/2LnZmLm4WJoK
+	 I5OGD+Qf8vFTmCjvXlTaAIp4XWRLFO2P1NxWgBK7n2aK1woVWZh30IFe0g1IOaAfRY
+	 Nou3BHa69T0qw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0D3D95073C;
+	by lkml.kernel.org (Postfix) with ESMTP id 5E5C350744;
 	Sun,  6 Dec 2026 11:17:16 +0000 (UTC)
 From: Chiyuki Akatsuki via B4 Relay <devnull+thesnowfield.sakurapi.org@kernel.org>
-Date: Sun, 06 Dec 2026 19:17:10 +0800
-Subject: [PATCH 1/3] dt-bindings: display: rockchip-vop: Add RK3308 support
+Date: Sun, 06 Dec 2026 19:17:12 +0800
+Subject: [PATCH 3/3] arm64: dts: rockchip: Add VOP and LCDC pinctrl to
+ RK3308
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-b4-rk3308-vop-v1-1-f686c327e0e7@sakurapi.org>
+Message-Id: <20261206-b4-rk3308-vop-v1-3-f686c327e0e7@sakurapi.org>
 References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
 In-Reply-To: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
 To: Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
@@ -97,21 +98,21 @@ Cc: Yuanpai Zhang <ssp97@sakurapi.org>, dri-devel@lists.freedesktop.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=963;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3750;
  i=thesnowfield@sakurapi.org; h=from:subject:message-id;
- bh=cerGCLWAHc39JlEjpTeWtvOWM+ZlAU6EnpyT/Itq3IY=;
- b=owEBbQKS/ZANAwAKAf0QWRfOSKdCAcsmYgBrFUQ3Td2/RtfKO2lgtGRI7ZHAQuWh8SSiJ3JLR
- as4JQd6VqmJAjMEAAEKAB0WIQTMQFercuRbcSOsU3v9EFkXzkinQgUCaxVENwAKCRD9EFkXzkin
- Qi15D/9T4oJDirGEIeWCEsixG5lycFY2U7MQ+M53Qz0ydygH5BVQntEEMMIfTrA0u2glR5MkvpU
- AvgZhoUtIVw4epMmX1gEQtXlUrqNKPUj73chFkk78eudOyHDeuxSvShUKBVrnYWYidaow4R4f+p
- NmpIpie8SwEfftLip7xi3Jf4n+pi7EsX9Uvk6IFmKNEaRcizwbivV8z2jEVoVQqDqSB4VHk4Qza
- wDAB9X691FpD2hn5NuERoTkhuE4QbeFgzxvUSYRLECXHwu3s6Ce/ejUSdlDQOZx+dbdUOy9mtqT
- 4DARFPNIeDAO050GJ2qYn7UdVrqM4FxZzlvew65XhNaY788QLkTd9XHZVOxTdWNlSVzImDMSsPN
- UKOXpOzDTQJHaN2MeuvAOIPDCLhcNPsY31HJijc1A7Yr4bj6Va/l94TFuohklpu3d6h7WQCIEzh
- sWbpASxWgJJsrvPwZJceqqKWvf97PLlB9qAIsuYp9Rkf+19vVx1QrmKAkL+Isys4PKGg7A6Vj0Q
- LOoo3kl3Ka/kHXnycjd1Ruv7G01vlI2RlIYXH9OU6S2f5emHuPPJUObsnXYZA96YueCT9OGFrrN
- ybgQ3K6GVmYtsLbIQvYoV8Yu65aGH0dQpLyabjeku7od9gE3wxnq3c6nT08YjYMTt1IZJ1usyHH
- aJGK/qaC1agANaw==
+ bh=Z5dX/e8HQHEJItTeFEhDHVjpAd4S+pfQN1pXfdVG4qw=;
+ b=owEBbQKS/ZANAwAKAf0QWRfOSKdCAcsmYgBrFUQ5TGvBmHxuQa75voZjBEznzMn09F3o/sAtB
+ ULZnqV6Q4aJAjMEAAEKAB0WIQTMQFercuRbcSOsU3v9EFkXzkinQgUCaxVEOQAKCRD9EFkXzkin
+ QjSlD/0ed3tSK2p0hHyLtZg8SQI00GwTtP82q6kKG1v189JuhZbtrJS3QBq800WV+h+7TWkBMBY
+ QKdG6wLOqHaaXhGnut+rrb+vhlStQ3ImxAIvJ+vVtQFp+FVB3L1JqRhswdIjdndcqwaBCCo3Mqi
+ Am3r5Kntk2Ch3ZFWm7XKXEV2ro3U/8IqDGrJVRmcX8EpvV0HUEkVyAJkVY+CasCgI0HMW+aya0Y
+ aSZUx/I+4rxe6CvT5szwG5Q4RXHD857/W3Wue7YqOKetYzxUJj2RywWSMEMlNDEkKITY35T7fT4
+ Nx4nAdn3nF5K5+VNB5glWhRYgPPBDKP7MU/MY9007WGWfCZfb5OZDggcbKrh4LP3///pEH6B740
+ OA3M2zkn/YKcDKYmoC6/wc7OCvra23a2SEmR3F5ZJeC576D0v5aA0LE9SdPrBWOmHXKwMatGztW
+ u5tB4+ovFkji2vaP50AGY4N/PeYD018eDR8/DOh4goMtVy3IFJMhHo6ZQ4hae2k9nIx603NnE/a
+ OSCPXvdI8lBsiv30J575jdibOAD4iEU0j0m+uw7aXQuVUt7ny6tkUPY0wzswPg7f4EsQXQsPJpM
+ JUdE1cSYxeZ9qwku2mvMuJY6s3pAWgkuAr6L8uVjt+B6QT8y8bYYaDG8RiT6Bj2qRTR+Z2PJzwc
+ gTPiiUgAhMRhFbg==
 X-Developer-Key: i=thesnowfield@sakurapi.org; a=openpgp;
  fpr=CC4057AB72E45B7123AC537BFD105917CE48A742
 X-Endpoint-Received: by B4 Relay for thesnowfield@sakurapi.org/default with
@@ -122,28 +123,143 @@ Content-Transfer-Encoding: 7bit
 
 From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 
-Add the compatible string for the Rockchip RK3308 Video Output
-Processor (VOP).
+Add the display-subsystem, VOP controller, and LCDC RGB pinmux
+configurations to the RK3308 SoC device tree.
 
 Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org>
 Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org>
 Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 ---
- Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/rockchip/rk3308.dtsi | 102 +++++++++++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml
-index fdf4b1109..5dab85fc8 100644
---- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml
-+++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml
-@@ -26,6 +26,7 @@ properties:
-       - rockchip,rk3188-vop
-       - rockchip,rk3228-vop
-       - rockchip,rk3288-vop
-+      - rockchip,rk3308-vop
-       - rockchip,rk3328-vop
-       - rockchip,rk3366-vop
-       - rockchip,rk3368-vop
+diff --git a/arch/arm64/boot/dts/rockchip/rk3308.dtsi b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
+index 31c25de2d..f4607f86b 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3308.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
+@@ -142,6 +142,12 @@
+ 		interrupt-affinity = <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>;
+ 	};
+ 
++	display_subsystem: display-subsystem {
++		compatible = "rockchip,display-subsystem";
++		ports = <&vop_out>;
++		status = "disabled";
++	};
++
+ 	mac_clkin: external-mac-clock {
+ 		compatible = "fixed-clock";
+ 		clock-frequency = <50000000>;
+@@ -607,6 +613,20 @@
+ 		#dma-cells = <1>;
+ 	};
+ 
++	vop: vop@ff2e0000 {
++		compatible = "rockchip,rk3308-vop";
++		reg = <0x0 0xff2e0000 0x0 0x200>;
++		interrupts = <GIC_SPI 46 IRQ_TYPE_LEVEL_HIGH>;
++		clocks = <&cru ACLK_VOP>, <&cru DCLK_VOP>, <&cru HCLK_VOP>;
++		clock-names = "aclk_vop", "dclk_vop", "hclk_vop";
++		resets = <&cru SRST_VOP_A>, <&cru SRST_VOP_H>, <&cru SRST_VOP_D>;
++		reset-names = "axi", "ahb", "dclk";
++		status = "disabled";
++
++		vop_out: port {
++		};
++	};
++
+ 	/*
+ 	 * - can be clock producer or consumer
+ 	 * - up to 8 capture channels and 2 playback channels
+@@ -1448,6 +1468,88 @@
+ 			};
+ 		};
+ 
++		lcdc {
++			lcdc_ctl: lcdc-ctl {
++				rockchip,pins =
++					/* dclk */
++					<1 RK_PA0 1 &pcfg_pull_none_12ma>,
++					/* hsync */
++					<1 RK_PA1 1 &pcfg_pull_none>,
++					/* vsync */
++					<1 RK_PA2 1 &pcfg_pull_none>,
++					/* den */
++					<1 RK_PA3 1 &pcfg_pull_none>,
++					/* d0 */
++					<1 RK_PA4 1 &pcfg_pull_none>,
++					/* d1 */
++					<1 RK_PA5 1 &pcfg_pull_none>,
++					/* d2 */
++					<1 RK_PA6 1 &pcfg_pull_none>,
++					/* d3 */
++					<1 RK_PA7 1 &pcfg_pull_none>,
++					/* d4 */
++					<1 RK_PB0 1 &pcfg_pull_none>,
++					/* d5 */
++					<1 RK_PB1 1 &pcfg_pull_none>,
++					/* d6 */
++					<1 RK_PB2 1 &pcfg_pull_none>,
++					/* d7 */
++					<1 RK_PB3 1 &pcfg_pull_none>,
++					/* d8 */
++					<1 RK_PB4 1 &pcfg_pull_none>,
++					/* d9 */
++					<1 RK_PB5 1 &pcfg_pull_none>,
++					/* d10 */
++					<1 RK_PB6 1 &pcfg_pull_none>,
++					/* d11 */
++					<1 RK_PB7 1 &pcfg_pull_none>,
++					/* d12 */
++					<1 RK_PC0 1 &pcfg_pull_none>,
++					/* d13 */
++					<1 RK_PC1 1 &pcfg_pull_none>,
++					/* d14 */
++					<1 RK_PC2 1 &pcfg_pull_none>,
++					/* d15 */
++					<1 RK_PC3 1 &pcfg_pull_none>,
++					/* d16 */
++					<1 RK_PC4 1 &pcfg_pull_none>,
++					/* d17 */
++					<1 RK_PC5 1 &pcfg_pull_none>;
++			};
++
++			lcdc_rgb888_m0: lcdc-rgb888-m0 {
++				rockchip,pins =
++					/* d18 */
++					<1 RK_PC6 6 &pcfg_pull_none>,
++					/* d19 */
++					<1 RK_PC7 6 &pcfg_pull_none>,
++					/* d20 */
++					<2 RK_PB1 3 &pcfg_pull_none>,
++					/* d21 */
++					<2 RK_PB2 3 &pcfg_pull_none>,
++					/* d22 */
++					<2 RK_PB7 3 &pcfg_pull_none>,
++					/* d23 */
++					<2 RK_PC0 3 &pcfg_pull_none>;
++			};
++
++			lcdc_rgb888_m1: lcdc-rgb888-m1 {
++				rockchip,pins =
++					/* d18 */
++					<3 RK_PA6 3 &pcfg_pull_none>,
++					/* d19 */
++					<3 RK_PA7 3 &pcfg_pull_none>,
++					/* d20 */
++					<3 RK_PB0 3 &pcfg_pull_none>,
++					/* d21 */
++					<3 RK_PB1 3 &pcfg_pull_none>,
++					/* d22 */
++					<3 RK_PB2 4 &pcfg_pull_none>,
++					/* d23 */
++					<3 RK_PB3 4 &pcfg_pull_none>;
++			};
++		};
++
+ 		pdm_m0 {
+ 			pdm_m0_clk: pdm-m0-clk {
+ 				rockchip,pins =
 
 -- 
 2.47.3
