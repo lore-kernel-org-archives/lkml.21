@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575464;
-	b=sXeEu02EREEkDB4N3wVs1Vb3TV8V8WnK04A+sjY1YTNjlIVF6CfpADmDdQS2k5jbzZ6Z
-	 PyhyFbrrFLTvApijjFZmTaojkW456nnCKZ7Mbjm19f7wl9yTb972y+hNJjbv7k05gacNU
-	 vmiDRiteNhC9/HcLr9OvFVrUWROYA81pYQDBsvjT3TXBsAIpVAX0ZbPsaOhR1DO843yCX
-	 hQQnObyo0oFat/O49A7vQZzH/X0ajNxC/qD1x0hgtb7Ww4Uo/+xgazV6/SIJOo3CeuO8p
-	 GFaa9QAd5S/e82KDtvQD5gmHA3IUtaPNulpLR4M87dnsYEwogtKzp3sAaZlj3zuZPcA==
+	t=1796575477;
+	b=T9UOpi+AlR3RKAxZIw0rfUDQc4pL6QmhjnkoTY4q9bbUARvMhuitehoNDE96w9pcXCNJ
+	 iysZxX9HIe0pMefsxMe3L8g4KzsJC0KibYc+l1Gckp8pK8AyGscZFkjFQ57ct8NI2tjQW
+	 +HhKnqBqkohUHRRlGUPpCzfhk3MbRf2cLoMAqmBRqjf7ZGA2OGBgeK5hA/uV9VNxenaOB
+	 3OBqX1W0Q0xSvWZlBQXHy0WTbFfzTgkT61cFKh26MJ7eh9mMNKbHjVETlr0n2O5/TpEVI
+	 kG+OvoWTgmOYhXd42TiJitrT+xvPHc4gPYsYtOr8N4TrhbQaSS5XDxSx2s2DJHMo4GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575477;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ur5hiocYKXNgKvRH9BeAPMdAnaEn84qEX3ERYDY5Uag=;
-	b=lqtWttmTEaB5BvZsChaVfXLy8JNsncheNM4QvMWBenmyy1MAE0QdAEEHgoo0YdMowxEB
-	 JbUu6PWGTOp7HPkr+wjlriEbIdpbK7XfeSiY4tyaygLEU6QcZOtTriMWrP5IK5jdNuoUv
-	 IWvA4B0Frn1MK6CRK0HG3DEvWTL2H0no6GpB/CYvPd8GNmSbTfvIr1Ar5F1iHhCip7YZM
-	 7CD9frcikMx3l0XTkQ4vqEHtyvj279o5NZgTJobzz91dqMppeXGISpQf7z0r6bwSaZg33
-	 AB2THN43HjhHyoVtmVDE8zXJAwl0krqcM7avZqKW5nc1877xEm2IKHVfVcKmq5D/olQ==
+	bh=p2qrEKoNObrrn6x6Z36s0ZzHxdaDNegosVV9wAQ5Mio=;
+	b=EDckwg8nzI8iGeF8loS2/K3jpARsM6LBcR0mc6elLJQunFjv9ZmzVbvyNPEYJTsxCaGm
+	 fxaX4qd6fr25mJB8nCm9XbTQQJW49l867saT0elwRKLQpPVo86rHWJgSxNLIRG5EYir6q
+	 gUjtiqSnkIIroK8Iy2yPxzc50rrAK4TaPk/N63DBcci8o7fApDnvpGuKVhk+ulYX6CUcv
+	 tYJvSH5TMvj0/to33v4n+9yy2ORiqaf1fSgwfH4YGWP2vCUF9/hEjlKPWeaIXIv5f2CJW
+	 6DF4nJDjOnVspjiH0OueODKwDgISG67T0SL9rSCYSgl0ws2fZWoBwSL+YTtO9ytpVRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=doALoLDS;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Ct8V1pY0;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E969606A6A4
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:44:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E969606A6A4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2833160A5BC1
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:44:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2833160A5BC1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=doALoLDS
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so3299721a12.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:44:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Ct8V1pY0
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so3048149a12.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:44:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796575462; x=1797180262; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796575475; x=1797180275; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ur5hiocYKXNgKvRH9BeAPMdAnaEn84qEX3ERYDY5Uag=;
-        b=doALoLDS3kLiG0umoGb6XWVrmwACsY4eNm2Ma8G1HF3LbD2qMnuq/f1ySBoOuExxNE
-         uTQEuZjCEWhxo9siQAkKlgwELnxDjzVGdzGcOyOxKkoeAsgjtr2S1eSwVEek+coXc5Cg
-         rp7srivnbqA93z8J+9R1OblpVfLJ14RMS18+kHpQmE/cl9DT28xfYSDXEKtu0DuEQ4io
-         rJiWwsv6rFox7j5/jFovwbt+1Sk2mpIl2eV7qwx7ysONAXN+SwUoObRcv20THyS8hm1R
-         u4E6BbTzKtuKk7U3UspDlxV1KlnKY2n3CfnyOawe0dXL6tvwgrT/m+Yq0rLt4WWeMFwa
-         JUfg==
+        bh=p2qrEKoNObrrn6x6Z36s0ZzHxdaDNegosVV9wAQ5Mio=;
+        b=Ct8V1pY07y9Rh8iYDvBhz/9DrEjY29YKkUCyhTf7ghIyhrkw29XsxCDZfCATaINQtX
+         e5+MvuDBu9a0FFNWFsy+9+kozq6h9gk5hYBNZk5GziM7ogG23X/lMtXyrosK0s9qNIQv
+         keR4ApQDMpFhrz7kcm5AeFh9ELxU1VZK4tpc759LVtov2BdJAcscEtdVOo2Ar2pJ3jkK
+         BMM01coaFenr1oX8752zPcZBqbUKI95ORDe0VmGUmQqpyDvpbjt2S9POKIU+piITvtXS
+         J1yGfB85zZ43MpwL0vcxUxDSyHJro2d89HOf6DuseA4YOxyGVcjkU6NPt8JHyXlQVJYX
+         wShg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575462; x=1797180262;
+        d=1e100.net; s=20260707; t=1796575475; x=1797180275;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ur5hiocYKXNgKvRH9BeAPMdAnaEn84qEX3ERYDY5Uag=;
-        b=iRI4c9xkX3rtexUp/K+j0muDydd/hc2qOIkxF5kG8vP0mtxAITjw+f2H+awFkiT1sq
-         iiRwmVeRNK2AYm8Zuag1q+cYAhs4yP86zPAwKDnYE2OWpM5RMqHcI7LUgqRTMtszjK8V
-         lrwsyL4uteqdCLT9RullJ/fEwGmWDy+k0GRN4qp6Ifwox53UM0fM3O9grVybm1ochJx2
-         uE8dTMaWx1TaUk9ooyJ9NCtj5fwtJ8LRrOCtn8CDZM4Oo3MckVU+pywmKhySot4raRJu
-         v9Cs4oh3iHyBmv53KMdyiN0ELApLpB5vGSNQJ9KIL3FzCNJIgM093/kWjziYecG4aZDC
-         wAhw==
-X-Forwarded-Encrypted: i=1; AL+hErH9531JSpqkCaQUaCbulwdKtgw7g4h2m8gjBL56pHx806uS9QNUHe9EQuPZRsDxtC0Wpo0oWAaYVxugMM4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxNWwiwZehSItWVAkJvwtvbQH6EV9snbvKTaWLV+A6FxAIdb4d
-	qoLaMe6KkvyKS/JatAzKuZ5VZ4y7GMTyKJ2mnmVTi+w9cqoIBBv3egY7lzSSe7TAHw==
-X-Gm-Gg: AZFdTZex7kYM2RQ+jwLntz4cwJxwUIFnSDG9kwuw1C+XqAaruqtuTHiS1vKxQrIeY2j
-	gaisVaDkmp2447Mh6ApWzJJyZBaviWB5oDvrl+Dp5Bu3c8CNSxQFdzk/v6YvxXT3ApirZurFrxo
-	kxwadfa1mOx2fikO3/vEeKEiMqz7uImd+JEeP642EwK5Xc96kvO/7RrEYI3a1xlqnpA/L+negz2
-	gLe4SGnGTgPULsEUTpce34W1YhY1c0MxMyXGTkyG9rhCZhFewW1T1RaqT3bsDUUkjcZE6bFnjVL
-	i+QZ/ocCfFtiKDXXbuNyFSqKCYQRv6Ec9ggk/LQX3a7av0/fLjfSjDRRI8jWl2LHYbPdfM05eIQ
-	ssCLfPRkCREeeg8AvOtrykNiFqm+soibUOCNYze68iFHFdGrPEfFoaJnHQGn4UNy/Z9T0XBIZcF
-	hhQdSNmjwowmgE0+upteE97jXcHfywauDZjtnM3t3FWdsKAfaCieglsHI8LsXdnHsh6TX1jJNyr
-	SZ4ecSSs1N9Mo9agK5lB2x8AWqE6RsnBXz88qniEvYwN68UC1Ht1WZIPP5wT2+0Hac9BbL2rgk7
-	9JVPsfIwgldWV+nEVfDl0BkC8hQ5v4LgxfQxSSyR4oENb5DuL45RiQnhmWOKobwNm65ruGSRNGN
-	+UZFt4RrhJYTHBUaGN2Z3rNEV04tSTzS51dRyqGIKew0d4qfKCFbrqYCwaVC2Y33zwK+LAGqzQA
-	ulQyJ1xoD8nDpQcgaHR1F8ZWWXs0qxM41a2Qgzg+V6n5z5xb5IqIlQmAiTj9pj3yAXCN9pFoI1G
-	UaBCc+tg0SwBMP5FAg8OwSW2j5+mhy07IfKm5c0MwfuNYYxfKi4fSMVWfGBB2QHj+5466KDhV/H
-	n7uFu+A84iCFXNZhAb8nk8DY/AonmjadRBdbOkly7lt3/FMYjFijseTov+Iyt1Wu
-X-Received: by 2002:a05:6402:249b:b0:6ba:b20f:60ef with SMTP id 4fb4d7f45d1cf-6bcc1643d34mr4110412a12.14.1796575461919;
-        Sun, 06 Dec 2026 08:44:21 -0800 (PST)
+        bh=p2qrEKoNObrrn6x6Z36s0ZzHxdaDNegosVV9wAQ5Mio=;
+        b=O60xwY3J0iix/Dhw8UUDU5kIL8y4pPbL/Y0UGgIES33Ik3jz+0i7t+/28RscbhdpSL
+         cfAEWU+ukcym86nI3iCdQ5mm0+9x0ayrlqHS2010qK1jMK9BrVnfnogZI3LKXrhFc2tA
+         Mc41FdxMOGu7OqfSbbDyaZt0vdz9dwRt5PcnCblM7zpsaKQXmpHYTv8w2IoCjm//GaBb
+         ohKMhsPj5DwoZa5/xbtkcWKv4OApFJEWd7OkPIxZ47cYAIDvR/Lhjd6PJGph9cFWHYIP
+         CI0bPFOvn2imsDpeSS1Ml9yz5LQc9iT+jwumhWJMz0lUrowPeaG7fYboOQor92C0iFqT
+         Bh7w==
+X-Forwarded-Encrypted: i=1; AL+hErF5bEAZiWigq9EK0yNKwRHvA3hZagYQ5qmYySqLmpOiZKlHLEtQ8OMF9GW6Z4Ubyjf1gM67yx4MABke6Hk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG433thzZhuZurN8k6hI6b9HZUIJh7rOEHTPbroKXQGD7TNvJ1k
+	yeYXry57VMl3LJW+k2rLnDGgN7A0JurKghYlRwEdRRP6ti9i8R1eva+EpwSBdxsG3w==
+X-Gm-Gg: AZFdTZdXu/Gp8QbQTzWtZJhwDXl6ZFU4xflIddgy5CUIa7aMyY9oOrW+Rt+ZEKy+zhS
+	+xGiz2zbKgok2BYbnEPRk3imSu6R2ku/wEWsrqlUVbV0xguHxYPVuxoPaGuuDWP8T7gEsZw/93b
+	UJtB++Es7VGIwGc6DNGjN0aya/9WU/6eZqvmKwl+VRnSwthG4oKR5Xn8MJ94DFS+mUpQ0g4fBDM
+	ezIdANbRUYBGii5FYZUJaPj/qC3ldOxsDTTSFWlDy/kWvz8g5ytkQhokcolzGi8vbIAL8GFSKzJ
+	C3o4NsuOv9QQC6p4wKuXgmVB5Zmt4a5pnxC6hjQ+jwEA0xyp1zfbcDxHcbvZ6HwqqCuSlL/6WM+
+	b8kKnl0Gwg3FfIOLIcA+daujepdqyezrMXDgg5VXSC4g7PjSyme/j8Bl7ym77cxSU9hodlVK8lF
+	lzt2X4JtkHkIV0fxJxWBD276YeojodQb2z4NaK+FYPka7ZFisQAcgoGW/2KhN2iYNpd8at0ZVKe
+	LCbtHW5F7dB66/xS0pCBDIjQw7zjQHO/C9CzgHaRRk65ho+8Tie7nfQXciakxzwK8sdL3siluBP
+	fXRr8Nm7Hng/h5F3ir5OM/fOYEVkAjfK5wESMjCoGfut9XeVnYAfmF732C+fFNjVgAIH8hSv80h
+	1exm+LXtqyIAgvoGhMkYEWj5doFYyuUbD1itM+/SWQHCEUHyAcqSoWLdg0tsCqdbCNHVvLC89Ky
+	ZEVcPAp7TlDiMgeZLX0ItGwbGzJlt7boE0Hp9XijOVFgwcxQXa4GEI4qi+KoR3EiXZb9dukZykf
+	P7tOWpL2wMU6oovY3/HcNLZLl2d3dodLwRRHqG3sZxX/rdCWghQX/OVHog6fMzeCX9hTRiZ6XFC
+	BJpIeWam01PEELrFRt+zIC80NWz/pf1/noEY39PIZWk=
+X-Received: by 2002:a05:6402:4447:b0:6ba:889a:1d61 with SMTP id 4fb4d7f45d1cf-6bcc1f2fa16mr3827270a12.20.1796575475504;
+        Sun, 06 Dec 2026 08:44:35 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbff5263sm2708639a12.24.2026.12.06.08.44.21
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbff5263sm2708639a12.24.2026.12.06.08.44.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:44:21 -0800 (PST)
+        Sun, 06 Dec 2026 08:44:35 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -112,9 +112,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
 	Govindaraj Saminathan <quic_gsamin@quicinc.com>,
 	Sathishkumar Muruganandam <quic_murugana@quicinc.com>
-Subject: [PATCH ath-next v4 05/14] wifi: ath12k: clear the crypto flags of the receive status for each MSDU
-Date: Sun,  6 Dec 2026 17:44:03 +0100
-Message-ID: <20261206164412.2654357-6-julius@bairaktaris.de>
+Subject: [PATCH ath-next v4 14/14] wifi: ath11k: set up the monitor reap timer on every target
+Date: Sun,  6 Dec 2026 17:44:12 +0100
+Message-ID: <20261206164412.2654357-15-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206164412.2654357-1-julius@bairaktaris.de>
 References: <20261206164412.2654357-1-julius@bairaktaris.de>
@@ -129,49 +129,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath12k_wifi7_dp_rx_process_received_packets() keeps one
-ieee80211_rx_status for all MSDUs that a REO reap returns, and
-ath12k_wifi7_dp_rx_h_mpdu() fills it for each of them. As in ath11k, it
-clears RX_FLAG_DECRYPTED, RX_FLAG_IV_STRIPPED and RX_FLAG_MMIC_STRIPPED
-of the MSDU before, but not RX_FLAG_MIC_STRIPPED, RX_FLAG_ICV_STRIPPED
-and RX_FLAG_PN_VALIDATED, which it also sets for a decrypted MSDU.
+ath11k_dp_rx_pdev_srng_alloc() sets up ab->mon_reap_timer only
+when hw_params.rxdma1_enable is false, where the timer reaps the monitor
+status ring. ath11k_dp_pdev_free() deletes it with timer_delete_sync()
+on every target, so on IPQ8074, IPQ6018, IPQ5018 and QCN9074 every
+teardown deletes a timer that was never initialised; with
+CONFIG_DEBUG_OBJECTS_TIMERS that is reported as an object that is not
+known. ath11k_dp_rx_pktlog_start() arms the timer on every target,
+where ath11k_dp_tx_htt_monitor_mode_ring_config() and
+ath11k_mac_config_mon_status_default() arm it only without rxdma1.
 
-ath12k_get_dot11_hdr_from_rx_desc() drops RX_FLAG_PN_VALIDATED from a
-group-addressed MSDU that was decapped to Ethernet, but a decrypted
-group-addressed MSDU in native Wi-Fi decap that follows a decrypted
-unicast MSDU in one reap would reach mac80211 with
-RX_FLAG_PN_VALIDATED, and ieee80211_crypto_ccmp_decrypt() and
-ieee80211_crypto_gcmp_decrypt() then skip the replay check of the
-group key. Whether a reap holds such a pair depends, as in ath11k, on
-whether the firmware delivers group-addressed MSDUs through the REO
-destination ring.
+Set the timer up at the start of ath11k_dp_rx_pdev_srng_alloc(), before
+the rxdma1_enable test and before a failed ring setup can send
+ath11k_dp_pdev_alloc() to ath11k_dp_pdev_free(), and arm it in
+ath11k_dp_rx_pktlog_start() only without rxdma1, as the other two
+places do. On targets with rxdma1 the monitor rings are reaped from the
+interrupt handler, and the timer stays unarmed.
 
-Clear the three flags with the other per-MPDU flags.
-
-Found by an LLM review (Claude) of the code.
-
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
+Fixes: 701e48a43e15 ("ath11k: add packet log support for QCA6390")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-index fa591a03ecefb..e373534457496 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-@@ -414,7 +414,10 @@ static int ath12k_wifi7_dp_rx_h_mpdu(struct ath12k_pdev_dp *dp_pdev,
- 			     RX_FLAG_MMIC_ERROR |
- 			     RX_FLAG_DECRYPTED |
- 			     RX_FLAG_IV_STRIPPED |
--			     RX_FLAG_MMIC_STRIPPED);
-+			     RX_FLAG_MMIC_STRIPPED |
-+			     RX_FLAG_MIC_STRIPPED |
-+			     RX_FLAG_ICV_STRIPPED |
-+			     RX_FLAG_PN_VALIDATED);
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 4f2fd68ca4771..cdc7754a65f95 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -586,6 +586,13 @@ static int ath11k_dp_rx_pdev_srng_alloc(struct ath11k *ar)
+ 	int i;
+ 	int ret;
  
- 	if (err_bitmap & HAL_RX_MPDU_ERR_FCS)
- 		rx_status->flag |= RX_FLAG_FAILED_FCS_CRC;
++	/* The mon status buffer reap timer runs only when rxdma1_enable is
++	 * false (QCA6390), but ath11k_dp_pdev_free() deletes it on every
++	 * target and after a failed ring setup, so set it up on every target
++	 * before the first ring.
++	 */
++	timer_setup(&ar->ab->mon_reap_timer, ath11k_dp_service_mon_ring, 0);
++
+ 	ret = ath11k_dp_srng_setup(ar->ab,
+ 				   &dp->rx_refill_buf_ring.refill_buf_ring,
+ 				   HAL_RXDMA_BUF, 0,
+@@ -635,14 +642,9 @@ static int ath11k_dp_rx_pdev_srng_alloc(struct ath11k *ar)
+ 	/* if rxdma1_enable is false, then it doesn't need
+ 	 * to setup rxdam_mon_buf_ring, rxdma_mon_dst_ring
+ 	 * and rxdma_mon_desc_ring.
+-	 * init reap timer for QCA6390.
+ 	 */
+-	if (!ar->ab->hw_params.rxdma1_enable) {
+-		//init mon status buffer reap timer
+-		timer_setup(&ar->ab->mon_reap_timer,
+-			    ath11k_dp_service_mon_ring, 0);
++	if (!ar->ab->hw_params.rxdma1_enable)
+ 		return 0;
+-	}
+ 
+ 	ret = ath11k_dp_srng_setup(ar->ab,
+ 				   &dp->rxdma_mon_buf_ring.refill_buf_ring,
+@@ -5931,8 +5933,9 @@ int ath11k_dp_rx_pdev_mon_detach(struct ath11k *ar)
+ int ath11k_dp_rx_pktlog_start(struct ath11k_base *ab)
+ {
+ 	/* start reap timer */
+-	mod_timer(&ab->mon_reap_timer,
+-		  jiffies + msecs_to_jiffies(ATH11K_MON_TIMER_INTERVAL));
++	if (!ab->hw_params.rxdma1_enable)
++		mod_timer(&ab->mon_reap_timer,
++			  jiffies + msecs_to_jiffies(ATH11K_MON_TIMER_INTERVAL));
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
