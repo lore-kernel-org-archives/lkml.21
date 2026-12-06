@@ -1,81 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581289;
-	b=wt+LtQ3HGoYraveEMk3pZy/tZr1eTDozH8gMuqD0kodO2/VihzW4PDj4gq7JHq9vpe8P
-	 NnRDIczuXBbnNQ74wODyCWpCJ9c4ivYb9mOukpeYXj5ejKiqjmE9wZ1NQ8cWtFN3roKaA
-	 ojyIRShAag2+krbsCjz+PT8M+mbAsky2JwWPjMJ0rZdRIfRpNEdmYWHpYYEoh9ywRGhQl
-	 U3vf0/I0Dv+y7jwNo0Qy3Hv8sd0iSO/imi4zcNQWMoNaqHA17mbv+oZ8/yrS6/pWBH/Ht
-	 iELELjNC2bsR6m3ZetLD2D7jsMhg1w9zCfgfYtIEeobXn+uqPXwxIrZV+E608E8p2Ew==
+	t=1796581426;
+	b=X4Hcs+glzMh0kJQXrJmD6y4kVHcEpv5zz8ic0coh6Ak0PMSUk5koO7k9ibAwinjuuMTi
+	 BlpL9PqqL94kN1k0JVPqFNfTbvCzxf0cMaL0pX1Vza4FidcKYVC8tMobxvKRO3AsuOXBc
+	 HVHpkmXcXyVpdnJrT0Hy9jGEI+51lERdUqGEXPDpglxbxabToye16wXDOs0iW5ukhZgPA
+	 f9Vofow1pYidEGprftAbD+vho72/9nTE8/6z6nW8oDMfJjOQ82JEqfgmh4iFcAVm8Be7w
+	 GNztWkLbOi5XZhQbSO6YPQJ6A2p0TzCBiHTv/0q/JsvVqnIgjQF0CcWoTVQp/RpDA0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581289;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TVEKUafliNmo8heLK+yM2Ft4db9a5Tu4ViMBWVBX5+g=;
-	b=Yr/chsv9NZWWT6Obw1LqjvTv+EorzYEC4kbfTMgWywnoKJea0fdt5hNieozSESszaT9r
-	 cwmVmAvLh9Jh9jFucb4HXs7sVwKJt6J7+ootBRflaNM3oTr7p40ABTHllwRoDT9d/Qzkz
-	 L/W8xEQ9RPKGjSfhRZNyvh7sqzKKkw04upVyYqnmXeOExskkf2ptjr0QdzpnX8Tm13F3/
-	 9PKAvYe4QwhivXCl1c7BYbNOc6NLJRhuFiZJp2CGK0iIralRUr8bPsPB4en8HjAA6wDPo
-	 sMDLf3AIwt4UYGVlnN3zVQyqpk3rUR2D+rT0XtuvzzZU/4jRoKhyQQsPYAo7GRJftXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581426;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=wBMHT0qhiotppKVdUCTe36ElH2/KZCpICnrlNoSN9l0=;
+	b=TWBm7vJDcQktG8LgQh8edRntSimqQIhhuccQPdm9QPyTEXB7xSgzLNs0hW0S+BeazoNq
+	 qRC8+iWyyQIrEivk21Nj/lI6cO9lyrEvExs13OKlhtN4+5LU2sadaeyjJMMchtopOhKBb
+	 EjtzfMBNRIQNDI8dfadYRvc3Jb6WYi1FXCUD9cCxwG1H4KRhnmCUzyCCBEgD1wfygjljs
+	 hlQpAclYX7eKVlofA2ErRgBHveP11ImEpPPzoaLyWegM26QGOMGfKdjyV5rDope2E/hqI
+	 Xxgv0pfvat1MulbpfQ8pkrZuG4erlQRlfmb0LBllNoo7GNs7jzIiLEHkRuVhDFk5+8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=U17KP3nf;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGwG+iFP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA72606A31F;
-	Sun,  6 Dec 2026 18:21:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA72606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B040A606A31F;
+	Sun,  6 Dec 2026 18:23:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=U17KP3nf
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8C86040E023A;
-	Sun,  6 Dec 2026 18:21:26 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id wtPmKOEkMutQ; Sun,  6 Dec 2026 18:21:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796581283; bh=TVEKUafliNmo8heLK+yM2Ft4db9a5Tu4ViMBWVBX5+g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=U17KP3nfFhWbfE2nYmkrhSEoMAM+1Y5OBY9go3Osf6iZTu4+OtbKLYhn1dypven+d
-	 1wzqiiE7j2mzeL2TpU0tqizC1VHTIkxkI4vuqJJ18SLEyBMnyaCfOM5Fe8hHOrOVq8
-	 16naU6oR/J7XtYjFq5ryrOfLzmxDacp5gEZP4GEcl7kI7U1n5RBgJ77xRf8CGIdpjD
-	 46xJwYEGQnDcGswTV1pJVZoCUX6hllInGByKpZz0pzxDEEipBOeNgrrj7lmx0tiJDz
-	 8vVYXOssspuEj/K1pg/Pn4UJYNMEaHUFaXD9aMKqgdXnRoPl2nJuaz8sv7qRox05dI
-	 smjdfWSY/KuOZz8zb77sgh09XTrN31SedjYkMQMIt4CRpXzzKP2DwuKryZpSd/Ub4u
-	 UmKKBUic2xX8aJa6JpRNfDV8fDBPE2QCFBag6BZh2K4dO/LuMqBReRyJCzkSAetQsE
-	 hd3Tnbo9r/ajknM+o0i62vc5Pa8Q677+prPDf6ShwwBgOuiu7N9cIvRVP9TXpkyvKB
-	 att9pNpfEsKGolxf3Fcg54PhGOYZS7nmRnnbQqVqCW5yc68ovQn+XWtvbeMjvr9RWD
-	 3R3mvZjD6n0aQR7eNhsoirqjP2qbzTC3xk5NDNdzg80kSwS7tB4NJRspusa55MjfN1
-	 0Nxk5tbTtiA7tmbFh8rvHxkY=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id C41BB40E0222;
-	Sun,  6 Dec 2026 18:21:16 +0000 (UTC)
-Date: Sun, 6 Dec 2026 10:21:14 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] EDAC/octeon: enlarge the L2C error message buffer
-Message-ID: <20261206182114.GBaxWnmi8K5943Qrm3@fat_crate.local>
-References: <20261114121516.1306-1-chenaibing@cmss.chinamobile.com>
- <axP2Vz4eg87Tybol@alpha.franken.de>
- <20261205181924.GAaxRVrOE5VXIlb8n1@fat_crate.local>
- <axRsZT8JY1vsCps4@alpha.franken.de>
- <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
- <axVCb8cPgDKIr-3u@alpha.franken.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGwG+iFP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0BB1F0093B;
+	Sun,  6 Dec 2026 18:23:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796581426;
+	bh=wBMHT0qhiotppKVdUCTe36ElH2/KZCpICnrlNoSN9l0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hGwG+iFP6VCAy0n+vdb1G3NqY2Ip2NAk+zJhp9grOWRbCvvouHBDXoyE3V7u+MbLV
+	 XrFHfAqaeRTV40tCUCq5gNBgvgSsxr/C1q8mnc9/cu/CNkTtedVXoAN7IxwWAYeIP3
+	 yAxiQHLThWJjSy5KGgLbrCpb3EoJqZ0exlUDORV6+FV7hqCyx9hfQ1MtIb//i3eJTh
+	 Djv+Hpg8zwZXzQuV8ZLnUFDe0sPSImN0QFazMLqVEwiJxtU7NXoT0AGWbaYluWnn1b
+	 fw/Cdv+xqiINpfW/IoSYxZEpkQEkxMVGnISJnuIPmU6DMRuFhEZpyyLOlZqCoan8AW
+	 0tIawm1brovug==
+From: SJ Park <sj@kernel.org>
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	damon@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: Re: [PATCH 2/4] mm/damon/ops-common: implement DAMON_FILTER_TYPE_ACTIVE operation
+Date: Sun,  6 Dec 2026 10:23:38 -0800
+Message-ID: <20261206182339.86318-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <179649087812.104716.470941636811035781.b4-reply@b4>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,39 +65,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <axVCb8cPgDKIr-3u@alpha.franken.de>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 06, 2026 at 12:09:35PM +0100, Thomas Bogendoerfer wrote:
-> [    4.656628] EDAC MC: Ver: 3.0.0
-> [    5.024039] EDAC DEVICE0: Giving out device to module octeon-cpu controller cache: DEV octeon_pc_edac (INTERRUPT)
-> [    5.034536] EDAC DEVICE1: Giving out device to module octeon-l2c controller octeon_l2c_err: DEV octeon_l2c_edac (POLLED)
-> [    5.045544] octeon_lmc_edac octeon_lmc_edac.0: Disabled (ECC not enabled)
+On Sun, 06 Dec 2026 04:14:38 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
 
-Tony had a valid question recently:  that driver should not even load when ECC
-is disabled.
- 
-> while it's disabled in this box, I do have (offline) machines with ECC.
+> Hi SJ,
+> 
+> On Thu, 12 Nov 2026 21:17:08 -0800 SJ Park wrote:
+> 
+> > Implement DAMON_FILTER_TYPE_ACTIVE operation.  Use folio_test_active()
+> > to show if the folio of the given memory is on an active LRU list.
+> 
+> Looks like this doesn't work with MGLRU, though. lru_gen_add_folio()
+> clears PG_active when it puts a folio on a generation list, so
+> folio_test_active() ends up false for pretty much every folio on the
+> LRU.
+> 
+> In a QEMU guest on mm-new with MGLRU on, the active probe never hit
+> while meminfo showed about 130 MiB of Active(anon). With lru_gen/enabled
+> set to 0, the probe saw roughly that amount. The existing DAMOS active
+> filter has the same issue.
 
-The point being "offline". Are you going to actually power them up and do some
-work on them? I know, I konw, I'm asking the wrong guy...
+Thank you for finding and sharing the issue, Aveline.
 
-:-) :-) :-)
+> 
+> Since some distros like Arch enable MGLRU by default, it might be worth
+> handling. Would checking lru_gen_is_active() for the folio's generation
+> make sense to you? Or maybe just a note in the doc, if that's simpler.
 
-In any case, we have been marking obsolete EDAC drivers as orphaned because
-there really is no point in supporting them: no one has hardware anymore and
-even if they do, it is not really a practical thing to actually use them. 
+Yes, supporting MGLRU better makes sense to me.  If you'd like to, please feel
+free to send a patch for that.
 
-But your call - I can pick up the occasional *tested* patches for this one
-until you wake up and send all that obsolete metal and sand for recycling.
 
-:-)
+Thanks,
+SJ
 
-Thx.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+[...]
