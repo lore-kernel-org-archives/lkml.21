@@ -1,71 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592801;
-	b=3tRiF6Mc6UUmgkfP57tzHPrHGYczIm/wCx/OTH8cNSPRrpYd14NY1BoLpOgxy4oWZY4p
-	 FTgyPeSWd4PCpREsoPEGxNZut9D/+aY64gXRWW/tgejy60MPciGWYRU2oa4TP1TqaffrU
-	 yVO0kEOCIWDR4AuYNFu9GYN8E1HXHNQRKSVXEx0tgHr6kB7uqkBWMLx0Qc0U9fOJTi+U4
-	 I03MFlO+knWbyaBpOcDe1pIrWVXqaWxU+DvI5r7tYrr8fzVYh2zfVGAQLTXHJBJZ5yN6i
-	 B+lYhqzqPh+arnM8IMSCevZ0jp5IfytmKc2odqzTMN8SBzcLxHQrtsfB51HziTt4Ykg==
+	t=1796592878;
+	b=l54hvY91NOi3EMcxL6jCyV38ftc6kbzJPvoxWu5UABhT5SlvVdbVYgvIBYswzb8XW2hn
+	 CoYzGuTShhcIbfNlpSIi+LjQson2bMDKTrNEVgq59UfMEVB1Fg8Nz/gkIXEXF/46JuJnv
+	 9k4ZhbwTkBXL1tEHt/+FFf3uaMjXPLUJHSGovwn+4+JeoAR6pRl26+Vsco4heHBNWZq6o
+	 lhhQZely7jV+RsPqUpUKpgapMPrOyhaFO/fW4tvCx9JrSNFSV7X84KF+IjlnDggQ593Z2
+	 hEUuGG5HSUsUHPunxV2g6o7qNhW7tNXprgFRibUYLcbTEfglelNjlYXapw6rDxUEwaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592801;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592878;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=I791y8GoE2cWnomqytD5G32zYfaRiJE6ehgoKSGuTkU=;
-	b=VmmhfXCkTyU284umF36C04VobXNX4IYI24D0FLPffG9b3EXL2ysq/6O46QBTnxaWii6A
-	 gc+x6YpEFOh7gFOuDjJoLk+0LZByhSEl919vqWVcjbrFteh1Mq5XMNtWXzd1VTOtcq7Gn
-	 1Np6xZ4i9k1PLmy4xVngnwMjYZVlV4GEIfChENz6Ollyq1LGgMeA87R3rIgMzwudSrhTJ
-	 RKy46PgVXq+FIBWTk8LyZZ39x6e5U3e9UdjmNZBuSE8eQhFrddiP/1UQyOt30FjEKbJ3f
-	 /Tk9AxsHKMHDBQPlCWPYHXQ4T47BADETuVL3MiovD27zOPqbvUg/kF40OEnUXKEXegg==
+	bh=Q8KD9p4S3XxzDZB4blH53UHRYg5hEOF+XAdDEbVG378=;
+	b=gpmkk9ZkpIWliGovPl9uznjo99kIR6rUiM8qkrz9qGhCLUsUsMoNu6kvvn40YH2Nwq1p
+	 NaT9Vl7w5NdzrNbaWRmxhku4PLDGfIaosiCG+zHexFxI92DBlvwb+m0hUCb6l1G6gtJN5
+	 tI9Dvv6c1jsGEvhP7KgNAwzYTJeEoRlziihuZ9sBiWHd945ETmZpAf62MrAn0m32jEv7q
+	 EDvQ+YU895MQ68tfH7c3LiHIGywIxNXC6UkXkKVUrJOQEIK6FlYtfc5RNlEcoxcrJu++p
+	 7Eh2iW/MDKdIWO7p4Sz/D0MemuWsAKAZCHK1LGvRLZHi9nNk23jWdvfbeu09zHQg9PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Tkx1Kokq;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=yzdppR6u;
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF77C606A324;
-	Sun,  6 Dec 2026 21:33:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF77C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548AF606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 21:34:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 548AF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Tkx1Kokq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=I791y8GoE2cWnomqytD5G32zYfaRiJE6ehgoKSGuTkU=; b=Tkx1Kokq3LipI3QKzG00maX5L9
-	NoYPEN+F8b1sGD7CiPUsAtEt/6AlFEzAQU2iEnQzEoXiEVJEZoOoTU66kAYSti9mSuarSPnGVgVkV
-	YvzBfesqqguEY/1IDotHnvviyzhZOI6UmbTNkkmHuJMfFxRrN/h+zgk195lGWwU8IUdleWtMyacjp
-	SCpphgFYEYuaethSOSwinegtdVsaeOOL/5Tam3uFCJrcs+5UOsE34nU6SYBwHILivtdjJa2Hl/mTk
-	uWRniei2KTrAy4KDLXZAcMlFPt/LCx6piTQPRSjaKE2NEXpt4IUNQg23M5+0wXk3hbWvcaC0HeLoz
-	C/s+1uO1YCmZQfovijpjXxyuxzT5Lni3spkF6yQM3lV0Vv7XwFrKIqvRitO/eMKtkzJZBUeIkfvTQ
-	n7dnpjfeQQD7KfbUdG8U2wbCyvwPljCgciKUCk3S0JceUAHLquYrJ6uhonXG3KpZa/eWmWwv8z39L
-	tiO0FIQGO9Vdb7TFBQ5mCzwg;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xaJr7-00000000qHx-0jQ3;
-	Sun, 06 Dec 2026 21:33:13 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=yzdppR6u
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so3354352a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 13:34:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1796592876; x=1797197676; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q8KD9p4S3XxzDZB4blH53UHRYg5hEOF+XAdDEbVG378=;
+        b=yzdppR6u6kAdU513yW3aey4Ml71+KQodzwiiNbZIt+f3FfewbifgGnjihz/3ZuFFew
+         C7qInnqcgP2s9Ve0F8wiMQ3Ib63Li1V2A5w+q4mVPPgBmAEZY02sQCp+HJeG2oaVV4WV
+         pyoyO8AVt2Dxg1zJUp8P1sl2lx6yguNzg5UP6f2or1txwyqF3/ycQFyONPTJESNo7zOM
+         4gY4ksdTnDqODSN42LORbHYsnGlnhCwpsQ53UNxHDzHqBd2cFLUU1Qjbs5a8QXP+UUoF
+         biNfVE9RzIRrEuhTwj/5/uCHYM/8vu1yND08hzweYDjCvLVSw0XUBPji6BUnlkBMxhqu
+         mA8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796592876; x=1797197676;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q8KD9p4S3XxzDZB4blH53UHRYg5hEOF+XAdDEbVG378=;
+        b=dSy6bSdOcvMuCw9qgcIhKiDqSV+kAfvPxGr7go2PhArCzgrFOOSDhHA5r3QpBqUbzo
+         6AfAHwC04qVVV2y86ryzsfXaLrcDhCvGuTqTC4PswYFRA34Ae1S6m9BglN5pz3sAO41N
+         /WkAwkk5iCWkRap1ss5AA9hR2qbAfN8m2xdKXndXlB8JyJFJM+pvoRMllx2xunQqEpIM
+         0LF8WRWBEKstxxZ3CuqRV88odRMkm0V6yLo8yxYgZXWzItqA02fqNKi7IqcJ2FJfXhBl
+         w4TZ3i15hlIhS1awBu8VRIZaXhfICnDppwNmPGoq0SM470YyQzwyup7/CVcxj8kuT3ce
+         bOuA==
+X-Forwarded-Encrypted: i=1; AL+hErE0huyAmRqnl0BgEP8wctiifAB4EOAa0JLcNc7/ISR2wwqX3D9nHLokfo5OR1av4aWfteEdqKihCEXlRJ8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEasiwX081RDe8rH1XKsbJq2aacPmNrsthRcX3wEUmhfLf4iwG+
+	uQ0JedLhcCngb9KcBtYYaF+4gYB7ijumu9xALdHGjyw3zvAniFgueaMlinUiAMXoug==
+X-Gm-Gg: AZFdTZd4EOzxhBg4f3C51pAz8tk5Vad0yTrzvxd+F8nAHz7qiXdFIAefa2SbtX5uzML
+	Dw73eoumPWyu2f2tJzt1HYZNPM2drKsjbZFr2MTQ1PgryGz3oL9fL48HNXFBFu1w4CynXihNmMs
+	fj4WZpnX9TYCh60xh/7G5GMCbP9EHAbqWypaCaahoBGhIU8jf95FmJS7mSavTtXICtqtsOQ1L5W
+	uLcwy4AJzVRzPFxKoLCbQvcCFNDuKNKbq4K3mE7IAibA7rjuh+GttKyzxIuTTNdzNGQ6/MJQCpa
+	rya3RYDr8MZ+zO8s670F2ZB5NckKEKss9MsGqn2DNzGVQm4l6FXMBpsw2VBrIUrRYvu2+9IcGrU
+	R7NqrO1Xf8jId9pjbVPxd0+5NBuQDB+5PWqdk59SeVS3u48WouI4yjI3uJqBi4k/l6UNQy0SPaI
+	ozcAuUOiKgdKpya1BU6zSsLbrJyvXfpEcqRB6xFxF4UM9k6pnZ4cr0ucn1PMSvAlurDB8ksmuDX
+	pdZatYmZmlMQW9NIBiQiga8CztbxpK9nk4Oh7QSdHPwnsUqj58AAoFKmrNSgRpliDPbJ083+Whq
+	Q4+Anw0wfe0vrvN8fdsLZY4qZiu2vtZtQxSCfIos9Uv91L/7YmBrJviubossP0cJdTp1rrqUjwG
+	LwB1EJ4TNUZOk4EbQbXnQ1Ycg6YC6MM7fgKr1VAQek4mWnWxbpuclMHzbP1m+7m5a+h/3HdIZlL
+	/Bawq5bQs+hJXYtfYDIg4i5yBxUm/q6JQVFu/CrgpiU/PPSggauXnNaLNtz91mMI1f0jnbAmy32
+	75tdwH4E4hQkY6B0pPzShPYqF7e2+veaC2LjFZnHLp9qIBu+71INyPxGW1+oZ8F5W7rDM08n+DB
+	vlD5XwWUjmLW5/Ljp9RhfGaJw4zfoTYFwZWxQqLQUwfaeiIk/HqEUQNgijJmJ3Di
+X-Received: by 2002:a05:6402:249b:b0:6b7:8591:4824 with SMTP id 4fb4d7f45d1cf-6bcc1e1be15mr3922654a12.37.1796592874841;
+        Sun, 06 Dec 2026 13:34:34 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb41a9sm2862046a12.5.2026.12.06.13.34.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 13:34:34 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
+	Jeff Johnson <jjohnson@kernel.org>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Felix Fietkau <nbd@nbd.name>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 14/14] smb: client: use cifs_server_wait_for_exit_ms() for the replay back-off
-Date: Sun,  6 Dec 2026 22:31:33 +0100
-Message-ID: <32eb0da1ec959f446c8a22a02f8d985b09560b40.1796592506.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796592506.git.metze@samba.org>
-References: <cover.1796592506.git.metze@samba.org>
+Subject: [PATCH wireless-next v3 0/8] wifi: mac80211: TSO and SG for encap offload, and the TID of 802.3 RX frames
+Date: Sun,  6 Dec 2026 22:34:25 +0100
+Message-ID: <20261206213433.2093409-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,317 +107,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The replay of a request after smb2_should_replay() backs off with
-msleep(cur_sleep), up to CIFS_MAX_SLEEP per retry. Use
-cifs_server_wait_for_exit_ms() instead, so the back-off ends once the
-server is exiting and the replay fails right away instead of
-sleeping first. The server waited on is the one the request uses,
-which cifs_pick_channel() returns with a reference since the previous
-patch, so it can't be freed during the back-off, also if its channel
-is removed meanwhile. A removed channel ends the back-off right away.
+Patch 5 lets a driver offer TSO and scatter-gather on the netdevs that
+send with 802.3 encap offload, without offering them on the 802.11
+path. ath11k uses it in a series for ath-next that lets the TCL segment
+TCP batches, which depends on this patch. Patches 1 to 4 fix the AQL
+airtime estimate, which patch 5 uses to segment a GSO frame for a slow
+station.
 
-The back-off of a write retry pass is shared by its subrequests, it is
-only recorded in req->slept if it wasn't ended early, so the
-subrequests on other channels still back off. The reopen in
-cifs_reopen_file_retry() picks a channel of the session for each
-attempt, so its back-off waits on the primary server of the session,
-which exits together with the session, instead of the channel of the
-subrequest.
+Patches 6 to 8 count frames received in 802.3 format on their TID: the
+802.3 receive path counted all of them on TID 0. Patch 6 adds the field,
+7 and 8 fill it in ath11k and ath12k.
 
-Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
-Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- fs/smb/client/cached_dir.c |  2 +-
- fs/smb/client/file.c       | 20 +++++++++++++++-----
- fs/smb/client/link.c       |  2 +-
- fs/smb/client/smb2inode.c  |  6 +++---
- fs/smb/client/smb2ops.c    |  8 ++++----
- fs/smb/client/smb2pdu.c    | 28 ++++++++++++++--------------
- 6 files changed, 38 insertions(+), 28 deletions(-)
+What the fixes for released code change:
 
-diff --git a/fs/smb/client/cached_dir.c b/fs/smb/client/cached_dir.c
-index 5e0e33d28815..43353cee215a 100644
---- a/fs/smb/client/cached_dir.c
-+++ b/fs/smb/client/cached_dir.c
-@@ -315,7 +315,7 @@ int open_cached_dir(unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 46da7b8d5525..65c8f086e17c 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -188,7 +188,12 @@ static int cifs_reopen_file_retry(struct cifsFileInfo *cfile, bool can_flush,
- 		}
- 		if (!cifs_io_should_replay(subreq))
- 			return rc;
--		msleep(subreq->cur_sleep);
-+		/*
-+		 * The reopen picks a channel of the session for each
-+		 * attempt, so wait on the primary server, which exits
-+		 * together with the session.
-+		 */
-+		cifs_server_wait_for_exit_ms(ses->server, subreq->cur_sleep);
- 	}
- }
- 
-@@ -473,10 +478,15 @@ static void cifs_issue_write(struct netfs_io_subrequest *subreq)
- 		container_of(subreq, struct cifs_io_subrequest, subreq);
- 	struct cifs_io_request *req = wdata->req;
- 
--	if (wdata->cur_sleep > req->slept) {
--		msleep(wdata->cur_sleep - req->slept);
-+	/*
-+	 * Only record the back-off for the other subrequests of this
-+	 * pass if it really happened, not if it ended early, because
-+	 * the server of this subrequest is exiting.
-+	 */
-+	if (wdata->cur_sleep > req->slept &&
-+	    !cifs_server_wait_for_exit_ms(wdata->server,
-+					  wdata->cur_sleep - req->slept))
- 		req->slept = wdata->cur_sleep;
--	}
- 
- 	if (unlikely(wdata->deferred || cifs_writeback_dying(subreq))) {
- 		subreq->work.func = cifs_issue_write_worker;
-@@ -649,7 +659,7 @@ static void cifs_issue_read(struct netfs_io_subrequest *subreq)
- 		goto not_sent;
- 
- 	if (rdata->replay && rdata->cur_sleep) {
--		msleep(rdata->cur_sleep);
-+		cifs_server_wait_for_exit_ms(server, rdata->cur_sleep);
- 		rc = -EIO;
- 		if (cifs_io_aborted(rdata))
- 			goto failed;
-diff --git a/fs/smb/client/link.c b/fs/smb/client/link.c
-index 133b9e1bebe8..de49cf130ef2 100644
---- a/fs/smb/client/link.c
-+++ b/fs/smb/client/link.c
-@@ -422,7 +422,7 @@ int smb2_query_mf_symlink(const unsigned int xid,
- 
- 	if (retries) {
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		for (int i = 0; i < num_rqst; i++)
- 			smb2_set_replay(server, &rqst[i]);
- 	}
-diff --git a/fs/smb/client/smb2inode.c b/fs/smb/client/smb2inode.c
-index 6a4d9ace9ece..5b0ee2efc302 100644
---- a/fs/smb/client/smb2inode.c
-+++ b/fs/smb/client/smb2inode.c
-@@ -541,7 +541,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
- 		if (retries) {
- 			/* Back-off before retry */
- 			if (cur_sleep)
--				msleep(cur_sleep);
-+				cifs_server_wait_for_exit_ms(server, cur_sleep);
- 			for (i = 1; i < num_rqst - 2; i++)
- 				smb2_set_replay(server, &rqst[i]);
- 		}
-@@ -554,7 +554,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
- 		if (retries) {
- 			/* Back-off before retry */
- 			if (cur_sleep)
--				msleep(cur_sleep);
-+				cifs_server_wait_for_exit_ms(server, cur_sleep);
- 			for (i = 0; i < num_rqst; i++)
- 				smb2_set_replay(server, &rqst[i]);
- 		}
-@@ -1176,7 +1176,7 @@ smb2_unlink(const unsigned int xid, struct cifs_tcon *tcon, const char *name,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		for (int i = 0; i < ARRAY_SIZE(rqst);  i++)
- 			smb2_set_replay(server, &rqst[i]);
- 	}
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 37cba39274f1..01066ca3ce76 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -1362,7 +1362,7 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
- 		smb2_set_replay(server, &rqst[2]);
-@@ -1781,7 +1781,7 @@ smb2_ioctl_query_info(const unsigned int xid,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
- 		smb2_set_replay(server, &rqst[2]);
-@@ -2674,7 +2674,7 @@ smb2_query_dir_first(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
- 	}
-@@ -3081,7 +3081,7 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		if (!cfid) {
- 			smb2_set_replay(server, &rqst[0]);
- 			smb2_set_replay(server, &rqst[2]);
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index 2a7cbb7e5387..61e732f01483 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -3126,7 +3126,7 @@ int smb311_posix_mkdir(const unsigned int xid, struct inode *inode,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -3427,7 +3427,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 
- 	/* Back-off before retry */
- 	if (cur_sleep)
--		msleep(cur_sleep);
-+		cifs_server_wait_for_exit_ms(server, cur_sleep);
- 	if (oparms->replay)
- 		smb2_set_replay(server, &rqst);
- 
-@@ -3692,7 +3692,7 @@ SMB2_ioctl(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -3887,7 +3887,7 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -4098,7 +4098,7 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -4283,7 +4283,7 @@ SMB2_change_notify(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -4625,7 +4625,7 @@ SMB2_flush(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -5559,7 +5559,7 @@ __SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -5968,7 +5968,7 @@ SMB2_query_directory(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6115,7 +6115,7 @@ send_set_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6248,7 +6248,7 @@ SMB2_oplock_break(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6376,7 +6376,7 @@ SMB311_posix_qfs_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6461,7 +6461,7 @@ SMB2_QFS_attr(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6564,7 +6564,7 @@ smb2_lockv(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
+- Patch 1: a station that sends at a low rate to an mt76x0, mt76x2 or
+  mt7603 radio, which compute RX airtime over a whole A-MPDU, is
+  charged a fraction of its airtime and gets more than its share under
+  airtime fairness. Found by the hosted Sashiko review of v1.
+- Patch 2: every VO frame an AQL driver (mt76, ath10k) sends at an HT
+  or later rate is charged less than its airtime, so the VO queue holds
+  more than the AQL limit. Found by an LLM review (Claude).
+- Patch 3: an estimate of 65536 us or more is charged modulo 65536 us.
+  Without patch 5 that takes an A-MSDU of about 8 KB to a station whose
+  last rate is 1 Mbit/s. Found by an LLM review (Claude).
+- Patch 4: on an MLD vif, AQL estimates with band 0. On a wiphy without
+  2.4 GHz a station whose rate the driver reports only as rate_info is
+  charged 4 us per frame, and on one with 2.4 GHz a legacy rate index
+  is looked up in the 2.4 GHz table. Found by the hosted Sashiko review
+  of v2.
+- Patch 6: the per-TID RX MSDU counters of a station count every 802.3
+  frame on TID 0. Found reading the 802.3 receive path.
+
+None of them touches memory safety.
+
+Tests, on x86_64:
+- A KUnit test of airtime.c and of the encap TX path (not part of this
+  series), 3 runs each of wireless-next, v2 and v3. wireless-next fails
+  8 of its 10 cases (2 more need the fields of patch 5). v2 fails 5 of
+  12: an MLD vif on a 5 GHz-only wiphy is charged 4 us for 1500 bytes
+  at HE80 MCS7 and at 6 Mbit/s, where a vif on a 5 GHz channel is
+  charged 35 us and 2086 us; a TSO frame the features accept still has
+  its gso_segs rewritten by tcp_gso_segment(); with AQL a GSO frame
+  without a station is not segmented; and GSO_UDP_L4 is accepted in
+  encap_netdev_features. v3 passes all 12.
+- mac80211_hwsim in QEMU with a local change that sets encap offload
+  and encap_netdev_features (not part of this series): a netdev created
+  as station, changed to mesh point and joined to a mesh, TCP for 5 s.
+  No GSO frame reaches its ndo_start_xmit and nothing warns, in 2 of 2
+  runs. A P2P client netdev has TSO and SG.
+- W=1 builds of each patch for x86_64 (gcc) and arm64 (clang 21), with
+  no warnings.
+
+Changes in v3:
+- New patch 4. Found by the hosted Sashiko review of v2.
+- Patch 5 (v2 4/7): segment in ieee80211_tx_skb_fixup() only when
+  netif_needs_gso() says so. Found by the hosted Sashiko review of v2.
+  With AQL, segment a GSO frame without a station (group addressed),
+  and accept only TCP segmentation in encap_netdev_features. Found by
+  an LLM review (Claude).
+- Rebased onto wireless-next 59b2054f5e1d.
+Details below the --- of each patch.
+
+v2: https://lore.kernel.org/all/20261128160335.1815537-1-julius@bairaktaris.de/
+v1: https://lore.kernel.org/all/20261122134228.956044-1-julius@bairaktaris.de/
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (8):
+  wifi: mac80211: compute the airtime estimate in 64 bits
+  wifi: mac80211: use the ampdu argument of
+    ieee80211_calc_expected_tx_airtime()
+  wifi: mac80211: clamp the AQL airtime estimate before narrowing it
+  wifi: mac80211: need the band only for a legacy rate in the AQL
+    estimate
+  wifi: mac80211: advertise TSO and SG for encap offloaded frames
+  wifi: mac80211: take the TID of an 802.3 frame from the driver
+  wifi: ath11k: pass the TID of a received 802.3 frame to mac80211
+  wifi: ath12k: pass the TID of a received 802.3 frame to mac80211
+
+ drivers/net/wireless/ath/ath11k/dp_rx.c       | 14 +++-
+ drivers/net/wireless/ath/ath11k/hw.c          | 25 +++++++
+ drivers/net/wireless/ath/ath11k/hw.h          |  1 +
+ drivers/net/wireless/ath/ath12k/dp_rx.c       |  2 +
+ drivers/net/wireless/ath/ath12k/hal.h         |  1 +
+ .../wireless/ath/ath12k/wifi7/hal_qcc2072.c   |  8 ++
+ .../wireless/ath/ath12k/wifi7/hal_qcn9274.c   |  9 +++
+ .../wireless/ath/ath12k/wifi7/hal_wcn7850.c   |  9 +++
+ include/net/mac80211.h                        | 25 ++++++-
+ net/mac80211/airtime.c                        | 61 +++++++++++-----
+ net/mac80211/iface.c                          | 28 +++++++
+ net/mac80211/main.c                           |  8 +-
+ net/mac80211/rx.c                             |  3 +
+ net/mac80211/tx.c                             | 73 ++++++++++++++++++-
+ 14 files changed, 243 insertions(+), 24 deletions(-)
+
+
+base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
 -- 
-2.43.0
+2.53.0
 
