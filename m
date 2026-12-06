@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598166;
-	b=CVTEYqyj9q50ye+Ckx83jt4Ynnesng84PRaGA2DsjSSuGqQ0UEQATllKe1biZ3C6NaK6
-	 WDm9zxGZrfFXZk7eDOTr5GjXRUxox9iNYEvndMWn5kCz8ZUGbxHRUUPPKuyprAMOTcyTb
-	 n9dLYevP2o2P5yHoW3sUmHTwE35NPx+KExPOicIUdnMiVraJAcUrQuLGdFgJtTpjUFbjO
-	 sBc8uaCxspUj2yHmU7kE1v2IvJOyPNqLDLdaEkKVfWayYcxZwhNArljEpVf2hXp/ZzqaK
-	 KLpv9Ngfn719Am/OP0auVyG+s3cbIUUVcNpxVlTV4GoBHfDcaCAZ091YQVp2vmgLarg==
+	t=1796598276;
+	b=JxSY09Nwsm3s77W2i1IM6ld6nftkJcIu8INZVRHp3Q2tyrcyyJW5d9pWryOKNPT4WNe/
+	 b2BOcTmOQMLej0GcHjI/N26VLUmUZ5rhWDzjuYXMh4ST6wInQqxmLm8oyw+nxkM4RHVS5
+	 PNpfeu+zTE/4UEwbzujofdRitwqCskSNuV1ef94x2AJ9q0ML3BlQX96QKdh3Qg5xc4UXd
+	 wa/a17mVnY95nBZLV+ueA1Li7Lj9i7Vguj5pMxnA2EpXn6Sk3SD5AKcDh1qWo2tcgMHN8
+	 3zqUVQAgoJdGNamyZYB9SMYIDF8m6dOTSqQY+mKWInX+LiCnKH8PJUBee35g8H4Eo4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598276;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LX1P1hekGr4iddLEDJujiMZcW3qexD6p49A3e6u6obI=;
-	b=T3awOmYjLdRF36asWwCWbPEOQ1EfBP+XRJMs25mgSXxgJPs5WMtyHVyEOE3mGXwJCcJ/
-	 oJOVFj9Rz1/g93Yo91RWrkr1Oz5sRsoPwRBNSz+Y3y68OZNzdU3Dcrc+jBPh8sFb9NCwv
-	 kAesAQCycBlzVtAyO8xqRnR0VX24/8AZWQw12wpEmZF/TcvticoE++XFqoBguxwK5pKq1
-	 VFIbbVz0nibVNranTkltceqUvVnpo17mH6UgJcJ3fNFBxD2qgzp3gIp+E/GRg/gT7lJ2p
-	 EM6eFEn2BTmJadP9Ihsius2DUqe5Z+k2ITHP1ltaM/CxZZR9lM4UUgaAkPiw17B2r9w==
+	bh=cG01X/EVm3hrIb5WQAw4OG6nUQExNWcwYlOdPJSSZeA=;
+	b=JBzrCont61D7nfdggB99tIMO8UAWuHWsHJMog+I7Ieq8QXv7jeze6Q+EmebtgLQLCTn3
+	 P7fDO/TeoC0SDj4+sT2DP+DV3jFtCHt+ogQ8lQy1v2X0ZuueRmHhRDrkm9zlFAgBe+/YK
+	 Y7uKq5chwgKXfZJn9aL58ZTiL1EOlJkTJuPNEuxg8EerwTiZSj34FpOpXUqhbv7Y6bGp0
+	 zYsPSC6xVPz7XzOalaJNfzLSsytUpl1laIH93zkppzkX/lq6gBkRe8LyR1A2rP4OuNVCX
+	 MstzZt8rWroUOQ3oYBhn37jrCwOmlHVAZ5vVjzBTLk0MtvZmiwmGHmgE+Dgz7bB9LuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kneSQemD;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ji0TGjVU;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23467606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:02:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23467606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C571606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C571606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kneSQemD
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4b467581b98so22041035e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:02:44 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ji0TGjVU
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c516a574bffso426479566b.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:04:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796598163; x=1797202963; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796598274; x=1797203074; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LX1P1hekGr4iddLEDJujiMZcW3qexD6p49A3e6u6obI=;
-        b=kneSQemDnQPCgecoug9IR1wNWr8Dvi9ELPEjS3F1hdyLlaYDqppGEcctGaTIBMAfu/
-         7KQqGzah7HvpsWzSH8iY45JZGwvlx+Ini7aAeROecy3IU947tQKGb25LraE+cS2y91xO
-         7Bc0ID5bUSHaB8iO6/JuVqPrnQYGySuT/yCL7aHtCE4p8Wjznm4UUt+RzgIvn5KIqL2C
-         tswODzufiS0uMEtUBYlTHZPwRcyq80lqTTtn45TNrWUeResLEvi5tVJpJziMQncvTZwV
-         uE829SWuepwj+ev7kafzcwRZ2aL4Ynya/iuOYSJ7a3Et36AjPOu3uSwfAMv7bKSdrXJL
-         WK4A==
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cG01X/EVm3hrIb5WQAw4OG6nUQExNWcwYlOdPJSSZeA=;
+        b=ji0TGjVUcjOKdsQwy8bNH01HgH5iZYiVbGXr7ku8l6G+FrBoU4xZjmDyWEvvfxATtU
+         i6YZvp5zUrRlfZpg+0dL/Sr9jYq5mnsYqyJ1t/PazX0Q2O5d9jLjb/uGacLNCIqzD7yG
+         ySD7gi9iyawnZ21kfEw3GgGTKc0bbqU06J5lj0GsbZa8d0qzm0NwPJZQYMVPX/QJ+EHM
+         edw1DVswQLEgqNY0RJ5yEoeGpBX80USARov9mh9VX43AyhB+Yx460AYd2k95qhAtDHFh
+         8TEqwD1vNyR33M4lBa1sdQgGoVMLUh3batDXFmgeaVxK799ti0zAK6r6kaMHzk0hUCbw
+         WCvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598163; x=1797202963;
+        d=1e100.net; s=20260707; t=1796598274; x=1797203074;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LX1P1hekGr4iddLEDJujiMZcW3qexD6p49A3e6u6obI=;
-        b=hshUVhYnO5IdyG0o7jmxQ/vRUdwQhSevfFR1cwN7Bb1fMyeO8bAyBCM29LVxhCQCaI
-         RktUk0IjdoWtLH2jj+bOEkjpixvCf+mGQUCxzEVjBfhLZrf5kJmTQWrkLrpma9JghvPD
-         QCvmUXbXOdqAhKjB+01YLGw2k0KDg72BE7qtRPuzZTjc03uA0ODl2SV73V4i+oYnMzxy
-         ZXVwLivVL3qH2tW5uru9GZlKW/UloOpDT8Q8axFjRyZ0nMZtXke3JGk/72KHsZOjDB4i
-         nmA87kOG+8aO7UYX4Mglju/iVRJEEOiJljf+5ab+l4YDcQJXXKUSxzRYYaIxh0ny4BX4
-         oUjw==
-X-Forwarded-Encrypted: i=1; AL+hErFxeudf6cwJjIDwzysKzkS7K1rl2EPtkAkBXw+3uaVtX/Q81iU08jUiu6iYnF1+p8jkH/fYjFMnCrroudU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8vfqDWDs1SQre/VfliHhHR3XkqVmR26RCnMJLF8+iQpX9Hfz77
-	xRg9ydYLELlHF2yRSk+2fnylZloco8LghJI4eLs7X7XDbIMdxZpN8g5q
-X-Gm-Gg: AZFdTZeAcs/5S4mqekxPhbfDF5MStXHjkWEMC88+XnEbU6FFVwGGLVsevbUg47SlP/s
-	V9WhzkoU2e+m1pLKlpsf5Hk7YGfr2F4HLuYtEb9MsHUR91ZsBm3IV2rLaWKRVk0J+wcUallcPC6
-	HPA0/ZgGgEraMgkUjL5pYA5f9JRc7HImKuGsX6FNiJylU+jVYWg9FAYJkQ0Edw9PxU0G2/jyVr/
-	ZrjBEMNQRQzDBFyel7VS+oeCHyLIqTRUIc0xdsDrQhMqBNKED+wZP97XlsBPn/lXCJKvlb+Sp9f
-	nEMCK5AAy2DPF/+CsWZ/6Mc6qJPLe6x1NuZacBJqrKjNMA74sCl05BG9fMM2opPYedL2hrdICWG
-	ogapmaqee8W99htP7NMNHSfQ/v2hhuAhxmZve7NG1/GaKeHWhzStgJoty5bkphdVMNM35CuGefL
-	/o4XIe6HepgbMoF7Q5aKJX5vzYT/XLmXw7KMavcAAcVqgmYqRPfWZt5zYB1m0rowwVKf/8EHXIi
-	i6FsLX/LZvzkWqUUpBwrmX2DfnAhK+DNCkzaYlUiWuisZD6wWVYCyYUhorCOzIRouB1DE/R+iQP
-	Vp7yzDGiOjCIDVqpY4ekmH5fbhkmTxaB4peHfCeReyF4Vp0d+cAfpKU7gyJLZ1L688IXF/h3RFS
-	dQLIjC7VwwiVZ+80=
-X-Received: by 2002:a05:600c:34c3:b0:4bb:c483:ecac with SMTP id 5b1f17b1804b1-4bbeb6fcf2bmr173579295e9.3.1796598163380;
-        Sun, 06 Dec 2026 15:02:43 -0800 (PST)
-Received: from nixos-office (bl22-190-205.dsl.telepac.pt. [2.83.190.205])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm456770995e9.1.2026.12.06.15.02.42
+        bh=cG01X/EVm3hrIb5WQAw4OG6nUQExNWcwYlOdPJSSZeA=;
+        b=vu2buaUepzeKj3MlzWUlR+bywft7RjkSPTnDL/Dh6X3tEw9DJzqgsF9Xgs4xCtb/lq
+         51JyPbIhHD9xBleFgXBF3QVQO31lXaXm9QqVl8C8xm4GkouLncNVwKV5+xZo7Ody+xxc
+         hyCHS7wRdpyS7QiGGIiepz8bGGkXdTb978W6hJhgso0oIXiFL4HspllpCKUdIkDRB6aN
+         GFrzicObX0TRFKpeabEnCDXUrnV1dtK7iYKLaAWDj3CTPtz/PJrhvsQK1iVIcOEFYBaE
+         nybTi7YgDgpMHmUPSzavPsEh1wEq37zlf/WkKVMBkJSdUAupMJq+28BZ2iIwI5OrewyB
+         +rfQ==
+X-Forwarded-Encrypted: i=1; AL+hErGYOpXGm0q7CNY30kIBqQthS2DxPW6z7p0f05fVmjucs29VgvWHLsGnE5rcK9udLaA2tc/9tWFYjxsYsP8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pVFWlDljwwX8KDd239X4F2WShPxfP41xwzEwU2BPbVkDp3i1+
+	FS9fn+EqPYNZYU5uI+UxSN0orpQiCqEnrHd2LQap1zLjsSyG3SKUJ2MoK8dvv+Z6BQ==
+X-Gm-Gg: AZFdTZekeSYUW0aa6FXy2PrfV3dNFIVbQsptscfkytZAD5yq0rdwa6jpN849zLI89zV
+	+jPJzaEKyFegTK9H4eOiyBQNHDrTwn6IgENVG/HXzjVcay5dnpbFvAHPgEpokN5CpT/lSfx88Eq
+	AZVNXmYU11GHwRZ5Gu0ra/DY6V/ytqvJgdi+XrAn3H6zRIxB8JDexmuO4STb2GdXh2v6wrSp3o+
+	1NWIMWGOwDay0dn8QTFLJBOLRNS43pMnchOvyuX068/rRxk9x3k3b2msG/AMvcy8ZDAkQZcLFdl
+	ykLrnZ/xvNeNsOk8a/Z1rt1HRJBRniyAp1o9zQ5FIdjFuQDnrkEijSR0PpQtNYkx33ErOBj+4Zu
+	YU0AfnGCtmbid8n6FPosmMdRRgn/EdA0Wn3C1NSxlse7UgvnnbhTEG6ZB1nPfFLP1fm/K5/hMwV
+	Cktr712olEox+2TDW4fHANqNPUFYP9INe5IPiKBwPHv50oj8bf75sqJxQC6BYvgCd85/d+g7dN5
+	PCpszVAfoPtW2jVOSuHUprTOSWfij0F0QfLXJI70OnOdIWUTMyCd8Q/9OhVlq1y8ZDRKI1T5Llt
+	jfzRsBOBAscfv+I3WtZl1UfP+WYb78Uglsj/sWEgha+WiuJSXTDxpy54Q2so19egh17MzqjU8EY
+	pLwfROvQNNiBA2nyA3kUvDujvTnEELPmYQIqzMYylis4/jZQAl/gnhbLY233yEmeMJwBG9BUjzg
+	mjhY33gFtFGOnOmczhN85tNr9DpcMxRYPu0cvWnMZkC0kYc2TbOPAurtYFWlJfI4fnblt2ksSWg
+	NSIEpHykQ8lrLHeDVTAqWEAzK8kKUabNhJk2Fq6nIxrXZCiSeYoJVQ50rOku+DQiTCj2nUYFaCZ
+	bSm3qz+iQrZQkEfAwOf02iMaMzSos98ar2vezDxvC7A=
+X-Received: by 2002:a17:907:8e08:b0:c55:5db6:a65d with SMTP id a640c23a62f3a-c555db6a796mr91024166b.41.1796598274592;
+        Sun, 06 Dec 2026 15:04:34 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b4013a8sm371375666b.56.2026.12.06.15.04.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:02:42 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-From: Julian Braha <julianbraha@gmail.com>
-To: lee@kernel.org,
-	aaro.koskinen@iki.fi,
-	andreas@kemnade.info,
-	khilman@baylibre.com,
-	rogerq@kernel.org,
-	tony@atomide.com,
+        Sun, 06 Dec 2026 15:04:34 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	linux-omap@vger.kernel.org
-Cc: Julian Braha <julianbraha@gmail.com>
-Subject: [PATCH] mfd: remove unused tps65911 comparator driver
-Date: Sun,  6 Dec 2026 23:02:39 +0000
-Message-ID: <20261206230239.3574694-1-julianbraha@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	ath11k@lists.infradead.org
+Subject: [PATCH wireless-next] wifi: mac80211: let a restart supersede a running reconfig
+Date: Mon,  7 Dec 2026 00:04:33 +0100
+Message-ID: <20261206230433.619549-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,273 +101,219 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tps65911-comparator.c has been dead since it was merged in v3.0 with
-commit 6851ad3ab346 ("TPS65911: Comparator: Add comparator driver").
+A driver whose firmware crashes again while ieee80211_reconfig() runs
+calls ieee80211_restart_hw(), which stops the queues, sets in_reconfig
+and queues restart_work again. The running reconfig carries on: driver
+calls fail on the dead firmware, ieee80211_reconfig_stations() warns for
+every station state it cannot restore, a failing ->start() or
+->add_interface() makes mac80211 shut all interfaces down although a
+restart is already queued, and the end of the reconfig clears
+in_reconfig and wakes the queues that the new request stopped. Until
+the queued restart_work runs, frames are transmitted to the dead
+firmware, and ieee80211_rx_list() no longer drops received frames.
 
-In reviews to add the Kconfig and Makefile entries, it was expected that
-its config option TPS65911_COMPARATOR would later be selected [1], but
-this has never happened.
+wlcore, for one, gets there: wl12xx_init_fw() sets its state back to on
+when the reconfig adds the first interface again, a firmware error after
+that queues its recovery work, and that work calls ieee80211_restart_hw()
+holding only the driver's own mutex while the reconfig still runs.
 
-Let's remove this dead code.
+Treat a reconfig as superseded when restart_work is pending again, and
+document that a driver may request a restart this way. A failing
+->start() or ->add_interface() then ends the reconfig without the
+failure handling and without a warning; the interfaces rolled back after
+a failing ->add_interface() are not warned about until the queued
+restart adds them again. A station that cannot be restored is not warned
+about either, and at its end the reconfig keeps in_reconfig set and the
+queues stopped for the queued restart. ieee80211_restart_work() sets
+in_reconfig and stops the queues itself as well, since a reconfig that
+ends between the two steps of ieee80211_restart_hw() still clears what
+the first step set. A resume keeps its failure handling, which also ends
+the resume.
 
-Link: https://lore.kernel.org/all/BANLkTik7kNzrCs9yv2DxTZykWGLw_QDDnw@mail.gmail.com/ [1]
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/mfd/Kconfig               |   3 -
- drivers/mfd/Makefile              |   1 -
- drivers/mfd/tps65910.c            |   9 --
- drivers/mfd/tps65911-comparator.c | 175 ------------------------------
- include/linux/mfd/tps65910.h      |   2 -
- 5 files changed, 190 deletions(-)
- delete mode 100644 drivers/mfd/tps65911-comparator.c
+I used Claude (Anthropic) to help write these patches.
 
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 87ed55c155f0..a86095394d81 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -1790,9 +1790,6 @@ config MFD_TPS65086
- 	  additional drivers must be enabled in order to use the
- 	  functionality of the device.
+ include/net/mac80211.h |  9 +++++++
+ net/mac80211/main.c    | 10 ++++++++
+ net/mac80211/util.c    | 56 +++++++++++++++++++++++++++++++++++-------
+ 3 files changed, 66 insertions(+), 9 deletions(-)
+
+diff --git a/include/net/mac80211.h b/include/net/mac80211.h
+index f768ef9184eba..30f4aa13f9869 100644
+--- a/include/net/mac80211.h
++++ b/include/net/mac80211.h
+@@ -5421,6 +5421,15 @@ void ieee80211_free_hw(struct ieee80211_hw *hw);
+  * calling the ->start() operation. The driver will need to reset all
+  * internal state that it has prior to calling this function.
+  *
++ * The driver may also call this function while mac80211 reconfigures the
++ * device for an earlier restart, for example from an operation of that
++ * restart that found the hardware gone again. That reconfiguration is
++ * then superseded: a failing ->start() or ->add_interface() ends it
++ * without shutting the interfaces down and without a warning, a station
++ * that cannot be restored is not warned about, the queues stay stopped
++ * when it ends, and mac80211 starts over with the ->start() operation of
++ * the new restart. This does not apply to the reconfiguration on resume.
++ *
+  * @hw: the hardware to restart
+  */
+ void ieee80211_restart_hw(struct ieee80211_hw *hw);
+diff --git a/net/mac80211/main.c b/net/mac80211/main.c
+index e03c2dbf4fb84..24bcc08a32272 100644
+--- a/net/mac80211/main.c
++++ b/net/mac80211/main.c
+@@ -483,6 +483,16 @@ static void ieee80211_restart_work(struct work_struct *work)
+ 	rtnl_lock();
+ 	/* we might do interface manipulations, so need both */
+ 	wiphy_lock(local->hw.wiphy);
++
++	/*
++	 * ieee80211_restart_hw() set these, but a reconfig that ended after
++	 * it ran and before it queued this work cleared them again.
++	 */
++	ieee80211_stop_queues_by_reason(&local->hw, IEEE80211_MAX_QUEUE_MAP,
++					IEEE80211_QUEUE_STOP_REASON_SUSPEND,
++					false);
++	local->in_reconfig = true;
++
+ 	wiphy_work_flush(local->hw.wiphy, NULL);
  
--config TPS65911_COMPARATOR
--	tristate
--
- config MFD_TPS65090
- 	bool "TI TPS65090 Power Management chips"
- 	depends on I2C=y
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index f8101d2a9ce9..b7d51244a835 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -216,7 +216,6 @@ obj-$(CONFIG_MFD_OMAP_USB_HOST)	+= omap-usb-host.o omap-usb-tll.o
- obj-$(CONFIG_MFD_PM8XXX) 	+= qcom-pm8xxx.o ssbi.o
- obj-$(CONFIG_MFD_QCOM_RPM)	+= qcom_rpm.o
- obj-$(CONFIG_MFD_SPMI_PMIC)	+= qcom-spmi-pmic.o
--obj-$(CONFIG_TPS65911_COMPARATOR)	+= tps65911-comparator.o
- obj-$(CONFIG_MFD_TPS65090)	+= tps65090.o
- obj-$(CONFIG_MFD_AAT2870_CORE)	+= aat2870-core.o
- obj-$(CONFIG_MFD_AT91_USART)	+= at91-usart.o
-diff --git a/drivers/mfd/tps65910.c b/drivers/mfd/tps65910.c
-index 6243b66b1b6f..736aef8e60fc 100644
---- a/drivers/mfd/tps65910.c
-+++ b/drivers/mfd/tps65910.c
-@@ -377,7 +377,6 @@ static struct tps65910_board *tps65910_parse_dt(struct i2c_client *client,
- 	struct device_node *np = client->dev.of_node;
- 	struct tps65910_board *board_info;
- 	unsigned int prop;
--	int ret;
+ 	WARN(test_bit(SCAN_HW_SCANNING, &local->scanning),
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index 155c4b66cfac1..070299fb50230 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -1747,6 +1747,16 @@ static void ieee80211_assign_chanctx(struct ieee80211_local *local,
+ 	}
+ }
  
- 	*chip_id  = (unsigned long)device_get_match_data(&client->dev);
++/*
++ * The driver requested another restart while this reconfig ran, see
++ * ieee80211_restart_hw(): its calls may fail, and the queued restart_work
++ * reconfigures the device again.
++ */
++static bool ieee80211_reconfig_superseded(struct ieee80211_local *local)
++{
++	return work_pending(&local->restart_work);
++}
++
+ static void ieee80211_reconfig_stations(struct ieee80211_sub_if_data *sdata)
+ {
+ 	struct ieee80211_local *local = sdata->local;
+@@ -1757,14 +1767,17 @@ static void ieee80211_reconfig_stations(struct ieee80211_sub_if_data *sdata)
+ 	/* add STAs back */
+ 	list_for_each_entry(sta, &local->sta_list, list) {
+ 		enum ieee80211_sta_state state;
++		int err;
  
-@@ -386,14 +385,6 @@ static struct tps65910_board *tps65910_parse_dt(struct i2c_client *client,
- 	if (!board_info)
- 		return NULL;
+ 		if (!sta->uploaded || sta->sdata != sdata)
+ 			continue;
  
--	ret = of_property_read_u32(np, "ti,vmbch-threshold", &prop);
--	if (!ret)
--		board_info->vmbch_threshold = prop;
--
--	ret = of_property_read_u32(np, "ti,vmbch2-threshold", &prop);
--	if (!ret)
--		board_info->vmbch2_threshold = prop;
--
- 	prop = of_property_read_bool(np, "ti,en-ck32k-xtal");
- 	board_info->en_ck32k_xtal = prop;
+ 		for (state = IEEE80211_STA_NOTEXIST;
+-		     state < sta->sta_state; state++)
+-			WARN_ON(drv_sta_state(local, sta->sdata, sta, state,
+-					      state + 1));
++		     state < sta->sta_state; state++) {
++			err = drv_sta_state(local, sta->sdata, sta, state,
++					    state + 1);
++			WARN_ON(err && !ieee80211_reconfig_superseded(local));
++		}
+ 	}
+ }
  
-diff --git a/drivers/mfd/tps65911-comparator.c b/drivers/mfd/tps65911-comparator.c
-deleted file mode 100644
-index cc8545a972bc..000000000000
---- a/drivers/mfd/tps65911-comparator.c
-+++ /dev/null
-@@ -1,175 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-or-later
--/*
-- * tps65910.c  --  TI TPS6591x
-- *
-- * Copyright 2010 Texas Instruments Inc.
-- *
-- * Author: Jorge Eduardo Candelaria <jedu@slimlogic.co.uk>
-- */
--
--#include <linux/kernel.h>
--#include <linux/module.h>
--#include <linux/init.h>
--#include <linux/slab.h>
--#include <linux/err.h>
--#include <linux/platform_device.h>
--#include <linux/debugfs.h>
--#include <linux/gpio/consumer.h>
--#include <linux/mfd/tps65910.h>
--
--#define COMP1					0
--#define COMP2					1
--
--/* Comparator 1 voltage selection table in millivolts */
--static const u16 COMP_VSEL_TABLE[] = {
--	0, 2500, 2500, 2500, 2500, 2550, 2600, 2650,
--	2700, 2750, 2800, 2850, 2900, 2950, 3000, 3050,
--	3100, 3150, 3200, 3250, 3300, 3350, 3400, 3450,
--	3500,
--};
--
--struct comparator {
--	const char *name;
--	int reg;
--	int uV_max;
--	const u16 *vsel_table;
--};
--
--static struct comparator tps_comparators[] = {
--	{
--		.name = "COMP1",
--		.reg = TPS65911_VMBCH,
--		.uV_max = 3500,
--		.vsel_table = COMP_VSEL_TABLE,
--	},
--	{
--		.name = "COMP2",
--		.reg = TPS65911_VMBCH2,
--		.uV_max = 3500,
--		.vsel_table = COMP_VSEL_TABLE,
--	},
--};
--
--static int comp_threshold_set(struct tps65910 *tps65910, int id, int voltage)
--{
--	struct comparator tps_comp = tps_comparators[id];
--	int curr_voltage = 0;
--	int ret;
--	u8 index = 0, val;
--
--	while (curr_voltage < tps_comp.uV_max) {
--		curr_voltage = tps_comp.vsel_table[index];
--		if (curr_voltage >= voltage)
--			break;
--		else if (curr_voltage < voltage)
--			index ++;
--	}
--
--	if (curr_voltage > tps_comp.uV_max)
--		return -EINVAL;
--
--	val = index << 1;
--	ret = regmap_write(tps65910->regmap, tps_comp.reg, val);
--
--	return ret;
--}
--
--static int comp_threshold_get(struct tps65910 *tps65910, int id)
--{
--	struct comparator tps_comp = tps_comparators[id];
--	unsigned int val;
--	int ret;
--
--	ret = regmap_read(tps65910->regmap, tps_comp.reg, &val);
--	if (ret < 0)
--		return ret;
--
--	val >>= 1;
--	return tps_comp.vsel_table[val];
--}
--
--static ssize_t comp_threshold_show(struct device *dev,
--				struct device_attribute *attr, char *buf)
--{
--	struct tps65910 *tps65910 = dev_get_drvdata(dev->parent);
--	struct attribute comp_attr = attr->attr;
--	int id, uVolt;
--
--	if (!strcmp(comp_attr.name, "comp1_threshold"))
--		id = COMP1;
--	else if (!strcmp(comp_attr.name, "comp2_threshold"))
--		id = COMP2;
--	else
--		return -EINVAL;
--
--	uVolt = comp_threshold_get(tps65910, id);
--
--	return sprintf(buf, "%d\n", uVolt);
--}
--
--static DEVICE_ATTR(comp1_threshold, S_IRUGO, comp_threshold_show, NULL);
--static DEVICE_ATTR(comp2_threshold, S_IRUGO, comp_threshold_show, NULL);
--
--static int tps65911_comparator_probe(struct platform_device *pdev)
--{
--	struct tps65910 *tps65910 = dev_get_drvdata(pdev->dev.parent);
--	struct tps65910_board *pdata = dev_get_platdata(tps65910->dev);
--	int ret;
--
--	ret = comp_threshold_set(tps65910, COMP1,  pdata->vmbch_threshold);
--	if (ret < 0) {
--		dev_err(&pdev->dev, "cannot set COMP1 threshold\n");
--		return ret;
--	}
--
--	ret = comp_threshold_set(tps65910, COMP2, pdata->vmbch2_threshold);
--	if (ret < 0) {
--		dev_err(&pdev->dev, "cannot set COMP2 threshold\n");
--		return ret;
--	}
--
--	/* Create sysfs entry */
--	ret = device_create_file(&pdev->dev, &dev_attr_comp1_threshold);
--	if (ret < 0)
--		dev_err(&pdev->dev, "failed to add COMP1 sysfs file\n");
--
--	ret = device_create_file(&pdev->dev, &dev_attr_comp2_threshold);
--	if (ret < 0)
--		dev_err(&pdev->dev, "failed to add COMP2 sysfs file\n");
--
--	return ret;
--}
--
--static void tps65911_comparator_remove(struct platform_device *pdev)
--{
--	struct tps65910 *tps65910;
--
--	tps65910 = dev_get_drvdata(pdev->dev.parent);
--	device_remove_file(&pdev->dev, &dev_attr_comp2_threshold);
--	device_remove_file(&pdev->dev, &dev_attr_comp1_threshold);
--}
--
--static struct platform_driver tps65911_comparator_driver = {
--	.driver = {
--		.name = "tps65911-comparator",
--	},
--	.probe = tps65911_comparator_probe,
--	.remove = tps65911_comparator_remove,
--};
--
--static int __init tps65911_comparator_init(void)
--{
--	return platform_driver_register(&tps65911_comparator_driver);
--}
--subsys_initcall(tps65911_comparator_init);
--
--static void __exit tps65911_comparator_exit(void)
--{
--	platform_driver_unregister(&tps65911_comparator_driver);
--}
--module_exit(tps65911_comparator_exit);
--
--MODULE_AUTHOR("Jorge Eduardo Candelaria <jedu@slimlogic.co.uk>");
--MODULE_DESCRIPTION("TPS65911 comparator driver");
--MODULE_LICENSE("GPL v2");
--MODULE_ALIAS("platform:tps65911-comparator");
-diff --git a/include/linux/mfd/tps65910.h b/include/linux/mfd/tps65910.h
-index 3813fc9c2b55..b52eb9a16bfe 100644
---- a/include/linux/mfd/tps65910.h
-+++ b/include/linux/mfd/tps65910.h
-@@ -869,8 +869,6 @@ struct tps65910_board {
- 	int gpio_base;
- 	int irq;
- 	int irq_base;
--	int vmbch_threshold;
--	int vmbch2_threshold;
- 	bool en_ck32k_xtal;
- 	bool en_dev_slp;
- 	bool pm_off;
+@@ -1916,6 +1929,7 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 	bool sched_scan_stopped = false;
+ 	bool suspended = local->suspended;
+ 	bool in_reconfig = false;
++	bool superseded;
+ 
+ 	lockdep_assert_wiphy(local->hw.wiphy);
+ 
+@@ -1973,6 +1987,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 	 * the error.
+ 	 */
+ 	res = drv_start(local);
++	if (res && !suspended && ieee80211_reconfig_superseded(local))
++		return 0;
+ 	if (res) {
+ 		if (suspended)
+ 			WARN(1, "Hardware became unavailable upon resume. This could be a software issue prior to suspend or a hardware issue.\n");
+@@ -2013,7 +2029,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		/* in HW restart it exists already */
+ 		WARN_ON(local->resuming);
+ 		res = drv_add_interface(local, sdata);
+-		if (WARN_ON(res)) {
++		if (res) {
++			WARN_ON(!ieee80211_reconfig_superseded(local));
+ 			RCU_INIT_POINTER(local->monitor_sdata, NULL);
+ 			synchronize_net();
+ 			kfree(sdata);
+@@ -2030,8 +2047,10 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		if (sdata->vif.type != NL80211_IFTYPE_AP_VLAN &&
+ 		    ieee80211_sdata_running(sdata)) {
+ 			res = drv_add_interface(local, sdata);
+-			if (WARN_ON(res))
++			if (res) {
++				WARN_ON(!ieee80211_reconfig_superseded(local));
+ 				break;
++			}
+ 		}
+ 	}
+ 
+@@ -2050,10 +2069,22 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 			    ieee80211_sdata_running(sdata))
+ 				drv_remove_interface(local, sdata);
+ 		}
++		/*
++		 * The interfaces rolled back are no longer in the driver, the
++		 * others are as after a restart request; operations on them
++		 * until the queued restart runs must not warn.
++		 */
++		if (!suspended && ieee80211_reconfig_superseded(local)) {
++			local->reconfig_failure = true;
++			return 0;
++		}
+ 		ieee80211_handle_reconfig_failure(local);
+ 		return res;
+ 	}
+ 
++	/* all running interfaces are in the driver again */
++	local->reconfig_failure = false;
++
+ 	/* add channel contexts */
+ 	list_for_each_entry(ctx, &local->chanctx_list, list)
+ 		if (ctx->replace_state != IEEE80211_CHANCTX_REPLACES_OTHER)
+@@ -2349,7 +2380,13 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 	if (local->open_count && (!suspended || reconfig_due_to_wowlan))
+ 		drv_reconfig_complete(local, IEEE80211_RECONFIG_TYPE_RESTART);
+ 
+-	if (local->in_reconfig) {
++	/*
++	 * A restart requested meanwhile stopped the queues and needs RX kept
++	 * off until its own reconfig has run.
++	 */
++	superseded = ieee80211_reconfig_superseded(local);
++
++	if (local->in_reconfig && !superseded) {
+ 		in_reconfig = local->in_reconfig;
+ 		local->in_reconfig = false;
+ 		barrier();
+@@ -2363,9 +2400,10 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		}
+ 	}
+ 
+-	ieee80211_wake_queues_by_reason(hw, IEEE80211_MAX_QUEUE_MAP,
+-					IEEE80211_QUEUE_STOP_REASON_SUSPEND,
+-					false);
++	if (!superseded)
++		ieee80211_wake_queues_by_reason(hw, IEEE80211_MAX_QUEUE_MAP,
++						IEEE80211_QUEUE_STOP_REASON_SUSPEND,
++						false);
+ 
+ 	if (in_reconfig) {
+ 		list_for_each_entry(sdata, &local->interfaces, list) {
+
+base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
 -- 
-2.56.1
-
+2.53.0
