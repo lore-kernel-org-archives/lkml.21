@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796573944;
-	b=5I3nTt/508uVaxZYTVCNjQwJ6vmpmwo4atadhXdmIui8spP9wxSzyYUM19DnXC3KfO6Y
-	 1pJJAlX8WRFFeDwLhYrz1/TTn0QZdD0rffSdKYAgW2Nb4gUQJspbG+xKs6bLg1vZB+1p5
-	 kHGK1lHuZtWY5+C2CFcnJBIgTZhLGZCppfqJTG5WzJGs5e+Bcp1owubjyofRQV21v1lsN
-	 mBtsQ6TqyE1KH26QU9WEho2pVE2uQLK4XIdx5DCOGKKG76jvuW3kekgD5wVJxN3x8TqdN
-	 jOn/C5n4YReiDl1Ihq1pCrXlU5EC56BGBdnxFnPryLJT39fgPDhwXXKc/GY4iRVyudQ==
+	t=1796574079;
+	b=FUit3uzL7MjquPpgcOWX43o+VVhj6wD+v9Mwl6dWKn1aDZD0eDf+c+v5kO+C0MCbpnX2
+	 z1YOZf9b7dV10OjFId/JUUHU/lNVPjBwRdEKMKFbWxOeoTT+IonXEGpKHMJzxRygHo6vn
+	 dqh8V8R6sRmtoeu3o2qamrNSpxnmI4vRM2rl9FqZkkjnCSaLU7jicVHQdVgTYzRrcbkFE
+	 cCY1fOg5rvVPfIX+W6sdFm0bcWivNc8saxWDmX1HoDu/Fl6wq6B9YT3cFAhszmi8BSLd0
+	 53UZXu/gDoDx/yIs9sGPaDmS5uFjOyI91LICDFM+Eij8d2Zaw7y9c4ApLP2HEkDsQsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796573944;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=gJieGWgNwQvFih+6h3PMCH3ne3owCp1w2szKYxU0voo=;
-	b=cJVmdmG7HpdYfWwyaDK0NdPvW7XYPLnnqoK98TZBQfeq5NuiHg/BhO3JxoSy1oF+qU9d
-	 7Lz2r8sHjsL7m70JM1OowbiHNTW16QX9rxXzwYM2COOkYYSo4vZxOHVJgD1/P+HasnyFb
-	 0Daiap85HBv1IK9mtl0DWy2sl6azzq8nd9JhkQmp0hqmXwulupg/59HfcX3M18DZ370Sj
-	 fedQT1xtH73MttdOKYnKFaBPIyuqDpgwuyZ5p5AexeFsX02eZb4rtYD5JNqYrBZkGTJxZ
-	 U0nVMlOwi5r9dgzcxj4HGhilTblqWJswzjoRUW61yzOVWhYX+adD/2m+F1ew783LlJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574079;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IiPrN/s5sVlxQsofqiFsDm8HmTSJQ1xxiBIN01Qey58=;
+	b=REu0EYXOE3YJuEJvBw+tnEF8nbrI7iuTykxtHqqXrSz+QJiYvUPMj7RHQedb00sf6G1B
+	 P6vV7QwOQIj6A4i8KCHZQY6S6+thvGniTYvtsWYySohe70qTcX0sstccRl/23zFehwjP0
+	 8GNUmVmvZ1nRvq4yaGx0w5wbI+hMMjKmMt4P0uJLT2udpgANa3O5DOQ6AAy7WBHoorUtC
+	 3i+b/3AjEr+pRKsu2P+tL4ndKkZC9B/9xyQ8wtP7YBcPUo525O8mzZV9M2/bU6XBAZHcN
+	 sMJw/HcYHSh77U3uRSaZr/TpE9/jFqsWJ3qBtBhtfDEiU/rftDn4EG3s0mCgNnsRg5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E0DB606A31F;
-	Sun,  6 Dec 2026 16:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0DB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ogYgjUjJ;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC1FD606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:21:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC1FD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ogYgjUjJ
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b59dfe466bso3253734c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:21:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=gJieGWgNwQvFih+6h3PMCH3ne3owCp1w2s
-	zKYxU0voo=; b=UUedxi0udwj7c4XiZs72Fc6RB/zS1nFXjWeljxIBX89OCSwynN
-	HieyPkQ0IvOyZu7rO3ktGYnQgQfugqttPx/CrgHpYQOnjAkC09YMSIRX5C8LHCet
-	0QRBsMWHg5O7HxkSJcx8JS9eioD/VSZ8fM6Hf8KjFC7L8qJeX70Nc9PFg=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAGLJL0ihVr0mUAAA--.288S2;
-	Mon, 07 Dec 2026 00:19:00 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Brian Norris <briannorris@chromium.org>
-Cc: Francesco Dolcini <francesco@dolcini.it>,
-	linux-wireless@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1796574078; x=1797178878; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IiPrN/s5sVlxQsofqiFsDm8HmTSJQ1xxiBIN01Qey58=;
+        b=ogYgjUjJ6P7QckyTPQsenAevRz24ng21K+Ik44a7L0PDpkZrSBNh/5+kS0GCej4xZz
+         8MNLrKR4+aOskjZgIJUDgVKxbO44Bibm3byU2z+Ci/u49I2dCc1GS0jDy7hfKvwfFWEl
+         x6eZVe7oO1oXARyMzLqtam0EGKiQtMm1hIqvnjN+fFI95pmUjf1h8beq3JdVkdB+GfP1
+         gtRlP2y9rF5l4rmh6mP9fWV/GpEXhbUxBk+QBqvwV1QEO/A6iTU83JeZzYiUh3Trn1ek
+         k0x3JEh4ZhkgVWGXTVQD5q6pX57x9EyyHVRrJZQXn6HHDhLEX+ZzM9OO9EVMUcQkTV3U
+         3w3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796574078; x=1797178878;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IiPrN/s5sVlxQsofqiFsDm8HmTSJQ1xxiBIN01Qey58=;
+        b=b+eBG/TlbZwIuaB4gnrtsrPthnpzg/evpXgeEoaFMtBYKAYQyhI75sWqCGF8NeqHk7
+         7+qdFdygdVKa7rSgQDIcEOY9mULHzm+Ol2fvQdvYUxKf44dyWWbFyTUlZsnmMPFlshdG
+         sxAIAUExe8i3yYYNgRsFdKbZvu+HTJv2uBMyra82DEnxzR2TsiIj0VSqmzXQQ+Wkjaam
+         eqWNLGIG6Mdmal7Mcab0TZR76gmNNZ8+1/FJ3m0XV219S0QuOl1DlTb8QDrSb8ceLQFp
+         DdjA8n3A2OytAgwzUiWxNgI82hmVydfK+a5XXLRBA6oBq4XCkDfy73g5kD65Ob6TWBVp
+         s3Ig==
+X-Forwarded-Encrypted: i=1; AL+hErEJsN/GHjPLlUnmirp4QY4mAl3g7e22T/OUDgE+KNM5LXMduMH7ARGn5PCI+zamdJFVyzekOzIHgPejbGk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8yvhEnMJ+tMcK+iZHf0/xxW5LVJJqxEpRs56FtVXbmRtocHc4s
+	Bx57DV/Ytfbx7jQW8OQ+1bfEc7d3raYKOQWTTpq6kdPwlxZVXpWgPyTx
+X-Gm-Gg: AZFdTZcWeXNDwD19bvApmgkBv1VBJeGY90h8JERJvYIsVocEyquCtvcJtp0jVo520DR
+	kQaMocU2PZjh2JAGaW2l9FOTfUBcoR+LbwwtNqY51eDHFbI5h8VntNxJds83y9PJy4i+n1xX7A2
+	X1aHz/AUTJEsRhhmvpFzS9hrpJTR4ZjBhYlKxXigkWQkRU/XqyBkcoK3SqQpHK02LKYmfdrQZTn
+	txtCPzGJ8KBEHHcY85lwNXnM4kFugBF3qtcxJiKk8Z4mEhH8UG0lSL4+crqgdBS29aEHIgKtYCn
+	QujPSpFtuQQ+mfVYHPOjP5fbs5z062lcADGtXFgG9qJ+kzOxvM8iJjDBfgt8zzrez4xjSB6hrMe
+	3WdyH9phPUz3wQWogZ1TZGixQoSYkrsoXb+y57BuIdwBKYNQ28N1nEZ9BOU9geQSEiQ9VHFsGIz
+	IUoKXk/3wR/B0LYUArSiPRR4wXKYiifr/cNP/lPJrJmgCmMG2VInFofnxhXMIp22VO7EeOfk+cq
+	DJ8G1rTq31Cm3DkzCwfUt3uCUsj7k9mXBPxvYQ2m5eAKj482tD6jlIx7ELMAtPBm+H9oZXg58nI
+	Quco3Hu0y+PIHOq0gu0Lqiy5NhMtPGQx8Uzx1A==
+X-Received: by 2002:a05:701a:ca04:b0:1b2:6a1d:bf58 with SMTP id a92af1059eb24-1b5d7118c60mr8303383c88.38.1796574077789;
+        Sun, 06 Dec 2026 08:21:17 -0800 (PST)
+Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm24288716c88.11.2026.12.06.08.21.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 08:21:17 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	nouveau@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	kunit-dev@googlegroups.com,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2] wifi: mwifiex: fix NULL RX URB deref in firmware init error path
-Date: Mon,  7 Dec 2026 00:18:59 +0800
-Message-Id: <20261206161859.18151-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204161922.17414-1-25031212351@stu.xidian.edu.cn>
-References: <20261204161922.17414-1-25031212351@stu.xidian.edu.cn>
+	Munique Feitoza <muniquefeitoz4@gmail.com>
+Subject: [PATCH v3 0/2] drm/nouveau: add initial KUnit test suite
+Date: Sun,  6 Dec 2026 13:21:08 -0300
+Message-ID: <20261206162110.136454-1-muniquefeitoz4@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261206160217.108624-1-muniquefeitoz4@gmail.com>
+References: <20261206160217.108624-1-muniquefeitoz4@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,114 +107,28 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkAGLJL0ihVr0mUAAA--.288S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJw4UJFWfuFykKw4xWFy8Xwb_yoWrAw47pF
-	Z8W3s5trWvgr4ak39xJF48XFyDKa1rtrWUCr48Gw1rCr15JasYvrW0g340gry8X34vva42
-	yryDX3y8ua45J3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
-	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUs6wZUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUTD2sVdX8JPwAAsa
 
-When a command sent during mwifiex_init_fw() fails, the command response
-handler recycles the command node.  mwifiex_insert_cmd_to_free_q() wakes
-the thread waiting in mwifiex_send_cmd() before mwifiex_clean_cmd_node()
-invokes the cmdrsp_complete() callback.
+Changes in v3:
+- Update nvkm_pll_test_gt215_fractional() to also exercise fN >= refclk / 2.
+- Mention nvkm PLL tests in DRM_NOUVEAU_KUNIT_TEST Kconfig help text.
 
-The woken firmware callback thread returns an error from mwifiex_init_fw()
-and takes the error path in _mwifiex_fw_dpc().  That path calls
-if_ops->unregister_dev() before mwifiex_terminate_workqueue().  For USB,
-mwifiex_unregister_dev() calls mwifiex_usb_free(), which frees
-card->rx_cmd.urb and sets it to NULL.
+Munique Feitoza (2):
+  drm/nouveau: add KUnit tests for dispnv50 head helpers
+  drm/nouveau: add KUnit tests for gt215_pll_calc()
 
-If the main workqueue thread has not yet reached mwifiex_clean_cmd_node(),
-the subsequent cmdrsp_complete() callback,
-mwifiex_usb_cmd_event_complete(), resubmits the command RX URB.  Since
-rx_cmd_urb_pending is already zero and the URB context still has a valid
-skb, mwifiex_usb_submit_rx_urb() passes a NULL urb to usb_fill_bulk_urb()
-and the write of urb->dev faults in the workqueue.
+ drivers/gpu/drm/nouveau/Kbuild                |   1 +
+ drivers/gpu/drm/nouveau/Kconfig               |  11 +
+ drivers/gpu/drm/nouveau/dispnv50/head.c       |   7 +-
+ drivers/gpu/drm/nouveau/dispnv50/head.h       |  10 +
+ .../drm/nouveau/nvkm/subdev/clk/pllgt215.c    |   2 +
+ drivers/gpu/drm/nouveau/tests/Makefile        |   9 +
+ .../gpu/drm/nouveau/tests/nv50_head_test.c    | 260 ++++++++++++++++++
+ drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c | 124 +++++++++
+ 8 files changed, 422 insertions(+), 2 deletions(-)
+ create mode 100644 drivers/gpu/drm/nouveau/tests/Makefile
+ create mode 100644 drivers/gpu/drm/nouveau/tests/nv50_head_test.c
+ create mode 100644 drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
 
-Order the teardown so that nothing can touch the RX URBs after they have
-been released, without destroying the workqueue while URB completion
-handlers may still queue work on it:
-
- - set MWIFIEX_SURPRISE_REMOVED so newly queued main work returns early;
- - cancel_work_sync() the main work, draining a mwifiex_main_process()
-   that could still resubmit the command RX URB;
- - shut the firmware down and release the command buffers, which may also
-   recycle a pending command while the URBs are still valid;
- - unregister the device, which frees the URBs and, for PCIe/SDIO, tears
-   down the interrupt;
- - destroy the work queues last, after every completion handler has been
-   quiesced by the device unregister.
-
-The failure was observed when the firmware returned an error for an
-initialization command during probe.  This change is compile-tested only;
-the race window was not reproduced on demand.
-
-Fixes: f8c095f67962 ("mwifiex: handle race during mwifiex_usb_disconnect")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
-v2:
- - Keep the work queues alive until after unregister_dev() so that URB
-   completion handlers cannot queue work on a destroyed workqueue; drain
-   the main work with cancel_work_sync() and destroy the queues last.
- drivers/net/wireless/marvell/mwifiex/main.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/wireless/marvell/mwifiex/main.c b/drivers/net/wireless/marvell/mwifiex/main.c
-index c8df3edff675..a3982af50855 100644
---- a/drivers/net/wireless/marvell/mwifiex/main.c
-+++ b/drivers/net/wireless/marvell/mwifiex/main.c
-@@ -655,13 +655,9 @@ static int _mwifiex_fw_dpc(const struct firmware *firmware, void *context)
- 	if (adapter->if_ops.disable_int)
- 		adapter->if_ops.disable_int(adapter);
- err_dnld_fw:
--	mwifiex_dbg(adapter, ERROR,
--		    "info: %s: unregister device\n", __func__);
--	if (adapter->if_ops.unregister_dev)
--		adapter->if_ops.unregister_dev(adapter);
--
- 	set_bit(MWIFIEX_SURPRISE_REMOVED, &adapter->work_flags);
--	mwifiex_terminate_workqueue(adapter);
-+	/* Wait for a main process that may still resubmit the command RX URB. */
-+	cancel_work_sync(&adapter->main_work);
- 
- 	if (adapter->hw_status == MWIFIEX_HW_STATUS_READY) {
- 		pr_debug("info: %s: shutdown mwifiex\n", __func__);
-@@ -669,6 +665,17 @@ static int _mwifiex_fw_dpc(const struct firmware *firmware, void *context)
- 		mwifiex_free_cmd_buffers(adapter);
- 	}
- 
-+	mwifiex_dbg(adapter, ERROR,
-+		    "info: %s: unregister device\n", __func__);
-+	if (adapter->if_ops.unregister_dev)
-+		adapter->if_ops.unregister_dev(adapter);
-+
-+	/*
-+	 * Destroy the workqueue last: URB completion handlers queue main work,
-+	 * so it must stay alive until the device has been unregistered.
-+	 */
-+	mwifiex_terminate_workqueue(adapter);
-+
- 	init_failed = true;
- done:
- 	if (adapter->firmware) {
 -- 
-2.34.1
+2.56.1
 
