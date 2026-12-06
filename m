@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551162;
-	b=3Z9RS1G93kNqwOCP4H0i0rnA/Qxf+1D7zUVvh54Fx0Q9Qyj/orDbytyVSiWogF/PfTVU
-	 kgpLLD6vsOgJO1hnOqmJqMr4jxk3FQTE9t3C5Mx5JOSGW9nAtI9DQvYJtqCOXAO2IMVNy
-	 NseKmZUZO4AlH3RYKZ4O6EeZPenE8aNOBl3b4wz7PyImkfN7fxkySixpQDavrKsLkb0xs
-	 Hcp9E0Jh/XqhQ5UIxwmft4f7vcEmWrnqp20Q2I/+bVYFAID4ThJNSubqm9gX5tnIpwT5a
-	 c7+m1pQlxNcf0k8rm7+0M7gfho7c/epKD0PcnY8b7WkqZDx8LjX0N4q8RA8QrHSs4AA==
+	t=1796551432;
+	b=cJdaBMx14xJmstagzEfTATIIwKjDDoA3yO+ub7JSX3ZsSWdjPjqj3DCnNUUx84LVsVeM
+	 98aR9qENly+heL+F7kLcet5i63MAgzC0oWMINdexL2ooIVSqKQmJD9GIYJOK3fq0l/kRL
+	 1ECMT/m4qRk4vQMABbNMuighl9cOb7v1Q51xljsw7q6ZhJ17HniPDX50r9S0lPLOpg1A/
+	 TKiABPnu6mptQk4VHCYnzMtZAh5OzGJ5+vybzD7DLgSwTU7ig3wTARQKbjoT4MrsWZdRE
+	 INYduKdmHsUFmLLOSkRZi1eSwCOErBKbhoqzX9sJszPy4hZxXGKuK4suCy1tJN8EVRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796551432;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=jB4cOr/rUrjSlKgxlo+NxKMqmEDY7GTOwc7A9Z9PiQc=;
-	b=2mYlv8cOD2RwIbWD+NzYPYp6sC6wAtPUS9aC+2QMZEXa0mHBQq3Qtda3rkegq2+wZuB4
-	 7zWhWrJF8uP4HRAJTTHMKr9lPTtmRxXOHOAGz1Ja+0EpeTk/YDXTp9urzN8uVyAHqvefG
-	 ap9q0d+x2gworl0g7yN4fH4H9MG5urccXJm+g/aDZANUhDc5kQzg2chYIRjhAc84kgY9O
-	 5M4RWX89yCdDyjuW4zdZkq3aA5sAs/gvlMKt7Rdo/PbQDpO1LyQrwshlKYnV4lhpTgQjg
-	 JGBf4MqNeCKjGeGMLOpOvNl43TnJQ5TjpXGrKSrl5tYgQz+W9RGnfhxqK5qWqNR3znQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JIEs8HsomnlbAaLwhJeKXgkDCqSBTNBLQRb+Xw01CIc=;
+	b=uLm7fFPD9xOy4uxoh8yb2kAQT64YnZk27bY+74FhMjzDW7FrQ/vh9rTsU2NUId5NflRM
+	 +hNUkjjMcDwhmVcSK5klx/cTr70FL9vlyGrZmAbkt2gcE0OzkwdKI/6dfbaRRqHeLIInB
+	 3TkuDhjrw/RqOF38eTLy3w+RT+4vkaXD+2mjfQdR+yCE0CM8hwVzEBhCPNPsh01cmvFJc
+	 wEKLGR+bN4YZfHr4k+RZOnpd4Av5HGBQbqaPDEtix3opXotMaqkNoW/lrwS+wbdroFHSQ
+	 tueKGU9GtFELrzVbEbS9RoDMTsmDU0WJDrUvS+JLE+jSTangjHCrNhcNELDtCm42H9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QenLIGx+;
-	arc=none smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TauuMRho;
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8417960A2611
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 09:59:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8417960A2611
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F33606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 10:03:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F33606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QenLIGx+
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8629fc8ad64so1294833a34.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 01:59:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TauuMRho
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3aff83e1c17so20343771fa.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 02:03:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796551160; x=1797155960; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jB4cOr/rUrjSlKgxlo+NxKMqmEDY7GTOwc7A9Z9PiQc=;
-        b=QenLIGx+t8xYa6o7MlFusBPZAcqdWtHhYNhXgub6G0vj+bUeM1ooQPSenya1pMk7Lg
-         +hr6pcYWi3ulNv5JrX3AWzhRpHG9KT5aeEsaJhgCCVmxBFxJPR5ma8PPIwlGKMGVfE6H
-         hr8gOYRMYiaG2NUI/RrdeSNhw/Q/ldTcIZPZBmm7QEWblILXyZibCG0yHZg+gQlrBqvh
-         cNEpgNspHb8qeACMIE7xW/j1ox2cr+yUEGHxn/fBANRW5aUDGYQ3o0Z06iyyArGj2CG8
-         1y5RoGPrBLy46WPhiEMisUArU6d399/5wmHn8AJDSfO3xloUSqSbrysoJvMjF+6aIJm5
-         sNCA==
+        d=gmail.com; s=20260707; t=1796551430; x=1797156230; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JIEs8HsomnlbAaLwhJeKXgkDCqSBTNBLQRb+Xw01CIc=;
+        b=TauuMRhonyxCr7FEGMkfH/pmWveubh0FD6DkjGkYeZG8csLyiEllGWIiI4dKVY4Cce
+         C7XY2cS4+WBE/WuwDevp3FicD8nHiBHoQGTAHfzn30a/N4mn1uqQdUZFmjvSXM9Yf4Ue
+         Pr3P543MlDjd5ZfPxUvVoe4K1HBqL5yrLRz4GwAVxiT4bEWCLVNeQ/3gP+8DcqEq78nc
+         snnD5B0UMzZMIl2oTF1KaNIfOSwgv3o6Q5ChYKLrEwao6B7ZeDE1+2ayLEcgrUl5EnCZ
+         eKbLgDnSy+rxyZRLKo5gOqgIgBmlps3/nuVbiNj9ysTkcPVH2iNt8EMfRnrhivVFTmkR
+         yFRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796551160; x=1797155960;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jB4cOr/rUrjSlKgxlo+NxKMqmEDY7GTOwc7A9Z9PiQc=;
-        b=b7qbJ5VNLD3gyfU5IDWM95tYLzjGdwbBICXKL4i3S7wqiyPA4CcxOyvFZfucwbmoEd
-         qVVl8fWLYVCqkfr+C1acGL2Jw68PmPVLtUhtpbF4I7yqWf1TUD9cd6fITztpo8akBwho
-         BbfK3jakA9AKGZ/q+xIbg+mYYsc5JH4u5SHffOohgvvLchkWqcdlYp5OGjrO1C36jstO
-         GtLLJBvBRq1ZpjK7LVhydYYBfjQ+leOnx3u+mry0X2cgmYXrus2BNddYPg2s6HazmdsY
-         TNivA8iMFoQpGtMBdSLZ7amtiHRor0dEZeUEpbwXheks5DWqPpy3vXGeJG6Y7qeOSPq7
-         Iyog==
-X-Forwarded-Encrypted: i=1; AL+hErHAWPcsRmYeM4208jvPwHalyCowPo4YbAvjgRpvIsDY/VoShqH35SoNnMp9f+tDxvsIzXhpPXrDJ3lzEUc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z81E3qYA12JOyYIZm0VKKw1m3UlH0gtpq4Mw9VToWH6Bx9Hgg93
-	iHmPWVQiz5RHotLlGGqg74wqeMOIPRWI7zpAuwDisFPOsxJR1f1wNMEP
-X-Gm-Gg: AZFdTZf4HOTx1jWpQ2jVGLjraBH0KYCHCbhx4mU5s7/G5Xx+lubY7aFID5cZvTybFha
-	nLU+fTXwJ+kS81hmrlXMLdVRXDDa8Czgr6uaqbHTeIQ1zWrjuwwJd6woiMUuYeKfQ7eB+Pe8IM9
-	qZ3XEsmfCnnBoR61RTIH8wUwDWfK9PjUdVOUDhq4xQPRioDWQNbW+LMI1cv/f3XDjaDcOI3ficL
-	VLldr/0F9ROr355Ck3z71UwUTDcdk9WQKrhY9LlGujPZD0KBLpoR+WFHYx406lTLFV2k2gfJDQM
-	A7Sq+goXIJn1PcFkZp1Gn7ZfyMA7yw6Zbr/UDqKSPfbR8iN51f6HDlXXddpwvGMU3iOObpF4cwx
-	FFiF3ImUYIgvlrZkrccaR+EYtFWu4LkHeiz6cGvjMih7IZ6s+JWJ+p8QW3hqyytP3z/vH4ESp9X
-	i9V6EfAE3iJg23G+41zAInQOUWLzE4VwPS7CP3br1Tgo1EZ+TIRUmP4ckYqqbCA9n6JhRJ+1Plg
-	cycqOkkdz3IRayU9DbpwwZ56ZErCMVH3FDoJMLsmrGREr1Vu9ZtvepGdmxkATK7TQGDLAiGTimf
-	LJEpTU/GW50QR6zrke7bZkFVyYP33HzTfedbOOOkXjRPHyESu2/MGfXt38FyRfucyR59KFtNPao
-	FX/SMeb7haejpRcDpR47gIhJTAC3w+3YHkUw2bJ7bpSPDeJViOW+0ZxVgB4gbga1lNxVu0/EGaD
-	7wcYae6zcCg5rrYhOoS9LFePQr+0mfdlaSwHAr1NSehMY2NQ3LCERav/M=
-X-Received: by 2002:a05:6830:2302:b0:85a:e0c5:dc91 with SMTP id 46e09a7af769-863f8a1aacamr6604080a34.16.1796551160289;
-        Sun, 06 Dec 2026 01:59:20 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8351063sm7633211a34.23.2026.12.06.01.59.19
+        d=1e100.net; s=20260707; t=1796551430; x=1797156230;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JIEs8HsomnlbAaLwhJeKXgkDCqSBTNBLQRb+Xw01CIc=;
+        b=ymzGZgKO/KseEcJRk7GIVR39TL0rX6Mxm/kKBV1fBapCazBxAYWR6FR0qGCQ33DANj
+         i0sVpMPGYJagDfrdK/EEWCyq9rqF5BFzt/9UpHefCRwz187QvQY0SqsrRJY7JH51bVDk
+         IL73H48u2rMF802Q+feJcsK3NZ5Hwope80NUn3x0Y3rH6GCedFN4Uw3yFyWAqn0AOM51
+         YdeoNWfGGWcKEtUtRFzCcjYxh4CoeWtC5L6CAdC0TYaPpLXBIbtaR2pNwpvrx/bzREgT
+         1Lr55IB0M+5xuwG0Y5YRmyaRnnsbra7adaq2O9ixLOI6bpTR9pbJW7B2JaZ4P1FY4Ama
+         InhQ==
+X-Forwarded-Encrypted: i=1; AL+hErGBeyeK9OMFsioF7JICr0/15ezpJhFLMxT2TQBE0AXx3a5Rb9OUbeGocshdPaPvy6O2UE3w2e1LTeEJrjE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQ35THaw74LoyzllkAU+vfaaGCWe+Ffe2HIFtOojCaZ8ws6Xg8
+	CiMy+j+dtONfktSBYrOP4X6/z1AXKbqLS+EXSZN1/SxxbQHAlvD4pFdkGz0hQGKK
+X-Gm-Gg: AZFdTZdGdiG+Jg3XuayWu5t/DIl10z958L45xmfBeX0ARcgri241v8HD3dkntG3yY+u
+	5gDqZBh/TinhYB7Y0LDXXKaOwFb/XJ6op+VE4zTAHoEs7ePz5YfijicN+fHC4/3acsB4pQGvvuN
+	62ylki/n7xrilsPn25scrT+MJ0i2A3rM6S+Td0g2bby2anFcw5z04ZCtr1TWClfAmJYDX4ZGnvS
+	IJZ0SC4+BUvaoxg0le3+e6lCZf+wIdnHZ8hQfebBSYdu1/mrtM51ot6h4zQIEbALSOp3RCBWrLN
+	R4xb+ivWCvx4LJryYci2seXoQS0XThaepJNnab0f1AjIEd7kJkrYaaOtn72h/dyVIJouXpCDXIb
+	Lpbe3kR7lGLMRLFpuyUdWfDccJXtUoHifWdf4hd3S5kIiroF2aLvWMHOCCuICiMVhCxn8akiawP
+	wRX53JPOpjnjYu++VGmEVGGEiUO6Y2EqkApcMS4D5Kjs+mVJzokGG6CPEFCW4U7x38mNhFtlkKV
+	4rTVV31Tzb5QUjE3t+xQ81lL2MqNpN/cN4KCnRB/a7R7lnH9lDgjNaOoGfo44UJ42bvAnvxVCfd
+	UjjPRXBTXcNQdgX1amjzqriSGQ8mytU0QvA34tRGkykxNYUP/ZCvePAwGUw/eVK3ecoD1N+MOXI
+	W61cxMRpnSQZNHWtLTYDxMQD7KnTdI9uoyIenU85QAaQA/ZTsE+YmRgo0bIYqKtFrht1qqWGe9s
+	4G3o6XtRQVLwmf3VqcE+j5kuevcrpc+Ypd1gyfbKzpb9Nbdqtmp9I3yvlKJDpaeAknzV+dt5Sh2
+	VPFbU8vkY0tCYKwQsci8FDRqLkhr/vN3LoSTw==
+X-Received: by 2002:ac2:5696:0:b0:5c3:3ed7:b7f6 with SMTP id 2adb3069b0e04-5c3861e46d4mr1858839e87.39.1796551429526;
+        Sun, 06 Dec 2026 02:03:49 -0800 (PST)
+Received: from 77a38ea603f2.centaur-major.ts.net (212-90-93-49.bb.dnainternet.fi. [212.90.93.49])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037def15sm26201791fa.37.2026.12.06.02.03.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 01:59:19 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 06 Dec 2026 02:58:52 -0700
-Subject: [PATCH v4 7/9] mtd: nand: check MEMWRITE alignment and raw mode
- before programming
+        Sun, 06 Dec 2026 02:03:49 -0800 (PST)
+From: Matti Paksula <matti.paksula@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] HID: multitouch: handle empty feature report response in mt_get_feature()
+Date: Sun,  6 Dec 2026 10:03:47 +0000
+Message-ID: <20261206100347.6-1-matti.paksula@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,202 +98,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-submit-mtdchar-page-chunking-v1-v4-7-5b23c7487d38@gmail.com>
-References: <20261206-submit-mtdchar-page-chunking-v1-v4-0-5b23c7487d38@gmail.com>
-In-Reply-To: <20261206-submit-mtdchar-page-chunking-v1-v4-0-5b23c7487d38@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- =?utf-8?q?Micha=C5=82_K=C4=99pie=C5=84?= <kernel@kempniu.pl>, 
- Thomas Gleixner <tglx@cruncher.tec.linutronix.de>, 
- Robert Jarzmik <robert.jarzmik@free.fr>, 
- Kyungmin Park <kyungmin.park@samsung.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-A MEMWRITE can program the first pages before a later chunk reaches
-a misaligned NAND subpage or a member that cannot perform a raw write.
-Checking the final chunk in its driver is too late to reject the
-original request without changing flash.
+When a transport returns 0 bytes for a GET_REPORT feature request (for
+example, i2c_hid_get_report() returns 0 on an empty response where
+ret_count <= sizeof(__le16)), hid_hw_raw_request() succeeds without
+writing any bytes into the zero-initialized buffer allocated by
+hid_alloc_report_buf().
 
-Check raw NAND and OneNAND data alignment for each member before the
-first write. Reject unsupported OneNAND modes with -EINVAL. On raw
-NAND, preserve -ENOTSUPP for an unsupported raw data-page write;
-spare-only writes use a separate operation.
+mt_get_feature() only checked for ret < 0, so ret == 0 fell through into
+the report ID validation check and compared report->id against the
+unwritten buf[0] (0), producing a spurious error:
 
-For SPI-NAND, reject an effective raw write with -EOPNOTSUPP when the
-active on-die ECC engine forbids disabling ECC. Use the same raw-mode
-decision as the write path. Other ECC engines retain their own behavior.
+  hid-multitouch 0018:2C2F:0035.0002: Returned feature report did not match the request
 
-Fixes: 6420ac0af95d ("mtdchar: prevent unbounded allocation in MEMWRITE ioctl")
+This reproduces on every boot on a Lenovo ThinkPad X1 Carbon Gen 14 with
+a Sensel haptic touchpad (SNSL0035:00, 2C2F:0035), where fetching the
+Win8 certification blob (feature report ID 7, usage 0xff0000c5) returns
+0 bytes. For an unnumbered report (report->id == 0), falling through on
+ret == 0 would also feed an unwritten zeroed buffer to
+hid_report_raw_event().
+
+Skip the report ID check and raw event dispatch when ret == 0.
+
+Link: https://lore.kernel.org/r/CABE=HBmmH_88d7CVhehXUV-DCCNM=Fepqw_s7i67xtA_AVFm8w@mail.gmail.com
+Fixes: e716edafedad ("HID: multitouch: Check to ensure report responses match the request")
 Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
 ---
- drivers/mtd/nand/onenand/onenand_base.c | 24 +++++++++++++++---------
- drivers/mtd/nand/raw/nand_base.c        | 16 ++++++++++++++++
- drivers/mtd/nand/spi/core.c             | 19 +++++++++++++++----
- include/linux/mtd/mtd.h                 | 10 ++++++++++
- 4 files changed, 56 insertions(+), 13 deletions(-)
+ drivers/hid/hid-multitouch.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/mtd/nand/onenand/onenand_base.c b/drivers/mtd/nand/onenand/onenand_base.c
-index 8f1f22d3bb19..ab772219786e 100644
---- a/drivers/mtd/nand/onenand/onenand_base.c
-+++ b/drivers/mtd/nand/onenand/onenand_base.c
-@@ -2028,6 +2028,17 @@ static int onenand_write_oob_nolock(struct mtd_info *mtd, loff_t to,
- 	return ret;
- }
- 
-+static int onenand_check_oob_write(struct mtd_info *mtd, u64 to,
-+				   struct mtd_oob_ops *ops, bool standalone_oob)
-+{
-+	if (ops->mode != MTD_OPS_PLACE_OOB && ops->mode != MTD_OPS_AUTO_OOB)
-+		return -EINVAL;
-+	if (!mtd_oob_write_subpage_aligned(mtd, to, ops))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
- /**
-  * onenand_write_oob - [MTD Interface] NAND write data and/or out-of-band
-  * @mtd:		MTD device structure
-@@ -2039,15 +2050,9 @@ static int onenand_write_oob(struct mtd_info *mtd, loff_t to,
- {
- 	int ret;
- 
--	switch (ops->mode) {
--	case MTD_OPS_PLACE_OOB:
--	case MTD_OPS_AUTO_OOB:
--		break;
--	case MTD_OPS_RAW:
--		/* Not implemented yet */
--	default:
--		return -EINVAL;
--	}
-+	ret = onenand_check_oob_write(mtd, to, ops, !ops->len);
-+	if (ret)
-+		return ret;
- 
- 	onenand_get_device(mtd, FL_WRITING);
- 	if (ops->datbuf)
-@@ -3903,6 +3908,7 @@ int onenand_scan(struct mtd_info *mtd, int maxchips)
- 	mtd->_read_oob = onenand_read_oob;
- 	mtd->_write_oob = onenand_write_oob;
- 	mtd->master.oob_write_per_page = true;
-+	mtd->master.check_oob_write = onenand_check_oob_write;
- 	mtd->_panic_write = onenand_panic_write;
- #ifdef CONFIG_MTD_ONENAND_OTP
- 	mtd->_get_fact_prot_info = onenand_get_fact_prot_info;
-diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
-index 29c2098f1514..c99377d58712 100644
---- a/drivers/mtd/nand/raw/nand_base.c
-+++ b/drivers/mtd/nand/raw/nand_base.c
-@@ -4465,6 +4465,21 @@ static int panic_nand_write(struct mtd_info *mtd, loff_t to, size_t len,
- 	return ret;
- }
- 
-+static int nand_check_oob_write(struct mtd_info *mtd, u64 to,
-+				struct mtd_oob_ops *ops, bool standalone_oob)
-+{
-+	struct nand_chip *chip = mtd_to_nand(mtd);
-+
-+	if (!mtd_oob_write_subpage_aligned(mtd, to, ops))
-+		return -EINVAL;
-+	/* Spare-only writes use write_oob_raw, not write_page_raw. */
-+	if (ops->len && ops->mode == MTD_OPS_RAW &&
-+	    chip->ecc.write_page_raw == nand_write_page_raw_notsupp)
-+		return -ENOTSUPP;
-+
-+	return 0;
-+}
-+
- /**
-  * nand_write_oob - [MTD Interface] NAND write data and/or out-of-band
-  * @mtd: MTD device structure
-@@ -6431,6 +6446,7 @@ static int nand_scan_tail(struct nand_chip *chip)
- 	mtd->_read_oob = nand_read_oob;
- 	mtd->_write_oob = nand_write_oob;
- 	mtd->master.oob_write_per_page = true;
-+	mtd->master.check_oob_write = nand_check_oob_write;
- 	mtd->_sync = nand_sync;
- 	mtd->_lock = nand_lock;
- 	mtd->_unlock = nand_unlock;
-diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
-index 75a012770f63..be3d4accf9de 100644
---- a/drivers/mtd/nand/spi/core.c
-+++ b/drivers/mtd/nand/spi/core.c
-@@ -1058,18 +1058,26 @@ static int spinand_mtd_read(struct mtd_info *mtd, loff_t from,
- 	return ret ? ret : max_bitflips;
- }
- 
-+static bool spinand_write_is_raw(struct mtd_info *mtd, const struct mtd_oob_ops *ops)
-+{
-+	return ops->mode == MTD_OPS_RAW || !mtd->ooblayout;
-+}
-+
-+static int spinand_check_oob_write(struct mtd_info *mtd, u64 to,
-+				   struct mtd_oob_ops *ops, bool standalone_oob)
-+{
-+	return spinand_write_is_raw(mtd, ops) ? -EOPNOTSUPP : 0;
-+}
-+
- static int spinand_mtd_write(struct mtd_info *mtd, loff_t to,
- 			     struct mtd_oob_ops *ops)
- {
- 	struct spinand_device *spinand = mtd_to_spinand(mtd);
- 	struct nand_device *nand = mtd_to_nanddev(mtd);
- 	struct nand_io_iter iter;
--	bool disable_ecc = false;
-+	bool disable_ecc = spinand_write_is_raw(mtd, ops);
- 	int ret = 0;
- 
--	if (ops->mode == MTD_OPS_RAW || !mtd->ooblayout)
--		disable_ecc = true;
--
- 	mutex_lock(&spinand->lock);
- 
- 	nanddev_io_for_each_page(nand, NAND_PAGE_WRITE, to, ops, &iter) {
-@@ -1983,6 +1991,9 @@ static int spinand_init(struct spinand_device *spinand)
- 
- 	mtd->_read_oob = spinand_mtd_read;
- 	mtd->_write_oob = spinand_mtd_write;
-+	if (nand->ecc.engine == &spinand_ondie_ecc_engine &&
-+	    (spinand->flags & SPINAND_NO_RAW_ACCESS))
-+		mtd->master.check_oob_write = spinand_check_oob_write;
- 	mtd->_block_isbad = spinand_mtd_block_isbad;
- 	mtd->_block_markbad = spinand_mtd_block_markbad;
- 	mtd->_block_isreserved = spinand_mtd_block_isreserved;
-diff --git a/include/linux/mtd/mtd.h b/include/linux/mtd/mtd.h
-index e96feae8c82b..92b591c8873a 100644
---- a/include/linux/mtd/mtd.h
-+++ b/include/linux/mtd/mtd.h
-@@ -6,6 +6,7 @@
- #ifndef __MTD_MTD_H__
- #define __MTD_MTD_H__
- 
-+#include <linux/align.h>
- #include <linux/types.h>
- #include <linux/uio.h>
- #include <linux/list.h>
-@@ -485,6 +486,15 @@ static inline u32 mtd_oobavail(struct mtd_info *mtd, struct mtd_oob_ops *ops)
- 	return ops->mode == MTD_OPS_AUTO_OOB ? mtd->oobavail : mtd->oobsize;
- }
- 
-+static inline bool mtd_oob_write_subpage_aligned(struct mtd_info *mtd, u64 to,
-+						 struct mtd_oob_ops *ops)
-+{
-+	unsigned int subpagesize = mtd->writesize >> mtd->subpage_sft;
-+
-+	return !ops->len || (IS_ALIGNED(to, subpagesize) &&
-+			     IS_ALIGNED(ops->len, subpagesize));
-+}
-+
- static inline int mtd_max_bad_blocks(struct mtd_info *mtd,
- 				     loff_t ofs, size_t len)
- {
-
+diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
+index f63d6f655..a2af2dc2d 100644
+--- a/drivers/hid/hid-multitouch.c
++++ b/drivers/hid/hid-multitouch.c
+@@ -540,6 +540,8 @@ static void mt_get_feature(struct hid_device *hdev, struct hid_report *report)
+ 	if (ret < 0) {
+ 		dev_warn(&hdev->dev, "failed to fetch feature %d\n",
+ 			 report->id);
++	} else if (ret == 0) {
++		hid_dbg(hdev, "empty feature report %d\n", report->id);
+ 	} else {
+ 		/*
+ 		 * The report ID in the request and the response should match.
 -- 
-2.53.0
+2.56.1
 
