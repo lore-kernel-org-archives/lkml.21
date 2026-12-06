@@ -1,62 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796600474;
-	b=oy/ZmQ4oT12Z3Mk79zrRZlqU/31OgMHh7yXc8b94bT+MFEBvXBHhFzOQtDfqV+hyDMXD
-	 fyP0hXJfrtwOA3rcDADCVrP6SnF+7OXV0ZxUpvfVyrt5Yz8UcWqeb/O5zbpWCYN+iShyH
-	 qCdEm0tqR6bGVWcOJpRSL/Xpd+zssUZgOWwEK6umJO6xkkY8Lx8Mu+/dnzFfMO0yekLYO
-	 zeJ1/bK8Gc7hjEdJoeAE1GRhTnS1nGJoMLaElTHgSuvKnW7CT4zqU2ONM7EMx6m24YwjJ
-	 CNS70WLzNn41Ek2j9JEZDauVsH/kZ+yUGD67Z+YfU5jS1ezWRv9CxYbFrCtePdNX0Ew==
+	t=1796600486;
+	b=zwCNCVNEmx6lbi/Htya7/2AMZSV8oJUezo8euEeR4js08ioEGiGha5KW2u3dpJtLGA8I
+	 5bL3VdN67GVXVRgn1UMvvhiApq9EWT76wZ0ieFzSmPRi1fKYybxnlsEbgeWdw7nJncevu
+	 nh5JIDLtm5kDv9IINMYV1lbMUHvJSa0AkarSOU+a8zRw7lOFRGzKl2GpvV/e9EUGmTIfV
+	 6wtHXix31703M07rqkoW7S0zigu2ENpXfgcH7pxU+VP9hkYiy3ZyLZzl2a0VeNS3LPrGn
+	 UgL0CBIJcGEbJMyykwir7CnoqrK9wVmIZzdNFUuzckchlH4P3XkKoCRgP5rYQgZzHtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796600474;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=ilFnQHS26JPxMp6A40/q6CkOvOQ9xMGEBWILqcY3YWw=;
-	b=hCx6k8gn8vkCpTGWqjezrJ3RW9PYrdphU6ElQvDlLs2++RXWpEIC4ArRDwpcbw1WG0aI
-	 Y2f7sxLvfhbOmeYYweW0qtW6fDr+tnoCui1MKhMjr9vXrsk43xoJZvdQ5eShQpePBWsLL
-	 cySm35GgW85HxMSYkg83/vanXFOULR4CWh5n/x5hrq7TqUA4bLMRWFDlu9dWQCSPT7adC
-	 CW1g1RhwuHJl8aU9enyPbKKLqdIWw9manmDMztDTeXMYuGpegpNS38+DicGf8TEV33DcF
-	 9a1++aGuvv6MbsnFxkmsl0XyxARKzpeLI0x/4UNQkBtoh58SP38I5UR46UyY/53utSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600486;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0Ku9ESS+3ZPwL9JTLtVr4ISYd1AQW6PrGeeLr4mJS+o=;
+	b=LPWSJdsiyV4tXPNfZkSQ+YqPnWl5sPmlIM64cea9jWfSGD+v/9fZGJhJNKKAefKOwIZ8
+	 /7FsvicaIx/OX28GS2g2jqrIVY/5/CzM1N4ZXxCTYlezHlU+s4kE803NdSqVDBdS8euJv
+	 Laul1qaoKdjIro+k6K57TWBWCHVIZvUCW+oNYz/PSUSIQXF8d+3xuVtiwe4ShSjNDx0+y
+	 H8ftlnN+JASDNc0GmiuEbzxWf+VYiVxLHor7Caec1FkewE54v/R8gFJO2Pymim1hyfss6
+	 KLuwov0MeKpT4UC4hq3ykP9T58IbMlDTuCGTlDYMUiutXnayQDKsdjg6yfd6AEBo8pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=1U5N6hvI;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT+bV0Rs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15104606A332
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:41:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15104606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1EC606A31F;
+	Sun,  6 Dec 2026 23:41:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=1U5N6hvI
-Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id C1FC2120859;
-	Sun,  6 Dec 2026 23:41:10 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id 934A717;
-	Sun,  6 Dec 2026 23:41:07 +0000 (UTC)
-Date: Sun, 6 Dec 2026 18:41:06 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev, Tejun
- Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi
- <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, Thomas Gleixner
- <tglx@linutronix.de>, Linus Torvalds <torvalds@linux-foundation.org>,
- Jonathan Corbet <corbet@lwn.net>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
-Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after
- renice under SCX
-Message-ID: <20261206184055.541468d0@robin>
-In-Reply-To: <20261206072525.GA1047183@killaraus.ideasonboard.com>
-References: <20261204093507.424049cf@gandalf.local.home>
- <20261206072525.GA1047183@killaraus.ideasonboard.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT+bV0Rs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1BB41F0092B;
+	Sun,  6 Dec 2026 23:41:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796600486;
+	bh=0Ku9ESS+3ZPwL9JTLtVr4ISYd1AQW6PrGeeLr4mJS+o=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=OT+bV0RsZ9fz6w2y9PDRY/CHfvf3Z8iZWEVVeinGjsPrYMv3YDSG59Ld3pHtQXS9t
+	 xk6+JTuOULLwoZSWUlxNSf4mIY6vqXNbaa+hh9Lk4NtJQQmqzSA2G4MvyCFifFqgaC
+	 Io9xDfrDOUNLBCT4h0VG8dVv3zxTIRok47r8ncJSmPhLa1dx1HiwrZEJAKpqQudhK3
+	 R9xqjo6+gMgT2ZZvpbwSbdZDfYYvwIXPQDVOhBYsOoynLlVyGJ0FaJs82XNoWyWvVG
+	 e+JYTk3x24n5iAqGZa/sjk5gJ8EsGsaAyvNdL4R6B2LYZTI7nQgXN+pU0MrIkQ6r1P
+	 FBSyv7ayc9M2Q==
+Date: Sun, 6 Dec 2026 17:41:24 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>,
+	Saket Dumbre <saket.dumbre@intel.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dan Williams <djbw@kernel.org>, Ira Weiny <iweiny@kernel.org>,
+	Li Ming <ming.li@zohomail.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-edac@vger.kernel.org,
+	linux-doc@vger.kernel.org, pawel.chmielewski@intel.com,
+	rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com,
+	Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com,
+	maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com
+Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+Message-ID: <20261206234124.GA1292060@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,65 +81,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: 934A717
-X-Stat-Signature: dicibrzrnnqhhs98wdjrd8n4gidzrx61
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/esD1l8MEWeXRzd5XwARqwEHvLsHsFOzE=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ilFnQHS26JPxMp6A40/q6CkOvOQ9xMGEBWILqcY3YWw=; b=1U5N6hvI3weahDoZKPpR9x1Fv0+su8Wb388Veyl3DM7UZPNPF1EPTdMH3dGLhPiKrj0T4mq+SWOjJqIsBAt6DYiyiELk7ld0pitPZw6b2ozZYUbF8PdkUD+7QBqpRRGRTPmY7MXCG7EwmWBq5/F5YczZ+W+qT57NuuZWPUOTTkw=
-X-HE-Tag: 1796600467-290552
-X-HE-Meta: U2FsdGVkX1+/UbUa/D4tlAaCEdFMZg74uYqxM3DmkXJN67XZQXM9ksCu5WNhqTaAZK+6u2lcgObLjcSNvnrcO8S2ZaJ9z+HXwGbcH8zmnjQppZ73d77SWYPJqam3rs8sOrOLcVFsxspE4saT5RNXwfSAbbDFfLxN82/pipyATuWJCn52jSSSmJAfY9jNd01SxgWMVLV7uyXcQ+a2AUcgQLtTw/QN7JaHmpb4pOrku4FewJMjmF9NpGpOBym9GUsGFLbnKN5BTNT21cF4cNsU7SHailuRk4G9grXmEc9nRIJcOf+IFDKdrO0OtjcVE/3y0Ob2ZL0VReqk9tU40+876/UTaaUfx6j7QGg10KbbbBQk7bSrcRKHZCNXbylAS9eA
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
 
-On Sun, 6 Dec 2026 16:25:25 +0900
-Laurent Pinchart <laurent.pinchart@ideasonboard.com> wrote:
+On Thu, Dec 03, 2026 at 01:40:27PM +0000, Ahmed Tiba wrote:
+> Add a firmware-first CPER provider that reuses the shared
+> GHES helpers, wire it into the RAS Kconfig/Makefile and
+> document it in the admin guide.
+> 
+> Update MAINTAINERS now that the driver exists.
+> 
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+> ---
+>  Documentation/admin-guide/RAS/main.rst |  15 ++
+>  MAINTAINERS                            |   1 +
+>  drivers/Makefile                       |   1 +
+>  drivers/acpi/Kconfig                   |   5 +
+>  drivers/acpi/acpi_extlog.c             |   7 +-
+>  drivers/acpi/apei/Kconfig              |   1 +
+>  drivers/acpi/apei/Makefile             |   1 -
+>  drivers/acpi/apei/ghes.c               |   9 +-
+>  drivers/acpi/apei/ghes_cper.c          |  46 +++--
+>  drivers/pci/pcie/aer.c                 |   4 +-
+>  drivers/ras/Kconfig                    |  13 ++
+>  drivers/ras/Makefile                   |   1 +
+>  drivers/ras/cper-esource.c             | 356 +++++++++++++++++++++++++++++++++
+>  include/acpi/ghes_cper.h               |  23 ++-
+>  include/cxl/event.h                    |   2 +-
+>  15 files changed, 456 insertions(+), 29 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/RAS/main.rst b/Documentation/admin-guide/RAS/main.rst
+> index c1040e5a5b35..b75c27f1e3c1 100644
+> --- a/Documentation/admin-guide/RAS/main.rst
+> +++ b/Documentation/admin-guide/RAS/main.rst
+> @@ -205,6 +205,21 @@ Architecture (MCA)\ [#f3]_.
+>  .. [#f3] For more details about the Machine Check Architecture (MCA),
+>    please read Documentation/arch/x86/x86_64/machinecheck.rst at the Kernel tree.
+>  
+> +Firmware-first CPER providers
+> +-----------------------------
+> +
+> +Some systems expose Common Platform Error Record (CPER) data through
+> +platform firmware, with the error source described in DeviceTree.
+> +Enable ``CONFIG_RAS_CPER_ESOURCE`` to support those providers. The
+> +current in-tree binding is
+> +``Documentation/devicetree/bindings/firmware/arm,ras-cper.yaml``.
+> +
+> +The DeviceTree node describes the firmware-owned status buffer and ack
+> +buffer used to exchange CPER data with the OS. The driver reuses the
+> +shared GHES CPER handling helpers, so parsing, logging, notifier
+> +delivery, and memory failure handling follow the same paths as ACPI
+> +GHES whether the error source is described by ACPI or DeviceTree.
 
-> This experience seems to have left a bitter taste in your mouth. I'm
-> curious to know why you decided to inflict upon yourself something you
-> described in such a negative way. Or maybe I'm misreading you and you
-> didn't find it that negative overall.
+I think "CPER" is defined by UEFI, and "GHES" is an ACPI thing; maybe
+there should be some pointers so readers can learn about them?
 
-I don't find it negative. What bothers me is that I do not feel that I
-am the author of code created from AI. It really did all the thinking
-for me. I was just mentoring it. It found the bug, it created the test
-case, it verified the bug was legit, it created the patch, it made the
-change log, it made the commit. All this while I just watched the token
-counter go up. I did have it make a different change than its original
-one, but that's what I do with junior developers too.
+"Firmware-first" is also an ACPI concept and I don't know how it
+applies in a DeviceTree platform.  Maybe some sketch of how this works
+would be useful?
 
-This was a much different experience I had than using a Coccinelle
-script. The tool knows more about what was wrong than I do. It bothers
-me that the process is to give myself the credit for something I did
-not do.
+> +++ b/drivers/acpi/acpi_extlog.c
+> @@ -235,9 +235,10 @@ static int extlog_print(struct notifier_block *nb, unsigned long val,
+>  			struct cxl_cper_sec_prot_err *prot_err =
+>  				acpi_hest_get_payload(gdata);
+>  
+> -			cxl_cper_post_prot_err(prot_err,
+> -					       gdata->error_severity,
+> -					       gdata->error_data_length);
+> +			if (IS_ENABLED(CONFIG_ACPI_APEI_PCIEAER))
+> +				cxl_cper_post_prot_err(prot_err,
+> +						       gdata->error_severity,
+> +						       gdata->error_data_length);
 
-The second part is about how I feel that I should be doing this for new
-developers and not for a bot. But that genie has already left the
-bottle. Resistance is futile. There's really no going back. It's just
-too easy to create code this way and trying to stop it is like using a
-plunger to stop a leak in the Hoover Dam. It's pointless.
-
-So, where do we go from here. I think it is very important to start
-pointing out the downsides of the way AI is heading. The answer is not
-to stop using it. It is to figure out how can we still get new
-developers the experience they need to understand how programming works.
-
-When I was first taught calculus, the teacher had us do limits and
-calculate the area of a curve by manually calculating the rectangle and
-making the x side smaller and smaller until we got a very good estimate
-of what the area was. Then he showed us integrals and easier ways to
-calculate the area. We all asked, "Why didn't you show us this
-before!". His response was that he wanted us to understand how it works
-first. This is way I think we need to teach new developers. They must
-do things by hand before learning to vide code. We need ways to
-incentivize both developers and companies to invest time to teach
-people how to code manually so that they can better understand what the
-AI agents are doing.
-
-I'm personally taking advantage of AI agents now to do things that I've
-always wanted to do but just don't have the time for. I think it's
-great. The project I'm using it for is where this patch came from. But
-I do see the dangers of what it brings and I feel its very important to
-address them now.
-
--- Steve
+This change doesn't look obviously related to a DeviceTree CPER
+provider.  Maybe this and similar changes could be separate
+preliminary patches to make things easier to review?
