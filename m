@@ -1,101 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796541066;
-	b=CrhwJG+rgBi4mpbyMCZax/d8d69NmksGuMyJmBZ1N+8yEXnbmS4Hj7+zPTXCgu6AHeVu
-	 vWzQyuVqvA3iMiHSroz4yfV3Gdix40025a2sQaC20R7F3tqQf+QYUcZqTRKxQHxZkFnp9
-	 Ds2F9teXXx3cGCmKCu08rfO5e4uE3xiiHtw15kcAGS76B6QeZ6j4vhq3EzhWA0Asdqu3D
-	 eEbEoKQKLTx2XukX4qzwb3JE8QZfK50jMiBNQjn2DPAfG74yvmKb1w2nqMmtE7Mt1/5+i
-	 Q2lsjd/V7Q8IsZDxHIbCb5QBCDlpkq14yvFmYbrVSTA7pJ0xzlctPqv1JC+iaKDIksg==
+	t=1796541311;
+	b=czef+SZ2AdOBPRbcVguNtoiFN58dlqdvuebyfm17sz1BEdWCdVMZUOE+XmHUWwdZvreU
+	 jBOpLn7sLVsJ3NWRgyK8UfU1sfJhwoq2WU3gW8sX0JoY/K47d8fdI5SJZ9swHgfpeY+tG
+	 et1dPB/R2kQvpuhhSTUXdMSawdPYbp19x9MkyllGt9SxEto4E2IYi0ekfE8fCdxfomQmL
+	 F9Hvwyq2rHow0MqjZn7jCAxE6rLTaek1WNqDzboZYVZSnJaZSu13eFJpk1wfkYiIHqJHX
+	 FPTBH3ntwSXZ+1+JEZwoKCxQ4GBZT7N4o8xyYyaezmInjDz0WAiM40WHOQUcZ5z7CAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541311;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hV8m+9+EV9kppYYdiVewruHqICFum1TW5b45QHGtG7g=;
-	b=B7/40mevbwu6g3/24572dRt7iaedgb8+oSXV/8DYYstOmI7Yyfh260XWMpnGUhUMCeFL
-	 f5k+s50xODiZPvXAJs2EC16mai7wPqLwBAoyVSGz7XF9Ml+5BUXfBDIEZqtjG1pyMbJrB
-	 NXKs45NaUj0CdjTgvufM0doUqhKZqEPBCmtZ9ZZqCAvLoAj6Kxf4Yvm1d3pWa89LXX13P
-	 z1kP0ub0F5pYqdtA7FS+9jLNcWcFewrAdjqXzdy7I+GJHcESJ53zg7NUSrC+R0bd7kshI
-	 graGvDtssihbuWAy59cUbvJLhBP7QIb3/48OufqSGQRQZwvT6/s6LY1glvzcqe4vhLA==
+	bh=krkPukOkgNaN4F60op3UfTa4DX7y0CgkTDlTQgV4Oyo=;
+	b=P+fBLowvVpuv6/OOt3rDAhQWDCeHe9ecrdctRDMYnIMYSBaWuT7DHiYAUlb0Q8FSrM2E
+	 qf5TqCGiz/DGRIKB44Zs9bnnvzI2ODW7EiuaEH+e1FPi1mWatMX77N3/kP+Q3Jz4aTjTh
+	 K2COpSUVMP6MqEIHBnxOimm5liSFEbGPpDqsuRHyJ5ZnbriIZM7DV4rjqNRKBXvFc4Uar
+	 PnQ/v9DQ9dRmKbUW1aWA/4ZsM5xdL+CN+b0qwxa3B4LxZRfxZIPimpQQDbAtXbVUIy4wg
+	 WCzIWNcAvDqAzcnh+JbYnjlUpkNJxaCXQfbJKADcSItcBNPlBBDvHDEMS2bvXbvrKmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FD2nl0Mx;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xFf7lVYu;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB05606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 07:11:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CB05606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CEA606A332
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 07:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99CEA606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FD2nl0Mx
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so20157375e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 23:11:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xFf7lVYu
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so16957795e9.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 23:15:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796541065; x=1797145865; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796541310; x=1797146110; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hV8m+9+EV9kppYYdiVewruHqICFum1TW5b45QHGtG7g=;
-        b=FD2nl0MxNqBEvhdowvw4t+EOEzpELeNd21B1apvpME9FOFOINOdrSoxX2zU/OuUKoS
-         c3/Q3Pe5oSfaviQ29bjvAwBEXC8x1vhVVZtLego8GWovP+/xmV0jSSXyYuDlrefreQhP
-         Ia155Jp5TEKCJmZNKvkdNlaQN1GroSLGKtdteEwX2xmOIuVqP/Cg4iat9AHH44JrAfK5
-         pMtkyCGd3yGscNpCuxKSYLesgVZ6jiyMhTxQavof069xj0Tk2hRa6I5DEGjQZEpn2SZb
-         SnrQnAov/9ZsobWvCHzWX4tM4WlOxKeqU5QrZXW5p/+4na67iOpqvoD4TMn/bZ19OI3R
-         mElw==
+        bh=krkPukOkgNaN4F60op3UfTa4DX7y0CgkTDlTQgV4Oyo=;
+        b=xFf7lVYugRj7L8XtG46Tgf+WuEv1SLSIyXwLMvb8rB+eo698/+SfFVf2P4b4z0gZg0
+         sOnIifphad+J35ODYWjT/Rz+UcM2t8lXnT0cHogULyHCMGCvVh1sV2OTHldHldkCaEzA
+         Ad7NQXC7R2GqsUY5Kg/M+svb2YXwD4FiB/mAsl1fH0bhlillZ4QBTYrgkLRsWSMwk/c7
+         FpQvVkFq82/aRgqB7p2GSjsx3wOmM8PYib7T4NjAoc84IOevWCaxIsz6SkdTDBYG48Jj
+         k9wEADaPPfsB805GTVtCS5aOnHgIZdzzhDIRqAd5DERiPojHrH9h+nqxmn0Of15alQ7U
+         Dg4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796541065; x=1797145865;
+        d=1e100.net; s=20260707; t=1796541310; x=1797146110;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hV8m+9+EV9kppYYdiVewruHqICFum1TW5b45QHGtG7g=;
-        b=xcl71wT34j1bsf13HDeHngz83S8Yt6n5jeXVZMoBTZMYwdE7oGxOIRLzwVHKz0EKUs
-         Urzgwddd9ze/l/kcij/RHJNT1TbBOLiXUUbHuj1NUDfsz//GgCO8E16WuwsXjEfZKTvl
-         cNzSdUcaNTZOo1z7rJNTY7IvzicpKevyfUC69Bn8Vl0hLqjEv5ras7DuTvQhKbzTx2tE
-         yMimI4RIxBEP/SI57X892z2plKGZFF5lrF+VvjN1O5pLpUoR3/4zXOjrUi7aeNtwv7Xg
-         Kxb2c6BlxrqWPFUxgIyYafrID3yGykotuyE+wPPMtH4W38/xfc97MBNJxPeEJNikNxf+
-         37ug==
-X-Forwarded-Encrypted: i=1; AL+hErHAg+RyPDMZBrIAJJSlCmtglFKRBSi1rsbIJPQrqTiUKfwWPQRc7t+BRDGbRjlvQx6E8GU0Kttz47zvH1c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tehgKEazkr2A3uV2lUMI2GfLjy0dg/znIjukbjI5W83pacyoM
-	RrqsCZojS1mLCr8xGlryV4TXb08YOlmL9rQQt574/QeMdVhUr5HpO1sY
-X-Gm-Gg: AZFdTZdqwOQeaZRNWFhpPGnAr9IlgLOy88Nj+0eDwU97+LIwL/cKkgk+Zv1hMQkla8h
-	RJuESw0aw13Z4SgfSuBJvPIOpcUlNcx67PkkVWuotS36hzNdoaG9I1sCd+4eYlRQe6lg6Bi5ha7
-	YHwLvj9RtlTHsVMqgcASuCWnAQIUYG0NDRxDhODXlrGj27/6nq5/zPpQTmeHemVkbm9Z+Eqsk2T
-	33mk5ylX4Gad/erUlqVduewbWZXkzqji4A/O5kk0UNFCEqtr3+r7t2ESv7bPxwixMxwZV7dufXv
-	ySERz5aHD3nIW2HpJJy+KgBk8XUVhh2KOLhgbA4/obQzT2PzBbDbco+08pv1rm3LN1VV+DAYaN/
-	s8yQjv3oT4Jw80g3TvJWV756UHCMvwJoR4SGpy6smHVO41rEVwBJC54tZUuiPMkoKCp8ClOWhD8
-	MkSYEK51/Uzn24poEX1Zcm3HVhNyF6Qnptty7JY/8MJ1dxUAi1deMd/bJAIhwCOHmop0aLaZPw7
-	0mcv5tQ8sRTldCavzapAtDSd56+ITYb6cQrFRIlPh0nadMiSzjPFwgw3VIIQwBECAdtWIYXUz6n
-	r5hK4wujUmwZ9fD/loKLWA7UIl12HoJpmx0QD8I8Y1brHR4oRUYp25xY49VhEi5a23SLDCGlyHc
-	vHyi5ETiv+zMDa9eI7CJoopsWO9Kk6Q67uwiyc693yctcyCZNQoklev8kg8Aw0qVbprTrMMWjIQ
-	uoQQyqnhguJEeP
-X-Received: by 2002:a05:600c:4703:b0:4a2:8c5:5e5 with SMTP id 5b1f17b1804b1-4bbeb8bf3efmr146338195e9.7.1796541064779;
-        Sat, 05 Dec 2026 23:11:04 -0800 (PST)
+        bh=krkPukOkgNaN4F60op3UfTa4DX7y0CgkTDlTQgV4Oyo=;
+        b=fNmE+8TCneT45GEAhAsoPpQmvQLpdW1pZIkPDfeBmra3FBZRUkliYdU9A3tL7HNY6s
+         8ng9MkAZoU1XhgoIwhQpUGbihWE4Llb6QtGhqDkqmDeyK/F7rxBuH1ktx49FdDc4grAM
+         QYhrOtan9GDOvw0QXWpur3dgdGscI5trELuiwwNYK9uN4rsPQQqJ+A1S8t29BQkZQ8KN
+         97smwmTzf6z0SbRd4BNXsUE9xLv7/YrJmH98koCIaXD5nPVNISmpQaYXSMPGxvnpAZxV
+         zilRZoBrYNORFOuKZ/6qu1+00XMsIH0cGmY1xomQOZ5N0nyfrf+4bY2bQ6IB2OzQU3mN
+         HxkA==
+X-Forwarded-Encrypted: i=1; AL+hErH+7RaIFEghXBVlPytdPh3a6JR2RVwORMVxk86FzkGs+YBDudRvcV5l8MFTQfJZskiPsugE5BaMyrZW2w8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8C4hjHNp4jOJi0AkVqWHJtaSE9OFKp8aAKn8ip2c6ZCgvWLu/f
+	oq1/06ybhr/Ei+HB2kJLVoEuR10VbZ8JSZDEwJEg2J/VxAe9V7xvlVNs
+X-Gm-Gg: AZFdTZcDU4o/Ev2LRYyrTQDuvPBmVzEw8hb8YO/1DCz7La9mewB9Kv4dWA22gLWjTPF
+	FzHiab9cNraTloYsfbnR7Gfft0JosoZ2aSudd0l51ZVx5V2I3kggaEybZn8vMBYkmDUJqRXzrf7
+	/3C1GHfbPMArwMHhzKY3m12K6pCNxaG+R1RgTv/UpIYoqib+VC3S6w6SKrMluYTTvirBwqiBYh3
+	y4l042E/i0GXeFMgpCBDEYDfyCDRUY091/hLWF4xqoDm6IZu9Nn7N0pp2mDIYg4DhNGLl9DMwMH
+	Sp+VTg/787lzpnZMKquzf5FtnnXhWoJF/RSaWUp4ofKqjqn5hU0Ttbk3QGQD5440aeRGq+8Rp2/
+	rtR9KTrlNmkt1/7cyQcTLrDhldbViqBmu65+NF9h3BOxU6D9ynWjQQt3ASr6gEqOR/8ItFodNrq
+	RruFyF0Oz9lmOGzf/IYats3ndiIEH/hovWr5UPWm5NcBoQXYn5ckWD58jvWDhejltRlJTQzcR8g
+	z/YbW6xIqjpHjuUlrn5I8bLiIz3if1YgFE6vDDQ+fKQch9YThdHjKisla2A0Y5hEoeuEYrA/QRv
+	eEj4ZpUDzjM/ZFwcjK7MS6eSBhvshLXibqRG0MW5hBbF5rs43lUZyfQF7SQyAqZrCk7iC3RXD64
+	TwgtvAzJ2FbknXAEGxtwpMH8MfCUC6LTa81ctT6Ie3ehTM1e80YF0v0xbthBv0VzK2eYZZYONPh
+	/oRMbx6rm8fV8X
+X-Received: by 2002:a05:600c:a4d:b0:4af:c210:5b3f with SMTP id 5b1f17b1804b1-4bbeb8c92b2mr133792125e9.24.1796541309925;
+        Sat, 05 Dec 2026 23:15:09 -0800 (PST)
 Received: from localhost.localdomain ([31.223.101.75])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17160desm93147895e9.2.2026.12.05.23.11.03
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17d428asm109475935e9.4.2026.12.05.23.15.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 23:11:04 -0800 (PST)
+        Sat, 05 Dec 2026 23:15:09 -0800 (PST)
 From: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
-To: Jon Mason <jdmason@kudzu.us>,
+To: Koichiro Den <den@valinux.co.jp>
+Cc: Jon Mason <jdmason@kudzu.us>,
 	Dave Jiang <dave.jiang@intel.com>,
-	Allen Hubbe <allenbh@gmail.com>
-Cc: Koichiro Den <den@valinux.co.jp>,
-	Logan Gunthorpe <logang@deltatee.com>,
+	Allen Hubbe <allenbh@gmail.com>,
 	Frank Li <Frank.Li@kernel.org>,
+	Logan Gunthorpe <logang@deltatee.com>,
+	fuyuanli <fuyuanli0722@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Nicholas Bellinger <nab@linux-iscsi.org>,
+	Joey Zhang <joey.zhang@microchip.com>,
 	ntb@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
 	Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
-Subject: [RFC PATCH 3/3] NTB: ntb_transport: Keep scratchpads in a cleanup before first link-up
-Date: Sun,  6 Dec 2026 10:09:59 +0300
-Message-Id: <20261206070959.8519-4-kaynak.oguzhan0@gmail.com>
+Subject: Re: [PATCH v4 00/15] NTB: ntb_transport: Miscellaneous fixes
+Date: Sun,  6 Dec 2026 10:15:01 +0300
+Message-Id: <20261206071501.10871-1-kaynak.oguzhan0@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261206070959.8519-1-kaynak.oguzhan0@gmail.com>
-References: <20261206070959.8519-1-kaynak.oguzhan0@gmail.com>
+In-Reply-To: <20261127020533.2481725-1-den@valinux.co.jp>
+References: <20261127020533.2481725-1-den@valinux.co.jp>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,77 +112,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ntb_transport_link_cleanup() clears our scratchpads, which hold what the
-peer writes for the link setup. Right after probe, the cleanup for the
-link-down seen at probe time can run while the peer is already writing
-them for the new link. If it clears them in the middle of the peer's
-writes and our link_work then writes ours, the peer reads ours, finishes
-its setup and does not write again; our link_work keeps reading an
-incomplete set and the link stays down.
+On Fri, Nov 27, 2026 at 11:05:18AM +0900, Koichiro Den wrote:
+> This series attempts to fix miscellaneous issues in ntb_transport.
 
-In a cleanup work before the transport link has been up for the first
-time, keep the scratchpads, except QP_LINKS: a peer that stayed loaded
-may have set a bit in it for an earlier link, and it sets the bit again
-only after reading the information we write once the cleanup is done.
-After the first link-up a cleanup clears everything as before;
-ntb_transport_free() always does.
+Tested on x86_64/KVM: two guests joined by an emulated NTB device
+(qemu-ntb [1]), ntb_netdev over ntb_transport, use_dma=0 and 1,
+ntb-next 0aa2e6bc39f1 with KASAN and lockdep.
 
-This assumes the scratchpads hold nothing from an earlier link at probe
-time. That is normally true after our ntb_transport_free() or a device
-reset, but not after a crash or kexec; there the probe-time cleanup used
-to clear them.
+Without the series I hit (matched to the patches by their changelogs;
+the leak and the transport-context use-after-free under patch 15 also
+checked with patches 1-14 only):
+- patch 1: debugfs "already exists" on rebind
+- patch 4: the link_work/link_cleanup deadlock (lockdep + hung task)
+- patch 10: KASAN in ntb_transport_rxc_db() during unbind
+- patch 13, step 3-(B): KASAN in ntb_qp_link_down_reset()
+- patch 15: KASAN in ntb_transport_tx_free_entry() (via the DMA
+  completion callback), an RX skb leak (below), and a use-after-free
+  of the transport context in ntb_transport_link_cleanup_work()
+  during rmmod
 
-Seen with a test-only delay of the cleanup work on two KVM guests joined
-by an emulated NTB device (qemu-ntb): traces showed the peer finishing
-its setup while our MW sizes stayed zero.
+The leak: unbinding ntb_transport while ntb_netdev is bound logs
+"Freeing item from non-empty rx_pend_q" 100 times per unbind.
+ntb_transport_free() frees the queues before ntb_bus_remove() removes
+ntb_netdev, and ntb_transport_free_queue() frees the entries but not
+the skbs ntb_netdev posted, so ntb_netdev cannot take them back with
+ntb_transport_rx_remove(). SUnreclaim on that side went from 39 MB
+before the first unbind to 589 MB after 41, about 13 MB per unbind.
+With patches 1-14 it still grows (39 MB to 309 MB after 19 unbinds);
+with patch 15 it does not. This is not in the patch 15 changelog;
+maybe worth a line.
 
-Written with an AI coding assistant (Claude); not tested on NTB hardware.
+With the series:
+- patch 1 test and step 3-(B): pass, 11 of 11 runs for 3-(B)
+- unbind under load: 100 rounds with use_dma=0 (SUnreclaim stays
+  between 61 and 72 MB), 667 with use_dma=1 (in 10 runs; 3 of them
+  stopped early on the link-up race below, 2 on a stall of the test
+  script that has since been fixed)
+- load/unload churn: 150 rounds with use_dma=0, 100 with use_dma=1
+- no KASAN, lockdep or hung task report in any of these runs
 
-Fixes: 7b4f2d3c3b82 ("NTB: No sleeping in interrupt context")
-Signed-off-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
----
- drivers/ntb/ntb_transport.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+While testing I also hit an older race, not caused by this series: the
+link sometimes does not come up after both sides load ntb_transport,
+when the link cleanup queued at probe time runs after the peer's
+link-up. I am handling it separately, details and an RFC in [3].
 
-diff --git a/drivers/ntb/ntb_transport.c b/drivers/ntb/ntb_transport.c
-index 478f2f6a3..5734a7a84 100644
---- a/drivers/ntb/ntb_transport.c
-+++ b/drivers/ntb/ntb_transport.c
-@@ -253,6 +253,8 @@ struct ntb_transport_ctx {
- 	u64 msi_db_mask;
- 
- 	atomic_t link_is_up;
-+	/* The link has been up since probe (under link_event_lock) */
-+	bool link_was_up;
- 	/* Set on a link-down event, cleared when its cleanup runs */
- 	atomic_t link_down_pending;
- 	struct delayed_work link_work;
-@@ -1056,8 +1058,16 @@ static void ntb_transport_link_cleanup(struct ntb_transport_ctx *nt,
- 
- 	/* The scratchpad registers keep the values if the remote side
- 	 * goes down, blast them now to give them a sane value the next
--	 * time they are accessed
-+	 * time they are accessed. Before the first link-up, keep the link
-+	 * information the peer may already be writing for this link, but
-+	 * clear QP_LINKS: a peer that stayed loaded may have set a bit in
-+	 * it for an earlier link, and it sets it again only after reading
-+	 * the information we write once this cleanup is done.
- 	 */
-+	if (for_event && !nt->link_was_up) {
-+		ntb_spad_write(nt->ndev, QP_LINKS, 0);
-+		return;
-+	}
- 	count = ntb_spad_count(nt->ndev);
- 	for (i = 0; i < count; i++)
- 		ntb_spad_write(nt->ndev, i, 0);
-@@ -1193,6 +1203,7 @@ static void ntb_transport_link_work(struct work_struct *work)
- 	}
- 
- 	/* Publish the link only after every QP has been set up. */
-+	nt->link_was_up = true;
- 	atomic_set_release(&nt->link_is_up, true);
- 
- 	/*
--- 
-2.34.1
+Tests and the failure reports: [2]
 
+[1] https://github.com/oguzhankynk/qemu-ntb
+[2] https://github.com/oguzhankynk/qemu-ntb/blob/ntb-transport-teardown/docs/transport-teardown.md
+[3] https://lore.kernel.org/r/20261206070959.8519-1-kaynak.oguzhan0@gmail.com/
+
+Tested-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
