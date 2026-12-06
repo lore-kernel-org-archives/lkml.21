@@ -1,89 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796554339;
-	b=X52NJrt5XmqeGfjyLoSx+zppaj7InpOuGcIECMotgFNC6XZHSpqHGY+2JcH4pU1B1X3K
-	 f9254GKW6iPL32wumH95RI28zcRuAP3QMvjupj78Y+SeH3bH1UQyjxwHOdwQ/4IqdAMy3
-	 OWww8pQcsl6r3O1RHJpqiybEs9D4bLaW8ubctxgWe5LW9GHweiyEIk3QaxmB4BESFmd0M
-	 JekpyMQUuRx5a98yMqQi41HxhsRtyHDBvEjzumorABdWjTZleCP1prohVD12ApqB+MXfo
-	 z2oAxbR59cnklWP5/1ils7Y0p12USxYpjP2Xss7suIl1pPe0uXQqF30O8v72uld4Z8A==
+	t=1796554335;
+	b=emLDeeYCrOsb/kjgtvfBv5XLlhKZY3ekkrlpYyi4tqpR8IcUyQ6rSbkqqIPUHcy1QRT1
+	 ydHvLgvYlRTr6W0U4UCBgy2OxPhwLg3V5i9zJ804p1mirRe0nrRKPLslBmVESedXJ9QJO
+	 LoFsBuRzYTWaXsXRSN/uCdWYrp8x5pglLlX+ZWoE1Fx9aXz2PLzhzC0djk6IqsWslaqvF
+	 W6tbBnFUxeyL7ub230+nbHjliJ+vuX6E7CI33PjcUqdoMmcgGkyBJ/m7AubMO+dc1RYhb
+	 ue+ne7d8xq09Dsmy9/knHVtsLYiITCWvP10Rvv6WzIzMV56vfb6Rwg3lLrQGAlhCx6A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554335;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=HeSxZe4u/jNi1LSBO4qO9cc0DpjYNx/smex/3zpgKlY=;
-	b=ZUmFU21yZYFK0hGtBIGtBtL8hT7Cj6h610Ex9kVOcMfKurQJlY3L1catUQfF2k82pneE
-	 eUW13ToLtdAVeX4ScxlwPdgdTZmfXL02X20aAZGQMFGqzJdfar5VoWOvOE5g5VlQ22yBB
-	 ejWWPmuiIjPNhsePZtZhDkp/EnSgPiWkU7tzZmcdveCd7N7W08NYYwW8Ho1q0wywUC7mE
-	 XXhq4xhHWfLHpyj+VQh0qPV1mnI+udiHQLfC9lvpCQ5SVVwJYU+v3uNDoHW9Pw3KFSmXX
-	 89BGgYcRFpyDMDaWa8JfqA3A6Yh5xo1TSq5RFfcbtaVCZ69LoGL67Bjkp/61s8Rew1A==
+	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
+	b=3KSKgufH4HNbLiTzUFUAf8Dr+toeR/zNnUFdhBfWnql0kPJG3rCmzdsWMFhm2OiyRDZ9
+	 AvHOPVIFuQxAePpuovwBQf+RYVLmoLVgQVHTVVu/MBr7IXez3DveESbDRtjf9zg3uLiSv
+	 dzZTXfisGZKjsAYvTPm4hjK9wcKxaNvkcxEj0kiM1llwaI0VDjamdAOHK5gTd0tF9RqDh
+	 eGim5DlSPsO6Vw+8e96xEBI9PuqsWrf6gLJbaXKmD2ixUWfVH3v+5bhYWgYmMhgCAM90C
+	 btoTsaD35tVBkGd2JjQuHW2xFyL0mcu582T/4i91yYJdr7ZV1euPSOdWc+C275bwKjw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nv4vH4Ir;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmEq5azZ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35630606A696;
-	Sun,  6 Dec 2026 10:52:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38959606A33A;
+	Sun,  6 Dec 2026 10:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nv4vH4Ir
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmEq5azZ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796554339;
-	b=ISw+Rnqe/aI8Z/LH9Jnv/L42PoY71S6hf1Cr04ACDUTUnsXdAZcQ9uvkUjd6sIcLT5RH
-	 db2C/KabV/wfSnYF80YQcgVFCP0OAoLIKKCzOfhIJvbQetrSgSIBManjqanaPD9qppioC
-	 nOCd4cL78oWI73JXFa92d6nlKShV6AqDew67kuJKiU/Ey48Y2U12cvhT2lyX7v5iP0nNB
-	 eQ2dtA/GWn/FKkQ7eJ8lVmtbAflWpg+trY1TniJhEKL2+yCNwjKJ+xoqZ5FipPR9zOTWv
-	 co2DhRbDjRgNfOktbhXGSJviXmVrBh5jDLePKQehldDY3PpfN0p+TdJyBrqGv2VyoMA==
+	t=1796554335;
+	b=2eLB4O0J+BK6sUh/nVZu4hH2ZF9kuSQF6tKZsNIs6LctG5BFrPUgQIOM/rEwH/qJcSUs
+	 FP2PSFgBeXTUuzaK4hggAlM1IAP+0pTuyPokPpp1MSf/SrbuY7jc+iEj32HnJJp4nFTbG
+	 x/noSMxyYLxCezLdSuPvx+5HlkQKQwuUfm706lKfF1y1cKqFks172uAmVYRmWkTpKJKes
+	 /YMCPS/EzBaDWcF4TTUmqRIcLZs+CcsDw6tv9tC3yXym2MHrJ2aLI8GWiJPFADCYgleM3
+	 6CWtooTKlO1UAztVoWs/sH/rN7BvkQwKMg/vkxjmrhTlueMpWE8QIAxBCJDsXnnBlXw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796554339;
+	c=relaxed/relaxed; t=1796554335;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=HeSxZe4u/jNi1LSBO4qO9cc0DpjYNx/smex/3zpgKlY=;
-	b=lHg/+Sq6egmDAmeIYMA66lCgmAjeHeW+5KqekUCW0zlq4dMNdHOpRviW1HFQpvC1ZiFf
-	 Q7XdrpMEcuxyzlNUjSGblStBRXw9/du/ByOVT53L7gT8tcOY7Ur0LyYjk5VS3E/rtYp4g
-	 zuQ1pVVAxPqoF+63Ez5nbId6cp8+tann0gvOfxeBsTUr4NNsF41mhtItKzk3Izw9QyNb1
-	 oR6W2lbI4tdU9prPoUQ6x6U9x+QTTD/fP+hYXSQzR5RViVetfSK8ev5t9ThsK+s/2VUkG
-	 +G7dB0b1MT6VBlE/93b7Q+kEEHlNeA6DwRriizaEm7ehLTOw22XGRF3wzFnDeJQb4kg==
+	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
+	b=1Y4TsTO0rKOJ52csPsXth0f3rqhK0ClrylBjUY/jEi4XkrgEBiFK05SDL7e7M1q7Dz+Z
+	 nd7EHMIyNzA1dQoRsfPD0vLrqycWCshbaoFM9Gr/qUpyzpAgXQjvbAqqorfCoTgArS8tU
+	 t327mkRekpk0fE/3Ea0KGCPMTeOqfHDu4EPg7utgMkVr7lfytD3FoPgVH5WE/00wBikd4
+	 8VdLTvs3q1+rYO7zhROAsbMstm2WuCup1l0IgFyYhyIR2FQ0mH8LFAteckSBTxgb1GqHr
+	 J5mue+8+B5njoewfXd6YrCMVzwOY2ElssUKmBoE87XCyNSY4L6xUr9sIWoDROwd9+uA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7B8601F00A15;
-	Sun,  6 Dec 2026 10:52:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5F00C1F00A07;
+	Sun,  6 Dec 2026 10:52:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796554339;
-	bh=HeSxZe4u/jNi1LSBO4qO9cc0DpjYNx/smex/3zpgKlY=;
+	s=k20260515; t=1796554335;
+	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=nv4vH4IrHqCrxfUkSI8dChr7CrWAqVLtQkc+A2XZ971IdtMTXXgYyK7JKQ0eVmw2d
-	 tAKvwJDdqwVVL5WkwkormfO/2KBaSG42L8sCJWXBd3Ml1KHUjLxl+V3PijlilHTkQ/
-	 GAUw+hHh/k0b+cqgsVCwVwUvRbBfclcqnrLIuWb9fKM9CYK9AnPl9HOont/PTl1v58
-	 Vr1Uifzvq9jNIvbF6CIdQHzhRSwY4uF9tAGJlCxF3xN/BqCMgFaWidLTjZfVeZkdyU
-	 gcsGupWSFU4EFf8deKLHSHUETrvKmA38x8SiK55rGwL+++4IHyVc10HrafEh/13dBh
-	 kdHf0THOYzupw==
+	b=RmEq5azZthS5mnn42vjYHkAeFQvPT+KC07TEMfTDNaImuq9FUZOxIusREaWdfMCou
+	 RjLiN6iKBrhPSsQD3DlWEnJA+DsWKhsp6QddZ1yCuZ5jQuFjO3mUWeEb1dUrV8hBK+
+	 a3OlWGpFtsgU1tUbHQh386ty8SH9D75nHIWtWwpryG6IxYy+XqRdGQH8cFlAQB423Q
+	 ja2qW9kFrMQjfJf8mO+nCmt+G1Qddfg7dUWNwZpxAzAo5dbOs7D9qU08pQjN8dXiPo
+	 EALvzjz4RI+1SXV8DPAOj8dpqW22Oy/7b6m3wlE/70fidtntPYVJ5TjM40oYGUa6bH
+	 PRg9lfV/GJbHQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0FB2550720;
-	Sun,  6 Dec 2026 10:52:17 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E309250711;
+	Sun,  6 Dec 2026 10:52:13 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
 To: David Heidelberg <david@ixit.cz>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
  Simon Horman <horms@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH net v3 2/3] nfc: nfcsim: stop link and works before
- unregistering digital device
-Date: Sun, 06 Dec 2026 10:52:15 -0000
-Message-ID: <20261206105215.479-3-luob87709@gmail.com>
-In-Reply-To: <20261206105215.479-1-luob87709@gmail.com>
-References: <20261206105215.479-1-luob87709@gmail.com>
+Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH net v3 1/2] nfc: rawsock: serialize SEND_SHUTDOWN and write
+ queue teardown
+Date: Sun, 06 Dec 2026 10:52:11 -0000
+Message-ID: <20261206105211.379-2-luob87709@gmail.com>
+In-Reply-To: <20261206105211.379-1-luob87709@gmail.com>
+References: <20261206105211.379-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -96,11 +95,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796554335; l=4721;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796554331; l=6253;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=rJ5J83wlp5Z79rNygt+oKO2gTygktHYY97CGg/afyDo=;
- b=PsxodhUq+tqxUMKiCqgvRAKVn9MG86eR9iukbeCxZPw6jb1A7FG7QtPaEc2c7I4gChLzDyG1f
- VzKOBsR69XvAH9I8TwrpW0ceHH3PYfeIjI3jw5hpI5etYfTn3t2Tzwp
+ bh=7kKs4me/YaEe+82gueCvQi+XZk7KKEIQ9SvaRv2+Td8=;
+ b=M2urcPniecGmuX8zoOP5l6pCUPceqWeE+U4wqLmdECCBpsSuhwC/1xPcOfXg/u4hg3Olf28Vv
+ CKxVEw4fpqDBAYCMickp07jiavUQBBas7b1b6y76WTVNBqU1g4M49r4
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -110,131 +109,169 @@ Reply-To: luob87709@gmail.com
 
 From: Bin Luo <luob87709@gmail.com>
 
-Commit 5e7b30d24a5b ("nfc: nfcsim: fix use after free during module
-unload") partially addressed a use-after-free in
-digital_send_cmd_complete() by returning early in nfcsim_recv_wq() when
-!dev->up, but it did not close the race completely: nfcsim_device_free()
-still calls nfc_digital_unregister_device() before shutting down link_in
-and stopping recv_work.
+Commit d793458c45df ("nfc: rawsock: cancel tx_work before socket
+teardown") set SEND_SHUTDOWN and called cancel_work_sync(&tx_work)
+before rawsock_write_queue_purge() in rawsock_release().
 
-While nfc_digital_unregister_device() drains and frees every pending
-struct digital_cmd from ddev->cmd_queue, nfcsim_recv_wq() can still
-wake up on an incoming frame from the peer device (or timeout) and
-invoke dev->cb() -> digital_send_cmd_complete() on the freed struct
-digital_cmd:
+However, two races remain on tx_work and sk_write_queue:
 
-  BUG: KASAN: slab-use-after-free in digital_send_cmd_complete+0x76/0xa0
-  Write of size 8 at addr ffff888007d9bb20 by task kworker/3:4/66
-  Workqueue: events nfcsim_recv_wq [nfcsim]
-  Call Trace:
-   digital_send_cmd_complete+0x76/0xa0
-   nfcsim_recv_wq+0x30a/0x6c0 [nfcsim]
-  Freed by task 64:
-   kfree+0x308/0x530
-   nfc_digital_unregister_device+0x1e9/0x2e0
-   nfcsim_device_free+0x2d/0x1c0 [nfcsim]
+1. rawsock_release() sets SEND_SHUTDOWN without holding
+   sk_write_queue.lock and purges sk_write_queue only after
+   cancel_work_sync().  Meanwhile, rawsock_data_exchange_complete()
+   checks !skb_queue_empty(&sk->sk_write_queue) without checking
+   SEND_SHUTDOWN and schedules tx_work without holding a socket
+   reference.  If an in-flight completion runs between
+   cancel_work_sync() and rawsock_write_queue_purge(), it reschedules
+   tx_work while rawsock_release() proceeds to drop the final socket
+   reference, leaving tx_work queued on a freed sock.
 
-Shut down dev->link_in and permanently stop send_work and recv_work
-with disable_delayed_work_sync() and disable_work_sync() before calling
-nfc_digital_unregister_device().  Keep dev->up = false after
-nfc_digital_unregister_device() so any digital_wq_cmd() invocation that
-races before unregister stops cmd_work still receives rc = 0 and stays
-on ddev->cmd_queue to be properly completed with -ENODEV by the drain
-loop (avoiding digital_data_exch and upper-layer callback leaks).
+2. rawsock_tx_work() checks SEND_SHUTDOWN without sk_write_queue.lock
+   and then passes skb = skb_dequeue(&sk->sk_write_queue) directly to
+   skb_get_kcov_handle(skb) and nfc_data_exchange() without checking
+   for NULL.  If rawsock_report_error() purges sk_write_queue in
+   between, skb is NULL and dereferencing it crashes.
 
-Also update nfcsim_link_recv_skb() to wake on READ_ONCE(link->shutdown)
-and check link->shutdown before validating skb, so a late recv_work
-instance cannot sleep for the full receive timeout (up to 5049 ms)
-during module unload.
+Serialize SEND_SHUTDOWN updates/checks, write-queue purging, and
+tx_work scheduling under sk->sk_write_queue.lock:
 
-Triggered in QEMU KVM without kernel delay injection while unloading
-nfcsim during active LLCP traffic, and verified fixed across 200 nfcsim
-load/unload cycles with KASAN, LOCKDEP, and DEBUG_OBJECTS enabled
-(zero warnings, zero stalls).
+- In rawsock_release(), set SEND_SHUTDOWN and purge sk_write_queue
+  under sk_write_queue.lock before calling cancel_work_sync().
+- In rawsock_data_exchange_complete() and rawsock_sendmsg(), refuse to
+  enqueue or schedule tx_work once SEND_SHUTDOWN is set.
+- In rawsock_tx_work(), check SEND_SHUTDOWN and dequeue skb under
+  sk_write_queue.lock, returning cleanly if the queue is empty.
+- In rawsock_report_error(), record sk->sk_err with WRITE_ONCE() before
+  acquiring sk_write_queue.lock so any waiters woken by sock_wfree()
+  during queue purging observe the NFC error rather than -EPIPE, then
+  call sk_error_report() after unlocking.
 
-Fixes: 5e7b30d24a5b ("nfc: nfcsim: fix use after free during module unload")
-Fixes: 204bddcb508f ("NFC: nfcsim: Make use of the Digital layer")
+Fixes: d793458c45df ("nfc: rawsock: cancel tx_work before socket teardown")
+Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
 Changes in v3:
-- Keep dev->up = false after nfc_digital_unregister_device() so
-  in-flight digital_wq_cmd() requests are not silently dropped without
-  invoking cmd_cb().
-- Make nfcsim_link_recv_skb() wake on READ_ONCE(link->shutdown) (set
-  via WRITE_ONCE() in nfcsim_link_shutdown()) and return -ENODEV
-  immediately so disable_work_sync(&dev->recv_work) cannot stall for a
-  full receive timeout.
+- In rawsock_report_error(), write sk->sk_err with WRITE_ONCE() before
+  acquiring sk_write_queue.lock so waiters woken by sock_wfree() during
+  write-queue purging see the NFC error instead of -EPIPE.
+- Drop the inaccurate rawsock_release() mention from the race 2
+  description and fix the second Fixes tag to 23b7869c0fd0.
 - Normalize From:/Signed-off-by: author metadata.
 
 Changes in v2:
-- Resend cleanly via b4 web relay and include all three NFC teardown
-  fixes as a threaded series.
+- Resend cleanly via b4 web relay and include both dependent rawsock
+  patches as a threaded series.
 
- drivers/nfc/nfcsim.c | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ net/nfc/rawsock.c | 46 +++++++++++++++++++++++++++++++---------------
+ 1 file changed, 31 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/nfc/nfcsim.c b/drivers/nfc/nfcsim.c
-index f8e5c4d..a4e653a 100644
---- a/drivers/nfc/nfcsim.c
-+++ b/drivers/nfc/nfcsim.c
-@@ -116,7 +116,7 @@ static void nfcsim_link_shutdown(struct nfcsim_link *link)
+diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
+index f7d7a59..2fa0f05 100644
+--- a/net/nfc/rawsock.c
++++ b/net/nfc/rawsock.c
+@@ -34,25 +34,25 @@ static void nfc_sock_unlink(struct nfc_sock_list *l, struct sock *sk)
+ 	write_unlock(&l->lock);
+ }
+ 
+-static void rawsock_write_queue_purge(struct sock *sk)
++static void __rawsock_write_queue_purge(struct sock *sk)
  {
- 	mutex_lock(&link->lock);
+ 	pr_debug("sk=%p\n", sk);
  
--	link->shutdown = 1;
-+	WRITE_ONCE(link->shutdown, 1);
- 	link->mode = NFCSIM_MODE_NONE;
+-	spin_lock_bh(&sk->sk_write_queue.lock);
+ 	__skb_queue_purge(&sk->sk_write_queue);
+ 	nfc_rawsock(sk)->tx_work_scheduled = false;
+-	spin_unlock_bh(&sk->sk_write_queue.lock);
+ }
  
- 	mutex_unlock(&link->lock);
-@@ -131,7 +131,8 @@ static struct sk_buff *nfcsim_link_recv_skb(struct nfcsim_link *link,
- 	struct sk_buff *skb;
- 
- 	rc = wait_event_interruptible_timeout(link->recv_wait,
--					      link->cond,
-+					      link->cond ||
-+					      READ_ONCE(link->shutdown),
- 					      msecs_to_jiffies(timeout));
- 
- 	mutex_lock(&link->lock);
-@@ -144,13 +145,13 @@ static struct sk_buff *nfcsim_link_recv_skb(struct nfcsim_link *link,
- 		goto done;
- 	}
- 
--	if (!skb || link->rf_tech != rf_tech || link->mode = mode) {
--		rc = -EINVAL;
-+	if (link->shutdown) {
-+		rc = -ENODEV;
- 		goto done;
- 	}
- 
--	if (link->shutdown) {
--		rc = -ENODEV;
-+	if (!skb || link->rf_tech != rf_tech || link->mode = mode) {
-+		rc = -EINVAL;
- 		goto done;
- 	}
- 
-@@ -411,14 +412,14 @@ static struct nfcsim *nfcsim_device_new(struct nfcsim_link *link_in,
- 
- static void nfcsim_device_free(struct nfcsim *dev)
+ static void rawsock_report_error(struct sock *sk, int err)
  {
--	nfc_digital_unregister_device(dev->nfc_digital_dev);
-+	nfcsim_link_shutdown(dev->link_in);
+ 	pr_debug("sk=%p err=%d\n", sk, err);
  
--	dev->up = false;
-+	disable_delayed_work_sync(&dev->send_work);
-+	disable_work_sync(&dev->recv_work);
++	WRITE_ONCE(sk->sk_err, -err);
++	spin_lock_bh(&sk->sk_write_queue.lock);
+ 	sk->sk_shutdown = SHUTDOWN_MASK;
+-	sk->sk_err = -err;
+-	sk_error_report(sk);
++	__rawsock_write_queue_purge(sk);
++	spin_unlock_bh(&sk->sk_write_queue.lock);
  
--	nfcsim_link_shutdown(dev->link_in);
-+	nfc_digital_unregister_device(dev->nfc_digital_dev);
+-	rawsock_write_queue_purge(sk);
++	sk_error_report(sk);
+ }
  
--	cancel_delayed_work_sync(&dev->send_work);
--	cancel_work_sync(&dev->recv_work);
-+	dev->up = false;
+ static int rawsock_release(struct socket *sock)
+@@ -73,9 +73,11 @@ static int rawsock_release(struct socket *sock)
+ 		 * before the socket is orphaned to avoid a race where
+ 		 * rawsock_tx_work runs after the NCI device has been freed.
+ 		 */
++		spin_lock_bh(&sk->sk_write_queue.lock);
+ 		sk->sk_shutdown |= SEND_SHUTDOWN;
++		__rawsock_write_queue_purge(sk);
++		spin_unlock_bh(&sk->sk_write_queue.lock);
+ 		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
+-		rawsock_write_queue_purge(sk);
+ 	}
  
- 	nfc_digital_free_device(dev->nfc_digital_dev);
+ 	sock_orphan(sk);
+@@ -168,7 +170,8 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
+ 		goto error_skb;
  
+ 	spin_lock_bh(&sk->sk_write_queue.lock);
+-	if (!skb_queue_empty(&sk->sk_write_queue))
++	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
++	    !skb_queue_empty(&sk->sk_write_queue))
+ 		schedule_work(&nfc_rawsock(sk)->tx_work);
+ 	else
+ 		nfc_rawsock(sk)->tx_work_scheduled = false;
+@@ -195,12 +198,20 @@ static void rawsock_tx_work(struct work_struct *work)
+ 
+ 	pr_debug("sk=%p target_idx=%u\n", sk, target_idx);
+ 
++	spin_lock_bh(&sk->sk_write_queue.lock);
+ 	if (sk->sk_shutdown & SEND_SHUTDOWN) {
+-		rawsock_write_queue_purge(sk);
++		__rawsock_write_queue_purge(sk);
++		spin_unlock_bh(&sk->sk_write_queue.lock);
+ 		return;
+ 	}
+ 
+-	skb = skb_dequeue(&sk->sk_write_queue);
++	skb = __skb_dequeue(&sk->sk_write_queue);
++	if (!skb) {
++		nfc_rawsock(sk)->tx_work_scheduled = false;
++		spin_unlock_bh(&sk->sk_write_queue.lock);
++		return;
++	}
++	spin_unlock_bh(&sk->sk_write_queue.lock);
+ 	kcov_remote_start_common(skb_get_kcov_handle(skb));
+ 
+ 	sock_hold(sk);
+@@ -239,14 +250,19 @@ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ 	}
+ 
+ 	spin_lock_bh(&sk->sk_write_queue.lock);
+-	__skb_queue_tail(&sk->sk_write_queue, skb);
+-	if (!nfc_rawsock(sk)->tx_work_scheduled) {
+-		schedule_work(&nfc_rawsock(sk)->tx_work);
+-		nfc_rawsock(sk)->tx_work_scheduled = true;
++	if (sk->sk_shutdown & SEND_SHUTDOWN) {
++		rc = -EPIPE;
++		kfree_skb(skb);
++	} else {
++		__skb_queue_tail(&sk->sk_write_queue, skb);
++		if (!nfc_rawsock(sk)->tx_work_scheduled) {
++			schedule_work(&nfc_rawsock(sk)->tx_work);
++			nfc_rawsock(sk)->tx_work_scheduled = true;
++		}
+ 	}
+ 	spin_unlock_bh(&sk->sk_write_queue.lock);
+ 
+-	return len;
++	return rc ? : len;
+ }
+ 
+ static int rawsock_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
 -- 
 2.43.0
 
