@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796573157;
-	b=XsRrLEMHhKk9NLurpaVx6jP5Fyk/M0ukO//IHfTLAgPUk1d1EJw+w4EhPxyG3jelJB3l
-	 YhfL/+vAancfCC81xZE3DkfHgE2+f6X8PAe1RzHhzb5VRu5oVGtHBfZ0JKXua7CnrPvty
-	 0oYhPQpXHU+UJIXpk5Q9zQVhcj4oUexbtKAuMWCJVpUdakgD8UGbjL97fY48wTX2pnOjN
-	 fDobI+L46Uvs4uQgX41Xc8B4oXp94QK6raFnCWyYc6aDOGpbMMwVj+WK6fK6Sv6rtwn6X
-	 lvV7HBqqqZfREp8qurOAbtEep46A7ugbmh0iR+RuKztY8v6nMyKyH43eMSadFppP/TA==
+	t=1796573192;
+	b=QjJKUdYW6marT6I/LTrJ5LqMTXLleG5RX1EOVsZs8i8Sx70+jrsus16/s8HHsJ81e4sX
+	 UL0a5MLpfS8IoTK4yC0VxdR3Ngv0xa8fOxFPpnxgcReb4LMUno3Jj3IFIziS/q4nCIm6E
+	 yEICr+/JDB75zNxm5qGxI6EUQFJaLO94UiVFFEgaLm3PwotH9gQIBl2ai96ovVeTyb1r5
+	 nX9muuaEnF4JxiOZ4S3Y7JErYxbjCKeN9x+DsmkTot24GLzLT1Ghgjius57yWgGaQWqzY
+	 ztvtIJaaBCECDKCz8ceLdND5n8vcodK22FL99Z4/V/yyRvGmcwOs79rj948qNeXS8vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796573157;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=INeA20nGWS0AqqWHZqaJHxt2/W1JqEyUcFeY/G0seR8=;
-	b=DhIzattPgCJCStlyHkvgv9FxjYop5ToYYp5ULHD0xICq6zf6oW4dA/L7XzWoOO8MbwbC
-	 Lgy8rVUzrfXhtXqBHVaP2/OBiL7InVPuVPK5NOoGGG1oPmzB4GfBNpHtewfogWHfQ6SlD
-	 O193pkLYJ/rtSbqJZUcdfOO2uG63RzSyegFbKUx+3AjfdB+AnLjId81UzKKfuyKPhobjE
-	 U9pinWi5ydJL2jxMHhnFSoJj3U+hlPBjW+CQZfZw0B3ldzztFm6ZoRdyGvMbC+DLLraAc
-	 3pP0k4ABWLSWUyE551UBBCKtOJ4BIg+NRA3Ama4P7Z/SAec2e0BDEe2Op4HjHAoqp9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796573192;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2lXt9agc4x9yMbCXgjcy05t62LwtEfKaoEYR+rRG0Ww=;
+	b=QgrvXh3GRvOOrQ1PX2hJBIjr8IaY7D2yPfksBOe11Gz61MX4J490UMcCiLdi3X2IW6wm
+	 +zm+27MVMiNqUzfPs5SUmi8CncgkMu2qDuy4btKgOgT1IOGywEO7uCtNy5by1F8WVOIOY
+	 DMpH4uLLGo3OKIRAQiqTauG9QMET/mB7DLdXULEmOElHJIf8tysjV6UI72582vJV6Gg2w
+	 XVwyeYf7BbdR/Fu1E2YyILvp6tI3nmkf/vc5WS6l5RTCDcTxKPcgm4nvWO+534T9RFwQ9
+	 wmEnR/YUKkqHIZ9JYf88L8AETtJKjwysUr69M1kGlvohO7HUDGSEv8g+RPgYtEVhMBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 377F7606A31F;
-	Sun,  6 Dec 2026 16:05:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 377F7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IeMhLJm8;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E77606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:06:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3E77606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IeMhLJm8
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso22483395e9.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:06:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=INeA20nGWS
-	0AqqWHZqaJHxt2/W1JqEyUcFeY/G0seR8=; b=LZO7NZJRbO9HLspb7aO7lMQAGi
-	r1cs37CkOFyVRY9BrufBbQf9s5LjOscsPmELRtbaDQJpMdnIjnL3xx7s6/AThYnD
-	oX4YtGceDDgrRXOxH6pIZSL6h0bg2rUZODssFUYTl24zeEcqhlrsRUpKLP5Jy0hK
-	ZRCBsUwp9wbiiJaXg=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAW3JLXhxVrs0sAAA--.242S2;
-	Mon, 07 Dec 2026 00:05:44 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Sean Young <sean@mess.org>,
-	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2] media: ir_toy: fix urb resubmission on transmit
-Date: Mon,  7 Dec 2026 00:05:42 +0800
-Message-Id: <20261206160542.17553-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1796573190; x=1797177990; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2lXt9agc4x9yMbCXgjcy05t62LwtEfKaoEYR+rRG0Ww=;
+        b=IeMhLJm8L5W1F43hs6KgwURi84onWsHtDp4jggLtPWKKFNaKeMPkyYhSA9PoZ6ny0f
+         70hwCg2XKYiD7Ao80zgruaAvIWQHqXuhxti/9+OJLYbEWi2W956rdeQ/ZUm3Tl/bhMiN
+         c6Bn7Ue3fgYcSOTUXZ2F4f8TgYbe5g9Y8ymBEMHF9DzcWizAyJFdpRbBJG3GMhwOGQUb
+         rt8KNDW1Ilo8vQZXeLVjReu317nq5J7iwCq86h4nnX7k52X2357dTxUpLLM2zgqmIQy1
+         4VV362U7xt5QXvMLtsuzTQd3c4lpwU21GjjK/Wjt5VhYJGWo0D0ynfCmIGZVB2WMti9Z
+         0Dog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796573190; x=1797177990;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2lXt9agc4x9yMbCXgjcy05t62LwtEfKaoEYR+rRG0Ww=;
+        b=jNJCVDCr9xSnG8yzgBfEKwScZ+7OldNIlcSq/NSrwbkYy5xNAC8/zYhCNdFyVmsKox
+         qMBuzwRl5Ey4SuJ5z9472SX69c1feoyXQ/0OBI58HYbcsjEfd+QWX84M4dcmIrIpng28
+         oAR5XSqIy4DCPr0QCj4C8TIH4eTnrZKKCmHyqIkI1VDp0H6UlYPL8e8qoZ3atWptJv1d
+         OMYLb0EPVKVN16hUxV4DlGwZRAOU1grHCIRXaNsqNMncIe4NhauAoK9jYr80wKoURQH6
+         yVdQxnSxSeZTeOoqHYdZ8XUsw/P08RQYvQEh4OPEPVnLr1rz0UjxJOAenjNINOeQfSZE
+         MOAg==
+X-Gm-Message-State: APuU4Z/nSmNccRnLpzGx3v/cLjVUnwR5pTP3yj+g8xEp/9Uj/Oaw+Q4f
+	DeIF+RLTv/MqoNJLmXOMNbwlGg3QdpPPKSo9hIspfvpTji2B/DFCD5N7
+X-Gm-Gg: AZFdTZeCk29F/WAu7a7tTvRnyxj5PDzLhdK4wQFvhr2FRMvPYCn5wJVNhONeayTdT9E
+	JJIEislc9xpgRAuekgofGqtfHRhq6m3bsyVqI0uG5c303TaA/fCEJbqhUn+6iaM4g1UkPiktpvk
+	2HIyV2VYJTr4zLsfRxXULQgsn0ofLxcK2Le1lPmTA5Rb7BeFDd+LiSh5ntubtmwtgVDKVJWSkfX
+	8xan5HHB/9o5eC+Jo+9dLlqdcM8kFuMJbbrtYIJBaCyKHJD993GQ2blxJ8rsA3YmqB0THb/ZKdd
+	UNiWkP4HBTMFL7PmJHNd+kvvRFIx5k1GqqEGo8+biEGQd3nauj62d49/SYy6JrE+Z0KpRJ9DVB5
+	p7PdyMr0hpTHaG6ZVXhqBUxHxVa3kQKvIzM4lrKr+tm5DUcgHnKcmfIcT9WYvxl11G83PThflAI
+	dBJIF5PI1KcbY5xakjVDqNec6qJFv7WLqp9q/nPmoQrdPd/SL7PrrphpEDhU2yqYIj+yOrLfITP
+	mzIsZDbUewiQX96fHW2eAplN6mI+d1KWALD5y2/g6DU9QTyME7aIkF2m6q5tpryGLlmjO/Um55J
+	kUNn7KfmvMUmy2xVoiVp24aD+P3lz2r67on35GCR+8y3h/3T8xLl5qMWZ4H8tN2PkFb9/GLXz+g
+	=
+X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bbeb8ae760mr146565475e9.22.1796573190143;
+        Sun, 06 Dec 2026 08:06:30 -0800 (PST)
+Received: from ?IPV6:2a0d:e487:419d:c934:db1f:58a0:980:8f76? ([2a0d:e487:419d:c934:db1f:58a0:980:8f76])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm408022845e9.1.2026.12.06.08.06.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 08:06:29 -0800 (PST)
+Message-ID: <48cb7d1c-bf33-4c7c-ad9c-4c5ad54a70bf@gmail.com>
+Date: Sun, 6 Dec 2026 17:06:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,232 +91,291 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [libc-coord] [PATCH v9 14/14] selftests/futex: Expand for
+ get_robust_list2()
+To: libc-coord@lists.openwall.com, =?UTF-8?Q?Andr=C3=A9_Almeida?=
+ <andrealmeid@igalia.com>, Ingo Molnar <mingo@redhat.com>,
+ Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>,
+ Davidlohr Bueso <dave@stgolabs.net>, Arnd Bergmann <arnd@arndb.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>,
+ Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-api@vger.kernel.org, kernel-dev@igalia.com
+References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
+ <20261204-tonyk-robust_futex-v9-14-743d68d488b5@igalia.com>
+Content-Language: en-US
+From: Gabriel Ravier <gabravier@gmail.com>
+In-Reply-To: <20261204-tonyk-robust_futex-v9-14-743d68d488b5@igalia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkAW3JLXhxVrs0sAAA--.242S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3GFy5XFyfGFWxZFW8Cr4rZrb_yoWxAw1xpa
-	yqqayakF4DXr1UJrnrAr40qrWY9a1kX34DK3yYg398JFnrGr1kXa48K34Fqr4DJrZrCry2
-	yr15tFW3KF1UCw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Fb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
-	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
-	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY
-	1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_JwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4
-	IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1r
-	MI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJV
-	WUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
-	6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcS
-	sGvfC2KfnxnUUI43ZEXa7IUYoxRPUUUUU==
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUTD2sVd14HRwAAsM
 
-The driver uses a single out urb for commands and tx data.  A command is
-completed by a response on the in endpoint, but that response does not
-guarantee that the out urb has been given back by the host controller.
-The in endpoint handler also submits tx chunks directly.
+On 12/4/26 5:15 PM, André Almeida wrote:
+> Reuse the same selftest for the original set_robust_list() syscall for
+> the new set_robust_list2() syscall. Use kselftest variants feature to
+> run the relevant tests for both interfaces. Create a new test case to
+> get different lists from the same task.
+> 
+> Signed-off-by: André Almeida <andrealmeid@igalia.com>
+> ---
+>   .../selftests/futex/functional/robust_list.c       | 157 ++++++++++++++++++---
+>   1 file changed, 136 insertions(+), 21 deletions(-)
+> 
+> diff --git a/tools/testing/selftests/futex/functional/robust_list.c b/tools/testing/selftests/futex/functional/robust_list.c
+> index 8723f8a3606c..143e36473539 100644
+> --- a/tools/testing/selftests/futex/functional/robust_list.c
+> +++ b/tools/testing/selftests/futex/functional/robust_list.c
+> @@ -51,6 +51,7 @@
+>   
+>   #ifndef SYS_set_robust_list2
+>   # define SYS_set_robust_list2 473
+> +# define SYS_get_robust_list2 474
+>   
+>   #define FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY	0x1
+>   #define FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY	0x2
+> @@ -109,6 +110,12 @@ static int robust_list2_get_list_limit(void)
+>   	return limit;
+>   }
+>   
+> +static int get_robust_list2(int pid, struct robust_list_head **head,
+> +			    unsigned int index, unsigned int flags)
+> +{
+> +	return syscall(SYS_get_robust_list2, pid, head, index, flags);
+> +}
+> +
+>   static bool robust_list2_support(void)
+>   {
+>   	if (robust_list2_get_list_limit() == -1)
+> @@ -230,6 +237,23 @@ static int modify_list(struct robust_list_head *head, int index)
+>   	return set_robust_list2(head, index, 0);
+>   }
+>   
+> +static int get_list(pid_t pid, struct robust_list_head **head, bool robust2, int index)
+> +{
+> +	int ret;
+> +
+> +	if (!robust2) {
+> +		size_t len_ptr;
+> +
+> +		ret = get_robust_list(pid, head, &len_ptr);
+> +		if (sizeof(**head) != len_ptr)
+> +			return -EINVAL;
+> +
+> +		return ret;
+> +	}
+> +
+> +	return get_robust_list2(pid, head, index, 0);
+> +}
+> +
+>   /*
+>    * A basic (and incomplete) mutex lock function with robustness
+>    */
+> @@ -431,40 +455,45 @@ TEST(test_set_robust_list2_inval)
+>   /*
+>    * Test get_robust_list with pid = 0, getting the list of the running thread
+>    */
+> -TEST(test_get_robust_list_self)
+> +TEST_F(robust_api, test_get_robust_list_self)
+>   {
+>   	struct robust_list_head head, head2, *get_head;
+> -	size_t head_size = sizeof(head), len_ptr;
+> -	int ret;
+> +	bool robust2 = variant->robust2;
+> +	int ret, index = 0;
+>   
+> -	ret = set_robust_list(&head, head_size);
+> -	ASSERT_EQ(ret, 0);
+> +	ret = set_list(&head, robust2, 0);
+> +	ASSERT_GE(ret, 0);
+>   
+> -	ret = get_robust_list(0, &get_head, &len_ptr);
+> +	ret = get_list(0, &get_head, robust2, 0);
+>   	ASSERT_EQ(ret, 0);
+>   	ASSERT_EQ(get_head, &head);
+> -	ASSERT_EQ(head_size, len_ptr);
+>   
+> -	ret = set_robust_list(&head2, head_size);
+> -	ASSERT_EQ(ret, 0);
+> +	ret = set_list(&head2, robust2, &index);
+> +	ASSERT_GE(ret, 0);
+>   
+> -	ret = get_robust_list(0, &get_head, &len_ptr);
+> +	ret = get_list(0, &get_head, robust2, index);
+>   	ASSERT_EQ(ret, 0);
+>   	ASSERT_EQ(get_head, &head2);
+> -	ASSERT_EQ(head_size, len_ptr);
+>   }
+>   
+> +struct child_arg_struct {
+> +	struct robust_list_head *head;
+> +	bool robust2;
+> +};
+> +
+>   static int child_list(void *arg)
+>   {
+>   	struct child_args *cargs = arg;
+>   	struct __test_metadata *_metadata = cargs->_metadata;
+> -	struct robust_list_head *head = cargs->arg;
+> +	struct child_arg_struct *child_arg = (struct child_arg_struct *) cargs->arg;
+> +	struct robust_list_head *head = child_arg->head;
+> +	bool robust2 = child_arg->robust2;
+>   	int ret;
+>   
+>   	free(cargs);
+>   
+> -	ret = set_robust_list(head, sizeof(*head));
+> -	ASSERT_EQ(ret, 0)
+> +	ret = set_list(head, robust2, 0);
+> +	ASSERT_GE(ret, 0)
+>   		TH_LOG("set_robust_list error");
+>   
+>   	/*
+> @@ -484,23 +513,25 @@ static int child_list(void *arg)
+>    * parent
+>    *   2) the child thread still alive when we try to get the list from it
+>    */
+> -TEST(test_get_robust_list_child)
+> +TEST_F(robust_api, test_get_robust_list_child)
+>   {
+>   	struct robust_list_head head, *get_head;
+> +	bool robust2 = variant->robust2;
+> +	struct child_arg_struct child = {.robust2 = robust2, .head = &head};
+>   	int ret, wstatus;
+> -	size_t len_ptr;
+>   	pid_t tid;
+>   
+> +
+>   	ret = pthread_barrier_init(&barrier, NULL, 2);
+>   	ret = pthread_barrier_init(&barrier2, NULL, 2);
+>   	ASSERT_EQ(ret, 0);
+>   
+> -	tid = create_child(_metadata, &child_list, &head);
+> +	tid = create_child(_metadata, &child_list, &child);
+>   	ASSERT_NE(tid, -1);
+>   
+>   	pthread_barrier_wait(&barrier);
+>   
+> -	ret = get_robust_list(tid, &get_head, &len_ptr);
+> +	ret = get_list(tid, &get_head, robust2, 0);
+>   	ASSERT_EQ(ret, 0);
+>   	ASSERT_EQ(&head, get_head);
+>   
+> @@ -1050,9 +1081,9 @@ static int child_lock_holder32(void *arg)
+>   	struct child_args *cargs = arg;
+>   	struct lock_struct32 *locks = cargs->arg;
+>   	struct __test_metadata *_metadata = cargs->_metadata;
+> -	struct robust_list_head32 *head;
+> +	struct robust_list_head32 *head, *head_ptr;
+>   	pid_t tid = gettid();
+> -	int i, ret;
+> +	int i, ret, index;
+>   
+>   	head = mmap((void *)0x10000, sizeof(*head), PROT_READ | PROT_WRITE,
+>   		    MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+> @@ -1065,10 +1096,15 @@ static int child_lock_holder32(void *arg)
+>   	head->list.next = (uint32_t)(uintptr_t) &head->list;
+>   	head->list_op_pending = (uint32_t)(uintptr_t) NULL;
+>   
+> -	ret = set_robust_list2((struct robust_list_head *) head, 0,
+> +	index = set_robust_list2((struct robust_list_head *) head, 0,
+>   				FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY |
+>   				FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY);
+> +	ASSERT_GE(index, 0);
+> +
+> +	/* Test get list */
+> +	ret = get_robust_list2(0, (struct robust_list_head **)&head_ptr, index, 0);
+>   	ASSERT_GE(ret, 0);
+> +	ASSERT_EQ(head, head_ptr);
+>   
+>   	/*
+>   	 * Take all the locks and insert them in the list
+> @@ -1181,4 +1217,83 @@ TEST(test_32bit_lists)
+>   	munmap(locks, sizeof(*locks) * CHILD_NR);
+>   }
+>   
+> +/*
+> + * Test setting and getting multiple head lists
+> + */
+> +TEST(set_and_get_robust2)
+> +{
+> +	struct robust_list_head *head = NULL, *heads;
+> +	int list_limit, ret, *index, i, j;
+> +
+> +	if (!robust_list2_support()) {
+> +		SKIP(return, "robust_list2 not supported\n");
+> +		return;
+> +	}
+> +
+> +	list_limit = robust_list2_get_list_limit();
+> +	ASSERT_GT(list_limit, 1);
+> +
+> +	heads = malloc(list_limit * sizeof(*heads));
+> +	ASSERT_NE(heads, NULL);
+> +
+> +	index = malloc(list_limit * sizeof(*index));
+> +	ASSERT_NE(index, NULL);
+> +
+> +	/*
+> +	 * Insert various elements into the lists
+> +	 */
+> +	for (i = 0; i < list_limit; i++) {
+> +		ret = set_list(&heads[i], true, &index[i]);
+> +		ASSERT_GE(ret, 0);
+> +		ASSERT_EQ(i, index[i]);
+> +	}
+> +
+> +	for (i = 0; i < list_limit; i++) {
+> +		ret = get_list(0, &head, true, index[i]);
+> +		ASSERT_EQ(ret, 0);
+> +		ASSERT_EQ(head, &heads[i]);
+> +	}
+> +
+> +	/*
+> +	 * Modify the list, adding the elements in the other ordering
+> +	 */
+> +	for (i = 0, j = list_limit; i < list_limit; i++, j--) {
+> +		ret = modify_list(&heads[j], index[i]);
 
-So when the device delays an out transfer, for example by NAKing it, the
-driver can submit the out urb while it is still active.  usb_submit_urb()
-rejects this with a warning and -EBUSY; the transmission then fails and
-the driver tries to reset an already confused device.
+Accesses heads[list_limit] (off-by-one heap hosing) and never heads[0]
 
-Track whether the out urb is in flight and serialize it with the state
-machine, since a completion can run in interrupt context.  A tx chunk
-requested while the urb is busy is submitted from the out completion
-instead, and a command waits for the urb to be idle before reusing it.
-
-Fixes: 261463dbc34f ("media: rc: add support for Infrared Toy and IR Droid devices")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
-This was found with syzkaller against a virtual USB IR Toy device.  The
-warning was observed on 7.3.5, and the code is unchanged in v7.4-rc5 and
-media-committers next.
-
-The change was compile-tested with CONFIG_IR_TOY=y only.
-
-Changes in v2:
-  Do not use urb->hcpriv to decide whether the out urb is busy: it is a
-  host controller private field, some controllers never set it and dwc2
-  clears it before the completion runs.  Track the state in the driver
-  and serialize the in handler, the out completion and the command path
-  with a spinlock; only submit a deferred chunk after a successful
-  completion, and abort the transfer on an out urb error.
-
- drivers/media/rc/ir_toy.c | 95 +++++++++++++++++++++++++++++----------
- 1 file changed, 72 insertions(+), 23 deletions(-)
-
-diff --git a/drivers/media/rc/ir_toy.c b/drivers/media/rc/ir_toy.c
-index 58b23d08a897..8b75dc206318 100644
---- a/drivers/media/rc/ir_toy.c
-+++ b/drivers/media/rc/ir_toy.c
-@@ -68,6 +68,9 @@ struct irtoy {
- 
- 	void *tx_buf;
- 	uint tx_len;
-+	uint tx_pending;	/* chunk to send once urb_out is idle */
-+	spinlock_t lock;	/* protects state, tx_* and urb_out submission */
-+	bool urb_out_busy;
- 
- 	uint emitted;
- 	uint hw_version;
-@@ -77,6 +80,29 @@ struct irtoy {
- 	char phys[64];
- };
- 
-+/* Caller must hold irtoy->lock. */
-+static void irtoy_tx_submit(struct irtoy *irtoy, uint len)
-+{
-+	int err;
-+
-+	memcpy(irtoy->out, irtoy->tx_buf, len);
-+	irtoy->urb_out->transfer_buffer_length = len;
-+	irtoy->urb_out_busy = true;
-+
-+	err = usb_submit_urb(irtoy->urb_out, GFP_ATOMIC);
-+	if (err) {
-+		dev_err(irtoy->dev, "fail to submit tx buf urb: %d\n", err);
-+		irtoy->urb_out_busy = false;
-+		irtoy->tx_pending = 0;
-+		irtoy->state = STATE_IRDATA;
-+		complete(&irtoy->command_done);
-+		return;
-+	}
-+
-+	irtoy->tx_buf += len;
-+	irtoy->tx_len -= len;
-+}
-+
- static void irtoy_response(struct irtoy *irtoy, u32 len)
- {
- 	switch (irtoy->state) {
-@@ -164,8 +190,8 @@ static void irtoy_response(struct irtoy *irtoy, u32 len)
- 		} else {
- 			// send next part of tx buffer
- 			uint space = irtoy->in[0];
-+			unsigned long flags;
- 			uint buf_len;
--			int err;
- 
- 			if (len != 1 || space > MAX_PACKET || space == 0) {
- 				dev_dbg(irtoy->dev, "packet length expected: %*phN\n",
-@@ -175,22 +201,14 @@ static void irtoy_response(struct irtoy *irtoy, u32 len)
- 
- 			buf_len = min(space, irtoy->tx_len);
- 
--			dev_dbg(irtoy->dev, "remaining:%u sending:%u\n",
--				irtoy->tx_len, buf_len);
--
--			memcpy(irtoy->out, irtoy->tx_buf, buf_len);
--			irtoy->urb_out->transfer_buffer_length = buf_len;
--			err = usb_submit_urb(irtoy->urb_out, GFP_ATOMIC);
--			if (err != 0) {
--				dev_err(irtoy->dev, "fail to submit tx buf urb: %d\n",
--					err);
--				irtoy->state = STATE_IRDATA;
--				complete(&irtoy->command_done);
--				break;
-+			spin_lock_irqsave(&irtoy->lock, flags);
-+			if (irtoy->state == STATE_TX) {
-+				if (irtoy->urb_out_busy)
-+					irtoy->tx_pending = buf_len;
-+				else
-+					irtoy_tx_submit(irtoy, buf_len);
- 			}
--
--			irtoy->tx_buf += buf_len;
--			irtoy->tx_len -= buf_len;
-+			spin_unlock_irqrestore(&irtoy->lock, flags);
- 		}
- 		break;
- 	}
-@@ -199,13 +217,27 @@ static void irtoy_response(struct irtoy *irtoy, u32 len)
- static void irtoy_out_callback(struct urb *urb)
- {
- 	struct irtoy *irtoy = urb->context;
-+	unsigned long flags;
- 
--	if (urb->status == 0) {
--		if (irtoy->state == STATE_COMMAND_NO_RESP)
--			complete(&irtoy->command_done);
--	} else {
-+	if (urb->status != 0)
- 		dev_warn(irtoy->dev, "out urb status: %d\n", urb->status);
-+
-+	spin_lock_irqsave(&irtoy->lock, flags);
-+	irtoy->urb_out_busy = false;
-+
-+	if (urb->status != 0) {
-+		irtoy->tx_pending = 0;
-+		if (irtoy->state == STATE_TX)
-+			irtoy->state = STATE_IRDATA;
-+	} else if (irtoy->state == STATE_COMMAND_NO_RESP) {
-+		complete(&irtoy->command_done);
-+	} else if (irtoy->tx_pending && irtoy->state == STATE_TX) {
-+		uint len = irtoy->tx_pending;
-+
-+		irtoy->tx_pending = 0;
-+		irtoy_tx_submit(irtoy, len);
- 	}
-+	spin_unlock_irqrestore(&irtoy->lock, flags);
- }
- 
- static void irtoy_in_callback(struct urb *urb)
-@@ -236,22 +268,37 @@ static void irtoy_in_callback(struct urb *urb)
- static int irtoy_command(struct irtoy *irtoy, const u8 *cmd, int cmd_len,
- 			 enum state state)
- {
-+	unsigned long flags;
- 	int err;
- 
-+	/* the in endpoint can complete the command before urb_out is idle */
-+	usb_kill_urb(irtoy->urb_out);
-+
- 	init_completion(&irtoy->command_done);
- 
-+	spin_lock_irqsave(&irtoy->lock, flags);
-+	irtoy->tx_pending = 0;
- 	irtoy->state = state;
--
- 	memcpy(irtoy->out, cmd, cmd_len);
- 	irtoy->urb_out->transfer_buffer_length = cmd_len;
-+	irtoy->urb_out_busy = true;
-+	err = usb_submit_urb(irtoy->urb_out, GFP_ATOMIC);
-+	if (err) {
-+		irtoy->urb_out_busy = false;
-+		irtoy->state = STATE_IRDATA;
-+	}
-+	spin_unlock_irqrestore(&irtoy->lock, flags);
- 
--	err = usb_submit_urb(irtoy->urb_out, GFP_KERNEL);
--	if (err != 0)
-+	if (err)
- 		return err;
- 
- 	if (!wait_for_completion_timeout(&irtoy->command_done,
- 					 msecs_to_jiffies(TIMEOUT))) {
- 		usb_kill_urb(irtoy->urb_out);
-+		spin_lock_irqsave(&irtoy->lock, flags);
-+		irtoy->tx_pending = 0;
-+		irtoy->state = STATE_IRDATA;
-+		spin_unlock_irqrestore(&irtoy->lock, flags);
- 		return -ETIMEDOUT;
- 	}
- 
-@@ -409,6 +456,8 @@ static int irtoy_probe(struct usb_interface *intf,
- 	if (!irtoy)
- 		return -ENOMEM;
- 
-+	spin_lock_init(&irtoy->lock);
-+
- 	err = -ENOMEM;
- 	irtoy->in = kmalloc(MAX_PACKET,  GFP_KERNEL);
- 	if (!irtoy->in)
--- 
-2.34.1
+> +		ASSERT_EQ(ret, index[i]);
+> +	}
+> +
+> +	for (i = 0, j = list_limit; i < list_limit; i++, j--) {
+> +		ret = get_list(0, &head, true, index[i]);
+> +		ASSERT_EQ(ret, 0);
+> +		ASSERT_EQ(head, &heads[j]);
+> +	}
+> +
+> +	/*
+> +	 * Delete all elements
+> +	 */
+> +	for (i = 0; i < list_limit; i++) {
+> +		ret = modify_list(NULL, index[i]);
+> +		ASSERT_EQ(ret, index[i]);
+> +	}
+> +
+> +	for (i = 0; i < list_limit; i++) {
+> +		ret = get_list(0, &head, true, index[i]);
+> +		ASSERT_EQ(ret, 0);
+> +		ASSERT_EQ(head, NULL);
+> +	}
+> +
+> +	/*
+> +	 * Recreate the list. It should support the same number of elements as
+> +	 * before, given that we just cleared the list.
+> +	 */
+> +	for (i = 0; i < list_limit; i++) {
+> +		ret = set_list(&heads[i], true, &index[i]);
+> +		ASSERT_EQ(ret, index[i]);
+> +		ASSERT_EQ(i, index[i]);
+> +	}
+> +
+> +	free(heads);
+> +	free(index);
+> +}
+> +
+>   TEST_HARNESS_MAIN
+> 
 
