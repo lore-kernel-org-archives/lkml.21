@@ -1,75 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796526690;
-	b=AoOb2ZvKxapHFCqVKJF0mkuI1C6yDtZVB6sh4211ZbAASPI5bJ4k0+BMhPGRYf+0f3zG
-	 vIuzx5aq9ewNo0UiyNbMEfX6Qb1WUNaejgbDSZV4ibC/b3kLnh+3t4vJ3wz8iIFHeBSc3
-	 aobQNWE8sm/+vqlysEHxPTKMSZIzObE+1SqdJ82t5fm1h6Gs+2EKTsGvv80FTpXDJqCw7
-	 PG4JsgrY2EGj/SmfY1L6jcP6eD8sHS1Ah7fRn0ltNF4oFX2Ap9dEPNRfowZJbRNvYfl0o
-	 GIkvmx6TkrLgFjBEu1nrYMm1dgo5fdUoOP15rchbZea8QkmYbW/vtNAufGvqQFBZ4ig==
+	t=1796526875;
+	b=WzY4NBQPU+qKIa+N5deV1Zypnhj/Vlz7jIu4pcPOBzm9Pn+SxNcRr8SZvIRo81kM3vzx
+	 qjl/+9tF6bvC22miPIo0tbRzRF3BhivI/PgsRax6zeq7qccTptspFifKFqTMvvkyT1fF3
+	 SSdD7E56UbB5nCQjLRMQ0yjVn2Vv7hjeriT1V1Qi0+vCUCwB2PePIjGJ+HjqOnv515Qm6
+	 cPbQR3q3oZ0ez+pCypwYRFUPXfMgEkc4yXQGoEeivyOyK8Aapnsqjcwha4veB2pGJA8j3
+	 DXy227ogt0X5xMcQ7cB1tTrvdY+OwLyb7fBl/Zz+wgs3XjYhHAgds+7jPDysCwV/iYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526690;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Dnm0n0m8vzlPw3m2E1bmrtiafWWDMzkTs/ARElgU9V8=;
-	b=QKGDw3CMNEyAZYEqO1p+ktRjHV/eAMMN9Bob+/RZPzooi50Ft4Blmze7f5oVW7gybIdM
-	 Q2UX1/qqBevzzPj7B8SH1rebtfD/FB8q2WTKGnfLhZB58Y0bO8RHpeJQHH60KmQ5/n8bl
-	 3mB0R42roaVtqyLjOj8JfioWe7s+nD8fjhdQHK1u8wbCqnjcWg5ieciuN4gaV4wJaa1cH
-	 evo3EUf+2paVhXw7JRSy6dzCmSmKG3wwmt5tb9pqtXNHRO+MPf0mqcFfWk4iHUPnNMV4S
-	 bhkgnY2yeG2fZUN6pMJOl7oSOX+Yb6Eq2TtWxGUc/L0xlP4A2HckOrINpvQo+TIhwwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526875;
+	h=DMARC-Filter:DKIM-Signature:From:References:Content-Type:User-Agent:
+	 Cc:Message-Id:X-Lms-Return-Path:X-Original-From:To:Subject:Date:
+	 Mime-Version:Received:In-Reply-To:Content-Transfer-Encoding;
+	bh=oWHOD+HCU/lwQA6R9hIWYh1UbX7XJj9JdOM5NXanD9o=;
+	b=gz7SGmLXfOI00GAS/6/FtDg7Y+SmSdmlJ4Xd1nX9KW1dHBP/XE4afi5yzNLDfJhndAz+
+	 3auqJzKOjZmX1XvcS4qE/ffX94YSINx6tqA9hBovTdMRGfZR10JxFN1qFXgqifTOyg7cy
+	 xAbwsRvEbzoGWBQyu4JuXNBENtwT+Zb/fCgJwHlPIhJRKEdN3Heyrd3Sn8B8c2/IIrEgP
+	 y3IJuY9GuQwhlNuWL7TdqTjGJx0Wc+yPK2Zl0FLidGJaTTffXgjePG6AYzdobp5nFFgUZ
+	 bozTfVQoqIaLF3mqw2OSB54Omjq3z+GDH/2nl4nrDnXVMHi43rDgwHPPIIQ82RTcN3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UpPhTxqS;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6DAF606A31F;
-	Sun,  6 Dec 2026 03:11:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6DAF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=yunsilicon.com;
+	spf=pass smtp.mailfrom=yunsilicon.com;
+	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=kBv1naQ3;
+	arc=none smtp.remote-ip=209.127.231.40
+Received: from va-2-40.ptr.blmpb.com (va-2-40.ptr.blmpb.com [209.127.231.40])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6936B606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 03:14:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6936B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UpPhTxqS
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 106A41477;
-	Sat,  5 Dec 2026 19:11:19 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D64033F86F;
-	Sat,  5 Dec 2026 19:11:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796526681; bh=9AaG+vnqHxhmIqJ2cmYCsYFahTKZwoaNC8lZ6Tigv8A=;
-	h=From:To:Cc:Subject:Date:From;
-	b=UpPhTxqS5UtBSXLt3deNiYXADFSbh9GvuGWYazUDCBEdYBFU5uxiV8D39FfguXEI5
-	 +BUYBUTENsdGGLoptknnVP6yuTjbfEbKrJAdrZnW2zE8oMGRAlWUfCwPGX4Aj9uuS8
-	 otWzoveHUwqAm1DVptv+Ab+u+EmUgScnUB1bu3tI=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dan Carpenter <dan@pereq.eu>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v3 0/2] KVM: arm64: Don't load hardware vCPU state before first run
-Date: Sun,  6 Dec 2026 03:11:03 +0000
-Message-Id: <20261206031105.497206-1-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=kBv1naQ3
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2403070942; d=yunsilicon.com; t=1796526868; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=oWHOD+HCU/lwQA6R9hIWYh1UbX7XJj9JdOM5NXanD9o=;
+ b=kBv1naQ321Kx00prN1RBn0TDAfsdXXhtIyZIefJbiipB9wNDgmQe0PAFbfORT0P2HoaQsr
+ lY5v3YXFOBjnCoYchS1P1eiGdrOW0jO6WcbIJXJ7ZJWzD3Cs8ERQyJO7ICxsyAz3mqx2KF
+ vFQ/cqd5fbre8uEjaElliYkyvcOJTzuL3ANVvXxxtG037CUTtv6Rjv6AJmS+h4tvK7p/2/
+ 0ikTJuV/Xn6IsN00JWfgCeEIqwvU26kltRtmH/kEtUImIVS219jggOgvv2F0kwYbgMvNyQ
+ 0HA3Lm+QDZDpBX+SFVFe5fH9EVXmB3ogirG2eOCF0zf1BIzN9Qm/5eg0kXhqfg==
+From: "Xin Tian" <tianx@yunsilicon.com>
+References: <20261126145715.70868-3-tianx@yunsilicon.com> <179579507051.3135.14726043842081189942@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
+	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
+	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
+	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
+Message-Id: <79203797-ecb6-41e9-918b-01ad3d44a770@yunsilicon.com>
+X-Lms-Return-Path: <lba+26b14d312+dde9c5+vger.kernel.org+tianx@yunsilicon.com>
+X-Original-From: Xin Tian <tianx@yunsilicon.com>
+To: <netdev-bot+sashiko@kernel.org>
+Subject: Re: [PATCH v2 02/11] net/xsc: add doorbell and cmdq MMIO accessors
+Date: Sun, 6 Dec 2026 11:14:20 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,66 +66,164 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 11:14:25 +0800
+In-Reply-To: <179579507051.3135.14726043842081189942@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
-KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load() before
-the first KVM_RUN, while arm64 only finalises VM and vCPU state on the
-first KVM_RUN. On NV, this lets userspace queue KVM_REQ_MAP_L1_VNCR_EL2
-without a vncr_tlb and dereference NULL in kvm_map_l1_vncr() on the
-first KVM_RUN. With 5651590be08a ("KVM: arm64: Load the vcpu in
-KVM_SET_VCPU_EVENTS"), an all-zero KVM_SET_VCPU_EVENTS before the first
-KVM_RUN is enough, even with pre-faulting disabled.
+On 11/27/2026 11:57 PM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] xsc_arm_cq(xdev, cqn, next_cid, u8 solicited) in
+>    drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c (lines 62-74) puts=
+=E2=80=A6
+> - [Low] All five doorbell writers in
+>    drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c call a full wmb()=
+=E2=80=A6
+> - [Low] The new file drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c
+>    calls EXPORT_SYMBOL_GPL() four times (xsc_update_tx_db,=E2=80=A6
+>
+> --
+>
+> net/xsc: add doorbell and cmdq MMIO accessors
+>
+> This commit adds doorbell writers for TX/RX queues, CQs and EQs, along
+> with cmdq register accessors. They all operate on fixed offsets in the
+> device BAR. The helpers are declared in xsc_core.h, and the TX, RX and
+> CQ helpers are exported for use by other modules.
+>
+>> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c b/driver=
+s/net/ethernet/yunsilicon/xsc/pci/doorbell.c
+>> new file mode 100644
+>> index 0000000000000..5bd64be671646
+>> --- /dev/null
+>> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c
+>> @@ -0,0 +1,148 @@
+>> +// SPDX-License-Identifier: GPL-2.0
+>> +/* Copyright (C) 2024 - 2026, Shanghai Yunsilicon Technology Co., Ltd.
+>> + * All rights reserved.
+>> + */
+>> +
+>> +#include <linux/kernel.h>
+>> +#include <linux/pci.h>
+>> +
+>> +#include "common/xsc_core.h"
+>> +#include "common/xsc_reg.h"
+> [Severity: Low]
+> This isn't a bug, but should this file include <linux/export.h> directly?
+>
+> It uses EXPORT_SYMBOL_GPL() for xsc_update_tx_db(), xsc_update_rx_db(),
+> xsc_arm_cq() and xsc_update_cq_ci(). With W=3D2, the
+> check_missing_include_linux_export_h check in scripts/misc-check reports
+> this for the file:
+>
+>    EXPORT_SYMBOL() is used, but #include <linux/export.h> is missing
+>
+> The file builds today only because export.h is pulled in indirectly.
+>
+> [ ... ]
+Added the export.h include here and to the other files in the series that
+export symbols.
+>> +void xsc_update_tx_db(struct xsc_core_device *xdev, u32 sqn, u32 next_p=
+id)
+>> +{
+>> +	u32 db =3D FIELD_PREP(XSC_TX_DB_DATA0_NEXT_PID_MASK, next_pid) |
+>> +		 FIELD_PREP(XSC_TX_DB_DATA0_QP_ID_MASK, sqn);
+>> +
+>> +	/* Make sure that descriptors are written before
+>> +	 * updating doorbell record and ringing the doorbell
+>> +	 */
+>> +	wmb();
+>> +
+>> +	writel(db, xdev->bar + TX_DB_FUNC_MEM_ADDR);
+>> +}
+> [Severity: Low]
+> Is the explicit wmb() needed before writel() here? writel() already
+> orders earlier stores to normal and coherent DMA memory before the MMIO
+> store:
+>
+> include/asm-generic/io.h:writel() {
+> 	...
+> 	__io_bw();
+> 	__raw_writel((u32 __force)__cpu_to_le32(value), addr);
+> 	__io_aw();
+> 	...
+> }
+>
+> On arm64, __io_bw() is dma_wmb(), so the extra wmb() adds a dsb st to
+> every TX doorbell.
+>
+> xsc_update_rx_db(), xsc_arm_cq(), xsc_update_cq_ci() and
+> xsc_update_eq_ci() use the same wmb() plus writel() pattern. Once the
+> later "net/xsc: add the transmit path" and "net/xsc: add the receive
+> path" patches call these helpers, they are on the hot path.
+> xsc_update_cmdq_req_pid() uses a plain writel(), so the barrier usage in
+> this file is also inconsistent. The code is unchanged at the end of the
+> series.
+>
+> The comments don't seem to match the code either:
+>
+> - The TX/RX comments mention "updating doorbell record".
+> - xsc_arm_cq() mentions "the doorbell record in host memory".
+> - Only a single MMIO word is written, and there is no doorbell record
+>    in host memory.
+> - xsc_update_cq_ci() and xsc_update_eq_ci() say "make sure val write to
+>    memory done", but there is no val variable.
+>
+> For the CQ/EQ consumer index updates, the intent may be that the
+> CQE/EQE loads finish before the device can reuse the entry. wmb() only
+> orders stores, so would a different barrier be needed there?
 
-Patch 1 skips the arch vcpu_load()/vcpu_put() callbacks and
-kvm_pmu_nested_transition() until the vCPU has run once, and switches
-VHE enter_vmid_context() to __hyp_running_vcpu. Patch 2 extends
-nv_pre_fault_memory_test.
-
-KVM_SET_VCPU_EVENTS before the first run still evaluates injection
-against unfinalised state; that is left for a separate change.
-
-Tested on a Neoverse-N2 host (4 KiB pages, lockdep enabled) and on
-4 KiB / 64 KiB guest kernels for selftest page-size alignment:
-- With pre-faulting disabled, an all-zero KVM_SET_VCPU_EVENTS before
-  the first KVM_RUN reproduces the NULL vncr_tlb dereference.
-- With this series applied, neither KVM_PRE_FAULT_MEMORY nor
-  KVM_SET_VCPU_EVENTS triggers the oops (10 runs each), and
-  nv_pre_fault_memory_test passes on both 4 KiB and 64 KiB kernels.
-
-Based on kvmarm/fixes (kvmarm-fixes-7.4-3).
-
-Changes since v2:
-- Patch 1: skip kvm_pmu_nested_transition() before the first run to
-  avoid leaking VHE PMU EL0 counter filtering (sashiko-bot).
-- Patch 2: use getpagesize() instead of vm->page_size for pre-fault
-  alignment on 16 KiB / 64 KiB host kernels (sashiko-bot).
-
-v2: https://lore.kernel.org/r/20261204090914.459990-1-justin.he@arm.com
-
-Changes since v1:
-- Rebased on kvmarm/fixes.
-- Patch 1: cover KVM_SET_VCPU_EVENTS as well.
-- Patch 1: keep the VHE enter_vmid_context() change and explain the
-  MMU notifier/reclaim case (Marc, Lorenzo).
-- Patch 1: drop the vgic_maintenance_handler() change (Marc, Lorenzo).
-- Patch 1: tighten commit message and move test notes to cover letter.
-- Drop v1 patch 2 (Marc).
-- Patch 2: list the test cases in the commit message, fix two comments
-  and a message (Yao Yuan).
-
-v1: https://lore.kernel.org/r/20261123150917.2679600-1-justin.he@arm.com
-
-Jia He (2):
-  KVM: arm64: Don't load hardware vCPU state before first run
-  KVM: selftests: arm64: Test KVM_PRE_FAULT_MEMORY before first KVM_RUN
-
- arch/arm64/kvm/arm.c                          |  17 +-
- arch/arm64/kvm/hyp/vhe/tlb.c                  |   3 +-
- arch/arm64/kvm/pmu-emul.c                     |   2 +-
- .../kvm/arm64/nv_pre_fault_memory_test.c      | 339 ++++++++++++++++--
- 4 files changed, 320 insertions(+), 41 deletions(-)
-
--- 
-2.34.1
-
+Dropped all five. writel() already orders prior writes, same as idpf.
+The stale doorbell-record / "val" comments go with them, and with no wmb
+left in the file.
+For the CQ/EQ CI doorbells the wmb() ordered nothing: it can't order the
+CQE reads, and there are no stores to order. The read side is handled by
+the dma_rmb() after the ownership check in the poll loops.
+> [ ... ]
+>
+>> +void xsc_arm_cq(struct xsc_core_device *xdev, u32 cqn, u32 next_cid,
+>> +		u8 solicited)
+>> +{
+>> +	u32 db =3D FIELD_PREP(XSC_CQ_DB_DATA0_NEXT_CID_MASK, next_cid) |
+>> +		 FIELD_PREP(XSC_CQ_DB_DATA0_CQ_ID_MASK, cqn) |
+>> +		 FIELD_PREP(XSC_CQ_DB_DATA0_ARM, !!solicited);
+> [Severity: Medium]
+> Is the solicited argument meant to set the bit named
+> XSC_CQ_DB_DATA0_ARM?
+>
+> The peer helper xsc_update_eq_ci() sets XSC_EQ_DB_DATA0_ARM from an arm
+> argument. Its callers in eq.c pass 1 to arm the EQ at the end of
+> xsc_eq_int() and at EQ creation, and 0 for intermediate CI updates.
+>
+> Later in the series, every caller of xsc_arm_cq() passes 0. The re-arm
+> after NAPI completion does this:
+>
+> xsc_cq_notify_hw_rearm()
+>      xsc_arm_cq(cq->xdev, cq->xcq.cqn, cq->wq.cc, 0);
+>
+> So does the initial arm at CQ creation in net/main.c:
+>
+>      xsc_arm_cq(pcq->xdev, pcq->xcq.cqn, pcq->wq.cc, 0);
+>
+> If BIT(31) is the arm enable bit, as the macro name suggests, do the
+> CQs ever get armed? Completion interrupts would then stop after the
+> first napi_complete_done(), and the RX/TX datapath would stall.
+>
+> Another reading is that any write to DB_CQ_FUNC_MEM_ADDR arms the CQ,
+> and BIT(31) only selects solicited-only notification. In that case,
+> should the macro be renamed so the exported prototype, the
+> implementation and the EQ helper agree on what this bit means?
+The write always arms the CQ, the bit only picks arm-next vs
+arm-solicited, so behavior is fine. Added a comment to make that clear.
