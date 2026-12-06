@@ -1,83 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796567389;
-	b=GaZNF7Tcj0JYMGyC4kk/ac0mXBWtFma+eMOHSuGmSsDC3NOBSlMqCu8kJhIRwVgAI6vT
-	 dNBtPd4hDHf3WxvKbz1wrUieZ0ZgXoBukzSVcjBav5M+wN6tjZYAogAiv6t78R9tlZ5y6
-	 qe06/ZbzQTfCC9gHFZB3zkDy7wn7gPnIDaBTFlD3AgYH7vr1F6ZjeELfSLG8liQaQ5qUs
-	 sI4qlUoKofv623fjnXKxqaj/FQH5WW1dxgUfYmHEg9H0+RN83t9oPB0yqfDrGvu97WTcv
-	 x2lz0xNIEqFm1rkG2RpoU22QvgOh24fCrNme8hCv/PioHi/+JMEsBA5oRZgyQxZ4iPQ==
+	t=1796567483;
+	b=P/BLIh1k9UrJq4C6LiFeyGfpWGOM1nhVmrJJt99BSPI8G7xMngnzzxsaoTXvxsigcYCC
+	 /YO9EMhHahOIqvEUQY/uwBhGQHkElT5+8kvtLJBrtbpEJ2MfHXq4NVDQ0dfAdk2K1JbAe
+	 2pwRliUpKnYwQMfXp1QEVKhR2cB3zBh5dJWhwmkEbJrMHEQTfp9iVELn1wpRubo7gvBlw
+	 lL6AQWIOk8tY7RcDd1ygC96sXSak9nArMOLIvRPo9mOJ7BpVBYfb5zoQtWG43ZvLW0EN5
+	 B40OCyJn+SU3LDsRlbwms9te8Uez6qkJCq6L2AvFX8SowxGY3W6k63mS4Wymqh8i5Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796567389;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=DjKqPUPUJXAtCzzV8pMJFqZ0uOiJrtOJaXOmAJJ4ed8=;
-	b=xXFpFy7uRaRfaoNtaBub4YwLpsV6qLsQhrM4nhCzCQwY1+s3odRgSV2nlTsfgSt9nvSM
-	 LwfmA8L1BLpBoyKq/5ZX+a7YdBXtF4MUOd8j/CsSnHMnMzwjHbl7AjxxwlO6tRYJu0rjR
-	 MAyi+nkDOZjrs1tR82uzE14+X+bGyIhe/rW1YbXr0Lgr9ZoUMFO7XDMzByPF75P+N8RDm
-	 D8PYAM/4e48M9ule1s/lBGoUIVw9sV054mcn7Y7xntndc7MKYSxUrU8NfQR1Jfujtkx1y
-	 dIp02Vo+vl81fkUySEW71vTNrI02X+Da5CVirIWLIMnVuT8BTbSZO/Ngd68SG28L70w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796567483;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=YTl0xqtPtmbXH3dlBCM6djAXO4Cvm4XnRMbAYVyZzxo=;
+	b=irUr1li78thDmK+FoTRwv3nRuEwGP5A9Zlucg9dTJdZ+FpAzVosc/tR/r+mGZVtHe94Z
+	 58JSXQmEN77WfzhHsIVwqb2yH4fNDpiu1YF9aoopit1ppsUr4H7Ik/z3W60FJhk7JQTI0
+	 aK4InitQro0tLreIHXQb4Ue8Y7C3JpMx4dqhklsiCd7NnngGZrmJgD9jc+c2g6HizT2T/
+	 ou/MAVPDu9I7+kWQ6V1Px018pJPRmH0dgZh1MevqU/y+w0xsOGvNMn5hzujTSJP9DSD3K
+	 ZDAQQddMo8BptjW44GK7rgpHGpC5inMmZ4qJT/HC1nMsymlLqr0Bicw8GunqZ1cYWpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r3kvn2+v;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NrKhbG+B;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA2C606A322
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:29:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA2C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BDF8606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:31:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BDF8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r3kvn2+v
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a9be758734so1986691f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 06:29:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796567388; x=1797172188; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DjKqPUPUJXAtCzzV8pMJFqZ0uOiJrtOJaXOmAJJ4ed8=;
-        b=r3kvn2+va/0vIN15MJfj05SKSnUtYRTcQsbQI1vwmVptjO0+rSJzwsGe9Zd+TvZOWU
-         fgH0puhqJRawfH+DgdBbmmpK6StJ331rzy/dpUsh0BX8M+3PLHpTvN6R10RlUnKTFjwW
-         ljVJnuYBr5kTrgMgIoYRMJ9j5OIoc7Z08MNQ9li3mpwJDPZrDnEK1UxgIe0901ZVZx5P
-         1k77CIpcjFLTuArYq5XF3v5r68k64W0A0vNkaEICZKda7+VozUlO06D9a2nAtV99Qztv
-         hECUndCF9HHIgM7/RXnaiNwOj6XweTqXQIsWEJ0nyfeuQU5ibK60AcV6uZLxhdcz62A+
-         6F4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796567388; x=1797172188;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DjKqPUPUJXAtCzzV8pMJFqZ0uOiJrtOJaXOmAJJ4ed8=;
-        b=IP0fqXL3LqpiFlbv1ty9T2TfSOCZhFOSm3ogbxQwdvNg1V4h0xEhtu99TFpHd7NXlL
-         IJ6vuMm5JMike6kjIQIpfDSrMu6IKXlnyHSIxV7Z6hBbo5qL8N3FRd78DnUHw51iKU1A
-         cId2cyADM80jUDFrjYY8H95qGWmyymZxbRH4vd+JhLnKUCd4XB+Avq4rp8c1gI3ulqRb
-         lAwsvJNLO2tAZlGOJ1x/TTBcGFs5Aqs5BKNKb8pLrqHjo72z3xCjACQTeStydL9lcWh8
-         CM9os/GjFvr/LuQ9OpIpu8CBus6/p5f9WphXe8Uo8VIT68twfeOkfybUGGXy86GI/tXn
-         KCtA==
-X-Forwarded-Encrypted: i=1; AL+hErHvrox76bFdnn03z+Wu05nF6zWWa5ZGNimEJGv46BvPi1+AhmL9j6fMPQva7BiXdJdDB40gYPkKQLC9ODA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgTMKDsYpXG7gbDIs/9EnkqnUOoHBhNfenSksBIVnPF0pVcXbQ
-	sIb5FCSU2m4mex6Ckyo3OSd9k/8N9PAPKBxr8X3zeoWLbwf4lYj5Hb7h7OPbgSf02uk=
-X-Gm-Gg: AZFdTZeSTyTem4pnTrrzOtMN68BFdsBaUf246ZEoy+MWES1lVB6S8nbuGJgCkvoOWPY
-	oKueGuwyw1jrNfKYE6/It4KoxNoqRSBTySSOMBfWn9MDUUjAXZ+/bKMbmm0YF1C/fLmw++HHmGj
-	aCKUB3hu2dqBBe847woebBKqo6jeSWtPrWv278NxCf3HKR5tqm7VGu0SEKbzPLVVdsUfUGdxqxF
-	Xmr+JeXtE4zx+mpbdJgfrHpX/2vp6QezpfZu8V8+F8+AcmlIERTNpkXAvw8ALza2Dc78qZrso1w
-	11QG2fK27WThv6EYiCGWibA9Ih5S6F9KUGdrF/2/izWwsQVoTWNCmz6ZnDvkUe4degopryjalyN
-	XXrp7bnO+eSOcvQoaZrNk5TiJSYv9sze9CiMqSfN7AhMG9n2rC3edeKRgi69kNKOAeGOkNZz93h
-	XLqpOba+KII1CHfNnmZTymzmujHpNrl5q5LHLF3IjVdDyFlqcimaEHXkMyyv/NawrpT2XWCF3XU
-	vGWq44ivIpf6dXGuyvKJu0beLvxtsI/Ikngy1bO2T26Kex8eGAC4OHhcOw5O66OGFY2S2kb3GND
-	xdwXqpA7isOKYLmaV982+vg7Dw==
-X-Received: by 2002:a05:6000:2b89:b0:4b3:71c7:42bb with SMTP id ffacd0b85a97d-4d1e8dbce66mr9927899f8f.19.1796567387740;
-        Sun, 06 Dec 2026 06:29:47 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08d42sm16730155f8f.55.2026.12.06.06.29.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 06:29:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NrKhbG+B
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id F410E4E418D5;
+	Sun,  6 Dec 2026 14:31:18 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B56C3604C0;
+	Sun,  6 Dec 2026 14:31:18 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 60D2F11EA1788;
+	Sun, 06 Dec 2026 15:30:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796567477; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=YTl0xqtPtmbXH3dlBCM6djAXO4Cvm4XnRMbAYVyZzxo=;
+	b=NrKhbG+BnJAtBBiLGz6p/NspnJEAsOztUy3oz26wxOXTZMXh8U+V/tlLbWHfyNGbDcMgyo
+	A4Bg7FegLr7LP/W1EysCnhHjP8dWnVCEv5WTj+8FLUMWvgO9DK0NID6+zbNf5yBdeo1gBc
+	W3n61bCcpM7cXQ3PAuZYN+h7Rv/mdvN8+HeLmn+/oUyuDiuuLYCIjkHJp7F1zfWsWycG8H
+	mqLMr8K8QHIeJeBWxsHe++fCi6hwny6ME2j6dtsY6SN18OJyGxNlfh1xOrClUjfolgprE1
+	ht5QyInR9Il5yeT5q/Dsoo36sRI+F6XDJhoyE7c51pXr+D+d8umSmeUa+ps8/A==
+Message-ID: <762d81b0-6f2b-4568-b500-9ad06a9d5b04@bootlin.com>
+Date: Sun, 6 Dec 2026 15:30:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,159 +61,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=c4d8628c26869009fce83ea5a937ac2036bfc2afb8a38f520889e6215919;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 06 Dec 2026 15:29:45 +0100
-Message-Id: <DNDPZIXV4CRO.2OPATIGRVHH6L@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v5 05/12] fs: add initial implementation of xflags masks
- to fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261205142411.164484-1-koray.fra@gmail.com>
- <20261205142411.164484-6-koray.fra@gmail.com>
- <CAOQ4uxhU_7_pRX91biiXQerdctQ9SPRgKdf4cr7_tXfDPYtKoA@mail.gmail.com>
- <DNDPH87WBLH2.284OXDVVRDM0Y@gmail.com>
- <CAOQ4uxg=8cPpJZzg62P8PNXe623VoAvBN6x+vLdr=b6paigq0Q@mail.gmail.com>
-In-Reply-To: <CAOQ4uxg=8cPpJZzg62P8PNXe623VoAvBN6x+vLdr=b6paigq0Q@mail.gmail.com>
-
---c4d8628c26869009fce83ea5a937ac2036bfc2afb8a38f520889e6215919
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 03/12] net: phy: Don't create the sysfs links for
+ PHYs behind a mux
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
+ edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
+ gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
+ conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+ christophe.leroy@csgroup.eu, herve.codina@bootlin.com, f.fainelli@gmail.com,
+ vladimir.oltean@nxp.com, kory.maincent@bootlin.com, o.rempel@pengutronix.de,
+ nicveronese@gmail.com, horms@kernel.org, marcin.s.wojtas@gmail.com,
+ daniel@makrotopia.org, dimitri.fedrau@liebherr.com,
+ frank.wunderlich@linux.dev, p.ameruoso@live.it, f@lex.la
+References: <20261204110622.1106492-4-maxime.chevallier@bootlin.com>
+ <179647310509.3146.4826722371590579464@kernel.org>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <179647310509.3146.4826722371590579464@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-
-On Sun Dec 6, 2026 at 3:12 PM CET, Amir Goldstein wrote:
-> On Sun, Dec 6, 2026 at 3:05=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
-rote:
->>
->> On Sun Dec 6, 2026 at 2:22 PM CET, Amir Goldstein wrote:
->> > On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com=
-> wrote:
->> >>
->> >
->> > fs: add initial implementation of xflags masks to fileattr API
->> >
->> > "initial implementation" is too vague, this patch implements
->> > the vfs parts of the fileattr mask api so just say so
->> >
->> >> Add read-write and read-only masks to the fileattr API to let
->> >
->> > to the vfs fileattr API, to avoid ambiguity
->> >
->> >> filesystems advertise their support for specific xflags, like
->> >> statx.stx_attributes_mask, and to let userspace specify only which
->> >> xflags it wants to change without needing a RMW cycle.
->> >>
->> >> The masks have the following semantics:
->> >> - read-write mask:
->> >>   * for filesystems: advertise which xflags they support changing
->> >>   * for userspace:   specify which xflags it wants to modify
->> >> - read-only mask:
->> >>   * for filesystems: advertise which xflags they support only reading
->> >>   * for userspace:   ignored
->> >>
->> >> And they should be filled according to the following:
->> >> - GET:
->> >>   each filesystem that wants to implement this new API fills the mask=
-s
->> >>   according to its supported read-write and read-only xflags,
->> >>   then:
->> >>   * for boolean xflags: it fills fsx_xflags with the current on-disk =
-value;
->> >>   * for value xflags: it sets the xflag bit to 1 in fsx_xflags and th=
-e
->> >>     xflag value in the struct field;
->> >> - SET:
->> >>   userspace fills the rw_mask with the bits of the xflags it wants to
->> >>   change, then:
->> >>   * for boolean xflags: it provides the xflag value as a bit in fsx_x=
-flags;
->> >>   * for value xflags: it sets the xflag bit to 1 in fsx_xflags and th=
-en
->> >>     provides the value in the struct field; if the xflag bit is set t=
-o 0
->> >>     instead and the value is 0, this informs the kernel to unset/clea=
-r
->> >>     that value (if the value field is non-zero it should get rejected
->> >>     with -EINVAL).
->> >>
->> >> To achieve this, add fsx_xflags_{rw,ro}_mask fields and {has,use}_mas=
-ks
->> >> selectors to struct file_kattr, so we can know when a user of this AP=
-I
->> >> (userspace or filesystem) supports them.
->> >>
->> >> To eventually make both non-masks and masks programs interact correct=
-ly
->> >> with both non-masks and masks filesystems, add:
->> >> - fileattr_set_{from,to}_masks(): convert between non-masks
->> >>   read-modify-write API and masks API;
->> >> - fileattr_set_convert(): handles calling the above helpers as needed=
-,
->> >>   then calls fileattr_set_preserve() if neither userspace nor filesys=
-tem
->> >>   has masks.
->> >>
->> >> Note that this is only the initial internal VFS implementation: it
->> >
->> > Drop "initial"
->> >
->> >> doesn't include any changes to UAPI yet, nor does it include
->> >> FS_XFLAG_PROJID, so with only this patch it's not possible to set the
->> >> project ID using masks.
->> >
->> > odd remark - user cannot set anything with masks yet.
->>
->> Should I remove this paragraph altogether or change it to something like
->> "Since we have no FS_XFLAG_PROJID yet, return changing it as
->> unsupported"? (or something else?)
->>
->
-> I think removing it is fine. I don't see what value it adds.
-
-Ok, I thought I had to say something about PROJID since it gets rejected
-in this patch (because of course we don't have the flag yet).
-I initially just wanted to remove the projid handling from this patch
-without adding any special cases, but the bot advised on handling it
-anyway (hence the return -EOPNOTSUPP for projid in set_to_masks()),
-which makese sense so the code is "complete".
-
-Thanks,
-koraynilay
-
-> Thanks,
-> Amir.
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
 
 
---c4d8628c26869009fce83ea5a937ac2036bfc2afb8a38f520889e6215919
-Content-Type: application/pgp-signature; name="signature.asc"
+On 12/5/26 13:18, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
 
------BEGIN PGP SIGNATURE-----
+[...]
 
-iHQEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxVxWQAKCRDmj22qf5IG
-XIYRAPj4jdlzT0jhLD+BT+G8B7JkX+pVADnt5oyqPca426upAP9o86oMjkW/zkYm
-/OI7aMHZdMOrRwWq+YEKKY6s+s/LAw==
-=vUK6
------END PGP SIGNATURE-----
+> [Severity: Medium]
+> Does skipping the whole helper also drop the attached_dev link for mux
+> PHYs? phy_sysfs_create_links() creates two links:
+> 
+>     err = sysfs_create_link(&phydev->mdio.dev.kobj, &dev->dev.kobj,
+>                             "attached_dev");
+>     ...
+>     err = sysfs_create_link_nowarn(&dev->dev.kobj,
+>                                    &phydev->mdio.dev.kobj,
+>                                    "phydev");
+> 
+> The attached_dev link is created under each PHY's own mdio device kobject.
+> Several PHYs behind the same mux therefore can't collide on it. Only the
+> netdev side "phydev" link can conflict.
+> 
+> Later in the series, phy_mux_attach() calls phy_mux_port_bind_phy(), which
+> sets phydev->mux_port, and then calls phy_attach_direct():
+> 
+>     ret = phy_mux_port_bind_phy(port);
+>     ...
+>     ret = phy_attach_direct(dev, port->phydev, phy_flags,
+>                             port->interface);
+> 
+> phy_attach_direct() still sets phydev->attached_dev = dev and adds the PHY
+> to the link topology. Every mux PHY is attached to the netdev, but
+> /sys/class/mdio_bus/<bus>/<device>/attached_dev is never created for any
+> of them.
+> 
+> Documentation/ABI/testing/sysfs-class-net-phydev describes attached_dev as
+> a symbolic link to the network device this PHY device is attached to. It
+> makes no exception for muxes. The phydev entry in
+> Documentation/ABI/testing/sysfs-class-net doesn't mention the mux case
+> either.
+> 
+> Skipping the netdev side phydev link seems fine, because phy_mux_attach()
+> sets dev->phydev = NULL anyway.
+> 
+> Would it make sense to keep creating attached_dev for mux PHYs and only
+> skip the netdev side link? If not, could the exception be documented in
+> the ABI files?
 
---c4d8628c26869009fce83ea5a937ac2036bfc2afb8a38f520889e6215919--
+True yeah, I can adddress that, so in sysfs :
+
+ - phydev's attached_dev stays
+ - netdev's phydev disapears.
+
+Maxime
