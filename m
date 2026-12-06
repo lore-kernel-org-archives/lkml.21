@@ -1,61 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796595187;
-	b=ZdvqGPoI918XaZov+LWSSLv5a4s0/NySOmB9iUKLtU7+TakhsnPjQPBSTMHuJ9JXRPWz
-	 P5TcoXsVEgxvSFvQTKivT3GYEkyKYjhyf9RphR6Kfl7nbi/uj+zZ/cO2zm2c3uuxoNbzz
-	 L56QRMXgazjRqn0AI8uj43/ayYRQfyna7wCwpDWiBpVtI/P3x8QlJbphbczhUcfJOTiKz
-	 quRuaa1YLEh+Wy/1JUfilwbQiplnyRqxqP2leZrKjhj47EACtlqfF9QuEwgOu4SDwWNHQ
-	 O/NH3m8+jsbN4ZTSNJfHTp3UVCyIQj5b0QGicA7QEumzqH+SxWXVySrU4l5xtDW4t+A==
+	t=1796595358;
+	b=wuycit58ZYHB5EXJo+CqnJy8NbxjeggTHKswyfk7VuWKDdjuBsAScLsUHPLFlamboptf
+	 DwdSY5+aRtdHU2H5+dhhMEc1+i4y6ml5mbQOZ7q6WjGgRX9P6BQcAV62lmpNodWzuDtY9
+	 oRfSnWtJDoS03kTnXpm6oe16rX2brrCj/xHw6k8XyHvJTcsWGx9oEbdnvh5zSaeNSO3VL
+	 WeXUhI4L9lwQS2Tt5VCKL09uWC3ZbYPinHM6Xjv3T5xFL+NWeV5eIXsWrYFtXAKymEnbH
+	 7GR9r+r9s6a8MOZHZERhukAZPRdMfi5sJhxnPKAvYVg5vDMvNTLwAun0SBxJ6FJIRRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796595187;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YFumOlPIk3kgFcUd2KVe/HtgL735KxbjCk7zPYFNH74=;
-	b=opLj+xMZM7+G5GQ/AsWs8LiWEcwKzIePZJSCHMZVzhS1Wspn/RPNyitNeexBjqJn0L4A
-	 ZZLAxsHgzUtusFzsx+6jcWosxs/+N+xT9/pqlGwxFi8t+M3sreA1GiDs/iWYh4XNk80He
-	 8aUSsBfqh9eY2tdCKWPAbmwePUGHrL/HS+Udjx2jhA/vfnka/fxL+VQMtuj1BzGfmfS36
-	 uzmRebMqyV+1zeIjtPbMw8L1yN+wMUkogiUy440UBrly8qDROQNOL7sqcSHAS+/3SCMjE
-	 KQgtN0XU/ljKRr2FwfYgn4zKXQG8bkUCR+ZRxoBsCufRmiJHC4VwqI+Sh0LazBuap/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595358;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Last-TLS-Session-Version;
+	bh=9bdhdNdH8RU9jHABvHw233wCqWmMpVoylB4pJD7yuLg=;
+	b=qSCEKI+mUKK3UowjMoTclnLwvpLkbQgQobt5Jod8ph6NkFxE9pLW/MBfB2nE7zGuMG8C
+	 C8vneKV/UzANheVmuIk9JWT6kloTSH18UhcIUY0YVFvDCmI5FxHn97nEotmSeGyZMwEQW
+	 kTQEhlMYQFC2HNc/l4F9tAUjDhRJhj/2WS772lIK8lt15873Eh8z0Y73+WzfHxMvpZjhQ
+	 n1C+9hkltJNurVBAXBIyV47dgIX4cF5xP2NnxbnpWx6x4tUGyINpo7nPOpN2TO7Ynfwog
+	 0A69P4N0uo7/Hxoir5AwHcTze8x7su4d9VQQbdxX/l9g/GSsdNdQ1XOOizqoStJ27nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzmdBwI8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=hhgez0no;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA34606A31F;
-	Sun,  6 Dec 2026 22:13:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F24E6606A31F;
+	Sun,  6 Dec 2026 22:15:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F24E6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzmdBwI8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B5C1F0092B;
-	Sun,  6 Dec 2026 22:13:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796595186;
-	bh=YFumOlPIk3kgFcUd2KVe/HtgL735KxbjCk7zPYFNH74=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LzmdBwI8oolNld6+sHxCyj4AhO8eL5Xkp75brEPWc1RIRnC3j4pNgNFk1kBqJ2Cg8
-	 PDKv51CLCLOLiISd75fNq8ifkOOiCuTHDT7fyR/TtHUBPhwBc8d+xD5gCmyE1Rk+dO
-	 xoJJGn91PJAHtbRBXfCjzXedLxIzoFXPSfWNFLR+HOfxfLN2pY8WOiU5VBC9uxTn8h
-	 HW6CG7/KuuG6PZKKBbR/phUDhq1rY6cLW024tXxheUZYh+3zeBTrzbXWkNwlV9eXas
-	 6SDw+d36U24QrfJkKxQL8M1yB0mZu9kt8aCiEBJ5OWv0i6InvDhWz4Zxiuk7qMm/qd
-	 9Ax+b0lK8m3fQ==
-Date: Sun, 6 Dec 2026 22:12:57 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Siratul Islam <siratul.islam@linux.dev>
-Cc: Donggeun Yoo <donggeunyoo.kernel@gmail.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] iio: proximity: Add driver for ST STHS34PF80
-Message-ID: <20261206221257.566c5d33@jic23-hlaptop>
-In-Reply-To: <3D4803A8-74A3-400C-BD19-5F8EC604CDE8@linux.dev>
-References: <20261203005055.26666-1-donggeunyoo.kernel@gmail.com>
-	<20261203005055.26666-3-donggeunyoo.kernel@gmail.com>
-	<3D4803A8-74A3-400C-BD19-5F8EC604CDE8@linux.dev>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=hhgez0no
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A02EB110F1F;
+	Sun, 06 Dec 2026 23:15:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1796595345;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=9bdhdNdH8RU9jHABvHw233wCqWmMpVoylB4pJD7yuLg=;
+	b=hhgez0no2EC3faVrQD3gbDm0EXRpdrc5lkRS19h0/QUbanHwUWF052JatQThaeRHruuOE5
+	nuDXY3RgMLLpLyligUR1NeVvc3yIuaXs7YDlhPCpt0DzEArFTX0TYO2xvn0GKbtMmOg/rX
+	RgPXnuStw5xwXkmKhiwlzUBfLTnP4BxUVGqnAEB2yVDhj5hLvw4HyWX2F4IHlnV4tHIO6g
+	bg4Vt9PsSJv91l6AU6vh7DmeuCfhAoOGLT5CNbH9o50U8SLeYrhzJ5OsjdruiJ2mDdL/vb
+	Fs2zPVsoZ76KDktUOTDSLi9D4PA2A8vjiTyWVEcH51aYtZPfJDwS4LU0l1dP9g==
+Date: Sun, 6 Dec 2026 23:15:41 +0100
+From: Pavel Machek <pavel@nabladev.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 7.3 000/742] 7.3.8-rc1 review
+Message-ID: <axXejSDJeFUIlhiX@duo.ucw.cz>
+References: <20261204100635.034361255@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,66 +67,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="Mv7PlIwxIxD0K8mW"
+Content-Disposition: inline
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, 7 Dec 2026 02:01:16 +0600
-Siratul Islam <siratul.islam@linux.dev> wrote:
 
-> > On Dec 3, 2026, at 6:50=E2=80=AFAM, Donggeun Yoo <donggeunyoo.kernel@gm=
-ail.com> wrote:
-> >=20
-> > Add a driver for the STMicroelectronics STHS34PF80, an infrared sensor
-> > for presence and motion detection, connected over I2C.
-> >=20
-> > Each read triggers a one-shot measurement. The driver exposes the
-> > ambient temperature and the object temperature. The object temperature
-> > is not linear in the raw readings. The driver computes it from the raw
-> > object and ambient readings and the sensitivity stored in the device,
-> > as described in AN5867, and reports it as a processed value.
-> >=20
-> > Presence and motion detection, the interrupt, buffered capture and SPI
-> > are not supported yet.
-> >=20
-> > Datasheet: https://www.st.com/resource/en/datasheet/sths34pf80.pdf
-> > Assisted-by: LLM
-> > Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
-> > --- =20
-> ...
-> > +
-> > + ret =3D regmap_read(regmap, STHS34PF80_REG_WHO_AM_I, &whoami);
-> > + if (ret)
-> > + return dev_err_probe(dev, ret, "Failed to read WHO_AM_I\n");
-> > +
-> > + if (whoami !=3D STHS34PF80_WHO_AM_I_VAL)
-> > + dev_info(dev, "Unknown WHO_AM_I: 0x%02x\n", whoami); =20
-> How about say here something more conventional like unknown "device id"=20
-> instead of naming the register? Users would have to look into datasheets=
-=20
-> to know what's "WHO_AM_I".
-> This is also, I think, serious enough to at least deserve a "dev_warn" in=
-stead of "dev_info"#
+--Mv7PlIwxIxD0K8mW
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Nope. dev_info() is the most this should print.  If we are hitting this we
-mostly assume that is down to a new part that is fully compatible (up
-to the WHO_AM_I) and hence using a fallback compatible in DT.
+Hi!
 
-The print is just there in case that isn't the case.
+> This is the start of the stable review cycle for the 7.3.8 release.
+> There are 742 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-Thanks,
+CIP testing did not find any problems here:
 
-Jonathan
+https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-7.3.y
 
-> > + =20
-> ...
-> > +
-> > +MODULE_AUTHOR("Donggeun Yoo <donggeunyoo.kernel@gmail.com>");
-> > +MODULE_DESCRIPTION("STMicroelectronics STHS34PF80 presence and motion =
-sensor driver");
-> > +MODULE_LICENSE("GPL");
-> > --=20
-> > 2.53.0
-> >=20
-> >  =20
-> Best regards,
-> Sirat
+Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
+
+Best regards,
+                                                                Pavel
+
+--Mv7PlIwxIxD0K8mW
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxXejQAKCRAw5/Bqldv6
+8uPJAJwKlJ6po5M69c10p1SKtz9mmr9+lgCgn1tNIOhFDxSJZcZHZ2LkZhKYRDY=
+=rYAB
+-----END PGP SIGNATURE-----
+
+--Mv7PlIwxIxD0K8mW--
