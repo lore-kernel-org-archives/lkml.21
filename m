@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577712;
-	b=VoMCDiLRZUPO+0FJcyE7gVvoKX8XkvmA0Q9g5MCoGV3D4hY617OSWqB1l5XvSdIihgJF
-	 H/+qZVYWkHgx6CVvafUQ6TI77mQMy279TEaW46AHeSzXnvFi+L7j3IpizyoVydDYG9mrr
-	 pF38GIuFu5GyOLzUYxbGwrEjM0LWjPSjLdYjV8E0e2Eml0abjN0NSA6WhskmBp6DR2mrJ
-	 w+PhqF45f5RMjUzj1BbNMp9spTAHhp0O/CNGpplUzNvW7ko2kGqfoQyEyVeSa54/pYObR
-	 wkhIzyIDY8iDDkPD8jD5Ac4z69HZynvOdC73oT4nc9gdOyX+bfIj7g7oHnYQwD+tckA==
+	t=1796577719;
+	b=0uGoSiRuxmTX/AJpD99lCXuBLWB4KwYyg0UGqDYFmabpxq21qaOnZ950lHVATitd0wSq
+	 g1avwmIFwltyjSeh3VflekEy303XBjV0saWBOxegkGRkcCYJwmROv2PUdPRhVVXx4dCwf
+	 o/Z9WufmBlwYyLZssnw5H87ce4i4Zn5wmBS/K9Z0y70jYYUtkfVBIKhqs8EC5Vnz14x6G
+	 55zTwh3j+jaxGWhh93xyqvuJuG5ENUx5FmWrROpaFswvObjA+HdpH1VIOwyQcmetS9fvp
+	 TAg0Y4hAsT26cO+F8u5jfeEYOkkwkZGtLdhRrpWyeD4jDjAaDj/i65vipXie4UJxLNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577719;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=zl/VVf9AUSYLt0OMKcgzCVPyGut4FWw2lUiaqK0dbV8=;
-	b=hol0TxjLmTBh1Ym23c2FbaoEpuZyOo04amTy2MTrZy18W/l6i8u4bGgVbvMXB9qvsDft
-	 +1DB8Akp9sLye0ys0AkRFotrG62wfBQFxV+Y6KSBBMROYhl5B3mSSljRnb8sMGPyYQbFI
-	 cevufy2dNWcGyW38h8xtbD1nyl/zbTo0BnPLCr9QJPKGW4nxV31cIZkCouYP4mvGIONQC
-	 vn8DS907mGo4MXddeduholA/Th9/NfPp/udRPbjF4BuFu6WHs1EXCg2vooKVVLs3gGu9m
-	 PCItQsJxcfLDIpkL7HPCo4J7yWXc8c99fPRVvpw0h5sDu5tLDk0Bc/Z+EjwvGovzdMw==
+	bh=LnrEK8ECh3JXTtZOVEwYEaZS3X24hMvIrxmefAGDXrI=;
+	b=Jq1dpY1O11ktdzKCQakPvM2iS79wCNYLXZZ4zp0gf0WRqTMogSHyr1EIj9dYvCa+B6K6
+	 A2cW5JKiO3Lyz+oLZXMSdtx5YkME/2+b95JqidiaeyCNBP5BQxWPOysnLnAeAp0/JHuEG
+	 Ji5B9y9uRexbJwOufIm/bCp38tDMNXnggu266t3eUl9Uv2AKC8AVKv+pA/LA0vW4qQObb
+	 dD/4CWhQXvZgXU26bp5U/PllGtBiyO8Z297dUX+rjXDCpo4dHft+6vVjl2E+kE7N4kehT
+	 CGq2ih2wkb5frL9fOJ1SE0gdgk1xwwa+VqPpIGJoONeZ1We0ja61pr4+0kmKJ64NSFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lipqUC9a;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nwqWKNcu;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38CD606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:21:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F38CD606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFB8606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 17:21:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECFB8606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lipqUC9a
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-384c78aa0dbso3286121eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:21:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nwqWKNcu
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f81059so2362784c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 09:21:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796577711; x=1797182511; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796577717; x=1797182517; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zl/VVf9AUSYLt0OMKcgzCVPyGut4FWw2lUiaqK0dbV8=;
-        b=lipqUC9aU3C6UJ1v6hwiKIJHMdH24mm0IlMsL4xdHDzjm3fUPZifEc99cIAWlpi5Fa
-         niGHyzyoWljmCfbRu8ggFBEERU53v+NZlOpxeXeKVa9eLPmCP7hteD5zQkDANdnAK6iE
-         r8BJCOEc8aZXg5EOsOWnToTtyNLfo/suTlPBkAFFaGjAyU20QjNhc0K23A7Oo73EjBO1
-         2dD+syQb++GPOMCSdYiWx3I1hGm71lmvTRep/UMQWYRwrL0jIb151hY+3LsaBRC9mrq8
-         +BZIgwREEKnL9Zet3papcNcnR/VmuUHxzURYHan/QITHVGEb9Z5CxujGBbHDxxh9Gqsp
-         1KiA==
+        bh=LnrEK8ECh3JXTtZOVEwYEaZS3X24hMvIrxmefAGDXrI=;
+        b=nwqWKNcu/URtZnzZoTfnap/UjB+tLPOBX1nWc+x9QpRfe5h7OJth+/skTWJ3pdmP/W
+         pmx4xaXnrP6EvOCYBuySoSsTIMXMT5sXZ2BEIfrtENEbxHhFRj3E1GgHVMqOisWUDBCf
+         32FdE3YkRY0pcT7MTuAFmBUxWIr8KUNCL/zSooilugGyjNp2K8C+cRbJkLnCfWShdOH1
+         veI6E0DL43gL0weCjdMvGK9s/drrDQXnrq8pwAdgTGzfsZgIKozlZJzKIlrnbbyNcG7V
+         V8R3VTOIrj69wpK9ewAwMknN8D/o4GkxOj8aAmfAUmVNAsma1fdEMy4Ja/DNZdKMQUm2
+         v5Kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796577711; x=1797182511;
+        d=1e100.net; s=20260707; t=1796577717; x=1797182517;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zl/VVf9AUSYLt0OMKcgzCVPyGut4FWw2lUiaqK0dbV8=;
-        b=xCfIfBOCP9ymVuzNjXIwfXZDxNfe5cIwRxW250w1Bmb/bNtjPBIZZNnjt7qvCQDQHc
-         GsuaPSDX0279jT394EK0IC0a3nr4EVKTodbCNJA8uuS758FJT7QqTcTEspGNtn36ENJH
-         dAdIyJt426oqaBmUiNbJ81PrjPQ+uqp8oyOid4lzbQX3uQUTPTeLahmWfA2n3EL6X8A9
-         S5siQw6tWklT5kYH3ix2b+4acQSZML2oqLRkFgsulNUBNXqS+flpkuGOaBjYhv2jRcCE
-         95mc/N47xBKgltHRuyMdj5s57R/hhdJErW1ApSsli20NY35mFI4fr4AUvU3ClGpEd0zB
-         w2tg==
-X-Forwarded-Encrypted: i=1; AL+hErH/NgyrDvGMVJvIIBfJuM3Uq6NHoftmfpiEoKG8KqpKzjW2D4H4DTX0a6rkXSJOV5dmVpdmtn1Cnpfn5g8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHx414uEaOvua5J/Uc6r+1nJIyiOYWxwPBh6y5+mekEcnXjLkQE
-	pqZh7ARkJaUobU41oycxvrZ5QJwOssWIt9vMshi+W0/oN4UwdDhCQuebk1kfDNNL9kcT6isKScb
-	6AjGeCgImUQ==
-X-Received: from dybqf19.prod.google.com ([2002:a05:7301:6493:b0:386:b61f:b88e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:705:b0:386:c6e4:5732
- with SMTP id 5a478bee46e88-38751fbfe04mr8593531eec.3.1796577710791; Sun, 06
- Dec 2026 09:21:50 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:21:40 -0800
+        bh=LnrEK8ECh3JXTtZOVEwYEaZS3X24hMvIrxmefAGDXrI=;
+        b=VwH5UMYNYFEZ1GLcREXsib7JsenWOvBirYqwgKnuJYvyU5pIAFEc4GEhVdEYQmeMr9
+         +taRuIUgzQJ2uFJjGIGxLVXCeCVrsrU5cDqy3Sl8U7WglRXC+U+YmP2nBYN+KQkLecut
+         lhkz/gHuTpjbw3iutws6CboXOY9se+Nw7cYGG1/S21DYEw96tsMk41Y5xdZdOhMhy4Oz
+         6jD4+uBa++Yj+x8gfnmqSHkeoHj18vPIX5kLtNGEZ2oj0ksurlT2BhTQdIKAicQjYGM3
+         BEroLY+WsXZSghafibmOWu8E+GtLdEOJ2Gim5117LnvpzrdIkTMeVqWj6q1F0IQps3tC
+         qSuw==
+X-Forwarded-Encrypted: i=1; AL+hErGw67pNY2Ogw1Lgh8SNkWaiKGtvscaCJkfQvR2oJ/lCU1yVxsD1jvAxYj5dT3xq9jvfLNiC+SwEfzWgEdw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/wFKAjQxTDnb1jKKa62RduygAYExfD15bVX+Z8IMImRjOQY5oQ
+	1VOXR0vHZwkMxy6m2CyuYsd8zQV4vTGo6PfRrhj+HanJZURuEN56DhYEkOkrsbBqTmilQICG30m
+	Gv+bkRQ1R3A==
+X-Received: from dlgo33-n2.prod.google.com ([2002:a05:7022:b1e1:20b0:1b5:cfa0:47ca])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b150:20b0:1b3:a22e:b74d
+ with SMTP id a92af1059eb24-1b5d7262f43mr7423116c88.34.1796577716882; Sun, 06
+ Dec 2026 09:21:56 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:21:51 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,35 +77,30 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172140.3909597-1-irogers@google.com>
-Subject: [PATCH] f2fs: sysfs: Dynamically allocate f2fs_kset, f2fs_feat, and f2fs_tune
+Message-ID: <20261206172151.3909847-1-irogers@google.com>
+Subject: [PATCH] ocfs2: cluster: Dynamically allocate mlog_kset
 From: Ian Rogers <irogers@google.com>
-To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
+To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
+	Joseph Qi <joseph.qi@linux.alibaba.com>
 Cc: Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>
+	Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-f2fs_kset, f2fs_feat, and f2fs_tune are static kset/kobject instances
-in tristate module f2fs whose kobj_types lacked .release callbacks.
-When unloading f2fs (or unwinding a failed f2fs_init_sysfs()) with
-CONFIG_DEBUG_KOBJECT_RELEASE=y, kobject_delayed_cleanup() can run after
-the module has been unmapped. In addition, the error paths in
-f2fs_init_sysfs() skipped kobject_put() on the kobject whose
-kobject_init_and_add() failed.
-
-Even with module-resident release callbacks waiting on completions,
+mlog_kset is a static struct kset in tristate module ocfs2_nodemanager
+whose mlog_ktype lacked a .release callback. When unloading the module
+with CONFIG_DEBUG_KOBJECT_RELEASE=y, kobject_delayed_cleanup() can run
+after the module text and static storage have been unmapped. Even with
+a module-resident release callback waiting on a completion,
 free_module() only calls synchronize_rcu() and does not wait for a
-preempted kworker to finish returning from module text. Allocate
-f2fs_kset via kset_create_and_add() and f2fs_feat/f2fs_tune via
-kobject_create_and_add() with kobj_attribute-based sysfs groups so all
-three use the built-in release callbacks in lib/kobject.c, and remove
-f2fs_feat and f2fs_tune synchronously via kobject_del() before putting
-them so no module show/store callbacks can execute after exit.
+preempted kworker to finish returning from module text.
 
-Fixes: bf9e697ecd42 ("f2fs: expose features to sysfs entry")
-Fixes: a907f3a68ee2 ("f2fs: add a sysfs entry to reclaim POSIX_FADV_NOREUSE pages")
-Fixes: b635f2ecdb5a ("f2fs: fix uninitialized kobject put in f2fs_init_sysfs()")
+Allocate mlog_kset dynamically with kset_create_and_add() and attach
+mlog_default_groups via sysfs_create_groups() using kobj_attribute
+(matching o2cb_kset in fs/ocfs2/cluster/sys.c), so final release runs
+in built-in lib/kobject.c code.
+
+Fixes: 52fd3d6fea44 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
 Context:
@@ -131,273 +126,132 @@ Notes:
   LLVM=1 (x86_64 allmodconfig) and checked with scripts/checkpatch.pl --strict;
   not runtime-tested on hardware.
 
- fs/f2fs/sysfs.c | 163 +++++++++++++++---------------------------------
- 1 file changed, 50 insertions(+), 113 deletions(-)
+ fs/ocfs2/cluster/masklog.c | 85 ++++++++++++++++----------------------
+ 1 file changed, 36 insertions(+), 49 deletions(-)
 
-diff --git a/fs/f2fs/sysfs.c b/fs/f2fs/sysfs.c
-index 770ceb12e178..7215585d69fb 100644
---- a/fs/f2fs/sysfs.c
-+++ b/fs/f2fs/sysfs.c
-@@ -64,12 +64,6 @@ struct f2fs_attr {
- 	int id;
- };
+diff --git a/fs/ocfs2/cluster/masklog.c b/fs/ocfs2/cluster/masklog.c
+index 5a30f73d8d67..bd8ce86ebdc5 100644
+--- a/fs/ocfs2/cluster/masklog.c
++++ b/fs/ocfs2/cluster/masklog.c
+@@ -83,18 +83,31 @@ void __mlog_printk(const u64 *mask, const char *func, int line,
+ EXPORT_SYMBOL_GPL(__mlog_printk);
  
--struct f2fs_base_attr {
+ struct mlog_attribute {
 -	struct attribute attr;
--	ssize_t (*show)(struct f2fs_base_attr *a, char *buf);
--	ssize_t (*store)(struct f2fs_base_attr *a, const char *buf, size_t len);
--};
--
- static ssize_t f2fs_sbi_show(struct f2fs_attr *a,
- 			     struct f2fs_sb_info *sbi, char *buf);
- 
-@@ -1061,25 +1055,6 @@ static void f2fs_sb_release(struct kobject *kobj)
- 	complete(&sbi->s_kobj_unregister);
- }
- 
--static ssize_t f2fs_base_attr_show(struct kobject *kobj,
--				struct attribute *attr, char *buf)
--{
--	struct f2fs_base_attr *a = container_of(attr,
--				struct f2fs_base_attr, attr);
--
--	return a->show ? a->show(a, buf) : 0;
--}
--
--static ssize_t f2fs_base_attr_store(struct kobject *kobj,
--				struct attribute *attr,
--				const char *buf, size_t len)
--{
--	struct f2fs_base_attr *a = container_of(attr,
--				struct f2fs_base_attr, attr);
--
--	return a->store ? a->store(a, buf, len) : 0;
--}
--
- /*
-  * Note that there are three feature list entries:
-  * 1) /sys/fs/f2fs/features
-@@ -1098,18 +1073,18 @@ static ssize_t f2fs_base_attr_store(struct kobject *kobj,
-  *     please add new on-disk feature in this list only.
-  *     - ref. F2FS_SB_FEATURE_RO_ATTR()
-  */
--static ssize_t f2fs_feature_show(struct f2fs_base_attr *a, char *buf)
-+static ssize_t f2fs_feature_show(struct kobject *kobj,
-+				 struct kobj_attribute *a, char *buf)
- {
- 	return sysfs_emit(buf, "supported\n");
- }
- 
- #define F2FS_FEATURE_RO_ATTR(_name)				\
--static struct f2fs_base_attr f2fs_base_attr_##_name = {		\
--	.attr = {.name = __stringify(_name), .mode = 0444 },	\
--	.show	= f2fs_feature_show,				\
--}
-+static struct kobj_attribute f2fs_base_attr_##_name =		\
-+	__ATTR(_name, 0444, f2fs_feature_show, NULL)
- 
--static ssize_t f2fs_tune_show(struct f2fs_base_attr *a, char *buf)
-+static ssize_t f2fs_tune_show(struct kobject *kobj,
-+			      struct kobj_attribute *a, char *buf)
- {
- 	unsigned int res = 0;
- 
-@@ -1119,8 +1094,8 @@ static ssize_t f2fs_tune_show(struct f2fs_base_attr *a, char *buf)
- 	return sysfs_emit(buf, "%u\n", res);
- }
- 
--static ssize_t f2fs_tune_store(struct f2fs_base_attr *a,
--			const char *buf, size_t count)
-+static ssize_t f2fs_tune_store(struct kobject *kobj, struct kobj_attribute *a,
-+			       const char *buf, size_t count)
- {
- 	unsigned long t;
- 	int ret;
-@@ -1136,11 +1111,8 @@ static ssize_t f2fs_tune_store(struct f2fs_base_attr *a,
- }
- 
- #define F2FS_TUNE_RW_ATTR(_name)				\
--static struct f2fs_base_attr f2fs_base_attr_##_name = {		\
--	.attr = {.name = __stringify(_name), .mode = 0644 },	\
--	.show	= f2fs_tune_show,				\
--	.store	= f2fs_tune_store,				\
--}
-+static struct kobj_attribute f2fs_base_attr_##_name =		\
-+	__ATTR(_name, 0644, f2fs_tune_show, f2fs_tune_store)
- 
- static ssize_t f2fs_sb_feature_show(struct f2fs_attr *a,
- 		struct f2fs_sb_info *sbi, char *buf)
-@@ -1681,62 +1653,9 @@ static const struct kobj_type f2fs_sb_ktype = {
- 	.release	= f2fs_sb_release,
++	struct kobj_attribute attr;
+ 	u64 mask;
  };
  
--static const struct kobj_type f2fs_ktype = {
--	.sysfs_ops	= &f2fs_attr_ops,
--	/*
--	 * FIXME: Broken kobject lifetime (needs follow-up fix): f2fs_kset is
--	 * a static struct kset in tristate module f2fs, and f2fs_exit_sysfs()
--	 * calls kset_unregister(); unloading the module unmaps the static
--	 * storage without waiting for final kobject cleanup.
--	 */
--	.release	= NULL,
--};
--
--static struct kset f2fs_kset = {
--	.kobj	= {.ktype = &f2fs_ktype},
--};
--
--static const struct sysfs_ops f2fs_feat_attr_ops = {
--	.show	= f2fs_base_attr_show,
--	.store	= f2fs_base_attr_store,
--};
--
--static const struct kobj_type f2fs_feat_ktype = {
--	.default_groups = f2fs_feat_groups,
--	.sysfs_ops	= &f2fs_feat_attr_ops,
--	/*
--	 * FIXME: Broken kobject lifetime (needs follow-up fix): f2fs_feat is
--	 * a static struct kobject in tristate module f2fs, and
--	 * f2fs_exit_sysfs() calls kobject_put(); unloading the module unmaps
--	 * the static storage without waiting for final kobject cleanup.
--	 */
--	.release	= NULL,
--};
--
--static struct kobject f2fs_feat = {
--	.kset	= &f2fs_kset,
--};
--
--static const struct sysfs_ops f2fs_tune_attr_ops = {
--	.show	= f2fs_base_attr_show,
--	.store	= f2fs_base_attr_store,
--};
--
--static const struct kobj_type f2fs_tune_ktype = {
--	.default_groups = f2fs_tune_groups,
--	.sysfs_ops	= &f2fs_tune_attr_ops,
--	/*
--	 * FIXME: Broken kobject lifetime (needs follow-up fix): f2fs_tune is
--	 * a static struct kobject in tristate module f2fs, and
--	 * f2fs_exit_sysfs() calls kobject_put(); unloading the module unmaps
--	 * the static storage without waiting for final kobject cleanup.
--	 */
--	.release	= NULL,
--};
--
--static struct kobject f2fs_tune = {
--	.kset	= &f2fs_kset,
--};
-+static struct kset *f2fs_kset;
-+static struct kobject *f2fs_feat;
-+static struct kobject *f2fs_tune;
+ #define to_mlog_attr(_attr) container_of(_attr, struct mlog_attribute, attr)
  
- static ssize_t f2fs_stat_attr_show(struct kobject *kobj,
- 				struct attribute *attr, char *buf)
-@@ -2047,22 +1966,30 @@ int __init f2fs_init_sysfs(void)
+-#define define_mask(_name) {			\
+-	.attr = {				\
+-		.name = #_name,			\
+-		.mode = S_IRUGO | S_IWUSR,	\
+-	},					\
+-	.mask = ML_##_name,			\
++static ssize_t mlog_show(struct kobject *obj, struct kobj_attribute *attr,
++			 char *buf)
++{
++	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
++
++	return mlog_mask_show(mlog_attr->mask, buf);
++}
++
++static ssize_t mlog_store(struct kobject *obj, struct kobj_attribute *attr,
++			  const char *buf, size_t count)
++{
++	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
++
++	return mlog_mask_store(mlog_attr->mask, buf, count);
++}
++
++#define define_mask(_name) {					\
++	.attr = __ATTR(_name, 0644, mlog_show, mlog_store),	\
++	.mask = ML_##_name,					\
+ }
+ 
+ static struct mlog_attribute mlog_attrs[MLOG_MAX_BITS] = {
+@@ -123,59 +136,33 @@ static struct mlog_attribute mlog_attrs[MLOG_MAX_BITS] = {
+ static struct attribute *mlog_default_attrs[MLOG_MAX_BITS] = {NULL, };
+ ATTRIBUTE_GROUPS(mlog_default);
+ 
+-static ssize_t mlog_show(struct kobject *obj, struct attribute *attr,
+-			 char *buf)
+-{
+-	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
+-
+-	return mlog_mask_show(mlog_attr->mask, buf);
+-}
+-
+-static ssize_t mlog_store(struct kobject *obj, struct attribute *attr,
+-			  const char *buf, size_t count)
+-{
+-	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
+-
+-	return mlog_mask_store(mlog_attr->mask, buf, count);
+-}
+-
+-static const struct sysfs_ops mlog_attr_ops = {
+-	.show  = mlog_show,
+-	.store = mlog_store,
+-};
+-
+-static struct kobj_type mlog_ktype = {
+-	.default_groups = mlog_default_groups,
+-	.sysfs_ops      = &mlog_attr_ops,
+-	/*
+-	 * FIXME: Broken kobject lifetime (needs follow-up fix): mlog_kset is
+-	 * a static struct kset in tristate module ocfs2_nodemanager, and
+-	 * mlog_sys_shutdown() calls kset_unregister(); unloading the module
+-	 * unmaps the static storage without waiting for final kobject cleanup.
+-	 */
+-	.release        = NULL,
+-};
+-
+-static struct kset mlog_kset = {
+-	.kobj   = {.ktype = &mlog_ktype},
+-};
++static struct kset *mlog_kset;
+ 
+ int mlog_sys_init(struct kset *o2cb_kset)
  {
- 	int ret;
+ 	int i = 0;
++	int ret;
  
--	kobject_set_name(&f2fs_kset.kobj, "f2fs");
--	f2fs_kset.kobj.parent = fs_kobj;
--	ret = kset_register(&f2fs_kset);
--	if (ret)
--		return ret;
-+	f2fs_kset = kset_create_and_add("f2fs", NULL, fs_kobj);
-+	if (!f2fs_kset)
+-	while (mlog_attrs[i].attr.mode) {
+-		mlog_default_attrs[i] = &mlog_attrs[i].attr;
++	while (mlog_attrs[i].attr.attr.mode) {
++		mlog_default_attrs[i] = &mlog_attrs[i].attr.attr;
+ 		i++;
+ 	}
+ 	mlog_default_attrs[i] = NULL;
+ 
+-	kobject_set_name(&mlog_kset.kobj, "logmask");
+-	mlog_kset.kobj.kset = o2cb_kset;
+-	return kset_register(&mlog_kset);
++	mlog_kset = kset_create_and_add("logmask", NULL, &o2cb_kset->kobj);
++	if (!mlog_kset)
 +		return -ENOMEM;
- 
--	ret = kobject_init_and_add(&f2fs_feat, &f2fs_feat_ktype,
--				   NULL, "features");
--	if (ret)
-+	f2fs_feat = kobject_create_and_add("features", &f2fs_kset->kobj);
-+	if (!f2fs_feat) {
-+		ret = -ENOMEM;
- 		goto unregister_kset;
-+	}
- 
--	ret = kobject_init_and_add(&f2fs_tune, &f2fs_tune_ktype,
--				   NULL, "tuning");
-+	ret = sysfs_create_groups(f2fs_feat, f2fs_feat_groups);
- 	if (ret)
- 		goto put_feat;
- 
-+	f2fs_tune = kobject_create_and_add("tuning", &f2fs_kset->kobj);
-+	if (!f2fs_tune) {
-+		ret = -ENOMEM;
-+		goto put_feat;
-+	}
 +
-+	ret = sysfs_create_groups(f2fs_tune, f2fs_tune_groups);
-+	if (ret)
-+		goto put_tune;
-+
- 	f2fs_proc_root = proc_mkdir("fs/f2fs", NULL);
- 	if (!f2fs_proc_root) {
- 		ret = -ENOMEM;
-@@ -2072,19 +1999,29 @@ int __init f2fs_init_sysfs(void)
- 	return 0;
- 
- put_tune:
--	kobject_put(&f2fs_tune);
-+	kobject_del(f2fs_tune);
-+	kobject_put(f2fs_tune);
-+	f2fs_tune = NULL;
- put_feat:
--	kobject_put(&f2fs_feat);
-+	kobject_del(f2fs_feat);
-+	kobject_put(f2fs_feat);
-+	f2fs_feat = NULL;
- unregister_kset:
--	kset_unregister(&f2fs_kset);
-+	kset_unregister(f2fs_kset);
-+	f2fs_kset = NULL;
- 	return ret;
++	ret = sysfs_create_groups(&mlog_kset->kobj, mlog_default_groups);
++	if (ret) {
++		kset_unregister(mlog_kset);
++		mlog_kset = NULL;
++	}
++	return ret;
  }
  
- void f2fs_exit_sysfs(void)
+ void mlog_sys_shutdown(void)
  {
--	kobject_put(&f2fs_tune);
--	kobject_put(&f2fs_feat);
--	kset_unregister(&f2fs_kset);
-+	kobject_del(f2fs_tune);
-+	kobject_put(f2fs_tune);
-+	f2fs_tune = NULL;
-+	kobject_del(f2fs_feat);
-+	kobject_put(f2fs_feat);
-+	f2fs_feat = NULL;
-+	kset_unregister(f2fs_kset);
-+	f2fs_kset = NULL;
- 	remove_proc_entry("fs/f2fs", NULL);
- 	f2fs_proc_root = NULL;
+-	kset_unregister(&mlog_kset);
++	kset_unregister(mlog_kset);
++	mlog_kset = NULL;
  }
-@@ -2094,21 +2031,21 @@ int f2fs_register_sysfs(struct f2fs_sb_info *sbi)
- 	struct super_block *sb = sbi->sb;
- 	int err;
- 
--	sbi->s_kobj.kset = &f2fs_kset;
-+	sbi->s_kobj.kset = f2fs_kset;
- 	init_completion(&sbi->s_kobj_unregister);
- 	err = kobject_init_and_add(&sbi->s_kobj, &f2fs_sb_ktype, NULL,
- 				"%s", sb->s_id);
- 	if (err)
- 		goto put_sb_kobj;
- 
--	sbi->s_stat_kobj.kset = &f2fs_kset;
-+	sbi->s_stat_kobj.kset = f2fs_kset;
- 	init_completion(&sbi->s_stat_kobj_unregister);
- 	err = kobject_init_and_add(&sbi->s_stat_kobj, &f2fs_stat_ktype,
- 						&sbi->s_kobj, "stat");
- 	if (err)
- 		goto put_stat_kobj;
- 
--	sbi->s_feature_list_kobj.kset = &f2fs_kset;
-+	sbi->s_feature_list_kobj.kset = f2fs_kset;
- 	init_completion(&sbi->s_feature_list_kobj_unregister);
- 	err = kobject_init_and_add(&sbi->s_feature_list_kobj,
- 					&f2fs_feature_list_ktype,
 
 base-commit: f62fba71a846ebe59423bfd057af023b418935a0
 prerequisite-patch-id: 0c92fd08a2376cb98bfbdcef5ba7bcb32075d477
+prerequisite-patch-id: 1e2cd2b77bef1c236921c67ffb4806ee7cded3b1
 -- 
 2.56.1.915.g69d5ec7298-goog
 
