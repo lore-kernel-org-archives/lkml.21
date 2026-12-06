@@ -1,106 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796533450;
-	b=NCNWiNmEe1i/a3yV1L4Q3zJUfSi5+0lBzA5nSGH+zTPyVAoemYAhu32dMLqNqEqPXIWn
-	 wTbWVyNeGXKBXzzMPB8Qsi5Ysy4qMS4qkLVhcPTy4ysUAweR45cO31TeDBxZ/4qFSO582
-	 /3aGP7f7U3qasY11SXZExx3tg0WV9a8Bth0d9u9mFOmB5dM2tLANhawdOXKIFwbpdDYtE
-	 zBM+iim4MzYcUV3+ae1Veg9SlOQ3B2TUShq4hAMrKpJhOXP+iqRbmLic2gN42UChz08p2
-	 149iAbXFX9BUoXP3EJeZQbbuoRpsI59UzcdpDYRaQ6T0iTWTIihZx5imPjAKPxyd2Jg==
+	t=1796533604;
+	b=vhNtORhvAfxqs3W+R8o80nSjBawOjqyOBNeE/eTJ1X1H86DvOOBd4BNwLAr6pY//bQtl
+	 xNMxtykixU2vps3yNtXDaasx9+qk5JcWwzZYUC5QJD1ASBfbgWGJn5l7iR2CzWYOztBUO
+	 KOapX8gaAhB3TYMIusKi8t6cwJp4M0bKtKDesSsUj9Tw5bd0BWwHgDV0fxcUi+D2Ap/q6
+	 WTSUG9PU37N5FneacTzGPEyxtGd1vKO7Bv+LN4dWaeiWE9J8U8UxYBAZyf6Cfmw8GIk4C
+	 FqDMNbdgqSGIkEJmJSXKJz6J5JZiAXQXpDUz0dOSiC4P8dQydBUdgkBnL8gWvqOv5iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796533450;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2QcTGXYmAZRpr/xgr4FLsdHMDpVe5BHqhmZ99TQpfFU=;
-	b=Ume0Lo6mNbV/GTTgOqmcbGMl+wJ9+PzdMyWq/0483KGvBpihKAAr6Eojjhy8ga4icl51
-	 WfNM58nKbNAI8RwzgMZoo0gs05RXZxT06F1etQa5GODIdfnd5yOz11W1YxailKiCofqIO
-	 WlbE79meIZmpoepPm9Z4t0F7sMjTy1ej+K1t2BPCBNnmRfpi3cnno9OQluiMytuDCE4A/
-	 tFPkGcEjG7So0j/xcje4fGlHtKyIUsPT6aUQI/Q6zLyVJzuTp8IAzE2CRaljay75Dk+Rd
-	 q3+ufQKYJV4o11Ryb561vrHzT7mJlzsC0LH8VkUVxgq8A3IjoqyVzQadEVlX5hpFYXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796533604;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3w+D08Nl0BzxoIEkdoy+Cu+fPDQRF9MYg11bEKcIby4=;
+	b=f27MEtq8yoczux5jZ+oQL1YlOiCZ2cBSBS/9Ojaksm50bo99JB/D7Fm0Vi1oz7ar8rji
+	 rcV7pWRuwzGyG0RWdBEQds+9thIfvlOHtMPcMEm8pGjIlRfT2R4sobOORUg1j2apm3kSX
+	 lpT6cUzUglVSIc3mOQ+pIhdEgAvLK/i4NcmEzSq1o6bHkE67MwFQ3T4LD5/h+vO8TKF3F
+	 IesekQUjfzZLwQm6QjM2Dw3aeUSKcUOkaT9dTbLlwNL+eYXNnwXxEvEGjxbShi3fK/nPr
+	 lrSj9TzBc2SLqg3nKTrU4p62y05hm1aK/GNO1eYDkuBMNTbsYAxMnVMZYYzhjruyvfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="NUKwvDx/";
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgbTuLmF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2127606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2127606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8E4CD606A31F;
+	Sun,  6 Dec 2026 05:06:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NUKwvDx/
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38747f42472so3706421eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 21:04:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796533449; x=1797138249; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2QcTGXYmAZRpr/xgr4FLsdHMDpVe5BHqhmZ99TQpfFU=;
-        b=NUKwvDx/0OyIwjFKkBAVjuQeh1BOiyGi8WiY3uRCYAFXGetpNvGmeWRI26WPNcAfnP
-         Io+VpTPxQGMyv7HDRazFvB5yVpCBXAZPjVr6as3NUWvGZogTrZC90iZKCZEoL5pRgK3N
-         qZodaM+gYD+Rf3KOnBikLqiXfEN9/vBRONMh61IYXoqTNvBT4i3+eloZv+rQliUFUkZ1
-         dYqzYFayQTVIKsWeCb9tBE5DaPse6grKTfhzOsR5nKrOUrIJxr2UImy8RCNkrKdrVe3F
-         xJVhV6U6GRpTiGzZsL2L+kyTtAm2JfyHkn+P4mx0DCaQXVjhey4xJkdpACsIQeTy8xql
-         ik+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796533449; x=1797138249;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2QcTGXYmAZRpr/xgr4FLsdHMDpVe5BHqhmZ99TQpfFU=;
-        b=1GRlWc2JxLVFTfT+Of/7Y4ywuGFKSctEngqnw8i2Sa9rKHU5jQsmCCMm1WXxLZgp1I
-         sOz+vsI/1atm5+TWlodl1fvj/uqt+BE5rOaqLP/UCg3rnNLumQEJ70rdJXmdXdmfuk+O
-         IJjInldZ0RnuHU+nU+l+hC0pnWZbaLPSbU42TR1utOHydL7GCIhMTHK05rgDvmiWneaV
-         KidqmxcTAjY17LpKHuw7bjg1wJKAySKoSMjSv4n8DxI/WJInyUjbq4Bs7jx9I+qVVb49
-         yvmStJDt0+dx59RiqtDziZq4HM9XSJbqRdERc5AVjc46Fd0mT7dgupfIFjFQd09QtQOI
-         akIg==
-X-Forwarded-Encrypted: i=1; AL+hErG0eROhR/8TYpT6she8Ol5yfj75E+Y28o7n0yO+5AW2qCSf6YydpWtVq1s8F/jbjLrFWgO/uPRDlauwXuA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHL5TPw0DmVAKZjTPB64U11hU84KP8/hLAel0uMkXtlR5r3omUb
-	iplEf7HWuh8BlykmgpjxE5JswHy/dottm2cpm4ILHOQ3x0jL5y2/sF4/
-X-Gm-Gg: AZFdTZcRgzwgZCojSe6fGjWs/IZDaM0KcvYfm8wTVhl4U971FYZAtN1ZZ6WEEglmr6i
-	hTgLLfRy3HlY9sjyaEt8lRoHus1aTAdp0kGDqWygmz0jiLljr9st4u1H6pZC7iJxBZQpKn6GJAR
-	xPgbzgNFJjox0MhSG46yILZq7MDZQl1Il1TKZs/ksnL/y0HUnsxvPtXCxA/pRlEPat8OKWqeX/l
-	NC+aO170XvfBKlDPRIgFsTd79myS3yONyyui339SZMsG57sSsqFkvvSY52UjJ935cIQG5YKBWaK
-	R7fvD07ZSQ5PW/XY+//Ro4yeVmfB/Uyu+ea+3imTgWmRq3EHMkqpz3mDXZgtudn798RKO4VGsvW
-	kKXhehZXKxw1BO9buseigjE67l//darEHjkZUmyGyajYcxiqz0GIpiIs6KBRw6YyERgvI9koJ24
-	uMd1uea9fxN9EA+jEEuzLo0I9U34uONzJnnrD5NLDjj1EovBhyZlugasKYPkGH+7RXkhR3FNQax
-	EihWJyNAy+F+ZJnJSobMYxK8atx8wuniO8ojbPI6C4S/Anp+1FEEtReH2etijsZOkagcFCJslBZ
-	CrpFxOZ49PqSMUHgsAG1XNLb3i3qksRyELY5zrQ=
-X-Received: by 2002:a05:693c:42d9:b0:386:b08e:4b7b with SMTP id 5a478bee46e88-387521cb325mr6891100eec.29.1796533448587;
-        Sat, 05 Dec 2026 21:04:08 -0800 (PST)
-Received: from arch.localdomain ([152.175.35.29])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm29086280eec.2.2026.12.05.21.04.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 21:04:07 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Jun Yan <jerrysteve1101@gmail.com>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH v5 RESEND] drm/bridge: analogix_dp: use devm_phy_optional_get() for the DP PHY
-Date: Sun,  6 Dec 2026 13:03:58 +0800
-Message-ID: <20261206050359.202772-1-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgbTuLmF
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6AD2A1F0092B;
+	Sun,  6 Dec 2026 05:06:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796533604;
+	bh=3w+D08Nl0BzxoIEkdoy+Cu+fPDQRF9MYg11bEKcIby4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QgbTuLmFwsUOlxg3Vy9coRuDFxLzJl9QZ3gHjILJeo6c1R/lt7LL0n1txh2hXN/Ri
+	 bMMq2ME+ua7LoXIjL4mYPiF3ojE9zeb3Q704imevfMOX95nzENVcSsmhkASlBMfIwM
+	 KTze4YP3m9D8x09MG5nF0BZbxpta+SdCYSdOQhsPnxY40cfDXwR3/OHKnlvV66yD3R
+	 pf97HbADgsQksMN62G6Qnrd6tIVvVGeeoH9rozpk9/Ytzfw+9wdOdA4KO9RgFQQpNJ
+	 He0klwe06wdVSxH5XMsS+XAV/faPcNffzJdU15ypOqbPI30qYz50PG25pbdjT4j91i
+	 jJLiKslm6TYrg==
+Date: Sun, 6 Dec 2026 07:06:40 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axTtYKYBL50Ppboc@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <20261205032633.1702772-28-jarkko@kernel.org>
+ <axTqOcDc2MuGtrGa@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,88 +119,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axTqOcDc2MuGtrGa@kernel.org>
 
-The DP PHY is optional: the Rockchip RK3399 eDP controller has an
-integrated PHY that is part of the Analogix DP block and is programmed
-through the controller's own MMIO registers, so its DT node has no
-"phys"/"phy-names" property. The other supported Rockchip variants
-describe a separate PHY and are unaffected.
+On Sun, Dec 06, 2026 at 06:53:17AM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
+> > Add a page that pulls in existing kernel-doc and link it from the
+> > userspace API index.
+> > 
+> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> 
+> Documentation has been extensively refined:
+> 
+> https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
+> 
+> It contains a lot of datasheet type of tabular information and lists for
+> checking up things, and is actually a useful guide now to navigate all
+> of this.
+> 
+> The kdoc inclusions from other subsystems than runfd have been removed
+> as a result. Also associated kdocs have been rewritten in the style
+> and conventions of the respective subsystems.
+> 
+> The supplemental documentation I added fully supplements it (and more),
+> and kdoc-inclusions are only used for runfd API.
+> 
+> I made these changes because documentation was not in par with the
+> implementation anymore, and any interleaving between subsystem
+> changes should be wiped away as spotted.
+> 
+> The documentation contains detailed information of all phases of the
+> container life-cycle and various constraints affecting them.
+> There's also code examples.
 
-devm_phy_get() therefore returns -ENODEV on RK3399 and the driver logs a
-misleading "no DP phy configured" error before falling back to a NULL phy.
-Use devm_phy_optional_get() instead, which returns NULL when the PHY is
-absent and propagates any other error, and drop the open-coded -ENODEV/
--ENOSYS handling and the spurious error message.
+I chose datasheet/spec style format because it is a checkup list for the
+patch set. Something is probably wrong if there is a mismatch between
+the written assumptions and implementation, and this parity must be
+reached and retained.
 
-The behaviour is unchanged for both CONFIG_GENERIC_PHY settings, because
-the real implementation never returns -ENOSYS:
+Anything written to rst applies only to the version at the Git branch,
+at most (as I need to actually check that), and future versions of the
+patch set (as a precondition).
 
-- CONFIG_GENERIC_PHY=n: devm_phy_optional_get() is a stub returning NULL
-  (devm_phy_get() returns -ENOSYS, which the old code mapped to NULL).
-- CONFIG_GENERIC_PHY=y, no PHY described in DT: devm_phy_optional_get()
-  converts -ENODEV to NULL, exactly like the old code, which mapped
-  -ENODEV to NULL in its open-coded check.
-- CONFIG_GENERIC_PHY=y, any other error: still propagated, as before.
-
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
-Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
----
-
-Changes in v5:
-  - Fix the comment and the commit message to mention RK3399 only.
-  - Link to v4: https://lore.kernel.org/dri-devel/20261115053625.404795-1-jerrysteve1101@gmail.com/
-
-Changes in v4:
-  - Rework the commit message to explain why the behaviour is unchanged
-    for both CONFIG_GENERIC_PHY settings, with one bullet per case, as
-    requested by Luca Ceresoli.
-  - Link to v3: https://lore.kernel.org/dri-devel/20261110023721.2014061-1-jerrysteve1101@gmail.com/
-
-Changes in v3:
-  - Add missing changelog entries and reference links
-  - Link to v2: https://lore.kernel.org/dri-devel/20261013134659.335829-1-jerrysteve1101@gmail.com/
-
-Changes in v2:
-  - Added comments to explain the changes made.
-  - Link to v1: https://lore.kernel.org/dri-devel/20260924020417.868588-1-jerrysteve1101@gmail.com/
-
- .../drm/bridge/analogix/analogix_dp_core.c    | 22 ++++++-------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index 8bccd20a224f..15d9e8ec1c27 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -1428,21 +1428,13 @@ analogix_dp_probe(struct device *dev, struct analogix_dp_plat_data *plat_data)
- 	if (ret)
- 		return ERR_PTR(ret);
- 
--	dp->phy = devm_phy_get(dp->dev, "dp");
--	if (IS_ERR(dp->phy)) {
--		dev_err(dp->dev, "no DP phy configured\n");
--		ret = PTR_ERR(dp->phy);
--		if (ret) {
--			/*
--			 * phy itself is not enabled, so we can move forward
--			 * assigning NULL to phy pointer.
--			 */
--			if (ret == -ENOSYS || ret == -ENODEV)
--				dp->phy = NULL;
--			else
--				return ERR_PTR(ret);
--		}
--	}
-+	/*
-+	 * RK3399 uses the Analogix DP controller built-in PHY,
-+	 * no extra PHY configuration is required.
-+	 */
-+	dp->phy = devm_phy_optional_get(dp->dev, "dp");
-+	if (IS_ERR(dp->phy))
-+		return ERR_CAST(dp->phy);
- 
- 	dp->clock = devm_clk_get(&pdev->dev, "dp");
- 	if (IS_ERR(dp->clock)) {
--- 
-2.56.1
-
+Br, Jarkko
