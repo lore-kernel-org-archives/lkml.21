@@ -1,73 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796560496;
-	b=OGdOB9iekcT0ZSg5KZpjx/edEwG4+xwmWeoRGZBULarIf7Mdn38rIK5LMRPosyKPPPbc
-	 8FmiAGilqzbt3Ca9yT+mE0l1NyHoEFv4gyOIvn2Cf0izvlidH3oH9Pi8ewpwoz06F9JmB
-	 uPDY+ihS/nJMFA0mSm/M6Is9VcesPLmzu4RmW0xAAMzhg1liKHJgNjwY2ryX2ctycDCUW
-	 O5ZYy8Hf9jmZ1k7y2xIYIXAJW6ec37kp739CSwjTtmUJzFijmoxOs75C6oSu90HqtBNO+
-	 KfOGfMkRN3L3J+3EN5uaQnkmDnWcMJvLIWAaY7LQdzunt+0dCcMeudUHHs11rrc/+lg==
+	t=1796560570;
+	b=plVSGvSZ4TrOI/ZPp4oBzuC8BvtNYznMNr8mok7ZQ+N3sGtxbBcCBbc+23LNh0DlGis6
+	 Ge7f3nKfab4CZ+RhQFmHpj6x/SyjBwpiJ/CdR3ObU+iSqUIsVcb5aXb8dAQJ7QxrGFH4e
+	 pw/BqCQWeL/9nuN/GwJzhJP8TT6/GF6ld41wqdQxgQvHF3AADyrhTenlrGMrCBHkeD0X4
+	 LgLv5zNLHw3Xg8VKQIOGIdRd0sZ6oOnORPu1eL75rC1Q1MCXtpM6yCLNm/HZ3SYIf3qbw
+	 oFHSu1XxwxyNZisEZHT+OrC3VDnkeU3z0l35PY2rBW0R0OmneMRn64UIKz94VdogMiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560496;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=9QJo2/tnkUN1m1e2iKHsrRQtoaQLvPuCS7H4isUOE1c=;
-	b=KQlSr7WPkIOviUTAamz/8z754Cwt7Vfnct5lXvV0L/Bl+x+0HH++wefc0UxfOpVXNxNF
-	 PlxJ8+/OOtv66Rhwt65KcpPDe7GDw500MIvKsWphvTPlTry9CyGDiPMLpPHIIypmK43Ac
-	 K786230VaOGFPeRMKry/QFvCDjk8/PRtu4/eam9kV4OohbPww2gBIcKyqJ2gFPeLJdaph
-	 f/y7kP0UUWn99dKEoJSpMLeuBIAWCpxcQzWlZzsWJsDcRxiAymCLw3AI8Whz6/GyQOafV
-	 DT/oBxyWrWuSRKvW0yOSB3Vl8IVQf62LGDey4YS26TrccFf1OzTMnJYi6Evb1pIDsbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796560570;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=13X0O6EcTcutDfWcIay8MGJp03v3DNAsCVHyqgiEk5Q=;
+	b=SpjX+F4J4IffaxXfuFsDoGUwao+sdKI9CByib0x7pCinAbWacwsnKNtpK75aJCUCFnjG
+	 nFQsGROHpHp/3KFZc1bVj3BBf2m1/FjgxPC3VZCeaQJkSoQKzIoNkD6ReorNg2i39P+90
+	 YxSDRUrQn5QY4lLFGPElT/aGupnlgdEEmMiJm0PA5Obf6rvBzWorfbHJMedWwy29I9duu
+	 EMG7YaMdtnVqkC0LW61sseTi8j4mYS5tfC11JhsyZk3FZ/UTVOfg0lPSJupQPU93Fk+vA
+	 3DOLYW4MWqNXaDgS5MV3EB7qvjM4iE/5RNajJUGletyGZD6sGEXWcI5agHXVpGwYLWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c2/dthvA";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Pf1tF+/v";
+	arc=none smtp.remote-ip=91.218.175.211
+Received: from mta0.migadu.com (out-211.mta0.migadu.com [91.218.175.211])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC69606A680;
-	Sun,  6 Dec 2026 12:34:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9571606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 12:36:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9571606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2/dthvA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 008181F00A10;
-	Sun,  6 Dec 2026 12:34:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796560496;
-	bh=9QJo2/tnkUN1m1e2iKHsrRQtoaQLvPuCS7H4isUOE1c=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=c2/dthvATR+LsoetZyhdk+IjsKfHLkCdaGYc+iK7Cye65+Adhms5TOZVlWLix5w+g
-	 pjtBGbVNFmiz9qAkXdqXAE3Nv+KqKJyVBGy6ubSvbM1NvuIUR1lIX/kev67dR8HIen
-	 VwfPUkpMjQINrXG73u121li15PnCc8dQUoUoLxVZWC9ucFG72ecI8jGhskvsp8hD12
-	 LP1rv0KLWObFzFp7d2vykmb+lFiYHZWWo4CDwv03D/CN4Ees7Vo9v1/wd7iBwSehu4
-	 rbtWXwLyk3I4iuogBeXc1JBZI0H331qtvrm8JNmv00wuXyZgNRnAdQsHA608aVTbeB
-	 aF2FvNfdl+wyg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 30DD9780043;
-	Sun,  6 Dec 2026 07:34:55 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Sun, 06 Dec 2026 07:34:55 -0500
-X-ME-Sender: <xms:blYVax81kWz4fPKyPUIiuUmit09aJT05C7xINVwwksuReWUUXiVjMQ>
-    <xme:blYVawhMsGVvDq93z8HUqBzKaP6SnDaokEAcdyKbppMbkxjMdY6EeS7RTNtLySyaj
-    aBWFJ9iMqyfVZ9eDk6j1HiGmheWrS6ETPjYICBQR7FdNgL6cOqUeRvN>
-X-ME-Proxy-Cause: dmFkZTGw10cBVCgDY1aAcdJ7FC4KC1X7/3X9Y/O0magmqJzvFjA6Nn2NUvkno9AAgnzu2j
-    qcZDRZ9mKTbhYbJ4PnzsONtNwdDcdHsL6OI3Xb3SHdSu4/GB7tR3JRFlKf+L0SnCGrVQlS
-    HGOq50WaDsKxIyUq0cAqs8OFuXFJSU26ri0l0PRNjzIqv6luTXnH3ua5zYi2Ih07Q6tst2
-    AewQFg6SfHIRTtdTZ80zh3OHtI19XMokB0mk94JVG1rfu72set/8LsBWSmP0cVxlk+ZCok
-    NkiVR3fMQx3Z5zG22c0RK6i5MAXLpS4WrrEsTh1At83K0QvH6GLjIMwtADMiQzcwVWJiW8
-    DDBcYpo6+qtSg34C9XUgazlckCEo/dqf1/CeuaHNsC/BJLuXHGgJI+Ntr7JDvIOFbLT7DY
-    mUBhBO2r0kX1OOns1pl23T+nFN5Nsj/g3gQn5mqC1kRCx5oUBiR+LRkP/Sf8kP9zr1CAtU
-    YQgng6XDF9ZMgHiiiI0suAUPa5SntTvrkyvQ5NZujFbJk4g9PnDy/n80Oto1Xwq2sPT6Bj
-    QBY+Nob+F/IOhK6EgJL3TLMADqcJpz5sOwBMn4Hk0fRJ7dZqqP610m5blSHGRdgYDoSV9G
-    wQU7QQaQHUknyI63VEh5zkb1dkCgNgbgqSYgnDW+a/485j/cTmpH1c2sC4bg
-X-ME-Proxy: <xmx:b1YVa8GwpQZXOe0075IArmfYwHDWtD5KZIRuMkrz6SjaTEWdF78Tkg>
-    <xmx:b1YVa4JTBo2CpGLs465zppG0enoMehyAm0ZS8Y06GvXEgLIdIv72MQ>
-    <xmx:b1YVa45jA7SSr3IPUxfNIQHJW8LbZwFpjttDD836PmM9CdRV1jqWgQ>
-    <xmx:b1YVaxknkMkUEe7sC9kP73hV9VPn6yTXvaAeiPpbGnWbmaQnv_zhLQ>
-    <xmx:b1YVa9SxK1SJ9YNx6vSycgJcCRg6Zndp8lxOlMaA85AxucZYZ2zxRiZp>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id BAD0DF60088; Sun,  6 Dec 2026 07:34:54 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pf1tF+/v
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=dy4vcAvCXTB3skcR2rTopWeZ/THNQfVDz2YsYhGyOu8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796560566; v=1; x=1797165366;
+ b=Pf1tF+/v3rjF4wpdJxyPTmScp22L3dSTlBMPpcoNTtKxVnLpe2XHkm9RORpblVAymMXw6gaI
+ uejvLLUN6JTfsXm4/mO5i840w4FAPBtVYq4xI4Q5o8ZmsfnnyNDfYcYFmJZ/CJSdM0A9nPLsF+m
+ ClKDrn4B5HLaT+KzonoJbj9M=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id db4020b640e3ce6e;
+	Sun, 06 Dec 2026 12:36:06 +0000
+X-Mizu-Trace-ID: db4020b640e3ce6e
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 6 Dec 2026 20:35:54 +0800
+From: Peng Fan <peng.fan@linux.dev>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH] virtio: reset the device when probe fails
+Message-ID: <axVWql_egNtrrjaU@fedora>
+References: <20261205-virtio-reset-v1-1-c2203390b005@nxp.com>
+ <20261205073228-mutt-send-email-mst@kernel.org>
+ <axVA3PHCzLGm7jux@fedora>
+ <20261206062620-mutt-send-email-mst@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,46 +70,197 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AOpDtXLsHCTR
-Date: Sun, 06 Dec 2026 07:34:34 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Oleg Nesterov" <oleg@redhat.com>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
- eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
- martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
- cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Message-Id: <1796557165.1.218.0@kernel.org>
-In-Reply-To: <axVANhbORkGcrITl@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <20261204233428.14861-9-mason@kernel.org> <axQsx5oQQZVvd39o@redhat.com>
- <axVANhbORkGcrITl@redhat.com>
-Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261206062620-mutt-send-email-mst@kernel.org>
 
-On Sun, Dec 6, 2026, at 6:00 AM, Oleg Nesterov wrote:
-> OK, this won't work if somebody increments signal->sigcnt, but probably
-> __put_task_struct() can check tsk == tsk->signal->group_leader before
-> put_signal_struct(). Still not sure...
+Hi Michael,
 
-The last put_signal_struct() frees the leader, so others can hold a sigcnt
-too.  The end of free_task() becomes:
+On Sun, Dec 06, 2026 at 06:33:58AM -0500, Michael S. Tsirkin wrote:
+>On Sun, Dec 06, 2026 at 07:02:52PM +0800, Peng Fan wrote:
+>> On Sat, Dec 05, 2026 at 07:35:04AM -0500, Michael S. Tsirkin wrote:
+>> >On Sat, Dec 05, 2026 at 06:27:26PM +0800, Peng Fan wrote:
+>> >> From: Peng Fan <peng.fan@nxp.com>
+>> >> 
+>> >> A driver probe can fail after the transport has already enabled the
+>> >> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
+>> >> modern delete path does not clear it, so a failed probe leaves the queues
+>> >> enabled. Because register_virtio_device()'s reset is not repeated on a
+>> >> later sysfs bind,
+>> >
+>> >what is a sysfs bind?
+>> 
+>> It is something below:
+>> ret = writef("/sys/bus/virtio/drivers/virtio_probe_test/bind", "%s\n", dev);
+>
+>why are you trying to do this?
 
-	if (tsk != sig->group_leader)
-		free_task_struct(tsk);
-	put_signal_struct(sig);
+For example after virtio-input driver probe fails, the driver and device are not
+bound. User could write device name to 'bind' to trigger probe again.
 
-The bots tested this out and didn't find problems.
+>
+>> >
+>> >> setup_vq() then rejects the still-enabled queue and the
+>> >> device can never be bound again.
+>> >> 
+>> >> Reset the device in virtio_dev_probe()'s error path before marking it
+>> >> FAILED, so a failed probe leaves the device in a clean state for rebind.
+>> >> 
+>> >> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+>> >> ---
+>> >> A driver probe can fail after the transport has already enabled the
+>> >> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
+>> >> modern delete path does not clear it, so a failed probe leaves the queues
+>> >> enabled. Because register_virtio_device()'s reset is not repeated on a
+>> >> later sysfs bind,
+>> >> setup_vq() then rejects the still-enabled queue and the
+>> >> device can never be bound again.
+>> >> Reset the device in virtio_dev_probe()'s error path before marking it
+>> >> FAILED, so a failed probe leaves the device in a clean state for rebind.
+>> >
+>> >why is this repeated?
+>> 
+>> Hope I not missunderstand. If you are asking a repeated reset,
+>
+>I am asking why did you repeat the same message twice in the commit log.
 
-The catch is that BPF programs can still reach the leader in the meantime, so
-its ->cgroups, ->exec_state and ->bpf_storage can't be left stale any more.
-With those fixed, it's shorter than this patch, bacct_add_tsk() doesn't need
-pid_alive(), and the pidfd, ptrace and cgroup selftests work as before, with
-KASAN.
+Sorry. I use b4 to manage the patch, I intented to put more info in cover-
+letter (mainly the test code) with some background info, so the commit message
+was duplicated in cover-letter.
 
--chris
+I will drop that.
+
+>
+>> the reset in
+>> register_virtio_device() happens only when the virtio device is first registered:
+>> /* in register_virtio_device() */
+>> virtio_reset_device(dev);
+>> ...
+>> device_add(&dev->dev);   /* triggers the initial probe */
+>> 
+>> A later sysfs bind does not re-run register_virtio_device(); it goes through
+>> driver_probe_device() -> virtio_dev_probe() only. So if the first probe failed
+>> after virtio_find_vqs() left queue_enable set, the next bind has no reset to
+>> clear it.
+>> 
+>> The added reset is only in virtio_dev_probe()’s error path, so it is not on
+>> the normal bind path and not repeated per bind - it runs once when a probe
+>> fails. Successful probes are unchanged.
+>> 
+>> Maybe the commit message wording is confusing.
+>> 
+>> BTW: Sashiko reported an issue in current patch, I think I may need to update
+>> patch as below(not tested):
+>> 
+>> --- a/drivers/virtio/virtio.c
+>> +++ b/drivers/virtio/virtio.c
+>> @@ -274,6 +274,21 @@ static int virtio_dev_probe(struct device *_d)
+>>  	u64 device_features;
+>>  	u64 driver_features;
+>>  	u64 driver_features_legacy;
+>> +	unsigned int status;
+>> +
+>> +	/*
+>> +	 * Driver initialisation must start from a freshly reset, acknowledged
+>> +	 * device. A previous probe may have failed and
+>> +	 * left VIRTIO_CONFIG_S_FAILED set: FAILED is sticky, only a reset
+>> +	 * clears it. The device may also have been unbound without being
+>> +	 * reset. Start over in both cases -- the reset additionally clears
+>> +	 * any queue_enable left behind by the failed probe.
+>> +	 */
+>> +	status = dev->config->get_status(dev);
+>> +	if (status != VIRTIO_CONFIG_S_ACKNOWLEDGE) {
+>> +		virtio_reset_device(dev);
+>> +		virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
+>> +	}
+>>  
+>>  	/* We have a driver! */
+>>  	virtio_add_status(dev, VIRTIO_CONFIG_S_DRIVER);
+>
+>This adds an extra status read on data path.
+
+virtio_dev_probe() is the probe/bind path. it runs once per device bind.
+The function already does several config accesses, so I think one additional
+get_status() read is negligible. Or I may miss-understand something?
+
+Thanks
+Peng
+
+>
+>> @@ -362,6 +377,18 @@ static int virtio_dev_probe(struct device *_d)
+>>  	return 0;
+>>  
+>>  err:
+>> +	/*
+>> +	 * Reset the device so a failed probe does not leave enabled queues
+>> +	 * behind (virtio-pci queue_enable can only be cleared by reset),
+>> +	 * which would otherwise make a later rebind fail in setup_vq().
+>> +	 */
+>> +	virtio_reset_device(dev);
+>> +	/*
+>> +	 * Status is 0 after the reset: re-acknowledge before flagging the
+>> +	 * failure, otherwise the status field jumps straight from 0 to
+>> +	 * FAILED and the next probe has to build on an unacknowledged,
+>> +	 * failed device.  Same order as virtio_device_restore_priv().
+>> +	 */
+>> +	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
+>>  	virtio_add_status(dev, VIRTIO_CONFIG_S_FAILED);
+>>  	return err;
+>>  }
+>> 
+>> >
+>> >> 
+>> >> My test code as below, two parts: a test ko, and a userspace program.
+>> >> 
+>> >> ---------------Driver-------------------------
+>> >> // SPDX-License-Identifier: GPL-2.0
+>> >> 
+>> >> static bool fail_first = true;
+>> >> 
+>> >> static int vpt_probe(struct virtio_device *vdev)
+>> >> {
+>> >> 	struct virtqueue_info info = {
+>> >> 		.name = "vptest",
+>> >> 		.callback = NULL,
+>> >> 	};
+>> >> 	struct virtqueue *vq;
+>> >> 	int ret;
+>> >> 
+>> >> 	ret = virtio_find_vqs(vdev, 1, &vq, &info, NULL);
+>> >> 	if (ret) {
+>> >> 		pr_err("VTTEST find_vqs failed: %d\n", ret);
+>> >> 		return ret;
+>> >> 	}
+>> >> 
+>> >> 	virtio_device_ready(vdev);
+>> >
+>> >This is the bug, is it not?  If you call virtio_device_ready you must
+>> >reset?
+>> 
+>> ah, right. That test hook was only a minimal trigger for the core error path,
+>> not a model of correct driver behavior, so I've dropped it.
+>> 
+>> A real path in virtio_input:
+>> 
+>> err = virtinput_init_vqs(vi);        /* find_vqs(): queue_enable = 1 */
+>> ...
+>> vi->idev = input_allocate_device();  /* can fail */
+>> if (!vi->idev) {
+>>     err = -ENOMEM;
+>>     goto err_input_alloc;
+>> }
+>> ...
+>> err_input_alloc:
+>>     vdev->config->del_vqs(vdev);     /* no reset */
+>> 
+>> On modern virtio-pci, del_vqs() does not clear queue_enable, so a later bind
+>> fails in setup_vq().
+>> 
+>> I replaced my test with a failslab reproducer that fails
+>> input_allocate_device() in the real virtio_input driver.
+>> 
+>> Hope it is clear now.
+>> 
+>> Thanks
+>> Peng
