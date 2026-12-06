@@ -1,75 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565328;
-	b=GiFNWCSMmRUo6toVxh2QIClwjQI5+1F5dHQGM8/ODRI7ok5aeGjVjSSfuhDa+twpKFyS
-	 RwY1Mzd9MWhHZ46XwCoC39Zy6dvH6j2emgM6tTq/7P2niATR4Lx3P5lP+pkXZ5nXtPe5U
-	 slgmoqfdTQLu1wpTXkTtciNKb6Ri9C2QsQLUZLszFlRKZX3aQL4+ZV/WVMi0cOoIKAPsy
-	 1FUssyFeZvM92vNemr/b8aSdZKqn9mmU4tprmx8gC89qqKX0CuR85LnGVTbNLlbS2o7zJ
-	 8XT9r0OEmKhhz7nedJDFdWm2V3Lm6p1yNSsTQy6nT14LWtiRDv1Mt4cL7o1SRlwEI5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565328;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3co3rtaDcY6AzVgyEcGTVlBs7BHapoAcbuE4CJx+SQg=;
-	b=VK51nFGzaCKiDS6KPkzn7nG8JV9LWzswYt3k+UbQRVX+qyKaX/3V9/i1D3ZpYl/S4wu1
-	 dAHfg1IIMDUqARFcYqS6dELLMoYev/hGeka5gka0cxwFavLFdOiw/nOinmtBLrdmC3sJL
-	 UB8nJzNYXDyMTci9JDxi+BJyOCfeKyrKzOHnqURpQKFh9vxjsKkv6CWcY0FsbbfIEkDAT
-	 vWKWp0EnENxBVIbxed/tj8RnWYhT9uzcykGnLA+ekKvlhADZWm2D9Dj+ciRHcUNBps5mu
-	 R58cwotzYu2IDhGZ3lZNzUTJ547tj433C4H3batCELRqbZN5tAl18LFtCFHv9L8YWng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cMyeDfZ2;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8A75606A32F;
-	Sun,  6 Dec 2026 13:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8A75606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796565390;
+	b=nz8O37Ja56moVjq2Ym8rzvlDHxT0149JrG08kU/T4Avx/gfWsnBHZCpFVe9Tm5qE+Otw
+	 Z0SvrGP6sjA38kR+Lc8h0VTuxZH2BDC1zalakoaxo4BjIrhY56JIJ3lYSY2p7JWcHpDl5
+	 qcyKTXY0BGKX+sw7bAWRWGazYdbRtlv4k16AV6hbCc+9qeQl47hHFYCyQSV/Pe2hdYR+F
+	 6XdAwZtFUQkWrvKEN0vyvwaotYypVkHC7jUevLOnQymSz/zDT9YDumTLrshIUTbTDU10b
+	 br2EQED5o4nze2fB8EJzrGyTzu8zM7qB/i2szzDhecpe7tYseJPPbQPtGDe/GVMbcvg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
+	b=N3DcGzC28rSJBywY1S8hNRKWN5lQv7X6Q6r5z/e5dNSkWdWc5DTTAVahnwv1zOETjX5a
+	 NNTRpugH6lwwgALZwH+VxXjc27TwhLsTj7Rb0Zh+VeMjkeQ0F+uqs9gJxkSk6KvMvojq6
+	 l80ClAOvAp0lgZQdFRaJjbuLHqRO3sFDQyi82tiZ/3nKJcpnWNlYww3o4eG9kpEGIAe8r
+	 uX/uaFdqxxshSN/jNPFXIr25IyjqgBdfKbN01HXVifI1g10ejWSW2gNbcSHks+xD/nGq6
+	 QzZbChY2n9zV464IJm91CGAQYMx8ZPbidJBhFskAD781xaDyDhEQGyYljGzS22O4GxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Z8JwArI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DC4606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 13:56:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42DC4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cMyeDfZ2
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4722D1477;
-	Sun,  6 Dec 2026 05:55:24 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 173C73F632;
-	Sun,  6 Dec 2026 05:55:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796565327; bh=QcrPxXrAI2iUYdGY6xneoWfBW3YE3eIjYEmBMNbh36s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=cMyeDfZ27xpE096gbAldthre7DBDHaWLqE9fmeOKqbwVRecGmexdwcCmLr4LkAMnh
-	 sbQwINx2CwFJqtd81JKscOClmMIWd2ie2hiiTzxTw3c3XxAygrO0J1PtRmW4JokqZj
-	 cBDmCp8SD393wttv8Hjy0s1a0CPeeShcvlmWFMXQ=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Radu Rendec <radu@rendec.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Ricardo Koller <ricarkol@google.com>,
-	Andrew Jones <andrew.jones@linux.dev>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 10/10] KVM: arm64: selftests: Check SGI delivery after VGIC restore
-Date: Sun,  6 Dec 2026 13:53:54 +0000
-Message-Id: <20261206135354.1519499-11-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261206135354.1519499-1-justin.he@arm.com>
-References: <20261206135354.1519499-1-justin.he@arm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Z8JwArI
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-862b98b2e47so1096325a34.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 05:56:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796565389; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NqDym7hgyKAAgoHZqUO6LKpfRK/KIaTh1YXCaPEFzZFcb3+k6YelSmbGp90nccpYHv
+         rd4ZqwQ23iv2g9ZOwW8ySEoj4Af3Eo4BytF/bqfI2v6/3Nar91+qVcEzsJTqfDaKSc69
+         N3AdXcnqkucaWHrZuCnqA9Ujk/0KT8CGKUGamYqzpK1kLT40zCNmfTL3i5Z7II12t5Rs
+         Hp4w9/XSkfU8b0wYYW9krK3/p1r28Jb2NbJBprnsVnWRrIaEYu0ue66tXc3wU9EECbGL
+         slSUyF8WQMcLaeBBNzpwfoxDANgEovU0NDpjyJffLa7P1k8FQWRHMmXeAQO0isho1GDS
+         FBAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
+        fh=ISGe7g319vMQpToWztQrAVgSA+GcDVBdN4oUAOcMjQo=;
+        b=KTVHQ2/JqFVWpAEHAUyG81YOkbdiHyzIAY8ifDnYlSqISK9SR4ykdstAccc03IPQYY
+         OBAu0qLTByqZhWF4ma9ljNLcSyRs9jZrCU6WxfWQC1uigfB5MNkvLzZGurXsSAeuvK+5
+         DVzfapyyJHjK7k/7g1f3pNHh+2xznaRarGS29NFIEZZCdsH4SHyXRlVQDoMFpQEGs3h6
+         9caaUCFhF0e9cwYDndTCFQFCOL4Ts2g0fN9r9NodUdw539WVk7qE6tgWStrx/d/y+BdY
+         kQgxZ8xjX/HWTrEL1aaVHxwpPK4RKhep3IXEJYrL+NYpJNXBFFe1r/vCKoD9vLzPyj9g
+         us3g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796565389; x=1797170189; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
+        b=0Z8JwArI6UexZyRI3UiUZUD5QqnRdGD2ohXo7QgN+0vk4SGmnjopJgCs6LoynZlFzX
+         iwYYF2RnbM8GevOVubCQwH2cOo6ipizpwbWNVhB4P0o7qcYYQu6MufChpEnFoLp86hFd
+         EsnPZ1Pdieyf5gf9UShmKbkBwPAHyKPNrYpS3BQZN5NgMeKvxN4wwgcfV/vPAYRZip3b
+         pkdVpSXgiuVzEzVAXBFPJ3Zjx1XGQCvIVyW/zhJLLpy04I+qQsJmsCpKHNXSVPaKA6F/
+         fdGRMxwsNzzX0hhu/P3urT+1KTVobVk5btQ1tPPozcSX+cL+KxsGVEI3WeiNX5Ux238e
+         buwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796565389; x=1797170189;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
+        b=nfmP3dPNzFF5oy6fZbTqMxTZ9g5K7Lbj/dj5c93bT0nwglm9HkUSX/T/2YGiGfRVNL
+         0PMLN+HWCx5YRfFHhYIi+qPKtOrgn3YXrt04GBeTrux/riUpb9bscEagFJQkj4OKp1rD
+         GWV2Pl8d/dG5bzqYuOQ+m7YeCkEcGNTEQS4c366ZmfeNgA8bEXueXfR7tAfGSFFnKx/o
+         vl8St8tZRaGo0HlXN7IrqinlgePhHojNwKQf7ZGj/r2XAu/+bVqutk6sUHUsvMy0o52h
+         Tw7GW03tdd53zFIzH2xuxOav2pfLOTUTJVieCWknDxpNyQcr4HMbVubSkx+rznr9cgv2
+         fxsg==
+X-Forwarded-Encrypted: i=1; AL+hErGYdVslIZV6ZUuE6C3zBpB7pln6mED2D3gau//HlAmHxLzWhBKRvR0AFYstX/uhdWjZ3ttqhENVgg+m2uQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Qj6OF8X6I+tbxcEJZano8zyzLN4ZJ/heI7hPFiZWtC61OoFTq
+	pO0/YGiUUKjEJb83Q2APQwX56VL0m6m43AbU55fWK08tPvYlQNFVzQ9FnzS0hNSll37DkPafJah
+	pSqb/7LHCF74MQniNpLPvCstY9SzXo44=
+X-Gm-Gg: AZFdTZeVa6EMvRXCsrHQuezBYDLMG8lSaNp+50h5jojELgm4SOoXyK0r7Mi7Rpt4cSD
+	MRYIAfED2DTD19/a9ILR3NRL3KO2/eKSc27W99iOnnLRmr7VWB1fKyGPGObH3VbAObQWpYzJoNB
+	bDHXWn9pwj09/NxbWziQNL8PYn7vYUX1ThI/eTi00Z5wpnG/E8NNUO1CGXU9s4tP1WpLHcMw3jS
+	6zeani/zx81vUrVnAOLhzvqdekt1eTwfqaFsv3Z4czBrwcDeoKK8zeugu9h/xawQ52Vmx9Hvnm/
+	rxNTK3VfWhaAVWG524LOb4p9Mlz4F18hKbOwafeWG0B362uL4jYDPaGpAhxZKrf4/xF/1YhLdvi
+	UVvrQ65CtD+pBbk/8Ssl5IwWaOIGpGI7QK9gdCjqQ28xVx6wuitGBAVH+ZsviiAPuKTNxR/Zo8F
+	ihGSzfFeoFdD4ty6O1QO+Hj5PkA/jGGtRu7kAnhvysn1y/laGEsnqlGAVG
+X-Received: by 2002:a05:6830:2683:b0:80b:6f52:3629 with SMTP id
+ 46e09a7af769-863f891c5fdmr7973021a34.1.1796565389272; Sun, 06 Dec 2026
+ 05:56:29 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,355 +105,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261126-exp-phy-rs-maybelocked-v4-0-16f9a10bb579@gmail.com>
+ <20261126-exp-phy-rs-maybelocked-v4-2-16f9a10bb579@gmail.com> <20261130.185431.878720321458571811.tomo@flapping.org>
+In-Reply-To: <20261130.185431.878720321458571811.tomo@flapping.org>
+From: SeungJong Ha <engineer.jjhama@gmail.com>
+Date: Sun, 6 Dec 2026 22:56:17 +0900
+X-Gm-Features: Aa3M54qZMjeZuozwhmwN1Tq6p2x-by8hvN0JcOGl4Pe2WLhsaZeOjT0C5O1_H3A
+Message-ID: <CAGAB6641jTt-M4tQLHweGge69kq3urAehKJwwQn2QcXUWOCxog@mail.gmail.com>
+Subject: Re: [PATCH net-next v4 2/2] rust: net: phy: pass &Device to suspend,
+ read_mmd and write_mmd
+To: FUJITA Tomonori <tomo@flapping.org>
+Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
+	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
+	aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com, 
+	tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, andrew@lunn.ch, 
+	hkallweit1@gmail.com, linux@armlinux.org.uk, netdev@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add a selftest covering userspace GICD_CTLR restore and SGI enable
-state with direct vSGIs:
+On Mon, Nov 30, 2026 at 6:54=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org>=
+ wrote:
+>
+> On Thu, 26 Nov 2026 23:08:33 +0900
+> SeungJong Ha <engineer.jjhama@gmail.com> wrote:
+>
+> >      /// Overrides the default MMD read function for reading a MMD regi=
+ster.
+> > -    fn read_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16) -> Resul=
+t<u16> {
+> > +    ///
+> > +    /// PHYLIB calls this with the MDIO bus lock held, so calling [`De=
+vice::read`] or
+> > +    /// [`Device::write`] here deadlocks.
+>
+> As sashiko pointed out, genphy_suspend() also takes the MDIO bus lock.
+> Maybe say "methods that take the MDIO bus lock" instead of listing
+> them.
+>
+> > +    fn read_mmd(_dev: &Device, _devnum: u8, _regnum: u16) -> Result<u1=
+6> {
+> >          build_error!(VTABLE_DEFAULT_ERROR)
+> >      }
+> >
+> >      /// Overrides the default MMD write function for writing a MMD reg=
+ister.
+> > -    fn write_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16, _val: u=
+16) -> Result {
+> > +    ///
+> > +    /// PHYLIB calls this with the MDIO bus lock held, so calling [`De=
+vice::read`] or
+> > +    /// [`Device::write`] here deadlocks.
+>
+> Ditto.
 
-- native: restore nASSGIreq=1 with distributor disabled
-- software: restore nASSGIreq=0 with distributor disabled
-- software-enabled: restore nASSGIreq=0 with distributor enabled
-- enable-cold: restore SGI disabled and pending before first KVM_RUN
-- enable-warm: restore SGI disabled and pending in place after running
-- enable-guest: guest disables and re-enables a direct SGI itself
+Agreed, I'll fix everything you advised in v5.
 
-The first three cases verify pending preservation across pending-table
-save and check active state in the guest handler to distinguish direct
-injection from LR injection. The last three verify a disabled pending
-vSGI is not taken until re-enabled. A single case can be selected on
-the command line.
-
-Signed-off-by: Jia He <justin.he@arm.com>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/vgic_sgi_restore.c    | 306 ++++++++++++++++++
- 2 files changed, 307 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
-
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index b51cdf07cb9c..8d4709ee6381 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -199,6 +199,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
- TEST_GEN_PROGS_arm64 += arm64/vgic_irq
- TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
- TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
-+TEST_GEN_PROGS_arm64 += arm64/vgic_sgi_restore
- TEST_GEN_PROGS_arm64 += arm64/vgic_v5
- TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
- TEST_GEN_PROGS_arm64 += arm64/no-vgic
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c b/tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
-new file mode 100644
-index 000000000000..7fc17e8e50f9
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
-@@ -0,0 +1,306 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/sizes.h>
-+
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "test_util.h"
-+#include "arch_timer.h"
-+#include "gic.h"
-+#include "gic_v3.h"
-+#include "vgic.h"
-+
-+#define SGI 1
-+#define SGI_MASK BIT(SGI)
-+#define CTLR_BASE (GICD_CTLR_ARE_NS | GICD_CTLR_DS)
-+#define WAIT_MS 100
-+
-+static bool irq_received;
-+
-+static void guest_irq_handler(struct ex_regs *regs)
-+{
-+	unsigned int intid = gic_get_and_ack_irq();
-+
-+	if (intid == IAR_SPURIOUS)
-+		return;
-+	GUEST_ASSERT(!READ_ONCE(irq_received));
-+	GUEST_ASSERT_EQ(intid, SGI);
-+	GUEST_SYNC(1);
-+	gic_set_eoi(intid);
-+	WRITE_ONCE(irq_received, true);
-+}
-+
-+static void guest_code(bool initial_hardware, bool final_hardware)
-+{
-+	u64 end;
-+
-+	local_irq_disable();
-+	gic_init(GIC_V3, 1);
-+	gic_irq_enable(SGI);
-+	writel(CTLR_BASE, GICD_BASE_GVA + GICD_CTLR);
-+	dsb(sy);
-+	writel(CTLR_BASE | (initial_hardware ? GICD_CTLR_nASSGIreq : 0),
-+	       GICD_BASE_GVA + GICD_CTLR);
-+	dsb(sy);
-+	GUEST_SYNC(0);
-+	GUEST_ASSERT_EQ(readl(GICD_BASE_GVA + GICD_CTLR) &
-+			(GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1),
-+			(final_hardware ? GICD_CTLR_nASSGIreq : 0) |
-+			GICD_CTLR_ENABLE_SS_G1);
-+	end = timer_get_cntct(VIRTUAL) + msec_to_cycles(WAIT_MS);
-+	local_irq_enable();
-+	while (!READ_ONCE(irq_received) && timer_get_cntct(VIRTUAL) < end)
-+		cpu_relax();
-+	local_irq_disable();
-+	GUEST_ASSERT(READ_ONCE(irq_received));
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ICC_RPR_EL1), 0xff);
-+	GUEST_ASSERT_EQ(gic_get_and_ack_irq(), IAR_SPURIOUS);
-+	GUEST_DONE();
-+}
-+
-+static u32 read_sgi_reg(int gic_fd, unsigned int offset)
-+{
-+	u32 value;
-+
-+	kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
-+			    SZ_64K + offset, &value);
-+	return value & 0xffff;
-+}
-+
-+static void restore_ctlr(int gic_fd, bool hardware, bool enabled)
-+{
-+	u32 value = CTLR_BASE | (hardware ? GICD_CTLR_nASSGIreq : 0) |
-+			 (enabled ? GICD_CTLR_ENABLE_SS_G1 : 0);
-+
-+	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_DIST_REGS, GICD_CTLR,
-+			    &value);
-+}
-+
-+static void run_to_sync(struct kvm_vcpu *vcpu, unsigned int stage)
-+{
-+	struct ucall uc;
-+
-+	vcpu_run(vcpu);
-+	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(uc.cmd, UCALL_SYNC);
-+	TEST_ASSERT_EQ(uc.args[1], stage);
-+}
-+
-+static void run_test(bool final_hardware, bool keep_enabled)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+	u32 value;
-+	int gic_fd;
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
-+	vm_init_descriptor_tables(vm);
-+	vm_install_exception_handler(vm, VECTOR_IRQ_CURRENT, guest_irq_handler);
-+	vcpu_init_descriptor_tables(vcpu);
-+	gic_fd = vgic_v3_setup(vm, 1, 64);
-+	TEST_ASSERT(gic_fd >= 0, "Failed to create VGICv3");
-+	kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_DIST_REGS, GICD_TYPER2,
-+			    &value);
-+	TEST_REQUIRE(value & GICD_TYPER2_nASSGIcap);
-+	vcpu_args_set(vcpu, 2, !final_hardware, final_hardware);
-+	run_to_sync(vcpu, 0);
-+	value = SGI_MASK;
-+	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
-+			    SZ_64K + GICD_ISPENDR, &value);
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), SGI_MASK);
-+	if (keep_enabled)
-+		restore_ctlr(gic_fd, true, true);
-+	restore_ctlr(gic_fd, final_hardware, keep_enabled);
-+	/* As for a migration. The SGI must still be pending afterwards. */
-+	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_CTRL,
-+			    KVM_DEV_ARM_VGIC_SAVE_PENDING_TABLES, NULL);
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), SGI_MASK);
-+	restore_ctlr(gic_fd, final_hardware, true);
-+	run_to_sync(vcpu, 1);
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), 0);
-+	/*
-+	 * The guest syncs from its handler, before the EOI. KVM only reports
-+	 * the SW active state, as GICv4.1 can't report it for a vSGI, so a SW
-+	 * SGI reads as active here and a directly injected one doesn't. This
-+	 * tells us which path delivered the SGI.
-+	 */
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISACTIVER),
-+		       final_hardware ? 0 : SGI_MASK);
-+	vcpu_run(vcpu);
-+	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(uc.cmd, UCALL_DONE);
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), 0);
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISACTIVER), 0);
-+	close(gic_fd);
-+	kvm_vm_free(vm);
-+}
-+
-+/*
-+ * The SGI is disabled and pending with direct vSGIs, and must not be taken
-+ * until it is enabled again:
-+ * - ENABLE_COLD: userspace restores it before the first KVM_RUN, so the guest
-+ *   only sets up its CPU interface, and enables the SGI itself afterwards.
-+ * - ENABLE_WARM: the guest has enabled the SGI with direct vSGIs, userspace
-+ *   restores it in place, and enables it afterwards.
-+ * - ENABLE_GUEST: the guest disables the SGI itself with direct vSGIs, and
-+ *   enables it itself afterwards. Userspace only makes it pending.
-+ */
-+enum { ENABLE_COLD, ENABLE_WARM, ENABLE_GUEST };
-+
-+static void guest_irq_handler_raw(struct ex_regs *regs)
-+{
-+	u32 intid = read_sysreg_s(SYS_ICC_IAR1_EL1) & 0xffffff;
-+
-+	if (intid == IAR_SPURIOUS)
-+		return;
-+	GUEST_ASSERT_EQ(intid, SGI);
-+	write_sysreg_s(intid, SYS_ICC_EOIR1_EL1);
-+	isb();
-+	WRITE_ONCE(irq_received, true);
-+}
-+
-+static void guest_code_enable(int mode)
-+{
-+	u32 ctlr = CTLR_BASE | GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1;
-+	u64 end;
-+
-+	local_irq_disable();
-+	if (mode == ENABLE_COLD) {
-+		write_sysreg_s(0xff, SYS_ICC_PMR_EL1);
-+		write_sysreg_s(ICC_IGRPEN1_EL1_MASK, SYS_ICC_IGRPEN1_EL1);
-+		isb();
-+	} else {
-+		gic_init(GIC_V3, 1);
-+		gic_irq_enable(SGI);
-+		writel(CTLR_BASE, GICD_BASE_GVA + GICD_CTLR);
-+		writel(ctlr, GICD_BASE_GVA + GICD_CTLR);
-+		if (mode == ENABLE_GUEST)
-+			gic_irq_disable(SGI);
-+		GUEST_SYNC(0);
-+	}
-+	GUEST_ASSERT_EQ(readl(GICD_BASE_GVA + GICD_CTLR) &
-+			(GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1),
-+			GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1);
-+
-+	end = timer_get_cntct(VIRTUAL) + msec_to_cycles(WAIT_MS);
-+	local_irq_enable();
-+	while (timer_get_cntct(VIRTUAL) < end)
-+		cpu_relax();
-+	local_irq_disable();
-+	__GUEST_ASSERT(!READ_ONCE(irq_received),
-+		       "SGI %d taken while disabled", SGI);
-+
-+	if (mode == ENABLE_WARM)
-+		GUEST_SYNC(1);
-+	else
-+		writel(SGI_MASK, GICR_BASE_GVA + SZ_64K + GICR_ISENABLER0);
-+
-+	end = timer_get_cntct(VIRTUAL) + msec_to_cycles(WAIT_MS);
-+	local_irq_enable();
-+	while (!READ_ONCE(irq_received) && timer_get_cntct(VIRTUAL) < end)
-+		cpu_relax();
-+	local_irq_disable();
-+	__GUEST_ASSERT(READ_ONCE(irq_received), "SGI %d not taken once enabled", SGI);
-+	GUEST_DONE();
-+}
-+
-+static void run_vcpu(struct kvm_vcpu *vcpu, unsigned int cmd, unsigned int stage)
-+{
-+	struct ucall uc;
-+
-+	vcpu_run(vcpu);
-+	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(uc.cmd, cmd);
-+	if (cmd == UCALL_SYNC)
-+		TEST_ASSERT_EQ(uc.args[1], stage);
-+}
-+
-+static void run_enable_test(int mode)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	u32 value;
-+	int gic_fd;
-+
-+	irq_received = false;
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_code_enable);
-+	vm_init_descriptor_tables(vm);
-+	vm_install_exception_handler(vm, VECTOR_IRQ_CURRENT, guest_irq_handler_raw);
-+	vcpu_init_descriptor_tables(vcpu);
-+	gic_fd = vgic_v3_setup(vm, 1, 64);
-+	TEST_ASSERT(gic_fd >= 0, "Failed to create VGICv3");
-+	kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_DIST_REGS, GICD_TYPER2,
-+			    &value);
-+	TEST_REQUIRE(value & GICD_TYPER2_nASSGIcap);
-+	vcpu_args_set(vcpu, 1, mode);
-+	if (mode != ENABLE_COLD)
-+		run_vcpu(vcpu, UCALL_SYNC, 0);
-+
-+	value = SGI_MASK;
-+	if (mode != ENABLE_GUEST) {
-+		/* In the order a VMM restores them: GICD_CTLR first */
-+		restore_ctlr(gic_fd, true, true);
-+		kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
-+				    SZ_64K + GICD_ICENABLER, &value);
-+	}
-+	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
-+			    SZ_64K + GICD_ISPENDR, &value);
-+
-+	if (mode == ENABLE_WARM) {
-+		run_vcpu(vcpu, UCALL_SYNC, 1);
-+		kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
-+				    SZ_64K + GICD_ISENABLER, &value);
-+	}
-+	run_vcpu(vcpu, UCALL_DONE, 0);
-+	close(gic_fd);
-+	kvm_vm_free(vm);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	static const struct {
-+		const char *name;
-+		bool hardware;
-+		bool enabled;
-+	} cases[] = {
-+		{ "native", true, false },
-+		{ "software", false, false },
-+		{ "software-enabled", false, true },
-+	};
-+	static const struct {
-+		const char *name;
-+		int mode;
-+	} enable_cases[] = {
-+		{ "enable-cold", ENABLE_COLD },
-+		{ "enable-warm", ENABLE_WARM },
-+		{ "enable-guest", ENABLE_GUEST },
-+	};
-+	unsigned int completed = 0;
-+
-+	TEST_ASSERT(argc <= 2,
-+		    "Usage: %s [native|software|software-enabled|enable-cold|enable-warm|enable-guest]",
-+		    argv[0]);
-+	TEST_REQUIRE(kvm_supports_vgic_v3());
-+	test_disable_default_vgic();
-+	for (unsigned int index = 0; index < ARRAY_SIZE(cases); index++) {
-+		if (argc == 2 && strcmp(argv[1], cases[index].name))
-+			continue;
-+		run_test(cases[index].hardware, cases[index].enabled);
-+		printf("PASS: %s pending restore and IRQ delivery\n",
-+		       cases[index].name);
-+		completed++;
-+	}
-+	for (unsigned int index = 0; index < ARRAY_SIZE(enable_cases); index++) {
-+		if (argc == 2 && strcmp(argv[1], enable_cases[index].name))
-+			continue;
-+		run_enable_test(enable_cases[index].mode);
-+		printf("PASS: %s\n", enable_cases[index].name);
-+		completed++;
-+	}
-+	TEST_ASSERT(completed, "Unknown restore mode: %s",
-+		    argc == 2 ? argv[1] : "");
-+	return 0;
-+}
--- 
-2.34.1
-
+Best Regards,
+SeungJong
