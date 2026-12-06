@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796574085;
-	b=yx9JNwjXqFLoGyoK6pJGzsxMkDbddpMo3vm5jKD6usDby58UDoGFsYXUFRjoP9QGM3XT
-	 OstzOTIP7xZXRViK3uNz05mtTtSxfvde43fajUptP2Tr2mKiJo4g/f41Y5i8xyB5bwtCZ
-	 Ezqqm5XQo/QNqksjKMjtN6QHKftNKUgVhujMOO8ehDdEpQbHkdrEa1ElC7O9lqCzZjgLl
-	 YgwrBHbub0O/DRPGn6KxRw0ApkwD1xG0oaC/y8j+Yf42E1Rk0XZtK2K0JiXg8gAdW8BvG
-	 WjToYv+XjSfuw0jSkU8i6YHmfSpuaD2QygNiK8dhjNfaw6jr71o5NYT4gyx0zc6npMA==
+	t=1796574095;
+	b=lF/ICWoJnYB0Z/QOyr43xg3itPEsJ64srXl6mgzNhsI5sT8jQszFpx8lIUs0r3k3ArQ9
+	 haWGkQTtRQA5ULD9hTeGq2DnOVtM/1OsVJXqy1NkTi6odFIsEy5Fttr72mmAmp74oH5cf
+	 663WDVKaPJgfRB6ECsZOGgBmGE60qSv2c7ZKzGmJ7FpblJQIUG2f8KzfnKh2Zh3u0Pwmd
+	 657nYhkfIxUKr14Y6BGWls/f4OXoLuG2rIXUfKZA9YNt3UCU8Tfl1vCm+cK25EfeWLG5L
+	 bHT2Mb6ilNcYr4WzvdGHD3WBp0UrquKtRnLUUid5Jrpq4sbRIQHJ/FIU4gZvBhlMbcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796574085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574095;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=C2JnTbWK05oah6P6aY2N3UQpBbkaNNx36u/Wr7Ddw2Q=;
-	b=NoLWVNCwi2FLa26/IWrNDWcIxRtg1SGjgLOJbY97Q1b044vVX/dbvlHipazCuijbc87P
-	 QrU++F7VPtceX5b8axzEF0kjgqMQudXQjiRebjOaR8ScWFmh0qVDZCY+JAeY1DzOuycZB
-	 ZgMzBYnb10iu2UUXWkEMh3gey0lomumue/Uv4jDiA2TdkiyczEIsawK6VqEp/EwXSZsI+
-	 2soJSHd7/oIOltArF4RHeL43/NqyXrPRXOmLGWMMYYgdyY9Ufnr5+MUG8nEq2oJaxMd87
-	 JXKAH5jBwywMbG0EtKsVX9TyPioZ5YyRx80XbIF7o803DxF+BD0Yj3EpoTFnX3yRAXw==
+	bh=s+O8lveHH6kRhLB8JBa+GsBVAeEGTbunF400IompEw8=;
+	b=5ILNVF9dlTo9bPWiSadAQSR3qy5+6u+yhmoAk6yfkTYwCUeJd+XZP0T4LaU1oG+YdF5J
+	 EVaakWptU7569SHAdYm8Ob9BPvBcO1c+yNbaeVT31UdGVHYbKBE2YobaRl8y/hL3cXCPd
+	 M7xr7JgZMhS1SJSPjhFNWSp+b8iIiQ4wznV3QyYyJGwVL3BpbmSpwYBILgFTtteghMSRK
+	 LGvwUSic0csSS18DayOAW80VScAHIqZ3N9oqh/TmRuqBWCfAm9OnWdIlPLxyQIVnQn1/0
+	 rfgKCcFuuG6vjd/SJz7oESMIMZb4n0RgLo5N9dYng1Jcb9BuPD3bX/M/o1mQjv2MjIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViiVWe0t;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDvrw4as;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6F0606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA6F0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B5B606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:21:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B5B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViiVWe0t
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1a2761c69fbso5916436c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:21:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDvrw4as
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5df1f13so3043968c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:21:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796574084; x=1797178884; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796574094; x=1797178894; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C2JnTbWK05oah6P6aY2N3UQpBbkaNNx36u/Wr7Ddw2Q=;
-        b=ViiVWe0tMFHFiVaGhG+S5+Cd48txqW+TvkYAZnwnIYj7y+wF31MBMeJcbf17qdEGZ6
-         oIUfXwMeTwuMYUCioqQrxkd0jbMfIgEBU0ncqiwC/BLkFnSR2gWQIiRD6QwifpECUXC7
-         IC8gNsfjeOlbmYpABIrHX0fWJBJu0aOQyPYva1BEvvY0k0NuFtegrupvxlSJSiHyNvE9
-         aCprF6IZg3sNi4j1mVL96F9hEIiaWZTSWBqREwYheVzSLN/pfTuadGY63uQlnYN7SZey
-         BFoTTYggOIp7sdqbuxOOqGlXM5F26bd++On7eyn0kcYhNqihOqK6/+Hv+m/pf0VgTdsF
-         wH6w==
+        bh=s+O8lveHH6kRhLB8JBa+GsBVAeEGTbunF400IompEw8=;
+        b=UDvrw4aseVaToiW+58jrYGP/n6h9BrP90t9pZ1XXwbPcepXuu+j0ydBQCTqLhnXk7a
+         9ccqa4gUTHO3mSrf/JngUrbYL6CZzFf3LhzYX0r2rjBATkBDNq9FDqPD5RF5do+++DZg
+         gl9jpeAuR0jdULCDyFhzB+4hkyrZn8oAov6jSncO1TTL4GaVYQP4lzE/IEv8ajRe4iMw
+         XFnzqm81qiEgW4TJuBWyxGG3Sf5rgUGAxRVK0wPb05b7nBBxEBlBiCgI9iphylV8PQWF
+         /EJ+SmVVcfcGoxZhaOPQVQzNCrg49wz97nYxmnAel0rCiy6Cjm4sMFFwhunq0QF6uQD1
+         b8fA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796574084; x=1797178884;
+        d=1e100.net; s=20260707; t=1796574094; x=1797178894;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C2JnTbWK05oah6P6aY2N3UQpBbkaNNx36u/Wr7Ddw2Q=;
-        b=aFiOxOnhEdUVSZgHFP8y+2ULj7WErU0g2n9KMLaCb/2lE8Tpyy/9fkQ4SOnc6QVCym
-         itIxS6pS643A2xB3BMvyEpOFoxKgIcdz4dPxyf7G1opnkE8h7SH35VLC7jZ3Dv4Z58tF
-         lWZteo5UVu/xDYbFP+uyXPghRt42EpeiNRy4ogTXKqWaS7LZfO8b8rsDzqjxXC0ZLzvH
-         xRsybC3IQwSBAlRwHqiD5PAfa7cdzDuxieVSMA+dl0mcjsa10cmg8vryh0sy53NPV3Ge
-         I9nXr0qXLw0uym7nlvsiSY6PZ6XGc36789n2ThEeXawPCY5bplFawq4MnVjUcIaQ7C+H
-         Rw9A==
-X-Forwarded-Encrypted: i=1; AL+hErEVp1Vxxj++NbkJZGc3uaARFf4EjemUCFCqehawcLjlBhj/PNnscj3/GV8YKvtPqvYR3UypIHqmw6ErnC4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ncw7TKdeQ+WYkHDbWaaKbZWEcivUJuh4aHxulJFnVeNoNNcpB
-	GGXTz35gG+/JKCRo4hCW7Tbqzgew5O2DjgnMCZnBGOVijQfpM4i0dlaO
-X-Gm-Gg: AZFdTZfa3LyRJ6BcljSOUZntN/n7aJZN/I5oLmK5CMwN4G/Z/7go+fmiUcmo6XxVsk3
-	0qmU3o1XTw0RIccFJvHkyGZshdRpm8y01Yxqs+KQ5w8DCp9cbm/DnDar6jI2T2GL5U8CxVgfW7I
-	vK5jiEzLEG5YvfnEZFrgPO/Xxl1XuQbZiRrZ3YHPVhmeYhJFVjQB4lAq6/DpZSCQxmiDWNX2B1m
-	VB4WMXyKYTbZWRbTRvrZY9lz5lva4yF324PwY7Ku+nmen81etrPR+TDauwayDR+Xe+RURo8RWA5
-	vvDfDoUXk25CVuJMOaNJ6ms5jnBpCwXGpOR6E3TsSnQ/hj9k19VvMI8Zw/oSOYq1jA0mUw81LSa
-	txIxGK7nowaaS8HZr5K3K1K1TFVJfddHemzFTY20gxm8GELPwmysdk6gu6+VCqBVdA0hTUFfGdr
-	mgVX/YNiFzno6Mi9p4DBVTPN7PsdwM4KocA731581n9SCYfFkswGgt6RNKyxaiNWgnS/EqsiUBR
-	Sxw+E2D/GPKs082XsBQryEKOU9gPgR1DsUpXjNsMlwkoMd8jGwA8gMZnZY2yLnBpoJInGfZAEsE
-	qvsPZ4/kXxyINAFYJjXUk1h3HgT0GORWQ87xdyaFY9NY7JHrBGqPpcjlfg4=
-X-Received: by 2002:a05:701b:2095:10b0:1b2:6855:998a with SMTP id a92af1059eb24-1b5d710d668mr8609878c88.34.1796574083756;
-        Sun, 06 Dec 2026 08:21:23 -0800 (PST)
+        bh=s+O8lveHH6kRhLB8JBa+GsBVAeEGTbunF400IompEw8=;
+        b=VmhP/mRnsapvTDxJx2gVxrylx4fX6pe3Bt/2qH3jniQgp6aBMEahESzUNMwRk77TTd
+         uFK+4ypsfCQzuhRteg/daGxTKDRURoYqbSLz/JgpR8q5mtTcAiDgZwWa39jXdPi9/V8B
+         oJQYZiiN0z9Q2kueiJotZ38SnieJSwhaWLXTuIyZpdXk07P77UdWP7R+1DkqiMvP2uXp
+         Ucxht0fygzG/D0RgY2k1mVdpTXo/Y8TNb2/LPC2yV/9ck+BnOd+O/vLlcuKefYBqL7wa
+         TCGB904+a76sgOUmhkfYJAZ6rrYTd0qYp3pUDU+IZditqvlLSBj17iRNtEEUyv8B+hkJ
+         atjA==
+X-Forwarded-Encrypted: i=1; AL+hErF79w5GoDUIZLK7sqYsK+RLVb5TGvPvWhfrVNN4K9icMKXr64UtCG3fCCkJUlKdVQVxZJW0yIECGCP2my8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8d7KXf0ikLOniSuujUTW/HEzX6P3oa8hDAy/dfZa9iiKppVtre
+	mKAg47VjR2BKUBiREEJO9fQFpTzts8lySaiBhtlQ8c4G90m/4RWIrh5n
+X-Gm-Gg: AZFdTZczVAK18V/JODvsCalAFDwkQ9HaUpwM1Hb4TxPMHQ5775QkqJ0Ar93NIWci8Hm
+	aXZfo/tgJ/1X2n/ey769Kf0s0vxWwI5H1zSO+Qs2IGPvsTmfZCgCaproPUpfR4R3UwR+QkcEqNr
+	xFHw2E/o6YsrU2fNJA6RhYiZlJHNojQqPKCFybB5vp/BJcJy3A5SbJH+Oin+VY2C4T29rVgoufw
+	ckCzXmVAW8TICSo+Dy4qjRRenJHajDlY6yenA2hZMwX9iWIg8UStHaRyvhjziXQkWxnVOfgQtx6
+	XKuctu+d9oIVAtLLQ+q+uwsMqsqHj0hYTkjSnNgQtnOATUSzWzOwj0Aed95r+oKcz9fQsQ45+6H
+	ZjVyEX5fyG//4vLcPNTHxTmGHslge9mw37rjHwD5qzwuh79zF91A6jfZZdCP3699B2YjA8QF2pv
+	irLP5jV/yY3hob4tI0bmMeADg9VI8DTw8UtCb1fA0lPWAa9D1SVPRtaGaD9OqHDTGROWZ1cAVT7
+	RGDtWbbaLoL9r8fq3APfZ0sVEKNqR5qJhdu/76rumlq7V2FUlOORxyeLe7hYA2Aad6a60IRyMSb
+	tDNlrxuMbL7L2H/OQ7sB2aKMQF+KDgKe86p83w==
+X-Received: by 2002:a05:701a:cc95:20b0:1b5:bcda:2c7e with SMTP id a92af1059eb24-1b5d7114b2dmr7473922c88.16.1796574093531;
+        Sun, 06 Dec 2026 08:21:33 -0800 (PST)
 Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm24288716c88.11.2026.12.06.08.21.21
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm24288716c88.11.2026.12.06.08.21.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:21:23 -0800 (PST)
+        Sun, 06 Dec 2026 08:21:33 -0800 (PST)
 From: Munique Feitoza <muniquefeitoz4@gmail.com>
 To: Lyude Paul <lyude.paul@maintainer.cc>,
 	Danilo Krummrich <dakr@kernel.org>
@@ -91,9 +91,9 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	kunit-dev@googlegroups.com,
 	linux-kernel@vger.kernel.org,
 	Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH v3 1/2] drm/nouveau: add KUnit tests for dispnv50 head helpers
-Date: Sun,  6 Dec 2026 13:21:09 -0300
-Message-ID: <20261206162110.136454-2-muniquefeitoz4@gmail.com>
+Subject: [PATCH v3 2/2] drm/nouveau: add KUnit tests for gt215_pll_calc()
+Date: Sun,  6 Dec 2026 13:21:10 -0300
+Message-ID: <20261206162110.136454-3-muniquefeitoz4@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261206162110.136454-1-muniquefeitoz4@gmail.com>
 References: <20261206160217.108624-1-muniquefeitoz4@gmail.com>
@@ -109,395 +109,189 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add CONFIG_DRM_NOUVEAU_KUNIT_TEST and initial KUnit test suite for
-dispnv50 head mode and view calculations (nv50_head_atomic_check_mode()
-and nv50_head_atomic_check_view()).
+Export gt215_pll_calc() for KUnit testing and add unit tests covering
+integer mode, fractional mode (including fN verification on both sides
+of refclk / 2), and post-divider P clamping.
 
 Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
 ---
- drivers/gpu/drm/nouveau/Kbuild                |   1 +
- drivers/gpu/drm/nouveau/Kconfig               |  10 +
- drivers/gpu/drm/nouveau/dispnv50/head.c       |   7 +-
- drivers/gpu/drm/nouveau/dispnv50/head.h       |  10 +
- drivers/gpu/drm/nouveau/tests/Makefile        |   8 +
- .../gpu/drm/nouveau/tests/nv50_head_test.c    | 260 ++++++++++++++++++
- 6 files changed, 294 insertions(+), 2 deletions(-)
- create mode 100644 drivers/gpu/drm/nouveau/tests/Makefile
- create mode 100644 drivers/gpu/drm/nouveau/tests/nv50_head_test.c
+ drivers/gpu/drm/nouveau/Kconfig               |   7 +-
+ .../drm/nouveau/nvkm/subdev/clk/pllgt215.c    |   2 +
+ drivers/gpu/drm/nouveau/tests/Makefile        |   1 +
+ drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c | 124 ++++++++++++++++++
+ 4 files changed, 131 insertions(+), 3 deletions(-)
+ create mode 100644 drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
 
-diff --git a/drivers/gpu/drm/nouveau/Kbuild b/drivers/gpu/drm/nouveau/Kbuild
-index 385d24530d1e60..cee8616bdad649 100644
---- a/drivers/gpu/drm/nouveau/Kbuild
-+++ b/drivers/gpu/drm/nouveau/Kbuild
-@@ -72,3 +72,4 @@ nouveau-y += nvc0_fence.o
- nouveau-y += gv100_fence.o
- 
- obj-$(CONFIG_DRM_NOUVEAU) += nouveau.o
-+obj-$(CONFIG_DRM_NOUVEAU_KUNIT_TEST) += tests/
 diff --git a/drivers/gpu/drm/nouveau/Kconfig b/drivers/gpu/drm/nouveau/Kconfig
-index 3b5757aed9c842..7bf606213a633b 100644
+index 7bf606213a633b..3d723b1bcb9a6e 100644
 --- a/drivers/gpu/drm/nouveau/Kconfig
 +++ b/drivers/gpu/drm/nouveau/Kconfig
-@@ -120,3 +120,13 @@ config DRM_NOUVEAU_SIL164
+@@ -127,6 +127,7 @@ config DRM_NOUVEAU_KUNIT_TEST
+ 	default KUNIT_ALL_TESTS
  	help
- 	  Support for sil164 and similar single-link (or dual-link
- 	  when used in pairs) TMDS transmitters.
-+
-+config DRM_NOUVEAU_KUNIT_TEST
-+	tristate "KUnit tests for Nouveau" if !KUNIT_ALL_TESTS
-+	depends on DRM_NOUVEAU && KUNIT
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This builds KUnit unit tests for the Nouveau DRM driver, covering
-+	  dispnv50 head mode and view calculations without requiring physical
-+	  NVIDIA GPU hardware. This option is not useful for distributions
-+	  or general kernels, only for kernel developers working on Nouveau.
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.c b/drivers/gpu/drm/nouveau/dispnv50/head.c
-index 6a3a93de0cbfe7..a297a59953a9bd 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.c
-@@ -33,6 +33,7 @@
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_edid.h>
+ 	  This builds KUnit unit tests for the Nouveau DRM driver, covering
+-	  dispnv50 head mode and view calculations without requiring physical
+-	  NVIDIA GPU hardware. This option is not useful for distributions
+-	  or general kernels, only for kernel developers working on Nouveau.
++	  dispnv50 head mode/view calculations and nvkm PLL calculations
++	  without requiring physical NVIDIA GPU hardware. This option is not
++	  useful for distributions or general kernels, only for kernel
++	  developers working on Nouveau.
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c
+index c6fccd600db4d0..b236d50d627ffc 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c
+@@ -23,6 +23,7 @@
+  */
+ #include "pll.h"
+ 
 +#include <kunit/visibility.h>
- #include <drm/drm_vblank.h>
- #include "nouveau_connector.h"
+ #include <subdev/bios.h>
+ #include <subdev/bios/pll.h>
  
-@@ -123,7 +124,7 @@ nv50_head_atomic_check_dither(struct nv50_head_atom *armh,
- 	asyh->set.dither = true;
+@@ -85,3 +86,4 @@ gt215_pll_calc(struct nvkm_subdev *subdev, struct nvbios_pll *info,
+ 
+ 	return info->refclk * *pN / *pM / *P;
  }
- 
--static void
-+VISIBLE_IF_KUNIT void
- nv50_head_atomic_check_view(struct nv50_head_atom *armh,
- 			    struct nv50_head_atom *asyh,
- 			    struct nouveau_conn_atom *asyc)
-@@ -220,6 +221,7 @@ nv50_head_atomic_check_view(struct nv50_head_atom *armh,
- 
- 	asyh->set.view = true;
- }
-+EXPORT_SYMBOL_IF_KUNIT(nv50_head_atomic_check_view);
- 
- static int
- nv50_head_atomic_check_lut(struct nv50_head *head,
-@@ -279,7 +281,7 @@ nv50_head_atomic_check_lut(struct nv50_head *head,
- 	return 0;
- }
- 
--static void
-+VISIBLE_IF_KUNIT void
- nv50_head_atomic_check_mode(struct nv50_head *head, struct nv50_head_atom *asyh)
- {
- 	struct drm_display_mode *mode = &asyh->state.adjusted_mode;
-@@ -328,6 +330,7 @@ nv50_head_atomic_check_mode(struct nv50_head *head, struct nv50_head_atom *asyh)
- 	asyh->set.or = head->func->or != NULL;
- 	asyh->set.mode = true;
- }
-+EXPORT_SYMBOL_IF_KUNIT(nv50_head_atomic_check_mode);
- 
- static int
- nv50_head_atomic_check(struct drm_crtc *crtc, struct drm_atomic_commit *state)
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.h b/drivers/gpu/drm/nouveau/dispnv50/head.h
-index 8bd2fcb1eff5eb..dbfc8aa9f87dc4 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.h
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.h
-@@ -27,6 +27,16 @@ void nv50_head_flush_set_wndw(struct nv50_head *head, struct nv50_head_atom *asy
- void nv50_head_flush_clr(struct nv50_head *head,
- 			 struct nv50_head_atom *asyh, bool flush);
- 
-+#if IS_ENABLED(CONFIG_KUNIT)
-+struct nouveau_conn_atom;
-+
-+void nv50_head_atomic_check_view(struct nv50_head_atom *armh,
-+				 struct nv50_head_atom *asyh,
-+				 struct nouveau_conn_atom *asyc);
-+void nv50_head_atomic_check_mode(struct nv50_head *head,
-+				 struct nv50_head_atom *asyh);
-+#endif
-+
- struct nv50_head_func {
- 	int (*view)(struct nv50_head *, struct nv50_head_atom *);
- 	int (*mode)(struct nv50_head *, struct nv50_head_atom *);
++EXPORT_SYMBOL_IF_KUNIT(gt215_pll_calc);
 diff --git a/drivers/gpu/drm/nouveau/tests/Makefile b/drivers/gpu/drm/nouveau/tests/Makefile
-new file mode 100644
-index 00000000000000..a22e8e3a0df12f
---- /dev/null
+index a22e8e3a0df12f..9041a9222a2616 100644
+--- a/drivers/gpu/drm/nouveau/tests/Makefile
 +++ b/drivers/gpu/drm/nouveau/tests/Makefile
-@@ -0,0 +1,8 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+ccflags-y += -I $(src)/../include
-+ccflags-y += -I $(src)/../include/nvkm
-+ccflags-y += -I $(src)/../nvkm
-+ccflags-y += -I $(src)/..
-+
-+obj-$(CONFIG_DRM_NOUVEAU_KUNIT_TEST) += nv50_head_test.o
-diff --git a/drivers/gpu/drm/nouveau/tests/nv50_head_test.c b/drivers/gpu/drm/nouveau/tests/nv50_head_test.c
+@@ -6,3 +6,4 @@ ccflags-y += -I $(src)/../nvkm
+ ccflags-y += -I $(src)/..
+ 
+ obj-$(CONFIG_DRM_NOUVEAU_KUNIT_TEST) += nv50_head_test.o
++obj-$(CONFIG_DRM_NOUVEAU_KUNIT_TEST) += nvkm_pll_test.o
+diff --git a/drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c b/drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
 new file mode 100644
-index 00000000000000..a54a2cebfed3a6
+index 00000000000000..50cbad33e1142d
 --- /dev/null
-+++ b/drivers/gpu/drm/nouveau/tests/nv50_head_test.c
-@@ -0,0 +1,260 @@
++++ b/drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
+@@ -0,0 +1,124 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +
 +#include <kunit/test.h>
 +
-+#include <drm/drm_connector.h>
-+#include <drm/drm_modes.h>
-+
-+#include "../dispnv50/head.h"
-+#include "../nouveau_connector.h"
++#include <core/subdev.h>
++#include <subdev/bios.h>
++#include <subdev/bios/pll.h>
++#include <subdev/clk/pll.h>
 +
 +MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
 +
-+static const struct nv50_head_func test_head_func_with_or = {
-+	.or = (void *)0x1,
-+};
-+
-+static struct drm_display_mode make_1080p_mode(void)
++static struct nvbios_pll make_gf108_vpll(void)
 +{
-+	return (struct drm_display_mode) {
-+		.clock = 148500,
-+		.hdisplay = 1920,
-+		.hsync_start = 2008,
-+		.hsync_end = 2052,
-+		.htotal = 2200,
-+		.vdisplay = 1080,
-+		.vsync_start = 1084,
-+		.vsync_end = 1089,
-+		.vtotal = 1125,
-+		.flags = DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC,
++	return (struct nvbios_pll) {
++		.refclk = 27000,
++		.min_p = 1,
++		.max_p = 16,
++		.vco1 = {
++			.min_freq = 400000,
++			.max_freq = 1000000,
++			.min_inputfreq = 1000,
++			.max_inputfreq = 27000,
++			.min_m = 1,
++			.max_m = 14,
++			.min_n = 8,
++			.max_n = 255,
++		},
 +	};
 +}
 +
-+static void nv50_head_test_mode_progressive(struct kunit *test)
++static void nvkm_pll_test_gt215_integer(struct kunit *test)
 +{
-+	struct nv50_head *head;
-+	struct nv50_head_atom *asyh;
++	struct nvkm_subdev subdev = { };
++	struct nvbios_pll info = make_gf108_vpll();
++	int N = 0, M = 0, P = 0;
++	int ret;
 +
-+	head = kunit_kzalloc(test, sizeof(*head), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, head);
-+	asyh = kunit_kzalloc(test, sizeof(*asyh), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, asyh);
++	ret = gt215_pll_calc(&subdev, &info, 148500, &N, NULL, &M, &P);
 +
-+	head->func = &test_head_func_with_or;
-+	asyh->state.adjusted_mode = make_1080p_mode();
-+
-+	nv50_head_atomic_check_mode(head, asyh);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->mode.h.active, 2200);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.h.synce, 2052 - 2008 - 1);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.h.blanke, 2200 - 2008 - 1);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.h.blanks, (2200 - 2008 - 1) + 1920);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.active, 1125);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.synce, 1089 - 1084 - 1);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blanke, 1125 - 1084 - 1);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blanks, (1125 - 1084 - 1) + 1080);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blank2e, 0);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blank2s, 1);
-+
-+	KUNIT_EXPECT_FALSE(test, asyh->mode.interlace);
-+	KUNIT_EXPECT_EQ(test, asyh->mode.clock, 148500);
-+	KUNIT_EXPECT_FALSE(test, asyh->or.nhsync);
-+	KUNIT_EXPECT_FALSE(test, asyh->or.nvsync);
-+	KUNIT_EXPECT_TRUE(test, asyh->set.or);
-+	KUNIT_EXPECT_TRUE(test, asyh->set.mode);
++	KUNIT_ASSERT_GT(test, ret, 0);
++	KUNIT_ASSERT_GE(test, P, (int)info.min_p);
++	KUNIT_ASSERT_LE(test, P, (int)info.max_p);
++	KUNIT_ASSERT_GE(test, M, (int)info.vco1.min_m);
++	KUNIT_ASSERT_LE(test, M, (int)info.vco1.max_m);
++	KUNIT_EXPECT_GE(test, N, (int)info.vco1.min_n);
++	KUNIT_EXPECT_LE(test, N, (int)info.vco1.max_n);
++	KUNIT_EXPECT_EQ(test, ret, (int)(info.refclk * N / M / P));
++	/* 148500 kHz from 27000 kHz refclk: exact match with N=66, M=2, P=6 */
++	KUNIT_EXPECT_EQ(test, ret, 148500);
 +}
 +
-+static void nv50_head_test_mode_interlaced_neg_sync(struct kunit *test)
++static void check_fractional_freq(struct kunit *test, struct nvbios_pll *info,
++				  u32 freq)
 +{
-+	struct nv50_head *head;
-+	struct nv50_head_atom *asyh;
-+	struct drm_display_mode mode = make_1080p_mode();
++	struct nvkm_subdev subdev = { };
++	int N = 0, fN = 0, M = 0, P = 0;
++	s64 num, den, actual_khz;
++	int ret;
 +
-+	head = kunit_kzalloc(test, sizeof(*head), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, head);
-+	asyh = kunit_kzalloc(test, sizeof(*asyh), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, asyh);
++	ret = gt215_pll_calc(&subdev, info, freq, &N, &fN, &M, &P);
 +
-+	head->func = &test_head_func_with_or;
-+	mode.flags = DRM_MODE_FLAG_INTERLACE |
-+		     DRM_MODE_FLAG_NHSYNC |
-+		     DRM_MODE_FLAG_NVSYNC;
-+	asyh->state.adjusted_mode = mode;
++	KUNIT_ASSERT_EQ(test, ret, (int)freq);
++	KUNIT_ASSERT_GE(test, P, (int)info->min_p);
++	KUNIT_ASSERT_LE(test, P, (int)info->max_p);
++	KUNIT_ASSERT_GE(test, M, (int)info->vco1.min_m);
++	KUNIT_ASSERT_LE(test, M, (int)info->vco1.max_m);
++	KUNIT_EXPECT_GE(test, N, (int)info->vco1.min_n);
++	KUNIT_EXPECT_LE(test, N, (int)info->vco1.max_n);
++	KUNIT_EXPECT_GE(test, fN, 0);
++	KUNIT_EXPECT_LE(test, fN, 0xffff);
 +
-+	nv50_head_atomic_check_mode(head, asyh);
-+
-+	KUNIT_EXPECT_TRUE(test, asyh->mode.interlace);
-+	/* CRTC_INTERLACE_HALVE_V halves vertical timings before doubling */
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blank2e,
-+			(1125 / 2) + ((1125 / 2) - (1084 / 2) - 1));
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.blank2s,
-+			asyh->mode.v.blank2e + (1080 / 2));
-+	KUNIT_EXPECT_EQ(test, asyh->mode.v.active, ((1125 / 2) * 2) + 1);
-+	KUNIT_EXPECT_TRUE(test, asyh->or.nhsync);
-+	KUNIT_EXPECT_TRUE(test, asyh->or.nvsync);
++	/* Reconstruct frequency: refclk * (N + (s16)fN / 8192 + 0.5) / M / P */
++	num = (s64)info->refclk * (((s64)N << 13) + (s16)fN + 4096);
++	den = (s64)M * P << 13;
++	actual_khz = div64_s64(num + (den / 2), den);
++	KUNIT_EXPECT_LE(test, abs(actual_khz - (s64)freq), 1);
 +}
 +
-+static void alloc_view_fixtures(struct kunit *test,
-+				struct drm_connector **conn,
-+				struct nv50_head_atom **armh,
-+				struct nv50_head_atom **asyh,
-+				struct nouveau_conn_atom **asyc)
++static void nvkm_pll_test_gt215_fractional(struct kunit *test)
 +{
-+	*conn = kunit_kzalloc(test, sizeof(**conn), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, *conn);
-+	*armh = kunit_kzalloc(test, sizeof(**armh), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, *armh);
-+	*asyh = kunit_kzalloc(test, sizeof(**asyh), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, *asyh);
-+	*asyc = kunit_kzalloc(test, sizeof(**asyc), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, *asyc);
-+	(*asyc)->state.connector = *conn;
++	struct nvbios_pll info = make_gf108_vpll();
++
++	/* Exact integer multiple (remainder == 0) */
++	check_fractional_freq(test, &info, 106500);
++	/* Non-zero remainder below refclk / 2 */
++	check_fractional_freq(test, &info, 100000);
++	/* Non-zero remainder at/above refclk / 2 (107500 * 9 * 2 % 27000 = 18000) */
++	check_fractional_freq(test, &info, 107500);
 +}
 +
-+static void nv50_head_test_view_scale_none(struct kunit *test)
++static void nvkm_pll_test_gt215_p_clamping(struct kunit *test)
 +{
-+	struct drm_connector *conn;
-+	struct nv50_head_atom *armh, *asyh;
-+	struct nouveau_conn_atom *asyc;
++	struct nvkm_subdev subdev = { };
++	struct nvbios_pll info = make_gf108_vpll();
++	int N = 0, M = 0, P = 0;
++	int ret;
 +
-+	alloc_view_fixtures(test, &conn, &armh, &asyh, &asyc);
-+	asyc->scaler.mode = DRM_MODE_SCALE_NONE;
-+	asyc->scaler.full = false;
++	/* High frequency forces P down to min_p (1) */
++	ret = gt215_pll_calc(&subdev, &info, 1200000, &N, NULL, &M, &P);
++	KUNIT_ASSERT_GT(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, P, (int)info.min_p);
 +
-+	asyh->state.mode = (struct drm_display_mode) {
-+		.hdisplay = 1280,
-+		.vdisplay = 720,
-+		.vtotal = 750,
-+	};
-+	asyh->state.adjusted_mode = make_1080p_mode();
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.iW, 1280);
-+	KUNIT_EXPECT_EQ(test, asyh->view.iH, 720);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 1280);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 720);
-+	KUNIT_EXPECT_TRUE(test, asyh->set.view);
++	/* Low frequency forces P up to max_p (16) */
++	ret = gt215_pll_calc(&subdev, &info, 25175, &N, NULL, &M, &P);
++	KUNIT_ASSERT_GT(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, P, (int)info.max_p);
 +}
 +
-+static void nv50_head_test_view_scale_center(struct kunit *test)
-+{
-+	struct drm_connector *conn;
-+	struct nv50_head_atom *armh, *asyh;
-+	struct nouveau_conn_atom *asyc;
-+
-+	alloc_view_fixtures(test, &conn, &armh, &asyh, &asyc);
-+	asyc->scaler.mode = DRM_MODE_SCALE_CENTER;
-+
-+	/* Smaller input than output: centered 1:1 */
-+	asyh->state.mode = (struct drm_display_mode) {
-+		.hdisplay = 800,
-+		.vdisplay = 600,
-+		.vtotal = 628,
-+	};
-+	asyh->state.adjusted_mode = make_1080p_mode();
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.iW, 800);
-+	KUNIT_EXPECT_EQ(test, asyh->view.iH, 600);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 800);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 600);
-+
-+	/* Larger input than output: clamped to output dimensions */
-+	asyh->state.mode = (struct drm_display_mode) {
-+		.hdisplay = 2560,
-+		.vdisplay = 1440,
-+		.vtotal = 1481,
-+	};
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 1920);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 1080);
-+}
-+
-+static void nv50_head_test_view_scale_aspect(struct kunit *test)
-+{
-+	struct drm_connector *conn;
-+	struct nv50_head_atom *armh, *asyh;
-+	struct nouveau_conn_atom *asyc;
-+
-+	alloc_view_fixtures(test, &conn, &armh, &asyh, &asyc);
-+	asyc->scaler.mode = DRM_MODE_SCALE_ASPECT;
-+
-+	/* 4:3 input on 16:9 output -> letterbox left/right (1440x1080) */
-+	asyh->state.mode = (struct drm_display_mode) {
-+		.hdisplay = 800,
-+		.vdisplay = 600,
-+		.vtotal = 628,
-+	};
-+	asyh->state.adjusted_mode = make_1080p_mode();
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 1440);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 1080);
-+
-+	/* 16:9 input on 4:3 output -> letterbox top/bottom (1024x576) */
-+	asyh->state.mode = make_1080p_mode();
-+	asyh->state.adjusted_mode = (struct drm_display_mode) {
-+		.hdisplay = 1024,
-+		.vdisplay = 768,
-+		.vtotal = 806,
-+	};
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 1024);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 576);
-+}
-+
-+static void nv50_head_test_view_underscan_and_3d(struct kunit *test)
-+{
-+	struct drm_connector *conn;
-+	struct nv50_head_atom *armh, *asyh;
-+	struct nouveau_conn_atom *asyc;
-+
-+	alloc_view_fixtures(test, &conn, &armh, &asyh, &asyc);
-+	asyc->scaler.mode = DRM_MODE_SCALE_FULLSCREEN;
-+	asyc->scaler.underscan.mode = UNDERSCAN_ON;
-+	asyc->scaler.underscan.hborder = 40;
-+	asyc->scaler.underscan.vborder = 20;
-+
-+	asyh->state.mode = (struct drm_display_mode) {
-+		.hdisplay = 1920,
-+		.vdisplay = 1080,
-+		.vtotal = 1125,
-+		.flags = DRM_MODE_FLAG_3D_FRAME_PACKING,
-+	};
-+	asyh->state.adjusted_mode = make_1080p_mode();
-+
-+	nv50_head_atomic_check_view(armh, asyh, asyc);
-+
-+	KUNIT_EXPECT_EQ(test, asyh->view.iW, 1920);
-+	KUNIT_EXPECT_EQ(test, asyh->view.iH, 1080 + 1125);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oW, 1920 - 80);
-+	KUNIT_EXPECT_EQ(test, asyh->view.oH, 1080 - 40);
-+}
-+
-+static struct kunit_case nv50_head_test_cases[] = {
-+	KUNIT_CASE(nv50_head_test_mode_progressive),
-+	KUNIT_CASE(nv50_head_test_mode_interlaced_neg_sync),
-+	KUNIT_CASE(nv50_head_test_view_scale_none),
-+	KUNIT_CASE(nv50_head_test_view_scale_center),
-+	KUNIT_CASE(nv50_head_test_view_scale_aspect),
-+	KUNIT_CASE(nv50_head_test_view_underscan_and_3d),
++static struct kunit_case nvkm_pll_test_cases[] = {
++	KUNIT_CASE(nvkm_pll_test_gt215_integer),
++	KUNIT_CASE(nvkm_pll_test_gt215_fractional),
++	KUNIT_CASE(nvkm_pll_test_gt215_p_clamping),
 +	{ }
 +};
 +
-+static struct kunit_suite nv50_head_test_suite = {
-+	.name = "nouveau-nv50-head",
-+	.test_cases = nv50_head_test_cases,
++static struct kunit_suite nvkm_pll_test_suite = {
++	.name = "nouveau-nvkm-pll",
++	.test_cases = nvkm_pll_test_cases,
 +};
 +
-+kunit_test_suite(nv50_head_test_suite);
++kunit_test_suite(nvkm_pll_test_suite);
 +
-+MODULE_DESCRIPTION("KUnit tests for Nouveau dispnv50 head helpers");
++MODULE_DESCRIPTION("KUnit tests for Nouveau nvkm PLL helpers");
 +MODULE_LICENSE("GPL");
 -- 
 2.56.1
