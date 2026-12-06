@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.208.246.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796539328;
-	b=I5z3BA+GDBA84DSJF6IKaUUcgfgcmicvj+qzh2bZY7b+4gJM/6t+Semor/j4eJp0vJ7Z
-	 rtFAcnDdziYBkZ9b7kuF8SJnbfZ22P+QFAupGUGxmmBNXpwOmgNkJS7Aug0yoC/tTl0FB
-	 GTPDClEky3Fvd8mH7iJzG50rNhqThw3PK2qxdKAF7uTtkNmszAmI42WE5RaCiEFlurBaE
-	 lycZX4buXPxisDn6iafZFIRQly/CoeTypEtd9PV5Ybo6GE2Bys2LHuz2uHjLhx7oa8R1f
-	 FpoPEcN+tbzbAGw3RfqJNc2u3JPIBgWQJE+38YtaTuVuI2ntzB31Somy6COp7I9mQDQ==
+	t=1796539938;
+	b=zwP/vQRzNPIk33+6/IvpuQfw34v4rrs5VfPIZ1scbaHPKgLGxuuu1wWk0/ezHTA5eR5c
+	 fGWJceGkGWf1jbdHEc7QvYsRqXdsqERULIzZardiTnvgBtV+swZqYXvtVi2/eIlaQnwIq
+	 UgLXB7aTRRVm4HO0LFnStLThhFJyHXQo9wzZBDilesLRX+Ga3+DUf4evymm3Yf+yVBffO
+	 vhi9VqOiUOA4j+f2C8mAPIvEACC66ShejSCuMYysoG5uxhxN1OfcZSj2K47rDN1iuqkOh
+	 DA/3wcm8iU2pTJZVf+OOhV5XgJgfUPRu2MoGH2EA3rsMdyLpLwbyO20GRlzCdLqi5xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796539328;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=i1/fTnBX7C8lZ6Vfjw9UwBq/LdiHyqlxXKMVCjAvNxk=;
-	b=AXDFsByxiwNG01sQoLQ6nZpd7ddiDE4PwPUN6PFzmumQf1JsqiAY+bbLGAv4gO7O3mxo
-	 ZPpAzbGusvb7Yd0m9CziiGgzkMLZgUdCsw0cYF+1RUEaBRLwnw8j39styXqwZxKcanFlt
-	 is65jnaOF6Nphx6sywWSEZKDoyjmBLJSJ/KTGSyYOeb1gHtGtrjDH4gJnN/kfDH5YFAng
-	 Nn8ez78vN03p+j8jsmNPmfTHyqXyDyhjwM5KYcM5+ldNXQ/Jc9ddG/e/oZB1/yba5iEPp
-	 X4SwaWWhN8Evl0nPQDzwFSkAOPfbqwYyJvqx3/5pE8L4bxDhDHcYtR0GFRYAQU2T9Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796539938;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=U9A4utJeRSiAfHIMEJa1qrmM6DiDNqX38lKaZjjBC3s=;
+	b=BZ318le7+E/awEdbwQ8wj7BEJKOrQh05vM4TFEW7wZ2oWYWqAiwnksoLU5xqTSlVaHul
+	 ++qwGzbyniYjfSy6BsDLmEEIbdfVV8svqStcnv0vGYN59k0FPGnO0gpOest5Wra/Cb4dj
+	 LuijOTRLcv/6e7K4IDrgAjv6HEBGJ8Lcqt/EGclel1IZ9BqJo4MhtV0CVajMWkwyrL4AN
+	 KwmJDWvW5qFZigaWCzH7pbKDL3Vr4NTU5LUpP8UQajCtDqwdjg0QdIiV1WSZY/XsnMiNo
+	 5Dp1WZvm8M1n00KMyON5GYkrBXxCyX+bGwjFakEuSxzdY7e4sHSRXpyQSMVIS3x89Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1YYN0CN4;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=xry111.site;
+	spf=pass smtp.mailfrom=xry111.site;
+	dkim=pass header.d=xry111.site header.i=@xry111.site header.a=rsa-sha256 header.s=default header.b=EuHAvh1O;
+	arc=none smtp.remote-ip=89.208.246.23
+Received: from xry111.site (xry111.site [89.208.246.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87EF5606A332
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87EF5606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9550606A321;
+	Sun,  6 Dec 2026 06:52:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9550606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xry111.site
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xry111.site
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1YYN0CN4
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1D3A7C026F1;
-	Sun,  6 Dec 2026 06:42:17 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3E9E8604C0;
-	Sun,  6 Dec 2026 06:42:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 54F1311EA179C;
-	Sun, 06 Dec 2026 07:41:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796539322; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=i1/fTnBX7C8lZ6Vfjw9UwBq/LdiHyqlxXKMVCjAvNxk=;
-	b=1YYN0CN4iZ+vrZXfvBQR5CwZRi5CBVPALZUZF50TObCKPkYDrWN2+2TEcsMPXbJndquno1
-	xObyBdnE4OEFAnhZ0/Swhfm6FusZ1lrZT4A/ME6yaBW8sKZig7s5nY/dhkdteJn4zFmKC3
-	Q2Ky6VY9DRr75jnJ9WRc5UOXYKaOhAyX8wd40+/698R8bfaMWqqIJG4Ul3ZWtjJnz23o6G
-	XvHC6RoCN5gHm/64OeAAhKbQudLzB/Whnr5Wl4YGgq0to7vTt6fEkc5Xpy+hsLe75pVNQ5
-	xvnexgn9YKX/jIxgG9Z8fASnwjuYXHXJb6s+1uk4n9C31n9icis2txRuaIhfxA==
-Message-ID: <5262a37b-57b2-47b7-9ef5-83227b84a17f@bootlin.com>
-Date: Sun, 6 Dec 2026 07:41:48 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=xry111.site header.i=@xry111.site header.a=rsa-sha256 header.s=default header.b=EuHAvh1O
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xry111.site;
+	s=default; t=1796539936;
+	bh=U9A4utJeRSiAfHIMEJa1qrmM6DiDNqX38lKaZjjBC3s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=EuHAvh1OyIk5j/62MVYF/tc3ZLHCA88yvzvpRzNmucQWwtLGjGIEqbzk1XK7hnWjg
+	 2bXkpoMbacxEtP27gI+DebcUKBNQVH8Vb9vEBjhVuOLw/1zi5rv+K6Exs75bv2aQ20
+	 TbXWh+rxqGrEMXqbs6l61/SHqrYaN/4hJM8kyi8Y=
+Received: from [IPv6:2408:824e:f07:fc0:1509:e891:d4ba:c559] (unknown [IPv6:2408:824e:f07:fc0:1509:e891:d4ba:c559])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (secp384r1) server-digest SHA384)
+	(Client did not present a certificate)
+	(Authenticated sender: xry111@xry111.site)
+	by xry111.site (Postfix) with ESMTPSA id 1630E65EC3;
+	Sun,  6 Dec 2026 01:52:13 -0500 (EST)
+Message-ID: <ebfb59235c3d8ceea0e09617d582039fcd655677.camel@xry111.site>
+Subject: Re: [PATCH RFC] LoongArch: Enable HAVE_EFFICIENT_UNALIGNED_ACCESS
+ by default
+From: Xi Ruoyao <xry111@xry111.site>
+To: Tiezhu Yang <yangtiezhu@loongson.cn>, Huacai Chen <chenhuacai@kernel.org>
+Cc: loongarch@lists.linux.dev, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Sun, 06 Dec 2026 14:52:01 +0800
+In-Reply-To: <20261205100121.3605-1-yangtiezhu@loongson.cn>
+References: <20261205100121.3605-1-yangtiezhu@loongson.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,51 +69,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v10 0/5] net: phy: postpone PHY interrupts during
- sleep with MAC-managed PM
-To: iav@iav.lv, Andrew Lunn <andrew@lunn.ch>,
- Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org,
- Lukas Wunner <lukas@wunner.de>,
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Wei Fang
- <wei.fang@nxp.com>, =?UTF-8?Q?Niklas_S=C3=B6derlund?=
- <niklas.soderlund@ragnatech.se>, Paul Barker <paul@pbarker.dev>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Doug Berger <opendmb@gmail.com>,
- Thangaraj Samynathan <Thangaraj.S@microchip.com>,
- Shenwei Wang <shenwei.wang@nxp.com>,
- Haoning Cheng <Haoning.CHENG@cn.bosch.com>,
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Igor,
+On Sat, 2026-12-05 at 18:01 +0800, Tiezhu Yang wrote:
+> Currently, CONFIG_ARCH_STRICT_ALIGN is enabled by default in Kconfig
+> to prevent unaligned memory accesses on certain LoongArch processors
+> without hardware support (such as Loongson-2K0300/2K0500/2K1000).
+>=20
+> However, all Loongson-3 series processors and some newer Loongson-2K
+> processors (Loongson-2K2000/2K3000) natively support unaligned access
+> in hardware. Thus, keeping -mstrict-align enabled by default degrades
+> performance and increases code size on mainstream hardware.
+>=20
+> Moreover, when ARCH_STRICT_ALIGN is disabled, unaligned.o is not built
+> and software emulation is compiled out. As a result, a single generic
+> kernel image built without ARCH_STRICT_ALIGN cannot run on processors
+> without hardware unaligned access support.
+>=20
+> Enable HAVE_EFFICIENT_UNALIGNED_ACCESS by default through disabling
+> CONFIG_ARCH_STRICT_ALIGN by default so that modern LoongArch systems
+> can fully benefit from hardware unaligned access, allowing subsystems
+> such as networking, bpf, and cryptography to perform direct word-size
+> unaligned loads/stores instead of falling back to slow byte-by-byte
+> accesses or extra alignment padding.
+>=20
+> To preserve compatibility so that a single generic kernel image can
+> still run on certain processors without hardware UAL support, keep
+> software unaligned access emulation always available as a fallback
+> (while hot paths like memcpy/memset/copy_user already dynamically
+> switch via ALTERNATIVE based on CPU_FEATURE_UAL).
 
-On 12/2/26 21:16, Igor Velkov via B4 Relay wrote:
-> When the MAC driver manages PHY PM, phylib never sets irq_suspended, and
-> a PHY interrupt during the sleep transition runs the PHY driver's
-> handler while the MDIO bus may be powered down. On Helios64 (dwmac-rk)
-> this hangs the board on suspend as well as on resume.
+IMO it's easier to just move CONFIG_ARCH_STRICT_ALIGN out of
+CONFIG_EXPERT and let the distro maintainer to decide (based on if they
+are building a desktop/server distro or a embedded distro).
 
-Few notes on the series in general. Being a 5-patch series with quite a lot
-of cleanup coming from sashiko, this is net-next material now, especially
-this late in the cycle.
+The desktop/server distros already cannot run on the embedded processors
+like 2K0300/2K0500 because the uses of LSX and there's no way to salvage
+it.  So it does not make sense to be so idealistic and attempt to use
+one kernel image for both desktop/server and embedded.
 
-Also, can you work a bit on the commit logs ? They are quite verbose,
-not easy to review :(
-
-Thanks,
-
-Maxime
-
+--=20
+Xi Ruoyao <xry111@xry111.site>
