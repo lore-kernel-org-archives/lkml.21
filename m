@@ -1,76 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796574795;
-	b=OltYOmPbPtziBynXJekr2d1lmLkCDjS/iaiG2gnMkmGgWKSzWpJ7+AyylnhTEU4I45ML
-	 A7sVbqFx4ubZYigQX5jiOoT+seqnn1r9BZPXH0YJHGP+3LrmHGSR6OaFsC59lrwRR8Li3
-	 QoGr2gdi5j/uFt6a6ioektDZ1ErX5r5HxoH4GpeQLb8SR5kjJaOy+NfhnT++7Q9VRuLo9
-	 BGLS9bl5jCDKymEDewKBoyW0PYF+UDblP9CxK6Wj16I7UoGNK+CEy6CWBjen9egf5POe9
-	 vo7citOJySjvrRhxa9sYXg5nqpbLVM//yDpaHn7orQp/NkF6rQWlE2D65XYZPlpxAIg==
+	t=1796574809;
+	b=lnOdozvt+L2OFOdQS8yZANVq3yMnqQVBfVPkxCKd94ElbgAzL5Cl5LG9DgX2S3mrAVPr
+	 58A/OUl2XKroHlPDyGgwOLP8DDBsanJHaeUvGHXdur4ZTonSEr2JdSwULdQDOypsqGal5
+	 V0fYiMG51/efGXsl+Gw1b8QQULIRqiHDx+KZhvgRn3cmtzYyE23oc1W7LykD987uDNrUl
+	 EAeIIMAKzJqNUP2YCDLUzMFklMcdw/0aA18aeT3bmGQmehD6zAuqcb65wGZt/jvSi+5Tn
+	 MP6vt3Y4uy4O8kZosHHq85VflTtoh7l2cEt/V5DzvVprEkvTqVBIr1My7t0LGczCRuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796574795;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=lir8I9xObvyi5ybDTV9/grUp+alOPpIIkbDhL5p9Dgs=;
-	b=mURC2WcljAnoetmuSs3jmPj7IbgVHTbM7NOygvj/oetQd0otK9ZhXl7gAahJRo2tWD76
-	 HTt4w8ofpP5w6C82wTxYTi1prH+kt+4Ilf1Zf4nPYMnFa63v1Ct1Hptk8Nvq9IDZacLLZ
-	 MlBFgTgyWqNdwzKylXhGmsKZnRJTq/vNgqYRmORI3Zmyk7yBGcVqz3Zct0ZlEHdr0gQhx
-	 l+kRKgH5SQ7TwB01u/WsrTEOPFkli0kAMAt5tGJR95qPjRr0Neh/tsaq9y2Q8WHbHAfI7
-	 3V14zeVaDnsD9Zd2W00pC+DCgkYLHQu95TQ3t5Qis11h4dnV+3e0qhrjTprvG2kwJAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574809;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=xibqGFDmQ3rULu1cE9qxDq/Pc0nZWI6qSRQgmEVYBHA=;
+	b=WpYuIV+onMGuuf0wBKBIJ1efZzTpGkhfexHeFf3+yohUigVEAhOB8iOOuwHHXb4dJ5fO
+	 rmjdflonZPYfvd02zZ5ZBrCFiR7yRxl1l/hSttxm5xDlrl9VQgmNqxeGdx8MV5CCsdGll
+	 K0T04ns+S+KVZIlBffXd9iQ3hWTjU4TAREwYJvMYDt8EzrCuCURUQ8J1443vyTf4DyhlI
+	 V6qF6jzNWWMG/q3URlkvOi4Yvq5D9R1UYcaoqMob0smVkhgkuqkzO6o7skKR4VZ1ABCvp
+	 cQBquu57mRbhlqvEWkN0NXt+7kr38f6Wua3d6IbJL8fboUtq7Fbo/hSWHJpVLvqDCdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.182
-Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139FC606A322
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 139FC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f0253fb411so543902e0c.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:33:14 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796574794; x=1797179594;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=lir8I9xObvyi5ybDTV9/grUp+alOPpIIkbDhL5p9Dgs=;
-        b=NLVMmFwb9OC5eC70zTBrHuXEHBU64d1+XeTlR3CevSvgMxRnNKnhsQRA5HCa0yBK8r
-         eAaQ27q+02lCkGZfFjvE5tTLKhU6FHBVs8i4SofExT37KCBE6xwNJf8COouL9quaWCiP
-         5NK49l/cwIXXuV9hLX/PhbW0o0SwZEf0MIl3+i1LhmzC9qUjs2vbrc8YZ3p6a7k1utjq
-         ANkBuwueryVIHujt8taEACG+SJBIbPM8L10FdCy0QNTQU0u/3n/NeaZAflIDDUqckRuG
-         04l6JnyqPpdfY9FsxOomb2/Rsqal0p6kIqgsCMILjXdiVOtVUYPbzwpXB2RAYeiWyZ8M
-         t5Nw==
-X-Forwarded-Encrypted: i=1; AL+hErGIRHA2EpHkL9TZmk/ge/ThS33woyNxL+YRL1Dme6inqbQpD8fYZabHaMIe5PnTpbaYDyH5qbG1udshfac=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEi86JQXmI/jq4juiMhmgVjDCiLOH5183QGSXaRdhd055xkfXcA
-	IVQuWTGouQj8GrGBF9/43ME/O5ZHCH9jXHgiSyHP69Tk/0RmQ6gOJsXquD9yRSID
-X-Gm-Gg: AZFdTZdG8t54FkKTSDeLyHgX9GzHpBdDZOiaJ50+toONg/p4pkegtqi0QyEs/bSsVuQ
-	bvvDKZk5oUqENYKMG5P9JZtybuMGjpgKclyUTjJc/SWiuRvGX5CBc+o8ZyMEfdjWKIGfTA+Obk0
-	pqcUlfeZ0/hmlSlXgK+SiPEKzVrEZzs28RDivJdMADNEp3FtUr09xwj9X+/IifeF3mA2yG8nR6V
-	TntYrRcb3P+BKaa75186urt9QvTZLOZ0kBvZuRshmFJKxGwoPfBlsCQt0WE3tlu1OhK43ysibuL
-	AV4IpuCri2+9XzYbrq5PGTISupUbxtG3GifE6w8n5cZ8SfkMq6aEAhtl6sxN/yiRnbrfIfGduVk
-	JgEHe327Wl47DmERbr0y8+aXC4D/HxabmoN6tLPldmGjiynsg/k5EcJAO8EMWO/6I3EYq2n9iYd
-	PWwZGqbh9DKkEvKFvR3QLlxK410HiH/S9qb2YKH6oeEr7zjAXWO15fImrXHAjufN2VACLlR1k1j
-	7F8uZRj1xGEyxCs6pREuCQqtj+i8KnDMHUkGqA+EVFNkyN36pNxQZCSJSIuFZfCL7PyXk8HgGIH
-	6X3hry+Y4UzaCa+Nx0kYeDN3Mga82dkiiTyOY/+eIe/YfYR83Nj7HwDRiHoJJjUhlQ==
-X-Received: by 2002:a05:6122:e22e:b0:5f0:18c7:6e04 with SMTP id 71dfb90a1353d-5f01cfcb987mr7010154e0c.14.1796574794003;
-        Sun, 06 Dec 2026 08:33:14 -0800 (PST)
-Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com. [209.85.217.43])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d39fcccsm5156478e0c.6.2026.12.06.08.33.13
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 08:33:13 -0800 (PST)
-Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7cc81984fceso797764137.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:33:13 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEyTT7L5MCLnfzQ+4u6Z/kg66KVkNItTqLsmH1qxHYITZ8RphsOBXJwwIE3IFu5YVo5Th6JX9J9Czsl0pA=@vger.kernel.org
-X-Received: by 2002:a05:6102:5345:b0:7c0:1d48:b2a2 with SMTP id
- ada2fe7eead31-7daec89e984mr6534672137.31.1796574793089; Sun, 06 Dec 2026
- 08:33:13 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C11BE606A31F;
+	Sun,  6 Dec 2026 16:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11BE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=xibqGFDmQ3
+	rULu1cE9qxDq/Pc0nZWI6qSRQgmEVYBHA=; b=Vm2UdgjuRckugqXGZLfZdmxZFF
+	Akv7yF5DgRdGjgKd37a91K1RUjzQsYgqC5tGtYI91Xsv7Pd2i1aH8DK0l23IZ5ZY
+	PEXrSEjyzwgXuK16fgRK1A8VSv0zL6StpMTeZaWHfE2E5FCK1ZoQGAnFXh8bbwkL
+	usqLMORgZXRtJ2Rhc=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkD2u5JUjhVrC38AAA--.515S2;
+	Mon, 07 Dec 2026 00:33:24 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
+Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] media: stk1160: keep the payload inside the buffer
+Date: Mon,  7 Dec 2026 00:33:24 +0800
+Message-Id: <20261206163324.3371-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,58 +58,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201164021.1170152-1-linux-dev@morknet.de>
- <99f5d4890e592841187d73efeb7f4fa5@gmail.com> <0679839b-d603-49a3-a065-9f16f1bbaffd@morknet.de>
-In-Reply-To: <0679839b-d603-49a3-a065-9f16f1bbaffd@morknet.de>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 17:33:02 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdVYemmm9Lz--acnXCQr20_nvtJhV6MjdaoUt7dEM=9_ow@mail.gmail.com>
-X-Gm-Features: Aa3M54roNVGlB7dzD8HAbrGXXDdUpE9NEVRI7blX7wNsu6qQeri_D96ezDBAMDc
-Message-ID: <CAMuHMdVYemmm9Lz--acnXCQr20_nvtJhV6MjdaoUt7dEM=9_ow@mail.gmail.com>
-Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
-To: "Steffen A. Mork" <linux-dev@morknet.de>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org, 
-	linux-m68k@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Debian m68k <debian-68k@lists.debian.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkD2u5JUjhVrC38AAA--.515S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXF4kJFWrCF1UCr47CrW3KFg_yoW5WF18pF
+	W5trWDtFWDtF47Gr1kJa1fC3Z0va97JryUGr47u3ZIyr15XFnYvFW3Kr109w15Jr1xCasr
+	tF4qg3sxuFWj9aUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
+	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
+	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxU3b4fDUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUTD2sVdX8KMAAAsW
 
-Hi Steffen,
+stk1160_buffer_done() reports buf->bytesused as the payload of the
+frame, and bytesused is a running total of the bytes copied into the
+buffer.  The total only matches the frame while a frame consists of
+exactly two fields: stk1160_process_isoc() restarts the field at every
+0x80 and 0xc0 marker by resetting pos, but it leaves bytesused alone,
+and stk1160_copy_video() then writes the new field over the very same
+lines.
 
-On Wed, 2 Dec 2026 at 16:53, Steffen A. Mork <linux-dev@morknet.de> wrote:
-> Am 01.12.26 um 23:10 schrieb Dmitry Torokhov:
-> > Commit 5fa28ea42f28 was an intentional change in 2006 to keep 2.4 Amiga
-> > console keymaps working, and Roman Zippel pushed back against switching
-> > to standard Linux keycodes when this came up again in 2007:
-> >
-> > https://lore.kernel.org/r/d120d5000705031217h64db0644qb1e8bc8d8af6e78c@mail.gmail.com
-> >
-> > It has been the driver's behavior for 20 years now and changing it will
-> > break setups still using existing Amiga keymaps. Unless Geert wants this
-> > change, we should leave the driver alone.
+A stream that repeats the 0x80 marker therefore copies a third field
+segment over lines that were already written, while bytesused keeps
+growing.  Each segment can fill half of the buffer, so bytesused
+reaches 1.5 times the plane size and the WARN_ON_ONCE() in
+vb2_set_plane_payload() is triggered; a long enough stream can even
+wrap it.
 
-> IMO we should rethink the 20 year old behaviour since there is no
-> scancode mapping in evdev and X11. So X and espacially xterm is unusable
-> with the actual amikbd.c
+Account for the part of the buffer the frame actually covers instead
+of summing every copy.  Setting bytesused to the end of the copied
+range keeps it within buf->length by construction, so the reported
+payload stays valid even when the device repeats a field marker, and
+the videobuf2 check keeps catching real accounting mistakes.
 
-Unfortunately currently I am not in a position to test this.
-This definitely needs synchronization with the distro people, as
-recovering from broken keymaps is never fun.
+Fixes: 9cb2173e6ea8 ("[media] media: Add stk1160 new driver (easycap replacement)")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+v2:
+ - Fix the accounting in stk1160_copy_video() instead of clamping the
+   payload in stk1160_buffer_done().  The clamp only silenced the
+   videobuf2 warning, which already clamps the value by itself, and
+   left bytesused counting bytes that were written twice.
+ - Drop the claim that gspca_frame_add() does the same thing.  It drops
+   overflowing frames per packet and only trims page-align padding.
+ drivers/media/usb/stk1160/stk1160-video.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-BTW, which X server are you using?
+diff --git a/drivers/media/usb/stk1160/stk1160-video.c b/drivers/media/usb/stk1160/stk1160-video.c
+index 020b75fc5b2d..e93b0a739cfd 100644
+--- a/drivers/media/usb/stk1160/stk1160-video.c
++++ b/drivers/media/usb/stk1160/stk1160-video.c
+@@ -167,7 +167,8 @@ void stk1160_copy_video(struct stk1160 *dev, u8 *src, int len)
+ 
+ 	memcpy(dst, src, lencopy);
+ 
+-	buf->bytesused += lencopy;
++	buf->bytesused = max_t(unsigned int, buf->bytesused,
++			       offset + lencopy);
+ 	buf->pos += lencopy;
+ 	remain -= lencopy;
+ 
+@@ -212,7 +213,8 @@ void stk1160_copy_video(struct stk1160 *dev, u8 *src, int len)
+ 		memcpy(dst, src, lencopy);
+ 		remain -= lencopy;
+ 
+-		buf->bytesused += lencopy;
++		buf->bytesused = max_t(unsigned int, buf->bytesused,
++				       offset + lencopy);
+ 		buf->pos += lencopy;
+ 	}
+ }
+-- 
+2.34.1
 
-AFAIK there is no more support for non-packed frame buffers in recent
-Xorg releases.  XF68_FBDev was removed ages ago.
-Same for KDrive/Xfbdev, which gained non-packed frame buffer support
-just before its early retirement.
-
-Gr{oetje,eeting}s,
-
-                        Geert
-
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
