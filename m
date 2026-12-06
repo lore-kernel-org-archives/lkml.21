@@ -1,76 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584444;
-	b=mE5OAVOyWgoLw5A5Ft/bdopqCDE++v6ZzFlpOa8IJO8rR7lK5HIB0GGVGcD5l4F1dz+M
-	 MPIiTrQiOewGlMOMQOePCqFeJKN/b63cCnO35l9pGrxRN95abIo4gD4r1ns+KVQocHODh
-	 4T014wvc38B9KsehCdNrHs/bc2tFWKQb1NHJwYOubWd0i6oo2LgfGnWQCuUy5I99H+pI1
-	 XSkH++6s8dgkHjECqZ2fw/fI8U3Hhzsqz7lPhnxBlfoLlmhvBqN+wCgSerzQ/o7SS4Ghq
-	 sFw/bA0ZaTKCVqhH1aRjqzFYK9v/RfAjjH47Gp6pLkwVy+BRkvhW1wV6TH/927zyjvQ==
+	t=1796584601;
+	b=WPcXLOKZ2KQAQiRLEcrwpNJn3c951lEQx6PnCE05Ha6OkoW5e/7MmM2FoSXTFnh9n0s4
+	 C+dkvjxAmhOm1Q9SiUcwcgpytjECCKoYm42Yw7FqzaUa0yVqzOzaxt/gk36T6HC0QtC/6
+	 E50K5K/QH/xDacREASHCg5FjxlTRnw23DGTITAybn4SD6uQEGhBPZhVNHVdf+BIIeO8p4
+	 wDpkkZD1ecTy4y9ecbXijZVjw35Qp8f3m6wnhFaFdiD4Na894xAszAcoXE22ti5RTcRN1
+	 QQhzZwG31uj4mcnea0+0czYvHRv2wkzgjhSFKanavtLZn1gtKg3yRbCgRLyTUtAEEmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584444;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=U7r6rNdq04OEqeXkgRXyUuKy0Pa+qLTU8CJOrh2XfPQ=;
-	b=zzOS7U2l7BNeWMFGX4EC/z5a7c4l4K1xhKjTtKfBN3ITS4Lh5MfeirueNtZjNb5F5xx7
-	 XEtxiysQC2aULyyOf7VLG3RQjg0TfooADujciIjxi9aUCQ+6hxIgHy7hZ0gmtBCiQZwcH
-	 +Oi1zDX06qs2exFov/TAICqZMb+FDVqUvRddGhefBk+LQvKAAUXCe6uEraxjrXazw0TWX
-	 dGM2WjG+C1qu7wcSISqnoKKQoYbZcJYTVB+fgmKK30K68iCM3VUw4/PgApnJmAsrkkRa4
-	 rbyEabKke7pGVqNODH9yhZbvzGASETMeor1lBVEII5PtS77GZoL/I/cLhnL4YYgkKUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796584601;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
+	 X-SRS-Rewrite;
+	bh=rx2NGQbOZtJTXaYsRhX+edUQzRoevsLUyM6v1oWgLqA=;
+	b=pIeAo6JKpyutyC62K7MsihhQLu7q3EHAipKQ5bswaPBMMrT5Ibxey/0iN3Z9HOdRyAUn
+	 l6p+6Q0HKwA+VJ05JBRz8K724FYznyS9eNhgiF/p0g/bAsW8gIigKDgoLfjwG/Ev9g1uu
+	 H/4fMprI/FpHkdXDBqQSAHN0fhbuRfK81C7j52/xZAUF1mDnZHjDecaXwzrgHgJNJ0Q6j
+	 CpXCWw6ZKCv+65ei9qfGdCRnH9hf+ZDS/mjFyUKbbFLFQscul3zqNtxk16IO6w4s0us32
+	 qYUq0FTHGAL9IyCaVKJxAqmMFpqsrGLniEypJhREwUY/ukDf/ssNwl4Ct7MqCB+xeuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.182
-Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=casper.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b="mh24/g42";
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE70606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:14:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AE70606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f01ca4b3d9so721649e0c.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:14:04 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584443; x=1797189243;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=U7r6rNdq04OEqeXkgRXyUuKy0Pa+qLTU8CJOrh2XfPQ=;
-        b=C0wQG1IfjB49ei6KBRHyPyXloVFWRpu7P1o+xnYfj59yVvDWdbuR/P3ooI1WTxQU6U
-         PmYYq50xkSlbaPFyx7TlMmQ1/CM68EZbf34Zm+hBxRpYE8/VDrqUEHWS1crgEy+Gzg8Z
-         WMJqUDx07o8GD1aPnnZmuzhd1jjm/evJDD3qWVnBvWyP3zK1+Br2Sk3QodGzH1TkuORt
-         jtW5ZpYWYScFKPRh1JUeV0Ov+O3wsmMARjno9EK9C+oIjAipTrRhWB52KVHMCnueKuQv
-         3JXWu36n4znyNAWA301oMH1eYkQ3Maqz82xCRSEDFMdrDeqe4l04x4BeUX0U9VJVcPdH
-         ZR1g==
-X-Forwarded-Encrypted: i=1; AL+hErFHElgpAbXbbAsZdPkX0tC3/d7bqlJ/odcylu+oYnwKTzvKmq68xw5oeQaTLHFIMrBxsqNGPJ2rFRKVPuA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcFuJQUyDAl3ZiFw3D4Adq3n4nxLhSYqxHNMhU7DfP11+EdtO1
-	UW+VVc0H04GSVvVb/olZlATRrjgZMmVD3DYY1IC7aDDX17K6YfjqVBMWHdbATKvZ
-X-Gm-Gg: AZFdTZdnEl6TE14UR9nQptFyvj8RwrL/T/76h3PAA+TGGO+Zdk5PRiCkMWzeteLo4YZ
-	s05AxNOR5METvMYH6CbhrQD4Fov52NjOI7l8gaQZ7+OSs//cagWcIQx7xYPuCFw8DovH9lFvUl8
-	CIWpbP618Tc2BSEeODnTwpr8Hj6MhhDzTleEcVEAfE0oKoDpiagkER+7Xh+woiSGOxusALUI0qQ
-	VW0BfXpWtvatW6ufB2lZDFtVv2x2taO7+zgh10rOF8rvY5iF3cZ5jJ5ORGVfNsX142KujghgheL
-	9JeNAjUywAw1Htwn43q06f7ft3MJHP27nRbxxZRCy2kGEwapgYLW1XHW6ZMqmYQ5bMKPZ2dN4Tw
-	BWsr5bp/Ou51jy6TGyJ3ilm5ZvSvyDhnQvq8iye/qr+qESD54Rno39LwIm2yptw+A4dlMvJD3Uj
-	YErHxN2Py0PzqXZmfM+n/3M4muz9R9s0woGeDsXbV9uFsmnSL8UacGGbx/FoV2NlaSaqQ3tTstY
-	eRZNAK5u59tFc2qdF+Q7QTLUjXdXAOfXkWyX8YoVaInMArABKOX1T1m7m+sMV5u6j3l08hm2vMi
-	PA4VipMup5nh3+E5VxMdju2X0DfWfcdHB1fvmk3X9ux7+W49NVwN89zNP9hAMP2oNg==
-X-Received: by 2002:a05:6122:6e09:b0:5ea:9218:eac1 with SMTP id 71dfb90a1353d-5f01d0eb986mr6884103e0c.20.1796584443062;
-        Sun, 06 Dec 2026 11:14:03 -0800 (PST)
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com. [209.85.222.52])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d39fd0fsm4726714e0c.4.2026.12.06.11.14.02
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 11:14:02 -0800 (PST)
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-98c7798ce74so515547241.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:14:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF3UT+py3WRtut+cvALpLPhJZmMAytJU8OA/Pjr0DsV3uLDXqvlWmg3u4s0yXRwZSa63tCZiQqYvnsY2pE=@vger.kernel.org
-X-Received: by 2002:a05:6102:a19a:10b0:7db:1890:ba72 with SMTP id
- ada2fe7eead31-7db1890c03cmr761676137.14.1796584442724; Sun, 06 Dec 2026
- 11:14:02 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E59606A31F;
+	Sun,  6 Dec 2026 19:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30E59606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=casper.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=mh24/g42
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=rx2NGQbOZtJTXaYsRhX+edUQzRoevsLUyM6v1oWgLqA=; b=mh24/g42USM/k/XfSxiDTbnLgZ
+	qKNnnSZuTJs4L9tR9gsTNHHk7KHaWapOuIHzdIGGBrVEx6wdcNZK3gAy/3V2iTHA1AzvJdk8/JJq1
+	ooiJdoRgatSAw9pgDqHYqRYBKULgV7aaRzkJIxXwyDJ4H2EQrT0C7+QpA1GmHjKDfJ8dA88Um6sRw
+	gVy1Ce3Qnq4zRPsV8ix8rIrdFlIvkfNJW3nh2no9mgYZN3wRGSs6K9omfD01azLp/uzC4NeS+0k+0
+	DDnj0Kv0kOlljoZwYTnvZmRpfkjvsl0Rw099ZCwGpmLYbqsiJR+U0jQPKbsDS868C63u9MkOg1zFs
+	zmsaZapw==;
+Received: from [2001:8b0:10b:5:27c5:a1e:a867:f38f] (helo=u09cd745991455d.ant.amazon.com)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaHin-00000009jc1-0Qkj;
+	Sun, 06 Dec 2026 19:16:29 +0000
+Message-ID: <15610dd793ac1e25b60b2ef8ca547609620aacbd.camel@infradead.org>
+Subject: Re: [tip: timers/core] timekeeping: Apply extrapolated ntp_error to
+ clock snapshots
+From: David Woodhouse <dwmw2@infradead.org>
+To: linux-kernel@vger.kernel.org, linux-tip-commits@vger.kernel.org, Rodolfo
+ Giometti <giometti@enneenne.com>, Miroslav Lichvar <mlichvar@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Yuan Wang <yuan1.wang@intel.com>, 
+	x86@kernel.org
+Date: Sun, 06 Dec 2026 19:16:27 +0000
+In-Reply-To: <179658360242.2286038.15053600888074730832.tip-bot2@tip-bot2>
+References: <20261106030856.2538039-7-dwmw2@infradead.org>
+	 <179658360242.2286038.15053600888074730832.tip-bot2@tip-bot2>
+Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
+	boundary="=-9R34a/++V+rbE46k8/fa"
+User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,39 +71,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261106233105.281683-2-blum@kernel.org>
-In-Reply-To: <20261106233105.281683-2-blum@kernel.org>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 20:13:50 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdUCtrTDd5vHr2mEDiQ=HAtqT7HUYtMAj1WvQjQWA9Miig@mail.gmail.com>
-X-Gm-Features: Aa3M54rv-UzaikGZDKvja-fZkjXmEkUjusAxmuu_rxdYvgMsti5pyfvyZyUftiE
-Message-ID: <CAMuHMdUCtrTDd5vHr2mEDiQ=HAtqT7HUYtMAj1WvQjQWA9Miig@mail.gmail.com>
-Subject: Re: [PATCH] m68k: atari: Use strscpy() in atari_switches_setup()
-To: Thorsten Blum <blum@kernel.org>
-Cc: Michael Schmitz <schmitzmic@gmail.com>, Miro Kropacek <miro.kropacek@gmail.com>, 
-	linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+
+
+--=-9R34a/++V+rbE46k8/fa
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 7 Nov 2026 at 00:31, Thorsten Blum <blum@kernel.org> wrote:
-> strcpy() has been deprecated [1] because it performs no bounds checking
-> on the destination buffer, which can lead to buffer overflows.
->
-> While the current code works correctly, replace strcpy() with strscpy()
-> to bound the copy to the size of the switches buffer.
->
-> Link: https://www.kernel.org/doc/html/latest/process/deprecated.html#strcpy [1]
-> Signed-off-by: Thorsten Blum <blum@kernel.org>
+On Sun, 2026-12-06 at 19:00 +0000, tip-bot2 for David Woodhouse wrote:
+> The following commit has been merged into the timers/core branch of
+> tip:
+>=20
+> Commit-ID:=C2=A0=C2=A0=C2=A0=C2=A0 152d4e676ee93bf56444ed1f7659560606eb3c=
+b5
+> Gitweb:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0
+> https://git.kernel.org/tip/152d4e676ee93bf56444ed1f7659560606eb3cb5
+> Author:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 David Woodhouse <dwmw@a=
+mazon.co.uk>
+> AuthorDate:=C2=A0=C2=A0=C2=A0 Thu, 05 Nov 2026 19:08:55 -08:00
+> Committer:=C2=A0=C2=A0=C2=A0=C2=A0 Thomas Gleixner <tglx@kernel.org>
+> CommitterDate: Sun, 06 Dec 2026 12:07:39 +01:00
+>=20
+> timekeeping: Apply extrapolated ntp_error to clock snapshots
 
-Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
-i.e. will queue in the m68k tree for v7.5.
+I had conceded to Rodolfo that we'd sit on that one for a little
+longer.
 
-Gr{oetje,eeting}s,
+That said, I think it's technically fine (although I might have
+bikeshedded the commit message a little more) and it doesn't look like
+we'll get any answer from the ntpd side, so unless he or Miroslav
+screams (I've added them to Cc) I'm inclined to let it remain.
 
-                        Geert
+Thanks.
 
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+--=-9R34a/++V+rbE46k8/fa
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Transfer-Encoding: base64
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
+ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
+AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
+BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
+MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
+AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
+DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
+q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
+S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
+Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
+72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
+CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
+mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
+h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
+CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
+GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
+AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
+v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
+MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
+CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
+b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
+Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
+A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
+vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
+0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
+jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
+FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
+HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
+IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
+MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
+MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
+sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
+tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
+EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
+6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
+ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
+bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
+Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
+02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
+sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
+ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
+JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
+LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
+BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
+LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
+hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
+SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
+c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
+RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
+AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
+EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
+ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
++3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
++icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
+McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
+LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
+nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
+gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
+Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
+CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
+QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
+Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
+SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
+YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
+kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
+pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
+v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
+vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
+PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
+REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
+lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
+aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
+D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
+bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
+MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
+oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
+TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
+bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
+BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
+MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
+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
+uahQfqnToMk00/Z6/BRkzcAAAAAAAAA=
+
+
+--=-9R34a/++V+rbE46k8/fa--
