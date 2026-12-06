@@ -1,77 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601447;
-	b=r+zFAKsdrVTYNBK+lABT5HTyEjYV5Tejpel4qFyw4XrmSR+PBSM9b4TPJvsYmKh8Xtl+
-	 Pl8GPdomczlyv0XhB87kP7TDe0bQ196NOt8rvfTrlf/optnchbAE3EKgjAlH/aocdP4OZ
-	 Du6d5mOvij5Qs8kba3jD+IJqV9LrSzW8gEEhz0r8q2NHhbdHLuGrwnqw2NzB/VPUeDrx6
-	 JMY6jIg0sXtpqNXTV8ImLrYH700FNC3/q33gk5WAMc8orMY0KLCWpRn77ZBPxAxx3PKSI
-	 401dONdB6/uyZnKHhNdELvgStRaVsFoaOFyF7sRNmBiXE7zyEInmIM2n4eGFyNBkfJQ==
+	t=1796601545;
+	b=NcggTlP+lQyxkHFckj4lslQ6Y05cJmVq9E4UGjgQloM1LdCt4uKExqTPZaOaSPT381wT
+	 RN06bdo2cJj0z7MJScXBKbvRv3DI+XE4jQbWq8ILxQF7zqZkNtsL5La+3tH1KD3T08vj2
+	 /xwEuVV4A3i+8EOB6EwaOHwnyTns4kbfA2cqOMo8yJbNNa06NRs0QgaaQlfOkh2WBsEu0
+	 ziwN+xPzexzCGITf1uL1y/60Ow1m6l1URxO3dKE/4HUw0T52sNfgtR7dJEU47Lg8mwK75
+	 C3O/CPhEP8ioS/RTN7AXcInDUAywRPwbtRafavxqxUqkyQG0UvXblw83zPGJqMcQTVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601447;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=e8bupz/rYNE+RnROG5pINvO63PfkO34dlnqYj3PtBKk=;
-	b=hP35hUkvdUKk2kVp16z2IBn9U0vPXuASRJ9zmWdolfi+0euJ4Yhdl19ewkUBRCO677SE
-	 AtHOXcrKq0t6R6pOd6Oz108Z+PyD5WvU2KQhkuMF8/ttUSY3mqp4ddECbuYwmP1bXzVtU
-	 ApSRd5mePzWh6veNWHGeLyRdT/Fx60ISQz6Yl6DxooA1qid65bbHqn+6nABdR/awrbzYw
-	 o3Bkh5ILEZfUh7kOt+dXtxRP0ESjWwNHGgkvfMMQDAswzAz33rmgw5edUEdbAThqQKbjX
-	 WeRbpxdXyyYzHsbyqt4veuIN+MgfOVuQiWkePGM0BVrTz7ho2JJrFtBtH8oWlFTA+5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796601545;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ZKBeteUhG7m4KOW9pbp4VSk6INniPnyr3ZKCkJ917VQ=;
+	b=KWD26vRrzDNVREzStRdpqJ37cjT5zPednN1TtHXrJ+oO7thMP21LVI9lpaOBMzfD3QrN
+	 2wY2+e1Xv86rwRKQMI1XgBjz+Sb09gx56suqRuy2p4flGvidV1swlCPuTp+dYoO2yuNDM
+	 MDhPF0JUXzSDKGs+uY7OTbMIAn8xLAsBtoDmTBnIpm1NEbfh+rUMM36+T5J0Q+n0qFc18
+	 ldIS6fSjFH1XC8T7Kt38nifbEvXsEACwqZtEa+sVx/o5oXuzZK6aU4jPlXA9+0d+6+xbD
+	 expUPyujKWTVIwJWrDLq7GLNmTiZ05jB1lCbDAB0MrLDrB2KOPZ55e9CT7OlroXocwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=URN4xjp3;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lY4h7jSM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C78606A32F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:57:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C78606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99395606A31F;
+	Sun,  6 Dec 2026 23:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=URN4xjp3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796601446; x=1828137446;
-  h=date:from:to:cc:subject:message-id;
-  bh=e8bupz/rYNE+RnROG5pINvO63PfkO34dlnqYj3PtBKk=;
-  b=URN4xjp3xmcEExbsN7XDbpjyes0w81Kn1m06EhP/BGKsWNt223KlbFHR
-   5tDhR1pffu6hS+CLEYYpXP4j91oVaQH88uDInSyy6oFxfl0yT55H6kgJk
-   kTF20PhLT+HFGdX6tNCWOM5ETyQX3M9mZLnUFBWpmW+7LSEeXAKYHZ8Rd
-   nj13EiEzv6a4IyiZc9VURz3ApLSeCVljdz2oKMbe9QDZgq40b2dtepZ5a
-   WRzh3wUNgL6nTYXDNBkbaw5qr2/ceeGAzq+MXuXFdcmejNiYFAF+4S8fN
-   p+uuy8aspIeV2lN60zlBHx0txikC2J5J/dh9vgT90PXs5jV0Bf2guMYrx
-   g==;
-X-CSE-ConnectionGUID: Ae8Yls5ZQgSsbvG1QI7h5A==
-X-CSE-MsgGUID: 1mnimJHRTp+Ex745MvbazA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5607076"
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="5607076"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 15:57:25 -0800
-X-CSE-ConnectionGUID: iQ7HKlKmQwWvBaeusfZfbw==
-X-CSE-MsgGUID: mUkMSXtBR2yHGgkRDg9zcw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="14765814"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 06 Dec 2026 15:57:23 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaM6b-000000005H8-0zSE;
-	Sun, 06 Dec 2026 23:57:21 +0000
-Date: Mon, 07 Dec 2026 00:57:00 +0100
-From: kernel test robot <lkp@intel.com>
-To: David Woodhouse <dwmw@amazon.co.uk>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- x86@kernel.org, Thomas Gleixner <tglx@kernel.org>
-Subject: [tip:timers/core 34/47] timekeeping.o:undefined reference to
- `__udivdi3'
-Message-ID: <20261207004857.RXNm4tE5-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lY4h7jSM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E33131F0092B;
+	Sun,  6 Dec 2026 23:59:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796601545;
+	bh=ZKBeteUhG7m4KOW9pbp4VSk6INniPnyr3ZKCkJ917VQ=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=lY4h7jSMC+lCiiHbskjUz3GgrDczJ/S1LK1OWSOHR4UgunypeQtP5T4FRb3KR20ya
+	 vLj1bEa6j8wXfTusyUw926EFAu5CvhS9GqwWRbDl6Njd1pRvuOMEQFwS7GyRiYq4Qr
+	 1GcCxqwY/MtKZcGhdPzZI/BfcJ1gIUQQMimscDAE8xrpgU+hLCxnOr7qBhgSMm/IpA
+	 XbOjKqpYedqIxD1g+gtPSu/4KQGXdy7vjNFnpjFZIn/aOzF2jA7tJzWlMAz2IGPttS
+	 fsr5cRl2+qONSQEJ7w2E/TdVpSvJ80QIKp2rudItE6wZ7rv0O6me7PQCCBvtgvVXiZ
+	 pbnoZYeInATCg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,25 +48,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] mailbox: tegra-hsp: Reuse doorbell slots after failed
+ startup
+From: Thierry Reding <thierry.reding@kernel.org>
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Cc: jassisinghbrar@gmail.com, thierry.reding@kernel.org, 
+ jonathanh@nvidia.com, linux-kernel@vger.kernel.org, 
+ linux-tegra@vger.kernel.org
+In-Reply-To: <20261203092937.3428647-1-jiangtianfeng@linux.alibaba.com>
+References: <20261203083330.3300442-2-jiangtianfeng@linux.alibaba.com>
+ <20261203092937.3428647-1-jiangtianfeng@linux.alibaba.com>
+Date: Mon, 07 Dec 2026 00:59:02 +0100
+Message-Id: <179660154274.311732.3134534204212476542.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1566; i=treding@nvidia.com;
+ h=from:subject:message-id; bh=PPECvvSCkxdlqmRxWEQGiceMINZtQD7JbVYVW+Y3rR8=;
+ b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFfbGVJPZcbEolwSh7r2DNX4+TNXg5W1Bmfv7l
+ xuIB6FgvpSJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxX2xgAKCRDdI6zXfz6z
+ oYV+D/4hqYdKlcKn4rQLYCmnXjaS6km+2UPdlh/1R53nRzrrCcihrzPNJqpqcu1SdbVHgSBaUPR
+ a4lj7erbqvX+VxfsLZpIo+1JxLCbwvLw4DpHacDJIWCmigY6eKmgE0ZNyEL9kzOFKLvrOlEbJTH
+ g+2KE1h6S0ElnvdBP3r6rhdWjE+N/sKXmnBPNVD0y/D5v7Y0ydW14BzyFSgrspV6+KsfG2nQtbB
+ 6KxmuQVQgOClgiourrQ0kdGpFs1NtYEwpeCABzVXOj2hKFa+/SkpzOilkHRyNtRk9TUqyBMpYIZ
+ KnQjHW0Hs69jMuwSkGIIqEf9TdHBWw8RljLw6gUKHyWST+7oILPtyTuP1nJuMnPQYt30dg8EMCM
+ 7yJvhNhr3REWoJASeAitK4vMe+7l7/G8j9mJJvCcZrvCbNPElHr4O3zE1b/BrR9SY3Y4z47jJJZ
+ TyC938sIcDaZGhzFT8o6G0RSoWHMVK5+WHgVslPTuvLzuKpfv+iNHkkiBY9QlyIxpoI90INBz2E
+ vIhwSsHbTtYBwdrF5TWEh0G7tweQMOx0FeQddHlX67I89LLUo6hZlWvNsCbbBJDz6sYZ5DJFSgA
+ daPpH8fYHz99ZlguptqgsoRfedkC78oUngY1wUl51bCanx3w0Rs3fMPuGBLubrH8yr1xwRqc2w5
+ klN3FTVbeHaqxjg==
+X-Developer-Key: i=treding@nvidia.com; a=openpgp;
+ fpr=88EAC3080149CCF7C08DC89FDD23ACD77F3EB3A1
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git timers/core
-head:   fc9bb1facaa463c378537ce07feb6932ba08f6c2
-commit: 740289e8596538a6b24ffca848bc4c997fa8bb71 [34/47] timekeeping: Reinstate proportional correction of ntp_error
-config: microblaze-randconfig-2200-20261206 (https://download.01.org/0day-ci/archive/20261207/20261207004857.RXNm4tE5-lkp@intel.com/config)
-compiler: microblaze-linux-gcc (GCC) 15.3.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207004857.RXNm4tE5-lkp@intel.com/reproduce)
+On 2026-12-03 17:29 +0800, Jiangtian Feng wrote:
+> A failed startup leaves the HSP channel and con_priv bound after
+> mailbox core clears the client. The next xlate skips that stale slot
+> and allocates a new one, so repeated failures can eventually exhaust
+> all 32 doorbell channels.
+> 
+> Reuse the existing slot when it has no live client instead of scanning
+> for another one. Active clients are still rejected with -EBUSY, and a
+> slot released by a failed startup or normal free remains available for
+> the next request.
+> 
+> Also restore MBOX_TXDONE_BY_ACK during startup. Generic channel cleanup
+> changes ACK to POLL, but doorbell clients expect their original ACK mode
+> and do not initialize polling. Reusing a slot without this restoration
+> would break subsequent message submission and TX-done handling.
+> 
+> Qoder, an AI coding assistant, helped analyze the failed-startup slot
+> lifetime and draft this change and description. The submitter reviewed
+> the change and is responsible for final validation.
+> 
+> Fixes: 0fe88461a0ec ("mailbox: Add Tegra HSP driver")
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> ---
+>  drivers/mailbox/tegra-hsp.c | 14 +++++++++++---
+>  1 file changed, 11 insertions(+), 3 deletions(-)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207004857.RXNm4tE5-lkp@intel.com/
+This doesn't apply cleanly to any recent tree, apparently. What is this
+based on?
 
-All errors (new ones prefixed by >>):
+Also, shouldn't we do cleanup on a failed startup so the channel is
+freed on failure rather than keeping it bound? Seems a bit odd to do
+this type of cleanup in that _xlate() callback.
 
-   microblaze-linux-ld: kernel/time/timekeeping.o: in function `accumulate_nsecs_to_secs.constprop.0':
->> timekeeping.o:(.text+0x48e4): undefined reference to `__udivdi3'
+Thierry
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
