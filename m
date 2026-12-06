@@ -1,113 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551515;
-	b=g5yZYfln+vA/AFf3GHCYS3JTF78tb8pna1P73NbVCKuBzHb2erA+/+WXjsM7+C/iWjIf
-	 4GZmPYaflMwPxEcKWXgkUX/sxq6seoYOvrtQwirU/JEtjS0uFUWsCeap+RTWgJQS4MqWU
-	 DxNnZUGgbB4C/l+EPsTsMf1EXUMbH6tujYvcne3FzJ68IO9+0YOJm5mwwHYMZrU/Gn3yk
-	 zQP0Eyv1N9HenSNioT2Xgkm5tFZUVLMxzLft3GOx/82we4yYLrq8S24jaHFntPrsyIeNO
-	 6CFFPjPakmIO/Rr+5YkMQPQhVfvrulVE/+GUnjdz8MbI0YdiVQym5h+kQsvym1aRRUw==
+	t=1796551544;
+	b=oss9+pyFloXtTt44LjSDMD2b3xkdVrtw+qH5+gjJmgfRXFFg42V+clhyXbES0pgJaUc2
+	 d7jOHWFKZyqLVqBQIY0a6vLA+w6SEqH3ZUNXA2hnDJ4295vFnuNNyO98o2UP/V2nIfjzB
+	 1SlC7XFGFOAW2YEJNkxFbHpASnAwJr7IiYr+4wvpDdBtsbj7tQiyg6hzb6Gi8Hj0Xx/l7
+	 drQCY3XleZrnjvRgbYWZ/xQv0QCAhQLOyDe5Xh0O6VYHmwRKslw+zjt1+ep8t06K6cro7
+	 p7QLhs5XUyHRqgmame3bGn0z55OkiI4BdbUEyKD2FWRYbvNGYapUHfke5KRbRMNqW0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796551544;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=a1/FQ6+gh/Lt2cLLG8H7rqZurCAjkBkdyEahpps2jGA=;
-	b=HolHMKc6fmS/NKeLUGf8YzOeXsmc9bTl6oZjQ7jZpK5AX77+N5ETz6Z0CgK07F5X3oZS
-	 evHDDq9cB2GD26/EmSaluHgcoPr38duDnij2nVFeyqrsk5xOVIF9C7pU6/CtxJv460fel
-	 7GYd36EcXp3PNzmkgZ79d/sxuN7rujy85V7QyXy/7nWGU2anDX/lH22lhGQdC7LwBwOYG
-	 LYqdTwYly+0gthBfIxl4Loq9pFeysvDnrMIzBqA7+Qb9UJ1nXfRe0wssa+Vh/CgOKInUi
-	 dbc4b2T6dciCG7i5uwNyMK1yFLpqEdSe6KFAW/ILOL+7U7jSPuUkpBQuCNblReu4Bpg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2k7iWPyPRrheqdxd6JeJQqaUUlXWHZVJFFiD9oIGCmQ=;
+	b=d5VmYXwOf0dGlIbkGcOJAgjnrNsYx4ltivnsKfQM7PctAYXevfKldsouYCgnm70424aA
+	 y4wNnDaKVvjUpBYaqTiVP83P90c8Zjr+7o8zVk9EBNs0piE2BJ2EstbCCPtEKmst9VPFp
+	 VuYZ38Y+UppHXj/aFcDs23DnYoxZTxmyUjeBxz/uMyOhIHZ66kRVG8YYQVw6CB3vnoVm+
+	 KIV0ctn+gnLDoJA9YHX654ML1Fpioc9WVny54fsH8OKCHO1AM+xaaKeyuMlow7VAKf/vy
+	 65KuSuM6p14e7BaE1gXL55zbjBb/su2PaMBzsh1gYq22PLnSWDxf8+c+M7EDry7c18g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Hn0t0WdD;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KeoI6qy9;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32836606A695
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 10:05:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32836606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 496C8606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 10:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 496C8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Hn0t0WdD
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so2886326a12.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 02:05:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KeoI6qy9
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so8006a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 02:05:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796551514; x=1797156314; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a1/FQ6+gh/Lt2cLLG8H7rqZurCAjkBkdyEahpps2jGA=;
-        b=Hn0t0WdDvssmXTuJPwtqYd7RBKlWF0K35V7Mj8chR3ABx6GzLecXwKxb1W71uDFU/h
-         khhergTpPKs+mpOGrNaFFAU7doQ74aR33ElLOcBn55iiapK22LU6dziRoH+3MwmwQCeQ
-         HR0OToIYuM5wlROZOcVViSZJol0iF72Nwx5VzurT/lYxfqUPLo/tSffrUl30apEErsV4
-         2BxTY27oinIPwmYpYteuctt5YetILJp8r0NBw06DlmliaFx8XHda+QFrwqz2x8M4L6F2
-         aD+VACx7m5hs4KkG5GSBTSZOE7tuT87D0ikaD7sncv+sH9ASAZcIn9wrF+3K1r4/pjRG
-         z3IQ==
+        d=gmail.com; s=20260707; t=1796551544; x=1797156344; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2k7iWPyPRrheqdxd6JeJQqaUUlXWHZVJFFiD9oIGCmQ=;
+        b=KeoI6qy9DYOtqDvHU28gTfgcMx0wr2UtPWlhYepZDDPU9PeMrTpwuis1wHNkxHy4vN
+         DR8/idyKU0wnKq4PsEjTpsjnJ0oySHAjlRQhpzcdfhSlifktlts7aM9XdZiHJbpRPm7X
+         tzRnE56YunAsOwiuqzh1nqBOe+y+FFp+6dB+jfTARC65eGG3X06dUW44iRZipvqai6C9
+         nvgYtDypD7JuYAlquRx3M7kggIFZan2yVKnzHCqqYuYeZzRpdh/NHMrr5XkeLnI/vRgS
+         Lvbai2wuaOTZeh6G5yMSYmSiEPH4nXA9P5yd4Aly1KhyvdBbo2RZgXK4s/T2Qu1muQCL
+         LHUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796551514; x=1797156314;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a1/FQ6+gh/Lt2cLLG8H7rqZurCAjkBkdyEahpps2jGA=;
-        b=IJL0o6kaXWohEHss7x/DJSZjnDNHRdNdNzvnCLGrSO5gX442BFBEjQFVXidkuaVHdz
-         /nHJQjJ7FmUQWwl0NJNRvCclTLAT2tsEdW7JvuldpFslEpHKqqTEo5HsT9sfOskaKJ5v
-         uVtCe+PTGjgAe5kjVhg7ix61LJKA2P1HjfcHtxxr62h9AMCHvaDsxhAvJyfSwH8cbqmW
-         3Ah+YJV6sMFKrb4bm/QWiEJpCfkO+p08flTn2CVjSV8zJwC7OAEHZxoc4eqT16MNkLEd
-         NWnuiQ9afoOMwEfq1Ii41WrstirZaq7p+Y00Ort/b8Tf3AMQITQwnwKXkF22T15jlx2S
-         Rfvg==
-X-Forwarded-Encrypted: i=1; AL+hErEe7OFG4DoN6lUYJpMU/sAcwq+tkEcurP6RbpNbtA2tLdlG9gbO9ElVkIDXhXKoUtHDx8bpEKjQmVTpDGo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzb8Kg1DXS/gICMnBoFIPdhjfo93PpUsDnQ0PzidtQLP7q+FkQ
-	whriRInHehe+mzbXLtRGreSI7yW7AP8rt7QBXmRj4Yz70nNNGt0EsSUsMU+wfyp9sA==
-X-Gm-Gg: AZFdTZduo4lGOAdng+yddY8380q0VqK0k86o8bNlOYkZPh/RghcPQf1jUeTUienJnEJ
-	+8U4abZ5xJOqRoEYmdSpTSjdgxRnPQdYK5dw4wyeSfddH24xfCtJSODN/jlaVQVKYCg7SejHuHB
-	PzMdkfCyvZ0fE/kblJaw+zWEkU0GCxecBbn8FaMCnFSH6stDYpHhQxdgyNVoMyqV9EAnXi3Qi44
-	YMaqZP8QGavpceto5vc2goBWHeme/wts1WLKwArHrvA6tdIJVgmY54lhcZYhQCYeUz7gnC+kCpW
-	Wxe/jXmhpCdXOCdfQGL4i06xvCVLt45ZeImTYjgeY/SF8muEyHqnNGobA/EZsRbvPpmBkM0LdW3
-	Jt+XcGEu+TISCBvszCQMT1QRu5YGgq2uoRGy6mD0CfFQN7l0+yNs4dLfK41FcM2Ktxd1k390k2V
-	XG7WXHoqFJAZNpXpRRy1xeeqT8zcc+svioNL3mSLuxsfWsxnPc8TfNAmZoFBOr9/dDXHCez/CGn
-	AraqBfD8UF2wSgpntumTGmdtnAftHBeHVFNYvbH9znBWSUQJmqJ9gwc0Z5alH0Gpf9b132GoJg1
-	8VcorW5bieBxqANREL5Q9fvZPH9a2KjYU7VqlZ5o9zeDRXCWKn6kL7gLkH5sWys6zMEyARX1UiQ
-	FxM76Eb086W9EWLId7PhfncOMhjfDLPHBFEXiAcGjTcq63/puBTqeZMfi7Jglk9u5frt6M5QCIJ
-	bAxipgrRJMfCiXhR64GumncOwnRd/nYi1B57R8i2IT4w8AhOeWNjV7pUab4djYsPJSNP8T5fwTc
-	Ha6+E/0Nq3PQWh2LUlib9fK9df06L3mgnrWBng5A8aU0KuVNLZzE/s7Ll+ua3WrcQ8c2GeXfrOo
-	rJAKyDtB+EIQEW+Xxy2cWoRIl1gOIHBmszFGCLrU8UE=
-X-Received: by 2002:a05:6402:84c:b0:6b7:9290:dc59 with SMTP id 4fb4d7f45d1cf-6bcc1f3b4d5mr3629169a12.37.1796551513590;
-        Sun, 06 Dec 2026 02:05:13 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (p54affa7c.dip0.t-ipconnect.de. [84.175.250.124])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2baac1sm329371166b.1.2026.12.06.02.05.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 02:05:12 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
-	Stanislav Fomichev <sdf.kernel@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Pawel Dembicki <paweldembicki@gmail.com>,
-	Tobias Waldekranz <tobias@waldekranz.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Russell King <linux@armlinux.org.uk>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 6/7] net: dsa: undo a failed bridge join in the order of a leave
-Date: Sun,  6 Dec 2026 11:05:03 +0100
-Message-ID: <20261206100504.1409651-7-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206100504.1409651-1-julius@bairaktaris.de>
-References: <20261206100504.1409651-1-julius@bairaktaris.de>
+        d=1e100.net; s=20260707; t=1796551544; x=1797156344;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2k7iWPyPRrheqdxd6JeJQqaUUlXWHZVJFFiD9oIGCmQ=;
+        b=cpfMAhfUDMlC5R9prv09YT7kdoSQQRt+o1Kz9vaMQR/rba2RTOOfdVaAxYIY42cDUG
+         ESKWEDc3qd7ZekwFceKx07URC3qu0zozO8SsdAvCo8ZiKvdJFRk3RGoTEd3cROPRYvdZ
+         mbtKPYVUFyP8Io4suqxdV0Jy8uruhfGa3qgwgBPIjyZeIoC3BirQr1uSb21HDVVw7VDL
+         FgpVHq70HCsovPk8hv/BfKnhcyKn27Hwl6NPnsaMlyb3ckRV8yommGRaaG09k+ftT6lM
+         i6i4RkEzLuj59kfj+bq8aYOS/IEXetU6hSEJHcsynYRmhXCgRbJh5k5HiEbiFEhTFTWM
+         22+A==
+X-Forwarded-Encrypted: i=1; AL+hErGWTyfJcVbJ6Pu6GH1DmK2uOdtLDWoSSM5pJ7+9F48TJwekQF0d14J82nKQKJeLMIQTuPEKcu2X1yJHmvU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/csGQYUjTeRvuIPd5Sz6MuBL9uNX33fdxlDRt+JzZPQOlQs48Z
+	NWWzPBK4H1o1nsO22aMswD74/7HzeA2bHadNllZdLFOERVX0hOU0lZ5X
+X-Gm-Gg: AZFdTZclF1qEe2mcV6dJ/6eYIG2NJWwy1YeWvmK6HLfqe5Q4xcyUwm5LKdsxeBTDIMR
+	Fx5u7a/2fqufggL6XrUBpo/Ygw8xAwvW08UWccKZpL0Ej/b0EevoIBVmJ2nInBpupvGF2K/usXe
+	NPtOtN6l1B9x6ke/T57t0TwZKZb+V5FgLLcJzYsJQWH+u0Pv/55V9jkYSnemumbEfLkTiuQhwJ1
+	ya7jsQILxkg5iPAoq3ykArrgAv5DG34A7RKT6IdvoOK3vTY505O9EfvpJk2MaS8pmJ9kD9gs7PS
+	3Pr+PrZ6wAurP1ABEqlA/o0VJu9cyhMWTWfdLPXy3CX8oB6grEnWUQV/spD6JI9cDaaRuVg+Igi
+	SGwPBslaogkLkC7UKBVGNH9HfrBVngJctARjBgiBXFbeoHvvHCK/Ae+uVCVUX/JXKYaVSnakU25
+	JAPJcK02U1maJdY8iGz3X/6SsAn9ArCeOUB25Lf3JO4u7QgacUsXpLNMkwPGRp09sMkvf0KitLq
+	NoI8UKoVb8SwCLmXkRg4DXJ0PZ2kHy2Cdt37FR2VQ5b40LSCVN/KjrboAxppdIoCiJyZy16Ty8U
+	hzHGrdaM+URbymB7riXfwcmigu+Jf/73TJLu9IpxXU6taWlPG29r+b4+f/nGIOQ=
+X-Received: by 2002:a05:6a21:6e97:b0:3fa:df2d:d3e2 with SMTP id adf61e73a8af0-4156193a7d7mr7242787637.16.1796551543712;
+        Sun, 06 Dec 2026 02:05:43 -0800 (PST)
+Received: from localhost.localdomain ([114.84.101.251])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123809ea1sm3773783a12.30.2026.12.06.02.05.40
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 02:05:43 -0800 (PST)
+From: Wenqiang Zhao <berringtoni36@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>
+Cc: David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lothar Rubusch <l.rubusch@gmail.com>,
+	linux@analog.com,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Wenqiang Zhao <berringtoni36@gmail.com>
+Subject: [PATCH] iio: accel: adxl345: check ACT_INACT_CTRL for activity axes in IRQ
+Date: Sun,  6 Dec 2026 18:05:13 +0800
+Message-ID: <20261206100513.89195-1-berringtoni36@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,58 +103,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When switchdev_bridge_port_offload() or dsa_port_switchdev_sync_attrs()
-fails after the BRIDGE_JOIN broadcast, dsa_port_bridge_join() sends
-BRIDGE_LEAVE while dp->bridge is still set, and clears it afterwards.
-dsa_port_bridge_leave() does it the other way round, and drivers that
-recompute membership from dp->bridge in their leave callback rely on
-that: mv88e6xxx_port_bridge_leave() rebuilds the port VLAN maps through
-mv88e6xxx_port_vlan(), which still counts the failed port as a member
-of the bridge, so the port and the other members of the bridge keep
-forwarding to each other in the switch although the port is now
-standalone. The rollback also sends the copy of the bridge taken before
-the join, without the tx_fwd_offload the joining switch set, so
-mv88e6xxx skips the remap of the bridge's virtual device in the PVT.
-And unlike a leave, the rollback does not undo what
-dsa_port_switchdev_sync_attrs() set before it failed, so the now
-standalone port keeps the bridge port flags (learning), STP state and
-VLAN filtering of the bridge.
+In adxl345_irq_handler(), checking whether to read the volatile
+ADXL345_REG_ACT_TAP_STATUS (0x2B) register before ADXL345_REG_INT_SOURCE
+clears the interrupt mistakenly tests ADXL345_ACT_XYZ_EN against
+axis_ctrl, which was read from ADXL345_REG_TAP_AXIS (0x2A).
 
-Undo the join as a leave does: take the bridge as it is now, clear
-dp->bridge, send BRIDGE_LEAVE, then reset the port attributes with
-dsa_port_switchdev_unsync_attrs(). When switchdev_bridge_port_offload()
-failed and nothing was synced, the reset leaves the port as
-dsa_port_bridge_leave() leaves any port: standalone flooding without
-learning, the forwarding state, and VLAN filtering changed only if the
-bridge's setting differs from what the switch needs standalone.
+In the ADXL345 register map, ADXL345_REG_TAP_AXIS only contains tap axis
+enable bits in bits 2:0 and TAP_SUPPRESS in bit 3, while bits 7:4 are
+reserved and read as 0. The activity axis enable bits
+(ADXL345_ACT_XYZ_EN, bits 6:4) reside in ADXL345_REG_ACT_INACT_CTRL
+(0x27). As a result, FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl) always
+evaluates to 0, so whenever activity detection is enabled without tap
+detection, ADXL345_REG_ACT_TAP_STATUS is never read and pushed activity
+events always carry IIO_NO_MOD instead of the triggering X/Y/Z axis.
 
-Fixes: 5961d6a12c13 ("net: dsa: inherit the actual bridge port flags at join time")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+Read ADXL345_REG_ACT_INACT_CTRL into a separate variable and check
+ADXL345_ACT_XYZ_EN against it. ADXL345_REG_ACT_INACT_CTRL is non-volatile
+and initialized during adxl345_core_probe(), so reading it in the IRQ
+handler is served from regcache without extra bus transactions.
+
+Fixes: 66a1af6d8a63 ("iio: accel: adxl345: add activity event feature")
+Signed-off-by: Wenqiang Zhao <berringtoni36@gmail.com>
 ---
-v2: new, found while reviewing 5/7; also resets the port attributes
-that dsa_port_switchdev_sync_attrs() set before it failed.
- net/dsa/port.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Testing and limitations:
+- Linux kernel Kbuild compile-tested on x86_64 (Linux v7.4-rc5, GCC 11.4.0,
+  CONFIG_ADXL345=m, CONFIG_ADXL345_I2C=m, CONFIG_ADXL345_SPI=m) with
+  `make W=1` and objtool:
+  * drivers/iio/accel/adxl345_core.o, adxl345_i2c.o, adxl345_spi.o built
+    with 0 warnings and 0 errors.
+- Host reproducer extracting production adxl345_push_event() and
+  adxl345_irq_handler() compiled with clang -std=gnu11 -Wall -Wextra
+  -Wno-unused-parameter -Werror -fsanitize=undefined:
+  * Unpatched fixes-togreg (23c47e17ad8c): 6/14 passed, 8/14 failed (all
+    6 DC/AC activity-only X/Y/Z cases lost axis modifier, reserved
+    TAP_AXIS upper bits triggered spurious status read, and
+    ACT_INACT_CTRL read error was not checked).
+  * Patched: 14/14 passed with no UBSan diagnostics.
+- Verified clean apply on jic23/iio.git fixes-togreg (23c47e17ad8c),
+  testing (27bae9cc834c), and Linux v7.4-rc5 (fe6ff8d5d675); full-tree
+  checkpatch.pl --strict reported 0 errors, 0 warnings, 0 checks.
+- Not tested on physical ADXL345 hardware.
 
-diff --git a/net/dsa/port.c b/net/dsa/port.c
-index 7ebdc9ce6b92..f07064384f34 100644
---- a/net/dsa/port.c
-+++ b/net/dsa/port.c
-@@ -548,7 +548,14 @@ int dsa_port_bridge_join(struct dsa_port *dp, struct net_device *br,
- 					&dsa_user_switchdev_blocking_notifier);
- 	dsa_flush_workqueue();
- out_rollback_unbridge:
-+	/* Undo the join as dsa_port_bridge_leave() does: drivers see the port
-+	 * out of the bridge, and the bridge as it is now
-+	 */
-+	info.bridge = *dp->bridge;
-+	dsa_port_bridge_destroy(dp, br);
- 	dsa_broadcast(DSA_NOTIFIER_BRIDGE_LEAVE, &info);
-+	dsa_port_switchdev_unsync_attrs(dp, info.bridge);
-+	return err;
- out_rollback:
- 	dsa_port_bridge_destroy(dp, br);
- 	return err;
+ drivers/iio/accel/adxl345_core.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
+index 6c9080d88..66d96c230 100644
+--- a/drivers/iio/accel/adxl345_core.c
++++ b/drivers/iio/accel/adxl345_core.c
+@@ -1789,6 +1789,7 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
+ {
+ 	struct iio_dev *indio_dev = p;
+ 	struct adxl345_state *st = iio_priv(indio_dev);
++	unsigned int act_ctrl;
+ 	unsigned int regval;
+ 	enum iio_modifier tap_dir = IIO_NO_MOD;
+ 	enum iio_modifier act_dir = IIO_NO_MOD;
+@@ -1800,8 +1801,12 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
+ 	if (ret)
+ 		return IRQ_NONE;
+ 
++	ret = regmap_read(st->regmap, ADXL345_REG_ACT_INACT_CTRL, &act_ctrl);
++	if (ret)
++		return IRQ_NONE;
++
+ 	if (FIELD_GET(ADXL345_REG_TAP_AXIS_MSK, axis_ctrl) ||
+-	    FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl)) {
++	    FIELD_GET(ADXL345_ACT_XYZ_EN, act_ctrl)) {
+ 		ret = regmap_read(st->regmap, ADXL345_REG_ACT_TAP_STATUS, &regval);
+ 		if (ret)
+ 			return IRQ_NONE;
 -- 
-2.53.0
+2.50.1 (Apple Git-155)
 
