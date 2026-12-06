@@ -1,83 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796540344;
-	b=MS7ug/1SLPjL/nYpJC56+d1Rrnk3anoL6S4tOIa9Oj5LMXo0ZQ/PTkqGtre/OdQDs5Gp
-	 1s7q+pceDHnL4CR3WCB4ioK5BBFw7FsjJRod/axx231Hk0brZtTr97rqwSxG6JZ7wwCDq
-	 X/QJvpn9F3nfkKU2kk5wQFYxj79/pVU6SdGlDrBqzJdg1kuOyODnU7uZy5r2pm9BEfFTm
-	 9NFuZ/TSJQ8I2pNk/MX4k+bhHr7/XG/PybU3+NaYwK9Yf6QW66xbYgdXEuLfwUkIUzyuB
-	 678hCbOHPyyJLEoEGZbIART9UzUF+zspFYwca1Zx46yg/SU4Kio857q9QWLg1v5GFew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796540344;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=W14GpWiPzZX7a9bGZy1TwsZKnzIT4vFHPib+cI82d8I=;
-	b=LXkpgVy3LqevUU6VIfD2umpvxXrk9SKTwU6Jpu2orU4iugWX9zcMZaXaCL+iKn3RqXNf
-	 lEPmTPTI8lf9W2cIDA057Q+dt0shfGU90TUHBvguAVWNVRYUJavwo/iazC/XTKR/OPi/a
-	 l2W1mc/xrFjUlcliLZm0eD3wKUfXX7EGamgl6NRkBISzoT5XY7Akl37jpldnZ4ODcdA//
-	 bN4T/Ts2XK7ZXiufCEBiAcYpEynLAd6qc9jK7l+5hENnOSHjLqFdNtwXfzJnzlor7aNpd
-	 AQgncBbDuBtn48WAJJvIoBcVnnf9WR9ubQRIa6FEG9dpmrNG78uPn9hbuMYSpSIRbkg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GebtPHT6;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796540420;
+	b=UmZwVVZrL0tXH889UR/Epq2MYNcE7/Zre+LpkFSlZZcGPsjaAp56T+s5evrGjsCuJoBC
+	 YXxNvOetrQ2eygT2/U92vR8VKLYa2wIz5Pkc9RHsgoIXanhRaCRhkOza5iWb5z49y815A
+	 7CNZjOxa4m3YjWH2/hIhO17SX0UiU9NCq6auugr9Zz5LpQZ+OCw/UcRHb8ksWeD0CAKbQ
+	 HTMoI3/zwiXVm0DKMJydG5fFlUowp/sp/WKQ/R0WVdOSqfn4ZzwpZRrbDG4CClyeHnv6y
+	 0xY4GLYmsnCHPl094G6jRB50BWGAoQJo8gjXPaVSVkufNqsLdsBCb7GOoqa3Op/3wMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540420;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ds6cwEgUYzhrzqaY0XvVE+xJ3zCFyDZjO5EBzlZfn6c=;
+	b=nUsTWlpnS21Z5J92Vc0rWx1fNAxGdFUr/C4STUAxd22MWWJn69QiwFyOqPGQsQqan8B5
+	 tvk76V3aFde1eZzGmUzByENDPpRhB53PEIrxJl7OOHf2vgIP7F5MsV31qrJHOeVRNDUzy
+	 yLbcnfXsx6f2nJMgh0BKqz8/v2fkvBl4iyTVKZDtUkJLCZSkFTUeRaDHWwr4Di5cdysZJ
+	 anOsherTGHjCsxbRr5BVsDA47H5F9FUntKVU8Mi4cU65ojnZAfQbzFJhSIQi8Z37Zg13C
+	 hpWvOBxtjLHDnE0ynMy0VwNTiy9TD6GoVE5SSM468cra9qqN75ZV80rq8ZQ6gpV5fYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmysNtlT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4834606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4834606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4AF7606A333;
+	Sun,  6 Dec 2026 07:00:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GebtPHT6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796540345; x=1828076345;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=W14GpWiPzZX7a9bGZy1TwsZKnzIT4vFHPib+cI82d8I=;
-  b=GebtPHT6jylslggdfv5AezBARjfdEzGqjuHt6TlPY0Os02k6zpp6TL0i
-   kDauei1AbKK9zz53sCsF0MLd29KHQUwRRp74hokfooZOq1KGc0LeI/0Po
-   O80ZyMmE84FbBY/mGXfJ0aIBnB3eqQFNEBNtuhz7kb4xPb1kGDkWH3RJZ
-   q/cgPIhIyDGjRZHuLGtWVseF2v5u/1dDh9dhWETjjhsT2jGblNbeFs1Wr
-   zxwb6lP16ZifyvsWjEXV0154NU5GSoyhxWMz2gNdaZel4+X7/mUN5s5w9
-   UTr5tYv1MqWvpdBhM79tXTvRfwuM9NMERXJ4jnruscl7bm+kgLgrO0kAH
-   A==;
-X-CSE-ConnectionGUID: pfawec/qQ4ql1A00+o0P4w==
-X-CSE-MsgGUID: lm1E1sDbQE6994+PnjxTUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5449509"
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5449509"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 22:59:04 -0800
-X-CSE-ConnectionGUID: ejQsYwzvQ/+9teCuSrDV+Q==
-X-CSE-MsgGUID: GgJ9RsN+SiSb3icAZScjUA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14648437"
-Received: from unknown (HELO localhost.png.intel.com) ([10.107.243.221])
-  by fmviesa003.fm.intel.com with ESMTP; 05 Dec 2026 22:59:01 -0800
-From: Ning Sun <ning.sun@intel.com>
-To: Thomas Gleixner <tglx@linutronix.de>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>
-Cc: Frederic Weisbecker <frederic@kernel.org>,
-	x86@kernel.org,
-	tboot-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Ning Sun <ning.sun@intel.com>
-Subject: [PATCH v3] x86/tboot: Fix AP wait count and timeout reporting
-Date: Sun,  6 Dec 2026 14:58:56 +0800
-Message-ID: <20261206065856.8459-1-ning.sun@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <b7a73c94-07cc-47a8-9666-7bd028effde6@intel.com>
-References: <b7a73c94-07cc-47a8-9666-7bd028effde6@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmysNtlT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796540420;
+	b=3FmuQoBAg87ohxZq8PIfpfGNxkZzOQUkWx417b9FyR642WmZmhfyaYjggPyoqrnAH7pd
+	 7bt38YnCXRZH6l2S8f4nw1oA3U5WbvpPq62upODZjdbESsVVXT/AB99z2kbcUUuN0eIGD
+	 vnITTxI6PfpACIRUjisn1S6JzJtfWioj5YswcIaYNkgRw1HbCAVHeE5Z1th9Ly3HUL3g3
+	 O5uDHHbMQsBskvRU7pd+Og0KD+hjmTCivlkyq5ufnlURSY2z0D339CgGope3qqOn5ICUQ
+	 pLdWARIyBgGd5txAOCbm3nh3tQXwPZ91tOX2cLIh2hCWtqFLcsSJem/f/oMEOB2sPwQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796540420;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ds6cwEgUYzhrzqaY0XvVE+xJ3zCFyDZjO5EBzlZfn6c=;
+	b=rJrigXBQx4vYaMW/QisBf6c4ublvtiQv8QkbMxDflzk7BiRFRSBECSiDF7zwUqJ+oxSV
+	 2s6gnLm57IalSQeSZ99zo1SwojFZqUShIfKXNQL0c4aqD/w18q29AuzdskLcNzVOGhVMQ
+	 8sWftnr/RLDdTXH8Yujniyzxv+fdwXODCTHlGlblUBsUgXXt9gmGNFwr7ZhVz3+FSuhfZ
+	 Hd9/K3BZbA3aESdpDgrAsU1rEBQAeTlz/baMMIkQHadN3GAO8T8Ys/58FaT0d4ua/Ldyy
+	 OGL0IilWMGHeKJeWazXK9wjgrAcV7DxFrJUUYhRqhEfPP9gS184l88Ku8U9ggaLRyYg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1C69A1F00A07;
+	Sun,  6 Dec 2026 07:00:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796540420;
+	bh=Ds6cwEgUYzhrzqaY0XvVE+xJ3zCFyDZjO5EBzlZfn6c=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZmysNtlTf7hI3hWluyM9emXweix0cYtvRI7Orq9yGo7GYSpIXgvzZJi3q8Fd4sfq8
+	 C2AL4352fv3etRt30/VyQfVG7eScxEjWzZLgPUQlpJL+TZVzLljo3umIKMRfa7NMNg
+	 jrMbfG687GQtWuudHM1EOxPmQoAMZO4v+hWgJ1b64vcOLxnckMJO7fz1whlsVUaZzS
+	 ixd3ra6w+tJmvCx+XhErJWD59dq2GfG1lRf1nvPlSKD+MGx6YS1kocXcg0fBQsUOWX
+	 KFXk1+h4fE/ExerFTyfM7JFezGw1eg/w1Ee7sT06c8d/PBjCuQAFUAwRPlMF8RpYuK
+	 HioVtyThq4F8w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9535D50654;
+	Sun,  6 Dec 2026 07:00:19 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 07:00:18 +0000
+Subject: [PATCH v7 1/2] media: verisilicon: Don't report VDPU2 decoder
+ errors as success
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,124 +83,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-vdpu2-errreset-v7-1-7229b820ade3@gmail.com>
+References: <20261206-vdpu2-errreset-v7-0-7229b820ade3@gmail.com>
+In-Reply-To: <20261206-vdpu2-errreset-v7-0-7229b820ade3@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796540418; l=1143;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=vST39kf8Jw4RRY4Vg/tdwC+7a0fs89WBBZTY+1+n5aw=;
+ b=/6xdeTRFL5MpELQWxKULdWsCoRKV9xku+PTSBYwVLhc7yIvGI5aEB8lKdaPsiB1/JiRZKT4RK
+ VqOesEejJpFAHo3OWHQpoZyh2hwHDfW6PRRoggZS93bY82TnTxMTgA/
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Intel TXT systems using tboot, offlining the last secondary CPU
-can busy-wait until the AP wait timeout expires. The hotplug core then
-reports that the x86/tboot:dying callback failed with -EBUSY, although
-the CPU still goes offline.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-This was found while reviewing Frederic Weisbecker's patch,
-"[PATCH 46/47] x86/boot/tboot: Move CPUHP_AP_X86_TBOOT_DYING post
-stop_machine()".
+DEC_IRQ is set for every VDPU2 interrupt, so decodes that ended in a
+timeout, bus error or stream error are returned to userspace as valid
+frames. Check the picture ready bit instead, as the G1 handler does.
 
-The wait target includes the outgoing CPU, which has not yet entered
-tboot's wait-for-SIPI (WFS) state. The target also increases on every
-offline operation but is never reduced when a CPU comes back online.
-
-Replace the counter with a cpumask. Clear a CPU's bit in the starting
-callback and use the mask weight before setting the outgoing CPU's bit
-as the wait target.
-
-Also fix the inverted timeout warning condition and use a single final
-WFS count check for both the warning and the return value.
-
-The exact count comparison and timeout budget are unchanged. APs
-parked by tboot but never brought online by Linux, and failures before
-the starting callback, remain accounting limitations.
-
-Tested on an Intel TXT system with tboot 1.12.2 running Linux 6.18.64
-by performing three complete secondary CPU offline/online cycles.
-The stall and -EBUSY warning no longer occur. S3 was not tested because
-the platform supports only s2idle.
-
-Signed-off-by: Ning Sun <ning.sun@intel.com>
+Fixes: 879dee56a40c ("media: rockchip/vpu: Add MPEG2 decoding support to RK3399")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Changes in v3:
-- Replace ap_wfs_count with a cpumask cleared from a new starting
-  callback so the wait target tracks offline/online cycles.
-- Exclude the outgoing CPU by reading cpumask_weight() before
-  setting its bit.
-- Base both the timeout warning and -EBUSY return on a single final
-  WFS count check.
-- Shorten the commit message, describe the user-visible failure, and
-  omit the unverified Fixes tag.
+ drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- arch/x86/kernel/tboot.c | 39 ++++++++++++++++++++++++++++-----------
- 1 file changed, 28 insertions(+), 11 deletions(-)
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+index 614d54e3a8ef..5784140f729f 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+@@ -392,7 +392,7 @@ static irqreturn_t rockchip_vpu2_vdpu_irq(int irq, void *dev_id)
+ 	u32 status;
+ 
+ 	status = vdpu_read(vpu, VDPU_REG_INTERRUPT);
+-	state = (status & VDPU_REG_INTERRUPT_DEC_IRQ) ?
++	state = (status & VDPU_REG_INTERRUPT_DEC_RDY_INT) ?
+ 		VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR;
+ 
+ 	vdpu_write(vpu, 0, VDPU_REG_INTERRUPT);
 
-diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
-index 46b8f1f16676..cc5265f3055c 100644
---- a/arch/x86/kernel/tboot.c
-+++ b/arch/x86/kernel/tboot.c
-@@ -314,7 +314,8 @@ static int tboot_extended_sleep(u8 sleep_state, u32 val_a, u32 val_b)
- 	return -ENODEV;
- }
- 
--static atomic_t ap_wfs_count;
-+/* CPUs expected in tboot WFS after offline, cleared on CPU startup. */
-+static struct cpumask tboot_wfs_cpus;
- 
- static int tboot_wait_for_aps(int num_aps)
- {
-@@ -327,19 +328,35 @@ static int tboot_wait_for_aps(int num_aps)
- 		timeout--;
- 	}
- 
--	if (timeout)
-+	if (atomic_read((atomic_t *)&tboot->num_in_wfs) != num_aps) {
- 		pr_warn("tboot wait for APs timeout\n");
-+		return -EBUSY;
-+	}
-+
-+	return 0;
-+}
- 
--	return !(atomic_read((atomic_t *)&tboot->num_in_wfs) == num_aps);
-+static int tboot_starting_cpu(unsigned int cpu)
-+{
-+	/* tboot drops this CPU from num_in_wfs when it is woken by SIPI. */
-+	cpumask_clear_cpu(cpu, &tboot_wfs_cpus);
-+	return 0;
- }
- 
- static int tboot_dying_cpu(unsigned int cpu)
- {
--	atomic_inc(&ap_wfs_count);
--	if (num_online_cpus() == 1) {
--		if (tboot_wait_for_aps(atomic_read(&ap_wfs_count)))
--			return -EBUSY;
--	}
-+	/*
-+	 * This callback runs on the outgoing CPU, which enters tboot's
-+	 * wait-for-SIPI only later from play_dead(). Exclude it from the
-+	 * wait target.
-+	 */
-+	int num_aps = cpumask_weight(&tboot_wfs_cpus);
-+
-+	cpumask_set_cpu(cpu, &tboot_wfs_cpus);
-+
-+	if (num_online_cpus() == 1)
-+		return tboot_wait_for_aps(num_aps);
-+
- 	return 0;
- }
- 
-@@ -417,9 +434,9 @@ static __init int tboot_late_init(void)
- 
- 	tboot_create_trampoline();
- 
--	atomic_set(&ap_wfs_count, 0);
--	cpuhp_setup_state(CPUHP_AP_X86_TBOOT_DYING, "x86/tboot:dying", NULL,
--			  tboot_dying_cpu);
-+	cpumask_clear(&tboot_wfs_cpus);
-+	cpuhp_setup_state_nocalls(CPUHP_AP_X86_TBOOT_DYING, "x86/tboot:dying",
-+				  tboot_starting_cpu, tboot_dying_cpu);
- #ifdef CONFIG_DEBUG_FS
- 	debugfs_create_file("tboot_log", S_IRUSR,
- 			arch_debugfs_dir, NULL, &tboot_log_fops);
-
-base-commit: 28a23309c8e40d651faf4cc3cc9b71458a11b987
 -- 
-2.53.0
+2.55.0
+
 
