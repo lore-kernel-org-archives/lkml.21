@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585740;
-	b=0zROcPLYHeYARaqc76K+3UgNep1sFNql/8BehOyFtPeHo2n2bL3ihay0G2XG7z7ibAjB
-	 Ccuz9muI+LwpuTS+VN+bMYWINSXRS8UxSz0MwWlalSd9TM2gUsGDtaw2+PZu+siY0Dmpo
-	 BYSqDjR+B5Iu/NAKJ/UnYb/gBAZV4AO9kI+g+hiAyUFUPETS0VJ1LBDPkQmPbHd1kE0tp
-	 9IX9vJVeXALX9EetBbuecfv13ZKqZRo+dIWvf/kQeYriykd9TeQVKbEH3zNIiNFh585Rs
-	 aT6GYLMhl7FYzhqakUjnXpptAhtEYSHZBs/hU9KAOWI0v798LGCx30lDxJFghcShsww==
+	t=1796585741;
+	b=DqTy/+iVyjIBi5DnYfD91gL0z8k9qhDLEiMxWY6ERj5oZ2WjQdS8t4FWJfBgSer/DDCi
+	 UG5ZNhyr3ez4hfKoH7Pun8RGjNMIcya9uVRjy1aFNLndD6MvU5qGKs4y10i2mi1gxORQz
+	 G7oqbnBzBYP2RvGx80qoBdkTyLH/uJ4wKnM9mfiZW4RuW4wSAYutlSfU6mkpdpvnd+66W
+	 Vx08OpcfIf6JNlQuZz+Fbquc5tqfJFdmXnij7r2BMHJJuNCEninEY2dkuB0oxdqqz3do2
+	 87Z+ejPmYJBBZmmd8a8hiVX5f6ftrlRsGAoHOaz/Q59znwVbrbWj3Zxl3F1uxYzImXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xtuNWb5hPGJirwpOzC5/jJMIRjIixxz84I9DTUyGKj0=;
-	b=U5oSUkwHu9nHykhSs1bDTuN6SxXEDPkolzYaMIZId1GfbE7wA7PMrOuMFH6NhpxrNb7y
-	 gu1sq1ieah+yVphDKBMST8sExzl8ZQ0mm22stsvLWhlCIXA3VaXJJ3Fdyv3dwBN+xcwX4
-	 k7FZ3YyUpO7aLFpDgjXs3p6p6/Lp68Ru3L8T+vXByv4xQEgu0zd/qNygsftKcqAY/ya3U
-	 /vZNXOl7+iGkm/hS5BGvLHhWpFuMTkS8FP52/kZRyZteypO0SBawKnVkv5WEBvKC9tscw
-	 69m55xH5jZ+9ZSex0OR/PvkoqstrPYzrl8d4LoS5DfcwOM0uyYln0uE3NwG1oLawnrw==
+	bh=830a62MbN2fmsR/LyuqPjtnnTMPY5IhHeb7RbYPZoWU=;
+	b=yKYRLNGhLml4eZ3KuRh4Ivp+gfqvjNX+pTir/ZMsihXawGWRrbPeHg3EXAmNirsFy3pl
+	 BGHoGPACJXikIAWtD8C3zqxVo5NQ1FW0ZOW7OTofCU3Nc2ip+7vLs4uADt1tJdlkWJADF
+	 PvUhHhlrcumXHwAGFWbBWBkuHfqByRmLyy+cC/ObhVacWGvyMOCA4UPLDCXYGue6EOsa8
+	 LZabGeCfOdU/B1oVSfwp37iIi4qjfNGBgjbyNH+LhKcOaouD1vMA1PSyt2tR8zINTdlhv
+	 MAcUH5MnG1acHs6HNgfkaxlS+ugXxeiHzHUOxubMf2Gx4miHi3ooTB1Sy4RuUE8FvRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wkppRDqF;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCT0ecJs;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219E7606A326
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:35:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 219E7606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC3E606A683
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 19:35:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECC3E606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wkppRDqF
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1071469f8f.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:35:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCT0ecJs
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo1805103f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 11:35:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796585738; x=1797190538; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796585739; x=1797190539; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xtuNWb5hPGJirwpOzC5/jJMIRjIixxz84I9DTUyGKj0=;
-        b=wkppRDqFlbpbcNzmT5phS4N6ktXr8v70FFYbbr1IOwGnIcGy2/rJcUiQbvMDtmmmjg
-         U6REhhIzy2bm3HhhgfoZL618Zwv3LYH5yWnyh/aWOmRbuhokFmF8y4otbjJwTiDbJveg
-         qBLbZl4ZF51HGPXMQrD9S2BKGcq8xerLkhcf6qucNdTM4b2sIdW7/zVjTCLPM3uxRn/P
-         9/6+11ZEUmqCeLZApiG1HXapYCz9Zm9GKpzJ12amOD78YRjjlgUUtI48NpYmVi8Ee9Ak
-         EVMKB9K6Vdv+CBLDTkIW4eO/PEyqcRDPVD1pvnuF7fzJm0tqFXMC0bo+NqtF6GXNZIt2
-         u+eQ==
+        bh=830a62MbN2fmsR/LyuqPjtnnTMPY5IhHeb7RbYPZoWU=;
+        b=nCT0ecJsG9E+S622x7w/YMtDufz41mek3B+rS1FFMo3HpWjScsb2YJRcBAGbPertSn
+         aKK6EhGjo9ongHxoQFhyWvZu917XK8qEkD2qtk5l/t8Qjnu1Tmc2SMyh4FKwRZJC0nC+
+         GrK2CDuF7g4JnAIbYdrF3CMSSKX7XRklUwcxZtY7gSROmkUkOAPJjzunt2qgN5JWB4oZ
+         65YxPFL/Z0JEavDzPaUDVW7nI19Wa8huNfQ+eXNyLpL1fAaujTBQX9gKaThSBinvEnWO
+         oBRhESq5NMB2ptCyKQ2RAUNbUHp/1t1PyKKqO4+A+wOrs0r8oT00lQNsFU5DRXDhkdTL
+         a8Hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796585738; x=1797190538;
+        d=1e100.net; s=20260707; t=1796585739; x=1797190539;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xtuNWb5hPGJirwpOzC5/jJMIRjIixxz84I9DTUyGKj0=;
-        b=NsXYOPxJ18v/9ZR4wT9og2spclRyQXVZVxZyoLZLzt3VR3v9II0/RwJinre9484Zg4
-         Uis0hGoyI6cjRa3NJBAFNfk8panE0SGqT13dE0Qnd7IVrqsrfJLpsnc8zr2pkLMyFA9l
-         UCMUAdVsIcc6MmG6q1C4B9IYgt91f34gD/Cbxh1vi924nJnobsC8eer2tovPnEpAutM3
-         djM0qh4KQU92gw7YWBiAWbYd/XMc+O9svb9Xlb0BIjLPgx5fxuNc/JQiBOO0m6A95Qww
-         A/MB+DIqFuAGLp9jX5mgoUc5ZjCPWNawAZqWrez/wSfBtoabqHsWStB/zoZzm/fPsBD/
-         Z0Ng==
-X-Forwarded-Encrypted: i=1; AL+hErGfrrcU3xKCPM0I1mpGWOu43NTPeJccOLjPP5blmDaOWSucIPOIo9Oux0c+BbdogkeA70MAntmdi+LxaEM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTT8ASZMUwDuLpArUIgNmvMw6uwR9iV+/mO7ZuPZGvGrs2qdN0
-	qt4ZJTHYcF88TsHzvtgGGXHN5xRt6dUTwDvjnBVxgsjIue1T7tAgYBXk
-X-Gm-Gg: AZFdTZdSW5Q9cPNpDuvcDTIYa7rvanpEpLGfLc0aOdO90SbySyWvWhyk2bfMy+livxC
-	fLqR3sTata5FyR5wY/yQodTiQMQEnRk7xBz+TQXtCY6LWi5NuO+EFR2732fm4IfEtb9WRo7f9CT
-	E8DkOu9RsOkzhJIwU2vk7ZVHRTgMC5draWMvFtj12dvWKLmbdNDbF3Do44nJznlUsGqqXIvXvGy
-	LnROVliIDx/qph6CoMStJZ3ejRZGcfAXzrq+CliEczIwAbvlYsloeVmG6a5bsjES+Mb2jdmw0s9
-	/VkIj1XiZYcMcYko3eW7FsuimF2eUb9+lqTHX/XYXHmDfvgIy6e5Ca7mx5Py7crrNPfll5XS4jj
-	hFjEONkTDJfs/dof12UyGgKx+otX024dRrDMjRcx9pFAxe+3w3/ZqWPvs/3DvLVnhBdlZnz07qK
-	uVNqMAdPaWsHqXQX2Q8xBR9cCLtsrwyRLYuUQKlAhbyU6IaTswztkoAqv5yEuvOO0MzPbQTwC1G
-	rU9bU6GeYCHK2XhPwFaFhw5Fbu2MYmrCGhIxU780GaT2MsURlWg//xKuXKE22I12x8EzmeHM0AA
-	rBeCO1328J3OFgG27sHEeBHkng==
-X-Received: by 2002:a05:6000:3102:b0:4a3:7954:ac75 with SMTP id ffacd0b85a97d-4d1ea4b2cb1mr17755450f8f.37.1796585738457;
-        Sun, 06 Dec 2026 11:35:38 -0800 (PST)
+        bh=830a62MbN2fmsR/LyuqPjtnnTMPY5IhHeb7RbYPZoWU=;
+        b=AZTT+QVXKh9MGgboyQPTUE3uPmnNVPw/yW/YCjY2gueFeJZv0uAkqMEq4Dey/iuQn1
+         iYj407+PoyOYZTUEZWy1HjH+a7IovY4nERIA1YYLD9cbQVcvg2pVT1qdoOkl3DCb8oXn
+         FfYLNuBQuL7+gNSWzR8aj7AZKA5edndhGodzCTqd/V6yA9nUwo6mbAEUZ10FclHE3wVd
+         lD0EL/NlBUPRg5tJjJamxnNDOZiC9x7fYu7zQBiXO6FyV4lzUvcsPkBnQCpGOee2trPB
+         XUTbiMeITBNhwoCPURbruSFcsTPePU5YQvSlmGK8s95NxeHhwCtoe5KfKgBHeDFIh5nZ
+         3WmA==
+X-Forwarded-Encrypted: i=1; AL+hErFr9axIeq9KphG0Hdr+d3M7Ow7UhBsfGgp0FestnNH/YAXymZ6rDloPVoQ8TT/EdJ4iRlf9GEIGUQqGmQU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuDSPrR0oBu1La8bsMyguGaDiS1mD3f1M/NI7/opVfrNz6w0ve
+	MOvYFbBIQpJyE6yMzFuCKM7u9VnKP40bsYTsD7z9wWmaqVmDmvW0KeRY
+X-Gm-Gg: AZFdTZdGpsRQqxJxNsq9WSZBfUKogjSU8+Pcwlse8lEd2PYE9/1wCDxC8xEWHnX+K15
+	mO7THT53+vlRAFbLR1UmQ3DfTVqdy34mxhnSW38ZvwMkYeOFHt4LGTQmbds1nuMVtioEbq3ejPI
+	HuM5ZV6bbWpk4MmDzf2nv9UuQAn6R/iNf6SWWssduJOzWJUK6t1RruuRBbz4WSBhDCWsVUu6bha
+	Z6JD28DgRyNxGWdg/0yjKTuolCFZpgVRVkYxLRX2h3Ac3rD215Jrug1mGX/adCF697KewY+B81g
+	X9wglmnoP34J8P4iWJnCXthsCLhKPrPvm58nIWXyNYyeRA1Ss4MMyKWDZZZrgNCHyh6klIo/lgl
+	21Sjrc6+dlf0VFTxq1xd+SFIOq3Po07JYYfZBd5oht951WqAfpFpEunYi5ffyl0IwJzqd234QV7
+	B94zq5rHzBlvVCJpf7V++RuP+rDyZXaWTeCJIv91xiywZbhI0YXCwo4tmURTFApQqUn9SplAntB
+	BXW5KsyLfcYrhOkxA7EvVy7ky71oxF23QJIYtJlpD2OXRzlEeUGbY5++r5Uk9e3Az6ac08JpBaH
+	wK9GvkYo0rUQvqG13xdna9yjrA==
+X-Received: by 2002:a5d:5d12:0:b0:4cf:fdcd:68dc with SMTP id ffacd0b85a97d-4cffdcd6b0amr25214427f8f.31.1796585739347;
+        Sun, 06 Dec 2026 11:35:39 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm19730078f8f.53.2026.12.06.11.35.38
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm18977134f8f.22.2026.12.06.11.35.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 11:35:38 -0800 (PST)
+        Sun, 06 Dec 2026 11:35:39 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-arm-kernel@lists.infradead.org,
 	Florian Fainelli <florian.fainelli@broadcom.com>,
@@ -100,9 +100,9 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH v2 3/4] dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
-Date: Sun,  6 Dec 2026 20:35:27 +0100
-Message-ID: <20261206193528.136838-4-wafgo01@gmail.com>
+Subject: [PATCH v2 4/4] ARM: dts: broadcom: Add ASUS RT-AX56U
+Date: Sun,  6 Dec 2026 20:35:28 +0100
+Message-ID: <20261206193528.136838-5-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261206193528.136838-1-wafgo01@gmail.com>
 References: <20261206193528.136838-1-wafgo01@gmail.com>
@@ -117,32 +117,170 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RT-AX56U is based on BCM6755 from the BCM47622 family.
+BCM6755, 512 MiB RAM, 256 MiB NAND, CFE bootloader.
+
+Working: serial, 4 CPUs, watchdog, reboot and NAND (read-only, stock
+layout). The base MAC address in the CFE NVRAM is described as an NVMEM
+cell for the Ethernet controller, which will be added together with its
+binding.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- .../devicetree/bindings/arm/bcm/brcm,bcmbca.yaml          | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/arm/boot/dts/broadcom/Makefile           |   1 +
+ .../dts/broadcom/bcm6755-asus-rt-ax56u.dts    | 132 ++++++++++++++++++
+ 2 files changed, 133 insertions(+)
+ create mode 100644 arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
 
-diff --git a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-index 354bb1420cdd..10635b056610 100644
---- a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-+++ b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-@@ -98,6 +98,14 @@ properties:
-           - const: brcm,bcm63178
-           - const: brcm,bcmbca
- 
-+      - description: BCM6755 based boards
-+        items:
-+          - enum:
-+              - asus,rt-ax56u
-+          - const: brcm,bcm6755
-+          - const: brcm,bcm47622
-+          - const: brcm,bcmbca
+diff --git a/arch/arm/boot/dts/broadcom/Makefile b/arch/arm/boot/dts/broadcom/Makefile
+index 2552e11b5e31..84e5d0d049cb 100644
+--- a/arch/arm/boot/dts/broadcom/Makefile
++++ b/arch/arm/boot/dts/broadcom/Makefile
+@@ -38,6 +38,7 @@ dtb-$(CONFIG_ARCH_BCM2835) += \
+ 	bcm2835-rpi-zero.dtb \
+ 	bcm2835-rpi-zero-w.dtb
+ dtb-$(CONFIG_ARCH_BCMBCA) += \
++	bcm6755-asus-rt-ax56u.dtb \
+ 	bcm6846-genexis-xg6846b.dtb \
+ 	bcm947622.dtb \
+ 	bcm963138.dtb \
+diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+new file mode 100644
+index 000000000000..cad20ec1bf5b
+--- /dev/null
++++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+@@ -0,0 +1,132 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * ASUS RT-AX56U (BCM6755, BCM47622 family)
++ *
++ * Stock CFE has no PSCI, so the SoC uses brcm,bca-smp for the secondary CPUs.
++ */
 +
-       - description: BCM6756 based boards
-         items:
-           - enum:
++/dts-v1/;
++
++#include "bcm47622.dtsi"
++
++/ {
++	model = "ASUS RT-AX56U";
++	compatible = "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcm47622",
++		     "brcm,bcmbca";
++
++	aliases {
++		serial0 = &uart0;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	memory@0 {
++		device_type = "memory";
++		reg = <0x0 0x20000000>;
++	};
++};
++
++&{/psci} {
++	status = "disabled";
++};
++
++&CA7_0 {
++	enable-method = "brcm,bca-smp";
++};
++
++&CA7_1 {
++	enable-method = "brcm,bca-smp";
++	cpu-release-addr = <0xff800568>;
++};
++
++&CA7_2 {
++	enable-method = "brcm,bca-smp";
++	cpu-release-addr = <0xff800568>;
++};
++
++&CA7_3 {
++	enable-method = "brcm,bca-smp";
++	cpu-release-addr = <0xff800568>;
++};
++
++&uart0 {
++	status = "okay";
++};
++
++&mdio {
++	status = "okay";
++
++	wan_phy: ethernet-phy@8 {
++		reg = <8>;
++	};
++};
++
++&nand_controller {
++	brcm,wp-not-connected;
++	status = "okay";
++};
++
++&nandcs {
++	brcm,nand-ecc-use-strap;
++
++	/* stock layout */
++	partitions {
++		compatible = "fixed-partitions";
++		#address-cells = <1>;
++		#size-cells = <1>;
++
++		partition@0 {
++			label = "cferom";
++			reg = <0x0 0x100000>;
++			read-only;
++
++			nvmem-layout {
++				compatible = "fixed-layout";
++				#address-cells = <1>;
++				#size-cells = <1>;
++
++				base_mac_addr: mac@106a0 {
++					reg = <0x106a0 0x6>;
++				};
++			};
++		};
++
++		partition@100000 {
++			label = "image";
++			reg = <0x100000 0x5f00000>;
++			read-only;
++		};
++
++		partition@6000000 {
++			label = "image_update";
++			reg = <0x6000000 0x5f00000>;
++			read-only;
++		};
++
++		partition@bf00000 {
++			label = "misc1";
++			reg = <0xbf00000 0x800000>;
++			read-only;
++		};
++
++		partition@c700000 {
++			label = "misc2";
++			reg = <0xc700000 0x2f00000>;
++			read-only;
++		};
++
++		partition@f600000 {
++			label = "misc3";
++			reg = <0xf600000 0x100000>;
++			read-only;
++		};
++
++		partition@f700000 {
++			label = "data";
++			reg = <0xf700000 0x800000>;
++			read-only;
++		};
++	};
++};
 -- 
 2.56.1
 
