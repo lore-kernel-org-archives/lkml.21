@@ -1,45 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601021;
-	b=bad3MlpA4jz8umDaTnXuIjCvCRf9XHmQtR7zAjNiAYXyg2RPAiImM/EhpdMXDbWkXsaB
-	 Rtm18YQEdUKXzsrzM6G5iimgtPbk8pZ/JTBbAYvVZ85NPT+/uDMwOgg6VcJCF3LpAZj7d
-	 6xktBoMk06ZGE5sGHIKfqFF5IIuGFEKRBAC8BDVxvCgs8Damyao2tGtd3yAMJqokxTBTb
-	 enybXawC1JwAq3zaPBWiGPoRGyuJamqY5HRB1RXr6EwJjg5wLoAygRSDCLPsWdliPSg3x
-	 J9K+BSsDyY33Bfr7RitSr7F6tRt2v2BKlHrx/+Z/6BZ+zNoxwkhjeGJp7i0tV7kvUZw==
+	t=1796601108;
+	b=ptC7RO4xgZMDYccDWPzTz6KZItjHrFSJndl8nMlaEh7lq56+Cm4DDXRTCRln3ta3fuYB
+	 QgJt4UojUkZhDfGW9HY5Y0Li83Lo8C6JdJZnOWxl8JDFpnTrur2jhou2SNumgvKMKq17K
+	 tVY0X6pp4yoSFo9bm6UVNuwOiCZri5fUoAq1jl0RfoCcZdzfjq7nQbe6RXbJ+hj6Zi23l
+	 C95RsJVzpUBAOqhU9g/t26vjCR2oxrAyVXRfuvJyF79OrKeKjFZ+ANTyL393UoscU8vv8
+	 KEvHPcf+HToexDLKCbrmHaHaRZiNtWVMeT2LJMDrRn815iI7vmkqX+OKExscsoRQHEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601021;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0K9VMfIp9q5XEo+nEdMCL8Syt8grtG8LZ55KvymeeBU=;
-	b=kX+sc/t6JZEg5qKj68SogGnZO/l1lpeo2lVq0M5rJA7XP/3/5dJFQBokzdaxE1tlYido
-	 BBNaDnRwXYzq33eA9uJY9bkEnKRn7x//EctoUhS+2/s9DiL6p0WYjPpK0DFn38zCyu7Rk
-	 O9mm1Yee0dEz+Lo11hZBQV6rxlBrWXP8X62gPMMY4kSnRPDZYINOkILCW6mqIL9BQRq+v
-	 lLHRlO1aibb20hwxbkqm/MYcNsScDDUK1XunPBigZtYvxwePlUffDOalX30Fp+UUB9vQ6
-	 3ZqnpyyG/w+OTb9cOTJ/eMh9S1s6UPqIdIZ9PSXU5UXoZ1LhOztXZhyXAOLqtjpxQVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796601108;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=DWbb+kmqsOf9VtWGdkGgQi3nGOAy//Wbaoncw5EcXrs=;
+	b=YldOxrDwzUtepyiAZ6Qnb62KuzmA8BPBAibgmP7PC7bSV551LBU+P9vwvkA1EkSCF3yJ
+	 azXQetZvLhYtnvaH5WkOiFKLXMwaN+IbZLsrvg6GS3MtWcxuLM5fOXCrApOqQl6+E5nTU
+	 +3+0M95Gw5HyyI268KPb4r87AopjOoaqPsjWq2tIKrXdbcFGSk3i7HwxTx3pA0fHD1pas
+	 AoR7W/u/l8I2BzKBzWdW0AkZ3/jgVobW0sxchQknFyga/B8xQokKoNXMZi7BGLMAlcFW9
+	 lqBO5Lmxl1NuW9rJdp6CuECAfV8jgGdsTzxABXHi9HonC71tyiGAFLXiwlWFQyLYL5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHKIlvgD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=03W3rqqI;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=EuCd3Vgo;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ADF3606A33D;
-	Sun,  6 Dec 2026 23:50:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E4D6606A31F;
+	Sun,  6 Dec 2026 23:51:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E4D6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHKIlvgD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DCCF1F00A1A;
-	Sun,  6 Dec 2026 23:50:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796601020;
-	bh=0K9VMfIp9q5XEo+nEdMCL8Syt8grtG8LZ55KvymeeBU=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=iHKIlvgDtH1BVkoH7YxxGL7BylwW2hzzOTyRufT4aQVhY5QpBXuDrVieOPqyhaTL1
-	 5j7YiWDWczYz0YvY2b0aGjVzIW/o9Vj7ULXtmeFESIwhM3Sf79MSrg9MirLw+Yderl
-	 2QfpBL+ZTkzdyniI9nNqe4a0nsbJ+YYkjZz9HOl49l93ps/IZkYB8HLYxWP6CdLX5i
-	 pu92zsPDHtamd75uDRFIGIPloxEYBQPDlwVlUYE9hIVRQ61cXxiN4jvJbcfwKsir8k
-	 XeDiwWFKBpaqupNldwzRCYT2mxmE0oGZOSjTZo9EOVvy9qCVpxVl3busU4UfgBAhVl
-	 3sddwgLRO/GTQ==
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=03W3rqqI;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=EuCd3Vgo
+Date: Sun, 06 Dec 2026 23:51:43 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796601105;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=DWbb+kmqsOf9VtWGdkGgQi3nGOAy//Wbaoncw5EcXrs=;
+	b=03W3rqqIc1CFbTRkXBlyuIL39Zz2jNbw1tFz75P1gd947evN+3lxf2759bGfkmZX0siAP2
+	154xioyKT6r4DInhbGfYbXeoZSo36ao4LDPr8c2VQH0teVPSIrnztWPVHr2P0zAeZle6vw
+	AzJtIQvTIDAWhU/vpdR9dmLz3CIEgHyyLX+j863C+JKYRljKCX8URNlO0v5ZoGGY3ye38Y
+	4raeUUsDIVIjif1dKTMLpuZZhFb2iXaNz0Z3YOQJH2hRLlRHb+Z13b5detD5EL4gjZUqov
+	MMF1Md+r3aBpAFxQSNnhmLclTBkwSfUQ45nkTnDTvHE3As/LPCE2C4HsKijxjQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796601105;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=DWbb+kmqsOf9VtWGdkGgQi3nGOAy//Wbaoncw5EcXrs=;
+	b=EuCd3VgoEMbc6iwk/0AmEB2pU+dM3arMoPo6mOBB4tH9QF6+vw+hKJLW1yqAVWSeE74mpv
+	PNWZeIaZ6Hfn/3CA==
+From: tip-bot2 for Thomas =?utf-8?q?Wei=C3=9Fschuh_=28Schneider_Electric=29?=
+ <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: timers/core] timekeeping: Drop the aux_tkd checks in
+ aux_clock_set() and aux_clock_adj()
+Cc: thomas.weissschuh@linutronix.de, Thomas Gleixner <tglx@kernel.org>,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To:
+ <20261203-timekeeping-aux-conditionals-v1-2-e691a3889a80@linutronix.de>
+References:
+ <20261203-timekeeping-aux-conditionals-v1-2-e691a3889a80@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,70 +81,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Message-ID: <179660110360.2286038.5701376871085906344.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] clocksource/drivers/tegra186: depend on
- WATCHDOG_CORE=y
-From: Thierry Reding <thierry.reding@kernel.org>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, linux-kernel@vger.kernel.org, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, linux-tegra@vger.kernel.org
-In-Reply-To: <179634989278.74470.12737000663467494135@163.com>
-References: <179634989278.74470.12737000663467494135@163.com>
-Date: Mon, 07 Dec 2026 00:50:12 +0100
-Message-Id: <179660101226.311732.15327101026782919943.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1399; i=treding@nvidia.com;
- h=from:subject:message-id; bh=Lg47Q2aTwtU17rXlNpN0I9eu535kBDR1l2vjWcNPMyI=;
- b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFfS36FBX2mwVf5i4Wab4qi5LJyGt2CpKiCJQu
- MTFlTmSf5mJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxX0twAKCRDdI6zXfz6z
- oc1kD/9JiJQYCrS4wxx37xCT0lMN4XAmVYufMcqk6Z4DQX8BsHPOBNNUWfYQSHDEJqkpFJ8LOlP
- Iom1zE51VF/ewZFxHExqTN07BT6mHu7P5l/0cNKpLDQLKr6rzOzsa0rPCATZUm3JHgVR3EDcK63
- C39MpGIm2eSrWAEDRE4EOOfmE0/vJwi2NQsVgTZk1SuX8GUsflYNf65CeXgL2Y9MOApOfLqRYNR
- Fb00rVLmH1sk7S0UauD7NryE3AZX9aizGjW2ymlS5nsLZHLOtEM3hZpShke/gP5WAuUBs8WtJl+
- 0F19qUADlgcXFi7BkCpHeItkU1INWZg80NHF2iskatJi7t8DqQEZznyFxJHcQDk/9d0QGlZzDAY
- XLkSa/IVEnz2nUB216x3hhxWQIjempQkemKIqNU0Q5wQUO2jqxqEJzaQewduckU7MqAESSID+Zu
- zb9hC/xTT8wRreHMv6HLnQzeQPN7ChnuCmiIqLKSIE39xxm8Eq+Vv2CUeKfnu3jc8fD7Aw12u9F
- EX9dOTPqJkQ9kO9v+tYR2e1Hj7ZCB0GGgwEDePpZ9bYZ79oDNPYJC4xaTKS+2U+bmwDLjVAL0ot
- l9ECTX4hvaWakIP/m3VOhINgaDRDsnjwMwtSwoo3PWm3zMMBXN3wHm0D7CPTuOwWKkZTsoYagXN
- LjYNQvrBr+0UjWw==
-X-Developer-Key: i=treding@nvidia.com; a=openpgp;
- fpr=88EAC3080149CCF7C08DC89FDD23ACD77F3EB3A1
+Content-Transfer-Encoding: quoted-printable
 
-> The Tegra186 timer's built-in code references watchdog core routines.
-> Its current dependency allows a modular provider for those references.
-> 
-> Require WATCHDOG_CORE=y for this driver. The already-valid built-in
-> configuration remains available.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: 110a25357584 ("clocksource/drivers/tegra186: Put Kconfig option 'tristate' to 'bool'")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
->
-> diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
-> index da83483296d5..e30175dc2e08 100644
-> --- a/drivers/clocksource/Kconfig
-> +++ b/drivers/clocksource/Kconfig
-> @@ -189,7 +189,7 @@ config TEGRA_TIMER
->  config TEGRA186_TIMER
->  	bool "NVIDIA Tegra186 timer driver"
->  	depends on ARCH_TEGRA || COMPILE_TEST
-> -	depends on WATCHDOG && WATCHDOG_CORE
-> +	depends on WATCHDOG && WATCHDOG_CORE=y
+The following commit has been merged into the timers/core branch of tip:
 
-I thought Kconfig already had checks built-in to avoid enabling built-in
-drivers against modular dependencies. So if WATCHDOG_CORE=m
-TEGRA186_TIMER shouldn't even be selectable, in fact it would be
-invisible because the dependency isn't met.
+Commit-ID:     180049f0866c8ccafbbfef17176c955bb2de7142
+Gitweb:        https://git.kernel.org/tip/180049f0866c8ccafbbfef17176c955bb2d=
+e7142
+Author:        Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@=
+linutronix.de>
+AuthorDate:    Thu, 03 Dec 2026 16:12:52 +01:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Mon, 07 Dec 2026 00:48:42 +01:00
 
-Does that not work currently? If I set WATCHDOG_CORE=m in menuconfig,
-the entry for TEGRA186_TIMER is hidden completely, so I don't see what
-issue this is trying to solve.
+timekeeping: Drop the aux_tkd checks in aux_clock_set() and aux_clock_adj()
 
-Thierry
+These functions can only be called for auxiliary clocks.
+aux_tkd can therefore never be NULL.
 
--- 
-Thierry Reding <treding@nvidia.com>
+Remove the pointless checks.
+
+Signed-off-by: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@=
+linutronix.de>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Link: https://patch.msgid.link/20261203-timekeeping-aux-conditionals-v1-2-e69=
+1a3889a80@linutronix.de
+---
+ kernel/time/timekeeping.c | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+index 668ebb2..91d340c 100644
+--- a/kernel/time/timekeeping.c
++++ b/kernel/time/timekeeping.c
+@@ -3435,8 +3435,6 @@ static int aux_clock_set(const clockid_t id, const stru=
+ct timespec64 *tnew)
+=20
+ 	if (!timespec64_valid_settod(tnew))
+ 		return -EINVAL;
+-	if (!aux_tkd)
+-		return -ENODEV;
+ 	ret =3D security_settime64(tnew, NULL);
+ 	if (ret)
+ 		return ret;
+@@ -3478,9 +3476,6 @@ static int aux_clock_adj(const clockid_t id, struct __k=
+ernel_timex *txc)
+ 	struct tk_data *aux_tkd =3D aux_get_tk_data(id);
+ 	struct adjtimex_result result =3D { };
+=20
+-	if (!aux_tkd)
+-		return -ENODEV;
+-
+ 	/*
+ 	 * @result is ignored for now as there are neither hrtimers nor a
+ 	 * RTC related to auxiliary clocks for now.
