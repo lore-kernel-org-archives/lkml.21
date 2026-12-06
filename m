@@ -1,87 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796573041;
-	b=wwsoQXMe3My+f+67k0OE0Buo1byNWuFlafpbu1ygDeTbVpGH6NGH6nRA0XlohCXA12XO
-	 NuBO4DDQcbtOzK/4Eu7xmN1M7jYdFNXX3GJIle0CbTm4bJ7vlu2AatPXr59npCgeeQMQy
-	 efem2HyNd0xJgODIG6/62rhx4my7w/jCanzKByrBFg6z8jeiJ0n30XrVkcF1CqxBduBVr
-	 NS8u279DN/gybAnHa5SsMNiY8AVlcLDilJlMgdom9heaSzWc23pXDV38pe+yymjGZ0osQ
-	 v+QgqMaArtGrm2reuJCUaJ6p4P7PUnEdmaNtEyYwu752gC0v7cvv3KL/a2McSet850w==
+	t=1796573157;
+	b=XsRrLEMHhKk9NLurpaVx6jP5Fyk/M0ukO//IHfTLAgPUk1d1EJw+w4EhPxyG3jelJB3l
+	 YhfL/+vAancfCC81xZE3DkfHgE2+f6X8PAe1RzHhzb5VRu5oVGtHBfZ0JKXua7CnrPvty
+	 0oYhPQpXHU+UJIXpk5Q9zQVhcj4oUexbtKAuMWCJVpUdakgD8UGbjL97fY48wTX2pnOjN
+	 fDobI+L46Uvs4uQgX41Xc8B4oXp94QK6raFnCWyYc6aDOGpbMMwVj+WK6fK6Sv6rtwn6X
+	 lvV7HBqqqZfREp8qurOAbtEep46A7ugbmh0iR+RuKztY8v6nMyKyH43eMSadFppP/TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796573041;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=NhBPvERtirEMPzGUpHDrrwqp+2+c6j/PCPh+qvWnTFk=;
-	b=bMhD8HH43rHYJ43ZBysXpmO4waKPgC7Wr4rgBPslWChU8GNd810CvaajIDqifYVHXbvC
-	 ZhAmHtU5fM0Xw04CV+ctWGonJ8UaOPrQwrGa5EHZhyntHLqw+U7wzI+bJCxsDoT5uqcpD
-	 3Ww3Bz7povvHy/Um3ueAh+6cfRBDvQHGgXAqyfkCM2HPMqaXCPwOxK/h23RQpy32gt3nh
-	 L6WXsl2Yk10CDdv2eo33PFd/WEVwfbD3RxzROnkYCgYkrCrFKc1FmfculiwDsnIoOoO5a
-	 JoAw8f5A0nHy6vk+41tL3Ei85AV1E/G7I5AlDJgEmfng12dQbbc7/FF1gH6UvYiD52A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796573157;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=INeA20nGWS0AqqWHZqaJHxt2/W1JqEyUcFeY/G0seR8=;
+	b=DhIzattPgCJCStlyHkvgv9FxjYop5ToYYp5ULHD0xICq6zf6oW4dA/L7XzWoOO8MbwbC
+	 Lgy8rVUzrfXhtXqBHVaP2/OBiL7InVPuVPK5NOoGGG1oPmzB4GfBNpHtewfogWHfQ6SlD
+	 O193pkLYJ/rtSbqJZUcdfOO2uG63RzSyegFbKUx+3AjfdB+AnLjId81UzKKfuyKPhobjE
+	 U9pinWi5ydJL2jxMHhnFSoJj3U+hlPBjW+CQZfZw0B3ldzztFm6ZoRdyGvMbC+DLLraAc
+	 3pP0k4ABWLSWUyE551UBBCKtOJ4BIg+NRA3Ama4P7Z/SAec2e0BDEe2Op4HjHAoqp9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tour0z3n;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B413606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 16:04:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B413606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tour0z3n
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so18303035e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 08:04:00 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 377F7606A31F;
+	Sun,  6 Dec 2026 16:05:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 377F7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796573039; x=1797177839; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NhBPvERtirEMPzGUpHDrrwqp+2+c6j/PCPh+qvWnTFk=;
-        b=Tour0z3n1+XijjNl/O1KghjUsbkylsIbHVwrovlcO2EwvBWla5nAXM7jyTj0XxhTep
-         Iu08lz9879vLwxNddcZE3lnryJSha7m2QSw4y9hwTpEGy7xtCq+h1KVtOacG5xNHTLiw
-         b6CON36+U7QD3zmLKpr9DmkpTE8jhRDd06seiW9rK6NgDIgs8nMdtWp8D6c4Mvm8zmZv
-         Qbg8RQmfilBS9t87Dkpg4NNfmL+z3MNwhujZlVRnB3ICCqFHWt/pWBAQ9FSi4UWMcss8
-         IaOsh+huYAI7Qnq9yWSwPISuvrQ58jf9W7g1ZuJXnFEP59j20jpmW/AXlloedbem4hsS
-         54eQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796573039; x=1797177839;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NhBPvERtirEMPzGUpHDrrwqp+2+c6j/PCPh+qvWnTFk=;
-        b=rcLXqRtfXqsXwLBOqOca89Xj5IVOuWDSRHpxsSCZ7okHaoKGYU0AP+r+uldnxXxPDl
-         uCzrBn+NJu9cbTikcYUWdGbdczn4sGIZNtfXpMJZ6s8aP6woR5lbloBdbju8cW9OaIkO
-         DLRK/e12WkE0YOneJ1eT+oMv5eeUrnUmjC7FPZf5qdXPg3mmnszFaH+mnN6t5zb9V8GN
-         x3wRan4Ts05XGG+f2DP3pfmOJuSkEZYMy917onQMyG+74iglFCIAFp6CcjtBo+nxaY4I
-         r4mTXcNOP6akKxWkNneFleTO5jjX9WmjjulPz/tbsnhWPXHTCPDxG0g7hi9gYmQ/F87f
-         SGeg==
-X-Gm-Message-State: APuU4Z92V32t5okjcHXyihHc2XwW7dta23/MhiTh6BogHPPFZBORCYv/
-	PP+etRwswASpXhWgRHXDYt5N4FMJ5nuAL/vf3JQ7QpvLyrBGJXjomIIz
-X-Gm-Gg: AZFdTZduZawsP1cnRpYs1+mscrb5mJKy+xMEf5Z42NQJXFuR2Fu2rulHlQDuG9zLmAP
-	sxz5JBuYtwFLqL/Hk6kxius/1vB+lVtvLH5XFw3Mw9Qb5MW9hyiHxisGuxPCIBYhWtxARgKUep7
-	/eY2SsmUXcHM0zgmW7cKkwL7dORC0srNj0skrZ2mB0Q8z4Rub7qkB2q7UTDs09d5/QSINVU9B6r
-	jVRCJX63gW2XbR0o98P1U74rTPirZI4PuxqZukCj83EczHQ/2Tp4/y4YG0ReiGXY7+lVw29WTkw
-	yyPKwkTXRmcipQ2jq2JmdaD3s5z2184S1eEjCG5S9Rzllu3vKeRYH6SgVmxPP8BimqiuLqja2hz
-	R5PdqOMezNwaAZb3BWp6DlxoIMa+VLiwNGSpe7j6jekaa8izDhATYjz+WoENToXlTQFuuUM2Qvn
-	AlySxm0IocW4neRlbgOZbXwzJxaXDTfEuJSt48Gzey5n4RPaQt6nZ2Myhv/HuWW5b5EkqScD0s6
-	TduKJ7zxsQNJc08WgWg7dSgD0AcnbqIR3+Pm2FbrwabuMeX3iYRTUtLtJpwc/v9OckMvdgXSW6y
-	Pm+TRNY5Rjs/Dmoz5axyHEEOERCFMquAEIY39/thzMljOgof4R/GuQOthlLnRz8EweRx6TDDiRw
-	=
-X-Received: by 2002:a05:600d:13:b0:4a1:f8cb:7d70 with SMTP id 5b1f17b1804b1-4bbeb8e297amr120125055e9.24.1796573039266;
-        Sun, 06 Dec 2026 08:03:59 -0800 (PST)
-Received: from ?IPV6:2a0d:e487:419d:c934:db1f:58a0:980:8f76? ([2a0d:e487:419d:c934:db1f:58a0:980:8f76])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea29f8casm223268145e9.9.2026.12.06.08.03.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 08:03:58 -0800 (PST)
-Message-ID: <d93c73be-6ff7-4d4e-b26a-d95ad9087412@gmail.com>
-Date: Sun, 6 Dec 2026 17:03:56 +0100
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=INeA20nGWS
+	0AqqWHZqaJHxt2/W1JqEyUcFeY/G0seR8=; b=LZO7NZJRbO9HLspb7aO7lMQAGi
+	r1cs37CkOFyVRY9BrufBbQf9s5LjOscsPmELRtbaDQJpMdnIjnL3xx7s6/AThYnD
+	oX4YtGceDDgrRXOxH6pIZSL6h0bg2rUZODssFUYTl24zeEcqhlrsRUpKLP5Jy0hK
+	ZRCBsUwp9wbiiJaXg=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAW3JLXhxVrs0sAAA--.242S2;
+	Mon, 07 Dec 2026 00:05:44 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Sean Young <sean@mess.org>,
+	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] media: ir_toy: fix urb resubmission on transmit
+Date: Mon,  7 Dec 2026 00:05:42 +0800
+Message-Id: <20261206160542.17553-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,685 +58,232 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [libc-coord] [PATCH v9 13/14] selftests/futex: Expand for
- set_robust_list2()
-To: libc-coord@lists.openwall.com, =?UTF-8?Q?Andr=C3=A9_Almeida?=
- <andrealmeid@igalia.com>, Ingo Molnar <mingo@redhat.com>,
- Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>,
- Davidlohr Bueso <dave@stgolabs.net>, Arnd Bergmann <arnd@arndb.de>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>,
- Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-api@vger.kernel.org, kernel-dev@igalia.com
-References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
- <20261204-tonyk-robust_futex-v9-13-743d68d488b5@igalia.com>
-Content-Language: en-US
-From: Gabriel Ravier <gabravier@gmail.com>
-In-Reply-To: <20261204-tonyk-robust_futex-v9-13-743d68d488b5@igalia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkAW3JLXhxVrs0sAAA--.242S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3GFy5XFyfGFWxZFW8Cr4rZrb_yoWxAw1xpa
+	yqqayakF4DXr1UJrnrAr40qrWY9a1kX34DK3yYg398JFnrGr1kXa48K34Fqr4DJrZrCry2
+	yr15tFW3KF1UCw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Fb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
+	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
+	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY
+	1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_JwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1r
+	MI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJV
+	WUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
+	6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcS
+	sGvfC2KfnxnUUI43ZEXa7IUYoxRPUUUUU==
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUTD2sVd14HRwAAsM
 
-On 12/4/26 5:15 PM, André Almeida wrote:
-> Reuse the same selftest for the original set_robust_list() syscall for
-> the new set_robust_list2() syscall. Use kselftest variants feature to
-> run the relevant tests for both interfaces. Create new test cases for
-> checking invalid parameters, the ability to correctly set multiple lists
-> for the same task, and to use 32-bit lists in a 64-bit task.
-> 
-> Signed-off-by: André Almeida <andrealmeid@igalia.com>
-> ---
->   .../selftests/futex/functional/robust_list.c       | 443 +++++++++++++++++++--
->   1 file changed, 409 insertions(+), 34 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/futex/functional/robust_list.c b/tools/testing/selftests/futex/functional/robust_list.c
-> index 5076a685ba97..8723f8a3606c 100644
-> --- a/tools/testing/selftests/futex/functional/robust_list.c
-> +++ b/tools/testing/selftests/futex/functional/robust_list.c
-> @@ -49,6 +49,23 @@
->   # define BUILD_64
->   #endif
->   
-> +#ifndef SYS_set_robust_list2
-> +# define SYS_set_robust_list2 473
-> +
-> +#define FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY	0x1
-> +#define FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY	0x2
-> +
-> +struct robust_list32 {
-> +	uint32_t next;
-> +};
-> +
-> +struct robust_list_head32 {
-> +	struct robust_list32	list;
-> +	int32_t			futex_offset;
-> +	uint32_t		list_op_pending;
-> +};
-> +#endif
-> +
->   static pthread_barrier_t barrier, barrier2;
->   
->   static int set_robust_list(struct robust_list_head *head, size_t len)
-> @@ -67,6 +84,67 @@ static int sys_futex_robust_unlock(_Atomic(uint32_t) *uaddr, unsigned int op, in
->   	return syscall(SYS_futex, uaddr, op, val, NULL, list_op_pending, val3, 0);
->   }
->   
-> +static int set_robust_list2(struct robust_list_head *head, unsigned int index,
-> +			    unsigned int flags)
-> +{
-> +	return syscall(SYS_set_robust_list2, head, index, flags, 0, 0);
-> +}
-> +
-> +static int robust_list2_get_list_limit(void)
-> +{
-> +	const char *sysctl = "/proc/sys/kernel/futex/robust_list2_list_limit";
-> +	FILE *f = fopen(sysctl, "r");
-> +	unsigned int limit;
-> +
-> +	if (!f)
-> +		return -1;
-> +
-> +	if (fscanf(f, "%d", &limit) != 1) {
+The driver uses a single out urb for commands and tx data.  A command is
+completed by a response on the in endpoint, but that response does not
+guarantee that the out urb has been given back by the host controller.
+The in endpoint handler also submits tx chunks directly.
 
-Should presumably be %u (technically UB right now :p)
+So when the device delays an out transfer, for example by NAKing it, the
+driver can submit the out urb while it is still active.  usb_submit_urb()
+rejects this with a warning and -EBUSY; the transmission then fails and
+the driver tries to reset an already confused device.
 
-> +		fclose(f);
-> +		return -1;
-> +	}
-> +
-> +	fclose(f);
-> +
-> +	return limit;
-> +}
-> +
-> +static bool robust_list2_support(void)
-> +{
-> +	if (robust_list2_get_list_limit() == -1)
-> +		return false;
-> +
-> +	return true;
-> +}
-> +
-> +FIXTURE(robust_api) {};
-> +
-> +FIXTURE_VARIANT(robust_api)
-> +{
-> +	bool robust2;
-> +};
-> +
-> +FIXTURE_SETUP(robust_api)
-> +{
-> +	if (!variant->robust2)
-> +		return;
-> +
-> +	if (!robust_list2_support())
-> +		SKIP(return, "robust_list2 not supported");
-> +}
-> +
-> +FIXTURE_TEARDOWN(robust_api) {}
-> +
-> +FIXTURE_VARIANT_ADD(robust_api, robust1)
-> +{
-> +	.robust2 = false,
-> +};
-> +
-> +FIXTURE_VARIANT_ADD(robust_api, robust2)
-> +{
-> +	.robust2 = true,
-> +};
-> +
->   /*
->    * Basic lock struct, contains just the futex word and the robust list element
->    * Real implementations have also a *prev to easily walk in the list
-> @@ -76,6 +154,12 @@ typedef _Atomic(unsigned int) atomic_futex_t;
->   struct lock_struct {
->   	atomic_futex_t		futex;
->   	struct robust_list	list;
-> +	bool			robust2;
-> +};
-> +
-> +struct lock_struct32 {
-> +	_Atomic(uint32_t)	futex;
-> +	struct robust_list32	list;
->   };
->   
->   struct child_args {
-> @@ -118,20 +202,32 @@ static int create_child(struct __test_metadata *_metadata, int (*fn)(void *arg),
->   /*
->    * Helper function to prepare and register a robust list
->    */
-> -static int set_list(struct robust_list_head *head)
-> +static int set_list(struct robust_list_head *head, bool robust2, int *index)
->   {
->   	int ret;
->   
-> -	ret = set_robust_list(head, sizeof(*head));
-> -	if (ret)
-> -		return ret;
-> -
->   	head->futex_offset = (size_t) offsetof(struct lock_struct, futex) -
->   			     (size_t) offsetof(struct lock_struct, list);
->   	head->list.next = &head->list;
->   	head->list_op_pending = NULL;
->   
-> -	return 0;
-> +	if (!robust2)
-> +		return set_robust_list(head, sizeof(*head));
-> +
-> +	ret = set_robust_list2(head, 0, FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY);
-> +
-> +	if (ret >= 0 && index)
-> +		*index = ret;
-> +
-> +	return ret;
-> +}
-> +
-> +/*
-> + * Change a given list index to a different head
-> + */
-> +static int modify_list(struct robust_list_head *head, int index)
-> +{
-> +	return set_robust_list2(head, index, 0);
->   }
->   
->   /*
-> @@ -203,12 +299,12 @@ static int child_fn_lock(void *arg)
->   	struct __test_metadata *_metadata = cargs->_metadata;
->   	struct lock_struct *lock = cargs->arg;
->   	struct robust_list_head head;
-> -	int ret;
-> +	int ret, index;
->   
->   	free(cargs);
->   
-> -	ret = set_list(&head);
-> -	ASSERT_EQ(ret, 0)
-> +	ret = set_list(&head, lock->robust2, &index);
-> +	ASSERT_NE(ret, -1)
->   		TH_LOG("set_robust_list error");
->   
->   	ret = mutex_lock(lock, &head, false);
-> @@ -233,15 +329,17 @@ static int child_fn_lock(void *arg)
->    * in the robust list and die. The parent thread will wait on this futex, and
->    * should be waken up when the child exits.
->    */
-> -TEST(test_robustness)
-> +TEST_F(robust_api, test_robustness)
->   {
->   	struct lock_struct lock = { .futex = 0 };
->   	atomic_futex_t *futex = &lock.futex;
->   	struct robust_list_head head;
-> -	int ret, pid, wstatus;
-> +	int ret, pid, wstatus, index;
->   
-> -	ret = set_list(&head);
-> -	ASSERT_EQ(ret, 0);
-> +	lock.robust2 = variant->robust2;
-> +
-> +	ret = set_list(&head, lock.robust2, &index);
-> +	ASSERT_NE(ret, -1);
->   
->   	/*
->   	 * Lets use a barrier to ensure that the child thread takes the lock
-> @@ -281,7 +379,7 @@ TEST(test_set_robust_list_invalid_size)
->   	int ret;
->   
->   	ret = set_robust_list(&head, head_size);
-> -	ASSERT_EQ(ret, 0);
-> +	ASSERT_GE(ret, 0);
->   
->   	ret = set_robust_list(&head, head_size * 2);
->   	ASSERT_EQ(ret, -1);
-> @@ -296,6 +394,40 @@ TEST(test_set_robust_list_invalid_size)
->   	ASSERT_EQ(errno, EINVAL);
->   }
->   
-> +/*
-> + * Test invalid parameters
-> + */
-> +TEST(test_set_robust_list2_inval)
-> +{
-> +	struct robust_list_head head;
-> +	int i, ret, index, list_limit;
-> +
-> +	if (!robust_list2_support())
-> +		SKIP(return, "robust_list2 not supported\n");
-> +
-> +	/* Bad flag */
-> +	ret = set_robust_list2(&head, 0, 999);
-> +	ASSERT_EQ(ret, -1);
-> +	ASSERT_EQ(errno, EINVAL);
-> +
-> +	/* List out of range */
-> +	list_limit = robust_list2_get_list_limit();
-> +	ASSERT_GT(list_limit, 1);
-> +
-> +	for (i = 0; i < list_limit; i++) {
-> +		ret = set_list(&head, true, &index);
-> +		ASSERT_EQ(ret, i);
-> +	}
-> +
-> +	ret = set_list(&head, true, &index);
-> +	ASSERT_EQ(ret, -1);
-> +	ASSERT_EQ(errno, ENOSPC);
-> +
-> +	/* clear the list */
-> +	for (i = 0; i < list_limit; i++)
-> +		modify_list(NULL, i);
-> +}
-> +
->   /*
->    * Test get_robust_list with pid = 0, getting the list of the running thread
->    */
-> @@ -388,12 +520,12 @@ static int child_fn_lock_with_error(void *arg)
->   	struct __test_metadata *_metadata = cargs->_metadata;
->   	struct lock_struct *lock = cargs->arg;
->   	struct robust_list_head head;
-> -	int ret;
-> +	int ret, index;
->   
->   	free(cargs);
->   
-> -	ret = set_list(&head);
-> -	ASSERT_EQ(ret, 0)
-> +	ret = set_list(&head, lock->robust2, &index);
-> +	ASSERT_NE(ret, -1)
->   		TH_LOG("set_robust_list error");
->   
->   	ret = mutex_lock(lock, &head, true);
-> @@ -413,15 +545,17 @@ static int child_fn_lock_with_error(void *arg)
->    * earlier, just after setting list_op_pending and taking the lock, to test the
->    * list_op_pending mechanism
->    */
-> -TEST(test_set_list_op_pending)
-> +TEST_F(robust_api, test_set_list_op_pending)
->   {
->   	struct lock_struct lock = { .futex = 0 };
->   	atomic_futex_t *futex = &lock.futex;
->   	struct robust_list_head head;
-> -	int ret, wstatus;
-> +	int ret, wstatus, index;
->   
-> -	ret = set_list(&head);
-> -	ASSERT_EQ(ret, 0);
-> +	lock.robust2 = variant->robust2;
-> +
-> +	ret = set_list(&head, lock.robust2, &index);
-> +	ASSERT_NE(ret, -1);
->   
->   	ret = pthread_barrier_init(&barrier, NULL, 2);
->   	ASSERT_EQ(ret, 0);
-> @@ -450,11 +584,11 @@ static int child_lock_holder(void *arg)
->   	struct child_args *cargs = arg;
->   	struct lock_struct *locks = cargs->arg;
->   	struct robust_list_head head;
-> -	int i;
-> +	int i, index;
->   
->   	free(cargs);
->   
-> -	set_list(&head);
-> +	set_list(&head, locks[0].robust2, &index);
->   
->   	for (i = 0; i < CHILD_NR; i++) {
->   		locks[i].futex = 0;
-> @@ -495,17 +629,23 @@ static int child_wait_lock(void *arg)
->    * Test a robust list of more than one element. All the waiters should wake when
->    * the holder dies
->    */
-> -TEST(test_robust_list_multiple_elements)
-> +TEST_F(robust_api, test_robust_list_multiple_elements)
->   {
->   	struct lock_struct locks[CHILD_NR];
->   	pid_t pids[CHILD_NR + 1];
->   	int i, ret, wstatus;
->   
-> +	if (variant->robust2 && !robust_list2_support())
-> +		SKIP(return, "robust_list2 not supported\n");
-> +
-> +	locks[0].robust2 = variant->robust2;
-> +
->   	ret = pthread_barrier_init(&barrier, NULL, 2);
->   	ASSERT_EQ(ret, 0);
->   	ret = pthread_barrier_init(&barrier2, NULL, CHILD_NR + 1);
->   	ASSERT_EQ(ret, 0);
->   
-> +
->   	pids[0] = create_child(_metadata, &child_lock_holder, &locks);
->   	ASSERT_NE(pids[0], -1);
->   
-> @@ -532,18 +672,112 @@ TEST(test_robust_list_multiple_elements)
->   		TH_LOG("One or more children failed");
->   }
->   
-> +static int child_lock_holder_multiple_lists(void *arg)
-> +{
-> +	struct child_args *cargs = arg;
-> +	struct __test_metadata *_metadata = cargs->_metadata;
-> +	struct lock_struct *locks = cargs->arg;
-> +	struct robust_list_head *heads;
-> +	int i, list_limit, index, ret;
-> +
-> +	free(cargs);
-> +
-> +	list_limit = robust_list2_get_list_limit();
-> +	ASSERT_GT(list_limit, 1);
-> +
-> +	heads = malloc(list_limit * sizeof(*heads));
-> +	ASSERT_TRUE((uintptr_t) heads);
-> +
-> +	/*
-> +	 * Try to clear any exiting list, ignore errors if they didn't exit
-> +	 */
-> +	for (i = 0; i < list_limit; i++)
-> +		modify_list(NULL, i);
-> +
-> +	/*
-> +	 * Given that this thread has no robust list attached yet, it should
-> +	 * get as return all available lists in order [0, list_limit)
-> +	 */
-> +	for (i = 0; i < list_limit; i++) {
-> +		ret = set_list(&heads[i], true, &index);
-> +		ASSERT_EQ(ret, i);
-> +		locks[i].futex = 0;
-> +		mutex_lock(&locks[i], &heads[i], false);
-> +	}
-> +
-> +	pthread_barrier_wait(&barrier);
-> +	pthread_barrier_wait(&barrier2);
-> +
-> +	/* See comment at child_fn_lock() */
-> +	usleep(SLEEP_US * 10);
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Similar to test_robust_list_multiple_elements, but instead of one list with
-> + * several elements, create several lists with one element.
-> + */
-> +TEST(test_robust_list_multiple_lists)
-> +{
-> +	int i, ret, wstatus, list_limit;
-> +	struct lock_struct *locks;
-> +	pid_t *pids;
-> +
-> +	if (!robust_list2_support())
-> +		SKIP(return, "robust_list2 not supported\n");
-> +
-> +	list_limit = robust_list2_get_list_limit();
-> +	ASSERT_GT(list_limit, 1);
-> +
-> +	locks = malloc(list_limit * sizeof(*locks));
-> +	ASSERT_NE(locks, NULL);
-> +
-> +	pids = malloc(list_limit * sizeof(*pids));
-> +	ASSERT_NE(pids, NULL);
-> +
-> +	ret = pthread_barrier_init(&barrier, NULL, 2);
-> +	ASSERT_EQ(ret, 0);
-> +	ret = pthread_barrier_init(&barrier2, NULL, list_limit + 1);
-> +	ASSERT_EQ(ret, 0);
-> +
-> +	pids[0] = create_child(_metadata, &child_lock_holder_multiple_lists, locks);
-> +
-> +	/* Wait until the locker thread takes the look */
-> +	pthread_barrier_wait(&barrier);
-> +
-> +	for (i = 0; i < list_limit; i++)
-> +		pids[i+1] = create_child(_metadata, &child_wait_lock, &locks[i]);
+Track whether the out urb is in flight and serialize it with the state
+machine, since a completion can run in interrupt context.  A tx chunk
+requested while the urb is busy is submitted from the out completion
+instead, and a command waits for the urb to be idle before reusing it.
 
-Writes one past the end.
+Fixes: 261463dbc34f ("media: rc: add support for Infrared Toy and IR Droid devices")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+This was found with syzkaller against a virtual USB IR Toy device.  The
+warning was observed on 7.3.5, and the code is unchanged in v7.4-rc5 and
+media-committers next.
 
-> +
-> +	/* Wait for all children to return */
-> +	ret = 0;
-> +
-> +	for (i = 0; i < list_limit; i++) {
-> +		waitpid(pids[i], &wstatus, 0);
-> +		if (WEXITSTATUS(wstatus))
-> +			ret = -1;
-> +	}
-> +
-> +	pthread_barrier_destroy(&barrier);
-> +	pthread_barrier_destroy(&barrier2);
-> +
-> +	free(locks);
-> +	free(pids);
-> +}
+The change was compile-tested with CONFIG_IR_TOY=y only.
 
-The last waiter (the one that hoses the heap) is never waited on. Also, 
-ret is neatly assembled and then never checked :)
-(incidentally, also hoses the heap from the child itself, since it 
-shares memory for locks and that can get freed before it exits, since it 
-isn't waited on, but more of a side effect than anything else :p)
+Changes in v2:
+  Do not use urb->hcpriv to decide whether the out urb is busy: it is a
+  host controller private field, some controllers never set it and dwc2
+  clears it before the completion runs.  Track the state in the driver
+  and serialize the in handler, the out completion and the command path
+  with a spinlock; only submit a deferred chunk after a successful
+  completion, and abort the transfer on an out urb error.
 
-> +
->   static int child_circular_list(void *arg)
->   {
->   	struct child_args *cargs = arg;
-> +	bool robust2 = cargs->arg;
->   	struct __test_metadata *_metadata = cargs->_metadata;
->   	static struct lock_struct a, b, c;
->   	struct robust_list_head head;
-> -	int ret;
-> +	int ret, index;
->   
->   	free(cargs);
->   
-> -	ret = set_list(&head);
-> -	ASSERT_EQ(ret, 0)
-> +	ret = set_list(&head, robust2, &index);
-> +	ASSERT_NE(ret, -1)
->   		TH_LOG("set_list error");
->   
->   	head.list.next = &a.list;
-> @@ -563,11 +797,13 @@ static int child_circular_list(void *arg)
->    * while processing it so it won't be trapped in an infinite loop while handling
->    * a process exit
->    */
-> -TEST(test_circular_list)
-> +TEST_F(robust_api, test_circular_list)
->   {
-> +	bool robust2 = variant->robust2;
->   	int wstatus;
->   	pid_t pid;
->   
-> +	create_child(_metadata, child_circular_list, (void *) robust2);
+ drivers/media/rc/ir_toy.c | 95 +++++++++++++++++++++++++++++----------
+ 1 file changed, 72 insertions(+), 23 deletions(-)
 
-Is it normal that this doesn't save/check pid and etc.?
-
->   	pid = create_child(_metadata, child_circular_list, NULL);
->   	ASSERT_NE(pid, -1);
->   
-> @@ -660,8 +896,8 @@ TEST_F(vdso_unlock, test_robust_try_unlock_uncontended)
->   
->   	*futex = tid;
->   
-> -	ret = set_list(&head);
-> -	if (ret)
-> +	ret = set_list(&head, false, NULL);
-> +	if (ret == -1)
->   		ksft_test_result_fail("set_robust_list error\n");
->   
->   	head.list_op_pending = &lock.list;
-> @@ -700,8 +936,8 @@ TEST_F(vdso_unlock, test_robust_try_unlock_contended)
->   
->   	*futex = tid | FUTEX_WAITERS;
->   
-> -	ret = set_list(&head);
-> -	if (ret)
-> +	ret = set_list(&head, false, NULL);
-> +	if (ret == -1)
->   		ksft_test_result_fail("set_robust_list error\n");
->   
->   	head.list_op_pending = &lock.list;
-> @@ -783,8 +1019,8 @@ TEST_F(futex_op, test_futex_robust_unlock)
->   
->   	*futex = tid | FUTEX_WAITERS;
->   
-> -	ret = set_list(&head);
-> -	if (ret)
-> +	ret = set_list(&head, false, 0);
-> +	if (ret == -1)
->   		ksft_test_result_fail("set_robust_list error\n");
->   
->   	head.list_op_pending = &lock.list;
-> @@ -806,4 +1042,143 @@ TEST_F(futex_op, test_futex_robust_unlock)
->   	ASSERT_EQ((uintptr_t)(unsigned long)head.list_op_pending, exp);
->   }
->   
-> +/*
-> + * 32-bit version of child_lock_holder.
-> + */
-> +static int child_lock_holder32(void *arg)
-> +{
-> +	struct child_args *cargs = arg;
-> +	struct lock_struct32 *locks = cargs->arg;
-> +	struct __test_metadata *_metadata = cargs->_metadata;
-> +	struct robust_list_head32 *head;
-> +	pid_t tid = gettid();
-> +	int i, ret;
-> +
-> +	head = mmap((void *)0x10000, sizeof(*head), PROT_READ | PROT_WRITE,
-> +		    MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-> +
-> +	ASSERT_TRUE((uintptr_t) head);
-
-mmap returns MAP_FAILED on failure, not NULL
-
-> +	ASSERT_LT(((uint32_t)(uintptr_t) head), 0x7FFFFFFF);
-> +
-> +	head->futex_offset = (uint32_t) ((size_t) offsetof(struct lock_struct32, futex) -
-> +			     (size_t) offsetof(struct lock_struct32, list));
-> +	head->list.next = (uint32_t)(uintptr_t) &head->list;
-> +	head->list_op_pending = (uint32_t)(uintptr_t) NULL;
-> +
-> +	ret = set_robust_list2((struct robust_list_head *) head, 0,
-> +				FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY |
-> +				FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY);
-> +	ASSERT_GE(ret, 0);
-> +
-> +	/*
-> +	 * Take all the locks and insert them in the list
-> +	 */
-> +	for (i = 0; i < CHILD_NR; i++) {
-> +		struct robust_list32 *list = &head->list;
-> +
-> +		locks[i].futex = tid;
-> +
-> +		while (list->next != (uint32_t)(uintptr_t) &head->list)
-> +			list = (struct robust_list32 *)(uintptr_t) list->next;
-> +
-> +		list->next = (uint32_t)(uintptr_t) &locks[i].list;
-> +		locks[i].list.next = (uint32_t)(uintptr_t) &head->list;
-> +	}
-> +
-> +	pthread_barrier_wait(&barrier);
-> +	pthread_barrier_wait(&barrier2);
-> +
-> +	/* See comment at child_fn_lock() */
-> +	usleep(SLEEP_US);
-> +
-> +	/* Exit holding all the locks */
-> +	return 0;
-> +}
-> +
-> +static int child_wait_lock32(void *arg)
-> +{
-> +	struct child_args *cargs = arg;
-> +	struct __test_metadata *_metadata = cargs->_metadata;
-> +	struct lock_struct32 *lock = cargs->arg;
-> +	atomic_futex_t *futex;
-> +	struct timespec to;
-> +	pid_t tid;
-> +	int ret;
-> +
-> +	futex = &lock->futex;
-> +
-> +	pthread_barrier_wait(&barrier2);
-> +
-> +	to.tv_sec = FUTEX_TIMEOUT;
-> +	to.tv_nsec = 0;
-> +
-> +	tid = atomic_load(futex);
-> +
-> +	/* Kernel ignores futexes without the waiters flag */
-> +	tid |= FUTEX_WAITERS;
-> +	atomic_store(futex, tid);
-> +
-> +	ret = futex_wait((futex_t *) futex, tid, &to, 0);
-> +
-> +	ASSERT_EQ(ret, 0);
-> +	ASSERT_TRUE(lock->futex & FUTEX_OWNER_DIED);
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Test to create a 32-bit robust list in a 64-bit kernel. Replicate
-> + * test_robust_list_multiple_elements, but it's simplified: don't do all the
-> + * mutex lock dance, just insert futexes in the list and check if the kernel
-> + * correctly walks the list and wake the threads
-> + */
-> +TEST(test_32bit_lists)
-> +{
-> +	struct lock_struct32 *locks;
-> +	pid_t pids[CHILD_NR + 1];
-> +	int i, ret, wstatus;
-> +
-> +#ifndef BUILD_64
-> +	SKIP(return, "Test only for 64-bit\n");
-> +#endif
-> +
-> +	if (!robust_list2_support())
-> +		SKIP(return, "robust_list2 not supported\n");
-> +
-> +	locks = mmap((void *)0x20000, sizeof(*locks) * CHILD_NR,
-> +		     PROT_READ | PROT_WRITE,
-> +		     MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANONYMOUS,
-> +		     -1, 0);
-> +
-> +	ASSERT_NE(locks, NULL);
-
-mmap returns MAP_FAILED on failure, not NULL
-
-> +	ASSERT_LT((uintptr_t) locks, 0x7FFFFFFF);
-> +
-> +	ret = pthread_barrier_init(&barrier, NULL, 2);
-> +	ASSERT_EQ(ret, 0);
-> +	ret = pthread_barrier_init(&barrier2, NULL, CHILD_NR + 1);
-> +	ASSERT_EQ(ret, 0);
-> +
-> +	pids[0] = create_child(_metadata, &child_lock_holder32, locks);
-> +
-> +	/* Wait until the locker thread takes the look */
-> +	pthread_barrier_wait(&barrier);
-> +
-> +	for (i = 0; i < CHILD_NR; i++)
-> +		pids[i+1] = create_child(_metadata, &child_wait_lock32, &locks[i]);
-> +
-> +	/* Wait for all children to return */
-> +	ret = 0;
-> +
-> +	for (i = 0; i < CHILD_NR; i++) {
-> +		waitpid(pids[i], &wstatus, 0);
-> +		if (WEXITSTATUS(wstatus))
-> +			ret = -1;
-> +	}
-> +
-> +	pthread_barrier_destroy(&barrier);
-> +	pthread_barrier_destroy(&barrier2);
-> +
-> +	munmap(locks, sizeof(*locks) * CHILD_NR);
-> +}
-
-Also off-by-one in the wait loop as in test_robust_list_multiple_lists, 
-and fails to check ret (and can segfault that last unwaited child from 
-munmap as a side effect :p).
-
-> +
->   TEST_HARNESS_MAIN
-> 
+diff --git a/drivers/media/rc/ir_toy.c b/drivers/media/rc/ir_toy.c
+index 58b23d08a897..8b75dc206318 100644
+--- a/drivers/media/rc/ir_toy.c
++++ b/drivers/media/rc/ir_toy.c
+@@ -68,6 +68,9 @@ struct irtoy {
+ 
+ 	void *tx_buf;
+ 	uint tx_len;
++	uint tx_pending;	/* chunk to send once urb_out is idle */
++	spinlock_t lock;	/* protects state, tx_* and urb_out submission */
++	bool urb_out_busy;
+ 
+ 	uint emitted;
+ 	uint hw_version;
+@@ -77,6 +80,29 @@ struct irtoy {
+ 	char phys[64];
+ };
+ 
++/* Caller must hold irtoy->lock. */
++static void irtoy_tx_submit(struct irtoy *irtoy, uint len)
++{
++	int err;
++
++	memcpy(irtoy->out, irtoy->tx_buf, len);
++	irtoy->urb_out->transfer_buffer_length = len;
++	irtoy->urb_out_busy = true;
++
++	err = usb_submit_urb(irtoy->urb_out, GFP_ATOMIC);
++	if (err) {
++		dev_err(irtoy->dev, "fail to submit tx buf urb: %d\n", err);
++		irtoy->urb_out_busy = false;
++		irtoy->tx_pending = 0;
++		irtoy->state = STATE_IRDATA;
++		complete(&irtoy->command_done);
++		return;
++	}
++
++	irtoy->tx_buf += len;
++	irtoy->tx_len -= len;
++}
++
+ static void irtoy_response(struct irtoy *irtoy, u32 len)
+ {
+ 	switch (irtoy->state) {
+@@ -164,8 +190,8 @@ static void irtoy_response(struct irtoy *irtoy, u32 len)
+ 		} else {
+ 			// send next part of tx buffer
+ 			uint space = irtoy->in[0];
++			unsigned long flags;
+ 			uint buf_len;
+-			int err;
+ 
+ 			if (len != 1 || space > MAX_PACKET || space == 0) {
+ 				dev_dbg(irtoy->dev, "packet length expected: %*phN\n",
+@@ -175,22 +201,14 @@ static void irtoy_response(struct irtoy *irtoy, u32 len)
+ 
+ 			buf_len = min(space, irtoy->tx_len);
+ 
+-			dev_dbg(irtoy->dev, "remaining:%u sending:%u\n",
+-				irtoy->tx_len, buf_len);
+-
+-			memcpy(irtoy->out, irtoy->tx_buf, buf_len);
+-			irtoy->urb_out->transfer_buffer_length = buf_len;
+-			err = usb_submit_urb(irtoy->urb_out, GFP_ATOMIC);
+-			if (err != 0) {
+-				dev_err(irtoy->dev, "fail to submit tx buf urb: %d\n",
+-					err);
+-				irtoy->state = STATE_IRDATA;
+-				complete(&irtoy->command_done);
+-				break;
++			spin_lock_irqsave(&irtoy->lock, flags);
++			if (irtoy->state == STATE_TX) {
++				if (irtoy->urb_out_busy)
++					irtoy->tx_pending = buf_len;
++				else
++					irtoy_tx_submit(irtoy, buf_len);
+ 			}
+-
+-			irtoy->tx_buf += buf_len;
+-			irtoy->tx_len -= buf_len;
++			spin_unlock_irqrestore(&irtoy->lock, flags);
+ 		}
+ 		break;
+ 	}
+@@ -199,13 +217,27 @@ static void irtoy_response(struct irtoy *irtoy, u32 len)
+ static void irtoy_out_callback(struct urb *urb)
+ {
+ 	struct irtoy *irtoy = urb->context;
++	unsigned long flags;
+ 
+-	if (urb->status == 0) {
+-		if (irtoy->state == STATE_COMMAND_NO_RESP)
+-			complete(&irtoy->command_done);
+-	} else {
++	if (urb->status != 0)
+ 		dev_warn(irtoy->dev, "out urb status: %d\n", urb->status);
++
++	spin_lock_irqsave(&irtoy->lock, flags);
++	irtoy->urb_out_busy = false;
++
++	if (urb->status != 0) {
++		irtoy->tx_pending = 0;
++		if (irtoy->state == STATE_TX)
++			irtoy->state = STATE_IRDATA;
++	} else if (irtoy->state == STATE_COMMAND_NO_RESP) {
++		complete(&irtoy->command_done);
++	} else if (irtoy->tx_pending && irtoy->state == STATE_TX) {
++		uint len = irtoy->tx_pending;
++
++		irtoy->tx_pending = 0;
++		irtoy_tx_submit(irtoy, len);
+ 	}
++	spin_unlock_irqrestore(&irtoy->lock, flags);
+ }
+ 
+ static void irtoy_in_callback(struct urb *urb)
+@@ -236,22 +268,37 @@ static void irtoy_in_callback(struct urb *urb)
+ static int irtoy_command(struct irtoy *irtoy, const u8 *cmd, int cmd_len,
+ 			 enum state state)
+ {
++	unsigned long flags;
+ 	int err;
+ 
++	/* the in endpoint can complete the command before urb_out is idle */
++	usb_kill_urb(irtoy->urb_out);
++
+ 	init_completion(&irtoy->command_done);
+ 
++	spin_lock_irqsave(&irtoy->lock, flags);
++	irtoy->tx_pending = 0;
+ 	irtoy->state = state;
+-
+ 	memcpy(irtoy->out, cmd, cmd_len);
+ 	irtoy->urb_out->transfer_buffer_length = cmd_len;
++	irtoy->urb_out_busy = true;
++	err = usb_submit_urb(irtoy->urb_out, GFP_ATOMIC);
++	if (err) {
++		irtoy->urb_out_busy = false;
++		irtoy->state = STATE_IRDATA;
++	}
++	spin_unlock_irqrestore(&irtoy->lock, flags);
+ 
+-	err = usb_submit_urb(irtoy->urb_out, GFP_KERNEL);
+-	if (err != 0)
++	if (err)
+ 		return err;
+ 
+ 	if (!wait_for_completion_timeout(&irtoy->command_done,
+ 					 msecs_to_jiffies(TIMEOUT))) {
+ 		usb_kill_urb(irtoy->urb_out);
++		spin_lock_irqsave(&irtoy->lock, flags);
++		irtoy->tx_pending = 0;
++		irtoy->state = STATE_IRDATA;
++		spin_unlock_irqrestore(&irtoy->lock, flags);
+ 		return -ETIMEDOUT;
+ 	}
+ 
+@@ -409,6 +456,8 @@ static int irtoy_probe(struct usb_interface *intf,
+ 	if (!irtoy)
+ 		return -ENOMEM;
+ 
++	spin_lock_init(&irtoy->lock);
++
+ 	err = -ENOMEM;
+ 	irtoy->in = kmalloc(MAX_PACKET,  GFP_KERNEL);
+ 	if (!irtoy->in)
+-- 
+2.34.1
 
