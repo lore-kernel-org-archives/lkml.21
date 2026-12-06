@@ -1,63 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544234;
-	b=CYFYjvU8dGnruzxDZuZv/wzQBP8yHSNEDu4lu05W3ww3ZvjFEGoIIyFB5Mvz36doLcfN
-	 49EyZlDf9hv+meN8a4hd6Kq5xP3qYrYo7699Ex2Anm+s+PcJU7Bn7pRpYnHWnEg7Afa5V
-	 4/Ij/e3NMWSJBSTqXp/SPib1HUMYt5y3JrPQCcSSuUCr/aUqqDQ3wH6IADp+u+kIqWU2h
-	 pcLHkRBCzs8rhmAhpF2+5fil9Jhmx11wZXlDg1DLFzYcBrBGB9jQoju1K60NKqpDR6zvM
-	 Qo/X/Gx1fvDNbEvrTawk64lAgixEcR6i9FSm0Ugw33pNT7EY/uy9t7qGtr49fWWiweQ==
+	t=1796544271;
+	b=tHG/mRznZ0km4p+bdb+eNU/ctmBbmyaL7XsIZfbD8UItHdyH5oOA4BTqgziTkU3PgYCd
+	 WNi6YSmonffRGbX24YZQu3rS7wQ7070XjxU/c6P6d6/OyoQXWQmr6NqEbo1Wk7kP07oFF
+	 iePesgNqyLeyJSzjA9pBHYWqrNuLskJhQNxajX/6Z0W6DXCO1wIpYWaVOw5uCZoEU1vLL
+	 58NRVN77k6y+wSoVXzDkHRUYur6yUMBYGYSNE/xVR8zKONUIBk8M8rIBKMQRF0IKoizih
+	 ZwVE1+0oEKm+5WPvXYkbcyxTiGVuM3At6xvAVgTUTGCH/X5A9qJ40rA8yBXgHJiEurA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544234;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=5ky1EXY8GTR+61MVgDwq6UGMcMqEU+mOEwOrSn1IkyA=;
-	b=GUISsPw6qdNCc1FGWLPJ5V2ToEfEpY+E+qt8n9vVJZi5/j3lTnXcm9HEIM1Alew7BBK+
-	 GAyIE4otUrVuQ7/d6xIxtzKIF8i/Ar8DCk4axRy75JsecB+aI2mIOr35KcFiGMKEH+hcH
-	 p5Iq0fQOhEJDfzdmvX9MX+gYyx5WB67xvf8kE1nbonXxvPQlMvuD78FSkbhEte83bGxpk
-	 YWlZ/+wLow1i/I39EFxvrfYksJN5GSB3uOkJhrgqhRK4lFG0qUn/1Qfo2fOvKLk2WaI7Q
-	 M8eTWFGriz5/iqvtUDQY8c1EtdUjVu1pa4Ruz6thF7u/COGptKHMQWDRbNUHykNjsDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544271;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TmqtHrLZckGrdMK/AbI+ykhVJLyFiNHI989d6TV2t8M=;
+	b=dJEZbRA/zIqsOXv4KH2qV6EW+TZX6KsgvSAgGbGG2Oufi7sglXXAm6KLMpOsV2W9pO2g
+	 j1xqgXAfbfgCtxNzyF48S2bXlZhD4I09Hk00DcFZqszdVeQ/UHxloxypd5KTk3iZBIiK+
+	 do2xPl4J+tPISq52YdnGHYKrzHsSEUac2nXsLcLRLMtLfXGfQ2l56iyVs+/YsjbfwhoZy
+	 JjO0eNu/ZfXlncgcMZmagyJkPaW6hcKOcHqh86ZYJbi4KiPjqst7jJTKs9LasAQGgKVK6
+	 GCvPSgG4b6IeedLEyWNo4hHqkk81asuhLUEVdGh2+/MbQGvZIsy+qQZOhWZ37rEGkaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JQr4CSL4;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=ysKh9Mgp;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=UdU0USyV;
+	arc=none smtp.remote-ip=125.209.209.17
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A6E1606A31F;
-	Sun,  6 Dec 2026 08:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A6E1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF28E606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:04:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF28E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JQr4CSL4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5k
-	y1EXY8GTR+61MVgDwq6UGMcMqEU+mOEwOrSn1IkyA=; b=JQr4CSL4owuuGFU4B3
-	PfmL/geK6s29vCIPfB/sNaTfr5dnyav9FAKprXpGBesRMaCYwEvlx62Gd+1TsxX8
-	VtwCC+zV+BKnCF3IGMZsD8QzNqHIps95JCrnmMq56NSYIQmpP1LIHRr7lyVrbTqK
-	6+u7VYAuaegx87xVULvHYHvZc=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3d4zHFhVr6oHGMw--.27282S2;
-	Sun, 06 Dec 2026 16:03:20 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Harry Wentland <harry.wentland@amd.com>,
-	Leo Li <sunpeng.li@amd.com>,
-	Rodrigo Siqueira <siqueira@igalia.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/amd/display: use kvfree() to free kvcalloc() DTN log buffer
-Date: Sun,  6 Dec 2026 16:03:18 +0800
-Message-ID: <20261206080318.94419-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=ysKh9Mgp;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=UdU0USyV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796544269;
+	bh=BpotRI3d2adcHN1ua9Vb6D5JZkVD81QW1bXmaNnyYY0=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=ysKh9MgpdvAz6yz3kD5nNHF3QxS1hugb9BHEMzJmTp4UAli5D1Bw5zzN9PI80NwT8
+	 xQ2BQ4CjksrBNJPMaTJCeFEEI8nQoLmGX+ig02eao6eCZQcM8YuwYIclwfkkPUoC+m
+	 1pBoOcH60rXoURdfb4NpqvAbFsod+RRgk7O69CQXztguYyVlMyVMtxB5Fwrs8oI+Al
+	 83r1gLrGORwo0cyHkmmeh31budrtMlZodun0+QkUXYNhWPD3Qu57nQCzeU9IW1949T
+	 fiW6PrwGZLoY/GmJl8hPbi77+fLg0Jd8kw9MJNLEBI3PkdMFj+sj1pmKml5Ii/YgMm
+	 l39WUUTRyTNRQ==
+Received: from kr1-hmac-real-2 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id oStzVCd3Q+mkCyt+CVExMQ
+  for <linux-kernel@vger.kernel.org>;
+  Sun, 06 Dec 2026 08:04:29 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796544269; bh=BpotRI3d2adcHN1ua9Vb6D5JZkVD81QW1bXmaNnyYY0=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=UdU0USyVTiRDKGm2cl8GXYmQXGzTfb91pz+Obn8OBEbooW3bUTs3xwRw/LaL6WqKo
+	 N1eDtw2G5lTy1UCZyNp/N5L7bfFSEWznTrJ6DdlHJQzpY7RfxUgzSdwUz1T2lCenIn
+	 q91mm7ekimr9xZdljd0niPYqi1q/nXC8LWlymiPuPxCZ6I8iMBBuRDEw7LspkX1HXS
+	 2s+IcgWnLiBO2rtb3BOA4uVCHbcYHxld+27jzfnSLIGc1aATdUI+LnjDNQjnd1Okre
+	 9ewLFmCbDCbiAG/t/hTEf1I6MlIjr82PKLrbUlPUMLwgIk9JisErw1MobyAfji2hQ3
+	 O6aRBElpeOwKA==
+X-Session-ID: Dr9OIkYgRt6GL+h0nqAb7A
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: edYwFxMlFqJZ+Hm/Fo2w+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id Dr9OIkYgRt6GL+h0nqAb7A
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sun, 06 Dec 2026 08:04:28 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Ryusuke Konishi <konishi.ryusuke@lab.ntt.co.jp>,
+	linux-nilfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] nilfs2: validate segment summary sizes before recovery
+Date: Sun,  6 Dec 2026 17:04:28 +0900
+Message-ID: <179653694340.214440.15590580887677535982@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,59 +88,76 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3d4zHFhVr6oHGMw--.27282S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uFW3JFW5Cr4UurWftw17GFg_yoW8Cw4xpw
-	s5Jr15XryUZFnFqa47C3WruFyUGa93XFWjkrWUCw1avw15Arn8J3s8C3y0gr9rWFZrCa13
-	XFZrJay29Fyq9w7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j6CJPUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QjXKGsVFsi6fAAA38
 
-dm_dtn_log_append_v() allocates log_ctx->buf with kvcalloc(), which may
-fall back to vmalloc() for large DTN logs.  Both dm_dtn_log_append_v()
-on reallocation and dtn_log_read() on completion free it with kfree()
-instead of kvfree(), which corrupts allocator metadata if the buffer is
-vmalloc-backed.
+Recovery trusts ss_bytes as the initial offset into the segment summary.
+A corrupted value larger than the filesystem block size reaches the
+BUG_ON() in nilfs_read_summary_info(). The ss_sumbytes field can likewise
+place the recovered data past the logical segment.
 
-Use kvfree() in both places, matching amdgpu_dm_helpers_test.c.
+Validate that the header fits in its first block and that the complete
+summary starts after the header and fits in the declared log. Document why
+the lower header-size bound permits the historical format without ss_cno.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
-
-Fixes: 46659a83e466 ("drm/amd/display: Support reading hw state from debugfs file")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Fixes: 8b94025c00f9 ("nilfs2: refactor recovery logic routines")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c | 2 +-
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Changes in v2:
+- Fix the NIFLS kernel-doc typo and document the historical ss_cno lower
+  bound before validating the segment summary size, as requested by
+  Ryusuke Konishi.
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-index 36f32ed4b..9c3346bd5 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-@@ -4279,7 +4279,7 @@ static ssize_t dtn_log_read(
- 		}
- 	}
- 
--	kfree(log_ctx.buf);
-+	kvfree(log_ctx.buf);
- 
- 	return result;
- }
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-index 52c084f3b..5881cc0a6 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-@@ -587,7 +587,7 @@ void dm_dtn_log_append_v(struct dc_context *ctx,
- 
- 		if (buf) {
- 			memcpy(buf, log_ctx->buf, log_ctx->pos);
--			kfree(log_ctx->buf);
-+			kvfree(log_ctx->buf);
- 
- 			log_ctx->buf = buf;
- 			log_ctx->size = total;
+v1: https://lore.kernel.org/all/179621427629.2668950.8242567196312880856@skku.edu/
+Review reply: https://lore.kernel.org/all/179643157802.1720721.3384841973123776085@skku.edu/
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+A reproducer is available on request.
+
+ fs/nilfs2/recovery.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/fs/nilfs2/recovery.c b/fs/nilfs2/recovery.c
+index c384325a57d0..f5e0d86abb0d 100644
+--- a/fs/nilfs2/recovery.c
++++ b/fs/nilfs2/recovery.c
+@@ -208,7 +208,7 @@ nilfs_read_log_header(struct the_nilfs *nilfs, sector_t start_blocknr,
+  * Return: 0 on success, or one of the following internal codes on failure:
+  * * %NILFS_SEG_FAIL_MAGIC	    - Magic number mismatch.
+  * * %NILFS_SEG_FAIL_SEQ	    - Sequence number mismatch.
+- * * %NIFLS_SEG_FAIL_CONSISTENCY    - Block count out of range.
++ * * %NILFS_SEG_FAIL_CONSISTENCY    - Block count or summary size out of range.
+  * * %NILFS_SEG_FAIL_IO		    - I/O error.
+  * * %NILFS_SEG_FAIL_CHECKSUM_FULL  - Full log checksum verification failed.
+  */
+@@ -217,6 +217,7 @@ static int nilfs_validate_log(struct the_nilfs *nilfs, u64 seg_seq,
+ 			      struct nilfs_segment_summary *sum)
+ {
+ 	unsigned long nblock;
++	unsigned int header_bytes, summary_bytes;
+ 	u32 crc;
+ 	int ret;
+ 
+@@ -234,6 +235,19 @@ static int nilfs_validate_log(struct the_nilfs *nilfs, u64 seg_seq,
+ 		/* This limits the number of blocks read in the CRC check */
+ 		goto out;
+ 
++	/*
++	 * Validate header and summary sizes.  Allow the header size down to
++	 * the offset of the ss_cno field for the earlier format lacking it.
++	 */
++	header_bytes = le16_to_cpu(sum->ss_bytes);
++	summary_bytes = le32_to_cpu(sum->ss_sumbytes);
++	if (unlikely(header_bytes < offsetof(struct nilfs_segment_summary,
++					     ss_cno) ||
++		     header_bytes > nilfs->ns_blocksize ||
++		     summary_bytes < header_bytes ||
++		     summary_bytes > (u64)nblock << nilfs->ns_blocksize_bits))
++		goto out;
++
+ 	ret = NILFS_SEG_FAIL_IO;
+ 	if (nilfs_compute_checksum(nilfs, bh_sum, &crc, sizeof(sum->ss_datasum),
+ 				   ((u64)nblock << nilfs->ns_blocksize_bits),
 -- 
 2.43.0
 
