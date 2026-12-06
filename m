@@ -1,74 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598443;
-	b=rHG8FnXmRkOUq1fESzZIe0l1LajwBRturVNI8C+8w/5BKPPmS+UswVa4UQUYY7CcYceY
-	 aKn9yUjgL+5/vqtA5Im4MZZ2JaE/C+FwgauS8+vWmjt5K46hCWtnae0SccpUE0A/blghc
-	 VXrdDiTZZRjcd4hw5sY/Yw3nE3TOu92/T/HzLgzyLwRNYuBW1PQ5Ng3b2g/JiBCM7BNL3
-	 Lks44TVDMRe9rAlyxlqNzK+SloX71VuA1HIBAVnfKTNFeQQWffK6e1QK9k+FztFWEh9Ez
-	 n8BWpLuRw8//7/ZHqJQw2MlfVHvzeAwY1RXShEb96FSiV/DO9TsDaYFBbqT6jRn+kdQ==
+	t=1796598456;
+	b=niNU0X7hh620wsYfxDJZCn3TR7AMVjNu/V2IeOWYSSOgCmSys6Y1yftnub2keaGDOrc0
+	 GirNVvtcQ1MZlKh3TEzJi8+3Fs+BdvKB0nBePMUmM6flHQ78LJQdZrlwOyv5Am9lh6HCf
+	 EuvqL+KaDe5RXFJJ0Mwkm2o987UYOKZbQmpoXid6JMrM1w5FiO46GdJHEaO2A/1Vp6On+
+	 3BHbWzAJxC4lzNt/UPZVLrHGycKO/uNLu81ytF3n4WeDClcV74GiJad1IOXXlYb0R85PI
+	 1oN5AU15BpokUhfEZGuEssG0ofd0MfuOytKdfHABUj0Od7APJfwhc5Xb6xKcEdhZ/RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598443;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=JbIW6bMQ6/O2D7nMnvEAZTrBx604GGnUvurrklm0Ef0=;
-	b=aazL3Z+aZ8lumBA9KL0dRDPO1Pn+5ImMPkNYQsTfCqxuLv9HTLXMRQpczbgrUigYWmWR
-	 no+127Uk1n2sop7+QXpDqaYpRntNSDGUCzWXkjBjCCnGSiW6RSrZsB+df4x7xB3D8XgXh
-	 BduuQC1CBCB2m2yphDE3gxanulNJsD02PQbPwHTjtEOdu9yzZMhBJRS5cgKQ+47PoR0v1
-	 UhjXY0CgYeyk8vvJNOt2ivduR0esPkou6vjQXOxJ1FlsV5q/bNr6KWffJqBwcVTmOPP19
-	 VdZTLDDbkKD28dEDq2aDQWsyvq+40PYjvHhV7dRCGTbciH6DOPYTfyazT6uK+NqQPew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598456;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=+GF6rlrZHPS9GYq/t4A91GRSvguL9nxVOqAXgks/q5Q=;
+	b=csnUxfUc/hSp+ZDPUXT667z6i94oGlcberHcuQo3LR6S9JO2AcWC1HSdPCT/SjySsCn1
+	 1spLVxqNw/SX339GmlMlcMhfLwk06812Ds7TbcsGfVCSClR/W2bTXfsLoGnFHEIJ0OhFC
+	 hQb25wh6SqDyUt/k5wBFpAKUQbvoUSy4tIeCL7mqo+zIBuITbF63+5qEwt6w7U32k6WGm
+	 PcD4QiVR9WuAd+4V6HBJnfb3MSdaMzpbpfufFscmqAAyxH0ciqN0JCNiDRBW05T4c2vjR
+	 RGwys6zvBEMh3jnzxVHY5z5840n0KJ4Q94UFS/aCGHKNtyEFp7kCOLC3M+wIO8VvADw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZHYZuv7T;
-	arc=none smtp.remote-ip=209.85.218.70
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=t3dNMlGV;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=WLCIsest;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C8F5606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:07:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C8F5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F4EC606A31F;
+	Sun,  6 Dec 2026 23:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F4EC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZHYZuv7T
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c554b04577cso44579566b.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:07:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796598441; x=1797203241; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JbIW6bMQ6/O2D7nMnvEAZTrBx604GGnUvurrklm0Ef0=;
-        b=ZHYZuv7T2hHlvliyaoM743b56zpIJ09/I31Xkl4pqHB4SUKkPRuhYYPkpNrgVpJoRE
-         W5R5yWt0gA7yDRHCEj2jGOGuBkMG2k/1h5XWvrPQx0pmshwQF3wlliPUxpYZnaTxQtHM
-         Gh5rqKXvfriIRmexKgB+TvKFA+4rliXVSEqK8GQeBXKlOiQdOIbaWpgVFg8e314U8w6+
-         WQ5dgDC1x2+AOwdjp6pcIuISH/QZhWoihXbeCNu5OpZTxIqDyREvGP0nxFdlHjJFCGEH
-         jlMNqzLiFcJq+XKx3VUGq2E+FgoLa8JoZr8Cu1Cv3z1rSkExNNOHGsDp7QvwlzTvbOS5
-         YIeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598441; x=1797203241;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JbIW6bMQ6/O2D7nMnvEAZTrBx604GGnUvurrklm0Ef0=;
-        b=NKCN+9e4Y2JXwbPtr8hmH+jfLv0OWMDuMqY8iuv4uywervQ2IlN6V9XRpYb2zFh+MN
-         dlGgPtKa5G/JsopEFZvp9iH7yCCRcyCipt+1NRQpeBPZST13jQNI/kWE8vwOZbWXQTSH
-         FNyzfTk9WNAXQuqxjVwa54AIGG7zK7GN2LozfjC/AzfMB3kRqQk9ltojp42s2wBikfpE
-         IVD/NnLUJG4AsIQyyeZGtg8papUflGx+NdxJfCjzjk7DITVMzxtGtYlCP9bHJElbSP9C
-         91icTyk41z1yCk7p18cTq6mt2zKP8/HxOyAt9xBjO9ImrseIS5WhLS1glS5JZiY8V1VB
-         9GYw==
-X-Forwarded-Encrypted: i=1; AL+hErG+ZsacF1W4NkQtT9F1qRdGXVYmM5jHyT2Va+qQZY220IJIp40CuAgakIVyY57pBmHNc07vEoeq6I1lztk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9eM88tyqM99xlgX9W65j3wL4Y0y/tcMDtSHmMixPGFbyy/w4EY
-	1mFbQ/Lbte7Ozt4aAJEYyZ2uGJRIyGa8ydEGoN064F3aQNgy/EPuLrCt8Y07bHY0fX91aX0KGLU
-	L7otewzLS1q1h7kHF7w==
-X-Received: from ejek21.prod.google.com ([2002:a17:906:2a55:b0:c3f:70da:329a])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:907:c8c8:b0:c29:4fcb:2886 with SMTP id a640c23a62f3a-c52624ad4cbmr511123366b.39.1796598441317;
- Sun, 06 Dec 2026 15:07:21 -0800 (PST)
-Date: Sun, 06 Dec 2026 23:07:20 +0000
-In-Reply-To: <axG0Aq0mUmK82OuC@tiehlicka>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=t3dNMlGV;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=WLCIsest
+Date: Sun, 06 Dec 2026 23:07:31 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796598453;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+GF6rlrZHPS9GYq/t4A91GRSvguL9nxVOqAXgks/q5Q=;
+	b=t3dNMlGVrMb0i+eDOHuRGcmgXh0Lo2A78+77j+Ydpt5FXLTu4GH0B+yrSniXKSo1w6StXE
+	TulV5RVYOkQM+rWaQXxSe65SbB1LPexKDxRH5iJo0iZC7FVTOlR993JAWG4c7AEbdS0ryv
+	MoWfW37cbE2OmCfSpoHhH+w591yD/2DhVux6GtavJ9kp1poyr66zy6X9Uhhwwuc0L3gq+m
+	h7312ws3gSCoefOLjuaF2BBF8FYbzdarID4fzkHLN3IuOKT0pgowJfSREbsAHWc6hzsTFb
+	CeS3pEL5nFQXr+2UUUS+2TVuKPgwgA9ei2VbyTbbm1a9eZAI+DqeyvoKlVXSYw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796598453;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+GF6rlrZHPS9GYq/t4A91GRSvguL9nxVOqAXgks/q5Q=;
+	b=WLCIsestRzp8QxMDbK6DOZJC3agcZEWBFeOEZRwLfsSBVHDSyKH54AWCvdRFSYtiCJSK7f
+	Q/RqM8Bn8ODXNwCA==
+From: "tip-bot2 for Samuel Wu" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: timers/core] alarmtimer: Hold wakeup source on resume for
+ imminent alarms
+Cc: Samuel Wu <wusamuel@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ John Stultz <jstultz@google.com>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261201061304.2825419-10-wusamuel@google.com>
+References: <20261201061304.2825419-10-wusamuel@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,104 +78,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <9huzfqwent4i.fsf@tarunix.c.googlers.com> <axG0Aq0mUmK82OuC@tiehlicka>
-Message-ID: <9huz1p7uatzr.fsf@tarunix.c.googlers.com>
-Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
- non-CMA -> CMA migration)
-From: tarunsahu@google.com
-To: Michal Hocko <mhocko@suse.com>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com, 
-	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org, 
-	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>, 
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Kairui Song <kasong@tencent.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Message-ID: <179659845106.2286038.16020334348093606195.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Michal Hocko <mhocko@suse.com> writes:
+The following commit has been merged into the timers/core branch of tip:
 
-Hi Michal,
+Commit-ID:     715a6fa575f5de9dc678d934f8f4678d40be0e05
+Gitweb:        https://git.kernel.org/tip/715a6fa575f5de9dc678d934f8f4678d40b=
+e0e05
+Author:        Samuel Wu <wusamuel@google.com>
+AuthorDate:    Mon, 30 Nov 2026 22:13:08 -08:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Mon, 07 Dec 2026 00:02:38 +01:00
 
-I have tried responding to your both comments in one big comment below.
-Please take a look.
+alarmtimer: Hold wakeup source on resume for imminent alarms
 
-> Sorry for cutting your message somehow aggressively but I suspect that
-> with the current CMA semantics there is not really much you can do about
-> your problem. You have reservations and expect you size them to your
-> known users. From that POV you are effectively creating a restricted
-> resource (similar to 32b low/high mem situation). You can (ab)use CMA
-> ranges for movable allocations as an optimization but at the end of the
-> day those need to be migrateable away to preserve the original intention
-> for the CMA.
->
-> On Thu 03-12-26 17:58:37, tarunsahu@google.com wrote:
->> 3. Reclaim (shrink_folio_list() / kswapd / direct reclaim) has no path
->>    to migrate ordinary movable pages from non-CMA ZONE_NORMAL into free
->>    CMA pageblocks when non-CMA is exhausted. Without swap (or before
->>    swap-out makes progress), the zone is declared all_unreclaimable and
->>    the OOM killer fires despite large free_cma.
->
-> So what happens when you have your real CMA user to request the reserved
-> CMA and it is occupied by movable allocation that simply cannot be moved
-> because there is no target to move it.
->
-> In other words isn't this just moving the problem around?
+The RTC can wake a device from suspend up to 1s before the alarm is due to
+fire, because of the RTC's 1s granularity. This means during the resume
+path of suspend, an alarm can be due within the next second.
 
-Not necessarily.
+So to prevent even starting a doomed suspend attempt, check for imminent
+alarms and hold a wakeup source to appropriately gate future suspend
+attempts. This also saves an unnecessary filesystem sync.
 
-Ther is a CMA user that does not need CMA till the end of kernel
-life. They use it only just before kernel performs kexec. This is KHO.
-and KHO reserve CMA at the beginning of the boot and this CMA memory
-remains till the end of the kernel life.
+Failed suspend attempts due to alarmtimer are significantly reduced on a
+Pixel 9 (v7.3) running Android, and QEMU x86_64 (v7.4) with kernel
+autosleep.
 
-CMA area currently anyway are used for movable pages. It is just
-allocated based on some conditional rules. What I am proposing is to
-conditionally enable (which will also be configurable) [0] the migration of
-movable pages to CMA area. This will utilize the memory properly and
-avoid unnecessary OOM caused by non-movable pages when certain CMA area
-never going to be used till the end of the kernel lifetime.
+Signed-off-by: Samuel Wu <wusamuel@google.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Acked-by: John Stultz <jstultz@google.com>
+Link: https://patch.msgid.link/20261201061304.2825419-10-wusamuel@google.com
+---
+ kernel/time/alarmtimer.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Incase KHO will need CMA just before kexec and can not find the memory
-in normal zone to move movable pages out of CMA, there are two cases
-that will lead to this and should be acceptable which IMHO are better
-than OOM:
-1. Before kexec user perform preservation calls to preserve files, and
-these calls first pin the memory of these files, So pinning anyway
-trigger migration of any file's movable pages in CMA out of CMA, which
-might cause reclaim but not OOM [1], and preservation will fail if
-migration is not sucessful, then user can make decision on killing
-certain process to free memory that user find ok instead of kernel
-deciding to kill random process. And again retry preservation.
-
-2. Just before kexec, KHO will try to free CMA area which it has
-reserved so it will again trigger the migration and this migration will
-trigger the reclaim but not OOM [1], So liveupdate will fail and user
-can again make the decision to free memory promptly instead of depedning
-on kernel by triggering the OOM on random processes.
-
-
-
-[0] I am not yet sure what confugration we can add to control the
-migration, but I meant to not trigger migration everytime to occupy all
-available CMA instead limit the migration to certain size of CMA and
-this size can be configured based by each CMA user what they want, Like
-KHO can hint the migration to use its full size, but hugetlb_cma can not
-accept this so only 10-20% of its size.
-PS: I am yet to go through Frank's RFC to find his design.
-
-[1] Currently, it triggers OOM and I have patch that avoid it by passing
-a GFP flags, MAYFAIL. I respectfully invite KHO folks to discuss
-this if this change sounds good.
-
-~Tarun
-
-> -- 
-> Michal Hocko
-> SUSE Labs
+diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
+index 91264fb..0326931 100644
+--- a/kernel/time/alarmtimer.c
++++ b/kernel/time/alarmtimer.c
+@@ -326,8 +326,10 @@ static int alarmtimer_resume(struct device *dev)
+ 	struct rtc_device *rtc;
+=20
+ 	rtc =3D READ_ONCE(wakeup_ctl.rtc);
+-	if (rtc)
++	if (rtc) {
+ 		rtc_timer_cancel(rtc, &wakeup_ctl.timer);
++		alarmtimer_keep_awake(dev, alarmtimer_get_next_delta(NULL, NULL));
++	}
+ 	return 0;
+ }
+=20
