@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544271;
-	b=tHG/mRznZ0km4p+bdb+eNU/ctmBbmyaL7XsIZfbD8UItHdyH5oOA4BTqgziTkU3PgYCd
-	 WNi6YSmonffRGbX24YZQu3rS7wQ7070XjxU/c6P6d6/OyoQXWQmr6NqEbo1Wk7kP07oFF
-	 iePesgNqyLeyJSzjA9pBHYWqrNuLskJhQNxajX/6Z0W6DXCO1wIpYWaVOw5uCZoEU1vLL
-	 58NRVN77k6y+wSoVXzDkHRUYur6yUMBYGYSNE/xVR8zKONUIBk8M8rIBKMQRF0IKoizih
-	 ZwVE1+0oEKm+5WPvXYkbcyxTiGVuM3At6xvAVgTUTGCH/X5A9qJ40rA8yBXgHJiEurA==
+	t=1796544363;
+	b=NbnuUMUhp5gdUAgBBFWdkd3csDVgbLBXRaS0DMVydnVr+QIHNpn2R0nKrfxlI868+QLw
+	 jeloAgWAUEqn//WYhKcmMEo2oAuXJ6piGKGLbiAnv7YGbvv5ZjSubL8GjB0bwp2uuY3r/
+	 +ELDZECIu2hSKOQOOavledAolO7dP/oybPXXKNbkeXHI1fZ0yG8arZ1VRqZAA8RMfZxZG
+	 Q1vrg7XuHa7qI+mZyeTJ00mbMH/qXjxwz6xe35MEczdTWfUbDBIFaSGJpx1gAmq68EeSM
+	 ZwRQxvYzF9QS7QC//K3mtrOSWxg41+1Qq7Yu9M/0MgkHshMXf7p+t63vwc60KgCbdDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544363;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TmqtHrLZckGrdMK/AbI+ykhVJLyFiNHI989d6TV2t8M=;
-	b=dJEZbRA/zIqsOXv4KH2qV6EW+TZX6KsgvSAgGbGG2Oufi7sglXXAm6KLMpOsV2W9pO2g
-	 j1xqgXAfbfgCtxNzyF48S2bXlZhD4I09Hk00DcFZqszdVeQ/UHxloxypd5KTk3iZBIiK+
-	 do2xPl4J+tPISq52YdnGHYKrzHsSEUac2nXsLcLRLMtLfXGfQ2l56iyVs+/YsjbfwhoZy
-	 JjO0eNu/ZfXlncgcMZmagyJkPaW6hcKOcHqh86ZYJbi4KiPjqst7jJTKs9LasAQGgKVK6
-	 GCvPSgG4b6IeedLEyWNo4hHqkk81asuhLUEVdGh2+/MbQGvZIsy+qQZOhWZ37rEGkaw==
+	bh=yxjyx9bU9LsGzhWSYjiKWm7o7hEC/ULyF2Js+e3ytqw=;
+	b=yznzz2x5UXl5zN12scb5N01rW7CKaCnIHSmAuumOD+qeR1Uc8yaByvrx1CNc7y+0vJcu
+	 rHUXYPiLmZIOG81nXi3LfO/RqyUqXBhW88QJrQgOCrihXgK7f6Ben48KXVB7fr7HcVwba
+	 niNYRk37QdPf0dKucKVHXKC46MPijJlBux/5vFXwPzE99flKW3GRqnXonvjvskodzp8Dp
+	 zDVblfw43mz0e20D4439DqSV36dr/F76nzyM0um8vn8QARJ8rbLcAEv6wVOXBsvxML3We
+	 o25tX5tLwkvosFFPgxLqdonp/KqEmWg3RblHJ6psMvZOvn7f67Z1hO2IDP+rVQvDpJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=ysKh9Mgp;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=UdU0USyV;
-	arc=none smtp.remote-ip=125.209.209.17
-Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.17])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=PIkXlSG0;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=aeG2vjvB;
+	arc=none smtp.remote-ip=125.209.209.22
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF28E606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:04:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF28E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3231606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:06:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3231606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=ysKh9Mgp;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=UdU0USyV
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=PIkXlSG0;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=aeG2vjvB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796544269;
-	bh=BpotRI3d2adcHN1ua9Vb6D5JZkVD81QW1bXmaNnyYY0=;
+	s=s20171120; t=1796544355;
+	bh=qIpYg+8XG6REU4U56wHE0tbpO21h7v3yrSNf7V3JdBk=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=ysKh9MgpdvAz6yz3kD5nNHF3QxS1hugb9BHEMzJmTp4UAli5D1Bw5zzN9PI80NwT8
-	 xQ2BQ4CjksrBNJPMaTJCeFEEI8nQoLmGX+ig02eao6eCZQcM8YuwYIclwfkkPUoC+m
-	 1pBoOcH60rXoURdfb4NpqvAbFsod+RRgk7O69CQXztguYyVlMyVMtxB5Fwrs8oI+Al
-	 83r1gLrGORwo0cyHkmmeh31budrtMlZodun0+QkUXYNhWPD3Qu57nQCzeU9IW1949T
-	 fiW6PrwGZLoY/GmJl8hPbi77+fLg0Jd8kw9MJNLEBI3PkdMFj+sj1pmKml5Ii/YgMm
-	 l39WUUTRyTNRQ==
-Received: from kr1-hmac-real-2 ([10.174.201.129])
-  by cvsmtppost104.wmail.worksmobile.com with ESMTP id oStzVCd3Q+mkCyt+CVExMQ
+	b=PIkXlSG0Fe+pI34YZ+tyZz3DLyvWUIs0Gv5y+g9ZsFJQivAZ4MYkA51Xk2xoOG2xn
+	 PSxkI90epsvIRGHKeh2Ka8+4N1aqKsVBaE9beatI36QhuIQiJ6uNezk3UMBlH7udFs
+	 yIp2mmmnwjzNRll/iJDpkR0FAfGRDTqKkw+CfhNGAkv6YTccSh2dXIRV2i2ipGk87b
+	 TvyC7AXPfXXES6/dh/2VK6GVYNRzf46xiW1FSIol23uMlvWAkmVWyqF/Hu7MFJPOz9
+	 HU+/0VezwLmH5QA+RWUsJHu/UxajNo/jvdyrIziMqnB10cUd9Qwaxfu3KLpt9jhX8P
+	 rkorlUSfWTTrQ==
+Received: from kr1-hmac-real-1 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id aZT0X3tPSFqosj9if2FdjQ
   for <linux-kernel@vger.kernel.org>;
-  Sun, 06 Dec 2026 08:04:29 -0000
+  Sun, 06 Dec 2026 08:05:55 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796544269; bh=BpotRI3d2adcHN1ua9Vb6D5JZkVD81QW1bXmaNnyYY0=;
+	t=1796544355; bh=qIpYg+8XG6REU4U56wHE0tbpO21h7v3yrSNf7V3JdBk=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=UdU0USyVTiRDKGm2cl8GXYmQXGzTfb91pz+Obn8OBEbooW3bUTs3xwRw/LaL6WqKo
-	 N1eDtw2G5lTy1UCZyNp/N5L7bfFSEWznTrJ6DdlHJQzpY7RfxUgzSdwUz1T2lCenIn
-	 q91mm7ekimr9xZdljd0niPYqi1q/nXC8LWlymiPuPxCZ6I8iMBBuRDEw7LspkX1HXS
-	 2s+IcgWnLiBO2rtb3BOA4uVCHbcYHxld+27jzfnSLIGc1aATdUI+LnjDNQjnd1Okre
-	 9ewLFmCbDCbiAG/t/hTEf1I6MlIjr82PKLrbUlPUMLwgIk9JisErw1MobyAfji2hQ3
-	 O6aRBElpeOwKA==
-X-Session-ID: Dr9OIkYgRt6GL+h0nqAb7A
-X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: edYwFxMlFqJZ+Hm/Fo2w+6E=
+	b=aeG2vjvB9A+85Eog8tNJ2JdJy6EkI/Ag99Dg8XI7uYV//kigH2Zzplpi5XRg1JTD0
+	 YeVleyPJhrQqAQogxALGyCgjijIEhSwCjgWl0VV3zuYrs93SP/EmkhFWDaSXc+1bZn
+	 Tf8pyo1ZvKek9S44PMqUqxv3xR5mHjxKFYlb8wvGWMKaNqv0yhWfOKzCXcvEeAFpCF
+	 oSdmLu9/WNDIpJ7rBgx20MsfiOcMVA9deO1dgioRqDZzg5mtYt3hhLIJpGEPm++s8Y
+	 +vyQbwdXmkgYFVZFwYC9qXjnv7Vot4KgllUQYgwc8gJOpCM6PTgDjc2zjiFgamM6mS
+	 ifr9hlyc4eNnA==
+X-Session-ID: sRMVLA1ZRFimXZhURc+XCA
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: eqYwFxMlFqJZ+HmdFxvw+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id Dr9OIkYgRt6GL+h0nqAb7A
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id sRMVLA1ZRFimXZhURc+XCA
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sun, 06 Dec 2026 08:04:28 -0000
+  Sun, 06 Dec 2026 08:05:54 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Ryusuke Konishi <konishi.ryusuke@lab.ntt.co.jp>,
-	linux-nilfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] nilfs2: validate segment summary sizes before recovery
-Date: Sun,  6 Dec 2026 17:04:28 +0900
-Message-ID: <179653694340.214440.15590580887677535982@skku.edu>
+To: Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] hfs: clamp catalog key name lengths during comparison
+Date: Sun,  6 Dec 2026 17:05:54 +0900
+Message-ID: <179653694340.214440.12479717968527317326@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,75 +90,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Recovery trusts ss_bytes as the initial offset into the segment summary.
-A corrupted value larger than the filesystem block size reaches the
-BUG_ON() in nilfs_read_summary_info(). The ss_sumbytes field can likewise
-place the recovered data past the logical segment.
+The catalog key comparison trusts the embedded Pascal string lengths.
+A corrupt length can make hfs_strcmp() read beyond the fixed-size name
+arrays, including on paths that copy keys through hfs_bnode_read_key()
+without calling hfs_brec_keylen().
 
-Validate that the header fits in its first block and that the complete
-summary starts after the header and fits in the declared log. Document why
-the lower header-size bound permits the historical format without ss_cno.
+Clamp both operands at the format's HFS_NAMELEN limit at the comparison
+boundary. Report the catalog corruption and recommend fsck.hfs when a
+length exceeds that limit. This preserves valid fixed-size catalog index
+keys, whose outer key length does not describe the embedded name length
+exactly.
 
-Fixes: 8b94025c00f9 ("nilfs2: refactor recovery logic routines")
+The malformed-volume reproducer reports:
+
+  BUG: KASAN: slab-out-of-bounds in hfs_strcmp (fs/hfs/string.c:87)
+  Read of size 1 at addr ff11000011bd1ace by task test/115
+  hfs_strcmp (fs/hfs/string.c:87)
+  __hfs_brec_find (fs/hfs/bfind.c:78)
+  hfs_brec_find (fs/hfs/bfind.c:147)
+  hfs_readdir (fs/hfs/dir.c:103)
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: stable@vger.kernel.org
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
-Changes in v2:
-- Fix the NIFLS kernel-doc typo and document the historical ss_cno lower
-  bound before validating the segment summary size, as requested by
-  Ryusuke Konishi.
+Changes in v3:
+- Report overlong catalog keys with a ratelimited corruption message and
+  recommend fsck.hfs, as suggested by Viacheslav Dubeyko.
+- Include the decoded KASAN trace and add Cc: stable@vger.kernel.org.
 
-v1: https://lore.kernel.org/all/179621427629.2668950.8242567196312880856@skku.edu/
-Review reply: https://lore.kernel.org/all/179643157802.1720721.3384841973123776085@skku.edu/
+Changes in v2:
+- Replace the record-size equality check with Viacheslav Dubeyko's
+  suggested comparison-boundary fix.
+- Clamp both embedded name lengths to HFS_NAMELEN, covering keys read
+  through hfs_bnode_read_key() while preserving fixed-size index keys.
+
+Before (decoded with scripts/decode_stacktrace.sh; unreliable frames
+removed):
+
+BUG: KASAN: slab-out-of-bounds in hfs_strcmp (fs/hfs/string.c:87)
+Read of size 1 in hfs_strcmp
+hfs_strcmp (fs/hfs/string.c:87)
+__hfs_brec_find (fs/hfs/bfind.c:78)
+hfs_brec_find (fs/hfs/bfind.c:147)
+hfs_readdir (fs/hfs/dir.c:103)
+iterate_dir (fs/readdir.c:114)
+__x64_sys_getdents64 (fs/readdir.c:404 fs/readdir.c:389)
+do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+After (the v2 fix, retained here): no sanitizer trace was emitted and the
+same reproducer completed cleanly.  The new corruption diagnostic was also
+observed.
+
+v1: https://lore.kernel.org/all/179619831256.1663618.8521911735854986516@skku.edu/
+v2: https://lore.kernel.org/all/179636379461.1106205.15423253231491526241@skku.edu/
+Review reply: https://lore.kernel.org/all/179643157798.1720718.7241695804078445905@skku.edu/
 
 The issue was found by an LLM-guided test generator that we are
 developing as a research prototype.
 
 A reproducer is available on request.
 
- fs/nilfs2/recovery.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ fs/hfs/catalog.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/fs/nilfs2/recovery.c b/fs/nilfs2/recovery.c
-index c384325a57d0..f5e0d86abb0d 100644
---- a/fs/nilfs2/recovery.c
-+++ b/fs/nilfs2/recovery.c
-@@ -208,7 +208,7 @@ nilfs_read_log_header(struct the_nilfs *nilfs, sector_t start_blocknr,
-  * Return: 0 on success, or one of the following internal codes on failure:
-  * * %NILFS_SEG_FAIL_MAGIC	    - Magic number mismatch.
-  * * %NILFS_SEG_FAIL_SEQ	    - Sequence number mismatch.
-- * * %NIFLS_SEG_FAIL_CONSISTENCY    - Block count out of range.
-+ * * %NILFS_SEG_FAIL_CONSISTENCY    - Block count or summary size out of range.
-  * * %NILFS_SEG_FAIL_IO		    - I/O error.
-  * * %NILFS_SEG_FAIL_CHECKSUM_FULL  - Full log checksum verification failed.
-  */
-@@ -217,6 +217,7 @@ static int nilfs_validate_log(struct the_nilfs *nilfs, u64 seg_seq,
- 			      struct nilfs_segment_summary *sum)
+diff --git a/fs/hfs/catalog.c b/fs/hfs/catalog.c
+index 76924783b136..5235189566bf 100644
+--- a/fs/hfs/catalog.c
++++ b/fs/hfs/catalog.c
+@@ -171,6 +171,7 @@ int hfs_cat_create(u32 cnid, struct inode *dir, const struct qstr *str, struct i
+ int hfs_cat_keycmp(const btree_key *key1, const btree_key *key2)
  {
- 	unsigned long nblock;
-+	unsigned int header_bytes, summary_bytes;
- 	u32 crc;
- 	int ret;
+ 	__be32 k1p, k2p;
++	unsigned int len1, len2;
  
-@@ -234,6 +235,19 @@ static int nilfs_validate_log(struct the_nilfs *nilfs, u64 seg_seq,
- 		/* This limits the number of blocks read in the CRC check */
- 		goto out;
+ 	k1p = key1->cat.ParID;
+ 	k2p = key2->cat.ParID;
+@@ -178,8 +179,14 @@ int hfs_cat_keycmp(const btree_key *key1, const btree_key *key2)
+ 	if (k1p != k2p)
+ 		return be32_to_cpu(k1p) < be32_to_cpu(k2p) ? -1 : 1;
  
-+	/*
-+	 * Validate header and summary sizes.  Allow the header size down to
-+	 * the offset of the ss_cno field for the earlier format lacking it.
-+	 */
-+	header_bytes = le16_to_cpu(sum->ss_bytes);
-+	summary_bytes = le32_to_cpu(sum->ss_sumbytes);
-+	if (unlikely(header_bytes < offsetof(struct nilfs_segment_summary,
-+					     ss_cno) ||
-+		     header_bytes > nilfs->ns_blocksize ||
-+		     summary_bytes < header_bytes ||
-+		     summary_bytes > (u64)nblock << nilfs->ns_blocksize_bits))
-+		goto out;
+-	return hfs_strcmp(key1->cat.CName.name, key1->cat.CName.len,
+-			  key2->cat.CName.name, key2->cat.CName.len);
++	if (key1->cat.CName.len > HFS_NAMELEN ||
++	    key2->cat.CName.len > HFS_NAMELEN)
++		pr_err_ratelimited("corrupted catalog key, run fsck.hfs\n");
 +
- 	ret = NILFS_SEG_FAIL_IO;
- 	if (nilfs_compute_checksum(nilfs, bh_sum, &crc, sizeof(sum->ss_datasum),
- 				   ((u64)nblock << nilfs->ns_blocksize_bits),
++	len1 = min_t(unsigned int, key1->cat.CName.len, HFS_NAMELEN);
++	len2 = min_t(unsigned int, key2->cat.CName.len, HFS_NAMELEN);
++	return hfs_strcmp(key1->cat.CName.name, len1,
++			  key2->cat.CName.name, len2);
+ }
+ 
+ static int hfs_cat_validate_found_cnid(struct hfs_find_data *fd, u32 cnid)
 -- 
 2.43.0
 
