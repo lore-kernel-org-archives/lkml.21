@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796585665;
-	b=zOBno2co0ZMtN0xYHVNPbRo3wIce3xk7KzeziQ1qUzKyxMuz478S5AaIvxu8pZ0t8oNn
-	 qoOFwkXayKFfJYY5hZBmUKgn1wcgb+QYBbxaIE74ZkhDODEOBLznYLJBuUG+y1s02YCmG
-	 u/4FEUCmEV7pJ47uDRPzy5f9UXClbn9yygPvwMRnLKMckfup8f+yBkA2JZAOaMZHk7WmV
-	 bItZZ0SfoOO/zqzM38u7Rgd6j5uqHO/BV4IJCQf/mZ7GWHJDcIon1tTTydyNNNQoAvrMQ
-	 sUgHXsyo7aCJQHMoBEn4LkMbYa4SLRKWSt0dtrkzmJlf/1gceRTbOsE335twXITxAIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585665;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=xEwqQuC4TJQggbvmoqH20SZQ4WmsvFQLFbSNML0pcmk=;
-	b=xpbG0uzz8QRDUc4wbNaE4b+M9z8MgpQTq2SflYTxkl0oZo9CXFcXwMKJVowziA4HN0ps
-	 m125O0vG/k1jGQszcqb7fd0HqyrmF98gf9mMAZkagywGH1u41e8XHF9pdyLbiB/lqoaRj
-	 Io85+u5Zv201bpgulTxY3ZdOCgeoNCASeBX4tVjjygt9CanxKFHsV38wJk7n7Gk0mg3UO
-	 spOVIA+XYaQDPxkAlYyTcsGcIGUm8WCu6jfES02bs1vawQUY0zkWEAXI1+e7Wv6kN+050
-	 jzQ5liG7bhTfu3KTtecZ+ifylCMRwXKN1HjlQYbZBtg13l99NaT2JdNHPq4WGaeW2hg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0VzGs1C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A692606A31F;
-	Sun,  6 Dec 2026 19:34:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0VzGs1C
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796585664;
-	b=mGKKO6kRiKQx3EOI6UMzbV3AgZ8jKUZgre3MPZWsAjn9uHLfcGWv5MOn+jjQgd/P/XOL
-	 KmmtMRsQvhEbowST4XO7ZKLp3VDP4vGHoaDLtZL9ucFw1Tmn/g6EbpiggQzUCM1nNq8+p
-	 6wpf4iVK6sWyXssKsNur5888EwTEshGtyr2Qc7rY2s4WhKhP9Dp/5RRPY90UK+IzxoGp3
-	 yX5ydSTMLOLv9azh1h9qtnFQhM9ixktwdDKulCxrGD2M6JSuY03F4x+L8zG80ga57T709
-	 c9nCODJYMZf5MgQEmp3ddGLpxs4aOXZ+ObSpznCR+uMfxl8mY++4RE/fEIRBnsL5BMA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796585664;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=xEwqQuC4TJQggbvmoqH20SZQ4WmsvFQLFbSNML0pcmk=;
-	b=L5gHXy6zLofthhuvKytwI5DNhOeULXGF/xa3HAq998rpBo+JeMuRvye/CPFOcEL5VA4/
-	 4aadgP2vUgfTpxuzkFcYfZgzU9hsrqVBmSIUdqkhp04QtAqZ8qwqOMmEBp33m8XJh+s+r
-	 jBa3jdS/xw8f+cIJhE2JabCoQsWNRtT97XyTlHeHaWOdU1CzfpKMHYuQFVRsfCrxOGRGV
-	 PY6B2EWUOVvJOvSC95TMIsvTFJN22VO0HD5ZXGucDUGyQLGCzTn70vxqg16XzgivgKEjw
-	 1/3amVPB/NmErvOc9K57qDDZIKOUkW0CJ8F4v9URSJP0jdsDOfwE5raqPa6wylR1l+w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796585679;
+	b=F2xiJsiYrxaU+snb+YP41aqTw3OUrDMXQmS3FCxS+0ftTC1f/Pn+nh4Sd6deTLWnmB4r
+	 N2cJkXCg1qYuBuiaFBBSxjm7Bmfb0K5t1jBu+gXpy3sEc72xKg48hsX97cKCOI9mme3XH
+	 nR47oMBiOwz7HkW27OJwgeZXaUXTh4uNBjnG/2Dh+TxyRslrcYrC+OvP7E8wExeZVqaeO
+	 kIkU/lGe07tdeN7wxQBAyXk2Otv2boYKhnfhB3MUHOnBT0WkQ6VSh9Gpww8R58nyPiFcT
+	 6I1MDKofqWrmBa893hGq+kbBlWAfBPHyIik8DwT0LsBSis7SqZrwVjCx7yPs3Wtgx9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585679;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=kxJQmHFIeRLd9Lm1713zz4AQQyQ/zAoyy7n5BZiVTf0=;
+	b=bnPcTwET8omGU8RWF67Pnl7wpa19u8V4RfeW/Wx8gl8IAEa09H0lcSnEJx78mzJbLa4b
+	 cTUMxMk1yzmSTwIy6gnMXpuQmv7oIKXZuylhApSsh2TOIO4YpaO1Clhr8tLegrYPGtlSL
+	 lfNeJR4wiVfZ+mkvA5rFnnk8Fd1EUX2yk5xmHEtKH0FGEsx+ySsSJZXZ3blqXJdkTdivY
+	 WiJy5covh/N85DLIQhLAWTHQFS8x6U37tkWuOEl3XP+tfMZ7MlUQMGWaoO92qltKYHGI7
+	 tfLRGoY5eafsdGX39TjHJKK15YwBxEuUAjezpJYXK1+YDFXNHtULJ+EYnWt99PO4v4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=siFgdyX5;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 641CF1F0092B;
-	Sun,  6 Dec 2026 19:34:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585664;
-	bh=xEwqQuC4TJQggbvmoqH20SZQ4WmsvFQLFbSNML0pcmk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=g0VzGs1CwPWAo7UFyrZnvPqrP447u51UtnWm5DMcD3Nx5nTo+EdPjmuPhrMGLYPWT
-	 MK1upXgdO1n45k//eSym8bo92cSAGNQnuHLivhYH4riCpdpZ4NBp/BIdgw9VnmQbW/
-	 9GXVkwCcyepRsSvWnHST4CLmz1/hZZG+ZmNmlifGJxbhHiXMGHOk5fCl/BjH+KaukE
-	 LXLVJbqpcxMay7UFAgG1rFtkOcBj6VmAjFqnyDdsuY/JLRc/jr1UhhWsA0QHPFBbSE
-	 0G0lM65L1IX4vc3k6/GBtAUSOgYGviHIQF8LpietVcfOlJQDFL/7/jI2Q8QEhiRlq2
-	 rHNA1/v1UwREQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EC969508E2;
-	Sun,  6 Dec 2026 19:34:23 +0000 (UTC)
-From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
-Subject: [PATCH 0/2] arm64: dts: qcom: Add initial OnePlus Pad 3 support
-Date: Sun, 06 Dec 2026 20:34:17 +0100
-Message-Id: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-0-52f223793285@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E472A606A688;
+	Sun,  6 Dec 2026 19:34:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E472A606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=siFgdyX5
+Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 6F2421C4244;
+	Sun,  6 Dec 2026 19:34:30 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id 7C97520028;
+	Sun,  6 Dec 2026 19:34:27 +0000 (UTC)
+Date: Sun, 6 Dec 2026 14:34:26 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Chris Mason" <mason@kernel.org>
+Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, jolsa@kernel.org, petr.pavlu@suse.com,
+ mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-modules@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Luis Chamberlain <mcgrof@kernel.org>, Daniel
+ Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
+ Tomlin <atomlin@atomlin.com>
+Subject: Re: [PATCH] tracing: Reject event references on coming modules
+Message-ID: <20261206143426.6f1d5b35@gandalf.local.home>
+In-Reply-To: <20261204130200.15208-1-mason@kernel.org>
+References: <20261204130200.15208-1-mason@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,65 +63,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALm4FWsC/yXNQQ6CMBBA0auQWTtJW2gVr0JYlDLIGCmkA8SEc
- HerLt/m/wOEEpPAvTgg0c7Cc8zQlwLC6OODkPtsMMo4bZRDnyZXYb8KynS7WoVzpOW1CVIaPWO
- ofdnVQ2WtLiFHlkQDv3+Dpv1btu5JYf1W4Tw/l+XqsIIAAAA=
-X-Change-ID: 20261206-arm64-dts-sm8750-oneplus-erhai-c9a3b9f45513
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585663; l=1409;
- i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
- bh=jQRoTcLpjqfOvD52dwX/VkIdrYf2eSS6SAXVGnitBs4=;
- b=2PCmUu649wLbaKIgoyqERBjbyAYcox6jaiR9KBqR35YukSI+KmPqzW30IW6sSLNKy/jZNhuGw
- 5G931YTZUhpCU3zEgugqLIy20+MKavE2kpxrIHY2/PpLoAzDb1Na9US
-X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
- pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
-X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
- with auth_id=1767
-X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Reply-To: gollusciolorenzo@gmail.com
+X-Rspamd-Queue-Id: 7C97520028
+X-Stat-Signature: c59fzh4w4ryn9n8hmqe8jxsckp9crfum
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+5sgZpuLVckOMfCS3SdGtI2HDnh+hIPbI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=kxJQmHFIeRLd9Lm1713zz4AQQyQ/zAoyy7n5BZiVTf0=; b=siFgdyX5ktAc6YE1yGNW+LQ7pmNmVSOTjs6ebE8y9jV0x0VlaZlLcI4cHzpIi2GF4bdvKXKkRvAhRNPLsYonNM0FTWVy9A2qk3nEvOMPGn1+i+zitPN97mg3xGn/SH5adi7xMRUYUwCXI1hHbnpSlKNMJ0xSfxTptQ1hXYhiJQ0=
+X-HE-Tag: 1796585667-97381
+X-HE-Meta: U2FsdGVkX18Q/VnSDskiIrXe+PrnZKJdjGGgmEt4G+Md56UQ3oBGfGevW+0xhMXqPtF7mobrH1GSe2uwi7twMLIoahJlWdXPa/4TJ5ZPXRmbEcVJG0s8G2IX19Y/TVYBwJTVTrclI81DKiVZV1J3OCgKE8DUSU4R5yir2RG6dcfYPQ3/DuITNyTpsXa+o8/j6384ijkRpM7s7zGFnFi8/s6WBgf5w8UQALIDSBxPD5vWIPcBGdWRtIUCYyzqYKStQ3dSYajJA4YWzSZtDvgmqFqslN9Qesp84D5YChcabjtefjU4AL4PUmYBR/tpfV0nBcsPOEO08SsPtzSHjddwWLTBjn2GuLO4
 
-Add the DT binding entry and initial board Devicetree for the OnePlus
-Pad 3 (codename erhai), a tablet powered by the Qualcomm Snapdragon 8
-Elite (SM8750) SoC.
+On Fri, 04 Dec 2026 10:03:49 -0500
+"Chris Mason" <mason@kernel.org> wrote:
 
-This initial series covers the core platform components already
-supported in mainline: PMICs and RPMh regulators, buttons, UFS storage,
-USB-C (DWC3, M31 eUSB2 PHY, PMIH0108 repeater, QMP USB3/DP PHY,
-WCD9395 USBSS, PMIC GLINK), Iris video codec, ADSP remoteproc, PMK8550
-VADC channels, and UART7 console. Display panel, touchscreen, cameras,
-wireless, and audio speakers will follow in separate series once their
-driver bindings land upstream.
+> perf_trace_destroy() hits a use-after-free on p_event->tp_event if the
+> trace event's module fails to load after the perf event was opened.
+> 
+> tp_event points into the module's data, and the perf event holds a
+> module reference to keep it valid. But a failed load frees the module
+> without checking refcnt, and try_module_get() in
+> trace_event_try_get_ref() succeeds for a module in MODULE_STATE_COMING:
+> 
+>     module load                       perf event
+>     ===========                       ==========
+>     prepare_coming_module()
+>       trace_module_notify()
+>         trace_module_add_events()
+>                                       perf_trace_init()
+>                                         trace_event_try_get_ref()
+>                                         p_event->tp_event = tp_event
+>     do_init_module()
+>       mod->init() fails
+>       free_module()
+>                                       perf_trace_destroy()
+>                                         tp_event->class
+>                                           /* use after free */
+> 
+> The fix used here is to take the module reference only once the module
+> is live.
+> 
+> Fixes: 1c024eca51fd ("perf, trace: Optimize tracepoints by using per-tracepoint-per-cpu hlist to track events")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> ---
+> This is an AI generated fix, on top of v7.4-rc5.  Jiri flagged this
+> as a potential bug in a different thread:
+> 
+>   https://lore.kernel.org/all/axKQe6swZjR5d65A@krava/
+> 
+> AI generated tests reproduce it with KASAN, and it's gone with this patch.  The
+> ftrace selftests give the same results as before.
+> 
+> While a module is loading, perf_event_open() on its trace events now fails with
+> EINVAL.
+> 
+>  include/linux/trace_events.h | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
+> index 7a0aa23825de4..93fe5ffc43e3f 100644
+> --- a/include/linux/trace_events.h
+> +++ b/include/linux/trace_events.h
+> @@ -428,10 +428,16 @@ static inline bool trace_event_dyn_busy(struct trace_event_call *call)
+>  
+>  static inline bool trace_event_try_get_ref(struct trace_event_call *call)
+>  {
+> +	struct module *mod;
+> +
+>  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
+>  		return trace_event_dyn_try_get_ref(call);
+> -	else
+> -		return try_module_get(call->module);
 
-Validated with dt_binding_check and dtbs_check (W=1) and hardware-tested
-on OnePlus Pad 3.
+Hmm, isn't this a bug in the module code?
 
-Tooling note: patch formatting, upstream linux-next verification, and
-changelog drafting were assisted by Antigravity (Gemini 4 Neon).
+I mean really? It's not up to the callers to know the module state to know
+that it got a reference or not. If it returns true, the caller should
+assume that the module WILL NOT GO AWAY!
 
----
-Lorenzo Golluscio (2):
-      dt-bindings: arm: qcom: Add OnePlus Pad 3
-      arm64: dts: qcom: Add OnePlus Pad 3
+-- Steve
 
- Documentation/devicetree/bindings/arm/qcom.yaml   |   1 +
- arch/arm64/boot/dts/qcom/Makefile                 |   1 +
- arch/arm64/boot/dts/qcom/sm8750-oneplus-erhai.dts | 602 ++++++++++++++++++++++
- 3 files changed, 604 insertions(+)
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261206-arm64-dts-sm8750-oneplus-erhai-c9a3b9f45513
 
-Best regards,
---  
-Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-
+> +
+> +	mod = call->module;
+> +	/* A failed load frees the module despite references */
+> +	if (mod && mod->state != MODULE_STATE_LIVE)
+> +		return false;
+> +	return try_module_get(mod);
+>  }
+>  
+>  static inline void trace_event_put_ref(struct trace_event_call *call)
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
