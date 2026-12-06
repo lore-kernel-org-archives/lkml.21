@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796567251;
-	b=snOtXgixyVDsDuJW+o40BFhl8wEEtfihtQQ9jVJPoDbTn8C496jwh1i8sAgwIm1NiTlc
-	 41lcEsiYlRP3YGjhU2XWEqgKt87WsA4cZgypeFXUPCAjjJxMDrwbAviZP7UIIxAhutySf
-	 es84mXzo94mIziPmMCl/kouqGNZdSxTFbo2SA6w5MqeyHc86bg4E9KYTcYZNeWa7VwJYa
-	 mvB7RGgaF6Ys/TDh/EFps2ypFL8n6RMB7ZVXnx25BIZG4MHdiKevh9QDPMlOej3pfbyZG
-	 UmuA4E1h5taXSb6hiP9LONRLBRTFj81y9dgAwSZXDqiTKhNrN35xmKkNSS56f8zpH7w==
+	t=1796567252;
+	b=a7xVejhLSx+R5YlN1BSTCWc2qBeK+Pl2m3QtDFTjE9tsQLtRl/hvAwpAdniDb74JwbMn
+	 5ZMyv+Aw6GBqInCqPOgaDkyfGLIMcdJFTONH3mowRsjD9UlNviK31Cr5mjOXVTiHFXQ72
+	 nM50FoGmSzRLY+di7E89JXPuaZhp+gymxoO+y8V3UTmWjgrzpQl5P2koLNcH9855XJugQ
+	 naNAdJy1zZLi9cTRxarvYGOa0A7eU68S6oUH+3W4BRbqmJprXC45lL0Cafy5CHjzqqXc1
+	 ElRTC3LG9Z0uDZ3CJh04+3EyCs8jVVCTYkFA0Q+78sciV+drkKdIFcT43RHxTrqTe6g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796567251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796567252;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lJVvZxglLDOdq9VyM7ofj59/GjYhMNCgBwQPLmk6MQA=;
-	b=IpWIwYzLiyE4/qsAMm6qUpLTYxdEsb40Kldt7JGiizD2Jxj3rd/fc3cg+rD5JJBsW356
-	 axKxjRfNQ4FqmuuwB9v7rpWeFtX20YJSeLXQu82KzVg9iAYgZCmJbkFZlwQ6xMAoTdqBH
-	 WQjZq32pw2+fyYNNQCUlgq0EWxRCQEUJcvGuXeZEff2vwVKp79vvDG0ZbduPrWbpXJEXs
-	 3DWIeFofVTdO9kXhkF2huFXOwIyxBV611Dz1XNrqWh7SKUjFt5wqV8FjKsJCRHUIwP0b/
-	 JHAPB5j51Yq9wdcLEHIh2ih08h4IK8HzRftnp7TotkXkkxuA6VXWRunOjYhdUyUOvYg==
+	bh=GEFfizdvljp7hGLFmu1BppmnLe9E3/YwCg/baaZqwuY=;
+	b=q+eMqN73QizCfBzkywOXqM9PXynCyfCWZWjndho+iOF/s/pfzxXXt9Gy7Dp4yUL4IG5n
+	 r5VdMuq2gBGmjAt08ub1v9kcbxQAp44rKMn6O4rYbH2i5mK9x/C8zDbk61eVWgUDLrfIV
+	 DVZzx54IutLJuUiyTabTHoq42ctHd6PDC2aPZjVDNIN+FA6whVapVKmWdtIWhdZ36tpY+
+	 7yCesbFBGJ7ehTtyzGwmsNvdDKzQAybzbQ0JeFyR/AOZB32oSHw2W36oZZ4UXUoLY4wwE
+	 JAccPgsd9PY6Xy1Aw9aSl5fC8ASHvFTa0LHSW69SpZrG6QLf9q4Mxw2OzQ1cc0R11aQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAbl5kQ0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsZc3pwY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF69B606A334;
-	Sun,  6 Dec 2026 14:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B89A606A33B;
+	Sun,  6 Dec 2026 14:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAbl5kQ0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsZc3pwY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796567251;
-	b=vhnWKBgeaOYVVJ3MPVwp2YyzjBKHlWwdXwUdsFmO26hMH6mBUkZ3di2yjdAbUqJ7Wos2
-	 LqU6cUNetfBhsROP6OKIssQKrtqKv0LFAHcMFAFI7mkgQjYgSGuZvdEliai11hSMn41AH
-	 3WEi+EG4mP/9BbsTTVrssM8Qf36mTlkS4f7a1F3f6glp6ZoMTkelBr4/muESFkOG/LQWX
-	 HGcU6+jaar/Z7XWBWjdfHX++IO1h6pTPkkPAR53u9yv8iBqTP5Z/lJoRxCZkqk92iKnoA
-	 ciDQFldMX++USEMtjVyzy+caM8JAVSr3K2O1avtm494NPcyvjy4CxJJbJvhaW+X3+tg==
+	t=1796567252;
+	b=L4ROTIHikOEAeN/eVXZt0ESGbD93t9NhgP+5JYoF834tSI1Efl2X3e2zPqcVyyKS4Ff2
+	 wTqfisG3fUZ4ra/jHQ7BP8Ltw5+nmZboBFFzKZ3SXlWcxkiVvrsm/yLcqlWSE4XqDSW9R
+	 y8KE4fI6bGrWKPnI9+G+krXDEYnePIEhFfzwymzkzV78xcqXXl0wCsrpB1LsEJzE59NG5
+	 cdvzN2/x4POyNZ/0ieZQ+fCGnXFsrZ6frOuCd5bJgQEvNOKzi5Tqe8/WDElonj1c+C2z6
+	 9LZFhjZqjm1jzmZNqfV0BF/ZxYFOZ/JWWru9GCxinVH2ID4hFNSoZY2lmfTzU7a2NFw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796567251;
+	c=relaxed/relaxed; t=1796567252;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lJVvZxglLDOdq9VyM7ofj59/GjYhMNCgBwQPLmk6MQA=;
-	b=cJ61BBvrbfJMFL7/NGrpL0fnoEfbueTjQc5xTYT4Zr06729KEAPfgk/4VRxwhmLE827M
-	 c70Pwh+iFZaT4nNhfT+iZDS8FO3Kh1sCi2C8Om/f7tpT47HRjN0V1eQwkhJfgzhuj4G8f
-	 vGO1muz6GRxdCVxWzHtaQShh8S0b7Gv2l+XhIHX9zspsENfPdmZN6I9rSPZVSsbbjth7t
-	 8gzJWBhn1Sfa2+qM7c2FEysNXXbxKAzPCtXQXzf81nobGSOhFxZEWJ9QVOkx5o2Le5qqX
-	 qo2UQ4xWZxboDc0o6cZ8mnfvkt2ufAukrVsU3d/MYD53TPcflJdBW9eAvGSO0x5feYA==
+	bh=GEFfizdvljp7hGLFmu1BppmnLe9E3/YwCg/baaZqwuY=;
+	b=aNSAl/xpOB7DU0WyCUazGJjAnDw+8M9saf+4ax2H8xtcRdUInqZczSrHSyuRwTZYK/0h
+	 0K/e/m3m9HLXbFfZFCTEqkjOTAjYYEW6qFYCuMFwoqxU2rsW0tuHSYgeCcMsK8UNd+hww
+	 UJIdFgdr1iD3IsWnlFvgB9yDw77tbhhZ9gW1SLiWinb+C/gNSue8wFHePvU/IGJ3C7DVc
+	 /akXZ73vbZPlAmizobN/im5//1h9xX/QDETLD/YdEypRt3RUUXal2AeaLE/N5dmVS6Jpg
+	 ZA0F37C44GE16LWb/zgxXkbnzfnb5jdTGY+GO+Mm5Q0VgwlipAsEvtf3O0c/Tz88NjQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0EB091F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id 630031F00A12;
 	Sun,  6 Dec 2026 14:27:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796567251;
-	bh=lJVvZxglLDOdq9VyM7ofj59/GjYhMNCgBwQPLmk6MQA=;
+	s=k20260515; t=1796567252;
+	bh=GEFfizdvljp7hGLFmu1BppmnLe9E3/YwCg/baaZqwuY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KAbl5kQ0Q/OxbY9H+KTnRJobSg7TCRsOyyHztUWet/9IJpu3FIZUA5vK/3RckTgvL
-	 KmQ8QMywxpys7B1sMnD+dCGCV9zuYvRE4vJITxJhaBVt6AAPCP8dtp0uHrl7qQqgcl
-	 txYjzjRNK2sWK/NWnBDSxEFbROQUN9/flXF7pJnG4BnKngOXL9ES3Wuxkxp9XGetCY
-	 ZqWieCvge6GhFJtdDuouExJ6jZei6JjJkAy/CPDZBpLXkbrpynfw07YXRAS0vnO8zh
-	 Swau9tjQM3NDx8JWQt5Lf2tqnAIA1dTxu/5CU59HOPljaY3LgDCVdiv/0VkgKvh9Su
-	 Gi+oa8ouIOe5A==
+	b=HsZc3pwY64DQi7D8d78bv/MWPMPKZMTuUN4LTuK93KNg3ZYcLXMh/IIbhof/2mjy8
+	 4ZRumW8XBKlnBxvQV8agKmtGTOcZmNwdrw3afgjawtrnunBR53nUn3C5cPzutTL7Hz
+	 cQ/lmoEIiGwNpzKBfHwkK1VR4bFZ8pmtq7C3dEji3tsAqiFdC4g5S6QZlrIdbcUUs3
+	 RuYBbNBCZBRyHt1jYZ6/ps4E9Jp1J9hKe3fixg7VJWm1I1Hl9RKt6TPH5dtHflsYPP
+	 p4OYmnr9E6mIiYr2g6pfwK33rek3spchgCXSmb8oNacocOYwuUERn2NynvJ7xZLtMD
+	 N9dfn8AFJtz+g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 940E8507A9;
+	by lkml.kernel.org (Postfix) with ESMTP id E7432507B1;
 	Sun,  6 Dec 2026 14:27:30 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 17:27:22 +0300
-Subject: [PATCH v9 2/4] dt-bindings: mtd: Add Cortina CS7542 NAND
- controller
+Date: Sun, 06 Dec 2026 17:27:24 +0300
+Subject: [PATCH v9 4/4] MAINTAINERS: Add Cortina CS7542 NAND controller
+ entry
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-b4-cs7542-nand-v9-2-b79bd1478bec@gmail.com>
+Message-Id: <20261206-b4-cs7542-nand-v9-4-b79bd1478bec@gmail.com>
 References: <20261206-b4-cs7542-nand-v9-0-b79bd1478bec@gmail.com>
 In-Reply-To: <20261206-b4-cs7542-nand-v9-0-b79bd1478bec@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -95,11 +95,11 @@ To: Miquel Raynal <miquel.raynal@bootlin.com>,
 Cc: linux-mtd@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796567247; l=3199;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796567247; l=849;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=8RZ0tbm3AYs2cm4bvjpGok6cBBJ1DdFF359gQc5xLFQ=;
- b=KNdiO2+pBNeE1h1x0JW+aZ0slgTgRB7S8T/2vgqx8MvdSn+hskzHFpaHq3XHkRsLStpv2WgCn
- f36KPQbfXjwBverGRSUUr0CNWB3VkzkHbBGEjXKG4g7HfDMhAt+c7tk
+ bh=k0G1zLfM4Qxwcp8LEzFwCNkEfCjNW435EmJBWtSiLT8=;
+ b=iDSxihR3XSwzqQGXQElBZn0+dhbTCTMmSbldfaheK92m/tabCwlL+XDLWMYuq54z/qSfGFjA4
+ bQZ6E3zP7pBA+6Fn+O0hoXIdQe7aKZco8YnuDf31/HUuOXCT6zj66jj
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -110,115 +110,32 @@ Content-Transfer-Encoding: 7bit
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Describe the flash controller registers, optional banked data aperture,
-AXI bus clock, flash interrupt and shared flash reset. The controller
-supports two chip selects, 8/16-bit devices, Hamming with 256-byte or
-512-byte steps, and BCH.
-
-Inherit the standard NAND chip ECC properties. The example selects the
-256-byte Hamming layout used on Almond+.
+List the binding and driver under the author maintaining the Almond+
+platform support, together with the appropriate subsystem mailing list.
 
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- .../bindings/mtd/cortina,cs7542-nand.yaml          | 90 ++++++++++++++++++++++
- 1 file changed, 90 insertions(+)
+ MAINTAINERS | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
-new file mode 100644
-index 000000000..7c9953c59
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
-@@ -0,0 +1,90 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mtd/cortina,cs7542-nand.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb..2524c5d59 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6918,6 +6918,13 @@ S:	Maintained
+ F:	Documentation/hwmon/corsair-psu.rst
+ F:	drivers/hwmon/corsair-psu.c
+ 
++CORTINA SYSTEMS CS7542 NAND CONTROLLER
++M:	Fil Dunsky <filipp.dunsky@gmail.com>
++L:	linux-mtd@lists.infradead.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
++F:	drivers/mtd/nand/raw/cs752x_nand.c
 +
-+title: Cortina Systems CS7542 NAND controller
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description:
-+  The flash controller has two NAND chip selects and supports 8-bit and
-+  16-bit devices, programmed I/O, hardware Hamming ECC with 256-byte or
-+  512-byte steps, and hardware BCH ECC. It is on the AXI peripheral bus.
-+  The data aperture selects a bank through the controller registers.
-+  The flash controller also has access to the shared SSP DMA engine;
-+  the programmed-I/O interface does not require that DMA resource.
-+
-+allOf:
-+  - $ref: nand-controller.yaml#
-+
-+properties:
-+  compatible:
-+    const: cortina,cs7542-nand
-+
-+  reg:
-+    minItems: 1
-+    items:
-+      - description: Flash controller registers
-+      - description: Banked NAND data aperture
-+
-+  reg-names:
-+    minItems: 1
-+    items:
-+      - const: regs
-+      - const: data
-+
-+  clocks:
-+    maxItems: 1
-+    description: AXI bus clock
-+
-+  interrupts:
-+    maxItems: 1
-+    description: Flash controller interrupt
-+
-+  resets:
-+    maxItems: 1
-+    description: Reset shared by the NAND, parallel NOR and serial flash
-+      interfaces in the flash controller
-+
-+patternProperties:
-+  "^nand@[2-9a-f]$": false
-+  "^nand@[01]$":
-+    type: object
-+    $ref: raw-nand-chip.yaml#
-+    properties:
-+      reg:
-+        minimum: 0
-+        maximum: 1
-+    unevaluatedProperties: false
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - interrupts
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+    nand-controller@f0050000 {
-+        compatible = "cortina,cs7542-nand";
-+        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
-+        reg-names = "regs", "data";
-+        clocks = <&axi_clk>;
-+        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        nand@0 {
-+            reg = <0>;
-+            nand-ecc-algo = "hamming";
-+            nand-ecc-step-size = <256>;
-+            nand-ecc-strength = <1>;
-+        };
-+    };
+ COUNTER SUBSYSTEM
+ M:	William Breathitt Gray <wbg@kernel.org>
+ L:	linux-iio@vger.kernel.org
 
 -- 
 2.53.0
