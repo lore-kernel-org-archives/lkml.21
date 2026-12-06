@@ -1,104 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796540878;
-	b=qAANOdJUWm7QpG9nTV9RkZ7fDUVlrgUaRDJtj5HI98fN+VeWzmaHGyA3Loe9tnxYnxFf
-	 e5Ue7JErJAYntTipN80MS+gtbTaF6989m2ylwNeIuhC9sNm4MQx3meTLHLmUsdcTxc/VJ
-	 3tfbzW/cHgztF1WaZHuv75eTAnfh7yQdoL08zk9vD+ZoBwS7DL3rXV8V13qn1zHb4rYCO
-	 GdvWRe/0u7kB0PVpi185sip8zeINyxZIkU5gPo8jVYTY/XoegPmtGReQHxpVW7DfRgB1r
-	 mlNM4hQF3FRg/a/I3+zLUH3zVUN9vtIgN7IH+sMTUnm6r/e5++gqUXJIf++FT2Mc3ZQ==
+	t=1796540951;
+	b=koJtyFvbibpfmwdKSDJ1ZakeYca57O/Ux/X7GgwSnJNPAKnvGb6lrZX6ZedLjrb8zG8N
+	 3e8k5B92+Ktl3EQN57r0mMlsLaWOEWLZsLOZQhn2FYlK5gBJJ2EWjFw3CXR66INcFmhgi
+	 9h7YIpaIsy+DyQTfDEzngrCFTxIQDX12yiBlooberIMZTnML3ml6A9kPIfGV9jmO2GIcR
+	 iuPETTUXmee/C03l+nMfhpm3+Tq7C+02xRzTUnA7Z62MUy9arSZMNrk9/yMlAFAvZRqEB
+	 C6W12Sf7Aaybd2fQ86mYtjqy5Q5rLXlnz9CUSdWrkG3nB8q0p74GMB4d6AH1LrGeajA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796540878;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=G1lg4L8WuFri6efpvwoH6OtJVXEL5iHPHP50a4q4oOs=;
-	b=GvAWm/x2ICHi3jGiqBnERRhK3dfUdiwKcWK1pAKy/gCaYT9vKWLq3ZuLWAE4Tg9bIHwa
-	 4T4ErUlXj9eiJ07SYyQrFX6p5z5A5T38RGDylxwZ34YkVWjcKVwBHNRWVnvC5QpuzbQsV
-	 OeLPNwZ3GOVMXJwoGrgl4ilqpeSLb9X3XFzl6JQ14vvIPhVy5/HvxlF6aA0fNT4tpbvB4
-	 irYMXrgi4oRjscKoW01B/4AdAGu7hdoptZtRa9EwiBGjS7rvE3ksagGgMldMNWn4eopco
-	 iWQEdrtPg2GvE/Jx+EpHO1nb2gjPqtPb/QUhuSn2kbccX5uJi0IY9z8wJvOBd98QZgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540951;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=CA/QTXeQ77Arb1Ic4KXv5/fp7tebDw/2r/A4QZ7reAQ=;
+	b=AvvJHHF368QzP+3TvFEWi0HUsBe6nSVA3wKHjRTo5/xkf6UspiN9NVUM6myNcNbMC9A9
+	 okC0I8Fvh/GPZ7jHxdtDWVO4vArMr/SUuvJ5E47Jn71M3vopUETT0H4gaFSp9GAaL/rgt
+	 56Qn2djrnPAQayVP16W6F79PxiKK5ZfwuexLBpJBp0qMzXk4F7G/SvB4WbOKUTQ9ze447
+	 QGDQLZx+OIPWhCAuBza8idGHVza+0XA3ne0KjpMFq1kQXlSyFWVp1bEdqpW9RdnAxOObH
+	 dxoUSlg8eglXv+Si+/qHr0KWvkFctBUmyqMgxyxiaudvnfcFlZnZPbQqwsP3i/WmAyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eB4Hf4Ei;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fzKW9F0B;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DECA606A32F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 07:07:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DECA606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD33606A321;
+	Sun,  6 Dec 2026 07:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD33606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eB4Hf4Ei
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3924530c88.1
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 23:07:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796540876; x=1797145676; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G1lg4L8WuFri6efpvwoH6OtJVXEL5iHPHP50a4q4oOs=;
-        b=eB4Hf4EivwPMG3vXgzzTuPCBas0yp3Tq4KRML+wn7ucUILHq+BAN4FKt7nTsUhPjMd
-         urQlL/M8iUQWUeleXf98jT13ez1DUUHAFe9QWz/1dYVkRrCuWzOq1LG7q8GJBJxDDEhH
-         jiYzFwKRKN9nBmgmpD6rlOlxN8Ksf10sbcNH+f0aCbx7A1ljmLKX+s8x14ddsZkHgkzB
-         bdflNTB4SfNXXnC4Uba25lCy+DrmxnGF6yQIZEitTCFjdz7229k0MmPgcLp7RbfU466X
-         v69mHvvTatsK21B4sOIW1pa1bJZag8Rq7ayrYlM3CznQNiKvRUYwGaL32qFYQSbMfePZ
-         EPAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796540876; x=1797145676;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=G1lg4L8WuFri6efpvwoH6OtJVXEL5iHPHP50a4q4oOs=;
-        b=qA5E7GT8rkht+O350YVxYSSQbSUZl105/qbIlyzTH8NHJaBG9lMv/N9uzAS0BiX9b3
-         NVlKeXBVOv5fehitTopojk5MH/Y7rzS2yhZQhuuOgAyA49yA/MxVCG+MvIYinQCug1In
-         WnoLBy/M9YQ8b8CU9c/Jo7LQuapJXb7E7pwCYZXmheGXN6Eo8NdFI9sJW0aPx+TKvKrs
-         85tPf0eYeqBK3yI90AkUUNcyEPjgvO+j5mVBDO+OeJ1kpUPGlHqlSarQRHkB4AUmyRI8
-         HzBn9EnL18dD4o+86/XmgoipUXG/6c3gw/nZHVwVW3CZFsZKbMjurHI84/vKhlmuurOi
-         7efw==
-X-Forwarded-Encrypted: i=1; AL+hErHRbiHLEpNI3X51wqFxBuYLi6mGRbH2rwRKhtPoLawwB2gQdW5JoKv/+wH74ymLnttoNwQu1XRIIcjt3MM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3R78ZdIw16vwA6tbIVCzWFXoT4YYUiA8CS35ws9395LV7Dm6J
-	ZNDIh4YgrUH2XWv4cUgjWm+Uxl31VOQ2oJyhlM1UiNuUB95D84+7HB/Y
-X-Gm-Gg: AZFdTZd8pMcdySOCU2TbTzb+8ZbRkqcEWCqbvngNMR32eR/mcZG7WVsmEbPd2M6QGi+
-	BY0Z5yk0rDb0jJlcEwXOFUTbZP7ZXVAxHDzQRC7LBkXWdYp/B0w+4QB6gakZHFlk2MYD2qLv0zD
-	UJzh+7CLHt2hTQa1S3Syem2OXLZCKeO/zP60M8j8ZPp3axj6GolxufQMu17OeDOaie/cSsqJjdV
-	Dw+r5rhtU2HWrbMwKfvVWlOi/T42o/QGzglRkCXD9o6YsZBeoqL6a1GI81BoUfqGobf/8amGbw2
-	FHQEfoZqZbdun10qF6Ndcc+BZUFIFQKKQvPd+ZI5B6EscZAsTG1SjbLnnngGHenI6CNtsWQhmpC
-	KL2lHu4WbC9qxA8tPAyaPW2ZlB8IttbK0nt9JXvvG7fBq4vArU0wo+30NV5+iAm7Kio2gJ2Q+IF
-	43mpU7oE/PyKd1PTd+rJ3ZcAsgmaJ8ZfyYG5mdr4Qsax/RIDK+xDVQXDpce60AMFXZpeQuyNjeQ
-	XACX1mey80F6EPW5kLy2a4DmN1B2raHWAamK6g/YJHUSoMCiCu2nVLpPmcYja6/oqAXFB97T2Nq
-	ECzn8Ft/SDrgxa9e7NeWWhMkesCY2xpK3uoa6apkoIWXwdObFjsy76HDukUFqepXcivIrg==
-X-Received: by 2002:a05:693c:62dc:b0:386:c960:278 with SMTP id 5a478bee46e88-38752154359mr7297186eec.17.1796540876258;
-        Sat, 05 Dec 2026 23:07:56 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9c1c:d617:9ac7:42d5])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm30352912eec.11.2026.12.05.23.07.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 23:07:55 -0800 (PST)
-Date: Sat, 05 Dec 2026 23:07:54 -0800
-Message-ID: <052097db57228acd881b7684032e7eb0@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Daniel Scally <djrscally@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	driver-core@lists.linux.dev,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 1/3] driver core: swnode: only release owned secondary software nodes
-In-Reply-To: <DND6ANHABYLV.2KXFHPR0YSA58@kernel.org>
-References: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com> <20261202-swnode-shared-primary-fix-v1-1-7ff23caaa1ed@gmail.com> <DND6ANHABYLV.2KXFHPR0YSA58@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fzKW9F0B
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id D35E0C026F4;
+	Sun,  6 Dec 2026 07:09:20 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 09A40604C0;
+	Sun,  6 Dec 2026 07:09:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 289A411EA179C;
+	Sun, 06 Dec 2026 08:09:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796540947; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=CA/QTXeQ77Arb1Ic4KXv5/fp7tebDw/2r/A4QZ7reAQ=;
+	b=fzKW9F0B/GQ8PZfMNwvC/q1N2TrQoRAf6rYyaFB62i1qkRAQXKZrTyG/GpDBc0YzfansQ7
+	Uq6jpJEyYjAhEOosek82Qlo+t1bD90XkYULJdPmhqc5CLzImQOcuAdrU3cP6lTGS+WELZr
+	qdz33hnaa8cx84qPzKKR6AXGhEhMFw7W0tKl6j6zlZtZMVbcdxJu2RJzO8FswPHuSsMRkv
+	xVb1dCPIwlB4vFgkAcpP6iNCHwBKF5NbIG4QPEeAyQRlxwElNO5+wAPJXpZvR6xQxDs1Rx
+	wbv+p/8RHEnhUAJavA9ZKYLGl1slFW4JccGstDE7v0V2S/sxo+6kQAiOHdVSIg==
+Message-ID: <33b49886-7cfb-47af-9e71-3014ba1b39cc@bootlin.com>
+Date: Sun, 6 Dec 2026 08:09:02 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,218 +62,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v1 1/1] r8169: disable EEE on RTL8168h/8111h
+To: Oleksij Rempel <o.rempel@pengutronix.de>, Andrew Lunn <andrew@lunn.ch>,
+ nic_swsd@realtek.com, Heiner Kallweit <hkallweit1@gmail.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Dennis Piecha <d.piecha@ymail.com>, stable@vger.kernel.org,
+ kernel@pengutronix.de, linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+References: <20260925071040.2137178-1-o.rempel@pengutronix.de>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20260925071040.2137178-1-o.rempel@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Danilo,
+Hi Oleskij, Dennis,
 
-On Sun, Dec 06, 2026 at 12:03:54AM +0100, Danilo Krummrich wrote:
-> On Thu Dec 3, 2026 at 2:34 AM CET, Dmitry Torokhov wrote:
-> > diff --git a/drivers/base/core.c b/drivers/base/core.c
-> > index 44f79f427b6b..673dc5941019 100644
-> > --- a/drivers/base/core.c
-> > +++ b/drivers/base/core.c
-> > @@ -5250,12 +5250,19 @@ void set_primary_fwnode(struct device *dev, struct fwnode_handle *fwnode)
-> >  		dev->fwnode = fwnode;
-> >  	} else {
-> >  		if (fwnode_is_primary(fn)) {
-> > -			dev->fwnode = fn->secondary;
-> > -
-> > -			/* Skip nullifying fn->secondary if the primary is shared */
-> > -			if (parent && fn == parent->fwnode)
-> > +			/*
-> > +			 * If the primary fwnode is shared with the parent and
-> > +			 * this device did not attach the secondary node, clear
-> > +			 * dev->fwnode without leaving it pointing to the
-> > +			 * parent's secondary node or modifying fn->secondary.
-> > +			 */
-> > +			if (parent && fn == parent->fwnode &&
-> > +			    !dev_swnode_added(dev)) {
-> > +				dev->fwnode = NULL;
-> >  				return;
-> > +			}
->
-> I think the Sashiko report [1] is valid (though it was present before this patch
-> as well).
->
-> I think we need to preserve the borrowed secondary when detaching a non-shared
-> primary, and ensure device release drops only references the device actually
-> owns.
->
-> [1] https://sashiko.dev/#/patchset/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed%40gmail.com
+On 9/25/26 09:10, Oleksij Rempel wrote:
+> Force EEE off on the RTL8168h/8111h (RTL_GIGA_MAC_VER_46) at PHY connect
+> with phy_disable_eee().
+> 
+> Commit 202fef9bbbf5 ("net: phy: realtek: fix EEE advertisement write on
+> the internal PHY MMD path") made EEE actually advertise on the generic
+> Realtek PHY; the write had been a no-op before. On the RTL8168h that
+> un-masks a latent defect: once EEE negotiates, RX silently stalls after
+> ~7-20 minutes. The carrier stays up, no counter or dmesg moves, and only
+> "ip link set down/up" recovers it; disabling EEE keeps the link stable.
+> 
+> Root-causing the RTL8168h LPI/RX path needs hardware not available now, so
+> disable EEE for this version. Use phy_disable_eee() rather than dropping
+> the version from rtl_supports_eee(): the latter also skips
+> rtl_enable_tx_lpi(), whose disable branch clears the MAC TX-LPI bits (ERI
+> 0x1b0[1:0]) on link up. rtl_hw_start_8168h_1() does not clear them (the
+> RTL8402/RTL8106e init does), so a warm reboot from an EEE-active state
+> could otherwise leave TX-LPI asserted while the PHY no longer negotiates
+> EEE. Keeping the version EEE-capable preserves that clear path. This also
+> covers the RTL8168M, which shares RTL_GIGA_MAC_VER_46.
 
-Right, I agree. set_primary_fwnode(dev, NULL) already preserves the
-borrowed secondary when "fn != parent->fwnode", so the gap is in
-platform_device_release() and i2c_unregister_device(), which call
-fwnode_handle_put(dev_fwnode(dev)) assuming
-device_remove_software_node() cleared any secondary node first.
+I recently got a bunch of quad-ports RTL8168h/8111h cards with the same version
+info that you report, and I'm using these to test EEE kselftests I'm planning
+to upstream next week.
 
-Before I send v2, which direction do you prefer?
+I tried to reproduce this issue with multiple peers :
+ - Intel i350 (igb driver)
+ - mvpp2 + marvell 88e1510 PHY
+ - mvneta + 88e6341 switch and its internal PHY
+ - mvneta + 88e6176 switch and its PHY
 
-1. Track borrowed dev->fwnode pointers with DEV_FLAG_FWNODE_BORROWED and
-   add device_put_fwnode() in a prep patch (diff below, against the
-   series base). This also covers ipu-bridge.c and mipi-disco-img.c,
-   which write primary->secondary directly without ERR_PTR(-ENODEV).
+I tested multiple loads: just pings, high-throughput tests with iperf3, mix of
+UDP + TCP +  random delays, this has been running for multiple hours each with
+this patch reverted, and I didn't reproduce any of these stalls.
 
-2. Move fwnode_is_primary() to include/linux/fwnode.h and guard the put:
+Any chance the original problem was on the link-partner side maybe ?
 
-	device_remove_software_node(dev);
-	fwnode = dev_fwnode(dev);
-	if (fwnode_is_primary(fwnode))
-		fwnode_handle_put(fwnode);
+What was the partner's HW (PHY + MAC) in that case, and what kind of traffic
+did you use to trigger that ?
 
-   Smaller diff, though ipu-bridge.c and mipi-disco-img.c stay exposed
-   until fixed separately. Those two can't set ERR_PTR(-ENODEV) ahead of
-   DEV_FLAG_SWNODE_ADDED, since fwnode_is_primary() returning true is
-   what keeps device_remove_software_node() from dropping their ref.
+It's not very urgent on my side, I have enough i350 ports to run the stmmac CI and
+the eee tests when they land, but TBH the realtek cards are cheaper, and if I could
+use these in my setup to test EEE that'd be awesome :)
 
-I lean toward option 1 since it makes ownership explicit instead of
-relying on ERR_PTR(-ENODEV). Longer term it may be worth reworking how
-primary and secondary fwnodes are stacked and refcounted, though that is
-beyond a stable fix.
+In the meantime, I'll keep running long tests with this patch reverted, see if I can
+reproduce that...
 
-Thanks.
+Maxime
 
--- 
-Dmitry
-
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index 44f79f427b6b..460dc2485160 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -5252,16 +5252,18 @@ void set_primary_fwnode(struct device *dev, struct fwnode_handle *fwnode)
- 		if (fwnode_is_primary(fn)) {
- 			dev->fwnode = fn->secondary;
- 
--			/* Skip nullifying fn->secondary if the primary is shared */
--			if (parent && fn == parent->fwnode)
--				return;
--
--			/* Set fn->secondary = NULL, so fn remains the primary fwnode */
--			fn->secondary = NULL;
-+			/*
-+			 * Set fn->secondary = NULL so fn remains the primary
-+			 * fwnode, unless the primary is shared with the parent.
-+			 */
-+			if (!(parent && fn == parent->fwnode))
-+				fn->secondary = NULL;
- 		} else {
- 			dev->fwnode = NULL;
- 		}
- 	}
-+
-+	dev_assign_fwnode_borrowed(dev, dev->fwnode);
- }
- EXPORT_SYMBOL_GPL(set_primary_fwnode);
- 
-@@ -5279,10 +5281,12 @@ void set_secondary_fwnode(struct device *dev, struct fwnode_handle *fwnode)
- 	if (fwnode)
- 		fwnode->secondary = ERR_PTR(-ENODEV);
- 
--	if (fwnode_is_primary(dev->fwnode))
-+	if (fwnode_is_primary(dev->fwnode)) {
- 		dev->fwnode->secondary = fwnode;
--	else
-+	} else {
- 		dev->fwnode = fwnode;
-+		dev_assign_fwnode_borrowed(dev, fwnode);
-+	}
- }
- EXPORT_SYMBOL_GPL(set_secondary_fwnode);
- 
-@@ -5367,9 +5371,29 @@ void device_set_node(struct device *dev, struct fwnode_handle *fwnode)
- {
- 	dev->fwnode = fwnode;
- 	dev->of_node = to_of_node(fwnode);
-+	dev_clear_fwnode_borrowed(dev);
- }
- EXPORT_SYMBOL_GPL(device_set_node);
- 
-+/**
-+ * device_put_fwnode - Drop the reference to a device's firmware node.
-+ * @dev: Device whose firmware node reference is to be dropped.
-+ *
-+ * Release the firmware node reference held by @dev, matching the lookup
-+ * precedence of dev_fwnode(): if an OF node is attached, drop its reference
-+ * via of_node_put(); otherwise drop the reference to dev->fwnode unless it was
-+ * assigned as a borrowed reference via set_primary_fwnode() or
-+ * set_secondary_fwnode().
-+ */
-+void device_put_fwnode(struct device *dev)
-+{
-+	if (IS_ENABLED(CONFIG_OF) && dev->of_node)
-+		of_node_put(dev->of_node);
-+	else if (!dev_fwnode_borrowed(dev))
-+		fwnode_handle_put(dev->fwnode);
-+}
-+EXPORT_SYMBOL_GPL(device_put_fwnode);
-+
- /**
-  * get_dev_from_fwnode - Obtain a reference count of the struct device the
-  * struct fwnode_handle is associated with.
-diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-index 9317bb2ece2a..b71c8149a553 100644
---- a/drivers/base/platform.c
-+++ b/drivers/base/platform.c
-@@ -604,7 +604,7 @@ static void platform_device_release(struct device *dev)
- 	 * Must be done after device_remove_software_node() which may have
- 	 * freed a secondary firmware node and cleared the fwnode pointer.
- 	 */
--	fwnode_handle_put(dev_fwnode(dev));
-+	device_put_fwnode(dev);
- 
- 	kfree(pa->pdev.dev.platform_data);
- 	kfree(pa->pdev.mfd_cell);
-diff --git a/drivers/i2c/i2c-core-base.c b/drivers/i2c/i2c-core-base.c
-index 3f411a7ff592..55157e94e284 100644
---- a/drivers/i2c/i2c-core-base.c
-+++ b/drivers/i2c/i2c-core-base.c
-@@ -1071,7 +1071,7 @@ void i2c_unregister_device(struct i2c_client *client)
- 	 * Must be done after device_remove_software_node() which may have
- 	 * freed a secondary firmware node and cleared the fwnode pointer.
- 	 */
--	fwnode_handle_put(dev_fwnode(&client->dev));
-+	device_put_fwnode(&client->dev);
- 	device_unregister(&client->dev);
- }
- EXPORT_SYMBOL_GPL(i2c_unregister_device);
-diff --git a/include/linux/device.h b/include/linux/device.h
-index 6b082c638d45..5edb70d638e6 100644
---- a/include/linux/device.h
-+++ b/include/linux/device.h
-@@ -608,6 +608,10 @@ struct device_physical_location {
-  *		device and took a reference to the device's software node.
-  *		Indicates to software_node_notify_remove() that it should drop
-  *		the reference.
-+ * @DEV_FLAG_FWNODE_BORROWED: Set if dev->fwnode was assigned without taking a
-+ *		reference via set_primary_fwnode() or set_secondary_fwnode().
-+ *		Indicates to device_put_fwnode() that it should not drop a
-+ *		reference to dev->fwnode.
-  * @DEV_FLAG_COUNT: Number of defined struct_device_flags.
-  */
- enum struct_device_flags {
-@@ -622,6 +626,7 @@ enum struct_device_flags {
- 	DEV_FLAG_OFFLINE_DISABLED = 8,
- 	DEV_FLAG_OFFLINE = 9,
- 	DEV_FLAG_SWNODE_NOTIFIED = 10,
-+	DEV_FLAG_FWNODE_BORROWED = 11,
- 
- 	DEV_FLAG_COUNT
- };
-@@ -844,6 +849,7 @@ __create_dev_flag_accessors(of_node_reused, DEV_FLAG_OF_NODE_REUSED);
- __create_dev_flag_accessors(offline_disabled, DEV_FLAG_OFFLINE_DISABLED);
- __create_dev_flag_accessors(offline, DEV_FLAG_OFFLINE);
- __create_dev_flag_accessors(swnode_notified, DEV_FLAG_SWNODE_NOTIFIED);
-+__create_dev_flag_accessors(fwnode_borrowed, DEV_FLAG_FWNODE_BORROWED);
- 
- #undef __create_dev_flag_accessors
- 
-@@ -1283,6 +1289,7 @@ int device_online(struct device *dev);
- void set_primary_fwnode(struct device *dev, struct fwnode_handle *fwnode);
- void set_secondary_fwnode(struct device *dev, struct fwnode_handle *fwnode);
- void device_set_node(struct device *dev, struct fwnode_handle *fwnode);
-+void device_put_fwnode(struct device *dev);
- int device_add_of_node(struct device *dev, struct device_node *of_node);
- void device_remove_of_node(struct device *dev);
- void device_set_of_node_from_dev(struct device *dev, const struct device *dev2);
