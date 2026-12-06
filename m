@@ -1,66 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796560570;
-	b=plVSGvSZ4TrOI/ZPp4oBzuC8BvtNYznMNr8mok7ZQ+N3sGtxbBcCBbc+23LNh0DlGis6
-	 Ge7f3nKfab4CZ+RhQFmHpj6x/SyjBwpiJ/CdR3ObU+iSqUIsVcb5aXb8dAQJ7QxrGFH4e
-	 pw/BqCQWeL/9nuN/GwJzhJP8TT6/GF6ld41wqdQxgQvHF3AADyrhTenlrGMrCBHkeD0X4
-	 LgLv5zNLHw3Xg8VKQIOGIdRd0sZ6oOnORPu1eL75rC1Q1MCXtpM6yCLNm/HZ3SYIf3qbw
-	 oFHSu1XxwxyNZisEZHT+OrC3VDnkeU3z0l35PY2rBW0R0OmneMRn64UIKz94VdogMiw==
+	t=1796560572;
+	b=qdXZl9HtJsb3aj37x3FYRVHdT2Zm1wlZB3J8xUU88DB42iDZmSR7NqJH5w7vF9m/udYO
+	 Tso2Gr8au+cZd3VWqmrrEhmW7ztO73+2V/C93XdNVYvHRZGeaS0M+tDcABtIz8wWMIkk5
+	 SHHsuVw2uxkWI5Vyx1xjquzwGEjesJqe3/NvQqECdfQ7z5A87xWLuTMJY1l+/uRgoooVx
+	 9ZFss0GbzffXsJueFsOCQW18FJ+DTrRb5+BiX9nA41c4ct6hecc/Q0hrMCW/tasKiqqWx
+	 LA2tpE2ptQSfNy1JL8ukUfY7b7zbMzEapQe1zZlfx3iFLogqhoghgXndjxqQ+bmjkkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560570;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796560572;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=13X0O6EcTcutDfWcIay8MGJp03v3DNAsCVHyqgiEk5Q=;
-	b=SpjX+F4J4IffaxXfuFsDoGUwao+sdKI9CByib0x7pCinAbWacwsnKNtpK75aJCUCFnjG
-	 nFQsGROHpHp/3KFZc1bVj3BBf2m1/FjgxPC3VZCeaQJkSoQKzIoNkD6ReorNg2i39P+90
-	 YxSDRUrQn5QY4lLFGPElT/aGupnlgdEEmMiJm0PA5Obf6rvBzWorfbHJMedWwy29I9duu
-	 EMG7YaMdtnVqkC0LW61sseTi8j4mYS5tfC11JhsyZk3FZ/UTVOfg0lPSJupQPU93Fk+vA
-	 3DOLYW4MWqNXaDgS5MV3EB7qvjM4iE/5RNajJUGletyGZD6sGEXWcI5agHXVpGwYLWw==
+	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
+	b=VSct8t6K/952srpuGpRnbAFHezXvJzsKvfiqehhjsbi4n0yr/r1Zaf81D73RAzw4HRwl
+	 dEsCMFtQW80wpSdYzpow2pFxi5Xjv6NJSuyTk2pI/qNWhzYXVXjpqaEhaTa6fdpNoEL0J
+	 P6awPunDViichxWHRNNBgwNHCO2arO6kk05Pi7qanJRoLvkmRQBvPaWwc9Y1jVQIOLrRP
+	 ueJU7JOEmbYnIeOWvndXWaHvQ9dOKduG0Qr4xRDmB6gqwYq14IhSd+Nv3xOblk+jOs6c/
+	 frWgmVZ3NeOseUjGVKO8husmiVyW7KabN3nDuaOczqhXS2SDJv30qD7lqW86yCVNLrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Pf1tF+/v";
-	arc=none smtp.remote-ip=91.218.175.211
-Received: from mta0.migadu.com (out-211.mta0.migadu.com [91.218.175.211])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9571606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 12:36:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9571606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5536B606A33A;
+	Sun,  6 Dec 2026 12:36:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pf1tF+/v
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=dy4vcAvCXTB3skcR2rTopWeZ/THNQfVDz2YsYhGyOu8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796560566; v=1; x=1797165366;
- b=Pf1tF+/v3rjF4wpdJxyPTmScp22L3dSTlBMPpcoNTtKxVnLpe2XHkm9RORpblVAymMXw6gaI
- uejvLLUN6JTfsXm4/mO5i840w4FAPBtVYq4xI4Q5o8ZmsfnnyNDfYcYFmJZ/CJSdM0A9nPLsF+m
- ClKDrn4B5HLaT+KzonoJbj9M=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id db4020b640e3ce6e;
-	Sun, 06 Dec 2026 12:36:06 +0000
-X-Mizu-Trace-ID: db4020b640e3ce6e
-X-Migadu-Flow: FLOW_OUT
-Date: Sun, 6 Dec 2026 20:35:54 +0800
-From: Peng Fan <peng.fan@linux.dev>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH] virtio: reset the device when probe fails
-Message-ID: <axVWql_egNtrrjaU@fedora>
-References: <20261205-virtio-reset-v1-1-c2203390b005@nxp.com>
- <20261205073228-mutt-send-email-mst@kernel.org>
- <axVA3PHCzLGm7jux@fedora>
- <20261206062620-mutt-send-email-mst@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FCBB1F00A17;
+	Sun,  6 Dec 2026 12:36:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796560572;
+	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=waxDaA0D1n74FNUCl1gBXCrfWuf09t23ckpt75sBaZmy1+EE2Z63qzxSYwLRSybNm
+	 AfU5X0I63z5sE1ai+veby/XzP7ZFHuWds4ljNUWfOISh2CeNRaO2ns7hk1MNgBgWJ0
+	 HSmge/V3zy2eXvHaN1HKHkbk7N41JpL2dmT+Duz4=
+Date: Sun, 6 Dec 2026 21:36:07 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
+ driver binding
+Message-ID: <2026120645-lash-matchbox-0008@gregkh>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <2026120528-unsigned-carnage-fa75@gregkh>
+ <20261205065417.GC31440@unreal>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,194 +103,66 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261206062620-mutt-send-email-mst@kernel.org>
+In-Reply-To: <20261205065417.GC31440@unreal>
 
-Hi Michael,
+On Sat, Dec 05, 2026 at 08:54:17AM +0200, Leon Romanovsky wrote:
+> On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
+> > On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
+> > > Device trust policies need to precede driver setup, including manual
+> > > attachment, so userspace can authorize devices before they operate.
+> > > 
+> > > This series introduces device trust policy, authorization, and lifetime
+> > > commitment. Authorization does not reconfigure ATS capabilities or replace
+> > > IOMMU domains selected during discovery and further ATS and IOMMU integration
+> > > will follow in a separate series.
+> > > 
+> > > The table below tries to summarize the possible kernel command line
+> > > options and system behavior after that:
+> > 
+> > <snip>
+> > 
+> > As many/most of these patches (or at least the start of the series),
+> > deal with USB locking issues, let me go take those patches now, through
+> > the USB tree, so that you can build on top of them for later releases.
+> > That way we can get this work into 7.5-rc1 and then we can go and argue
+> > policy and naming and the like for the rest of the series, and you
+> > aren't having to juggle USB stuff around.
+> > 
+> > Sound good?  I can make you a named/tagged branch for this as well
+> > (which I probably should anyway...)
+> 
+> Sounds good. I'll need a named branch so I can rebase the series and resend it
+> before then. We are still at v7.4-rc5, with approximately four weeks until
+> v7.5-rc1. I'm sure we'll receive comments by then.
+> 
+> It would be great if you could take patches 1 through 20, excluding patch 19:
+>       wifi: mac80211_hwsim: lock device for manual driver binding
+>       Bluetooth: btusb: Fix MediaTek ISO claim locking
+>       USB: Lock interfaces during manual driver binding
+>       USB: serial: Register USB drivers with their owning module
+>       USB: Reject claims of DT-disabled interfaces
+>       USB: Reject usbfs connect requests for unregistered interfaces
+>       USB: Release interface claims according to binding state
+>       USB: Reject claims after interface registration failure
+>       ALSA: usb-audio: Release interface claims when probe fails
+>       USB: Pin modules for unregistered interface claims
+>       USB: Add helpers to release unpublished interface claims
+>       USB: Unwind interface claims after registration or binding failure
+>       PNP: Attach card devices through the driver core
+>       cdx: Propagate DMA configuration errors
+>       driver core: Report deferred probes through sysfs drivers_probe
+>       driver core: Add a compatibility API for manual driver attachment
+>       Input: gameport - use the compatibility driver attachment API
+>       Input: serio - use the compatibility driver attachment API
+>       USB: Drain usbfs when a device is unregistered
+> 
+> Note that patch 19 is excluded from this list. I’ll need to send it separately
+> to trigger netdev CI, as PHY has many corner cases:
+>       net: phy: Use the compatibility driver attachment API
+> 
+> If it helps, I can prepare a proper PR for you.
 
-On Sun, Dec 06, 2026 at 06:33:58AM -0500, Michael S. Tsirkin wrote:
->On Sun, Dec 06, 2026 at 07:02:52PM +0800, Peng Fan wrote:
->> On Sat, Dec 05, 2026 at 07:35:04AM -0500, Michael S. Tsirkin wrote:
->> >On Sat, Dec 05, 2026 at 06:27:26PM +0800, Peng Fan wrote:
->> >> From: Peng Fan <peng.fan@nxp.com>
->> >> 
->> >> A driver probe can fail after the transport has already enabled the
->> >> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
->> >> modern delete path does not clear it, so a failed probe leaves the queues
->> >> enabled. Because register_virtio_device()'s reset is not repeated on a
->> >> later sysfs bind,
->> >
->> >what is a sysfs bind?
->> 
->> It is something below:
->> ret = writef("/sys/bus/virtio/drivers/virtio_probe_test/bind", "%s\n", dev);
->
->why are you trying to do this?
+A proper emailed set of patches would be great, saves me from having to
+hack up just the ones to apply here, thanks!
 
-For example after virtio-input driver probe fails, the driver and device are not
-bound. User could write device name to 'bind' to trigger probe again.
-
->
->> >
->> >> setup_vq() then rejects the still-enabled queue and the
->> >> device can never be bound again.
->> >> 
->> >> Reset the device in virtio_dev_probe()'s error path before marking it
->> >> FAILED, so a failed probe leaves the device in a clean state for rebind.
->> >> 
->> >> Signed-off-by: Peng Fan <peng.fan@nxp.com>
->> >> ---
->> >> A driver probe can fail after the transport has already enabled the
->> >> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
->> >> modern delete path does not clear it, so a failed probe leaves the queues
->> >> enabled. Because register_virtio_device()'s reset is not repeated on a
->> >> later sysfs bind,
->> >> setup_vq() then rejects the still-enabled queue and the
->> >> device can never be bound again.
->> >> Reset the device in virtio_dev_probe()'s error path before marking it
->> >> FAILED, so a failed probe leaves the device in a clean state for rebind.
->> >
->> >why is this repeated?
->> 
->> Hope I not missunderstand. If you are asking a repeated reset,
->
->I am asking why did you repeat the same message twice in the commit log.
-
-Sorry. I use b4 to manage the patch, I intented to put more info in cover-
-letter (mainly the test code) with some background info, so the commit message
-was duplicated in cover-letter.
-
-I will drop that.
-
->
->> the reset in
->> register_virtio_device() happens only when the virtio device is first registered:
->> /* in register_virtio_device() */
->> virtio_reset_device(dev);
->> ...
->> device_add(&dev->dev);   /* triggers the initial probe */
->> 
->> A later sysfs bind does not re-run register_virtio_device(); it goes through
->> driver_probe_device() -> virtio_dev_probe() only. So if the first probe failed
->> after virtio_find_vqs() left queue_enable set, the next bind has no reset to
->> clear it.
->> 
->> The added reset is only in virtio_dev_probe()’s error path, so it is not on
->> the normal bind path and not repeated per bind - it runs once when a probe
->> fails. Successful probes are unchanged.
->> 
->> Maybe the commit message wording is confusing.
->> 
->> BTW: Sashiko reported an issue in current patch, I think I may need to update
->> patch as below(not tested):
->> 
->> --- a/drivers/virtio/virtio.c
->> +++ b/drivers/virtio/virtio.c
->> @@ -274,6 +274,21 @@ static int virtio_dev_probe(struct device *_d)
->>  	u64 device_features;
->>  	u64 driver_features;
->>  	u64 driver_features_legacy;
->> +	unsigned int status;
->> +
->> +	/*
->> +	 * Driver initialisation must start from a freshly reset, acknowledged
->> +	 * device. A previous probe may have failed and
->> +	 * left VIRTIO_CONFIG_S_FAILED set: FAILED is sticky, only a reset
->> +	 * clears it. The device may also have been unbound without being
->> +	 * reset. Start over in both cases -- the reset additionally clears
->> +	 * any queue_enable left behind by the failed probe.
->> +	 */
->> +	status = dev->config->get_status(dev);
->> +	if (status != VIRTIO_CONFIG_S_ACKNOWLEDGE) {
->> +		virtio_reset_device(dev);
->> +		virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
->> +	}
->>  
->>  	/* We have a driver! */
->>  	virtio_add_status(dev, VIRTIO_CONFIG_S_DRIVER);
->
->This adds an extra status read on data path.
-
-virtio_dev_probe() is the probe/bind path. it runs once per device bind.
-The function already does several config accesses, so I think one additional
-get_status() read is negligible. Or I may miss-understand something?
-
-Thanks
-Peng
-
->
->> @@ -362,6 +377,18 @@ static int virtio_dev_probe(struct device *_d)
->>  	return 0;
->>  
->>  err:
->> +	/*
->> +	 * Reset the device so a failed probe does not leave enabled queues
->> +	 * behind (virtio-pci queue_enable can only be cleared by reset),
->> +	 * which would otherwise make a later rebind fail in setup_vq().
->> +	 */
->> +	virtio_reset_device(dev);
->> +	/*
->> +	 * Status is 0 after the reset: re-acknowledge before flagging the
->> +	 * failure, otherwise the status field jumps straight from 0 to
->> +	 * FAILED and the next probe has to build on an unacknowledged,
->> +	 * failed device.  Same order as virtio_device_restore_priv().
->> +	 */
->> +	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
->>  	virtio_add_status(dev, VIRTIO_CONFIG_S_FAILED);
->>  	return err;
->>  }
->> 
->> >
->> >> 
->> >> My test code as below, two parts: a test ko, and a userspace program.
->> >> 
->> >> ---------------Driver-------------------------
->> >> // SPDX-License-Identifier: GPL-2.0
->> >> 
->> >> static bool fail_first = true;
->> >> 
->> >> static int vpt_probe(struct virtio_device *vdev)
->> >> {
->> >> 	struct virtqueue_info info = {
->> >> 		.name = "vptest",
->> >> 		.callback = NULL,
->> >> 	};
->> >> 	struct virtqueue *vq;
->> >> 	int ret;
->> >> 
->> >> 	ret = virtio_find_vqs(vdev, 1, &vq, &info, NULL);
->> >> 	if (ret) {
->> >> 		pr_err("VTTEST find_vqs failed: %d\n", ret);
->> >> 		return ret;
->> >> 	}
->> >> 
->> >> 	virtio_device_ready(vdev);
->> >
->> >This is the bug, is it not?  If you call virtio_device_ready you must
->> >reset?
->> 
->> ah, right. That test hook was only a minimal trigger for the core error path,
->> not a model of correct driver behavior, so I've dropped it.
->> 
->> A real path in virtio_input:
->> 
->> err = virtinput_init_vqs(vi);        /* find_vqs(): queue_enable = 1 */
->> ...
->> vi->idev = input_allocate_device();  /* can fail */
->> if (!vi->idev) {
->>     err = -ENOMEM;
->>     goto err_input_alloc;
->> }
->> ...
->> err_input_alloc:
->>     vdev->config->del_vqs(vdev);     /* no reset */
->> 
->> On modern virtio-pci, del_vqs() does not clear queue_enable, so a later bind
->> fails in setup_vq().
->> 
->> I replaced my test with a failslab reproducer that fails
->> input_allocate_device() in the real virtio_input driver.
->> 
->> Hope it is clear now.
->> 
->> Thanks
->> Peng
+greg k-h
