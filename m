@@ -1,71 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525405;
-	b=nescG5+dwuTCZRzZbdFYvVcK1xMts8J00qaXG0qZWInJqdQOMOSD+A1qSepIHzNc4t+l
-	 2MpKLZRfpSt0uI9CxEVCtQKZzwjTAG5UopDXo1uFANGoK+t0YlnnojmlZHxdiO+3aiQFw
-	 MMy9CejMGgIoFkHev+W4o0r7+T41WCoD4ejCE4O375PAjwOif63tPNKL15wt4h8d+nWse
-	 M8zSYClRuCSRTQeBJTbtBOcB19lQ/VDiGl/bhIFmLxcj43VX4DGrYRbLKrZuei79eW/ri
-	 GFrH96bKYeXR78tcT++YkuIJj9uAj/q3omPcnd/ydS4UXBPd9lpj6yOYcsjI/M7/2VA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525405;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MJJvj+J2OHdP+1A6+nW1uwzhO0t16N+gDcElYJl1cWg=;
-	b=briqOd8XloW4U51E5TSlOPajpFcxxqpFNUkF1OvcuPrAKeZdE9/86ObGYxAo4TwT4Sov
-	 YAkXYxUc9KumDJQJa99nYhn1ajbBSzSiu4W63r3aJOz+YGH/S3B0fuNsmh77DDxxPk4kM
-	 i6DTalIjGyhL46VkgrwmrhwC5YibfLkUoOLR+h1vJSIPphepyWU0cJEjGfb8xJVyXCkay
-	 YFEm+9oxIrSjw6C1Oq/hSqoEK/LBJKkm1+/ZyIwFCs3Ns9ZNttIGIfBiMWoKfMK+vC9cV
-	 MWQOxsuBXaiBo0e5+F8NaLZJ+7Fj5X/iqSz/xkxZ0Vi5NLh4wtxr444lo+q/uGftXcA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jOPR1MRg;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796525417;
+	b=25wDJoOrFJnSmT20tfPFooLZisvbNrAC7oxRVlI3Wsfiqu6yM7pqBp82T2Bzm9B8+3i2
+	 p4rvq0CU5d+/ZTPvhzJ/sOt8Ae/h0A35jpp2WTTMxYLN527tDm7ahxaIQxc8BZJ3hwWQk
+	 BcNniJDclAnHwnDZMLKh80FSIXO5UDhUsnXrFym0itDw3C4Et5nVtjlTaIFRNLwqP3gEx
+	 ZwA6BbHK2RkqAZGMdzmRkHmgMT4ktWPngUzqkB/bI2pXM2/W9SZWo28xojDBdSyfnbky9
+	 eIQ2eZMgrUYxZB8/jSJpxTonG9cCzhE85h8h55tE1lHcH+7mEdTHlGuCms7VqOJjsxQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525417;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=HcTqAax+gCn00W10V/f33TPs4rgpGq3vCnyr75pIliw=;
+	b=urZyzoYjvYFXpDk5Jm9IsycWz/9c4sAo9o3eGYKFK6mt6g1l5bPoVVIwt2d1rjLFOENY
+	 BSIGWW93IrVD/9n5a7rNAsWJan/Y2Foff94WFVtZrQCoObIWeVY1CkoxeDjbC8dfRUssy
+	 GUxNtBdfdVh+MJd1QhMe/+e/PLvrI/k3GfqrgBSBm/BINiVasoWXrksdxn9je8rKedDhp
+	 a1BtNji5Jq7E2BjrKuprNaEHN/cOqy8P2UekbtVtDHg5D6FMJ0IIf4ya2gDG1T0gO8JLm
+	 /LupX2iFIysUYqOvj5HfSxC3dppmSAhqyhVHxbnHlhJ+CecF3WYvVlTpCQe8xgeO16w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=O2rMOPtK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.13
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010013.outbound.protection.outlook.com [52.101.46.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176F0606A31F;
-	Sun,  6 Dec 2026 02:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 176F0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99DAB606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 02:50:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99DAB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jOPR1MRg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id; bh=MJJvj+J2OHdP+1A
-	6+nW1uwzhO0t16N+gDcElYJl1cWg=; b=jOPR1MRgyASxtIkntaKOP6+y5NtiFep
-	LLW9K3hXWBiQpDnJT9QoIXtWFqRC5CIKC+xdqa8mSazCP07FRzDmpzymtqpf/mMQ
-	wO2DUfxSW/x90LXbTC1Lddbsd0yZtn5AX2CzD4KFMuAMOvUaOHahEyKrjJn28+yw
-	VYmMluRbnfeU=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wCHZiM6zRRr1GHwMg--.48864S2;
-	Sun, 06 Dec 2026 10:49:31 +0800 (CST)
-From: Zunyi Hu <roberhu001@163.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Zunyi Hu <roberhu001@163.com>
-Subject: [PATCH v3 2/2] arm: dts: sunxi: Add AiLian MR-DHV3 board with SPI NAND
-Date: Sun,  6 Dec 2026 10:49:27 +0800
-Message-Id: <20261206024927.8895-1-roberhu001@163.com>
-X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20261206024158.31959-1-roberhu001@163.com>
-References: <20261206024158.31959-1-roberhu001@163.com>
-X-CM-TRANSID:_____wCHZiM6zRRr1GHwMg--.48864S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFWUuFy8Kw4xur47urW7Jwb_yoWrAr47pa
-	nrurZ5Gws5Wr15K343WFyxAF15Jr1ktFWFyr1DCFyxCrsFqa4qgrWktrZ8Cr13GrWDXw4a
-	vF93uryDtFs0qaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUUhL8UUUUU=
-X-CM-SenderInfo: purev2tkxqiii6rwjhhfrp/xtbC5xth-GsUzTtengAA3o
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=O2rMOPtK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=R/tSgdgBjM/sDJreypPAH703rIbfl9yGuCLCjMWoDvu83QVwq5VR7yyBTYO9vVVmCSjUWyhCi8uIIcG4DzYPQl0DnQ+ReamypAHZL6uM3tv715bzFKkSwGClp+5dr+u1c9DUhlBzw9g0MYoiC5wgcZkW9FLN0o7+OrCXD+lXf5QPqx3duQ5xnduVSitizwbvTK+Q66GuJS5fYJgKAUxLhVmKiOv4v1rxBjGAO7eq5t+Ec5IjCGzIwiEa2D2YnHujqK8juVkmXKSsAg/eDb9lBTrpypluKWzZigu2eAmn2mXgkOWLw8hqLwMajSFHM6N0PBeXnatiCNH9iuH0g5ndag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HcTqAax+gCn00W10V/f33TPs4rgpGq3vCnyr75pIliw=;
+ b=jwUrgu/ZEfP/iFwTWENKo/BZWefGez0D8XD/BjERO69oVRHos7nml0kteb4Tk1r87aH1M//PJiQfo/EHM8rWyGTNhyI5Dz2MGPzbmHjHzGI2FOCqxHzA6jVVdlsC6E24O3DHquG0CfQBf19gd89c/OiQti9Xx4MeU0ETQretIKfd2MgtEonS9vjlWQf1G+PFStEgD/RNZJ+H0HfFC1ZtNRe1mFL4QnesJzuIe2PN4GmKIJr1VVZMEenJwGpMkta9RCYqiVQ5lbJ/FocklwEHI+Yik7pIL4Twu42Wdpswd1AQuTawlkUXPixepeN5vpNnl67Dd8XWKdNGk8lgcHnxMw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HcTqAax+gCn00W10V/f33TPs4rgpGq3vCnyr75pIliw=;
+ b=O2rMOPtKUFYQRWx4bl5qtqGSC309u/qlfoZPvLRxN/Hjt2OcX1/E8S/d+3G6LA6HMEv7bL6xcY4zEsVdqDqLfd8+DoMCgt6zU+bYEYSB0PIN/cs23V/tqe00l1kAYvs+pJJfCTbTw1UWPcZbdqG+qCmFaz+a7jGvreihkzuBVYA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from FT1PR12MB155092.namprd12.prod.outlook.com
+ (2603:10b6:170:3d::20) by CH2PR12MB4312.namprd12.prod.outlook.com
+ (2603:10b6:610:af::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sun, 6 Dec
+ 2026 02:50:13 +0000
+Received: from FT1PR12MB155092.namprd12.prod.outlook.com
+ ([fe80::22f5:3f1a:b201:15a4]) by FT1PR12MB155092.namprd12.prod.outlook.com
+ ([fe80::22f5:3f1a:b201:15a4%4]) with mapi id 15.21.0688.013; Sun, 6 Dec 2026
+ 02:50:13 +0000
+Message-ID: <c5d8f69e-1d2a-4169-876f-6cd8b8740c29@amd.com>
+Date: Sat, 5 Dec 2026 18:50:11 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 2/7] x86/apic: Add an SVSM APIC driver
+To: Tom Lendacky <thomas.lendacky@amd.com>, x86@kernel.org
+Cc: LKML <linux-kernel@vger.kernel.org>, ardb@kernel.org
+References: <cover.1793926736.git.huibo.wang@amd.com>
+ <c8889d168ee6ed808cd96b461446a1e0f0114755.1793926736.git.huibo.wang@amd.com>
+ <65f8c473-8931-4e94-9d03-29175ade5fbd@amd.com>
+Content-Language: en-US
+From: Melody Wang <huibo.wang@amd.com>
+In-Reply-To: <65f8c473-8931-4e94-9d03-29175ade5fbd@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR03CA0186.namprd03.prod.outlook.com
+ (2603:10b6:a03:2ef::11) To FT1PR12MB155092.namprd12.prod.outlook.com
+ (2603:10b6:170:3d::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,173 +96,134 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: FT1PR12MB155092:EE_|CH2PR12MB4312:EE_
+X-MS-Office365-Filtering-Correlation-Id: c9c546b5-fc64-4348-9390-08df5343a689
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|11063799006|4143699003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	820CHz0M9NT4ns1gBpGgyGkObjy2JCkJak/zDnMBu0u5AUnGeeU8E4gsX2wQCcu9SaME4g69UnETRxyZLcXCC9Xo0eNTxRS2dAkowCPeVyWaGM2lVVr6n44eviCFET+xnpdUCZqhmAC3tPsAdjpvEl+8KI6ORAy40LrluihQfdqAm0q3FkmNRelKLVEcxUcERn3T8lTIGYXaLKD93Y9FBrC97LV90dBUyDR3a+/7ITnaPCpQTLqDupEIMX+dRE+n9HBnFyVnk4DlgLs2jRlasNAdYvQyoe+1jjiQdlyVLNdzA6zb6Dnkp9Cn5ygKkc8pRDOiyMXZh9yHDAPgTN+UkrHFN9jjvZfDyqgBt+H6Ho5zr7bryTQg4/a/DMIKmu/DFwt4FFYypiK7cmf2YbUAl7UEsGV3MM3rXG42iKJhwK83l5XrpjwKMqNSw8YxcZblEc46kwBVZMzzevp2hGZvG9k8uteGOBHQF2M71VbIPOK8rs7o2b0gDzAAj6ldTwznlMccSde8is7RLZWpEXjGbCdvRiYOs8mMYIrwUgr8hfDYiYhqBEHFFsf6fOgjGgSYWk/aWit0OzaB2iySfw9tXsNoYkZ1l4UBfwsjoCzN90oHq8mPQHtexNSb6SsBKKXJ1X5CKVZeYCdLM/3dVKwRVHqo3SsDf+VhMWLzbAYke2M=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:FT1PR12MB155092.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RlVZUlVMWTV0QmdvWVV2VklYUzRWalV0Q3RGbW9QS1VhVkZ3NTAvWlYwZXY2?=
+ =?utf-8?B?WW1wVndjVGk2L3NKZWlhKzdrTWd2enY4NmVzeWMzZERqSFJLSmlrN1dHZHFI?=
+ =?utf-8?B?Y0JuVVBreC9wdHo1SmZjc05Ha0I1bzhUWUdVdlBnK0RMZWtKTVFGYlo1Y0dj?=
+ =?utf-8?B?UEpFWDNIWFVoajBLU0I3eXJ1dXY2QzJ6ZnN6MStNL0wvMWVRbTdxTGx6eU90?=
+ =?utf-8?B?WEpHbzJTRlZzRmdnYk05RU51Y2V0ci9rOE5QOWdjWkhsODgyU1ZJL09HV0tB?=
+ =?utf-8?B?WWk4aytsUS9lRFMwaE10ZzF5OXBNckpLeHBCYzg5M2tOY0xEYUdRWkJaTkJm?=
+ =?utf-8?B?bU5xeEE3RmM1NjQxa3pLMUZMZGVydFc1eTYxdzUvRS9DUTEzRk9CWnNBSnRm?=
+ =?utf-8?B?ZW5NdkxZTEw4NXY4VFM4N0FBdERJbEJCbzk0dk5JcGdvT2NGMVR5NUt5ZnRB?=
+ =?utf-8?B?eSttdlA4OXcwdm1zb1JaS1RHeFdINU1RL0hHVTBCb3Z1ZEdxTGFaa2RDamEr?=
+ =?utf-8?B?L0pZQ2dBSFB6SHVCeU5ENmZpS3lSTlJZVGRGU1d5UjZsbjRMWk0yUFowRWcv?=
+ =?utf-8?B?aW1tZ3ljOHhEUFo4Yy9HR1R5OG1ObStjS3lEbjVQREhnQUhPbHoyeTZSZWgx?=
+ =?utf-8?B?Z1cvMFIzNVh5OEsva1c4ZTZnYk1LRHd1M09JRzRLNGdxUGtYMlBYOElnZVFX?=
+ =?utf-8?B?N0pTV0xmcjdnUmZwOFFKR1hsckRSa0d2RCtOVGdtbDBvKytiNzZweGNDdDll?=
+ =?utf-8?B?RTEwNmZ5YVMzQllvZmRPK2tteEtkb1BjTjd4cXNLQmo0V2luOVV2ZmE0UEZR?=
+ =?utf-8?B?QjVKTzlWdzM0ZURVRFFhNDk0eHNzNUxpT1MzdG5kUElMdmw0SFMzNTJvSGJa?=
+ =?utf-8?B?NVRUOEJLK2VPZVlBa2k5Smc1eUo5NFR5Wkd6NFBRNXlVTWtNTngwbHNZNm0z?=
+ =?utf-8?B?aEFiZWk3dnkzS2thZW5wVjlHNlZSOTFwQ1lrUTJaOHBxTG5JQk9IbjJsaEtm?=
+ =?utf-8?B?NGZmQmEzWDBneXdQa3JZeXVOVSsxeWk4akpTSWl4VEFtN0FsSnpnUjk1NmpL?=
+ =?utf-8?B?cnlZR3R6NnlKaFJ2aXBWSkhWWXpXeXhUKzhPYUdmV0t4MXpCYnJibXpqVmRV?=
+ =?utf-8?B?S1RRY1J3WjJrZjV5TWJMSldRS0hpTjJRb2ZWYmRuOTBQU3BYaXo0VFhMS1Ft?=
+ =?utf-8?B?cEpQMXZxZDE3WU9RbnEvWnVRUFc4aEViV05vTEZZU0tBOEJiVnI1dHNZaGhC?=
+ =?utf-8?B?bUx6VElwSS92eTB4NVk4ZzB0aHVSdFFSTEhJRmk4TndwQzdqcU1Ba2gwTmJw?=
+ =?utf-8?B?ZWVTQ3M4S2EzMi9JZXBLWFVnRVJ2RnAvZGFOZmtwQURCRjRVTkpCRWNCQkJo?=
+ =?utf-8?B?bjdrbUNLck5OMUJydTVaUGNoQkEvM0RhVUVnNUpoemdKRXM0N0lMcUdtdVNU?=
+ =?utf-8?B?dVdNUkI4ekcrbkg2d3EwOE9kUVVHUVIxdmRGNHhkWk9HVFJleHVEclZzdGox?=
+ =?utf-8?B?YzhYUjZUUEkxTEJ6TTVycXFZY3M3ZDM4cWZQbGdnTlJ6UWdHekhRTmxlaGV6?=
+ =?utf-8?B?K0IxREgyRWNGUkIwY0t2allIOHJXNGF6WHpVd1ZCNzBvSW5ta3ZVQjY0R3pP?=
+ =?utf-8?B?V010Ry9vWUtjMnBxSUQxUFFNN1hQKytuQW9Galh6dnFUS0V6NTJSUmVPWFFu?=
+ =?utf-8?B?YTdtamxYS093MDZpc3F3L2Rid2lFdW1helZqVW12VVFSZHZqbEhma0RwcTBl?=
+ =?utf-8?B?SUxFeFowRTJ6N3RpeW1Tay9IaFY1bGM0NWVQMmhuSmd6T3Z5V2l5czNYbVY0?=
+ =?utf-8?B?aldpaW15VDVvRmd3bGFHZ0Y5VVRRMVIxWG9lN2VnM0tmZk9KTVQwUnIvVzVo?=
+ =?utf-8?B?NVQvRWR3MHRqYzNJWW5EdmdCaExuSjhGRXROd1E4elZhZXYvcmcwMWhtbks5?=
+ =?utf-8?B?Uzl5MHB3a1B3anVsK2lLMGVlVWlWRkozSVJXVnBsd1p1VWJZN2VxTThSZGlW?=
+ =?utf-8?B?VDFQd2ZRcktUZzhsck9RSDFKUmdxd2l1bm83ZVdLdGUvcWdVWXAzRFh2MytU?=
+ =?utf-8?B?QUFIYk5vZVNjbDVRZkFhVWpqcmkwUHN5ZmdzVTJ5dDVVenJzZitPUFZnZkJC?=
+ =?utf-8?B?eHpHNHlxMWNVUi9UYXhDUCt2Ymlsd0IrMXlPRGt0TkhDSERFVEhOOVAwZXpN?=
+ =?utf-8?B?Um8vRThNUXZxa0tBQjZkTTBmSVRTNUlpQ2hmZDlHaDR6TmFDZ2Q1N0VPb2dY?=
+ =?utf-8?B?UjJ1SmhlR2ZXQTRjNzNZand1eUlXQVRyTC9wQ3RhN0hQcEYzczBTR0NhL3I1?=
+ =?utf-8?Q?5EKgowBYf7jcPnUpM7?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c9c546b5-fc64-4348-9390-08df5343a689
+X-MS-Exchange-CrossTenant-AuthSource: FT1PR12MB155092.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 02:50:13.3733
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2aE62tPQQzhZJcm3+ZGk/Ez8BYMcd/nnhZHki1ATGfnwxUOLOwuuQs4/HcKnlTex5aXvN4Cwb9P6cjqJsHqUMw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4312
 
-The MR-DHV3 V1.0 is a commercial Allwinner V3s OEM/B2B board used in
-China. PCB silkscreen reads "MR-DHV3_V1.0".
+Hi Tom,
 
-Hardware details from the board:
-- SoC (U1): Allwinner V3s (R4054BB 2741), 24 MHz (Y1), 32.768 kHz (X1)
-- SPI NAND (U6): Winbond 25N01GVZEIG (W25N01GV, 1 Gbit) on SPI0
-- Console (J12): RX0 / TX0 / GND (UART0)
-- USB audio (U11): C-Media CM108B hardwired to USB-DP/DN (mic + line-out)
+On 11/20/26 12:47 PM, Tom Lendacky wrote:
+>> +
+>> +static int svsm_apic_probe(void)
+>> +{
+>> +	if (!cc_platform_has(CC_ATTR_SNP_ALTERNATE_INJECTION)) {
+>> +		return 0;
+>> +	} else {
+> 
+> No need for an else here if the "if" above has a return.
+> 
+>> +		if (!snp_vmpl) {
+>> +			pr_err("Alternate Injection in VMPL0 impossible. Terminating.\n");
+>> +			goto terminate;
+>> +		}
+>> +	}
+>> +
+>> +	if (!x2apic_mode) {
+>> +		pr_err("Alternate Injection in non x2APIC mode impossible. Terminating.\n");
+>> +		goto terminate;
+>> +	}
+>> +
+>> +	pr_info("Alternate Injection SVSM APIC enabled\n");
+>> +
+>> +	return 1;
+>> +
+>> +terminate:
+>> +	sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_ALT_INJ_FAIL);
+> 
+> Should you come up with individual fail codes for each of the above?
+>
+It seems too many fail codes for Alternate Injection itself while there 
+are only 255 values total.
 
-Enable UART0, MMC0, EMAC, USB host (ehci/ohci), and describe fixed MTD
-partitions for boot0, U-Boot, kernel and rootfs.
+>> +static u64 __svsm_apic_icr_rw(u32 low, u32 id, bool write)
+>> +{
+>> +	struct svsm_call call = {};
+>> +	const char *call_reg_str;
+>> +	unsigned int call_reg;
+>> +	u32 reg;
+>> +	int ret;
+>> +
+>> +	reg = APIC_ICR;
+>> +
+>> +	call_reg = write ? SVSM_APIC_WRITE_REGISTER
+>> +			 : SVSM_APIC_READ_REGISTER;
+>> +
+>> +	call_reg_str = write ? "SVSM_APIC_WRITE_REGISTER"
+>> +			     : "SVSM_APIC_READ_REGISTER";
+> 
+> You only use call_reg and call_reg_str in one place each, no need to
+> create variables.
 
-Signed-off-by: Zunyi Hu <roberhu001@163.com>
----
-Changes in v3:
-- USB host for onboard CM108B; enable ehci/ohci; drop ID GPIO
-- Board-local fixed vcc3v3 instead of sunxi-common-regulators.dtsi
-- Drop redundant mmc1 disabled override; sort nodes
+Sure.
 
- arch/arm/boot/dts/allwinner/Makefile          |   1 +
- .../boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts  | 124 ++++++++++++++++++
- 2 files changed, 125 insertions(+)
- create mode 100644 arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts
+>> +	
+>> +	.get_apic_id			= svsm_apic_get_apic_id,
+> 
+> Should this just use x2apic_get_apic_id ?
 
-diff --git a/arch/arm/boot/dts/allwinner/Makefile b/arch/arm/boot/dts/allwinner/Makefile
-index 75b2b6a2f7a6..35582b0d8277 100644
---- a/arch/arm/boot/dts/allwinner/Makefile
-+++ b/arch/arm/boot/dts/allwinner/Makefile
-@@ -273,6 +273,7 @@ dtb-$(CONFIG_MACH_SUN8I) += \
- 	sun8i-v3s-anbernic-rg-nano.dtb \
- 	sun8i-v3s-licheepi-zero.dtb \
- 	sun8i-v3s-licheepi-zero-dock.dtb \
-+	sun8i-v3s-mr-dhv3.dtb \
- 	sun8i-v3s-netcube-kumquat.dtb \
- 	sun8i-v40-bananapi-m2-berry.dtb
- sun8i-h2-plus-orangepi-zero-interface-board-dtbs += \
-diff --git a/arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts b/arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts
-new file mode 100644
-index 000000000000..0b8c57f8cf94
---- /dev/null
-+++ b/arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts
-@@ -0,0 +1,124 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (C) 2026 Zunyi Hu <roberhu001@163.com>
-+ *
-+ * Device Tree for MR-DHV3 V1.0 (Allwinner V3s network phone).
-+ * Onboard SPI NAND is Winbond W25N01G on SPI0 (PC0-PC3).
-+ * USB-DP/DN go to a fixed C-Media CM108B USB audio codec (mic + line-out).
-+ */
-+
-+/dts-v1/;
-+#include "sun8i-v3s.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "AiLian MR-DHV3 V1.0";
-+	compatible = "ailian,mr-dhv3", "allwinner,sun8i-v3s";
-+
-+	aliases {
-+		serial0 = &uart0;
-+		ethernet0 = &emac;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led-run {
-+			gpios = <&pio 6 3 GPIO_ACTIVE_HIGH>; /* PG3 */
-+			linux,default-trigger = "heartbeat";
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_HEARTBEAT;
-+		};
-+	};
-+
-+	reg_vcc3v3: regulator-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc3v3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+	};
-+};
-+
-+&emac {
-+	status = "okay";
-+};
-+
-+&ehci {
-+	status = "okay";
-+};
-+
-+&mmc0 {
-+	broken-cd;
-+	bus-width = <4>;
-+	vmmc-supply = <&reg_vcc3v3>;
-+	status = "okay";
-+};
-+
-+&ohci {
-+	status = "okay";
-+};
-+
-+/*
-+ * W25N01G 1 Gbit SPI NAND on SPI0 (PC0-PC3). Standard 4-wire SPI only;
-+ * the V3s SPI0 pinmux does not expose IO2/IO3 for quad mode.
-+ */
-+&spi0 {
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "spi-nand";
-+		reg = <0>;
-+		spi-max-frequency = <48000000>;
-+
-+		partitions {
-+			compatible = "fixed-partitions";
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+
-+			partition@0 {
-+				label = "boot0";
-+				reg = <0x0 0x200000>;
-+			};
-+
-+			partition@200000 {
-+				label = "uboot";
-+				reg = <0x200000 0x200000>;
-+			};
-+
-+			partition@400000 {
-+				label = "kernel";
-+				reg = <0x400000 0x800000>;
-+			};
-+
-+			partition@c00000 {
-+				label = "rootfs";
-+				reg = <0xc00000 0x7400000>;
-+			};
-+		};
-+	};
-+};
-+
-+&uart0 {
-+	pinctrl-0 = <&uart0_pb_pins>;
-+	pinctrl-names = "default";
-+	status = "okay";
-+};
-+
-+/*
-+ * Host-only: USB-DP/DN are hardwired to onboard CM108B (U11), not an OTG
-+ * connector. Enable ehci/ohci so the USB audio device can enumerate.
-+ */
-+&usb_otg {
-+	dr_mode = "host";
-+	status = "okay";
-+};
-+
-+&usbphy {
-+	status = "okay";
-+};
--- 
-2.17.1
+Sure.
+
+Thanks,
+Melody
 
