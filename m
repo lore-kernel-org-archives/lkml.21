@@ -1,94 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796571900;
-	b=e6L4mqyboeFzp5vX0g1pHC+BKEM1HjgZmy2w831Ooxx4rMreWSQ7pbzFVIezYfbksGrp
-	 /8GcqzXzeKPKNdV6YCyzEw4THomgrzNeI+cLbZW9MktsoC3hVDrfoUj3tUDiUDLYfr3Gw
-	 9o1ALFcLSoZzVpKqfTQ7v2lAfDK2JPSs+s1qTljgJMcUC9j/5lacm9v4ZXFmAC5bnxKJQ
-	 TEzktFIpUa4lVmfn7rMvaJ4EyAwRtEuD8dcyZuzQhPWqkWTgacGswaB394clfrbyvGP68
-	 /zO/kw8iIyqvTMq+56yYWOEwCFf8OwbScRXwu+dUIe7KIvYdvDDfuHsmMzKcI5dg/gg==
+	t=1796571932;
+	b=M8RudsqtjiVB/TUHOerOJPdBtIXfPUizgZ6mrnV/EO9XBA4t0+E6AkzvRB65j3ejvq10
+	 M+K1Uyn2IfEWWagKFEJQH66R/pN5NqltKiYUvD9lu/5U2Raqt/D2ethfl0GmV23R8kwI+
+	 WqgKwNN2MgMcjxZJUynTR9Yu5fPEI2UKvrbVFH4ZjQY53nKuBfNiqsOEi5f2YPEESYDMi
+	 hUm3wi/sMDU7Ma1AJ5c9h+bvx4F/wjw60kjBq0cA1vrBteL69nwwusGr0ZChl5fxFeXGK
+	 fmRuzzFDTlZ+COwO/oZ/tJ6vt756h7bpua5sTEOkP7eDGdeNKI5l40itrNL1hms73mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796571900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796571932;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=T9701khzLNqynQxFkPY4WLQ4QT2eZlmgWNhIpw+BkIw=;
-	b=sn+d8w95GWjq7VAhl2u76fvgiL1xZHTN1gCOKgq6B6GGGg/3gPgnzLzohQvXf672gwf9
-	 4RAE4v1SCel9C+NbgUmRurepiLtlfmBFaoS7amHShm6xHGnXSMn+Uo0WGhRuv2PSN8ErW
-	 jSqhaTyykpsAN4gdcTSNwpScn2oeGYvu+cTtUlKj8AN+YONurIp301+LevMgq/DLt0Aea
-	 X7tOJyRS9pTrIhvMQ0I2M3gyVSOSTiGQbAKLG6YymTxm/oXKWi3psPikPnfCsAcTsprjk
-	 kDJCVxfYElv9deBFeTYwsMMZt05Y19B8eY/psEd8zBlBRQl2FTsvHH7Syt2AjFSA8uA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=fFcaW9gUqlDtu1c7VFjX6sHDhKI8J9SbqxcGFtaPsE0=;
+	b=tRfYMMTn7alaVy1InTceF3Yjkdua7KRhfK3WTyPVE5aehcHj+TYFbSfmN0Ac3raLuYc7
+	 mJrqxM0t379UMT+f0Ipx3xyuMpkHXMv+x2rFsAqXe/Z+N36THbzx7eSUjpZoyYBqtjhuz
+	 h0BpvtSaf4PbRAe57iwPHKKn8Opze//WVdncZ4RO5QNV/qZCuOHqO/ACBwAn9L+0+rLoD
+	 WgRppPJLfCysDHcpBsyWMz/owSNJLvXhCd+VxgcmpWGgAR3cHHHO1bSgZne5nRzu8wbEC
+	 u5E0c7IU8TU6C7m01V6i6VjB1pDrU8vA+QbWUw6H+z+wsmQCKM4mDWk3QNWKE1z0N/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=j3b2aGhJ;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m0eaXikS;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47425606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 15:45:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47425606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A69BA606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 15:45:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A69BA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=j3b2aGhJ
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5626647eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 07:45:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m0eaXikS
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-498f5fa5103so1602368f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 07:45:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796571899; x=1797176699; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T9701khzLNqynQxFkPY4WLQ4QT2eZlmgWNhIpw+BkIw=;
-        b=j3b2aGhJ1V7cR0szKTx/V4nqgQ3GLr8UYFL9dIvOXk1+0szTWrovMy+Z5OnWf0gcU5
-         +tzezsIY+6/q2rCZZ7QDMpw+sk+gn/BryvAdvtI8KE75uLSHPpODN1RUvHQzUGuufp6c
-         U6dUXd5Jp90btpaRvh1OzZznhG48PPGT2giGk=
+        d=gmail.com; s=20260707; t=1796571930; x=1797176730; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fFcaW9gUqlDtu1c7VFjX6sHDhKI8J9SbqxcGFtaPsE0=;
+        b=m0eaXikSHCniFx8c+rO0g+L7b14ik30y+3mmaZNxq2MoTOx//meeGkBZ0Qfq1+hITv
+         8DmAitzDGIDSGETUQPqxzdJhtXJyD5zCmjNTc1UjIeJA9YH3WdJiHYniKGnog2DHCV7E
+         dOoxP32nhO6Br1TP38GcKYo7mk0V2uvtbxHUwNlCF4qIE0LblwQwfIawh4zQ+sKfrvO/
+         mcS04TpW6x+61LBiBJSvyhnHpSyF1fl8VXQf7rBnpSiiVhElZxdggK+yowhAD0ZdAZu7
+         aZov1aXMvgnP++dgzcZQr/iVyWHfGnknNS+xpSb6eYm8T8L5VcxcX6UhHyyTEWssLs0r
+         OYLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796571899; x=1797176699;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T9701khzLNqynQxFkPY4WLQ4QT2eZlmgWNhIpw+BkIw=;
-        b=EhJow0UcfUOf5fPpF8Oaf3+19lxWoDCnwyWcgQ8nWJ6T56dDnWTUBwk5FM0yvI3q7S
-         0jtgyRWL831KfXNQF/XCtzj2Cf2gWokivB772c3kOwvBwwDW0rRW7SvBdeprXCWXYJkv
-         HIcQWx1xozLP6mxTXimo4KWVO9Q9Fkab8goBCLV0LzGk9Qf0X/eVGokNEyk5lqgs4lbt
-         N5M9VyZreJZU80dCAj4OqjE56BJLN59volipanmCDWMdjkesD+kyfYc4LZe/46Q0fTTM
-         Jvbdxgfd7oSB4Ixe19JBkx8tscxXiWYUaVBd7SOuAI4DhVPk8HWVOMgmu5AslyjWPMjz
-         BC5g==
-X-Forwarded-Encrypted: i=1; AL+hErEz59qP3T+ZWbrcCnUPoptxMDwC+js8CQXTQXAajpDA9WS3Q1GUP1d0uiZWkZzmEgTF6skCt9CxbCziNQQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLKuy/zx2ma9MPxk7Ywrx+UziFy0TIe8bw3SFiAmDtcylfpoNr
-	RKMOabLLBUhg1B7kZ6P59JhTgnATJuD3Dyy1scXX8WddwklH/NUgL2PCjyZceTdtnmU=
-X-Gm-Gg: AZFdTZfmb6tiWymUnyas4JNlo+fMDvp/hPw34cFrq2aaGNHqNv1Uvzt0i2oEwrviLxn
-	/BkDum+DhYpnTwkCmO7vZ/sRkCN/XDBVKJFHqm+iwAgvtibUQk9F8rL1DzwKqybkiGE/HhJWtvE
-	P/Fwur1tLbfofyVqv77uW8jhLpDQ/3Sn1uhJ3mMDgeHJeAzntNcKEUoKa5BIW2ufxZ98okfxO2l
-	MZwJJLnJ5i+oUJAgmmFVMOu0FdwBPW90YS1ICHx9oFqvGIeIoAjCXo33YTAWILI60L4HKNF6Pqx
-	vMYQhbi/rJF5avxfGjTgN/y2jm0rg4R3IW2M25p23LvdaN1axvsWKBBRv46i1e8fCORXicBADNa
-	D7DOgWLAnGRLo70GsqUJhMGxW0PFP6zgfYNcvIfePOVzCGVBK1edOCmZole18l9AX9MZ9hANvOn
-	IggQfe4sVtoNdU9bjOteY0Xw0hyUu1y4xMnGHA6se7DSlHnGVdBOQeQnO6PRn88eW+dBXY6SM1b
-	8zyjf2SoMUPjx8cBXoKsbCvffRQWyfbq15L48Gklgh4vkWfnHbbIuwselveBdnPHDFoYR1lJ8fQ
-	gHys52Sn/3UEKlfOvFUJ43TUFtnxZMOYMKhau1yCuGr+J2UNZ2G77M/mSrntRZgCyVC32ExaIWj
-	olsVsk2LwGYdQ7B1QwY3eINCr2q8r0r0tXwCqtkiqZ9B01vXr1TK78LbBKtTtlGNN
-X-Received: by 2002:a05:7301:6197:10b0:389:9e26:4c7e with SMTP id 5a478bee46e88-3899e265424mr72870eec.11.1796571899314;
-        Sun, 06 Dec 2026 07:44:59 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm35352210eec.19.2026.12.06.07.44.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 07:44:58 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Carlos Maiolino <cem@kernel.org>,
-	linux-xfs@vger.kernel.org
-Cc: "Darrick J . Wong" <djwong@kernel.org>,
-	Weiming Shi <bestswngs@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] xfs: check the length of a log item's first region in recovery
-Date: Sun,  6 Dec 2026 21:14:54 +0530
-Message-Id: <20261206154454.1541994-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <xfs-log-item-short-region.20261206@iiitd.ac.in>
-References: <xfs-log-item-short-region.20261206@iiitd.ac.in>
+        d=1e100.net; s=20260707; t=1796571930; x=1797176730;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fFcaW9gUqlDtu1c7VFjX6sHDhKI8J9SbqxcGFtaPsE0=;
+        b=D2iWHqDz5FRttebYT+KUT603pyRCFdLJB8k9f9s+sZwuEZ6MlCiK1eOs71UraaxDfm
+         X2/a4jsF+xaRRVTj3EtMbOAHN1Lhd1/mb6w9SA38J3HW6HnPF6RNHcIexyARfvWmJxSV
+         6EGTAEroxGwowh/U8+jN8iCNOdG4qtsgiH6uwnlVV/f+FPwcNYYu44SCuddl1Xmc/q74
+         k9YEig05SlJOzMopcTSClrTr3xAyujWRm5o/xK1s/yuhqCt80Ce199ljyWMr7DAsdIOU
+         yJbxtSwZ+qOV1VCmaHpQXJW9S8L/sy5eMnocfA5hz4nKPlP+1toV8HlBs0uzCDW4TcQy
+         SxOw==
+X-Gm-Message-State: AB4q+uFR2XXrbvjxtoRNr7WxFBEaXmsOATwQPg8NxcImWdBZmRLhyv9d
+	oejbF/8Zf/pGnYZMygeDLpZUGQvFqWzKz/yy1XO/l2ugR7mi4NHlF3it
+X-Gm-Gg: AZFdTZdcI9QL/ZIky43/ixGN1j0vO/xGU0SBLSctSZ/jRVYuLwMZ3fVD6ltXS4Vt9jg
+	G+n9CwkgAXZLueFYdfijE9f0vmjH2a5HcRPGiP9wfaDnlIw8m4EWiD/lUG+M1H2B/M1/IhKzaio
+	uUK4f07GJdehISdg5a1oeOoELjV4H9488yQuwjzIH4+Gk79M8nLoc8P6awM524XIUQH6ZfwcpRC
+	kZiCzAftUJvuJXnmd2PlTq5YunzZNk7Y6UBtVFfKYzJaeo1REoYSH9GOKRbv5WMrU8Ge1/ILbNO
+	c90Y4Jeid77DLAJ4c6JgcKxdUttn2Hbo39fYSiF8MBIdPFa/mqcgMU86OoaXYdPx7xRAM1X8NW8
+	ID/j1kl34yWoErE/s/WXso2yBEaN817Wn+gVyXIQqhTngcpqQDmGkW6SdgN6Zpehbs1ii9KfC6O
+	+XpXrFGjT+npDwn2Wyjpi1i2QdL5gw6mVXZ+FFXPFklBPxWKnGAEP4lD5AOEUjETzNDV2wbMOm0
+	1iQ/MTDE0DU8JxJPZKwpMNY0X32LI2geeyIz2DTpyQJKeL3jvIh6Qg0tKA1DPpHh13XLdE/2ZOE
+	ylHsf6RICz1cYgh5JAajh46vRMGlfmVKv2fq5xZJhvymePM2oWnuwQZJ3k1QMfEmxQMzyQjzXjs
+	=
+X-Received: by 2002:a05:6000:480f:b0:4b7:760c:71ac with SMTP id ffacd0b85a97d-4d1e8612016mr16380104f8f.24.1796571929896;
+        Sun, 06 Dec 2026 07:45:29 -0800 (PST)
+Received: from ?IPV6:2a0d:e487:419d:c934:db1f:58a0:980:8f76? ([2a0d:e487:419d:c934:db1f:58a0:980:8f76])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e0b0c9bsm18222113f8f.3.2026.12.06.07.45.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 07:45:29 -0800 (PST)
+Message-ID: <e6dc72fd-4ff2-43b8-8c98-f7e1f0d411e1@gmail.com>
+Date: Sun, 6 Dec 2026 16:45:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,91 +91,239 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [libc-coord] [PATCH v9 06/14] futex: Use the multi-robust list
+ infrastructure for current syscalls
+To: libc-coord@lists.openwall.com, =?UTF-8?Q?Andr=C3=A9_Almeida?=
+ <andrealmeid@igalia.com>, Ingo Molnar <mingo@redhat.com>,
+ Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>,
+ Davidlohr Bueso <dave@stgolabs.net>, Arnd Bergmann <arnd@arndb.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>,
+ Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-api@vger.kernel.org, kernel-dev@igalia.com
+References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
+ <20261204-tonyk-robust_futex-v9-6-743d68d488b5@igalia.com>
+Content-Language: en-US
+From: Gabriel Ravier <gabravier@gmail.com>
+In-Reply-To: <20261204-tonyk-robust_futex-v9-6-743d68d488b5@igalia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-xlog_recover_add_to_trans() reads the size field of the first region
-of each log item to size the item's region array, and ITEM_TYPE()
-reads the type field from the same region when the transaction
-commits.  Both fields are in the first 32 bits of every log item
-format, and the comment above the function relies on a region having
-both or neither, but nothing checks it: the region is copied into an
-allocation of its own length, and a crafted log can make it 1 to 3
-bytes long, leaving the size field partly or wholly past the end.
-Mounting such an image:
+On 12/4/26 5:15 PM, André Almeida wrote:
+> Use the multi-robust list infrastructure for the current system calls and
+> drop robust_list and robust_list32 from struct futex_sched_data, relying
+> solely on the robust_lists member. Make use of the reserved array positions
+> for the current system call and the compat entry point.
+> 
+> For the robust_list_clear_pending() functions, walk the array of robust
+> list heads checking which one, if any, matches the pop address.
+> 
+> Syscall set_robust_list() now can return -ENOMEM in case the allocation
+> fails.
+> 
+> Signed-off-by: André Almeida <andrealmeid@igalia.com>
+> ---
+>   include/linux/futex.h       |  4 ----
+>   include/linux/futex_types.h |  4 ----
+>   kernel/futex/core.c         | 58 +++++++++++++++++++++++++++++++--------------
+>   kernel/futex/syscalls.c     | 24 +++++++++++++++----
+>   4 files changed, 59 insertions(+), 31 deletions(-)
+> 
+> diff --git a/include/linux/futex.h b/include/linux/futex.h
+> index 0da95f94cfe9..75a83f262d1c 100644
+> --- a/include/linux/futex.h
+> +++ b/include/linux/futex.h
+> @@ -72,10 +72,6 @@ static inline void futex_init_task(struct task_struct *tsk)
+>   	INIT_LIST_HEAD(&tsk->futex.pi_state_list);
+>   	tsk->futex.state = FUTEX_STATE_OK;
+>   	mutex_init(&tsk->futex.exit_mutex);
+> -	tsk->futex.robust_list = NULL;
+> -#ifdef CONFIG_COMPAT
+> -	tsk->futex.robust_list32 = NULL;
+> -#endif
+>   	tsk->futex.robust_lists = NULL;
+>   }
+>   
+> diff --git a/include/linux/futex_types.h b/include/linux/futex_types.h
+> index 20123110c80d..a2b4ec0cb125 100644
+> --- a/include/linux/futex_types.h
+> +++ b/include/linux/futex_types.h
+> @@ -21,10 +21,6 @@ struct robust_list_head;
+>    * @state:		Futex handling state to handle exit races correctly
+>    */
+>   struct futex_sched_data {
+> -	struct robust_list_head __user		*robust_list;
+> -#ifdef CONFIG_COMPAT
+> -	struct robust_list_head32 __user *robust_list32;
+> -#endif
+>   	uintptr_t				*robust_lists;
+>   	struct list_head			pi_state_list;
+>   	struct futex_pi_state			*pi_state_cache;
+> diff --git a/kernel/futex/core.c b/kernel/futex/core.c
+> index d15906f3c80c..a0a391330408 100644
+> --- a/kernel/futex/core.c
+> +++ b/kernel/futex/core.c
+> @@ -1223,7 +1223,8 @@ static void exit_robust_list(struct task_struct *curr,
+>   
+>   static bool robust_list_clear_pending(unsigned long __user *pop)
+>   {
+> -	struct robust_list_head __user *head = current->futex.robust_list;
+> +	uintptr_t *rl = current->futex.robust_lists;
+> +	unsigned int i;
+>   
+>   	if (!put_user(0UL, pop))
+>   		return true;
+> @@ -1237,8 +1238,24 @@ static bool robust_list_clear_pending(unsigned long __user *pop)
+>   	 * task exits.  Better a few stale futexes than corrupted memory. But
+>   	 * that's mostly an academic exercise.
+>   	 */
+> -	if (pop == (unsigned long __user *)&head->list_op_pending)
+> -		current->futex.robust_list = NULL;
+> +	if (!rl)
+> +		return false;
+> +
+> +	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
+> +		struct robust_list_head __user *head;
+> +
+> +		if (!rl[i] || rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT)
+> +			continue;
+> +
+> +		head = (struct robust_list_head __user *)
+> +		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+> +
+> +		if (pop == (unsigned long __user *)&head->list_op_pending) {
+> +			rl[i] = (uintptr_t) NULL;
 
-  BUG: KASAN: slab-out-of-bounds in xlog_recover_add_to_trans+0xd6/0x570
-  Read of size 2 at addr ffff88801efef042 by task poc/9450
-   xlog_recover_add_to_trans (fs/xfs/xfs_log_recover.c:2225)
-   xlog_recovery_process_trans (fs/xfs/xfs_log_recover.c:2313)
-   xlog_recover_process_ophdr (fs/xfs/xfs_log_recover.c:2465)
-   ...
-   xfs_log_mount (fs/xfs/xfs_log.c:621)
-  The buggy address is located 0 bytes to the right of
-   allocated 2-byte region (kmalloc-8, xlog_recover_add_to_trans())
+Doesn't this (and all the other rl[i] accesses too) need 
+WRITE_ONCE/READ_ONCE to not be flagged by KCSAN?
 
-The kernel writes every region in whole 32-bit words and does not
-split one before its first word, so only a corrupt log has such a
-region.  Reject a first region shorter than the type and size fields
-before reading them, as commit 2094dab19d45 ("xfs: fail recovery on a
-committed log item with no regions") did for an item with no region.
-
-We found this with a syzkaller-based fuzzing harness driven by an AI tool.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Closes: https://lore.kernel.org/r/xfs-log-item-short-region.20261206@iiitd.ac.in/
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-Tested on ksmbd-for-next (d70570cf8003), whose fs/xfs is identical to
-mainline master (9437ee8b6cf6) and to xfs/for-next (ab1a77ab136c),
-where this applies as is; KASAN, the same config and image before and
-after.  A dirty log whose newest large record is rewritten to hold one
-ATTRI transaction, the item's first region cut short, the record CRC
-recomputed:
-
-  before   a first region of 1, 2 or 3 bytes: KASAN at :2225 in 7 of
-           7 runs (the fuzzer's three programs included)
-  after    no report in two boots that each ran all six programs; the
-           mount fails with EUCLEAN and the message added.  A 4-byte
-           region passes the check and the ATTRI handler rejects the
-           item for its length, as before
-  control  the region at its logged 40 bytes: both kernels replay the
-           item and mount
-
-This is the patch that our report on buffer log item regions,
-<xfs-log-buf-regions.20261206@iiitd.ac.in>, offered for this read.
-
- fs/xfs/xfs_log_recover.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
-index 457617979668..535cc4033749 100644
---- a/fs/xfs/xfs_log_recover.c
-+++ b/fs/xfs/xfs_log_recover.c
-@@ -2222,6 +2222,22 @@ xlog_recover_add_to_trans(
- 	}
- 
- 	if (item->ri_total == 0) {		/* first region to be added */
-+		/*
-+		 * The type and size of every log item format are its first 32
-+		 * bits (see above), and both are read from this region: the
-+		 * size just below, the type by ITEM_TYPE() when the transaction
-+		 * commits.  A region too short to hold them is corrupt.
-+		 */
-+		if (XFS_IS_CORRUPT(log->l_mp,
-+				   len < offsetofend(struct xfs_inode_log_format,
-+						     ilf_size))) {
-+			xfs_warn(log->l_mp,
-+				 "%s: log item format too short (%d bytes)",
-+				 __func__, len);
-+			kvfree(ptr);
-+			return -EFSCORRUPTED;
-+		}
-+
- 		if (in_f->ilf_size == 0 ||
- 		    in_f->ilf_size > XLOG_MAX_REGIONS_IN_ITEM) {
- 			xfs_warn(log->l_mp,
--- 
-2.34.1
+> +			break;
+> +		}
+> +	}
+> +
+>   	return false;
+>   }
+>   
+> @@ -1342,14 +1359,31 @@ static void exit_robust_list32(struct task_struct *curr,
+>   
+>   static bool robust_list_clear_pending32(u32 __user *pop)
+>   {
+> -	struct robust_list_head32 __user *head = current->futex.robust_list32;
+> +	uintptr_t *rl = current->futex.robust_lists;
+> +	unsigned int i;
+>   
+>   	if (!put_user(0U, pop))
+>   		return true;
+>   
+>   	/* See comment in robust_list_clear_pending(). */
+> -	if (pop == &head->list_op_pending)
+> -		current->futex.robust_list32 = NULL;
+> +	if (!rl)
+> +		return false;
+> +
+> +	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
+> +		struct robust_list_head32 __user *head;
+> +
+> +		if (!rl[i] || !(rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT))
+> +			continue;
+> +
+> +		head = (struct robust_list_head32 __user *)
+> +		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+> +
+> +		if (pop == (unsigned __user *)&head->list_op_pending) {
+> +			rl[i] = (uintptr_t) NULL;
+> +			break;
+> +		}
+> +	}
+> +
+>   	return false;
+>   }
+>   #else
+> @@ -1514,18 +1548,6 @@ static void futex_cleanup(struct task_struct *tsk)
+>   	if (unlikely(tsk->futex.robust_lists))
+>   		exit_robust_lists(tsk);
+>   
+> -	if (unlikely(tsk->futex.robust_list)) {
+> -		exit_robust_list(tsk, tsk->futex.robust_list);
+> -		tsk->futex.robust_list = NULL;
+> -	}
+> -
+> -#ifdef CONFIG_64BIT
+> -	if (unlikely(tsk->futex.robust_list32)) {
+> -		exit_robust_list32(tsk, tsk->futex.robust_list32);
+> -		tsk->futex.robust_list32 = NULL;
+> -	}
+> -#endif
+> -
+>   	if (unlikely(!list_empty(&tsk->futex.pi_state_list)))
+>   		exit_pi_state_list(tsk);
+>   }
+> diff --git a/kernel/futex/syscalls.c b/kernel/futex/syscalls.c
+> index 4a45bace75fc..8e7aec8fe03b 100644
+> --- a/kernel/futex/syscalls.c
+> +++ b/kernel/futex/syscalls.c
+> @@ -27,21 +27,31 @@
+>    */
+>   SYSCALL_DEFINE2(set_robust_list, struct robust_list_head __user *, head, size_t, len)
+>   {
+> +	uintptr_t *rl = futex_get_robust_lists();
+> +
+>   	/* The kernel knows only one size for now. */
+>   	if (unlikely(len != sizeof(*head)))
+>   		return -EINVAL;
+>   
+> -	current->futex.robust_list = head;
+> +	if (!rl)
+> +		return -ENOMEM;
+> +
+> +	rl[FUTEX_ROBUST_LIST2_NATIVE_IDX] = (uintptr_t)head;
+>   	return 0;
+>   }
+>   
+>   static inline void __user *futex_task_robust_list(struct task_struct *p, bool compat)
+>   {
+> +	uintptr_t *rl = p->futex.robust_lists;
+> +
+> +	if (!rl)
+> +		return NULL;
+> +
+>   #ifdef CONFIG_COMPAT
+>   	if (compat)
+> -		return p->futex.robust_list32;
+> +		return (void __user *)rl[FUTEX_ROBUST_LIST2_COMPAT_IDX];
+>   #endif
+> -	return p->futex.robust_list;
+> +	return (void __user *)rl[FUTEX_ROBUST_LIST2_NATIVE_IDX];
+>   }
+>   
+>   static void __user *futex_get_robust_list_common(int pid, bool compat)
+> @@ -76,7 +86,7 @@ static void __user *futex_get_robust_list_common(int pid, bool compat)
+>   	up_read(&p->signal->exec_update_lock);
+>   	put_task_struct(p);
+>   
+> -	return head;
+> +	return (void __user *)((uintptr_t) head & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+>   
+>   err_unlock:
+>   	up_read(&p->signal->exec_update_lock);
+> @@ -481,11 +491,15 @@ SYSCALL_DEFINE4(futex_requeue,
+>   COMPAT_SYSCALL_DEFINE2(set_robust_list, struct robust_list_head32 __user *, head,
+>   		       compat_size_t, len)
+>   {
+> +	uintptr_t *rl = futex_get_robust_lists();
+> +
+>   	if (unlikely(len != sizeof(*head)))
+>   		return -EINVAL;
+>   
+> -	current->futex.robust_list32 = head;
+> +	if (!rl)
+> +		return -ENOMEM;
+>   
+> +	rl[FUTEX_ROBUST_LIST2_COMPAT_IDX] = (uintptr_t)head | FUTEX_ROBUST_LIST2_ENTRY_32BIT;
+>   	return 0;
+>   }
+>   
+> 
 
