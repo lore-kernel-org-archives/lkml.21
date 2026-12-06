@@ -1,116 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796596147;
-	b=ut2p2supXUW79qs6meBPZFrxxh6u0qXI/CM3jiSnmfnZ+GcgOvp0BVlFBTjn2Y3n41ds
-	 UNfv91DId44aQJ19RlNMVXN89uc1ZT5bYM63aySLC3tbC+Bx2s6nzzjj6o8QGWqJSB0ni
-	 do2mmzXHy3n1DjPsR7TFBtc6i1Qw8KEZlgrYthDpInZNN8Dgph5DeuWF8cbvvGnCdSLUV
-	 OaF9hNThjncnPgpYZsLlhgRm8zv5pXw/XNVNQMhqYyybHYWrgCIB75Lv3MqjH49QIkTgx
-	 ya5ouaS0/synFBeTrBAWxXqafscJt9c6w2YLWLICGB1BFB0Wfr1kRRfBwrYH1nm++Zw==
+	t=1796596181;
+	b=gnqV2i5BNSc+aNTbV74LZG2kgsjIyk9rV6HxMF08LU+mVOEuVJsVG8VW57zRLpVmx7OS
+	 mfebpp6vr1XfFfSEYzxo9wRAJXoXfhVsL3KBH5YHpzlkIxY+86eoEmTamYTQw7Xor8o76
+	 BJq6YczKrnPCEn83h6jm2w5R6rz7LNTXJCexe+ZEmNhw1HTeDMtBLqhIRNR2NP3GYlHXR
+	 mx4pF8L58fqjUuLHChyReDzcBYEYFL7ICE2TYpL2ugQPK33WlZaBSRmax9epu+glIsMW5
+	 +UlHzfkjTAOrIGJoOCGtwxXFGcu1drrxNnjaEUWt28b2QadY9YDQ7zKs2ZBVx1b58EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596147;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9tu4hwCXbJXSh0zxCyRLAAuKjCuE8TKgpL9mWhK78pg=;
-	b=RAFoO7z1a7oSkK0b41hp1l8ByNICmMyr5ChudjuruTjTQkL/hfD4TVhZKnspXCUJazrb
-	 T09ek6GWd3lPvIeV+S6fA2QZwH/bCqjt/YRzRiBj8Ph0iguQ91pgwUQPUJB1udJEl7lpd
-	 f4AMzix2mTiGBOx3WatIc3qzGwrNjUfsv2fVGRh50+jbd/mMPYJX8YNDF8X4lst8ZATAa
-	 zrXicOHe4thnBwibC9eD6NkRvUseXC2Zg+yVor3M3BeVVuaA5vJqhUwvRl3pZvmiwNp5F
-	 w4+t0ZOG6GszuNlbNrL/s+2Ug5FcHynL2ewo0yC3rE7w8JsGcG2Yc8iQNEm7Qdm+5UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596181;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=+yntZbNtPVhKR08qECktwxwq5pZatnQmJlDRXVTbG/8=;
+	b=5HgktLtL4G1CmuyRD3xvvg0KmxZQ1BDCBpw8yfVHZxD0glsHWgCJuwEmZQ7R5Dc49WeQ
+	 0NvNvPzaylCg3Ou9fM5TFXQan1WAT9qKcFHTgUnrT3wcDcBXGgYE9fcPJ+nE1sA+JYDUw
+	 sCiMV7AyfG4hXL4p2cTAi48PPhFnKbsxpUWpzl6ayZ5Y137LSXJARRxySbE4Lb2U4NApK
+	 c7da0v98VC2vjDRU0W+ZBU5AaG57FgzCBh8rpdS/hlS5cGqjGK3C1sQRYuyq3sJBNYGDn
+	 DwQKBKM22smBvMB7yrh56HNUfT7ELZSk1iB8CP8Cxo+3QQeB71DdfvcJdnu3LIFdF/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBRrM0zP;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJhCdnjk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13884606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13884606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA989606A31F;
+	Sun,  6 Dec 2026 22:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBRrM0zP
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so16351895e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 14:29:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796596145; x=1797200945; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9tu4hwCXbJXSh0zxCyRLAAuKjCuE8TKgpL9mWhK78pg=;
-        b=kBRrM0zPG8yXN/XF6mGkWKAf0+/B/ViMG+vcVHoS2nqNiPUB/8Z1au1zSPNblQs8zD
-         kUfyhUTQurOmTtfGwMwl+mAoStErDkGYGQ3G4tb79jh3+BRWQmwbOuVNRYwIf+xDfxvH
-         FO51rcNaIK3uz45uOX55TTuASV/nuiJ5m8duyOYrSQe1J0Jk2RdWh/K/XSjG12RuIXtx
-         hY1d0/yDhKaOfby9jzrhtpIQGz+lkR6DKOI2Yk8RaJkd2/NgFBpcK+VM+k6XMJ6+SfTh
-         PiMS7fdul0Z6oeJcQpweJB3vu0a2gO440kERFtJd+bIKcU2vV7TbTUb6QClGeXr60qyi
-         PPGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796596145; x=1797200945;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9tu4hwCXbJXSh0zxCyRLAAuKjCuE8TKgpL9mWhK78pg=;
-        b=mL9IWVO292K3PosxaLvyFXEqaMljYc++Oe8eBBtyoRCH/1jqpc7VpBMsGhCCEJT6KA
-         6Gtt/2W5TZQOl22dZbsgOgRMoTUZMB7bfMb70ESBvePH9Dui7c68trYD1LAlnKXTrLH8
-         sWNZ87JJSUicRrTufAC7caQ8zpET4gJfRWJmzycajvUOEWYMOHiFLu4a9lpGma2kIN6X
-         NjcN+fahbPdAt0fjHDhlKErs2amBjFSEy/WxeAdgPiH7BiJHmRpjlU/CIxJKWQ0U/jSx
-         bkpmVTYw9SXK9QV/Zj06CYGBcHPuz9g1Qc/89pACpNV1B9O3QiPY+rIguivdXGntj7mW
-         LvWQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmWL+D4z/PPz9mRTLEfQ/mq1yM4QlDBnFUwtHXC4d4Kx4XT2eh8/UQyWRjNMTV3Uk3lcuwOmpCstQFni8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8NFCF4zqf+NVY7xx+rSBaCSBiz5vOxOt5OY33Utrg7bKaupgLf
-	mQgxh6YGWE9H2sh2C/f+qP0ZAqQgUeQIl8TEgv215CZxyGd3vfjKoefb
-X-Gm-Gg: AZFdTZcPDt74RlMDiZZ5XUR+tQBij0dIv6egUdaXTDER6lCZmj3oovsiKVw+FQDtGKb
-	YxQgX4XqXYAGnpRrK1LYqCg0jZbano6qFDh3rYeHLm7lW/WdAQvoZLNqnkYC8+VJINmRQLQW2lw
-	7HRYOUl5T3F1uacynAnXGo38ULJSS7uPs5y523z7J/XV1/hmy/JRQUQ6piQcAuX7jx10RhvM8BE
-	8j0wJrQ7WCCgE2UhQI8uAaLb8HWiCrHgYL4JeSAn/HfHrOFyS5yZkZ6MuPIeJOxVCgof443hRZA
-	ciL9+j6C2wvjRiITSMjup7WVsKmF7nlloOVq/uILcZ1LbPJKcaf5P+LF4UDqNf12BdUxFpch4sX
-	cs2gehZBFT5mBgeawVoM8P6c7LRdPP6H8anlmIidmKpoZ6NbQ0Gnu3N9LqkgKXpdw1ivK70oJ9f
-	ftcoY2tJjxI7aiDAAl6b9+GnssjMcHzqGikI97+0i4cjLMWKWo56+A/O/IAIg8RzraMEwIUrNDG
-	J+zOBMW8LfT3AIbrOeIAxXHvkD8wOepHl9NK2E+m0LPg1qyL5mCjxoAdsrsEdTZtqjmFnuHIqVO
-	nw65w8TpjEeG7CM0aRbl8nJ/u4JyGQDE74M4JqeBuuhQJGNfDq5ABCn8xOu3aNfAO1pyNk0wR5a
-	uHI7cuutTC5lOoBVenNR8Rqru2afwA4TALuR4cMY6VrL/xQ7f
-X-Received: by 2002:a7b:ce90:0:b0:4bb:68cc:7b94 with SMTP id 5b1f17b1804b1-4bbe1a09b5fmr183644765e9.18.1796596145166;
-        Sun, 06 Dec 2026 14:29:05 -0800 (PST)
-Received: from localhost (cmbg-18-b2-v4wan-177961-cust235.vm17.cable.virginm.net. [77.102.11.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e1a59a3sm19660482f8f.7.2026.12.06.14.29.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 14:29:03 -0800 (PST)
-Date: Sun, 6 Dec 2026 22:29:01 +0000
-From: Karim Manaouil <kmanaouil.dev@gmail.com>
-To: Daniel Byrne <daniel1.byrne@intel.com>
-Cc: Shivank Garg <shivankg@amd.com>, 
-	Ravi Jonnalagadda <ravis.opensrc@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Frank van der Linden <fvdl@google.com>, 
-	Teja Vojjala <tejavojjala@google.com>, Pravin Tamkhane <pravintamkhane@google.com>, 
-	Kinsey Ho <kinseyho@google.com>, Wei Xu <weixugc@google.com>, 
-	Matthew Wilcox <willy@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Vinod Koul <vkoul@kernel.org>, Bharata B Rao <bharata@amd.com>, SeongJae Park <sj@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Xuezheng Chu <xuezhengchu@huawei.com>, 
-	Yiannis Nikolakopoulos <yiannis@zptcorp.com>, Dave Hansen <dave.hansen@intel.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Rik van Riel <riel@surriel.com>, Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>, 
-	Fan Ni <nifan.cxl@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Nathan Lynch <nathan.lynch@amd.com>, Frank Li <Frank.li@nxp.com>, 
-	Dan Williams <djbw@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Mike Day <michael.day@amd.com>, dmaengine@vger.kernel.org, 
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>, Frank Li <Frank.Li@kernel.org>, 
-	Dave Jiang <dave.jiang@intel.com>
-Subject: Re: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy
- driver (dcbm)
-Message-ID: <o3xmy4vlnvij5zd7u3vbhnep5eiot3hwvsg5rgk4qxo376oiyc@ri4emqe6o2if>
-References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
- <20261201141259.2124188-5-daniel1.byrne@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJhCdnjk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E978E1F0092B;
+	Sun,  6 Dec 2026 22:29:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796596181;
+	bh=+yntZbNtPVhKR08qECktwxwq5pZatnQmJlDRXVTbG/8=;
+	h=From:To:Cc:Subject:Date;
+	b=GJhCdnjk2CxFppqQsJUOE/h0wlp9vOI+GRviBWyAC0RFzMdAwYX1n7prbQOZhpytq
+	 ZNHlN81CKYhXgUXMxE3aic3e/0EIQiMtzTeILEPDPtxf20/nDnA4m9nvSCVQpprqES
+	 Ri/qt4TyVI6MlfOtX4fnZl8DVJ0kp7OxHb00EFW2dJ+8S9Wmc4bxV+97ztdi7wAFsl
+	 vdvBb8MJ3piitLBDzuybc0WOYvcM5seubpasTB+1ZV7km2fs9eM9PBLKTU8kr74gbU
+	 PqLIwIQv4HvJXlUdXdFFQdJxGaiXquPf/77U0voiuFAKN9Izq9t2Em5xVSVdUvg9He
+	 nxGGHUpdWRfbQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/4] tracing: Roll back event flags and soft/trigger-mode refs on register failure
+Date: Mon, 07 Dec 2026 07:29:38 +0900
+Message-ID: <20261206215935.55714-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,531 +55,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201141259.2124188-5-daniel1.byrne@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Hi Daniel,
+Hi,
 
-Thank you for the patches.
+This series fixes flag and reference-count leaks in the event enable and
+trigger registration error paths when call->class->reg(call,
+TRACE_REG_REGISTER, file) fails (for example with -ENOMEM, -EBUSY, -ENOENT,
+or -ENOSPC), along with a missing release barrier when publishing
+trace_buffered_event to remote CPUs.
 
-Do you have some numbers with these patches? Preferably with a
-breakdown.
+Here is the previous version:
+ https://lore.kernel.org/all/20261206142805.70891-1-mhiramat@kernel.org/
 
-Patch 4/10 is very similar to my first offload attempt (which I didn't
-share here). In my personal experience, there were several performance
-issues with this DMAEngine API for large volumes of 4KiB pages.
+Changes in v3:
+- Rebased on trace-v7.4-rc5.
+- [3/4] Add a prerequisite patch publishing trace_buffered_event with
+  smp_store_release() and READ_ONCE()/WRITE_ONCE() for weakly-ordered
+  SMP architectures before deferring trace_buffered_event_enable().
 
-1) There are several allocations here which adds up to the latency.
-The sgtables and the descriptors, including dmaengine_prep_dma_memcpy()
-which allocates the struct dma_async_tx_descriptors and the submit which
-allocates the IDXD hardware descriptors.
+Without these fixes, a failed soft-mode or trigger registration leaves
+file->sm_ref, file->tm_ref, trace_buffered_event_ref, and event file
+flags leaked, allowing a subsequent trigger registration to bypass
+TRACE_REG_REGISTER via the refcount fast path and causing a
+use-after-free on trace_event_file when the trace instance is later
+removed.
 
-2) Completion is really inefficient as there are potentially several
-context switches involved.
+This is required for wprobe series.
 
-I tried to address them with a new implememtation that did two things:
+The series is split into four bisect-safe patches for clean stable
+backports:
+- [1/4] Clear EVENT_FILE_FL_RECORDED_CMD_BIT and
+  EVENT_FILE_FL_RECORDED_TGID_BIT when TRACE_REG_REGISTER fails in
+  __ftrace_event_enable_disable() (also affects non-soft-mode enables).
+- [2/4] Check the return value of trace_event_trigger_enable_disable()
+  in enable_eprobe() and roll back the eprobe trigger on failure.
+- [3/4] Publish per_cpu(trace_buffered_event, cpu) with
+  smp_store_release() and pair with READ_ONCE() / WRITE_ONCE() so remote
+  CPUs never observe an unzeroed ring_buffer_event header.
+- [4/4] Defer trace_buffered_event_enable() until after registration
+  succeeds, roll back soft-mode and trigger-mode refcounts/flags on
+  register failure, and update hist_trigger_enable() /
+  event_hist_trigger_parse() and enable_eprobe() so they do not
+  double-decrement tm_ref.
 
-1) Directly pass folio lists to the driver and collapse
-dma_async_tx_descriptors and the IDXD HW descriptors, or IOW, bypass
-the bridge. Directly allocate all the HW descriptors you need at once
-and directly fill up the DMA address fields.
+This series is based on trace-v7.4-rc5 (f19be31878d4).
 
-2) Polling instead of IRQ, but that required changing a bit the API.
+Thank you,
 
-I got much better numbers after that, but I never had the opportunity to
-finish the work and send something because I eventually lost access to a
-DSA-enabled machine.
+Masami Hiramatsu (Google) (4):
+  tracing: Clear RECORDED_CMD and RECORDED_TGID flags on register
+    failure
+  tracing/eprobe: Handle trace_event_trigger_enable_disable() failure in
+    enable_eprobe()
+  tracing: Publish trace_buffered_event with release barrier
+  tracing: Roll back soft-mode and trigger-mode refs on register failure
 
-I have attached my patch to this email. Please check the code and let me
-know what you think of this direction. Also Shivank could comment on that.
-Please beware this was very experimental code and very hand-written :)
+ kernel/trace/trace.c                | 17 ++++++++++++-----
+ kernel/trace/trace.h                |  4 ++--
+ kernel/trace/trace_eprobe.c         | 14 +++++++++++++-
+ kernel/trace/trace_events.c         | 26 ++++++++++++++++++--------
+ kernel/trace/trace_events_hist.c    | 28 +++++++++++++++-------------
+ kernel/trace/trace_events_trigger.c |  4 ++++
+ 6 files changed, 64 insertions(+), 29 deletions(-)
 
-Thanks
-Karim
 
--- >8 --
-From: Karim Manaouil <kmanaouil.dev@gmail.com>
-Date: Tue, 9 Jun 2026 03:52:02 +0100
-Subject: [PATCH] dmaengine: idxd: introduce accelerated folio-copy offload
-
-Signed-off-by: Karim Manaouil <kmanaouil.dev@gmail.com>
----
- drivers/dma/Kconfig          |   1 +
- drivers/dma/idxd/Makefile    |   2 +-
- drivers/dma/idxd/folio_dma.c | 370 +++++++++++++++++++++++++++++++++++
- drivers/dma/idxd/idxd.h      |   6 +
- drivers/dma/idxd/init.c      |   9 +
- 5 files changed, 387 insertions(+), 1 deletion(-)
- create mode 100644 drivers/dma/idxd/folio_dma.c
-
-diff --git a/drivers/dma/Kconfig b/drivers/dma/Kconfig
-index ae6a682c9f76..da9ddebe145a 100644
---- a/drivers/dma/Kconfig
-+++ b/drivers/dma/Kconfig
-@@ -306,6 +306,7 @@ config INTEL_IDXD
- 	depends on PCI_PASID
- 	depends on SBITMAP
- 	select DMA_ENGINE
-+	select MIGRATION_COPY_OFFLOAD
- 	help
- 	  Enable support for the Intel(R) data accelerators present
- 	  in Intel Xeon CPU.
-diff --git a/drivers/dma/idxd/Makefile b/drivers/dma/idxd/Makefile
-index 9ff9d7b87b64..18ce06af101a 100644
---- a/drivers/dma/idxd/Makefile
-+++ b/drivers/dma/idxd/Makefile
-@@ -4,7 +4,7 @@ obj-$(CONFIG_INTEL_IDXD_BUS) += idxd_bus.o
- idxd_bus-y := bus.o
- 
- obj-$(CONFIG_INTEL_IDXD) += idxd.o
--idxd-y := init.o irq.o device.o sysfs.o submit.o dma.o cdev.o debugfs.o defaults.o
-+idxd-y := init.o irq.o device.o sysfs.o submit.o dma.o folio_dma.o cdev.o debugfs.o defaults.o
- 
- idxd-$(CONFIG_INTEL_IDXD_PERFMON) += perfmon.o
- 
-diff --git a/drivers/dma/idxd/folio_dma.c b/drivers/dma/idxd/folio_dma.c
-new file mode 100644
-index 000000000000..7baeb160f3fd
---- /dev/null
-+++ b/drivers/dma/idxd/folio_dma.c
-@@ -0,0 +1,370 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Author: Karim Manaouil - k.manaouil@gmail.com
-+ *
-+ * Edinburgh, 2026
-+ *
-+ */
-+#include <asm/rdtsc.h>
-+#include <asm/tsc.h>
-+#include <linux/init.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/pci.h>
-+#include <linux/device.h>
-+#include <linux/io-64-nonatomic-lo-hi.h>
-+#include <linux/dma-direct.h>
-+#include <linux/dmaengine.h>
-+#include <linux/latency.h>
-+#include <uapi/linux/idxd.h>
-+#include <linux/migrate_copy_offload.h>
-+#include "registers.h"
-+#include "idxd.h"
-+
-+
-+/*
-+ * if IOMMU is in passthrough mode with cmdline having iommu.passthrough=1,
-+ * then we don't have to call dma_map_*().
-+ */
-+#define IOMMU_PT
-+
-+static bool idxd_migrator_enabled = false;
-+
-+static struct idxd_wq *wqs[MAX_NUMNODES];
-+static size_t nr_wqs;
-+
-+static DEFINE_MUTEX(idxd_lock);
-+
-+static inline void advance_list_head(struct list_head **head,
-+		unsigned int nr_pos)
-+{
-+	int i;
-+
-+	for (i = 0; i < nr_pos; i++)
-+		*head = (*head)->next;
-+}
-+
-+static struct idxd_desc *__get_desc(struct idxd_wq *wq, unsigned int idx,
-+		bool batch, int cpu)
-+{
-+	struct idxd_desc *descs = batch? wq->batch_descs: wq->descs;
-+	struct idxd_device *idxd = wq->idxd;
-+	struct idxd_desc *desc;
-+
-+	desc = &descs[idx];
-+	desc->cpu = cpu;
-+	desc->dma_completed = false;
-+
-+	if (device_pasid_enabled(idxd))
-+		desc->hw->pasid = idxd->pasid;
-+
-+	return desc;
-+}
-+
-+static inline dma_addr_t get_compl_addr(struct idxd_wq *wq,
-+		unsigned int idx, bool batch)
-+{
-+	dma_addr_t base = batch? wq->batch_compls_addr : wq->compls_addr;
-+	struct idxd_device *idxd = wq->idxd;
-+
-+	BUG_ON(!batch && idx >= wq->size);
-+	BUG_ON(batch && idx >= wq->num_batch_descs);
-+
-+	return base + idxd->data->compl_size * idx;
-+}
-+
-+/*
-+ * Only accepts multiples of 2 for now
-+ */
-+static noinline int submit_folios(struct idxd_wq *wq, struct list_head *dst_folios,
-+		struct list_head *src_folios, unsigned int len, bool batch)
-+{
-+	u32 flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR;
-+	struct folio *folio_src, *folio_dst;
-+	unsigned int batch_size, nr_descs;
-+	struct idxd_desc *descs;
-+	void __iomem *portal;
-+	struct device *dev;
-+	int i;
-+
-+	dev = &wq->idxd->pdev->dev;
-+	batch_size = min_t(unsigned int, wq->size, wq->max_batch_size);
-+
-+	folio_src = list_first_entry(src_folios, struct folio, lru);
-+	folio_dst = list_first_entry(dst_folios, struct folio, lru);
-+
-+	memset(wq->hw_descs, 0, sizeof(*wq->hw_descs) * len);
-+	memset(wq->compls, 0, sizeof(*wq->compls) * len);
-+
-+	/*
-+	 * Phase 1: prepare descriptors
-+	 */
-+	for (i = 0; i < len; i++) {
-+		struct idxd_desc *desc = __get_desc(wq, i, false, -1);
-+		struct dsa_hw_desc *hw_desc = desc->hw;
-+		dma_addr_t hwaddr_src, hwaddr_dst;
-+		dma_addr_t compl_addr;
-+
-+		BUG_ON(folio_size(folio_src) != folio_size(folio_dst));
-+#ifdef IOMMU_PT
-+		hwaddr_src = PFN_PHYS(folio_pfn(folio_src));
-+		hwaddr_dst = PFN_PHYS(folio_pfn(folio_dst));
-+#else
-+		hwaddr_src = dma_map_page(dev, &folio_src->page, 0,
-+					  folio_size(folio_src), DMA_TO_DEVICE);
-+		if (dma_mapping_error(dev, hwaddr_src))
-+			BUG();
-+		hwaddr_dst = dma_map_page(dev, &folio_dst->page, 0,
-+					  folio_size(folio_dst), DMA_FROM_DEVICE);
-+		if (dma_mapping_error(dev, hwaddr_dst))
-+			BUG();
-+#endif
-+		compl_addr = batch ? 0 : get_compl_addr(wq, i, false);
-+
-+		idxd_prep_desc_common(wq, hw_desc, DSA_OPCODE_MEMMOVE,
-+			      hwaddr_src, hwaddr_dst, folio_size(folio_src),
-+			      compl_addr, batch ? 0 : flags);
-+
-+		folio_src = list_next_entry(folio_src, lru);
-+		folio_dst = list_next_entry(folio_dst, lru);
-+	}
-+
-+	nr_descs = batch ? DIV_ROUND_UP(len, batch_size) : len;
-+
-+	if (batch) {
-+		dma_addr_t hw_descs_addr = wq->hw_descs_addr;
-+		unsigned int blen, nr_remaining = len;
-+
-+		memset(wq->hw_batch_descs, 0, sizeof(*wq->hw_batch_descs) * nr_descs);
-+		memset(wq->batch_compls, 0, sizeof(*wq->batch_compls) * nr_descs);
-+
-+		for (i = 0; i < nr_descs; i++) {
-+			struct idxd_desc *bdesc = __get_desc(wq, i, true, -1);
-+			struct dsa_hw_desc *hw_bdesc = bdesc->hw;
-+			dma_addr_t bcompl_addr = get_compl_addr(wq, i, true);
-+
-+			blen = min_t(unsigned int, batch_size, nr_remaining);
-+
-+			idxd_prep_batch_desc(wq, hw_bdesc, hw_descs_addr, blen,
-+					     bcompl_addr, flags);
-+
-+			hw_descs_addr += sizeof(struct dsa_hw_desc) * blen;
-+			nr_remaining -= blen;
-+		}
-+	}
-+
-+	/*
-+	 * Phase 2: submit descriptors
-+	 */
-+	descs = batch ? wq->batch_descs : wq->descs;
-+
-+	portal = idxd_wq_portal_addr(wq);
-+	/* Flush the writes before DMA for coherence */
-+	wmb();
-+	for (i = 0; i < nr_descs; i++) {
-+		struct idxd_desc *desc = &descs[i];
-+
-+		iosubmit_cmds512(portal, desc->hw, 1);
-+	}
-+
-+	wq->nr_descs_in_flight = len;
-+	wq->in_flight = true;
-+
-+	return 0;
-+}
-+
-+static noinline int poll_completions(struct idxd_wq *wq, bool batch)
-+{
-+	struct idxd_desc *descs = batch ? wq->batch_descs : wq->descs;
-+	unsigned int len = wq->nr_descs_in_flight;
-+	unsigned int batch_size, to_complete;
-+	unsigned int completed = 0;
-+	int i, rc = 0;
-+
-+	batch_size = min_t(size_t, wq->size, wq->max_batch_size);
-+	to_complete = batch ? DIV_ROUND_UP(len, batch_size) : len;
-+
-+	while (completed < to_complete) {
-+		for (i = 0; i < to_complete; i++) {
-+			struct idxd_desc *desc = &descs[i];
-+
-+			if (desc->dma_completed)
-+				continue;
-+			if (!READ_ONCE(desc->completion->status))
-+				continue;
-+			if (desc->completion->status != DSA_COMP_SUCCESS) {
-+				pr_err("descriptor %i failed %u\n", i, desc->completion->status);
-+				rc = -EIO;
-+			}
-+			desc->dma_completed = true;
-+			completed++;
-+		}
-+		cpu_relax();
-+	}
-+
-+#ifndef IOMMU_PT
-+	struct device *dev = &wq->idxd->pdev->dev;
-+	for (i = 0; i < len; i++) {
-+		struct idxd_desc *desc = &wq->descs[i];
-+		struct dsa_hw_desc *hw = desc->hw;
-+
-+		dma_unmap_page(dev, hw->src_addr, hw->xfer_size, DMA_TO_DEVICE);
-+		dma_unmap_page(dev, hw->dst_addr, hw->xfer_size, DMA_FROM_DEVICE);
-+	}
-+#endif
-+	return rc;
-+}
-+
-+static int idxd_copy_folios(struct list_head *dst_folios,
-+		struct list_head *src_folios, unsigned int len,
-+		bool batch, int nid, struct completion *completion)
-+{
-+	struct list_head *src_list = src_folios;
-+	struct list_head *dst_list = dst_folios;
-+	unsigned int submitted = 0, to_submit;
-+	struct idxd_wq *wq;
-+	int rc, wq_idx = 0;
-+
-+	/*
-+	 * Batching requires careful handling of the number of descriptors.
-+	 * Disable it for now.
-+	 */
-+	BUG_ON(batch);
-+
-+	while (submitted < len) {
-+		wq = wqs[wq_idx % nr_wqs];
-+		BUG_ON(!wq);
-+
-+		if (wq->in_flight) {
-+			poll_completions(wq, batch);
-+			wq->in_flight = false;
-+		}
-+
-+		to_submit = min_t(size_t, wq->size, len - submitted);
-+
-+		rc = submit_folios(wq, dst_list, src_list, to_submit, batch);
-+		if (rc)
-+			return rc;
-+
-+		submitted += to_submit;
-+		advance_list_head(&src_list, to_submit);
-+		advance_list_head(&dst_list, to_submit);
-+		wq_idx++;
-+	}
-+
-+	for (wq_idx = 0; wq_idx < nr_wqs; wq_idx++) {
-+		wq = wqs[wq_idx];
-+
-+		if (wq->in_flight) {
-+			poll_completions(wq, batch);
-+			wq->in_flight = false;
-+		}
-+	}
-+
-+	if (completion)
-+		complete(completion);
-+
-+	return 0;
-+
-+}
-+
-+static int folios_copy_dma(struct list_head *dst_list,
-+		struct list_head *src_list, unsigned int nr_folios)
-+{
-+	int ret;
-+
-+	if (!mutex_trylock(&idxd_lock))
-+		return -EBUSY;
-+	ret = idxd_copy_folios(dst_list, src_list, nr_folios,
-+			false, NUMA_NO_NODE, NULL);
-+	mutex_unlock(&idxd_lock);
-+
-+	return ret;
-+}
-+
-+static struct migrator idxd_dma_migrator = {
-+	.name = "idxd",
-+	.offload_copy = folios_copy_dma,
-+	.owner = THIS_MODULE,
-+};
-+
-+static int idxd_fast_drv_probe(struct idxd_dev *idxd_dev)
-+{
-+	struct device *dev = &idxd_dev->conf_dev;
-+	struct idxd_wq *wq = idxd_dev_to_wq(idxd_dev);
-+	struct idxd_device *idxd = wq->idxd;
-+	int rc, node;
-+
-+	if (idxd->state != IDXD_DEV_ENABLED)
-+		return -ENXIO;
-+
-+	mutex_lock(&wq->wq_lock);
-+	if (!idxd_wq_driver_name_match(wq, dev)) {
-+		idxd->cmd_status = IDXD_SCMD_WQ_NO_DRV_NAME;
-+		rc = -ENODEV;
-+		goto err;
-+	}
-+
-+	wq->type = IDXD_WQT_KERNEL;
-+
-+	rc = idxd_drv_enable_wq(wq);
-+	if (rc < 0) {
-+		dev_dbg(dev, "Enable wq %d failed: %d\n", wq->id, rc);
-+		rc = -ENXIO;
-+		goto err;
-+	}
-+
-+	wq->in_flight = false;
-+
-+	node = dev_to_node(&idxd->pdev->dev);
-+	wqs[node] = wq;
-+	nr_wqs++;
-+
-+	idxd->cmd_status = 0;
-+	mutex_unlock(&wq->wq_lock);
-+
-+	mutex_lock(&idxd_lock);
-+	if (!idxd_migrator_enabled) {
-+		rc = migrate_offload_register(&idxd_dma_migrator);
-+		if (rc) {
-+			mutex_unlock(&idxd_lock);
-+			return rc;
-+		}
-+		idxd_migrator_enabled = true;
-+		pr_info("idxd: folio dma migrator is enabled\n");
-+	}
-+	mutex_unlock(&idxd_lock);
-+
-+	return 0;
-+err:
-+	wq->type = IDXD_WQT_NONE;
-+	mutex_unlock(&wq->wq_lock);
-+	return rc;
-+}
-+
-+static void idxd_fast_drv_remove(struct idxd_dev *idxd_dev)
-+{
-+	struct idxd_wq *wq = idxd_dev_to_wq(idxd_dev);
-+
-+	mutex_lock(&wq->wq_lock);
-+	__idxd_wq_quiesce(wq);
-+	idxd_drv_disable_wq(wq);
-+	mutex_unlock(&wq->wq_lock);
-+
-+	mutex_lock(&idxd_lock);
-+	migrate_offload_unregister(&idxd_dma_migrator);
-+	mutex_unlock(&idxd_lock);
-+}
-+
-+static enum idxd_dev_type dev_types[] = {
-+	IDXD_DEV_WQ,
-+	IDXD_DEV_NONE,
-+};
-+
-+struct idxd_device_driver idxd_fast_drv = {
-+	.probe = idxd_fast_drv_probe,
-+	.remove = idxd_fast_drv_remove,
-+	.name = "fast",
-+	.type = dev_types,
-+};
-+EXPORT_SYMBOL_GPL(idxd_fast_drv);
-diff --git a/drivers/dma/idxd/idxd.h b/drivers/dma/idxd/idxd.h
-index c654fc6ee434..9da1af55a63c 100644
---- a/drivers/dma/idxd/idxd.h
-+++ b/drivers/dma/idxd/idxd.h
-@@ -81,6 +81,7 @@ extern struct idxd_device_driver dsa_drv;
- extern struct idxd_device_driver idxd_drv;
- extern struct idxd_device_driver idxd_dmaengine_drv;
- extern struct idxd_device_driver idxd_user_drv;
-+extern struct idxd_device_driver idxd_fast_drv;
- 
- #define INVALID_INT_HANDLE	-1
- struct idxd_irq_entry {
-@@ -235,6 +236,10 @@ struct idxd_wq {
- 	u32 max_batch_size;
- 	u32 max_sgl_size;
- 
-+	bool in_flight;
-+	struct idxd_desc *descs_in_flight;
-+	int nr_descs_in_flight;
-+
- 	/* Lock to protect upasid_xa access. */
- 	struct mutex uc_lock;
- 	struct xarray upasid_xa;
-@@ -436,6 +441,7 @@ struct idxd_desc {
- 	int id;
- 	int cpu;
- 	struct idxd_wq *wq;
-+	bool dma_completed;
- };
- 
- /*
-diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
-index f1cfc7790d95..1fe6f03748d9 100644
---- a/drivers/dma/idxd/init.c
-+++ b/drivers/dma/idxd/init.c
-@@ -1353,6 +1353,12 @@ static int __init idxd_init_module(void)
- 	if (err < 0)
- 		goto err_idxd_user_driver_register;
- 
-+	err = idxd_driver_register(&idxd_fast_drv);
-+	if (err < 0) {
-+		pr_err("error registering fast drv\n");
-+		goto err_idxd_fast_driver_register;
-+	}
-+
- 	err = idxd_cdev_register();
- 	if (err)
- 		goto err_cdev_register;
-@@ -1372,6 +1378,8 @@ static int __init idxd_init_module(void)
- err_debugfs:
- 	idxd_cdev_remove();
- err_cdev_register:
-+	idxd_driver_unregister(&idxd_fast_drv);
-+err_idxd_fast_driver_register:
- 	idxd_driver_unregister(&idxd_user_drv);
- err_idxd_user_driver_register:
- 	idxd_driver_unregister(&idxd_dmaengine_drv);
-@@ -1384,6 +1392,7 @@ module_init(idxd_init_module);
- 
- static void __exit idxd_exit_module(void)
- {
-+	idxd_driver_unregister(&idxd_fast_drv);
- 	idxd_driver_unregister(&idxd_user_drv);
- 	idxd_driver_unregister(&idxd_dmaengine_drv);
- 	idxd_driver_unregister(&idxd_drv);
+base-commit: f19be31878d4ad53a0ff709056a697109aec4bce
 -- 
-2.39.5
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
