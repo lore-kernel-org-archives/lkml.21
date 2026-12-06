@@ -1,74 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583596;
-	b=tXs+/DEMnrwhxUy4Z4+ad/ryhxWgrQnH4c6Ur16uYmcXK6CGgBNlkD99wrTz0riRFRnz
-	 n8ZbF1qJoQOT0S4tBvK8bLBN8ocIfdNkUpnbf9k6mKW8f5zA/uQLtoCNPmPEjL5ff8HjG
-	 9K3lc4fD942AZ39K8bMAqpf5LcuPEBAl12E/ZlHcqm9572RmgeIKy6KRaRzoNXgjTdC8g
-	 D6b5PHynSVD8QT2DF9hCDrq9XQyyi8aZH17l2QSp0xSiGmwa/FA1FDbaeBZSQamQElm7/
-	 ANaHVTfXkgGd7/RdcpkTlnnwc5LHq103zqXR4mBKbVOLhsmzZQ4YuVd8povhbvdLqkw==
+	t=1796583597;
+	b=zqa2mgFzkejWT2j98CAveKFYYJiL5fPsOeJbGoO7A6p0X5E0BeZQWQK8hS1TFSMf4fJy
+	 iiN/tWkUNioXjH0cdgVOyj8PXlirCljiNvT2IWOey5Fo9uN9tv+9DmVy8K2tj929rptir
+	 z1sFBzUnAjGPClInUDWEv2TSVJGLzGHZG4C7F+0mM5RgrYRpYEn13nkXNLq3CLboBmS9g
+	 4779ejzNCidKVtvBDWE/4fZdPiKYesh+3i+z0YBH2ytEZhgnaNNQQlPp0aYX/OLMtgrkK
+	 DMYSAR/BhvYPhNZ4gHtLADXsnpu4xKYbNvX7Zasi5VOn+7udtFysN8DjiwmbPwNqpVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583596;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=LED8toRbBL5cw6UNSXIwSKqzOFO9no1jO8AaZ6gDr2c=;
-	b=dRZ6beqGgOW9t2rf2WSoe5a1tDdGQ538ulBK9L5PFlPcnOTtheaBGbMEauiFux0q/9Km
-	 OWst5v/cjbV1WDycV/ptOMIP4Y7pAWnw9DHZqigNtYZmhXUNxEbtGw1B2phnQ/gzS8DV9
-	 TaLeNaZxJdwViz5A1rGWL9mz+KqVU60kqk+R8kZe+l0HWwLkvichZUL0DKdBiZlkt0WBx
-	 5d5gyszezQS0fdJmbJ0wI+nw6OvuS+pXXvj0lcbDxYanaqv5tW0BIq2/r1l4DyRKNrlDB
-	 zgmoLeCWggIQCfrdTlLopuCUP4qyjL3ut4CtYU2uZ9VLvk6BQ1loi81z0hFteFs5iKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583597;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=SmeAIb3HmkeY3cLK3qw7ZWgTFPVqKpIeuiD9IFULXpI=;
+	b=K7T3WhlF1GZiCQ+IHruMV8oUGJg80Td163AL9KQ5X0Nkd1UhvrjjxWkAeliTcOZTfCL0
+	 AJpCXQuAl9erCa/9ZP3CgIb/aDcVE1mcMXc7Y5bpVtVaWWBhdkiJpOosvY4RLy8JN8/2S
+	 LMc3eLosLPnRPdgkzL9mzfz5fbXXybcWoAAgSZl14B8DlhhusORCT7OfH0DI6kSVkj8Ue
+	 QTVB5vsQ2zx4lAXOuE2+8OuITOu2oC0H4Xz7TINp246F0TzK+WJNRNV8PWcjtI4eYMxb0
+	 ofhCBwaTxVKcn0sGx8L2zmokGCBYjLVwo2e4YNIA6CXwVlWquiQgzjjmy4GBa1AOVYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="rElPD/jo";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=mse4CHJN;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="aVUDR+/u";
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E61606A684;
-	Sun,  6 Dec 2026 18:59:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0E61606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F0E606A68C
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 18:59:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2F0E606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rElPD/jo;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=mse4CHJN
-Date: Sun, 06 Dec 2026 18:59:52 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796583594;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LED8toRbBL5cw6UNSXIwSKqzOFO9no1jO8AaZ6gDr2c=;
-	b=rElPD/jok3JZBBalFMKkzxcVJdK3sBA2Jk8uQFNwEWOo8k5gmBvxFxwbZxXIrG+D3CCOIA
-	4I4G7wDCYJjMTG642IftXr/542CcErCY+4lJeepYyJYxwUUNZp9lmxMpOiSQRIdONe3DBJ
-	bQyi4YDTExJ7skEloU//wwulGlWBwqmOjUQKVgzi87lL4PKBq5xXAJApbbECDoXsLQGKUY
-	oU+KQftmY3mgxW/nWKLPHTKCC89ydmi30tDVPCLs2zK7rZvEQj4gmOKkVnRhqalAazBoc5
-	4w0/EsJoAeWbE85g3Ym5fj7PTz/qtcnubR06s7Q5uV69KaUDgm78X0Ou4SQORw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796583594;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LED8toRbBL5cw6UNSXIwSKqzOFO9no1jO8AaZ6gDr2c=;
-	b=mse4CHJNyuVP3IWloxmM8JMrI9CatpO5NYF4cz5S+6iuBsitxqYwC9ZYEOB4OVC/CjdrXJ
-	mhfBdHpJzlVOJqBQ==
-From: "tip-bot2 for Igor Velkov" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject:
- [tip: timers/core] alarmtimer: Move the wakeup state into struct rtc_wakeup
-Cc: Thomas Gleixner <tglx@kernel.org>, Igor Velkov <iav@iav.lv>,
- x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261116-b4-alarmtimer-rtc-priority-v2-2-b2c69721e489@iav.lv>
-References: <20261116-b4-alarmtimer-rtc-priority-v2-2-b2c69721e489@iav.lv>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aVUDR+/u
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 7C4DD1380200;
+	Sun,  6 Dec 2026 13:59:55 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 13:59:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796583595; x=
+	1796587195; bh=SmeAIb3HmkeY3cLK3qw7ZWgTFPVqKpIeuiD9IFULXpI=; b=a
+	VUDR+/uG05JXL0Zbi/pLCfJ4SUoDhLHVIor7Wm78HdNKPHVGwYtVmiF6aK7W7vhx
+	8bS2lyIboPLigoBGL5p3WUHaLviwUk61pr0W39cvjp5jqqKA2UwiFBVbcmm2P4n4
+	el0bzqN8GskyUIwpmCu0KuHZmNZtrs8/0Xd/QMZWOWXIqbae8qs0zWYVOA1mbABS
+	AdBsGhh1MIX+KimZ5VfhFTvpo2TeuEDKJ3mAkhLxQfVk6EtJOnPOUGJ1/EB+FlJP
+	ud/H1zOPPbXVuphO+5WZgYVHNmzwcBWM/mmz/F9cuv0uEeR6oA3acDQY3ioHXsBL
+	aLhtBBfhhCnotQUTgUr7w==
+X-ME-Sender: <xms:p7AVa4ZO9YTIiWbHb9PMIW_97CLOBbK4n8TO7xRJGfdmzIdFJQHu7g>
+    <xme:p7AVa-OmFXQWs0hJcBNWMjo6HmLiOgPEzbySrMWvewnyAy1oT9ZD0FZ69TYbZwY0x
+    81qZhhknUivH6O0HGB8bFDfH8aODCK9GcK8dGHBZOSS_4Peax656w>
+X-ME-Proxy-Cause: dmFkZTEiQmTcJzo4dVqS9k5ITfZCq0LAS41hBlQPuHFbSZa2cRibeQD3Nk9RsLK1BfKPrO
+    uBuEz93y5yDbdRect6swrE7/bFkZh8EZwvpciIAUWSnlHSGzBFdlK1OJE+X3c+t9ggpv95
+    kxTx7/ign1lOVtZw7Zmuq8fihIfMINEc6R24FzmxRADDTGZwcENdAEFZ3aU6fwpTKgloB0
+    lbQMmNV6Eiyj50Q2Fb+vvf6qS+HvauFYLuhT1jn3ZTS6tj/ntIXUTi/UrVpz0H1cICcaGa
+    SMfx7y2CShkW8lHcTirZ8ClxjymNB58MBaiiIjQTQu6gHIUfdX+fd3RZTp9U4JdoP+wqN5
+    jTYMLEgDotPXUZ5NYPACmAAsDOzuKVOt/8Bac4feN8VJ2kOpW0jRZi3xlj7PEOnKfU28lS
+    IBumXevhHLvEW66QtzMCMOWd4vvDD5U7p67wG5OfLV1PvTenF+eHef85PX3rUja5537nNS
+    rqonCz+WXpg2QCRMei+RMAGmGEk+tL24xKCDZ/OixUlgxjSQxsi6LP/HoJVFo0b/Q1Ebk0
+    65GyDRyzzZNI9SlW0iVPTZhUsNL+mb/xF7ecp1JKmsLyS/7uvudHHtRsI+RlsHeiPuDcri
+    0YwmBDpQJW4OCZXMPs0qpY976JV3DTISHeCitxa2icSt7SnXMQ7tniAnpisQ
+X-ME-Proxy: <xmx:qbAVa1m9pk6vm9K_zlplNR3p11-eaBG7473Ktz5wEuR3L1Jr41qnOw>
+    <xmx:qbAVa5zuJAta2D5ZyBFrub9lpgj1Eop464S_ED9B09DeJILuLAzdxw>
+    <xmx:qbAVa3MII4OOsGYN17TEs2Tv84BRRoH5jN_Peaxo8UMcXfaxzjTjrA>
+    <xmx:qbAVa1os98oTqzlXhwlLZ9qKmpsE1XtKTtBxaSHnyPck88to7EmK3A>
+    <xmx:qrAVa_Uz9y_-Kbosq9Ne_a0LxPzVF1_4xSan-jJBaT9NPr4WSovAaWRP>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 89446F8009C; Sun,  6 Dec 2026 13:59:51 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,182 +83,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179658359241.2286038.1632415578347252788.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AmpOmyr6eVJw
+Date: Sun, 06 Dec 2026 19:59:31 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Daniel Palmer" <daniel@0x0f.com>
+Cc: linux-kernel@vger.kernel.org, "Arnd Bergmann" <arnd@arndb.de>,
+ gerg@linux-m68k.org, linux-m68k@lists.linux-m68k.org
+Message-Id: <2f1628fc-882a-4c8e-8cc5-4099b5007923@app.fastmail.com>
+In-Reply-To: <20261125014737.2421722-1-daniel@0x0f.com>
+References: <20261125014737.2421722-1-daniel@0x0f.com>
+Subject: Re: [PATCH v2] m68k: Define the m68k-specific syscalls with SYSCALL_DEFINE
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-The following commit has been merged into the timers/core branch of tip:
+On Wed, Nov 25, 2026, at 02:47, Daniel Palmer wrote:
+> On m68k a syscall handler's stack arguments are the user's registers
+> saved in pt_regs, and RESTORE_ALL reloads them on the way out. The C
+> ABI lets a function reuse its incoming argument slots, so anything the
+> handler writes there ends up in user space. SYSCALL_DEFINEn() stops
+> the compiler doing that with asmlinkage_protect(), but sys_mmap2() and
+> the other m68k-specific syscalls are plain asmlinkage functions.
+>
+> With GCC 16 and a kernel built with -O2, sys_mmap2() becomes a tail
+> call to ksys_mmap_pgoff(), which builds its call to vm_mmap_pgoff() by
+> shifting its arguments up one slot in place. User space gets d2-d5
+> back holding addr/len/prot/flags.
+>
+> This issue was noticed in nolibc programs that are using mmap() and
+> I initially thought nolibc's m68k support was to blame.
+>
+> Define sys_mmap2(), sys_cacheflush(), sys_atomic_cmpxchg_32() and
+> sys_set_thread_area() with SYSCALL_DEFINEn() so their arguments are
+> protected, and make their prototypes in asm/syscalls.h return long to
+> match. sys_atomic_cmpxchg_32() gets an additional small logic change
+> to fix how it gets pt_regs as the hack it currently uses is no longer
+> valid since its code is wrapped in an outer function by
+> __SYSCALL_DEFINEx().
+>
+> For consistency sys_getpagesize(), sys_get_thread_area() and
+> sys_atomic_barrier() get SYSCALL_DEFINE0() even though they don't
+> technically need it. The generated code doesn't change.
+>
+> Fixes: a90f590a1bee ("mm: add ksys_mmap_pgoff() helper; remove 
+> in-kernel calls to sys_mmap_pgoff()")
+> Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+> ---
+>
+> v2:
+> - Added a fix to sys_atomic_cmpxchg_32() highlighted by sashiko.
+> - Converted the argumentless ones too as suggested by Arnd, I considered making
+>   this a second commit but that felt like adding two extra emails for something
+>   that looks fine squashed into this patch. I assumed Arnd's reviewed-by would
+>   carry over so kept it. Shout at me if thats not ok :).
+> - Follow up work: It looks like the same lump of code for sys_getpagesize() is
+>   in multiple arches, I might send some patches to deduplicate that later.
 
-Commit-ID:     2c988df1fc8c35cf406f25cd22fc673f0b4f53a7
-Gitweb:        https://git.kernel.org/tip/2c988df1fc8c35cf406f25cd22fc673f0b4=
-f53a7
-Author:        Igor Velkov <iav@iav.lv>
-AuthorDate:    Mon, 16 Nov 2026 00:25:01=20
-Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Sun, 06 Dec 2026 19:54:59 +01:00
+Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
+i.e. will queue in the m68k tree for v7.5.
 
-alarmtimer: Move the wakeup state into struct rtc_wakeup
+Gr{oetje,eeting}s,
 
-The RTC and the RTC timer which alarmtimer programs on suspend and the
-record of the clock_nanosleep() call the freezer interrupted are separate
-static variables.
+                                                Geert
 
-Collect them in one struct to prepare for an RTC per suspend state. No
-functional change.
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-Suggested-by: Thomas Gleixner <tglx@kernel.org>
-Signed-off-by: Igor Velkov <iav@iav.lv>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Link: https://patch.msgid.link/20261116-b4-alarmtimer-rtc-priority-v2-2-b2c69=
-721e489@iav.lv
----
- kernel/time/alarmtimer.c | 60 +++++++++++++++++++++++----------------
- 1 file changed, 36 insertions(+), 24 deletions(-)
-
-diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
-index 2129033..dece726 100644
---- a/kernel/time/alarmtimer.c
-+++ b/kernel/time/alarmtimer.c
-@@ -50,17 +50,29 @@ static struct alarm_base {
- } alarm_bases[ALARM_NUMTYPE];
-=20
- #if defined(CONFIG_POSIX_TIMERS) || defined(CONFIG_RTC_CLASS)
--/* freezer information to handle clock_nanosleep triggered wakeups */
--static enum alarmtimer_type freezer_alarmtype;
--static ktime_t freezer_expires;
--static ktime_t freezer_delta;
-+/**
-+ * struct rtc_wakeup - State for waking the system from suspend on alarms
-+ * @rtc:		RTC programmed on suspend, NULL if none
-+ * @timer:		RTC timer started on suspend
-+ * @freezer_delta:	Least remaining time of the clock_nanosleep() calls
-+ *			which the freezer interrupted, 0 if none
-+ * @freezer_expires:	Expiry of that call
-+ * @freezer_type:	Alarm type of that call
-+ */
-+struct rtc_wakeup {
-+	struct rtc_device	*rtc;
-+	struct rtc_timer	timer;
-+	ktime_t			freezer_delta;
-+	ktime_t			freezer_expires;
-+	enum alarmtimer_type	freezer_type;
-+};
-+
-+static struct rtc_wakeup wakeup_ctl;
-+
- static DEFINE_SPINLOCK(freezer_delta_lock);
- #endif
-=20
- #ifdef CONFIG_RTC_CLASS
--/* rtc timer and device for setting alarm wakeups at suspend */
--static struct rtc_timer		rtctimer;
--static struct rtc_device	*rtcdev;
-=20
- /**
-  * alarmtimer_has_rtcdev - Check whether an RTC can wake the system for alar=
-ms
-@@ -69,7 +81,7 @@ static struct rtc_device	*rtcdev;
-  */
- bool alarmtimer_has_rtcdev(void)
- {
--	return !!READ_ONCE(rtcdev);
-+	return !!READ_ONCE(wakeup_ctl.rtc);
- }
- EXPORT_SYMBOL_GPL(alarmtimer_has_rtcdev);
-=20
-@@ -78,7 +90,7 @@ static int alarmtimer_rtc_add_device(struct device *dev)
- 	struct rtc_device *rtc =3D to_rtc_device(dev);
- 	struct platform_device *pdev;
-=20
--	if (rtcdev)
-+	if (wakeup_ctl.rtc)
- 		return -EBUSY;
-=20
- 	if (!test_bit(RTC_FEATURE_ALARM, rtc->features))
-@@ -97,7 +109,7 @@ static int alarmtimer_rtc_add_device(struct device *dev)
- 	}
-=20
- 	device_init_wakeup(&pdev->dev, true);
--	WRITE_ONCE(rtcdev, rtc);
-+	WRITE_ONCE(wakeup_ctl.rtc, rtc);
- 	/* Hold a reference so it doesn't go away */
- 	get_device(dev);
-=20
-@@ -106,7 +118,7 @@ static int alarmtimer_rtc_add_device(struct device *dev)
-=20
- static inline void alarmtimer_rtc_timer_init(void)
- {
--	rtc_timer_init(&rtctimer, NULL, NULL);
-+	rtc_timer_init(&wakeup_ctl.timer, NULL, NULL);
- }
-=20
- static struct class_interface alarmtimer_rtc_interface =3D {
-@@ -214,13 +226,13 @@ static int alarmtimer_suspend(struct device *dev)
- 	int i, ret, type;
-=20
- 	scoped_guard(spinlock_irqsave, &freezer_delta_lock) {
--		min =3D freezer_delta;
--		expires =3D freezer_expires;
--		type =3D freezer_alarmtype;
--		freezer_delta =3D 0;
-+		min =3D wakeup_ctl.freezer_delta;
-+		expires =3D wakeup_ctl.freezer_expires;
-+		type =3D wakeup_ctl.freezer_type;
-+		wakeup_ctl.freezer_delta =3D 0;
- 	}
-=20
--	rtc =3D READ_ONCE(rtcdev);
-+	rtc =3D READ_ONCE(wakeup_ctl.rtc);
- 	/* If we have no rtcdev, just return */
- 	if (!rtc)
- 		return 0;
-@@ -257,7 +269,7 @@ static int alarmtimer_suspend(struct device *dev)
- 	trace_alarmtimer_suspend(expires, type);
-=20
- 	/* Setup an rtc timer to fire that far in the future */
--	rtc_timer_cancel(rtc, &rtctimer);
-+	rtc_timer_cancel(rtc, &wakeup_ctl.timer);
- 	rtc_read_time(rtc, &tm);
- 	now =3D rtc_tm_to_ktime(tm);
-=20
-@@ -274,7 +286,7 @@ static int alarmtimer_suspend(struct device *dev)
- 	now =3D ktime_add(now, min);
-=20
- 	/* Set alarm, if in the past reject suspend briefly to handle */
--	ret =3D rtc_timer_start(rtc, &rtctimer, now, 0);
-+	ret =3D rtc_timer_start(rtc, &wakeup_ctl.timer, now, 0);
- 	if (ret < 0)
- 		pm_wakeup_event(dev, MSEC_PER_SEC);
- 	return ret;
-@@ -284,9 +296,9 @@ static int alarmtimer_resume(struct device *dev)
- {
- 	struct rtc_device *rtc;
-=20
--	rtc =3D READ_ONCE(rtcdev);
-+	rtc =3D READ_ONCE(wakeup_ctl.rtc);
- 	if (rtc)
--		rtc_timer_cancel(rtc, &rtctimer);
-+		rtc_timer_cancel(rtc, &wakeup_ctl.timer);
- 	return 0;
- }
-=20
-@@ -454,10 +466,10 @@ static void alarmtimer_freezerset(ktime_t absexp, enum =
-alarmtimer_type type)
- 	delta =3D ktime_sub(absexp, base->get_ktime());
-=20
- 	guard(spinlock_irqsave)(&freezer_delta_lock);
--	if (!freezer_delta || (delta < freezer_delta)) {
--		freezer_delta =3D delta;
--		freezer_expires =3D absexp;
--		freezer_alarmtype =3D type;
-+	if (!wakeup_ctl.freezer_delta || (delta < wakeup_ctl.freezer_delta)) {
-+		wakeup_ctl.freezer_delta =3D delta;
-+		wakeup_ctl.freezer_expires =3D absexp;
-+		wakeup_ctl.freezer_type =3D type;
- 	}
- }
-=20
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
