@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796559755;
-	b=ZglW6Vw2ThZdWK5tOipTJCSEZrBRn7LQ+AgOvZA2LrEIizbLIiTZ+sXiLhAbfylWlX8b
-	 7FxVIPRl67OPmi/QLzTFyr2vQ4PTYCPGsZOqbmSqr0WUqc4WSFIbrAkULSvzl4gWZZG1R
-	 4Y6PsSONBZlyFEfLcgCJl/vVGykKfJcMSMBAgO8Xn7bYS698i6u7oMjhYagoUFJpDFKDv
-	 +/VuseJktdqEIaQ0A2INU2IPEN9Vfwsk8Ai0cGFgjdIZLbnrmOeQ6orspWKLX/rlAGywF
-	 d6HrqO/rLQgFcm7qrB2MTIv0EcAlByM6UjvM425Kh32fLT5BwG2KEOHy0etQ7O95CSA==
+	t=1796559944;
+	b=lfxx2Y/zHrjqDTtkhSSEDriSmgPB1CZmXYCHjI6/bsqRq2srp9u0lcHmDPT4S8UVn8zx
+	 fDZPR9rZHZkadPDEoQgVhxTIy1Oq9xpC9B5PRKxyiVp5HTe0gO+2SWtOoJsV/Rw46vz5d
+	 XvAh1HWNJivcuM1YuOEtvZEMj2tO1yeoBzf04W25mu+m4pED+fwEaZI1sb3dh+t4MDrtD
+	 MgeJj1Baza5fbYmcFRZdFro+SDj+aM8JCSOjemkWwG8OEFD6kq6vNM9N3MEcAyMAmtErN
+	 mrPCZcbZw9ylgF/GyAxVMaF9r1CcrsT3EkZNp6h7t9n5U+/aQwn5fr0PXmjhtRNqgwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796559755;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796559944;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+B55MVL3+5iVhW+2PXTWa595oK7+7viKlvzMqMVRMzw=;
-	b=lCw9EDBh8ubHOPSlMyJNz3hrBLqJscISjo2HaSyOvBEFxBQaufT8THyIixcHZrxzCFPF
-	 vGZhgTeNruHOC4GqnJOQyxIzxCr4rUKKeOTp/VLTw8NX6AJkvcMySQ85WAiSM3oLBOvx0
-	 +c3UD1rBFITaDrV6XOufKspkuX7CNaLkubMhcKTgBXsAfxK0SRVG0P2hfQjs5FR6XUHzS
-	 DJbKBHI841XbQjaG69tXIhsqHDLNoXuOCIzYN/fqrz0sKh3F0qDlsOit1NSKMgK4f9QoP
-	 CWT9Pb549Z8dantFV/DXE3Q+zSaM14E9tjWn/pEedtsKQXItWEz05N28DwkTx/VDdiA==
+	bh=MaisRExKvEbZrUrFUK0PQFwy6kGZY9P13J7i6LXJT3U=;
+	b=vdN+SYgIdu7C5jECFjTGjEzl5CgbWzSVkCD+euhu45f5NNvBywz7ohkEJoqKudmGPgGg
+	 I6qqWz/463rEBIeTtEtxdwZn81E7Qo4EclGa/cTZYhmwhfHqv4yP43rhzHAqJGVth4W+k
+	 H87LE9QTvB1RqySWXZk00v0dSR3/eDZ0cDllGpZhkLD8fxeZtyR1wzqGcAYvud2sgEoXt
+	 G8Sq8Uvd1PCsP7NyWxG4j87o2ba0J1co00/hiPleg9n+OatSsQZikz31nEtp96sDVLSPr
+	 ProkegX53IocYCtE0YpR7E4/3zD3dmOlZaWOAxtvpOYTNz4Hmi1bGYeaSvPdlh9oZfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/35UKvI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="J+gf/Ucy";
+	arc=none smtp.remote-ip=95.215.58.56
+Received: from mta1.migadu.com (out-56.mta1.migadu.com [95.215.58.56])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25199606A322;
-	Sun,  6 Dec 2026 12:22:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3C0606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 12:25:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D3C0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/35UKvI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 752FB1F0092B;
-	Sun,  6 Dec 2026 12:22:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796559755;
-	bh=+B55MVL3+5iVhW+2PXTWa595oK7+7viKlvzMqMVRMzw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P/35UKvI71EWy4FnqQEexljEBt9s5GwhWzsnDiYW9Ag2keBHsOpfr1Vov/BWw3Qyd
-	 dNbwsgYIpIqOwq3ejLBFB5XNgNh4bHQFz267jk1QIOEVuprhXRSM9zSR25VAf3Bu63
-	 8276z4hjB2j40x/Emnm5XdvOnVLXWyuiFuhECkN4NHfFQnpjmCx0LNsvKD6mnmcryG
-	 Wh2pIB9vrK7gO0Ita7idHV8LVcDd7bb8w10BrctMvZy4HTV9wg157YUqblHaQAC9NM
-	 bu4WiY8h8V4xVHRvTWlTK6LK5GWhMUMZGAHRvaO80uCY5+Sh0t4+27bZWMLJqTbDp1
-	 57NAt/Sck/YIA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <tom.zanussi@linux.intel.com>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] tracing: Roll back soft-mode and trigger-mode refs on register failure
-Date: Sun, 06 Dec 2026 21:22:32 +0900
-Message-ID: <20261206115150.61594-4-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261206115150.61594-1-mhiramat@kernel.org>
-References: <20261206115150.61594-1-mhiramat@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J+gf/Ucy
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ai0kmiSskTUteG7ISphhc5QGY9Y7u60xsosbeO+lyAo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796559942; v=1; x=1797164742;
+ b=J+gf/Ucyj4JtaLesW65CJuN4jcAeVYk7lbsN6+iIrZZquwpO0NdJr6NsZNwxR1C01vfsy2cP
+ Sd+T0cHHBY8KZpwuuzUf+4mcLJqkC2YB4gVgKsMDYCVu+DeBTNb9PxTxF1a+Tel38v66dLh1jUY
+ 25x/DxNs1+0lwNChe7BsaEBE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1addb9ae797e6a76;
+	Sun, 06 Dec 2026 12:25:30 +0000
+X-Mizu-Trace-ID: 1addb9ae797e6a76
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <eace10c4-764c-4d06-965c-c66d5322c925@linux.dev>
+Date: Sun, 6 Dec 2026 13:25:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,176 +58,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-next v3] RDMA/siw: Fix overflow in inline SGE length
+ check
+To: Andrew Stellman <bugs@stellman-greene.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261205233234.56335-1-bugs@stellman-greene.com>
+From: Bernard Metzler <bernard.metzler@linux.dev>
+In-Reply-To: <20261205233234.56335-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-In __ftrace_event_enable_disable(), when enabling an event in soft mode
-(soft_disable == 1), file->sm_ref is incremented,
-trace_buffered_event_enable() is called, and
-EVENT_FILE_FL_SOFT_DISABLED_BIT is set before calling
-call->class->reg(call, TRACE_REG_REGISTER, file). If reg() fails, those
-soft-mode updates are never rolled back.
+On 06.12.2026 00:32, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
+> 
+> siw_copy_inline_sgl() adds each u32 SGE length to the int running total
+> 'bytes' before checking the total against SIW_MAX_INLINE, so lengths that
+> add up to 2^32 or more can wrap the total to a small value, and memcpy()
+> then copies the full SGE length into the inline area of the send queue
+> entry. With inline SGE lengths of 16 and 0xfffffff8 from a kernel
+> caller, siw_post_send() returns 0 and KASAN reports:
+> 
+> [   45.087395] ==================================================================
+> [   45.087402] BUG: KASAN: vmalloc-out-of-bounds in siw_copy_inline_sgl.isra.0+0xdc/0x1e0
+> [   45.087432] Write of size 4294967288 at addr ffff800080069038 by task insmod/418
+> 
+> [   45.087439] CPU: 4 UID: 0 PID: 418 Comm: insmod Tainted: G           O        7.4.0-rc5 #1 PREEMPT(full)
+> [   45.087442] Tainted: [O]=OOT_MODULE
+> [   45.087443] Hardware name: linux,dummy-virt (DT)
+> [   45.087445] Call trace:
+> [   45.087449]  show_stack+0x18/0x24 (C)
+> [   45.087458]  dump_stack_lvl+0x60/0x80
+> [   45.087461]  print_report+0x17c/0x4d8
+> [   45.087464]  kasan_report+0xbc/0x124
+> [   45.087473]  kasan_check_range+0x100/0x1a8
+> [   45.087475]  __asan_memcpy+0x54/0xa0
+> [   45.087477]  siw_copy_inline_sgl.isra.0+0xdc/0x1e0
+> [   45.087480]  siw_post_send+0x8cc/0x1900
+> [   45.087483]  siw050_init+0x2a0/0x1000 [siw050_kclient]
+> [   45.087487]  do_one_initcall+0xd0/0x320
+> [   45.087490]  do_init_module+0x22c/0x6d0
+> [   45.087495]  load_module+0x3ac4/0x4dec
+> [   45.087496]  init_module_from_file+0x164/0x180
+> [   45.087498]  __arm64_sys_finit_module+0x334/0x740
+> [   45.087500]  invoke_syscall+0x74/0x2c0
+> [   45.087505]  el0_svc_common.constprop.0+0xac/0x230
+> [   45.087507]  do_el0_svc+0x40/0x58
+> [   45.087509]  el0_svc+0x38/0xa0
+> [   45.087522]  el0t_64_sync_handler+0xa0/0xe4
+> [   45.087524]  el0t_64_sync+0x198/0x19c
+> 
+> [   45.087527] The buggy address belongs to a 1-page vmalloc region starting at 0xffff800080069000 allocated at vcalloc_noprof+0x20/0x40
+> [   45.087539] The buggy address belongs to the physical page:
+> [   45.087541] page: refcount:1 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1270e8
+> [   45.087545] flags: 0xbfffe0000000000(node=0|zone=2|lastcpupid=0x1ffff)
+> [   45.087549] raw: 0bfffe0000000000 0000000000000000 dead000000000122 0000000000000000
+> [   45.087550] raw: 0000000000000000 0000000000000000 00000001ffffffff 0000000000000000
+> [   45.087551] page dumped because: kasan: bad access detected
+> 
+> [   45.087552] Memory state around the buggy address:
+> [   45.087553]  ffff800080069280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+> [   45.087554]  ffff800080069300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+> [   45.087555] >ffff800080069380: 00 00 00 00 00 00 00 00 f8 f8 f8 f8 f8 f8 f8 f8
+> [   45.087555]                                            ^
+> [   45.087556]  ffff800080069400: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+> [   45.087559]  ffff800080069480: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+> [   45.087560] ==================================================================
+> 
+> Make the running total a u64 so it can't wrap; such a work request now
+> fails with -EINVAL instead of being posted.
+> 
+> The issue was found by Claude Opus 5.5 running Quality Playbook, an
+> LLM-driven code review tool:
+> https://github.com/andrewstellman/quality-playbook
+> The fix was drafted with OpenAI GPT-6 (Codex), this changelog with
+> OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
+> 
+> Fixes: 303ae1cdfdf7 ("rdma/siw: application interface")
+> Suggested-by: Bernard Metzler <bernard.metzler@linux.dev>
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> v3: Cast the return value to int, as Bernard Metzler suggested. No
+> functional change; the test results below are from v2.
+> v2: Make 'bytes' a u64 instead of checking before the addition, as
+> Bernard Metzler suggested.
+> https://lore.kernel.org/r/20261205150402.97273-1-bugs@stellman-greene.com
+> v1: https://lore.kernel.org/r/20261202165018.50109-1-bugs@stellman-greene.com
+> 
+> Tested on mainline 19cc08c1a6a6 (7.4.0-rc5) in arm64 QEMU with KASAN
+> and CONFIG_RDMA_SIW=y, using an out-of-tree module that posts an inline
+> IB_WR_SEND: SGE lengths 16 and 0xfffffff8 got -EINVAL with bad_wr set
+> and no KASAN report, and a 16 + 8 byte inline send returned 0.
+> 
+> A reproducer is available on request.
+> 
+>   drivers/infiniband/sw/siw/siw_verbs.c | 13 ++++++-------
+>   1 file changed, 6 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/infiniband/sw/siw/siw_verbs.c b/drivers/infiniband/sw/siw/siw_verbs.c
+> index 80ef4cb95f..95896b6f5e 100644
+> --- a/drivers/infiniband/sw/siw/siw_verbs.c
+> +++ b/drivers/infiniband/sw/siw/siw_verbs.c
+> @@ -657,7 +657,8 @@ static int siw_copy_inline_sgl(const struct ib_send_wr *core_wr,
+>   {
+>   	struct ib_sge *core_sge = core_wr->sg_list;
+>   	void *kbuf = &sqe->sge[1];
+> -	int num_sge = core_wr->num_sge, bytes = 0;
+> +	int num_sge = core_wr->num_sge;
+> +	u64 bytes = 0;
+>   
+>   	sqe->sge[0].laddr = (uintptr_t)kbuf;
+>   	sqe->sge[0].lkey = 0;
+> @@ -668,20 +669,18 @@ static int siw_copy_inline_sgl(const struct ib_send_wr *core_wr,
+>   			continue;
+>   		}
+>   		bytes += core_sge->length;
+> -		if (bytes > SIW_MAX_INLINE) {
+> -			bytes = -EINVAL;
+> -			break;
+> -		}
+> +		if (bytes > SIW_MAX_INLINE)
+> +			return -EINVAL;
+>   		memcpy(kbuf, ib_virt_dma_to_ptr(core_sge->addr),
+>   		       core_sge->length);
+>   
+>   		kbuf += core_sge->length;
+>   		core_sge++;
+>   	}
+> -	sqe->sge[0].length = max(bytes, 0);
+> +	sqe->sge[0].length = bytes;
+>   	sqe->num_sge = bytes > 0 ? 1 : 0;
+>   
+> -	return bytes;
+> +	return (int)bytes;
+>   }
+>   
+>   /* Complete SQ WR's without processing */
 
-Similarly, trace_event_trigger_enable_disable() increments file->tm_ref
-and sets EVENT_FILE_FL_TRIGGER_MODE_BIT before calling
-trace_event_enable_disable(file, 1, 1), leaving them leaked on error.
+Thanks Andrew.
 
-This leak allows a subsequent trigger registration on the same file to
-bypass TRACE_REG_REGISTER via the refcount fast path (> 1). Moreover, if
-the event is later enabled and the trace instance is removed,
-event_trace_del_tracer() sees a stale sm_ref > 0, skips
-TRACE_REG_UNREGISTER, and frees trace_event_file while it is still
-linked to the event, causing a use-after-free.
-
-Note that commit 92383cef6679 ("tracing: Undo the registration when
-enabling the histogram trigger fails") relied on hist_unregister_trigger()
-calling trace_event_trigger_enable_disable(file, 0) to pair the leaked
-refs on failure, so the hist error path must be updated atomically in
-this patch to avoid underflowing tm_ref and sm_ref.
-
-Reproducer (using trace-events-sample module to fail register_fprobe()):
-
-  cd /sys/kernel/tracing
-  modprobe trace-events-sample
-  echo 'f:fprobes/testfp sample_timer_cb' >> dynamic_events
-  rmmod trace-events-sample
-  mkdir instances/B
-  echo 'traceon' > instances/B/events/fprobes/testfp/trigger
-  cat instances/B/events/fprobes/testfp/enable
-  echo 'traceon' > instances/B/events/fprobes/testfp/trigger
-
-  # UAF / leaked-file reproducer (skip the second trigger write above):
-  modprobe trace-events-sample
-  echo 1 > instances/B/events/fprobes/testfp/enable
-  rmdir instances/B
-  sleep 2
-  echo > dynamic_events
-
-Before:
-  1) After the first failed trigger write (-ENOENT),
-     `cat instances/B/events/fprobes/testfp/enable` prints:
-       0*
-  2) The second `echo 'traceon' > .../trigger` bypasses TRACE_REG_REGISTER
-     via tm_ref > 1 and succeeds (exit status 0).
-  3) In the UAF sequence, `rmdir instances/B` skips TRACE_REG_UNREGISTER
-     due to stale sm_ref == 1 and frees trace_event_file while it is still
-     linked to testfp, causing a use-after-free when sample_timer_cb fires
-     and leaving `echo > dynamic_events` failing with -EBUSY.
-
-Expected:
-  1) After the first failed trigger write (-ENOENT),
-     `cat instances/B/events/fprobes/testfp/enable` prints:
-       0
-  2) The second `echo 'traceon' > .../trigger` also fails with -ENOENT.
-  3) `rmdir instances/B` cleanly unregisters testfp before freeing
-     trace_event_file, and `echo > dynamic_events` succeeds with no
-     warnings or use-after-free.
-
-Roll back the soft-mode and trigger-mode state on registration failure,
-and update hist_trigger_enable() / event_hist_trigger_parse() to clean up
-the trigger directly without double-decrementing tm_ref.
-
-Fixes: 1cf4c0732db3 ("tracing: Modify soft-mode only if there's no other referrer")
-Fixes: 85f2b08268c0 ("tracing: Add basic event trigger framework")
-Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
- kernel/trace/trace_events.c         |  6 ++++++
- kernel/trace/trace_events_hist.c    | 28 +++++++++++++++-------------
- kernel/trace/trace_events_trigger.c |  4 ++++
- 3 files changed, 25 insertions(+), 13 deletions(-)
-
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index f33fd00d2604..dbe10b26d5bc 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -922,6 +922,12 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
- 						  &file->flags);
- 					tracing_stop_tgid_record();
- 				}
-+				if (soft_disable) {
-+					clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
-+						  &file->flags);
-+					trace_buffered_event_disable();
-+					atomic_dec(&file->sm_ref);
-+				}
- 				pr_info("event trace: Could not enable event "
- 					"%s\n", trace_event_name(call));
- 				break;
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index 7f5ec9ff19e5..6fdcfd804a65 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6704,18 +6704,17 @@ static int hist_register_trigger(char *glob,
- static int hist_trigger_enable(struct event_trigger_data *data,
- 			       struct trace_event_file *file)
- {
--	int ret = 0;
-+	int ret;
- 
- 	list_add_tail_rcu(&data->list, &file->triggers);
- 
- 	update_cond_flag(file);
- 
--	/*
--	 * On failure the caller undoes the registration, and
--	 * hist_unregister_trigger() can only find the trigger here.
--	 */
--	if (trace_event_trigger_enable_disable(file, 1) < 0)
--		ret--;
-+	ret = trace_event_trigger_enable_disable(file, 1);
-+	if (ret < 0) {
-+		list_del_rcu(&data->list);
-+		update_cond_flag(file);
-+	}
- 
- 	return ret;
- }
-@@ -6992,8 +6991,15 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
- 		goto out_free;
- 
- 	ret = hist_trigger_enable(trigger_data, file);
--	if (ret)
--		goto out_unreg;
-+	if (ret) {
-+		struct hist_trigger_data *td = trigger_data->private_data;
-+
-+		if (td->enable_timestamps)
-+			tracing_set_filter_buffering(file->tr, false);
-+		if (trigger_data->cmd_ops->free)
-+			trigger_data->cmd_ops->free(trigger_data);
-+		goto out;
-+	}
- 
- 	se = find_synth_event_call(file->event_call);
- 	if (se)
-@@ -7003,10 +7009,6 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
- 		hist_err_clear();
- 
- 	return ret;
-- out_unreg:
--	event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
--	/* The unregister frees trigger_data, skip out_free */
--	goto out;
-  out_free:
- 	remove_hist_vars(hist_data);
- 
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index 96203ba72ab9..34943c648fa8 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -610,6 +610,10 @@ int trace_event_trigger_enable_disable(struct trace_event_file *file,
- 			return ret;
- 		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
- 		ret = trace_event_enable_disable(file, 1, 1);
-+		if (ret < 0) {
-+			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
-+			atomic_dec(&file->tm_ref);
-+		}
- 	} else {
- 		if (atomic_dec_return(&file->tm_ref) > 0)
- 			return ret;
--- 
-2.43.0
-
+Acked-by: Bernard Metzler <bernard.metzler@linux.dev>
