@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796541375;
-	b=rssvyjC/s3trqSHDwqWXDTmfLn/G18/vC99MI9whMwJ6u5igGunEF4i3M6/sd5fq/NTV
-	 +/UsbqOtrqsjrp7sdO4n1DHxo2JMNUTZwdYyQ+2Dcv4TVnjwpqrmwpKvTuc0ocemAmn04
-	 x5/y88ULsN4MtHRTl5vHly2OvLQhKUYaehw0l4E0n3WM76pYA/vhPJMEwag1ZtYdoDEBH
-	 W477bVjvjMiEhuwXXoRTYHVxcVtD26RGVniiaMuu4EjAd7Makq1nKGmzfy/FoUfggdfuw
-	 YIgL5ZptisCr5FuwxIr0O/DzKPqf7en6YSjcBoTwklKdWnsDO8aIBThkE483BpbOs9A==
+	t=1796541382;
+	b=FIRNoJHa1NuCFAj2uXlrvHkMkMBKQ9LKFo/rtOfYvC/qGjR6pQWXk3MhDtK39u545Byj
+	 6GYqt84cBhgVIKIDVKoVwu13xo8HbLNQdaKL7I8Y3s3Sh9k6ttyJucj4He5CWQ4d/Smzr
+	 oViCtKiMAvr32RGHrl0XDZ7eqWMAY9VLn70zRknKbPZNaabS2mQcG4h6WjyKlnLBb2VEa
+	 Fds19V24gdNp08dwl+61PVTntLqIGJL7HZCoeu3G/KGphD9RPal6BBCqN7qBe7SpRRk5Q
+	 Cop2xr55gYpMWwaXzhqrh5HrAGLvQfcWJ6mAGitoHNgGP3mvJAvWAGP7yW6urd1efMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541375;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=z6qKbxYUnTe/bfVb87DV+Tsqb0LxZdNsOHT2LtoIx9E=;
-	b=2wKUS55dEph4DebfCUXW6nR3D2peP/6NnjIMc7zlw10eSSwyuB8kiakIJFdeKjCz6907
-	 F0IRhd62Hb1/JRyWiRbi+9e7Ql/hBe4vjijCwXlkfLeDgQkX8rpMBhbE9U1CUuNbHxix6
-	 QpUIpMNkmWl6UopHjAlGzWAkoETokoyR9cieL3XBrJrvjK2hReJBkQBbt5bIhYUHtoVCI
-	 p1iSqEw658uCDsjSyOpWGmzqjxbpBOQ/0n8gu9RCgi45Ii/Tg3NjzMTNlc7iqBlKP6Rf4
-	 8bkWqKsS8CHRMiG7Z1TK1dfr62F/5Xk9c/YaRf792s+62DdDLoyDLywDNzvK6FPKV+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541382;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=3jy+d9FZRTnP66DSQpvAjTNyGnbWkyPagcLfT6ZCItI=;
+	b=VhyDmOJwxzKILsO9+ITfmHmWrfGKN8SlIlzSBrkwMlgeU2JbNOHDFE3Nyhq/aPrL+/iP
+	 1aZjltsF66VWBcNC2832EO07rTseu9rot5Jz0/Tgiywk6+OCk/HHl8zUcOCUxG/h3O2R1
+	 Kx4UGTkAW1SB56VNkr9Q0/9Ysh9YrQpxCrgEmzy/GPMgpDJXZLU6//DmOBYw8gWldFK4/
+	 PtkagjGGfO3hNVwQuB+BGX24joyRbLxOk16AhgDzGDn+J5gu7LxUr9vmHWWgVcHXYkVFI
+	 1/lbFk9ch4VcaryCEQNhvk1Qod9maQRM/WWLz9ejemAIPueoqhWckNnL2hmm07/TMvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wj0DjCcL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=D7Vrsojr;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 833C3606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 07:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04635606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 07:16:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04635606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wj0DjCcL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E7791F0092B
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 07:16:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796541375;
-	bh=z6qKbxYUnTe/bfVb87DV+Tsqb0LxZdNsOHT2LtoIx9E=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Wj0DjCcLCIy2A8KopvASYsTUnX5EBR0HqnS4fmO4C9/VqM5DnERVR1vJgOJrP2h+a
-	 X0AcvuJch+AnuLdG33c97J4iL3HruUx9QcQ0+R0fzVXWrn3e75NcC7MZsT0yd4trks
-	 KDx3LIpZAKYgtGUSBLQ0AIAxYT0wjpvgGOIPpJlfBwanDHMxR0XsGrn+kHvS2YAEbv
-	 raBodierM+KCG+xL5SFmC43cK413UsqNLOyFWJSheyZbaTw7zOB6R+bs2Hs9KG5ROJ
-	 XtWZ31Ejs+/+Uc6HiFw7w+ZyvIK+kjGgTRgef899Q3TBJeoWnDDMYZZbXjVQrdNsIV
-	 wRmw5Yrb6wjow==
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5235be7be9so346251066b.2
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 23:16:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGpwJFo6a3DUqn5cjy53D7aQJhceKWPkR711oErD52c1ZbEQz5cVJ9tqrso/kdPtPB1kuh2f+GXeRzehkY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8RH5dlxVldAcSHYXNH6PjIs2wZWDj5/CfVvU6i+hvfn7IUayl
-	vRwKwZJFrSW2fVzag8rfZAZA7osrvCLLgl27e4BkMP4REZOCJCXfEIR3BvG83ISdxTtP3DS91Gd
-	0sZ3kkAeVTMtI3fvxR/P2fc6DcM8SV+Y=
-X-Received: by 2002:a17:906:8e17:b0:c50:521f:13de with SMTP id
- a640c23a62f3a-c52625222aemr422669666b.35.1796541373872; Sat, 05 Dec 2026
- 23:16:13 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=D7Vrsojr
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2651386c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 23:16:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796541381; x=1797146181; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3jy+d9FZRTnP66DSQpvAjTNyGnbWkyPagcLfT6ZCItI=;
+        b=D7Vrsojrrz/itpL83O47LNm3d/5BgPxTntHobm/4516K78OAAvAJFEZBturU0T1+j/
+         RV67M9QX3v/hb2+QXpUPa2ybB1tXlbsbg1TdeR5yLwO6hzfDVVR7RGiAt9g9dBuMpjQR
+         nvC5mZIp3E475+PsokhBtQjf5YSY9vCY5YPr8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796541381; x=1797146181;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3jy+d9FZRTnP66DSQpvAjTNyGnbWkyPagcLfT6ZCItI=;
+        b=F3amX2XDsODTVAEnH5ATwRzQjmUmPA+d0Wdg7hlF8C6Ow9s3mUVMzOUB7S/9ipZBag
+         A5fdZy9jZA/8lkqF+/w7jQzsRl7GC4z5TYj7Q+vfCG0Y+tk+UPSEBypmEhXlwj8P/E6L
+         03UJO2Y/843LZPqCdx4j94Q3HSzTg2wGuyjoGgde6dFN32KTnei+XGPtm01oo8+Mxtf9
+         OBBZfHmb7eHmYnyO60Cqgdtiy28kWWj62PX+X8ih8VEJvzMj8AtQ62LJEG3mLhwNULgq
+         mXTFT0YbYP5KsVfZKqcgxS+coZQlwR5Paot6xk44GaV8yzSJR5ZRjF3Vwxmq1ipObpVe
+         kVwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGnAzdNA8d8up/87lNHSGECwltTSBFmCgI7sb5yQ42KS5PbHgjZuiInfbiJb8hTwXcJeIMxac/rR7IVqos=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9/AE2S9umXOhFHEnEop9ldOviqa8OYYGLtEOnojfXneQpgrNR5
+	EJOQXWvDNjh6H9wsBgBcaKkSbLTTB/8dZSVAyCZqjNYCb6afAlQ54zd1upgsRP4UoA==
+X-Gm-Gg: AZFdTZf3d0a4jXMltuEd5WTA50bdhgmtxK1e1OfkyZWpUEHDX+0LVjQqkz2l9vogl/3
+	+fkJ3HncVauqLTCJ85LL9oipXtXRXwDXyIoa9ELlthnBJr1ONXdWdv+7Faj2HbgtejjniClem/5
+	qzXEl2E9l96BDfkAP10Ph+osZ2t1dRtTL5UMGpDjcwVuW7hTsYTp7AuS+c0CFdkIZFUzedlfx85
+	lRPRP+IxtqMMnIFbOwrR4Qu9d7eO6OOBQnIoK/Zh5i0zHp/dHVN/3fqSOVgLhQsBkDIKwWMKtt4
+	MXG/Aq0CeX/kiCubm/2BBX87nDL6uZhh3iALKbIFNt/szVaaJ8O/dJ3HS9gnOP71WLTMskGmGk6
+	ic4Nck22yZNC38tKolRfNIpdQBfGYALTxYbAtp5GG+IG5FbhXDhwEfFZiYQRXKJU1CFPN64XNzd
+	RDtf3Rlz9a42dJab4Cvhl2zKEfnRBX/tmrjGcfVQBSYQwfwW2rf12EX/BZAjs+tOHmKcXVARBMb
+	nsgPV7D5CouZbwxum30cK5YYJLr+978U8rVzM+PmVQ2eaJ2zx86eoVxZpL5DzaS6FLFNhS1/ven
+	UOgwN8WO+CGyI1FwChLDuJS0pkSt4Y4ueIGft8AdyyEndVCrFqj31SsDCo8iAHVAQZq2
+X-Received: by 2002:a05:701b:2052:10b0:1b5:cae0:473c with SMTP id a92af1059eb24-1b5d712839fmr6453769c88.33.1796541380953;
+        Sat, 05 Dec 2026 23:16:20 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:b038:d139:bc86:b03e])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm23610082c88.1.2026.12.05.23.16.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 23:16:20 -0800 (PST)
+Date: Sun, 6 Dec 2026 16:16:17 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Barry Song <baohua@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Minchan Kim <minchan@kernel.org>, linux-kernel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-mm@kvack.org
+Subject: Re: [PATCH v2] zram: keep the hot statistics per CPU
+Message-ID: <axUK_5bEhkfaJo5d@google.com>
+References: <20261124001128.7408D1F000C6@smtp.kernel.org>
+ <20261206052927.2499698-1-senozhatsky@chromium.org>
+ <CAGsJ_4yBPX1f5rvrcN+OMdW_S+tcWB8A+6533pnn8PYq0HqaJg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,96 +97,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com>
-In-Reply-To: <20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 6 Dec 2026 16:16:00 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-B6hM4ttW+czNGn98w4dTigQ7zYTCfbv6XUknamFLkXg@mail.gmail.com>
-X-Gm-Features: Aa3M54pmEHaO88PXhmh1fyFGOXJmuuH9XKVBZ9xMeS0QQ130UtimG4GckSm0Mn8
-Message-ID: <CAKYAXd-B6hM4ttW+czNGn98w4dTigQ7zYTCfbv6XUknamFLkXg@mail.gmail.com>
-Subject: Re: [PATCH v3] ksmbd: build a response when the connection state
- stops a request
-To: andreas@aclaesson.com
-Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	Tom Talpey <tom@talpey.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Ian Bridges <icb@fastmail.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAGsJ_4yBPX1f5rvrcN+OMdW_S+tcWB8A+6533pnn8PYq0HqaJg@mail.gmail.com>
 
-On Fri, Dec 4, 2026 at 11:18=E2=80=AFPM Andreas Claesson via B4 Relay
-<devnull+andreas.aclaesson.com@kernel.org> wrote:
->
-> From: Andreas Claesson <andreas@aclaesson.com>
->
-> __process_request() does not run a request when the connection is
-> exiting or needs to reconnect. check_conn_state() then writes
-> STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
-> through a struct smb_hdr, which is the SMB1 header, and
-> __process_request() returns SERVER_HANDLER_CONTINUE, so
-> __handle_ksmbd_work() goes on to set the credits and to decide whether
-> to sign the response.
->
-> Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
-> response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
-> check_conn_state() does not pin one.
->
-> For a single request nothing is sent. On a session that does not
-> require signing nothing is signed either, because the command value
-> that is passed to is_sign_req() has not been read yet and is still
-> zero, which smb2_is_sign_req() takes for a NEGOTIATE.
->
-> For a later command of a compound, that value is still the one of the
-> previous command, so a signed compound is signed. The status is not in
-> the response of that command either: with the SMB1 layout it overwrites
-> part of StructureSize, CreditCharge and the low byte of Status in the
-> header of the first response. The signing code then does not find the
-> response it is asked to sign:
->
->   WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0=
-x260
->   Workqueue: ksmbd-io handle_ksmbd_work
->   Call Trace:
->    smb3_set_sign_rsp+0x2ba/0x510
->    handle_ksmbd_work+0x10a2/0x27a0
->
-> A client with a session can trigger this. One connection sends a signed
-> compound of a LOCK that blocks and a NEGOTIATE. A second connection
-> then sends a SESSION_SETUP with the PreviousSessionId of that session.
-> destroy_previous_session() marks the first connection as
-> KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
-> that follows it is stopped by check_conn_state(). A second NEGOTIATE on
-> the connection of the compound, which sets it exiting, has the same
-> effect on the command after the blocked LOCK.
->
-> Build the response with the set_rsp_status() operation, which writes
-> the status into the response of the current command and pins an error
-> response, and return SERVER_HANDLER_ABORT, as the other early error
-> paths of __process_request() do. This skips the credit and signing
-> steps of __handle_ksmbd_work(), which must not run for a request whose
-> MessageId, CreditCharge and signature have not been checked.
->
-> The stopped request is not charged. Its response ends the work, so it
-> carries the credits that the earlier commands of a compound were
-> granted.
->
-> The response is signed only if the request is signed and passes
-> validation and the signature check. Otherwise a single request that is
-> signed, or whose session requires signing, gets no response, and a
-> later command of a compound gets an unsigned response: the previous
-> response already points to it, and dropping the message would also
-> drop the earlier responses. An encrypted request is answered encrypted,
-> as before.
->
-> Move the handling of the last response of a compound out of
-> is_chained_smb2_message() into smb2_end_compound_rsp(), so that it can
-> be used here before signing.
->
-> Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-> Assisted-by: Claude:claude-mythos-5-2
-> Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
-Please check Sashiko's review comments.
+On (26/12/06 14:53), Barry Song wrote:
+> >         ret = sysfs_emit(buf,
+> >                         "%8llu %8llu %8llu %8lu %8ld %8llu %8lu %8llu %8llu\n",
+> >                         orig_size << PAGE_SHIFT,
+> > -                       (u64)atomic64_read(&zram->stats.compr_data_size),
+> > +                       zram_stat_read(zram, ZRAM_STAT_COMPR_DATA_SIZE),
+> >                         mem_used << PAGE_SHIFT,
+> >                         zram->limit_pages << PAGE_SHIFT,
+> >                         max_used << PAGE_SHIFT,
+> > -                       (u64)atomic64_read(&zram->stats.same_pages),
+> > +                       zram_stat_read(zram, ZRAM_STAT_SAME_PAGES),
+> >                         atomic_long_read(&pool_stats.pages_compacted),
+> > -                       (u64)atomic64_read(&zram->stats.huge_pages),
+> > -                       (u64)atomic64_read(&zram->stats.huge_pages_since));
+> > +                       zram_stat_read(zram, ZRAM_STAT_HUGE_PAGES),
+> > +                       zram_stat_read(zram, ZRAM_STAT_HUGE_PAGES_SINCE));
+> >
+> 
+> I'm wondering if batching multiple counter updates and reads would
+> help further, along the lines of what Hongfeng originally proposed
+> (with the code adapted to Sergey's new implementation, of course):
+> 
+> +     stats = get_cpu_ptr(zram->pcpu_stats);
+> +     u64_stats_update_begin(&stats->syncp);
+> +     WRITE_ONCE(stats->pages_stored, stats->pages_stored + pages);
+> +     WRITE_ONCE(stats->compr_data_size, stats->compr_data_size + bytes);
+> +     WRITE_ONCE(stats->same_pages, stats->same_pages + same);
+> +     WRITE_ONCE(stats->huge_pages, stats->huge_pages + huge);
+> +     u64_stats_update_end(&stats->syncp);
+> +     put_cpu_ptr(zram->pcpu_stats);
 
-https://sashiko.dev/#/patchset/20261204-ksmbd-conn-state-rsp-v3-1-b03e3c817=
-43d%40aclaesson.com
-
-Thanks.
+I suppose on 64-bit this just saves preempt_disable/enable, as
+__u64_stats_update_begin/end should be no-ops?
