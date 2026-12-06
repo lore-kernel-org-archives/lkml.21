@@ -1,78 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601111;
-	b=K4SkM8PqDI24H45f/brx0dxmROMH2788grTBgXBFeuD9+E4UbBUeFqGyePlXfCADNiar
-	 vmXhu8+hYtB/x/ju8XqML4W5OzX5908VoOFo2UOfO/pyuGuiJ+6livP1CBqAC3tDar7Gq
-	 Q6dT61h0sAzPIM6acFgkqS3KKP5WFqPpJnqnZ/mj2RH6rjZ7iTTg0/CCLwvd1pFM4otxm
-	 6LW69HAxz0jU8U8f/rXwC+Rj5ANWsQjYLucaoqHNbfIlFlx3qDagfPDGGoWF4o7GvuxHY
-	 Bd9kLAKKnCjKIO+6sRH5g8e5f2wCShMGtldtWaWBah7oL6f0Ypy5Pxjkfc4PTM9VP6w==
+	t=1796601112;
+	b=WHzpP3Gwc7//ckg9wOfH+f++27Qng+LFACStE1VyVJ1oLT8EZy4zLJPODApqiiONS+mt
+	 zajwMaWam2pZ35RZ48FD9cQ/fQsFhVxEyj4Ft7/NffT21/IH4VoQlHedU8I1i2IJCOIX3
+	 1DBB84oiUtxq7puDtWZ0GaRa+ADG8jnTXSDa/Q1Nvzdckm/Hbzutc9NjDfzq9vavsWHXR
+	 6nPGjw9yfUVl5EYUIrtHYpn3nI1knM927Y7NZdgGF39rLZQifoA4Dp/HHtFtKhUbxWA5W
+	 +2HlP7xL8tTYUI4DFKcrnuTJKe4YuNy/eoIGo79YuPwEt8g3GyvWT384lgaMiV4eVyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796601112;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=uEwLz0snnU4JnzelPimKpdUTyFNnFwmJW3KqkBPu8fM=;
-	b=oS5z88vLAFhdskEQdMup3I30IuevPLJLlOQDIvVnX6jJAi07rljMcoBIavEBBP9CHT/Z
-	 cOFnNTbFKYJ+UU6SHBEjPQ7UwN1BH+bnfmkDqyB4LXs4CXSE4a0WXgPRZZ9oAtptL/hlL
-	 ZkC+xdTfaKJEIwKSQfjrOJJyJQgC2D9IaDDyJQj4qKR4UjF5aoqyW+pfIEjigFVtkjT6k
-	 Lssuf9pnFIOYAwXh/g6lbEMTan1xyG8BpEaoKze2E56ROoxRziMkR/J2Z1J9SbewRijlu
-	 x7JxoC3J+JQA7V5V3URnbfohOU696VQeVHmLuITaGcdw3KrYA3HZQKYJPmfsoDBKrpQ==
+	bh=WC/an/Rf0ZzGEjY+TSTeRptAz0EV27KBDmG4rKl5Wbk=;
+	b=R090HWlibEsKjgdCquUTovjKETX6ygARNqe4GkTg1W41Xp8lNz+1GQIt+41BfUIFyaN3
+	 KZdbsa5IloIVXkAsmBJEgXwS+HO6ct7hC8/H2afrvIzDRFkKokiWasE75k9jn776qDg4B
+	 1jiTuR2T3bgsbbLbmSNxUsMFn5lwo7y8bHQ6SgpEWaEvC4iZWW8BkMheH7X9XLGanjRDT
+	 J0PFxMdFqYy/IL4fkqyfyo5GnZ5NSSVE+Qfk38/SyrFoQFvgHTrKwl7aSQN2C/Lok8PK7
+	 ZsyPMpW5H+Nw0C6J1qo1+yLZU686qJWbVWyHHHslK+E04PNw2r9xaVjwAgEfQaFX+fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=V8lAbmLx;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BItpl67v;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fBYoMny8;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OdgCAIia;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BABBF606A684;
-	Sun,  6 Dec 2026 23:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BABBF606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A9A606A321;
+	Sun,  6 Dec 2026 23:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A9A606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=V8lAbmLx;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BItpl67v
-Date: Sun, 06 Dec 2026 23:51:46 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fBYoMny8;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OdgCAIia
+Date: Sun, 06 Dec 2026 23:51:48 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796601108;
+	s=2020; t=1796601110;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=uEwLz0snnU4JnzelPimKpdUTyFNnFwmJW3KqkBPu8fM=;
-	b=V8lAbmLxUS639LuZutzUvBZIzcFYskqXZjrPw120PettNdJlYi8fVmIHvtP0NA6ABW1zcy
-	TIJIXGf55mY+0phvkj4DHnBwC73hWprYpZMYd6p3D/1RfbTra2/YOUshMk2rQ0YejfzxuQ
-	sGkRbX8hh55dlZKP9cW+Ryc+s6j4+8zyXXZnYMRIrWtw17FEmz16Dwo9gQfAQFTWR8FTIv
-	/OBOxr8GnqP7HFCwv6hon/qOgewfGwv8gEE+BQPRs8QI6AkVAZFkLBG9bXFQgL7aomq2J0
-	mwSYex4ZsREe2tPSbcFIAgFGIXcixn5bYIDNhbpCjPx0epfBN5zwNj6/fwe/Qw==
+	bh=WC/an/Rf0ZzGEjY+TSTeRptAz0EV27KBDmG4rKl5Wbk=;
+	b=fBYoMny8qh1sTiwP1Il9LBMUCsDPHqkZPQe6xWk6vWFIAw5xWFgS2i7fib2Dlt+xKRJpo6
+	oNiz6dkHgQmsoeWtCUZoKdxVJ5o9ZB9Yubz+nQ4ZAftqbFeuNNdvm81wjRlGFaXSbvxXXq
+	1gXfKfWNM5j9Kzbz2W8Yj2+mlvaHxaXGjbt0DVOELW9vb9tlwsGzOhBw0RmezXCOfqFg2y
+	11Dbf/UnxZSn38626BjhqUnLsO5hYqw4jyI8aMA0J+78pZvNaAnXt4BN+P2dmdoADXESCG
+	eARDG1dBF886PpT0TFM0lTtAjMZNXuFGYL5g7Ej3ag0gHgo763krYjhLXnLQrQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796601108;
+	s=2020e; t=1796601110;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=uEwLz0snnU4JnzelPimKpdUTyFNnFwmJW3KqkBPu8fM=;
-	b=BItpl67vdbtKTHChrCtiyrlP/F0GLrqMU2i2/AP3oWifoJ4VbZnbHKmXhft4ue2m9IOfy4
-	WG0AY/QwYa44fuAg==
+	bh=WC/an/Rf0ZzGEjY+TSTeRptAz0EV27KBDmG4rKl5Wbk=;
+	b=OdgCAIiacdybT0tQ3sBqlw8P6S9opPGJYd98AI0NeY+IDKUXIg45T4/IuiHYGiyfu+V1sD
+	Ch26/y12q2wbraAg==
 From: tip-bot2 for Thomas =?utf-8?q?Wei=C3=9Fschuh_=28Schneider_Electric=29?=
  <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject:
- [tip: timers/core] timekeeping: Introduce and use timekeeper_is_clock_valid()
+Subject: [tip: timers/core] timekeeping: Remove the unnecessary tk_is_aux()
 Cc: thomas.weissschuh@linutronix.de, Thomas Gleixner <tglx@kernel.org>,
- John Stultz <jstultz@google.com>, x86@kernel.org,
- linux-kernel@vger.kernel.org
+ x86@kernel.org, linux-kernel@vger.kernel.org
 In-Reply-To:
- <20261130-timekeeping-conditionals-v3-4-3f95edbfec4d@linutronix.de>
+ <20261130-timekeeping-conditionals-v3-3-3f95edbfec4d@linutronix.de>
 References:
- <20261130-timekeeping-conditionals-v3-4-3f95edbfec4d@linutronix.de>
+ <20261130-timekeeping-conditionals-v3-3-3f95edbfec4d@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,7 +80,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179660110682.2286038.9060860978081074533.tip-bot2@tip-bot2>
+Message-ID: <179660110865.2286038.1506078408537100850.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -92,105 +90,66 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the timers/core branch of tip:
 
-Commit-ID:     777ebc89fd29f4469769ad17ccee3e8c9da5250d
-Gitweb:        https://git.kernel.org/tip/777ebc89fd29f4469769ad17ccee3e8c9da=
-5250d
+Commit-ID:     338a698c2d2bc4595a78347b95c08fad044ffcfa
+Gitweb:        https://git.kernel.org/tip/338a698c2d2bc4595a78347b95c08fad044=
+ffcfa
 Author:        Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@=
 linutronix.de>
-AuthorDate:    Mon, 30 Nov 2026 17:50:03 +01:00
+AuthorDate:    Mon, 30 Nov 2026 17:50:02 +01:00
 Committer:     Thomas Gleixner <tglx@kernel.org>
 CommitterDate: Mon, 07 Dec 2026 00:48:42 +01:00
 
-timekeeping: Introduce and use timekeeper_is_clock_valid()
+timekeeping: Remove the unnecessary tk_is_aux()
 
-If CONFIG_POSIX_AUX_CLOCKS is disabled only the core timekeeper exists
-which is always valid.
+Any timekeeper which is not the core timekeeper is already known to be
+an auxiliary one. There is no need for an additional conditional.
 
-Introduce and use a helper function to avoid the runtime conditional
-in this case.
+Remove the 'else if' and the now unused tk_is_aux().
 
 Signed-off-by: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@=
 linutronix.de>
 Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Acked-by: John Stultz <jstultz@google.com>
-Link: https://patch.msgid.link/20261130-timekeeping-conditionals-v3-4-3f95edb=
+Link: https://patch.msgid.link/20261130-timekeeping-conditionals-v3-3-3f95edb=
 fec4d@linutronix.de
 ---
- kernel/time/timekeeping.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ kernel/time/timekeeping.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
 diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index 952683f..905b9dd 100644
+index bad9d9c..952683f 100644
 --- a/kernel/time/timekeeping.c
 +++ b/kernel/time/timekeeping.c
-@@ -90,6 +90,11 @@ static inline bool timekeeper_is_core_tk(struct timekeeper=
- *tk)
- 	return !IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS) || tk->id =3D=3D TIMEKEEPER_COR=
-E;
+@@ -66,10 +66,6 @@ static inline bool tk_get_aux_ts64(unsigned int tkid, stru=
+ct timespec64 *ts)
+ 	return ktime_get_aux_ts64(CLOCK_AUX + tkid - TIMEKEEPER_AUX_FIRST, ts);
  }
 =20
-+static inline bool timekeeper_is_clock_valid(const struct timekeeper *tk)
-+{
-+	return !IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS) || tk->clock_valid;
-+}
-+
- /* flag for if timekeeping is suspended */
- int __read_mostly timekeeping_suspended;
+-static inline bool tk_is_aux(const struct timekeeper *tk)
+-{
+-	return tk->id >=3D TIMEKEEPER_AUX_FIRST && tk->id <=3D TIMEKEEPER_AUX_LAST;
+-}
+ static inline struct tk_data *aux_get_tk_data(clockid_t id);
+ #else
+ static inline bool tk_get_aux_ts64(unsigned int tkid, struct timespec64 *ts)
+@@ -77,10 +73,6 @@ static inline bool tk_get_aux_ts64(unsigned int tkid, stru=
+ct timespec64 *ts)
+ 	return false;
+ }
 =20
-@@ -1377,7 +1382,7 @@ void ktime_get_snapshot_id(clockid_t clock_id, struct s=
-ystem_time_snapshot *syst
- 		seq =3D read_seqcount_begin(&tkd->seq);
+-static inline bool tk_is_aux(const struct timekeeper *tk)
+-{
+-	return false;
+-}
+ static inline struct tk_data *aux_get_tk_data(clockid_t id)
+ {
+ 	return NULL;
+@@ -878,7 +870,7 @@ static void timekeeping_update_from_shadow(struct tk_data=
+ *tkd, unsigned int act
 =20
- 		/* Aux clocks can be invalid */
--		if (!tk->clock_valid)
-+		if (!timekeeper_is_clock_valid(tk))
- 			return;
-=20
- 		now =3D tk_clock_read_snapshot(&tk->tkr_mono, &chs);
-@@ -3192,7 +3197,7 @@ static int __do_adjtimex(struct tk_data *tkd, struct __=
-kernel_timex *txc,
-=20
- 	guard(raw_spinlock_irqsave)(&tkd->lock);
-=20
--	if (!tks->clock_valid)
-+	if (!timekeeper_is_clock_valid(tks))
- 		return -ENODEV;
-=20
- 	if (txc->modes & ADJ_SETOFFSET) {
-@@ -3332,7 +3337,7 @@ static void tk_aux_update_clocksource(void)
- 		struct timekeeper *tks =3D &tkd->shadow_timekeeper;
-=20
- 		guard(raw_spinlock_irqsave)(&tkd->lock);
--		if (!tks->clock_valid)
-+		if (!timekeeper_is_clock_valid(tks))
- 			continue;
-=20
- 		timekeeping_forward_now(tks);
-@@ -3351,7 +3356,7 @@ static void tk_aux_advance(void)
- 		struct tk_data *aux_tkd =3D &timekeeper_data[id + TIMEKEEPER_AUX_FIRST];
-=20
- 		guard(raw_spinlock)(&aux_tkd->lock);
--		if (aux_tkd->shadow_timekeeper.clock_valid)
-+		if (timekeeper_is_clock_valid(&aux_tkd->shadow_timekeeper))
- 			__timekeeping_advance(aux_tkd, TK_ADV_TICK);
+ 		update_fast_timekeeper(&tk->tkr_mono, &tk_fast_mono);
+ 		update_fast_timekeeper(&tk->tkr_raw,  &tk_fast_raw);
+-	} else if (tk_is_aux(tk)) {
++	} else {
+ 		vdso_time_update_aux(tk);
  	}
- }
-@@ -3379,7 +3384,7 @@ bool ktime_get_aux(clockid_t id, ktime_t *kt)
- 	aux_tk =3D &aux_tkd->timekeeper;
- 	do {
- 		seq =3D read_seqcount_begin(&aux_tkd->seq);
--		if (!aux_tk->clock_valid)
-+		if (!timekeeper_is_clock_valid(aux_tk))
- 			return false;
 =20
- 		base =3D ktime_add(aux_tk->tkr_mono.base, aux_tk->offs_aux);
-@@ -3442,7 +3447,7 @@ static int aux_clock_set(const clockid_t id, const stru=
-ct timespec64 *tnew)
- 	aux_tks =3D &aux_tkd->shadow_timekeeper;
-=20
- 	guard(raw_spinlock_irq)(&aux_tkd->lock);
--	if (!aux_tks->clock_valid)
-+	if (!timekeeper_is_clock_valid(aux_tks))
- 		return -ENODEV;
-=20
- 	/* Forward the timekeeper base time */
