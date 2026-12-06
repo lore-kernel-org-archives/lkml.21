@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796535515;
-	b=sBBL02/ReKoBsgMFVYvGFLGgj8lKA/uIZLiGTrjsUsxoJ7+JdRvgtfxWAbxFzuFWLMG1
-	 hp3ag9L6M0zqxzAxLsbkyfTT6tcSDtz6OcC8l0Yko5owK2MT9yTe66zaeFgZfus+PdchG
-	 EzDNTmfDL3fGktRJXS1Rt+UzNGlmrIAuMx7KtKRwaVALwk5xU4xAthFFe1HyqKJ96wqHK
-	 gkCnzo35JAtu9qoziKls/T7yY4JR/6zkweUiHtbsq/4sT74esNWdK6tKX99twfIM7hWiG
-	 VXO5eAypduI9rifyQw2/NotNF9fprFKVEEq8Mm3r4zhfgSypnUHIn8gZVYPVrB9bsQQ==
+	t=1796535521;
+	b=XAJh5OapWd/pFY6OUyH5+eYQOY5Zzh1xr1Cl6oe1RDWb5zbVcaL7T5fAX0O3HZYgdgCw
+	 BlBESJtVTTkIaZD1CCaa4kHetQM6zTbGPkbkeqzNogkAiQFA332L7s9rz3UT12Kkk7Rq4
+	 q2vOx9Gm+zoZ7mqfiajis0GIWLFNp40e+/1VvF8U8D4VKdUGIbY5qXf3n7QfrLASE/+k9
+	 MC84lUHv59YiPTZKTriq4hvbte42u48FCuGJ1kaXgq3d+Qxq56EJzWXWg4KEItpAv2AAh
+	 3dKuJ6eme6modufLKVIyirMH9ti45JGyxLKuKPsOE8TunmQEvnavsUUoWc35wUvA5Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796535515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796535521;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=WUTa5zkRXbOZpB8n2sc1xSLZZQ48N7QJmVH9Ei7Io5o=;
-	b=EDlhC4tGy5g7Q5TybIN/5g0pLxlSDcQHVPDLLObyIyl0qSitJUunAwZvdwVAREdLYSGy
-	 JqFrLIXazsyimH8GbE0lVV7LZRf5Fpv2minD1QH++hFhxIeG4HCNZFzPJX9gYfnRjrF2Y
-	 RxC1L+hF+YPA+DDcvyMFTJaS7p7jESi/usO/BnmUnx2j/sSsySV7sxlqqMQ+qQxQNIXNm
-	 2WsVXlu27DIBHzyxbpagdyqZVs8TXjuRUrboG7gJ0cQ/k9EjmGWCFzO/JW5MavF5aQg/u
-	 ySZ/GFhFvg3Pr5hW3dPRu7Lq/gCuTQ6CMV0gkk85xe71blNTIhfrFxXU69B6DTy5gDg==
+	bh=jBoe1JPgfAFKSH89oNeVMMBkIoCXXC14tztjNr7vJDY=;
+	b=OLuh9e142mUtN7e8Jsnecc27qECrtB5PSHjZ4qMwDL1EYu21J9T0uXQ8eKJZTcaYroS6
+	 lW3eubNX+n81fbBK9y+fo8kUwn0UaPHyD2SOnQ8mfqR6UzUu1WJz7H+PbST1PkQsTPY+x
+	 w+SeK5iQiEwyHCOlP+2g1/LegTQGWQRwA0huFM2kFbnPtMsgiT4TF/t8MblD3asxRrfWN
+	 +sLkJFqbA9VEohHsrH8xpTChDUKycuACYfh0Qxf/ewc+muEbJDLxj6eSVCWKi1eW5F275
+	 qHktNRiDVKv4vIsa3OmQYkfJH+BHEFMMk4kR4IHSYO1lywqZIQnBn1ETIBZ+8+Cpr7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RwocAX+9;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=CMnoYOo4;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E0F606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:38:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E0F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57643606A322
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 05:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57643606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RwocAX+9
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=CMnoYOo4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
 	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=WUTa5zkRXbOZpB8n2sc1xSLZZQ48N7QJmVH9Ei7Io5o=; t=1796535514; x=2111895514; 
-	b=RwocAX+9NfxHZks7zE9IRDpuPrbTNGF3z12RvO75WQ7mKv4m+pXBY0EShSL4aeGj2whiceqetiL
-	8ZsqgsKDoZcAYqmbEu/kjJH8TeL6wUKdNcrQVD3URL0f1ALMp8dTBCapcQdWE7C832Cshz+gXV8re
-	J15d0PNry4WOeZPQhImcSP3UEmOwhUn7NGC6sCBxAj/H5IYnrCDkc+uC103/v1RRASOyK2f1fo2Ne
-	gIjtSB2TSpsEJxzavDAY5UwQc9KJHxFNTY4pl670elk41dhKIRCwoUesCR9Lph7ndLpISeag6LBGF
-	V3Moj0kTDzdEaj0keZRALHI7hHcISZncAv7w==;
+	bh=jBoe1JPgfAFKSH89oNeVMMBkIoCXXC14tztjNr7vJDY=; t=1796535521; x=2111895521; 
+	b=CMnoYOo48oZOUMi6hD6dyRbBuEzz8Bfa+TihLaIND8ohEfByZ7i67vCNyg1YRIUkx4mqaXJ1R7b
+	Kj2YLiKKyBoNNP8SmhrztIA9UjEiMu6PFJwQyRKRxyphn746sC3O9FVOieC4P00Sv+t/piUCFvioT
+	EPZUrP1CE+ZfLNkejBYynm2JK7c4xv9DamSzog6tDcYS5FP0wXdHPTbr8hezJ2Qlcv2yQ03Y7G8Wp
+	LW52U9P8vmVHAXoFj52TmJ9lTzv7bcI51gC1UjwHWxX8EWBnpF+Ey5oPcGid/JUF7UDxFtTyde6Xl
+	/mXTASViZEeBRFGtEm+J1M5wCvLCTrK05RSg==;
 Received: from [58.29.145.179] (helo=[192.168.8.237])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
 	(envelope-from <changwoo@igalia.com>)
-	id 1xa4xD-00000002dPU-0dNT;
-	Sun, 06 Dec 2026 06:38:31 +0100
-Message-ID: <5eed9c65-ef2e-43d8-9c21-088e20a8c56d@igalia.com>
-Date: Sun, 6 Dec 2026 14:38:26 +0900
+	id 1xa4xK-00000002dPU-0dz9;
+	Sun, 06 Dec 2026 06:38:38 +0100
+Message-ID: <0b34d5b7-356c-4877-918a-72edd270ec08@igalia.com>
+Date: Sun, 6 Dec 2026 14:38:35 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,48 +60,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/8] sched_ext: Add p->scx.bpf_priv for O(1) task
- context lookup
+Subject: Re: [PATCH v2 3/8] sched_ext: Add scx_bpf_sched_id() and
+ scx_bpf_task_sched_id()
 To: Tejun Heo <tj@kernel.org>
 Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev,
  Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
  sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
 References: <20261203045618.982539-1-changwoo@igalia.com>
- <20261203045618.982539-6-changwoo@igalia.com>
- <03643694988c245d0cf8da3f7ee61680@kernel.org>
+ <20261203045618.982539-4-changwoo@igalia.com>
+ <19cdfb6abd7a81ad42e57cdff168db38@kernel.org>
 From: Changwoo Min <changwoo@igalia.com>
 Content-Language: en-US, ko-KR, en-US-large, ko
-In-Reply-To: <03643694988c245d0cf8da3f7ee61680@kernel.org>
+In-Reply-To: <19cdfb6abd7a81ad42e57cdff168db38@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/5/26 2:09 AM, Tejun Heo wrote:
+On 12/5/26 2:17 AM, Tejun Heo wrote:
 > Hello, Changwoo.
 > 
-> On Thu, Dec 03, 2026 at 01:56:15PM +0900, Changwoo Min wrote:
->> + * From @p's own ops, ops.enable() included, @p can't leave the scheduler
->> + * concurrently. Elsewhere, e.g. from a timer or a tracing program, the write
->> + * can race @p leaving and outlive the clear, as with
->> + * scx_bpf_task_set_dsq_vtime(). Synchronizing such writes is the BPF
->> + * scheduler's responsibility.
+> On Thu, Dec 03, 2026 at 01:56:13PM +0900, Changwoo Min wrote:
+>> + * Return the instance id of the scheduler @p is on, see scx_bpf_sched_id(), 0
+>> + * if @p is not on any. Without the rq lock of @p, @p may move to another
+>> + * scheduler right after.
+>> + */
+>> +__bpf_kfunc u64 scx_bpf_task_sched_id(struct task_struct *p)
+>> +{
+>> +	struct scx_sched *sch;
+>> +
+>> +	guard(rcu)();
+>> +	sch = scx_task_sched_rcu(p);
+>> +	return sch ? sch->id : 0;
 > 
-> This seems problematic with sub-scheds. AFAICS, a write which races @p
-> moving to another scheduler can land after the clear and leave the value on
-> a task that the other scheduler now owns. The other scheduler would then
-> take it for its own value, so e.g. a sub-sched can make its parent fail.
+> AFAICS, without CONFIG_EXT_SUB_SCHED, scx_task_sched_rcu() returns scx_root
+> whatever @p is, so this returns the root's id for a task which isn't on any
+> scheduler too, e.g. one which is already dead.
 > 
-> We have kfuncs which can be called with or without the rq lock held and
-> grab it as needed, e.g. scx_bpf_cpuperf_set(). Can scx_bpf_task_set_priv()
-> follow the same style?
-Yes, v3 does that. From an op called for @p, it relies on the rq lock or
-pi_lock the op holds. With no lock held, it takes @p's locks. It fails
-from any other op, and tracing programs can't call it. The ownership is
-checked under those locks, so a write can't land after the clear.
+Right. v3 replaces the kfunc with scx_task_sched_id(), a CO-RE helper in
+compat.bpf.h, following Andrea's suggestion. It returns 0 unless the
+task is in INIT, READY or ENABLED, as a scheduler owns a task only after
+ops.init_task(). So the !CONFIG_EXT_SUB_SCHED case reports the root's id
+only for tasks the root owns.
 
-For lockless readers, the store is ordered after the stores that set up
-what the value points to, with smp_wmb() and WRITE_ONCE().
-
-Thanks!
+Regards,
 Changwoo
