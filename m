@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583116;
-	b=TPNGvDSWqZTi2H5SgaH+G1M4b3PzPiSQ5QCsADEmg5fjxl0ZCi0x0NUaRcN2JxI6NqcD
-	 NW+VLrIimSCEVnJAtWtPuTLH7cF0owmbhr7YDYJglFIi5cSQMUsiwbyy3c3bsn/OYIlBP
-	 t13dnRLjyraRSTndMzik3OnzbpsgI9IMLj+1XJ0u2oDtGffczCoAmIP00h5GbFuNsvz3W
-	 6BnVLtdPlZwhMSI5u+Qacwx6jvfqaKTsqxRTawyHiO88ahG0kth+/worg3poDToJVCeZ5
-	 fzed9j2tElm+tt8HLVZvUOFjQUDAxAZoikN86S6lNkcYd2zqqzUgR6cq7sZGiWAbqXQ==
+	t=1796583121;
+	b=zVmhjH4p0NIQktigFfXrMhIFCEqE/Q+XIGrY/wmfn7bYG0e8LHziyYib20fGcCE15h8C
+	 7YwETm0Hl1WTPZMIO/nkOf/tbeiyYQl8zvZldShfsxRkEJAupbIBUdYEpOecNT63tM5aJ
+	 ZIdtexhQgMV0/2T1khI3mj5RhxlwQ2cQoRDmLB9wcanSJT/SgsgRYQjZ+fuAj8VBEDyLK
+	 NiNBNJS/bnHM5NJ1RjbM+RxrxJsOJtFZ2Oak7SjnBGOLeoSF9PNXL8xP9gAY4mhj7L/+0
+	 sbXnBmDAW73A1TJgkL9IKcbYMCj+e5EftY6atvcKZGt2x0aWQwJZl1EZ8jt7zbIImGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=grOfaszbiM+mZ6v6Ga0PkyInpZABEncRnDftHS52MAI=;
-	b=Uo6sEC9CRD1MhYsdHFbkbz3d+2+oYpPOqsR+HAqstwm4U4Z98lRCqvRUpfmU9RuUOr1h
-	 ALrditeSMpz7KntgmFz/D83x8hWyvGaSA6PppghkN2Fd7opLxwwCVIH+2g1RvKj98JIVr
-	 dQTriRRe0PYOTxlVSICWT+2vF93GOlcTdO8plRHC0zjlElc5O1H1fTtztueewXJ3+4B6h
-	 DdH7NKAFnyyVM1a5w+FNyolz+cYeVI37M/cwMdOhmPa55JtiVuOzWP/Qfdq41phtXdZ1D
-	 VpByBtk5Yqd6M34pTGVaDZ3HoOKd1XIU5CTX/j9pMJFWGukUWAr5cy4NJf3vFcQZSdA==
+	bh=b0pVouLK7NKdenEVxZ2fTuNWLslQYaCSEgVuIFcI+l8=;
+	b=ghBqchKBmS0+wcLGjgkgZO/makxqlvfrrGuEN9o9TUafDcg4Mao1Sk9NT/8un7f2VSzp
+	 L4DoIWe2RumOKPd5l07RggV1bz6RhRPOb7F62UI8yQUaIJSQSe3grzRagrBygqvK6hkEk
+	 Fkq723PwBf9jfY9vep11T6O9DjwuW+oR25NQGZw0HJUCul9I/IAPLsaSZDeCXTLPYEjhB
+	 q5ruHCUrK4ZkZboEnJ6StQ9OJPbv6N3UboxZavUx9rjjO+spZdkvjLAHPo2FAM22aq+no
+	 cOsbsTl4oiJIn3vKVglTASR9HjSWTvvx6Zz+gKGYjuR0+nivzAni2O0N78tciOnrUrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=chxHVI1j;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dAzqMxlM;
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7946606A337
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 18:51:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7946606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD36606A324
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 18:52:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD36606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=chxHVI1j
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so5564931eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 10:51:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dAzqMxlM
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4943ed99826so2558253fac.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 10:52:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796583115; x=1797187915; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796583119; x=1797187919; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=grOfaszbiM+mZ6v6Ga0PkyInpZABEncRnDftHS52MAI=;
-        b=chxHVI1j7bmPHeQbNloD5XOwGeZYuvbs4kXbUnBN2ewNsfD/6IrK9EE7JwBHdHJgRA
-         kKFrLjpfDp1rjAbiacfAQdzXSbrQflnsUCg0rzG81NVCJ4q1xnpfIIm6HBLnwN1Bu1O/
-         Rg0UiLWYRAE2qYrBLb/gpygHjyKXruogTD/ZqGppEaJCBGIxdhr+4uc4F545hgIaslLw
-         JC5i96MJ+/AIcb3O1IuxvUAVg1aCqAGKE1ajug127V4bjuv3WIJQJ1yO/IuWawDeB58t
-         /KOYK9hfhi9vLNhU42reFCWroBdu+VKZrLnYjP3qFJP7FlPlv5KVFtwxsjozl9G5xGB2
-         rY3g==
+        bh=b0pVouLK7NKdenEVxZ2fTuNWLslQYaCSEgVuIFcI+l8=;
+        b=dAzqMxlMaff1g/Q08BXs7fjsVAYWYkBqPrDW3iCU40PYq2/inRtjbNt0rau7zNkuAA
+         OjvFsevBTRwChaaIWF5hrnzVyTQIy/ujtXg7D55nUEk8VHvgUec/NGRNaBaWVe1p3cRy
+         uuLeiZTxL0l5oFwkgmYP9jizq5POdYwelyhLM6Wajo/GAw/6mOsaFP927jHkWBrxoHVj
+         NXm1+dEa4aSk7hF+DvGIibrtgZZx+ex3qJLRnvd6DJtdYrDpBwZpQSNoDWg4Bf6RpiU+
+         GNBf0efuzRFbr7yMofjnHQkHViVHs+z84fj0Ojotwyhbwztx22TCSCOdk9l3biPk5XD+
+         DKXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796583115; x=1797187915;
+        d=1e100.net; s=20260707; t=1796583119; x=1797187919;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=grOfaszbiM+mZ6v6Ga0PkyInpZABEncRnDftHS52MAI=;
-        b=c9Ugoy/6MOZCyrzK9lKf9LqUOoItES34kicS6iiyLJvEUto9llV2kMUhWTmlt3+TZp
-         NliEuzQfJpzEUKoMsvVHln8no7oJDYRPgTbqpSQhII3IpU84JkRE+IMNypTcY1coXHBb
-         NEG5EV3eljalCHSUNOpjg9oDavZM2jCXyeoo5FvUI2BePW4w5AjRuNxfcjdSMnjEhuNj
-         24yIr1ATx1JN5xhVleJ716SlFu1iQNgLuXHBoc7XYDwrNdgr6Ssil/bhQadr29Hz2ny+
-         XwrbneqsE3Y6cSdVvrV/4Um3dHtcsexv3Ma4/VcIaAiNKjNdyFbD/l8W9h9l/V9HI5Y/
-         OIEg==
-X-Forwarded-Encrypted: i=1; AL+hErFJXlODo2Bs62YDUo/ZqcXtbeJ2JQpYFU2ScVsxN3VRv4YW8ZK0RyR6s+jOWbHJC4i4cB9SdvSHQrLKoXo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZ7ovzJC+S/NN/FtWVlDeUx9hPfYVchKSMgp4wIZVHdrRtztzl
-	dZek0z/7WvBUfSnq8bsL1i7fdq1DZ+egUc+945nguuO5Is00HYRHdAjhEZmUzcc+5bTrKUQRxWM
-	mfeswhl5STg==
-X-Received: from dyba7.prod.google.com ([2002:a05:693c:63c7:b0:387:27c3:7fd9])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:c009:b0:386:a8a1:9855
- with SMTP id 5a478bee46e88-38751fc4070mr7817741eec.1.1796583114657; Sun, 06
- Dec 2026 10:51:54 -0800 (PST)
-Date: Sun,  6 Dec 2026 10:51:22 -0800
+        bh=b0pVouLK7NKdenEVxZ2fTuNWLslQYaCSEgVuIFcI+l8=;
+        b=IOrSa6E7VIxPYtWDfGE35te73+fhsRssnvlbI6gm46C/8+sfUo0aL1yFcw5GD3QRdz
+         kxscDeGAqqV6PecBryxXQub9ieQl5dgEHBX6byqXCOt5ddpD+whh4i7TZqLgZ/2j/rrw
+         lsLyHHdST9r7uKA4Iqai7TU++Bh7AyH1uiVkpXC76qHrXsPw0Ubl9zsVSaiivSpz0DaE
+         rOggH35HJ+hkaTqwrhySi7eI50TAPj7I4tM2OnUnBEIW39MsVGXT8tdDsfs6XFP88A9H
+         dIBOa8RYQK2Fw76lGaiuVdCKClS+1NepEtN/xEgef7wzoNkNmDpmCwYsGM9NjlErYw3V
+         ZcXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJtH+7Zv8CnOPB/xkPxp2fmugsLqZFqajQI38QcRd/9tSDkvK87WWRvCnyqILttop2nmWX8RTUTTAPtvA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TuPUOVZEDD/tcuBBzimefYp2AHzwVB7j6KAwiWW+gmlRWnKlQ
+	AS6nvbRbfkiNCtr/WNbtVEl/P7R9sfWaaj1W9/baFoPcnmqE49YyKmhCvSuVJiCqb3mZJpz0N6y
+	mIB/NCA+WYQ==
+X-Received: from oacwa11-n1.prod.google.com ([2002:a05:6870:b40b:10b0:4a7:348d:4121])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:eb09:b0:49e:4ed0:11ca
+ with SMTP id 586e51a60fabf-4e3d7db972bmr6871581fac.53.1796583119230; Sun, 06
+ Dec 2026 10:51:59 -0800 (PST)
+Date: Sun,  6 Dec 2026 10:51:23 -0800
 In-Reply-To: <20261206185123.4143797-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261206185123.4143797-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206185123.4143797-9-irogers@google.com>
-Subject: [PATCH v2 8/9] perf build: Depend on lib*-headers instead of archives
- in prepare
+Message-ID: <20261206185123.4143797-10-irogers@google.com>
+Subject: [PATCH v2 9/9] perf tests make: Only run shellcheck, mypy and pylint
+ in pure builds
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -92,201 +92,151 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-All five internal tools/lib libraries (libapi, libbpf, libperf,
-libsubcmd, and libsymbol) expose standalone install_headers targets that
-install (and for libbpf, generate bpf_helper_defs.h) headers without
-compiling any C objects. Previously, tools/perf/Makefile.perf made the
-prepare target depend on the full $(LIBAPI), $(LIBPERF), $(LIBSUBCMD),
-and $(LIBBPF) archives, made $(LIBPMU_EVENTS_IN) depend on $(LIBPERF),
-and made $(LIBPERF_UTIL_IN) and $(LIBPERF_BENCH_IN) depend on
-$(LIBSYMBOL) (since commit 96e808e5671d ("perf build: Move libsymbol
-dependency out of prepare step")), serializing compilation of perf's
-objects and pmu-events behind library compilation even though
-compilation only needs headers.
+tools/perf/Makefile.perf automatically enables SHELLCHECK, MYPY and
+PYLINT whenever those tools are found on PATH and attaches all of their
+check targets to 'all'. Because none of the other build configurations
+in tools/perf/tests/make change the shell scripts or Python files being
+checked (beyond NO_JEVENTS=1 skipping pmu-events/*.py, which is already
+checked by the default build), build-test was repeating hundreds of
+identical shellcheck, mypy and pylint invocations on every build target.
 
-Split out phony libapi-headers, libbpf-headers, libperf-headers,
-libsubcmd-headers, and libsymbol-headers targets that run only
-install_headers, and have each $(LIB*) archive target depend on its
-corresponding lib*-headers target (removing install_headers from the
-archive recipe so headers are installed once without racing):
-- Make prepare depend on libapi-headers, libperf-headers,
-  libsubcmd-headers, libsymbol-headers, and (under LIBBPF_STATIC)
-  libbpf-headers.
-- Make $(LIBPMU_EVENTS_IN) depend on libperf-headers instead of
-  $(LIBPERF) so pmu-events generation and compilation start immediately
-  in parallel with libperf and bpf-skel-prepare.
-- Remove $(LIBSYMBOL) from $(LIBPERF_BENCH_IN) and $(LIBPERF_UTIL_IN)
-  now that prepare provides libsymbol-headers (which also fixes
-  single-object builds like util/symbol.o from a clean output dir).
-- Update tools/perf/bpf_skel.mak so BPF object compilation depends on
-  $(LIBBPF_INCLUDE)/bpf/bpf_helper_defs.h (when $(LIBBPF) is set)
-  instead of $(LIBBPF), since $(LIBBPF) is no longer built before
-  util/Build and bench/Build run.
+Pass NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1 to every build target in
+tools/perf/tests/make except make_pure and make_pure_O (including
+make_with_gtk4, make_static, make_kernelsrc, make_kernelsrc_tools, and
+the auxiliary python_perf_target, clean, and feature-dump sub-makes).
+This keeps full linter coverage once in out-of-tree builds (make_pure_O,
+exercised by build-test and build-test-tarball) and once in in-tree
+builds (make_pure), while eliminating redundant linter runs and version
+probing across all other configurations.
 
-All link targets ($(OUTPUT)perf, libperf-gtk.so, perf-%, and the Python
-extension) already depend on $(PERFLIBS) / $(PERFLIBS_PY), which still
-depend on all full library archives.
+Also chain '&&' from ( eval $$cmd ) through echo into $(call test,$@)
+and $(call test_O,$@) in $(run), make_with_gtk4, make_static, and
+$(run_O). Previously those recipes ended with a semicolon before the
+post-build test, discarding a non-zero exit status from make when
+$(OUTPUT)perf had already linked before a linter target failed.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/Makefile.perf | 63 +++++++++++++++++++++++++++++-----------
- tools/perf/bpf_skel.mak  |  2 +-
- 2 files changed, 47 insertions(+), 18 deletions(-)
+ tools/perf/tests/make | 43 ++++++++++++++++++++++++-------------------
+ 1 file changed, 24 insertions(+), 19 deletions(-)
 
-diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
-index 60830a2a5f81..7ee4761d0c75 100644
---- a/tools/perf/Makefile.perf
-+++ b/tools/perf/Makefile.perf
-@@ -613,7 +613,7 @@ build := -f $(srctree)/tools/build/Makefile.build dir=. obj
- $(PERF_IN): prepare FORCE
- 	$(Q)$(MAKE) $(build)=perf
- 
--$(LIBPMU_EVENTS_IN): FORCE $(LIBPERF)
-+$(LIBPMU_EVENTS_IN): FORCE libperf-headers
- 	$(Q)$(MAKE) -f $(srctree)/tools/build/Makefile.build dir=pmu-events obj=pmu-events
- 
- $(LIBPMU_EVENTS): $(LIBPMU_EVENTS_IN)
-@@ -621,7 +621,7 @@ $(LIBPMU_EVENTS): $(LIBPMU_EVENTS_IN)
- 
- # The $(LIBPERF_UTIL) dependency is to ensure bpftool and vmlinux.h
- # aren't racily built for bench/bpf_skel/bench_uprobe.bpf.c
--$(LIBPERF_BENCH_IN): FORCE prepare $(LIBSYMBOL) | $(LIBPERF_UTIL)
-+$(LIBPERF_BENCH_IN): FORCE prepare | $(LIBPERF_UTIL)
- 	$(Q)$(MAKE) $(build)=perf-bench
- 
- $(LIBPERF_BENCH): $(LIBPERF_BENCH_IN)
-@@ -639,7 +639,7 @@ $(LIBPERF_UI_IN): FORCE prepare
- $(LIBPERF_UI): $(LIBPERF_UI_IN)
- 	$(QUIET_AR)$(RM) $@ && $(AR) rcs $@ $<
- 
--$(LIBPERF_UTIL_IN): FORCE prepare $(LIBSYMBOL)
-+$(LIBPERF_UTIL_IN): FORCE prepare
- 	$(Q)$(MAKE) $(build)=perf-util
- 
- $(LIBPERF_UTIL): $(LIBPERF_UTIL_IN)
-@@ -746,12 +746,13 @@ bpf-skel-prepare:
- prepare: $(OUTPUT)PERF-VERSION-FILE \
- 	arm64-sysreg-defs \
- 	bpf-skel-prepare \
--	$(LIBAPI) \
--	$(LIBPERF) \
--	$(LIBSUBCMD)
-+	libapi-headers \
-+	libperf-headers \
-+	libsubcmd-headers \
-+	libsymbol-headers
- 
- ifdef LIBBPF_STATIC
--prepare: $(LIBBPF)
-+prepare: libbpf-headers
+diff --git a/tools/perf/tests/make b/tools/perf/tests/make
+index 491a0813b630..22f730c007fd 100644
+--- a/tools/perf/tests/make
++++ b/tools/perf/tests/make
+@@ -64,8 +64,13 @@ else
+ lib = lib
  endif
  
- $(OUTPUT)%.o: %.c prepare FORCE
-@@ -830,46 +831,73 @@ endif
- 
- $(patsubst perf-%,%.o,$(PROGRAMS)): $(wildcard */*.h)
- 
--$(LIBAPI): FORCE | $(LIBAPI_OUTPUT)
-+libapi-headers: | $(LIBAPI_OUTPUT)
- 	$(Q)$(MAKE) -C $(LIBAPI_DIR) O=$(LIBAPI_OUTPUT) \
- 		OUTPUT=$(LIBAPI_OUTPUT)/ DESTDIR=$(LIBAPI_DESTDIR) prefix= subdir= \
--		$@ install_headers
-+		install_headers
++# Only run shellcheck, mypy and pylint in the pure build so build-test doesn't
++# repeat identical static checks on every build configuration.
++NO_LINT_OPT := NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1
++lint_opt = $(if $(filter make_pure make_pure_O,$1),,$(NO_LINT_OPT))
 +
-+$(LIBAPI): libapi-headers FORCE | $(LIBAPI_OUTPUT)
-+	$(Q)$(MAKE) -C $(LIBAPI_DIR) O=$(LIBAPI_OUTPUT) \
-+		OUTPUT=$(LIBAPI_OUTPUT)/ DESTDIR=$(LIBAPI_DESTDIR) prefix= subdir= \
-+		$@
+ has = $(shell which $1 2>/dev/null)
+-python_perf_so := $(shell $(MAKE) python_perf_target|grep "Target is:"|awk '{print $$3}')
++python_perf_so := $(shell $(MAKE) $(NO_LINT_OPT) python_perf_target|grep "Target is:"|awk '{print $$3}')
+ BPF_GCC ?= bpf-gcc
  
- $(LIBAPI)-clean:
- 	$(call QUIET_CLEAN, libapi)
- 	$(Q)$(RM) -r -- $(LIBAPI_OUTPUT)
+ # standard single make variable specified
+@@ -392,16 +397,16 @@ endif
  
--$(LIBBPF): FORCE | $(LIBBPF_OUTPUT)
-+ifdef LIBBPF_STATIC
-+libbpf-headers: | $(LIBBPF_OUTPUT)
- 	$(Q)$(MAKE) -C $(LIBBPF_DIR) FEATURES_DUMP=$(FEATURE_DUMP_EXPORT) \
- 		O= OUTPUT=$(LIBBPF_OUTPUT)/ DESTDIR=$(LIBBPF_DESTDIR) prefix= subdir= \
--		EXTRA_CFLAGS="-fPIC $(EXTRA_CFLAGS)" $@ install_headers
-+		install_headers
-+
-+$(LIBBPF): libbpf-headers FORCE | $(LIBBPF_OUTPUT)
-+	$(Q)$(MAKE) -C $(LIBBPF_DIR) FEATURES_DUMP=$(FEATURE_DUMP_EXPORT) \
-+		O= OUTPUT=$(LIBBPF_OUTPUT)/ DESTDIR=$(LIBBPF_DESTDIR) prefix= subdir= \
-+		EXTRA_CFLAGS="-fPIC $(EXTRA_CFLAGS)" $@
-+endif
+ MAKEFLAGS := --no-print-directory
  
- $(LIBBPF)-clean:
- 	$(call QUIET_CLEAN, libbpf)
- 	$(Q)$(RM) -r -- $(LIBBPF_OUTPUT)
+-clean := @(cd $(PERF); $(MAKE_F) -s $(O_OPT) clean >/dev/null && $(MAKE) -s $(O_OPT) -C ../build clean >/dev/null)
++clean := @(cd $(PERF); $(MAKE_F) -s $(NO_LINT_OPT) $(O_OPT) clean >/dev/null && $(MAKE) -s $(O_OPT) -C ../build clean >/dev/null)
  
--$(LIBPERF): FORCE | $(LIBPERF_OUTPUT)
-+libperf-headers: | $(LIBPERF_OUTPUT)
- 	$(Q)$(MAKE) -C $(LIBPERF_DIR) O=$(LIBPERF_OUTPUT) \
- 		OUTPUT=$(LIBPERF_OUTPUT)/ DESTDIR=$(LIBPERF_DESTDIR) prefix= subdir= \
--		$@ install_headers
-+		install_headers
-+
-+$(LIBPERF): libperf-headers FORCE | $(LIBPERF_OUTPUT)
-+	$(Q)$(MAKE) -C $(LIBPERF_DIR) O=$(LIBPERF_OUTPUT) \
-+		OUTPUT=$(LIBPERF_OUTPUT)/ DESTDIR=$(LIBPERF_DESTDIR) prefix= subdir= \
-+		$@
+ $(run):
+ 	$(call clean)
+ 	+@TMP_DEST=$$(mktemp -d); \
+ 	trap 'rm -rf $@ $$TMP_DEST; exit 130' INT TERM; \
+-	cmd="cd $(PERF) && $(MAKE_F) $($@) $(PARALLEL_OPT) $(O_OPT) DESTDIR=$$TMP_DEST"; \
++	cmd="cd $(PERF) && $(MAKE_F) $($@) $(call lint_opt,$@) $(PARALLEL_OPT) $(O_OPT) DESTDIR=$$TMP_DEST"; \
+ 	printf "%*.*s: %s\n" $(max_width) $(max_width) "$@" "$$cmd" && echo $$cmd > $@ && \
+-	( eval $$cmd ) >> $@ 2>&1; \
+-	echo "  test: $(call test,$@)" >> $@ 2>&1; \
++	( eval $$cmd ) >> $@ 2>&1 && \
++	echo "  test: $(call test,$@)" >> $@ 2>&1 && \
+ 	$(call test,$@) && \
+ 	rm -rf $@ $$TMP_DEST || (cat $@ ; false)
  
- $(LIBPERF)-clean:
- 	$(call QUIET_CLEAN, libperf)
- 	$(Q)$(RM) -r -- $(LIBPERF_OUTPUT)
+@@ -409,10 +414,10 @@ make_with_gtk4:
+ 	$(call clean)
+ 	+@TMP_DEST=$$(mktemp -d); \
+ 	trap 'rm -rf $@ $$TMP_DEST; exit 130' INT TERM; \
+-	cmd="cd $(PERF) && $(MAKE_F) $($@) $(PARALLEL_OPT) $(O_OPT) DESTDIR=$$TMP_DEST"; \
++	cmd="cd $(PERF) && $(MAKE_F) $($@) $(NO_LINT_OPT) $(PARALLEL_OPT) $(O_OPT) DESTDIR=$$TMP_DEST"; \
+ 	printf "%*.*s: %s\n" $(max_width) $(max_width) "$@" "$$cmd" && echo $$cmd > $@ && \
+-	( eval $$cmd ) >> $@ 2>&1; \
+-	echo "  test: $(call test,$@)" >> $@ 2>&1; \
++	( eval $$cmd ) >> $@ 2>&1 && \
++	echo "  test: $(call test,$@)" >> $@ 2>&1 && \
+ 	$(call test,$@) && \
+ 	rm -rf $@ $$TMP_DEST || (cat $@ ; false)
  
--$(LIBSUBCMD): FORCE | $(LIBSUBCMD_OUTPUT)
-+libsubcmd-headers: | $(LIBSUBCMD_OUTPUT)
-+	$(Q)$(MAKE) -C $(LIBSUBCMD_DIR) O=$(LIBSUBCMD_OUTPUT) \
-+		OUTPUT=$(LIBSUBCMD_OUTPUT)/ DESTDIR=$(LIBSUBCMD_DESTDIR) prefix= subdir= \
-+		install_headers
-+
-+$(LIBSUBCMD): libsubcmd-headers FORCE | $(LIBSUBCMD_OUTPUT)
- 	$(Q)$(MAKE) -C $(LIBSUBCMD_DIR) O=$(LIBSUBCMD_OUTPUT) \
- 		OUTPUT=$(LIBSUBCMD_OUTPUT)/ DESTDIR=$(LIBSUBCMD_DESTDIR) prefix= subdir= \
--		$@ install_headers
-+		$@
+@@ -420,10 +425,10 @@ make_static:
+ 	$(call clean)
+ 	+@TMP_DEST=$$(mktemp -d); \
+ 	trap 'rm -rf $@ $$TMP_DEST; exit 130' INT TERM; \
+-	cmd="cd $(PERF) && $(MAKE_F) $($@) $(PARALLEL_OPT) $(O_OPT) DESTDIR=$$TMP_DEST"; \
++	cmd="cd $(PERF) && $(MAKE_F) $($@) $(NO_LINT_OPT) $(PARALLEL_OPT) $(O_OPT) DESTDIR=$$TMP_DEST"; \
+ 	printf "%*.*s: %s\n" $(max_width) $(max_width) "$@" "$$cmd" && echo $$cmd > $@ && \
+-	( eval $$cmd ) >> $@ 2>&1; \
+-	echo "  test: $(call test,$@)" >> $@ 2>&1; \
++	( eval $$cmd ) >> $@ 2>&1 && \
++	echo "  test: $(call test,$@)" >> $@ 2>&1 && \
+ 	$(call test,$@) && \
+ 	rm -rf $@ $$TMP_DEST || (cat $@ ; false)
  
- $(LIBSUBCMD)-clean:
- 	$(call QUIET_CLEAN, libsubcmd)
- 	$(Q)$(RM) -r -- $(LIBSUBCMD_OUTPUT)
+@@ -434,10 +439,10 @@ endif
+ 	+@TMP_O=$$(mktemp -d); \
+ 	TMP_DEST=$$(mktemp -d); \
+ 	trap 'rm -rf $@ $$TMP_O $$TMP_DEST; exit 130' INT TERM; \
+-	cmd="cd $(PERF) && $(MAKE_F) $($(patsubst %_O,%,$@)) $(PARALLEL_OPT) O=$$TMP_O DESTDIR=$$TMP_DEST"; \
++	cmd="cd $(PERF) && $(MAKE_F) $($(patsubst %_O,%,$@)) $(call lint_opt,$@) $(PARALLEL_OPT) O=$$TMP_O DESTDIR=$$TMP_DEST"; \
+ 	printf "%*.*s: %s\n" $(max_width) $(max_width) "$@" "$$cmd" && echo $$cmd > $@ && \
+ 	( eval $$cmd ) >> $@ 2>&1 && \
+-	echo "  test: $(call test_O,$@)" >> $@ 2>&1; \
++	echo "  test: $(call test_O,$@)" >> $@ 2>&1 && \
+ 	$(call test_O,$@) && \
+ 	rm -rf $@ $$TMP_O $$TMP_DEST || (cat $@ ; false)
  
--$(LIBSYMBOL): FORCE | $(LIBSYMBOL_OUTPUT)
-+libsymbol-headers: | $(LIBSYMBOL_OUTPUT)
-+	$(Q)$(MAKE) -C $(LIBSYMBOL_DIR) O=$(LIBSYMBOL_OUTPUT) \
-+		OUTPUT=$(LIBSYMBOL_OUTPUT)/ DESTDIR=$(LIBSYMBOL_DESTDIR) prefix= subdir= \
-+		install_headers
-+
-+$(LIBSYMBOL): libsymbol-headers FORCE | $(LIBSYMBOL_OUTPUT)
- 	$(Q)$(MAKE) -C $(LIBSYMBOL_DIR) O=$(LIBSYMBOL_OUTPUT) \
- 		OUTPUT=$(LIBSYMBOL_OUTPUT)/ DESTDIR=$(LIBSYMBOL_DESTDIR) prefix= subdir= \
--		$@ install_headers
-+		$@
- 
- $(LIBSYMBOL)-clean:
- 	$(call QUIET_CLEAN, libsymbol)
-@@ -1123,6 +1151,7 @@ FORCE:
- .PHONY: clean config-clean strip
- .PHONY: shell_compatibility_test please_set_SHELL_PATH_to_a_more_modern_shell
- .PHONY: .FORCE-PERF-VERSION-FILE TAGS tags cscope FORCE prepare bpf-skel-prepare
-+.PHONY: libapi-headers libbpf-headers libperf-headers libsubcmd-headers libsymbol-headers
- .PHONY: python_perf_target
- 
- endif # force_fixdep
-diff --git a/tools/perf/bpf_skel.mak b/tools/perf/bpf_skel.mak
-index 7b7edf506509..e19ba8a49ee3 100644
---- a/tools/perf/bpf_skel.mak
-+++ b/tools/perf/bpf_skel.mak
-@@ -95,7 +95,7 @@ else
+@@ -453,15 +458,15 @@ ifneq ($(O),)
  endif
  
- # Consolidated Pattern rule for $(dir)/bpf_skel/
--$(SKEL_TMP_OUT)/%.bpf.o: $(srctree)/tools/perf/$(dir)/bpf_skel/%.bpf.c $(LIBBPF) $(VMLINUX_H) $(OUTPUT)PERF-VERSION-FILE util/bpf_skel/perf_version.h
-+$(SKEL_TMP_OUT)/%.bpf.o: $(srctree)/tools/perf/$(dir)/bpf_skel/%.bpf.c $(if $(LIBBPF),$(LIBBPF_INCLUDE)/bpf/bpf_helper_defs.h) $(VMLINUX_H) $(OUTPUT)PERF-VERSION-FILE util/bpf_skel/perf_version.h
- 	$(call rule_mkdir)
- 	$(QUIET_BPF_CC)
- 	$(Q)$(BPF_CC) -g -O2 \
+ make_kernelsrc:
+-	@echo "- make -C <kernelsrc> $(PARALLEL_OPT) $(K_O_OPT) tools/perf"
++	@echo "- make -C <kernelsrc> $(PARALLEL_OPT) $(K_O_OPT) $(NO_LINT_OPT) tools/perf"
+ 	$(call clean); \
+-	($(MAKE) -C ../.. $(PARALLEL_OPT) $(K_O_OPT) tools/perf) > $@ 2>&1 && \
++	($(MAKE) -C ../.. $(PARALLEL_OPT) $(K_O_OPT) $(NO_LINT_OPT) tools/perf) > $@ 2>&1 && \
+ 	test -x $(KERNEL_O)/tools/perf/perf && rm -f $@ || (cat $@ ; false)
+ 
+ make_kernelsrc_tools:
+-	@echo "- make -C <kernelsrc>/tools $(PARALLEL_OPT) $(K_O_OPT) perf"
++	@echo "- make -C <kernelsrc>/tools $(PARALLEL_OPT) $(K_O_OPT) $(NO_LINT_OPT) perf"
+ 	$(call clean); \
+-	($(MAKE) -C ../../tools $(PARALLEL_OPT) $(K_O_OPT) perf) > $@ 2>&1 && \
++	($(MAKE) -C ../../tools $(PARALLEL_OPT) $(K_O_OPT) $(NO_LINT_OPT) perf) > $@ 2>&1 && \
+ 	test -x $(KERNEL_O)/tools/perf/perf && rm -f $@ || (cat $@ ; false)
+ 
+ make_libperf:
+@@ -484,13 +489,13 @@ out:
+ ifeq ($(REUSE_FEATURES_DUMP),1)
+ $(FEATURES_DUMP_FILE):
+ 	$(call clean)
+-	@cmd="cd $(PERF) && $(MAKE) FEATURE_DUMP_COPY=$@ $(O_OPT) feature-dump"; \
++	@cmd="cd $(PERF) && $(MAKE) $(NO_LINT_OPT) FEATURE_DUMP_COPY=$@ $(O_OPT) feature-dump"; \
+ 	echo "- $@: $$cmd" && echo $$cmd && \
+ 	( eval $$cmd ) > /dev/null 2>&1
+ 
+ $(FEATURES_DUMP_FILE_STATIC):
+ 	$(call clean)
+-	@cmd="cd $(PERF) && $(MAKE) FEATURE_DUMP_COPY=$@ $(O_OPT) LDFLAGS='-static' feature-dump"; \
++	@cmd="cd $(PERF) && $(MAKE) $(NO_LINT_OPT) FEATURE_DUMP_COPY=$@ $(O_OPT) LDFLAGS='-static' feature-dump"; \
+ 	echo "- $@: $$cmd" && echo $$cmd && \
+ 	( eval $$cmd ) > /dev/null 2>&1
+ 
 -- 
 2.56.1.915.g69d5ec7298-goog
 
