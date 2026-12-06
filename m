@@ -1,59 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796596076;
-	b=0kOhB0qvD6l9CAjUah2tCvKHbdh7FroLS5t6qq+V1z3+qONHvW+kG46FZitB3K2/M+0d
-	 rPOcF4oUbF9Jy1t0AjmDOH+FgDyCCcxcUrM1wj6QWaB05xwWLhkP3Ozbh1kPzxp1EUM2O
-	 Sy15e/HyA6xPcGl3LEQ5y7YI67hA5bdGNvNtsZwe+fmVY1fs0JZRfqYuyrXj7llZInZzA
-	 2FSQYsC9yJL9y9fJO+4h2DInTx6w0HUAkwLFhKNWeJP6OY4lgsZQTpQw7QgwjuAVyTnbn
-	 BZwx/Sayg0FrNHbwdm6XhIXbO7ZaBNLlx3q22uA3/1OxA8MW/fcqlWCdbV2nVwx5Cug==
+	t=1796596147;
+	b=ut2p2supXUW79qs6meBPZFrxxh6u0qXI/CM3jiSnmfnZ+GcgOvp0BVlFBTjn2Y3n41ds
+	 UNfv91DId44aQJ19RlNMVXN89uc1ZT5bYM63aySLC3tbC+Bx2s6nzzjj6o8QGWqJSB0ni
+	 do2mmzXHy3n1DjPsR7TFBtc6i1Qw8KEZlgrYthDpInZNN8Dgph5DeuWF8cbvvGnCdSLUV
+	 OaF9hNThjncnPgpYZsLlhgRm8zv5pXw/XNVNQMhqYyybHYWrgCIB75Lv3MqjH49QIkTgx
+	 ya5ouaS0/synFBeTrBAWxXqafscJt9c6w2YLWLICGB1BFB0Wfr1kRRfBwrYH1nm++Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596076;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JUFmCael8MP7FBPFyHuU7QaiWigjzqgPsMc3BHrsnZ0=;
-	b=Uv/hYG5sR7pnLMpb3Gty7x1Jx14HkKeVBmkt4ZAf6G4SnbITAk4gJfXGvmgWNcqkdxTd
-	 x81xAn+y4f+wwenDBDuO5Am+cXJkDrCR75fPyG33GeVBSCxXPpkI2ki2rD/taYLb/qJGn
-	 yGbG7UDhaFdYuMYRf64AtqlOt4aJHL6zIRFqH7Zse01fHWEFoMqMoDgZzoEXQqW4ZIhHI
-	 rnJVlgbMVO/4Wl9+eMkTq1Y2LAiGw9oM9NYelaIoHlAjNLZypK0REvqSOIXy7axSp+11W
-	 Vuij2KL7k3RXHOqFdtraid6xmPFn9liUBOSM4zqYT8i+595HpIfjfu1/WIt+3ULCTlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596147;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=9tu4hwCXbJXSh0zxCyRLAAuKjCuE8TKgpL9mWhK78pg=;
+	b=RAFoO7z1a7oSkK0b41hp1l8ByNICmMyr5ChudjuruTjTQkL/hfD4TVhZKnspXCUJazrb
+	 T09ek6GWd3lPvIeV+S6fA2QZwH/bCqjt/YRzRiBj8Ph0iguQ91pgwUQPUJB1udJEl7lpd
+	 f4AMzix2mTiGBOx3WatIc3qzGwrNjUfsv2fVGRh50+jbd/mMPYJX8YNDF8X4lst8ZATAa
+	 zrXicOHe4thnBwibC9eD6NkRvUseXC2Zg+yVor3M3BeVVuaA5vJqhUwvRl3pZvmiwNp5F
+	 w4+t0ZOG6GszuNlbNrL/s+2Ug5FcHynL2ewo0yC3rE7w8JsGcG2Yc8iQNEm7Qdm+5UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mo4KkrW6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBRrM0zP;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31002606A31F;
-	Sun,  6 Dec 2026 22:27:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13884606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13884606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mo4KkrW6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0319F1F0093B;
-	Sun,  6 Dec 2026 22:27:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796596076;
-	bh=JUFmCael8MP7FBPFyHuU7QaiWigjzqgPsMc3BHrsnZ0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mo4KkrW6+Vih9t8GQ71vPIU93xb1aBWxeuljhSRygm4RAofCi+HSY90Sja+PqBQyV
-	 qEEBXoWf9s0MdhjCONPZz5cLDGInzqvIItaWBURRYCuINX77drAzPA43f12IYTTTWi
-	 fYCCMG1A+0P85F+7nk48aCAISd13Z7yVjik9Eat4t80RWULRtDds2EMzRYZvNQjbd2
-	 nfyMo+gnyDEJZO+eR7BQmjXBzQPhlawFVbVHBmLyTBak90i1VTDF0g60od/XHqNjLl
-	 EworNQ+gR2ixUY7UYxBuG/wAB4V/VLGMumXUPnQQcjfUurJLLm6DfBWqmmoV9gnzGc
-	 qJfYAEz+LIelw==
-Date: Sun, 6 Dec 2026 22:27:49 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: NanamiKite <nanami@yosoro.hk>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>,
- Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
- <andy@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v1 2/2] iio: imu: Add driver for QST QMI8658C
-Message-ID: <20261206222749.1947f38f@jic23-hlaptop>
-In-Reply-To: <tencent_9200994207A2F601959504D19340EC540707@qq.com>
-References: <20261204085504.184447-1-nanami@yosoro.hk>
-	<tencent_9200994207A2F601959504D19340EC540707@qq.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBRrM0zP
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so16351895e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 14:29:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796596145; x=1797200945; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9tu4hwCXbJXSh0zxCyRLAAuKjCuE8TKgpL9mWhK78pg=;
+        b=kBRrM0zPG8yXN/XF6mGkWKAf0+/B/ViMG+vcVHoS2nqNiPUB/8Z1au1zSPNblQs8zD
+         kUfyhUTQurOmTtfGwMwl+mAoStErDkGYGQ3G4tb79jh3+BRWQmwbOuVNRYwIf+xDfxvH
+         FO51rcNaIK3uz45uOX55TTuASV/nuiJ5m8duyOYrSQe1J0Jk2RdWh/K/XSjG12RuIXtx
+         hY1d0/yDhKaOfby9jzrhtpIQGz+lkR6DKOI2Yk8RaJkd2/NgFBpcK+VM+k6XMJ6+SfTh
+         PiMS7fdul0Z6oeJcQpweJB3vu0a2gO440kERFtJd+bIKcU2vV7TbTUb6QClGeXr60qyi
+         PPGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796596145; x=1797200945;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9tu4hwCXbJXSh0zxCyRLAAuKjCuE8TKgpL9mWhK78pg=;
+        b=mL9IWVO292K3PosxaLvyFXEqaMljYc++Oe8eBBtyoRCH/1jqpc7VpBMsGhCCEJT6KA
+         6Gtt/2W5TZQOl22dZbsgOgRMoTUZMB7bfMb70ESBvePH9Dui7c68trYD1LAlnKXTrLH8
+         sWNZ87JJSUicRrTufAC7caQ8zpET4gJfRWJmzycajvUOEWYMOHiFLu4a9lpGma2kIN6X
+         NjcN+fahbPdAt0fjHDhlKErs2amBjFSEy/WxeAdgPiH7BiJHmRpjlU/CIxJKWQ0U/jSx
+         bkpmVTYw9SXK9QV/Zj06CYGBcHPuz9g1Qc/89pACpNV1B9O3QiPY+rIguivdXGntj7mW
+         LvWQ==
+X-Forwarded-Encrypted: i=1; AL+hErGmWL+D4z/PPz9mRTLEfQ/mq1yM4QlDBnFUwtHXC4d4Kx4XT2eh8/UQyWRjNMTV3Uk3lcuwOmpCstQFni8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NFCF4zqf+NVY7xx+rSBaCSBiz5vOxOt5OY33Utrg7bKaupgLf
+	mQgxh6YGWE9H2sh2C/f+qP0ZAqQgUeQIl8TEgv215CZxyGd3vfjKoefb
+X-Gm-Gg: AZFdTZcPDt74RlMDiZZ5XUR+tQBij0dIv6egUdaXTDER6lCZmj3oovsiKVw+FQDtGKb
+	YxQgX4XqXYAGnpRrK1LYqCg0jZbano6qFDh3rYeHLm7lW/WdAQvoZLNqnkYC8+VJINmRQLQW2lw
+	7HRYOUl5T3F1uacynAnXGo38ULJSS7uPs5y523z7J/XV1/hmy/JRQUQ6piQcAuX7jx10RhvM8BE
+	8j0wJrQ7WCCgE2UhQI8uAaLb8HWiCrHgYL4JeSAn/HfHrOFyS5yZkZ6MuPIeJOxVCgof443hRZA
+	ciL9+j6C2wvjRiITSMjup7WVsKmF7nlloOVq/uILcZ1LbPJKcaf5P+LF4UDqNf12BdUxFpch4sX
+	cs2gehZBFT5mBgeawVoM8P6c7LRdPP6H8anlmIidmKpoZ6NbQ0Gnu3N9LqkgKXpdw1ivK70oJ9f
+	ftcoY2tJjxI7aiDAAl6b9+GnssjMcHzqGikI97+0i4cjLMWKWo56+A/O/IAIg8RzraMEwIUrNDG
+	J+zOBMW8LfT3AIbrOeIAxXHvkD8wOepHl9NK2E+m0LPg1qyL5mCjxoAdsrsEdTZtqjmFnuHIqVO
+	nw65w8TpjEeG7CM0aRbl8nJ/u4JyGQDE74M4JqeBuuhQJGNfDq5ABCn8xOu3aNfAO1pyNk0wR5a
+	uHI7cuutTC5lOoBVenNR8Rqru2afwA4TALuR4cMY6VrL/xQ7f
+X-Received: by 2002:a7b:ce90:0:b0:4bb:68cc:7b94 with SMTP id 5b1f17b1804b1-4bbe1a09b5fmr183644765e9.18.1796596145166;
+        Sun, 06 Dec 2026 14:29:05 -0800 (PST)
+Received: from localhost (cmbg-18-b2-v4wan-177961-cust235.vm17.cable.virginm.net. [77.102.11.236])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e1a59a3sm19660482f8f.7.2026.12.06.14.29.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 14:29:03 -0800 (PST)
+Date: Sun, 6 Dec 2026 22:29:01 +0000
+From: Karim Manaouil <kmanaouil.dev@gmail.com>
+To: Daniel Byrne <daniel1.byrne@intel.com>
+Cc: Shivank Garg <shivankg@amd.com>, 
+	Ravi Jonnalagadda <ravis.opensrc@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Frank van der Linden <fvdl@google.com>, 
+	Teja Vojjala <tejavojjala@google.com>, Pravin Tamkhane <pravintamkhane@google.com>, 
+	Kinsey Ho <kinseyho@google.com>, Wei Xu <weixugc@google.com>, 
+	Matthew Wilcox <willy@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Vinod Koul <vkoul@kernel.org>, Bharata B Rao <bharata@amd.com>, SeongJae Park <sj@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Xuezheng Chu <xuezhengchu@huawei.com>, 
+	Yiannis Nikolakopoulos <yiannis@zptcorp.com>, Dave Hansen <dave.hansen@intel.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	Rik van Riel <riel@surriel.com>, Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>, 
+	Fan Ni <nifan.cxl@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Nathan Lynch <nathan.lynch@amd.com>, Frank Li <Frank.li@nxp.com>, 
+	Dan Williams <djbw@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	Mike Day <michael.day@amd.com>, dmaengine@vger.kernel.org, 
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>, Frank Li <Frank.Li@kernel.org>, 
+	Dave Jiang <dave.jiang@intel.com>
+Subject: Re: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy
+ driver (dcbm)
+Message-ID: <o3xmy4vlnvij5zd7u3vbhnep5eiot3hwvsg5rgk4qxo376oiyc@ri4emqe6o2if>
+References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
+ <20261201141259.2124188-5-daniel1.byrne@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,274 +120,531 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201141259.2124188-5-daniel1.byrne@intel.com>
 
-On Fri,  4 Dec 2026 16:55:04 +0800
-NanamiKite <nanami@yosoro.hk> wrote:
+Hi Daniel,
 
-> Add an I2C IIO driver for the QST QMI8658C 6-axis IMU, supporting
-> 3-axis accelerometer, 3-axis gyroscope, and die temperature reads, along
-> with scale, 6DOF ODR configuration, and mount-matrix.
-> 
-> Signed-off-by: NanamiKite <nanami@yosoro.hk>
+Thank you for the patches.
 
-Hi NanamiKite,
+Do you have some numbers with these patches? Preferably with a
+breakdown.
 
-In line I talk a bit about how we would add buffered support to this.
-I 'think' it is the simplest of the possible cases where in practice
-sampling frequencies are fixed for that (so provide buffer/sampling_frequency
-as well as the per channel type ones. However, I only briefly glanced at the
-datasheet today so I may be missing something.  The reason this
-matters now is it is very hard to correct for design choices that
-may make buffered support complex later.  I think we are fine but please
-take a close look at that.
+Patch 4/10 is very similar to my first offload attempt (which I didn't
+share here). In my personal experience, there were several performance
+issues with this DMAEngine API for large volumes of 4KiB pages.
 
-Other comments all very minor.
+1) There are several allocations here which adds up to the latency.
+The sgtables and the descriptors, including dmaengine_prep_dma_memcpy()
+which allocates the struct dma_async_tx_descriptors and the submit which
+allocates the IDXD hardware descriptors.
 
-Note that for an RFC I would have expected to see questions that needed
-answers or some other explanation of why you consider the driver not
-ready to be considered for merge.  Makes sure to include those for v2
-or just drop the RFC tag.
+2) Completion is really inefficient as there are potentially several
+context switches involved.
 
-> diff --git a/drivers/iio/imu/Makefile b/drivers/iio/imu/Makefile
-> index 3268dc237..898fdb1ed 100644
-> --- a/drivers/iio/imu/Makefile
-> +++ b/drivers/iio/imu/Makefile
-> @@ -31,6 +31,8 @@ obj-y += inv_mpu6050/
->  
->  obj-$(CONFIG_KMX61) += kmx61.o
->  
-> +obj-$(CONFIG_QMI8658) += qmi8658.o
-> +
-Not sure why we ended up with blank lines in here. I'd not bother adding
-another one!
+I tried to address them with a new implememtation that did two things:
 
->  obj-$(CONFIG_SMI240) += smi240.o
->  
->  obj-y += smi330/
-> diff --git a/drivers/iio/imu/qmi8658.c b/drivers/iio/imu/qmi8658.c
-> new file mode 100644
-> index 000000000..6ccb67dcf
-> --- /dev/null
-> +++ b/drivers/iio/imu/qmi8658.c
+1) Directly pass folio lists to the driver and collapse
+dma_async_tx_descriptors and the IDXD HW descriptors, or IOW, bypass
+the bridge. Directly allocate all the HW descriptors you need at once
+and directly fill up the DMA address fields.
 
+2) Polling instead of IRQ, but that required changing a bit the API.
 
-> +
-> +static int qmi8658_read_raw_val(struct qmi8658_data *data,
-> +				const struct iio_chan_spec *chan, int *val)
-> +{
-> +	__le16 raw;
-> +	int ret;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	ret = regmap_bulk_read(data->regmap, chan->address, &raw, sizeof(raw));
-> +	if (ret)
-> +		return ret;
-> +
-> +	*val = (s16)le16_to_cpu(raw);
+I got much better numbers after that, but I never had the opportunity to
+finish the work and send something because I eventually lost access to a
+DSA-enabled machine.
 
-Small preference for
-	*val = sign_extend32(le16_to_cpu(raw), 15);
-as makes intent a little more obvious than the cast + looks like
-all the cases where sizes are such that cast isn't an option.
-
-> +	return IIO_VAL_INT;
-> +}
-
-> +}
-> +
-> +static int qmi8658_update_locked(struct qmi8658_data *data, unsigned int reg,
-> +				 unsigned int mask, unsigned int reg_val,
-> +				 unsigned int *target, unsigned int idx)
-
-See below. I think this helper is hurting readability.
-
-> +{
-> +	int ret;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	ret = regmap_update_bits(data->regmap, reg, mask, reg_val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	*target = idx;
-> +	return 0;
-> +}
-> +
-> +static int qmi8658_set_scale(struct qmi8658_data *data, enum iio_chan_type type,
-> +			     int val, int val2)
-> +{
-> +	unsigned int *target;
-> +	unsigned int reg_val;
-> +	unsigned int mask;
-> +	unsigned int reg;
-> +	int idx;
-> +
-> +	switch (type) {
-> +	case IIO_ACCEL:
-> +		idx = qmi8658_find_table_idx(qmi8658_accel_scales,
-> +					     ARRAY_SIZE(qmi8658_accel_scales),
-> +					     val, val2);
-> +		if (idx < 0)
-> +			return idx;
-> +
-> +		reg = QMI8658_REG_CTRL2;
-> +		mask = QMI8658_CTRL2_ACCEL_FS_MASK;
-> +		reg_val = FIELD_PREP(QMI8658_CTRL2_ACCEL_FS_MASK, idx);
-> +		target = &data->accel_fs_idx;
-> +		break;
-> +	case IIO_ANGL_VEL:
-> +		idx = qmi8658_find_table_idx(qmi8658_gyro_scales,
-> +					     ARRAY_SIZE(qmi8658_gyro_scales),
-> +					     val, val2);
-> +		if (idx < 0)
-> +			return idx;
-> +
-> +		reg = QMI8658_REG_CTRL3;
-> +		mask = QMI8658_CTRL3_GYRO_FS_MASK;
-> +		reg_val = FIELD_PREP(QMI8658_CTRL3_GYRO_FS_MASK, idx);
-> +		target = &data->gyro_fs_idx;
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	return qmi8658_update_locked(data, reg, mask, reg_val, target, idx);
-
-As below. I think this ends up more complex to ready than just having the code
-inline.  If appropriate you could even do the regmap reads in the case
-blocks above and just hold the lock a little longer than currently.
-
-
-> +}
-> +
-> +static int qmi8658_set_samp_freq(struct qmi8658_data *data,
-> +				 enum iio_chan_type type, int val, int val2)
-> +{
-> +	unsigned int odr_field;
-> +	unsigned int *target;
-> +	unsigned int reg_val;
-> +	unsigned int mask;
-> +	unsigned int reg;
-> +	int idx;
-> +
-> +	idx = qmi8658_find_table_idx(qmi8658_samp_freqs,
-> +				     ARRAY_SIZE(qmi8658_samp_freqs),
-> +				     val, val2);
-> +	if (idx < 0)
-> +		return idx;
-> +
-> +	odr_field = QMI8658_ODR_6DOF_MIN_REG - idx;
-> +
-> +	switch (type) {
-> +	case IIO_ACCEL:
-> +		reg = QMI8658_REG_CTRL2;
-> +		mask = QMI8658_CTRL2_ACCEL_ODR_MASK;
-> +		reg_val = FIELD_PREP(QMI8658_CTRL2_ACCEL_ODR_MASK, odr_field);
-> +		target = &data->accel_odr_idx;
-> +		break;
-> +	case IIO_ANGL_VEL:
-> +		reg = QMI8658_REG_CTRL3;
-> +		mask = QMI8658_CTRL3_GYRO_ODR_MASK;
-> +		reg_val = FIELD_PREP(QMI8658_CTRL3_GYRO_ODR_MASK, odr_field);
-This is allowing the different channel types to have different sampling frequencies.
-That makes things quite a bit more complex when you come to add buffered capture
-support - given we can't retrofit some of the solutions to that later, we need
-to think about it now.
-
-What works depends a bit on how the hardware deals with it.  I took a quick look
-at the datasheet but please look into this a little deeper.
-
-options:
-1. When using buffered mode we assume fifo is in play and that fifo can take
-   one of several forms.
-   a) ODR is same for both accel and gyro and we get them in same order every
-      time (I think that's what we have here?)
-   b) Data is tagged.  So each fifo entry tells us what it is. This means separate
-      iio buffers.  Given the multi buffer support isn't really all there for one
-      iio_dev, we either need to finish that work or do what most drivers do today
-      which is multiple child iio_devs.
-   c) Ratios of ODRs.  So fixed pattern but different rates.  This is the worst
-      to handle but thankfully rare.
-2. Non fifo buffered modes.  Differing ODRs allowed?  Same problem as 1.b.
-
-
-I think we have the easy case, but I'm not sure what that means for
-the ODRs here.  Are they just about filtering or do they reflect real rates
-at which data can be read?
-
-The quaternion support is probably best done by just leaving that as sysfs
-access only given it runs at max 64Hz.
-
-
-
-> +		target = &data->gyro_odr_idx;
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	return qmi8658_update_locked(data, reg, mask, reg_val, target, idx);
-
-I think this is factoring out too small a chunk of code to be worth doing.
-This is particularly true because it's not obvious from the function
-name why it gets idx.  Just have the small about of repeated code of
-having the calls directly here and at the other callsite.
-
-
-> +}
-
-
-> +
-> +static int qmi8658_chip_init(struct qmi8658_data *data)
-> +{
-> +	unsigned int odr_reg;
-> +	unsigned int val;
-> +	int ret;
-> +
-> +	odr_reg = QMI8658_ODR_6DOF_MIN_REG - QMI8658_DEFAULT_ODR_IDX;
-> +
-> +	ret = regmap_read(data->regmap, QMI8658_REG_WHO_AM_I, &val);
-
-Consider local variables from regmap and device pointers.  Tends
-to improve readability for this sort of code.
-
-> +	if (ret)
-> +		return dev_err_probe(data->dev, ret,
-> +				     "Failed to read WHO_AM_I register\n");
-You mention in your reply to Andy wanting to keep these in probe()?
-I don't see that as appropriate here where init() is only called from
-probe and the messages are much more useful than we would have out there.
-
-Keep them in here.
-
-> +
-> +	if (val != QMI8658_WHO_AM_I_VAL)
-> +		dev_warn(data->dev, "Unexpected WHO_AM_I value: 0x%02x\n", val);
-
-dev_info() at most.  We expect this to happen if a new device is implemented
-in future that is suitable for a fallback compatible in DT.
-
-...
-
-> +
-> +	return 0;
-> +}
-
-
-> +
-> +static const struct i2c_device_id qmi8658_id[] = {
-> +	{ "qmi8658c" },
-
-Uwe already covered this. To reiterate, named initializer.
+I have attached my patch to this email. Please check the code and let me
+know what you think of this direction. Also Shivank could comment on that.
+Please beware this was very experimental code and very hand-written :)
 
 Thanks
+Karim
 
-Jonathan
+-- >8 --
+From: Karim Manaouil <kmanaouil.dev@gmail.com>
+Date: Tue, 9 Jun 2026 03:52:02 +0100
+Subject: [PATCH] dmaengine: idxd: introduce accelerated folio-copy offload
 
+Signed-off-by: Karim Manaouil <kmanaouil.dev@gmail.com>
+---
+ drivers/dma/Kconfig          |   1 +
+ drivers/dma/idxd/Makefile    |   2 +-
+ drivers/dma/idxd/folio_dma.c | 370 +++++++++++++++++++++++++++++++++++
+ drivers/dma/idxd/idxd.h      |   6 +
+ drivers/dma/idxd/init.c      |   9 +
+ 5 files changed, 387 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/dma/idxd/folio_dma.c
 
-> +	{ }
+diff --git a/drivers/dma/Kconfig b/drivers/dma/Kconfig
+index ae6a682c9f76..da9ddebe145a 100644
+--- a/drivers/dma/Kconfig
++++ b/drivers/dma/Kconfig
+@@ -306,6 +306,7 @@ config INTEL_IDXD
+ 	depends on PCI_PASID
+ 	depends on SBITMAP
+ 	select DMA_ENGINE
++	select MIGRATION_COPY_OFFLOAD
+ 	help
+ 	  Enable support for the Intel(R) data accelerators present
+ 	  in Intel Xeon CPU.
+diff --git a/drivers/dma/idxd/Makefile b/drivers/dma/idxd/Makefile
+index 9ff9d7b87b64..18ce06af101a 100644
+--- a/drivers/dma/idxd/Makefile
++++ b/drivers/dma/idxd/Makefile
+@@ -4,7 +4,7 @@ obj-$(CONFIG_INTEL_IDXD_BUS) += idxd_bus.o
+ idxd_bus-y := bus.o
+ 
+ obj-$(CONFIG_INTEL_IDXD) += idxd.o
+-idxd-y := init.o irq.o device.o sysfs.o submit.o dma.o cdev.o debugfs.o defaults.o
++idxd-y := init.o irq.o device.o sysfs.o submit.o dma.o folio_dma.o cdev.o debugfs.o defaults.o
+ 
+ idxd-$(CONFIG_INTEL_IDXD_PERFMON) += perfmon.o
+ 
+diff --git a/drivers/dma/idxd/folio_dma.c b/drivers/dma/idxd/folio_dma.c
+new file mode 100644
+index 000000000000..7baeb160f3fd
+--- /dev/null
++++ b/drivers/dma/idxd/folio_dma.c
+@@ -0,0 +1,370 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Author: Karim Manaouil - k.manaouil@gmail.com
++ *
++ * Edinburgh, 2026
++ *
++ */
++#include <asm/rdtsc.h>
++#include <asm/tsc.h>
++#include <linux/init.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/pci.h>
++#include <linux/device.h>
++#include <linux/io-64-nonatomic-lo-hi.h>
++#include <linux/dma-direct.h>
++#include <linux/dmaengine.h>
++#include <linux/latency.h>
++#include <uapi/linux/idxd.h>
++#include <linux/migrate_copy_offload.h>
++#include "registers.h"
++#include "idxd.h"
++
++
++/*
++ * if IOMMU is in passthrough mode with cmdline having iommu.passthrough=1,
++ * then we don't have to call dma_map_*().
++ */
++#define IOMMU_PT
++
++static bool idxd_migrator_enabled = false;
++
++static struct idxd_wq *wqs[MAX_NUMNODES];
++static size_t nr_wqs;
++
++static DEFINE_MUTEX(idxd_lock);
++
++static inline void advance_list_head(struct list_head **head,
++		unsigned int nr_pos)
++{
++	int i;
++
++	for (i = 0; i < nr_pos; i++)
++		*head = (*head)->next;
++}
++
++static struct idxd_desc *__get_desc(struct idxd_wq *wq, unsigned int idx,
++		bool batch, int cpu)
++{
++	struct idxd_desc *descs = batch? wq->batch_descs: wq->descs;
++	struct idxd_device *idxd = wq->idxd;
++	struct idxd_desc *desc;
++
++	desc = &descs[idx];
++	desc->cpu = cpu;
++	desc->dma_completed = false;
++
++	if (device_pasid_enabled(idxd))
++		desc->hw->pasid = idxd->pasid;
++
++	return desc;
++}
++
++static inline dma_addr_t get_compl_addr(struct idxd_wq *wq,
++		unsigned int idx, bool batch)
++{
++	dma_addr_t base = batch? wq->batch_compls_addr : wq->compls_addr;
++	struct idxd_device *idxd = wq->idxd;
++
++	BUG_ON(!batch && idx >= wq->size);
++	BUG_ON(batch && idx >= wq->num_batch_descs);
++
++	return base + idxd->data->compl_size * idx;
++}
++
++/*
++ * Only accepts multiples of 2 for now
++ */
++static noinline int submit_folios(struct idxd_wq *wq, struct list_head *dst_folios,
++		struct list_head *src_folios, unsigned int len, bool batch)
++{
++	u32 flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR;
++	struct folio *folio_src, *folio_dst;
++	unsigned int batch_size, nr_descs;
++	struct idxd_desc *descs;
++	void __iomem *portal;
++	struct device *dev;
++	int i;
++
++	dev = &wq->idxd->pdev->dev;
++	batch_size = min_t(unsigned int, wq->size, wq->max_batch_size);
++
++	folio_src = list_first_entry(src_folios, struct folio, lru);
++	folio_dst = list_first_entry(dst_folios, struct folio, lru);
++
++	memset(wq->hw_descs, 0, sizeof(*wq->hw_descs) * len);
++	memset(wq->compls, 0, sizeof(*wq->compls) * len);
++
++	/*
++	 * Phase 1: prepare descriptors
++	 */
++	for (i = 0; i < len; i++) {
++		struct idxd_desc *desc = __get_desc(wq, i, false, -1);
++		struct dsa_hw_desc *hw_desc = desc->hw;
++		dma_addr_t hwaddr_src, hwaddr_dst;
++		dma_addr_t compl_addr;
++
++		BUG_ON(folio_size(folio_src) != folio_size(folio_dst));
++#ifdef IOMMU_PT
++		hwaddr_src = PFN_PHYS(folio_pfn(folio_src));
++		hwaddr_dst = PFN_PHYS(folio_pfn(folio_dst));
++#else
++		hwaddr_src = dma_map_page(dev, &folio_src->page, 0,
++					  folio_size(folio_src), DMA_TO_DEVICE);
++		if (dma_mapping_error(dev, hwaddr_src))
++			BUG();
++		hwaddr_dst = dma_map_page(dev, &folio_dst->page, 0,
++					  folio_size(folio_dst), DMA_FROM_DEVICE);
++		if (dma_mapping_error(dev, hwaddr_dst))
++			BUG();
++#endif
++		compl_addr = batch ? 0 : get_compl_addr(wq, i, false);
++
++		idxd_prep_desc_common(wq, hw_desc, DSA_OPCODE_MEMMOVE,
++			      hwaddr_src, hwaddr_dst, folio_size(folio_src),
++			      compl_addr, batch ? 0 : flags);
++
++		folio_src = list_next_entry(folio_src, lru);
++		folio_dst = list_next_entry(folio_dst, lru);
++	}
++
++	nr_descs = batch ? DIV_ROUND_UP(len, batch_size) : len;
++
++	if (batch) {
++		dma_addr_t hw_descs_addr = wq->hw_descs_addr;
++		unsigned int blen, nr_remaining = len;
++
++		memset(wq->hw_batch_descs, 0, sizeof(*wq->hw_batch_descs) * nr_descs);
++		memset(wq->batch_compls, 0, sizeof(*wq->batch_compls) * nr_descs);
++
++		for (i = 0; i < nr_descs; i++) {
++			struct idxd_desc *bdesc = __get_desc(wq, i, true, -1);
++			struct dsa_hw_desc *hw_bdesc = bdesc->hw;
++			dma_addr_t bcompl_addr = get_compl_addr(wq, i, true);
++
++			blen = min_t(unsigned int, batch_size, nr_remaining);
++
++			idxd_prep_batch_desc(wq, hw_bdesc, hw_descs_addr, blen,
++					     bcompl_addr, flags);
++
++			hw_descs_addr += sizeof(struct dsa_hw_desc) * blen;
++			nr_remaining -= blen;
++		}
++	}
++
++	/*
++	 * Phase 2: submit descriptors
++	 */
++	descs = batch ? wq->batch_descs : wq->descs;
++
++	portal = idxd_wq_portal_addr(wq);
++	/* Flush the writes before DMA for coherence */
++	wmb();
++	for (i = 0; i < nr_descs; i++) {
++		struct idxd_desc *desc = &descs[i];
++
++		iosubmit_cmds512(portal, desc->hw, 1);
++	}
++
++	wq->nr_descs_in_flight = len;
++	wq->in_flight = true;
++
++	return 0;
++}
++
++static noinline int poll_completions(struct idxd_wq *wq, bool batch)
++{
++	struct idxd_desc *descs = batch ? wq->batch_descs : wq->descs;
++	unsigned int len = wq->nr_descs_in_flight;
++	unsigned int batch_size, to_complete;
++	unsigned int completed = 0;
++	int i, rc = 0;
++
++	batch_size = min_t(size_t, wq->size, wq->max_batch_size);
++	to_complete = batch ? DIV_ROUND_UP(len, batch_size) : len;
++
++	while (completed < to_complete) {
++		for (i = 0; i < to_complete; i++) {
++			struct idxd_desc *desc = &descs[i];
++
++			if (desc->dma_completed)
++				continue;
++			if (!READ_ONCE(desc->completion->status))
++				continue;
++			if (desc->completion->status != DSA_COMP_SUCCESS) {
++				pr_err("descriptor %i failed %u\n", i, desc->completion->status);
++				rc = -EIO;
++			}
++			desc->dma_completed = true;
++			completed++;
++		}
++		cpu_relax();
++	}
++
++#ifndef IOMMU_PT
++	struct device *dev = &wq->idxd->pdev->dev;
++	for (i = 0; i < len; i++) {
++		struct idxd_desc *desc = &wq->descs[i];
++		struct dsa_hw_desc *hw = desc->hw;
++
++		dma_unmap_page(dev, hw->src_addr, hw->xfer_size, DMA_TO_DEVICE);
++		dma_unmap_page(dev, hw->dst_addr, hw->xfer_size, DMA_FROM_DEVICE);
++	}
++#endif
++	return rc;
++}
++
++static int idxd_copy_folios(struct list_head *dst_folios,
++		struct list_head *src_folios, unsigned int len,
++		bool batch, int nid, struct completion *completion)
++{
++	struct list_head *src_list = src_folios;
++	struct list_head *dst_list = dst_folios;
++	unsigned int submitted = 0, to_submit;
++	struct idxd_wq *wq;
++	int rc, wq_idx = 0;
++
++	/*
++	 * Batching requires careful handling of the number of descriptors.
++	 * Disable it for now.
++	 */
++	BUG_ON(batch);
++
++	while (submitted < len) {
++		wq = wqs[wq_idx % nr_wqs];
++		BUG_ON(!wq);
++
++		if (wq->in_flight) {
++			poll_completions(wq, batch);
++			wq->in_flight = false;
++		}
++
++		to_submit = min_t(size_t, wq->size, len - submitted);
++
++		rc = submit_folios(wq, dst_list, src_list, to_submit, batch);
++		if (rc)
++			return rc;
++
++		submitted += to_submit;
++		advance_list_head(&src_list, to_submit);
++		advance_list_head(&dst_list, to_submit);
++		wq_idx++;
++	}
++
++	for (wq_idx = 0; wq_idx < nr_wqs; wq_idx++) {
++		wq = wqs[wq_idx];
++
++		if (wq->in_flight) {
++			poll_completions(wq, batch);
++			wq->in_flight = false;
++		}
++	}
++
++	if (completion)
++		complete(completion);
++
++	return 0;
++
++}
++
++static int folios_copy_dma(struct list_head *dst_list,
++		struct list_head *src_list, unsigned int nr_folios)
++{
++	int ret;
++
++	if (!mutex_trylock(&idxd_lock))
++		return -EBUSY;
++	ret = idxd_copy_folios(dst_list, src_list, nr_folios,
++			false, NUMA_NO_NODE, NULL);
++	mutex_unlock(&idxd_lock);
++
++	return ret;
++}
++
++static struct migrator idxd_dma_migrator = {
++	.name = "idxd",
++	.offload_copy = folios_copy_dma,
++	.owner = THIS_MODULE,
++};
++
++static int idxd_fast_drv_probe(struct idxd_dev *idxd_dev)
++{
++	struct device *dev = &idxd_dev->conf_dev;
++	struct idxd_wq *wq = idxd_dev_to_wq(idxd_dev);
++	struct idxd_device *idxd = wq->idxd;
++	int rc, node;
++
++	if (idxd->state != IDXD_DEV_ENABLED)
++		return -ENXIO;
++
++	mutex_lock(&wq->wq_lock);
++	if (!idxd_wq_driver_name_match(wq, dev)) {
++		idxd->cmd_status = IDXD_SCMD_WQ_NO_DRV_NAME;
++		rc = -ENODEV;
++		goto err;
++	}
++
++	wq->type = IDXD_WQT_KERNEL;
++
++	rc = idxd_drv_enable_wq(wq);
++	if (rc < 0) {
++		dev_dbg(dev, "Enable wq %d failed: %d\n", wq->id, rc);
++		rc = -ENXIO;
++		goto err;
++	}
++
++	wq->in_flight = false;
++
++	node = dev_to_node(&idxd->pdev->dev);
++	wqs[node] = wq;
++	nr_wqs++;
++
++	idxd->cmd_status = 0;
++	mutex_unlock(&wq->wq_lock);
++
++	mutex_lock(&idxd_lock);
++	if (!idxd_migrator_enabled) {
++		rc = migrate_offload_register(&idxd_dma_migrator);
++		if (rc) {
++			mutex_unlock(&idxd_lock);
++			return rc;
++		}
++		idxd_migrator_enabled = true;
++		pr_info("idxd: folio dma migrator is enabled\n");
++	}
++	mutex_unlock(&idxd_lock);
++
++	return 0;
++err:
++	wq->type = IDXD_WQT_NONE;
++	mutex_unlock(&wq->wq_lock);
++	return rc;
++}
++
++static void idxd_fast_drv_remove(struct idxd_dev *idxd_dev)
++{
++	struct idxd_wq *wq = idxd_dev_to_wq(idxd_dev);
++
++	mutex_lock(&wq->wq_lock);
++	__idxd_wq_quiesce(wq);
++	idxd_drv_disable_wq(wq);
++	mutex_unlock(&wq->wq_lock);
++
++	mutex_lock(&idxd_lock);
++	migrate_offload_unregister(&idxd_dma_migrator);
++	mutex_unlock(&idxd_lock);
++}
++
++static enum idxd_dev_type dev_types[] = {
++	IDXD_DEV_WQ,
++	IDXD_DEV_NONE,
++};
++
++struct idxd_device_driver idxd_fast_drv = {
++	.probe = idxd_fast_drv_probe,
++	.remove = idxd_fast_drv_remove,
++	.name = "fast",
++	.type = dev_types,
++};
++EXPORT_SYMBOL_GPL(idxd_fast_drv);
+diff --git a/drivers/dma/idxd/idxd.h b/drivers/dma/idxd/idxd.h
+index c654fc6ee434..9da1af55a63c 100644
+--- a/drivers/dma/idxd/idxd.h
++++ b/drivers/dma/idxd/idxd.h
+@@ -81,6 +81,7 @@ extern struct idxd_device_driver dsa_drv;
+ extern struct idxd_device_driver idxd_drv;
+ extern struct idxd_device_driver idxd_dmaengine_drv;
+ extern struct idxd_device_driver idxd_user_drv;
++extern struct idxd_device_driver idxd_fast_drv;
+ 
+ #define INVALID_INT_HANDLE	-1
+ struct idxd_irq_entry {
+@@ -235,6 +236,10 @@ struct idxd_wq {
+ 	u32 max_batch_size;
+ 	u32 max_sgl_size;
+ 
++	bool in_flight;
++	struct idxd_desc *descs_in_flight;
++	int nr_descs_in_flight;
++
+ 	/* Lock to protect upasid_xa access. */
+ 	struct mutex uc_lock;
+ 	struct xarray upasid_xa;
+@@ -436,6 +441,7 @@ struct idxd_desc {
+ 	int id;
+ 	int cpu;
+ 	struct idxd_wq *wq;
++	bool dma_completed;
+ };
+ 
+ /*
+diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
+index f1cfc7790d95..1fe6f03748d9 100644
+--- a/drivers/dma/idxd/init.c
++++ b/drivers/dma/idxd/init.c
+@@ -1353,6 +1353,12 @@ static int __init idxd_init_module(void)
+ 	if (err < 0)
+ 		goto err_idxd_user_driver_register;
+ 
++	err = idxd_driver_register(&idxd_fast_drv);
++	if (err < 0) {
++		pr_err("error registering fast drv\n");
++		goto err_idxd_fast_driver_register;
++	}
++
+ 	err = idxd_cdev_register();
+ 	if (err)
+ 		goto err_cdev_register;
+@@ -1372,6 +1378,8 @@ static int __init idxd_init_module(void)
+ err_debugfs:
+ 	idxd_cdev_remove();
+ err_cdev_register:
++	idxd_driver_unregister(&idxd_fast_drv);
++err_idxd_fast_driver_register:
+ 	idxd_driver_unregister(&idxd_user_drv);
+ err_idxd_user_driver_register:
+ 	idxd_driver_unregister(&idxd_dmaengine_drv);
+@@ -1384,6 +1392,7 @@ module_init(idxd_init_module);
+ 
+ static void __exit idxd_exit_module(void)
+ {
++	idxd_driver_unregister(&idxd_fast_drv);
+ 	idxd_driver_unregister(&idxd_user_drv);
+ 	idxd_driver_unregister(&idxd_dmaengine_drv);
+ 	idxd_driver_unregister(&idxd_drv);
+-- 
+2.39.5
+
 
