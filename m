@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796596577;
-	b=ElPX3S1XFPCuTqCK+ZV5lsgnaP5pqs8aZQFgc8etZKCy0KX3o9X9dL0pobjH48PtcfHB
-	 BFj0uYdLdYLEc6v2r93Pptx7rXqE4o4oEtuNTAiALngbhwnwlMOlU+7r5lQOwk1b+xwwK
-	 0irhbEv8KNEEETIm524VDF987KEjDZgrEyQkWGsnQlP1gTMj2Y47vItWa+1mh+xZoOhtg
-	 z5B71gJIQIRu96Jwb65yy84/IJe8bSO6JxCX3asZxl3bCBG2T8orh23zueWdUiI6o+8wx
-	 rUcqGj719+Q0zgdXIOh8xCUP01Hj3lkNOPiA7gNxHss8GgTojv1eL67shPDoht60v5g==
+	t=1796596579;
+	b=RyL140hOBzgHmGGdPQMMrakmJgBY7SoLzUAlorx8TPxPWHtwZt5ks7ff01kM8ZHm5wrj
+	 3N5dz4Nba1hxDS1HWR8TLzzGGTBki4sXb79c3m0gzrJAqt1NuVT0iT9gSpsWkCAN6Umb3
+	 2Hy4uQ6lPCTjmG4xDlgtKquMo/FCa7TzUw2ahD/T4Au4Ma7Z3xdSQDDiitp0vlilzSXJX
+	 RJ7OZuoTDF2hNWPg8DQdECVnDDCdr7Nd3gnzUO5YiU5oQl+kBDdtN06yQcJcr0lFHgyaO
+	 IsF9qIihjxxFNAgF+dIt3MCyySdxtwGDEQyJ2oqxack7T6+hi2oCUtCWxH+I8AjY+eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=VL2X69OTlF5svx2vq1qkJfkGOGCOleEbZUnfPlXzQpM=;
-	b=YZ343/PhQHrwvQfXo0FSJLiy/827DdTnHd5ROmNlOvcGIzr+oy4gVSgnNRLn2eR5j26A
-	 S+TyoL0AfR32pS09oq80ccdkfDQuhy09Qw7WMINwV9tkoJDNZjAMoKQBAs/s3dzRjLaPO
-	 j7dn+zgm40l35cO+D+emvMiTfmb0pQd6buis09vEEA2GDxkURaD9fr6PRb7ccCrNNC2aq
-	 2stRzc1Spe3TFHJBszLhA8a4UPBMl1hlCJlhsDEn8StJUCBCJ5mkeeMVBYLJDCW7KMmvr
-	 iF2eIibfpPasGWVVPtFClR6B9pw4eLy81HqASNo6770tBkPJTXZqQJzTjaf7T8iUv8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596579;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FGFE/YohC863fafislrbhnFI/GBCaWX5bOiPHm5ogpI=;
+	b=PM8nMVKOtowNleJEqvpmIsh6ocgRmcxcG/D2fo+UbuPxgxHMV9ArHgeYws0t/HjmgoDs
+	 a8IzSwdbucZrbnE9UVbDDPCRE4mdLUoqw5AfDTvvdrpary8bfYZKOeglCWPfVhryEXuTq
+	 PYtmws10PszH8kzKZd+X3n/JBsL3zGt4I7cNypPq1hH9V6X8WI41uXiZq+/fQyrRxvH7g
+	 GyUUcDCKtHugtHJG66J+laxQM/0UJ+W47csJfucCtpNcR17OXGhHC+8vYoWvIf4936eoG
+	 HKfb1Gc8r3AHURQKP8QJ9IYxrhtPc3DU9jMLeNy/TkY44jck/mH9Bv8Q2T3sqtROGzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=kaERhE+W;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTloPzDM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B13606A31F
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:36:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B13606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719F3606A330;
+	Sun,  6 Dec 2026 22:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=kaERhE+W
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4fb5d96b3so35371617b3.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 14:36:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796596576; x=1797201376; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VL2X69OTlF5svx2vq1qkJfkGOGCOleEbZUnfPlXzQpM=;
-        b=kaERhE+W8AIkA+VmSBOcA9oJzfXcVkzZYw3vtnBsHwT2aNUQZ4xufwANa2Em5lHM0h
-         hPDvm0fAn/cumMoFvLSsLZzal7Rsi2N3g+9zPvlZNMbxmKZ87BvsrrsGH6CW4Dlfm8tv
-         WvIxBmaYS3/Cj5dqNefmSS3QYmFLmIPhl/SJk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796596576; x=1797201376;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VL2X69OTlF5svx2vq1qkJfkGOGCOleEbZUnfPlXzQpM=;
-        b=E7609XvzbNfHJBByEFXFW859aikFRnsTwVOa9vOiYI/za/Q1aINlqN2LvXMhtXAMcZ
-         TxYv4mFRvbf7SRPz3Telp23na1vwdEQCs7jw3M65sVJfl3nhIQq87pw9aMcYIzEvXgAa
-         GNB0NXRn2XlZMj+DJio6Cb27QWJrSQNFcee59ZOK4zmKBbEc6jH78R3yQOUvXYjmajCx
-         NWVOqAUwI0m8znHiovd3GR7gFLuUEcmpIgjxTzw3zQYNYIl5BzE7WwLG5omkcbG8oy2H
-         dYCsj+3J9RPotKN5ACEqZq5NYpx5xLh92IvyvO0O4cGdv3DiF1gc/Gswxl+9unMuezec
-         C7eA==
-X-Forwarded-Encrypted: i=1; AL+hErHsdKD3syTR8AwpMD7huppfYmBSNGyPFly9uh/CqoeWrPQKOQy/A4Yc2C14jS6iaiCQda2zLQWf3GUuCPM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+LQol4j4bX+1eO+ljyOwwI6GJ3w7ftLFr0qKM1epJpZk/H9+z
-	4osoL49hwVsJqPKIVM7sxQ1hkITBY9Fg9y6XNoQDyl7J0UCmjJEOiJQTK0ewCWiLZ7M=
-X-Gm-Gg: AZFdTZfZ9lFdL9D6BfGCjPTVzVbodr0kLbkO3hkn/DJ+4WIC2KZgCcUAfVtZd0pDo7b
-	YRUOC/e/KRB7nfIcZrimBBXKb1n+Chg6wTJDfRfDSelNuG5BNlifWbWYr3PQHT65V3WJcx5ccMU
-	ZnOWnACBcCACAZgHcmnJX1S0eU0q/KLLSrhRI4sS38T+8Z8ph5iBfZ+7l+cihrkSbf0nSj6tCS1
-	vPjsT/xUkR5Bvt84auBER1yIoDF59WZfdznpvP/awaHvDjPMXiRWFJHswx10/LtrEUGbTEOZtzD
-	35EejJmyuIPZl8ta3Uar9EsH5nD1KqQThAGuWeD71eCu+RIT5weYeeN2WF7NXk0n5JIfFF3Nvlk
-	zD0sx7tZcDLEAJL+1acU1HDDLx6588sRqCJfj7VlKrOanYPa/YROoylXL5nl5dnw59Eo0T+4MR2
-	TY+Dwp43Le6WQLnDCmQwCiAB3SiVLtvmzbA6WlD7MS2pKWiifZts9wTwt/LfzQvwthXI3j76MA8
-	qW1s9UYBAMgy9LmqR2E8kFNOKVFTAGLfeZ1ua3ReynOROHpqst/NxPOD3SGuUIQtayj7CErfhv3
-	jfR+St6560WL3F6Vg9wS6qDk/FHhkYSsjvRRqQtAGg8HfROSJAo/JcDEj/eK4JIsZdwnA1CM+QU
-	DKMj87qxPvOmq1dLNRa/y4KaoCi9j//vreVoKXPWKNAavXgIs0kJIEDs4F8tsRoC9kmcu+yqAr4
-	e1vbT/rYciW1s0EIQpObK4X4JMszC9hG105Mn8v5EtO3Dlu58q/8ctaUZtq4P9kxD5TieNVrd1k
-	n2aGquF313qm94/vCa+9NtF
-X-Received: by 2002:a05:690c:6187:b0:8b5:635b:51e8 with SMTP id 00721157ae682-8b660630945mr32931117b3.9.1796596576250;
-        Sun, 06 Dec 2026 14:36:16 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d846besm38002947b3.25.2026.12.06.14.36.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 14:36:14 -0800 (PST)
-Date: Sun, 06 Dec 2026 14:36:12 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Hui Zhu <hui.zhu@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>, zhangjiao2@cmss.chinamobile.com,
-	Alireza Asgari <alireza@asgari.net>, cgroups@vger.kernel.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, Hui Zhu <zhuhui@kylinos.cn>
-Subject: Re: [PATCH v2 0/2] mm: memcg: fix memory.high allocator throttling
-In-Reply-To: <cover.1796367145.git.zhuhui@kylinos.cn>
-References: <cover.1796367145.git.zhuhui@kylinos.cn>
-Message-ID: <axXjXH3LHF_gpCIW@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTloPzDM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7C8E1F00A10;
+	Sun,  6 Dec 2026 22:36:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796596579;
+	bh=FGFE/YohC863fafislrbhnFI/GBCaWX5bOiPHm5ogpI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=fTloPzDM52xOtse+JR0sxNFJ3YfrI7Wtw0oDz2ioTLDoTvkb0Qt8paxp+M9vifb4h
+	 A7PVLwz2DBnbGaN3MLV5507OKiC7zv21mMvmLT38izn9JlpgboXuDKdCyIeCEWLVjF
+	 /ZRuwbSLaWT3T4iEaPINkpKfjoDVgKfGJcE8n4+zAA/Voz+WH07fn5+rS0UoGHJhvC
+	 NSlfX4Qe6gNcLsSloCMNdnEbLLwouVnnikja2z+a12s3VFcJXBZct7ffSbjPwZWofv
+	 EgMP8Pf2WTE1IkHuwrWbE0Xz2J/yZkK7HsMMrAqs4YqSOsWzwXPryh1YLQTO7S8qaw
+	 D3wnkFPNT5v5Q==
+Date: Sun, 6 Dec 2026 16:36:17 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	Maciej Grochowski <Maciej.Grochowski@sony.com>,
+	Geramy Loveless <gloveless@jqluv.com>,
+	Eric Auger <eauger@redhat.com>,
+	Alexey Fomenko <alexey.fomenko@intel.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kw@linux.com>,
+	Mesih Kilinc <Mesih.Kilinc@sony.com>,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v5 00/14] PCI: Resource placement algorithm fixes
+Message-ID: <20261206223617.GA1279306@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,10 +66,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+In-Reply-To: <47e6cb2d-f84c-4aef-b658-7dac5e046434@kernel.org>
 
-Hi Hui,
+On Tue, Nov 10, 2026 at 02:06:30PM -0600, Mario Limonciello wrote:
+> > 
+> > The regression is the same genoa iomem blackhole we discussed in the v3
+> > thread:
+> > 
+> > https://lore.kernel.org/linux-pci/20261013130948.6231-9-ilpo.jarvinen@linux.intel.com
 
-Thanks for reworking this, v2 looks good to me.
+I don't think the genoa_iomem_black_hole() approach in that patch is
+viable because the problem of hidden non-PCI enumerable devices that
+consume PCI address space is generic and machines will have different
+devices there that BIOS knows about but doesn't want the OS to use.
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
+> > There were multiple possible possible ways to quirk this and it comes down
+> > to which one you (Bjorn) prefer. I just left my quirk patch out of these
+> > v4 and v5 series because it seemed the least likely to be the one taken.
+> > 
+> > If you want me to test a specific quirk approach on the affected system,
+> > just let me know. I already did test reverting your change that freed the
+> > e820 reserved regions for iomem use and that did prevent the regression.
+> 
+> Yeah with any luck our best bet for everyone is reverting commit
+> 07eab0901ede ("efi/x86: Remove EfiMemoryMappedIO from E820 map").
+
+If we can revert 07eab0901ede (while solving that issue in some other
+way), I would love it.  07eab0901ede was always a gross hack because I
+couldn't think of a better way to solve it in a semi-generic way.
+
+Bjorn
