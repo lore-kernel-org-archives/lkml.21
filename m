@@ -1,94 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551499;
-	b=wVWCsWX7u/8pd/faTaNu/6ALW6yIRA8vhomi3Lk+WtbULQdeJN1rxX0DZpn6mzSQpbnZ
-	 Zhk4Ow323MT887rNBr1EdZZ/grBtQQWioTlBFOpwsbbv46TQeUCONQPzHKqGUOYTAq0pH
-	 Rym2575cGtfjsouJVuFNxH7EprVGGUOKGDjjsQ9hzBNlko89010Nb1m5YqeSVo0rEpg8i
-	 i3Tu7jujMOIzYDcS7yTB0uMm9Ku8TNyDEeMYxlekSQrKEK3iL19L7NZ8VcJ1fFG2PuzZk
-	 2dZLZnTHsbZEebCg2PJMUrhf7XLpK+dTERxLMjv35ZvA5Sao31wjgCSBZeOVOR36iWg==
+	t=1796551509;
+	b=gsh6Y278V7aGt7Od5ti3Hr/x8Vf2zD4EbHD6NgWvTWUrepnPUh2c0jN3qCOSL4RExz9U
+	 jdtuEbRvjTpDEh4sX4cD4CyxwsUtJK5RAKNBBQhnYxcgMwAqKwwIWhajFjZnQIQkpvTVC
+	 hw1z4lx7xBAYcBx/KF60Nb8tYx/UZ6tdQsPGiJLVJcgEKjKzWLF4aBiUvHZbS1wlJuLOL
+	 Ti3bFqdMCzs1is8vIpGNQXQDKC1TS8VEYjyGuVZzfXOgaWE/yzo4yMdzfyKUh70wzFCMD
+	 rzy6RbrlT147vC1Ac8KOaTIhdYSlCFZF/CyK1i3Wx5/YGrt3SRj5qAWxSBjZeRBzXsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796551509;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cgrB+hG4azoIPu0U1urETw0cS9IrEtzCSIXQqMkMskk=;
-	b=QSJ4L6FAbAh/F3CAoW6f9V82M7Ap78x5IMT6bIMwWfwSOY+ZGK3ImLSoDXdmuVaOPJlN
-	 E1wSJcLmIiYfkn5uF+0NEIk2jHD5tdGNeOCkq7WPLPH665Z1JW5WNV0M/DZA8aaA/ZB0U
-	 tbdfz7VEargz/fHtfxQmIBkWKTDdMNNtssJPB2SpxoX4swKd3tYfEPdzqPEpbhqdoPgo5
-	 Ov2ZSGo2ge3LL03rj9GPDouOvCN1Oj2fAtf70/ViFiBQK7gTvc1HzcLnYAk25PsfC6auq
-	 B77A6RFERPyCPF47POJUTS5cZo2hYQFhf4DhziKhv65iBQOUY8gZpvtJSIJU6q1aq1w==
+	bh=yT30josklelVv6ddA83AvRGrRpit1hF4OD+9FWImAeU=;
+	b=K3BptAwbSWbjoU3t+uXHByzlzNxrr5exd6irEF2BWPLFyrc0O5H+oySznb+s+GjSc/uz
+	 JtAKjpLX34/0WXCP8VOZ91JXg5Sz10+VCJJINYdaCS6O9Tb00fQMC1rcvGzVoXrEFSk+t
+	 mkyubVVaqYQeF+iOVTsJfewmw5SnIzzJSvpnC+fjlY2mbNMncRe3jsaZhoKgFtXtEiNY2
+	 XzZZBuXPEEE/miKdrWY4Jlfr/JJsWCEv+ie0ptDGq4Fi6F7rOEiACj9liHApNLeIuy1vF
+	 tBuxsPHHlBCSY/aKTIDXtjgEJWe2UsG1krSc2v6p64Li8KaQxARnFJ4dRyYHRvNL7uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gz/Tmcbc";
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=acsr9Qrf;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB362606A68A
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 10:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB362606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3D7606A326
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 10:05:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C3D7606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gz/Tmcbc
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-170135e43c7so6066236c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 02:04:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=acsr9Qrf
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5272b99fabso128353166b.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 02:05:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796551498; x=1797156298; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796551507; x=1797156307; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cgrB+hG4azoIPu0U1urETw0cS9IrEtzCSIXQqMkMskk=;
-        b=gz/Tmcbcqmlw6Dhy/zpSefM0LSuKpwQhNDeds8Mj9S3DVsHdF2hpPE50IaPLkFDUZ9
-         77k3XO2utIfWP2KxUBp+PSm49Mxih/Is2emJ/sq8EpO8IvZEjHHUSeF58wHfr0yPh/k4
-         Mj9pA6qYNRAWXjNhgOE8EiUJuaFduTFxoE5z7qBudzCEx/aCcHUUl0KPZ3AKh9mogCS9
-         WLY7x7xjfVQqo/KSeiKTSPubFAdykMH2F76S0jHqmoYNvQTUU4D1mHRaVD3oMK4/vx0S
-         YSHz/lAi1FYFg2UozwsjuIwkQC8stIyNm9B+NKvMzQlmDobgGqR4OSXlE2QcIZbdBbDC
-         hJFw==
+        bh=yT30josklelVv6ddA83AvRGrRpit1hF4OD+9FWImAeU=;
+        b=acsr9Qrf/hWa/ErdqW9xXLdkkXI2ct0vyr72GZmgVRi1NKBpm0HVG955wFsIpXLOIh
+         iYG74596uqzUen3EGKJzujjdS2wrEDXmqdJxfGqYWXsdoH/lpIuYd20dTI2JX+p6IikW
+         aFLYHygarNZUdvv92QZL/lqoeKLGGxH7HGSPALo/YCnTpIZnLgH6whwmslm6hGtSb1yw
+         pKCkqMyHtyKzVv4aJV0RtZLXMQ405TI1VzMuYDVL8nh2jyHe5RzvYMZ5LVCZfvAUd9Rj
+         +pwmYm4EfG82Xt4JWAKiRSbOrpj+QgOID77W5eDKHZLxkPyryWA8khEhEq3B1Zv7qVhH
+         +NBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796551498; x=1797156298;
+        d=1e100.net; s=20260707; t=1796551507; x=1797156307;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cgrB+hG4azoIPu0U1urETw0cS9IrEtzCSIXQqMkMskk=;
-        b=1zkqF87TYTDxcoNUrJfUFf6AUcCJinN8VJFzQN4JqP6Fur5FOHUQHq7efgpHltVm7v
-         wZipPiDQscLpSKJv9jnuWjIR9a2YKMIJjW5WZu8YIH30xOYLVOl48X+b18fx8J0kFVoi
-         as0HYOv21RO3pPklYWZfuEcSFIIgIc5RsRR8CMeDPGTfluTlceVm3xfJl1wTPgQQv0QQ
-         JCC3UIkwC33P1Mqwd5YWQAryLoiAB3NC5xzQxDkuUuOr5iEqY1000dIyH6Y9B2/2F5nG
-         sEuY0icw2nYzAb30wvUJhOpNJDi/DX7tutgr7h2Th6PBZN3RnDDdccigw5UoBecqJo/M
-         C6wQ==
-X-Forwarded-Encrypted: i=1; AL+hErEgXFILLGyq1VEEcndfMpt3K+GZ3/lZ9+SQACXKa/MQqv4yGiHQL6n93A5558BtLVHwKEGHTwLi7DXx1Uo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9s9+Xm4FRuBQP96t1RL7WM7FPcMTW4bN0U5zKq5uEuW2LJmJTJ
-	A9DogQ6ob8nfc96D6zLfQyBTKBxxSt7I80qM9FmQULJuB1roeQoWSlVD
-X-Gm-Gg: AZFdTZczOBv9lFdK7uYZ/LfkanlisWyT+RB015YfzgblWwUAG2BmEmeldD7PRnWbauK
-	gDlz7/5fwNoY0k2SNAP7jn5et13ig0pEy3zE76kmgkIMSkuAkPF7hvx7aIcIaVZFBqoTj6QTLX6
-	hmorQ0rW4KRutG8YCJtq2m8S2vdfcqhowdoJ8/hIM/6062JNt3wKmEhn8L4TPGpCO5N4Dy1us8R
-	H5X+Rzkxl51yY/dkMHz+72WhZirzfYyTHyaZYHvP45vNkhXYyvIae8eVE1QCeEJ8yBROSYxyuqC
-	bXjv/n2oWLT1zCibcOIxSkHEQhO18V7IY3QftONFEFfWyHQXjaHzJqXTUeW6b526qCiqRfLbfd3
-	10NLNj3Gd+pOp3hkSK+1r2Wjba0AXKa6ltjbMd/iBqlwuZobC4IYIQKGzSKXvnCz8cOtYuWjJgE
-	wGqlivb3MwFkINmroyUbT0NhvI2q6TP6zaxYfjtWwrlUwfjFDmi6BIUp83K5EVOC4QxUL+DMgMh
-	EIp5BXjnWmacDXavGLh2XAFnq9t0xjTDPggRfZM1iJjxwzMli5qSpIkRG2w2Ih1Az9PBrUmgsyn
-	ag6V+Cgn4OfIvpFknyUeWxGrrmj2nhnT3TktKQ1hJijkpz5pxApS7hyjuN0U/FTpug==
-X-Received: by 2002:a05:7022:b1d1:20b0:1b5:8a69:cc65 with SMTP id a92af1059eb24-1b5d705c400mr6961621c88.4.1796551497690;
-        Sun, 06 Dec 2026 02:04:57 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm24295789c88.13.2026.12.06.02.04.56
+        bh=yT30josklelVv6ddA83AvRGrRpit1hF4OD+9FWImAeU=;
+        b=ZQdNxenc6JRjBNvsOZ8iWPO4OFBmE03NUer4r1SZVnrc++Ur98squ3sOWzTrmuv36n
+         OwDYYmVASRPRa8G9tUlEFxqWU6WIpi8sC9qyiZd3n3rJqf3/gu8KciEDazPoI7VxU6js
+         YzQAUTLsDkPG4aIf7MZR9amzuvbuynnR4Ntb6z903suyrDftPKVSqYXVQ7Yq34OU03fK
+         Hr9+UdSuUOuFGNot20iG+1X3QPiReBWvPp8skL67AKK95nIgRe2XHbKuf9DvoEl+h6oI
+         34cDnWboYuOhB8vlPUsQ52mXkRmfB47l8Gnx/+Thkc2KZ8RSrf8BpiDLtufw8xXcdkVm
+         GAwA==
+X-Forwarded-Encrypted: i=1; AL+hErGULq52DYusnZPUO3HYXXwJEdOTYPYLRtcp7hqKyi0rW/RykepeANBVj+qBbXq5m+ysv1IdWzP4DzoNEU0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wyEpNsEjWQXUvP8AzTLyIJbduSBX+xcJBqxOgeSxl0FxJFzh7
+	0vcs937oaWEo0Zpa6g/hBMb3kSXj6twTxcZv2jkWKUjRGGchcJPll8hFeM15tY62Ow==
+X-Gm-Gg: AZFdTZecpYexj+cyQmNfavrHMDG30fFsU3l/9ADJDvDSm6kOle3yfJpo07GN8UV7fxS
+	8KEqEkUsK6MQBiNsybOnebxfsKspahZMQ+/zh1R7t4xU8qIQjD+tv1Jn6j8Cn/9loccE8oNb2Vw
+	PYxcXUYDwt5olrqXEbzOKdb+61HV3tlCxtwYcAJU77EvOEebMebM4hBvackS73kH3E6BJ7tsAYS
+	Y4nrjiuDyaEo5bwg9czOnVUlk3w4xA1cimF3yA286zaKzSqU9x1ycYXF85y3gqm21IdrnY/9WBA
+	2wkwDjN1Tzv3+HaBizIzEF9OSvpz62elWL/Wco4xO9vZ6h+KyaJgr49mxFgDmvCUovwm8zUZ6KD
+	Iqzo17mtfp0i/fdFVMn4djKE/KZQ8jArRqMeXjdcmuR3LRfOsQnceKCCiR813MmC303suCnJa7u
+	V5rIMBHG1KkWzruIsNHamh+CqB6vHyzHjO2R6xAfx9cY4xzco5EYxJRJf42vJwkB/kI1AzI0iBo
+	nTCCABihf5tvjmZKbr2t/vbDMw1CE1VFL/2Moc2V31HjZF5r4quI/C75NoJAwyPa+CtV0FNXVpW
+	pzfw+8jQU+mCTFBfgIY/3iEpZVuz91aldvrQELEGYj0jZKQsUcCXgVGoS+MSMmlEI1C6I0vF4iL
+	6s+BO2oQwD3w3Y/gMuB7GmW18JSFGRtgkPZIkW0/x6LQ7Ho1zvX7gygI1ua/a68cUYtXVKKjG8m
+	aZziGiCODNriZ9y7E/I+aAP81s43MdHPIGPpF+Hcqp+VoNHjbPFw14T6sluuohr/dTS+7ckNQUT
+	kAQroCZaDFaKnx6mMWN0eL1Unij8X7IVM5KusMG2G+pAtY5GsP0TXkiDnKVrhfhmDLVun6nUuHC
+	UbDLSX+1DurTguVvWO77WXy6eGoZdHquZo1NXmWorG8=
+X-Received: by 2002:a17:907:a88e:b0:c46:b9b0:8e8f with SMTP id a640c23a62f3a-c526250fe53mr433349866b.41.1796551507068;
+        Sun, 06 Dec 2026 02:05:07 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54affa7c.dip0.t-ipconnect.de. [84.175.250.124])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2baac1sm329371166b.1.2026.12.06.02.05.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 02:04:57 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Tao Cui <cui.tao@linux.dev>,
-	io-uring@vger.kernel.org,
+        Sun, 06 Dec 2026 02:05:06 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Stanislav Fomichev <sdf.kernel@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Pawel Dembicki <paweldembicki@gmail.com>,
+	Tobias Waldekranz <tobias@waldekranz.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Russell King <linux@armlinux.org.uk>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] io_uring: charge imported iovec arrays to memcg
-Date: Sun,  6 Dec 2026 10:04:49 +0000
-Message-ID: <20261206100449.2060856-3-hang.zhengyang1010@gmail.com>
+Subject: [PATCH net v2 1/7] net: dsa: look up a bridge number only in trees that numbered it
+Date: Sun,  6 Dec 2026 11:04:58 +0100
+Message-ID: <20261206100504.1409651-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206100449.2060856-1-hang.zhengyang1010@gmail.com>
-References: <20261206100449.2060856-1-hang.zhengyang1010@gmail.com>
+In-Reply-To: <20261206100504.1409651-1-julius@bairaktaris.de>
+References: <20261206100504.1409651-1-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,83 +119,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Vectored reads and writes, sendmsg, recvmsg and sends with
-IORING_SEND_VECTORIZED import their iovecs with __import_iovec(). If the
-array in the async data is too small, it allocates a new one with plain
-GFP_KERNEL, and the request keeps it in the async data while it waits.
-Without this series, 40000 readv requests of 1024 iovecs each, waiting
-on an empty pipe, took 648MiB of unreclaimable slab with about 10MiB
-charged, in a cgroup with memory.max at 64MiB.
+Bridge numbers are unique across all DSA trees, and a bridge with
+ports in several trees is meant to have one number, which the trees
+share: a tag_8021q switch derives the VLAN of a VLAN-unaware bridge
+from it. dsa_bridge_num_find() returns the number of the first tree
+that has a port in the bridge, and that can be 0: a tree whose switch
+does not number bridges (max_num_bridges 0, as an mv88e6xxx without a
+PVT) keeps the bridge at number 0. When such a tree comes first,
+dsa_bridge_num_get() for a switch of a later tree finds 0 and takes a
+new number for a bridge that another tree already offloads under a
+different one, and the two trees forward the bridge in different
+VLANs.
 
-Before the import, grow the array in the async data with
-io_vec_realloc(), which charges it, so that __import_iovec() uses it
-instead of allocating one. io_prep_reg_iovec() already does this for
-registered buffers.
+The lookup skipped ports without a bridge number before
+d3eed0e57d5d; skip trees that offload the bridge without one again.
 
-Found, fixed and tested by Claude Code, I handled the review process.
-
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Fixes: d3eed0e57d5d ("net: dsa: keep the bridge_dev and bridge_num as part of the same structure")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- io_uring/net.c  |  4 ++++
- io_uring/rsrc.h | 12 ++++++++++++
- io_uring/rw.c   |  4 ++++
- 3 files changed, 20 insertions(+)
+v2: new. Sashiko and Willem de Bruijn found on v1 4/6 and 6/6 that the
+lookup can return 0 from a tree that offloads the bridge without a
+number; 4/7 relies on this patch.
+ net/dsa/dsa.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 994f6aadbda1..3dcc1de0539f 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -217,7 +217,11 @@ static int io_net_import_vec(struct io_kiocb *req, struct io_async_msghdr *iomsg
- 	struct iovec *iov;
- 	int ret, nr_segs;
+diff --git a/net/dsa/dsa.c b/net/dsa/dsa.c
+index 2771c34e8400..3c11d22ca776 100644
+--- a/net/dsa/dsa.c
++++ b/net/dsa/dsa.c
+@@ -135,7 +135,7 @@ static int dsa_bridge_num_find(const struct net_device *bridge_dev)
+ 		struct dsa_bridge *bridge;
  
-+	ret = io_vec_reserve(&iomsg->vec, uvec_seg);
-+	if (unlikely(ret))
-+		return ret;
- 	if (iomsg->vec.iovec) {
-+		io_req_set_flags(req, REQ_F_NEED_CLEANUP);
- 		nr_segs = iomsg->vec.nr;
- 		iov = iomsg->vec.iovec;
- 	} else {
-diff --git a/io_uring/rsrc.h b/io_uring/rsrc.h
-index edbfe8174f6c..67d1acc8a6fc 100644
---- a/io_uring/rsrc.h
-+++ b/io_uring/rsrc.h
-@@ -169,6 +169,18 @@ static inline void io_vec_reset_iovec(struct iou_vec *iv,
- 	iv->nr = nr;
- }
+ 		bridge = dsa_tree_bridge_find(dst, bridge_dev);
+-		if (bridge)
++		if (bridge && bridge->num)
+ 			return bridge->num;
+ 	}
  
-+/*
-+ * Make room for @nr_segs iovecs in @iv, so that __import_iovec() uses it
-+ * instead of allocating an array that isn't charged to memcg and that we
-+ * would then keep cached.
-+ */
-+static inline int io_vec_reserve(struct iou_vec *iv, unsigned int nr_segs)
-+{
-+	if (nr_segs <= 1 || nr_segs <= iv->nr || nr_segs > UIO_MAXIOV)
-+		return 0;
-+	return io_vec_realloc(iv, nr_segs);
-+}
-+
- static inline void io_alloc_cache_vec_kasan(struct iou_vec *iv)
- {
- 	if (IS_ENABLED(CONFIG_KASAN))
-diff --git a/io_uring/rw.c b/io_uring/rw.c
-index 3ecb842147a4..df30bcb2cac8 100644
---- a/io_uring/rw.c
-+++ b/io_uring/rw.c
-@@ -76,7 +76,11 @@ static int io_import_vec(int ddir, struct io_kiocb *req,
- 	int ret, nr_segs;
- 	struct iovec *iov;
- 
-+	ret = io_vec_reserve(&io->vec, uvec_segs);
-+	if (unlikely(ret))
-+		return ret;
- 	if (io->vec.iovec) {
-+		io_req_set_flags(req, REQ_F_NEED_CLEANUP);
- 		nr_segs = io->vec.nr;
- 		iov = io->vec.iovec;
- 	} else {
 -- 
 2.53.0
 
