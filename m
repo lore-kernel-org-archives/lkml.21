@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796528755;
-	b=yCsxvqjkLQQagcLvItRgkZT/mjHF+YktM03xgVZQSPWPt2ZWAAaxuj597nHrzV83F11f
-	 emX8ZMk9/SijsKi6NEQipFkf4tljd4znursLFM3RTH7HJw+3bNxz1I03WFJUQ+AEk9wjx
-	 4cUFzD4nHZfO0JgeebqEax8nCTOhLGPjquuXKpDXeDw/7r+yxKMFloct/H27+mJKWaO/+
-	 31eA6/FTbAAeJll8BZ6TXK++efPoB7llF7URCq4ImM5vQMbnr7n8JeoK/ZmW2NGGqXQ7r
-	 45G4+PDw3oRW+VZT2k20URhidDOp1e6P954MW6MO2Ww9su6d17lhfrJZ7SYL9O6cUGw==
+	t=1796528759;
+	b=mfLACKfebyND0XYmgjBUYaFS+EUxiirQvsRwscMSSPwRm7zByp63Y+u7qMQI4cVLuK2J
+	 ajt4WyICBJb9v72/k28CPh+Ad07jc4KvDhwQ0eNjXmgeA0blpbjy7BpwXZQtwXW8fwF1b
+	 B/LbptXsZf+e568209GwyQ12W9phXGedwB0zHrznOHeVjB5AocKb8NMxxIOeTdJuB8Usc
+	 o3V2jqrOKtCnNIQROKzjFG+DWKsgOcsXgvpvxAkf925Cj5/awsS+PZK0/uyFq1S0Scbnr
+	 pijQbKNYcbrnr1Fv6a3wU/UKlFpkoIimAVt/0R9ol71uK7pqE/XP/3WVtf2itWXFvsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796528755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796528759;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rKpXOHEPduPjL2Gcjt0TXwZfTz+yTCeTrzJ758wWSRc=;
-	b=OUCeZelw8EJVr7nCKmyMfrgI5ED+0Q0qkmW/nsIRSHfL8e7u0HHCBmlM1zJFLG1kYNDd
-	 MMMFGAiaUp1FqS8QOVqqnxIqwx7I613LzLZAoi1sAd0RNaGWTPxTVdpTDZcHk9BnEEnbr
-	 2lYav3LxLdSQySV7JDBPZG47nm4YzkSM2wl0n6jaVvQBAZ6MgGyUb4ZyxCv1pNtIc87b+
-	 oUYgADu29bHh6KDwkZTFRaRCRqgx0Q+9n+AldXCLDdl49yBI0ZRaJKkODV3JrjP6g9hNo
-	 SYpJX6enwzsSN+FIQ6Kz3sfNSJJ7pGLAcezJSftT4nw5p6z7UUxLFeGLZjw8rOUvnJw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=saoAUUQpHLp+SCffssH7s5XmY+AeM9OWdZEDD47sKUg=;
+	b=BxToSfkWjFjUPwuuqXw5P9G5w1zLFfxUZpQ5pc92Nd4UKjKNgKbZNnOT4mVJsh5va0wM
+	 Ti01TLUzGO6Q7mUAh4A0PZIraXq68yacQ0guiR8/aYvlWz+bf+TGKSOmGNmP1jgZhzU5i
+	 wckyzpaWGa+zSlIZj6FGTiOJHbSEdPYS2LCmn4Yrv/hdnT1l5bbzM8f2FG09C/DmkoGPf
+	 pbtnFXVQuJSmunLAT0XGuPUeZKqsIZ/nD8UpGfvDmA+7ctTs2cFxRPhmaMYyIFkZdvQJn
+	 wEokTcldaPlS3KrqppeUAsFwO3IYcO0sdQ35o939ivb2WUxe/oHBLAud0ltk09Ohn6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ya1XZRr8;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZI1TsuhA;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5FF606A321
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 03:45:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D5FF606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47DF8606A321
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 03:45:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47DF8606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ya1XZRr8
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so2309849c88.0
-        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 19:45:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZI1TsuhA
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5e3f5d4b7so300573c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 05 Dec 2026 19:45:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796528754; x=1797133554; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rKpXOHEPduPjL2Gcjt0TXwZfTz+yTCeTrzJ758wWSRc=;
-        b=ya1XZRr8zzd+EX+0nJ7REyVVo1sea8bSGkW0pTOsJYSK1Tj5EeF4VegCV/i4QgT+sJ
-         KJvai8cHFbnMKWuO3CorvcRHfwPVFD/VWDHg5kENWzFBv3oIL1+wAzyJ+3B1yXqJBXSB
-         jZiISAo6qOKa85DdMTPKTolveOkMFdS+YKPO8s9dvykOKzmQhjhjiFkVCWFlp09E4cqN
-         uNQAh6NVFEQ919yfaSmWo6STPl2/KcKiXEKyGdv1XXXIswFOlTfU2zxydOYwa5ZwINWq
-         LFN1aEEKh71CMM1MGIQu6BhfwS/4sALlG2GlZkM32+DA/oBHnKE9xmdRIzWegRj7034Y
-         NeKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796528754; x=1797133554;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796528758; x=1797133558; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rKpXOHEPduPjL2Gcjt0TXwZfTz+yTCeTrzJ758wWSRc=;
-        b=1LN9ZXr3hkn+GZAFeZ7EFi8dwKspdNFrysuW+mGWbSag8gy4+ULG+v7vtEqWiMk9qE
-         sVYw+g7wxCZ1MP6GTJjPDK4fUM5BdMmBXP5Z5R+2SGlAR0s21RsbIxwsDiYpAwqj+T6q
-         IXDAbaXvxawCItQYZhuTtysOjshutoPj7T0IrgaCrMnDQGGyg5qT9ZEYGIywY+qf+KI1
-         PHeMxGQNmRbYGsQraKqizhLXnD87Nw375R2n1SCWbqCa0n/HBxS9OJ56QC+1dVAFvjwG
-         7oo7Z3D12HQgatc+FXWhyRi7Urm0uYslHZGcbUzYQK7Z3RYssrhoMb7PAW5G24mlAcDk
-         csaw==
-X-Forwarded-Encrypted: i=1; AL+hErFSm2LWCHkIYayW2idyBVx68eZD+fs/CGkogmu0lvzIrhzkM9StNyfNH2qB+quYswRbhTj7qui1iVh7M0U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++jmF9ccaVZNTpergn2Z7OyO1eVgKHoqdH9CYCY/IJ/9RtuKJE
-	CWhKWkKBM8kxxRueRtzkkbu7rXIYguqErAyX/fyHb5lZKg8Gvh541gg3
-X-Gm-Gg: AZFdTZfYxuir2OjcZ/dW/nCZWSqKVbpO3Q/BHn6am3sLfMc81Q83wAntihFl2XNrPaw
-	8BqXSrKmfDClKltbUmwNtuaTNjKLa+UyAZbzO2vFaVcIlu537AdAoqmhGEnE7WSNprOO0KsRke1
-	MczJKMkTA9WcrSn6ibgriqLweiHR/Ed7UpD+ceF8/tfDvtQf5eQZM+vtGIo7KQCak8/FJ8ZTY2W
-	+YeCY4VeYxaQP0T85jc4MD1LYNG8/9FI5bNWVvK76Qz4rkJqHAWeuGTMvWXecayuDc+DEfYVe2G
-	Jd9DoPygrGcXf8NdxymuRbFzUCqOug/JqWHLZHq50DUn+105HglElaCYKjfJQZYDP7hWjcGiUGh
-	gg+ZGvq0UR2/fRiKbcy+OUe08eeKzGKvx/kO1kFNjxXLXRR4g2C7h5ZC2XT5KoPa2tud+TveBMV
-	7Q6DIee8gAlE4pAOSeUDybMMlX7wWYDxjvTZBYKLyQlXvqTluRgNlOJ4W0OZs0es25Npz94P6Ai
-	mIyBg35dLen3+6PknDBa+1Nos2medUVULtrHPFadZBWEdNtWFe8fPY50Il6sGKNY/rPdLvaj8b6
-	Ig46j4zuhEmFZZGu0iPqTnanWn3Ai0v69i4yZ4U=
-X-Received: by 2002:a05:701a:ccd5:20b0:179:a1d0:be39 with SMTP id a92af1059eb24-1b5d724773bmr5484924c88.29.1796528754132;
-        Sat, 05 Dec 2026 19:45:54 -0800 (PST)
+        bh=saoAUUQpHLp+SCffssH7s5XmY+AeM9OWdZEDD47sKUg=;
+        b=ZI1TsuhAcN80TNJENnDcuKKgskmVy5URHiCbj4KqM79Z1Opocfg4pZUutQVt6NWDxD
+         VaNH4BSJWQbsfulYT6CZw1Kq8IDCO9Kfw996ZAr5C5B4YqNApMn1XnuJ82aAmUko8zUa
+         fmwBQA984qs4FGIy4t2VUWqZIYoV3pkc38i7qF2r1gev+6czTJ+SZJTD36FQvauPURgZ
+         ZeYXgfGcYXSCZENervAsYOZ0i5bIN2ecai+9NSGkLNBd2QKKZi3NGj9BiyzKRUaHUgLQ
+         bIp3HDOvLSWzBQEKQwQICw4VWTKsN5ly6q0p/motsEA97kLO6QmLz+bd+7lof07TPdvB
+         IG1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796528758; x=1797133558;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=saoAUUQpHLp+SCffssH7s5XmY+AeM9OWdZEDD47sKUg=;
+        b=scOxI+Do2dzPal+8j1DISQ1obG2LyWelvf1cnDmmu6VCmUbIT4TjT9C4NBGFsxiupu
+         0MldpDnk/ln1Jjygml9wZsl2wWiUvAS8Wmdy30NEsAKFfrFtMtHwNWTVjMkwVUSschFY
+         f6/L7yIgaay/oSGD/6GktafL0lNMhbDy6wcP/Ho4Vq9N0cIZFu00Iw8XKOYQA02y+dEz
+         0RDKIyohUhpnjutjvADlRGXWxBlwBkBp8uTlPK89d4Ea/FCFerJ3rwkPTKp+VA6D9eCF
+         W1pZWwjxvdVKJ1pk8Ulhghws97GeNk3/DWlMLksQhXStXx8m8x06k5vNkeNI5KL/TrDo
+         3z9g==
+X-Forwarded-Encrypted: i=1; AL+hErEt31lr02Qfy1Opdz0XJ2m1t1yJ644ril41gFBtTbNyXz4I7YrBdulmX7apAuiaB5SAUpSKCDTDHZGNtxo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8iJ/Kt/eHe2sQLfA6reZbbJiddNyHHJ3ne/PP1oAOmwPPkJ0gk
+	dpIOy5lxPL/JD672PBta2Iyask6RB4dE1t9HhQhyWgFZ2bg1eqRNPSTP
+X-Gm-Gg: AZFdTZe79PK+peGbKMvCTpvxR1SjFj0wAzr7+w2QlGR++TxsGeej+GsPt9+R+iBes91
+	6MesVFuBHlWFyLF2OPFKAZ243zV4PIPRrkNJHsl3h7QmtNMmzTnqZToKY0IHnuc9jEDazJpvEsT
+	+kHeczmEJrMH2NCaWlBckUfvmj9YsjgnDGiai/E+Wo+eNiKa3llKQiPyBUOpvBtH8lud98PnONW
+	VD/ubLyCz0rAvRHfvBwAgVMHSigvorDwdRQEHS9wTAbuDpP9vduUfWPxCT2/LX/qJpVGU44oH/F
+	BAqeFYz+3Gjm5hLyNaRCnAg3XJmRENILyVzIVPNTITa0dobsk8QsIFfKCmW9a0OkZXdMT1kWOhM
+	vnkHCLnbJCZ3NFbE3eQnPRrFSEFQjooGDZyzqkJcJrao3jbq5eHCE2ePh97bFoXLlNMvbnhtqaJ
+	fjXTD6bYCL0uq2hHxRU2tM3ZmPMlF1Ye+3ymRO31IYsrYEz5Om0FqlH7bbzxsTgunLSt7G2jz6g
+	FAHwNG5gDQ9JDHQLI7q+4rkM8TOoGcWclfapf/KH/XNtC+qLpL8fHknEDh7r+Ddf8XvRzMDvi83
+	CD3j49Cvme6fX11BmKcOrcJKASLQzQOyrBZaqpw=
+X-Received: by 2002:a05:701b:420b:20b0:1b2:5ecf:9bd1 with SMTP id a92af1059eb24-1b5ced721e3mr8730954c88.7.1796528757849;
+        Sat, 05 Dec 2026 19:45:57 -0800 (PST)
 Received: from arch.localdomain ([152.175.35.65])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm21586625c88.13.2026.12.05.19.45.50
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm21586625c88.13.2026.12.05.19.45.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 19:45:53 -0800 (PST)
+        Sat, 05 Dec 2026 19:45:57 -0800 (PST)
 From: Jun Yan <jerrysteve1101@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -87,10 +88,12 @@ Cc: devicetree@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Jun Yan <jerrysteve1101@gmail.com>
-Subject: [PATCH v2 0/3] arm64: dts: rockchip: Add Meibeike BeikeYun P1 support
-Date: Sun,  6 Dec 2026 11:45:42 +0800
-Message-ID: <20261206034545.183825-1-jerrysteve1101@gmail.com>
+Subject: [PATCH v2 1/3] dt-bindings: vendor-prefixes: Add Meibeike
+Date: Sun,  6 Dec 2026 11:45:43 +0800
+Message-ID: <20261206034545.183825-2-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261206034545.183825-1-jerrysteve1101@gmail.com>
+References: <20261206034545.183825-1-jerrysteve1101@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,34 +105,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds support for the BeikeYun P1, an RK3328 based set-top
-box from Shenzhen Meibeike Technology Co., Ltd.
+Add the "meibeike" vendor prefix for Shenzhen Meibeike Technology
+Co., Ltd., a company that develops and trades electronic, smart home
+and cloud computing hardware and software.
 
-The first two patches add the Meibeike vendor prefix and the board
-compatible string, the last one adds a device tree based on unifreq's
-out-of-tree Linux v6.18 tree, reworked to follow mainline bindings and
-conventions.
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Changes in v2:
-- Add the new DTB to the Rockchip Makefile.
-- Add the ethernet0 alias and drop the redundant serial2 alias.
-- Use generic node names for the fixed clock and fixed regulators.
-- Add vin-supply for vccio_1v8 and vccio_3v3.
-- Drop regulator-ramp-delay from vdd_arm and vdd_logic, their settling
-  times are already described by regulator-settling-time-up-us.
-- Add compatible = "ethernet-phy-id001c.c916" to the PHY node.
-
-Link to v1: https://lore.kernel.org/linux-rockchip/20261205121507.52434-1-jerrysteve1101@gmail.com/
-
-Jun Yan (3):
-  dt-bindings: vendor-prefixes: Add Meibeike
-  dt-bindings: arm: rockchip: Add Meibeike BeikeYun P1
-  arm64: dts: rockchip: rk3328: Add Meibeike BeikeYun P1
-
- .../devicetree/bindings/arm/rockchip.yaml     |   5 +
- .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
- arch/arm64/boot/dts/rockchip/Makefile         |   1 +
- .../boot/dts/rockchip/rk3328-beikeyun-p1.dts  | 258 ++++++++++++++++++
- 4 files changed, 266 insertions(+)
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 20a3b24319c4..c27ebf581947 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1069,6 +1069,8 @@ patternProperties:
+     description: Medion AG
+   "^megachips,.*":
+     description: MegaChips
++  "^meibeike,.*":
++    description: Shenzhen Meibeike Technology Co., Ltd.
+   "^mele,.*":
+     description: Shenzhen MeLE Digital Technology Ltd.
+   "^melexis,.*":
