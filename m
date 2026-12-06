@@ -1,52 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796546540;
-	b=q9uBoWsWSFwlhkZiCSMzWjqA30bT8aoWW58l+VVV/7taU7oznl15hQX9FuO2CY6cEnmn
-	 Rc3pfh/EJU4ilsKDFTtRlZkDKW7xWHDJ0IXub3mUNW/WAuOiCgdtXxJQONGEuEbFTAAaV
-	 IwdGDdNfAKdWtfDyys5te0+ihHKFES6bPvsUFkNjq0g3fod4aTDxz4fXap/kl6E+HpDF4
-	 9ngeo2zi04ZkRiCsOrgDSTQI61ywMv/RLAlzZcmPGGld0dTn/N0k4pZ9l+DhDyc0+QV9B
-	 WNJEdlux1UjOA0k06JIaJpzObVOWPoqcdw8kAzcN84+f6RiC1UcRqpXFQuDUnxHUhUA==
+	t=1796546948;
+	b=YoB5noFfar8b5wbd0gjdss+9NVmsvOYB0/A0cQaaPh3JcqvBfTOlfx960i5N5x1I7PtK
+	 bHkAnL3Dp4KpNOdDOEQyG3kf9a+y7lKeEAOef4g2HI0YwKVWlaRFxfGtRAvJ13cjdCUPc
+	 pZj7nzz3O3uKZCKlst1xzk7VJP2FvHomuJPpSE2rDBsLCewAgVDUkzxEar1Bc5/RSQfDs
+	 JebsY90yFcem9dpGtV/+mPCFy6EqG/0M+aC+6NvrETIKhN3sr2BksTTSouvDru40pwscK
+	 m9sKw4eVg4Mswdx+lSzma1RT9XBPVv9UFaERqwqz1+bVdK+h/+Z8/ZCVhxvqe+d/b/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796546540;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=1hLueyIB1FxvLfd3yIgahqhoaLMpXWYJ/gAfE/6qpyI=;
-	b=H6t7ETfJItKhOm2711xSVKmm8jWGv8JirU0r13//wkNx0SgqTq153x83OddlMVGKST7r
-	 op/ywNAY4B3rzBPEZjZPxoVi295Tb8Um7taTdO54Hyqrd2tb7KeQuZZZQoem4thHZvRzq
-	 kshx9Ar1kj2yi5E0m3YUuUh2UcWZmBaEE5kUMhoR0j++qcLC4AOTpsQ2BGL4oGkGrBBhc
-	 2ORlW2/02CJYaafcgbRYb/45hHzTjrVvCnf/H+HT+l2aRDLKvTvQJkpqar3FwOjfDqDxw
-	 YzF/9pm/31p042Fg4ogY5lIY9e9pVkka7gkOs+ksaIhB9l1gUBRLGDbCGps3iSWutUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546948;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=JF465L5oPCI7bTS5m5Ro/xJTI6Zr3p90UTjTFY05q7o=;
+	b=Obo6IWO/NMSd5hHrsDWkwLO6akjO2E4BRR+o17wf6GlB5OzPJtDsLFPbWS2h6CtMt0Cq
+	 Iae5u67qUKtZngKuzhw+I6QTtFc8/KihdHRx6goD6HIGfZj1O5LC7YlMUhju8Opst5qIV
+	 9Kv5iYQhREuT/NSO/UV5GMLR4mlL37ToU/8hT9v/fK3mpXbtnOq8qj+F96Rnv+ityXb83
+	 Fx8o9FAIDkxlwsCJmD/SWxv5yXRAJuXvZWmfrYhnejIKTHaRyJzsoMQg46p0s5CzNaQxK
+	 qGZ39UUTObzjiq2NCLpLG8R7KjOkprHd8II9Pj+IN5ftDaX1kftbEUXrVwWAcl8JLrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=b0QoFKXO;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=X+87gHuc;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81472606A31F;
-	Sun,  6 Dec 2026 08:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81472606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF6E606A31F
+	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:49:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF6E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=b0QoFKXO
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fdee2001;
-	Sun, 6 Dec 2026 16:42:14 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: jjohnson@kernel.org
-Cc: kvalo@kernel.org,
-	govinds@codeaurora.org,
-	linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: ath11k: Fix potential IRQ array leak on MHI registration failure
-Date: Sun,  6 Dec 2026 16:42:13 +0800
-Message-ID: <20261206084213.2450967-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=X+87gHuc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796546942; bh=JF465L5oPCI7bTS5m5Ro/xJTI6Zr3p90UTjTFY05q7o=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=X+87gHuc5RO9zMgSDYnvWW/yjZt1CgfDgOUiQcni6TdMzg2jnoY+EdDrpEyElRMLe
+	 qxdx7+foQ86QFBzWqnCZfe2l5Ts3HRTV9M86X4vxUHQ49s9FO9tkOvNII4AE8X8x58
+	 xbZqj2fi+YQxzojtsa9hj2dq8x0zuQatqterpyPg=
+Received: from [192.168.4.118] ([180.173.165.54])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id C4039EEA; Sun, 06 Dec 2026 16:49:00 +0800
+X-QQ-mid: xmsmtpt1796546940thwcybrhv
+Message-ID: <tencent_D1C7D789B41EC050D5E659830BB4D4EEE907@qq.com>
+X-QQ-XMAILINFO: M2dBUVw0X9hnucn/nl3eVVsERV+Xt/3peggk45srvR7/dAWLPRHwXaegNu6g7C
+	 kvVev8qlV0l0OMjIVwefBlHJHAi1tzDpjy4CWzzYxbwY2WvbIhTnRmX6NL+pJCGteICgZGSdkJbT
+	 y7U26iz+aSo/zfDuyikkFbtxkjQTParu8k2/Sd1+N1pkLcNMMHt4ob0RCgJaIRu+nEAB4OG6QrcK
+	 6zZ0UzKtvZZay+vs00uEEabyoIhH40hhvdTi8UUD6qR66ZfRRezP1OHkPs9sOmNJw8sJX0O/L/9g
+	 2hIlovDxG3gBkBCNT8h++09PiJCwjvHAd7zKMe/NiViNIIq3632VtGPhVG2r2SQsYF/j0m5UFlAS
+	 t3Ei3RHBRiG0NmT21jzVnX4p5Qz8qQW9cpm0nlLPmehKI5W9KT804Y3tVhHd4Q9KVuBjZBhBnvKc
+	 U7CJiOm/iOeyrhJScyrAALgu8z8KicguUznA3bFtR1wcXhoMx4F9Apo+8dwxTmPedTnnF3HFxIRU
+	 xLfHywd2AUeUogPbX8G769WFPp9BCOkyFXGNzX29ElcjfBWK8cRtgFVjNAvqVR9IQ63T8QSJVnq+
+	 +0aFesq7YkKAsCr9cs0s89Md9mj9KLz2Nxp4IBDLv+hK5QG89hg8CmjHCZZM81IRRTCjC3CO3y4s
+	 UW+W7a6VDBM6vW/udtulUXOIyO6AKb2dRd27mC8ELAsiWLK0+NNG0RtAcnrM8O1beU1VMchy4j5t
+	 H8PkeB8otzksL/H1SE1Ll6DfK+N31nDS2I6BU2eIlSYXU/yilRy1/h8S6WP3uzlkhhokPw27/DXa
+	 fWhCD22pZE1eCV8Py1PT6pzGYKiKqSrx+JnXXXa5t8wQj+Le/lLMLwDbZyihWYXm/d4F5NgJu8gO
+	 2APmUn86eNYzWsfCHnMA9GqTelB6+lhbs5Apol5uii4y4jdFWG8ugh4j6dBpvYhFyWk+bOo8WTqS
+	 TNiTQEgzseI2tABkCvwmuQK5VHms7IbTeBmbD21KUT/LxdzikHHY9zu1Nv5w4VbGaFv6vjWmZDPE
+	 0IcuO92ZG2N8wK52PMXsFGM9Rn4gmVAOyfztdyKurX65zj6UBsjhwkyLxlS1U=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-OQ-MSGID: <587742ec-c10d-464b-8670-56e0aef2294d@qq.com>
+Date: Sun, 6 Dec 2026 16:48:59 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,44 +71,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24a849d4d03a1kunmd820cd9abe525
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHx5JVk8eTBgYTUJJSh9DQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=b0QoFKXOMJDe61WwF9fLv1lue6hvjU9nr51CUh7OryWWEYDz+KAKJrb9sM8EuqVKakI4Y6N+dqfJx1Kt4lCFqARuZycYIAOhr3zi+a4uMbXwF53aFPy7E8OT4w2OcPBTYoXKUaO3xi3JJk6sg1o8xO50KloRTeRO+n+eEO59AHo=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=1hLueyIB1FxvLfd3yIgahqhoaLMpXWYJ/gAfE/6qpyI=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mtd: spinand: foresee: Add support for FS35ND01G-S1Y2
+To: Daniel Palmer <daniel@0x0f.com>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>, linux-mtd@lists.infradead.org,
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>,
+ linux-kernel@vger.kernel.org
+References: <tencent_1C2EB0529BA7F35EC3D29801F15479667909@qq.com>
+ <CAFr9PX=FkxtxrdO8NojnZ7Qa2QWY2rO0r0msQ3G-4yhgzXb1-A@mail.gmail.com>
+Content-Language: en-US
+From: Pengji Li <wjjsn@qq.com>
+In-Reply-To: <CAFr9PX=FkxtxrdO8NojnZ7Qa2QWY2rO0r0msQ3G-4yhgzXb1-A@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The IRQ array allocated by ath11k_mhi_get_msi() is owned by ath11k,
-not by the MHI controller core. Registration failures free the controller
-without freeing this array.
 
-Free the array on the shared controller cleanup path, just as during
-normal unregister. The pointer is NULL before get_msi succeeds.
 
-This issue was found by our static analysis tool under development.
+On 12/6/2026 10:23 AM, Daniel Palmer wrote:
+ > Hi Pengji,
+ >
+ > I think since this is based on my earlier patch maybe it should have a
+ > co-authored tag.
+ > But I don't mind either way. I'm just glad to have one less patch in
+ > my personal trees that I have to rebase. :)
+ > Hi Daniel,
 
-Fixes: 1399fb87ea3e ("ath11k: register MHI controller device for QCA6390")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/net/wireless/ath/ath11k/mhi.c | 1 +
- 1 file changed, 1 insertion(+)
+Sure! Thanks for your earlier work on this.
 
-diff --git a/drivers/net/wireless/ath/ath11k/mhi.c b/drivers/net/wireless/ath/ath11k/mhi.c
-index a6c9ff112c68..134a75450bef 100644
---- a/drivers/net/wireless/ath/ath11k/mhi.c
-+++ b/drivers/net/wireless/ath/ath11k/mhi.c
-@@ -416,6 +416,7 @@ int ath11k_mhi_register(struct ath11k_pci *ab_pci)
- 	return 0;
- 
- free_controller:
-+	kfree(mhi_ctrl->irq);
- 	mhi_free_controller(mhi_ctrl);
- 	ab_pci->mhi_ctrl = NULL;
- 	return ret;
+Would you be happy with the following tags in v2?
 
-base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+Co-developed-by: Daniel Palmer <daniel@0x0f.com>
+Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+
+Regards,
+Pengji Li
+
