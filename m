@@ -1,89 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658311;
-	b=W+Wkfkkac6b0ss2fTYPSMUVBTwIDSD+4VAgPe2m6CX1piNofrTSf36KAXMbsV/1W7fLk
-	 dA12ZftNr+ukpIhw/dC658VxWglL0ar0husvBcyxpVyiTYcT8ykrCt9FKXRElp1/mgaUk
-	 dsKq94dzjWBwHu4Z8DvpmNBNgRH8MplhV90f3S3ArhcbEzVh3X98VvEZPnVaO+qnLyRPe
-	 zL9h2cRRYNKDV/tgBOY4VjbEKPHvN+bzBWMMlRUA6Y2XPy4uXV84fHQepJpyWxk5+zyUf
-	 x0pH9utjT2/q3RDRXxFAQUTCh7xiPKr+N+T7+MCG6oM2QvLzjp32TO0NLvEA1xZSX5A==
+	t=1796658318;
+	b=il9aZk2X+pBEuHQO6LlO2BJ08vRnNNF3b+6M0rYnEWjpi6DgUX4yzzT+NQCeFHdo3USH
+	 /4oU0QmiVb3KRiu4720PFk9HyqI5HB8ABUUVLewNWsiflBJlmZ/cNh1HDuaH4aCqwsQwE
+	 v11W/geWj8i5bS2913Zx+EtvhwYo5Bd3wzfNd7EkKbdFaAiHbQgsx9WPxEpz5Dquf5MdF
+	 grACC5/b7bLp/q7XDnVggr0yRE37/uAQAX67lclBzqba9dzZnqMpXx+0OcQkefztqe9pF
+	 qCR/HB/4shdnTSeLim4cvvJGMvWTNaeMsMI/4MvK5luodkiVAKMempVadr0WyPh/uZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658311;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=7/SOPGYu9AsjRV0gNEhMqtLmgNe/QOugLjWPTyGyCC8=;
-	b=c4IM7/iBCsrDI3QS+Os1YjRJQaLX+OzqmFObUOTLIX3gvitc8x/Kejul0ie9eNA9QX97
-	 QmUJ0EzYylDHmKTclx1ajQWs8JvSV7R5QCiIfKfUXHzLM8CEjCxD3A2fhcd9FchA6TJ8E
-	 LFyO4gUsMZNL3Tm0xNvb5cQbsMdKSJ8secuBd69GyCZyqfuo1sLczCNQSX1OEJmeQNj9L
-	 I7I8opIz5xoEyvIFdAurFuvnP4p3TQ5WJXyE0K10lyqRHU8iHshGJ8yoRvyS+RkYyQA+R
-	 u0btK9651uh57ELJo0e/BXAbZ8WZrS1PPh6Ihu/RgMSysnhmAmQSso7uh9JZVQlD7uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658318;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=w/gkgZRk4kFTfSqF3DURHGPOnj3r/57mlaVkNQMHXqA=;
+	b=ejvgovjNhccXdJR2d83FrgZohvD8/EjWJPOBkPdTOjERcPucfquizty/G8aiNStSmp30
+	 lF6jp4QnxHs82xYzNkZCQuSmF3gl1kZiDnSwq4PuPlKIPslhxCC1KQ9oJm9xer0Is0Gxx
+	 svWnjBAu6RG816K77+YbcfCuJWS6OSK3xNTjwxQ9RPv1QmxUEJfwjo0ga83veA/p7w8rg
+	 5ti8vJwm43fOsS8xPxQs0+mE+xHM5UUZY0XjcZlQEiCaG0dekiiIFfe18sfl0T50idDBd
+	 v5HnY/6q12ywHQIAjZ/Uy9qhmlzKM+naAqzCHiSxFHATWAOztrPK6BjsWzbXcl7FGBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qnwalpqm;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJcMkBJ3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A615606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:45:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A615606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5CE606A326;
+	Mon,  7 Dec 2026 15:45:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qnwalpqm
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso1307185a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:45:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796658311; x=1797263111; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7/SOPGYu9AsjRV0gNEhMqtLmgNe/QOugLjWPTyGyCC8=;
-        b=QnwalpqmlbOsnvDTp9gM1z68d1X8vHGbG7a0xao7Udp+KaJ2vx60RJn7mrpux466uw
-         E9or64Pbj1dNVY9QIno92YWaOFkMIsqTdn8CkqcnpbfGuyGI6Ftczqc+xq0chqVvspYn
-         gjYwduEIwJQFg2G7amwz/LNPCIveYcMG1+8J3tNVr9JZzM/3vC1qsh5cu343BZnuoMwt
-         oEKWHeL26HDCPwCl/mBrx+Eir0Mm9oI7F2x6hATXhEXVYrBSoOgWN9bzv/c1efboVp3w
-         0zGy4WPtu7yQc6GLLd/sozN96pjBLsW07jn4B+d2KWU+2fHl52lW69ZiAJEMx1QAbtQl
-         dvoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658311; x=1797263111;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7/SOPGYu9AsjRV0gNEhMqtLmgNe/QOugLjWPTyGyCC8=;
-        b=YeGGlXmbE3m+RiZjdrIL8Eq5IOLT8QiTXHG1ci2JdByiZlBIPeittn2fD8/dyDO/sA
-         FzOTbwDxA8gROEX3lTi0u07A6gnCbeJ5Ya1StOusy9QW4jQsrwOWTAdw9W1iuniEv18E
-         RP2cGw+T32Ksqt4yP8ZTsxfHvAZR62Gyb1CrUTXDsxV4QrRj+OPuxbUYVRzFfZMSZFsp
-         6626DwtnP1nA4c7EKfjEk3QpzpxfAYmdNXVCV0ZV0ARsyqxhjMHHmXrg3AI9jezHqVz5
-         5gbnRQfyJnfnSaB4lqVuW38idgEovKM2mJfCsEZ7jyt7Fztj8uiTQ67BVhFtRL+eDHKJ
-         g2Sg==
-X-Forwarded-Encrypted: i=1; AL+hErHFMn//x+huiYaCawHFN20cNYe66UAqnxmeh9udY0+ptuSc7hZVmxypcv/AolI6jFcVQkIe+KvvLpjB0S0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYvj9wxTAS8AgczKnZ8MYKd5wRG3OqRoqByBQzjvaf7G7pcE4o
-	WkT03MgkNfnUI2sIQnDXi099Em7fTWMcbs0oQPXtVeh4fGbQ3qEm8zZoqvhsa4Ba
-X-Gm-Gg: AZFdTZe9r7MxrRPbxOPSZVgg/bMt3e6Asdk2ExCwLO//2uTT2Ud26NhNuTDS0G6gt9g
-	epzYwqSkwxuJZLsi+4pxBEDb2ru0P/0+4AV/DN/ojk1tWPANsVWdeWT6cnlHxmZfqDgElgTVMsE
-	ar2eYuei65sxD4bR4Lmx6uQ+iFSRupvsOEOirqDapDS/gmvCw4RNoZKjF+NLUnAJ9SC8j7JEaD/
-	FeAIyh1AY+txzT047qXBDHt1ie3W622ElYAWLkZkcfHjq5/svEAGC3FNG/0YAbw3KutlSWzfQVP
-	MveMXkgIJLsOSBe7axZsIeS8hSI6yUhKMG/x39SL/OLABCrmhsm1817BKnXhBjNf2B5SBVWeWIp
-	iRrlDQoKzO/2Wt1H3MhI0ShMiY1c0dxNE5+YO9Cre/8MvKt/6suOz6/gDbLq3QosP9TVe7iLjy2
-	kpYtrSvCMkAxOypb+c5DLlHqPtJLoDcC+H1iEX64ttXjz0PihdeVjwaVwvyZLycdeTlHDWlO8MQ
-	J94C93kRhZaPm2HqiNmSn+m6tOYgig+i3LhNGRtBWZMK9Yyb7wutrg8qSyEZn+TGxGkdFWAu960
-	1iL9qIBYUta7s2lFcYvZDeu/tCFzbTLvu21tetPd
-X-Received: by 2002:a17:90b:4a04:b0:3b0:9a1b:b708 with SMTP id 98e67ed59e1d1-3b5e06f12b6mr10915156a91.62.1796658310492;
-        Mon, 07 Dec 2026 07:45:10 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc15bc2sm17409452a91.3.2026.12.07.07.45.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:45:10 -0800 (PST)
-Subject: [PATCH] USB: gadget: fsl-udc: allow high-bandwidth isoc requests up
- to mult packets
-From: Alex Guo <alexguo1023@gmail.com>
-To: Neill Kapron <nkapron@google.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 15:45:05 +0000
-Message-ID: <179665830548.1186489.14097977826009512891@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJcMkBJ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F96D1F00936;
+	Mon,  7 Dec 2026 15:45:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796658318;
+	bh=w/gkgZRk4kFTfSqF3DURHGPOnj3r/57mlaVkNQMHXqA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SJcMkBJ3Hl++VriUXoEdm25qW6TL7/cNo/GwuSvkM4ZZSWDKWakx6wAagkI3+EDYO
+	 EreB91GMQjwmDXNtogdY+O9O0Jxd+pmyHPzoqO/GclSWtJmT+9dJqfoJ2jL8DXoLit
+	 ZWt5W7+S8gFZKDvPp6LnLFJm/D/lYBEMJRA7qyXW+xsaNFsd/jv36kcDx2CR87nOV1
+	 fJlTRG8SdH7Sd7ajim/f91J/8kioeAg0xpdYiSkbMiFJLHAYZbIOmZSXk0C9C+JLYf
+	 fQOA3O9sXRZ8o/nJeelAn54QnCspJvGTN8U6YCFsD+eKHoNU4Z5B3GCj/HLlaTvyhl
+	 NZo+o3I4gKsNA==
+Date: Mon, 7 Dec 2026 09:45:16 -0600
+From: Rob Herring <robh@kernel.org>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Ripard <mripard@kernel.org>
+Subject: Re: [PATCH 1/5] dt-bindings: net: allwinner,sun8i-a83t-emac: Add
+ Allwinner A733 GMAC210
+Message-ID: <20261207154516.GA497239-robh@kernel.org>
+References: <20261125130613.4191841-1-alastair@d-silva.org>
+ <20261125130613.4191841-2-alastair@d-silva.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,43 +67,35 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125130613.4191841-2-alastair@d-silva.org>
 
-fsl_ep_enable() accepts a high-bandwidth isochronous descriptor (mult 2
-or 3) and programs mult into the queue head, but ep->ep.maxpacket only
-holds the low 11 bits of wMaxPacketSize. fsl_ep_queue() then rejects
-every isochronous request longer than one packet with -EMSGSIZE, so a
-function cannot queue the full mult * maxpacket payload per microframe
-that the endpoint was configured for.
+On Thu, Nov 26, 2026 at 12:06:09AM +1100, Alastair D'Silva wrote:
+> The Allwinner A733 SoC integrates a Synopsys DWMAC 5.20 (GMAC210)
+> controller. Unlike earlier Allwinner SoCs that configure GMAC in a
+> shared syscon, A733 places the GMAC0 glue registers in a dedicated MMIO
+> region, so model them as a second reg entry rather than inventing a
+> syscon node. A733 also omits a power-domain wrapper, adds a second
+> reset, a PTP reference clock, multi-queue/LPI interrupts, and uses
+> 5-bit MAC delay fields in 180 ps steps (0..5580 ps).
+> 
+> Document allwinner,sun60i-a733-gmac210 with snps,dwmac-5.20 fallback
+> and its schema constraints so A733 device trees validate cleanly.
+> 
+> Assisted-by: LLM
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  .../net/allwinner,sun8i-a83t-emac.yaml        | 136 ++++++++++++++++--
+>  1 file changed, 126 insertions(+), 10 deletions(-)
 
-Compare the request length with maxpacket times the mult taken from
-the endpoint descriptor. For endpoints without extra transactions mult
-is 1 and nothing changes.
+Based on your "dt-bindings: net: allwinner,sun8i-a83t-emac: Add A733 
+MSI-Lite0 clocks" patch, this one is not complete. Though that one looks 
+suspect as your bus or interconnect driver should handle bus clocks 
+other than the ones which go into the h/w block.
 
-Fixes: b504882da539 ("USB: add Freescale high-speed USB SOC device controller driver")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
-    
-Similar fixes:
-  11fb37998759 usb/gadget: Fix "high bandwidth" check in usb_gadget_ep_match_desc()
-  4250914d3a29 usb: gadget: udc: fsl: make use of new usb_endpoint_maxp_mult()
+Also, I see a v3 from Jerome for the same thing. Please coordinate your 
+work.
 
- drivers/usb/gadget/udc/fsl_udc_core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/usb/gadget/udc/fsl_udc_core.c b/drivers/usb/gadget/udc/fsl_udc_core.c
-index 878d70b55530..b96eae462d5d 100644
---- a/drivers/usb/gadget/udc/fsl_udc_core.c
-+++ b/drivers/usb/gadget/udc/fsl_udc_core.c
-@@ -876,7 +876,8 @@ fsl_ep_queue(struct usb_ep *_ep, struct usb_request *_req, gfp_t gfp_flags)
- 		return -EINVAL;
- 	}
- 	if (usb_endpoint_xfer_isoc(ep->ep.desc)) {
--		if (req->req.length > ep->ep.maxpacket)
-+		if (req->req.length >
-+		    ep->ep.maxpacket * usb_endpoint_maxp_mult(ep->ep.desc))
- 			return -EMSGSIZE;
- 	}
- 
--- 
-2.43.0
-
+Rob
