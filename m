@@ -1,85 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660140;
-	b=A9osvx43axprO3oDPmYSsXiV5qFaiR4ZMFcbLu/lthDx0c/EpOua4Re+fS5XVAC2/lUh
-	 iDvUCuJVH1OpYPmXZUHL/4r26Y0REJH5+oBmcuAsxBDBu4RQqhXXG4f48DPGliWp49oDM
-	 vwv2oC4k0ccOcwIs6yqcoQzv+N8c6iV4ReAQ/RMVH0fKe0r6NuFO9Y9TWSG2ByhKdGP2e
-	 iB2pa+EakFcihukp3puvcufi4H3THOAvS/WW1OrWzBL0el7SHz0LXM3TV4lM4sKHhEFIg
-	 i24Mj+7V3FxjOv6dMfmJKPgziT4MwfJvnKLIta2q6OymAUFU1ahGKy23VfecXjBWdtg==
+	t=1796660170;
+	b=fQmmzT4oP4O5m7fx25vtbuM/cPqvKUJRckLOm899iAcu03Wk27PHM9sKy3csiGoJfLOB
+	 DahNBKzBkFR+6OqcAwfS0P7kl2DodNGFlSC+OcIIlURIpcX36vx2hqY5FpStChliVZGO0
+	 fnD50sCGtzuh0zNuH3zShtEkhBF3vn05a1dW3412EkRVz4frbKnAq5OhGx10vYNlXPT85
+	 vc18RPBdGpfqblM4GpxcVEvgNS0v8YqQs2qnltCxHhdf+VexDC2f32JAGdzweD4EQ+7eL
+	 FAK+tJA0O8ec52OFcDB8jicuy3L+SsZzqspa0D+oJeng7K2/71Y9vUcoT9NPTEMKXIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660140;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=BmaA4v6ZG6zOv9YNgWLi/v0HnZDTkTEhrorINztXOzI=;
-	b=R2qCiXl1d/vu9YzjmPehmOjufJiuI+xZ1rmFcIQgeE2YfJnhv09VLDDDMKO6gDAk+bud
-	 WecswBGBleXGwPrhNfH8PERCkDAGVZGu66zs7fScl3iQNhOWRImnPFmgIrjX2hDyit5Yk
-	 IpAycPJ7v7m3M2VKWYiXPW8Zywho5aYnL7Xi4Z1OvOV00sqXYZa8OClciky0hd2sCI2JU
-	 wMTvLIXl17Mmll57vUiekmL82PgqHq6K0RaOacWqJnApx90KWXrJGrA1alaYzwAPhbBBr
-	 6tDI7550CZH5IarOsxwphD32mulkeZz8TW1GALGJMTx/omxMY6PdjJy23xy751SU12g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660170;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=58UBh584PpBotdIo4524OBGK5IkaZlajOBmvdFESBxc=;
+	b=J1f4lkTg/IzGHqxSz8i9Sgjwx7uO5EaKVhNH0R6v4PlAwCvrFBMLdj2CuMJMkIJJLdEg
+	 xjRDNqcnFMQTJ5DAl/fp0MC9oc5I5ao8dSHJDWbw2utY73ab25tHMLYfcE4JBlDRkWine
+	 BdYwjJjnTquAaIicVp36upF/D/SNIDNvhCaPl60aoK00g1HGfQ4J1B9iHQIw6SyDbEFFY
+	 ToPaMadJZNr5DvFn37+wMt2yQEDgLutU6KwC53qBaCN3lpthO/CTu/zOYrpoiFIh+zDpM
+	 bdYLQPTiEoDfLSysfD3b1lT8i8azd0mT2HryNFlvGcqMzkRScgumlyqMLYbHpDm8Nsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Us6B17wB;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BFRr43HI;
+	arc=none smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4169A606A322;
-	Mon,  7 Dec 2026 16:15:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4169A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B44B0606A339
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:16:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B44B0606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Us6B17wB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BFRr43HI
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4e2fcc300so31548027b3.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:16:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796660141; x=1828196141;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=BmaA4v6ZG6zOv9YNgWLi/v0HnZDTkTEhrorINztXOzI=;
-  b=Us6B17wBNfGk3iQumozasDO2SydLTyU487bfzA7lHs+mVyqBKF94c//o
-   /omILRKRc+6glt5JadssifsJw7WlbUpP92MCco47zUvtzVYlGkCJbrFpG
-   YzPn73OgvMma2grUAyJsE4W+2569qHEDq09ublXDjEsRlSFIVrMElHvwY
-   V7VON2OJWEPbk7VdOByzhe602fXS1Gg4IwDdu+Rc/FLaPuk4Jh4pSn2V1
-   7ARL5PCx5slKfbvL6ZRw4uMoZcWd6p2bvYGdM65ckm9k2PDd0GBS9RpuL
-   qcchXVZBhW+ucTu5runsYKIoWtA9IuDtYuuaCmZLOnVm8YwAVJ2/kMFNl
-   Q==;
-X-CSE-ConnectionGUID: iuZoNk+EQy+OvmPcHC6a/A==
-X-CSE-MsgGUID: zYGr3mjtTEuCg3W+lRL+lw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5652596"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5652596"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:15:40 -0800
-X-CSE-ConnectionGUID: ZTAlwGIeQnG2qd0ES4eCOA==
-X-CSE-MsgGUID: TUBLkXLiR16CNbGFq7okXg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14792180"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:15:37 -0800
-Date: Mon, 7 Dec 2026 18:15:34 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: Robert IJtsma <robertijtsma@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
- light sensor driver
-Message-ID: <axbbpqhi7GNlwPtV@ashevche-desk.local>
-References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
- <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
- <axafvRaD8vIEnxzP@ashevche-desk.local>
- <CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
- <3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
+        d=gmail.com; s=20260707; t=1796660169; x=1797264969; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=58UBh584PpBotdIo4524OBGK5IkaZlajOBmvdFESBxc=;
+        b=BFRr43HIBUoqA4tFDFvkMv2hmkmf029qb8xO8fHQ78N0bRXs+9Kj+3WxDlNcv8n2tK
+         CN62Bgea+vI6nfhBnhdvwv+IKTCDBmQDjkbYwZeGVpZZvUdhVHHdKwPr9mpSBk8Bbgqo
+         nd9ZssvUqEo6JMSIqt4K0Ug6OcrI9UBcRgAwoOz9oItGDlpUSMVEp8GXI6g1u8miju85
+         0nQaGDpKBaY4q6gN1a0zwARcAo01EULE13Wwj47XxhPYBpFSgsrQ/ZCM5eYHMWrBLvxo
+         E4op34Q/ZIE3Jc3eETeoeCSfcnYDep+X40VHjgOX65OzrGCx61U2/TV3IjuHQejkek5M
+         nRhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796660169; x=1797264969;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=58UBh584PpBotdIo4524OBGK5IkaZlajOBmvdFESBxc=;
+        b=hRXcOtW7A0W0GOMrVvh5Mvkzlgf7dtJmB1g3XVzK4PdXKf3pIWkZ27z7Eo7w4Nim4M
+         MN9pMdEFRO4KrzCDWXKWOOEfEl5X6GSv1ib+M3vFyBf0gAr6VmtTDEuU3uRoX1RgQHox
+         CFkwYj8JHl3Kjr91SjhvtO+Sn6FVQmjB0NAJMb8YhuFK4lwtcMRozdSv30olyc05I7//
+         ArWUSYMeGKtUuU36lu3B5BfAN1Q3aEahoE5ZL0Cu6DQzqiMUd6rURGB/MG41MX590l4s
+         A5YN8ca5y8fbKRLp2S1RodAwcV/s8vnHc3mMmQohFN32zpDgkGfiJm6dFoj+RWFLAJjX
+         U09Q==
+X-Forwarded-Encrypted: i=1; AL+hErEKc5Zk7VhkqxAdQF44gyqW9Qpa0SukFfKmrgKV9Ka3fzAV2KbP/aAr4VXuOIS1yNAEilAoap3lTHsLvqk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYcZiQ3961Wg1WsuYb5ZlLONhtUtT6zUu9dG7HQl4tmXMB+VPm
+	rwMFeq0HzBwWmCIvm0ICy5hfhu2AU5vUWQy5uvIFKtUDU85P0sMw3itO
+X-Gm-Gg: AZFdTZeZjqOCCQo+uQViCNH6L0QXTCO6tnN9GSF0k/2V975CIyugNzBbeGinz+G+fAs
+	UmLqf6SqTPoLbrT8YVK7n2R4p5BD4WIa+2vEUaVbk7guFTNJo3TFyHwQU8cwnxEiBFaELrynYpK
+	V5Ag6J0ZbES0rMlgfl7sRsejxi2hX5j9+4M/nITr9WCVbv2NDPu0SHjXGsRveKMaXN4KOCAeoJ0
+	+CCRZI1Ksol4O0eDQKv9Huy+zbR1oNSzWVrUwF43zi2rdH5u9jsAap0vksnIgLbbeJcXBAdEpcR
+	2CkXmlYG2kdK4uuLTsaWh6hgAb2y8fsIqIoz/6oh8AIc6K+TBrh5W34OlUVk0lY3ZLrSaDE2kAr
+	VF3ydHaceu7zGRw+RLYZEI3Va5yVC3yMcEO6O/oSK/NcusBD9/PNVFM+YqaW2mWIMzsEWdhEnjh
+	6X7gRFtxAsiyRNm51bicfnj1EWFSi8ayyzgKxtvfOR972tQOTwBUwFGd4VXlAzOwALtUbdeFS/J
+	zN1S6huEa5YvI/JrdmlMqvzD6mRRBayvaJCOY5MNWh/+7uMkGf5b1QGU/2ja1a8q1qwox5Ednpo
+	Q0NlUah5/GO7wwbWWBqymlntp7z9/+SR7kiTFS4/5aczeZCZz1RVHl1mtw6vE/sQqVSM3T0EWHF
+	sC/oagjM4haA7DSLankEo79GHo3/ZrtZ/zRdaWCrFuMc=
+X-Received: by 2002:a05:690c:4885:b0:8b4:db2c:dd69 with SMTP id 00721157ae682-8b658c1289bmr41569847b3.0.1796660168634;
+        Mon, 07 Dec 2026 08:16:08 -0800 (PST)
+Received: from codey.elf-ladon.ts.net ([2600:1700:22f5:3930::a])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660dc3662sm48509567b3.34.2026.12.07.08.16.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:16:08 -0800 (PST)
+From: Lalit Maganti <lalitmaganti@gmail.com>
+To: acme@kernel.org,
+	namhyung@kernel.org,
+	irogers@google.com
+Cc: adrian.hunter@intel.com,
+	james.clark@linaro.org,
+	jolsa@kernel.org,
+	mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lalit Maganti <lalitmaganti@gmail.com>
+Subject: [PATCH v2 1/4] perf python: Add is_kernel attribute to callchain_node
+Date: Mon,  7 Dec 2026 16:15:58 +0000
+Message-ID: <20261207161601.1483420-2-lalitmaganti@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207161601.1483420-1-lalitmaganti@gmail.com>
+References: <20261207161601.1483420-1-lalitmaganti@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,52 +108,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 03:32:08PM +0200, Matti Vaittinen wrote:
-> On 07/12/2026 15:18, Robert IJtsma wrote:
-> > On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:
+Scripts that convert callchains to other formats often need to know
+whether a frame is in the kernel. A callchain_node only has the DSO
+name, so gecko.py guesses from names like "kallsyms", "/vmlinux" and
+".ko", which misses kernel DSOs named anything else.
 
-...
+Add an "is_kernel" attribute that is true when the frame's DSO is a
+host or guest kernel DSO.
 
-> > > > +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
-> > > > +						     prev_time, val2,
-> > > > +						     &new_gain, &gain_in_range);
-> > > > +	if (ret)
-> > > > +		return ret;
-> > > > +	if (!gain_in_range)
-> > > > +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);
-> > > 
-> > > Why is it not a problem? new_gain is still supplied below...
-> > 
-> > When the ideal gain needed to keep the scale constant at a longer
-> > integration time falls below 1x, iio_gts_find_new_gain_by_gain_time_min()
-> > sets gain_in_range = false and clamps new_gain to the minimum supported
-> > hardware gain (1x) so the integration-time change still succeeds without
-> > saturating. I'll add a brief comment and clarify the dev_dbg() message in
-> > v6 (and move 'i' into the for-loop header in probe).
-> 
-> I think you're using this API for the exact purpose it was written for. I
-> see this exactly same usage pattern in all drivers using it. I don't think
-> there is anything exceptional here. Hence, I am not sure it warrants a
-> comment. (Not against one though, assuming people see it worthy. It's just a
-> bit 'meh' to me, if we end up replicating the same comment in all drivers
-> using this API. Especially so, because it seems to me this is the sole
-> purpose it exists.)
+Signed-off-by: Lalit Maganti <lalitmaganti@gmail.com>
+---
+ tools/perf/python/perf.pyi | 1 +
+ tools/perf/util/python.c   | 9 +++++++++
+ 2 files changed, 10 insertions(+)
 
-Means that API is not ideal. Or this debug message is confusing and should not
-be put in the first place.
-
-Taking your comment, Matti, I tend to suggest dropping the debug message
-altogether. If we ever need that, the GTS APIs should do that for all users
-(if it's considered helpful).
-
+diff --git a/tools/perf/python/perf.pyi b/tools/perf/python/perf.pyi
+index 525d34ed08dc..a206501c85d2 100644
+--- a/tools/perf/python/perf.pyi
++++ b/tools/perf/python/perf.pyi
+@@ -354,6 +354,7 @@ class callchain_node:
+     symbol: str
+     dso: str
+     sym_offset: Optional[int]
++    is_kernel: bool
+ 
+ class callchain:
+     """Sequence of callchain frames."""
+diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
+index abb34776bb83..2a9eb3fccb40 100644
+--- a/tools/perf/util/python.c
++++ b/tools/perf/util/python.c
+@@ -988,11 +988,20 @@ static PyObject *pyrf_callchain_node__get_sym_offset(struct pyrf_callchain_node
+ 	return PyLong_FromUnsignedLongLong(addr - pnode->ds.sym->start);
+ }
+ 
++static PyObject *pyrf_callchain_node__get_is_kernel(struct pyrf_callchain_node *pnode,
++						    void *closure __maybe_unused)
++{
++	struct dso *dso = pnode->ds.dso ?: (pnode->map ? map__dso(pnode->map) : NULL);
++
++	return PyBool_FromLong(dso && dso__kernel(dso) != DSO_SPACE__USER);
++}
++
+ static PyGetSetDef pyrf_callchain_node__getset[] = {
+ 	{ .name = "ip",         .get = (getter)pyrf_callchain_node__get_ip, },
+ 	{ .name = "symbol",     .get = (getter)pyrf_callchain_node__get_symbol, },
+ 	{ .name = "dso",        .get = (getter)pyrf_callchain_node__get_dso, },
+ 	{ .name = "sym_offset", .get = (getter)pyrf_callchain_node__get_sym_offset, },
++	{ .name = "is_kernel",  .get = (getter)pyrf_callchain_node__get_is_kernel, },
+ 	{ .name = NULL, },
+ };
+ 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
