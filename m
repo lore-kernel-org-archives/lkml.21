@@ -1,127 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638815;
-	b=PoaxzPW+9qKxbMpbLfdwlPrgvdppt37zNLXX5avN8ST149miE+Khjdh93WzgKpagogYX
-	 MMYZgTZPFxMPKAqwCmQPwyzVlUyL26bVCPVF4CCzS5wAzUlPxEG1S0hSGp6BlEx0EEBcV
-	 p1cxTtQoomsz/q3FRoEe8MZMb8UAK+3h7Gr83wEG0ZiHh+SY5Bg00BNPdke9st/qmV0NT
-	 Y7wJghPMW/U4+pzmOBZsWUtc4qMeVZPyUWz0FItmT0fjZ+r00rIui+EUuFh5uLnlWCJNJ
-	 Qs7fKwwa+mfE3VaVevxrwvDXghSoL7yeZaWfOmeSm+dA6GMKRqYxBXtGxVRk3goqnTA==
+	t=1796638847;
+	b=qZ/V5WPAAdlrIV7SDPoFvqouwbR98hA2veXZll5sDSdA4ksei6gF9kHrohIYnaQS/2G2
+	 ll1nzdlkN0kxm+Yelq2GHE57bjwdH/RMKzm+FzUO3C8VbYUwj88o8tqjgu/yIwP+BKM7N
+	 XJBJF50hxwaNY69lJ+JKHkEkm9kiRjUOkFJXI90DorQyyOx7XcxDtui5EuqJmWRK+LdZz
+	 bEwRNSKMsMc3bqw7jg+Un/Wctb7ERZ0/+BIu0BKdhSSTN/32fSLFHyWTLkPAZu5agdD6b
+	 s0pM1eNL2x4whU/zF3getxCNYvJ57q/62JhqmxQsHPokxWYZVdkwbE2RVNg70xnA02A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638815;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=aDDPh+P5OJSyY//JcIvl8ATNq3MvStQY/Eu06WlwA14=;
-	b=j/dr4rH9UdML8q2XVHvcCSgY0wMM+AvDZJVjRobEYL+SMunq8s8jJjrL/KH5Tfp+KfNC
-	 36pUY6I+wLUd505armSZ75IYalPRAq7DTyIcGsF6iWx7W8o6g9jYozYtHKeThq2QeyImK
-	 8/QI0yUnD3+o6XOaKef8KyDjA0npiKU4d3aGolTXjXGGvWE1vFJaM2bP8S+6szOtU7XGM
-	 wajjTBXz4IcBhjMp4Cfhb7HRYUZxnOwN8FS39cySEBiPNcOPNsq9MegmH+cF8HGEbVCf4
-	 jL6sX/6OjCsw2nKZpflGzCUtZ8H6DAYh7W9hUwmnPfCXUysGDT8vGdxmYjU2aKczzhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638847;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=rs09sGv5XIflCJZ6zwqPfJ5dWHQP8bop0fezyelBU5g=;
+	b=gBZwKk0c41nnKY7x9zPAMorqj5xbd32itQrsMYaIXDa9af76rxIbWWUVztrK8aC50QGF
+	 4M3tteXO44HvPi5P9MtcxvnWn6H/MQAorZohOogNqtFCoPZEwQa/tV3BKX7H24oh9Tkei
+	 SIK+cr/t5SWvjbx6KyIsNTaCzgxvleT2xZb1DjDFdq+Ng14D3WuLL8IT3a/OSK4Esx7w2
+	 51EU9EWzAsl86awNf62rR99OjdkcrLg3Xu487jo45n8core7ae8zcOVp3cod/E/50WPNU
+	 wwWaJC9ncQ0rcywyfnCvnzwRIXChRU76zbZAQE7Y53uhGKd11iHe+77oFOdH0DwNDgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mNrPq4Hb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BLsQUJzB;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=idKLWnw5;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA79C606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:20:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA79C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B527A606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:20:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B527A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mNrPq4Hb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BLsQUJzB
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B79aobm2764158
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 10:20:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aDDPh+P5OJSyY//JcIvl8ATNq3MvStQY/Eu06WlwA14=; b=mNrPq4HbCoYpwvxN
-	jPQC6+nw1LLuWNytxeAx1RL+NbwdoCIx4sqTKdtDcIMXabRMUH/lnZMM3N6IVNuc
-	1scwGXyPhxG4eykPf6VWLpDyQmdzZHm2oY/yZAiTeqYwr4v64JAHMpsIDfAEpKr1
-	zkZqy8MvJWdbSF2zYkeb13k6+E+oBAaqGuoJ+4c6AZOHI1l8eTg84YzvbU6Dmjcc
-	ldDwDV0bHEaITRwLlrJ1S6VesJMue1njhLv15AR850xdilwXZA8J8kCT7vvGX1QK
-	a2ERap/5d0VTUlbIU1/rBW0kCiGc+azZUPxkBgqGTMWoqfCuLjGLPl1jsCZlIhxQ
-	lyprMg==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtau84tr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:20:13 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7cc3a482af7so2481863137.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 02:20:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796638813; x=1797243613; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aDDPh+P5OJSyY//JcIvl8ATNq3MvStQY/Eu06WlwA14=;
-        b=BLsQUJzBsZtJiVlN2iBokoaLSWprGGy5andnYAdDwXikwa4ogpskCrdJhwAS9gaNdG
-         kE8ptuEFEOToVpovqXyh/I3hPNJuYwxs0GYO4L53f9sM+sm7TzFnOLIQMFdE9z4suF8j
-         ZVn6rG2xWt8MAx9pDSIKybsiUeQ2xqAjFF64Wh3k8KLyMe+risry7fMr7n2TaZrPC+nv
-         HOLNzTE+w29gnIRdfZ7lFjQ0nxHAHg7nAXKdYYLOV6oIt8dtDyeA3zAmLRaPPuDJl4Ps
-         ACimN9bHNtsdJ/6HG3WFNUU373Y1RHBVBhsvYl/0LsIODNNZqncPGU37wQOIa42PADip
-         dzFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796638813; x=1797243613;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aDDPh+P5OJSyY//JcIvl8ATNq3MvStQY/Eu06WlwA14=;
-        b=L9oin7wd42UMhlAYTxxDFj4Y/1Z0KK1y0h1ScLglvL+TVMEgjWbS5g5jOBGnJ/Czy0
-         H+486mtZ6SPTqMeQKEf2+A3D6y0+w2F7j0VKVdVaBLhWA/Pt3+DYFipcEMmK2XH1Egrk
-         kS1RW3YhWd1LY+IQ+2ZNEJjDfBh/fLBHtIujMITvuNXr1QN0rX4uax38lzXSsxSunX4g
-         yefmes53lRKxvQhVoI8L0eQMZEFtoYVcD4LT2FwpFeIwBlFb7l213R5Z7durITMZwaXq
-         yC8uSKUt+/MpQhqQ0RveOThoCKb3S+yr9XpZHhPRVWIKvRNs4JFH8gDO5p7sr4itqK1w
-         dt2A==
-X-Forwarded-Encrypted: i=1; AL+hErH0uGUqsFRhtXRp0Nk2Q/tHpqroEA2aJWpGag3NIejgXn9KWajk7Iriuppbl/p6ZbeOAavBK+LXJXgF3ew=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCu/H9wWJycScqo3ujPEQWbGMFR0iRqYTcoGkQUXvk2qsc3LDS
-	M3ZsrIYCIVvdwdaDPMNKj3S88QPo5WeE/Lm7VO98WucVFXnmXL2PYCTDuITmWVipfWYWI0tovgs
-	MZ74/ht6CuYFRdj+hi+FRQPRLD4FHow6cqM8eFCJxScShn6lKpz4d21PoDQ53/QoFxyT3/F9NPB
-	s=
-X-Gm-Gg: AZFdTZcOSiltHPKjJX6mzf4yYKyz1ivQ0yT09+Ycvk1bq9QlRPFOtowBBwydZF8b882
-	XY5LVZsCnncAR/lsknky/8/CzjbvhGrgZII+pluwFfbuCx5krYmSnjSmIZNS1dXxk6jpXkmWJOY
-	4wO0ZoLUZzJPG/7UvWlAl3/yj7m5M016IM+4VcrPUFmyzha3ha04rwp/VpHSX2kATFvhY3KtEC/
-	BDX2xYTGuMPGrHU0mcv1cw3lCeRNIdI+tVOcWFIo9+7U2V4tmk8RtwA8zTOgoR/Q4csGS2+ENdD
-	UJ9qfqLXCIlskho69JpKFplXlCKQhF+lj9VI5GOM7T+CX0ynegD7FwC6u/Kv5NuKTviv2aJ56fY
-	BWHbavThRLFUEubisXduCublvk6emkKaIck29fRnm6RPo0VmRVLyHblqRlREcWPqy8vRZBW2DAM
-	Sw
-X-Received: by 2002:a67:ff8f:0:b0:7db:d7c:d5d0 with SMTP id ada2fe7eead31-7db0d7cd8fcmr3179323137.5.1796638812974;
-        Mon, 07 Dec 2026 02:20:12 -0800 (PST)
-X-Received: by 2002:a67:ff8f:0:b0:7db:d7c:d5d0 with SMTP id ada2fe7eead31-7db0d7cd8fcmr3179302137.5.1796638812511;
-        Mon, 07 Dec 2026 02:20:12 -0800 (PST)
-Received: from brgl-qcom.home ([2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm24139432f8f.37.2026.12.07.02.20.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:20:11 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Suraj Sonawane <surajsonawane0215@gmail.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Srinivas Kandagatla <srini@kernel.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] pinctrl: qcom: sc7280-lpass-lpi: add ext_mclk1_c
-Date: Mon,  7 Dec 2026 11:20:08 +0100
-Message-ID: <179663880693.34910.4697438194559043897.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261122173449.21009-1-surajsonawane0215@gmail.com>
-References: <20261122173449.21009-1-surajsonawane0215@gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=idKLWnw5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796638846;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=rs09sGv5XIflCJZ6zwqPfJ5dWHQP8bop0fezyelBU5g=;
+	b=idKLWnw5vG6Vn5jSc9rYIyfDpbFHqaGqea3bIJY1x2W4SfqSqNnj9Kb7EJbLmNNDDmSWLe
+	K1hI+oYCo+Fd4KDnD89caNkpHNQGgxsamrT6iu68HRq3CpE1U/DLDyVKe7oJzAHEDLdSQW
+	HP0b+CZf7N1GLX+3irEtX2cg2M59MZE=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-363-JOXXClSOPla2t58mAgGzyg-1; Mon,
+ 7 Dec 2026 10:20:41 +0000
+X-MC-Unique: JOXXClSOPla2t58mAgGzyg-1
+X-Mimecast-MFC-AGG-ID: JOXXClSOPla2t58mAgGzyg_1796638838
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 080CB180135D;
+	Mon,  7 Dec 2026 10:20:38 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7358418004F7;
+	Mon,  7 Dec 2026 10:20:31 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev@vger.kernel.org
+Cc: Petr Oros <poros@redhat.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Henry Tieman <henry.w.tieman@intel.com>,
+	Anirudh Venkataramanan <anirudh.venkataramanan@intel.com>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Jesse Brandeburg <jbrandeb@kernel.org>,
+	Preethi Banala <preethi.banala@intel.com>,
+	Kiran Patil <kiran.patil@intel.com>,
+	Dan Nowlin <dan.nowlin@intel.com>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: [PATCH net v2 00/10] ice: port missing i40e fixes
+Date: Mon,  7 Dec 2026 11:20:17 +0100
+Message-ID: <20261207102028.1027184-1-poros@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,56 +97,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMCBTYWx0ZWRfX5HQeXb6SCico
- gAVPuENnlwjS3qEJDBa8UpKgYyAoZnEEwM5NsyrBrMM4FJPPfDvd9e3rTdpdL7WITDuuC3fgyso
- tfs8kyGhUqq8rYnLkV9Q4xOKAeJ+96A=
-X-Proofpoint-ORIG-GUID: 7hhHoKWgkbZpgC5Km-9I-KrQXhRkPbFC
-X-Proofpoint-GUID: 7hhHoKWgkbZpgC5Km-9I-KrQXhRkPbFC
-X-Authority-Analysis: v=2.4 cv=HtbjiETS c=1 sm=1 tr=0 ts=6b16885d cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=iw4zmT4IdOFuk6adJDMA:9 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMCBTYWx0ZWRfX4O1ol2C/8tGe
- Y3DnvZ0293jjq3a+dQXPH9CqwDdbUUx9i114WSyrgOjgHMXXbsw6tVpILHGcGWWlNhPh0kVEHhJ
- b1N5nae4C70/aJlv93L/oqrS5+zOVipE3tbg2a2Z7D/HnngQdoqihiEJHIc/jHQx2l60JkDgQgE
- 7nTdjMO7ce5uNe32uU40hjOeIrmwhqcrJ7Tg1RU/iY4x8RP+K7D/Fj5AK9Bv8gkDY88JGphoGIz
- 2pCjlPMIK1+mOG9Iyftq9kgB7LINbUxSBZIC5wDUBdFYGdWRm6AfLbPV8zd5inkFeJ54AIFXcCy
- 7/lcO1SFvCd005RM+l62uMUu+JpeliKCoB5DmBMXc/Cxjs/Sfj/V8zcg9dTOCD6fHjC3VlWGvQq
- KD09uQNzMqUjgRRybWQuGY1836B50cKJQbFRtY7Obx1XIXZNnCqix5sxUl7CNCF3VIJilGUkRv9
- a2gV+vwo/We4IpiBQaA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 clxscore=1015 impostorscore=0 suspectscore=0 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 phishscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070030
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+
+This series fixes bugs in ice that have been fixed in i40e, some of them
+years ago, but are still present in ice. They were found by going
+through the i40e history and checking each fix against the current ice
+code.
+
+Patches 3, 6 and 8 have no i40e counterpart. They showed up while
+verifying the ports and are kept in the series. Patch 3 was found while
+testing patch 2. With the IRQ unwind fixed the netdev still could not be
+opened again after the failed ndo_open, so patch 2 alone does not make
+that error path recoverable. Patch 6 was found while building a
+reproducer for the i40e MAC filter overflow fixes. Those are not part of
+this series, because a full switch table on E810 leaves no room for the
+promiscuous rule either. Patch 8 was found while checking the i40e PF
+reset fixes. It is an ice regression of the poll loop timeout check,
+which i40e does correctly.
+
+Every patch was checked on E810 before and after the change. Patches 1,
+4, 5 and 6 have plain reproducers, which show UDP tunnel offload lost
+after CORER, an always empty default XPS map, VF tx_dropped stuck at
+zero and multicast filters silently not programmed. Patches 2, 3, 8, 9
+and 10 need conditions the test box does not hit on its own (a failing
+request_irq, a hung PFR, a WoL capable port, counters past 2^32) and
+were verified with fault injection. Patch 7 was verified by filling the
+switch table, with debug prints for the failure analysis.
+
+An LLM was used to go through the i40e history, to write the
+reproducers and fault injection hooks and to draft the patches and
+changelogs. All of it was reviewed, and every fix was tested on E810 as
+described above.
+
+Resending directly to netdev. The series went through review on
+intel-wired-lan and collected tags, but was never picked up.
+
+Changes since v1:
+- repost to netdev, rebased on net, no code change
+- patch 7 has a second Fixes tag, for the ice_vsi_sync_fltr() part
+- Reviewed-by and Tested-by tags collected in the patches
+- Assisted-by tags dropped, the process documentation no longer asks
+  for them
+
+Link to v1:
+https://lore.kernel.org/all/20261002130752.2597259-1-poros@redhat.com/
+
+Petr Oros (10):
+  ice: replay UDP tunnel ports after a core or global reset
+  ice: fix IRQ freeing in ice_vsi_req_irq_msix() error path
+  ice: stop the LAN Tx queues when ice_vsi_open() fails
+  ice: restore the default XPS map after a netdev TC change
+  ice: report VF tx_dropped with tx_errors instead of tx_discards
+  ice: keep adding MAC filters after one that already exists
+  ice: take the switch rule AQ error from the response descriptor
+  ice: detect a PF reset that does not complete
+  ice: program multicast magic wake before tearing down the main VSI
+  ice: fix unsigned stat widths
+
+ drivers/net/ethernet/intel/ice/ice.h        |  8 ++---
+ drivers/net/ethernet/intel/ice/ice_common.c |  2 +-
+ drivers/net/ethernet/intel/ice/ice_lib.c    |  6 ++++
+ drivers/net/ethernet/intel/ice/ice_main.c   | 36 ++++++++++++++-------
+ drivers/net/ethernet/intel/ice/ice_sriov.c  |  2 +-
+ drivers/net/ethernet/intel/ice/ice_switch.c | 17 +++++++---
+ 6 files changed, 49 insertions(+), 22 deletions(-)
 
 
-On Sun, 22 Nov 2026 23:04:47 +0530, Suraj Sonawane wrote:
-> SC7280 LPASS LPI gpio5 can mux EXT_MCLK1_C, but the function slot was
-> unnamed and the binding did not allow it. Name the slot and allow
-> ext_mclk1_c in the DT schema.
-> 
-> Changes in v3:
-> - Fix commit message: do not claim existing SC7280 driver ABI.
->   The driver patch adds ext_mclk1_c; the binding allows it.
-> - No change to the code diffs.
-> 
-> [...]
-
-Applied, thanks!
-
-[1/2] dt-bindings: pinctrl: qcom,sc7280-lpass-lpi: add ext_mclk1_c
-      https://git.kernel.org/brgl/c/b82479f15f0d29e0f8381d53aa845a15904a775d
-[2/2] pinctrl: qcom: sc7280-lpass-lpi: add ext_mclk1_c function
-      https://git.kernel.org/brgl/c/d014db22a214edfa8bac62b8783fd3c813ca4649
-
-Best regards,
+base-commit: 5a3d7fad06b5ea74280f6b14ad837f45d1f19d0f
 -- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+2.56.1
+
