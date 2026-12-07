@@ -1,70 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654832;
-	b=ySSNNI9N3mdVAp9tCRmzUHOe28CCS90DfvGcczN80STqq/wejSkIJT/eB7SE9Pi1sP71
-	 YI9e6rjwsst4mSpfelhStGT3xmRf1BfYyJfo4GmoOo+pGr96NEHk+cEIp8QXsGAz54tUj
-	 HLq3xrUHhE09Udm+h6kXX0yyvEsAPF6ZRy1K7oTDs6BTiiayOCXp4/P7uq3R9kaOExKXq
-	 CRaKw6Se+7yls4XYUjRU42oQjpc408iqWBbueMrGj+Cn9z2JHd11J1G15+r/6cNL446OE
-	 d9Re1r9kUENq3cH+yzoUmByLJu6q/xujYQhv6r0nnUhQmQf0TbuvEpJTR+Lj3PgIsng==
+	t=1796654836;
+	b=c9s4tuWivKuFhDE/k6xLvAyZbzlcO2bXxRKO1cSDG700fy45YitlAomHDicoDSCvpYRX
+	 3Ok5MFJIPCKQLXQeZBBg+mshcAoRdTxtE6o3CsDfBUt2lniVJvPq2k7P3M90eCOFuAEVv
+	 fFjFu9zLkgBQOHuw5Sk/2D6W3gOOuOPRBefS5XZXYjFmmUNnSRtIO4mq158MXPsvlevs7
+	 p3jOVXQD6+zDuzvK3Lgv8XTjsf4p59jHB7LsvnDZ7A3q5ZK915nWiPgZNkxj5UgdM/GSN
+	 FnUIxiD3OTZmRUyvQIyunOqs4Vye3mG1ggqTVSD3tigZAUKrpE+oYNhzUWsb/UB8UGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654832;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KExjPE1S+nFV8/fRee9O7I1Lxf6qF9E6mfDgf4MB05A=;
-	b=CGlvVCgrQr8ClBQkKotsR0rk7Ip/VLiKPaX0feVf1irSy+jasgZMIv5Be/NutuF9W+CQ
-	 1ikz1pR0/1nRMVCoV9vd7JfQhIcgRkl1MOG5C6xVAdZnpn9zyLGsXoeFBVo+98vEuuI/u
-	 AlyIznSPoN2gwZmdmnIFhW9W7Z9fM/N1vjzqBOP7edTX04ZQ7vpqYEdZc5WuHqvNfSq+T
-	 W/1y7Q5giE/Z24VGHjGUx0MWauAtIopxfrrtkf7bl6N5FPHVbmETMltCiwoQmv9pth3fP
-	 JzgMSNPeD6MIW8Otze6h0m/43d5wolwxWmq3O2e5Q/3oe1ouv0FNcczfttGLqXFvBWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654836;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=LBq8NaCRQfgvNuDWwXVmurgBvKGd0AzP4xCQukibol0=;
+	b=5Fm3Ioh6MvYJhqzZVNUcao/JTmTrtq+5+B6w9v8lM5wmtaAoWLR3ripMEd8ASpUzSpS+
+	 fDmYQ4PFqZlvCV7sJZW01cnP4CD0Pi70g0tI9rQXmmZ9O8X9qe+BNCyKhA4nMhOmh4mMF
+	 eMPLfbKzZ7vwtR+K5UEJ4L0lyatdGxD/gh4cw2GQ63vpAuFQ3I57XyE4z3thdTxpdHzwT
+	 wv9R4j4+FUPZhrfbYJUF9jVIFqQZSYxLuooyFGoLPvGX3VwIs7/jALx0fdPGFb0YM8ia+
+	 yL6efF8v9/gfZ8MDNpvrE2bnhBwdiXxHck6vxhE8DtRZtH39Moeiy7apQ8Whsk9IaLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=JkcE2EBo;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b="Sqs+p5/x";
+	arc=none smtp.remote-ip=212.227.15.15
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD845606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:47:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD845606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A752C606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A752C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=JkcE2EBo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=KExjPE1S+nFV8/fRee9O7I1Lxf6qF9E6mfDgf4MB05A=;
-  b=JkcE2EBoM7cVF+aWNoZnK1FO2BfPrP08qb4KB6OSydWwGrApUvJSHdAN
-   CeE4KxLG1dXLlPvWzgyVJIVEjxut8HYO2al27WNX3Qz4eVwOoVz0VmvNe
-   FJ/e0t1XkQjxqI9bPJSJucctre5mnBfuyGC04kCHvik6U4ioAxkREctSk
-   I=;
-X-CSE-ConnectionGUID: JVT9q9xjQxWAFt5rBH0yoQ==
-X-CSE-MsgGUID: F1Vj1t7jS42lZI4yv3Td5A==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,84,1794870000"; 
-   d="scan'208";a="309303772"
-Received: from nr-lil-536.grid5000.fr (HELO gros-12.nancy.grid5000.fr) ([194.254.60.35])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:47:10 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org
-Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Subject: [PATCH] sched/deadline: Do not register offline runqueues in cpupri/cpudl
-Date: Mon,  7 Dec 2026 15:46:42 +0100
-Message-Id: <20261207144641.295484-1-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Sqs+p5/x
+DKIM2-Signature:  i=1; m=1; t=1796654833;
+ mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:m07v7M8+04ODs4NdnvGO3sYVZQLl
+   OirDAvudkarLcwZu0L36lSoQpKFJEWmRMIyLvc5Do4Xsvm2gO+aYiAqPobOny9+wPVQshk8U8EQ
+   FD4qh4jQ8AVOzRgL+x6RVVDw016s6wlS3c6vopXlYQt5ABlk+LBGD2X57RkHjiX+eZz37Y3ln14
+   I/+ZkU41flWSCfRDqmGzwasyeXQTiFkU+6ogq4/uC3XRKTK4hCX0q2mhN+JawxbR/XW92MtzB3+
+   FGR1LQTjCHfsz4KBC1bFug2+Oh09HBzB2K8SOXJoDer3XJSG93hEUaE9ax9jANCMHRDh2Dm+/gw
+   JAI6ECCHEi19Vw==;
+Message-Instance:  m=1;
+ h=sha256:
+   00qbxibLImvYy3Mwuglb7GeOPpG7RgcEsZnee1yVeZc=:
+   bZ3cyS8WXTBHzkrslCB1uw4D0O9Vc7MhDbapXTAilFw=,
+  sha512:
+   XdoU6NptFUswSyDwWJkWjWzH7sNG6++p7Ufhvydl0cZmLCdUIMCx4ZMtjYI1jIMET84MBMZt2oxdruvzgYauYQ==:
+   lE6Wd3q7I/tkqM9TdvmVQ0skAg5pG5UJCYDwCokRjg7mkGXH/XZ1PDO80r5AJbbupNPWwYJe/As6ZE45LjGQBg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796654825; x=1797259625; i=deller@gmx.de;
+	bh=LBq8NaCRQfgvNuDWwXVmurgBvKGd0AzP4xCQukibol0=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=Sqs+p5/xWvt/BHtWWVRqs/z22REE1jjpVvjuB3A/ozPIp50nzM/jxlAZc+olyL9U
+	 hoXffZhOoZtx6Xqvgh7OlcgObwAZbYpiuzR0eLpjsD4POvWq+y5N22KwQHNS826FC
+	 cAW+gGRgtPWij/Yrt5YM3FY1BaAQ7ZnZ89RPfKQdhgLxUiBhJo0NIBfNuDJfiCotX
+	 gxqBVJ11uNPkmYzKI8Trhwgny/p/eSQDSeYCQvx/w2baXzF1ZDbRDV5yCsqHOil5j
+	 lxViNjhs1+QxZVzAA4C3REcKN9GnI/Umadle4+ckZYJMmIZWN6HPPNDUZvy4c12zC
+	 P8xPs4WrQFdDjtNNag==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MXXuH-1xxOAI38lL-00Md8R; Mon, 07
+ Dec 2026 15:47:05 +0100
+Message-ID: <79289c23-42cd-4e7f-bbca-fb514602d694@gmx.de>
+Date: Mon, 7 Dec 2026 15:47:04 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,91 +81,252 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 04/08] viafb: fix broken depth selection
+To: Johann Klammer <klammerj@a1.net>, FlorianSchandinat@gmx.de,
+ linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org
+References: <ee9fe3dd-623f-44ac-be13-4eebf811bf5a@a1.net>
+From: Helge Deller <deller@gmx.de>
+Content-Language: en-US
+Autocrypt: addr=deller@gmx.de; keydata=
+ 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
+In-Reply-To: <ee9fe3dd-623f-44ac-be13-4eebf811bf5a@a1.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:IMHBz//K/b49FuMkkpMuiDDBox2XK8SzFfFkIZGKyt5QkQ9S/Fv
+ ySTf9o21Ki/XdngIdVjLSLAIsiY3ut1IVGJKpKiJh4NbpHoTyXzaGax5n30QQA+9xSWgzHB
+ NRXg2gcBnB8qEklvEde3ZHPZ+ellf0DsUsm1Mixq0z16NA4rLtgDk3FjRCFdHqdPqxn3imw
+ k7YTU0MKWqo0ivI40x0Tg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:EfCQDceOXfA=;8caDaoVMQNw+gaB7P1S7xanhygG
+ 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
+ 43ynYm66PGGc=
 
-When a DL task is enqueued, cpupri of the CPU in the root domain is
-set to CPUPRI_HIGHER. When it is dequeued, cpupri is set to the highest
-priority among the remaining tasks.
+On 12/5/26 23:22, Johann Klammer wrote:
+> Motivation: get X/fbdev working
+> BUG: x.org's fbdev won't switch modes successfully,
+> due to a broken depth selection logic using fb_get_color_depth().
+> This replaces it with a saner one.
+>=20
+> Signed-off-by: Johann Klammer <klammerj@a1.net>
+> ---
+> diff '--color=3Dauto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '=
+*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gen=
+too.orig/drivers/video/fbdev/via/viafbdev.c linux-7.3.0-gentoo.work/driver=
+s/video/fbdev/via/viafbdev.c
+> --- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c	2026-12-0=
+5 21:06:25.716339069 +0100
+> +++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c	2026-12-0=
+5 21:23:05.684366305 +0100
+> @@ -182,10 +182,17 @@ static inline int get_var_refresh(struct
+>   	return PICOS2KHZ(var->pixclock) * 1000 / (htotal * vtotal);
+>   }
+>  =20
+> +static int viafb_pixbits(struct fb_var_screeninfo *var)
+> +{
+> +	return var->red.length +
+> +	var->green.length +
+> +	var->blue.length;
+> +}
+> +
+>   static int viafb_check_var(struct fb_var_screeninfo *var,
+>   	struct fb_info *info)
+>   {
+> -	int depth, refresh;
+> +	int depth, refresh, pixfmt;
+>   	struct viafb_par *ppar =3D info->par;
+>   	u32 line;
+>  =20
+> @@ -205,25 +212,31 @@ static int viafb_check_var(struct fb_var
+>   		return -EINVAL;
+>   	}
+>  =20
+> -	depth =3D fb_get_color_depth(var, &info->fix);
+> -	if (!depth)
+> -		depth =3D var->bits_per_pixel;
+> +	depth =3D var->bits_per_pixel;
 
-When a CPU goes offline, set_rq_offline() sets its cpupri to
-CPUPRI_INVALID. However, DL tasks (e.g., the fair server) can still
-be enqueued and dequeued on the rq afterwards; inc_dl_deadline()
-and dec_dl_deadline() may overwrite CPUPRI_INVALID without checking
-rq->online.
+was fb_get_color_depth() really wrong? Why?
 
-The stale value stays in the root domain after the rq moves to another
-one, because rq_attach_root() cleans up the old root domain only if the
-CPU was online there. Tasks in the old root domain may then be placed
-on the CPU. Consider the situation (isolcpus=1), where CPU 2 goes
-offline, a DL entity is enqueued and dequeued on it, and CPU 2 goes
-online ("def" is def_root_domain):
+Below are more space cleanups needed.
 
-                     initially       CPU 2 offline     CPU 2 online
-                     def  other      def    other      def    other
-  CPUs               1    0,2,3      1,2    0,3        1      0,2,3
-  valid in cpupri    1    0,2,3      1,2    0,3        1,2    0,2,3
-
-After CPU 2 goes online, cpupri of def_root_domain still has CPU 2. An
-RT task woken on CPU 1, with CPU 2 in its affinity, is then placed on
-CPU 2. A similar update runs on cpudl, but I have not observed a problem
-caused by it.
-
-To keep cpupri and cpudl consistent, update them only if rq->online, as
-inc_rt_prio_smp() and dec_rt_prio_smp() do on the RT side.
-
-This issue was found through random testing on QEMU. I used coding
-agents to help write this patch.
-
-Fixes: b13772f81356 ("sched/cpupri: Add CPUPRI_HIGHER")
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
----
- kernel/sched/deadline.c | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
-
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 61b6a6d78171..3a858b0ec85c 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -2220,11 +2220,14 @@ static void inc_dl_deadline(struct dl_rq *dl_rq, u64 deadline)
- 
- 	if (dl_rq->earliest_dl.curr == 0 ||
- 	    dl_time_before(deadline, dl_rq->earliest_dl.curr)) {
--		if (dl_rq->earliest_dl.curr == 0)
--			cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
--				   CPUPRI_HIGHER);
-+		if (rq->online) {
-+			struct root_domain *rd = rcu_dereference_root_domain(rq->rd);
-+
-+			if (dl_rq->earliest_dl.curr == 0)
-+				cpupri_set(&rd->cpupri, rq->cpu, CPUPRI_HIGHER);
-+			cpudl_set(&rd->cpudl, rq->cpu, deadline);
-+		}
- 		dl_rq->earliest_dl.curr = deadline;
--		cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, deadline);
- 	}
- }
- 
-@@ -2240,14 +2243,17 @@ static void dec_dl_deadline(struct dl_rq *dl_rq, u64 deadline)
- 		dl_rq->earliest_dl.curr = 0;
- 		dl_rq->earliest_dl.next = 0;
- 		cpudl_clear(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, rq->online);
--		cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
--			   rq->rt.highest_prio.curr);
-+		if (rq->online)
-+			cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
-+				   rq->rt.highest_prio.curr);
- 	} else {
- 		struct rb_node *leftmost = rb_first_cached(&dl_rq->root);
- 		struct sched_dl_entity *entry = __node_2_dle(leftmost);
- 
- 		dl_rq->earliest_dl.curr = entry->deadline;
--		cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, entry->deadline);
-+		if (rq->online)
-+			cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu,
-+				  entry->deadline);
- 	}
- }
- 
--- 
-2.34.1
+>  =20
+>   	if (depth < 0 || depth > 32)
+>   		return -EINVAL;
+> -	else if (!depth)
+> -		depth =3D 24;
+> -	else if (depth =3D=3D 15 && viafb_dual_fb && ppar->iga_path =3D=3D IGA=
+1)
+> -		depth =3D 15;
+> -	else if (depth =3D=3D 30)
+> -		depth =3D 30;
+> -	else if (depth <=3D 8)
+> +	else if(depth < 15)
+>   		depth =3D 8;
+> -	else if (depth <=3D 16)
+> -		depth =3D 16;
+> -	else
+> +	else if(depth < 24) {
+> +		pixfmt =3D viafb_pixbits(var);
+> +		if(depth <=3D 15) depth =3D 15;
+> +		else
+> +			if(pixfmt =3D=3D 15)
+> +				depth =3D 15;
+> +			else
+> +				depth =3D 16;
+> +		if(depth =3D=3D 15 && !(viafb_dual_fb && ppar->iga_path =3D=3D IGA1))
+> +			depth =3D 16;
+> +	} else if(depth<30)
+>   		depth =3D 24;
+> -
+> +	else {
+> +		pixfmt =3D viafb_pixbits(var);
+> +		if(pixfmt >=3D 30)
+> +			depth =3D 30;
+> +		else
+> +			depth =3D 24;
+> +	}
+>   	viafb_fill_var_color_info(var, depth);
+>   	if (var->xres_virtual < var->xres)
+>   		var->xres_virtual =3D var->xres;
 
