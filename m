@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676130;
-	b=ffIAmrgUjQlm0UpXL36jU2/dhSaiTXZlvUNAtcCA8Pn8anl6mjHyfmSQg0eEafT5vRh8
-	 YC9IVLCMd7bNQmReDQqPZ+5PkX3oTx7GhwPiwUD/bmIRj18kmG+3zVAJr6OMHdM3Sb3mr
-	 4Hzq3GfM9xq+07duCTzTW/3YIuMFcR7EY3EVGocPQAqukKOtAQiVcW/vm1mENuCcIf6RS
-	 ouNnmz5Vd/hidflEtVTPU27Z/nXtzzYDGhEOmjhgMkZRzbaETafH9SuQZJsw8ODjBS3fZ
-	 o474Ijanz1S6oKVp2eE8LiTf74mTaAELgTqzzxJ0m/GdXvOY7N5KN5yaswzWScSAgBg==
+	t=1796676134;
+	b=EVueCxeHfRBx+STT+E9Zrk4qq1JtYIch/LVY4dBhW61/Jg9Xp5P9G7Qt4BZwjfU7PbLn
+	 SEDGmuUFEOn2B8J3jwhJnk4nN666i/XwyVfJKlDRQ4ANMosuH8Bki7fRCE3Sm0R5hqS8m
+	 rT8TBGxLjV5uKJepwruEL6KrZC6nBmzFLoBKXzgyNKeSsDtEaOwULujPytBqHtKamPDrA
+	 iQ5/I0UmuJekd0Yggf5wW9ChXELtv9nNHVfuUkyoZyp8Q/AXXCA3o7caQ38ID1Ynr7CFx
+	 F+JqGCX96Xp82KHHmypHbgaXJfDv5DOO+fXIpG0NyIC8IvSFZ4i2zYYgjbV5lAHTXYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676130;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=KpN32YMUZiF+v9NyQTKSRQCJijFbADmTFA8+3jhOKLg=;
-	b=gZo0qyElQ9knFRt1Ze3AwhjoTSiBGuMmhHpS5ypjC5/IwfM1YWqFQxLJXzRuEJLKVY04
-	 pB4iDIA3AP++UtwS74GbEC+HDLUHAMmX6hflu2pLsaE+Jt2NHT7AKJYinufdwSP5n65B1
-	 UJ5RWB3LAhnsXfYNojtf7Md/LTQ3xhQSNZLergu/Dpt2NYYcJ6nZRYx0fruM7VZal82T4
-	 4UgD+9XM/aiBMneGA7sEeIKeofD318vuKIxXWx8RWefuZ3jHVLzW8uoYDXWaknCAnaXgr
-	 ih90/7AgBCEHknRSSbejjAOD4eGy2GqlhufVTACmlOW3RASJ8vpOfbvB/gxTlC+tBpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676134;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Yg/lECzAHr22usjgr0gH6OU8M8b0u46bUn8o8V/OVZo=;
+	b=GXMgw6VMY7+OKogQebxsBZ4Sn5Tx1onpZBVHQwPQ4q++LKV3t/FWV4TE+fO3Two+HMZr
+	 8fNDy8piuK+10HEuNKxuGseQXFOmND9mQY2KcX7XPhGV7+jEJ7H0Gk3YTO6s05lb1SbQY
+	 bRQ/HCC6UNNQqH3OTBlV7iT6J99hr4dan6y4eQDMWTBBzJ3Lukd+bmJX32Az6dnK6j0di
+	 p4fbskad70WZ/UeDjdMWmj+jLyfb8LT6eIbz79Xhb6kqdWkyD73uCT/Hgguk32LFhf7w1
+	 Yo5PKB6pa8QFpAScpqCAAfL5w8/iH7+RvWraiIOm4Gls+R4v1V5sGsNUvtRdLvbXPJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UFnMJZds;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uM1YkfoE;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F8B6606A699;
-	Mon,  7 Dec 2026 20:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F8B6606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25E9606A6AF
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:42:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25E9606A6AF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UFnMJZds
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uM1YkfoE
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f1a4443407so20939845ad.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 12:42:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796676127; x=1828212127;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=KpN32YMUZiF+v9NyQTKSRQCJijFbADmTFA8+3jhOKLg=;
-  b=UFnMJZdskFRuEk7q3yaSTWx/OBAu5v0GO/vR00cE6zlHZuVT6tPWI/AS
-   18YVWF0oLNfjvWJ4BE2nL3sNaAS3mF/xz17P35pSrlMInWSQ+qLKFxSCL
-   bsmpFIufA4GnyBAWlOE9EIJdqwLAkhlyIgE6rYFSj55QiAR+wqOTm3br5
-   Usq6Lh9TfJaFQqV/FtWcMzv2ZvZaIRSZxJ3P2Zj73yYa+OZKuhPyoedMX
-   BuG8y1jcbV0Qt1w7gASQBVFUY9nS/Iz1jGbfE96YJDI2seArO3xsWlmc4
-   i2Rinz5S08VqGb/Xa9fIynX/MFjs7F0b+fPUtx2ktg9ioY8uEcGyA6m3C
-   A==;
-X-CSE-ConnectionGUID: bUX2AneXRUeBfeBGbfyIhQ==
-X-CSE-MsgGUID: eGgfpO9GTbaPXKV13qclIQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5528806"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5528806"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 12:42:07 -0800
-X-CSE-ConnectionGUID: 7s2ExfkZTmuXsay25ADkkQ==
-X-CSE-MsgGUID: Mc3kJijWQuuegfKTZiWplQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="16444512"
-Received: from b04f130c83f2.jf.intel.com ([10.165.154.98])
-  by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 12:42:06 -0800
-From: Tim Chen <tim.c.chen@linux.intel.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>
-Cc: Tim Chen <tim.c.chen@linux.intel.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Chen Yu <yu.c.chen@intel.com>,
-	Jemmy Wong <jemmywong512@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] sched/cahce: Document cache aware scheduling
-Date: Mon,  7 Dec 2026 12:46:58 -0800
-Message-Id: <cover.1796676117.git.tim.c.chen@linux.intel.com>
-X-Mailer: git-send-email 2.32.0
+        d=gmail.com; s=20260707; t=1796676132; x=1797280932; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yg/lECzAHr22usjgr0gH6OU8M8b0u46bUn8o8V/OVZo=;
+        b=uM1YkfoEgsWchix+JK7v6xqcBufTK2/+HwmVtzd3YdUtToTru8jK4/l+5ZpohWeRsg
+         SLB/wlsJkBUR94NR1e9T0MKGHZG7ZkqjBFJTMuq1G1CPuIfwadF5siCebwVwoE9gAx0V
+         opyahmVGX0yFsxD/ezvV9F0R9wrlrpU6acM6spghYcK7QNtmponuHtzvEcZyfEAYMq1I
+         lx/UM/xx5VL+EkrrOkbPcumrh0pvWsgiqAUb4SzUKgUOa2YBPDk8Av3A2lOrl4zblpA4
+         2iiG2zBhfIJN9fzCID9eAea1zVHu+tp0cBK1G378PNn8QZseyP9fEI/6WSdUkZ8PGHUW
+         cr7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796676132; x=1797280932;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Yg/lECzAHr22usjgr0gH6OU8M8b0u46bUn8o8V/OVZo=;
+        b=vvUmvjMtiCDMPeo+WlcCYQqDruC1cNVvXdbd+3TEcp21BADUAGv+sEt6MhVYfe37nR
+         gyVouN3xBqK4EZa6EPl4jRjGefQgMXnurVKkC5VYOAFxwCoWT/C8q0EOU4u1vBHa+Iyw
+         Nt/+2nEZrVxZdeKfLKFITunmmF2n6aaKGH6n6EcBZnkJ1mgTqjWblFm10Se3wUxmKNve
+         Rpz6D11/22KoREdHu7ZQ68z8s4KBGTCjSNWCKLygXxUB0R0S4IbBdrvolky0IZlex9Mu
+         /p+U7rZMFzuESDv0cDzSLijhmPbFlETWjiocjxCdz6b9beY4Z/MjjR42OX+rkqHBMicQ
+         uAqA==
+X-Gm-Message-State: AB4q+uES1YMVvPbp/RBqd92MQyVHsWPd3wwgHkbLgz5VS/vRFWhoqvUi
+	mBgUAWBbo94ZP8LRhANApEYbojkltr1eUZTxcubKljlDHQBbLS3oY+l6
+X-Gm-Gg: AZFdTZdapHqNI+3/XxQ6yInJmCVzCbW4EcQNrI+TusSa8vGhRmzksYqB3g0UUXCIOFv
+	6wJwF0siYqEIJU2WCZflxU/rXLLexdUl6wd/TlzYQcLs5DO0v7CgCt61DHuYiCC7cRV88B5I5gi
+	Kngs3ccNxXg7izL9gQXu3nBYexoQrWfCG0+QC9kkHIH2YcXjRsYqvTOraVCL40akRrRTT+KUeVt
+	saA2CGduv6IY/KRlGizraxju3M5PdApVOGqHSZ7d7IQth/zEEDaIilo7YRnlrQ/uJ9ZvpVMsOi6
+	460XsS8TXH16XkTvUW6wGka9t9PbzAADKgJX+GY0KomHhFqR2LsBeS9cI1/2r2QNszhIE9JML1q
+	eMA654I7cMKW+3Uo8UVC/cgum7/uEaZ0fQjlqwvSqE3gj8d/E5wT875GcDM0De1Ba0Q4dejqFAr
+	+aetkmYx2cmkM3nGLMFmz0+EbhxBBpbNWQaurmXyX+HTsw2NLDuQrPomkOVkvkDr//W6F8OM7YW
+	shIR6oXi0iLwAyq5nZQAwj9w5IU4RH5km/5E0pSDXpvp3aHdzy95Fv9lQwc1gxKnprCw7HaZ8gz
+	FYKAeMvaxFGMmSTtfq6/GGiNYkCzm0c9GJxKOvnZCcHuBUXfKt3VBeyxivfO9bCvDDa4EzvKSW/
+	kgW5nju/JOREw3TZniBc6dXpIQCC9hg7AMAyZK/ejywch9ZrYMm4kqFBP0G3NuFhpyx5MwS+tMp
+	WUKA==
+X-Received: by 2002:a17:902:ef01:b0:2e2:dfb8:818a with SMTP id d9443c01a7336-2f1ba275078mr117415085ad.62.1796676132043;
+        Mon, 07 Dec 2026 12:42:12 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791b095sm56224865ad.29.2026.12.07.12.42.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 12:42:11 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Alban Bedel <albeu@free.fr>,
+	Antony Pavlov <antonynpavlov@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Nicolas Thibert <nithibert@gmail.com>
+Subject: [PATCH v5 0/7] clk: add a driver for the ath79 PLL controller
+Date: Mon,  7 Dec 2026 12:42:00 -0800
+Message-ID: <20261207204207.55818-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,36 +107,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds the documentation for cache aware scheduling
-(CONFIG_SCHED_CACHE) and fixes the migration decision tables in the
-comment above can_migrate_llc().
+The clocks of the Atheros/Qualcomm ath79 MIPS SoCs are set up by
+arch/mips/ath79/clock.c, a CLK_OF_DECLARE driver that registers every
+clock before the driver core is up. This series replaces it with a new
+driver in drivers/clk.
 
-Patch 1 adds Documentation/scheduler/sched-cache.rst, written in the
-same style as sched-energy.rst. It explains the operation principles
-of the scheduler and describes the debugfs tunables with tuning
-guidance.
+Only the reference and CPU clocks are registered early, with
+CLK_OF_DECLARE_DRIVER(), because the MIPS timer needs the CPU rate from
+plat_time_init(). A platform driver bound to the same node registers the
+DDR, AHB, MDIO, UART1 and PCIe clocks. Until it does, the early provider
+returns -EPROBE_DEFER for them. clk-mt7621 uses the same scheme.
 
-Patch 2 fixes the example tables in the comment above can_migrate_llc().
-Several cells did not match what the function computes with the default
-thresholds. The tables now use 45% instead of 40% so they also show the
-imb_pct hysteresis. This is a comment-only change and is tagged for
-stable so the comment matches the code in v7.2.y and v7.3.y.
+Patches 1 and 2 move the two remaining non-clock duties out of the arch
+clock code, so that it only uses its own registers and the clk API: the
+QCA956x timer interrupt workaround, and the reference clock that is
+read from the bootstrap pins when the device tree has no rate. Patches 3
+and 4 drop ATH79_CLK_END, which is not ABI, from the binding header, and
+patch 5 adds the UART1 and PCIe PLL clock IDs. Patch 6 adds the new
+driver, and patch 7 removes the old code.
 
-v1->v2
-1. Update sched_cache.rst according to feedbacks from Shrikanth.
-2. Added an explanation of what happen when cur is not fair class in
-active load balancing.
+Tested on a TP-Link Archer C7 v2 (QCA9558) with an LLVM build. The CPU,
+DDR, AHB and reference rates (960, 800, 266.67 and 40 MHz) match those
+of the old code. The serial console, both GMACs, the PCIe PLL with a
+QCA9880 behind it, and the WMAC all work, and no devices are left
+deferred. The debugfs clk_summary, consumers included, is the same as
+with v2, and stays the same when the clock-frequency of the reference
+clock node is removed. These results are from v3; v4 only changes the
+QCA956x rate calculation and v5 the QCA953x one, which the C7 doesn't
+use. The other SoCs are
+not tested on hardware. For each SoC the rate calculation was compiled
+in userspace together with the old code and fed 2 million random
+register sets. The results are identical, except where the old code
+overflowed 32 bits with register values that no real setup uses, and on
+QCA956x, where v4 fixes the upper fractional part of the PLLs.
 
-Tim Chen (2):
-  Documentation/scheduler: Add cache aware scheduling documentation
-  sched/cache: Fix decision matrix comment above can_migrate_llc()
+The series is based on next-20261207, which has commit ee9a78f4e103
+("MIPS: ath79: qca953x: use the mean CPU PLL fraction when dithering")
+from the MIPS tree. That fix is to arch/mips/ath79/clock.c, which patch
+7 removes, so patch 6 carries it over to the new driver.
 
- Documentation/scheduler/index.rst       |   1 +
- Documentation/scheduler/sched-cache.rst | 565 ++++++++++++++++++++++++
- kernel/sched/fair.c                     |  14 +-
- 3 files changed, 573 insertions(+), 7 deletions(-)
- create mode 100644 Documentation/scheduler/sched-cache.rst
+Changes in v5:
+- Rebase on next-20261207.
+- Use the mean of the dithered QCA953x CPU PLL fraction in the new
+  driver, as commit ee9a78f4e103 now does in the arch code. Not tested
+  on QCA953x hardware.
 
+v4: https://lore.kernel.org/all/20261114234222.88337-1-rosenp@gmail.com/
+
+Changes in v4:
+- Fix the upper fractional part of the QCA956x PLLs, which the old
+  code computed as (hfrac >> 13), always 0, and follow the formula in
+  the QCA9563 datasheet. NFRAC[17:5] is not zero at reset, so rates now
+  differ from the old code on QCA956x (review feedback). This part tested on
+  Archer C7 v4.
+
+v3: https://lore.kernel.org/linux-clk/20261111215729.10683-1-rosenp@gmail.com/
+
+Changes in v3:
+- Register the reference clock read from the bootstrap pins as the
+  provider of the reference clock node instead of with clkdev, so that
+  its other consumers, such as the AR933x UART, find it and fw_devlink
+  doesn't hold the platform driver back when the device tree has no
+  rate. Drop the clk_get_sys() fallbacks (review feedback).
+- Wait for the PCIe PLL update to finish after each write in unprepare
+  too (review feedback).
+- Add the UART1 and PCIe PLL clock IDs in one patch (review feedback).
+- Drop ATH79_CLK_END from the binding header instead of growing it, as
+  the number of clocks is not ABI, after moving the old clock code off
+  it (review feedback).
+
+v2: https://lore.kernel.org/linux-clk/20261110013646.1582970-1-rosenp@gmail.com/
+
+Changes in v2:
+- Post the new driver as one patch, instead of moving
+  arch/mips/ath79/clock.c to drivers/clk and cleaning it up over six
+  patches (review feedback).
+- Register only the reference and CPU clocks with CLK_OF_DECLARE, and
+  the others from a platform driver (review feedback).
+- Describe the SoCs with match data, and read the CPU, DDR and AHB
+  selection of AR934x and later with one function.
+- Keep mapping the AR934x SRIF block from its fixed address. It lies
+  inside the wireless MAC registers, which ath9k claims, so it can't be
+  a reg entry of the PLL node.
+- Drop the clkdev registrations, which have no users.
+
+Claude Code (Claude Opus 5.5) was used while preparing this series. It
+wrote most of the new driver from the old one, together with the
+userspace test of the rate calculation. I reviewed and tested every
+change and take responsibility for it.
+
+Rosen Penev (7):
+  MIPS: ath79: apply the QCA956x timer workaround in setup
+  MIPS: ath79: move the bootstrap reference clock to setup
+  MIPS: ath79: stop using ATH79_CLK_END
+  dt-bindings: clock: ath79: drop ATH79_CLK_END
+  dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
+  clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
+  MIPS: ath79: remove the old clock code
+
+ MAINTAINERS                           |   8 +
+ arch/mips/ath79/Makefile              |   2 +-
+ arch/mips/ath79/clock.c               | 688 ----------------------
+ arch/mips/ath79/setup.c               | 107 ++++
+ drivers/clk/Kconfig                   |  12 +
+ drivers/clk/Makefile                  |   1 +
+ drivers/clk/clk-ath79.c               | 805 ++++++++++++++++++++++++++
+ include/dt-bindings/clock/ath79-clk.h |   4 +-
+ 8 files changed, 936 insertions(+), 691 deletions(-)
+ delete mode 100644 arch/mips/ath79/clock.c
+ create mode 100644 drivers/clk/clk-ath79.c
+
+
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
 -- 
-2.32.0
+2.56.1
 
