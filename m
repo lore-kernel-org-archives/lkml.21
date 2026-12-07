@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659893;
-	b=i2SeSqHnKpGp3vBvlCZKZS8UQjQJ2oWKh/wdAMg4/ghY+8mtYf/Qr9EMgDa4AYaP58J2
-	 Ahur59/s0jvn9yyP52Ni+WHSUJdzJvLA6jtT6EpyEfT/wztpq2ENoerXVEhzVD7mYcD++
-	 enZ9sVtRWs/WRhjL3y4luwXRXyNNMt8+RFiEdUZurFpFKfjP5++jvzhiknGLgp5z24LLu
-	 XirNuKFw9d0se08zAv67EIHAxTQNxEd564G+QcbUf6ApeyIjZurub8S2v/sEl5a06Tnfm
-	 3bvhMS/dI7e1KMPPBkhQXs+PZ4ZxW87SI1DDox6QwDHnJhxThYf3TJRuB0RBry2+uPg==
+	t=1796659895;
+	b=yzy5kFJrrOmYYmyu7AEFrh0VyELo0DV8c8KpTORUOj16mRf2PhyUmYEcWZAnfhFEN9Rh
+	 dqjJTNWSRKJHirqJE6JnXVGWfnjTFLmMxRQhdrxCAKe3X0GAAO0ckRVqtxnO6Eb3VF1J1
+	 EYVSouKzioXt75njIVjKMo03/B/jacTpnAaNNU9j4JCVAs6G08UDAHXpt/tBl7yClAkav
+	 vBwL0RA6utlVivStzgPRV8xlD6gby3TLo5lVRR0ZoLrA1Zi3vZ5aYbrG46D/f1ORqz5JF
+	 C0fyZZ9oggZ+6SDeHFM5V9SvNS6d9UQrgyYIXBa6vH8RC0gNKS4w/BkPB4QKoVb73TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659895;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=u/jW0N0KMxC+Ua96gNMlC1fQoQ79yM9lU++FzypSczo=;
-	b=gd5s+dln/d5kAbX8nwiXttv1sPoMn/Wnid+mZVIO3VNSH/tnouxwJAB7l0Y2S1Tihc+f
-	 wxIBzx7GLjXr0GwV1KZv9tS8qe/PAPD1SEF8ayoJGYXXCQDb/IlinQDa3RxmEiNTMNZua
-	 v0+DTREIviqAJ6h2YGsPLjH42iMOuthwNO1r2CRfWV/Gl66KXWotFzy2p/qHpz59XnYpW
-	 as48RTO6KJbRH/jtkuADamXoFPnbgBzW9pC1n1YMuYgAq5QH5Ipo59JwjDNnOj/xlvuWc
-	 FzDC6iV66aqgXHEEh4kYPoP+2wMl0elhMYJaqpEdmLpP0JWGJMdT7l6C3t7G/ZN5N+Q==
+	bh=koI2neNqJy8CnYqiXTRfI7PAesqjSX+gd+ZhNyslLSA=;
+	b=bbftqRS1D00OruWUJwZ9A9ej4d+mDF+USlNzriWtd/+JmBe8IixMdD2/eQIefkHRH0fj
+	 t0KqMyJBAz86PJhd3RCRpuQlrtEJ31gr9YJkgNsrFO0X4526IqQIztf1K6Yd+7cLFpgnB
+	 swqSOrckIAxQONbPCidntdlHtgBZVYEmw/bnrJoA9ugr0AGK27vOAePQF9ZaQp4BH90uP
+	 Dl5uUr695Un5X8GO04Q+ejHn324HqdyERJCySXuw7AsNCsqiiFQRDQCf/JU2nXUC+S/7A
+	 dnUKiPA/xBRCPQGMhwRbdTio7VrAWvNH9bJSV2fKBfr4GhNl2J0rRBu5JOdjht9tXlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=cNei8xyk;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kblc2Uyw;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xaXKFvHv;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="Y8Q/5wj0";
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F0260A6F53;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A860B60A6F5F;
 	Mon,  7 Dec 2026 16:11:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12F0260A6F53
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A860B60A6F5F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=cNei8xyk;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kblc2Uyw
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xaXKFvHv;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Y8Q/5wj0
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796659891;
+	s=2020; t=1796659892;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=u/jW0N0KMxC+Ua96gNMlC1fQoQ79yM9lU++FzypSczo=;
-	b=cNei8xykf47rj5Ogx3zaHdLZd28/YWHNuDxh+flgYZqpYFG6PUeDzDaNSWEK+U8Oy/DY7b
-	KREJ1ueKdKXiaNQiv3ZGghFIzwvr1MR1wvPylnOvspN8aTlBv77cqdH4sBu+x6EJQ+J6er
-	ztrmLlnOitl23FEuZKyCQKRCJp7f3rgWXPVG2wCuNQp0BYGHI0yRoY12rjVDU3iFal1gLJ
-	Gh7wTH51QSYEIq1xzRxX+Cv4SCmnMXYvi6fKB7OX/dcG35msS05mqMAuaWSLz3QlMKDdGZ
-	0niMpHRhybKLp/rBlVfzx5QubulMKnvHJ94gc6IhBrqsBkfHuKgFAJSaK848gw==
+	bh=koI2neNqJy8CnYqiXTRfI7PAesqjSX+gd+ZhNyslLSA=;
+	b=xaXKFvHvPzFqv+aGtTmogV4Il2KZXXhk2gOxsEwObmy+kkOcTiFxO1dhW20/RYNIZZqra0
+	WhqeSj/GkXGVTzDmC4ItvrF/by2x3YxQd4ErSrLIeTSlx9UgwG6YXO6VXCAF+X7/Lm9yMl
+	oEtzqYe0+ckNc5Wgv7q6nZOwESWJnRvmtCkPObN8A3l3BbtKtrcj4O/1W+xnUxPBMIxIin
+	8L9MTAr6yTwXPr2s+lfYoPuM6gTuykEGJPXDzpNbV5y8/BTNhlWTpZED2ga5QWG5v1QX9n
+	8VIafyMqj+zspHGxjpx60kD47BhXEk82B1KJNI1EUX2QF2wgypvi7KTXmeBgdA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796659891;
+	s=2020e; t=1796659892;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=u/jW0N0KMxC+Ua96gNMlC1fQoQ79yM9lU++FzypSczo=;
-	b=kblc2Uyw6bw4qxGwFg8wvnBo1rhBs/WQLpax3RxcUw9y4quw2Q5y5Q6fSQBZTzOKD08dg/
-	6xw7zG6GXUtdfnAg==
-Date: Mon, 07 Dec 2026 17:10:17 +0100
-Subject: [PATCH 16/40] timekeeping: Prepare for additional sequence
- counters in tk_clock_offsets
+	bh=koI2neNqJy8CnYqiXTRfI7PAesqjSX+gd+ZhNyslLSA=;
+	b=Y8Q/5wj0F8yzNC1kgQX8Y/cQ3CwDaCLa7ccIS2R9G4O/P8CTubxaRAzkc2WAqYJ/KxDq5S
+	0slcYvss/i/TDDDQ==
+Date: Mon, 07 Dec 2026 17:10:18 +0100
+Subject: [PATCH 17/40] timekeeping: Maintain conversion parameters between
+ auxiliary and the system monotonic clock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,7 +71,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-auxclock-nanosleep-v1-16-0cd360894879@linutronix.de>
+Message-Id: <20261207-auxclock-nanosleep-v1-17-0cd360894879@linutronix.de>
 References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 In-Reply-To: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
@@ -84,123 +84,202 @@ Cc: Jan Kiszka <jan.kiszka@siemens.com>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
  linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=3923;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=7034;
  i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=LIor4tEzJS+ijeNRF5bBPeXaUcD2S1j9CqkHhLG4ooA=;
- b=Sv8P6HPFmla1p2HpBVCl5NRgOsrxSjM7x1yqiOLX8UXb4z+9qCdUS2i9xy6kE1tXC4M7LNXN0
- JjlnkWwFUR7AMzw4ajMI1pNH8wxks0Kyf+5/9EQAdnKsXNJUQGDuwF/
+ bh=d1cXvzvR/jbVu/RDC2LK7mm+hhGLyJzGWpjYgGNAQ7c=;
+ b=4m/hq5u24uhJGSXUG1bld1L5zuIMCN/fckHjKgXbKi/PVkSKml8LR+sIMghMnOyXRkwfahWRJ
+ eB+KFBEPX3ZDZSgU/RX/s7tmeG1s4pbSxSelibie37EeqfJo1zNCWf0
 X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
  pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-The implementation of hrtimers for auxiliary clocks will require an
-additional sequence counter in this structure. To prepare for that while
-keeping the modification check fast introduce a union which will hold
-both sequence counters.
+The implementation of hrtimers for auxiliary clocks will require
+conversions between auxiliary clock timestamp and system monotonic ones.
+
+Maintain those parameters during regular timekeeping, so they can be
+read out by the hrtimer subsystem. The core timekeeper sequence lock
+is only taken in the unlikely case that an update is necessary to
+avoid interfering with the readouts.
+
+Also store if the clock is enabled at all, so timers for disabled
+clocks can be expired early. Store this information in a bitmask
+to enable some optimizations for the upcoming hrtimer implementation.
 
 Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
 ---
- include/linux/timekeeping_types.h |  8 +++++++-
- kernel/time/hrtimer.c             | 12 ++++++------
- kernel/time/timekeeping.c         |  4 ++--
- 3 files changed, 15 insertions(+), 9 deletions(-)
+ include/linux/timekeeping_types.h |  9 ++++
+ kernel/time/timekeeping.c         | 86 ++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 94 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/timekeeping_types.h b/include/linux/timekeeping_types.h
-index 25d40839a073..f4212ac23403 100644
+index f4212ac23403..790eef8eeff1 100644
 --- a/include/linux/timekeeping_types.h
 +++ b/include/linux/timekeeping_types.h
-@@ -28,12 +28,18 @@ struct tk_aux_mono_conv {
+@@ -3,6 +3,7 @@
+ #define _LINUX_TIMEKEEPING_TYPES_H
+ 
+ #include <linux/types.h>
++#include <uapi/linux/time.h>
+ 
+ /**
+  * struct tk_aux_mono_conv - Conversion parameters between CLOCK_AUX and CLOCK_MONOTONIC
+@@ -25,24 +26,32 @@ struct tk_aux_mono_conv {
+ 	u32	aux_to_mono_conv_mult;
+ };
+ 
++#define __TK_POSSIBLE_AUX_CLOCKS	(IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS) ? MAX_AUX_CLOCKS : 0)
++
  /**
   * struct tk_clock_offsets - clock offsets to CLOCK_MONOTONIC
   * @clock_was_set_seq:	Sequence counter for clock updates.
-+ * @clock_seq:		Combined sequence counter.
++ * @clock_aux_conv_seq:	Sequence counter for auxiliary clock conversion adjustments.
+  * @clock_seq:		Combined sequence counter.
   * @offs_real:		Offset to CLOCK_REALTIME.
   * @offs_boot:		Offset to CLOCK_BOOTTIME.
   * @offs_tai:		Offset to CLOCK_TAI.
++ * @conv_aux_valid:	The conversion parameter structure contains valid values.
++ * @conv_aux:		Conversion parameters to CLOCK_AUX.
   */
  struct tk_clock_offsets {
--	u32			clock_was_set_seq;
-+	union {
-+		struct {
-+			u32	clock_was_set_seq;
-+		};
-+		u64		clock_seq;
-+	};
+ 	union {
+ 		struct {
+ 			u32	clock_was_set_seq;
++			u32	clock_aux_conv_seq;
+ 		};
+ 		u64		clock_seq;
+ 	};
  	ktime_t			offs_real;
  	ktime_t			offs_boot;
  	ktime_t			offs_tai;
-diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
-index 30f2c7d09122..9b6a688737e0 100644
---- a/kernel/time/hrtimer.c
-+++ b/kernel/time/hrtimer.c
-@@ -902,7 +902,7 @@ static bool update_needs_ipi(struct hrtimer_cpu_base *cpu_base, unsigned int act
- {
- 	struct hrtimer_clock_base *base;
- 	ktime_t expires;
--	u32 seq;
-+	u64 seq;
++	DECLARE_BITMAP(conv_aux_valid, __TK_POSSIBLE_AUX_CLOCKS);
++	struct tk_aux_mono_conv	conv_aux[__TK_POSSIBLE_AUX_CLOCKS];
+ };
  
- 	/*
- 	 * Update the base offsets unconditionally so the following
-@@ -914,14 +914,14 @@ static bool update_needs_ipi(struct hrtimer_cpu_base *cpu_base, unsigned int act
- 	 * it will see it when it finishes the processing and reevaluates
- 	 * the next expiring timer.
- 	 */
--	seq = cpu_base->tk_offsets.clock_was_set_seq;
-+	seq = cpu_base->tk_offsets.clock_seq;
- 	hrtimer_update_base(cpu_base);
- 
- 	/*
- 	 * If the sequence did not change over the update then the
- 	 * remote CPU already handled it.
- 	 */
--	if (seq == cpu_base->tk_offsets.clock_was_set_seq)
-+	if (seq == cpu_base->tk_offsets.clock_seq)
- 		return false;
- 
- 	/* If a deferred rearm is pending the remote CPU will take care of it */
-@@ -2288,7 +2288,7 @@ void hrtimer_run_queues(void)
- 	struct hrtimer_cpu_base *cpu_base = this_cpu_ptr(&hrtimer_bases);
- 	unsigned long flags;
- 	ktime_t now;
--	unsigned int seq;
-+	u64 seq;
- 
- 	if (hrtimer_hres_active(cpu_base))
- 		return;
-@@ -2306,9 +2306,9 @@ void hrtimer_run_queues(void)
- 	}
- 
- 	raw_spin_lock_irqsave(&cpu_base->lock, flags);
--	seq = cpu_base->tk_offsets.clock_was_set_seq;
-+	seq = cpu_base->tk_offsets.clock_seq;
- 	now = hrtimer_update_base(cpu_base);
--	if (seq != cpu_base->tk_offsets.clock_was_set_seq)
-+	if (seq != cpu_base->tk_offsets.clock_seq)
- 		hrtimer_update_next_event(cpu_base);
- 
- 	if (!ktime_before(now, cpu_base->softirq_expires_next)) {
+ #endif /* _LINUX_TIMEKEEPING_TYPES_H */
 diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index 47c5877e2a30..167c0e29e9f8 100644
+index 167c0e29e9f8..5f4c707e2dc0 100644
 --- a/kernel/time/timekeeping.c
 +++ b/kernel/time/timekeeping.c
-@@ -3242,7 +3242,7 @@ void do_timer(unsigned long ticks)
- ktime_t ktime_get_update_offsets_now(struct tk_clock_offsets *tko)
+@@ -151,6 +151,7 @@ static inline struct tk_data *aux_get_tk_data(clockid_t id);
+ 
+ #define TK_AUX_MONO_CONV_SHIFT			26
+ #define TK_AUX_MONO_CONV_MAX_DELTA_NS		(180LL * NSEC_PER_SEC)
++#define TK_AUX_UPDATE_DEVIATION_THRESHOLD_NS	25
+ 
+ static inline u32 tk_aux_calc_conv_mult(u32 this_mult, u32 other_mult)
  {
- 	struct timekeeper *tk = &tk_core.timekeeper;
--	u32 cwsseq_orig = tko->clock_was_set_seq;
-+	u64 clock_seq = tko->clock_seq;
- 	unsigned int seq;
- 	ktime_t base;
- 	u64 nsecs;
-@@ -3254,7 +3254,7 @@ ktime_t ktime_get_update_offsets_now(struct tk_clock_offsets *tko)
- 		nsecs = timekeeping_get_ns(&tk->tkr_mono);
- 		base = ktime_add_ns(base, nsecs);
+@@ -262,6 +263,84 @@ ktime_t ktime_aux_to_mono(const struct tk_aux_mono_conv *c, ktime_t aux)
+ }
+ EXPORT_SYMBOL_FOR_TIME_TEST(ktime_aux_to_mono);
  
--		if (cwsseq_orig != tk_offsets.clock_was_set_seq)
-+		if (clock_seq != tk_offsets.clock_seq)
- 			*tko = tk_offsets;
++static __always_inline u64 tk_clock_read(const struct tk_read_base *tkr);
++static __always_inline u64 timekeeping_cycles_to_ns(const struct tk_read_base *tkr, u64 cycles);
++
++static void tk_aux_update_core_mono_conv(struct timekeeper *aux_tk, bool clock_was_set)
++{
++	struct tk_aux_mono_conv *mono_conv, updated_mono_conv;
++	const struct timekeeper *core_tk;
++	bool clock_valid, do_update;
++	ktime_t mono_base, aux_base;
++	ktime_t mono_now, aux_now;
++	u64 mono_nsecs, aux_nsecs;
++	u32 mono_mult, aux_mult;
++	ktime_t deviation;
++	u64 cycles;
++
++	lockdep_assert_held(&tk_core_lock);
++
++	core_tk = &tk_core.shadow_timekeeper;
++	mono_conv = &tk_offsets.conv_aux[aux_tk->id - TIMEKEEPER_AUX_FIRST];
++
++	/* Both timekeepers are guaranteed to use the same clocksource. */
++	cycles = tk_clock_read(&core_tk->tkr_mono);
++
++	/* Take synchronized current monotonic and auxiliary timestamps. */
++	mono_base = core_tk->tkr_mono.base;
++	mono_nsecs = timekeeping_cycles_to_ns(&core_tk->tkr_mono, cycles);
++	mono_now = ktime_add_ns(mono_base, mono_nsecs);
++	mono_mult = core_tk->tkr_mono.mult;
++
++	aux_base = ktime_add(aux_tk->tkr_mono.base, aux_tk->offs_aux);
++	aux_nsecs = timekeeping_cycles_to_ns(&aux_tk->tkr_mono, cycles);
++	aux_now = ktime_add_ns(aux_base, aux_nsecs);
++	aux_mult = aux_tk->tkr_mono.mult;
++
++	if (clock_was_set) {
++		/* When the clock was set or enabled, the existing parameters are wrong. */
++		do_update = true;
++
++	} else if (ktime_sub(mono_now, mono_conv->mono_base) > TK_AUX_MONO_CONV_MAX_DELTA_NS / 2) {
++		/*
++		 * The conversions are only accurate in a limited range around mono_base.
++		 * Make sure the base time is not too old for this to become an issue.
++		 * Checking this for the monotonic clock delta is sufficient,
++		 * as the auxiliary clock delta can not be much larger.
++		 */
++		do_update = true;
++
++	} else {
++		/*
++		 * The scaled math used in the conversion of the timestamp deltas is imprecise.
++		 * For larger deltas the error also becomes larger. To avoid the errors becoming
++		 * observable for the user, update the conversion parameters when the deviation
++		 * becomes too big.
++		 */
++		deviation = ktime_sub(ktime_mono_to_aux(mono_conv, mono_now), aux_now);
++		do_update = abs(deviation) >= TK_AUX_UPDATE_DEVIATION_THRESHOLD_NS;
++	}
++
++	if (!do_update)
++		return;
++
++	clock_valid = aux_tk->clock_valid;
++
++	if (clock_valid) {
++		updated_mono_conv = *mono_conv;
++		/* Perform the divisions outside of the tk_core.seq critical section. */
++		tk_aux_capture_mono_conv(&updated_mono_conv,
++					 mono_now, mono_mult, aux_now, aux_mult);
++	}
++
++	write_seqcount_begin(&tk_core.seq);
++	tk_offsets.clock_aux_conv_seq++;
++	__assign_bit(aux_tk->id - TIMEKEEPER_AUX_FIRST, tk_offsets.conv_aux_valid, clock_valid);
++	if (clock_valid)
++		*mono_conv = updated_mono_conv;
++	write_seqcount_end(&tk_core.seq);
++}
++
+ #else
+ static inline bool tk_get_aux_ts64(unsigned int tkid, struct timespec64 *ts)
+ {
+@@ -272,6 +351,10 @@ static inline struct tk_data *aux_get_tk_data(clockid_t id)
+ {
+ 	return NULL;
+ }
++
++static inline void tk_aux_update_core_mono_conv(const struct timekeeper *tk, bool clock_was_set)
++{
++}
+ #endif
  
- 		/* Handle leapsecond insertion adjustments */
+ static inline void tk_update_aux_offs(struct timekeeper *tk, ktime_t offs)
+@@ -1076,6 +1159,7 @@ static void timekeeping_update_from_shadow(struct tk_data *tkd, unsigned int act
+ 		tk_offsets.offs_tai = tk->offs_tai;
+ 	} else {
+ 		vdso_time_update_aux(tk);
++		tk_aux_update_core_mono_conv(tk, action & TK_CLOCK_WAS_SET);
+ 	}
+ 
+ 	if (action & TK_CLOCK_WAS_SET)
+@@ -3235,7 +3319,7 @@ void do_timer(unsigned long ticks)
+  *
+  * Returns current monotonic time and updates the offsets if the sequence
+  * numbers in @tko and tk_offsets differ. The latter are updated when the clock
+- * was set.
++ * was set or when the AUX clock conversion parameters have changed.
+  *
+  * Called from hrtimer_interrupt() or retrigger_next_event()
+  */
 
 -- 
 2.56.1
