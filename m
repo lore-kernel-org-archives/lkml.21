@@ -1,73 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796603568;
-	b=N6hcqWZe59rbt07zeNjZ2VDAjmLkeP6ySHd0iivaQT0IQ/IOpYI3W5fEq2iMMrmrTIyx
-	 sSk036/x1vf9CWjhWZSYccNG1rrS7rgin3kmdSNB0XtlFUbMKvvcivJqCBY5q0wjik+MK
-	 oCas5dRnBYX2rmUN94IUh3Ieocg2genbYnjMXWzQkGyslvEuKJr+j33GKVkeFoGNBLwUe
-	 GlIN/Lwm0u1nxKMTWfPeXzdHDwt13RREqa5PdX8R+Mdy/r7NwUidym23Tu5hmhWqejP6g
-	 NNjD9xDrLf+t80W4qWM8N00zjFkomjKeoKSEnM7a4lJw51TQzCrQQykacW9bohZazyA==
+	t=1796603633;
+	b=j/YP763KnMgtpZAXC1Amskn14v0wAMG0JAki0DYBKRg1csKXbNXN1xIh4HBsvA5Hz4oe
+	 KKCHJ5Qdbg7zpsjJHJcVYCNGDgH5Vpsd5rJd97jo53WvSV9oZhOL8kk0HpCVNECg7yb4N
+	 Sbwn7k85k1mEk6ERXAkXYiJMCKDX/0I+1f4d8ohpyacCTQ52YyeNwRctlPRfHmGbId6xd
+	 nou6495uwXazg53LBlr7ioWwSP9l6Ze8wHF/JSK3+e/gOQ7uNfvsqF93/LrCFNJHGbJmo
+	 9Brsb+4jRpeOSXylMAVXKnHQgckHHdh/64rIYjSsUsmLIY/SeRW3J5pkGk3dBog+o9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796603568;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=kp0AVQR/0zoMCpPbAwXMFJlDW7OpRQ/IbrReuixbyoc=;
-	b=rGhvzzdUnkgoUOmg/GAPbNO5qvYsyyELXF6wef+YJElFsbEBpw7lFpflhoZjneiMKoX/
-	 /a+hD4j8AW68Ucf/0lRAoL3aAnY2P6DNj1+kiRvXOvzi7bSSOGS26SwHEX86BxKP4nHUc
-	 g20V6KWaLi3wUGrRwRjNOglY+B9huS9+xu2I8I2V0plFjdlBXTY/vULLK8u0LQZP48H2x
-	 Yi3HvGuOH+BDstmzEA7zONK2nhTceZ978IOxRUYEJqwJ1jawCigfvJjUQ4q219aB2PykM
-	 hPp2jgoCowjPcJ0mTLl1ahTsxilFevMvDwaxkPUMJrW98JU3fKXFPlgH8Mk1rMrTXfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796603633;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=A7ZGYqxAdKsK62yvlif2QnnFaCsOL5FJB1kbRRqsu7Y=;
+	b=Kg9IBGLuhWqmGOpUhcjdQbnoFfsyq4iuUWGwqNpTN80i2mbLJAbu49qtvCUtxkiOU41k
+	 AncF3fg8wDw/rPET18e3Z40Imul5Yu8sZB/vrFGHNPR3lRva7TWcE1H38oGfk39BiIFeB
+	 WPVjfX79YwuPpiQlGV8JmvmxiLYBFEuzAZenHB2lGotxjZNxz+1gr03IZX3jwCgMLQdve
+	 AZZYwZpedqFNveHxiT1aa1y4gp2o8EebxODc4KrJPgyqE2pOQcQ+9ujWmqwbd2W1XdHlO
+	 B+LALyL2uLFRBQle6qHzJ6gcZMC20dSfMrPLApgj1hunc4O5o9ucosPnGwsHFdiwjjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKpHj14X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIlGMI6A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9AF7606A31F;
-	Mon,  7 Dec 2026 00:32:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38085606A31F;
+	Mon,  7 Dec 2026 00:33:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKpHj14X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207DC1F00A07;
-	Mon,  7 Dec 2026 00:32:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIlGMI6A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B8A1F0093B;
+	Mon,  7 Dec 2026 00:33:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796603568;
-	bh=kp0AVQR/0zoMCpPbAwXMFJlDW7OpRQ/IbrReuixbyoc=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=fKpHj14XUACNTzNx9n8MKHZmooZhvahJxpvI/2whDgAwzFequhlgN8ELF7qyn6A4Q
-	 PxXwJI/wEB+UnICse81NhjXs2mM3sVzhsVFwhZY2/unyh/xaspfyTlVVY6BPB8bjkg
-	 hUdSOrrjk2lrAk3kjd28eatDHYtzku49PVZfnKwuPUMO9fheMbEwweslXP6o0Y5WvF
-	 8Rh9Pg6ob7p4/7b/+WM4TG8dpLR2+fE0xFNYLC//g8rcE/JxAzx5lT8APz6dmEyhic
-	 CrTfT3h3WX9c5BDPd6SFjpzheo0fhObFB48AMKPkNlcKMSnYEvFXSWWyO5W+ADLZ72
-	 5qIynUQDVHIrg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 444D7780043;
-	Sun,  6 Dec 2026 19:32:47 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Sun, 06 Dec 2026 19:32:47 -0500
-X-ME-Sender: <xms:rv4Va_4U9Q8FUH8YoxGHHv5YGh7VuI5B08oQFthN_6S-3-A83G9-EQ>
-    <xme:rv4Va_v37HVO9exwwWYXuGC7BQR8jxegqI9R7CpWoLJJWNiA5j_eM2aPZRNbb0uxx
-    whNBY58UvrkLkzBJf6N58QPTVzUAhOX7FpH1otsMPmYsdFccsKsKhA>
-X-ME-Proxy-Cause: dmFkZTEy6bTJ/CfQoPnGWpAz31NFIk8WC16L1DVeBKjGKebH4JrP01WBkqcUv6rKCgPPgL
-    OW0/FrS0a3kQ7Ky/ZLZQ5iPkUEUdvHAMah2zerIuolRoRgaILFhGKzwZUVZV3CHggbGqlf
-    CGDilD2L3Ws7/nLaz2Ln2dpiotnYhYVUN5QCh2BnLEReSX03XgE9qEsg1egobV2/gA7gW4
-    Wm5LHBovivXKqHFaPrZipSkWGbtB/8/9s368Cs47IHmPnwBw3GH11/NalUcHbKv8V2Xnn2
-    Cns3VLAPxnEJVqW6bXNNAlDPomHy4jTq4s2A3FdECiBNBuyabo+LiZ5TYja49kkg6/irHj
-    eqtAmbXK/gw4rBWvGzuUW2mFctZEtb+RdKrKhWdUEVgJyNAVyEQ9OehdGG7A9IhQ78kgoh
-    a2pagev13Te7D6ReKP2tIJWbja09le979NzrGO3wTLrKPNOMnV+j1ft9+2iDxKYV9juCZI
-    akNmHiAIJPNyF5efXZFq5CsLsnbJEC5TUXKCHxjyhme8oERDYS/qo4f8K9TlaMv6lin3YW
-    DWe40DG6Z1bna9NLLpaK8QaYd5d/LZOJBYEBTmp58wjgVOwHhezhcLfOhmsKMUi78xOJix
-    vBtxWAtYOy2B4VwOxi9ekpiN2tQ7Jcn91ZA06psWSF9i+RpgizB3FDwPiiPQ
-X-ME-Proxy: <xmx:r_4Va700UE2SW1rHO9KS9D4jG2X5WpuTDBiMaMGt0_TRZ2aFZ3UECg>
-    <xmx:r_4Va5hmK5qXTM6HpgkoePyE9kOlRqYtHvoNtkicuflpZ-rnXkMtJg>
-    <xmx:r_4Va89D8poTdPqSLlHyTN2l4sU3HT2gJCVhpDd4sHBkLhEvOzlReQ>
-    <xmx:r_4Va1JMkdrlkZU_QAwtiaemLLvkRmMfXJUkEIRuyH8g1oAf8FmFYQ>
-    <xmx:r_4Vaxyb6nL7ZwwU0U5yZp1IfY4-qGW_Sqjizx9PFpno5I6lHRvxkWrs>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id C8A8DF60088; Sun,  6 Dec 2026 19:32:46 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796603632;
+	bh=A7ZGYqxAdKsK62yvlif2QnnFaCsOL5FJB1kbRRqsu7Y=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=AIlGMI6AyNTm48W+ReZ6GEOdZjAL0LO4ZB5bZB4vBjZlv3SHW9Ta6HMjsh5ZAHVE/
+	 i898SOkPcJbXoK/6oOnGn35ebjq4WZGEetlQ3hbYKBCzimbOWZEqnEzGxlZ5pYKCsN
+	 qeqsdPmoAUekF90DmuKusIX14UvJp0LY4ejkDbpgE0xMClqhJxpmcx6dPljl1sKA/X
+	 qGJITp7VZA3OAO9EgnpEaj6zx5tCfI+0gb8VXJ6raKMxBTMmLVgW34dkPW3BZF+dlf
+	 xn9GYMQolRO8Kca/q1u2JTagAJ3vTULECKY5NllQkLdlcVhtSvqBHwUJ1mRaYGlP1h
+	 n6XkchX462wBA==
+Date: Mon, 7 Dec 2026 00:33:46 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Arnav Kapoor <kapoorarnav43@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Andy Shevchenko
+ <andriy.shevchenko@intel.com>, Gwendal Grignou <gwendal@chromium.org>,
+ Stephen Boyd <swboyd@chromium.org>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] iio: proximity: sx93xx: reject fractional event
+ values
+Message-ID: <20261207003346.50d35a62@jic23-hlaptop>
+In-Reply-To: <20261206161819.300987-1-kapoorarnav43@gmail.com>
+References: <20261206161819.300987-1-kapoorarnav43@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,106 +63,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 06 Dec 2026 19:32:26 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Steven Rostedt" <rostedt@goodmis.org>
-Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
- mathieu.desnoyers@efficios.com, jolsa@kernel.org, petr.pavlu@suse.com,
- mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Luis Chamberlain" <mcgrof@kernel.org>,
- "Daniel Gomez" <da.gomez@kernel.org>,
- "Sami Tolvanen" <samitolvanen@google.com>,
- "Aaron Tomlin" <atomlin@atomlin.com>
-Message-Id: <1796591148.1.3519.0@kernel.org>
-In-Reply-To: <20261206143426.6f1d5b35@gandalf.local.home>
-References: <20261204130200.15208-1-mason@kernel.org>
- <20261206143426.6f1d5b35@gandalf.local.home>
-Subject: Re: [PATCH] tracing: Reject event references on coming modules
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 6, 2026, at 2:34 PM, Steven Rostedt wrote:
-> >  static inline bool trace_event_try_get_ref(struct trace_event_call *call)
-> >  {
-> > +	struct module *mod;
-> > +
-> >  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
-> >  		return trace_event_dyn_try_get_ref(call);
-> > -	else
-> > -		return try_module_get(call->module);
->
-> Hmm, isn't this a bug in the module code?
->
-> I mean really? It's not up to the callers to know the module state to know
-> that it got a reference or not. If it returns true, the caller should
-> assume that the module WILL NOT GO AWAY!
+On Sun,  6 Dec 2026 21:47:47 +0530
+Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
 
-Yeah, it looks like one.  A failed load frees the module without checking for
-references.  Mahanta Jambigi has a patch that waits for them first:
+> sx9310, sx9324 and sx9360 ignore val2 in write_event_val(). All their
+> event values (threshold, period, hysteresis) are integers and read back
+> as IIO_VAL_INT, but writes are parsed as IIO_VAL_INT_PLUS_MICRO, so 1.5
+> is stored as 1 and -0.999999 is accepted as 0. Each patch returns
+> -ERANGE for a non-zero val2, once at the top of the callback, so it
+> covers every event value and not only the hysteresis.
+> 
+> This is the follow-up Jonathan suggested on v3 of the gain/threshold
+> series:
+> https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/
+> 
+> Changes in v2:
+> - Return -ERANGE instead of -EINVAL, and test val2 != 0 (Andy)
+I don't care that strongly about this.  ERANGE suggested to me
+that it meant out of range, but it is documented as
+#define	ERANGE		34	/* Math result not representable */
 
-https://lore.kernel.org/all/20261204104104.1711861-1-mjambigi@linux.ibm.com/
+Which I suppose is sort of valid here.
 
-The bots tried v3 of that without mine.  If the init function fails, the load
-hangs until the perf event is closed.  If the load fails earlier, on a bad
-parameter for example, the use-after-free is still there.  With both patches,
-neither of these happens, so it looks like we need both.
+Anyhow this passes my good enough test and I don't really want
+to bikeshed the return code for ever!
 
-The check can also move to module.h, so that tracing doesn't have to know the
-module state.  It can't go into try_module_get() itself, because add_disk()
-needs that to scan for partitions while a driver is still loading.  This tested
-the same:
+Applied to the testing branch of iio.git
 
-diff --git a/include/linux/module.h b/include/linux/module.h
-index 76f4f35964773..4dd1df232d1c2 100644
---- a/include/linux/module.h
-+++ b/include/linux/module.h
-@@ -734,6 +734,22 @@ static inline void __module_get(struct module *module)
- 
- #endif /* CONFIG_MODULE_UNLOAD */
- 
-+/**
-+ * try_module_get_live() - take module refcount if the module is live
-+ * @module: the module we should check for
-+ *
-+ * Like try_module_get(), but this also fails for a module that is still being
-+ * loaded. A failed load frees the module despite references.
-+ *
-+ * Returns true if the reference count was successfully incremented.
-+ */
-+static inline bool try_module_get_live(struct module *module)
-+{
-+	if (module && module->state != MODULE_STATE_LIVE)
-+		return false;
-+	return try_module_get(module);
-+}
-+
- /* This is a #define so the string doesn't get put in every .o file */
- #define module_name(mod)			\
- ({						\
-@@ -840,6 +856,11 @@ static inline bool try_module_get(struct module *module)
- 	return true;
- }
- 
-+static inline bool try_module_get_live(struct module *module)
-+{
-+	return true;
-+}
-+
- static inline void module_put(struct module *module)
- {
- }
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index 7a0aa23825de4..8a08f040581c0 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -431,7 +431,7 @@ static inline bool trace_event_try_get_ref(struct trace_event_call *call)
- 	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
- 		return trace_event_dyn_try_get_ref(call);
- 	else
--		return try_module_get(call->module);
-+		return try_module_get_live(call->module);
- }
- 
- static inline void trace_event_put_ref(struct trace_event_call *call)
+Thanks
 
--chris
+Jonathan
+
+
+> - Rebase on the current iio testing branch
+> - Link to v1: https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/
+> 
+> Compile-tested only (W=1 for every patch, checkpatch --strict clean); I
+> don't have SX93xx hardware.
+> 
+> Arnav Kapoor (3):
+>   iio: proximity: sx9310: reject fractional event values
+>   iio: proximity: sx9324: reject fractional event values
+>   iio: proximity: sx9360: reject fractional event values
+> 
+>  drivers/iio/proximity/sx9310.c | 4 ++++
+>  drivers/iio/proximity/sx9324.c | 4 ++++
+>  drivers/iio/proximity/sx9360.c | 4 ++++
+>  3 files changed, 12 insertions(+)
+> 
+> 
+> base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
+
