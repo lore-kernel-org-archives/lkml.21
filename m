@@ -1,120 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667253;
-	b=lg1puYheN1Gu0K7xdOtaRe2bJJ89JkwUAMbMlqlfiY1jBeJqG+eVcMCkzQwmH6gvtQOi
-	 qU2rTFAH57u5CaekZ873hQkM6rDaW5mPKDJRlIoo0nUQnehUCVtMyNFjNqeIl3rNDrsSC
-	 2gDyKK9B+iVJ9RQAGNSoiMqZsHrrG/xyjrN3P9qsZotkqmqPEZ/NLA9DedW132qhPgkQF
-	 PtL5wF0r3BR7sn+z2t3nGPudOZM4v7FhaOge+5yjT8Tuey/ea/GGixW5v2/B/1D97qipJ
-	 9/WCk2CzFKMdS0n/S/CbJczOSD0tPyCWnRSuZMKahxzeym6F5wK92s2VaAY79V1GW7A==
+	t=1796667254;
+	b=PsVCiVoGBaQFruzos9Rx+DYH8cbL7q3Q06qUCcTwmdd6QJFc+GR5poZGgmpvznNzbdSG
+	 b/w3O3ZpSGZy8qRe4Zjz1AOBqNGDK9SJ62ULEKpqyYGu+Crh77q8IUAM1W6krOY21RlvT
+	 yHLzDOv2VHcjzYQ6zXe0Pr3pWp8qqWNXiC0FsdwWMV+311L82hPvWwIcfpXrKavYzaluy
+	 JZJA/+T+d5jUrdFGwsFtKdXkL1k8g61wmgdQwKNk+NwfgouMm2JdOQZvvAgTwQJlNWMVv
+	 fLwnSD2Z8tG6vfuRrD4I8H3rWpHNMN1Dxu1JxVSz52YUFNaB1TAcETyVVebS8OXg6iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667253;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=ZDQnxPemskPrcVuaeF0V+fxjoWBdrX7sdz6CEzYNXl4=;
-	b=n+SzdOIBcHESpx46kIn2OHYZaHEfAC5BJWSiz9p+PCPwL+awQYM8M8/09i5DuN+ro2NK
-	 eYElPlmKGLxop99HSQh5IiYB3SD+5o5oddwW3Qknk7kadygbquLb31KCU3kXnmAVrANlM
-	 2hCboWAw2aCsuWBwDt5icE7qiyStdFhxEKbpe/z9V7qCZ4ZTY9ZYdMBRXSeY/HB8aSQ4/
-	 0Y5Umcvs2lgd6nLmwZqEob0hgAp1OHxbZwFs678XZJ1VRD01I/xmYJPVwkXzRXqRsWez1
-	 d/VzsZWAQJVRCR6nuGvg8XlW9j7hKElQmnBveRFKmbZpqRGnjFgw9DsXMPXg7OFoXMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667254;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=odn3PVZiAV23kVZdfJxNBp20k/R/80OnB41Fi0UCrNQ=;
+	b=YzvJFIr/QqBHTcA0/+WJCirh0IP03yBQzSkHUcTbRpw8QOL/nbutUc+6WR1FXquyPPRR
+	 hed4Sxkk2savQhR/YTef9ZPV/YF+LNrSy78E32WDa/1KUHgcR9L2nDEDaPCrOR8XmReHr
+	 l1X8olorTmPtZNn/i07OBEs96yBwe95e17LhCSgnyYKHT7BrM1Z6/q8UoCmnDSpEy2CAc
+	 ru+qE0f+iHu0ScReSmAltKMuW2KMmRt7FysIMpfgDd5smgxF5p2fRe7atcbeIOXYlTEBO
+	 MHTRZ89Z1oXluymboLLRhBiXdOOjy5bsiarN+3Wgivou2YG8p0YYJvH+DF3KqK3YQsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=X24B73qe;
-	arc=none smtp.remote-ip=209.85.222.228
-Received: from mail-qk1-f228.google.com (mail-qk1-f228.google.com [209.85.222.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=wsYRTveI;
+	arc=none smtp.remote-ip=79.135.106.118
+Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45907606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3679D606A32D
 	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:14:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45907606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3679D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=X24B73qe
-Received: by mail-qk1-f228.google.com with SMTP id af79cd13be357-93f22a8515eso301857585a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:14:13 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667252; x=1797272052;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZDQnxPemskPrcVuaeF0V+fxjoWBdrX7sdz6CEzYNXl4=;
-        b=Gao4xJtJRGlQxHPSLhonbWWxZn6kblf17Xk9u2b6u8agfMFAss9ONVgv1rxJrynkV+
-         QXByPZZkeU+Z/0PSY2GPKiF7qRxF4rtCKLSYnqDRo218vESsYlUjF6KQ8BS/lFf1+Zdl
-         sAwyDx+7oaWLT9KlOd+nK7EolA9Odtnp5esIbrwv/FaS8AY/SZFNL2szAMx8e/3bWHa3
-         4MrLZaf5vTYKHlDxSyGTaEbaJYsGpk/4zj6k+ezf7C9U0JekDMvQSF6fKCyVT1c2tv8Z
-         ZomZBDNxefbfR6n185asTSgWNAeZS8uEQO8WWe815OKvrmkyd2AnLrhqrLm+axw5sXIs
-         swjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEcmB0GT1FizE493xuuizQbzyBFJ+QeAJ+c7Mcp/3D8XUfgz566OXgT6BybKpFdQURiODRYL5Wear9cEC4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+MmQ6pvsJa/jjhVQBWie9f81C2Z8yZoBWS6qVtdiEJafurq1B/
-	rSCT/LxQWGccpPjaIkgjhIltbVFkY/OdiqwveVJaRMpVrIwAHKLPNJMrgQX7OhjhWny/T3P17P2
-	TKkvIPVw0mqDLLKmQEDlf5k8/QkpL0AQfen12lXe/aZR/bO7qHv8Mh6omBljVCGIH4oDkUoKCtz
-	n+QRiALaidMrqn3+OG+PvfwCV4TytWztsG560c3BZxnUAdT9ChezJT6VQ5xZpK7U0QQLF2rzENT
-	Kr3uiU+0w8HMXep4lDw6bkn
-X-Gm-Gg: AZFdTZf07kc1NJOsrkLBHEO8tOru9OA1RknuBo5uIKUdrX56EnSDvZi/bElZgLodLZl
-	ozGigwrFmp83Uq8+f2Mb9/3NDoXA/hBoARz+LvVEPbEtpCp14vZRi8cnLx0cajJPM87jMRKX+mJ
-	9SGHyZSKAWMj3NW1bCYfq8UBqwPLbEi0yZofyl7rkA8UCaGxTVsW2EFvALJ/Gec41VyKavDBIiA
-	RolGNtN6naSwWA1T5PYKQY5swQvGt0gDHKk54b/7iWQxYDKGrMgpcNBdpEFcW5ZuTmK4OA2cuVV
-	NbRGSM/gwFwWcxCKpFYO55YwKM9nCRkmdzhuKmHlYEZUt9fT1mDiWlrB/qJJPqcasOmirGXamvc
-	6P4PG70DvNUyLsjNoneAxaZz9zxQfjC4V8xUCkGVu7c2/TYU0tnoI2ZtnZQ2PIjPfI91mRMJe8+
-	PWBQG1sInWbe/mQkh8y35myaBZWbXUXDI0Go2hlkie
-X-Received: by 2002:a05:620a:1999:b0:947:3673:f902 with SMTP id af79cd13be357-94a82dfacbbmr1635167885a.55.1796667251878;
-        Mon, 07 Dec 2026 10:14:11 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-27.dlp.protect.broadcom.com. [144.49.247.27])
-        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-94a7e7a771dsm75495485a.14.2026.12.07.10.14.10
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:14:11 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so5378503a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:14:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796667249; x=1797272049; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZDQnxPemskPrcVuaeF0V+fxjoWBdrX7sdz6CEzYNXl4=;
-        b=X24B73qe+5uIqX5obJqdVw3Xkvjl69PSLu3Cjijb2ZNmGpLq8SKP2vLtw002BBwKjV
-         n9jG6hWeUeRQM9EnsK317nFlh8eAn/w6cqR6A/jJAdCh0/6l+xB16kiqID5CD+D59OrA
-         T+8bTRL+/7sV6n67EtsYtqjEWQUYnO/ijyjR4=
-X-Forwarded-Encrypted: i=1; AL+hErHdnHmZTQQY91QMH0j5AIIZyKv8pNREmm/D8BEpBzY5GGgyKIQ6NkLUwIGLlzlZdwzHIUbjg9pZv7k6hqo=@vger.kernel.org
-X-Received: by 2002:a17:90b:1641:b0:3b3:b8f1:f152 with SMTP id 98e67ed59e1d1-3b5e054945fmr10001142a91.2.1796667249153;
-        Mon, 07 Dec 2026 10:14:09 -0800 (PST)
-X-Received: by 2002:a17:90b:1641:b0:3b3:b8f1:f152 with SMTP id 98e67ed59e1d1-3b5e054945fmr10001114a91.2.1796667248661;
-        Mon, 07 Dec 2026 10:14:08 -0800 (PST)
-Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdf4e21sm314111a91.17.2026.12.07.10.14.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:14:07 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: bcm-kernel-feedback-list@broadcom.com,
-	Sander Speetjens <sander.speetjens@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Peter Robinson <pbrobinson@gmail.com>
-Subject: Re: [PATCH v7 1/3] soc: bcm2835: raspberrypi-firmware: Add PMIC ADC property tag
-Date: Mon,  7 Dec 2026 10:14:05 -0800
-Message-ID: <20261207181405.768090-1-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201-hwmon-da9091-v7-1-cfe7a426f645@gmail.com>
-References: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com> <20261201-hwmon-da9091-v7-1-cfe7a426f645@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=wsYRTveI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796667251; x=1796926451;
+	bh=odn3PVZiAV23kVZdfJxNBp20k/R/80OnB41Fi0UCrNQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=wsYRTveI74AawF/UOX+7+19f1BgPtSkN+Vr+Q5rObu+aZMFmP9K5iuTKpirkFm/2/
+	 bhkYCn95xfp6Yx9znryt2vpcCMFc0xf9uRrb052pkHQpCNcSRD6MokTSVR7cWvemKW
+	 q9wf+mezQf/y7yyzxpgaoNdbYWPS9dONvjabzP58irCddWQaHqRSaSSD7Xn7hdOtks
+	 pS4QIB3s8IKMok+H/xZop6Js09MuFAtdc26xKAB947YwlYYrZMbo1ZX/ihAlgj+3dC
+	 gwSj1Non1B3M3S4DzlraU2y738T8itx9Hzvq+JAGYA/O045TY5fzYbis1fe7m+DwRY
+	 OBhGwGHU5YzYg==
+Date: Mon, 07 Dec 2026 18:14:03 +0000
+To: Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH v3] crypto: drbg - don't use the jitter RNG's output buffer after a failed read
+Message-ID: <20261207181338.978345-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: e23ffe1ad00da78f53dea93fdbac06f7bfe26e8f
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,24 +61,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Florian Fainelli <f.fainelli@gmail.com>
+drbg_seed() asks the jitter RNG for entropylen bytes into the second
+half of entropy_buf. commit 97f2650e5040 ("crypto: drbg - always
+seeded with SP800-90B compliant noise source") replaced the previous
+unconditional bailout on a jent failure with a tolerated-failure
+path, but left the following entropylen *=3D 2 unconditional.
+crypto_rng_get_bytes() never wrote anything into that second half on
+the tolerated path, since jent_read_entropy() returns early on a
+health-test failure before copying any bytes. The code still fed the
+full, doubled range into drbg_hmac_update(), mixing in whatever was
+previously on the stack.
 
-On Tue, 01 Dec 2026 20:40:51 +0100, Sander Speetjens <sander.speetjens@gmail.com> wrote:
-> Add RPI_FIRMWARE_GET_PMIC_ADC (0x0003009f) to the firmware property
-> tag enum.
-> 
-> Recent Raspberry Pi firmware exposes a structured mailbox property
-> that returns PMIC ADC readings (voltages, currents and temperatures)
-> in binary form[1]. This is required by the upcoming hwmon driver for the
-> DA9091 PMIC on Raspberry Pi 5.
-> 
-> [1] https://forums.raspberrypi.com/viewtopic.php?p=2391319
-> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
-> ---
+jent_health_failure() (crypto/jitterentropy.c) only reports a
+failure when fips_enabled, so jent_read_entropy() cannot return
+nonzero at all outside FIPS mode. The only way to reach the
+tolerated path is FIPS mode, during a reseed, with a transient
+-EAGAIN; initial seeding bails out on any jent failure regardless of
+mode. commit 8f7977284331 ("crypto: drbg - ignore jitterentropy
+errors if not in FIPS mode") doesn't widen this to non-FIPS mode,
+since there's no jent failure to tolerate there in the first place.
 
-Applied to https://github.com/Broadcom/stblinux/commits/drivers/next, thanks!
---
-Florian
+get_random_bytes() already fills the first entropylen bytes
+unconditionally and meets the seeding requirement on its own, so
+this doesn't appear to weaken the DRBG output. It's still reading
+uninitialized stack memory as entropy.
+
+Fixed by only doubling entropylen when the jitter RNG read actually
+succeeded, and logging the single-length reseed on the
+tolerated-failure path instead of staying silent.
+
+Fixes: 97f2650e504033376e8813691cb6eccf73151676 ("crypto: drbg - always see=
+ded with SP800-90B compliant noise source")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+v3:
+ - Corrected the description of when the tolerated path is reachable.
+   jent_health_failure() only reports a failure in FIPS mode, so this
+   is FIPS mode plus a transient -EAGAIN during a reseed, not
+   non-FIPS mode as v2 said. Also dropped the claim that
+   8f7977284331 widened this to non-FIPS failures, since there's
+   none to widen to. (Sashiko's automated review, and confirmed while
+   auditing jitterentropy.c further.)
+
+v2:
+ - Corrected the Fixes tag: 97f2650e5040 is what removed the original
+   unconditional bailout and made the fall-through possible;
+   8f7977284331 only widened which failures take it.
+ - Added a pr_devel() log on the tolerated-failure path instead of
+   leaving it silent.
+(Both found by Sashiko's automated review.)
+
+Verified with a standalone reproducer of drbg_seed()'s actual branch
+structure, including the reseed/-EAGAIN tolerance check, under Clang
+MemorySanitizer: fips_enabled=3D1, reseed=3D1, ret=3D-EAGAIN (the real
+reachable case) reports a use-of-uninitialized-value in the
+unpatched version and completes cleanly in the patched one. The
+initial-seeding case (reseed=3D0) correctly bails out before touching
+the buffer in both versions.
+
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the issue, the fix, and the
+test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
+
+ crypto/drbg.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/crypto/drbg.c b/crypto/drbg.c
+index d66c7211d6bb..959e87d605f0 100644
+--- a/crypto/drbg.c
++++ b/crypto/drbg.c
+@@ -296,9 +296,14 @@ static int drbg_seed(struct drbg_state *drbg, const u8=
+ *pers, size_t pers_len,
+ =09=09=09=09=09goto out;
+ =09=09=09}
+=20
+-=09=09=09entropylen *=3D 2;
+-=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
+-=09=09=09=09 entropylen);
++=09=09=09if (!ret) {
++=09=09=09=09entropylen *=3D 2;
++=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
++=09=09=09=09=09 entropylen);
++=09=09=09} else {
++=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy, jitter =
+RNG unavailable\n",
++=09=09=09=09=09 entropylen);
++=09=09=09}
+ =09=09}
+ =09}
+=20
+--=20
+2.51.2
+
