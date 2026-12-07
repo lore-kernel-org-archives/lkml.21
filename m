@@ -1,101 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.3
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796640644;
-	b=DsKuGlqDZZFVRJuQ0tdrfnK4DIMjvEW6YactuqjLnkRxm/Bf/VZW5Bg2O+s0zYlQ8kvi
-	 UTLv9paQC3KeIPShYZAWvsr6bpU5V2z8nwAwLaGAno6ZJOxJEyvuIqnzr6+4biNLDXXYy
-	 yAQvNgF7ZIFReDgYgyM/L+cCjPXkYlmMv2zINJpb+ogGyChyhcTF2lsxcRzITGZHMNAUZ
-	 gDz0EBBtp0Q0XwVyi15J6vZcolEI2UqmCKZzNciS6u7uhrDXBTvceKR63jLOfW+ukKigO
-	 IK/lanY/8t0o4yQfrFYIVR0LTgb2k8a46Q9yFA6qFdlJqDrbzPCf6y0U1OU69zUACLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640644;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6sptB8A1daXhMkzFuvMd1Fb/V1k8ovOzupMJQJ9iIcM=;
-	b=QkIHUXIVUf8x+ShXLsFv8qrSmC+si4VIU8KrLB47TttCR8StChlxJt29RduWvLs/SBhm
-	 YJvDpSQ46e17PNKN4pa08bhfuTgGdBLdDbUt9+ZxXG6GmJG4kV7+nMCMQwWzsg1GcS/v4
-	 cQZVGrJqurxNuGajiM5MpXuNBxjnWAjP9QVJ8mzdmTqno1wRVkRfIAWwnLMapBQd8l3mb
-	 S3qL5B3NDCc+KufCUoytfhsvfNOHxHjBcjeRJVK+qsHe4QbqGQYhiXjooy+GXoeotURsI
-	 XEdFuliEG890fkUApkGUtc4ODsYjKA2FjSZzwhKpQDwqGKX6Ou1itdLmeAH7ZYqN4uQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=bCcNlSZc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.3
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013003.outbound.protection.outlook.com [52.101.83.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796640643;
+	b=vIKTVmR7l4Vw35Ncti3l+g2Lf+421WYbNFy97xK5W+UHWPqFDXnCYjfW0iXQ87ouxoGr
+	 nJtGCu+TEyAh7ZlcksHCIWGNdcFzvCClPXRD1K9UJD9wKQBEH7VJWZLcczcbzZ1hjZOvJ
+	 1Kv0c/Auh7ugrcS1jLB21qDWOqJr/1Ro41YjA4QJsddwpy+lndlq+euih7BlHWUfQQnQ0
+	 o1CYIma7Gx5XtObwF7QOl+q9zqnTSksjefRin/6e+cVjUlIvW1GsE0sJ4GbE+mYHgV4c6
+	 TLTF08cT2XUev4eHSjUdV2EXksq+uZG3hZVaQ9rKj4la0TepGWdfDzZSha43envH9ag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640643;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=K19Z+Sa5eYACBNarY3Z8J9TZPWGlOmYiXqYsEf6meeE=;
+	b=DGJL4CwP/6A0puPrhHW2VnjqiFSLhcY03iHcQ36tydFQ2KYJxULC/qM900Mm7yZBTbxd
+	 xILtOh0hVPtK//la09avtjvpHoPVw6BzUopZV5dDlEMu9uy0MtiBvdFyafGFpVA7vKMDt
+	 VcF8sihzHLIC7/zZpD7q9OVwp02Lk1i0I8GHh1LMvXt1YN1jOQp7YZNntudPmr/nYCbJC
+	 oqTaOB2gTHYj0O9fKIhG+KcfzEvi3it3V4P7J+kfSa8cl5sEbBGCGraLJrz2pDfVY3ucJ
+	 c09jJ5IBgegVm2WcIhFb3wJmhwmq06ohKoMEwmF0RIJzUR1lQEvCpOP0v2+24lbp1Rg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6845606A33E;
-	Mon,  7 Dec 2026 10:50:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6845606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=bCcNlSZc
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iqTtOWNmAxePUbIr48DaSD9PDqdlxCVCtcgStTTYw63kowlGBnwGbN6OFO1V6C3va5P10lJ6JWsq52osgjPWJPJcavQSF3LjSmy0yjPKTyXf6M+cZlV2mneNhUtNTIkEQ00A+vTmsDoTNUPNFtozPQGoo85G160rTk8We9qckmJJLFuXRX2yQ4iKkG/lSXbvjn9xg/0pkXmzRpFZeCOoWHZU7Iorh0f8ikGRC3PA5JyUMsyp+6LegwZbHWJMobRpz4BHp9Dxk4/1VCKD2gUR37DSCa5ivnjqo8jdJ35ULuT1LKhq3oEDtirv7yfuturLCF0ctr1zzCipXB2Sz6+rlQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6sptB8A1daXhMkzFuvMd1Fb/V1k8ovOzupMJQJ9iIcM=;
- b=APbNb9OzFaS/naJ6thPOVoQjXH6PGT11YlKYwWLPBFVtjCrGbns97GExL8N5JkLJho1acgqpI0ZKNo6q1S39rkfFyUaZk7BpmVhbcG7hoMuIPb3ML26i6yOdIR0cT1o+9mJmt/Noo9D617thOVKyQV8TSmQixisRpokeYW7IDzrhH1Tvt7W7US4HIOD70Lk5w9PYGRnpDUCNv46Yu0hLqhAi7ZEv2vMV0FNNd3h1wq7WKz4bedomtdWdVCelobQN9zHCGBRfr1y1r2Ckj36ATYLwO2W9kPSUyCvRT+yDCg5sridz0eKqfK1vdqd6kN1ecsuzK+2+9Sx1pmnvKGL+hw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6sptB8A1daXhMkzFuvMd1Fb/V1k8ovOzupMJQJ9iIcM=;
- b=bCcNlSZc7oJbdPhTux/W55bC/qHXZmpeRLvXfcYy3fxDGRRo0k4iSY3LM3UqoLAKs+QOkhEvGI+ntQ1BSTtIFnBDziVNHmozAFOPscp/elpZdxbP5zhvW1JjixJspwHb6o88GeXQ5FdlBe+k4B+gLaW2UWW/AEmco6DEzMN22tngh8s5kNWMVTxnVXLMWeyERkhDYhrpK5VuTqkYBC1TBaCvPq5756FyagLEvv9S+SFm0kMc2MtCOVE5713OaN2mRRZ3GakSGtkSa8c/DmIC3djS7GkQmMpmsb3i+XCh1Q+Jm9da8tVfMMDkiRPBiaJxN3NU452bj32O9a7cS0csDA==
-Received: from FR4P281CA0171.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:b7::18)
- by VI1PR10MB7670.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:800:1c0::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 7 Dec 2026
- 10:50:34 +0000
-Received: from MI3PEPF00008485.eurprd02.prod.outlook.com
- (2603:10a6:d10:b7:cafe::4f) by FR4P281CA0171.outlook.office365.com
- (2603:10a6:d10:b7::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Mon, 7
- Dec 2026 10:50:33 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- MI3PEPF00008485.mail.protection.outlook.com (10.167.240.132) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 10:50:33 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 7 Dec
- 2026 11:51:38 +0100
-Received: from localhost (10.252.7.104) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 7 Dec
- 2026 11:50:12 +0100
-From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Date: Mon, 7 Dec 2026 11:49:10 +0100
-Subject: [PATCH v7 07/12] usb: dwc2: keep TOUTCAL canary valid after PHY
- init
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C37EF606A338;
+	Mon,  7 Dec 2026 10:50:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C37EF606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 02f21840f22c11f19a56ed5b684f684d-20261207
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:b2eb3d12-82cf-4480-bf3e-0c4a7f5abef1,IP:10,
+	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:35
+X-CID-INFO: VERSION:1.3.19,REQID:b2eb3d12-82cf-4480-bf3e-0c4a7f5abef1,IP:10,UR
+	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:35
+X-CID-META: VersionHash:7db8b62,CLOUDID:e523de024e995c5a4afd18be49cc6302,BulkI
+	D:26120718502961444CM3,BulkQuantity:0,SF:17|19|38|66|78|102|127|136|153|85
+	0|865|898,TC:nil,Content:0|15|50|99,EDM:5|-100,IP:-2,URL:0,File:nil,RT:nil
+	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
+	RR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 02f21840f22c11f19a56ed5b684f684d-20261207
+X-User: maguicai@kylinos.cn
+Received: from localhost.localdomain [(106.47.122.176)] by mailgw.kylinos.cn
+	(envelope-from <maguicai@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1860775273; Mon, 07 Dec 2026 18:50:26 +0800
+From: Guicai Ma <maguicai@kylinos.cn>
+To: Paul Moore <paul@paul-moore.com>,
+	Eric Paris <eparis@redhat.com>
+Cc: audit@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] audit: fix exe mark UAF in watch and LSM rule updates
+Date: Mon,  7 Dec 2026 18:50:24 +0800
+Message-ID: <20261207105024.1381315-1-maguicai@kylinos.cn>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,114 +73,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261207-dwc2-low-power-fixes-stm32-v7-7-fd6360a5950f@foss.st.com>
-References: <20261207-dwc2-low-power-fixes-stm32-v7-0-fd6360a5950f@foss.st.com>
-In-Reply-To: <20261207-dwc2-low-power-fixes-stm32-v7-0-fd6360a5950f@foss.st.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, Douglas Anderson <dianders@chromium.org>,
-	Stefan Wahren <wahrenst@gmx.net>, Artur Petrosyan
-	<Arthur.Petrosyan@synopsys.com>, Amelie Delaunay
-	<amelie.delaunay@foss.st.com>, Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
-	Jisheng Zhang <jszhang@kernel.org>, Felipe Balbi <balbi@kernel.org>
-CC: <linux-usb@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>, <stable@vger.kernel.org>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF00008485:EE_|VI1PR10MB7670:EE_
-X-MS-Office365-Filtering-Correlation-Id: 442b2f9e-aac3-48ce-644d-08df544feb4f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|7416014|23010399003|82310400026|10067099003|56012099006|261021123027099003|261022075727099003|261022105027099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|22082099003|18002099003|11063799006|6133799003|13003099007;
-X-Microsoft-Antispam-Message-Info:
-	A+dOb5IBbbhO6aAbcihN6hPOE5t3cIJhh/HQf/3SwMMJ97ysxyFV7UlF7bDqOcqJXzC35bDAWrYeJn+U2/wxpJ9C1bQyd10woFsPkFlmieVl002DkjECsE8bV/xUyC5EKu/kgCI/cBLxnmz05NcXg1GkO4o8jIu0kMuvvuoHs/JHJ1jr/SFWlqw9seuWTv44GwWg+PM7px6KE6Mu1cDCvCYxCaexpd09rV/VWxeh9Z3AyZTQ6o5lQYquVEYms85WOtYNmqSf2m9zxE6szOnxtrk+Vee4hNWXdea5RCSQSWMk2Q2bomiA1tcKwYqQUzh6WMB9uD8gUEnLoCyIwZkmG/kQVU+qPLiZt2ZOZdyhaKz/8WbScKiXMxgcewS1wFBcOCst4IGHnFoYrL5SERnAv5BicXCREE3f3xJHoHDwG0NJ35rtXlKq+qsWN9j44lK2HC4nw0mqqxlr1LZqF8adUM1nl2/Gd/VjglJwy1O4Tx3n5NXm7PNKj9SVmNyZldbhfIABz4EMhZl4AH4N7Xj1nwppdkTRvAZiaydUmZX5ip/+bnQyJvbmmVtLVhdkL8PQwIk4pJkqjWaSX8uJDuuki6l9L/hc7biGa6cGi/xl7pYNPnz1nbjyGr5BoGAousMD4s2vB6swVGcXQMdjyfESZg==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(7416014)(23010399003)(82310400026)(10067099003)(56012099006)(261021123027099003)(261022075727099003)(261022105027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(22082099003)(18002099003)(11063799006)(6133799003)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	NqiSLXiQBjDydq3BJvD6c2YBx89xaGMDahtSrQn3znQhl6CwnxRtVbd3JunQRWHxBIltxmVNzSTj8X0jUIrXCrKKl+8wC4apJ4TmLpJtu6FIiR0mhVhdX9Xkf/oKnHbESdF+HEnNAoxyemQam0vyT8g5nT0n4k6EVBjeW4+PRTJ4iGkMtHFcd1HDOXA7VDEcOb4BJYr0oAWhccI18yoNldKYrrVBw6I6axn5LpI2mI4VEgI3Uf8Ue095EQasal7tSsUvh90mvHDQVFansyPANSjucr3kC5rgCaLtSp/eb0bQOsk/gFy2ApxqtqAChty+96O+vHVURciwWgx8ZGFrD7Z+tbBIyrsYkgymhCuSzOhrK8Ad69v0SEEWoRcOvJfAwMoEfA/OY2zLvbpX5QLhD19NSAPCJu7WldwlEyejbQ6stJwIc/YAGmKClSFgp2xC
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:50:33.6581
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 442b2f9e-aac3-48ce-644d-08df544feb4f
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF00008485.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR10MB7670
+Content-Transfer-Encoding: 8bit
 
-dwc2_resume() uses GUSBCFG.TOUTCAL as a canary for register loss during
-system resume. PHY initialization can reset the core and clear TOUTCAL.
-In dual-role device mode without a gadget driver, TOUTCAL can also remain
-at its power-on value of zero. Either case can make resume falsely detect
-register loss.
+audit_update_watch(), audit_remove_parent_watches() and
+update_lsm_rule() call audit_remove_mark() on rule.exe without waiting
+for an RCU grace period. The last two also drop the mark before the
+entry is unlinked from audit_inode_hash or audit_filter_list.
 
-Run PHY initialization before setting TOUTCAL in
-dwc2_hsotg_core_init_disconnected(), and initialize TOUTCAL in
-dwc2_gusbcfg_init() after PHY setup. This keeps the canary nonzero after
-PHY initialization and in driverless dual-role device mode.
+audit_remove_mark() queues the fsnotify mark for the reaper workqueue,
+which waits only for fsnotify_mark_srcu before freeing it.
+audit_filter_rules() is called under rcu_read_lock(), not
+fsnotify_mark_srcu, so it can still reach audit_exe_compare() ->
+audit_mark_compare() after the mark is freed:
 
-Fixes: ba6e518d136b ("usb: dwc2: Implement recovery after PM domain off")
+  BUG: KASAN: slab-use-after-free in audit_mark_compare+0x98/0xc0
+  Read of size 8 at addr ffff0000cba64708 by task audit_exe_uaf_r/103
+  Call trace:
+   audit_mark_compare+0x98/0xc0
+   audit_exe_compare+0x110/0x180
+   audit_filter_rules+0xd30/0x3e2c
+   __audit_filter_op+0x108/0x2b4
+   audit_filter_inodes.part.0+0xf8/0x240
+   __audit_syscall_exit+0x120/0x248
+  Freed by task 13:
+   kfree+0x1e8/0x5d4
+   audit_fsnotify_free_mark+0x3c/0x60
+   fsnotify_final_mark_destroy+0x74/0xc0
+   fsnotify_mark_destroy_workfn+0x1b4/0x2a0
+
+Move the rules that still carry rule.exe to a local list and call
+audit_remove_mark() and audit_free_rule_rcu() only after a single
+synchronize_rcu(), as audit_del_rule() and kill_rules() do.
+
+Fixes: 34d99af52ad4 ("audit: implement audit by executable")
 Cc: stable@vger.kernel.org
-Closes: https://lore.kernel.org/linux-usb/sashiko-outbox-219256@kernel.org/
-Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
 ---
-Changes in v6:
-- New patch to address 1st finding of the Sashiko review of "usb: dwc2:
-  fix recovery after PM domain off".
----
- drivers/usb/dwc2/gadget.c | 4 ++--
- drivers/usb/dwc2/hcd.c    | 7 +++++++
- 2 files changed, 9 insertions(+), 2 deletions(-)
+ kernel/audit_watch.c | 35 +++++++++++++++++++++++++++++------
+ kernel/auditfilter.c | 24 +++++++++++++++++++-----
+ 2 files changed, 48 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-index 6cae73cf00b7..522ed181d0f7 100644
---- a/drivers/usb/dwc2/gadget.c
-+++ b/drivers/usb/dwc2/gadget.c
-@@ -3462,6 +3462,8 @@ void dwc2_hsotg_core_init_disconnected(struct dwc2_hsotg *hsotg,
- 		}
- 	}
- 
-+	dwc2_phy_init(hsotg, true);
-+
- 	/*
- 	 * we must now enable ep0 ready for host detection and then
- 	 * set configuration.
-@@ -3485,8 +3487,6 @@ void dwc2_hsotg_core_init_disconnected(struct dwc2_hsotg *hsotg,
- 		usbcfg |= GUSBCFG_SRPCAP;
- 	dwc2_writel(hsotg, usbcfg, GUSBCFG);
- 
--	dwc2_phy_init(hsotg, true);
--
- 	if (!is_usb_reset) {
- 		dwc2_set_bit(hsotg, DCTL, DCTL_SFTDISCON);
- 		if (hsotg->params.eusb2_disc)
-diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
-index 94c06521e2ff..fdd2221df19c 100644
---- a/drivers/usb/dwc2/hcd.c
-+++ b/drivers/usb/dwc2/hcd.c
-@@ -128,6 +128,13 @@ static void dwc2_gusbcfg_init(struct dwc2_hsotg *hsotg)
- 		break;
- 	}
- 
-+	/*
-+	 * dwc2_resume() uses TOUTCAL to detect register loss. Set it here
-+	 * for dual-role device mode before a gadget driver binds.
-+	 */
-+	usbcfg &= ~GUSBCFG_TOUTCAL_MASK;
-+	usbcfg |= GUSBCFG_TOUTCAL(7);
-+
- 	dwc2_writel(hsotg, usbcfg, GUSBCFG);
+diff --git a/kernel/audit_watch.c b/kernel/audit_watch.c
+index 28fab822ca0c6..028c8628f905f 100644
+--- a/kernel/audit_watch.c
++++ b/kernel/audit_watch.c
+@@ -241,6 +241,24 @@ static void audit_watch_log_rule_change(struct audit_krule *r, struct audit_watc
+ 	audit_log_end(ab);
  }
  
-
++/* Drop the exe marks and free the rules after an RCU grace period. */
++static void audit_free_exe_rules(struct list_head *exe_rules)
++{
++	struct audit_krule *r, *nextr;
++	struct audit_entry *e;
++
++	if (list_empty(exe_rules))
++		return;
++
++	synchronize_rcu();
++	list_for_each_entry_safe(r, nextr, exe_rules, rlist) {
++		e = container_of(r, struct audit_entry, rule);
++		list_del_init(&r->rlist);
++		audit_remove_mark(e->rule.exe);
++		call_rcu(&e->rcu, audit_free_rule_rcu);
++	}
++}
++
+ /* Update inode info in audit rules based on filesystem event. */
+ static void audit_update_watch(struct audit_parent *parent,
+ 			       const struct qstr *dname, dev_t dev,
+@@ -250,6 +268,7 @@ static void audit_update_watch(struct audit_parent *parent,
+ 	struct audit_watch *owatch, *nwatch, *nextw;
+ 	struct audit_krule *r, *nextr;
+ 	struct audit_entry *oentry, *nentry;
++	LIST_HEAD(exe_rules);
+ 
+ 	mutex_lock(&audit_filter_mutex);
+ 	/* Run all of the watches on this parent looking for the one that
+@@ -303,9 +322,9 @@ static void audit_update_watch(struct audit_parent *parent,
+ 					     &nentry->rule.list);
+ 			}
+ 			if (oentry->rule.exe)
+-				audit_remove_mark(oentry->rule.exe);
+-
+-			call_rcu(&oentry->rcu, audit_free_rule_rcu);
++				list_add(&oentry->rule.rlist, &exe_rules);
++			else
++				call_rcu(&oentry->rcu, audit_free_rule_rcu);
+ 		}
+ 
+ 		audit_remove_watch(owatch);
+@@ -316,6 +335,7 @@ static void audit_update_watch(struct audit_parent *parent,
+ 
+ add_watch_to_parent:
+ 	list_add(&nwatch->wlist, &parent->watches);
++	audit_free_exe_rules(&exe_rules);
+ 	mutex_unlock(&audit_filter_mutex);
+ 	return;
+ }
+@@ -326,22 +346,25 @@ static void audit_remove_parent_watches(struct audit_parent *parent)
+ 	struct audit_watch *w, *nextw;
+ 	struct audit_krule *r, *nextr;
+ 	struct audit_entry *e;
++	LIST_HEAD(exe_rules);
+ 
+ 	mutex_lock(&audit_filter_mutex);
+ 	list_for_each_entry_safe(w, nextw, &parent->watches, wlist) {
+ 		list_for_each_entry_safe(r, nextr, &w->rules, rlist) {
+ 			e = container_of(r, struct audit_entry, rule);
+ 			audit_watch_log_rule_change(r, w, "remove_rule");
+-			if (e->rule.exe)
+-				audit_remove_mark(e->rule.exe);
+ 			list_del(&r->rlist);
+ 			list_del(&r->list);
+ 			list_del_rcu(&e->list);
+ 			audit_rule_unaccount(r);
+-			call_rcu(&e->rcu, audit_free_rule_rcu);
++			if (e->rule.exe)
++				list_add(&r->rlist, &exe_rules);
++			else
++				call_rcu(&e->rcu, audit_free_rule_rcu);
+ 		}
+ 		audit_remove_watch(w);
+ 	}
++	audit_free_exe_rules(&exe_rules);
+ 	mutex_unlock(&audit_filter_mutex);
+ 
+ 	fsnotify_destroy_mark(&parent->mark, audit_watch_group);
+diff --git a/kernel/auditfilter.c b/kernel/auditfilter.c
+index cf91ba6f3617b..0eaeae9fff7ab 100644
+--- a/kernel/auditfilter.c
++++ b/kernel/auditfilter.c
+@@ -1403,7 +1403,7 @@ int audit_filter(int msgtype, unsigned int listtype)
+ 	return ret;
+ }
+ 
+-static int update_lsm_rule(struct audit_krule *r)
++static int update_lsm_rule(struct audit_krule *r, struct list_head *exe_rules)
+ {
+ 	struct audit_entry *entry = container_of(r, struct audit_entry, rule);
+ 	struct audit_entry *nentry;
+@@ -1413,8 +1413,6 @@ static int update_lsm_rule(struct audit_krule *r)
+ 		return 0;
+ 
+ 	nentry = audit_dupe_rule(r, NULL);
+-	if (entry->rule.exe)
+-		audit_remove_mark(entry->rule.exe);
+ 	if (IS_ERR(nentry)) {
+ 		/* save the first error encountered for the
+ 		 * return value */
+@@ -1431,7 +1429,10 @@ static int update_lsm_rule(struct audit_krule *r)
+ 		list_replace_rcu(&entry->list, &nentry->list);
+ 		list_replace(&r->list, &nentry->rule.list);
+ 	}
+-	call_rcu(&entry->rcu, audit_free_rule_rcu);
++	if (entry->rule.exe)
++		list_add(&r->list, exe_rules);
++	else
++		call_rcu(&entry->rcu, audit_free_rule_rcu);
+ 
+ 	return err;
+ }
+@@ -1444,6 +1445,7 @@ static int update_lsm_rule(struct audit_krule *r)
+ int audit_update_lsm_rules(void)
+ {
+ 	struct audit_krule *r, *n;
++	LIST_HEAD(exe_rules);
+ 	int i, err = 0;
+ 
+ 	/* audit_filter_mutex synchronizes the writers */
+@@ -1451,11 +1453,23 @@ int audit_update_lsm_rules(void)
+ 
+ 	for (i = 0; i < AUDIT_NR_FILTERS; i++) {
+ 		list_for_each_entry_safe(r, n, &audit_rules_list[i], list) {
+-			int res = update_lsm_rule(r);
++			int res = update_lsm_rule(r, &exe_rules);
+ 			if (!err)
+ 				err = res;
+ 		}
+ 	}
++
++	if (!list_empty(&exe_rules)) {
++		synchronize_rcu();
++		list_for_each_entry_safe(r, n, &exe_rules, list) {
++			struct audit_entry *entry;
++
++			entry = container_of(r, struct audit_entry, rule);
++			list_del_init(&r->list);
++			audit_remove_mark(entry->rule.exe);
++			call_rcu(&entry->rcu, audit_free_rule_rcu);
++		}
++	}
+ 	mutex_unlock(&audit_filter_mutex);
+ 
+ 	return err;
 -- 
-2.43.0
+2.47.3
 
