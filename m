@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.251.196.230
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796622865;
-	b=PCdwNfzxRGjhWjMtU7mXMNdtnXRHfPgv2rQoKGF5iZX1/sIshto2t+zRfoaEHQF64V09
-	 PICAi7sAkIuovUPrXB8pe+FK94U0JhDwmQnwEuo3heAFlHUp6M3M2BM5SKQOYs/dGrFyb
-	 fbdX+ieVEvE9vFTeMmEuDgJ4QuhyPKCso9M2h9CQrVobdg+J0QKBRIU0RLA9s6bsZLj0n
-	 U2PRFRJ1nFoB9BkJ6FEyKXQ/243pCxOC51yjms1W+rag9PFTHui3kW4YRz2giAiGYKOGD
-	 sM3yGTXqINZ2nS6wj0+TUFtdRNVWEHKzNsqwANIWvoyIWFn+j63PPxogfCO7BZOQJLQ==
+	t=1796622985;
+	b=WWerQGscYIes58WtUiz6GELx08zrcvc2PEmmjZl+84aaR62PW13a+MjNPsZ4awrRomrZ
+	 OKMXgMITm8Mk9pnlH4wOvxDq8ix2SoQjZcvQm98WftQOz40lkKY5zW62+rn6/B0S1glhc
+	 BkzJ16dXQRm2rWXbMXq14B+5OQQc8WXKwYK5tSpsG8W6SC976sxjrhm1A2exO71V3r02r
+	 FHzD0YsOfAb00teYG1Z6o8imS4xRhNeWy1DB49OqKVJnyFAXmHoLAflN+3DG64EOXO+OT
+	 jgLAKU83A23KG/gAsizlM5l2C8b1Tt99i0/jjsTQtElxYF6XGYeqEL88QfnKguo682w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622865;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 Received:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:x-tm-snts-smtp:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-MAIL;
-	bh=63nBxfOyXXgQVSzQc8GNZWvjjuAN1WT2u1P8a+m54Ow=;
-	b=DogDSZkJayPs8dLFhMM6jH4wVX0ZU9h/Wo3R1enzpdqQ5DXu8+tL42KcnulJ4cDU3e/C
-	 1kMD+NS0m+udST6YxpZ/eHu4V6bsiOCHdz/Y/buv3SFAMT/AcSozjEBlrenoyt7S3Uzhg
-	 zwQBz0XjC3wQCtG+wwk0UJGmqZNv3jYiK34CwWjb+eGo5PU2v0ela7JI1/dfP06DaGQU3
-	 wwadOcq6qbh9DBxNdrxz5qExln96IbjUD6V2Hkj7DhZWBLlR2x6Gqq0sqTDsjCvT4kUm4
-	 C2vCkwEEAYpViyHmrbT6qgdzlEelTHqY0yBMudLw4negDhX49s0FYsoOe9JM4Nq5zYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622985;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=5y/o1N9M/kelDmiE82iMvff3RUHOgJid5ReoMKaFTxg=;
+	b=nb404b/WvwDx49Hkkr6rqkpGZdHWBnQ1eCLC+kB06qiQ8ZbJ54QLp/M7EevhwQRXOVfp
+	 3+yrGaCljpj+qFTeVXBTdC3cZU41L27gfZCWmJ5zJnvI5rC6EZURX9vtet9IynM0Wi0nI
+	 hl5+PvTqpcZLzdCaXMPWzzQycEYnRZAnQ2Ert77psxWSy4TZxkm9LifoApLMN6/aNBgrF
+	 M1/s6uZxuBos5uUPRbNIcA3FzcBFVx8ieNglTNyWRI/7q9LMlicIPMMRfXU8f+52Wq73g
+	 fu1ZZqowGBvpy8Oc/8Edo/SbGQJ2U6y48loL35IqdYsqzGohApLdRyUvfWrB4SZI52Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ite.com.tw;
-	spf=pass smtp.mailfrom=ite.com.tw;
-	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b="b/J/UYzf";
-	arc=none smtp.remote-ip=60.251.196.230
-Received: from ironport.ite.com.tw (itemail.ite.com.tw [60.251.196.230])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=FJHlXNwY;
+	arc=none smtp.remote-ip=67.231.156.173
+Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29BC5606A31D;
-	Mon,  7 Dec 2026 05:54:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29BC5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BE5606A31D;
+	Mon,  7 Dec 2026 05:56:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3BE5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=b/J/UYzf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=ite.com.tw; s=dkim;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=63nBxfOyXXgQVSzQc8GNZWvjjuAN1WT2u1P8a+m54Ow=;
-  b=b/J/UYzfbkl/Z2u/a5rhxwlBuzgXqnjwZWXb9y1JMlifdFFvS5p2Ort8
-   +n0NGM/WEq8wbQSi18DqZC9pJP+J1M5ARPXxKbtoF2oCeVcDrjhfawuqv
-   yljagaCI4sTinGKzodnHcezFWrxX7gOELLV6Hta1ZAYXpaMOiNKe7bT2r
-   4oX0f09URwfBzFv4M+N8zrria7bmZT3iSlapBfcSOyVCiCzQn/iq+MHl1
-   OBp45mTkhQKUBjoJR0uDoX26lOZE+MMUIsgkml3Q1EOBK0jIlQpP8Z3Zq
-   K53lA9IyZUSzBSXk214iBhK3INJn/kQV0mWsW71lvrSMaiOu5U+eZxsSo
-   A==;
-X-CSE-ConnectionGUID: YAGBJAKjT0al2D4AETvqFg==
-X-CSE-MsgGUID: sso26p4EThi5RHLXApjjFg==
-Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
-  by ironport.ite.com.tw with ESMTP; 07 Dec 2026 13:54:13 +0800
-Received: from hscmail1.internal.ite.com.tw (HSCMAIL1.internal.ite.com.tw [192.168.35.58])
-	by mse.ite.com.tw with ESMTP id 6B75s7AJ092852;
-	Mon, 7 Dec 2026 13:54:07 +0800 (+08)
-	(envelope-from amber.kao@ite.com.tw)
-Received: from HSCMAIL1.internal.ite.com.tw (192.168.35.58) by
- HSCMAIL1.internal.ite.com.tw (192.168.35.58) with Microsoft SMTP Server
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=FJHlXNwY
+Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B73STLJ1345063;
+	Sun, 6 Dec 2026 21:56:07 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pfpt0220; bh=5y/o1N9M/kelDmiE82iMvff3R
+	UHOgJid5ReoMKaFTxg=; b=FJHlXNwYFeiu4BI5qdVfooHSyOu/0z6psBhp3tqqp
+	97is974KkCg/bnMclpR6PefTE1UPSkVlziZrcMMqFDKd24ALlCaza15HD6KTt6H/
+	3WiaV85aN5npQjYHcSYpi5prVcA+5jZeTzgljoDS4O7apSU3/rj4whGgP09nA9qi
+	MTpYmVfZjs+Y2tqed1b43DTIirGL3FLALeSL7PpWLRn+hSYopHCtLSDWfkh/Vhy9
+	0uMhkV/wUbIh4SQ8zEkMQ7TRVQXQoVo1nE8HszxpBXT6ctcVHaTlUeMVHQXXhum7
+	Mjtx4KnDB9DGixEDIqYhRXo5OOD1FSnxLUnyZuwlSyGDw==
+Received: from dc5-exch05.marvell.com ([199.233.59.128])
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jdkbmrfp9-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 06 Dec 2026 21:56:06 -0800 (PST)
+Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
+ DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 13:54:07 +0800
-Received: from HSCMAIL1.internal.ite.com.tw ([fe80::d4ad:7d1f:bb56:79ee]) by
- HSCMAIL1.internal.ite.com.tw ([fe80::d4ad:7d1f:bb56:79ee%6]) with mapi id
- 15.02.2562.057; Mon, 7 Dec 2026 13:54:07 +0800
-From: <amber.kao@ite.com.tw>
-To: <krzk@kernel.org>, <ite_pd@ite.com.tw>
-CC: <jeson.yang@ite.com.tw>, <Yaode.Fang@ite.com.tw>,
-        <gregkh@linuxfoundation.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
-        <conor+dt@kernel.org>, <heikki.krogerus@linux.intel.com>,
-        <linux-usb@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ 15.2.2562.17; Sun, 6 Dec 2026 21:56:05 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
+ (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Sun, 6 Dec 2026 21:56:05 -0800
+Received: from rkannoth-OptiPlex-7090 (unknown [10.28.36.165])
+	by maili.marvell.com (Postfix) with SMTP id 14C7B3F7040;
+	Sun,  6 Dec 2026 21:56:01 -0800 (PST)
+Date: Mon, 7 Dec 2026 11:26:00 +0530
+From: Ratheesh Kannoth <rkannoth@marvell.com>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+CC: <sgoutham@marvell.com>, <gakula@marvell.com>, <sbhatta@marvell.com>,
+        <bbhushan2@marvell.com>, <andrew+netdev@lunn.ch>,
+        <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+        <pabeni@redhat.com>, <netdev@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v4 3/4] dt-bindings: usb: ite,it8851: Add Amber Kao as
- maintainer
-Thread-Topic: [PATCH v4 3/4] dt-bindings: usb: ite,it8851: Add Amber Kao as
- maintainer
-Thread-Index: AQHdg7saoql2UnWngEOLXhnaxrFnNbdQdhGAgACXRwA=
-Date: Mon, 7 Dec 2026 05:54:07 +0000
-Message-ID: <d7a9f35204834949a761b4b3fa3af3f7@ite.com.tw>
-References: <20261204-ucsi-itepd-it527x-v4-0-0aa4ee23c790@ite.com.tw>
- <20261204-ucsi-itepd-it527x-v4-3-0aa4ee23c790@ite.com.tw>
- <20261207-bouncy-prodigious-lynx-fd5661@quoll>
-In-Reply-To: <20261207-bouncy-prodigious-lynx-fd5661@quoll>
-Accept-Language: en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-tm-snts-smtp: AD0BB79F28F0EFB04C8912BEFD2173BC51BAA65DD99E1D27CD1F4923BB66D5E22002:8
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Subject: Re: [PATCH net] octeontx2-pf: Fix potential SQ buffer leaks on
+ allocation failure
+Message-ID: <axZKcF28vTqIr31m@rkannoth-OptiPlex-7090>
+References: <20261204130235.2418526-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,13 +83,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MAIL:mse.ite.com.tw 6B75s7AJ092852
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261204130235.2418526-1-liguangshuo@mail.sdu.edu.cn>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMyBTYWx0ZWRfX1Pr60/qXg68G
+ QLqFv/IybjX2BRgA4w6JvO7m+aI5YA9sW4GlvOc8+IZfsK5970UqKNwjNxiFXWrCb9QX1IFSiJv
+ gM3HOf1N0M2vZUGbzc6KH8O01ltTC++jEN8jH1ScEcwy9AOyHiLluQEhAPQdyfminsvlyIQ3CKb
+ oZB99V539cbRsTWn7xLfyM2TFjNaWAKya2BAmPtPQfgGWvbBOgObt8aA4MIISAZ7vR2q6nWIxjA
+ WnPa2uPqGnGxoi91hNUwwERTm46pko4TVof3mjyzqPPmBjukQVWjyyBXB65nEK6TTikrXEEqNWE
+ IABaK5T7lZPbQhegpMmnkFLl050+VxbD1Z2K1g1NwqEJAnaXadUjpTGtK9bomIVDHvscE9/96rG
+ uTJnfzf28GijkYo9968vZOVRKIKKN6CmlkUrpESzC/WZMB6dX3niqER0aVHcyg3PK+W/Rp6WBcZ
+ iXBU3JXa+5PrN60JLvw==
+X-Proofpoint-ORIG-GUID: vMF3gx4dmHgw-djL3HzdYUZQGHREF-Pn
+X-Authority-Analysis: v=2.4 cv=MonHeGae c=1 sm=1 tr=0 ts=6b164a76 cx=c_pps
+ a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=l0iWHRpgs5sLHlkKQ1IR:22 a=QXcCYyLzdtTjyudCfB6f:22 a=X6WDQYxAEMkcQEeh3_sA:9
+ a=CjuIK1q_8ugA:10 a=wU6CqTgRoXS9cGK_lSIY:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMyBTYWx0ZWRfX0PzEXxg60gzX
+ 8ceyhR+FALn3L7lIRdr6J6KFOwhB5+Dn7nYhuPXs6yAdbcD4Yu8GXosUl/AIEQb7qyI/f90clzD
+ pRInodKvbKqhtubfCq+N4f2LqQX3JXM=
+X-Proofpoint-GUID: vMF3gx4dmHgw-djL3HzdYUZQGHREF-Pn
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
 
-SGkgS3J6eXN6dG9mLA0KDQpPbiBGcmksIERlYyAwNCwgMjAyNiwgS3J6eXN6dG9mIEtvemxvd3Nr
-aSB3cm90ZToNCj4gT2RkIGVtYWlsLiBEbyB5b3UgcmVhbGx5IGhhdmUgbmFtZWQgaW5ib3ggYW1i
-ZXIua2FvIGFuZCBpdGVfcGQ/IFdoeSBub3QNCj4gdXNpbmcgdGhlIGZpcnN0IGhlcmU/DQoNClRo
-YW5rcyBmb3IgcG9pbnRpbmcgdGhpcyBvdXQuIFBhdGNoIDQvNCBoYXMgdGhlIHNhbWUgaXNzdWUs
-IHNvIEknbGwNCmRyb3AgYm90aCAzLzQgYW5kIDQvNCBmcm9tIHRoaXMgc2VyaWVzIGFuZCBzZW5k
-IHRoZW0gc2VwYXJhdGVseSBsYXRlci4NCg0KR3JlZywgcGF0Y2hlcyAxLzQgYW5kIDIvNCBkbyBu
-b3QgZGVwZW5kIG9uIHRoZW0sIHNvIHBsZWFzZSBhcHBseSBvbmx5DQoxLzQgYW5kIDIvNCBpZiB0
-aGV5IGxvb2sgZmluZSB0byB5b3UuDQoNCkJlc3QgcmVnYXJkcywNCkFtYmVyDQo=
+On 2026-12-04 at 18:32:35, Guangshuo Li (liguangshuo@mail.sdu.edu.cn) wrote:
+> SQ aura setup can fail after allocating buffer pointer arrays and
+> buffers for earlier queues. Its caller takes the RQ cleanup path and
+> does not release these SQ allocations.
+>
+> Free the recorded SQ buffers and their arrays before returning the
+> allocation error. Leave aura and pool teardown to the existing caller.
+>
+> This issue was found by our static analysis tool under development.
+>
+> Fixes: caa2da34fd25 ("octeontx2-pf: Initialize and config queues")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> ---
+>  drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> index b11389a841d1..caccc3b2878f 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> @@ -1610,6 +1610,14 @@ int otx2_sq_aura_pool_init(struct otx2_nic *pfvf)
+>  	}
+>
+>  err_mem:
+> +	if (err) {
+> +		otx2_sq_free_sqbs(pfvf);
+> +		for (qidx = 0; qidx < hw->non_qos_queues; qidx++) {
+> +			sq = &qset->sq[qidx];
+> +			kfree(sq->sqb_ptrs);
+> +			sq->sqb_ptrs = NULL;
+We need to handle this at "fail:" label, right ? (for allocated ones).
+
+> +		}
+> +	}
+>  	return err ? -ENOMEM : 0;
+>
+>  fail:
+>
+> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
