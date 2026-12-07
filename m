@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679488;
-	b=MUJioLdU7ToiMKz6CPL/RyQaSnZ4uNxkh+MpEXgWbENUtOGzSFVOVOzQZ2eBRf4CsI1P
-	 lnxNyp2oEfS/Nx3kyFbK3HZxHCoqm0jdnrRRzOPJgwcYODUDgGZirfgVP4obI/ehvR14+
-	 msXX/PyJK4C4cIJs8YLd+XmDa1tgZ0vvnHutFabf8ZZO9HrWfWpK52xzPIbcKtgMQeRhk
-	 6uvSbcZFVwf5bqxZHOn9hkOqHzXZ1F4LyDRMCRCZuFDnK2ydDfF+AtcHF4sszwN3op+5X
-	 4BWYJxOzqFoNpTRjbn6jrV+eFX/tAlV9fR3DfapuP6Bf52LlVymqV9fGzx8WZ1xBaOQ==
+	t=1796679502;
+	b=VXPafzpeKyUS5kyWGvSpamcK8Y/QAbJRC+MPTAnJEsyfVEyvOPLux5DmaBbUlhHOVC2a
+	 uNblYgWV7wPNWCrY44AmrVzaxnTTM9knlk3shJJfvASuCxdSsnxM+FuU9WdDWf3rVxhl4
+	 6JowY1m/1vThnhG/AZVm+IvxqsED38ZF5thWCpAtfj6niB/oEkh1pKBNQHKC/wezSqFK/
+	 W3nYTHQMej3peJugtT2IdtCoWrm7DizCt/4aBlrhN9BJ3bFMvOThiPfuZpBE3B1DxEYSD
+	 SMY8pM0DNbT8J3A6yzgViO218vh1qlJ0rP4uanLog1tcEODtR3mZmHiTrlnrleXDw9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679502;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0W9XJ8wqV1/wfhh9bmfn3Rmhmh5SMi9NevkmQaM5nOY=;
-	b=BYIVaufitjWrgs4prGzphIEAdPI2Ptt6hHuOhZQrluQEaHRIc8YyehwXd6NUP9dsiwcr
-	 MQ+3iIVyQEM8xdvCc9JqQqa02mYXtQ20Zd5T0JxopvRaTWUuSxHj3wJ3RFaPcQ4Q5JJoW
-	 KwvPSVEW2QKGJm2AJ1KHnCiDy+cfRbxP75Ncfix6FODptUj56kiN1QuIIJ1MSPMq3hR4p
-	 kGxnMPUO0t6YKvWItz3hdNiNxXtc3OCBB6U9rlxXCxqi7oBeJdoaQw/002zXbqkHDFrLu
-	 j6w2p6DZyi1j1Mi8Kd745KElZ4enzzjL/1U5ZSVHG+Mt12eq1brjR7hMR7VvECHssHA==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8w6fZyAPSsQvLNrgR/i/J5TwvXNFZO3C0FFmsJAyMJI=;
+	b=NB/QGg1a4krsUqJSfbgL8UoxNhSsbfBE3SvmkazTa6HCXKZdtmCSq9OV7f6JySRdoNp7
+	 harfIof/K+FPKHCt2HaeEP5ANuhMrbweVgMN++RQtcRFVU8vWZQMXH5LejObvZOBhE0Oy
+	 O0qhzHRD4UevGOez/+5kKmVEZZHQhfWLoiI/px8J7Ob/MTFUU3fwVeHo9v9oZlAjRcWBF
+	 wyZdzV/9MM1WgV34cGTw9cKeURojz/h51MR3YAHmlVKZW4X0SbnLkWfVBBFY4TQfRFBew
+	 URDUkNM5Njn1iQlVoZBcjCnw+xzeuzIEmMQtunKymGa3D2nOcW90BWbrUAYTSJHd3pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JxjQ7+dl;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="IufD/dqd";
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07E9606A31D;
-	Mon,  7 Dec 2026 21:38:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07E9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69E5606A31D;
+	Mon,  7 Dec 2026 21:38:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D69E5606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JxjQ7+dl
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IufD/dqd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796679487; x=1828215487;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=0W9XJ8wqV1/wfhh9bmfn3Rmhmh5SMi9NevkmQaM5nOY=;
-  b=JxjQ7+dl3hzgwR37/ahH52Rc7f4OcfH0vcDcJ+qQMcq6/fpGRxCWo88M
-   wESrfkc/xSLK9cmlYIrzwQ1QHn2tk1mXB2ic2hmA5e+soJMabH3mSIfgv
-   +vDyE8bYc4+4MpR7h1fbisjUJXscdkseotx7Pr3rM7NaSKbMUrUdHey43
-   5dlAijHvRKrTIjgfC8dwldUX7A16IEfrMCeHIpS0GPvfJoFOvCGHyX9al
-   d4oMprzlvunsD2hwgFucAFJNwpdkOxWGpuASoAEeUJXBQZ1BXMgO7l4fv
-   KJU1MsOTg6dB5gZrSfXvMSpl8nbmxhNegdeB8t5LEEhGMWMXQqu52Vk/+
-   g==;
-X-CSE-ConnectionGUID: Py5/jHRUQ0uqwh/HrV7QWw==
-X-CSE-MsgGUID: mzX9rhilQRufiv8L8v4HzA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5617849"
+  t=1796679502; x=1828215502;
+  h=from:to:subject:date:message-id:in-reply-to:references:
+   mime-version:content-transfer-encoding;
+  bh=8w6fZyAPSsQvLNrgR/i/J5TwvXNFZO3C0FFmsJAyMJI=;
+  b=IufD/dqdkPO0CKFF8w1Kkp4MQ4uoUXv9KIxNz2NkZYIYzM3R7uaWISzt
+   ViZPsF5FsfXkuMLCWBSvjHLHgPVmUg7NQS0M+Dxa2uK6ZKBJHzBLcYoYs
+   0RbMvkX6tCAXHYNvNU3FI8jzMFLSmOTywKdNYktVIKl3DFtjTTJpoFK/L
+   jULZmAH7qph+Fwinj3qbrgz3lVrBAlBPg3tVkQ2doDFrgcB0b4wSJ07RM
+   4N53Uyp3tesRyzseDkJVAGzRKXb+piCAKAWONYjltunc98fCPex5D8MRd
+   KWnWhxXH0HX6p9LNj/eCtkCNQ7yYKp+ZYleae6u3BbWA3rLSdoOz2PNS7
+   A==;
+X-CSE-ConnectionGUID: LuStdTXPTHGoOT0Yeo8o1g==
+X-CSE-MsgGUID: PLu1qhGHSaqaP+9Mqk336w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5547228"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5617849"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:07 -0800
-X-CSE-ConnectionGUID: OWuis2o4ToaFmLbKPk5CBw==
-X-CSE-MsgGUID: h5WFmvY3SCeUVhWrR0jjTw==
+   d="scan'208";a="5547228"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:22 -0800
+X-CSE-ConnectionGUID: 5YTEETIgSwSY2TQUfkNGOw==
+X-CSE-MsgGUID: y3PH8jUDQgO6AvYcxf+fvA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14946060"
+   d="scan'208";a="15057583"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.41])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:04 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:19 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
 	linux-pci@vger.kernel.org,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 1/7] PCI: Fix double counted I/O size in optional I/O window sizing
-Date: Mon,  7 Dec 2026 23:37:40 +0200
-Message-ID: <20261207213748.2954-2-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH 3/7] PCI: Don't log disabling an already disabled bridge window
+Date: Mon,  7 Dec 2026 23:37:42 +0200
+Message-ID: <20261207213748.2954-4-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
 References: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
@@ -85,35 +84,37 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pbus_size_io() accumulates the sizes of I/O resources of at least 1k
-into size1 and passes it to calculate_iosize(). The optional size
-calculation reuses size1, but size1 is overwritten with size0 before the
-calculation. As size0 already includes all I/O resources, the I/O
-resources smaller than 1k are counted twice and the optional size of
-the I/O window ends up too large.
+pci_read_bridge_io() and the MMIO counterparts initialize a bridge window
+that is disabled in hardware with resource_set_range(res, 0, 0) and
+IORESOURCE_DISABLED, which leaves res->end at -1. The check in
+pbus_disable_unused_window() sees a non-zero end and logs "disabling
+bridge window ... (unused)" for such windows even though they are already
+disabled and have zero size. A window that stays unused over repeated
+sizing passes keeps its non-zero range, so it is also logged again by each
+pass.
 
-Remove the assignment as size1 only matters when the optional size is
-calculated.
+Log only windows that have a non-zero size and are not already disabled.
 
-Fixes: a55bf64b30e4 ("PCI: Simplify size1 assignment logic")
+Fixes: 8278c6914306 ("PCI: Preserve bridge window resource type flags")
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Cc: stable@vger.kernel.org
 ---
- drivers/pci/setup-bus.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/pci/setup-bus.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index ed16ef7c26fa..272d43b96022 100644
+index 536819e19062..65fd7def4beb 100644
 --- a/drivers/pci/setup-bus.c
 +++ b/drivers/pci/setup-bus.c
-@@ -1119,7 +1119,6 @@ static void pbus_size_io(struct pci_bus *bus, resource_size_t add_size,
- 	if (size0)
- 		b_res->flags &= ~IORESOURCE_DISABLED;
- 
--	size1 = size0;
- 	if (realloc_head && (add_size > 0 || children_add_size > 0)) {
- 		size1 = calculate_iosize(size, 0, size1, add_size,
- 					 children_add_size, resource_size(b_res),
+@@ -1059,7 +1059,8 @@ resource_size_t pci_min_window_alignment(struct pci_bus *bus, unsigned long type
+ static void pbus_disable_unused_window(struct pci_bus *bus,
+ 				       struct resource *b_res)
+ {
+-	if (bus->self && (b_res->start || b_res->end)) {
++	if (bus->self && resource_size(b_res) &&
++	    !(b_res->flags & IORESOURCE_DISABLED)) {
+ 		pci_info(bus->self, "disabling bridge window %pR to %pR (unused)\n",
+ 			 b_res, &bus->busn_res);
+ 	}
 -- 
 2.47.3
 
