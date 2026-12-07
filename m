@@ -1,59 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671215;
-	b=taErHUEzcRal7Vj50oZzOD7Nsv9pUwOqpwZjBoloacDJqCoeiRfhLsHry0BjW0k8SiQy
-	 NqzqyFf8CCw8H4W3e794L6KNVMVmLozE6gEK6oqax+Iec43LQ9HsG8OI2yosb8srnh4mX
-	 6qHumLGoPD/OB7f2zVTIsehvq3OVgL4YMO1VNe1dGPQjUl7al05vkVNiCdXBj2/0ioaTy
-	 oMqWziqz93sCQBVgwGmRG1xi0FOf9u3W+mnJBB4dCVERqP1dNAvWIohZPQ/duYG4WOQoX
-	 f7hOOX2bHeDN0XsOjJLOACsyPFFBSPIePAOvf+NrfJPR4T73WA4wBFT0P1irtxin8cg==
+	t=1796671223;
+	b=WhUH4nn78N+EL9/2xr3oQX1QYM8Cth8SD5C46hv6lAboX1oRJyiyYaOtTqKxHnOQS+q4
+	 GWmC8qakPtvGbzPwv6Csj8G5FNHA9/n9zRRNMSXg+s2CoKOO3ZbcEQIVoM4OHM4dK3zMk
+	 UqxWrVNWWg1R4NnCgo3ZJ6/u2/CJyV1uQ1xKQBfuA4knTLbXACqFSncaUVG/pj2OSoIvH
+	 2Rf8KQAPw/WqT9gEF0U+BIbSw/bLyzyrm8XvSav9sAC2z9oIR7bvNNI/x61ksbJuOZbrl
+	 MqPU4XpxjcJhhHE9ey2Fqa0NQiNuMnMSgVG5KVZNPABLE3xxICaXXgyS1VpJqpWiEfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671215;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zkE4Vi/nc5pMUjCWG2PSE3Rsd0SQLbJI2CGUNz/01e0=;
-	b=ya8ciHej4L1CLYFo7F3rd14G8hakl3rl/DX3a/UZT/cbTu7/fZlO/x/JAN821pDDKVHm
-	 rhqKnPPKgVGdQaA1t2VsaPdMpos/tMiybCaYFqQ+ALqBH/HuETZz1cbKeHWajjr1ZKhS1
-	 7gwQ4Fnq5V/bfeDbxQLyO1LX5mA0cWPad3J9e2dLggzgPqm1EHvEGx7+HiWJmmUtFEGFj
-	 qLHv0ruG4y8lnRwJ3dfZF/MCvBGwwGAF0HQg8vSO8m1G389YrpJWUik0NHnBSJYQDY7+t
-	 HbmBCDU++vOfjQ3v2g8O16kyVI8/EKrxj15iU36peHXzOm3PYA0TZmrMGImqQ4QBI6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671223;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=8F5ofoIr23qFV8dOKHnheE99WBcPRtkAPUv3+MEJwVs=;
+	b=vr05YUaDoHfbFn/1UdXMi0dsmTw65e5TP2KrIkVXAdGmXONjmi5rpfF9T9ijV8M5vP1t
+	 KBBQcZBRu5zlIUgAMJaynE8ak5A/5NNgzfbtt5NciHgm1hJX2qF5MxTKgfrx8zVaE7f+M
+	 wBzQiFb/dHmO6Zo8ghIyyb93SnaLvvT93v+0Nkv3OU9KP2TldwFvxG5OSfjbfw3KeQmOr
+	 WtT5/tVEpwqVV/djTbkTzoLeNDMM51s44mBIEYw4LsaAGUuUEzvYrOg5r4l7NOHIHLqPV
+	 GVBhmqGrJS6Ij5QXVhYrspMUK8tFMQcFiW1KLUsbU+roPa5w2KBAAGeKg1Csf8k9/rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pd47g2JX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFF5606A31D;
-	Mon,  7 Dec 2026 19:20:15 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Cgjyl91I;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31E65606A330;
+	Mon,  7 Dec 2026 19:20:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E65606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pd47g2JX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 122E41F00A07;
-	Mon,  7 Dec 2026 19:20:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671215;
-	bh=zkE4Vi/nc5pMUjCWG2PSE3Rsd0SQLbJI2CGUNz/01e0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pd47g2JXwRd/cubW5bPfWwGL30NMJpTPFHjxS9ydgVOiBXXV7eqPsn077xU/eS882
-	 IoAl3ePvtjDjd9EhyEBUKIWIw7xUyEb++6Yr2kwAITYo6KT80XO7CjJ7MTNg1lm/jm
-	 ctb9SHZS/fjnKFcu0ALTtWoa6xfaZ8wLs4RAuc/vW9BmiTnR/imYvZQMmVvYIhbWPg
-	 g0wTwgRDgUDmtVGhYQ4eSDvXQZsdItoKVUeH+Oa0yArnrqtfTwPEchuiTXnBPWRTTv
-	 0NltKVSymmOqJJrtJwe++Vr7YTO3f1qxbW6VW6RwHKTycI6sbND5VqHvmoZZTdX1Pe
-	 eSi7NIHeIp8Hw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Tony Luck <tony.luck@intel.com>,
-	linux-edac@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 10/14] EDAC/versalnet: Avoid NULL cdx->rpdev dereference in mcdi_request()
-Date: Mon,  7 Dec 2026 19:17:22 +0000
-Message-ID: <20261207191843.1919506-11-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261207191843.1919506-1-lee@kernel.org>
-References: <20261207191843.1919506-1-lee@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Cgjyl91I
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6916D1476;
+	Mon,  7 Dec 2026 11:20:19 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 36D563F7B4;
+	Mon,  7 Dec 2026 11:20:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796671222; bh=C2Na7JjOtDkXuXgxagsvCTrPuMwv5KnjwkRVnil5V/c=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Cgjyl91IwrTxfxCDcQisaT3qsPLWtZhFVf6Fb0NcV4RKejqNIvxvqyVDESNIWfmcE
+	 HbcRzyTVo7bNUvItEPx9vrYxwM4mZDUmpIMh3kLNv8UCY2yUYQb/i212XRaW7H4eGU
+	 6heHTOzdwNETo+x+l3CN0BQYDUtgx+sbr32j6r8g=
+Message-ID: <745926e2-3a17-4695-9590-b1c94095f273@arm.com>
+Date: Mon, 7 Dec 2026 19:20:13 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,38 +53,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 03/16] dma-shared-buf: Add dma_shared_buf_iommu_map()
+To: Alistair Popple <apopple@nvidia.com>,
+ Karol Wachowski <karol.wachowski@linux.intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Alex Williamson <alex@shazbot.org>, Kevin Tian <kevin.tian@intel.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-hardening@vger.kernel.org, kvm@vger.kernel.org, iommu@lists.linux.dev,
+ Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>,
+ Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com,
+ Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling
+ <felix.kuehling@amd.com>, jhubbard@nvidia.com,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
+References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
+ <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-3-b672717c7fc9@nvidia.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-3-b672717c7fc9@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-setup_mcdi() allocates amd_mcdi with kzalloc_obj() and sets
-amd_mcdi->ept, but never populates amd_mcdi->rpdev.  If rpmsg_send()
-fails inside mcdi_request(), dev_err(&cdx->rpdev->dev, ...) dereferences
-a NULL cdx->rpdev pointer.
+On 01/12/2026 7:06 am, Alistair Popple wrote:
+> dma_shared_buf_map() maps a dma_shared_buf for a device through the DMA
+> API. However a caller such as iommufd manages IOMMU domains itself and
+> has no device to map for. It needs the memory a dma_shared_buf describes
+> programmed into a domain at an IOVA of its choosing.
+> 
+> Add dma_shared_buf_iommu_map() to map a window of a dma_shared_buf into
+> an IOMMU domain. The window is mapped IOMMU_MMIO when the dma_shared_buf
+> has a p2pdma provider. Nothing is left mapped if it fails. There is no
+> matching unmap function as nothing is kept for the mapping, so the
+> caller undoes it with iommu_unmap().
 
-Use edac_printk() in mcdi_request() instead of dereferencing
-cdx->rpdev, avoiding both the NULL pointer dereference and any lifetime
-dependency on the RPMsg device during removal.
+It would probably be worth making the guts of this into a general IOMMU 
+API function to map an array of phys_vec, much like iommu_map_sg(). We 
+already have a couple of other places that call iommu_map() in a loop 
+over an array of addresses that should be easy enough to convert to 
+phys_vecs to benefit.
 
-Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
-Closes: https://sashiko.dev/#/bug/linux-15d57e34-8abb-40c3-8cd6-ffd6ade86012
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/edac/versalnet_edac.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks,
+Robin.
 
-diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-index 0ae896eff719..6f2ade444019 100644
---- a/drivers/edac/versalnet_edac.c
-+++ b/drivers/edac/versalnet_edac.c
-@@ -531,7 +531,7 @@ static void mcdi_request(struct cdx_mcdi *cdx,
- 
- 	ret = rpmsg_send(cdx->ept, send_buf, hdr_len + sdu_len);
- 	if (ret)
--		dev_err(&cdx->rpdev->dev, "Failed to send rpmsg data: %d\n", ret);
-+		edac_printk(KERN_ERR, EDAC_MC, "Failed to send rpmsg data: %d\n", ret);
- 
- 	kfree(send_buf);
- }
--- 
-2.56.1.915.g69d5ec7298-goog
+> Signed-off-by: Alistair Popple <apopple@nvidia.com>
+> ---
+>   drivers/dma-buf/dma-shared-buf.c | 71 ++++++++++++++++++++++++++++++++++++++++
+>   include/linux/dma-shared-buf.h   |  4 +++
+>   2 files changed, 75 insertions(+)
+> 
+> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-shared-buf.c
+> index 75ab08828ee8..d5d179b771f2 100644
+> --- a/drivers/dma-buf/dma-shared-buf.c
+> +++ b/drivers/dma-buf/dma-shared-buf.c
+> @@ -4,6 +4,7 @@
+>    * be mapped for whichever device needs to access it.
+>    */
+>   #include <linux/dma-shared-buf.h>
+> +#include <linux/iommu.h>
+>   #include <linux/overflow.h>
+>   #include <linux/pci-p2pdma.h>
+>   #include <linux/slab.h>
+> @@ -136,3 +137,73 @@ void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
+>   	}
+>   	kvfree(addrs);
+>   }
+> +
+> +/**
+> + * dma_shared_buf_iommu_map - Map a window of a dma_shared_buf into an IOMMU
+> + *                            domain
+> + * @shared_buf: The memory to map
+> + * @domain: The domain to program
+> + * @iova: Where in @domain the window starts
+> + * @offset: Where in @shared_buf the window starts
+> + * @size: Length of the window
+> + * @prot: IOMMU_READ/IOMMU_WRITE/... for the mapping. IOMMU_MMIO is added
+> + *        and IOMMU_CACHE removed when @shared_buf is MMIO.
+> + * @gfp: Allocation flags for the page tables
+> + *
+> + * For a caller managing an IOMMU domain itself rather than mapping for a
+> + * device. Nothing is left mapped on failure and nothing of @shared_buf is
+> + * referenced once this returns. The caller undoes the mapping with
+> + * iommu_unmap().
+> + *
+> + * Returns: 0 on success, -EINVAL if the window is outside @shared_buf, or the
+> + * error from iommu_map().
+> + */
+> +int dma_shared_buf_iommu_map(const struct dma_shared_buf *shared_buf,
+> +			     struct iommu_domain *domain, unsigned long iova,
+> +			     size_t offset, size_t size, int prot, gfp_t gfp)
+> +{
+> +	unsigned long start_iova = iova;
+> +	const struct phys_vec *vec;
+> +	size_t i;
+> +	int ret;
+> +
+> +	if (offset >= shared_buf->size || size > shared_buf->size - offset)
+> +		return -EINVAL;
+> +
+> +	if (shared_buf->provider) {
+> +		prot &= ~IOMMU_CACHE;
+> +		prot |= IOMMU_MMIO;
+> +	}
+> +
+> +	/* Seek to the range holding @offset, then map up to @size bytes */
+> +	for (i = 0, vec = shared_buf->ranges; i < shared_buf->nr_ranges;
+> +	     i++, vec++) {
+> +		size_t len;
+> +
+> +		if (offset >= vec->len) {
+> +			offset -= vec->len;
+> +			continue;
+> +		}
+> +		if (!size)
+> +			break;
+> +
+> +		len = min(size, vec->len - offset);
+> +		ret = iommu_map(domain, iova, vec->paddr + offset, len, prot,
+> +				gfp);
+> +		if (ret)
+> +			goto err_unmap;
+> +		iova += len;
+> +		size -= len;
+> +		offset = 0;
+> +	}
+> +	if (WARN_ON(size)) {
+> +		ret = -EINVAL;
+> +		goto err_unmap;
+> +	}
+> +	return 0;
+> +
+> +err_unmap:
+> +	if (iova != start_iova)
+> +		iommu_unmap(domain, start_iova, iova - start_iova);
+> +	return ret;
+> +}
+> diff --git a/include/linux/dma-shared-buf.h b/include/linux/dma-shared-buf.h
+> index 53f506e0cc85..2a3f6297d23f 100644
+> --- a/include/linux/dma-shared-buf.h
+> +++ b/include/linux/dma-shared-buf.h
+> @@ -9,6 +9,7 @@
+>   #include <linux/dma-mapping.h>
+>   #include <linux/types.h>
+>   
+> +struct iommu_domain;
+>   struct p2pdma_provider;
+>   
+>   /**
+> @@ -73,5 +74,8 @@ dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
+>   		   enum dma_data_direction dir);
+>   void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
+>   			  enum dma_data_direction dir);
+> +int dma_shared_buf_iommu_map(const struct dma_shared_buf *shared_buf,
+> +			     struct iommu_domain *domain, unsigned long iova,
+> +			     size_t offset, size_t size, int prot, gfp_t gfp);
+>   
+>   #endif /* _LINUX_DMA_SHARED_BUF_H */
+> 
 
