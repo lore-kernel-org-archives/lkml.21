@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667680;
-	b=5UTgL3ZfGnUCLOWHs1CqwNFXIQcBmuPWvelPIozBds2KBPLtNVUfSEdDzlBrQM0OpnoD
-	 EcXyJjTCuvw9E2ag1jvFAj/+IDdxtCImAYM1goK8rUlFQeZTfBsGMHBfVrFD5Mpzc3mDP
-	 xeRvgY+cqs2jw9Uvx1qTobaoP9kk3KScaYpXkCo6Ll2HV8D1Bn+eaPDe7QrkScuWLUe3h
-	 P0NnNyvHNBd4+OAtYLjy2mzz1dCMu+3dGh/H7a3Gpzuo93MnzGChj+zYOE1+XDKt+wviy
-	 s++0uMfeYDcmJKFaLRT7DmeQ3sIV9Rq/DZnf3313mK0/5f3QTEufFofVcrOL86juAAg==
+	t=1796667686;
+	b=ONunqrKKWp1rbCHduFO/NJOKC7oXWyY4oyWbYMAkGERI4j914asXvDdCcyyBL8W8NCf+
+	 Pl3UuPtGtX7KcvHSgnhqDIAOaIGWLJqsKyLP02HMo6024mZvosJAfcMZY/RBNoMVeE4h7
+	 0jTX7Nke71fALJgEavczJJt5n7JQ3cbMymUFwcdvrmkz+34el5jITiH1t4XSDfuSqmwaZ
+	 b8hac10fZnHnHNV9Nc2E3LTF3VnQWGWPngbYCkk53GCjsoiHcQFepOj2i3yS+3tt2QxVI
+	 NYyAx+K4eCdXTMkhKP/tGOLVlKtRIbXGjfHNKlrZozUpHPYIUEZ2tueoapy1nudOWNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4O3OJA0nBbUKA5hCJahsNBVisrpjyt6TeSG9T6BscEY=;
-	b=Ozug/RxpF6nDwohtnA7u5o5LgAKQ9N1JXbKIeW3/gSUTyrpRydmt+lhdiX05GKrWWfQv
-	 XKywvoMkcSWBAcXi/NDGwvdNHWHneT3biGrEIwvFohqzWn5gwum3MfTYexPKpqKoy8ug3
-	 UPVhxx/jy2K/OsdztpdZCm6UaNwDftafVZEy1JMbsTyXJEb5u1rkniCDhOaMvd2oD+NlD
-	 nDoEOvNKSfpH+VkSATqBpYhJ557HCWMnyaEuEqDvfVRK0ASpeQKBpDNkykBYxKoJS5Vo2
-	 Piu/cJ/JtFd91T+BSRBL+gkfF3IfyakSCQk0PeTzEtnxCwlAtYEJ54uHu6p/AzceEWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667686;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=SIDkq7Vik3kIbTZrPtRxSot957lDRrKrs9dgVRAerz0=;
+	b=IswHt2TtO9KlkCM2Ez/4ZSC1w4fEvvdBRI5TiLDcwx6SDPXggtQZoMnwcHIk+Y9LKPSw
+	 a/TApZK8QK1qQufFVk8gSeKEtVSnt8pO117Yh1JdcHDAV+iC4YDpOpDjhyG7MiOZzks66
+	 31UAY8zGvHaRrNSUGZGDhIUzeCkL2fAru9ZQAKyn6g9bbC1rEGS1vJXPAb4UjHOcqhMU6
+	 XPAVLav8KF9zySRQAXkCsB86+f5cDfgIjq0eF52T5nNLrOhyOu617u/xn+c4r4uAWVRDM
+	 kJZdaCQ6X78rR1+tt+TEKG2g6GYNUR3oVG0hmKVwoypMDJ8BI6LWDILYDHrp4f7Ap4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XnN3eYOi;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfAz3gnR;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDDC606A330
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:21:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EDDC606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F052606A32D;
+	Mon,  7 Dec 2026 18:21:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F052606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XnN3eYOi
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so4746273a12.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:21:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796667679; x=1797272479; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4O3OJA0nBbUKA5hCJahsNBVisrpjyt6TeSG9T6BscEY=;
-        b=XnN3eYOifZTvYMZrF+QR88RL4prYNimQHUQp7dSR9Q7SfdQpnWxqHbMr9D7u4C/6IF
-         s8FvcwwhTmUieXzUunr1FlDDMqONiTeQH3QjSOYDaFGO43AMeERF0VfrKk1M/eyMNQN0
-         TNichWiHCI6qI3CISbcyBfL1kahvsAAGfBnVlY3pW+Nm4XOt13uKj75gVq2UQtNxbmJQ
-         m5uqxTEFDes5f7cSaX1GkkBTTHATgKR/yEFiUTMd9LOng0j7M6y0aZp984k1r6c14Cav
-         rK5oF66AaJO2SVOxNa5PSmDVTSlPub4lgBdkuyxHNrNY+VMvpBA6iMBWj2kM4JPHwW8n
-         91LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667679; x=1797272479;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4O3OJA0nBbUKA5hCJahsNBVisrpjyt6TeSG9T6BscEY=;
-        b=DG7es61tEJWtqZy5JH7K24Ur73phXnt0NEJ5YVzYUyoDKNJPsgxzooj2GkZJFi0iI9
-         881sRiJmoTz5c8WzrNo9syxnOgPnWGB6cVnM6p//CqrCzNdZjj3mgTY5cyDJVwvsnwkT
-         0RuQEpEard5FH4eJDk08iajLfbrE1qKnzv1K4j2r6ZGpPaSdAPd2dYNma/bki4VvYUaG
-         QPV5AZrNTaKj+C9f7rZooCyK+sKVS52TQ8WWRTwLK1OcjjC04Xbqd1dBraG8sqW60taY
-         zAbZtLmEDthPs5H2IuGyuJaf2+G+z/12XKDpRCCxsUXH2yZr+xOMBcEb+8aiky2siHwM
-         S0Ug==
-X-Forwarded-Encrypted: i=1; AL+hErFx1jo4DivAHHAWb21ldoPbrjFetrUx+0QBZW1pqkWNxsT4gz7072c3oHTHtivgy16bzPP9m6BAUOv9QK4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0z8IE0dYEQGMAJWZbLzxhWCuAxbhIXy/oiFxapp5BkB+qCExq
-	fplkHMx7mmLcyW6iw1mhfMpd5bCW7LhaWUFyX54lmf2BRbWdvKxPkQa2
-X-Gm-Gg: AZFdTZe9fJhfZbM4jGm/2Lu4n0E1pumnpPqiR3N9GQ2wMV/UIomNtq5RNXL3E73uxsB
-	nqCYQ7fZ67oOYRfWNEk3+LfHojMoek/bqSrNAyuIUeRb65n97S5nfGMF5CLXC4JmkwKugDTJxSI
-	kEcpQnMCrSfUjbHwSP81SXRJFPtOw63U+u8j4/CsDxtZ2KUQqAMSwBO+mTTejqmcaZw/4W9B6Ne
-	B9MaDWUKRsYPp2lD5PuGmy1ZW+tMwKCnIGkYPYLM6wQKafQX5hoM1j62NaTy9DTT5iGYOTe/5Hc
-	6nyl3s9x1gmrK8FAw51BQ+yECwHzNEgS+c2bEy+o96Xu/PCRw4ubOB76+jGRhgj0WpPYLt2QPzy
-	9KLaCyYfYIacHCNAlhufLvXEJUIhn2LAeTZQTUcbUNW9sqrzIVc8Ey4aQBBQnqN4e8SoFbEhphH
-	FKxCAmC5L6iP2fAkcDa868L8VVEkP5w6zg3Z0NP9sgoU/ZgrGRjpClPYA36AWMbY0SmYD8Xmgls
-	Y1NCTiQVt7oVYdxOzYAb5XAytSjuyYhyO+5f0UcizQNJ3auYmoxTuZ22JQzv8CKnsWYukAWmzSW
-	B8HH5zlCrRBzTw==
-X-Received: by 2002:a05:6402:4506:b0:6ba:b340:4d1 with SMTP id 4fb4d7f45d1cf-6bcc115d117mr6807696a12.21.1796667678780;
-        Mon, 07 Dec 2026 10:21:18 -0800 (PST)
-Received: from milan ([2001:9b1:d5a0:a500::24b])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb4461sm3565077a12.3.2026.12.07.10.21.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:21:18 -0800 (PST)
-From: Uladzislau Rezki <urezki@gmail.com>
-X-Google-Original-From: Uladzislau Rezki <urezki@milan>
-Date: Mon, 7 Dec 2026 19:21:15 +0100
-To: Baoquan He <baoquan.he@linux.dev>
-Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>, linux-mm@kvack.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: Re: [PATCH v2] mm/vmalloc: Bail out if in softirq context
-Message-ID: <axb5G37Z7B0L57mi@milan>
-References: <20261201173727.90526-1-urezki@gmail.com>
- <axYhGg6Op8nFoO9q@fedora>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfAz3gnR
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=SIDkq7Vik3kIbTZrPtRxSot957lDRrKrs9dgVRAerz0=; b=TfAz3gnRs1cbQKlH6C063C6PbT
+	uS8InOMd8qVPa5si5+xT2hn9RFbyjm02Pa5jpFcLDs3lqNLxwFPknRqpE3Vctv47BX9p3RtDD/c8E
+	tkSYg7t5xCRdXcuX58zJTsL/bhhBkZWPljpEW0TPjhJkZfgFSTdFkl7su9zb4SkJ55VTBRwSUtM0E
+	wpujhU+1RMzNfzusFVLZjSe2GGfiK6wNFrSsS6YCPGpHjCnvYl7eflXQUDBuvX6jBiBfw9lG+RKQX
+	V+HlTBtn7R3yic5unRXmIOtu05YUK6XPjTjyp0Edjg8W7VQ9XH7IBTmGoGjl+Bfa0/IId3aODF0zT
+	zDHXaghg==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xadKm-00000006sAi-1Rkk;
+	Mon, 07 Dec 2026 18:21:09 +0000
+Message-ID: <a20d85d3-5e8f-450e-9418-8c6d8d13c486@infradead.org>
+Date: Mon, 7 Dec 2026 10:21:06 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,50 +58,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axYhGg6Op8nFoO9q@fedora>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 03/20] fs: Introduce the Integrity Digest Cache
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>, corbet@lwn.net,
+ skhan@linuxfoundation.org, viro@zeniv.linux.org.uk, brauner@kernel.org,
+ jack@suse.cz, mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
+ wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+ stephen.smalley.work@gmail.com, omosnacek@gmail.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
+ linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
+ selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+ eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+ pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
+ pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
+ jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
+ lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
+ Roberto Sassu <roberto.sassu@huawei.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 10:59:38AM +0800, Baoquan He wrote:
-> On 12/01/26 at 06:37pm, Uladzislau Rezki (Sony) wrote:
-> > vmalloc() is not allowed to be invoked from the NMI,
-> > hard-irq and softirq contexts because doing so may
-> > deadlock on internal locks.
-> > 
-> > Commit 04aa71da5f35 ("mm/vmalloc: do not trigger BUG()
-> > on BH disabled context") replaced the deprecated in_interrupt()
-> > macro with explicit in_nmi() and in_hardirq() checks, but
-> > unintentionally dropped the softirq context check.
-> > 
-> > Example:
-> > 
-> > <snip>
-> > vzalloc() in a task
-> >  spin_lock(&vn->busy.lock)
-> >   <------ Hard irq
-> >    irq_exit()
-> >     process softirq on the same CPU
-> >      vmalloc()
-> >       spin_lock(&vn->busy.lock)
-> >        spins forever
-> > <snip>
-> > 
-> > Restore the original context restriction including BH-disabled
-> > task context.
-> > 
-> > Use WARN_ON_ONCE() and return NULL instead of BUG_ON(), so
-> > invalid callers are reported without triggering a BUG.
-> > 
-> > Cc: David Hildenbrand (Arm) <david@kernel.org>
-> > Fixes: 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled context")
-> > Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-> > ---
-> >  mm/vmalloc.c | 7 ++++++-
-> >  1 file changed, 6 insertions(+), 1 deletion(-)
-> 
-> Reviewed-by: Baoquan He <baoquan.he@linux.dev>
-> 
-Thank you!
 
---
-Uladzislau Rezki
+
+On 12/7/26 6:53 AM, Roberto Sassu wrote:
+> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
+> new file mode 100644
+> index 000000000000..6748cab485d6
+> --- /dev/null
+> +++ b/fs/digest_cache/Kconfig
+> @@ -0,0 +1,13 @@
+> +# SPDX-License-Identifier: GPL-2.0 OR MIT
+> +config INTEGRITY_DIGEST_CACHE
+> +	bool "Integrity Digest Cache"
+> +	select FSNOTIFY
+> +	help
+> +	  This option enables a new component able to maintain a per inode cache
+
+Might as well remove "new"      ^^^
+or do you plan to submit a patch to remove it after 6 months?
+
+> +	  of reference digests extracted from digest list files. It allows its
+> +	  users to query a digest for a given inode and to make a decision upon
+> +	  the query result.
+> +
+> +	  Digests can be extracted from supported data formats (e.g. a
+> +	  TLV-based format). Support for more formats can be added through
+> +	  third-party kernel modules.
+
+-- 
+~Randy
+
