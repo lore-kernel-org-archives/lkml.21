@@ -1,147 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796633873;
-	b=y6XLrMCspQ3lJ/Pfy7jPA0gCvnSGzyo81yXHpmcjrEkRHE3aoTgLFQXDBeLbUn/sqSAE
-	 Jcfxkdq6o/5ZnC436k92RpcJq00MfCrE1ukcHoDc33E+X+W84qegdqm+Fsna3yExY/xDM
-	 MnRWhRTbvzaPxd5vEjCWDpPLkBtrpwxXhLDYVx+PmijyQcf2uzAB6yosez37WFjvshYXS
-	 +K4HcX9e8RduzGX7V8AIrWBl4WS4i5iWTJv3zx64BdmCn3wwBjp3HI67P7+i5LGbOf62T
-	 oC+yPznp1bbVPDdmRdhHecU8vAtavyKl2tEGj1FdsmibMuohw/mxII0p6rhmL0OGAUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633873;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6R7Yh6r75HW1mXL/2F4OJerahL8oWBvbFUH9zJb0Jgw=;
-	b=m8WEYE0XpOhWgacWIBtBXWjE9W5/15hh7n/YvjtOGNdugu/IMrdrFZlR2EGi9ilNvEBQ
-	 b8bkExOULRUlsprZzzfi4xBeZRFCfUbvrleRr729C1Q4xdlEt8fCtNQ2LQkd0nkFGm3H3
-	 sa0mNjwOy25YIbDqY8EnMdsnMOiOQ9xELbxxV5OCezFOs7V26RmwuX4mM4eaGirUdvGfX
-	 Q2ij83vnCzeQqFhw9XoTcr3fSsj2A2qZ4bBsTNmRqJFzhpK76KZ8ML9/6ZXqe3Oji8NZJ
-	 ou30POC/uEycTUfLX1pgtGJmklMNVwuwQnWTQZ9rNOhQdRC2Iz7fNEoTieQ0FWJoPiQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=VsZ1bmDv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.67
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010067.outbound.protection.outlook.com [52.101.84.67])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796633884;
+	b=li3ObZbL9NZQ7l9xRw9AQT278rdviimsxJdqZzBXs0I4iNys61WmyJ2UJmEPZjnVIqII
+	 9sq+NCRKr8rWFYQv1pP6Rxg9qLE9BtyEmVGspkqj1HSPTfDnkK5XDI9F26BqE/msKzRjF
+	 zqKWPfT+zcX55CEbeTzYxjHpDpzNdKt2Fgvow981yrKjInVYZb98zz+FqCrcCqSYMvjQA
+	 g9RX7ZOVcOowj/4yGvHswln30p5rfy7WORPq72lWZtnj2ZhOqiaYy3Xi5bSQ9Bvv68zbp
+	 xAPfDkzgr04rIdAWId+VCi2MRWADURnOCKBQQHQSv0EFQC+nKBCuesmEp+btQYiNfSA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633884;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=lTEA1Un5bVu2wQnJnQe9+pSXIsDovj/KuJWaTLp0jxU=;
+	b=XVB/pRYwLFOM0SbHv/GviKhG8Vv9yLcKbE6Ukw+V3rghcxx3CHIYyogDH9owt2Q8fVk/
+	 xWeiUCkcm7R5vso4IJvhrXRHWlnIdNfMFK1eVabDO9nTCviHXmIZldEZy4e4P+othYVxr
+	 bP0PLS62ZvCEKbm1YiR1nHF810RkdMnd9DC0DFC/Lr+X9t8JGhTIhcPFrj+DuwGO1kPN7
+	 S8zjzJixXosCPQ/UslZINNKtPGpLd1IHZeUtugzP9JwyGaGFuubKklVC5WA0doKTUNfTY
+	 nh4McRtB9AS2PDXx+1jQHgXt0k+yu9L4B5tKv9RxUz/kyk2rm0NcpC7S+0paP9nGxiw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=synopsys.com;
+	spf=pass smtp.mailfrom=synopsys.com;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=rvLCe9ga;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=baEx+pUK;
+	arc=none smtp.remote-ip=148.163.158.9
+Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA014606A31D;
-	Mon,  7 Dec 2026 08:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA014606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45136606A31D;
+	Mon,  7 Dec 2026 08:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45136606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=VsZ1bmDv
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=us6cNBVhSBCRwJl9db/w4I8kEBx7eaRd6P9JFL6v8u7OTRd3Q5u9slzX23c8GmJI4WUVRIVX0weBu4jrNNW22BoHmRswr6RAcoplE0uo6UWStpO76SjG4vzvfwGCx0ezGDaeyJWsJfQBaPUDj2XV5Ogaln6ddr2oaLrt28Cvp/pR5ZIHIt6oGaj0BBaAgZcoqmVFpTvTHyMHiDR12hswRbtlJPLCCywz9ycvE55xzXSSyfVj03E4IopG19mPCEpTtJzc8jgKpGR7LMnEo4iarHtOdTSM8MzchxAGGxVlK74cV27uRgM6+s/tlxBAt5A1ONkE7pxyxW05GWmaxgD5mA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6R7Yh6r75HW1mXL/2F4OJerahL8oWBvbFUH9zJb0Jgw=;
- b=YiyJC0fweGqFVx7lPxiYJxDv3YjbGbkxTD3/QO4mrHt8j5XcEUBsLroGqL4jXAfX8/WUDkbTV4n8FEpE8Wd1e8YMXCd6JiGF1X8ujGGwS4zvUac08yVEuKsqIcXWSy7pDbkPtNZp0P5sJ0BXSLSSoF79ugagN+aOIIGFtAivrQhsxa3WgWegrI3EG1zcQySCh8K/92cuW+R3+9C0dHJObdcMy/y1LfFOENtAAK2eJitA/vTSBYrZ1HIS9E2Q1ppfRW2+gseijxULPHP2guCgsQeeSSHCA+0JBxoW/RpAGGOMoPM8766rKa3UrJXdSiNew3zJrm24I+EVIHXNDoHGEw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6R7Yh6r75HW1mXL/2F4OJerahL8oWBvbFUH9zJb0Jgw=;
- b=VsZ1bmDv3xgPOOa/jw1vZxkUctYo7w3jVK+Hi7n50dJjdYMqmlYfGIOpPmVCjDMdsCVWiPSbR3yGgVlhpFx0zojdD4H/SYmKJosV4UdrDFAwTQMqtBsFZhluDln+fS+5UmdW/xkAuzbGvkgakPK9LNwYuo/uHEjK9m6t5Lcx7CO3mDrg/W9wtfG+3zF7zOSs8tjTX14112BeOV600xk6oYVKupiRk3JEbCuCQHQluPVME5aIdJ1YBPOy7wC/Tioq9sMqGaZMhjJxk7sWgZM5vZH8vNey3TFd/Wmd2tg5jsx6eZG2j9OJSwPXThFY8dn1C7+EaX3tUOj+7G5el2elxQ==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by DB8PR04MB6890.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
- 08:57:48 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 08:57:48 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Yaohan Li <shunsheng1218@gmail.com>
-CC: Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard
- Cochran <richardcochran@gmail.com>, "imx@lists.linux.dev"
-	<imx@lists.linux.dev>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>
-Subject: RE: [PATCH net 1/2] net: fec: ptp: guard PPS enable and adjfine when
- PTP clock is disabled
-Thread-Topic: [PATCH net 1/2] net: fec: ptp: guard PPS enable and adjfine when
- PTP clock is disabled
-Thread-Index: AQHdhhjIG5Gi5X9z6kaNMgMBOMC36bdRQXVg
-Date: Mon, 7 Dec 2026 08:57:48 +0000
-Message-ID:
- <AS4PR04MB9338FA575C86EB22B071D85588572@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261207070110.2593457-1-shunsheng1218@gmail.com>
- <20261207070110.2593457-2-shunsheng1218@gmail.com>
-In-Reply-To: <20261207070110.2593457-2-shunsheng1218@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|DB8PR04MB6890:EE_
-x-ms-publictraffictype: Email
-client-request-id: 036cd30a-f0a1-4cca-a8a2-fdab6897aea8
-request-id: 70b807ea-af9e-4469-62a6-08df54402aec
-x-ms-office365-filtering-correlation-id: 70b807ea-af9e-4469-62a6-08df54402aec
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|19092799006|7416014|23010399003|376014|1800799024|11063799006|4143699003|6133799003|261009223027099003|261021123027099003|261021121427099003|3023799007|22082099003|18002099003|261102123227099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- DzkAEdr66tP1iI3PGio+Ofz9hEJzXRQQHa6LOg7/0kM752j8i0p/nCclyBLumw05ImXOU4T6R2fiKTOQegTe3oPnwxc+EC8dhV6xVewEuszoJFFGv7NHMZ3BlORratNRlV+0gxu/K7XFdx3lyTlH5BdrH0Kq7eFBdD7YOftjTT6sFllebmIb0IObK/kmKhsrudo6kX+e7PZB2fRQJkbM5nb65A/rv0yEGbMAVFvIUzrOBDBF6PtOjacLUB3PPQhPk1VYx3/Z4dC/Ey9rmMgb6L2B4vsaEwe2sz9RLq+ELcp+t4faM5CRv+lXurxISEro63BrRRsUsuJVa3XDKTnY3dJHDF40tPSKC1d47o+4nv1yoULih9VR/Mtc9xF7JwrSjzl1iZd+EOOYiPb/kZkNa/xz1u2iCxob/gUEczz5cAoUS+FuNZJykRHlTJWPfmCWkF9BVyf+A2u80MahU6mg3OiLwtM+5gHdmbrdlX55DryAubmVqvCqw/+vLh/qmny9aOEd4Oeg4lwse7DBwiFWe9cbPsb/LYjIqx6N3IdQBjGYMTfNpk/a/WpHEXtNfm8PPKNZoPEXArr13BDvfrHon6g4txHJc97exSJDe/6ZYMqT5TLrK7vmHW6ZIO7YQrmxfZB/2oUApzROBaT4ijEcmw6Cluie6pPbzS7iAYMts7UoXJgLoMDptEOUUf1lmgbY9C0+a5kiqmTbFBjusWNWBQ==
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(7416014)(23010399003)(376014)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(261021123027099003)(261021121427099003)(3023799007)(22082099003)(18002099003)(261102123227099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?lSNpXDCfGM2+9c8itlSZ5kTAC0QneRlajpKB4qmIPDrVZxSKeIc0/nxSm/Lc?=
- =?us-ascii?Q?t5y4t8HMn2xHSDRf0hnQ8FO0pH3vs7QZAjGNylzFMAXSxns73BCh0NvH251y?=
- =?us-ascii?Q?0gcf57+0/H5C6tCzaT6hyrNCqhqDM152P16lcf2dTbPa0FAL5icYothZ1dyF?=
- =?us-ascii?Q?QheNOaHSwtblND4Qq/J6pAuMIdzMAyfb3wqP4MuO7k1y6gajVtwwvz3cy5Ku?=
- =?us-ascii?Q?tfbpLQX5q0qFgfZjvdeyaIm9G7gPogNV2bGh9GbqafbF8dVFvKjgiMoPGb/4?=
- =?us-ascii?Q?fgxf8Xr8OEDc7zxyvIHgNeeTZFK3SUNcKQsShzrKSODEeqdbR+KzvJ27pdgb?=
- =?us-ascii?Q?8cO82mzdWKoswgijG98MxKE0xH7lC5WYEzsybhkp9ZIE2b+1Oqq/MMufN+Cr?=
- =?us-ascii?Q?icYYdGZxHve/twvchJyrppLNCddqlO9TKm3daTGHvROmmsIvNR5SUv5hnEYA?=
- =?us-ascii?Q?Hp5TeipOdApE4g0yuspZ/2pCW7URxN/0AdPEE1PWJBD/mbSAvO+2FVMMOfai?=
- =?us-ascii?Q?lCO0Zxr0kP0F9tscBsDdIX/q62eSRpwahdpPBTGoWbKsWv3toVfiKGaxAcUC?=
- =?us-ascii?Q?ThGpG46kxKLFfM5C3UiF4NfLoJAdYFJCykyzLqNheDl3bVASm/3hKJeEBPCm?=
- =?us-ascii?Q?874ZT1l7GlSo/cKDLXjMSifuuX3YFhWVNnn3rTSPDoDWzchtYXhpoeJUPJj8?=
- =?us-ascii?Q?wz4zsOdBr6cL1gF93S6BZuZS+Tve8GgYSCKD1sAPi5pvjb3/rMpkXRb5Ny29?=
- =?us-ascii?Q?1av8pEKs5fhevMRkvIytUqyGBuU3FOZrfPfQx/i8VpFdapnHTwM2ANQaldeq?=
- =?us-ascii?Q?UF9Y8GwUYH6A9vT8+93xry7hiYhereU8vV70yjvBVOcZW7YqJmejzy70Acgd?=
- =?us-ascii?Q?pxdCXhYHEv4EMmZwS7nZMSVOKJnsRwxsF2MOoYWpNIV6slAz/xtxn8bIZXpB?=
- =?us-ascii?Q?6eiFHb2cPshjXV6AGGZFnvZAGyyuGYm+WbJyPXn5krhMMS1lVD0HWh8jXCRS?=
- =?us-ascii?Q?wnqgdUF1DNUAOWCCrlnOjyLJQEx4iIxMr2QULpHGbr0lVTelGtmnBCkhEt+b?=
- =?us-ascii?Q?YGytjWQ78KB6l7VJZDRHTIY9NgcqM78Hj5Qu2u3+4OoIGcGdGWBUB754m69v?=
- =?us-ascii?Q?IWkBH/AmIQAswwbrl8e8I42muw9lZtpvlYmqp2G2n7dtw5g4MBMdH79DQC9x?=
- =?us-ascii?Q?F+2UpFCl/sA12XAqKS3fQ6sTLsyPYGSOMQMoCalgdUc+7N0Yu8Vz7gHlkAPB?=
- =?us-ascii?Q?pgSo2qkbdHS9q+o+dKkJ8dWolcbz5QDMDSDcGqO1F6G/X/e/psopoYDcARq0?=
- =?us-ascii?Q?L0Rn+2Hs3+9qOJlybznmuMqYTPPmnMf8T/FM8KP76PkuKQUlMhk28OSpXsj2?=
- =?us-ascii?Q?KXO1cBI3lbGTpRItduxEuiTIuayJBjSbtAHog6n69beUB/YhUhoize99vyeX?=
- =?us-ascii?Q?LpwW+rrAGdz7Mj//baCXrIUBCpwGPj8bWSJ6N70y+9UWUiONjIig3MMbd71z?=
- =?us-ascii?Q?S8DXLtZeYst+O2abFynqocXo5OrtZJvlCB236oHoflCQ/ptd0SnU/KjN76Z1?=
- =?us-ascii?Q?Gh+1gvcMrOBq6Gm/TY1HUM/EAceGABktXzrvCc2rkn161gVMyyfGh0241SjC?=
- =?us-ascii?Q?z+Lr6t/p6Y/Cp5gikcvhVCy8ulhyVDrmsoedmruFLMjJRyYuZfIOuasyeBKz?=
- =?us-ascii?Q?8XTNtd3IPvXMUJvnSHmiq080GhvPLNbMyfRlMVFLjZUXN6B+?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=rvLCe9ga;
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=baEx+pUK
+Received: from pps.filterd (m0297265.ppops.net [127.0.0.1])
+	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76iIt92401064;
+	Mon, 7 Dec 2026 00:57:44 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pfptdkimsnps; bh=lTEA1Un5bVu2wQnJnQe9+pSXIsDovj/K
+	uJWaTLp0jxU=; b=rvLCe9gaXi+67LP1rHpYlJXJKXGb1/bUprK7nwrWl3H/T15M
+	hv2WgrCc6LgQVc3J8ekWHREMq6nnTE0syoqgYIvzS45rIlz0H2SCP3hZF/Sr1oFG
+	MN7mid1kXWIAU0Z4DN1vHjXKgDg0MIjDjWJsq9Jav57DeMr2WEZxOuAwAwhY+k7Z
+	tgPO96Pa5S0Cf+Ux0/BnskhCH5iDfDOcpFQeTJQv6U5JfJnIfSzmjQeOfP+1RqAW
+	itXXkmjrmWQlqPdCaUEYHd0K8huTUtyyckYyaqtImBQGwccU7zPkPEsPvFeYeLQ6
+	GS3bL3Hm8GuMEHW3cPxpYYua6NTpjmsWS9V/cQ==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
+	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jcjdyqwyf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 00:57:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
+	t=1796633863; bh=zwo/rPM8TICXJiBVrbO8dAD4NhM8cD9oCEK76xN27JU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=baEx+pUKjvVpS+Nnq0LOQWBIRhJxm2yX8ayftjrU/3Fk5dm5nvbLTAzqN/2DjWl4K
+	 aKOJJH/KXcegG/2w3kIhVJlPcF55VC7LtRFExCDF6eyZEXrK1RQYgVuGII0w32sM2e
+	 BjnaVOc2dDVQ0yEdR1mAve20E+zCI+fveh9QuwhxtuYfwdamX0R50e4F9IO5AkEQ3+
+	 O0OrTgIeOnZicHN26bRTNE72Q+eyOFjAA1VICbsytN1V5dT+VG9TH8htvk2/OGHPOS
+	 3rsGYo/QW+JzQ1O9f6U1cma8ECtlsU0H9/ZmSAQ2ybv7vd7lXvpRUdZT5QtdMuqeob
+	 kSYR41VJdf4Gw==
+Received: from mailhost.synopsys.com (eudc-mailhost1.synopsys.com [10.213.161.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 9B62840655;
+	Mon,  7 Dec 2026 08:57:43 +0000 (UTC)
+Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.13.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by mailhost.synopsys.com (Postfix) with ESMTPSA id 15138C1621;
+	Mon,  7 Dec 2026 08:57:38 +0000 (UTC)
+X-SNPS-Relay: synopsys.com
+From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Philipp Zabel <p.zabel@pengutronix.de>, linux-spi@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
+        Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com,
+        Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Subject: [PATCH v3 0/5] spi: dw-g2: add Synopsys DWC SSI v2.02a controller support
+Date: Mon,  7 Dec 2026 14:27:23 +0530
+Message-Id: <20261207085728.190151-1-prakriti@synopsys.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -151,118 +99,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 70b807ea-af9e-4469-62a6-08df54402aec
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 08:57:48.4527
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: nxeuXRp3GCZjmASkLUx8X1uNFgW9XfFehhbnbfgW0/zMJQiq3fgfymsqCXu8vh9a9kLNxHuWJodIMEexd3wsXQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB6890
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: ZWHh5nPcaW9SiuINaqIZQyqPWbFoag1V
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX5LXui+dnRe8e
+ MNPvKmU1iNtNCcSy1GDZ3zGUKrZTZV/XwpF0tmCUJBLXKaxbgpNIr0v9PesM6mqvlui9Tpolzbf
+ H2xXtzkla+CQh6J8hPsIFuEOy4+TDnk=
+X-Authority-Analysis: v=2.4 cv=d7VgWhjE c=1 sm=1 tr=0 ts=6b167508 cx=c_pps
+ a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
+ a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=tU_645BZ7FZt8VqRJtHG:22 a=-4-sGo8i1FcW4KD7_GeR:22 a=VwQbUJbxAAAA:8
+ a=jIQo8A4GAAAA:8 a=ET7ZyyFwDMN7Q2NhU90A:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfXzow2ZeAtXQPy
+ CLTVfPE5lomnO6VXRMaBrKSMSUC4mAgyS6cJUmrXd6rZxmBzZwWCR0QlLgPszmTUgmqOts8PBGB
+ yTrC5fbu0aGGT0zYLnOwp9vXsiXm8lQiuoA+w40FMjEZcv99154bkl1/lMC7PPeZPXVHkWWHX/R
+ pBI94Yl36l7TK8Tu9ZKdtmgDnKVDnItlPBICMIg4uSqwCdoJjg+z0ew68W2PCYdKCxms5DAlBCb
+ t2dxQNzUfG/M2kGkwqXSwPBk5x11F5eLqkNOdDfWsrz0QxSEQuzBU+63kZvI63hkM1kJ691qRgU
+ RdylgGyY5F3uePt6mdLJ7gkxjHviwdQxr4mnKAnyzlmG9fGohKH5vLG1gs8GhGu7XcG1arAsODu
+ cVtV6N3f80Wgsm/9LX+hGMxAAz495/ospJp3yIFiQ0PgJyubkdo0bTOhEVTkHoFmwXqXPBC/hVH
+ KD95gEc+pn8o3gC+wFg==
+X-Proofpoint-ORIG-GUID: ZWHh5nPcaW9SiuINaqIZQyqPWbFoag1V
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
+ policy=outbound_active_cloned score=0 spamscore=0 phishscore=0
+ impostorscore=0 clxscore=1015 malwarescore=0 suspectscore=0
+ priorityscore=1501 adultscore=0 lowpriorityscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070025
 
-> When the interface is down, fec_enet_clk_enable() clears fep->ptp_clk_on
-> and gates the PTP clock before runtime PM gates the IPG and AHB clocks.
-> Accessing ENET/PTP registers while these clocks are off can hang i.MX6SX =
-and
-> i.MX8MQ systems, as noted in commit 91c0d987a978 ("net: fec: ptp:
-> avoid register access when ipg clock is disabled") and commit 6a4d7234ae9=
-a
-> ("net: fec: ptp: avoid register access when ipg clock is disabled").
->=20
-> fec_ptp_adjfine() and the PTP_CLK_REQ_PPS branch of fec_ptp_enable() stil=
-l
-> touch PTP registers without taking fep->ptp_clk_mutex or checking
-> fep->ptp_clk_on (and fec_ptp_enable_pps() polls FEC_TCSR with interrupts
-> disabled).
->=20
-> Guard both callbacks with fep->ptp_clk_mutex and fep->ptp_clk_on,
-> matching fec_ptp_gettime(), fec_ptp_settime(), and PTP_CLK_REQ_PEROUT.
->=20
-> Fixes: 6605b730c061 ("FEC: Add time stamping code and a PTP hardware
-> clock")
-> Fixes: 278d24047891 ("net: fec: ptp: Enable PPS output based on ptp clock=
-")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
-> ---
-> Compile-tested with W=3D1 on net (x86_64 and arm64).  No physical i.MX FE=
-C
-> hardware is available; verified in x86_64 QEMU (KASAN + lockdep) using
-> fec_ptp.c with mock MMIO and /dev/ptp0 ioctls (unpatched writes
-> FEC_TCSR/FEC_ATIME_* while ptp_clk_on is false; patched returns -
-> EOPNOTSUPP/-EINVAL with zero MMIO writes, including stop/reopen and
-> concurrent clock toggling).
-> Assisted by AI (Claude/Gemini); all code and testing reviewed by the auth=
-or.
->=20
->  drivers/net/ethernet/freescale/fec_ptp.c | 15 ++++++++++++++-
->  1 file changed, 14 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/net/ethernet/freescale/fec_ptp.c
-> b/drivers/net/ethernet/freescale/fec_ptp.c
-> index 0574a1a187020..22a24c67c5607 100644
-> --- a/drivers/net/ethernet/freescale/fec_ptp.c
-> +++ b/drivers/net/ethernet/freescale/fec_ptp.c
-> @@ -395,6 +395,12 @@ static int fec_ptp_adjfine(struct ptp_clock_info *pt=
-p,
-> long scaled_ppm)
->         else
->                 corr_ns =3D fep->ptp_inc + corr_inc;
->=20
-> +       mutex_lock(&fep->ptp_clk_mutex);
-> +       if (!fep->ptp_clk_on) {
-> +               mutex_unlock(&fep->ptp_clk_mutex);
-> +               return -EINVAL;
-> +       }
-> +
->         spin_lock_irqsave(&fep->tmreg_lock, flags);
->=20
->         tmp =3D readl(fep->hwp + FEC_ATIME_INC) & FEC_T_INC_MASK; @@ -
-> 406,6 +412,7 @@ static int fec_ptp_adjfine(struct ptp_clock_info *ptp, lo=
-ng
-> scaled_ppm)
->         timecounter_read(&fep->tc);
->=20
->         spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +       mutex_unlock(&fep->ptp_clk_mutex);
->=20
->         return 0;
->  }
-> @@ -533,9 +540,15 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp=
-,
->         int ret =3D 0;
->=20
->         if (rq->type =3D=3D PTP_CLK_REQ_PPS) {
-> -               fep->reload_period =3D PPS_OUPUT_RELOAD_PERIOD;
-> +               mutex_lock(&fep->ptp_clk_mutex);
-> +               if (!fep->ptp_clk_on) {
-> +                       mutex_unlock(&fep->ptp_clk_mutex);
-> +                       return -EOPNOTSUPP;
-> +               }
->=20
-> +               fep->reload_period =3D PPS_OUPUT_RELOAD_PERIOD;
->                 ret =3D fec_ptp_enable_pps(fep, on);
-> +               mutex_unlock(&fep->ptp_clk_mutex);
->=20
->                 return ret;
->         } else if (rq->type =3D=3D PTP_CLK_REQ_PEROUT) {
-> --
-> 2.34.1
+Add a driver and Device Tree binding for the Synopsys DesignWare SSI Gen2
+(DWC_ssi v2.02a) controller.
 
-fec_pps_interrupt() and fec_ptp_pps_perout() have the same problem.
-Could you fix the issue in these two functions based on this series?
+The controller uses a per-chip-select register map. This posting covers the
+MMIO glue, IRQ-driven transfer_one() for regular SPI (spi-mem stays polled),
+spi-mem command-only and short register ops, FIFO indirect reads/writes,
+SPI-NAND operation checks, and memory-mapped XIP through spi-mem direct
+mapping.
 
-These two functions cannot use mutexes, so I suggest removing all
-ptp_clk_mutex from the driver and replacing them with tmreg_lock,
-as it is a spin_lock.
+The series was exercised with SPI-NOR and Winbond W25N01JW SPI-NAND.
 
-clk_prepare_enable(fep->clk_ptp) and clk_disable_unprepare(fep->clk_ptp)
-do not require lock protection because fec_enet_clk_enable() does not have
-concurrency issues when it is called within fec_probe(). When called by oth=
-er
-functions (such as fec_enet_open/close() and fec_suspend/resume()), it is
-protected by the generic RTNL lock.
+Changes in v3:
 
+Binding:
+- Drop '|' blocks and "binding" from the subject.
+- interrupt-names is the fixed list rxf, txe, txaf, wsf (all four, or
+  one combined IRQ without names).
+- Drop the controller rx-sample-delay-ns; the per-device value stays on
+  the SPI child nodes. Drop patternProperties.
+- compatible: SoC-specific string with the IP fallback ("not: {}"),
+  plus a Synopsys validation entry used by the example.
+- Drop the snps,xip-* properties; XIP follows the xip_mem reg entry.
+
+Driver:
+- Wait for TX FIFO empty and !BUSY before ending a transfer.
+- Add handle_err; serialize the IRQ handler across per-source IRQ lines;
+  require all four named IRQs when interrupt-names is present; propagate
+  -EPROBE_DEFER.
+- Set ctlr->max/min_speed_hz; never program BAUDR=1 in transfer_one().
+- Advertise .no_cs_assertion; size standard-SPI ops to one FIFO fill so
+  they always use the TR framing.
+- indirect write: fill the FIFO before asserting CS.
+- supports_op: accept x-0-x reads; require multi-wire cmd/addr phases to
+  match the data width (single SPI_FRF); reject >4-byte addresses and
+  >31 dummy cycles; key data checks off data.dir.
+- XIP: route NOR page programs through the FIFO path instead of a
+  per-byte XIP write with driver-issued WREN; keep dummy cycles as
+  WAIT_CYCLES when they cannot be folded into the address; check
+  wait_idle; lock sysfs stores against dirmap use; document the sysfs
+  ABI.
+- binding: clocks before interrupts.
+- Drop smp_wmb(), an unused caps field and a redundant of_alias_get_id().
+
+Sashiko points not changed:
+- SPI-NAND post-CS delay: kept. Without it, ID and feature reads fail on
+  W25N01JW Flash.
+- CPOL/CPHA on the spi-mem paths: kept in mode 0. The databook only
+  allows mode 0 with BAUDR=1 and RXDS sampling, and DDR only in modes
+  0 and 3. transfer_one() still honours spi->mode.
+- Mixed STR/DTR operations stay rejected, as a deliberate limitation.
+- Per-byte SPI-NAND XIP Program Load: the write dirmap uses spinand's
+  update_cache template, which is built with reset = false, i.e. Random
+  Program Load (0x84/0x34/0xc4). That does not reset the page cache.
+
+v2: https://lore.kernel.org/all/cover.1795683279.git.prakriti@synopsys.com/
+v1: https://lore.kernel.org/linux-spi/20261119100513.433044-1-prakriti@synopsys.com/
+
+Prakriti Sharma (4):
+  spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
+  spi: dw-g2: Add support for indirect read and write for spi-mem
+    transfers
+  spi: dw-g2: Add support for SPI-NAND devices
+  spi: dw-g2: Add support for memory-mapped XIP
+
+Siddhant Kumar (1):
+  spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI v2.02a controller
+
+ .../ABI/testing/sysfs-driver-spi-dw-g2        |   31 +
+ .../bindings/spi/snps,dwc-ssi-2.02a.yaml      |  142 ++
+ MAINTAINERS                                   |    9 +
+ drivers/spi/Kconfig                           |   21 +
+ drivers/spi/Makefile                          |    3 +
+ drivers/spi/spi-dw-g2-core.c                  | 2128 +++++++++++++++++
+ drivers/spi/spi-dw-g2-mmio.c                  |  373 +++
+ drivers/spi/spi-dw-g2.h                       |  488 ++++
+ 8 files changed, 3195 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-spi-dw-g2
+ create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+ create mode 100644 drivers/spi/spi-dw-g2-core.c
+ create mode 100644 drivers/spi/spi-dw-g2-mmio.c
+ create mode 100644 drivers/spi/spi-dw-g2.h
+
+
+base-commit: 6ac2371c7e3134613584b34e439fd3e8f6185a6f
