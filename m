@@ -1,111 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.126.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796607376;
-	b=o4bwmN/RO/rmFpOhkpPhU5axha69VwC/h2pMvdmjjB4YhgQ5gwaS+3hKmLK8UkzICDDY
-	 4PdH8ujxwMIMyJqt4hPvdYTO7/N/2X/6lqWpGPIiM6YQCP3PfGnHhQpPsTqCGHhbl+yxu
-	 DYF/sKU1bQMwehRuNTQLHJfpvI3CJEXQKvxSc0XGRM0t0JVyCHk0AWtaL5PSn9k27ry8g
-	 vHzWE45sSUWGtbDx8m8t0seaMRg9IPx4wYXETiFSeBcZHDaFu/ggwx2EWe1aTbCmdx4y7
-	 TiFy/UteP454mK5fJHo9mXd+sJhnC0m936sP/JW17UJIg/hVEynv1Op/JBnWgg9K4Ow==
+	t=1796607462;
+	b=W4Y10guTTGnSJwuyoUf35lPQAA/1EJbSK4Shyy7a1vrtxk0o/k+AE3zRYlXrD9msM3wl
+	 VEfSqGsTarmYnudEYPvNA//+xVwEadNIjkKLG6JQGBBMe9wT+4RK5vs7H4sIDIjKLOcaw
+	 8OwG3XYILUtzOSKGhNAG2GWh6C5/PQhjawXyd63MWoxgiUO/NdF7Q4t4vS85z3rLbGtzY
+	 WmFXz7CiO1DhYIwt0kmu8xiDBN7U0svyA5KlsjdYcFZCe8M7H7kVuCIY0s/8zBm8guKk0
+	 Jq1dGm9vlBRvBX0ZSDtqr/7RbMzKRKmJNWBVlkIlVIog3sB783JLPMbXgvOKR+f0l3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796607376;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kjaGJ56GeHv95dC+DtYzUIw6odyh3qui1pEt4uJ/oos=;
-	b=E32eGkApEbXKHAzSPH4VFq8us0FUfx+GVkOR00ybov+Q98msr5s1wBg1Lxsa7BihI5Cy
-	 A99PHaAlpoFUc6EBgwfAhwfhdlHGEOEIWc32Jp8F08rWCRuEK61lbFYMg4zchkvO3SzR9
-	 l5Qo2lbZUHM8upV46hSPi6YLxoRMB45gg4E2dh9yUkoMsUZLdMehgj+MZzmnos/3qWLUM
-	 vvxvZ3TEstDAG2jNI3ylbFzyvUlNGATbETnWv2JATo4mrNacLs09RjEuns0tm9L94EUve
-	 meBopoSS54MyaOkSk2cJO0Mef+3XiWbbParC8GTp6kacbNyqtifS2T2celJ2SrWFi2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796607462;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=6lfgOQ0QhjD6TBri7qRxhaiAWv+H+tDYQL1LKF3dNYM=;
+	b=DKDmBho7PMJ94MORou5dPduLOrQOMNwLB/x0fbXTdg3yvtZ8HGo8XwiPNWLj5D94E/DT
+	 bh0p8HFZ9AOzpPrh5e7s/p6f9l11LSVaKsR1XPe7X27Ey4/0JgspWmJZVarue0ScxYFGV
+	 uB2tFkNgoyJg5FuY+752XcJ3ZrqoEoskEUrugsi+w6FnEMC5vn081gRz19VN7UObrsRVL
+	 Vtny4npmXZJ1pP2iIwDzHVolaJJ9HVpl2ccATibtEw/YnTWleyO+TTZhOKo6rgxFMDaUw
+	 Hw5ZKjhHtLRG7f18MUNlGtZat0NopU3tYJca7XmmW3gACLRqsaUQ3j5I9gWJGrHBQPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PgvvDHWq;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CJxf+Oj8;
+	arc=none smtp.remote-ip=103.126.93.99
+Received: from mail-m9399.xmail.ntesmail.com (mail-m9399.xmail.ntesmail.com [103.126.93.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD5A606A337
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:36:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FD5A606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A7A606A324;
+	Mon,  7 Dec 2026 01:37:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41A7A606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PgvvDHWq
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1769517f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 17:36:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796607375; x=1797212175; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kjaGJ56GeHv95dC+DtYzUIw6odyh3qui1pEt4uJ/oos=;
-        b=PgvvDHWq+UMaZI/oa3LF+i8ZvqN9c7VcgJV3/fOPsepUVqxwWiFpw1ZTK2qqTXAogO
-         SX1j2sd+OSGqTlzMhXBIED5fwZEJEE3KMa0O6SZxpEfuFkHLjYj0ClhiDoP2DMqjgHX+
-         /xNNBbKGef4HP+MQuDMFxxTsDARiQldszqJYlgSmEtrT6Ydj2giP6wxSOTD6j8UParlZ
-         Pk3AFEchkbyalyxdSmksymEyy6FJKYcLM0Xnf3AOVsY4naiBiD2iSBGmc4EBuJTgoElH
-         iL0CCS38oJGZZgv7JJlXuhThKocKDTXrwAmpTS410wC9J5L0BCQ4ZVRBessc7+UVxitf
-         i3dg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796607375; x=1797212175;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=kjaGJ56GeHv95dC+DtYzUIw6odyh3qui1pEt4uJ/oos=;
-        b=PjIA2ihsV6H+QBEi5Uq968eDj5DpTXa6s47Yl50wIYqIid7EJuZb1u/nx3Y/nzbQRK
-         qQHncxwN1LqO+2ys0kxDD5q8gM5p0MeWLkMCNAyXG70m0fXexWpJxaG2hZwsBjv43zuV
-         veLhtbm0s53JNxt/co4nAjcJMmcAW065PCzWNAzruNQYhSQuEDNia3YSNK3qd1oC2ZCW
-         +HbEvfEFY1hQMT4YTUnrsitTlD0bkrPQ5GFmY63X6wLEzgToRux9Mll71HvXIkkNFtKx
-         GOLE8u/qHmecPzE2r2R/gLwIgicQfNTnVbCZbpwik+DKm60FRKCyRgmpoGe0+7iJIT1t
-         qW6g==
-X-Forwarded-Encrypted: i=1; AL+hErH/3jWw591xG5JXceu16fYfK9fazlEfgiXaVHPXu9Pp+2aIurTZ24UtHFrRNiqYudXbYL00CoPLNvqDiZE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8gNW6YM07GSNDmqHl+RaiS6jyfRxgCjiO6E0t+beS3SL3KGz/
-	CNSXqmc1x5dttVE7ZTMcM/DuDY+qZvAfC+sRsANJOprwM8nNohTdDixW
-X-Gm-Gg: AZFdTZcrkbTDi81EHPSI679Rh0flr+511LaYuNvfQM/63BvBruRFoQCrDnUUZM5nqcr
-	itiP7uS801YMuGwZicq3HWlt4H9XNiVAd6UKjBYci72EqHb7KNeDihRXGmoUYoPZON45qYK42pK
-	tNBq4wpq3KB3DRUTUpVj6l7gjy40jO3lYE8XrvYBrJ1dl9Q/QExB3hvjf3SlqgIG2fdEgl8vfI9
-	uqEYQTt2ZddmrsqsZj8vWbfdyzVGSfQqgXa/HZtiUP/bbb1VDowgBeA9varN5nbJzph0fqeM9Fm
-	Gaus0296BLsvOvXwV0wMK4LlJ/CthP6bH0PDvu0y2CYwQurN97r84rNslukQCm08p3/NMnUqgas
-	tBuE/kW9UcR4+E12FynAVwz93Oso/ZFgP6bJKja3S2AtuDoLWJCiQzdGi0Bz8ntSBTOY8VDjt2W
-	hTGkSUwdDKoQAjsveVb9gxNBx9JX2fPmb0TEOmwSIdCZescv6VS4pPdVTca3vX2B7Ev20JaVk+3
-	wG/6X54as08t5qnGrDaTBiQYrJyYRpGFch97LHMaZLZOOqT8EBIeWBXbDAfDOm8zG8tFpLEbPFk
-	haIK1GT1A7OELc9BkL9qVbHiL7oEAUMfbUc5DP10/yWkA0e35tRiFJlEl9IOQJFjy1jIqBWVG2D
-	U8o/d7sWYKrISAbB4wg==
-X-Received: by 2002:a05:6000:4b1e:b0:4bb:ac0e:51df with SMTP id ffacd0b85a97d-4d1e9c1551emr16173295f8f.43.1796607374603;
-        Sun, 06 Dec 2026 17:36:14 -0800 (PST)
-Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4d1723b8a92sm20367225f8f.19.2026.12.06.17.36.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:36:14 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Joris Vaisvila <joey@tinyisr.com>,
-	Ahmed Naseef <naseefkm@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH net-next v7 5/7] net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
-Date: Mon,  7 Dec 2026 02:35:33 +0100
-Message-ID: <20261207013537.329845-6-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207013537.329845-1-ansuelsmth@gmail.com>
-References: <20261207013537.329845-1-ansuelsmth@gmail.com>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CJxf+Oj8
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fe9fa295;
+	Mon, 7 Dec 2026 09:37:31 +0800 (GMT+08:00)
+Message-ID: <8b64b7ae-71db-4df8-9f1d-16321e762ae7@rock-chips.com>
+Date: Mon, 7 Dec 2026 09:37:28 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,31 +48,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/5] drm/rockchip: lvds: Do not override the panel bridge
+ funcs
+To: matemolnar88@gmail.com
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, Albert Esteve <aesteve@redhat.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+ <20261206-rk3128-lvds-v1-1-09543f8e1e9f@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261206-rk3128-lvds-v1-1-09543f8e1e9f@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa24e26203f03a7kunm8563840b41ed97
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRkfVkgdQ0pDSh9CGBlIGFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=CJxf+Oj8DMqcG7x4IYBwJZk/BhS97XNeOn4GSDBFHZZuAN6koj72m+ilNFZsiGtGE4ePkINIPve4Z72D9x5UjjTwTl+Ad45l7YdNfkK4RWod0uF7GkNm8+sznrJmbpxQUXL3oDfpAgHjHAY28IsEcaq8HfelRLpb0y7/dLOfoZU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=6lfgOQ0QhjD6TBri7qRxhaiAWv+H+tDYQL1LKF3dNYM=;
+	h=date:mime-version:subject:message-id:from;
 
-Now that the Mediatek GE SoC PHY are split to their dedicated config for
-Mediatek and Airoha, we need to imply also for this new Kernel config.
+On 12/6/2026 11:08 AM, Molnár Máté via B4 Relay wrote:
+> From: Molnár Máté <matemolnar88@gmail.com>
+> 
+> rockchip_lvds_bind() wraps the panel in a panel bridge and then replaces
+> that bridge's funcs, ops and driver_private with its own, which only
+> implement get_modes() through lvds->panel. Since commit b71a623598d3
+> ("drm/panel: of_drm_find_panel() return a counted reference"), lvds->panel
+> is cleared right after the panel bridge is created, so:
+> 
+>  - the panel bridge's own pre_enable/enable/disable/post_disable are
+>    gone, and nothing calls the panel's prepare/enable any more;
+>  - the drm_panel_prepare()/drm_panel_enable() calls left in the RK3288
+>    and PX30 encoder hooks now get a NULL panel and do nothing.
+> 
+> The panel supply is never enabled and the panel stays dark. On an RK3126
+> board with a panel-lvds panel, vcc_lcd is switched off by the regulator
+> core's unused-regulator cleanup while the CRTC is active.
+> 
+> The panel bridge already provides modes, atomic state handling and the
+> panel power sequence, so drop the override and the now unused
+> rockchip_lvds_bridge_funcs.
+> 
+> Fixes: b71a623598d3 ("drm/panel: of_drm_find_panel() return a counted reference")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
+> ---
+>  drivers/gpu/drm/rockchip/rockchip_lvds.c | 26 --------------------------
+>  1 file changed, 26 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.c b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> index 6b51fab44..231258974 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> @@ -60,11 +60,6 @@ struct rockchip_lvds {
+>  	struct dev_pin_info *pins;
+>  };
+>  
+> -static inline struct rockchip_lvds *brige_to_lvds(struct drm_bridge *bridge)
+> -{
+> -	return (struct rockchip_lvds *)bridge->driver_private;
+> -}
+> -
+>  static inline struct rockchip_lvds *encoder_to_lvds(struct drm_encoder *encoder)
+>  {
+>  	struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
+> @@ -105,23 +100,6 @@ static inline int rockchip_lvds_name_to_output(const char *s)
+>  	return -EINVAL;
+>  }
+>  
+> -static int
+> -rockchip_lvds_bridge_get_modes(struct drm_bridge *bridge, struct drm_connector *connector)
+> -{
+> -	struct rockchip_lvds *lvds = brige_to_lvds(bridge);
+> -	struct drm_panel *panel = lvds->panel;
+> -
+> -	return drm_panel_get_modes(panel, connector);
+> -}
+> -
+> -static const
+> -struct drm_bridge_funcs rockchip_lvds_bridge_funcs = {
+> -	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+> -	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
+> -	.atomic_create_state = drm_atomic_helper_bridge_create_state,
+> -	.get_modes = rockchip_lvds_bridge_get_modes,
+> -};
+> -
+>  static int
+>  rockchip_lvds_encoder_atomic_check(struct drm_encoder *encoder,
+>  				   struct drm_crtc_state *crtc_state,
+> @@ -618,10 +596,6 @@ static int rockchip_lvds_bind(struct device *dev, struct device *master,
+>  	}
+>  
+>  	if (lvds->bridge) {
+> -		lvds->bridge->driver_private = lvds;
+> -		lvds->bridge->ops = DRM_BRIDGE_OP_MODES;
+> -		lvds->bridge->funcs = &rockchip_lvds_bridge_funcs;
+> -
+>  		ret = drm_bridge_attach(encoder, lvds->bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+>  		if (ret)
+>  			goto err_free_bridge;
+> 
 
-The correct config will be selected automatically based on the GE PHY SoC
-depends rule.
+Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
----
- drivers/net/dsa/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
-index d62f0cccf13d..0283bbbb77d7 100644
---- a/drivers/net/dsa/Kconfig
-+++ b/drivers/net/dsa/Kconfig
-@@ -56,6 +56,7 @@ config NET_DSA_MT7530_MMIO
- 	depends on NET_DSA_MT7530
- 	depends on HAS_IOMEM
- 	imply MEDIATEK_GE_SOC_PHY
-+	imply AIROHA_GE_SOC_PHY
- 	help
- 	  This enables support for the built-in Ethernet switch found
- 	  in the MediaTek MT7988 SoC.
 -- 
-2.55.0
+Best, 
+Chaoyi
 
