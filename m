@@ -1,99 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796603663;
-	b=1LNq7AqsEZah5/rocjJaAQYYHFIRmfzQVZoIXmqXXFDqJUvl1G9aHBuGZXiSk9DDTUxI
-	 OxhO40/F3IRqy0VoRah+hiqO4eJXzq6DhZG9W4Y2r3tFbx+W6rkRPqq65YiUkH2UXEjxQ
-	 Z/fmuw8c/jT+BmtSKqOlJfwyJfEUMXL4TTLrYRCZLqfsthNhRLimYW47LWbJHJOJiVGnb
-	 fDlC/vFO+lqKJdQ05Sh64qRboJ6ytKs5Uuow2kA449VpHfevNa/f0LttOaQ5FsRsLD2lP
-	 AlPZ7B0ql+NxbY0lrtYRl0zfJPr4rq9YxH5pS18OH+mq3uGLCD5MlsjhW8rbOCf8W4g==
+	t=1796603665;
+	b=bX8k+mm6tq0QPN6epCr1U4mTmcOMum7D9ihmM6o38//zabFV+P0Eu0yQ6yMSkz6XI5xp
+	 +i7xcthJ8S8QZqjrvGP66dgsy3p/4Ymzwysl60QzbqMAixKMqJ5PNoDGD9IrfHkbBOmWD
+	 CEKoRTG8JGaTw2ITGfn55ixdeF39k2l/vU/7s2WmfsFwG+GM+LL5XyWuE8IM0xOcof0pl
+	 82BkxVguymn9triwSteRAR6qWo64zgBck+qKYvkjJKvvY1AyjnjizheiNc6er00tIdo8+
+	 60uhcqLO0jd+uVctKLUaT1g9ZEsl3Q9M57mBM6rH4x6UWsxyISWGdEb2YLA5wgXzeUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796603663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796603665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UZPc10RFV/jYASsK19VE2z82RtsboZVHr4mMTPhAT00=;
-	b=FGUIeAmTQ6R6mDvMEPYgCp2VGDPDPzJcxPL2L4DlsrUk+HBAkID3KfFedmXgkEZUu4rC
-	 VhudwmICg7WZ0WVqYtXKKv58bXz5KtPtbAO3MNi9qqBHOmpTxcJ8bEgcPscAEt/9pSaNc
-	 wn1Y9jZV8WDXvBIkMSvE504kEJ03oL17UKtbqZQ4ZOXl0dm/AQ1FJEQbUFhd48oSnJOka
-	 KhNdS78MrX9m0iRaUjNFXZkADq942x4B9ZMj2CNj+w9uLLqQBd2+9rFXBLfcOUp7lNr6D
-	 zY2v4zRdUGMVk+8KHponCCmpmVtcXh3VmewNCsOyZX9Iye6qUnGlu/8i/J03WqH1PhQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=3XwoNGitwKtWwHGtaOpHPBWJf5f2bZzkhV7cW0zjnIU=;
+	b=0b1bEpqE9TqeM5aBYRJjSj/0WACwyNxjhhmHzMo0W/d+ZQkXaA9eHZKOA08JEd3xEeJF
+	 /ecjerqYFwr/J97XbK4gALBpHSjcnFi53mTttyQTJKt/KpJPJ4O//Tp7W1VjEPtpVOa1d
+	 gCGa5xaO5kNYU6Y0jfPq3wXOsGMrQekKoev4WVH3LFM9kYEK5k8d5JNg/abheYyYc8Bj0
+	 j615B9AlhOulMLTaXOFoDpzHaRilpPDRwC9nC0uF3ZbNUkfOgMDmsDS9aHozFzs7j40u4
+	 0fOe8lwdexs1ZB9wcChU8sfIUksR0cdUDBpAYZ6zAj9sYvIT83gOuUcY4ChwBr87bVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hLbqb4+R;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q1XE36cx;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45B46606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 00:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45B46606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B15606A339
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 00:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B15606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hLbqb4+R
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-703be215729so1123063eaf.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 16:34:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q1XE36cx
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4e778acdbc6so3267724b6e.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 16:34:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796603662; x=1797208462; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UZPc10RFV/jYASsK19VE2z82RtsboZVHr4mMTPhAT00=;
-        b=hLbqb4+R4Ka0onzslQ/LHkoQ3vS8Zx9+hdHJbB+HsfhavuIzrHo1WwzfiKCkhkvsup
-         8A5HKIwYqey9oUGeFGEVy63G50yJg4MFMdLMKczh6GkiJXGDJaWtgDSqlIBtwAvUu+pj
-         Y6iCwj7Zs+8B0xY9df1GkVDT0h24pQ7SawwcCmc/SBU2l53P9A0GHpvWYGLJsgE91lvB
-         tm1B5+TCvLMFlwtPwhcBISOgXu2oDd0im4XJiw2dFvhCIUidDeQVxSCh9UaACHI/JB8X
-         hfwbeMNpZC9wFvhh4Y+bNCLWf64jgfUAoKZa8cflL2IJRIZqUg+t+7pUKWFUkHpXkl/J
-         CHTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796603662; x=1797208462;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796603664; x=1797208464; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UZPc10RFV/jYASsK19VE2z82RtsboZVHr4mMTPhAT00=;
-        b=RBamcA/76N5cmrwa003VmsShnmFONxpiBwD7ktxvZWD2sjMy4cYofABOQsrPvrVuqP
-         hW8N/44+kph0w9fgV+gMB0y6Zc8cgJc6HTroX23U3kmFQ3y+wtpoGTvaBFkln0O0P1zG
-         oLJ6JfnVfOv5/KndYV5kNZ0WB5X2MjGtZlYqwtDkrXcNcbXowPNAX9fvDhOf33CSsgy0
-         oMMghbDdzU1SpR26wZUGnPDSASiXknTFE+s8qp/qjRYmjFeEafFpN8Oqt/GaM1oU3iKq
-         YhJ1+29y9ZSQpQmCKHPAWHTGd9sukizK/r4Bioj2gnzTGY5zDFTzekc5YkIIkt3qZN8R
-         iXDg==
-X-Forwarded-Encrypted: i=1; AL+hErFouKKjjEUPVP+s3uSx+RLXpwFyKnU+Xdy7qD3BckwGPMv/K/N5eX0VoI66nn6qnhXc8eb6skcxi24iQvY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jMWUEp8devmzVLA/ThLfHMwaej6fVY3fsWY1v23rEWfUID9wr
-	/D+kTR5DbZ5GZ/+bKqcR7NYuxYUeACk6dtyvNBpZAZawyufrWdmJTvoP
-X-Gm-Gg: AZFdTZeZgSqREqPcwd3FszdpCD07dO+HyrQFchyyVCA8YvEW7WW/RyLXimmwrEDD41l
-	cpeciLscs2ix4PbCfIts5HIzmfS4iIrPcyI0gQjjDOPccxaTcibX9WDYKxJc+YMpBVqRCR5OiSG
-	KC2NOf5poeslo6uQlFtF02T7pMkApEXWDZ5fWx4dW7v72sIe7DMuHEd3odIFYWPu1wHDa+ewkSW
-	qGDvw9krc0uX6HdZUgkWSIixeVZvvZOEuYp1SfhjkNJTKW5gg27CrlQtrYGcJ9YOpXKdW76/RJ7
-	v1Uvsca6GZHn4sGAERfuG+fvo/2Ih+4LSqtUda+MQC2cUUpRNbnkPpPeIYlhfkpQnmqg+4b20M8
-	78+TOH4ZwVNVUXydn0lCPMrSCVDYj9ucgKQerd86ZO7UXbORfG9Z0/7eJ2wEvzsTk5FtdGfNfR8
-	dmP4Z26AO4FmzlnkYmQNeud1n9o7egIy1oETN12C4E5DOY7RVDHZTo7UjPgbN+WULhn5mJNNaJF
-	f96z3oS71oiwCkpDoUU6uIW6XdKZAl6I8HBZMrVLCmyEShjI6xcQJgGHIMUNtFAUTJiQgN32Kt4
-	POgCnWqFR0QEbuFYHyA1
-X-Received: by 2002:a05:6820:1355:b0:71a:e9eb:6b9b with SMTP id 006d021491bc7-71bf20389cdmr6580300eaf.21.1796603662032;
-        Sun, 06 Dec 2026 16:34:22 -0800 (PST)
-Received: from ise-alpha ([2620:0:e00:550a:642:1aff:fee8:511b])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f815f24dsm9258005a34.3.2026.12.06.16.34.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 16:34:21 -0800 (PST)
-From: Zijie Zhao <zzjas98@gmail.com>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Benjamin Gaignard <benjamin.gaignard@linaro.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/gem-dma: Read vaddr before dropping the object reference
-Date: Sun,  6 Dec 2026 18:34:15 -0600
-Message-ID: <20261207003417.3960284-1-zzjas98@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <4f801f0d-de52-49f8-886d-1b9bcb3ddf4b@suse.de>
-References: <4f801f0d-de52-49f8-886d-1b9bcb3ddf4b@suse.de>
+        bh=3XwoNGitwKtWwHGtaOpHPBWJf5f2bZzkhV7cW0zjnIU=;
+        b=Q1XE36cxWtN7kwOwmWJgiijU9AFQQ7ScOlW6hbS3hcbtjvZj4nEbfVtyt3TvhP7sX+
+         qietTpSJBMaCt8qsxYcsiIn0RrmzKk+cyh+/zxIyaBeIQXoci3ljH0YD4o5cHa3oSovy
+         kogyb1ehmqPx1kjhKqQIquXSNmyJrAqxaOmc1ikNlnUGcNor5+ZK9Spc2dJ1050rrb03
+         POhc71FgeXVnyYV5UJvCC4/EIN7PkTDPqP2wUHXZ9j4lRCzJ61091CQ2NwWdG7pEuA5D
+         nom0zaeW+ZkaqV7f5u4LymBJNag6OxgbVoxDSPFlxAfLk9PBYxrtorSzznoDFH9EHAvQ
+         dc1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796603664; x=1797208464;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3XwoNGitwKtWwHGtaOpHPBWJf5f2bZzkhV7cW0zjnIU=;
+        b=ZVkxzL+4LZxGrHuiZIP6N8XtCri1SxBEbT+ztMzZ1Xjq8lxMijNW8Yr2QPOxZcyUpo
+         vYyHHTOEiSfM33sfQoUwj01A/Kf1HtJ71Tapqd1vUEXifcmlH2QGfyZYj/wwcQbXjIQQ
+         YNxsWgTbuIpC0PeiCNGRNaEuPFqifjUhpAcU0G1Wy6+V5hKSjlGIwFlMKLnY87SYxLnw
+         qG3C9I/eOR4jQH/B7FgvhJPlOhsubaaMUo1kXQgbW/P5JjhYkmteLaoJp+0UELjWqf1e
+         PhZPsg1Fg9UpWNxGN7vbNI5If2vwbiczKNzJC9i2a208P1pj695RNb/ZQAfSvTT93bH1
+         UgvA==
+X-Forwarded-Encrypted: i=1; AL+hErFsFAe2l9zXkNRgZ97aJUD0K4wIpsK7tVOkEAfX9TUS5kRpcYDekwCJ/wA/XESfZBu6J8hd/ZMsZqp+SWE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+DNXK/2IjHP1lVZfDHnpj0aLpLmzGp55WCwU8mPamJ7r1HYaxQ
+	tU3KH+h6d4KeE2m828QKWJtFX3aP6C5h9y815+tNSlofBrgvCBenYRqtmbtRyQrWUrM6cNrIk+j
+	zJJgekB9grw==
+X-Received: from oikx18.prod.google.com ([2002:a05:6808:c052:b0:535:ea48:225c])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1925:b0:573:8745:a983
+ with SMTP id 5614622812f47-57f20602784mr9650480b6e.27.1796603664148; Sun, 06
+ Dec 2026 16:34:24 -0800 (PST)
+Date: Sun,  6 Dec 2026 16:34:18 -0800
+In-Reply-To: <2026120735-outskirts-caloric-4743@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,20 +78,25 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261206172242.3911853-1-irogers@google.com> <20261206172242.3911853-2-irogers@google.com>
+ <2026120735-outskirts-caloric-4743@gregkh>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261207003418.550350-1-irogers@google.com>
+Subject: Re: [PATCH 1/2] drm/amdgpu: Wait for xcp sysfs kobject release on fini
+From: Ian Rogers <irogers@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+	"=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Danilo Krummrich <dakr@kernel.org>, amd-gfx@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 03.12.26 15:03, Thomas Zimmermann wrote:=0D
-> After putting the object, the vaddr is potentially dangling. How does=0D
-> mmap deal with this?=0D
-=0D
-The address is only a proposal. do_mmap() then calls drm_gem_mmap(),=0D
-which looks the object up again and holds a reference for the VMA.=0D
-If the object is gone, that lookup fails and the mmap fails. If a=0D
-new object took the offset, the NOMMU remap_pfn_range() rejects any=0D
-vm_start that is not that buffer's address.=0D
-=0D
-This patch only stops the read of dma_obj->vaddr after the put.=0D
-=0D
-Zijie=0D
+Hi Greg,
+
+Agreed on both the changelog style and avoiding untested completion-based
+kobject teardown. I'm withdrawing this 2-patch series and will revisit a
+cleaner approach after v7.5-rc1.
+
+Thanks,
+Ian
