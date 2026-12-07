@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614655;
-	b=ZzpUnhu76i0YvzRheBq1CvNOPnJK30jY9cArKk/AWNsIEab34gKMd5m2WOoBN+2cAuwe
-	 C0f8V5X9cGI3UEqw/Q7ThaPBYUxtZVkup2UPAVo2nRvO+aIUqj2O7RMdyJUgBvEBUY+Kj
-	 95y1vZIOBKM6gE6v0BTZjEpwNtCDYb//Kp6CrYMHU+oas94+d77CNRHC6ywGDDWayhwR0
-	 dDGAEq7B6pmOKz1NE1nmO32iIc+XDBheF6pwK9YS1IzTk3X2uVz7ER2kYzR0/E//fah1J
-	 hfAFFiOk81lQf8SeJeQtFP0o+orB2PhvjLEFQF/eDIUTdGI1Vi1fWhf0TbVfsKdWxhQ==
+	t=1796614673;
+	b=tqR1zRuQJzGVmI4pXPNyqD/s7ZubbKttB61TjE9d/nQhBzKy9nJUEH0OFX58HGD3DLhq
+	 UxmPv9yu8sQ2s7Md2MBmaxN6oNgTvAOt5LHJW3lHoVJ/ddRrIqwnnhczQnNzCuIjpuQ0H
+	 AEy0Deeni3jaWjhxalebEu4d7kx7pCnFHfx9UOz/Vhd82gEF4pD1HFzwZcmGi026Gtz03
+	 3Z97rpcqHAe58jD01/RNfTUqdwiJ/DuJGCUyOieLErkMwQjl2a+zAxHsRiQvG7jpXuKZn
+	 Hyj72knhABRfhh1THwAEzOIh9X3p74btvNp7Jb42K8RWvLMATtAMLwNj3BnCdWBzqkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614673;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
 	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
 	 In-Reply-To:References;
 	bh=/1vThSOx4XLVrcC/4wu8y2K0OZKAC5918Fc2SLC/Lf4=;
-	b=tHM9RAk6xPY+bTcK2Ep3P+RNzSDI563BtX/Bl79t66BpCCM7+TTiZ/1nliOl91sSHY/h
-	 TlBitLniFvhyyAj6z/S0l5zI5kokUf8cJR3PqXdHvBf3oi8AVdUih+9Evd8DngPe8LFpW
-	 wPHqBqUMZRWj3gXgi8vuQMCwbn4/lBZJfte5NaiVsHpZZcCiCwOJoC7QqVqXCS9ioQEmB
-	 6LeZwKzUgKOC00GJjKjzKnIy0G2ccLYBeoNe6iddVS2xnQRpDZFV5UZgvzjVjhQS+haLY
-	 b41aSj8lDVhNRNARJEaAH91cpqxK+KEyH4mIwzSEXibQUEl2sSzh0WqvtjK8OwuNE+A==
+	b=3CQC3NCAotiTMQR4M8pELH+m8gcVu0Y1POXMzij7+gtltd75d4QfR1snbwPLUMtUf85a
+	 4LsdNL7FgqspdaaYT7uSjKXbvShdXr6L3ICcSvTcuUfGmIMWLINmvZwPhzyUUZoROYCzb
+	 vp1bJZIudSpcQIP1XoOnvNIYTkRyXTmXEUJbB9PBAvwi0Ee55JmEeZLKCqnIsG5WTTqbE
+	 wa/N4zyeN5w9fk4juWLI34j4zlGw/T7RAwo9giHcpdItOCRsD8fJpTgJtozLUEPIxQ+Lz
+	 55XJ4ERrIOcqSrFV4bLhsDyf2MyEt9kvBJxQyzGSeXuBbXK3lBkHFptlLFXB4KntpvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cyVYewom;
-	arc=none smtp.remote-ip=91.218.175.75
-Received: from mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T3jtdmAN;
+	arc=none smtp.remote-ip=95.215.58.89
+Received: from mta1.migadu.com (out-89.mta1.migadu.com [95.215.58.89])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1F8606A33A
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:37:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B1F8606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76B4606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:37:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A76B4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cyVYewom
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T3jtdmAN
 X-Envelope-To: linux-kernel@vger.kernel.org
 DKIM-Signature: a=rsa-sha256; bh=jyrOPPFKqgdisOESOzBX5+EAJzh/6abyITbkjzlexOQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796614652; v=1; x=1797219452;
- b=cyVYewom2zT/pVxhyMOHz18403CLvWdTS2H79Xka+w1UkwuEKNBuU04o/IeYiYU/zFHiHdFH
- uBDLMN2SVyp+94yXxfcA7fU6Xqv+bgfT5Dvbtyh/OXe9+bQ2PGNCuYiqeTFY9Hji0b8ZK0n5ekr
- FW0bzH/k8lGmeGXtcp7LnmNE=
+ t=1796614670; v=1; x=1797219470;
+ b=T3jtdmANcFXnXZ5wnzXAt3iuo1pk+J7/BRfmcfZVQBMRh6gKU6WodJyA1AfdduWDjeg7uuMO
+ mU9iIqijh6WmHfuxa5eGgO11N+ljOZGBANRkbuYMluI3FPX55yZlCgR9CLReJDSyK8zc9X94Rye
+ Wxu1/HJMNez+h37Tuu1mJ8+k=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9e84dbd0b18d7a20;
-	Mon, 07 Dec 2026 03:37:31 +0000
-X-Mizu-Trace-ID: 9e84dbd0b18d7a20
+Received: by smtp.migadu.com with ESMTPS id 8da7a5fa0e80088d;
+	Mon, 07 Dec 2026 03:37:50 +0000
+X-Mizu-Trace-ID: 8da7a5fa0e80088d
 X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -56,11 +56,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 03:37:31 +0000
+Date: Mon, 07 Dec 2026 03:37:50 +0000
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 From: "Siratul Islam" <siratul.islam@linux.dev>
-Message-ID: <c47783d1a90f3a762b1a1cdb0b0a5c471096c326@linux.dev>
+Message-ID: <4cf19b4ea8390706deeca1182f6a2f4ee5f13006@linux.dev>
 TLS-Required: No
 Subject: Re: [PATCH 2/2] iio: proximity: Add driver for ST STHS34PF80
 To: "Jonathan Cameron" <jic23@kernel.org>
