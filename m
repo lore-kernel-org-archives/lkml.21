@@ -1,45 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670025;
-	b=05+AD+dMEf03VNivNIZFFbM2UZIVVkmacCcrQOAeMQFKlVOoUrOL+Rw5eZunJ5Ca41CI
-	 nllWMsX7HdLLJOtbaho0b0OnwWfxSsS/Ferg6ymfnCVyBOAAB19CoMQ9xzHcO5NVie1IS
-	 ia1Q4x5m1eaDUnqrbT1VJVcLrsTLCEx7XJDzjLVyZOHHGJRBN7ZsGE0lA9KfgVvoh5hvC
-	 7UiX+MZzFc+tTKtp1eSNMDtr5XNsvhjs+z6PKBRAB2LO3kwr7UX19+hH38EqNtRSkEVGh
-	 vOKFSB5CzdodUVieUfhJ3MTJQKQwnq3zM05sIDKtA55jy+QL4iLxOCun0Gk2qDs+KIQ==
+	t=1796670065;
+	b=ZWMmXZKuKinPeeXdw/VqsDwH5sRnvQlYZjYhNmIbrBFnsfqbhN9NYXwA6cb+4HD7mzJp
+	 Ld82VUBwKE919UE7D+phQF+qenQIWrLzZqmyq8ZB5cDSpPvUXxQkwjpah7EkWhfAXbsKs
+	 IC3mi4SO8B9l/1TerSJKEqYiDSYxiWX/CMfOlOS1/dbF8twyq8mwialWuwM7Kh19vyRK0
+	 PlAYDBKLPi1QUiJ0yMLhROk3+136UETGcn5/H+WMY4fxw5PluARTMK9ovQ5HQ7W5lGOzZ
+	 ceCRFdshdma7HbtY5S8CnUoGj0+Tk9cVpC8OquHcEBfthHGFLEm7boiZrv9Oj54h/Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670025;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=NxRJOZC+A9MKtVU0SBuc7SnFHClBWAh6Mb8U6zgXrIo=;
-	b=UgiuRojshc0R3oqsElkPDorhK5KDnU8fp1+sLfCGe32rJJyjw+drBQTpUvxK6FJsXDWP
-	 Mu7iZeML0zhsdCsXC/taDlG2LrGcq6gTF7wOYeFgeuqM8mTc8LcuarCobd/181SSPPKsE
-	 jMyB1v1oKG+cUiGrcsdS4DKtLX5skKZ1yeybQSHryN0PqY/8nZpuOYQlX9/4sOiY9pTq3
-	 sO0IJwUzzImDz21oQAQY8qYpKzGOM1lRrQ1bY2K3FvL4QJhlTR6kYlxDFq/QQU+/r/bvv
-	 qDw6rKUcIF0CCAa/ej8m6N/QjxzgZd6yCS6Cc3wCVLoHieP1cWAWHOdyiXyYkXlA69Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670065;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
+	 User-Agent:MIME-Version;
+	bh=kmFR/154FRp2pmDiHTNR0QdANZ17dVr7ylMGotklx30=;
+	b=DqKjpcV0D3vNv+BswMnaWAKdusvpRjlsCCBQ8U8tnhatS9/3WjEjmY5SEzHzC85JtRwU
+	 0Dmbvi2dVt8quLqdE1TMx6+ma/GD99gTTcL04SGZzd1JJn63L4NeHlKNfN9AUGl4sdeha
+	 +VF+YybtTs7YKAgFXiat8p87jnaBq23ys9vaUFg9lgKUw6PlwLY6hT1s8RjzNVnEVTSAX
+	 F1Ulv8pU6Epp4M53wV+AClV2ffh89Tut/j4S6SEUHKeGvN4fAL7/5bgpqedepFSScic2w
+	 WzLzcwjR0KSOE4z3YuRwyDgg4ILqg+xkDH8ki4l/0fPuv2FcYQSo+CoNDAvfukDk+Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UNEiXm78;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=V+pHbzKN;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E8A606A336;
-	Mon,  7 Dec 2026 19:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99E8A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D660E606A32D;
+	Mon,  7 Dec 2026 19:01:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D660E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UNEiXm78
-Received: from smtpclient.apple (unknown [219.143.180.254])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700a5a7b8;
-	Tue, 8 Dec 2026 03:00:19 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=V+pHbzKN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796670063;
+	bh=MJbMLQ9dp+N83WbQY0KyhIAz9ipVDTSYh8NBKoqUGHQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=V+pHbzKNqbV+AUHNvz6ZL24nalKTTkltEZkHywzPC5UcRG4lvx/B2i1FffW+foSej
+	 J/VIF3TZtfA00li1i2UrDYjF+4SuJXumFRe+3thEaAkVIst3LNmemEtaYVUI3TTonA
+	 nJegvUE0UtqZOeiAtQ6ZSG9yhexVWGOAL9IgEO6IQVfJz9zLHzpxxrb47qnifhDcdt
+	 IfGT7FQFr/HYKH7gWBhdUzk2yCSilz4STDIw36iwKLF9txRmaYgRviMgLfFDdMb/Ms
+	 qM78zVtksTaxD4Ex+pQZSaQtNod8iKGZwdMre07TLDiPr3nhd1z6GwghyWFt2m6ZB5
+	 eyME/UBW7Bplg==
+Received: from [100.64.0.214] (unknown [100.64.0.214])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1)
+	(No client certificate requested)
+	(Authenticated sender: nicolas)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id D0D6917E010E;
+	Mon, 07 Dec 2026 20:01:01 +0100 (CET)
+Message-ID: <f8608d9ed9920d8f0162742614e0922a6a47897b.camel@collabora.com>
+Subject: Re: [PATCH 2/2] media: verisilicon: av1: Lower the VPU981 minimum
+ size to 16x16
+From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: aiyengar1990@gmail.com, Benjamin Gaignard
+ <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner	
+ <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	stable@vger.kernel.org
+Date: Mon, 07 Dec 2026 14:01:01 -0500
+In-Reply-To: <20261204-av1-ref-stride-v1-2-5d86fb6d6858@gmail.com>
+References: <20261204-av1-ref-stride-v1-0-5d86fb6d6858@gmail.com>
+	 <20261204-av1-ref-stride-v1-2-5d86fb6d6858@gmail.com>
+Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Organization: Collabora Canada
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-KwCp4xUcBCJX8ZPVgb+M"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,162 +90,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH net] net: qla3xxx: init workqueue and timer before
- register_netdev()
-Message-Id: <CC87EAE3-A7E3-49C7-B04D-0FF426E1C58B@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 03:00:08 +0800
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>,
- linux-kernel@vger.kernel.org
-To: GR-Linux-NIC-Dev@marvell.com,
- netdev@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa251e0d62503a1kunmf21879b81264b3
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTx9JVh9CSEofSB0dT09ISlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSkJVSk9IVUpDS1VJTk9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQ0xVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=UNEiXm788eDNG8rE8K7/q6B6Z1fo5H3w4d0/urm700hlSYejvQRjGCbnQFHyQJypuH9sf6XPEH7URNSGIM9KauZ3LAUd2TG7UF78lQ13UheytwsSo5CskewxEo9zqJy43pr6sr2pa534uuKmlwXKSgHOk4Q29zOEIAxSxxgDh8U=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=NxRJOZC+A9MKtVU0SBuc7SnFHClBWAh6Mb8U6zgXrIo=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
 
-ql3xxx_probe() registers the netdev before it creates qdev->workqueue,
-initialises the three delayed works and sets up qdev->adapter_timer.
-Once register_netdev() has returned the netdev is visible to userspace,
-so ndo_open() can run on another CPU while the rest of probe() is still
-pending.  qdev comes zeroed from alloc_etherdev(), so until then
-qdev->workqueue is NULL and the works and the timer are uninitialised.
+--=-KwCp4xUcBCJX8ZPVgb+M
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-ql_adapter_up() installs the interrupt handler before it initialises
-the adapter.  ql3xxx_isr() queues qdev->reset_work whenever
-ispControlStatus has ISP_CONTROL_FE or ISP_CONTROL_RI set.  If that
-happens before probe() has got past register_netdev(), =
-queue_delayed_work()
-hands the NULL qdev->workqueue to __queue_work(), which dereferences it
-and oopses.  ql3xxx_tx_timeout() and ql3xxx_timer() use qdev->workqueue
-the same way.
+Le vendredi 04 d=C3=A9cembre 2026 =C3=A0 07:12 +0000, Arun Iyengar via B4 R=
+elay a
+=C3=A9crit=C2=A0:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> Frames below the 64x64 format minimum are decoded today, with the line
+> stride of their own width. For frames narrower than 49 pixels the stride
+> of the 64 pixel wide format does not match that.
+>=20
+> Fixes: 003afda97c65 ("media: verisilicon: Enable AV1 decoder on rk3588")
+> Cc: stable@vger.kernel.org # 7.2+
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-Create the workqueue, initialise the delayed works and set up the timer
-before register_netdev(), and destroy the workqueue if register_netdev()
-fails.  ndev->name is still "eth%d" at that point, so name the workqueue
-after the PCI device.
+Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 
-Discovered by a static analysis of probe() ordering in network drivers.
-The oops was reproduced on v7.3 in a QEMU guest with
-no QLA3xxx hardware and no modification of kernel or driver code: the
-unmodified driver was bound to a virtio-9p-pci device, out-of-tree
-kprobe modules made probe() pass its NVRAM tests, held it for 20 s
-after register_netdev() and forced the branch the handler takes for
-FE|RI, and the handler was entered through the CONFIG_DEBUG_SHIRQ call
-in free_irq().  The race was not hit without holding probe(), and it
-was not observed on real hardware.  Reproducer available on request.
+> ---
+>  drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drive=
+rs/media/platform/verisilicon/rockchip_vpu_hw.c
+> index 1248f9086ff1..f3e7c881d85b 100644
+> --- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+> +++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+> @@ -19,7 +19,7 @@
+>  #define RK3066_ACLK_MAX_FREQ (300 * 1000 * 1000)
+>  #define RK3288_ACLK_MAX_FREQ (400 * 1000 * 1000)
+> =20
+> -#define ROCKCHIP_VPU981_MIN_SIZE 64
+> +#define ROCKCHIP_VPU981_MIN_SIZE 16
+> =20
+>  /*
+>   * Supported formats.
 
-BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
-Read of size 4 at addr 00000000000001c0 by task ifconfig/2101
-RIP: 0010:__queue_work+0x96/0x970
-Call Trace:
- <TASK>
- queue_delayed_work_on+0x80/0x90
- ql3xxx_isr+0x2ce/0x300 [qla3xxx]
- free_irq+0x34e/0x4c0
- ql_adapter_up+0xc88/0x2c70 [qla3xxx]
- __dev_open+0x231/0x460
- __dev_change_flags+0x2e9/0x390
- ...
- dev_change_flags+0x64/0x110
- devinet_ioctl+0x959/0xbe0
- ...
- __x64_sys_ioctl+0xc6/0x110
- </TASK>
-BUG: kernel NULL pointer dereference, address: 00000000000001c0
-Oops: 0000 [#1] SMP KASAN NOPTI
+--=-KwCp4xUcBCJX8ZPVgb+M
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
 
-Fixes: 5a4faa873782 ("[PATCH] qla3xxx NIC driver")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in the same QEMU set-up on v7.3 (KASAN, lockdep, DEBUG_SHIRQ):
-13/13 runs without the patch oops as shown above, 4/4 runs with it do
-not, and three bind/unbind cycles with no concurrent open behave the
-same with and without it.  Compiled on master (d14d00a5fea1) with W=3D1,
-no new warnings.  Not tested on real QLA3xxx hardware; the driver has
-no selftests.  The unmodified driver still reproduces on master
-v7.4-rc6 (292ac9b693fa): 3/3 boot runs hit the same signature with
-the master-tree qla3xxx.ko loaded as is.
----
- drivers/net/ethernet/qlogic/qla3xxx.c | 32 ++++++++++++++++-----------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/drivers/net/ethernet/qlogic/qla3xxx.c =
-b/drivers/net/ethernet/qlogic/qla3xxx.c
-index 1466ec85de24..3d59e0962cf2 100644
---- a/drivers/net/ethernet/qlogic/qla3xxx.c
-+++ b/drivers/net/ethernet/qlogic/qla3xxx.c
-@@ -3844,20 +3844,13 @@ static int ql3xxx_probe(struct pci_dev *pdev,
- 	if (qdev->pci_x)
- 		pci_write_config_word(pdev, (int)0x4e, (u16) 0x0036);
-=20
--	err =3D register_netdev(ndev);
--	if (err) {
--		pr_err("%s: cannot register net device\n", =
-pci_name(pdev));
--		goto err_out_iounmap;
--	}
--
--	/* we're going to reset, so assume we have no link for now */
--
--	netif_carrier_off(ndev);
--	netif_stop_queue(ndev);
--
--	qdev->workqueue =3D create_singlethread_workqueue(ndev->name);
-+	/* The device becomes visible to userspace once it is =
-registered,
-+	 * so the workqueue, the delayed works and the adapter timer =
-must
-+	 * exist before register_netdev() returns.  ndev->name is still
-+	 * "eth%d" here, so use the PCI device name for the workqueue.
-+	 */
-+	qdev->workqueue =3D =
-create_singlethread_workqueue(pci_name(pdev));
- 	if (!qdev->workqueue) {
--		unregister_netdev(ndev);
- 		err =3D -ENOMEM;
- 		goto err_out_iounmap;
- 	}
-@@ -3869,6 +3862,17 @@ static int ql3xxx_probe(struct pci_dev *pdev,
- 	timer_setup(&qdev->adapter_timer, ql3xxx_timer, 0);
- 	qdev->adapter_timer.expires =3D jiffies + HZ * 2;	/* two =
-second delay */
-=20
-+	err =3D register_netdev(ndev);
-+	if (err) {
-+		pr_err("%s: cannot register net device\n", =
-pci_name(pdev));
-+		goto err_out_destroy_workqueue;
-+	}
-+
-+	/* we're going to reset, so assume we have no link for now */
-+
-+	netif_carrier_off(ndev);
-+	netif_stop_queue(ndev);
-+
- 	if (!cards_found) {
- 		pr_alert("%s\n", DRV_STRING);
- 		pr_alert("Driver name: %s, Version: %s\n",
-@@ -3879,6 +3883,8 @@ static int ql3xxx_probe(struct pci_dev *pdev,
- 	cards_found++;
- 	return 0;
-=20
-+err_out_destroy_workqueue:
-+	destroy_workqueue(qdev->workqueue);
- err_out_iounmap:
- 	iounmap(qdev->mem_map_registers);
- err_out_free_ndev:
---=20
-2.43.0
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxcCbQAKCRDZQZRRKWBy
+9GKUAP99WCuxY0GdfAXKiTugj9lvhOXoQR7DwynrOLRunDdTiAEApebEjiyBnSe3
+fRAFApNzPPw4Gzo0Ct2c+A0a69n6sgM=
+=VIjf
+-----END PGP SIGNATURE-----
 
+--=-KwCp4xUcBCJX8ZPVgb+M--
