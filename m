@@ -1,75 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627637;
-	b=nWadKVkGnQIaYt595J+rBOPO7TZxBFRZnwT8X95w2xdA0uXHyx5sE6DG+xsYQXQ+zYyp
-	 UvCatLDt4G7sooDCTD/axVxtcMrH/ML3YWateNdgebhTVBZpUqRY/eEByhbIgh2wQU3Uf
-	 UhEzEIjekE0gKDPSQxPhqJhYirBS0wrWREWogOMWIylwgEo01MKujmCaed1ADCtZoNDX+
-	 O2ICZZtfBhLpCVD6iH+FLlATAsgJClaVA+105HfI7Y46ZIXhTCTuy33Ei6lQBd2Hc4y2t
-	 OCaiNntclvQ5nrmsQsT4IvfRRR/CoTKaQ12JJFtP5AqSK/WfGcqoDR40dUQm5sKIQwg==
+	t=1796627792;
+	b=cP2L2hcmpI4C/XnC5Pu2MGlDCdUT7gTurMLUp14QDYwsH3E6G/HdvGuslwePHVTCPRF7
+	 fxDdZTsDfvsos52+16kdb08Otty9wDEcZD1CmgSwEw1VzWLGBmkptQUR9gbILNUqH12YF
+	 HIqsPzno0NNW8HqwZMUljD0boW97Tg9PvvN+8jYcLj0kNDvxDh/2RGz6WuzBXOIqjD3JB
+	 KyztlmY4RkLrV23vhiQrZ13MrEsmqyozXXalJItlVky+HsAWsCO+4dwxCQzOhXhpzDOnV
+	 7Z1OA8G4+LMTF75jfGugxYKNunqXLswcukd97r7tXVGE3pU5tYhvlL3uGnJC2FlGVOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627637;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=gukvrXy6QvQdztFOgxkr+I9pMnxH8Tpkf4aiH+umc0o=;
-	b=VtYm7ubIWzNyHVFRYcS3Hjo20NKa3y0JfmQDJgW+rr3iDpT5iNPyF0DcmmBM3x3ucIpV
-	 qvYuUY7zHc65kxfwJc/IpshimBltj9L9Hkx1MNnm0fJRuFnif1OJy85BaIoNJlEb/5uBv
-	 d8hggWpro5luSzoBmFXSKRVXUrkJja4TW22qBJ1JjtUbnK9gQ9rX8DEziPJ+kQAoGFWlc
-	 hyOQrQgNbZYe813o3+bHihyU5DgK20aU3A5p/W+B3WrPpRbw3WK3VU5L69cBAPGmk3ehv
-	 bz/YqRs1dgnrxeCxCHafH6lXEdj+pi4BhJUURVCqLpuio6cGQZz1EUDsGmgzmGLkD6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627792;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=nbwd4nK70uBfCqKnRyaV96yHGeTfr+yXSuR/g21Kb6s=;
+	b=PhA3ZrLWqoiSg0hbsYWh1a4Xb60Ptg+tU+g0+Ee42/CMtTE3YuHOGFuyWFM/3S58xcdH
+	 FQAWD5avh633fxtVFqPICY+QQrgj74ueBjKf6n3Hf4Tgv50mgZk7udP47YJsESRCed+80
+	 ozG+6FKmd7CQvGe6Wh4Z8VsNQLtQ/KpyqqDwxZVO8oN8YBpqCFs8loEKesLz5pJNBOdg0
+	 u803M1R7kwapPotVzgWpnKcVQU8wkvHoiMDFzRCyQPrfuaLlu2xImQ48APiPRs4n+HHkD
+	 k8B+IgGDeAMHS+su/TCmsEcsZjZvBysm6W0DpRtfJf4X02ekcWX3ZQ6GDgG/+fb7AuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bEsK2TyY;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C6A606A321;
-	Mon,  7 Dec 2026 07:13:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56C6A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=mail.zgclab.edu.cn;
+	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
+	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SCPrlJYU;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7457D606A31D;
+	Mon,  7 Dec 2026 07:16:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7457D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bEsK2TyY
+	dkim=pass (1024-bit key, unprotected) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SCPrlJYU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796627637; x=1828163637;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=gukvrXy6QvQdztFOgxkr+I9pMnxH8Tpkf4aiH+umc0o=;
-  b=bEsK2TyYaAPEC5cS1zc4zcX92s9Bzh/wbMbZfYfw+sfNqXBmeljxMva0
-   xd8aZpfJMBhN8JShReMeCQ7z/7E+U0vYO/yk9lhO4/thN1hR13AXNYkRZ
-   JlY2vw+vo3b4vv2hTmPc7TwmNoQbcPoXuRs3239sr/D4lqchWXE7sOwVe
-   hyOR3Isb+DPQ4VSHmBub7Wyt8mwSxVTKW0D6UjFQTpIUx5rrd45FCPc6E
-   gLx2WfXBywKJ4ViRF7PBew2hJdSiW8WPJJUV/70rxdLloH/Ey1V6/dhAQ
-   Y7bZYyI1YX6c1pV9yxACn0ckHNbs79r8EdHnBNV7lPg3Q+UMtGEWrIkXx
-   w==;
-X-CSE-ConnectionGUID: R8AfzCX9S4CtsNiJXMhi8g==
-X-CSE-MsgGUID: GOm+dGhpS8C/EKW/AGb10w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5547221"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5547221"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 23:13:56 -0800
-X-CSE-ConnectionGUID: QFtVuUW3Tlm9gVSIfOQwcQ==
-X-CSE-MsgGUID: WgQVqSnjTayB5WfvePMlcg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14923489"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 23:13:54 -0800
-Date: Mon, 7 Dec 2026 15:13:50 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Jonas Zhou <jonaszhou@zhaoxin.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>,
-	linux-ext4@vger.kernel.org, yi1.lai@intel.com
-Subject: [linus:master] [ext4]  2a837444e9:  stress-ng.fiemap.ops_per_sec
- 35.9% regression
-Message-ID: <202612070849.24682aa9-lkp@intel.com>
+	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=nbwd4nK70uBfCqKnRyaV96yHGeTfr+yXSuR/g21Kb6s=; b=SCPrlJYUU1XH1
+	TBkTQYXjvk8OnPaYYtZHkUvTcYIjOFnqa0LOEKV8ypxlDsEYuzB6Luq2iinme2SB
+	R8aVxw+rmLMuSwkGmM8gYQl4bCSztb1OmIstltVRqCICG+zb9c6C/WirJXogMERr
+	G7r0ZAGG3gXTe+pGTW1NSG/qTmuU2g=
+Received: from dwc3_v2_final.eml (unknown [58.206.202.11])
+	by web1 (Coremail) with SMTP id yAQGZQC3Lj88XRZrbVQpAw--.58836S2;
+	Mon, 07 Dec 2026 15:16:12 +0800 (CST)
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-usb@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] usb: dwc3: meson: g12a: disable vbus on removal
+Date: Mon, 07 Dec 2026 15:16:05 +0800
+Message-ID: <179662776564.26756.1941470675185888587@mail.zgclab.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,73 +55,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yAQGZQC3Lj88XRZrbVQpAw--.58836S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7WFW7CrW3uw43uw18AF45trb_yoW8ZrWkpw
+	4jgrWkKw1kZF92va1DC3WUuFyrtwsxG34kGF97K3WDWw13GF1UJrWxGa45XF1kJrs5twnY
+	yrZ5tw4UuF4DJaDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF
+	1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwAC
+	I402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GF4l42
+	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
+	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
+	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4U
+	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUgF__UUUUU
+X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgIOD2sV4tH6AQABs2
 
+dwc3_meson_g12a_probe() enables the vbus regulator, but the remove path
+neither disables it nor runs the suspend callback (pm_runtime_disable()
+and pm_runtime_set_suspended() short-circuit it), so VBUS stays powered
+after the driver is unbound. The probe error path already unwinds the
+regulator, but remove() is the missing counterpart, leaving 5 V on an
+attached device after the glue driver is detached.
 
-Hello,
+Only disable vbus when the controller is in host mode, matching
+dwc3_meson_g12a_suspend(): dwc3_meson_g12a_otg_mode_set() already
+disables the regulator when switching to device mode, so an unconditional
+disable would drop the reference count a second time in that case.
 
-kernel test robot noticed a 35.9% regression of stress-ng.fiemap.ops_per_sec on:
+Fixes: c99993376f72 ("usb: dwc3: Add Amlogic G12A DWC3 glue")
+Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+---
+Changes in v2:
+- Guard regulator_disable() with priv->otg_phy_mode == PHY_MODE_USB_HOST,
+  matching dwc3_meson_g12a_suspend(), so the remove path does not disable
+  vbus a second time after dwc3_meson_g12a_otg_mode_set() already disabled
+  it when switching to device mode (Sashiko AI review).
 
+The unclocked register access in dwc3_meson_g12a_irq_thread() during
+removal that the review also reported is pre-existing and independent of
+this change, so it is left for a separate patch.
 
-commit: 2a837444e911ae75e24e71b1c2a32b6d6e1ef8b9 ("ext4: move orphan tracking away from journal state") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
+ drivers/usb/dwc3/dwc3-meson-g12a.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-testcase: stress-ng
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 224 threads 2 sockets Intel(R) Xeon(R) (Sapphire Rapids) with 128G memory
-parameters:
+diff --git a/drivers/usb/dwc3/dwc3-meson-g12a.c b/drivers/usb/dwc3/dwc3-meson-g12a.c
+index ca07e813fd64..1b5bd088427a 100644
+--- a/drivers/usb/dwc3/dwc3-meson-g12a.c
++++ b/drivers/usb/dwc3/dwc3-meson-g12a.c
+@@ -847,6 +847,9 @@ static void dwc3_meson_g12a_remove(struct platform_device *pdev)
+ 		phy_exit(priv->phys[i]);
+ 	}
 
-	nr_threads: 100%
-	disk: 1SSD
-	testtime: 60s
-	fs: ext4
-	test: fiemap
-	cpufreq_governor: performance
-
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/202612070849.24682aa9-lkp@intel.com
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261207/202612070849.24682aa9-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/disk/fs/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
-  gcc-14/performance/1SSD/ext4/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-spr-2sp3/fiemap/stress-ng/60s
-
-commit: 
-  291cccad43 ("ext4: set awu_max_opt to awu_max")
-  2a837444e9 ("ext4: move orphan tracking away from journal state")
-
-291cccad437eafaf 2a837444e911ae75e24e71b1c2a
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-  50676491 ±  2%     -35.9%   32493870 ±  3%  stress-ng.fiemap.ops
-    844741 ±  2%     -35.9%     541709 ±  3%  stress-ng.fiemap.ops_per_sec
-   7000909           -11.1%    6224428        stress-ng.time.file_system_outputs
-  64244094 ±  2%     -34.8%   41871927 ±  3%  stress-ng.time.involuntary_context_switches
-     19872            +2.4%      20342        stress-ng.time.percent_of_cpu_this_job_got
-     11900            +2.5%      12195        stress-ng.time.system_time
-     53.17 ±  2%     -22.8%      41.05 ±  2%  stress-ng.time.user_time
-  15001445 ±  2%     -22.8%   11577210 ±  2%  stress-ng.time.voluntary_context_switches
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
++	if (priv->vbus && priv->otg_phy_mode == PHY_MODE_USB_HOST)
++		regulator_disable(priv->vbus);
++
+ 	pm_runtime_disable(dev);
+ 	pm_runtime_put_noidle(dev);
+ 	pm_runtime_set_suspended(dev);
 
