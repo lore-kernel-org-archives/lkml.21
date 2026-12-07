@@ -1,104 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657550;
-	b=J2NCiMtXRqNzT/MGazlyO2+/DIP/t5g3QRl0jwzY1r4k/cPnAIQrHp3htpafF/lX3P4N
-	 XNInsoIH5xPh/rGphXHKNGK+Aqm2j41jGAnts4UQ3j6g5zwDxT6ffraUyy1Wi9UMbcWLm
-	 vpkP6kxgtTklF5in3Tn++qvCOdv3GCOfIEE7GU6UroPKKAs9bvqDfjalz23mfU68oYp8z
-	 jqpYOYO3WoNIwgqfxVrbI3yFRLJZQUXtFBxCWsxSAaib1oIsO0qOAP+TlqmUtT3WsBa+e
-	 BC4YbqnVapR9iZ2iN44VOKkj/aQ2E1ZaUjS0Y9h7WmG8b04ZxqfLwUFIwBZqKToXbMw==
+	t=1796657558;
+	b=cFAed3zQ3Snicug/W5N+47YgAa+WslzFPrQwTR4Y262WBcShpjVwD6Hu//7JObWC3KYm
+	 ESi5cm5mrGOUral5T9Q4j9gGMe/tpxTG56rR8+rXstIoFbMA3mhJkXRfnqwlZQIU8Q9Zu
+	 DA5oYqTzgwmorxeSCbtL07NPD+R4LRAsj7YzwLLP1yxM44jAX2C+Xyffy2a8CWJenG8/6
+	 i7WVAW9PuAg/9LB9y8qktbLVO7CC4f0zE8ovTYGPnJOcbuP5jRaf6xvuJAMTjN5p2LIcN
+	 10fZMcLUN1xtwHrDFFAUcY61+ttimFTfAqq4KuqmFGa65sPIEqDmGnVqhHbmmMEwnDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657558;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ImfR0VeldCAyf4ElwnKhD/PwWHL5+/10Rx5oRaCq0g4=;
-	b=tUSkfPqBVgFqo1yTpQRpkZvSmfzkBMUll35cDa5+gLBf4LgkZmPCO6ypu3/D32IhAIM6
-	 dcDCu4FrZgWNBbaNnP5erMbH9riBygLlXlGYRGAIxWxhEtodVBFbOLKVs7r2aiUxrYouA
-	 umfTv9A8L+k2Ty3YHvXrf/1LMmvTa9q/d1EUvStufK8Z/uA0xiRNszooW1iKYi0bXITtN
-	 84FW3/eDDQ++gb0FBKSjjESz/ndJaI745Ju6z6oXcTGepZi+e6iDfk5WqK1AFfAwIxGiT
-	 Laf8ZL157dSxmu5A9Ju5+IKsp6JzUT1gZ4hChZtG3cfiy/t0h05tXNEZd4xyfYinlnA==
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=oYPY2Q5njKf74m/db6G7CrrRC8YdSLNMH8IVZ+hEzxw=;
+	b=SSP1n+hVUqMg1f3vZKlXFSV24+jiV2BVds+h9C5I/nIij7ZNgfcgiI1klRfah6CSJN7R
+	 0oZJy4d2zcAy/XzAURZoyCsLoXAX3MY9L7xIGKtnEV0DNh/wzkVhQAiIP9SHFqMwVjG0s
+	 d1IDx7eRRFvitPpzJg43hjf9RWbx0FtlEl/Ow7CE7InZV7Fci+K2oz1sUeHHaXoGcWDm8
+	 xjVLX71q9qjXKGbEgYGctMMGDs70ZWw5538AsAlDxuAkb4CU2St1VmPkEoMfA3rrWPLhj
+	 +h2yppiBnTCNAP9cIMuLoFkAlmvBi0+SqXDd/7GwFZZ8Gfub83++qJsiT2g+fndL4cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=VZfXAZgQ;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=So2CEaSw;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD7D606A338
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:32:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CD7D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658EE606A68C
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:32:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 658EE606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=VZfXAZgQ
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2308641f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:32:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=So2CEaSw
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce12ecc2af9so1277392a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:32:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796657547; x=1797262347; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ImfR0VeldCAyf4ElwnKhD/PwWHL5+/10Rx5oRaCq0g4=;
-        b=VZfXAZgQQ8KS5yduo5VkpX6yRLzKsZuoy/ac+a6EP5FqonNFquEjyDpY5i0RRcDxJi
-         PpaHHq6jCPCWnoP/cVNQJo9s41+P4thn3RRmUmupYzJ2Q6DvAykqtByelu5s0aaaLNBU
-         UEL/uurZrfypXOSItUrzLxTjyNtXry1XqaBe8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657547; x=1797262347;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796657553; x=1797262353; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ImfR0VeldCAyf4ElwnKhD/PwWHL5+/10Rx5oRaCq0g4=;
-        b=t+pO1OSx4f1eIFWH7fLhG0C8BTnQW1wVmetQbxU4GOwKN/6ftqDVe4lxSUoKdroPVj
-         pL3NHxB7v/msYf1Q31yLusHgJTIwioEYERpKwWQW22do3SPsmSavDPDy/Bo3y5OPUPFX
-         5INbw01SxCZIWhThkJXzHFcKn8x69U1WjDawxIPypzgF40wRzHsQgZg0VoQ6RktQh6o5
-         Xvv5vnxcKNSKZGgtzrwUQjYIfyR71jxsmrZ6uyJu9cuyZYeMHZ2qyFZksAKo0WJcDruy
-         uE80f8sYtLt+uC2OSfhNC5c1bJ9r6VpDzPpJmZ6fbq9g5iifXvR05ngSMVW/mKw+ohBW
-         1QQQ==
-X-Forwarded-Encrypted: i=1; AL+hErHybYQqncaGW0wPlE2zAbTprVf2ny6djVxgbbtXKWp1PLbgrvohnoVe9XeJVBUfouWhFMt2Frr6i5o+68s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9aGJya08kDoZJstqmAxpuyKlV9pAqBCQUHT8lH1zkOg5VCIbm+
-	GC/n14ypdVB9nIVmpHWaeJ00RJODVWHn5A2YNxitrQQJkZPO/lzImK6hHthjiO3t7WM=
-X-Gm-Gg: AZFdTZftZsjMCl0Lc8VR6UDn3MDWPqxBaBO8L071adypwA6SIBFKT92mvjx7T0hsVht
-	d2/B2CsnAATfyDQy7u+rp4JoIUg/5Fo/o1XLPUE+s3j4Ty3umSr05ZvOjCeE10je1NM6Rmwn8DY
-	v8VjwJVa4MnuPsa0AAP7lHbGzR64fg86i+gPGAjSWDx9lojt4WdScB55H81QR8zS0FmNC0hIAQw
-	KRKntjgLeD9f+ZyKmALl1v83QI9wnOv8EJPoaPQvzB/JRjcw6dmu6FmwkbUdK4kYRu3WW2iesni
-	yAaZ/OLRVMW6u9q1k7l0WEtugJJ/zVDVru//A/PpflMb1ofCdYGNAMigkc2DnOCJujs5ZtfX7T2
-	5+8RRxxJa3zx4uQ6q61IChQ80/HjktcLdUgud7fSGWsyWySE0SAFwkKGfldQbP21e9yBkSRYWHR
-	RRrDhmCpfTGgie7JYmBXtTCZ6TDGQp9Q2AEgJeTtxS4xuClwtnJBsdmwwgGnFVhnnjzEUxuzW54
-	iHWrWm+x9OG4JZI/e5wGJEW3+ajy5qHz6K87ffYYyzcsjBZV/MGNk2eUCXkJ0grHH37FCHjQTzM
-	caO/pdInv660p+5pmcIV6gjtf8rzmFgYqfTCETEZffJerppJTrg4MMm/13aTKU5xbeIlpI33CA6
-	wkT4lUY8HT17C8afZlIgLwgcz4pHh2yVp68hSu3FkJaQyKSVsBA8crDM6bq0inCC0M9tUxi9xjl
-	PthmD4+C56YFcCaOyouMxfR/r+QA==
-X-Received: by 2002:a05:600c:670e:b0:4bb:c507:3d74 with SMTP id 5b1f17b1804b1-4bbeb8fd385mr205298995e9.30.1796657547243;
-        Mon, 07 Dec 2026 07:32:27 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace7csm22898006f8f.14.2026.12.07.07.32.25
+        bh=oYPY2Q5njKf74m/db6G7CrrRC8YdSLNMH8IVZ+hEzxw=;
+        b=So2CEaSwIdO5gokoNKEfGKvrdN3jnDnxVDCWSkTSchZlH+nHQ+Tc4qzb5DncaItR8W
+         KWIObAWBz5xubmgKXwPqtsjYTVVmgo0y/6KlStZRkkiBoPRUum/yqDSn/isKYLDv7b06
+         I9bBQ1dUmpoelgj6gAW63RbFEmPCUpEzuCiPV4xkITBD8OH4p/zIat3dJc44QWFpRTkl
+         qIkvD46T3fpbdTLslW1zO9hN7eZfVTGJaKu1HiufMDzISr+jT7xLjS+w6fOJdmWdvIuU
+         V2vVTxVbHbuYdgPXNKeW8xQUCXuhSiAvMo6s1TZiOY+0lfrq9s6VwMkmXUztEUUEKhHN
+         qpKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796657553; x=1797262353;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oYPY2Q5njKf74m/db6G7CrrRC8YdSLNMH8IVZ+hEzxw=;
+        b=gYmniBZ9Ns3BetnwJfPgoMiPu1tmJX6qN0Ag2O7XDukM1ihEgFnwTwwFVA+ftpiONv
+         XwRK8P4ohUM7CjzuE7V0UB8g2jY/VfiWV41s/CoGTUiMeODL2J4ZCXt05mMxqxa7Z5J1
+         RShD//OFrI/mwh7uOjNrZKDt8+xdK3aHXrUeQ9TjCH018o1vm5PO5gdiuwvb2R908SX/
+         c2HNAGLARsv+iSHVNuG2mWKmeI/wsxCas7BeLKnSW7PQVTP2wdlGIZ8YQkiEH3Jd+SwF
+         v5soJE4nG0V6pYYcgbf3mrli/dra9y3V4Cqmcrb21gfpYqA3HDtmLDpv+dqxzPPqvcDw
+         kwLA==
+X-Forwarded-Encrypted: i=1; AL+hErHdm/wZLXrH9fon5T+tRnhl2eO+Gh0CSRhP5b7fxSuXa8/MGlBMXWPNIUp51GBS4GSe/zG0ZiWgFECAF2c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFix6YtgvVfxwna9jrzUV3D0ahnyQI3KbYdMh7OAIyTxa/2B0uF
+	It245Do0FevZIqImVdz2xQ7FBjzROpiW7+qQV+89xuDHJXjB0UFZimpI
+X-Gm-Gg: AZFdTZdKl5YKrpNyjX8k1XRPwKId8KpBxcdCHRuxcnnLjUvlAjIDltgF1W3R2yu3ofm
+	Y5BVusn6HS4qfZNnB/JArqA9Hl8uCFCjihFP4/o58jn+2wMQ7ZaLdMi56vI1uUL97TXUkgKuuML
+	yy5kPfmhrd8LgfN0YqkR9+8ShrrjZIx2obwEf7fJ7CjbcoZoVwIL6ciiEk16fzWN8DhZ8z/s1Gj
+	ox5GsjtLp0BMtHHJsu3nYsFcHHz2LEhHm2eUpoJsVhP2ph+IA3EHZtgM/K+pkcSmETX4SRdOs28
+	uiJaeVILBO+M/Xm2R/g8QUrZtRXBSQONLHm5/3shK85koOoB7J8IRtG9JKjNDWrDxIapPrHRrxZ
+	Q1V9W2c6q/86tu3HFBIGhYoDqLQHSdWSQj45riGI4Aogv9gnfsoF55+cf6sVIakqZhbh3hYV0hv
+	OMD4/0D+SqZWlnE330b3oPOk2uiSwnXo2JTpmAAVcVJvUriH2Wn2wvthSUm5EXxgQNSxPI3Ph1n
+	kdwdzsMnz+8vopRKEXfuO/omAQCg7VCA697tXYov4dCNbNSakBg4Ox9hx+tAa7YxqE0doaM8Y6D
+	V9Ra2itn9MQTfKNWuUi1HNQOpHumQY9g4FkTcs/0
+X-Received: by 2002:a17:902:f78e:b0:2f1:83a2:7276 with SMTP id d9443c01a7336-2f197196604mr105440465ad.34.1796657553200;
+        Mon, 07 Dec 2026 07:32:33 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79422f6sm51416705ad.53.2026.12.07.07.32.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:32:26 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Yannick Fertre <yannick.fertre@foss.st.com>,
-	Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>,
-	Philippe Cornu <philippe.cornu@foss.st.com>
-Cc: linux-amarula@amarulasolutions.com,
-	michael@amarulasolutions.com,
-	linux-kernel@vger.kernel.org,
-	Gabriel Fernandez <gabriel.fernandez@foss.st.com>,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	David Airlie <airlied@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Simona Vetter <simona@ffwll.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: [RFC PATCH] drm/stm: ltdc: disable the LTDC left enabled by the bootloader
-Date: Mon,  7 Dec 2026 16:32:13 +0100
-Message-ID: <20261207153223.1582744-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
+        Mon, 07 Dec 2026 07:32:32 -0800 (PST)
+Subject: [PATCH] md: Clear MD_CLOSING when array_state_store() fails to take
+ the lock
+From: Alex Guo <alexguo1023@gmail.com>
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>,
+ Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>
+Cc: linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 07 Dec 2026 15:32:27 +0000
+Message-ID: <179665754767.1181434.2769941940308082551@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,148 +91,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Removing the firmware framebuffer releases the LTDC clocks. If the
-bootloader left the LTDC enabled, they are gated while it is still
-fetching the framebuffer, which may hang the system, as seen on the
-Engicam MicroGEA-STM32MP257D-RMM.
+array_state_store() sets MD_CLOSING through
+mddev_set_closing_and_sync_blockdev() for the "clear", "readonly",
+"inactive" and "read-auto" requests, and clears it again at the end of the
+function. The early return when mddev_lock() fails skips that. mddev_lock()
+uses mutex_lock_interruptible(), so a signal sent to the writer while
+another operation holds reconfig_mutex makes it return -EINTR with
+MD_CLOSING still set.
 
-Disable the LTDC before removing the firmware framebuffer and give
-it time to stop, as gating the clocks right after disabling it is
-not safe either.
+The array stays live but can no longer be opened (md_open() returns
+-ENODEV when MD_CLOSING is set), and later array_state writes and the
+STOP_ARRAY and SET_READONLY ioctls fail with -EBUSY. The array is stuck
+until it is reassembled or the machine is rebooted.
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Jump to the existing clear at the end of the function when mddev_lock()
+fails, as md_ioctl() does for its own error exits.
 
+Fixes: 99b902ac1725 ("md: sync blockdev before stopping raid or setting readonly")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
-Tested on the Engicam MicroGEA-STM32MP257D-RMM with the display left
-on by U-Boot. Without the patch the board hung in 4 of about 780 cold
-boots, with the patch in none of 639.
 
-I do not know why gating the clocks of a running LTDC hangs this
-board, hence the RFC. The ST downstream tree keeps the LTDC clocks
-enabled across the removal of the firmware framebuffer instead. Would
-you rather have that approach in mainline?
+Similar fixes:
+  9674f54e41ff md: Don't clear MD_CLOSING when the raid is about to stop
+    (same flag, same exit-path discipline)
+  md_ioctl() clears MD_CLOSING at its out: label (md.c:8567) for its error paths.
 
- drivers/gpu/drm/stm/drv.c  |  4 +++
- drivers/gpu/drm/stm/ltdc.c | 62 ++++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/stm/ltdc.h |  3 ++
- 3 files changed, 69 insertions(+)
+ drivers/md/md.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/stm/drv.c b/drivers/gpu/drm/stm/drv.c
-index 0967b9b3451d..97a65e978a9b 100644
---- a/drivers/gpu/drm/stm/drv.c
-+++ b/drivers/gpu/drm/stm/drv.c
-@@ -190,6 +190,10 @@ static int stm_drm_platform_probe(struct platform_device *pdev)
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 03e35386a802..d9643692e636 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -4719,7 +4719,7 @@ array_state_store(struct mddev *mddev, const char *buf, size_t len)
+ 	}
+ 	err = mddev_lock(mddev);
+ 	if (err)
+-		return err;
++		goto out_closing;
  
- 	DRM_DEBUG("%s\n", __func__);
+ 	switch (st) {
+ 	case inactive:
+@@ -4792,6 +4792,7 @@ array_state_store(struct mddev *mddev, const char *buf, size_t len)
+ 	}
+ 	mddev_unlock(mddev);
  
-+	ret = ltdc_stop(pdev);
-+	if (ret)
-+		return ret;
-+
- 	ret = aperture_remove_all_conflicting_devices(drv_driver.name);
- 	if (ret)
- 		return ret;
-diff --git a/drivers/gpu/drm/stm/ltdc.c b/drivers/gpu/drm/stm/ltdc.c
-index 5311e0b3e8dc..c6b1c59a7c5e 100644
---- a/drivers/gpu/drm/stm/ltdc.c
-+++ b/drivers/gpu/drm/stm/ltdc.c
-@@ -12,6 +12,7 @@
- #include <linux/component.h>
- #include <linux/delay.h>
- #include <linux/interrupt.h>
-+#include <linux/io.h>
- #include <linux/media-bus-format.h>
- #include <linux/module.h>
- #include <linux/of.h>
-@@ -1921,6 +1922,67 @@ int ltdc_resume(struct drm_device *ddev)
- 	return ret;
- }
- 
-+/*
-+ * The clocks of an LTDC left enabled by the bootloader must not be gated while
-+ * it is fetching the framebuffer, so disable it before they are released.
-+ */
-+int ltdc_stop(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct clk *pixel_clk, *bus_clk;
-+	struct resource *res;
-+	void __iomem *regs;
-+	int ret;
-+	u32 gcr;
-+
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!res)
-+		return -EINVAL;
-+
-+	pixel_clk = clk_get(dev, "lcd");
-+	if (IS_ERR(pixel_clk))
-+		return PTR_ERR(pixel_clk);
-+
-+	bus_clk = clk_get_optional(dev, "bus");
-+	if (IS_ERR(bus_clk)) {
-+		ret = PTR_ERR(bus_clk);
-+		goto put_pixel_clk;
-+	}
-+
-+	ret = clk_prepare_enable(pixel_clk);
-+	if (ret)
-+		goto put_bus_clk;
-+
-+	ret = clk_prepare_enable(bus_clk);
-+	if (ret)
-+		goto disable_pixel_clk;
-+
-+	regs = ioremap(res->start, resource_size(res));
-+	if (!regs) {
-+		ret = -ENOMEM;
-+		goto disable_bus_clk;
-+	}
-+
-+	gcr = readl(regs + LTDC_GCR);
-+	if (gcr & GCR_LTDCEN) {
-+		writel(gcr & ~GCR_LTDCEN, regs + LTDC_GCR);
-+		/* Let the LTDC stop before its clocks can be gated */
-+		usleep_range(5000, 6000);
-+	}
-+
-+	iounmap(regs);
-+disable_bus_clk:
-+	clk_disable_unprepare(bus_clk);
-+disable_pixel_clk:
-+	clk_disable_unprepare(pixel_clk);
-+put_bus_clk:
-+	clk_put(bus_clk);
-+put_pixel_clk:
-+	clk_put(pixel_clk);
-+
-+	return ret;
-+}
-+
- int ltdc_load(struct drm_device *ddev)
- {
- 	struct platform_device *pdev = to_platform_device(ddev->dev);
-diff --git a/drivers/gpu/drm/stm/ltdc.h b/drivers/gpu/drm/stm/ltdc.h
-index 452352e645d7..d319fc054372 100644
---- a/drivers/gpu/drm/stm/ltdc.h
-+++ b/drivers/gpu/drm/stm/ltdc.h
-@@ -63,6 +63,9 @@ struct ltdc_device {
- 	bool crc_active;
- };
- 
-+struct platform_device;
-+
-+int ltdc_stop(struct platform_device *pdev);
- int ltdc_load(struct drm_device *ddev);
- void ltdc_unload(struct drm_device *ddev);
- void ltdc_suspend(struct drm_device *ddev);
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-branch: drm-stm-ltdc-stop
-
++out_closing:
+ 	if (st == readonly || st == read_auto || st == inactive ||
+ 	    (err && st == clear))
+ 		clear_bit(MD_CLOSING, &mddev->flags);
 -- 
 2.43.0
 
