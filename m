@@ -1,73 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647378;
-	b=g92mfzyI0ohNXqkiVEPqtF+8YgppGTm5NcA4LuLkZ0Q4sjzgEdik8kir18FVljJNxO2/
-	 Ksya30Hzdsp7ZOQ6KgmjCJXmbB7UUVCgjMc/cSMAahIEvPO/QLoaTw8O/o+fkSuDJSDk1
-	 aDQ5EdUwB09eipahhnnptyKBn2VljosV4Q9Ew8NfFtXrdNETBQhguBks0wEppJdCsrSH0
-	 fcnndIpQ3f2njxXcu1F/Lt3JxWRynSK54s9LighXwze1VIEIP1O+N6T2tBZEwF0uY5E/A
-	 qvxAiOO5/99pSLODqC2ObPp8/OjwHQHIsisY5kXOL9PxlRBGe0EaESk4kA6OqU0KJNg==
+	t=1796647406;
+	b=IVBNydr7TweM7/Ygav8fEUGxowNhRZBScrRnTTEXhDCO77g6yL5HyBEofS/fAQDdVzAm
+	 6fDWvp0gD0KpqYkHctWc4kVwP+A1kKGQFai8sKXmV8sqG8QVlyg7hrBsou/iZz+rNFp0x
+	 EpNs4dqaJAfB8TG8chYKKBm8i8wfcg4YvTmgVR+iZN2SFwbbd/rWoyQxWqBaw+7SEP0wh
+	 zznA+HEnm70u3wOa9uChKkPpUPGEQqHaAuvj9FVozd5ane6cJLy39v3y0hV+DnsA4Y3SA
+	 Lerd3bXWhJ9mVQAAgFbkU2hN+S1pTnXKt2Ji7PKE6QRH54fNbJ0jAtaYF6/oo9n/J4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647378;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=IDEoefOx64nKYKlQaSzXxEJoaomXQqwO+JOMH4Ko5Pw=;
-	b=cGeCaU+BzElMVjPt3rHQNCegJg+j507EluK+JyMzGuA9n+4vPfD3u8ALGk6iz80RCYgd
-	 KQ274+KMUR6UNlv5DHCgBKFVHHp67wOCG2mVG6OB1PaWcTJaRbWuS1bq6CDcJsTHdZTTQ
-	 73m3HFlVRxznnUT397snO3cJ0FdInhf2l+A30NvciFYMejskXcje2iAN4hoNgNf4PCitu
-	 NulCUYFhlO+025SH+3ymOL1DXuoUP1xmmXBikyBzGeCnF79BgqcYqfimVva5hzwWr61N6
-	 Orfan8XxLk7GJVqVDk9PjNwxVt1WBBAtpg5qUUlwbQY8Nw0G9DeCKov9/DV2SMqm+0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647406;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=zArRECp07IU2wLxYdbxzFkC5+L/hB7pwjYnmEdK9mBs=;
+	b=C6XumAHCilttycj8TMMbffG5N5KrsfxNBJUqcncwdjOuMTsSxEu4ByeIbFL/YmbbVE1e
+	 mXjjqnBHc32x918eG2sQIQfISdcPwOcT9iEuDxx9BX8rImmdLY3JBIDAJjKlthK5zTzsx
+	 +ssifqghyofVf/oR0zS6yTu7OriP+lcqTJfEm+hldb6fYBcfW2ysUofsAPvINcTsVS6zU
+	 WR9jCsCh6MdMQFi6HQhMQ7hrnnC6Vhg15BLfzPelvilov1xhGArJ9aHGYw1V4pIB/Q5Sc
+	 RB7UhUmXWrN19npFbu3qEne+PLkoo347/iWOmO6JDemRJ8Y5P+mI45Ry/cIy9mEYikQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoWVji6C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=JWpZFImG;
+	arc=none smtp.remote-ip=212.27.42.6
+Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDFD606A31D;
-	Mon,  7 Dec 2026 12:42:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C60606A31D;
+	Mon,  7 Dec 2026 12:43:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50C60606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoWVji6C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11A8B1F0093B;
-	Mon,  7 Dec 2026 12:42:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796647377;
-	bh=IDEoefOx64nKYKlQaSzXxEJoaomXQqwO+JOMH4Ko5Pw=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=RoWVji6CckR0a3qAKOY6LK9K9Vt5ibnnu1tXo28kOdZKgDSvJtneseUaOSPa4HPOi
-	 pBFGyLm8G7eQYNjngoABxw9UfwvetrXWIg7OxtpK9sBDoRj4EAy8o+vAzAQhhv9Kxv
-	 E4OLevcOhiiL6hkO9uHPvt0/P+B3bnwWPqrE7hPt7cSz11Vhk1pRYaYqgZObDoP7q4
-	 Mz3u3NLf9Vp2bcE46KkOWtqnlmbJEjBzhcIDJBQw0L4eubvFmboWxmCurthmCDY4mx
-	 TiPXE3CIvkmx5IjQlwpN4RMAcdZWHw1djTjFW7ggEH16u5DlEcNNOVzDJh52ZYdxI7
-	 9PwWU9EVs6gow==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 710A0198003A;
-	Mon,  7 Dec 2026 07:42:55 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 07:42:55 -0500
-X-ME-Sender: <xms:zakWazX3Hl554BbAzfHJQtkmqowvCv3NXwPeFHzd3aX-F4Erd-3mFQ>
-    <xme:zakWa2azs5va_4gLqJD3K_PLZY3BMRGGaeYUjDxaPedziYWBWd67RJ1NI_ikd6dtb
-    gTsYbhyFlVYHhQGqiH1DCeqmIzDCgh4RJxfL8tRp8sohRbVbxTuN-9D>
-X-ME-Proxy-Cause: dmFkZTFAmr7mV6lnJ9yRTeVvC+0lUTsjUaH3Q/K7UDtF3KpPKDiGpXPn/eBYsdRYWZhosD
-    +O+/zMrjQ4D7+9VjNSLI/vysAfn5Zn+kSUb9cYAr0cbycv/+dHwBIl4etaRD5v0PhoCY6N
-    vEUj5D7PeS/QYSrwnRnO0YERNrBOTZPr/ExF9R1tGJwQgl6SaRQS8I/hvIGu4Ts4RE2FXi
-    3jOipMqcE4tvDWU/qMjV8wtW0wwGgkbZ3uPItE7LvV5NG3JqbZGxTim1dVCKYkb+TMAdrR
-    /C1wjv8K5CvX9LAs5ZgdHO+Ol4nzf9rCIpn+GMDyGUyKitO5Hzur3rv6uBAE2r6fsM6ONE
-    iOAF473ji1kJC5poA2cCGwJXx3UK2xUBYhJZ7JD8neAK978ArNj+UEjyNI962RNC7ahxIT
-    9g1y0dEFc70XJOpp+yghSmGeGEsaqO1JZs3nhiMzqOYDVpLT6Xn23vPJXJGnBw5nvu9UkD
-    +4LBOIHw3Vd7bL65a/ejTD5A166+WMn3xe/ZdvPD5Ygnn+9jkreAf67OY7hx5FZm2LgJ0x
-    lQJ1s3HpeNzUyXlnmmVwTAsADlpjSCNpliN1vAs3Dk/BcG2TcVrO5EtdGJe5fFjrkv8Dzi
-    rH1ay0+qriBwE5izdFja4350c/rIaIgv7IxuSFxgF4Ek7T88osdZQMr9geIQ
-X-ME-Proxy: <xmx:z6kWaxgzcJuKgiBJNGT_gnoOSgdxizqjiRCwNDZCSGnwa9-jX5ZeIQ>
-    <xmx:z6kWa8DIz78YDesTmIon9_DMhcjw0TkyNdCFHhpjPJoVracAnXJGJw>
-    <xmx:z6kWa75ilX7vEYR4oUAkPwpPN6kDdctUFBZSkT7Jb037lDHkx8HM8Q>
-    <xmx:z6kWa5HP66njt_2recUmOs-uwC7XtiQJdkOO4rWR45JRkludHDXA6w>
-    <xmx:z6kWa-BoCtcvl3tF01txdygzdyS-vgr-H6OFWdRVZBZmMqbLIb90Dmxq>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 7D5D4F80093; Mon,  7 Dec 2026 07:42:53 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=JWpZFImG
+Received: from L30177.local (unknown [78.242.207.27])
+	(Authenticated sender: vjardin@free.fr)
+	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 23644780504;
+	Mon,  7 Dec 2026 13:43:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796647397;
+	bh=ROZz0ZlzXDkd8v21lL5fdT644ZcRgdOQu4Oj5hdTBvc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=JWpZFImG5Plhp7mZ5e/OAqpfB9LNORbux+Jue6vE8LrZjR0dyfRhqmhXsP9WzV24i
+	 A8VoHOwePkwITm8Mq3cVpdkzyOer/RH1S67KQr1SVEhkE89FSSqXaSGW8bZycStVIU
+	 tOgoEtNkDQNUqtx84xVxuN/tuCb+iRaE4MZsTZFuH447azPv2usNNGo9uiJN6hbwWb
+	 Ce0ILZ6QS9qRecWea/RKmSwI+YNl/pGa/eLFgosLUEoLYp9f0b7Mt6Ih6S6s7rKeOG
+	 j7tnMj52mhvk0YcXkkPWxmd5+2DL7b72Qne4mMb/fw+ScMa/duUkATjNCpR9KxGRZl
+	 12Bg4IIHtl5yQ==
+Date: Mon, 7 Dec 2026 13:43:02 +0100
+From: Vincent Jardin <vjardin@free.fr>
+To: Wensheng Wang <wenswang@yeah.net>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	linux@roeck-us.net, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, devicetree@vger.kernel.org,
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: hwmon: Add MPS mpq8746
+Message-ID: <axap1kFWLLkzytvV@L30177.local>
+References: <20261207084012.1430605-1-wenswang@yeah.net>
+ <20261207084202.1430938-1-wenswang@yeah.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,63 +68,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 13:40:58 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Christopher Obbard" <chris.obbard@oss.qualcomm.com>
-Cc: "Bjorn Andersson" <andersson@kernel.org>,
- "Johan Hovold" <johan@kernel.org>, "Marc Zyngier" <maz@kernel.org>,
- linux-efi@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>
-Message-Id: <b78ad306-0d8e-4fad-b088-fd2eed4ca9b3@app.fastmail.com>
-In-Reply-To: 
- <20261205-wip-obbardc-qcom-t14s-gen6-ebs-workaround-v1-1-546dd3885e38@oss.qualcomm.com>
-References: 
- <20261205-wip-obbardc-qcom-t14s-gen6-ebs-workaround-v1-1-546dd3885e38@oss.qualcomm.com>
-Subject: Re: [PATCH] efi/libstub: arm64: Work around EBS failure on T14s Gen 6
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261207084202.1430938-1-wenswang@yeah.net>
 
-Hi Christopher,
+Hi,
 
-On Sat, 5 Dec 2026, at 19:49, Christopher Obbard wrote:
-> The Lenovo ThinkPad T14s Gen 6 (Snapdragon X) suffers from intermittent
-> boot failures, with ExitBootServices() returning EFI_INVALID_PARAMETER
-> even after retrying.
->
-> This appears to be caused by the firmware allocating and freeing small
-> blocks of boot services data within ExitBootServices() before validating
-> the memory map key. These allocations seem to fall within the 256-byte
-> size class of the edk2 pool allocator. If no suitable free blocks are
-> available, the pool allocates a new page, changing the memory map and
-> invalidating the key.
->
-> Work around this issue by allocating 16 blocks of 200 bytes of boot
-> services data before obtaining the memory map. Free all but the last
-> block, which prevents its pool page from being returned to the page
-> allocator. This leaves suitable free blocks available for the firmware
-> without further changes to the memory map. The retained allocation is
-> reclaimed along with the rest of boot services memory.
->
+On Mon, Dec 07, 2026 at 04:42:01PM +0800, wenswang@yeah.net wrote:
+> +            # Monolithic Power Systems Inc. digital step-down converter mpq8746
+> +          - mps,mpq8746
 
-Sorry, but no. Horrid hacks like this do not belong in the kernel: we
-(as maintainers) will be the ones having to carry this forward 10 years
-from now, with zero burden on the manufacturers, the contributors or the
-users to let upstream know whether it is still needed.
+Does the MPQ8746 have the VOUT_SCALE_LOOP command of the MPQ8785 and
+MPQ8646, set from the output feedback divider ?
 
-The underlying issue seems to be an I2C access to the EC from the DXE
-core inside ExitBootServices(), which allocates and frees memory (and
-violates the spec)
+Those parts are in hwmon/pmbus/mps,mpq8785.yaml with the
+mps,vout-fb-divider-ratio-permille property, which trivial-devices.yaml
+cannot carry. If the MPQ8746 has it too, then should it be added there
+instead ?
 
-So instead, I'd recommend deploying a small UEFI driver that simply
-uninstalls the QCOM I2C protocol if EBS() fails the first time, so
-that the second call omits the I2C access (and the allocations).
-
-Such a driver can be installed using efibootmgr as a Driver#### option
-that always runs before the BDS selects the boot option. A distro
-installer could easily install it if the user is not savvy enough.
-
-Claude coded up the following for me. I have no way to test it but
-it seems like it might work: https://paste.debian.net/hidden/01122de1
-
-
+Thank you,
+  Vincent
