@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632148;
-	b=mKuS3UZFDG5w0tEGW9kWh9w8JgxcrcEagjQycHCIDp1li0ERKbeuUHB2rAN9aFdvde8H
-	 GTjUOm8fb0gWBSQ1aPSnbDiF3Csey8LsKVYQ2h3TlWWnL4B1IMjRP4fRZ2sLFQwow0X+V
-	 YuA9VL5UxX+2zUsMMRreWGPo4oCievpnHjI8856QaDTwSy4TPzpKkcGHXFgELeZ6Y/ZTy
-	 WlJNgEPB03twlJy5Gs/XkQBRKkzjWlOihS98g/HSLT8EZ+WlGErPzyPGj0CJ4SJxOlyMw
-	 Kf77QFMAuYhZRZAn7EUcSuRO5QIPAByXSZo3vvHm7dQX/vwhBdo11PhxtRDx7js75Kw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632148;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7Sud7zSIWZNeXto6CQf7SD4ifa8QpKIO2xz24m3x8qE=;
-	b=hJecHBs7YhIBJB8VRlRKyQmu44cSCO7i8He1LIICCe6UKPjb9RAy44NlUY4u9LZnORL8
-	 uWEBPOP1PVqG21D1LT4JMbsA37b5GdbUR3OOMbAHePbIt6XjotLwJ0zQb18xR8iIVkk1P
-	 Sll8OLByl6XvxuOiSffhYAdAjWR8y9TfFN7gtSoEYFn/laHBMLGPYudES6lqr/muJuWhm
-	 zng6XPbP6/WOuBLzyYpsJFxTwRMYhm7+cAuzRgjNU74qh7zpZwQb7CEI6gQTc2tl0UAOT
-	 xN/adyg2TjesBRZBHsSIovP9apYQFS/CxvUgM998A5S/YZatDXpk0ZoQ0/8gJwFst+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UXnkQQ/S";
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796632149;
+	b=15Yznx98D6A1pDGQA/7Ut5iVRpM9AE5a6jjN075oQEEx5ZEQDOw1NYQoUQt3vExmsvYz
+	 p+ZNnayix6PI4KdTKEZF0h3b0mnaeG/bJ6rxLRuryTcZV0dXuOExltseBiz42A6G7IqY8
+	 aax8rWggh9T81Y5S18cPs7rDCWF6sIDXtIiKY1Te7TuisCSWXWyfYjF+u8Q81JNy0D/g/
+	 jEWrnR3ZpptpxO/LifXeordyyyLdElMKYAnOAF2pqMFK5ayBz5oja3TmfnrsxJiwnvPIg
+	 LW+H3XdX4mxakHLEIwBPbaASM7f/ZyRRCNPJiMubXKxeqpV1pbxvwqFhGgJxiRZgNnQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632149;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6hD5uaFEeczh8A6HPr0TAtExBc8vf0BdEstVzXxZLHs=;
+	b=Udb4SvHCYdJigSElN/RUGCFkVFea4WKSF5Cw7Id8VyKofa24G8EXi8Fv5lHfljoZon9Y
+	 Z6N/WD3jc9Rz9Mb1SKH1D5FEKh21BgBzxgL2lBre/Jd7cue1ZTCHWTCGRH0w+WHgawfXN
+	 L8Ykbgys4Xwdn8lNyi2KFA2s5NulpGhMUGZzJk/8BXgiFNbScrrz0Apc61YdNBEWEDkPD
+	 k/akFwiP8YXDRy8+ZSB6PRjqHt131OvzIAK7I1G5+YxMueRQVHB0ySVIXdzbWtfJvHOdz
+	 03nWhT6QydxHo7HIpRVM/3E2CiQVU1yqJGOieO4qhKlv2hkj97sMveumkOFeZ5G3n8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PV5CvNmv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.15
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011015.outbound.protection.outlook.com [52.101.57.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14BA2606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14BA2606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EA6606A334;
+	Mon,  7 Dec 2026 08:29:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0EA6606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UXnkQQ/S
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a35df85cc8so338749f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:29:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796632145; x=1797236945; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7Sud7zSIWZNeXto6CQf7SD4ifa8QpKIO2xz24m3x8qE=;
-        b=UXnkQQ/Sqcx/sIImgqPABytcpW29gbT/kcD9R52S/Xhz+GtJczkuMksA4MpwjwDD2y
-         QboBp9yC2PmZbPzlClHDL8fUuRsHNc/wOeOx/DLxPwjjj2r5y0Zcr72SQwOaNniw1QDq
-         TWEvDKSOv59R7tw1TUEqdNujX0pLKyjdrpk+thBS+lLpcKo7pnSxmuNE5e6t5fqh25B9
-         NRM7d++U3GAFybYtt1j2kWlswYGBzJtTk74E/pZJVYEclNBC0x3AEbiN83Nq8gkpXcrr
-         CPTz8fW5dT4jJ396BChMlhPcjhlD5N8nAOfb1uW5ebTakdthbsGTqKPcUQTNo7UThiZF
-         rQQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796632145; x=1797236945;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7Sud7zSIWZNeXto6CQf7SD4ifa8QpKIO2xz24m3x8qE=;
-        b=GdnIgMlTaNzy6jq1G55smVtQaD03WaSbXuQh+k63vCgXAQADSrzgSFulBjqEmfzuQ/
-         sMtAg+MRO1KCrPqLbwP6vlrngy0Z1ruzxmWmHQ0de6/vCaCBTuX6GdXQDKtWi53rr4k3
-         fWLPVu6NepYcLe8ZZDYlSaT/cFKTckJS15FHslJqXsHdW1cSh/VCH0OPQoiLJGJ3kgPq
-         guYkQvysYTj8YA1YOpbfsAD98p8tceA5tpc89le687PxcTxZxzKrG6+EgLiJFieqLFzG
-         p/NpDJA4eJ/fEMLcGfZOEqklJaG0EiPdCUJ0wte4SAV9+WzRLM/3SXNKu1cPDXvAXlUu
-         Raow==
-X-Forwarded-Encrypted: i=1; AL+hErHWKTp8ixjTz4W1W6fyx19J9aInkZXz5XH0uyynhUfejWZRpA7BWoBOwb1yW6tUy0L0RoAvJ7XgI4kjliI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/RphicTXi7TKgEsrtOmCjiB5PZYOx5oWA6o/u1BaLGBMt1zHqg
-	YOMA28heQQu8rgl/wTZczjF+HxAtn87uMXD2Vq+ifFt3YDGEGJhHR3ms
-X-Gm-Gg: AZFdTZfB/cQ45jE+3p5vstUK4kZNA+clmtVN3uyKatOCrrfc0E4aszd95nfw/H/a9nZ
-	Dp5z50OqMYZAj/r9cfd54VuhVmqdyAo3i4AlCk6Pt+wO4pPNyRXXnmvaZBI+N6/nS5uAj9OzNS1
-	kUejPdSi7Gf+HEnfH8KW6/2iOSzUo3nyt1lNKRbWuGUi7S4xi435iYjMA3+SRFQ5ZBiZOv+qIbT
-	1XpfaXtJETRt25g0hOUGj/upbElSlddZU7UUgzgSylHqhtFtDhFRAf6DB2WHYNI45cr8DdsAQl2
-	0TjigsRJMctN6oCw1RCeiD1oAYFZM9bMt/1BgVyuwFGzep0zBBjJHngAOsykgj6HD6FPZRjO8P+
-	irasKWc5CfNREBg/8N58Di5TSWb6SXNKYpxWDEJaOJbnTepjNdiRt8erNNKBBlU55J72t8ax5bO
-	hvMbvTmOjqqyWYS6gVDLxg1Sb2+sw6tduQEbfG5QOXcM7ZKGBLrbOGg12ng6Skm2xWKtzmwhQY9
-	5TmF4m5/9Bxyo3yaU+ruI8rN7J17dUWPvHqRu8vDfoQyR5AQEruOp/hZkc+epq1maj4stfxswNO
-	r5xktP/hNj/6kkUtudXtoNmYGCuOco6yB8lM+yUSlAhNezkCVCD3a82PC5vyyR6ME887he6cvGI
-	8CF6+w7F69LcNyy61cw==
-X-Received: by 2002:a7b:ce82:0:b0:4bb:a9f6:8bbe with SMTP id 5b1f17b1804b1-4bbf101fabamr93250145e9.0.1796632145496;
-        Mon, 07 Dec 2026 00:29:05 -0800 (PST)
-Received: from localhost.localdomain ([193.255.169.14])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm278104335e9.11.2026.12.07.00.29.04
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 00:29:05 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Heidelberg <david@ixit.cz>,
-	oe-linux-nfc@lists.linux.dev,
-	Simon Horman <horms@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Kyle Pepper <cochcoder@proton.me>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-Subject: [PATCH net v2] nfc: nfcmrvl: free skb of deferred TX URBs
-Date: Mon,  7 Dec 2026 11:29:01 +0300
-Message-ID: <20261207082901.75050-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PV5CvNmv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vlxegdighuSuFA1HXs+omenVVo6azgA4OMRHa54xfdNcVLURaPMmTSYVBfvBYGF8bQtL3I40ZGt6gIdCikteNVa0xf0enESHnbvEW90u+dd6zRX8Y5kGXu1i4i3SxwIP3Wnj7/FOG3pu5qS5mnEaw1WGvOvchM2mFrz87Y38oITq00mJYD0BAh3g6Hb7BMU1OqmI9ExGaCsb81vvRwIIQXXYl0OCBlniElxzr4QLFks7wHAp0MYv5j8gtpP5JvANsqJ66nc/yJsBsCtKqCubhRHbLBwvef6pgFmlHAAYvvWH8ZxxEcv6sfBOekD1xnH8IFl0tJ3nCB4TX3mlbLwA/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6hD5uaFEeczh8A6HPr0TAtExBc8vf0BdEstVzXxZLHs=;
+ b=GvjEewKX2GSyDXbYKZaIUVxfl0xEPzUZD6hWSQrs7Sff4rsnlJWPMwQPO+R2I0Zj0sfK44VdVHTRT6HyjM6Nr2QI+iyaZX9OXQX3YV3344Z0XudZcJCn53bwcO+//5WibhB53MytoH4yFXnmoweD3BF3E8wev9F77OMvgocJFJK7Qny0315AzmMRi4nyQJ2GgUvt/2QKbGddFVqUI4p5QE0eO8UuXK4+iEWcHKLA70k8quSkL2NoEL1IjMACNe+kfrsH00Spg4oLrLZfkcUnHBjIGUf6axmiGxncJozbVMyJIocI+p3T4bb9hR+77i7NYya/ghlU+SrWsz0kVwIP1Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=google.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6hD5uaFEeczh8A6HPr0TAtExBc8vf0BdEstVzXxZLHs=;
+ b=PV5CvNmvu4+XZIuNXOc5a/Bg37A+Ob3VoLn7zyPO2OJmtmeH2b2hY7sROpQBsL7BpUBqJzOH24Sta47Gbsv81z+EogUavVOjckquFvb0oLHgXYsNna0DDZL7rEG4rMyYpHZdJcKckR63sMWjLd+rSgtDB+UYsfdPoTolND0ezLU=
+Received: from BL0PR05CA0007.namprd05.prod.outlook.com (2603:10b6:208:91::17)
+ by DSWPR12MB999129.namprd12.prod.outlook.com (2603:10b6:8:36d::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 08:29:02 +0000
+Received: from LV8PEPF00000065.namprd03.prod.outlook.com
+ (2603:10b6:208:91:cafe::21) by BL0PR05CA0007.outlook.office365.com
+ (2603:10b6:208:91::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Mon, 7
+ Dec 2026 08:29:01 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ LV8PEPF00000065.mail.protection.outlook.com (10.167.248.37) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 08:29:01 +0000
+Received: from yifan.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 02:28:59 -0600
+From: Yifan Zhang <yifan1.zhang@amd.com>
+To: <bhelgaas@google.com>, <Alexander.Deucher@amd.com>
+CC: <amd-gfx@lists.freedesktop.org>, <linux-pci@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Yifan Zhang <yifan1.zhang@amd.com>, "Alex
+ Deucher" <alexander.deucher@amd.com>
+Subject: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe switch upstream port
+Date: Mon, 7 Dec 2026 16:28:44 +0800
+Message-ID: <20261207082844.3937459-1-yifan1.zhang@amd.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,124 +105,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PEPF00000065:EE_|DSWPR12MB999129:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8b961608-4a32-4b43-a14f-08df543c25ba
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|10067099003|56012099006|261022105027099003|261021121427099003|261022075727099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	2owCR2q5jkIGUvp51I5L/t2vGSUJZsB5UKH8vLS1SCn3Lwk+p6wtHwaPZX8Ftm8OW2nr1c4mzVGo57tI2qHDACP3RlLVkurhk6AU/udj4zxKCO8eIj2SdL25EVtkXCA7osOLu/o+j6VmEtn/ih4iw+mMPs2XAbnPLgEC5inPVYLzvZgPcnKF3VoDlesLwgE/QkjIxsnSIasDcIhLDEggJnRsuhW0RkSKaNkdfcJd6FCsCKb24MqJTL7tRDGPH2tWNCos5meyXO6JyssxutOyCa9hh5K9bw+4Qscm1gsocFRtNXEPgS4llBbCjK6tH4+WkfyioUdMnw8hDTnrrea9qQjaHxktBUdsnm3mf0iCiK7oQLaRJ2Pc3B0ECdCiZIT0Ek8E5tQKuVlsthLwD/02aqiL/9OX125DK0jTZZqbAFBWjsYYEY7f+wIiDpDfd23X2GTN1W2x3ATuV/dubcJM2LkSx3+dHaINqHnlg+tMJ6Z6t8AS2eihbKtKjUBnEnRxMrGURI59dMwHHHBdkd72RxEbRLN4wZuKCSS7tN/Yo4LjYjQljwJhyl64qBDJ17gtMaWcIo9kQLG/msF9HakWKTOzPe+8miBbNJJjVHpea92db5SFcuxNHG+wdraeogUTKMKlwDOUEbPbTo8epunBQF98OZVkUFgfVLPw0lg2FEc70aYetrvSoa0lNa/ajJqMmoQ098lmGMo2C4/fqBYCMw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(261022105027099003)(261021121427099003)(261022075727099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	4xaf5E93ObQeHPwXelEfztl8zhCmMNEuL/t2uVwg2cYCq8LrfgV/jcsVzo9PDdbt4wgFUyN4ISkOAJ7xjYVy0tyvo6gRKgACRF3rhdrVNCd05sSBi4yWGz8Qxk53mvwZQuOl177RtPCqF3Xxs3ZZAdEY47Jjx2pvdvk8gpG+/zg48IVXKQDE4uDdrmFDeT4ZvkK0DuCQOhplLUCsBDdzcBd9k+gUoQK56KrSqFdoivmTVgcK9iN0AkifahcnOcWz8SxYdHkK3hjDkiMUqRn4fll29GszTZeQfCxKJZVtAlBy1tuNuLtnQu76LBWeFyN8/mSZhHQw62aUmi+PcINFY+ixmvQqVrebtIeOgeg8N2m8u8fxjwa0XLh6b0oRQ/8aO88SyLMdO8Gl+civf+wkj32BCq4ypn1R3ptvvsMqMzp7fkhsRzsDoohVyAI+3Vjn
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:29:01.7280
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8b961608-4a32-4b43-a14f-08df543c25ba
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	LV8PEPF00000065.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR12MB999129
 
-While the device is suspended, nfcmrvl_usb_nci_send() does not submit
-TX URBs but anchors them on drv_data->deferred, so that
-nfcmrvl_play_deferred() submits them on resume. Until then the driver
-owns the skb in urb->context, which is normally freed by
-nfcmrvl_tx_complete().
+The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
+fast enough when the link above the switch upstream port [1002:1478]
+exits L1.  The link enters L1 whenever that port is in D3hot and exits
+it for any traffic, so putting the port into D3hot can hang the system.
 
-When these URBs are dropped instead of submitted, only the URB itself
-is freed:
+Do not put the port into D3 at runtime.  It can still runtime suspend:
+the PCI core then saves its config space and sets up wakeup as usual,
+but leaves it in D0. System suspend is not affected due to different
+power sequence and still uses D3.
 
- - nfcmrvl_usb_nci_close() and the failed path of nfcmrvl_resume()
-   discard them with usb_scuttle_anchored_urbs(), leaking the skb.
- - nfcmrvl_play_deferred() frees the setup packet but not the skb,
-   both when usb_submit_urb() fails and for the URBs left on the
-   anchor after that.
-
-This driver was based on btusb and has the same leak that was fixed
-there by "Bluetooth: btusb: free skb and setup packet of deferred TX
-URBs" (in bluetooth-next). Commit 8a4d480702b7 ("nfc: nfcmrvl: Fix
-memory leak in nfcmrvl_play_deferred") already ported the earlier btusb
-play_deferred() fix to this driver, without the skb.
-
-Add nfcmrvl_free_deferred(), which frees the setup packet, the skb and
-the URB of every URB on the deferred anchor, and use it in
-nfcmrvl_usb_nci_close(), nfcmrvl_resume() and nfcmrvl_play_deferred().
-Also free the skb when usb_submit_urb() fails in
-nfcmrvl_play_deferred(). nfcmrvl_resume() calls nfcmrvl_play_deferred()
-with interrupts disabled, so free the skbs with dev_kfree_skb_any().
-
-Compile tested only, with W=1 and sparse; I do not have the hardware.
-The same fix in btusb was verified on a ThinkPad T480 with kmemleak.
-
-Claude Code pointed out that this driver shares the btusb leak. I wrote
-the fix.
-
-Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
-Fixes: 8a4d480702b7 ("nfc: nfcmrvl: Fix memory leak in nfcmrvl_play_deferred")
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
 ---
-v2:
-- Use dev_kfree_skb_any() instead of kfree_skb(), as nfcmrvl_resume()
-  calls nfcmrvl_play_deferred() with interrupts disabled (Sashiko review).
-- v1: https://lore.kernel.org/netdev/20261201072922.16127-1-ahmetbilalyazicioglu@gmail.com/
+ drivers/pci/quirks.c | 57 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
 
- drivers/nfc/nfcmrvl/usb.c | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
-index c7f2afe00..279601c66 100644
---- a/drivers/nfc/nfcmrvl/usb.c
-+++ b/drivers/nfc/nfcmrvl/usb.c
-@@ -6,6 +6,7 @@
-  */
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index b09f27f7846f..b83f8c077544 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0, quirk_ryzen_xhci_d3hot);
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1, quirk_ryzen_xhci_d3hot);
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1639, quirk_ryzen_xhci_d3hot);
  
- #include <linux/module.h>
-+#include <linux/netdevice.h>
- #include <linux/usb.h>
- #include <linux/nfc.h>
- #include <net/nfc/nci.h>
-@@ -162,6 +163,18 @@ static void nfcmrvl_tx_complete(struct urb *urb)
- 	kfree_skb(skb);
- }
- 
-+static void nfcmrvl_free_deferred(struct nfcmrvl_usb_drv_data *drv_data)
-+{
-+	struct urb *urb;
++/*
++ * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock fast
++ * enough when the link above the switch upstream port [1002:1478] exits L1.
++ * The link enters L1 whenever that port is in D3hot and exits it for any
++ * traffic, so putting the port into D3hot can hang the system.
++ *
++ * Do not put the port into D3 at runtime.  It can still runtime suspend: the
++ * PCI core then saves its config space and sets up wakeup as usual, but
++ * leaves it in D0.  System suspend is not affected and still uses D3.
++ *
++ * The switch has the same device ID on all Navi cards, so the affected ones
++ * are identified by the major and minor revision of the port, which are the
++ * upper and lower nibble of the PCI Revision ID.
++ */
++#define AMD_NAVI_SWUS_REV_MAJOR		GENMASK(7, 4)
++#define AMD_NAVI_SWUS_REV_MINOR		GENMASK(3, 0)
 +
-+	/* Deferred URBs were never submitted, so their completion won't run. */
-+	while ((urb = usb_get_from_anchor(&drv_data->deferred))) {
-+		kfree(urb->setup_packet);
-+		dev_kfree_skb_any(urb->context);
-+		usb_free_urb(urb);
-+	}
++static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev)
++{
++	u8 major = FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
++	u8 minor = FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
++
++	/* gfx v12 sw.us revision id 2.4 - 2.5 */
++	return major == 2 && minor >= 4 && minor <= 5;
 +}
 +
- static int nfcmrvl_usb_nci_open(struct nfcmrvl_private *priv)
++/* Only log that the quirk applies, the suspend fixup below handles the flag */
++static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev)
++{
++	if (!quirk_amd_gfx12_swus_match(pdev))
++		return;
++
++	pci_info(pdev,
++		 "Switch upstream port (rev %lu.%lu), disabling runtime D3\n",
++		 FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
++		 FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision));
++}
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478, quirk_amd_gfx12_swus_no_d3);
++
++/*
++ * pci_fixup_suspend runs before the PCI core selects the power state, for
++ * runtime suspend as well as for system suspend.  Keep the port out of D3
++ * only for the former.
++ */
++static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
++{
++	if (!quirk_amd_gfx12_swus_match(pdev))
++		return;
++
++	if (pm_suspend_in_progress())
++		pdev->dev_flags &= ~PCI_DEV_FLAGS_NO_D3;
++	else
++		pdev->dev_flags |= PCI_DEV_FLAGS_NO_D3;
++}
++DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
++			  quirk_amd_gfx12_swus_suspend);
++
+ #ifdef CONFIG_X86_IO_APIC
+ static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
  {
- 	struct nfcmrvl_usb_drv_data *drv_data = priv->drv_data;
-@@ -212,7 +225,7 @@ static int nfcmrvl_usb_nci_close(struct nfcmrvl_private *priv)
- 	usb_autopm_put_interface(drv_data->intf);
- 
- failed:
--	usb_scuttle_anchored_urbs(&drv_data->deferred);
-+	nfcmrvl_free_deferred(drv_data);
- 	return 0;
- }
- 
-@@ -380,6 +393,7 @@ static void nfcmrvl_play_deferred(struct nfcmrvl_usb_drv_data *drv_data)
- 		err = usb_submit_urb(urb, GFP_ATOMIC);
- 		if (err) {
- 			kfree(urb->setup_packet);
-+			dev_kfree_skb_any(urb->context);
- 			usb_unanchor_urb(urb);
- 			usb_free_urb(urb);
- 			break;
-@@ -390,10 +404,7 @@ static void nfcmrvl_play_deferred(struct nfcmrvl_usb_drv_data *drv_data)
- 	}
- 
- 	/* Cleanup the rest deferred urbs. */
--	while ((urb = usb_get_from_anchor(&drv_data->deferred))) {
--		kfree(urb->setup_packet);
--		usb_free_urb(urb);
--	}
-+	nfcmrvl_free_deferred(drv_data);
- }
- 
- static int nfcmrvl_resume(struct usb_interface *intf)
-@@ -427,7 +438,7 @@ static int nfcmrvl_resume(struct usb_interface *intf)
- 	return 0;
- 
- failed:
--	usb_scuttle_anchored_urbs(&drv_data->deferred);
-+	nfcmrvl_free_deferred(drv_data);
- done:
- 	spin_lock_irq(&drv_data->txlock);
- 	clear_bit(NFCMRVL_USB_SUSPENDING, &drv_data->flags);
 -- 
-2.56.0
+2.53.0
 
