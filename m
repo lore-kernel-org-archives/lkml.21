@@ -1,45 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796604042;
-	b=A37uOy9jG1an1Kkv6JKQtCYhS31FclS24NxsO0we/60Aq7wBvucjemtsisvRgsSKb9Ee
-	 0ZHUMn9XRke5hdLmDOW/FyE8RKNXQSlzvX6FLGMMIQ+WoICQVmfGcKkyRc0h5tvkgDJRV
-	 GdhG1LcoEHX31L7nNQVsZuqcbmIChtgAbd7YXAAWhs2PEpmCcjX8nhguCQ2L/7HE2GXhn
-	 Rh1R5c1wlc6xthpSBDJsX8aN1Tb7FYjIO//gaP1giHi0COKOeHYLEPUXDJDh50v+F5WWw
-	 ZZ9aXWdbTHg/5+EpSzivOllYOcsFVLxGrxxK6myWzZUPgIndPfjcQ+1qbxo4AyA+LlQ==
+	t=1796604097;
+	b=Evce3TaWTL9XiR46HtsK2Up6HIyeXj6L6tPA2sw0HwFRsZ9Jtvvgq+n4VkNWHE0Kb9Qr
+	 qMmFziKwpkO6x7diKSilXpWPYsFN2AqeUhlkfrd8+Kz9V3bJ43csPUxzAgms4g9fxrsXX
+	 0LNEVxcZqnyF8rmaR3Ii5noea54GqyLaQrfN2n6AnVLq21qj2gIbfhLpsOJvH4PSlR9Bz
+	 pvZRyZVTG5KKlFoY1eE2VuIDLUVMVbOEScR/yCwbuW3cYuJcVwjY9MnQCtM2eEq0PmE7i
+	 rFv9xZiv74YeteeoPwcyfmkqAnxmzv0NLE63K3gWMidFjrFH3Bxy8U00T73EMCZAxAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796604042;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=TsVjNVuDQY6vbdBfoIu+4lmUfNImWqs1Sju6Z6En/zY=;
-	b=hVH4Al+cizTeLpCQYi33hyDHWzS1Yp8n5Ra7chCyRYH0nSSlwHNrACpeFgqmFCsZnXty
-	 Ynjp6oT7KbmB9gt/Dkuw+vuHc8E5vDp1Bw7BC8PFl5QQIk/EHZLCJDltmcacv0PV6smTR
-	 VsODjzUWNO4QyuFbaXWcMWJ/CwgNJbLT3xJsKYEI/2uDZ4KbNexFDHO3InxcVMRVu4onS
-	 jvUSF8IanI32mbYhlQOrSAFIR/HlToDL3DlB5xCBizlFqFubHqlV96iZCrqZsKIc1pl48
-	 Pwig4/JfVVMDQ7KK3k9SWgAHWNB1THAvEUWzaq+gBPhNuBqMjH1C4YyjPKJS9P695cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796604097;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/P44a4O3s4Kchhode7vCJJB/yreFgNgQL59M7ra4gRM=;
+	b=Le464t/H1ESoJPFzXcVmvBIrx31U9Bt9Xt4TYPgzL1rnF+V7fMrASaMWhHE0BUc6cuLL
+	 4bBfU3/hr/rxeN1IVPbIQyrFRyakq/upWvv8/1nFPtIVnra5jtTrVl6tk76OoHMEZozaZ
+	 QAPlJOmB6KW1d//btktQeM9dXaQa9PEmuWZSHDV8o9IeDVeKIXzq27Z2P1iUXBfOK96oQ
+	 ufjuhgaGEFvRk7tK8L1ECTU7P2eotQOCnYOpTu387V1mDREvhMHEZq92txS/tBEQKu7LK
+	 Sq/ydIXFABt7wf2vLK8f3x3bTEkQNkC8UBaKAM+UnDw69oRKr75yUOTuFf4s5Say+HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFF3JTOl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lR0cSyw4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B39606A31F;
-	Mon,  7 Dec 2026 00:40:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43C8606A31F;
+	Mon,  7 Dec 2026 00:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFF3JTOl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B241F00936;
-	Mon,  7 Dec 2026 00:40:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lR0cSyw4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F3D21F00936;
+	Mon,  7 Dec 2026 00:41:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796604041;
-	bh=TsVjNVuDQY6vbdBfoIu+4lmUfNImWqs1Sju6Z6En/zY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=IFF3JTOlcmMDYc+dk8T4prA8qSbly2TfGT8nGwlf8FwfYO7muqRRkn54x/XaYbuTh
-	 3TWHoH570bR5uIWNCzX1WkbPX8rzkY8qsdixBgjd6w6FPEqZ4bLJGl7SY7CWATbgUX
-	 UBzJ8DutmEzIgh0Cex23tEPYORm3xvqWdgTlS1t+YpvenEWMz6LXSH86kMN/s/CKwD
-	 K8GAJLZCnxdZtXjZMq4axWYlxjjoXGbYjXjbHh39hrQrs4QrNUfLwnFg87A7gQqI8d
-	 Ojl5YcklnBR39agVKaV0mqHASy3mx9TJQLk31URgkaq3TZKOgwjgaSWsi2LbRm8Cjn
-	 29dLh3r34dqtA==
+	s=k20260515; t=1796604097;
+	bh=/P44a4O3s4Kchhode7vCJJB/yreFgNgQL59M7ra4gRM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=lR0cSyw49Svjv5q2LL/BVN6qR1sYNZ4+Uf8eALAqY8axHHGNyKKx9qZszw2gS8ZKP
+	 hfkil+sTR/E5KCNOYv+p00UL9u8dmVWvg75hYaQaUfIFCpfRx5TYAcX+J9IjkOUGrk
+	 9wKhyeH2dEETdRmOsWzjtksek8DcEHhmisGQ7BDc7ECfzKC4xR7iTY7NPXCWQ5JEU/
+	 ATTeIkL4w2rXT4IaURrzDYLjVFsVbQYQStA6ZwhiD7AEQ0dTrX1ApXtMEvLbOx/Prj
+	 7+WerbR/OyJK68BQdUA0MhJnt3U1RC/p95+V1rYQNdM4t7DHFt72ehdcMMolUJK7Iy
+	 OfyumvY+dXCTA==
+Date: Mon, 7 Dec 2026 00:41:32 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Joe LeVeque <joe.l@reflexrobotics.com>
+Cc: jean-baptiste.maneyrol@tdk.com, dlechner@baylibre.com,
+ nuno.sa@analog.com, andy@kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] iio: imu: inv_icm42600: keep the temperature sensor
+ always on
+Message-ID: <20261207004132.3f3c40f3@jic23-hlaptop>
+In-Reply-To: <20261129012854.7463888f@jic23-hlaptop>
+References: <20261120020850.24318-1-joe.l@reflexrobotics.com>
+	<20261129012854.7463888f@jic23-hlaptop>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,62 +62,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] gpu: host1x: skip trace payloads after mapping failure
-From: Thierry Reding <thierry.reding@kernel.org>
-To: Slavin Liu <bolin.liu@seu.edu.cn>
-Cc: thierry.reding@kernel.org, mperttunen@nvidia.com, airlied@gmail.com, 
- simona@ffwll.ch, dri-devel@lists.freedesktop.org, 
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20260913125128.109827-1-bolin.liu@seu.edu.cn>
-References: <20260913125128.109827-1-bolin.liu@seu.edu.cn>
-Date: Mon, 07 Dec 2026 01:40:37 +0100
-Message-Id: <179660403798.311732.12403904361130460762.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1111; i=treding@nvidia.com;
- h=from:subject:message-id; bh=xuMO+G3s6gdO8VAYTA4z0w2nTpklFYBdonX6+wOa99U=;
- b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFgCHHLsz6G2xdApgO8g/vbAjeVDRV2M6dEByf
- 2t0Ib8N5PmJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxYAhwAKCRDdI6zXfz6z
- oQPDD/sHfTiNolj4IWvvHuvIfG4cTCjXc1zI2uFzsDrIse1NbygCmtAQWX5x7TX4LG55DZcl4mj
- wNkjY/nmGxetUyTkQ6xmXU4Z4d7wQ3+gw94j64qkulmzDNl/OZf5o7O5DmgxPQ8wjzIjM0lRQxn
- s/RUvkDSxk0Zw886f73Ibz4LrRO4+VpxZyRi2+XulIpFXuo9kc7ZqOrfQ/2uzI9UHMamKeosr81
- vkukHSuJIUp+ENw9FGx1nY3wAiXKEHDvmQFj9lcZwpk0jSpEth5scU8uOWMvxIQWYjQCcdvDXB0
- sdiYHe2XnIQBD4CjFZY6fg/M8gnCvEPTyd7MsXTGLin6hmyX1hn/aoqfYjp8luC1ENBNBubLH8k
- zpdKYEEP+xyrTbLxwGRfcWLaSk9YC0bucT21oZXVNlWMaRuOfS2UltUVh5s+wMHHcslVrK+yUqt
- n2rEgJ3fQUcspzBAYPzvVP29zEGT2tvfC42+qvrepmfbd5RpC3vDi3+VvQKE8KpwLZByxKM2Dlx
- AMjFgX+d5RrO/lcysdr/6W77orOxcnYIfS417Z+qvZkn5krve46pNFJnCsApEskb8+hMK0Rph9c
- OQ5pdoYtXAIibnqz7/eFzWqKpHHWiFLlklwCQSpg271+SsRlLGiA+tdYbNbimnusU86bqJmTNm9
- 4BHtaNIHhXuZEzw==
-X-Developer-Key: i=treding@nvidia.com; a=openpgp;
- fpr=88EAC3080149CCF7C08DC89FDD23ACD77F3EB3A1
 
-> Command tracing maps the original buffer independently of job pinning.
-> An ERR_PTR mapping is non-NULL but is not readable. Skip payload capture
-> and unmapping when this diagnostic mapping fails.
+On Sun, 29 Nov 2026 01:28:54 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
+
+> On Thu, 19 Nov 2026 18:08:48 -0800
+> Joe LeVeque <joe.l@reflexrobotics.com> wrote:
 > 
-> Detected by static analysis and reviewed with AI-assisted source auditing.
+> > On an ICM-42688-P, the gyro shows a large, stable offset at rest (about
+> > 8 to 23 dps) whenever the driver has the temperature sensor disabled
+> > (PWR_MGMT0.TEMP_DIS): without it, gyro data is not temperature
+> > compensated internally. As discussed with Jean-Baptiste and Jonathan,
+> > this series keeps the temperature sensor always on and removes the
+> > driver's temperature enable/disable handling; temperature reporting in
+> > the FIFO stays switchable.  
 > 
-> Fixes: 3f257bc63c0d ("drm/tegra: gem: Do not return NULL in tegra_bo_mmap()")
-> Assisted-by: LLM
-> Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>
->
-> diff --git a/drivers/gpu/host1x/hw/channel_hw.c b/drivers/gpu/host1x/hw/channel_hw.c
-> index a8251ec0810c..19949c99c427 100644
-> --- a/drivers/gpu/host1x/hw/channel_hw.c
-> +++ b/drivers/gpu/host1x/hw/channel_hw.c
-> @@ -28,7 +28,7 @@ static void trace_write_gather(struct host1x_cdma *cdma, struct host1x_bo *bo,
->  	if (host1x_debug_trace_cmdbuf)
->  		mem = host1x_bo_mmap(bo);
->  
-> -	if (mem) {
-> +	if (!IS_ERR_OR_NULL(mem)) {
+> Looking for a review from Jean-Baptiste on this one.
 
-Like with your other patch, host1x_bo_mmap() never returns NULL as far
-as I can tell, and the commit in the Fixes: tag explicitly removed that
-possibility, so this should probably just be !IS_ERR(mem).
+I've queued this up for the next merge window.
 
-Thierry
+Still time for more review if Jean-Baptiste or anyone else has time.
 
--- 
+thanks,
+
+Jonathan
+
+> 
+> Thanks,
+> 
+> Jonathan
+> 
 
