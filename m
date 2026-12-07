@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679030;
-	b=UxESrNok/0wDL8jqVESaKgFC2F3bLPxs++IoWe6MbW1gPeUHVgFa86RVAi5v3UNioNUG
-	 vI9yAlGRSe2wlDaawatzh6CW0Wbby5b0WFk9vhjtcz8F4vhZoewxDdlRCecklG9/GOwaA
-	 jSRN7MLlZ5zgSNaE5eS+hyXFeU4FwAh9RLbS0AfkrHv6rC6CC64P8yilxoi4IEAQtHJCM
-	 9en8jgHn9DVE5QtQ53i2APKL960npAjleG8yV/kYie2q8bCbcL3qYHIRZD65sv/EKuAP1
-	 1YhklyU4iPb7XVjkTBWGSyP9rLsjJtYw1D7uzr0xoA1rFMAWpstjHWAICftJBZ/8LLQ==
+	t=1796679059;
+	b=SBs6Q6ws18+7y6wfmBGSZLKxdfxF0n/nNkZPItCAs5K5PCj/x4oT2WT1PoGcs+75x1eM
+	 D6qrIaCIw1wWMljAuXBcPohA7KCwIvUAlYXX06j6chPVTuOdSUx31E9UTnhVY3OMROZI7
+	 oAw9xOjGvT+ftna0T3vNbZ4OSkvs47zx8CW2Bog9xCV+se7bk7Z2/pqtvV8CoZQy/wBaX
+	 uJ5IGrL9DQ0FSyBSCTgWkMtSQ8tU1+jvuzT17E2DNjWognB1PULwPTu5oz143DvAsVHP0
+	 AYr+ANgm9Ww/caEbY/xGqPpLzkcf0Ed3XVEIYgOKR1OaUMViplIo5SQ/yh5Z3d6Qqjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679030;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=zaY03VvgzDUYBvHlkrv4o4CS9SxOydvGR9IBaz2c1NA=;
-	b=KknR+0go4PKwnLmXep9Lb0bT1xCI+j77TaicCT4uiKuuSx77eALp8q8K74/lmyQ0oOjE
-	 YTy2MFr5/bcE1W5Y2RtsWaZPeC6Ee0nH+iCJMW0R1x5/yamC9r66LtuE6lm1LmgpdV9+1
-	 LZ7pRGWPre2P89f9yYL0pd43YudUjU8VZ7OZ0BJggFhSF68Arv7XyBqG+L0zLBLiGa/cK
-	 96a5A593K6saS6h33t0ZOAUD9yGQAhHgk/KCUox55sK/gv6sRWHGFyYqUaR0qtrbHv3Ua
-	 Gq6QWFrnZDT+yFgy5wLseK5n1WwGNBBo7ExVwHAwYq5oleMatshLnSZhnsmR2BsCvtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679059;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rG9aHiVa/0YZnKARndnwBl9mLckPjRe3Y0IUh7CgphI=;
+	b=yJoZUe6BL2ipfQmW+KI3dragUUligEAXOpa8mkK42G+5aVLsCYMlf4/NcnZOmtyCRbaw
+	 wiQigwDKpyilG4PGd8Mr9lJBT0btdMTwcuT3qTG1eDtNVt4ZUAt/LhGSCYVj9dk7HDQJS
+	 SYVpjiGY1LcmzMfvdJtDPKot5aEOC5knQ4Sl3nVWHTnPGcvVnu1QXx4/aTF7IcwFvl2xe
+	 q2T17pjJHlW2Dw97dsr+ByhfTJ2g9IwMtYPYNfgg7bSbJh2XdUlOhLsedXA0Sp5+UdkHQ
+	 54MY/G1k/kEs2tK9epcN+9uqE32uJYJFqu0Hx0+jkLOtzD5CE298F0Jd8MQdY4IF7jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=JxJdBouw;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxnIcYLU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780B6606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:30:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 780B6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4058C606A31C;
+	Mon,  7 Dec 2026 21:30:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=JxJdBouw
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207213027euoutp02d12d41668ec4dae712268655eb60e90a~vFg5gOnSF0716907169euoutp02S
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:30:27 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207213027euoutp02d12d41668ec4dae712268655eb60e90a~vFg5gOnSF0716907169euoutp02S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796679027;
-	bh=zaY03VvgzDUYBvHlkrv4o4CS9SxOydvGR9IBaz2c1NA=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=JxJdBouwdjr8UeZbVvrRCtCtp4tRrfAkGgIP+XlcAYIN6j3Cd6HFcDQFX/1MN5miL
-	 E0ZAyZ3E24aZjQMg6Rwse/d7YtrWnZppsJ23ZVrd+HiT+P0aSt5MZoWlGdVc8Eh42M
-	 cPFAXSzV16ZG4/8eG7L9iBbfi6xhzQ7KChVulpgs=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261207213027eucas1p2d05a526ee804e07f97565a3dc99772d0~vFg5OQa3j2961929619eucas1p28;
-	Mon,  7 Dec 2026 21:30:27 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261207213026eusmtip19f48add97ffe57fd7d6a2637d6334507~vFg4kyysH0859508595eusmtip1N;
-	Mon,  7 Dec 2026 21:30:26 +0000 (GMT)
-Message-ID: <97c447d3-0577-467f-bc38-7417d0909623@samsung.com>
-Date: Mon, 7 Dec 2026 22:30:25 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxnIcYLU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA4DA1F00936;
+	Mon,  7 Dec 2026 21:30:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796679059;
+	bh=rG9aHiVa/0YZnKARndnwBl9mLckPjRe3Y0IUh7CgphI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bxnIcYLUphQJwP/GIIkVc5mxCvDr1eC4DyHcKlrA2dj4Z5QEe+ZkCtMEkFEfDeAnx
+	 gD4fTD0vE1ziHYWSyNYpbXJu8ex6ZuoBcrgewKOpnthXXOkp4PyfMAAqMnVYIP+vEM
+	 Z/anqSgakoMgK01p80zyYWu+9hGU2T9DvAphz3r/RKOhOfY5jPjJZ6ArcQ2bf9A8Pi
+	 yktBmlVFA5BIOdAHT6iFKYymRWnxfoq8a8WgDJaliM70xAqlrLsE394IHSWpjweQ4B
+	 uvGOzj4Kutr30+hj7iAlYQPVlz4Mm3NAjtmlrQEhbtDpAVhjh4KZM2AweAMP7NFELx
+	 Uekx/BA9hevmA==
+Date: Mon, 7 Dec 2026 15:30:56 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Demeter Barna <me@fromdisposition.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: arm: qcom: Document Razer Edge
+Message-ID: <179667905645.3387098.4875823832294884964.robh@kernel.org>
+References: <20261130-razer-edge-v1-0-7cc9274057ab@fromdisposition.org>
+ <20261130-razer-edge-v1-2-7cc9274057ab@fromdisposition.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,104 +61,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH] usb: dwc3: Resend full Data Packet for non-compliant
- USB3.1 devices
-To: Konrad Dybcio <konradybcio@kernel.org>, Thinh Nguyen
-	<Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	usb4-upstream@oss.qualcomm.com, Raghavendra Thoorpu
-	<rthoorpu@qti.qualcomm.com>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20260915-topic-usb3_tunneling_fixup-v1-1-61264d3103cb@oss.qualcomm.com>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261207213027eucas1p2d05a526ee804e07f97565a3dc99772d0
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261207213027eucas1p2d05a526ee804e07f97565a3dc99772d0
-X-EPHeader: CA
-X-CMS-RootMailID: 20261207213027eucas1p2d05a526ee804e07f97565a3dc99772d0
-References: <20260915-topic-usb3_tunneling_fixup-v1-1-61264d3103cb@oss.qualcomm.com>
-	<CGME20261207213027eucas1p2d05a526ee804e07f97565a3dc99772d0@eucas1p2.samsung.com>
-
-On 15.09.2026 21:03, Konrad Dybcio wrote:
-> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->
-> Some non-compliant devices require that a full Data Packet (and not
-> only the header) is resent upon LBAD. One such device is the USB3
-> protocol adapter within the Qualcomm USB4 router.
->
-> DWC3 has a toggle to enable that behavior within LLINKDBGCTRL, use it.
->
-> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-
-This patch landed in today's linux-next as commit 1a6a25d7e012 ("usb: dwc3:
-Resend full Data Packet for non-compliant USB3.1 devices"). In my tests I
-found that it triggers the following oops on Qualcomm RB5 board (SM8250):
-
-  Unable to handle kernel paging request at virtual address ffff8000809de058
-    FSC = 0x07: level 3 translation fault
-  Internal error: Oops: 0000000096000007 [#1]  SMP
-  Workqueue: events_unbound deferred_probe_work_func
-  pc : dwc3_readl+0x30/0x198
-  lr : dwc3_core_init+0xb90/0x1148
-  x1 : 000000000000d058   (offset passed to dwc3_readl)
-  Call trace:
-   dwc3_readl+0x30/0x198 (P)
-   dwc3_core_init+0xb90/0x1148
-   dwc3_core_probe+0xd10/0x1764
-   dwc3_probe+0x78/0xc8
-   platform_probe+0x5c/0x9c
-   ...
-
-LLM pointed that on SM8250 the dwc3 node has reg = <0 0x0a600000 0 0xcd00>,
-while the DWC3_LLINKDBGCTRL(0) is 0xd058, past the end of that mapping, what
-causes the access faults.
-This feature has to be enabled conditionally or the dt files have tp be updated
-to cover that region.
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-razer-edge-v1-2-7cc9274057ab@fromdisposition.org>
 
 
+On Mon, 30 Nov 2026 05:59:43 +0000, Demeter Barna wrote:
+> The Razer Edge (codename nicole) is a gaming handheld based on the
+> Snapdragon G3x Gen 1, an SM8350 derivative. It is sold as a 5G and a
+> Wi-Fi model.
+> 
+> Signed-off-by: Demeter Barna <me@fromdisposition.org>
 > ---
->  drivers/usb/dwc3/core.c | 8 ++++++++
->  drivers/usb/dwc3/core.h | 2 ++
->  2 files changed, 10 insertions(+)
->
-> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-> index fd5c2cd36c59..d375ebee297b 100644
-> --- a/drivers/usb/dwc3/core.c
-> +++ b/drivers/usb/dwc3/core.c
-> @@ -1514,6 +1514,14 @@ int dwc3_core_init(struct dwc3 *dwc)
->  		}
->  	}
->  
-> +	if (DWC3_IP_IS(DWC31) || DWC3_IP_IS(DWC32)) {
-> +		for (int i = 0; i < dwc->num_usb3_ports; i++) {
-> +			reg = dwc3_readl(dwc, DWC3_LLINKDBGCTRL(i));
-> +			reg |= DWC3_LLINKDBGCTRL_RETRY_DP;
-> +			dwc3_writel(dwc, DWC3_LLINKDBGCTRL(i), reg);
-> +		}
-> +	}
-> +
->  	/*
->  	 * STAR 9001346572: This issue affects DWC_usb31 versions 1.80a and
->  	 * prior. When an active endpoint not currently cached in the host
-> diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-> index 608daeb7ef10..6af644a9672d 100644
-> --- a/drivers/usb/dwc3/core.h
-> +++ b/drivers/usb/dwc3/core.h
-> @@ -180,6 +180,8 @@
->  #define DWC3_OSTS		0xcc10
->  
->  #define DWC3_LLUCTL(n)		(0xd024 + ((n) * 0x80))
-> +#define DWC3_LLINKDBGCTRL(n)	(0xd058 + ((n) * 0x80))
-> +#define DWC3_LLINKDBGCTRL_RETRY_DP	BIT(31)
->  
->  /* Bit fields */
->  
->
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+>  Documentation/devicetree/bindings/arm/qcom.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
