@@ -1,69 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637656;
-	b=MS7uX814mTdRXRpAPloLFpsLv//GFB9aUT5S4AxUeb58ZI3f+A0YoKewXo7g1yu2QDa1
-	 BNcsdLHGvwyPaLdNaJzwQlyhCxK5+Fd5C7OdQXjZgyIIze/TEhufEre4mwiZpQC4QPpcs
-	 BTgUqLu2JUcuXcbyTrup/hx98hirp6ZtwZ4I3UgY16zAWx5nZRJrdkPfuydF5X0HXnEZh
-	 9u1umJVOeYmGeNAFT0J5iUEtTUWuNUYDZ66alEfLpYkmq5W/Bw9gIW+c6PhZp9nVKKbuw
-	 fj+F4pXm2Ddot3QVV8r3SehR10S58C1loCOW4KAarTXywkwzYe/zP01/tF0OLW+mP4Q==
+	t=1796637672;
+	b=QCCNLjTAHyg4T/qbkdPI5zVfgJHTP3w45R5EI1w8jv/ZsDcLuL/jyMvMLM5nRCs+d4J2
+	 frHqb/TsrGxIMWCywZBmc0cJPPwQuiNBcCFY0Hi6/fr1hAM3HtJ12MS10mcNsug1RYc1i
+	 wnPBAFPWyps7J2ekvrq1x5JXpGlgp6SgoE4TevLpd9DTRiPdMFDUp8s4OjC7fUPYqxJDT
+	 22zLGUqIBIPxkrsXO6sEi6h57QP86YXti070Q7/zIBSKZmzasRzM6eCWQY0LswRwk+wJI
+	 r27iV4JEUbw/rXFFT3IBojL0RoEZGiZO3XPFqrKA4G8y3s6A4rAkeGLR+NkM7O7rETw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637656;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=8UlZYzC0OVqowQRWr0TjyHHvT4HrGDLY44Ue0+lMuA8=;
-	b=oAHUxNheyoPSNqItRq4lF4r+zfjvZPM35ZquC8uZWmSkdappjYVO060A56pibdni/HW/
-	 W/puy0Mmji0pVnSZOiNQm2Gj48WBCkfUPJ3TfXNyHpSCLddGBwCpz5H7WuFQo8Tj44NzW
-	 i7utrkg4P/iUaxqUAEs5BXJ+MTxn1ggOSv6kHy4SokDN4fF0E9zkM7XaaXKpvkyjEnsSi
-	 qZgYu8lGIGSoDIb1bL+viWt790QiJYJmOfPc10dDejLaAf++5gE6cJ6QNZ+1j4iQv4b9h
-	 XLBIR+E+vw1YV7vsE4aOiqoKmSi309dTWCe9y4yGoYbnquQUW+KyLXRzYeslI6TPJzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637672;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=TACbaRMTMES0xsx0ijgXKwKF0ZmaJy1l+LLPXq7BlEM=;
+	b=sw86b9LCmFW5B/wcNqcN3qqtiwRUb5NIjcBd0IYDzlW57erbsz2QsuhpQiTL7wTY5Itq
+	 Z2ZEsAVsgJHOgmWuD7JPCwGXhn00iCx3sQrbSP61jJdtoMZN2WHaL/vm13M19X8kzj/sc
+	 JT/MLmOng+PCfHJUl8X3WbmNGUEPWjZPUEg8BS/XYHYZZzO1jY7qNevhfKj7hiK4CaaZk
+	 i0j4fS5T9Npy/DeX/VlD91GO91e6loNM7GUCL5D6rG1YvggfJhbOvzI/awOhcIrr62lyN
+	 7TD0AKPqg4KAx3mFXfK8QEfpXSEYYB6Lfzpf8Yajs1UWt66SYvlYHQPN150QwDHS1Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmOT3dtq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0l0GmhKb;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6h6KGHfm;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7981C606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED42606A321;
+	Mon,  7 Dec 2026 10:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ED42606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmOT3dtq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1171B1F0093B;
-	Mon,  7 Dec 2026 10:00:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796637656;
-	bh=8UlZYzC0OVqowQRWr0TjyHHvT4HrGDLY44Ue0+lMuA8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JmOT3dtqeoyk5sqVyee4PLVD7ZdHeH6+K3qG4MpD+tLHMmDz4mXbQEZcJDzFegsFZ
-	 NSJdlBzKKP9rJpFGh1cCBGmLCCHYRcHHTPS/+dkPPGHV9zIg093aORveDI+dSjpQdM
-	 idXhKGtfxGSvFi0stsHVpx3VJyRip4iTLXmSa/Pi3bC/KvEPpbMrL1le6f8dgZgUnE
-	 UvzV2MYkeQ6Yhfx/rvDPQCKSOXqqic7WKGnm2u5/Tg8HA5O8tnGdTAATGPU6sgzM8a
-	 pPmyAqWBDbt/bJEarK3aUVnfVG5sxzddxhYvNdxcNRo4sxS81sRVWrIGT9ryqCfMCT
-	 9FRgGLnnPYsQA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaVWg-000000083kA-0IdW;
-	Mon, 07 Dec 2026 10:00:54 +0000
-Date: Mon, 07 Dec 2026 10:00:53 +0000
-Message-ID: <86h5gpwgtm.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Zenghui Yu <yuzenghui@huawei.com>
-Cc: <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>,
-	<lpieralisi@kernel.org>,
-	<tglx@kernel.org>,
-	<radu@rendec.net>,
-	<wangzhigang17@huawei.com>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>
-Subject: Re: [PATCH v2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
-In-Reply-To: <20261207081554.404-1-yuzenghui@huawei.com>
-References: <20261207081554.404-1-yuzenghui@huawei.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0l0GmhKb;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6h6KGHfm
+From: Nam Cao <namcao@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796637668;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=TACbaRMTMES0xsx0ijgXKwKF0ZmaJy1l+LLPXq7BlEM=;
+	b=0l0GmhKbzBMbvGMBl+eROkLjElcQj7raerPMl4sx+yaO5hE1Tv7KDUxitfFnX824KMdHH5
+	eAtHLxtzlxs3coHfloLw7stiC4lhlLyBoC6rjUw06Gk8ZYOU+sztktbxpTTpMNXv+TM4et
+	mbi8yo/T8EImjDTwzCxQyHvhs9SOvVURwxFTioyalWnzamIlXjHsl+hyekP9TuGwjxerDI
+	r0Ci/YiWQ9vAtNBPzkuFlRx0ywpsu1IhnqvKAQ025KupRMu3xrxItRaNia0gnAS5Tgwap8
+	GhrY65EkMrC5v7ptyKpia9b2PlDUNJryEJCcohr6WXk1UD0FeitoEw0Z/AIo2A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796637668;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=TACbaRMTMES0xsx0ijgXKwKF0ZmaJy1l+LLPXq7BlEM=;
+	b=6h6KGHfmcPgQv4ZdSAxEXE6L7LDOVmZwh8DAGJtLQh0c1YBUktxQFOPxmh2OseryiT5AkX
+	MqoE4TFNFPUKPwCw==
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Justinien Bouron <jbouron@amazon.com>,
+	Nam Cao <namcao@linutronix.de>
+Subject: [PATCH 0/2] Clean up pagefault perf sw event & tracepoints
+Date: Mon,  7 Dec 2026 11:00:58 +0100
+Message-ID: <cover.1796634200.git.namcao@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,120 +93,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, lpieralisi@kernel.org, tglx@kernel.org, radu@rendec.net, wangzhigang17@huawei.com, Sascha.Bischoff@arm.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 
-[+ Sascha]
+Hi,
 
-On Mon, 07 Dec 2026 08:15:54 +0000,
-Zenghui Yu <yuzenghui@huawei.com> wrote:
-> 
-> gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
-> within the kmalloc() limit. It is broken in two ways:
-> 
-> (a) It adds @istsz instead of subtracting it when computing the ID bits;
-> 
-> (b) and it only updates its local lpi_id_bits, so the caller keeps using
->     the original, uncapped value when publishing the LPI ID space
->     (gicv5_init_lpis()).
-> 
-> The branch is dead code, though.
-> 
-> On 1-level-only HW, lpi_id_bits is at most max(LPI_ID_BITS_LINEAR,
-> MIN_LPI_ID_BITS). We currently choose LPI_ID_BITS_LINEAR as 12; and
-> MIN_LPI_ID_BITS is at most 14 as per the architecture. A table with 14 LPI
-> ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
-> with 4K pages and larger with 16K/64K pages.
-> 
-> On 2-level-capable HW, a linear table is used only when the whole ID space
-> fits in one L2 table. The table is then at most 64KB, which is far smaller
-> than KMALLOC_MAX_SIZE.
-> 
-> Rather than fixing the dead code, remove the cap and add a build-time
-> assertion: the maximum possible linear table, derived from
-> GICV5_IRS_LINEAR_MAX_ID_BITS and the largest ISTE, must fit in
-> KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
-> page/MAX_ORDER configuration that would make the table too large.
-> 
-> Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
-> ---
-> 
-> * From v1 [1]:
->   - merge the two comment blocks, so 14 is explained where it is introduced
->     (Lorenzo)
->   - for 2-level-capable HW: make it explicit that the linear table can not
->     be bigger than 64KB
-> 
-> [1] https://lore.kernel.org/20261204092042.1457-1-yuzenghui@huawei.com
-> 
->  drivers/irqchip/irq-gic-v5-irs.c   | 46 ++++++++++++++++--------------
->  include/linux/irqchip/arm-gic-v5.h |  2 ++
->  2 files changed, 27 insertions(+), 21 deletions(-)
-> 
-> diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
-> index ead76560ea08..4a58e8aada91 100644
-> --- a/drivers/irqchip/irq-gic-v5-irs.c
-> +++ b/drivers/irqchip/irq-gic-v5-irs.c
-> @@ -7,7 +7,6 @@
->  
->  #include <linux/acpi.h>
->  #include <linux/kmemleak.h>
-> -#include <linux/log2.h>
->  #include <linux/of.h>
->  #include <linux/of_address.h>
->  #include <linux/spinlock.h>
-> @@ -16,11 +15,30 @@
->  #include <linux/irqchip/arm-gic-v5.h>
->  
->  /*
-> - * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
-> - * table. Systems supporting only a 1-level IST table aren't expected
-> - * to require more than 2^12 LPIs. Tweak as required.
-> + * Upper bound of LPI ID bits used by a linear IST.
-> + *
-> + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist()
-> + * asks for at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID
-> + * bits. LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such
-> + * systems, which aren't expected to require more than 2^12 LPIs.
-> + * MIN_LPI_ID_BITS is at most 14 as per the architecture, so currently
-> + * the table is at most 256KB (with 16-byte ISTEs).
-> + *
-> + * LPI_ID_BITS_LINEAR may be raised above 14 as required; the assertion
-> + * below makes sure the maximum possible table fits in one kmalloc()
-> + * chunk.
+This series is motivated by multiple rejected attempts in the past to
+add the page fault tracepoints for arm64, on the ground that each
+architectures should not have to call multiple different tracers (perf
+sw event, tracepoint) consistently with each other:
 
-I am really ambivalent about this comment. What would be the criterion
-to bump things up? I could see a point in this being driven by the
-page size, but given that we don't make this a configurable item, I'd
-drop the comment altogether.
+https://lore.kernel.org/lkml/554038c996662282df8a9d0482ef06f8d44fccc5.17459=
+99587.git.namcao@linutronix.de/
+https://lore.kernel.org/lkml/20260520045524.75670-1-jbouron@amazon.com/
+https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
 
-> + *
-> + * On hardware with 2-level IST support, it uses a linear table only
-> + * when the whole ID space fits in one L2 table. The table is then at
-> + * most 64KB, which the assertion below already covers.
->   */
->  #define LPI_ID_BITS_LINEAR		12
-> +#define GICV5_IRS_LINEAR_MAX_ID_BITS	\
-> +	((LPI_ID_BITS_LINEAR) > 14 ? (LPI_ID_BITS_LINEAR) : 14)
+A common helper was suggested which would call all the tracers. That
+common helper already exists: mm_account_fault().
 
-nit: isn't this MAX(LPI_ID_BITS_LINEAR, 14)?
+This series move the perf pagefault sw event and pagefault tracepoint
+into that. This simplifies things, and also make the tracepoint
+available for arm64 and other architectures.
 
-> +
-> +static_assert(BIT(GICV5_IRS_LINEAR_MAX_ID_BITS + 2 +
-> +		  GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
-> +	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
+Nam Cao (2):
+  mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+  mm: Generalize page fault trace points
 
-I think a separate macro turning a GICV5_IRS_IST_CFGR_ISTSZ into a
-number of bits would be nice (every time I read this code I have to
-work out the meaning of the "+ 2"...).
+ arch/alpha/mm/fault.c      |  2 --
+ arch/arc/mm/fault.c        |  2 --
+ arch/arm/mm/fault.c        |  3 ---
+ arch/arm64/mm/fault.c      |  3 ---
+ arch/csky/mm/fault.c       |  3 ---
+ arch/hexagon/mm/vm_fault.c |  2 --
+ arch/loongarch/mm/fault.c  |  3 ---
+ arch/m68k/mm/fault.c       |  2 --
+ arch/microblaze/mm/fault.c |  3 ---
+ arch/mips/mm/fault.c       |  2 -
+ arch/nios2/mm/fault.c      |  3 ---
+ arch/openrisc/mm/fault.c   |  3 ---
+ arch/parisc/mm/fault.c     |  2 --
+ arch/powerpc/mm/fault.c    |  3 ---
+ arch/riscv/mm/fault.c      | 11 -----------
+ arch/s390/mm/fault.c       |  2 --
+ arch/sh/mm/fault.c         |  3 ---
+ arch/sparc/mm/fault_32.c   |  3 ---
+ arch/sparc/mm/fault_64.c   |  3 ---
+ arch/x86/mm/fault.c        | 18 ------------------
+ arch/xtensa/mm/fault.c     |  3 ---
+ mm/memory.c                | 14 ++++++++++++--
+ 22 files changed, 12 insertions(+), 81 deletions(-)
 
-Other than this nitpicking, this look OK to me..
+--=20
+2.47.3
 
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
