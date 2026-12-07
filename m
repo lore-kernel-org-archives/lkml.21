@@ -1,73 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796608586;
-	b=JRijV2aPPysdb6CUbacfeTZ84eGU3vBdIZLnyFBrVS0KjQx6uR3+5HfytW+BkW+x1rm6
-	 aHaJC4yviI6HEE5ns559v39RzCllsITDuyQMl62eSSvrwJuYDsyoVViHXOa8eM6+RdYuW
-	 RnW4KanCJN4dA0+x9gx2GvHX8rL/e4A0TgE+9ouvQWcbmrL3s0I6mQI1Glb/G744pmavg
-	 //ogubtmkWc+cG3yf/wgV0CJk9ParpWgB3LrxcX0BG06LxUoB63+fzY+gDWDWZRjV4eNV
-	 l/g2mijeYmNqf1Ic5RsNrwOE5fJVlEnZsJWAZyreu3C1R07w1H866DbN5dTEnPHwcZg==
+	t=1796608747;
+	b=me3rlmcHwtlQmxw2SnEc39DTUhHxvUd7aySNEczDfLds5+Wo3b7SAMR9Wf0JNpAbvsxj
+	 04ZCpo5dBHqmyxO08YJhVScFSc4Z6uijoxapM+Dt1P2TPHBQrIc9/ddkAGn5uiXgo2f2V
+	 pGqFJPbt1Qd0eCn/S4NcRuRwf7e4egsOMZM6dU12vvrXgtt6jOlhtkoui6czdpLu1mrAd
+	 8IYoOIDmW/4iD/KBvXQT2KKycMQ8lOHUYUqzr6vyfAoslpAk6G/KpEko2PxtXGkYdCyB5
+	 rIU0sPCKQMVJXvs7eJ08izvYxAaQ6oYb71KUG+nGrc+/4xOQAKqsC2H1W/qVn+xkwwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608586;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=0Zhdw7M2hnDZG2X9DX7mlly6qSxCcxXLE3xZD8vt9/A=;
-	b=EbOiNuLLB1vRNdcFaEZqvT5g23hlLefpJATkE3DNABERBukMF8u+ZMhLb73jYmDHDQd6
-	 h2epvxRzMETt6Q/3YJ5noITf50Xs+ViMuNIq8s768cyo2WD7MLGLjak42nkbEfhHP8Ack
-	 NcsgCDiOfpthkGKmfm7/LNjsP8puwiEZXVHIV3bhmAXIanMu1JXrujgrNjrHTqPstoX0C
-	 VnZ56lAOUDF1gzDtAsCSpgrrHolVhtTDPqFAjiawwXd93PqKP1wrdWKd2iZe5EL6ZyAXM
-	 NzPvbN7kWibH/VEKcmwFbehJXoHvfEclSfvYwcaNMve5UzCos1/NiKZyBV0MczH69zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608747;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:Sender:
+	 X-CM-SenderInfo;
+	bh=LEfvYbIHVrHIfOJK6o4O0XYCJ3vd7WJfgkshyAgPU4U=;
+	b=Oy4QdGm+NwE8OrDINKoymFj+sm4NAV4asjaROlIi0onNfL4SpNUkugxv+b7PvH71b1Fu
+	 E/fxUceXijsXCBxtg3RNX0x075bt8YaqvuMZD7s9NfIzaKeo4RDEI7OAYy/X3aeTSOqhL
+	 qj23lTerncpQShBzr1sgzZGMjRf5Rd21fuWnRV7tU4wNaAKgxcp6WPh0BR/GPsXHBGMDC
+	 VVC4dA8+mvS+07Lm+lAFwHm1Rr9im8e1QP6YF+29I8LeQFgbl4/kJbA8xRp5D57tYPpLt
+	 b3coYAL+iBWE5KdV6sFy4C+MLd1Kbct2mIIxWzud5OKSQMo2ROMIA8/40ZDIvJ//pkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=JQzrI53k;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QpEVOl5+;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B526606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:56:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B526606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F84606A31F;
+	Mon,  7 Dec 2026 01:59:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F84606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=JQzrI53k
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B71tbfeF547393, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796608537; bh=0Zhdw7M2hnDZG2X9DX7mlly6qSxCcxXLE3xZD8vt9/A=;
-	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	b=JQzrI53kFyiwNSDIRkyEf3G1bYx2Ju9n89mIjdb4I7wCjL/9B5/mGUz6HDrgLjfG1
-	 ww/9jlavL8mktYStiyVcVBpqN4HasGRA2IK+Lqt4hOycow/BFgusak8UEQJJiXVWk3
-	 shUacL9cXeu8JRUj/3kFL4QC9LUILJCHv+Mdkd9IefeChCusXyx+ltvA7PkhO2SH0O
-	 IibrXSAk5qjpHWLQLg+418zBbAQCKjgf9/c8dNnbkQORdcIWFlGdvqCH0GFlfozK/x
-	 MGexFmqBl9LfXGhk3BeZV6T7PhVWTKiAkbnahjMZOJjm8jIO/AF3J01DIWKRRrywnU
-	 U88x7lbV04eOQ==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B71tbfeF547393
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 7 Dec 2026 09:55:37 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 09:55:37 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 09:55:37 +0800
-Received: from cn1dhc-k02 (172.21.252.101) by RTKEXHMBS05.realtek.com.tw
- (10.21.1.55) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Mon, 7 Dec 2026 09:55:36 +0800
-From: Yu-Chun Lin <eleanor.lin@realtek.com>
-To: <soc@kernel.org>
-CC: <james.tai@realtek.com>, <eleanor.lin@realtek.com>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-realtek-soc@lists.infradead.org>
-Subject: [GIT PULL] arm64: realtek: Device tree updates for v7.5
-Date: Mon, 7 Dec 2026 09:55:36 +0800
-Message-ID: <20261207015536.3176338-1-eleanor.lin@realtek.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QpEVOl5+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=LE
+	fvYbIHVrHIfOJK6o4O0XYCJ3vd7WJfgkshyAgPU4U=; b=QpEVOl5+lscoY9k7lS
+	1qwfzzY/FJQVsy88X5rYHQhhVmDUEDRzzmLkQt7AwBjrqYP/7UO9D9iUZOeQJlst
+	O5iPWmwQ0PuyhAOIjOk8EyjjQpkQV7Q5zNxUdbTf+X6xxfDwGO3mXDAy54OHBhOE
+	BGGuBPu/q7Tkq6xasQ7GfdIJQ=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3nx6+EhZrFs6MMw--.22654S2;
+	Mon, 07 Dec 2026 09:58:23 +0800 (CST)
+From: Yang Xiuwei <yangxiuwei@kylinos.cn>
+To: hang.zhengyang1010@gmail.com
+Cc: axboe@kernel.dk,
+	io-uring@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yang Xiuwei <yangxiuwei@kylinos.cn>
+Subject: Re: [PATCH] io_uring/futex: don't fail a cancelled futexv wait that got woken
+Date: Mon,  7 Dec 2026 09:58:18 +0800
+Message-Id: <20261207015818.196777-1-yangxiuwei@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261206042101.2023015-1-hang.zhengyang1010@gmail.com>
+References: <20261206042101.2023015-1-hang.zhengyang1010@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,32 +66,19 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+X-CM-TRANSID:_____wD3nx6+EhZrFs6MMw--.22654S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUeuWLUUUUU
+Sender: yangxiuwei2025@163.com
+X-CM-SenderInfo: p1dqw55lxzvxisqskqqrwthudrp/xtbC6h8UpGsWEr9UzgAA3P
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Hi Zhengyang,
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+On Sun, 6 Dec 2026 at 04:21, Hang Zhengyang wrote:
+> Mark the request failed when it completes, based on the final result.
 
-are available in the Git repository at:
+Reviewed-by: Yang Xiuwei <yangxiuwei@kylinos.cn>
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/yu_chun/linux.git/ tags/realtek-dt-v7.5
+Thanks,
+Yang Xiuwei
 
-for you to fetch changes up to fab8c0658782454266d6cae725b6683b23590608:
-
-  arm64: dts: realtek: Add RTD syscon compatibles (2026-11-06 15:04:25 +0800)
-
-----------------------------------------------------------------
-arm64: realtek: Device tree updates for v7.5
-
-This pull request contains a single patch from Rob Herring that adds
-SoC-specific syscon compatible strings to the RTD1295, RTD1395, and
-RTD1619 device trees, as already defined in the bindings.
-
-----------------------------------------------------------------
-Rob Herring (Arm) (1):
-      arm64: dts: realtek: Add RTD syscon compatibles
-
- arch/arm64/boot/dts/realtek/rtd129x.dtsi | 11 ++++++-----
- arch/arm64/boot/dts/realtek/rtd139x.dtsi | 11 ++++++-----
- arch/arm64/boot/dts/realtek/rtd16xx.dtsi | 11 ++++++-----
- 3 files changed, 18 insertions(+), 15 deletions(-)
