@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796653024;
-	b=fWsAhKE1R+is4vuslZv8z6nRkvcC3ULTRQWs/r7nbzg1jqRe94sbns9Nks5nF80upeYY
-	 9ZSNhBhKQRfcHyVeYrbNeeQ6Px7MsRJvm0pay7PQWFD6L58vSpN9D5hw/BXWfA3kJNxaV
-	 clY2rHKsihUB/KanUj72QyNJjUikDmpOcehyDwinRrNl7ajymtOQcK7XMlPH0wRncGA14
-	 58w1uL0cp+Rms1oTr0iDQFMD5Gl7nIAR5IFlA1pm54l1iaD8gzQ/Sq3v5KdM6F0dtNrnz
-	 3FxR7ku/q5jO9y9Si253/RKVa9yXZiveR5GT98YG22Tq0NGjY9UFFZ0uTeuCx3sG/fw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653024;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=z8v2ixCn/mYRkKX+Nq+Gah/XKc9TD6fWkmXa6eDCs0s=;
-	b=XV9dQs1fy18tSoMxYn/QsHdN6ZHUCyXjsFBSLXNSETOEhi0eObl5+cib0Nx9JC+ckHwg
-	 8lXzZ3KAd5jBG1dbtRNV5h8davxTndzXoMAqK5bX1+RVqDweNhuus4162pIhwsIgGhM22
-	 w1znF4kbMYLeFIlVByndniy9bNZOWK9zx7HqC41w4IMRv1SitOm6hfNrnLtugVEXDW4Qw
-	 gb9JpDUxQ/5Z2t9Sy3LHAPgI9VlWTdejcJTVORxrPZ+aPqldUhynkAzV+AqtOwi/DXf+6
-	 X0inSq08isyjbdiYbY3kPcPMdrhvmIi0aT463BI759TXdsLfbNMWelS55nUGDncOfaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lude8d+n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1387B606A337;
-	Mon,  7 Dec 2026 14:17:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lude8d+n
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796653023;
-	b=j6LWXMQomfeTDQxr6VjjtJmPwhXsVZvquq4f+0J+YaS0PTmYwIaaSKyKJCEuKXODIdLt
-	 NO8GMqa6O+F0ScT5BHeMMt084ionGjB2FeW+anN/P9pKLGiMduUyvKMM37oXJVMtNSp6b
-	 FUEYu7m0ZPvg6Kidu/oZWgFtZatemu98LTy5eXKAqyYrP/BdYE9DN6E+rz3rwzK9DKRar
-	 DjYmrY49FMRMUOhBifnaFiIWQFbwiQwTes2pAtgPLHA/CkETNXQ/m2EP/hE+4mD1s42nz
-	 A01aR0QOlj72ET59hySoWNMifLInQ9M80tkbdKJJ7wQyYR7ksoFYL8icnwRxRSkFvPA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796653023;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=z8v2ixCn/mYRkKX+Nq+Gah/XKc9TD6fWkmXa6eDCs0s=;
-	b=U10AGLq5MeDpfbZBPqFGVb13Sd6gNnPy6OepqJEtOp0vsVX/KQJGN7Q3bMHvIMtKONGs
-	 OHUOHxABvhJRDI7mOZ4Z3TucTY04YZs7bOzz6NN3w2QXbz0c7HVtNdi+OzkGtNhgseGZQ
-	 KuJfDQwPxWkV7HWzEqZwOT8vPCE4jsmnz7yqQXpPx+ZYepEXLIaceJuXAFY0FiZI0c55x
-	 yf1rOJwjYC3vtb/vlzoyxjUp4XvMLpWrX6HF9I8Jin1A3JKQ+2aK1J9EkcsyvbnSRtoU9
-	 oX4cEr9LQkS2w0rQKqjzUg5+9E8IlEkQJ+RGoP7d9Qg7JurGY4gE3OKBx7e5bSf4nUg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796653038;
+	b=nTTW9DHJBL76UK46QEq1x1deSsxQEfHalfJuvxoN8nCeTt27oQderbfW1utjkKRypFAt
+	 OSwb4zmDd+mVNUpa0Dga3D7PsYqIG/3Czo7uhKXpRgfsHfyBQf2lYc3ykT8UzNSVHeYWk
+	 /tlpDAfuvS0voE4kVDCI4GEZUIPMUdB1aMX5uSaySKF7OBsHAJmm8PxHXJ3SXO3EuW5Rg
+	 yjPIUT5gR9P8kNtmgYhpOwsDQq1WHQqrg1CwxD+E7IoN6uqxONXOKZC55MglsWO8l+GTz
+	 niEgdIeZYT+y/ReE/6COz2BoY6vQvYYckvs2bJiuvrSf/zhKmsHjTH30i2YDCfTYYnw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653038;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ziPYML1Ysxyw+PnMxM3z3MVoiuUX/vcPz096bWt1Ydg=;
+	b=QO5lJSG+V57HSj4OiYjP57Ldp3SNAAaW4suagknE5dJn77gT04DMYtfI9MipXa9UK0tN
+	 VKO/QPKOO5c9ukJfR4cuVNdnkBh1w/WJs8p2SfeQEYaG0GFPgK5GHHHNpe5/3QEAyyFwv
+	 yTfHqjeO0Ai93LpJlzXvdiIJsMYYvQseTnxtGLUu0fqYRggVbXSlsiZNrIO4w8YdlpD3B
+	 EKc4OgJuN2V+C3ivZvH98aDhn0Y3SgTBmIjsTGGcXDs4lM7EE4AwANSdEYC7HbBC9WOJV
+	 4s59jKIZWuk+SIf5BDDnKHuTizH32/3GTsQy56w0KaqP8SugcYGpiXedhjdU5b/97iQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cloudlinux.com;
+	spf=pass smtp.mailfrom=cloudlinux.com;
+	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=DZYvBHcK;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F3B031F0093B;
-	Mon,  7 Dec 2026 14:17:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796653023;
-	bh=z8v2ixCn/mYRkKX+Nq+Gah/XKc9TD6fWkmXa6eDCs0s=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Lude8d+n5hFJRyrZ6ocZM+GSLrefWJjicM1FVLU/oKOETW7WUkitfr+62/S4fLvBH
-	 XhyEQARjHMNqFHFEQYJRrYcMOIliEcUoT5h02FaAPmfqAEM46dcbHPMLRP7Ismoxe4
-	 zRrK0PAHxniV0hlKq2ljzNpJnvfrCSYK9uBzIcwrU7kmIGAdouqyEeEMUp5nMbXy7k
-	 JltW3/KcYwCQ4g8CDfI3mS43MUhDrqoxLt7cTalmMQzcb9fcFvJ8D5NbZyzMxtRMMa
-	 oZ16oHYr+wZ02UO48584owbe0qm80C1aCW1UsE2hZyPJXvxGWDMnsiVu4Sginj7Fso
-	 ylVeoM54nyj0A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8308A50D66;
-	Mon,  7 Dec 2026 14:17:02 +0000 (UTC)
-From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?= <devnull+me.dawidwrobel.com@kernel.org>
-Subject: [PATCH v5 0/3] arm64: dts: qcom: add the Xiaomi Mi Pad 5 Pro 5G
-Date: Mon, 07 Dec 2026 15:16:55 +0100
-Message-Id: <20261207-sm8250-xiaomi-enuma-v5-0-6cac04b7cb58@dawidwrobel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5541F606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5541F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=DZYvBHcK
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so1448806a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:17:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudlinux.com; s=google; t=1796653037; x=1797257837; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ziPYML1Ysxyw+PnMxM3z3MVoiuUX/vcPz096bWt1Ydg=;
+        b=DZYvBHcKx778rfFiHXQUaCpX35ZZeapb0m+aHD9zzW263PMoKNxXmIr+tSWsM87PkC
+         qCsDF1LZCXYEMsU1SToEEc5HB1gS1BcZ5k1qfG/YrsGSsFdWqS6rcbDuqrNIH3r2hNMy
+         W7EXPR3+sr0U4vBuD4UN2W4pizSUpnaK8MqGG3puSGFrAojpijHoby2T+KpIR2HDzLCj
+         CkjVIL5eDdM718YgEmbEsF8JPk7D5Kdy+6h1DjohrvAxF+E/2c2oLEbJIIDL+34MtZol
+         O0xYQtn/F54maunkboMBaZgfxPQo0y9TbX+KYhzRtftr9eBBAa0Obytfwz0VzStgb5wJ
+         G6oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796653037; x=1797257837;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ziPYML1Ysxyw+PnMxM3z3MVoiuUX/vcPz096bWt1Ydg=;
+        b=bLOhFs1aje19ExdbKsfdpPZO/kQZud243tmJv2ZYSmS5l8k3EWnRvFLraK+8jAlvpg
+         1Ns6P9Nfmr/L9iTTMRMew0u8ThMi61nQ+tpQtcEQmVjWrrfeakBt7jrRghzyrjwE49L1
+         HtcckCbdXJCafEWm+SUiOuUkxcTi1JLyMUOdsc/gzI5sMoS3nB38eKoGtlx96uiQY/Yu
+         j3n+xZnRSm5n6SYA7gXeo1b0lHNrKV1XFzGjTqK2A6DRiBQBa416sdV4ICX4yrPr7CJV
+         po91dsORY1vjxNkk6/Wncs6I434PZ/sush8LpEV6Qx+D7b8w1SrNFlslMHtIct5PZZSX
+         4MyA==
+X-Forwarded-Encrypted: i=1; AL+hErEADQgkKgC0XMVdm+C/2HMvtzl0x65ivuIgl6MH6m0rA7WgtuxAy02QcEOLN94wCAB/DGvdWJezWOoWDVM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGuJLCSZe7yHnYhzxKdUNARN6l74OCzpumiV8eeCFQ759r0OET
+	xvrWPwS8EjLHC2BqhXdu8LP72aKDbbLYql08UOA1vqyQqHMVfyDJqpJwSoh5DkYtmGI=
+X-Gm-Gg: AZFdTZdb7vutY6kVwVD/9DvypEvoyeaoGTTf3R4lqIjBQJ+RpaIVrgesw0hxQM9hncZ
+	j8TrcRklbY6Ia+wN9IuGWQCbCPHFvtNKcgO+gbtJoymSScacAI1iSka8gbGRKrxigZO4IjxbeDO
+	3X8pIAqrMgIAlmES+qffFy9ZOuA6D/pFfy1YU+VT6w4V6XkWEit8Z3JRfGgnZ3AImHk+8ECcBuZ
+	q7Y4QzuR8ML2NMbjs6xb9A+umt84LGTLvjNeE9Bfvr4XwlAt1Mvm6G7uJnJINdRHmioGAI+rvwJ
+	sKVKZ2biB4reioOzxvLRUMY7HmOAVF16zywlutoS9XhAoVhLAxg3d7S0r5iB6j6YaBFvFJzg/4D
+	pMdTPKQFCcSK+NGsaGX9F8NlROQIkPofvV2sb6Vl4UfjC8HzhLl854uQDAtn7qk71btL9hMLX8W
+	0KcHZ4XMk+3CPbnjpPWUwoPzxsKvCW+gn8g8F/q49mkmM2XGtJjNqNJ2oReMzvevUh6F3xyuna1
+	ij3mDjgcc12JiW6TvJ6a26Xd6cN5JTb7vMyIP/wpP9wydyyBrfl0Qy4eEhA/ibEeBxukC2zeY5O
+	7RmP7fKLXwLjMd34to8fg8xdS/FWvQXM5EeY2UMVhNAt3gFZb6B0cbzOGO2p
+X-Received: by 2002:a17:90b:5607:b0:3ad:5c64:c7a0 with SMTP id 98e67ed59e1d1-3b5e064cb69mr9849513a91.38.1796653036635;
+        Mon, 07 Dec 2026 06:17:16 -0800 (PST)
+Received: from rmustafin-laptop ([118.69.61.65])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm22889307a91.6.2026.12.07.06.17.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:17:16 -0800 (PST)
+From: Rustam Mustafin <rmustafin@cloudlinux.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Rustam Mustafin <rmustafin@cloudlinux.com>,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec v3] xfrm: use the frame's own socket in the too big checks
+Date: Mon,  7 Dec 2026 21:17:07 +0700
+Message-ID: <20261207141707.927138-1-rmustafin@cloudlinux.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,120 +104,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33NsU7DMBCA4Vexbs6hs2O750y8R9UhiS/UEkmQD
- WlRlXdH7UAHLNZ/+P4bFMlJCnTqBlm2VNK6QKdco2A898ubYIrQKTBkPB1awjKzcYTX1K9zQlm
- +5h6FDzyZkdjqFhoFH1mmdH2ox1Oj4JzK55q/H5NN3+v/3qaRUKKPPA0heM+vsb+keMnrIO8v4
- zrDXd3MU2KydckgYYiRLPtJa+fqUvuUAnFdapGQdOCxHabgbF+X7K+kDfm6ZJFQa8M2WImR5K+
- 07/sPGFFlH5oBAAA=
-X-Change-ID: 20260730-sm8250-xiaomi-enuma-e878f2c08413
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jianhua Lu <lujianhua000@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3594; i=me@dawidwrobel.com;
- h=from:subject:message-id;
- bh=tCb1thbejZFd3DjXOZMhMCsEzCXMMzolfA3kjIthsac=;
- b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWSL7b+rxCu72u6GmFZ38O/5OcZMhdwpL6avmt86VezJD
- 01z4Y9zO0pZGMS4GGTFFFn00oL2WAW//P7uxe9wmDmsTCBDGLg4BWAiL1QZ/ruUONz7ne+4dhvf
- MYnfV7dqPlmY+G3tjPLf+w1TqkQbyv8y/I++vybPfl1xUEblb/+7p+/usBTL/Lgl+8O9DPv13gL
- GH9kB
-X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
- fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
-X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
- auth_id=901
-X-Original-From: =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
-Reply-To: me@dawidwrobel.com
 
-The Mi Pad 5 Pro 5G (enuma, 2021) is the modem-equipped variant of the
-Mi Pad 5 Pro (elish). The two boards share a design, so this describes
-enuma as sm8250-xiaomi-elish-common.dtsi plus the three things that
-differ: the board ID the bootloader matches on, the panel compatible and
-the WiFi board data variant.
+__xfrm6_output() decides how to report a too big frame by looking at
+its sk argument, but xfrm_local_error() reports to skb->sk and
+dereferences it unchecked.  The two differ for a UDP tunnel: vxlan,
+geneve and other udp_tunnel6_xmit_skb() users pass the tunnel socket as
+sk, while a frame they forward has no skb->sk.  When such a frame takes
+an IPv6 tunnel mode xfrm bundle and exceeds its MTU, xfrm_local_error()
+oopses:
 
-Unlike elish, enuma shipped with a single display variant, so there is
-one device tree rather than a per-panel pair. The vendor device trees
-key the touch configuration to a display maker, and enuma declares a
-single entry against elish's three:
+  Oops: general protection fault, probably for non-canonical address
+  0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+  RIP: 0010:xfrm_local_error+0x92/0x190
+  Call Trace:
+   <IRQ>
+   xfrm6_output+0x599/0xae0
+   udp_tunnel6_xmit_skb+0x713/0xd90
+   vxlan_xmit_one+0x1ebc/0x3490
+   vxlan_xmit+0x1369/0x6540
+   dev_hard_start_xmit+0xe3/0x5b0
+   __dev_queue_xmit+0x18e7/0x3550
+   ip6_output+0x360/0xec0
+   ip6_forward+0x1573/0x35c0
 
-  https://github.com/MiCode/kernel_devicetree/blob/elish-r-oss/qcom/enuma-sm8250.dtsi#L309
-  https://github.com/MiCode/kernel_devicetree/blob/elish-r-oss/qcom/elish-sm8250.dtsi#L294
+Commit 1620c88887b1 ("xfrm: Fix the usage of skb->sk") changed both the
+IPV6_DONTFRAG test and the local error test from skb->sk to sk.  Test
+skb_to_full_sk(skb) in both, as xfrm6_tunnel_check_size() does.
 
-The panel itself is the same part elish uses: both trees pull in the
-same dsi-panel-k81-42-02-0a-video.dtsi, so the new
-xiaomi,enuma-csot-nt36523 compatible falls back to
-xiaomi,elish-csot-nt36523, leaving room to handle any difference that
-turns up later without requiring a device tree change.
+A frame without a socket then goes to ip6_fragment(), which sends an
+ICMPv6 Packet Too Big, also when the tunnel socket sets IPV6_DONTFRAG,
+where it was dropped silently.  For callers that pass a NULL sk, such as
+ip6_tunnel, the error goes to skb->sk again, as before 1620c88887b1, and
+a request or timewait socket that vrf passes as sk is no longer read as
+a full socket.
 
-The WiFi board data is already upstream in ath11k-firmware as
-bus=pci,qmi-chip-id=0,qmi-board-id=255,variant=Xiaomi_Pad_5Pro_5G
-(QCA6390 hw2.0 board-2.bin, commit 235d09a5e111).
+Found by an AI code review agent. Reproduced on an unmodified kernel
+under KASAN with a frame forwarded through vxlan over an IPv6 ESP
+tunnel, and verified in virtme-ng; the xfrm selftests pass.
 
-Tested on the device: the panel and WiFi come up and perform as expected
-under postmarketOS.
-
-The fingerprint sensor, PCIe2/modem and touchscreen this board also
-provides are left out here; they depend on bindings that are not
-upstream yet and will follow separately.
-
-Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
+Fixes: 1620c88887b1 ("xfrm: Fix the usage of skb->sk")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rustam Mustafin <rmustafin@cloudlinux.com>
 ---
-Changes in v5:
-- Moved xiaomi,enuma into the elish board compatible enum, adapting to
-  commit 2f7fbbe5931b ("dt-bindings: arm: qcom: Document Xiaomi elish
-  panel variants") (Jianhua Lu); accepted compatibles are unchanged, so
-  keeping Krzysztof's Ack
-- Link to v4: https://lore.kernel.org/r/20261206-sm8250-xiaomi-enuma-v4-0-1128494edd0e@dawidwrobel.com
 
-Changes in v4:
-- Rebased onto the current qcom/for-next to resolve conflicts with the
-  elish panel-variant binding; no functional changes.
-- Picked up Dmitry's Reviewed-by on the device tree patch.
-- Link to v3: https://lore.kernel.org/r/20260908-sm8250-xiaomi-enuma-v3-0-0198c3bf954a@dawidwrobel.com
+Notes:
+    Assisted by Claude Opus 5.5 (claude-opus-5-5).
+    
+    v3: add how the bug was found
+    v2: https://lore.kernel.org/all/20261123104236.4179425-1-rmustafin@cloudlinux.com/
+    v2: also use skb_to_full_sk(skb) for the IPV6_DONTFRAG test, as the
+    review of v1 suggested; drop the code comment.
+    v1: https://lore.kernel.org/all/20261114125552.1319352-1-rmustafin@cloudlinux.com/
+    
+    Tested with KASAN on 7e1392a42ea2: a frame forwarded through vxlan over
+    IPv6 ESP oopses without the patch and not with it.  Through ip6ip6 over
+    the same ESP tunnel, a too big frame is dropped as before; ping now gets
+    EMSGSIZE on its error queue instead of a Packet Too Big.
+    
+    Not touched here:
+    - iptfs_is_too_big() has the same mismatch (IPv6 oops, IPv4 silent drop);
+      it was pointed out in two reviews:
+      https://lore.kernel.org/all/20260908224856.1591189-1-kuba@kernel.org/
+      https://lore.kernel.org/all/179369310739.488856.16665150928122536725@kernel.org/
+    - skb_to_full_sk() can read a freed listener when a bpf syncookie request
+      socket is redirected and queued; the bpf_sk_assign series handles it:
+      https://lore.kernel.org/all/20261119142231.2612515-2-razor@blackwall.org/
 
-Changes in v3:
-- Picked up Konrad's Reviewed-by, given on the v1 patch.
-- Follow convention and separate status = "okay" with a newline (Konrad
-  Dybcio)
-- Keep the copyright date range current (Konrad Dybcio)
-- Link to v2: https://lore.kernel.org/r/20260804-sm8250-xiaomi-enuma-v2-0-9dd0486f1155@dawidwrobel.com
+ net/ipv6/xfrm6_output.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Changes in v2:
-- Dropped the "label the WiFi node" patch, folded into device tree patch
-  (Krzysztof Kozlowski)
-- Link to v1: https://lore.kernel.org/r/20260730-sm8250-xiaomi-enuma-v1-0-ed6d8fb99668@dawidwrobel.com
-
----
-Dawid Wróbel (3):
-      dt-bindings: display: panel: novatek,nt36523: add the Mi Pad 5 Pro 5G panel
-      dt-bindings: arm: qcom: add the Xiaomi Mi Pad 5 Pro 5G
-      arm64: dts: qcom: sm8250: add device tree for the Xiaomi Mi Pad 5 Pro 5G
-
- Documentation/devicetree/bindings/arm/qcom.yaml    |  3 ++-
- .../bindings/display/panel/novatek,nt36523.yaml    |  4 ++++
- arch/arm64/boot/dts/qcom/Makefile                  |  1 +
- .../boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi  |  2 +-
- arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts   | 27 ++++++++++++++++++++++
- 5 files changed, 35 insertions(+), 2 deletions(-)
----
-base-commit: 1745cacf888d9be5893e00692bbca6259cc46fca
-change-id: 20260730-sm8250-xiaomi-enuma-e878f2c08413
-
-Best regards,
+diff --git a/net/ipv6/xfrm6_output.c b/net/ipv6/xfrm6_output.c
+index 44b221a09a0c..d38311645908 100644
+--- a/net/ipv6/xfrm6_output.c
++++ b/net/ipv6/xfrm6_output.c
+@@ -88,14 +88,14 @@ static int __xfrm6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
+ 
+ 	toobig = skb->len > mtu && !skb_is_gso(skb);
+ 
+-	if (toobig && xfrm6_local_dontfrag(sk)) {
++	if (toobig && xfrm6_local_dontfrag(skb_to_full_sk(skb))) {
+ 		xfrm6_local_rxpmtu(skb, mtu);
+ 		kfree_skb(skb);
+ 		return -EMSGSIZE;
+ 	} else if (toobig && xfrm6_noneed_fragment(skb)) {
+ 		skb->ignore_df = 1;
+ 		goto skip_frag;
+-	} else if (!skb->ignore_df && toobig && sk) {
++	} else if (!skb->ignore_df && toobig && skb_to_full_sk(skb)) {
+ 		xfrm_local_error(skb, mtu);
+ 		kfree_skb(skb);
+ 		return -EMSGSIZE;
 -- 
-Dawid Wróbel <me@dawidwrobel.com>
-
+2.52.0
 
