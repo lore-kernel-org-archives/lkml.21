@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636034;
-	b=bOZuYglDqmmliI42gdurJPdNT1fdUIf3YGU0p4XfH6MmVBPLHwG2hLVkDC6cS/cyegHr
-	 PL5G+qyJySkvXCSt4GnowudIENz2lH42Olu44vD0c+kpx75I9//WIXIlD24mBp/1kLWKL
-	 XWiHNQtSI8Pp4rRrEycUvvq8aKaETR9G/ocuFTO1pFzRDlwY+yR9U0GfftnGzgxmnI1aA
-	 ePf3G1ZOI50UWCxudwch0+MaIyKkXlrwR1VV9Q/xhQSgUYjszOXF8cnO5+S+I9kmKmva3
-	 ss1R9JQUksxnBu4FrKGAgOTmbo/TPaDTgRMuPBsTjmWlh/buNxZiJFVgRenFhMbpiBQ==
+	t=1796636026;
+	b=X/D9hL6KzWqD/0NlQn18TLkSPPgvZABUO2nnSU7HgiQbzAIocRSd6hrTGcN20a8t0HYY
+	 1mMeEG4+mk36AP9PNgfCIw9SdqrOmsBGliuw8dy7Dedi6yMrtZFng0AeTE6NqqBspKJID
+	 I5qQao9OGA51qo6R2ZZ/ivo8VHSgT9fSOGBLqW/W2IhWOeP1W5CxQrYskZuzdVQTL7kQE
+	 Mc9hZpLlTsyZ2AMUhS50L5Dqj3bIsx2WlDnGV4Xe3VT90JNf1rCiCjAI+6Of8EakJH/jw
+	 IbkSFR336dzSF47DN8nUs1vALqDxR4c5tyksVXDRQqXb4XUeEI6zEKD3qZTBXnbPSRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636026;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=ECPuDTPacZ71fJ28p2CzM61/TU8X/KRhK6U9oegFE0w=;
-	b=XZllQvmQCOFJB1aljxlnoCqw4t2skQrT4t9EJZKT9utttCaDIrA/1BS6WHRgsLOA5rHd
-	 7K3SwyjwiVT/ovqf13EzTqyeGdNOYvmMGxa/Hf/KsKD89PAdejnPdE9pThOs2ptjCDC6P
-	 x0YEovK5vImgSyVVtzCRhs5pjW3pBxMow5qylprEFRTxHEczHwXSUyjfSpeXQ24+eLmj0
-	 xJcKRNTkTaeIYObF6WFpFyTKCsYop0Gsn9VpVQgd8Ixz15BymVtyF6t1tza+05xHxCYDY
-	 6Isgf7AdijUxWCWP7l9frkF8ta/3R/jn2ez4yrNzK/3isvYQMVNpQdJNtipIVpwX8bA==
+	bh=Zfoyfv0yJqNAw5sC/41hiEfMVYu/zTixBdTYnE9ES4g=;
+	b=Zmib5fXqwvvFAsty+NB8yvgamGJGuIRrkdKvxeGwWLeUGw5/UVpeGuaedr+Q7csJnewg
+	 tOM9ezakQe5qQxuLOmj7/tf3PE3TaBDBIxAVn7NHhNVRJ1znU94lrKRCdZ/yJclciCyY1
+	 Vkyx2ax6mdzdIxkXAh9PExr5ukOYcEXWDFeg6keC938HJKHX3UrxDwKu8QXEK4e0oNK+B
+	 metAwZFzBR8fQiBZPk1e01bss9JIJ4RO0xB/MASgw1AVmcG17JEogXE2kq1NqMQ3jVrVR
+	 W50H1ZuE5EzJSa4YZuSWjepjkspy8j1z12F3ckSWsf8w9Mr2MH3L3fkBxgVmGF4Oq4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=xzV6gDKW;
-	arc=none smtp.remote-ip=195.10.208.55
-Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=X1PGhYRE;
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8811760A2605;
-	Mon,  7 Dec 2026 09:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8811760A2605
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5AB60A2601;
+	Mon,  7 Dec 2026 09:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB5AB60A2601
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=xzV6gDKW
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=X1PGhYRE
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jjcNl4kCxzNlG7;
-	Mon, 07 Dec 2026 10:33:43 +0100 (CET)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jjcNk0Br8z9sKd;
+	Mon, 07 Dec 2026 10:33:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796636023;
+	s=MBO0001; t=1796636022;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ECPuDTPacZ71fJ28p2CzM61/TU8X/KRhK6U9oegFE0w=;
-	b=xzV6gDKWUv9FpyHeq8JjBSu1hfodV8fZHa9BWIPuuI8Bbj+qkXLDKVBeofNQHKAdlpUkWY
-	Xkwh474t1jqTUwEp3mkSagXjfzzsdTTJ4J2DZE6Jz2chqFYZiADguiWSxO1lESCHQlEnxk
-	tRhMxMMR7PJcLOcHNy1O+BJjOGEecFVxtrojDRSuqFCfABKWRVMOcZb96ujddNJme0tVDx
-	626gMvvm2QT1ygry6T17dbLgj361NrMDPCV3qw1qMIuVwB1w+JrnCq3YV6ceWvaZ++u9Ij
-	zOkEYyJChq6UX3/MtPXvsYI+vt3aVAFMSJVbsI97KEsBRb3w9eaiFf+HXYEoHQ==
+	bh=Zfoyfv0yJqNAw5sC/41hiEfMVYu/zTixBdTYnE9ES4g=;
+	b=X1PGhYRE4gmUZB5FZxyx0VL0g/Wepa67WM/5nYOeWqdqSkzwqIDmQadKGf4Bx6kSZ2K1Sc
+	BZcW3jcZqj8/xOnSEQsZasbKhnj0oc2euafyfIqcoQHJRMKYQmNC9hHU0jBSQ3ukV28oLs
+	WrvnnIykUriYFoMxT5jpymHlrwyIkZb5dz6gSxTzTrXRZGALQ4S7MpuHZoiWnW+/cFqfPj
+	2hB7A95t0KzLwsBS2+9UxDYVygM8j5OAk7/NosPdrOyyN6vJ+FNNzNkd+0GClZ27dP0Age
+	oOO90oint2zdLStmQXg8+0n0aTO1bT8wWBqyrWS6Lv/vgUsDz0MDwuJiuOmeSw==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
@@ -79,9 +79,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Alberto Leiva Popper <ydahhrk@gmail.com>,
 	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
 	ipv6@lists.monostack.org
-Subject: [RFC net-next v3 07/15] net: ipxlat: add IPv6 packet validation
-Date: Mon,  7 Dec 2026 10:33:13 +0100
-Message-ID: <f940276ef3b81f2ef3c366775f831dafd5bbe283.1796635693.git.ralf@mandelbit.com>
+Subject: [RFC net-next v3 06/15] net: ipxlat: add IPv4 packet validation
+Date: Mon,  7 Dec 2026 10:33:12 +0100
+Message-ID: <0a9797e976976841dca5d23c0a805cd0d27df12e.1796635693.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796635693.git.ralf@mandelbit.com>
 References: <cover.1796635693.git.ralf@mandelbit.com>
@@ -96,34 +96,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jjcNl4kCxzNlG7
+X-Rspamd-Queue-Id: 4jjcNk0Br8z9sKd
 
-Validate IPv6 base and extension headers, transport headers, checksums
-and bounded ICMPv6 quotes while recording the headers that survive
-translation.
+Validate IPv4 headers, options, transport headers, checksums and
+bounded ICMP quotes while caching the offsets needed by later
+translation stages.
 
 Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
  net/ipxlat/Makefile  |   1 +
- net/ipxlat/packet6.c | 466 +++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 467 insertions(+)
- create mode 100644 net/ipxlat/packet6.c
+ net/ipxlat/packet4.c | 406 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 407 insertions(+)
+ create mode 100644 net/ipxlat/packet4.c
 
 diff --git a/net/ipxlat/Makefile b/net/ipxlat/Makefile
-index f517eaa75423..56c8a78fc863 100644
+index 013c338a2576..f517eaa75423 100644
 --- a/net/ipxlat/Makefile
 +++ b/net/ipxlat/Makefile
-@@ -8,3 +8,4 @@ ipxlat-objs += config.o
+@@ -7,3 +7,4 @@ obj-$(CONFIG_NET_IPXLAT) += ipxlat.o
+ ipxlat-objs += config.o
  ipxlat-objs += core.o
  ipxlat-objs += address.o
- ipxlat-objs += packet4.o
-+ipxlat-objs += packet6.o
-diff --git a/net/ipxlat/packet6.c b/net/ipxlat/packet6.c
++ipxlat-objs += packet4.o
+diff --git a/net/ipxlat/packet4.c b/net/ipxlat/packet4.c
 new file mode 100644
-index 000000000000..64ba7225b550
+index 000000000000..36babd50c0d8
 --- /dev/null
-+++ b/net/ipxlat/packet6.c
-@@ -0,0 +1,466 @@
++++ b/net/ipxlat/packet4.c
+@@ -0,0 +1,406 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*  IPXLAT - Stateless IP/ICMP Translation (SIIT) engine
 + *
@@ -138,26 +138,114 @@ index 000000000000..64ba7225b550
 + */
 +
 +#include <linux/icmp.h>
-+#include <linux/icmpv6.h>
 +
-+#include <net/ip6_checksum.h>
 +#include <net/ipxlat.h>
 +
 +#include "address.h"
 +#include "packet.h"
 +
-+static int ipxlat_v6_pull_l4(struct sk_buff *skb, unsigned int l4_offset,
++/* RFC 7915 Section 4.1 requires ignoring IPv4 options unless an unexpired
++ * LSRR/SSRR is present, in which case we must send ICMPv4 SR_FAILED.
++ * We intentionally treat malformed option encoding as invalid input and
++ * drop early instead of continuing translation.
++ */
++static int ipxlat_v4_srr_check(struct ipxlat_pktinfo *pi,
++			       const struct iphdr *hdr)
++{
++	const u8 *opt, *end;
++	u8 type, len, ptr;
++
++	if (likely(hdr->ihl <= 5))
++		return 0;
++
++	opt = (const u8 *)(hdr + 1);
++	end = (const u8 *)hdr + (hdr->ihl << 2);
++
++	while (opt < end) {
++		type = opt[0];
++		if (type == IPOPT_END)
++			return 0;
++		if (type == IPOPT_NOOP) {
++			opt++;
++			continue;
++		}
++
++		if (unlikely(end - opt < 2))
++			return -EINVAL;
++
++		len = opt[1];
++		if (unlikely(len < 2 || opt + len > end))
++			return -EINVAL;
++
++		if (type == IPOPT_LSRR || type == IPOPT_SSRR) {
++			if (unlikely(len < 3))
++				return -EINVAL;
++
++			/* points to the beginning of the next IP addr */
++			ptr = opt[2];
++			if (unlikely(ptr < 4))
++				return -EINVAL;
++			if (unlikely(ptr > len))
++				return 0;
++			if (unlikely(ptr > len - 3))
++				return -EINVAL;
++
++			ipxlat_mark_icmp_drop(pi, ICMP_DEST_UNREACH,
++					      ICMP_SR_FAILED, 0);
++			return -EINVAL;
++		}
++
++		opt += len;
++	}
++
++	return 0;
++}
++
++static int ipxlat_v4_pull_l3(struct sk_buff *skb, unsigned int l3_offset,
++			     unsigned int packet_end)
++{
++	const struct iphdr *iph;
++	unsigned int tot_len;
++	int l3_len;
++
++	if (unlikely(l3_offset > packet_end ||
++		     sizeof(*iph) > packet_end - l3_offset ||
++		     !pskb_may_pull(skb, l3_offset + sizeof(*iph))))
++		return -EINVAL;
++
++	iph = (const struct iphdr *)(skb->data + l3_offset);
++	if (unlikely(iph->version != 4 || iph->ihl < 5))
++		return -EINVAL;
++
++	l3_len = iph->ihl << 2;
++	if (unlikely(l3_len > packet_end - l3_offset))
++		return -EINVAL;
++
++	/* an ICMP skb has no GSO representation, so iph_totlen also works
++	 * for quoted inner headers without using unrelated GSO metadata
++	 */
++	tot_len = iph_totlen(skb, iph);
++	if (unlikely(tot_len < l3_len))
++		return -EINVAL;
++
++	if (unlikely(!pskb_may_pull(skb, l3_offset + l3_len)))
++		return -EINVAL;
++
++	return l3_len;
++}
++
++static int ipxlat_v4_pull_l4(struct sk_buff *skb, unsigned int l4_offset,
 +			     u8 l4_proto, bool *is_icmp_err)
 +{
 +	unsigned int tcp_hdr_len;
-+	struct icmp6hdr *icmp;
++	struct icmphdr *icmp;
 +	struct udphdr *udp;
 +	struct tcphdr *tcp;
 +
 +	*is_icmp_err = false;
 +
 +	switch (l4_proto) {
-+	case NEXTHDR_TCP:
++	case IPPROTO_TCP:
 +		if (unlikely(!pskb_may_pull(skb, l4_offset + sizeof(*tcp))))
 +			return -EINVAL;
 +
@@ -170,7 +258,7 @@ index 000000000000..64ba7225b550
 +			return -EINVAL;
 +
 +		return tcp_hdr_len;
-+	case NEXTHDR_UDP:
++	case IPPROTO_UDP:
 +		if (unlikely(!pskb_may_pull(skb, l4_offset + sizeof(*udp))))
 +			return -EINVAL;
 +
@@ -179,32 +267,34 @@ index 000000000000..64ba7225b550
 +			return -EINVAL;
 +
 +		return sizeof(struct udphdr);
-+	case NEXTHDR_ICMP:
++	case IPPROTO_ICMP:
 +		if (unlikely(!pskb_may_pull(skb, l4_offset + sizeof(*icmp))))
 +			return -EINVAL;
 +
-+		icmp = (struct icmp6hdr *)(skb->data + l4_offset);
-+		*is_icmp_err = icmpv6_is_err(icmp->icmp6_type);
-+		return sizeof(struct icmp6hdr);
++		icmp = (struct icmphdr *)(skb->data + l4_offset);
++		*is_icmp_err = icmp_is_err(icmp->type);
++		return sizeof(struct icmphdr);
 +	default:
 +		return 0;
 +	}
 +}
 +
-+/* see ipxlat_v4_pull_icmp_l4: a minimum ICMP quote need not contain a
-+ * complete TCP header, so only inspect fields present in the first 8 bytes
++/* ICMP errors are only required to quote the first eight transport bytes.
++ * That is enough for UDP and ICMP, but not for a TCP data offset/checksum.
++ * We leave a quoted TCP header unchanged when the quote does not contain the
++ * complete header.
 + */
-+static int ipxlat_v6_pull_icmp_l4(struct sk_buff *skb, unsigned int l4_offset,
++static int ipxlat_v4_pull_icmp_l4(struct sk_buff *skb, unsigned int l4_offset,
 +				  unsigned int quote_end, u8 l4_proto)
 +{
-+	struct icmp6hdr *icmp;
++	struct icmphdr *icmp;
 +	unsigned int need;
 +
 +	switch (l4_proto) {
-+	case NEXTHDR_ICMP:
++	case IPPROTO_ICMP:
 +		need = sizeof(*icmp);
 +		break;
-+	case NEXTHDR_UDP:
++	case IPPROTO_UDP:
 +		need = sizeof(struct udphdr);
 +		break;
 +	default:
@@ -215,25 +305,24 @@ index 000000000000..64ba7225b550
 +		     !pskb_may_pull(skb, l4_offset + need)))
 +		return -EINVAL;
 +
-+	if (l4_proto == NEXTHDR_ICMP) {
-+		icmp = (struct icmp6hdr *)(skb->data + l4_offset);
-+		if (unlikely(icmpv6_is_err(icmp->icmp6_type)))
++	if (l4_proto == IPPROTO_ICMP) {
++		icmp = (struct icmphdr *)(skb->data + l4_offset);
++		if (unlikely(icmp_is_err(icmp->type)))
 +			return -EINVAL;
 +	}
 +
 +	return 0;
 +}
 +
-+static int ipxlat_v6_icmp_quote_end(const struct sk_buff *skb,
++static int ipxlat_v4_icmp_quote_end(const struct sk_buff *skb,
 +				    unsigned int payload_off,
 +				    unsigned int *quote_end)
 +{
-+	const struct icmp6hdr *icmp;
-+	unsigned int quote_len;
-+
-+	icmp = (const struct icmp6hdr *)(skb->data + payload_off -
++	const struct icmphdr *icmp =
++		(const struct icmphdr *)(skb->data + payload_off -
 +					 sizeof(*icmp));
-+	quote_len = icmp->icmp6_datagram_len << 3;
++	unsigned int quote_len = icmp->un.reserved[1] << 2;
++
 +	if (!quote_len) {
 +		*quote_end = skb->len;
 +		return 0;
@@ -249,344 +338,195 @@ index 000000000000..64ba7225b550
 +	return 0;
 +}
 +
-+/* where the transport header of an IPv6 header chain starts */
-+struct ipxlat_v6_hdrs {
-+	unsigned int fragh_off;
-+	unsigned int l4_off;
-+	u8 l4_proto;
-+	bool has_l4;
-+};
-+
-+static bool ipxlat_v6_may_pull(struct sk_buff *skb, unsigned int offset,
-+			       unsigned int len, unsigned int packet_end)
-+{
-+	if (offset > packet_end || len > packet_end - offset)
-+		return false;
-+	return pskb_may_pull(skb, offset + len);
-+}
-+
-+/* Walk one IPv6 header chain without reading past packet_end. Outer packets
-+ * also reject an active Routing Header; quoted packets are parsed only far
-+ * enough to translate the bytes they contain.
-+ */
-+static int ipxlat_v6_walk_hdrs(struct sk_buff *skb, struct ipxlat_pktinfo *pi,
-+			       unsigned int l3_offset,
-+			       unsigned int packet_end,
-+			       struct ipxlat_v6_hdrs *hdrs,
-+			       bool check_rh)
-+{
-+	unsigned int ext_len, off;
-+	struct ipv6_opt_hdr *ext;
-+	struct ipv6_rt_hdr *rh;
-+	struct frag_hdr *frag;
-+	struct ipv6hdr *ip6h;
-+	u8 nexthdr;
-+	u32 ptr;
-+
-+	if (unlikely(!ipxlat_v6_may_pull(skb, l3_offset, sizeof(*ip6h),
-+					 packet_end)))
-+		return -EINVAL;
-+
-+	ip6h = (struct ipv6hdr *)(skb->data + l3_offset);
-+	nexthdr = ip6h->nexthdr;
-+	off = l3_offset + sizeof(*ip6h);
-+	hdrs->has_l4 = true;
-+	hdrs->fragh_off = 0;
-+
-+	while (ipv6_ext_hdr(nexthdr)) {
-+		/* AH is protected payload here: translation preserves it but
-+		 * does not inspect or rewrite anything after it
-+		 */
-+		if (nexthdr == NEXTHDR_AUTH || nexthdr == NEXTHDR_NONE)
-+			break;
-+
-+		if (nexthdr == NEXTHDR_FRAGMENT) {
-+			if (unlikely(hdrs->fragh_off ||
-+				     !ipxlat_v6_may_pull(skb, off,
-+							 sizeof(*frag),
-+							 packet_end)))
-+				return -EINVAL;
-+
-+			frag = (struct frag_hdr *)(skb->data + off);
-+			hdrs->fragh_off = off;
-+			nexthdr = frag->nexthdr;
-+			off += sizeof(*frag);
-+
-+			/* IPv6 fragment offsets include any extension headers
-+			 * after the Fragment Header. Later fragments do not
-+			 * carry those headers, so a stateless translator
-+			 * cannot remove them and adjust every offset. AH also
-+			 * cannot survive the outer header rewrite because the
-+			 * translator cannot update its integrity value.
-+			 * ipv6_ext_hdr deliberately excludes ESP, which is
-+			 * preserved as opaque payload as required by RFC 7915.
-+			 */
-+			if (unlikely(ipv6_ext_hdr(nexthdr) &&
-+				     nexthdr != NEXTHDR_NONE)) {
-+				ipxlat_mark_icmp_drop(pi, ICMPV6_DEST_UNREACH,
-+						      ICMPV6_ADM_PROHIBITED, 0);
-+				return -EINVAL;
-+			}
-+
-+			if (!ipxlat_is_first_frag6(frag)) {
-+				hdrs->l4_proto = nexthdr;
-+				hdrs->l4_off = off;
-+				hdrs->has_l4 = false;
-+				return 0;
-+			}
-+			continue;
-+		}
-+
-+		if (unlikely(!ipxlat_v6_may_pull(skb, off, sizeof(*ext),
-+						 packet_end)))
-+			return -EINVAL;
-+
-+		ext = (struct ipv6_opt_hdr *)(skb->data + off);
-+		ext_len = ipv6_optlen(ext);
-+		if (unlikely(!ipxlat_v6_may_pull(skb, off, ext_len,
-+						 packet_end)))
-+			return -EINVAL;
-+
-+		ext = (struct ipv6_opt_hdr *)(skb->data + off);
-+		if (check_rh && nexthdr == NEXTHDR_ROUTING) {
-+			rh = (struct ipv6_rt_hdr *)ext;
-+			ptr = off - l3_offset +
-+			      offsetof(struct ipv6_rt_hdr, segments_left);
-+
-+			if (unlikely(rh->segments_left)) {
-+				ipxlat_mark_icmp_drop(pi, ICMPV6_PARAMPROB,
-+						      ICMPV6_HDR_FIELD, ptr);
-+				return -EINVAL;
-+			}
-+		}
-+
-+		nexthdr = ext->nexthdr;
-+		off += ext_len;
-+	}
-+
-+	hdrs->l4_proto = nexthdr;
-+	hdrs->l4_off = off;
-+	return 0;
-+}
-+
-+static int ipxlat_v6_pull_outer_l3(struct sk_buff *skb)
-+{
-+	const unsigned int l3_off = skb_network_offset(skb);
-+	unsigned int payload_len, skb_payload_len;
-+	struct ipv6hdr *l3_hdr;
-+
-+	/* a header that cannot be parsed does not identify a packet of the
-+	 * translation domain
-+	 */
-+	if (unlikely(!pskb_may_pull(skb, l3_off + sizeof(*l3_hdr))))
-+		return -EOPNOTSUPP;
-+	l3_hdr = ipv6_hdr(skb);
-+
-+	if (unlikely(l3_hdr->version != 6))
-+		return -EOPNOTSUPP;
-+
-+	/* addresses no node may use are not translated, whatever the mapping */
-+	if (unlikely(!ipxlat_v6_validate_addr(&l3_hdr->saddr) ||
-+		     !ipxlat_v6_validate_addr(&l3_hdr->daddr)))
-+		return -EOPNOTSUPP;
-+
-+	payload_len = be16_to_cpu(l3_hdr->payload_len);
-+	skb_payload_len = skb->len - l3_off - sizeof(*l3_hdr);
-+	/* A zero payload length represents an empty packet, a wire jumbogram,
-+	 * or an oversized GSO aggregate. Jumbograms are not supported.
-+	 */
-+	if (payload_len) {
-+		if (unlikely(payload_len != skb_payload_len))
-+			return -EINVAL;
-+		return 0;
-+	}
-+	if (!skb_payload_len)
-+		return 0;
-+	if (unlikely(!skb_is_gso(skb) || skb_payload_len <= IPV6_MAXPLEN))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int ipxlat_v6_pull_icmp_inner(struct sk_buff *skb,
++static int ipxlat_v4_pull_icmp_inner(struct sk_buff *skb,
 +				     struct ipxlat_pktinfo *pi,
-+				     unsigned int outer_payload_off,
++				     unsigned int inner_l3_off,
 +				     unsigned int quote_end)
 +{
-+	struct ipxlat_v6_hdrs hdrs;
-+	unsigned int datagram_end, inner_l3_len;
-+	unsigned int inner_payload_len;
-+	struct ipv6hdr *inner_ip6;
-+	int err;
++	unsigned int datagram_end, inner_l4_off;
++	const struct iphdr *inner_l3_hdr;
++	int inner_l3_len;
 +
-+	if (unlikely(!ipxlat_v6_may_pull(skb, outer_payload_off,
-+					 sizeof(*inner_ip6), quote_end)))
-+		return -EINVAL;
++	inner_l3_len = ipxlat_v4_pull_l3(skb, inner_l3_off, quote_end);
++	if (unlikely(inner_l3_len < 0))
++		return inner_l3_len;
 +
-+	inner_ip6 = (struct ipv6hdr *)(skb->data + outer_payload_off);
-+	if (unlikely(inner_ip6->version != 6))
-+		return -EINVAL;
-+	inner_payload_len = be16_to_cpu(inner_ip6->payload_len);
-+	datagram_end = outer_payload_off + sizeof(*inner_ip6) +
-+		       inner_payload_len;
-+	quote_end = min(quote_end, datagram_end);
++	inner_l3_hdr = (const struct iphdr *)(skb->data + inner_l3_off);
++	datagram_end = inner_l3_off + ntohs(inner_l3_hdr->tot_len);
 +
-+	err = ipxlat_v6_walk_hdrs(skb, pi, outer_payload_off, quote_end, &hdrs,
-+				  false);
-+	if (unlikely(err))
-+		return err;
-+	inner_l3_len = hdrs.l4_off - outer_payload_off;
-+	if (unlikely(inner_l3_len > sizeof(*inner_ip6) + inner_payload_len))
-+		return -EINVAL;
-+	if (unlikely(outer_payload_off > U16_MAX || hdrs.l4_off > U16_MAX ||
-+		     hdrs.fragh_off > U16_MAX))
++	/* accept non-first quoted fragments: only inner L3 is translatable */
++	inner_l4_off = inner_l3_off + inner_l3_len;
++	if (unlikely(inner_l3_off > U16_MAX || inner_l4_off > U16_MAX))
 +		return -E2BIG;
++	pi->inner_l3_off = inner_l3_off;
++	pi->inner_l4_off = inner_l4_off;
++	pi->inner_l4_proto = inner_l3_hdr->protocol;
 +
-+	pi->inner_l3_off = outer_payload_off;
-+	pi->inner_l4_off = hdrs.l4_off;
-+	pi->inner_fragh_off = hdrs.fragh_off;
-+	pi->inner_l4_proto = hdrs.l4_proto;
-+
-+	/* a quoted non-first fragment carries no transport header */
-+	if (unlikely(!hdrs.has_l4))
++	if (unlikely(!ipxlat_is_first_frag4(inner_l3_hdr)))
 +		return 0;
 +
-+	return ipxlat_v6_pull_icmp_l4(skb, hdrs.l4_off, quote_end,
-+				      hdrs.l4_proto);
++	return ipxlat_v4_pull_icmp_l4(skb, inner_l4_off,
++				      min(quote_end, datagram_end),
++				      inner_l3_hdr->protocol);
 +}
 +
-+static int ipxlat_v6_pull_hdrs(struct sk_buff *skb, struct ipxlat_pktinfo *pi)
++static int ipxlat_v4_pull_hdrs(struct sk_buff *skb, struct ipxlat_pktinfo *pi)
 +{
 +	const unsigned int l3_off = skb_network_offset(skb);
-+	unsigned int l3_len, payload_off, quote_end;
-+	struct ipxlat_v6_hdrs hdrs;
-+	struct frag_hdr *frag;
-+	int l4_len, err;
++	unsigned int payload_off, quote_end;
++	const struct iphdr *l3_hdr;
++	int err, l3_len, l4_len;
 +
-+	/* parse IPv6 base header and perform basic structural checks */
-+	err = ipxlat_v6_pull_outer_l3(skb);
-+	if (unlikely(err))
-+		return err;
++	/* parse IPv4 header and get its full length including options; a
++	 * header that cannot be parsed does not identify a packet of the
++	 * translation domain
++	 */
++	l3_len = ipxlat_v4_pull_l3(skb, l3_off, skb->len);
++	if (unlikely(l3_len < 0))
++		return -EOPNOTSUPP;
++	l3_hdr = ip_hdr(skb);
 +
-+	/* walk extension/fragment headers and locate the transport header */
-+	err = ipxlat_v6_walk_hdrs(skb, pi, l3_off, skb->len, &hdrs, true);
-+	if (unlikely(err))
-+		return err;
++	/* addresses no node may use are not translated, whatever the mapping */
++	if (unlikely(!ipxlat_v4_validate_addr(l3_hdr->saddr) ||
++		     !ipxlat_v4_validate_addr(l3_hdr->daddr)))
++		return -EOPNOTSUPP;
 +
-+	l3_len = hdrs.l4_off - l3_off;
-+	payload_off = hdrs.l4_off;
-+	if (unlikely(hdrs.l4_off > U16_MAX || hdrs.fragh_off > U16_MAX ||
-+		     l3_len > U16_MAX))
++	/* the header must describe the whole packet, as IPv6 checks too */
++	if (unlikely(iph_totlen(skb, l3_hdr) != skb->len - l3_off))
++		return -EINVAL;
++
++	/* RFC 7915 Section 4.1 */
++	if (unlikely(ipxlat_v4_srr_check(pi, l3_hdr)))
++		return -EINVAL;
++	/* fragmented ICMPs cannot be translated by a stateless translator */
++	if (unlikely(l3_hdr->protocol == IPPROTO_ICMP &&
++		     ip_is_fragment(l3_hdr)))
++		return -EINVAL;
++
++	if (unlikely(l3_off + l3_len > U16_MAX))
 +		return -E2BIG;
 +
-+	pi->l4_proto = hdrs.l4_proto;
-+	pi->l4_off = hdrs.l4_off;
-+	pi->fragh_off = hdrs.fragh_off;
 +	pi->l3_hdr_len = l3_len;
++	pi->l4_proto = l3_hdr->protocol;
++	pi->l4_off = l3_off + l3_len;
++	pi->payload_off = pi->l4_off;
++	pi->is_icmp_err = false;
 +
-+	if (likely(hdrs.has_l4)) {
-+		l4_len = ipxlat_v6_pull_l4(skb, hdrs.l4_off, hdrs.l4_proto,
-+					   &pi->is_icmp_err);
-+		if (unlikely(l4_len < 0))
-+			return l4_len;
-+		payload_off += l4_len;
-+	}
++	/* only non fragmented packets or first fragments have transport hdrs */
++	if (unlikely(!ipxlat_is_first_frag4(l3_hdr)))
++		return 0;
++
++	/* parse transport header and get its full length */
++	l4_len = ipxlat_v4_pull_l4(skb, pi->l4_off, l3_hdr->protocol,
++				   &pi->is_icmp_err);
++	if (unlikely(l4_len < 0))
++		return l4_len;
++	/* pulling may have moved the header */
++	l3_hdr = ip_hdr(skb);
++
++	payload_off = pi->l4_off + l4_len;
 +	if (unlikely(payload_off > U16_MAX))
 +		return -E2BIG;
 +	pi->payload_off = payload_off;
 +
-+	if (unlikely(hdrs.l4_proto == NEXTHDR_ICMP && hdrs.fragh_off)) {
-+		/* A stateless translator cannot reliably translate ICMP
-+		 * checksum across real IPv6 fragments, so fragmented ICMP is
-+		 * dropped. A Fragment Header alone, however, is not enough to
-+		 * decide: so-called atomic fragments (offset=0, M=0) carry a
-+		 * Fragment Header but are not actually fragmented.
-+		 */
-+		frag = (struct frag_hdr *)(skb->data + hdrs.fragh_off);
-+		if (unlikely(ipxlat_get_frag6_offset(frag) ||
-+			     (be16_to_cpu(frag->frag_off) & IP6_MF)))
-+			return -EINVAL;
-+	}
-+
++	/* validate the quoted packet if it's an ICMP error */
 +	if (unlikely(pi->is_icmp_err)) {
-+		/* validate the quoted packet in an ICMP error */
-+		err = ipxlat_v6_icmp_quote_end(skb, payload_off, &quote_end);
++		DEBUG_NET_WARN_ON_ONCE(pi->l4_proto != IPPROTO_ICMP);
++
++		err = ipxlat_v4_icmp_quote_end(skb, pi->payload_off,
++					       &quote_end);
 +		if (unlikely(err))
 +			return err;
 +
-+		err = ipxlat_v6_pull_icmp_inner(skb, pi, payload_off,
++		err = ipxlat_v4_pull_icmp_inner(skb, pi, pi->payload_off,
 +						quote_end);
 +		if (unlikely(err))
 +			return err;
 +	}
 +
-+	DEBUG_NET_WARN_ON_ONCE(pi->is_icmp_err && pi->l4_proto != NEXTHDR_ICMP);
-+
 +	return 0;
 +}
 +
-+static int ipxlat_v6_validate_icmp_csum(const struct sk_buff *skb,
++static int ipxlat_v4_validate_icmp_csum(const struct sk_buff *skb,
 +					unsigned int l4_off)
 +{
-+	struct ipv6hdr *iph6;
-+	unsigned int len;
 +	__sum16 csum;
 +
 +	switch (skb->ip_summed) {
 +	case CHECKSUM_UNNECESSARY:
 +	case CHECKSUM_PARTIAL:
 +		return 0;
-+	/* skb->csum also covers the IPv6 header chain, which unlike an IPv4
-+	 * header does not sum to zero, so checksum just the ICMPv6 message
-+	 */
 +	case CHECKSUM_COMPLETE:
++		/* skb->csum also covers the IPv4 header, but a valid header
++		 * sums to 0xffff, which does not change the fold
++		 */
++		return csum_fold(skb->csum) ? -EINVAL : 0;
 +	case CHECKSUM_NONE:
 +		break;
 +	default:
 +		return -EINVAL;
 +	}
 +
-+	iph6 = ipv6_hdr(skb);
-+	len = skb->len - l4_off;
-+	csum = csum_ipv6_magic(&iph6->saddr, &iph6->daddr, len, NEXTHDR_ICMP,
-+			       skb_checksum(skb, l4_off, len, 0));
-+
++	/* compute checksum over ICMP header and payload, then fold to 16-bit
++	 * Internet checksum to validate it
++	 */
++	csum = csum_fold(skb_checksum(skb, l4_off, skb->len - l4_off, 0));
 +	return unlikely(csum) ? -EINVAL : 0;
 +}
 +
-+int ipxlat_v6_validate_skb(struct sk_buff *skb, struct ipxlat_pktinfo *pi)
++int ipxlat_v4_validate_skb(struct sk_buff *skb, struct ipxlat_pktinfo *pi)
 +{
-+	unsigned int l3_off, max_len6, pkt_len4, pkt_len6;
++	unsigned int udp_len;
++	struct iphdr *l3_hdr;
++	struct udphdr *udph;
 +	int err;
 +
-+	err = ipxlat_v6_pull_hdrs(skb, pi);
++	err = ipxlat_v4_pull_hdrs(skb, pi);
 +	if (unlikely(err))
 +		return err;
 +
-+	/* IPv6's payload length does not include its 40-byte base header, so a
-+	 * legal IPv6 packet can be 65575 bytes long. IPv4's total length does
-+	 * include its header, and zero is only meaningful for a GSO aggregate.
-+	 */
-+	l3_off = skb_network_offset(skb);
-+	pkt_len6 = skb->len - l3_off;
-+	pkt_len4 = pkt_len6 - pi->l3_hdr_len + sizeof(struct iphdr);
-+	if (unlikely(!skb_is_gso(skb) && pkt_len4 > IP_MAX_MTU)) {
-+		/* IPv4 cannot represent the translated length: tell a remote
-+		 * IPv6 sender the largest packet that can cross this node.
++	if (unlikely(pi->is_icmp_err)) {
++		/* Translation path recomputes ICMPv6 checksum from scratch.
++		 * Validate here so a corrupted ICMPv4 error is not converted
++		 * into a translated packet with a valid checksum.
 +		 */
-+		max_len6 = IP_MAX_MTU + pi->l3_hdr_len - sizeof(struct iphdr);
-+		ipxlat_mark_icmp_drop(pi, ICMPV6_PKT_TOOBIG, 0, max_len6);
-+		return -EMSGSIZE;
++		return ipxlat_v4_validate_icmp_csum(skb, pi->l4_off);
 +	}
 +
-+	if (unlikely(pi->is_icmp_err)) {
-+		/* the translated ICMPv4 checksum is recomputed from scratch,
-+		 * so reject bad ICMPv6 error checksums before conversion
-+		 */
-+		err = ipxlat_v6_validate_icmp_csum(skb, pi->l4_off);
-+		if (unlikely(err))
-+			return err;
++	l3_hdr = ip_hdr(skb);
++	if (unlikely(!ipxlat_is_first_frag4(l3_hdr)))
++		return 0;
++
++	if (pi->l4_proto != IPPROTO_UDP)
++		return 0;
++
++	udph = (struct udphdr *)(skb->data + pi->l4_off);
++	/* CHECKSUM_PARTIAL is authoritative even when the checksum field is
++	 * zero, translation will simply reseed it for the IPv6 pseudo-header
++	 */
++	if (skb->ip_summed == CHECKSUM_PARTIAL)
++		return 0;
++
++	if (likely(udph->check != 0))
++		return 0;
++
++	/* We are in the path where the UDP header is present (unfragmented
++	 * packets or first fragments) and its checksum is zero. Fragmented
++	 * checksum-less IPv4 UDP is rejected because 4->6 cannot reliably
++	 * translate it.
++	 * We record an administrative-prohibited error so the harness can
++	 * tell the sender why it was dropped.
++	 */
++	if (unlikely(ip_is_fragment(l3_hdr))) {
++		ipxlat_mark_icmp_drop(pi, ICMP_DEST_UNREACH, ICMP_PKT_FILTERED,
++				      0);
++		return -EINVAL;
 +	}
++
++	/* udph->len bounds the span used to compute replacement checksum */
++	udp_len = ntohs(udph->len);
++	if (unlikely(udp_len > skb->len - pi->l4_off))
++		return -EINVAL;
 +
 +	return 0;
 +}
