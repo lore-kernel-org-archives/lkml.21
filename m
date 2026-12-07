@@ -1,54 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643625;
-	b=EqeZTL8PjRLRPxjyhBRZ504pWhU/dNa8jJAZysD/g66iX1dbFM205EA98UlBiofVhgLG
-	 UuF9X4EJwHZMin86m7BL8lSp9RONjSXLWbB8dAA4GENidYOjqcQ+UPAwz4zPn5AM7glvA
-	 a6bDEl4M05ATanpevW2mon9G4Cm/n88iJVWCPXN6Syb4DAEYAAsquME+VMW0Q1Wxa2YR7
-	 P9n9/v7x1IKH8jmE8uU7f8EvNWN4tKVU1wWhPYcjyLlKcRWAyCQbZiUnq6HW976TAR4zE
-	 7zJzgpt/D3htVPKe5jDMlJeY7E4+JAKahdsFUrKKz0r3prQxiWBBhUB5ncs4mTErZRw==
+	t=1796643626;
+	b=MaRXhadgYoqcuJdnH9WCXflJWuAaaSd6IaL5HO07E19TZ19JbCE+CbnF+wItUhFLpzhn
+	 XafbtxW4SaKdugssfYG/4xwFILs09+bEHYBpUJY5afLtJ9GYKvZ6YE+5b/W9ExhZpZAyy
+	 ZvRHWEj/xNKNtI8fQQnzplUkNH8G5vX7N1btZb/EbL7V9J1U+RLTjGRUIozmBK9gsgH9Y
+	 wKGQRNPtnCx/idoXax6sUGIgoIaRwCHdsfbHJ+FEMHm1auRQ8mpNYVoBfXyqsv+H8/uJz
+	 ZzliCPizTeL5XETlAL/ZMiNei5aUrogSqD2z9liBVO1OKwd/TprN2cOtPt5/WiejRJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643625;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Yb9CZyTtnHI5kRYFDNtu8KOrLoe2w4X2PaSxC5Dw5LM=;
-	b=Z27Fh2hqxndmDPZJTAkhvMN/U+gdfUzbCNSau1BVXuDi1WWsE5qyk8eu/iDDBpJv7qtZ
-	 TLDPRxaj92wPTiXdQ3PFlQVMzh8hk8+qYJGAaRnqcbheuQz7/yZ4xr3L2ECy3BHMCr6Ib
-	 X9hbTUwBHpjuP7pZptd0+3jzSu+BXCpnXA45avsZY6PFHpfa6CHotUsLS8SDMeUlVIcfr
-	 0VMSSifZSjZMzBJPEkEtw2nk7vfnxORPEVXHVZehsplJoo8CXNk+oU/SDkw9sKCP1WSug
-	 JwwIWo+kifJum2MegsUbjI/DuEsrDC9WuXopcpr3i9wYS6jc6UJCMMC0d3K5846I3zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643626;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Y3n31ktiECMeVBgWtv+bT6PAnn8Gq3qwx8OOWp2D+sE=;
+	b=zyC5TJQYWhYk05CwhXd4oSwhJASfFXCAsJ6ptmhhvGeAHofy06fJuQlGi04ax5elgXY9
+	 YhIIBeGzhwBPOLM6jvrzQB0bRKWRssv2keDIR5xQ91KbjP2oxGfMqCtVp2C0JZaoua6hj
+	 nqTtDtNEYT5+5hC0QrF8h/LwwAd7dEcyP0teo0B0IFAZ4tvK58WEsvCHs+3SCB/qlxlBw
+	 m36tArRGmmCikoQKX42F1YYNx/L1iWrwmL+ur89KVsxZ4tXxsnMR4MhWq4qrg95WecuFr
+	 k/77s1F7k+2o64cbX2EXV/fqG/OuCFG/lypumWX+zp+G98mi8kqt1oz2SGQmmHeLdbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDMViMM0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2wxuyy5;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FE3606A334;
-	Mon,  7 Dec 2026 11:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAAEF606A6A3
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:40:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAAEF606A6A3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDMViMM0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A0241F00A3F;
-	Mon,  7 Dec 2026 11:40:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643624;
-	bh=Yb9CZyTtnHI5kRYFDNtu8KOrLoe2w4X2PaSxC5Dw5LM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CDMViMM08plib4vU43CG75+4BexbyJ2yd8pfIrBfVkFQzz6IvG4uItcPIrl69nm5i
-	 pf3BgoWcy4xPzjSy+j+Lzb+g/A6nBLKQ6TUvkIoDTOPY/6NLe9lLa13+yfWgnpMMQX
-	 /FerqN4z4UHJxUm88zN7vIawnGsDwz2Yg+SpQDfA3HuhE1SfU4Xu9g+c/nVKR6mkW4
-	 MsUiZNF+SXqIHtgndP/r5BZn9YsmZCisDYR/LvbzPvBnR51A8JPlaRdyDvwmtYPuvK
-	 0Rz/95T86rupUS9KKnWkGFlGHsKxPmHZ40a+4QCA2eiNMo4DuyuwBZh9IgyInNm49Q
-	 FuGFP+OpebzBw==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 17/30] MIPS: PCI: xtalk-bridge: match PIC's register-level differences
-Date: Mon,  7 Dec 2026 12:39:31 +0100
-Message-ID: <3f890ff8483ccaec3d64b9846e0e1482f0ac784e.1796598827.git.kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
-References: <cover.1796598827.git.kaloz@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2wxuyy5
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so2191154a91.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:40:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796643625; x=1797248425; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y3n31ktiECMeVBgWtv+bT6PAnn8Gq3qwx8OOWp2D+sE=;
+        b=X2wxuyy5RxjL/mfw77S1atLuwa8P1ma5mq13s04rKTz4tlbFHkqUdzd07na2Mj6UF3
+         CHs5s1XMJopcf2gsBEGwQI28B5DNSjo80rUNhiZzkn3Qod5SV0nl6966FOgVBiLrhqBw
+         DgDfFFe7GHmNfMNWob0QSTCCyMvyFz4wQ+YDg1IUWTAlhy6JEGbBRFDDjaT6sQmS1dbN
+         szE4jJdTJhwxoiDrSiI46natDeSUIhtSSG/4q/WUxg7XdJW4tg+GzTqZF8nIeMZDrSN0
+         ObF7z+6mHLBBcyMUD4czSr9eCbCAHK0wD0o15+bsECN5BoXpLlk+vUObnaJn5ElQ043S
+         lqaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796643625; x=1797248425;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y3n31ktiECMeVBgWtv+bT6PAnn8Gq3qwx8OOWp2D+sE=;
+        b=G3P7oSMHrYt8drS8t5EkSk5CQ7yWeT0vw5zlth3d5DOhUXXxm5sIflm7yNQX9++Wsa
+         jaR/Yx8HsBzLVZvFI67/a4N1Bn/BH1f9pWW3MIOeRiXpQyKSINOk7jc3fBpzVOVbPN78
+         JhnILvVwEn8fbZL5GPzor6vp37XRY9Utrmm4VOgNbZt1cuQKgNDOd6kWduB0ovCxvkEA
+         TSCY4XM/u4SmA0mWtvqcBSVWoR63BFPNAktr5djDisVFjnfqQB/GNK/VRHJzZKj/70BN
+         5z3n4k8FMw5fdRxWnrSHlY+iZAxpp6PeZSlXDIwdNR9SQXotzwTCEYIoTYl9Mbe1cuE5
+         Qq0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGvYkocUEpkONdpBbs2pCM8jJjRYGWph6qzm4a906NGU44yIXBlD6ZFcUlyGgLU1Uy5ZM5Q0MmcNXiFlbo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMZB+hvYigCQSKwNHn+se+9dK7u1e17bojnq+8A5AwGzTm+uCE
+	wq7O+XvUaecM4anFWDmABt73LLXUI72cypc889W1bmXeHa4JWOHISrOq
+X-Gm-Gg: AZFdTZfJl55nT72b1Knk+jr5A3icvOQ2N2JkJUp6UGQ8CZYGGp93N2Uq5L3G/+rCQB+
+	649Em9tkoFgdENGjOQ7gPKVnkvdKc3PRpdcqNs5kYAzt4wQbF+0jFZJTYnbalKJUx9rCpJNWs8l
+	IDFawNmMTmZbI6QMAB75uqndD2R4YhTz97QyDiqSIsB/TqLNLCOx/R7jX7eJ5CbFuHhh+HuGwvp
+	hrX1EJapj4fT3eaXptKnYGVgG9ZKUGQvAWh0SoWDBreluqb90wxl9/eOFhsZjgpLnp4XVgmM9Xg
+	13N1YW21Sfci0gr5d4/3c5f/E1JSB0snuxp/vH5zy3rs5LpxLrxZptwfX6kac0ebn/zz7onfdfu
+	wrVV69EM8HPmNakDi11psTSBUfyOyz63tY4uEiE+hnyYVMQw8xww65rsviF8v4CBgVNYXpAWCH/
+	oom7Zh7U27PHslEupM5cBHuWLXWb+PvTx0uUhd0F64l4eAJjcwFiBBmGWRmQR1AMaHQbMI4VvSi
+	ZIegjM2JWtX7PE7ie+0FDOlc1UoZG+2TeVa4lSaS/IXr2KF50X4vIpYe5FsydUqQx/STKfL6BNH
+	JO2zSHfpxp94y96FWHbUf8JkKYRAGyY9B0GOAJDcpREdORsr3qmWZrnmMrtWgNgxGjnmI/2BwDU
+	dSXOPNvlhxqZVgOD+g719Dw8adVe9ZBxCMKS05vIFlu7J
+X-Received: by 2002:a17:90b:3ccf:b0:3ac:9ad9:6afe with SMTP id 98e67ed59e1d1-3b5e0697cf5mr5974176a91.39.1796643624900;
+        Mon, 07 Dec 2026 03:40:24 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm17178836a91.0.2026.12.07.03.40.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 03:40:24 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Oder Chiou <oder_chiou@realtek.com>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Support Opensource <support.opensource@diasemi.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	u.kleine-koenig@baylibre.com,
+	Arnd Bergmann <arnd@arndb.de>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
+	amade@asmblr.net,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Chancel Liu <chancel.liu@nxp.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Wentao Liang <vulab@iscas.ac.cn>,
+	Tristan Madani <tristan@talencesecurity.com>,
+	patches@opensource.cirrus.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH 4/5] ASoC: codecs: da7213: Use devm_pm_runtime_enable()
+Date: Mon,  7 Dec 2026 18:39:25 +0700
+Message-ID: <20261207113926.491450-5-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207113926.491450-1-phucduc.bui@gmail.com>
+References: <20261207113926.491450-1-phucduc.bui@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,276 +125,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PIC's config space puts the ASIC at device 0 and the slots at 1-4, its
-write-request RAM needs clearing, and b_int_addr[] takes a full XIO
-address, which can carry the target CPU's interrupt offset. Handle each,
-and clear PIC's NO_SNOOP and RELAX_ORDER bits.
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-A Bedrock hub takes the target node id at XIO address bit 39, a Hub at
-38, so the platform data names the bit.
+Replace pm_runtime_enable() with devm_pm_runtime_enable()
+and remove the redundant remove callback.
 
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- arch/mips/include/asm/pci/bridge.h         | 12 ++++
- arch/mips/pci/pci-xtalk-bridge.c           | 78 +++++++++++++++++-----
- arch/mips/sgi-ip27/ip27-xtalk.c            |  2 +
- include/linux/platform_data/xtalk-bridge.h |  2 +
- 4 files changed, 77 insertions(+), 17 deletions(-)
+ sound/soc/codecs/da7213.c | 20 +++++---------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
 
-diff --git a/arch/mips/include/asm/pci/bridge.h b/arch/mips/include/asm/pci/bridge.h
-index 8738a766d6a1..7f31d8a85a29 100644
---- a/arch/mips/include/asm/pci/bridge.h
-+++ b/arch/mips/include/asm/pci/bridge.h
-@@ -372,6 +372,12 @@ struct bridge_err_cmdword {
+diff --git a/sound/soc/codecs/da7213.c b/sound/soc/codecs/da7213.c
+index 53ed58ca9ab2..fe4f35bcffa9 100644
+--- a/sound/soc/codecs/da7213.c
++++ b/sound/soc/codecs/da7213.c
+@@ -2235,21 +2235,12 @@ static int da7213_i2c_probe(struct i2c_client *i2c)
+ 	pm_runtime_set_autosuspend_delay(&i2c->dev, 100);
+ 	pm_runtime_use_autosuspend(&i2c->dev);
+ 	pm_runtime_set_active(&i2c->dev);
+-	pm_runtime_enable(&i2c->dev);
++	ret = devm_pm_runtime_enable(&i2c->dev);
++	if (ret)
++		return ret;
  
- #define BRIDGE_ATE_RAM		0x00010000	/* Internal Addr Xlat Ram */
- 
-+/* PIC Write Request RAM: three 256-entry, 64-bit arrays. */
-+#define PIC_WR_REQ_BUFSIZE	256
-+#define PIC_WR_REQ_LOWER	0x00018000
-+#define PIC_WR_REQ_UPPER	0x00018800
-+#define PIC_WR_REQ_PARITY	0x00019000
-+
- #define BRIDGE_TYPE0_CFG_DEV0	0x00020000	/* Type 0 Cfg, Device 0 */
- #define BRIDGE_TYPE0_CFG_SLOT_OFF	0x00001000	/* Type 0 Cfg Slot Offset (1..7) */
- #define BRIDGE_TYPE0_CFG_FUNC_OFF	0x00000100	/* Type 0 Cfg Func Offset (1..7) */
-@@ -389,6 +395,7 @@ struct bridge_err_cmdword {
- /* Byte offset macros for Bridge device IO spaces */
- 
- #define BRIDGE_DEV_CNT		8	/* Up to 8 devices per bridge */
-+#define PIC_NSLOTS		4	/* PIC: 4 devices per bus */
- #define BRIDGE_DEVIO0		0x00200000	/* Device IO 0 Addr */
- #define BRIDGE_DEVIO1		0x00400000	/* Device IO 1 Addr */
- #define BRIDGE_DEVIO2		0x00600000	/* Device IO 2 Addr */
-@@ -461,6 +468,10 @@ struct bridge_err_cmdword {
- #define BRIDGE_CTRL_WIDGET_ID(n)	((n) << 0)
- #define BRIDGE_CTRL_WIDGET_ID_MASK	(BRIDGE_CTRL_WIDGET_ID(0xf))
- 
-+/* PIC-only widget control bits, upper 32 bits of the register. */
-+#define PIC_CTRL_NO_SNOOP		(0x1ull << 62)
-+#define PIC_CTRL_RELAX_ORDER		(0x1ull << 61)
-+
- /* Bridge Response buffer Error Upper Register bit fields definition */
- #define BRIDGE_RESP_ERRUPPR_DEVNUM_SHFT (20)
- #define BRIDGE_RESP_ERRUPPR_DEVNUM_MASK (0x7 << BRIDGE_RESP_ERRUPPR_DEVNUM_SHFT)
-@@ -825,6 +836,7 @@ struct bridge_controller {
- 	unsigned long		baddr;
- 	unsigned long		intr_addr;
- 	unsigned long		(*cpu_intr_offset)(int cpu);
-+	unsigned int		intr_nasid_shift;
- 	struct irq_domain	*domain;
- 	unsigned int		pci_int[8][2];
- 	unsigned int		int_mapping[8][2];
-diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
-index b0be8858849a..3db0952788b5 100644
---- a/arch/mips/pci/pci-xtalk-bridge.c
-+++ b/arch/mips/pci/pci-xtalk-bridge.c
-@@ -176,7 +176,7 @@ static int ioc3_cfg_wr(void *addr, int where, int size, u32 value)
- 
- static int bridge_nslots(struct bridge_controller *bc)
- {
--	return BRIDGE_DEV_CNT;
-+	return bc->is_pic ? PIC_NSLOTS : BRIDGE_DEV_CNT;
+-	ret = devm_snd_soc_register_component(&i2c->dev,
+-			&soc_component_dev_da7213, &da7213_dai, 1);
+-	if (ret < 0) {
+-		dev_err(&i2c->dev, "Failed to register da7213 component: %d\n",
+-			ret);
+-		pm_runtime_disable(&i2c->dev);
+-	}
+-	return ret;
+-}
+-
+-static void da7213_i2c_remove(struct i2c_client *i2c)
+-{
+-	pm_runtime_disable(&i2c->dev);
++	return devm_snd_soc_register_component(&i2c->dev, &soc_component_dev_da7213,
++					       &da7213_dai, 1);
  }
  
- static void bridge_disable_swapping(struct pci_dev *dev)
-@@ -214,6 +214,8 @@ static int pci_conf0_read_config(struct pci_bus *bus, unsigned int devfn,
- 	struct bridge_controller *bc = BRIDGE_CONTROLLER(bus);
- 	struct bridge_regs *bridge = bc->base;
- 	int slot = PCI_SLOT(devfn);
-+	/* PIC config-space device 0 is the PIC ASIC; devices start at 1. */
-+	int cfgslot = bc->is_pic ? slot + 1 : slot;
- 	int fn = PCI_FUNC(devfn);
- 	void *addr;
- 	u32 cf;
-@@ -226,7 +228,7 @@ static int pci_conf0_read_config(struct pci_bus *bus, unsigned int devfn,
- 	if (slot >= bridge_nslots(bc))
- 		return PCIBIOS_DEVICE_NOT_FOUND;
- 
--	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[PCI_VENDOR_ID];
-+	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[PCI_VENDOR_ID];
- 	if (get_dbe(cf, (u32 *)addr))
- 		return PCIBIOS_DEVICE_NOT_FOUND;
- 
-@@ -235,12 +237,12 @@ static int pci_conf0_read_config(struct pci_bus *bus, unsigned int devfn,
- 	 * generic PCI code a chance to look at it for real ...
- 	 */
- 	if (cf == (PCI_VENDOR_ID_SGI | (PCI_DEVICE_ID_SGI_IOC3 << 16))) {
--		addr = &bridge->b_type0_cfg_dev[slot].f[fn].l[where >> 2];
-+		addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].l[where >> 2];
- 		return ioc3_cfg_rd(addr, where, size, value,
- 				   bc->ioc3_sid[slot]);
- 	}
- 
--	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[where ^ (4 - size)];
-+	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[where ^ (4 - size)];
- 
- 	if (size == 1)
- 		res = get_dbe(*value, (u8 *)addr);
-@@ -306,6 +308,8 @@ static int pci_conf0_write_config(struct pci_bus *bus, unsigned int devfn,
- 	struct bridge_controller *bc = BRIDGE_CONTROLLER(bus);
- 	struct bridge_regs *bridge = bc->base;
- 	int slot = PCI_SLOT(devfn);
-+	/* See the matching comment in pci_conf0_read_config(). */
-+	int cfgslot = bc->is_pic ? slot + 1 : slot;
- 	int fn = PCI_FUNC(devfn);
- 	void *addr;
- 	u32 cf;
-@@ -314,7 +318,7 @@ static int pci_conf0_write_config(struct pci_bus *bus, unsigned int devfn,
- 	if (slot >= bridge_nslots(bc))
- 		return PCIBIOS_DEVICE_NOT_FOUND;
- 
--	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[PCI_VENDOR_ID];
-+	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[PCI_VENDOR_ID];
- 	if (get_dbe(cf, (u32 *)addr))
- 		return PCIBIOS_DEVICE_NOT_FOUND;
- 
-@@ -323,11 +327,11 @@ static int pci_conf0_write_config(struct pci_bus *bus, unsigned int devfn,
- 	 * generic PCI code a chance to look at it for real ...
- 	 */
- 	if (cf == (PCI_VENDOR_ID_SGI | (PCI_DEVICE_ID_SGI_IOC3 << 16))) {
--		addr = &bridge->b_type0_cfg_dev[slot].f[fn].l[where >> 2];
-+		addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].l[where >> 2];
- 		return ioc3_cfg_wr(addr, where, size, value);
- 	}
- 
--	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[where ^ (4 - size)];
-+	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[where ^ (4 - size)];
- 
- 	if (size == 1)
- 		res = put_dbe(value, (u8 *)addr);
-@@ -405,8 +409,32 @@ static struct pci_ops bridge_pci_ops = {
- struct bridge_irq_chip_data {
- 	struct bridge_controller *bc;
- 	nasid_t nasid;
-+	unsigned long intr_offset;
+ static const struct dev_pm_ops da7213_pm = {
+@@ -2271,7 +2262,6 @@ static struct i2c_driver da7213_i2c_driver = {
+ 		.pm = pm_ptr(&da7213_pm),
+ 	},
+ 	.probe		= da7213_i2c_probe,
+-	.remove		= da7213_i2c_remove,
+ 	.id_table	= da7213_i2c_id,
  };
  
-+/*
-+ * PIC takes the full 48-bit XIO address here, source in bits 55:48, so
-+ * it reaches a CPU at any offset from intr_addr.
-+ */
-+static void bridge_set_int_addr(struct bridge_irq_chip_data *data, int pin,
-+				int bit)
-+{
-+	struct bridge_controller *bc = data->bc;
-+	u64 node = (u64)data->nasid << bc->intr_nasid_shift;
-+
-+	if (bc->is_pic) {
-+		void *addr = &bc->base->b_int_addr[pin];
-+		u64 xio = (bc->intr_addr + node + data->intr_offset) &
-+			  ((1ULL << 48) - 1);
-+
-+		__raw_writeq(((u64)bit << 48) | xio, addr);
-+	} else {
-+		bridge_write(bc, b_int_addr[pin].addr,
-+			     (((bc->intr_addr >> 30) & 0x30000) |
-+			      bit | (node >> 30)));
-+	}
-+}
-+
- static int bridge_set_affinity(struct irq_data *d, const struct cpumask *mask,
- 			       bool force)
- {
-@@ -417,12 +445,12 @@ static int bridge_set_affinity(struct irq_data *d, const struct cpumask *mask,
- 	int ret, cpu;
- 
- 	/*
--	 * b_int_addr[] holds XIO address bits 47:38 only, the rest comes from
--	 * the b_wid_int registers shared by all pins, so a pin can only reach
--	 * the CPUs at no offset from intr_addr.
-+	 * Outside PIC, b_int_addr[] holds XIO address bits 47:38 only, the
-+	 * rest comes from the b_wid_int registers shared by all pins, so a pin
-+	 * can only reach the CPUs at no offset from intr_addr.
- 	 */
- 	for_each_cpu_and(cpu, mask, cpu_online_mask)
--		if (!data->bc->cpu_intr_offset(cpu))
-+		if (data->bc->is_pic || !data->bc->cpu_intr_offset(cpu))
- 			break;
- 	if (cpu >= nr_cpu_ids)
- 		return -EINVAL;
-@@ -430,9 +458,8 @@ static int bridge_set_affinity(struct irq_data *d, const struct cpumask *mask,
- 	ret = irq_chip_set_affinity_parent(d, cpumask_of(cpu), force);
- 	if (ret >= 0) {
- 		data->nasid = cpu_to_node(cpu);
--		bridge_write(data->bc, b_int_addr[pin].addr,
--			     (((data->bc->intr_addr >> 30) & 0x30000) |
--			      bit | (data->nasid << 8)));
-+		data->intr_offset = data->bc->cpu_intr_offset(cpu);
-+		bridge_set_int_addr(data, pin, bit);
- 		bridge_read(data->bc, b_wid_tflush);
- 	}
- 	return ret;
-@@ -496,9 +523,7 @@ static int bridge_domain_activate(struct irq_domain *domain,
- 	int pin = irqd->hwirq;
- 	u32 device;
- 
--	bridge_write(bc, b_int_addr[pin].addr,
--		     (((bc->intr_addr >> 30) & 0x30000) |
--		      bit | (data->nasid << 8)));
-+	bridge_set_int_addr(data, pin, bit);
- 	bridge_set(bc, b_int_enable, (1 << pin));
- 	bridge_set(bc, b_int_enable, 0x7ffffe00); /* more stuff in int_enable */
- 
-@@ -1030,6 +1055,7 @@ static int bridge_probe(struct platform_device *pdev)
- 	bc->base = (struct bridge_regs *)bd->bridge_addr;
- 	bc->intr_addr = bd->intr_addr;
- 	bc->cpu_intr_offset = bd->cpu_intr_offset;
-+	bc->intr_nasid_shift = bd->intr_nasid_shift;
- 	bc->is_xbridge = bd->is_xbridge;
- 	bc->is_pic = bd->is_pic;
- 	if (bc->is_pic) {
-@@ -1060,6 +1086,24 @@ static int bridge_probe(struct platform_device *pdev)
- 	bridge_set(bc, b_wid_control, BRIDGE_CTRL_PAGE_SIZE);
- #endif
- 
-+	if (bc->is_pic) {
-+		unsigned long ctrl = (unsigned long)&bc->base->b_wid_control;
-+		void *ctrl64 = (void *)(ctrl & ~7UL);
-+		int i;
-+
-+		/* Keep DMA snooped and ordered. */
-+		__raw_writeq(__raw_readq(ctrl64) &
-+			     ~(PIC_CTRL_NO_SNOOP | PIC_CTRL_RELAX_ORDER),
-+			     ctrl64);
-+
-+		/* Clear so a stale entry can't trip a parity error. */
-+		for (i = 0; i < PIC_WR_REQ_BUFSIZE * 8; i += 8) {
-+			__raw_writeq(0, (u8 *)bc->base + PIC_WR_REQ_LOWER + i);
-+			__raw_writeq(0, (u8 *)bc->base + PIC_WR_REQ_UPPER + i);
-+			__raw_writeq(0, (u8 *)bc->base + PIC_WR_REQ_PARITY + i);
-+		}
-+	}
-+
- 	/*
- 	 * Hmm...  IRIX sets additional bits in the address which
- 	 * are documented as reserved in the bridge docs.
-diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
-index eb9fbc88c6e8..672308a08aef 100644
---- a/arch/mips/sgi-ip27/ip27-xtalk.c
-+++ b/arch/mips/sgi-ip27/ip27-xtalk.c
-@@ -100,6 +100,8 @@ static void bridge_platform_create(nasid_t nasid, int widget, int masterwid,
- 			  (type == XTALK_PIC_BUS1 ? PIC_BUS1_OFFSET : 0);
- 	bd->intr_addr	= BIT_ULL(47) + 0x01800000 + PI_INT_PEND_MOD;
- 	bd->cpu_intr_offset = ip27_cpu_intr_offset;
-+	/* A Bedrock hub takes the target node id at XIO bit 39, a Hub at 38. */
-+	bd->intr_nasid_shift = system_is_ip35 ? 39 : 38;
- 	bd->nasid	= nasid;
- 	bd->masterwid	= masterwid;
- 	bd->is_xbridge	= type == XTALK_XBRIDGE;
-diff --git a/include/linux/platform_data/xtalk-bridge.h b/include/linux/platform_data/xtalk-bridge.h
-index 1d0a19721bce..185e11be0cc3 100644
---- a/include/linux/platform_data/xtalk-bridge.h
-+++ b/include/linux/platform_data/xtalk-bridge.h
-@@ -15,6 +15,8 @@ struct xtalk_bridge_platform_data {
- 	unsigned long intr_addr;
- 	/* added to intr_addr to interrupt a given CPU */
- 	unsigned long (*cpu_intr_offset)(int cpu);
-+	/* XIO address bit of the target nasid */
-+	unsigned int intr_nasid_shift;
- 	unsigned long mem_offset;
- 	unsigned long io_offset;
- 	nasid_t	nasid;
 -- 
-2.47.3
+2.43.0
 
