@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796624241;
-	b=a7f4IVRsqMoSSK3SGrYvPnq3mRVbMd/avMYWDAoHXJdazCsoVeUNmlnUx79qZGqjO9RQ
-	 RB+n4Kp3RRFLICwQYWq9EL9Rh4ja9W4i9AJo+Jo7e/t6M76eX3OKAgMFMIjK5hLCyPKAV
-	 xcFxghn0nju8bnaz3j64sqhnFdFtqnb0jYk33jxxPlJi5WO1wkTeGvpzVP1gavOyp6Sz0
-	 sJlhfokZYRQmuiHou/pwmaVXDprYxHkTRitfIDvYw3MS4e+pzMfMD9infGll8s7pZ4SBz
-	 zAHzh99expPqTVeHxu896fiITlU1jG8HVjDmisD79BdViJTHs7E82nq5bm/g94b6MCQ==
+	t=1796624249;
+	b=saw6ykGKKAzL82Xk2n6fJ0bQGA07qW0PdMUPZy6pShVUmxU7ML0TUXtpi60i3GztM4Ds
+	 +eH/NtTSkXFW332I4cQY7y5fSdBQIdiifpnm9coL2tvaRIAT0DhuoRT7ExX2Us8ozeGMn
+	 CNbm4cqrg7QJB6/F0svhmcg1dbXTOxWLlJPn1sdFHp1X0UiKgRckkVgH5yVg2At+pMf9p
+	 KCwRPEAY2cdj/1NC+5105VhOJ0nAxTnu249HckbkfWk4SswgbJKrk7xV9Lz6aj8XuSe0j
+	 NPnGQ7ehM8YnZ7otAi+5LmW0uloWWUNRaI3GsOT0I49miez9TS3GBWsHuyp3okkXG7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624241;
-	h=DMARC-Filter:DKIM-Signature:Cc:From:Subject:Message-Id:
-	 Content-Transfer-Encoding:References:In-Reply-To:X-Lms-Return-Path:
-	 Date:Mime-Version:X-Mailer:X-Original-From:Content-Type:To;
-	bh=F/fhJDQqPak9gDvfCQgCL6wJAbb0r6bff+S2w2rmo5s=;
-	b=juJQZKVPy7bKs+/ArOZaS5n4OsUhcf8B006a4UhpU4SescFe0xIEvdMrsrabjqZHBe0j
-	 q0gtOK+nxLxR2uyN669O78ZaPEqP5bnngOxWo6BkKfr/zxRzHY3rp28prj9w2pFLroYDu
-	 FSrFxebXntmNxn7g3AOXoIT9Ho71/OnuOpyvkF+In1XX3hiNYRRQ5cZlkfVi9OnEf34Xm
-	 tZ+r9vZ4glClksq6kd9TrRN3vCiTKplm3htHoz9fqXImUXIpHdRrXsWL9lbOG8BiRmx9p
-	 gaTG/UvElyJzPu+yDqEs3Cj+XS8HVmNsXd9qdDMUJGqesOsUvFp05zIuXpzivY0vE7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624249;
+	h=DMARC-Filter:DKIM-Signature:To:X-Original-From:In-Reply-To:
+	 Content-Type:Cc:References:X-Mailer:Date:Mime-Version:From:Subject:
+	 Message-Id:Content-Transfer-Encoding:X-Lms-Return-Path;
+	bh=5LiKDFnPh+iX+MK6qNPmdh1Mr7gl39Y0pt1KYBNL6JQ=;
+	b=kHwKjW7wGm4yG8PO3ADHhlQR01WFTFKxOaoEFQmiiI/Bq850s1tBVBE0zxBxlsFvRPfy
+	 KNd8zJhv9nTNzO8dWti4VECX42bVu5my8dEJVX874pI3kLVtdtqWBVXNuzmvYD2deldDl
+	 MrLDdTNxzm769tZAIrrxuCjLeoSDLS1FZzV4UvW75w2SDdxW+JnEeNlaRV1F4o4kbt+4c
+	 EL61uX3krw6tSoqO5TsqgrsxIGASLIerwn4cgtmJYdacaVcYCj0bZcAuvXzRTpFUlsOgS
+	 CewCh2RzpB441rRpIzhbsXVS7lXo635UgCrX4a5MJma14YS2dDH+5fNgg+f8xEmzFUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="YWPgh/EC";
-	arc=none smtp.remote-ip=209.127.231.114
-Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=O6nLUR0z;
+	arc=none smtp.remote-ip=209.127.231.111
+Received: from va-2-111.ptr.blmpb.com (va-2-111.ptr.blmpb.com [209.127.231.111])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD96606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:17:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD96606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30207606A322
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:17:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30207606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=YWPgh/EC
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=O6nLUR0z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796624233; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796624244; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=F/fhJDQqPak9gDvfCQgCL6wJAbb0r6bff+S2w2rmo5s=;
- b=YWPgh/ECcIvHD7SoagajLW9EhS2W5ORrpzY/qgwwASKLBC2CM4D6wnNBvZzEbWR+cTJ9sy
- d1dDnRXbPOzTZUbCqVZ9+KWiGyD04L4dB+9bobqv/F6mJTBPuMFkgVvGNSLJfDR+qFQkJE
- L6lMUB/bOhLKagT4Ar3S8eQO14ck06HSg0Ekrrrui06oSeYcYsdf74PKPFzuQVnD/R0ege
- aahFNQjhroZ3xah7m1pxNXl4HiWtHF2PohNgP9k0EHTEGw4u1zINI1vU0DFl1IHuJFF8OE
- 1tEpuRDOp3goWS359prtQpLv84r2PTFIn0M6aGpIWbBdTgPKpLbJjl74S/8/HA==
+ bh=5LiKDFnPh+iX+MK6qNPmdh1Mr7gl39Y0pt1KYBNL6JQ=;
+ b=O6nLUR0zybMwgR6Lw+4xkgEgWZvXggc6nb76sdhpzxlwzGOhdc35pEUYp8mIRYHXbABXFj
+ BxuWdkwmAqQp65R2a/SQevEE2OhtK5vPVQYnsHPho1f9wcFEAlK1QafG40t+tf4xCqv6Ig
+ Z8iMXNVdU4FT9dgCepp2x/45C9OWj/1bpBsMACcQTPoKzHj2k8djH7G6hKub/ZKeCYF5R5
+ HOdtgCZFOZi3G8NuOJXHzUNdQZwmyZhWvibEiWEdYulUKLZXFyuClyEZH/w8agVU1E5F+2
+ grXLyIJ5jN+ZSDrCuUp1j+l6xNgolIpKO13jhUD3rOp0Q+bte3Nvc1hWQygPyA==
+To: "Jens Axboe" <axboe@kernel.dk>, "Tejun Heo" <tj@kernel.org>, 
+	"Josef Bacik" <josef@toxicpanda.com>
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+In-Reply-To: <cover.1796614246.git.changfengnan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 Cc: <linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
 	<linux-kernel@vger.kernel.org>, "Christian Brauner" <brauner@kernel.org>, 
 	"Christoph Hellwig" <hch@lst.de>, 
 	"Fengnan Chang" <changfengnan@bytedance.com>
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-Subject: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
-Message-Id: <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com>
-Content-Transfer-Encoding: 7bit
 References: <cover.1796614246.git.changfengnan@bytedance.com>
-In-Reply-To: <cover.1796614246.git.changfengnan@bytedance.com>
-X-Lms-Return-Path: <lba+26b164f68+3a4c52+vger.kernel.org+changfengnan@bytedance.com>
-Date: Mon,  7 Dec 2026 06:16:44 +0000
+X-Mailer: git-send-email 2.39.5
+Date: Mon,  7 Dec 2026 06:16:45 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,133 +64,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Mailer: git-send-email 2.39.5
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-To: "Jens Axboe" <axboe@kernel.dk>, "Tejun Heo" <tj@kernel.org>, 
-	"Josef Bacik" <josef@toxicpanda.com>
+From: "Fengnan Chang" <changfengnan@bytedance.com>
+Subject: [PATCH 2/3] blk-cgroup: set the blkg lookup hint when the I/O path creates a blkg
+Message-Id: <b5707450efb35d27193aee621566a6c5ae93ab3a.1796614246.git.changfengnan@bytedance.com>
+Content-Transfer-Encoding: 7bit
+X-Lms-Return-Path: <lba+26b164f72+f7012c+vger.kernel.org+changfengnan@bytedance.com>
 
-bio_associate_blkg() runs for every bio.  For a bio that is not
-associated yet it enters an RCU read section to find the task's css and
-takes a reference on it with css_tryget_online(), leaves RCU, then enters
-another RCU section in blkg_tryget_closest() for the blkg lookup, takes the
-blkg reference with percpu_ref_tryget() (one more RCU section), and
-finally drops the css reference again.  With PREEMPT_RCU, where
-rcu_read_lock() and rcu_read_unlock() are out-of-line calls, that is a
-noticeable share of the per-bio cost.
+blkg_lookup() checks blkcg->blkg_hint and falls back to the radix tree
+on a miss.  The hint is only written by blkg_lookup_create() when it
+finds an existing blkg under queue_lock, and that path only runs after
+the lockless lookup has already failed.  It is not set when a blkg is
+created, so the hint of a non-root cgroup usually stays NULL and every
+bio walks the radix tree.
 
-In the common case the blkg already exists.  Try to find it and take its
-reference inside the first RCU read section, with
-percpu_ref_tryget_live_rcu().  No css reference is needed there: RCU
-keeps the css alive during the lookup and the blkg reference pins it
-afterwards.  A blkg found under RCU can't be freed before the read
-section ends, and the live tryget refuses one whose refcount has already
-been killed.
+Set it in blkg_lookup_create() once the blkg the I/O path asked for has
+been created.  Like the existing update at the top of that function,
+this is done under queue_lock, which blkg_destroy() also holds when it
+clears the hint.  blkg_create() itself doesn't touch the hint: it is
+also called by blkg_conf_prep(), which stopped updating the hint in
+commit 5765033cf77c ("blk-cgroup: don't update the blkg lookup hint in
+blkg_conf_prep"), and for the ancestors created on the way down, which
+the I/O is not for.
 
-A dying css is left to the existing path, where css_tryget_online()
-checks whether it is still online and sends the bio to the root blkg
-once killed.  Its blkgs can still be found after it went offline, until
-blkcg_unpin_online() drops the last online pin, and the fast path must
-not hand them out.
+This doesn't cover every case.  The hint is a single entry per blkcg,
+and a lookup that finds the blkg in the radix tree doesn't move the
+hint, as before this patch: that lookup runs without queue_lock, which
+blkg_destroy() relies on to keep a destroyed blkg out of the hint.  So a
+cgroup that issues I/O to several disks only hits the hint on the disk
+whose blkg was created last, and keeps walking the radix tree on the
+others.  The same goes for a blkg that blkg_conf_prep() created before
+the cgroup's first I/O.
 
-If the blkg doesn't exist or can't be referenced, fall back to the
-existing path, which pins the css and creates the blkg under queue_lock
-outside of RCU.  The fast path never takes queue_lock.
+Same test as the previous patch, non-root cgroup, IOPS change against
+the previous patch:
 
-Single-core io_uring 4K random reads on an NVMe SSD (t/io_uring, polled
-QD512 or IRQ QD128), PREEMPT_RCU, IOPS change against v7.4-rc4:
+                       v1       v2
+  raw bdev, polled   +0.9%    +0.9%
+  raw bdev, IRQ      +0.9%    +0.4%
+  ext4, polled       +1.4%    +1.6%
+  xfs, polled        +0.3%    +0.9%
 
-                      non-root cgroup      root cgroup
-                       v1       v2         v1       v2
-  raw bdev, polled   +6.1%    +6.1%      +2.2%    +1.7%
-  raw bdev, IRQ      +3.9%    +3.3%      +1.8%    +1.5%
-  ext4, polled       +3.6%    +3.5%      -0.1%    +0.5%
-  xfs, polled        +2.9%    +3.0%      +0.4%    +0.7%
+The hint is hit in the raw bdev runs on v1 and in the ext4 runs.  That
+is 56-62 fewer instructions per I/O, and the radix tree walk drops out
+of the ext4 profile (self % of cycles, before -> after this patch):
 
-That is 155-192 fewer instructions per I/O in a non-root cgroup and
-56-82 fewer in the root cgroup.
+                            v1              v2
+  __radix_tree_lookup   0.69 -> -       0.66 -> -
+  radix_tree_lookup     0.13 -> -       0.23 -> -
+  bio_associate_blkg    1.26 -> 1.14    1.14 -> 1.09
 
-Profile of the raw bdev polled case, self % of cycles on the test CPU
-before -> after this patch (one perf record run each, "-" is not in the
-profile):
+The raw bdev profiles still show the walk, on v1 too: they were taken
+after the ext4 runs, when the hint already pointed at the ext4 disk.
 
-                                     non-root cgroup
-                                   v1              v2
-  __rcu_read_unlock            2.59 -> 1.25    2.65 -> 1.23
-  __rcu_read_lock              1.34 -> 0.62    1.32 -> 0.51
-  bio_associate_blkg           1.16 -> 1.10    1.17 -> 1.01
-  bio_associate_blkg_from_css  1.11 -> -       0.97 -> -
+The xfs and the v2 raw bdev runs show the case above, where the hint
+points at another disk.  The xfs filesystem is on the same disk as the
+raw bdev runs, so its blkg already exists when the ext4 runs create one
+on a second disk and move the hint there.  In the v2 raw bdev runs, the
+writeback of the benchmark's own output files creates a blkg on the root
+disk.  The instruction count changes by only -15 to +9 in these runs, so
+their +0.3% to +0.9% IOPS should not be credited to this patch.
 
-                                       root cgroup
-                                   v1              v2
-  __rcu_read_unlock            1.57 -> 1.24    1.49 -> 1.26
-  __rcu_read_lock              0.82 -> 0.56    0.78 -> 0.53
-  bio_associate_blkg           0.65 -> 0.85    0.61 -> 0.95
-  bio_associate_blkg_from_css  0.85 -> -       0.85 -> -
+The root cgroup doesn't use the hint either way; its IOPS moved by -0.5%
+to +1.0%, and the instruction count by -13 to +12.  IOPS differences of
+this size are thus within the noise between builds, and the instruction
+count is the better measure of what this patch saves.
 
-Link: https://lore.kernel.org/r/20261203130234.3718286-1-changfengnan@bytedance.com
 Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
 ---
- block/blk-cgroup.c | 40 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ block/blk-cgroup.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/block/blk-cgroup.c b/block/blk-cgroup.c
-index 5b7a32293dc6a..4eafd40c24bf9 100644
+index 4eafd40c24bf9..12b901ab2a828 100644
 --- a/block/blk-cgroup.c
 +++ b/block/blk-cgroup.c
-@@ -2170,6 +2170,41 @@ void bio_associate_blkg_from_css(struct bio *bio,
- }
- EXPORT_SYMBOL_GPL(bio_associate_blkg_from_css);
- 
-+/*
-+ * Fast path of bio_associate_blkg(): take a reference on the existing blkg of
-+ * @css on @bio's queue without leaving the caller's RCU read section and
-+ * without pinning @css, which RCU keeps alive here and the blkg pins once
-+ * referenced.  Return %NULL if @css is dying or the blkg doesn't exist or
-+ * is being destroyed; the caller then takes the full path, which creates
-+ * missing blkgs outside of RCU.
-+ */
-+static struct blkcg_gq *blkg_tryget_fast(struct bio *bio,
-+					 struct cgroup_subsys_state *css)
-+{
-+	struct request_queue *q = bdev_get_queue(bio->bi_bdev);
-+	struct blkcg_gq *blkg;
-+
-+	lockdep_assert_in_rcu_read_lock();
-+
-+	if (!css->parent) {
-+		blkg = q->root_blkg;
-+	} else {
-+		/*
-+		 * Leave a dying css to the full path, where css_tryget_online()
-+		 * checks whether it is still online and falls back to the root
-+		 * blkg once killed.  Its blkgs may still be found until
-+		 * blkcg_unpin_online() drops the last pin.
-+		 */
-+		if (css_is_dying(css))
-+			return NULL;
-+		blkg = blkg_lookup(css_to_blkcg(css), q);
-+	}
-+
-+	if (blkg && percpu_ref_tryget_live_rcu(&blkg->refcnt))
-+		return blkg;
-+	return NULL;
-+}
-+
- /**
-  * bio_associate_blkg - associate a bio with a blkg
-  * @bio: target bio
-@@ -2192,6 +2227,11 @@ void bio_associate_blkg(struct bio *bio)
- 	} else {
- 		rcu_read_lock();
- 		css = blkcg_css();
-+		bio->bi_blkg = blkg_tryget_fast(bio, css);
-+		if (bio->bi_blkg) {
-+			rcu_read_unlock();
-+			return;
+@@ -521,8 +521,12 @@ static struct blkcg_gq *blkg_lookup_create(struct blkcg *blkcg,
+ 			blkg = ret_blkg;
+ 			break;
+ 		}
+-		if (pos == blkcg)
++		if (pos == blkcg) {
++			/* blkg_destroy() clears it again under queue_lock */
++			if (blkcg != &blkcg_root)
++				rcu_assign_pointer(blkcg->blkg_hint, blkg);
+ 			break;
 +		}
- 		if (!css_tryget_online(css))
- 			css = NULL;
- 		rcu_read_unlock();
+ 	}
+ 
+ 	return blkg;
 -- 
 2.39.5
