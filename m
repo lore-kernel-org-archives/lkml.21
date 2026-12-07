@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661177;
-	b=HPUFGS0SZ8xfFem05rOHjnTRtL68AOuwF13Drw8nrI5zZBETN/yLRTZkbZo1l44OAjrT
-	 3zqvb4H3uEF2Iv7wEtpIfsH2CFQAQQ98ZKYcDtD7eiPEaolXIib1ri5+kDXoPfYNXDmHm
-	 3xitNE0KRNMncCWOz1fOHblPXyi59x0fJzWRG3boTJmYUmYFD0d1lzwBgM7ssI7MGVWWw
-	 xKnE0/6uqhRfo+GLuaJMF95g4XAapaPXfuyj3saoLjwATmZ51OJCeQPSDtaRLzoEl+L+I
-	 90fLQB9oKtAA93AG8uqS7l6UIKGMsssRWkyXSnMEmrARpLNU4KXuvQT6XsCwcEM5vdQ==
+	t=1796661213;
+	b=p4OGT6CteWHvh5vv5V2IMKNfX5Ovqd4NwoC9pByYC85lSPjdKU12CsGKTOVvnxNntr3L
+	 iGCitE4n19HL/KF1hoVRF1mrsnI7AVg3lqOJYHWMAw9KoTgjB+Q43T1qAg/CvKbVcqayM
+	 mG+jrenzbtTn8MfVceUx2hdC/V2EuuswFCv75hwhus7ScGgBfUPD64isDNPRZB9PJUxf1
+	 qcJEuaBjPRyM8hveb1DUzyEz4XuomrEpTaZ0MuF63wk3NM/doBevPMwd5sCAT+QaOWowv
+	 DI9y2vjXPT3nRrn1pHwKalWNbZ1Ar6V5iCVwxCBbZFkFcacbTLQdLeNOXyrCKeQpvZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661177;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=RB96TPa6wIuqipzbG57rZMqVqRTTSgNyef9tO6sbQf8=;
-	b=Dbg0r5UdYiHH/858TLLzXCK6UCqUR/kuyryhsOULb3mhWR1L6QHHSH2xtx7fjUF+edKa
-	 CrqQNVkdus54PDKBo4cdYxyRK+oileQzqttwFn2XnnShbObkZG/y9l29bqwqYeCbmZ84s
-	 Fa31a/sIfip4q9hw1FkZ649d9d/fsCWtnqLRXCoJ+kp80miGmNKEtkR75edNxchckCb8U
-	 sMbPxNpvRkuJSXODYKaEBxQRCJsJaR7GaGsUqLDMwFQlhxD908ACdBq8tteVH6OC8mgwF
-	 Z+6gNtMNI5OeKwtTwoUckzIjQg6UYoq4zaL65pMoKPTjYslah97WGWYeBPg7MMNBoqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661213;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=DawTjVqfdqXRricZz0dLlwLSZoNJ/DjPlPK5GSsqrzY=;
+	b=sIdDtw48JuTqO8Y8tizQ4Z11XCm1SECRl7sh5edwSF/1+yyOuLi2SZj4/iDKpGIncvlE
+	 yjU6F3mPfhm43OFCfPKUklWra7dSm6DbU2NV32zBPauz8YZTiUiqax5aL4XiH7941fkFd
+	 n+h9lOjH9hRlwmSu9nvhoBV3w4mWR4MV5JBgbWFBWox+gzf+uSNf7ycokH0CDLcilCljZ
+	 d/PMBNyXDP+ezv94Qe/quSf5n78H36dB0tgXesgByqh3jg3zBgUxXv637LV0CEcn3pzl0
+	 AwZ4FdAI7AbLGg/ygoz4Iw+VpvDNYcm/ixIm+rXJBY26gQ0YOIQj7x3sygSMsXKqqmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=ftno6rD7;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBJ4C+hA;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72103606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72103606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0F9606A31D;
+	Mon,  7 Dec 2026 16:33:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C0F9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=ftno6rD7
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so4130796c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:32:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBJ4C+hA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796661175; x=1797265975; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RB96TPa6wIuqipzbG57rZMqVqRTTSgNyef9tO6sbQf8=;
-        b=ftno6rD7rNq/h/HfKFmxZXzOmy0PKK1LIjm+1IVZinZyLwFQcj6DnGETmPJtHdJ2nv
-         2ruaPEKfMdD6oSuWQLOQQQSTHt098GII86jyXF/cIB11AvOABpwUgDjzhXG84JGsjDKF
-         MCPxDoWzunfBDXgr9WFZ0onOtX21vKDtuRqm4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796661175; x=1797265975;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RB96TPa6wIuqipzbG57rZMqVqRTTSgNyef9tO6sbQf8=;
-        b=2e6uvupr3m3eIA02gb1AehLtwP3FVRCumXGvVR003/drocAlSvGiIVuSuLxdn0UtsC
-         3ts/C46xaSxQa0S+CoiJDKl/B/2hkH0Zv1iR0xJIipbj5mhPG6Of73JJdaD9SUgUxplA
-         sXBn9oZ/AM096eMDKs9DIqNTZk/zfBMzRAwqfLcGDAw9eWjKSlH7rakzyMluEiGjoGVt
-         VUR9iRUW6YUZ5X9vRD0NU7YJbNK5c2JJBUeK9lUj7w/WwgQJbXl2feNHHZIzzERslyDr
-         h5TUkNU8KKkG5V6iGDdZ8VLww315igjI73EQkcEm+AVcI0CDEDu2KOZzu3Q7UWTvrZBc
-         rHZQ==
-X-Gm-Message-State: APuU4Z9c9XtN+HtYxAhFfv7ImMM1RcEXb4clOADl3H+lSSok2vVzHX0O
-	soWJVOudf1KZQWTbD6KqoQeFL/PsSxJh+x4nb6C1/UFX2y0NgKh3xmx/yLtUiop/aMc=
-X-Gm-Gg: AZFdTZcfWofZRZtO9iPVoUmpn1FnftrMcrUi0hEojwZ8YfKybAugT7E9IUpW5iNlWhg
-	KNqkiXC/K5hX8CWBTsiCdcmNSqhnSQAzT2d4qWHcU932NP4lJTPMqhn8eJF4YOHvMmqMfix6ID+
-	s3YOChQv7O4nVxwxr8RxS4XBTf+1awTs3PwHv5Ml4V6jwAMpepyoHbz2QsBn0H19ypo8KAUGe/F
-	olgZLuPUN+3/FU9gm44k6OoSvTeCmRYjVdcpXWwYbOy2camIoS7Nqw3iCDAQAZ+Gl/LhuG3n4UI
-	tdpYmu6/9HpxbRiEnO7q9zSy4k2RxbTHv5IpB9ZoK+P9IBY2gUvF/XZznioTNAkbB4cEfhUFfva
-	v6TQN+UXcoxoalFlq408/TpoOTkBSwSGd/KJ/QbYTP+NgoqDo/KxctVHhY1oUJcHnx3xRXvwn0k
-	F/8KwaZrIznR+I/8OfgTATA9SSbS1QkoHua5VHpOchpRT/Q5F2LHo7OxD3rgxa9dS2H00Z6VLuj
-	up+pptMZGqxbBuZGqAIwghwwVuyd+npku0uvSwX37MQhBm3QSfmcl8pJuFGZ7HNu0QgkGyFNSVv
-	oG8JSAr/UchPoqxBqx+4uH1MpXwT9lQJRtoJebjULhOtLSgbmOSUcj/Bduui6925a+R8klyaTV9
-	RN8EMYeMtjPRwMvHgSgXjNfeQ/DFYsFuqM0aJgdy4ZU9+jdHVeUIArd4G+lFOcvjat32bdXvAek
-	Oeq0CW/XD6v+M=
-X-Received: by 2002:a05:701a:ccd6:20b0:1b5:595f:4236 with SMTP id a92af1059eb24-1b5d7234687mr9691831c88.35.1796661173834;
-        Mon, 07 Dec 2026 08:32:53 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm42512956c88.0.2026.12.07.08.32.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:32:53 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	ntfs3@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] fs/ntfs3: check that a restart table header fits in its log record
-Date: Mon,  7 Dec 2026 22:02:49 +0530
-Message-Id: <20261207163249.2853014-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796661214; x=1828197214;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=DawTjVqfdqXRricZz0dLlwLSZoNJ/DjPlPK5GSsqrzY=;
+  b=OBJ4C+hAwnGlbhpW5gdYSRiqnJZv1KAp1hgdj05dZ3vBAzb5I/JpTMFr
+   tN/qEm1+luJN2oNP54iKW5J6JlU9ihfG0Wi9yfDe8FlO67WyFtcxMjxqc
+   TlgcoyuM+1JwE9DID69ADYXaJ5xJSd0FefTUaa9H5UUtbZGjYFT+xTs99
+   e6hRNaIboFrCpzWNsr8i9cDwmam4vqxIHvY7Gu9+AiATxSKWXZVrUtRMJ
+   nLyj2Yr1TwSR0rvl9/qxOp602MFKeUAJSKWWnVFdWuobdBhMVH8pJnfJ2
+   hXvqA5kqwRUVfoPIprG5BPSY+jGo+cQ6U/2OIKigTOfqe0LQcb2YirY6f
+   g==;
+X-CSE-ConnectionGUID: Rfgz99rpRHqFx30v2NTaRg==
+X-CSE-MsgGUID: 8ptNMT0LQtKZCIlHT58cBg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5622527"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5622527"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:33:33 -0800
+X-CSE-ConnectionGUID: ZFS3otPORB+/4qp5aR5Hkg==
+X-CSE-MsgGUID: ycqqvb5DSaOnEJVET0H6+w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="15332799"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:33:30 -0800
+Date: Mon, 7 Dec 2026 18:33:27 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: aurelie.fontaine@tdk.com
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/6] iio: magnetometer: add ICT-1531x driver
+Message-ID: <axbf1-btM6ZbecZA@ashevche-desk.local>
+References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,87 +83,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-log_replay() takes the transaction, dirty page and open attribute
-tables from log records, as rt = lrh + redo_off with rec_len - redo_off
-bytes.  check_log_rec() only checks that redo_off is 8-byte aligned,
-and check_rstbl() reads the 24-byte table header before it compares
-anything with that size.  Mounting a crafted image whose table record
-has redo_off at or past client_data_len reads past the record, and past
-the end the u32 size wraps around:
+On Mon, Dec 07, 2026 at 03:17:08PM +0100, Aurelie Fontaine via B4 Relay wrote:
+> This series adds an IIO driver for the TDK-Invensense ICT-15312 and
+> ICT-15318 3-axis magnetometer, connected over I2C, with device tree
+> binding and documentation.
 
-  BUG: KASAN: slab-out-of-bounds in check_rstbl+0x24/0x330
-  Read of size 2 at addr ffff888021f27970 by task poc/9493
-   check_rstbl (fs/ntfs3/fslog.c:743)
-   log_replay (fs/ntfs3/fslog.c:4464)
-   ntfs_loadlog_and_replay (fs/ntfs3/fsntfs.c:330)
-   ntfs_fill_super (fs/ntfs3/super.c:1470)
-  The buggy address is located 8 bytes to the right of
-   allocated 104-byte region (find_log_rec, fs/ntfs3/fslog.c:2472)
+Why a brand new driver?
 
-The transaction and dirty page tables fault the same way, from
-fslog.c:4298 and fslog.c:4338.
+> The device exposes raw X/Y/Z magnetic field readings and supports
+> configurable output mode. The driver uses the standard IIO magnetometer
+> channels and the triggered buffer for sampling.
 
-Fail the replay unless the whole header lies within the record, at all
-three places, before any of it is read.
-
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
-
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-Needs a crafted image.  Tested with KASAN on d70570cf8003, whose fs/ntfs3
-is identical to mainline c3500c5ef648: redo_off 0x68 or 0x70 in a 0x68-byte
-table record hit this in 13 of 13 mounts before (all three tables) and 0
-of 16 after; the rw mount fails with EINVAL on both kernels, and the image
-without the corruption mounts on both.  The hunt's redo_off 0x58 (header
-partly inside) faulted at fslog.c:745 on our 7.4-rc5 build, not on this
-one.  Reproducer available on request.
-
- fs/ntfs3/fslog.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index bb8d40bb5869..3986b4b1a4db 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -4290,6 +4290,10 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
- 	}
- 
- 	t16 = le16_to_cpu(lrh->redo_off);
-+	if (t16 + sizeof(struct RESTART_TABLE) > rec_len) {
-+		err = -EINVAL;
-+		goto out;
-+	}
- 
- 	rt = Add2Ptr(lrh, t16);
- 	t32 = rec_len - t16;
-@@ -4330,6 +4334,10 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
- 	}
- 
- 	t16 = le16_to_cpu(lrh->redo_off);
-+	if (t16 + sizeof(struct RESTART_TABLE) > rec_len) {
-+		err = -EINVAL;
-+		goto out;
-+	}
- 
- 	rt = Add2Ptr(lrh, t16);
- 	t32 = rec_len - t16;
-@@ -4457,6 +4465,10 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
- 	}
- 
- 	t16 = le16_to_cpu(lrh->redo_off);
-+	if (t16 + sizeof(struct RESTART_TABLE) > rec_len) {
-+		err = -EINVAL;
-+		goto out;
-+	}
- 
- 	rt = Add2Ptr(lrh, t16);
- 	oatbl_bytes = rec_len - t16;
 -- 
-2.34.1
+With Best Regards,
+Andy Shevchenko
+
 
