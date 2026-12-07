@@ -1,99 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796675057;
-	b=G7bwDiIftr6bfRCgI/DQ0erqeE+6ou0ZPcGHh85zeZxNEDSVW/6MTkUf/yrez5tmvrKw
-	 GSgVhLdgV+1cHmZP7bnVCY+L7A9NRGN8vyXKLjK886n+o7UUb/SpHwFVQFOjDZGaHRs1U
-	 dJoqb+8coEWxwisDvwZacbFJkW7i1yGJJBGW6uGM+sqCekDbHA0a+M7u2dhJB7ca4JQDo
-	 yfMM7NbaXmxj1KQO3wG+36C6wp4eeKph/D9nFvsWEetwhIrdRbS3HBgglL8nmZdOzdcMb
-	 BwCy1FyAocas9TpkCCBALsZg1g0xw1jZ+1O/s23RG/6GulcKBVUGTTnxRIomMmeBpKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675057;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796675095;
+	b=clbd1NdbZgIe9TIx85uDBJwt6aM7WC1FZapR2moX3qDwkOLVU0/hS9cwnTjsOozX2nAZ
+	 0BPmAaIxowzJTtz1hPcET++btX/Jk2QnxjN8XUPn0Wd8Mf3LVee/mSHD/uFsdTXqBP4v0
+	 W0RwUGMdDVBMn3Glt+bM5czzcSeK/MulHsQJi+b9KPqTCd1qfpQQq0UqYJOECvCQ4CT3H
+	 pnp179Nfa0Onl8ENWsH6YZdGRfozCS0yNOJfzQvSiG7bwBF4sUyyNI4nub6ybU11pUwxV
+	 xuaMhatqCO/ayYvH+S0RBri49oCsIwRgbnl7BOnFo+Bmqj1LlgBMFer7t5DqnlYzIvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675095;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=B9ZUZKBr+rbu/uxIQCDY2BqoapWJ9aF8vD4O+vIM+hI=;
-	b=i7sG96V3qKNdmrdboeNJAGuNM0sacbIKMQWhgfgCiwlSfwsNBwtmr4pzAfxLAVwQjHm0
-	 BXNjK2JZOxwErqxkktP4VlPN/B5wnEo8ovHW4kAB3IwzPdz/a9OW8/TYpoTHFJCBBQjoC
-	 8mNNHMRbRoWyKMXIs7zNWyxVA+NH43k6BldM1mFaJ22/wZa2e8cIv50b1Q6T/QDbJK+C8
-	 TpI8KZjQfcNf9QniLbOSpRTgTLH8zgZ7TnMYq0dHyj6Q/GR2AI+PIEg2KRJSXijxaVO5P
-	 fUFWFLplcP5ZWX2pxFYJJpFMJnE94hELzdFuXHeoLv2xiDYUF2nnd0hf38sK9p+aO8Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=G163AoQHGfs/gQ1x4cG/X782+TLqNOvZcho2REtU08o=;
+	b=W/YuOOSPkim898ayOOaup3MOOvR4lCa7XpGeTpxRZRxchN/GkO8Eveo9K+5pLlynE0GX
+	 ZSweMrlD81e2P3ggbGN4YwqnuXXACiKiD/m195wmNO4X6JMAfmlL4xKVSUqmymOWW4X7I
+	 PxHzSMEfP/yGI0REbr+CxbMqHLvTbj4qsFiNtbcWZD6P8sqjtTJ+4naQISEyKVkQ4VEaq
+	 Ob1r8+7Jh7TpGp/yeu50O655M6/XyhazfSn/qsxTJmKJhnjYJFXxy3OFfhJ1cYZSy4nPg
+	 lTssylmtw9jcJ5P1Sa/TaxfjPuizEwZrk+ZfkGWIuQ07Y4zSWqbZtyPiI4YIRKvhiyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HR91uCZh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zovw+8J6;
+	arc=none smtp.remote-ip=209.85.208.199
+Received: from mail-lj1-f199.google.com (mail-lj1-f199.google.com [209.85.208.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07035606A68D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:24:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07035606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5B5606A333
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:24:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B5B5606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HR91uCZh
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5336a723adso19062466b.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 12:24:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796675055; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Gxf1sPxpv77tQk5CLmdiRBLDsiuhCacd8iR7hAMbwKEALJoNF985k7HsYPq8EGXT6M
-         MpZIK5tcN8Ys4gV4w2CV85qWpIDW0d/s2LANwoX/tTTcMeSF0aYF21GhENlnv85Y4ik/
-         wCWYdvrKOn5nvmXkAHx1Ztenkw5PwAXyxS5dt0T0q1ZB1DrosECOwzLgX2B5X+dircJD
-         DhzfItkpmYJ0ydvufnOkYtDATb2yhyiVWKouFM2M5X/X13/l1nq5uJTW50TdlplQv1I7
-         uxA5wfn1BKVgtP+lfwSPH/fsri3dCYSuEniQGAeqlw4bcvgNszh1fHswJNOA/Cv0kVf3
-         WVKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=B9ZUZKBr+rbu/uxIQCDY2BqoapWJ9aF8vD4O+vIM+hI=;
-        fh=/yW21TgHLN6xNBSxGI76pJPkSKeR25ZjNiZQ6KP9I2E=;
-        b=WI8L7vxkCaPuCeUZzzMYw5SyknhBWw9GfL7g2RxeFaxWhq5uYhdZMFh2MFm0AfYIb3
-         qMGDSAVG01/nhPwjlXF+IWE3EFl+G4eAmd0DnArtpPwXsTRs3SgSkozZZJlD4X9CD9QO
-         jc+HHTdXs8bjKwFmq+LS52kEobGGjdjIjJeLkjMrD1u0RvWlMKlLHPrRl+0sbgSd3dD1
-         dabJPjMHxYTEiV/wF9i3Sf1rsOogMlgL3Jx5S+reDyRnEdXm7keeBFOAcD0vIb1f6NxJ
-         M7GJ7qLWwbr9wyxa45aVJkDulm8XPM5KzanDWgfzoOZcdX1iry9ND9xqmWqmlkIuFA8U
-         V6XA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zovw+8J6
+Received: by mail-lj1-f199.google.com with SMTP id 38308e7fff4ca-3acf056c220so18013081fa.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 12:24:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796675055; x=1797279855; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=B9ZUZKBr+rbu/uxIQCDY2BqoapWJ9aF8vD4O+vIM+hI=;
-        b=HR91uCZhsYWefb2FBI+14hmszM88CHJlaqqzTQ/05o8jfhl0bMzaL4Vacz3G2hhGCh
-         ptzDczhiVZjATXdW0q5oOBZyxWrS2oflNdf4a/XIPlgliyD+4vrb846dUBAuCDZlVY+b
-         TII7fvtl6SWtqiPFhVY4kcX+OOir81CpZsuruhIRPEGAOl3DmKjg2j4JlOngzOb2MfcM
-         LGTkmdWpg1dmxyRkA8UZ9vY9ISdNzA84ZHAwUkFqdXNH+t7lJ0QW6olDMGGVM+QtRjhD
-         NffTziVm/ZjBckWYWp7MLDjXM1bbIxyfIhWHPw65Gko8XRdXdcV8ffmur6gJFlRBVAxH
-         7FjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796675055; x=1797279855;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796675093; x=1797279893; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=B9ZUZKBr+rbu/uxIQCDY2BqoapWJ9aF8vD4O+vIM+hI=;
-        b=tJPE/0kmP7fFDNfZUK2vLvD7SvN++S/87c88PTBPQjttYtl7R2BjUv5EQPGCfdIjWx
-         8qfiA09iziOivAWN+XPkdqM9P+FlisZ8jZt7SRT2egSnlg+nsJurk1W7bdjEM/o1Q06/
-         IQABboiqiGWwuKNm3H0JXTuo1MUVdQS6dwgZfudFCGqe9HnWEcm7/ZgULtLfjcSMkOpI
-         Z6E3iBsTKIZK65u5u0rDv445GlYbCuDoWD6rfcQdo98JI3wEyWFSGx7zVp8fvVOULRMS
-         PNh4ceXr3HRR2lCi6LUpYS0Wws99w1+uei22Le3EtnKujjWgnUrmcf2rsIac/9i5KXLg
-         tfDA==
-X-Gm-Message-State: APuU4Z9ZsnJkH6NkpL8We4sfJDKbZTU8lzlrLyrP2jH0B6xEvjd8U/n9
-	BrFENzmuQEpBo9Zzi92Hqx+bFSd5MJszNSkznRty23KvQMasAxR9O/eqzok+TyHRvqlGBoQrYU8
-	0WigN7eo8genJ8hzoKyxvyTMqSQyqNg8QyXh28AR+
-X-Gm-Gg: AZFdTZfakH/KEORQLJ1u6lfFJBHkoBH2Zq2/vpH47RcT71exDqoOE+qCdIaV9rUTrU0
-	teDPEKyulPu1zUL40Kocka3etY2TT0fP5K0Jh9nmLO5QQUaNzyXXYpRr+tQ+wKaaQiYA0ea4a5y
-	zDGoNfllt1VYaUdY6wx2V9CiNTKZtVZPCjwVvzptdKK8o8NzFGbD9jUzJnVDhg8gWKow5dvEzv+
-	4bp93uV7ul2J5q9QR/EgLBGcZIiQ2NLxOwh/1oj9C3NZ84Aeu8RY4sGr4MY8K5AMRfBhx19c5Dz
-	RfGhaDI22vipTUMrdk/mQelcACx37u+Qt3VWELSIvQtlWeNm07s6Jub91cN18zO3hbGtQqjm39H
-	jE8OEGt980At4YtSKWY5PPlMEQYc1pzr0ibkd4yTZrIhpDzV4wwrj7qlPZnHjYYmI/um3KAU=
-X-Received: by 2002:a17:907:7b85:b0:c55:5de2:9e47 with SMTP id
- a640c23a62f3a-c555de2a000mr298375166b.22.1796675055025; Mon, 07 Dec 2026
- 12:24:15 -0800 (PST)
+        bh=G163AoQHGfs/gQ1x4cG/X782+TLqNOvZcho2REtU08o=;
+        b=Zovw+8J6DOMeXKQ97RtIbGP17DIbqSFctMKn0nscYrzSHHOuN4WOkF8TGe/twHvjIC
+         OrH7wqd1COCcUq4BGIH9Y6Fydm1Y83aDwzcbaQnvFTK+JLX35pl40Wgy7x+VwxWbEQ1o
+         NweGnv9rhWpM8nQHIT/ApPVpfZ0KUsgEGqYfUcpXa8c6pU6wQNqdUaDlLKdwpUMy8DW8
+         ltT0zFntHw1qLXi2dZuGYm81l8rgomLMEZUWNTTRuGmP0ZHF831VgVxVU1nD+UPw4eof
+         WyaSn3Ji05jX5VQlgOSgXLPVC5yFXSC9lkFqT9Sswz6Dmsg5r/gCvAQsbsugg02HhKnH
+         KMwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796675093; x=1797279893;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G163AoQHGfs/gQ1x4cG/X782+TLqNOvZcho2REtU08o=;
+        b=ftbEDwN/WZsRNOk+xRhOsg0+IwQ3zRwAvTZSHDCNQdq0qUxoi2ggQLpTzuJpZvGRwJ
+         VH3jQhy8wV6JqV2E9N5x25h48ka8fKCA7Kc9vQzW4BusExWU65X71ljYYu7//bOBn9lC
+         vfVddL5s6pHjmsDrbxsfpWogtkaBiWQbn4fUoRojUKUxPWvOrdABZ5Xej7EvcyU+fYvK
+         s6HGpydnKXBbID0WAhg/cxsgMrbgGZhsw9F5zO38WybQbfQUPs9Q8MfP6+k85ZJdCkf+
+         UdHsfACS3UuLS9gRDk6STZxA9aYjb/QLjIJP1hlBmh4SUAx+zkn7BGsNgj6pONh6nanW
+         LydQ==
+X-Forwarded-Encrypted: i=1; AL+hErHSIWptGHfFsHsHcXvBT/jr6bqUFHI/XY4WLWcXoBoyxHbRYoe4wjf3T5yH4xSnLAggKe7SxWb+L2svsxo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaOiEPWCSt6RTeefav1/LnrVjUo95uW/zj7e7FIcABkREF4Mlh
+	he1Z6VQY8EQU+nP3tN58lWSy7g2es7yCHgPTL4fkNFW5aKdOcifMzTBNtQmJ5LgfEGLTPGl549+
+	exvvDBdPngA==
+X-Received: from lfru12.prod.google.com ([2002:a05:6512:20cc:b0:5c3:a740:a9dc])
+ (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:3c95:b0:5c3:a4ef:df16
+ with SMTP id 2adb3069b0e04-5c3a4efe64amr758089e87.11.1796675093526; Mon, 07
+ Dec 2026 12:24:53 -0800 (PST)
+Date: Mon,  7 Dec 2026 20:24:48 +0000
+In-Reply-To: <axbGs0ZZAqMAOyba@tzungbi-laptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,26 +78,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <878q22kmqz.ffs@fw13>
-In-Reply-To: <878q22kmqz.ffs@fw13>
-From: Samuel Wu <wusamuel@google.com>
-Date: Mon, 7 Dec 2026 12:24:04 -0800
-X-Gm-Features: Aa3M54qfTZ70cFkb3j9uu7cHmh5qhooequzvY3ZSho8m9MlsT2YJ1UfxmNot45c
-Message-ID: <CAG2Kctqay9JePOsHGtb=OuseH=EZPYLp2FbLUuicLactrti-EQ@mail.gmail.com>
-Subject: Re: alarmtimer: Do not build PM code if CONFIG_SUSPEND=n
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, John Stultz <jstultz@google.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	Igor Velkov <iav@iav.lv>
+Mime-Version: 1.0
+References: <20261130201635.3600292-1-dbalint@google.com> <20261130201635.3600292-2-dbalint@google.com>
+ <axbGs0ZZAqMAOyba@tzungbi-laptop>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261207202448.2750422-1-dbalint@google.com>
+Subject: Re: [PATCH v3 1/2] iio: adc: add cros_ec_pwrmon driver
+From: Daniel Balint <dbalint@google.com>
+To: Tzung-Bi Shih <tzungbi@kernel.org>
+Cc: Daniel Balint <dbalint@google.com>, Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
+	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, linux-iio@vger.kernel.org, 
+	chrome-platform@lists.linux.dev, mfd@lists.linux.dev, 
+	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 6, 2026 at 3:33=E2=80=AFPM Thomas Gleixner <tglx@kernel.org> wr=
-ote:
->
-> The alarmtimer platform driver/device is only required when CONFIG_SUSPEN=
-D
-> is enabled. Otherwise it's just useless ballast for no value.
+On Mon, Dec 07, 2026 at 10:46:11PM +0800, Tzung-Bi Shih wrote:
+> More of an architectural question: why does this have to rely on MKBP
+> events to retrieve the data?  Couldn't the EC gather the data and return
+> it in a synchronous host command response?
 
-Reviewed-by: Samuel Wu <wusamuel@google.com>
+Hi Tzung-Bi,
+
+Thanks for the review!
+
+Asynchronous delivery via MKBP is mandated by the existing EC power
+monitoring interface (synced in commit b57af7f8d194 ("platform/chrome:
+cros_ec: Sync host command header with EC")). During the architectural
+review of the EC power monitoring subsystem, it was a specific
+requirement from EC firmware owners that the EC has to avoid returning
+all rails synchronously from the host command handler for latency
+reasons: after EC_PWRMON_LATCH refreshes the power accumulators,
+reading back up to 64 channels across multiple ADCs over I2C takes
+non-trivial time and would block the EC host-command task, risking
+host-command timeouts and stalling unrelated EC requests. Returning
+immediately from EC_PWRMON_LATCH lets the EC sample/read the latched
+rails asynchronously and emit each channel via MKBP.
+
+Since this protocol is already fixed on the EC side, the driver collects
+the async MKBP events triggered by EC_PWRMON_LATCH.
+
+> `accumulated_energy` is never reset to 0.  Is it intended?
+
+It is intentional. It exposes a free-running cumulative energy counter
+in microjoules since probe, matching standard IIO_ENERGY accumulator
+semantics. This is what userspace expects as it computes deltas between
+consecutive timestamped buffer frames. I can add a brief comment in v4
+about this.
+
+> Consider using `mul_u64_u64_div_u64()` to avoid any potential overflow in
+> the multiplication.
+
+Switching to mul_u64_u64_div_u64() in v4.
+
+> `st->lock` looks redundant:
+> - This handler runs in a threaded IRQ, so it won't be called concurrently.
+> - `cros_ec_pwrmon_stop()` is called via devm after IIO resources have been
+>   cleaned up (LIFO), so it cannot race with this handler either.
+
+Good catch. Dropping redundant st->lock in v4.
+
+Thanks,
+Daniel
