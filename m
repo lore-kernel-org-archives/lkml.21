@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609986;
-	b=jPEqh8WjWsMe3MmSU8NcrYDJgqP5+ferQ5ecDRNZ+YSK6FWBKX+3Y1wml6qihk37oacF
-	 J8dLIAgibyxPWWzRCmvvxs9bzAxj27uiSLnh0/g6w00bxOFoIR/sNJMqEf4xc6lTHUxah
-	 qTbwfy3BDp7Hhri1A0GwMbx28xJSFus66ak/BdTgucwKV9HAW76bAPqfwG2WDJizuJ1TM
-	 wJyEPNOjhEgvyyZpfhuKMwcyZeq9PdRBqha2wCXeCr/PQa+lQtW/c62TCaW2JmmxA+7Uy
-	 IwiW5m9Is3PrLLHOKqilI6RhyRNDcgig7SsENtokIXEr2rYTom2Up9esyjw2xe4AwgQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609986;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=rIYrNbfX6fy9by/vyfWuoMcTbeK6Nt4Bl+GRHXl8v/8=;
-	b=oPjUO+WCY9MRV92wGC1mwIpemKRzzJffvYbdmFg9tqqg2hsbjUKp0k35EANOwHTmbvRm
-	 WSWEh/evQJBDruaCxHivvA4FAQg5xqPL+WodnreFE+KDaiqmtlq+TBkAa2aRz0gHzk0Z0
-	 y0lZIU/10XjvxdF1SXiTB8aahFylC3EV32Sp81CtaDvGn1OGb7fYJ8ELaAYRua02/MIKi
-	 MFi8+XQibrb3ioOidjeILuVf9mJGOEtMNCdb8CSfDerkePpiM9ZSXn9v/9QJ+iCjN5b6Z
-	 +yjquakr43Lk34vtZ6WBAQziDcVI6Zb12hDZMABO+MB34wPhoy9DjURM4r86341GDCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBaZs09F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796610020;
+	b=Oy9D+vj9LJU5EiOuH3wTNfdAx4Z2S0FbxAvCt6CK+x5uyZo+Hb+MTC7bwzAYEAc6XHf/
+	 5W12GENULmh8UFW11GibMdc61eUzTdUgA+Vhh9+BXnOsfny2XBrfcQdBQn+nwf67aLSut
+	 iMD69DDW2E6Zjg+/urEZjN20prBouv+BehvC4N9prqUi6XSnBNptGn6LIYVd74CcqJkSf
+	 rstXPaxq/y9CkH2GBr2l461dMZOGoEm/uvEXZh62XQExRn9Kx8jJ4OKLmbeWbvuxJ3C1f
+	 DlIMIhVbpub9dpbkdgul9MkHkLSRVcabDwPEEU20qKl+4aSQHk4OriVg0M7LIydfiWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610020;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
+	b=j9+5lRiPmRzxK5QC+VqhC2hJ4X6oTBGe7p59gF8OIK4YQNG5vZtZ8NqBTGdPtcxIFz/D
+	 GYNyqip7qzJv5r4d86PgLMNvS+L3tEJoNuJbCwncvEFQSvlVKvShx1GiuM/aH9/As9YCY
+	 lgI4nQwIA/so8/sYmY6ReWk8xAu0u4uH2F0f0EFoKaGC3JfJcZrokxZiBLSUa+iB3uidj
+	 fI61fZ41CeXhgsTHGy1tW7Axu6jOsQTJRazDKRZn2MM80q98oR6DPKK77wduqKHPnjyvM
+	 Y6HSYwhArTWUpXIm+cJLkhAb7PCmYb/einawpO4xWBUEClvC8hkMqqXA3SrX41oDu8A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=NnWUXA7q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
+Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E8A606A31F;
-	Mon,  7 Dec 2026 02:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E945606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:20:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E945606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBaZs09F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404A91F00936;
-	Mon,  7 Dec 2026 02:19:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796609986;
-	bh=rIYrNbfX6fy9by/vyfWuoMcTbeK6Nt4Bl+GRHXl8v/8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dBaZs09FrMYB9KejjGB78CwMGa5ojIc5Klq4Vv67unGk1BgzNWkD1Qr6JhFsJNzSS
-	 Qni5wOaVy0pNSFy+V16szzYkZ0opdTx2zSUaifG+3W/A3fL0i6NhJu/cEVCGavmeSy
-	 enZYvLi8V3cftjuxH7ysRc4Ns9zm8xaffc2DAQI0VTbKfcEHFx+l66GZN6xPjd+VyM
-	 qdWa0mx9AkFCdYKj96YVRjuzfHeeZJ6e+n3Tm6x6EHnLlPEoFMx8fIr9zRvms8SGev
-	 +9LZ7B0J4VoVX5ApojOH7+hdulbj0yByYub412QegrPRpdQ77gFua8QiOHCJ5W426E
-	 ljtLE8uXgaaRg==
-Message-ID: <bc3931e87d14861907f3bf92a863d356cb8aeb7d.camel@kernel.org>
-Subject: Re: [PATCH net v8] net/rds: check the loopback address directly
-From: Allison Henderson <achender@kernel.org>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 06 Dec 2026 19:19:45 -0700
-In-Reply-To: <20261204103955.790-1-chenaibing@cmss.chinamobile.com>
-References: <20261204103955.790-1-chenaibing@cmss.chinamobile.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=NnWUXA7q
+Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-703be215729so1147398eaf.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:20:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796610018; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JNKWNdFPzwlyQU7SZ61MltDJTFBqcWMBNWkp5v54RaiLjsdVbEzFvyRwkKBlWhgxO3
+         gbN5Mnjr7oB1+NQ/emJdoiiRW4M6DL9hz6hl+oBhQzNAYvcEmRUV2SB1nuE4plDdu4o/
+         +UVRNEqngrtvnZBZzGNBsf/MzYMJ28ktcb5XYMVi3r5YdTZmuxo2Fgzm/5A4jqAJ/bdr
+         DjzOJmqMUD2kWvQwj3AyJT0I6jOV35PGERt5PoqG7tsuhH4bqH3NVZfDK2EPkoY7+Ogw
+         lYzzEL9Qq2r7j0mjAVsAYBIzavCAJJfLs4t+yV8cfYLQSJzD8h8vA0tHJoI/7fdqInEs
+         lxBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
+        fh=xVyrC5ASfFSwey78ufebTECZbsYAppY9erJTA8pxLfU=;
+        b=UVWxoJV0G57nsNNPQDplvIVVfw07kbpnJ3TLwMZ9K6R+R8HZfGIfaO4uaNTKkAw0CL
+         nMAlWA4fpJrieYJYV58V1ANH46gS/slVpoP1If7G4pgxNd+ER7keaCkIvY5LbfSPXSlt
+         +TOmhWyO/epr1oTesJgirDj4nmBbrZxNYme4q1OTjOIzCPS3mtNNTF6Hn869/2ZDLCrM
+         y2qpYAjLYWuNOkN+75lSo8hSnl5zqFspE752M2MRDXao0BahfbUM4tRHwQnFS3FAFt7p
+         b22luIm/jvbafQFl2UgYuaEj17a5rz+NP9x+5lC/WfUzyhkmmQTq+kWYdZW4BuoAfK2d
+         +Dqg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796610018; x=1797214818; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
+        b=NnWUXA7qQKHZkfxf/qMIrvjpjXRAbYRM/M+MPg1d/t1YH6cS9fvzAr4M231nV1EiRU
+         VJFDDZK0VVSUQxOamueix9K/vyUxyN0xhs5AQO5o6ZeR1WgdsG8hYYo6pWchLK91o3Cm
+         ULUhqCsh2dvfeQIbSWAU+97VW+87WSWuyEYfgjcYvDH+vZpcxh43e1+TMvNTStVz0+Gd
+         sm0FvmuVSZb5La1CW0WAKcA0AAFqCtDkF4MntDqcN4JaqInBFV1SptPfdee4cNrrzvku
+         5DWJS4NH0g4baHLs6n4vjuIadJZGwfV5oLySh7VYQI5FSdsf7nYZ7/VlehYbem8Fg/Xj
+         SLAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796610018; x=1797214818;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
+        b=luqdnQQQPvN4vmyHPTVBie40sJoAmQ0U6X7zqYugSKd9yMb5GW3lasdrUZ4LHX+8nR
+         oMePhU6Cm7yR1PxmJcVbOjmJMNKs4+D3VY7FE6+KglYsQWiN/r8h3dn+3xCXaGLaLFbE
+         cNUWYfj4BjapEm5IRe9JNHwED7jYBH2+/frsi9aUbMzQ4gWITkagB8inIphnVtp4Hqeb
+         Rn8ue+57cTw9Nda2auqupz+ASVrz724uJUIx/lUx7CgsRebBLlOAL5+4CyTdO0oNnemQ
+         1GrL/pzXH2f7HKKF/yhaeeIHWV8TfNuaoWvH+ztQzj8+WD31jVbwHclal1M+vLE5tvmh
+         ZpUg==
+X-Forwarded-Encrypted: i=1; AL+hErFc6knMcou1f8lq3LUHfSeD6Uuc3l6MTlEMsMeMfPYpJAbkqpuyln9j77oFRoylr7uJGxU0mVqCt4mvkg8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9u7x+SDlyLDbQcVSpm4cZ0NhOAkDjuOdHHkernrQ/7aH7q0YfI
+	uMjMxYBWk4cskT8svIT2u3u6KPNtNK4MVXy+tROb+PbGzaW0PwJiwNt45o31/0+PMse+Sm7+TRt
+	QkUKV2vwo5T1Up25VVLMogtoN0bzKf4Y4rHUkb9rQdQ==
+X-Gm-Gg: AZFdTZfzKHud117p2xrDyhHV+r7flS+SFH+Jzf9qMlvcip6zh19uwwwb2Ivo0NUioG/
+	JZn2Ti5CjA4f+nNSmefPuKWN+tIEp+8k/M71o7r61uHrNzfzL0PPIv0OdgpplKBeyDQDnecygX8
+	287RzfHaJi+DmEl51aIxKB9UwowZBd4iGvC/97R1BmPpxfFQXMZmQ5Pn7OYuzNdo3BXHG0usbyp
+	da1D7xWnTRUKQ1kyu3EKxsUJB7uyzFqQldovFkNCJor4aS+6k8PPR58YhQiHIHDtRUZeLI//5Nb
+	Cl/t9OWS5uYFz6atuAlkx+1s0u5V2ayWlCzFm7jQByGLGRrAX8ncb4SFyptUw6MXy07nH2zyqU6
+	3kRLQnIygv9hJORURthtBMfIZPYOvmYF0DjREsNE=
+X-Received: by 2002:a05:6820:821:b0:71b:79df:90c with SMTP id
+ 006d021491bc7-71bf20a3726mr7149571eaf.79.1796610018195; Sun, 06 Dec 2026
+ 18:20:18 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,155 +104,431 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
+ <20261204085859.42277-3-cuiyunhui@bytedance.com> <20261204100934.41d214ff@pumpkin>
+In-Reply-To: <20261204100934.41d214ff@pumpkin>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Mon, 7 Dec 2026 10:20:06 +0800
+X-Gm-Features: Aa3M54p68VILgoO9QnsB9po3ggMmNF4TNh7-jftxQAvrBmCLmfl_zx09HEHt5xA
+Message-ID: <CAEEQ3w=+mRwnqw+grEvzJe_WVoF7uG_4w67Hy35eBFTz4MBCDA@mail.gmail.com>
+Subject: Re: [External] Re: [PATCH v12 02/10] riscv: add infrastructure for
+ preemptible this_cpu operations
+To: David Laight <david.laight.linux@gmail.com>
+Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, 
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, 
+	yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, 
+	ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, 
+	puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, 
+	jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, 
+	thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, 
+	rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, 
+	debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, 
+	menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, 
+	atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, 
+	nathan@kernel.org, nick.desaulniers+lkml@gmail.com, morbo@google.com, 
+	justinstitt@google.com, qingfang.deng@siflower.com.cn, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, bpf@vger.kernel.org, linux-arch@vger.kernel.org, 
+	llvm@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Aibing,
+Hi David,
 
-Thanks for sticking with this all the way through v8!  The code looks good
-to me, and it builds and tests cleanly.  The sashiko review only found low
-level text nits this time, but a few of them are worth fixing:
+On Fri, Dec 4, 2026 at 6:09=E2=80=AFPM David Laight
+<david.laight.linux@gmail.com> wrote:
+>
+> On Fri,  4 Dec 2026 16:58:50 +0800
+> Yunhui Cui <cuiyunhui@bytedance.com> wrote:
+>
+> > Generic this_cpu operations disable preemption or local interrupts to
+> > keep per-CPU accesses on the current CPU. Provide infrastructure for
+> > RISC-V operations to remain preemptible.
+> >
+> > Track the registers used for per-CPU address generation so exception
+> > return can repair an interrupted operation after CPU migration.
+> >
+> > Preserve this state across exception handlers so handlers can use
+> > per-CPU operations independently. Make the entry/exit protocol availabl=
+e
+> > to NMI-like paths, including SBI Supervisor Software Events.
+> >
+> > Suggested-by: David Laight <david.laight.linux@gmail.com>
+> > Link: https://lore.kernel.org/r/20261108213254.67805ef0@pumpkin
+> > Suggested-by: Jisheng Zhang <jszhang@kernel.org>
+> > Link: https://lore.kernel.org/r/avG07pmpcLGkq5i-@xhacker
+> > Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+> > ---
+> >  arch/riscv/include/asm/asm.h         | 21 ++++++++++++
+> >  arch/riscv/include/asm/percpu.h      | 50 +++++++++++++++++++++++++++-
+> >  arch/riscv/include/asm/ptrace.h      | 26 +++++++++++++++
+> >  arch/riscv/include/asm/thread_info.h |  3 ++
+> >  arch/riscv/kernel/Makefile           |  6 ++++
+> >  arch/riscv/kernel/asm-offsets.c      |  4 +++
+> >  arch/riscv/kernel/entry-common.c     | 30 +++++++++++++++++
+> >  arch/riscv/kernel/entry.S            | 17 ++++++++++
+> >  arch/riscv/mm/extable.c              | 18 ----------
+> >  9 files changed, 156 insertions(+), 19 deletions(-)
+> >  create mode 100644 arch/riscv/kernel/entry-common.c
+> >
+> > diff --git a/arch/riscv/include/asm/asm.h b/arch/riscv/include/asm/asm.=
+h
+> > index 06ac38f733b0a..6515adb29dc60 100644
+> > --- a/arch/riscv/include/asm/asm.h
+> > +++ b/arch/riscv/include/asm/asm.h
+> > @@ -81,6 +81,27 @@
+> >
+> >  /* Common assembly source macros */
+> >
+> > +#ifdef CONFIG_SMP
+> > +/*
+> > + * Save and clear the active per-CPU GPR state on exception entry. Ent=
+ry
+> > + * paths which bypass handle_exception, such as SBI Supervisor Softwar=
+e
+> > + * Events (SSE), must pair this with pcpu_gprs_exit around their handl=
+ers.
+> > + */
+> > +.macro pcpu_gprs_entry tsk regs tmp
+> > +     lhu \tmp, TASK_TI_PCPU_GPRS(\tsk)
+> > +     REG_S \tmp, PT_PCPU_GPRS(\regs)
+> > +     sh zero, TASK_TI_PCPU_GPRS(\tsk)
+> > +.endm
+> > +
+> > +/*
+> > + * Restore the saved state before resuming the interrupted context. tm=
+p must
+> > + * contain PT_PCPU_GPRS from the interrupted frame.
+> > + */
+> > +.macro pcpu_gprs_exit tsk tmp
+> > +     sh \tmp, TASK_TI_PCPU_GPRS(\tsk)
+> > +.endm
+> > +#endif
+> > +
+> >  /*
+> >   * NOP sequence
+> >   */
+> > diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/p=
+ercpu.h
+> > index bbb88a42b48f8..4d88c6830a7e5 100644
+> > --- a/arch/riscv/include/asm/percpu.h
+> > +++ b/arch/riscv/include/asm/percpu.h
+> > @@ -3,13 +3,61 @@
+> >  #ifndef __ASM_PERCPU_H
+> >  #define __ASM_PERCPU_H
+> >
+> > +#include <linux/bits.h>
+> > +#include <linux/stringify.h>
+> >  #include <linux/thread_info.h>
+> >
+> > +#include <asm/asm.h>
+> >  #include <asm/current.h>
+> > +#include <asm/gpr-num.h>
+> >
+> >  #ifdef CONFIG_SMP
+> >  #define __my_cpu_offset (((struct thread_info *)current)->pcpu_offset)
+> > -#endif
+> > +
+> > +#define PCPU_GPR_PCP_SHIFT   0
+> > +#define PCPU_GPR_PCP         GENMASK(4, 0)
+> > +#define PCPU_GPR_OFF_SHIFT   5
+> > +#define PCPU_GPR_OFF         GENMASK(9, 5)
+> > +#define PCPU_GPR_ADDR_SHIFT  10
+> > +#define PCPU_GPR_ADDR                GENMASK(14, 10)
+> > +
+> > +#define __PCPU_GPR_NUM(gpr)  ".L__gpr_num_%[" __stringify(gpr) "]"
+> > +
+> > +#define __PCPU_GPRS_VALUE                                            \
+> > +     "("                                                             \
+> > +             "(.L__pcpu_gpr_pcp << " __stringify(PCPU_GPR_PCP_SHIFT) "=
+) | " \
+> > +             "(.L__pcpu_gpr_off << " __stringify(PCPU_GPR_OFF_SHIFT) "=
+) | " \
+> > +             "(.L__pcpu_gpr_addr << " __stringify(PCPU_GPR_ADDR_SHIFT)=
+ ")" \
+> > +     ")"
+> > +
+> > +#define __PCPU_GPRS_ASSERT_DISTINCT(pcp, off, addr)                  \
+> > +     ".set .L__pcpu_gpr_pcp, " __PCPU_GPR_NUM(pcp) "\n" \
+> > +     ".set .L__pcpu_gpr_off, " __PCPU_GPR_NUM(off) "\n" \
+> > +     ".set .L__pcpu_gpr_addr, " __PCPU_GPR_NUM(addr) "\n" \
+> > +     ".if ((.L__pcpu_gpr_pcp =3D=3D .L__pcpu_gpr_off) || " \
+> > +           "(.L__pcpu_gpr_pcp =3D=3D .L__pcpu_gpr_addr) || " \
+> > +           "(.L__pcpu_gpr_off =3D=3D .L__pcpu_gpr_addr))\n" \
+> > +     ".error \"PCPU GPRs overlap\"\n" \
+> > +     ".endif\n"
+> > +
+> > +/*
+> > + * Mark a region where the per-CPU offset and address registers may ne=
+ed to
+> > + * be rewritten by exception return after migration.  The three regist=
+ers
+> > + * must remain distinct for the whole region.
+> > + */
+> > +#define __PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)         \
+> > +     __DEFINE_ASM_GPR_NUMS                                           \
+> > +     __PCPU_GPRS_ASSERT_DISTINCT(pcp, off, addr)                     \
+> > +     "li %[" __stringify(off) "], " __PCPU_GPRS_VALUE "\n"   \
+> > +     "sh %[" __stringify(off) "], %[" __stringify(gprs) "]\n"        \
+> > +     REG_L " %[" __stringify(off) "], %[" __stringify(pcpu_offset) "]\=
+n" \
+> > +     "add %[" __stringify(addr) "], %[" __stringify(pcp) "], "       \
+> > +          "%[" __stringify(off) "]\n"
+> > +
+> > +#define __PCPU_GPRS_END(gprs)                                         =
+       \
+> > +     "sh zero, %[" __stringify(gprs) "]\n"
+> > +
+> > +#endif /* CONFIG_SMP */
+> >
+> >  #include <asm-generic/percpu.h>
+> >
+> > diff --git a/arch/riscv/include/asm/ptrace.h b/arch/riscv/include/asm/p=
+trace.h
+> > index addc8188152f7..338612cb5d28d 100644
+> > --- a/arch/riscv/include/asm/ptrace.h
+> > +++ b/arch/riscv/include/asm/ptrace.h
+> > @@ -53,6 +53,10 @@ struct pt_regs {
+> >       unsigned long cause;
+> >       /* a0 value before the syscall */
+> >       unsigned long orig_a0;
+> > +#ifdef CONFIG_SMP
+> > +     /* Active preemptible per-CPU operation, if any. */
+> > +     unsigned long pcpu_gprs;
+> > +#endif
+> >  };
+> >
+> >  #define PTRACE_SYSEMU                        0x1f
+> > @@ -145,6 +149,28 @@ static inline unsigned long regs_get_register(stru=
+ct pt_regs *regs,
+> >       return *(unsigned long *)((unsigned long)regs + offset);
+> >  }
+> >
+> > +static __always_inline unsigned long
+> > +regs_get_gpr(struct pt_regs *regs, unsigned int offset)
+> > +{
+> > +     if (unlikely_notrace(!offset || offset > MAX_REG_OFFSET))
+> > +             return 0;
+> > +
+> > +     return *(unsigned long *)((unsigned long)regs + offset);
+> > +}
+> > +
+> > +static __always_inline void regs_set_gpr(struct pt_regs *regs,
+> > +                                      unsigned int offset, unsigned lo=
+ng val)
+> > +{
+> > +     if (unlikely_notrace(!offset || offset > MAX_REG_OFFSET))
+> > +             return;
+> > +
+> > +     *(unsigned long *)((unsigned long)regs + offset) =3D val;
+> > +}
+> > +
+> > +#ifdef CONFIG_SMP
+> > +void noinstr riscv_pcpu_regs_fixup(struct pt_regs *regs);
+> > +#endif
+> > +
+> >  /**
+> >   * regs_get_kernel_argument() - get Nth function argument in kernel
+> >   * @regs:       pt_regs of that context
+> > diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/=
+asm/thread_info.h
+> > index 523e95c1eedb8..4a123d40fbf4d 100644
+> > --- a/arch/riscv/include/asm/thread_info.h
+> > +++ b/arch/riscv/include/asm/thread_info.h
+> > @@ -79,6 +79,9 @@ struct thread_info {
+> >  #ifdef CONFIG_RISCV_USER_CFI
+> >       struct cfi_state        user_cfi_state;
+> >  #endif
+> > +#ifdef CONFIG_SMP
+> > +     unsigned short          pcpu_gprs;
+> > +#endif
+>
+> While the value is only 16 bits, making this 'short' starts looking like
+> a 'recipe for disaster', especially since the field name is the same as
+> 64bit fields in other structures and the local variables are 'long'
+> not even 'int'.
+> It isn't as though you've dropped into some padding.
 
-On Fri, 2026-12-04 at 18:39 +0800, Aibing Chen wrote:
-> __rds_conn_create() decides whether a connection is loopback by calling
-> rds_trans_get_preferred() with the destination address.  That runs from
-> the rdma_cm handler path, where cma_ib_req_handler() already holds
-> rdma_cm's handler_mutex, so the check either takes that mutex again
-> through the IB transport's ->laddr_check()/rdma_destroy_id() or holds
-> rds_trans_sem under it, which lockdep reports as circular or recursive
-> locking once a connection is established.
+Okay. In v13, I'll use unsigned long for pcpu_gprs with matching assembly
+accesses, and place it next to pcpu_offset in the first cacheline.
 
-The handler's mutex is never taken again.  rdma_destroy_id() locks the
-probe id's own handler_mutex, a different instance of the same lock
-class. So, the above message should be revised. Something like:
+Thanks,
+Yunhui
 
-rdma_destroy_id() there locks the probe id's own handler_mutex, a
-different instance of the lock class the handler already holds, and
-rds_trans_sem ends up taken under handler_mutex.  Lockdep reports these
-as recursive and circular locking, but neither is a real deadlock since
-the probe id is private.
-
->=20
-> All the decision needs is whether the destination is a local address, so
-> check that directly instead of probing every transport: compare against
-> the loopback network for IPv4-mapped addresses, inet_addr_type() for
-> IPv4 and ipv6_chk_addr() for IPv6.
->=20
-> This is the same answer rds_tcp_laddr_check() gives, without taking any
-> transport lock in the rdma_cm handler context.
->=20
-> Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dccdb5058c3df2d94811c
-> Suggested-by: Allison Henderson <achender@kernel.org>
-> Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c12504=
-7.camel@kernel.org/
-> Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
-> ---
-> Note for stable: this uses ipv6_chk_addr(), so stable trees where IPv6
-> can be built as a module need "depends on IPV6 || !IPV6" on CONFIG_RDS.
-> ---
->  net/rds/connection.c | 42 ++++++++++++++++++++++++++++++++++++++----
->  1 file changed, 38 insertions(+), 4 deletions(-)
->=20
-> diff --git a/net/rds/connection.c b/net/rds/connection.c
-> index c752a8623..e4143907f 100644
-> --- a/net/rds/connection.c
-> +++ b/net/rds/connection.c
-> @@ -35,6 +35,7 @@
->  #include <linux/slab.h>
->  #include <linux/export.h>
->  #include <net/ipv6.h>
-> +#include <net/route.h>
->  #include <net/inet6_hashtables.h>
->  #include <net/addrconf.h>
-> =20
-> @@ -169,6 +170,42 @@ static void __rds_conn_path_init(struct rds_connecti=
-on *conn,
->   * For now they are not garbage collected once they're created.  They
->   * are torn down as the module is removed, if ever.
->   */
-> +/*
-> + * Check whether addr is a local address without going through the
-> + * transports: this runs from the rdma_cm handler path, where asking a
-> + * transport's ->laddr_check() would take rdma_cm's handler_mutex again
-> + * or call into RDS transports under rds_trans_sem.
-
-Same nit here about the mutex verbiage that the commit message had. =C2=A0
-
-Also, the new helpers ended up between __rds_conn_create() and its header
-comment, so the two comments now run together.  Please move the helpers abo=
-ve
-the "There is only every one 'conn'" comment so that the original comment f=
-or=20
-__rds_conn_create stays with that function.
-
-> + */
-> +static bool rds_conn_addr_is_local(struct net *net,
-> +				   const struct in6_addr *addr, int dev_if)
-> +{
-> +	bool ret =3D false;
-> +
-> +	if (ipv6_addr_v4mapped(addr)) {
-> +		if (*(u8 *)&addr->s6_addr32[3] =3D=3D IN_LOOPBACKNET)
-
-Optional, but since this is a new helper, ipv4_is_loopback(
-addr->s6_addr32[3]) reads easier than the cast and keeps sparse happy.
-
-> +			return true;
-> +		return inet_addr_type(net, addr->s6_addr32[3]) =3D=3D RTN_LOCAL;
-> +	}
-> +
-> +	if (ipv6_addr_loopback(addr))
-> +		return true;
-> +
-> +#if IS_ENABLED(CONFIG_IPV6)
-> +	if (ipv6_mod_enabled()) {
-> +		struct net_device *dev =3D NULL;
-> +
-> +		rcu_read_lock();
-> +		if (dev_if)
-> +			dev =3D dev_get_by_index_rcu(net, dev_if);
-> +		if (!dev_if || dev)
-> +			ret =3D ipv6_chk_addr(net, addr, dev, 0);
-> +		rcu_read_unlock();
-> +	}
-> +#endif
-> +
-> +	return ret;
-> +}
-> +
->  static struct rds_connection *__rds_conn_create(struct net *net,
->  						const struct in6_addr *laddr,
->  						const struct in6_addr *faddr,
-> @@ -179,7 +216,6 @@ static struct rds_connection *__rds_conn_create(struc=
-t net *net,
->  {
->  	struct rds_connection *conn, *parent =3D NULL;
->  	struct hlist_head *head =3D rds_conn_bucket(laddr, faddr);
-> -	struct rds_transport *loop_trans;
->  	struct rds_conn_path *free_cp =3D NULL;
->  	unsigned long flags;
->  	int ret, i;
-> @@ -249,9 +285,7 @@ static struct rds_connection *__rds_conn_create(struc=
-t net *net,
->  	 * can bind to the destination address then we'd rather the messages
->  	 * flow through loopback rather than either transport.
->  	 */
-This comment no longer matches the check.  Something like "If the
-destination address is local then we'd rather the messages flow through
-loopback rather than either transport." would fit.
-
-> -	loop_trans =3D rds_trans_get_preferred(net, faddr, conn->c_dev_if);
-> -	if (loop_trans) {
-> -		rds_trans_put(loop_trans);
-> +	if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
->  		conn->c_loopback =3D 1;
->  		if (trans->t_prefer_loopback) {
->  			if (likely(is_outgoing)) {
->=20
->=20
-With those changes, feel free to add:
-Reviewed-by: Allison Henderson <achender@kernel.org>
-
-Thanks for working through this!
-Allison
+>
+> David
+>
+> >  };
+> >
+> >  #ifdef CONFIG_SHADOW_CALL_STACK
+> > diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
+> > index f54c336bf547c..1f0639d807f1a 100644
+> > --- a/arch/riscv/kernel/Makefile
+> > +++ b/arch/riscv/kernel/Makefile
+> > @@ -3,6 +3,11 @@
+> >  # Makefile for the RISC-V Linux kernel
+> >  #
+> >
+> > +KASAN_SANITIZE_entry-common.o :=3D n
+> > +UBSAN_SANITIZE_entry-common.o :=3D n
+> > +KCOV_INSTRUMENT_entry-common.o :=3D n
+> > +CFLAGS_entry-common.o +=3D -DDISABLE_BRANCH_PROFILING
+> > +
+> >  CFLAGS_syscall_table.o       +=3D $(call cc-disable-warning, override-=
+init)
+> >  CFLAGS_compat_syscall_table.o +=3D $(call cc-disable-warning, override=
+-init)
+> >
+> > @@ -52,6 +57,7 @@ obj-y       +=3D alternative.o
+> >  obj-y        +=3D cpu.o
+> >  obj-y        +=3D cpufeature.o
+> >  obj-y        +=3D entry.o
+> > +obj-$(CONFIG_SMP) +=3D entry-common.o
+> >  obj-y        +=3D irq.o
+> >  obj-y        +=3D process.o
+> >  obj-y        +=3D ptrace.o
+> > diff --git a/arch/riscv/kernel/asm-offsets.c b/arch/riscv/kernel/asm-of=
+fsets.c
+> > index 50fdfe75eaf78..9cfd0ee8e6316 100644
+> > --- a/arch/riscv/kernel/asm-offsets.c
+> > +++ b/arch/riscv/kernel/asm-offsets.c
+> > @@ -40,6 +40,7 @@ void asm_offsets(void)
+> >       OFFSET(TASK_TI_CPU, task_struct, thread_info.cpu);
+> >  #ifdef CONFIG_SMP
+> >       OFFSET(TASK_TI_PCPU_OFFSET, task_struct, thread_info.pcpu_offset)=
+;
+> > +     OFFSET(TASK_TI_PCPU_GPRS, task_struct, thread_info.pcpu_gprs);
+> >  #endif
+> >       OFFSET(TASK_TI_PREEMPT_COUNT, task_struct, thread_info.preempt_co=
+unt);
+> >       OFFSET(TASK_TI_KERNEL_SP, task_struct, thread_info.kernel_sp);
+> > @@ -132,6 +133,9 @@ void asm_offsets(void)
+> >       OFFSET(PT_STATUS, pt_regs, status);
+> >       OFFSET(PT_BADADDR, pt_regs, badaddr);
+> >       OFFSET(PT_CAUSE, pt_regs, cause);
+> > +#ifdef CONFIG_SMP
+> > +     OFFSET(PT_PCPU_GPRS, pt_regs, pcpu_gprs);
+> > +#endif
+> >
+> >       OFFSET(SUSPEND_CONTEXT_REGS, suspend_context, regs);
+> >
+> > diff --git a/arch/riscv/kernel/entry-common.c b/arch/riscv/kernel/entry=
+-common.c
+> > new file mode 100644
+> > index 0000000000000..164505962d131
+> > --- /dev/null
+> > +++ b/arch/riscv/kernel/entry-common.c
+> > @@ -0,0 +1,30 @@
+> > +// SPDX-License-Identifier: GPL-2.0-only
+> > +
+> > +#include <linux/bitfield.h>
+> > +#include <linux/compiler.h>
+> > +#include <linux/percpu.h>
+> > +
+> > +#include <asm/current.h>
+> > +#include <asm/ptrace.h>
+> > +
+> > +/*
+> > + * If the interrupted context had an active per-CPU operation, rewrite=
+ its
+> > + * saved offset and address registers for the CPU on which it will res=
+ume.
+> > + */
+> > +void noinstr riscv_pcpu_regs_fixup(struct pt_regs *regs)
+> > +{
+> > +     unsigned long pcpu_offset =3D __my_cpu_offset;
+> > +     unsigned long gprs =3D regs->pcpu_gprs;
+> > +     unsigned long pcp;
+> > +     unsigned int reg_pcp;
+> > +     unsigned int reg_off;
+> > +     unsigned int reg_addr;
+> > +
+> > +     reg_pcp =3D FIELD_GET(PCPU_GPR_PCP, gprs);
+> > +     reg_off =3D FIELD_GET(PCPU_GPR_OFF, gprs);
+> > +     reg_addr =3D FIELD_GET(PCPU_GPR_ADDR, gprs);
+> > +
+> > +     pcp =3D regs_get_gpr(regs, reg_pcp * sizeof(unsigned long));
+> > +     regs_set_gpr(regs, reg_off * sizeof(unsigned long), pcpu_offset);
+> > +     regs_set_gpr(regs, reg_addr * sizeof(unsigned long), pcp + pcpu_o=
+ffset);
+> > +}
+> > diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
+> > index 628b85e3915a7..bb50317deecc5 100644
+> > --- a/arch/riscv/kernel/entry.S
+> > +++ b/arch/riscv/kernel/entry.S
+> > @@ -198,6 +198,10 @@ SYM_CODE_START(handle_exception)
+> >       REG_S s4, PT_CAUSE(sp)
+> >       REG_S s5, PT_TP(sp)
+> >
+> > +#ifdef CONFIG_SMP
+> > +     pcpu_gprs_entry tp sp s0
+> > +#endif
+> > +
+> >       /*
+> >        * Set the scratch register to 0, so that if a recursive exceptio=
+n
+> >        * occurs, the exception vector knows it came from the kernel
+> > @@ -281,6 +285,16 @@ SYM_CODE_START_NOALIGN(ret_from_exception)
+> >       move a0, sp
+> >       call riscv_v_context_nesting_end
+> >  #endif
+> > +#ifdef CONFIG_SMP
+> > +     REG_L t0, PT_PCPU_GPRS(sp)
+> > +     beqz t0, .Lpcpu_regs_restored
+> > +     move a0, sp
+> > +     call riscv_pcpu_regs_fixup
+> > +     REG_L t0, PT_PCPU_GPRS(sp)
+> > +     pcpu_gprs_exit tp t0
+> > +.Lpcpu_regs_restored:
+> > +#endif
+> > +
+> >       REG_L a0, PT_STATUS(sp)
+> >       restore_userssp s3, a0
+> >       /*
+> > @@ -341,6 +355,9 @@ SYM_CODE_START_LOCAL(handle_kernel_stack_overflow)
+> >       REG_S x3,  PT_GP(sp)
+> >       REG_S x5,  PT_T0(sp)
+> >       save_from_x6_to_x31
+> > +#ifdef CONFIG_SMP
+> > +     pcpu_gprs_entry tp sp s0
+> > +#endif
+> >
+> >       REG_L s0, TASK_TI_KERNEL_SP(tp)
+> >       csrr s1, CSR_STATUS
+> > diff --git a/arch/riscv/mm/extable.c b/arch/riscv/mm/extable.c
+> > index e252eba55edec..cb64c58148a83 100644
+> > --- a/arch/riscv/mm/extable.c
+> > +++ b/arch/riscv/mm/extable.c
+> > @@ -27,24 +27,6 @@ static bool ex_handler_fixup(const struct exception_=
+table_entry *ex,
+> >       return true;
+> >  }
+> >
+> > -static inline unsigned long regs_get_gpr(struct pt_regs *regs, unsigne=
+d int offset)
+> > -{
+> > -     if (unlikely(!offset || offset > MAX_REG_OFFSET))
+> > -             return 0;
+> > -
+> > -     return *(unsigned long *)((unsigned long)regs + offset);
+> > -}
+> > -
+> > -static inline void regs_set_gpr(struct pt_regs *regs, unsigned int off=
+set,
+> > -                             unsigned long val)
+> > -{
+> > -     if (unlikely(offset > MAX_REG_OFFSET))
+> > -             return;
+> > -
+> > -     if (offset)
+> > -             *(unsigned long *)((unsigned long)regs + offset) =3D val;
+> > -}
+> > -
+> >  static bool ex_handler_uaccess_err_zero(const struct exception_table_e=
+ntry *ex,
+> >                                       struct pt_regs *regs)
+> >  {
+>
+>
