@@ -1,65 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657430;
-	b=F3yAa9W1jmerejXAlmv0ugoezcwRHsdXSLRGBxC/O6H9KpA5nMsSpUy2agEFnotHw2Dq
-	 ShuoE14B+xJ+RQ6awaqm02PAGb8+sX4y96Zf7i7zcSAqCHd4pvjDHeBueu395djGzEUIX
-	 vWE2ApQJXSxVMeCy3wS8EL7ZzGAHoE8u7Bc6xNt8iK2mNoZ8vu/oH47tL+eU0z1HQ2Sj3
-	 74TZ5X1DPDr7By2AS+bk/wO7ofh/iqhZ3ObKewD2z7VbDNoIklZfKsC1E+wNGxP3GVYp+
-	 VFvuG4Lm5pBYssfTsfu8LmhMO3AfcNmR6Q69/LRnXGlVawz/pscDdK6fK6lH/FiuJfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657430;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YD5A/9wwE1sHzC9KNjixZjB/Hq9Md8sNyDrPeQG157w=;
-	b=yRDVVRf1T4i9VF95YF2IS8aP27nUsGM6kzkTq/2vC9YHWWdioCP6P1C3W3IS5HLmuTKe
-	 txE3wmZO8gQAvzbtIrUoP/2+wgPzydix00xnIiYs7xIpz24CoIcs062m6fb7FyR9nHOiu
-	 OyHrZZYltIKM4y+OpVP5/7VPed0p9qQgjzYTi2HiiXJkEucj+xqzA+MR5SQxqzd7xY59m
-	 kRVgg7mfz2ExldImPBK8Dqu15Pd7PTm7wzL/oqtu+QtS0Bbq8aD8TGPUfykD7LudhoJ7x
-	 UQ80M8v3mFGl1lz6PaCw9hzv+QPEia94PG8eXcraFCo0GTPYUC17uLr4YCq0qUofYXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GARjN68U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796657475;
+	b=EXpOnoWZq3bmsjgynfB3/x848IpamN9jdMbpki2Cdg3sKRCEPtSySEycig61Plfq5QIT
+	 21MRohx3qpmhA6XMpc7UJOn4NAVFXxmld7LtOn7sCyqqc5ukx90COKR9wgJ+KgvCe437K
+	 cLyOs44emniBBYOIXXldnBlCCS+sHZKtw6bLHDu10fdPbiQ7fCYpL/SYxGigsRWl1JSEC
+	 mRkq6NTtAxEKkjNC/3nYCj9zNNN1uvet6sjvIzaDs6qfNodsHfVbagA+Xu5K7/bPAiXtd
+	 vC+e8PzAJ6HRm2meZA7ELOQlheYeYkDat/g5Wi1cCb5VGkDSKyV9iI9KcFgWzCERuhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657475;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
+	b=nmNvZwQK+vXGa3kBjH33PTM8cf8FqMY3c/o+zg9UDnEup/pC/sMxzk0dy6nd33VE/3Wh
+	 Y4figjaFWPvFcconWDLS6aOqEK9bmzE7S2PKj0jDuce/uSv3vSheUdCIdrCSWpb//LCbY
+	 1FqA7+kanqqWLGonysCuV8fB8sWCCxlerP7DHNcf/TKP12MkeLa/eKhothnXPfyNBtB1u
+	 p9oKzBN7D7VXr/e9cwoYdz/KDbYhdzTGQSR9I96Y7iml5wwLNBiMzwJDcG19tlGl2FmAc
+	 tn8tVAE8YDAPHY9LilDtklNrRWi1fpRhOhYDQaZtNwz5K4lrRpRlTqqDDaw1axRqybg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gu3UOK0q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B14606A68E;
-	Mon,  7 Dec 2026 15:30:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B153606A695
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:31:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B153606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GARjN68U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5211F00936;
-	Mon,  7 Dec 2026 15:30:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657430;
-	bh=YD5A/9wwE1sHzC9KNjixZjB/Hq9Md8sNyDrPeQG157w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GARjN68UXzICaAT4/ljXIAaP1DrK/KNnIx85aUl4SqoJwYFmbc7r7mF58HjpSHeBw
-	 w3BtaYs53QxqVy+6haeoskIWQgUZAnrJ9ix8cH34Eest7s95ol/8KGWi3cznyLoLq1
-	 v4bFOl6gJL9k7cTVxqI+bZOQIiYlwpuORZn99H3sS8U2DBYa1ip9GQpeZRSqStb7rB
-	 aV5tQUzwYtZFxBCuj2pb2wsZlifwznIBJ160qVHYy/KDP6hL/z5049SDmJkxbmvSIx
-	 s9tz+b4Rka3khtE2fTDdLCCbWP+0rGCGBsU7wUOtw4hcNiT9c6R+xa3qLHSp3N1pju
-	 b3fziRTLNQ+Tg==
-Date: Mon, 7 Dec 2026 09:30:27 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>, linux-pm@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	linux-arm-msm@vger.kernel.org, Zhang Rui <rui.zhang@intel.com>,
-	devicetree@vger.kernel.org,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Abel Vesa <abelvesa@kernel.org>, Lukasz Luba <lukasz.luba@arm.com>,
-	linux-pci@vger.kernel.org, Manivannan Sadhasivam <mani@kernel.org>
-Subject: Re: [PATCH 2/4] dt-bindings: PCI: qcom,pcie-x1e80100: Add
- qcom,pcie-recalibration-thermal-zones
-Message-ID: <179665742687.269131.12199957037025919958.robh@kernel.org>
-References: <20261125-glymur-thermal-fix-v1-0-b93a9feae156@oss.qualcomm.com>
- <20261125-glymur-thermal-fix-v1-2-b93a9feae156@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gu3UOK0q
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so5018546a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:31:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796657473; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OKt4UcaBfw48pZFtjyQINk3UABTrc/EtoZn0AKzTgnUP6l3gJfvssT2/+Go32Zc1gu
+         YFlbOd404kMsYSXxOOo7wXQaK9TiU8xHTXZdblkXxy0EXp8d6UxQNbkHocdlCFN/29Tm
+         dUqURUklRc8zhYyU3qDoQ2sP+VoNYWRW2oqMH+m/ZwJBD4hBYUoHVXkLiGjrk/RNZ0Fs
+         NeK6Ksp7iKALg3GmPg8MtrLuFo8tdaU15O4IWF9ZMg08e0y/cZ6nkkhpjZw216B0TxUh
+         A3F4QrY3FnGq9eNSRzYh0EK2fhxqq1mC5MrBRE0Pnn+fFox/rm4Kn6f5TVoIl0gRgtVe
+         50SQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
+        fh=8zgUeIMRtGnBmJ3i+4csgWEHl/gwIJgkWO6TjVMtumE=;
+        b=sA3FInfKXmi5KEncYLbsA9bCCJD0orWWK4/JRAIEbSHCxCLrhWxhKu129PdXks7qFC
+         28Nl5hBrGERaC6e7KZL9oUQAN8GAwPBSZzJTfDTr6/Zik4oTXAMS+DAfJgQSCPONpKja
+         xpY/RbTKqDJlEmMya6q+E3ZWhTxUamqyTRkZXQqDVVUX4B/mqyvya0ysfE2uAeLz4OlM
+         Tt79OB04yMGNf/59xytGrqaXD73uKe7vA3YPjpKSHgRZGENugtTtf/ZlJULNRP5NYZ77
+         aUJaaP6bVxncYfKED3+arESV86qh2wWIOOYY1N9PyZeTQZhFCaswZu2SpUjmAQm73TAa
+         gKaA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796657473; x=1797262273; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
+        b=Gu3UOK0q3xookYu2uT180H8T8TnBJ6cunxOB2Yg7zPgmS1H3V4+RIk9H/oRpmKWpXt
+         ox2q2hxMWrG2uHOrLNq53Mm6ouZap1JecQOH5ZVd9xkoqJcL38ybkSrhZkO1olB9+t41
+         miTG6bb032EHxB8/FmF9pwi5J3k4DVlX44lwLzH1QKu67vOd68vyqbLOKmb16UROgQiZ
+         xSpVpyqeZ9+bhrzkn0PD9DWTSs/bcFDVL1TPpXIoUQFqIcP9z14EeeS5VWj0DiNjVpDP
+         hnNbuwf2YHGQxwO7c+Dc21VWiqerDS0qzyVQNna/ptJsyRLgsYA+rAfEa/+XtpiStr+f
+         rRvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796657473; x=1797262273;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
+        b=GfFmPq7AZfBcyumJ+PY4d42Ltzzy/4dk7enCgcJGcaRu6IgNlVxoRh8428E5U5R3jc
+         +0Tk/M45W8eOnyqDvR2P4kKQJWsmphTrLkZ7iCMlSpx1HyU4GSwNENlJV365Y+iTWrIL
+         Z040hGggHYSo0oAur8fKzVHIqQK0/kQz49HW6gINNRkpjWet4inr+1T/dnzbvMzeyp8H
+         xNEuh8Gr1EhCi84FdbzkZd2zCx2D27k9bVJoZoi82P9VRywtzMo3gx3Pny7Qh4JZywqZ
+         euwISroZMV4IbbmSC+Az0TpZh8Vll6j9ZQKoQ4xtvO9O7I/YKz+u8iYr+fdKHgCd++EC
+         vvrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGA3x6YA5a3+zqLDg0QZOEuPm37muLU22sicVRz3lPmE5DPugwQHQKj+pN4Gmy4xNWIt1oiKqZIAggfxu0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtZ9hENkYRblih4G6f5SuXdeuKgWOAa8mbVW3Cz0f0IGiT5mpr
+	//A+kqMWNkiLxQUPtRrz1c9R7mDdo1kFTCMRpy6f/vBdW9j+gySkZ/EAAAi7bWpxK2iqAWBaTFV
+	ovTg5by31wo21mphHClxJJx4ZhiNab5g=
+X-Gm-Gg: AZFdTZeqUz/N/tI4NBiXfzRaGrVAa6IZgsdnf4f8CzFx6pBvx5AuACMvv4iwo5nlQjm
+	1kXH1aFRQDD28koR3RMv6+kKwskfCaGk4/hW1mwJGgyOnRkO62eiF3OAdZ4jU0NPdBkhiHztBRe
+	Pb4XRMzIlvzO2yxABjGe2NzJdU/eNe1OBslQoSzfgUcK998Z3a+VoU89+zVSTrvyk2JRFeLTXVK
+	k4kgyXco+A/PGQTp5Nlgc/axBsKPQMng3vXv9g5MsMkfukRgfZWdSS+qNMiESpsk6a4z71dzadP
+	axtFnkZqhWAnxVzv1VK4OhfIQR5i2hi6jrgEymYzR97i9lNb/EwBviLzVjkIuA02x5XODoADjom
+	jzgrWOWJzl6ltLDhKnKvfRM5tHxNk1cPL2ojrxb2OXuRpN+fE+H1rq2KwQHJ0HUKwyQlYelJgwe
+	8AIZV6UqPpEBrOrZOjRvpftVXVu6xsxqnbFeiEE0FpKznstG3t4A==
+X-Received: by 2002:a05:6402:2713:b0:6b8:7e86:3e90 with SMTP id
+ 4fb4d7f45d1cf-6bcc2254933mr6524952a12.38.1796657472425; Mon, 07 Dec 2026
+ 07:31:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,31 +104,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-glymur-thermal-fix-v1-2-b93a9feae156@oss.qualcomm.com>
+References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
+In-Reply-To: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
+From: =?UTF-8?B?7J207ISx7ZiE?= <ihopenre@gmail.com>
+Date: Mon, 7 Dec 2026 22:31:00 +0700
+X-Gm-Features: Aa3M54rZe2OWJsGpute8yxiYytYpZgr6cnnAbDg1OEfj-8PjPZFHYP1VSFUuFAA
+Message-ID: <CANTrAmxg9CGpJMB3pmEPvYvtUSF6kqkSQGdFxbzsLbhTGFSU9A@mail.gmail.com>
+Subject: Re: [PATCH v2 0/4] landlock: serialize TSYNC without exec_update_lock
+To: brauner@kernel.org
+Cc: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	torvalds@linux-foundation.org, stable@vger.kernel.org, mic@digikod.net, 
+	gnoack@google.com, oleg@redhat.com, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Christian,
 
-On Wed, 25 Nov 2026 11:17:42 +0100, Manivannan Sadhasivam wrote:
-> Some PCIe PHY instances on SoCs like Glymur benefit from periodic
-> recalibration to compensate for temperature-related drift and maintain
-> stable link operation. Otherwise there is a potential for a link drop. The
-> recalibration is performed by the hardware during a PCIe link speed
-> switch, which the driver initiates once the temperature change on a
-> polled sensor exceeds the defined threshold. For this purpose, the driver
-> needs to know which sensors track the PHY temperature and the drift
-> temperature.
-> 
-> So introduce a new property 'qcom,pcie-recalibration-thermal-zones' to
-> specify the tuples of thermal zone phandle and the drift temperature in
-> millidegree Celsius to be monitored by the driver, and allow it only for
-> Glymur, which is the only SoC needing it so far.
-> 
-> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-> ---
->  .../bindings/pci/qcom,pcie-x1e80100.yaml           | 31 ++++++++++++++++++++++
->  1 file changed, 31 insertions(+)
-> 
+I applied v2 on top of mainline 20eef29b7c84 (tsync.c and tsync_test.c
+are identical to your base there) and ran my original reproducer again
+(x86_64, KASAN, 2 CPUs under QEMU/KVM). A uid 1000 process calls
+landlock_restrict_self(TSYNC) while a sibling sits on the parent side of
+vfork(), and root reads its /proc files during the wait.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Unpatched, /proc/<pid>/stat, io and syscall block in
+down_read_killable() until the vfork child exits. With v2 they return
+right away while TSYNC is still waiting, landlock_restrict_self()
+returns 0 once the vfork child exits, and there are no KASAN or WARN
+splats:
 
+[poc] while TSYNC waits:
+[poc] read /proc/143/stat: returned (exit 0)
+[poc] read /proc/143/io: returned (exit 0)
+[poc] read /proc/143/syscall: returned (exit 0)
+[poc] read /proc/143/status: returned (exit 0)
+[poc] read /proc/143/cmdline: returned (exit 0)
+[poc] landlock_restrict_self returned 0 (ok)
+
+tsync_test passes 13/13 including the new sibling_in_vfork, and the
+Landlock KUnit suites pass as well.
+
+Tested-by: Lee Seong Hyeon <ihopenre@gmail.com>
+
+Thanks,
+Lee Seong Hyeon
