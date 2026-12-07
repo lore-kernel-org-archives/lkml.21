@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796632021;
-	b=UWNZLNOs/BnmuL+uZrb62g7GEXKtqF5TdT7kjx9Sg4sb2Flh3wgy4y/5frRe38Mwi/Xd
-	 CbiVwmeQMP6EbUGQ6XqTa5WWOs9R8qA1Z2GUxo/Q0gFZ4Ru8zIQTcJ+Lu/f0cOVtpIdH0
-	 rtnfJ34vSyQyFA263l8Xb5wBU5nzN/JC9Mw5JGOqNlaf0f9+n6E76wg+aD15RZzFQktRU
-	 +UE5z97sdem/wDPQUqgFdjZmHPn4CP3bzHsZZ3iZaAqFDAbMNvZoabZ68RJxARnDYV5s0
-	 lzsQxzDdFTc3RStmceA3bcAZmoBG5rTbh6Im9UVZeFuqMPRt37cct4tuY25euSL+CXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632021;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+ITtrG4GP9u2nTeftnMSsdCecxyDg8Z9qMeb/jn1hZM=;
-	b=IqTg5n8U4jZ+jNLkhu6ix8kd73I8OlFsrz/yAMfwqftGUJUrA/Y9gs1DZmsYPEnXVq8B
-	 NW4k7cY3ogcRSXZtgoe/Uxjvn5arzOUKxmUbwGrVZ9paPIz+/IiDT4ERebKCZvPX3vqID
-	 VDK4R4yQ74DdEI6vc7oSJagK6qxHSfQ97Ozc69oRA2bNRSQmR5TgyzCdv2MkzT8kc66/h
-	 yWPci3XKPoLU7UJoNUmweRHVh66qcJp1CiCLuL48Jlsp57ns5Xtfz1vi2Sd2KWg8Liney
-	 YyMemHLOaYUIatqk69AYXvn2FjBP7ZQaZ8xU2RWl0VmH/cCgH8dRnGr7qXqeor/o9Ug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TX+VCF0l;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 290CD606A31D;
-	Mon,  7 Dec 2026 08:27:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TX+VCF0l
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796632020;
-	b=U2Ihd88eZMuJdO79AV179MpAmaQpG36z662fo5ltL40gqfR9LL/fuq4anO2/gU5l8yxr
-	 xtDDfY0Fa8ESZsqenmLVYvXAHrOYELGzq1nehzdEWQG+eYyqYutafD2qh0/eXgjO6yFnR
-	 ulZ/934xJeifaFL787M1gHKvj9MJaNxLGoEquUXZkzOsApDmm1xuQmHpSSSY9kQBVF/ei
-	 wGVWAcyszJdHwI+uGyL0fPr75iBcTjBaaJ9NkAJX8p7hPWG8SIZ/0WorseqmLUX+tu+2j
-	 xEtJQdxmpLEWSnGw2CALMzl/HRZ5vhU1WYW+A11jJrdtuVAtRTOVGSGa8JEAwCP5Q7g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796632020;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+ITtrG4GP9u2nTeftnMSsdCecxyDg8Z9qMeb/jn1hZM=;
-	b=rBQbBSNuXgsJWAUXKu35QjIvlGWru026LD4VqGYisX+xlEUIRfraYH7SuByeq5wCMiqC
-	 N2UC3whHPspcwfrzb5fwmd4kN1K6jonxAy5IjaVZAK8PWggRZbutdar8VKVoNEYfwNKwl
-	 YrSe54PO5lRBOwLhnhUpLCJQJd2HuFuPqR75zbYzs7RfTZ531nGvf/1TbQ982Q8hJ9pm/
-	 7dbHP3X1KuVYT7yTFGnFMBClJW1vAtn0hpjzzEutmTe3exUNkR5fvK6vXZp1iksGbf8lq
-	 TYEAfB9S4IdIdcQtiH0/LwVuTdhM03gylaKZ4BtVSsYUQknJQQebZjRVGiydo31ZrXw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796632039;
+	b=hC2y8S/PnB1/LRRjs7HW0JU9jT4RYzCtGomJBpx1F515MNU+N8l9G8FIkFLiuM+BQd3J
+	 NPQgQGQ57P8NxPVkCxOhzinek9AUY+RB837nrN5r+Y3DKzMFixusTUUL1egu7pWnKnc/x
+	 YEYk/DUm/cFYhfLfduxG8cPoFzB3P59Au1n6lUTIb2ng6ZdIMYawRv3J6J0YXRcaFuHO2
+	 F8PYclKWyS0eso1sU1GI9GJTCpcxRWi5oKjP7MQVyR+6E5OMj28oQ0VSJ9V/0CwMnlSrs
+	 z1hCefiG1QjR7ufc/OFyLKN9BQGm48ZGSqwG9+Qzi6EbJPMuetnfBEyaBvKMqFSJIEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632039;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=sLDFk8k8Sbgg9NycIEi1u+QK84vyjKMAnIS0VJDVv0k=;
+	b=3dW+PV/2HRqNC2Acg0y6MfwzMPV9QLvheBUnTaZqE1NMG/U6kz+8s6DofNkzxYyg837M
+	 xE3mxYO6uf+cjIzFlmpZdh4cTE7/hfbUVmYryNDE4Pylb85dlFJFM+YRh1zJQzAuWauiX
+	 1aS0RfRA1ePZtsrTPATFx0BAm3ADV7F+0GN7WUyrxH+G2XK8DL1XpftEGjOy8t7mKIFk3
+	 V4KN1KqXwKB9W36fAHjSGjG10lSwiFLAwUCObyTAoJLa8POLXfzW5QOMxwp6tkn3wRoEo
+	 cSHtGfReNva2RHNK8WSfBLALAQJa97niNw6UBat0kacsj5K1Q9VCx/f54heATBE+gSA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qaMPVOoo;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0D8611F00936;
-	Mon,  7 Dec 2026 08:27:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796632020;
-	bh=+ITtrG4GP9u2nTeftnMSsdCecxyDg8Z9qMeb/jn1hZM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TX+VCF0lHAnkHteVNh6S3NdrKSgnDns2SiBVPfNEATn0PBxoNzW6QmiQMVII1BqD1
-	 O4F3lKf8ESOIDYnvhQU2yPkw+J/pExWvdnMifUaVpyOERMqJlZDGdV5hBwfKGEl17I
-	 7t6HEEL7WoFuig5MJC3LmC6mMB3XQT6sNAOb9AGfQPE3v0ek4BFroyshRTcUzJS4OS
-	 v0FYWTNtWvwEuDG+UvZgo99DcJpZaNXzMFUA6FwGyk6IoWR86T8LxlCiAqIu/DrDyz
-	 yvPUXCgpEyf440zkGizG+7BPpUazbGvVikDsTvW17H87N/Uz+4u39Yek6eIdWp3mAp
-	 GEicgfqOlDgFw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5BA2050BA8;
-	Mon,  7 Dec 2026 08:26:59 +0000 (UTC)
-From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 09:26:58 +0100
-Subject: [PATCH] clk: qcom: dispcc-sm8250: use
- clk_rcg2_shared_no_init_park_ops for mdp_clk_src
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C010606A31D;
+	Mon,  7 Dec 2026 08:27:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C010606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qaMPVOoo
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770HuK1501077;
+	Mon, 7 Dec 2026 08:26:50 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=sLDFk8k8Sbgg9NycIEi1u+QK84vyjK
+	MAnIS0VJDVv0k=; b=qaMPVOooz/xsv1M1zFmFDR2OcZ/cCuAchdotsg8UmVtxj7
+	2n+FcBcsDOkqvkie1famMGhUCti+WwE56kykxrYHxTTFNlP/5RzHSh2+MTFIk4tV
+	AcG0anXpUDjG+vgOv94jxjdw6CCAh5MpMaUfPvNrH90a4jCq1ltrDA2TRe/gJw/d
+	9HkdX7ymP2WfYTS93ONeWQSIOnTsh+bqOUwYY//hpjsdRzsYUGREBUyVrSovhOKm
+	DhLo35FlPD+zEWohsQwGArlniUEwDBn4S+0s/eoaGf/pFplgi7jQNn39Or/0xcN6
+	GjU2BQy7zjyt0bePnH8pOfhLUMWLlnz3CrW7yCDQ==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3qsm9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:26:49 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nRMD2150037;
+	Mon, 7 Dec 2026 08:26:48 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxm259-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:26:48 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B78QlBv21955130
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 08:26:48 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C797358071;
+	Mon,  7 Dec 2026 08:26:47 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3AE5E5805A;
+	Mon,  7 Dec 2026 08:26:41 +0000 (GMT)
+Received: from osiris (unknown [9.68.29.29])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 08:26:40 +0000 (GMT)
+Date: Mon, 7 Dec 2026 09:25:27 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: Dan Carpenter <dan@pereq.eu>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Marcelo Tosatti <mtosatti@redhat.com>,
+        Rusty Russell <rusty@rustcorp.com.au>,
+        James Morse <james.morse@arm.com>, Eric Auger <eric.auger@redhat.com>,
+        Sebastian Ott <sebott@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+        Karthik Bhargavan <karthik@pereq.eu>,
+        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 3/9] KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1
+ when resetting a vcpu
+Message-ID: <20261207082527.20120-B-seiden@linux.ibm.com>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-3-523921511673@pereq.eu>
+ <86mrqiwryq.wl-maz@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,74 +107,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-clk-dispcc-sm8250-mdp-no-init-park-v1-1-fc8847e5dc3d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQrCMBBA0auUWTuQRJoGryIu4mTUsTYNmSpC6
- d2Nunyb/1dQrsIKh26Fyi9RmXOD3XVAt5ivjJKawRnnrTMD0mPEJFqIUKfgeoNTKphnlCwLllh
- HtCEOdu+p9zFAC5XKF3n/JsfT3/o835mWbxm27QNjJv6EhgAAAA==
-X-Change-ID: 20261207-clk-dispcc-sm8250-mdp-no-init-park-18a7136c56a8
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Douglas Anderson <dianders@chromium.org>, 
- Jonathan Marek <jonathan@marek.ca>
-Cc: Stephen Boyd <swboyd@chromium.org>, linux-arm-msm@vger.kernel.org, 
- Konrad Dybcio <konradybcio@kernel.org>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796632018; l=1550;
- i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=u7WOPHqlR/GQcK5NMBCSvdSpDO4t1CLpd6yrj3UI0/I=;
- b=JfJDhSvnb1Kw2jW5rcYUrZBzPXnTwS0n6yznMI2lR24iLfxM/pZxn1njzFPoxmLFDBikSm5j/
- k+JtV6SF+dwBUqdrvgisM5lbnVcX6FIj8iCahe6iGn2e0+VwPSmAeRl
-X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
- pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
-X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
- auth_id=1604
-X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
-Reply-To: robertijtsma@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <86mrqiwryq.wl-maz@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX5Js+Ky4oMtso
+ ahpJj+MoFJuyM+DKtgLI+NtN1e/aD2/NY7AINZwU6ldYEp/qeZKa1LV2JSBZoltiGNg1ZpoWChc
+ IbHgQ/LtGndGwim9oyf1R5qIm2Lg4+4JCdeICBok+6c6jguLMIaAKcmyok+53LgsHqzO3p/WCnp
+ irOgoGHv4QKvFMXtCoKCtEOb1ylyly+XQKdDiB+7HS2sFMEBmOO5DLzn0hbN2XXTVSyezIlC46t
+ 7hWcv6PsPHkczj28ww4Vic1qCb2AvM5ylKPySh3SPTczjL/2wLCnPpjVryHbyO2CMm7RWqe3uM6
+ NavfH92FhYbVAriN0naYIO9lQ2u8izw9zApsa9vRYXhl8IMYNfpLLkj6Bfx15CHyYAu5QIx5+tO
+ wvSQ8bcBFR1zx3jtm4ZCzTzRMYTOoXDUgRM6o/uS8d0B4Nh//01WGbjm/0HpkJF5Sb74cN1Ybs/
+ 5QupRcguU6ozU8KhfXQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX9KUrkxLHgXTL
+ cK1nuWc7UnZTZbRGKPVmqOMPBxfC1FM8yCXJWGW4bkLztVVWFhdvf1wmhpPVY1eQe9HYnEuFaOe
+ qvxM4KJOVx6lapLBRI9gOU84GTcr/gI=
+X-Proofpoint-GUID: wWlRDNwELJcBX6njD1NL-MHLpNwuMBM_
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b166dca cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=9T-HPDOZAAAA:8
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=wM18ePvb0p9YPsoSFzIA:9 a=CjuIK1q_8ugA:10
+ a=PONNgiUjRR_v8ZwuZ4b9:22
+X-Proofpoint-ORIG-GUID: mJlelRVPogjMAfqnUZVh6RQw8hVqBEDQ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070021
 
-From: Robert Ijtsma <robertijtsma@gmail.com>
+On Sun, Dec 06, 2026 at 11:47:57AM +0000, Marc Zyngier wrote:
+> On Fri, 04 Dec 2026 08:48:07 +0000,
+> Dan Carpenter <dan@pereq.eu> wrote:
+> > 
+> > Resetting a vcpu keeps the old values of SP_EL1, ELR_EL1 and SPSR_EL1.
+> > Commit e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> > changed the reset to only clear the general purpose registers, SP, PC
+> > and PSTATE, and later commits moved these three registers to the system
+> > register array without a reset value.  Commit 85d703746154 ("KVM: arm64:
+> > Fully zero the vcpu state on reset") fixed the FP registers and the
+> > 32-bit SPSRs the same commit missed, but not these three.
+> > 
+> > The impact is that the guest that boots next can read the previous
+> > kernel's stack pointer and exception return address.  KVM_GET_ONE_REG
+> > also returns the old values to userspace, and a rebooted VM doesn't
+> > start in the same state as a new one.
+> > 
+> > Zero them in kvm_reset_vcpu_core(), which pkvm_reset_vcpu() also uses
+> > when a protected vcpu is turned on with PSCI CPU_ON.
+> > 
+> > Fixes: e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> > Fixes: 9d4ec80be2eb ("KVM: arm64: Handle PSCI calls for protected VMs at EL2")
+> > Cc: stable@vger.kernel.org
+> > Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+> > Signed-off-by: Dan Carpenter <dan@pereq.eu>
+> > ---
+> > v4: Drop the "NULL on s390" comment (Steffen Eiden)
+> > v3: Suzuki K Poulose pointed out this should be done in
+> >     kvm_reset_vcpu_core() instead of kvm_reset_vcpu().
+> > v2: new patch
+> > ---
+> >  arch/arm64/include/asm/kvm_emulate.h | 7 +++++++
+> >  1 file changed, 7 insertions(+)
+> > 
+> > diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
+> > index 2d7c82cfb8a4..b66689818515 100644
+> > --- a/arch/arm64/include/asm/kvm_emulate.h
+> > +++ b/arch/arm64/include/asm/kvm_emulate.h
+> > @@ -777,6 +777,8 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
+> >  /* Reset a vcpu's core registers. */
+> >  static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+> >  {
+> > +	u64 *elr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
+> > +	u64 *spsr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
+> >  	u32 pstate;
+> >  
+> >  	if (vcpu_el1_is_32bit(vcpu))
+> > @@ -790,6 +792,11 @@ static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+> >  	memset(vcpu_gp_regs(vcpu), 0, sizeof(vcpu_gp_regs(vcpu)));
+> >  	*vcpu_pc(vcpu) = 0;
+> >  	*vcpu_sp_el0(vcpu) = 0;
+> > +	*vcpu_sp_el1(vcpu) = 0;
+> > +	if (elr_el1)
+> > +		*elr_el1 = 0;
+> > +	if (spsr_el1)
+> > +		*spsr_el1 = 0;
+> 
+> I don't think we should be concerned with checking for NULL at all.
+> ELR_EL1 and SPSR_EL1 must exist, always, and if that is an issue for
+> S390, that's where it needs to be fixed.
+> 
+> I'll drop that when applying the fixes.
 
-disp_cc_mdss_mdp_clk_src is already configured and running when the
-bootloader hands off an active splash framebuffer (such as the
-2880x1920 UEFI display on SC8180X Microsoft Surface Pro X). Parking the
-shared RCG to XO (19.2 MHz) at clock registration time causes an MDP
-FIFO underrun and visible display glitch or blanking before the display
-driver probes.
+It will break executing s390 on 7.4 but not on 7.5, but not break
+building. Those two registers are introduced on s390 side with the
+sysreg series coming with 7.5.
 
-Switch disp_cc_mdss_mdp_clk_src to clk_rcg2_shared_no_init_park_ops so
-its boot configuration is preserved at registration, matching
-dispcc-sm8450 and dispcc-x1e80100.
+But TBH there will be no sane person running only the basic support
+anyways. I can try to come up with a hack for 7.4 but I am not sure if
+that is worth it if we overwrite this hack with the sysreg series for
+7.5 anyways.
 
-Fixes: 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration")
-Fixes: 80a18f4a8567 ("clk: qcom: Add display clock controller driver for SM8150 and SM8250")
-Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
----
- drivers/clk/qcom/dispcc-sm8250.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+	Steffen
 
-diff --git a/drivers/clk/qcom/dispcc-sm8250.c b/drivers/clk/qcom/dispcc-sm8250.c
-index dc62eb18deed..4a94b4c5a95d 100644
---- a/drivers/clk/qcom/dispcc-sm8250.c
-+++ b/drivers/clk/qcom/dispcc-sm8250.c
-@@ -564,7 +564,7 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src = {
- 		.parent_data = disp_cc_parent_data_5,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_5),
- 		.flags = CLK_SET_RATE_PARENT,
--		.ops = &clk_rcg2_shared_ops,
-+		.ops = &clk_rcg2_shared_no_init_park_ops,
- 	},
- };
- 
-
----
-base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
-change-id: 20261207-clk-dispcc-sm8250-mdp-no-init-park-18a7136c56a8
-
-Best regards,
---  
-Robert Ijtsma <robertijtsma@gmail.com>
-
-
+> 
+> Thanks,
+> 
+> 	M.
+> 
+> -- 
+> Without deviation from the norm, progress is not possible.
