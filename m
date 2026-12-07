@@ -1,87 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670065;
-	b=ZWMmXZKuKinPeeXdw/VqsDwH5sRnvQlYZjYhNmIbrBFnsfqbhN9NYXwA6cb+4HD7mzJp
-	 Ld82VUBwKE919UE7D+phQF+qenQIWrLzZqmyq8ZB5cDSpPvUXxQkwjpah7EkWhfAXbsKs
-	 IC3mi4SO8B9l/1TerSJKEqYiDSYxiWX/CMfOlOS1/dbF8twyq8mwialWuwM7Kh19vyRK0
-	 PlAYDBKLPi1QUiJ0yMLhROk3+136UETGcn5/H+WMY4fxw5PluARTMK9ovQ5HQ7W5lGOzZ
-	 ceCRFdshdma7HbtY5S8CnUoGj0+Tk9cVpC8OquHcEBfthHGFLEm7boiZrv9Oj54h/Ow==
+	t=1796670080;
+	b=YPMu1+QqWsTIdVD7yilrUWSzR/vO/o0Q5svqymajSK7PaNF+u3hfPECvdCg28uxH1P5T
+	 GANHAZMEhVjjb079TMM4ie1+UJGj7eBPQg9fcSnmeG1iiKBHw9OQ9W0HnVKwRTukvxNKU
+	 wTPQ4Mwl0+Mi+QsNyYyMuLZzKjY/2NrEleGJIMqEi5MRaClzfZeWxXQiN8OzaATVAJMz7
+	 jh8Aof7QTfigBbk/38rOpFVzx+1e9LaTtmacvgIb6wxbt8hH2VKL1WwV1UTI38HdFWLL+
+	 f4qLjk2uNK2sVJD+kPkGyu+m3yeFhtEgt4D/WhfhdSYMspIp8Gq5LH6syjID20fSvHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670065;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
-	 User-Agent:MIME-Version;
-	bh=kmFR/154FRp2pmDiHTNR0QdANZ17dVr7ylMGotklx30=;
-	b=DqKjpcV0D3vNv+BswMnaWAKdusvpRjlsCCBQ8U8tnhatS9/3WjEjmY5SEzHzC85JtRwU
-	 0Dmbvi2dVt8quLqdE1TMx6+ma/GD99gTTcL04SGZzd1JJn63L4NeHlKNfN9AUGl4sdeha
-	 +VF+YybtTs7YKAgFXiat8p87jnaBq23ys9vaUFg9lgKUw6PlwLY6hT1s8RjzNVnEVTSAX
-	 F1Ulv8pU6Epp4M53wV+AClV2ffh89Tut/j4S6SEUHKeGvN4fAL7/5bgpqedepFSScic2w
-	 WzLzcwjR0KSOE4z3YuRwyDgg4ILqg+xkDH8ki4l/0fPuv2FcYQSo+CoNDAvfukDk+Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670080;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Fb3ZT5speJ3gH2RkV02c3GTlbUdM4oTgpbWYdqd975Q=;
+	b=rLYVIwWyKeaSz/LotLxPTfahiF8SzXK8uvRnkm2I1lCCz1bgbH0qniun1TQ1qnLqtwm/
+	 fkdG6dv//jWlVRxkk1bg+h0giSiZOxTCIKE0uHcfkhqXX5SBI0BDMX499i+n7BYuytOC9
+	 t56O94iYdPoWGOtWgYtlOAuu+tLJNgbTGnfsmNFZgibbduKtE4l2568ZO5SAQQ2ZqZf8c
+	 k48APwXR/tF5d9z3/P2Cinv2C+vcrhSKEjPhRrSU1+t6CUMOtHy2OeiWs82zmXXxefhqr
+	 Fm+WyDVk/XC3eo3Q6JkgHgkHeU/IKasU8fvZCXto9UqxgdsguhRjtgilR6Sf6GdFvoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=V+pHbzKN;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byfO1ZY8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D660E606A32D;
-	Mon,  7 Dec 2026 19:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D660E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D92D606A338;
+	Mon,  7 Dec 2026 19:01:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=V+pHbzKN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796670063;
-	bh=MJbMLQ9dp+N83WbQY0KyhIAz9ipVDTSYh8NBKoqUGHQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=V+pHbzKNqbV+AUHNvz6ZL24nalKTTkltEZkHywzPC5UcRG4lvx/B2i1FffW+foSej
-	 J/VIF3TZtfA00li1i2UrDYjF+4SuJXumFRe+3thEaAkVIst3LNmemEtaYVUI3TTonA
-	 nJegvUE0UtqZOeiAtQ6ZSG9yhexVWGOAL9IgEO6IQVfJz9zLHzpxxrb47qnifhDcdt
-	 IfGT7FQFr/HYKH7gWBhdUzk2yCSilz4STDIw36iwKLF9txRmaYgRviMgLfFDdMb/Ms
-	 qM78zVtksTaxD4Ex+pQZSaQtNod8iKGZwdMre07TLDiPr3nhd1z6GwghyWFt2m6ZB5
-	 eyME/UBW7Bplg==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D0D6917E010E;
-	Mon, 07 Dec 2026 20:01:01 +0100 (CET)
-Message-ID: <f8608d9ed9920d8f0162742614e0922a6a47897b.camel@collabora.com>
-Subject: Re: [PATCH 2/2] media: verisilicon: av1: Lower the VPU981 minimum
- size to 16x16
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: aiyengar1990@gmail.com, Benjamin Gaignard
- <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner	
- <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	stable@vger.kernel.org
-Date: Mon, 07 Dec 2026 14:01:01 -0500
-In-Reply-To: <20261204-av1-ref-stride-v1-2-5d86fb6d6858@gmail.com>
-References: <20261204-av1-ref-stride-v1-0-5d86fb6d6858@gmail.com>
-	 <20261204-av1-ref-stride-v1-2-5d86fb6d6858@gmail.com>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-KwCp4xUcBCJX8ZPVgb+M"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byfO1ZY8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049111F00A04;
+	Mon,  7 Dec 2026 19:01:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796670080;
+	bh=Fb3ZT5speJ3gH2RkV02c3GTlbUdM4oTgpbWYdqd975Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=byfO1ZY8v4rdw5tbmwAuIcbNlPhJhuChz4IL+Uu8JEzIqreIOIrMviz4f1WiX8TDV
+	 +V9ouo0QrteTwgbBIL5U7hWf7OIk5R9b0CElOQdbY+lglKWsdgT3Y0rcSfIdA2aQQ6
+	 ccfrHe6uFOdcBuHx78zeWEcqMkHJpZRZGoHcF+4fWDRmcRN6zdBRHn2yIwzo2U+PC0
+	 SOv5ZQ3iapk9+GzMaMHMZHywV3jEDUXnfu3xCn53cclTeqrhmCIlLOpYd1NPNNvwlM
+	 VkhiDM7pVoBkHaYFJpbUnKxXyOK/QYfUqdv6wh6X7TVIGzSQjGwQzvv+J8OtvhBgvW
+	 rg6jlvongUK8g==
+Date: Mon, 7 Dec 2026 13:01:18 -0600
+From: Rob Herring <robh@kernel.org>
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/5] dt-bindings: gpio: Split fcs,fxl6408 from
+ trivial-gpio and add diodes,pi4ioe5v6408
+Message-ID: <20261207190118.GA2455568-robh@kernel.org>
+References: <20261126180315.98034-1-gianfranco.mariotti94@gmail.com>
+ <20261126180315.98034-3-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,56 +65,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126180315.98034-3-gianfranco.mariotti94@gmail.com>
 
---=-KwCp4xUcBCJX8ZPVgb+M
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Le vendredi 04 d=C3=A9cembre 2026 =C3=A0 07:12 +0000, Arun Iyengar via B4 R=
-elay a
-=C3=A9crit=C2=A0:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> Frames below the 64x64 format minimum are decoded today, with the line
-> stride of their own width. For frames narrower than 49 pixels the stride
-> of the 64 pixel wide format does not match that.
->=20
-> Fixes: 003afda97c65 ("media: verisilicon: Enable AV1 decoder on rk3588")
-> Cc: stable@vger.kernel.org # 7.2+
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-
+On Thu, Nov 26, 2026 at 07:03:12PM +0100, Gianfranco Mariotti wrote:
+> The Fairchild FXL6408 and its pin- and register-compatible second source
+> Diodes Incorporated PI4IOE5V6408 provide an active-low hardware reset
+> input, dual power rails (I2C bus and GPIO port bank), and an open-drain
+> interrupt output.
+> 
+> Move fcs,fxl6408 out of trivial-gpio.yaml back into a dedicated schema
+> to document reset-gpios, power supplies, and interrupt controller
+> properties, and add the diodes,pi4ioe5v6408 compatible with fallback to
+> fcs,fxl6408.
+> 
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 > ---
->  drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drive=
-rs/media/platform/verisilicon/rockchip_vpu_hw.c
-> index 1248f9086ff1..f3e7c881d85b 100644
-> --- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-> +++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-> @@ -19,7 +19,7 @@
->  #define RK3066_ACLK_MAX_FREQ (300 * 1000 * 1000)
->  #define RK3288_ACLK_MAX_FREQ (400 * 1000 * 1000)
-> =20
-> -#define ROCKCHIP_VPU981_MIN_SIZE 64
-> +#define ROCKCHIP_VPU981_MIN_SIZE 16
-> =20
->  /*
->   * Supported formats.
+>  .../devicetree/bindings/gpio/fcs,fxl6408.yaml | 97 +++++++++++++++++++
+>  .../bindings/gpio/trivial-gpio.yaml           |  1 -
+>  2 files changed, 97 insertions(+), 1 deletion(-)
+>  create mode 100644 Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml b/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
+> new file mode 100644
+> index 0000000000000..5977aa026ec14
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
+> @@ -0,0 +1,97 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/gpio/fcs,fxl6408.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Fairchild FXL6408 I2C GPIO Expander
+> +
+> +maintainers:
+> +  - Emanuele Ghidoli <emanuele.ghidoli@toradex.com>
+> +
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - items:
+> +          - const: diodes,pi4ioe5v6408
+> +          - const: fcs,fxl6408
+> +      - const: fcs,fxl6408
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  "#gpio-cells":
+> +    const: 2
+> +
+> +  gpio-controller: true
+> +
+> +  gpio-line-names:
+> +    minItems: 1
+> +    maxItems: 8
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  interrupt-controller: true
+> +
+> +  "#interrupt-cells":
+> +    const: 2
+> +
+> +  reset-gpios:
+> +    maxItems: 1
+> +    description: Active-low GPIO connected to the RESET pin.
+> +
+> +  vcc-supply:
+> +    description: I2C-bus interface power supply (VCC / VDD(I2C_bus)).
+> +
+> +  vddio-supply:
+> +    description: GPIO port power supply (VDDIO / VDD(P)).
+> +
+> +  wakeup-source: true
+> +
+> +dependencies:
+> +  interrupt-controller: [ interrupts ]
+> +  "#interrupt-cells": [ interrupt-controller ]
 
---=-KwCp4xUcBCJX8ZPVgb+M
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
+The core schema enforces this. Drop.
 
------BEGIN PGP SIGNATURE-----
+> +  wakeup-source: [ interrupts ]
+> +
+> +patternProperties:
+> +  "^(hog-[0-9]+|.+-hog(-[0-9]+)?)$":
 
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxcCbQAKCRDZQZRRKWBy
-9GKUAP99WCuxY0GdfAXKiTugj9lvhOXoQR7DwynrOLRunDdTiAEApebEjiyBnSe3
-fRAFApNzPPw4Gzo0Ct2c+A0a69n6sgM=
-=VIjf
------END PGP SIGNATURE-----
+Please pick 1 of the 2 naming conventions. The 1st one would be my 
+preference.
 
---=-KwCp4xUcBCJX8ZPVgb+M--
+> +    type: object
+> +    required:
+> +      - gpio-hog
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - gpio-controller
+> +  - "#gpio-cells"
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        gpio@43 {
+> +            compatible = "diodes,pi4ioe5v6408", "fcs,fxl6408";
+> +            reg = <0x43>;
+> +            gpio-controller;
+> +            #gpio-cells = <2>;
+> +            interrupt-parent = <&gpio1>;
+> +            interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
+> +            interrupt-controller;
+> +            #interrupt-cells = <2>;
+> +            reset-gpios = <&gpio1 6 GPIO_ACTIVE_LOW>;
+> +            vcc-supply = <&reg_1v8>;
+> +            vddio-supply = <&reg_3v3>;
+> +            gpio-line-names = "Wi-Fi_W_DISABLE", "Wi-Fi_WKUP_WLAN",
+> +                              "PWR_EN_+V3.3_WiFi_N", "PCIe_REF_CLK_EN",
+> +                              "USB_RESET_N", "USB_BYPASS_N", "Wi-Fi_PDn",
+> +                              "Wi-Fi_WKUP_BT";
+> +        };
+> +    };
+> diff --git a/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml b/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
+> index fe9b14a72d698..aca42dd1ad20a 100644
+> --- a/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
+> +++ b/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
+> @@ -21,7 +21,6 @@ properties:
+>            - cirrus,ep7209-gpio
+>            - cznic,moxtet-gpio
+>            - dlg,slg7xl45106
+> -          - fcs,fxl6408
+>            - fsl,ls1046aqds-fpga-gpio-stat-pres2
+>            - fsl,lx2160ardb-fpga-gpio-sfp
+>            - gateworks,pld-gpio
+> -- 
+> 2.25.1
+> 
