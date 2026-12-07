@@ -1,89 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631638;
-	b=HdoQ25J0J2voLu0e4WR/nZQ/mW2V8dlMolu80QCAHi2447KGHek8/tsbPaz1S4mztvhK
-	 zMUpOIijngXZ7Nfg/xltej5FPgaMUOwbI6Je1aRRRxRaJ7VhcCBiEvt7CtwKc7AsNXUw7
-	 +3njaV6eVVOYVfDZgf/h/fSiq1CoOj8N3g7KdLSDhkK3zWpbkQXsmaoxWUPDGOyOPNH2j
-	 GQQajnbf63/tgjJuC7XKkjvkTdreWs3L9WBVSyWHMGliVFykEkwQCGiv4sTJlzROekgHF
-	 rPqjKtjtwudws0R2YsZyxiEcJrGl30eiH9+ZJrPy3OPqs2kZW+/xnkAnc/U0kawJxpw==
+	t=1796631652;
+	b=ZOVt2nkuzSvX4pb0XcnOn//RDtWeJpT/BCl0t2BDzNODCjK4cI78baOhn6SnrzF/Uv9z
+	 PRLWTaHlUxj7OydVLk9CEur962Q3irbZDYxfDreoPhPiLSl2DdEkagAnxfuubGOgds1sZ
+	 gxj+J5FG5QfAInu2NnN38De9dRAa4kr/Cr3JRyxuIvAWllzx6yLu9LWELzsd1TtDteo4Z
+	 hAujPi7Soj3KVXTXdv1Yo4katqFP8FqQvUPJ56W2oUgsoqjm71Ynu39r4KkAjm4bTEyC5
+	 KFpZDAfUgo9v32iEEXwQ7zM9HFAJa0GSi99R+DQPE5fJr3W44JFRsfIvWfpHc3FUDBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631638;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hoKLd54iVs+x/NPKEfs3Sf0zVCM2KGXAgwoIkZzGDzM=;
-	b=FLdu5BzOmEV2kdcsEn+qtSvr0Fz2Vjrevh5L2r5CnimCNklJ8iIYRip1IH6tlTrbPXjT
-	 ROCCXS5KxOFkaOGes3332zxx4Ioy3iDX8C+T++f5sda+oibzHYes37+nPfC7ovqJe2+Gy
-	 68IB+FGOO4GjoVJssVRaz4egdk5bzHgLVjSZLMpBJqLbD/7ftOJBQLtzcK3nKEQ27++//
-	 NpGc2wi7m8EGoUmcN3l9VjLjR/1rUHxHZRt6i79Py6VWjwfVaEUEBWE3YfGZrtwbU3eqO
-	 2Eu/Y/xEzHsrY8vg3vYMvVlKhEfrQQPxZS3cCFdNo6pezZEq/iYLziqUIVVlE30QIow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631652;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=TSOzhGM00lt7DVig2s850sk7VY/5nl81MWEhOSYXrZY=;
+	b=GXNUB5a5xeLDHAuKAE3BudFwiVEqiwcM1Wl6bcnLcIMcny1yIehKg06cwCwBPEtWW7zY
+	 u0vihpZ8dzYNb6nuzXQzevdjCPVI/hWTd8MXUebCB78sgij6L6eWHFLYIPDZMed/h8zDj
+	 l2eJ+IvASUZfh5NIFy+Pt2hC9da0nmpqlsljYt9YqSLefNm91qEXUGmHr2mpd+rmBxsrc
+	 B/ERuVunpYizkV1luPV+y7xKMEqZiYAIfQ3BHGblJEIdKMj5IDkDEO7WmVTHHLp5Rj/bC
+	 Vh3c+pzAyLQRJvwHtBMPE2L1QhNE1A7ZyVy2iK0TnUgdqPxLvUO/MwhqgQdqgcKFQZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlkteQkj;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTP4Dm+s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA7A606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:20:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA7A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF2F606A321;
+	Mon,  7 Dec 2026 08:20:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlkteQkj
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2e9ae391a05so19722275ad.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:20:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796631637; x=1797236437; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hoKLd54iVs+x/NPKEfs3Sf0zVCM2KGXAgwoIkZzGDzM=;
-        b=qlkteQkj39ZDOBPuMLyJmU3HrQ0uzsDNwN3wh8auCoD/oAJohG/WdxSiRGWZOVdsYv
-         2jzM74ATCasc1iwugPvmv7BFJVpmPtPRJQjN9f7wiS/QQWFy5PtF0+60S9Mey+yN/eIn
-         OoUdaXbmPK7Vfrz1auZkFSlYQalarguE7N97qeI2uNL8NNo09rdTiVy7zhN333Q6LNhr
-         9T0AihdVy7rrZ220cP2dEh/XDlTzjONw6lCxFliqQlB5kS6OKfnAvrBuBCsJP11TuuGP
-         PzA16/LwZUsbkZzJqaZXW7uryNJYysSgPuLVrDXpMowRebzxKZaNlllzzcovw04or3Yq
-         GhNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796631637; x=1797236437;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hoKLd54iVs+x/NPKEfs3Sf0zVCM2KGXAgwoIkZzGDzM=;
-        b=pYM4kEDiRr1g+sBfuqcDQf1OsITxG/9enNRF+CR7TQXlgawMKFGKcrtFbcWYC94H/x
-         UU6uVBGC72fDXsbQpHBRy62PcWKepHicdup3BFPfFvwhaG3vM01i3PqeVq9ExKyDxxS3
-         pPekvcEo6qQ4F6zbY6wn0HdF3oJUcCcgfadAPmTAV9o/N5cWVawEJYmZemrZ6u47NB5+
-         1RiinvkNIxrIAHSuJFCpn5kqz9yrcRvU+Ad9xRAONdBunb4oHk4dlwU3OsfAlpr1osPb
-         h1z12O6oUDzH0GQi0VXcns2BDwudYqR0etIf5RPlKjaEE+X3GjanTldxQOe5CnlikbSo
-         B9zw==
-X-Forwarded-Encrypted: i=1; AL+hErFqP0Qp1V7FCzkf9ONIPvbqZBJ/p3tFv5bpmt1t9YDuVkNNpmNfE5C3m4SbXWB2vwv5VHQZIweKY4RNU8c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNvOtWhrGaTW6HGs/ddMyOWvfktV4gHhLZQfD9S0bCUygNJVy2
-	ciPQoHJozwj0WA5uBN83vwZZV9PLWboB48DXF6diuNy10QwzX1rFoBzG
-X-Gm-Gg: AZFdTZe65fqeGHXsIvFowefCp058KfHLy/fb8yNSCdVaJZ0AIEMwpSp5OqBUi1+qs3d
-	u0PXCjQfw1qD1EuMaKv6rCzLz7kkXspaQ3nsb1y6kLneFS2Dr1XrT6zpbxZJOjDDWYbyZyBZA/r
-	6fhG3Sfch4fP4dpA+t1zcXAlCYoBsuh/TS1R2PwawwDMmFNEgH6MjHScJKc0OcjM4uglPdYJemU
-	Q1J04VE4y9W6IJIy4Uqz1CkNMMaU6X77r2EO/076m09OgTcdgHpRBflb4zegji3enBxDbrkI8AK
-	A2RAvZsZojEmm4TWn5jquEGAQ8S7zRxaysf3apWdoPoH40xGzgPZoCxpo1Sunuvt4N5IZVi4RR7
-	q6HdyUvPrau5ZjIba1yYkr7foA6WGGCFb8z+dxW8W8jUheiDEni8I7w5X/5forOg7wGUQ6S03Vi
-	Mgux7UXqJurW1GJ6rNygu5pau5IV5drHL7kADyrULFBLu5S1k4b0ld3s3B4kc4RzaO4r1vLQEBi
-	HQGOXfkj9tm6mxJ+efKTIhdnFNVDpdwG9DjjWf+cdaiJJUN5An5yJlMdw4XWvconYFfwJ1e4ej0
-	B3UEKJzPA3OkCv/6JsUpoXtxOy5rcV7siXMq+Q==
-X-Received: by 2002:a17:902:e80d:b0:2e2:d3ef:125 with SMTP id d9443c01a7336-2f1ba05c5cbmr68484005ad.5.1796631636894;
-        Mon, 07 Dec 2026 00:20:36 -0800 (PST)
-Received: from rcar_v3_final.eml ([177.2.22.192])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm46004395ad.48.2026.12.07.00.20.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 00:20:36 -0800 (PST)
-From: Wang Haoran <haoranwangsec@gmail.com>
-To: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3] thermal/drivers/rcar_thermal: fail probe when no sensors are probed
-Date: Mon, 07 Dec 2026 16:20:27 +0800
-Message-ID: <179663162752.24100.13035726939700918674@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTP4Dm+s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D9741F00A18;
+	Mon,  7 Dec 2026 08:20:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796631651;
+	bh=TSOzhGM00lt7DVig2s850sk7VY/5nl81MWEhOSYXrZY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dTP4Dm+sdQkIBN/s4RL8PyAf7X10DYQXTvaxEqXFDJn30R0k//rPIGtHgQI3BIKWe
+	 EAPvNlYYiYpRkdaaSX5Dp/kpPS0Y17N1bT/cLQfWzre8seXaa6CVfpzIGT3WpVToA7
+	 sgn2WuQK/NHDRqBnowTsH56XLsHzlYoCQe8KR5sagMhd7pcGFusgzalnLf2kT/iUru
+	 3bt87wymRaqW0QNoXSMpPUXfCk4Nvh32fVL6HHodthklV6BKPCfU9di2cMltZspISX
+	 uI0Ire8BlfNHDDTkWEugTJCTRcPGT4ytVAwQEM5HYLbybcge3qhvdhvwPrwgzaB+hf
+	 r12dKd5F6PfKA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaTxo-000000081Fw-41Pw;
+	Mon, 07 Dec 2026 08:20:49 +0000
+Date: Mon, 07 Dec 2026 08:20:48 +0000
+Message-ID: <86jyllwlgf.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Wei Lin Chang <WeiLin.Chang@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	nd <nd@arm.com>,
+	Joey Gouly <Joey.Gouly@arm.com>,
+	Steffen Eiden
+	<seiden@linux.ibm.com>,
+	Suzuki Poulose <Suzuki.Poulose@arm.com>,
+	Zenghui Yu
+	<yuzenghui@huawei.com>,
+	Catalin Marinas <Catalin.Marinas@arm.com>,
+	Will
+ Deacon <will@kernel.org>,
+	Mark Rutland <Mark.Rutland@arm.com>,
+	Paolo Bonzini
+	<pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan
+	<shuah@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Lorenzo
+ Stoakes <ljs@kernel.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Yao Yuan
+	<yaoyuan@linux.alibaba.com>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	"kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before first run
+In-Reply-To: <AS2PR08MB97865C5B146B6474A85C7CD4F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261206031105.497206-1-justin.he@arm.com>
+	<20261206031105.497206-2-justin.he@arm.com>
+	<oqqh3xwyszpkern4hrpvrl6ydcl2c7sncito4p3c27smv5wvis@547m3aowjrbi>
+	<AS2PR08MB97865C5B146B6474A85C7CD4F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,49 +101,127 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, WeiLin.Chang@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, nd@arm.com, Joey.Gouly@arm.com, seiden@linux.ibm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, Catalin.Marinas@arm.com, will@kernel.org, Mark.Rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, Sascha.Bischoff@arm.com, ljs@kernel.org, dan@pereq.eu, yaoyuan@linux.alibaba.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-rcar_thermal_probe() returns success even when no sensor was probed,
-leaving common->head empty. suspend and resume then call
-list_first_entry() on the empty list, which returns a wild pointer into
-struct rcar_thermal_common rather than NULL and crashes on every
-suspend/resume cycle for a malformed DT node with no MEM resource.
+On Mon, 07 Dec 2026 01:07:33 +0000,
+Justin He <Justin.He@arm.com> wrote:
+> 
+> Hi Wei-Lin,
+> 
+> Thanks for taking a look.
+> 
+> > -----Original Message-----
+> > From: Wei-Lin Chang <weilin.chang@arm.com>
+> > Sent: Monday, December 7, 2026 7:54 AM
+> > To: Justin He <Justin.He@arm.com>; Marc Zyngier <maz@kernel.org>; Oliver
+> > Upton <oupton@kernel.org>; Fuad Tabba <fuad.tabba@linux.dev>
+> > Cc: nd <nd@arm.com>; Joey Gouly <Joey.Gouly@arm.com>; Steffen Eiden
+> > <seiden@linux.ibm.com>; Suzuki Poulose <Suzuki.Poulose@arm.com>;
+> > Zenghui Yu <yuzenghui@huawei.com>; Catalin Marinas
+> > <Catalin.Marinas@arm.com>; Will Deacon <will@kernel.org>; Mark Rutland
+> > <Mark.Rutland@arm.com>; Paolo Bonzini <pbonzini@redhat.com>; Sean
+> > Christopherson <seanjc@google.com>; Shuah Khan <shuah@kernel.org>;
+> > Sascha Bischoff <Sascha.Bischoff@arm.com>; Lorenzo Stoakes
+> > <ljs@kernel.org>; Dan Carpenter <dan@pereq.eu>; Yao Yuan
+> > <yaoyuan@linux.alibaba.com>; linux-arm-kernel@lists.infradead.org;
+> > kvmarm@lists.linux.dev; linux-kernel@vger.kernel.org; kvm@vger.kernel.org;
+> > linux-kselftest@vger.kernel.org
+> > Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state
+> > before first run
+> > 
+> > On Sun, Dec 06, 2026 at 03:11:04AM +0000, Jia He wrote:
+> > > KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load()
+> > before
+> > > the first KVM_RUN, whereas arm64 only initialises sysreg_masks, trap
+> > > configuration, vncr_tlb and nested vGIC state on the first KVM_RUN in
+> > > kvm_arch_vcpu_run_pid_change().
+> > >
+> > > Running the full vcpu_load() path early reads unsanitised guest sysregs
+> > > and touches uninitialised nested state. For instance, if userspace
+> > > clears ID_AA64MMFR4_EL1.NV_frac to 0 (so vncr_tlb is never allocated),
+> > > sets HCR_EL2.NV=1 at EL1 and calls either ioctl, kvm_vcpu_load_hw_mmu()
+> > > queues KVM_REQ_MAP_L1_VNCR_EL2. The first KVM_RUN then
+> > dereferences a
+> > > NULL vncr_tlb in kvm_map_l1_vncr() with preemption disabled and
+> > > kvm->mmu_lock held for read:
+> > >
+> > >   [   73.636014] Unable to handle kernel NULL pointer dereference at virtual
+> > address 0000000000000078
+> > >   [   73.801972] pc : kvm_map_l1_vncr+0x48/0x2d0
+> > >   [   73.884820] Call trace:
+> > >   [   73.887253]  kvm_map_l1_vncr+0x48/0x2d0 (P)
+> > >   [   73.891422]  check_nested_vcpu_requests+0xb8/0x168
+> > >   [   73.896200]  check_vcpu_requests+0x2a0/0x428
+> > >   [   73.900458]  kvm_arch_vcpu_ioctl_run+0x2d8/0x6d8
+> > >   [   73.905062]  kvm_vcpu_ioctl+0x388/0xaf0
+> > >
+> > > Neither ioctl needs hardware vCPU state loaded before the first run.
+> > > kvm_arch_vcpu_pre_fault_memory() only populates &kvm->arch.mmu and
+> > only
+> > > needs generic vcpu_load() to set kvm_running_vcpu for dirty-ring
+> > > tracking. KVM_SET_VCPU_EVENTS has nothing to put before the first run,
+> > > and the first KVM_RUN loads the updated state.
+> > >
+> > > Skip the arch vcpu_load()/vcpu_put() callbacks until vcpu_has_run_once()
+> > > is true. In KVM_RUN, vcpu->pid is set under vcpu->mutex after
+> > > kvm_arch_vcpu_run_pid_change() succeeds and before vcpu_load(). Also
+> > > skip kvm_pmu_nested_transition() before the first run, otherwise
+> > > KVM_SET_VCPU_EVENTS injecting a nested exception calls
+> > > kvm_vcpu_pmu_restore_guest() while kvm_arch_vcpu_put() skips
+> > > kvm_vcpu_pmu_restore_host(), leaking VHE PMU EL0 counter filtering.
+> > >
+> > > With kvm_running_vcpu now set without VHE state on the CPU, an MMU
+> > > notifier triggered during pre-faulting (e.g. by concurrent or direct
+> > > reclaim) for another stage-2 MMU would cause VHE enter_vmid_context()/
+> > > exit_vmid_context() to save and load vcpu->arch.hw_mmu even though it
+> > > was never loaded. Use host_ctxt->__hyp_running_vcpu instead, matching
+> > > nVHE.
+> > >
+> > > Fixes: 34cfa9b3af17 ("KVM: arm64: Implement KVM_PRE_FAULT_MEMORY")
+> > > Fixes: 5651590be08a ("KVM: arm64: Load the vcpu in
+> > KVM_SET_VCPU_EVENTS")
+> > > Signed-off-by: Jia He <justin.he@arm.com>
+> > 
+> > [following v1's discussion]
+> > Just sharing:
+> > I don't really like this partial loading, e.g.
+> > kvm_running_vcpu != __hyp_running_vcpu does not look clean to me, but I
+> > struggle to find another way. I was thinking we could finalize the vCPU
+> > before the vcpu_load()s in the two ioctls but that doesn't seem to work
+> > as it gets hacky and affects API (because finalization can fail).
+> 
+> I agree, the split between kvm_running_vcpu and __hyp_running_vcpu on
+> VHE isn't graceful. I couldn't find a cleaner option either without
+> changing the generic KVM_PRE_FAULT_MEMORY path or breaking userspace
+> setup ordering - as you noted, finalizing early can fail and would
+> also block configuring ID regs, vGIC, PMU, or SVE after pre-faulting
+> and before the first KVM_RUN.
 
-Fail probe with -ENODEV when common->head is empty, and count the
-sensors with list_count_nodes() instead of the loop variable.
+On the other hand, we have a unique opportunity to avoid the papering
+over the issue:
 
-This was found by static analysis and is compile-tested only.
+- pre-faulting is brand new, and we can still break in as much as we
+  want (we can even take as long as we want to fix it if I disable it
+  upstream right now)
 
-Fixes: 1969d9dc2079e ("thermal: rcar_thermal: add r8a77995 support")
-Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
----
-v1: https://lore.kernel.org/r/20261026115018.3227372-1-lixicaicai@gmail.com
-v2: completely rework the fix per Niklas Söderlund's review: fail probe
-with -ENODEV when no sensors are probed instead of guarding
-suspend/resume.
-v3: check common->head with list_empty() and count the sensors with
-list_count_nodes() instead of the loop variable.
+- injecting an event is not something that makes sense much sense
+  without having the state configured. Even if an SError can be
+  injected in the non-NV case, an SEA absolutely depends on having
+  VBAR and such configured.
 
- drivers/thermal/renesas/rcar_thermal.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Given that, pre-faulting and event injection before having defined the
+state is pretty stupid. So I'd really like to explore what it takes to
+get these two suckers to do an early init rather than making
+everything else even more fragile.
 
-diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
-index af6d09a75bb6..d0695325703f 100644
---- a/drivers/thermal/renesas/rcar_thermal.c
-+++ b/drivers/thermal/renesas/rcar_thermal.c
-@@ -517,7 +517,13 @@ static int rcar_thermal_probe(struct platform_device *pdev)
- 	if (common->base && enr_bits)
- 		rcar_thermal_common_write(common, ENR, enr_bits);
+Thanks,
 
--	dev_info(dev, "%d sensor probed\n", i);
-+	if (list_empty(&common->head)) {
-+		dev_err(dev, "no thermal sensor probed\n");
-+		ret = -ENODEV;
-+		goto error_unregister;
-+	}
-+
-+	dev_info(dev, "%zu sensor probed\n", list_count_nodes(&common->head));
+	M.
 
- 	return 0;
+-- 
+Without deviation from the norm, progress is not possible.
