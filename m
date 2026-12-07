@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640996;
-	b=CFWywjj3zvfRkp2yXguQiZm/Mc8vZFSKSy3OKNG+uVVFeW4NRKI8EbV3PN4t6A1Afqw7
-	 SHCtEGhhWd9ra8mgpKUbLHMe4yy/vpZWnKfreuMVIVmb2Z3ekIGhArS81AQU8mCAkFcAI
-	 y42Me4cdrEfDL/dFGooUj8RyL2VVvlD8B4wErIRU+oYhtkhNNMKpY6k19vskAkTA2eUPO
-	 fryDL4reDGNfgbfdm+sv/41XLGccdLVkGzotZtqgVXOrpcwMhWO5Qgz9c04TVEOuRU3uf
-	 66Te7uy4EzQApWWojDsvjHDEpS3zH8zezHwi7pg+DO7kLn9nb0gN921MF5my/toK1dw==
+	t=1796641010;
+	b=J7yOnDiKo1x8jjcYDfSnIVyShtvlYS0jacnyJdJYnhU1VI7gD4eMtfoXwPvCEl2wtZkZ
+	 iadS7JclrI/bfA53QsPPPSICqBNUej8+HjcaNKwcezFH3eyrBU7vOG+Ui1zjEiG77vbKI
+	 pmNIRKw1wG7IcUr+UQd5Ucbbr87QyhviMf5rgeLTr1LQO8YgozJ8Meb5yo0nxLtRX9/mK
+	 H05ftZJRss3/6QOYFfPQoCUoXBJr5pVR/WlZM5iuxCcJ7UeOqckk6vZDDPsIZNMX3xEF0
+	 U3146VuN3WxF6DfB54dytY5bOTVKzexjc1JmxL9+UQ1HRhdFvGh2IIW5llGzDEJo5vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640996;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=E/b7hZQiLoM4OIYJvmkf/aswbpZMA+DNBOC+o/yiVw8=;
-	b=YWV/iQF9+6AeYEtKMc+uI4g2EqxChHWWZe0AwJP6Zrd+dDfTn35JsRirBstezsK1ZxiU
-	 V6yQ20+QLUQZHiXOnCeDPbYtlcIZRSR4c6t52jwQpRnRDF4nEYS5RUgmj5m+QAn1UGxJL
-	 WMrPtsZfqM710bvdXROlgv9fWnwgzyi/RVIGuv1MXDaqqVpJRhjqjNrJhVAGOa1Q9l31Z
-	 SNKgnUwdgCxRS5UJlIV87NFtS7PhOuBh90ijnq2wHGFZpXjy9Wm3pSppKCBd9hd4/JTog
-	 u8y92UMU5EPxRaVcDjdn182tVang6kpywYhmiTnc5K09kEvZwtIZI3JTvNcP4a1t4BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641010;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1CS9xBRjfGBWGoP3zr7c724N8iQBmMedmuVLRs+3Ylk=;
+	b=vsQQNemtkfWYK9Ms4/vXMOOqZj+9ObfzWnO9kScr570QeeB/IG7wVCYFOON/LwJ5Bbjp
+	 VxiKZXV8W2/WJYkX+n1BD69dcXC24xwmppHYF6eGrj4xQnWpUcTJmaTM2+Ast0q4Z4nUf
+	 W3hBBJgEbyD4/hRwBMdhC0WGlX9Q7B6f68C+aM9wW1xvbNQa5BXvH5FJVCBvKy4LlpHk+
+	 PS3Uu2DLj/6AC74bghPE9JCLWD1ffLPS0YpVa3VU/oqIwEAhumNOi7zCvOGVIGMjnjgqh
+	 J/PTC4XKNlKN2mOVZGDwI/ZKszaZSx0H4UqwUN/R6RHpVJELk0OnJMJrVhYpfviVQdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oC79F9M9;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8y0bcO0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D485606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D485606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2A5AB606A31D;
+	Mon,  7 Dec 2026 10:56:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oC79F9M9
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386d1859e1cso3081262eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 02:56:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796640996; x=1797245796; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E/b7hZQiLoM4OIYJvmkf/aswbpZMA+DNBOC+o/yiVw8=;
-        b=oC79F9M93hwwY/VhjtkFbgi8TAa7jTGVtVQk1q1Gr5P9jy7z7/E2NdzDf1U4qRIyGR
-         n5aQaOIL7fmCmYRK1HUGWCPu9cNAmspQpeJ8wAtjDNngAFII+djMMnKl8/X5HoHFE3+H
-         NcsxhJE1Mxzu5L5rl9QoZMMjNKKaV6gKlQRYw1X/8wfus19Qk2YKN/n3SQUa7ypE6+XU
-         6OfxsoZn50gdVN6HWaiNoJ/EbuX07Wi/PCEwH6M/Y0iz+pRg7vLuxEQQM+oEECIuhS6m
-         Pj/raGoq79gsLYZzUK+70mROCMMbE8mu2OEDhHRtXEYcIT/yPlqIhs8fDpiz1a96g5dG
-         +2nQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796640996; x=1797245796;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E/b7hZQiLoM4OIYJvmkf/aswbpZMA+DNBOC+o/yiVw8=;
-        b=WqxRa/fqTJIhLtYZK90OZii28j3gyTIid2s0ZY1tcDnXzkdsg4DnU8eIRMbc794KwD
-         DmTCF5rykCxDwpaOZjpEVbTotwFneGmc0Paz5UjTCzJR4lfQkCsXneg6Os2g41mRUiXi
-         z6zRIjXYl+kULAIcDvrVeW6bx2m85/tEHErl5V0mcnN+vpZhHarOCIJbE7G5XkZnYL5n
-         E5j8Jb8nBop0J6xSoRAb8ghNeEzhSWRegVNRtyyEo+6VxJANpH0j0gH0fUUNyAlxZHhn
-         ZeLKZnzsV8fFb5fmyuKEgvUD2115JZYDhMHVWJq9sjvxWEtiaXhDLN2kM1z/OjZdB1h4
-         6++g==
-X-Forwarded-Encrypted: i=1; AL+hErFgMSGzl0fFGxQ9VISK9uRtcNVz7OvMCWjGOXupAbPwnXtllJIppHJX/RRMHiEmJghc1SzS7RHH9HkUUQU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjrFKxLeWDCuha+B1GaA5vf+Fv1rhQJBJpnZOeBGyJyXG3CAA/
-	JZJOEgqNnN+fTIDP4TJykjrXSGXLMy81GCOJeBe+AI9RYTpD+2cf/tw9
-X-Gm-Gg: AZFdTZeE9U2zVkHb4MTcxrTirFOjL+mbq7UIYqwTgwVIoRygHZigY1RkwABsYppM7ZN
-	AlSc/qcD8R8GhlaTRY5OvwA+70h35knN4husGErTKKqDxBUO3wQd6wb5sss4u76aQkPuGRnI1lE
-	ebr1cafTfGv7qxLRheMpcJXhmyuwppmX+8NRNrM33i0j30YSsuRHRiPDdGYcvGq/GP3pSVuFZuC
-	OiVaufRTi4PfVICwYetjM+hjHjj6zDoJqoFoy3QZutm9a8ZI4doWzpzGGVo5O9+cAisvktWBaHf
-	f8xscHqH2iTKGOzQpl/Jcwo5XZ3+a5b8FjeyCbLa1zJpHIVINBdmjEJLHgGaOC3jEOwDanX9tG3
-	oxsGVizZwfbD2LYopJbHX144la0gh1EUInBjIM1F377Hsb3D13lxKkTwh6oAm3a1iUCc7X3mkte
-	2AaVpsGhYLigTLaV+5M4n6NS/J8Ca+fjOoD6pSMOwZziW52WIGY4L94xk8Fz0WRSmFA9OA+yLiI
-	QXkk9qe0eAqL+NX+5uAmkcQQXh4w3VTv/ZLIvyxJbEcju9Pz6LFplavRk12Wi3/95kgSJ4l0e+o
-	US/ofawHr09l7Byhpr75bcp1KIpkItKxpxFbBrj0RvsVo4U7l8FAC+xb09HXwQus3K+FZYeBPm9
-	0RBw=
-X-Received: by 2002:a05:693c:2d8a:b0:386:ebd4:c0e4 with SMTP id 5a478bee46e88-38742d7ff8fmr18542872eec.16.1796640995579;
-        Mon, 07 Dec 2026 02:56:35 -0800 (PST)
-Received: from ThanhNguyxn ([2001:ee0:4101:4a8f:64ca:555:3797:7f8a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207a50fsm42045880eec.1.2026.12.07.02.56.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:56:35 -0800 (PST)
-From: Thanh Nguyen <thanhnguyentuan2007@gmail.com>
-To: Ian Abbott <abbotti@mev.co.uk>,
-	H Hartley Sweeten <hsweeten@visionengravers.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org,
-	syzbot+516526e174b85b412d92@syzkaller.appspotmail.com,
-	Thanh Nguyen <thanhnguyentuan2007@gmail.com>
-Subject: [PATCH v2] comedi: comedi_parport: reject per-CPU IRQs in parport_attach()
-Date: Mon,  7 Dec 2026 05:56:25 -0500
-Message-ID: <20261207105625.639-1-thanhnguyentuan2007@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8y0bcO0
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2CD921F0093B;
+	Mon,  7 Dec 2026 10:56:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796641009;
+	bh=1CS9xBRjfGBWGoP3zr7c724N8iQBmMedmuVLRs+3Ylk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=l8y0bcO0DjC0baCSHDaxXh+EZkxpH1RY/0sD6SkOe3fUCeq77X4udXgp5agoZLK0r
+	 XjRBmRpcTh2JiuJu6N/F0U70Tq6qGDOzmfHF/xBS+L5u3n/5YGPjL3PbTnuNPo/cZC
+	 OHZa476ecnrgvF9tfiw2FxiOxSDFDMg3vqYRYOfqImnBTmRin0PwEU+oiS8JfZ/tEa
+	 VOhFkWcy8yOFeTNwpBRs6Hu/Nm3LXoYN8O5esqOXdCRYId99GoYjGgw/YaVdWES472
+	 HJxr4leOnPc/VE5SPlV9+1zhdr70MWr8YwpWIZTFj0JvuPfGaE+PrTEbt3ONWa7kKX
+	 VNGXfJxFz4FSA==
+Date: Mon, 7 Dec 2026 11:56:46 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Nicolae-Daniel Deaconescu <Nicolae-daniel.Deaconescu@analog.com>
+Cc: Sergiu Cuciurean <sergiu.cuciurean@analog.com>, 
+	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org
+Subject: Re: [PATCH 2/2] iio: adc: add ltc2387 driver
+Message-ID: <axaJhgMUbT7X-7NF@monoceros>
+References: <20261027134409.76824-1-Nicolae-daniel.Deaconescu@analog.com>
+ <20261027134409.76824-3-Nicolae-daniel.Deaconescu@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,65 +60,362 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="6zzszq7qhgjcq2rv"
+Content-Disposition: inline
+In-Reply-To: <20261027134409.76824-3-Nicolae-daniel.Deaconescu@analog.com>
 
-parport_attach() accepts a user-supplied IRQ number in the legacy ISA
-range 1..15 from COMEDI_DEVCONFIG (it->options[1]) and passes it
-directly to request_irq().
 
-Because CONFIG_COMEDI_PARPORT only depends on HAS_IOPORT, it can be
-enabled on non-ISA architectures such as RISC-V where virtual IRQ
-numbers 1..15 may be mapped to per-CPU interrupts (IRQ_PER_CPU /
-IRQ_PER_CPU_DEVID). Calling request_irq() on an IRQ_PER_CPU_DEVID
-interrupt triggers WARN_ON(irq_settings_is_per_cpu_devid(desc)) in
-request_threaded_irq() and returns -EINVAL, and a parallel port can
-never legitimately use a per-CPU interrupt.
+--6zzszq7qhgjcq2rv
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 2/2] iio: adc: add ltc2387 driver
+MIME-Version: 1.0
 
-Skip requesting the interrupt when irq_is_percpu() or
-irq_is_percpu_devid() is true, so the device still attaches without
-interrupt support as it does when request_irq() fails.
+Hello,
 
-Reported-by: syzbot+516526e174b85b412d92@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=516526e174b85b412d92
-Fixes: 241ab6ad7108 ("Staging: comedi: add comedi_parport driver")
-Signed-off-by: Thanh Nguyen <thanhnguyentuan2007@gmail.com>
----
-Changes in v2:
-- Also reject IRQs with irq_is_percpu() set as suggested by Ian Abbott.
-  irq_set_percpu_devid_flags() sets both IRQ_PER_CPU and IRQ_PER_CPU_DEVID,
-  while some legacy per-CPU interrupts only set IRQ_PER_CPU; checking both
-  rejects all per-CPU interrupts.
-- Kept the 1..15 ISA range check from commit 790ea6844593 ("comedi:
-  comedi_parport: validate the IRQ supplied by userspace"), which prevents
-  claiming dynamically mapped PCI/IO-APIC GSIs (>= 16) whose descriptors
-  can be freed while the handler is still attached.
+On Tue, Oct 27, 2026 at 03:44:09PM +0200, Nicolae-Daniel Deaconescu wrote:
+> +static int ltc2387_set_sampling_freq(struct ltc2387_dev *ltc, int freq)
+> +{
+> +	unsigned long long ref_clk_period_ns;
+> +	struct pwm_waveform clk_gate_wf =3D { }, cnv_wf =3D { };
+> +	unsigned long long period_cycles;
 
- drivers/comedi/drivers/comedi_parport.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+u64?=20
 
-diff --git a/drivers/comedi/drivers/comedi_parport.c b/drivers/comedi/drivers/comedi_parport.c
-index 94284ff15..c631d834b 100644
---- a/drivers/comedi/drivers/comedi_parport.c
-+++ b/drivers/comedi/drivers/comedi_parport.c
-@@ -57,6 +57,7 @@
- 
- #include <linux/module.h>
- #include <linux/interrupt.h>
-+#include <linux/irq.h>
- #include <linux/comedi/comedidev.h>
- 
- /*
-@@ -244,7 +245,9 @@ static int parport_attach(struct comedi_device *dev,
- 	outb(0, dev->iobase + PARPORT_CTRL_REG);
- 
- 	/* only ISA interrupts are valid on a parallel port */
--	if (it->options[1] >= 1 && it->options[1] <= 15) {
-+	if (it->options[1] >= 1 && it->options[1] <= 15 &&
-+	    !irq_is_percpu(it->options[1]) &&
-+	    !irq_is_percpu_devid(it->options[1])) {
- 		ret = request_irq(it->options[1], parport_interrupt, 0,
- 				  dev->board_name, dev);
- 		if (ret == 0)
--- 
-2.56.1
+> +	int ret, clk_en_time;
+> +	u32 rem;
+> +
+> +	if (freq <=3D 0 || freq > ltc->ref_clk_rate)
+> +		return -EINVAL;
+> +
+> +	ref_clk_period_ns =3D DIV_ROUND_UP(NSEC_PER_SEC, ltc->ref_clk_rate);
+> +
+> +	cnv_wf.duty_length_ns =3D ref_clk_period_ns;
+> +
+> +	/*
+> +	 * The goal here is that the PWM is configured with a minimal period not
+> +	 * less than 1 / freq (with freq measured in Hz).
+> +	 *
+> +	 * When a period P (measured in ns) is passed to pwm_apply_state(), the
+> +	 * actually implemented period is:
+> +	 *
+> +	 *      round_down(P * R / NSEC_PER_SEC) / R
+> +	 *
+> +	 * (measured in s) with R =3D ltc->ref_clk_rate. So we have:
+> +	 *
+> +	 *        round_down(P * R / NSEC_PER_SEC) / R =E2=89=A5 1 / freq
+> +	 *      =E2=9F=BA round_down(P * R / NSEC_PER_SEC) =E2=89=A5 R / freq
+> +	 *
+> +	 * With the LHS being integer this is equivalent to:
+> +	 *
+> +	 *        round_down(P * R / NSEC_PER_SEC) =E2=89=A5 round_up(R / freq)
+> +	 *      =E2=9F=BA P * R / NSEC_PER_SEC =E2=89=A5 round_up(R / freq)
+> +	 *      =E2=9F=BA P =E2=89=A5 round_up(R / freq) * NSEC_PER_SEC / R
+> +	 */
+> +
+> +	cnv_wf.period_length_ns =3D
+> +		div_u64_rem((u64)DIV_ROUND_UP(ltc->ref_clk_rate, freq) * NSEC_PER_SEC,
+> +			    ltc->ref_clk_rate, &rem);
+> +	if (rem)
+> +		cnv_wf.period_length_ns +=3D 1;
 
+cnv_wf.period_length_ns =3D DIV64_U64_ROUND_UP((u64)DIV_ROUND_UP(ltc->ref_c=
+lk_rate, freq) * NSEC_PER_SEC,
+					     ltc->ref_clk_rate);
+
+and drop rem?
+
+> +
+> +	/* Gate the active period of the clock (see page 10-13 for both LTC's) =
+*/
+> +	if (ltc->lane_mode =3D=3D TWO_LANES)
+> +		clk_en_time =3D DIV_ROUND_UP_ULL(ltc->device_info->resolution, 4);
+> +	else
+> +		clk_en_time =3D DIV_ROUND_UP_ULL(ltc->device_info->resolution, 2);
+> +
+> +	clk_gate_wf.duty_length_ns =3D ref_clk_period_ns * clk_en_time;
+> +	clk_gate_wf.duty_offset_ns =3D LTC2387_T_FIRSTCLK_NS;
+> +
+> +	if (cnv_wf.period_length_ns < clk_gate_wf.duty_length_ns)
+> +		cnv_wf.period_length_ns =3D clk_gate_wf.duty_length_ns + ref_clk_perio=
+d_ns;
+> +
+> +	clk_gate_wf.period_length_ns =3D cnv_wf.period_length_ns;
+> +
+> +	if (clk_gate_wf.duty_offset_ns >=3D clk_gate_wf.period_length_ns)
+> +		div64_u64_rem(clk_gate_wf.duty_offset_ns,
+> +			      clk_gate_wf.period_length_ns,
+> +			      &clk_gate_wf.duty_offset_ns);
+> +
+> +	ret =3D pwm_set_waveform_might_sleep(ltc->cnv, &cnv_wf, false);
+> +	if (ret < 0)
+> +		return ret;
+
+There is an implementation gap in the pwm core. The issue is that an
+inverted flag from devicetree is ignored. (This is just a note here,
+it's on my todo list.) So there are surprises if that flag is used in
+the device tree.
+
+> +	ret =3D pwm_set_waveform_might_sleep(ltc->clk_gate, &clk_gate_wf, false=
+);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	period_cycles =3D mul_u64_u32_div(cnv_wf.period_length_ns,
+> +					ltc->ref_clk_rate, NSEC_PER_SEC);
+> +	if (!period_cycles)
+> +		return -EINVAL;
+> +
+> +	ltc->sampling_freq =3D DIV_ROUND_CLOSEST_ULL(ltc->ref_clk_rate,
+> +						   period_cycles);
+> +
+> +	return 0;
+> +}
+> +
+> +static int ltc2387_setup(struct iio_dev *indio_dev)
+> +{
+> +	struct ltc2387_dev *ltc =3D iio_priv(indio_dev);
+> +	struct device *dev =3D indio_dev->dev.parent;
+> +
+> +	if (device_property_present(dev, "adi,use-two-lanes"))
+> +		ltc->lane_mode =3D TWO_LANES;
+> +
+> +	return ltc2387_set_sampling_freq(ltc, 15 * MHz);
+> +}
+> +
+> +static int ltc2387_read_raw(struct iio_dev *indio_dev,
+> +			    const struct iio_chan_spec *chan,
+> +			    int *val, int *val2, long info)
+> +{
+> +	struct ltc2387_dev *ltc =3D iio_priv(indio_dev);
+> +
+> +	switch (info) {
+> +	case IIO_CHAN_INFO_SAMP_FREQ:
+> +		*val =3D ltc->sampling_freq;
+> +		return IIO_VAL_INT;
+> +	case IIO_CHAN_INFO_SCALE:
+> +		/* Referred to the SMA input, so divided by the front-end gain. */
+> +		*val =3D ltc->vref_mv * 2 * 1000;
+> +		*val2 =3D ltc->gain_milli << chan->scan_type.realbits;
+> +		return IIO_VAL_FRACTIONAL;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+> +
+> +static int ltc2387_write_raw(struct iio_dev *indio_dev,
+> +			     struct iio_chan_spec const *chan,
+> +			     int val, int val2, long info)
+> +{
+> +	struct ltc2387_dev *ltc =3D iio_priv(indio_dev);
+> +
+> +	switch (info) {
+> +	case IIO_CHAN_INFO_SAMP_FREQ:
+> +		return ltc2387_set_sampling_freq(ltc, val);
+> +
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+> +
+> +static void ltc2387_pwm_disable(void *data)
+> +{
+> +	pwm_disable(data);
+> +}
+> +
+> +static void ltc2387_regulator_disable(void *data)
+> +{
+> +	regulator_disable(data);
+> +}
+> +
+> +static void ltc2387_clk_disable(void *data)
+> +{
+> +	clk_disable_unprepare(data);
+> +}
+> +
+> +static const struct iio_info ltc2387_info =3D {
+> +	.read_raw =3D ltc2387_read_raw,
+> +	.write_raw =3D ltc2387_write_raw,
+> +};
+> +
+> +static const struct of_device_id ltc2387_of_match[] =3D {
+> +	{
+> +		.compatible =3D "lltc,ltc2387-16",
+> +		.data =3D &ltc2387_infos[ID_LTC2387_16]
+> +	}, {
+> +		.compatible =3D "lltc,ltc2387-16-x4",
+> +		.data =3D &ltc2387_infos[ID_LTC2387_16_X4]
+> +	}, {
+> +		.compatible =3D "lltc,ltc2387-18",
+> +		.data =3D &ltc2387_infos[ID_LTC2387_18]
+> +	}, {
+> +		.compatible =3D "lltc,ltc2387-18-x4",
+> +		.data =3D &ltc2387_infos[ID_LTC2387_18_X4]
+> +	}, {
+> +		.compatible =3D "adi,adaq23875",
+> +		.data =3D &ltc2387_infos[ID_ADAQ23875]
+> +	}, {
+> +		.compatible =3D "adi,adaq23876",
+> +		.data =3D &ltc2387_infos[ID_ADAQ23876]
+> +	}, {
+> +		.compatible =3D "adi,adaq23878",
+> +		.data =3D &ltc2387_infos[ID_ADAQ23878]
+> +	},
+> +	{}
+
+{ } is more common than {}
+
+> +};
+> +MODULE_DEVICE_TABLE(of, ltc2387_of_match);
+> +
+> +static int ltc2387_probe(struct platform_device *pdev)
+> +{
+> +	struct iio_dev			*indio_dev;
+> +	struct ltc2387_dev		*ltc;
+> +	int				ret;
+> +
+> +	indio_dev =3D devm_iio_device_alloc(&pdev->dev, sizeof(*ltc));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	ltc =3D iio_priv(indio_dev);
+> +
+> +	ltc->vref =3D devm_regulator_get_optional(&pdev->dev, "vref");
+> +	if (!IS_ERR(ltc->vref)) {
+> +		ret =3D regulator_enable(ltc->vref);
+> +		if (ret) {
+> +			dev_err(&pdev->dev, "Can't enable vref regulator\n");
+> +			return ret;
+> +		}
+> +		ret =3D regulator_get_voltage(ltc->vref);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		ltc->vref_mv =3D ret / 1000;
+> +		ret =3D devm_add_action_or_reset(&pdev->dev,
+> +					       ltc2387_regulator_disable,
+> +					       ltc->vref);
+> +		if (ret)
+> +			return ret;
+> +	} else {
+> +		if (PTR_ERR(ltc->vref) !=3D -ENODEV)
+> +			return PTR_ERR(ltc->vref);
+> +
+> +		ltc->vref_mv =3D LTC2387_VREF; /* Internal vref is used */
+> +	}
+> +
+> +	ltc->ref_clk =3D devm_clk_get(&pdev->dev, NULL);
+> +	if (IS_ERR(ltc->ref_clk))
+> +		return PTR_ERR(ltc->ref_clk);
+> +
+> +	ret =3D clk_prepare_enable(ltc->ref_clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_add_action_or_reset(&pdev->dev, ltc2387_clk_disable,
+> +				       ltc->ref_clk);
+> +	if (ret)
+> +		return ret;
+> +	ltc->ref_clk_rate =3D clk_get_rate(ltc->ref_clk);
+> +
+> +	ltc->clk_gate =3D devm_pwm_get(&pdev->dev, "clk_gate");
+> +	if (IS_ERR(ltc->clk_gate))
+> +		return PTR_ERR(ltc->clk_gate);
+> +
+> +	ret =3D devm_add_action_or_reset(&pdev->dev, ltc2387_pwm_disable,
+> +				       ltc->clk_gate);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ltc->cnv =3D devm_pwm_get(&pdev->dev, "cnv");
+> +	if (IS_ERR(ltc->cnv))
+> +		return PTR_ERR(ltc->cnv);
+> +
+> +	ret =3D devm_add_action_or_reset(&pdev->dev, ltc2387_pwm_disable,
+> +				       ltc->cnv);
+> +
+
+No empty line between assignment and error checking please.
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	ltc->device_info =3D device_get_match_data(&pdev->dev);
+> +	if (!ltc->device_info)
+> +		return -EINVAL;
+> +
+> +	ltc->gain_milli =3D ltc->device_info->default_gain_milli;
+> +	device_property_read_u32(&pdev->dev, "adi,gain-milli", &ltc->gain_milli=
+);
+> +	if (!ltc->gain_milli)
+> +		return dev_err_probe(&pdev->dev, -EINVAL,
+> +				     "adi,gain-milli must be nonzero\n");
+> +
+> +	indio_dev->channels =3D ltc->device_info->channels;
+> +	indio_dev->num_channels =3D ltc->device_info->num_channels;
+> +	indio_dev->dev.parent =3D &pdev->dev;
+> +	indio_dev->name =3D ltc->device_info->name;
+> +	indio_dev->info =3D &ltc2387_info;
+> +
+> +	ltc->back =3D devm_iio_backend_get(&pdev->dev, NULL);
+> +	if (IS_ERR(ltc->back))
+> +		return dev_err_probe(&pdev->dev, PTR_ERR(ltc->back),
+> +				     "failed to get IIO backend\n");
+> +
+> +	ret =3D devm_iio_backend_request_buffer(&pdev->dev, ltc->back, indio_de=
+v);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_iio_backend_enable(&pdev->dev, ltc->back);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* axi_ltc2387 has a single capture channel carrying every scan element=
+=2E */
+> +	ret =3D iio_backend_chan_enable(ltc->back, 0);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D ltc2387_setup(indio_dev);
+> +	if (ret < 0) {
+> +		dev_err(&pdev->dev, "\nltc2387 setup failed\n");
+> +		return ret;
+> +	}
+> +
+> +	return devm_iio_device_register(&pdev->dev, indio_dev);
+> +}
+> +
+> +static struct platform_driver ltc2387_driver =3D {
+> +	.probe          =3D ltc2387_probe,
+> +	.driver         =3D {
+> +		.name   =3D "ltc2387",
+> +		.of_match_table =3D ltc2387_of_match,
+> +	},
+> +};
+
+Aligning =3D in struct initializers typically diverges over time (or
+results in patches that have to touch more lines than semantically
+necessary). Here the alignment is broken from the start which makes it
+pointless in my opinion. If you ask me, just use a single space before
+each =3D.
+
+
+--6zzszq7qhgjcq2rv
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsWkOwACgkQj4D7WH0S
+/k5N/Qf/X0/H2uvzWK3pB0wfSb4FIPMxIYMb6XOCg6T3lk2OwSMGT0EIaFTGnir0
+RzTjHGzfj2ccNI/UsEfpngW9KHqzTp5+OHgZUDN0b2klZMDIwNMZvkHB10Ovcrhv
+tRGnp7W6GNlZJK1mRf0xf6rzKLUuCzhTe1E1fhhRM+zODRemns8pbY8ecUD+0oEF
+2Ze/aHOno5f/gBqwzw0+R09+SsNrw2joWW4KO+sHRSWfazJ64Sf0b7hzNFBczJvz
++cEyb71/qV4SVW6w+ZEmOWx3pv/KfRoc3WW0U8Rsr6NOBCUohdGeEjy7U2V8rQHJ
+PNVx473PkApEcXxWThw6b8tFBRW0DQ==
+=1q13
+-----END PGP SIGNATURE-----
+
+--6zzszq7qhgjcq2rv--
