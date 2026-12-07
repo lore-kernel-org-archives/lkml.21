@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.135.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620166;
-	b=ZDMXlJw8pnAeM1Y3O5qBrB+aoKgRqfqvf/YDA3NdMJUTxNlbF8s0SocnoeEkW6xs+rOY
-	 p/SODLt9QuMT6UB8KWw+4gQYJis2fZ3AO5ZyWLP/mK9G6XTPKUlILy78mxJSXFRmfU/8t
-	 4LPMDv9sGVkdECGx9T4lvvWQP0CCR5Jtttd8eKkOS3jkeDaZFly/blJUuCV8kpgL24yYi
-	 g3mgqKtGyDPpF8fg3/dn+cgdmlOk7FpEN9FpAReo09P3s32odJ3GxZARvoWFx7aFPPtDk
-	 lbEt59WPnYFlX5/+GSJuESuSdWvVrQkQ31gEN7rWkzPQBdtYUrFOa9RU4WTgexCLcPA==
+	t=1796620195;
+	b=PA7eIIXmgRl4efYJwQwuW5q5dq+JLocS6dIARcsqlvmh/bHhO+lXk3wsxcIdx3wXRQ5C
+	 dq79IlYCe6DSTO+3HtQH0L1mFp4g3GwBeYtHWsXvZC3bIIqueG8IU6F6idc10Dwn55yQo
+	 AX6O+ipgAdz8y3GOaZhLdP+CGv0GAGSzu9ETN0sw3oCCuU89/B86Nvi9EviN6OK3AGAm0
+	 77pDaq1rKrDWthzzN5TDJltzsIsm9kghHU6l+OfO+eXPGykyYPvT5+BLtM5FQTh3onqza
+	 i5EyryxhyUN5i2Q2pnmykX35AOCAroAqV4z+8n8skS6nphqdmQZvpOt9sNxovOxNH7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620166;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:References;
-	bh=h6OZ8hpmd/4MdnfNzx0BBY3cUOzV0tqsmC1UhafPYTY=;
-	b=s0X/6usgHXe6eeAn+4Ft0IBm1c9SuASCeOX4XksXd6MsSi1XKlFjf7VA4TGFHbHRDSk3
-	 ye+ZHQ15FC2DzXvzq7aZ8YBFsNbVpCsXmNJQeO8Nzmk78Q/dZoyTfkCrAoPRjHhFPPldm
-	 Eq0Z7Oq3z/0zylPK/91k8DHRMwdGZjoRobfx3s1jMOP6fp8paGs0CGbb9ASEdhQDyF2oN
-	 Lffv3pZSnLKk/ki3nxS5qnoa2OJ4EBpsMi1cLAJTB1tb55J47Da/fst3/F/YHJSR6Tc7l
-	 5Z0oIRq0GkSvNOxh9RvQjnGhQoGUKaF68LYgbOqtkKP2XkDCLzXXzyU1Yxp4oOan/tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620195;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=8t5kgQf7dGaNb/DuHbjm2K6iD/1P22WVZ+QLUobGjbw=;
+	b=XcSuBW0C1HQt0VDYMJZA2FzAmhNDBwexvP/4tLJHrkKhqsSSUMGBtcGjiYZglrG2yAMr
+	 USBYm+xrLeB43e8sPsElMJLDzgRQt0BegowK6MZqe4j8NCM7lCulYP6JtNLPmTvepHB3T
+	 HOzpg2DNse38g1pZpiRT1FMaDRn5danGnm3bocZSs6dbuklFh4gDeuvDJRNTOlIENkLdu
+	 aBddIs1OWxfqM6zEjos4b7Q0jZLpJ08w3RCmUALfILV1eAl9Bwocs5SuCSVGG94rU/v9Q
+	 oKHW1oztitacLaPH8Yr2idx1K6tY7pEWd4oHM1eVx+RwiqcuQS+gEVLQSHhpqyztHkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=O7gt7avs;
-	arc=none smtp.remote-ip=74.6.135.125
-Received: from sonic310-15.consmr.mail.bf2.yahoo.com (sonic310-15.consmr.mail.bf2.yahoo.com [74.6.135.125])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mz6DqlZ0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F38606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:09:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F38606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E0E606A31D;
+	Mon,  7 Dec 2026 05:09:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=O7gt7avs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796620165; bh=h6OZ8hpmd/4MdnfNzx0BBY3cUOzV0tqsmC1UhafPYTY=;
- h=From:To:Cc:Subject:Date:References:From:Subject:Reply-To:Content-Type; b=O7
- gt7avs1Zgv4NNC28Oq2q0359iZYeq4pMwoQCRl/KVtMCBvzQjmDQItSN5hPtU2PuI0E24cSzW5YRS
- ghuhlhrCuZbSHcbj2oc6QmNfcBbbHw2o7RvUpr2c21v6LINJs20FLpa6p+1YifTF4HO874iufnKcE
- sYL+A1Uk6fgbH3Zo1BYwDFrIM2cahk2HO+jV9nq1HA5Wj7QVI9rx5JqQDM7bWGAqeUckIksuF65wi
- aisOcdB17RXZd4NvtgF4e6ls/eD5sCBL/V2ARwzG/TJ9RsAFwojyIekhFyzSZr4azmcMYSJrsLe44
- owkv9G4v91hd8GCk9F9YoBdA3JeEDJcQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796620165; bh=K4PpExyoaB96s7ZVJl0zvcAv/6yYAiQebuJCFBPZmda=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=hMnS0KiHF2zJp2hiBIunhpJmmpk
- gaY9nIw4gshVAOIH+uAJsOUCBl3DPkrWUt2d2v4p03u1Nud77q7adLVhCObITYClH+dQH614r/InV
- cMjRf19yFlJJGMegyG8mZE2JCKsp1cFc54rSheWAVxJG9ibwKde2BzAGOW4CDpZRLa5n+GxHMh+bE
- 59p41wRcc5sXywNherqjfjbHf521WdwnJXjkOcXF7lgaahLyMe7+eTHN0j5TFdeXhv2TVTqeajmsj
- Pm3I2EqTdhVAMgGQGfeOHvKvJOcMoDQrDNx4Zg5v8bTHa5rUTMLLlE2SY8jLxAdy0qD4HFDJbkq25
- f0vbcvw==
-X-YMail-OSG: urkISkYVM1mOgV_0ZnFGfMiGt7OHXCrXk5bzGDrsaoK8OgPQb9_tN9ZbHwM5shx
- vlLkMfhiixR86bllqgwduzwZafoGIysMNUYPi7sXffXPVTNOL0mumjEOMy5p6svOC2KGIhsnZfLP
- nBn_nAP9RL6364cmwWahmG_X.JkCMC6yYBx_hYJ0HWwxAkusAuC7kb4dSHpD8dGQEMM8t7dAbIQT
- m3Zs_JPa30ibFAkCB8y4hlp1.s3vFz1lqPAhvqS9aBRt26asySCK5SUkj6bTGL2asdKSQV7G3dLd
- aysx2z._gxyKGMdVchEnqWS3MSSWm78RMH_pJaCKvyKwFIg6aqrk1lGrU23tXogpmZEacjkjn19j
- W2raAbj_pPHj8fIGz2OBAIZ1G7yMyQSBKMZwIzONcK6k_IimMJ_yyFPUYCEBaVZDGsVcGcTe8cRU
- 5b0vs0xGC3fBaY1mlO694sAWXCgJiCU1KcevZW6gXDqB9kzTiAcb698WBVuzxyTEyuHC7G9Hwrae
- eV8r3FUUNpNBPbFWeSN.1vr4Q_IGvaEnpPnGhskAh5H73YmWzCNP6PKulMIMjoF2G9fhufwz1lVu
- 2DNoUAGE_q0En9gzSYqTARAo7xj2geut5njVTwqJzUEyQDq.SWdi_oo1n5ePxxkvmb_ulCyy0_WQ
- lHH8jBym1y3UqnoU.rVl_4BbsbXg7LS1hyUD1lS3e.gHzsqfQfckLHea9RPkmavwvUJiHPvQL2AR
- 0X9KNPI.7WuO.XQ1r7CliCpPaacmxRXntkBU0uROlCZkr4jaeZAeebAQzJFkEHJbHGlPDDEcoS7s
- YtGYwW8gEkxuivG11BHCWY5t4BSMa_K1yKv5J0N6JE7m0kniCVrMjEseeLRTncBJiwfKSECOS6Y1
- 0bRdJVl7tXccQxArrHfcJ4Vup7lEsMkSlQJNWybHvxsMRr5y_7McC.fwPTGHpLnb1feXxf5lW9SA
- avgFeNqWcP1Zb0NrAVqDZfEbfdcHuPcGn1S35LNsf28pZCRkczgQCNGJfGOlDh32x83MfceZ1n.Q
- aHDWpHcDDDMLdrco1sYAy.crMoK6DczsovKaWtVSSQCbn_NKxkaR.8f.2Kh7qxYRV3p3WnIK29WW
- VJY5tW2fJEI_uO7CL4biVhg6hCYhknvMzG8HTyCzzmMw_vqeTaOE_u8j8Hf5Sop2Uhzzz02zmALg
- 6zNmsVRTUR8OQ8InlOunwfT4wKqnZpSKTj9Kqf3viaVOZ4KlCywDEF8KawQhQ7DS_GazKthMWO4D
- K3fBxn.qtXbUdcnlTgCSQaFUcp6vLCiC1.z2qee0j0IogTZFf6i4af0K9MfTCu.u9IHanXoYHTvG
- enls4Q01e66y5XMo2QufMfzyeb1nJstOvwLXC_VVOje_CVoM1NgCFGTM94GFLrxBQUga4j2d53vC
- E1meXe5ig4AxHyF6updWjK_1sTNkI6UADbRjbeuK464Tth7FKT5tlCBipsnsALPLmfRiHwlBx5ff
- zfECu_NCakKwbaWM1o08Qws61jF9MU2Q8ILVhiWjzYb7IAr1nmJOgzmKNzv_Ekyo9uX0OVUDbb27
- CRqigFh.OD1PnWISjAa5PUCnySqrNXBo0S4M6HRgETlKVC40KrPBZPMD0_vGAVPv9h4No3uHdg63
- vtWYmOhYqu.LUdNr7equLm7QKaKp6VR.2xIimM7R8fTsHwiXGGxjlfJ752909lxvmMLs7WQsX8Ir
- Lq7CYMFB5JUV33zR7HLF8Q.oaoHrKm3OtW9Vghdswor7OkgKZg2rcEtAj6lHl7BUTxazIDQs3MF6
- 41tBYyIaYU4btnxfLQfgxDW0IX7_RJS3xfLaPRZhV5xlBZTDA39iQS.vBXURvHBSz1E7KGZLiqgq
- Pdob6usGDGDmdAkdLsg.h2NKsNtVPLWH4Gihc6jWqZ33QYgNaAS7CLxPV6SEy9xLEiV4iwyQSPgs
- iSu2t7Oasu40Rv82GFkgfVsapHKq_GlgBi5MkaXyl6hXqrtF0B4bDrEI09n.fThJSKxGlngAiipN
- 3VbrfADCiu_.6DXQRfHSN2mdksJcObL_lnFomVDovfTjC5NzgNu5Hg2YhoXYg0vQGwx9DV0lTrf.
- ENp_AYVr3Umho7BKuJ1gFGNBATRmCh8MJY9VfuD0lsF2sAiECmzHNbXY68q3yxONPSpfpD7bZ8pl
- kDWASNqmdz0JvYWw0CZpICv8w3TO295n17v5QsZUOIuHfAwVHNPx5IddrJzGJIXepmIrKBsee2Yw
- 1JBNgN9vjOZ46NrK9djdkD.DUD9snJbQ39wXV6S3gYFtyQazuec3BU4RZT0erfTXQAh8-
-X-Sonic-MF: <deaner92@yahoo.com>
-X-Sonic-ID: 8e56b616-cb62-4767-b431-511f269ac778
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic310.consmr.mail.bf2.yahoo.com with HTTP; Mon, 7 Dec 2026 05:09:25 +0000
-Received: by hermes--production-bf1-8768df57c-sm5vm (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 914841c2848a48aeb4a013a20d144b08;
-          Mon, 07 Dec 2026 05:09:20 +0000 (UTC)
-From: Jeremy Dean Clifton <deaner92@yahoo.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com,
-	Jeremy Dean Clifton <deaner92@yahoo.com>
-Subject: [PATCH v2] Bluetooth: hci_event: Ignore BR/EDR-only events for non-ACL links
-Date: Mon,  7 Dec 2026 05:08:02 +0000
-Message-ID: <20261207050802.549876-1-deaner92@yahoo.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mz6DqlZ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 756281F00936;
+	Mon,  7 Dec 2026 05:09:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796620195;
+	bh=8t5kgQf7dGaNb/DuHbjm2K6iD/1P22WVZ+QLUobGjbw=;
+	h=From:To:Cc:Subject:Date;
+	b=mz6DqlZ0BfOnjL15I7TQX1sJwA5J0hbBk1gxv+0NnyYGJbbHVzVg4V6LgXFz4zUEH
+	 zWIj4WdslH99M6p3huOu+dP4Cxh9Zhyltc1ipihzf4BR6edyCldBK4/nrnU2DUNgOf
+	 73VA0Jf63tobC9PeOb/vG/qf3q6LNqxZCyV3iUWzdqFvJ4eHWmUDxWgPpzdlfzdKCx
+	 ZOVs41FwEgaMJ5gWMU1qlhCviCNFwcPoviDmda+uBSlcTE/wQv7tE+kL6+J1S4scm2
+	 GzCttUcdyVNpCoe1bsCJ0cmEtqe1oYJSf+Zr3L9cMxx7HsYujvKj7R/fplpKh8HVrQ
+	 di5kMIRULoIXA==
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	linux-clk@vger.kernel.org,
+	Sylwester Nawrocki <snawrocki@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] clk: samsung: improvements for v7.5
+Date: Mon,  7 Dec 2026 06:09:42 +0100
+Message-ID: <20261207050942.576027-2-krzk@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,128 +66,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2725; i=krzk@kernel.org; h=from:subject; bh=wH8w3EzVLnI88w7eKRWmvnv91brkSFMajRkiLht7qcY=; b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrFj+Wr9xnYPLWmiRu8Ox/7CWcnjcF8uFcPEe3a 43x/cQZsGWJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxY/lgAKCRDBN2bmhouD 12SfD/4wHJ+Qama/HDgbeyLP0wc4DVWNpMSoaox/P2Or20nI0nD4/acr7hNocwUjpB2gO39xhe1 YrE4jghVOWMz8kjHW0eHsJQ9BCe6n9NDYO/ZJ/U4Palyxq16YL2g+EQ5k7Ih00+z3A9iyxny1+E 2s8DpsPN4qvN6VxPHwxnvbGu09zjJOffwv2akznqXhE5HWU4eu68bDc5VGK3VA3ffaJ8tghcmuZ rFq3X7q5RUwjyvR87HgG594hzlsvLuEUBg+gw9hne1yWVqK+k4keBFES/ULXad9ed5lgAjOnnGk 5QEBAblEHsDx7RtBi4P2AS2ZKIDytVlFf7EOc7lto+QWrJrXcBXIOOWcyG7xlS+k4RKflbKeU+Z WWrdFRwDbjnlCDkhj91LKRbo7GL2FgOKivBBeu4VCDlwz5kLHijxBORZCetWCkYFNltcHAAnDWz sWGgraABK+P5FeWthQyyIrdUlzcwFYbLPMs5CDhJagWgSGQQTlTvxa/o1jrnsh9Chyd0oir5SS9 zIFLATYjIP5ppYKfklcFJhtxqySpCRjl7WVtg+W4SWoj7TMNXIwhIGr0aJ8VEVBK/sbgKf+Fo1I eivt2szFCZuRE78uIVEEoueYVUIPBt60Gc6hP/xX80ekrObxTfvDDEXq/H9RMdM0Wq6CnRgytHE G+QEDOtfbdQ4JjQ==
+X-Developer-Key: i=krzk@kernel.org; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
 Content-Transfer-Encoding: 8bit
-References: <20261207050802.549876-1-deaner92.ref@yahoo.com>
 
-Authentication Complete, Read Remote Features Complete and Read Remote
-Extended Features Complete are only defined for BR/EDR (ACL) links, but
-their handlers look the connection up by handle and do not check its
-type. If a controller sends one of them with the handle of an LE link,
-the ACL code runs on the LE link.
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-For an ACL link still in BT_CONFIG, each of these handlers can complete
-setup and drop the reference hci_conn_complete_evt() took when setup
-started. An LE link in BT_CONFIG never took that reference; the one
-that keeps it alive during setup belongs to the remote features request
-started by hci_le_read_remote_features() and is dropped by
-le_read_features_complete(). The event therefore drops a reference the
-LE link does not have, and refcnt stays one below the number of
-holders. If it reaches zero early, disc_work is queued, and once the
-last holder drops its reference, refcnt goes to -1 and
-hci_conn_timeout() warns:
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-  WARNING: net/bluetooth/hci_conn.c:631 at hci_conn_timeout+0x16a/0x230
-  Workqueue: hci0 hci_conn_timeout
+are available in the Git repository at:
 
-The remote features handlers can also send a Remote Name Request for
-the LE peer, and the extended features handler can set
-HCI_CONN_SSP_ENABLED and HCI_CONN_SC_ENABLED from the event data.
+  https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-clk-7.5
 
-Before commit a106e50be74b ("Bluetooth: HCI: Add support for LL
-Extended Feature Set"), the LE reference was dropped by the LE Read
-Remote Features command status and completion handlers, and only while
-the link was still in BT_CONFIG, which these events had already
-cleared, so the extra drop did not make refcnt negative. That commit
-moved the drop to le_read_features_complete(), which drops it
-unconditionally.
+for you to fetch changes up to eda1eb4ef988b0bf701c55a7699e868f60f80502:
 
-A controller that follows the specification never sends these events
-for an LE handle, but the kernel should not corrupt its own state when
-one does. Add hci_conn_is_acl() and ignore the three events for any
-link type other than ACL before they change the connection. ACL
-handling is unchanged.
+  clk: samsung: fsd: Terminate PLL rate tables with sentinels (2026-12-01 05:57:43 +0100)
 
-Tested on arm64 under QEMU with the syzbot C reproducer on
-bluetooth-next, with a temporary WARN in hci_conn_drop() when refcnt
-goes negative. Without this patch it fired within the first second, in
-le_read_features_complete() for the LE link with handle 0, after an
-Authentication Complete for that handle had taken the link out of
-BT_CONFIG; with it, it did not fire.
+----------------------------------------------------------------
+Samsung SoC clock drivers changes for v7.5
 
-Fixes: a106e50be74b ("Bluetooth: HCI: Add support for LL Extended Feature Set")
-Reported-by: syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=fc4b5b2477d4ca272907
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Jeremy Dean Clifton <deaner92@yahoo.com>
----
-Changes in v2:
-- Apply the same check to hci_remote_features_evt() and
-  hci_remote_ext_features_evt(), through a helper shared by the three
-  handlers (Luiz, netdev Sashiko).
-- Keep the code within 80 columns (Luiz).
-- Use one log message for the three handlers, which prints the event
-  code.
-- v1: https://lore.kernel.org/all/20261130221722.530577-1-deaner92@yahoo.com/
- net/bluetooth/hci_event.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+1. Several fixes for old issue of missing sentinel in PLL rate tables.
+   These were present in almost every driver and went unnoticed for
+   several years.  New drivers also copied the pattern.
 
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index a9b6a6ccaa03..5442d66874ea 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -3670,6 +3670,22 @@ static void hci_disconn_complete_evt(struct hci_dev *hdev, void *data,
- 	hci_dev_unlock(hdev);
- }
- 
-+/* Authentication Complete and Read Remote (Extended) Features Complete
-+ * are only defined for BR/EDR links. Their handlers complete the setup of
-+ * an ACL link and drop the reference it took in BT_CONFIG, so ignore them
-+ * for a handle that belongs to any other link type.
-+ */
-+static bool hci_conn_is_acl(struct hci_dev *hdev, struct hci_conn *conn,
-+			    u8 event)
-+{
-+	if (conn->type == ACL_LINK)
-+		return true;
-+
-+	bt_dev_err_ratelimited(hdev, "event 0x%2.2x for non-ACL handle 0x%4.4x",
-+			       event, conn->handle);
-+	return false;
-+}
-+
- static void hci_auth_complete_evt(struct hci_dev *hdev, void *data,
- 				  struct sk_buff *skb)
- {
-@@ -3684,6 +3700,9 @@ static void hci_auth_complete_evt(struct hci_dev *hdev, void *data,
- 	if (!conn)
- 		goto unlock;
- 
-+	if (!hci_conn_is_acl(hdev, conn, HCI_EV_AUTH_COMPLETE))
-+		goto unlock;
-+
- 	if (!ev->status) {
- 		clear_bit(HCI_CONN_AUTH_FAILURE, conn->flags);
- 		set_bit(HCI_CONN_AUTH, conn->flags);
-@@ -4080,6 +4099,9 @@ static void hci_remote_features_evt(struct hci_dev *hdev, void *data,
- 	if (!conn)
- 		goto unlock;
- 
-+	if (!hci_conn_is_acl(hdev, conn, HCI_EV_REMOTE_FEATURES))
-+		goto unlock;
-+
- 	if (!ev->status)
- 		memcpy(conn->features[0], ev->features, 8);
- 
-@@ -5509,6 +5531,9 @@ static void hci_remote_ext_features_evt(struct hci_dev *hdev, void *data,
- 	if (!conn)
- 		goto unlock;
- 
-+	if (!hci_conn_is_acl(hdev, conn, HCI_EV_REMOTE_EXT_FEATURES))
-+		goto unlock;
-+
- 	if (ev->page < HCI_MAX_PAGES)
- 		memcpy(conn->features[ev->page], ev->features, 8);
- 
--- 
-2.43.0
+2. Reduce boilerplate with subsys_platform_driver_probe().
 
+----------------------------------------------------------------
+Brian Masney (1):
+      clk: samsung: exynos3250: convert to subsys_platform_driver_probe()
+
+Lee Jones (13):
+      clk: samsung: exynos5420: Terminate PLL rate tables with sentinels
+      clk: samsung: exynos5-subcmu: Detach power domain on add failure
+      clk: samsung: exynos-arm64: Do not store ERR_PTR in data->clk
+      clk: samsung: artpec8: Terminate PLL rate table with sentinel
+      clk: samsung: artpec9: Terminate PLL rate tables with sentinels
+      clk: samsung: exynos5250: Terminate PLL rate table with sentinel
+      clk: samsung: exynos5260: Terminate PLL rate tables with sentinels
+      clk: samsung: exynos5410: Terminate PLL rate table with sentinel
+      clk: samsung: exynos7885: Terminate PLL rate table with sentinel
+      clk: samsung: exynos850: Terminate PLL rate table with sentinel
+      clk: samsung: exynos8895: Terminate PLL rate tables with sentinels
+      clk: samsung: exynosautov920: Terminate PLL rate table with sentinel
+      clk: samsung: fsd: Terminate PLL rate tables with sentinels
+
+ drivers/clk/samsung/clk-artpec8.c        |  1 +
+ drivers/clk/samsung/clk-artpec9.c        |  3 +++
+ drivers/clk/samsung/clk-exynos-arm64.c   | 26 +++++++++++++++++---------
+ drivers/clk/samsung/clk-exynos3250.c     |  8 ++------
+ drivers/clk/samsung/clk-exynos5-subcmu.c |  9 ++++++---
+ drivers/clk/samsung/clk-exynos5250.c     |  1 +
+ drivers/clk/samsung/clk-exynos5260.c     |  2 ++
+ drivers/clk/samsung/clk-exynos5410.c     |  1 +
+ drivers/clk/samsung/clk-exynos5420.c     |  4 ++++
+ drivers/clk/samsung/clk-exynos7885.c     |  1 +
+ drivers/clk/samsung/clk-exynos850.c      |  1 +
+ drivers/clk/samsung/clk-exynos8895.c     |  5 +++++
+ drivers/clk/samsung/clk-exynosautov920.c |  1 +
+ drivers/clk/samsung/clk-fsd.c            |  6 ++++++
+ 14 files changed, 51 insertions(+), 18 deletions(-)
