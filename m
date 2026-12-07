@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654598;
-	b=BIEGpkQG5MgUpCwbcP6zp5Xfo293JzuXL6JKnA82Aj1VIVlu5g+jdneuujzMHphoooob
-	 330Ek1YzNztvsItdqqQ3tpQO5BJUDUYUfPLCmKNieA+96ji7/5bc7l7FKgg+K2BjH4Mn1
-	 yJQL0BuYe3cLgJZTwkHYoCB5tpumA4twirHPQ/xMvHmFV4fVyViM4LgbShhW/Kvz9HNhM
-	 PCwu7+4als9O7/6UEdvIAFWhVXLZclm059mhI7dFSGookEeUzRKO6LufpuhOESv1UsVad
-	 e0QhylXHwD+LxZT7qS2X3X+m8WqkNJ1ChnAXFnXimzPoFiSd5xExBjlRzbVjCRnaFOw==
+	t=1796654628;
+	b=I9P3LudbdsZdbiiz+PXQOUGK8mvZi/U52cOeH+rxVRdmBV0aP9lnKi/eQE3tKZ7yxb32
+	 x95lXONBYu8RMkBb+oYDVLxq2PBd4ACWsLQuy0K+C++siv8tSySFdY+v71tWozVOA7h0r
+	 dnLlFUxFLQg7RjpSK3N6aKVerGawF7/xbxJbpFkbd4QsZbcoQwG1uydaUJUO+Lzbtf6LQ
+	 FcmX0mCcI2jtCDkmsOKg3aA44LoDpMkZe9lREza92AImgotgiErsLlhtxwOIdRjsl3Y/k
+	 SvmEyzFq4VEDYJuEv2jsMfdW7VtF9B0FOWqgVIXW6Qu0I2ruhXU5m4+T8fHVApGg1Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654598;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=itYDZBFn+1IUPuf9r7MpA5EDPQcR5ybGjxo63e+iKtA=;
-	b=Dhm6wNUWGf2EBF2mlSfZO7yviSZFveQC2UhLPpi5KRuDKgzjjEx3fz9VxQ/MDmLRSme3
-	 fTHPGi8IEvA3wT0VSqjpKus/SBPSUtDuHc0ETd0bKy2nl6nLB4fOebpxmiZDUO9dlqi5o
-	 Z9Xppsj3NM2KhkXZN0GbBmz2v5MWA7F29d2i7/xV6HycCYVIExVsFP3CZjPyTXTo2VbhW
-	 dxHxbZ0U44hXPxZV9ReGQAXK6cxpykfEk/EFXYrHyhgvLbo1PCwWLNtVSAngpBB6Yfl5E
-	 /qFLEi0AU8qCxldexlI4WAdpy+jlNTSEpiTwfE0UEfx1SymaG19trIGmu6bAaeeJUTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654628;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=iEh6upw8C1sKOdbk26ot3WcUNJIgXD1M/VxXRXn+M30=;
+	b=deCDyy0qtEGrzZ7mbFYtqQgJbz4L/5HiBgnnhLKMR8R5TH+WOsmd7jvBu5210vP3HFt5
+	 dME67QtV8bhsx5KrLqjPqGlgjH0nT28muzAEUOCC5WORCs4UmcAtzJ4wml3ovuBK1IWx3
+	 KD4Nb96fxmRzyZeP3TLFi2fbJP9U/hoSnI2XwDYGlZ4EEoCO3CpQQQljj6PoKJx+IIs5W
+	 JSR4q2GvPzb78aGUm/GgUJDkw4H5D60GzrdYzhUap9GvejmXoRz7OFvFJX+MMK9s6c/uO
+	 dAuL7JEDVTMdwoffFKHx+x3RhjIG/mxdDU2dkqYQoY0FjdH06J9lWXYAuJPdhedJceg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHNHghm4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gtcRlaf3;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BD3606A337
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:43:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54175606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:43:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54175606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHNHghm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C52F1F00A11;
-	Mon,  7 Dec 2026 14:43:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654597;
-	bh=itYDZBFn+1IUPuf9r7MpA5EDPQcR5ybGjxo63e+iKtA=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=ZHNHghm4AsoGwFDME8LVyNg9ZHuzifL4ZhVcS0y1IfPWOrtlPT2UJnjkhbWO4kGN/
-	 g1hv4Q4RLJ3ucJIVLOvXdDEObTFVRH40sBPhhnOMYdk3yVLQ9GIw7YvUca+R/cI7Vn
-	 2bV73HCRzqNRmSG6W4IzlsWcpAI2aZWmw+KE7LZvV19VdZbWHp2m3tSjuPXIQVaY0I
-	 KLRdees2AYqgKmQk1QoG7R57SYIorm01WbQOpk/DQE8yWN0Vu5qdjAIcJMglqjBEHc
-	 C8vP9jrfe9LzGWdhJNqup7q8AEedO7xwKcVmp+Veqdx+cpkkzv5V8Kx0pgHwpz5ywi
-	 SoegqA5dhx5+g==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id EC18A198003A;
-	Mon,  7 Dec 2026 09:43:14 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 09:43:14 -0500
-X-ME-Sender: <xms:_sUWayD5SdBl-g4OUP-cfVYRgqoPUtK8dvpctMYPYkx2W-2shO7ZVg>
-    <xme:_sUWa3WmYGrQrKqxYsZ5yKi31If0Ea7efZj1e5ZXiEQ0Dxxn4FSyGQ3uOWEpxaeJU
-    Nl87x_xHniMzL2lmLuPsqPajzTSJ3J4mK7-OfrZPFocTvVX77ECEE0>
-X-ME-Proxy-Cause: dmFkZTFRLD8oEYJF1dagBVTbw8esHinsg31A9Abp7uE5Xx38eZH/ekzsiVtZpUfGDV8Nsl
-    0yByYutJW1hiOMqUB6THAUojFqiuUCVuwlmBv0v4yppbQfvwc1s7VOtEixYeeyndsHxhYW
-    1NHrV1eWR9JfRxzMv1gYoRXIGKhChbAPmtMVtgSPPG0hMLMshagxUFt/xgn0dSmjDkT7PW
-    oHd/eNAkfnSdmfIXpZAiHzkgug1oFdiwbjHNCI85PVBbGszzZmSsTF0W/HwXjrxj4zUrJN
-    IA/JZwTlIEVQFT0NUSFSZ/rrm/6D1f1RX1xeHTowrssIdUbM7NAo8ls9vF6ewYeb3368a1
-    J8tNt2iDsexcSi4fLMX12odXHU6oH0RUqRdWMJQ2msXgfbEKUFD5bpCJOgcdgj+twhBRPA
-    +4Vsur49E5q/e6F6PMkVKdZgHG0x3j8NOFz43LaSf+DGscwIsAybACJSYhjg7mfoDnlRfp
-    WDinApbT5ACbn815IvklGR8kdgIMcFnzc6JlMcf0AZtATUGpqErZSI4bkXJpM0MJobMEmr
-    AKvjpOFMPyb8YCy1lrkqhDzdOsUWid78HkLvA0+E/Y7w2bJ8HZgQqFN1UhdJHTxUL3T9JQ
-    yLX3BU8eE6JmKEfu8LxfDWSvi6j7V13DSgFsXAZkpFt25uYKSPwsSTRYXL9A
-X-ME-Proxy: <xmx:AsYWa3JD-oq9WMzjzaivkpCLM5UixMCysG_9Rz1cpc1elcKcU-BvUw>
-    <xmx:AsYWa2k1iA0uSv8gvAQLCJlWjwyJ44jahiuhsdcq499TGjsHtaMYPw>
-    <xmx:AsYWa-Y5uL1-AFedBnws9zXWhg0HgC3q5Mjc8U-8x3Sd4gzUQT4WQA>
-    <xmx:AsYWa9h5H3gVF3IzMgOQTaq1scIJ2xOE_jC2EuEC2H0UmZjh_mNu8A>
-    <xmx:AsYWa0w9STh7iHlL0Bs7VyKuxkL9z_XzxL0JsXzxTTnXCpj0G3ZhTPB->
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 9CFF3F80093; Mon,  7 Dec 2026 09:43:10 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gtcRlaf3
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b3fd219d07so3448539a91.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:43:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796654627; x=1797259427; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iEh6upw8C1sKOdbk26ot3WcUNJIgXD1M/VxXRXn+M30=;
+        b=gtcRlaf3UKkgNFJuamBP6EZHxp031S5XU/h1BTtvR235f23GYMZKjky37nMeae0ocY
+         hREOfDnb09Xqswe5gNKu3cUsighZ9iXu9UbdMNRQS03UASUJUyQYHRCUWBZtXEDSEt8z
+         3zrWnidM0ixsCnlrcDImuH6yv/ZOjNaW2Hjf4nx6D+mXn3fUXSOk7veo5nixj+1L4n+Y
+         7+p8jgjrefUeFe8gi5GlApFBx0OxkJs+9HN4s9gRYquxjNMMMJptYjwYE5BBrNonNfS5
+         Yy06luPCPD56UubfrNFW7ZT/c9DxXQe7vILuxuPme/UO+pGPRfKCKe0rOaLo9Zd3Bu3N
+         olVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796654627; x=1797259427;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iEh6upw8C1sKOdbk26ot3WcUNJIgXD1M/VxXRXn+M30=;
+        b=bjnM0OjtdwejxuIO3Zbak6XLvnkJL4Kar9hdcN5uYxFvxra3YrGt+EwPS7iWGTd6sP
+         fKhnEfUXZcghaJxFy1/GFkUxlI6V2kx2D+obFOxQK+Kv+OCAt3qORL4aRrGJMyu5k9tT
+         W+02Fdct7ao0FvQCO6c0nf0Xog4+y05mG+ZhW+jGchzyoq/JH/eyc/QTlsMv1c9Mwo4v
+         YuSzvbHhl9ZW4SgwAoXHoRFaAxUiAOlWvmLHVCxr33SnMH+apzlDDPd2oT5TwjCe6V2i
+         rW+JcsLsXJOf4GMm2zE3mMbSHWRPNVR+lyi7Co7w8ITrWkl7wwMzuC8FD6AkedCV4peR
+         y0Mg==
+X-Forwarded-Encrypted: i=1; AL+hErG8w9c/V5zaly/+w3rJP0dTw8Jfx1EVGQVzKNgakFCywLW/9EptmlapznWNgVuT0YHiyFNX+SzpkMfXGDo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHB1qM6jjHrBNuzsf/FqHz3EXjFJz2dDjs2RxT+voCTM5ZnHEJJ
+	dXtj7+UnCUZl0aq7MCPwIHEg7A72BRjfNsyxWZg30V1nlOe8UDQLAG/9g0DsPiPqHvdH9z6vv/z
+	rqK7NCrCy5grIdOVtA642NxoFng==
+X-Received: from pjbdj16.prod.google.com ([2002:a17:90a:d2d0:b0:3b4:1549:36a6])
+ (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:1e42:b0:3b0:ad59:7199 with SMTP id 98e67ed59e1d1-3b5e06538b0mr9493334a91.32.1796654627340;
+ Mon, 07 Dec 2026 06:43:47 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:43:40 +0000
+In-Reply-To: <d111263f759cdf0ecbe91347784ee3f862f798bd.1796592593.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,75 +78,31 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 15:42:50 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Usama Arif" <usama.arif@linux.dev>, "Thomas Gleixner" <tglx@kernel.org>,
- "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>,
- dave.hansen@linux.intel.com, x86@kernel.org, "Kees Cook" <kees@kernel.org>,
- "Peter Zijlstra" <peterz@infradead.org>
-Cc: "H . Peter Anvin" <hpa@zytor.com>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- "Heiko Carstens" <hca@linux.ibm.com>,
- "Nathan Chancellor" <nathan@kernel.org>,
- "Nick Desaulniers" <ndesaulniers@google.com>,
- "Bill Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>,
- linux-hardening@vger.kernel.org, llvm@lists.linux.dev,
- linux-kernel@vger.kernel.org, riel@surriel.com, shakeel.butt@linux.dev,
- kernel-team@meta.com, rkeilty@meta.com,
- "Atish Patra" <atish.patra@linux.dev>, dgreid@meta.com
-Message-Id: <e38f6408-b942-4e29-8e4d-2abf12fe2ba4@app.fastmail.com>
-In-Reply-To: <20261123174703.133167-2-usama.arif@linux.dev>
-References: <20261123174703.133167-1-usama.arif@linux.dev>
- <20261123174703.133167-2-usama.arif@linux.dev>
-Subject: Re: [PATCH v2 1/2] x86/boot/startup: Disable kernel stack depth tracking
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <cover.1796592593.git.chris@chrisdown.name> <d111263f759cdf0ecbe91347784ee3f862f798bd.1796592593.git.chris@chrisdown.name>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261207144342.2088734-1-suseendranb@google.com>
+Subject: Re: [RFC PATCH 1/3] mm/cma: honour memblock flags in multi-range search
+From: Suseendran Bhaskaran <suseendranb@google.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
+	Alexander Graf <graf@amazon.com>, Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@suse.de>, Frank van der Linden <fvdl@google.com>, 
+	David Rientjes <rientjes@google.com>, Tarun Sahu <tarunsahu@google.com>, 
+	Samiullah Khawaja <skhawaja@google.com>, Changyuan Lyu <changyuanl@google.com>, kernel-team@meta.com, 
+	linux-mm@kvack.org, kexec@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Chris,
 
+Thank you for picking this up and keeping the authorship credit.
+The change matches what I had after addressing your comments. Happy for
+you to carry it in this series.
 
-On Mon, 23 Nov 2026, at 18:46, Usama Arif wrote:
-> Commit 57fbad15c2ee ("stackleak: Rename STACKLEAK to KSTACK_ERASE")
-> renamed DISABLE_STACKLEAK_PLUGIN to DISABLE_KSTACK_ERASE everywhere
-> except in arch/x86/boot/startup/Makefile. The old name now expands to
-> nothing, so the startup code is built with stack depth tracking enabled.
->
-> The startup code is linked with every symbol prefixed by __pi_, so that
-> it cannot call into the rest of the kernel by accident. It has no alias
-> for the tracking callback, and tracking stack depth there is of no use.
->
-> At the default KSTACK_ERASE_TRACK_MIN_SIZE of 100 no startup function is
-> large enough to be tracked, so this went unnoticed. With Clang,
-> CONFIG_AMD_MEM_ENCRYPT=y and a minimum below about 90 bytes,
-> pvalidate_4k_page(), snp_cpuid() and do_vc_no_ghcb() get a call to
-> __sanitizer_cov_stack_depth() and vmlinux fails to link:
->
->   ld.lld: error: undefined symbol: __pi___sanitizer_cov_stack_depth
->
-> Use DISABLE_KSTACK_ERASE, which disables tracking with either compiler.
->
-> Fixes: 57fbad15c2ee ("stackleak: Rename STACKLEAK to KSTACK_ERASE")
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
-> ---
->  arch/x86/boot/startup/Makefile | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
+Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
 
-Acked-by: Ard Biesheuvel <ardb@kernel.org>
-
-> diff --git a/arch/x86/boot/startup/Makefile b/arch/x86/boot/startup/Makefile
-> index 5e499cfb29b5c0..0815105e7205c7 100644
-> --- a/arch/x86/boot/startup/Makefile
-> +++ b/arch/x86/boot/startup/Makefile
-> @@ -3,7 +3,7 @@
->  KBUILD_AFLAGS		+= -D__DISABLE_EXPORTS
->  KBUILD_CFLAGS		+= -D__DISABLE_EXPORTS -mcmodel=small -fPIC \
->  			   -Os -DDISABLE_BRANCH_PROFILING \
-> -			   $(DISABLE_STACKLEAK_PLUGIN) \
-> +			   $(DISABLE_KSTACK_ERASE) \
->  			   $(DISABLE_LATENT_ENTROPY_PLUGIN) \
->  			   -fno-stack-protector -D__NO_FORTIFY \
->  			   -fno-jump-tables \
-> -- 
-> 2.53.1-Meta
+Thanks,
+Suseendran
