@@ -1,22 +1,23 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.88
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796650770;
-	b=bKfyabEWP3Ckg1Dyk6HKmJBPQasu7G8cWioER6PAMOCiTaA9qGKxSyu30FrUH4Big4An
-	 IJ1BddhWiV5IMTVxZbeVAEK6MGajUd+obmnG4M5wTM/iyZDcrTOgpdIsKr4Xa9kyYki8M
-	 088GojWAuAW66No/F3GN0Dt1RQ39beHyqHOmDNnfzWfOMIJUFkyjvLMQD8yZH2y08pjJQ
-	 5lypQpuS/3y2QzybHsn4BZWrH4sILl0OX9Ak5gxpI7BafrQOZ+LVIVuCqMyUJqD18PwMh
-	 EDlgB57SeedsFfKaxZuB1kVdDsFPRa26Y8snD4A6ghafjxL2EzM/PYkL/IFNw2pLx6Q==
+	t=1796650788;
+	b=rz6v+ilQRr+5WWq3S0phIGR/pRgun7nI6CauYZBWLqHPZXJVM1WJKX1fU82SmXAnbpdp
+	 NXcOWO8HUxSwokP4FtNfUmd1Ma4ryCdn4A3WyzbxihbZM0p8JkmcENH3dTZvQyAXuyNqv
+	 GD6jGTSeWpjXM35CT4mTaoGi9bcgjQS3bcD9S3KWiPyIQUh8qUI82PXYWccHYaBwtfoQg
+	 eVRRtFI/Jc4NB4s41vx83Q8N1zUR986mAZDj0UbzblpOBoRSWC+M8PuyCWZ8X3RXG+Rfo
+	 FFRtdrTESRnD6Op9OOggeYFwJdfraPEjPiIhwbDNvQrLSvN30VDPSlXYEMe4WhasL2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650770;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650788;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -24,78 +25,75 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mEyY+UipJ3qwvpnwX/7Ie/a6WiKIqpbUe1KUUyLMi68=;
-	b=sCpXJME6aEqPEr1amNdkRnVS/uNhYOmCeGKfkZDv08Sjg38TnIfDw+XDVdoXtcz9hdPg
-	 ysspmQNmTXBsjeLSVfAGC3mLdEuRNrF8ZsT9LmWQjeGDVYfonkB+BoyV54D9QgAEvJQsF
-	 DhWay7UrDSIz1nr9dQwXkjbQzGY89Bmm40Ru3bGQ+zU9TC3JzfbiEPNX6yi/VWfHoR7cg
-	 18k/U1SdZ+/iP7JJeThMPt4HLWIGZ6f41DCaoqLmI59SBmxJ/x9iN2YFqFPjV9hmvDAdq
-	 DaJIBAHkcY+yA4HUjJeSZkm3g7P75jlp4bPXHDwPgfB8Ne9bnaYFzMcToTCYMlVsLag==
+	bh=7NNZs4X/nQ71hKHlzu2s3RswntdtJVBc01v57DeojqI=;
+	b=EHecaS5xkg2tyAFKyAA7998xhJXrFnFSNv3wL48DMx5wZvt9ge5axLrLlveGM0DeeqER
+	 cAv07yP1fCHRVJFFVljQhFqllz0DHwTF0LG1eHaVZw1WYxoxaBsgSF9VQ8zCvgiYldJiw
+	 Dq4Cus4xowB1bF2oaO0QFT/BiE25jma90/Hb9ErrcwHUHv1oc3ztXwJeocZ8og99wq0Hu
+	 qaOdhlEwg0OFn70WsJxIsiBk5i4vsWqfwSIce7XDROMTaA4bn3gU7AHrvg3hsE0HtsR0m
+	 xyz3/UEd6SHoOwLJwptjZsu5n674ueKLCrp95DBNm10aKQCc9oVVq4H2kiaaajj2SvQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valinux.co.jp;
-	spf=pass smtp.mailfrom=valinux.co.jp;
-	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=SjEPDEkr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.88
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11021088.outbound.protection.outlook.com [52.101.125.88])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cosO7vkS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.53
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010053.outbound.protection.outlook.com [52.101.85.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A34606A333;
-	Mon,  7 Dec 2026 13:39:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1A34606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88633606A6A1
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:39:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88633606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=SjEPDEkr
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cosO7vkS
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=e1GrCeIPm4VyPSSq1IOSD8jQPi4F4W0YbQdyISW4Rrn/svKpSt10abV8Pp4H4nc4/pcqtKhubFtGBl8zRQ6iElKHM4AbON3DiaV+aVCSqcH9Lm9reVhMhoffTXL8kW0ykgixrK6QfBuGZUBkfU0z6ib2a0bQQeEzlbzLpHAFiEdzdU6wpP266YEGI/uKjaJz4MeeLV1dRzH/13agRxdUxM8UfMUllul+pw6KlQUClSV3twrYcluvyoeO01Z+wyB/OvYUmspTBxeOT83fjhWNO23zmeiOcMOrUlR92Lzcd9XRnGfbqAWnhto9keXYQVWzk4PFWwO+uxx9VjGieoX4Tw==
+ b=OlJ6JJUxzAZDf06nJ48x0qFvWr7LfQpiCQCGkzckU6KJEZgmePiZYJt7BHVukwYZ4iplrMHMQwJKRIWUEocn/T4hFRVJnQ10x3dc4Q+X7wrgovq8kkGbV9OkOu4mvi+pKhi7v6uKiUlITuzxY3mhcfSbekypJXWiXtDYPy+EEuBc+T+8Ld1PTPAazZQPSc/VvrxELt0SxTRpccNcZAJo6ViDSKNXgUeDpVBBkRrZw1q3CMBHIT4hzcZJUlgXSTLdpKnE9XUCTffF6YDAoLZ/zq7bNHjZE18M33aqI387IvGjYpC0mltdkG3CorvgzRO5LVDFcACLLb6JjNtEyBCFFA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mEyY+UipJ3qwvpnwX/7Ie/a6WiKIqpbUe1KUUyLMi68=;
- b=QleY8WnzmjSsPn9Q/qWe8lzu2AXDSSe0OGrF2L9T/eFDeKrDsjhqB4XtuSlEcuGrVnQwZGTj3dIedeLKmjRab6B5LDW7WK6gfbV6PgOmiA9gNLWYKCiiBuaMy6dmVK8TzScQF4DGbwwFMlShoRJFh4MOHRCMXMJP4y9CnYMoSdA5WrH0L1uAAztCXOFh4EMGoQ23WUF8zFS/F0zDbj7gMtmurzT1AjU1jlTOpY+jomivTITegnH+gp0OeiyomGHXzCSIePCv90poD493JAiPfxH67QTYOIOjwkNa3BRXBDtcDTvOnZMXSvkolavCt+e/mG39yhH2iYwYii7EuDD3/w==
+ bh=7NNZs4X/nQ71hKHlzu2s3RswntdtJVBc01v57DeojqI=;
+ b=vOrJE9+Kyx2IfG38yJMdWs1OM7QSp8VTsI3KiKu3R89szt5yM5gF6bnP0bq7v/TD6KUouAFDYMPGCytMIIG9AL6MSIkTYwpVR2xdiVK97WOxAKSTqk1emV51krgdmYGmrf2iG9O5kv8A16o8TkgD82wSMWCiyD+hbMT3zYeAKHZcW4HyOzWk+4s9WGCigFO6sZWx65CZWgkhc9T9u+gyAHFQvLrNXmU1OvFlPlF0BgL+AXw4M7iqlLmCHoTlYUW+L5SL/PGK2Dx4ChwTqeROmIHduJT4TmT0C0aj3eNIVSkeMU5LHsz5bwt6PRDsDOxsSinjHj1oZ6i6hQYIm9OCmQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mEyY+UipJ3qwvpnwX/7Ie/a6WiKIqpbUe1KUUyLMi68=;
- b=SjEPDEkrnsIZJ/dLmvsFJnzI9VMCCEgmsx/8Sw5DpdfPeV2jlsTqlZRc+TbCPgxhJVMywatvdvmPzTsv9MfsDBe39IQiGsKKmcGBqjOXYZwoDXOUpoODeIIdTxu8xIe2rmyFP4ggEnvQy3tvrcXY9YbTQenE8upcd3kytDhzzAM=
+ bh=7NNZs4X/nQ71hKHlzu2s3RswntdtJVBc01v57DeojqI=;
+ b=cosO7vkSMDSFpoHreuqh30DT2jcCUl2dB2mfr4bf+duahaEXTMc6P1BcKWLz17+Ha1W5QBf34Y8b6RToWQHQJl8lNae/FDGJRZqe/pl2h8fdyXhP3PTo+2sNhyBLo/sbMMYgU7ApGXCaU2y3Xo8xWaZ1bAeGRBafHpNf57r6qD9U4OXxnuXCId99nCal+ewzx4yEFx9S+35wqPWz+Ju9CxAlUKNHLLk4sVSBKKJzwNjZ5+NtVHcnMX5nP4DD560qzvs8WExTHIC2oXd2XerbY/l24ABo09ACzq8otJ4jJLaTgz/1GHqAy2ZRUJLsXNPWURbuaHzblYutrHcCSR28Bw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
- by OS9P286MB5818.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:3cf::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 13:39:25 +0000
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 13:39:25 +0000
-Date: Mon, 7 Dec 2026 22:39:23 +0900
-From: Koichiro Den <den@valinux.co.jp>
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, Shawn Lin <Shawn.lin@rock-chips.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Magnus Damm <magnus.damm@gmail.com>, Jingoo Han <jingoohan1@gmail.com>, 
-	Qiang Yu <qiang.yu@oss.qualcomm.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Frank Li <Frank.Li@nxp.com>, Niklas Cassel <cassel@kernel.org>, 
-	Wilfred Mallawa <wilfred.mallawa@wdc.com>, Serge Semin <fancer.lancer@gmail.com>, linux-pci@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 00/17] PCI: rcar-gen4: Recover from link down and
- route Root Port interrupts
-Message-ID: <axazKhC9lYV5VUeI@z790sl>
-References: <20261127031145.2521228-1-den@valinux.co.jp>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127031145.2521228-1-den@valinux.co.jp>
-X-ClientProxiedBy: TYWPR01CA0038.jpnprd01.prod.outlook.com
- (2603:1096:400:17f::8) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:325::11)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ DSVPR12MB999174.namprd12.prod.outlook.com (2603:10b6:8:389::5) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.15; Mon, 7 Dec 2026 13:39:36 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 13:39:36 +0000
+From: Eliot Courtney <ecourtney@nvidia.com>
+Date: Mon, 07 Dec 2026 22:38:33 +0900
+Subject: [PATCH] gpu: nova-core: gpu: return None for GB10x PCI config
+ mirror range
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-gb-pci-v1-1-c7b7a8891002@nvidia.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBCF4avErBPSrEVXiRapk00LE60IxLtnt
+ fzgfy9BxEAYYagSBLwo0u4KeF2BXmdnkZEpBtGInotGMquY18Swl4Z3apZatlBiH3Ch+zsap9/
+ xVBvq411Dzg9bofXiagAAAA==
+X-Change-ID: 20261204-gb-pci-e64d15ba4c43
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Eliot Courtney <ecourtney@nvidia.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: TYCP286CA0116.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:29c::8) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,360 +104,252 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|OS9P286MB5818:EE_
-X-MS-Office365-Filtering-Correlation-Id: a433194f-d923-4bd8-b511-08df54678237
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|DSVPR12MB999174:EE_
+X-MS-Office365-Filtering-Correlation-Id: 60721e04-70b5-4bb1-e8b3-08df5467887f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|7416014|1800799024|10070799003|5023799004|6133799003|261009223027099003|261021121427099003|261021123027099003|18002099003|22082099003|261102130727099003|56012099006|261102123227099003|261026135527099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|261022105027099003|10067099003;
+	BCL:0;ARA:13230040|366016|1800799024|376014|10070799003|23010399003|10067099003|56012099006|261022113327099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|18002099003|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	nBICLm0TVeKu155oCJlDlS9o30ZRoFeEi9n82gocmqYaDijC2Wgw1VOL6y6kNXoLzmCo8OQgF33WfQD20X5MAUcb+ygDNyMetihy1Ahk1QFVdzwmAIrFmFXkF9IkYczkPmK5uSzyG53yl49tAviaZ8tMciK9ovllP8Ux7gD9K4iWZw2ZN2SlWYg4WSOby+QTIt3TDzTdjBMKo08qDcRqdgnFHoziCMAh5tP2/52iDfdDIA8FHe5HiTBIdSCWltdKiJkm5JftxaK3aRr4/AH8ivPeZ0QRn11LsltUe2mv8EIXZXqU7Z2eKYeqjx9ror25QL3EQ4ZsWFiZG3S8hpL2qVSLi8Z8+6yW2LhN/tSHKu9pQHSxvX1slvPYuTBIYOvsIHVqhpZs0BPIJjNw4YuOBctIU8LDd4kPYp/CGIhRkvaE41UtMShMF3NEHK875HFJuz4/ipim9jYVzkGgpmetsECnxIdDK6k/fmB/X5cCs2VtzSlf3uJ24cnQHzwOYXPVUVVYaBpKO4fla2tbGUUAEzVrAxJsDJFwsOpPhUU9btV4hbnxItXukp3ukM6K3DY4FCf3A/9oV+i4WwADOeeZ/hd1X/18zlvQwzHkCChAqUu8Tw/eDWhrLyYs4CdIx5UT
+	c42txWKUaOnft6Tk1luEk5M2iJf7cMGl/ub5yy4t10cNn6OMYZ+CQebhnn4KmV6AKIFE22mfrBp2Pw5PRSPNGlLYdoOWqgGYaQvYKkPWaa1ts0QMWzT1lz6zUMqfLO9vMtFk2hM0zoi8aDPvZLyJPzQ35FPxV1XieE/CMhBnOqMZo6RuyU7UTO4rtXGK59TlxVJ8xnfOzcEqmCDVCLNOIjM09Q9qftlH8c+s7oTL8VlIKBC+ypqD9sNVhnAbJ3UqxXoE1LZ+wZ/IM3N3T+ACeMtoWlG8XrOL9OtFUKTOEo3oBIg3+IpbF2bgQu77b9Lll5JrJCz6kb8hXRZKfCuFJZUyLmXBduKJZcQw/wvQpMUcjhjAXGeMJGgco+g4yiKPzY4nQLy22QQ4GXJ+i9CiYjyE2HcI6M8nMiutLuRlPwnVDYNmsnVZAOMhURXXUDIZjfgZHVyPYZ4qe+Fji2kqjksWwMz6FjvyOiabwSejBbHBX1T+zayw38WnD4e6gyIY0nvMjNAou27ohdC2GbnzdcQp/0gqqnkKWxHuVT1eTwvZngqB+ZPdJfidp2NU/8wAEd0EujpsUDorEnzAyFzGWMgbiJ8IHdU5WJB+JdMX+Gw2d/7d+GuQdWgAiUVjdONhBU+cUvDjYRa9Zcjv+jVhhdNvpcYv9KDy0dplVPr7WS0=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(10070799003)(5023799004)(6133799003)(261009223027099003)(261021121427099003)(261021123027099003)(18002099003)(22082099003)(261102130727099003)(56012099006)(261102123227099003)(261026135527099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(10070799003)(23010399003)(10067099003)(56012099006)(261022113327099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?D98I9yGnOyxmjDxnZFpeBqynFVk9Yqc1561MmAAg3RKizV0ScMOzpMess9B4?=
- =?us-ascii?Q?uC+Pzpe1x9nGgCQG3xTPCv9P4fJ0rmSr9KrMnWkTDMFgvD9pDQOiVGK2gFTj?=
- =?us-ascii?Q?jGUup608/bGvRR/5OCrA8FhaDzLoHKxPREiNlUqioDhwMEHWvWc3FaUnS3Cu?=
- =?us-ascii?Q?p6V7T3vVAznWQ0xOhRy+b07BxA9hJFqsMDLLO3fNTVWLC9ZUp1zFUcrFSBcS?=
- =?us-ascii?Q?FtZdkb6cmHXuYrnXHdt4lRSdsTA1Ig9o9f9HskClsm4NiS7ayRmW/5Iz1o1g?=
- =?us-ascii?Q?GRbosAaSFS6ir9Q7Wl4+of1CPQdgUrwUP9qTyfX+2X9S4w8RbEY4Fwqy3aPZ?=
- =?us-ascii?Q?f4rQ/aNc990r0JUAhx2BUGq3Rp6S/Cz7pRpOVi0k8PauQsAHDH+xWZaCQgZ6?=
- =?us-ascii?Q?hKmkoUZCXh7Pa8VzVZNv4Zspca4IL0S86OIwOgRcdngV3bWD8I4GBNJeN/Ok?=
- =?us-ascii?Q?Q5BFSgfHC4ugWsSwXqYgnYCnPWpT55cLkHC2yjiDjNFglBzI0Xb3GZO4ZWq9?=
- =?us-ascii?Q?R8mLYxcSWGa2xfSYGIiKdp3EFHxrdb4LJ+kpmJHPXtFWbjxcyiLXAX44c0Ww?=
- =?us-ascii?Q?KWy4FkJmXdHD707XK6EK076eSqdvJQS/Tz7uAh+WZVZSucnOkcZYa23GugCp?=
- =?us-ascii?Q?IxIb4koTPdJbmsMv0E2WRhGhnUk9/K2BPdq83feafTJ6RXc09Ai5Aomq0zhj?=
- =?us-ascii?Q?L4g+zAH5ogMG8be9Ehcp8rUf41W8jch9Kfyx4pl0bY9S0oemkT8yXERaCoah?=
- =?us-ascii?Q?wmze+tm9xl6+Iu/ilLE8VFv9iC8l2tHnB9IA+pZjYUIretOOKefQAVMlHJgv?=
- =?us-ascii?Q?+TIeMXoWDDH4g5IF/oFslXV0sLwYKvtRMTl44Yd6nOIEMnr8PH6b0H4RMen7?=
- =?us-ascii?Q?+hVkvW8ABzNMuRtwG9Bw3ftwIOAwfHKpBZjvhrwU74r1aZy0ZdHUnbhe11ZU?=
- =?us-ascii?Q?Xt9WVNtO9AmHLtOUBCCprY+LpZQjuuZIRQNi8rVc+V5QlIgUO0W89jCx8Gow?=
- =?us-ascii?Q?Bwwy0MDdc1NLiT+FRaswntZ/sY9L/ZMkTpojuJ+IXyblgUiSpp5E4/cD89tz?=
- =?us-ascii?Q?corlsFmhFFOCfCoXMQCsuub9fEBer0f/N9lIXKUPy0G5jieJfibANDWALoa+?=
- =?us-ascii?Q?slijjXKMKbAS9KNuy4f4H4+4Eg6KJ0ArXcWAB86me7EvQq02Z+sAUfKvURm/?=
- =?us-ascii?Q?h8g87zDNuoveB6PMx/4F6RI0O2O8YLR15ECBmIUibn7aAv0gteRE+LchI/Lg?=
- =?us-ascii?Q?KX/d2108IZ3vMN8UY8v5/54zSPaCkEj4EaNS40W7GKn2f5syuFVoSSX29hCw?=
- =?us-ascii?Q?yTunXqCpc3W5HMVrPewZRT3ip+crRXKWXVmk+y2qDOF/gM77f2wNMPhM6P94?=
- =?us-ascii?Q?ACGnYXWG1aJcaXzA8A3bBM1MINGws3syo1YCrxk4zC7lajPSC5OBE5bADwW7?=
- =?us-ascii?Q?AtairbuVx+WaD9efm/3F2MaOHY65BjN453q9H0IbwqsnoJQI8S5J8VnDKL7p?=
- =?us-ascii?Q?geuyWRvcl3G7vVxCYpA/fKNARpqpADI48hhtToYK1kCn5V5vqO+V6kthSIlz?=
- =?us-ascii?Q?plw7R0xT17ZfakNOkXv6tq0uTOwpd5YV2jnx2IPt6BtKw/6BG3raRVREdB+N?=
- =?us-ascii?Q?t2AHdBFNflvj5OwRVUpEzKc6YAEbrHc5h6Yx2GvJeV//vf8tJNpieNKAHvsA?=
- =?us-ascii?Q?sZUyvsJK2DVbXPqppMZpOPmGnUOfNz7l7jdus3mU5TRCQBmnvO0UXX2lXHR0?=
- =?us-ascii?Q?A/1E2COGs5zipPR7PWLaLGK68Hr9rXWNONF2wB+bYk+K/pzmTlL0?=
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: a433194f-d923-4bd8-b511-08df54678237
-X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+	=?utf-8?B?Q1dTWWljZllTV1F3VmdTeUJZRmNnWlhLNkpjMk1xK0RXNlljd1ZiUUlSd1BK?=
+ =?utf-8?B?OG9Ud20yanRDdlJtSmZKQWJOTmd6akdSa2dub2VZMitvNElsKy9wSmJMaDV6?=
+ =?utf-8?B?V0RHS20xTVE2MGEzbWNnNHNDYWUxblFVMFRXMzFXbEZqMVZZUWJyQk5veG9Y?=
+ =?utf-8?B?S1JjS2hyWUJnSlZwYWw4MlRTTnd6UHl5aC9rUUlOYk53OXEwQ2FWNXI4TDhy?=
+ =?utf-8?B?N0pDQ1p5Q3BLSU5ac21IRHhFdGFiY3U5a2JOd0kvRkNDek5pT2poKzRDZEpu?=
+ =?utf-8?B?dDBFQjJtVHBYcFcwVkJTV3h6ell6NFY0eUpMd3ltWER4S3ZLU2tXcFJNWG5x?=
+ =?utf-8?B?VVMybFBDU3ZRT2hzZHNYdmFPNVRsK1YySzhoMXo2Smd1RnNnYlIwdllDZXFn?=
+ =?utf-8?B?Y1BPeUJIb0E5TmFwUFFYdm1ORWVtMU1JRkcvUUJIQ3M4TzNqSEdnRnM2Sm5F?=
+ =?utf-8?B?ckF0NnU5VFR1bWx3Sm45QnlSVEVrei85bjdvZTlEemx0WVAxVnVkYlF1RFJr?=
+ =?utf-8?B?SDllTFk2d3FIdUc2TSt5WFZxbUN4WTF2ai93bkF6cmVWWFJ3VzJTV1NTd2lD?=
+ =?utf-8?B?MFFON2tndW9odHY3Z0Z5YTZpSVFkZ1U1UXFRWDhkenRjbzArUENyVFhMU0Fi?=
+ =?utf-8?B?MmJoSGxCc1ZZRG5SM09jdjFrQWFjazI1Z2t4NlVlKzUvRHM2aGFyQVVUUnBD?=
+ =?utf-8?B?eC9JbWNyaHdPRHNYeHRhS1k3Yi9mb2pPbSsvWFFGVGxoSjNraHB5YVA1RkJw?=
+ =?utf-8?B?MVdIdmlpT2MzckJYMS80QjFVSm5tR0RPMHpzUTROelhCcjJtcXowcStISHVI?=
+ =?utf-8?B?Q1pBY2tqckhqdW1HaHExU25nV0FyWDFiZkEzNVdmb1c3b1NSNFRsM2k2WHcw?=
+ =?utf-8?B?TmxoUDFKVnFYQ3BuWmJWajlpemdmdVhMMy82UHBDNXRXM09lTXhIcnJjKzBY?=
+ =?utf-8?B?QlVBZTluVWNkODhUWXhxVGJKa3JKOG5ESzBYSC8wRHNWMEF4YzFka1MzRkZN?=
+ =?utf-8?B?TXpyTE1UMXM5NWdvYk5HWU5jay9Mc2o4N1d1RzBDQ3lKNHNDQUJzY2NVMExz?=
+ =?utf-8?B?ZmR5cHM0WVl3WmNRaWFhSDdMcWZ1d0NRM1FUTkQ3WWJDc1RjRHo1TVN2YXRr?=
+ =?utf-8?B?Q1BDSG95QXVRVm1IZzBHck1CWGIvVDdSdHdHZGVEVTZrT1hmTE1ONmtKY081?=
+ =?utf-8?B?YkdiVTUzdGFwRW9ONzcyT3ZZM3d2LzhpSWhIYkN0WEFwTHdPYjFyQ25Ed3h4?=
+ =?utf-8?B?bjN0KzhUUVQvOFMwQmxRSDNLdFVOS3pxbUpHWHlmc2xMYUNKdVUva24yY1kx?=
+ =?utf-8?B?QkNhRDVVdjZuR3lubWdDTWpiWkp4RWVOU2FsSjM4K3dmMEVaYWJzWHBNYmhV?=
+ =?utf-8?B?S0NaWEQ1cDZZb3g3VmhOMjJHalQvbXY1Rk82R1J6blRLUEliVVF0NXNnNWRq?=
+ =?utf-8?B?SlpjN3NYVjk5Y2F1UjNxUnl0WGtyNmltRStMRXBYMFBydzJBVXdOQUszTFBw?=
+ =?utf-8?B?dTNQSTgvWjZqaHRLdXd1WjdjbVB0TkNCTy9Bc0djNUZtQjJDcm53WXU5RkRK?=
+ =?utf-8?B?bmFvOWNBTHAvZm5zV2g1RmNaQ3BDRzRhV3paczZHK1BRZ0dQN3NISG5IcXBl?=
+ =?utf-8?B?eElwKytyNmlLSTVhRXlLK3RuQzAxeVRUQkhyL0tpcWRidUgzL2ZWUGlaa2pQ?=
+ =?utf-8?B?L2JpTFJ0TmZYR0Z6WndUdzNxZXppZ0hpRlJ1VjNRNTV1UmtCMTZyaDc5Sk55?=
+ =?utf-8?B?SUhpbXJHbkJHaWlJcGlZenYxWkpmSHNYSHlNa3lJODJiU2J6dG9zWUZPaity?=
+ =?utf-8?B?bFhuVVlSTEFDUjVYQXBOTE4rVzBPaU9JQVNuVEUwY0xNZk9WcE0yejRFbzNq?=
+ =?utf-8?B?Y0IzV1ZUR09sTDlpM055eWFLUlUxeXpnOUdtWWRnZ2FWdC9ZM0J3Y05XbnB1?=
+ =?utf-8?B?VTJwMHBFMDhVV1hqZHBNVzNBU1VFQlBwVzkzN2IxZzFXYW04OUx1ZEkwS1c4?=
+ =?utf-8?B?SmNxaHhPZDVxeGx4RVBSMEtRWFJGdVN4RVJTZUhGYXRTY0VFUE5TbkhHcngv?=
+ =?utf-8?B?QU5GeFhjMmJsZCtQclRTS3d2clJwcWZFeXZvSmVnalhkcHY0SFdxcS9PQ1lT?=
+ =?utf-8?B?TVJ1eldNZHYxNmZQMnhKZ29PNUNOcHFCNndNTHdKWVVQeFFXRG1pcjBkWE55?=
+ =?utf-8?B?ZDRSL25jdHhteDdnOTI2d2FnNnE5aU56ZXBzR2NGNFRtSmRjN1BGRkw0em16?=
+ =?utf-8?B?cUk3SGwzUkhQYVR0ZDRTc1NwOVBULzk1RmVXMytFT0VpQ1dZRmFYSU9KOExR?=
+ =?utf-8?B?KzJYblJ3dlArR09KQm9HUWJVdFlNdENtUG4rM1ZTRk03ZVVqdnBQWmFPMzFU?=
+ =?utf-8?Q?1ZphBdK8J7ZXIumfKoXEOLnRk5qHulrepFD1y1vSVZP0P?=
+X-MS-Exchange-AntiSpam-MessageData-1: U+jt1eaS5ovuLQ==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 60721e04-70b5-4bb1-e8b3-08df5467887f
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:39:25.4628
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:39:35.9944
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6fvvVbZmCh4a4AUPpcGd1jLZWEUDykgh6Eym+OMdlA5KDSnbjdlZRVymrCSKzpLJiBjUwo6W4wTtt4N+CizLTw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9P286MB5818
+X-MS-Exchange-CrossTenant-UserPrincipalName: te2D6KSY+tcFQ2/8cMsWyRH2xMpu5NzW7O4gbW0D2WuZNvjpv4DQwzx48hckdLW+CUxPqLG8bY0Z25q2wMoZoQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB999174
 
-On Fri, Nov 27, 2026 at 12:11:28PM +0900, Koichiro Den wrote:
-> Hi,
-> 
-> This series improves error handling in the pcie-rcar-gen4 driver, which
-> supports PCIe controllers in R-Car Gen4 SoCs and the PCIe4 controller
-> in R-Car Gen5 SoCs. It fixes unexpected link-down handling so the host
-> doesn't hang, and wires up missing Root Port interrupts (AER, PME,
-> bandwidth notifications) so port services actually work. I retested on
-> an R-Car S4 Spider (r8a779f0). With v2, Marek tested the link state
-> fix on R-Car V4H and ran the bandwidth notification and Root Port AER
-> tests on a Retronix Sparrow Hawk.
-> 
-> A few hardware quirks made this tricky:
-> 
-> 1. PCIEINTSTS0 link-up bits don't track the actual link state. The
->    driver never noticed when the link dropped and kept trying config
->    accesses on the dead link. Patch 3 combines the APP link-up event
->    check from Figure 104.5 with the PORT_LINK_DEBUG1 live link check,
->    which patch 2 factors out of the DWC core. Startup clears the APP
->    latches before enabling LTSSM, and the DWC core polls the combined
->    condition on the RC side.
-> 
-> 2. On S4, a DBI access immediately after an unexpected link down can
->    hang the host. Commit 0056d29f8c1b ("PCI: rcar-gen4: Assure reset
->    occurs before DBI access") describes an SError on V4H after reset
->    deassertion, but whether the S4 hang shares the same underlying cause
->    has not been verified.
-> 
->    Adding a delay before the DBI access avoided the hang in my tests,
->    but that alone would not provide link-down recovery. Also, the reset
->    request shares intreq_pcim_sub with iMSI-RX, while AER arrives on
->    another IRQ. Delaying AER dispatch alone would therefore leave the
->    MSI handler exposed, and both paths would still need coordination
->    with the controller reset.
-> 
->    The driver handles the reset request itself and schedules
->    pci_host_handle_link_down(), as the rockchip and qcom drivers do.
->    This also provides recovery with older DTs that have no "aer"
->    interrupt, without relying on AER to initiate it. The reset callback
->    shares the reset sequence used at probe, including the reset-status
->    readback and delay added by 0056d29f8c1b.
-> 
->    This covers the interrupt paths that fire on link down. Port service
->    threads or work already queued or running at that point are not
->    stopped.
-> 
-> 3. Root Port interrupts only trigger APP status bits on platform IRQs.
->    The controller appears to lack SII2MSI, so Root Port MSIs never reach
->    the GIC ITS. The Root Port's INTx is routed to intreq_pcim_sub as
->    well, which the driver holds, so port services can't request it
->    either. This series works around it by hiding Root Port MSI caps
->    across the board and emulating INTx using a virtual IRQ domain, fed
->    by the "aer" IRQ and intreq_pcim_sub.
-> 
-> Patch 1 is only loosely related: it adds Renesas to the RAS DES VSEC
-> list so the DWC debugfs error injection works on R-Car. I used it to
-> test the Root Port AER path (see below) and included it here for that
-> reason. Happy to send it separately if preferred.
-> 
-> Note: backward compatibility with older DTs is kept. Without the "aer"
->       interrupt, only Root Port AER remains unavailable. See the testing
->       section below.
-> 
-> (Re)based on pci controller/dwc-rcar-gen4 at:
-> 2fcb7513361b ("dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with AER IRQ on R-Car Gen5")
+GB10x do not use the PCI config mirror range. So, make
+`pci_config_mirror_range()` return `Option<Range<u32>>`, add a `gb100`
+GPU HAL returning `None`, and map that to a 0 base and size.
 
-With 294623423f6f and 68b0b7f5b928 from Krishna's shutdown series [1]
-having landed in controller/dwc, patches 10 and 12 no longer apply cleanly.
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+---
+I spotted this while reviewing Alex's r000 switch series [1]. Just
+checked this builds, has not been tested on GB100/GB102 hardware. This
+matches OpenRM behaviour.
 
-I'll rebase this series onto pci/next, which also has 2fcb7513361b,
-and send v7 in a few days if no objections.
+This is based on drm-rust-next.
 
-[1] https://lore.kernel.org/r/20261126-shutdown-v10-0-fed60d9687f2@oss.qualcomm.com/
+[1]: https://lore.kernel.org/all/20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com/
+---
+ drivers/gpu/nova-core/gpu.rs             |  5 +++--
+ drivers/gpu/nova-core/gpu/hal.rs         | 11 +++++-----
+ drivers/gpu/nova-core/gpu/hal/gb100.rs   | 36 ++++++++++++++++++++++++++++++++
+ drivers/gpu/nova-core/gpu/hal/gh100.rs   |  4 ++--
+ drivers/gpu/nova-core/gpu/hal/tu102.rs   |  4 ++--
+ drivers/gpu/nova-core/gsp/fw/commands.rs |  8 ++++---
+ 6 files changed, 54 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
+index 11fee3415050..ee7ee97b0009 100644
+--- a/drivers/gpu/nova-core/gpu.rs
++++ b/drivers/gpu/nova-core/gpu.rs
+@@ -169,8 +169,9 @@ pub const fn arch(self) -> Architecture {
+         }
+     }
+ 
+-    /// Returns the address range of the PCI config mirror space.
+-    pub(crate) fn pci_config_mirror_range(self) -> Range<u32> {
++    /// Returns the address range of the PCI config mirror space, or [`None`] if
++    /// the chipset does not use it.
++    pub(crate) fn pci_config_mirror_range(self) -> Option<Range<u32>> {
+         hal::gpu_hal(self).pci_config_mirror_range()
+     }
+ 
+diff --git a/drivers/gpu/nova-core/gpu/hal.rs b/drivers/gpu/nova-core/gpu/hal.rs
+index 3f25882d0e56..e412e2f3ac4d 100644
+--- a/drivers/gpu/nova-core/gpu/hal.rs
++++ b/drivers/gpu/nova-core/gpu/hal.rs
+@@ -15,6 +15,7 @@
+     },
+ };
+ 
++mod gb100;
+ mod gh100;
+ mod tu102;
+ 
+@@ -25,15 +26,15 @@ pub(crate) trait GpuHal {
+     /// Returns the DMA mask for the current architecture.
+     fn dma_mask(&self) -> DmaMask;
+ 
+-    /// Returns the address range of the PCI config mirror space.
+-    fn pci_config_mirror_range(&self) -> Range<u32>;
++    /// Returns the address range of the PCI config mirror space, or [`None`] if
++    /// the architecture does not use it.
++    fn pci_config_mirror_range(&self) -> Option<Range<u32>>;
+ }
+ 
+ pub(super) fn gpu_hal(chipset: Chipset) -> &'static dyn GpuHal {
+     match chipset.arch() {
+         Architecture::Turing | Architecture::Ampere | Architecture::Ada => tu102::TU102_HAL,
+-        Architecture::Hopper | Architecture::BlackwellGB10x | Architecture::BlackwellGB20x => {
+-            gh100::GH100_HAL
+-        }
++        Architecture::Hopper | Architecture::BlackwellGB20x => gh100::GH100_HAL,
++        Architecture::BlackwellGB10x => gb100::GB100_HAL,
+     }
+ }
+diff --git a/drivers/gpu/nova-core/gpu/hal/gb100.rs b/drivers/gpu/nova-core/gpu/hal/gb100.rs
+new file mode 100644
+index 000000000000..960d59929c91
+--- /dev/null
++++ b/drivers/gpu/nova-core/gpu/hal/gb100.rs
+@@ -0,0 +1,36 @@
++// SPDX-License-Identifier: GPL-2.0
++// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++
++use core::ops::Range;
++
++use kernel::{
++    dma::DmaMask,
++    prelude::*, //
++};
++
++use crate::driver::Bar0;
++
++use super::{
++    gh100::GH100_HAL,
++    GpuHal, //
++};
++
++struct Gb100;
++
++impl GpuHal for Gb100 {
++    fn wait_gfw_boot_completion(&self, bar: Bar0<'_>) -> Result {
++        GH100_HAL.wait_gfw_boot_completion(bar)
++    }
++
++    fn dma_mask(&self) -> DmaMask {
++        GH100_HAL.dma_mask()
++    }
++
++    fn pci_config_mirror_range(&self) -> Option<Range<u32>> {
++        // GB10x do not use the PCI config mirror range.
++        None
++    }
++}
++
++const GB100: Gb100 = Gb100;
++pub(super) const GB100_HAL: &dyn GpuHal = &GB100;
+diff --git a/drivers/gpu/nova-core/gpu/hal/gh100.rs b/drivers/gpu/nova-core/gpu/hal/gh100.rs
+index e3f8ba0fab33..309e4927afe9 100644
+--- a/drivers/gpu/nova-core/gpu/hal/gh100.rs
++++ b/drivers/gpu/nova-core/gpu/hal/gh100.rs
+@@ -22,11 +22,11 @@ fn dma_mask(&self) -> DmaMask {
+         DmaMask::new::<52>()
+     }
+ 
+-    fn pci_config_mirror_range(&self) -> Range<u32> {
++    fn pci_config_mirror_range(&self) -> Option<Range<u32>> {
+         const PCI_CONFIG_MIRROR_START: u32 = 0x092000;
+         const PCI_CONFIG_MIRROR_SIZE: u32 = 0x001000;
+ 
+-        PCI_CONFIG_MIRROR_START..PCI_CONFIG_MIRROR_START + PCI_CONFIG_MIRROR_SIZE
++        Some(PCI_CONFIG_MIRROR_START..PCI_CONFIG_MIRROR_START + PCI_CONFIG_MIRROR_SIZE)
+     }
+ }
+ 
+diff --git a/drivers/gpu/nova-core/gpu/hal/tu102.rs b/drivers/gpu/nova-core/gpu/hal/tu102.rs
+index b0732e53edea..7635d7f18efd 100644
+--- a/drivers/gpu/nova-core/gpu/hal/tu102.rs
++++ b/drivers/gpu/nova-core/gpu/hal/tu102.rs
+@@ -88,11 +88,11 @@ fn dma_mask(&self) -> DmaMask {
+         DmaMask::new::<47>()
+     }
+ 
+-    fn pci_config_mirror_range(&self) -> Range<u32> {
++    fn pci_config_mirror_range(&self) -> Option<Range<u32>> {
+         const PCI_CONFIG_MIRROR_START: u32 = 0x088000;
+         const PCI_CONFIG_MIRROR_SIZE: u32 = 0x001000;
+ 
+-        PCI_CONFIG_MIRROR_START..PCI_CONFIG_MIRROR_START + PCI_CONFIG_MIRROR_SIZE
++        Some(PCI_CONFIG_MIRROR_START..PCI_CONFIG_MIRROR_START + PCI_CONFIG_MIRROR_SIZE)
+     }
+ }
+ 
+diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
+index 76f8d4a75562..385fe7e3f879 100644
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -84,7 +84,9 @@ pub(crate) fn init<'a>(
+         vgpu_state: VgpuState,
+     ) -> impl Init<Self, Error> + 'a {
+         type InnerGspSystemInfo = bindings::GspSystemInfo;
+-        let pci_config_mirror_range = chipset.pci_config_mirror_range();
++        let (pci_config_mirror_base, pci_config_mirror_size) = chipset
++            .pci_config_mirror_range()
++            .map_or((0, 0), |range| (range.start, range.end - range.start));
+         let init_inner = try_init!(InnerGspSystemInfo {
+             gpuPhysAddr: dev.resource_start(0)?,
+             gpuPhysFbAddr: dev.resource_start(1)?,
+@@ -94,8 +96,8 @@ pub(crate) fn init<'a>(
+             // Using TASK_SIZE in r535_gsp_rpc_set_system_info() seems wrong because
+             // TASK_SIZE is per-task. That's probably a design issue in GSP-RM though.
+             maxUserVa: (1 << 47) - 4096,
+-            pciConfigMirrorBase: pci_config_mirror_range.start,
+-            pciConfigMirrorSize: pci_config_mirror_range.end - pci_config_mirror_range.start,
++            pciConfigMirrorBase: pci_config_mirror_base,
++            pciConfigMirrorSize: pci_config_mirror_size,
+ 
+             PCIDeviceID: (u32::from(dev.device_id()) << 16) | u32::from(dev.vendor_id().as_raw()),
+             PCISubDeviceID: (u32::from(dev.subsystem_device_id()) << 16)
+
+---
+base-commit: d9da44362d77bcbf1f5bfd2ba1c514e776fdb07c
+change-id: 20261204-gb-pci-e64d15ba4c43
 
 Best regards,
-Koichiro Den
+--  
+Eliot Courtney <ecourtney@nvidia.com>
 
-> 
-> 
-> Proposed merge plan
-> -------------------
-> 
-> Here's what I have in mind (thanks for the correction, Geert!):
-> 
-> To Mani:
-> 
->   I'd expect patches 1-14 to go through the PCI tree.
-> 
-> To Geert:
-> 
->   Once patch 4 is accepted in pci/next, I'd like to ask you to
->   take patches 15-17 together.
-> 
-> 
-> v6 re-tested on R-Car S4
-> ------------------------
-> 
-> Setup: R-Car S4 Spider (RC) linked to another S4 Spider running the
->        pci-epf-test endpoint. pci_endpoint_test is bound on the RC side.
-> 
->   1. Link down / recovery. On the EP side, toggle the endpoint controller
->      off and on. The short pause keeps the endpoint away long enough for
->      the RC to notice, but brings it back within the reset window so
->      recovery can succeed. Adopted the test approach from [1]. Make sure
->      that the unused function 0000:01:00.1 was removed on the RC before
->      testing.
-> 
->      # cd /sys/kernel/config/pci_ep
->      # echo 0 > controllers/e65d0000.pcie-ep/start
->      # sleep 0.1
->      # echo 1 > controllers/e65d0000.pcie-ep/start
-> 
->      Expected on the RC dmesg:
->        pcieport 0000:00:00.0: Recovering Root Port due to Link Down
->        pcieport 0000:00:00.0: Root Port has been reset
->        pcieport 0000:00:00.0: AER: device recovery successful
-> 
->      and the "msi" (intreq_pcim_sub) interrupt count going up in
->      /proc/interrupts. Without this series nothing shows up here: the
->      link comes back on its own once the endpoint returns, but the RC
->      never notices the outage and the endpoint is left unconfigured
->      (see 4). Config accesses issued while the link is down hang the
->      host.
-> 
->      [1] https://lore.kernel.org/r/abFMa6DCGGLUHddA@fedora/
-> 
->   2. Bandwidth notification. On the RC, retrain the link:
-> 
->      # setpci -s 00:00.0 CAP_EXP+0x10.w=0x0c23
-> 
->      Expected:
->      - the virtual Root Port IRQ (rcar-gen4-rp in /proc/interrupts,
->        shared by PCIe PME, aerdrv and PCIe bwctrl) fires once
->      - bwctrl clears LnkSta.LBMS
->        (setpci -s 00:00.0 CAP_EXP+0x12.w reads 0x2024 again).
-> 
->      Before the series LnkSta read 0xe024 afterwards, LBMS and LABS
->      stuck.
-> 
->      This test does not generate a PME. The PME service shares the
->      virtual IRQ, but its path was not exercised separately.
-> 
->   3. Root Port AER. On the RC, inject an LCRC error with the DWC debugfs
->      (patch 1) and issue one config read so a TLP actually goes out:
-> 
->      # cd /sys/kernel/debug/dwc_pcie_e65d0000.pcie/rasdes_err_inj
->      # echo 1 > rx_lcrc            # error detected by the Root Port
->      # setpci -s 01:00.0 VENDOR_ID.w
->      # echo 1 > tx_lcrc            # error detected by the endpoint,
->      # setpci -s 01:00.0 VENDOR_ID.w    # reported back with ERR_COR
-> 
->      Expected on the RC dmesg, respectively:
->       pcieport 0000:00:00.0: PCIe Bus Error: severity=Correctable
->       pcieport 0000:00:00.0:   [ 6] BadTLP | Receiver | Data Link Layer
-> 
->       pcieport 0000:00:00.0: AER: Correctable Error message received from 0000:01:00.0
->       pci-endpoint-test 0000:01:00.0: PCIe Bus Error: severity=Correctable
->       pci-endpoint-test 0000:01:00.0:   [ 6] BadTLP | Receiver | Data Link Layer
-> 
->      plus the virtual Root Port IRQ count and aer_rootport_total_err_cor
->      going up by one each time. The link stays up throughout, the DLL
->      retry recovers the TLP. Before the series nothing is reported.
-> 
->   4. Regression check. Run pci_endpoint_test after step 1. PASS/FAIL/SKIP
->      counts match a run without step 1.
-> 
-> Configurations:
-> 
->   a. Without this series**
->   b. GIC ITS, DT with the new "aer" interrupt (this series)
->   c. GIC ITS, DT without "aer" (b43aa6a6ebe8 ("arm64: dts: renesas:
->      r8a779f0: Add GICv3 ITS and update PCIe nodes") or later)
->   d. iMSI-RX, DT without msi-parent, msi-map or "aer"
-> 
-> Result:
->              recovery   bwctrl       RP AER    pcitest
->   ---------------------------------------------------------
->   a.           none         no         no      all FAIL
->   b.            ok          ok         ok      no change
->   c.            ok          ok         n/a*    no change
->   d.            ok          ok         n/a*    no change
-> 
->   *  Root Port AER needs the "aer" interrupt; without it the behaviour is
->      unchanged from before the series.
->   ** I retested b-d for v6. Row a is from an earlier run with only
->      patch 1 applied for debugfs error injection. Nothing restored the
->      endpoint after the toggle, so all pci_endpoint_test cases failed.
-> 
-> Best regards,
-> Koichiro
-> ---
-> Changes in v6:
->   - Rebase onto controller/dwc-rcar-gen4 and adapt patch 10 to the
->     DWC MSI renames. (Shawn, Geert)
->   - Adjust patch 4 for the final shape of Marek's patch:
->     https://lore.kernel.org/r/20261026224447.606715-1-marek.vasut+renesas@mailbox.org/
->   - Correct the DTS merge dependency in this cover letter. (Geert)
->   - Add Reviewed-by tags from Marek (patch 4) and Geert (patches 15-17).
-> 
-> Changes in v5:
->   - Drop no_rp_msi patch; handle it in R-Car host setup instead. (Shawn)
->   - Use scoped_guard() in the MSI setup error path. (Marek)
->   - Collect R-b tags from Marek, Shawn and Rob.
-> 
-> Changes in v4:
->   - Rebase onto next-20261014 with Marek's Gen5 AER binding fix.
->     Only patch 4 needed changes.
-> 
-> Changes in v3:
->   - Rebase onto next-20261002 with Marek's PM ops v5 applied first.
->   - Keep parent IRQs registered across suspend/resume to fix the
->     unbalanced enable Geert reported. Request them in probe with
->     IRQF_NO_AUTOEN and enable/disable them in .init()/.deinit().
->   - Use a freezable workqueue for recovery and reject suspend while
->     reinitialization is pending. Re-arm Root Port events only after
->     resume has set up the link.
->   - Factor out the PORT_LINK_DEBUG1 check (patch 2) and reuse it in
->     patch 3. (Marek)
->   - Replace .reinit() with .configure, folding v2 patch 8 into patch 9.
->     Drop the reset mutex and rely on PCI core serialization. (Marek)
->   - Free the MSI domain after host .deinit(), so the driver can stop
->     its parent IRQ first (patch 10). This closes the known gap in v2.
->   - Reset the controller if recovery finds no Root Port, so a successful
->     reset can restore interrupt delivery.
->   - Drop the raw lock around virtual IRQ dispatch. Preserve MSI-form
->     latches in irq_ack() while the IRQ is in progress or disabled,
->     avoiding lost notifications without nesting port service locks.
->   - Add patch 7's Fixes tag, clarify SoC generations, separate guard()
->     from goto-based cleanup, and simplify IRQ return statements.
->     (Marek, Sashiko)
->   - Add the V4H and V4M DTS patches 17 and 18. (Marek)
->   - Collect Reviewed-by (Marek, Krzysztof) and Tested-by (Marek) tags.
->     Drop Marek's Reviewed-by from the reworked patches 12 and 14.
-> 
-> Changes in v2:
->   - Rebased onto next-20260925, including Marek's R-Car X5H support.
->   - Keep .link_up() and require both the APP link-up events and the
->     PORT_DEBUG1 live link check. Clear the APP latches before enabling
->     LTSSM and reuse the DWC core's polling on the RC side. (Marek)
->   - Let the R-Car driver own intreq_pcim_sub in all configurations (new
->     patch 10) and check the reset request from its own handler instead
->     of hooking into the DWC chained handler. Replace the pre_msi_irq host
->     op from v1 with an export of dw_handle_msi_irq() (patch 4). (Marek)
->   - Keep the reset_control_status() check before asserting the power
->     reset. (Marek)
->   - Separate controller reinitialization from .init()/.deinit() and split
->     out preparatory changes.
->   - Use bool flags instead of a state bitmask. (Marek)
->   - Keep Root Port AER notifications masked until .post_init, after
->     enumeration. In v1, they could be enabled during port-service probing.
->   - Keep APP interrupt sources masked if the Root Port reset callback
->     fails, regardless of the reset trigger.
->   - Hold a reference on the Root Port in the link-down recovery work.
->   - Clear only the MSI-form Root Port latches through PCIEINTSTS0CLR;
->     the INTx bits are reserved there.
->   - Serialize dispatches to the virtual Root Port IRQ from its two
->     parent interrupts.
->   - Collected Marek's Reviewed-by on patches 1, 3 and 15.
-> 
-> v5: https://lore.kernel.org/r/20261020031049.969895-1-den@valinux.co.jp/
-> v4: https://lore.kernel.org/r/20261015033103.3076869-1-den@valinux.co.jp/
-> v3: https://lore.kernel.org/r/20261006084638.3821710-1-den@valinux.co.jp/
-> v2: https://lore.kernel.org/r/20260928165230.3397664-1-den@valinux.co.jp/
-> v1: https://lore.kernel.org/r/20260918032038.2216471-1-den@valinux.co.jp/
-> 
-> 
-> Koichiro Den (17):
->   PCI: dwc: Add Renesas to the RAS DES VSEC list
->   PCI: dwc: Factor out the PORT_LINK_DEBUG1 link-up check
->   PCI: rcar-gen4: Check live link status in link_up()
->   dt-bindings: PCI: rcar-gen4: Add optional "aer" interrupt for R-Car
->     Gen4 SoCs
->   PCI: dwc: Export dw_handle_msi_irq()
->   PCI: rcar-gen4: Move deinitialization helpers before SoC
->     initialization
->   PCI: rcar-gen4: Assert resets when Gen5 SoC PHY initialization fails
->   PCI: rcar-gen4: Separate hardware setup from resource acquisition
->   PCI: rcar-gen4: Add Root Port reset support
->   PCI: dwc: Free the MSI domain after the host .deinit() callback
->   PCI: rcar-gen4: Take over the iMSI-RX interrupt
->   PCI: rcar-gen4: Recover the Root Port on link down
->   PCI: rcar-gen4: Route Root Port AER to a virtual Root Port IRQ
->   PCI: rcar-gen4: Route Root Port PME and bandwidth notifications
->   arm64: dts: renesas: r8a779f0: Describe the PCIe AER interrupts
->   arm64: dts: renesas: r8a779g0: Describe the PCIe AER interrupts
->   arm64: dts: renesas: r8a779h0: Describe the PCIe AER interrupt
-> 
->  .../bindings/pci/rcar-gen4-pci-host.yaml      |  16 +-
->  arch/arm64/boot/dts/renesas/r8a779f0.dtsi     |  10 +-
->  arch/arm64/boot/dts/renesas/r8a779g0.dtsi     |  10 +-
->  arch/arm64/boot/dts/renesas/r8a779h0.dtsi     |   5 +-
->  .../pci/controller/dwc/pcie-designware-host.c |  32 +-
->  drivers/pci/controller/dwc/pcie-designware.c  |  15 +-
->  drivers/pci/controller/dwc/pcie-designware.h  |   1 +
->  drivers/pci/controller/dwc/pcie-rcar-gen4.c   | 725 ++++++++++++++++--
->  include/linux/pcie-dwc.h                      |   2 +
->  9 files changed, 723 insertions(+), 93 deletions(-)
-> 
-> 
-> base-commit: 2fcb7513361b449384ef87200f9e1a20fc9053d4
-> -- 
-> 2.54.0
-> 
