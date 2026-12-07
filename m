@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617540;
-	b=pS2+Aw5b9D24wIaV5s4OIZhlox9rrpXm1qaBxv5y3bmGPcfP8evgwDvrpbZlPYKWMRN2
-	 n+Es3o2tw3HxVRz7Ttovua0lAeNX0Er56O6RB41cfNoQ74QHCRmhx3Jmqa/c+FdMhUfTy
-	 MraxBKn3GW8YaI6hm29UfJiuxE2ogEuopY6QEppHz79f3f6qy0OTLNqN/HEvSWBCGcdui
-	 vUX8wF7pIJvC5zkjUR6icxbSxaL9fGGEqIEy2fOWJ2OvxjjD8u4/jXgteyqR4TUt9NVct
-	 36yS7nJNowtntfSYUz0V0O1XdquGWaUfOPSR5latPoQkiLPU42NNa2GXFy6Z7DNmYdA==
+	t=1796617542;
+	b=YMPIzPyD6Sv/be5gvgiOHG5uEbfDoC3moZzCHZsgLuikRjGfmXUM4XtmsDbS00BHEtts
+	 ulYv2oJIL4ksg3GYwNfvC/Ir89gR8JStIf5TdXqxXEMXNgu5a4VA8irQU10UMSSHh+HfR
+	 F30O+7uCgWdC0ye7m7ANwwn9MG325uKQxWLIPrdAz25l2dZeHVAHlCEBeFzwtM28MJtiA
+	 ogt4NVnjPLwDoSgKDbORYQ8WtQtEH/XSMpH4OybgNf129ndR8Tsy5wcfMzKX+Om72Qvpe
+	 N/hdaUZXdwhQdJ2ljNu87ulIwDL8bYPmC0bQtXEaJI5OXWgH2n4vwVVfxnnyxCBC3Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617542;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:
 	 In-Reply-To:References:From:Subject:To:Cc:MIME-Version:Content-Type:
 	 Content-Disposition:User-Agent;
-	bh=4AUMqzE5c8srKc9/xJG8byiPQZiu5BNIaIU6Y8uFCSg=;
-	b=FrmuyUpkf3yZ0dDqgfPwg0qQUy2koZFV6G2a4iwvKjseUhiGHjcQmt+qkprYZEUQXCta
-	 aviOwJd2QpxBgZtmnqDWHvIhSjCrZFLhzJDvLQyQ2ml7bjx0W5XEkLr7qg52pN3LObScs
-	 E6k89Kpg6g2gt//jgxoIf7/FPS4mCXVHdSHdoqm2u0y/vGnAyA/OBtBQ0XJX6H+r+0+kH
-	 m5jazGLAwzNAyl3uFpWral62QARHYAPpIiROPT4J26qhI00Ugk8fazM8pGmTjKdZeUR98
-	 EdPleIkCZZ5k0cxorY8K+mV69FNRVOKs7+w5EZfpdC/lg50VyetJALI49YxjA3weCkQ==
+	bh=Fed4ICLQQs1Gyau0Eyf7+Dykn3VGAK2H13hSwxd0KKQ=;
+	b=khsqSji8p5noBasFANr7XbDwPxaCcKigRUbojMrEQZVZhxVaCgERRvMV40cRtx94+/f+
+	 fYLwjPiLNFIWv97/3VOLxHhiv4e7zC2V3Hp4p5lr0eqDSJUSlBJ5cDkJv/qkZ9943QZw7
+	 j/vDI9oRQD/WuKHhSw6Th4fLIPZ4RaydR35T3r734cCmL9ARf34bt14f1OkKwgVY4uQLk
+	 uYNTclq/LW2BXDbGSMVNOy+Zx+U6MdAfpqA0gdKd4hqzsF7s6euXlQY/It2Mf6wVyZ1Wp
+	 Bx5e0JVasI2cwKQxr7I5P0/VIiipmoYKvjFu79RL3JRtXewyQzTSxA1j6nMFThIZpLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qJxGeBtX;
-	arc=none smtp.remote-ip=74.125.224.138
-Received: from mail-yx2-f10.google.com (mail-yx2-f10.google.com [74.125.224.138])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Df9e2vyD;
+	arc=none smtp.remote-ip=209.85.128.193
+Received: from mail-yw1-f193.google.com (mail-yw1-f193.google.com [209.85.128.193])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28220606A69C
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:25:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28220606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E0660A2600
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:25:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E0660A2600
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qJxGeBtX
-Received: by mail-yx2-f10.google.com with SMTP id 00721157ae682-8b507dc8215so3964007b3.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:25:40 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Df9e2vyD
+Received: by mail-yw1-f193.google.com with SMTP id 00721157ae682-8b32daac9d7so18747757b3.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:25:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796617539; x=1797222339; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796617540; x=1797222340; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=4AUMqzE5c8srKc9/xJG8byiPQZiu5BNIaIU6Y8uFCSg=;
-        b=qJxGeBtXB2hs33pt3UR2+2TmYkT9LHFZ4d+KDOUN/8ZXzg2LylfHKtiXKdSxf+hBHi
-         pVkB7IqKizAFktT4HNyKHr25u3kDVjr9FQU1dvicEqCiHT7Mj8eU9PxBMOVsz6POzuqQ
-         eZQyvpMMX/4//nm6/hO7yDUtEVmjntYsWKvr8=
+        bh=Fed4ICLQQs1Gyau0Eyf7+Dykn3VGAK2H13hSwxd0KKQ=;
+        b=Df9e2vyDsuizM7CogFN/Zrx3T83ImSRJrKGzun8dqg8j+to+lNbsqTr2+k2Yw/bWT1
+         NpAb/V4K5ROc17TqclU1Bub8cOQjB8RsCQ/WeUoEH5pocs+y5+Dk+8IV1As7REgQBqLJ
+         QcbUhVA0k12y5hy1jaSmfq5xDTRwQaKRe6uJQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796617539; x=1797222339;
+        d=1e100.net; s=20260707; t=1796617540; x=1797222340;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4AUMqzE5c8srKc9/xJG8byiPQZiu5BNIaIU6Y8uFCSg=;
-        b=tWsFUXDugSDd2r2FpS/P2+L5vD4nFn8ocIwIs7rBmqQmtxzcthJyGa9xy0X1+O+23x
-         9xxxfmtM7BxEGO9eFsBcpl5cTRMa8f/j+K0ZltknTc1trtoCh37MP43Ls+3psIzsGEvE
-         jWX01sdNGM7Hp5B0LlYdIWEW0oZzRn1yVfqKntL52ASVEisEZdtHCRkd2gzQugUvnNU4
-         eCaq44DKYAQosxi5UyNS6Crj+aJgOjKG3TWhuy0wQ6yFAe01aUWjHmQa02tvzLLt+bDr
-         Gee+fGYJM6+htWloZPrl28Cbz5jbi2Jp6yQ9tfAVvw+yZ/FNvAYx8IoeyrKChNG4BAC2
-         kGEw==
-X-Gm-Message-State: AB4q+uEyYmulAElaOMa6SngUiS3nwUSMO7nCPt7VEoZmwHQ9sdkDM9op
-	nX/0PTZDgzogIU/V8VsRd3UkFznRE0NXuH3rwTSojX+tPPGYR+KI0cJ/HkROc42ghgE=
-X-Gm-Gg: AZFdTZcWXGs7EbGgOrgEwcydnZS5dIuA4XU4A8TxioxbNiD/miXXMeKRm9QbzgZlVxv
-	DH79U3ghiHMiJJUA7twH0I8+vjOVpQqMHOM0HVGnFSrlkW9NhFihz/e0XmQBQFPInGswYQSGiBH
-	u42u/lS/9iIjQz/2zKlDgUfW5O5Y0oAENpeWc0wGmdOFHWWBmykYB5P/KAsxdheMIiBO2sZ/9uh
-	vJGaWdvC4MwYwoYAny/McfKZIfQgd3HJo4uJ3p05NcCraT4yBdCnxYOQzstqsDUQz9jP19I2YHK
-	oJUx2ADUmPPozFOPhGMO3/rnzE7Q3eFEmh7jWiqB7d3IrRYNe+lLzBMK7PF2XClgTLZsnWfB7ce
-	x1AvhxXAxl7lYSyqBjPF3ikYG257L5P7LA7Pjwtr6gP7FqqloMos4gtc+fdHyU5qK3WkaM/XTok
-	Nm93XGePYJS8ovWOekoKC2cK7KKsJ+0SH2tNK+qJHLOE0iq3wMUvgL6lB7G55qPFCki4IVYDqrO
-	GTqRChK5Vg59TIJP3Wqa3ZSkLBr0sphwAs7URjuSyQlN+s/RTnEGfJy6FWBc9Dp1qseDZd4EUhy
-	DceI1IVSwGw6//OruS36yNzkFmQvc430fYpNgKdnUwDQskZ8c3znnK9pAjB7gYMN02uepXxyb9P
-	Zl+0sftVNHHSx+IBG3uzU49vrO7uDmGMZEdQjl35MVnca4Vt+RnDUtm9+XhXMca5fKcp7tjREbH
-	fWCztSL2i7VzyfrqrHIxBpfO5mtBFwjDLXtxmbGB1vMr2YePGO1s7pIw35qXTV7enwTKfuqkMnp
-	/oZSkxmg4doFabePxsdeZUj4kDSGIpWK0f5x3iFY8uFUg==
-X-Received: by 2002:a05:690c:693:b0:8b3:7621:f695 with SMTP id 00721157ae682-8b660d9712fmr50823497b3.34.1796617539186;
-        Sun, 06 Dec 2026 20:25:39 -0800 (PST)
+        bh=Fed4ICLQQs1Gyau0Eyf7+Dykn3VGAK2H13hSwxd0KKQ=;
+        b=g3nsEjhGfB8wXYtliDUBVkkQ5N+lBjM6d/b7KM5p4/bJ97kVFZKOq+OoM3iekK6qvi
+         ekUPL1Iga/UbYxodh5DawCFticZr1CmYFNEnBeUiZEIiIcx/n2K+NT7f1xKSpsfh9cLw
+         RY66upu6YaoZC/LQvfz9YbjXggGhjQRNnsXysEUQkE8Q53Gbrl8FPZe2DaFatucriBhW
+         leixLpgm0IFOxcgQLaNBvM2TSZRsmS0r3z07Z/9Blpz6LgT/F9335li4DOnN0xq+Q4jf
+         KoxT/8PtAX9ZpL5w/tc0PQWP4VIUK2dwqv29Lf3csT4gbajNM3t8cxPzRyEUyuC+7loh
+         e+aA==
+X-Gm-Message-State: AB4q+uHIEvKmHDUk4OoDj0ZuuCHhWpKUaqsYN28SCmMgiW6UHKcTQcCZ
+	q0QPhWCZjGQK/q2pOno3p4edSdZXar091WYwrrfelIJY4GQESuHpDOfzZKqPhT/vSAk=
+X-Gm-Gg: AZFdTZeLgNyJztiQZd31jyO3hMSHgQ/PcSrckLzfKKZmSfgN5TP2DEIv+jHkyU0Nn4p
+	yAarbS7RFfFpztyrKZ6aznBSfYz/VhWsTXXq5X/Z8VJDi9M9eQdKJWOTTnWxzC3J6YCODCLAbjF
+	VIdir1Fl7N4pDtAuAXNOx09oXuo1O1ZhDSwVHzs69rsQ+Ds1c9/JSTeTcAuNt9+Y4pztgKnIS50
+	aNT/Lq7fZ2QX81gr7klWNr3H7XcYFeRcsyZ86xejIwb/7ADgeBgHP1XAUOUgIDIPx6Kx30uMvKn
+	NocfR+mHc2fj2uCqhxpfTKHN8w8E/hpWW7k75aQ6G87hsC6GVbYL7h1OrRjBfeDHtc0LpPDPqoE
+	tVjiPFL+EyEjcwhvpHmwaFm9785AnYIp07Xt1QblSQJ869GSs91slxZJN3Ot/2wMYKAqC+mVG5l
+	xmNjmZeL+xFDjWMkm4llhaBCNq5aWet05FhPHwzviOCQzSanylbnq4P0zhGvJvt6vfxjhRmXqmV
+	l7KYjoRNpxyWaOUdhzohdEVXHv8I1+ZfEfD6pP0EgD1eAABhoC3OkbN+EMJykxz7Nqq+0OKjjXb
+	s+9Pd4kDnPCF5AaKEMbnI4lODvOqoCWkbGzfJa/8UjHIxsroUhWKHWK00f00QXvNONlrODM79pZ
+	lHrhdpUJmUIKhubavZIut6Sa6rNs9FgmiLtZgeMKOh0syPV5LaQv4RW8ZfW4v3R0YC3iXt3yBV0
+	sNgrPXp4iUBF6XF0Y8jp0xp+GbXS9zZHowHKz9+gWRPNzJ10MZxMW0u2GdvEcsRKR2O1CdaxT38
+	usVTGCJElrrhq2DcDldvgJU
+X-Received: by 2002:a05:690c:ec4:b0:8b4:cc06:285c with SMTP id 00721157ae682-8b5f5d4643bmr55821637b3.19.1796617540474;
+        Sun, 06 Dec 2026 20:25:40 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e10477sm41013117b3.43.2026.12.06.20.25.38
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d567b0sm41478207b3.20.2026.12.06.20.25.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 20:25:38 -0800 (PST)
-Date: Sun, 06 Dec 2026 20:25:36 -0800
-Message-ID: <3a6cc772dcc5d5fbcc876849a54595c730c41571.1796617059.git.chris@chrisdown.name>
+        Sun, 06 Dec 2026 20:25:39 -0800 (PST)
+Date: Sun, 06 Dec 2026 20:25:37 -0800
+Message-ID: <7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v9 16/18] printk: docs: Add comprehensive guidance for
- per-console loglevels
+Subject: [PATCH v9 17/18] printk: Deprecate the kernel.printk sysctl interface
 To: Petr Mladek <pmladek@suse.com>
 Cc: linux-kernel@vger.kernel.org,
     Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -112,319 +111,101 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Add Documentation/admin-guide/per-console-loglevel.rst, the admin guide
-for per-console loglevels, which the earlier patches in this series
-already refer to. Besides the motivation, the tunables and the sysfs
-attributes, it has:
+The kernel.printk sysctl interface is deprecated in favour of more
+granular and clearer sysctl interfaces for controlling loglevels, namely
+kernel.console_loglevel and kernel.default_message_loglevel.
 
-- Examples section covering runtime configuration, effective loglevel
-  checking, and boot-time configuration
-- Common use case demonstrating high-performance netconsole with quiet
-  serial console fallback
-- Performance impact section explaining how per-console loglevels reduce
-  latency by filtering messages before slow console writes
-- Troubleshooting section for messages which don't appear on a console
-  and for loglevels which can't be set
-- Edge cases section documenting what happens when all consoles have
-  low loglevels, on console unregistration and global loglevel changes,
-  and for oops and sysrq output
+kernel.printk has a number of fairly significant usability problems:
 
-The guidance interleaves advice about many parts of this patchset, so
-let's have it in a distinct commit.
+- It takes four values in a specific order, which is not intuitive, and
+  even people working on printk sometimes need to look up that order.
+- There is no validation on the input values, so users can set them to
+  invalid or nonsensical values without receiving any errors or
+  warnings. This can lead to unpredictable behaviour.
+- One of the four values, default_console_loglevel, is not used in the
+  kernel (a later patch purges it), making it redundant and potentially
+  confusing.
 
+Reading or setting kernel.printk now calls
+proc_dointvec_printk_deprecated, which emits a pr_warn the first time
+that happens. The warning informs users about the deprecation and
+suggests using the new sysctl interfaces instead.
+
+The third value, minimum_console_loglevel, intentionally has no
+replacement. Following review [0] there is no sysctl for it, as it looks
+like it was meant to be a built-in value and few people know what it
+does. In future it will simply... go away.
+
+Link: https://lore.kernel.org/r/YtarBVizQ0ImCKeP@alley [0]
 Reviewed-by: Petr Mladek <pmladek@suse.com>
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- Documentation/admin-guide/index.rst           |   1 +
- .../admin-guide/per-console-loglevel.rst      | 254 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 3 files changed, 256 insertions(+)
- create mode 100644 Documentation/admin-guide/per-console-loglevel.rst
+ Documentation/admin-guide/per-console-loglevel.rst |  9 +++++++++
+ Documentation/admin-guide/sysctl/kernel.rst        |  5 +++++
+ kernel/printk/sysctl.c                             | 10 +++++++++-
+ 3 files changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/admin-guide/index.rst b/Documentation/admin-guide/index.rst
-index cd28dfe91b06..928d8c8ea90f 100644
---- a/Documentation/admin-guide/index.rst
-+++ b/Documentation/admin-guide/index.rst
-@@ -156,6 +156,7 @@ How to configure your hardware within your Linux system.
-    media/index
-    nvme-multipath
-    parport
-+   per-console-loglevel
-    pnp
-    rapidio
-    rtc
 diff --git a/Documentation/admin-guide/per-console-loglevel.rst b/Documentation/admin-guide/per-console-loglevel.rst
-new file mode 100644
-index 000000000000..03ed232c4661
---- /dev/null
+index 03ed232c4661..733d72e42b55 100644
+--- a/Documentation/admin-guide/per-console-loglevel.rst
 +++ b/Documentation/admin-guide/per-console-loglevel.rst
-@@ -0,0 +1,254 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+.. _per_console_loglevel:
-+
-+Per-console loglevel support
-+============================
-+
-+Motivation
-+----------
-+
-+Consoles can have vastly different latencies and throughputs. For example,
-+writing a message to the serial console can take on the order of tens of
-+milliseconds to get the UART to successfully write a message. While this might
-+be fine for a single, one-off message, this can cause significant
-+application-level stalls in situations where the kernel writes large amounts of
-+information to the console.
-+
-+This means that while you might want to send at least INFO level messages to
-+(for example) netconsole, which is relatively fast, you may only want to send at
-+least WARN level messages to the serial console. This permits debugging
-+using the serial console in cases that netconsole doesn't receive messages
-+during particularly bad system issues, while still keeping the noise low enough
-+to avoid inducing latency in userspace applications.
-+
-+Loglevel
-+--------
-+
-+Kernel loglevels are defined thus:
-+
-++---+--------------+-----------------------------------+
-+| 0 | KERN_EMERG   | system is unusable                |
-++---+--------------+-----------------------------------+
-+| 1 | KERN_ALERT   | action must be taken immediately  |
-++---+--------------+-----------------------------------+
-+| 2 | KERN_CRIT    | critical conditions               |
-++---+--------------+-----------------------------------+
-+| 3 | KERN_ERR     | error conditions                  |
-++---+--------------+-----------------------------------+
-+| 4 | KERN_WARNING | warning conditions                |
-++---+--------------+-----------------------------------+
-+| 5 | KERN_NOTICE  | normal but significant condition  |
-++---+--------------+-----------------------------------+
-+| 6 | KERN_INFO    | informational                     |
-++---+--------------+-----------------------------------+
-+| 7 | KERN_DEBUG   | debug-level messages              |
-++---+--------------+-----------------------------------+
-+
-+Tunables
-+--------
-+
-+In order to allow tuning per-console loglevels, the following controls exist:
-+
-+Global
-+~~~~~~
-+
-+The global loglevel is set by the ``kernel.console_loglevel`` sysctl, which can
-+also be set as ``loglevel=`` on the kernel command line.
-+
-+The printk module also takes two parameters which modify this behaviour
-+further:
-+
-+* ``ignore_loglevel`` on the kernel command line or set in printk parameters:
-+  Emit all messages. All other controls are ignored if this is present.
-+
-+* ``ignore_per_console_loglevel`` on the kernel command line or set in printk
-+  parameters: Ignore all per-console loglevels and use the global loglevel.
-+
-+The default value for ``kernel.console_loglevel`` comes from
-+``CONFIG_CONSOLE_LOGLEVEL_DEFAULT``, or ``CONFIG_CONSOLE_LOGLEVEL_QUIET`` if
-+``quiet`` is passed on the kernel command line.
-+
-+Console attributes
-+~~~~~~~~~~~~~~~~~~
-+
-+Registered consoles are exposed at ``/sys/class/console``, where each console's
-+directory has the same name as the console in ``/proc/consoles``. For example,
-+if you are using ``ttyS0``, the console backing it can be viewed at
-+``/sys/class/console/ttyS0/``. The following files are available:
-+
-+* ``effective_loglevel`` (r): The effective loglevel after considering all
-+  loglevel authorities. For example, it shows the value of the console-specific
-+  loglevel when a console-specific loglevel is defined, and shows the global
-+  console loglevel value when the console-specific one is not defined.
-+
-+* ``effective_loglevel_source`` (r): The loglevel authority which resulted in
-+  the effective loglevel being set. The following values can be present:
-+
-+    * ``local``: The console-specific loglevel is in effect.
-+
-+    * ``global``: The global loglevel (``kernel.console_loglevel``) is in
-+      effect. Set a console-specific loglevel to override it.
-+
-+    * ``ignore_loglevel``: ``ignore_loglevel`` was specified on the kernel
-+      command line or at ``/sys/module/printk/parameters/ignore_loglevel``.
-+      Disable it to use level controls.
-+
-+* ``loglevel`` (rw): The local, console-specific loglevel for this console.
-+  This will be in effect if no other global control overrides it. Look at
-+  ``effective_loglevel`` and ``effective_loglevel_source`` to verify that.
-+
-+Examples
-+--------
-+
-+Setting per-console loglevel at runtime
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+Set serial console to only show warnings and above (level 5)::
-+
-+    echo 5 > /sys/class/console/ttyS0/loglevel
-+
-+Set a netconsole target called foo to show info and above (level 7)::
-+
-+    echo 7 > /sys/class/console/netcons_foo0/loglevel
-+
-+Reset a console to use the global loglevel::
-+
-+    echo -1 > /sys/class/console/ttyS0/loglevel
-+
-+Checking effective loglevel
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+Check what loglevel is actually in effect for a console::
-+
-+    $ cat /sys/class/console/ttyS0/effective_loglevel
-+    5
-+    $ cat /sys/class/console/ttyS0/effective_loglevel_source
-+    local
-+
-+If the source shows ``global``, the console is using the global loglevel.
-+If it shows ``local``, the console is using its per-console loglevel.
-+If it shows ``ignore_loglevel``, all loglevel controls are being ignored.
-+
-+Boot-time configuration
-+~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+Set different loglevels for different consoles at boot::
-+
-+    console=ttyS0,115200n8,loglevel:3 console=tty0,loglevel:5
-+
-+This sets the serial console (ttyS0) to level 3, so that it gets CRIT and
-+above, and the VGA console (tty0) to level 5, so that it gets WARN and above.
-+
-+Common use case - high performance with serial fallback
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+A common configuration is to set netconsole to a verbose level for normal
-+debugging, while keeping the serial console quiet to avoid performance impact,
-+but still showing warnings and above::
-+
-+    # Netconsole gets INFO and above (verbose)
-+    echo 7 > /sys/class/console/netcons_foo0/loglevel
-+
-+    # Serial console gets only WARN and above (quiet)
-+    echo 5 > /sys/class/console/ttyS0/loglevel
-+
-+This allows you to see informational messages on the fast netconsole without
-+the latency impact of writing them to the slow serial port.
-+
-+Performance Impact
-+------------------
-+
-+Kernel messages used to be flushed to the consoles immediately even from a
-+context where scheduling is not possible. This increases the chance of seeing
-+the messages even when the system is in a bad state. But it might cause
-+significant application-level stalls (e.g., during network debugging or block
-+I/O tracing). Note that serial console writes can take tens of milliseconds per
-+message.
-+
-+The console drivers are being converted to the nbcon API (the letter 'N'
-+in /proc/consoles output). These drivers write the messages in dedicated
-+kthreads when the system is working properly. This reduces the risk of stalls.
-+But the messages are still flushed immediately when the system detects an
-+emergency situation, for example an Oops, a stall, or a warning. Also the
-+messages can get lost when the ring buffer is full and the console driver is
-+far behind with flushing.
-+
-+For example, setting a serial console to 5, so that it gets WARN and above,
-+while keeping netconsole at 7, so that it gets INFO and above, prevents NOTICE
-+and INFO messages from being written to the slow serial port. It reduces the
-+risk of application stalls or message loss during verbose logging periods.
-+
-+Troubleshooting
-+---------------
-+
-+Messages not appearing on console despite setting loglevel
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+1. Check effective loglevel source::
-+
-+       cat /sys/class/console/<name>/effective_loglevel_source
-+
-+   If it shows ``ignore_loglevel``, you have the ``printk.ignore_loglevel``
-+   kernel parameter set, which overrides all level controls. Remove it from
-+   your kernel command line or set it to N in sysfs::
-+
-+       echo N > /sys/module/printk/parameters/ignore_loglevel
-+
-+2. Check if per-console loglevels are being ignored::
-+
-+       cat /sys/module/printk/parameters/ignore_per_console_loglevel
-+
-+   If it shows ``Y``, per-console settings are disabled. Set it to N::
-+
-+       echo N > /sys/module/printk/parameters/ignore_per_console_loglevel
-+
-+3. Verify the message priority is high enough::
-+
-+       cat /sys/class/console/<name>/effective_loglevel
-+
-+   Messages must have priority less than this value to appear. For example,
-+   if effective_loglevel is 4, only messages with priority 0-3 (EMERG, ALERT,
-+   CRIT, ERR) will be printed. If you want to see WARN messages (priority 4),
-+   you need to increase the effective_loglevel to at least 5.
-+
-+Cannot set loglevel to 0
-+~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+Per-console loglevels cannot be set to 0 (KERN_EMERG). This is by design, as
-+level 0 is reserved for the most critical system messages that should always
-+go to all consoles. To use the global loglevel, set the per-console loglevel
-+to -1::
-+
-+    echo -1 > /sys/class/console/<name>/loglevel
-+
-+Edge cases
+@@ -251,4 +251,13 @@ the task dump from ``sysrq-t``, are not filtered by a per-console loglevel
+ below the global loglevel. A console with a quiet loglevel of its own still
+ gets them, and a console with a higher loglevel uses that level for them.
+ 
++Deprecated
 +~~~~~~~~~~
 +
-+**Setting all consoles to low loglevels**: If you set all consoles to
-+very low loglevels (e.g., 1 or 2), most messages won't appear on any
-+console. They remain accessible to userspace via ``dmesg`` or ``syslogd``,
-+but keep at least one console at a reasonable level for monitoring.
++* ``kernel.printk`` sysctl: this takes four values, setting
++  ``kernel.console_loglevel``, ``kernel.default_message_loglevel``, the minimum
++  console loglevel, and a fourth unused value. The interface is generally
++  considered to be quite confusing, doesn't perform checks on the values given,
++  and is unaware of per-console loglevel semantics.
 +
-+**Console unregistration while sysfs file is open**: If a console is
-+unregistered (e.g., module unloaded) while you have its sysfs files open,
-+reads and writes on those files fail with ``ENODEV`` from then on. The
-+console's directory is removed as well, so the files can only be opened
-+again once the console is registered again.
+ Chris Down <chris@chrisdown.name>, 30-November-2026
+diff --git a/Documentation/admin-guide/sysctl/kernel.rst b/Documentation/admin-guide/sysctl/kernel.rst
+index 8ee14cef12e4..8e5889c89f47 100644
+--- a/Documentation/admin-guide/sysctl/kernel.rst
++++ b/Documentation/admin-guide/sysctl/kernel.rst
+@@ -1122,6 +1122,11 @@ Messages without an explicit priority will be printed with this priority.
+ printk
+ ======
+ 
++This sysctl is deprecated and will be removed in future. Please consider using
++``kernel.console_loglevel`` or ``kernel.default_message_loglevel`` instead.
++``minimum_console_loglevel`` has no sysctl of its own, and can only be changed
++here.
 +
-+**Global loglevel changes**: If you change the global console_loglevel
-+via sysctl, consoles set to -1 (use global) will immediately reflect the
-+new level. Consoles with explicit per-console levels are unaffected.
+ The four values in printk denote: ``console_loglevel``,
+ ``default_message_loglevel``, ``minimum_console_loglevel`` and
+ ``default_console_loglevel`` respectively.
+diff --git a/kernel/printk/sysctl.c b/kernel/printk/sysctl.c
+index 7eee3715d75d..fddbb8187c72 100644
+--- a/kernel/printk/sysctl.c
++++ b/kernel/printk/sysctl.c
+@@ -73,13 +73,21 @@ static int proc_dointvec_console_loglevel(const struct ctl_table *table,
+ 				  do_proc_int_conv_console_loglevel);
+ }
+ 
++static int proc_dointvec_printk_deprecated(const struct ctl_table *table, int dir,
++					   void *buffer, size_t *lenp, loff_t *ppos)
++{
++	pr_warn_once("printk: The kernel.printk sysctl is deprecated. Consider using kernel.console_loglevel or kernel.default_message_loglevel instead.\n");
 +
-+**Oops, panic and similar events**: These raise only the global loglevel.
-+A console with its own loglevel keeps filtering against that level, so it
-+can miss output that ``dmesg`` shows, such as parts of an oops. To see that
-+output on a console, leave its loglevel unset (-1), or set it above the
-+level the output is printed at.
++	return proc_dointvec(table, dir, buffer, lenp, ppos);
++}
 +
-+**SysRq output**: Messages stored while a magic SysRq handler runs, such as
-+the task dump from ``sysrq-t``, are not filtered by a per-console loglevel
-+below the global loglevel. A console with a quiet loglevel of its own still
-+gets them, and a console with a higher loglevel uses that level for them.
-+
-+Chris Down <chris@chrisdown.name>, 30-November-2026
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 724e4406c9aa..b8313c28dd86 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -21968,6 +21968,7 @@ L:	printk@lists.linux.dev
- S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/printk/linux.git
- F:	Documentation/ABI/testing/sysfs-class-console
-+F:	Documentation/admin-guide/per-console-loglevel.rst
- F:	Documentation/core-api/printk-basics.rst
- F:	include/linux/printk.h
- F:	kernel/printk/
+ static const struct ctl_table printk_sysctls[] = {
+ 	{
+ 		.procname	= "printk",
+ 		.data		= &console_loglevel,
+ 		.maxlen		= 4*sizeof(int),
+ 		.mode		= 0644,
+-		.proc_handler	= proc_dointvec,
++		.proc_handler	= proc_dointvec_printk_deprecated,
+ 	},
+ 	{
+ 		.procname	= "printk_ratelimit",
 -- 
 2.56.1
 
