@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657690;
-	b=qNod1zem8TpiOi3XhR83yaz+0vAsz0/oHY1T3Rm6ngyQBYFQZy2yj4zwy36sp9ADW7Xt
-	 6pBJI7WlTufEoVA61ror9XAMDv3dJrTJmjirdMxIE35Gl436frt2mTtH9IBG/hJzioXn0
-	 gWirX+0dGWoQRo/15R3oJXBd57a/QG/FiBxyX95fwq4f4XpRrEWYMd/1AfZWW5UiM4R56
-	 fpN7Nw2XcrOVBEAy2NwVmqUG+KoJEJM+7xdUURHOyLhz/7httzKoRE2Xf3Io5OdOKY5Eh
-	 bvg5VHvVYmCQs3CnUzaYFSmAMWESXXYvo/zoPIEPTGwNSgVwi1kZJE0WcrzWRxhoIeg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657690;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+uxXsgcqleITlZAr+XdLYTbDBbXhQ9Xxd+gCJBK8q9A=;
-	b=2q7EkuRtvLpPFd/lnTtcLLXABWUygd/GwC3cFR8D2LuhWOSUoitstqmdHhRFo9llzmyp
-	 MNfFHhl6oZNN7zzaYVr/xSYM8hM8LZIxN+ykj3o1gyFV4ppg4eFx0fkzk22tPSqw2Z9eV
-	 4VAEE6jRsl2H9ATbwLUL55kYdEX43BlFQsNpOkTKrOsJ2+fqGZbsuAyQOFzkU0Nempagk
-	 8WVnH+N99+Y+to54cthBIZk/Pz3vyWOa/L7zT+/gJtm/utbSXBnCrqFhghL4V31bPzTVy
-	 80e7OKnOiul9VtNYG23aNZfm/kQ+tCXzLeLo2rR4wTFKevd6v66gjG4zqHkNrkGyimg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DtMSs5HN;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796657730;
+	b=X/N5mx8sgrz3A9dqfTBMU+3/bzX5dvoEhpFJ66vZGUaLb2TtFy+sIJZmU4K5xwhAQzas
+	 FfAN7jgC/Ijxn05NDCKh4A2ohB534uH2dg0nj1hdO6LlVZuhL4f9JwTSqNpTM/CtxqfJK
+	 CLW0wf9qUu9pTRF9CWzhnaOpi+F83JeLIaw5XdqZdArSf1RIoLxU5p/1F9EjsNIjjhsFu
+	 YxxNV0y0085zuw11sv9NiQcKKtakwiwKUBd1UTYjqG/BvDCa43BkcVz5JRZcmTC2hu/NU
+	 NGaccGepdwN3OggK+wV8+wLY2ztPJE5n2iltMkvUiNwItHySwd01R3puHDnNz1UE8Cg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657730;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=PKRSApU85atUBzwEqtjN/RIe4A4YAMl2BDSOEKpuEvI=;
+	b=0FsuwCbFhBFD2Wzqb9nWRFI5k5iRBHWGLM2YrCFsZYp73XNIc3fj925CMci14N3S/F1G
+	 K+/Kb9xHjLDQYQ6egJKAdZEBLr7v0BfwOeGE3YzYz7x1S65cgAu/b216mGXXLActRWkS1
+	 gI8mTtf+IB2fAxc0lzX01gVSxGVtxqjFEbfC1wsuJ8t2p1A215qs3l6VIR8q2YPfSwQWE
+	 k/zhN3MaPWdYlzLZoGEbH5BPqKeA4pb8BtkNIE+gbz8CAjaKEvPgft2j/F+fx/eJwiDnl
+	 Lq3VBmRPUWQDcN3U6h3fNciWoddu6pcCa7HU4xjz9ey5oRwsiK2stW85vahVJQPxIhA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwlthmf+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A25606A680;
-	Mon,  7 Dec 2026 15:34:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325CF606A33E;
+	Mon,  7 Dec 2026 15:35:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DtMSs5HN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE55C1F0093B;
-	Mon,  7 Dec 2026 15:34:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwlthmf+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796657729;
+	b=IovelQQpOG6mjnBiGQPFT5ZqFk+DZdLben8KzMsePu1ogMB5TPlqa7cFehkipUUYKbEG
+	 u6NtchDmOh9h0CzUYazZTmwv8uW+ersKcu9OX5kW4gs7a+D8Ctn9pJjf2UtDsJxbpg3aK
+	 TSpwkmX+kNzsVVyQ1dDJR5bX8LxR8CflBJRZeMCPnlnDUG+S6oi6Eil9jLd2pacexAwP+
+	 ht5j2O6Ohk3pe0MOlNj+mRtmWvGrGI1qZcsiX97GulGGxkZScoDqsQVhK9dICygB+st2I
+	 wWm7+GQ5ZSgjyPpVSn3BFJ5iCs81dcaMMSQLorm0mc1jaly2vs+9EybjG0gMuk21BMg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796657729;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PKRSApU85atUBzwEqtjN/RIe4A4YAMl2BDSOEKpuEvI=;
+	b=pphPBuJrJ8x5yL34gr1/Fd0ndyQNKMt9Tq+94GoSkvep47o+gKoFKBzl/yNvqDNwXWQ3
+	 4Q1HagfVfqW2JvqSpuhf6qFUxe8ydBflEu8HCV5c/APT63HyRyWXlkpGNQZRg+0TH7So4
+	 j8bBpJ/FAkBQEb87M6Kq7g6IGW7ze+oIMAvjyyJ47oW1J52Qbv7JQ5wiGH9dpk7xCrW2L
+	 g7cu5rvp1jjAWVrQVrK9y33YVatYCpKqaOTLzJnFOqV/7Z5c5vYZRDtOCiciLcMsmLj47
+	 mvtIObTVOffcam/8gdW7qagDpImstLswigm7F2BixrGx2NP3FyW7ysb7zGwX50ssyvA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3EF701F00936;
+	Mon,  7 Dec 2026 15:35:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657690;
-	bh=+uxXsgcqleITlZAr+XdLYTbDBbXhQ9Xxd+gCJBK8q9A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DtMSs5HNEpv3ySw8YxHzudDUucX0W8N8Dvg2v+Wy7XiIJfwuMKEfQKrP7NB5OyFpB
-	 O6aGx3FJaV72Wl18akvvQd+JqGX6N2NB1yCZv8AIhUeWWM64zDClJd1zKJDIVLRrxR
-	 RtxpIfsMbXWhtE8ZCNQKXwfYSfFVjJlWb0SrxPghPCAkMAU6r1UkGDbx2cSrpsznN/
-	 50MHmZbq+Jb9rJmY+1H4MCUj8unaMXQKXBsicBDmYyOymfs8ZU4mVmtvzMv/FUVC+b
-	 DWVPwlqjUCOp69bfVhLTSlwaTEYG8U0uPAF9NW20EPp+NzPWjEREOoaUlb2rxdoPPC
-	 pmLRwOJnHAwDQ==
-Date: Mon, 7 Dec 2026 15:34:48 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>, Kees Cook <kees@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Chris Down <chris@chrisdown.name>, 
-	Koichiro Den <koichiro.den@gmail.com>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, sashiko-bot@kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] mm, slab: guarantee kmalloc alignment for
- kmem_buckets_alloc()
-Message-ID: <axbHZVUUgnBVoCGu@thinkstation>
-References: <20261204-buckets-align-fix-v1-1-1526f39fde03@kernel.org>
+	s=k20260515; t=1796657729;
+	bh=PKRSApU85atUBzwEqtjN/RIe4A4YAMl2BDSOEKpuEvI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Pwlthmf+b4+LyJxZphCVOYs+XqfRrH3SdHkMFpLjSdJ5XJrmA4AmFQj3PhvLA5lIO
+	 f5uAYKCMy7TTH+Pm8YAWT3oGNm0OYrtJHknfZ0OTaF7cBjtcytiEcLg5/HbYfmMbw5
+	 H83jYS/GYBrQd44rCUk8onGtlZ+cLZwuTDBKdmslp4MLDiInhT+Cm0xEr7lQH/ZscI
+	 PCL62ub3qwRL+FfMYc8GLv2gGFxPU5suWjYSbXNvrqXq0mPbR1fvldfctRviu4z+f8
+	 4xnMCqlmp+tv5woy/mhYMij1qYN0xmr/FeOP5kLtTXr1gSEBHHMFuzT4MuJzp4ngkk
+	 J/gp81ySTwdDA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 94E7B50DC3;
+	Mon,  7 Dec 2026 15:35:28 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 15:35:27 +0000
+Subject: [PATCH net v2] net/smc: deregister the MR when SG mapping fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,54 +82,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-buckets-align-fix-v1-1-1526f39fde03@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-smc-mr-v2-1-84586876eece@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAD7SFmsC/yWMwQqDMBAFf0XeuQFdSYT+injQuNUVTCWrIoj/b
+ mqPMwxzQjkKK97Zici7qHxDAnpl8GMbBjbSJwbl5ArKK6OzN3M01nYl+d5Z1xZI8RL5I8czqhF
+ 4RfOXunUT+/W3wHXdoECRTm8AAAA=
+X-Change-ID: 20261207-smc-mr-55b32cd656a1
+To: dust.li@linux.alibaba.com, alibuda@linux.alibaba.com, 
+ sidraya@linux.ibm.com, mjambigi@linux.ibm.com
+Cc: pabeni@redhat.com, linux-s390@vger.kernel.org, tonylu@linux.alibaba.com, 
+ kuba@kernel.org, vulab@iscas.ac.cn, willemb@google.com, horms@kernel.org, 
+ edumazet@kernel.org, netdev@vger.kernel.org, guwen@linux.alibaba.com, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796657727; l=2138;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=x7TVtBoS7zuG47ZjcL3vxDh92s1Zwy7nnAqv1esVPZw=;
+ b=ZVT+XJ6zXapBvmzpXTuWGF47uzM7Gwb1zVBC209d2J9UejO2iu1WgUE7mSL+c5dKT1KWKZ4bu
+ YQ84/lJRWvEAa/q9L8ExTbTAn/6x4OUsBQ/nCXRBcAudjyBxvJOV1ZJ
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-On Fri, Dec 04, 2026 at 06:17:19PM +0100, Vlastimil Babka (SUSE) wrote:
-> Sashiko report for my patch suggested that it broke
-> __assume_kmalloc_alignment for kmem_buckets_alloc_node_track_caller().
-> However it seems to me that's already the case for kmem_buckets_alloc()
-> which does have this annotation but indeed the buckets are created with
-> no special alignment.
+From: Wentao Liang <vulab@iscas.ac.cn>
 
-Uh, I thought buckets will naturally have the same size & alignment
-but overlooked that buckets could have separate alignment e.g.)
-due to debug metadata or KFENCE doesn't know that it has the same
-alignment as kmalloc caches.
+When smc_ib_map_mr_sg() maps fewer entries than the SG table holds,
+smc_ib_get_memory_region() returns -EINVAL with the memory region
+still allocated and its pointer left in buf_slot->mr[link_idx].
+The caller only undoes the DMA mapping and frees the SG table, and
+because buf_desc->is_map_ib[] is set only after this function
+succeeds, smcr_buf_unmap_link() later skips the buffer.  Both the
+MR and the pd->usecnt reference taken by ib_alloc_mr() are lost.
 
-> Since kmem_buckets work like a private kmalloc() array of caches, it
-> makes sense that they provide the same alignment guarantees, which
-> actually goes beyond ARCH_KMALLOC_MINALIGN guaranteed by
-> __assume_kmalloc_alignment.
->
-> Thus ensure same guarantees are provided by extracting the code from
-> create_boot_cache() to kmalloc_cache_align() and have
-> kmem_buckets_create() use it, with bit of a cleanup
+The stale pointer is also harmful: a retry takes the "already done"
+shortcut and treats a memory region that was never mapped as valid.
 
-> and comment
-> clarifying that __kmalloc_minalign() is observed too (I initially
-> thought it wasn't either).
+Deregister the memory region and clear the slot before returning.
 
-Yeah it's very subtle :)
+Found by code inspection. It has not been seen triggered.
 
-> As a side-effect, the non-kmalloc boot caches (kmem_cache and
-> kmem_cache_node) will now be aligned only to arch_slab_minalign()
-> instead of ARCH_KMALLOC_MINALIGN, but that's sufficient for those.
-> 
-> Reported-by: sashiko-bot@kernel.org
-> Closes: https://lore.kernel.org/all/sashiko-outbox-247997@kernel.org/
-> Fixes: b32801d1255b ("mm/slab: Introduce kmem_buckets_create() and family")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> ---
+Fixes: 897e1c245773 ("net/smc: use separate memory regions for RMBs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
+Reviewed-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+v2 is Wentao's patch from November, resent with the review comments
+addressed, since no new version came:
+- Add the "net" tree to the subject prefix (Mahanta).
+- Drop the malformed Assisted-by line (Dust, Mahanta).
+- Say how the issue was found (netdev bot).
+- Add the Reviewed-by tags given on v1.
 
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+I found the same leak independently and checked the fix. Compile
+tested on x86_64 (W=1, no new warnings).
 
-I hope we don't need to guarantee kmalloc alignment for buckets in
-the first place but that's what we have now and this fixes the problem.
+v1: https://lore.kernel.org/netdev/20261104022812.1484233-1-vulab@iscas.ac.cn/
+---
+ net/smc/smc_ib.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
--- 
-Cheers,
-Harry / Hyeonggon
+diff --git a/net/smc/smc_ib.c b/net/smc/smc_ib.c
+index daaa8a72da90..fa21d269196e 100644
+--- a/net/smc/smc_ib.c
++++ b/net/smc/smc_ib.c
+@@ -735,8 +735,11 @@ int smc_ib_get_memory_region(struct ib_pd *pd, int access_flags,
+ 	}
+ 
+ 	if (smc_ib_map_mr_sg(buf_slot, link_idx) !=
+-			     buf_slot->sgt[link_idx].orig_nents)
++			     buf_slot->sgt[link_idx].orig_nents) {
++		smc_ib_put_memory_region(buf_slot->mr[link_idx]);
++		buf_slot->mr[link_idx] = NULL;
+ 		return -EINVAL;
++	}
+ 
+ 	return 0;
+ }
+
+
+
+
