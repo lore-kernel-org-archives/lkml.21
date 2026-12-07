@@ -1,146 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.61
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796659801;
-	b=Hhsq+heZ1Qv8LlRwrL4RCHPv6MAAeE4BVySCCHj2IR/cTmvyopnI5wgd44g7jpC1OTit
-	 BTdhRfPyO6NJ4rI8+gBwhrJhlHItURh/L49N4loKvhKB0m+KZ4knfNVZor4lvB/NZWY3v
-	 cUz6SkJDzw84iXDB3sLRAh2fA0PLXB9dhj/UPKH2c+my6bGhkG6boSJmFB+zSbShH4ClE
-	 ZYhei0tyePwOO3A4I6QeQC2YEHO+MJpLXHBYJPILerP3fH3bdiILLjmrRpaGqV4Y/cXuL
-	 0cRUf0F+HruvAT1yQjx3fithydCnZB6VHMSeAUUmih+uri8+pVv7OfdNueOkETGjg7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659801;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/nN6AtlcDMk3C08DFEXOQeRKLa7VyaXd3VBBcPPzKeI=;
-	b=5l8waoweh12bxm1Vph4Pf0LamRoPNGUkPIX2DOKlZlOFC5Uocfzw7IiiciIWTv5qLZ1g
-	 zRLwHZ+VlSg38OQInyVj/dmnFMAgFtyXAZg4iMc0fytCx/03odYUY6HLc/E4VRAfRYPkL
-	 HCMJhTmZdSWWHZeAhfsyyhzrNVSnWhDRHp+0K6aADIkolTcLX/JFBrBYTM0gJCQ4hE+5X
-	 4uteBW+5hPhcYzJnjPOzmHe5yj5Tpgc0zMqELNSxBqg5PxXpf7uJpjgu7kOT3w8L7269y
-	 +YU21B8Ytml18/1mnqP/hSpkjbO8PkAlIFOrWaTWYc8Xmsu7YvubDLyfEKAyaBSRmWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rXUU6pH6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.61
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012061.outbound.protection.outlook.com [52.101.43.61])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796659799;
+	b=eEvMWf8b6zylmgesOw+dRkT/k+A5GwRnHsi+Fx0QNfQVmjG7X2AY/5DnYzKmi28CBDjs
+	 9JrElBrEDnVLSCAUkaO65YzonrAKCMJ7XgaMMdlATvZh7FJwjEsqAHWB2VlKVLW+2dLvU
+	 yvn0VPJP9r9JuwxveMhPhQTmLNGHH0n4oXgelVQxcIYj83WtvxDDrNAZlO3tjHeBOXgGe
+	 5KLr3buncXPO1wpXumB0FMkSP2Bl+VIZ8xY7hRGP3yIfxWYNrhjsb76jY4mzy+sTo3ZfO
+	 VJP6pbB2MvHFV4fAjScoCyqwkUXJPW7CWZUlKRRxf2eCPqqt4/eIzzX/2PFrB8BCSuQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659799;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QqmmeS/sUHMNycYTrJjTZoUwjHODzK3XQoX+kP9ix9w=;
+	b=Reg/OccdTF0LJECzsHjChJY5NKYWebrKX4WJSl/9RZ2usX6/u50YTtsgYmXdUbB9Bfy9
+	 B5GyDFhd9IIJFMYTwPxXAkzdIb93fZyxiYqS3fhIEORKJnBx1GFvb2Jf4v3jcQWo9dt0Z
+	 d5oPe8YlS6J5HdWcQDpZC2mQAQ9Cdtwk3xvU4MduRCPYg60X6d/mH4CRzZUvv/TUzkN+Q
+	 vnT/yYjCx+KykxEL9RlUZuSHyRvjo/HMmmVcsNqedMQwLfVEhl0AQ5XqZxjJETWzSyUm0
+	 7ieszsgjm/7VfmJF8HN55WoK95xooNh4sqpAGg5W+HXiL/TKkLjjwJgW560eK0lLbVg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHs18Mij;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4032C606A322;
-	Mon,  7 Dec 2026 16:09:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4032C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B957A606A682;
+	Mon,  7 Dec 2026 16:09:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rXUU6pH6
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fVUkhI0dRom31GYwf1TB6Ls+sAJ+OkjyJx4X0bNu65qKtZmnidyGrBYjqRIAk67dE0rEUInEPr5959CUMXsQlObPaeLIuC+RP7zazfA5Pb6thKaklkBaqbPFdMoJ9OcQ4+rg60uPF2BHw/DX+vWv7rO9OhhoUnH+Ut43bmW6RxUEoduBsmZFI+XCcLzIC5TPFjHy6t5RHhJXSzorC0Gdk/djLyWi6NHOUbalspRb00VasVwgCB418X4mM/WogpnK3AmxMvN3uXFw+bh5DWVcASBIN1O+lmdEupQIb2Y91Ckt588JEjNgdz/O5FF/uptcnjoMy3ijuubH9dkDp5KdDA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/nN6AtlcDMk3C08DFEXOQeRKLa7VyaXd3VBBcPPzKeI=;
- b=ebSvNvcUQi93b3HLqQScZi/uBPcHV/KpVAQaeorW7TCbId//o3QZ7uVMbGzY133CnHZ78GCkT8Do969fNIceBagoxqj5KEtf2tgulvUNU4sIVE8WoSowSwokP749QdjlHpPMDDeD73mY9hkRU4uCE97D3VBljCO4sbABuCsOlUaRik8Bzc7sQPnyaTNGLWFGwOllwVSwYLjezSET1be3qwSIBP6SV7jz1L04XuSAbfbwgUFM0MWlZYtaCS4jcdThM9+VyirGS3Pb47ns0aqX7iRAzgH22Vz/W1/UTFQwLLuCQH2lwBHg+WWeiXIVvwn0uvoEJeyMh5vh0n4dTaW2Vw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/nN6AtlcDMk3C08DFEXOQeRKLa7VyaXd3VBBcPPzKeI=;
- b=rXUU6pH6LpqbUUuZ8WLIZTTGbS6Ot3Z+wCli4g4sYieLyeaGLO/eijASnoHSA+Ady2AqZ7e2IpYJ9JYIEYzbbMo+8wldeWuRBfP+yVH+AuvyhMCocdqCHO2c0SeVDZKhnP4apqKBMRuVpELvjbtMi8Vj+cNuprt5GH2ypXG7fj8=
-Received: from PH7PR12MB6812.namprd12.prod.outlook.com (2603:10b6:510:1b6::15)
- by SJ0PR12MB6853.namprd12.prod.outlook.com (2603:10b6:a03:47b::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 7 Dec
- 2026 16:09:54 +0000
-Received: from PH7PR12MB6812.namprd12.prod.outlook.com
- ([fe80::a6a8:1bde:c3fb:1069]) by PH7PR12MB6812.namprd12.prod.outlook.com
- ([fe80::a6a8:1bde:c3fb:1069%6]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 16:09:54 +0000
-From: "Deucher, Alexander" <Alexander.Deucher@amd.com>
-To: Bjorn Helgaas <helgaas@kernel.org>, "Zhang, Yifan" <Yifan1.Zhang@amd.com>
-CC: "bhelgaas@google.com" <bhelgaas@google.com>,
-	"amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH] PCI: Avoid D3 in rumtime PM for AMD gfx v12 PCIe switch
- upstream port
-Thread-Topic: [PATCH] PCI: Avoid D3 in rumtime PM for AMD gfx v12 PCIe switch
- upstream port
-Thread-Index: AQHdgsw1NMVotNOZpUaQeEhxJWCKkLdOtoSAgAMAn3A=
-Date: Mon, 7 Dec 2026 16:09:54 +0000
-Message-ID:
- <PH7PR12MB6812180844DC1004EE8BF293F7572@PH7PR12MB6812.namprd12.prod.outlook.com>
-References: <20261203021508.3231344-1-yifan1.zhang@amd.com>
- <20261205172835.GA974792@bhelgaas>
-In-Reply-To: <20261205172835.GA974792@bhelgaas>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Enabled=True;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SetDate=2026-12-07T15:19:43.0000000Z;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Name=AMD
- Public
- v26;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_ContentBits=3;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Method=Privileged
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH7PR12MB6812:EE_|SJ0PR12MB6853:EE_
-x-ms-office365-filtering-correlation-id: 1251420f-0ef0-4470-85e1-08df547c8807
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|376014|1800799024|23010399003|18002099003|22082099003|38070700021|56012099006|261102123227099003|261021121427099003|261022075727099003|261026140227099003|10067099003|261026121527099003|261022105027099003|261028144727099003|261009223027099003|4143699003|5023799004|11063799006|6133799003;
-x-microsoft-antispam-message-info:
- X+mJuNncgDMhRh0zrikeqrirYB2dJwOBENO8Brl99LInSyO+ZLwrsPuRby/LWSr/pdn9/HXc+M26BXhX3OpGBy17hRm3yL4IZKMRegF/KL/6ChUusYCv/Csz5JIh17cyDJ512T7vivnuS1txJ5ETOFdccEdjSJdlLs2rHrICP9WjWHUkTUEjXCBn6l4J/LAbFY24JzZMgBAqt2DKc286ayH4bz8uLRwGCui9ESJ6ei9khkK8rLveMLPct/c9fyiSK0vYPyTo+Ple8VGSEfNOhgPTcxGVUEb0ADejSKOlGDgQSV3jMyO7VSCq61oSj723GAtgQY33oUK5XaeHKtR6tTyJQpP2vTx08aM9kbQAUcNJl6HewHTh1RPHgG2LqcijpH+bCWT4NeTi2O12+o2tXhMlrEQ9O9XIzcFy+PcHhBGZ36vrbTBrcwxYLyUPiEW5uEzACHcaCiTXbxdhSzVH0OCvsESx6x/rGZcdcWaSBVTCL5sMvoz4ydU1FsjcnCA70m8TesSpfFgKSsJlh/IuqoCCbE3I1aOgB0xUAp8zKK1YPiK5KjqxDLh85uEPT5Rjxidbx1okIfKq8zhMBEg8bZYOPxNid/X7nxJ9TYAGy+8FOz85/7Z0gzgmtx2r2MAC4x5ajs+bJG/YKPdZdLwOdO9l6gPm1UVqmg79XXTHWXuq72Uk6GYh39yScDQsXFCnONNf26b0nB6Ead/6KvT+/p6iGzs/KWP8E2bWrprUoU0=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB6812.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(18002099003)(22082099003)(38070700021)(56012099006)(261102123227099003)(261021121427099003)(261022075727099003)(261026140227099003)(10067099003)(261026121527099003)(261022105027099003)(261028144727099003)(261009223027099003)(4143699003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?vw54GP/7mBQ2ODqRkycYeReWD0tUZdeg6htkJtPV2cXufhSQ4GMT3xfSkdLO?=
- =?us-ascii?Q?mxXV4VUnEAp8u98hMqwd9mCjrMwngBgVabiGKWSS7UhfDLxjZ2XIWp9VwAwp?=
- =?us-ascii?Q?/E+kcjjp8FEGkSvzPBxXUBLmKOGGu1pTStw3nTbzg+aFulPXvrc0Ol1z7JjT?=
- =?us-ascii?Q?5mVtuh2sEcdcwcbu6jw2vm9Q/gfFqNfiQN4g0tGtbYwRHm7gpGUTLZ/SuWY5?=
- =?us-ascii?Q?QT7mV86MDDn5MtvcNRsMi0o/07j3NvB17wo8RdJdnDdQcoqA6MiGrACjRAFw?=
- =?us-ascii?Q?dO11fTAeNiEqGoHa6MBfjF+iCFLXmWF6t6LT5aYTolgoS45ksruUuKA+ZZDv?=
- =?us-ascii?Q?QwadxEfKmGB3aQGrfgRcTh6/WX1MJbvuB3sa0WVZSUR50fSsY+o2j6+iPjzK?=
- =?us-ascii?Q?MJ6mb3gw1uwDPoQ4tpV/cV419jMr9OxZCsnoTTqRUyocJwIDjNyVjXKC1NsC?=
- =?us-ascii?Q?s7+fwfPvlJILju9nPZcQc44zizKn6xfN4IfDEYVIKhDzyDf86snRCcHgTL6R?=
- =?us-ascii?Q?weTZ+kb34dSVnaYZGiYrEhPMKt58OvlHqsYyhf9nxyaGrgTKtjIrr+C+5Ukm?=
- =?us-ascii?Q?UozeGI6RF+r4+AOCQUtuXQlsfWATRZp3fxCrog7MvV3vYeucYg76m3oU1lnb?=
- =?us-ascii?Q?5z4oC6C/15gVtjU/JIUX0IFmQNnu3Chn4XIYpZPF/TybwZLKs0bfX2DmG7Rv?=
- =?us-ascii?Q?rW2um4XP91O8dZZFF/dLZY7xOqF63whxnPRRhx9l+8LUIf6OHiJH3I9VDpQW?=
- =?us-ascii?Q?ttPhA8mtuDpdpeYe/qxUO8cIdvUX02ItXbdD28pdLEHLsD7HtZtK3vhR4IIQ?=
- =?us-ascii?Q?/TbWSYeAB/FiPh/l93Cehp16LwCSj2H1ohEe9LZqmB9f1VhEZyOlAdoEQYs+?=
- =?us-ascii?Q?S9FWd3IO4gtluIUQwggwn/ips5H3XrhYYjeXSjxG3Ej4lfVxx8yb8cekCQKr?=
- =?us-ascii?Q?uPlt13t0ljWqmyBxKkhFR40ifxrOnHOieIyU1wPQyKEYRm52BXnzd4KIM6yW?=
- =?us-ascii?Q?uArjwco/i9r3D//n7bynhZhswTLVFS775qos4DM+MGuKTo9GaOfsYMT6nEF8?=
- =?us-ascii?Q?ZirXhEAfUWcvHXJgpWXKAAoZAOafy+E46ak9eKVbnlhJjoOaYo+QmK0IPcX7?=
- =?us-ascii?Q?9zwSO2M2+U3dVud32QwzsAZ0kkJGFCVxJW3p5nj5dlE6Crxz0OTvV05gscXO?=
- =?us-ascii?Q?gdbGnSnWx7Ur8oLQsVApNajLcmRT3dx1egpweW1K4mGsBizoJyUy82maZRJQ?=
- =?us-ascii?Q?AgR2P0at5s6YSP6ZK6p79e58MyHib1zZTJuUaj8CBEdRsqlIrjNvE2fqHNFL?=
- =?us-ascii?Q?IC7EOscEvaUInOWkeyU4X4WulcksZEu7mGQq/M6Ng95Il6K4RjTDhlfSr3Zq?=
- =?us-ascii?Q?4uzvT5fy4Y7dCM4tEE8MW6NMLJ8fyPn7Uz2vXgFIh+Hc4lxKLRVLGGjTjXYT?=
- =?us-ascii?Q?1ahGgmGVOqgeNL5FYLBrGcJkMMUQWtkemTG6fyl9wi3QBEAfDKLX/5cUhObU?=
- =?us-ascii?Q?7G9+IeyeWoHrcZs0XzjvAokqhSnpjXc68G8q/qgNv9sUkXDhMsFPv+sYdTrZ?=
- =?us-ascii?Q?rqOALW8W3PLgAq5AJDbvYeDYqUE+95IgOeHzvb9mnZrdhQbguG9OjYTJG9Gh?=
- =?us-ascii?Q?2u5FI8WUwoxP/GdjsCj8aT/TDtZP9adikMs20eT0dxMd8qYJ0EvMoPxM3m/7?=
- =?us-ascii?Q?FBJzZrnHVA3AXVXScFPV6m+lGPBBDjuKHw3LIiXKlOyXS+01?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHs18Mij
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E10111F00A1A;
+	Mon,  7 Dec 2026 16:09:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796659799;
+	bh=QqmmeS/sUHMNycYTrJjTZoUwjHODzK3XQoX+kP9ix9w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LHs18MijDXfuAqCRmqWfziUPHm3QWAfvx3nmnYcoJPwYom/mp+VgozKqomNBTbhuN
+	 I9rHZYuk/HuVAlAK16IG0c56M1UMzzTLTXDyFnVMf1AeO/T69hvTxxbDuWRZppT/x7
+	 L6Eser3x6LP5wgcJdT5z036aOhI7yFcPHYYFrJr1qtBZJ5HxM9w7FEWFQ689xb6uEN
+	 YYNIHwps0zzlhaFV/poVWl38qMul2UO9W+Ac77M8NIJf0JBUST+FD6zf+5o2YrdW7R
+	 u2uPrXfO66Q8AN8VyzpzbybJFzUpi60IJDoI4eMxwA6Y7P/9o7QVCd/0MnU60jEi9+
+	 2b1DLWCQzIMgw==
+Date: Mon, 7 Dec 2026 17:09:56 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Damon Ding <damon.ding@rock-chips.com>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Amin Gattout <amin.gattout@gmail.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, 
+	Michael Riesch <michael.riesch@collabora.com>, Alexey Charkov <alchark@flipper.net>, 
+	Detlev Casanova <detlev.casanova@collabora.com>, Shawn Lin <shawn.lin@rock-chips.com>, 
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, linux-iio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH v6 4/5] counter: Add rockchip-pwm-capture driver
+Message-ID: <axbZ5LkpUfREBjRu@monoceros>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-5-damon.ding@rock-chips.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -150,168 +66,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6812.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1251420f-0ef0-4470-85e1-08df547c8807
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 16:09:54.4411
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: X+ocl1RLpOQ0/Jp3jOyETL4Z8QJDNQQuULUMKt5rxB64fVEFK22VduWspjfupo7qHthnowOSv2CRANH4v36yKg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6853
-
-Public
-
-> -----Original Message-----
-> From: Bjorn Helgaas <helgaas@kernel.org>
-> Sent: Saturday, December 5, 2026 12:29 PM
-> To: Zhang, Yifan <Yifan1.Zhang@amd.com>
-> Cc: bhelgaas@google.com; Deucher, Alexander
-> <Alexander.Deucher@amd.com>; amd-gfx@lists.freedesktop.org; linux-
-> pci@vger.kernel.org; linux-kernel@vger.kernel.org
-> Subject: Re: [PATCH] PCI: Avoid D3 in rumtime PM for AMD gfx v12 PCIe swi=
-tch
-> upstream port
->
-> On Thu, Dec 03, 2026 at 10:15:08AM +0800, Yifan Zhang wrote:
-> > Do not put the upstream link on gfx v12 cards to D3 at runtime due to
-> > hardware limitation. It can still runtime suspend, but then stays in
-> > D0.  System suspend is not affected and still uses D3.
-> >
-> > Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
-> > ---
-> >  drivers/pci/quirks.c | 50
-> > ++++++++++++++++++++++++++++++++++++++++++++
-> >  1 file changed, 50 insertions(+)
-> >
-> > diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c index
-> > b09f27f7846f..5f87606bf7a2 100644
-> > --- a/drivers/pci/quirks.c
-> > +++ b/drivers/pci/quirks.c
-> > @@ -2085,6 +2085,56 @@
-> DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD,
-> > 0x15e0, quirk_ryzen_xhci_d3hot);
-> > DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1,
-> > quirk_ryzen_xhci_d3hot);
-> DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD,
-> > 0x1639, quirk_ryzen_xhci_d3hot);
-> >
-> > +/*
-> > + * Do not put the upstream link on gfx v12 cards to D3 at runtime due
-> > +to hardware
-> > + * limitation. It can still runtime suspend, but then stays in D0.
-> > +System
-> > + * suspend is not affected and still uses D3.
->
-> D3 is a power management state of a device, not of a link.  I guess there=
-'s an
-> integrated switch [1002:1478], and we can't put that device into D3?
-
-Right.  The GPU SoC contains an upstream port (the actual port that connect=
-s to the PCIe slot), a down stream port, a GPU endpoint and a possibly an a=
-udio end point.  Everything down stream of the upstream port can be put int=
-o D3 at runtime with no problems.  The upstream port however can be slow to=
- wake up so something like a PCI config space read of an endpoint downstrea=
-m from the upstream port may end up causing a timeout that could result in =
-an AER depending on the platform.
-
->
-> Can we say anything more about the hardware limitation?  Is there some
-> published erratum about it that we can reference?  What happens if we
-> *do* put it in D3?
-
-Just putting it into or taking it out of D3 shouldn't be a problem, it's on=
-ly an issue if you try and access something downstream while it is in D3 (e=
-.g., trying to read downstream PCI config space).
-
->
-> I'm guessing "It can still runtime suspend, but then stays in D0"
-> basically means runtime suspend won't do anything with this device, excep=
-t
-> maybe save the config state in pci_pm_runtime_suspend()?
->
-
-The downstream endpoints can still runtime suspend, but we shouldn't put th=
-e upstream port into runtime D3 or if we do, nothing downstream of it shoul=
-d be accessed until we explicitly take it out of D3.  At least that's my un=
-derstanding.
-
-We discovered this issue while testing PCIe passthrough of these devices.  =
-In between testing runs, vfio and the hypervisor kernel would put the ports=
- and endpoints into runtime D3.  If we used lspci to look at downstream end=
-points while the upstream port was in runtime D3, we would see occasional A=
-ERs.  We discussed this with the windows team as well and apparently window=
-s doesn't put PCI ports or bridges into runtime D3.  They only put bridges =
-and ports into D3 on system level transitions (e.g. S3, S4, etc.).
-
-Alex
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="j5wifuzko277it5i"
+Content-Disposition: inline
+In-Reply-To: <20261207123026.2491912-5-damon.ding@rock-chips.com>
 
 
-> Wrap this to fit in 80 columns like the rest of the file.
->
-> Pick either one or two spaces after period and use it consistently (also =
-in
-> commit log).
->
-> > + *
-> > + * The switch has the same device ID on all Navi cards, so the
-> > +affected ones
-> > + * are identified by the major and minor revision of the port, which
-> > +are the
-> > + * upper and lower nibble of the PCI Revision ID.
-> > + */
-> > +#define AMD_NAVI_SWUS_REV_MAJOR            GENMASK(7, 4)
-> > +#define AMD_NAVI_SWUS_REV_MINOR            GENMASK(3, 0)
-> > +
-> > +static bool amd_gfx12_swus_no_runtime_d3(struct pci_dev *pdev) {
-> > +   u8 major =3D FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev-
-> >revision);
-> > +   u8 minor =3D FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev-
-> >revision);
-> > +
-> > +   /* gfx v12 sw.us revision id 2.4 - 2.5 */
-> > +   return major =3D=3D 2 && minor >=3D 4 && minor <=3D 5; }
-> > +
-> > +/* Only log that the quirk applies, the suspend fixup below handles
-> > +the flag */ static void quirk_amd_gfx12_swus_no_d3(struct pci_dev
-> > +*pdev) {
-> > +   if (!amd_gfx12_swus_no_runtime_d3(pdev))
-> > +           return;
->
-> I think it's needlessly confusing to negate a function called "no_runtime=
-_d3".
->
-> > +   pci_info(pdev, "PCIe switch upstream port (rev %lu.%lu), disabling =
-D3
-> for runtime PM\n",
-> > +            FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
-> > +            FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision)); }
-> > +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478,
-> > +quirk_amd_gfx12_swus_no_d3);
-> > +
-> > +/*
-> > + * pci_fixup_suspend runs before the PCI core selects the power
-> > +state, for
-> > + * runtime suspend as well as for system suspend.  Keep the port out
-> > +of D3
-> > + * only for the former.
-> > + */
-> > +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev) {
-> > +   if (!amd_gfx12_swus_no_runtime_d3(pdev))
-> > +           return;
-> > +
-> > +   if (pm_suspend_in_progress())
-> > +           pdev->dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3;
-> > +   else
-> > +           pdev->dev_flags |=3D PCI_DEV_FLAGS_NO_D3; }
-> > +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
-> > +quirk_amd_gfx12_swus_suspend);
-> > +
-> >  #ifdef CONFIG_X86_IO_APIC
-> >  static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
-> > {
-> > --
-> > 2.53.0
-> >
+--j5wifuzko277it5i
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v6 4/5] counter: Add rockchip-pwm-capture driver
+MIME-Version: 1.0
+
+Hello,
+
+On Mon, Dec 07, 2026 at 08:30:25PM +0800, Damon Ding wrote:
+> +#include <linux/clk.h>
+> +#include <linux/counter.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/mfd/rockchip-pwm-v4.h>
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/of.h>
+> +#include <linux/platform_device.h>
+
+<linux/platform_device.h> already provides of_device_id, so
+please don't include <linux/mod_devicetable.h>.=20
+
+> +#include <linux/regmap.h>
+> [...]
+> +
+> +static const struct of_device_id rockchip_pwm_capture_of_match[] =3D {
+> +	{ .compatible =3D "rockchip,rk3576-pwm-capture" },
+> +	{ /* sentinel */ },
+
+Please drop the trailing , after the list terminator
+
+> +};
+> +MODULE_DEVICE_TABLE(of, rockchip_pwm_capture_of_match);
+
+--j5wifuzko277it5i
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsW2lEACgkQj4D7WH0S
+/k7uZQf/RxMhFrZrC0f8WIcGL26b/BMLethrhW0OzI07l/R/7tfQre+nV8N+y4it
+/xMcE5TAdjVDSDamGR94E1TsASPAksl3KmbzRHG8XysWjb6YHdmjPeXnRNnwPaWB
+q7xK9wVu/swa4U9SaFAEFgkYXayoHa5IjqiSHf9weYJDm2qlFQq9DN6ANVcFXI3X
+/RUwmNTBe0Y8CQtFgfDtCllxE9MLJF/kJUEvDRzXSSdshHJA6jp1C6P0/v+1XDov
+UZVsAyPso2t1r/orOANrEUmBPI9wIMDAsf5+3tRrdJdr25rEuuDRiFyaxYiPuUaR
+q7i5gBLzbWwrRK4m8JLPzmDiiRvHsQ==
+=FRJL
+-----END PGP SIGNATURE-----
+
+--j5wifuzko277it5i--
