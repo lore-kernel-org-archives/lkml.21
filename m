@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681977;
-	b=5WbcWhtLS9SAUOEVfSsbU3YNlqL6aAIoMpxoVNRY5GxuHl9aDtKBo0/7w4Te8ENd/kEV
-	 AUbLAb2+XvK5KWuTy7YW6RM6itTLFL0jef6yvWeqwZUy7Wlkrvg7jVMbn2E2jdmO3P6dk
-	 1J5993vXNZSH+PpGP++v4TOAqnPoivgpwwIiXR/4hQAsImERxEfanjXIAzq/FVnFxNDt3
-	 +5dogOtJWQRcrxobuemuDe+rbKKnS2V8vhwKg/G7QC4kICdV9l+7d5d/RcRtRYnyO+/Y6
-	 JbUZYSHf0gAZX6LQnsaH/7Smvsy4zEiDxongFcWnQtIu9ZB3MKxRtFHtGUVvE0mI5+w==
+	t=1796681980;
+	b=ReUZ29wddMTH+Mvd52mXXuz5MiTOgqEmlf/DLgjeXsfanBKLm9WIoG+DN3Z7TQBCjJ5x
+	 0OR5DECcyeSdjHumFMY3QwE0YfQ10UsyGQ6WZIDrDxJCMu1rtufCWzexQhHhxM40uVTXd
+	 BbpPCy+dKb7vV5kmQz7kJSEUCy64eHV85hc1AD2t81t+HyT0iVY0vh9+NbXq4Ka5SYXwY
+	 dWLrHrp2byOhOWe50Asz9HOwC/fH09SoGFG8oRiulfz8KTLyGIuntfrQxdUpA1s5IPqwr
+	 3ZuDnxjs6NasDv6WVjpxOk99IZXoz81lf342laZi2Pj8naxqZvxUJgDreiiQnglI+UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681980;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hPp5/mV93eMtrLxDTmEZMHOCqQhnftEA0Rl6k4ay0Lw=;
-	b=oOOF+WNZ1KYiexY3aSTbP2cs+nJFSYRcncFuwB9nVDBqbbT+ApAMRxBk10jvtdrzTrj2
-	 Ai/V2EJuqgkTHENXFbjyvo2Tq1c+5WCVjErdJXFze7WCpRdu6Zh4qMnCPTPKubECpFhwj
-	 DzR4fAWo/M7My9KUxkNjTv3bKGyJ7WYcfe58C0yRAyW2b8m1qVnStTUR/ShT+LuXIUuT0
-	 Qnf4UUakcHhWYk8r0/iUyOIMh+qJlMg12/ZG8WQD9qihjiiowo3XTKNVFg6RDq9IKi0nm
-	 9FxeX4vWTCxfaCE3LC/tBgsZLny1Oy83u3iNjMv4nrp4xsZnKv6pwMImTBnyRka5/jQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=pPXUaAmUIPbGbtTmrkK9nwOZ+ui1uHc+J367sH2df6I=;
+	b=DGjK7GmY493YT7W5KtI6DOrts8vRN7OqRa07aQh8bS2jigLoW2mcdqOET3tCRkH+yMtm
+	 HpifQ9vCLGEyZzYIEVUiFj/dKqDukAKqWZEDw+JoemTK3a/X6kSH4VTFT7fGONUUUjtUt
+	 NmHqf+5XN4jogsinrW8XgbsSOn/O27BsrRIw1/DRClQnKknBITNdZz12OT82m9T0it3P8
+	 MoTp6HEm6GUIrzrSV4M64Xi2kKgOPCNQmGUbOTpCfTd7rk0EE9TFrCGG1wZdnUmM0Rdkb
+	 8qEEUuWtMIVvLgg+b9XGSe50zxR1WhQDlO5TArNT4fEmeZq5jLZyU6VQNyy8tAiEgAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=RQnUym5V;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=TrbKnUtA;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DDB606A684
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49DDB606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECAE6606A333
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:19:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECAE6606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=RQnUym5V
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386c336eab8so373797eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:19:36 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=TrbKnUtA
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386bd881d39so6996366eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:19:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796681975; x=1797286775; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hPp5/mV93eMtrLxDTmEZMHOCqQhnftEA0Rl6k4ay0Lw=;
-        b=RQnUym5Vpp1yvG23KH4YnGAMRzHl9gAMnAjch8IZ1eK4gLVIzIh8y1nytyZlYEBTWM
-         HSYEgym31jW7OjgP0yuIJ0JD/Oa8K3zSNpcBhr97mkJJhCqy/SfGNFbjXdu8KreuCiDB
-         XcrBFOn/qrSrIprGMDs140sWKDrWjIZKG+hcc=
+        d=chromium.org; s=google; t=1796681978; x=1797286778; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pPXUaAmUIPbGbtTmrkK9nwOZ+ui1uHc+J367sH2df6I=;
+        b=TrbKnUtAwJYYfMrVI7r8SCZ8NB6exRhyUUtVKh0O975/p+gqbvUt4/YoDsvWP0KtMS
+         RHr4NekosPUofPbmhUIxjyd5onkMxSuVEaVNFRCWyLADuoxj+Fly1ArJIjtQC3CwdLga
+         pole0sk2EhFPoF44wUXQePLS8qPclFmpbXicM=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681975; x=1797286775;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hPp5/mV93eMtrLxDTmEZMHOCqQhnftEA0Rl6k4ay0Lw=;
-        b=xOvbHN1T/euU3QEGEgy3HmYYAl2uBllOqYbQ2aZGv6jhwHbCfdYAmXeSSY95fOf090
-         P+EOVu2RUtLl4ubCE2NffEpXdNHx5IwY7/BfileKLMeI95+IJoHfE8elHoG8nMEGxFpQ
-         rBgQ0oHZY2y1CHT9EvkYBcB/0RjoEIxNZj30ac2+goU3JgPQRYJSz+Qw6I8BsghJnxL9
-         5178NhuGhP4uFzP1FIxIC8Di6nUZff7Eoz+kPTFaWqsngGjRWM0Ig1gpRmlmpYCig6gL
-         Cdc6iyBmtl0Nt642bn5YvyFZfw66meNpEv4XEAGUMZ2uDfm+FcFI1ZX44P/hn7QCYMnD
-         jirA==
-X-Forwarded-Encrypted: i=1; AL+hErHGp5LRsrNI7vbci1MtoqJJO939TQApEYoWkxrIzoMr3y5DAzT2rema/LSa0nqotMbOXkdvmIq3zHPwL2M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbANdS8HEg6tkOkkUrtLDrCOCLhsEP8ecVWad7eDFtD/tczFJ+
-	ddWbVk+q+/iUk7ejE3hGMEu9Fwy69UJcDFP3o7hdrznbj6AWzk1Wr5gFe9BQAUPZWA==
-X-Gm-Gg: AZFdTZdXTSxUJpYCWGrGDpcpt0dlRaGKHk5ANQuCMVxOfvJ/cXZgB0TBdWotgTYQ2yG
-	/599Udy+a6fMxS7DCDRLjaN6CUvcl4aGe0jCrKvhMm6Dl9ELsO7iTQLphr69T90MTatNJMQzFjU
-	OKePQpyll2ArGBUcTdnLOXEsj1ay9nRXqu4l+AudSNkR7RXBFg4VOvyfPcx1CMWaC2eMF6pV9DM
-	dXP/OCRZxers9WXK7tdwefq/2qXsiLz3K2trBlXROhBTpgjShrCrJIs/B+uH2U4UwAnVBPKvLk9
-	97Gpg4LW+jBIHkErbMCXxkNA3uNWE7RUwGZ65jlFli01ELgzQ/UVCb+rUATk5uoVcFAOcQjuERs
-	A7FnY48II2T3w2rsZ76Ke1IBBdNqlEfL0hGTQ4jE3S1sDlIaUahiIPLQebCrG1XpIOeM7QdOXHS
-	Xf14/nzwepW8kojEiiDh79+A7mmbgrEJhzp4qZCyXTQJtzqubUpq8Ke+luf/Q19pD+uJAesm5Zw
-	DheeEXscu5s7px/hM2IMeDLylO+fo9HzosbqZv6yPHH7VaI8M38aYf7MZWOyrdhJ75T1qiJ9r9+
-	qXQ0Yzl16kC7kFo2mJ35fIeCIzTV5DmpWgObmrYIoxFlAwKmxqsrLhoz3IYV9cITVt9X+hykpiB
-	FPaZrL85+FgRK1A==
-X-Received: by 2002:a05:7301:1c9b:b0:386:ab85:a011 with SMTP id 5a478bee46e88-389ac0d5c05mr822695eec.27.1796681975279;
-        Mon, 07 Dec 2026 14:19:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796681978; x=1797286778;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pPXUaAmUIPbGbtTmrkK9nwOZ+ui1uHc+J367sH2df6I=;
+        b=YcCx1zynrOoheOUs4MQLEvTRK7BkXEAmHa5cj/uKbHk5vGl/pPfpmJ14QinLm9BF6V
+         uebyN/udCIdNYwDZnOzLF+KUIZ5BqYc16pFM5foBTsHAWuyXV1nAkKZrWuH3LOpaVJe1
+         AZJWWbOKSgMsS7VA8h/JlISaqVY91TOHpsIQzxxwwtVLI8bTKYEbNDVYYBlC42f+K53B
+         s/Vb/O6LtDo+saJqyTV2C+IcM6LjNghCJb4A4mu7EkEO8xwYbIeFU4qvcpc0SmUVF/Od
+         ziMmsnCxq7eGMcg6n3nFrBhqqLsY2N1RWXj/ENXIujNamxajgtkHTi3eGuN5Gy0M3ZGY
+         ynSA==
+X-Forwarded-Encrypted: i=1; AL+hErGM+paoVI/WU5k/yVetHHHrsvWp9ylrNaCeWvqUKmOVKE/DFDtS1tuoBqPTCzW504QEAAUUSSuHPqxAjPQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHll4lw5xiVcN9SMo0x+QBwKn6IRVVvDkXW+GMU7XiPXqyYCpA2
+	PzFk9tWGQXs3CpgaesXlnFOjXWXVaz7c7YhppIQYvGz/6LYkhkldBQCQOlZAO17uWg==
+X-Gm-Gg: AZFdTZewP5MIUVbzoW3h7g/Gt24fzRwbj8UEEjcTvpe9tvn7/TMCsWsViqBf8idxzMz
+	nmf7OXjjiBu4yFNd6AJbGygWxXBYvuJdPL+1X6AX8RbPieby0WXewh2FQcCALtpv3uMnt0krhE9
+	wnU7diq5f8ezdMkcZ2/K3iiduIRjyI7o5U1Ziv0Yw0UFRnjsWpA/3Eb5/lEyR023gPGgy7W56Pq
+	VFtp+aT2G3DfPFL727kJEjC1Lj0f+1aehgDqLTr2HJrYnT9r8GoNKdYygKiM8NE5VWqLFgFq/Ow
+	pcMQ23qjS5u8Plq2TrRJtEQA/0rGEdAdY6bNCnhVAt6aSc5jkcS0wRJBzF56kuchzlxpEqFWkcV
+	cD70dq4R6RkMHTM7R4soLFPkLlOZ/ysquwIeziGRYh8R/3N6wTe+ibhwEy7L7PItuE3/lY0E/3X
+	R97SYBhCOBs4+FpqYYCbupe0UF7NKkcimN8B/19URas+Gp2ZG2OTG6OYVgHBPXHWC00ITyqX42f
+	gvn+JsxN/WjcVhNaeZJj7tCaojSVfF0MlqiBqqfv89sHcbs0G6d5D2u3F31LIo+SWFSavC4opiz
+	ynVYarYUzSVraxmLAH8V//vGD7YSdVmWeMZDJ5ws4uiUmtMXikVWjIwGRg+ePUYye6eoKZYLCZv
+	xDSGjTqMtimDk1w==
+X-Received: by 2002:a05:693c:65ca:b0:36c:b138:651e with SMTP id 5a478bee46e88-3875212d2a9mr11701258eec.22.1796681977608;
+        Mon, 07 Dec 2026 14:19:37 -0800 (PST)
 Received: from dianders.sjc.corp.google.com ([2a00:79e0:2e7c:8:f608:afbc:4202:95da])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm49736897eec.3.2026.12.07.14.19.33
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm49736897eec.3.2026.12.07.14.19.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 14:19:34 -0800 (PST)
+        Mon, 07 Dec 2026 14:19:36 -0800 (PST)
 From: Douglas Anderson <dianders@chromium.org>
 To: Jassi Brar <jassisinghbrar@gmail.com>
 Cc: Lucas Wei <lucaswei@google.com>,
@@ -87,16 +88,15 @@ Cc: Lucas Wei <lucaswei@google.com>,
 	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
 	Brian Norris <briannorris@chromium.org>,
 	Douglas Anderson <dianders@chromium.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	devicetree@vger.kernel.org,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Kees Cook <kees@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
+	linux-hardening@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH v3 3/4] dt-bindings: mailbox: goog-mba: Add goog-mba mailbox bindings
-Date: Mon,  7 Dec 2026 14:17:58 -0800
-Message-ID: <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Subject: [PATCH v3 4/4] mailbox: goog-mba: Introduce the goog-mba mailbox driver
+Date: Mon,  7 Dec 2026 14:17:59 -0800
+Message-ID: <20261207141749.v3.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261207221902.1761867-1-dianders@chromium.org>
 References: <20261207221902.1761867-1-dianders@chromium.org>
@@ -109,329 +109,1404 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce bindings for the MailBox Array IP block present in Laguna
-SoCs (AKA "lga", AKA "Google Tensor G5").
+Add a driver for the MailBox Array IP block present in Laguna SoCs
+(AKA "lga", AKA "Google Tensor G5"). The mailbox hardware and theory
+of operation is described in detail in the devicetree bindings.
+
+This driver uses two improvements to the mailbox core in order to
+function cleanly. Notably:
+* mailbox: Allow #mbox-cells = <0> without specifying a custom xlate
+* mailbox: Find a matching mailbox by fwnode rather than device
+
+The goog-mba hardware and conventions used to communicate to remote
+processors is described in detail in the bindings file. See the
+bindings patch ("dt-bindings: mailbox: goog-mba: Add goog-mba mailbox
+bindings").
+
+The most unique thing about this mailbox controller is that some
+instances of it are designed with a hardware queue, so multiple
+mailbox messages can be in flight at once. For RX, this works
+seamlessly. For TX, in order to fit into the Linux mailbox framework
+we expose a single mailbox as several channels (one per queue slot) so
+the mailbox client can effectively use the queue. A custom `fw_xlate`
+callback returns the next unclaimed channel when `#mbox-cells = <0>`.
 
 Signed-off-by: Douglas Anderson <dianders@chromium.org>
 ---
+This driver is a rewrite from the downstream driver used in Pixel
+phones, which jumped through some awkward hoops because of the way it
+got queuing to work.
 
 Changes in v3:
-- Use core.yaml# instead of base.yaml# for $schema (Sashiko).
-- Use 4-space indentation in the example DTS (Sashiko).
-- Require both Host and Global reg entries for google,lga-mailbox-array
-  and drop "(if they exist)" / "(not present on newer IP blocks)"
-  wording (Krzysztof).
-- Document the 0x1000-byte stride between mailbox sub-nodes and how
-  each offset maps to its index in the global registers (Jassi).
-- Expand the example to show a mailbox array with sparse slots and
-  mixed queued, non-queued, and doorbell-only mailboxes (Krzysztof).
-- Enforce that google,mba-queue-mode requires exactly one of non-zero
-  google,rx-payload-words or google,tx-payload-words, and set minimum: 1
-  for google,tx-payload-words.
-- Move the binding's MAINTAINERS entry into this patch.
-- Fix typos in queued RX/TX descriptions ("fixed-size" and
-  "fixed-sized payload" -> "fixed-size payload").
+- Add ARCH_GOOGLE || COMPILE_TEST, OF, and HAS_IOMEM dependencies in
+  Kconfig (Jassi).
+- Change payload_words from u8 to u16 in goog_mba_{tx,rx}_msg so 256
+  words does not truncate to 0 (Jassi), and cap hardware-reported
+  buffer size at 256 words.
+- Add top-level kernel-doc headers for structs in goog-mba-message.h
+  (Jassi) and goog-mba-priv.h, and fix stale/minor member and section
+  comments in goog-mba-priv.h.
+- Fix TRACE_INCLUDE_PATH to ../../drivers/mailbox and trace RX before
+  advancing rx_idx (Jassi).
+- Guard memcpy() in payload tracepoints so zero-payload transfers do
+  not call memcpy(..., NULL, 0).
+- Remove unused headers/macros, add direct includes, drop double blank
+  line, use unsigned loop counters, and rename platform_driver to
+  goog_mba_driver (Jassi).
+- Use BIT() for SET_HOST_IRQ and CLIENT_IRQ_STATUS_* definitions and
+  devm_mutex_init() for startup_lock.
+- Validate payload pointer when payload_words > 0 (Jassi).
+- Reject init flag outside queue mode and check RX-only queued TX
+  before payload size in goog_mba_send_data().
+- Write TX queue init messages at index 0 (resetting tx_idx before
+  writing rather than only afterward) and reject overlapping init or
+  regular TX sends while an init or prior TX message is in flight.
+- Add a reset_queue output flag to struct goog_mba_rx_msg so queue-mode
+  clients can reset rx_idx to 0 on a remote reset message.
+- Only enable ACK_INT (and ENABLE_HOST_AUTO_ACK) on TX-only queued
+  mailboxes and MSG_INT on RX-only queued mailboxes (Jassi).
+- Mask CLIENT_IRQ_STATUS reads to enabled direction bits and bound the
+  queued RX drain loop to one hardware queue per IRQ in goog_mba_isr().
+- Use spinlock_irqsave in goog_mba_handle_tx_interrupt() (safe under
+  threadirqs), pop completed tx_fifo entries into a staging array under
+  the same lock acquisition that updates outstanding_msgs, and keep
+  software outstanding_msgs unchanged if hardware reports a larger
+  count.
+- Track active channels in a bitmap to reject late sends during
+  shutdown, clear freed channels from tx_fifo, synchronize_irq() if
+  other channels remain active, and clear CLIENT_IRQ_CONFIG then poll
+  CLIENT_OUTSTANDING_MSG == 0 when the last channel shuts down.
+- On startup (0 -> 1 active channels), fail with -EBUSY if hardware
+  still reports outstanding TX messages, reset tx_fifo/tx_idx/rx_idx
+  locklessly while the IRQ is disabled, clear stale ACK_INT without
+  touching MSG_INT, and write CLIENT_IRQ_CONFIG.
+- Derive global register index from the untranslated child reg offset
+  divided by CLIENT_REG_STRIDE instead of masking the physical address
+  with magic constants (Jassi), fixing non-128 KiB aligned MBA
+  instances and checking #address-cells, alignment, child register
+  window size, and global region bounds.
+- Drop optional-global CLIENT_NUM_MSG_REG fallback to match the updated
+  DT binding (Krzysztof) and map the global resource once (Jassi).
+- Move IRQ setup/request after buffer/lock initialization and right
+  before registering the mailbox controller (Jassi).
+- Move the DT binding's MAINTAINERS entry into the bindings patch.
 
 Changes in v2:
-- Rename binding file to google,lga-mailbox-array.yaml.
-- Drop generic "google,mailbox-array" fallback compatible.
-- Add "google,tx-payload-words" property for queue-mode TX message size.
-- Remove unused labels in DT example.
+- Expose a mailbox channel per TX queue slot instead of adding
+  `has_queue` to the mailbox core.
+- For queue mode, read `google,tx-payload-words` from DT instead of
+  detecting TX payload size on the first transfer.
+- Match "google,lga-mailbox-array" instead of "google,mailbox-array".
+- Move MAINTAINERS entries under GOOGLE TENSOR SoC SUPPORT.
+- Use guard(spinlock_irqsave) and scoped_guard(spinlock).
 
- .../mailbox/google,lga-mailbox-array.yaml     | 269 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 2 files changed, 270 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
+ MAINTAINERS                              |   2 +
+ drivers/mailbox/Kconfig                  |  11 +
+ drivers/mailbox/Makefile                 |   2 +
+ drivers/mailbox/goog-mba-priv.h          | 171 +++++
+ drivers/mailbox/goog-mba-trace.h         | 187 ++++++
+ drivers/mailbox/goog-mba.c               | 796 +++++++++++++++++++++++
+ include/linux/mailbox/goog-mba-message.h |  65 ++
+ 7 files changed, 1234 insertions(+)
+ create mode 100644 drivers/mailbox/goog-mba-priv.h
+ create mode 100644 drivers/mailbox/goog-mba-trace.h
+ create mode 100644 drivers/mailbox/goog-mba.c
+ create mode 100644 include/linux/mailbox/goog-mba-message.h
 
-diff --git a/Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml b/Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
-new file mode 100644
-index 000000000000..2d91c34e93af
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
-@@ -0,0 +1,269 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+# Copyright 2025 Google LLC
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mailbox/google,lga-mailbox-array.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Google MailBox Array
-+
-+maintainers:
-+  - Douglas Anderson <dianders@chromium.org>
-+
-+description: |
-+  The Google MailBox Array (MBA) is an IP block in Google-designed SoCs
-+  starting in Laguna (AKA "lga", AKA Google Tensor G5). In a typical SoC
-+  that includes this IP block, there are a number of instances of the MBA
-+  controller with each instance having slightly different hardware
-+  parameters and intended for communication with a different remote
-+  processor.
-+
-+  An MBA instance has a "host" that is defined as the processor "providing"
-+  a "service". This is typically not the main Application Processor (AP) but
-+  is instead some specialized co-processor in the SoC like the Central Power
-+  Manager (CPM). A processor (like the AP) talking to the "host" of the MBA
-+  is a "client" of the MBA. A given MBA instance only ever has one host, but
-+  it may have several clients. For instance, the CPM (an MBA "host") may need
-+  to send/receive mailbox messages not just from the AP but from other
-+  processors in the SoC and each of these other processors can be "clients"
-+  of the same MBA.
-+
-+  The "host" of an MBA instance has full access to everything in the MBA
-+  instance. It can access its own private set of "host" MBA registers, the
-+  "global" MBA registers, and all of the "client" MBA registers.
-+
-+  A "client" of an MBA instance has access to the "global" MBA registers
-+  and one or more sets of "client" MBA registers.
-+
-+  These bindings are focused on describing the MBA from the point of view of
-+  a single client.
-+
-+  As per above, a client may have access to several sets of MBA "client"
-+  registers. Each set of "client" registers represents a logical mailbox
-+  "channel". However, because each channel may have different configuration
-+  parameters and a mailbox "channel" in typical usage means one of a number
-+  of identical channels, each channel in a Google MailBox Array is typically
-+  referred to as a full "mailbox" and the whole collection of mailboxes as
-+  the "mailbox array".
-+
-+  Mailboxes in an MBA instance have these features:
-+  * 1 to 256 32-bit words of shared memory.
-+  * The ability for the client to ring the main doorbell of the host and be
-+    notified when the host Acks the doorbell.
-+  * The ability for the host to ring the main doorbell of the client and be
-+    notified when the client Acks the doorbell.
-+
-+  Some mailboxes may also have the ability to have counted doorbells. This
-+  means that the receiver of the doorbell can tell how many times it rung.
-+  This is intended for implementing "queued" mailboxes. See below.
-+
-+  The MBA hardware doesn't have any specific directionality. That is to
-+  say, both the host and the client have full read and write access to
-+  their shared memory. All mailbox instances have doorbells going both from
-+  the client to the host as well as the host to the client.
-+
-+  The mailboxes can only be used for communication if the host and client
-+  both agree on conventions. These conventions are described in the
-+  device tree as they describe how the remote firmware is expecting to
-+  communicate.
-+
-+  Current known in-use conventions:
-+  1. An RX mailbox with payloads that are of a well-defined size.
-+     On mailboxes of this type, the host is the only one to write shared
-+     memory. After placing a fixed-size message in shared memory, it rings
-+     the main doorbell of the client. The client reads the message and Acks
-+     the doorbell.
-+  2. A TX mailbox with payloads that could vary in size.
-+     On mailboxes of this type, the mailbox client is the only one to write
-+     shared memory. The client always writes a payload to the start of shared
-+     memory and rings the main host doorbell. The client then looks for the
-+     host to Ack the doorbell. The clients of the mailbox have ways to know
-+     the size of any given message.
-+  3. A half-duplex TX/RX mailbox. This is a mailbox that can switch between
-+     convention #1 and #2 above. Since both sides write data to the start of
-+     shared memory, the two sides must have some convention to know whose
-+     turn it is to send a message.
-+  4. A "queued" RX mailbox with a payload of a well-defined size.
-+     This type of mailbox is only possible if the MBA instance can count
-+     doorbells. On mailboxes of this type, the host is the only one to write
-+     shared memory. When the client doorbell rings, the client reads a
-+     fixed-size payload from the next "slot" in shared memory and then
-+     updates its internal state. The shared memory is treated as a circular
-+     queue.
-+  5. A "queued" TX mailbox with a payload of a well-defined size.
-+     This type of mailbox is only possible if the MBA instance can count
-+     doorbells. On mailboxes of this type, the mailbox client is the only one
-+     to write shared memory. The shared memory is treated as a circular queue.
-+     The client writes a fixed-size payload to the next "slot" in the shared
-+     memory, updates its internal state, and rings the host doorbell. The
-+     client can keep writing more messages as long as the circular queue isn't
-+     full. The client gets an interrupt when the host Acks a doorbell and can
-+     tell how many doorbells still haven't been Acked.
-+
-+  Conventions will be supported with a small number of properties specified
-+  for each mailbox.
-+
-+properties:
-+  compatible:
-+    const: google,lga-mailbox-array
-+
-+  reg:
-+    items:
-+      - description: Host registers (not accessible to client)
-+      - description: Global registers
-+
-+  ranges: true
-+
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 1
-+
-+patternProperties:
-+  "^mailbox@[0-9a-f]+$":
-+    type: object
-+    description:
-+      Each sub-node is a single-channel mailbox in the array. Mailboxes in
-+      the array are spaced 0x1000 bytes apart starting at offset 0x0 of the
-+      client register region mapped by `ranges`, so a mailbox at offset
-+      `index * 0x1000` corresponds to entry `index` in the global registers.
-+
-+    properties:
-+      reg:
-+        maxItems: 1
-+        description:
-+          Offset and size of this mailbox's client register window within
-+          the region mapped by `ranges`. Must be a 0x1000-byte aligned
-+          offset matching the mailbox's index in the array.
-+
-+      interrupts:
-+        maxItems: 1
-+
-+      "#mbox-cells":
-+        const: 0
-+
-+      google,rx-payload-words:
-+        $ref: /schemas/types.yaml#/definitions/uint32
-+        maximum: 256
-+        default: 0
-+        description:
-+          The number of 32-bit words in each mailbox message from the remote
-+          processor. May be 0 for doorbell-only. If not specified this is
-+          assumed to be 0.
-+
-+      google,tx-payload-words:
-+        $ref: /schemas/types.yaml#/definitions/uint32
-+        minimum: 1
-+        maximum: 256
-+        description:
-+          For queue-mode only, the number of 32-bit words in each message we
-+          send to the remote processor. This is only for queue mode where we
-+          need to divide up the message buffer into chunks.
-+
-+      google,mba-queue-mode:
-+        type: boolean
-+        description:
-+          The remote processor is expecting the shared memory to be treated
-+          as a circular queue and that there may be several outstanding
-+          messages at once. Only usable on instances with counted doorbell
-+          interrupts. Requires exactly one of google,rx-payload-words (non-zero)
-+          or google,tx-payload-words.
-+
-+    dependencies:
-+      google,tx-payload-words: ['google,mba-queue-mode']
-+
-+    if:
-+      required:
-+        - google,mba-queue-mode
-+    then:
-+      oneOf:
-+        - required:
-+            - google,rx-payload-words
-+          properties:
-+            google,rx-payload-words:
-+              minimum: 1
-+            google,tx-payload-words: false
-+        - required:
-+            - google,tx-payload-words
-+          properties:
-+            google,rx-payload-words: false
-+
-+    required:
-+      - reg
-+      - interrupts
-+      - "#mbox-cells"
-+
-+    additionalProperties: false
-+
-+required:
-+  - compatible
-+  - ranges
-+  - reg
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        mailbox-array@5240000 {
-+            compatible = "google,lga-mailbox-array";
-+            reg = <0x0 0x05240000 0x0 0x00010000>,
-+                  <0x0 0x05250000 0x0 0x00010000>;
-+            ranges = <0x0 0x0 0x05260000 0x00020000>;
-+
-+            #address-cells = <1>;
-+            #size-cells = <1>;
-+
-+            mailbox@0 {
-+                reg = <0x0000 0x1000>;
-+                interrupts = <GIC_SPI 250 IRQ_TYPE_LEVEL_HIGH 0>;
-+
-+                #mbox-cells = <0>;
-+
-+                google,tx-payload-words = <4>;
-+                google,mba-queue-mode;
-+            };
-+
-+            mailbox@1000 {
-+                reg = <0x1000 0x1000>;
-+                interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH 0>;
-+
-+                #mbox-cells = <0>;
-+
-+                google,rx-payload-words = <4>;
-+                google,mba-queue-mode;
-+            };
-+
-+            /*
-+             * Mailboxes at 0x2000 and 0x3000 are allocated to another
-+             * processor, so they are omitted here.
-+             */
-+
-+            mailbox@4000 {
-+                reg = <0x4000 0x1000>;
-+                interrupts = <GIC_SPI 254 IRQ_TYPE_LEVEL_HIGH 0>;
-+
-+                #mbox-cells = <0>;
-+
-+                google,rx-payload-words = <8>;
-+            };
-+
-+            mailbox@5000 {
-+                reg = <0x5000 0x1000>;
-+                interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_HIGH 0>;
-+
-+                #mbox-cells = <0>;
-+            };
-+        };
-+    };
-+
-+...
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..5e4c23db76b5 100644
+index 5e4c23db76b5..5d5410d495c0 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -11425,6 +11425,7 @@ S:	Maintained
- P:	Documentation/process/maintainer-soc-clean-dts.rst
- C:	irc://irc.oftc.net/pixel6-kernel-dev
- F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
-+F:	Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
- F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
- F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
- F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
+@@ -11432,11 +11432,13 @@ F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
+ F:	arch/arm64/boot/dts/exynos/google/
+ F:	arch/arm64/boot/dts/google/
+ F:	drivers/clk/samsung/clk-gs101.c
++F:	drivers/mailbox/goog-mba*
+ F:	drivers/phy/phy-google-usb.c
+ F:	drivers/soc/samsung/gs101-pmu.c
+ F:	drivers/phy/samsung/phy-gs101-ufs.c
+ F:	drivers/usb/dwc3/dwc3-google.c
+ F:	include/dt-bindings/clock/google,gs101*
++F:	include/linux/mailbox/goog-mba-message.h
+ K:	[gG]oogle.?[tT]ensor
+ 
+ GPD FAN DRIVER
+diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
+index ab869769e278..2b3fa6bd512a 100644
+--- a/drivers/mailbox/Kconfig
++++ b/drivers/mailbox/Kconfig
+@@ -409,4 +409,15 @@ config AXIADO_MAILBOX
+ 	  Axiado SoCs.
+ 	  If unsure, say N.
+ 
++config GOOG_MBA_MBOX
++	tristate "Google Tensor MBA Mailbox"
++	depends on ARCH_GOOGLE || COMPILE_TEST
++	depends on OF
++	depends on HAS_IOMEM
++	help
++	  An implementation of the Google MailBox Array (MBA) driver present in
++	  Google Tensor SoCs starting with Laguna (G5). It is used for
++	  inter-processor communication between the application processor and
++	  co-processors.
++
+ endif
+diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
+index 45dc59bb3e7f..8c3baac92424 100644
+--- a/drivers/mailbox/Makefile
++++ b/drivers/mailbox/Makefile
+@@ -86,3 +86,5 @@ obj-$(CONFIG_BCM74110_MAILBOX)	+= bcm74110-mailbox.o
+ obj-$(CONFIG_RISCV_SBI_MPXY_MBOX)	+= riscv-sbi-mpxy-mbox.o
+ 
+ obj-$(CONFIG_AXIADO_MAILBOX)	+= axiado-mailbox.o
++
++obj-$(CONFIG_GOOG_MBA_MBOX)	+= goog-mba.o
+diff --git a/drivers/mailbox/goog-mba-priv.h b/drivers/mailbox/goog-mba-priv.h
+new file mode 100644
+index 000000000000..f0fc3d36fb8e
+--- /dev/null
++++ b/drivers/mailbox/goog-mba-priv.h
+@@ -0,0 +1,171 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) 2025 Google LLC
++ */
++
++#ifndef _GOOG_MBA_PRIV_H_
++#define _GOOG_MBA_PRIV_H_
++
++#include <linux/mailbox_controller.h>
++#include <linux/mutex.h>
++#include <linux/spinlock_types.h>
++#include <linux/types.h>
++
++struct device;
++struct device_node;
++struct goog_mba_info;
++
++#define GOOG_MBA_MAX_MSG_WORDS		256
++
++/**
++ * struct goog_mbox_info - Per-mailbox state for a single mailbox in an MBA
++ */
++struct goog_mbox_info {
++	/** @mbox: Mailbox controller structure. */
++	struct mbox_controller mbox;
++
++	/** @np: Device tree node. */
++	struct device_node *np;
++
++	/** @mba: Pointer to the mailbox array containing this mailbox. */
++	struct goog_mba_info *mba;
++
++	/** @iomem: IO memory associated with this mailbox. */
++	void __iomem *iomem;
++
++	/** @irq: Linux IRQ associated with this mailbox. */
++	int irq;
++
++	/** @irq_config: Value written to CLIENT_IRQ_CONFIG on startup. */
++	u32 irq_config;
++
++	/** @irq_status_mask: CLIENT_IRQ_STATUS bits handled by this mailbox. */
++	u32 irq_status_mask;
++
++	/** @startup_lock: Protects active_chans during startup/shutdown. */
++	struct mutex startup_lock;
++
++	/** @active_chans: Number of channels currently started up. */
++	unsigned int active_chans;
++
++	/** @lock: Protects TX submission, active_chan_mask, and queue state. */
++	spinlock_t lock;
++
++	/**
++	 * @active_chan_mask: Bitmap of channels currently started up, indexed
++	 *		      by offset in @chans.
++	 */
++	DECLARE_BITMAP(active_chan_mask, GOOG_MBA_MAX_MSG_WORDS);
++
++	/** @msg_buffer_words: Number of 32-bit words present in hardware. */
++	unsigned int msg_buffer_words;
++
++	/** @rx_payload_words: Number of 32-bit words in an rx mailbox message. */
++	unsigned int rx_payload_words;
++
++	/**
++	 * @rx_buffer: Memory storage for payload when receiving.
++	 *
++	 * When we get a message from the other side we copy it here before
++	 * acknowledging the message and passing it to the client. Buffer
++	 * is `rx_payload_words * 4` bytes big.
++	 */
++	u32 *rx_buffer;
++
++	/**
++	 * @queue_mode: If true, the other side uses the "queue mode" protocol.
++	 *
++	 * In the "queue mode" protocol, we can send more than one message at
++	 * once and we treat the message buffer like a circular queue, with
++	 * each entry being `tx_payload_words` or `rx_payload_words` big.
++	 */
++	bool queue_mode;
++
++	/* QUEUE MODE ONLY BELOW */
++
++	/** @tx_payload_words: For queue mode, number of 32-bit words in a tx mailbox message. */
++	unsigned int tx_payload_words;
++
++	/**
++	 * @tx_idx: For queue mode, index into msg buffer to write the next msg.
++	 *
++	 * Always between 0 and msg_buffer_words - 1. Increments by
++	 * tx_payload_words after each transmission and wraps to 0 if it's ==
++	 * msg_buffer_words.
++	 */
++	unsigned int tx_idx;
++
++	/**
++	 * @rx_idx: For queue mode, index into msg buffer to read the next msg.
++	 *
++	 * Always between 0 and msg_buffer_words - 1. Increments by
++	 * rx_payload_words after each reception and wraps to 0 if it's ==
++	 * msg_buffer_words.
++	 */
++	unsigned int rx_idx;
++
++	/**
++	 * @tx_fifo: Dynamically allocated circular FIFO of channels with
++	 *	     outstanding TX messages (sized to @num_chans).
++	 */
++	struct mbox_chan **tx_fifo;
++
++	/**
++	 * @tx_done_chans: Staging array for completed channels popped from
++	 *		   @tx_fifo in the TX ISR (sized to @num_chans).
++	 */
++	struct mbox_chan **tx_done_chans;
++
++	/**
++	 * @tx_fifo_wr_idx: Write index into @tx_fifo for the next TX message.
++	 */
++	unsigned int tx_fifo_wr_idx;
++
++	/**
++	 * @tx_fifo_rd_idx: Read index into @tx_fifo for the next TX completion.
++	 */
++	unsigned int tx_fifo_rd_idx;
++
++	/**
++	 * @outstanding_msgs: For queue mode, num msgs we've written but not acked.
++	 *
++	 * Incremented under @lock when each transmission is queued in
++	 * goog_mba_send_data(). In the TX interrupt handler, when hardware
++	 * reports fewer outstanding messages, this is decreased and the
++	 * corresponding channels are completed.
++	 */
++	unsigned int outstanding_msgs;
++
++	/**
++	 * @init_in_flight: True while a TX queue init message is in flight.
++	 */
++	bool init_in_flight;
++
++	/* CHANNELS (BOTH MODES) */
++
++	/**
++	 * @num_chans: Number of channels in @chans (1 for non-queue/RX queue
++	 *	       mode, or msg_buffer_words / tx_payload_words for TX
++	 *	       queue mode).
++	 */
++	unsigned int num_chans;
++
++	/** @chans: Mailbox channels for this mailbox. */
++	struct mbox_chan chans[] __counted_by(num_chans);
++};
++
++/**
++ * struct goog_mba_info - Per-device state for a Google MailBox Array (MBA)
++ */
++struct goog_mba_info {
++	/** @dev: Pointer to the `struct device`. */
++	struct device *dev;
++
++	/** @global_iomem: Pointer to global IO memory. */
++	void __iomem *global_iomem;
++
++	/** @global_size: Size in bytes of the global IO memory region. */
++	resource_size_t global_size;
++};
++
++#endif /* _GOOG_MBA_PRIV_H_ */
+diff --git a/drivers/mailbox/goog-mba-trace.h b/drivers/mailbox/goog-mba-trace.h
+new file mode 100644
+index 000000000000..c1a496920cfb
+--- /dev/null
++++ b/drivers/mailbox/goog-mba-trace.h
+@@ -0,0 +1,187 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM goog_mba
++
++#if !defined(_GOOG_MBA_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _GOOG_MBA_TRACE_H
++
++#include <linux/tracepoint.h>
++
++#include "goog-mba-priv.h"
++
++TRACE_EVENT(
++	goog_mba_process_nq_txdone,
++
++	TP_PROTO(const struct goog_mbox_info *goog_mbox),
++
++	TP_ARGS(goog_mbox),
++
++	TP_STRUCT__entry(
++		__string(dev_name, dev_name(goog_mbox->mba->dev))
++		__string(name, goog_mbox->np->full_name)
++	),
++
++	TP_fast_assign(
++		__assign_str(dev_name);
++		__assign_str(name);
++	),
++
++	TP_printk("%s %s", __get_str(dev_name), __get_str(name))
++);
++
++TRACE_EVENT(
++	goog_mba_process_q_txdone,
++
++	TP_PROTO(const struct goog_mbox_info *goog_mbox, u32 reqs_completed, u32 outstanding_msgs),
++
++	TP_ARGS(goog_mbox, reqs_completed, outstanding_msgs),
++
++	TP_STRUCT__entry(
++		__string(dev_name, dev_name(goog_mbox->mba->dev))
++		__string(name, goog_mbox->np->full_name)
++		__field(u32, outstanding_msgs)
++		__field(u32, reqs_completed)
++	),
++
++	TP_fast_assign(
++		__assign_str(dev_name);
++		__assign_str(name);
++		__entry->outstanding_msgs = outstanding_msgs;
++		__entry->reqs_completed = reqs_completed;
++	),
++
++	TP_printk("%s %s: reqs_completed=%u outstanding_msgs=%u",
++		  __get_str(dev_name), __get_str(name), __entry->reqs_completed,
++		  __entry->outstanding_msgs)
++);
++
++TRACE_EVENT(
++	goog_mba_send_data_nq,
++
++	TP_PROTO(const struct goog_mbox_info *goog_mbox, const u32 *payload,
++		 unsigned int payload_words),
++
++	TP_ARGS(goog_mbox, payload, payload_words),
++
++	TP_STRUCT__entry(
++		__string(dev_name, dev_name(goog_mbox->mba->dev))
++		__string(name, goog_mbox->np->full_name)
++		__field(u32, payload_words)
++		__dynamic_array(u32, payload, payload_words)
++	),
++
++	TP_fast_assign(
++		__assign_str(dev_name);
++		__assign_str(name);
++		__entry->payload_words = payload_words;
++		if (payload_words)
++			memcpy(__get_dynamic_array(payload), payload,
++			       payload_words * sizeof(u32));
++	),
++
++	TP_printk("%s %s: data=%s",
++		  __get_str(dev_name), __get_str(name),
++		  __print_array(__get_dynamic_array(payload),
++				__entry->payload_words, sizeof(u32)))
++);
++
++TRACE_EVENT(
++	goog_mba_send_data_q,
++
++	TP_PROTO(const struct goog_mbox_info *goog_mbox, const u32 *payload,
++		 unsigned int payload_words),
++
++	TP_ARGS(goog_mbox, payload, payload_words),
++
++	TP_STRUCT__entry(
++		__string(dev_name, dev_name(goog_mbox->mba->dev))
++		__string(name, goog_mbox->np->full_name)
++		__field(u32, tx_idx)
++		__field(u32, payload_words)
++		__dynamic_array(u32, payload, payload_words)
++	),
++
++	TP_fast_assign(
++		__assign_str(dev_name);
++		__assign_str(name);
++		__entry->tx_idx = goog_mbox->tx_idx;
++		__entry->payload_words = payload_words;
++		if (payload_words)
++			memcpy(__get_dynamic_array(payload), payload,
++			       payload_words * sizeof(u32));
++	),
++
++	TP_printk("%s %s: tx_idx=%u data=%s",
++		  __get_str(dev_name), __get_str(name), __entry->tx_idx,
++		  __print_array(__get_dynamic_array(payload),
++				__entry->payload_words, sizeof(u32)))
++);
++
++TRACE_EVENT(
++	goog_mba_process_nq_rx,
++
++	TP_PROTO(const struct goog_mbox_info *goog_mbox),
++
++	TP_ARGS(goog_mbox),
++
++	TP_STRUCT__entry(
++		__string(dev_name, dev_name(goog_mbox->mba->dev))
++		__string(name, goog_mbox->np->full_name)
++		__field(u32, rx_payload_words)
++		__dynamic_array(u32, payload, goog_mbox->rx_payload_words)
++	),
++
++	TP_fast_assign(
++		__assign_str(dev_name);
++		__assign_str(name);
++		__entry->rx_payload_words = goog_mbox->rx_payload_words;
++		if (goog_mbox->rx_payload_words)
++			memcpy(__get_dynamic_array(payload), goog_mbox->rx_buffer,
++			       goog_mbox->rx_payload_words * sizeof(u32));
++	),
++
++	TP_printk("%s %s: data=%s",
++		  __get_str(dev_name), __get_str(name),
++		  __print_array(__get_dynamic_array(payload),
++				__entry->rx_payload_words, sizeof(u32)))
++);
++
++TRACE_EVENT(
++	goog_mba_process_q_rx,
++
++	TP_PROTO(const struct goog_mbox_info *goog_mbox),
++
++	TP_ARGS(goog_mbox),
++
++	TP_STRUCT__entry(
++		__string(dev_name, dev_name(goog_mbox->mba->dev))
++		__string(name, goog_mbox->np->full_name)
++		__field(u32, rx_idx)
++		__field(u32, rx_payload_words)
++		__dynamic_array(u32, payload, goog_mbox->rx_payload_words)
++	),
++
++	TP_fast_assign(
++		__assign_str(dev_name);
++		__assign_str(name);
++		__entry->rx_idx = goog_mbox->rx_idx;
++		__entry->rx_payload_words = goog_mbox->rx_payload_words;
++		if (goog_mbox->rx_payload_words)
++			memcpy(__get_dynamic_array(payload), goog_mbox->rx_buffer,
++			       goog_mbox->rx_payload_words * sizeof(u32));
++	),
++
++	TP_printk("%s %s: rx_idx=%u data=%s",
++		  __get_str(dev_name), __get_str(name), __entry->rx_idx,
++		  __print_array(__get_dynamic_array(payload),
++				__entry->rx_payload_words, sizeof(u32)))
++);
++
++#endif /* _GOOG_MBA_TRACE_H */
++
++/* This part must be outside protection */
++#undef TRACE_INCLUDE_PATH
++#define TRACE_INCLUDE_PATH ../../drivers/mailbox
++#undef TRACE_INCLUDE_FILE
++#define TRACE_INCLUDE_FILE goog-mba-trace
++#include <trace/define_trace.h>
+diff --git a/drivers/mailbox/goog-mba.c b/drivers/mailbox/goog-mba.c
+new file mode 100644
+index 000000000000..7fef0d4d3117
+--- /dev/null
++++ b/drivers/mailbox/goog-mba.c
+@@ -0,0 +1,796 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Google MailBox Array (MBA) Driver
++ *
++ * Copyright (c) 2025 Google LLC
++ */
++
++#include <linux/bitops.h>
++#include <linux/bits.h>
++#include <linux/cleanup.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/errno.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/ioport.h>
++#include <linux/mailbox_controller.h>
++#include <linux/mailbox/goog-mba-message.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of.h>
++#include <linux/of_irq.h>
++#include <linux/overflow.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++#include <linux/spinlock.h>
++#include <linux/string.h>
++#include <linux/time64.h>
++#include <linux/types.h>
++
++#include "goog-mba-priv.h"
++
++#define CREATE_TRACE_POINTS
++#include "goog-mba-trace.h"
++
++#define CLIENT_IRQ_TRIG_OFFSET		0x0
++#define SET_HOST_IRQ			BIT(0)
++
++#define CLIENT_IRQ_CONFIG_OFFSET	0x4
++#define ENABLE_HOST_AUTO_ACK		BIT(8)
++#define CLIENT_IRQ_MASK_MSG_INT		BIT(16)
++#define CLIENT_IRQ_MASK_ACK_INT		BIT(24)
++
++#define CLIENT_IRQ_STATUS_OFFSET	0x8
++#define CLIENT_IRQ_STATUS_MSG_INT	BIT(0)
++#define CLIENT_IRQ_STATUS_ACK_INT	BIT(8)
++
++#define CLIENT_OUTSTANDING_MSG		0x10
++
++#define GLOBAL_NUM_MSG_REG_BASE		0x10
++#define GLOBAL_NUM_MSG_REG_OFFSET(x)	(GLOBAL_NUM_MSG_REG_BASE + ((x) * sizeof(u32)))
++
++#define CLIENT_REG_STRIDE		0x1000
++
++#define MSG_OFFSET(i)			(0x100 + (i) * sizeof(u32))
++
++#define TX_SHUTDOWN_POLL_US		10
++#define TX_SHUTDOWN_TIMEOUT_US		(100 * USEC_PER_MSEC)
++
++/**
++ * goog_mba_handle_tx_interrupt() - Handle interrupt that remote Acked our msg.
++ * @goog_mbox: The mailbox info.
++ */
++static void goog_mba_handle_tx_interrupt(struct goog_mbox_info *goog_mbox)
++{
++	unsigned int num_chans = goog_mbox->num_chans;
++	unsigned int reqs_completed;
++	u32 outstanding_msgs;
++	unsigned int i;
++
++	/*
++	 * ACK interrupt needs to be cleared before reading CLIENT_OUTSTANDING_MSG.
++	 * Then if a "race" happens and another message gets Acked after we clear
++	 * but before we read CLIENT_OUTSTANDING_MSG then the worst that will
++	 * happen is we'll get a followup interrupt that will show 0 reqs_completed.
++	 */
++	writel(CLIENT_IRQ_STATUS_ACK_INT, goog_mbox->iomem + CLIENT_IRQ_STATUS_OFFSET);
++
++	if (!goog_mbox->queue_mode) {
++		trace_goog_mba_process_nq_txdone(goog_mbox);
++		mbox_chan_txdone(&goog_mbox->chans[0], 0);
++		return;
++	}
++
++	scoped_guard(spinlock_irqsave, &goog_mbox->lock) {
++		outstanding_msgs = readl(goog_mbox->iomem + CLIENT_OUTSTANDING_MSG);
++
++		if (goog_mbox->outstanding_msgs >= outstanding_msgs) {
++			reqs_completed = goog_mbox->outstanding_msgs - outstanding_msgs;
++			goog_mbox->outstanding_msgs = outstanding_msgs;
++			if (!outstanding_msgs)
++				goog_mbox->init_in_flight = false;
++
++			for (i = 0; i < reqs_completed; i++) {
++				goog_mbox->tx_done_chans[i] =
++					goog_mbox->tx_fifo[goog_mbox->tx_fifo_rd_idx];
++				goog_mbox->tx_fifo[goog_mbox->tx_fifo_rd_idx] = NULL;
++				goog_mbox->tx_fifo_rd_idx =
++					(goog_mbox->tx_fifo_rd_idx + 1) % num_chans;
++			}
++		} else {
++			/*
++			 * The hardware's track of outstanding messages should always
++			 * be less than or equal to the number of messages we queued.
++			 * If it thinks there are more messages outstanding than we
++			 * queued, something is wrong. Assume nothing was completed
++			 * and keep our software count in sync with tx_fifo.
++			 */
++			dev_warn_ratelimited(goog_mbox->mba->dev,
++					     "%pOFP: unexpected outstanding msgs: %u -> %u\n",
++					     goog_mbox->np, goog_mbox->outstanding_msgs,
++					     outstanding_msgs);
++			reqs_completed = 0;
++		}
++	}
++
++	trace_goog_mba_process_q_txdone(goog_mbox, reqs_completed, outstanding_msgs);
++
++	for (i = 0; i < reqs_completed; i++) {
++		if (goog_mbox->tx_done_chans[i])
++			mbox_chan_txdone(goog_mbox->tx_done_chans[i], 0);
++	}
++}
++
++/**
++ * goog_mba_handle_rx_interrupt() - Handle interrupt that remote sent a msg.
++ * @goog_mbox: The mailbox info.
++ */
++static void goog_mba_handle_rx_interrupt(struct goog_mbox_info *goog_mbox)
++{
++	struct goog_mba_rx_msg msg = {
++		.payload = goog_mbox->rx_buffer,
++		.payload_words = goog_mbox->rx_payload_words,
++	};
++	unsigned int i;
++
++	for (i = 0; i < goog_mbox->rx_payload_words; i++)
++		goog_mbox->rx_buffer[i] = readl(goog_mbox->iomem +
++						MSG_OFFSET(goog_mbox->rx_idx + i));
++
++	if (goog_mbox->queue_mode)
++		trace_goog_mba_process_q_rx(goog_mbox);
++	else
++		trace_goog_mba_process_nq_rx(goog_mbox);
++
++	/*
++	 * Ack the interrupt after we've read the message to local memory but
++	 * before passing it to the client. This frees up space for the remote
++	 * processor to send another message as the client is processing this one.
++	 */
++	writel(CLIENT_IRQ_STATUS_MSG_INT, goog_mbox->iomem + CLIENT_IRQ_STATUS_OFFSET);
++
++	mbox_chan_received_data(&goog_mbox->chans[0], &msg);
++
++	if (goog_mbox->queue_mode) {
++		if (msg.reset_queue)
++			goog_mbox->rx_idx = 0;
++		else
++			goog_mbox->rx_idx = (goog_mbox->rx_idx + goog_mbox->rx_payload_words) %
++					    goog_mbox->msg_buffer_words;
++	}
++}
++
++/**
++ * goog_mba_isr() - Main interrupt routine
++ * @irq: The IRQ number.
++ * @data: Data passed when registering (the goog_mbox_info for this IRQ).
++ *
++ * Return: IRQ_HANDLED if IRQ was handled; IRQ_NONE if no interrupt was found.
++ */
++static irqreturn_t goog_mba_isr(int irq, void *data)
++{
++	struct goog_mbox_info *goog_mbox = data;
++	unsigned int rx_budget = 1;
++	u32 irq_status;
++
++	irq_status = readl(goog_mbox->iomem + CLIENT_IRQ_STATUS_OFFSET) &
++		     goog_mbox->irq_status_mask;
++	if (!irq_status)
++		return IRQ_NONE;
++
++	if (goog_mbox->queue_mode && goog_mbox->rx_payload_words)
++		rx_budget = goog_mbox->msg_buffer_words / goog_mbox->rx_payload_words;
++
++	while (true) {
++		if (irq_status & CLIENT_IRQ_STATUS_ACK_INT)
++			goog_mba_handle_tx_interrupt(goog_mbox);
++
++		if (irq_status & CLIENT_IRQ_STATUS_MSG_INT) {
++			goog_mba_handle_rx_interrupt(goog_mbox);
++
++			/*
++			 * In queue mode the RX interrupt will re-assert itself
++			 * right after we clear it if there is more than one
++			 * message waiting. Drain up to one full hardware queue
++			 * worth of messages per IRQ invocation to avoid
++			 * immediately re-triggering while still bounding time
++			 * spent in the ISR.
++			 *
++			 * NOTE: we don't need to loop for the TX (Ack) case
++			 * since TX interrupts aren't counted in the same way.
++			 */
++			if (goog_mbox->queue_mode && --rx_budget)
++				irq_status = readl(goog_mbox->iomem + CLIENT_IRQ_STATUS_OFFSET) &
++					     goog_mbox->irq_status_mask;
++			else
++				break;
++		} else {
++			break;
++		}
++	}
++
++	return IRQ_HANDLED;
++}
++
++/**
++ * goog_mba_send_data() - Mailbox op for send_data.
++ * @chan: The Linux mbox_chan structure associated with the mailbox.
++ * @msg: The mailbox message, expected to be of type `struct goog_mba_tx_msg`.
++ *	 If NULL, we'll assume a 0-byte doorbell-only message.
++ *
++ * Return: 0 if the data was sent; -EBUSY if the queue was full or an init
++ *	   message conflicts with in-flight transfers; other negative error
++ *	   values for other problems.
++ */
++static int goog_mba_send_data(struct mbox_chan *chan, void *msg)
++{
++	struct goog_mbox_info *goog_mbox = chan->con_priv;
++	unsigned int chan_idx = chan - goog_mbox->chans;
++	struct device *dev = goog_mbox->mba->dev;
++	bool queue_mode = goog_mbox->queue_mode;
++	unsigned int payload_words = 0;
++	const u32 *payload = NULL;
++	bool is_init = false;
++	unsigned int tx_idx;
++	unsigned int i;
++
++	if (msg) {
++		struct goog_mba_tx_msg *mba_msg = msg;
++
++		payload_words = mba_msg->payload_words;
++		payload = mba_msg->payload;
++		is_init = mba_msg->init;
++	}
++
++	if (payload_words && !payload) {
++		dev_err(dev, "%pOFP: Missing payload for %u words\n",
++			goog_mbox->np, payload_words);
++		return -EINVAL;
++	}
++
++	if (is_init && !queue_mode) {
++		dev_err(dev, "%pOFP: Init flag is only valid in queue mode\n",
++			goog_mbox->np);
++		return -EINVAL;
++	}
++
++	if (queue_mode && !goog_mbox->tx_payload_words) {
++		dev_err(dev, "%pOFP: Can't TX on RX-only queued mailbox\n", goog_mbox->np);
++		return -EINVAL;
++	}
++
++	if (payload_words > goog_mbox->msg_buffer_words) {
++		dev_err(dev, "%pOFP: Payload too big: %u > %u\n",
++			goog_mbox->np, payload_words, goog_mbox->msg_buffer_words);
++		return -EINVAL;
++	}
++
++	/*
++	 * In non-queue mode, allow the caller to send any amount of data.
++	 * In queue mode the amount needs to be pre-specified so we know
++	 * how many slots are available in our message buffer.
++	 */
++	if (queue_mode && payload_words != goog_mbox->tx_payload_words) {
++		dev_err(dev, "%pOFP: Payload size mismatch: %u vs %u\n",
++			goog_mbox->np, payload_words, goog_mbox->tx_payload_words);
++		return -EINVAL;
++	}
++
++	/*
++	 * Serialize across all channels of this mailbox so two concurrent
++	 * sends on different channels cannot interleave their payload writes
++	 * and ring SET_HOST_IRQ before an earlier slot has finished being
++	 * written.
++	 */
++	guard(spinlock_irqsave)(&goog_mbox->lock);
++
++	if (!test_bit(chan_idx, goog_mbox->active_chan_mask))
++		return -ESHUTDOWN;
++
++	if (queue_mode) {
++		if (goog_mbox->init_in_flight) {
++			dev_err(dev, "%pOFP: Cannot send while init msg is in flight\n",
++				goog_mbox->np);
++			return -EBUSY;
++		}
++		if (is_init && goog_mbox->outstanding_msgs) {
++			dev_err(dev, "%pOFP: Cannot send init with %u msgs in flight\n",
++				goog_mbox->np, goog_mbox->outstanding_msgs);
++			return -EBUSY;
++		}
++		if (goog_mbox->outstanding_msgs >= goog_mbox->num_chans)
++			return -EBUSY;
++
++		if (is_init)
++			goog_mbox->tx_idx = 0;
++
++		tx_idx = goog_mbox->tx_idx;
++		trace_goog_mba_send_data_q(goog_mbox, payload, payload_words);
++	} else {
++		tx_idx = 0;
++		trace_goog_mba_send_data_nq(goog_mbox, payload, payload_words);
++	}
++
++	for (i = 0; i < payload_words; i++)
++		writel(payload[i], goog_mbox->iomem + MSG_OFFSET(tx_idx + i));
++
++	/*
++	 * We need to be careful on how we deal with `outstanding_msgs`.
++	 * The hardware will give us an interrupt every time it transfers
++	 * a message, but if it transfers two messages before our interrupt
++	 * handler fires then we'll still only get one interrupt. We have
++	 * to look at the difference between the hardware's idea of
++	 * `outstanding_msgs` and ours to figure out how many messages were
++	 * actually transferred.
++	 *
++	 * We also keep a local FIFO (`tx_fifo`) mapping each outstanding
++	 * message slot to the `struct mbox_chan` it was submitted on so the
++	 * interrupt handler can complete the corresponding channels in order.
++	 */
++	if (queue_mode) {
++		if (is_init)
++			goog_mbox->init_in_flight = true;
++		else
++			goog_mbox->tx_idx = (goog_mbox->tx_idx + payload_words) %
++					    goog_mbox->msg_buffer_words;
++
++		goog_mbox->tx_fifo[goog_mbox->tx_fifo_wr_idx] = chan;
++		goog_mbox->tx_fifo_wr_idx = (goog_mbox->tx_fifo_wr_idx + 1) %
++					    goog_mbox->num_chans;
++		goog_mbox->outstanding_msgs++;
++	}
++
++	writel(SET_HOST_IRQ, goog_mbox->iomem + CLIENT_IRQ_TRIG_OFFSET);
++
++	return 0;
++}
++
++/**
++ * goog_mba_startup() - Mailbox op for startup.
++ * @chan: The Linux mbox_chan structure associated with the mailbox.
++ *
++ * Return: 0 for OK; negative error code if problems.
++ */
++static int goog_mba_startup(struct mbox_chan *chan)
++{
++	struct goog_mbox_info *goog_mbox = chan->con_priv;
++	unsigned int chan_idx = chan - goog_mbox->chans;
++
++	guard(mutex)(&goog_mbox->startup_lock);
++
++	if (goog_mbox->active_chans == 0) {
++		/*
++		 * Because the Linux IRQ is still disabled and no channels are
++		 * active, queue state can be verified and reset locklessly.
++		 */
++		if (goog_mbox->queue_mode) {
++			if (goog_mbox->tx_payload_words) {
++				u32 outstanding = readl(goog_mbox->iomem +
++							CLIENT_OUTSTANDING_MSG);
++
++				if (outstanding) {
++					dev_err(goog_mbox->mba->dev,
++						"%pOFP: %u TX msgs still outstanding on startup\n",
++						goog_mbox->np, outstanding);
++					return -EBUSY;
++				}
++
++				memset(goog_mbox->tx_fifo, 0,
++				       goog_mbox->num_chans * sizeof(*goog_mbox->tx_fifo));
++				goog_mbox->tx_idx = 0;
++				goog_mbox->tx_fifo_rd_idx = 0;
++				goog_mbox->tx_fifo_wr_idx = 0;
++				goog_mbox->outstanding_msgs = 0;
++				goog_mbox->init_in_flight = false;
++			} else {
++				/*
++				 * Start a new RX session at slot 0 so a
++				 * rebinding client sees the remote's reset/init
++				 * message (written at slot 0) instead of
++				 * reading a stale prior slot.
++				 */
++				goog_mbox->rx_idx = 0;
++			}
++		}
++
++		/*
++		 * Clear any stale ACK interrupt from a previous session
++		 * without touching MSG_INT (so pending RX messages are not
++		 * lost), then enable HW IRQ generation.
++		 */
++		if (goog_mbox->irq_status_mask & CLIENT_IRQ_STATUS_ACK_INT)
++			writel(CLIENT_IRQ_STATUS_ACK_INT,
++			       goog_mbox->iomem + CLIENT_IRQ_STATUS_OFFSET);
++		writel(goog_mbox->irq_config,
++		       goog_mbox->iomem + CLIENT_IRQ_CONFIG_OFFSET);
++	}
++
++	scoped_guard(spinlock_irqsave, &goog_mbox->lock)
++		__set_bit(chan_idx, goog_mbox->active_chan_mask);
++
++	if (goog_mbox->active_chans++ == 0)
++		enable_irq(goog_mbox->irq);
++
++	return 0;
++}
++
++/**
++ * goog_mba_shutdown() - Mailbox op for shutdown.
++ * @chan: The Linux mbox_chan structure associated with the mailbox.
++ */
++static void goog_mba_shutdown(struct mbox_chan *chan)
++{
++	struct goog_mbox_info *goog_mbox = chan->con_priv;
++	bool is_tx_queue = goog_mbox->queue_mode && goog_mbox->tx_payload_words;
++	unsigned int chan_idx = chan - goog_mbox->chans;
++
++	guard(mutex)(&goog_mbox->startup_lock);
++
++	scoped_guard(spinlock_irqsave, &goog_mbox->lock) {
++		__clear_bit(chan_idx, goog_mbox->active_chan_mask);
++
++		if (is_tx_queue) {
++			unsigned int i;
++
++			for (i = 0; i < goog_mbox->outstanding_msgs; i++) {
++				unsigned int idx = (goog_mbox->tx_fifo_rd_idx + i) %
++						   goog_mbox->num_chans;
++
++				if (goog_mbox->tx_fifo[idx] == chan)
++					goog_mbox->tx_fifo[idx] = NULL;
++			}
++		}
++	}
++
++	if (--goog_mbox->active_chans == 0) {
++		disable_irq(goog_mbox->irq);
++		writel(0x0, goog_mbox->iomem + CLIENT_IRQ_CONFIG_OFFSET);
++
++		if (is_tx_queue) {
++			u32 outstanding;
++			int ret;
++
++			/*
++			 * Wait for in-flight TX messages to be consumed by the
++			 * host so a subsequent startup sees an empty hardware
++			 * queue.
++			 */
++			ret = readl_poll_timeout(goog_mbox->iomem + CLIENT_OUTSTANDING_MSG,
++						 outstanding, !outstanding,
++						 TX_SHUTDOWN_POLL_US,
++						 TX_SHUTDOWN_TIMEOUT_US);
++			if (ret)
++				dev_warn(goog_mbox->mba->dev,
++					 "%pOFP: %u TX msgs still outstanding on shutdown\n",
++					 goog_mbox->np, outstanding);
++		}
++	} else if (is_tx_queue) {
++		synchronize_irq(goog_mbox->irq);
++	}
++}
++
++static const struct mbox_chan_ops goog_mba_chan_ops = {
++	.send_data = goog_mba_send_data,
++	.startup = goog_mba_startup,
++	.shutdown = goog_mba_shutdown,
++};
++
++/**
++ * goog_mba_fw_xlate() - Translate fwnode reference args to an unbound channel.
++ * @mbox: The mailbox controller.
++ * @sp: The fwnode reference arguments.
++ *
++ * Return: The next free mbox_chan, or an ERR_PTR() on failure.
++ */
++static struct mbox_chan *goog_mba_fw_xlate(struct mbox_controller *mbox,
++					   const struct fwnode_reference_args *sp)
++{
++	int i;
++
++	if (sp->nargs)
++		return ERR_PTR(-EINVAL);
++
++	/*
++	 * In TX queue mode, each hardware queue slot is exposed as a virtual
++	 * channel while the DT binding uses #mbox-cells = <0>. Return the next
++	 * unclaimed channel so clients can request all queue slots.
++	 */
++	for (i = 0; i < mbox->num_chans; i++) {
++		if (!mbox->chans[i].cl)
++			return &mbox->chans[i];
++	}
++
++	return ERR_PTR(-EBUSY);
++}
++
++/**
++ * goog_mba_get_msg_buf_words() - Return # msg buffer words in HW for this mailbox.
++ * @mba: The mailbox array info.
++ * @np: The device tree node associated with this mailbox.
++ * @words: Output parameter for the number of 32-bit words in the hardware
++ *	   message buffer.
++ *
++ * Return: 0 on success, or a negative error code (already logged).
++ */
++static int goog_mba_get_msg_buf_words(struct goog_mba_info *mba,
++				      struct device_node *np,
++				      unsigned int *words)
++{
++	struct device *dev = mba->dev;
++	unsigned int index;
++	u32 reg_offset;
++
++	/*
++	 * Each mailbox's untranslated reg offset within the client region
++	 * mapped by `ranges` is spaced by CLIENT_REG_STRIDE (4 KiB), giving
++	 * its index in the global registers.
++	 */
++	if (of_n_addr_cells(np) != 1 ||
++	    of_property_read_u32_index(np, "reg", 0, &reg_offset))
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOFP: Failed to read reg offset\n", np);
++
++	if (reg_offset % CLIENT_REG_STRIDE)
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOFP: Unaligned reg offset: %#x\n",
++				     np, reg_offset);
++
++	index = reg_offset / CLIENT_REG_STRIDE;
++	if (mba->global_size < GLOBAL_NUM_MSG_REG_BASE ||
++	    index >= (mba->global_size - GLOBAL_NUM_MSG_REG_BASE) / sizeof(u32))
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOFP: Mailbox index %u out of global register range\n",
++				     np, index);
++
++	*words = readl(mba->global_iomem + GLOBAL_NUM_MSG_REG_OFFSET(index));
++	if (*words > GOOG_MBA_MAX_MSG_WORDS)
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOFP: Hardware reported invalid buffer size: %u\n",
++				     np, *words);
++
++	return 0;
++}
++
++/**
++ * of_node_put_void() - of_node_put() for passing to devm_add_action_or_reset().
++ * @data: Our struct device_node pointer.
++ */
++static void of_node_put_void(void *data)
++{
++	of_node_put(data);
++}
++
++/**
++ * goog_mba_mbox_init() - Initialize one single mailbox.
++ * @mba: The array containing this mailbox.
++ * @np: The device tree node associated with this mailbox.
++ *
++ * Return: 0 or a negative error code. Errors other than -ENOMEM have already
++ *	   been logged.
++ */
++static int goog_mba_mbox_init(struct goog_mba_info *mba, struct device_node *np)
++{
++	struct device *dev = mba->dev;
++	struct goog_mbox_info *goog_mbox;
++	struct mbox_controller *mbox;
++	unsigned int msg_buffer_words;
++	unsigned int num_chans = 1;
++	u32 tx_payload_words = 0;
++	u32 rx_payload_words = 0;
++	resource_size_t iomem_size;
++	void __iomem *iomem;
++	unsigned int i;
++	bool queue_mode;
++	int ret;
++
++	iomem = devm_of_iomap(dev, np, 0, &iomem_size);
++	if (IS_ERR(iomem))
++		return dev_err_probe(dev, PTR_ERR(iomem),
++				     "%pOFP: Failed to map memory\n", np);
++
++	queue_mode = of_property_read_bool(np, "google,mba-queue-mode");
++	of_property_read_u32(np, "google,rx-payload-words", &rx_payload_words);
++	of_property_read_u32(np, "google,tx-payload-words", &tx_payload_words);
++
++	ret = goog_mba_get_msg_buf_words(mba, np, &msg_buffer_words);
++	if (ret)
++		return ret;
++
++	if (iomem_size < MSG_OFFSET(msg_buffer_words))
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOFP: Register window too small: %llu < %zu\n",
++				     np, (unsigned long long)iomem_size,
++				     MSG_OFFSET(msg_buffer_words));
++
++	if (queue_mode && !msg_buffer_words)
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOFP: Queue mode requires non-zero buffer\n", np);
++
++	if (tx_payload_words && !queue_mode)
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOFP: Don't specify TX payload (%u) unless queue-mode\n",
++				     np, tx_payload_words);
++
++	/*
++	 * HW can handle full duplex but there is no current scheme for dividing
++	 * up the message buffer between TX and RX portions. Non-queue mode
++	 * could work half-duplex, but that doesn't make sense in queue mode.
++	 * Thus queue mode requires either RX or TX payload words, not both.
++	 */
++	if (queue_mode && ((!rx_payload_words && !tx_payload_words) ||
++			   (rx_payload_words && tx_payload_words)))
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOFP: Queue mode requires either RX or TX payload words\n",
++				     np);
++
++	if (msg_buffer_words < rx_payload_words)
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOFP: Buffer (%u) < RX Payload (%u)\n",
++				     np, msg_buffer_words, rx_payload_words);
++	if (queue_mode && rx_payload_words && msg_buffer_words % rx_payload_words != 0)
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOFP: Queue buffer (%u) must be multiple of RX payload (%u)\n",
++				     np, msg_buffer_words, rx_payload_words);
++
++	if (tx_payload_words && msg_buffer_words % tx_payload_words != 0)
++		return dev_err_probe(dev, -EINVAL,
++				     "%pOFP: Queue buffer (%u) must be multiple of TX payload (%u)\n",
++				     np, msg_buffer_words, tx_payload_words);
++
++	if (tx_payload_words)
++		num_chans = msg_buffer_words / tx_payload_words;
++
++	goog_mbox = devm_kzalloc(dev, struct_size(goog_mbox, chans, num_chans), GFP_KERNEL);
++	if (!goog_mbox)
++		return -ENOMEM;
++
++	goog_mbox->num_chans = num_chans;
++	goog_mbox->mba = mba;
++	goog_mbox->iomem = iomem;
++	goog_mbox->queue_mode = queue_mode;
++	goog_mbox->rx_payload_words = rx_payload_words;
++	goog_mbox->tx_payload_words = tx_payload_words;
++	goog_mbox->msg_buffer_words = msg_buffer_words;
++
++	if (queue_mode && tx_payload_words) {
++		goog_mbox->irq_config = ENABLE_HOST_AUTO_ACK | CLIENT_IRQ_MASK_ACK_INT;
++		goog_mbox->irq_status_mask = CLIENT_IRQ_STATUS_ACK_INT;
++	} else if (queue_mode && rx_payload_words) {
++		goog_mbox->irq_config = CLIENT_IRQ_MASK_MSG_INT;
++		goog_mbox->irq_status_mask = CLIENT_IRQ_STATUS_MSG_INT;
++	} else {
++		goog_mbox->irq_config = ENABLE_HOST_AUTO_ACK |
++					CLIENT_IRQ_MASK_MSG_INT |
++					CLIENT_IRQ_MASK_ACK_INT;
++		goog_mbox->irq_status_mask = CLIENT_IRQ_STATUS_MSG_INT |
++					     CLIENT_IRQ_STATUS_ACK_INT;
++	}
++
++	of_node_get(np);
++	ret = devm_add_action_or_reset(dev, of_node_put_void, np);
++	if (ret)
++		return ret;
++	goog_mbox->np = np;
++
++	if (rx_payload_words) {
++		goog_mbox->rx_buffer = devm_kcalloc(dev, rx_payload_words,
++						    sizeof(*goog_mbox->rx_buffer), GFP_KERNEL);
++		if (!goog_mbox->rx_buffer)
++			return -ENOMEM;
++	}
++
++	mbox = &goog_mbox->mbox;
++	if (queue_mode && tx_payload_words) {
++		goog_mbox->tx_fifo = devm_kcalloc(dev, num_chans, sizeof(*goog_mbox->tx_fifo),
++						  GFP_KERNEL);
++		if (!goog_mbox->tx_fifo)
++			return -ENOMEM;
++
++		goog_mbox->tx_done_chans = devm_kcalloc(dev, num_chans,
++							sizeof(*goog_mbox->tx_done_chans),
++							GFP_KERNEL);
++		if (!goog_mbox->tx_done_chans)
++			return -ENOMEM;
++
++		mbox->fw_xlate = goog_mba_fw_xlate;
++	}
++
++	mbox->fwnode = of_fwnode_handle(np);
++	mbox->dev = dev;
++	mbox->ops = &goog_mba_chan_ops;
++	mbox->chans = goog_mbox->chans;
++	mbox->num_chans = num_chans;
++	mbox->txdone_irq = true;
++	spin_lock_init(&goog_mbox->lock);
++	ret = devm_mutex_init(dev, &goog_mbox->startup_lock);
++	if (ret)
++		return ret;
++
++	for (i = 0; i < num_chans; i++)
++		goog_mbox->chans[i].con_priv = goog_mbox;
++
++	/* Start with all interrupts disabled and cleared */
++	writel(0x0, goog_mbox->iomem + CLIENT_IRQ_CONFIG_OFFSET);
++	writel(CLIENT_IRQ_STATUS_MSG_INT | CLIENT_IRQ_STATUS_ACK_INT,
++	       goog_mbox->iomem + CLIENT_IRQ_STATUS_OFFSET);
++
++	goog_mbox->irq = of_irq_get(np, 0);
++	if (goog_mbox->irq <= 0) {
++		if (goog_mbox->irq == 0)
++			goog_mbox->irq = -EINVAL;
++		return dev_err_probe(dev, goog_mbox->irq, "%pOFP: Failed to get IRQ\n", np);
++	}
++	ret = devm_request_irq(dev, goog_mbox->irq, goog_mba_isr,
++			       IRQF_NO_SUSPEND | IRQF_NO_AUTOEN,
++			       NULL, goog_mbox);
++	if (ret)
++		return dev_err_probe(dev, ret, "%pOFP: Failed to request interrupt\n", np);
++
++	ret = devm_mbox_controller_register(dev, mbox);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "%pOFP: Failed to register mailbox controller\n", np);
++
++	return 0;
++}
++
++/**
++ * goog_mba_probe() - MBA probe routine.
++ * @pdev: Our platform device.
++ *
++ * Return: 0 or a negative error code.
++ */
++static int goog_mba_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct goog_mba_info *mba;
++	struct resource *global_res;
++	int ret;
++
++	mba = devm_kzalloc(dev, sizeof(*mba), GFP_KERNEL);
++	if (!mba)
++		return -ENOMEM;
++	mba->dev = dev;
++
++	/*
++	 * The first memory range is the memory range that the other side
++	 * of the mailbox uses. The second memory range is the shared/global
++	 * range.
++	 */
++	mba->global_iomem = devm_platform_get_and_ioremap_resource(pdev, 1, &global_res);
++	if (IS_ERR(mba->global_iomem))
++		return dev_err_probe(dev, PTR_ERR(mba->global_iomem),
++				     "Failed to iomap global region\n");
++	mba->global_size = resource_size(global_res);
++
++	for_each_available_child_of_node_scoped(dev->of_node, child_np) {
++		ret = goog_mba_mbox_init(mba, child_np);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++static const struct of_device_id goog_mba_match[] = {
++	{ .compatible = "google,lga-mailbox-array" },
++	{ /* Sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, goog_mba_match);
++
++static struct platform_driver goog_mba_driver = {
++	.driver = {
++		.name = "goog-mba",
++		.of_match_table = goog_mba_match,
++	},
++	.probe = goog_mba_probe,
++};
++
++module_platform_driver(goog_mba_driver);
++
++MODULE_DESCRIPTION("Google MailBox Array (MBA) Driver");
++MODULE_AUTHOR("Douglas Anderson <dianders@chromium.org>");
++MODULE_LICENSE("GPL");
+diff --git a/include/linux/mailbox/goog-mba-message.h b/include/linux/mailbox/goog-mba-message.h
+new file mode 100644
+index 000000000000..2a8438280ae0
+--- /dev/null
++++ b/include/linux/mailbox/goog-mba-message.h
+@@ -0,0 +1,65 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Google MailBox Array (MBA) Mailbox Message
++ *
++ * Copyright (c) 2025 Google LLC
++ */
++
++#ifndef _LINUX_MAILBOX_GOOG_MBA_MESSAGE_H_
++#define _LINUX_MAILBOX_GOOG_MBA_MESSAGE_H_
++
++#include <linux/types.h>
++
++/**
++ * struct goog_mba_tx_msg - Transmit message passed to mbox_send_message()
++ *
++ * Passed as the @mssg pointer to mbox_send_message() for a goog-mba mailbox.
++ * Clients sending a 0-word doorbell-only message may pass NULL instead.
++ */
++struct goog_mba_tx_msg {
++	/** @payload: The contents of the message to send. */
++	const u32 *payload;
++
++	/** @payload_words: The number of 32-bit words in the payload. */
++	u16 payload_words;
++
++	/**
++	 * @init: Send as a queue initialization message.
++	 *
++	 * Tell the mailbox driver that this is a special "initialize"
++	 * message for a queue-based mailbox. The driver writes the message
++	 * at the start of the queue (index 0) and leaves the queue index at
++	 * 0 afterward so the next regular message also starts at index 0.
++	 * Callers must ensure no other TX messages are in flight when sending
++	 * an init message and must wait for its TX completion before sending
++	 * regular messages.
++	 */
++	bool init;
++};
++
++/**
++ * struct goog_mba_rx_msg - Receive message passed to client rx_callback()
++ *
++ * Passed as the @mssg pointer to the client's rx_callback() when a message
++ * is received on a goog-mba mailbox.
++ */
++struct goog_mba_rx_msg {
++	/** @payload: The contents of the message received. */
++	const u32 *payload;
++
++	/** @payload_words: The number of 32-bit words in the payload. */
++	u16 payload_words;
++
++	/**
++	 * @reset_queue: Reset the RX queue index to 0 after this message.
++	 *
++	 * Initialized to false by the mailbox driver before invoking
++	 * rx_callback(). For a queue-based mailbox, the client may set this
++	 * to true if the received message indicates that the remote side
++	 * reset its queue without advancing its queue index, telling the
++	 * driver to reset its RX index to 0 instead of advancing it.
++	 */
++	bool reset_queue;
++};
++
++#endif /* _LINUX_MAILBOX_GOOG_MBA_MESSAGE_H_ */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
