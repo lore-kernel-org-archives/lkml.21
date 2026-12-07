@@ -1,82 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646923;
-	b=CmETjNtkKBjGgyVMdTDb2OMbJG0jcSxCgARt++vxutISqskTq21og15p0nfEpHT1Om4S
-	 qz7SrQCskr5iXHJNstFs95uzVAhBkyxc6rBE6B8ft4Ht0xho4G1HsCJH2+0riG9uh4YCx
-	 4d7VW3LG50TZTuiScYUFwcupzvYkBcEsuuuMqZnlMSMQn6/Tugh3uUdy2EyXrYQgLr1uU
-	 03X1K9VQDy+1thpyKBFD403jqtZVwRc0roMsXUsw+unp8h26K7MQo4s2DOas61JOcBVdm
-	 HqblpPf7x21fvhKND35Y1IFm/MytkReVoKAF8dwCe9kekfsx7hpjJUvKW3CMrThFk3A==
+	t=1796646927;
+	b=4S4VvL0LvfS4oS2PXpLDCRmDENm1xbGiv3fHrC6Pi4twa3TLNheWWbeeNDGKIbTmrd+/
+	 loQqab6DIccv2ZZcIc3IUancOrWrm5JiC5Llm+4dmSqd8pK3u2PQ5rW5cIfYZ7VUrmj4f
+	 gLxfGNfSaOlSBycFG0dNEt6uIRarZm712bk/eGZObgw/G4jLWjOX99jazWRwFMB0buwdj
+	 R6xNvRgQDJFuCwDsCdnHHxOYWnBzdAqDhYaq3xEnJzNbxXGJztFvhVRLOLzYePGcgBYf/
+	 e1NHiVI7TTMtEfvlhKTQk54Y2KP4hUg/tdjk6uJ+9uaahU1z+Vf/ICCGxuzhY80nymw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646927;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hBFj89AhSjzBYTyNYx5/hqJCIB+aUuR5rAY1nTXxBLg=;
-	b=JEHXQmfJVML16bRbslZzldlrBIJTrRBlsM8mzrszTvw8TKKwVCHJq69/cN/mrmZ8oeDn
-	 uqdyT+wGAlFpEbYRI5yekcNRaWNLZzRce37RAdc+GTz2QH1DnLqcQmY+W4Q1oN1Y/Dre9
-	 PmUYlXrv5mTsQIovxWTYs2tp3s9Vi6B8Ns07zR2qYta4z1+hhu5b6sJ3zYaqh5ti+tho+
-	 J7Pa0AYadHMvPcuOn1PKNqxethVojt5cjd2hwiSwZXlNaT55nSF3dB6oMkJTvukNoJeNP
-	 XNIrpjcibP+hMaDlvGnqmzbyl0Mjrk0ZXrCGsSkmC6ksXFtG/EfutZXul2lL1uWcjnQ==
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=O35N3vumZweXNJhuj68R1nlyU8GnH+2TWu0RCqQdays=;
+	b=M+tNoOerjLCpmOA+z8AchMsoWmTUIIUrp8bnuj5Y0Bqu8C7CHdq2b6qJv64iygoZuM8E
+	 yzu662/0VscVvrYKgPgktjPeXpi4MEC/OV4IR3i9Q+hCxSghAFEy1oBu2/umh5eFoziTl
+	 x18C97gavRfbuCyJD8A5SonNJCb806k2EynCSsuJs+yVwAUSNoDBsY3eg1lTAvokX0Niq
+	 IJib8e9p100lZsynWyEHiZMqoiQyPLtSjci7wDYsNorSNqbDou3Bo3d4hTmxkNN694Sqa
+	 sV9xheQGYHlZxKMm6o7RTtbAxeixcL3EUrY75lIYqhKVy7v/jXd3jHkpXaS8id2IDGA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4gLTj4H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUwLSiQ8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F214606A695;
-	Mon,  7 Dec 2026 12:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674EB606A31D;
+	Mon,  7 Dec 2026 12:35:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4gLTj4H
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUwLSiQ8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796646922;
-	b=tIuR1B/JZvA8S/udvyF3nY71ubVTpn5358AeqSbct+9nFnd3fskRRJSg+mt5ncYdXzUc
-	 ZiJoHhkl6vqcjDco0vGBqV7WVGvCOfMEMNVeSeRsg3XUnl9cD+ps4ue+nQEjrMIhIbdqa
-	 ToEKF+CSPiQJUULvQvDGMvse/cO1oPzvw6MyWwlOrqNZQOLDAE/iSuD56UIDDpYHo6hsz
-	 wRAsh93AJldsv1dqyo0tBF+A7o7JweTxxDLai/WzuvvK5FlwiW5ymyEKxtDtuu66mTkQi
-	 IZYzsaCwv36rnRRJGDiTINSGphO+TWc9/ruFWW54HbqBCGOzYIKxI9HYnCTyJlOILsA==
+	t=1796646927;
+	b=QCzvNZnjOpL5JktATZhlf1xm1F3J6OSX4A4PIcx9Jqqpwo0jqo61dE3BU6VFx+1ipxKS
+	 ajEUZcdnXtnx9NxUI4ZXAM4SoMGOrHf3aGoixb6xXQpcaITDbZxEskOV8LLOLcb2oUqO6
+	 a+V6LuxuLAWPwzzG/KXtWUDTbsxTEi81FsHW0fDSLYra03T27Yl/jN/E3Pplj27aavJHi
+	 0D3z4FM4AhIa4vcjxsL96zP+M+PBDBkCBCYC78jXitO+VLTI8F0mz3Vu8SBh84/OwmeoM
+	 EaA0lFYRwl9eHxKuGRNkb86w9Q8IIcjd/1JsvSrtv5z4nNFSiVwg6006mNLvcd0X2OA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796646922;
+	c=relaxed/relaxed; t=1796646927;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hBFj89AhSjzBYTyNYx5/hqJCIB+aUuR5rAY1nTXxBLg=;
-	b=FUsgCq6jPwRw0Kv/yKZlbYMQy7HcVuN3aFMh0+9ePoH9FeUzJpMsjd25JdM3R8vwzjwK
-	 AjVELqs8G9bZ6fEsq067aIryxe4YuM06uQJweHAugYnYb/idSFeGIm3pjKnPbffgVcAZH
-	 iTEg7w4ltIgghJKz4dxdCusnHTkXiJSmYIdP7Ctq0RA0xjJnfg76SfKCiY3mpbDO77Ekq
-	 Zqrbg0sGwZXKftSTWPlDmysg3ADHuig+sI0YsCzJOBLLsf35iWtzCpPoyZjoJwm8LPBBF
-	 /4Zq1vh+fDMh/3A+K4TcJ5Q06yvY6HhwQGFGer/HtBTHg0uHt3NLOQyo4AGGLeoe7iw==
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=O35N3vumZweXNJhuj68R1nlyU8GnH+2TWu0RCqQdays=;
+	b=bXUCgo59/IDgL/ZO89xiJyboHgvxrzX4FwBot5Ccxzg2tMFHJfGLHmcY+pu+pNAccCVz
+	 +fa2UtqfPv9VXVKNKpde/G0IHeWtNQHPiwmBoIxevS6MM/6c8tFU+Uqm/IMzRYC0gHGIo
+	 ZJRkYcKM5736a2z4aWAoAKXEOxwYHcpX6hnRz7RJIibD4IiFpKbmPc1/Bhd4EXItnj8yS
+	 4KSGbtUuJ9zF2ABObKRs8tl//B1CezWs9Do+Pzie7BC2M82BnzjR4DkoVcp32MowMsl2u
+	 2duiUe8538EX0/rEhYd8enthy2UAgyFHSnV8oBhZaWd+yc6cYP2Lo1UmKpK2lraZBYw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AF5AC1F00A18;
-	Mon,  7 Dec 2026 12:35:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9B88E1F00A2D;
+	Mon,  7 Dec 2026 12:35:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646922;
-	bh=hBFj89AhSjzBYTyNYx5/hqJCIB+aUuR5rAY1nTXxBLg=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=D4gLTj4HweCo0a4L9jUonGsiGqBfOSt6KbWldEXHAfwwyi+NJ0nTxjvu27l3ZyLbx
-	 jEz0QeO9ktALlbtd3xYn+PFqd0IuK/ZDs74XSjNc4MDFnyxwiE15Kt+xCMbP+kNuil
-	 ISPfwHcZ4mIdMdxu1wuqSruT1fo83SHERGORLRJ+mYH9orAgA1KI37Ye3B/DsIWcHi
-	 fE7aW/TEyMasonOlKH8TxEwDQlpMsj8xTUYIn9jvJIyr1n8dc6EzuWqBzqN5ErzWT4
-	 +DxhQ9WeLQAmshyzrkxjzsM+Tqf43ncNZ0uGJNZK6iI+4j/0lMj75FmILlswqqLLbn
-	 tZF70FrLYghhQ==
+	s=k20260515; t=1796646927;
+	bh=O35N3vumZweXNJhuj68R1nlyU8GnH+2TWu0RCqQdays=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=ZUwLSiQ8nNersklwDZR730xWnOEDA0vwd/M10A5R/8LYDQK5BsXpGHZlG+CRJPo2b
+	 x1YR+OAXhKyU3jIhbxqR4oOkn5DIzcebKGxsFcUdaUZRBUSFmO/nbOa9uaS61zCItD
+	 gWa8lWmeJ5/gSP0zfOb/4gAIMypzpqqNnV4ojfk0/MCk9QkPxF1x6NrEwtbCvkd50n
+	 4c2PBNbdOXsbbPD8dXj/twGg8RElPF1Nw8XqxGp6/jNIgGmRH8+ZRBicZ/c6FqFiZM
+	 ijjuGwj+vEzCXmqCEj6VqwLmmZMyI3sZhGE/p4icmPxeDj0GDCYe0K7/DZKnA88wr+
+	 WYAvswPXqXQyA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 429C250BE4;
-	Mon,  7 Dec 2026 12:35:17 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2EFAB50CE7;
+	Mon,  7 Dec 2026 12:35:21 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+To: David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>
+Cc: Gurchetan Singh <gurchetansingh@chromium.org>, 
+ Chia-I Wu <olvaffe@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org
-Subject: [PATCH v2] ALSA: serial-u16550: shut down buffer_timer on teardown
-Date: Mon, 07 Dec 2026 20:35:16 +0800
-Message-ID: <20261207123516.506-1-luob87709@gmail.com>
+Subject: [PATCH v2 1/2] drm/virtio: fix teardown ordering of workqueues and
+ device reset
+Date: Mon, 07 Dec 2026 20:35:20 +0800
+Message-ID: <20261207123519.523-2-luob87709@gmail.com>
+In-Reply-To: <20261207123519.523-1-luob87709@gmail.com>
+References: <20261207123519.523-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -89,11 +98,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646916; l=5236;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646919; l=8696;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=F//1SBQALw9AE1Z+ecINULvK4hbRFzgSmz5ZH/IazAc=;
- b=IdweuEUn/LJK3DIkew7oXhf1eyGTK6KFybW6L+92y4Y+SvaCMPSiImncAUNpnytqTiXtk5WzN
- xDdoJjyZr0VCdK50pv2F0JzznmhadN0K6wygxOjkteFfrVREihbMsMv
+ bh=gXVY97OU05NS/lQT8eM95afXLtrVy1weQpLgFt2DDZ4=;
+ b=+5DfsMv+oBLWHXMNpukPyN0kgXgMrdOOn9vKmYX1lcnEUNM5sBEirdisJZE2GsWz7Gs2wcmpX
+ qrzZ3Vdzok8CRIFlba9kauyvpUuk6lk6ngkKzJS/HuZJ4Y8BsLN6kds
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -103,123 +112,214 @@ Reply-To: luob87709@gmail.com
 
 From: Bin Luo <luob87709@gmail.com>
 
-In polling mode (uart->irq < 0), snd_uart16550_write_buffer() and
-snd_uart16550_io_loop() arm uart->buffer_timer to periodically drain
-buffered MIDI bytes into the UART FIFO.  However, the driver never
-synchronously shuts down uart->buffer_timer on teardown, and
-snd_uart16550_buffer_timer() does not check whether any substream is
-still open:
+In virtio_gpu_deinit(), obj_free_work, ctrlq.dequeue_work,
+cursorq.dequeue_work, and config_changed_work are flushed before
+virtio_reset_device() disables device interrupts.  While the device is
+still active, completion interrupts can re-queue ctrlq/cursorq dequeue
+workers after flush_work() returns, allowing
+virtio_gpu_dequeue_ctrl_func() to access vgdev->ctrlq.vq after
+del_vqs() has freed it:
 
-1. snd_uart16550_do_close() runs while holding uart->open_lock and only
-   calls non-synchronous timer_delete(&uart->buffer_timer).  If
-   snd_uart16550_buffer_timer() is already executing on another CPU and
-   waiting on uart->open_lock, it acquires the lock after do_close()
-   returns, calls snd_uart16550_io_loop(uart) without checking the open
-   bits in uart->filemode, and can re-arm uart->buffer_timer if
-   uart->buff_in_count > 0.
+  BUG: KASAN: slab-use-after-free in virtqueue_disable_cb+0x218/0x260
+  Read of size 4 at addr ffff888006f4c648 by task kworker/3:1/54
+  Workqueue: events virtio_gpu_dequeue_ctrl_func
+  Call Trace:
+   virtqueue_disable_cb+0x218/0x260
+   virtio_gpu_dequeue_ctrl_func+0xc6/0xa80
+   process_one_work+0x8cf/0x19c0
 
-2. If snd_rawmidi_output_trigger() races with
-   snd_rawmidi_dev_disconnect(), SERIAL_MODE_OUTPUT_TRIGGERED (or
-   SERIAL_MODE_INPUT_TRIGGERED) can remain set when
-   snd_uart16550_output_close() (or snd_uart16550_input_close()) clears
-   only the OPEN bit, skipping snd_uart16550_do_close() and leaving
-   buffer_timer active while snd_card_free() frees uart->rmidi.
+  Freed by task 66:
+   kfree+0x308/0x530
+   vp_del_vq.isra.0+0x4d/0x170
+   vp_del_vqs+0x1a8/0x980
+   virtio_gpu_deinit+0x108/0x150
+   virtio_gpu_remove+0x145/0x190
 
-3. When the platform device is unbound or the module is unloaded,
-   devres releases the sound card, UART I/O region, and struct
-   snd_uart16550 without ever calling
-   timer_shutdown_sync(&uart->buffer_timer), leaving a pending or
-   running timer able to dereference freed uart->rmidi or uart memory
-   and released I/O ports.
+In addition, virtio_gpu_deinit() flushes obj_free_work before
+ctrlq.dequeue_work, even though virtio_gpu_dequeue_ctrl_func()
+schedules obj_free_work via virtio_gpu_array_put_free_delayed().  As a
+result, obj_free_work can still run after virtio_gpu_deinit() calls
+mutex_destroy(&vgdev->obj_restore_lock) or after drm_dev_put() frees
+vgdev:
 
-Fix this by checking SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_OUTPUT_OPEN
-under uart->open_lock in snd_uart16550_buffer_timer(), clearing the
-corresponding TRIGGERED bit on input/output close, and registering a
-devm action after snd_card_register() in snd_serial_probe() to call
-timer_shutdown_sync(&uart->buffer_timer).  Because devres executes
-actions in LIFO order, buffer_timer is permanently shut down before
-snd_card_register()'s trigger_card_free() frees uart->rmidi and before
-the IRQ, I/O port region, and uart object are released.
+  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xce4/0x24d0
+  Workqueue: events virtio_gpu_array_put_free_work
+  Call Trace:
+   virtio_gpu_free_object+0xbd/0x1d0
+   virtio_gpu_array_put_free.part.0+0xd6/0x130
+   virtio_gpu_array_put_free_work+0x106/0x1e0
 
-Tested in QEMU KVM (v7.4-rc4, KASAN + LOCKDEP + DEBUG_OBJECTS_TIMERS)
-against an emulated 16550A UART (port=0x2f8 irq=-1): 25 cycles of
-module load, /dev/snd/midiC0D0 polling writes, close, and module
-unload, plus 10 cycles of polling writes and sysfs driver unbind/bind,
-all completing with 0 KASAN, 0 ODEBUG, and 0 Lockdep warnings.
+Similarly, calling mutex_destroy(&vgdev->obj_restore_lock) in
+virtio_gpu_deinit() destroys the mutex while open DRM file descriptors
+can still hold GEM objects; closing the file descriptor later invokes
+virtio_gpu_free_object(), which locks vgdev->obj_restore_lock and calls
+virtio_gpu_notify().
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fix these teardown hazards by:
+- Permanently stopping config_changed_work with disable_work_sync()
+  before virtio_reset_device() in virtio_gpu_deinit() and
+  virtio_gpu_init()'s err_reset_device path (avoiding a 5-second
+  resp_wq stall and post-reset config space accesses), then resetting
+  the device before stopping ctrlq.dequeue_work and
+  cursorq.dequeue_work with disable_work_sync() and flushing
+  obj_free_work before virtio_gpu_reclaim_vbufs() and del_vqs().
+- In virtgpu_freeze(), flushing ctrlq.dequeue_work and obj_free_work
+  and draining ctrlq/cursorq before virtio_reset_device() (so
+  obj_free_work never submits detach/unref commands or waits on fences
+  against a reset device), then cancelling config_changed_work before
+  reset and cancelling ctrlq/cursorq dequeue workers after reset before
+  del_vqs().
+- Managing vgdev->obj_restore_lock with drmm_mutex_init() so it lives
+  until final DRM device release, and guarding virtio_gpu_notify() with
+  drm_dev_enter()/drm_dev_exit() while clearing pending_commands before
+  del_vqs().
+
+Reproduced on v7.4-rc4 in QEMU KVM with virtio-gpu-pci under concurrent
+TRANSFER_TO_HOST_2D traffic and PCI driver unbind/bind with KASAN,
+Lockdep, and DEBUG_OBJECTS enabled, and verified clean across headless,
+KMS/fbdev, and late-fd-close-after-unbind regression runs.
+
+Fixes: edde9fc58e26 ("drm/virtio: Add missing virtqueue reset")
+Fixes: f0c6cef7e717 ("drm/virtio: add worker for object release")
+Fixes: 54a970048296 ("drm/virtio: Add support for saving and restoring virtio_gpu_objects")
+Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
+Fixes: 377939b713ca ("drm/virtio: fail init on display-info timeout")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
 Changes in v2:
-- Register the devm timer_shutdown_sync() action after
-  snd_card_register() in snd_serial_probe() so LIFO devres teardown
-  shuts down buffer_timer before trigger_card_free() frees uart->rmidi.
-- Clear SERIAL_MODE_INPUT_TRIGGERED / SERIAL_MODE_OUTPUT_TRIGGERED in
-  snd_uart16550_input_close() / snd_uart16550_output_close().
-- Check (SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_OUTPUT_OPEN) directly in
-  snd_uart16550_buffer_timer().
+- Stop config_changed_work before virtio_reset_device() in
+  virtio_gpu_deinit() and virtio_gpu_init()'s err_reset_device path.
+- In virtgpu_freeze(), flush ctrlq.dequeue_work and obj_free_work and
+  drain ctrlq again before virtio_reset_device() instead of flushing
+  obj_free_work after device reset.
+- Add Fixes tags for 54a970048296, cad6a879a7fb, and 377939b713ca.
 
- sound/drivers/serial-u16550.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/virtio/virtgpu_drv.c | 21 +++++++++++++++++++--
+ drivers/gpu/drm/virtio/virtgpu_kms.c | 20 ++++++++++++++------
+ drivers/gpu/drm/virtio/virtgpu_vq.c  |  6 ++++++
+ 3 files changed, 39 insertions(+), 8 deletions(-)
 
-diff --git a/sound/drivers/serial-u16550.c b/sound/drivers/serial-u16550.c
-index 8f8bcbcdc879..ad60fa637d44 100644
---- a/sound/drivers/serial-u16550.c
-+++ b/sound/drivers/serial-u16550.c
-@@ -298,6 +298,8 @@ static void snd_uart16550_buffer_timer(struct timer_list *t)
- 	uart = timer_container_of(uart, t, buffer_timer);
- 	guard(spinlock_irqsave)(&uart->open_lock);
- 	snd_uart16550_del_timer(uart);
-+	if (!(uart->filemode & (SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_OUTPUT_OPEN)))
-+		return;
- 	snd_uart16550_io_loop(uart);
- }
+diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
+index 52c174f9bff7..e8e1be95c5e0 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_drv.c
++++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
+@@ -208,10 +208,24 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+ 	if (vgdev->hibernated)
+ 		virtio_gpu_object_unref_all(vgdev);
  
-@@ -509,7 +511,7 @@ static int snd_uart16550_input_close(struct snd_rawmidi_substream *substream)
- 	struct snd_uart16550 *uart = substream->rmidi->private_data;
+-	flush_work(&vgdev->obj_free_work);
++	flush_work(&vgdev->config_changed_work);
+ 	flush_work(&vgdev->ctrlq.dequeue_work);
+ 	flush_work(&vgdev->cursorq.dequeue_work);
+-	flush_work(&vgdev->config_changed_work);
++	flush_work(&vgdev->obj_free_work);
++
++	error = virtio_gpu_wait_queue(&vgdev->ctrlq, vgdev->ctrlq.vq->num_max);
++	if (error) {
++		DRM_ERROR("ctrlq wait failed: %d\n", error);
++		goto err_resume;
++	}
++
++	/*
++	 * In-flight ctrlq completions during the wait above can queue
++	 * obj_free_work, which may submit detach/unref commands to ctrlq.
++	 * Flush them and drain ctrlq again before resetting the device.
++	 */
++	flush_work(&vgdev->ctrlq.dequeue_work);
++	flush_work(&vgdev->obj_free_work);
  
- 	guard(spinlock_irqsave)(&uart->open_lock);
--	uart->filemode &= ~SERIAL_MODE_INPUT_OPEN;
-+	uart->filemode &= ~(SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_INPUT_TRIGGERED);
- 	uart->midi_input[substream->number] = NULL;
- 	if (uart->filemode == SERIAL_MODE_NOT_OPENED)
- 		snd_uart16550_do_close(uart);
-@@ -545,7 +547,7 @@ static int snd_uart16550_output_close(struct snd_rawmidi_substream *substream)
- 	struct snd_uart16550 *uart = substream->rmidi->private_data;
+ 	error = virtio_gpu_wait_queue(&vgdev->ctrlq, vgdev->ctrlq.vq->num_max);
+ 	if (error) {
+@@ -225,7 +239,10 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+ 		goto err_resume;
+ 	}
  
- 	guard(spinlock_irqsave)(&uart->open_lock);
--	uart->filemode &= ~SERIAL_MODE_OUTPUT_OPEN;
-+	uart->filemode &= ~(SERIAL_MODE_OUTPUT_OPEN | SERIAL_MODE_OUTPUT_TRIGGERED);
- 	uart->midi_output[substream->number] = NULL;
- 	if (uart->filemode == SERIAL_MODE_NOT_OPENED)
- 		snd_uart16550_do_close(uart);
-@@ -839,6 +841,13 @@ static int snd_uart16550_rmidi(struct snd_uart16550 *uart, int device,
++	cancel_work_sync(&vgdev->config_changed_work);
+ 	virtio_reset_device(vdev);
++	cancel_work_sync(&vgdev->ctrlq.dequeue_work);
++	cancel_work_sync(&vgdev->cursorq.dequeue_work);
+ 	vdev->config->del_vqs(vdev);
+ 
  	return 0;
+diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
+index 1d4d3bf46a20..24df992c8537 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_kms.c
++++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
+@@ -201,7 +201,9 @@ int virtio_gpu_init(struct virtio_device *vdev, struct drm_device *dev)
+ 	INIT_LIST_HEAD(&vgdev->obj_free_list);
+ 	spin_lock_init(&vgdev->obj_free_lock);
+ 	INIT_LIST_HEAD(&vgdev->obj_restore_list);
+-	mutex_init(&vgdev->obj_restore_lock);
++	ret = drmm_mutex_init(dev, &vgdev->obj_restore_lock);
++	if (ret)
++		goto err_vqs;
+ 
+ #ifdef __LITTLE_ENDIAN
+ 	if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_VIRGL))
+@@ -321,7 +323,13 @@ int virtio_gpu_init(struct virtio_device *vdev, struct drm_device *dev)
+ 	return 0;
+ 
+ err_reset_device:
++	disable_work_sync(&vgdev->config_changed_work);
+ 	virtio_reset_device(vgdev->vdev);
++	disable_work_sync(&vgdev->ctrlq.dequeue_work);
++	disable_work_sync(&vgdev->cursorq.dequeue_work);
++	flush_work(&vgdev->obj_free_work);
++	virtio_gpu_reclaim_vbufs(vgdev);
++	atomic_set(&vgdev->pending_commands, 0);
+ 	virtio_gpu_modeset_fini(vgdev);
+ err_scanouts:
+ 	virtio_gpu_free_vbufs(vgdev);
+@@ -347,14 +355,14 @@ void virtio_gpu_deinit(struct drm_device *dev)
+ 	struct virtio_gpu_device *vgdev = dev->dev_private;
+ 
+ 	unregister_pm_notifier(&vgdev->pm_nb);
+-	flush_work(&vgdev->obj_free_work);
+-	flush_work(&vgdev->ctrlq.dequeue_work);
+-	flush_work(&vgdev->cursorq.dequeue_work);
+-	flush_work(&vgdev->config_changed_work);
++	disable_work_sync(&vgdev->config_changed_work);
+ 	virtio_reset_device(vgdev->vdev);
++	disable_work_sync(&vgdev->ctrlq.dequeue_work);
++	disable_work_sync(&vgdev->cursorq.dequeue_work);
++	flush_work(&vgdev->obj_free_work);
+ 	virtio_gpu_reclaim_vbufs(vgdev);
++	atomic_set(&vgdev->pending_commands, 0);
+ 	vgdev->vdev->config->del_vqs(vgdev->vdev);
+-	mutex_destroy(&vgdev->obj_restore_lock);
  }
  
-+static void snd_uart16550_timer_shutdown(void *data)
-+{
-+	struct snd_uart16550 *uart = data;
-+
-+	timer_shutdown_sync(&uart->buffer_timer);
-+}
-+
- static int snd_serial_probe(struct platform_device *devptr)
+ void virtio_gpu_release(struct drm_device *dev)
+diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
+index d99fb9e326e8..0a4b0d86e91d 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_vq.c
++++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
+@@ -593,10 +593,14 @@ void virtio_gpu_panic_notify(struct virtio_gpu_device *vgdev)
+ void virtio_gpu_notify(struct virtio_gpu_device *vgdev)
  {
- 	struct snd_card *card;
-@@ -916,6 +925,11 @@ static int snd_serial_probe(struct platform_device *devptr)
- 	if (err < 0)
- 		return err;
+ 	bool notify;
++	int idx;
  
-+	err = devm_add_action_or_reset(card->dev,
-+				       snd_uart16550_timer_shutdown, uart);
-+	if (err < 0)
-+		return err;
+ 	if (!atomic_read(&vgdev->pending_commands))
+ 		return;
+ 
++	if (!drm_dev_enter(vgdev->ddev, &idx))
++		return;
 +
- 	platform_set_drvdata(devptr, card);
- 	return 0;
+ 	spin_lock(&vgdev->ctrlq.qlock);
+ 	atomic_set(&vgdev->pending_commands, 0);
+ 	notify = virtqueue_kick_prepare(vgdev->ctrlq.vq);
+@@ -604,6 +608,8 @@ void virtio_gpu_notify(struct virtio_gpu_device *vgdev)
+ 
+ 	if (notify)
+ 		virtqueue_notify(vgdev->ctrlq.vq);
++
++	drm_dev_exit(idx);
  }
+ 
+ static int virtio_gpu_queue_ctrl_buffer(struct virtio_gpu_device *vgdev,
 -- 
 2.43.0
 
