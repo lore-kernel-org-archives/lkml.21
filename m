@@ -1,62 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635910;
-	b=L++fnV2/0/I0ZgIwWkgIXEN2zcZoIJUX4o6CYXy4JizbCQf/Gdcx4ZWrm1K4i+1nLxpj
-	 rMfMeeqlW6suKBNrCI6pFvn2VIrtoharMPPINZqD4wce1aVNzGnn7XmwdrGV5c4qmA2Bv
-	 mjqoE4WR3r6HjlTt2erupXhofL1RyxYG5uTkfaivdOQS0xDZVhrOFn9hgrhOrTCapPFwU
-	 tqq33gwLjGmN0XvzqL+qVKSWdyUo6SVJUzQg1RHQ3sOpvzwU+Pd5RuCjrOyuz67u4tNmr
-	 xKdrCb50THHklFtTr7WyrV12mO//lXM97eFJ4Hxh+abnu1x35UTxskrKRY44fefda4A==
+	t=1796635906;
+	b=dAn26wa1Ub4ClDZmq0Q5+bSJYMPvt74jKhWu+NtMqo+NXFf9ITXwYXuvGuUVBGumh9Wt
+	 4+tiHtnoF1ee8mFIut5OTfpbCDXaJ7IkS3v2KCp7nKM/R4ThFA/+LD0iCGZXNyplYkowl
+	 6HQl8wFrFPR6coKgyhbRij4udfytHhopafmNwfYsVwnliXv53yLaQ+/p8LzXgDW+OzJuT
+	 MdNcIDpmkcmkTA2gs8Lt4D43UuZkz9/R7+nIjPYJPV6kV6iB64F47kjY8nPz+38k6VtYG
+	 hesmV/LGtKHby380Ku/gNG76u8ild91PBXGGXFewYT6EMXWZjf+0GLiCDECGOLUo7/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635910;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=;
-	b=1iCnbkwtToIx854jz0PqmhMBVhBQ2dDrPer+A1x/80Wepb5KZngL75N2Nh0QHBH0fGTi
-	 02kQThpn+G5QbqxKw2GK6Cz06tu28z/0s/qUpfTXbe70KeykQO913gsyALu+BAXXp5ezg
-	 06SnjPk2GrdWbtxfv88b6ibyaAj45msUpdlSnzdor3DNI0an/hHw+yAcJiq33QwSXvK7o
-	 NZBu8MSltRc/vwDWPhVhIVcTvkuLlIQDUkWOjYb7sAMH6oQXkkN9l55XhFFuPavNUX2KL
-	 TlGTjN9iVvOK98JV5d0R6jWZiFOUG31pw66MxxuOZrqW0zPcodFOTaUGDw5F2FjlA4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635906;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=NIcMBJSPcKMR6+ae0pq8HX5hQUIV5+ORYxIHa0XnNdc=;
+	b=HC0juDqXQpAEJ/0WFWie+BXNozUVmXzE3nVoykMHWliGLjKdsq7yvCldGnsdf7Wd+Zqx
+	 0ASyad6DluZjBaHThvNh812eIiLFRdM1zpu+K5IY6eH6rLlVfZCfzAM02/9JedkECNt4D
+	 gYH/OejSiga5cuzcGvBoBwAFIDKg+ujys4NOWpF+1ffUNvbMrvVuFN2M6lnbYlStA52eT
+	 CGvRJQ2BBIEA1zF6GpdSyIxsRMoD1odflYn51v+verTrGeyNt5J0RBGnYGmwlW1zrOmjj
+	 d0OeUxgGVms6XW5gDCYFWoX1JcB8+F5w8397npacXs/KcmZmjOnbCiLTLVtBRs2Y8dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lM3XaqUs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F874dO1l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C89606A68B;
-	Mon,  7 Dec 2026 09:31:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B74606A680;
+	Mon,  7 Dec 2026 09:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lM3XaqUs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0F01F00A10;
-	Mon,  7 Dec 2026 09:31:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F874dO1l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222411F00936;
+	Mon,  7 Dec 2026 09:31:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635909;
-	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lM3XaqUsliRCi0WOqDU9EXXJQN0aUtdiSgGnFSrWqCaYHBFRmYi3yTa0Z3U9BQWUy
-	 9DKIZ3wpOYqu/i32KcHoHjuMKXfEkBug7kerOdzWAHlJTFNfAA1MCZf5SHb1aDLP3Q
-	 e9Hl+PPVE6HoVC7PUENzmorQP0t0wnjT/Kc4fj8lv5b5GYH7OLb/RqF+fYVex0P/4h
-	 dvOejma7fAf15UDp2ddbtalzurl9H7zjIfFmJU/EfWBiNVKfJDgoZ6k7svZXYDcSH9
-	 DmacMhvwKdeSDJQa6Sqz+6rgh9UuHOiCTKi2bK/OGD4fX3mwzBavFGafuOTgLlWdcW
-	 F4RxAbtYXSpCg==
-Date: Mon, 7 Dec 2026 09:31:45 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Wake Liu <wakel@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Pierre Gondois <pierre.gondois@arm.com>,
-	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arch_topology: Always call cpu_smt_set_num_threads() at
- init
-Message-ID: <20261207-opalescent-porcupine-of-pluck-3cfa1c@sudeepholla>
-References: <20261205133717.1004788-1-wakel@google.com>
+	s=k20260515; t=1796635905;
+	bh=NIcMBJSPcKMR6+ae0pq8HX5hQUIV5+ORYxIHa0XnNdc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=F874dO1lGgEXyodq0B70b/deCNdIsGThF5u5mFBqT/B5W5GLGlPiA8N+8pupTIqO+
+	 /cojetoM7VW/Gc4Ex1dRLl98Shs0wafhHmAj5TbgAL4Ahytd/bHfljx3v9Ki2PRuKJ
+	 MsooCPwtzwsJr77qqCpqwKLeoxTblj4p487q+cmTfwLnAQ0RbimM9P5T7yGXH3CDSL
+	 UzVXMoLkx2sbffiQ4LiWCmGPNr/WzYZ5nbY7Kp2J1iRdxcrMRNHfTfAmMmnNNakNL5
+	 4aC+XB9k5TFB8omD9dTiL65jmbky0b0mVQA9mhoeqXEIzGSAREgzYJbOrOAIdbP+nk
+	 FNY8zNeM/MDyw==
+Message-ID: <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
+Date: Mon, 7 Dec 2026 10:31:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,44 +51,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205133717.1004788-1-wakel@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v22 0/6] rust: page: add page kinds
+To: Andreas Hindborg <a.hindborg@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Wilcox <willy@infradead.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>, Mike Rapoport <rppt@kernel.org>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Danilo Krummrich <dakr@kernel.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ =?UTF-8?Q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
+ Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>,
+ Carlos Llamas <cmllamas@google.com>, Igor B <igor.b@beldev.am>,
+ Vitaly Wool <vitaly.wool@konsulko.se>, linux-mm@kvack.org,
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261118-page-ownable-v22-0-d63ff73f4075@kernel.org>
+ <37B6D4A8-288E-40E8-9214-EDABBFE49C39@nvidia.com>
+ <871p8iue5y.fsf@t14s.mail-host-address-is-not-set>
+ <3C3421E5-5B7D-42B8-ABD2-185375693D7A@nvidia.com>
+ <87se0vu2ul.fsf@t14s.mail-host-address-is-not-set>
+ <C1137621-6CF4-4C52-A40A-C2875D37EC6F@nvidia.com>
+ <874id3vqd4.fsf@t14s.mail-host-address-is-not-set>
+ <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
+ <87h5gxs2yh.fsf@t14s.mail-host-address-is-not-set>
+ <879166BB-179A-412E-99C9-A3570DFA6890@nvidia.com>
+ <875wx96uwq.fsf@t14s.mail-host-address-is-not-set>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <875wx96uwq.fsf@t14s.mail-host-address-is-not-set>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 05, 2026 at 01:37:17PM +0000, Wake Liu wrote:
-> Currently cpu_smt_set_num_threads() is only called at the end of
-> parse_socket() and parse_acpi_topology(). Several initialization paths
-> in init_cpu_topology() return without ever calling it, including DT
-> systems without a /cpus or /cpus/cpu-map node (such as arm64 virtual
-> machines without a DT topology map), early error returns in
-> parse_socket() when parse_cluster() fails on a socket node, early error
-> returns in parse_acpi_topology() when PPTT is absent or invalid, and
-> systems with neither ACPI nor a populated DT.
+On 12/4/26 14:24, Andreas Hindborg wrote:
+> Zi Yan <ziy@nvidia.com> writes:
 > 
-> In addition, if parse_dt_topology() fails after parse_socket() succeeds
-> (for example, when a possible CPU has package_id < 0),
-> init_cpu_topology() discards the topology via reset_cpu_topology() but
-> leaves SMT control enabled with the discarded max_smt_thread_num.
+> <cut>
 > 
-> When cpu_smt_set_num_threads() is never called on an architecture that
-> selects CONFIG_HOTPLUG_SMT (such as arm64), kernel/cpu.c leaves
-> cpu_smt_control as CPU_SMT_ENABLED, cpu_smt_max_threads as 0, and
-> cpu_smt_num_threads as UINT_MAX. Reading
-> /sys/devices/system/cpu/smt/control then hits control_show() and prints
-> "-1" instead of "notsupported", violating the sysfs ABI and failing LTP
-> sys_cpu_smt01.
+>>>
+>>> If this is the wrong approach, I can just as well use the refcounted
+>>> page underneath. I picked the frozen one because of Willy's suggestion
+>>> on an earlier version of this series.
+>>>
+>>
+>> I talked to willy and David in today’s THP cabal meeting about this.
+>> The consensus is that in the memdesc world, refcount should be only
+>> used by userspace memory like anon folio and pagecache folio and
+>> other kernel and driver allocations do not need it, unless there
+>> is something special. But we are not there yet.
+>>
+>> To get to the memdesc world, we need to understand why drivers want
+>> to use alloc_pages() instead of kmalloc(). kmalloc() can return
+>> up to MAX_PAGE_ORDER memory, the same as alloc_pages(). And why
+>> Rust chooses Page as a data access abstraction? Maybe we should
+>> discuss this in LSFMM.
 > 
-> Have parse_acpi_topology() update the file-scope max_smt_thread_num
-> instead of a shadowed local variable, reset max_smt_thread_num to 1
-> alongside reset_cpu_topology() on any topology parsing error, and call
-> cpu_smt_set_num_threads() unconditionally once in init_cpu_topology().
->
+> The concrete reason for rnull to use page allocation rather than kmalloc
+> and friends, is that this is what C null_blk does. rnull is a reference
+> Rust implementation of null_blk, meant to facilitate an apples to apples
+> comparison between the same functionality implemented in two different
+> languages. If we use backing memory allocated via a different allocator,
+> the comparison becomes less useful.
 
-I have a series of fixes that addressed a set of issues reported by
-sashiko [1]. Let me know they address the issue you are trying to here.
+We don't want people to work on raw pages, especially not in new driver code.
+
+At some point pages will stop having a refcount and other fields. Anybody that
+needs metadata assigned to a page frame then needs to use a proper memdesc
+(folio, ptdesc etc).
+
+We'll have plenty of stuff to do to clean up all the C side of things already,
+we certainly don't want to clean up the rust side as well "just because C also
+did it".
 
 -- 
-Regards,
-Sudeep
+Cheers,
 
-[1] https://lore.kernel.org/all/20261111100331.2945297-1-sudeep.holla@kernel.org
+David
