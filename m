@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796608968;
-	b=NM37Zp4r+j5BXGnBWSE/2WEMft3CDf9OHQEwbitmybkm+ryW/hnFK/VfMGPbH0Ok4K7O
-	 8GcLyR4aTXX63I38dYgYNl+0ZeZI/wp53nBwfZ+RyuQCRrbzSK8s52aVC1rrf36aQVjbl
-	 dCyC1k8FspOnwVOFoF0DdpPPACJ2ykad1BRHtjuM4E94SVkpaENqR82Y1k/55SbLRQDqD
-	 eQ48eF56Y0MB7J4SJ5seAGL4K2kNuqAkmW1HR8vVvWT35I1GiSZyh9azuP8nAsDzFcgb8
-	 ig7JEf0Etsl39ur37yGVkYRIZLEH16xQvXQcHiD+YBVuujv9uXH8lESaHaRSRU66rzA==
+	t=1796609041;
+	b=0z1Ozd0/iNFP9g0mlhCPAJKJMXBoKy/p6BBbW4G29a2MMgJueM8yvcajxhY+1zLmGkjc
+	 1d7vLgUQDF6mo1CZm5JIJS1OMQ0AQ7wUEsk3bLG1avYpKSsF7m0S4bsk91PRKDKqEa48Q
+	 69+R3d7ch5O+2xCoLAgSMsemJc4DJcOxVLtMwHgxsx1Oc5nsnwVaEx+eY+tSUqxpvsWRa
+	 FFDqLeTjMnawV3kJrP/Br62EUXwndiGu7iIX9PRUe++uTOba/WnBnaupz8hniiTwZcU6n
+	 YgGWI6GBWRr4XqrSoNyrG42C5xMbdoXryrgzfFWl8lwFEoXm3ruAZXlxcTrBUq5jBzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608968;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=lYStxntrCEnrNYti3rgsze2XNMAaD6R0lw5C+XN2yLI=;
-	b=ChByLUNAdYML1CbqpAJ9URdZAZMy+V30Fi2Kc/9BbpXbPynX9e78D1efmD11tjb4qfkH
-	 QMHgYopZ8uUbIm/EE+T/ycGwXrVlL5xyzDgbXPd5enHXS32RluXAaVX9vkgLzO5sR08c/
-	 uYZVeTMS/kc3ur0H7j+gJ14di73zbcHjYoFUL6vbjqbCZo+yFSDGAy3TvRACzkTRy9TV5
-	 G8D9feJvl4tJ/2nKqA2lhcK1BzZ6WrzYlRTgkK6ZfRtW8qLyKIR0b/Ej7DhMmvCwRYyWl
-	 pQ/PxZ5hJ8HHXoIzPAJPYj4sZHZzMrUeKVTx2h0YyG9jnuW5o9qm2SXDp2f/gvKCfaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609041;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=txAiPD62OEQRVB4eQMoswuTbAySf6JBtvViLVpiJ7II=;
+	b=V/57TrqkKP+R3S53/DmEixexRk58TvYkNjmF4cICCfH9tZ3OtZNXpwcZgNynEuaJeqxN
+	 tUNjY2A8UXSHtdJzHyW/xNXCr1mpCkaDlF3B0QP6sZc6XSOW2jZUEr+HJluBSuQhA/HKl
+	 rrazFqo4HfTvV5v+MQixbG0GPeTg+9uMM90yd0Uw1gUD9Ux9+g130vDDogfRQDmTTAdTI
+	 uDGlhiAdn+0Y7NDkpt9aqNz7+Equ1MUPODwDAcvGn0cclXZMD+x6C4/kD54dXcWoNhxI+
+	 SzfQHM07d5bQy4hcHmwWMpnR4/J40hq5CIQEK2nanEpURsc/CxOrhuciU4KsWfgRmyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/txzLf5";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=NgiJ4iAb;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BF2606A31F;
-	Mon,  7 Dec 2026 02:02:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C20606A330;
+	Mon,  7 Dec 2026 02:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C20606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/txzLf5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62C61F00936;
-	Mon,  7 Dec 2026 02:02:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796608968;
-	bh=lYStxntrCEnrNYti3rgsze2XNMAaD6R0lw5C+XN2yLI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=S/txzLf5eapT8E/qo95M+PAfnsCcfWRZW+uhiy0ODmDxfosSk2B6gMymie/NKRsfE
-	 52E+oTwvENcCroP0IXpn1te3FB8Bch4pbT7lwkrALk/kPWId0jYzF0nu7IzZi8hlBN
-	 RYeGYheFk/V4oVpWwq7zfUW4E/Qzg6B8TRb8kzxsmxwGU2XFDlipPtR3tIm5E87n+a
-	 vu8TglOYh6EPsthNQYCAiBujusuHmLoNvNa4XylUePddbwbHesodNukq38hrrzRfpo
-	 nEhxthSeqlBfz7mGlT3KyJRiP7wRL2IFZccAtvnzR3gbsFMktlJ5afzTxlpMwD5/6V
-	 YKXoDWemqab9Q==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Narayana Murty N <nnmlinux@linux.ibm.com>, Madhavan Srinivasan
- <maddy@linux.ibm.com>, Bjorn Helgaas <bhelgaas@google.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin
- <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, Ritesh Harjani
- <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Radu
- Rendec <radu@rendec.net>, sbhat@linux.ibm.com, harshpb@linux.ibm.com,
- gautam@linux.ibm.com, Nam Cao <namcao@linutronix.de>, Nilay Shroff
- <nilay@linux.ibm.com>, Vivian Wang <wangruikang@iscas.ac.cn>, Shawn Lin
- <shawn.lin@rock-chips.com>, "Rafael J . Wysocki"
- <rafael.j.wysocki@intel.com>, Jonathan Cameron <jic23@kernel.org>, Lorenzo
- Pieralisi <lpieralisi@kernel.org>, Farhan Ali <alifm@linux.ibm.com>,
- Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>, Yuanhe Shu
- <xiangzao@linux.alibaba.com>, Vidya Sagar <vidyas@nvidia.com>, Hans Zhang
- <18255117159@163.com>, Miles Krause <mileskrause5200@gmail.com>, Randy
- Dunlap <rdunlap@infradead.org>, linuxppc-dev@lists.ozlabs.org,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] PCI/MSI: Allow opt-in teardown of per-device MSI
- domains
-In-Reply-To: <20261204164141.20530-5-nnmlinux@linux.ibm.com>
-References: <20261204164141.20530-4-nnmlinux@linux.ibm.com>
- <20261204164141.20530-5-nnmlinux@linux.ibm.com>
-Date: Mon, 07 Dec 2026 03:02:45 +0100
-Message-ID: <871p7tluey.ffs@fw13>
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=NgiJ4iAb
+X-UUID: 714fc688f1e211f1a7aecdb2598be72c-20261207
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=txAiPD62OEQRVB4eQMoswuTbAySf6JBtvViLVpiJ7II=;
+	b=NgiJ4iAbqEFkjMdbNNgSm7srCDZB2AelQEvNpMInAq4LriucvTCFv4qySWxE4l/kaTff6dhCt9+G8wLQ8s3Kq/Gl/ELmM+yGj91WC5MZ4kgrVmKg5KJxPI946FknSLFVWGkvRyYDmOgqVL+U7q279uXoMM62JGoy3pevX0039Zk=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:999eea8d-5eef-4556-9b57-ef7dc24dc424,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:41513cd8-37a8-4f64-b7e9-1fab23324f03,B
+	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
+	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
+	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 714fc688f1e211f1a7aecdb2598be72c-20261207
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
+	(envelope-from <chris.lu@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1044337742; Mon, 07 Dec 2026 10:03:49 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 10:03:48 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Mon, 7 Dec 2026 10:03:48 +0800
+From: Chris Lu <chris.lu@mediatek.com>
+To: Marcel Holtmann <marcel@holtmann.org>, Johan Hedberg
+	<johan.hedberg@gmail.com>, Luiz Von Dentz <luiz.dentz@gmail.com>
+CC: Hao Qin <hao.qin@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, Will
+ Lee <will-cy.Lee@mediatek.com>, SS Wu <ss.wu@mediatek.com>, linux-bluetooth
+	<linux-bluetooth@vger.kernel.org>, linux-kernel
+	<linux-kernel@vger.kernel.org>, linux-mediatek
+	<linux-mediatek@lists.infradead.org>, Chris Lu <chris.lu@mediatek.com>
+Subject: [PATCH RESEND] Bluetooth: btusb: Add USB ID 0e8d:e028 for MediaTek MT7928
+Date: Mon, 7 Dec 2026 10:03:43 +0800
+Message-ID: <20261207020345.22917-1-chris.lu@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,315 +83,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-On Fri, Dec 04 2026 at 22:11, Narayana Murty N. wrote:
-> diff --git a/drivers/pci/msi/api.c b/drivers/pci/msi/api.c
-> index c18559b6272c..b042c92e1114 100644
-> --- a/drivers/pci/msi/api.c
-> +++ b/drivers/pci/msi/api.c
-> @@ -56,6 +56,7 @@ void pci_disable_msi(struct pci_dev *dev)
->  	guard(msi_descs_lock)(&dev->dev);
->  	pci_msi_shutdown(dev);
->  	pci_free_msi_irqs(dev);
-> +	pci_msi_teardown_device_domain(dev);
+Add the USB device ID of the MediaTek MT7928 Bluetooth controller.
+MT7928 is the marketing name of the chip, which identifies itself as
+MT7935 (chip ID 0x7935) in hardware.
 
-I don't see a real reason for doing this locked. If there would be
-concurrency vs. device teardown, domain setup or interrupt
-allocation/free, then the domain teardown is the least of your worries.
+The hardware ID of the Bluetooth interface is:
 
-The other two functions require the lock as they access or call stuff
-which has lockdep checks inside.
+USB\VID_0E8D&PID_E028&MI_00
 
-The check for the condition can be done lockless if done right and the
-domain removal itself takes the lock. So keeping it held around the
-whole thing is pointless.
-
-Also this function wants to have a _cond_ in the name for clarity.
-
->  void pci_msi_teardown_msi_irqs(struct pci_dev *dev)
->  {
->  	struct irq_domain *domain;
-> diff --git a/drivers/pci/msi/msi.c b/drivers/pci/msi/msi.c
-> index 8a0133a6a286..0e0a977d0a20 100644
-> --- a/drivers/pci/msi/msi.c
-> +++ b/drivers/pci/msi/msi.c
-> @@ -465,8 +465,10 @@ int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
->  	for (;;) {
->  		if (affd) {
->  			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
-> -			if (nvec < minvec)
-> -				return -ENOSPC;
-> +			if (nvec < minvec) {
-> +				rc = -ENOSPC;
-> +				break;
-> +			}
->  		}
->  
->  		rc = msi_capability_init(dev, nvec, affd);
-> @@ -474,12 +476,18 @@ int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
->  			return nvec;
->  
->  		if (rc < 0)
-> -			return rc;
-> -		if (rc < minvec)
-> -			return -ENOSPC;
-> +			break;
-> +		if (rc < minvec) {
-> +			rc = -ENOSPC;
-> +			break;
-> +		}
->  		nvec = rc;
->  	}
-> +
-> +	scoped_guard (msi_descs_lock, &dev->dev)
-> +		pci_msi_teardown_device_domain(dev);
-> +	return rc;
-
-So why not leaving all of this readable, split the function into the
-pre-checks and the loop. Call the loop function after the prechecks and
-react on the return value.
-
-> +	/* Remove the PCI device MSI domain on vector disable */
-> +	MSI_FLAG_PCI_MSI_TEARDOWN_DOMAIN	= (1 << 11),
-
-That flag is a misnomer and it has nothing to do with 'vector disable'
-as the code tears it also down on allocation failures. Also there is
-nothing PCI specific about this. The flag is generic and can be used as
-a condition to signal this to device domain management code,
-e.g. PCI/MSI.
-
-As I said above there is no reason to retrieve this information from the
-actual device domain. The same information is available via
-
-       dev_get_msi_domain(&pdev->dev)->msi_parent_ops->required_flags
-
-with a few sanity checks obviously. Similar to pci_msi_domain_supports().
-
-> --- a/drivers/pci/msi/irqdomain.c
-> +++ b/drivers/pci/msi/irqdomain.c
-> @@ -19,6 +19,13 @@ int pci_msi_setup_msi_irqs(struct pci_dev *dev, int nvec, int type)
->	 return pci_msi_legacy_setup_msi_irqs(dev, nvec, type);
->  }
->
-> +void pci_msi_teardown_device_domain(struct pci_dev *dev)
-> +{
-> +	if (msi_device_domain_has_flag_locked(&dev->dev, MSI_DEFAULT_DOMAIN,
-> +					      MSI_FLAG_PCI_MSI_TEARDOWN_DOMAIN))
-> +		msi_remove_device_irq_domain_locked(&dev->dev, MSI_DEFAULT_DOMAIN);
-> +}
-
-You couldn't have found a more random place to stick this in? What has
-this to do with setup/teardown of the interrupts? The domain functions
-are further down, no?
-
-Something like the uncompiled below should just work.
-
-Thanks,
-
-        tglx
+Signed-off-by: Chris Lu <chris.lu@mediatek.com>
 ---
- drivers/pci/msi/api.c       |   16 +++++---
- drivers/pci/msi/irqdomain.c |   11 +++++
- drivers/pci/msi/msi.c       |   87 ++++++++++++++++++++++++--------------------
- drivers/pci/msi/msi.h       |    1 
- include/linux/msi.h         |    6 +++
- 5 files changed, 77 insertions(+), 44 deletions(-)
+ drivers/bluetooth/btusb_main.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/drivers/pci/msi/api.c
-+++ b/drivers/pci/msi/api.c
-@@ -53,9 +53,11 @@ void pci_disable_msi(struct pci_dev *dev
- 	if (!pci_msi_enabled() || !dev || !dev->msi_enabled)
- 		return;
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 7d510c399ec3..349a41b8a48f 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -850,6 +850,10 @@ static const struct usb_device_id quirks_table[] = {
+ 	{ USB_DEVICE(0x2c7c, 0x7009), .driver_info = BTUSB_MEDIATEK |
+ 						     BTUSB_WIDEBAND_SPEECH },
  
--	guard(msi_descs_lock)(&dev->dev);
--	pci_msi_shutdown(dev);
--	pci_free_msi_irqs(dev);
-+	scoped_guard(msi_descs_lock, &dev->dev) {
-+		pci_msi_shutdown(dev);
-+		pci_free_msi_irqs(dev);
-+	}
-+	pci_cond_remove_msi_device_domain(dev);
- }
- EXPORT_SYMBOL(pci_disable_msi);
- 
-@@ -195,9 +197,11 @@ void pci_disable_msix(struct pci_dev *de
- 	if (!pci_msi_enabled() || !dev || !dev->msix_enabled)
- 		return;
- 
--	guard(msi_descs_lock)(&dev->dev);
--	pci_msix_shutdown(dev);
--	pci_free_msi_irqs(dev);
-+	scoped_guard(msi_descs_lock, &dev->dev) {
-+		pci_msix_shutdown(dev);
-+		pci_free_msi_irqs(dev);
-+	}
-+	pci_cond_remove_msi_device_domain(dev);
- }
- EXPORT_SYMBOL(pci_disable_msix);
- 
---- a/drivers/pci/msi/irqdomain.c
-+++ b/drivers/pci/msi/irqdomain.c
-@@ -282,6 +282,17 @@ bool pci_setup_msix_device_domain(struct
- 	return pci_create_device_domain(pdev, &pci_msix_template, hwsize);
- }
- 
-+void pci_cond_remove_msi_device_domain(struct pci_dev *pdev)
-+{
-+	struct irq_domain *domain = dev_get_msi_domain(&pdev->dev);
++	/* MediaTek MT7928 (MT7935) Bluetooth devices */
++	{ USB_DEVICE(0x0e8d, 0xe028), .driver_info = BTUSB_MEDIATEK |
++						     BTUSB_WIDEBAND_SPEECH },
 +
-+	if (!domain || !irq_domain_is_msi_parent(domain))
-+		return;
-+
-+	if (domain->msi_parent_ops->required_flags & MSI_FLAG_REMOVE_UNUSED_DOMAIN)
-+		msi_remove_device_irq_domain(&pdev->dev, MSI_DEFAULT_DOMAIN);
-+}
-+
- /**
-  * pci_msi_domain_supports - Check for support of a particular feature flag
-  * @pdev:		The PCI device to operate on
---- a/drivers/pci/msi/msi.c
-+++ b/drivers/pci/msi/msi.c
-@@ -421,11 +421,30 @@ static int msi_capability_init(struct pc
- 	return __msi_capability_init(dev, nvec, masks);
- }
- 
-+static int pci_do_enable_msi_range(struct pci_dev *dev, int minvec, int nvec,
-+				   struct irq_affinity *affd)
-+{
-+	for (int rc; ; nvec = rc) {
-+		if (affd) {
-+			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
-+			if (nvec < minvec)
-+				return -ENOSPC;
-+		}
-+
-+		rc = msi_capability_init(dev, nvec, affd);
-+		if (rc == 0)
-+			return nvec;
-+		if (rc < 0)
-+			return rc;
-+		if (rc < minvec)
-+			return -ENOSPC;
-+	}
-+}
-+
- int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
- 			   struct irq_affinity *affd)
- {
--	int nvec;
--	int rc;
-+	int nvec, rc;
- 
- 	if (!pci_msi_supported(dev, minvec) || dev->current_state != PCI_D0)
- 		return -EINVAL;
-@@ -462,24 +481,10 @@ int __pci_enable_msi_range(struct pci_de
- 	if (nvec > maxvec)
- 		nvec = maxvec;
- 
--	for (;;) {
--		if (affd) {
--			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
--			if (nvec < minvec)
--				return -ENOSPC;
--		}
--
--		rc = msi_capability_init(dev, nvec, affd);
--		if (rc == 0)
--			return nvec;
--
--		if (rc < 0)
--			return rc;
--		if (rc < minvec)
--			return -ENOSPC;
--
--		nvec = rc;
--	}
-+	rc = pci_do_enable_msi_range(dev, minvec, nvec, affd);
-+	if (rc < 0)
-+		pci_cond_remove_msi_device_domain(dev);
-+	return rc;
- }
- 
- /**
-@@ -799,6 +804,26 @@ static bool pci_msix_validate_entries(st
- 	return true;
- }
- 
-+static int pci_do_enable_msix_range(struct pci_dev *dev, struct msix_entry *entries, int minvec,
-+				    int nvec, struct irq_affinity *affd)
-+{
-+	for (int rc; ; nvec = rc) {
-+		if (affd) {
-+			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
-+			if (nvec < minvec)
-+				return -ENOSPC;
-+		}
-+
-+		rc = msix_capability_init(dev, entries, nvec, affd);
-+		if (rc == 0)
-+			return nvec;
-+		if (rc < 0)
-+			return rc;
-+		if (rc < minvec)
-+			return -ENOSPC;
-+	}
-+}
-+
- int __pci_enable_msix_range(struct pci_dev *dev, struct msix_entry *entries, int minvec,
- 			    int maxvec, struct irq_affinity *affd, int flags)
- {
-@@ -847,24 +872,10 @@ int __pci_enable_msix_range(struct pci_d
- 	if (!pci_setup_msix_device_domain(dev, hwsize))
- 		return -ENODEV;
- 
--	for (;;) {
--		if (affd) {
--			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
--			if (nvec < minvec)
--				return -ENOSPC;
--		}
--
--		rc = msix_capability_init(dev, entries, nvec, affd);
--		if (rc == 0)
--			return nvec;
--
--		if (rc < 0)
--			return rc;
--		if (rc < minvec)
--			return -ENOSPC;
--
--		nvec = rc;
--	}
-+	rc = pci_do_enable_msix_range(dev, entries, minvec, nvec, affd);
-+	if (rc < 0)
-+		pci_cond_remove_msi_device_domain(dev);
-+	return rc;
- }
- 
- void __pci_restore_msix_state(struct pci_dev *dev)
---- a/drivers/pci/msi/msi.h
-+++ b/drivers/pci/msi/msi.h
-@@ -117,6 +117,7 @@ enum support_mode {
- bool pci_msi_domain_supports(struct pci_dev *dev, unsigned int feature_mask, enum support_mode mode);
- bool pci_setup_msi_device_domain(struct pci_dev *pdev, unsigned int hwsize);
- bool pci_setup_msix_device_domain(struct pci_dev *pdev, unsigned int hwsize);
-+void pci_cond_remove_msi_device_domain(struct pci_dev *dev);
- 
- /* Legacy (!IRQDOMAIN) fallbacks */
- 
---- a/include/linux/msi.h
-+++ b/include/linux/msi.h
-@@ -567,6 +567,12 @@ enum {
- 	MSI_FLAG_PCI_MSI_MASK_PARENT	= (1 << 9),
- 	/* Support for parent startup/shutdown */
- 	MSI_FLAG_PCI_MSI_STARTUP_PARENT	= (1 << 10),
-+	/*
-+	 * Flag to signal that unused device domains should be removed. Not used
-+	 * in the core code. The flag is set for code which manages device
-+	 * domains, e.g. the PCI/MSI core.
-+	 */
-+	MSI_FLAG_REMOVE_UNUSED_DOMAIN	= (1 << 11),
- 
- 	/* Mask for the generic functionality */
- 	MSI_GENERIC_FLAGS_MASK		= GENMASK(15, 0),
+ 	/* Additional Realtek 8723AE Bluetooth devices */
+ 	{ USB_DEVICE(0x0930, 0x021d), .driver_info = BTUSB_REALTEK },
+ 	{ USB_DEVICE(0x13d3, 0x3394), .driver_info = BTUSB_REALTEK },
+-- 
+2.45.2
+
