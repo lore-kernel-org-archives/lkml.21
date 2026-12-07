@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685733;
-	b=qF812shRL7cBTn1W0qfiN8QcoNVYqU1MAeMJurU2vEqZBtZ18R8rTdyvTRcO+w0BhHYZ
-	 oN4rEFTUJ3Gsk0LFI8Cyrfu3+MOLgIoMywS2vYF+YlmMs+ItQv9mTgfzRgCye+1PKctG8
-	 B6sy1jdxsbLiwd37cQlfc9BhcoG8s7yrDgrix5nyGuLq0h/FfcW8jPI6QVbcRe89xDuW+
-	 nrzL0KF/K/65u5swH30HW0+sT4ZUXftDdsWEkslVpmVoXGoF/llvj/XD3rVUFmkW/8lcw
-	 6UMKLbxDTgPfAnhzm4So959W1EX6NDO4C7nmrco87WYcloQJOWdAWLdICGiAUDG9JyA==
+	t=1796685740;
+	b=GPSq0GLMbMQm5cApOuuQ0P0TlDOE96yr+HNQcrno9kFS+LRdaX5L99A8IRtx2iyxOZZE
+	 2gUbljGnoEW1aaALKcNseEt42Xl8KTHGGSFA/gpZUEhfn9G01GED7jqFKSRF3+9q3AVN3
+	 FO1Oqks1+A8KQ1+J8yYpaQyG/Ki0bhztOITGgcCvwu2ho2lVuo6X8spPQyHDF4c5vuLjO
+	 KRVPy6KSD/hBwhHOiU7hAGyqE25c5AN8SvqdfggRL5Wog4UUi3xpap7t0Qz6H2BWJaKcH
+	 BO3a4DUNpVKf/9EuWGHDRn81W4MF55rTmGTXGSFp16ukIsVivzXKopo02ULXnCegdag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685740;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=MORTkUV/4znmqWU2USTS1y91VhkqPhrDmh8RoRGGSEg=;
-	b=cQQ4rBl5REL/KiRAHxgMoc1qwS4S2b2FiCu4/jhEhWnS8yvenm59hJFZpjEMo/UTrnW/
-	 r/WSIxtMERqTCxu4B2B9H7zH1Ymlwr9vep3WDR8RESNEAilfa9waKrhf4Uqkz9zpVgpEd
-	 73cBNMD4sfN0tnV4vUEz5ef6UzZ7+hCt4ofQfXI2VyVtNcYx8JZ1N4jtKOVVJXIOPr5yo
-	 r8Zgk8etVCYG0MRsII73A4VtILj3Fsu+iDIze5Zw3qB0S0ZQgeP8rq+kmlsBLKc0JIg6c
-	 /FbMx7IpDtHZ4rm66oqWEtBwhPVrhYUrggjo9z9DP++uJERoNwTxxWZhRLuwYhDbgCg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=6ketLqth8j1mVu/N7+xzyzVKAXISbqIfNlwiyCFhemE=;
+	b=gJ300kJC3qw36OGAJ0v+ozgZFlHxLFgtcVGXLowKM4ECAta8cLUjz4h6LoAfDFEovxzb
+	 c2frWH5IgJrYWJlqrRKo3nqjGD21k2bGO6CiaOWFVlpX8q6/N+rZOirvesQ7PKfo4Zu9Q
+	 mjzwtIN09pRXCWqZHdK+MTFYsdTZhfreHuNVsK0QlKiwfMD6IynJfwPnTVAvm6/KsRVQw
+	 bOZcGHwnwZ0B50jxx+97TeLywMUlEeAsebBN1ojtgTWaqVq+pO7UZzm2JqjRF5ZP7s4gj
+	 tpFaiFNwETr2KeMDSPfuU9YWwK4ByGdnS1kwOcGUwQJCmqFXDD4c1IN94MfRAJeGX4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DkDHKuTm;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OqHzBd9V;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CE8606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0CE8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 076F5606A680
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:22:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 076F5606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DkDHKuTm
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5b37993ecso13490070c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 15:22:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OqHzBd9V
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869865a304so11270276eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 15:22:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796685732; x=1797290532; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MORTkUV/4znmqWU2USTS1y91VhkqPhrDmh8RoRGGSEg=;
-        b=DkDHKuTm+F4nZGN8/qghNx1rGmuzNarZs4abqmbMYpa8ar5RDdI8QTicjse0HMW6po
-         n1EciPLedZZe21t3eV8JZaw0sycUUA/gZyYaIOd70p4+JpiLWYmhwT+YwiCdbRESDeCe
-         QA3LvLSyMxG6TVJOjd4Ptab0r0enupxIw1IY8fyq1CgZZTo8nD1oVZmM3NQXg0mWBf1B
-         AhU1jVc5jYsVf5dtCTu99sKnPMKJBRH9MxgRF54KUmiSp66g5OQfc8DWA8mcKQAZpLKh
-         KWh/kJUQzwxmTHJgLIBswvTPRse6p3chdj+KSotGl2CZ+571T6GxIlUhFnn4yN76a0Yg
-         rf+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796685732; x=1797290532;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796685739; x=1797290539; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MORTkUV/4znmqWU2USTS1y91VhkqPhrDmh8RoRGGSEg=;
-        b=x0KxjhiMDMBF4v0q9xNFS46sbQfxJgGYQlihL+pvM6B7I8DyfWItm0nLXzj9XqqnX+
-         fKadS2wbXiZZmYFyf559EtFQUcu7T2HIdKbDuvdwqd6dUylGwvalhUGRBmX1YypqlATE
-         Df0zD6CAp6Bnx4GqVINoZQHnEAvY/Iq9qyA4/AYYtdI7NOAdKKiB0o5hRwogv6mBTUl4
-         7odKqNL7oVEyyurj69NIR3Tca2xq6fra/veNpkVF7wU0dNS0c8QgkPL/RZggtkcjiZ2e
-         i5zpRYqvauSmruobeLC1WZ/Wx05oFPZPfGvFWBaySOlG7OP1KhSsN/8a+42vrYKHckxi
-         htRw==
-X-Forwarded-Encrypted: i=1; AL+hErEDnSXzBT0oX88L6AmXTCWM0enuowfymIfq4v3SIsn85i/hwYFACL+Ts5AWAfaRGWKu17sDqv16ypb2zrU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pXNGg7pVnHTJI3x0bLHYVKq73VK//+j62TH1O5miryOZuZwN9
-	J7O2/9LEXB0FUCSn5HKiY7UHQClpDqOX0EqqRq11ANyk0Z6LI5eHwmpvRVvIzm/ZBjEpudPFaMO
-	0hRCsYLK2ZTsLAA==
-X-Received: from dlbrx21.prod.google.com ([2002:a05:7022:1715:b0:1ab:a092:67c3])
+        bh=6ketLqth8j1mVu/N7+xzyzVKAXISbqIfNlwiyCFhemE=;
+        b=OqHzBd9VmIy1+U/zBp46SM2driPFj5nw0IGdnwD8mdNEuG+gNqbcORRAYh41zaWzWR
+         KtyiZOKA5YpzbLgbxCnd0n8qULHqxJlkMwsFxVFLN3XRgcAClBHD9n2qUqPO5Om/3Zj5
+         2JECn4r93BqXVOFkcN7QSYZVZt0uaLN0qQK+pXp3fvG1KBZ3joE0ffXOy4CavwY30TAb
+         IqMBftOHLAuLUeg8+SJltVGUv933GsnIo4h3pIQMnQMbhudn6WNqQLlcz8sFrTRaylBa
+         2SwmW6TUaXNsDKBI2t8eKQsg0fYdrDzU6m7KLceBP6OPtEa48LUnCcWSEeJDfk/ZLtJs
+         Mc3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796685739; x=1797290539;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6ketLqth8j1mVu/N7+xzyzVKAXISbqIfNlwiyCFhemE=;
+        b=1RK5CWFs0l1IM1EQ91YgqpGjBtibVEbVd2M9Nli9q/lasn7vN79tpDxslxhLn0Ba1u
+         EY4WC42/GoAIZOnZXtZ9HCoktCas49bXeUX8PpU+++M8qC9fMUTvkdt/czlPp7OFjDoL
+         VrEMXMbEttMk3woN1p0vaGZJrP2Yx9OjEHQvwRTJVlc4mEPwPOb0Na6lFKrHDbTj+n7P
+         zUWsa56+X48s1JOwIHPu2Jywsh8wssarjgLCH39YcO//FZyyC5vkKAwXwqK8oTngdymj
+         OLAmnEwPcGy30cWKGlvhcdc2VZ8qBLy+M1nOfxwKhZ/qtf8XOxdIkq58CEmkjxZXLpxz
+         Ssdw==
+X-Forwarded-Encrypted: i=1; AL+hErGsUit17svCAPW6nTiax3Y1yst9NH4UgpDIEpcn/XqTxa6Ah11ye1BTBBzhWka4VDZdl7qfPLYXfAtDNqE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGM96xZv2+JVGsPlVc2Eyh9CLyNUzy9iGE685KezDsvFnosT06o
+	Ld8ibiELkagcc9a2BviWn2id7BsgATRdZCNc/j5g5/Xq+F+XtKcsnjaUW5v5FAXQhhFyLaQ1/DR
+	piL3sYeUEkLHSRA==
+X-Received: from dyvt2.prod.google.com ([2002:a05:7301:d802:b0:385:6c3c:3ea1])
  (user=scollyer job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701b:451b:20b0:1ae:e0f5:2cdd with SMTP id a92af1059eb24-1b5d70fbfaamr12118398c88.28.1796685731538;
- Mon, 07 Dec 2026 15:22:11 -0800 (PST)
-Date: Mon,  7 Dec 2026 15:21:44 -0800
+ 2002:a05:693c:41d8:b0:387:4d80:eebf with SMTP id 5a478bee46e88-38751fc92a7mr12043060eec.5.1796685738763;
+ Mon, 07 Dec 2026 15:22:18 -0800 (PST)
+Date: Mon,  7 Dec 2026 15:21:45 -0800
+In-Reply-To: <20261207232146.3649746-1-scollyer@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261207232146.3649746-1-scollyer@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207232146.3649746-1-scollyer@google.com>
-Subject: [PATCH 0/2] cros_ec: Recover sensor streaming after sensor hub reset
+Message-ID: <20261207232146.3649746-2-scollyer@google.com>
+Subject: [PATCH 1/2] platform/chrome: sensorhub: Reset FIFO state on EC_HOST_EVENT_INTERFACE_READY
 From: Scott Collyer <scollyer@google.com>
 To: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
 	Jonathan Cameron <jic23@kernel.org>
@@ -89,67 +93,84 @@ Cc: Guenter Roeck <groeck@chromium.org>, David Lechner <dlechner@baylibre.com>,
 	Scott Collyer <scollyer@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Unlike a main ChromeOS EC (which controls platform power rails and cannot
-reset without bringing down the AP), an integrated sensor hub running
-ChromeOS EC firmware (such as an Intel ISH or similar auxiliary sensor
-coprocessor) can reset in-place while the host AP stays running.
+When an integrated sensor hub running ChromeOS EC firmware (such as an
+Intel ISH or similar auxiliary sensor coprocessor) resets in-place while
+the AP stays running (for example, following a firmware panic or a
+host-initiated ISHTP reset), the firmware restarts with its motion-sense
+FIFO interrupt disabled and its timestamp counter reset to zero, then
+emits EC_HOST_EVENT_INTERFACE_READY.
 
-In-place resets occur both on firmware-initiated panics/watchdog resets
-and on host-driven resets triggered by the kernel (for example, ISHTP
-error recovery or D3 resume via cros_ec_ishtp_reset()). Rebooting the AP
-on sensor hub crashes is disruptive and does not address host-initiated
-resets, so the sensor stack needs to recover cleanly from any in-place
-sensor hub reset while keeping the AP running.
+Without handling this event, cros_ec_sensorhub_ring retains stale 32-bit
+overflow tracking offsets, median timestamp filter history, and batch
+state from before the reset, and FIFO interrupts remain disabled.
 
-When the sensor hub restarts, its firmware comes up with the motion-sense
-FIFO interrupt disabled, its sensor timestamp counter reset to zero, and
-all sensors reinitialized to their default state (ODR = 0). After
-rebooting, the firmware signals EC_HOST_EVENT_INTERFACE_READY.
+Handle EC_HOST_EVENT_INTERFACE_READY in cros_ec_sensorhub_event() by
+clearing the overflow, filter, batch, and future-timestamp tracking
+state, resetting CROS_EC_SENSOR_LAST_TS, and re-enabling the sensor FIFO
+interrupt via cros_ec_sensorhub_ring_fifo_enable(). Set
+notifier.priority to -1 so cros_ec_ready_event() (priority 0) refreshes
+EC protocol state first while the FIFO is still reset and re-enabled
+before individual IIO sensor drivers restore their configuration.
 
-Without handling EC_HOST_EVENT_INTERFACE_READY in the sensor hub and IIO
-drivers, stale timestamp overflow/filter/batch state persists across the
-reset and active sensor streams stall until userspace closes and
-reconfigures them.
+Signed-off-by: Scott Collyer <scollyer@google.com>
+---
+ .../platform/chrome/cros_ec_sensorhub_ring.c  | 35 ++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
 
-This two-patch series handles EC_HOST_EVENT_INTERFACE_READY so active
-sensor streams recover automatically after an in-place reset, using
-notifier priorities to enforce deterministic recovery order regardless
-of driver probe order (cros_ec_ready_event() at priority 0, sensorhub
-at -1, individual sensors at -2):
-
-  1. platform/chrome: sensorhub: Reset FIFO timestamp overflow, median
-     filter, batch, and future-timestamp state, re-enable the FIFO
-     interrupt, and register the sensorhub notifier at priority -1.
-  2. iio: cros_ec: Cache active sensor sampling frequency (ODR) and
-     report latency (EC rate), and replay range, EC rate, and ODR back
-     to the sensor hub at priority -2 for FIFO-backed sensors.
-
-Testing:
-Verified on an Intel Panther Lake platform running Zephyr CrOS EC ISH
-firmware by streaming cros-ec-accel at 50 Hz (20 ms report latency) and
-injecting 5 consecutive ISH panics (divzero, udivzero, oops, assert,
-stack overflow). Active accelerometer streaming resumed automatically at
-50 Hz after all 5 resets without reopening the sensor. Also compile-tested
-with W=1 under both CONFIG_PM=y and CONFIG_PM=n.
-
-Tooling disclosure:
-Patch preparation, code review checks, and commit message drafting were
-assisted by Gemini. All changes were reviewed and tested on hardware by
-the author.
-
-Scott Collyer (2):
-  platform/chrome: sensorhub: Reset FIFO state on
-    EC_HOST_EVENT_INTERFACE_READY
-  iio: cros_ec: Restore sensor configuration on
-    EC_HOST_EVENT_INTERFACE_READY
-
- .../cros_ec_sensors/cros_ec_sensors_core.c    | 80 ++++++++++++++++++-
- .../platform/chrome/cros_ec_sensorhub_ring.c  | 35 +++++++-
- .../linux/iio/common/cros_ec_sensors_core.h   | 10 +++
- 3 files changed, 120 insertions(+), 5 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/drivers/platform/chrome/cros_ec_sensorhub_ring.c b/drivers/platform/chrome/cros_ec_sensorhub_ring.c
+index 448f11ba5e62..9409633f1665 100644
+--- a/drivers/platform/chrome/cros_ec_sensorhub_ring.c
++++ b/drivers/platform/chrome/cros_ec_sensorhub_ring.c
+@@ -978,6 +978,32 @@ static int cros_ec_sensorhub_event(struct notifier_block *nb,
+ 	sensorhub = container_of(nb, struct cros_ec_sensorhub, notifier);
+ 	ec_dev = sensorhub->ec->ec_dev;
+ 
++	if (cros_ec_get_host_event(ec_dev) &
++	    EC_HOST_EVENT_MASK(EC_HOST_EVENT_INTERFACE_READY)) {
++		int ret;
++
++		mutex_lock(&sensorhub->cmd_lock);
++		memset(&sensorhub->overflow_a, 0, sizeof(sensorhub->overflow_a));
++		memset(&sensorhub->overflow_b, 0, sizeof(sensorhub->overflow_b));
++		memset(&sensorhub->filter, 0, sizeof(sensorhub->filter));
++		if (sensorhub->tight_timestamps)
++			memset(sensorhub->batch_state, 0,
++			       sensorhub->sensor_num *
++			       sizeof(*sensorhub->batch_state));
++		sensorhub->fifo_timestamp[CROS_EC_SENSOR_LAST_TS] =
++			cros_ec_get_time_ns();
++		sensorhub->future_timestamp_count = 0;
++		sensorhub->future_timestamp_total_ns = 0;
++		mutex_unlock(&sensorhub->cmd_lock);
++
++		ret = cros_ec_sensorhub_ring_fifo_enable(sensorhub, true);
++		if (ret)
++			dev_warn(sensorhub->dev,
++				 "Failed to re-enable FIFO after reset: %d\n",
++				 ret);
++		return NOTIFY_OK;
++	}
++
+ 	if (ec_dev->event_data.event_type != EC_MKBP_EVENT_SENSOR_FIFO)
+ 		return NOTIFY_DONE;
+ 
+@@ -1082,8 +1108,15 @@ int cros_ec_sensorhub_ring_add(struct cros_ec_sensorhub *sensorhub)
+ 	sensorhub->fifo_timestamp[CROS_EC_SENSOR_LAST_TS] =
+ 		cros_ec_get_time_ns();
+ 
+-	/* Register the notifier that will act as a top half interrupt. */
++	/*
++	 * Register the notifier that will act as a top half interrupt.
++	 * Use priority -1 so cros_ec_ready_event() (priority 0) refreshes EC
++	 * protocol state first, while FIFO state is still reset and re-enabled
++	 * before individual IIO sensor drivers (priority -2) restore their
++	 * configuration on reset.
++	 */
+ 	sensorhub->notifier.notifier_call = cros_ec_sensorhub_event;
++	sensorhub->notifier.priority = -1;
+ 	ret = blocking_notifier_chain_register(&ec->ec_dev->event_notifier,
+ 					       &sensorhub->notifier);
+ 	if (ret < 0)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
