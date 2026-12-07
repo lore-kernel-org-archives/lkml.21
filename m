@@ -1,116 +1,225 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=66.159.254.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796687661;
-	b=1h10Jwi0SUK1TolCaPA3ByHeMEfz4E2z5vlzJdSy5nL9m64abNIBtyc8QWH5GlKmTgr9
-	 ejJf7fsn76eT3+tZMv2vgQ7qNfnl+ozPZnz8UPgYrPOloL+Xmwkt0IDOztzFgQzo7CxSX
-	 USFRMG7UW64wmdv3RDdY2e+4BK6evCJqQ6Tku/xISIclzUYma76/iHJQgy5X4JlxR4Tae
-	 ciowDnPE9yCNhq9InDkz+sYC6nI/kzpuljkiTIUfST6A8baaVOnu9Izgy/JkDhgKDs7/j
-	 pmkCKVQyYvz35OreweZCAD1OMUKl8W3aVUKJqgjgQ8guDTxIUuuB4YPgbqbAvY6OPew==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=148.163.158.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796687839;
+	b=gxNztxKqp2YaUvrd96WLqJCfA47JVSPg5ERNzPPa6jh/ubvgeU47C+b1PfuHpfk1cU9N
+	 Y73ZyOZa6GBoWEPqHqmc5WJKy+o/ZnsYvjZVWc4iJsdvUsbg8x2MSdTJltHGbIDkLi7ch
+	 AXzR7QrJxxk9NCUDwLQhdioBUQDXmoBfxVqvAOcXKdDiGUnUfC9jO7LhM6utY7Y6gLxoX
+	 7P7cOWb4xCDZAoJdL5MBZXJSn7CeCmKwqlF0dySnv2J9K5gmMcRBru+4+YPpGLZr0sSVY
+	 io+eNeadww+zuJWOUWpQ3IIjumkpTzfnxgHTWwKAjkrRMdJFNz0rmffPaGei5toKXzw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687839;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 Received:Received:Received:DKIM-Signature:Received:Received:
+	 X-SNPS-Relay:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:
 	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Reason;
-	bh=5z5lfnu015UR/S7xZSc4ak2iQEXmpygehot7gVIxyKw=;
-	b=gK+oDuoWktBdnj6FDdyMxneSYT4xHXrKi3nAT09He2bTkDOHtNa1Einj9RlMAJhZlYMo
-	 wvibflYXj9EnryxkMck6lo23qPySg7xH3j0OSHEGG4bitj3GgVtjCQ00zSjWfnhUAqSAE
-	 6sXdlisxx9RTsAmJ0kV31DAIhMJ719JfK4UgXx8JQrjtogfODVU7JvRAQy1kCCLYpkenv
-	 056DdnmnZtpXiwWq9SUHnVYuK81J7rdKT55AW5aD33XvBCpZLgZT4NrfHR7GkGqlSoZnD
-	 meKdBxvQEi6zSt3DZqQsbfhkUqq8vdYSyzY5dpVmo4L/X6Alz/LjLOQuzAsqXBg/t3Q==
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=reI4d1rvtgzaOVas1n4n7MP7omMrX4FgSlLhoBL6vjo=;
+	b=wqZvDXaOPdQGGa0hrhanzu5g9uLeXkbE8sJmo8ZPa9u8mzGBeMBiXY6ljFQl3VKJQs8F
+	 l/hVoxMv+7ILFbBQ04yLs0cirCwdX8uVkzL5/pu4VFf4w5tZzY57OC9lM0tXwrOOv1/KP
+	 CPE9tOvRusmpylU0hCewC0nLTMgIEWSzG2RoISUGl7KLEc/hheO5iHJ+KE0GdRmzOt4Pl
+	 sz+BadFuaAlKWKGXOl9jDmceV6s6/CzAUzbdGNUqn9uRPnoz4m1trGmlJJ4UmuOLX6VBt
+	 VCjCAlL7Np3kg1xGVW182VgwznlSNlbxfzZqmOox4UJ335noox/j2T9XDyuNl14CA5Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mbzuai.ac.ae;
-	spf=pass smtp.mailfrom=mbzuai.ac.ae;
-	dkim=pass header.d=mbzuai.ac.ae header.i=@mbzuai.ac.ae header.a=rsa-sha256 header.s=sel1 header.b=g7X48C2q;
-	dkim=pass header.d=mbzuai.ac.ae header.i=@mbzuai.ac.ae header.a=rsa-sha256 header.s=selector1 header.b=mfB5BHJw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=66.159.254.51
-Received: from mx18-00a35602.pphosted.com (mx18-00a35602.pphosted.com [66.159.254.51])
+	dmarc=pass header.from=synopsys.com;
+	spf=pass smtp.mailfrom=synopsys.com;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=WaBqnDwX;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=JYkG7LbL;
+	dkim=fail reason="signature verification failed" header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=q1mM6Z6p;
+	arc=fail smtp.remote-ip=148.163.158.9
+Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1002A606A681
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:54:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1002A606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mbzuai.ac.ae
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mbzuai.ac.ae
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD12606A32D;
+	Mon,  7 Dec 2026 23:57:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD12606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mbzuai.ac.ae header.i=@mbzuai.ac.ae header.a=rsa-sha256 header.s=sel1 header.b=g7X48C2q;
-	dkim=pass (1024-bit key, unprotected) header.d=mbzuai.ac.ae header.i=@mbzuai.ac.ae header.a=rsa-sha256 header.s=selector1 header.b=mfB5BHJw
-Received: from pps.filterd (m0510868.ppops.net [127.0.0.1])
-	by mx18-00a35602.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NaPeJ4083875;
-	Tue, 8 Dec 2026 03:53:52 +0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mbzuai.ac.ae; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=sel1; bh=5z5lf
-	nu015UR/S7xZSc4ak2iQEXmpygehot7gVIxyKw=; b=g7X48C2qy3vtUiqJkfYBL
-	ejhaV1TPikI+ouJFSTHuCOxw403c5os/9ZL57n5lhi/ccusIHNV06qmfTVti6BFD
-	6FwvGuFnIkd1DEKmOBgKc0dd4FA4vKk5Dp7hzOtL1S7Q1Hj8+/Vt+dyg08gSqSHy
-	jJSBt3PU0AKY5Kqu+7fp1/TdSbIGio3lWIayuQRyDmZBymvtNeBeqUxaAsbAvCBX
-	zzeFXatK/xal8rDJdbysTKwHNz0TUI/YWU3tEHVK3sce8txbu8DFTRdvgAx5TrDx
-	ipuP80zZV7ftacHCRix7Q1Vewm9idIoXrt4q0WVJrGZPJnIIYrgH4ftheRziBOMP
-	w==
-Received: from au1p273cu002.outbound.protection.outlook.com (mail-uaecentralazon11020128.outbound.protection.outlook.com [52.101.159.128])
-	by mx18-00a35602.pphosted.com (PPS) with ESMTPS id 4jcsb6hey3-1
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=WaBqnDwX;
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=JYkG7LbL;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=q1mM6Z6p
+Received: from pps.filterd (m0297265.ppops.net [127.0.0.1])
+	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUKlj3941732;
+	Mon, 7 Dec 2026 15:57:08 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
+	cc:content-id:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	pfptdkimsnps; bh=reI4d1rvtgzaOVas1n4n7MP7omMrX4FgSlLhoBL6vjo=; b=
+	WaBqnDwXDG3slt86w4s9tJqoO3eqgbaGekDNZ/ee4fD8pCBlLnD7xI1emmUsn0lc
+	j8p4/ghAcQUokafAh6UDRgyCBjCfMIWAiY7my8Po56YpLvE7Qye3tAXYV+B5CzJj
+	oMQRkUBqCZ/HmY+Ni6DowKlykd3Z7qYO+/wEjB8bsJq5SgQm1dxHaZKBoz9O7bXN
+	k+DJC95QvDLXnB8mpCR4eQMSiw9aGBmRL8zudc8szEoegksKZV+E9gqo4F2CKdPF
+	xjNPXowywu/A3W8LZMXzXhgNPVH5d+UVRhmryaR/xJpQodjI7897qPCEB9hq9W3P
+	UsJSGuU9Ah59jm02Vp7G0A==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
+	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4je187j4kq-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 03:53:51 +0400 (ZP4)
+	Mon, 07 Dec 2026 15:57:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
+	t=1796687827; bh=reI4d1rvtgzaOVas1n4n7MP7omMrX4FgSlLhoBL6vjo=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To:From;
+	b=JYkG7LbLvuvHXZ9DIargbaytM1ZQMCAmeUaC5I1fNNjdgXqMVg+TBv5o6zHoc97/I
+	 o58A0E+KRabU+U/yHpHqkX3wcqhbG2Ksf9545AhtiFybddNYyJJIevWWyLiKowG+C5
+	 waUBkYQmAf75A2MlU9z0VKGMFoMYxDMk3ekJUZNa5sgaIS0YhAMiuB3YZCiqTmofW/
+	 dnN4clIuR5eRfIq6uiG8dtakOFMYscpJFhejwST2Rsg9WKzuvEoTFWVdDQK7wtSl4E
+	 2pFyXaav0az8trCJPGwj0DvTnsdn/yUAPOdi7bLEsbR4U9bmEaSnCx371ZJV1gTcJ3
+	 NLmE3rPKWerIA==
+Received: from mailhost.synopsys.com (badc-mailhost1.synopsys.com [10.192.0.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 1846E401AF;
+	Mon,  7 Dec 2026 23:57:06 +0000 (UTC)
+Received: from o365relay-in.synopsys.com (sv2-o365relay3.synopsys.com [10.202.1.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256
+	 client-signature RSA-PSS (2048 bits) client-digest SHA256)
+	(Client CN "o365relay-in.synopsys.com", Issuer "Sectigo Public Server Authentication CA OV R36" (not verified))
+	by mailhost.synopsys.com (Postfix) with ESMTPS id 7A673A00C3;
+	Mon,  7 Dec 2026 23:57:06 +0000 (UTC)
+Authentication-Results: o365relay-in.synopsys.com; dmarc=pass (p=reject dis=none) header.from=synopsys.com
+Authentication-Results: o365relay-in.synopsys.com; spf=pass smtp.mailfrom=synopsys.com
+Authentication-Results: o365relay-in.synopsys.com;
+	dkim=pass (1024-bit key; unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=q1mM6Z6p;
+	dkim-atps=neutral
+Received: from DM2PR04CU003.outbound.protection.outlook.com (mail-dm2pr04cu00304.outbound.protection.outlook.com [40.93.13.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-384) server-signature RSA-PSS (2048 bits) server-digest SHA256
+	 client-signature RSA-PSS (2048 bits) client-digest SHA256)
+	(Client CN "mail.protection.outlook.com", Issuer "DigiCert SHA2 Secure Server CA" (not verified))
+	by o365relay-in.synopsys.com (Postfix) with ESMTPS id 7740040109;
+	Mon,  7 Dec 2026 23:57:05 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=F5pqCrKYe2gzMMWdEK/MwRQUZwQUK/MSMC8uTwM2hUIhxQjZE3lV8X6U5PI4BNT9GhgY9aAFpYIK0ZfyO1qoElWIA0ugHs4HRugxu/YMSo1yvaZ16RJYYFiNjUwMOTB9fEaWZiH+WBITSsBUNJFsg7a0T++EewUKJVR/RxItUB9jmaKBgGKT0ZLR2KW6h+6FJdLvCIhcyFqWt9yDusUxv0ldfI52xaI1M1fMWPlaJ0H00/iddtTMhHQwMiD2Xy8EafwP7YG4eDfghVlxzamc68StZwHy+8HZKge9Pm9rqwEGL1U8BmsgcRzhyl9gnvax+YkuozzEO4XbH32ljTvSpw==
+ b=cCvFKyZiChD2GpsY30NHc811x0YBQy+1V/p5IBiVot/uuNmOWZh4qIqxw1b0AYaViQ4uhz5M6CeOY0wqRFoO5EhdQRyRZ6lyOUtx+BUMwqBNABuHSPywa22QcMHqVJOizZeYDG29JO2kuSyiwgU/b2wyDJQUukbnG30EchJGygEOQ/C8jVbSMaaFLx7f9Wn7fe9+kOs953V+Oqo0/TXBPuWfr08W1LPKaKF6znVBKKbw1IK8yhweiVaKjq4QhdTOM4xGorBSxVEl782B/iLhkJuVA7M2WNLQkhTtYNHJyCyN58iwnIKWDFrRiYSR7N4uMe1oojk8+dKatJ25jy4isA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5z5lfnu015UR/S7xZSc4ak2iQEXmpygehot7gVIxyKw=;
- b=vnrHimNvS02MTE+Ebs3mbgTL5YytPXX6LWuXWZvlAiQHCbdIWXWJbeCNXrrmwHJEt9zMuH19LFK51yQE92S9Ptss8ZDkAA321yiriMESiBqj8ylkSmRvmdQTHh4EEaIn48mkwI+aH6FJnxB438TStNFdJ0evXvH+ZZ2raZCJx4Hfm/NvTpvHddNZILfhmfq5MRe/coF1ErHdL0NlaEmR5cIzjXhSo1aGwrmPq/O8/My1JEkcA16Yb8JIYm/PR1DAYMqpJtRRT/3TULaSZqTBngV4CdpoXfSj8Jb3JRkmRvLaUUBWguS9/WkArxAhkFvCH8Yzl98Z8b9EC4BTGuSmsQ==
+ bh=reI4d1rvtgzaOVas1n4n7MP7omMrX4FgSlLhoBL6vjo=;
+ b=EpzwwnVkrq1B5RZi/YUMH6UIYRm4i+Y/f7x2FdmKy7areelAajMRAzKl2H7Weq5wsf2OEkVB+kgIB+if8gZsAszrtXDLUyqxrqWw6WZJ7Jpn3+iGfQ1DJkPjnFaqIJYJM1pTUlOzrp6/Rpg4Grjfvk48h3ovsKGoQzYDPdAzUWaCX6MRMAn7nwId/Eyu5lU0rDEae1oXvU1oB4/pILjzVPSqLRiP1kIOzuP1JfrGX0EctG9+zoeIFX34piDMMLzqTBic0DMwe+3DtG0caxzK32FHNf+L6Mw86BJmHQH9TwHMOnyHReDMzKsy85DwB7JBmno242SfY9fTVpn84BzPuQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mbzuai.ac.ae; dmarc=pass action=none header.from=mbzuai.ac.ae;
- dkim=pass header.d=mbzuai.ac.ae; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mbzuai.ac.ae;
+ smtp.mailfrom=synopsys.com; dmarc=pass action=none header.from=synopsys.com;
+ dkim=pass header.d=synopsys.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5z5lfnu015UR/S7xZSc4ak2iQEXmpygehot7gVIxyKw=;
- b=mfB5BHJwzGj2OmnjyCfCNLpI+CJxv/sndj+fCt5ICUNRJTz9fB+39k31khIopJ1OIa876fkknzBEfUG+32AJb9HAEb9o92tJ+5ojXvNDrrF4JTOc76n8SfeHXJbBGt6izR9T99eO6dxyqumXz21LKRUfAQK3AOdUKQW4ez83E7Q=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=mbzuai.ac.ae;
-Received: from DX6P273MB2314.AREP273.PROD.OUTLOOK.COM (2603:1086:300:c1::5) by
- DX1PPFCF1BCDE1C.AREP273.PROD.OUTLOOK.COM (2603:1086:308::1a9) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Mon, 7 Dec 2026 23:53:50 +0000
-Received: from DX6P273MB2314.AREP273.PROD.OUTLOOK.COM
- ([fe80::fe49:7015:de37:9815]) by DX6P273MB2314.AREP273.PROD.OUTLOOK.COM
- ([fe80::fe49:7015:de37:9815%7]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 23:53:50 +0000
-From: Cody Wu <cody.wu@mbzuai.ac.ae>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Gao Xiang <xiang@kernel.org>, linux-erofs@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, Cody Wu <cody.wu@mbzuai.ac.ae>
-Subject: [PATCH 3/3] lib/zlib_inflate: speed up inflate_fast() on 32-bit machines
-Date: Mon,  7 Dec 2026 15:52:24 -0800
-Message-ID: <20261207235224.1685-4-cody.wu@mbzuai.ac.ae>
-X-Mailer: git-send-email 2.52.0.windows.1
-In-Reply-To: <20261207235224.1685-1-cody.wu@mbzuai.ac.ae>
-References: <20261207235224.1685-1-cody.wu@mbzuai.ac.ae>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SA9PR03CA0003.namprd03.prod.outlook.com
- (2603:10b6:806:20::8) To DX6P273MB2314.AREP273.PROD.OUTLOOK.COM
- (2603:1086:300:c1::5)
+ bh=reI4d1rvtgzaOVas1n4n7MP7omMrX4FgSlLhoBL6vjo=;
+ b=q1mM6Z6pc+yOWjtcgkFjSQ+UdMKiDaOD4cYbZ9dNT/w7EODUsFillvJOBLbVBPBqs8OfN9tALCNWmE8hyHt95NceZHju/XfpRG5wlYrqvsNpKpT35P8ijctobO0TD63V9XIvOlMWJAN7VpXs+H2AdnG91fGq55RhLOMpo/8gR+k=
+Received: from DS7PR12MB9525.namprd12.prod.outlook.com (2603:10b6:8:251::12)
+ by BL3PR12MB6426.namprd12.prod.outlook.com (2603:10b6:208:3b5::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 23:56:59 +0000
+Received: from DS7PR12MB9525.namprd12.prod.outlook.com
+ ([fe80::4125:6ab7:5608:96c4]) by DS7PR12MB9525.namprd12.prod.outlook.com
+ ([fe80::4125:6ab7:5608:96c4%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 23:56:59 +0000
+X-SNPS-Relay: synopsys.com
+From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+CC: Konrad Dybcio <konradybcio@kernel.org>,
+        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+        "usb4-upstream@oss.qualcomm.com" <usb4-upstream@oss.qualcomm.com>,
+        Raghavendra Thoorpu <rthoorpu@qti.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH] usb: dwc3: Resend full Data Packet for non-compliant
+ USB3.1 devices
+Thread-Topic: [PATCH] usb: dwc3: Resend full Data Packet for non-compliant
+ USB3.1 devices
+Thread-Index: AQHdRUUCjgSZNeoy60WWZoJ6YXjaMrdSmc2AgAAo6QA=
+Date: Mon, 7 Dec 2026 23:56:59 +0000
+Message-ID: <axdGirbiL30ouQ3W@vbox>
+References:
+ <20260915-topic-usb3_tunneling_fixup-v1-1-61264d3103cb@oss.qualcomm.com>
+ <CGME20261207213027eucas1p2d05a526ee804e07f97565a3dc99772d0@eucas1p2.samsung.com>
+ <97c447d3-0577-467f-bc38-7417d0909623@samsung.com>
+In-Reply-To: <97c447d3-0577-467f-bc38-7417d0909623@samsung.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=synopsys.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS7PR12MB9525:EE_|BL3PR12MB6426:EE_
+x-ms-office365-filtering-correlation-id: 17070d74-daa8-468d-3933-08df54bdc858
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|11063799006|4143699003|6133799003|261009223027099003|3023799007|18002099003|22082099003|56012099006|10067099003|261102123227099003|261021121427099003|38070700021;
+x-microsoft-antispam-message-info:
+ n+S5sQOHd3GXLxso9O2gpouX7G50fyP6sUfIZ04iGsjVHeo7VfimWNay768oezbgjglES8NP5hMVEC06begXFSCRlBszGVe9kmaemdA2n1n6HoLa75qK3Z3tBTAVeguN6uKGUBzR7sa6VGf/jwOxMmMIKIOwm6pAp1yg096Nq76nL8w+DHd0awK4nQhFmqTH+DmNkr9sjdCPArSCi+lP8jUQRAO4wA/Jkpe/tZ/l3W7RD2OqhVBeJY26cPBw79FaLnV9iSQcMsiLF/rZQt0ZfqDhK7QczArFFj1Aua6rzF+fWCKYYkE1o/yWhuWrW7jHV5t9vaJDD7U66DRzs6+cCckXzjbxS4QD/ZNHWuLg0QKktjFeKoRNs/Uy+sQWQ891zoAEMllXZTFElRHvhKOgudWbIGOgxBiDwToVyN20pHMEUC/ExS0+jV4Xmwj9XtSSO1qvd08J5+S+WzNqMDemNR1nR1Mt8se20E2T+Xq0acyPVIzD2262foiVUjhZbRR7+z1EIXCbJKROMTipdxB5AKVD3c9kkLLlkDvEBY91xhwffdCXbIf+MGo4arsEtt9lafXBKwAbgnDz9F9BV2qnWmMl46ds2d7IWDrG+y0Xhmkjka1zI36D2jkgqecPnBdvWlwwDsZiLdU+I+C4t71UEBp4RatU+CtKkXqiCPIyBIyPHMlyC2kBR0D/VnrdqFF6Fen0k8XybmqwUzYkipCKllI8h2rQKdxocZwNDnIxqqo=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB9525.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(11063799006)(4143699003)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261021121427099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?SWtKY2tuOWZabk45eE9BeHlqT1BLaGp2UkNORGtoYUF2aGd1VjluNDlxSGl2?=
+ =?utf-8?B?VHNNU2lIR1NoZkhZQlZzQWxPanE5UUlPWWM5MHMyajJYRCtyV01RbFczWnhE?=
+ =?utf-8?B?Z1V6cUd3U0doM1R4VWlBekdaYWJPZVhqZHROZE9oTThqSFhVVGRENG80Um9I?=
+ =?utf-8?B?NFNlQjFLZWZSM0tLWHJjL1NyOGZJVlVRTC9rcXhDQmNEcXZ0L1lkUDAyRS9U?=
+ =?utf-8?B?dWtyTE9uMTg4ZVhpZXAzbnI2cGhxNXMrN29lTHR2UHlwWkhIQTJHc3h2bzR1?=
+ =?utf-8?B?OHo4TDhQbWxOcWZjdXVDRXVoNGppMUYwb2REOGpzQmF0clZWRkQ5N2llWmRG?=
+ =?utf-8?B?L01UdWE5ekg0ckVhYXJ1dVp3Qi91cGQ0MmRxcmxVanVTc2YrTnJKTXdQcEx1?=
+ =?utf-8?B?ZkdDVkFQdmZrRXhOd1pkZURWS2FTOFBEcktlZWE0dlZsZFpyTit6OWcvZ2pD?=
+ =?utf-8?B?WXVhUkk1TU9JZjRHK25HcUN3b0EwRnJIbXlCUll0ZWRHTmZuUlVZY1N3VmE0?=
+ =?utf-8?B?L3RLd2t3dVVBRkJabVVNSDk4N0xjMFkzWEsxc01pN29oaUYzTmpXQys3UnNa?=
+ =?utf-8?B?UzFqUy9BWnhMUlhTazFBdHJFTWlXQjZXOWhWamVuaysyd1pvZUxETERpUVNX?=
+ =?utf-8?B?T1BWeG5HbDk0anhFdHYyclRhVHVuSnk2elVwS3U1NFgwcWtuWUFxcHpIUjhY?=
+ =?utf-8?B?TnZWaFJsTHY5NFVLY0JTNDJVd28zRUFndjBQczVJTXMycWhDc3pyRCttU1lk?=
+ =?utf-8?B?eWM2TUtraVpzM2xZZVI2N25VVXl3ZURUbFlhang0QkxkeXp1YmVhTHc2UEoz?=
+ =?utf-8?B?dDIxNkEzdXpjV1JGYmJYc0praVlxODRmazM1K1dud0doQnB1cjdSVkUzeWI4?=
+ =?utf-8?B?bnA2SEVzZTUvWUxQVUlHVTY0UTJWS1Y2WXFtWEQwVFB4aXZQaDNteHdVVDI3?=
+ =?utf-8?B?bStYMlI1Q0lNNVdPeHBHRTlPRFp6SGgzOE55WjVFZC9zWlRjTHdLT1Q1Z21w?=
+ =?utf-8?B?M2N2UUZWVlhZNlVzZTZiQmRTYUYzOWhFeko4NW1QaGg1V21YWXcxeHo4aFI4?=
+ =?utf-8?B?Y25jaW9jaGhWdWJRUFlaREk0Y0pldGg5OFpvVzBHTXpBaWZ1bGtwRnJZUWkv?=
+ =?utf-8?B?Nlp2TVBxNmpsckFmeE5JUEJ0dmZPYlJPU0RENU5LbFAvbnVnZW1maTFRS2tZ?=
+ =?utf-8?B?Zk93eit6NWF1dVNDWWw0UjcycURBN0ViQ0dnUmJzTjBIZ25US1ZUZlhlQ2FC?=
+ =?utf-8?B?OTU5d1IwZlZFMjB2V1VWUDhaVVZxcCtwN3JkQnlhUmx1TmR6WHBjSDdoUGwv?=
+ =?utf-8?B?dWg3WnhBR3NXdjVJUHBsMUFnRnltRysxc1RibHNqRXQ1MktsWWgzR01naTM5?=
+ =?utf-8?B?SldxRGN3SloySjlGckpmaUpVbzdUem92eFNWY3BvN0lrdEV2UVpaeHJ4UGo3?=
+ =?utf-8?B?dFRpSWlDbmZ1dGxFQU1HOVpuZVhkcUNwckEwSWIyK1crNnlmRGE1V2lSb1lu?=
+ =?utf-8?B?T1Vva1VGWkpGakdzRk80MDN6Z21KZkFldllxWXlhYURmVEc3UmlyclgrcUx6?=
+ =?utf-8?B?QjA4WXhMT2N3TzRIU1FMd2V4bkQ3VDdWMVRMZEhVeG1mWDZWZXhVS1lWVGM5?=
+ =?utf-8?B?VGNMQ0gzVnhpaSttOGsvdi9xdjg4RTQvcG84aForS051OG5wd2FNOHo4NFZr?=
+ =?utf-8?B?ampWa0lnQTVCRWhzbGFMU2NxMS9tdWJzemlCblVkNEdqSEpLMzFGcVVJaWli?=
+ =?utf-8?B?ZS80MGd5MlV6MnNKVnpHOFJLRHU4Z1I0TWJzZ0J4SVcwTG9SdFhqVlRUWmIw?=
+ =?utf-8?B?eTNMNXJNZ2xnc3puVzFVeDkzZWFta3VzVkhmLzhjakdNb0U3eDZyNlFFRHVH?=
+ =?utf-8?B?Mm0zU1VjSmVuUUkrQ1FxY1lpbXRuL1UreWRZbGNTUDkrUFRnU0JGMm5uWFlU?=
+ =?utf-8?B?M20zWEFXUXdUMDQ3MWxaY0VYUVVaYlpEYndVeE1zQVN3aTRsaC9RUmhzMTZR?=
+ =?utf-8?B?TGFlRWFQUkE4UTNUOGFkS2VLeEI5b2VoQUp4WXd3bHFMMC9sTUtFb1lSbWha?=
+ =?utf-8?B?TlNjb2t5bU9MeE1JUTZDTXRiVm5Zem9PWHlPaUltcWU0UWM4UVZBNXpzN3Iw?=
+ =?utf-8?B?d3dob3M0MlhYU0pyL1luS3ZpY0w4WEk0OGpkMGxhbDkzOXd6bUR0eit5ZkM1?=
+ =?utf-8?B?THViaFpZRWlkMW5MQkd3eDgvUlRUV0ZxZ3ozR2d1UXJVekZhV3FpT25sV1Fv?=
+ =?utf-8?B?enV5eTB6Wm0vMkpWdGIvVEQxN3lzS3lmUmxWWExHZ1R3cXFqbEkzWFhCbng0?=
+ =?utf-8?B?aE8rQVdWcCswYnNHVEJLTEVIWndLTjlmMUZ1cGJ3ZGJzek9TaWg3dz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <62E0901B6ED2094DBCC5F3A4C78DD4C7@namprd12.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,436 +229,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DX6P273MB2314:EE_|DX1PPFCF1BCDE1C:EE_
-X-MS-Office365-Filtering-Correlation-Id: 38047841-0649-43f6-5f57-08df54bd579d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|786006|366016|376014|52116014|1800799024|11063799006|5023799004|6133799003|18002099003|22082099003|3023799007|260925021311599003|260925021911599003|10067099003|56012099006|260925022911599003|261022113327099003|261021130227099003|261026130827099003|261026135527099003|261021135927099003|261021133027099003|261026140227099003|261022115727099003|261028144727099003|261026121527099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261021123027099003|261009223027099003|38350700014;
-X-Microsoft-Antispam-Message-Info:
-	SeKfKcexP/BZpRbqOhe8fkMjNlOqimHVub+xk2P4rVHDG0QDJsQqyWbFUf8JZbSEOsW/Gm0NYeaGdDSDsdZLHebVBL2vdEQcoIgyAM2ysvrXSn8UOIEVk/L1b2X0ooze0+6K2yXPd4IdVotWsKO7JrXfs2KWIvACt+gQrXWNZr0daTNFG1ooSWobehRbbwPY/sCtHUcAU1SqB78m3wuD73pcBJWDVv8AOzTKZAhPYB/IygQt96Rp2XDzbLJNReNMeS0aY7yKkfFbtd+sdyHB2UABV4WwtCJ0jotfthmysTYBu0LkErHHYBQtQw1Z2yBIoRJ1OpqtohiLQthCmGBEitzAxuV1035sdjRtInCK4NObw4XcTO+bdkq6o9jMtAFTJViG9dmj9PNp5tO8hzGkg7Y6VYk9uZye993dw+u0wEVfl/N/nbLvdJuq8QGq4ujXUSV0djsJxzg44lWvctTCqhMH2bdxyN6O9rzBJhdp0JRKPrHHa/EDlCgrkv/4xDgB6jHcAEaCIA5Ml1G7Y2jWBoEs/IOvcL77Op6jA3CyHVGAHgFHeuvoeqX2iqAzosW5yFLA9p6/Vg7AWeDA9Sw6zUH6jDXnL2+kPmPekcvsvM7URbyDxOU/TpdvOG8s5dwwW7eyLh/iHoc6v1csGz/xhiMtoFgYnLKJ9wB5//C5puDtu5SVZMG3jGdoF01YqiAPfYPeO7n1RF9xJAozLYSwpxJdpzZcaMvzROafw4TW5vg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DX6P273MB2314.AREP273.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(786006)(366016)(376014)(52116014)(1800799024)(11063799006)(5023799004)(6133799003)(18002099003)(22082099003)(3023799007)(260925021311599003)(260925021911599003)(10067099003)(56012099006)(260925022911599003)(261022113327099003)(261021130227099003)(261026130827099003)(261026135527099003)(261021135927099003)(261021133027099003)(261026140227099003)(261022115727099003)(261028144727099003)(261026121527099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261021123027099003)(261009223027099003)(38350700014);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?f8TZuJo87rYkZHNgWZOjp8o6deP9FQthTzgItaCGtPbUb5gxzc1LxtNoYws1?=
- =?us-ascii?Q?L5Wl6TD74C4ezyd3affeRa/Mwh5RwbdX3FM2wmYTv8PnXfCYinTlkog6zClB?=
- =?us-ascii?Q?/Mxd9z2OQZ5k1238Ksb/LHPUAmaZDspg22qMwEKzrztopLyzyfITXAohTYbJ?=
- =?us-ascii?Q?4bb/zL2qhhjAkZLR9FHGFLh4YqGQBl6NGERBwHgQSR39EIXho0sqQAlnYXgO?=
- =?us-ascii?Q?e4s66aif0robuBU40ysKcxggvBQIx735dJWmZ6SGhcNFxECw6L9pdyhHAAzR?=
- =?us-ascii?Q?8Db1daYIXw0KKoV2hcLSlW9XmxSFdtDfRZLaTjtQDiLBRCZigxJb90lgksSZ?=
- =?us-ascii?Q?pf11iiLszHOjdMipFmoJGX9scq+8FJ32JAOaF3FCkMqrvJQXJxh+jPKADAPQ?=
- =?us-ascii?Q?rTVp0pGu9jYvIX8T5lcWKW3OHQ/6T5Byj37PMLwIoKCbk/aK7OnL8biZMQw8?=
- =?us-ascii?Q?0sGrIgvuo8YTZ0YJKovNpoURHlYiIZPs1VcxRzmZPEiLB0fRAS+ts66mQ5Zz?=
- =?us-ascii?Q?rbi3C6e3/0iY5wqa1fWYjtFZROINUvGTtNppD8aJisbZa24J6z0YuG9I/U7y?=
- =?us-ascii?Q?bRMIHvtWeguXEi/4QRRCB2z3IULUi0QcPRjIMrh+twg7hxkrrHLor1QnhmRr?=
- =?us-ascii?Q?LOhSCdk8J79DhjMhFtanuqV3xpJtG2E7ntDA3GJQbIgCTZc5Z7wKOsdS4QXO?=
- =?us-ascii?Q?SgXN9Khx4WKyw/hv+ZtcJK9ls6m3y6hOOMFStOSo85flZjRB0b/YhikOKFuk?=
- =?us-ascii?Q?Z/hN5R/urmWsBx8e35CrzHqDOA3iKQFuxRSpEwI2uRU63/LAXsOw0yux8fGu?=
- =?us-ascii?Q?/uZbUH1Wls0VG5R0MnFXTlQ0PSBsw3yKEIKfEYpDfEufQVBctmf4oonR12Ah?=
- =?us-ascii?Q?kWqyTmAiCLXukJD9UeWxYNT3ekoNj73vDDLQ6CM6efY6N1VoRBr9AViPC9lH?=
- =?us-ascii?Q?91fK/PrTaQbabh5IRx1njXnQFiTBDxlo3X1dzRYQXVLDaTDjbc9zCm7NQ9OC?=
- =?us-ascii?Q?9lt+jgmnWSscu7p1IqEQpIfBrjid0JX470Fu6/RkoCULMVpvbu1+OhEZmLHc?=
- =?us-ascii?Q?HUS4xlMmdakdNZllPWu4iDzLWhPIIAskMLvB8n7mU4eRNlfV6edTmrB4sVIL?=
- =?us-ascii?Q?3mMAnJyOzYqg+mKZEbhApEIYSDxvPoRleew69J6qyUambEKKmqroKgCB5yee?=
- =?us-ascii?Q?bk1M9lBs/F69lqPMg6goUUYzDIkGPW6btqGSPBGQ3s7uQ2gXUq4iSppMEXdu?=
- =?us-ascii?Q?iGrbwj8lt8FJzfN83WsZnm2FtlFTu8g3fJn4f0Dzjd3dwwHAjWx5KI/O7T+Q?=
- =?us-ascii?Q?fuuLGdD8QMPDOjL8+8poPa/3AszYnxRPJ7cU1cggVQgTx4vWTjrLTbHf0pdr?=
- =?us-ascii?Q?TFykBGsFwiKSBg2csOWxn6zc/38Mr+8qB7HrYraUncUymHUqDVZHaviQLhnp?=
- =?us-ascii?Q?ymspLm7Jxv6Q+85YHrNPGL3RHUhtuCN4EP2KgiTZSa9G3aPqXwLAXJXTUyf3?=
- =?us-ascii?Q?h+3O7RbWGqsUPdz90Qy4q7jzIC7a5/Qrql7phEi9J9XKN1I9mUELtHgJEsz9?=
- =?us-ascii?Q?Y+aBUswCLREd48ZK1soAF9yBC5rP1mNNZ2yemHfYm/pGQ6uQW/KRroetoyrG?=
- =?us-ascii?Q?1vzYSEwyd2tG95IBvQhf0RmuHmIZ7/dwcvGjtSNDvOqnIRXUN4xoXAbgxyRa?=
- =?us-ascii?Q?3Bd0/CoOAq1f16SK7hLirSivYMaiWRouRKLBPsr2IgFRD3Jv2D10wtPRn4oH?=
- =?us-ascii?Q?/axLQRqmBw=3D=3D?=
 X-Exchange-RoutingPolicyChecked:
-	EJqPBBAF/I+NJp3DU92r7y9aG9iFDHBYV7N2Q+GiBVAe3zy8Q4/wkoivzVUCcVIXDCdBpE3MptqRtvSLSicGPIphp2hH7od+QirgDEhHU3zXwnDtqJYNhCB45NZ+v4AQTksdiEoARbQ40ncBlx2yt//i7t48AbyXOQoepnCHdKfcZ1i/lJNj8hmfhmEv/EGJdgSPPYqRekzoIRPbBqwqkwYJmihb4lIL6fa0vc93JoC1RL+CHfT8FYvT+OcMJMzv7yioJtc81mWthuFEGP85YM3jkpY9ZJJS0YwytIa6oa3FwDfurIkB352iFUlELS0jALNhvqW/LVVYkPT398krUQ==
+	U0FWFBukRKgdmPFQ+XcU5rdKi1xCqO+T9kM+qgpk54+zCbXJMRpLDaTLwHAMlRRlMWkyL0L+bzOMJOCXHorlKGndgaBqCDQlf7gPBAUjptEtXRR7rnDNTBRQcJUDTiB1HMNvYZ9v4uRhCMc/Zc2kzcLYO3zcC4SggFVr/O7XJ7Fwv8rPBBM8xgdojXgMrlZ+VcG9UhdC1yOT125nkXYFfLq6v5XgU5GfWnPZ2yyUQBQOv2gZv2WYgnhkf6JNY5/64D7baJ5SczPypD+oXIDJAat3JSU9CXROuIZ8CPpns2tG/JNHFN4Ovf9fLAulXr1WZBYOfPh4ACIWxoOOF5LuWQ==
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	8qK8a9qHBiL+VHF/CRH3HVr56z6dQIHwMxCSza3rgIsXCxWcImmzd9ru5FJytZ9pkfhkzO+9YMQdjXXNLvAl5chb3gEiKxXYwy8tfCyU00vDxzLLJgnF+Inbiu36Ot8XACSsUOLjbWAHz77NRE924BJYWvSPOyCiJkNzuHrC9sGgeOoC7COxgIPgT1ojxgs9zbPUwTFMbSCTGgfO4jPduAwd5yGoKq/K0dEnNBDckye5+rZYB+yVG2thI/O9BN0q0305VSOrD/WbljXFHAltpFaicWm9kAma8vS32pmW/BALKpr2m5u9zT0fbqcR/HzXlOWmKCx0/9ZeDlN4sD5nPCVDoEepID+HYmu136Jbl2bpoHUOkpug0raWHw7REk0FMosTjRxwv1QDlsJYjZOyBtx0VYBu5cP/0Nhja09YljiZ+jKvgTPGYGrwrOPxE2ueItywQ1hhtwzaUp8oJpobtgg8Zl7UlTQ30xi0fGxzGOBXnA3aLlCFF39URJQhU67m3PwHfQppVbDrBDbybA6czhEiqhqTMlbmOvVAsJju6iRwSQDFJis45K0lGTeqOQ7jDQTJj9vqEWov/G6qTfeBkJYUxy1VsaqYn+POFvVlu4wOuZN+pev2i4sJvVUnJKfG
-X-OriginatorOrg: mbzuai.ac.ae
-X-MS-Exchange-CrossTenant-Network-Message-Id: 38047841-0649-43f6-5f57-08df54bd579d
-X-MS-Exchange-CrossTenant-AuthSource: DX6P273MB2314.AREP273.PROD.OUTLOOK.COM
+	nLhiuNLG2pCIMhNp6i6zFAfjXGvE+KRiTWwUQ9i4pzclwEbIwl6QM0xKVRx2l/2DK6hoR7CURKxyTzrwMhLM0LNMbI/7a3SR9vFGdc0rA2ODiI+SpwZnYvTqS90pXMKanjzSZNAoK88IjzkYtMkh7J9YzI3bokJgSk5DkrmSPpNLSX5dLQo06N/iUOzi+1IP7nenvocwwQ7pwikeZMnveRu1+pdQFND9fQwpVPA7Kp3H4aFp4K5iV21K9d8Jnsh/cSnwwYSxaB2/d6e9/26aWIXP+HxafQqerkntPqiiHbUoeY7KwHKryig4kWu0z9PtNC/gW0FcN4VV2Wdq7K+WFaKVse+DEA680RNqgcTuqY1sueojouN1a/NUQycKaQKuzalUlAje9nMUI57B5v9YS7jmKqBAg/YjN1fJiW64j4Dh0MqgIh2ic1SxHwjVYvatHjqrVNA0VNuAwvGL+JsWfodg4EyA3/PflRdRyyrF0asWh9vSqpwjZX398hI+cq2dzJwxEUwP4pVVgwxk9VZ3lBWVEdBKyGbkAAioZonfITwQ1X7xDmlwtrNRj1e40UGLWmko5khUWvs5YtNeVEYQaIJ1iDxcwxsnXwi9Acfc0xc1BXmH3Ttdb/wDMkS3qsYrLjwQG2mA3+sJlHWiBaEmPA==
+X-OriginatorOrg: synopsys.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 23:53:50.8083
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB9525.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 17070d74-daa8-468d-3933-08df54bdc858
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 23:56:59.6409
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: c93272d3-1b07-4b3d-a3b6-19b34a973915
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cEt3kzGiXieM8DB0oZr8U9puZsweSO3Pe9rj+VuG99GuDjJqF363cKv48gQKMC93rF7O9k1yF6V8BYBx5p938w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DX1PPFCF1BCDE1C
-X-Authority-Analysis: v=2.4 cv=D8HSufRj c=1 sm=1 tr=0 ts=6b174710 cx=c_pps
- a=vPxqpWRS7xpVHjJhWmL56Q==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: c33c9f88-1eb7-4099-9700-16013fd9e8aa
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: VgFfAjrSXLXiHK3n/HNfN8BfMYCs0eW6q5ksFx24WeHNdpqiTNmyx7YCjSz8ETwSo+g/2kkcnjJFps0HCJyyPw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6426
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4NSBTYWx0ZWRfX2va+IDpdf9nc
+ m8xQ1PBvD/CzDR/a2axmsEJ47Guos97pNq0kCRiHOi5+hLHFth105W18s39USEy4fvHkmAEjn+A
+ 06sVHw40kcVaKXdrnaATv7qmrigZCDk=
+X-Authority-Analysis: v=2.4 cv=SqkFe/O0 c=1 sm=1 tr=0 ts=6b1747d4 cx=c_pps
+ a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
  a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10 a=aQvQCa7QHqIA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=QdMwLR48cosC4d8wL4pC:22 a=G-a_EjH2cWVWi2pVNK97:22
- a=NEAV23lmAAAA:8 a=SVhvynpJN7uwKH8ekrYA:9 a=7Bw92gUKpM48Eze6:21
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4NSBTYWx0ZWRfX83NxIcAm30G4
- /vVlCaPuXOm6Y6lNss66e8uAkRzl/ZMdZPqm3WnsDi9scX+ZvnFSWnybw1oo/dIUZLeawWlbWGK
- NVbEHU2eqrLdAYCwdwyJKue6dBXJGQ/Pfn2g+/8WVkjiGGh2mNUpxE2VsNoz7ITYdlrCbKeV665
- 5FVI5VkJT1PkRqDYw199hLNUL7Z6GBKSHuX26vu5nq86qdS+A3HpWK3V11JOGF2wIojIDuhqJGH
- g1FCyWBgXGRlL3VBZjMRqmyOocGe+/11rC5DdJJv/vCS3sFUDUXRHORyA1fJ1ozICuBVibbq3gd
- UxhMAHoDvGo1oP0zQpt6Iip50wVRwbzY0m0kOuB50v3V/ycEpLoHHMpoXHByjaeff/qc7dB16c1
- 6XXd85xZJdO/cvlJTDF34zaxnb9Q/wTlS3KRKiBT0yTbhBZJG+fNqT71dURm+dPk95LjUmWSLBb
- TMwp1Mj0KOHMAGtvAuw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4NSBTYWx0ZWRfX6gBQa5/c7QiZ
- jxbRPRbapl4YX4HexVUy45sjyGFejK6nx+zSUbaOMteUzXXS24ltCJLl0T3R7d9n1rLJeyyEZX/
- CEofozXy6zCVmSWurMexnvFH8KtLvwk=
-X-Proofpoint-ORIG-GUID: 73UrKXMaPnpmHkQ6ZZcL5rcABb2V7lyD
-X-Proofpoint-GUID: 73UrKXMaPnpmHkQ6ZZcL5rcABb2V7lyD
-X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=11989
- signatures=596817
-X-Proofpoint-Spam-Reason: orgsafe
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=tU_645BZ7FZt8VqRJtHG:22 a=-4-sGo8i1FcW4KD7_GeR:22
+ a=EUspDBNiAAAA:8 a=9B5STSKkHQnMbx5a8LwA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4NSBTYWx0ZWRfX7DIRFQR2WJgS
+ D+212UVmeoRVQkTF9qXb4o0lsl4KWdvbxBph7GN/VlLQh0IvySS0Qb/kGi9xU/+B8eO5bBBz+P8
+ tQusJAemQnSkZZuTsrmYJq5Kj2vTbXoFWyNAcTM47BiGDTzYVCaEugTpvHcFmsEdPLJplTncr5B
+ U6q792+BAy6fFQngg3MeYOpDl9UfiXNNJ2HJTZ2CyBc3wCIcCcIuDN7MIUPjOsszsyzWcyJx9X7
+ lV93u8XUOjX+D5oKxAzr7fCWyoGBz5OTl69HC42LhIBaExz+lqyrSi7qmLLXZntk0Coz8RT1XFr
+ 8fLsnF2N18vbTR+4J3QMWIDpRr0QJOqBKEY45nKWlkhezy9VVgjasu3yTIjnAXy6TLrXFjT7G3+
+ VLe11Pk21gfJpXixOI0u8ryDmqQRchkMOZKsf7SwHTc8QlCMybjqF1eQMiuxlmKjEhNhQJfSJpP
+ w75zgcwNH5hHDY69vwA==
+X-Proofpoint-ORIG-GUID: clKSLRknBzRCxSpCcRSmrUvtWK91XstA
+X-Proofpoint-GUID: clKSLRknBzRCxSpCcRSmrUvtWK91XstA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
+ policy=outbound_active_cloned score=0 lowpriorityscore=0 adultscore=0
+ suspectscore=0 bulkscore=0 impostorscore=0 priorityscore=1501 spamscore=0
+ phishscore=0 malwarescore=0 clxscore=1015 classifier=typeunknown authscore=0
+ authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2612040000 definitions=main-2612070085
 
-On 32-bit machines with efficient unaligned access, let inflate_fast()
-first run a loop with a 32-bit bit buffer, refilled four bytes at a time
-without branches, that copies matches with the same copy_back() as the
-64-bit loop.  A refill leaves at least 24 bits in the buffer, enough for a
-literal/length code and its extra bits; the distance code gets its own
-refill, and its extra bits another when too few bits are left.  The loop
-runs while 11 bytes of input and 273 bytes of output space remain (an
-iteration writes up to two literals or a match of 258 bytes, which the
-copies may overrun by up to 15 bytes).
-
-This is the loop that Mark Adler added to zlib in its change 3491b75ad347
-("Speed up inflate_fast() on 32-bit machines."), in the kernel's style.
-On big-endian machines its loads swap bytes, as the 64-bit loop's do,
-where zlib's 32-bit loop loads a byte at a time.  copy_back() now writes
-runs of one byte with two 4-byte stores where long has 32 bits; its code
-for 64-bit machines does not change (the x86-64 object code is the same
-with GCC 14 and clang 18).
-
-Every call returns what it returned before, with the same output, the
-same input and output consumed and the same message, for valid and
-damaged streams alike.
-
-Decompression speed in MB/s, before -> after: measured as in the previous
-patches, but as 32-bit x86 code (-m32 -march=i686 -msoft-float -mno-sse
-..., without -mregparm=3), GCC 11.4, level 6:
-
-                       whole stream  16K in/64K out  4K in/4K out
-  Silesia               411 -> 618     386 -> 539     349 -> 404
-  Canterbury+Calgary    422 -> 634     398 -> 543     350 -> 388
-  enwik8                310 -> 500     289 -> 421     256 -> 296
-
-Levels 1 and 9 are alike.  With clang 20 the gains are +47% to +72%
-whole, +33% to +45% in 16K/64K pieces and +2% to +8% in 4K pieces.
-
-Tests, as for the 64-bit loop:
- - Built as 32-bit x86 code with ASan and UBSan, the unpatched and
-   patched code decoded 5.1 million streams in lockstep with the same
-   results after every call, and gave the right output for 255 million
-   splits of periodic data into exact-size output buffers.  The same with
-   the 32-bit loop forced on in a 64-bit build.
- - ARMv7 (with this loop) and ARMv5 (without) under qemu-user, and
-   big-endian s390x with this loop forced on, 24000 streams each.
- - 30 million libFuzzer runs as 32-bit x86 code, and 7.3 million with the
-   loop forced on in a 64-bit build.
- - i386 and arm (multi_v7_defconfig and multi_v5_defconfig) build with
-   gzip-compressed images, so that the pre-boot decompressors build this
-   code too, and lib/zlib_inflate has no warnings with W=1.
-
-The patch, the tests and the measurements were made with the help of an
-AI coding assistant (Claude Opus 5.5).
-
-Link: https://github.com/madler/zlib/commit/3491b75ad347a8560027750e25b1fb0c9e3e5d0c
-Signed-off-by: Cody Wu <cody.wu@mbzuai.ac.ae>
----
- lib/zlib_inflate/inffast.c | 207 ++++++++++++++++++++++++++++++++++++-
- lib/zlib_inflate/inffast.h |  13 ++-
- 2 files changed, 210 insertions(+), 10 deletions(-)
-
-diff --git a/lib/zlib_inflate/inffast.c b/lib/zlib_inflate/inffast.c
-index c664bc2..76fe1a5 100644
---- a/lib/zlib_inflate/inffast.c
-+++ b/lib/zlib_inflate/inffast.c
-@@ -27,7 +27,7 @@ get_unaligned16(const unsigned short *p)
- 	return mm.us;
- }
- 
--#ifdef INFLATE_FAST64
-+#if defined(INFLATE_FAST64) || defined(INFLATE_FAST32)
- /*
-  * Copy len >= 1 bytes from dist bytes back in the output to out, and return
-  * out + len.  It may write up to fifteen bytes after out + len, so the caller
-@@ -53,10 +53,12 @@ static __always_inline unsigned char *copy_back(unsigned char *out,
- 			from += 8;
- 		} while (out < stop);
- 	} else if (dist == 1) {		/* a run of one byte */
--		unsigned long run = *from * 0x0101010101010101UL;
-+		unsigned long run = *from * (~0UL / 0xff);
- 
- 		do {
--			__builtin_memcpy(out, &run, 8);
-+			__builtin_memcpy(out, &run, sizeof(run));
-+			if (sizeof(run) == 4)
-+				__builtin_memcpy(out + 4, &run, 4);
- 			out += 8;
- 		} while (out < stop);
- 	} else {
-@@ -65,7 +67,7 @@ static __always_inline unsigned char *copy_back(unsigned char *out,
- 		 * first dist are right; the next step rewrites the rest.
- 		 */
- 		do {
--			unsigned long v;
-+			unsigned long long v;
- 
- 			__builtin_memcpy(&v, from, 8);
- 			__builtin_memcpy(out, &v, 8);
-@@ -75,7 +77,9 @@ static __always_inline unsigned char *copy_back(unsigned char *out,
- 	}
- 	return stop;
- }
-+#endif
- 
-+#ifdef INFLATE_FAST64
- /*
-  * The eight bytes at p as a little-endian number.  __builtin_memcpy() keeps
-  * the load inline where the pre-boot code builds with -fno-builtin.
-@@ -256,6 +260,192 @@ dodist:
- }
- #endif /* INFLATE_FAST64 */
- 
-+#ifdef INFLATE_FAST32
-+/*
-+ * The four bytes at p as a little-endian number.  __builtin_memcpy() keeps
-+ * the load inline where the pre-boot code builds with -fno-builtin.
-+ */
-+static __always_inline unsigned int load32_le(const unsigned char *p)
-+{
-+	unsigned int v;
-+
-+	__builtin_memcpy(&v, p, sizeof(v));
-+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
-+	v = __builtin_bswap32(v);
-+#endif
-+	return v;
-+}
-+
-+/*
-+ * Input and output that each iteration of inflate_fast32() may use: three
-+ * refills of four bytes (the first two advancing by up to three each), and
-+ * up to two literals or a match of up to 258 bytes, which copy_back() may
-+ * overrun by up to fifteen.
-+ */
-+#define FAST32_IN	11
-+#define FAST32_OUT	(258 + 15)
-+
-+/* two literals from the root table fit in the 24 bits of a refill */
-+#if 2 * LENBITS > 24
-+#error "LENBITS is too large for inflate_fast32()"
-+#endif
-+
-+/*
-+ * Decode with a 32-bit bit buffer while FAST32_IN bytes of input and
-+ * FAST32_OUT bytes of output space remain.  A refill leaves at least 24 bits
-+ * in the buffer, enough for a literal/length code and its extra bits (at most
-+ * 20) or for a distance code (at most 15).  So the distance code gets its own
-+ * refill, and its extra bits another when too few bits are left for them.
-+ * Returns at the end of a block, on an error, or at those limits, with fewer
-+ * than eight bits in the buffer; inflate_fast()'s byte-wise loop then
-+ * continues.
-+ */
-+static __always_inline void inflate_fast32(z_streamp strm,
-+					   struct inflate_state *state,
-+					   unsigned char *beg,
-+					   const unsigned char **inp,
-+					   unsigned char **outp,
-+					   unsigned long *holdp,
-+					   unsigned int *bitsp)
-+{
-+	const unsigned char *in = *inp;
-+	unsigned char *out = *outp;
-+	unsigned int hold = *holdp;
-+	unsigned int bits = *bitsp;
-+	const unsigned char *last = in + (strm->avail_in - FAST32_IN);
-+	unsigned char *end = out + (strm->avail_out - FAST32_OUT);
-+	const code *lcode = state->lencode;
-+	const code *dcode = state->distcode;
-+	unsigned int lmask = (1U << state->lenbits) - 1;
-+	unsigned int dmask = (1U << state->distbits) - 1;
-+	const code *here;
-+	const unsigned char *from;
-+	unsigned int op, len, dist;
-+
-+	do {
-+		hold |= load32_le(in) << bits;
-+		in += (31 - bits) >> 3;
-+		bits |= 24;
-+		here = lcode + (hold & lmask);
-+		if (here->op == 0) {	/* a literal, and maybe a second */
-+			hold >>= here->bits;
-+			bits -= here->bits;
-+			*out++ = (unsigned char)here->val;
-+			here = lcode + (hold & lmask);
-+			if (here->op == 0) {
-+				hold >>= here->bits;
-+				bits -= here->bits;
-+				*out++ = (unsigned char)here->val;
-+			}
-+			continue;
-+		}
-+dolen:
-+		op = here->bits;
-+		hold >>= op;
-+		bits -= op;
-+		op = here->op;
-+		if (op == 0) {				/* literal */
-+			*out++ = (unsigned char)here->val;
-+		} else if (op & 16) {			/* length base */
-+			len = here->val;
-+			op &= 15;			/* number of extra bits */
-+			len += hold & ((1U << op) - 1);
-+			hold >>= op;
-+			bits -= op;
-+			hold |= load32_le(in) << bits;	/* for the distance code */
-+			in += (31 - bits) >> 3;
-+			bits |= 24;
-+			here = dcode + (hold & dmask);
-+dodist:
-+			op = here->bits;
-+			hold >>= op;
-+			bits -= op;
-+			op = here->op;
-+			if (op & 16) {			/* distance base */
-+				dist = here->val;
-+				op &= 15;		/* number of extra bits */
-+				if (bits < op) {	/* for long distances */
-+					hold |= load32_le(in) << bits;
-+					in += (31 - bits) >> 3;
-+					bits |= 24;
-+				}
-+				dist += hold & ((1U << op) - 1);
-+#ifdef INFLATE_STRICT
-+				if (dist > state->dmax) {
-+					strm->msg = (char *)"invalid distance too far back";
-+					state->mode = BAD;
-+					break;
-+				}
-+#endif
-+				hold >>= op;
-+				bits -= op;
-+				op = (unsigned int)(out - beg);	/* max distance in output */
-+				if (dist <= op) {
-+					out = copy_back(out, dist, len);
-+					continue;
-+				}
-+				op = dist - op;		/* distance back in window */
-+				if (op > state->whave) {
-+					strm->msg = (char *)"invalid distance too far back";
-+					state->mode = BAD;
-+					break;
-+				}
-+				from = state->window;
-+				if (state->write == 0) {	/* very common case */
-+					from += state->wsize - op;
-+				} else if (state->write < op) {	/* wrap around window */
-+					from += state->wsize + state->write - op;
-+					op -= state->write;
-+					if (op < len) {	/* end of window, then start */
-+						memcpy(out, from, op);
-+						out += op;
-+						len -= op;
-+						from = state->window;
-+						op = state->write;
-+					}
-+				} else {			/* contiguous in window */
-+					from += state->write - op;
-+				}
-+				if (op > len)
-+					op = len;
-+				memcpy(out, from, op);
-+				out += op;
-+				len -= op;
-+				if (len)			/* rest from output */
-+					out = copy_back(out, dist, len);
-+			} else if ((op & 64) == 0) {	/* 2nd level distance code */
-+				here = dcode + here->val + (hold & ((1U << op) - 1));
-+				goto dodist;
-+			} else {
-+				strm->msg = (char *)"invalid distance code";
-+				state->mode = BAD;
-+				break;
-+			}
-+		} else if ((op & 64) == 0) {		/* 2nd level length code */
-+			here = lcode + here->val + (hold & ((1U << op) - 1));
-+			goto dolen;
-+		} else {
-+			if (op & 32) {			/* end-of-block */
-+				state->mode = TYPE;
-+			} else {
-+				strm->msg = (char *)"invalid literal/length code";
-+				state->mode = BAD;
-+			}
-+			break;
-+		}
-+	} while (in <= last && out <= end);
-+
-+	/* return the whole bytes not used, leaving fewer than eight bits */
-+	len = bits >> 3;
-+	in -= len;
-+	bits -= len << 3;
-+	*inp = in;
-+	*outp = out;
-+	*holdp = hold & ((1U << bits) - 1);
-+	*bitsp = bits;
-+}
-+#endif /* INFLATE_FAST32 */
-+
- /*
-    Decode literal, length, and distance codes and write out the resulting
-    literal and match bytes until either not enough input or output is
-@@ -350,6 +540,13 @@ void inflate_fast(z_streamp strm, unsigned start)
- 			goto leave;
- 	}
- #endif
-+#ifdef INFLATE_FAST32
-+	if (strm->avail_in >= FAST32_IN && strm->avail_out >= FAST32_OUT) {
-+		inflate_fast32(strm, state, beg, &in, &out, &hold, &bits);
-+		if (state->mode != LEN || in >= last || out >= end)
-+			goto leave;
-+	}
-+#endif
- 
-     /* decode literals and length/distances until end-of-block or not enough
-        input data or output space */
-@@ -545,7 +742,7 @@ void inflate_fast(z_streamp strm, unsigned start)
-         }
-     } while (in < last && out < end);
- 
--#ifdef INFLATE_FAST64
-+#if defined(INFLATE_FAST64) || defined(INFLATE_FAST32)
- leave:
- #endif
-     /* return unused bytes (on entry, bits < 8, so in won't go too far back) */
-diff --git a/lib/zlib_inflate/inffast.h b/lib/zlib_inflate/inffast.h
-index 5614583..ed393a0 100644
---- a/lib/zlib_inflate/inffast.h
-+++ b/lib/zlib_inflate/inffast.h
-@@ -9,14 +9,17 @@
-  */
- 
- /*
-- * On 64-bit machines with efficient unaligned access, inflate_fast() first
-- * runs a loop that refills the bit buffer eight bytes at a time and copies
-- * matches eight or sixteen bytes at a time.  The test is on the compiler's
-- * long rather than CONFIG_64BIT because some pre-boot code is built as 32-bit
-- * code for a 64-bit kernel (the powerpc boot wrapper of a big-endian kernel).
-+ * On machines with efficient unaligned access, inflate_fast() first runs a
-+ * loop that refills the bit buffer eight bytes at a time on 64-bit machines,
-+ * or four bytes at a time on 32-bit ones, and copies matches eight or sixteen
-+ * bytes at a time.  The test is on the compiler's long rather than
-+ * CONFIG_64BIT because some pre-boot code is built as 32-bit code for a
-+ * 64-bit kernel (the powerpc boot wrapper of a big-endian kernel).
-  */
- #if defined(CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS) && __SIZEOF_LONG__ == 8
- #define INFLATE_FAST64
-+#elif defined(CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS) && __SIZEOF_LONG__ == 4
-+#define INFLATE_FAST32
- #endif
- 
- void inflate_fast (z_streamp strm, unsigned start);
--- 
-2.52.0.windows.1
-
+T24gTW9uLCBEZWMgMDcsIDIwMjYsIE1hcmVrIFN6eXByb3dza2kgd3JvdGU6DQo+IE9uIDE1LjA5
+LjIwMjYgMjE6MDMsIEtvbnJhZCBEeWJjaW8gd3JvdGU6DQo+ID4gRnJvbTogS29ucmFkIER5YmNp
+byA8a29ucmFkLmR5YmNpb0Bvc3MucXVhbGNvbW0uY29tPg0KPiA+DQo+ID4gU29tZSBub24tY29t
+cGxpYW50IGRldmljZXMgcmVxdWlyZSB0aGF0IGEgZnVsbCBEYXRhIFBhY2tldCAoYW5kIG5vdA0K
+PiA+IG9ubHkgdGhlIGhlYWRlcikgaXMgcmVzZW50IHVwb24gTEJBRC4gT25lIHN1Y2ggZGV2aWNl
+IGlzIHRoZSBVU0IzDQo+ID4gcHJvdG9jb2wgYWRhcHRlciB3aXRoaW4gdGhlIFF1YWxjb21tIFVT
+QjQgcm91dGVyLg0KPiA+DQo+ID4gRFdDMyBoYXMgYSB0b2dnbGUgdG8gZW5hYmxlIHRoYXQgYmVo
+YXZpb3Igd2l0aGluIExMSU5LREJHQ1RSTCwgdXNlIGl0Lg0KPiA+DQo+ID4gU2lnbmVkLW9mZi1i
+eTogS29ucmFkIER5YmNpbyA8a29ucmFkLmR5YmNpb0Bvc3MucXVhbGNvbW0uY29tPg0KPiANCj4g
+VGhpcyBwYXRjaCBsYW5kZWQgaW4gdG9kYXkncyBsaW51eC1uZXh0IGFzIGNvbW1pdCAxYTZhMjVk
+N2UwMTIgKCJ1c2I6IGR3YzM6DQo+IFJlc2VuZCBmdWxsIERhdGEgUGFja2V0IGZvciBub24tY29t
+cGxpYW50IFVTQjMuMSBkZXZpY2VzIikuIEluIG15IHRlc3RzIEkNCj4gZm91bmQgdGhhdCBpdCB0
+cmlnZ2VycyB0aGUgZm9sbG93aW5nIG9vcHMgb24gUXVhbGNvbW0gUkI1IGJvYXJkIChTTTgyNTAp
+Og0KPiANCj4gwqAgVW5hYmxlIHRvIGhhbmRsZSBrZXJuZWwgcGFnaW5nIHJlcXVlc3QgYXQgdmly
+dHVhbCBhZGRyZXNzIGZmZmY4MDAwODA5ZGUwNTgNCj4gwqDCoMKgIEZTQyA9IDB4MDc6IGxldmVs
+IDMgdHJhbnNsYXRpb24gZmF1bHQNCj4gwqAgSW50ZXJuYWwgZXJyb3I6IE9vcHM6IDAwMDAwMDAw
+OTYwMDAwMDcgWyMxXcKgIFNNUA0KPiDCoCBXb3JrcXVldWU6IGV2ZW50c191bmJvdW5kIGRlZmVy
+cmVkX3Byb2JlX3dvcmtfZnVuYw0KPiDCoCBwYyA6IGR3YzNfcmVhZGwrMHgzMC8weDE5OA0KPiDC
+oCBsciA6IGR3YzNfY29yZV9pbml0KzB4YjkwLzB4MTE0OA0KPiDCoCB4MSA6IDAwMDAwMDAwMDAw
+MGQwNTjCoMKgIChvZmZzZXQgcGFzc2VkIHRvIGR3YzNfcmVhZGwpDQo+IMKgIENhbGwgdHJhY2U6
+DQo+IMKgwqAgZHdjM19yZWFkbCsweDMwLzB4MTk4IChQKQ0KPiDCoMKgIGR3YzNfY29yZV9pbml0
+KzB4YjkwLzB4MTE0OA0KPiDCoMKgIGR3YzNfY29yZV9wcm9iZSsweGQxMC8weDE3NjQNCj4gwqDC
+oCBkd2MzX3Byb2JlKzB4NzgvMHhjOA0KPiDCoMKgIHBsYXRmb3JtX3Byb2JlKzB4NWMvMHg5Yw0K
+PiDCoMKgIC4uLg0KPiANCj4gTExNIHBvaW50ZWQgdGhhdCBvbiBTTTgyNTAgdGhlIGR3YzMgbm9k
+ZSBoYXMgcmVnID0gPDAgMHgwYTYwMDAwMCAwIDB4Y2QwMD4sDQo+IHdoaWxlIHRoZSBEV0MzX0xM
+SU5LREJHQ1RSTCgwKSBpcyAweGQwNTgsIHBhc3QgdGhlIGVuZCBvZiB0aGF0IG1hcHBpbmcsIHdo
+YXQNCj4gY2F1c2VzIHRoZSBhY2Nlc3MgZmF1bHRzLg0KPiBUaGlzIGZlYXR1cmUgaGFzIHRvIGJl
+IGVuYWJsZWQgY29uZGl0aW9uYWxseSBvciB0aGUgZHQgZmlsZXMgaGF2ZSB0cCBiZSB1cGRhdGVk
+DQo+IHRvIGNvdmVyIHRoYXQgcmVnaW9uLg0KPiANCg0KVGhhbmtzIGZvciB0aGUgY2F0Y2ggYW5k
+IHRoZSB0ZXN0aW5nIE1hcmVrLiBXb3VsZCB5b3UgbWluZCBzZW5kaW5nIGENCnJldmVydD8NCg0K
+SGkgS29ucmFkLA0KDQpDYW4gd2UgcmV3b3JrIHRoaXMgY2hhbmdlIHRvIGJlIHBsYXRmb3JtIHNw
+ZWNpZmljPw0KDQpUaGFua3MsDQpUaGluaA==
