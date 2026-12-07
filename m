@@ -1,69 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672706;
-	b=2QIDJaeUZ0TfiKN3FHYI/1rkYxj0KnJbHQCOkr6p1q/sL7M6TWltOkY++nRX36qf8yrG
-	 LNCnKYu7AZfWhGI2H/q+QXlo/NiYAanArU3bLjGB4khAAKAePPQFB3YrOgANR2ed5CfAg
-	 O4o8t8PF5SIUVFnXEE8V2jZu9BwcXN5LiqkHUrUBtMGeITevFSesqNA6MwLtggUUDTM1V
-	 CrId4Y2j1POkqaiCAq8PE8Rb8+uwniROlUwDmq2JJz0ppT1W47MYpbDJmEE8KcabsXtTe
-	 2Q3pP5dIInanirWdHnHfrPb1vhYWfQSLvvA4p91WC33TG+giwubb3qdpvEd+VfzA5NA==
+	t=1796672726;
+	b=OlywtQ9rA05lQ7U84iBGy9XSWg3s3gVAEHdZE29HCrPsSyGelcrUqCd1XsgKC7WoEBG0
+	 4zMoafVyiPgtMTtsnlhRNxOb8CwR6PzQy4/oEjplQ4BARbue6oQY4z6Lp3+7vihF5n+nT
+	 xR/tbxDaLXItPFHfky7nQG2EYGQcJqeZVM+q6ODv61Jcfsq19oydYQMKUOL2mFemvB7v8
+	 nSkAZrKM0wsSBfnBUDycwCqnznEx8fHbWDOhGAP+YzdSfvFIw94wWvmF5PDO4pT3ry2vI
+	 k2ARzN/F/GoW+ltnyGXAn80gO1JhnpDSGUXMLyOmM8AY2q7ZwSwlGlY4Rrz7lNjpOrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672706;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=yLBMEtUsaaV7ETYzFEispBQYNRJU7XNdLjbsvk9kqhU=;
-	b=MuNMUpkAcZ/Aptuag4QgSDpmtuPK/jsx4h5w0yPrq9Fs6EURRn/XifBS8M0q9j6Xmo33
-	 5EpjiQTnRmQmQOTgI8Qy7fS/Y7uu241bnktZCJ4UywpA3tNJROZz7f4Fw6yU5NnJmGwik
-	 48jhnA9QvpU1A8kr+QZ5v1EpBrekHBfKN4qii+cYIb9DgY3kN4aY0fnN0isDHFI4sFFYE
-	 9HxBp3wBr6crKQMC3ME8ZANLoknGNMLRfw94sL01nY+B8c7SPYtBQaMyuhZ+XbkhtvDdn
-	 QCFOAosxHyddu49TOyYo5ozYs4C0qqVsu4cwWwRCTZXO4PEqXm4FiMu/mFo9bsdD0Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672726;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=ZqViTPsiTU4L8b54KYdz1v5S8BldeFAnA0/tJ65Ld+o=;
+	b=Tb2s9DAMrJlkoPqWJUNrKCkE0Ck5SfOIifxgjTuInaWv2opZ9pDJIcphw2K4LJ9gdAcj
+	 2fN/CRno5eC7gDBF26v52e4lcEpfywfR4cronDup5F2RlTW/AUrChguieGDvILL1AuLp6
+	 tjK1kaUVZ2wExMAfTF78x0yU2SFo+Ocg3mMHonoUpAqWR/h0Tpult4iwQ0ytM6bqubLBx
+	 8gp5kYqbL2I3LEUoPzt4ZGCXFTZpUU6xqzzFut0v/AZijUQw2kvUCpNApKkLAOcVTKgQ7
+	 P1QblNTM2fIhej43/45WP8WjoYyDEBTdSpSeYMMzo2I4mtAam5V2ZWgzjpDyTKca1eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=stCphou4;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=iQ8lhOxe;
+	arc=none smtp.remote-ip=212.77.101.11
+Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C925606A32F;
-	Mon,  7 Dec 2026 19:45:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C925606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFC7606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:45:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAFC7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=stCphou4
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 9AC1040662
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1796672705; bh=yLBMEtUsaaV7ETYzFEispBQYNRJU7XNdLjbsvk9kqhU=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=stCphou4u6P4N89dGTKI/fBALTCau4XwYDnDg45NShiC1if4TeP49fxfU88ubn7fu
-	 KpmWhbX/ClJ8b+Rm5IHnOabkZ/jZIRzmTpHrD+sNS+jx51TSzUed0a+EZDVBVZubts
-	 v9Th2gYyRky9q2O/X3vRAm9xVDHRHPNMSe2HMDmgGCTNgP1Yr44t3J4Wmbsy79uHhK
-	 tJFTbVAl+eYEFmNUjaHII27iQeUSpGERhyYbBXoK4saPnHvvSiyIRrM6H3b/JZzWFF
-	 BFRRawfOhmUQuoxiSkR7Pdf9+YvzS2WtFzh7kH0DIrcEWalTppVQRPUch+8L/ZZ1aT
-	 E3FQdr0pz9G4g==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 9AC1040662;
-	Mon,  7 Dec 2026 19:45:05 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: TAKANO Mitsuhiro <takano32@gmail.com>, linux-doc@vger.kernel.org
-Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Mauro Carvalho Chehab
- <mchehab+huawei@kernel.org>, Jiri Kosina <jikos@kernel.org>, Benjamin
- Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, Hans de Goede
- <hansg@kernel.org>, Ilpo =?utf-8?Q?J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, Vadim
- Pasternak <vadimp@nvidia.com>, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: Re: [PATCH v2 0/3] docs: ABI: report a symbol that one file
- describes twice
-In-Reply-To: <20261125221758.2535044-1-takano32@gmail.com>
-References: <20261125221758.2535044-1-takano32@gmail.com>
-Date: Mon, 07 Dec 2026 12:45:04 -0700
-Message-ID: <87v75427un.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=iQ8lhOxe
+Received: (wp-smtpd smtp.wp.pl 5045 invoked from network); 7 Dec 2026 20:45:17 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796672717; bh=ZqViTPsiTU4L8b54KYdz1v5S8BldeFAnA0/tJ65Ld+o=;
+          h=From:To:Cc:Subject;
+          b=iQ8lhOxe8nYr4VPl+HaSeJqTrLruP/w1awI2ckOGLBhTesbOomQ1r6hBcQzlJNxAQ
+           0orxvNLNZmCCK96tcSOEOAs5oAa6syFuH6GDIQ5i2VElDnsu55L5TvmJ0DLDKu8ywB
+           W88Ji19eWHtIAaSnmgNEOH+U/MAEXMKaJvfiAeGoKI//KCCZ1e9aWYOeWwpJv6Y0XE
+           19HPGZQhRtXl58fOV7Uhq/eBLgMFQJBeXXXUw6cj8n2SerRdGMVBxRzzG+34lR+M1g
+           1YPiizJtkKEWqH7l4hJknDhQpP/j0AlPshB5LXi9jpKs+NGX7gPu2jBu9652FzOCMd
+           EcTdyHMR7zAaQ==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <rostedt@goodmis.org>; 7 Dec 2026 20:45:17 +0100
+Date: Mon, 7 Dec 2026 20:45:16 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: David Laight <david.laight.linux@gmail.com>, deduce@gmail.com,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Yaxiong Tian <tianyaxiong@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <axcMzCDtSkvU_6Oo@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+ <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+ <axbZLf14HnDcko0K@wp.pl>
+ <20261207181941.3384cac2@pumpkin>
+ <20261207133246.566a3ae9@gandalf.local.home>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,58 +81,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207133246.566a3ae9@gandalf.local.home>
+X-WP-MailID: 3923df2bb97661067d2ae300a5d56c80
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [weMU]                               
 
-TAKANO Mitsuhiro <takano32@gmail.com> writes:
+On Mon, Dec 07, 2026 at 01:32:46PM -0500, Steven Rostedt wrote:
+> On Mon, 7 Dec 2026 18:19:41 +0000
+> David Laight <david.laight.linux@gmail.com> wrote:
+> 
+> > > The one reason I can see is that those function will be traceable if not
+> > > overridden by strong symbol. But is is this really worth the additional 
+> > > complexity and module load overhead just for 18 kvm symbols and maybe 10 
+> > > more from other modules ?  
+> > 
+> > With so few weak symbols to worry about, why worry about the optimisation
+> > at all?
+> 
+> I believe the issue is that to find these few weak functions it must
+> analyze all functions within a module. For modules with 100,000 functions
+> or more, it takes a noticeable time (seconds even). So it's not an
+> optimization on the weak functions themselves, it's an optimization on the
+> process.
+> 
+> > IIUC all the ftrace requests are first looked up in the symbol table,
+> > that lookup won't return a weak symbol so the corresponding ftrace
+> > entry is never referenced - or have I missed something 'blindingly obvious'?
+> > 
+> > I've also been thinking about the table for the kernel itself.
+> > 
+> > AFAICT scripts/recordmcount.pl locates all the relocations to [_]mcount,
+> 
+> Note, most archs use recordmcount.c directly now which does all the updates
+> to the .o file in place. I'm not even sure what still uses the perl script.
+> Probably some of the more archaic ones.
+> 
+> > build a list of the addresses, and adds it back into the .o file.
+> > The kernel link merges all those sections together.
+> > For arm/arm64/riscv/s390/x86 the table is sorted at build time (by sorttable)
+> > otherwise it is sorted during kernel startup.
+> > Kernel startup also patches out all of the 'call mcount' calls.
+> 
+> The sorttable also looks for weak functions that were overwritten and zeros
+> them out in the table at build time. These are skipped over linearly at
+> start up.
+> 
+> > At run time any ftrace request first looks the symbol up in 'kallsyms' and
+> > then does a second lookup in the 'mcount' table to see if it is possible
+> > to insert the trace hook (loosely re-instating the 'call mcount').
+> > 
+> > Why not add a bit to the kallsyms table to indicate that the function has
+> > a patchable 'call mcount' and remove the _mcount_loc[] array from the loaded
+> > kernel image.
+> 
+> Note, gcc and clang can build the _mcount_loc[] array and recordmcount.c is
+> not even used for x86 and arm (and possibly other architectures).
+> 
+> > It ought to be possible to do this in scripts/kallsyms.c.
+> > Still run recordmount.pl, but make the output section not have 'ALLOC' set
+> > so that it isn't loaded (is that possible??)
+> > I suspect it also ought to be possible to make the table have relative
+> > addresses (like the ones kallsyms generates) that ought to make it easier
+> > to parse at build time, especially for relocatable kernels.
+> > 
+> > You do need more than one bit, on x86 there might be an ENDBRA and I think
+> > ppc might have 4 or 8 bytes between the label an the location to be patched.
+> > (I'm not sure what arm64 looks like, it has an offset of -8 for something.)
+> > But that is a few bits that could be added to the symbol name entry
+> > (I'd probably put them and the symbol type (currently compressed with the
+> > name) into a separate byte - cost maybe 4 bits per symbol.)
+> > On my x86 kernel mcount_loc[] (8 bytes per mcount call) is pretty nearly
+> > exactly 3 bytes for each symbol on kallsyms.
+> > 
+> > Does ftrace allocate another larger structure for every traceable symbol?
+> > Or just the ones that have been actively traced?
+> 
+> The _mcount_loc[] is converted into a descriptor table that holds the state
+> of each function (what's traced, how many tracers are attached, etc). You
+> see this output on each boot:
+> 
+> [    0.095195] ftrace: allocating 46388 entries in 184 pages
+> [    0.095198] ftrace: allocated 184 pages with 4 groups
+> 
+> Each group is sorted by address for quick look ups.
+> 
+> Now, I forgot what's the issues to doing sorttable and removing weak
+> functions to module code at build time. That would remove the need for this
+> patch set.
 
-> check_issues() compares a symbol across files, but it skips the case
-> where one file describes the same symbol twice: the loop returns as
-> soon as the symbol has one file.  The ABI parser keys every entry on
-> its own, so a repeated symbol on one file is visible as two entries
-> that point at the same file.  Compare at that level.
->
-> Doing so surfaces two entries that claim the same ABI:
->
->   - shutdown_unlock in sysfs-driver-mlxreg-io, described once in the
->     October 2021 block and again in May 2025 with a different default;
->   - the internal MCU protocol_version in sysfs-driver-hid-lenovo-go,
->     whose entry carries right_handle/, the group the removable
->     controller lives in.
->
-> The two documentation fixes come first, so the tree does not gain
-> warnings in the middle of the series, and the checker is added last.
->
-> Four symbols are described by two files each.  That is legitimate when
-> two drivers expose an attribute with the same name for different
-> devices, as hid-lenovo-go and hid-lenovo-go-s do, so the cross-file
-> case keeps being reported, but as information rather than as a
-> warning.
->
-> The first version was posted on 2026-11-25:
->
-> https://lore.kernel.org/all/20261125190742.2420486-1-takano32@gmail.com/
->
-> This version points the internal MCU entry at the top-level attribute,
-> which is where sysfs_create_groups() puts it since mcu_attr_group has
-> no name, and the checker keeps its warning for an entry that ends up
-> without a file, counts lines rather than occurrences, and drops an
-> unused loop key.
->
-> An AI coding assistant found the two duplicate entries and drafted the
-> checker.  The counts above come from running get_abi.py validate
-> before and after; the paths and the group were read from the driver,
-> not from the document being fixed.
->
-> TAKANO Mitsuhiro (3):
->   docs: ABI: mlxreg-io: Drop the second shutdown_unlock entry
->   docs: ABI: hid-lenovo-go: Point one entry at the top-level attribute
->   docs: python: abi_parser: Detect a symbol repeated on one file
->
->  .../ABI/stable/sysfs-driver-mlxreg-io         | 12 -----
->  .../ABI/testing/sysfs-driver-hid-lenovo-go    |  2 +-
->  tools/lib/python/abi/abi_parser.py            | 48 ++++++++++++-------
->  3 files changed, 33 insertions(+), 29 deletions(-)
+One possible reason is the build-time overhead. It has to be done for
+any build module (or some program has to be run to filter modules
+without weak symbols).
 
-Patches 2 and 3 applied, thanks.
+What I'm proposing is essentially like:
 
-jon
+#define __weak		__attribute__((__weak__)) notrace
+
+[But have to deal with possibility that __weak can be used on data,
+so introduce __weak_func define and use it for module weaks functions]
+
+This should eliminate the need for handling of weak functions in 
+modules, both at build time and at module load time.
+
+Regards
+Stanislaw
