@@ -1,60 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796624298;
-	b=iIkmLLLP3yJY73HsQ1PY/pHolwx+/IsTvfkwELFj2R7Jo/vrl6hy4BWj6eLUu51WODKu
-	 9C3Okee0P0WmB8JwkSpPxsAzJH2p5b2BQRsM0Xqew4Wx8vEioanCJGQg4AoaqiiI68Zbn
-	 zC6Q0235Ce/B4watXtwjkseZa5JJ5r6UWCvyGoioPJ0g2KICH3LPVOSHrxc3HwNtfckw3
-	 tQcbx3aoiEnmb9MO19xqOoCNoqTcDSIqsmzXuqPjV+wLsbpITnaLXDNwzjGpCv1ZGnePf
-	 RmVoy/83pk8Gw6r+08wDLezIlAG3JCbnaCG8nEcTcz5h6eaG5LJF3aa9MuehnhLrF7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624298;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9nhFD4QXa+M4gRRKcD+YSIIM79dXNzhpAYnOTju0csU=;
-	b=eli15OSPDHoXifHm5y7SQiCw+KgkY6trdUAhPCEzkxMF26gzqCb7E5zla9NxfIOEKsrA
-	 Ve9SDf2wV13Lxyf/LGl4IQMb2k+Qu0ckJCm7xqojQcyApiXfoeCBRnLtWd0E6hhKW8KKv
-	 gcWYAiChV32394zR6FTUxnd/E7wH7rndRF2gxy/AwtnPgdYlNf7lwFL+LaYd6iLpY6ylm
-	 4CVtA3xxGOyYSNQ+7lwNQi2TLd1YD8U7TxxEfya1fl0ulDbfS7DcbRGQ32xLwLnrNU2Oy
-	 mPmUrG0tIC+9QmKb0P68hddWiQr4uruMqFLECJQu6SwNHiS1eN6hI5ioO8tScSewxxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vinarskis.com;
-	spf=pass smtp.mailfrom=vinarskis.com;
-	dkim=pass header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b="Crf/GQT2";
-	arc=none smtp.remote-ip=185.70.43.20
-Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796624506;
+	b=VxirWzyZDoS6occcUqUQRZXkdqzRUeNlG1/J0WOVKtjKu8TuJs/yALc8SnV9mTT/nHMU
+	 +FkVSI01AWGr0JGaN3YZ0LCCIi/VpBfPwMgUTCa+v3UtjAhw/gVrIF7mSf740AMVxvudR
+	 s8tlHtObbk9h4kJEPzjh7qWdFrPHinLgFEXXSK8QIJAl+2848YxnD+rKDrK10NCujrgmb
+	 rm6Le6CZE2g4dNW5qpzj/WGiYWfSHWWJISkfv39JFOzJter+1N9pTbcJ7fsqYYKy38l1o
+	 BQrhhJcZgFCLrR9h9jMdkNEAlSu5+sholtb4S+fp8+y7HgP48FzbE864sNC+YgRpezg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624506;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-ZohoMailClient;
+	bh=k+Oye30djm6Xllwo6RUQeQcbhMnCz5uEzKqDc1kIkHQ=;
+	b=C2DMT+4FAnUeQfZLW3byYRmDWS9inHBvugGm4BmhtxrCKOMP8lEy4GjRbSbt264EjhyL
+	 NJDEq5qvoAFLKQaqmO/tYcDZV3it6n7rSzGR5I7f8ZCqtLkBhQXyfOapKxkRLgeijq7kQ
+	 Iaq9iLy4JnZTYlGZI6h7ILOxT34sjv74fU+4Ro6bM75lR29BqmV43gwl8YufHX30f++jv
+	 U76PyQcCOlZgkn5UoMTSNVVbngvPGeT2hbcnXEyMfVeDzrWtiMoiXQ82BQhdo9QTS4X+W
+	 fALMDbwPChiwf/XRudifBdKFbRKBBPLz5/dJG7WnGPjoRcXOxbbbBdwkAHzYD6xz0Lg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icenowy.me;
+	spf=pass smtp.mailfrom=icenowy.me;
+	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=acjifo4w;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0A7606A31F;
-	Mon,  7 Dec 2026 06:18:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA0A7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vinarskis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinarskis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4792606A31D;
+	Mon,  7 Dec 2026 06:21:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4792606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=Crf/GQT2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vinarskis.com;
-	s=protonmail3; t=1796624293; x=1796883493;
-	bh=9nhFD4QXa+M4gRRKcD+YSIIM79dXNzhpAYnOTju0csU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Crf/GQT2ZrklZ2UBpyo1NJbAAzTQI7SevIUGKtIXKkXtZ+87wE6TEjaH1EkpeZGek
-	 TZiPOs847wPldp/6H6h3SO+BD7pv8Bf4oqNppwhC/2xLNX3PtU5IOWYJ9zRz9iZhA4
-	 VMf2fYAM1rcNGF/AiHAM9DIazyU3qLCZM8s4FVBQ3UMenFr08R8ALcVNDwEzpSd14c
-	 PPsf6a+rgcQetdNSfxi/A7MuX3Awz/bBhYzp93ErP7cxKtKSefLiTAWT/4eRcDJ498
-	 57Svi8HLVyEDJOPXu2mEfLfhY4Iga67zXzm4vKMBg2Kxl1UMHt/mk9vWKFYSv1nQif
-	 Br1GRARcR9v/w==
-Date: Mon, 07 Dec 2026 06:18:06 +0000
-To: Val Packett <val@packett.cool>
-From: Aleksandrs Vinarskis <alex@vinarskis.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Liviu Nicoara <lnicoara@thinkoid.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>, Tobias Heider <tobias.heider@canonical.com>, Neil Armstrong <neil.armstrong@linaro.org>, Stephan Gerhold <stephan.gerhold@linaro.org>, linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v9 2/3] platform: arm64: dell-xps-ec: new driver
-Message-ID: <W9KFiGGq1eJSGWqs8N8b_ywMrqqcwJ54000E1y6MPdAc2cbTNSoEjWStsGQV_TkkzsVG5rTFzIjo2hgisNlhpQRN3vRiUKyqTXDWiUWOSmI=@vinarskis.com>
-In-Reply-To: <3b52c9ed-422d-44e1-a064-3d0946474fcb@packett.cool>
-References: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com> <20261207-dell-xps-9345-ec-v9-2-682283292169@vinarskis.com> <3b52c9ed-422d-44e1-a064-3d0946474fcb@packett.cool>
-Feedback-ID: 158356072:user:proton
-X-Pm-Message-ID: 590cf110cc771c6975ba27bdca9b428be2b35eaa
+	dkim=pass (2048-bit key, unprotected) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=acjifo4w
+ARC-Seal: i=1; a=rsa-sha256; t=1796624488; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=RNk5lzva/OJK4QAOM1wt4pHfb9KoID6uvWQn7lXxz8c8/BdH2ixBphmaILVFXD+aK0u2qFl1kpfQmDtQVkgCu9jx0P+aURG5aZN6X0gHkeePQ5E5/6hgauZ8uDaSpbW4vCjkUZdV98IsJHy6250ms0GFoEcEp+1zrN0p16Sd2T4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796624488; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=k+Oye30djm6Xllwo6RUQeQcbhMnCz5uEzKqDc1kIkHQ=; 
+	b=IWpj7NPiPGEeoNPLfTTua6JcvObovbvJ5o85AE7GJfCb1j+CdPdix1nIOdgmHakeTyDB+x5Tm4cNmMj2B9IaN6gPu3hLOaVHiSr3PmMm7d3Wu5z2AKkJepDiYj1KBnlPTf1+bCxRH5ow2EAuGh63/q5WVk4lymrPRiTstnx+Y28=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=icenowy.me;
+	spf=pass  smtp.mailfrom=uwu@icenowy.me;
+	dmarc=pass header.from=<uwu@icenowy.me>
+DKIM-Signature: a=rsa-sha256; b=acjifo4wDtqs2edkvx5GnjtpI7E3KQrbIPbubesp+co6tRLnK1f/l1HJ59mchb7EpAIwA4OdUYPO4ujUWFO+8kCqQSX27N0bbOioyWncE2BosYUxJ5vyfju4phi7FCk4mvlwvFLx7ZoS7W63/ySA8wMs3hDdB5fwB7S7bnomBVfS9P2wKFhzZvpUxVkWjSGw4fWXktQf2n1LRKMtMoWK6DJVzEYXFGedzRYRhfkdK3SVc57EIlhdW5rCjkxMzMvwDfVTInuOAqEB7VUc/U5EJggr0JET9fk0b2KD+vXeLLSEQmMEWor7+OVgcs8bHNYgRn+6reK0ix0oNGu6AyVDUg==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=k+Oye30djm6Xllwo6RUQeQcbhMnCz5uEzKqDc1kIkHQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796624485750577.689708428772;
+	Sun, 6 Dec 2026 22:21:25 -0800 (PST)
+Message-ID: <e07e2e38c2a91e17a1c6ea76c6b3287f84356b98.camel@icenowy.me>
+Subject: Re: [PATCH] dt-bindings: mailbox: th1520: add compatibles for other
+ mboxes
+From: Icenowy Zheng <uwu@icenowy.me>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei
+	 <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring
+	 <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	 <conor+dt@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
+Date: Mon, 07 Dec 2026 14:21:20 +0800
+In-Reply-To: <179662345195.586375.8520878504877754859.b4-reply@b4>
+References: 
+	<20261204-th1520-mbox-binding-other-mboxes-v1-1-4781f2658f52@iscas.ac.cn>
+	 <179662345195.586375.8520878504877754859.b4-reply@b4>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,54 +75,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-ZohoMailClient: External
 
+=E5=9C=A8 2026-12-07=E4=B8=80=E7=9A=84 07:04 +0100=EF=BC=8CKrzysztof Kozlow=
+ski=E5=86=99=E9=81=93=EF=BC=9A
+> On 2026-12-04 17:32 +0800, Icenowy Zheng wrote:
+> > The TH1520 mailbox has a weird design: for the Nth mailbox, the overall
+> > interrupt control registers is in the Nth 4K page, and the other 4K
+> > pages are 3 individual channels, so mailboxes with different ID behave
+> > differently.
+> >=20
+> > As the user manual assigned names for all individual mailboxes, add
+> > compatible strings for the previously unsupported mailbox with their
+> > name at the end of the compatible string. The currently supported first
+> > mailbox, called C910T, has its compatible string kept unchanged for
+> > compatibility.
+> >=20
+> > Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> > ---
+> >  Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml | 6 +=
+++++-
+> >  1 file changed, 5 insertions(+), 1 deletion(-)
+> >=20
+> > diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbo=
+x.yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> > index 0971fb97896ef..2d548abe8fd6f 100644
+> > --- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> > +++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> > @@ -17,7 +17,11 @@ maintainers:
+> > =20
+> >  properties:
+> >    compatible:
+> > -    const: thead,th1520-mbox
+> > +    enum:
+> > +      - thead,th1520-mbox # C910T
+> > +      - thead,th1520-mbox-e902
+> > +      - thead,th1520-mbox-c906
+> > +      - thead,th1520-mbox-c910r
+>=20
+> Missing users, so this patch is redundant/pointless. See also
+> requirements mentioned in submitting patches in DT.
 
-On Monday, December 7th, 2026 at 14:44, Val Packett <val@packett.cool> wrot=
-e:
+Surely the E902/C906 mailboxes currently have no consumers capable of DT
+activation, however OpenSBI would take the C910R mailbox for implementing
+secondary core power management -- currently the downstream OpenSBI meant
+to be used with mainline Linux device trees has the information of this
+mailbox hardcoded, see [1].
+
+[1]
+https://github.com/revyos/opensbi/commit/1b8e883a7368676c2bafd6236dfd2dd5ed=
+abe067
 
 >=20
-> On 12/7/26 12:07 AM, Aleksandrs Vinarskis wrote:
-> > Introduce EC driver for Dell XPS 13 9345 (codename 'tributo') which may
-> > partially of fully compatible with Snapdragon-based Dell Latitude,
-> > Inspiron ('thena'). Primary function of this driver is unblock EC's
-> > thermal management, specifically to provide it with necessary
-> > information to control device fans, peripherals power.
-> >
-> > [..]
-> > - Given similarities between 'tributo' and 'thena' platforms, including
-> >    EC i2c address, driver can be potentially extended to support both.
-> > [..]
->=20
-> It **works as-is** on thena and doesn't seem to require any extension,
-> I've told you that already!
-
-Hey,
-
-Yes, I am aware that the driver part works. However, it still
-requires a device-tree side thermistor mapping, which I need time
-to verify (see v7,v8 regarding wrongful assumptions on my side due
-to misread schematics). Given that this series is hanging for
-months already, I will not be extending it any further at this
-point, as that would trigger more review rounds yet again. I
-have a separate patch for thena that I would be able to
-re-verify in person later this week, and will be happy to submit
-it as a follow up series once this one lands.
-
->=20
-> It would be nice if you renamed it to something more generic like
-> dell-snapdragon-ec.
-
-The naming was discussed in earlier series revisions; was decided
-to keep _driver_ name as is, thena will be added as respective
-compatible.
-
-Regards,
-Alex
-
->=20
->=20
-> ~val
->=20
-> 
+> Best regards,
+> Krzysztof
