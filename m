@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796644563;
-	b=cGLHHN8R4x9Ul4Rwjd/V7llCbABWO7YR1z6LUtn0CTXxGJ/yrnbqNNcD+b7JkTLQIFKi
-	 +CKW3gk2bm3uzq4FyByi5TBJy+sdUHnbOLH1P1sploTI9q08beOwW3zeJY52Kb22M5JzT
-	 DT6Huc0DaaRKIvld+G1Y/er6zv8FukPEUOlxdHkq9iCPXFuu3I8ovNCckuBjfYGIXs/qZ
-	 +V5PT202IUUZcHITqnPgeNM0plwE1ScFaSJtP+/QYsnDFR2gm0dDgzsRvUW17jqFhbkVF
-	 dHUP0XBUJvAQ/pYUqVLCPJVkjZPR5I3LkmwqD3V1+oRbTucozXpK4FnS8Gvmu4zBA0w==
+	b=sWP7PjcLNPZRE1xUYmvvEoJ7P+cMiiQKheDiD+tLBxcDSQclMQe7Q1e6h5lK6WEQmU5r
+	 zI+Pn0xgNAEAw12oc0sxapU3Kem9ItYg3hlIkHJHf43brgqY6xFIiXzj66jQvpEwL4h5l
+	 H/n36yAgxPzjwbT62yTw5XgOpHlKDa2loM/PNUlZ2CnTS8rRcqOF2ztbXwUUnzZ3PEHEn
+	 OFCoHdxHN7AawR0rbciZr8XCWihR4DxFyJa0E6UxhVvd2lWh3e8oAibR449ThPVGfHjjA
+	 WRo0ih2/oBHMxtz3ugf3oHBQLR+Ndm7Bdgjrk23qVeAYWbp8zPfZJrZm/+EtAonmOEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796644563;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=q/wPb159sbR9eGzgLcZaHA450fuaKG/gTqGukR4X6So=;
-	b=cu+1ZxLu4zwhPNG5uUFJMT4KMewoOSwjXbHJ3xzFm/eojRkO0GAfdo6n5gU+tMTVgNUw
-	 uyAFeyxZ/YIolJOiyy3/Pg2ngAJdQ0phEqg8klXTAjLNhWBPhCZ8uyATIsBJ3IQlo+U/V
-	 2Oju4o3PiV6DGpVbfGuyBA/74m7blnDUoAR/spEKgE/pjsfWdskaQAcNBHU5qBhTDIzhs
-	 0Rqqxsbtb0fhh2GKW3+QSFbr72oqG8CCFS8MP6dCVFnM2qIOB4ipI0ehnGTe8XGksqDMP
-	 HDuMNISYn2MAeXh3h5e5w++8haW2uU4PtTiRP2Hti4f+1f+QXqIjy4GZTsv/5SCIfDQ==
+	bh=+KbOu8UtVQsYx7FhmnG45DzXveIQhCbmecPH0roedm8=;
+	b=fTeqCs6pjTzGo73Ce++T86jZblCmELrPinpIHKbTjXaSKhzjB7JsEvs0/4PMRzZvSb9i
+	 4aaS2hIM5kopylMKakFmq9sPA84rpjkvmapVwBNnWrwQNrUzFWxfsfbe5ZWoY5US6w5Be
+	 WyEb5bh2U8+B4Fg8alZHyXwUIy0DNMCBgwqiDcAMNG3S1FE0e0Oo7mzOV0tsHT/x5TkO+
+	 /OHgI8ZWmGPo8yibv28A3CQ4KarmmipDCTi8SsVwk94jzBKCImYDAViasaHCAxTkzJfNU
+	 UNo1X+T9d/QLCNOJsj3eUJwdD4uJ2qB0NwKuR94WCE/aQGnKaYReA1cbgp6sxM1QaBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=azJd4lJZ;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QtHIZqIx;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D84606A321;
-	Mon,  7 Dec 2026 11:56:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D84606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD5F606A322;
+	Mon,  7 Dec 2026 11:56:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AD5F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=azJd4lJZ
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QtHIZqIx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=q/
-	wPb159sbR9eGzgLcZaHA450fuaKG/gTqGukR4X6So=; b=azJd4lJZ+TzeUm985o
-	by+QczJ/YDpyZUldt4dDKkEBneLt1wpPN9pZRI73pHaR7XT1PBbPi6/NoIvcHtID
-	jz9KAUBTwI+k7GQ+BKX+q0A4tif8nXTZeMZo4prL22CA2gKBHpb/Il0Lqbr4nLpb
-	K4jrgnTgVgUSQsBOsTQlPq5oY=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=+K
+	bOu8UtVQsYx7FhmnG45DzXveIQhCbmecPH0roedm8=; b=QtHIZqIxIsxcyWCHcb
+	49z4WSraXqdTDL9lpkcgLW+rL+bKAK6bXs9LliwmHVbjbp0xMPS0TcRlrhkNFLc7
+	JQmFiUWsbDBlBRrDXnSFwO8UM6Y4ZcDyQ+il2mi8OVXwJiGBakSzRdu0Ihc9lHeP
+	OLwiqgVrlgOpiI6auDJdyuq5Q=
 Received: from SYPC (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S9;
-	Mon, 07 Dec 2026 19:55:27 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S8;
+	Mon, 07 Dec 2026 19:55:26 +0800 (CST)
 From: Yang Siyuan <hsyysy@163.com>
 To: linux-pci@vger.kernel.org
 Cc: Bjorn Helgaas <bhelgaas@google.com>,
@@ -53,9 +53,9 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	"H . Peter Anvin" <hpa@zytor.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 7/8] x86/PCI: Reparent ECAM children on remove
-Date: Mon,  7 Dec 2026 19:55:03 +0800
-Message-ID: <20261207115504.1682865-8-hsyysy@163.com>
+Subject: [PATCH v2 6/8] x86/PCI: Match trimmed ECAM range on hot-remove
+Date: Mon,  7 Dec 2026 19:55:02 +0800
+Message-ID: <20261207115504.1682865-7-hsyysy@163.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207115504.1682865-1-hsyysy@163.com>
 References: <20261207115504.1682865-1-hsyysy@163.com>
@@ -69,54 +69,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S9
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr15ZryrAFyDXF18KFyDZFb_yoW8XFy3pF
-	9xZw4UGr4Uuw15Aw4DXFyxZr1rZFs2gFWrZw1fGF93Z3WUZFyIqr95KF92gr9xWFWvgFWj
-	v3y5KF4UJFWDJFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlLvNUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7Q8zZ2sWnq+-9wAA3y
+X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S8
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CFWftr4kGrWrZF48KrWktFb_yoW8Gw4kpF
+	9rAr1Utw4qqw1rArZFqr1xuryruFs2grWrtw4xG3s7Zw15ZFyaqr18K3W7Xr9IqrZ3WrWv
+	kF90k3y8Jrs8JaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UltCcUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7Q4zZ2sWnq6-6AAA3t
 
-pci_mmconfig_delete() and the init-time pci_mmconfig_remove() used
-release_resource(), which unlinks ECAM without reparenting its children.
-A bridge window that was nested under ECAM during insertion is left with
-a parent pointer to the freed cfg.
+pci_mmconfig_delete() matches the bus range recorded by ACPI.  If
+is_mmconf_reserved() reduced cfg->end_bus when the ECAM was added, the
+original range no longer matches and hot-remove returns -ENOENT.
+Re-adding the same host bridge then returns -EEXIST and ACPI keeps the
+old mapping.
 
-Use remove_resource() so the children are moved back to ECAM's parent.
+Match a region with the same start whose (possibly reduced) range is
+contained in the recorded range.
 
 Fixes: 9c95111b330d ("x86/PCI: add pci_mmconfig_insert()/delete() for PCI root bridge hotplug")
 Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- arch/x86/pci/mmconfig-shared.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ arch/x86/pci/mmconfig-shared.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
-index 1d39fc369..dd0dcd9ec 100644
+index c693ccb9b..1d39fc369 100644
 --- a/arch/x86/pci/mmconfig-shared.c
 +++ b/arch/x86/pci/mmconfig-shared.c
-@@ -38,7 +38,7 @@ LIST_HEAD(pci_mmcfg_list);
- static void __init pci_mmconfig_remove(struct pci_mmcfg_region *cfg)
- {
- 	if (cfg->res.parent)
--		release_resource(&cfg->res);
-+		remove_resource(&cfg->res);
- 	list_del(&cfg->list);
- 	kfree(cfg);
- }
-@@ -1223,8 +1223,13 @@ int pci_mmconfig_delete(u16 seg, u8 start, u8 end)
+@@ -1212,7 +1212,14 @@ int pci_mmconfig_delete(u16 seg, u8 start, u8 end)
+ 	mutex_lock(&pci_mmcfg_lock);
+ 	list_for_each_entry_rcu(cfg, &pci_mmcfg_list, list)
+ 		if (cfg->segment == seg && cfg->start_bus == start &&
+-		    cfg->end_bus == end) {
++		    cfg->end_bus <= end) {
++			/*
++			 * ACPI passes the bus range it recorded when the
++			 * ECAM was added.  is_mmconf_reserved() may have
++			 * reduced cfg->end_bus since then, so match a
++			 * region whose reduced range is contained in the
++			 * recorded range.
++			 */
  			list_del_rcu(&cfg->list);
  			synchronize_rcu();
  			pci_mmcfg_arch_unmap(cfg);
-+			/*
-+			 * Reparent any bridge window that was nested under
-+			 * ECAM during insertion; release_resource() would
-+			 * leave its parent pointing at freed cfg.
-+			 */
- 			if (cfg->res.parent)
--				release_resource(&cfg->res);
-+				remove_resource(&cfg->res);
- 			mutex_unlock(&pci_mmcfg_lock);
- 			kfree(cfg);
- 			return 0;
 -- 
 2.56.1
 
