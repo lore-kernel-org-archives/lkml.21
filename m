@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618156;
-	b=rt1dGm13F3TMhK8gnL197nv70dN3wGx3CX7a+oTKVZQrXOBdh3bz9h2Fu80njfkpaonk
-	 ilvLzgu3BHpOsT6vT7+NbEeyOZSmJRlZ1C578L6jMoYoRORb9eI/UkLbi6NWPorGYyauc
-	 IWU4dqy8S87JDNKRkYt6m16zb6Mh9f9LYicjeKYsd7a6IEeBFpHvUYGscdR6KgWxewsTH
-	 Bt6Cg2uQT7npBi6F+f2cUVUT4Bkm/l4O8gMrxdxCOnMs+7hX33HE7Dykftb95eFadiF/9
-	 AdnpvVt5ERvs+KmK1U9d3+oIGctUdmvd0/4HE0J2APpD4dlB4k6WEP5SjPKb9FdUqmw==
+	t=1796618164;
+	b=NctTcqPoaj+MpOa9Ge7/eUh4SxN3KrBOurTLe5s2z3/GppkwPfrJAZfESbZcfX4AHT6D
+	 tsR5NJN4xuWhnE8VeLeMFHVCpupdlRmnPjsSS8PpSER8b3jnUR9IOpDQNo0ScKZvLj7yJ
+	 t3vuX1acNd4TlNvCxk7/SLBsuixuMJPtHSXcuMzteXMxG14pOrlkxiqGlA76vLknfOADY
+	 gyFpFI40WWaKpOBsRbPNFR4rTcwmU5JbRk76RFrk88hkCX0XvPhSJC5e1By6TYADJIjDs
+	 GnXxwhqCATmShItqhAhFrK7rGZQvVZYv4FVv12n+E7H6+6in3SyEISA9T2T25uYfjDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618164;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=tg2VRU6MhCLnOlflA9ph/NkE4xBFXbtXL6eAZNqfGi4=;
-	b=MaW5BBAGianj6Z8Fp8RUaFnBHa6ukO3txhrjYTXzpdb25lfn+diB9kfbDA5gP4eJusKy
-	 UbVGF8sT/xk4gNObUnPgsEzOy1BbAW5yYWu0sOFTVII8TqqjziT1wErOxu018YpEGM8nc
-	 OZ1qH+3eJ+XtTf8v+lP23+dNwgJCVsMIwrHLpzGDhNZuBLp1psFgFDmdTzyr0QElFj9He
-	 zvhaUbahEFx3wT3TC4EA9ILWM+yT7P7ywyXD5ci8JASuu0LkMJuqr1umTJTmxeqYhvKfW
-	 PxY9wwpPff7R69Jwik8NgDMXTOk6fqD3XQMXwPV2JdL93ZkQ3hlgrK2LI+h2a715m7Q==
+	bh=y6+6x7c+nAoeaf6ldCzfyU8uRC+KkG2W7LadOFmD+MU=;
+	b=teC300PLE3AG2MpPd7rrNVWSNbqeess1PzYRYh5INprTXSZ/IUZz+mx/T3A144FAMbqd
+	 OjSPsm3at+e9Egq0tj6cB0HoC1QzWU1B/1SGMJwOwg1TKavA6E/BPKjJcs4sWEuTFSgG3
+	 iWe6khpM7xqZtVWeyOnheeB60dRZE1jLly4PBClwcDrYJGDEbV+X+dVG5Iqa6o6pHuZsz
+	 BZLNAd6SfESCr5/N4znONxa5XhGTSgPRf/SsciKjSZtsOgzGaWtqf83Jo9elUOGTJVJuy
+	 +Ms4Ei0PrOECN30PA4kPlsCXoVvjWRLEr3KBF/AuEc0rB57n/kXdI8T4kFIredj86Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ny7RNdpV;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="IHG/Xiur";
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B09606A682
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1B09606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B855606A690
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B855606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ny7RNdpV
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3aed37745bcso3353513a91.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:35:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IHG/Xiur
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386df943355so3327436eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:36:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618155; x=1797222955; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796618162; x=1797222962; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tg2VRU6MhCLnOlflA9ph/NkE4xBFXbtXL6eAZNqfGi4=;
-        b=ny7RNdpV3nQfMVR8Z583CAbN6HFdx9n14GDOosfAc3Y7rLvRPtyvJCVbFfWTwYWdx7
-         AwMkZJs9nSdDZWJrnMHCdQeIqgcrLspsbhPeWeA86JfK/axMnmkpFL/uTOri/KGbJi/b
-         d08SZUMjRTvGeJ1j9buVwBewUoVevHyFpGOCmCcBJrRkHH8ZCSTTLkv5aK5ou0zkDW/H
-         qkadQFs5psvovYycU4PMLnZAWCCmX+xxL2G5hef6cX6ytNodh6/twGHUzyPIUOv+DmKb
-         /T9UIJI6AdMEm+GTVmEBBXfWzzK8KVFKC+8Gdd627/UPQ4+rv17AZQ64BJzwpTrvBhSi
-         Az7w==
+        bh=y6+6x7c+nAoeaf6ldCzfyU8uRC+KkG2W7LadOFmD+MU=;
+        b=IHG/XiurV81a0JfKYsJzx5+dwEZEAxWiZ3j/5rTF5GgIJ+hj6TSrxKi+dGrrXVidY/
+         KEqIzEm5CTe5TF0JMtGlXoBpb9GUu1QHcA+sliNCF69rcnOaXRdRaUHrMcHSh3X2HirI
+         oUcuMu5WM2YVUz9JpY9Vv9XJKRFRiJYNnw6ajJG0rioQeNHmkvDCHj/wYJufoW1cRh3c
+         2iw2DbMOv0aLBn3gRk6mqpgEptLuqyeXJ7RThvtNcRaaGF1kY7LuYT+Py4EtnkSx6RhR
+         V0oa1yLeDlvQ2m11xygp62qbpkHWGJuTCQNSrWXsBSTe64wLWVVPN8NJtm+p6tt81Vbl
+         drsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618155; x=1797222955;
+        d=1e100.net; s=20260707; t=1796618162; x=1797222962;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tg2VRU6MhCLnOlflA9ph/NkE4xBFXbtXL6eAZNqfGi4=;
-        b=tEexs2gq+ARpyhm/wfPBCPh9BwHZvAioUfX2JjhHqKkkwOOdec5BapP3wgqcDXhP/0
-         vibRrUbUQfEJnhsbCEm0O/dqxHf3O7tEVKDcI1ap+xo4jLEmwANd6MI3z6wwlXhtMUqe
-         LngRn8wER+uaOY3/kS09H9VFP6A3SzLy9VNOfrE6qVuD3sjcN6ejmdg3aRlEXplPiSUW
-         +l2DfFtxDtIJhMZH8B/FqhM60S3xLQZoU0d7KNpMbKAge/neDZkzr7ScTKDpGe2sffLD
-         9ab19qS/v/1CT5L/oT595Z8HIddb6SOhhN6w1XLkKPzNzX7b9ReOuV17/v8zlQ2FTV8/
-         87jw==
-X-Forwarded-Encrypted: i=1; AL+hErEcHByqxSM8J32Ne2g8+HSmuyL0/xuAxl0DG2cxJVwiwAeaeTQUw8KwKyaisg8nku/U7VE9PYqndR1Ybs4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJRwzTjGp00bGPxOZL1T+wIOeuQWyQRLZlAmqZQKYj3VXC8Lf4
-	oWNY2WrHjW0ZYI/Scd9S+U8VXNKd/DQGkHy+qE5Le8HOstqA720LFvf1wVqkmDQxAZ78jVFiOIL
-	TPCyCkKmVTA==
-X-Received: from pgin24-n1.prod.google.com ([2002:a05:6a02:8798:10b0:cdb:915a:35b3])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:586e:b0:3b4:323f:bdce
- with SMTP id 98e67ed59e1d1-3b5cbcbc9afmr9694742a91.35.1796618154967; Sun, 06
- Dec 2026 20:35:54 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:35:24 -0800
+        bh=y6+6x7c+nAoeaf6ldCzfyU8uRC+KkG2W7LadOFmD+MU=;
+        b=CDMWWAI3Z7mlot9M9hN5TEmR939Yv6andPOVHO5Q4ppOxbb0Pl2vYyIwoLRC+4WGp1
+         h2yPBKF2bC7nCbWrR9tZsy9+0ee0kiGC3x9QR2Z43t22xRiIB+LyTOZmhIaDBlGVyCGT
+         bs1Hu5WHVpfRQKBkNKTjG0/E2Sn0qk7qBhkoMCmTczx5WrvD7xKT3Kzid18UO9ZL8y9w
+         1CqP3iE8oqLQyqDWnBWKpBawU51w6Mz1NRzjN95eILTO47EDWk7+LkLMCwuxNT7PbI6/
+         tI8Fq0RylGuGHIJAOt77FbEIWFGms8+rIAQWwMcuRs8Q4K6/u7NzkgInMPAsdnVq7EDA
+         gz3A==
+X-Forwarded-Encrypted: i=1; AL+hErGZfSRrhjX7eWmqhtLK05FcYc8UZeDcOo8a37na/i9Q/mbQAfAvIdUFyJc/R5j/9fPhS481iCfuysUk/f0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hPTI13Iz9PA/sHFf0kUqLLP2rmiQSs+8KYWkm4g8WmZ4oXp21
+	ZyTQc87ZwsaxkIuY9ZRkruqXaJzitHiFRJ/mKTa7LZtC6rynMMT/O3kdmkGczqO4L/dtkb7lfr3
+	7IoJ4kODPjw==
+X-Received: from dlgo33-n2.prod.google.com ([2002:a05:7022:b1e1:20b0:1b5:cfa0:47ca])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:3f02:b0:1b5:b09c:c575
+ with SMTP id a92af1059eb24-1b5d70e8cd3mr9410549c88.10.1796618161815; Sun, 06
+ Dec 2026 20:36:01 -0800 (PST)
+Date: Sun,  6 Dec 2026 20:35:26 -0800
 In-Reply-To: <20261207043534.1163844-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207043534.1163844-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043534.1163844-7-irogers@google.com>
-Subject: [PATCH v4 06/16] perf pmu: Probe privilege exclusion modifiers
+Message-ID: <20261207043534.1163844-9-irogers@google.com>
+Subject: [PATCH v4 08/16] perf pmu: Probe event group size limits
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -91,131 +91,408 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Extend perf_pmu__probe() with test_exclude_flag() to probe whether
-exclude_user, exclude_kernel, exclude_hv, exclude_idle, exclude_host,
-and exclude_guest are accepted by perf_event_open() on the PMU, storing
-the results in struct perf_pmu::probed.
+Extend perf_pmu__probe() with check_group_active() and
+probe_group_limits() to determine the maximum number of events in a
+group that are counted simultaneously, without multiplexing
+(max_group_size). After each event is added to the group, the group is
+enabled and checked to be counting by comparing time_running with
+time_enabled.
+
+The number of events in a group accepted by perf_event_open() isn't
+reported as it doesn't reflect what can be counted: disabled events are
+accepted so that groups may be scheduled by hand and many PMUs accept
+groups of enabled events that can never be scheduled.
+
+On core PMUs, where cycles and instructions may use dedicated fixed
+counters, also probe a group of general-purpose (GP) hardware events to
+determine max_gp_group_size.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/pmu.c | 73 +++++++++++++++++++++++++++++++++++++++++++
- tools/perf/util/pmu.h | 12 +++++++
- 2 files changed, 85 insertions(+)
+ tools/perf/util/pmu.c | 315 +++++++++++++++++++++++++++++++++++++++++-
+ tools/perf/util/pmu.h |  14 ++
+ 2 files changed, 328 insertions(+), 1 deletion(-)
 
 diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
-index 215a65223bdb..58bc9d055146 100644
+index ebeeb36a4cd4..872c44ebe211 100644
 --- a/tools/perf/util/pmu.c
 +++ b/tools/perf/util/pmu.c
-@@ -3233,6 +3233,65 @@ static bool try_open_attr_variants(struct perf_event_attr *attr,
+@@ -3234,6 +3234,219 @@ static bool try_open_attr_variants(struct perf_event_attr *attr,
  	return false;
  }
  
-+enum probe_exclude_flag {
-+	PROBE_EXCLUDE_USER,
-+	PROBE_EXCLUDE_KERNEL,
-+	PROBE_EXCLUDE_HV,
-+	PROBE_EXCLUDE_IDLE,
-+	PROBE_EXCLUDE_HOST,
-+	PROBE_EXCLUDE_GUEST,
-+};
-+
-+/* Test whether @which privilege exclusion modifier is accepted by perf_event_open(). */
-+static bool test_exclude_flag(const struct perf_event_attr *base_attr,
-+			      pid_t pid, int cpu, unsigned long flags,
-+			      enum probe_exclude_flag which)
++/*
++ * Enable @leader_fd's group briefly and verify that both the group leader and
++ * @last_fd run for 100% of their enabled time without multiplexing.
++ */
++static bool check_group_active(int leader_fd, int last_fd)
 +{
-+	struct perf_event_attr attr = *base_attr;
-+	int fd;
++	u64 before[3] = { 0, 0, 0 };
++	u64 after[3] = { 0, 0, 0 };
++	u64 f_before[3] = { 0, 0, 0 };
++	u64 f_after[3] = { 0, 0, 0 };
++	u64 delta_ena, delta_run;
++	bool check_follower = false;
 +
-+	switch (which) {
-+	case PROBE_EXCLUDE_USER:
-+		attr.exclude_user = 1;
-+		break;
-+	case PROBE_EXCLUDE_KERNEL:
-+		attr.exclude_kernel = 1;
-+		attr.exclude_user = 0;
-+		break;
-+	case PROBE_EXCLUDE_HV:
-+		attr.exclude_hv = 1;
-+		break;
-+	case PROBE_EXCLUDE_IDLE:
-+		attr.exclude_idle = 1;
-+		break;
-+	case PROBE_EXCLUDE_HOST:
-+		attr.exclude_host = 1;
-+		attr.exclude_guest = 0;
-+		break;
-+	case PROBE_EXCLUDE_GUEST:
-+		attr.exclude_guest = 1;
-+		attr.exclude_host = 0;
-+		break;
-+	default:
++	if (read(leader_fd, before, sizeof(before)) != sizeof(before))
 +		return false;
++
++	if (last_fd >= 0 && read(last_fd, f_before, sizeof(f_before)) == sizeof(f_before))
++		check_follower = true;
++
++	if (ioctl(leader_fd, PERF_EVENT_IOC_ENABLE, PERF_IOC_FLAG_GROUP) < 0)
++		return false;
++
++	for (int spin = 0; spin < 20000; spin++)
++		barrier();
++
++	ioctl(leader_fd, PERF_EVENT_IOC_DISABLE, PERF_IOC_FLAG_GROUP);
++
++	if (read(leader_fd, after, sizeof(after)) != sizeof(after))
++		return false;
++
++	if (check_follower && read(last_fd, f_after, sizeof(f_after)) != sizeof(f_after))
++		return false;
++
++	delta_ena = after[1] - before[1];
++	delta_run = after[2] - before[2];
++	if (delta_ena == 0 || delta_run != delta_ena)
++		return false;
++
++	if (check_follower) {
++		u64 f_delta_ena = f_after[1] - f_before[1];
++		u64 f_delta_run = f_after[2] - f_before[2];
++
++		if (f_delta_ena == 0 || f_delta_run != f_delta_ena)
++			return false;
 +	}
 +
-+	fd = sys_perf_event_open(&attr, pid, cpu, -1, flags);
-+	if (fd >= 0) {
-+		close(fd);
-+		return true;
-+	}
-+	if (which == PROBE_EXCLUDE_USER && attr.exclude_kernel == 1) {
-+		attr.exclude_kernel = 0;
-+		fd = sys_perf_event_open(&attr, pid, cpu, -1, flags);
-+		if (fd >= 0) {
-+			close(fd);
-+			return true;
-+		}
-+	}
-+	return false;
++	return true;
 +}
 +
- static void init_sample_type_attr(struct perf_event_attr *attr,
- 				  const struct perf_event_attr *base_attr,
- 				  u64 sample_type, u64 user_reg_bit,
-@@ -3730,6 +3789,20 @@ static void __perf_pmu__probe(struct perf_pmu *pmu, int pmu_cpu)
++static int open_active_group_leader(struct perf_event_attr *leader_attr,
++				    pid_t *pid, int *cpu, unsigned long flags)
++{
++	int fd = sys_perf_event_open(leader_attr, *pid, *cpu, -1, flags);
++
++	if (fd < 0)
++		return -1;
++	if (check_group_active(fd, -1))
++		return fd;
++	close(fd);
++
++	/*
++	 * If the probe thread could not be pinned to *@cpu (e.g. due to cgroup
++	 * cpuset restrictions or pthread_create() failure), a (pid=0, cpu>=0)
++	 * event never runs during the local spin. Retry unpinned for this task
++	 * and then CPU-wide on *@cpu.
++	 */
++	if (*pid == 0 && *cpu >= 0) {
++		fd = sys_perf_event_open(leader_attr, 0, -1, -1, flags);
++		if (fd >= 0) {
++			if (check_group_active(fd, -1)) {
++				*cpu = -1;
++				return fd;
++			}
++			close(fd);
++		}
++		fd = sys_perf_event_open(leader_attr, -1, *cpu, -1, flags);
++		if (fd >= 0) {
++			if (check_group_active(fd, -1)) {
++				*pid = -1;
++				return fd;
++			}
++			close(fd);
++		}
++	}
++	return -1;
++}
++
++static int open_group_follower(const struct perf_event_attr *attr,
++			       u64 read_format, pid_t pid, int cpu,
++			       int leader_fd, unsigned long flags,
++			       enum rlimit_action *set_rlimit)
++{
++	struct perf_event_attr follower_attr = *attr;
++	int fd;
++
++	follower_attr.disabled = 0;
++	follower_attr.read_format = read_format;
++
++	fd = sys_perf_event_open(&follower_attr, pid, cpu, leader_fd, flags);
++	if (fd < 0 && errno == EMFILE && rlimit__increase_nofile(set_rlimit))
++		fd = sys_perf_event_open(&follower_attr, pid, cpu, leader_fd, flags);
++	if (fd < 0) {
++		/* The leader's times show whether the whole group is counting. */
++		follower_attr.read_format = 0;
++		fd = sys_perf_event_open(&follower_attr, pid, cpu, leader_fd, flags);
++	}
++	return fd;
++}
++
++/*
++ * Probe the maximum number of events in a group that are counted
++ * simultaneously, without multiplexing. Opening a group doesn't imply it can
++ * be scheduled, many PMUs accept groups of enabled events that can never be
++ * counted, so after each follower is added the group is enabled and checked
++ * to be running.
++ */
++static void probe_group_limits(const struct perf_event_attr *attrs, size_t nr_attrs,
++			       pid_t pid, int cpu, unsigned long flags,
++			       int *max_size, bool *capped)
++{
++	struct perf_event_attr leader_attr;
++	int leader_fd;
++	int fds[MAX_PROBE_GROUP_SIZE];
++	bool skip_wrap[MAX_PROBE_GROUP_SIZE] = {};
++	int nr_followers = 0;
++	size_t next_idx = 1;
++	bool wrapped = false;
++	enum rlimit_action set_rlimit = NO_CHANGE;
++
++	*max_size = 0;
++	*capped = false;
++
++	if (!attrs || nr_attrs == 0)
++		return;
++	if (nr_attrs > MAX_PROBE_GROUP_SIZE)
++		nr_attrs = MAX_PROBE_GROUP_SIZE;
++
++	leader_attr = attrs[0];
++	leader_attr.disabled = 1;
++	leader_attr.read_format = PERF_FORMAT_TOTAL_TIME_ENABLED | PERF_FORMAT_TOTAL_TIME_RUNNING;
++
++	/* The times are needed to determine whether the group is counting. */
++	leader_fd = open_active_group_leader(&leader_attr, &pid, &cpu, flags);
++	if (leader_fd < 0)
++		return;
++	*max_size = 1;
++
++	for (int count = 2; count <= MAX_PROBE_GROUP_SIZE; count++) {
++		int fd = -1;
++
++		while (!wrapped && next_idx < nr_attrs) {
++			size_t cand = next_idx++;
++			int cand_fd;
++
++			cand_fd = open_group_follower(&attrs[cand],
++						      leader_attr.read_format,
++						      pid, cpu, leader_fd, flags,
++						      &set_rlimit);
++			if (cand_fd >= 0 && check_group_active(leader_fd, cand_fd)) {
++				fd = cand_fd;
++				break;
++			}
++			if (cand_fd >= 0)
++				close(cand_fd);
++			skip_wrap[cand] = true;
++		}
++
++		if (fd < 0) {
++			/*
++			 * When wrapping around to repeat events, skip
++			 * candidates that failed to schedule earlier (such as
++			 * fixed-counter-only ref-cycles or constrained events)
++			 * so remaining counters are still probed.
++			 */
++			if (!wrapped) {
++				wrapped = true;
++				next_idx = 0;
++			}
++			for (size_t tried = 0; tried < nr_attrs; tried++) {
++				size_t cand = (next_idx + tried) % nr_attrs;
++				int cand_fd;
++
++				if (skip_wrap[cand])
++					continue;
++				cand_fd = open_group_follower(&attrs[cand],
++							      leader_attr.read_format,
++							      pid, cpu, leader_fd, flags,
++							      &set_rlimit);
++				if (cand_fd >= 0 && check_group_active(leader_fd, cand_fd)) {
++					fd = cand_fd;
++					next_idx = (cand + 1) % nr_attrs;
++					break;
++				}
++				if (cand_fd >= 0)
++					close(cand_fd);
++				skip_wrap[cand] = true;
++			}
++			if (fd < 0)
++				break;
++		}
++
++		fds[nr_followers++] = fd;
++		*max_size = count;
++	}
++
++	if (*max_size >= MAX_PROBE_GROUP_SIZE)
++		*capped = true;
++
++	for (int i = 0; i < nr_followers; i++)
++		close(fds[i]);
++	close(leader_fd);
++}
++
+ enum probe_exclude_flag {
+ 	PROBE_EXCLUDE_USER,
+ 	PROBE_EXCLUDE_KERNEL,
+@@ -3613,15 +3826,20 @@ static void __perf_pmu__probe(struct perf_pmu *pmu, int pmu_cpu)
+ 			}
+ 		}
+ 	} else if (pmu->is_core) {
++		/*
++		 * List fixed-counter candidates (cycles, instructions,
++		 * ref-cycles) before GP-counter events so probe_group_limits()
++		 * includes all fixed counters before exhausting GP counters.
++		 */
+ 		static const char * const core_events[] = {
+ 			"cycles",
+ 			"instructions",
++			"ref-cycles",
+ 			"branches",
+ 			"branch-misses",
+ 			"cache-misses",
+ 			"cache-references",
+ 			"bus-cycles",
+-			"ref-cycles",
+ 		};
+ 		char buf[256];
+ 
+@@ -4146,6 +4364,101 @@ static void __perf_pmu__probe(struct perf_pmu *pmu, int pmu_cpu)
  		}
  	}
  
-+	/* 4. Privilege / exclusion modifiers */
-+	pmu->probed.exclude_user =
-+		test_exclude_flag(&base_attr, pid, cpu, flags, PROBE_EXCLUDE_USER);
-+	pmu->probed.exclude_kernel =
-+		test_exclude_flag(&base_attr, pid, cpu, flags, PROBE_EXCLUDE_KERNEL);
-+	pmu->probed.exclude_hv =
-+		test_exclude_flag(&base_attr, pid, cpu, flags, PROBE_EXCLUDE_HV);
-+	pmu->probed.exclude_idle =
-+		test_exclude_flag(&base_attr, pid, cpu, flags, PROBE_EXCLUDE_IDLE);
-+	pmu->probed.exclude_host =
-+		test_exclude_flag(&base_attr, pid, cpu, flags, PROBE_EXCLUDE_HOST);
-+	pmu->probed.exclude_guest =
-+		test_exclude_flag(&base_attr, pid, cpu, flags, PROBE_EXCLUDE_GUEST);
++	/* 6. Max number of events in a group counted simultaneously. */
++	if (pmu->name && (!strcmp(pmu->name, "kprobe") || !strcmp(pmu->name, "uprobe"))) {
++		if (pmu->probed.can_leader_sampling || pmu->probed.can_sw_grouping) {
++			pmu->probed.max_group_size = MAX_PROBE_GROUP_SIZE;
++			pmu->probed.max_group_capped = true;
++		} else {
++			pmu->probed.max_group_size = 1;
++		}
++	} else {
++		probe_group_limits(group_attrs, nr_group_attrs, pid, cpu, flags,
++				   &pmu->probed.max_group_size,
++				   &pmu->probed.max_group_capped);
++	}
++
++	/*
++	 * On core PMUs, cycles/instructions/ref-cycles (and bus-cycles on
++	 * modern Intel cores) may use fixed counters in addition to
++	 * general-purpose (GP) programmable counters. Probe a GP-only event
++	 * group rotating through distinct GP events to determine the GP limit.
++	 */
++	if (pmu->is_core) {
++		static const char * const gp_events[] = {
++			"branches",
++			"branch-misses",
++			"cache-misses",
++			"cache-references",
++			"stalled-cycles-frontend",
++			"stalled-cycles-backend",
++		};
++		static const int gp_configs[] = {
++			PERF_COUNT_HW_BRANCH_INSTRUCTIONS,
++			PERF_COUNT_HW_BRANCH_MISSES,
++			PERF_COUNT_HW_CACHE_MISSES,
++			PERF_COUNT_HW_CACHE_REFERENCES,
++			PERF_COUNT_HW_STALLED_CYCLES_FRONTEND,
++			PERF_COUNT_HW_STALLED_CYCLES_BACKEND,
++		};
++		struct perf_event_attr gp_attrs[MAX_PROBE_GROUP_SIZE];
++		size_t nr_gp_attrs = 0;
++		pid_t gp_pid = pid;
++		int gp_cpu = cpu;
++		int gp_err = 0;
++
++		for (size_t i = 0;
++		     i < ARRAY_SIZE(gp_events) && nr_gp_attrs < MAX_PROBE_GROUP_SIZE; i++) {
++			const struct perf_event_attr *tmpl =
++				nr_gp_attrs > 0 ? &gp_attrs[0] : &base_attr;
++			char gp_buf[256];
++			struct perf_event_attr gp_attr;
++			bool parsed;
++
++			snprintf(gp_buf, sizeof(gp_buf), "%s/%s/", pmu->name, gp_events[i]);
++			memset(&gp_attr, 0, sizeof(gp_attr));
++			parsed = parse_candidate_attr(gp_buf, &gp_attr);
++			if (!parsed) {
++				gp_attr.type = PERF_TYPE_HARDWARE;
++				gp_attr.size = sizeof(gp_attr);
++				gp_attr.config = gp_configs[i];
++				if (perf_pmus__host_supports_extended_type())
++					gp_attr.config |= (__u64)pmu->type << PERF_PMU_TYPE_SHIFT;
++			}
++			gp_attr.sample_period = tmpl->sample_period;
++			gp_attr.freq = tmpl->freq;
++			gp_attr.sample_type = tmpl->sample_type;
++			gp_attr.exclude_user = tmpl->exclude_user;
++			gp_attr.exclude_kernel = tmpl->exclude_kernel;
++			gp_attr.exclude_hv = tmpl->exclude_hv;
++			gp_attr.exclude_idle = tmpl->exclude_idle;
++			gp_attr.exclude_host = tmpl->exclude_host;
++			gp_attr.exclude_guest = tmpl->exclude_guest;
++			gp_attr.disabled = 1;
++
++			if (nr_gp_attrs == 0) {
++				if (try_open_attr_variants(&gp_attr, false, pmu_cpu,
++							   flags, &gp_pid, &gp_cpu,
++							   /*out_fd=*/NULL, &gp_err)) {
++					gp_attrs[nr_gp_attrs++] = gp_attr;
++				}
++			} else {
++				int fd = sys_perf_event_open(&gp_attr, gp_pid, gp_cpu, -1, flags);
++
++				if (fd >= 0) {
++					close(fd);
++					gp_attrs[nr_gp_attrs++] = gp_attr;
++				}
++			}
++		}
++
++		if (nr_gp_attrs > 0) {
++			probe_group_limits(gp_attrs, nr_gp_attrs, gp_pid, gp_cpu, flags,
++					   &pmu->probed.max_gp_group_size,
++					   &pmu->probed.max_gp_group_capped);
++		}
++	}
 +
  	if (keepalive_fd >= 0)
  		close(keepalive_fd);
  	pmu->probed.checked = true;
 diff --git a/tools/perf/util/pmu.h b/tools/perf/util/pmu.h
-index e877c3d5adcb..924a2dcc109a 100644
+index 2ecc85210d63..bbeb21b168bc 100644
 --- a/tools/perf/util/pmu.h
 +++ b/tools/perf/util/pmu.h
-@@ -234,6 +234,18 @@ struct perf_pmu {
- 		bool can_data_src;
- 		/** @probed.can_weight: Supports PERF_SAMPLE_WEIGHT. */
- 		bool can_weight;
-+		/** @probed.exclude_user: Supports perf_event_attr::exclude_user. */
-+		bool exclude_user;
-+		/** @probed.exclude_kernel: Supports perf_event_attr::exclude_kernel. */
-+		bool exclude_kernel;
-+		/** @probed.exclude_hv: Supports perf_event_attr::exclude_hv. */
-+		bool exclude_hv;
-+		/** @probed.exclude_idle: Supports perf_event_attr::exclude_idle. */
-+		bool exclude_idle;
-+		/** @probed.exclude_host: Supports perf_event_attr::exclude_host. */
-+		bool exclude_host;
-+		/** @probed.exclude_guest: Supports perf_event_attr::exclude_guest. */
-+		bool exclude_guest;
+@@ -278,6 +278,10 @@ struct perf_pmu {
+ 		bool exclude_host;
+ 		/** @probed.exclude_guest: Supports perf_event_attr::exclude_guest. */
+ 		bool exclude_guest;
++		/** @probed.max_group_capped: Was max_group_size capped at probe limit? */
++		bool max_group_capped;
++		/** @probed.max_gp_group_capped: Was max_gp_group_size capped at probe limit? */
++		bool max_gp_group_capped;
  		/** @probed.probe_event: Name of the event used to probe the PMU. */
  		char *probe_event;
  		/** @probed.open_err: errno if open_supported is false. */
+@@ -286,6 +290,16 @@ struct perf_pmu {
+ 		int max_precise;
+ 		/** @probed.precise_mask: Bitmask of supported precise_ip levels (1..3). */
+ 		unsigned int precise_mask;
++		/**
++		 * @probed.max_group_size: Max events in a group counted
++		 * simultaneously, without multiplexing.
++		 */
++		int max_group_size;
++		/**
++		 * @probed.max_gp_group_size: Max general-purpose counter events
++		 * in a group counted simultaneously, without multiplexing.
++		 */
++		int max_gp_group_size;
+ 		/**
+ 		 * @probed.sample_types: Bitmask of supported
+ 		 * enum perf_event_sample_format flags.
 -- 
 2.56.1.915.g69d5ec7298-goog
 
