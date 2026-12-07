@@ -1,68 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676546;
-	b=gPWdEhgY9PlA25wfpGr7B0q/56Y13PaYoCZWu/mmkTQ1ZDVz6TyTufFRqR2LBSatzb4w
-	 gH+Rg9QH3XrS91a8hbpNcJHP7cHUmLCnW3ltb7jstEa4raCOeExxvCpcOxuScBN1qEONx
-	 eS1X1/oO8m83ZqEpMHuTdiHKbV/UVZq3v8NjM5la3umuXpoCX9MSbfiDVL3SQsXkbIwS2
-	 tqEpS43TCuTHAuBGO7nQsj+GRQVzj2OPpW1jeSx9EiNsLsx5RMR7rnZhHpfn6/nbD/T90
-	 7PULUYHTlL6bdGHUKKckGBYspvFzGh4BfKTZ8QyTOevJpSsIfOUt7JN0qVl3q7zlX8g==
+	t=1796676558;
+	b=22sMkiFf+DC/a5ymvJ4clcmrSPslrwV0ObMsQTBv1Zud13zKuYk8KDMmYYF+nbrKAI2J
+	 q3nYtF8kXZ48hg87n7vYG7IybFUlUoyT7XFJMvziEqtD4S8pDy2U5fK/bor/87yQkjZ55
+	 Q4WmujqhlbqRKG4DdIib3Eu9e8q16vT56fyHkAQ/C/rr25Lw16OoqZsg+3vawfC9g8RRi
+	 e7NUUKLoR10/BqeWoulcHo2LBFsJRmu/YFkZN6hr7WkFt/yrP9fNcA/weUPd8VRLsJO9q
+	 SGQ75EhJA5xlzKZgAdErQL4/1SxPRhDI+sKiQKlIBxcvG8srXyE8pyvbcJDquEyc7mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676546;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=LjotMhKuo7PUv9M9wfSe5/Sj0Z91Pu73Ub8NBhiesc4=;
-	b=oBfnhQbLkaQr34w63DHL41YZO7bGxhnLA8iQovh7DIrI8Q1lc68918xdZM+DCGXVzEgS
-	 ZHPRYcy9fh3UtyB3we+tYIIbdp65RLFOF2LVV1yDjh+gCrUA/j7jCWuz4YqSD5qrleHsq
-	 Zzh1aV87F2kidwEWg4pvn4nlg2erk4IugJPo3nqL2Q4a53rUDIywaDRfjJN1n4Fqx+SYi
-	 pqwKYrlzLmy08wjyFU32S9cnD/wBaTm/0ciOzE75oLEQ2hdWZUSoVEbUB3WduCBEM+0wS
-	 fWvMylbogtFXyjUO2+oyvgrACNcCc8mlqP93VOr/XfAU10j7B1SXwZLy2K1he/16dOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676558;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=/8JWrte19tuuSN1XgA+ohrdE7n24Y9GkNaa/ZG/W5a8=;
+	b=rpw6nZLIo8pofgupCwVpKzrjfEWpVIIiqORZUuzomwPpP9jLTAb8DPCkqXak1L6njJ+K
+	 UFUnYRlsrmUlFWuoWrERJCcI0bM287y5AhjJKOuKGmyg7k2A9YW7txTHI2I+IsAxR2SWw
+	 5IPXmPRG8rfN7pG+nm8ewDVzMoRro3fuQZhSm/YMHCvx7yWmcyawfzR15opVOTRRHxwq9
+	 QFpCP0OIgdQpgY+G2EqCgbV19jwaOsIhdNrzW8FXtgmC4NlxJdeK9yVqTDeZ82deyZKRA
+	 7EY2mzFFbdRlGFcgkvzU1Cj7kxeSOYR5bABJTKDGcFQfsxcSGhlk77xZ89uw1U9a5LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=AZ3xH13n;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63925606A6B8
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:49:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63925606A6B8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lAoW3ZIa;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7469E606A335
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:49:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7469E606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=AZ3xH13n
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=LjotMhKuo7PUv9M9wfSe5/Sj0Z91Pu73Ub8NBhiesc4=; b=AZ3xH13nNjiiI6kpjjdCsY6xMQ
-	kzFkG6uPxkg58R8XOss4odrerMSh63E1ETlnoWllPV4C5Wn1j0pRM/Te5hRaAUX8ZgwKSy4RTnZgP
-	AB4nvm8NFnEusvTPHc9lyIcwIFWz3Ynqkgasj9gT/Y+wTOuwivpvR3qEc7bTCkwj4OiJZ7bfaxZC+
-	JfRt2hDUdEpmUqIL/GV4mwEKOSoPr66Ieeoo87bKXNXd3WcZQbe9a7o+QSIFt1iFY8CE9p0sVYMS6
-	pPDHWE2lcmxsAmtt0W7hf8dhlRLQ8BN8lv58LQP6hrnXGQzKNa9vpjZau2XsnPp4RgXPikBcyHfoG
-	iAUyuA5Q==;
-Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xafdw-0000000BglR-2ZE6;
-	Mon, 07 Dec 2026 20:49:04 +0000
-Date: Mon, 7 Dec 2026 20:49:04 +0000
-From: Matthew Wilcox <willy@infradead.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Shivank Garg <shivankg@amd.com>,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] mm: remove unused vmstat and folio refcount
- helpers
-Message-ID: <axcbwFeftioEdeWj@casper.infradead.org>
-References: <20261111-unused-sym-core-v2-0-3edc7fb8581f@amd.com>
- <179456369702.3609.11370807693107108517.b4-ty@b4>
- <axcF6uT1__eUMPHp@casper.infradead.org>
- <269b34ad-bbea-4eaa-9988-5bc07dc6e0a4@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lAoW3ZIa
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 97A361476;
+	Mon,  7 Dec 2026 12:49:12 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.80.42])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 570CC3F86F;
+	Mon,  7 Dec 2026 12:49:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796676555; bh=bET/pUPuO3tgbvBxUHbWPVaI1egCIOHqHE97z5krleU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lAoW3ZIaBW2Z8BVkNbkDFUrWZd5HHHxcfC2bFgNXCet+0t5IvdDABtgPiQk6TK/Dc
+	 233L1fjJmy6FD/UQcZxgmkF0Z2ai34K5jE2EbucpneXwUC6b7WHOpXrQeePkUXI+pL
+	 L87ItO9RZ/QWYerEmVlewYgUGUHPusuuI/e52zFk=
+Message-ID: <256df57e-2cdf-48de-9a9f-91514a65aaf4@arm.com>
+Date: Mon, 7 Dec 2026 20:49:08 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,29 +53,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <269b34ad-bbea-4eaa-9988-5bc07dc6e0a4@kernel.org>
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH] arm_mpam: resctrl: reset a CPU's default PARTID/PMG when
+ it comes online
+To: Fenghua Yu <fenghuay@nvidia.com>, James Morse <james.morse@arm.com>,
+ Reinette Chatre <reinette.chatre@intel.com>, Will Deacon <will@kernel.org>,
+ Dave Martin <Dave.Martin@arm.com>, Catalin Marinas
+ <catalin.marinas@arm.com>, Kevin Huang <kevinhuan@nvidia.com>,
+ Shaopeng Tan <tan.shaopeng@fujitsu.com>, Richard Cheng <icheng@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261207155635.28851-1-fenghuay@nvidia.com>
+ <fb92024c-ec80-45ec-b6dc-742cfa1abd64@arm.com>
+ <f4591c49-fc81-444f-bfb0-0a0fb157a60b@nvidia.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <f4591c49-fc81-444f-bfb0-0a0fb157a60b@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 08:38:08PM +0100, David Hildenbrand (Arm) wrote:
-> > For example, folio_ref_dec_and_test() being unused is an indicator that
-> > the callers should be converted from page_ref_dec_and_test() to
-> > folio_ref_dec_and_test().
+Hi Fenghua,
+
+On 07/12/2026 19:58, Fenghua Yu wrote:
+> Hi, Ben,
 > 
-> At least the virtio-mem user should be converted to frozen offline pages, not
-> folios. So folios are entirely wrong in that context.
+> On 12/7/26 09:06, Ben Horgan wrote:
+>> Hi Fenghua,
+>>
+>> On 07/12/2026 15:56, Fenghua Yu wrote:
+>>> The per-CPU default PARTID/PMG survives CPU offline, and
+>>> mpam_thread_switch() installs it for a default-group task. resctrl puts
+>>> an onlined CPU in the default group, but mpam_resctrl_online_cpu() never
+>>> resets the per-CPU value, so a CPU offlined from a group with a bandwidth
+>>> limit comes back in the default group still applying the old group's
+>>> PARTID. A default-group task on it stays throttled until the CPU is
+>>> explicitly reassigned.
+>>
+>> Oops
+>>
+>>>
+>>> Reset the CPU to the default group's closid/rmid from the arch online
+>>> hook before resctrl_online_cpu(), as x86 does with clear_closid_rmid()
+>>> in resctrl_arch_online_cpu().
+>>>
+>>> Signed-off-by: Fenghua Yu <fenghuay@nvidia.com>
+>>> ---
+>>>   drivers/resctrl/mpam_resctrl.c | 10 ++++++++++
+>>>   1 file changed, 10 insertions(+)
+>>>
+>>> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+>>> index 5468367776e2..63d3846b4e3a 100644
+>>> --- a/drivers/resctrl/mpam_resctrl.c
+>>> +++ b/drivers/resctrl/mpam_resctrl.c
+>>> @@ -1803,6 +1803,16 @@ int mpam_resctrl_online_cpu(unsigned int cpu)
+>>>           }
+>>>       }
+>>>   +    /*
+>>> +     * The per-CPU default PARTID/PMG outlives CPU offline and is what
+>>> +     * mpam_thread_switch() installs for a default-group task. resctrl
+>>> +     * puts an onlined CPU in the default group, so give the CPU the
+>>> +     * default group's values too. Otherwise it keeps the policy of the
+>>> +     * group it was in when it went offline.
+>>> +     */
+>>> +    resctrl_arch_set_cpu_default_closid_rmid(cpu, RESCTRL_RESERVED_CLOSID,
+>>> +                         RESCTRL_RESERVED_RMID);
+>>
+>> Why did you choose to fix this in the architecture code? To me it seems that, whilst this is an MPAM
+>> specific bug, the policy of a CPU coming back online in the default group is a cross-architectural
+>> concern that should be managed from resctrl. How about calling
+>> resctrl_arch_set_cpu_default_closid_rmid() from resctrl_online_cpu() and dropping the arch specific
+>> handling in x86?
+>>
+> My previous patch is like what you are suggesting. Only concern was this way will change both x86 and generic resctrl.
+> The current patch is much smaller.
+> 
+> I will change to the previous patch based on your suggestion.
+> 
+> Another thing is: do we need to add Fixes tag and back port this patch to stable? 
+If yes, is this the fixed commit in 7.1?> 9d2e1a99fae58ce992f147bdf83b5d9089f70b27    arm_mpam: resctrl: Add plumbing
+against arm64 task and cpu hooks
 
-Yes, you're right, we shuld be deleting both page_ref_dec_and_test() and
-folio_ref_dec_and_test().
+I'm never quite sure of the fixes tag policy. The commit you suggest is just adding arch hooks whose implementation is
+not being changed here.
+Perhaps we just want when you can start MPAM with resctrl?
 
-> put_page_testzero() is more interesting. I think at least the page_alloc +
-> page-frag things are also not folios?
+fb481ec08699 arm_mpam: resctrl: Call resctrl_init() on platforms that can support resctrl
 
-I haven't been too exercised about removing put_page_testzero() yet.
-page-frag will have its own memdesc that includes a refcount because it
-really needs a refcount.  The page allocator will naturally be converted
-to not use the refcount.  Same for CMA.
+Or perhaps the commit introducing the hotplug handler. That's less relevant if you fix it in the resctrl code though.
 
-> folio_put_testzero()->put_page_testzero() is clear.
+09e61daf8e96 arm_mpam: resctrl: Add boilerplate cpuhp and domain allocation
 
-Yup.
+Thanks,
+
+Ben
+
+
+> 
+> Thanks.
+> 
+> -Fenghua
+
