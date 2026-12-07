@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667968;
-	b=EkWM3x00WskVH/GQFLQI1c0EQ1y97fG2BaWG9Nrl0Lsx8STKwydob1GSFq6uz+No+FuR
-	 4BFwakCuTal7s/Rw1pawZRneY2w5UwOZhbUIcrFiet4seQpXlowE/Uw3SjVQ5PPh3BbxT
-	 oalrIcaDaXB77POpozkA+XsbZHAWG75LLVAzrd6FTyVGiyM6re5EfzbZUNjpwoMcEQ74D
-	 nAj3a7E9lR6iLv3jy0m+ZFijb63oUeoQeLvGUPZJ3dgKKxSjBHi4/kxYgaj1DHiwRvlOY
-	 KBp9VT22usgvPSIWM73nfa32K1XSJ6fckhh2OL4gqvOlWKc1nr+Os+e3uyxABSyEOXA==
+	t=1796667969;
+	b=mwCxZb1b72GIIM7BDTyRDOvm8Qdrq9iOs11tErtJ+CeH7YKj9D8CBILIL7sNf7rFHE9V
+	 ZiQfASWfWI+Bh6kb50S6G4mRRK2zLaai0VcWfaGhUsCTa0lZHpyYoyjjbGnb5/nzNCGhs
+	 PNzcLxsbi7OL+I78YGR4cXBsAjmB+MONFPe2h6oFzuxbSxAKgA8Iyhgn/h50UXrYn+Mk0
+	 MJcn1vUtOtweLm1/XcbBGydVnVDxvNER82BahmOPCwGaIgxgIj4GAGqMaaKxOcZOZJqxY
+	 9dcqwLhmU9t0di8WIpqshZ4cb/61PJ0IuSVDxVU9ArI2DMcLV0OJjI7XHQYtWeBp2TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667969;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qZKfx/ecasK35BYmXBg09DA0Ip8tK+2OLXhLT51BQGY=;
-	b=4ZPfw7sQCcH3TaPaHgRWaEUUfmuVo5JF69kpRkLO1AShe9TAdNXy6WcpMvvsfGsclKBI
-	 lZpzqAXy4JbXewI8fzMcHM6TmR+Ep7fIa9Ug5wBuCiwmxUbyWU/9H1GABlP3y1Wp7aXGb
-	 N9lKkBHOAO+6pCh3VEUJTOzUM91xA1DkS4QeWGrm0OgdyvKd4YLM2ARueKxZt6EEEntaj
-	 BxYgliI7AZESGIgP3Ugg+g7LsZRQqwcgvpCpFrLaHcU2zeEu2Xm81G5GiyMWlgx4Up4Id
-	 kqPSiKFyrGGjYpFG/QF9TvXAgPCFmh5IOPrNzX9bNAG5bj5Bs39hzOW3lqAX+vacC+Q==
+	bh=PnHqgX8K8uQ/DGbJ97JZEPbR+napb/0nX64A5JOBNeI=;
+	b=fakwnOkHqmbp8AKmH1vnQLMeJ+D7Ixdd2ONhS9j5Dh4z+wZQJ5+QfwwS6l4UDut6T3Uo
+	 j258CIocaD6iNvcj8E/HN78y8vua3IC2+xApHR/ajeH+kg5ImIGEDAv+jE2iVuGJJ3g4d
+	 UQAkEVNTw+ho3S/vZxWr8hE22iBPazYdWRTLgoF6ujepipn1N5AffJxGz8GJ7HiRg+UHS
+	 InnjkEdBtU6GS50xxz7DrMf+pOftPk4vYGwf+Jrw5CjjG/Y/Cq0QHvC8H3C9jVxDFKI34
+	 9chZr8cS0sybCLX1aBbm4ubLsxiGAZrHkTvZTGyAsuFFCr5I/sPQ2ckHgQHhqX8VDnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9zz3s3N;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="x2u/qib9";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7796F606A6A2
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:26:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7796F606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DE9606A695
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7DE9606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9zz3s3N
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so895915e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:26:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x2u/qib9
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e09aa5264so2306005f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:26:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796667966; x=1797272766; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796667964; x=1797272764; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qZKfx/ecasK35BYmXBg09DA0Ip8tK+2OLXhLT51BQGY=;
-        b=U9zz3s3Np1smkxYui3bsyGsLOZ3ZtxYRnSPqYfM4BpekIWNKOKCgjcRaAoDzMVdei5
-         Sv50vJLJ2zOiQm11RMGq3mOygCLAj78WrLiSEDS4CL1T1mhB/+HnrP2M4nBEs4q03vSJ
-         IaLrjH/eD11dvEYGfB01CIe517iPOQ+6tgYSUNeWhfchJ57JVNiz86WqUdUzG1UxMbZV
-         3VSqrpxLmnDiZz+2eunusgmnopNddZvDjMFfO1ghYS9+y4Q4YMtG5nI+vMhcO9XgOGOq
-         E7InYt6+Pdy2DoEyFv2OTOd5GdNodYhaKIluMP+aFiFMILqdnlbDXx/IcFe+qn3+wZdI
-         U+9Q==
+        bh=PnHqgX8K8uQ/DGbJ97JZEPbR+napb/0nX64A5JOBNeI=;
+        b=x2u/qib9MilSc9NW7t1uY8aytDifHeXet0VffpvnrnhLpcSW4/8VbQkek9ndVeegAB
+         GHhUrBk89cdWX39SQHi8Q0lQYjWjUzasF5YNGH7VpAUCA3ZY4IaLKKaSoyGuXZEzmEcW
+         NMiqj4rn3IvQudKc5Er1UscnoMGto1SkdKF4QJgYCr+37egJGzM78UoXVhjTa3l5o8iv
+         ooQdknt4EexLUtRu8LmqWQJUhBble2iZwk218k01Q+908nADn8DL0B0ulZdh8dFOkEgE
+         xDtBbVWM27G/ysZEeRTHip4UiRrTj91TnSPIThFm74cqWZEo/r0vEzHmUb3osLsg5b+T
+         Kh0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667966; x=1797272766;
+        d=1e100.net; s=20260707; t=1796667964; x=1797272764;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qZKfx/ecasK35BYmXBg09DA0Ip8tK+2OLXhLT51BQGY=;
-        b=I2w6IG1vYV+bIgwvZQzy4w1/JtWaCcKrUx/U5sRtOu+wlA2skE5nhDcKCyYGfkJ0yR
-         x5VURJ8sDLbn9Z/DxJKdcSGaDmyauoxTW4JN3NfnEiiYhl0aBzpMGr5Dcx9bMUU7OOXR
-         KgJD+dumYT5pY8yuJq5nyPSElhkBGA9qNeTaY0sWyb0SBMCq42gP1NGushD8IrB/U4LJ
-         NvpQTPg5hvUSEu9nBoH64d4m7BcpEb4Fmud1dy4FhbqnLGfj/uKMYWZuFnVSNKqfpKVK
-         A2kH9DzCZ3DfMsY803ybhNbI6dk00pvOIa7UNr+Ba41zxpoJ89vU49vrMA0BzjTKpSP9
-         CfVg==
-X-Forwarded-Encrypted: i=1; AL+hErHF8575VOIFcQOXtZJJ4HJx3yz3K/87N4scSOg9xs0MP7nK3XE/sj4qGFxKuVZ9EZqS/7QN1mKLFyuCGwc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fKebIWITJvfzL4mDTGY6kWykyTia/64HQ/Y4lk0hSaiANHMQT
-	e8khQThD9MoshzNJTW+qLmjFcwqj2SDy8zO9ChLy/c0MQA1Ae3Wkn3Bq
-X-Gm-Gg: AZFdTZckDkAuyHpaE8fX8n8Ik5bZbvakkm/dhDbWBoG9fMP8Drk4PB9KEdewshECPII
-	gD30XoAp4gz3RzGNFxHp2RNKPbgqkljSsX1g5FFnQxnlF7zbIS31d6GsZUqi3Ki6/1jFb+bA83i
-	lzYlrRvmowR3iakhuZj883CywjsNb5QMK2Kyi1TgL0jMdbUO0SMM+kUhh+Vhxmkhi+F7igI1pVL
-	KHA9Zq2iBE3+tr3IvZshwpLK/kYOo0nr/5akUHotmgpvYvpCujaypuBJ+W/0w57NzCmMQRv8hZu
-	F2Q2nHUQQZcMnyxVHAT6HyrdcsLo2ysXmryjziBP2Uj8LJfeJMLMKFKCDzNTeOzL2USVL6s+Fb1
-	oPCrWWa6G8RCQKlgqegm9jCNJ8aADSx8rbNU2k6qvd9Q1bAstkOZpd2v6CQr2QK6xRZSVUYLmk4
-	yjjIAq8VV/V/kmAGOZPpWsWExDX0V1F1MPciF5PK6j9VdtrlJd2y3w7X5UdjhYRI8kORIUx3EMV
-	KN9tVQOoqQKKyd2qjtEvt9hqVvJBVd/fKQjG30sdi8KCD+AAqdiQRYk+OyYOn+s2wd1vDXZ1qTK
-	Dkwp5w+spxIfRGk2FNeINYu7O7FUKfyw6yQbUfgK25NJrPqoBfw73aA7kjXa2UQQcHux6hKWZrn
-	1Wn0WLFz1o2zavhKdhlcoeSsW2YX2j6tY7rQ4OlUXxogbDA6KsZ0S2f4=
-X-Received: by 2002:a05:600c:a010:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bc06ba0fbcmr7520975e9.4.1796667965796;
-        Mon, 07 Dec 2026 10:26:05 -0800 (PST)
+        bh=PnHqgX8K8uQ/DGbJ97JZEPbR+napb/0nX64A5JOBNeI=;
+        b=aZMT6J/OpYQmTfH2JYXAf1QlLyXoMwJNGwzA8crDbuKGbgS+UImHrE0DD2cf9/TlE6
+         uFGZ96xOBDtG5yL3UcWD8fMy9ZCz65K6/a7afnwJBdCLI6PUH0YE9pfnypXQIeWdExOB
+         H1ex/v+ub0wj+r7+PuCPNh9FQi6e9wxZhhJEMZPuBpURFxRwXN3Eu+2QifJW+3rHtf6h
+         NTyxK0ppsrWLY7fbCbgHLPgEcWjmxxO7TFabxV3UtLRjHQ/GSkRAjMjNBe9uP9FNHCdO
+         PWIIpShPJGzn5eU2lEC4cNMp6uQZwtzzR3QyZp30Bz8jUu9La6wpWJxDBWowtd8HMsk3
+         dBwQ==
+X-Forwarded-Encrypted: i=1; AL+hErEWun7ZPteg9ZsddYXTziFYXk9uVNdysFv//uUT3FjrKTiobFJkKPGA3NMcuGqVvy1MpdWL3IizWqeq1LU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8dP2Sr7Qqb9+5oCXBrMtaYCOPRYz1HPO0s7WtTvOzFdGUvkCN
+	U5tf2l3mfIlNNNKWbd01mpsqrNhhYuBBfwFn74Y+Fp5ZZO2OYdwnvqfO
+X-Gm-Gg: AZFdTZeW3RMbvq73+2TShnFpNyGGLu15Jc1dieNXdxF5DJoX7rbVzrdQ6lk6Rc+MpN+
+	PPradVaiegwv1Q3ErK+lg5kDXsmDReT78UqzmmUeNKISJepb9I9Y83CJUj4KPOirbf5uXHXAhQ2
+	NsOJQCEJ4ifmm0XwXsOtDfjMclDFlH1EkXgsB4dUcNRYDyAUbhCVgFUdw9P4uIOpfw6bwyJbo67
+	GCkPfU6q70aMZVoEk/YoB01KIkJHWoCaj537CjKPHoW4s/7NPZXM2Kapa9QGiykCbUBkLJbqMsc
+	eR7YbLRrWHcLKF2ov8p52JDDrZsHXM+VRyajKtDc5AVlpPche3MklmIQRDamb/EbORSHS0TNvkk
+	G6RRvP92B9RKEzBK+tOKjJBJA8ECNLg4rrxOhlmm7YK0YD4kJ6oVsAXU+KZQdAU4nrB4jhFqiE1
+	IXnJyNuJ0qJ6d8dpr6p9/NjPKzWXCSqB8kd0ZvqkqP6xpf1RkUAHxUpErzgJ1Ez9yI6ynCtGSLi
+	FnkjnJ1ORu3iHSiwkwWsHQ1+B62E8fIMEzVg4WnSTHbJ2j0uGZMgaOooeqWwayE3ITNVi7KgjgO
+	FKaaE2ofev24G2pFZGRc9kS9HHdfJQPn1VCt6LB+0/pzA8XKaANTeeM/wkSp6uNyCoVwFd3CLkv
+	ZJjWbUaChjzoQWDxvgTYBZGncxI2RK16wZwCFXn1ePaBCAoHLC2hd0Y0=
+X-Received: by 2002:a05:6000:18a4:b0:498:bc2a:8f31 with SMTP id ffacd0b85a97d-4d1e9b20868mr23059982f8f.19.1796667964177;
+        Mon, 07 Dec 2026 10:26:04 -0800 (PST)
 Received: from Lord-Beerus.station ([93.146.104.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173e9514csm26068527f8f.43.2026.12.07.10.26.04
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173e9514csm26068527f8f.43.2026.12.07.10.26.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:26:05 -0800 (PST)
+        Mon, 07 Dec 2026 10:26:03 -0800 (PST)
 From: Stefano Radaelli <stefano.radaelli21@gmail.com>
 X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
 To: Frank Li <Frank.Li@nxp.com>,
@@ -107,9 +107,9 @@ Cc: pierluigi.p@variscite.com,
 	Marek Vasut <marex@nabladev.com>,
 	Qiu Guochang <guochang.qiu@cn.bosch.com>,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v6 03/13] dt-bindings: arm: fsl: Add Variscite i.MX6ULZ board variants
-Date: Mon,  7 Dec 2026 19:25:46 +0100
-Message-ID: <63ce917fc3744ef3a7c60379d323ac241dea6acc.1796660600.git.stefano.r@variscite.com>
+Subject: [PATCH v6 02/13] dt-bindings: arm: fsl: Add Variscite i.MX6ULL board variants
+Date: Mon,  7 Dec 2026 19:25:45 +0100
+Message-ID: <1bd4a9d500af8dd169bfb6258039fcdea66d996c.1796660600.git.stefano.r@variscite.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796660600.git.stefano.r@variscite.com>
 References: <cover.1796660600.git.stefano.r@variscite.com>
@@ -126,87 +126,84 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefano Radaelli <stefano.r@variscite.com>
 
-Document VAR-SOM-6UL configurations on the Concerto and Symphony
-carriers and DART-6UL configurations on VAR-6ULCustomBoard with
-i.MX6ULZ.
+Document new VAR-SOM-6UL configurations on the already supported
+Concerto carrier while retaining its legacy compatible. Add
+VAR-SOM-6UL variants on Symphony and DART-6UL variants on
+VAR-6ULCustomBoard.
 
-The compatibles identify the SoM storage, wireless and audio options
-followed by the carrier, module and SoC compatibles.
+The new compatibles identify the SoM storage, wireless and audio
+options followed by the carrier, module and SoC compatibles.
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
 ---
 v5->v6:
- - Collect Krzysztof Kozlowski's Reviewed-by.
+ - 
 
 v4->v5:
- - Put fsl,imx6ulz before the fsl,imx6ull fallback in the new Variscite
-   entries. Leave the existing EVK and BSH compatible order unchanged.
+ - Collect Krzysztof Kozlowski's Reviewed-by; no binding changes.
 
 v3->v4:
- - Split the board binding by SoC and add separate VAR-SOM-6UL and
-   DART-6UL entries for i.MX6ULZ.
- - Drop the redundant -board suffix from new Concerto and Symphony
-   compatibles and use sorted items/enum lists.
+ - Split the board binding by SoC, extend the existing VAR-SOM-6UL
+   entry with new Concerto and Symphony variants, and add DART-6UL.
+ - Drop the redundant -board suffix from the new carrier compatibles
+   and use sorted items/enum lists.
 
- .../devicetree/bindings/arm/fsl.yaml          | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ .../devicetree/bindings/arm/fsl.yaml          | 39 ++++++++++++++++++-
+ 1 file changed, 38 insertions(+), 1 deletion(-)
 
 diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
-index 526e45ceaf5f..36ba1e71cd19 100644
+index 6683116c9402..526e45ceaf5f 100644
 --- a/Documentation/devicetree/bindings/arm/fsl.yaml
 +++ b/Documentation/devicetree/bindings/arm/fsl.yaml
-@@ -948,6 +948,50 @@ properties:
-           - const: fsl,imx6ull # This seems odd. Should be last?
-           - const: fsl,imx6ulz
+@@ -837,9 +837,46 @@ properties:
+           - const: phytec,imx6ull-pcl063        # PHYTEC phyCORE-i.MX 6ULL
+           - const: fsl,imx6ull
  
-+      - description: i.MX6ULZ Variscite DART-6UL board variants
++      - description: i.MX6ULL Variscite DART-6UL board variants
 +        items:
 +          - enum:
-+              - variscite,dart-6ul-imx6ulz-emmc-sd-card-6ulcustomboard
-+              - variscite,dart-6ul-imx6ulz-emmc-sd-card-wm8731-6ulcustomboard
-+              - variscite,dart-6ul-imx6ulz-emmc-wifi-brcm-6ulcustomboard
-+              - variscite,dart-6ul-imx6ulz-emmc-wifi-brcm-wm8731-6ulcustomboard
-+              - variscite,dart-6ul-imx6ulz-emmc-wifi-iw61x-6ulcustomboard
-+              - variscite,dart-6ul-imx6ulz-nand-sd-card-6ulcustomboard
-+              - variscite,dart-6ul-imx6ulz-nand-sd-card-wm8731-6ulcustomboard
-+              - variscite,dart-6ul-imx6ulz-nand-wifi-brcm-6ulcustomboard
-+              - variscite,dart-6ul-imx6ulz-nand-wifi-brcm-wm8731-6ulcustomboard
-+              - variscite,dart-6ul-imx6ulz-nand-wifi-iw61x-6ulcustomboard
-+          - const: variscite,dart-6ul-imx6ulz
-+          - const: fsl,imx6ulz
++              - variscite,dart-6ul-imx6ull-emmc-sd-card-6ulcustomboard
++              - variscite,dart-6ul-imx6ull-emmc-sd-card-wm8731-6ulcustomboard
++              - variscite,dart-6ul-imx6ull-emmc-wifi-brcm-6ulcustomboard
++              - variscite,dart-6ul-imx6ull-emmc-wifi-brcm-wm8731-6ulcustomboard
++              - variscite,dart-6ul-imx6ull-emmc-wifi-iw61x-6ulcustomboard
++              - variscite,dart-6ul-imx6ull-nand-sd-card-6ulcustomboard
++              - variscite,dart-6ul-imx6ull-nand-sd-card-wm8731-6ulcustomboard
++              - variscite,dart-6ul-imx6ull-nand-wifi-brcm-6ulcustomboard
++              - variscite,dart-6ul-imx6ull-nand-wifi-brcm-wm8731-6ulcustomboard
++              - variscite,dart-6ul-imx6ull-nand-wifi-iw61x-6ulcustomboard
++          - const: variscite,dart-6ul-imx6ull
 +          - const: fsl,imx6ull
 +
-+      - description: i.MX6ULZ Variscite VAR-SOM-6UL board variants
-+        items:
-+          - enum:
-+              - variscite,var-som-imx6ulz-emmc-sd-card-concerto
-+              - variscite,var-som-imx6ulz-emmc-sd-card-symphony
-+              - variscite,var-som-imx6ulz-emmc-sd-card-wm8731-concerto
-+              - variscite,var-som-imx6ulz-emmc-sd-card-wm8731-symphony
-+              - variscite,var-som-imx6ulz-emmc-wifi-brcm-concerto
-+              - variscite,var-som-imx6ulz-emmc-wifi-brcm-symphony
-+              - variscite,var-som-imx6ulz-emmc-wifi-brcm-wm8731-concerto
-+              - variscite,var-som-imx6ulz-emmc-wifi-brcm-wm8731-symphony
-+              - variscite,var-som-imx6ulz-emmc-wifi-iw61x-concerto
-+              - variscite,var-som-imx6ulz-emmc-wifi-iw61x-symphony
-+              - variscite,var-som-imx6ulz-nand-sd-card-concerto
-+              - variscite,var-som-imx6ulz-nand-sd-card-symphony
-+              - variscite,var-som-imx6ulz-nand-sd-card-wm8731-concerto
-+              - variscite,var-som-imx6ulz-nand-sd-card-wm8731-symphony
-+              - variscite,var-som-imx6ulz-nand-wifi-brcm-concerto
-+              - variscite,var-som-imx6ulz-nand-wifi-brcm-symphony
-+              - variscite,var-som-imx6ulz-nand-wifi-brcm-wm8731-concerto
-+              - variscite,var-som-imx6ulz-nand-wifi-brcm-wm8731-symphony
-+              - variscite,var-som-imx6ulz-nand-wifi-iw61x-concerto
-+              - variscite,var-som-imx6ulz-nand-wifi-iw61x-symphony
-+          - const: variscite,var-som-imx6ulz
-+          - const: fsl,imx6ulz
-+          - const: fsl,imx6ull
-+
-       - description: i.MX7S based Boards
+       - description: i.MX6ULL Variscite VAR-SOM-6UL Boards
          items:
-           - enum:
+-          - const: variscite,mx6ullconcerto  # Variscite VAR-SOM-6UL dev kit board
++          - enum:
++              - variscite,mx6ullconcerto  # Variscite VAR-SOM-6UL dev kit board
++              - variscite,var-som-imx6ull-emmc-sd-card-concerto
++              - variscite,var-som-imx6ull-emmc-sd-card-symphony
++              - variscite,var-som-imx6ull-emmc-sd-card-wm8731-concerto
++              - variscite,var-som-imx6ull-emmc-sd-card-wm8731-symphony
++              - variscite,var-som-imx6ull-emmc-wifi-brcm-concerto
++              - variscite,var-som-imx6ull-emmc-wifi-brcm-symphony
++              - variscite,var-som-imx6ull-emmc-wifi-brcm-wm8731-concerto
++              - variscite,var-som-imx6ull-emmc-wifi-brcm-wm8731-symphony
++              - variscite,var-som-imx6ull-emmc-wifi-iw61x-concerto
++              - variscite,var-som-imx6ull-emmc-wifi-iw61x-symphony
++              - variscite,var-som-imx6ull-nand-sd-card-concerto
++              - variscite,var-som-imx6ull-nand-sd-card-symphony
++              - variscite,var-som-imx6ull-nand-sd-card-wm8731-concerto
++              - variscite,var-som-imx6ull-nand-sd-card-wm8731-symphony
++              - variscite,var-som-imx6ull-nand-wifi-brcm-concerto
++              - variscite,var-som-imx6ull-nand-wifi-brcm-symphony
++              - variscite,var-som-imx6ull-nand-wifi-brcm-wm8731-concerto
++              - variscite,var-som-imx6ull-nand-wifi-brcm-wm8731-symphony
++              - variscite,var-som-imx6ull-nand-wifi-iw61x-concerto
++              - variscite,var-som-imx6ull-nand-wifi-iw61x-symphony
+           - const: variscite,var-som-imx6ull # Variscite VAR-SOM-6UL SoM (6ULL variant)
+           - const: fsl,imx6ull
+ 
 -- 
 2.47.3
 
