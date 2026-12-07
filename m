@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644566;
-	b=uZaKsGgvHeNR6gtgw/Br7okb1MxTz1kBnuBI2beZb203dQ48SbmDE5w0X4iV2LkD4T5c
-	 9X9pErpFGgCqEgK4/4CRNGUjTvJ1AtQCd/9ISPAuzfLWb+eBR1Tzp6wW50l3YHimR+xS9
-	 HjE6g6FVBK8C2KTh0jK+E3syMjh3DmA3m5e8Qi9dp+g3yBXje2tywgmbkY2zp7rq5W0t/
-	 XEGQqOkcSO27eQKjxO9RPdG0GRoHzRLuMJza7XwI8IyumLcXHeP4WnY1eGImxMA6Xkjej
-	 X8dM+MkXdwzAP7pDlwPUD3PTDuMkOxs5Ajh7lMoiMWIFfiTxCX+h42qFtaSVDZMKo/g==
+	t=1796644567;
+	b=Kx2KCtl9Cz9zG5Xh7kRF7nbulywCYZ8DdoeqvpnVF8U/0EcRpuVdr+hAYPGPVKXc428c
+	 dHUmTxLJJW+lrPkK5kTAm+63oHhZgo9DcLw91Yi6CKVYohXtEuJ5glOiYGrNJPCifmpyJ
+	 bId+wgOzksTn8jp7BvIyRev6/fuyObgUZBJsv2QmmBWtdtXrVxbbLn/ML0eUsVTOiq/rU
+	 lMWg+tFX/6bqw89ftrg966mL/wd+NDD9WWkvOf1+58dYCL/w8MRR6LsMdIOKpa725ay4p
+	 7y4Fnw09Q7H1F6nmqyHMx4S30Ye0u4qW+Z4k0SmepPivwzt5acr58oWXn5nmkOmoa2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644567;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=qN7jtCrTahBwxrfZBQCM8PvWK9Tg3xohgXWkUqPi6XM=;
-	b=zQWcvStxT/0ywCEWBtVA7doifLKtNC5RFbi77KPXWiwVY8dOVog0ZxKwg7pUPtHtUamQ
-	 IwPF7yki+YgNTHGl9Da5cg4+G/7TYiXdwqtk+9+LfJl0vVkj3RQBKuED4js6K7k2SN5Yg
-	 YVIZ5ViWlOeE+ONqBtasIIxygYRzAHEOZLnDdIufo1jihsc+mENQ42p/9wXESPPulxkuZ
-	 8ceXDSFd1dMMzthhwFLYalYJoPV4om1bdf593O+SBPy2HHk1nlzrzxnOtIqvifm3Syl2A
-	 7gl0VubuMExgWWuiYFIJ5ykq/7rTWPBNmI1A3FQzSoeXp38H/fKY2YJAZl8qBPPrrXA==
+	bh=DO7zay5UIQMZPCaaIJ9ht8QCtLqjEu19To/UbTdD2pE=;
+	b=d3+VEfuJ/gTIhnXlsIy9yeWRVILbXQTzgHUTawu9HeH1peXfMnPZzGAT/4uYyQ5Mm1Ir
+	 o/u9azUXpF/ZIdOd3Q4AYvG5VON2lb8BYpoVomhDgbOQFd8uFInMSXK8yvv0EE/kLop88
+	 CtLKkl8hK4xYrTuGiVrpsd1qmTJ/PFScKcVOEaxuyLZId+kWqPd4qz7yS6a6j/obuoW81
+	 Z64ebcKlzYJdUkz5UTt4EC/9N92CLgPnAnRxiiPixcW8SN/vf1WtvIXV4zNhCP1pMmnLs
+	 mrL2AjxxIY0bZ+AgWk49qkyKsQrttbtdIO7LQIbjHSZUT2HsML+eMnURsQlsRmCXeWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gSuFUp3t;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ok6tMI3G;
 	arc=none smtp.remote-ip=117.135.210.3
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA03606A6B4;
-	Mon,  7 Dec 2026 11:56:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FA03606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D464606A6BC;
+	Mon,  7 Dec 2026 11:56:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D464606A6BC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gSuFUp3t
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ok6tMI3G
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=qN
-	7jtCrTahBwxrfZBQCM8PvWK9Tg3xohgXWkUqPi6XM=; b=gSuFUp3t0wtWLy4jD6
-	ft+lZ972IKKiCRvdlUhGbq0jE3FqlZGtwaOaMdjsJ41w20gNtel4qhA6KM+WZXQY
-	DmMXDK+Gf+fp5pF9tr09IRkjgozADKSzh+WfCZD3N85fRqOGOf3JQPeDJWAVzzxe
-	x+Xp5a4jIit3Z0NjSOTWJ6bsU=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=DO
+	7zay5UIQMZPCaaIJ9ht8QCtLqjEu19To/UbTdD2pE=; b=Ok6tMI3Gracqf6qdXv
+	ZtNcs38EkhiVxjr8trDKUXWKgxoDW4mlNPWL/kcO36Uhp5rgVUQAlGk6ri3UdtNb
+	AlQH+5eXiMcHFMYkcqVGc8uELgeGyowFq6UWIH0xYaKeCGMj2LuYaqRn1qw7Bw2R
+	dXrENiDxaByqt2LdECsQHp4mk=
 Received: from SYPC (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S3;
-	Mon, 07 Dec 2026 19:55:23 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S4;
+	Mon, 07 Dec 2026 19:55:24 +0800 (CST)
 From: Yang Siyuan <hsyysy@163.com>
 To: linux-pci@vger.kernel.org
 Cc: Bjorn Helgaas <bhelgaas@google.com>,
@@ -53,9 +53,9 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	"H . Peter Anvin" <hpa@zytor.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/8] PCI: Avoid underflow when clipping a resource to a region
-Date: Mon,  7 Dec 2026 19:54:57 +0800
-Message-ID: <20261207115504.1682865-2-hsyysy@163.com>
+Subject: [PATCH v2 2/8] PCI: Add pcibios_alloc_resource() hook
+Date: Mon,  7 Dec 2026 19:54:58 +0800
+Message-ID: <20261207115504.1682865-3-hsyysy@163.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207115504.1682865-1-hsyysy@163.com>
 References: <20261207115504.1682865-1-hsyysy@163.com>
@@ -69,59 +69,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw18Ar4rAryxZr4rtrykGrg_yoW8GFWkpa
-	yakayFkr4fXr1xuwsIyr1UXFs8Za4vqFWakF47J3sxA3ZrJryjyFW8tryUKrWUKrZ2gF42
-	yFn0yF17Ga17AaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2sjUUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7QsyZmsWnqu-lgAA3T
+X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWFyfKF13Wr4UtF15WF45ZFb_yoW5Xr43pa
+	yxCw45CFWrWF13WanIyw4DAFs3u3Wv9rW3KFW3t3s3Aay7Ja4DtFy5JFyUWrWUGr4DKF17
+	tFn0yr1UCFWDJF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jUYFAUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7gwzZ2sWnqzLIgAA3Q
 
-pci_clip_resource_to_region() represents a resource that does not
-intersect the requested region as [start, start - 1].  If start is zero,
-start - 1 underflows to the maximum resource_size_t, and the caller can
-mistake the resource for a huge valid range.
+pci_bus_alloc_from_region() currently calls allocate_resource()
+directly.  Add a weak pcibios_alloc_resource() so architectures can
+adjust which ranges are tried, e.g., to skip an aperture that must not
+be assigned to a device.
 
-Use an empty range that cannot underflow and skip it in the caller.
+The default implementation simply calls allocate_resource(), so behavior
+is unchanged for architectures that do not override it.
 
 Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- drivers/pci/bus.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ drivers/pci/bus.c   | 13 +++++++++++--
+ include/linux/pci.h | 11 +++++++++++
+ 2 files changed, 22 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
-index 655ed5343..b489aeca2 100644
+index b489aeca2..6879c39b6 100644
 --- a/drivers/pci/bus.c
 +++ b/drivers/pci/bus.c
-@@ -181,10 +181,17 @@ static void pci_clip_resource_to_region(struct pci_bus *bus,
- 	if (r.end > region->end)
- 		r.end = region->end;
- 
--	if (r.end < r.start)
--		res->end = res->start - 1;
--	else
-+	if (r.end < r.start) {
-+		/*
-+		 * The resource does not intersect the region.  Use an
-+		 * empty range that does not underflow when res->start
-+		 * is zero.
-+		 */
-+		res->start = 1;
-+		res->end = 0;
-+	} else {
- 		pcibios_bus_to_resource(bus, res, &r);
-+	}
+@@ -194,6 +194,15 @@ static void pci_clip_resource_to_region(struct pci_bus *bus,
+ 	}
  }
  
++int __weak pcibios_alloc_resource(struct resource *root, struct resource *res,
++				  resource_size_t size, resource_size_t min,
++				  resource_size_t max, resource_size_t align,
++				  resource_alignf alignf, void *alignf_data)
++{
++	return allocate_resource(root, res, size, min, max, align, alignf,
++				 alignf_data);
++}
++
  static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
-@@ -221,6 +228,8 @@ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
+ 		resource_size_t size, resource_size_t align,
+ 		resource_size_t min, unsigned long type_mask,
+@@ -247,8 +256,8 @@ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
+ 			continue;
  
- 		avail = *r;
- 		pci_clip_resource_to_region(bus, &avail, region);
-+		if (avail.end < avail.start)
-+			continue;
+ 		/* Ok, try it out.. */
+-		ret = allocate_resource(r, res, size, min_used, max,
+-					align, alignf, alignf_data);
++		ret = pcibios_alloc_resource(r, res, size, min_used, max,
++					     align, alignf, alignf_data);
+ 		if (ret == 0)
+ 			return 0;
+ 	}
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 4c1b1e557..e726730c1 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -1223,6 +1223,17 @@ int __must_check pcibios_enable_device(struct pci_dev *, int mask);
+ /* Architecture-specific versions may override this (weak) */
+ char *pcibios_setup(char *str);
  
- 		/*
- 		 * "min" is typically PCIBIOS_MIN_IO or PCIBIOS_MIN_MEM to
++/*
++ * Architecture-specific versions may override this (weak).  Allocate
++ * @size bytes for @res from @root within [@min, @max], using @align and
++ * @alignf.  An architecture may split the search to skip ranges that
++ * must not be assigned to devices.
++ */
++int pcibios_alloc_resource(struct resource *root, struct resource *res,
++			   resource_size_t size, resource_size_t min,
++			   resource_size_t max, resource_size_t align,
++			   resource_alignf alignf, void *alignf_data);
++
+ /* Used only when drivers/pci/setup.c is used */
+ resource_size_t pcibios_align_resource(void *data, const struct resource *res,
+ 				       const struct resource *empty_res,
 -- 
 2.56.1
 
