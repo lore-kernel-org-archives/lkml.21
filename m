@@ -1,61 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.92.40.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634978;
-	b=F/d6hqqyHq9vdFBjM8/1I6gNoQ+x9pGFd5WxoNH/SH1uSveGvCOB7ICPNfOKaqsiANpg
-	 yeV1ZRMbNfuM3M/7STtef9VXGmwnaQXxGQmkmWeRGCvOWrjT64LQTRnX2QpgM1VYT9R+T
-	 2STGksfdfvVAd2FTZgDYdyuqZp/IpT/WnvSlJegjH+5tDbwgYlFzNxJRvBQPZZUo0s3/9
-	 Waj0EoZeIdh71gr5/Vvla3TIWT78J+Yae4sOAaK/qLohCqpxRI2WU7ykPqNtYizSnbn0c
-	 RVk1SYPmadrIbyIohkWGn7C5lq8zon3uljQTFZrsyiWtoV2rQ/ywD3B4oeKQqm+U7fw==
+	t=1796634987;
+	b=k7IlXYSpuekou0Wma9gjGG4f/Pmegzo1VkFfUVNRMwUMyx5uJPa4d7FXrm6Pn+GcoCqd
+	 RaEFv4ampJGJzPCbvTiXfuN0BO47hWRx8vghG1jFja8eAhurDQPTgGZOqNoONABWpcmgr
+	 640VsliYXlYx2ViWOkRoNk3F7wJktPCeSCRrcX4TAm65gHJElIfE8pT1E/l7BY7+setnq
+	 XNj7L2tm4zj7/zh//w8H5jb0kEZ4xXA8a+Tc0AlShtmtI2jyRANeXjJfO4hPI+2lE1T0R
+	 QPMcdxelhS+eMO7KVhNrCgLodcbDpvhMN2sYCSr/bsDbKYUzNn+oWjGMX5jtQI2TfYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634978;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634987;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=e5yDfikc7MEH3ZtOAj5hIOuxOy/3BgH4mw6wg8B4om8=;
-	b=3ksHzol6ia41E0x6+G49G52r1vP0o6l7/Iwl9qNxztKvO4HP8k5XjZXkxQn88pElPpI7
-	 tE45/dw2rY8YfxqeWnVZaE1BTT5GcMeVjVa8uQXDqGw7AODq5TopLYrx1VPsN3WImcxgd
-	 tpbm76omyUzjYGQyoBAE6RDzJHvlkjrWJHhZ3EZFMEOJOZUX6EgCDqEfIgxde6Gs6+URL
-	 VD1qPCk5UId//IFOu8g1uam9/Jnrmd8hnPvWoRif7DAHwFDiP2cIdFds7FZKpqqZ0+BqF
-	 dxcqznsi77msl9DhHsliCrvZTdMm3MpslDfCHcf6n54FvBqpdrpzUkmINY2rD67s3jw==
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=3i4ZbQbBICElv/8Blexw7iD8jWPWqYaFHQkMLMvkswc=;
+	b=15nujhkTUjOh06sgwNAHDCkfEbUSeUGe6LSVHYSooNAuRNKjipCtCjvZP8hWlDMiofvr
+	 vLaq3QdKJMRlD7QV42nYLvIeRC4k5xy4fucAa6heWgGtlw9gZDFCL2mIuQjqMkZYW1K9V
+	 WQB/PiaYq7+MfPEKDuna8SpVOLkxTDbI0tq71iJgzvTQMrQQkOW1sJz2ByTZLjRMhx5zJ
+	 GFa+3UKaOvcLu4y9s9RrXRfBUDg3oOhULyUhamRZRjJgPIsocpkXSWSU2tvMVSlea03fv
+	 e/I8Vj3gU53mJCDdDkB6vMt6LLt/vK6sGqM5Irgng0DcVTjLQzMjy4nw9KsyxhyNn0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IDM3t5ou;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=pass header.from=thorsis.com;
+	spf=pass smtp.mailfrom=thorsis.com;
+	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b="Qp40urI/";
+	arc=none smtp.remote-ip=217.92.40.78
+Received: from mail.thorsis.com (mail.thorsis.com [217.92.40.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CE3606A322;
-	Mon,  7 Dec 2026 09:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29CE3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1CC2606A31D;
+	Mon,  7 Dec 2026 09:16:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1CC2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thorsis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thorsis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IDM3t5ou
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=e5
-	yDfikc7MEH3ZtOAj5hIOuxOy/3BgH4mw6wg8B4om8=; b=IDM3t5ouCNw+Fp3ZcX
-	4tOUocZ8FOty7DITbLnrSgcg85r6N25In1clzNZQziNsOLKBiA/RJqym1Qf2wauG
-	1WvQSFNiVa3O34SF3ODVjSmJqpU8vgCNbFX+czNyL8Zr+prOmy3RERh4e1aGodvD
-	aQRlFjycnBx3A51KYjGAdaSWQ=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgC3Iis8eRZrWzMaKg--.24323S2;
-	Mon, 07 Dec 2026 17:15:41 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Paul Ely <paul.ely@broadcom.com>,
-	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4] scsi: lpfc: drop orphaned continuation IOCB in lpfc_sli_process_unsol_iocb()
-Date: Mon,  7 Dec 2026 17:15:39 +0800
-Message-ID: <20261207091539.56677-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261206115252.49257-1-zihengw03@163.com>
-References: <20261206115252.49257-1-zihengw03@163.com>
+	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=Qp40urI/
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 651081497B0F;
+	Mon, 07 Dec 2026 10:16:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
+	t=1796634991; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=3i4ZbQbBICElv/8Blexw7iD8jWPWqYaFHQkMLMvkswc=;
+	b=Qp40urI/+bgzEe1zEkZ2uxBODcjzO6NGfEceoDhineSbSViEbm64qpCEzknPmOYKPIsqJJ
+	kOIhwu8BnboLuxLaBURQQcGYUca5x93rdcNe0SF5zRdQPftKQvVAdbP5FK/1kfsGJrgKgt
+	qOQSHGRYu9e83SRZZqXR6hA778OCjFMHPV53ZXVh7KMoJR2cflse0HEs7u27+YOOi0KxOk
+	AnGbY3IeJLsk2hBoexLbaxOHeF3y1PCKI5BFpSuTDNEsyZCnkiWth2Y8Tn1Iq1yHyccCNk
+	d4Y46fGtex4GB7h8HtQoDNgEbMuisu3bdgDk4quPEC1UAbtS8b8fFPYE6x4XIA==
+From: Alexander Dahl <ada@thorsis.com>
+To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Ryan Wanner <ryan.wanner@microchip.com>,
+	Claudiu Beznea <claudiu.beznea@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Mihai Sain <mihai.sain@microchip.com>,
+	Manikandan Muralidharan <manikandan.m@microchip.com>,
+	Durai Manickam KR <durai.manickamkr@microchip.com>,
+	linux-clk@vger.kernel.org (open list:COMMON CLK FRAMEWORK),
+	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Microchip (AT91) SoC support),
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH v5 04/16] clk: at91: Use new per SoC PMC clock index definitions
+Date: Mon,  7 Dec 2026 10:15:30 +0100
+Message-ID: <20261207091603.37152-5-ada@thorsis.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
+References: <20261207091603.37152-1-ada@thorsis.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,238 +75,1054 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgC3Iis8eRZrWzMaKg--.24323S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Jry5ZrWfXr17CFyDAry5Arb_yoWfXFW8pF
-	WfK3W5Cwn3JF4xtr4fAF4rZFn0yayrZ34jkFZrt34UuF4vyFyIqF13Jr17WFZ8JF40kFy3
-	tFs29Fn8Ww47JFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jv89NUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7R7NHmsWeT4g7wAA3V
+X-Last-TLS-Session-Version: TLSv1.3
 
-In lpfc_sli_process_unsol_iocb(), if list_for_each_entry() does not find
-a matching XRI on pring->iocb_continue_saveq, iocbq points to a type-
-confused container_of() address derived from the list head.  When
-saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP, the code still executes
-list_del_init(&iocbq->clist) and assigns saveq = iocbq, corrupting the
-list head and dereferencing invalid memory.
+Adding missing clocks for only some (more recent) SoCs got more and more
+complex and confusing with the old common definitions, while there was
+no actual need to have them common.
 
-Reaching the non-intermediate branch with !found only happens for an
-orphaned CMD_IOCB_RCV_CONT64_CX continuation IOCB whose sequence head is
-missing from pring->iocb_continue_saveq, so it should not be dispatched
-downstream as a sequence-start IOCB.
+A splitup of the definitions in the bindings was prosoded and done per
+SoC, before adding new array members for missing clocks.
 
-When !found and saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP, release the
-receive buffers retrieved for saveq (and any chained HBQ entries on
-saveq->list) and return 1 so the caller frees the orphaned IOCB:
-- In HBQ mode, check QUE_BUFTAG_BIT on the IOCB tag words (ulpWord[3] and
-  sli3Words[7]) rather than dereferencing mp->buffer_tag, so normal HBQ
-  buffers are passed straight to lpfc_in_buf_free() (which validates
-  phba->hbq_in_use under phba->hbalock) without racing
-  lpfc_sli_hbqbuf_free_all().
-- In non-HBQ mode, mark diagnostic loopback buffers posted by
-  lpfcdiag_sli3_loop_post_rxbufs() with QUE_BUFTAG_BIT and zero-allocate
-  normal buffers in lpfc_sli3_post_buffer().  Since non-HBQ buffers are
-  already unlinked from pring->postbufq by lpfc_sli_ringpostbuf_get(),
-  check mp->buffer_tag & QUE_BUFTAG_BIT to free diagnostic buffers as
-  struct lpfc_dmabufext via lpfc_bsg_diag_buf_free(), and free normal
-  buffers via lpfc_in_buf_free() followed by lpfc_sli3_post_buffer()
-  replenishment.
-When !found and ulpStatus == IOSTAT_INTERMED_RSP, queue saveq onto
-iocb_continue_saveq and return 0 directly.
+Switch from the old common indexes to the new per SoC indexes.
+No functional change.  Old defines can be removed later.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
-
-Fixes: 9c2face68782 ("[SCSI] lpfc 8.2.4 : Fix Unsolicited Data items")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Reviewed-by: Claudiu Beznea <claudiu.beznea@kernel.org>
+Signed-off-by: Alexander Dahl <ada@thorsis.com>
 ---
-v3 -> v4:
-- In HBQ mode, test QUE_BUFTAG_BIT on the IOCB tag words (ulpWord[3] and
-  sli3Words[7]) instead of dereferencing mp->buffer_tag, avoiding a UAF
-  race with lpfc_sli_hbqbuf_free_all() before lpfc_in_buf_free() checks
-  phba->hbq_in_use under phba->hbalock.
-- v3: https://lore.kernel.org/r/20261206115252.49257-1-zihengw03@163.com
 
-v2 -> v3:
-- Distinguish diagnostic loopback lpfc_dmabufext buffers (QUE_BUFTAG_BIT
-  in both HBQ and non-HBQ modes, with normal non-HBQ buffers zero-
-  allocated in lpfc_sli3_post_buffer()) and release them via
-  lpfc_bsg_diag_buf_free() instead of lpfc_in_buf_free().
-- Replenish non-HBQ ring receive buffers with lpfc_sli3_post_buffer()
-  after freeing normal buffers for dropped orphans.
-- v2: https://lore.kernel.org/r/20261206090313.10315-1-zihengw03@163.com
+Notes:
+    v5:
+    - AT91SAM9RL_PMC_UTMI renamed to AT91SAM9RL_PMC_UPLLCK
+    - Added Reviewed-by (thanks Claudiu)
+    
+    v4:
+    - PMC_UTMI was renamed where appropriate according to datasheets
+    
+    v3:
+    - extend to all SoC specific at91 clk drivers
+    
+    v2:
+    - new patch, not present in v1
 
-v1 -> v2:
-- Drop orphaned CMD_IOCB_RCV_CONT64_CX continuation IOCBs by freeing
-  their receive buffers and returning 1 instead of setting iocbq = saveq
-  and dispatching them downstream as sequence-start IOCBs.
-- v1: https://lore.kernel.org/r/20261205074457.84293-1-zihengw03@163.com
+ drivers/clk/at91/at91rm9200.c  | 12 +++++------
+ drivers/clk/at91/at91sam9260.c | 14 ++++++-------
+ drivers/clk/at91/at91sam9g45.c | 12 +++++------
+ drivers/clk/at91/at91sam9n12.c | 12 +++++------
+ drivers/clk/at91/at91sam9rl.c  | 12 +++++------
+ drivers/clk/at91/at91sam9x5.c  | 12 +++++------
+ drivers/clk/at91/sam9x60.c     | 14 ++++++-------
+ drivers/clk/at91/sam9x7.c      | 22 ++++++++++----------
+ drivers/clk/at91/sama5d2.c     | 22 ++++++++++----------
+ drivers/clk/at91/sama5d3.c     | 10 ++++-----
+ drivers/clk/at91/sama5d4.c     | 12 +++++------
+ drivers/clk/at91/sama7d65.c    | 38 +++++++++++++++++-----------------
+ drivers/clk/at91/sama7g5.c     | 28 ++++++++++++-------------
+ 13 files changed, 110 insertions(+), 110 deletions(-)
 
- drivers/scsi/lpfc/lpfc_bsg.c  | 12 ++++++
- drivers/scsi/lpfc/lpfc_crtn.h |  1 +
- drivers/scsi/lpfc/lpfc_init.c |  4 +-
- drivers/scsi/lpfc/lpfc_sli.c  | 74 ++++++++++++++++++++++++++++++++++-
- 4 files changed, 88 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/scsi/lpfc/lpfc_bsg.c b/drivers/scsi/lpfc/lpfc_bsg.c
-index 7354ae9ba..d2df43313 100644
---- a/drivers/scsi/lpfc/lpfc_bsg.c
-+++ b/drivers/scsi/lpfc/lpfc_bsg.c
-@@ -892,6 +892,17 @@ diag_cmd_data_free(struct lpfc_hba *phba, struct lpfc_dmabufext *mlist)
- 	return 0;
- }
+diff --git a/drivers/clk/at91/at91rm9200.c b/drivers/clk/at91/at91rm9200.c
+index 3f19e737ae4d2..6f5c758ab3ec6 100644
+--- a/drivers/clk/at91/at91rm9200.c
++++ b/drivers/clk/at91/at91rm9200.c
+@@ -3,7 +3,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
  
-+void lpfc_bsg_diag_buf_free(struct lpfc_hba *phba, struct lpfc_dmabuf *mp)
-+{
-+	struct lpfc_dmabufext *ext = container_of(mp, struct lpfc_dmabufext,
-+						  dma);
-+
-+	if (ext->dma.virt)
-+		dma_free_coherent(&phba->pcidev->dev, ext->size,
-+				  ext->dma.virt, ext->dma.phys);
-+	kfree(ext);
-+}
-+
- /*
-  * lpfc_bsg_ct_unsol_event - process an unsolicited CT command
-  *
-@@ -2950,6 +2961,7 @@ static int lpfcdiag_sli3_loop_post_rxbufs(struct lpfc_hba *phba, uint16_t rxxri,
- 			cmd->unsli3.que_xri64cx_ext_words.ebde_count = 0;
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/atmel,at91rm9200-pmc.h>
  
- 		} else {
-+			mp[i]->buffer_tag = QUE_BUFTAG_BIT;
- 			cmd->un.cont64[i].addrHigh = putPaddrHigh(mp[i]->phys);
- 			cmd->un.cont64[i].addrLow = putPaddrLow(mp[i]->phys);
- 			cmd->un.cont64[i].tus.f.bdeSize =
-diff --git a/drivers/scsi/lpfc/lpfc_crtn.h b/drivers/scsi/lpfc/lpfc_crtn.h
-index 8a5b76bde..52caf8b92 100644
---- a/drivers/scsi/lpfc/lpfc_crtn.h
-+++ b/drivers/scsi/lpfc/lpfc_crtn.h
-@@ -439,6 +439,7 @@ void *lpfc_nvmet_buf_alloc(struct lpfc_hba *phba, int flags,
- void lpfc_nvmet_buf_free(struct lpfc_hba *phba, void *virtp, dma_addr_t dma);
+ #include "pmc.h"
  
- void lpfc_in_buf_free(struct lpfc_hba *, struct lpfc_dmabuf *);
-+void lpfc_bsg_diag_buf_free(struct lpfc_hba *phba, struct lpfc_dmabuf *mp);
- void lpfc_rq_buf_free(struct lpfc_hba *phba, struct lpfc_dmabuf *mp);
- void lpfc_setup_fdmi_mask(struct lpfc_vport *vport);
- int lpfc_link_reset(struct lpfc_vport *vport);
-diff --git a/drivers/scsi/lpfc/lpfc_init.c b/drivers/scsi/lpfc/lpfc_init.c
-index 6df5f4e7c..497e52e93 100644
---- a/drivers/scsi/lpfc/lpfc_init.c
-+++ b/drivers/scsi/lpfc/lpfc_init.c
-@@ -2828,7 +2828,7 @@ lpfc_sli3_post_buffer(struct lpfc_hba *phba, struct lpfc_sli_ring *pring, int cn
+@@ -100,7 +100,7 @@ static void __init at91rm9200_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(regmap))
+ 		return;
  
- 		/* 2 buffers can be posted per command */
- 		/* Allocate buffer to post */
--		mp1 = kmalloc_obj(struct lpfc_dmabuf);
-+		mp1 = kzalloc_obj(struct lpfc_dmabuf);
- 		if (mp1)
- 		    mp1->virt = lpfc_mbuf_alloc(phba, MEM_PRI, &mp1->phys);
- 		if (!mp1 || !mp1->virt) {
-@@ -2841,7 +2841,7 @@ lpfc_sli3_post_buffer(struct lpfc_hba *phba, struct lpfc_sli_ring *pring, int cn
- 		INIT_LIST_HEAD(&mp1->list);
- 		/* Allocate buffer to post */
- 		if (cnt > 1) {
--			mp2 = kmalloc_obj(struct lpfc_dmabuf);
-+			mp2 = kzalloc_obj(struct lpfc_dmabuf);
- 			if (mp2)
- 				mp2->virt = lpfc_mbuf_alloc(phba, MEM_PRI,
- 							    &mp2->phys);
-diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
-index 9173263c8..feca70ee3 100644
---- a/drivers/scsi/lpfc/lpfc_sli.c
-+++ b/drivers/scsi/lpfc/lpfc_sli.c
-@@ -3417,6 +3417,71 @@ lpfc_sli_prep_unsol_wqe(struct lpfc_hba *phba,
+-	at91rm9200_pmc = pmc_data_allocate(PMC_PLLBCK + 1,
++	at91rm9200_pmc = pmc_data_allocate(AT91RM9200_PMC_PLLBCK + 1,
+ 					    nck(at91rm9200_systemck),
+ 					    nck(at91rm9200_periphck), 0, 4);
+ 	if (!at91rm9200_pmc)
+@@ -117,7 +117,7 @@ static void __init at91rm9200_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91rm9200_pmc->chws[PMC_MAIN] = hw;
++	at91rm9200_pmc->chws[AT91RM9200_PMC_MAIN] = hw;
+ 
+ 	hw = at91_clk_register_pll(regmap, "pllack", "mainck", 0,
+ 				   &at91rm9200_pll_layout,
+@@ -125,7 +125,7 @@ static void __init at91rm9200_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91rm9200_pmc->chws[PMC_PLLACK] = hw;
++	at91rm9200_pmc->chws[AT91RM9200_PMC_PLLACK] = hw;
+ 
+ 	hw = at91_clk_register_pll(regmap, "pllbck", "mainck", 1,
+ 				   &at91rm9200_pll_layout,
+@@ -133,7 +133,7 @@ static void __init at91rm9200_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91rm9200_pmc->chws[PMC_PLLBCK] = hw;
++	at91rm9200_pmc->chws[AT91RM9200_PMC_PLLBCK] = hw;
+ 
+ 	parent_names[0] = slowxtal_name;
+ 	parent_names[1] = "mainck";
+@@ -155,7 +155,7 @@ static void __init at91rm9200_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91rm9200_pmc->chws[PMC_MCK] = hw;
++	at91rm9200_pmc->chws[AT91RM9200_PMC_MCK] = hw;
+ 
+ 	hw = at91rm9200_clk_register_usb(regmap, "usbck", "pllbck", usb_div);
+ 	if (IS_ERR(hw))
+diff --git a/drivers/clk/at91/at91sam9260.c b/drivers/clk/at91/at91sam9260.c
+index 0799a13060ea4..492114c13e40d 100644
+--- a/drivers/clk/at91/at91sam9260.c
++++ b/drivers/clk/at91/at91sam9260.c
+@@ -3,7 +3,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
+ 
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/atmel,at91sam9260-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -354,7 +354,7 @@ static void __init at91sam926x_pmc_setup(struct device_node *np,
+ 	if (IS_ERR(regmap))
+ 		return;
+ 
+-	at91sam9260_pmc = pmc_data_allocate(PMC_PLLBCK + 1,
++	at91sam9260_pmc = pmc_data_allocate(AT91SAM9260_PMC_PLLBCK + 1,
+ 					    ndck(data->sck, data->num_sck),
+ 					    ndck(data->pck, data->num_pck),
+ 					    0, data->num_progck);
+@@ -372,7 +372,7 @@ static void __init at91sam926x_pmc_setup(struct device_node *np,
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9260_pmc->chws[PMC_MAIN] = hw;
++	at91sam9260_pmc->chws[AT91SAM9260_PMC_MAIN] = hw;
+ 
+ 	if (data->has_slck) {
+ 		hw = clk_hw_register_fixed_rate_with_accuracy(NULL,
+@@ -389,7 +389,7 @@ static void __init at91sam926x_pmc_setup(struct device_node *np,
+ 		if (IS_ERR(hw))
+ 			goto err_free;
+ 
+-		at91sam9260_pmc->chws[PMC_SLOW] = hw;
++		at91sam9260_pmc->chws[AT91SAM9260_PMC_SLOW] = hw;
+ 		slck_name = "slck";
+ 	} else {
+ 		slck_name = slowxtal_name;
+@@ -401,7 +401,7 @@ static void __init at91sam926x_pmc_setup(struct device_node *np,
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9260_pmc->chws[PMC_PLLACK] = hw;
++	at91sam9260_pmc->chws[AT91SAM9260_PMC_PLLACK] = hw;
+ 
+ 	hw = at91_clk_register_pll(regmap, "pllbck", "mainck", 1,
+ 				   data->pllb_layout,
+@@ -409,7 +409,7 @@ static void __init at91sam926x_pmc_setup(struct device_node *np,
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9260_pmc->chws[PMC_PLLBCK] = hw;
++	at91sam9260_pmc->chws[AT91SAM9260_PMC_PLLBCK] = hw;
+ 
+ 	parent_names[0] = slck_name;
+ 	parent_names[1] = "mainck";
+@@ -432,7 +432,7 @@ static void __init at91sam926x_pmc_setup(struct device_node *np,
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9260_pmc->chws[PMC_MCK] = hw;
++	at91sam9260_pmc->chws[AT91SAM9260_PMC_MCK] = hw;
+ 
+ 	hw = at91rm9200_clk_register_usb(regmap, "usbck", "pllbck", usb_div);
+ 	if (IS_ERR(hw))
+diff --git a/drivers/clk/at91/at91sam9g45.c b/drivers/clk/at91/at91sam9g45.c
+index f45a7b80f7d8b..d665cbf1a37ac 100644
+--- a/drivers/clk/at91/at91sam9g45.c
++++ b/drivers/clk/at91/at91sam9g45.c
+@@ -3,7 +3,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
+ 
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/atmel,at91sam9g45-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -115,7 +115,7 @@ static void __init at91sam9g45_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(regmap))
+ 		return;
+ 
+-	at91sam9g45_pmc = pmc_data_allocate(PMC_PLLACK + 1,
++	at91sam9g45_pmc = pmc_data_allocate(AT91SAM9G45_PMC_PLLACK + 1,
+ 					    nck(at91sam9g45_systemck),
+ 					    nck(at91sam9g45_periphck), 0, 2);
+ 	if (!at91sam9g45_pmc)
+@@ -132,7 +132,7 @@ static void __init at91sam9g45_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9g45_pmc->chws[PMC_MAIN] = hw;
++	at91sam9g45_pmc->chws[AT91SAM9G45_PMC_MAIN] = hw;
+ 
+ 	hw = at91_clk_register_pll(regmap, "pllack", "mainck", 0,
+ 				   &at91rm9200_pll_layout, &plla_characteristics);
+@@ -143,13 +143,13 @@ static void __init at91sam9g45_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9g45_pmc->chws[PMC_PLLACK] = hw;
++	at91sam9g45_pmc->chws[AT91SAM9G45_PMC_PLLACK] = hw;
+ 
+ 	hw = at91_clk_register_utmi(regmap, NULL, "utmick", "mainck", NULL);
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9g45_pmc->chws[PMC_UTMI] = hw;
++	at91sam9g45_pmc->chws[AT91SAM9G45_PMC_UPLLCK] = hw;
+ 
+ 	parent_names[0] = slck_name;
+ 	parent_names[1] = "mainck";
+@@ -172,7 +172,7 @@ static void __init at91sam9g45_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9g45_pmc->chws[PMC_MCK] = hw;
++	at91sam9g45_pmc->chws[AT91SAM9G45_PMC_MCK] = hw;
+ 
+ 	parent_names[0] = "plladivck";
+ 	parent_names[1] = "utmick";
+diff --git a/drivers/clk/at91/at91sam9n12.c b/drivers/clk/at91/at91sam9n12.c
+index 751786184ae2b..f6210fac26f39 100644
+--- a/drivers/clk/at91/at91sam9n12.c
++++ b/drivers/clk/at91/at91sam9n12.c
+@@ -3,7 +3,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
+ 
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/atmel,at91sam9n12-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -135,7 +135,7 @@ static void __init at91sam9n12_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(regmap))
+ 		return;
+ 
+-	at91sam9n12_pmc = pmc_data_allocate(PMC_PLLBCK + 1,
++	at91sam9n12_pmc = pmc_data_allocate(AT91SAM9N12_PMC_PLLBCK + 1,
+ 					   nck(at91sam9n12_systemck), 31, 0, 2);
+ 	if (!at91sam9n12_pmc)
+ 		return;
+@@ -158,7 +158,7 @@ static void __init at91sam9n12_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9n12_pmc->chws[PMC_MAIN] = hw;
++	at91sam9n12_pmc->chws[AT91SAM9N12_PMC_MAIN] = hw;
+ 
+ 	hw = at91_clk_register_pll(regmap, "pllack", "mainck", 0,
+ 				   &at91rm9200_pll_layout, &plla_characteristics);
+@@ -169,14 +169,14 @@ static void __init at91sam9n12_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9n12_pmc->chws[PMC_PLLACK] = hw;
++	at91sam9n12_pmc->chws[AT91SAM9N12_PMC_PLLACK] = hw;
+ 
+ 	hw = at91_clk_register_pll(regmap, "pllbck", "mainck", 1,
+ 				   &at91rm9200_pll_layout, &pllb_characteristics);
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9n12_pmc->chws[PMC_PLLBCK] = hw;
++	at91sam9n12_pmc->chws[AT91SAM9N12_PMC_PLLBCK] = hw;
+ 
+ 	parent_names[0] = slck_name;
+ 	parent_names[1] = "mainck";
+@@ -199,7 +199,7 @@ static void __init at91sam9n12_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9n12_pmc->chws[PMC_MCK] = hw;
++	at91sam9n12_pmc->chws[AT91SAM9N12_PMC_MCK] = hw;
+ 
+ 	hw = at91sam9n12_clk_register_usb(regmap, "usbck", "pllbck");
+ 	if (IS_ERR(hw))
+diff --git a/drivers/clk/at91/at91sam9rl.c b/drivers/clk/at91/at91sam9rl.c
+index 969f809e7d65a..81b7cb7b4fabd 100644
+--- a/drivers/clk/at91/at91sam9rl.c
++++ b/drivers/clk/at91/at91sam9rl.c
+@@ -3,7 +3,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
+ 
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/atmel,at91sam9rl-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -89,7 +89,7 @@ static void __init at91sam9rl_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(regmap))
+ 		return;
+ 
+-	at91sam9rl_pmc = pmc_data_allocate(PMC_PLLACK + 1,
++	at91sam9rl_pmc = pmc_data_allocate(AT91SAM9RL_PMC_PLLACK + 1,
+ 					   nck(at91sam9rl_systemck),
+ 					   nck(at91sam9rl_periphck), 0, 2);
+ 	if (!at91sam9rl_pmc)
+@@ -99,7 +99,7 @@ static void __init at91sam9rl_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9rl_pmc->chws[PMC_MAIN] = hw;
++	at91sam9rl_pmc->chws[AT91SAM9RL_PMC_MAIN] = hw;
+ 
+ 	hw = at91_clk_register_pll(regmap, "pllack", "mainck", 0,
+ 				   &at91rm9200_pll_layout,
+@@ -107,13 +107,13 @@ static void __init at91sam9rl_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9rl_pmc->chws[PMC_PLLACK] = hw;
++	at91sam9rl_pmc->chws[AT91SAM9RL_PMC_PLLACK] = hw;
+ 
+ 	hw = at91_clk_register_utmi(regmap, NULL, "utmick", "mainck", NULL);
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9rl_pmc->chws[PMC_UTMI] = hw;
++	at91sam9rl_pmc->chws[AT91SAM9RL_PMC_UPLLCK] = hw;
+ 
+ 	parent_names[0] = slck_name;
+ 	parent_names[1] = "mainck";
+@@ -135,7 +135,7 @@ static void __init at91sam9rl_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9rl_pmc->chws[PMC_MCK] = hw;
++	at91sam9rl_pmc->chws[AT91SAM9RL_PMC_MCK] = hw;
+ 
+ 	parent_names[0] = slck_name;
+ 	parent_names[1] = "mainck";
+diff --git a/drivers/clk/at91/at91sam9x5.c b/drivers/clk/at91/at91sam9x5.c
+index 3b801d12fac0d..2dec7bf9c0d4f 100644
+--- a/drivers/clk/at91/at91sam9x5.c
++++ b/drivers/clk/at91/at91sam9x5.c
+@@ -3,7 +3,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
+ 
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/atmel,at91sam9x5-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -157,7 +157,7 @@ static void __init at91sam9x5_pmc_setup(struct device_node *np,
+ 	if (IS_ERR(regmap))
+ 		return;
+ 
+-	at91sam9x5_pmc = pmc_data_allocate(PMC_PLLACK + 1,
++	at91sam9x5_pmc = pmc_data_allocate(AT91SAM9X5_PMC_PLLACK + 1,
+ 					   nck(at91sam9x5_systemck), 31, 0, 2);
+ 	if (!at91sam9x5_pmc)
+ 		return;
+@@ -180,7 +180,7 @@ static void __init at91sam9x5_pmc_setup(struct device_node *np,
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9x5_pmc->chws[PMC_MAIN] = hw;
++	at91sam9x5_pmc->chws[AT91SAM9X5_PMC_MAIN] = hw;
+ 
+ 	hw = at91_clk_register_pll(regmap, "pllack", "mainck", 0,
+ 				   &at91rm9200_pll_layout, &plla_characteristics);
+@@ -191,13 +191,13 @@ static void __init at91sam9x5_pmc_setup(struct device_node *np,
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9x5_pmc->chws[PMC_PLLACK] = hw;
++	at91sam9x5_pmc->chws[AT91SAM9X5_PMC_PLLACK] = hw;
+ 
+ 	hw = at91_clk_register_utmi(regmap, NULL, "utmick", "mainck", NULL);
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9x5_pmc->chws[PMC_UTMI] = hw;
++	at91sam9x5_pmc->chws[AT91SAM9X5_PMC_UPLLCK] = hw;
+ 
+ 	parent_names[0] = slck_name;
+ 	parent_names[1] = "mainck";
+@@ -218,7 +218,7 @@ static void __init at91sam9x5_pmc_setup(struct device_node *np,
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	at91sam9x5_pmc->chws[PMC_MCK] = hw;
++	at91sam9x5_pmc->chws[AT91SAM9X5_PMC_MCK] = hw;
+ 
+ 	parent_names[0] = "plladivck";
+ 	parent_names[1] = "utmick";
+diff --git a/drivers/clk/at91/sam9x60.c b/drivers/clk/at91/sam9x60.c
+index 18baf4a256f47..eba6e8c16044d 100644
+--- a/drivers/clk/at91/sam9x60.c
++++ b/drivers/clk/at91/sam9x60.c
+@@ -3,7 +3,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
+ 
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/microchip,sam9x60-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -216,7 +216,7 @@ static void __init sam9x60_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(regmap))
+ 		return;
+ 
+-	sam9x60_pmc = pmc_data_allocate(PMC_PLLACK + 1,
++	sam9x60_pmc = pmc_data_allocate(SAM9X60_PMC_PLLACK + 1,
+ 					nck(sam9x60_systemck),
+ 					nck(sam9x60_periphck),
+ 					nck(sam9x60_gck), 8);
+@@ -239,10 +239,10 @@ static void __init sam9x60_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sam9x60_pmc->chws[PMC_MAIN] = hw;
++	sam9x60_pmc->chws[SAM9X60_PMC_MAIN] = hw;
+ 
+ 	hw = sam9x60_clk_register_frac_pll(regmap, &pmc_pll_lock, "pllack_fracck",
+-					   "mainck", sam9x60_pmc->chws[PMC_MAIN],
++					   "mainck", sam9x60_pmc->chws[SAM9X60_PMC_MAIN],
+ 					   0, &plla_characteristics,
+ 					   &pll_frac_layout,
+ 					   /*
+@@ -265,7 +265,7 @@ static void __init sam9x60_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sam9x60_pmc->chws[PMC_PLLACK] = hw;
++	sam9x60_pmc->chws[SAM9X60_PMC_PLLACK] = hw;
+ 
+ 	hw = sam9x60_clk_register_frac_pll(regmap, &pmc_pll_lock, "upllck_fracck",
+ 					   "main_osc", main_osc_hw, 1,
+@@ -283,7 +283,7 @@ static void __init sam9x60_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sam9x60_pmc->chws[PMC_UTMI] = hw;
++	sam9x60_pmc->chws[SAM9X60_PMC_UPLLCK] = hw;
+ 
+ 	parent_names[0] = md_slck_name;
+ 	parent_names[1] = "mainck";
+@@ -301,7 +301,7 @@ static void __init sam9x60_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sam9x60_pmc->chws[PMC_MCK] = hw;
++	sam9x60_pmc->chws[SAM9X60_PMC_MCK] = hw;
+ 
+ 	parent_names[0] = "pllack_divck";
+ 	parent_names[1] = "upllck_divck";
+diff --git a/drivers/clk/at91/sam9x7.c b/drivers/clk/at91/sam9x7.c
+index 8b52da194849f..1fc4b01a04abf 100644
+--- a/drivers/clk/at91/sam9x7.c
++++ b/drivers/clk/at91/sam9x7.c
+@@ -12,7 +12,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
+ 
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/microchip,sam9x7-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -225,7 +225,7 @@ static const struct {
+ 			.t = PLL_TYPE_DIV,
+ 			/* This feeds CPU. It should not be disabled */
+ 			.f = CLK_IS_CRITICAL | CLK_SET_RATE_GATE,
+-			.eid = PMC_PLLACK,
++			.eid = SAM9X7_PMC_PLLACK,
+ 			.c = &plla_characteristics,
+ 		},
+ 	},
+@@ -247,7 +247,7 @@ static const struct {
+ 			.t = PLL_TYPE_DIV,
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+-			.eid = PMC_UTMI,
++			.eid = SAM9X7_PMC_UPLLCK,
+ 			.c = &upll_characteristics,
+ 		},
+ 	},
+@@ -269,7 +269,7 @@ static const struct {
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+ 			.c = &audiopll_characteristics,
+-			.eid = PMC_AUDIOPMCPLL,
++			.eid = SAM9X7_PMC_AUDIOPMCPLL,
+ 			.t = PLL_TYPE_DIV,
+ 		},
+ 
+@@ -280,7 +280,7 @@ static const struct {
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+ 			.c = &audiopll_characteristics,
+-			.eid = PMC_AUDIOIOPLL,
++			.eid = SAM9X7_PMC_AUDIOIOPLL,
+ 			.t = PLL_TYPE_DIV,
+ 		},
+ 	},
+@@ -302,7 +302,7 @@ static const struct {
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+ 			.c = &lvdspll_characteristics,
+-			.eid = PMC_LVDSPLL,
++			.eid = SAM9X7_PMC_LVDSPLL,
+ 			.t = PLL_TYPE_DIV,
+ 		},
+ 	},
+@@ -318,7 +318,7 @@ static const struct {
+ 			 */
+ 			.f = CLK_IS_CRITICAL | CLK_SET_RATE_GATE,
+ 			.c = &plladiv2_characteristics,
+-			.eid = PMC_PLLADIV2,
++			.eid = SAM9X7_PMC_PLLADIV2,
+ 			.t = PLL_TYPE_DIV,
+ 		},
+ 	},
+@@ -746,7 +746,7 @@ static void __init sam9x7_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(regmap))
+ 		return;
+ 
+-	sam9x7_pmc = pmc_data_allocate(PMC_LVDSPLL + 1,
++	sam9x7_pmc = pmc_data_allocate(SAM9X7_PMC_LVDSPLL + 1,
+ 				       nck(sam9x7_systemck),
+ 				       nck(sam9x7_periphck),
+ 				       nck(sam9x7_gck), 8);
+@@ -775,7 +775,7 @@ static void __init sam9x7_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sam9x7_pmc->chws[PMC_MAIN] = hw;
++	sam9x7_pmc->chws[SAM9X7_PMC_MAIN] = hw;
+ 
+ 	for (i = 0; i < PLL_ID_MAX; i++) {
+ 		for (j = 0; j < 3; j++) {
+@@ -787,7 +787,7 @@ static void __init sam9x7_pmc_setup(struct device_node *np)
+ 			switch (sam9x7_plls[i][j].t) {
+ 			case PLL_TYPE_FRAC:
+ 				if (!strcmp(sam9x7_plls[i][j].p, "mainck"))
+-					parent_hw = sam9x7_pmc->chws[PMC_MAIN];
++					parent_hw = sam9x7_pmc->chws[SAM9X7_PMC_MAIN];
+ 				else if (!strcmp(sam9x7_plls[i][j].p, "main_osc"))
+ 					parent_hw = main_osc_hw;
+ 				else
+@@ -843,7 +843,7 @@ static void __init sam9x7_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sam9x7_pmc->chws[PMC_MCK] = hw;
++	sam9x7_pmc->chws[SAM9X7_PMC_MCK] = hw;
+ 
+ 	parent_names[0] = "plla_divpmcck";
+ 	parent_names[1] = "upll_divpmcck";
+diff --git a/drivers/clk/at91/sama5d2.c b/drivers/clk/at91/sama5d2.c
+index c16594fce90c9..ea8e9a8da4da2 100644
+--- a/drivers/clk/at91/sama5d2.c
++++ b/drivers/clk/at91/sama5d2.c
+@@ -3,7 +3,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
+ 
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/atmel,sama5d2-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -188,7 +188,7 @@ static void __init sama5d2_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(regmap))
+ 		return;
+ 
+-	sama5d2_pmc = pmc_data_allocate(PMC_AUDIOPINCK + 1,
++	sama5d2_pmc = pmc_data_allocate(SAMA5D2_PMC_AUDIOPINCK + 1,
+ 					nck(sama5d2_systemck),
+ 					nck(sama5d2_periph32ck),
+ 					nck(sama5d2_gck), 3);
+@@ -213,7 +213,7 @@ static void __init sama5d2_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d2_pmc->chws[PMC_MAIN] = hw;
++	sama5d2_pmc->chws[SAMA5D2_PMC_MAIN] = hw;
+ 
+ 	hw = at91_clk_register_pll(regmap, "pllack", "mainck", 0,
+ 				   &sama5d3_pll_layout, &plla_characteristics);
+@@ -224,7 +224,7 @@ static void __init sama5d2_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d2_pmc->chws[PMC_PLLACK] = hw;
++	sama5d2_pmc->chws[SAMA5D2_PMC_PLLACK] = hw;
+ 
+ 	hw = at91_clk_register_audio_pll_frac(regmap, "audiopll_fracck",
+ 					      "mainck");
+@@ -236,14 +236,14 @@ static void __init sama5d2_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d2_pmc->chws[PMC_AUDIOPINCK] = hw;
++	sama5d2_pmc->chws[SAMA5D2_PMC_AUDIOPINCK] = hw;
+ 
+ 	hw = at91_clk_register_audio_pll_pmc(regmap, "audiopll_pmcck",
+ 					     "audiopll_fracck");
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d2_pmc->chws[PMC_AUDIOPLLCK] = hw;
++	sama5d2_pmc->chws[SAMA5D2_PMC_AUDIOPLLCK] = hw;
+ 
+ 	regmap_sfr = syscon_regmap_lookup_by_compatible("atmel,sama5d2-sfr");
+ 	if (IS_ERR(regmap_sfr))
+@@ -253,7 +253,7 @@ static void __init sama5d2_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d2_pmc->chws[PMC_UTMI] = hw;
++	sama5d2_pmc->chws[SAMA5D2_PMC_UPLLCK] = hw;
+ 
+ 	parent_names[0] = slck_name;
+ 	parent_names[1] = "mainck";
+@@ -274,13 +274,13 @@ static void __init sama5d2_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d2_pmc->chws[PMC_MCK] = hw;
++	sama5d2_pmc->chws[SAMA5D2_PMC_MCK] = hw;
+ 
+ 	hw = at91_clk_register_h32mx(regmap, "h32mxck", "masterck_div");
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d2_pmc->chws[PMC_MCK2] = hw;
++	sama5d2_pmc->chws[SAMA5D2_PMC_MCK2] = hw;
+ 
+ 	parent_names[0] = "plladivck";
+ 	parent_names[1] = "utmick";
+@@ -376,7 +376,7 @@ static void __init sama5d2_pmc_setup(struct device_node *np)
+ 		if (IS_ERR(hw))
+ 			goto err_free;
+ 
+-		sama5d2_pmc->chws[PMC_I2S0_MUX] = hw;
++		sama5d2_pmc->chws[SAMA5D2_PMC_I2S0_MUX] = hw;
+ 
+ 		parent_names[0] = "i2s1_clk";
+ 		parent_names[1] = "i2s1_gclk";
+@@ -385,7 +385,7 @@ static void __init sama5d2_pmc_setup(struct device_node *np)
+ 		if (IS_ERR(hw))
+ 			goto err_free;
+ 
+-		sama5d2_pmc->chws[PMC_I2S1_MUX] = hw;
++		sama5d2_pmc->chws[SAMA5D2_PMC_I2S1_MUX] = hw;
  	}
- }
  
-+static int
-+lpfc_sli_free_unsol_buf(struct lpfc_hba *phba, struct lpfc_dmabuf *mp,
-+			bool is_diag)
-+{
-+	if (!mp)
-+		return 0;
-+
-+	if (is_diag) {
-+		lpfc_bsg_diag_buf_free(phba, mp);
-+		return 0;
-+	}
-+
-+	lpfc_in_buf_free(phba, mp);
-+	return !(phba->sli3_options & LPFC_SLI3_HBQ_ENABLED);
-+}
-+
-+static void
-+lpfc_sli_free_unsol_iocb_hbq_bufs(struct lpfc_hba *phba,
-+				  struct lpfc_iocbq *iocbq)
-+{
-+	if (iocbq->iocb.ulpBdeCount != 0) {
-+		lpfc_sli_free_unsol_buf(phba, iocbq->cmd_dmabuf,
-+					iocbq->iocb.un.ulpWord[3] &
-+					QUE_BUFTAG_BIT);
-+		iocbq->cmd_dmabuf = NULL;
-+	}
-+	if (iocbq->iocb.ulpBdeCount == 2) {
-+		lpfc_sli_free_unsol_buf(phba, iocbq->bpl_dmabuf,
-+					iocbq->iocb.unsli3.sli3Words[7] &
-+					QUE_BUFTAG_BIT);
-+		iocbq->bpl_dmabuf = NULL;
-+	}
-+}
-+
-+static void
-+lpfc_sli_free_unsol_iocb_bufs(struct lpfc_hba *phba,
-+			      struct lpfc_sli_ring *pring,
-+			      struct lpfc_iocbq *saveq)
-+{
-+	struct lpfc_iocbq *iocbq;
-+	int repost_cnt = 0;
-+
-+	if (phba->sli3_options & LPFC_SLI3_HBQ_ENABLED) {
-+		lpfc_sli_free_unsol_iocb_hbq_bufs(phba, saveq);
-+		list_for_each_entry(iocbq, &saveq->list, list)
-+			lpfc_sli_free_unsol_iocb_hbq_bufs(phba, iocbq);
-+		return;
-+	}
-+
-+	repost_cnt += lpfc_sli_free_unsol_buf(phba, saveq->cmd_dmabuf,
-+					      saveq->cmd_dmabuf &&
-+					      (saveq->cmd_dmabuf->buffer_tag &
-+					       QUE_BUFTAG_BIT));
-+	saveq->cmd_dmabuf = NULL;
-+	if (saveq->iocb.ulpBdeCount == 2) {
-+		repost_cnt += lpfc_sli_free_unsol_buf(phba, saveq->bpl_dmabuf,
-+						      saveq->bpl_dmabuf &&
-+						      (saveq->bpl_dmabuf->buffer_tag &
-+						       QUE_BUFTAG_BIT));
-+		saveq->bpl_dmabuf = NULL;
-+	}
-+	if (repost_cnt)
-+		lpfc_sli3_post_buffer(phba, pring, repost_cnt);
-+}
-+
- /**
-  * lpfc_sli_process_unsol_iocb - Unsolicited iocb handler
-  * @phba: Pointer to HBA context object.
-@@ -3566,9 +3631,16 @@ lpfc_sli_process_unsol_iocb(struct lpfc_hba *phba, struct lpfc_sli_ring *pring,
- 				break;
- 			}
- 		}
--		if (!found)
-+		if (!found) {
-+			if (saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP) {
-+				lpfc_sli_free_unsol_iocb_bufs(phba, pring,
-+							      saveq);
-+				return 1;
-+			}
- 			list_add_tail(&saveq->clist,
- 				      &pring->iocb_continue_saveq);
-+			return 0;
-+		}
+ 	of_clk_add_hw_provider(np, of_clk_hw_pmc_get, sama5d2_pmc);
+diff --git a/drivers/clk/at91/sama5d3.c b/drivers/clk/at91/sama5d3.c
+index 522ce60314464..6d7bb26e08731 100644
+--- a/drivers/clk/at91/sama5d3.c
++++ b/drivers/clk/at91/sama5d3.c
+@@ -3,7 +3,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
  
- 		if (saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP) {
- 			list_del_init(&iocbq->clist);
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/atmel,sama5d3-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -137,7 +137,7 @@ static void __init sama5d3_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(regmap))
+ 		return;
+ 
+-	sama5d3_pmc = pmc_data_allocate(PMC_PLLACK + 1,
++	sama5d3_pmc = pmc_data_allocate(SAMA5D3_PMC_PLLACK + 1,
+ 					nck(sama5d3_systemck),
+ 					nck(sama5d3_periphck), 0, 3);
+ 	if (!sama5d3_pmc)
+@@ -170,13 +170,13 @@ static void __init sama5d3_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d3_pmc->chws[PMC_PLLACK] = hw;
++	sama5d3_pmc->chws[SAMA5D3_PMC_PLLACK] = hw;
+ 
+ 	hw = at91_clk_register_utmi(regmap, NULL, "utmick", "mainck", NULL);
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d3_pmc->chws[PMC_UTMI] = hw;
++	sama5d3_pmc->chws[SAMA5D3_PMC_UPLLCK] = hw;
+ 
+ 	parent_names[0] = slck_name;
+ 	parent_names[1] = "mainck";
+@@ -197,7 +197,7 @@ static void __init sama5d3_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d3_pmc->chws[PMC_MCK] = hw;
++	sama5d3_pmc->chws[SAMA5D3_PMC_MCK] = hw;
+ 
+ 	parent_names[0] = "plladivck";
+ 	parent_names[1] = "utmick";
+diff --git a/drivers/clk/at91/sama5d4.c b/drivers/clk/at91/sama5d4.c
+index 160c0bddb6a3b..87e3c30a0c313 100644
+--- a/drivers/clk/at91/sama5d4.c
++++ b/drivers/clk/at91/sama5d4.c
+@@ -3,7 +3,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
+ 
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/atmel,sama5d4-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -152,7 +152,7 @@ static void __init sama5d4_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(regmap))
+ 		return;
+ 
+-	sama5d4_pmc = pmc_data_allocate(PMC_PLLACK + 1,
++	sama5d4_pmc = pmc_data_allocate(SAMA5D4_PMC_PLLACK + 1,
+ 					nck(sama5d4_systemck),
+ 					nck(sama5d4_periph32ck), 0, 3);
+ 	if (!sama5d4_pmc)
+@@ -185,13 +185,13 @@ static void __init sama5d4_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d4_pmc->chws[PMC_PLLACK] = hw;
++	sama5d4_pmc->chws[SAMA5D4_PMC_PLLACK] = hw;
+ 
+ 	hw = at91_clk_register_utmi(regmap, NULL, "utmick", "mainck", NULL);
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d4_pmc->chws[PMC_UTMI] = hw;
++	sama5d4_pmc->chws[SAMA5D4_PMC_UPLLCK] = hw;
+ 
+ 	parent_names[0] = slck_name;
+ 	parent_names[1] = "mainck";
+@@ -212,13 +212,13 @@ static void __init sama5d4_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d4_pmc->chws[PMC_MCK] = hw;
++	sama5d4_pmc->chws[SAMA5D4_PMC_MCK] = hw;
+ 
+ 	hw = at91_clk_register_h32mx(regmap, "h32mxck", "masterck_div");
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama5d4_pmc->chws[PMC_MCK2] = hw;
++	sama5d4_pmc->chws[SAMA5D4_PMC_MCK2] = hw;
+ 
+ 	parent_names[0] = "plladivck";
+ 	parent_names[1] = "utmick";
+diff --git a/drivers/clk/at91/sama7d65.c b/drivers/clk/at91/sama7d65.c
+index ba8ff413fa2c6..0b5356467fa52 100644
+--- a/drivers/clk/at91/sama7d65.c
++++ b/drivers/clk/at91/sama7d65.c
+@@ -11,7 +11,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
+ 
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/microchip,sama7d65-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -225,7 +225,7 @@ static struct sama7d65_pll {
+ 			.t = PLL_TYPE_DIV,
+ 			/* This feeds CPU. It should not be disabled. */
+ 			.f = CLK_IS_CRITICAL | CLK_SET_RATE_PARENT,
+-			.eid = PMC_CPUPLL,
++			.eid = SAMA7D65_PMC_CPUPLL,
+ 			/*
+ 			 * Safe div=15 should be safe even for switching b/w 1GHz and
+ 			 * 90MHz (frac pll might go up to 1.2GHz).
+@@ -260,7 +260,7 @@ static struct sama7d65_pll {
+ 			 * Therefore it should not be disabled.
+ 			 */
+ 			.f = CLK_IS_CRITICAL | CLK_SET_RATE_GATE,
+-			.eid = PMC_SYSPLL,
++			.eid = SAMA7D65_PMC_SYSPLL,
+ 		},
+ 	},
+ 
+@@ -328,7 +328,7 @@ static struct sama7d65_pll {
+ 			.t = PLL_TYPE_DIV,
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+-			.eid = PMC_BAUDPLL,
++			.eid = SAMA7D65_PMC_BAUDPLL,
+ 		},
+ 	},
+ 
+@@ -350,7 +350,7 @@ static struct sama7d65_pll {
+ 			.t = PLL_TYPE_DIV,
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+-			.eid = PMC_AUDIOPMCPLL,
++			.eid = SAMA7D65_PMC_AUDIOPMCPLL,
+ 		},
+ 
+ 		[PLL_COMPID_DIV1] = {
+@@ -361,7 +361,7 @@ static struct sama7d65_pll {
+ 			.t = PLL_TYPE_DIV,
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+-			.eid = PMC_AUDIOIOPLL,
++			.eid = SAMA7D65_PMC_AUDIOIOPLL,
+ 		},
+ 	},
+ 
+@@ -383,7 +383,7 @@ static struct sama7d65_pll {
+ 			.t = PLL_TYPE_DIV,
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+-			.eid = PMC_ETHPLL,
++			.eid = SAMA7D65_PMC_ETHPLL,
+ 		},
+ 	},
+ 
+@@ -405,7 +405,7 @@ static struct sama7d65_pll {
+ 			.t = PLL_TYPE_DIV,
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+-			.eid = PMC_LVDSPLL,
++			.eid = SAMA7D65_PMC_LVDSPLL,
+ 		},
+ 	},
+ 
+@@ -427,7 +427,7 @@ static struct sama7d65_pll {
+ 			.t = PLL_TYPE_DIV,
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+-			.eid = PMC_UTMI,
++			.eid = SAMA7D65_PMC_USBPLL,
+ 		},
+ 	},
+ };
+@@ -470,7 +470,7 @@ static struct {
+ 	  .ep_mux_table = { 5, },
+ 	  .ep_count = 1,
+ 	  .ep_chg_id = INT_MIN,
+-	  .eid = PMC_MCK1,
++	  .eid = SAMA7D65_PMC_MCK1,
+ 	  .c = 1, },
+ 
+ 	{ .n = "mck2",
+@@ -487,7 +487,7 @@ static struct {
+ 	  .ep_mux_table = { 5, 6, },
+ 	  .ep_count = 2,
+ 	  .ep_chg_id = INT_MIN,
+-	  .eid = PMC_MCK3,
++	  .eid = SAMA7D65_PMC_MCK3,
+ 	  .c = 1, },
+ 
+ 	{ .n = "mck4",
+@@ -504,7 +504,7 @@ static struct {
+ 	  .ep_mux_table = { 5, },
+ 	  .ep_count = 1,
+ 	  .ep_chg_id = INT_MIN,
+-	  .eid = PMC_MCK5,
++	  .eid = SAMA7D65_PMC_MCK5,
+ 	  .c = 1, },
+ 
+ 	{ .n = "mck6",
+@@ -1154,7 +1154,7 @@ static void __init sama7d65_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama7d65_pmc->chws[PMC_MAIN] = hw;
++	sama7d65_pmc->chws[SAMA7D65_PMC_MAIN] = hw;
+ 
+ 	for (i = 0; i < PLL_ID_MAX; i++) {
+ 		for (j = 0; j < PLL_COMPID_MAX; j++) {
+@@ -1167,7 +1167,7 @@ static void __init sama7d65_pmc_setup(struct device_node *np)
+ 			case PLL_TYPE_FRAC:
+ 				switch (sama7d65_plls[i][j].p) {
+ 				case SAMA7D65_PLL_PARENT_MAINCK:
+-					parent_hw = sama7d65_pmc->chws[PMC_MAIN];
++					parent_hw = sama7d65_pmc->chws[SAMA7D65_PMC_MAIN];
+ 					break;
+ 				case SAMA7D65_PLL_PARENT_MAIN_XTAL:
+ 					parent_hw = main_xtal_hw;
+@@ -1216,12 +1216,12 @@ static void __init sama7d65_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama7d65_pmc->chws[PMC_MCK] = hw;
++	sama7d65_pmc->chws[SAMA7D65_PMC_MCK0] = hw;
+ 	sama7d65_mckx[PCK_PARENT_HW_MCK0].hw = hw;
+ 
+ 	parent_hws[0] = md_slck_hw;
+ 	parent_hws[1] = td_slck_hw;
+-	parent_hws[2] = sama7d65_pmc->chws[PMC_MAIN];
++	parent_hws[2] = sama7d65_pmc->chws[SAMA7D65_PMC_MAIN];
+ 	for (i = PCK_PARENT_HW_MCK1; i < ARRAY_SIZE(sama7d65_mckx); i++) {
+ 		u8 num_parents = 3 + sama7d65_mckx[i].ep_count;
+ 		struct clk_hw *tmp_parent_hws[8];
+@@ -1270,7 +1270,7 @@ static void __init sama7d65_pmc_setup(struct device_node *np)
+ 
+ 	parent_hws[0] = md_slck_hw;
+ 	parent_hws[1] = td_slck_hw;
+-	parent_hws[2] = sama7d65_pmc->chws[PMC_MAIN];
++	parent_hws[2] = sama7d65_pmc->chws[SAMA7D65_PMC_MAIN];
+ 	parent_hws[3] = sama7d65_plls[PLL_ID_SYS][PLL_COMPID_DIV0].hw;
+ 	parent_hws[4] = sama7d65_plls[PLL_ID_DDR][PLL_COMPID_DIV0].hw;
+ 	parent_hws[5] = sama7d65_plls[PLL_ID_GPU][PLL_COMPID_DIV0].hw;
+@@ -1321,8 +1321,8 @@ static void __init sama7d65_pmc_setup(struct device_node *np)
+ 
+ 	parent_hws[0] = md_slck_hw;
+ 	parent_hws[1] = td_slck_hw;
+-	parent_hws[2] = sama7d65_pmc->chws[PMC_MAIN];
+-	parent_hws[3] = sama7d65_pmc->chws[PMC_MCK1];
++	parent_hws[2] = sama7d65_pmc->chws[SAMA7D65_PMC_MAIN];
++	parent_hws[3] = sama7d65_pmc->chws[SAMA7D65_PMC_MCK1];
+ 	for (i = 0; i < ARRAY_SIZE(sama7d65_gck); i++) {
+ 		u8 num_parents = 4 + sama7d65_gck[i].pp_count;
+ 		struct clk_hw *tmp_parent_hws[8];
+diff --git a/drivers/clk/at91/sama7g5.c b/drivers/clk/at91/sama7g5.c
+index 1340c2b006192..99b4c1d9bdcca 100644
+--- a/drivers/clk/at91/sama7g5.c
++++ b/drivers/clk/at91/sama7g5.c
+@@ -12,7 +12,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/slab.h>
+ 
+-#include <dt-bindings/clock/at91.h>
++#include <dt-bindings/clock/microchip,sama7g5-pmc.h>
+ 
+ #include "pmc.h"
+ 
+@@ -183,7 +183,7 @@ static struct sama7g5_pll {
+ 			.t = PLL_TYPE_DIV,
+ 			/* This feeds CPU. It should not be disabled. */
+ 			.f = CLK_IS_CRITICAL | CLK_SET_RATE_PARENT,
+-			.eid = PMC_CPUPLL,
++			.eid = SAMA7G5_PMC_CPUPLL,
+ 			/*
+ 			 * Safe div=15 should be safe even for switching b/w 1GHz and
+ 			 * 90MHz (frac pll might go up to 1.2GHz).
+@@ -218,7 +218,7 @@ static struct sama7g5_pll {
+ 			 * Therefore it should not be disabled.
+ 			 */
+ 			.f = CLK_IS_CRITICAL | CLK_SET_RATE_GATE,
+-			.eid = PMC_SYSPLL,
++			.eid = SAMA7G5_PMC_SYSPLL,
+ 		},
+ 	},
+ 
+@@ -306,7 +306,7 @@ static struct sama7g5_pll {
+ 			.t = PLL_TYPE_DIV,
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+-			.eid = PMC_AUDIOPMCPLL,
++			.eid = SAMA7G5_PMC_AUDIOPMCPLL,
+ 		},
+ 
+ 		[PLL_COMPID_DIV1] = {
+@@ -317,7 +317,7 @@ static struct sama7g5_pll {
+ 			.t = PLL_TYPE_DIV,
+ 			.f = CLK_SET_RATE_GATE | CLK_SET_PARENT_GATE |
+ 			     CLK_SET_RATE_PARENT,
+-			.eid = PMC_AUDIOIOPLL,
++			.eid = SAMA7G5_PMC_AUDIOIOPLL,
+ 		},
+ 	},
+ 
+@@ -381,7 +381,7 @@ static struct {
+ 	  .ep_mux_table = { 5, },
+ 	  .ep_count = 1,
+ 	  .ep_chg_id = INT_MIN,
+-	  .eid = PMC_MCK1,
++	  .eid = SAMA7G5_PMC_MCK1,
+ 	  .c = 1, },
+ 
+ 	{ .n = "mck2",
+@@ -997,7 +997,7 @@ static void __init sama7g5_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(regmap))
+ 		return;
+ 
+-	sama7g5_pmc = pmc_data_allocate(PMC_MCK1 + 1,
++	sama7g5_pmc = pmc_data_allocate(SAMA7G5_PMC_MCK1 + 1,
+ 					nck(sama7g5_systemck),
+ 					nck(sama7g5_periphck),
+ 					nck(sama7g5_gck), 8);
+@@ -1030,7 +1030,7 @@ static void __init sama7g5_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama7g5_pmc->chws[PMC_MAIN] = hw;
++	sama7g5_pmc->chws[SAMA7G5_PMC_MAIN] = hw;
+ 
+ 	for (i = 0; i < PLL_ID_MAX; i++) {
+ 		for (j = 0; j < PLL_COMPID_MAX; j++) {
+@@ -1043,7 +1043,7 @@ static void __init sama7g5_pmc_setup(struct device_node *np)
+ 			case PLL_TYPE_FRAC:
+ 				switch (sama7g5_plls[i][j].p) {
+ 				case SAMA7G5_PLL_PARENT_MAINCK:
+-					parent_hw = sama7g5_pmc->chws[PMC_MAIN];
++					parent_hw = sama7g5_pmc->chws[SAMA7G5_PMC_MAIN];
+ 					break;
+ 				case SAMA7G5_PLL_PARENT_MAIN_XTAL:
+ 					parent_hw = main_xtal_hw;
+@@ -1092,11 +1092,11 @@ static void __init sama7g5_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama7g5_mckx[PCK_PARENT_HW_MCK0].hw = sama7g5_pmc->chws[PMC_MCK] = hw;
++	sama7g5_mckx[PCK_PARENT_HW_MCK0].hw = sama7g5_pmc->chws[SAMA7G5_PMC_MCK0] = hw;
+ 
+ 	parent_hws[0] = md_slck_hw;
+ 	parent_hws[1] = td_slck_hw;
+-	parent_hws[2] = sama7g5_pmc->chws[PMC_MAIN];
++	parent_hws[2] = sama7g5_pmc->chws[SAMA7G5_PMC_MAIN];
+ 	for (i = PCK_PARENT_HW_MCK1; i < ARRAY_SIZE(sama7g5_mckx); i++) {
+ 		u8 num_parents = 3 + sama7g5_mckx[i].ep_count;
+ 		struct clk_hw *tmp_parent_hws[8];
+@@ -1138,11 +1138,11 @@ static void __init sama7g5_pmc_setup(struct device_node *np)
+ 	if (IS_ERR(hw))
+ 		goto err_free;
+ 
+-	sama7g5_pmc->chws[PMC_UTMI] = hw;
++	sama7g5_pmc->chws[SAMA7G5_PMC_UTMI] = hw;
+ 
+ 	parent_hws[0] = md_slck_hw;
+ 	parent_hws[1] = td_slck_hw;
+-	parent_hws[2] = sama7g5_pmc->chws[PMC_MAIN];
++	parent_hws[2] = sama7g5_pmc->chws[SAMA7G5_PMC_MAIN];
+ 	parent_hws[3] = sama7g5_plls[PLL_ID_SYS][PLL_COMPID_DIV0].hw;
+ 	parent_hws[4] = sama7g5_plls[PLL_ID_DDR][PLL_COMPID_DIV0].hw;
+ 	parent_hws[5] = sama7g5_plls[PLL_ID_IMG][PLL_COMPID_DIV0].hw;
+@@ -1192,7 +1192,7 @@ static void __init sama7g5_pmc_setup(struct device_node *np)
+ 
+ 	parent_hws[0] = md_slck_hw;
+ 	parent_hws[1] = td_slck_hw;
+-	parent_hws[2] = sama7g5_pmc->chws[PMC_MAIN];
++	parent_hws[2] = sama7g5_pmc->chws[SAMA7G5_PMC_MAIN];
+ 	for (i = 0; i < ARRAY_SIZE(sama7g5_gck); i++) {
+ 		u8 num_parents = 3 + sama7g5_gck[i].pp_count;
+ 		struct clk_hw *tmp_parent_hws[8];
 -- 
-2.43.0
+2.47.3
 
