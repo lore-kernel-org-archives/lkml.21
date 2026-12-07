@@ -1,81 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.109.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626110;
-	b=PTHTcKyk7XpHo1eYZA+Yo60+seQzQ1Tty+o0kjG9GqjyidRS+VnHfWiOxvxFDVSIyAtv
-	 PWvPA4IxuTTsLujMtfX0Nsvd7DtluOhkQ9AbR6AZvM85cfNzt70wXFeq+m4xuZC7hrgcY
-	 q8Lz0AgQ5uLktGn5nMCxy3HIgbGvCCz16M/0QIMvDMWwvI51mbK5F9AGtCq3tpLCeF+zT
-	 du4RZEz+oPAAH6q9uoMiSSXEncQAGmh5jv1BYAEuMZOPU6RUCYp9EpB97PrJttVxylIoP
-	 yKOJLLdrAqH9Mvswpe67+MR3zxedXxYGTNgnMy5x60vPiX0INM/lUTOJaZ89IA+SyxA==
+	t=1796626112;
+	b=f4CbSiV9ZX3+pQczrxAEt9rFEHPTBqUaDVIwHatvVfHYQ68yFOZKuXGq8wlZTVzMIByW
+	 K6un3x2JQXvuefez3VIQ3cSPiwpx8t2oP0wZqX5YM7KohgHA0/rWjZbo90uV2uaDDBAWA
+	 9Gxzr3RTBt+v+FpyK5jnBtragw+DZUKCtbJqLz5JZFenU+P9X+Pf3YRcaa86JHCxOA3VV
+	 QvJ7sLA9ucVsAySNR80XZqv28glKbpUX0vCKquEMJywM1E6nYRZhVa5nwlqSBxXtY478y
+	 aahbE1qhDUmn28aWGDFs9Jws3p/0yQqXeqHlN36RlSdhvvexsa97U3b84oV3N72nW0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626110;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=PfuNepdZF5pxmTL+vbNUZoGdk5NrekgYkj/znHLMbfI=;
-	b=j4lqc8dWOOLZTkhNSC2DbdJMhTM2TqD1LEc5/QK9Qhef0AOPtHqKiRQMDRGYgGFKDr60
-	 BuLcae8JKHtiDOLxLi6m9IRfcKhdO5U6lnfqbHEe0qhOJYZ0sM0dklkkLYahob4wkLLtw
-	 cXFLBRP2jctK7YWCW8wrFeiCY+uy/hKdThFvwOxSGWMvuHG01WVt5FtZlEqZDUuE4t01P
-	 aEJ3GbbgjJPD1bZoc8t/EdiVqLYJZwUVOYYp0PDIBW6q2/RoR9B9VkNdTsrH588an4QyA
-	 wy/Vdbn1QVuMVFTkvjcres7eBYsxogKtZj8iDauyJxIrYmwVtolRrkbpTwfLQSB2CHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626112;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=no0njn+cL+f7vXCrGqvRprQiQRabVM+EkjDuKbByygQ=;
+	b=ackwaBh7qjgp+4thQ6Khu6bYwlpt6jZf6QW6KWRt+v46ATDL2AR96dEE58vfElCCv2zS
+	 l1Bmj6sTalJ+aLEBGT+dE6GhkQ5XGrmjqA7C7sj6G44XbuaoeggMygMeIoyzYIto1MbZj
+	 xW4Xs4IwjPatzZfdMJrOCNcXM4s0lM0Glx3Rk9X3lVyPI8XhIaJGnb7ZC/qz0UAqD17qS
+	 KW9MctDMkEQzMIl6TcsKzNJgWv/8Rfxzkuxr28b2eV31ZR8ilxf+1YLanUqWk+2HrELOK
+	 O33b9rpdEOTyoVzM5WV4v8zjNfk6SoUmjU6z1DfWeD+nivW21RktLkKA3ZiqdZkBHNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XkX3R3Iv;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=none header.from=3mdeb.com;
+	spf=pass smtp.mailfrom=3mdeb.com;
+	dkim=pass header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=EDyO3ILx;
+	arc=none smtp.remote-ip=178.33.109.111
+Received: from 2.mo583.mail-out.ovh.net (2.mo583.mail-out.ovh.net [178.33.109.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6D3606A31D;
-	Mon,  7 Dec 2026 06:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA6D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1059B606A336
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:48:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1059B606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=3mdeb.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=3mdeb.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XkX3R3Iv
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B73U9ks1216451;
-	Mon, 7 Dec 2026 06:48:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=PfuNep
-	dZF5pxmTL+vbNUZoGdk5NrekgYkj/znHLMbfI=; b=XkX3R3Ivda7TlNeYZzrnbD
-	67KH5dDknt/stJEzsv9/9ViCZYB2aH0nCo3BXNcaYgyPhzUgmD8CFa4a+WnJO2hU
-	ZO5uvGpEW2+vPcEy5ARja0d+IVpcBepGm0qJzG0gLE0LLYeptvHce+LW4ubao0Dn
-	aH3WHAuNyLv8PRDp2x4LcIKaZ0Fko5t85RC8iKnILlK9+0ZTRDCHS3zspoqYtKo9
-	L4m1jNoEU0XaFTEguycA4L44MKEdtb6idF4TrWGwK6PGE5Jrlrg2eaGsveAFjQRz
-	JxTnZxut/D0cHspWBLi11xW3R8CnptuBnDUHPL4tUXKMDwMARm7uKkpZlnuVi5IQ
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca42yjtr-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 06:48:11 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B73Yb8x1945224;
-	Mon, 7 Dec 2026 06:48:10 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxkrcj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 06:48:10 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B76m6al48955758
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 06:48:06 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 525A32004E;
-	Mon,  7 Dec 2026 06:48:06 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 76C0220043;
-	Mon,  7 Dec 2026 06:48:03 +0000 (GMT)
-Received: from [9.39.24.68] (unknown [9.39.24.68])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 06:48:03 +0000 (GMT)
-Message-ID: <ff840aed-35ff-483d-9eaa-62c9c6fd64d2@linux.ibm.com>
-Date: Mon, 7 Dec 2026 12:18:02 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=EDyO3ILx
+Received: from director6.ghost.mail-out.ovh.net (unknown [10.110.37.240])
+	by mo583.mail-out.ovh.net (Postfix) with ESMTP id 4jjXjz2lrmz5vwZ
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:48:23 +0000 (UTC)
+Received: from ghost-submission-7ccd8bbbb6-rw7nm (unknown [10.108.54.173])
+	by director6.ghost.mail-out.ovh.net (Postfix) with ESMTPS id CB1038039A;
+	Mon,  7 Dec 2026 06:48:22 +0000 (UTC)
+Received: from 3mdeb.com ([37.59.142.108])
+	by ghost-submission-7ccd8bbbb6-rw7nm with ESMTPSA
+	id 2B+HIrVWFmtJricAbOUhlQ:T2
+	(envelope-from <filip.golas@3mdeb.com>); Mon, 07 Dec 2026 06:48:22 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-108S0020c3669a4-2cb0-4c91-a88f-daf0e5b9b14b,
+                    36C03C0CAD89D9D46E7068658BDE17DFAC728EAD) smtp.auth=filip.golas@3mdeb.com
+X-OVh-ClientIp:213.192.77.249
+From: =?UTF-8?q?Filip=20Go=C5=82a=C5=9B?= <filip.golas@3mdeb.com>
+To: =?UTF-8?q?Micha=C5=82=20Kope=C4=87?= <michal.kopec@3mdeb.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Guenter Roeck <linux@roeck-us.net>,
+	=?UTF-8?q?Filip=20Go=C5=82a=C5=9B?= <filip.golas@3mdeb.com>
+Subject: [PATCH v5 1/3] platform/x86: dasharo-acpi: Extract dasharo_call() from dasharo_read_channel()
+Date: Mon,  7 Dec 2026 07:48:17 +0100
+Message-ID: <20261207064819.1981211-2-filip.golas@3mdeb.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207064819.1981211-1-filip.golas@3mdeb.com>
+References: <20261207064819.1981211-1-filip.golas@3mdeb.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,66 +71,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] powerpc/trace: Print hcall names instead of opcode
-To: Gautam Menghani <gautam@linux.ibm.com>, maddy@linux.ibm.com,
-        mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
-        ritesh.list@gmail.com, atrajeev@linux.ibm.com
-Cc: linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261203133921.1080661-1-gautam@linux.ibm.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <20261203133921.1080661-1-gautam@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxNSBTYWx0ZWRfX5t1TM1lHjrhe
- 27Yoqhv+HlEJA5e18mUaAR65lV8yioc4E8O8oiVTQu9l0yfx24Qc/LXJdiKhIaaEMz490E5l+fA
- qh7j31Ny1mnXDXJrLxanWykrgyC4eKhITlzfKRhI3yaq1V8xoF2WzUCAqrmTP1N7XrjCf824loa
- Qd64BV/zETLyrfxflN7LWHxr4asq/f5ihxEEu4WEqjsy2gNRLipbMzV4ctQ6zBB64Lo74ACE2UQ
- tRJ6bD3xGMxGfLQsuvp9+4EXjaEO92cE2pWjzTrn33NOPKM+8uilC1W1ejKHJnOFXf9Fx4YwTKp
- Q0rwkHAA6sRc4B1ADIHe4o+nziHhuqBc3/IprplBPierqzWAiIxsnRC4UFUSwaCQlyDVbWPkSuU
- gQxzsHzJqaSZ5KvZDG8vBMyU9YZz8yXqFnX2Mz0JMhO42t9NdlK6aPHp+TAcaYlDiBlkHJSrcmx
- coAaX7FK87kgylY31fQ==
-X-Proofpoint-GUID: SPu_eIpJUHDI2LFbnR6YaBSD1zZnH2J-
-X-Proofpoint-ORIG-GUID: MMe5x2BAmIgkLOom0qrsGE_uN1zCFSHo
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b1656ab cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
- a=mHLjjSLm-yrrmZWMWi0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxNSBTYWx0ZWRfXy36dZR/wk74A
- ykZx4TAxMHnYzpFoscEXq14Nr76lNXojnllMmqdkFfdvTQUi81AOZjniPYlrDunj8rE8AOR+m26
- Io3gF617Pnb8Ps4NSOrxXRIFG02Fe/Q=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070015
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 6248463010261823471
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTFDtN9hOXvoHNcQ5E7M85I9gfcpeWZKI8nawIu/TfCptArctDIvaWI22yx4ZjoWk2V+UvqZ6DqW8Cjnjx0dBvTHEC2xzA36wTnaRiySxElKAA2OKZ6TWiusatoK7LDGbKc+C3q6o4EECbtANNbGCaa3D0obajtyjBzIkqM+oPX9sIk5xWoc4rByGfFJD5ceRMqBjdJ4Igg3yquGMdFvkZE7nLoRo1G1yHrDhtzRkFv3Lh5I0s374PUwMIrjeKha+2rZxc8WXilNOKR4YNExEZgVCxidwpkqKJhPZ8Fv72MjFjiAmb82ZBw8RKZIwn8kIsqXEXAbmGSa4bMbgxt4RppIHgnC1TEYOfuLsvclD+E7fHkVXeVhFKiOA8xNaz2pUQS5XxxfGhueVdQRxnLwF9u667Aq0khoXl0ZdWJpewu4HVmyuMObxHgs7irl8n7Bgm54JBhANBFOezCb/72I6yoyDAtBp29/hxBV+B7kDSByma04PGcNwhrTnveYuTTTCBmLRUhiwZx54Hp5oPvE9yooRvN1V7K8zDhHr7DkSAvd4Gpa6BMIyGZGb7DpvSIWMz/KBTRHkv8vgvpb5gjPJM+RovOyaA1tMtoiVqyZqaXfeKjPrABgGMRbWgxI0gnjyBPUI/x51pQ87m4txheySI6AyH3Xc2SQa++jEXCJAQLAkA
+DKIM-Signature: a=rsa-sha256; bh=no0njn+cL+f7vXCrGqvRprQiQRabVM+EkjDuKbByygQ=;
+ c=relaxed/relaxed; d=3mdeb.com; h=From; s=ovhmo3617313-selector1;
+ t=1796626103; v=1;
+ b=EDyO3ILxsYQFLeu1/8JTU0i94P8DzlYnUAyUcOay5II9OJnHlT0+k7tGa79npRDWCP1UfaCR
+ I2XmbQeyhwO0JW+5AjUIikhRXN2Uwy8VrakLq56VTRPnIH0wZyA77C0vUPtnPwpVFrLfHOGHZdR
+ 64LzdEQzBYtOgMTJca5rv73Qa7MuqbkzUWeSyGGnKDR702Bm2zIiR5BFP5EW8pKw3bvwfT0Vcx6
+ S3wFW0XX2d8XeNKsCv0a1urVOhRB8s8T3j/z02sOHsYmTsefkI0snnBZaRAOqo5Mbd0mu1YeDcR
+ ixJM8JNilnYGceqsbIZ68J0g2qs4F+CKlAQeMhrjpQGiQ==
 
+Move the ACPI method evaluation out of dasharo_read_channel() into a new
+dasharo_call() helper, which additionally accepts up to two extra integer
+arguments after the channel's group and index. This allows the upcoming
+write and fan curve support to reuse the same code path.
 
+No functional change intended.
 
-On 12/3/26 7:09 PM, Gautam Menghani wrote:
-> The tracepoints for hcall entry/exit currently dump the numeric opcode,
-> which is hard to decipher.
-> 
->   # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
->   # perf script | head -n 2
->   qemu 909223 [009] 410908.006287: powerpc:hcall_entry: opcode=1136
->   qemu 909223 [009] 410908.006345: powerpc:hcall_entry: opcode=1148
-> 
-> Introduce a single mapping that can be used by powerpc:hcall_{entry/exit}
-> and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
-> 
->   # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
->   # perf script | head -n 2
->   swapper 0 [054] 921.499724: powerpc:hcall_entry: opcode=H_RTAS
->   swapper 0 [054] 921.499742: powerpc:hcall_exit: opcode=H_RTAS retval=0
-> 
-> Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
-Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+Signed-off-by: Filip Gołaś <filip.golas@3mdeb.com>
+---
+ drivers/platform/x86/dasharo-acpi.c | 40 +++++++++++++++++++++--------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/platform/x86/dasharo-acpi.c b/drivers/platform/x86/dasharo-acpi.c
+index dfea00cdde18..13d97eb43511 100644
+--- a/drivers/platform/x86/dasharo-acpi.c
++++ b/drivers/platform/x86/dasharo-acpi.c
+@@ -93,13 +93,18 @@ static int dasharo_get_feature_cap_count(struct dasharo_data *data, enum dasharo
+ 	return count;
+ }
+ 
+-static int dasharo_read_channel(struct dasharo_data *data, char *method, enum dasharo_feature feat, int channel, long *value)
++/*
++ * Evaluate a DASH method taking the group and index of a channel, followed by
++ * up to two more integer arguments, and returning an integer.
++ */
++static int dasharo_call(struct dasharo_data *data, const char *method, enum dasharo_feature feat,
++			int channel, const u64 *args, unsigned int n_args, u64 *ret)
+ {
+ 	struct acpi_object_list obj_list;
+-	union acpi_object obj[2];
++	union acpi_object obj[4];
+ 	acpi_handle handle;
+ 	acpi_status status;
+-	u64 val;
++	unsigned int i;
+ 
+ 	if (feat >= ARRAY_SIZE(data->capabilities))
+ 		return -EINVAL;
+@@ -107,20 +112,35 @@ static int dasharo_read_channel(struct dasharo_data *data, char *method, enum da
+ 	if (channel >= data->caps_found[feat])
+ 		return -EINVAL;
+ 
++	if (n_args > ARRAY_SIZE(obj) - 2) // 2 fixed args always at obj[0] and obj[1]
++		return -EINVAL;
++
+ 	obj[0].type = ACPI_TYPE_INTEGER;
+ 	obj[0].integer.value = data->capabilities[feat][channel].group;
+ 	obj[1].type = ACPI_TYPE_INTEGER;
+ 	obj[1].integer.value = data->capabilities[feat][channel].index;
+-	obj_list.count = 2;
+-	obj_list.pointer = &obj[0];
++	for (i = 0; i < n_args; ++i) {
++		obj[2 + i].type = ACPI_TYPE_INTEGER;
++		obj[2 + i].integer.value = args[i];
++	}
++	obj_list.count = 2 + n_args;
++	obj_list.pointer = obj;
+ 
+ 	handle = ACPI_HANDLE(&data->pdev->dev);
+-	status = acpi_evaluate_integer(handle, method, &obj_list, &val);
+-	if (ACPI_FAILURE(status))
+-		return -ENODEV;
++	status = acpi_evaluate_integer(handle, (acpi_string)method, &obj_list, ret);
++	return ACPI_FAILURE(status) ? -ENODEV : 0;
++}
+ 
+-	*value = val;
+-	return 0;
++static int dasharo_read_channel(struct dasharo_data *data, const char *method,
++				enum dasharo_feature feat, int channel, long *value)
++{
++	u64 val;
++	int ret;
++
++	ret = dasharo_call(data, method, feat, channel, NULL, 0, &val);
++	if (!ret)
++		*value = val;
++	return ret;
+ }
+ 
+ static int dasharo_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+-- 
+2.56.1
+
