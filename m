@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628491;
-	b=iP2SNtxkUgk1bDEPLg80FK/m+EypT1mxHubzChMUfNuS1UXeF12tMPCbWhK4AVq1QcBC
-	 r1Vdhu6JXlHMJmJBhVPcgkw4VSjsNqy5KfRglkBDh3Di7pCDS1To4R1qQjJeGNFhfmrZS
-	 cCUIhI0bMM02xOVsL+163dD2hSqJ8tk1nKJHw5Ana0BAZePge9SAJ7XdCfKtr2LeQbkrO
-	 BWTHlS/6VMe1W+wqypjHwhiRF4/OWY8JRIWnBZ+Vg7e+Qfr9ovexX7JsMLg/Dq13LSXte
-	 ThqSzvocGz1JIWfwNtcV0w6bllqKKv99utjsJzDiuo0iRzXvCpXCVaVINL27eHlJR8Q==
+	t=1796628492;
+	b=32wdJxA7VUbYjh3MeqQQyn4Rx0PHw5ctb+bVCT1wwNoYklnpHEFX1dlvkFgWkY8pb/92
+	 BM0asWDUV+clYLWINprfxEP6dYhj26ELWUdVIHJsnQf7SXa/eXVUDFgelI9b+a0QN949e
+	 zc51wcQHtYQUUR23LlH9pA9Z4tln5epD5njNXcKC7TQMOPHyxKdzzpKq6gWZt6pT+aEYP
+	 9eCfYICDmvltLyln/r41BG0bodlA6QLGBJqidSjxwXtql51Suv5SXFJptlaMI0Zc50OPf
+	 r011wJvzvLdSovZX3bo09muptP2FpyIkMXT5sLbErj3fyb23ax1svcGxj7EXco7s4Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628492;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=99dTw/L15lNDwH/moPlPXyUZjEQrctPkNhf38Mmf91s=;
-	b=BAJafHZlrH5LXS7N2wtbTQkqCwtFtLc5W7+zqZdNkQ3WO0YiwWicuz1b3apYpugp0Q+A
-	 H7CnVdSCzBJsJuOXbYpS5FZkLOaSibHbsGLmnCvmblrxUn2rHBU9xZrkucRgxzlcZvdlK
-	 J7d7Zhvpf/7bloy4WEo6ZKDHUZJtbYcgRRsXiyo45lBXjIbTBEnueXTJUedpCHKHNwLl9
-	 Qwd4VyPyUlQY+c9WtyLD5SBSB56yRvJbfLNkKAiZon8ojizB4GdsQBbXAj5eAgQ7y/r7E
-	 95g2Yp5TOcliW+lEVwYbpsXvrVBdGFkg4hZBpGm9p1q1mWCofUAhs/WjMT1NVysaBvg==
+	bh=Dddj6CFiPLkTRQvz+rL5PPgWrjk7Z6G4Dd59cytJi+Q=;
+	b=p7ijtk2WpJvcxeVHXquenm4ELZKRMqkBNU8spDHGKyhNMU9OGi/mf5de2u2lY/NnqO4a
+	 xBNvINdUthwDPjM6vo4jkCqDzjPUh77zCJvmBXdzWVjjxNoYrXGrB4Sv+jsUmnHwuWqp3
+	 gvq4ISQ2IGvor/lrFWOjsJyEYd8rTHEFgGWwb7M1HyU5bZ7FCRST+2KgY5qKqun4AlHV6
+	 2mPDAk32QvaSSLfsE40CIHlV8G75/J4eeyyAjStuaMfsJ6YGoYpcA5bTXqyPfkJ3iWShk
+	 0lUTplptzgrtQvM3imxN7A4HL+O5oXEjaVaEYDzFf85GJ/SR4m4mLZGAiAcCga5nehg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zQKFEL5q;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Yn3popoT;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF5B606A688
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:28:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF5B606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7772860A260D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:28:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7772860A260D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zQKFEL5q
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c50aaad19fbso357446766b.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 23:28:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Yn3popoT
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5545be03b2so188196066b.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 23:28:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796628490; x=1797233290; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796628491; x=1797233291; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=99dTw/L15lNDwH/moPlPXyUZjEQrctPkNhf38Mmf91s=;
-        b=zQKFEL5qqS8lP7+QEXQVlo/GM3BxSPcVgqOI/onYt47r0OpcG1oy/TLzjPFREun7Ol
-         uJJYlecDySgdvKhtxu8tfFfNbj4lWlNxF911GUmaDRCL16qxnppmRnEEWNeJkgMgRLmB
-         r2baVipqKE4zGPnNa/1ClPWRHAvM6XmBMS6JdJEf9lNmLfP5IL806qh5BvrQpTuxG6Cc
-         bvHSNzcsxy8z5xdztOPBONb+thAqnHxwKZLL73oxPd0FoNo0lzuWbb2+n/kANeZaCx9D
-         L+d2ShjJ6gvP9JqucjKAHfN3mW8pKTjtXXJPTBXzV1EVs1PhEwykosTF4LDfXxu/9ufC
-         bO/g==
+        bh=Dddj6CFiPLkTRQvz+rL5PPgWrjk7Z6G4Dd59cytJi+Q=;
+        b=Yn3popoTSgIWRSne7kZlk66kVp85mAPckKZr7UZtmOjYRT0Tb+Oyy3INIsmDand/4O
+         9YxQO3/4JHphdF3/3SqcNQwgH3roMo5kzH5lwlPsg6zxrWfNQT3QAdXO7uWG/U9nCnZK
+         3vm3qkZsgYuxAvwsUMUamiu5+zbFnIhBafdr1HYeJGVZJIoZIokx17IsuEF7QC6exC7J
+         YSfX6hOfAv/B2mh+8BqHfeonUYpFd08YbJ2HASOngLif30B5SOSAt6ftGRx3bO8sJe56
+         YaT95CETDp+fztNGxzwLZwo8P/TM5Pvr89KprHLI7214pTp4n46W3EbSlryUcSdUzi6V
+         fg3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796628490; x=1797233290;
+        d=1e100.net; s=20260707; t=1796628491; x=1797233291;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=99dTw/L15lNDwH/moPlPXyUZjEQrctPkNhf38Mmf91s=;
-        b=mW89tjqO9wrhjawACTp2rRwJzg7r/Z22Dh06/QD1FsFajTKzeJy5YUQTTsk7fQd1Bo
-         jGVeQ/hfWzwFJXTH1Fd3U5/3P7rib+4pizWgcrTP7eAULFeM8PIbbNfcB49KA7uiAdTf
-         4s0sA/r/NL9uVy2jyACuonLyj4cCTM5FYXZF2bZfVzmMdETpHdR0FSccNs6EB8Ww4DrJ
-         biw8ihA1t42vNmAVZmesqQGaH9vukHlwL52a4fV+6nmgnKdWu7vC4JZAwhi6V1AeNj7x
-         dX819AIASA7Hnn4HYbZhM2A9+jV/ZH9p27F8OnhWuy9+FToPF2R85a3WEa+GeIpR6lOa
-         h03Q==
-X-Forwarded-Encrypted: i=1; AL+hErHUEuC8b7BOTmBdFy9yA21G/GoKYlW//2fOcDZu2lv9ld5oDLC/JXwc/U69U9MZMyjGUfc7CMmhx/UoM+A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdPgO2/Q62c/dbmJfe/qaaPiEr79BnJ/xtfhPOqeMkyH6oaw0I
-	/jKzjBtlmoB0lLWU/YLievsVLWulBxRlUi+1fMKFBCYhstsKKY14CnWT7BOch9pt+Q==
-X-Gm-Gg: AZFdTZft2zO2QTU/ybqQ4L2xOaDtHgHgIyJn+v5CW/HfSIEJXwxrHz/wGq8pMTEpILL
-	im4SY1uNcVyViHa6kN6iapbz+HL0NY2OVG1X38Ajhwx9wDdcYgckZ8QGR5fNzhXLp7caFgCEwL0
-	C0HdBcP6sb0QeuaUYXLzhLSTbSa1UqbUeZbowaje1UztsET4u4ib9edjUyaN2D8W9M2ex3MT5K+
-	lXsA3GN9XLzkIBS1ymYlpHm/V9rsddbK3XKpzn0/Y+26X5W9tN5JakZh+Lu80P/A+o4dGIuK987
-	oWWRkaD+KFjatsVv8BDF3UAdHUIUQXxrY1CFO9h8ADSEuutOtpN/s/4eOBhqvM9bJD8WJcGVF+Q
-	hW3Bup0VDdRCqA7XOuVmQdOM8GZwwb+1n7oD7w63cqB7mwTOcrmpEMAGnsJVxP2eWtfO9nHEhke
-	uH3NO0AHw2EvXPWJDWFLrRU2+amsLwPkdSQkIC2M6IZ3klhA5xpLQgBF9GSIoJK75RBl6JYao8E
-	c31OCJPsLT3Efdn8Beg5lynl8SInfMlxcLsdoQMmmw7Y+FNuI6Nf3wW5oehsRubP0K5Qt0sXBmn
-	9Tw9ZnoJPn8pZpcjofLCYorsTYQ/ml55DlPZb3kU3BerzAJRj67Jzm1hVBKT9ExGJSNiIhCyIb7
-	JsMOAVXzXJLevmVMxtMJc+Z7f84Il0q9GEC3J4PULnclEyy6vMzl12MDw5cq8QKbgaZuUGCJBLO
-	IuAS13eS65vlHPHnDR4sy0MehVvMYzGxRe2rwLcNipgEGHb2gm9rb+B3Xopl0kDAu86+75WQ9MA
-	LvIXqKLaosTOLmm1+h0J/gjA/xj8DR9s1D1KzQ9cUJkToURdarkf3CPH1DNoDBFsE3XGV7D+5k8
-	NmlSNoE2+Uu9qJbRYLfD8dmlo82qksfMKrr54ubeCSpzLuqLZy5RjmqUBMJ/NaiG
-X-Received: by 2002:a17:907:841:b0:c4c:f85f:aa2b with SMTP id a640c23a62f3a-c52624b80bfmr546467666b.24.1796628489827;
-        Sun, 06 Dec 2026 23:28:09 -0800 (PST)
+        bh=Dddj6CFiPLkTRQvz+rL5PPgWrjk7Z6G4Dd59cytJi+Q=;
+        b=zr5BkiSWK1amEFVHiiu68vZmv9zT6S1z4lh6YFQHEZ1e2FdjKqNeaisqm3fe64krRq
+         51466eq77lUJ/EcqbMv32hQ3yuzNUCdyhg/SDygWFjPMkAOlTYRwhCXTRVVOPTw0ZN2V
+         zG6V/9vZhcWSkoC3GLrAV8giMTKv7p70dQL8pjYYybttRlOhaPWRzBG4TmOjZvHr4ZJN
+         oR9Ae00x1lUpCJIrHMDDvVLioodewkznSgDTdEXCgZcENcPAyt6kFlDuX7W9gPcN2698
+         BxcbHHqLhzGDioyLRVLS8SQfBDlmpdX6osacBejVD1YrzlZLkSWDbGDi9gJuRLk+LsdX
+         DOpQ==
+X-Forwarded-Encrypted: i=1; AL+hErFIfF40Cy++/WkUpWjFmmYTUjHcfkwfbOntS0c7RYs/D9t67Ctn5pni9SToMWuf1aw2i9mQ5al6tC4qe/o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFU8iAqu59ZvGdJIpHLGPEWK8zgRDUtPoDUYqmZymwnaPhbsK5U
+	H6Y93oFF6FVp1SBXjFzxEuAUvgoRPKFn3H+ODM0ozKOl8o1cybw7MDhEZlucmGfsBQ==
+X-Gm-Gg: AZFdTZePNtwtfNbvHm44cwJfkH+8WWd7S4GQwXdh9zm9bvSppdL5BPr4plaFWRe9XSS
+	2SXXljhG5TqpAZtefCVrv7ZxXZp0otrMQm0mA3h2J68gjXYgVtyO2z6n7Khw0D/MK4rpl3C/v8R
+	w3Y1xcoi5jGHifR4cP52tHgjOqrFCa2vETMgkWgB49YdTWi81FBMhMLzp6ATPcQ9aEkaaZKw8qs
+	WkIysBmvtxc9pcpAoLalKqsnjgHKdKvpdVh1QlqLJlcW84l5lgxmVUsnHf1237oByj0z28h5mBN
+	/gYuZGRLU1PzejBIsAnK5QGXlVGnB50kVX6w678nipr79CaN9c4aTMd7C2bd7O4NeH5XBCGWl+z
+	T2H5p2n1bpfgnPQhqxH76xnGMxEct6ANhkfUinJ+MFXZjN0StCFvMOFnJJ9viZ4J6gYTzYEcTpg
+	NJkn+j6PwyUBH+vhzQLvIxwhrqtgJnJVYjo2csXCuKlqszgHpuO7MyXVPuEX6CosSg5jViBOnyb
+	tVTGFz9PEPVq5QGi2hVka0x3ZX+VqvqrU+FoCtcxi1vhlP0L8DASKjDWWn658jSrxmhC3qa7d0P
+	5uZS34GISj8luRhpDu7UhehheWAhnrTxSQy8FL28adDZTAyzrpbErmH3QwyEWIW2Ie4MWXjmZsu
+	yfuzIm4TaKz+TnZBBF9p8hRXBTW6cfeRvUPqLmkSlZMdeq8rEJypuUiApbLh0xtxOz/+4IIUEyA
+	wfnUtlkpy+aKO9/KUF3TEKcq2N7uOtJq211jcWo8dTOrgLHvcPpg8+ntFlZjh9b/XvtKS4J8Pc7
+	gL+ZmZF/5daAz7sYAhq9sjbU5aRijR1sfCBLmds+++RsXsj1GpM4L2eYXLR3Z6YWT5yTmC//XCS
+	8wuKCkKy9YUW2GL1bYm8sMXS/VxeAjnpxzB+kMDcA+A=
+X-Received: by 2002:a17:907:1c93:b0:c55:410f:73a8 with SMTP id a640c23a62f3a-c55410f77cfmr271025866b.13.1796628491001;
+        Sun, 06 Dec 2026 23:28:11 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff0c6.dip0.t-ipconnect.de. [84.175.240.198])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b92b1sm400830366b.6.2026.12.06.23.28.07
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b92b1sm400830366b.6.2026.12.06.23.28.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 23:28:09 -0800 (PST)
+        Sun, 06 Dec 2026 23:28:10 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -94,9 +94,9 @@ Cc: ath11k@lists.infradead.org,
 	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
 	Mark Ruvald Pedersen <wabsie@gmail.com>,
 	Rosen Penev <rosenp@gmail.com>
-Subject: [PATCH ath-next v2 09/10] wifi: ath11k: hand the CPU only the part of a REO buffer the device wrote
-Date: Mon,  7 Dec 2026 08:27:50 +0100
-Message-ID: <20261207072751.1536114-10-julius@bairaktaris.de>
+Subject: [PATCH ath-next v2 10/10] wifi: ath11k: give the refill buffers their ids a chunk at a time
+Date: Mon,  7 Dec 2026 08:27:51 +0100
+Message-ID: <20261207072751.1536114-11-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207072751.1536114-1-julius@bairaktaris.de>
 References: <20261207072751.1536114-1-julius@bairaktaris.de>
@@ -111,197 +111,206 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The REO reap takes each page pool buffer back from the device with a
-dma_sync_single_for_cpu() over the whole buffer, 2048 bytes, while the
-device wrote the descriptor, the L3 padding and the MSDU, whose length
-the REO entry carries. A TCP acknowledgment, which is what a station
-sends back on downlink, takes 453 bytes of it on IPQ8074 (384 of
-descriptor, at most 3 of padding, 66 of frame): on a non-coherent system
-the invalidation walks 32 cache lines where 8 hold what the device wrote.
+The refill takes the buffer table lock of the refill ring once per
+buffer, and the cache line of the lock moves between the CPUs of the REO
+rings, whose reaps take it for every frame: in a profile of bridged
+uplink at 850 Mbit/s (IPQ8074, one run) the compare-and-swap of that
+spin_lock() in ath11k_dp_rxbufs_replenish() takes 0.84 % of all samples.
 
-Take back the descriptor, the largest padding of the two padding fields
-and the MSDU length of the entry. The buffers of an MSDU that spans
-several, the one with the continuation bit and the ones after it on the
-ring, are taken whole as before; whether the last entry reaped had the
-bit is kept per ring, so a chain split between two polls is still seen.
-The length taken is recorded in the frame's control block, and
-ath11k_dp_rx_process_msdu() takes back the rest, up to the length the
-descriptor gives, before it reads the frame, should that be longer than
-the entry's: the CPU never reads a byte of the buffer it has not
-invalidated after the device wrote it. A line past what was taken back
-is not read and may hold a stale copy; the page pool syncs the whole
-page for the device before the device gets it again, and the reap of its
-next frame invalidates what that frame covers.
-
-A buffer of its own, without a page pool, is unmapped whole as before.
+Allocate the buffers of a chunk of up to 16 first, outside the lock, and
+give them their ids under one hold of it. A buffer that gets no id or no
+ring entry goes back and ends the refill with what is on the ring, as an
+allocation failure does. The reaps still hold the lock for one table
+entry at a time, so they wait at most for 16 id operations.
 
 Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-v2: rebased on the ath11k_dp_rx_unmap_buf() of the RX fixes v4 10/14, so
-a buffer not from the pool is unmapped in the direction it was mapped.
+v2: no change.
 
- drivers/net/wireless/ath/ath11k/core.h  |  2 +
- drivers/net/wireless/ath/ath11k/dp.h    |  4 ++
- drivers/net/wireless/ath/ath11k/dp_rx.c | 72 ++++++++++++++++++++++---
- 3 files changed, 70 insertions(+), 8 deletions(-)
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 142 +++++++++++++++---------
+ 1 file changed, 92 insertions(+), 50 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index 4eb40e674c14d..6b05b2e4d9268 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -142,6 +142,8 @@ struct ath11k_skb_rxcb {
- 	u8 tid;
- 	u16 peer_id;
- 	u16 seq_no;
-+	/* the bytes of the buffer from its start that the CPU took back */
-+	u16 sync_len;
- 	struct ieee80211_sta *sta;
- };
- 
-diff --git a/drivers/net/wireless/ath/ath11k/dp.h b/drivers/net/wireless/ath/ath11k/dp.h
-index 5e973c337cb2f..861cf65c5218a 100644
---- a/drivers/net/wireless/ath/ath11k/dp.h
-+++ b/drivers/net/wireless/ath/ath11k/dp.h
-@@ -234,6 +234,8 @@ struct ath11k_pdev_dp {
- #define DP_RX_BUFFER_SIZE	2048
- #define	DP_RX_BUFFER_SIZE_LITE  1024
- #define DP_RX_BUFFER_ALIGN_SIZE	128
-+/* The most L3 header padding the msdu_end TLV of any chip gives */
-+#define DP_RX_L3_PAD_MAX	3
- #define DP_RX_PP_ORDER		1
- #define DP_RX_PP_FRAG_SIZE	ALIGN(SKB_HEAD_ALIGN(DP_RX_BUFFER_SIZE), \
- 				      DP_RX_BUFFER_ALIGN_SIZE)
-@@ -279,6 +281,8 @@ struct ath11k_dp {
- 	struct dp_srng reo_cmd_ring;
- 	struct dp_srng reo_status_ring;
- 	struct dp_srng reo_dst_ring[DP_REO_DST_RING_MAX];
-+	/* the last entry reaped from the ring had the continuation bit */
-+	bool reo_dst_cont[DP_REO_DST_RING_MAX];
- 	struct dp_tx_ring tx_ring[DP_TCL_NUM_RING_MAX];
- 	struct hal_wbm_idle_scatter_list scatter_list[DP_IDLE_SCATTER_BUFS_MAX];
- 	struct list_head reo_cmd_list;
 diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index cc34161007e46..b00c902819227 100644
+index b00c902819227..ffdd0bd43c403 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_rx.c
 +++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -546,23 +546,60 @@ int ath11k_dp_rxbufs_replenish(struct ath11k_base *ab, int mac_id,
+@@ -442,12 +442,65 @@ static struct sk_buff *ath11k_dp_rx_pp_alloc_skb(struct dp_rxdma_ring *rx_ring)
+ 	return skb;
  }
  
- /*
-- * A page pool buffer stays mapped, the CPU only gets it back. Any other
-- * buffer is unmapped in the direction it was mapped: a defragmented MPDU is
-- * reinjected in the buffer of its first fragment, which the host writes and
-- * the hardware reads, and is reaped like any other RX buffer.
-+ * Hands a receive buffer back to the CPU. Of a page pool buffer, which stays
-+ * mapped, the first @want bytes, or all of it for a @want of 0 or past its
-+ * end, and records how much in sync_len. Any other buffer is unmapped whole,
-+ * in the direction it was mapped: a defragmented MPDU is reinjected in the
-+ * buffer of its first fragment, which the host writes and the hardware
-+ * reads, and is reaped like any other RX buffer.
-  */
--static void ath11k_dp_rx_unmap_buf(struct ath11k_base *ab, struct sk_buff *skb)
-+static void ath11k_dp_rx_unmap_buf_len(struct ath11k_base *ab,
-+				       struct sk_buff *skb, unsigned int want)
- {
- 	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(skb);
- 	unsigned int len = skb->len + skb_tailroom(skb);
- 
--	if (ath11k_dp_rx_buf_is_pp(skb))
-+	BUILD_BUG_ON(FIELD_MAX(RX_MSDU_END_INFO2_L3_HDR_PADDING) >
-+		     DP_RX_L3_PAD_MAX);
-+	BUILD_BUG_ON(FIELD_MAX(RX_MSDU_END_INFO4_L3_HDR_PADDING) >
-+		     DP_RX_L3_PAD_MAX);
-+
-+	if (ath11k_dp_rx_buf_is_pp(skb)) {
-+		if (want && want < len)
-+			len = want;
- 		dma_sync_single_for_cpu(ab->dev, rxcb->paddr, len,
- 					DMA_BIDIRECTIONAL);
--	else
-+	} else {
- 		dma_unmap_single(ab->dev, rxcb->paddr, len,
- 				 rxcb->is_frag ? DMA_BIDIRECTIONAL :
- 						 DMA_FROM_DEVICE);
-+	}
-+	rxcb->sync_len = len;
-+}
-+
-+static void ath11k_dp_rx_unmap_buf(struct ath11k_base *ab, struct sk_buff *skb)
-+{
-+	ath11k_dp_rx_unmap_buf_len(ab, skb, 0);
-+}
-+
 +/*
-+ * Takes back from the device the bytes of @msdu past those it took at the
-+ * reap, up to @need, for a frame whose descriptor says it is longer than
-+ * its REO entry did.
++ * The refill takes buffer ids for this many buffers under one hold of the
++ * buffer table lock, which the reaps of every REO ring take too.
 + */
-+static void ath11k_dp_rx_sync_more(struct ath11k_base *ab, struct sk_buff *msdu,
-+				   unsigned int need)
++#define ATH11K_DP_RX_REFILL_CHUNK	16
++
++/* A buffer for the refill of @rx_ring and the address the device writes it at */
++static struct sk_buff *ath11k_dp_rx_refill_alloc(struct ath11k_base *ab,
++						 struct dp_rxdma_ring *rx_ring,
++						 dma_addr_t *paddr)
 +{
-+	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
-+	unsigned int len = msdu->len + skb_tailroom(msdu);
++	struct sk_buff *skb;
 +
-+	need = min(need, len);
-+	if (likely(need <= rxcb->sync_len))
-+		return;
++	if (rx_ring->page_pool) {
++		skb = ath11k_dp_rx_pp_alloc_skb(rx_ring);
++		if (skb)
++			*paddr = ath11k_dp_rx_pp_dma_addr(skb);
++		return skb;
++	}
 +
-+	dma_sync_single_for_cpu(ab->dev, rxcb->paddr + rxcb->sync_len,
-+				need - rxcb->sync_len, DMA_BIDIRECTIONAL);
-+	rxcb->sync_len = need;
- }
- 
- static int ath11k_dp_rxdma_buf_ring_free(struct ath11k *ar,
-@@ -2953,6 +2990,8 @@ static int ath11k_dp_rx_process_msdu(struct ath11k *ar,
- 					sizeof(struct hal_rx_desc));
- 			goto free_out;
- 		}
-+		ath11k_dp_rx_sync_more(ab, msdu, hal_rx_desc_sz + l3_pad_bytes +
-+				       msdu_len);
- 		skb_put(msdu, hal_rx_desc_sz + l3_pad_bytes + msdu_len);
- 		skb_pull(msdu, hal_rx_desc_sz + l3_pad_bytes);
- 	} else {
-@@ -3110,6 +3149,8 @@ static void ath11k_dp_rx_prefetch_frame(struct ath11k_base *ab,
- int ath11k_dp_process_rx(struct ath11k_base *ab, int ring_id,
- 			 struct napi_struct *napi, int budget)
++	skb = dev_alloc_skb(DP_RX_BUFFER_SIZE + DP_RX_BUFFER_ALIGN_SIZE);
++	if (!skb)
++		return NULL;
++
++	if (!IS_ALIGNED((unsigned long)skb->data, DP_RX_BUFFER_ALIGN_SIZE))
++		skb_pull(skb, PTR_ALIGN(skb->data, DP_RX_BUFFER_ALIGN_SIZE) -
++			      skb->data);
++
++	*paddr = dma_map_single(ab->dev, skb->data,
++				skb->len + skb_tailroom(skb), DMA_FROM_DEVICE);
++	if (dma_mapping_error(ab->dev, *paddr)) {
++		dev_kfree_skb_any(skb);
++		return NULL;
++	}
++
++	return skb;
++}
++
++/* Frees a buffer ath11k_dp_rx_refill_alloc() gave that is not on the ring */
++static void ath11k_dp_rx_refill_free(struct ath11k_base *ab,
++				     struct dp_rxdma_ring *rx_ring,
++				     struct sk_buff *skb, dma_addr_t paddr)
++{
++	if (!rx_ring->page_pool)
++		dma_unmap_single(ab->dev, paddr, skb->len + skb_tailroom(skb),
++				 DMA_FROM_DEVICE);
++	dev_kfree_skb_any(skb);
++}
++
+ /* Returns number of Rx buffers replenished */
+ int ath11k_dp_rxbufs_replenish(struct ath11k_base *ab, int mac_id,
+ 			       struct dp_rxdma_ring *rx_ring,
+ 			       int req_entries,
+ 			       enum hal_rx_buf_return_buf_manager mgr)
  {
-+	unsigned int want;
-+	u32 info0;
- 	struct ath11k_dp *dp = &ab->dp;
- 	struct dp_rxdma_ring *rx_ring;
- 	int num_buffs_reaped[MAX_RADIOS] = {};
-@@ -3150,6 +3191,21 @@ int ath11k_dp_process_rx(struct ath11k_base *ab, int ring_id,
- 				   cookie);
- 		mac_id = FIELD_GET(DP_RXDMA_BUF_COOKIE_PDEV_ID, cookie);
++	struct sk_buff *skbs[ATH11K_DP_RX_REFILL_CHUNK];
++	dma_addr_t paddrs[ATH11K_DP_RX_REFILL_CHUNK];
++	int ids[ATH11K_DP_RX_REFILL_CHUNK];
++	int n, got, ided, i, j;
+ 	struct hal_srng *srng;
+ 	u32 *desc;
+ 	struct sk_buff *skb;
+@@ -473,70 +526,59 @@ int ath11k_dp_rxbufs_replenish(struct ath11k_base *ab, int mac_id,
+ 	num_remain = req_entries;
  
-+		/*
-+		 * The device wrote the descriptor, the padding and the MSDU
-+		 * of the length the entry gives. A buffer of an MSDU that
-+		 * spans several, which follows one with the continuation bit
-+		 * or has it, is taken whole.
-+		 */
-+		info0 = desc->rx_msdu_info.info0;
-+		want = ab->hw_params.hal_desc_sz + DP_RX_L3_PAD_MAX +
-+		       FIELD_GET(RX_MSDU_DESC_INFO0_MSDU_LENGTH, info0);
-+		if (dp->reo_dst_cont[ring_id] ||
-+		    (info0 & RX_MSDU_DESC_INFO0_MSDU_CONTINUATION))
-+			want = 0;
-+		dp->reo_dst_cont[ring_id] =
-+			!!(info0 & RX_MSDU_DESC_INFO0_MSDU_CONTINUATION);
-+
- 		if (unlikely(buf_id == 0))
- 			continue;
+ 	while (num_remain > 0) {
+-		if (rx_ring->page_pool) {
+-			skb = ath11k_dp_rx_pp_alloc_skb(rx_ring);
+-			if (!skb)
+-				break;
+-
+-			paddr = ath11k_dp_rx_pp_dma_addr(skb);
+-		} else {
+-			skb = dev_alloc_skb(DP_RX_BUFFER_SIZE +
+-					    DP_RX_BUFFER_ALIGN_SIZE);
++		n = min(num_remain, ATH11K_DP_RX_REFILL_CHUNK);
++		for (got = 0; got < n; got++) {
++			skb = ath11k_dp_rx_refill_alloc(ab, rx_ring, &paddr);
+ 			if (!skb)
+ 				break;
+-
+-			if (!IS_ALIGNED((unsigned long)skb->data,
+-					DP_RX_BUFFER_ALIGN_SIZE)) {
+-				skb_pull(skb,
+-					 PTR_ALIGN(skb->data,
+-						   DP_RX_BUFFER_ALIGN_SIZE) -
+-					 skb->data);
+-			}
+-
+-			paddr = dma_map_single(ab->dev, skb->data,
+-					       skb->len + skb_tailroom(skb),
+-					       DMA_FROM_DEVICE);
+-			if (dma_mapping_error(ab->dev, paddr))
+-				goto fail_free_skb;
++			skbs[got] = skb;
++			paddrs[got] = paddr;
+ 		}
  
-@@ -3175,7 +3231,7 @@ int ath11k_dp_process_rx(struct ath11k_base *ab, int ring_id,
+ 		/* bottom halves are off with the ring lock */
+ 		spin_lock(&rx_ring->bufs_lock);
+-		buf_id = ath11k_dp_rx_buf_get_id(rx_ring, skb);
++		for (ided = 0; ided < got; ided++) {
++			buf_id = ath11k_dp_rx_buf_get_id(rx_ring, skbs[ided]);
++			if (buf_id <= 0)
++				break;
++			ids[ided] = buf_id;
++		}
  		spin_unlock(&rx_ring->bufs_lock);
+-		if (buf_id <= 0)
+-			goto fail_dma_unmap;
+-
+-		desc = ath11k_hal_srng_src_get_next_entry(ab, srng);
+-		if (!desc)
+-			goto fail_idr_remove;
+-
+-		ATH11K_SKB_RXCB(skb)->paddr = paddr;
  
- 		rxcb = ATH11K_SKB_RXCB(msdu);
--		ath11k_dp_rx_unmap_buf(ab, msdu);
-+		ath11k_dp_rx_unmap_buf_len(ab, msdu, want);
- 		if (cached)
- 			ath11k_dp_rx_prefetch_frame(ab, msdu);
+-		cookie = FIELD_PREP(DP_RXDMA_BUF_COOKIE_PDEV_ID, mac_id) |
+-			 FIELD_PREP(DP_RXDMA_BUF_COOKIE_BUF_ID, buf_id);
++		for (i = 0; i < ided; i++) {
++			desc = ath11k_hal_srng_src_get_next_entry(ab, srng);
++			if (!desc)
++				break;
+ 
+-		num_remain--;
++			ATH11K_SKB_RXCB(skbs[i])->paddr = paddrs[i];
+ 
+-		ath11k_hal_rx_buf_addr_info_set(desc, paddr, cookie, mgr);
+-	}
++			cookie = FIELD_PREP(DP_RXDMA_BUF_COOKIE_PDEV_ID, mac_id) |
++				 FIELD_PREP(DP_RXDMA_BUF_COOKIE_BUF_ID, ids[i]);
+ 
+-	ath11k_hal_srng_access_end(ab, srng);
++			num_remain--;
+ 
+-	spin_unlock_bh(&srng->lock);
++			ath11k_hal_rx_buf_addr_info_set(desc, paddrs[i], cookie,
++							mgr);
++		}
+ 
+-	return req_entries - num_remain;
++		/*
++		 * A buffer that got no id or no ring entry goes back, and the
++		 * refill ends with what is on the ring.
++		 */
++		if (i < got) {
++			spin_lock(&rx_ring->bufs_lock);
++			for (j = i; j < ided; j++)
++				ath11k_dp_rx_buf_put_id(rx_ring, ids[j]);
++			spin_unlock(&rx_ring->bufs_lock);
++			for (j = i; j < got; j++)
++				ath11k_dp_rx_refill_free(ab, rx_ring, skbs[j],
++							 paddrs[j]);
++			break;
++		}
+ 
+-fail_idr_remove:
+-	spin_lock(&rx_ring->bufs_lock);
+-	ath11k_dp_rx_buf_put_id(rx_ring, buf_id);
+-	spin_unlock(&rx_ring->bufs_lock);
+-fail_dma_unmap:
+-	if (!rx_ring->page_pool)
+-		dma_unmap_single(ab->dev, paddr, skb->len + skb_tailroom(skb),
+-				 DMA_FROM_DEVICE);
+-fail_free_skb:
+-	dev_kfree_skb_any(skb);
++		if (got < n)
++			break;
++	}
+ 
+ 	ath11k_hal_srng_access_end(ab, srng);
  
 -- 
 2.53.0
