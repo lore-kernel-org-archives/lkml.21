@@ -1,126 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796638973;
-	b=xc7XkCbfZ97sEavsXNw+LrgF7Ccweb/cN2ibowxBrU/h9OMAi7lUojtb3INH+tq3PjPg
-	 cyo6BYNzUqa/VjLQJccvPbGz6uH4w4Ra367vNuAokjn75ef+S2BAW2DYqwxB/stzeDvmk
-	 QWDHyFFaEg0El65KeungwXrZ4o/made90Rimvjdt+H9vHw1k+6jNb59E6T7ad+hiBY5ps
-	 hqR/7KJJFKJk+51EM5/40nT/D7nm5izVQ+x7oi99L5b+yoTWhpaDs9dbsSF9CMijBdAyi
-	 QQNIf2dV2yulAje6eVzTEk1svKV9x0UYnFmNK8tFXNq+sxPCxtZh8jwh7I1esCqT2dw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638973;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Reason;
-	bh=d6WnlG7HPEvncH+N2ki/T8oFiCna9/ZvgggPMQqm+18=;
-	b=OgJTkooGQQODL63waGu9b5WXjju7oq0Lke+Gb12K5eU+X/UrYMw4tqZ9wnduE6KlrYuE
-	 W0bK8wpAui7XvrScoq3WXnhvKlR0Eyz7oh41cODA5SDSez5+Kh1JBE+Kk4/SRMobkmFCs
-	 5NBkQ8iDPp3v0xSZzLWbK4Y4ECp9oOJfgANdas6l9BZ3q9/AX5ZoFU/3uRAqKY+3heNRY
-	 KdHJ48v0sMggF+aCP+pk702j6Rl01Z/lzsV8IvB22CyuEnRtKZhL2NoPPE6kgy6xoyASe
-	 ZF9/kXLulq8mnh79LJsdB1OfChSB0a/EO4jjYYpeQIckZnyXdfenRV4CsU2SoLvinYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensource.cirrus.com;
-	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=CVHN7uGD;
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=fbudchwo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
-Received: from mx0b-001ae601.pphosted.com (mx0a-001ae601.pphosted.com [67.231.149.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E35F606A321;
-	Mon,  7 Dec 2026 10:22:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E35F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796638975;
+	b=HrKbJMNQuQJYixfkvUVl9o6OCGv8O7U/0g0BMj50lZvF4vMJX7En6e7WmVelpVIF3r0r
+	 AfXzl96KYDgjN6P6PLYkSZsqiZihewkX7AA++GXiCIK/v34EdZrg/Oa7PT2lADaJ4wcP5
+	 wJieF5QOphKtlqcUSFRRgGRHx8fWHrUYHusWxXvnUaRJWB4INKVL4rTkYXON6zY1Xt/T/
+	 Bfmg4TgGPwYglrUhJXyxsiximKkjb4gt8fUBo3k23wn8QPW7RsIu96rcZuivKF2tjj4Fc
+	 Irk5NjEWMYG4RL+9rHUfrsBIUpgvBYbYOB/YWeZveJ8pQAalQ1vVFCiAx1cTARLgGLQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638975;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=M4Rxd1meYU+aXeJ+bYkhW7f3zuMnotsHLbSW3Yz5bWU=;
+	b=afWSAJQ9uLeEidqAEoo/Pj9sto5c//L7KsQTEzXp8ECLI9v9TiplO+o/qwoGt0Dwg6wA
+	 b253GYMc3K2G1oj5JewEBu+Drk6tZ3UtMM4YdNhMyDkgh4C0JP195t9kZZu7fh4iPUWbY
+	 TMh3S/CxpG9BOunGV/5dl9wwmEUWx70THY+/TxVGp2LtoT9uqaaLadqCIq1bkXH2wSLtk
+	 aRXwGqWNhWKkoHtmW9XfRNZaSfoStnAfjZubIitoNhSN6m+XOpOCYBZgmMizcGcqLtMWi
+	 gV65t0kV3modunPOhdS33OAKi6Zdq1p7APITnPl9/DjKfhas6Vd129wKRaCXrp/HBMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=apR3yPTu;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0912606A333;
+	Mon,  7 Dec 2026 10:22:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0912606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=CVHN7uGD;
-	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=fbudchwo
-Received: from pps.filterd (m0077473.ppops.net [127.0.0.1])
-	by mx0a-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AEkZ54169744;
-	Mon, 7 Dec 2026 04:22:23 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=PODMain02222019; bh=d6WnlG7HPEvncH+N2k
-	i/T8oFiCna9/ZvgggPMQqm+18=; b=CVHN7uGDQ9iF/VH4JdSnKC7QVHNVER5Fy2
-	yED2ei2PkmLJ9NgSgj5mwWbQ7UNj5BR1Q06LYpMCqBu7Yo2ecpEiLnzN87d4ylWF
-	99+JIxM6PNEu2Umf3OZjrjajwTGdwswtom15eoEip7jzqyS9elRUxHVkBfeRZIe4
-	GbXxHxq1G+HMEcofeZJ7GKvED1FcRRcJxuIMvgg2vdU2AF/ULAB72Q45qnpctvG6
-	Q46TcYDlAJdXrldaY1jtKwAVYQA74KsbP3XvnKM3FStqwzR41rHDujj/At6H4Dur
-	YlFsA/igZav4Uu/f7CeQewAGSEaMtrpnX/JcSS6D9FtfjCn7CIHw==
-Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11021105.outbound.protection.outlook.com [40.93.194.105])
-	by mx0a-001ae601.pphosted.com (PPS) with ESMTPS id 4jcgwb21d5-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 04:22:21 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KMeTPVUJDO9t3Sm6hY6xVjIy09K01IG3LloGLAzOKpdTUvdmCG98d2WFN1Snh23rRNr+ER1Ic2ctiHmhkTvfdw1v9OOnMXcoNKGpbzS1n9TJsP1zTM/mc1fb4rXO9PLxNDhwjJpVDn+YVeHBFdM7Rw+g4Q28anMqkoJsNmWksw5xs1g9kKrvY+J+DJX6JtAfiASW/hNIZ7w0YygvipO+unZgK+YLXFuNkHkjosvrmuvuLaY9RLit7uHWVP1o91zuNLi5mfWt5D5Kg9HxcAScEU21KG6DkNP/VcKqmvVqjhGODuQT9G6jAHyLLpNaB9pMRQKGvuVNTRj1oHtr59iwsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=d6WnlG7HPEvncH+N2ki/T8oFiCna9/ZvgggPMQqm+18=;
- b=B9aOjOOvNvD5Mys9FwLM2gt+ORedHg6VKTB3WAmo2JcZASfZZ3aYGhm4j5QgVLLHpiJ3L/LKPxa81gdnUWecZRYWeESa1h0FGilbAj64goZ3scSd0oPvTJdb0mNwfLYO2AmaOjyctdRch9LIub4Dtxz8LbOJphqcNzbpcS3pTjalUlvv+H6Z3GV0u8FpisUGy9n+0U1FuVacqg+0IlcRfb/ijL93dz5DUGEbkLEACBW4tVJ9GLSrQW7eFh0Mu7MaBI29LIQ56fJXHlp2VNUWeQ4PQhFymY8uJZqB2SORlZO4bmXdGRJvLpb8VEMumFrMBZIBEnXV8+tTBkIaS2rEAQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=cirrus.com
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=d6WnlG7HPEvncH+N2ki/T8oFiCna9/ZvgggPMQqm+18=;
- b=fbudchwoJ3XIPwp40Jm07YOGDwLwdIAH6vUR5eeHzK5SIeFiEbMH3y+hPgGF770+6H/2yWEZqmzviXeRW5r0J9dKfmVTO3HpREzohmEsmjIV/6YWXCPijtSXjignZcCxAHF1RRDhfasAdF3RX2CVi9Nfm7AAHoesEa3kIOXHPjw=
-Received: from MW4PR04CA0284.namprd04.prod.outlook.com (2603:10b6:303:89::19)
- by SA3PR19MB407338.namprd19.prod.outlook.com (2603:10b6:806:50f::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 10:20:12 +0000
-Received: from PH1PEPF00062F2F.namprd03.prod.outlook.com
- (2603:10b6:303:89:cafe::23) by MW4PR04CA0284.outlook.office365.com
- (2603:10b6:303:89::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 10:20:12 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- PH1PEPF00062F2F.mail.protection.outlook.com (10.167.243.136) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Mon, 7 Dec 2026 10:20:11 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id E77DC406542;
-	Mon,  7 Dec 2026 10:20:09 +0000 (UTC)
-Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id C2BCA82255C;
-	Mon,  7 Dec 2026 10:20:09 +0000 (UTC)
-Date: Mon, 7 Dec 2026 10:20:08 +0000
-From: Charles Keepax <ckeepax@opensource.cirrus.com>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
-        patches@opensource.cirrus.com, linux-sound@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ASoC: wm_adsp: Fix potential host buffer region leak
-Message-ID: <axaIWPsK8aMdznk3@opensource.cirrus.com>
-References: <20261206014234.3413193-1-202300460064@mail.sdu.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=apR3yPTu
+Received: from [10.95.64.55] (unknown [52.172.102.219])
+	by linux.microsoft.com (Postfix) with ESMTPSA id A0A1320B7178;
+	Mon,  7 Dec 2026 02:22:46 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com A0A1320B7178
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796638971;
+	bh=M4Rxd1meYU+aXeJ+bYkhW7f3zuMnotsHLbSW3Yz5bWU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=apR3yPTuVGoDtT0sC+29xHdDtjBHdoepXXw6L1yBMSBsQ22xx97q9jYcHvtr+dWSj
+	 NlL+OEmfA4OLHhpCC/6SeO4lwyGlBuxCRvCME2YMxCXogYrqf97cezdXwq56C60HB1
+	 celhReo9oVWS7j0w+wj65o6wD+15NvdT+Xmfnteo=
+Message-ID: <b16092e9-126f-46cf-aa00-0fad988b3318@linux.microsoft.com>
+Date: Mon, 7 Dec 2026 15:52:45 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,74 +53,297 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206014234.3413193-1-202300460064@mail.sdu.edu.cn>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH1PEPF00062F2F:EE_|SA3PR19MB407338:EE_
-X-MS-Office365-Filtering-Correlation-Id: c2798c2f-af5c-4f5a-1042-08df544bad35
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|61400799027|23010399003|376014|82310400026|18002099003|22082099003|16102099003|10067099003|56012099006|261022075727099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	xJQ1XFU9q/fqQ+Jef9zhVGACv49dVh6m7OkbBKJppt7HnjoZ+QGORFHjBKstXoVxTwH+9lGYMwhO99d/wruu1nA+UR1v5VgcVR05hDJZTGP5zIx5ZJcVAscB4QAZfMWO4Yn7f5DKvYwaXEP1qwBVFhnHhuUBmmN8bwluGsg8IFHR1ebcqnje7ZuiVcL20DAII8a/F2KSs+KIWhz1etqP0UAKtfGBeMxKGz5UCWEJ/8L9ih0Qj6O+4PiGfUNlo0GdjfFV6K+4sthuRzdXNEUTEuwGOyo/Ju5S83AAfTfN9eo8o/1FvaTzKNvTF7hSGr72nVCkBXx19Q9by8/8h6RpMAm1pcquf3CzVfOfXl8xPMvXvMqFT78SyQdmScovX5BilNoSmidvyAXFHtHoWhWZJAseuYk+nWAfzHqDo+ljFPoosu6FJWR8cVFaKebEP+RkfSHlD+ie55Qp3eiF3pjhVWjCx57EE/22bbEOdjNS9paAPaT0ryEMjiBKCmdN6En5d8/8aofXFLgybhfobFuUHOX4722eliQCBphcf6cJHDD56xheOkoX+bWsT1Q9l098TqSriPM+Jmodoz275xrGGBQ1hL4HlZ0Ki9400pPRdUqRL0z9du4RAADGbtDkMJwjnQ6lpWnZbEAWdyCUsqawf59gKD+UwX0EfmldnoK4k96Wndsii6iaehMeRuC1VPNaDKv5l4dMLgIHhiw4Qxe8bg==
-X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(61400799027)(23010399003)(376014)(82310400026)(18002099003)(22082099003)(16102099003)(10067099003)(56012099006)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	khM7yBdJKbof+kFflD2IvIA/dpGnej/0Su43oP+q4xGOIWXoI6MyU3vR8Cr87XXBij15uCS1wOf75rl2lbzGxqR0bU60u5FT5AXHUqq7zN6j1RuASDEPSCVTH4+G8yUf072HuAkARAJ4Adq6u4qL0n0aJ+rRsXRyUnm1CQWnpXYEuCXAIODNkofwk30N9+1imoPOQg0oH4/+FeGIjaFFeZ0EhFkrF3lHmHBc0XlYpZJ3r1GIar3mUqSICwzQAX0bcumPMhwtGNR0vj2FXvdI48G+11zwF8vtXF6eUftosZYXSJ+Br2M7eWoFDszLRzSCF/GelPv3TzQrFqyFN+50xvjX74CQPfBMGh+L45YGXulOAcb8fvBZRIRoRirPs06XQ/QZzRnfm5XPat/lA9/aFh5PJa/tTsXZGeNDpnraY2rwZQe1sraLLVcjVb3v1D2K
-X-Exchange-RoutingPolicyChecked:
-	Ezyeb/yJ+Oiu1bXJCh2PMJ+K9cg1qI/PUT3wEoeTgVFjHiFXy8djnSyISq13hwX6QYflwu8Yll5iWpiy9b2LIMHCt13HdZKVZszubq5sNhoGjoI5xys5ybOyxw6bU6OPmcvqe1mvdewEYejCndCHx/51qpyI0VlAw6fZtSxq/49IHUuAt1/743AKja4QZFVtQ7uYdv2NGSm1Pjnny9oDaTmJX/e80+XzLleACFBOmqpnaK8rw2L2LOkCJMxMUUrKZygM+EhgMXmDlJy1vScmGrpzJyXYCpr98SIdg9iAwIQlbVGA6yDlJ2/YcEHGqvzDQo2o7ZJwJFgDnJha0O2+Ew==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:20:11.1995
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c2798c2f-af5c-4f5a-1042-08df544bad35
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-PH1PEPF00062F2F.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR19MB407338
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMCBTYWx0ZWRfX3wU1TbSWJhxB
- qlHBC9hcR2oXjfiZhavnmyu69eMkr2q20OULrQ/lW+HdjqWe/ekhVHqtX7AJ4IcLvFKo+B/yim1
- TxuGFKaOTSIaDqw98fh5ayB3ImRCzLc=
-X-Proofpoint-GUID: fDUgLHGLni6V9gkaUnWeVXEyrc4eGN6A
-X-Proofpoint-ORIG-GUID: fDUgLHGLni6V9gkaUnWeVXEyrc4eGN6A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMCBTYWx0ZWRfX4CvdaWXLkbWZ
- skU0YtKp15BqakYXU9ArLYZXmu+bRHEs/1lzvv3vPiDuCIkKLaEMaf4b/AyvKq0gSNY+kHTVMOW
- cdpz9Nb1y/Zs5ufkiTjIGD1TeiPQtkr0C0NnFW8uQZScduu0vdVWeIamGWPo4F54O2bwPkAPLn/
- 2vN9A6rCbWevxUsRqB37AlKCTYCvGo+hD+cOixVzOeT5VIhKwjuwYSUcUUs4aXUHSVAlfimiWx9
- mLHfeo5gyVCdmsB2MS0KLVwEqxwroFd/UF4uqMmNC2Ymb/ievPwhzRrpFLd0YDo/iaEzhCSCmPF
- sqPopTZkuSY17QRXGuaAe/A3ATK/rW/PgQsREgd3mwZ3ochIIwg3VnjziRDTohE3tkCXXAOsIIi
- s7D6pppbMAI07KoXIMLBvdYSOMNonZMWKpCj8vM26Cu2vlW4oeJ9D9eBjpF5Q4F+KePllLZfsya
- NX5IZdameJ9SdndzF5g==
-X-Authority-Analysis: v=2.4 cv=UbTE26SN c=1 sm=1 tr=0 ts=6b1688de cx=c_pps
- a=zmg3q5OHj3OrxBnMicu8lg==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=Dj2-6B8FqX4mGL0U3gbX:22
- a=w1d2syhTAAAA:8 a=fEybcUu3rMqtWAGhlpQA:9 a=CjuIK1q_8ugA:10 a=zgiPjhLxNE0A:10
-X-Proofpoint-Spam-Reason: safe
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/5] x86/hyperv: Account for lazy mm_cpumask
+ maintenance
+To: Michael Kelley <mhklinux@outlook.com>,
+ "haiyangz@microsoft.com" <haiyangz@microsoft.com>,
+ "wei.liu@kernel.org" <wei.liu@kernel.org>,
+ "decui@microsoft.com" <decui@microsoft.com>,
+ "tglx@kernel.org" <tglx@kernel.org>, "mingo@redhat.com" <mingo@redhat.com>,
+ "bp@alien8.de" <bp@alien8.de>,
+ "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+ "x86@kernel.org" <x86@kernel.org>, "luto@kernel.org" <luto@kernel.org>,
+ "peterz@infradead.org" <peterz@infradead.org>
+Cc: "dave.hansen@intel.com" <dave.hansen@intel.com>,
+ "hpa@zytor.com" <hpa@zytor.com>, "riel@surriel.com" <riel@surriel.com>,
+ "schandna@linux.microsoft.com" <schandna@linux.microsoft.com>,
+ "qq570070308@gmail.com" <qq570070308@gmail.com>,
+ "houwenlong.hwl@antgroup.com" <houwenlong.hwl@antgroup.com>,
+ "zhouchuyi@bytedance.com" <zhouchuyi@bytedance.com>,
+ "jgross@suse.com" <jgross@suse.com>,
+ "linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261201043642.1054258-1-namjain@linux.microsoft.com>
+ <MN2PR02MB68635EF5967949A3D3F4D425D4482@MN2PR02MB6863.namprd02.prod.outlook.com>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <MN2PR02MB68635EF5967949A3D3F4D425D4482@MN2PR02MB6863.namprd02.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 06, 2026 at 09:42:34AM +0800, Tian Xuechen wrote:
-> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-> 
-> wm_adsp_buffer_parse_coeff() populates the region array before checking
-> the buffer version. The unsupported-version path frees only the outer
-> buffer, which has not yet been added to the cleanup list.
-> 
-> Free the regions on that path. Population failures retain their existing
-> local cleanup.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: 0f1d41a85bda ("ASoC: wm_adsp: Make compressed buffers optional")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-> ---
 
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 
-Thanks,
-Charles
+On 12/7/2026 4:49 AM, Michael Kelley wrote:
+> From: Naman Jain <namjain@linux.microsoft.com> Sent: Monday, November 30, 2026 8:37 PM
+>>
+>> Lazy mm_cpumask maintenance leaves a CPU's bit set after it switches to
+>> another address space. Linux removes stale bits by running
+>> flush_tlb_func() on the target CPUs. A Hyper-V TLB flush hypercall
+>> invalidates translations but does not run this function. Stale bits can
+>> therefore remain and cause unnecessary remote invalidations.
+>>
+>> hyperv_flush_tlb_multi() can also select HV_FLUSH_ALL_PROCESSORS from a
+>> mask containing stale bits before reaching its per-CPU lazy-TLB checks.
+>>
+>> The regression was found in SuperBench's eight-GPU PyTorch LSTM training
+>> on Azure MI300X VMs when comparing Linux 6.8 and 7.0. Recreating
+>> DataLoader workers each epoch caused host-to-GPU copy stalls and
+>> timeouts. Bisection identified commit 209954cbc7d0 ("x86/mm/tlb: Update
+>> mm_cpumask lazily") as the cause of the regression.
+>>
+>> Patches 1-3 prepare for target filtering in patch 4 while patch 5 adds
+>> immediate cleanup.
+>>
+>> Patch 1 falls back to native flushing if VP-set conversion returns zero.
+>> This can happen when the maximum VP index is at least 4096. The check is
+>> defensive; the issue has not been seen in practice.
+>>
+>> Patch 2 lets the Hyper-V PV TLB flush functions call should_flush_tlb().
+>> Its argument is const because the function only reads the request.
+>> A wrapper keeps the void * argument required by on_each_cpu_cond_mask().
+>>
+>> Patch 3 uses native flushing when mask trimming is requested or a global
+>> ASID transition is in progress. This lets flush_tlb_func() run on the
+>> target CPUs to clear stale mask bits or switch to the global ASID.
+> 
+> In current upstream code, the Hyper-V PV "flush multi" path does not
+> do any switching to a global ASID. The hypervisor could do the TLB
+> flush on behalf of the guest with the local ASID still in place. But the
+> handling of local->global ASID transitions in flush_tlb_func() is
+> opportunistic for performance reasons, not a correctness issue,
+> right? Just wanted to confirm that the current Hyper-V code not
+> doing the global ASID transition is OK (i.e., it's not a bug).
+
+Right, it's not a correctness issue. The Hyper-V hypercall still flushes
+a CPU that is on its local ASID. But that CPU stays on the local ASID
+until its next context switch, so every flush of the mm until then
+repeats the extra flush_tlb_multi() from finish_asid_transition().
+Running flush_tlb_func() switches it to the global ASID and stops
+those extra flushes.
+
+> 
+>>
+>> Patch 4 uses should_flush_tlb() to decide which CPUs to include in a
+>> Hyper-V flush before choosing the hypercall format or the all-processors
+>> flag. When freeing page tables, it keeps the full mask to include CPUs
+>> in lazy TLB mode. Stale bits can still cause all-processor flushes in
+>> that case.
+>>
+>> Patch 5 requests native cleanup if filtering leaves no remote CPU that
+>> needs a flush. Removing stale mm_cpumask() bits lets later flushes take
+>> the local-only path when possible. Lazy CPUs are still skipped, so some
+>> bits may remain.
+> 
+> I don't understand what you are getting at with this last sentence.
+> 
+> I've had a chance to think about whether there's any better approach
+> to removing stale mm_cpumask bits, and unfortunately don't have any
+> better suggestions. But see below.
+
+should_flush_tlb() returns false for a CPU in lazy TLB mode before it
+checks trim_cpumask. So even when patch 5 requests trimming, those CPUs
+don't run flush_tlb_func() and their stale bits stay in mm_cpumask().
+Later flushes can therefore still take the multi-CPU path.
+
+> 
+>>
+>> The earlier mask-weight > mm_users experiment on a 32-vCPU Hyper-V VM
+>> found that lazy bits could keep the comparison true across 10,000 flush
+>> requests. With three remote readers, mm_users was 4 and mask weights
+>> were 26-32. Each reader received 10,000 native callbacks; the
+>> corresponding run using cleanup only when no remote target remained used
+>> hypercalls.
+>> A doubled threshold and a rate-limited policy have not been tested.
+>>
+> 
+> Maybe preface the next paragraph as "With this patch set, on a 32-vCPU ...."
+> As written, you jump from the previous paragraph about an earlier
+> experiment to the results for this patch set without any text to
+> indicate the transition.
+> 
+
+I will probably remove the above paragraph altogether. This was the
+experiment for the approach suggested in previous reviews. I'll also
+modify the below paragraph start accordingly to avoid confusion.
+
+>> On a 32-vCPU Hyper-V VM, after a single-threaded process visited all
+>> CPUs and returned to one CPU, the reproducer's median time per iteration
+>> (two mprotect() calls and a write) dropped from 17.235 us to 1.622 us
+>> with the fix. On the reporter's 96-vCPU VM, the application hit the
+>> 600-second timeout without the fix and completed in 424 and 436 seconds
+>> with it.
+> 
+> What's the difference in the 424 and 436 seconds results? I'm guessing
+> these are two different cases, but it's not clear what those cases are.
+
+They're two runs of the same patched kernel with the same workload, not
+two different cases. I'll say that explicitly or simply replace it with
+an average value.
+
+> 
+> An alternate approach to solving the problem would be to go ahead
+> and clear the CPU in mm_cpumask in switch_mm_irqs_off()
+> when a PV flush_tlb_multi function is set. In other words, put
+> the behavior back like it was before commit 209954cbc7d0 with
+> the assumption that for the PV flush case, the contention on
+> mm_cpumask is the lesser evil. Is it possible to get comparative
+> results on the reporter's 96-vCPU VM for this case to see if what
+> I'm suggesting is valid?
+> 
+> Note that Xen also has a PV flush_tlb_multi function that calls
+> the Xen hypervisor and doesn't do flush_tlb_func(). So Xen
+> guests would presumably have the same perf issue. My
+> suggestion would solve the problem for Xen as well.
+> 
+
+I tried this. Is the diff below what you had in mind?
+
+Hyper-V and Xen set a flag when they install their PV flush, and
+switch_mm_irqs_off() then clears the CPU from the previous mm. KVM is
+intentionally left out because this problem does not seem to be present
+there. Bare metal also keeps the lazy behaviour.
+
+My local Azure VM testing results looks good, but I'll try to get more
+testing if this is what you are suggesting.
+
+---
+  arch/x86/hyperv/mmu.c           |  1 +
+  arch/x86/include/asm/tlbflush.h |  3 +++
+  arch/x86/mm/tlb.c               | 10 ++++++++++
+  arch/x86/xen/mmu_pv.c           |  1 +
+  4 files changed, 15 insertions(+)
+
+diff --git a/arch/x86/hyperv/mmu.c b/arch/x86/hyperv/mmu.c
+--- a/arch/x86/hyperv/mmu.c
++++ b/arch/x86/hyperv/mmu.c
+@@ -243,4 +243,5 @@ void hyperv_setup_mmu_ops(void)
+
+      pr_info("Using hypercall for remote TLB flush\n");
+      pv_ops.mmu.flush_tlb_multi = hyperv_flush_tlb_multi;
++	tlb_cpumask_eager_clear = true;
+  }
+diff --git a/arch/x86/include/asm/tlbflush.h 
+b/arch/x86/include/asm/tlbflush.h
+--- a/arch/x86/include/asm/tlbflush.h
++++ b/arch/x86/include/asm/tlbflush.h
+@@ -264,6 +264,9 @@ void flush_tlb_one_kernel(unsigned long addr);
+  void flush_tlb_multi(const struct cpumask *cpumask,
+                const struct flush_tlb_info *info);
+
++/* Set by paravirt flush_tlb_multi() implementations that skip 
+flush_tlb_func(). */
++extern bool tlb_cpumask_eager_clear;
++
+  static inline bool is_dyn_asid(u16 asid)
+  {
+      return asid < TLB_NR_DYN_ASIDS;
+diff --git a/arch/x86/mm/tlb.c b/arch/x86/mm/tlb.c
+--- a/arch/x86/mm/tlb.c
++++ b/arch/x86/mm/tlb.c
+@@ -919,6 +919,14 @@ void switch_mm_irqs_off(struct mm_struct *unused, 
+struct mm_struct *next,
+           */
+          this_cpu_write(cpu_tlbstate.loaded_mm, LOADED_MM_SWITCHING);
+
++		/*
++		 * Paravirt flushes that bypass flush_tlb_func() never clear
++		 * stale bits, so clear this CPU from the previous mm now.
++		 */
++		if (tlb_cpumask_eager_clear && prev != &init_mm &&
++		    !is_notrack_mm(prev))
++			cpumask_clear_cpu(cpu, mm_cpumask(prev));
++
+          /*
+           * Make sure this CPU is set in mm_cpumask() such that we'll
+           * receive invalidation IPIs.
+@@ -1329,6 +1337,8 @@ static bool should_trim_cpumask(struct mm_struct *mm)
+  DEFINE_PER_CPU_SHARED_ALIGNED(struct tlb_state_shared, 
+cpu_tlbstate_shared);
+  EXPORT_PER_CPU_SYMBOL(cpu_tlbstate_shared);
+
++bool tlb_cpumask_eager_clear __ro_after_init;
++
+  STATIC_NOPV void native_flush_tlb_multi(const struct cpumask *cpumask,
+                       const struct flush_tlb_info *info)
+  {
+diff --git a/arch/x86/xen/mmu_pv.c b/arch/x86/xen/mmu_pv.c
+--- a/arch/x86/xen/mmu_pv.c
++++ b/arch/x86/xen/mmu_pv.c
+@@ -2191,6 +2191,7 @@ void __init xen_init_mmu_ops(void)
+      pv_ops.mmu.flush_tlb_kernel = xen_flush_tlb;
+      pv_ops.mmu.flush_tlb_one_user = xen_flush_tlb_one_user;
+      pv_ops.mmu.flush_tlb_multi = xen_flush_tlb_multi;
++	tlb_cpumask_eager_clear = true;
+      pv_ops.mmu.pgd_alloc = xen_pgd_alloc;
+      pv_ops.mmu.pgd_free = xen_pgd_free;
+      pv_ops.mmu.alloc_pte = xen_alloc_pte_init;
+
+>>
+>> Changes since v2:
+>> https://lore.kernel.org/all/20261117091507.2088642-1-
+>> namjain@linux.microsoft.com/
+>> * Replace vague descriptions with function names in commit messages and
+>>    comments (Dave, Michael).
+>> * Describe the VP-set limit as theoretical and remove the confusing
+>>    explanation about filtering an all-present mask (Michael).
+>> * Use the agreed wording about successfully taking the Hyper-V hypercall
+>>    path, and the accepted patch 3 commit message (Michael).
+> 
+> The commit and code comment wording looks a lot better. I could still
+> quibble with some areas as too much about the "what" instead of the
+> "why", but it's within acceptable range from my standpoint. The "why"
+> emphasis is really for some future reader who wonders "What were
+> they thinking in making this change?"
+> 
+> Michael
+> 
+
+Understood. Thanks for the feedback.
+
+Regards,
+Naman
+
+>> * Make the cleanup comment conditional and name mm_cpumask() explicitly
+>>    in its commit message (Michael).
+>> * Clarify that page-table-freeing flushes can still target stale members
+>>    (Sahil).
+>>
+>> Changes since v1:
+>> https://lore.kernel.org/all/20261029064234.362385-1-
+>> namjain@linux.microsoft.com/
+>> * Split the change into five patches with separate explanations (Dave).
+>> * Add the workload and regression context (Michael).
+>> * Explain ASID handling and filtering exceptions separately (Dave).
+>> * Test the mm_users heuristic and keep immediate cleanup separate for
+>>    policy review (Dave).
+>>
+>> Naman Jain (5):
+>>    x86/hyperv: Reject unrepresentable TLB flush VP sets
+>>    x86/tlb: Make should_flush_tlb() available to Hyper-V
+>>    x86/hyperv: Use native flushes for mask trimming and ASID transitions
+>>    x86/hyperv: Filter TLB targets before building hypercalls
+>>    x86/hyperv: Request mask cleanup when no remote target remains
+>>
+>>   arch/x86/hyperv/mmu.c           | 71 +++++++++++++++++++++++----------
+>>   arch/x86/include/asm/tlbflush.h |  1 +
+>>   arch/x86/mm/tlb.c               | 17 ++++++--
+>>   3 files changed, 64 insertions(+), 25 deletions(-)
+>>
+>>
+>> base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+>> --
+>> 2.43.0
+>>
+> 
+
