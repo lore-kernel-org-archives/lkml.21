@@ -1,84 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660407;
-	b=0s/Gq1XVCmeJHDXB/bZsTBFSeSKOCqO9ORT7EkWcEj8V81ibPOw51uhQhSs2x02t4LS1
-	 90SM5kcoDDzPLySU/otD4ueDlkWxAKHbDjtMrkLOrr3KLJXHY02GgbUxip2UgXomh20Fy
-	 TmL7gcuQHklwxoWlYllmKnbZY2NNGfj4KtIgOqPfcDxDdWlT922jEew6RVZgCzdoOgQnl
-	 7V8eVXUVIGitjCgjrutVwlWpeL6Y4wH/8P/SLDjZWxDantSRT4LXmAtRnuB081kIGdYz1
-	 487mlrgatN5EOVuSrGGcVBOVCCSsHCeSZCHK3q6W356LBGRv5uZyR5MYRDXYlYiwsuA==
+	t=1796660429;
+	b=5iQPH7zGEruHTdF/7gegkLnkQlNEXVrQcmDVqET9F2WB1ZZsVyOo6OVXvnOFbcGEifZq
+	 TITiXOLxLnXsZknal+QwxYuA015kkYmX2fmzlsHQAaKsFRJRd5Kdr/lRQoMpFkRvmFR4k
+	 sN1r5rDF+I16VrN8j4xdErwMuu9gn7/T/Ynm61ElE6fwuz8JvGAY7gP9GNf1comGcGEp+
+	 OhwG6mzrpxNvREQGjNdpTdup5XpT/X8sNm4LQPGoq7bfL+N8FVz2YCioWPKfvti4H/nH3
+	 tBxMQ9wPf3v1CnWB2bfApd5Pu01hcEMgdZSNTTIzLTT9Nej47ZjY8Rt8X4k4CvgnPaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660407;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Xiv3IFU76m2g2YP311kSvAU8+JpJsTzU3zxrt3yruos=;
-	b=D4beYMATucVnlpvk9ozuTGw3rickE8nR6oauc2U10dddGcONv5XbkQYtGyIcLwQdkJJo
-	 IU2q5fFL6pV/v/vXr3vCLw8MxWEpjGuljNKENZyRy7Iyd/fg3gSuC2B4xWLS4hxEQxuwC
-	 AYSNOVfri64yBg+kZmPAn8g1cmteJZgQMPMSiZTUgc+PQX0J2K986tPkMT+W7vHrRopoO
-	 Sbcfl9bXiRC4li9crexnMak/OviFTGkQkwOQWIQUnuxZYuEMssUioOiXYZPbwrEcuQRV7
-	 QPmp+litIA30Bn6Qlx3kLfTKKSvqTsBl6WrcJ+P+9aGtygUUwYXMBj1amP4qWOvsADw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660429;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=vzOVM7UxdH//9dIs5jxl2hqvrgPwmo3A6Go1BvHzYWo=;
+	b=R1OcSf/O8kFKqKDgkUKFrkRyZowtA8jh5EqosAjK+6Ah3j/vsmxhZolE1MWkCkwec7UM
+	 /I6TF6PsmA+uO1yUwZ2f0vq/4NfNB0k2rkSZHgIfZbew5fNuMjyzNRcZR5OLn9W9oyIUy
+	 UYYz1dUmZNvl2svhqXEEIHv0HtDYi2PPv7oRjnqBsSPqZRVdLmQs/ciyZmTA+jxadTSWi
+	 +vGeEckCX9MrjJZXj4186oj3KEpS0YcDU+P0V8maI+tvglZDgizti9qVYLpMlGWQDLSA4
+	 OHn2icUoboFCZi8tPJ85oucb36YVvXluclHCMrRUZD1LPmVLXQPqFeD5b6cgIgFlj6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cqdl9vbB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4C0606A31F;
-	Mon,  7 Dec 2026 16:20:06 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Y4S39RMX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D8F9606A31D;
+	Mon,  7 Dec 2026 16:20:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D8F9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cqdl9vbB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68B641F00936;
-	Mon,  7 Dec 2026 16:19:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660406;
-	bh=Xiv3IFU76m2g2YP311kSvAU8+JpJsTzU3zxrt3yruos=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Cqdl9vbBzFSQxPtC35R0a5AGD0rWhNVfCkpVCb70WpwzzOMuyuolW8ifDR5cCIFjT
-	 PvUqu8a+6ac4yACDz3EBUA9tapOIsDvCq6XV9LD1q2IGu3vA8hN/Tt1z1I+q37tDzE
-	 OgtzdpkVxrKW5w5RkkOvtKvqccQScV2shK1w5JAlsXLbft4EmPqONDu5eV6KD7nIc7
-	 9pW5zHvKYwsfJvqAl85EzMSrjv1+u9H37zQdp2e/xL1l+H6EFAkPIiVzzfNhFwDnJt
-	 xt7hIp9AUM5zfzcKW9Bd9TZgv3/0jsJl8sAvhjC7ojdqpbQCcu3nhu8kINu5/AvvmS
-	 2qt4HV0Avk2VA==
-Date: Mon, 7 Dec 2026 18:19:50 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linux-mm@kvack.org,
-	Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
-Message-ID: <axbcpoFlFd0Rrliv@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
- <20261203104925.77590A0b-hca@linux.ibm.com>
- <axF9BESVLl_aMnLm@kernel.org>
- <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
- <axasUJOknSdOWZfc@kernel.org>
- <20261207154905.27838Ecc-hca@linux.ibm.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Y4S39RMX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B152D1476;
+	Mon,  7 Dec 2026 08:20:24 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D55613F632;
+	Mon,  7 Dec 2026 08:20:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796660427; bh=aZRqaWAN4+hklFGSM5AIpvKMPRoAoZ+jTNrm4nq27bo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Y4S39RMXALOCGIq/AcdGQNSe4sYjURvwTjqXZE6WXVxLpGTt2DLOS+OisMRM185KR
+	 iFVO44foW/OWWmzrzL3/hhtzfl0+a1/Aggchg60iRLMQjFXptGB/17RL2jxl37frje
+	 3pVIW5Hinaxj2ou3YPqmRFbPTR58GNaPfFM9rwhc=
+Message-ID: <b3bdec98-95ab-47cb-a42a-c9850c41be81@arm.com>
+Date: Mon, 7 Dec 2026 17:20:23 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,28 +53,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207154905.27838Ecc-hca@linux.ibm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
+To: Lee Jones <lee@kernel.org>, Mark Brown <broonie@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
+ Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>,
+ Jerome Brunet <jbrunet@baylibre.com>, Hans de Goede <hansg@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>
+References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 04:49:05PM +0100, Heiko Carstens wrote:
-> On Mon, Dec 07, 2026 at 02:53:36PM +0200, Mike Rapoport wrote:
-> > On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
-> > > RISCV names it set_memory_rw_nx() not set_memory_rwnx().
-> > 
-> > True, but the essence is the same :)
-> > And I like RISCV name better.
+Hi Lee, broonie,
+
+On 11/27/26 11:37, Jerome Brunet wrote:
+> This patch series adds support for the X-Powers AXP318W PMIC, which is
+> used recently on new boards with Allwinner SoCs (the A733).
+
+Is there any chance you could take this series and put it in next?
+If I understand correctly, you were fine with it, there was just a 
+conflict, which Jerome fixed by rebasing on -rc2?
+
+There is a whole new SoC DT series (for the Allwinner A733) that depends 
+on the binding patch in here, so it would be awesome if we could get 
+this in, to move forward on this.
+
+Cheers,
+Andre.
+
+> The PMIC features 9 DCDC buck converters and 28 LDOs, plus the usual ADC,
+> interrupts, and power key components.
+> A datasheet can be found linked in this Wiki table:
+> https://linux-sunxi.org/AXP_PMICs
 > 
-> s390 would have named it also set_memory_rw_nx() iff set_memory_rox()
-> would have been named set_memory_ro_x().
+> There was an unclosed topic regarding the handling of LDOs output
+> voltage being limited to input voltage being provided by the supply.
+> Chen-Yu noted the min_dropout_uV would be a good fit for that but
+> the actual minimal dropout value was unknown. I've arbitrarily picked
+> 1uV because it is the minimum the framework supports. Realistically a low
+> dropout regulator is bound to have some dropout. This choice does the
+> trick for now and is certain be less restrictive than what it is in
+> reality.
+> 
+> If anyone has problems because the dropout is actually higher
+> * it is arguably an HW design error
+> * it is a good time to let us know what the actual dropout is
+> 
+> Changes in v9:
+> - Resend rebased on v7.4-rc2
+> - Link to v8: https://patch.msgid.link/20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com
+> 
+> Changes in v8:
+> - Fix interrupt optional in the binding (mis-understanding on my end)
+>    Resent quickly to avoid wasting time on v7 over this
+> - Link to v7: https://patch.msgid.link/20260910-axp318-regulator-v7-0-de720ceb9bac@baylibre.com
+> 
+> Changes in v7:
+> - Rebased on v7.3-rc1.
+> - Applied Chen-Yu change requests.
+>    - More complete register definition all in the MFD change.
+>    - Add writeable region holes.
+>    - Fix invertion between short and long press IRQ.
+>    - Drop confusing comment about DVM.
+>    - Use MFD_CELL_NAME() for the regulator device.
+> - Link to v6: https://patch.msgid.link/20260812-axp318-regulator-v6-0-d6b84b55c000@baylibre.com
+> 
+> Changes in v6:
+> - Apply wording suggestions from Chen-Yu
+> - Link to v5: https://patch.msgid.link/20260720-axp318-regulator-v5-0-a1afa7ee24f9@baylibre.com
+> 
+> Changes in v5:
+> - Fix shutdown register offset
+> - Re-order patches to put fixes first
+> - Tighten DT regexp around swout
+> - Other points raised by Sashiko on v4 are unrelated to the addition
+>    of the AXP318 support and pre-exist the series. They are not
+>    addressed ATM.
+> - Link to v4: https://patch.msgid.link/20260717-axp318-regulator-v4-0-50aff97084dd@baylibre.com
+> 
+> Changes in v4:
+> - Capitalize patch 3 title
+> - regulator: add support for workmode and poly-phase.
+> - i2c: fix probe through i2c sysfs
+> - Link to v3: https://patch.msgid.link/20260717-axp318-regulator-v3-0-779dc1b97dd4@baylibre.com
+> 
+> Changes in v3:
+> - Correct mess up v2 errors regarding ops and ids.
+> - Correctly propagate errors when checking axp318 threshold.
+> - Fix DT binding regex regarding dcdc max ids
+> - Add missing RTCLDO.
+> - Remove axp318 PEK MFD cell:
+>    As pointed out by sashiko, the driver name did not match anything in the
+>    pek driver. While the device does support some handling of the power
+>    button, it does not seem to match the existing driver. Register 0x36
+>    relates to DLDO3, not the power key, as expected by the misc driver.
+>    Leave this out for now.
+> - Constify axp313 and axp717 mfd_cells array for consistency.
+> - Link to v2: https://patch.msgid.link/20260710-axp318-regulator-v2-0-ee5f1c56b49f@baylibre.com
+> 
+> Changes in v2:
+> - Dropped _NUM_VOLTAGES macros
+> - Use min_dropout_uV to limit LDO voltage to supplies
+> - Add bypass mode for EDLO4/5
+> - Prevent crossing 1.54V threshold for DCDC6/7/8/9
+> - Link to v1: https://lore.kernel.org/r/20251021112013.2710903-1-andre.przywara@arm.com
+> 
+> ---
+> Andre Przywara (3):
+>        dt-bindings: mfd: x-powers,axp152: Document AXP318W
+>        mfd: axp20x: Add support for AXP318W PMIC
+>        regulator: axp20x: add support for the AXP318W
+> 
+> Jerome Brunet (2):
+>        mfd: axp20x: Constify axp313 and axp717 cells
+>        mfd: axp20x-i2c: Fix i2c instantiation
+> 
+>   .../devicetree/bindings/mfd/x-powers,axp152.yaml   |  29 +-
+>   drivers/mfd/axp20x-i2c.c                           |  26 +-
+>   drivers/mfd/axp20x-rsb.c                           |   1 +
+>   drivers/mfd/axp20x.c                               |  93 +++++-
+>   drivers/regulator/axp20x-regulator.c               | 319 ++++++++++++++++++++-
+>   include/linux/mfd/axp20x.h                         | 148 +++++++++-
+>   6 files changed, 590 insertions(+), 26 deletions(-)
+> ---
+> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
+> change-id: 20260710-axp318-regulator-43545ce3261f
+> 
+> Best regards,
+> --
+> Jerome
 
-> But maybe it is only me who sees some inconsisteny here :)
-
-It's inconsistent indeed, but unlike rwnx, rox can be pronounced as a
-single syllable :) 
-
-Do we want to vote? :)
-
--- 
-Sincerely yours,
-Mike.
