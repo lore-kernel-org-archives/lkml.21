@@ -1,65 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626055;
-	b=DJB5sjEi+SX7+m3SwIjxrz3AZecPKNoghc/qNbuVwOoMwSlXPkSfMLW+EQdb6slgCXZE
-	 FtuB5nQ7r2XqoB9m30HoKNUeAestuxE7bY/6xBVIQwad0hV6KMXE0yl01hx7izUUmJW0l
-	 zRuk/8IewamYOK/6tCcaorNz6I6U1Hw4b+2rNuOPsa44iOBT2K+C9/7ZUEfKGFxYo3755
-	 Voccyv5UWKt+uiw5QGOuMmMjNWqye39duYohwa1sBta4+qXyFtGGyCDzPiFCxEH+fyG28
-	 kHd+dpg1IZPt1kJ22ngIudOPxjlAWo+ZkARDAXhHL9vXU83MNPet9UDFQpgpCeFkDFQ==
+	t=1796626056;
+	b=U9N8N7cwdhKUn4TPBTCxSbZMed/CHeX0Jn1d0q0jbHMNO7dVcRqaTmBRZa4TYP3lh9nh
+	 DmOUK4SY8HPMKRAiD95o2+Q72WijvfRMqc6UnV1vL8nx7yahKPycOlRRBC6+8RLboAdoy
+	 vRFexh5XpM4dy57g/qoljXQbqs7w/kFMmSjwBg6IKEXR6WdLSUQk/KnOybpsuvCAtohvl
+	 1mVkhu+GK72Lsu5PhVIK6yKck0I1a6hZ9t3Md51xdnr78W2z6YqLpg9FRkR0Sd04a48TR
+	 hOUErY7u0TOIO49LfPKIrOqmGaPH/KeuViZhpP/oKDsjhApt/gjcAcAZFs9L9kDZgzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626056;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Asq8UZRf27e69dPzBAbqBDmFckDC8tcvguPya9yM9OQ=;
-	b=hS8SSa1dlU0M+7N+dHlIGt89q5Fp3D/Ov4E43pJOhAngTv1tXAH1QiNOwPuIjjVI2HsK
-	 UGjK9GlK/BEkJUmPjQ6z51gV+TXIbvewoKZ+AswnZT8AeqYs6DqqRpOuCSTuIt/kF9d0S
-	 OjkTImutQtFVVy5my2jVUDqoajpRLQzICMq9zGWC8tDFeIVlT/bMMO3LQjXtQjovr/74j
-	 1cFJylNga2EYQAzjdAAH31ZK9w35vYax59VB1LaldXSAi/hTh8JP1mE/dL/HA3MqqZRyV
-	 rCre5HPetADf4mOYBNpzMAgV3kYsfR3pFxfJUCCRpprMJ3CI2V395S7NgPH/5+UwO4w==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bKUFw6c5iDGRmxtgTETTk/eze6Jw2BvDTcdn9G22ih8=;
+	b=ZUQsQ2bs0f8otRmTFuDJwpf/dT1jz3iby8SGlZsr2SpHRAnFvy3klYTUT1F92cNfyIWW
+	 /EbAPZYZQWgiwh37I7fWmb21h/625GoG5HRlix2+IaFmfEhqRrCHynRE83WYitttYRHF2
+	 GDFzJzpUfhsewRiuvdRLx3Ii/hlxlsW0HJqZ7eXVf1Wrw+LHImq6G3oEu/CG0TFTD/kFL
+	 LIAYXxlV6BLCC7uAzsuIdWL259USitca40E0vMN6B3G3GXUa/Z5RnKJTf+8wbPmWAzNTE
+	 1PEbbBmvXlHD8e+7DdAC4+50JznnT1mUeqcR2OTkILsSuxMg9a2vFwY7tjCeRCwSj/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LNbtUu9W;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hX+cpQMS;
 	arc=none smtp.remote-ip=192.198.163.10
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED172606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED172606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63D9606A32F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E63D9606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LNbtUu9W
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hX+cpQMS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796626055; x=1828162055;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=Asq8UZRf27e69dPzBAbqBDmFckDC8tcvguPya9yM9OQ=;
-  b=LNbtUu9WbOYKuinhKPOOHv1b5/sy5+eaLCcRgl0jVLL6VgS4+XP5ZiqQ
-   p7ETrYBNTfqRGtUit7lVo5l0pALlOKOc6w6Kx2CK2wBCDeeTihBwxBLHm
-   IujOlDmbGGmbvfmOgDaJvLyp1I/FhXFG7qerYfgiiPoQHBnvPYQ6X3UYO
-   BCL2DcXL/4MWv5DXhH1fov4kO4tkdxsLVJUNSVtTIW5ZGA5TnN5gfG8UI
-   e3WA5PNZ611f2RZgAyK2tiIGi/Q7KAsED/PBlE6A4fOclvVbc0tmux1TD
-   UNmW0pDVW+exPfpyXaXCqftawVDb9ugYaxpN6nWq7PdktVYqaVcNwjpdI
+  t=1796626056; x=1828162056;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=bKUFw6c5iDGRmxtgTETTk/eze6Jw2BvDTcdn9G22ih8=;
+  b=hX+cpQMSi0S7WNyIGKU97n6Y86hJUCVwN6aRgFj5CZA6j2qKOZqb345c
+   MH5Bcu3F+p0LR/Jy/7ZdpdtAbhr8MOsmx1dg4QkweGEO8Zdcdsy0oVrcu
+   izZBU6BVj0/4B52UYk53hdWNhwFUJl7lOtbyXO6nlU6BiSXUOvGG+YfcH
+   JK2hYz7Row/A2aPq/g5RPOrsUdquxTtG5tnPBmSC25hYA62Af8zoQW3Em
+   Ga82IIVDSIyg9yhQBJy/huaMK8D4VGhS3tqKvbkF/JncwySG97rP6q0Ui
+   ypg90ZkNUdtsNr77WKxtBRuzSpJv+q/++gFkEBVmvFB0ANrFBsuKWbysy
    g==;
-X-CSE-ConnectionGUID: HGZvXtZVTcOi/GWVTtgP+A==
-X-CSE-MsgGUID: HM39dCMkT8qSW+o/yabzRQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5415178"
+X-CSE-ConnectionGUID: ECENba+YSHqVb0qM3Xk6Vg==
+X-CSE-MsgGUID: kNIguHGzRiSRpOVS3JLlPw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5415194"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5415178"
+   d="scan'208";a="5415194"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 22:47:34 -0800
-X-CSE-ConnectionGUID: w2VQWcvWSpmg1c8rwbblpA==
-X-CSE-MsgGUID: vO5caSuTSMqO/HEs5wRCNg==
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 22:47:35 -0800
+X-CSE-ConnectionGUID: msl8a8PRSIuE3XNSPggCMQ==
+X-CSE-MsgGUID: VW4RaDXPSl2pinlDRr3Czw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14641607"
+   d="scan'208";a="14641623"
 Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by orviesa007.jf.intel.com with ESMTP; 06 Dec 2026 22:47:33 -0800
+  by orviesa007.jf.intel.com with ESMTP; 06 Dec 2026 22:47:34 -0800
 From: Lu Baolu <baolu.lu@linux.intel.com>
 To: Joerg Roedel <joro@8bytes.org>
 Cc: Elkin Cruz <elkin@google.com>,
@@ -67,10 +68,12 @@ Cc: Elkin Cruz <elkin@google.com>,
 	Runyu Xiao <runyu.xiao@seu.edu.cn>,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/7][PULL REQUEST] Intel IOMMU updates for v7.5
-Date: Mon,  7 Dec 2026 14:34:11 +0800
-Message-ID: <20261207063418.2193300-1-baolu.lu@linux.intel.com>
+Subject: [PATCH 1/7] iommu/vt-d: Release IRQ vector after request failure
+Date: Mon,  7 Dec 2026 14:34:12 +0800
+Message-ID: <20261207063418.2193300-2-baolu.lu@linux.intel.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207063418.2193300-1-baolu.lu@linux.intel.com>
+References: <20261207063418.2193300-1-baolu.lu@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,50 +85,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Joerg,
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
 
-The following changes are queued for v7.5-rc1. These changes fix several
-issues, including:
+When request_irq() fails, iommu->irq remains set, so later teardown
+attempts to free an IRQ that was never registered.
 
-- Free the fault IRQ vector on request failure.
-- Set up scalable-mode context entries for DMA aliases.
-- Fix PASID teardown and SVA unbind races.
-- Remove devices from the rbtree by membership.
-- Block translation before removing the IOPF reference.
-- Initialize PRQ completion before requesting the IRQ.
+Release the reserved vector and clear iommu->irq on the failure path.
 
-These patches are based on v7.4-rc6. The full series is also available
-on GitHub:
+The failure path was reproduced with an x86_64 kernel under QEMU using a
+q35 machine and an Intel IOMMU with interrupt remapping enabled. A
+test-only failure injection makes request_irq() return -EBUSY after
+dmar_alloc_hwirq() assigns a vector, then attempts to allocate the same
+vector again.
 
-https://github.com/LuBaolu/intel-iommu/commits/iommu/vt-d/next
+On the unfixed kernel, the failed request leaves iommu->irq set and the
+second allocation returns -EEXIST. With this change, iommu->irq is cleared
+and the second allocation reuses the vector. The failure is deliberately
+injected to exercise this error path and is not expected during normal
+QEMU operation.
 
-Please consider pulling this series into the iommu/vt-d branch.
+Fixes: 3460a6d9cef9 ("Intel IOMMU: DMAR fault handling support")
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
+---
+ drivers/iommu/intel/dmar.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Best regards,
-baolu
-
-Ahmed Abdelfattah (1):
-  iommu/vt-d: Set up scalable mode context entries for DMA aliases
-
-Elkin Cruz (1):
-  iommu/vt-d: Initialize prq_complete before requesting PRQ IRQ
-
-Lu Baolu (4):
-  iommu/vt-d: Set FPD when tearing down a PASID entry with fault_ignore
-  iommu/vt-d: Serialize SVA unbind teardown with intel_mm_release()
-  iommu/vt-d: Avoid relying on pci_ats_supported() for rbtree removal
-  iommu/vt-d: Block translation before removing IOPF in blocking attach
-
-Runyu Xiao (1):
-  iommu/vt-d: Release IRQ vector after request failure
-
- drivers/iommu/intel/pasid.h | 11 +++++++++++
- drivers/iommu/intel/dmar.c  |  6 +++++-
- drivers/iommu/intel/iommu.c | 16 +++++++++++++---
- drivers/iommu/intel/pasid.c | 36 ++++++++++++------------------------
- drivers/iommu/intel/prq.c   |  4 ++--
- 5 files changed, 43 insertions(+), 30 deletions(-)
-
+diff --git a/drivers/iommu/intel/dmar.c b/drivers/iommu/intel/dmar.c
+index 6377ba97a9ea..12abe7ded4f8 100644
+--- a/drivers/iommu/intel/dmar.c
++++ b/drivers/iommu/intel/dmar.c
+@@ -2148,8 +2148,12 @@ int dmar_set_interrupt(struct intel_iommu *iommu)
+ 	}
+ 
+ 	ret = request_irq(irq, dmar_fault, IRQF_NO_THREAD, iommu->name, iommu);
+-	if (ret)
++	if (ret) {
+ 		pr_err("Can't request irq\n");
++		dmar_free_hwirq(iommu->irq);
++		iommu->irq = 0;
++	}
++
+ 	return ret;
+ }
+ 
 -- 
 2.53.0
 
