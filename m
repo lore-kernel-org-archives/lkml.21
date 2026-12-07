@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796643645;
-	b=zHn85JQVspSVbOMaXjviUIHciQBHr3VbfjfBI/QWT45Ww2SxE+32vnTrTvqPWK0ASFIL
-	 sALt7uBcaLnMMvSvIjh9F2QlpmjQYXMVwiykX1L7JTMIGvVvKD+5yqYd4hy3vu+4URGbS
-	 2NkqL5Ee+3FCn2MbHJBlvUbgI28zJnHXYztGATxnL1QX7sODUWmy+1XUwUor6gV8faG5g
-	 DWh60ITO9ErYb1FxiR36k4j0dmkdqFEfyhuEWU9RlASBewKIvTjKD+eIOPqzV3tC+jpsn
-	 2fzbI4a92K+UnSVWocJid2eJtfrPv5xPuvh+pGx26xwKNh3U1jtvyR8DpM24SUNH0Tw==
+	b=vkNn/xcAN1fE9WxpmPCw10Mq+B2e6Lw8GhbjCaLUnz9397Okx5A/OZLkubxmXHPBufDm
+	 KJMkPljs2gzttEtXSz0k6C9a/tcGZknm5r2QzzR+zYHHaGE+ILVgwlWcQXPcFZPFPsPxZ
+	 yRovx48C2/XKkQRw11BUUFcmyxllOLKbR5KpC/zK2qgQCMK9/mFOW4fmvjXcpeZm82R8E
+	 h+1L0XZHX+pdF9XXHocHe3ZUvriihGvuVMOBMGaD4yWCal9YmtWV81AFBui/KV6Y+CnSa
+	 eU8kUO/mqgH114zJoQQ4dDgBN1OsKyH1Dhq9hXvuNOi367vsDZ44+LpKmCJ4pqB64Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796643645;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kgJ5Z9JskH64cCVCLXuxoMeSMwCsacbrBmkDfUKgBsM=;
-	b=OmNvTajZeI0RNTtxaSkegVQeuY66P5p98hRR886+90yEN2c9OQas4fT1HiMBApdwq80R
-	 HJrqEW9gRqKjGcbQeX9UjzWggAvN5MDBkIeyUt5hjl978VEiQTdE9TuyWpKXIpEqBfhtB
-	 b6fKZTyD6GN2XNElbGYBiLljSlvZ+oCaVkYkeFh2q7S3jvKNv5nx0eeIVVoVaVQiCbpll
-	 aLxk1oWH6WK5X+xjuUGsQMMtl6/HFkxWmhdq8Z9I1f5Y8FXzlYroWRcLCKRWBicFjmvhV
-	 BxDXP275MaxmjTjxdaVjdl4lvEURS1O0nb/1z7Wob/creLVCivUvQyWnfzVY4MNLZgg==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EJzPwA76Qx0kH4+tjAtrY+oENV8nMxWSh41UKv+s3x0=;
+	b=t8y0O27p68Ei5GLcgzr/kYlEl2dXWiEprKi17tQUlY54iipitNo1N3/n3VFcX/RzOYj/
+	 zYJkvNWIjgPc6U34n2ShHodFGVcLX5HT2tRopb/zrqaLg4gM37citjnoSBO900KkLnxwI
+	 Oln0AipB1BAic7RvoWryXJHuhtooyhF8KyutP/iDt4jsZc5xbhVTU5WI49CbImXq/tpvo
+	 Gs1ob3hsoAssjhyg6CTqLeNAV7bZXcehzu4U3D2jSTwY9aAA/C1jNXwN42md1jjptrP9o
+	 L/4yzPupGlObSiBsECPuCsWaLgqebT5ZQS3ixJNYY9KdnLhnjzLpetPpHPQ27jpIymw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ka/dciAH";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gMoC83e7;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28D6606A6B0;
-	Mon,  7 Dec 2026 11:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5027A60A3819
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5027A60A3819
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ka/dciAH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFCD51F00A07;
-	Mon,  7 Dec 2026 11:40:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643644;
-	bh=kgJ5Z9JskH64cCVCLXuxoMeSMwCsacbrBmkDfUKgBsM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ka/dciAHvX2MSs9Q92lwL7c7Pb2dIRIc0HPrAHZYUuMdvcIMJEZwPkY6QYvIebNsv
-	 CNZtY1UywVcGbeRIYmIJgkRUhuFj6YQaXFwZMi0yLdG9wg0PKFSF329yxrGL+W9OiV
-	 xbVEQ98mdKzHC1XFSZIYioeL8OrxWcqqKSVbCNxTlRzhoTcRByVTJEpnLoNxj6IP2c
-	 wy8ERhLpNIezt/4hMJJ3tZd0SpyU5QN8pIbjlQA0BMHdZiRWileXsJ5Uk4ltE+AJCT
-	 4ZTMQ+KCplm8Z1lkFWaqw1ifDt2RsxpmG7+nsKvypZj5wPRJ9vluOkUSwa4dM2eBEE
-	 +QxaKI/LVNsWA==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 29/30] MIPS: SGI-IP27: add L1 front-panel LED and display requests
-Date: Mon,  7 Dec 2026 12:39:43 +0100
-Message-ID: <584937f5d464d7d8b1830167562f89217fb0394c.1796598827.git.kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
-References: <cover.1796598827.git.kaloz@kernel.org>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gMoC83e7
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2099197f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:40:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796643644; x=1797248444; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:from:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=EJzPwA76Qx0kH4+tjAtrY+oENV8nMxWSh41UKv+s3x0=;
+        b=gMoC83e77fj8OX1gbfZMrTxQcQQQaXFUjqk8trg35j4ze6SKqJUp5Xv8wz7HMMx01i
+         VEUgJWh+jlM1VxdNi75uLzF6d69rDTacxCKgOM8egS/IGILs3cgwyVzxQGzrZDdkw1yx
+         ZjUUeKJpwjYp2+qm13X/mPU1z6cq0I4Nz70eu3HWY3kZ3OqK9ZwmVmlolY/NsniwMyVY
+         1GbpT0bBGl7vSYGewp1TGx86WR37AD3vl4NnBhqOUl/IbeKC2yrvMa5iBbNzKKYCNH8k
+         vQ6l41nxn245PEKWY58J1czhHQB2D492zJqJxbooudAXD8m/tGBVZKQXdvl2wgvlT9FH
+         dJ8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796643644; x=1797248444;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:from:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EJzPwA76Qx0kH4+tjAtrY+oENV8nMxWSh41UKv+s3x0=;
+        b=I5m61A4i7YQh3p/RK+8Ac4OPY6KFpZolfnqqZqIKGuef55hdh9Q4zseWSpU36J150W
+         /7FvIT3z1YD1WUKCcK6pnvSIvsppcycsMSrfvE3eKgwesfs8zxClhHxQPRV5xEHyZA37
+         EEk1pbzfdpfx0KaNBcrzRkd4iRmUNqgHgIEFpahO8LNW0PNrWgKBHI6xQzhqO8eNkvpt
+         GYyEFltg2GNR2BoHhvbY4afBFp+Ha0YanEpSrYZpxG59raVPP1TN+HDCaPIZyL759tAZ
+         47Zv9yDX5Mktrsun3SIQ9E5SjWRdhq+nie62rIM94kKLxHHALV8yNv9QeytglhlEPTao
+         Lp0g==
+X-Gm-Message-State: APuU4Z9F5LN1/2J3nc84lIV7ym5ofJ1eehcDQDZahAGV75cG6mawJj1B
+	WtBlNSxYblO7cl+kN8YpRCqNygfa24DEsgQ1FF0nRIXrgFjSLBdGqnyuJp7ThYabjdY=
+X-Gm-Gg: AZFdTZcwmA73mgUJQnsVscbbV5EqD2nLh+6OlV4sk/+sqQnifCAJedn3FXGHqkxYz2v
+	vDtB90/geh97WNP4YfWQbCvFLgJngy216GB61hclSoyUKnl4yNrt53c8A9mEt4/Mux15BRiVRTm
+	5hlBGYUOmPt7DWqdVLZOQ96fEGw4Lon9kG2SvB7WPPor0PbFvu6o9mjyOUVBzPwx1zFIFT9w2Nl
+	ZqtudsRGcc7WoqVIV8SxUVJz9FyvC/mukIfqHJeewVCLJMkszmPxsHffbX+cjKkScoIkEaPwNVH
+	f8KTWpNV2tEIm8JcUGIZxTQb3fUC/pyOJCz3qF5jeNcqyJDAv47fTbDiV+V6ZwcJqLK+QBgk2rs
+	eiFvCoVCK26T+3zro8NNAtcufflZWlltNiFhJRqE7w8VpJzbZ9npqS7SViDIwPcW/+PBIYokfqf
+	Kn9W3E3NI83rYW90SuU7JLx5PwcPyBdu8zqePV1/6+WJpl+G9hmBWuRMXEqxE7wiBsWJTUxkIt3
+	fOte4HPOinrkpCzOAG/htYqOnsNlOiBoBKlxiJcyTQoO2wtpD8MscVMrFYH5k5cCc6OJ6YTAmME
+	6DMyZUWl60rqgo/kaHLuq6ylTlmz1AptnoOw/IzWauWQVuVQK1wY
+X-Received: by 2002:a05:600c:8b11:b0:4bb:840c:72f2 with SMTP id 5b1f17b1804b1-4bbeb8f750amr185508065e9.25.1796643643723;
+        Mon, 07 Dec 2026 03:40:43 -0800 (PST)
+Received: from [192.168.0.20] (nborisov.ddns.nbis.net. [85.187.216.251])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm291452705e9.11.2026.12.07.03.40.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 03:40:43 -0800 (PST)
+Message-ID: <b7c1a6c6-3539-4c9c-ac18-0ac4aa71bdf8@suse.com>
+Date: Mon, 7 Dec 2026 13:40:42 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,113 +91,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] x86/entry: Implement the SafeRET fixup check more
+ compactly
+To: Ard Biesheuvel <ardb+git@google.com>, x86@kernel.org
+Cc: linux-kernel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>,
+ Borislav Petkov <bp@alien8.de>, Tom Lendacky <thomas.lendacky@amd.com>,
+ Thomas Gleixner <tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Josh Poimboeuf <jpoimboe@kernel.org>,
+ Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
+ Atish Patra <atishp@meta.com>
+References: <20261202122759.1436053-4-ardb+git@google.com>
+ <20261202122759.1436053-6-ardb+git@google.com>
+From: Nikolay Borisov <nik.borisov@suse.com>
+Content-Language: en-US
+Autocrypt: addr=nik.borisov@suse.com; keydata=
+ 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
+In-Reply-To: <20261202122759.1436053-6-ardb+git@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Add l1_set_leds(), which sets the Fuel and Tezro front-panel LEDs, and
-l1_set_display(), which writes line 2 of the Tezro's L1 display. Both
-can be called from a panic notifier.
 
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- arch/mips/include/asm/sn/l1.h | 16 ++++++++++++++
- arch/mips/sgi-ip27/ip27-l1.c  | 39 +++++++++++++++++++++++++++++++++++
- 2 files changed, 55 insertions(+)
 
-diff --git a/arch/mips/include/asm/sn/l1.h b/arch/mips/include/asm/sn/l1.h
-index 3f68ab898e2d..b3f1b7350d63 100644
---- a/arch/mips/include/asm/sn/l1.h
-+++ b/arch/mips/include/asm/sn/l1.h
-@@ -7,10 +7,26 @@
- #ifndef __ASM_SN_L1_H
- #define __ASM_SN_L1_H
- 
-+#include <linux/bits.h>
- #include <linux/types.h>
- 
-+/*
-+ * Front-panel LEDs of a Fuel or a deskside Tezro. ON and BLINK switch off
-+ * every LED outside the mask; OFF switches off only the masked ones.
-+ */
-+#define L1_LED_RED		BIT(0)
-+#define L1_LED_WHITE		BIT(1)
-+
-+#define L1_LED_ON		0
-+#define L1_LED_OFF		1
-+#define L1_LED_BLINK		2
-+
-+#define L1_DISPLAY_WIDTH	16
-+
- int l1_exec_command(const char *cmd);
- const char * const *l1_read_board_partnums(void);
- int l1_read_brick_type(void);
-+int l1_set_leds(unsigned int mask, unsigned int state);
-+int l1_set_display(const char *text);
- 
- #endif /* __ASM_SN_L1_H */
-diff --git a/arch/mips/sgi-ip27/ip27-l1.c b/arch/mips/sgi-ip27/ip27-l1.c
-index d07181b88a44..944fb6a7ac69 100644
---- a/arch/mips/sgi-ip27/ip27-l1.c
-+++ b/arch/mips/sgi-ip27/ip27-l1.c
-@@ -26,6 +26,7 @@
- #include <linux/kernel.h>
- #include <linux/errno.h>
- #include <linux/etherdevice.h>
-+#include <linux/export.h>
- #include <linux/hex.h>
- #include <linux/mutex.h>
- #include <linux/panic.h>
-@@ -83,6 +84,8 @@
- /* L1_TASK_GENERAL requests */
- #define L1_REQ_BRICK_ID		0x0003	/* rack, slot and brick type */
- #define L1_REQ_EEPROM		0x0006	/* access eeprom */
-+#define L1_REQ_DISP2		0x1005	/* write line 2 of the display */
-+#define L1_REQ_LED		0x1009	/* set the front-panel LEDs */
- 
- /* L1_REQ_EEPROM additional argument values (non C-brick component) */
- #define L1_EEP_LOGIC		0x01	/* logic board */
-@@ -507,6 +510,42 @@ int l1_exec_command(const char *cmd)
- 	return rc == 0 ? 0 : -EIO;
- }
- 
-+int l1_set_leds(unsigned int mask, unsigned int state)
-+{
-+	u32 address = L1_ADDRESS(L1_TYPE_L1,
-+				 L1_ADDRESS_LOCAL | L1_TASK_GENERAL);
-+	u8 pkt[64];		/* command and response packet buffer */
-+	int rc;
-+
-+	/* arguments: LED mask, then new state, both INT */
-+	rc = l1_transact(get_nasid(), pkt, sizeof(pkt), address, L1_REQ_LED,
-+			 NULL, NULL, 2,
-+			 L1_ARG_INT, (u32)mask, L1_ARG_INT, (u32)state);
-+
-+	return rc < 0 ? rc : 0;
-+}
-+EXPORT_SYMBOL_GPL(l1_set_leds);
-+
-+/*
-+ * Write line 2 of the display; line 1 belongs to the L1. Padding to the
-+ * full width leaves nothing of a longer earlier line behind.
-+ */
-+int l1_set_display(const char *text)
-+{
-+	u32 address = L1_ADDRESS(L1_TYPE_L1,
-+				 L1_ADDRESS_LOCAL | L1_TASK_GENERAL);
-+	char line[L1_DISPLAY_WIDTH + 1];
-+	u8 pkt[64];		/* command and response packet buffer */
-+	int rc;
-+
-+	snprintf(line, sizeof(line), "%-*s", L1_DISPLAY_WIDTH, text);
-+
-+	rc = l1_transact(get_nasid(), pkt, sizeof(pkt), address,
-+			 L1_REQ_DISP2, NULL, NULL, 1, L1_ARG_ASCII, line);
-+
-+	return rc < 0 ? rc : 0;
-+}
-+
- /* Read a component's board IA record from EEPROM. */
- static int l1_read_board_ia(nasid_t nasid, int type, unsigned int component,
- 			    u8 **ria, size_t *rialen)
--- 
-2.47.3
+On 2.12.26 г. 14:28 ч., Ard Biesheuvel wrote:
+> From: Ard Biesheuvel <ardb@kernel.org>
+> 
+> The check in __FIXUP_INTR_SAFERET() decides whether the RIP of an
+> interrupted context points into the SafeRET sequence. It does so by
+> using back to back CMP+Jcc instruction pairs, comparing the RIP in
+> memory with two 32-bit immediates that represent the start and the end
+> of the 5 byte window.
+> 
+> On Zen 3/4, this is optimal, even though the 12-byte CMP can only be
+> decoded by the first of the four decode slots, and does not combine
+> into a single macro-op with the subsequent Jcc: the first branch is
+> virtually always taken, and therefore virtually always predicted
+> correctly, and so the second CMP+Jcc pair is rarely executed.
+> 
+> On Zen 1/2, however, whether the first branch is taken or not depends on
+> whether the interrupted context lives before or after the SafeRET
+> sequence in the kernel code (i.e., in core kernel text or in a module or
+> BPF program), and so it is prone to misprediction. When it is not taken,
+> the second 12-byte CMP cannot be decoded in the same cycle as the first
+> (unless served from the op cache), as only the first decode slot can
+> handle instructions longer than 8 bytes, and it does not combine with
+> the subsequent Jcc either.
+> 
+> Finally, the 32-byte sequence (26 bytes at the NMI site) is longer than
+> necessary, resulting in needless I-cache pollution on unaffected cores.
+> 
+> Write this more succinctly, by comparing 'end - RIP' with 'end - start',
+> which yields unsigned 'below or equal' if and only if the SafeRET
+> sequence was interrupted, and where 'equal' means that RIP points to the
+> LEA itself, which the fixup relies on.
+> 
+> This needs only a single CMP+Jcc, whose outcome is the same for any RIP
+> outside of the window, so that it is always predicted correctly, and
+> which can be fused into a single macro-op. The resulting sequence
+> therefore always takes 3 macro-ops to execute: one fewer than before on
+> Zen 1/2 for RIPs in core kernel text, and one more on Zen 3/4, where it
+> makes no measurable difference (-0.1% +/- 0.3% for an exception fixed up
+> via the exception table, on a Zen 4 KVM guest using safe-RET).
+> 
+> The resulting alternative is 7 bytes shorter at the exception entry
+> sites (25 bytes instead of 32), and 4 bytes shorter at the NMI site (22
+> bytes instead of 26).
+> 
 
+
+Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
