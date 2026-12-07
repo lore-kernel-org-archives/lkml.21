@@ -1,89 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662397;
-	b=a7NAPdp3rxqF0UR9Jq+FfdwhNEinxYo7e+35n1m5p4k5vYsl1QRoXiDusRnPXINRAwkf
-	 WllgaeU7tw6Qh4HhO0kZjTLMfBO2/9sgzA6uPvm3TdaCzquSc3s8E6o7e+MPG0DWWBoD7
-	 MKzeuDAgHM1MN6ZwwuXhaGafb4PxIHHBL5Cxo3F9W0bW2wyjxt3ydkZZQKYl/ncQV3xq8
-	 KP8tir1ID8igpNnhkbC+hIospvGN8nfEM8I9Ee1MpeW8GAoZYAqzXnVicVVoqtcE5GRMF
-	 WeBYrctDJqV4RxwVQ/0BN2eJj2vOQ9mDvsiKdNI0SZe7OJAXKD3sglJC8ehzrfbiTeA==
+	t=1796662451;
+	b=1/NBThcKE6Q6lNuD6UAl8nkuggB786bPSed25WxDAbB2nvetHc586lvo59ygQ+uAER7D
+	 bgqp7+AZLXndaoawyqmdAwhJjAXDfdGSe0CzGEuab3b4lIkj4D6+339WvoFq52n6sFoPg
+	 CU+ky4i2hR7r8DtmKwI+NOaDGot+YznZlqcQlNhKHT2Pr3lwARNIMLG295sj6DldPYrwW
+	 fzDJnNy1y3vRmy0+IQVgcR699cpj3HGZOxXnDN13PoSU5yB38X4ClqW3GAzuE4WiiTet8
+	 E6/j70NqejQE6NXu5pzvfVTuMkFniuZ5eBTq3IvAIcyEaL+lcfJoSa9p1gGLrGcFA5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662397;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=kf+whrGS1OySNbZlAgVOaeIhy0JSDvx3pu2GOWHyzO0=;
-	b=2sXe6Pdd+4LSjotsizqbx1BMLx+bgke8c1xu/vezjZJeYApDGOp9FMqgx5RFrlC+giWr
-	 +MBo6KX5hRuWPwW6OYd+MjXzEUcKiaJSp68DkhnwsN7SX12uBTO2FO7/dXVc4U2niJtXU
-	 mk2TykQlfbKRGtYVSjoz0UYFIWNEtXLq7FjI0ueGOOFs8dzXkUIaI7n8zAjehYlZYf5tV
-	 VXJGMQ8P94Oc4ejVxf4A4CvrdsPsQnCLMBzcEtjYl8wOOPL6RBLxvj7tT1mi35Lws/HuF
-	 jRLFUEFFJfB3OhZO71eJMB6PqNAWtHsv4Rg9fS77nRQWztgl7oTaJ1kax17LAmL/wng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662451;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
+	b=GxxRZ5AQLEhuoZj3jb/EkQea5LyqMY00pSYrMH8NZiyuIW5PKzvgOFRXireEZEXPUqxx
+	 gSnDipVZEHd+BvXCjjfhq00MHB5KMkdVgOdiX/hewdXRb2s3deSdnDRss3TatDY9uYnUA
+	 tokjDpYW8fNtKVXOnF7ybY4bc9xUu1LkLj0E3VYAsAMPDypPnwxsCZkfv2mPcEYn3FRsQ
+	 kjg3wnwh+SCbqBL3tXmUhXB9G+rkCr0k9DOAHGYnSeA+Kc6w7VJXWU6nJZkP7DvzhYWiM
+	 w8QzuhYQ9CrftUbbCpOzhXffrddfi+j2pCb/o1D8zCgN2l9VJFd6Yr5wqvU+YUllaYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Zbnvun2S;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATcxor9l;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gAy6RAYr;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA04606A68D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FA04606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6DCC606A324
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:54:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6DCC606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Zbnvun2S
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so4523388a12.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:53:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATcxor9l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gAy6RAYr
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GVatV3645660
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 16:54:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=; b=ATcxor9lwJGwZK9J
+	2nxzcyv+dP7beJkZ4gF2Zz98Nu/g9vYL8Dh9AgkEW9yt7393XBGk/CrvZsbo4ZDZ
+	UujqqL/AsF3Trr8w2x7qdNHVDHXrm8876Une3I5hZZoK+l7ezdp7c58kHTSVe7xk
+	oRn/Wm59Rgz5uj1WrcmeYCyLo+GOWR6o4wTbIG0OMof8wt78DKswb4qFKQ2/4Lbn
+	f34kD18nBzLRT7q5FNDyHyCtgRi1dAL7cY3R3RFtTzir6oYshDZq+MtSlitRjqS1
+	S0IJSisY9/zSVumS4xnE/MNwS3CR5AXi8F+SDck6WS/K0BAPwcLjYKTJxdY1Bxl9
+	YVipTw==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduf41d2y-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:54:10 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5476f5bd009so8350541cf.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:54:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796662395; x=1797267195; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kf+whrGS1OySNbZlAgVOaeIhy0JSDvx3pu2GOWHyzO0=;
-        b=Zbnvun2SHVvm6hUqhdjr+FJBqXu/reQkqQI3yWY1Zk5qMwwU5wRuN265aJR+snm6W6
-         T4AWmQQp9ig/TO5fvNmuTHfJOGKW4/EJmUQILts1Bu8qmj7/fG4BMDaekTfWiRkGRSor
-         X3AT3GsG0b5MeAlq8jRnob8quNHmhNKzSU63/rDWALHY7EhficTrlmWwzylMoZz/o83k
-         JnZ9ncZQ93Cyt9yyOQ4sCUGppLq32UL8QbvFa9VyeB9sGpPh+3yam9AxR2Nar1DLB3yF
-         D9u3gAmU43rIFOz8iyHkOuVDzQomiQ7ljkOTc1Y7wpxumc5dXwsa66DlBjDYh2Bc6kuB
-         F3NQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662395; x=1797267195;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796662448; x=1797267248; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kf+whrGS1OySNbZlAgVOaeIhy0JSDvx3pu2GOWHyzO0=;
-        b=fJuPIiTNg0DNa9d2Q7YC0RE5sRwPJx/aVGnNDNY6fbJVbS2lVLqZt3R4GjqoVWkDXh
-         kEcft7TIjq+ccnt3AJ+D66SOqNFPOOeUnjgvaqi1DEeayPkYUNYxro7eXmeSkYFBKH0/
-         dyKhL+vP9xqQdlA5Y2V3XvgOcfNHdvJZC4qpAOrkpflJ40iswtyaaWT0eCni+HMt2YAG
-         eeAnIePMi7JNUjEeQzcSUXckpHiXpJ12z21w/39yQ3LLlWCFGjVcNwS2lHLtskDPIYOz
-         BK79w9hp1gOcFPOks6JIspDJiD5YowDfG3M2jhxaWaDlpF+ZufZDkL93HTGaBgVwU3Oo
-         +v/g==
-X-Forwarded-Encrypted: i=1; AL+hErFUoVcMjeUqApdR+T2Az9iXl858+igb8cijYRs1Xvw+ue90hHFvW9uW38BuXYHktp8HD8zZDkC3/zxGbXY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMdlpP0H0/mctJAg4pjt3f1lc9yWGyPjEJvsb/NdlLJbkulHMx
-	LWR2GMV2JoAciLMyAAOvfg0m9ZjfESzjcuCquPteon2CxppgFQJPteuTer30mujiupQ=
-X-Gm-Gg: AZFdTZfaNyfChjnOtX+lnKQhq491W45eCIWYD1I4fG24/XAqR2sJULfBQFB5EiEjMoj
-	0ODHXGngNMCz/w63QmMdj00xpOG7Uc4EaYv/CmNU1e051DV7fDsUUZOJTROq6WBsJu+uyighBVm
-	LsMbyXuPwgSEynQ2RrPo+P4BsN7FTNHFZzv/UMO1gSA3jb6kXdEcdbIxdZNw4jHU7yqSsA/6SjK
-	HrYXZ2PKMNu5R6+QkaSlwX2CjBMMfFq5PXl/Hbx15nxKEmBu85U5XJ8BIc0Bi6HqtpaSfkDkXAC
-	GTQ/ihTCukSDulPnFWEd0HptCMdjweiWSvKhc21W0r4uUgBj0K/WYPKzGP9u5tn1J++ht/RkmRd
-	144J0AD9wFKJL4fGik+aa9D7lof9px8O3tVnypZcII+O7hDx97H0OuikyITmCBM2hA693D9tDHl
-	3dWPtlqnrf2F2BpHj0/qefvxU55Yl58z3So2V5DybdyxEJ/6oBcwD7bv6K63BcWKujBJab8iJ8C
-	C8D2KnSM8FMyUbRx15KNefma9A1G5cNJW+FH+5pydKpRgZ9aQCaKLxNk5SZnUfdGGwsNfFf3+QS
-	13CnrOI2+yXLc1osl1gM9nQj8lPUCIW0CL3orX1XBeZIh/VrbbrSFsPF5VZHD/oh+tvrRWOrDWS
-	cnxbQJOGujmwItpMN+Q==
-X-Received: by 2002:a05:6402:364a:b0:6ba:eb4c:487a with SMTP id 4fb4d7f45d1cf-6bcc1644269mr6165959a12.22.1796662395099;
-        Mon, 07 Dec 2026 08:53:15 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00ed87sm3419771a12.34.2026.12.07.08.53.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:53:14 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Mon, 07 Dec 2026 16:53:06 +0000
-Subject: [PATCH v3 6/7] thermal/drivers/samsung: acpm-tmu: honour low if
- unpolled
+        bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
+        b=gAy6RAYrSUyq1BPhCaqegSAgSttD8/KQlXUTzBcDnwS6wRww1jHpNOJBbt4zpwGvl6
+         KIkHN30xPhUiQzXJtWRoIt4pbLaFwWIa+GjNyW+kdXpKwKspHyMWaj0Xwa3DXUcdjTqR
+         IYOrHSwQuwF3bD8ZaZBfK9dMg9HvoB+ea5/SfnOX3GbD+RjyaYnMSTCP3Eu+q5/TIdQH
+         c6P67VM7B6ny5aOGVSys3Bhqu6KZ74lmJNIEk07avE0gMQGasAk7JILc2jja4NYGadcP
+         Qao5oubgLncTbDANnuWt88WkaTSAEsmqnK5SSsvWtpCVzuiUeAK0+tacboPXPBn/mpsy
+         us6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662448; x=1797267248;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
+        b=q1knPsfITXwTJXVUNdV/21QUArMN6ssS4V2IuwUxtxLLD91+AXk/Ppz6vfvOKg+P5S
+         +HgsKsDgpZ2ZKrhTwEVNMRwaceZjRCYGhZptRsmbpU4tNcpDOUq2ByaDImdPTumt0sCA
+         Pqj9OVRvV1EkUTTtfTz1Wr/57QkoI5MqVqJKiV0jFH9PaRDoJcajC61cLTiy42DZAEoh
+         NdsGbr18T2uu4/iqQ/XjnpCuz3+6UWGoI4d+Jpt0O4i4kvF1byuTdx5Fu8zzBUfzlcW3
+         FlemhNFMOgvfJVygKJ03qDiaRxrKDD7ZeIRaOH1RpzLvhLmjKiUyAcDr+/N+i2aPUonE
+         YRSA==
+X-Forwarded-Encrypted: i=1; AL+hErE1/AtzNNScbxMXDHUm+qYBEg/2QRmAkPzAfvvvEkDh5DSIMTNi/UIVmw2Sl7xl10bDVTHyOVl0p4Ju7uk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aNMzk0ZZB4wfZITbaAt7StKezPWU2qK4Rj0FR7WuX+1v+BBpc
+	j868bVSdn+S4wwERSuEH22VF3uSBxok2SwHM5eg6YSXoBMQrvcbYJrLCbfeoEvPMsXb6+2G3Bac
+	2LDGVw5m/cGYAOmOL7kGRA/CkiQ7VUup7lqxH8gZTEvvL1yz/e1vrxCqIkjWVsY0tE/I=
+X-Gm-Gg: AZFdTZeUTgmDlKv9b+CeATat2CcoCacshIgeC/4MgvvJspsKf4Eua2YCLlnS6A8wsK/
+	HvASG2klHID72mnBI8PTxApTjb+bghdqT8NfeMp/IgsZSmQko1qdzwnIHsDFVF4mC/TbcV0P7Qy
+	A0BVantC2Isgs0kgRYy7nhVPuM6YdMll4xAU9LNCna1XPYUa3nL7zDmU7pyaZRguxzsPAu3Z7HK
+	gZfFPRBXWByKDxY2lSk8ItsjKQTf67aCrKtK/VZf5s8dqhtinmcXTvJwsfjXVmY8NnU49hQHJbb
+	CEwDEVsUc8AsAyC6KtiImT9Hk0FGfTXZGaNC/JTlDZ2tEaCm8bt7s8Vm74BC0q36Zl9GENst6sF
+	JRNIXPt0syF0mgilI3NDsBGA+oEbgl3GUoBCGtIXFtzajc0rFyu8x6Vuh15iltphj5c2xCA==
+X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr96206101cf.3.1796662448148;
+        Mon, 07 Dec 2026 08:54:08 -0800 (PST)
+X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr96205721cf.3.1796662447680;
+        Mon, 07 Dec 2026 08:54:07 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c526c34fe9asm387456466b.57.2026.12.07.08.54.04
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 08:54:06 -0800 (PST)
+Message-ID: <f2da193f-4dbc-4c22-964e-7855349537a3@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 17:54:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,358 +115,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-b4-acpm-tmu-irq-storm-v3-6-cf7a288d17cb@linaro.org>
-References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-In-Reply-To: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, 
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.14.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC DNM 09/15] thunderbolt: nhi: Resume the domain if the
+ NHI suspend op fails
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Andreas Noever <andreas.noever@gmail.com>,
+        Mika Westerberg <westeri@kernel.org>,
+        Yehezkel Bernat
+ <YehezkelShB@gmail.com>,
+        Mario Limonciello <mario.limonciello@amd.com>,
+        Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
+        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-9-a9b45c69cd38@oss.qualcomm.com>
+ <20261201074451.GT953667@black.igk.intel.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261201074451.GT953667@black.igk.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: kZv34RTxy_2jPkOQWbyqJUpehDneHYSi
+X-Proofpoint-GUID: kZv34RTxy_2jPkOQWbyqJUpehDneHYSi
+X-Authority-Analysis: v=2.4 cv=dJszC+Zb c=1 sm=1 tr=0 ts=6b16e4b2 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=zsFhGrHt0Tu_1ruGWhUA:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX3LA3EJZHR9r1
+ nbbm2IXuRoWVlZisMa9pQ+5uNrD775hqo6GDZGk6BVz6SUwNz53BumMg+ccCpaSg4mEV5EHUb9z
+ cR08UN438zRRB5OC2cvnHW97V1yCQKw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX0ZXRMTggWbcX
+ jNvwd7h7VJrgFBWzcnHKIn5EwfvKcejXE2qyuajf1Eg2oAdiFB/pjVq4/hcofwN5YfJUNSbdZj1
+ PhXhTD0e3hQhrWAB3ppfpK6i8Qd1f1/8NLkUnyOrGVDUnfmUZFf4+UoYS3bIRvtp8oJRsnyrbBg
+ nW9siH85g9otWNK4P84lKizOb3jdF/cuH8ndaa2Z4XHntQh7WdjIM9R5GbcATDJY84pkpGu6yVY
+ SPTC7SbMSfESqrLyId88jMb8eH5p8L6ijSWiHdFXBUP0zvisAwn8RW9GJciznmierzhgbfthtgi
+ jXW9QEttDFvgpGqikHqWTGeMlFkzrUEO7iBamDcGD/9r7ELbrmkpbQwHODbWQDWwtSIHBMKU81w
+ oeZSwrsUmawnCK5bjUatzSzdM57bFhB+pjKPeddz8hEO9Koll9lQK5IxaQVgy/ZYvnhsJuUPT4E
+ xsDvJA7r3GAvbcNFUNw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 adultscore=0 suspectscore=0 spamscore=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070057
 
-.set_trips() ignores low, so a zone that is not polled never tells the
-thermal core that it left its trip window at the lower end. With
-polling-delay = <0>, as in gs101-tmu.dtsi, a zone is only polled while
-a passive trip is crossed. A hot trip that is moved below the lowest
-passive trip via sysfs therefore stays crossed after the zone cools
-down.
+On 12/1/26 8:44 AM, Mika Westerberg wrote:
+> Hi,
+> 
+> On Tue, Nov 24, 2026 at 09:01:38PM +0100, Konrad Dybcio wrote:
+>> nhi_suspend_noirq() and nhi_runtime_suspend() suspend the domain first
+>> and then call the NHI specific suspend op. If that op fails, the error
+>> is returned with the domain still suspended. The control channel is
+>> stopped and the switches are marked as suspended, but the PM core
+> 
+> routers
+> 
+> Note once the domain sleep is started, there is no way going back until it
+> enters sleep.
+> 
+>> treats the device as active: it does not call resume_noirq for a device
+>> whose suspend_noirq failed, nor runtime_resume after a failed
+>> runtime_suspend. Nothing ever resumes the domain. Hotplug and config
+>> space accesses stop working, and the next runtime suspend attempt
+>> suspends an already suspended domain.
+>>
+>> This happens on Qualcomm USB4 routers whenever the router firmware does
+>> not acknowledge the sleep request in time. The op then returns -EBUSY
+>> with the router still up.
+> 
+> Is there a reason why the firmware does not ack it in time?
 
-FALL[0] cannot simply follow low all the time: every probe of a sensor
-group raises it on its own, while the zone reads as the hottest probe,
-so cooler probes interrupt while the zone is still above low.
+Mostly PEBKAC. I think we can drop it.
 
-Arm FALL[0] only if low >= 0 and high is at or below the lowest valid
-passive trip. While no passive trip is crossed, the lowest one caps
-high, so this covers every time the zone may not be polled. Keep
-FALL[0] parked otherwise, which leaves the behaviour under load as it
-is. In the interrupt thread, read the zone when FALL[0] is pending,
-and notify the thermal core only if the zone is at or below low or if
-the read fails.
-
-A falling comparator triggers when a probe drops below the programmed
-value, not when it reaches it (slot 1, steps of up to two codes: 0 of
-84 onto the programmed code, 74 of 74 from it or from above to below
-it). Program floor(low / 1000) + 1 °C therefore, limited to high. The
-firmware subtracts the hysteresis before it limits a threshold to its
-range ((255, 210), (150, 105) and (45, 0) all give the falling code of
-45 °C), so high == INT_MAX needs no special case.
-
-The firmware neither programs nor reports temperatures below 10 °C:
-falling thresholds of 1, 5 and 9 °C gave the same code as 10 °C on each
-probe of the big cluster, 11 and 12 °C higher codes, and with the phone
-in a freezer all three zones read 10 °C for an hour while the probe
-codes kept falling. A lower bound below 10 °C is therefore never
-reached, polled or not.
-
-The core can skip .set_trips() when a trip moves but the window stays
-the same, so reprogram from .set_trip_temp() for passive trips as
-well. A write to a passive trip via sysfs now fails if the firmware
-call fails.
-
-sensor->fall_low is protected by sensor->lock. Move enabled next to
-it, away from the comment about the thermal zone lock, which does not
-protect it.
-
-Pixel 6, hot trip moved below switch-on via sysfs, zone heated above
-the hot trip and left to cool:
-
-- Debug kernel (KASAN, lockdep), big cluster, hot trip at 71 °C,
-  three load pulses: the interrupt thread updated the zone 19 times at
-  61-65 °C (low: 65999) and 19 times at 71-75 °C, never in between,
-  and the window alternated between 65999..88000 and below 71000.
-- Non-debug kernel, earlier version of this patch with counters
-  added: the window was restored in 5 of 5 cool-downs, with the zone
-  reading one degree below FALL[0] each time (big cluster 3 times at
-  44 °C, mid cluster at 45 °C, little cluster at 40 °C), after 5, 4,
-  6, 1 and 7 FALL[0] interrupts that were dropped because the zone was
-  still above low. 8 s of load on the two Cortex-X1 cores with the
-  trips as shipped raised no FALL[0] interrupt under either governor.
-- The same module with FALL[0] left parked, hot trip of the big
-  cluster at 50 °C: the window stayed at 44999..70000 while the zone
-  cooled to 41 °C.
-- Non-debug kernel with CONFIG_THERMAL_NETLINK, user-space thresholds
-  at 42.5 and 45 °C on the big cluster, one Cortex-X1 core busy at
-  984 MHz, so that the zone levelled off at 45-46 °C, below switch-on
-  and not polled: each of 3 cool-downs reported THRESHOLD_DOWN for the
-  42.5 °C threshold. With the driver as of
-  "thermal/drivers/samsung: acpm-tmu: fix IRQ storm", none of 3 did.
-
-While the zone stays above low, a cooler probe that sits at the FALL[0]
-code keeps crossing it. In the threshold test above, this gave 12-16
-TMU interrupts per second while the zone was at 44-46 °C, nearly all
-of them dropped FALL[0] (1079 of 1090 in a run with counters added),
-each costing a temperature read. A polled zone reads its temperature
-100 times per second.
-
-Fixes: 50a2c5d4062a ("thermal/drivers/samsung: Add Exynos ACPM TMU driver GS101")
-Cc: stable@vger.kernel.org
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
- drivers/thermal/samsung/acpm-tmu.c | 127 ++++++++++++++++++++++++++-----------
- 1 file changed, 91 insertions(+), 36 deletions(-)
-
-diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung/acpm-tmu.c
-index ff7a07dbd58a..6331bec60b43 100644
---- a/drivers/thermal/samsung/acpm-tmu.c
-+++ b/drivers/thermal/samsung/acpm-tmu.c
-@@ -45,6 +45,7 @@
- /* Threshold 7 throttles the CPUs in hardware, regardless of the INTEN mask. */
- #define ACPM_TMU_HW_TRIP_THRESHOLD	7
- #define ACPM_TMU_INTPEND_RISE0		BIT(0)
-+#define ACPM_TMU_INTPEND_FALL0		BIT(16)
- 
- enum {
- 	P0_INTPEND,
-@@ -77,9 +78,11 @@ struct acpm_tmu_sensor {
- 	struct acpm_tmu_priv *priv;
- 	struct mutex lock; /* protects sensor state */
- 	enum thermal_device_mode mode;
--	/* Last requested upper bound, protected by the thermal zone lock */
--	int high;
- 	bool enabled;
-+	int fall_low; /* -INT_MAX while FALL[0] is parked */
-+	/* Last requested window, protected by the thermal zone lock */
-+	int low;
-+	int high;
- };
- 
- struct acpm_tmu_priv {
-@@ -239,7 +242,7 @@ static int acpm_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
- static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
- 				      u8 thresholds[ACPM_TMU_NUM_THRESHOLDS],
- 				      u8 hysteresis[ACPM_TMU_NUM_THRESHOLDS],
--				      u8 inten)
-+				      u8 inten, int fall_low)
- {
- 	struct acpm_tmu_priv *priv = sensor->priv;
- 	struct acpm_handle *handle = priv->handle;
-@@ -267,6 +270,8 @@ static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
- 	if (!ret)
- 		ret = ops->set_interrupt_enable(handle, mbox_chan_id,
- 						acpm_sensor_id, inten);
-+	if (!ret)
-+		sensor->fall_low = fall_low;
- 
- 	if (was_enabled) {
- 		restore_ret = acpm_tmu_op_tz_control(sensor, true);
-@@ -280,21 +285,27 @@ static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
- 	return ret;
- }
- 
--struct acpm_tmu_hot_trip {
-+struct acpm_tmu_trips {
- 	const struct thermal_trip *updated;
--	int temperature;
--	int hysteresis;
-+	int hot_temp;
-+	int hot_hyst;
-+	int passive_temp;
- };
- 
--static int acpm_tmu_get_hot_trip(struct thermal_trip *trip, void *arg)
-+static int acpm_tmu_collect_trips(struct thermal_trip *trip, void *arg)
- {
--	struct acpm_tmu_hot_trip *hot = arg;
-+	struct acpm_tmu_trips *trips = arg;
- 
--	if (trip->type == THERMAL_TRIP_HOT && trip != hot->updated &&
--	    trip->temperature != THERMAL_TEMP_INVALID &&
--	    trip->temperature < hot->temperature) {
--		hot->temperature = trip->temperature;
--		hot->hysteresis = trip->hysteresis;
-+	if (trip == trips->updated || trip->temperature == THERMAL_TEMP_INVALID)
-+		return 0;
-+
-+	if (trip->type == THERMAL_TRIP_HOT &&
-+	    trip->temperature < trips->hot_temp) {
-+		trips->hot_temp = trip->temperature;
-+		trips->hot_hyst = trip->hysteresis;
-+	} else if (trip->type == THERMAL_TRIP_PASSIVE &&
-+		   trip->temperature < trips->passive_temp) {
-+		trips->passive_temp = trip->temperature;
- 	}
- 
- 	return 0;
-@@ -305,27 +316,33 @@ static int acpm_tmu_program_thresholds(struct thermal_zone_device *tz,
- {
- 	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
- 	struct device *dev = sensor->priv->dev;
--	struct acpm_tmu_hot_trip hot = { trip, INT_MAX, 0 };
-+	struct acpm_tmu_trips trips = { trip, INT_MAX, 0, INT_MAX };
- 	u8 thresholds[ACPM_TMU_NUM_THRESHOLDS] = {};
- 	u8 hysteresis[ACPM_TMU_NUM_THRESHOLDS] = {};
--	int high = sensor->high;
-+	int low = sensor->low, high = sensor->high;
-+	int fall_low = -INT_MAX;
- 	u8 inten = 0;
- 	int ret;
- 
- 	/* Exclude the trip being updated until the proposed value is considered. */
--	for_each_thermal_trip(tz, acpm_tmu_get_hot_trip, &hot);
--	if (trip && temp != THERMAL_TEMP_INVALID && temp < hot.temperature) {
--		hot.temperature = temp;
--		hot.hysteresis = trip->hysteresis;
-+	for_each_thermal_trip(tz, acpm_tmu_collect_trips, &trips);
-+	if (trip && temp != THERMAL_TEMP_INVALID) {
-+		if (trip->type == THERMAL_TRIP_HOT && temp < trips.hot_temp) {
-+			trips.hot_temp = temp;
-+			trips.hot_hyst = trip->hysteresis;
-+		} else if (trip->type == THERMAL_TRIP_PASSIVE &&
-+			   temp < trips.passive_temp) {
-+			trips.passive_temp = temp;
-+		}
- 	}
- 
--	if (hot.temperature < INT_MAX) {
--		u8 hot_c = clamp_val(hot.temperature / MILLIDEGREE_PER_DEGREE,
-+	if (trips.hot_temp < INT_MAX) {
-+		u8 hot_c = clamp_val(trips.hot_temp / MILLIDEGREE_PER_DEGREE,
- 				     0, U8_MAX);
- 
- 		thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] = hot_c;
- 		hysteresis[ACPM_TMU_HW_TRIP_THRESHOLD] =
--			clamp_val(hot.hysteresis / MILLIDEGREE_PER_DEGREE,
-+			clamp_val(trips.hot_hyst / MILLIDEGREE_PER_DEGREE,
- 				  0, hot_c);
- 	} else {
- 		thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] = U8_MAX;
-@@ -333,17 +350,27 @@ static int acpm_tmu_program_thresholds(struct thermal_zone_device *tz,
- 
- 	/*
- 	 * ACPM enables both RISE[i] and FALL[i] per bit in inten, and probes
--	 * fire independently, so cooler probes would trigger FALL at low while
--	 * the zone is above it. Park FALL[0] at its minimum code with
--	 * hysteresis = high; cooling below low relies on polling.
-+	 * fire independently, so cooler probes trigger FALL at low while the
-+	 * zone is above it. Use FALL[0] while high is at or below the lowest
-+	 * passive trip, which covers all times the zone may not be polled.
-+	 * Otherwise park it at its minimum code with hysteresis = high.
- 	 */
--	if (high < INT_MAX) {
-+	if (low >= 0 && high <= trips.passive_temp)
-+		fall_low = low;
-+
-+	if (high < INT_MAX || fall_low > -INT_MAX) {
- 		u8 high_c = DIV_ROUND_UP(clamp(high, 0,
- 					       U8_MAX * MILLIDEGREE_PER_DEGREE),
- 					 MILLIDEGREE_PER_DEGREE);
-+		u8 fall_c = 0;
-+
-+		/* FALL triggers below its threshold: floor(low / 1000) + 1 C */
-+		if (fall_low > -INT_MAX)
-+			fall_c = min(fall_low / MILLIDEGREE_PER_DEGREE + 1,
-+				     high_c);
- 
- 		thresholds[0] = high_c;
--		hysteresis[0] = high_c;
-+		hysteresis[0] = high_c - fall_c;
- 		inten = BIT(0);
- 	}
- 
-@@ -351,7 +378,8 @@ static int acpm_tmu_program_thresholds(struct thermal_zone_device *tz,
- 	if (ret)
- 		return ret;
- 
--	ret = acpm_tmu_update_thresholds(sensor, thresholds, hysteresis, inten);
-+	ret = acpm_tmu_update_thresholds(sensor, thresholds, hysteresis, inten,
-+					 fall_low);
- 
- 	pm_runtime_put_autosuspend(dev);
- 
-@@ -362,7 +390,8 @@ static int acpm_tmu_set_trips(struct thermal_zone_device *tz, int low, int high)
- {
- 	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
- 
--	/* The core remembers high even if programming fails; low relies on polling. */
-+	/* The core remembers this window even if programming fails. */
-+	sensor->low = low;
- 	sensor->high = high;
- 
- 	return acpm_tmu_program_thresholds(tz, NULL, INT_MAX);
-@@ -371,12 +400,13 @@ static int acpm_tmu_set_trips(struct thermal_zone_device *tz, int low, int high)
- static int acpm_tmu_set_trip_temp(struct thermal_zone_device *tz,
- 				  const struct thermal_trip *trip, int temp)
- {
--	if (trip->type != THERMAL_TRIP_HOT)
-+	if (trip->type == THERMAL_TRIP_HOT) {
-+		if (temp != THERMAL_TEMP_INVALID &&
-+		    (temp < 0 || temp > U8_MAX * MILLIDEGREE_PER_DEGREE))
-+			return -EINVAL;
-+	} else if (trip->type != THERMAL_TRIP_PASSIVE) {
- 		return 0;
--
--	if (temp != THERMAL_TEMP_INVALID &&
--	    (temp < 0 || temp > U8_MAX * MILLIDEGREE_PER_DEGREE))
--		return -EINVAL;
-+	}
- 
- 	/*
- 	 * The core can skip .set_trips() when the window is unchanged and has
-@@ -452,6 +482,27 @@ static u32 acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
- 	return pending;
- }
- 
-+/*
-+ * Every probe raises FALL[0] on its own, also while the zone, which reads
-+ * as its hottest probe, is still above low.
-+ */
-+static bool acpm_tmu_below_low(struct acpm_tmu_sensor *sensor)
-+{
-+	struct acpm_tmu_priv *priv = sensor->priv;
-+	const struct acpm_tmu_ops *ops = &priv->handle->ops->tmu;
-+	int temp = 0, ret;
-+
-+	guard(mutex)(&sensor->lock);
-+
-+	if (sensor->fall_low == -INT_MAX || !sensor->enabled)
-+		return false;
-+
-+	ret = ops->read_temp(priv->handle, priv->mbox_chan_id,
-+			     sensor->group->id, &temp);
-+
-+	return ret || temp * MILLIDEGREE_PER_DEGREE <= sensor->fall_low;
-+}
-+
- static irqreturn_t acpm_tmu_thread_fn(int irq, void *id)
- {
- 	struct acpm_tmu_priv *priv = id;
-@@ -478,8 +529,10 @@ static irqreturn_t acpm_tmu_thread_fn(int irq, void *id)
- 
- 		handled = true;
- 
--		/* Ignore BIT(8) (forced enabled by firmware for slot 7) and parked FALL[0]. */
--		if (pending & ACPM_TMU_INTPEND_RISE0)
-+		/* Ignore BIT(8) (forced enabled by firmware for slot 7). */
-+		if ((pending & ACPM_TMU_INTPEND_RISE0) ||
-+		    ((pending & ACPM_TMU_INTPEND_FALL0) &&
-+		     acpm_tmu_below_low(sensor)))
- 			thermal_zone_device_update(sensor->tzd,
- 						   THERMAL_EVENT_UNSPECIFIED);
- 	}
-@@ -568,6 +621,8 @@ static int acpm_tmu_probe(struct platform_device *pdev)
- 		mutex_init(&sensor->lock);
- 		sensor->group = &data->sensor_groups[i];
- 		sensor->priv = priv;
-+		sensor->fall_low = -INT_MAX;
-+		sensor->low = -INT_MAX;
- 		sensor->high = INT_MAX;
- 
- 		tzd = devm_thermal_of_zone_register(dev, i, sensor,
-
--- 
-2.56.1.915.g69d5ec7298-goog
-
+Konrad
