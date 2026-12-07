@@ -1,63 +1,149 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.84
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665731;
-	b=hPltP5rG5BYD4eewMO0j/NpjRVxRp5JWDU3d6eafZV8TvFiQxrwgHBR5GdgOvCJ7v7Bd
-	 8p4OPqM5mQNUKdPBM16BbvXD3x7g+cihSKdSK5s5L48ra1wKe/BpQmTbvlCw5WwzGUqTv
-	 w9J8Ph+E+8ea4WMW85+c0XzBeq0Xr7Y5wvEaYEd2aJ0UIvLBK/RYnd112GpLinP+D3K4I
-	 RGc0gm8xxLvas4723Ql+17oiJSnLBFrEkFIJ3zNeiPBSQxm9CdjtwWclySh6TCLmBoeiI
-	 +aMmyYq9vMrmWD76CbLArcB3HhSo9B/F+cRBluTvtzEX1qxOe2DkQcynS0kwvfyKVEQ==
+	t=1796665739;
+	b=2ro0yivRaajiVXzh6qQpxNy9WtLlLAi0OyXxxM9rDTnfb4FSQrq4ze8124Abt6gUiuEz
+	 8JmAF9ancd3Lw338P8HeKANUTZ9O7bQfvouWBwY4QOZRj9ZXlvsZyIWrJr2Qn3ZGMhFKK
+	 3Tex23UlfdMa5yyQaWhxrvfxiut/avJhmxg1QOJd0qcM5Zlw2lJI0aveMaxCwoO5y4mYK
+	 O8cLcdQSoXWqe5PG7/B1XQevohYM2Hwi+/xe3RVIFc1uudcVcwQJjkWGKaJ3yMhKB3TFe
+	 ZdUI5FzDGOvCBBCpqQ7B5/S9xztaINCzfBjUlmVJyBFwmzUOK+a2XYIc2eQnXFSF2Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665731;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jFhcuZPQ45ue/oHu50weVkGkzK9LWBO4xT43yT/F2OI=;
-	b=KBs9uKhluD6tKpyIDXK6jmZCHwEc+UahsJMLcHnwfJrRMx2m3pEytxTqupzbtNFFEs7B
-	 UXD24pfDguCgmFZ9L1P7RnYpzR9UeaFzgPQOBQfiGwyXxmw2Ck+qFiNZk5LQ64/dBCwBs
-	 2/1uRwAB13np3IhSeN2+9Dw1zjHv4flnKJ70tL/iSTh17QXxmk2crmlLl8k1FjQc+3IAC
-	 n+tCDObk+MVo10v7pAqozJChBLCM9c7rj/voRodX6Uxjw8cmVDCHKmYBaofOHz5Y6lsu6
-	 ZcKviR9TacHe2lJ7quryjRspYHWLwhPEU1sLq3LCAjn8Ev2naX2T1BNdPFcx0ZbT/eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665739;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=;
+	b=y/tylnVigD2W8OBk5Pt17nvB32us5RbW3C6hqkRRYGm/oe74++LFWIEfzQqcV+9PXsud
+	 FZ+i58cOuuOvQex+1e+xZ5DTuWtbRddZ7QWIfZaGmGjZ3e8J8RjnLaK7Jv8l6fhQQ/YI+
+	 UFA5JVUh+ZC6itj9UdBCcFq7zmfUr7GG2NiPhZ9q+vrrkqx5F0NP2HaajAbFRsLsURilq
+	 KZqvACGGWG3J3ZNEKOvQghBU1kTLEfhtQ96U9q06PYvxodmwu8AKY3kmpON0oV0toFEIb
+	 Xiqfogh3HiN2L0mHpEHIiTQ0kmcy+/SZ3ANYuugip0nbp3Q59r204QCRklfvXBDtgKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pLAQQkMx;
-	arc=none smtp.remote-ip=91.218.175.84
-Received: from mta0.migadu.com (out-84.mta0.migadu.com [91.218.175.84])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E3zHSQPw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="W3nEz/FH";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86A5606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D86A5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1F1606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:48:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E1F1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pLAQQkMx
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZM1+Pt/bYAa2WFqu8sDRTLVpgxqsb7HVVnk+erSxFJg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796665728; v=1; x=1797270528;
- b=pLAQQkMxB/BSrtG2oIfvL+ERARAPGamJaUHwAjM3FIzdDHeh3w9OjckzLWzpoqinnsAgLGjm
- QuY0lHo2wVsNdxAN7aESpLm634cY5zijzXKZCDqJvpDxcdXAs3JltjZw8dI7hc+qkK0YwIh/fzm
- IeCY9NUrk+lNaVhEHNb5KzrA=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 78379ea89b44e87d;
-	Mon, 07 Dec 2026 17:48:48 +0000
-X-Mizu-Trace-ID: 78379ea89b44e87d
-X-Migadu-Flow: FLOW_OUT
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Will Deacon <will@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	linux-arm-kernel@lists.infradead.org
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Vladimir Murzin <vladimir.murzin@arm.com>,
-	leo.bras@arm.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] arm64: sleep: factor sleep_save_stash slot lookup into a macro
-Date: Mon,  7 Dec 2026 17:48:45 +0000
-Message-ID: <20261207174845.764184-1-bradley.morgan@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E3zHSQPw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W3nEz/FH
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GVLFu3865022
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 17:48:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=; b=E3zHSQPw7R27L1VG
+	x+++mTvNuONo012TCIMsH0OvTkh+MjSTQmFjn9qbYKcNRmDNkiSBMIHPv+qfZn6n
+	dyl+krukd7yHCaXGguWyULCzVhrOqhqKH2J6nBZM3HX7p2YjU4ocfIgIAHUBeqbu
+	0/gvAKaXgQj50Y9wpiwa2GpmiZ4O9kZO7qAaN3Gk0Jn3yMJJfD979EOwEZ8bpdV7
+	W1gbbo89FltX0OOdnqE0JChBZoG2WZqO9ICcELiQVzm/z7/SZZTJSZyv308HkxIG
+	hzBxM3NNW3TldX2bfdgB37vfRgv2wuJ8Aj57r4GwBynDwn/De5Vz9tZbInfgy0sv
+	0unScg==
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduayhva6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:48:58 +0000 (GMT)
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8633b750a18so3588a34.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:48:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796665737; x=1797270537; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=;
+        b=W3nEz/FH57Nw7JzRB1qZvzlxG8NMNCa6JpUzwa/ngx5d9pVVYi7KiASnGNbQW6KAul
+         MZmnHJe4p9T7ZSpwDnPA5ctdNcIK6qKP74WBNmqLoyB7c+tDFN7vaPIl4C6YO8LPZW5U
+         rOStz2gxsyGGhU9xjEltwBegVdAIM2oCsoZyGnFxzcpwpnpcgIX+8j1h4XidR/0EnfG8
+         GlSIin2O8soiBxe6YMy9R7FT+rYuvgo6xjvSeIa7Q8elw2pbLE8F3A06L4yzXWjs6TWr
+         J4am9NNKtgL/iGacw70dFGTCEROahKQDZO+LiTA93m4JHKjXbyb2Ac+9lj/GOA9jJFlP
+         HZmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796665737; x=1797270537;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=;
+        b=WENcIH1kXsEbTvatWK4E3H6j1fknEKPq2hhVdkYNXiSo8KJfonUihaeEZ52ovMIbK+
+         kquDQTnKW2KmBcvypGnvnM6/WzPO39y3YIwvyfpn8fpC3GT1yp1l1tFMEc6pJiMvj5e6
+         Xh5q4b5MlXRojbHSeTEMMrvcVVR/tvjRcqh/IO1ozBTqpmDxUxtHA+aqLPQCKcBJnTuS
+         GOEnHvciK80uHKBvDYJce3fwo3H/UoCUNUzWyCQkfAxIaYghv8Ox+WcWFkIvcYfKY4vR
+         IiRnqmxktEETSgHn490JvO2sb0x8Cti468mfjphAXh0wKAeV3for3b3j2d9B0TkbNnZZ
+         pSpg==
+X-Forwarded-Encrypted: i=1; AL+hErFLE3g4eb4M0vnE/Jd+gaU8iY1TetfdQytxxFId0nfrcr5K8kxw7pL4YnhSE+7mZT7i+wBafH4SuOC0Xvs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8OFCfQUNLYQ9nXpo7WRUNUDgRW9NXCgWdQ3QvmCR+GEDpQRIjE
+	5o3LsqxGqKX8HqKPUfvJ69ctTLjDywOruWw9ZAvuqWi7miT/VeY/GVWMTAdWpHxESkCLoRZZpgy
+	8ahBdNEOVwUPnDV5eLEuQtEksyxnWOiQs3hg+uxzsZ//u06ftE9MiPqgSyVQmt3UTeRU=
+X-Gm-Gg: AZFdTZdYLXx9ImiYEI6W4L9E/aJdmwhY2Ml4Fq3qw4sOYVOV9y54mRkhjGGo3esT/Jm
+	kkolEX1Zmj2Duh3KIroAC8Mm1aZKrbzfXnJG4OzPck86BWVOOmctZlHWm/w9va2pjzkfy2pq8yW
+	mkDk5IlFAv5u2jqqh36DfuSPP7nz0SJxs9A8ZcXdLgX96LjCs+w9vp/pXqshOdOA0A1qiag8Qag
+	TvflEbsYidDLe7dAChmBr7S5bKPGVa7QKIVEDmOROrdN9/cB1fYkcuhdpzeqYWOdJKwDwvgcWWa
+	QY1z64SH61Hb4remt7AqP6eHwJ/3PWUjE3UglzZ++LXcaYWHxhg9Efd+WMEC4JC7sW04TnH1Ox8
+	/0MebcpxaIMfMgqsBKbgOhXkvm52HTGToRRa17Dih3pjtFrSxH0ykZVTWFyMoXagL972R0rh0
+X-Received: by 2002:a05:6820:a297:10b0:71b:e304:1cd5 with SMTP id 006d021491bc7-71bf22e9beamr5661975eaf.88.1796665737447;
+        Mon, 07 Dec 2026 09:48:57 -0800 (PST)
+X-Received: by 2002:a05:6820:a297:10b0:71b:e304:1cd5 with SMTP id 006d021491bc7-71bf22e9beamr5661926eaf.88.1796665736869;
+        Mon, 07 Dec 2026 09:48:56 -0800 (PST)
+Received: from localhost ([50.35.35.18])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0ccbd5sm10580814eaf.5.2026.12.07.09.48.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:48:56 -0800 (PST)
+Date: Mon, 7 Dec 2026 09:48:52 -0800
+From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Marc Zyngier <maz@kernel.org>, Will Deacon
+ <will@kernel.org>,
+        James Morse <james.morse@arm.com>,
+        Oliver Upton
+ <oliver.upton@linux.dev>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        Joey Gouly <joey.gouly@arm.com>,
+        Alexandru
+ Elisei <alexandru.elisei@arm.com>,
+        Christoffer Dall
+ <christoffer.dall@arm.com>,
+        Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+        Ganapatrao Kulkarni
+ <gankulkarni@os.amperecomputing.com>,
+        Gavin Shan <gshan@redhat.com>,
+        Shanker Donthineni <sdonthineni@nvidia.com>,
+        Alper Gun
+ <alpergun@google.com>,
+        "Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+        Emi
+ Kisanuki <fj0570is@fujitsu.com>,
+        Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Kohei Enju
+ <enju.kohei@fujitsu.com>,
+        Fuad Tabba <fuad.tabba@linux.dev>
+Subject: Re: [PATCH v6 03/11] KVM: arm64: Dispatch stage-2 destruction by VM
+ flavor
+Message-ID: <20261207094852.00004788@oss.qualcomm.com>
+In-Reply-To: <20261204115725.45272-4-steven.price@arm.com>
+References: <20261204115725.45272-1-steven.price@arm.com>
+	<20261204115725.45272-4-steven.price@arm.com>
+Organization: Qualcomm
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,169 +153,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfXxQpw8FUuYBS4
+ c7tHYB9g8QtKcEfV73NIJ53GDMFDVWrpChdtYSIcHG/EGAy2RIdFzsFokoJ1mktc3wcmPNNIQ8Z
+ Gy6MirHisgLxfFwLzhZVGE54dP7dQZfA/HEP334qniq7raXyjSHpWcs9GvySAHCyGiOqZEXtTHg
+ sWGNIxOCptSn1d8+MpIiTmmUQ0wWPCbeo4pjfTlimR3RDSgYWjdN0sK5cjVJaurPloc4FCaQc3r
+ u1w2F8ebPBXTUetgyA+uiOxwoI17Q3Kb/eTV6IXoCL87uRXbBQ6G//+HfqOz6vqhyppbtZgBo3m
+ TxwOnMfxrY5PLHV+6wbZkWWHM6iv4XInMVRG7M6QqT+jlHtta7jY7qLRcN+sdNVrITUqW4RCulq
+ ARPhZ52ps32VBEltcRqTvR6aIewdgU0ULp8KJQKnvizuzluRoufXmu0gC6+t0TRMR88Z+qNkgjw
+ 46NVd36bEPNVn0GMImQ==
+X-Proofpoint-GUID: Rh3QMpHD-owiFjDTTOAy_cfu4QQ7Tzc2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfXzFpjwZGeF50G
+ 2e2lY2gzuXvt9bxPaY14hE7s+X6g5d7/3QvNRQ3XByZ1yY6ONbSZNEMrrXXrI/7qqAWKNZJcQRF
+ 7Lv+dcMS6FsumqpJgDLTkj4a5Th8VjE=
+X-Proofpoint-ORIG-GUID: Rh3QMpHD-owiFjDTTOAy_cfu4QQ7Tzc2
+X-Authority-Analysis: v=2.4 cv=HtbjiETS c=1 sm=1 tr=0 ts=6b16f18a cx=c_pps
+ a=7uPEO8VhqeOX8vTJ3z8K6Q==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=6sauSU7HKS4tPATi3bIA:9 a=CjuIK1q_8ugA:10
+ a=EXS-LbY8YePsIyqnH6vw:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
+ phishscore=0 malwarescore=0 suspectscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070060
 
-Both __cpu_suspend_enter() and _cpu_resume() open code the same
-MPIDR_EL1 hash lookup to find the current CPU's slot in
-sleep_save_stash. Factor it into a get_sleep_stash_slot
-macro.
+On Fri,  4 Dec 2026 11:57:10 +0000
+Steven Price <steven.price@arm.com> wrote:
 
-Since that macro would be the only remaining user of
-compute_mpidr_hash, inline the hash computation into
-get_sleep_stash_slot and just remove compute_mpidr_hash
-altogether.
+> Select the stage-2 destruction functions through the VM's stage-2
+> operations. This keeps the native and pKVM paths explicit and lets a
+> Realm provide its own destruction callback when Realm stage-2
+> operations are registered.
+> 
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+> Signed-off-by: Steven Price <steven.price@arm.com>
+Seems like a reasonable refactor to me.
 
-No functional change intended.
-
-Changes since v1:
-- Make get_sleep_stash_slot behave like a function: it now takes no
-  arguments, uses only fixed registers, and returns the slot address in
-  x0. (Will)
-
-Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
----
- arch/arm64/kernel/sleep.S | 108 ++++++++++++++++----------------------
- 1 file changed, 44 insertions(+), 64 deletions(-)
-
-diff --git a/arch/arm64/kernel/sleep.S b/arch/arm64/kernel/sleep.S
-index f093cdf71be11..ae728c41eb0d8 100644
---- a/arch/arm64/kernel/sleep.S
-+++ b/arch/arm64/kernel/sleep.S
-@@ -7,48 +7,48 @@
- 
- 	.text
- /*
-- * Implementation of MPIDR_EL1 hash algorithm through shifting
-+ * Compute the address of the current CPU's entry in sleep_save_stash,
-+ * i.e. &sleep_save_stash[hash(MPIDR_EL1)], where the hash is an
-+ * implementation of the MPIDR_EL1 hash algorithm through shifting
-  * and OR'ing.
-  *
-- * @dst: register containing hash result
-- * @rs0: register containing affinity level 0 bit shift
-- * @rs1: register containing affinity level 1 bit shift
-- * @rs2: register containing affinity level 2 bit shift
-- * @rs3: register containing affinity level 3 bit shift
-- * @mpidr: register containing MPIDR_EL1 value
-- * @mask: register containing MPIDR mask
-- *
-  * Pseudo C-code:
-  *
-- *u32 dst;
-+ *	u64 mpidr = MPIDR_EL1 & mpidr_hash.mask;
-+ *	u32 hash = ((mpidr & 0xff) >> mpidr_hash.shift_aff[0]) |
-+ *		   ((mpidr & 0xff00) >> mpidr_hash.shift_aff[1]) |
-+ *		   ((mpidr & 0xff0000) >> mpidr_hash.shift_aff[2]) |
-+ *		   ((mpidr & 0xff00000000) >> mpidr_hash.shift_aff[3]);
-+ *	slot = &sleep_save_stash[hash];
-+ *
-+ * Returns the slot address in x0.
-  *
-- *compute_mpidr_hash(u32 rs0, u32 rs1, u32 rs2, u32 rs3, u64 mpidr, u64 mask) {
-- *	u32 aff0, aff1, aff2, aff3;
-- *	u64 mpidr_masked = mpidr & mask;
-- *	aff0 = mpidr_masked & 0xff;
-- *	aff1 = mpidr_masked & 0xff00;
-- *	aff2 = mpidr_masked & 0xff0000;
-- *	aff3 = mpidr_masked & 0xff00000000;
-- *	dst = (aff0 >> rs0 | aff1 >> rs1 | aff2 >> rs2 | aff3 >> rs3);
-- *}
-- * Input registers: rs0, rs1, rs2, rs3, mpidr, mask
-- * Output register: dst
-- * Note: input and output registers must be disjoint register sets
--         (eg: a macro instance with mpidr = x1 and dst = x1 is invalid)
-+ * Clobbers: x0 - x7
-  */
--	.macro compute_mpidr_hash dst, rs0, rs1, rs2, rs3, mpidr, mask
--	and	\mpidr, \mpidr, \mask		// mask out MPIDR bits
--	and	\dst, \mpidr, #0xff		// mask=aff0
--	lsr	\dst ,\dst, \rs0		// dst=aff0>>rs0
--	and	\mask, \mpidr, #0xff00		// mask = aff1
--	lsr	\mask ,\mask, \rs1
--	orr	\dst, \dst, \mask		// dst|=(aff1>>rs1)
--	and	\mask, \mpidr, #0xff0000	// mask = aff2
--	lsr	\mask ,\mask, \rs2
--	orr	\dst, \dst, \mask		// dst|=(aff2>>rs2)
--	and	\mask, \mpidr, #0xff00000000	// mask = aff3
--	lsr	\mask ,\mask, \rs3
--	orr	\dst, \dst, \mask		// dst|=(aff3>>rs3)
-+	.macro get_sleep_stash_slot
-+	mrs	x1, mpidr_el1
-+	adr_l	x2, mpidr_hash
-+	ldr	x3, [x2, #MPIDR_HASH_MASK]
-+	/*
-+	 * Following code relies on the struct mpidr_hash
-+	 * members size.
-+	 */
-+	ldp	w4, w5, [x2, #MPIDR_HASH_SHIFTS]
-+	ldp	w6, w7, [x2, #(MPIDR_HASH_SHIFTS + 8)]
-+	and	x1, x1, x3			// mask out MPIDR bits
-+	and	x0, x1, #0xff			// aff0
-+	lsr	x0, x0, x4			// hash = aff0 >> shift_aff[0]
-+	and	x3, x1, #0xff00			// aff1
-+	lsr	x3, x3, x5
-+	orr	x0, x0, x3			// hash |= aff1 >> shift_aff[1]
-+	and	x3, x1, #0xff0000		// aff2
-+	lsr	x3, x3, x6
-+	orr	x0, x0, x3			// hash |= aff2 >> shift_aff[2]
-+	and	x3, x1, #0xff00000000		// aff3
-+	lsr	x3, x3, x7
-+	orr	x0, x0, x3			// hash |= aff3 >> shift_aff[3]
-+	ldr_l	x1, sleep_save_stash
-+	add	x0, x1, x0, lsl #3		// x0 = &sleep_save_stash[hash]
- 	.endm
- /*
-  * Save CPU state in the provided sleep_stack_data area, and publish its
-@@ -74,22 +74,11 @@ SYM_FUNC_START(__cpu_suspend_enter)
- 	mov	x2, sp
- 	str	x2, [x0, #SLEEP_STACK_DATA_SYSTEM_REGS + CPU_CTX_SP]
- 
--	/* find the mpidr_hash */
--	ldr_l	x1, sleep_save_stash
--	mrs	x7, mpidr_el1
--	adr_l	x9, mpidr_hash
--	ldr	x10, [x9, #MPIDR_HASH_MASK]
--	/*
--	 * Following code relies on the struct mpidr_hash
--	 * members size.
--	 */
--	ldp	w3, w4, [x9, #MPIDR_HASH_SHIFTS]
--	ldp	w5, w6, [x9, #(MPIDR_HASH_SHIFTS + 8)]
--	compute_mpidr_hash x8, x3, x4, x5, x6, x7, x10
--	add	x1, x1, x8, lsl #3
--
--	str	x0, [x1]
--	add	x0, x0, #SLEEP_STACK_DATA_SYSTEM_REGS
-+	/* publish this CPU's sleep_stack_data area in its stash slot */
-+	mov	x9, x0
-+	get_sleep_stash_slot
-+	str	x9, [x0]
-+	add	x0, x9, #SLEEP_STACK_DATA_SYSTEM_REGS
- 	stp	x29, lr, [sp, #-16]!
- 	bl	cpu_do_suspend
- 	ldp	x29, lr, [sp], #16
-@@ -117,18 +106,9 @@ SYM_FUNC_START(_cpu_resume)
- 	mov	x0, x19
- 	bl	finalise_el2
- 
--	mrs	x1, mpidr_el1
--	adr_l	x8, mpidr_hash		// x8 = struct mpidr_hash virt address
--
--	/* retrieve mpidr_hash members to compute the hash */
--	ldr	x2, [x8, #MPIDR_HASH_MASK]
--	ldp	w3, w4, [x8, #MPIDR_HASH_SHIFTS]
--	ldp	w5, w6, [x8, #(MPIDR_HASH_SHIFTS + 8)]
--	compute_mpidr_hash x7, x3, x4, x5, x6, x1, x2
--
--	/* x7 contains hash index, let's use it to grab context pointer */
--	ldr_l	x0, sleep_save_stash
--	ldr	x0, [x0, x7, lsl #3]
-+	/* retrieve this CPU's context pointer from its stash slot */
-+	get_sleep_stash_slot
-+	ldr	x0, [x0]
- 	add	x29, x0, #SLEEP_STACK_DATA_CALLEE_REGS
- 	add	x0, x0, #SLEEP_STACK_DATA_SYSTEM_REGS
- 	/* load sp from context */
--- 
-2.53.0
-
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
