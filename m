@@ -1,81 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673444;
-	b=PYWSoLAEagsP/yUR7Ys7RKR8QwhKuVGhgJZZ967pte6DSz93YehrV6e3cXYQbGYr2nj8
-	 SLzZZOK+BiH8zanr651ziUMikdXQ5vWMDlFGlF0snCPDPFF9FG5lZfiwyIfCvjZWPb+m0
-	 b5ZWiRyU23W8brbbopdTUKl0RIMZQrTgTaQWIicKb+SDykaF3Mdo4ODQkQBpPCdXDLBov
-	 8ksXnPAqyteTfbmoJ2mgsur+1BACMKj/hF4W1KXsF076MnXTf9PWBi5ojpoTevNABZ/FM
-	 vkv1az/9TALBVsRUz9Y3QItriKMI/y6m6mF8RKLFlJp11iTzBPOoZpbUGXehHW+calg==
+	t=1796673455;
+	b=jXXuqgLQD6JOg86s6COsYLZJX9lJJUnyn3oRJXB0HMJ7jBq3Zt1IxHGoi83ZFq2vfGff
+	 SitGkmJd1GTO5Mb1ZqnUwlHzWxIbTuyPSQAHQ9NkC8dfsbygPVHIp2tLohJImt2Kce6Fj
+	 4M+khpjKLxZN3shL9CGZdun8j4FnX43v02vVyFsQOjQi7i98bUzpSh3YtXaWTBM5iHWV9
+	 NrQiMvG9l55W0cyHq4CKVbR78ydXfHlRK2SUsitkLlXQ4Idife6qngcOZSGXwKOaTvVe6
+	 no3DHrDS25XUsvQWCeFcj19r2C/SilR5RnFzQNULQCrhDqd9zAL2cjVN3jlL6kb/v0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673444;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=KZE96/sK8E9MBypDFA0OYluqQAqh/8RLe1p19tN0xyg=;
-	b=psPkHOXMuxuo1hEYK6LerAQz8rpzUM64X0TBBtqv8AQyKp2o5I33+zBPXQA4EzxGeoj5
-	 jBRLf9oV2ZYmcK+xavL4tE5ygBijNGQCoK/7qBPLOGHyTPEZU+Hntvpmg+BEn//DKE/AN
-	 bkm9cKhX3b/ZphnDR2XWmLYiMnd44KyhzgDeqIvS8I7lpUVaEFTnA0JfwdS3lOG887f6V
-	 tQ0ftcsVwbAlJgcqk0xeWq8PNnyJjT5c54xv2/Cy6PKkq5ibwq4vCcZpgaA2r5/4Q9o1+
-	 P7fM9CKBt5YjzEBV6KU1/96jIgp5XjqHtZS50zl1QrwPX23aTGfb6Ul1MP3Ks90N84Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673455;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Y+3S5vgyZi/LQwUX5Oubz+Fb77cTAd7cidBNP3L6a0c=;
+	b=5K2pRQjB43Ca1QIGiVthHPCutNhQuDD8VjZcv0jEo8gifyz25Z3C1zgx5zwJrBrAQg+9
+	 ZKU4XNCoPI4Ew4oD92l4nabWN4tHLVAd54hnsj1CJ8O0LhtdpLF1pO+zLtG3Io2k+nsMI
+	 TY3qQ4iNNlcMY5Ej52YI7aa23ilDjHI9OJnwNjzBfdibD0hYyhmMP85VsYrauYvQbI7qA
+	 rQaU2JezmPv30dXQdZKLjfkBBPuSaVsYMGbHoQLFjY0UnK3lYNhwb/vLvU0IoJfYm5Rk3
+	 g4/8yTHrYNAyv86Bs6iCLUqMraKbLYgcbzd/YDl0uLrxtz3R05Uu/JaMWDim0V3Zxvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Zp3qz8AS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BNEBMmma;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzkR91yk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743AD606A32D;
-	Mon,  7 Dec 2026 19:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 743AD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274A2606A335;
+	Mon,  7 Dec 2026 19:57:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Zp3qz8AS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BNEBMmma
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796673441;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KZE96/sK8E9MBypDFA0OYluqQAqh/8RLe1p19tN0xyg=;
-	b=Zp3qz8ASzc6J3jnFuZTKF50C8yZI6W1iJjg6Fw1K0/S6gY0UmAER24QQf7R7GgQRMv66pB
-	QP1PWM8jaj8Xyzifwg68A973RxyErqmdi9yutz4kU5ehQ7cMFK3kgeOy79zmFGwfQ7USBH
-	NNkLJ1phbOPwmNxehFa9v8QNhsGzaHb1RYYMuh7Blwco0uCeEpaREU/wyRAstr3yDjdl17
-	S6ZOIx7BARJJZimB0Z8gkPhiH/2O+lWZ+R3dZIwSx6YTwO7ES2VcXUavipMC7gMZe2A4X/
-	aSnmuaEPXJsIiazSwGcgjgiPaQGkAj5QHR4tudprHCsFNtuaLmTuNXlwtEYTEA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796673441;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KZE96/sK8E9MBypDFA0OYluqQAqh/8RLe1p19tN0xyg=;
-	b=BNEBMmmaNAW+6joVgR79tZmyMDGbsSOe8qlrQ9Y+gwlXCn9s3o5DMjAgT0AYHk3MWNgmOo
-	QFfuoCkP8kXe4HAw==
-To: Gabriele Monaco <gmonaco@redhat.com>, Alexei Starovoitov
- <alexei.starovoitov@gmail.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, Steven Rostedt
- <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Wen Yang <wen.yang@linux.dev>, Tobias Schaffner
- <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>, Peter
- Zijlstra <peterz@infradead.org>, John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-In-Reply-To: <6c37d10c13281d6d2bee7480500ebb54d7e14389.camel@redhat.com>
-References: <20261126130004.127155-1-gmonaco@redhat.com>
- <20261126130004.127155-6-gmonaco@redhat.com>
- <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
- <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
- <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
- <08aa4bd5bbe71cd546f17fa9240154d7de32966f.camel@redhat.com>
- <DN9PPGBRV63F.21DUTL1IQVKIV@gmail.com>
- <7d3ff99e29991dadc6630acfb2dfef867334c66d.camel@redhat.com>
- <875wx6yyz2.fsf@yellow.woof>
- <6c37d10c13281d6d2bee7480500ebb54d7e14389.camel@redhat.com>
-Date: Mon, 07 Dec 2026 20:57:19 +0100
-Message-ID: <87mrqguan4.fsf@yellow.woof>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzkR91yk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C42D1F0093B;
+	Mon,  7 Dec 2026 19:57:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673454;
+	bh=Y+3S5vgyZi/LQwUX5Oubz+Fb77cTAd7cidBNP3L6a0c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bzkR91ykSAJsbnBl4KqumaiXfWYVGSrR/TjTJ9ezQ3/5oXmxe4hpvsI/owA/THDBf
+	 VNyZT6ciG1g3XMj1u4iY3VH8scstXflKJvMgRCThYG5TLCdDzV0FX+QK/jIHDh7ZNX
+	 BP5GSbddhmzxDhs9ZsF34ao1Zhg8rJWwWFnUhkaSvU6D3gzNqfO8j2icnwvYW4dy37
+	 2hyiNEgxFGJpr3pRVYT9f/Q/zXta4cr2hywKv31TKGtUk0nHraxeWwILyEqkCqfMSl
+	 g8xsXCBxijWOdSijbsBRSWl9jZSTcgTOvBkrcR6Dhs7SWLgNhvWLEXVa+0GJVwW0xa
+	 E3opD4Z05Shww==
+Date: Mon, 7 Dec 2026 19:57:31 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] dt-bindings: power: supply: battery: Add a
+ charging temperature range
+Message-ID: <20261207-remake-retold-4851a17e16bd@spud>
+References: <20261207-battery-charge-temp-range-v2-0-63894c48af54@flipper.net>
+ <20261207-battery-charge-temp-range-v2-1-63894c48af54@flipper.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,25 +60,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="sbUue8qqp9OzbOyw"
+Content-Disposition: inline
+In-Reply-To: <20261207-battery-charge-temp-range-v2-1-63894c48af54@flipper.net>
 
-Gabriele Monaco <gmonaco@redhat.com> writes:
-> What other types of model not fitting this pattern do you have in mind?
+--sbUue8qqp9OzbOyw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Nothing concrete yet. I have been having an eye on property
-specification language for quite a while, but I haven't looked deep into it.
+On Mon, Dec 07, 2026 at 01:24:45PM +0400, Alexey Charkov wrote:
+> Describe batteries rated for separate charging and discharging
+> temperature ranges, such as 0-45C for charging and -20-60C for
+> discharging, often with a reduced charge current near the ends of the
+> charging range: operating-range-celsius holds a single range, and
+> existing users read it both as the limit for any use of the battery and
+> as the limit for charging.
+>=20
+> Add charge-range-celsius for the charging range, falling back to
+> operating-range-celsius when absent, and state that
+> operating-range-celsius covers discharging. Add the charge current and
+> voltage to use between alert-celsius and the charging range limits, to
+> describe a reduced charge rate near those limits and none beyond them.
+>=20
+> A missing half of an alert charge current and voltage pair falls back to
+> the matching constant-charge-* setting. alert-celsius is expected to fully
+> fall inside charge-range-celsius, but when it does not,
+> charge-range-celsius takes precedence to ensure no charge occurs outside
+> the allowed range.
+>=20
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> ---
 
-I just wanted to raise the point that we should keep potential future
-monitor types into consideration.
+binding wise this seems okay, whether it makes sense in general I shall
+leave up to the power folks...
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-> The error tracepoints are still fundamentally different though, so we may need
-> to have separate tracepoints per class anyway.
+Conor.
 
-I am not a huge fan of that. Suppose we have some scheduler monitors,
-some written using DA while others using LTL. It would be unfortunate to
-separate them due to their internal implementation details.
+>  .../devicetree/bindings/power/supply/battery.yaml  | 44 ++++++++++++++++=
++++++-
+>  1 file changed, 42 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/power/supply/battery.yaml =
+b/Documentation/devicetree/bindings/power/supply/battery.yaml
+> index 9575ee1491bb..6c034609621f 100644
+> --- a/Documentation/devicetree/bindings/power/supply/battery.yaml
+> +++ b/Documentation/devicetree/bindings/power/supply/battery.yaml
+> @@ -111,11 +111,20 @@ properties:
+>        for each of the battery capacity lookup table.
+> =20
+>    operating-range-celsius:
+> -    description: operating temperature range of a battery
+> +    description: operating temperature range of a battery, in which it c=
+an be
+> +      discharged. Charging may be further restricted by charge-range-cel=
+sius.
+>      items:
+>        - description: minimum temperature at which battery can operate
+>        - description: maximum temperature at which battery can operate
+> =20
+> +  charge-range-celsius:
+> +    description: temperature range in which the battery can be charged, =
+within
+> +      operating-range-celsius. If absent, the battery can be charged in =
+all of
+> +      operating-range-celsius. Outside this range the battery is not cha=
+rged.
+> +    items:
+> +      - description: minimum temperature at which battery can be charged
+> +      - description: maximum temperature at which battery can be charged
+> +
+>    ambient-celsius:
+>      description: safe range of ambient temperature
+>      items:
+> @@ -123,11 +132,39 @@ properties:
+>        - description: alert when ambient temperature is higher than this =
+value
+> =20
+>    alert-celsius:
+> -    description: safe range of battery temperature
+> +    description: safe range of battery temperature. Where a limit of this
+> +      range lies within charge-range-celsius, the battery is charged
+> +      between the two limits with the alert-low-temp-charge-* or
+> +      alert-high-temp-charge-* settings. Each of those that is absent fa=
+lls
+> +      back to the corresponding constant-charge-* setting.
+>      items:
+>        - description: alert when battery temperature is lower than this v=
+alue
+>        - description: alert when battery temperature is higher than this =
+value
+> =20
+> +  alert-low-temp-charge-current-microamp:
+> +    description: charge current in place of
+> +      constant-charge-current-max-microamp, while the battery temperatur=
+e is
+> +      between the lower limits of charge-range-celsius and alert-celsius
+> +    minimum: 1
+> +
+> +  alert-low-temp-charge-voltage-microvolt:
+> +    description: charge voltage in place of
+> +      constant-charge-voltage-max-microvolt, while the battery temperatu=
+re is
+> +      between the lower limits of charge-range-celsius and alert-celsius
+> +    minimum: 1
+> +
+> +  alert-high-temp-charge-current-microamp:
+> +    description: charge current in place of
+> +      constant-charge-current-max-microamp, while the battery temperatur=
+e is
+> +      between the upper limits of alert-celsius and charge-range-celsius
+> +    minimum: 1
+> +
+> +  alert-high-temp-charge-voltage-microvolt:
+> +    description: charge voltage in place of
+> +      constant-charge-voltage-max-microvolt, while the battery temperatu=
+re is
+> +      between the upper limits of alert-celsius and charge-range-celsius
+> +    minimum: 1
+> +
+>    # The volt-drop* -properties describe voltage-drop for a battery, desc=
+ribed
+>    # as VDROP in:
+>    # https://patentimages.storage.googleapis.com/6c/f5/17/c1d901c220f6a9/=
+US20150032394A1.pdf
+> @@ -200,8 +237,11 @@ examples:
+>          ocv-capacity-table-2 =3D <4250000 100>, <4200000 95>, <4185000 9=
+0>;
+>          resistance-temp-table =3D <20 100>, <10 90>, <0 80>, <(-10) 60>;
+>          operating-range-celsius =3D <(-30) 50>;
+> +        charge-range-celsius =3D <0 45>;
+>          ambient-celsius =3D <(-5) 50>;
+>          alert-celsius =3D <0 40>;
+> +        alert-high-temp-charge-current-microamp =3D <450000>;
+> +        alert-high-temp-charge-voltage-microvolt =3D <4100000>;
+>        };
+> =20
+>        charger@11 {
+>=20
+> --=20
+> 2.56.1
+>=20
 
-But I don't have anything much better than that to propose :/ I will
-yell if I come up with anything.
+--sbUue8qqp9OzbOyw
+Content-Type: application/pgp-signature; name=signature.asc
 
-Nam
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcPqgAKCRB4tDGHoIJi
+0lveAQDBcT2vtsY+TiYwuPPUOKohULtGOacERhubvfuAoISjsAD+JGggtddykJBP
+QGchc+7ycPaFwtd1BXm9cGAJ8AE5KA0=
+=XH2r
+-----END PGP SIGNATURE-----
+
+--sbUue8qqp9OzbOyw--
