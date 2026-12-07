@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.42.122
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.137
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796617417;
-	b=vK1ghinIlETiQbiPVMQx/ZbagObjSEb1qr4ImBnA4E1s446vzB39QmHyhPv0OAHzeZ6U
-	 QqjWSNPCxLywksBob21MvVvhJvDCftoKkxD5tCrjBkid80Agfn9PPqr79Wak5lmH61mio
-	 1z4sEs8aIyyCsrOaksAi8gdv32Ri1MLyB37g4Efp5emfOle/yO3kCoHJiXOTksnoKHwtp
-	 BaO41WaFrejsHIYZNUMeeNiUrfa/tNp5u1qU0y3fGuGBPTddelyXSeLX61i4oPIv3h0w3
-	 IHylubTu1lttf6R4XumQ6PC3VhDvXGQgEHZRDiFjI/JoYQc7ThnxqnzXxtu0Z1gIrBg==
+	t=1796617420;
+	b=puFTHOic/r5R/h2WpqW6RUP0CkQ9e2KyUaoxDs1Co7W/nMkx9d+FIagByUBzLBDFlZ8m
+	 p9Qmk8XZhym0vl/xxDDNBK8qDjoC2s9WKDmrcHF5ploHB8L8iAve9x93FCu8qLy1mD6Qn
+	 dK1HyegnFKKPjz3XUx8lclbsBdZ68tTDE6lz8YOkA3JxjelJbJaXqIxS+8Aaa4DC9T8Dw
+	 R53DCgtcXU1EXFpaqRydWZbUURwxuRYUh6iUs0FDgSt4mgkHe2d/NCT/UoTtf75B5XRGQ
+	 MEfgv6bcGwNdDL3rRbPaeH3hfVNQCOzuSNe8TDKMftXmg3sCLup/vyp6mjFClzRukmw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617420;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lOTz/G8BLYMkqvs2b42Vr9CsIxsZUJQ/5PCkTusLekQ=;
-	b=CJiDm3kYgv+PdldLTobvN56/ZjeIbBUfS0ihtozA1BqYViySuuuarDBrTNO1jOpXLGv9
-	 Wf4/f3aJAmT87WOKBw1fMjDVSDcNCBoYsdErXgT5Aya6kZZcPS5WQImIxu+hqXKtdfAEk
-	 PBZpY/8q5WFcT9LwStbUfF6JE80NMrmWbUKTRegbPUZBGxf0jURBm2HkHBZtZ+mDAaUtH
-	 MSlWLeKWqYmz39ual0665gVWknKV+bScGqIuQChkb8xssHFhuYaidXCDWg/GAo043HAYt
-	 nmLLnSFMFWLaHGyPTg2meR9a8m8LGepwHlrHQvWoEzZY82R/Wm3zLj7hvsJVJiixAww==
+	bh=W3xEcSpUjXohaW7w4jQvkJmaLLgudxmsNxv8IGpg3bs=;
+	b=K6bc3SLQUy1xpDFoVwtu431XcNeLDShJV0e6PGOzKVI4qFdV9gtKOJLinADrxjkEFTke
+	 pQBkfnFnoisDWgdl4VGjZ8Yx5irGZgNtD/KxGO2zkk6Ub19+EcSJBqn8O9Zl/Orcxb2XI
+	 hOS8/hfKdaNqetrBvdcvxx0rxQVr9MC2lcovOzKJwTc2ctQEvEeTs48ojnlm0vHSO6hu2
+	 lkJijhOFG3LZDfYsL6zyjR1rpDSGGdQV2sAz/AXRD1xXsngxacsXBU9LWeTjwP7gurQCN
+	 MoiB2zS8IMaJtbwClcLJxL1QuADcjTo2ugh5fEAdHUf4kpLDn9BpQ/qFTC9jfDueDCw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chipsnmedia.com;
 	spf=fail smtp.mailfrom=chipsnmedia.com;
-	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=gFq0ytPI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.42.122
-Received: from SLXP216CU001.outbound.protection.outlook.com (mail-koreacentralazon11021122.outbound.protection.outlook.com [40.107.42.122])
+	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=vWdj7B1c;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.137
+Received: from SEVP216CU002.outbound.protection.outlook.com (mail-koreacentralazon11022137.outbound.protection.outlook.com [40.107.43.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 298E1606A31D;
-	Mon,  7 Dec 2026 04:23:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 298E1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE775606A68E;
+	Mon,  7 Dec 2026 04:23:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE775606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=gFq0ytPI
+	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=vWdj7B1c
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ssocir2pcOCP0efGsKJEo92A3toxeOKYtR1s2ymyxixPT1MDNBbDjW6+DL19+AGdnTl2l2nT0hI/fDqLtZFItTUivRyAb+qCJpnmQNNb+Dz44wRxUPxWUyGL8CYO7Wx5Qnns3bdEGQ4jGHhlEI43hZPMYJTOqmrbPE32/hz8mclskBCINDYKqlf1e0rfefsagAPL10Yr8mhiHUUDidHXbHBw20TYBRws9qKlVDwBqrsanQCVxRnDyrTpwXZnUcEiIFcp/kQ7ziD/n2IWedsS8rNb6Orz0DyOVdOmSAiKfE7e9w2DyVu0ufkZoyy7tn3GWhvMuxnhS4Quc0oqizyqkA==
+ b=xxYVulnMHCDYo7SAu0FO2XsEjcnxhzsfc399lD4dLgAnu/Pz9bStTOu04hEQtm/J2US4q3SXTMjBM+NgjdJbaNsJ/HCbtMVRCOQK4ZgkAPeDedb8d83xlfv0mzf/kPHK/TSWS1lq9IOQahfvdl9yqb9tCaVLZflTx8BynsShCh9h4o+VmNjNxFqVL/z+YoSfU4LAF2Szmz6f1utK55bBIk+Kjdil/QiukQUk0bjZJviP3tT9PUGHOV2BhTnnOYvZhu+xuTuI2aZJalGEuD9p/Gm+JhzXIscSI6F+6Tse+GYOLdw0cY6Dwr+XZ4vUVx4lXMFq/w6lykO3QUQGboXGmQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lOTz/G8BLYMkqvs2b42Vr9CsIxsZUJQ/5PCkTusLekQ=;
- b=aHWAIgzidVqjXSkcwbbPqJsz4E1XPNxNDs44oJD7uxMs14pmv8inUj5M+CYzkEYn44hIUqvzkM9rdgfvzTwW5UfQtOT/N+xk56ofceVk4V+ev+rdM0UxbyJLvtR0YC3GQkxWl/eCM9+hTHIfC2fOXETWeLaS7BzBSsM6yk2BntWky16ZJTuVVL6wgjMG5SknAVJ50k70+N/8hYZwXWBzVbdMjjB8Ybx/a6u/m5eJHdmQO0VKRYzcrFBMKISC+mid0VZffM8wKZQsPeq5OWiQ/8m4Y+6TzUj6e2c4Hk003iEaGIY8JGM8kZs6PTwV+ZPdtsJ/v7n0QniA9lZQf5IG4Q==
+ bh=W3xEcSpUjXohaW7w4jQvkJmaLLgudxmsNxv8IGpg3bs=;
+ b=tLAM0KhJ00SiOZPlF4iiMidvn8j6POvl84WPVcE2ReYTDfBPGayXK+mREgYUn4JLBsQORgh4bNSlzRLC4fVenIJldQOcZG6/oyFukJXIkX4LwKf0FblbtNfLnKeEMyLvF29g3+4VXThtBYXR6vH7vyW9qxKWSKooGhRamckgt4J+58UdiyRepHSM3LJrQxKRmqNzuQbpIGuogx3jKYPK6372Jo/gJZ2zAuzGL4waNCIQMgIlZGAp/9M6zA20+imNJXq88K/OmBsqUdE4FxuUU7gM9HBqAxGCxqkh/K4SJmprA1M8+fLUlPXcSdcRxtwfKwa4t4de0is0iaXgqZnhgA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=chipsnmedia.com; dmarc=pass action=none
  header.from=chipsnmedia.com; dkim=pass header.d=chipsnmedia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chipsnmedia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lOTz/G8BLYMkqvs2b42Vr9CsIxsZUJQ/5PCkTusLekQ=;
- b=gFq0ytPIHrpmIeiYAe6U4vbCgwsuTHd34Z7dGR27SORFTufMQcaiKkf7rZ6LDhfdoYRht74thVHS0VPIP7jittBM8SJ8Ms/jxmp6OYMf9kXrpJkgOklqC2Gmj86J0vz1uyGvyPUx60SA74tD+QMlFP+AZbvKvf+DglhgI9Al0GYT3Zvv/LDXdwDmNAWKTpqHIds5HtwMkh1ZfoitrS+/GJWqsuVg1y64mqhOsW1eGDN/ScA4cjKsMFekCvazxalukWYyS93tT81OboL02GipAyYEmzR1AnDWLR8YesFJNUyC8/hascHC57bMLjQeZpeMOjZ5pVUWKExceufVtTEyhQ==
+ bh=W3xEcSpUjXohaW7w4jQvkJmaLLgudxmsNxv8IGpg3bs=;
+ b=vWdj7B1cyzuQXYBmfmXNyyWIausZ5kKn6eJ84ZP+qQnXCyxZlOqbNUlmFUcBGsBbHdjdoZyImS5XvUAI9yTDKysDILLmupnhYU4d6BrjzQ4QKEFQgsevANKPPootpD75QPL7odrYn2WhAX9AgYH7mItMT01+mllNkeHXog1je2k8NKWmgVhQBKMCR5V02L73uJopXbtNnyVQAltKAxc6FTvAnZpmOYoVYVzI0lZY5KJaYN9It9JG+pm1WODBlKcGvhmmWF64IZtSQgn+ciJfEcNhLoCvUDv1rEuIgvLTLcjf1xqBaGEsRhhzbAGxa2/azpT/G8vjpliTYuUTxobIVg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=chipsnmedia.com;
 Received: from SLXP216MB1148.KORP216.PROD.OUTLOOK.COM (2603:1096:101:f::14) by
- SEWP216MB2978.KORP216.PROD.OUTLOOK.COM (2603:1096:101:29a::14) with Microsoft
+ PU4P216MB1291.KORP216.PROD.OUTLOOK.COM (2603:1096:301:a2::14) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Mon, 7 Dec 2026 04:23:33 +0000
+ 15.21.688.15; Mon, 7 Dec 2026 04:23:36 +0000
 Received: from SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
  ([fe80::8f6c:834c:6cef:7be]) by SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
  ([fe80::8f6c:834c:6cef:7be%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 04:23:33 +0000
+ 04:23:36 +0000
 From: "Jackson.lee" <jackson.lee@chipsnmedia.com>
 To: mchehab@kernel.org,
 	hverkuil-cisco@xs4all.nl,
@@ -84,9 +84,9 @@ Cc: linux-media@vger.kernel.org,
 	hverkuil@xs4all.nl,
 	nas.chung@chipsnmedia.com,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/9] media: chips-media: wave5: Ensure Atomic Access to src_buf list
-Date: Mon,  7 Dec 2026 13:23:15 +0900
-Message-Id: <20261207042323.4374-2-jackson.lee@chipsnmedia.com>
+Subject: [PATCH v3 6/9] media: chips-media: wave5: decode only when the ring holds unclaimed bitstream
+Date: Mon,  7 Dec 2026 13:23:20 +0900
+Message-Id: <20261207042323.4374-7-jackson.lee@chipsnmedia.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207042323.4374-1-jackson.lee@chipsnmedia.com>
 References: <20261207042323.4374-1-jackson.lee@chipsnmedia.com>
@@ -105,161 +105,221 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SLXP216MB1148:EE_|SEWP216MB2978:EE_
-X-MS-Office365-Filtering-Correlation-Id: 83c10836-48fc-4236-20e3-08df5419da41
+X-MS-TrafficTypeDiagnostic: SLXP216MB1148:EE_|PU4P216MB1291:EE_
+X-MS-Office365-Filtering-Correlation-Id: 19f05d9a-a8f4-49e5-8688-08df5419dc1a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|52116014|376014|22082099003|18002099003|38350700014|10067099003|56012099006|261021123027099003|261026121527099003|261102123227099003|261021135927099003|261022075727099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261009223027099003|3023799007;
+	BCL:0;ARA:13230040|1800799024|52116014|376014|23010399003|366016|22082099003|18002099003|38350700014|10067099003|261102123227099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261009223327099003|261009221727099003|261009221227099003|261009220027099003|261009223027099003|5023799004|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	0UPPqr9lH0Hg5Dl4fbsDwERdp8IH3lnzOjjmb08mMvOCaM1SFRtIiHUKfxMr5CNQ/Aw6K/Tk/J88TMJ0fBlh55IpKtnCoT+Jxvy/SBRB5H+MAkmPyu+guyHFzgN6rbDSTJV24zh23VMW02diQlFwMOg59Aaq4Opyxz2GzlRlRJeigdGWajzl77zAF3Ql7caKjboYq4BdrZpljX+hibCpdlV7x1+24gBUSC5beKN5795p2hxuCDm3VWEabP9F7CxqliLgB5TJRBFSMAgpHX4n8ZF3/BMJr43GE/2yuzaBtvsc1gsK28SWEPRXUSXBzhQoOP3WsXtXphqbdw0m0gjk891Txk3ZvTofl1uHb0He7eqRUMrXcg3wxs1V3dVYugknmtKueLCLzn3Il5KUJNA7ogFvHxtDE5iMf3sQxBg72FQAUS0aRJ97FUulK9qfLFi8I9qp3L8JbR0pkVTeltF+C1KG0WtoLZKHctBiHFXxbK9f7Z+AffdGI8x2/y/1Kg5oIFjSLe4KjDae3MwEAeC9b+sM0AiMgSrVMxwX8TTVETNv2YEmkNgx1IfBfonihuiXMFRMmucaJ1HvXLbQTWkBkDLGc1o/KQPHYhpBk32l7zChEOYmraLwD2B1uzDzywrDfyEon3LgFi15Ndb756O9xVKYdFfjPVjBzNSwtWHN3unDO3PgD9MRLATyDhkySZ+JMCLFn7/yg7SdJ+rCLI7J4Q==
+	A9ro06cbN40WLolt+Uch2kzCzkfRwW7vcVsUq5XebgzytFflqZ2TsGeBT9hQ8glgsnkfu5cA7baMxmL/q5vFzmpNN/Jj/UKZeUhdGwkI/uKDkKtxUMhaWMVgznuNptrLLiqpkQY2AimP2YWiKZssdMrFHm/iarqka1Zf02oZJsiFmfbiMTWXsjqXLjGm9DJ8sEiD80VX635z6SGuCkELszVT5/hfIhxvEVK0hhxFIULRaq+6k398/gyJsCP/RGGN+DHobhbKdJuAZHqZwhsCi2bbJmJNU1Mh2tw/3rQRx2I9S2Hb96Rio+cbF1phc+mQLrB1Z1S14ipUTQpO1k7vCKTC4+tV48EIk2++NjAGq2ONZB5bSm4vsEp/pvTbD3ltHI9+FlesGiAe+fa1U0tvH8j0SvwIZsJiDaTL4firx10UMWBBwZMYurlvEjDs8RS21/bvfMeOIJZ1zzf7Ltq8WhNmy59CH+Z7tcMORSQdd3bJ5Igx8gYIQ22fS7Y36IhTQEfgXAnTLFsfRnHUMCC5CVbuVr6UaD57bkQ/R2Rzc58E4slmQI5iwjNkGoaE1TLyi+mEpDiYj1+Ma6kvIGbFWNrv3yYQVfevhNaflWzdZ2RYVUN1YQ407Etethm+iXZhNNCHNBUfkoC2wJC4tPEzd1MYK/Tpj3pAqcQieRgx/P3GCQh0imvtTJ/kWw3/SbIxLC2L0/WfbZzMRpyNrLnvBISLgCcU3Xc4F0UGi+gw71s=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SLXP216MB1148.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(52116014)(376014)(22082099003)(18002099003)(38350700014)(10067099003)(56012099006)(261021123027099003)(261026121527099003)(261102123227099003)(261021135927099003)(261022075727099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261009223027099003)(3023799007);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SLXP216MB1148.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(52116014)(376014)(23010399003)(366016)(22082099003)(18002099003)(38350700014)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223327099003)(261009221727099003)(261009221227099003)(261009220027099003)(261009223027099003)(5023799004)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?oXQWCHDkZKjNPBJOBAW0eAO4dLsoBIWFldI2Jg/GyafIw2IhZzbl2mQZZmqL?=
- =?us-ascii?Q?xKRibD1B4FbiD/mIIv6MckiI1q11OSVzK+Y98bspgqBLujez0E3xZ6r28ua1?=
- =?us-ascii?Q?ZLmXS4FE48GyuEJfvc/2r7KhS+J0zwmkAWsDLittLJCquhEq+Tc5z0vdXMhy?=
- =?us-ascii?Q?hAHG5Aq53WPfn1JfeHV0xjbNo2V79ZA/RNm/VIvbxHsm6ANVbA2fQ6nqEVN/?=
- =?us-ascii?Q?nKqeZc4d2JH5/S+cr+ajXNPKdgAqwEsquoacMy1eHSTNOnlG4+XC0yy3Xyvq?=
- =?us-ascii?Q?TR5NJccA20uKB2xPImk4Zoo6tQBbdhogkLf8pu8QXmmhE6meW+vOG3C/MuRG?=
- =?us-ascii?Q?Y3rjrOjL+KOvFBMgtI3W4BwFbhNIpqCdkgvs+dN2XX0T9/cV8y3TSoYuSqXD?=
- =?us-ascii?Q?EUwiN6LbKOLH5t8BgnCHhuVfIZ98Xr1xITeO913J+6xNBDa/j+FAuvf/CyK2?=
- =?us-ascii?Q?NEtnusrNGQiwzbUTXxVVsvUQi+V899UjIATRbolmMs0Lts0n8vUV+cKRriy7?=
- =?us-ascii?Q?T8ID0/6w3t9gND2zGTUL8ZjjUPN49CryT/Q20aeMUN5NnIGY4F4WGsJGDeV+?=
- =?us-ascii?Q?iZoZ6LEz/EETHsG5HScwd1r/K5/g5+jx32EroVOM7QYXauLEkkFoLj4gclnl?=
- =?us-ascii?Q?IX8svcFxq7krGe1+ilyfSjCcFSrIy+UckKG0WdaGrDcqakpYdLUffSZwiR7F?=
- =?us-ascii?Q?4Q7I3zQFaUq/klTAbLt2sSbphRV7ZoNPh1SYh8ZxGNKMBp7Q+gZcIsYhRy19?=
- =?us-ascii?Q?/B4q9JRN21O3EqdGIlF1x2emT62TFkUt7gzFzkYMUMnKOrJSqg1Bs27BBlcN?=
- =?us-ascii?Q?G8mbZ1opMvUXbTFCqK/rOsSUEWkVAlBiVkYxUxAM26yHfYpo6isX7TeMvswl?=
- =?us-ascii?Q?F/GzEqeLmKlPOIIAn4CA4fmnJxNtVjlxqG2IAjTGyitRsA7sMh4y85eUTgFH?=
- =?us-ascii?Q?HZJ25rFzUdOUKp17v3brHoVPLMZMnPTC6TxYkSXTO9O2a3+OuME2WZOrn1uY?=
- =?us-ascii?Q?j+WhrKrHWaXkIkl95oUIPjnxdYwXbnDFkxcF8NJdxgqFLGSPUOBYHz4J83dv?=
- =?us-ascii?Q?MZV65THjjdWCN2rPI5B3FEmt4AXz7onVmNWVOAwCjya05nAb/SQdN74pPsdx?=
- =?us-ascii?Q?NFXbqYJl/sHXSnGuwjO9O6W96qmeeFQUuTq91DMHsZA4Uz7zPCl1j9FaETRE?=
- =?us-ascii?Q?enPJMFsDfeKR1zxvFY2Zz+FCmT8+IjHuXUK/23z3tG/z1sH8d85ipZETn7rp?=
- =?us-ascii?Q?NPNQQYXrrSFYpGnZevzY4j22ZgGndCTx3tByQ3p3iYVTyKckXmO0AJ9s+PtU?=
- =?us-ascii?Q?/p9b39IYD55U+Ni1Oc+7BHs6AkhYXWWAUk8GvomSDgaV0R6VDGLLqcq8PlFW?=
- =?us-ascii?Q?4J4GlgOH9RH+luSi7V5gLSBOkrFCLwdwOBqcVqKWlCqspYFfdyoyeqQNjd+V?=
- =?us-ascii?Q?+3C5+IiWLkRrq6f+MoLMfsVRfNjxhWe0hTG79T2KgW2sWwOpbTmmPKYLYgFH?=
- =?us-ascii?Q?2O2M5mngS5Ft7SjoEMxiG7G7HExPGFBf8U1FNMODDYo3AKB/PE1d7KTzdZnJ?=
- =?us-ascii?Q?YZWTA9kGuUWNWw2OPdz/sLLNO1xOgQlbTsgOx0HEPAolF5YRlRxevDbAnkMU?=
- =?us-ascii?Q?DKpn/rqJT97RAJrGMyTA1YKn4AWmYTjLiDiEsrjNhfSSJt8fPrG3qP9lwp5d?=
- =?us-ascii?Q?K2ZNL6JxkUtXOPY+CnkSkmRF+fhN00awDYavrgtRSj8mhOG4z64gXi8ssCWE?=
- =?us-ascii?Q?ZhE/n4vke8BDHspa9qxe7YRk0XByWxo=3D?=
+	=?us-ascii?Q?PqYigsYY+vjtcsxpk8uRzF/ZaM8273W3mf2MUSNhRJJfo4tNa/0x2ehoqPiV?=
+ =?us-ascii?Q?xFYoqI0lSSlmtuNQr0okHaUWKIU0Jc28CsfB2QyqkGn3pxMntH9s+JP0gW8p?=
+ =?us-ascii?Q?N8qIGZrw4g7xzneM+YT+IXV4DrhX+tH3VPHoUP+CM69aAn/+Nik2GkNvHAYB?=
+ =?us-ascii?Q?bKj9b5ZWKaCGvWKvAK3ReJrdHFkARY9YihJF2QW7jU5Ecykch78zI7njpC07?=
+ =?us-ascii?Q?2b9ZP4899kj0MDVXwX7mQbjLlJ1h7SzgYi04boCinBjQsEpT5/l5NNdSgpCO?=
+ =?us-ascii?Q?QJcNT3N5Dy92RZqBlwGby+If0nUFntnbDp1lWLVlTJMcTF9DCxK7OXTm7j79?=
+ =?us-ascii?Q?Chg1L7KCN8ykWmWUiWw43OVYxJqNe3DiOPzsMKy77aKBYQZN5q3OaeLcm522?=
+ =?us-ascii?Q?joH80yyzTAOUS85WR+YngBOWpnGz5ao1fJojwfnQCkAQxbzFasFsNPIwViBM?=
+ =?us-ascii?Q?8NpnAhPIkdh8RJ/Op3fVC0i6jgFcaqMqWBSezh5rL9dFiz+z41+hdPqZfIg4?=
+ =?us-ascii?Q?f9LI25OOCIaa2XXhA3B+JiO8z8vEcfPVQreleqnQnPYL/M+kX1jbsV7g+dwf?=
+ =?us-ascii?Q?lgcqbFxeThKCM8imjpVxjZMHwmSoLfb2hwsixn7yIaioF2eL9pYLxvi3WjXm?=
+ =?us-ascii?Q?ah2OMnoGv0EYjLqCdfO0Ou5ARZe++U/2t4aSsWQOBjFbC+tJcv73xa3KZqGS?=
+ =?us-ascii?Q?pEtIGjHy5Y4DCi9Fq8FeOxgbWpwAwMbhGjqWV27mts9vULibMt0EyXTx9Kgf?=
+ =?us-ascii?Q?u+GRaJlIuSmZrTECHSG4k+//bLHSKbbzHuu+jRmVwXNsJHP3F6iGfGiv48jh?=
+ =?us-ascii?Q?pCdHFMvjjHzlPAm/6Qd0qRtTOtMRZuMpZajacXPRh1KFVNmQi2fceqQ9fSB/?=
+ =?us-ascii?Q?hDPSX5lqfqZfBR0gBGtQSPBtqhmHFGK4JjJ9fcTn8vYPn5n+qBmICAk7kTRW?=
+ =?us-ascii?Q?TSVUnmwWOSeFfHXYOXBOL2pK6+89HLh1jq+jfpVGe/7f0O+0SjnKMb2aIUdx?=
+ =?us-ascii?Q?08+UEyBWoDSevkXOjisswKTG0sAn9WT5B9mqewhaKJau5GBTNxQrIUpNMaMi?=
+ =?us-ascii?Q?rKlFFDrxCyz8RNYFpOflHRZs6FkSeng2G/3e2M47ppet7E+qQnB4A18g8Juc?=
+ =?us-ascii?Q?IXRtSM6fbJKqAHGZcald+JwVjkmscOyHmo1WOw6WozWBYdoUMyew1Y4cXYY/?=
+ =?us-ascii?Q?GXnR1nKnOz+ttnqiEcbjrGoFsbQr/N5GHpJReJ8j5rQjBQEg21ADhaoNeWgn?=
+ =?us-ascii?Q?0XOSRhVTPTN2JMVQ24QS11Gvk/cEljjzI0UOE94EHr0jFinLt7xlqa2ZfD8j?=
+ =?us-ascii?Q?xSGSS9Rebok/L2TQFiJFkcLnOb/vQebR5FPIrFAd00gNObM70+T1cWgXAkl6?=
+ =?us-ascii?Q?6zX5mooSDAHNP7F2vuT935YAxwmG/Eutf5ZWFfvK4maQBdfiQU5lJfiuKqKV?=
+ =?us-ascii?Q?cKlthLqa2PEQ1/FH5G2JNONseSsPy4enhdvtb/QjM0lO12kEDmT9RHIbqZ3M?=
+ =?us-ascii?Q?XUzNkRA1D8OBmG2BeuFLko4/2LNqCl4suFIuSKUls+5V+5odzfz90ogC7v9v?=
+ =?us-ascii?Q?HwqRCRTRbH0ORxeVu4nHerKUL2AdbAyHsLFen+nwHSaPmSr8NtRcFpuPNvzK?=
+ =?us-ascii?Q?l2uspGxUWoGnfSPsFWotYfTR+R7SJNJgKcMpD7h+wcF1tHdPk/mDKl8LsYK0?=
+ =?us-ascii?Q?SaOroSTr5XITkdYbAdghecizafWqLsgG5iK3k0dQYgSMuZyKsOPuAArSkjXu?=
+ =?us-ascii?Q?HQdyWuGMK4JlUSpSZ/lWYS311uKbf9M=3D?=
 X-OriginatorOrg: chipsnmedia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 83c10836-48fc-4236-20e3-08df5419da41
+X-MS-Exchange-CrossTenant-Network-Message-Id: 19f05d9a-a8f4-49e5-8688-08df5419dc1a
 X-MS-Exchange-CrossTenant-AuthSource: SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 04:23:32.5675
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 04:23:35.5356
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4d70c8e9-142b-4389-b7f2-fa8a3c68c467
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QgbRy/qPkyhX2qrCEvhabMx1icTFz1DjCk+T8vKQc+z8M82U8qjpddRN9uKRHqKOopfePUBbIIrDwaANvgZuhpaIcQtnHFgkhewt0fCQEGw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEWP216MB2978
+X-MS-Exchange-CrossTenant-UserPrincipalName: E7bl/hFTSiRseJlaDTrqJ+x8/GbY2ri3XxpS4evJ0f4QaPEOHstzrlQ2PI/izMPKATCI0XjVeQ0nlNrdOvcrfVjGW0SntP1I9DXJoEpw1YI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PU4P216MB1291
 
-From: Brandon Brnich <b-brnich@ti.com>
+From: Jackson Lee <jackson.lee@chipsnmedia.com>
 
-feed_lock was introduced in decoder performance improvements. This was
-used to ensure atomic access to the driver's avail_src_buf list during
-fill_ringbuffer, streamoff_output, and buf_queue. While this protected
-the drivers available src bufs, the v4l2_m2m_src_bufs were not being
-protected at driver level. Three separate threads have access to remove
-buffers: start_decode fail path, streamoff_output, and finish_decode.
+device_run() decides whether to issue a DEC_PIC by comparing the instance
+queue count against the number of OUTPUT buffers held. Those two count
+unrelated things and diverge routinely with interrupt timing, so commands
+go out against an empty ring buffer, or duplicate one already in flight,
+corrupting the decoded output and producing display results the driver is
+not expecting.
 
-In streamoff_output(), replace the inst_src_buf_remove() loop with
-list_for_each_entry_safe(). inst_src_buf_remove() takes feed_lock
-itself, so calling it while streamoff_output() holds feed_lock would
-take the same mutex twice and deadlock. Unlink each entry with
-list_del_init() directly instead.
+Decide on the real state instead: decode only when the ring still holds
+bitstream and no queued command will consume it.
 
-In wave5_handle_src_buffer(), feed_lock does not serialize against
-v4l2_m2m_buf_queue(), which buf_queue calls after dropping feed_lock and
-which adds to the ready queue under rdy_spinlock only. Walking the ready
-queue with v4l2_m2m_for_each_src_buf_safe() therefore races with
-VIDIOC_QBUF. The loop only ever looks at the head of the queue, so peek
-it with v4l2_m2m_next_src_buf(), which takes rdy_spinlock, instead.
+That can leave an instance idle with data still buffered. If the in-flight
+command completes without freeing an OUTPUT buffer, nothing re-runs
+device_run() and a client that has queued every buffer it owns cannot
+restart it. Re-check on a 100 ms timer, which a normal wait outruns.
 
-Fixes: a176ac5e701f ("media: chips-media: wave5: Improve performance of decoder")
+release() disables that timer rather than cancelling it: a device_run()
+still executing at close can re-arm it until v4l2_m2m_ctx_release() has
+waited for that run, and a cancelled timer would then fire on the freed
+instance.
+
+Fixes: 8c5a74a24cbb ("media: chips-media: wave5: avoid skipping device_run while VPU has work")
 Cc: stable@vger.kernel.org
-Signed-off-by: Brandon Brnich <b-brnich@ti.com>
 Signed-off-by: Jackson Lee <jackson.lee@chipsnmedia.com>
 Signed-off-by: Nas Chung <nas.chung@chipsnmedia.com>
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 ---
- .../platform/chips-media/wave5/wave5-vpu-dec.c  | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ .../chips-media/wave5/wave5-vpu-dec.c         | 67 +++++++++++++++++--
+ .../platform/chips-media/wave5/wave5-vpuapi.h |  2 +
+ 2 files changed, 65 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-index 86bc36ee17fd..79b4d1e90245 100644
+index 2ebe3668ad12..0160eba2d95f 100644
 --- a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
 +++ b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-@@ -180,7 +180,7 @@ static bool wave5_last_src_buffer_consumed(struct v4l2_m2m_ctx *m2m_ctx)
- static void wave5_handle_src_buffer(struct vpu_instance *inst, dma_addr_t rd_ptr)
- {
- 	struct v4l2_m2m_ctx *m2m_ctx = inst->v4l2_fh.m2m_ctx;
--	struct v4l2_m2m_buffer *buf, *n;
-+	struct vb2_v4l2_buffer *src_buf;
- 	size_t consumed_bytes = 0;
+@@ -1624,6 +1624,7 @@ static void wave5_vpu_dec_stop_streaming(struct vb2_queue *q)
+ 	else
+ 		streamoff_capture(q);
  
- 	if (rd_ptr >= inst->last_rd_ptr) {
-@@ -198,8 +198,8 @@ static void wave5_handle_src_buffer(struct vpu_instance *inst, dma_addr_t rd_ptr
- 	dev_dbg(inst->dev->dev, "%s: %zu bytes of bitstream was consumed", __func__,
- 		consumed_bytes);
- 
--	v4l2_m2m_for_each_src_buf_safe(m2m_ctx, buf, n) {
--		struct vb2_v4l2_buffer *src_buf = &buf->vb;
-+	mutex_lock(&inst->feed_lock);
-+	while ((src_buf = v4l2_m2m_next_src_buf(m2m_ctx))) {
- 		size_t src_size = vb2_get_plane_payload(&src_buf->vb2_buf, 0);
- 
- 		if (src_size > consumed_bytes)
-@@ -224,6 +224,7 @@ static void wave5_handle_src_buffer(struct vpu_instance *inst, dma_addr_t rd_ptr
- 			break;
- 		}
- 	}
-+	mutex_unlock(&inst->feed_lock);
- 
- 	inst->remaining_consumed_bytes = consumed_bytes;
++	cancel_delayed_work_sync(&inst->unstall_work);
+ 	inst->empty_queue = false;
+ 	inst->sent_eos = false;
+ 	pm_runtime_put_autosuspend(inst->dev->dev);
+@@ -1704,6 +1705,31 @@ static bool wave5_is_draining_or_eos(struct vpu_instance *inst)
+ 	return m2m_ctx->is_draining || inst->eos;
  }
-@@ -237,9 +238,11 @@ static int start_decode(struct vpu_instance *inst, u32 *fail_res)
- 	if (ret) {
- 		struct vb2_v4l2_buffer *src_buf;
  
-+		mutex_lock(&inst->feed_lock);
- 		src_buf = v4l2_m2m_src_buf_remove(m2m_ctx);
- 		if (src_buf)
- 			v4l2_m2m_buf_done(src_buf, VB2_BUF_STATE_ERROR);
-+		mutex_unlock(&inst->feed_lock);
- 		set_instance_state(inst, VPU_INST_STATE_STOP);
++/*
++ * How long an instance may sit idle with bitstream still buffered before it is
++ * assumed stuck. A normal wait -- including one instance queued behind others on
++ * a shared VPU -- clears in a few milliseconds, so this never fires for it.
++ */
++#define WAVE5_UNSTALL_DELAY_MS 100
++
++static void wave5_vpu_dec_unstall_work(struct work_struct *work)
++{
++	struct vpu_instance *inst = container_of(to_delayed_work(work),
++						 struct vpu_instance, unstall_work);
++
++	/*
++	 * Someone already made progress, or the instance is no longer running a
++	 * picture. Poking the scheduler for an instance that is tearing down
++	 * would queue a job against a context that is about to be freed.
++	 */
++	if (!inst->empty_queue || inst->state != VPU_INST_STATE_PIC_RUN)
++		return;
++
++	dev_dbg(inst->dev->dev, "%s: restarting a stalled instance\n", __func__);
++	inst->empty_queue = false;
++	v4l2_m2m_try_schedule(inst->v4l2_fh.m2m_ctx);
++}
++
+ static void wave5_vpu_dec_device_run(void *priv)
+ {
+ 	struct vpu_instance *inst = priv;
+@@ -1723,14 +1749,32 @@ static void wave5_vpu_dec_device_run(void *priv)
+ 		if (ret < 0) {
+ 			dev_warn(inst->dev->dev, "Filling ring buffer failed\n");
+ 			goto finish_job_and_return;
+-		} else if (!inst->eos &&
+-				inst->queuing_num == 0 &&
+-				inst->state == VPU_INST_STATE_PIC_RUN) {
++		} else if (!inst->eos && inst->state == VPU_INST_STATE_PIC_RUN) {
++			struct dec_info *dec_info = &inst->codec_info->dec_info;
++			bool ring_has_data;
++
+ 			wave5_vpu_dec_give_command(inst, DEC_GET_QUEUE_STATUS, &q_status);
+-			if (q_status.instance_queue_count == v4l2_m2m_num_src_bufs_ready(m2m_ctx)) {
++			ring_has_data = dec_info->stream_rd_ptr != dec_info->stream_wr_ptr;
++
++			/*
++			 * Nothing new to feed, so stop here and wait -- unless the
++			 * ring still holds bitstream that no queued command will
++			 * consume. Decoding an empty ring, or redoing what an
++			 * in-flight command will take, corrupts the output.
++			 */
++			if (q_status.instance_queue_count || !ring_has_data) {
+ 				dev_dbg(inst->dev->dev, "%s: no bitstream, skip\n",
+ 					__func__);
+ 				inst->empty_queue = true;
++				/*
++				 * Stopping with data left over relies on the
++				 * in-flight command to bring us back. If it ends
++				 * without freeing an OUTPUT buffer, a client that
++				 * holds them all cannot queue one to restart us.
++				 */
++				if (ring_has_data)
++					mod_delayed_work(system_percpu_wq, &inst->unstall_work,
++							 msecs_to_jiffies(WAVE5_UNSTALL_DELAY_MS));
+ 				goto finish_job_and_return;
+ 			}
+ 		}
+@@ -1972,6 +2016,7 @@ static int wave5_vpu_open_dec(struct file *filp)
+ 	mutex_init(&inst->feed_lock);
+ 	mutex_init(&inst->run_lock);
+ 	INIT_LIST_HEAD(&inst->avail_src_bufs);
++	INIT_DELAYED_WORK(&inst->unstall_work, wave5_vpu_dec_unstall_work);
  
- 		dev_dbg(inst->dev->dev, "%s: pic run failed / finish job", __func__);
-@@ -1459,12 +1462,13 @@ static int streamoff_output(struct vb2_queue *q)
- 	dma_addr_t new_rd_ptr;
- 	struct dec_output_info dec_info;
- 	unsigned int i;
--	struct vpu_src_buffer *vpu_buf;
-+	struct vpu_src_buffer *vpu_buf, *tmp;
+ 	inst->codec_info = kzalloc_obj(*inst->codec_info);
+ 	if (!inst->codec_info) {
+@@ -2066,6 +2111,20 @@ static int wave5_vpu_open_dec(struct file *filp)
  
- 	inst->retry = false;
- 	inst->queuing_num = 0;
--	while ((vpu_buf = inst_src_buf_remove(inst)) != NULL)
--		;
-+	mutex_lock(&inst->feed_lock);
-+	list_for_each_entry_safe(vpu_buf, tmp, &inst->avail_src_bufs, list)
-+		list_del_init(&vpu_buf->list);
+ static int wave5_vpu_dec_release(struct file *filp)
+ {
++	struct vpu_instance *inst = file_to_vpu_inst(filp);
++
++	/*
++	 * The unstall timer dereferences both m2m_ctx and inst, which
++	 * wave5_vpu_release_device() frees. stop_streaming() disarms it for a
++	 * streaming instance; make sure nothing is left pending on any other path.
++	 *
++	 * Disable it rather than cancel it: a device_run() still executing
++	 * here can re-arm it until v4l2_m2m_ctx_release() below has waited for
++	 * that run, and a cancelled timer would then fire on the freed
++	 * instance. The instance is never reused, so it is never re-enabled.
++	 */
++	disable_delayed_work_sync(&inst->unstall_work);
++
+ 	return wave5_vpu_release_device(filp, wave5_vpu_dec_close, "decoder");
+ }
  
- 	for (i = 0; i < v4l2_m2m_num_dst_bufs_ready(m2m_ctx); i++) {
- 		ret = wave5_vpu_dec_set_disp_flag(inst, i);
-@@ -1479,6 +1483,7 @@ static int streamoff_output(struct vb2_queue *q)
- 			__func__, buf->vb2_buf.type, buf->vb2_buf.index);
- 		v4l2_m2m_buf_done(buf, VB2_BUF_STATE_ERROR);
- 	}
-+	mutex_unlock(&inst->feed_lock);
+diff --git a/drivers/media/platform/chips-media/wave5/wave5-vpuapi.h b/drivers/media/platform/chips-media/wave5/wave5-vpuapi.h
+index c9294ba06fbe..28df7f19c459 100644
+--- a/drivers/media/platform/chips-media/wave5/wave5-vpuapi.h
++++ b/drivers/media/platform/chips-media/wave5/wave5-vpuapi.h
+@@ -9,6 +9,7 @@
+ #define VPUAPI_H_INCLUDED
  
- 	while (wave5_vpu_dec_get_output_info(inst, &dec_info) == 0) {
- 		if (dec_info.index_frame_display >= 0)
+ #include <linux/kfifo.h>
++#include <linux/workqueue.h>
+ #include <linux/idr.h>
+ #include <linux/genalloc.h>
+ #include <media/v4l2-device.h>
+@@ -828,6 +829,7 @@ struct vpu_instance {
+ 	bool empty_queue;
+ 	unsigned long job_flags; /* bit 0: a device_run() job is ours to finish */
+ 	struct mutex run_lock; /* held across device_run(); job_abort() waits on it */
++	struct delayed_work unstall_work; /* releases a stale empty_queue park */
+ 	struct vpu_buf bitstream_vbuf;
+ 	dma_addr_t last_rd_ptr;
+ 	size_t remaining_consumed_bytes;
 -- 
 2.43.0
 
