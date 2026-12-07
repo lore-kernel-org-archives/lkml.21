@@ -1,89 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647060;
-	b=WgA6EeIKVKjS53PFFh6Hskn/iGIP6h7RVJBrc3h8eHtX80/3LWzrfpfl4NS8XVn6KOX1
-	 xhFNr4ovpqv5Iw8nO10/wmmRdRR/sgI9VQeTKlPTfZKRKISP29EYehTY73/GcN0paJxaL
-	 Xzpx1v+QqWkzbNKZNIy2v/FBC26ImoXDkPPlExwOe/bvoi59D3SEqE/BM/ba3dVzwS38z
-	 uzkCOAjwhkgx8Oz6jmWJmDeChGrx6SEDFzkIvidlQJphsNvr2oGxvXsLJlnU1lR7kHwZ5
-	 3odIja7Hn3xNv1m5ohU+NaiWtRtXBFJLxgccRu0JtPpobcADRiZJEe1srLmUz1epejA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647060;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
-	bh=FUlZmzFV6snTaCWjOfpzs9i+WGJggts8vLekgG8Im4M=;
-	b=E8Xgb2fNBF32QmYmyzkOQUKmTEzlL+PtaOMhCnU/3YZdrSQPvKrODDaBVYYctUUGVU6I
-	 M8jaP5z4u+MTguC75th7g/FfKU2VYjdDfpkRC/Lh4iI3980eGW5x6aBOu/lHVCR4EAyLE
-	 70ub+d6CBnrxl1CwHWrDtOSpmqPMzZLxXV4Cn2hKUd2LfrOG4QrJxtbyGJbrLUZ9RppeW
-	 lG+ekz3eviOMR2XT/Q2AlMpZ9idTQN4kVneMg+AGM0+2FVh3BElV0XiZsn4AEB+ddq06i
-	 nDhQEjqWktD9uaAg7xXkoKvAR/zJchKG4EdR6wim+C1ouobDWVAGLiyJLiTGbzgcmSQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KyYoo/U1";
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796647164;
+	b=kcKXGMbjgFVE1cHqVm2INGCGCmPbbNcgo83f1ZhtPCx4KNcPXtfTqjXa6NaCGNPyIcyc
+	 kQmWoRVxHDpQL+jlAyneDzaoBRu0jKPKYsuCH1pZrLc6cv3a7KUQyA4RhYFGJzRUyT2Ty
+	 fKdbv7MhM4jXScmKszOkCQBdznbBWc6oNikSO+F08bt0kwhev+tYfVNbVOwXOE0eRW4z6
+	 LJsN33pen0+r5xyQ3xw5Je4f5i8W9WOtNn0pIMVvVjxGjRto/iUrPlENj4w2aEzQStXGS
+	 cIroHFFGEJtG2PLv8IxQr8n9F95I5kscgXMPOy6k1ytZhGc/XU6g27VsfpASujo3A9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647164;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UUmn287tYn0vYyWDWWi65JkxCMJS4yHI6w7nADOeSpI=;
+	b=4Z/s7mYpYl3zJNRdszVpGAYRrXRGgHLTItNyLb8YcWh3vy6dG12LPmm37p+BVnGJBrMp
+	 AjINTHqUgqqYSxp+TvSvdCm2P4vwhqXy7DJoHNeWo+RP03Z0L62J/GJ0VVZmZlMydJSNY
+	 sL/5YQhkqTqAD784ECSy31Q2TvqgcGy1RujeahBvSokmt9a1lV505MAgPhS/PDXxeWeyw
+	 U7ZdNK8k9Eu3TVJ3lRxPCQSNo636EfLl9IpTUal7Qxo/IukF30+yB0dmBS6X5EI4LQ0pA
+	 eyxxIi7cWFFekoAM/Mek0+YjPFasEVrdqru46kMD/wkrOyro2s/2UqSZW41ocWnjpzw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbWS9USB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03F9606A32D;
+	Mon,  7 Dec 2026 12:39:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbWS9USB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796647164;
+	b=E5/sua4oSWJxNPL8TgQ4l4QXu+E+Wa2I0Q9zFcwee/sskj6PdsTwRlRFwKM/tCnvyT/o
+	 Ln6He1x0MyIvnIpttSQQE1XyXNQWyZOE1snlB48an6QRclkUX7gG4iaSFxsp89NlqhzjZ
+	 P2oNlXbZX3ss/y5Sn4zj1UtS+21cBYCtgkQI88Jo2I1Hq9Wj/drMXiGeLvqlz5bJAtOJj
+	 hQA+57ukgMqa4NUbChXz1Pk+cXAGhiYZGf1iFYfYTzu9PKFVmgDeX0CxP8+gdvbCNV07A
+	 tCXhJGc3cr0Efzlk5IJbdiuMtV0kKNAq6X5LyxlhY5PX4s2F3wZM2y11elTRAd5itAg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796647164;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UUmn287tYn0vYyWDWWi65JkxCMJS4yHI6w7nADOeSpI=;
+	b=xJDLSY+CLAGwZuUjIldtjXVPngWwnhmtsLnG3eyN7bn9tW9uIWVbcxtE9Pe7tQKrh1sF
+	 Q0wX7afUhVCfR+kVPBIaBdf3V3tQgCzLLSfEklSyutptnAJ5xmO4Pav5SpPJqFvWYILi3
+	 OUU9Sy7X/6NGAguh5xiuHzdHq5ki6ucCW4KQ2lQIi8Y4MpWtLY844RbPLWmGzmIhmphbg
+	 1KibEXEixZk7sbi4PyYNVvA53OUrxWnzfAzoab3YWz8n8SzlbnQ7mMdtoyoSQu7FmLQhG
+	 IrYBQ0zbYRrpzKPK3nuFqq4oZ7TpWTtzZ9+H4C/MvUNUicESBZkxin1NyQCMaqrlf/A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5830606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:37:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5830606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KyYoo/U1
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f052ae3c86so19920735ad.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 04:37:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796647059; x=1797251859; darn=vger.kernel.org;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=FUlZmzFV6snTaCWjOfpzs9i+WGJggts8vLekgG8Im4M=;
-        b=KyYoo/U10A+w2N8cANdx+fIWigjCNK7VXQBRxWhpSDm7mK75Mh5Jc0NsgiBG02Xb7F
-         8uf64WzLMZvxJA1zWVLh9qfQvx8KaDPh3z8wiA6L8sMoBnLz2zXbcMsmoj2QScQsof4a
-         WYo8fY6mvgSqrotHslFLRM2MPca1TQzTAXLwHkR8rkOnRQ2QC4wGYNtkmWqtasFI8p4n
-         pt7blDtLEqD9K4dCsJwVeFtmRDOUjeGTtv57S/fqFntrRZsLHDg6BSa20ZaX143ZbLBM
-         Z+LWtiF76cQWvBV+A/6kZ2goz+F6u5vyt0UZ/QalYAqTnsXF36Uq71uG00OuZgrim0dz
-         wcgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647059; x=1797251859;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FUlZmzFV6snTaCWjOfpzs9i+WGJggts8vLekgG8Im4M=;
-        b=hhDVAIClBqnSxL35qGl+CjPmM4CtuKUjmL0WiA8ovDb0BpN7EBQtcK5xDubdwcE9HH
-         LCaHpxlZCVRr8p/hixDJ5e9GnRWs0w2h5lKSmzXwoNJ+DyWHoSTbl3F8RepYWSftoZKN
-         VjSsEzCYv3lprVTtsuGDHH5f/C8zIyEKUXoiDzjlLgP5q3kqsT3jZ2WqNfhyeDB2Fwjm
-         epIu1UEVrLjOujwOb6Qtvh8LaVFcqAw2I1AnpCQQfkAdFdMveXRktEIsOvYKvmfFWaSe
-         mSp44Xgh0LUyrC+3sY43UkjvVwC8VTwwKrnqcdzhUyzmZWKWSWMouRcfJuuq+nL4eqkW
-         pLHQ==
-X-Forwarded-Encrypted: i=1; AL+hErFOL2tS1PFLh4q7UHF3ExlzfB/dSp/LFSxETwHegq7yE8msOOImE+ybbR6tDC6qTMYRcuLZGrRRu0KoZTs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENQWLB1I81im3oM/Z42l2gg91lEr4XHJkZ4wXW1NHY7XI1cv6J
-	z7XG98+fmO8JKFDTuHFj3CMBPASoymFVVtKXGEvob9vLZb/HyemzMOrMmJyNPLBz
-X-Gm-Gg: AZFdTZceI7eYgzWOL92SPzHN82qEWJi7mIzf8pKBAcFBqPZGydZBj+AddN4xBacaa9A
-	VeMijrVup/IqEP3zhrYJO5w/7T5iiPxBzfp67g+Hm7KsGR1wqSYqEshT1OK7IN9CFTYoK4rgoow
-	O4r2xb8gQeHhhQBYi3HRpRHLbCuZbfVFA0mXD6zvCnpRmIUymhpB9mov9oULJp0oQ8h5kvP0nEn
-	pAD1rGrZGhAcZ6Xa5ss4sirV7OvTh6GuN44uKit9rdtF6dsGAeMfvv+Y22Qa/hJZRStRDoqL8S6
-	7wB0G78JI+PANLS3XRHZuwpTmwoLONhupq07qTCD4+u/vqiguOU1KJxyXznH86cTncnRDW+MI0A
-	p8C/dkls7f+gzDYPwE40w99raAKJLVi9E7W9+ReeFIY6lgrRpBoGLqKwVIeHHkJiw+F60+Vbgiq
-	hMCwZ/MT31b3iKF6n/611TDc3g/SpCN/WCCrYB0Zmx4nE5Xh411RBO5+Wj9wVcX6IMJmlW99UZ4
-	lac/qOi9jLa3bDFEFRodr9Zhorcp4WnQMyIVVhwkQrG1L2pG/hKThsFh8aOPpzAEhOWg/nvw3aq
-	NPKzsH75+tvTwTCJc9C3dO1BhX95LcjckwZd002O6k8RObLq
-X-Received: by 2002:a17:903:1aae:b0:2ea:8265:7320 with SMTP id d9443c01a7336-2f1ba24f41emr122540085ad.56.1796647059103;
-        Mon, 07 Dec 2026 04:37:39 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941759sm50136705ad.51.2026.12.07.04.37.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:37:38 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Narayana Murty N <nnmlinux@linux.ibm.com>, sourabhjain@linux.ibm.com, maddy@linux.ibm.com
-Cc: oohall@gmail.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, sshegde@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1 1/1] powerpc/eeh: Fix NULL pointer dereference during EEH event handling
-In-Reply-To: <20261205053302.59009-2-nnmlinux@linux.ibm.com>
-Date: Mon, 07 Dec 2026 18:05:28 +0530
-Message-ID: <wlpluv3j.ritesh.list@gmail.com>
-References: <20261205053302.59009-2-nnmlinux@linux.ibm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 0ABB51F00A07;
+	Mon,  7 Dec 2026 12:39:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796647164;
+	bh=UUmn287tYn0vYyWDWWi65JkxCMJS4yHI6w7nADOeSpI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lbWS9USBx3zq4i8sJEkWak+guOsz97mjl6zmSLePoi6gNRAnwoOGzj2G2QLUscgzU
+	 eVHRu4Qr9Zmk4cDFJj7b6kz5A5Q8Du3ifFPb8InJUP/JywiJeSVXNuPiSraNZPCEII
+	 NPdSNe+7ZEylGXOAg8DrK3Xx/pSAio/zGXqyl4Oyy9c2ywg+0rE5nFIikT8lLgL54Q
+	 iCgmCaLYindzK35+qK1p2tJ7AqMusFqKH0WRbMX/LmxAqDfKmq6Xf68itvOR7ECEYD
+	 vU4bfY8hu/q0ILcCdNPD1HjUCMLKgfsZEoD/Nq9Y0PLDbG9kYRecPx+i8yAH5reahk
+	 tx3WgBKGjhASA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8C1E850CEF;
+	Mon,  7 Dec 2026 12:39:23 +0000 (UTC)
+From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+r4nd3l8888.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 13:39:21 +0100
+Subject: [PATCH v8 01/10] units: Add MICROVOLT_PER_MILLIVOLT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,27 +81,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-axp192-v8-1-26fc6a4890b4@gmail.com>
+References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
+In-Reply-To: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Mark Brown <broonie@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, 
+ Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, 
+ Alex Bee <knaerzche@gmail.com>, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <r4nd3l8888@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647162; l=857;
+ i=r4nd3l8888@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=rCeYLUROjo1O1bOUBBp+3+TEaWBx4QrLR/3Se/p+8FM=;
+ b=pXNKX5DvNUcDKUT6gKhzjA+B4kM2X9cJf5uPlMKZZTZjm0QfcqYxKVb38gCjb1XaXrDE5QpmN
+ j+zvgz2SvLtDcfta5xjxKUJaaUaSjMpF+SN+8CVG7Nq5GnP2QMYSqdd
+X-Developer-Key: i=r4nd3l8888@gmail.com; a=ed25519;
+ pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
+X-Endpoint-Received: by B4 Relay for r4nd3l8888@gmail.com/20261206 with
+ auth_id=1775
+X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <r4nd3l8888@gmail.com>
+Reply-To: r4nd3l8888@gmail.com
+Content-Transfer-Encoding: 8bit
 
-Narayana Murty N <nnmlinux@linux.ibm.com> writes:
+From: Molnár Máté <r4nd3l8888@gmail.com>
 
-> During EEH event handling, eeh_pe_report_edev() may be invoked
-> with a NULL result pointer when the caller does not expect a
-> PCI error recovery result.
->
-> If the associated PCI device is no longer available, the error
-> path unconditionally dereferences the result pointer to set
-> PCI_ERS_RESULT_DISCONNECT. This results in a NULL pointer
-> dereference, causing the kernel to crash during EEH recovery.
->
-> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
-> ---
->  arch/powerpc/kernel/eeh_driver.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+Add a multiplier for converting millivolts to microvolts, next to the
+existing power and energy multipliers. IIO voltage channels report
+millivolts while the power supply class works in microvolts, so drivers
+bridging the two keep open-coding the factor of 1000.
 
-LGTM. However I think we should get fixes tag added too.
+Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Molnár Máté <r4nd3l8888@gmail.com>
+---
+ include/linux/units.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Fixes: 1010b4c012b0d ("powerpc/eeh: Make EEH driver device hotplug safe")
+diff --git a/include/linux/units.h b/include/linux/units.h
+index c6d789886..bdb8d1545 100644
+--- a/include/linux/units.h
++++ b/include/linux/units.h
+@@ -57,6 +57,8 @@
+ #define MICROWATT_PER_MILLIWATT	1000UL
+ #define MICROWATT_PER_WATT	1000000UL
+ 
++#define MICROVOLT_PER_MILLIVOLT	1000UL
++
+ #define MICROJOULE_PER_JOULE	1000000UL
+ #define NANOJOULE_PER_JOULE	1000000000UL
+ 
 
-With that, please feel free to add:
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+-- 
+2.43.0
+
 
