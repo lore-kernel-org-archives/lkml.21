@@ -1,60 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=222.66.158.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625786;
-	b=fHHmD2QQbzyzdxFVqGx10j6RnRkuasHJkYc5KzbDQ4QC1jDaVYXxM7dPNhkEy7iyfTbG
-	 GL9FARUyMJr3GfhCkYoJOqeQv7/u+4hjTThu3X0PAXea30fKQYA6un7xevXNI56puHCEJ
-	 j31wOGYx3hnxpCiq2Lx56wW69EgP+4tM+mmw2FG5+PWeaJEXUNWvc37/VxMlTlTiMh72g
-	 vXpQa6iwxMro5taAmAbicQfLLyPl+J7V2oyTveOZ5o5TpXAzFc5mQLDmvX00MYPM2wIcv
-	 duX6gfpuGpHArpkIfujm5jKl5ihD78BxGAtp9HjbiUMmygSKkx9kk6okN6nc32+0mfg==
+	t=1796625839;
+	b=lG3/qz2DPImWi9FYeLHus2l9rLmOAMbJu3lPJLMe//6DGT+go8U+fMBXK/KB3YpkgspU
+	 d4JzjuNQ3yCwg30YjaL0Xpi1egepNv9M88LPFFjFM5IMFu8xETtK2vxlrxpIof55HlN7c
+	 AbjHlec7nBDEODAyHmL228HNo7vVo3L27+OVr849/Vx1TtYHBJ2K5SA/ifNCsr3YSC/Ot
+	 kLJ4r0afpqQXLky/00vfEvGmdcuXQWSccJ6ztg8a33saNb4dSaQp+OnI6Dqn94dpeIc9+
+	 WnzuLkcAsA9V87MBFgf0Mzbq1Rn3Bz1otZOCb4tTPNINm4bdjz7dL/R/jcnBUVQs1og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625786;
-	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-MAIL:DKIM-Signature;
-	bh=88HjqV2Q3jFcssJ/UXOzSFOwKyT9RcG60cr6PQnxaKI=;
-	b=GLc/3s09gnlCIX1E6WB1M2KyYfe8+PAohkPm25Dx4Ypflpx6+t9bpxSZC3GMdbt5Lb2T
-	 QOTvCQoJ06lv6DR0GrRgITjCfGYn99e9AqfzTqbHhx4QPaGPgR5J9y3uauAiVbLUeE538
-	 O2kfTt4ulJzIV/4z+mlTAcgJhysGt5ROr9fqG4cMDVuLA+1rPFfzy73GQ+guvct9XuSdQ
-	 8XlvuIu9MJq1MQlCmtnE7+zPoJzk6tgSTVB/YwRZIAnyAZh9MU16HcLz8s7/RUJzwtq1x
-	 tDi7azV1fznoKE3ixf6jGPgv7NICnfE7Oq+3w0drAX8+bRZztFmKzmhG9nt9HLBXMJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625839;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TVc/vko3SvhUSEx6KeVclZjY4NiPxN/utpYT25FfE28=;
+	b=qvhe0Ewc4i57nvnmWd+vwAN2IEk1LQny44wTknEtlGb74MsqOt4p15HBKVetsRO7MSy2
+	 V871jWNKrIEngTynwzJjfZJphPQOVuRQ9J7KLG8OcEqL5q6n1uZi2GLE1FLKqY6xHvV/k
+	 iiMblx9QgcS8Nf1nxxk4yPStfPWSKxjWgbpN5Pe0Z/r/Rvpj5zSMSPUccW0ci1Nu4fkVa
+	 uw1Dtk6BMK6C57mVHh1+5pRFiRn1zaQYDjBvnLuxriPGBn3H1/olB3yiV7FKb4ZvztXXj
+	 EwnArevkybxGH+bYF3cutO1vGcSCXaHzB6AULeFDGV2va3bWPwXMbjQIbVUbA6N+uqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=unisoc.com;
-	spf=pass smtp.mailfrom=unisoc.com;
-	dkim=pass header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=vgKhvHpg;
-	arc=none smtp.remote-ip=222.66.158.135
-Received: from SHSQR01.spreadtrum.com (unknown [222.66.158.135])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3fZP9xu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEACA606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEACA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=unisoc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=unisoc.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 19B93606A31D;
+	Mon,  7 Dec 2026 06:43:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=vgKhvHpg
-Received: from dlp.unisoc.com ([10.29.3.83])
-	by SHSQR01.spreadtrum.com with ESMTPS id 6B76gBFU003789
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Mon, 7 Dec 2026 14:42:11 +0800 (+08)
-	(envelope-from Zhiguo.Niu@unisoc.com)
-Received: from SHDLP.spreadtrum.com (BJMBX02.spreadtrum.com [10.0.64.8])
-	by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jjXZR6wsGz1VVh;
-	Mon,  7 Dec 2026 14:41:51 +0800 (CST)
-Received: from bj08434pcu10.spreadtrum.com (10.0.70.50) by
- BJMBX02.spreadtrum.com (10.0.64.8) with Microsoft SMTP Server (TLS) id
- 15.0.1497.48; Mon, 7 Dec 2026 14:42:10 +0800
-From: Zhiguo Niu <zhiguo.niu@unisoc.com>
-To: <jaegeuk@kernel.org>, <chao@kernel.org>
-CC: <linux-f2fs-devel@lists.sourceforge.net>, <linux-kernel@vger.kernel.org>,
-        <niuzhiguo84@gmail.com>, <zhiguo.niu@unisoc.com>, <ke.wang@unisoc.com>
-Subject: [PATCH 3/3] f2fs: simplify f2fs_invalidate_folio()
-Date: Mon, 7 Dec 2026 14:41:42 +0800
-Message-ID: <20261207064142.1590339-3-zhiguo.niu@unisoc.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207064142.1590339-1-zhiguo.niu@unisoc.com>
-References: <20261207064142.1590339-1-zhiguo.niu@unisoc.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3fZP9xu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 014ED1F00936;
+	Mon,  7 Dec 2026 06:43:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796625838;
+	bh=TVc/vko3SvhUSEx6KeVclZjY4NiPxN/utpYT25FfE28=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Q3fZP9xub1KcONYQnv1ttGD27I5rxONcqTpOzDnOZNiia5L/TO7ISZxXFWCRUSmom
+	 1bYwWH7o/EoJsqnLyKVkRtPTTc42wwy1ZY6tFlxb0ha1+Rfmzgxa/Tx4loHAsAyKRl
+	 5JiIfdZVGvjcD8efAbkKRMOPRVaZz6MqSP8Kc9blghzPNjN8XlEhlwXFFM00u2qUKT
+	 V1NdSGC7uE0qvR0zONt/JkAV+cme9UozgYA3lbn3U3h2dsvE6ymYOSsSOKEbvA8aD8
+	 lZZECdwKyTFbCB7YdcDYQ0FcmOoJIcPEeyba2WcW1BU97xYKlvd0lQ3xs6UXowLMai
+	 f2Tjg0zEjtXsg==
+Date: Mon, 7 Dec 2026 08:43:54 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 00/29] runfd: Staged namespace execution
+Message-ID: <axZVqmI4W_TRE9_j@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,68 +116,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SHCAS01.spreadtrum.com (10.0.1.201) To
- BJMBX02.spreadtrum.com (10.0.64.8)
-X-MAIL:SHSQR01.spreadtrum.com 6B76gBFU003789
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
-	s=default; t=1796625756;
-	bh=88HjqV2Q3jFcssJ/UXOzSFOwKyT9RcG60cr6PQnxaKI=;
-	h=From:To:CC:Subject:Date:In-Reply-To:References;
-	b=vgKhvHpgpNouNnlRiY7upUYS5qRjtSX8U77eWlzFfWWWwvAx+HiNxyXGvIzPzfnhQ
-	 rTHZDgfLD1eFpncaxcf0eBMrfJLT7TFeS/AALkCxMCrZdOK+mq5IVT3poK0UiwY0ie
-	 2rOVu/j8auT0AgMDrLH+N1hmj3HTY1+Xvs/nsG9uPkGweheufR5IZkBkSBcaYJg/BV
-	 N32jweZ4LTSGXty2+EHKkOU/o/FnzBz2eEAUCLFdRaIHgUlxZeWgMYG0przWML8kuN
-	 lkNkrxEh4J+sE5zg7xIkNGVyeOcB6vT6FH/8RZqsXV7s5YXNfIx8PZGXu86tWtWszy
-	 FuvUAWDVbOfXQ==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 
-f2fs_invalidate_folio() used to be shared by the data, meta, node and
-compress-cache address spaces. The inode number check at the entry
-distinguished data inodes from meta/node inodes, and the
-partial-invalidation guard before folio_cancel_dirty()/ffs_detach_free()
-kept those address spaces from dropping their folio state when only
-parts of a folio were invalidated.
+On Mon, Dec 07, 2026 at 06:40:13AM +0200, Jarkko Sakkinen wrote:
+> RESOURCES
+> =========
+> 
+> [1] https://lwn.net/Articles/780364/
+> [2] https://github.com/jarkkojs/systemd/tree/main
+> [3] https://github.com/jarkkojs/bubblewrap/tree/main
+> [4] https://github.com/jarkkojs/podman/tree/main
+> [5] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/ucells.git/
+> [6] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/
+> [7] https://lore.kernel.org/all/20190217001152.GR2217@ZenIV.linux.org.uk/
+> [8] https://lore.kernel.org/all/20190217001440.GS2217@ZenIV.linux.org.uk/
+> [9] https://lore.kernel.org/all/20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com/
+> [10] https://lore.kernel.org/all/axYge9SX8wyIr1Bn@kernel.org/
 
-The meta and node page caches have since been replaced by internal
-block caches, and the compress cache stopped using this callback when
-it switched to the cache implementation. f2fs_dblock_aops is now the
-only caller of the callback. Its folios always belong to regular data
-inodes, so the inode number check is always true, and a partial
-invalidation always returns from the subpage-state branch before
-reaching the tail of the function.
+Bubblewrap, Podman, and SystemD are a bit too correlated targets to
+derive any conclusions. Getting any of them right gets two other in the
+ballpark right.
 
-Drop both stale checks. No behavior changes for the current callers.
+Next, I will patch Chromium's sandbox [1] and try to get that working
+inside a Debian VM. Getting Chromium right gets most of the Linux
+desktops right; at least in the ballpark.
 
-Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
----
- fs/f2fs/data.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+If the Chromium trial is successful (to be seen), the combined evidence
+will have full end-to-end operating system coverage.
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index 8f3c39a342e0..14822d560424 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -5883,8 +5883,7 @@ void f2fs_invalidate_folio(struct folio *folio, size_t offset, size_t length)
- 	struct inode *inode = folio->mapping->host;
- 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
- 
--	if (inode->i_ino >= F2FS_ROOT_INO(sbi) &&
--				(offset || length != folio_size(folio))) {
-+	if (offset || length != folio_size(folio)) {
- 		size_t clear_start = round_up(offset, F2FS_BLKSIZE(sbi));
- 		size_t clear_end = round_down(offset + length, F2FS_BLKSIZE(sbi));
- 		size_t clear_length;
-@@ -5927,9 +5926,6 @@ void f2fs_invalidate_folio(struct folio *folio, size_t offset, size_t length)
- 		f2fs_remove_dirty_inode(inode);
- 	}
- 
--	if (offset || length != folio_size(folio))
--		return;
--
- 	folio_cancel_dirty(folio);
- 	ffs_detach_free(folio);
- }
--- 
-2.43.0
+[1] https://chromium.googlesource.com/chromium/src.git/+/master/sandbox/linux/
 
+Br, Jarkko
