@@ -1,119 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796643633;
-	b=uM0tbXhOs5IHGSmp8AwJLPUzAlG7J1BKS2NLHUWqqOIr8bwOON3VULJuLOO58PIF5FWV
-	 xAMZiBn+qpeicx+P430yT4LFjgV9s8nwb4xhrWJK5sdWQjwujNoarQ8FyyqI8T4i4402U
-	 CD85iBLuk6PbglDOEqfyTKVaLtd0SjVlVdAGM1JTSwMNjhq59iY0ymW9p8wd1FHI6ExW2
-	 g/EPaCCWGwfGsyDyHCvSXdTkfENrDSzDpRaRWay+TSrWpKLhqrF2vS2qKzhlc4PPs2kvB
-	 XMuOwGPzsV7ICfAm399WYlagmUlzdb1gfd0BC0cT8uYrkbA3Usk22dTwcEVEYgij0QQ==
+	b=IDR2c+11/MVUEEHdz2I/E0a0NWh4LBkibtDoXSNDgWHiOlptB4c2kQVi3vOcgYkeXTjP
+	 unYUuyxyLpC99nIOunNRXALwv9mNP9U/cSbtYotiAt2k2bc7Me23Q47BIiLApwyga+uMK
+	 LdFZ4Hw1mu0Bbe459Ki//Dt5a5Ow8WbCgbka0nNx/paBC1Fh6a8nJHxSi1OZpTMUv2A8/
+	 pDIRmE9Gxt07Y71r+lITWjNiDPI841zAe3efJIzvQrWaGr1oFKYs20ktRLAqHg8nclyNM
+	 cAjtcHaMzdxQC8YHcU0b7sjAlB8mjzJCeXN6IiGd3VEhfJhsiTJZr0iBoIcyaMarScQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796643633;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TcyuPGxh4m7k9teQ3veRhS8mlDkX5EogxEEy/rspgQg=;
-	b=5HIfRFs5EqaQAzE0NTcbYUcCJhe+at3MBGp6xZaxQtKlecQ1ocRZx4nJrjIKVwYCdDZ5
-	 vLoAwOlfIKow2xdOo7DC3n5TpKOdnNJX4+Ib2pyMemOnaDxsQoTgiBujm9Xu3V6/mIHmH
-	 3bvjhhsFAN71tEmh+Ncr8M0GkulK1H2AHiYSNBof5JTK/o0ZmwqByF4IDNB6othbLim7p
-	 SURmUsqJdwFYxyzsgBOhOOyZ388Yx52NZGBvQWY+g1aae6lKnGDDorMKRIMoIEPX9SzA6
-	 gSUHdTRoidWRgvAIM0b3fNOZtAvbBeJWcl2bO6VbCDP6IQYKfZ38OGjPPrFSvUJTtKg==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=X/tuwi53Hh+8v/XJOwxlWDm+4TK6IyEq7LKJzT9Tjr8=;
+	b=nhtgQ2gqFTkpNfMXYiCHZ3CW+ltQufUx3ZBIRj16ymlD+psTWaADsXIp+sEtDi1Qie+W
+	 6Vt50Sei7nw8Dn9Dqa5ziLmlb86QOp0fi4yGi3Njavo4v9+8Bip7avJ/axbHApjveNYVZ
+	 /8AZFjKLL6jD/XtyCgwH0ggr2vpmFwAkq8bOQ0ICQfmbFbLlk9X2dH0nUvaXQrhWHzn+j
+	 1fYI1bzRSqv9/WyOmEx/BZ1WGOgzJ7laX7veVFYXTargPiv0+dFHB6NISQ/OfAngYBOMR
+	 ckSJyMZM2aq/J5VMC9kmVZSS0VUGbxkKZ26VHBGKGSu2MKjCxYTmIWeAm3h3+hWqp1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbV3Y3kD;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCMrSabX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BC860A262E
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22BC860A262E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F16606A6BB;
+	Mon,  7 Dec 2026 11:40:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbV3Y3kD
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so2133605a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:40:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796643632; x=1797248432; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TcyuPGxh4m7k9teQ3veRhS8mlDkX5EogxEEy/rspgQg=;
-        b=BbV3Y3kDkc4R+pXnfCYCC09MEFdRmyozuSAMxT5WSy+ZUmlTJlQiR9t4LpPhk9FOFe
-         SxVBf0SAk25HJ398EwtqesTQDL42cVkrmgYC9TpOYmlBhsv62OvPtaU6D6slnDIgv0GY
-         RsBZL2DhRgrks5DXr2AdvJ2PAEup4oWylalyAymNWKbGa8QEfQotiumV+6YdhSobYS7l
-         4GS3D+hoI4BVo3KX47NJcllYzfi/YpP5I0W0vmAWuV5dauHxltJmyUqwI0b/h8/Wl/Bb
-         L4gU+3kqreM2dkE+irCOgCb2IVBPM3o6XaeI6r4hrX1waADHP68qIytL56XQZ2UtaY0H
-         oYUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796643632; x=1797248432;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TcyuPGxh4m7k9teQ3veRhS8mlDkX5EogxEEy/rspgQg=;
-        b=i632X35P/G/Wbz56wb0JKQL72Sc68K+c3r67DQcMmwz+WGmcqF6/lH/eN+gt+1vjKf
-         74A5LE3+MsX+gfcTyhIqUk9s9ZsIpfIO77z3oTr+BwYvTCJ1NtgKumIASLWlaOg8xf61
-         divvoa4ekrgkQYkkDt3LEJ6eFgRSQ1CEjKcjqKxj9f88zDAxuntKmuCaYHI5Yr+C3vXV
-         9XcgYqCc+C4D0yIex1dHr7Vdk8id+FvEOYd8g1RRirrLck4f+uDmt3AyeV5C4v09A9z+
-         bkPAMiA6ueb4yUiR3+p0JGDfQT2rAuCd0ws3Qtj1AdmXDdbswwIp01rKdHGFO05/X8I7
-         OHbg==
-X-Forwarded-Encrypted: i=1; AL+hErFShyWCOYBKDmjOZ5bbR1QZX5fuvr6VR52p8lKiCyI2fieGxr6MAyKmSXuf+vl6gzc3t33Nknso9ga+GXo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjxadwd4CWM6GdcDAUv4rsAOYeVmTxCmKH6uC9keaTx3xvV+M/
-	wEvirFAvaF9347e9FZ67sMW+PdrkB6P26c6e6j5xNoFb3iVnxszgkqvQ
-X-Gm-Gg: AZFdTZd8rXwXCaLWHddbtqbPkcPcisda9rKnQq1N5ZNshtbQJmCQWxhPvx+Rn0nS3sJ
-	MnVOQTZgLIJgn4mTPbbofSma3KdnlkTdqUH7LdhIsD1bAx3ush70g9gIXJcafqkqvBGajcgFoGk
-	+hDSBxNELdpE4DVuuiGWd7lEZ7JmkXj2sLIx3EwDQBbQBslPq5jK0l9wM0JtZ54vZt7Oc7Of3nG
-	ieHjm+amW9zTq6y3qSsW9XtJzWUoiYLDJx5l9nnd5HfYwmSoWzdb16SYvbX4soyyRQYSZDppMRZ
-	4OdRn9Teg2bR4Ce9CWI89+tonZZT4MUjXWhXv9lFB0FD1avRreYUcQgk12NHC8seCgc3Wvn22W6
-	v6WbSIQy3RLZvoJFCFlpuZ996iiJt2pVfHUWOrpXduqy3da8bCuzsTw47MdLKhyjR5Cy+Ibnp7V
-	WPTOcci8ompCpjI3fSL0j2bw/eB+a2017Lesoh2IfDlYfJaRS+gL+yLh7a+ld2xy6FIlHLst4FY
-	Ct8YB4VkwkvhGAmtkv4WlLzj9pk74eClgpcFLq0tN1UxiAnOAGhb05eOSRoKHrc/OQEpxJcHypM
-	l6tQgiCgngkAP1JLVEWTSefNpp3VifDykYJsbc/dDrxFRzLPNcAb6SGq2AzQbXgzt8DWQZJHxnS
-	9MEq5H+HIdRljRrL86RJO5UhYyh3QsyZwBgx/WxJWSYJA
-X-Received: by 2002:a17:90b:2c88:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b5e063ec52mr8750349a91.18.1796643632342;
-        Mon, 07 Dec 2026 03:40:32 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm17178836a91.0.2026.12.07.03.40.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:40:32 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Oder Chiou <oder_chiou@realtek.com>,
-	Shengjiu Wang <shengjiu.wang@nxp.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Support Opensource <support.opensource@diasemi.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	u.kleine-koenig@baylibre.com,
-	Arnd Bergmann <arnd@arndb.de>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
-	amade@asmblr.net,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Chancel Liu <chancel.liu@nxp.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	Tristan Madani <tristan@talencesecurity.com>,
-	patches@opensource.cirrus.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 5/5] ASoC: codecs: rt5670: Use devm_pm_runtime_enable()
-Date: Mon,  7 Dec 2026 18:39:26 +0700
-Message-ID: <20261207113926.491450-6-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207113926.491450-1-phucduc.bui@gmail.com>
-References: <20261207113926.491450-1-phucduc.bui@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCMrSabX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 387161F00A1A;
+	Mon,  7 Dec 2026 11:40:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796643633;
+	bh=X/tuwi53Hh+8v/XJOwxlWDm+4TK6IyEq7LKJzT9Tjr8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HCMrSabXdUqnohhI846h0Yc6zhwcgzRidFrR8r3sF+gvhsZcuRjogUpheeUJa3KCn
+	 PM6auRANOxRaM6h/R/48+MfLd0gRmCxTAGpnmebMeyD4x8Zuzu7SkCJvKaX/mJwv/r
+	 bH/DpGlOXCGAVCf428/FchCzSng/npaO6cf2Qsib++iRQb+ULJ8h9eV2tfKMvYuau7
+	 GJM9X/pUaqXSANVJwooR349rEFQVuFXDPY3T45oHqPMd/aZx2PYfbu/eh9Fxo8nkTS
+	 mTUQGZiTc8fzii2wUrrljH+vEnGXZNPMmVKkWAw1qxo5p5lpzBa4L/nGc3Sq9k3rvF
+	 IHTt4/ysk512g==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 22/30] MIPS: SGI-IP27: don't register a w1 master on an XBridge or PIC
+Date: Mon,  7 Dec 2026 12:39:36 +0100
+Message-ID: <d849752cf5260a30488b36cbce8bb6f2221159f7.1796598827.git.kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
+References: <cover.1796598827.git.kaloz@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,59 +60,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+On an XBridge the b_nic register's 1-wire bit-bang path reads back a
+constant mcr, so a sgi_w1 master registered there enumerates nothing but
+phantom slave IDs. Move the w1 registration into bridge_w1_create() and
+call it for classic Bridges only. On IP35 the L1 supplies the board part
+number and MAC address instead.
 
-Replace pm_runtime_enable() with devm_pm_runtime_enable()
-and remove the redundant remove callback.
-
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- sound/soc/codecs/rt5670.c | 23 +++++------------------
- 1 file changed, 5 insertions(+), 18 deletions(-)
+ arch/mips/sgi-ip27/ip27-xtalk.c | 41 +++++++++++++++++++++++++--------
+ 1 file changed, 31 insertions(+), 10 deletions(-)
 
-diff --git a/sound/soc/codecs/rt5670.c b/sound/soc/codecs/rt5670.c
-index c34e7c590c85..98fb43f04a3f 100644
---- a/sound/soc/codecs/rt5670.c
-+++ b/sound/soc/codecs/rt5670.c
-@@ -3315,25 +3315,13 @@ static int rt5670_i2c_probe(struct i2c_client *i2c)
- 
- 	}
- 
--	pm_runtime_enable(&i2c->dev);
-+	ret = devm_pm_runtime_enable(&i2c->dev);
-+	if (ret)
-+		return ret;
- 	pm_request_idle(&i2c->dev);
- 
--	ret = devm_snd_soc_register_component(&i2c->dev,
--			&soc_component_dev_rt5670,
--			rt5670_dai, ARRAY_SIZE(rt5670_dai));
--	if (ret < 0)
--		goto err;
--
--	return 0;
--err:
--	pm_runtime_disable(&i2c->dev);
--
--	return ret;
--}
--
--static void rt5670_i2c_remove(struct i2c_client *i2c)
--{
--	pm_runtime_disable(&i2c->dev);
-+	return devm_snd_soc_register_component(&i2c->dev, &soc_component_dev_rt5670,
-+					       rt5670_dai, ARRAY_SIZE(rt5670_dai));
+diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
+index e956183d1a3e..123e96fc214c 100644
+--- a/arch/mips/sgi-ip27/ip27-xtalk.c
++++ b/arch/mips/sgi-ip27/ip27-xtalk.c
+@@ -38,13 +38,10 @@ static unsigned long ip27_cpu_intr_offset(int cpu)
+ 	return cputosubnode(cpu) ? HUBPI_OFFSET : 0;
  }
  
- static struct i2c_driver rt5670_i2c_driver = {
-@@ -3342,7 +3330,6 @@ static struct i2c_driver rt5670_i2c_driver = {
- 		.acpi_match_table = ACPI_PTR(rt5670_acpi_match),
- 	},
- 	.probe    = rt5670_i2c_probe,
--	.remove   = rt5670_i2c_remove,
- 	.id_table = rt5670_i2c_id,
- };
+-static void bridge_platform_create(nasid_t nasid, int widget, int masterwid,
+-				   enum xtalk_bridge_type type)
++static struct platform_device *bridge_w1_create(nasid_t nasid, int widget)
+ {
+-	struct xtalk_bridge_platform_data *bd;
+ 	struct sgi_w1_platform_data *wd;
+ 	struct platform_device *pdev_wd;
+-	struct platform_device *pdev_bd;
+ 	struct resource w1_res;
+ 	unsigned long offset;
  
+@@ -53,7 +50,7 @@ static void bridge_platform_create(nasid_t nasid, int widget, int masterwid,
+ 	wd = kzalloc_obj(*wd);
+ 	if (!wd) {
+ 		pr_warn("xtalk:n%d/%x bridge create out of memory\n", nasid, widget);
+-		return;
++		return NULL;
+ 	}
+ 
+ 	snprintf(wd->dev_id, sizeof(wd->dev_id), "bridge-%012lx",
+@@ -84,6 +81,35 @@ static void bridge_platform_create(nasid_t nasid, int widget, int masterwid,
+ 	}
+ 	/* platform_device_add_data() duplicates the data */
+ 	kfree(wd);
++	return pdev_wd;
++
++err_put_pdev_wd:
++	platform_device_put(pdev_wd);
++err_kfree_wd:
++	kfree(wd);
++	return NULL;
++}
++
++static void bridge_platform_create(nasid_t nasid, int widget, int masterwid,
++				   enum xtalk_bridge_type type)
++{
++	struct xtalk_bridge_platform_data *bd;
++	struct platform_device *pdev_wd = NULL;
++	struct platform_device *pdev_bd;
++	unsigned long offset;
++
++	offset = NODE_OFFSET(nasid);
++
++	/*
++	 * An XBridge's b_nic register reads back a constant mcr on the
++	 * 1-wire bit-bang path, so a sgi_w1 master there enumerates only
++	 * phantom slave IDs. Only a classic Bridge gets one.
++	 */
++	if (type == XTALK_BRIDGE) {
++		pdev_wd = bridge_w1_create(nasid, widget);
++		if (!pdev_wd)
++			return;
++	}
+ 
+ 	bd = kzalloc_obj(*bd);
+ 	if (!bd) {
+@@ -152,11 +178,6 @@ static void bridge_platform_create(nasid_t nasid, int widget, int masterwid,
+ err_unregister_pdev_wd:
+ 	platform_device_unregister(pdev_wd);
+ 	return;
+-err_put_pdev_wd:
+-	platform_device_put(pdev_wd);
+-err_kfree_wd:
+-	kfree(wd);
+-	return;
+ }
+ 
+ static int probe_one_port(nasid_t nasid, int widget, int masterwid)
 -- 
-2.43.0
+2.47.3
 
