@@ -1,65 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659900;
-	b=R5Ju2LxKxLWZ6ztuQGcnB+OEjmanuoEIM58GTZ8SQbyPbZ35edzpZfweQcgdOI031vxZ
-	 CECCSAqw0WaKHDIIP+u0xvlrF0xFGzjdaq98lV+JdlMD8QHTkkIJoKcwzjoCKapN+LIHz
-	 DbNe19AM59eoojvSyKhUL0hm66kpFOBbQEpewjEboPMYarRlgeS+junTedhoP0yfHu6++
-	 Xzs4w6Hj6ZyZzexYAX4nU8qAzgmfdImuIljC4lJDppm14fZgPKwnp/bFrRfbIGQ04W+X8
-	 aMJm1fusACQTgAfl7VY0fumvhpeArNs/W83pSLlrK7wnQVfSwHIfc6KBBz842EZZbMQ==
+	t=1796659901;
+	b=DuhvuJy7oDcgVh7rElzdYWDsBclr9DGukjL3MUwYNKY2qpWNF9r66Bv6t78oSNhnRebt
+	 NtIQ8BgH30dIdRYDr/eEfCuMtIOcRB5FefY/IQr1mqT/hSfRFb2yKT9OzAizTeY8e2ppx
+	 IPVx4PFU7q0yzRGtidq92N3ChPtnj7s708N7CBssApxxsQwlBf48Iu6Bpvp4qW+5J/2jx
+	 2yCn+X6sY0CMPAoJc/D8u2QfLzSx7d998Km30HfWAG1QILP0Wbsk2wVRdTnuuxMK/693h
+	 q/LUmIQkdJk6cafSR7fdvt14qdlb7xG9uB6H8Mx2IpeoMdAcJ1sIc6wBc9cNxJf6muQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659901;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=diygyHWGTMzZljshZiCz1qgCw9bvV9IKOEk++7H6heQ=;
-	b=ePug8nmHNNt9DipPIshnmth8nD953aXQXxyeWJ0OIAaRYQn6EGMmsdCiJsmQ46Uq6mnm
-	 epxVFnfgg4npCUk+fno8ZSdzHUhCcRso9JBbgg4L7H6bFM33fOvYKQWB7R6XaMP+pCLRx
-	 r6mPykNhApM/w4BGCIM5BZmXprIufoU61uvFgpUQrOvF+cHBpC5Z/rICmVaetUQu5fPVs
-	 LlUtYJftGzb8MDZp2s4C0C2yfbsWa89FsODnuupYnFaWCAQJjdW4vz/GaLlNW2Es7EV17
-	 RYaLfWadvDJBoPcueDZGWReEQ/oZOBgtrlGB5aQwxibmKUyw5+owz+nwouL0M/2Qakg==
+	bh=StLsB8KdrExAE+mkqSDnku0AJgYVHkzXfkg/91gqCC8=;
+	b=EAZqcgA3QdOIUS6TYR805VvXYNxANWjer/BQ84nAW7gHAjHLb9PuTzWbVzmIOHiBlZ0G
+	 OttLb+c5jFqAfXBZJYeRcaUJAn6ojT4xPMz9lw45o90/UwxA5n8+DaW0n+QqAkeVwASA6
+	 tS2SKKEDXxG+40+n4UZD4mRwKQBlUdQWfF6/vgm2c1txdjuwGfDO2hLp5wEHU76g+iW0F
+	 Aml+foD7D9g5UfwrIZLG7Gb713mg4g5msurM2736XaFhGu19XM/EtxxPPnZRqRW4fjcCG
+	 dv8nTDCim/mlJpGM+iCo1vBjZjav4SKZxhoV+JTgWWYYTF9bJmySHFhrEBb1bE+7IWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=H6oLTsUH;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ULa5qExB;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=cDXMLXvv;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sK35LiOg;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9014606B6A4;
-	Mon,  7 Dec 2026 16:11:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9014606B6A4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B9D607399A;
+	Mon,  7 Dec 2026 16:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7B9D607399A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=H6oLTsUH;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ULa5qExB
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=cDXMLXvv;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sK35LiOg
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796659897;
+	s=2020; t=1796659899;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=diygyHWGTMzZljshZiCz1qgCw9bvV9IKOEk++7H6heQ=;
-	b=H6oLTsUHe3kqmzCMIyQMXLvrm/QQCc2U+HbvkQxpqXBhIl2Mz64BR97WD5bkQQQpsEI1GC
-	2U0XV3KR0U8KAl3T3BmoYIM9HAblYkdLza+6fSQ8/m/QQPheT3ue0hm7t51In83E4IQvtk
-	p4masWKGU12MK+wZrE3LSSYSMz9srB2RFXKQQvlOIMAnpFIwddcwfsFFv0/T9srYBe6G8T
-	SKzWcXJcYTRjLU0incVzeXM/KQ+1Irwi9xr1brWrSKcpHOzfFrtZJtsNUl4E5MBbovwn8s
-	Qz0DzeAC78fm1mg/UUTLnER86bEsj4HOvjJpcwdgyweTIGii7ZLTrY+Zspo76g==
+	bh=StLsB8KdrExAE+mkqSDnku0AJgYVHkzXfkg/91gqCC8=;
+	b=cDXMLXvvgxmZjjUhWhBY9sykcYnyU2YIJMDE9sSK2YeJiuPJLy2kFL6Tl1G7EjJsX564pA
+	iLPyC+wwxq+9sZwoai0pGIKgZXI5EZ+cD26BcS35F7p9yGHr1E4DqShGg+kIZGUoJZDxV+
+	L3PmeuswhWVCmVEqdH/i1UDS/M3Koq9OYiVYxo0mCHT6Fhw1Tf77wsuSoaXNCsa3KSN2tU
+	3rlHdhU4eL7P9oKX0KrEHQit9CV6BEms+7FJ9yuj7syqpVJ1GZdWDditTexKqr2usQTzkg
+	NuK1rOxl3wzGwo6pNSgSLdXJ5ZLlDC98+Em5F87A9DmVkKZZi8Ki/23nbxQiZA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796659897;
+	s=2020e; t=1796659899;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=diygyHWGTMzZljshZiCz1qgCw9bvV9IKOEk++7H6heQ=;
-	b=ULa5qExBCXaxPMlh6dPKAEL7Gze1Cs4zKKllMXPk4WMFpGF8AhgioFv5FzSJbj5AyuOyy/
-	0YvLZBu0XGfAkbAw==
-Date: Mon, 07 Dec 2026 17:10:24 +0100
-Subject: [PATCH 23/40] tracing/timekeeping: Add a tracepoint for the
- deviation of auxiliary clocks
+	bh=StLsB8KdrExAE+mkqSDnku0AJgYVHkzXfkg/91gqCC8=;
+	b=sK35LiOg6oGG4qIbeNcmZ0EOVpstIwUWnwwwWhRJOGETj8P3U8LhklNaTw/y+Q4At9xZZW
+	8GbjAX3kDOyczABg==
+Date: Mon, 07 Dec 2026 17:10:26 +0100
+Subject: [PATCH 25/40] hrtimer: Split up __hrtimer_run_queues()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,7 +70,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-auxclock-nanosleep-v1-23-0cd360894879@linutronix.de>
+Message-Id: <20261207-auxclock-nanosleep-v1-25-0cd360894879@linutronix.de>
 References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 In-Reply-To: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
@@ -84,90 +83,95 @@ Cc: Jan Kiszka <jan.kiszka@siemens.com>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
  linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=2537;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=3187;
  i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=Fd0QQS0mMeTr6E5gp1ps727XVJIbKXvZLYkTq8U+gtw=;
- b=Qe+Ck+guT3VNlsTcjWdBf7CTlfUz1KCs+SrDegSAP1/xKjHQqQ0Tvmwp0VW7uOC9yXVNQacmL
- ZRxSo0dn6DHBv2ULa+sfzZUi1fKYUohBo2CIrHgwiHn9YvRn49raqAj
+ bh=R7p2DqLIPw0qoktweWxTpmerAwMy25QNNzv38+mUJVU=;
+ b=jxKHzYzMJeXwqYTJ0tte/yEcKoHWMAfy8+VPGiuv8b0/vfFmUtWk/JZTu8S+8G70ETMgbMcks
+ Y48mF6hwo8GDevKHSVS/HkcnsVGfqOqzMmsBLLbpny/MhRnQ8U87aKq
 X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
  pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-The conversion between auxiliary clocks and the monotonic clock
-becomes more imprecise over time. The timekeeping logic adjusts
-the conversion if it deviates too much.
+hrtimers for auxiliary clocks are about to be added. They will require
+special handling in __hrtimer_run_queues() to calculate 'basenow'.
 
-Add a tracepoint for the deviation, so it can be validated.
+Split up the function to make upcoming changes to it cleaner.
 
 Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
 ---
- include/trace/events/timekeeping.h | 21 +++++++++++++++++++++
- kernel/time/timekeeping.c          |  7 +++++++
- 2 files changed, 28 insertions(+)
+ kernel/time/hrtimer.c | 54 +++++++++++++++++++++++++++------------------------
+ 1 file changed, 29 insertions(+), 25 deletions(-)
 
-diff --git a/include/trace/events/timekeeping.h b/include/trace/events/timekeeping.h
-index e982bb179e61..e6fd73ff6741 100644
---- a/include/trace/events/timekeeping.h
-+++ b/include/trace/events/timekeeping.h
-@@ -6,6 +6,27 @@
- #define _TRACE_TIMEKEEPING_H
- 
- #include <linux/tracepoint.h>
-+#include <trace/misc/timekeeping.h>
-+
-+TRACE_EVENT(timekeeping_auxclock_deviation,
-+
-+	TP_PROTO(clockid_t clock, ktime_t deviation),
-+
-+	TP_ARGS(clock, deviation),
-+
-+	TP_STRUCT__entry(
-+		__field( clockid_t,	clock		)
-+		__field( ktime_t,	deviation	)
-+	),
-+
-+	TP_fast_assign(
-+		__entry->clock		= clock;
-+		__entry->deviation	= deviation;
-+	),
-+
-+	TP_printk("clock=%s deviation=%lldns",
-+		  decode_clockid(__entry->clock), __entry->deviation)
-+);
- 
- #endif /*  _TRACE_TIMEKEEPING_H */
- 
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index ef73c7cfa6dd..2bccb7739cb4 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -74,6 +74,7 @@ static inline bool tk_get_aux_ts64(unsigned int tkid, struct timespec64 *ts)
+diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
+index 9b6a688737e0..8b53e36b10fc 100644
+--- a/kernel/time/hrtimer.c
++++ b/kernel/time/hrtimer.c
+@@ -2102,37 +2102,41 @@ static void __run_hrtimer(struct hrtimer_cpu_base *cpu_base, struct hrtimer_cloc
+ 	WRITE_ONCE(base->running, NULL);
  }
  
- static inline struct tk_data *aux_get_tk_data(clockid_t id);
-+static inline clockid_t tkid_to_clockid(enum timekeeper_ids tk_id);
- 
- /*
-  * We need to convert between auxiliary and monotonic clock timestamps.
-@@ -327,6 +328,7 @@ static void tk_aux_update_core_mono_conv(struct timekeeper *aux_tk, bool clock_w
- 		 */
- 		deviation = ktime_sub(ktime_mono_to_aux(mono_conv, mono_now), aux_now);
- 		do_update = abs(deviation) >= TK_AUX_UPDATE_DEVIATION_THRESHOLD_NS;
-+		trace_timekeeping_auxclock_deviation(tkid_to_clockid(aux_tk->id), deviation);
- 	}
- 
- 	if (!do_update)
-@@ -3610,6 +3612,11 @@ static inline unsigned int clockid_to_tkid(unsigned int id)
- 	return TIMEKEEPER_AUX_FIRST + id - CLOCK_AUX;
- }
- 
-+static inline clockid_t tkid_to_clockid(enum timekeeper_ids tk_id)
++static void hrtimer_run_base(struct hrtimer_cpu_base *cpu_base, struct hrtimer_clock_base *base,
++			     ktime_t basenow, unsigned long flags, unsigned int active_mask)
 +{
-+	return CLOCK_AUX + tk_id - TIMEKEEPER_AUX_FIRST;
++	struct hrtimer *timer;
++
++	while ((timer = clock_base_next_timer(base))) {
++		/*
++		 * The immediate goal for using the softexpires is
++		 * minimizing wakeups, not running timers at the
++		 * earliest interrupt after their soft expiration.
++		 * This allows us to avoid using a Priority Search
++		 * Tree, which can answer a stabbing query for
++		 * overlapping intervals and instead use the simple
++		 * BST we already have.
++		 * We don't add extra wakeups by delaying timers that
++		 * are right-of a not yet expired timer, because that
++		 * timer will have to trigger a wakeup anyway.
++		 */
++		if (basenow < hrtimer_get_softexpires(timer))
++			break;
++
++		__run_hrtimer(cpu_base, base, timer, basenow, flags);
++		if (active_mask == HRTIMER_ACTIVE_SOFT)
++			hrtimer_sync_wait_running(cpu_base, flags);
++	}
 +}
 +
- static inline struct tk_data *aux_get_tk_data(clockid_t id)
+ static void __hrtimer_run_queues(struct hrtimer_cpu_base *cpu_base, ktime_t now,
+ 				 unsigned long flags, unsigned int active_mask)
  {
- 	if (!clockid_is_aux_clock(id))
+ 	unsigned int active = cpu_base->active_bases & active_mask;
+ 	struct hrtimer_clock_base *base;
+ 
+-	for_each_active_base(base, cpu_base, active) {
+-		ktime_t basenow = ktime_add(now, *base->offset);
+-		struct hrtimer *timer;
+-
+-		while ((timer = clock_base_next_timer(base))) {
+-			/*
+-			 * The immediate goal for using the softexpires is
+-			 * minimizing wakeups, not running timers at the
+-			 * earliest interrupt after their soft expiration.
+-			 * This allows us to avoid using a Priority Search
+-			 * Tree, which can answer a stabbing query for
+-			 * overlapping intervals and instead use the simple
+-			 * BST we already have.
+-			 * We don't add extra wakeups by delaying timers that
+-			 * are right-of a not yet expired timer, because that
+-			 * timer will have to trigger a wakeup anyway.
+-			 */
+-			if (basenow < hrtimer_get_softexpires(timer))
+-				break;
+-
+-			__run_hrtimer(cpu_base, base, timer, basenow, flags);
+-			if (active_mask == HRTIMER_ACTIVE_SOFT)
+-				hrtimer_sync_wait_running(cpu_base, flags);
+-		}
+-	}
++	for_each_active_base(base, cpu_base, active)
++		hrtimer_run_base(cpu_base, base, ktime_add(now, *base->offset), flags, active_mask);
+ }
+ 
+ static __latent_entropy void hrtimer_run_softirq(void)
 
 -- 
 2.56.1
