@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638870;
-	b=aOA/CiEqQDxNbnErIbkBTV2icespmG/18aDLjiHoSKM9BihzVt1XE8UpVCqARNeBIU0T
-	 2gQNFRo5zNmnM1mjtvtz/maDQ8vHw9IIhI+u2LYARI2NgwmyrLhusxrvca9Xi72Qmefzd
-	 qdkXuDBXktgC/sZnSnSrLbhSOYPIuZmA9TRKJKbjR1W9D7t7cmEKxXDiVwCfdBg8JM0hZ
-	 /77zMqfMzVlbhHU+0T1792EvnfOQd3d6eEmZp0jjCOk3wF6NGSh1CVvWT14s+12GCBc6P
-	 nSDrUFxLIJohj4D4eZtN5sNllTtg3/Blv/RbxfY50/wNslhpGK6RohjcPsrm1KfVfyw==
+	t=1796638874;
+	b=KgyBi8f8/j0XFN6dIUmg19vHMuZYV2287QLr79v46X0oUdmLE5ZyfEkhahh33tqOAW8a
+	 V0Lz773T8/3qmoY9Dz6v1M2V7Xbvf/0KT3PYwTITr1tS8DCU7k9uBU7HWfwFyJg67zNXs
+	 7o+tUc1e+BSCfBJ0ntgB4dQcggEJSYVL2GSX7lPcTX3Q6SPTmlmtPvUHz8/LTJZM2mTjV
+	 2oibr4DR54LwcsQdX50vUlbW2hz1xcUNK9XakfXNcVmlA9/rC/MKKem0Mywq6qNjGHGDK
+	 +rb9N08Ps3zE11AZUYAogTxDzjI1AvS8YaavR9oeE3TxxdEJGCAQUFjvin9mzz8svMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638870;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Zpd610zv8Nko+N38gmEKyPCLhfGhkz6kVkBWhj50XBo=;
-	b=llSZRARfi1Mq6Olf3SUlUURkS2lud+W8iCBFDJN7Jp0XT6hkZDxFUFtlGsXZD809yfSZ
-	 m55Cv8z8V/kv2bqU3UOj8P90TCA//lCAD99GAz2G2E9C4y0F7MTSmsY64n1g1V7btmS2q
-	 DPFARmAkwNTJIlnRnuK3LhCGKDxXSLbMtUw2l/KrfuFEk03Y/XbFMiFaFGPGzhNq1BFcb
-	 SwemswJx6hBrXrAC29yJ27Fl5M4XN07jOl60+1mTSH4wISattTLG1D5Nu1I12Fn5v8z8S
-	 ryRJAvRwLmLB7JnjT2JgisyLOxMOJ18bs2YGKKxsdIEXxeVvsCWcROMIKJhQoqHwiqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638874;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=Tpr6GZf9OUpubQYYEBMfELGs50F12jedJx7U7yWBxZU=;
+	b=s2ay3M5nsNdJSJNYa8uyOecLaUb6mhK7MIX9wC8OX+Md36ClQWnaBSVBUhk2jVic+FQv
+	 sAmUuNqLgEtsf6Xn+T95PKTtPfeB6WNhbT2EgPiWTYt1WGGn0H9cI8AvLVF/r4Js2h0aH
+	 eHJFj1ldBMhrRInE1INKpvLMDHASspRonO9mDCu2wkZUpcqPFEYPq01xLN7r6xnYPs2wP
+	 Sm3bdw8IViTpHIH28vEBAD6SvS/tTl+df3+S+F1hzzZvokh2DZQv2gOPG5XIz4ZMLIpmM
+	 vkfmAWSLgJZ+l/sapEKgZ1vBogqND4QMsl3kVVclsGrxubySnLN7OvpXlWjVkP/97yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UL3oEOPY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XD0bsVfm;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BC644606A32F;
-	Mon,  7 Dec 2026 10:21:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB8AD606A33A
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:21:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB8AD606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UL3oEOPY
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6E2191F00936;
-	Mon,  7 Dec 2026 10:21:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638870;
-	bh=Zpd610zv8Nko+N38gmEKyPCLhfGhkz6kVkBWhj50XBo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UL3oEOPY+pz6IB5Yo9TgNyox1W0zns1ueUv4jNjUwEO06cYqlavobEUTpW4eJMJlb
-	 3YRPeVCWzr9Hu+7H+G9V+ymFHUUhR9M3nzhGuCtSfziLD6xfQnRgBuzjLiREScSjKv
-	 51Gg2CVPigQ5TaECJ9xytC6pS4KYCRacCRvW6IECIckgHm95sOKazy+7hbeHysmRgn
-	 F8ynM2kc5figSrR3tCDVvEWecp8O9+rgoksqt5d1t6JxX4OeRIPA9jU0CL3kpWXfyN
-	 WWehROF7mn6KQlAHl9EyEmBLbYhU4genNaHhdW8hNlBRleb6gLPIFtiSiyj5QmMTz3
-	 36vJwDTiqP4mg==
-Date: Mon, 7 Dec 2026 11:21:06 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: kernel test robot <lkp@intel.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: Re: drivers/nvmem/core.c:1061:15: sparse: sparse: incorrect type in
- initializer (different base types)
-Message-ID: <zxdb7mamgqb5jx6zf23oz4sibtalcs4pj3pz4og6ndcs3qtuxl@xghbhymlpp6e>
-References: <20261205085222.ng09iXZK-lkp@intel.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XD0bsVfm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796638873;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Tpr6GZf9OUpubQYYEBMfELGs50F12jedJx7U7yWBxZU=;
+	b=XD0bsVfmVYkn2NkN7fE6flqss+zTBtrn9iUVob/uaIzsKzIQJpNrD3AKeiFavyLem9fPUW
+	xbaoxpfarLGtKs0Z+S5RD/fLa0KiKKaA2sYvVjF85K4HqSKnCMzcUHqExwazNhgTpaxrGf
+	FC09h5WnEWKqTxZmxTt/4VvcZecNbXY=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-663-1rDxCQbjNUmA3YnSTFIzYg-1; Mon,
+ 7 Dec 2026 10:21:09 +0000
+X-MC-Unique: 1rDxCQbjNUmA3YnSTFIzYg-1
+X-Mimecast-MFC-AGG-ID: 1rDxCQbjNUmA3YnSTFIzYg_1796638866
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CFC1E1944D1F;
+	Mon,  7 Dec 2026 10:21:05 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4F5E81801A7C;
+	Mon,  7 Dec 2026 10:20:59 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev@vger.kernel.org
+Cc: Petr Oros <poros@redhat.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Henry Tieman <henry.w.tieman@intel.com>,
+	Anirudh Venkataramanan <anirudh.venkataramanan@intel.com>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Jesse Brandeburg <jbrandeb@kernel.org>,
+	Preethi Banala <preethi.banala@intel.com>,
+	Kiran Patil <kiran.patil@intel.com>,
+	Dan Nowlin <dan.nowlin@intel.com>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Alexander Nowlin <alexander.nowlin@intel.com>,
+	Ivan Vecera <ivecera@redhat.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Subject: [PATCH net v2 04/10] ice: restore the default XPS map after a netdev TC change
+Date: Mon,  7 Dec 2026 11:20:21 +0100
+Message-ID: <20261207102028.1027184-5-poros@redhat.com>
+In-Reply-To: <20261207102028.1027184-1-poros@redhat.com>
+References: <20261207102028.1027184-1-poros@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,66 +104,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205085222.ng09iXZK-lkp@intel.com>
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On Sun, Dec 06, 2026 at 12:28:38PM +0100, kernel test robot wrote:
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-> head:   28a23309c8e40d651faf4cc3cc9b71458a11b987
-> commit: 6a7b4134fb7ad56c62dcce032607eda51f2ced24 nvmem: protect nvmem_device::ops with SRCU
-> date:   9 weeks ago
-> config: sparc-randconfig-r2300-20261203 (https://download.01.org/0day-ci/archive/20261205/20261205085222.ng09iXZK-lkp@intel.com/config)
-> compiler: sparc-linux-gcc (GCC) 14.4.0
-> sparse: v0.6.5-rc1-94-g0d159c10
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205085222.ng09iXZK-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Fixes: 6a7b4134fb7a ("nvmem: protect nvmem_device::ops with SRCU")
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261205085222.ng09iXZK-lkp@intel.com/
-> 
-> sparse warnings: (new ones prefixed by >>)
-> >> drivers/nvmem/core.c:1061:15: sparse: sparse: incorrect type in initializer (different base types) @@     expected void *__tmp @@     got struct nvmem_operations * @@
->    drivers/nvmem/core.c:1061:15: sparse:     expected void *__tmp
->    drivers/nvmem/core.c:1061:15: sparse:     got struct nvmem_operations *
->    drivers/nvmem/core.c:1084:15: sparse: sparse: incorrect type in initializer (different base types) @@     expected void *__tmp @@     got struct nvmem_operations * @@
->    drivers/nvmem/core.c:1084:15: sparse:     expected void *__tmp
->    drivers/nvmem/core.c:1084:15: sparse:     got struct nvmem_operations *
-> 
-> vim +1061 drivers/nvmem/core.c
-> 
->   1047	
->   1048		blocking_notifier_call_chain(&nvmem_notifier, NVMEM_ADD, nvmem);
->   1049	
->   1050		return nvmem;
->   1051	
->   1052	#ifdef CONFIG_NVMEM_SYSFS
->   1053	err_destroy_layout:
->   1054		nvmem_destroy_layout(nvmem);
->   1055	#endif
->   1056	err_remove_dev:
->   1057		device_del(&nvmem->dev);
->   1058	err_remove_compat:
->   1059		nvmem_sysfs_remove_compat(nvmem);
->   1060	err_put_device:
-> > 1061		ops = rcu_replace_pointer(nvmem->ops, NULL, true);
->   1062		synchronize_srcu(&nvmem->srcu);
->   1063		put_device(&nvmem->dev);
->   1064		kfree(ops);
->   1065	
->   1066		return ERR_PTR(rval);
->   1067	}
->   1068	EXPORT_SYMBOL_GPL(nvmem_register);
->   1069	
-> 
-> -- 
-> 0-DAY CI Kernel Test Service
-> https://github.com/intel/lkp-tests/wiki
+ice_cfg_xps_tx_ring() programs the default XPS map only once per ring,
+guarded by ICE_TX_XPS_INIT_DONE. netdev_reset_tc() and
+netdev_set_num_tc() drop all XPS maps of the device, but the bit is never
+cleared, so the default map is not programmed again.
 
-This is a false-positive in sparse like all the other revent reports about
-rcu_replace_pointer().
+Since commit 122045ca7704 ("ice: config netdev tc before setting queues
+number") ice_vsi_open() calls ice_vsi_cfg_netdev_tc() after the Tx
+queues have been configured, so the map is wiped right after it was
+written on every open and stays empty:
 
-Thanks,
-Bartosz
+  # cat /sys/class/net/enp4s0f0np0/queues/tx-*/xps_cpus
+  0000
+  0000
+  ...
+
+A DCB reconfiguration ends the same way through ice_vsi_cfg_tc().
+
+Clear ICE_TX_XPS_INIT_DONE in ice_vsi_cfg_netdev_tc(), which resets the
+netdev TC state, and configure the netdev TCs in ice_vsi_open() before
+the Tx queues so the default map is applied after the reset, not before
+it.
+
+i40e fixed the same stale bit in commit 82e0572b2302 ("i40e: Fix not
+setting default xps_cpus after reset").
+
+Fixes: 122045ca7704 ("ice: config netdev tc before setting queues number")
+Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
+Reviewed-by: Ivan Vecera <ivecera@redhat.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Signed-off-by: Petr Oros <poros@redhat.com>
+---
+v2:
+- repost directly to netdev, no functional change
+- dropped the Assisted-by tag, the process documentation no longer asks
+  for it
+
+v1: https://lore.kernel.org/all/20261002130752.2597259-5-poros@redhat.com/
+---
+ drivers/net/ethernet/intel/ice/ice_lib.c  | 6 ++++++
+ drivers/net/ethernet/intel/ice/ice_main.c | 6 +++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/ice/ice_lib.c b/drivers/net/ethernet/intel/ice/ice_lib.c
+index 910951a1795024..c54b87e2ce4706 100644
+--- a/drivers/net/ethernet/intel/ice/ice_lib.c
++++ b/drivers/net/ethernet/intel/ice/ice_lib.c
+@@ -3267,6 +3267,12 @@ void ice_vsi_cfg_netdev_tc(struct ice_vsi *vsi, u8 ena_tc)
+ 	if (vsi->type == ICE_VSI_CHNL)
+ 		return;
+ 
++	if (vsi->tx_rings)
++		ice_for_each_txq(vsi, i)
++			if (vsi->tx_rings[i])
++				clear_bit(ICE_TX_XPS_INIT_DONE,
++					  vsi->tx_rings[i]->xps_state);
++
+ 	if (!ena_tc) {
+ 		netdev_reset_tc(netdev);
+ 		return;
+diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+index 2857f83fc5ef71..d06bd5f28509fa 100644
+--- a/drivers/net/ethernet/intel/ice/ice_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_main.c
+@@ -7499,6 +7499,9 @@ int ice_vsi_open(struct ice_vsi *vsi)
+ 	if (err)
+ 		goto err_setup_rx;
+ 
++	if (bitmap_empty(pf->txtime_txqs, pf->max_pf_txqs))
++		ice_vsi_cfg_netdev_tc(vsi, vsi->tc_cfg.ena_tc);
++
+ 	err = ice_vsi_cfg_lan(vsi);
+ 	if (err)
+ 		goto err_stop_tx;
+@@ -7509,9 +7512,6 @@ int ice_vsi_open(struct ice_vsi *vsi)
+ 	if (err)
+ 		goto err_stop_tx;
+ 
+-	if (bitmap_empty(pf->txtime_txqs, pf->max_pf_txqs))
+-		ice_vsi_cfg_netdev_tc(vsi, vsi->tc_cfg.ena_tc);
+-
+ 	if (vsi->type == ICE_VSI_PF || vsi->type == ICE_VSI_SF) {
+ 		/* Notify the stack of the actual queue counts. */
+ 		err = netif_set_real_num_tx_queues(vsi->netdev, vsi->num_txq);
+-- 
+2.56.1
+
