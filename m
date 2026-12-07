@@ -1,64 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681498;
-	b=iGaMq2nae+1bkEglY03+dDcbO9v5l+blNhrq+uCrETlX5RQSDNOy2LJu5hwRUfG3LWcU
-	 N7VTA5zoCixpCRK1VH3Y34JEIUsLaQI+/nSDComP7Kx8wIN3JxvleqY5MIn3oUekJdknA
-	 hgT5Xu2oe0rJSYeVPYo1KetT6HJu8j+0Z5Ck4EffDQUuQig+JdBNioA+PubmAO+3rWq6+
-	 WwN35m22Pri6YqmcZF0ohR/oS/WhK6wGs7m2HiQ6ZD+8/A/c5m9XmS5GtAqkvXA64kH7E
-	 IJMyhgJZVxNr94WiPO1v0RWagZuqjU7Ena3aPJPD18A7dUIrhhKqtpgY1aFXsGCo40Q==
+	t=1796681569;
+	b=FrnckSAZRhyIMEwFEREs9DBewzm60pbHW5GxubYq3Nbv4I7WoSVwYSXZVOofq1vvlY6z
+	 i0evRiza686gMb7/3mhTH+wUm9/yNG3y6HOJY2FRfwQIYN46xpQcNBfMMKxUjXNVpF3kE
+	 kXVO4UKM2++7vafoGrIagFacXV+vdDcDboif3IZZK71a8E1uelCCiyi0o1EjQtU0LNVjr
+	 sBsBGfFY/rc8ZsF1kW14ApQeBdxGFgZ7+Nxs5NXt0lnvGX045okd8yuSlEfmD9EOtmx4+
+	 ITTCpPt5JX3Vcfh8khhlNQXPsiwsViJqBtJBqI7QwCJswaZFeAcK/nLglCxL++jctSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681498;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
-	 Date:Message-Id:Subject:Cc:From:To:References:In-Reply-To:
-	 X-Scanned-By;
-	bh=9R/s+sZlZH7IS4uCbIdxxqlITCeDDCtFBRB57O5XLjY=;
-	b=uR2mSzK9cEH3WbhbN6G3WqFNc6NTyBRT7KzAWEw+iuqoHSdrToQN+kNRPUfuCzTLeh0D
-	 y94BviA1GjpD9atE9fL95o09EhLiX3BGARDTxQK/zDvniAq+zXQqykBWIEI1AcO91k4dI
-	 rdaKk6rhVjkZD10dp0RIQFeWIfpAde9vve5CzII+gBTKQwzoRp9UZGvW1bBNuFf+JjSvK
-	 xiQaYC13XlQ29YeaF0ydZR8LKfIHtxMqLE/YDK+OkGxFr6ugu4X52WSNdmOza2LXfVten
-	 YE9Lz5ixtIWOZcMsu78y0+g8MlU9rV9XeFAraWUJXmdG8KD3Q8pNp2T9zS3Mf4f18cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681569;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=8hcm/isYlTz+2hgIgolza/GwVQDHQS+GaRYbyMVgkYk=;
+	b=R7EPYu8JQK3n/i7b8VA2Ea2EJQYwZxT6ycVYy+0mHWrfc1alNdqsnQyDDCaYRHKnJHS0
+	 wb6AeormqRrbg/54Q0HDvLTcUTmXos/KPy6yUfmmIeryUng6f9ez12xP70DpFwORG9edb
+	 t0P+2ytSvnF+HEBboiNZ6FpgzTqLGjCE9RG3xbzRPb6qLnjk+KSsYYJuf8DX+U5/7Uurr
+	 yuVSzfz0bfFAB0eBmHrgTF9K7uuZFwP95kmKKVGD1WOBioe/kvd0zQyncwLefhf9BCLPU
+	 JUdTIkZART9YEvBzLJtCf0cRrGKmipZDSD6qN07U7s/iTiQ/dTrXk8/LJY+HlGTBpCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CYnFsgY9;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ClMxBNm0;
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CAC0606A334
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CAC0606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8301D606A33E
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:12:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8301D606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CYnFsgY9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796681497;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9R/s+sZlZH7IS4uCbIdxxqlITCeDDCtFBRB57O5XLjY=;
-	b=CYnFsgY9rINPjdTHF0marMw4CBKyUcsubyi3rFmSdjFX0tSXymQumsrBamYEVp0dOJZIn2
-	cwJRw8yizAbnKGexaO6rybSXF8F24670vm8EUzv3aoUEbT4HKTcoRzjYp8fRqk6zA2FcBF
-	keB7Pe/E4PuOlZk9swTJhaaJJhHJKkc=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-553-Vnx325DENDqAe43l5XuRBQ-1; Mon,
- 7 Dec 2026 22:11:30 +0000
-X-MC-Unique: Vnx325DENDqAe43l5XuRBQ-1
-X-Mimecast-MFC-AGG-ID: Vnx325DENDqAe43l5XuRBQ_1796681488
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8849B18089B4;
-	Mon,  7 Dec 2026 22:11:28 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C00A92F1;
-	Mon,  7 Dec 2026 22:11:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ClMxBNm0
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e2273d58baso1004264b3a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:12:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796681568; x=1797286368; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8hcm/isYlTz+2hgIgolza/GwVQDHQS+GaRYbyMVgkYk=;
+        b=ClMxBNm0jzHP2RiQngFCYTukMtIjuMoFo9YtKYB5x8IHSQ7iO54jkP6WK5wDWaLQ8H
+         yHI49KhbJLpEDYW/IyCe7twLh3xSSrZ5P4X8ZNva9aq+sqUSxSisnkvbfAGnkAvImCIY
+         Ak2Iu1+bwLY5aPjp7wZquM/jzTUC+4qKe/E8SkU3rKrxug+UzelbwmKWANRzlPE6vXz9
+         +F/Pb3H2ouyRbuhe4wW1z/xACTUhVYSF9l30kQClYUfwSiPf+tiCx5cjjGnyEqRCFGXo
+         qSvciqGZuxKiqyaHztv0fraqX4tP5Bh3THzafylwzdFub6C0fON5pgVXyUEaGz2AK2m7
+         Ssbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681568; x=1797286368;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8hcm/isYlTz+2hgIgolza/GwVQDHQS+GaRYbyMVgkYk=;
+        b=yI1G7IM9sBK1f/heC7eel0fHbML1cvw7FF0HNdZjmY4Ov5pjoy/N1gARt0tXE0Ln2g
+         7ng7cWZLrsRwFjCzbPoWFjHW9nEZ4mZX1HG41MYka59Snw7mJaU/0yZzSuamM2YQI2Jr
+         5HM8kBjZsfrBAr8xCy6bBEDcJK6TDUtvsu/tzUL8UQcr9eiX2NEFG8xWtAUc8Oo6Z+Y4
+         IFJ6rJNHNI3NDgfV4pgV5fwheKn/mpUDGG1pNvsw6x3Ca6zC88KC7VlLqfjXE61KCvzf
+         gro0TG7fvJAix/swOfRDxs7lgTY4sA8Bal/BkTh7H+YHaumSz0xTHTRQKZpFIGhw50G9
+         vwXQ==
+X-Forwarded-Encrypted: i=1; AL+hErFSpyqEaN1UuepHIa/nbr0c7BrSb5xC6K/+v+5TjV02LVJv7oYCKosCSfY1Sfw96QS26u309ZCNxKW1dPc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQLazckozWNfaqKoNC4et03euAyifQdBK5psuO9c5IlEhzUfwd
+	vdycVHm4nfuRAWT/oQh0WlkThGGKS6+IMgCcfDHehHXzBICAXFClMBvHgkjVq3v0QnswStQpEl5
+	gErdPTw==
+X-Received: from pjyv15.prod.google.com ([2002:a17:90a:e98f:b0:3b3:aa49:9102])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3148:b0:3b5:a01a:2bde
+ with SMTP id 98e67ed59e1d1-3b5e0600522mr9454593a91.20.1796681567651; Mon, 07
+ Dec 2026 14:12:47 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:10:59 -0800
+In-Reply-To: <20261119074752.1027729-1-fuad.tabba@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,66 +79,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=3d3c47ade3493325acc1041ed8b64121d656f0a9ba8ea19309098012e1f0;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Mon, 07 Dec 2026 19:11:26 -0300
-Message-Id: <DNEUFK8DOJLF.1QZOXSRXJGKR1@redhat.com>
-Subject: Re: [RFC PATCH 8/8] ima: check the digest of every modsig signer
- against the blacklist
-Cc: <linux-kernel@vger.kernel.org>, <keyrings@vger.kernel.org>,
- <roberto.sassu@huawei.com>, <dhowells@redhat.com>, <bauerman@linux.ibm.com>
-From: "Bruno Meneguele" <bmeneg@redhat.com>
-To: "Mimi Zohar" <zohar@linux.ibm.com>, <linux-integrity@vger.kernel.org>
-References: <20261127025912.1383750-1-bmeneg@redhat.com>
- <20261127025912.1383750-9-bmeneg@redhat.com>
- <1cec199334d7e74cb8bfea78807a645c71275a20.camel@linux.ibm.com>
-In-Reply-To: <1cec199334d7e74cb8bfea78807a645c71275a20.camel@linux.ibm.com>
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+References: <20261119074752.1027729-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <179668133024.59704.1707842770202080083.b4-ty@b4>
+Subject: Re: [PATCH v2 0/7] KVM: Documentation and comment fixes
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Janosch Frank <frankja@linux.ibm.com>, 
+	Claudio Imbrenda <imbrenda@linux.ibm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	linux-mips@vger.kernel.org, Randy Dunlap <rdunlap@infradead.org>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Will Deacon <will@kernel.org>
+Content-Type: text/plain; charset="utf-8"
 
---3d3c47ade3493325acc1041ed8b64121d656f0a9ba8ea19309098012e1f0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8; format=Flowed
+On Thu, 19 Nov 2026 07:47:45 +0000, Fuad Tabba wrote:
+> Changes since v1 [1]:
+>   - Various fixes and rewordings. (Randy, Zenghui)
+>   - Collected tags from Randy and Zenghui. (thanks!)
+> 
+> This series fixes generic KVM documentation and comments, mostly
+> references to non-existent functions, structures and constants, plus a
+> few other one-line fixes and typos.
+> 
+> [...]
 
-On Mon Dec 7, 2026 at 1:28 PM -03, Mimi Zohar wrote:
-> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
->> When checking the binary blacklist, traverse every signer content digest
->> appended to the file. If one digest fails (-EPERM), the content is deeme=
-d
->> blocked.
->>
->> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
->
-> Thanks, Bruno.  It would be worthwhile to mention here in the patch descr=
-iption
-> that signatures based on pure ML-DSA without authenticated attributes are
-> skipped, at least for now.
->
-> Mimi
+Applied to kvm-x86 generic, thanks!
 
-Sure. Will add it on v2.
-
-
+[1/7] Documentation: KVM: Fix references to non-existent identifiers
+      https://github.com/kvm-x86/linux/commit/0ba1a9b32a01
+[2/7] Documentation: KVM: Fix lock names and a lock type in locking.rst
+      https://github.com/kvm-x86/linux/commit/7152619cec8d
+[3/7] Documentation: KVM: Fix the function that implements halt polling
+      https://github.com/kvm-x86/linux/commit/a022a78f9884
+[4/7] Documentation: KVM: Drop the stale number of vCPU request flags
+      https://github.com/kvm-x86/linux/commit/1004f7ff25b2
+[5/7] KVM: Fix comments that refer to non-existent identifiers
+      https://github.com/kvm-x86/linux/commit/19a7b5de45b9
+[6/7] KVM: Fix the range of reserved arch-independent request bits
+      https://github.com/kvm-x86/linux/commit/8e0ab8f7faed
+[7/7] KVM: Fix typos in comments
+      https://github.com/kvm-x86/linux/commit/99899e108a88
 
 --
-Bruno Meneguele
-PGP Key: http://bmeneg.com/pubkey.txt
-
-
---3d3c47ade3493325acc1041ed8b64121d656f0a9ba8ea19309098012e1f0
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsXLw4SHGJtZW5lZ0By
-ZWRoYXQuY29tAAoJEGHUZBUfkaJDOBIIALmrp6O7BzMNsjtRsQyDvSh0aZhQYmwI
-QOfGgfP62Pnq+I7WV3Y4PtDKZAOpUGx0I25IoGUR0T98x+/69WJeTp0GZDa0w3oC
-q2HIw9CGARaPyglyCTX6jpagMWGTnVNdiQ3YrY+upRX04IYgZxkDja3Jgzykmg+d
-qrFngJgFVdIPXrxx+Np4rscaZAVVvTA1ERQHYnl5yxY1xLzURImeB2quJDuPocX1
-tM0Aabb30Wk9r+9cwYfF4jRTHsZjv5zJooCnqWqiBtLUJiY5QdxNyhKv4cAybY89
-Lx2ZjAVAbu1/b57W1IZDMuUGCrGLd5n5/soLSqulVxlG603D9yEpN9E=
-=uKTa
------END PGP SIGNATURE-----
-
---3d3c47ade3493325acc1041ed8b64121d656f0a9ba8ea19309098012e1f0--
-
+https://github.com/kvm-x86/linux/tree/next
