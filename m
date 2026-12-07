@@ -1,85 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651608;
-	b=EwCk2tsLvE6FMr4Kdn9vm78Xk7VOVFEOR8PxSSDxRT5y7EYGdzg/HocPgYOrZdKQaJNX
-	 /GfjRgRrj7IVIlaP41hBhpkTNWM6tpChGEPhz4ec3oUbxqwT1Ni7CmvEhmIjXIz0Nz/Xe
-	 H14RoA2XdIqx+Ymd1NbG3gQ0JI5SDAwMb4rhvGOx2ZU/JS3OeaWW1AeDfYbMReyyEAGcY
-	 /QiYkQIX4O6j6xdKY6cQwHf4LbuVhNuwWiGgHeT5/ey5rp60o8jB9bzmmYzREdjItQoGX
-	 auUCx4hY/ruts2oHBu9uVZo+kHxVxc7iLyxxk5Z3oKs/9dcVOGgX6UAlxOT18BxPqSw==
+	t=1796651667;
+	b=202lxZirrc24FXgKXlyhZzbqWQdOXuN1pEm9xwCARJeDDAiVsg3XbHZ5fkJ13rnNHFtL
+	 Lct1RJKl+CPpNhFUPkAG4kXnkabTLBRLP1aLwCpjPY3Wdj4gR7n9WwktHwzRJxDYSzAaT
+	 K/AgnxxTsuycy6X45JaYIwxO50xQ1LkCBNxeR6tXn0xnid21+9iLKaHpu/mXY5mp1MYEu
+	 canWQgmE8s0bkiIEy9ESOca9VlkhZqqHcfbRXnYEePmQptxSyDdviqtvM2Ulmedp83cOw
+	 66buoDp360RjlbLOJNIJL7W4BwXYomeDDJwFXW8mQjtSJGfBW31sk78ePPl7Tc2A5QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651608;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=YQQxrr/NDH8dlh/ofokcN44lIfXzhsV5u74pW9G2lxc=;
-	b=K0rLEbGZ1w9SeNRnHmvvf6BigV1Xdc66FXPeshYDWCth7Zi8fkYtfngu7Ppqe5ZDO4tM
-	 Pi2GFZ2LTxvggFXY8FsLFFJUWy4OYK2db6dd2c2I6DyfcRWAp5NmDr3D+xhUPy66pnihP
-	 l5aBuCcfIAhFFs7VwhWpCu612RqkJfSZyC2ue10Wzj7t6I+jCKsOiHQexzOlxXNt76YGm
-	 aDhfjjr2TVCBNCFGJBTFSDf7VeLDgJl1rBmEGkbVhJoRBGm8ZIJBvi2cmvjLyxtYiRpsl
-	 UKWBfv1WCwVC2XThwt1amhKU4BW9k1E+VBpZvMvGGDVp+muXzjOoHkBRy8ouhllVrwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651667;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Tn4PtVKa/ZCUBlI37fSlLvzz2pjfscllWJOBBueTS/g=;
+	b=rwtB2wtMLBzXQxyuuf3NmTV/q7HrWNRA6VDu6PyQT746GQK/Ez3RQryBe2WPLnfM2QFB
+	 iXFKQ4Z2gCuENGBMYkaroDzVyq/7fP4xvucJl1gsqhW7U9fU9dSMeCwEtCH1spur0E/B9
+	 YULMZoa2B29NHIzbXNfZvB3X5cGQYEEfY9PgoZhpPmwlDNpbjdR5HVi0W+V54LSIA6w9C
+	 ULRkTViYezdB4WNv9jv/g1lKVHDxFHZQ7tEkAd0ZT4TnNxjpUL3O+oeZi4ifyPlKVQAy3
+	 FsSaWv+HbSbyVI4ZmIQ6NE5cZnvGhczcMZ9tNA+g718V73Cy5iQNzcYzseY4JkRnvXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DANsEUUV;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7E23606A695;
-	Mon,  7 Dec 2026 13:53:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E23606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5Vvm37y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17966606A32F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:54:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DANsEUUV
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 92737143D;
-	Mon,  7 Dec 2026 05:53:22 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 027CF3F632;
-	Mon,  7 Dec 2026 05:53:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796651605; bh=FFocBWM5knWvPWSZFmnPdmkpQngAJhpDqqMSIb/nkSk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=DANsEUUVmBnYMSOEMj1STKR7NOxvXxQlDRwspRIOdnTEk+9le3XpcOLzy5+qynV5D
-	 fGOhjY0gUXShLz3i3JFVOcbc+1igeYYn9QtGXPpLccSqytxEsCstmoChCAvRbGhAQO
-	 B4PEe0BUE58+8zYSxvXn58MRteQw/RReE8u48S1E=
-From: Leonardo Bras <leo.bras@arm.com>
-To: Tian Zheng <zhengtian10@huawei.com>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	maz@kernel.org,
-	oupton@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	corbet@lwn.net,
-	pbonzini@redhat.com,
-	yuzenghui@huawei.com,
-	wangzhou1@hisilicon.com,
-	yangjinqian1@huawei.com,
-	caijian11@h-partners.com,
-	liuyonglong@huawei.com,
-	tangchengchang@huawei.com,
-	yezhenyu2@huawei.com,
-	yubihong@huawei.com,
-	linuxarm@huawei.com,
-	joey.gouly@arm.com,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	fuad.tabba@linux.dev,
-	mark.rutland@arm.com,
-	seanjc@google.com,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	skhan@linuxfoundation.org
-Subject: Re: [PATCH v5 13/15] KVM: arm64: Add HDBSS buffer size ioctl for dirty-bitmap mode
-Date: Mon,  7 Dec 2026 13:53:15 +0000
-Message-ID: <axa6Sz9OvlUTQ10m@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <3020e83d-0abb-4138-9d22-41e0a326151b@huawei.com>
-References: <20260929103655.85107-1-zhengtian10@huawei.com> <20260929103655.85107-14-zhengtian10@huawei.com> <auioRICO9Frhk-zT@LeoBrasDK> <5a096cca-713a-4449-83dc-c763dc06c085@huawei.com> <au30PSHX_UBIIx_Y@LeoBrasDK> <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com> <axGay9W103SJXo7S@LeoBrasDK> <ca41596c-5784-4321-8673-748b83a0204e@huawei.com> <axKzq_4xl-lky4Hc@LeoBrasDK> <3020e83d-0abb-4138-9d22-41e0a326151b@huawei.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5Vvm37y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 693171F00A07;
+	Mon,  7 Dec 2026 13:54:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651666;
+	bh=Tn4PtVKa/ZCUBlI37fSlLvzz2pjfscllWJOBBueTS/g=;
+	h=Date:From:To:Cc:Subject;
+	b=P5Vvm37yh/HJM36pYBnQCdVjpFifZdKT0aShJlQJyQTj4Tnx3Im8SBrnsPqXAblvt
+	 8am/I8NTNpKdFnxj8o9XlP0QLdamAior6DHqahnSr8Tlr9ldTDhRbbQC9W8lYMPdGb
+	 KvuAMgYx7uQnHMRkwsRPvEN51vG2SAo31Wy2OAQ5xH5OGa0JdcXcdOO3i5aVWacPVv
+	 nB4O7xrFPNtqKtzVNB6crFFu9qwPiE5gBG14J8k+9eiYNVXipm2f69aH5Db1jHrhrq
+	 ZXkuT8uNfnZ8A0vD5rYwekVzvlCfVDmPo+vfTkRLwM9FRGiyX1fxiEyirEmqgC7UET
+	 yTKARtcJnp2Xg==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id DD127780068;
+	Mon,  7 Dec 2026 08:54:25 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 08:54:25 -0500
+X-ME-Sender: <xms:kboWazBfnFW_phNGZHBf43glhAP9NtOkeimhx8LusXhNyffIZEvsKA>
+    <xme:kboWa0V76CyuKS8mqrkKcj2m8sdAGzxIhB_tpvR6SAYOnTpr4A8i2OjM1ReTC7b-k
+    EpnersxFNj67V4gldat1VKYez_raiknyTyX0A-8QDbi3MGWuUn5uEY>
+X-ME-Proxy-Cause: dmFkZTGfZpGmyoY9nR5fMxebTUWRDYTWRnVAiEESmtvaWEnrDcjCTgeY6OwLgSYJTYtq5s
+    KX5R806qpqaExBhtCR/TYO01DRpbNTm2Ed01Pe6g4KtTFTHTo9HVTcW4k/EkkfU+DxB405
+    drJLBsTVaUztW/V5itww/Uw8GxtALQND60OYZ5/RJNPdL5fmPRtkMHZvmwNm6vyGmfdEzB
+    4L6hi8cUJdzwn8SI5D1sA+IH38TvMbQ4A8u9iiRpnOlhzSiXThv6nU1QStqmBJuxOw0sU1
+    IpVEsL+zaU04b/1SAUf3IoRbkYZIy1Zu2YwbvP9HwkjGCzn69e+Ekshspp5dTiNeqk9TEx
+    lJ0dpq2zVER13yNngHb2E1HPntcAdJHqWCOP+82nae5rs9xjmysc30NTb1shfwKZhSOq+3
+    y1/AtgWl6WweM/KpIqMB5Qe27/yjSgOWbhpy8sCpGv/uvpGCKV4oIkIofGuBwiC7mNEM6K
+    1VbwTFFpFbKfEp1TUTHXep6IHpBVffCMM7Uf4kQGDuKKl6AllsOxARQwEC6IFQGhxB/eYo
+    BXtBOz12mt14WIBGwJP760uCDer247ytRv5f2uA5LcvH9+3g9K+xuFr3qVIIn8QE+9So0T
+    B8VeOjnaZcJIk2Cg4ek+BhrkFlj2xCsf1ZsEixqCwUq3eJL8uwNG17mx1vGw
+X-ME-Proxy: <xmx:kboWa6z1RQaZLjQNCvXLc29nwwgWK-qH4MUvy5vw2uV0Y2wUS2vvEA>
+    <xmx:kboWa2vpfkQxgT2SFjYUlZdJ7m98s6k7DWpGyTEC5yvLqqhLMIpYIw>
+    <xmx:kboWaxzIIf3mlhtXKchobn4MrCF3F-dqUYUUdPsX3OsshoqEfjVo0w>
+    <xmx:kboWa-eyM_lRdKGw38JnhellCRZ7Zo9V2wYBgzoKneGDgh5gw-ohKQ>
+    <xmx:kboWa_0uasTCXuOSMvUpnsJ3Bgt1rnOOM7_vaN12ZnzEiUuy3YwaHYTw>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id A9A85F6008B; Mon,  7 Dec 2026 08:54:25 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,35 +77,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A1NsFP0qC0OR
+Date: Mon, 07 Dec 2026 08:54:05 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ bpf@vger.kernel.org, netdev@vger.kernel.org
+Cc: eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com,
+ sdf@fomichev.me, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261206235046.15950-1-mason@kernel.org>
+Subject: [PATCH bpf] bpf: Restore transport_header from csum_start
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 10:58:07AM +0800, Tian Zheng wrote:
-[...]
-> > > > (If the race is about actually freeing the buffer (not draining), we could
-> > > > do that in the RELOAD_STAGE2, but I don't think it's needed.)
-> > 
-> > What I meant by the above is a 4th option, in which we can free the buffers
-> > when processing the RELOAD_STAGE2 request, such as:
-> > 
-> > Reload stage2. If HDBSS was enabled for this vcpu and now is disabled, we
-> > free the buffer (and zero the buffer variable). Since every vcpu will be
-> > freeing it's own buffer, we don't need locks, as none will be
-> > using/draining the buffer when dealing with a request.
-> > 
-> > Thoughts?
-> > 
-> > Thanks!
-> > Leo
-> 
-> Good idea, thanks. Freeing the buffer in the RELOAD_STAGE2 handler
-> avoids the race and needs no lock. I'll implement this in the next
-> version.
-> 
-> Thanks!
-> Tian
-> 
+bpf_skb_adjust_room() corrupts a GSO skb's transport_header if a program
+removes TCP header bytes and adds them back.
 
-Awesome, thanks!
-Leo
+bpf_skb_net_hdr_pop() moves transport_header past the removed bytes, but
+bpf_skb_net_hdr_push() doesn't restore it:
+
+    bpf_skb_adjust_room()         /* removes 8 bytes of the TCP header */
+      bpf_skb_net_hdr_pop()       /* transport_header = TCP header + 8 */
+    bpf_skb_adjust_room()         /* adds them back */
+      bpf_skb_net_hdr_push()      /* doesn't change transport_header */
+    skb_do_redirect()
+      qdisc_pkt_len_segs_init()   /* SKB_DROP_REASON_SKB_BAD_GSO */
+
+The fix used here is to set transport_header from csum_start for
+CHECKSUM_PARTIAL GSO skbs, as validate_xmit_skb() does.
+
+Fixes: a9d08fe60fa7 ("bpf: Move the transport header with the moved headers")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+This is an AI generated fix for a low severity bug in my commit a9d08fe60fa7, on
+top of bpf/master.  AI generated tests reproduce it, and CHECKSUM_PARTIAL
+packets arrive with the patch.  7.3.7 has the bug too.
+
+One side effect: after bpf_skb_adjust_room(), bpf_skb_change_tail() can't cut
+forwarded GSO packets in front of their TCP header any more.  That only worked
+for packets with an IPv6 extension header, or with an outer header that was
+added without the encap flags.
+
+ net/core/filter.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 4e1e1b71049cd..866b75dbeb389 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -4029,6 +4029,14 @@ BPF_CALL_4(bpf_skb_adjust_room, struct sk_buff *, skb, s32, len_diff,
+ 	if (!ret && !(flags & BPF_F_ADJ_ROOM_NO_CSUM_RESET))
+ 		__skb_reset_checksum_unnecessary(skb);
+ 
++	if (!ret && skb_is_gso(skb) && skb->ip_summed == CHECKSUM_PARTIAL &&
++	    !skb->encapsulation) {
++		int thoff = skb_checksum_start_offset(skb);
++
++		/* While the header is removed, csum_start is in front of off. */
++		skb_set_transport_header(skb, max_t(int, thoff, off));
++	}
++
+ 	bpf_compute_data_pointers(skb);
+ 	return ret;
+ }
+
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
