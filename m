@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680665;
-	b=ZSl2D9IMbQHbw7Sgxq1wZ3vpGceiauLR7rdJ3/MxHTakIztBTFkNEtQ1R8mP4fUYIn2N
-	 wMhumTF8kEsD8mG6HskuqBrQ0otTMvLH1JmsAQRrS40I7IkxhXKG0nSHRSIUJKlcEcpQs
-	 W0QPTIW8S1DHkwUg4Z2H+80BGyEE7cqsYgMdpmfaPMscf67G3hU5X6XBlPYhgbwsN4Z2O
-	 n9CYXgHUotMkN/71dieWgraCT7dy7Yyk9zzwIy2ESku1oCnYOHg6htVbjp04a4C0r3Pvs
-	 G5rpNOSSdAvYP0RDBFJab7JoCyvhaJbxAhBxiq6TK4yVbZKAleXv//JjgACN0LdHj9g==
+	t=1796680667;
+	b=39jbcKBQ3bE0XdU6L1LApEcqltBI5Matq9pAbQZUajIpBiv/a6Y2KpLdiqhwLVvH0X2z
+	 S16QG29bPLgH1zh4YmeBIlyC4UCrXC0Bye4JozSsobDBK5NPJZ5AYZEg3L+quh7oL2DK5
+	 XzWLoJQoPEfvtoWPcTo3BSNyy2PhAlYmuqP1bjmBpJ+JYhfRCW9FDdIdqchOP4EDDmTqS
+	 39+T42WX36SMdguag7Tcnk6Hzm3Hpp9FxkEMhlJRvvjpPkZdbLfCchoDKPUxXMwFibUrq
+	 AApX5niMv4XkC2uMELSTWLzcEM8pq251zxq3h2exco4y2XXQr6Vr1brC37t/UYPhhhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=QygSbOkb9F1nKWKVoc0JakffhvshdUqmp55/VxSqY18=;
-	b=yPu+4rNVDKSS3BJsFEUGZbADrO/j4nFnVtFDMrjsWLjytG4QfShf1rucCAH3h22P16Wk
-	 QnN/v7LDzp7IMHDboV+eoTsDZweTpNAap47HIM8vFj6lovPEXebhyRPrKj28ylA/fPaIr
-	 IuPzRrslYgy8Ef9F65UllYkJIe/PV0n7PfGVk1tt9L/AZLeS8bW5f/yJhkR5lE4PWzMnV
-	 EdV624hno1Hqa8wepCOq0z6oMJI79jCekavmdAWxy+4hm9fpD9D3m8O98VfCIdCYYMgtJ
-	 W9JYJRkFWydKzS8O1yV7fuuyw58gTtJsN5/8jzH+jFtJcJEWW0dr4DpssY/NZEPlf+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680667;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=LMd4XQXn0Kc+VdqXrPWdgkU+nnGWA/A7wlKMFgXGinQ=;
+	b=wjCOVe1jic5JLJGtWVOtn9i09lWYvE1ON58G7ECtNDW0A0DShL0PIqNSjAPbWY7mRQaf
+	 hNFnBb0Q3RLjTkvCkA9eLfECf9O5E7WP1R2dbdzmYLI6/r0SWv+Ida48+8nS5ZJgcMd+9
+	 KpIsoVVGqhnSsLzGMxojtOX65+2ZSBK92ik0HpmM5TlESQ2ulRykrv3KAm5a4X9mYQ5wY
+	 ZNJyfLuIdI+/moowlizkifZSqImDm+k7YX/MPM0JOY1Z72DJ70qCIuibnTL+IUbcpdWwG
+	 HgRfmVczbzeFXbhg6No/T7eYVEWKswuYAkxfTtvjyfTcu4WAreO6UFig6riCfQsi+qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="nB/Ux3b7";
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=timsurber.de;
+	spf=pass smtp.mailfrom=timsurber.de;
+	dkim=pass header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=IfNnuvd3;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89440606A33A
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:57:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89440606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BCB60A261D;
+	Mon,  7 Dec 2026 21:57:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7BCB60A261D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=timsurber.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timsurber.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nB/Ux3b7
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd5ca3840c5so4049293a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:57:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796680664; x=1797285464; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QygSbOkb9F1nKWKVoc0JakffhvshdUqmp55/VxSqY18=;
-        b=nB/Ux3b7wN5Wo2YAUQF5Jq26HwTTbZAHNmTzlPet4dWrU3lAsyZKhXUQxnV8b2HJfv
-         RpVoif2Ru6g+dY3dT7A0dH+rVdMc/EtQQpz4kR5EVupy4XesbQKKWafboXRoHl/SdmjF
-         7qR+xh2IgYg7MkSA17sK2D+wGT5XyiRwmpbYbczwsPVGXTcNMZj7p9Zid/jVkISXrA+O
-         5mN4uGYosQa1/x1C77+edrmx3v3hVB2V4kGGiD12NTc88eUkF6zJ89UtCBzliwiKDEHK
-         UUeNlh9AcFU4kdlFORlwpJgx3GbJtS4MfUb+h4cZSEXbSTPYnRzryidixm8UB/LbZb1Z
-         lEuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796680664; x=1797285464;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QygSbOkb9F1nKWKVoc0JakffhvshdUqmp55/VxSqY18=;
-        b=vb9ZLogsI7Hjf/9t0ccMFXsc7TWLII8YlH0araKQlBJjxyfRFu/p8Z+CkWzYV631jd
-         uClvOOa8Pdk6puJI/86TjvnYEYYb37VExipDNdHq2Zb+mqigjLZFydJZqs0txRoc12c1
-         svZ3L/Uvcvi0uCUvXqoDV9FBNNC+8ro7RRk/BcQO4q6LFYw2Ecs4rQ/eWwV6XgkgBzmx
-         paNau54Tg/VoY3IR1UEwEXPpQF/x36e4BRjpaHVFOT1vIuHFGgxPxXq7OlBS8Ih61D09
-         wVzJPUe8D5ntXJ77UnNC/MsXbDV1O5FU37/TdxtLuGxAIm80lF13s4+VnNQsa1+1YeHu
-         rxBA==
-X-Forwarded-Encrypted: i=1; AL+hErE1u3Q5/p+8EnAF8CUkguWDfSfIsNc7szbXe/VoE2Ym0krGBJhyCakDz7f7I6JZklsQcYSCNJ0/6Wx3kmI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/HPv2YtRVwuCmRk8QdPN/rwRmuRd5frl5GF4kkTS4jinaRfoZx
-	QphzIwYUbru0jxT1LzpNKLtiSEujNTPq/oUcIiZmsHnziw9wAxw7PiEnK6e4lYdM58s/rz/0PtA
-	ujg==
-X-Received: from pgx31.prod.google.com ([2002:a63:175f:0:b0:cd6:1195:61cb])
- (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:a108:b0:3eb:39fd:bacc
- with SMTP id adf61e73a8af0-4156262168emr12347060637.50.1796680663677; Mon, 07
- Dec 2026 13:57:43 -0800 (PST)
-Date: Mon,  7 Dec 2026 21:57:39 +0000
-In-Reply-To: <20261207215739.3458898-1-tavip@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=IfNnuvd3
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jjwv44hngz8v5n;
+	Mon, 07 Dec 2026 22:57:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timsurber.de;
+	s=MBO0001; t=1796680656;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=LMd4XQXn0Kc+VdqXrPWdgkU+nnGWA/A7wlKMFgXGinQ=;
+	b=IfNnuvd3c5v7uoNDPBmYsL4h/HbM+o6OZ/OdSKI98U+OGhfW/XlT0VG2xmKYKIMLL3X3KK
+	YedCJURQY+VBvXN516smw2Ua2bUP5OcgI4hYn9inpDRHD/PQGlbgO9ym4p/5wKdYsJtcZ8
+	etAT5j/ZXppVajhWMRf+IDA1/MyXWvMeOi4hbC9BVPHiMhww3hRvkydO3WS3pOokp0n9io
+	wT4ggKCKVt31iLvQ4UY03q45S4gwdQ+PT+oHFWBro4nDnuojM37e24xw7/I1tRKRxjxDdM
+	TUZN4uEbFSakewlShgczk4pgoJgN3nzz8CN+dUJEyhUKRy7J5wU50BJ8kYIjvA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of me@timsurber.de designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=me@timsurber.de
+From: Tim Surber <me@timsurber.de>
+To: Heiko Stuebner <heiko@sntech.de>,
+	Stephen Boyd <sboyd@kernel.org>
+Cc: Tim Surber <me@timsurber.de>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Elaine Zhang <zhangqing@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	linux-clk@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] clk: rockchip: rk3588: Allow I2S5 TX and I2S6 RX frac to set parent rate
+Date: Mon,  7 Dec 2026 22:57:17 +0100
+Message-ID: <20261207215723.847452-1-me@timsurber.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,505 +77,88 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207215739.3458898-1-tavip@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207215739.3458898-4-tavip@google.com>
-Subject: [PATCH net v2 3/3] selftests: net: add TCP_ZEROCOPY_RECEIVE leftover
- and hint tests
-From: Octavian Purdila <tavip@google.com>
-To: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>
-Cc: Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Simon Horman <horms@kernel.org>, Arjun Roy <arjunroy@google.com>, 
-	Soheil Hassas Yeganeh <soheil@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Octavian Purdila <tavip@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jjwv44hngz8v5n
 
-Add a kselftest covering TCP_ZEROCOPY_RECEIVE leftover copybuf handling
-and recv_skip_hint computation for both IPv4 and IPv6 multi-frag skbs:
+All RK3588 audio fractional dividers except clk_i2s5_8ch_tx_frac and
+clk_i2s6_8ch_rx_frac are registered with CLK_SET_RATE_PARENT. Without
+it, the divider cannot raise the rate of its *_src parent again once the
+parent has been lowered, so e.g. 176.4 kHz playback on HDMI0 after a
+192 kHz stream runs at about 54% speed.
 
-- full_mapping_with_copybuf: filling the requested VMA length mid-skb
-  must not copy into copybuf or misalign subsequent zerocopy calls.
-- unaligned_vma_len_with_copybuf: unaligned zc.length values map
-  floor(len / PAGE_SIZE) pages without triggering spurious leftover
-  copies, including when exactly one page remains in the skb.
-- mid_frag_skip_hint_no_copybuf: when copied_seq is mid-frag,
-  recv_skip_hint covers only the remainder of the partial frag rather
-  than the entire skb.
-- mid_frag_skip_hint_with_copybuf: with a large copybuf, mid-frag
-  leftover copy stops at the next page boundary so remaining frags map
-  via zerocopy.
-- tail_straggler_copybuf: legitimate sub-page tail straggler copying
-  continues to work.
+Add CLK_SET_RATE_PARENT to both dividers, as on all other RK3588 I2S
+and SPDIF fractional dividers and in the vendor kernel.
 
-Signed-off-by: Octavian Purdila <tavip@google.com>
+Fixes: f1c506d152ff ("clk: rockchip: add clock controller for the RK3588")
+Signed-off-by: Tim Surber <me@timsurber.de>
 ---
- tools/testing/selftests/net/.gitignore        |   1 +
- tools/testing/selftests/net/Makefile          |   1 +
- .../selftests/net/tcp_zerocopy_receive.c      | 428 ++++++++++++++++++
- 3 files changed, 430 insertions(+)
- create mode 100644 tools/testing/selftests/net/tcp_zerocopy_receive.c
+Changes in v2:
+- Shorten the commit message; move the reproducer, test results and
+  vendor kernel links below the cut line
+- Link to v1: https://lore.kernel.org/linux-rockchip/20261111220656.3603628-1-me@timsurber.de/
 
-diff --git a/tools/testing/selftests/net/.gitignore b/tools/testing/selftests/net/.gitignore
-index 27761239d0699..1684241c97087 100644
---- a/tools/testing/selftests/net/.gitignore
-+++ b/tools/testing/selftests/net/.gitignore
-@@ -51,6 +51,7 @@ tcp_fastopen_backup_key
- tcp_inq
- tcp_mmap
- tcp_port_share
-+tcp_zerocopy_receive
- tfo
- timestamping
- tls
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 875ce04438149..a78816c3bc303 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -206,6 +206,7 @@ TEST_GEN_PROGS := \
- 	so_reserve_mem \
- 	tap \
- 	tcp_port_share \
-+	tcp_zerocopy_receive \
- 	tls \
- 	udp_splice_checksum \
- # end of TEST_GEN_PROGS
-diff --git a/tools/testing/selftests/net/tcp_zerocopy_receive.c b/tools/testing/selftests/net/tcp_zerocopy_receive.c
-new file mode 100644
-index 0000000000000..92b4f5eac1293
---- /dev/null
-+++ b/tools/testing/selftests/net/tcp_zerocopy_receive.c
-@@ -0,0 +1,428 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Tests for TCP_ZEROCOPY_RECEIVE leftover copy and recv_skip_hint handling.
-+ */
-+#define _GNU_SOURCE
-+
-+#include <arpa/inet.h>
-+#include <errno.h>
-+#include <linux/tcp.h>
-+#include <netinet/in.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/ioctl.h>
-+#include <sys/mman.h>
-+#include <sys/socket.h>
-+#include <unistd.h>
-+
-+#include "kselftest_harness.h"
-+
-+#ifndef SO_ZEROCOPY
-+#define SO_ZEROCOPY 60
-+#endif
-+
-+#ifndef MSG_ZEROCOPY
-+#define MSG_ZEROCOPY 0x4000000
-+#endif
-+
-+#ifndef TCP_ZEROCOPY_RECEIVE
-+#define TCP_ZEROCOPY_RECEIVE 35
-+#endif
-+
-+#ifndef TCP_RECEIVE_ZEROCOPY_FLAG_TLB_CLEAN_HINT
-+#define TCP_RECEIVE_ZEROCOPY_FLAG_TLB_CLEAN_HINT 0x1
-+#endif
-+
-+#define NUM_PAGES 8
-+#define PARTIAL_OFFSET 100
-+
-+static bool tcp_timestamps_enabled(void)
-+{
-+	char buf[16] = {};
-+	FILE *f;
-+
-+	f = fopen("/proc/sys/net/ipv4/tcp_timestamps", "r");
-+	if (!f)
-+		return true;
-+	if (!fgets(buf, sizeof(buf), f)) {
-+		fclose(f);
-+		return true;
-+	}
-+	fclose(f);
-+	return atoi(buf) != 0;
-+}
-+
-+static void drain_errqueue(int fd)
-+{
-+	char cbuf[256];
-+	struct msghdr msg = {
-+		.msg_control = cbuf,
-+		.msg_controllen = sizeof(cbuf),
-+	};
-+
-+	while (recvmsg(fd, &msg, MSG_ERRQUEUE | MSG_DONTWAIT) >= 0)
-+		msg.msg_controllen = sizeof(cbuf);
-+}
-+
-+static void fill_pattern(uint8_t *buf, size_t len)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < len; i++)
-+		buf[i] = (uint8_t)((i * 31 + (i >> 12) * 17 + 1) & 0xff);
-+}
-+
-+FIXTURE(tcp_zerocopy_receive)
-+{
-+	int cfd;
-+	int sfd;
-+	size_t page_size;
-+	size_t total_len;
-+	uint8_t *send_buf;
-+	uint8_t *zc_buf;
-+	uint8_t *copy_buf;
-+};
-+
-+FIXTURE_VARIANT(tcp_zerocopy_receive)
-+{
-+	int family;
-+};
-+
-+FIXTURE_VARIANT_ADD(tcp_zerocopy_receive, ipv4)
-+{
-+	.family = AF_INET,
-+};
-+
-+FIXTURE_VARIANT_ADD(tcp_zerocopy_receive, ipv6)
-+{
-+	.family = AF_INET6,
-+};
-+
-+FIXTURE_SETUP(tcp_zerocopy_receive)
-+{
-+	struct sockaddr_storage ss = {};
-+	struct tcp_info info = {};
-+	socklen_t slen, info_len;
-+	int lfd, mss, buf_sz;
-+	int one = 1;
-+	int ret;
-+
-+	self->cfd = -1;
-+	self->sfd = -1;
-+	self->send_buf = MAP_FAILED;
-+	self->zc_buf = MAP_FAILED;
-+	self->copy_buf = NULL;
-+
-+	self->page_size = sysconf(_SC_PAGESIZE);
-+	self->total_len = NUM_PAGES * self->page_size;
-+
-+	lfd = socket(variant->family, SOCK_STREAM, 0);
-+	if (lfd < 0 && errno == EAFNOSUPPORT)
-+		SKIP(return, "address family %d not supported",
-+		     variant->family);
-+	ASSERT_GE(lfd, 0);
-+
-+	ASSERT_EQ(setsockopt(lfd, SOL_SOCKET, SO_REUSEADDR,
-+			     &one, sizeof(one)), 0);
-+
-+	mss = self->page_size + (tcp_timestamps_enabled() ? 12 : 0);
-+	ret = setsockopt(lfd, IPPROTO_TCP, TCP_MAXSEG, &mss, sizeof(mss));
-+	if (ret < 0 && errno == EINVAL) {
-+		close(lfd);
-+		SKIP(return, "TCP_MAXSEG %d not supported for page_size %zu",
-+		     mss, self->page_size);
-+	}
-+	ASSERT_EQ(ret, 0);
-+
-+	buf_sz = 4 * 1024 * 1024;
-+	ASSERT_EQ(setsockopt(lfd, SOL_SOCKET, SO_RCVBUF,
-+			     &buf_sz, sizeof(buf_sz)), 0);
-+
-+	if (variant->family == AF_INET) {
-+		struct sockaddr_in *sin = (struct sockaddr_in *)&ss;
-+
-+		sin->sin_family = AF_INET;
-+		sin->sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-+		slen = sizeof(*sin);
-+	} else {
-+		struct sockaddr_in6 *sin6 = (struct sockaddr_in6 *)&ss;
-+
-+		sin6->sin6_family = AF_INET6;
-+		sin6->sin6_addr = in6addr_loopback;
-+		slen = sizeof(*sin6);
-+	}
-+
-+	ret = bind(lfd, (struct sockaddr *)&ss, slen);
-+	if (ret < 0 && errno == EADDRNOTAVAIL) {
-+		close(lfd);
-+		SKIP(return, "loopback address unavailable for family %d",
-+		     variant->family);
-+	}
-+	ASSERT_EQ(ret, 0);
-+	ASSERT_EQ(getsockname(lfd, (struct sockaddr *)&ss, &slen), 0);
-+	ASSERT_EQ(listen(lfd, 1), 0);
-+
-+	self->cfd = socket(variant->family, SOCK_STREAM, 0);
-+	ASSERT_GE(self->cfd, 0);
-+
-+	ASSERT_EQ(setsockopt(self->cfd, SOL_SOCKET, SO_ZEROCOPY,
-+			     &one, sizeof(one)), 0);
-+	ASSERT_EQ(setsockopt(self->cfd, IPPROTO_TCP, TCP_NODELAY,
-+			     &one, sizeof(one)), 0);
-+	ASSERT_EQ(setsockopt(self->cfd, IPPROTO_TCP, TCP_MAXSEG,
-+			     &mss, sizeof(mss)), 0);
-+	ASSERT_EQ(setsockopt(self->cfd, SOL_SOCKET, SO_SNDBUF,
-+			     &buf_sz, sizeof(buf_sz)), 0);
-+
-+	ASSERT_EQ(connect(self->cfd, (struct sockaddr *)&ss, slen), 0);
-+
-+	self->sfd = accept(lfd, NULL, NULL);
-+	close(lfd);
-+	ASSERT_GE(self->sfd, 0);
-+
-+	info_len = sizeof(info);
-+	ASSERT_EQ(getsockopt(self->cfd, IPPROTO_TCP, TCP_INFO,
-+			     &info, &info_len), 0);
-+	if (info.tcpi_snd_mss != self->page_size)
-+		SKIP(return, "tcpi_snd_mss %u != page_size %zu",
-+		     info.tcpi_snd_mss, self->page_size);
-+
-+	self->send_buf = mmap(NULL, self->total_len,
-+			      PROT_READ | PROT_WRITE,
-+			      MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(self->send_buf, MAP_FAILED);
-+	fill_pattern(self->send_buf, self->total_len);
-+
-+	self->zc_buf = mmap(NULL, self->total_len, PROT_READ, MAP_SHARED,
-+			    self->sfd, 0);
-+	ASSERT_NE(self->zc_buf, MAP_FAILED);
-+
-+	self->copy_buf = malloc(self->total_len);
-+	ASSERT_NE(self->copy_buf, NULL);
-+}
-+
-+FIXTURE_TEARDOWN(tcp_zerocopy_receive)
-+{
-+	if (self->cfd >= 0) {
-+		drain_errqueue(self->cfd);
-+		close(self->cfd);
-+	}
-+	if (self->zc_buf != MAP_FAILED)
-+		munmap(self->zc_buf, self->total_len);
-+	if (self->send_buf != MAP_FAILED)
-+		munmap(self->send_buf, self->total_len);
-+	free(self->copy_buf);
-+	if (self->sfd >= 0)
-+		close(self->sfd);
-+}
-+
-+/*
-+ * MSG_ZEROCOPY over loopback triggers skb_copy_ubufs() on receive, producing
-+ * order-0, offset-0 PAGE_SIZE frags that satisfy TCP_ZEROCOPY_RECEIVE mapping
-+ * requirements (same setup as tcp_mmap.c).
-+ */
-+static void send_and_wait(struct __test_metadata *_metadata,
-+			  FIXTURE_DATA(tcp_zerocopy_receive) *self,
-+			  size_t len)
-+{
-+	size_t sent = 0;
-+	int inq = 0;
-+	int tries;
-+
-+	while (sent < len) {
-+		ssize_t n = send(self->cfd, self->send_buf + sent,
-+				 len - sent, MSG_ZEROCOPY);
-+
-+		ASSERT_GT(n, 0);
-+		sent += n;
-+	}
-+
-+	for (tries = 0; tries < 200; tries++) {
-+		ASSERT_EQ(ioctl(self->sfd, FIONREAD, &inq), 0);
-+		if ((size_t)inq >= len)
-+			break;
-+		usleep(10000);
-+	}
-+	ASSERT_EQ((size_t)inq, len);
-+}
-+
-+static int do_zc_recv(int fd, void *addr, uint32_t len, void *copybuf,
-+		      int32_t copybuf_len, struct tcp_zerocopy_receive *zc)
-+{
-+	socklen_t zc_len = sizeof(*zc);
-+
-+	memset(zc, 0, sizeof(*zc));
-+	zc->address = (uint64_t)(uintptr_t)addr;
-+	zc->length = len;
-+	zc->copybuf_address = (uint64_t)(uintptr_t)copybuf;
-+	zc->copybuf_len = copybuf_len;
-+	zc->flags = TCP_RECEIVE_ZEROCOPY_FLAG_TLB_CLEAN_HINT;
-+
-+	return getsockopt(fd, IPPROTO_TCP, TCP_ZEROCOPY_RECEIVE, zc, &zc_len);
-+}
-+
-+/*
-+ * Filling the requested VMA mapping mid-skb must not trigger a leftover copy
-+ * into copybuf, which would misalign copied_seq for subsequent zerocopy calls.
-+ */
-+TEST_F(tcp_zerocopy_receive, full_mapping_with_copybuf)
-+{
-+	size_t half = self->total_len / 2;
-+	struct tcp_zerocopy_receive zc;
-+
-+	send_and_wait(_metadata, self, self->total_len);
-+
-+	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, half,
-+			     self->copy_buf, self->page_size - 1, &zc), 0);
-+	ASSERT_EQ(zc.length, half);
-+	EXPECT_EQ(zc.copybuf_len, 0);
-+	EXPECT_EQ(zc.recv_skip_hint, 0);
-+	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf, half), 0);
-+	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
-+
-+	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, half,
-+			     self->copy_buf, self->page_size - 1, &zc), 0);
-+	ASSERT_EQ(zc.length, half);
-+	EXPECT_EQ(zc.copybuf_len, 0);
-+	EXPECT_EQ(zc.recv_skip_hint, 0);
-+	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf + half, half), 0);
-+	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
-+}
-+
-+/*
-+ * Passing an unaligned zc.length maps floor(len / PAGE_SIZE) pages and must
-+ * likewise avoid an unaligned copybuf read mid-skb.
-+ */
-+TEST_F(tcp_zerocopy_receive, unaligned_vma_len_with_copybuf)
-+{
-+	size_t req_len = 4 * self->page_size - 1;
-+	size_t aligned = 3 * self->page_size;
-+	size_t total = 7 * self->page_size;
-+	struct tcp_zerocopy_receive zc;
-+
-+	send_and_wait(_metadata, self, total);
-+
-+	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, req_len,
-+			     self->copy_buf, self->page_size - 1, &zc), 0);
-+	ASSERT_EQ(zc.length, aligned);
-+	EXPECT_EQ(zc.copybuf_len, 0);
-+	EXPECT_EQ(zc.recv_skip_hint, 0);
-+	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf, aligned), 0);
-+	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
-+
-+	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, req_len,
-+			     self->copy_buf, self->page_size - 1, &zc), 0);
-+	ASSERT_EQ(zc.length, aligned);
-+	EXPECT_EQ(zc.copybuf_len, 0);
-+	EXPECT_EQ(zc.recv_skip_hint, 0);
-+	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf + aligned, aligned), 0);
-+	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
-+
-+	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, req_len,
-+			     self->copy_buf, self->page_size - 1, &zc), 0);
-+	ASSERT_EQ(zc.length, self->page_size);
-+	EXPECT_EQ(zc.copybuf_len, 0);
-+	EXPECT_EQ(zc.recv_skip_hint, 0);
-+	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf + 2 * aligned,
-+			 self->page_size), 0);
-+	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
-+}
-+
-+/*
-+ * When copied_seq lands mid-frag inside a multi-frag skb, recv_skip_hint
-+ * should cover only the remainder of the partial frag, not the entire skb.
-+ */
-+TEST_F(tcp_zerocopy_receive, mid_frag_skip_hint_no_copybuf)
-+{
-+	size_t expected_hint = self->page_size - PARTIAL_OFFSET;
-+	size_t rem = self->total_len - self->page_size;
-+	struct tcp_zerocopy_receive zc;
-+	ssize_t n;
-+
-+	send_and_wait(_metadata, self, self->total_len);
-+
-+	n = read(self->sfd, self->copy_buf, PARTIAL_OFFSET);
-+	ASSERT_EQ(n, PARTIAL_OFFSET);
-+	EXPECT_EQ(memcmp(self->copy_buf, self->send_buf, PARTIAL_OFFSET), 0);
-+
-+	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, self->total_len,
-+			     NULL, 0, &zc), 0);
-+	EXPECT_EQ(zc.length, 0);
-+	ASSERT_EQ(zc.recv_skip_hint, expected_hint);
-+
-+	n = read(self->sfd, self->copy_buf, zc.recv_skip_hint);
-+	ASSERT_EQ(n, (ssize_t)expected_hint);
-+	EXPECT_EQ(memcmp(self->copy_buf, self->send_buf + PARTIAL_OFFSET,
-+			 expected_hint), 0);
-+
-+	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, self->total_len,
-+			     NULL, 0, &zc), 0);
-+	ASSERT_EQ(zc.length, rem);
-+	EXPECT_EQ(zc.recv_skip_hint, 0);
-+	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf + self->page_size,
-+			 rem), 0);
-+	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
-+}
-+
-+/*
-+ * With copybuf provided (even larger than a page), mid-frag leftover copy
-+ * should stop at the page boundary so the next call maps the remaining pages.
-+ */
-+TEST_F(tcp_zerocopy_receive, mid_frag_skip_hint_with_copybuf)
-+{
-+	size_t expected_copy = self->page_size - PARTIAL_OFFSET;
-+	size_t rem = self->total_len - self->page_size;
-+	struct tcp_zerocopy_receive zc;
-+	ssize_t n;
-+
-+	send_and_wait(_metadata, self, self->total_len);
-+
-+	n = read(self->sfd, self->copy_buf, PARTIAL_OFFSET);
-+	ASSERT_EQ(n, PARTIAL_OFFSET);
-+	EXPECT_EQ(memcmp(self->copy_buf, self->send_buf, PARTIAL_OFFSET), 0);
-+
-+	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, self->total_len,
-+			     self->copy_buf, 2 * self->page_size, &zc), 0);
-+	EXPECT_EQ(zc.length, 0);
-+	ASSERT_EQ(zc.copybuf_len, (int32_t)expected_copy);
-+	EXPECT_EQ(zc.recv_skip_hint, 0);
-+	EXPECT_EQ(memcmp(self->copy_buf, self->send_buf + PARTIAL_OFFSET,
-+			 expected_copy), 0);
-+
-+	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, self->total_len,
-+			     self->copy_buf, self->page_size - 1, &zc), 0);
-+	ASSERT_EQ(zc.length, rem);
-+	EXPECT_EQ(zc.copybuf_len, 0);
-+	EXPECT_EQ(zc.recv_skip_hint, 0);
-+	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf + self->page_size,
-+			 rem), 0);
-+	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
-+}
-+
-+/*
-+ * Legitimate sub-page tail straggler copying must continue to work when the
-+ * mapping did not fill zc.length.
-+ */
-+TEST_F(tcp_zerocopy_receive, tail_straggler_copybuf)
-+{
-+	size_t total = 4 * self->page_size + PARTIAL_OFFSET;
-+	size_t aligned = 4 * self->page_size;
-+	struct tcp_zerocopy_receive zc;
-+
-+	send_and_wait(_metadata, self, total);
-+
-+	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, self->total_len,
-+			     self->copy_buf, self->page_size - 1, &zc), 0);
-+	ASSERT_EQ(zc.length, aligned);
-+	ASSERT_EQ(zc.copybuf_len, PARTIAL_OFFSET);
-+	EXPECT_EQ(zc.recv_skip_hint, 0);
-+	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf, aligned), 0);
-+	EXPECT_EQ(memcmp(self->copy_buf, self->send_buf + aligned,
-+			 PARTIAL_OFFSET), 0);
-+	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
-+}
-+
-+TEST_HARNESS_MAIN
+On RK3588, 176.4 kHz playback on HDMI0 runs at about 54% speed if it
+follows a 192 kHz stream. The 24.576 MHz MCLK for 192 kHz is an integer
+divisor of AUPLL (786.432 MHz / 32), so the mux selects
+clk_i2s5_8ch_tx_src directly and sets its divider to 32. For 176.4 kHz
+the mux switches to the fractional divider.
+rockchip_fractional_approximation() sees that the parent is less than
+20 times the requested rate and computes m/n against AUPLL, but without
+CLK_SET_RATE_PARENT the parent stays at 24.576 MHz. The divider is
+programmed with m/n = 147/160, which it cannot produce.
+
+Reproducer, on any RK3588 board with HDMI0 audio enabled and a sink
+that accepts 192 and 176.4 kHz LPCM:
+
+  aplay -q -D hw:HDMI0 -t raw -f S16_LE -c 2 -r 192000 -d 1 /dev/zero
+  time aplay -q -D hw:HDMI0 -t raw -f S16_LE -c 2 -r 176400 -d 2 /dev/zero
+
+On linux-rockchip for-next the second command takes 3.7 s instead of
+2.0 s, and clk_i2s5_8ch_tx_src stays at 24.576 MHz.
+
+Tested on a FriendlyElec CM3588 NAS with HDMI0 cabled into its HDMI
+receiver, the receiver's EDID advertising 192 and 176.4 kHz.
+
+With the patch the 32 to 192 kHz rates still play at their nominal
+rate, and a frame counter played at 176.4 kHz after a 192 kHz stream
+was captured bit-exact by the HDMI receiver. I2S6 RX is not used on
+this board and was not tested.
+
+Vendor kernel, which sets the flag on both dividers:
+
+  https://github.com/rockchip-linux/kernel/blob/470f9dccbdc42e7b8a824d0a5c5640a10e9457d2/drivers/clk/rockchip/clk-rk3588.c#L2037
+  https://github.com/rockchip-linux/kernel/blob/470f9dccbdc42e7b8a824d0a5c5640a10e9457d2/drivers/clk/rockchip/clk-rk3588.c#L2055
+
+ drivers/clk/rockchip/clk-rk3588.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/clk/rockchip/clk-rk3588.c b/drivers/clk/rockchip/clk-rk3588.c
+index 24baa0ef9..63aeeb501 100644
+--- a/drivers/clk/rockchip/clk-rk3588.c
++++ b/drivers/clk/rockchip/clk-rk3588.c
+@@ -2024,7 +2024,8 @@ static struct rockchip_clk_branch rk3588_early_clk_branches[] __initdata = {
+ 	COMPOSITE(CLK_I2S5_8CH_TX_SRC, "clk_i2s5_8ch_tx_src", gpll_aupll_p, 0,
+ 			RK3588_CLKSEL_CON(140), 10, 1, MFLAGS, 5, 5, DFLAGS,
+ 			RK3588_CLKGATE_CON(62), 6, GFLAGS),
+-	COMPOSITE_FRACMUX(CLK_I2S5_8CH_TX_FRAC, "clk_i2s5_8ch_tx_frac", "clk_i2s5_8ch_tx_src", 0,
++	COMPOSITE_FRACMUX(CLK_I2S5_8CH_TX_FRAC, "clk_i2s5_8ch_tx_frac", "clk_i2s5_8ch_tx_src",
++			CLK_SET_RATE_PARENT,
+ 			RK3588_CLKSEL_CON(141), 0,
+ 			RK3588_CLKGATE_CON(62), 7, GFLAGS,
+ 			&rk3588_i2s5_8ch_tx_fracmux),
+@@ -2043,7 +2044,8 @@ static struct rockchip_clk_branch rk3588_early_clk_branches[] __initdata = {
+ 	COMPOSITE(CLK_I2S6_8CH_RX_SRC, "clk_i2s6_8ch_rx_src", gpll_aupll_p, 0,
+ 			RK3588_CLKSEL_CON(146), 7, 1, MFLAGS, 2, 5, DFLAGS,
+ 			RK3588_CLKGATE_CON(63), 0, GFLAGS),
+-	COMPOSITE_FRACMUX(CLK_I2S6_8CH_RX_FRAC, "clk_i2s6_8ch_rx_frac", "clk_i2s6_8ch_rx_src", 0,
++	COMPOSITE_FRACMUX(CLK_I2S6_8CH_RX_FRAC, "clk_i2s6_8ch_rx_frac", "clk_i2s6_8ch_rx_src",
++			CLK_SET_RATE_PARENT,
+ 			RK3588_CLKSEL_CON(147), 0,
+ 			RK3588_CLKGATE_CON(63), 1, GFLAGS,
+ 			&rk3588_i2s6_8ch_rx_fracmux),
+
+base-commit: c3baae5f1a15645cddadcb2b9abddef5df291f59
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.55.0
 
