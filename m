@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644180;
-	b=u2b6B8q1n6pn7HI9raRdoS/yi4r5eUgYd0ZA0h9apwf3mHXMwmbm0bXAc95IBcpJAZWt
-	 XHy3QcAi9lUUinKxyBJ/Jf1nLJ3iDZHImMOW9U+Z18L6jnoSrqbA3djFZPVcBl3yVtOBI
-	 hswN04+W/FcZFSCE707z9MI/9irkV2vTaGpiU8sYJy87hMrTTaFKesx/BrLj0k06KSSOH
-	 fWz//MIYFfxQw4AlqWC22DG3hSzGhFJIIR8W+SWBfslOZiW9fc4iRlhUzjcWa/lcYsD66
-	 OLZOITU4pcQ3SznYhe1PatCvEnMkqknQSn7/03M/FDS6vfK550fjmCz9UjoyAk1zJAw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644180;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=RU3sUy5Ouz1oYVCFjSMPK7gp816zJEJfMrYG0DVRf+A=;
-	b=Yn2ufKVOJfYZBMs0N1/V4qO2mApRScGGCrAUKq7mAyxrwjLJqEnO38CrXExo855UNRJe
-	 s4IGaDFAXsrOjUO54mRCPUZX9d6zsWbvD5obhnWvqEGfVcy67hidhl1P2KDdDE+8n5Wmh
-	 31CxDQKYxK3FNQhRX17eCLy7C9TiEB8zhS5cp3ta1INLLMZpbXgqk4VnOHuEq8LnBhSQ3
-	 cMDDlIRCT76tLB+ZyiXpLNJKmtCLq9a6zU1D4WmNAoTZDyerWj6yKEPrC+lD0PhBLfrZy
-	 6UVFQCL08wOhOZCnlUfkzibNZnv+PTKvNpjxGal+EBiCJHX2gq5ScuzuGbEj+usefog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="t6/VzEqi";
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796644308;
+	b=yTAI1+R95Y5R5JRqOI2uqqYPzvvs+TUJ+uw7hbzX7knjv2eXj0d0JgQwV2DCttiyoUin
+	 9cGhm13PEVgxzUzjdlvlPp1IO07bF0NbsZsUn62LwAN2fdscp68sfMyDK25QYmtueE0tL
+	 MI4w53wyan71e55cNQsc+RcRBS7+rP/R5Rg/HqMAz8/eUt6HEUoh+TJvemsAIdANTgfl/
+	 pYfMTojNejVXbU1TNdM9ctXvrnBY9OGIjyBIuECWZ2lTNEQJy4wamGcmM71MvqHv56eRU
+	 Vb/MozIFXGKfICohOJHCRWnb2+h4tRxSRVt8HwjXY4dodttAOStBjm3eYRqrt4X3Yrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644308;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=z5m7DkM6o/9SIDSpGf85mwHPJ5cTQxTVJ5d6M5cUWpM=;
+	b=kX81IghfyvKiOBe3g8qG1vAsc+n67teLDL/yC2Ew9wG9vOslr7WWFpG2jcHOy78ppiX9
+	 eWBAIErlOoXpb2cKbMx71csJq8qtYOOkA1UVw9/NehyZ5OxdIaqk5M+UPkxFS3TH6MbmB
+	 AL3DpQkhuYpBYRohImqrjE1nHjbphehZts3wG4oFHlXllZGXvqrGFndKQWxUyesY1izkD
+	 PFfq0Qbse8sy7F4M2ozdeht+ybcVbhOD9Sv7OKcs3fqH1GwjjCMnqR8S1Idt46d8RrRcp
+	 d3yPs1T1rSO+l84tbB6pmC09iIJWMsk7V/U5l4sjkyjd/385DhpEUnodc0JjtI7+qhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZ58cpO2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E56F606A31D;
+	Mon,  7 Dec 2026 11:51:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZ58cpO2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796644308;
+	b=mIpIMDWdzLDEasUELAfZ/clnunUJKNcWcwW8API6bu2AwfZlktLcXslcfIlOVk31btLN
+	 ce9zA3GoFX7ZF1wY1pYfu7REzLsah/y4H9HJFvH0ydNSMOKyDfNBKNJJwHjohusiVDPVK
+	 BLnh3+JKvT8ugxEXK5eHxgaQjCLTArto649ntlYjhyrACtQ/iGIMzjD3CTRDZ5gePg1EL
+	 DFS5ciCpV/NSVLo43QbMl94fhhZOejvJU1ECFtYmtXoDspS0/OVG2e7YWguMTx3Rrlhn6
+	 rbWw5xPVPpP8a1agKHHcqIhwstX87Zvi+vbZxCXAbbM34L+EQfpj+PlIm8jCdodrUFA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796644308;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=z5m7DkM6o/9SIDSpGf85mwHPJ5cTQxTVJ5d6M5cUWpM=;
+	b=y8YpEdt9jYONYzq4WWHbLXZbI+Nx+4FuEaLU3j3y1HPyBlnZykhQLLfK1JiHghk1x480
+	 ztczId5HbU99sjSi5ZMiVeyNV11Yub5RlVPx3njm7o0jnRD6eM+CXgX73Zj3MAg2y3ZB/
+	 h9GjioqiCpXgPtUXncdhsQvrBUT5bmExDdnmtFM8kGu98D+RGEUGviQJx9CWOwo2wnLz/
+	 YQJFYDGUM64FL8AleT5TspnpB5r5Tivhcy5sYntoRm5HxOEiUjRUJwDTzxgfAR8XPH3Cn
+	 2bf08NiU/8Q5qd2pkSbIepikl0x63Lly0zrtDh2BniUcTFUGupgxsR0Rm3sSWCbWDzw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11FF7606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11FF7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t6/VzEqi
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2e9ae391a05so20804935ad.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:49:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796644179; x=1797248979; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RU3sUy5Ouz1oYVCFjSMPK7gp816zJEJfMrYG0DVRf+A=;
-        b=t6/VzEqi1dsWdMI2+cjUq38iIJs67zoTW/VxNpyIKp0+asPIIAq/+sITDZiOUDCZ0/
-         l7kwjcoT9MdmFFUmaiEBgLozWp0g3jp4FYZJvp6VU7xHye4/URT14faKJmXSmKbRPs6S
-         RHAFAo166D39CM2AfWJNH8e8KcEvN+Klqt7KJzXhpuX6QpjTqBw3iVAuv/rHRR0ZT/sf
-         wITgy+lEe7GKWQdDnpd4OVSX/hyS5Rraj3L8SKmNkFIK2wcRoWQU3OxKl6hNIGG10ORQ
-         1oRlyjGgqFBN8jcJvvSRyniwivR+hZcLuREri4ZzlwfVCvh3BfKlMD5r9as2AP8dyf9c
-         15Pw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644179; x=1797248979;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RU3sUy5Ouz1oYVCFjSMPK7gp816zJEJfMrYG0DVRf+A=;
-        b=iY23UD+7Yfmm0lltojsY1RBR9Bcvqow2ggbE+6w6PAhOn6dmhwGPncLYESk505HwWh
-         wLpA2PsgBAisYC9lZgN9B6kB4Z3lFAAkvngNlYsW0ognlpxf7PjOanb+WkME2DDbI3ej
-         ryFlfl3QpvYXUEU0e8b2UISvMypaXmmsQL+ThwsDQaGt8zbE9kqavvr5wlqv6inzd2PN
-         0ygnXWioL4ZLyLD9AQTo7qt33JjjZwe/tqGzosDYkVWfs/drqrwcrprARg7TH0Fyaamh
-         pCLopoOP+YI2fl91EyEyzZ5CHvW0ayTICAiYqRqc/PA5EXp+I9piefUdCzCgC4LLELo4
-         bJtg==
-X-Forwarded-Encrypted: i=1; AL+hErGalDFrhEQmbbMwtEo21eGNlYgIOVC9CLP+8IPu+OXq9pjLEZopEPEitjqZcQIE4ZodpZVq/hM9/XDEcDo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvs5+JVxaUYBXe5DM0HsE/J8mk4GfkOQyyhrznRkXsRh0O+UK9
-	sQOk+DtrjRRBXBKH8IngzfQGbB45Jx7Cpjm6sEfc8Ff2EgLd3chjFVfj
-X-Gm-Gg: AZFdTZd0aYewiewH4STdVzJjYg44vEoZ5pi3srUO5DaZyOE05UcYhEdvZ4J+aDAZKPg
-	udjL16mnuA6r5hBCPteIYkh3ULKRn8eWbO1ao3zxCDwrODCQSEV6QmEtygl6lLyIyW9Pbv9QDSh
-	RlIPPGOAmktlEKx6vgY+AepUuMzJdnmGtLFXZRve+ONVGKW2aoLGCgyvMrAfnR4G2zel1B6SOvZ
-	GN733+JOy6Jhg6Y7Lq2QfrGWOkM8jbMsTmrvzvIrZAs9IWYy+1n4d/c55YPbDjF9TghC83CVlJp
-	U/UM4q0SYbxnsv8D1wY/ZBt+YmEhUPAN1sIUnK2onU24yj0nCJIY0i4GUdrG5W/1VjJZQFrSh71
-	okK06DfTz9a7hcjex3RtuLzmLOTuSn/E0XzLY0PajZBozOy5uaRDPh2ZrIaK10yR2grWtkYSVTm
-	ZaY7ki7eKfsTtyNLlDGtRVHfKFS7HkNCD3sW+8FzFRAsZR5iqz/t0pqE+j1XKjHEOYB7VhcjRm0
-	5CFtyY5L/vf+dfyUXVgfXu38fwnfb8Y5o6hSE7O+7Ou47w6UNR2rC8EI0UfWkK101XVnlSApc+4
-	CHt8kbRoClUnQXJRVDxRIxG8OXZD/IcjNXHCTkH2Bc/RdJyEfrcUOGWdCtxJw+vphm2Ifq/Oxl8
-	Zx2uvBMdPmr8Xw3LokNg30F5uFA==
-X-Received: by 2002:a17:903:1246:b0:2ef:f2e0:db0 with SMTP id d9443c01a7336-2f1ba24f2a4mr73292045ad.10.1796644179281;
-        Mon, 07 Dec 2026 03:49:39 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f92b3sm49880335ad.21.2026.12.07.03.49.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:49:38 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Wei Fang <wei.fang@nxp.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>,
- Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 1/2] net: fec: ptp: guard PPS enable and adjfine when
- PTP clock is disabled
-Date: Mon, 07 Dec 2026 19:49:32 +0800
-Message-ID: <179664417251.2893787.1132038851093112975@gmail.com>
-In-Reply-To: =?utf-8?q?=3CAS4PR04MB9338FA575C86EB22B071D85588572=40AS4PR04MB?=
- =?utf-8?q?9338=2Eeurprd04=2Eprod=2Eoutlook=2Ecom=3E?=
-References: <20261207070110.2593457-1-shunsheng1218@gmail.com>
- <20261207070110.2593457-2-shunsheng1218@gmail.com> =?utf-8?q?=3CAS4PR04MB93?=
- =?utf-8?q?38FA575C86EB22B071D85588572=40AS4PR04MB9338=2Eeurprd04=2Eprod=2Eo?=
- =?utf-8?q?utlook=2Ecom=3E?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.kernel.org (Postfix) with ESMTPS id E604B1F00936;
+	Mon,  7 Dec 2026 11:51:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796644308;
+	bh=z5m7DkM6o/9SIDSpGf85mwHPJ5cTQxTVJ5d6M5cUWpM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=iZ58cpO2Pu8zl12NirYtnHKSh6GLNu8YsjH19pm9/H8fvT3qS9KHmm8NYuZK0rFGo
+	 jN4py1CY8/J7/CAhi5jAzFigAPrREX51Jb1ddODuwiCjwt4DF0vgRh1xxup+370ozX
+	 ORFTlQ4mOA72m4xRG6aso7qDZpyrxvVQ4lKmKfm7KbauwvM2aaJpLj07peVWokCj3R
+	 CiUX397nhnsPeOUK/TFiNNiLIrkbDD1kJAPY4SGAmB6L/QHSFsIfLZLZj7zeZu9/8S
+	 By9ptDdq13LCqfx5T2UmJ1f/5BG4gbySNTtRQgS9qZB0H2/klgGzKfWGK7Z2pzf17y
+	 iRaGrZTuQ1X2g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 76B7A50C82;
+	Mon,  7 Dec 2026 11:51:47 +0000 (UTC)
+From: lixianming via B4 Relay <devnull+lixianming.19951001.bytedance.com@kernel.org>
+Date: Mon, 07 Dec 2026 19:51:39 +0800
+Subject: [PATCH] vduse: Roll back partial bounce mappings on allocation
+ failure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,21 +83,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-vduse-bounce-rollback-v1-1-df63be90b05a@bytedance.com>
+X-B4-Tracking: v=1; b=H4sIAMqdFmsC/yWMWw7CIBBFt9LMt5OUNtroVowfPAZBCRheIWm6d
+ 0E/z32cHRJFSwlu0w6Rqk02+A7sNIE03D8JreoMy7xc2DJvWFVJhCIULwljcE5w+cYzJ8X1Kjb
+ NrtC/n0jatp/3/vhzKuJFMg/ZWAg+NJF7aUZUTUgZnfWloaeWcfRwHF8andzsoQAAAA==
+X-Change-ID: 20261207-vduse-bounce-rollback-5aedaf3b7f19
+To: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com
+Cc: xuanzhuo@linux.alibaba.com, xieyongji@bytedance.com, 
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ zhangtianci.1997@bytedance.com, 
+ lixianming <lixianming.19951001@bytedance.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796644306; l=2592;
+ i=lixianming.19951001@bytedance.com; s=vduse-b4;
+ h=from:subject:message-id;
+ bh=FEwNh1OTDGZsG/g8AnaUe7cfqzTVkJqe+Lk5J7/TT2k=;
+ b=SuFh/d4fMFD00yyZMjflqG734EsxubFyv7XMs9N8RpqR9HyhmkIfjF6+/j6i5KAovy5SQsPVT
+ 9NMNuvL1wqGDA/iASniv52ld3DF2rSHG9IJsO8O+0Qh+r9/zZ7uCqmj
+X-Developer-Key: i=lixianming.19951001@bytedance.com; a=ed25519;
+ pk=ne6n3n46ZykOkCn0cwAjdILh+xAH3iUfqS3LxrHcs7k=
+X-Endpoint-Received: by B4 Relay for
+ lixianming.19951001@bytedance.com/vduse-b4 with auth_id=1777
+X-Original-From: lixianming <lixianming.19951001@bytedance.com>
+Reply-To: lixianming.19951001@bytedance.com
+Content-Transfer-Encoding: 7bit
 
-Hi Wei,
+From: lixianming <lixianming.19951001@bytedance.com>
 
-Thank you for the review and for pointing out the additional clock-gated
-accesses in fec_pps_interrupt() and fec_ptp_pps_perout().
+vduse_domain_map_bounce_page() registers each bounce slot as it goes.
+If a later bounce page allocation fails, the caller frees the IOVA
+while the previously registered slots retain their orig_phys values.
+If these entries are still present at domain release, cleanup warns
+and skips their reclamation.
 
-I've sent v2 using tmreg_lock to synchronize the PTP clock state, while
-keeping the sleeping clock operations outside the spinlock. It also
-guards the PEROUT disable path and prevents it from clearing the shared
-channel while PPS is active.
+Unmap the registered prefix before returning -ENOMEM. Compute its
+length from the starting IOVA and the slot where allocation failed.
+Leave the bounce pages cached and let the caller free the IOVA.
 
-The revised series is available here:
+Codex assisted with comparing the upstream error path and drafting the
+rollback and commit message.
 
-https://lore.kernel.org/all/20261207114906.2893788-1-shunsheng1218@gmail.com/
+Fixes: 8c773d53fb7b ("vduse: Implement an MMU-based software IOTLB")
+Signed-off-by: lixianming <lixianming.19951001@bytedance.com>
+---
+Validation covered clean application to d849109353ab and a W=1 build
+of drivers/vdpa/vdpa_user/iova_domain.o.
+---
+ drivers/vdpa/vdpa_user/iova_domain.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Thanks,
-Yaohan
+diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
+index 8acd0672f..cb5d56d48 100644
+--- a/drivers/vdpa/vdpa_user/iova_domain.c
++++ b/drivers/vdpa/vdpa_user/iova_domain.c
+@@ -110,11 +110,15 @@ void vduse_domain_clear_map(struct vduse_iova_domain *domain,
+ 	spin_unlock(&domain->iotlb_lock);
+ }
+ 
++static void vduse_domain_unmap_bounce_page(struct vduse_iova_domain *domain,
++					   u64 iova, u64 size);
++
+ static int vduse_domain_map_bounce_page(struct vduse_iova_domain *domain,
+ 					 u64 iova, u64 size, u64 paddr)
+ {
+ 	struct vduse_bounce_map *map, *head_map;
+ 	struct page *tmp_page;
++	u64 start = iova;
+ 	u64 last = iova + size - 1;
+ 
+ 	while (iova <= last) {
+@@ -136,7 +140,7 @@ static int vduse_domain_map_bounce_page(struct vduse_iova_domain *domain,
+ 			if (!head_map->bounce_page) {
+ 				tmp_page = alloc_page(GFP_ATOMIC | __GFP_ZERO);
+ 				if (!tmp_page)
+-					return -ENOMEM;
++					goto err_unmap;
+ 				if (cmpxchg(&head_map->bounce_page, NULL, tmp_page))
+ 					__free_page(tmp_page);
+ 			}
+@@ -147,6 +151,11 @@ static int vduse_domain_map_bounce_page(struct vduse_iova_domain *domain,
+ 		iova += BOUNCE_MAP_SIZE;
+ 	}
+ 	return 0;
++
++err_unmap:
++	if (iova != start)
++		vduse_domain_unmap_bounce_page(domain, start, iova - start);
++	return -ENOMEM;
+ }
+ 
+ static void vduse_domain_unmap_bounce_page(struct vduse_iova_domain *domain,
+
+---
+base-commit: d849109353abbc32a3a10bbe65678b8f878fc099
+change-id: 20261207-vduse-bounce-rollback-5aedaf3b7f19
+
+Best regards,
+--  
+lixianming <lixianming.19951001@bytedance.com>
+
 
