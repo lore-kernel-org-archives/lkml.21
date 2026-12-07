@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644688;
-	b=pFuyAXU3H+soIQECCV19za/JaSsFhKY6Fi5MTUnIK9brJMvYH29GBXEhidpaeD0unw/V
-	 pmK22Ddy+rZIXaYdCQVuv2FfKTs1P9QfeYOjw+7ohXhzk44LEFn7YHPYzgrTf88XCtvv0
-	 PvMvJnuxVlMyTwOGDHtyTK7WI+t1RR0vK2M1bnbfiIr78BHmaeDl/x6XNxHpcy27GCqom
-	 TByOn46+I/chTZP2Icvre9JppWgycCcSLP9tokGNENFFb+NrLxTnyaTkz3g0lzY3ZNA95
-	 geajWSo3vsYi8ocuAuA+8WFQ1HDdMM2ecR/oAgu0XOjVdwxS3f09wVyFcc1n6fjq6kQ==
+	t=1796644689;
+	b=ITvWrX8VD0Et0D0AwngpDdvibYpJJinDbchdATfbviYloJZNvCE2XUEMMpnvPNenwYaD
+	 zQQsEPUcgLATl+QPonlPyl+Z0MElQnPfX4i+lO9/tjLO0j7IfFEd4EK/2opqqvNvH/91K
+	 FFoAIWadaSU2J1bDhoHhQbKBaMO9z6gI0DMwfSMlYUkX1iFJaSOEFUYKzhCxI2e63vy9Y
+	 yzKxJ9EB5haoIlQ6ztQqZZFSNikCplvmYKCfqiXD28pAX6FMI95Tf5LpDxTG9Z6XAtHqn
+	 pMNCYlvdT58o9VCzAr3moyvmcQOnTiBSXrX5tUaWtu81k9nZzaCn+dtHRerLNVopVug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644689;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=E/Gahve7c5/erO7fFbyMTx1vyj9NIE6638sUsqQgp0E=;
-	b=wUc/Ho2RYKUDeUuYnICCo62e/DIGK+aCcRSnXQPDjIhxvXDAtwhZEERBA/HItDoR8lo8
-	 rxKKZye/cWr14xgwDMJJDxrZBMaf58TOAi6kBUF6/CH9qB7gimtUXybCQN6m3AIAUQVrm
-	 pkgM/+LnumEZ+jJjXEO8SBgkX/dbL2CeIkokiQJCl0wFkT1XW+7DISmf+NQ+vg8VuMEHC
-	 EM+ZpFOYR3Q7+CymD58/cecfCAKFizaAoAwLkFgf734RpxfoTreX222UN7U3oFBgzePT4
-	 kwTSq3EWlsKA0N1mD6M/tnBM8C1q642KLi5TxDY82RNLDxikAanMjaP90tG5LpogcOQ==
+	bh=sd1tP2JDIsoqQQJQLC0OSjgAOQ0EVUa9/V43IiSD0cU=;
+	b=kadSbzsFZjE2DTXhcmT8mPjm0ASvWIMNNnfxQ+lRjCAb5U8LSPVLUAAP7iOu8wnS9W30
+	 XDmyZ7QO92ncabVPRz6RQ9OofarOJ7LTmVLaFVkB+bSe0z1t1ElyEgDXjGvkijwLGHZSD
+	 UbXLNB1t8x8Z68ToOEPJkIeimteY18NWXRCXq54ZamhuSf/l2lSW332yIvGqrZM/4L4RC
+	 gILQzHOcN4HjM+1Wc1Hw3u56Kgz5qL744OQrMYUJQX3gha7IS3UTmpmRGB3L5QXYd0jqT
+	 LLv6lupmSeWEgi7uBrSjiXGFZEW6PCPwy7LiOwLwKMvo8fojHFEca6bXbtrpYJ4YmBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oeRluTC8;
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Zefs76B7;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8111F606D9A2;
-	Mon,  7 Dec 2026 11:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8111F606D9A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D8F606A68D;
+	Mon,  7 Dec 2026 11:58:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D8F606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oeRluTC8
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Zefs76B7
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796644684; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=E/Gahve7c5/erO7fFbyMTx1vyj9NIE6638sUsqQgp0E=;
-	b=oeRluTC8gCPWV/huooH5hD0z7zNhZ1+fE+FIkiknrsWMUHgA52oobLA2lY8VEbpDC+XCEDi71Uzut7rn3oQxagjkzwGshzsbpR/A7KqjR/pe7iezyyGhSZ9862B9HYHqmo6W6WESJxsv6qv0LSEYF3nbnbv91GNL+wVdlYXtfWA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R301e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuMK_1796644680;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuMK_1796644680 cluster:ay36)
+	t=1796644681; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=sd1tP2JDIsoqQQJQLC0OSjgAOQ0EVUa9/V43IiSD0cU=;
+	b=Zefs76B7Oz1uexlcJzWFfyV34VQvoh7++6MchPGq27588uQLvIvQD8QciGPN8zPNHYiTxLqEB/YsF1BLmz3Dj2bvFUIxAsBN4HSktMvbT0RWjrDENLnmhJ2g8pb9LMlB/Y5Y+ofZjyXfMCatE6Oof8xDxgqYJGIYw9XPsX8P9Y0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuJ8_1796644677;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuJ8_1796644677 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 19:58:01 +0800
+          Mon, 07 Dec 2026 19:57:58 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com,
@@ -72,9 +72,9 @@ Cc: adrian.larumbe@collabora.com,
 	wei.guo.simon@linux.alibaba.com,
 	will@kernel.org,
 	xlpang@linux.alibaba.com
-Subject: [PATCH v4 29/33] iommu/io-pgtable: selftests switch to iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:47 +0800
-Message-ID: <20261207115651.989223-30-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 26/33] iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
+Date: Mon,  7 Dec 2026 19:56:44 +0800
+Message-ID: <20261207115651.989223-27-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -90,132 +90,257 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Migrate the io-pgtable selftests to use ops->iova_to_phys_length
-instead of the deprecated ops->iova_to_phys.
+Add kunit tests to the iommupt selftest to cover various scenarios of
+the new iommu_iova_to_phys_length() interface: an unaligned iova
+translates with the intra-granule offset applied to the physical address
+and the length counted from the unaligned iova, the contiguous length is
+truncated at the first physical discontiguity, is clamped to last_iova
+when the mapping is contiguous beyond the requested range, and an
+unmapped iova returns PHYS_ADDR_MAX with mapped_length reset to 0.
 
-Both the LPAE KUnit tests and the ARMv7s boot-time selftests only need
-a single-entry translation, so pass the iova itself as last_iova and
-NULL as mapped_length to skip the length accumulation. The failure
-indication changed from a zero return to PHYS_ADDR_MAX, the sanity
-checks are updated accordingly.
+The tests create a mock iommu domain through mock_domain_alloc_pgtable()
+and map the test ranges with iommu_map(), so the mock generic_pt page
+table drives the domain ops implementation.
+
+The iommufd_test_md_check_pa() conversion from ops->iova_to_phys to
+iommu_iova_to_phys() was already done in the generic_pt commit for
+bisectability.
+
+Add a separate IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config that depends on
+IOMMUFD_TEST and on KUNIT=y, so the kunit symbols are always available at
+link time while IOMMUFD_TEST itself no longer drags in KUNIT and the fault
+injection based selftests stay usable without it. The kunit code is
+compiled under #ifdef CONFIG_IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST, which
+excludes it when KUNIT is built as a module. The unmapped test preloads
+mapped_length with SIZE_MAX so that it actually proves the core resets the
+output parameter to 0 on failure instead of passing on a stale zero. Guard
+test_exit against NULL priv to prevent a crash if test_init fails partway
+through.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/io-pgtable-arm-selftests.c | 22 ++++++++++++++++------
- drivers/iommu/io-pgtable-arm-v7s.c       | 17 +++++++++++------
- 2 files changed, 27 insertions(+), 12 deletions(-)
+ drivers/iommu/iommufd/Kconfig    |  13 +++
+ drivers/iommu/iommufd/selftest.c | 181 ++++++++++++++++++++++++++++++-
+ 2 files changed, 193 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iommu/io-pgtable-arm-selftests.c b/drivers/iommu/io-pgtable-arm-selftests.c
-index 334e70350924..ec7d78d40d5c 100644
---- a/drivers/iommu/io-pgtable-arm-selftests.c
-+++ b/drivers/iommu/io-pgtable-arm-selftests.c
-@@ -72,13 +72,18 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
- 		 * Initial sanity checks.
- 		 * Empty page tables shouldn't provide any translations.
- 		 */
--		if (ops->iova_to_phys(ops, 42))
-+		if (ops->iova_to_phys_length(ops, 42, 42, NULL) !=
-+		    PHYS_ADDR_MAX)
- 			return __FAIL(test, i);
- 
--		if (ops->iova_to_phys(ops, SZ_1G + 42))
-+		if (ops->iova_to_phys_length(ops, SZ_1G + 42,
-+					     SZ_1G + 42, NULL) !=
-+		    PHYS_ADDR_MAX)
- 			return __FAIL(test, i);
- 
--		if (ops->iova_to_phys(ops, SZ_2G + 42))
-+		if (ops->iova_to_phys_length(ops, SZ_2G + 42,
-+					     SZ_2G + 42, NULL) !=
-+		    PHYS_ADDR_MAX)
- 			return __FAIL(test, i);
- 
- 		/*
-@@ -100,7 +105,9 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
- 					    GFP_KERNEL, &mapped))
- 				return __FAIL(test, i);
- 
--			if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
-+			if (ops->iova_to_phys_length(ops, iova + 42,
-+						     iova + 42,
-+						     NULL) != (iova + 42))
- 				return __FAIL(test, i);
- 
- 			iova += SZ_1G;
-@@ -114,7 +121,8 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
- 			if (ops->unmap_pages(ops, iova, size, 1, NULL) != size)
- 				return __FAIL(test, i);
- 
--			if (ops->iova_to_phys(ops, iova + 42))
-+			if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
-+						     NULL) != PHYS_ADDR_MAX)
- 				return __FAIL(test, i);
- 
- 			/* Remap full block */
-@@ -122,7 +130,9 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
- 					   IOMMU_WRITE, GFP_KERNEL, &mapped))
- 				return __FAIL(test, i);
- 
--			if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
-+			if (ops->iova_to_phys_length(ops, iova + 42,
-+						     iova + 42,
-+						     NULL) != (iova + 42))
- 				return __FAIL(test, i);
- 
- 			iova += SZ_1G;
-diff --git a/drivers/iommu/io-pgtable-arm-v7s.c b/drivers/iommu/io-pgtable-arm-v7s.c
-index 749549fa162b..00f3c8f957ad 100644
---- a/drivers/iommu/io-pgtable-arm-v7s.c
-+++ b/drivers/iommu/io-pgtable-arm-v7s.c
-@@ -867,13 +867,15 @@ static int __init arm_v7s_do_selftests(void)
- 	 * Initial sanity checks.
- 	 * Empty page tables shouldn't provide any translations.
- 	 */
--	if (ops->iova_to_phys(ops, 42))
-+	if (ops->iova_to_phys_length(ops, 42, 42, NULL) != PHYS_ADDR_MAX)
- 		return __FAIL(ops);
- 
--	if (ops->iova_to_phys(ops, SZ_1G + 42))
-+	if (ops->iova_to_phys_length(ops, SZ_1G + 42, SZ_1G + 42,
-+				     NULL) != PHYS_ADDR_MAX)
- 		return __FAIL(ops);
- 
--	if (ops->iova_to_phys(ops, SZ_2G + 42))
-+	if (ops->iova_to_phys_length(ops, SZ_2G + 42, SZ_2G + 42,
-+				     NULL) != PHYS_ADDR_MAX)
- 		return __FAIL(ops);
+diff --git a/drivers/iommu/iommufd/Kconfig b/drivers/iommu/iommufd/Kconfig
+index 6c3bea83631b..c8283067ce48 100644
+--- a/drivers/iommu/iommufd/Kconfig
++++ b/drivers/iommu/iommufd/Kconfig
+@@ -60,4 +60,17 @@ config IOMMUFD_TEST
+ 	help
+ 	  This is dangerous, do not enable unless running
+ 	  tools/testing/selftests/iommu
++
++config IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST
++	bool "IOMMUFD iova_to_phys_length KUnit tests"
++	depends on IOMMUFD_TEST
++	depends on KUNIT=y
++	default n
++	help
++	  Enable KUnit tests for the iova_to_phys_length API using the
++	  IOMMUFD mock domain, covering unaligned iova, truncation at a
++	  physical discontiguity, clamping to last_iova and unmapped iova.
++	  Requires KUNIT to be built-in.
++
++	  If unsure, say N.
+ endif
+diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/selftest.c
+index 7182759996d0..62191fdc6168 100644
+--- a/drivers/iommu/iommufd/selftest.c
++++ b/drivers/iommu/iommufd/selftest.c
+@@ -743,7 +743,7 @@ static int mock_hw_queue_init_phys(struct iommufd_hw_queue *hw_queue, u32 index,
  
  	/*
-@@ -894,7 +896,8 @@ static int __init arm_v7s_do_selftests(void)
- 				    &mapped))
- 			return __FAIL(ops);
+ 	 * Test to catch a kernel bug if the core converted the physical address
+-	 * incorrectly. Let mock_domain_iova_to_phys() WARN_ON if it fails.
++	 * incorrectly. Let iommu_iova_to_phys() WARN_ON if it fails.
+ 	 */
+ 	if (base_addr_pa != iommu_iova_to_phys(&mock_viommu->s2_parent->domain,
+ 					       hw_queue->base_addr)) {
+@@ -2270,3 +2270,182 @@ void iommufd_test_exit(void)
+ }
  
--		if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
-+		if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
-+					     NULL) != (iova + 42))
- 			return __FAIL(ops);
- 
- 		iova += SZ_16M;
-@@ -908,7 +911,8 @@ static int __init arm_v7s_do_selftests(void)
- 		if (ops->unmap_pages(ops, iova, size, 1, NULL) != size)
- 			return __FAIL(ops);
- 
--		if (ops->iova_to_phys(ops, iova + 42))
-+		if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
-+					     NULL) != PHYS_ADDR_MAX)
- 			return __FAIL(ops);
- 
- 		/* Remap full block */
-@@ -916,7 +920,8 @@ static int __init arm_v7s_do_selftests(void)
- 				   GFP_KERNEL, &mapped))
- 			return __FAIL(ops);
- 
--		if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
-+		if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
-+					     NULL) != (iova + 42))
- 			return __FAIL(ops);
- 
- 		iova += SZ_16M;
+ MODULE_IMPORT_NS("GENERIC_PT_IOMMU");
++
++#ifdef CONFIG_IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST
++#include <kunit/test.h>
++
++#define IOVA_TO_PHYS_LENGTH_IOVA	MOCK_APERTURE_START
++#define IOVA_TO_PHYS_LENGTH_PA		((phys_addr_t)0x10000000ULL)
++
++struct iova_to_phys_length_priv {
++	struct mock_iommu_domain *mock;
++};
++
++static int iova_to_phys_length_test_init(struct kunit *test)
++{
++	struct iommu_hwpt_selftest cfg = {
++		.pagetable_type = MOCK_IOMMUPT_DEFAULT,
++	};
++	struct iova_to_phys_length_priv *priv;
++
++	priv = kunit_kzalloc(test, sizeof(*priv), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	priv->mock = mock_domain_alloc_pgtable(NULL, &cfg, 0);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->mock);
++
++	test->priv = priv;
++	return 0;
++}
++
++static void iova_to_phys_length_test_exit(struct kunit *test)
++{
++	struct iova_to_phys_length_priv *priv = test->priv;
++
++	if (!priv)
++		return;
++
++	mock_domain_free(&priv->mock->domain);
++}
++
++/*
++ * An unaligned iova still translates, the physical address carries the
++ * intra-granule offset and the length counts from the unaligned iova to
++ * the end of the contiguous segment. Passing NULL as mapped_length skips
++ * the accumulation and only translates the single entry.
++ */
++static void iova_to_phys_length_unaligned_test(struct kunit *test)
++{
++	struct iova_to_phys_length_priv *priv = test->priv;
++	struct iommu_domain *domain = &priv->mock->domain;
++	dma_addr_t iova = IOVA_TO_PHYS_LENGTH_IOVA;
++	dma_addr_t unaligned = iova + MOCK_PAGE_SIZE / 2;
++	dma_addr_t last = iova + 2 * PAGE_SIZE - 1;
++	size_t len = 0;
++	phys_addr_t phys;
++
++	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova,
++					IOVA_TO_PHYS_LENGTH_PA,
++					2 * PAGE_SIZE,
++					IOMMU_READ | IOMMU_WRITE,
++					GFP_KERNEL),
++			0);
++
++	phys = iommu_iova_to_phys_length(domain, unaligned, last, &len);
++	KUNIT_EXPECT_EQ(test, phys,
++			IOVA_TO_PHYS_LENGTH_PA + MOCK_PAGE_SIZE / 2);
++	KUNIT_EXPECT_EQ(test, len, 2 * PAGE_SIZE - MOCK_PAGE_SIZE / 2);
++
++	phys = iommu_iova_to_phys_length(domain, unaligned, last, NULL);
++	KUNIT_EXPECT_EQ(test, phys,
++			IOVA_TO_PHYS_LENGTH_PA + MOCK_PAGE_SIZE / 2);
++
++	KUNIT_EXPECT_EQ(test, iommu_unmap(domain, iova, 2 * PAGE_SIZE),
++			2 * PAGE_SIZE);
++}
++
++/*
++ * The contiguous length stops at the first physical discontiguity, and
++ * the next query resumes on the far side of the discontinuity.
++ */
++static void iova_to_phys_length_discontig_test(struct kunit *test)
++{
++	struct iova_to_phys_length_priv *priv = test->priv;
++	struct iommu_domain *domain = &priv->mock->domain;
++	dma_addr_t iova = IOVA_TO_PHYS_LENGTH_IOVA;
++	size_t len = 0;
++	phys_addr_t phys;
++
++	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova,
++					IOVA_TO_PHYS_LENGTH_PA, PAGE_SIZE,
++					IOMMU_READ | IOMMU_WRITE,
++					GFP_KERNEL),
++			0);
++	/* Leave a granule sized gap in the physical addresses. */
++	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova + PAGE_SIZE,
++					IOVA_TO_PHYS_LENGTH_PA +
++						PAGE_SIZE + MOCK_PAGE_SIZE,
++					PAGE_SIZE, IOMMU_READ | IOMMU_WRITE,
++					GFP_KERNEL),
++			0);
++
++	phys = iommu_iova_to_phys_length(domain, iova,
++					 iova + 2 * PAGE_SIZE - 1, &len);
++	KUNIT_EXPECT_EQ(test, phys, IOVA_TO_PHYS_LENGTH_PA);
++	KUNIT_EXPECT_EQ(test, len, PAGE_SIZE);
++
++	phys = iommu_iova_to_phys_length(domain, iova + PAGE_SIZE,
++					 iova + 2 * PAGE_SIZE - 1, &len);
++	KUNIT_EXPECT_EQ(test, phys,
++			IOVA_TO_PHYS_LENGTH_PA + PAGE_SIZE + MOCK_PAGE_SIZE);
++	KUNIT_EXPECT_EQ(test, len, PAGE_SIZE);
++
++	KUNIT_EXPECT_EQ(test, iommu_unmap(domain, iova, 2 * PAGE_SIZE),
++			2 * PAGE_SIZE);
++}
++
++/*
++ * The contiguous length is clamped to last_iova when the mapping is
++ * physically contiguous beyond the requested range.
++ */
++static void iova_to_phys_length_clamp_test(struct kunit *test)
++{
++	struct iova_to_phys_length_priv *priv = test->priv;
++	struct iommu_domain *domain = &priv->mock->domain;
++	dma_addr_t iova = IOVA_TO_PHYS_LENGTH_IOVA;
++	dma_addr_t last = iova + 2 * PAGE_SIZE - 1;
++	size_t len = 0;
++	phys_addr_t phys;
++
++	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova,
++					IOVA_TO_PHYS_LENGTH_PA,
++					4 * PAGE_SIZE,
++					IOMMU_READ | IOMMU_WRITE,
++					GFP_KERNEL),
++			0);
++
++	phys = iommu_iova_to_phys_length(domain, iova, last, &len);
++	KUNIT_EXPECT_EQ(test, phys, IOVA_TO_PHYS_LENGTH_PA);
++	KUNIT_EXPECT_EQ(test, len, 2 * PAGE_SIZE);
++
++	KUNIT_EXPECT_EQ(test, iommu_unmap(domain, iova, 4 * PAGE_SIZE),
++			4 * PAGE_SIZE);
++}
++
++/*
++ * An iova that the domain cannot translate returns PHYS_ADDR_MAX and resets
++ * mapped_length to 0. Preload it with a non-zero value so the reset is
++ * actually observed.
++ */
++static void iova_to_phys_length_unmapped_test(struct kunit *test)
++{
++	struct iova_to_phys_length_priv *priv = test->priv;
++	struct iommu_domain *domain = &priv->mock->domain;
++	dma_addr_t iova = IOVA_TO_PHYS_LENGTH_IOVA;
++	dma_addr_t last = iova + PAGE_SIZE - 1;
++	size_t len = SIZE_MAX;
++	phys_addr_t phys;
++
++	phys = iommu_iova_to_phys_length(domain, iova, last, &len);
++	KUNIT_EXPECT_EQ(test, phys, PHYS_ADDR_MAX);
++	KUNIT_EXPECT_EQ(test, len, 0);
++}
++
++static struct kunit_case iova_to_phys_length_test_cases[] = {
++	KUNIT_CASE(iova_to_phys_length_unaligned_test),
++	KUNIT_CASE(iova_to_phys_length_discontig_test),
++	KUNIT_CASE(iova_to_phys_length_clamp_test),
++	KUNIT_CASE(iova_to_phys_length_unmapped_test),
++	{}
++};
++
++static struct kunit_suite iova_to_phys_length_test_suite = {
++	.name = "iommufd_iova_to_phys_length",
++	.init = iova_to_phys_length_test_init,
++	.exit = iova_to_phys_length_test_exit,
++	.test_cases = iova_to_phys_length_test_cases,
++};
++
++kunit_test_suite(iova_to_phys_length_test_suite);
++
++#endif /* CONFIG_IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST */
 -- 
 2.43.7
 
