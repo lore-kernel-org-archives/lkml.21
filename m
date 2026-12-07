@@ -1,100 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653326;
-	b=hJooaNMMtNG8Qnz0rWL4WTzO0PR4Ej+oBhqTKxfqFC67cOkKuf+8z/J0cud23sctfHb4
-	 puGml0gvXR/wq13op2ljvbGUfGP9UomWDI5HifWUqcknQwHWrRyQ4GsKSrNt6pWBzOcB2
-	 +kJWxnXqVzDsRSrx1/J2RSPr32pP+h16buhP5hBMCza/jmRZVZ4ixz8PC9uDlR7MkLYEP
-	 Vn+ZSIE8fKIhDhpgquEO2DNthYbnYsZ4ts5ym6DCudE+Yt5Toy8TOfsNou+JQzUSW/GtB
-	 ILAGUn3Be/5NMb3jcGDrISilG6lH0+ystUmc7VBCj18iI+LzDYV+/Lzeh0i3XOGLwRQ==
+	t=1796653335;
+	b=MKU2JhI+apFQE7vDVH692F37ix1XIO6LMe+qEcdLblczPAdF5YVbDbCQ3qJ3ZKpOjqLp
+	 Hso8fHDgU4R2ee1u8KCFuKPwDWJWnUGgOFsPyq/c3xlCX2QYaTMutmvK7lT3CwjYj2hpY
+	 C0UwBDIJ9l7nMYpXgtpO0aaSsfBC7bVJruWBKqeSlbaM63TQYa6nj4lvUylA1TNWtyk17
+	 kLWmGNQxR3jlHPAiF2cD664qMCwk9+/T0OoihBaDsfbjeagnpBtHfbhD+We18MC/EeHvm
+	 ijXl04vFO36jixc3og6JwKLu+8X00seSUL3F41ez9HS+YpOS9oZqlb5s+U8dmxh1vhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653326;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=GT6YsvtxkCXEmQaPCLtPM7qT26FW78Z5iE9kft1E0Wg=;
-	b=GNzsMt2IoZjTkdMjRlRjec7DNwYOTBlJwhW1kJCJxSoeLQRDZoAbEasRNYDjbypuov13
-	 efITs9WJDjpfYOyStBDMGFOTldwex0eMpZa3P8eLwLt1KG3c/i2abTqXTi26T1tmsC+VS
-	 VqNHkhc2jYammzNal32fCLxApq5FzBzmKipj2cTOw7rHUt4V5GzSCbKeRnSS6rQUGsCv1
-	 TU5vuyeZckBDsznGeIUMv8aZ4ezYbtF3WdXqte6FIUJeoPBagACJH70KBFcI+rwZ2L+hP
-	 1E6tCrxj17JE1gneRVPEweYdrUPXg8uus0XzHRzPmQGrFtVT902OBrbHcupcFxZdZkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653335;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gDipj6OJ5EiwTbL6Bc+GS3CdN3o/z9RU5SrDwC6TVCs=;
+	b=VFm7ZeOA73EIOiGOwE10L2c8t56X08JEXdmijKWkqnbwYB6I8nqO083yeGaSs/XeFYni
+	 PJHAC2WecbkmjAxOLaGRzCEwzuemddxQYdXqk5tOCVyGaf4wtWhZnSeF6AEADYwY7yLnT
+	 D8M9zzoBGXJdim9cdopfuvXXS1ZtdVaZ5x+N9RyoGur9Ku1awtuWZEHFta7sGcp7Agn5g
+	 7cETF1an2Qu+nfRNFD9JK95PMCk2czZtnJj1AwSnaFC5VpfK4ENMG0OAc3+Wbmp75ULhr
+	 HFZYs465sz4CuJIKXjgCCxHCeDfVDIAiptZ4fth7XIpxnPSAzHa1yNmzikp8blpkqZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ZC0MB3qq;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="ULhWw/TC";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Y+lwUHtr;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300C2606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300C2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B62A606A332
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B62A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ZC0MB3qq
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so2567019f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:22:05 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ULhWw/TC;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Y+lwUHtr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796653333;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gDipj6OJ5EiwTbL6Bc+GS3CdN3o/z9RU5SrDwC6TVCs=;
+	b=ULhWw/TC0CDswFu2L9a4/lf9NpATksPcODs+JTvhjEery5whbpn6TtkhMO3WgZfG78ACzC
+	zDG88RGbtU0oFAzdPTqI5ilLe6F/qfp6GDyPaC01BcDZc3sVlW1eO3tWRH65S0RlTh7N3Z
+	rVuzMfTp1T8tcIanZZg+7JcF8gWDwmo=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-510-ZYrFyHkaO325jKM2G8h8eQ-1; Mon, 7 Dec 2026 14:22:09 +0000
+X-MC-Unique: ZYrFyHkaO325jKM2G8h8eQ-1
+X-Mimecast-MFC-AGG-ID: ZYrFyHkaO325jKM2G8h8eQ_1796653328
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-49337a224a8so2126089f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:22:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796653324; x=1797258124; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=GT6YsvtxkCXEmQaPCLtPM7qT26FW78Z5iE9kft1E0Wg=;
-        b=ZC0MB3qqlUijQ0JqFbBtAEhzBHo6Nupu5XD378OxSMMvAWnRoHu3LjfL8tiSwTnSc7
-         MctLNYn0u/yb/OQ/OFtAdpFU137azmy/hvi9sKa/G1wiiLF3S+1Babz4LT7870yjN93B
-         cujM8pBMBscSmR0cYo9BCKZCBBAmld5r2WlaTuRI77j/dKuiis68J8cOzTAeiaT+m9pe
-         PO4YdFtKGCpe7pUXy+0N8BHXVKOg5ajx5LlGtMyV/u7OelmwqL2FmG16R5zUO/QEHzg4
-         8xZ0ax0AKfBipRLGDO8u6U48ovllbE+oKBDRKcXmpLYWL4XdKi9xK6CPx4j5hFr0rWsL
-         uVKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796653324; x=1797258124;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1796653328; x=1797258128; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GT6YsvtxkCXEmQaPCLtPM7qT26FW78Z5iE9kft1E0Wg=;
-        b=13Tj54ivOywSo3vh8F9FGnGtQrit+k2Z9L05fq3tjK0Yx91KSyuWbEf/vmDOiyqWs1
-         F9f+OA44hqr31CVO4h8SqBW/ttryZk3I7ZmMmOYkB6fJCOnHUkz0WU8z761lxkYnp9f7
-         q+yBqGgCTNGe++scMFVJOgQbnAFNB01Zmt4HOOWor9APDLufuJ9Lr30c1EPfXg2lcFZI
-         KmnUvWDNEAjzvN6ECdHvGdZgL3hYS18kU/YgbyClagTaaS0bIGSuGGIal9crVEwUk72s
-         Alxv5iImn+qh4iBwgjf2mz38dg6AMnr2sHE/YX6Q0RC+ehcxKACIwD7oOGwL3Grfflkk
-         +aFQ==
-X-Forwarded-Encrypted: i=1; AL+hErEkCSnazaiLtWK6WyFR0/Pbidnvptv88GBQtt+0yMY0i1g6GWSTfO+GMb/egmcIopONGJ5VGf6oQlO4RaY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHDffpRO5yFufpYr+kpA/bA+8jhaZl2yNWpKYamtZXqxdRBm+O
-	ehKUXgdLOQ86Vrtv2gFo/YdJ7aKh6e+jxoroKkv8bPiHpoyXnZdHA0AGk0avQBuwvf2g
-X-Gm-Gg: AZFdTZfibGKQ8+JDJuxmozUr/RJ5IqD9cwg+UZkzKjQohDJKosx22L8ZxWLEzjSXx35
-	yxM28ATgNGt3tJLU9Yj2MsLlxUV4lVmnEnQOKWiZ2eYFftr+2DieKf/QZXNKcWhIGjWkbRZlcz/
-	uIJJGnREXydMV6sNNYecOu549bDVnFX5SK6azdNaI+XlgBkTma+xTHMRI/Vac0jJVMAF4N7WxgZ
-	IVAoAVio81QQzh96Y8hESxMfH774B2Yq5Ex5QPxu1CYJd6c+SLjnsPbAliggdVggpCmG6uC7v+E
-	biYRp67ExRC1lFxgV3TSqUQOieExeIpdraFa4IKlfPyd0J54JAJ3zrKZaXQsIqCHL35L0rV46xp
-	HCji4+zXeCaaWQR14tnHYsmlsrjemkle1lctwi7yXl0JAaym2h8J9ktrM7885rZ5aJBQitU+KTK
-	uXb4DYzGmSs81HnPQoEykorjaEAU9rJm5nMy6KZPBuRrQEpgHSZrAKLLfozbNrjHY6InOFAyS9C
-	TjncJzrxzST85q9PLEyT8VzmUI096KixG0i4IvYjJJNDUcyimXOZQIFMGqf0WOGB3IcDiG+Bsq8
-	PwhFGuIPu/fROBQy9wAlyj3Zw4EfKEShNJeCUInXV13dST4wbQwj7UI2lheiqzlbiE5WeYfAnWi
-	LBWNNIPy1WpqvuwSxfN4fXSaRxkKAkQd2gVn+WYC7u3DK0OPYPJuhSult
-X-Received: by 2002:a05:6000:2411:b0:492:cd78:7137 with SMTP id ffacd0b85a97d-4d1e291c3d5mr22472087f8f.8.1796653324438;
-        Mon, 07 Dec 2026 06:22:04 -0800 (PST)
-Received: from ?IPv6:2003:cf:572c:2800:b917:6cf0:14d0:3cb2? (p200300cf572c2800b9176cf014d03cb2.dip0.t-ipconnect.de. [2003:cf:572c:2800:b917:6cf0:14d0:3cb2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302edc3sm23709448f8f.32.2026.12.07.06.22.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:22:04 -0800 (PST)
-Message-ID: <01102b0073f2dd4284820355b133d51e89279be2.camel@amutable.com>
-Subject: Re: [PATCH] userns: skip id map lookup for init_user_ns
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Li Qiang <liqiang01@kylinos.cn>, Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, Seth Forshee <sforshee@kernel.org>, Alexander
- Viro	 <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, 
-	containers@lists.linux.dev, linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 15:22:02 +0100
-In-Reply-To: <20261205095137.185320-1-liqiang01@kylinos.cn>
-References: <20261204064759.49001-1-liqiang01@kylinos.cn>
-	 <197b33ecbf0b1fb9fb941f38dfb26a068cbc4d82.camel@amutable.com>
-	 <20261205095137.185320-1-liqiang01@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+        bh=gDipj6OJ5EiwTbL6Bc+GS3CdN3o/z9RU5SrDwC6TVCs=;
+        b=Y+lwUHtrHA9eSNcjnH+jAxyhuasRf6SyhytkbmKXPim831USjJ8+yMsV3JrJy5Ij7T
+         +zZNycLcqempW8w1LQBb88ebB1I6A78YM0u9TkzsNJvLHnZjsbN9f5cc6AEqBU5Vaz8G
+         +IoNe2iDj+5Z6xwfUjqDdiLm8MTLY0agLdIUr32difxAHM/Qj4LmgJq2RXTgI8WKkIQZ
+         av0XtclRUZXFjgIiEd7GJh49zjYszg1nKVS/EmMMWXOauFZIh+vclu7Dg6of2JCpGD5S
+         ACuosp6GhLaztbbrGj9rivG1GEbtIeToBlCVTqTGBrwjCKhO/Jlmz+1Xs1r6l/2dlobP
+         iM9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796653328; x=1797258128;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gDipj6OJ5EiwTbL6Bc+GS3CdN3o/z9RU5SrDwC6TVCs=;
+        b=01mu7BKIkZHOGpeIUvm73su4aPKyogkv8AnaR+Z5cLVYL7RNou2i4dIeM6edOJbNUY
+         IAhwILVVPnV8aaj0HCs1jiyAgsjkRI+uFjDIdC8hvu8T3FF6xwuglbSzoNAo96OlaKmu
+         18KQ60qhPP5A9g77Xd12LfW6wq+Fe7VGtCP6R+U1dn3TA/ved72Mhal1Z9J9H/nnyVZH
+         H0aR1EYeSisaa18enoJD1vmGTAvOCtAS6594L8CrH8dNFT1W4fPx1dPvyRWzJJV2DXkD
+         jSWd3hVo/KHVMHz/6/FUcHTTxgKVBP/Z3uiokPUYr7IyQvkgXpKrS0y7pBBX6QjYe7wH
+         3cHA==
+X-Forwarded-Encrypted: i=1; AL+hErHkOLsGruT44aQ30RKNRR/2Bm/9WZd7yJDWuB6BacBPdjOUHBWl5WlapcFfE3/aNeXFVWzxf3OYyhkcgXs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSMbAb1VgbuZ1C62SVD0I7zbvfdAwRxsOkpbXRbSLAbfTcxzTB
+	ztis/ZwqiQdQ4eTn0yPSYW1rMV2/X0yjh2dOHAFMGAVeE70dFfAgNcTva808ZhvOqrqwKzNmD/o
+	ykOGp6vfm5zPgfYQkUhZq3Ees3u8dORP6ujtgEUW+Rhylk9SL7MdtWpZo9dkZx0JMYA==
+X-Gm-Gg: AZFdTZe7pHL0Z0O2nxnSF7tGbZ1raHk2COKvOKVB9qgPhtHguJf4RTu1Spv6XSyzMR4
+	Pr5qo9SsjdBoAhGkSZCNaHKWiBzqXW4IxrW/yih7bPQkF5NjlsipZWCl37t0GZMSpe+wGKDT53H
+	gj0797bWXU1HKj5bAiesIXfCm3YPvkmIKY64vZ5OjMaIXR/fmNgeMwArvkc0UgCGwGNgMk7c4x3
+	Yrn0xEIj9MM8rM1REyEFakRZlyd3mQ3kKwQYQJtU72BklZbavLjyt9rzbZk7YiA/XpaX+MbUa/I
+	Kiwzmf51HJG59+47RMDJxMVAVl3gZIzWJTxCqHlQUDW5uRjrADyYb3b35Whx03y9dPkQtpUUFt8
+	xIr61QM69iPQ6rUm20wy7mFNuvVDJuk7amBvPlQsvnutSD6yQMosUBEOAuNg+A3djbqBq8J577A
+	oNminQri1BGg7YhYbNzsuCLZY5xa6TkjnrcvKQvezNCw0=
+X-Received: by 2002:a05:6000:2282:b0:4a6:7781:b064 with SMTP id ffacd0b85a97d-4d1ea3be884mr23713556f8f.31.1796653328210;
+        Mon, 07 Dec 2026 06:22:08 -0800 (PST)
+X-Received: by 2002:a05:6000:2282:b0:4a6:7781:b064 with SMTP id ffacd0b85a97d-4d1ea3be884mr23713505f8f.31.1796653327757;
+        Mon, 07 Dec 2026 06:22:07 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e11fsm25416446f8f.51.2026.12.07.06.22.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 06:22:07 -0800 (PST)
+Message-ID: <103c2665-a145-4a5a-b742-605aed352cdb@redhat.com>
+Date: Mon, 7 Dec 2026 15:22:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,28 +112,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1] net: amt: store tunnel->key before adding tunnel to
+ tunnel_list
+To: Binbin Deng <18983559317@163.com>, ap420073@gmail.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130085814.152931-1-18983559317@163.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261130085814.152931-1-18983559317@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sat, 2026-12-05 at 17:51 +0800, Li Qiang wrote:
-> Hi Alex,
->=20
-> Thanks for the review. I've dropped the long comment in v2.
->=20
-> > Then you can just take &ns->uid_map and pass it down.
+On 11/30/26 09:58, Binbin Deng wrote:
+> amt_request_handler() publishes a newly created tunnel with
+> list_add_tail_rcu(&tunnel->list, &amt->tunnel_list) and only afterwards
+> stores tunnel->key = amt->key.
+> 
+> The lockless lookup at the top of the same function walks
+> amt->tunnel_list without holding amt->lock, so a concurrent Request
+> from the same source address can find the just-published tunnel, jump
+> to the send label and read tunnel->key through siphash_3u32() while the
+> creating CPU is still storing it. The Membership Query response is then
+> MACed with a partially stored (e.g. all zero) key, and the plain
+> 16-byte store races the lockless 8-byte load.
+> 
+> BUG: KCSAN: data-race in amt_rcv / siphash_3u32
+> write to 0xffff888102618098 of 16 bytes by interrupt on cpu 0:
+>   amt_rcv+0x2218/0x3ca0
+>   udp_queue_rcv_one_skb+0x48c/0x640
+>   udp_queue_rcv_skb+0x112/0x4e0
+>   udp_rcv+0x900/0x1020
+>   ip_protocol_deliver_rcu+0x104/0x220
+>   ip_local_deliver+0xad/0x1c0
+>   ip_rcv+0x1aa/0x1d0
+>   __netif_receive_skb+0x19/0xa0
+> read to 0xffff8881026270a0 of 8 bytes by interrupt on cpu 1:
+>   siphash_3u32+0x24/0x220
+>   amt_rcv+0x1812/0x3c90
+>   udp_queue_rcv_one_skb+0x48c/0x640
+>   udp_rcv+0x900/0x1020 ...
+> 
+> Trigger environment: x86_64 QEMU/KVM guest, -smp 4, kernel built with
+> CONFIG_KCSAN=y. An AMT relay (amt0, mode relay, local 10.1.0.1, UDP
+> port 2268) with a veth uplink, and two sender threads on different CPUs
+> emitting 8-byte AMT Request datagrams (type 3) to UDP port 2268 while
+> rotating through the same set of source addresses, so that the request
+> creating a new tunnel always races concurrent requests matching it.
+> 
+> Fix by storing tunnel->key before the RCU publication.
+> 
+> Fixes: cbc21dc1cfe9 ("amt: add data plane of amt interface")
+> Signed-off-by: Binbin Deng <18983559317@163.com>
+Patch does not apply. Please rebase and repost. Also this is net-next
+material at this point of the cycle.
 
-Dear Li,
-
->=20
-> The wrappers also served the GID and project ID paths, which need
-> gid_map and projid_map respectively. I've removed both wrappers and
-> moved the init_user_ns check into the six conversion functions. Each
-> function now takes just the namespace and the ID, and the fallback
-> still uses the appropriate map.
-
-yeah, I believe you did it right. Sorry for misleading you.
-
-Kind regards,
-Alex
-
->=20
-> Thanks,
-> Li Qiang
+/P
