@@ -1,81 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631426;
-	b=0XIzZGeSQhglaDfD2Fk5wFXdETbukIhlgutvf/xIH8i3EElOV8siRiMs6zpYA/HlI+l0
-	 bR26867p5zMnVuQueS5Vsz2z/A80BIAujiAt1vbj5MPKVlpYKF4OrgGTQpR4D10X4SDJ0
-	 YuvCsQEd98qMgSEz3zJ1TFXEYUW2uMiVNxN4wpmyDxr3rHbzWl5EbdWwDNteXIPoxrOrG
-	 H1WUc+SGQy/sbQIrm0C5MDciWKpiezYFzpj7RRb0NFm2dXNUmzPD+7CVTmZcdOAh51805
-	 K376BVIqJRa5naW/01fonmzMCcb+p8sSM1bbqKnJWBv/+8S4aw11zOHpk8AR5c1eJyQ==
+	t=1796631446;
+	b=u160fgzVygYs29yi8lVijqcm0uUyBcdh9zneTFasFSvUbObVRGf2FYuRQltUCqX9MRUC
+	 tFs6Cx6pRYW8h+V6+ZmK1TT5QN/Q4WgiyQ9Pv3N/PXS84zVic4lTFOMAKzhqawBa1AJFc
+	 A5yPJTdw5ZKgfD9zYYwoO9rEWDZiZxpx4bICOMuXWL8kXzM4G7d5KAYl+HZt/eDWFEg66
+	 PafFnDFcVhyrtGEDGMe3shTOGa7tND+S+ZwS7O30zoZAcbzB774npX7/GPABT2XZXcA0Q
+	 yfbPcAHNDTXuhn4VMZao1d46aVi/r5IsDBWTcQ41POMG+7M7zXuIQq6gORbyxf46CYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631426;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=P9C90PFkRWahNi6bbYfgz4r2uTL3ip+Do0SGaejlUgg=;
-	b=LVArvACAflquGTxaP1X4E3w5yQjyZ71vdezwYXRJi0+CWw4Q6NiP0VwkkFBO1SdfXtYg
-	 4qJSbpQYe72aPrmSNh5k2FekWAyF2wvS7BfsdcdxiURu1B2f3Zc4mT1jUpkML3OA4Lbd9
-	 z2Z6YnmxIySo4EJi2T1aIzLzCRUGXNejylc17JgjyJ+1MZeJgOcxsfc3RvWir5l5eNOsL
-	 an8V7qkPSgp73NHsk/g4WvBb2weenIbM5mBaig6FB6VcsJlhcmcVF9kCEPgk2HnEpFd4Q
-	 UjyJbmqwegbrgsy55SYl+xnSySHP1XAX//24YeCO86eVezKAtt6XHoaAmbULQp+g2Rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631446;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=sBBNl9njpYlhRsbZnd+BpnDqtcLAJ6QXq1uS2L21QIU=;
+	b=qLSjtvv7Gr6qX+BIsCVSHGai58BoRh7x/vOH6QpFwfwQ1hLxsfqS82SuY9HQLbuJcjcm
+	 c9RB4tJji6Of7C1L13wysQB1MxpbkqZ+vpaRMOHS8W1+jSVRXdnl9+rim+QXgfZX3OpXf
+	 tb8SXYzCAX3uZbVCaqZHfBrkmyt98R1DtPUjyy4lkRSD3FirygcHxdcRFQEqH29THK0y7
+	 Z3l/WGFfJWQv5/DnWA/BQe5/HhXWs3LeYgeS8lOEpo7V+JAi2+hfeqdX5wgEVyASBcwUh
+	 6zDeuVY3/fATUu+0rEWA9AGH2TK37rwPHahZhfn2yUOSO2L7qK+9ePrT2qkyKE0KnYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MCZPhQH0;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5wjaDnx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F982606A31D;
-	Mon,  7 Dec 2026 08:17:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F982606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAFC606A31D;
+	Mon,  7 Dec 2026 08:17:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MCZPhQH0
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770NNB209614;
-	Mon, 7 Dec 2026 08:16:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=P9C90P
-	FkRWahNi6bbYfgz4r2uTL3ip+Do0SGaejlUgg=; b=MCZPhQH0u7Rqq0AduAskAd
-	tzTkopjqspUHCW2XzNS1vsn6GLJdCBeaW5jdHG9jCK50PG6cbFtlQ8Fkvh9gusSO
-	NlbOOOxnEOkrMoGmdG+uRq00eNjJcxU8Pij9gaFNGID8Zcdt8xb7S9Tf4wTlxkAF
-	70tchLuV7kQ+/jzPi3szNu5cq7mjJu6hwhjHGg5YrjpEfMs7UiZ0nv44J/1dBAA1
-	hFFL7Uv125bR50nGeF5ilyvWNgYIbvvV4seHlX7slFCPKQIaJb4NirFENMrDtdi3
-	AJGT2l/TY3u4YjnCdvQn5/hpzTJapKdwf1T0YfvLt5er/IpFXNpRGFrixc/dr8pQ
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7cyw7-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 08:16:52 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nMMw3554359;
-	Mon, 7 Dec 2026 08:16:52 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk4a36-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 08:16:52 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B78GoXo58327312
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 08:16:51 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BACCE5806A;
-	Mon,  7 Dec 2026 08:16:50 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4994C58068;
-	Mon,  7 Dec 2026 08:16:46 +0000 (GMT)
-Received: from smtpclient.apple (unknown [9.124.213.170])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 08:16:45 +0000 (GMT)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5wjaDnx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4281C1F0093B;
+	Mon,  7 Dec 2026 08:17:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796631445;
+	bh=sBBNl9njpYlhRsbZnd+BpnDqtcLAJ6QXq1uS2L21QIU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=P5wjaDnxkSTplwB1BPbmG1xVEOAr+3r0cD9EYhAp8MzqsugTrdcPYUffGOn/Wxwcl
+	 Xl1GKMp+MnoOg4RGBZf5SRj+o3xJy5dEj3ssrFHJAhEC5vvc/VKsgSHSkWCigW9VDv
+	 B4a9d0/WN9EaiwCE6B3Kxa5vH9EVVn0XyPRA9W3amf7fkD2WwCWrCQAZ166npb35M1
+	 O4vOZCRet2je/GOgtGHrSO8EVkrX6PsE1Q0dGCAdD7KVbwXjpzn2JIKEHqscEkZGni
+	 Syr+77T9VHlKUKzAM2DrDVDgdbTpfk7aFq52hdyoRX0c79u2Lk7jYpuMNvXnGjfohp
+	 VrTF6/oFSS1Vw==
+Message-ID: <1cecd60a62106e4586f6c58ec1e1e2259ff3c219.camel@kernel.org>
+Subject: Re: [PATCH net v2] net/rds: do not leave ic->i_cm_id pointing at a
+ freed cm_id
+From: Allison Henderson <achender@kernel.org>
+To: Piyus Kedia <piyus@iiitd.ac.in>, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
+ <horms@kernel.org>, Santosh Shilimkar <ssantosh@kernel.org>, Avinash Repaka
+ <avinash.repaka@oracle.com>,  linux-kernel@vger.kernel.org, Kapil Vaswani
+ <kapil@presceralabs.ai>
+Date: Mon, 07 Dec 2026 01:17:24 -0700
+In-Reply-To: <20261201120335.3527546-1-piyus@iiitd.ac.in>
+References: <20261201120335.3527546-1-piyus@iiitd.ac.in>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,502 +66,364 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
-Subject: Re: [PATCH v2] powerpc/trace: Print hcall names instead of opcode
-From: Athira Rajeev <atrajeev@linux.ibm.com>
-In-Reply-To: <20261203133921.1080661-1-gautam@linux.ibm.com>
-Date: Mon, 7 Dec 2026 13:00:57 +0530
-Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
-        chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-        linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <475D1358-38C5-401C-B68F-7CE5568CACA7@linux.ibm.com>
-References: <20261203133921.1080661-1-gautam@linux.ibm.com>
-To: Gautam Menghani <gautam@linux.ibm.com>
-X-Mailer: Apple Mail (2.3864.300.41.1.7)
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfXzor4q/2DP4e3
- 51aIeGxsBmp0qDCxIcwdl1as11/ORHRCk1l5J+wkfljLjytsI2Oi3iZPZ2U15xXXJ+XL1+AFuS/
- Yfr9p//oYgK2y8t2lM82whRKJGuSvZsUv71OE94D++BqZY5+pHwHmgvIbq7M/3hDWY/Zu4wZwNu
- Dq79hPkQ+azooXkT9wG+s2+eWgbUbbmz7NdwWNH3e8lmiKGh2msAXb8Gt7/CZWAmbf9+ZhKUyWe
- V7qUyxngE3mTaRIzTzq9E1J36B3LSTeHlqBWuQCPlhOmdTgsoMp+2JFGVJC1Vr5XiROmFMxC4lS
- VgS/y8QEuBYzyz5ork0z8U1tRx+Tlt1K0Q4O/d44/+1bJnkE5c79lPZXYSHrGCOydyKA+K/OWur
- 1wkvWm8RHmQaPEoggoKDA5s9ea5JovJHYda5/K2kINm6B0kzSs4kMDMPNFS7uASaQSe0JCPzTaO
- 3Y5B26E00kdswSqekuA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX3BX30QpCEmxy
- xpOkifTN0amWze5p+pd/KKYdZxA99+/9d0dMxQsus6S+b+LRnStiHY6F+ERXGOsIu5IRm8Q1hOp
- 4cBzlyIxRUdf9qrFbSbzUTbjhEW1pDk=
-X-Proofpoint-GUID: tNNMK2r9ZRTdlVeYsDi5WeJapC6jlWMI
-X-Proofpoint-ORIG-GUID: ReT0qZuTchGEulGcUk357Pck6QuzL4GJ
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b166b75 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
- a=mxeaDXhdVkarOkAMIpEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070021
+MIME-Version: 1.0
 
+On Tue, 2026-12-01 at 17:33 +0530, Piyus Kedia wrote:
+> rds_ib_conn_path_shutdown() frees the connection's rdma_cm_id and only
+> clears ic->i_cm_id afterwards:
+>=20
+> 	rdma_destroy_id(ic->i_cm_id);
+> 	if (ic->rds_ibdev)
+> 		rds_ib_remove_conn(ic->rds_ibdev, conn);
+> 	ic->i_cm_id =3D NULL;
+>=20
+> so between the free and the clear the field points at freed memory.  Both
+> FRMR paths read it with nothing that excludes this teardown -
+> rds_ib_get_mr() from sendmsg()'s RDS_CMSG_RDMA_MAP handling, and
+> rds_ib_post_inv() from the MR pool flush - and the NULL test in
+> rds_ib_post_inv() does not help, because the pointer is not NULL, it is
+> dangling:
+>=20
+>   BUG: KASAN: slab-use-after-free in rds_ib_unreg_frmr+0x119/0x860
+>   Read of size 8 at addr ffff888022d67010
+>    rds_ib_unreg_frmr+0x119/0x860
+>    rds_ib_flush_mr_pool+0x685/0x9f0
+>    rds_ib_flush_mrs+0x57/0xc0
+>    rds_release+0xc9/0x220
+>    __sock_release+0x65/0x160
+>=20
+>   Allocated by task 37:
+>    __rdma_create_id+0x48/0x4f0
+>    __rdma_create_kernel_id+0x3c/0x80
+>    rds_ib_conn_path_connect+0xfa/0x320
+>=20
+>   Freed by task 9508:
+>    kfree+0x1c7/0x660
+>    rds_ib_conn_path_shutdown+0xc2b/0xd30
+>    rds_conn_shutdown+0x3ca/0x940
+>=20
+> The load and the NULL test that KASAN caught are in rds_ib_post_inv(),
+> which the compiler inlines into rds_ib_unreg_frmr(), hence the frame.
+>=20
+> Clear ic->i_cm_id before destroying it, so a racing reader sees NULL
+> rather than freed memory, and test the pointer in rds_ib_post_reg_frmr()
+> the way rds_ib_post_inv() already does - it is the one FRMR site that
+> dereferenced it without a test, and -ENODEV is what rds_ib_get_mr()
+> already reports for the same condition, so __rds_rdma_map() starts a
+> reconnect and rds_sendmsg() returns -EAGAIN.
+>=20
+> The readers hold no lock, so the store is WRITE_ONCE() and each reader
+> takes a single READ_ONCE() snapshot; rds_ib_get_mr() was loading the
+> field twice.  rds_ib_conn_path_connect() frees before clearing on both of
+> its failure paths and gets the same treatment.
+>=20
+> This does not serialise the two sides: a reader that has already loaded a
+> non-NULL pointer can still be preempted before using it.  Closing that
+> would mean giving the registration path the exclusion the other users of
+> ic->i_cm_id have, which is a larger change than this one.
+>=20
+> We found this with a syzkaller-based fuzzing harness driven by an AI tool=
+.
+>=20
+> Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registrat=
+ion mode")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/all/20261128033737.467966-1-piyus@iiitd.ac.=
+in/
+> Suggested-by: Allison Henderson <achender@kernel.org>
+> Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 
+Hi Piyus,
 
-> On 3 Dec 2026, at 7:09=E2=80=AFPM, Gautam Menghani =
-<gautam@linux.ibm.com> wrote:
->=20
-> The tracepoints for hcall entry/exit currently dump the numeric =
-opcode,
-> which is hard to decipher.
->=20
-> # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
-> # perf script | head -n 2
-> qemu 909223 [009] 410908.006287: powerpc:hcall_entry: opcode=3D1136
-> qemu 909223 [009] 410908.006345: powerpc:hcall_entry: opcode=3D1148
->=20
-> Introduce a single mapping that can be used by =
-powerpc:hcall_{entry/exit}
-> and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
->=20
-> # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
-> # perf script | head -n 2
-> swapper 0 [054] 921.499724: powerpc:hcall_entry: opcode=3DH_RTAS
-> swapper 0 [054] 921.499742: powerpc:hcall_exit: opcode=3DH_RTAS =
-retval=3D0
->=20
-> Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+Thanks for the v2.  It looks like it has some sashiko findings, and at leas=
+t wo of its
+points should be fixed in v3, both straightforward:
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201120335.3527546-=
+1-piyus%40iiitd.ac.in
 
-Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
+In rds_ib_conn_path_connect(), assign rdma_create_id() to the local cm_id a=
+nd do the
+IS_ERR() check on that, so only a valid pointer is ever stored in ic->i_cm_=
+id. Today
+a reader can see the ERR_PTR.  Then the store in rds_ib_cm_handle_connect()=
+ should be
+WRITE_ONCE() too.
 
-Thanks
-Athira
+The comment nits are worth picking up as well. The findings about the info =
+visitors
+in ib.c are pre-existing and not something this patch needs to solve.
+
+The two high findings have one root cause: the FRMR posters aren't excluded=
+ from
+teardown. Your commit message already says this patch doesn't close that, a=
+nd I'm
+fine with it as a first step, so please keep that paragraph.
+
+For the destroyed-QP crash you mentioned sending a separate fix for: what t=
+he
+registration path needs is a gate that shutdown waits on. The UEK tree has =
+one you
+can use as a model, and it has been on my backlog:
+
+https://github.com/oracle/linux-uek/commit/81b038b57dee
+
+That's a big commit, but the relevant part is cp_rdma_map_pending (in rdma.=
+c, connection.c
+and rds.h). rds_cmsg_rdma_map() increments the counter, then checks rds_con=
+n_path_up()
+and backs off if the path isn't up. rds_conn_shutdown() waits for the count=
+er to reach
+zero after moving the state out of UP and before calling the transport shut=
+down.
+Upstream would need to keep the rds_conn_connect_if_down() call when backin=
+g off.
+=20
+You're welcome to pick that up as a separate patch if you like.  Note it co=
+vers
+registration only. The invalidate path in your KASAN trace needs a separate=
+ change. If
+you choose to pursue it, please reference the UEK commit in the commit mess=
+age. If it's
+more than you were looking to take on, that's fine too, just let me know an=
+d I'll circle
+back to it.=20
+=20
+Thanks!
+Allison  =20
+
 > ---
-> v2:
-> 1. Use a macro with stringify preprocessor directive (Shrikanth)
 >=20
-> .../powerpc/include/asm/hcall_trace_symbols.h | 207 ++++++++++++++++++
-> arch/powerpc/include/asm/trace.h              |   9 +-
-> arch/powerpc/kvm/trace_hv.h                   | 139 +-----------
-> 3 files changed, 216 insertions(+), 139 deletions(-)
-> create mode 100644 arch/powerpc/include/asm/hcall_trace_symbols.h
+> Changes in v2, all from Allison Henderson's review of v1
+> <https://lore.kernel.org/all/20261128033737.467966-1-piyus@iiitd.ac.in/>:
 >=20
-> diff --git a/arch/powerpc/include/asm/hcall_trace_symbols.h =
-b/arch/powerpc/include/asm/hcall_trace_symbols.h
-> new file mode 100644
-> index 000000000000..b60d8a7724b5
-> --- /dev/null
-> +++ b/arch/powerpc/include/asm/hcall_trace_symbols.h
-> @@ -0,0 +1,207 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +#ifndef _ASM_POWERPC_HCALL_TRACE_SYMBOLS_H
-> +#define _ASM_POWERPC_HCALL_TRACE_SYMBOLS_H
+>  - the claim that the rxe "qp has been destroyed" crash comes from the fr=
+eed
+>    cm_id is gone from the commit message.  The review is right, as is the=
+ same
+>    point in the Sashiko review of v1 <sashiko-outbox-239301@kernel.org>:
+>    rdma_destroy_qp() frees the QP inside ib_destroy_qp() and clears id.qp=
+ only
+>    afterwards, so that post went through a live cm_id and the new test he=
+re does
+>    not close it.  It needs its own fix, which I will send separately rath=
+er than
+>    keep the claim.
+>  - "rds_ib_remove_conn() can sleep" is gone from the comment and the comm=
+it
+>    message.  It takes ib_nodev_conns_lock and rds_ibdev->spinlock and doe=
+s a
+>    kref put; nothing in it sleeps.  The reorder stands on the window itse=
+lf,
+>    however short it is.
+>  - the load and the NULL test are rds_ib_post_inv()'s, not rds_ib_unreg_f=
+rmr()'s.
+>    The comment in rds_ib_conn_path_shutdown(), the new comment in
+>    rds_ib_post_reg_frmr() and the commit message all name post_inv now, a=
+nd the
+>    message says why KASAN prints the other frame.
+>  - WRITE_ONCE() for the store, and a single READ_ONCE() snapshot in each =
+reader.
+>    rds_ib_get_mr() was loading ic->i_cm_id twice; it takes one snapshot n=
+ow.
+>  - both failure paths of rds_ib_conn_path_connect() clear the field befor=
+e the
+>    free, the same way the shutdown path now does.
+>  - rds_ib_post_reg_frmr() reports -ENODEV, not v1's -ECONNABORTED, so
+>    __rds_rdma_map() calls rds_conn_connect_if_down() and rds_sendmsg() re=
+turns
+>    -EAGAIN and retries once the connection is back.
+>  - Co-developed-by: added ahead of Kapil's Signed-off-by, which otherwise=
+ read
+>    as if he had handled the patch before its author.
+>=20
+> CONFLICT WITH net-next.  This targets net.  The CI on v1 reported a confl=
+ict
+> with commit 5b61d9aed8f6 ("net/rds: give cm_id->context a reference on it=
+s
+> connection") in net-next, and v2 still touches the same two regions: both
+> failure paths of rds_ib_conn_path_connect().  Both should resolve as "kee=
+p both
+> sides" - clear ic->i_cm_id, then rdma_destroy_id(), then whatever that co=
+mmit
+> adds to the same path.  I do not have net-next here to build that merge, =
+so
+> the resolution above is its shape and not a tested one; happy to post a
+> net-next version separately if that is easier to carry.
+>=20
+> Compile-tested on the base below with CONFIG_RDS_RDMA=3Dy: net/rds builds=
+ clean
+> and checkpatch --strict is quiet.
+>=20
+> Both reproducers are available on request; per security-bugs.rst they are=
+ not
+> posted.
+>  net/rds/ib_cm.c   | 27 ++++++++++++++++++++-------
+>  net/rds/ib_frmr.c | 19 +++++++++++++++++--
+>  net/rds/ib_rdma.c |  7 ++++++-
+>  3 files changed, 43 insertions(+), 10 deletions(-)
+>=20
+> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> index 16bfeaaf3b97..1de3866b1ab6 100644
+> --- a/net/rds/ib_cm.c
+> +++ b/net/rds/ib_cm.c
+> @@ -978,6 +978,7 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp=
+)
+>  	struct sockaddr_storage src, dest;
+>  	rdma_cm_event_handler handler;
+>  	struct rds_ib_connection *ic;
+> +	struct rdma_cm_id *cm_id;
+>  	int ret;
+> =20
+>  	ic =3D conn->c_transport_data;
+> @@ -994,7 +995,7 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp=
+)
+>  				     RDMA_PS_TCP, IB_QPT_RC);
+>  	if (IS_ERR(ic->i_cm_id)) {
+>  		ret =3D PTR_ERR(ic->i_cm_id);
+> -		ic->i_cm_id =3D NULL;
+> +		WRITE_ONCE(ic->i_cm_id, NULL);
+>  		rdsdebug("rdma_create_id() failed: %d\n", ret);
+>  		goto out;
+>  	}
+> @@ -1006,8 +1007,12 @@ int rds_ib_conn_path_connect(struct rds_conn_path =
+*cp)
+>  	ret =3D rdma_restrict_node_type(ic->i_cm_id, RDMA_NODE_IB_CA);
+>  	if (ret) {
+>  		rdsdebug("rdma_restrict_node_type() failed: %d\n", ret);
+> -		rdma_destroy_id(ic->i_cm_id);
+> -		ic->i_cm_id =3D NULL;
+> +		/* Clear it before the free, as rds_ib_conn_path_shutdown()
+> +		 * does: the readers below take no lock.
+> +		 */
+> +		cm_id =3D ic->i_cm_id;
+> +		WRITE_ONCE(ic->i_cm_id, NULL);
+> +		rdma_destroy_id(cm_id);
+>  		goto out;
+>  	}
+> =20
+> @@ -1047,8 +1052,9 @@ int rds_ib_conn_path_connect(struct rds_conn_path *=
+cp)
+>  	if (ret) {
+>  		rdsdebug("addr resolve failed for cm id %p: %d\n", ic->i_cm_id,
+>  			 ret);
+> -		rdma_destroy_id(ic->i_cm_id);
+> -		ic->i_cm_id =3D NULL;
+> +		cm_id =3D ic->i_cm_id;
+> +		WRITE_ONCE(ic->i_cm_id, NULL);
+> +		rdma_destroy_id(cm_id);
+>  	}
+> =20
+>  out:
+> @@ -1077,6 +1083,7 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path=
+ *cp)
+>  {
+>  	struct rds_connection *conn =3D cp->cp_conn;
+>  	struct rds_ib_connection *ic =3D conn->c_transport_data;
+> +	struct rdma_cm_id *cm_id;
+>  	int err =3D 0;
+> =20
+>  	rdsdebug("cm %p pd %p cq %p %p qp %p\n", ic->i_cm_id,
+> @@ -1178,7 +1185,14 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pat=
+h *cp)
+>  		if (ic->i_recvs)
+>  			rds_ib_recv_clear_ring(ic);
+> =20
+> -		rdma_destroy_id(ic->i_cm_id);
+> +		/* Clear the pointer before freeing what it points at, so a
+> +		 * racing reader sees NULL instead of a dangling pointer.
+> +		 * rds_ib_post_inv() and rds_ib_get_mr() read ic->i_cm_id
+> +		 * without holding anything that excludes this teardown.
+> +		 */
+> +		cm_id =3D ic->i_cm_id;
+> +		WRITE_ONCE(ic->i_cm_id, NULL);
+> +		rdma_destroy_id(cm_id);
+> =20
+>  		/*
+>  		 * Move connection back to the nodev list.
+> @@ -1186,7 +1200,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path=
+ *cp)
+>  		if (ic->rds_ibdev)
+>  			rds_ib_remove_conn(ic->rds_ibdev, conn);
+> =20
+> -		ic->i_cm_id =3D NULL;
+>  		ic->i_pd =3D NULL;
+>  		ic->i_send_cq =3D NULL;
+>  		ic->i_recv_cq =3D NULL;
+> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+> index 8397aa4a17ac..1fd7837dd53b 100644
+> --- a/net/rds/ib_frmr.c
+> +++ b/net/rds/ib_frmr.c
+> @@ -123,6 +123,7 @@ static void rds_ib_free_frmr(struct rds_ib_mr *ibmr, =
+bool drop)
+>  static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
+>  {
+>  	struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
+> +	struct rdma_cm_id *i_cm_id;
+>  	struct ib_reg_wr reg_wr;
+>  	int ret, off =3D 0;
+> =20
+> @@ -164,7 +165,21 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ib=
+mr)
+>  			IB_ACCESS_REMOTE_WRITE;
+>  	reg_wr.wr.send_flags =3D IB_SEND_SIGNALED;
+> =20
+> -	ret =3D ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
+> +	/* Test it the way rds_ib_post_inv() does: the teardown clears
+> +	 * ic->i_cm_id and nothing here excludes it.  -ENODEV is what
+> +	 * rds_ib_get_mr() reports for the same condition, and
+> +	 * __rds_rdma_map() turns that into rds_conn_connect_if_down() and
+> +	 * rds_sendmsg() into -EAGAIN, so the caller retries once the
+> +	 * connection is back.
+> +	 */
+> +	i_cm_id =3D READ_ONCE(ibmr->ic->i_cm_id);
+> +	if (!i_cm_id || !i_cm_id->qp) {
+> +		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+> +		ret =3D -ENODEV;
+> +		goto out_inc;
+> +	}
 > +
-> +#include <asm/hvcall.h>
-> +
-> +#define HCALL_SYMBOL(name) { name, #name }
-> +
-> +#define HCALL_TRACE_SYMBOLS \
-> + HCALL_SYMBOL(H_REMOVE), \
-> + HCALL_SYMBOL(H_ENTER), \
-> + HCALL_SYMBOL(H_READ), \
-> + HCALL_SYMBOL(H_CLEAR_MOD), \
-> + HCALL_SYMBOL(H_CLEAR_REF), \
-> + HCALL_SYMBOL(H_PROTECT), \
-> + HCALL_SYMBOL(H_GET_TCE), \
-> + HCALL_SYMBOL(H_PUT_TCE), \
-> + HCALL_SYMBOL(H_SET_SPRG0), \
-> + HCALL_SYMBOL(H_SET_DABR), \
-> + HCALL_SYMBOL(H_PAGE_INIT), \
-> + HCALL_SYMBOL(H_SET_ASR), \
-> + HCALL_SYMBOL(H_ASR_ON), \
-> + HCALL_SYMBOL(H_ASR_OFF), \
-> + HCALL_SYMBOL(H_LOGICAL_CI_LOAD), \
-> + HCALL_SYMBOL(H_LOGICAL_CI_STORE), \
-> + HCALL_SYMBOL(H_LOGICAL_CACHE_LOAD), \
-> + HCALL_SYMBOL(H_LOGICAL_CACHE_STORE), \
-> + HCALL_SYMBOL(H_LOGICAL_ICBI), \
-> + HCALL_SYMBOL(H_LOGICAL_DCBF), \
-> + HCALL_SYMBOL(H_GET_TERM_CHAR), \
-> + HCALL_SYMBOL(H_PUT_TERM_CHAR), \
-> + HCALL_SYMBOL(H_REAL_TO_LOGICAL), \
-> + HCALL_SYMBOL(H_HYPERVISOR_DATA), \
-> + HCALL_SYMBOL(H_EOI), \
-> + HCALL_SYMBOL(H_CPPR), \
-> + HCALL_SYMBOL(H_IPI), \
-> + HCALL_SYMBOL(H_IPOLL), \
-> + HCALL_SYMBOL(H_XIRR), \
-> + HCALL_SYMBOL(H_MIGRATE_DMA), \
-> + HCALL_SYMBOL(H_PERFMON), \
-> + HCALL_SYMBOL(H_REGISTER_VPA), \
-> + HCALL_SYMBOL(H_CEDE), \
-> + HCALL_SYMBOL(H_CONFER), \
-> + HCALL_SYMBOL(H_PROD), \
-> + HCALL_SYMBOL(H_GET_PPP), \
-> + HCALL_SYMBOL(H_SET_PPP), \
-> + HCALL_SYMBOL(H_PURR), \
-> + HCALL_SYMBOL(H_PIC), \
-> + HCALL_SYMBOL(H_REG_CRQ), \
-> + HCALL_SYMBOL(H_FREE_CRQ), \
-> + HCALL_SYMBOL(H_VIO_SIGNAL), \
-> + HCALL_SYMBOL(H_SEND_CRQ), \
-> + HCALL_SYMBOL(H_COPY_RDMA), \
-> + HCALL_SYMBOL(H_REGISTER_LOGICAL_LAN), \
-> + HCALL_SYMBOL(H_FREE_LOGICAL_LAN), \
-> + HCALL_SYMBOL(H_ADD_LOGICAL_LAN_BUFFER), \
-> + HCALL_SYMBOL(H_SEND_LOGICAL_LAN), \
-> + HCALL_SYMBOL(H_BULK_REMOVE), \
-> + HCALL_SYMBOL(H_MULTICAST_CTRL), \
-> + HCALL_SYMBOL(H_SET_XDABR), \
-> + HCALL_SYMBOL(H_STUFF_TCE), \
-> + HCALL_SYMBOL(H_PUT_TCE_INDIRECT), \
-> + HCALL_SYMBOL(H_CHANGE_LOGICAL_LAN_MAC), \
-> + HCALL_SYMBOL(H_VTERM_PARTNER_INFO), \
-> + HCALL_SYMBOL(H_REGISTER_VTERM), \
-> + HCALL_SYMBOL(H_FREE_VTERM), \
-> + HCALL_SYMBOL(H_RESET_EVENTS), \
-> + HCALL_SYMBOL(H_ALLOC_RESOURCE), \
-> + HCALL_SYMBOL(H_FREE_RESOURCE), \
-> + HCALL_SYMBOL(H_MODIFY_QP), \
-> + HCALL_SYMBOL(H_QUERY_QP), \
-> + HCALL_SYMBOL(H_REREGISTER_PMR), \
-> + HCALL_SYMBOL(H_REGISTER_SMR), \
-> + HCALL_SYMBOL(H_QUERY_MR), \
-> + HCALL_SYMBOL(H_QUERY_MW), \
-> + HCALL_SYMBOL(H_QUERY_HCA), \
-> + HCALL_SYMBOL(H_QUERY_PORT), \
-> + HCALL_SYMBOL(H_MODIFY_PORT), \
-> + HCALL_SYMBOL(H_DEFINE_AQP1), \
-> + HCALL_SYMBOL(H_GET_TRACE_BUFFER), \
-> + HCALL_SYMBOL(H_DEFINE_AQP0), \
-> + HCALL_SYMBOL(H_RESIZE_MR), \
-> + HCALL_SYMBOL(H_ATTACH_MCQP), \
-> + HCALL_SYMBOL(H_DETACH_MCQP), \
-> + HCALL_SYMBOL(H_CREATE_RPT), \
-> + HCALL_SYMBOL(H_REMOVE_RPT), \
-> + HCALL_SYMBOL(H_REGISTER_RPAGES), \
-> + HCALL_SYMBOL(H_DISABLE_AND_GET), \
-> + HCALL_SYMBOL(H_ERROR_DATA), \
-> + HCALL_SYMBOL(H_GET_HCA_INFO), \
-> + HCALL_SYMBOL(H_GET_PERF_COUNT), \
-> + HCALL_SYMBOL(H_MANAGE_TRACE), \
-> + HCALL_SYMBOL(H_GET_CPU_CHARACTERISTICS), \
-> + HCALL_SYMBOL(H_FREE_LOGICAL_LAN_BUFFER), \
-> + HCALL_SYMBOL(H_POLL_PENDING), \
-> + HCALL_SYMBOL(H_QUERY_INT_STATE), \
-> + HCALL_SYMBOL(H_ILLAN_ATTRIBUTES), \
-> + HCALL_SYMBOL(H_ADD_LOGICAL_LAN_BUFFERS), \
-> + HCALL_SYMBOL(H_MODIFY_HEA_QP), \
-> + HCALL_SYMBOL(H_QUERY_HEA_QP), \
-> + HCALL_SYMBOL(H_QUERY_HEA), \
-> + HCALL_SYMBOL(H_QUERY_HEA_PORT), \
-> + HCALL_SYMBOL(H_MODIFY_HEA_PORT), \
-> + HCALL_SYMBOL(H_REG_BCMC), \
-> + HCALL_SYMBOL(H_DEREG_BCMC), \
-> + HCALL_SYMBOL(H_REGISTER_HEA_RPAGES), \
-> + HCALL_SYMBOL(H_DISABLE_AND_GET_HEA), \
-> + HCALL_SYMBOL(H_GET_HEA_INFO), \
-> + HCALL_SYMBOL(H_ALLOC_HEA_RESOURCE), \
-> + HCALL_SYMBOL(H_ADD_CONN), \
-> + HCALL_SYMBOL(H_DEL_CONN), \
-> + HCALL_SYMBOL(H_JOIN), \
-> + HCALL_SYMBOL(H_VASI_SIGNAL), \
-> + HCALL_SYMBOL(H_VASI_STATE), \
-> + HCALL_SYMBOL(H_VIOCTL), \
-> + HCALL_SYMBOL(H_ENABLE_CRQ), \
-> + HCALL_SYMBOL(H_GET_EM_PARMS), \
-> + HCALL_SYMBOL(H_SET_MPP), \
-> + HCALL_SYMBOL(H_GET_MPP), \
-> + HCALL_SYMBOL(H_REG_SUB_CRQ), \
-> + HCALL_SYMBOL(H_FREE_SUB_CRQ), \
-> + HCALL_SYMBOL(H_SEND_SUB_CRQ), \
-> + HCALL_SYMBOL(H_SEND_SUB_CRQ_INDIRECT), \
-> + HCALL_SYMBOL(H_HOME_NODE_ASSOCIATIVITY), \
-> + HCALL_SYMBOL(H_BEST_ENERGY), \
-> + HCALL_SYMBOL(H_XIRR_X), \
-> + HCALL_SYMBOL(H_RANDOM), \
-> + HCALL_SYMBOL(H_COP), \
-> + HCALL_SYMBOL(H_GET_MPP_X), \
-> + HCALL_SYMBOL(H_SET_MODE), \
-> + HCALL_SYMBOL(H_BLOCK_REMOVE), \
-> + HCALL_SYMBOL(H_CLEAR_HPT), \
-> + HCALL_SYMBOL(H_REQUEST_VMC), \
-> + HCALL_SYMBOL(H_RESIZE_HPT_PREPARE), \
-> + HCALL_SYMBOL(H_RESIZE_HPT_COMMIT), \
-> + HCALL_SYMBOL(H_REGISTER_PROC_TBL), \
-> + HCALL_SYMBOL(H_SIGNAL_SYS_RESET), \
-> + HCALL_SYMBOL(H_ALLOCATE_VAS_WINDOW), \
-> + HCALL_SYMBOL(H_MODIFY_VAS_WINDOW), \
-> + HCALL_SYMBOL(H_DEALLOCATE_VAS_WINDOW), \
-> + HCALL_SYMBOL(H_QUERY_VAS_WINDOW), \
-> + HCALL_SYMBOL(H_QUERY_VAS_CAPABILITIES), \
-> + HCALL_SYMBOL(H_QUERY_NX_CAPABILITIES), \
-> + HCALL_SYMBOL(H_GET_NX_FAULT), \
-> + HCALL_SYMBOL(H_INT_GET_SOURCE_INFO), \
-> + HCALL_SYMBOL(H_INT_SET_SOURCE_CONFIG), \
-> + HCALL_SYMBOL(H_INT_GET_SOURCE_CONFIG), \
-> + HCALL_SYMBOL(H_INT_GET_QUEUE_INFO), \
-> + HCALL_SYMBOL(H_INT_SET_QUEUE_CONFIG), \
-> + HCALL_SYMBOL(H_INT_GET_QUEUE_CONFIG), \
-> + HCALL_SYMBOL(H_INT_SET_OS_REPORTING_LINE), \
-> + HCALL_SYMBOL(H_INT_GET_OS_REPORTING_LINE), \
-> + HCALL_SYMBOL(H_INT_ESB), \
-> + HCALL_SYMBOL(H_INT_SYNC), \
-> + HCALL_SYMBOL(H_INT_RESET), \
-> + HCALL_SYMBOL(H_SCM_READ_METADATA), \
-> + HCALL_SYMBOL(H_SCM_WRITE_METADATA), \
-> + HCALL_SYMBOL(H_SCM_BIND_MEM), \
-> + HCALL_SYMBOL(H_SCM_UNBIND_MEM), \
-> + HCALL_SYMBOL(H_SCM_QUERY_BLOCK_MEM_BINDING), \
-> + HCALL_SYMBOL(H_SCM_QUERY_LOGICAL_MEM_BINDING), \
-> + HCALL_SYMBOL(H_SCM_UNBIND_ALL), \
-> + HCALL_SYMBOL(H_SCM_HEALTH), \
-> + HCALL_SYMBOL(H_SCM_PERFORMANCE_STATS), \
-> + HCALL_SYMBOL(H_PKS_GET_CONFIG), \
-> + HCALL_SYMBOL(H_PKS_SET_PASSWORD), \
-> + HCALL_SYMBOL(H_PKS_GEN_PASSWORD), \
-> + HCALL_SYMBOL(H_PKS_WRITE_OBJECT), \
-> + HCALL_SYMBOL(H_PKS_GEN_KEY), \
-> + HCALL_SYMBOL(H_PKS_READ_OBJECT), \
-> + HCALL_SYMBOL(H_PKS_REMOVE_OBJECT), \
-> + HCALL_SYMBOL(H_PKS_CONFIRM_OBJECT_FLUSHED), \
-> + HCALL_SYMBOL(H_RPT_INVALIDATE), \
-> + HCALL_SYMBOL(H_SCM_FLUSH), \
-> + HCALL_SYMBOL(H_GET_ENERGY_SCALE_INFO), \
-> + HCALL_SYMBOL(H_PKS_SIGNED_UPDATE), \
-> + HCALL_SYMBOL(H_HTM), \
-> + HCALL_SYMBOL(H_WATCHDOG), \
-> + HCALL_SYMBOL(H_GUEST_GET_CAPABILITIES), \
-> + HCALL_SYMBOL(H_GUEST_SET_CAPABILITIES), \
-> + HCALL_SYMBOL(H_GUEST_CREATE), \
-> + HCALL_SYMBOL(H_GUEST_CREATE_VCPU), \
-> + HCALL_SYMBOL(H_GUEST_GET_STATE), \
-> + HCALL_SYMBOL(H_GUEST_SET_STATE), \
-> + HCALL_SYMBOL(H_GUEST_RUN_VCPU), \
-> + HCALL_SYMBOL(H_GUEST_COPY_MEMORY), \
-> + HCALL_SYMBOL(H_GUEST_DELETE), \
-> + HCALL_SYMBOL(H_PKS_WRAP_OBJECT), \
-> + HCALL_SYMBOL(H_PKS_UNWRAP_OBJECT), \
-> + HCALL_SYMBOL(H_SVM_PAGE_IN), \
-> + HCALL_SYMBOL(H_SVM_PAGE_OUT), \
-> + HCALL_SYMBOL(H_SVM_INIT_START), \
-> + HCALL_SYMBOL(H_SVM_INIT_DONE), \
-> + HCALL_SYMBOL(H_SVM_INIT_ABORT), \
-> + HCALL_SYMBOL(H_RTAS), \
-> + HCALL_SYMBOL(H_LOGICAL_MEMOP), \
-> + HCALL_SYMBOL(H_CAS), \
-> + HCALL_SYMBOL(H_UPDATE_DT), \
-> + HCALL_SYMBOL(H_GET_24X7_CATALOG_PAGE), \
-> + HCALL_SYMBOL(H_GET_24X7_DATA), \
-> + HCALL_SYMBOL(H_GET_PERF_COUNTER_INFO), \
-> + HCALL_SYMBOL(H_SET_PARTITION_TABLE), \
-> + HCALL_SYMBOL(H_ENTER_NESTED), \
-> + HCALL_SYMBOL(H_TLB_INVALIDATE), \
-> + HCALL_SYMBOL(H_COPY_TOFROM_GUEST)
-> +
-> +#endif
-> diff --git a/arch/powerpc/include/asm/trace.h =
-b/arch/powerpc/include/asm/trace.h
-> index a7b69b25296b..3d0079455bc1 100644
-> --- a/arch/powerpc/include/asm/trace.h
-> +++ b/arch/powerpc/include/asm/trace.h
-> @@ -71,6 +71,8 @@ DEFINE_EVENT(ppc64_interrupt_class, doorbell_exit,
-> #endif
+> +	ret =3D ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
+>  	if (unlikely(ret)) {
+>  		/* Failure here can be because of -ENOMEM as well */
+>  		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+> @@ -270,7 +285,7 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
+>  {
+>  	struct ib_send_wr *s_wr;
+>  	struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
+> -	struct rdma_cm_id *i_cm_id =3D ibmr->ic->i_cm_id;
+> +	struct rdma_cm_id *i_cm_id =3D READ_ONCE(ibmr->ic->i_cm_id);
+>  	int ret =3D -EINVAL;
+> =20
+>  	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
+> diff --git a/net/rds/ib_rdma.c b/net/rds/ib_rdma.c
+> index db7e92e7bd29..b85486734a4b 100644
+> --- a/net/rds/ib_rdma.c
+> +++ b/net/rds/ib_rdma.c
+> @@ -549,6 +549,7 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsigned =
+long nents,
+>  	struct rds_ib_device *rds_ibdev;
+>  	struct rds_ib_mr *ibmr =3D NULL;
+>  	struct rds_ib_connection *ic =3D NULL;
+> +	struct rdma_cm_id *i_cm_id;
+>  	int ret;
+> =20
+>  	rds_ibdev =3D rds_ib_get_device(rs->rs_bound_addr.s6_addr32[3]);
+> @@ -604,7 +605,11 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsigned=
+ long nents,
+> =20
+>  	if (conn) {
+>  		ic =3D conn->c_transport_data;
+> -		if (!ic || !ic->i_cm_id || !ic->i_cm_id->qp) {
+> +		/* One snapshot: the teardown can clear ic->i_cm_id between
+> +		 * two loads of it.
+> +		 */
+> +		i_cm_id =3D ic ? READ_ONCE(ic->i_cm_id) : NULL;
+> +		if (!i_cm_id || !i_cm_id->qp) {
+>  			ret =3D -ENODEV;
+>  			goto out;
+>  		}
 >=20
-> #ifdef CONFIG_PPC_PSERIES
-> +#include <asm/hcall_trace_symbols.h>
-> +
-> extern int hcall_tracepoint_regfunc(void);
-> extern void hcall_tracepoint_unregfunc(void);
->=20
-> @@ -90,7 +92,8 @@ TRACE_EVENT_FN_COND(hcall_entry,
-> __entry->opcode =3D opcode;
-> ),
->=20
-> - TP_printk("opcode=3D%lu", __entry->opcode),
-> + TP_printk("opcode=3D%s",
-> +  __print_symbolic(__entry->opcode, HCALL_TRACE_SYMBOLS)),
->=20
-> hcall_tracepoint_regfunc, hcall_tracepoint_unregfunc
-> );
-> @@ -113,7 +116,9 @@ TRACE_EVENT_FN_COND(hcall_exit,
-> __entry->retval =3D retval;
-> ),
->=20
-> - TP_printk("opcode=3D%lu retval=3D%ld", __entry->opcode, =
-__entry->retval),
-> + TP_printk("opcode=3D%s retval=3D%ld",
-> +  __print_symbolic(__entry->opcode, HCALL_TRACE_SYMBOLS),
-> +  __entry->retval),
->=20
-> hcall_tracepoint_regfunc, hcall_tracepoint_unregfunc
-> );
-> diff --git a/arch/powerpc/kvm/trace_hv.h b/arch/powerpc/kvm/trace_hv.h
-> index 35fccaa575cc..c9f460655fce 100644
-> --- a/arch/powerpc/kvm/trace_hv.h
-> +++ b/arch/powerpc/kvm/trace_hv.h
-> @@ -5,147 +5,12 @@
-> #include <linux/tracepoint.h>
-> #include "trace_book3s.h"
-> #include <asm/hvcall.h>
-> +#include <asm/hcall_trace_symbols.h>
-> #include <asm/kvm_asm.h>
->=20
-> #undef TRACE_SYSTEM
-> #define TRACE_SYSTEM kvm_hv
->=20
-> -#define kvm_trace_symbol_hcall \
-> - {H_REMOVE, "H_REMOVE"}, \
-> - {H_ENTER, "H_ENTER"}, \
-> - {H_READ, "H_READ"}, \
-> - {H_CLEAR_MOD, "H_CLEAR_MOD"}, \
-> - {H_CLEAR_REF, "H_CLEAR_REF"}, \
-> - {H_PROTECT, "H_PROTECT"}, \
-> - {H_GET_TCE, "H_GET_TCE"}, \
-> - {H_PUT_TCE, "H_PUT_TCE"}, \
-> - {H_SET_SPRG0, "H_SET_SPRG0"}, \
-> - {H_SET_DABR, "H_SET_DABR"}, \
-> - {H_PAGE_INIT, "H_PAGE_INIT"}, \
-> - {H_SET_ASR, "H_SET_ASR"}, \
-> - {H_ASR_ON, "H_ASR_ON"}, \
-> - {H_ASR_OFF, "H_ASR_OFF"}, \
-> - {H_LOGICAL_CI_LOAD, "H_LOGICAL_CI_LOAD"}, \
-> - {H_LOGICAL_CI_STORE, "H_LOGICAL_CI_STORE"}, \
-> - {H_LOGICAL_CACHE_LOAD, "H_LOGICAL_CACHE_LOAD"}, \
-> - {H_LOGICAL_CACHE_STORE, "H_LOGICAL_CACHE_STORE"}, \
-> - {H_LOGICAL_ICBI, "H_LOGICAL_ICBI"}, \
-> - {H_LOGICAL_DCBF, "H_LOGICAL_DCBF"}, \
-> - {H_GET_TERM_CHAR, "H_GET_TERM_CHAR"}, \
-> - {H_PUT_TERM_CHAR, "H_PUT_TERM_CHAR"}, \
-> - {H_REAL_TO_LOGICAL, "H_REAL_TO_LOGICAL"}, \
-> - {H_HYPERVISOR_DATA, "H_HYPERVISOR_DATA"}, \
-> - {H_EOI, "H_EOI"}, \
-> - {H_CPPR, "H_CPPR"}, \
-> - {H_IPI, "H_IPI"}, \
-> - {H_IPOLL, "H_IPOLL"}, \
-> - {H_XIRR, "H_XIRR"}, \
-> - {H_PERFMON, "H_PERFMON"}, \
-> - {H_MIGRATE_DMA, "H_MIGRATE_DMA"}, \
-> - {H_REGISTER_VPA, "H_REGISTER_VPA"}, \
-> - {H_CEDE, "H_CEDE"}, \
-> - {H_CONFER, "H_CONFER"}, \
-> - {H_PROD, "H_PROD"}, \
-> - {H_GET_PPP, "H_GET_PPP"}, \
-> - {H_SET_PPP, "H_SET_PPP"}, \
-> - {H_PURR, "H_PURR"}, \
-> - {H_PIC, "H_PIC"}, \
-> - {H_REG_CRQ, "H_REG_CRQ"}, \
-> - {H_FREE_CRQ, "H_FREE_CRQ"}, \
-> - {H_VIO_SIGNAL, "H_VIO_SIGNAL"}, \
-> - {H_SEND_CRQ, "H_SEND_CRQ"}, \
-> - {H_COPY_RDMA, "H_COPY_RDMA"}, \
-> - {H_REGISTER_LOGICAL_LAN, "H_REGISTER_LOGICAL_LAN"}, \
-> - {H_FREE_LOGICAL_LAN, "H_FREE_LOGICAL_LAN"}, \
-> - {H_ADD_LOGICAL_LAN_BUFFER, "H_ADD_LOGICAL_LAN_BUFFER"}, \
-> - {H_SEND_LOGICAL_LAN, "H_SEND_LOGICAL_LAN"}, \
-> - {H_BULK_REMOVE, "H_BULK_REMOVE"}, \
-> - {H_MULTICAST_CTRL, "H_MULTICAST_CTRL"}, \
-> - {H_SET_XDABR, "H_SET_XDABR"}, \
-> - {H_STUFF_TCE, "H_STUFF_TCE"}, \
-> - {H_PUT_TCE_INDIRECT, "H_PUT_TCE_INDIRECT"}, \
-> - {H_CHANGE_LOGICAL_LAN_MAC, "H_CHANGE_LOGICAL_LAN_MAC"}, \
-> - {H_VTERM_PARTNER_INFO, "H_VTERM_PARTNER_INFO"}, \
-> - {H_REGISTER_VTERM, "H_REGISTER_VTERM"}, \
-> - {H_FREE_VTERM, "H_FREE_VTERM"}, \
-> - {H_RESET_EVENTS, "H_RESET_EVENTS"}, \
-> - {H_ALLOC_RESOURCE, "H_ALLOC_RESOURCE"}, \
-> - {H_FREE_RESOURCE, "H_FREE_RESOURCE"}, \
-> - {H_MODIFY_QP, "H_MODIFY_QP"}, \
-> - {H_QUERY_QP, "H_QUERY_QP"}, \
-> - {H_REREGISTER_PMR, "H_REREGISTER_PMR"}, \
-> - {H_REGISTER_SMR, "H_REGISTER_SMR"}, \
-> - {H_QUERY_MR, "H_QUERY_MR"}, \
-> - {H_QUERY_MW, "H_QUERY_MW"}, \
-> - {H_QUERY_HCA, "H_QUERY_HCA"}, \
-> - {H_QUERY_PORT, "H_QUERY_PORT"}, \
-> - {H_MODIFY_PORT, "H_MODIFY_PORT"}, \
-> - {H_DEFINE_AQP1, "H_DEFINE_AQP1"}, \
-> - {H_GET_TRACE_BUFFER, "H_GET_TRACE_BUFFER"}, \
-> - {H_DEFINE_AQP0, "H_DEFINE_AQP0"}, \
-> - {H_RESIZE_MR, "H_RESIZE_MR"}, \
-> - {H_ATTACH_MCQP, "H_ATTACH_MCQP"}, \
-> - {H_DETACH_MCQP, "H_DETACH_MCQP"}, \
-> - {H_CREATE_RPT, "H_CREATE_RPT"}, \
-> - {H_REMOVE_RPT, "H_REMOVE_RPT"}, \
-> - {H_REGISTER_RPAGES, "H_REGISTER_RPAGES"}, \
-> - {H_DISABLE_AND_GET, "H_DISABLE_AND_GET"}, \
-> - {H_ERROR_DATA, "H_ERROR_DATA"}, \
-> - {H_GET_HCA_INFO, "H_GET_HCA_INFO"}, \
-> - {H_GET_PERF_COUNT, "H_GET_PERF_COUNT"}, \
-> - {H_MANAGE_TRACE, "H_MANAGE_TRACE"}, \
-> - {H_GET_CPU_CHARACTERISTICS, "H_GET_CPU_CHARACTERISTICS"}, \
-> - {H_FREE_LOGICAL_LAN_BUFFER, "H_FREE_LOGICAL_LAN_BUFFER"}, \
-> - {H_QUERY_INT_STATE, "H_QUERY_INT_STATE"}, \
-> - {H_POLL_PENDING, "H_POLL_PENDING"}, \
-> - {H_ILLAN_ATTRIBUTES, "H_ILLAN_ATTRIBUTES"}, \
-> - {H_MODIFY_HEA_QP, "H_MODIFY_HEA_QP"}, \
-> - {H_QUERY_HEA_QP, "H_QUERY_HEA_QP"}, \
-> - {H_QUERY_HEA, "H_QUERY_HEA"}, \
-> - {H_QUERY_HEA_PORT, "H_QUERY_HEA_PORT"}, \
-> - {H_MODIFY_HEA_PORT, "H_MODIFY_HEA_PORT"}, \
-> - {H_REG_BCMC, "H_REG_BCMC"}, \
-> - {H_DEREG_BCMC, "H_DEREG_BCMC"}, \
-> - {H_REGISTER_HEA_RPAGES, "H_REGISTER_HEA_RPAGES"}, \
-> - {H_DISABLE_AND_GET_HEA, "H_DISABLE_AND_GET_HEA"}, \
-> - {H_GET_HEA_INFO, "H_GET_HEA_INFO"}, \
-> - {H_ALLOC_HEA_RESOURCE, "H_ALLOC_HEA_RESOURCE"}, \
-> - {H_ADD_CONN, "H_ADD_CONN"}, \
-> - {H_DEL_CONN, "H_DEL_CONN"}, \
-> - {H_JOIN, "H_JOIN"}, \
-> - {H_VASI_STATE, "H_VASI_STATE"}, \
-> - {H_ENABLE_CRQ, "H_ENABLE_CRQ"}, \
-> - {H_GET_EM_PARMS, "H_GET_EM_PARMS"}, \
-> - {H_GET_ENERGY_SCALE_INFO, "H_GET_ENERGY_SCALE_INFO"}, \
-> - {H_SET_MPP, "H_SET_MPP"}, \
-> - {H_GET_MPP, "H_GET_MPP"}, \
-> - {H_HOME_NODE_ASSOCIATIVITY, "H_HOME_NODE_ASSOCIATIVITY"}, \
-> - {H_BEST_ENERGY, "H_BEST_ENERGY"}, \
-> - {H_XIRR_X, "H_XIRR_X"}, \
-> - {H_RANDOM, "H_RANDOM"}, \
-> - {H_COP, "H_COP"}, \
-> - {H_GET_MPP_X, "H_GET_MPP_X"}, \
-> - {H_SET_MODE, "H_SET_MODE"}, \
-> - {H_REGISTER_PROC_TBL, "H_REGISTER_PROC_TBL"}, \
-> - {H_QUERY_VAS_CAPABILITIES, "H_QUERY_VAS_CAPABILITIES"}, \
-> - {H_INT_GET_SOURCE_INFO, "H_INT_GET_SOURCE_INFO"}, \
-> - {H_INT_SET_SOURCE_CONFIG, "H_INT_SET_SOURCE_CONFIG"}, \
-> - {H_INT_GET_QUEUE_INFO, "H_INT_GET_QUEUE_INFO"}, \
-> - {H_INT_SET_QUEUE_CONFIG, "H_INT_SET_QUEUE_CONFIG"}, \
-> - {H_INT_ESB, "H_INT_ESB"}, \
-> - {H_INT_RESET, "H_INT_RESET"}, \
-> - {H_RPT_INVALIDATE, "H_RPT_INVALIDATE"}, \
-> - {H_RTAS, "H_RTAS"}, \
-> - {H_LOGICAL_MEMOP, "H_LOGICAL_MEMOP"}, \
-> - {H_CAS, "H_CAS"}, \
-> - {H_UPDATE_DT, "H_UPDATE_DT"}, \
-> - {H_GET_PERF_COUNTER_INFO, "H_GET_PERF_COUNTER_INFO"}, \
-> - {H_SET_PARTITION_TABLE, "H_SET_PARTITION_TABLE"}, \
-> - {H_ENTER_NESTED, "H_ENTER_NESTED"}, \
-> - {H_TLB_INVALIDATE, "H_TLB_INVALIDATE"}, \
-> - {H_COPY_TOFROM_GUEST, "H_COPY_TOFROM_GUEST"}
-> -
-> -
-> #define kvm_trace_symbol_kvmret \
-> {RESUME_GUEST, "RESUME_GUEST"}, \
-> {RESUME_GUEST_NV, "RESUME_GUEST_NV"}, \
-> @@ -374,7 +239,7 @@ TRACE_EVENT(kvm_hcall_enter,
->=20
-> TP_printk("VCPU %d: hcall=3D%s GPR4-7=3D0x%lx,0x%lx,0x%lx,0x%lx",
->   __entry->vcpu_id,
-> -   __print_symbolic(__entry->req, kvm_trace_symbol_hcall),
-> +   __print_symbolic(__entry->req, HCALL_TRACE_SYMBOLS),
->   __entry->gpr4, __entry->gpr5, __entry->gpr6, __entry->gpr7)
-> );
->=20
-> --=20
-> 2.56.0
->=20
+> base-commit: 639a75a3539f621e4437ffeec7ab51bf8a1fb170
 
