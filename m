@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796608013;
-	b=xveGWhw7qum+wjXWs3pRV8o8ugETRoILgU9MuItJZnGgJwc4VfMYQFHOtiGhBs1mme8V
-	 b9NN3YKKIAt0f5pp7C9POnLG9Hgzb/w3FWpRSVOwXusqNHsFzud9ZxM3sG97FWXevpxwf
-	 bQo7hcROWkmD8EdexZRPPbnQsROYYIAcrBmyvPO21OdcJ+/gbhiqeRH1nzuMW3tpEJMsl
-	 LnO5T7hSrWVKFBKlmxmMLeACYA4dJ7LRZAVRNlYFNfFcUAS/42DbfqfDSTCZAT2pn5tAd
-	 T5tw6rG3/6YxZBO2pRkY5+bEBYmhJOK4WNt5/GHdZbM+K8akrO6sogxwYnBOTA2Bqyg==
+	t=1796608043;
+	b=BCtZqN37rmQw1o8OMAjjR6a+QjHC/iaKb9lciYPJA2TjIbQJtxc8CJ5ND0aEQBlHJRci
+	 n0jadViYidxcpJRBB26uxtilhdSp+k2S9Ga4RLsJze8zXrA6/jK8xIPo/4Sdb4g47nfNY
+	 P22UEOfWIwPUK59W7juiyzIVx/UdMyefWBelxkdxMYwUymE16OdxVMmbcCTl8+Bkkciac
+	 UrRpi4kjlkal54SI6YGCRF5/i+hiU7TwXqYyOzUr+bdsmqldN8OrFmZVgZZbNWN9G3+62
+	 CenBuLYXLrihq4OtDuxf/5C4dBriAtdEeMhL1XXLZeBbZK2+0N/eVChQFOCbnwC8wGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608013;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1rjIZtJ08/OMbRqB+ayySwjGMFRV9sSDHPIcuSQh0yI=;
-	b=MnPwCmuOakT6fx9XqQGIueztdXuDM+JR9gU9XhuYyV0XQy1qbcfF9V9PLrD8+jRgxILW
-	 BFSjyqs8hi5WU6fFOpkWC8fub8l/+KHEPRTRrlFCjei1bJpKaofKJojNYNDl3RO78RsJ2
-	 sEgsL9FOrOUG3EoC2zvnVNPksQqSdxZaR87taqQ8iQ18eG4OdqC7dLoOTIZuuHl1ZHCub
-	 CRNfytybPZeCtVLurGiXTqCdeRux7zgMGZpksU5JIvL57XYDtKDhX8Tk+7dJRqVq/VqMW
-	 qr0qYlzqe7p7YEn62wQRJENZRF0mbUmxigox8er0R60xUppc15qjInocpXk3+2krGXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608043;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=V3tuIeXPO5TOpTtejCyz4AuvjK82T+t3XZBYDzYeEvY=;
+	b=uWhMthj1eo9RYn+tTgJDo6AZkrMutz2CQQCre8PL2NdXOc6gKj1nZct9pMSNTBOKv77A
+	 sl4uliK6+bEiu4dlkIm7gB4RrlxTiUqYWUJ1ZokXzao5LbcXHtEGhfYfDVaC70q6qqfuu
+	 yR1VXViK+phb/uphf3E7bK1ZfaXFewhVdZs6WOAwUhf0MC4F+a0Jfb6qtBfiUfo2srOUA
+	 R7fOUWo1PZAIaigkKAfc52TG2BCtXdZXcXmzLfnQ5ByRleqJEL5m8eH8sJKJcpJrG/WoZ
+	 zQjWHTMbVPinSJQocaOZlvF1EojCjKYD/kN9TBfMriKrMIED4/gP0izKOS9YR7V/M2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jpr3Qxof;
-	arc=none smtp.remote-ip=115.124.30.113
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="0G0/H8NP";
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342D7606A321;
-	Mon,  7 Dec 2026 01:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 342D7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95B83606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95B83606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jpr3Qxof
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796608004; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=1rjIZtJ08/OMbRqB+ayySwjGMFRV9sSDHPIcuSQh0yI=;
-	b=jpr3Qxof7SePhvmulyVRQ988ntmIkVfeDid4ZyJQEZZ6ZQHdItxyX0yZLvljnevj6hY9ETFm0jCQodmM4wO1cdKCzoLnoLRQELHnqcweboIqz+1XAxc6RC2tgbxoMkAQHa8GYIbMYkAJQqgOKECWnvpqSR/Mnzbt9c8Qp6r+ny8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGMmzGg_1796608002;
-Received: from 30.221.146.93(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGMmzGg_1796608002 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 09:46:43 +0800
-Message-ID: <8fc91b14-a873-4a21-b721-66d474344cfc@linux.alibaba.com>
-Date: Mon, 7 Dec 2026 09:46:42 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0G0/H8NP
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=V3tuIeXPO5TOpTtejCyz4AuvjK82T+t3XZBYDzYeEvY=;
+	b=0G0/H8NPpIr6bYmpxOymh79P2++KhoA7OUMijx2LpYtW+4Cccd8ikIynUP+/gMG5TGupZOPIx
+	CG48FtO/JMl4VrpXb0ImZ7fJHFKu8ntWglhBSk04BnXR1q66BWHVAUkkn60vswtNq3+iGEytMCK
+	PV1nh4AeIYEjZBFNQJxcBhA=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jjQ1d6dlXz12LD2;
+	Mon,  7 Dec 2026 09:46:29 +0800 (CST)
+Received: from kwepemk300003.china.huawei.com (unknown [7.202.195.93])
+	by mail.maildlp.com (Postfix) with ESMTPS id 4AC5E4057F;
+	Mon,  7 Dec 2026 09:47:11 +0800 (CST)
+Received: from [10.174.177.243] (10.174.177.243) by
+ kwepemk300003.china.huawei.com (7.202.195.93) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 09:47:10 +0800
+Message-ID: <bc41f99b-b52f-4ce9-9448-32cfb320abd5@huawei.com>
+Date: Mon, 7 Dec 2026 09:47:08 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,81 +63,144 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2: release system inodes when loading system_dir
- fails
-To: Jiaming Zhang <r772577952@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>, ocfs2-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261205142347.3563105-1-r772577952@gmail.com>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261205142347.3563105-1-r772577952@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v4 06/18] hugetlb: Optimize bootmem folios that were not
+ pre-HVOed
+To: James Houghton <jthoughton@google.com>, Will Deacon <will@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>, Muchun Song
+	<muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, Andrew Morton
+	<akpm@linux-foundation.org>
+CC: Nikos Nikoleris <nikos.nikoleris@arm.com>, Linu Cherian
+	<linu.cherian@arm.com>, Mark Rutland <mark.rutland@arm.com>, David
+ Hildenbrand <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Nanyong
+ Sun <sunnanyong@huawei.com>, Yu Zhao <yuzhao@google.com>, Frank van der
+ Linden <fvdl@google.com>, David Rientjes <rientjes@google.com>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-mm@kvack.org>
+References: <20261201150801.2239894-1-jthoughton@google.com>
+ <20261201150801.2239894-7-jthoughton@google.com>
+Content-Language: en-US
+From: Kefeng Wang <wangkefeng.wang@huawei.com>
+In-Reply-To: <20261201150801.2239894-7-jthoughton@google.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemk300003.china.huawei.com (7.202.195.93)
 
 
 
-On 12/5/26 10:23 PM, Jiaming Zhang wrote:
-> During mount, ocfs2_initialize_super() loads the root directory, system
-> directory, and global system inodes via ocfs2_init_global_system_inodes().
-> Since commit a8a986db6493 ("ocfs2: ocfs2_initialize_super does cleanup job
-> before return error"), it assumes none stay loaded if that helper fails,
-> jumping to out_dlm_out past ocfs2_release_system_inodes():
+On 12/1/2026 11:07 PM, James Houghton wrote:
+> Boot-time gigantic folios are expected to be pre-HVOed through the
+> section-based vmemmap optimization, so the bulk optimization pass for
+> bootmem folios was dropped.
 > 
-> 	status = ocfs2_init_global_system_inodes(osb);
-> 	if (status < 0) {
-> 		mlog_errno(status);
-> 		goto out_dlm_out;
-> 	}
+> However, arch_supports_vmemmap_remap() may not yet
+> return true when bootmem folios are allocated (e.g. on arm64, where
+> support depends on a system-wide CPU capability), while it does return
+> true by the time the bootmem folios are gathered. Such architectures
+> disable the section-based vmemmap optimization in their vmemmap
+> population path (see section_vmemmap_optimization_disable()), so the
+> folios are not pre-HVOed and would never be optimized.
 > 
-> In ocfs2_init_global_system_inodes(), ocfs2_iget() first loads the root
-> inode at s_root_blkno, hashes it in the VFS inode cache under (sb, i_ino),
-> and saves it in osb->root_inode.  If ocfs2_iget() then fails on a corrupt
-> or unreadable s_system_dir_blkno block, the function jumps to bail without
-> calling ocfs2_release_system_inodes(), never passing root_inode to iput().
+> Optimize such folios when gathering bootmem folios. Their tail struct
+> pages have all been initialized by memmap_init_compound_page(),
+> as they were not pre-HVOed. Pre-HVOed folios are skipped by
+> vmemmap_should_optimize_folio().
 > 
-> Because the mount fails before sb->s_root is set, generic_shutdown_super()
-> skips its sb->s_root teardown and busy-inode poisoning, freeing sb while
-> osb->root_inode stays hashed.  When a later mount reuses that super_block
-> address, iget_locked() on the same inode number returns the stale OCFS2
-> inode attached to the new filesystem's superblock.
+> Also restore the early return in hugetlb_vmemmap_optimize_folios() when
+> no folio needs to be optimized, so that systems where all bootmem
+> folios were optimized through the section-based optimization (or where
+> HVO is disabled) do not take vmemmap_remap_rwsem for write and flush the
+> TLB twice for nothing.
 > 
-> VFS operations on that file then run OCFS2 callbacks against the new
-> filesystem's s_fs_info, corrupting foreign superblock memory or crashing
-> the kernel (for example, openat() hits spinlock bad magic and an oops in
-> ocfs2_permission() when locking osb->osb_lock).  Triggering this requires
-> CAP_SYS_ADMIN to mount a corrupted OCFS2 volume and a second filesystem.
-> 
-> Call ocfs2_release_system_inodes() when loading s_system_dir_blkno fails
-> in ocfs2_init_global_system_inodes(), matching the cleanup in the global
-> system inode loop below so failed calls leave no system inodes behind.
-> 
-> Fixes: a8a986db6493 ("ocfs2: ocfs2_initialize_super does cleanup job before return error")
-> Closes: https://lore.kernel.org/lkml/CANypQFYAkHt6ARjeVAEb7pBeAroaHhqVm_1BL6gqQdKV4rAv1Q@mail.gmail.com/
-> Cc: stable@vger.kernel.org
-> Assisted-by: Antigravity:Gemini
-> Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
-
-Looks fine.
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-
+> Signed-off-by: James Houghton <jthoughton@google.com>
 > ---
->  fs/ocfs2/super.c | 1 +
->  1 file changed, 1 insertion(+)
+>   mm/hugetlb.c         |  7 +++++++
+>   mm/hugetlb_vmemmap.c | 15 ++++++++++++++-
+>   2 files changed, 21 insertions(+), 1 deletion(-)
 > 
-> diff --git a/fs/ocfs2/super.c b/fs/ocfs2/super.c
-> index d2021405d408..1a8ff5d0f560 100644
-> --- a/fs/ocfs2/super.c
-> +++ b/fs/ocfs2/super.c
-> @@ -449,6 +449,7 @@ static int ocfs2_init_global_system_inodes(struct ocfs2_super *osb)
->  
->  	new = ocfs2_iget(osb, osb->system_dir_blkno, OCFS2_FI_FLAG_SYSFILE, 0);
->  	if (IS_ERR(new)) {
-> +		ocfs2_release_system_inodes(osb);
->  		status = PTR_ERR(new);
->  		mlog_errno(status);
->  		goto bail;
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index 6a4af46ddded..54c1dd955a29 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -3364,6 +3364,13 @@ static void __init prep_and_add_bootmem_folios(struct hstate *h,
+>   	unsigned long flags;
+>   	struct folio *folio, *tmp_f;
+>   
+> +	/*
+> +	 * Some architectures do not support section-based vmemmap optimization,
+> +	 * so their bootmem folios should be optimized here with folio-based
+> +	 * optimization.
+> +	 */
+> +	hugetlb_vmemmap_optimize_folios(h, folio_list);
+
+This could lead to NULL pointer dereference of hstate if folio_list is
+empty, eg, without hugepages= or can't alloc bootmem huge page on some
+node.
+
+diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+index 08e278c398b3..acd82aa7a702 100644
+--- a/mm/hugetlb_vmemmap.c
++++ b/mm/hugetlb_vmemmap.c
+@@ -639,10 +639,10 @@ void hugetlb_vmemmap_optimize_folios(struct hstate 
+*h, struct list_head *folio_l
+         if (!READ_ONCE(vmemmap_optimize_enabled))
+                 return;
+
+-       if (!hugetlb_vmemmap_optimizable(h))
++       if (list_empty(folio_list))
+                 return;
+
+-       if (list_empty(folio_list))
++       if (!hugetlb_vmemmap_optimizable(h))
+                 return;
+
+         down_write(&vmemmap_remap_rwsem);
+
+
+
+
+> +
+>   	list_for_each_entry_safe(folio, tmp_f, folio_list, lru) {
+>   		/* Subdivide locks to achieve better parallel performance */
+>   		spin_lock_irqsave(&hugetlb_lock, flags);
+> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+> index 8ec80f450123..df145776aa6b 100644
+> --- a/mm/hugetlb_vmemmap.c
+> +++ b/mm/hugetlb_vmemmap.c
+> @@ -610,6 +610,7 @@ static int hugetlb_vmemmap_pteify_folio(const struct hstate *h, struct folio *fo
+>   void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head *folio_list)
+>   {
+>   	struct folio *folio;
+> +	unsigned long nr_to_optimize = 0;
+>   	LIST_HEAD(vmemmap_pages);
+>   	unsigned long flags = VMEMMAP_DEFER_TLB_FLUSH;
+>   
+> @@ -618,7 +619,14 @@ void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head *folio_l
+>   
+>   	down_write(&vmemmap_remap_rwsem);
+>   	list_for_each_entry(folio, folio_list, lru) {
+> -		int ret = hugetlb_vmemmap_pteify_folio(h, folio, flags);
+> +		int ret;
+> +
+> +		if (!vmemmap_should_optimize_folio(h, folio))
+> +			continue;
+> +
+> +		nr_to_optimize++;
+> +
+> +		ret = hugetlb_vmemmap_pteify_folio(h, folio, flags);
+>   
+>   		/*
+>   		 * Splitting the PMD requires allocating a page, thus let's fail
+> @@ -630,6 +638,11 @@ void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head *folio_l
+>   			break;
+>   	}
+>   
+> +	if (!nr_to_optimize) {
+> +		up_write(&vmemmap_remap_rwsem);
+> +		return;
+> +	}
+> +
+>   	flush_tlb_all();
+>   	downgrade_write(&vmemmap_remap_rwsem);
+>   
 
