@@ -1,96 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671103;
-	b=sKmV44rMpc1vaX6QvG2pIPCoiCAaX2dPKqw2mYIsI5TdkhXwcuK1ksuWBcxVRYYEfuYm
-	 Zk1YswtYVtco9q7Ohyance8+BiuuKq6T+FuD9n9Qovlqk3wbTPirbpEuib4Ps81CTDfUg
-	 cZR+3UUMdvq2hMZK5rmSEGxayuMGjqiWl4HAUi2s1eK9hSzJnwCZB6pm72jUsakmPhwPI
-	 QxcUKPs/1Ycz1Zn3UTfeVHziRG+q7ExepzytD9NRDDtMKRteof4SH6QqPxxDoXDPr6M0P
-	 bjL71KMT+eStSVhMW0rNLCziZt6glegRA31O/Sn2FI0jj2vdssxycRIdEW3vFVFu7Bg==
+	t=1796671130;
+	b=5fvAygPxbJGzCuNgt0zPaymDcYSijHqjSWN4i/DVJL6l5a6ywtoN7nhgaM1ED8C7oQzh
+	 s9sbJCLSPsX3YrP+Y4i1qInZBDX4LJng/kLexKLJZsm1r5jKGwk/v1MsHujupeyTrC+8Y
+	 CSrxAgwu2f2hKtmaxVZx89GnZHAnePO+v2mtqRKu+wY9mX5MfdRxq4Ie6KF1Ku1T8rFqy
+	 J+Y1SsooFY1cKBnJ59VmFgbofX2OorS3pRMJClN5Hpd/KynSVWXMb1mI9bmo/N1/8CoQl
+	 JLR5Fx7Q3uto819SGRZmNc6cE4MsZX9CrbfwkQIJFF9JgLEHMFk4RLj/psFHl21zdeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671103;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=e7LIQzyWaY2qSufJP+ZB4coRNYnrWTnWlL2S1n74oCw=;
-	b=4UFfed8kJhKUkPschcOpuCJG4wyjWyIIDv6hHwFbDfpO1guMZ2xa/VT97cb66kVuixY0
-	 vUUHP5NXyvdQR6z3igl+2k9UfLuS5O9efMTlZ5B6xdrBBQ3WkefZnU6ZwAJL1XwezDrT5
-	 T9uSzxILbAO+lYGFrudgU7S7BKXjb5YiCZ/k/YMnudy/h+cnUuoCHy0by1z50aiRIAu/1
-	 bQAAXqfPcoUYRHrnpqwtkcanvDx4NqmuqNGJVE0OYRJ6oIKRbVwx3DGU4rP3UcpYf3Z8b
-	 3VQScEHSubxSyOIg1dsijv6WTkTpYR2eplAhpvGwEKhrHEFOdaTDexW8MeLrX8lCBRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671130;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=LYpD807jZq3EEsfqpsNnjPBR4627SkYJ9tSzApC5TSo=;
+	b=EQCgBiOu/ldmGwGRJsLKYbuagHxcCdSnXwNw6keveV4aLEhDHToKUrmOXPJsoim/V/TY
+	 y9KgoN7vPm/XplZiu6s+Mndc8e5E9U2O9dNENGWw1PCvmwH3Urh1g8H3dsPxD1dd8FN9W
+	 HOMa6T2xK5wtwCFsyo/FLT2gAu1es/u+7M+bEdaQgmD6U1/ABvgKze7RNpArCVvSbmCpM
+	 HlxIobaBaZLSRyp+Hfu4bu7YRwdd6bxq2GYbZeF6/c5v2CeGjeOeZjqZ0M+k5bSuL/YZG
+	 rRNFtsufQADWDWVEYFCasZdapkNASxMpecKkllOX5y678KCodJQPSCXhnJPx5EJK7kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EsDtx2sO;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m9seWj/E";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AE5606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:18:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3AE5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5154E606A31D;
+	Mon,  7 Dec 2026 19:18:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EsDtx2sO
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so25942555e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:18:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796671101; x=1797275901; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e7LIQzyWaY2qSufJP+ZB4coRNYnrWTnWlL2S1n74oCw=;
-        b=EsDtx2sOx/xBoLRegl9PCZ00GuE07LVoKqc9pdtCkGAe7QLWpJHBDKtq6tXi6vRwR4
-         9u3i0j7FTo9szXZK41qCLx7AXBGU02LpTZiJV33on8Aw9HVTLjHph4G0uDdgrZdA6Fa9
-         JPw5MHrEUb7EbEgudJaoApRFBgRYNGSwyBm6KLdvcQ+J+MZoPAgrGx2Hy8jOB9gCJ7f5
-         X4bTxGJ1gGn4SMQAVWrLn4pgiiB7fDEr+4xCqt5BKSljGO9sjH0kYdfMnXyJWr7FTDmz
-         jvAVqmIZhQtI4vEhoQupUg1Ykk4deqgwOtvvALHoDlLt2jmDsAhv4AZKSPxILFbZCuPB
-         xltQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796671101; x=1797275901;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e7LIQzyWaY2qSufJP+ZB4coRNYnrWTnWlL2S1n74oCw=;
-        b=b9qO1xyeUlQ/b87Ld4rwjspWqL0FYQ1mapnPllW6tmUFpLVyTseqeB1bG9u3qeUkn8
-         k96As4uxhI/jKlZE9F9umAWhby+Vz2Ia8rFiLloCiID+a37+ITqJjJ4js19+SONLs+MK
-         hpFDDwpYACthFPiIJLbp5waF5b56xUczsIG6JR0CkFbwayXVM040sZqGJNkaKQp9X/OJ
-         FMrag5Tf60850VGKTvtGPajKjeoqLX6IObo5Vf2/uwEivI3vaBB3BHO8EOo0KJ6vAYfB
-         fydMOjfcXLbIhXC4ssC5LC7xqSIvZl5PA/EijFDyU1ASnhLE+PX4HLhAo8PTkasYDluu
-         mU7A==
-X-Forwarded-Encrypted: i=1; AL+hErEswmIe+jsNzeZxCDQjFHvMxhTml3Y9kWNcZCZA/zPzTWByNwpYRMgeC5WyGBHg+LRwJHFRbc786MFFb1o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/FNFrmZUQRxkJYa1g5l/qc8qje22rB52LxdUYpIJdRb2kexMPZ
-	RDIgOsPe7xDbL1OlVb56ozKhQBRxzBJ/YBxg37g17Vl8lFU2U3XA3rvm
-X-Gm-Gg: AZFdTZfy5WbdWfPrQ8Tc17Ll+Bk6DKuR+ULG50nljmG+OP30vnCiBy9Li3StPAj6/5u
-	amzJpuKwqHQ+UwdnmsFyINUE7oJuNaXBeyt1/K2SE2DB2OEWCOxdp0iCmyW9xeM38qw8w67851P
-	csVrQxYhhRFZ6ezY7o+synLCvq70woOhWHgIIluefzFtuqxZ4BdzqWoz1LNg2WY7K2oLUknbpke
-	CNVjRD+vZYI4OyrOGsZW8RsKf6HUFBDmYWzq+7rQAZgaDHJIsmt9saQFd2awupe+6okumOzbHQ2
-	7c7+GTbPC2a/6E2E7UqCSBQN0/GmtwpeYNfXimF1klHPl7Ce02m95WLniQhRo5uXl/Suv89GIoo
-	Co3BAPFSr/1I4vG+/iARS75alnPLIWtUa47tvgO8YtgSqmaxefAXgdPNhMU/RCQX/U63dN6JIoJ
-	g/IF6D8e/53/f/EnBnGnA9JrLcYZLhp+v+nfG9fCjRegkhbPkMasnogfET4lhs0XzDz/MfXt9ar
-	92K/CdyOjITP+fLSo8S0I32B2oh2+rh8I5mSlVV8fkyNaDrcDpOwnyTk3relPhCsDOHGKOhlwcr
-	D+MXXb1hBJgs8SftSKDVQEWUA3bllCX5/EPZIuNdaQ==
-X-Received: by 2002:a05:600c:4f84:b0:4bb:6752:8400 with SMTP id 5b1f17b1804b1-4bbeb8d0df0mr241883875e9.17.1796671101027;
-        Mon, 07 Dec 2026 11:18:21 -0800 (PST)
-Received: from IsoOmenaM3 ([91.136.216.173])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc074551d8sm3035665e9.4.2026.12.07.11.18.19
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 11:18:20 -0800 (PST)
-From: Mika Tammi <mikatammi@gmail.com>
-To: Lucas Stach <l.stach@pengutronix.de>
-Cc: Russell King <linux+etnaviv@armlinux.org.uk>,
-	Christian Gmeiner <christian.gmeiner@gmail.com>,
-	Gert Wollny <gert.wollny@collabora.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	etnaviv@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RESEND] drm/etnaviv: Run the PPU flop reset on the i.MX 8M Plus NPU
-Date: Mon,  7 Dec 2026 20:18:19 +0100
-Message-ID: <20261207191819.58264-1-mikatammi@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9seWj/E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F6661F00936;
+	Mon,  7 Dec 2026 19:18:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796671130;
+	bh=LYpD807jZq3EEsfqpsNnjPBR4627SkYJ9tSzApC5TSo=;
+	h=From:To:Cc:Subject:Date;
+	b=m9seWj/EjjjAHnoPmF/D9AVCF02rvdbd784xCNggZ9jYorZ51llODA8oPFGrXBJ3i
+	 0PQNMAf9U1mFQFRQh2AUbNLPRmUiZMAfmasPwChhBOwdn3xjEUj1MajTw3sDgZQi29
+	 H+e7UzjO2f4/60+1HBFs0S4VYishGWDbj9iPjCG+j9kIXc+C7xWx2pG9hOtqi1DT1n
+	 G8F6DtZGFAOZW/wAJbiQ7YheCkRW7MBgXdmoi9yMMHIZuKr8jU5/zjBV0Mj0G1F3Og
+	 CTIb4sLZ4LAIOzY07FiHxyZuJYLrT7pZBVAiBHHfIKJCaxgf5FAZI/cZIVMBQECDbW
+	 M+gqsNE/9UNZQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Jiang <djiang@mvista.com>,
+	Dave Peterson <dsp@llnl.gov>,
+	dave_peterson@pobox.com,
+	Dinh Nguyen <dinguyen@kernel.org>,
+	Doug Thompson <norsk5@xmission.com>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	linux-acpi@vger.kernel.org,
+	linux-edac@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Qiuxu Zhuo <qiuxu.zhuo@intel.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Sergey Temerkhanov <s.temerkhanov@gmail.com>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	Thor Thayer <tthayer@opensource.altera.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Ying Huang <huang.ying.caritas@gmail.com>
+Subject: [PATCH 00/14] EDAC: Fix 14 critical and high bugs across EDAC core and drivers
+Date: Mon,  7 Dec 2026 19:17:12 +0000
+Message-ID: <20261207191843.1919506-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,52 +76,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The vendor driver runs its flop reset every time it initialises a VIP
-core that lacks one of three hardware fixes (EVIS2_FLOP_RESET_FIX,
-USC_EVICT_CTRL_FIFO_FLOP_RESET_FIX, USC_ASYNC_CP_RTN_FLOP_RESET_FIX in
-its feature database). The NPU of the i.MX 8M Plus (model 0x8000,
-revision 0x8002) lacks the two USC ones, and is not in etnaviv's
-table.
+These issues were reported by Sashiko.
 
-Without the reset, the first job after the NPU has powered up can hang
-it, with its memory controller left busy. With the reset, no hang was
-seen anymore in extensive testing.
+This series addresses fourteen critical and high issues across GHES,
+EDAC PCI core, ThunderX, Altera, Versal NET, i82875p, i10nm, and
+AMD64, grouped by driver.  The fixes cover CPER location buffer
+bounds, EDAC PCI kobject lifecycle and private data release, ThunderX
+string bounds and IRQ teardown, Altera Port B unwinding, Versal NET
+RPMsg validation, address decoding, logging, and teardown, PCI
+refcounting, i10nm munit discovery, and AMD64 ECC state restoration.
 
-Add the NPU to the table.
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Dave Jiang <djiang@mvista.com>
+Cc: Dave Peterson <dsp@llnl.gov>
+Cc: dave_peterson@pobox.com
+Cc: Dinh Nguyen <dinguyen@kernel.org>
+Cc: Doug Thompson <norsk5@xmission.com>
+Cc: Hanjun Guo <guohanjun@huawei.com>
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-edac@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
+Cc: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+Cc: Sergey Temerkhanov <s.temerkhanov@gmail.com>
+Cc: Shuai Xue <xueshuai@linux.alibaba.com>
+Cc: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Cc: Thor Thayer <tthayer@opensource.altera.com>
+Cc: Tony Luck <tony.luck@intel.com>
+Cc: Yazen Ghannam <yazen.ghannam@amd.com>
+Cc: Ying Huang <huang.ying.caritas@gmail.com>
 
-Signed-off-by: Mika Tammi <mikatammi@gmail.com>
----
-Resend: the first copy, of 2026-12-06, did not reach the lists, as I was
-not subscribed to them then. No changes.
+Lee Jones (14):
+  efi/cper, EDAC/ghes: Pass remaining buffer size to
+    cper_dimm_err_location()
+  EDAC/pci: Fix kobject lifecycle and cleanup on sysfs creation failure
+  EDAC/pci: Free pci->pvt_info on instance release
+  EDAC/thunderx: Use scnprintf() in decode_register()
+  EDAC/thunderx: Free threaded IRQs before freeing EDAC control
+    structures
+  EDAC/altera: Tear down SDMMC Port B via devm action on Port A failure
+  EDAC/versalnet: Validate RPMsg message length and offsets in
+    rpmsg_cb()
+  EDAC/versalnet: Fix channel count calculation in init_one_mc()
+  EDAC/versalnet: Fix bit shifts and 64-bit arithmetic in
+    convert_to_physical()
+  EDAC/versalnet: Avoid NULL cdx->rpdev dereference in mcdi_request()
+  EDAC/versalnet: Guard against NULL mci in remove_one_mc()
+  EDAC/i82875p: Balance overflow PCI device reference counting
+  EDAC/i10nm: Acquire common PCI munits before DDR and HBM discovery
+  EDAC/amd64: Restore ECC state if enable_ecc_error_reporting() fails
 
-Claude Fable 5.2 was used in the process.
+ drivers/edac/altera_edac.c    | 32 +++++++++++---
+ drivers/edac/amd64_edac.c     |  4 +-
+ drivers/edac/edac_pci.c       |  1 +
+ drivers/edac/edac_pci.h       |  3 ++
+ drivers/edac/edac_pci_sysfs.c | 52 +++++++++++++----------
+ drivers/edac/ghes_edac.c      |  3 +-
+ drivers/edac/i10nm_base.c     | 27 ++++++++----
+ drivers/edac/i82875p_edac.c   |  9 ++--
+ drivers/edac/thunderx_edac.c  | 79 +++++++++++++++++++++--------------
+ drivers/edac/versalnet_edac.c | 54 +++++++++++++++---------
+ drivers/firmware/efi/cper.c   | 21 ++++------
+ include/linux/cper.h          |  3 +-
+ 12 files changed, 186 insertions(+), 102 deletions(-)
 
-Tested on an i.MX 8M Plus with v7.4-rc5: jobs that hung the NPU as its
-first job after a power-up, about once in a hundred power-ups, did not
-in several thousand power-ups with the patch, and Mesa's Teflon tests
-run through. Reproducers are available on request.
-
- drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c b/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c
-index eb4b253ff..c15878d9a 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c
-@@ -141,6 +141,11 @@ static const struct etnaviv_flop_reset_entry {
- 		.chip_model = 0x8000,
- 		.revision = 0x6205,
- 	},
-+	{
-+		/* VIPNano-SI+, the NPU of the i.MX 8M Plus */
-+		.chip_model = 0x8000,
-+		.revision = 0x8002,
-+	},
- };
- 
- bool etnaviv_flop_reset_ppu_require(const struct etnaviv_chip_identity *chip_id)
 -- 
-2.54.0
+2.56.1.915.g69d5ec7298-goog
 
