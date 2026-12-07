@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627297;
-	b=o4cFBnab/sA/1T95/BHQVDDknGu1C43wfFs33ZZRw5BsxFZqOz7u04ObDtiJznEzHJj/
-	 PqsEY4xkFdCqlZq2TVQDG4UKUvvFM0J616Jl+JRBoZV7IVgLRzWfmHc5f1vzFiE7BSviE
-	 Ptm6ESwABfG1KH6WxwrntAY98iIwlkj26+btj2xGpaRcHvKHjCIvnkcP7+atRSsyZ3qpc
-	 Ild4ClrQDkkh0edIacpB0lmWgCx4B0lasqsPOBypWMmlB0TrIV6Htp/dL13fHJQRy1THM
-	 bk3M0TNRN9FUSyQbv9JTuhn4hKjdIk7t1wn/C3jM3BEgEv0WOzUloq1tcrufIL/JZCw==
+	t=1796627475;
+	b=HAcO19cLOSgH7JZtnv5XpLY8gIt5I6zseT1xwjmVFyV0nyygdT9+MS/U1Yvv1hMWyeFe
+	 HSx+81eCSBFKe0HSelO6aczGzXvitZJ/qGn+GSwepyFuVFnupGl3w05qdZeqEhURCNfq+
+	 Jz8JUcgy0fqfzJKq/Ft4RMAL4jnoFO1y9UwYBl5Uw5gwb3uUnL9MdhmNKjt1LhazMF1zu
+	 klqeNPrmspRPB0vz/8mo5Buj1OwipZ8zDVEVtKlr+XQb92707PjoWgYvfaKVKW4gLo61E
+	 0jPQANMPxurTOduI3J3W0vFJ5YX/nb/1X8b5m7biNxUY8mjIlpNa8mEWSNq9760sDGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627297;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=ruvdUhu6uSd5kV/SqEGLNu6EEJumkkDLzSrvGGbpULQfIpxCMFgISGd3nBH4eeSHT6TA
-	 ZmYGPgiQVn01n9rUr/DVadRBROr1Uf5Hhzdi4e69X1j60ANWpkI0GTtQ0HnUk/m4gA6UC
-	 Z8xg4eOePByChd/bMB7bsjpFNo4yDCL8D85lSweLQnU34xrKC+JyM+OplntbfXWrJK6aA
-	 NhHMbn1lDeQTRX2wmwEzpD10erFX9eqQtGK0aQPeAd7Kji7H6kwh2yJqKb9J218vD+K6B
-	 kpIVUF1jWMr5ZXcvePFf9FBhJ5ABeyrdCFMZnnYyeJx/ZQEZvidwOZAT2labWbY+3oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627475;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qqeXMi80X9wcVetVnLFlwuBMQWveWyRVDBZcftG52hs=;
+	b=NJ+p/N/c4Q/9m6DLySrICnJjuf8ZaXI0gNoaqjncWQqFyeLwDncGxEqEPhX3BthZGBBv
+	 10F39Q2ZqPHDr99FKWq2oKzY/q6lCHXahynbUJEIDvAKXoNsBh8qgAY8MxelYiG0po4Ii
+	 tZlXy4k9mVE8/cH7HQPvaz8HzpaUWDeCt8jQ+MRAhSe59qEcHRC8KkIRpoBMbg/w79FTH
+	 xArnqJWImMawPyBabNYfpQJKMh+lLnazLdixYOO6cRt5bGypCr6aGrDLq2GDRPU6bOw9z
+	 wydKkntygUPtNL9CfdGWnGCTEqj8K5z7cudvPmZEeyC2ZF6h0x5Rbmklze/KVhkQDkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9NRTW37;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ypv6dPgQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A6E606A31D;
-	Mon,  7 Dec 2026 07:08:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87CB7606A31D;
+	Mon,  7 Dec 2026 07:11:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9NRTW37
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DFD91F00936;
-	Mon,  7 Dec 2026 07:08:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ypv6dPgQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D6E1F00A07;
+	Mon,  7 Dec 2026 07:11:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796627297;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a9NRTW37hjHKus5Nyl7kstaYpETiTS+jKou5974YrYNiT4rfr9Rq9saMu2nc8gbw/
-	 6+GI+uXhLQeHzNfjV41/xigr8qdt8Z6j6f/FcjqVtdIG4YmxydxUF6KN+SRPQx+K9Q
-	 XgaNdkl4F7vqj1RUb5hONYEocuGDvMT1jHNbNJ3K/+Jv2QCxIxxYiX0eZiOo/RGHlb
-	 E6/gcOw3YA9QBsFicpNKSHwhz85t5agfY5ZQ45WM7GefvTEIXpkqmmMwk1UI1Z9aLJ
-	 if/N7tUoDws9X7Mtx27VIkCuVbikL+0XS45yFyR2wRt04+VJ+gFutCgWDAKdacIIRQ
-	 pO7TZTx7d7kuA==
-From: netdev-bot+sinfo@kernel.org
-To: Yaohan Li <shunsheng1218@gmail.com>
-Cc: Wei Fang <wei.fang@nxp.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>,
- Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/2] net: fec: ptp: guard disabled PTP clock and
- preserve PEROUT reload_period
-Date: Mon, 07 Dec 2026 07:08:16 +0000
-Message-ID: <179662729618.3307.14659914233958299434@kernel.org>
-In-Reply-To: <20261207070110.2593457-1-shunsheng1218@gmail.com>
-References: <20261207070110.2593457-1-shunsheng1218@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796627475;
+	bh=qqeXMi80X9wcVetVnLFlwuBMQWveWyRVDBZcftG52hs=;
+	h=From:To:Cc:Subject:Date;
+	b=Ypv6dPgQy+joGjoZcLMWGaSdwiQ2qQZnQuB7N8idwGdwYnIVpn752s0pR41iwu6L8
+	 ui1kqO9q1F9881GoZiGfeNT6S/MX6OR7me8QBUPGYRpvzpGU+TecXXQ6lQocSHxlqY
+	 M+PAvyZ0qPsjYD9k3vtC2aXcrUNI3lCtZB/ZCW9BrlqPGX6ROwUC9wl/YgLCn7vHvs
+	 /sa49tn5YcktBNFr9dI0Le3nIKJ1O50qYACSiacAHZ5KNmgZszAmfO86kxF0BK69kk
+	 t97xNdrZAoRHIXM9UB+4i35LWSQWZeU2tnAWZczMZRVFVKtnphW6p0CPETQMpW5rlE
+	 SiXHqnC9kwX9g==
+From: Chao Yu <chao@kernel.org>
+To: jaegeuk@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	stable@vger.kernel.org,
+	Wentao Liang <vulab@iscas.ac.cn>
+Subject: [PATCH] f2fs: log the inline-data inode before dropping its reference
+Date: Mon,  7 Dec 2026 07:11:05 +0000
+Message-ID: <20261207071104.3790955-2-chao@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,22 +59,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+From: Wentao Liang <vulab@iscas.ac.cn>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+gc_data_segment() calls iput() and then formats inode->i_ino into the
+error message.  If that was the last reference, the inode has been
+evicted and the inode number is read from freed memory.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Move the message ahead of iput() so it is emitted while the inode is
+still pinned.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Fixes: fc01008c92f4 ("f2fs: fix to do sanity check on F2FS_INLINE_DATA flag in inode during GC")
+Cc: stable@vger.kernel.org
+Assisted-by: DeepSeek-V4.1-Flash and OpenAI Codex
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+Reviewed-by: Chao Yu <chao@kernel.org>
+---
+ fs/f2fs/gc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+diff --git a/fs/f2fs/gc.c b/fs/f2fs/gc.c
+index efa62c733e02..eaecad5e63e8 100644
+--- a/fs/f2fs/gc.c
++++ b/fs/f2fs/gc.c
+@@ -1743,12 +1743,12 @@ static int gc_data_segment(struct f2fs_sb_info *sbi, struct f2fs_summary *sum,
+ 			}
+ 
+ 			if (f2fs_has_inline_data(inode)) {
+-				iput(inode);
+ 				set_sbi_flag(sbi, SBI_NEED_FSCK);
+ 				f2fs_err_ratelimited(sbi,
+ 					"inode %llu has both inline_data flag and "
+ 					"data block, nid=%u, ofs_in_node=%u",
+ 					inode->i_ino, dni.nid, ofs_in_node);
++				iput(inode);
+ 				continue;
+ 			}
+ 
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.49.0
+
