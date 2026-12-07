@@ -1,97 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666987;
-	b=dcnfHOrOj4vPUJ57wp3ivsSnKbd/4SNaAHwj+Nd5WtNOEFmgddhJBEUSzMP3FmQt07Qm
-	 7rRhetH+fUB/UDu/wVBLjWjwkfzFCaZfoW1TK+GvB5UDswM5hs+kMbGhGAoH4gXJ1wOp9
-	 Hp7xZ1HlU/ReNVPWycOIiDzPObHtrD7u6zdphvYAXoftiX5GJTWF6NDyOflqL729PZ9Ml
-	 diV7bv1UBvir0C9CbCtKiAVpbFtaMsr/8D6oF6LOG/NGB0+caff40ZByLRjRA0bl9FTsB
-	 p9YIjypzrssfDC04bSo1zRCbqZ2MGLoxm4m/b3W8Wr5JfMPl5/DBUWRB+tI0ZVeA7vA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666987;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:Subject:To:Cc:Message-Id:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=VkBMgwII7vvEUFv4oNxXch8I0JDpXvdg7FpMJNNVaB8=;
-	b=umLGgYuvC1HUqu8NDaBkL91XjKnYoGYPA2JL07Si1aPkGAzh3FcEsf9Ap2j5AkvSVJhj
-	 Rn0F6MCznw7XQUYbgT5NNxsOxHRpqTZb8rRkZ2hldV9CRS7nShBngbQlL1bvGeH10cEVU
-	 a1uj9Ahm4sXut1proDdHAcdXTK9MoYZHXvrdaHMTjJ7K+GISDfc3lbV/W7L7JYQqNt5+x
-	 iboEyTCdn36BCxHKQLv7mW2lp9RoXo8mnIDwYX0qfcsAu1Q6k5OlhaAnTWS2k5zsnmAig
-	 PvRq7k2KbJu6WkBy38AbsNfR0GSOp/6WjnM1XmbR4qLQ2bQCtv9/0dqzrfvftXsRpZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wqsvmhh4;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796667003;
+	b=t4SfvjrE3OdwCHim/JBXH+nyzJNgJyz5KYJ7WFMXPyNjz0q+aqFrW8M6v+Sju+aCCmg8
+	 uUaX/ZjshftsZpFFPytUAIj4573/d0SAC1kCzVsK0ZMyHLly9WqRyX3Gxju38C8lW7obx
+	 VfptQERUu7eilVV1JxhS4Uw4HDKuPqOrEzU5psUE8o6dnhD8dHF8rFu7fWq+TbncQEYi9
+	 1u4/OM9d8ygRjakbL0W6mZELvvDKhllb+xjHULWJWGgA1EwjSEZPnKonjE7MZTYebiMMo
+	 e11SLzGMY1uuyL3943F3rmfMIK0Qg8cAAdKn9sAIh9A4pTJLc4NVmKAC8RLzghZ/s1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667003;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dzDIAg6Fij/8Bc463tzUQ/fDGi+L7wRggmlxFLMbSGA=;
+	b=xP+OmPrlkmZ0Bmm6odNNSMBBDPwJYC+FQJDnC5+YX0MzsuG85gB+rWiWap1TaCqnVoEl
+	 /AfxmPc+SzH0jSOhMHWwYjyxHylWsxEJPqahvg6c4G+ubL3uh9Td0ND5u+6YYjcivokno
+	 LwFza3QI+pmn6OrDDlmSAISy8t6/+wmkoqHa6fdhxFoYA8oWt8GZng+7P3Yw0xzys9kyf
+	 2oA09a2nY2BOXTPH/idgH37k6pE45rf5FHT3i/qHVZFng8rzFWA8SRHfKA9TxFqzxon/8
+	 yR8xPVwJxW4P++8hXX/UHbvUAi18G8qCHRt1zL3SNP5IB859F0eGay04/3tM2tJvJ5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=X9AYoVXg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.2
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012002.outbound.protection.outlook.com [40.107.209.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6692C606A684
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:09:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6692C606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98BF606A31D;
+	Mon,  7 Dec 2026 18:10:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E98BF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wqsvmhh4
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-49d05d51553so24847085e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:09:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796666986; x=1797271786; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:cc:to:subject:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VkBMgwII7vvEUFv4oNxXch8I0JDpXvdg7FpMJNNVaB8=;
-        b=Wqsvmhh4pcCEw3/3DJy/L7rMsfz+kzcPuHQnsBgQpr3UzkRawShbRXx3YHDhnU1LEH
-         oOhJeoAuWR9awQeIU3VfbFj2RbJ3CYBBpNM11d2yDeSFoqVQMbhZ7WstJU2zCsnHlZWr
-         ZkuZ3isTTuo11VM2GxoyNruiest6Rb4mRme23nOeRZI9RT3qZ6FYdZN6O1DtQdiIaFDR
-         JDVaD52I/8j7ScLMBdpE4mKD0/c8FkAuQiT2W7CPyvYyr/NHQ/Na56yhgB5A3G7l9KOC
-         tAlp+E2mYJ9qHn9Ht8GqFggbgRxYyd6/IDz6A3kLp7OzAxwtVLczvAwtfJSbkaMHPR77
-         eybA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796666986; x=1797271786;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:cc:to:subject:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VkBMgwII7vvEUFv4oNxXch8I0JDpXvdg7FpMJNNVaB8=;
-        b=0CiZbBnbA2fBlno6MgUm/JCnBQVnZUtOMv84x+FDWqCXKiV7O32aOYZGlMkGyfC311
-         xQ9n54E8v3l/TfDDic0qiAOC7qOAGQRW0Xsq0LUVDy9YbBoS8rKKoQZunpFN07pe4lgf
-         BC2bvWdKm/ZFp1tVxPpeZ0byURz4MvIhgAfFuxffP617ZU2puFf7nnLfrAUP8R4tA7DW
-         sGTduBLSOjwh766Z2sZy6prJ9/ZPkEr/3mnak16kE/xHCwsVmtUaD5PZsmnfZqWoTc5u
-         hLMj29M2op5kRbVi69IknmiQ0pugV05P4Y7o6RPbxqzFk5PRzLtp4bjx1IbxHX/8G+zz
-         y8EA==
-X-Forwarded-Encrypted: i=1; AL+hErGT9INoWpv5cpFyU2hFtpu/MQ1jSgEJFH/7iWDhZsMw96IJz8PKn7n4zH2iQ+oFSppQTxYmw01EyrGuJNA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/REwI16W8P2iNjsyW6WTN1LthRqCictaNiCsvRP4ZzL+6ZHAer
-	ERLtY0T2J4vwa45WmfFqcOENQF+fk9WT1NzEzxl9dneol3tWjvSE5tXX
-X-Gm-Gg: AZFdTZczvhs3tpMToAvzR04RJduNKXfpwNankQ+KV01OJYZdQrCCoOlNozR2MbTKCtu
-	wo0pSYY/YG726ClXJymZDklTjvpOkKq7GsbuNuXP6WqlfU7oLYgfKq8skoMM3PuK57YbvOyqvx7
-	Tkq149eUTeKZL+66noghYleTTQ4rCiTx5D2GKlf68+cAo+ORXYGl2A7ixXGhGjDvugHuBHXKteb
-	wafjtqqUUyvfYteVZRd8XSxzDr72ZHlJsBRXELb5AY0BokRl8PEEBM11tByZs62KrdSTKYxNp/I
-	pYqfgz/MNoUoDS9ItADN1134+hfjhtHxAGdcbz5crtrLdCRU72EVU3HggjzSWkjuTFfLYvs4aAK
-	wbGHrmcJVqBAVC4dT8gcnQC/Kyb6imRElQWaxYwT1izYAsBHALt30R9K5sB2QPN9AO8JrHoFcAn
-	1SHqn1wo8yxV4rlO5obFQqRyMFPsaHsP2PMcg/BPLv4dwbf5tOJX6UcpZXdMbwm1M2eUHJh6TXa
-	qZt9MbIDEDaVtyS10wzv0xR8Z8elP76pt7UQ6+FFwpgLG9DnDC5sJxmH9KvPSNHqKCudFIkGw1i
-	2fbgl0ctYx6nN0dP2OUWnfnelWFB1aT79zMleDcDFevHh2ONPYKC42lSuMOuVh+1roHVQIS6L5T
-	qwAevitJxUjaVKoiQZ1Wp/bk9vGQVVg==
-X-Received: by 2002:a05:600c:c104:b0:4bb:e63a:eb62 with SMTP id 5b1f17b1804b1-4bbeb8f592emr182767075e9.30.1796666985470;
-        Mon, 07 Dec 2026 10:09:45 -0800 (PST)
-Received: from ?IPv6:2a05:b100:188e:3c00:4d27:e94f:1af:364b? ([2a05:b100:188e:3c00:4d27:e94f:1af:364b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm25509986f8f.34.2026.12.07.10.09.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:09:45 -0800 (PST)
-Date: Mon, 07 Dec 2026 18:09:38 +0000
-From: Teodora <teolyub@gmail.com>
-Subject: Re: [PATCH 1/2] platform/x86: dell: Add new dell-wmi-pega driver
-To: Armin Wolf <W_Armin@gmx.de>
-Cc: Ilpo =?iso-8859-1?q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, LKML
-	<linux-kernel@vger.kernel.org>
-Message-Id: <24TOPT.VVQ675UOX9WQ@gmail.com>
-In-Reply-To: <F3E803EE-4CEE-428B-AFE1-881EC045A972@gmail.com>
-References: <2a661468-ca27-4c54-8787-75f76cb0d678@gmx.de>
-	<F3E803EE-4CEE-428B-AFE1-881EC045A972@gmail.com>
-X-Mailer: geary/46.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=X9AYoVXg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gR2yhuqu7NLno0wlWlKuQAVvQ+qdT6pLIdZvfoZyYKzeqTdj8gr2PSX9ZdyYu0meLlpkD0VicaIoklnxK7ulIz15n12SVmR4MkcyixUjuFcolMtEiUjlwHwgrXOboAEDEIzfuBVIpJdmKGkTt5v79njeUMaCXrsv/0JoLxMkJ4ePDSNawNJVIlRnU0HKX3GP84oRt939RQCQuJHEq/Rw1/V3rbMXFylq3n7b3YxHnZy/GrPOj0vaAmexfofW5GkEHudOZnINo/O1/ImIpIfEtUqwAYrz6mxwkvZpY++PNnqJXdwdta77Iv20pT3G7Q3Qij+JJlKtvXlYqopkEZwV0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dzDIAg6Fij/8Bc463tzUQ/fDGi+L7wRggmlxFLMbSGA=;
+ b=o357cRQXf18ELIKDGCyBaEAkuxpD6SvLZWzXMEUNvBEFPlU76EGuH2STfZlursE9k+HtFojWJeu19EfxEWjlpS0OcKvCBEhAMyLI2IK8TikmshaGtaXfNab0x8XV4fYaQWeCMECyHGesVkKn5v6LjIqNrzOIOsdOVqopDUi9F1zysnVwEvjd+C6UazqU9aSlyeQdzMvt1o7kAu9vCOOiU0dh2q0JKM1gsp5CcLw3rmYfmp58f2K3Mvp/MEvh9gDHRI+uIEAI3Iquf/zQOyBFVoadHlLdmUinCYghUtBpENfeqPxA+zsFycWDKa8yut2LuYNTOAfuzoQhyASEGJWShg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dzDIAg6Fij/8Bc463tzUQ/fDGi+L7wRggmlxFLMbSGA=;
+ b=X9AYoVXggfaIRbpDbt8nosSaptj46PGmWN3EDlkZBjdoQNvjz1erxmqiluCgp7HYPio04jfLj9vzNkwTvwUm4/aKbVTOhCz+Z5Ua6XY5kEehePlurUhSdAMab7zbG+Zpp9jQ8VWsVp2RZqtrBsLHVMnwSmJs9zLwLRIyffQ8IRTCjg2sDJU+80glec9QohOULgBHoePl975KfmB0HuSt9eyA97/Az9eb6/93byWZOyoRBegdm0fZTbDNXffheo01AxsJxvIGk9qXk5D6kV4GFmTBbAE8TSVVqkN+lOSQV06UzonwAdcugyOE5mJ44xF0nE75HHpxX8xn6uBHHsgZhQ==
+Received: from SJ0PR05CA0171.namprd05.prod.outlook.com (2603:10b6:a03:339::26)
+ by LY0PR12MB727857.namprd12.prod.outlook.com (2603:10b6:408:3ba::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 7 Dec
+ 2026 18:09:53 +0000
+Received: from BY1PEPF00026956.namprd05.prod.outlook.com
+ (2603:10b6:a03:339:cafe::a7) by SJ0PR05CA0171.outlook.office365.com
+ (2603:10b6:a03:339::26) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.6 via Frontend Transport; Mon, 7
+ Dec 2026 18:09:53 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ BY1PEPF00026956.mail.protection.outlook.com (10.167.244.164) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 18:09:53 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 10:09:23 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 10:09:09 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v7 33/34] gpu: nova-core: vgpu: introduce SR-IOV PF APIs
+Date: Mon, 7 Dec 2026 23:31:12 +0530
+Message-ID: <4f5f9de551a750c034d094ddeaee40dde69aaeb5.1796642647.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,395 +126,542 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BY1PEPF00026956:EE_|LY0PR12MB727857:EE_
+X-MS-Office365-Filtering-Correlation-Id: 75727287-c534-456b-d426-08df548d4ac5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|7416014|376014|82310400026|18002099003|22082099003|10067099003|56012099006|260925021911599003|260925022911599003|260925021311599003|261021135927099003|261102123227099003|261021123027099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|261026121527099003|261009223027099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	dBxoYsjtiHoAqA/jGRCxges92M1RPbkWhyc+wF3EfGFHJzNcYrdQR32pNQlB9Um+SoHAzMP6rmK3nR2vyhDVOYFVVz+igqTpxbEAwkhVmCF91PCq3jaUNuxon+aL4IbuGyvv5IAezPlB6WLVAQ+D+Mq41qabwe+NMJo76US9DY4x968lBB9LoIG3xNACifkjYCxnfG9Htw/LGgcqbOk/WlhIDz709cbM0gMTih2pCOtkqkDEH+Tkutdr/fdH5IGKxvNuEMWQtRfQxTAgtMJyPe7GSJthZyKdcg3iGk0Mf+y3pDZFRYTCOZMFfhG6hjSI79XGnL/TvFp7Az2W+zKtk4WGhOFfivYEAQiI1XByxVmtN5ErnwV4HxHNmD75wJyvM4+ktY+Vtec6iFJePjMO6LJ+gh7wf8UCSuSF3CjONhlm0y75BTKQydpoo98Ur1puEVKvqWubjSS/MR2YH5b2FNhNMLXcZDquKOAURbQsrEkm0SZybBf9dj6Xz2kuiW36IPXyEtWJWSxjlkUGVCCcV+Q40K/qU0OkFGEve7BIrf0CwlL3AD9ks7qPo9FxllNRunnXbTZklatCAIBC7WbBmCmdZn7nmGfUEpItD7cJj2TEqrBAldlSDxc/GNO7LcfzoTIdWm7Wtpq9nVPndBXTlIHGHzHoiufvF7ce1jwnM2UfabdQ5QXUV4qCqoYJ0dVkpyLz7HeG4tildSb258fHvQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(7416014)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(260925021911599003)(260925022911599003)(260925021311599003)(261021135927099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261026121527099003)(261009223027099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	PucAvuQe6xdjLIrcqzCOzu1sLoKcm50v4Y56ZoOD320lylF4uZCa+3P7aUcQ7d1T8SNWL+yJgR6fAmpwHIbo+efRPzOxEJGpu5jy1IwRKV8yHPC88bpbevETsWIqcmei1t/4nqgF4ZdyugUQjc6fbXS8xmIhedwU8MhIbZbKRMlYvh4dv1lK9wHlS5LWp/jIUYIkpvJ0KHweodj09c9OUKV0OO5lwhhkYup2XhFAVFKREExkGi6zRX4jatZb8LdlVfUv2eeEaqaUKMDKyUVT1uA9FtvEiz86Jd2ijdIrGWsUmm8XBPU1q2Q9QVLEBAQ/tnIUdevFxHh11FAJqPUWCD03orskhx7Ff43TSEVdnLNvoJmDVL0RZsmKeEoTVqqxeyHIaoYLvhSpU6MXotszK0YiRe8qWbfaZrIpn05Q02s3WFjJnIsoSH01lO301hDO
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:09:53.1205
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 75727287-c534-456b-d426-08df548d4ac5
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BY1PEPF00026956.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB727857
 
-Hi all,
+From: Zhi Wang <zhiw@nvidia.com>
 
+Provide PF operations for querying vGPU availability and creating,
+closing and resetting VF instances.
 
-Ignoring event 0xDDF2 seems reasonable to me - I haven't tested this=20
-particular patch, but I don't have any objections to the approach.
+Validate VF identifiers against the PF's VF count and route lifecycle
+operations through the manager. Retain the GPU context needed to create
+plugin RPC channels and return guest PCI properties after activation.
 
-Thanks again for your work on this!
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+---
+ drivers/gpu/nova-core/gpu.rs                  |  20 ++-
+ drivers/gpu/nova-core/mm/bar_user.rs          |   1 -
+ drivers/gpu/nova-core/mm/vram.rs              |   1 -
+ drivers/gpu/nova-core/nova_core.rs            |   6 +
+ drivers/gpu/nova-core/vgpu.rs                 |   2 +
+ drivers/gpu/nova-core/vgpu/commands.rs        |  10 +-
+ drivers/gpu/nova-core/vgpu/fw/commands.rs     |   1 +
+ drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs |   2 -
+ drivers/gpu/nova-core/vgpu/instance.rs        |  68 +++++++-
+ drivers/gpu/nova-core/vgpu/vgpu_api.rs        | 153 ++++++++++++++++++
+ drivers/gpu/nova-core/vgpu/vram.rs            |   1 -
+ 11 files changed, 253 insertions(+), 12 deletions(-)
+ create mode 100644 drivers/gpu/nova-core/vgpu/vgpu_api.rs
 
-On Fri, Dec 4 2026 at 11:06:03 +00:00:00, teolyub@gmail.com wrote:
-> Hi Armin - apologies for the delay, I=E2=80=99ll find the time by Sunday=20
-> and let you know.
->=20
-> Sent from my mighty iPhone 13 mini
->=20
->>  On 3 Dec 2026, at 14:57, Armin Wolf <W_Armin@gmx.de> wrote:
->>=20
->>  =EF=BB=BFAm 20.11.26 um 22:06 schrieb Armin Wolf:
->>>>  Am 18.11.26 um 07:24 schrieb teolyub@gmail.com:
->>>>  Hi all - please proceed with the patch and thank you all for your=20
->>>> work!
->>>>=20
->>>>  Sent from my mighty iPhone 13 mini
->>>  Thanks, did you check the second patch as well? This one was not=20
->>> included in the
->>>  custom module i send you, so i want to make sure that said patch=20
->>> does not break
->>>  the event handling.
->>>  Thanks,
->>>  Armin Wolf
->>=20
->>  Did you find time to test the second patch?
->>=20
->>  Thanks,
->>  Armin Wolf
->>=20
->>>>>  On 17 Nov 2026, at 22:31, Armin Wolf <W_Armin@gmx.de> wrote:
->>>>>=20
->>>>>  =EF=BB=BFAm 17.11.26 um 23:17 schrieb Ilpo J=C3=A4rvinen:
->>>>>>>  On Tue, 17 Nov 2026, Armin Wolf wrote:
->>>>>>>  A user has reported that the WMI hotkey events on Dell=20
->>>>>>> All-In-One
->>>>>>>  machines need to be manually enabled on some models thru a=20
->>>>>>> separate
->>>>>>>  WMI device. This WMI device seems to be present on many other=20
->>>>>>> models
->>>>>>>  but has no effect on them.
->>>>>>  Can you rephrase this to not textually depend on "user" or=20
->>>>>> "user's
->>>>>>  report", just state what the problem is, not how you became=20
->>>>>> aware of it.
->>>>>>>  Add a small driver for enabling support for this WMI device.=20
->>>>>>> This
->>>>>>>  enables the HDMI Input key on the Dell OptiPlex 7400 All-in-One
->>>>>>>  machine.
->>>>>>>=20
->>>>>>>  Reported-by: Teodora <teolyub@gmail.com>
->>>>>>>  Closes: https://lore.kernel.org/platform-driver-=20
->>>>>>> x86/0TZENT.54P2IBFQRED22@gmail.com
->>>>>>>  Tested-by: Teodora <teolyub@gmail.com>
->>>>>>>  Signed-off-by: Armin Wolf <W_Armin@gmx.de>
->>>>>>>  ---
->>>>>>>    Documentation/wmi/devices/dell-wmi-pega.rst | 82=20
->>>>>>> ++++++++++++++++++
->>>>>>>    MAINTAINERS                                 |  6 ++
->>>>>>>    drivers/platform/x86/dell/Kconfig           | 13 +++
->>>>>>>    drivers/platform/x86/dell/Makefile          |  1 +
->>>>>>>    drivers/platform/x86/dell/dell-wmi-pega.c   | 93=20
->>>>>>> ++++++++++++++++ +++++
->>>>>>>    5 files changed, 195 insertions(+)
->>>>>>>    create mode 100644=20
->>>>>>> Documentation/wmi/devices/dell-wmi-pega.rst
->>>>>>>    create mode 100644 drivers/platform/x86/dell/dell-wmi-pega.c
->>>>>>>=20
->>>>>>>  diff --git a/Documentation/wmi/devices/dell-wmi-pega.rst b/=20
->>>>>>> Documentation/wmi/devices/dell-wmi-pega.rst
->>>>>>>  new file mode 100644
->>>>>>>  index 000000000000..935c8511594b
->>>>>>>  --- /dev/null
->>>>>>>  +++ b/Documentation/wmi/devices/dell-wmi-pega.rst
->>>>>>>  @@ -0,0 +1,82 @@
->>>>>>>  +.. SPDX-License-Identifier: GPL-2.0-or-later
->>>>>>>  +
->>>>>>>  +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->>>>>>>  +Dell All-In-One Series Platform Integration (dell-wmi-pega)
->>>>>>>  +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->>>>>>>  +
->>>>>>>  +Introduction
->>>>>>>  +------------
->>>>>>>  +
->>>>>>>  +Many Dell All-In-One devices contain a WMI device for=20
->>>>>>> notifying the underlying platform
->>>>>>>  +of various OS-specific events like power up, shutdown and=20
->>>>>>> backlight brightness control.
->>>>>>>  +
->>>>>>>  +Not implementing support for this WMI device might prevent=20
->>>>>>> hotkeys exposed over WMI from
->>>>>>>  +working on some models.
->>>>>>>  +
->>>>>>>  +WMI interface description
->>>>>>>  +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D
->>>>>>>  +
->>>>>>>  +The WMI interface description can be decoded from the=20
->>>>>>> embedded binary MOF (bmof)
->>>>>>>  +data using the `bmfdec <https://github.com/pali/bmfdec>`_=20
->>>>>>> utility:
->>>>>>>  +
->>>>>>>  +::
->>>>>>>  +
->>>>>>>  + [WMI, Dynamic, Provider("WmiProv"), Locale("MS\\0x409"),
->>>>>>>  +  Description("Class used to operate method - WMBC"),
->>>>>>>  +  guid("{2D703EE8-36AC-4F88-BDB5-7556CE6B2946}") : ToInstance]
->>>>>>>  + class AcpiOSD_WMBC_method : WMIMethod {
->>>>>>>  +
->>>>>>>  +   [key, read]
->>>>>>>  +   string InstanceName;
->>>>>>>  +
->>>>>>>  +   [read]
->>>>>>>  +   boolean Active;
->>>>>>>  +
->>>>>>>  +   [WmiMethodId(1), Implemented, read, write,
->>>>>>>  +    Description("Invoked by AP when system up.")]
->>>>>>>  +   void PegaOemNotificationStartUp([out, Description("Return=20
->>>>>>> Value")] uint32 RetVal);
->>>>>>>  +
->>>>>>>  +   [WmiMethodId(2), Implemented, read, write,
->>>>>>>  +    Description("Invoked by AP when system is going to off=20
->>>>>>> state.")]
->>>>>>>  +   void PegaOemNotificationStop([out, Description("Return=20
->>>>>>> Value")] uint32 RetVal);
->>>>>>>  +
->>>>>>>  +   [WmiMethodId(3), Implemented, read, write,
->>>>>>>  +    Description("Invoked by Application to tune up=20
->>>>>>> brightness.")]
->>>>>>>  +   void PegaOemNotificationBrightnessUP([out,=20
->>>>>>> Description("Return Value")] uint32 RetVal);
->>>>>>>  +
->>>>>>>  +   [WmiMethodId(4), Implemented, read, write,
->>>>>>>  +    Description("Invoked by Application to tune down=20
->>>>>>> brightness.")]
->>>>>>>  +   void PegaOemNotificationBrightnessDown([out,=20
->>>>>>> Description("Return Value")] uint32 RetVal);
->>>>>>>  +
->>>>>>>  +   [WmiMethodId(5), Implemented, read, write,=20
->>>>>>> Description("Reserved.")]
->>>>>>>  +   void PegaOemNotificationRSVD1([out, Description("Return=20
->>>>>>> Value")] uint32 RetVal);
->>>>>>>  +
->>>>>>>  +   [WmiMethodId(6), Implemented, read, write,=20
->>>>>>> Description("Reserved.")]
->>>>>>>  +   void PegaOemNotificationRSVD2([out, Description("Return=20
->>>>>>> Value")] uint32 RetVal);
->>>>>>>  + };
->>>>>>>  +
->>>>>>>  +The return value of each WMI method should be equal to the=20
->>>>>>> WMI method ID.
->>>>>>>  +
->>>>>>>  +WMI method PegaOemNotificationStartUp()
->>>>>>>  +---------------------------------------
->>>>>>>  +
->>>>>>>  +Notifies the platform that the OS is operational. On some=20
->>>>>>> models this WMI method also enables
->>>>>>>  +reporting of hotkey events over WMI.
->>>>>>>  +
->>>>>>>  +WMI method PegaOemNotificationStop()
->>>>>>>  +------------------------------------
->>>>>>>  +
->>>>>>>  +Notifies the platform that the OS is shutting down.
->>>>>>>  +
->>>>>>>  +WMI method PegaOemNotificationBrightnessUP()
->>>>>>>  +--------------------------------------------
->>>>>>>  +
->>>>>>>  +Notifies the platform that the user wants to increase the=20
->>>>>>> backlight brightness. This WMI method
->>>>>>>  +usually only forwards this request to the acpi-video driver,=20
->>>>>>> so the dell-wmi-pega driver does
->>>>>>>  +not use it.
->>>>>>  Could these paragraphs be reflowed to 80 chars as long textual=20
->>>>>> lines are
->>>>>>  harder to read (eye movement required).
->>>>>  Sure, will do.
->>>>>=20
->>>>>>>  +WMI method PegaOemNotificationBrightnessDown()
->>>>>>>  +----------------------------------------------
->>>>>>>  +
->>>>>>>  +Notifies the platform that the user wants to decrease the=20
->>>>>>> backlight brightness. See
->>>>>>>  +``PegaOemNotificationBrightnessUP()`` for details.
->>>>>>>  diff --git a/MAINTAINERS b/MAINTAINERS
->>>>>>>  index bd31e734669e..fb9a80f96900 100644
->>>>>>>  --- a/MAINTAINERS
->>>>>>>  +++ b/MAINTAINERS
->>>>>>>  @@ -7534,6 +7534,12 @@ M:    Pali Roh=C3=A1r <pali@kernel.org>
->>>>>>>    S:    Maintained
->>>>>>>    F:    drivers/platform/x86/dell/dell-wmi-base.c
->>>>>>>    +DELL WMI PEGA DRIVER
->>>>>>>  +M:    Armin Wolf <W_Armin@gmx.de>
->>>>>>>  +S:    Odd Fixes
->>>>>>>  +F:    Documentation/wmi/devices/dell-wmi-pega.rst
->>>>>>>  +F:    drivers/platform/x86/dell/dell-wmi-pega.c
->>>>>>>  +
->>>>>>>    DELL WMI SYSMAN DRIVER
->>>>>>>    M:    Prasanth Ksr <prasanth.ksr@dell.com>
->>>>>>>    L:    Dell.Client.Kernel@dell.com
->>>>>>>  diff --git a/drivers/platform/x86/dell/Kconfig=20
->>>>>>> b/drivers/platform/ x86/dell/Kconfig
->>>>>>>  index 9f0016056d7e..289379383ccb 100644
->>>>>>>  --- a/drivers/platform/x86/dell/Kconfig
->>>>>>>  +++ b/drivers/platform/x86/dell/Kconfig
->>>>>>>  @@ -228,6 +228,7 @@ config DELL_WMI_AIO
->>>>>>>        depends on ACPI_WMI
->>>>>>>        depends on INPUT
->>>>>>>        select INPUT_SPARSEKMAP
->>>>>>>  +    imply DELL_WMI_PEGA
->>>>>>>        help
->>>>>>>          Say Y here if you want to support WMI-based hotkeys on=20
->>>>>>> Dell
->>>>>>>          All-In-One machines.
->>>>>>>  @@ -262,6 +263,18 @@ config DELL_WMI_LED
->>>>>>>          This adds support for the Latitude 2100 and similar
->>>>>>>          notebooks that have an external LED.
->>>>>>>    +config DELL_WMI_PEGA
->>>>>>>  +    tristate "Dell WMI AIO Platform Support"
->>>>>>>  +    default m
->>>>>>>  +    depends on ACPI_WMI
->>>>>>>  +    help
->>>>>>>  +      This option adds support for WMI-based platform=20
->>>>>>> integration on Dell All-In-One machines.
->>>>>>>  +      This driver is necessary for enabling the delivery of=20
->>>>>>> hotkey events to the dell-wmi-aio
->>>>>>>  +      driver on some machines.
->>>>>>>  +
->>>>>>>  +      To compile this drivers as a module, choose M here: the=20
->>>>>>> module will be called
->>>>>>>  +      dell-wmi-pega.
->>>>>>>  +
->>>>>>>    config DELL_WMI_SYSMAN
->>>>>>>        tristate "Dell WMI-based Systems management driver"
->>>>>>>        default m
->>>>>>>  diff --git a/drivers/platform/x86/dell/Makefile=20
->>>>>>> b/drivers/platform/ x86/dell/Makefile
->>>>>>>  index 470874c6e6e6..46c91c240a2c 100644
->>>>>>>  --- a/drivers/platform/x86/dell/Makefile
->>>>>>>  +++ b/drivers/platform/x86/dell/Makefile
->>>>>>>  @@ -27,5 +27,6 @@ obj-$(CONFIG_DELL_WMI_AIO)            +=3D=20
->>>>>>> dell- wmi-aio.o
->>>>>>>    obj-$(CONFIG_DELL_WMI_DESCRIPTOR)        +=3D=20
->>>>>>> dell-wmi-descriptor.o
->>>>>>>    obj-$(CONFIG_DELL_WMI_DDV)            +=3D dell-wmi-ddv.o
->>>>>>>    obj-$(CONFIG_DELL_WMI_LED)            +=3D dell-wmi-led.o
->>>>>>>  +obj-$(CONFIG_DELL_WMI_PEGA)            +=3D dell-wmi-pega.o
->>>>>>>    obj-$(CONFIG_DELL_WMI_SYSMAN)            +=3D dell-wmi-sysman/
->>>>>>>    obj-$(CONFIG_DELL_DW5826E_RESET)        +=3D=20
->>>>>>> dell-dw5826e-reset.o
->>>>>>>  diff --git a/drivers/platform/x86/dell/dell-wmi-pega.c=20
->>>>>>> b/drivers/ platform/x86/dell/dell-wmi-pega.c
->>>>>>>  new file mode 100644
->>>>>>>  index 000000000000..ddb1b6cc6b1c
->>>>>>>  --- /dev/null
->>>>>>>  +++ b/drivers/platform/x86/dell/dell-wmi-pega.c
->>>>>>>  @@ -0,0 +1,93 @@
->>>>>>>  +// SPDX-License-Identifier: GPL-2.0-or-later
->>>>>>>  +/*
->>>>>>>  + * WMI platform integration for Dell All-In-One series.
->>>>>>>  + *
->>>>>>>  + * Copyright (C) 2026 Armin Wolf <W_Armin@gmx.de>
->>>>>>>  + *
->>>>>>>  + * Based on earlier work by Teodora <teolyub@gmail.com>.
->>>>>>>  + */
->>>>>>>  +
->>>>>>>  +#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->>>>>>>  +
->>>>>>>  +#include <linux/cleanup.h>
->>>>>>>  +#include <linux/device.h>
->>>>>>>  +#include <linux/device/driver.h>
->>>>>>>  +#include <linux/dev_printk.h>
->>>>>>>  +#include <linux/kernel.h>
->>>>>>  What for is this?
->>>>>>  I suspect direct device.h include isn't necessary either (and=20
->>>>>> it's
->>>>>>  anyway guaranteed to come through wmi.h).
->>>>>  Good question, i copied it from one of the other WMI drivers.
->>>>>=20
->>>>>  I will remove both includes in the next revision.
->>>>>=20
->>>>>>>  +#include <linux/module.h>
->>>>>>>  +#include <linux/slab.h>
->>>>>>>  +#include <linux/types.h>
->>>>>>>  +#include <linux/wmi.h>
->>>>>>>  +
->>>>>>>  +#define PEGA_GUID    "2D703EE8-36AC-4F88-BDB5-7556CE6B2946"
->>>>>>>  +
->>>>>>>  +enum dell_pega_method {
->>>>>>>  +    DELL_PEGA_NOTIFICATION_STARTUP        =3D 0x01,
->>>>>>>  +    DELL_PEGA_NOTIFICATION_STOP        =3D 0x02,
->>>>>>>  +    DELL_PEGA_NOTIFICATION_BRIGHTNESS_UP    =3D 0x03,
->>>>>>>  +    DELL_PEGA_NOTIFICATION_BRIGHTNESS_DOWN    =3D 0x04,
->>>>>>>  +    DELL_PEGA_NOTIFICATION_RESERVED_1    =3D 0x05,
->>>>>>>  +    DELL_PEGA_NOTIFICATION_RESERVED_2    =3D 0x06,
->>>>>>>  +};
->>>>>>>  +
->>>>>>>  +static int dell_wmi_pega_invoke(struct wmi_device *wdev, enum=20
->>>>>>> dell_pega_method method)
->>>>>>>  +{
->>>>>>>  +    struct wmi_buffer input =3D { };
->>>>>>>  +    struct wmi_buffer output;
->>>>>>>  +    int ret;
->>>>>>>  +
->>>>>>>  +    ret =3D wmidev_invoke_method(wdev, 0x0, method, &input,=20
->>>>>>> &output, sizeof(__le32));
->>>>>>>  +    if (ret < 0)
->>>>>>>  +        return ret;
->>>>>>>  +
->>>>>>>  +    __le32 *result __free(kfree) =3D output.data;
->>>>>>>  +    /* The return value should always be equal to the WMI=20
->>>>>>> method ID */
->>>>>>>  +    if (le32_to_cpu(*result) !=3D method)
->>>>>>  Include for le32_to_cpu()
->>>>>  What would be the correct include for this?
->>>>>=20
->>>>>>>  +        return -EIO;
->>>>>>>  +
->>>>>>>  +    return 0;
->>>>>>>  +}
->>>>>>>  +
->>>>>>>  +static int dell_wmi_pega_probe(struct wmi_device *wdev, const=20
->>>>>>> void *context)
->>>>>>>  +{
->>>>>>>  +    int ret;
->>>>>>>  +
->>>>>>>  +    ret =3D dell_wmi_pega_invoke(wdev,=20
->>>>>>> DELL_PEGA_NOTIFICATION_STARTUP);
->>>>>>>  +    if (ret < 0)
->>>>>>>  +        dev_err(&wdev->dev,
->>>>>>>  +            "Failed to notify platform of startup, some=20
->>>>>>> hotkeys might not work\n");
->>>>>>  braces for multiline constructs.
->>>>>>>  +
->>>>>>>  +    return ret;
->>>>>>>  +}
->>>>>>>  +
->>>>>>>  +static void dell_wmi_pega_shutdown(struct wmi_device *wdev)
->>>>>>>  +{
->>>>>>>  +    int ret;
->>>>>>>  +
->>>>>>>  +    ret =3D dell_wmi_pega_invoke(wdev,=20
->>>>>>> DELL_PEGA_NOTIFICATION_STOP);
->>>>>>>  +    if (ret < 0)
->>>>>>>  +        dev_warn(&wdev->dev, "Failed to notify platform of=20
->>>>>>> shutdown\n");
->>>>>>>  +}
->>>>>>>  +
->>>>>>>  +static const struct wmi_device_id dell_wmi_pega_id_table[] =3D {
->>>>>>>  +    { PEGA_GUID, NULL },
->>>>>>>  +    { }
->>>>>>>  +};
->>>>>>>  +MODULE_DEVICE_TABLE(wmi, dell_wmi_pega_id_table);
->>>>>>>  +
->>>>>>>  +static struct wmi_driver dell_wmi_pega_driver =3D {
->>>>>>>  +    .driver =3D {
->>>>>>>  +        .name =3D "dell-wmi-pega",
->>>>>>>  +        .probe_type =3D PROBE_PREFER_ASYNCHRONOUS,
->>>>>>>  +    },
->>>>>>>  +    .id_table =3D dell_wmi_pega_id_table,
->>>>>>>  +    .probe =3D dell_wmi_pega_probe,
->>>>>>>  +    .remove =3D dell_wmi_pega_shutdown,
->>>>>>>  +    .shutdown =3D dell_wmi_pega_shutdown,
->>>>>>>  +    .no_singleton =3D true,
->>>>>>>  +};
->>>>>>>  +module_wmi_driver(dell_wmi_pega_driver);
->>>>>>>  +
->>>>>>>  +MODULE_AUTHOR("Armin Wolf <W_Armin@gmx.de>");
->>>>>>>  +MODULE_DESCRIPTION("Dell All-In-One series platform=20
->>>>>>> integration");
->>>>>>>  +MODULE_LICENSE("GPL");
->>>>>>  Just the mandatory nitpicking :-), seems fine otherwise.
->>>>>  Thanks,
->>>>>=20
->>>>>  i will wait with sending a v2 until Teodora has tested the=20
->>>>> second patch.
->>>>>=20
->>>>>  Thanks,
->>>>>  Armin Wolf
-
-
+diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
+index 8812514255cf..c84bc0cf1f4f 100644
+--- a/drivers/gpu/nova-core/gpu.rs
++++ b/drivers/gpu/nova-core/gpu.rs
+@@ -1,6 +1,9 @@
+ // SPDX-License-Identifier: GPL-2.0
+ 
+-use core::ops::Range;
++use core::{
++    num::NonZero,
++    ops::Range, //
++};
+ 
+ use kernel::{
+     device,
+@@ -458,6 +461,21 @@ fn drop(self: Pin<&mut Self>) {
+ }
+ 
+ impl<'gpu> Gpu<'gpu> {
++    pub(crate) fn cmdq(&self) -> &Cmdq<'gpu> {
++        &self.gsp_resources.gsp.cmdq
++    }
++
++    pub(crate) fn vgpu_manager(&self) -> Option<&VgpuManager<'_>> {
++        self.vgpu().as_ref().map(|vgpu| vgpu.as_ref().get_ref())
++    }
++
++    pub(crate) fn vgpu_total_vfs(&self) -> Option<NonZero<u16>> {
++        match self.gsp_resources.vgpu_state {
++            VgpuState::Disabled => None,
++            VgpuState::Enabled { total_vfs } => Some(total_vfs),
++        }
++    }
++
+     pub(crate) fn new<'a>(
+         pdev: &'gpu pci::Device<device::Core<'a>>,
+         bar: Bar0<'gpu>,
+diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
+index 579f88e6fc05..5ef18f964552 100644
+--- a/drivers/gpu/nova-core/mm/bar_user.rs
++++ b/drivers/gpu/nova-core/mm/bar_user.rs
+@@ -211,7 +211,6 @@ pub(crate) fn region(&self) -> &VramRegion<'reg> {
+     }
+ }
+ 
+-#[expect(dead_code)]
+ impl<'res, 'reg> BarMapping<'res, 'reg> {
+     /// Maps `region`, which must start and end on a page boundary.
+     pub(crate) fn new(
+diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/vram.rs
+index b1262d3340c9..45b3b323cc62 100644
+--- a/drivers/gpu/nova-core/mm/vram.rs
++++ b/drivers/gpu/nova-core/mm/vram.rs
+@@ -116,7 +116,6 @@ pub(crate) struct VramRegion<'a> {
+     range: Range<u64>,
+ }
+ 
+-#[expect(dead_code)]
+ impl VramRegion<'_> {
+     /// Returns the range covered by this region.
+     pub(crate) const fn range(&self) -> &Range<u64> {
+diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/nova_core.rs
+index 84f777844592..418571724543 100644
+--- a/drivers/gpu/nova-core/nova_core.rs
++++ b/drivers/gpu/nova-core/nova_core.rs
+@@ -34,6 +34,12 @@
+ 
+ use debugfs::DebugfsData;
+ 
++#[cfg(CONFIG_PCI_IOV)]
++pub use vgpu::vgpu_api::{
++    NovaCoreVfApi,
++    VgpuTypeInfo, //
++};
++
+ pub(crate) const MODULE_NAME: &core::ffi::CStr = <LocalModule as kernel::ModuleMetadata>::NAME;
+ 
+ /// Pointer to the [`DebugfsData`] of the module.
+diff --git a/drivers/gpu/nova-core/vgpu.rs b/drivers/gpu/nova-core/vgpu.rs
+index 0e1dd78743a9..2d0a6d2c5e65 100644
+--- a/drivers/gpu/nova-core/vgpu.rs
++++ b/drivers/gpu/nova-core/vgpu.rs
+@@ -42,6 +42,8 @@
+ mod hal;
+ mod instance;
+ mod scrubber;
++#[cfg_attr(not(CONFIG_PCI_IOV), expect(dead_code, unreachable_pub))]
++pub(crate) mod vgpu_api;
+ mod vram;
+ 
+ bitfield! {
+diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-core/vgpu/commands.rs
+index 9ba6bc8e7ea8..a1a2ab137980 100644
+--- a/drivers/gpu/nova-core/vgpu/commands.rs
++++ b/drivers/gpu/nova-core/vgpu/commands.rs
+@@ -63,7 +63,6 @@
+ /// Query the vGPU type assigned to a VF by its DBDF.
+ pub(super) struct QueryAssignedVfVgpuType(Dbdf);
+ 
+-#[expect(dead_code)]
+ impl QueryAssignedVfVgpuType {
+     pub(super) fn new(dbdf: Dbdf) -> Self {
+         Self(dbdf)
+@@ -99,7 +98,6 @@ fn read(payload: &mut MessagePayload<'_>) -> Result<Self, Self::InitError> {
+ /// Query and decode the firmware properties of one vGPU type.
+ pub(super) struct QueryVgpuProperties(u32);
+ 
+-#[expect(dead_code)]
+ impl QueryVgpuProperties {
+     pub(super) fn new(type_id: u32) -> Self {
+         Self(type_id)
+@@ -264,6 +262,14 @@ pub(super) fn set_plugin_bme(
+     rpc.rpc_call_nvkv(dev, RpcMessage::UpdateBmeState, &bme)
+ }
+ 
++/// Reset an active GSP plugin.
++pub(super) fn reset_plugin(
++    dev: &device::Device<device::Bound>,
++    rpc: &mut PluginRpc<'_, '_>,
++) -> Result {
++    rpc.rpc_call(dev, RpcMessage::Reset, &[])
++}
++
+ impl CommandToGsp for AllocCeutilsRequest {
+     const COMMAND: GmcCommandId = GmcCommandId::VgpuMgrAllocGspCeutils;
+     type Command = Self;
+diff --git a/drivers/gpu/nova-core/vgpu/fw/commands.rs b/drivers/gpu/nova-core/vgpu/fw/commands.rs
+index 9164e28123f6..65e87e17a984 100644
+--- a/drivers/gpu/nova-core/vgpu/fw/commands.rs
++++ b/drivers/gpu/nova-core/vgpu/fw/commands.rs
+@@ -37,6 +37,7 @@
+ pub(crate) enum RpcMessage {
+     VersionNegotiation = bindings::MESSAGE_NV_VGPU_CPU_RPC_MSG_VERSION_NEGOTIATION,
+     SetupConfigParamsAndInit = bindings::MESSAGE_NV_VGPU_CPU_RPC_MSG_SETUP_CONFIG_PARAMS_AND_INIT,
++    Reset = bindings::MESSAGE_NV_VGPU_CPU_RPC_MSG_RESET,
+     UpdateBmeState = bindings::MESSAGE_NV_VGPU_CPU_RPC_MSG_UPDATE_BME_STATE,
+ }
+ 
+diff --git a/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs b/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
+index 70e09450f784..5ee1f01287f8 100644
+--- a/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
++++ b/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
+@@ -81,7 +81,6 @@ struct CommBuffer {
+ static_assert!(size_of::<RawResponseRegion>() == cv!(fw::VGPU_CPU_GSP_RESPONSE_BUFF_REGION_SIZE));
+ 
+ /// Physical VRAM regions containing the vGPU plugin logs.
+-#[expect(dead_code)]
+ pub(super) struct PluginLogRegions<'pool> {
+     pub(super) init: VramRegion<'pool>,
+     pub(super) vgpu: VramRegion<'pool>,
+@@ -112,7 +111,6 @@ pub(super) struct CommBufferRegion<'pool, 'res> {
+     map: CommMapping<'res, 'pool>,
+ }
+ 
+-#[expect(dead_code)]
+ impl<'pool, 'res> CommBufferRegion<'pool, 'res> {
+     /// Map the communication portion of a plugin management heap.
+     pub(super) fn new(
+diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-core/vgpu/instance.rs
+index 986beac40964..0750763b055a 100644
+--- a/drivers/gpu/nova-core/vgpu/instance.rs
++++ b/drivers/gpu/nova-core/vgpu/instance.rs
+@@ -33,6 +33,7 @@
+     commands::{
+         free_ceutils,
+         negotiate_plugin_version,
++        reset_plugin,
+         send_bootload,
+         send_cleanup,
+         send_plugin_config,
+@@ -56,6 +57,7 @@
+         VgpuVramSlotPool, //
+     },
+     Dbdf,
++    VgpuManager,
+     VgpuManagerInner, //
+ };
+ 
+@@ -112,7 +114,6 @@ fn wait_plugin_ready(dev: &device::Device, comm: &CommBufferRegion<'_, '_>) -> R
+ 
+ impl Gfid {
+     /// Validates an external GFID for a device supporting `total_vfs` VFs.
+-    #[expect(dead_code)]
+     pub(super) fn new(gfid: u32, total_vfs: NonZero<u16>) -> Result<Self> {
+         let gfid = u16::try_from(gfid).map_err(|_| EINVAL)?;
+         let gfid = NonZero::new(gfid).ok_or(EINVAL)?;
+@@ -160,6 +161,7 @@ struct VgpuInstance<'block, 'res> {
+     vram_slot: VgpuVramSlot<'block>,
+     chids: ChannelIdReservation<'res>,
+     ceutils: Option<CeUtils>,
++    active: bool,
+     needs_teardown: bool,
+     /// An uncertain or failed operation retains resources until device removal.
+     failure: Option<Error>,
+@@ -202,6 +204,7 @@ fn activate(&mut self, vgpu: &VgpuManagerInner<'res>) -> Result {
+         self.configure_plugin(dev)?;
+         set_plugin_bme(dev, &mut self.plugin_rpc, true)?;
+ 
++        self.active = true;
+         Ok(())
+     }
+ 
+@@ -301,6 +304,7 @@ fn shutdown(&mut self, dev: &device::Device, cmdq: &Cmdq<'_>) -> Result {
+             send_shutdown(dev, cmdq, self.gfid)?;
+             dev_dbg!(dev, "shutdown: gfid={} stopped\n", self.gfid.get());
+         }
++        self.active = false;
+         Ok(())
+     }
+ }
+@@ -313,7 +317,6 @@ pub(super) struct InstanceInfo {
+     vm_pid: u32,
+ }
+ 
+-#[expect(dead_code)]
+ impl InstanceInfo {
+     pub(super) fn new(gfid: Gfid, dbdf: Dbdf, properties: &VgpuProperties, vm_pid: u32) -> Self {
+         Self {
+@@ -353,7 +356,6 @@ fn new(mm: &GpuMm<'_>, layout: VgpuVramLayout) -> impl PinInit<Self, Error> {
+     }
+ }
+ 
+-#[expect(dead_code)]
+ impl<'a> VgpuInstances<'a> {
+     pub(super) const fn new() -> Self {
+         Self { pool: None }
+@@ -402,6 +404,14 @@ fn destroy_instance(&mut self, vgpu: &VgpuManagerInner<'a>, gfid: Gfid) -> Resul
+             .with_project(|this| this.registry.destroy_instance(vgpu, gfid))
+     }
+ 
++    fn reset_instance(&mut self, vgpu: &VgpuManagerInner<'a>, gfid: Gfid) -> Result {
++        self.pool
++            .as_mut()
++            .ok_or(ENOENT)?
++            .as_mut()
++            .with_project(|this| this.registry.reset_instance(vgpu, gfid))
++    }
++
+     pub(super) fn release_all(&mut self, vgpu: &VgpuManagerInner<'a>) {
+         if let Some(pool) = self.pool.as_mut() {
+             pool.as_mut()
+@@ -481,6 +491,7 @@ fn allocate_instance(
+             vram_slot,
+             chids,
+             ceutils: None,
++            active: false,
+             needs_teardown: false,
+             failure: None,
+         })
+@@ -554,11 +565,60 @@ fn create_instance(&mut self, vgpu: &VgpuManagerInner<'res>, info: InstanceInfo)
+ 
+         result
+     }
++
++    fn reset_instance(&mut self, vgpu: &VgpuManagerInner<'res>, gfid: Gfid) -> Result {
++        let instance = self
++            .instances
++            .iter_mut()
++            .find(|instance| instance.gfid == gfid)
++            .ok_or(ENOENT)?;
++        if instance.failure.is_some() || !instance.active {
++            return Err(EBUSY);
++        }
++
++        let result = (|| {
++            reset_plugin(vgpu.dev, &mut instance.plugin_rpc)?;
++            instance.ceutils.as_ref().ok_or(EINVAL)?.scrub_guest_fb(
++                vgpu.dev,
++                vgpu.cmdq,
++                vgpu.bar_user,
++                vgpu.mm,
++                &instance.vram_slot.fbmem,
++            )
++        })();
++        if let Err(error) = result {
++            instance.failure = Some(error);
++            instance.active = false;
++        }
++        result
++    }
++}
++
++impl VgpuManager<'_> {
++    /// Allocate, register, and activate a vGPU instance.
++    pub(super) fn create_instance(&self, info: InstanceInfo) -> Result {
++        self.with_inner(|inner| inner.create_instance(info))
++    }
++
++    pub(super) fn close_instance(&self, gfid: Gfid) -> Result {
++        self.with_inner(|inner| inner.close_instance(gfid))
++    }
++
++    pub(super) fn reset_instance(&self, gfid: Gfid) -> Result {
++        self.with_inner(|inner| inner.reset_instance(gfid))
++    }
+ }
+ 
+ impl VgpuManagerInner<'_> {
+-    #[expect(dead_code)]
+     fn create_instance(&self, info: InstanceInfo) -> Result {
+         self.instances.lock().create_instance(self, info)
+     }
++
++    fn close_instance(&self, gfid: Gfid) -> Result {
++        self.instances.lock().destroy_instance(self, gfid)
++    }
++
++    fn reset_instance(&self, gfid: Gfid) -> Result {
++        self.instances.lock().reset_instance(self, gfid)
++    }
+ }
+diff --git a/drivers/gpu/nova-core/vgpu/vgpu_api.rs b/drivers/gpu/nova-core/vgpu/vgpu_api.rs
+new file mode 100644
+index 000000000000..af88407178fa
+--- /dev/null
++++ b/drivers/gpu/nova-core/vgpu/vgpu_api.rs
+@@ -0,0 +1,153 @@
++// SPDX-License-Identifier: GPL-2.0
++// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++
++//! PF-owned lifecycle operations for Nova VF drivers.
++
++use core::num::NonZero;
++
++use kernel::{
++    device,
++    pci,
++    prelude::*, //
++};
++
++use crate::{
++    gpu::Gpu,
++    gsp::cmdq::Cmdq,
++    vgpu::{
++        commands::QueryVgpuProperties,
++        fw::commands::VgpuProperties,
++        instance::{
++            Gfid,
++            InstanceInfo, //
++        },
++    },
++};
++
++use super::{
++    commands::QueryAssignedVfVgpuType,
++    Dbdf,
++    VgpuManager, //
++};
++
++/// Guest PCI properties of an activated vGPU instance.
++pub struct VgpuTypeInfo {
++    /// PCI device ID to present to the guest.
++    pub pci_dev_id: u32,
++    /// PCI subsystem ID to present to the guest.
++    pub pci_subsys_id: u32,
++    /// BAR1 aperture size in MiB.
++    pub bar1_length: u64,
++}
++
++impl From<&VgpuProperties> for VgpuTypeInfo {
++    fn from(vgpu_properties: &VgpuProperties) -> Self {
++        Self {
++            pci_dev_id: vgpu_properties.dev_id,
++            pci_subsys_id: vgpu_properties.subsystem_id,
++            bar1_length: vgpu_properties.bar1_length,
++        }
++    }
++}
++
++/// PF-owned operations available while a VF driver is bound.
++pub struct NovaCoreVfApi<'gpu> {
++    pdev: &'gpu pci::Device<device::Bound>,
++    cmdq: &'gpu Cmdq<'gpu>,
++    vgpu: Option<&'gpu VgpuManager<'gpu>>,
++    total_vfs: Option<NonZero<u16>>,
++}
++
++impl<'gpu> NovaCoreVfApi<'gpu> {
++    #[expect(dead_code)]
++    pub(crate) fn new(gpu: &'gpu Gpu<'gpu>, pdev: &'gpu pci::Device<device::Bound>) -> Self {
++        Self {
++            pdev,
++            cmdq: gpu.cmdq(),
++            vgpu: gpu.vgpu_manager(),
++            total_vfs: gpu.vgpu_total_vfs(),
++        }
++    }
++
++    /// Returns whether the PF booted with vGPU support enabled.
++    pub fn is_available(&self) -> bool {
++        self.vgpu.is_some()
++    }
++
++    fn gfid(&self, gfid: u32) -> Result<Gfid> {
++        let total_vfs = self.total_vfs.ok_or(ENODEV)?;
++        Gfid::new(gfid, total_vfs)
++    }
++}
++
++impl NovaCoreVfApi<'_> {
++    /// Creates and boots an instance for a one-based VF ID.
++    ///
++    /// `sbdf` encodes the VF address as `(segment << 16) | (bus << 8) | devfn`.
++    /// `vm_pid` identifies the VM process's thread group. This call may sleep.
++    pub fn open_instance(&self, gfid: u32, sbdf: u32, vm_pid: u32) -> Result<VgpuTypeInfo> {
++        let dev = self.pdev.as_ref();
++        let gfid = self.gfid(gfid)?;
++        let dbdf = Dbdf::from_raw(sbdf);
++
++        dev_dbg!(
++            dev,
++            "vgpu_open: gfid={} sbdf={:#x}\n",
++            gfid.get(),
++            dbdf.into_raw()
++        );
++
++        let cmdq = self.cmdq;
++        let vgpu = self.vgpu.ok_or(ENODEV)?;
++
++        let type_id = QueryAssignedVfVgpuType::new(dbdf).send(cmdq)?;
++        dev_dbg!(
++            dev,
++            "vgpu_open: gfid={} assigned type_id={}\n",
++            gfid.get(),
++            type_id
++        );
++
++        let vgpu_properties = QueryVgpuProperties::new(type_id).send(cmdq)?;
++        dev_dbg!(
++            dev,
++            "vgpu_open: gfid={} vgpu_type={} fb_length={:#x}\n",
++            gfid.get(),
++            vgpu_properties.type_id,
++            vgpu_properties.fb_length
++        );
++
++        vgpu.create_instance(InstanceInfo::new(gfid, dbdf, &vgpu_properties, vm_pid))?;
++
++        Ok(VgpuTypeInfo::from(&*vgpu_properties))
++    }
++
++    /// Tears down an instance, retaining resources if firmware cleanup fails.
++    ///
++    /// This call may sleep.
++    pub fn close_instance(&self, gfid: u32) -> Result {
++        let dev = self.pdev.as_ref();
++        let gfid = self.gfid(gfid)?;
++
++        dev_dbg!(dev, "vgpu_close: gfid={}\n", gfid.get());
++
++        let result = self.vgpu.ok_or(ENODEV)?.close_instance(gfid);
++        if let Err(error) = result {
++            dev_err!(dev, "vgpu_close: gfid={} failed: {:?}\n", gfid.get(), error);
++        }
++        result
++    }
++
++    /// Resets an instance and scrubs its guest VRAM. This call may sleep.
++    pub fn reset_instance(&self, gfid: u32) -> Result {
++        let dev = self.pdev.as_ref();
++        let gfid = self.gfid(gfid)?;
++
++        dev_dbg!(dev, "vgpu_reset: gfid={}\n", gfid.get());
++
++        self.vgpu.ok_or(ENODEV)?.reset_instance(gfid)?;
++
++        dev_dbg!(dev, "vgpu_reset: gfid={} done\n", gfid.get());
++        Ok(())
++    }
++}
+diff --git a/drivers/gpu/nova-core/vgpu/vram.rs b/drivers/gpu/nova-core/vgpu/vram.rs
+index 7cffcb8eac19..842238563c00 100644
+--- a/drivers/gpu/nova-core/vgpu/vram.rs
++++ b/drivers/gpu/nova-core/vgpu/vram.rs
+@@ -35,7 +35,6 @@ pub(super) struct VgpuVramLayout {
+     fb_align: u64,
+ }
+ 
+-#[expect(dead_code)]
+ impl VgpuVramLayout {
+     pub(super) fn new(
+         type_id: u32,
