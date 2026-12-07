@@ -1,119 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643618;
-	b=Wb2TQOVryk8Z96VgDqKC8tK4Xh6kPIizzmOs+hoMCNk2CqMaKnYj6l0240oxxuXwXufu
-	 eJpvtRCE63fCau6lzLVZirmG0VWJHB3UindccdUq0KjPJKrS41xs9R/TDnNZE7iNknAzD
-	 c04uDLqF0dN2Evo1+7GSBVNE271mHdqJwklVJN+n2DXkFr014hkjO4QR8e5RLuLuSB9M1
-	 HTMOd2sDxEinyad1FkMokqqTAaIl7I8H8cBkv45StECXZljRF4PcyI6zPeNx0nxfz1XcP
-	 0yzhLB5wrJCMSnqy3YjUWbSUzYz+BA1Pn4bHKhAr6qToBTkpmH1i/i6iZEj2HY0GZbg==
+	t=1796643621;
+	b=0ia2Pmw0Z5f3+O4YvLX1oHqMqGQr0AXrdZzVIejZAa8hhGtUiMCT8ONtrHebS9q23mqT
+	 19vFfDT88XM6CPcEKZY9a3a82nc+3SdGsFL8QdZjUHwyICOJKXB+AQf10MGfe3K6WdwHw
+	 XI6M+husv8AdmsSUxszLcdHktL3USyDMTrIJYhQd9tTSuqFQiQijAHcZKfFEtnrfSpXDq
+	 XHga55oolGPukv7L0/s0MQcwCOTTfI20BXdcqjuqw42Tk0Ys4qY+rdDiB/kW0rEUMuqHu
+	 Rwi/g2sFtdYYfM1DaSx66qX7NpHr2xfbNdtzH1gdzFhI/VJ/UPB8DU4TF83XNRi+Y9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643618;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zqe82R11yQMRH888cs2+dvvz+kiVwQJDMwiAVCgqnIM=;
-	b=15FURT9fA+nT++Wa1GIBzhhhL3XBPVBfm1YGfRUBTkY06OI4/6FQwpLYJHkBR0O0nvfu
-	 D9wg85XXfEs9Nu14MCC1aWxfn63fpEHAukB4MyCJG93+T3rx+aw31oUO+fSYkRm6zRUxV
-	 RzhTB071AJR63BuJSQgQ4tVbLGyOYHKSL90TcqSt4yz2dYvjwdly55OwOyiia1wWDZKC8
-	 ZTrmOhJA1JrCXiU3qZOuH1n66grUSav+FG4rN6ecEZUQoUqbRmn2rdAYuw/duS5eSnrJ9
-	 1hg764sbfCe9YDZ9kRq6vucb9RfqTuOcV5V/2I7rIIwkGc77eRMy/E21OJS5SDI+DpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643621;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=gujBtG5arjAprllHraKPEWQy6QVU9PHy3SdOvprYnhQ=;
+	b=acKi6QDQRRIkZZG32KYhZtX5K0tJBs/RkI1CtDLC8RSUU3rn6/Qqwu2aCNS3reXkijAA
+	 yOmAj1V7IvDQ8dh5nCous4iEJOGinUkLMAC8MT9LYsCNnQyCplvN57Q28yruj9styTUc/
+	 D0VxKKbAlmGIPOQr7+CCoq6gKqKHIoo1W4OdgRRJA74iCfM/HiVZJi8lZJaoaYg/AUW9n
+	 dLB4ckERWo2q05Cw5FjeD1OQNn3likiVTsMR5UnUK6B9YlTPkMJOGySHn7ZnossPM9yUT
+	 TQUjw6qkyt4c25/u9xnMYVZJi0TT3M2yiNaWz2k+nHpAsNtMl8Gm5QkaEGj+RBGlVgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQfNFka+;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQfEf1qL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44ACC60A2609
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:40:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44ACC60A2609
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FAD606A69D;
+	Mon,  7 Dec 2026 11:40:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQfNFka+
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so1462225a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:40:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796643617; x=1797248417; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Zqe82R11yQMRH888cs2+dvvz+kiVwQJDMwiAVCgqnIM=;
-        b=VQfNFka+SeLvRZ0YWik33A+V48u+RUkVpZozFcT2L3LolDXdCPOiTK3/wQx2P87U2V
-         PsXBhkYPwUnRFdgfJIjQtdkKxImn68MDvZw7Ia9j+ZgjHd3phoGdegmc1YLHAUTfsgnz
-         hfJ0X/H8WOtJ/Mz5XqqwjDTD9225k8IvapzwXfbNipn6BgW8A3OZCrBUWUuEyVys9W6a
-         G5gwozysdqKTmX1ueL1SzXIyJUmSivNa1P6lvPfTg26FQKYhdaeSCT2gRWilYhzFe1C9
-         ONYevE4dZWtlju7pPGJHRxDuvCxWjYqvdNnNooVIZFZFR5JvcYHO6gsHxLNHSUVhi6tg
-         6zxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796643617; x=1797248417;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zqe82R11yQMRH888cs2+dvvz+kiVwQJDMwiAVCgqnIM=;
-        b=rCzz3X9kYxS67d8kaLUs9c/6ZkJbt72Q/NCHveTUQAxaLQEC1KMnAVkUYvZTbaEirf
-         z2Jh3a0Kc+4koJUDDglCthj70o+Jq/HaVVTTUyQKnAs67f4dmQsiOt10gASH1gE+iqRu
-         OozYdIgtDkji4g21hGLW7+haNJ8h4eFDqLg9kIqVKxTscraG9J6bBMur5MtI+7tvZmtg
-         +8GNNIVGNcoF8kZmfd7GExaFdO8kH+Jvq9NcK0yO+m5HBOk6bdrhr6viMvP9BWvJZbrz
-         XLMzH5N4QtdHrP1tW5xsibzv72FkBv5NuIhRPLqy3848N13h7MuQmfPVIWzdE36EQ1f2
-         KTVA==
-X-Forwarded-Encrypted: i=1; AL+hErE+8cnaBPeMYhqorcD3AZz0StNwxxez2I6KcsejxQq1C9xbMcy2ytU65icRCEXo25zDQUXv3yhWHoxw/ps=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSUX3Aj+5l/yzFrV4Qw2cReyVQ9b6D+VIdYT9aVOBmPbzCQEFy
-	X2cuycgr/VDvkpz8vOAmrp/ggtALF4eymFuywxWAT1CviLKVfcMbqTQY
-X-Gm-Gg: AZFdTZcx7lR8UmpLLXHMSDrUWZp8mRvaCJ7WHiLGGkWWbFhsQEt/m4J9A2bdGjnSAL/
-	X8H7FZ7LcASXkDYx9xfRMdNXHkdqISTLMOOo77+RLY+S5Nn+uLn9wbSr4y4KYP5B2b7OWExPzqI
-	1/Ut2iIkScirH9oB0CaOgW++RBbklMAFQRcVol0AuTLPuvUscU7gQ0Wtk7yPUh9B4P4ZVCDC9eW
-	qj25H4g9/gw7lHgF9Rz7UA3iht8Ym0Z9yMQkvlDADlJN78PFMNZq0c42ksDcqdOuhBNPcTK37kg
-	AyDGagDhpQqpYuB/FlDMeF9RiL2g02O/UmeLlZ+0FMrUWZXZixEbSgb3wMJtpOzobzS2z6hTsis
-	KngMzCmvfyUbEeHnVkiUXaDBWr1d6dE9pstxnG/dZUdZVIpin72xeGwOfAWkBMBVedXuUZ13A/b
-	5dRw5FcUqP9P/cj63JepHZZy+fzxtIwMX7R9jJ/erAz+b/6eRR14J71dLmyWMJHrOeCwQFvrsjc
-	Fa9v8+RbFWuxWwXEZrUsv5JwfJ+TyN4bKeFXfx5JWZ9U+FU4AO/2SJW3TbTMMiF4NJAgQFJNlxI
-	zq9XFf/rM0vJGBqMdeCHlnIcw345gqk3hs754PpIPaqY04Ujme/0m+y5CPiw82oB0mwAhgBYpL8
-	U2AastcNZMd2W1OlSdTPvQTXQcyEXDdfqcdtqyoD2Iwxk
-X-Received: by 2002:a17:90b:4ac5:b0:3b1:b66a:c05 with SMTP id 98e67ed59e1d1-3b5e0623a77mr8346162a91.14.1796643617490;
-        Mon, 07 Dec 2026 03:40:17 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm17178836a91.0.2026.12.07.03.40.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:40:17 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Oder Chiou <oder_chiou@realtek.com>,
-	Shengjiu Wang <shengjiu.wang@nxp.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Support Opensource <support.opensource@diasemi.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	u.kleine-koenig@baylibre.com,
-	Arnd Bergmann <arnd@arndb.de>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
-	amade@asmblr.net,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Chancel Liu <chancel.liu@nxp.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	Tristan Madani <tristan@talencesecurity.com>,
-	patches@opensource.cirrus.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 3/5] ASoC: codecs: cx2072x: Use devm_pm_runtime_enable()
-Date: Mon,  7 Dec 2026 18:39:24 +0700
-Message-ID: <20261207113926.491450-4-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207113926.491450-1-phucduc.bui@gmail.com>
-References: <20261207113926.491450-1-phucduc.bui@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQfEf1qL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12E241F0093B;
+	Mon,  7 Dec 2026 11:40:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796643621;
+	bh=gujBtG5arjAprllHraKPEWQy6QVU9PHy3SdOvprYnhQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EQfEf1qLDCOVpHqIrLcHwj8yIGHOaELO5j5qfOVwXub+d5rOkIfTRpdLRwnfOjOin
+	 yTs9UlV6jPOxfldwpQYHNzsN5rSZDX1+gBpaZ4hsmJk2Cj514A4FPhN83LrxJsEoif
+	 /d5Kx0eXz9q1uvwdt85cBpfUMi3yk9IbExXNE+g91fz/FjCxdZBo+3VxlrMJzX95th
+	 +vD2JDj+1smLqxQbPkW3gGGrD2yYNk7A4XR6ra/OgUJkbJnZ31EqxWB14T/G+dDRcC
+	 8Vm0I6QAVNOTNujril03W2LSyAAhDzq7YoxcsMtevto6JVSkprL8BhzISayS6dheKK
+	 6ArdosGm320fw==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 15/30] MIPS: SGI-IP27: recognize the PXBow crossbar
+Date: Mon,  7 Dec 2026 12:39:29 +0100
+Message-ID: <bfb8316df9ddd59158149673e404790a8fd1b402.1796598827.git.kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
+References: <cover.1796598827.git.kaloz@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,59 +60,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+A Tezro's crossbar is a PXBow, widget part number 0xd100. Without
+recognizing it, xtalk_probe_node() logs the widget as unknown and never
+calls xbow_probe(), leaving every IO widget behind it unenumerated.
 
-Use devm_pm_runtime_enable() instead of pm_runtime_enable() and drop the
-now-redundant cx2072x_i2c_remove() callback. Also enable runtime PM
-before registering the ASoC component.
-
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- sound/soc/codecs/cx2072x.c | 22 +++++++---------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+ arch/mips/include/asm/xtalk/xwidget.h | 7 +++++++
+ arch/mips/sgi-ip27/ip27-xtalk.c       | 2 ++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/sound/soc/codecs/cx2072x.c b/sound/soc/codecs/cx2072x.c
-index ee6abe6eddca..0ad205dbcce4 100644
---- a/sound/soc/codecs/cx2072x.c
-+++ b/sound/soc/codecs/cx2072x.c
-@@ -1672,22 +1672,15 @@ static int cx2072x_i2c_probe(struct i2c_client *i2c)
+diff --git a/arch/mips/include/asm/xtalk/xwidget.h b/arch/mips/include/asm/xtalk/xwidget.h
+index 6dae5d9628f7..8a0b8458deb3 100644
+--- a/arch/mips/include/asm/xtalk/xwidget.h
++++ b/arch/mips/include/asm/xtalk/xwidget.h
+@@ -109,6 +109,7 @@
+ #define WIDGET_BDRCK_PART_NUM	0xc110
+ #define WIDGET_TPU_PART_NUM	0xc202
+ #define WIDGET_XXBOW_PART_NUM	0xd000
++#define WIDGET_PXBOW_PART_NUM	0xd100
+ #define WIDGET_XBRDG_PART_NUM	0xd002
+ #define WIDGET_NULL_PART_NUM	-1
  
- 	dev_info(cx2072x->dev, "codec version: %08x,%08x\n", ven_id, rev_id);
- 
--	ret = devm_snd_soc_register_component(cx2072x->dev,
--					      &soc_codec_driver_cx2072x,
--					      soc_codec_cx2072x_dai,
--					      ARRAY_SIZE(soc_codec_cx2072x_dai));
--	if (ret < 0)
--		return ret;
--
- 	pm_runtime_use_autosuspend(cx2072x->dev);
--	pm_runtime_enable(cx2072x->dev);
-+	ret = devm_pm_runtime_enable(cx2072x->dev);
-+	if (ret)
-+		return ret;
- 
--	return 0;
--}
--
--static void cx2072x_i2c_remove(struct i2c_client *i2c)
--{
--	pm_runtime_disable(&i2c->dev);
-+	return devm_snd_soc_register_component(cx2072x->dev,
-+					       &soc_codec_driver_cx2072x,
-+					       soc_codec_cx2072x_dai,
-+					       ARRAY_SIZE(soc_codec_cx2072x_dai));
- }
- 
- static const struct i2c_device_id cx2072x_i2c_id[] = {
-@@ -1717,7 +1710,6 @@ static struct i2c_driver cx2072x_i2c_driver = {
- 		.pm = pm_ptr(&cx2072x_runtime_pm),
+@@ -183,6 +184,12 @@ static const struct widget_ident __initconst widget_idents[] = {
+ 		"xxbow",
+ 		{NULL, "1.0", "2.0", NULL},
  	},
- 	.probe = cx2072x_i2c_probe,
--	.remove = cx2072x_i2c_remove,
- 	.id_table = cx2072x_i2c_id,
- };
++	{
++		WIDGET_XXBOW_MFGR_NUM,
++		WIDGET_PXBOW_PART_NUM,
++		"pxbow",
++		{NULL, "1.0", NULL},
++	},
+ 	{
+ 		WIDGET_XBRDG_MFGR_NUM,
+ 		WIDGET_XBRDG_PART_NUM,
+diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
+index 13e83f2d85d8..91fab16edc94 100644
+--- a/arch/mips/sgi-ip27/ip27-xtalk.c
++++ b/arch/mips/sgi-ip27/ip27-xtalk.c
+@@ -21,6 +21,7 @@
  
+ #define XBOW_WIDGET_PART_NUM	0x0
+ #define XXBOW_WIDGET_PART_NUM	0xd000	/* Xbow in Xbridge */
++#define PXBOW_WIDGET_PART_NUM	0xd100	/* PXbow */
+ #define BASE_XBOW_PORT		8     /* Lowest external port */
+ 
+ enum xtalk_bridge_type {
+@@ -248,6 +249,7 @@ static void xtalk_probe_node(nasid_t nasid)
+ 		break;
+ 	case XBOW_WIDGET_PART_NUM:
+ 	case XXBOW_WIDGET_PART_NUM:
++	case PXBOW_WIDGET_PART_NUM:
+ 		pr_info("xtalk:n%d/0 xbow widget\n", nasid);
+ 		xbow_probe(nasid);
+ 		break;
 -- 
-2.43.0
+2.47.3
 
