@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618004;
-	b=KZ357D4TGzrV0jQWwpCN3Kt/jXoK3QldFz1+fEQsmCZO3xHaqgJmlKKTmFhQNpPO+w5K
-	 XhgCZDtHqyU1AVjSTyRZVxrrUrGxOQGouFcwimH3edtH96fGNiTwOYvD3deOtB3htep8U
-	 OApMbLYT2GdDDSAfdQxvUv70qZun/kPscAOlTrDag8dstTe7m4XRl1Nwc3mLMJQQOfUBB
-	 VSIgBCUsCIMBt+NnoaQ9H+OrRWSF2bkHy2eM94Bhvoo3dVerI+gt1sZ1qU7om6baumA3v
-	 Uc21qaN0twjEkZdcvfYGBsLwqA6Pe5TZVSVpQ3H24N0IndBa6tkSzE1Qw7cTFnE77sg==
+	t=1796618001;
+	b=lniOTNJcSJ4naxFjqYYdUNjN4R42ndHIgpSvoCJz0mo9y57NHMhcCydsO2iSeVRdS8O+
+	 //zhc2cs3VtLNOqf822GwQbh/dpA7q5UtMhlCKH6JhbkNVed/x65EhPrVzxCdt5u4uzHF
+	 J7+ZakAkAgIUYMXi0v9RpawIQPlRCifL5F3DMhQzAr7Ea/BnKROtfDygLfutrFp8rx9Hj
+	 /sJca4FdQCjKYgvMJwgsfpg6v/8AfI3f4wGVxQitpF6jF/fBRSbjL2qPa8GOKZ3INiRPR
+	 wXdePZBI3GGkVUSzImfm6nb0TmjAxC6+LdK4u26wrM4AZc/dhW3HcdoJfD3eO1RhR/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618004;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=4ROxYPXqWXcqj+/7ssP9Qioi0YLYKaqyqy4tj8H3aks=;
-	b=p34obpRAJq6Ys3E22Tpbkra+v4vuFq2t88FXtJA14GuWlA+oC3Wc4Fu9SKo0IeU7ts9Q
-	 ksM+QQ28nmCyY3s08kQnZvDR3XpSN6ETCbOfw05yUK2XaCKu4Z/4T66l7j0DChpOC/qPQ
-	 4ZJHNLSmb7SEmvpgXT5h2hFZsD+rw2nOUzX/ixVDgWzaVpSZ66uS4W3sFiwqR5utnaTj8
-	 LcOiFHccsTlHa5hCScP9NgVuXX2TWqsntO5pPSyrx7Lg+swwFKm69czMmz8ULiKf1lEBO
-	 c+n8ZFSS9mEyhQFnNmSyjqB9/4xB/Ie3bRhHRdkaynVrCC3sXKaly9NkyeOhG9fnOgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618001;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=ORIKpaKp2LyRTbQkvU5za7cT0bw63GpCJoaxtdq3dBY=;
+	b=WsQtnquBnMQwlWxhofc5LimfTUw4kqGo6mDTuaKRIIF7lVw9iGXtwRG1MjfOMdnP+jE9
+	 l85KsxJ6RF/Kd9hj0vFuASfUsFIXvbSkPSKgd7GW5LqAHbH527EfI5wgixgCD57GSarjo
+	 THP2vrYujt6UpQrKUOly/UAsQwphRQoU6ly7IFTvMqzdW94AMNIDC9f1fxonge66f6Sr+
+	 S0Fgm4jbljieYu9sLJxMBmTAzQz5ezDXaN2tsH0zXUH7uBb5sma4ldnp7ABQy0usV9OYO
+	 k3mApVy1oHAASnWMuV02fLZOZld00eWUchbLikgkPpA4cKNpOHI4dQmq+CuLs+oDXbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AEz0Dmoh;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB8B606A684
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:33:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABB8B606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=VTHDhifV;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE666606A339;
+	Mon,  7 Dec 2026 04:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE666606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AEz0Dmoh
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cbf700ddccso1750368b6e.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:33:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618003; x=1797222803; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4ROxYPXqWXcqj+/7ssP9Qioi0YLYKaqyqy4tj8H3aks=;
-        b=AEz0Dmohs1QTIKnzi8dEpw+xDAY54rKrux5wnsHfbH3M4MjrZvJZCXCVbPcDB6ZhkZ
-         pacrRlaND0cNcjQHN5jSUcBUDmVrlhaOiw4bI513i+KEB3fWh3CHAxZlDhewIaOCvHJ1
-         +GEexysJM0UV+F+lFtCRFDUD7v43HzOxbZ/vveK2GH95lGzQRQBzDujjGvHFFy4YJnVk
-         dlrXy5tzTzz2qqrakGphNqS8dnMaoKWrlpHhnqe/ITQLhDFh56nedlstJZgWkyl0Gsab
-         yNtJpWP14vgWQI9pBcDu4OSPNVJDTHgwL+CibxtUpwom2FowJV8HHGn9cSePLow4Tx4J
-         0Z8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618003; x=1797222803;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4ROxYPXqWXcqj+/7ssP9Qioi0YLYKaqyqy4tj8H3aks=;
-        b=cdgQXnU+4udNcgQi/VzaWcdbDkdcdwXqWwV3DIwBEi06GuDPtWRUc8xBQFT/xxuF/l
-         kYUOLODqB8oO4hQHo5G0+cM9jZi+bHHh8KfvkvJ9nr6bSNSA3ZjzHcB902KWefiaafzl
-         dtTpjtv9AeMGesOSc/LLX8qS65Kg2T6znBQDSXrq7K/3nYbJJKenOhjlGI9qi7XBbyd8
-         TMYHhRYGxp4/w4kd8rjMWOvQCsh65vBW/9GnaTxV/kQTz5+QCwAJvoBhUjo9Gg1Vgw/Z
-         1heD1z6FHem0+NuqAYplg81QRFUKF8Y5tDdLiVn4uBRbA3FhZJ9aVVwgiYafVMpIbeRy
-         zOHg==
-X-Forwarded-Encrypted: i=1; AL+hErEwb7B7rMLWD7k0N4f7ZZRBectQF2fsl0y15v6TeyWTqAg+3rYXRUWJdiuXpsIpZuh1uWznTMwH3EIyAhU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Fss8lG6Mp/YhRxqvR2KTLFHA4/JNRn5TRdslEeYxz4nz/t3ad
-	rPFLR2MV9Csaf3gXoGodTps9DZ+IE1A3C8xr7ynLYptSeKrTSk4f7e9RSiNVo8gvvIninIyAEyo
-	kPlYu68WRjw==
-X-Received: from oixq6-n2.prod.google.com ([2002:a05:6809:246:20b0:567:ffa4:ced0])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:23ce:b0:55b:f88d:6e8b
- with SMTP id 5614622812f47-57f205d2b8emr8507447b6e.13.1796618002486; Sun, 06
- Dec 2026 20:33:22 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:32:45 -0800
-In-Reply-To: <20261207043316.1158103-1-irogers@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=VTHDhifV
+Received: from [10.95.64.55] (unknown [52.172.102.187])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 246C620B7178;
+	Sun,  6 Dec 2026 20:33:13 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 246C620B7178
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796617998;
+	bh=ORIKpaKp2LyRTbQkvU5za7cT0bw63GpCJoaxtdq3dBY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VTHDhifVZr4hXJyaFWL6Va4SuLDalPilVz07Lo+7vcBu4zrxzJ4zsadlQn/owyiM1
+	 5tRoEb/eahiWqkQ7HHDFmKkf6lPJfFvqfGEi0l/NpzcoOc4dlLRJRFaDGgN0/Lvj02
+	 9eCnguOKe9wnbdNOacnsa/T4ENYumgiZobhsTNR8=
+Message-ID: <762d0243-ec02-4049-96ca-27f0cc6fec8c@linux.microsoft.com>
+Date: Mon, 7 Dec 2026 10:03:11 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,169 +52,44 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207043316.1158103-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043316.1158103-3-irogers@google.com>
-Subject: [PATCH v4 02/32] perf script: Fix metrics computed from samples
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mshv_vtl: Add a per-CPU transition statistics ioctl
+To: vdso@mailbox.org
+Cc: hargar@linux.microsoft.com, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, mhklinux@outlook.com, muislam@microsoft.com,
+ ssengar@linux.microsoft.com, anbelski@linux.microsoft.com,
+ linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, corbet@lwn.net, decui@microsoft.com,
+ wei.liu@kernel.org, haiyangz@microsoft.com
+References: <20261203054302.3544702-1-namjain@linux.microsoft.com>
+ <580714666.62719.1796457238593@app.mailbox.org>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <580714666.62719.1796457238593@app.mailbox.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-perf script -F metric computes metrics from the sum of sample periods of
-the events, but the computed values were wrong and the output was
-garbled:
 
- - perf_stat_process_counter() replaces each count with its delta from
-   the previous raw count. As counts were left as deltas, the next sample
-   computed negative deltas for the counts of all CPUs and threads other
-   than the sample's. Restore the counts to the running totals after
-   processing.
 
- - Metrics for all events were displayed after every sample. Only display
-   the metrics associated with the sampled event.
+On 12/5/2026 1:23 PM, vdso@mailbox.org wrote:
+> Hi Naman,
+> 
+> I do remember num_vtl0_transitions was shared through a /proc-based interface
+> but maybe that part wasn't upstreamed. The new interface is above and beyond
+> that by any measure.
+> 
+> LGTM.
+> 
+> Signed-off-by: Roman Kisel <vdso@mailbox.org>
 
- - The new_line callback started a metric line that the next metric
-   started again. Each metric starts its own line, so make it a no-op.
+Hi Roman,
+Thanks for reviewing. Yes, there were couple of challenges in
+upstreaming that interface, so we had to move to this new approach.
 
- - The metric value was written to stdout rather than the event's output
-   file.
+Would you mind sharing your review on v3 please. I had to solve AI
+review comments on this one.
 
-For example, with whitespace reduced:
-
-  $ perf record -e '{cpu_core/instructions/,cpu_core/cycles/}:S' -a sleep 1
-  $ perf script -F comm,cpu,event,period,metric
-
-Before:
-
-  perf [001]  2206 cpu_core/cycles/:
-  perf [001] metric: 42972.00 tma_info_inst_mix_instructions
-  perf [001] metric: perf [001] metric: 1.20 tma_info_thread_cpi
-  perf [001] metric: perf [001] metric: 0.83 tma_info_thread_ipc
-  perf [001] metric: 51762.00 tma_info_thread_clks
-  perf [001]   804 cpu_core/instructions/:
-  perf [001] metric: 18446744073709549568.00 tma_info_inst_mix_instructions
-
-After:
-
-  perf [001]  2206 cpu_core/cycles/:
-  perf [001] metric: 67668.00 tma_info_thread_clks
-  perf [001]   804 cpu_core/instructions/:
-  perf [001] metric: 46758.00 tma_info_inst_mix_instructions
-  perf [001] metric:     1.45 tma_info_thread_cpi
-  perf [001] metric:     0.69 tma_info_thread_ipc
-
-Before, the cpu_core/cycles/ sample is followed by the metrics of both
-events, such as tma_info_inst_mix_instructions that only uses the
-instructions event, rather than just tma_info_thread_clks. The CPI and
-IPC lines repeat the "perf [001] metric:" prefix as script_new_line()
-started a line that script_print_metric() started again. The following
-cpu_core/instructions/ sample shows tma_info_inst_mix_instructions as
-18446744073709549568, a negative delta, as the counts of the other CPUs
-were left as deltas by the previous sample. The same deltas made the
-before tma_info_thread_clks value of 51762 too small.
-
-After, each sample is followed only by the metrics of the sampled event,
-one per line, and the metric values are computed from the running totals
-of the sample periods of all CPUs.
-
-Fixes: 4bd1bef8bba2 ("perf script: Allow computing 'perf stat' style metrics")
-Fixes: 3622990efaab ("perf script: Change metric format to use json metrics")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/builtin-script.c | 29 +++++++++++++----------------
- tools/perf/util/stat.c      |  2 +-
- tools/perf/util/stat.h      |  1 +
- 3 files changed, 15 insertions(+), 17 deletions(-)
-
-diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-index 88aaf9cfd132..81de08fd7eec 100644
---- a/tools/perf/builtin-script.c
-+++ b/tools/perf/builtin-script.c
-@@ -2340,18 +2340,14 @@ static void script_print_metric(struct perf_stat_config *config __maybe_unused,
- 	if (color)
- 		color_fprintf(mctx->fp, color, fmt, val);
- 	else
--		printf(fmt, val);
-+		fprintf(mctx->fp, fmt, val);
- 	fprintf(mctx->fp, " %s\n", unit);
- }
- 
- static void script_new_line(struct perf_stat_config *config __maybe_unused,
--			    void *ctx)
-+			    void *ctx __maybe_unused)
- {
--	struct metric_ctx *mctx = ctx;
--
--	perf_sample__fprintf_start(NULL, mctx->sample, mctx->thread, mctx->evsel,
--				   PERF_RECORD_SAMPLE, mctx->fp);
--	fputs("\tmetric: ", mctx->fp);
-+	/* Each metric is printed on its own line by script_print_metric(). */
- }
- 
- struct script_find_metrics_args {
-@@ -2524,7 +2520,6 @@ static void perf_sample__fprint_metric(struct thread *thread,
- 	};
- 	struct perf_counts_values *count, *old_count;
- 	int cpu_map_idx, thread_map_idx, aggr_idx;
--	struct evsel *pos;
- 
- 	if (!init_metrics) {
- 		/* One time initialization of stat_config and metric data. */
-@@ -2593,14 +2588,16 @@ static void perf_sample__fprint_metric(struct thread *thread,
- 	/* Update the aggregated stats. */
- 	perf_stat_process_counter(&stat_config, evsel);
- 
--	/* Display all metrics. */
--	evlist__for_each_entry(evsel->evlist, pos) {
--		cpu_aggr_map__for_each_idx(aggr_idx, stat_config.aggr_map) {
--			perf_stat__print_shadow_stats(&stat_config, pos,
--						aggr_idx,
--						&ctx);
--		}
--	}
-+	/*
-+	 * Processing the counter replaced the counts with deltas from the
-+	 * previous raw counts. Restore the running totals so that only the
-+	 * next sample's period is added to the aggregated stats.
-+	 */
-+	evsel__copy_prev_raw_counts(evsel);
-+
-+	/* Display the metrics associated with the sampled event. */
-+	cpu_aggr_map__for_each_idx(aggr_idx, stat_config.aggr_map)
-+		perf_stat__print_shadow_stats(&stat_config, evsel, aggr_idx, &ctx);
- }
- 
- static bool show_event(struct perf_sample *sample,
-diff --git a/tools/perf/util/stat.c b/tools/perf/util/stat.c
-index 2f3dce698d1f..4f4e60f42eb0 100644
---- a/tools/perf/util/stat.c
-+++ b/tools/perf/util/stat.c
-@@ -248,7 +248,7 @@ void evlist__reset_prev_raw_counts(struct evlist *evlist)
- 		evsel__reset_prev_raw_counts(evsel);
- }
- 
--static void evsel__copy_prev_raw_counts(struct evsel *evsel)
-+void evsel__copy_prev_raw_counts(struct evsel *evsel)
- {
- 	int nthreads = perf_thread_map__nr(evsel->core.threads);
- 
-diff --git a/tools/perf/util/stat.h b/tools/perf/util/stat.h
-index e3598037a6aa..797660de4207 100644
---- a/tools/perf/util/stat.h
-+++ b/tools/perf/util/stat.h
-@@ -177,6 +177,7 @@ int evlist__alloc_stats(struct perf_stat_config *config,
- void evlist__free_stats(struct evlist *evlist);
- void evlist__reset_stats(struct evlist *evlist);
- void evlist__reset_prev_raw_counts(struct evlist *evlist);
-+void evsel__copy_prev_raw_counts(struct evsel *evsel);
- void evlist__copy_prev_raw_counts(struct evlist *evlist);
- void evlist__save_aggr_prev_raw_counts(struct evlist *evlist);
- 
--- 
-2.56.1.915.g69d5ec7298-goog
+Regards,
+Naman
 
