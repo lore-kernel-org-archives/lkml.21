@@ -1,102 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.12
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796624797;
-	b=OMxUBzVR5+jRj0IL4rg8sQwXR84T1V4lB73PqD2S2sa+n/vzDxCy6gFVxsbSTmRMmWiP
-	 h1Ht93OvjDcBL95mbNp1CbDSLJqSFehC6bNA+NwFJN1K0MJ6rtawkQESacOStkyjdx6GI
-	 DpYLB+oaXwaTsuRrqVILi+rtOkEETrGlgGJB19w88cg8YnVKJNiQrcCP13zQhro3d7+9X
-	 iNdaB7bFAMDNZm0lBgpJxYW/b3ZPW+LmUfykOavVDPbzw4tDmS8S2kqai6d059iJHqjGb
-	 0p0OtHFgcG28Dzjoqd++3/umBE5TNjbFoKrd2WTf50wIjRnk3DU5gmCzSGcGZUdAJ6w==
+	t=1796624803;
+	b=E55hTuZPGPdWKQP6XCGGuCPcIbVG0ReIsgm3M4I1wWQX80++3/H08zk0b9k/Nwb6oHw1
+	 h6hqE46I5/Y2Yk5h8cuDG+DkZQMxGBmChVJFN6jf9/CpL/mnWyRFGCEbKZIxsF2qarbKI
+	 HzAA048U7Qdo3Ei45XBO60ufHWS2alCLsppDGAfMnXUEjIuniE3n910bllIhJV61c0adg
+	 cLYBg61e02oYzTACm4bSwX55CTBc9n5sHVxiKoCosA614P29jhwxDrwWNSle6zMyW3ubf
+	 +Ww+sOmuVA+xyAoHy50XHVBwbzuZvTRV8fnM1hfebSJKyF9cMEtPNlMfNnTcTGAxFPQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624797;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4siWD0Z1xUC4QKCEtsK4XvPWlR4HNMZJezI1IG2eN2A=;
-	b=tusk5a3MBfunU2K7i9LvlmOQ0zN8qKHCTQcSF2c8Ac8GhdbhPLffRlZ27zu4K6rhDPb+
-	 y1yMNgTsWE9Mvw9Yl3vJjzbyciSFtSZZHEzofZMknso8Zl9RV5VW3JYuVffnZrtTHEV6C
-	 49PwKdeu1wvj5kRA5JpfuD0krUvwYDBrEjlENi99D8IUbEEgkxMT2c8Ct5dUICP5Bj/FZ
-	 b8PvQKOq0SJ9juTb1/0YKpfEOQU5poxavJhFzC3FZIuOCnMCnt9sJzmJJSl7wtIIqikfu
-	 OLMP1wyQIOsRbB+XObOZaZ9SNn+thFk2D1eZaVQ0Qp/qxIDdj/pZgN5dupbOdw+OyNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624803;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
+	b=wZ3XPGyZ0aNQOPLEJzGWWDDOIXEV2jSsssiVYI8ft3ewOiFeABITfkR9l1PBmoARP2/u
+	 csIwRzxSDk+5k8BTz+Ken13uLVt+Ygh64NDDVCFOMO0tYVRNHPaymqMwtKSXU6cpJgjZn
+	 5LkSo1COAjzmcsR53sBj2oXutlu8QHweSdWkqw7dB3tpwsEFw28oOdioy4t0sqbn4SIdB
+	 P9sHbsQHk4Z9Fccw3akFl/FzFRVXx2kHAUVoliqUboa+DHx/ZM1+/OGU75/rhBIgpk9Wv
+	 RMyvngMDOu60DpQH6mvbdP4b249o43D95tI6iHLIpgbgVBnIUGQpmAYIxsVeoixAY6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=bBDYi0dX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.12
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011012.outbound.protection.outlook.com [40.107.130.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FG4rP1N3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE96606A31D;
-	Mon,  7 Dec 2026 06:26:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AE96606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB516606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB516606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=bBDYi0dX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Y6eT1e1Uue/+yaf69Zvzd6aVcVi114+v3myhczdjaYNl51htn3UPq3ydZ8+BOBlFmg/a7qRvbSeywbSmqZeE9qC9VbbPHSX90mCkbjrRbsZmZYrAljW99uYXuzRDz1Sos7Uiumf8Z0hwCY4YCv2+JD0JS6xVur3Jkk2sHupd5hmiBAHuoFTTx63qZ6TqkMddv8Ll4+SZLH4xqgFauFSWwEFeX8M4kfOWzjXTS6lBr/PO+ZZOLNRiO3czDv2G5YufhQ2uIS1/27prEvve8D63A7xWwRf0bvyYK/uTBQReOFAgT1jYRcgj2h7dNOB/LDxEb7fZiKqA228xrPah8q6fJw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4siWD0Z1xUC4QKCEtsK4XvPWlR4HNMZJezI1IG2eN2A=;
- b=bZ17YOT8oQopW+e4Wryb40TrY4HwuUexbY9bgA2DH5Wj+8woN2CwoOmfu2JLftovRmuXxzwJEc6h/27fJYwKj27e5ZOhk0606hR2p37knR+NFdcOw9WqyVNDdrSkhxtMQZ7JzhHNrlp8UfeA118gCVgSKRGZBBp96C1xBkrYnAGYpHdxmtJb/BYbfU/cxBTTzNJTiEHpgegu+wT99D0O/LkKNjS6AUjIK9P0O73nDEgmuXV5JKsIzh1i7aboiB91OiCe4RSIq/XMhlTCz4XfTfeIX27PWP16qYyhlHo/yHRTRuLGfH5VG4ZcB52L6oOXBkyfo1T6jLstb06kvrJ2fg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4siWD0Z1xUC4QKCEtsK4XvPWlR4HNMZJezI1IG2eN2A=;
- b=bBDYi0dXh+XHkHcaZSPwX7BcddcfgdAj1ChbUpj2d9DT/cF/KpkIKLVbfXT9JvRgIEYvRFr3mvtjxv1oVFVCbM6Xutqbn7LTulx2R2r0gR2U3rZD4ZXHgjadrAgXHRFB+kVVmMbomQIBBTymOELQhqU5Bx2kbWwKki7NhzoPFz+BTOkEKurQCdXqHpah+3XCdyudLq++zfr4/xoM4phxIek45yipxaX6gBEztrzyMiKqDJFE2zCWuRcBsVhxtK9Nxg3c4ihuNGsPq+Cdbq48RzCH+rHE6JdvztZKb2cAg9CkQ70MbKVcPNWtiBuifxeMGU4eh6LEmsDIrhaWt5dRlw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
- (2603:10a6:20b:78c::16) by GV1PR04MB10486.eurprd04.prod.outlook.com with HTTP
- via P2P; Mon, 7 Dec 2026 06:26:32 +0000
-Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
- ([fe80::1cb3:7fae:cd68:6de]) by AMBPR04MB021426.eurprd04.prod.outlook.com
- ([fe80::1cb3:7fae:cd68:6de%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 06:26:31 +0000
-Message-ID: <a213463a-b786-4168-8f75-5eaef0c480d3@oss.nxp.com>
-Date: Mon, 7 Dec 2026 08:26:28 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering every
- clock at boot
-To: Cristian Marussi <cristian.marussi@arm.com>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
- Sudeep Holla <sudeep.holla@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, linux-doc@vger.kernel.org,
- Alberto Ruiz <aruizrui@redhat.com>, linux-arm-kernel@lists.infradead.org,
- Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
- linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
- Eric Chanudet <echanude@redhat.com>, Enric Balletbo <eballetb@redhat.com>,
- NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
-References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
- <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com> <axKlnR6Mz6wt-Edn@pluto>
-Content-Language: en-GB
-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-In-Reply-To: <axKlnR6Mz6wt-Edn@pluto>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: AS4P190CA0025.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:20b:5d0::12) To AMBPR04MB021426.eurprd04.prod.outlook.com
- (2603:10a6:20b:78c::16)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FG4rP1N3
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso29679665e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 22:26:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796624801; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R2qFzs/XIWTqUu9RgBQ2rX7rB3hEf1vlo8QESzVp4g4U7bcl+09XVZzqx8ChPnaeSr
+         BsGlIPbrN7AIdOHpEN+hgr3dm7gh/aJ2UWeoNDzxTsR1NZDwpWQQEPiLujivlY+ds16d
+         uN7vy+nU3FtGAjrml6YwQp5sIiMLu0l/xLi0hXpm+iWnFm5nVVoG+0IU9lbGCKdoU/h4
+         aBAYbTXuuFJwu0a3Lfqb2FXAhYqBN1Auxlrp9lPRGVFq2f6XenbrMR/CqrkOVidF22GB
+         /FUlSLRpg7kh6+wWMTvPTLH0n37+816e1Y7frB6bdyHAohWJh5llV+DOQSvcqgZfNdAu
+         xWPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
+        fh=1xvkERrFOCMpLWf6wZiafBWc03VItVXGqtUz5Ns79ys=;
+        b=CUo5GsWDCuGeKvVro7BBzPURVILRoOeNMEkXWzmdPxgqTE/7C6oSFOGpyf3w8/pY5D
+         41AqwpyiPrpfiw4eawkfhFbJmA455fKLy0tHaedlI5HKvnOxzFXwwLfzqaLZmQ0ukSQL
+         MXYxgAtSpRoAgBLXHOhhmkCIjHP718QRNFn3D7vc+FpXqL6Fb3SAsMtHUtCK9ZcXkPk6
+         SItvpSBu0zzwTstYeGl3H1dKT3PpxK906yscDkbUNywJie6Hu920kZqOhupsYfdSs7rA
+         ENR+N0zBSnJVHjMKnTOBxKFYBJLa7E1B305pcAEoPjpGpUDM6thCq5QA/b6HWQqCMEff
+         78Aw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796624801; x=1797229601; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
+        b=FG4rP1N3EZeMP8/nm0ft6vtMg+OSvQlLciQJjnmw4IpMz+94uj8eOjD83OplANpYSD
+         dFCvqZxHEHwhT1lyWXAUfURHEmV66Nwt20EbsEekpJRsH+2KKMM3s61uqaLOe0H7CLww
+         TzytIJXmBDoKyy+cMIclnXdAUdZIFy1vd012qvFOncIqLcuZM32yKOuqkUiITzlsIzdQ
+         UqjOG3sep0vtITClkC5pc6iOV+fPKspLnApFv/IWR3t1lqHBrHWg8vwneXARTjsQtjel
+         LCiJbUBTZIJGTVI9nz4ZgcDcIXNi6Khbfn1yl0yQTLdJqSM+eqiP3oxlrMqJq3gitSLQ
+         EDqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796624801; x=1797229601;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
+        b=tqp851qQHDKW99zoRVj54jQhSmt4U8+HC0RF1cbQAyPtbxvOd/0OJpR4AiD8QWiNGL
+         //2ZWB82xIlXHj52kU1erBY9aeHd2vNhOjrX1wCE2nlgRD/pyOV6tsnzbV7yXCUGWlK7
+         Gp2jdjfkm2ix2VfZ8afJiNAogJgW3TPWJ5GytxP114WfmAhHujut5ttLc3s939iXvyVb
+         RLNEAmnbWeOI7FBOG+T2IleFga271nLzyTLje+buYpa87bgBGmOqhlQCRWNyZHy6aTb+
+         9vrgUmPgRg/te20qrZlJbTbikP4nr/vtadJWgkzazm1KeapABFun+QmtFD8ctuIH0JRX
+         3fQQ==
+X-Forwarded-Encrypted: i=1; AL+hErHaoVaiBdWmslJvLZw5W6Dp0g20mJgyPFIh0zOutSe3FD8GYpQo6JdQANjNy8olZeks/Ngb32eouu12No0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95ugAHpvGXUbNkuYkskgC82voZu21GHJsOOnebLJf4/AFA9CrD
+	CanFHDiJsfAJEKkp72DyBWhlZGNr0knez9erSve+jGYbq7aW0DgD0xKI7ymD/N4CrbNiSc9EAdU
+	ON3n/4VLuXXUbfF7QNTH4ARxyt2Z730DBQGXz
+X-Gm-Gg: AZFdTZd16i53o05NHSEsIwCTH6yCTPkQU6/j/D7AZHPrXsxVcumz3F+EDxJ94xvqWIo
+	3SiZwUSg4fylcXyO8f205cvGF00mbIcmCM9VVxG4ui0E/DWsEwRBbG5uljrigbrrqg6PpDQJLZB
+	Pttb32mpRcGSiZi4TMGb4q2jf9KxHpDbiUpLcaprZX/31PPWgN170VEGPKPyyZrjvv0VWD3D9A0
+	cg507M+vophs2dg0uDXYBbAis17IjoW5B31rIPLwl6YwGkvzUaS2UUGwUZ35MJ41mT2R6ZBMXeV
+	wFD1Hc3Y0UI72VyaWEcEcdMI2ZuSLKZbSRpHjd/9NMU6sG8AHnPDfzjPvMvvvMhxEP9HxwSDPI4
+	J3K65hky5TML7dm1VyIOsky1EpZqfI+uyURcAO7e8xL1XC5pklyFuPDgsMd7Fk//s4B7L9Tb6vO
+	untwpYNqVvISND
+X-Received: by 2002:a05:600c:1993:b0:4a9:2a92:231f with SMTP id
+ 5b1f17b1804b1-4bbeb8795e6mr164742965e9.7.1796624801162; Sun, 06 Dec 2026
+ 22:26:41 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 6 Dec 2026 22:26:40 -0800
+In-Reply-To: <20261205084813.31396-1-sebastianchlad@gmail.com>
+References: <20261205084813.31396-1-sebastianchlad@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,189 +108,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: AMBPR04MB021426:EE_|GV1PR04MB10486:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 589a5964-699c-409e-9e34-cec866bb8b1b
-request-id: 06a6bc04-6af7-4f1c-2281-08df542b08c4
-X-MS-Office365-Filtering-Correlation-Id: 06a6bc04-6af7-4f1c-2281-08df542b08c4
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|19092799006|376014|7416014|18002099003|22082099003|10067099003|261028144727099003|56012099006|261026121527099003|261102123227099003|261026140227099003|261021121427099003|261021123027099003|261022075727099003|261022105027099003|261009223027099003|4143699003|5023799004|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
- GwOEBISF8Xcg09BPSCejsXaUdCIyHy9Cp+odWYXD6U49eT13gd/Zc3rL6G9KJaSHihLkHpV/9R7IZ7Bn3TqhprxSvIJL4jQHXBsjyDnG1RiHPB28v5HpLXYlplcW1pPqhMMnBrjsSe4M83FihDZb+EHjNFr4R8nE1fwmWmn7MNq8E6TX/6512LmMSStiZmGlo630bJdJaw1iJMZT2JY4dz33Ufh9eqIctmW74EF2YTsEwFyQSZbOteIU3qfxKD0c9XEqUHr56TDk4x5Z5GIrVqg0/rylTyY0qasR6s7NzaHAQKEZRU+eq6Wv7WQo03HzcGowpzp3JfBj4I4dnc7V4kjbRLnd6egGBpwttDlUXqEhtuAyda9LjG+h6TAXsHVUtrKPPTyN97LiYr8N835C9j2A5FdbJjwOd/08L233zVzHmBDVDoGHJA4yxU4tzSPpwiewZMui/g/P46pzchTEKXGKrhCzIYiGVVNtZFhmWhYzE8aKds6vSv1+0w+n0vzdGCbzR17WhzdR0kKbC5NiQ1WLCm0dU+DrMOK+apXLNKmaq3NmAukeEyJ453wOwPHRRA/SvrSOIFBpcUv7jNuknxFjWeej/myk05nCUd+HUKtsOvQ2lSewT9teplb12lqpXrP6lkDvM2uq+e5gNYyb0mPgudXotExhaTbSn4VRaKc=
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(19092799006)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022075727099003)(261022105027099003)(261009223027099003)(4143699003)(5023799004)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?U3kxQkdGNzlQd2tuRzkzak4wMHRLS1E3VnFyQzRKY1B1RllCZ0sxQ29wWlhv?=
- =?utf-8?B?VWpXU044S2hiU1NvazN1SGR5cy9mNktZNXBvbXU3Y3FZWUtWTjZqaS96eUFO?=
- =?utf-8?B?SnRKUFR6WmtFRkpBdGxWcU1nc2VLWTd5bkxnaUdGZnRhb0NwdGtzbzN6YmlK?=
- =?utf-8?B?M3Bpc09nTExQQjdzTzhIMUN2UkU3eThYWVVwV3MzMitxbEpkdXZMdXYzQUFM?=
- =?utf-8?B?MjAxNzFrR3FGaW5SVzMvU1dnL2g3OEVkL2lnL0lMOVB5Umg5cTl0OE9xb2xa?=
- =?utf-8?B?VEc3V3B5VVhPT2tGSjhITmUvMGhhQmVqbEI4UUNicXBZVlUvdk5BeWRhWUFw?=
- =?utf-8?B?RTkzT1N5cWhHNS9YUFhXOTdSQXhZbzUyblVjYXZ5bTZvYlNZRnA4N2VYNjNW?=
- =?utf-8?B?SjFaZWpaWThNeDV6M212MUlhYVF0MGx2Y0MrMEppWWpxTXZ3QVMyMXhyR0h4?=
- =?utf-8?B?NHZCNEk2L2V5b0ErQXhxZmVYaUlIeW9qMnNiSDl6SVJjQTZQYXhMeVBxWXBD?=
- =?utf-8?B?dTdUMzZPM1AzTzlESklzNStYYU5Gano0TUlzM25Sa01Qb3N0cVVpWFlFeCt5?=
- =?utf-8?B?azZLOFFjYzNMa3FVNWMwcDhmTm03L3lpLzVOY2E5My9zeTl2dlpwRm9MckFC?=
- =?utf-8?B?dFRvdlg2QUtZQk5lREpPRnFsSk9uTmFYbXR6UDRHNyticmVDR1FVYzZWcXdW?=
- =?utf-8?B?SWEzVnFuYWVsWmNiQUs3QmdDV1N4SzJ0MG1MNU9wYkR0cTM4aGV0bWZrQVNp?=
- =?utf-8?B?STcxVTEvRW9naHQ5cURwV2RZaHluOGxyTmFFdldHam1WekM1Mit0QnppakhY?=
- =?utf-8?B?SEFRdU5qVjJiMnh0WGJURnpWWk1EQmttTTVBOVpzR0ZYNmRWZWczU21wejRr?=
- =?utf-8?B?SjJoMnYwcHU5dFJUMG5NdXBCckNhUnpnMW5CSERuUkRmZFpUcDBBNHkrMHdo?=
- =?utf-8?B?QkpubitDTDlZMHVrS2hxdWZtUzRWc2k5ZWVKVUppaXhvM2QzbGpoOTdTUUdp?=
- =?utf-8?B?ZGI0bFBtdFdYVWFEUldtbVU5d3k2LzU5Wkt0Q0twWmgzaUlUaVZINk4xUGxH?=
- =?utf-8?B?S1hKSEoxWjZTbGJ2WVNjc2JqcU5acGpqeGlrRGU3ZHVoaitwelpmemw3Z2x5?=
- =?utf-8?B?WFNSN3kzYTBQWHZ6b2FjZVBNcm1Ecmc4QzBERFV2TjdBSGhWUHVncjZlN01W?=
- =?utf-8?B?QVdvSmZGdTFuZWJkTzhrdjM1K2VmbTdsR1pYeE5MeUd3NURpT0VGTTliazY0?=
- =?utf-8?B?L0NDOHZWdWcwNzA3R01QSG9rNGtYcEpkOUtzUWUyTzg0UUNab2FiVlNja1Fh?=
- =?utf-8?B?UlFJWS9FT3c5OWRQNzMyaURJNFVWeXlablgvRW9JYW9Hb29RemFjdkhveXk2?=
- =?utf-8?B?UEpsZE5TYXpqN0RsTldGREE2RnYyVG85bjZ3b2l3bC84eFFMZlNGTGZRR3Va?=
- =?utf-8?B?a2JLcGNiRGM4RUhzc2xWQ3M5SHhmM1cyZEFYb2lYc2VGVU5kY3pJeVRpNWFt?=
- =?utf-8?B?ampGUDU3cmhPY1dpYm1lRGJHZGMyaWhQeEtkd2ZKbG9nb1RwbnVVSHNtZEZz?=
- =?utf-8?B?MUZIRTZGV1NvTlB1K2FVMG8xRWlDZFZQOFkxVWlwcVE3dFRudms2ZUxBWHlq?=
- =?utf-8?B?UFBPTlZnTXRvaFF1eDBPVFpYb0RTQUJxVG90NUFOc1JqRTRxRHhxanZCK3Nr?=
- =?utf-8?B?UEFXaVF0N0xmZlBneU1WU2tQQ3pKdUlxWndtSko1K1Joa3Y0cTNZVVp5TUpo?=
- =?utf-8?B?ZDZoTjRrT0RxaXVBN1FhVmd4MzY0dm9WaXJHOGNQZjFlSTNIZ1pOZ3RuQXZV?=
- =?utf-8?B?U3g3TklUQ01RWUJaK3F4Y3ZSelhtQ3lteDJQUWFIZVIybVRYVFhsWW9vSmd5?=
- =?utf-8?B?R0ZIaCtJZkFaZ2EvNlR0M2ZoK1RseDFmRFFyODkvMy9vUk5qc2VuRlQ4ME9G?=
- =?utf-8?B?NGdBRS8vSGxHTXZvaVVJL2hhd3g2V0VqRTFjc3R0NHV6b0FsVXRGcDhHSDhi?=
- =?utf-8?B?UFBaK0Q1UDhBMkhpNkJOdmtwZGY1YTV1WWh1UGhlazlicXErdjlUcmc0NUVH?=
- =?utf-8?B?QUoycmZZVS9qdWQyemNxWVFuSkFhVkpaTmNBWFd1Z0FVbEwrZ1JOamlDcG53?=
- =?utf-8?B?L2h4VXQ1elBCUWpYY2JRbEdncVJldkJHV3JkdW13WGd2Z1B0M1lmT0JQZlNT?=
- =?utf-8?B?aE9CTkhFMjMzMEs4R0FoTW04akhjYUZCLzZ4d08xb041T2J1YkNzWWsrQ2FI?=
- =?utf-8?B?UjlMR0lkZ3lvak1FVFRZYy9YT3VYQTM2NUM4aldQTXYyVms0WnJsYm16UmNq?=
- =?utf-8?B?U3ZVbHdxQlprMWNZNVNWK0lEdG11NUY5R1E5U25lR1JxMDhQM3BIQ1Q3MTVH?=
- =?utf-8?Q?tNbxFsAzDtouSBbk=3D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 06a6bc04-6af7-4f1c-2281-08df542b08c4
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB021426.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 06:26:31.8612
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rZkBweFto5keKbg0luZOiMALcX2A/9HpvsJvxjLkX++7U9ezyQZe5TN9caI2hImCrXtATgdM+gH6PJnIlgCRGjigdopbw3RvjtmN8bVrcmU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB10486
+From: Sebastian Chlad <sebastianchlad@gmail.com>
+Date: Sun, 6 Dec 2026 22:26:40 -0800
+X-Gm-Features: Aa3M54ooWPyrJ9fki8-vxclxNZcysqwfj5WbOzlMUv1Vi6ROYG3VMIC2kx1MCMA
+Message-ID: <CAJCsO8fEhhuboswkZrxHdvAxkSOKp+gB_N8RGR7dC6utkiW-_Q@mail.gmail.com>
+Subject: [PATCH] rtmutex: Initialize waiter::ww_ctx in rt_mutex_init_waiter()
+To: bigeasy@linutronix.de, peterz@infradead.org, mingo@redhat.com, 
+	will@kernel.org, boqun@kernel.org
+Cc: tglx@kernel.org, longman@redhat.com, clrkwllms@kernel.org, 
+	rostedt@goodmis.org, jwiesner@suse.com, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/4/2026 1:35 PM, Cristian Marussi wrote:
-> On Wed, Dec 02, 2026 at 10:04:15AM +0200, Ghennadi Procopciuc wrote:
->> On 11/13/2026 3:27 PM, Ghennadi Procopciuc via B4 Relay wrote:
->>> Hi all,
->>>
->>> At probe, the SCMI clock protocol and clk-scmi discover and register
->>> every clock the platform reports, whether or not a Linux consumer
->>> references it. On platforms that report hundreds of clocks, this can
->>> add tens of milliseconds or more to every boot.
->>>
->>> This is sent as RFC to get feedback on the direction before a final
->>> version. The questions are listed at the end.
->>>
->>> The problem
->>> ===========
->>>
->>> For each clock, probe sends a fixed number of messages:
->>>
->>>   - CLOCK_ATTRIBUTES, in scmi_clock_protocol_init()
->>>   - CLOCK_GET_PERMISSIONS, if the platform supports it
->>>   - CLOCK_DESCRIBE_RATES, at least once even with the bounded iterators
->>>   - CLOCK_POSSIBLE_PARENTS_GET and CLOCK_NAME_GET, when applicable
->>>   - CLOCK_RATE_GET, from __clk_core_init() at registration
->>>
->>> The total cost is about N_clocks x messages_per_clock x message_latency.
->>> It grows with the number of clocks the platform reports, not with the
->>> number of clocks Linux uses. Three properties make it worth addressing:
->>>
->>> 1. It is paid on every boot. The result does not change between boots
->>>    with the same firmware, but nothing is cached. Every cold boot, warm
->>>    reboot or kexec pays it again, and so does every VM that has its own
->>>    SCMI clock provider.
->>>
->>> 2. It is on the critical path. scmi_clocks_probe() runs synchronously
->>>    and registers the provider only at the end. Every consumer of an SCMI
->>>    clock waits for the whole set to be discovered, and through fw_devlink
->>>    so do the devices that depend on those consumers. A storage controller
->>>    that needs one clock to mount the root filesystem waits for hundreds.
->>>
->>> 3. Most of the work is for clocks Linux has no use for. SoCs that run
->>>    several agents or partitions on one SCMI server often report the full
->>>    clock space to every agent. An agent may have only a dozen clocks
->>>    referenced in its device tree, and may not even be allowed to control
->>>    the others, but it still discovers and registers all of them.
->>>
->>> clk_disable_unused() adds to this. It walks every registered clock and,
->>> for clocks with an is_prepared op, sends CLOCK_CONFIG_GET for each one,
->>> including clocks Linux can never disable.
->>
->> Hi Sudeep, Cristian, Stephen, Brian,
->>
-> 
-> Hi,
-> 
-> this seems to me in general a good optimization for a known issue in
-> the scenario you described; the concern, and the source of never-ending
-> debate around this kind of SCMI issues, is usually WHY the FW is exposing
-> such a huge set of clock to the SCMI agent for no use ?
-> 
-> Ideally the SCMI point of view is that a clock (or any other SCMI
-> resource in these regards...this has really been raised before for other
-> protocols) that is not supposed to be used at all in any capacity by a
-> specific agent should be hidden by the SCMI platform server from the view
-> of that agent, since the SCNI server is supposed to present a per-agent
-> view of strictly the resources needed by each agent....
-> ....this has been usually ignored on a number of FW implentation to
-> ease the implementation itself, but is means basically that you are
-> presenting a set of non-contiguosly numbered IDs for such resources...
-> 
-> ...so if we are gonna allow programatically such partially out-of-spec
-> behaviour and employ this optimization, we have to reason about what
-> could go wrong while doing that, since most of the protocol enumeration
-> logic across all the SCMI stack has been originally written assuming a
-> set of contiguos resources...I am not saying that is necesarily broken
-> all over the place but it is worth considering...
-> 
-> Thanks,
-> Cristian
+Ah, sorry, I just noticed that Mathieu Desnoyers has already submitted
+a fix for this issue:
 
-Hi Cristian,
+https://lists.openwall.net/linux-kernel/2026/11/08/741
 
-Thank you for taking the time to review the series and for the feedback
-on its intent.
+It looks like my patch duplicates his work, so please disregard mine.
 
-I agree that the SCMI server is supposed to present each agent with a
-per-agent view: the specification requires that clocks an agent cannot
-access are not visible to it. Combined with the requirement that clock
-identifiers are sequential and start from 0, this means the clock IDs
-seen by an agent depend on how the platform is partitioned; any change
-in the partitioning renumbers the clocks.
+Sorry for the noise!
 
-On heterogeneous SoCs, a hardware firewall is often used to split the
-SoC resources into multiple domains, e.g. Linux and real-time. Users are
-free to decide which peripherals each domain owns, depending on their
-needs. For example, in one configuration Linux may boot with only the
-console and storage, while in another it may own the entire platform, or
-anything in between.
-
-On the other hand, the clock IDs are referenced directly in the device
-tree, which is an ABI. If a strictly per-agent enumeration were used,
-the IDs would change with every partitioning, and a single upstream
-device tree could no longer describe the platform: consumers would get
-the wrong clocks or fail to probe, which can leave the system unbootable
-when critical clocks, such as storage or console clocks, are affected.
-Building a dedicated firmware and device tree for every possible
-partitioning is not practical.
-
-Given these constraints, the practical choice for such SoCs is a stable,
-system-wide clock ID space, with access restricted according to the
-partitioning. This does not have to break the per-agent model: clocks
-owned by another domain can remain visible as restricted clocks, where
-the agent can query them but any attempt to change their state, rate or
-parent is denied, as reported by CLOCK_GET_PERMISSIONS.
-
-Thanks,
-Ghennadi
+On Sat,  5 Dec 2026 09:48:13 +0100, Sebastian Chlad
+<sebastianchlad@gmail.com> wrote:
+> rt_mutex_init_waiter() does not initialize waiter::ww_ctx. Only
+> __rt_mutex_slowlock_locked() sets it after initializing the waiter. The
+> futex PI code uses on-stack waiters in futex_lock_pi() and
+> futex_wait_requeue_pi(), which are set up by rt_mutex_init_waiter()
+> alone, so their ww_ctx holds stale stack contents.
+>
+> On PREEMPT_RT, rt_mutex_adjust_prio_chain() relies on ww_ctx in two
+> places:
+>
+> - [3] disables deadlock detection when the waiter the walked task is
+> blocked on has a ww_ctx,
+> - [6] converts a detected -EDEADLK into 0 when the original waiter has
+> a ww_ctx.
+>
+> With a stale non-NULL ww_ctx the futex PI deadlock detection, which is
+> enforced with RT_MUTEX_FULL_CHAINWALK, silently fails. The caller gets
+> success instead of -EDEADLK and both tasks stay blocked forever.
+>
+> This was observed with the LTP ghostlock test (CVE-2026-43499) on a
+> PREEMPT_RT kernel. It sets up a 2-task cycle and requeues the waiter
+> with FUTEX_CMP_REQUEUE_PI onto a PI futex whose owner is blocked on a
+> PI futex held by the waiter. The syscall returns 1 instead of -EDEADLK.
+>
+> In this case [3] clears detect_deadlock due to the stale ww_ctx and,
+> as both tasks have the same priority, the walk terminates at the
+> following equal priority check before it can reach the deadlock
+> detection. [6] reads the same stale field and is affected in the same
+> way.
+>
+> Initialize ww_ctx to NULL in rt_mutex_init_waiter(). The ww_mutex slow
+> path keeps setting it after the initialization, so its behaviour does
+> not change.
+>
+> Fixes: 6467822b8cc9 ("locking/rtmutex: Prevent spurious EDEADLK return caused by ww_mutexes")
+> Fixes: a055fcc132d4 ("locking/rtmutex: Return success on deadlock for ww_mutex waiters")
+> Signed-off-by: Sebastian Chlad <sebastianchlad@gmail.com>
+> ---
+> kernel/locking/rtmutex_common.h | 1 +
+> 1 file changed, 1 insertion(+)
+>
+> diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
+> index c38b7bdea7b3..1f56d40c3e66 100644
+> --- a/kernel/locking/rtmutex_common.h
+> +++ b/kernel/locking/rtmutex_common.h
+> @@ -218,6 +218,7 @@ static inline void rt_mutex_init_waiter(struct rt_mutex_waiter *waiter)
+> RB_CLEAR_NODE(&waiter->tree.entry);
+> waiter->wake_state = TASK_NORMAL;
+> waiter->task = NULL;
+> + waiter->ww_ctx = NULL;
+> }
+>
+> static inline void rt_mutex_init_rtlock_waiter(struct rt_mutex_waiter *waiter)
+> --
+> 2.51.0
