@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655685;
-	b=C1aWtf/mq8JF45PbKIS8cbKaGky+tOQ6derkdf2a+R+IyAuX6GhXeHJRjvOvedcK6fGK
-	 A//vyfiV/vc/DOXs1AzBbrfhEF4AO2ULaA3b/PWXtIKTQjbl0u5GiczG7xQvhT9q/G8ZJ
-	 vr2dhhnBJ/bSLr/gQd57O3uXbvrlQ9Gc2zFrUiq2QGJ80RhCeH899vY9CLGOaOwup1MwA
-	 403ouVy34IEWcpB46I8LysxmGwOwDGvfJRnTEiCCzbb67b293hGJReq068BLdnmQKyuRm
-	 mVnjXORAp79rN4uio/S0P9CopNnV//djpxS4bBPnQvYPcTYASl645N2FCD+4d0RhtBQ==
+	t=1796655682;
+	b=4q2Zzc0AFqskDfhgRZur89DZ1kZqqioO5yMBWGg606whudFTB3xXc6E7nbC/8c6XkO9y
+	 ZgVDYkxvBByyTDI60pwIiSZjPhoHtwr7iKTQMK98wU205UaVwtNvCAQXB9dMV565n1Mj0
+	 VbZF1qUgqrtIIYEoc2WF8cGYrIgj6RENJOMEKBHeEt0Rr6k7J06rmx74t7V0lYr0s7EK4
+	 AL6Zb9aqZZf8uQ5CrOs53CV3GjgnBXf7T5UTjL0cq60XR2KtKcamr9xT+F1jLKClVvRt9
+	 Pj7h+mq7NCxp3u/wK8OumuPrCd+NGjZrlh0I2j8kyQh2jkMDVwx3Rzcb0D3DIT9amow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655685;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=6vU/qp5dOB3sNGrtSKcpSNtedkkHgzsLXCfAid7zmLE=;
-	b=O1drwtMeyANaxbbIrWMvGiku7psjuPnaH60f1BsK/7IF78qYnDH9nuo51BTP45r3f5zy
-	 kG2CxuiP+Bcqaa9qSWo8JgRiomT68h2PhOTkTMaL9fY3HTdYNTmCR9PtYLlonlPQ3jTTe
-	 mDVFRQbxV4Ci7dP0LgwHQamyCUGNy5ZDyRAQyOoloNvAzH1KShhjwbfstEkIT1YXykYXP
-	 8GPfzcaMrnfseT8B5b8hSvq2V9dW3jg+BWNEOQ69UUwVHdEZ2fDfNhaggXC1cjXwlr0KJ
-	 3Ra7m6/MRO43rRaDRgUBA9boMW0cM92f7ATXHd6r1r8r6s6uwUn2gJ0yMeVd+RauUDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655682;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=reyydjvxhIQ7rPc5l3UfW/9iT1V9KElU11RuxCWkjgY=;
+	b=ykY/j5x1od1/5nUcl4+HyWvbYgMVsOfKtpvwZXkLl1SBQMKg9TCrk5jfJEgXbi+vAmdo
+	 Z/DzKBgZTNaWD2M58BT+0oZDI394+GFh7w8i0bQMd7sJzZpMWqzGboC4w0+/frXN/dMN0
+	 zXjXaNVE3AwBLkIEvNF51j9k8kB5cB5NjVm05Rrg0QWbAyzXsRgWi4yPjXchIdlxOPzIA
+	 IXoe7IIZ/3KM6MCqWuswkPGyHwH9TbyVS6Hr4aQ3E9YZcWS2X0JNG+nIIc49d7qYxp5ji
+	 1PXwhT9e03gwv4UjLgL50fHFU6wI0Xdv2MjYYMsy5zjkWCxWP8Sy3NJciq+WtoaNy2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.154
-Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=YfkuwZ54;
+	arc=none smtp.remote-ip=212.227.15.18
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59DF8606A680;
-	Mon,  7 Dec 2026 15:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59DF8606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.235])
-	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jjldd60hQztQNj;
-	Mon,  7 Dec 2026 23:00:21 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.157])
-	by mail.maildlp.com (Postfix) with ESMTP id 42DAE4055C;
-	Mon,  7 Dec 2026 23:01:17 +0800 (CST)
-Received: from huaweicloud.com (unknown [10.204.63.22])
-	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0CWj94lyhZrNd0CAA--.2284S2;
-	Mon, 07 Dec 2026 16:01:16 +0100 (CET)
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-To: corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	mcgrof@kernel.org,
-	petr.pavlu@suse.com,
-	da.gomez@kernel.org,
-	samitolvanen@google.com,
-	atomlin@atomlin.com,
-	akpm@linux-foundation.org,
-	wufan@kernel.org,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	zohar@linux.ibm.com,
-	dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com,
-	linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com,
-	zbyszek@in.waw.pl,
-	hch@lst.de,
-	mjg59@srcf.ucam.org,
-	pmatilai@redhat.com,
-	jannh@google.com,
-	dhowells@redhat.com,
-	jikos@kernel.org,
-	mkoutny@suse.com,
-	petr.vorel@gmail.com,
-	lennart@poettering.net,
-	kgold@linux.ibm.com,
-	linux@weissschuh.net,
-	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: [PATCH v7 11/20] digest_cache: Populate the digest cache from a digest list
-Date: Mon,  7 Dec 2026 15:53:13 +0100
-Message-ID: <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2334606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2334606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=YfkuwZ54
+DKIM2-Signature:  i=1; m=1; t=1796655677;
+ mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:OzQ6SsdB40ksGdt3shHo+QE8XuVV
+   Y8ClVk17QWfwrrHoP1aUuJo/2QzQDa6IJMegECTdeFWvd13izWQJ3X3Qu2uMgM3ER9d4Q2+PlzF
+   O8hKuBl/GAq/5298+y6vCnjmuGckbO08LWWNbjy8kswXYL/mqT0Tn0sY4I+vpT835YJCi7UEBco
+   fN5myAbWX6QkdtTwlYJTi53TZ/nLQ75QUFXtTlFpDkP1xeQNmrSN8Onc8ErV8L8RiMUrSZky8Aa
+   OcYTQkr2D+SXISz8w3QgBLvJx//q75mH5zqvegq1jgL4ybNZol6NFEeU/aBase2BRMFVNeGJruf
+   YvcVGQ6IldRlBA==;
+Message-Instance:  m=1;
+ h=sha256:
+   hV3H3CDFvZVbnxge9qJOFGStGtOn6hq83WZL75cBEO8=:
+   NbDY4CHQAJ1JC8okvTbTV6OXO2MQrb6638kEXffGuXc=,
+  sha512:
+   SMr7RM1UtuqRnV+vRGm/STi1wf9bcaaxceIfh/60v7Wm8gNNFUQfvb+xdQmFAdzp93tGlNLP0cJb6I+wvjU4kA==:
+   wn9OhM4mHK0ljEBA5YIjdp6cJCZ6Dx8A+eg2aNUDQcrgOSp27/AcWLOc0hDQ1hw0kG7x4ZLZvoRRdXNhGcTARQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796655673; x=1797260473; i=deller@gmx.de;
+	bh=reyydjvxhIQ7rPc5l3UfW/9iT1V9KElU11RuxCWkjgY=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=YfkuwZ54hmli7DELYKu8vw4dctZwTfKOKimUkES7CWjnhba8hADBORemGe5aSJfC
+	 Wy3X11aVWEzATg2oZgDy1kwLRzEe/dBeNcSGPUSkraCs9eXkMI4HCfULl1o7Bws+s
+	 ugxqXRSQZiKnHh/mgdyfzpxlWz88WjAc/Arw6t858r0pSxeWDvU4wvtOX9dfdpQ8T
+	 8NCHftLip4Xnqfg9XrSaXARFwEza9PZPNkiEhRdQKq5YC2WxPw6bZ6g2XG4smbyhw
+	 rXPsh0zJUP0JX5bQxDKCw140xQl/U/pR36nTg94g0mZGUwqklMFb1JXzhuFo0GUg0
+	 oqFtGDHMLsSjDv310w==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1N95e9-1yUFn513OZ-00y9Sw; Mon, 07
+ Dec 2026 16:01:12 +0100
+Message-ID: <40c34d09-168d-46bb-a734-66b4b27116ca@gmx.de>
+Date: Mon, 7 Dec 2026 16:01:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,441 +81,261 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:nRC2B0CWj94lyhZrNd0CAA--.2284S2
-X-Coremail-Antispam: 1UD129KBjvAXoW3Zw4kXrW5Xw4Uuw48CFW5Awb_yoW8Gw48Go
-	Z0vF47Xw1FgFyUuF4kCF4xAa1UWw1rKw4xAr95WrWUZF18A34UX3ZrCanrJa45Xw48trZ7
-	Z3W8Jw45J3y8tr93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUYs7kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
-	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
-	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF
-	7I0E14v26F4UJVW0owA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7
-	CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8C
-	rVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4
-	IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x02
-	62kKe7AKxVWrXVW3AwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
-	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
-	Wrv_Gr1UMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2
-	IY6xkF7I0E14v26F4UJVW0owCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280
-	aVAFwI0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_GcCE3sUvcSsGvfC2KfnxnUUI43
-	ZEXa7IUn7CztUUUUU==
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftcvAAGsD
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/08] viafb: add mode line converter script
+To: Johann Klammer <klammerj@a1.net>, FlorianSchandinat@gmx.de,
+ linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org
+References: <7d31a484-e8cc-48ed-9b82-7a7896be0176@a1.net>
+From: Helge Deller <deller@gmx.de>
+Content-Language: en-US
+Autocrypt: addr=deller@gmx.de; keydata=
+ xsFNBF3Ia3MBEAD3nmWzMgQByYAWnb9cNqspnkb2GLVKzhoH2QD4eRpyDLA/3smlClbeKkWT
+ HLnjgkbPFDmcmCz5V0Wv1mKYRClAHPCIBIJgyICqqUZo2qGmKstUx3pFAiztlXBANpRECgwJ
+ r+8w6mkccOM9GhoPU0vMaD/UVJcJQzvrxVHO8EHS36aUkjKd6cOpdVbCt3qx8cEhCmaFEO6u
+ CL+k5AZQoABbFQEBocZE1/lSYzaHkcHrjn4cQjc3CffXnUVYwlo8EYOtAHgMDC39s9a7S90L
+ 69l6G73lYBD/Br5lnDPlG6dKfGFZZpQ1h8/x+Qz366Ojfq9MuuRJg7ZQpe6foiOtqwKym/zV
+ dVvSdOOc5sHSpfwu5+BVAAyBd6hw4NddlAQUjHSRs3zJ9OfrEx2d3mIfXZ7+pMhZ7qX0Axlq
+ Lq+B5cfLpzkPAgKn11tfXFxP+hcPHIts0bnDz4EEp+HraW+oRCH2m57Y9zhcJTOJaLw4YpTY
+ GRUlF076vZ2Hz/xMEvIJddRGId7UXZgH9a32NDf+BUjWEZvFt1wFSW1r7zb7oGCwZMy2LI/G
+ aHQv/N0NeFMd28z+deyxd0k1CGefHJuJcOJDVtcE1rGQ43aDhWSpXvXKDj42vFD2We6uIo9D
+ 1VNre2+uAxFzqqf026H6cH8hin9Vnx7p3uq3Dka/Y/qmRFnKVQARAQABzRxIZWxnZSBEZWxs
+ ZXIgPGRlbGxlckBnbXguZGU+wsGRBBMBCAA7AhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheA
+ FiEERUSCKCzZENvvPSX4Pl89BKeiRgMFAl3J1zsCGQEACgkQPl89BKeiRgNK7xAAg6kJTPje
+ uBm9PJTUxXaoaLJFXbYdSPfXhqX/BI9Xi2VzhwC2nSmizdFbeobQBTtRIz5LPhjk95t11q0s
+ uP5htzNISPpwxiYZGKrNnXfcPlziI2bUtlz4ke34cLK6MIl1kbS0/kJBxhiXyvyTWk2JmkMi
+ REjR84lCMAoJd1OM9XGFOg94BT5aLlEKFcld9qj7B4UFpma8RbRUpUWdo0omAEgrnhaKJwV8
+ qt0ULaF/kyP5qbI8iA2PAvIjq73dA4LNKdMFPG7Rw8yITQ1Vi0DlDgDT2RLvKxEQC0o3C6O4
+ iQq7qamsThLK0JSDRdLDnq6Phv+Yahd7sDMYuk3gIdoyczRkXzncWAYq7XTWl7nZYBVXG1D8
+ gkdclsnHzEKpTQIzn/rGyZshsjL4pxVUIpw/vdfx8oNRLKj7iduf11g2kFP71e9v2PP94ik3
+ Xi9oszP+fP770J0B8QM8w745BrcQm41SsILjArK+5mMHrYhM4ZFN7aipK3UXDNs3vjN+t0zi
+ qErzlrxXtsX4J6nqjs/mF9frVkpv7OTAzj7pjFHv0Bu8pRm4AyW6Y5/H6jOup6nkJdP/AFDu
+ 5ImdlA0jhr3iLk9s9WnjBUHyMYu+HD7qR3yhX6uWxg2oB2FWVMRLXbPEt2hRGq09rVQS7DBy
+ dbZgPwou7pD8MTfQhGmDJFKm2jvOwU0EXchrcwEQAOsDQjdtPeaRt8EP2pc8tG+g9eiiX9Sh
+ rX87SLSeKF6uHpEJ3VbhafIU6A7hy7RcIJnQz0hEUdXjH774B8YD3JKnAtfAyuIU2/rOGa/v
+ UN4BY6U6TVIOv9piVQByBthGQh4YHhePSKtPzK9Pv/6rd8H3IWnJK/dXiUDQllkedrENXrZp
+ eLUjhyp94ooo9XqRl44YqlsrSUh+BzW7wqwfmu26UjmAzIZYVCPCq5IjD96QrhLf6naY6En3
+ ++tqCAWPkqKvWfRdXPOz4GK08uhcBp3jZHTVkcbo5qahVpv8Y8mzOvSIAxnIjb+cklVxjyY9
+ dVlrhfKiK5L+zA2fWUreVBqLs1SjfHm5OGuQ2qqzVcMYJGH/uisJn22VXB1c48yYyGv2HUN5
+ lC1JHQUV9734I5cczA2Gfo27nTHy3zANj4hy+s/q1adzvn7hMokU7OehwKrNXafFfwWVK3OG
+ 1dSjWtgIv5KJi1XZk5TV6JlPZSqj4D8pUwIx3KSp0cD7xTEZATRfc47Yc+cyKcXG034tNEAc
+ xZNTR1kMi9njdxc1wzM9T6pspTtA0vuD3ee94Dg+nDrH1As24uwfFLguiILPzpl0kLaPYYgB
+ wumlL2nGcB6RVRRFMiAS5uOTEk+sJ/tRiQwO3K8vmaECaNJRfJC7weH+jww1Dzo0f1TP6rUa
+ fTBRABEBAAHCwXYEGAEIACAWIQRFRIIoLNkQ2+89Jfg+Xz0Ep6JGAwUCXchrcwIbDAAKCRA+
+ Xz0Ep6JGAxtdEAC54NQMBwjUNqBNCMsh6WrwQwbg9tkJw718QHPw43gKFSxFIYzdBzD/YMPH
+ l+2fFiefvmI4uNDjlyCITGSM+T6b8cA7YAKvZhzJyJSS7pRzsIKGjhk7zADL1+PJei9p9idy
+ RbmFKo0dAL+ac0t/EZULHGPuIiavWLgwYLVoUEBwz86ZtEtVmDmEsj8ryWw75ZIarNDhV74s
+ BdM2ffUJk3+vWe25BPcJiaZkTuFt+xt2CdbvpZv3IPrEkp9GAKof2hHdFCRKMtgxBo8Kao6p
+ Ws/Vv68FusAi94ySuZT3fp1xGWWf5+1jX4ylC//w0Rj85QihTpA2MylORUNFvH0MRJx4mlFk
+ XN6G+5jIIJhG46LUucQ28+VyEDNcGL3tarnkw8ngEhAbnvMJ2RTx8vGh7PssKaGzAUmNNZiG
+ MB4mPKqvDZ02j1wp7vthQcOEg08z1+XHXb8ZZKST7yTVa5P89JymGE8CBGdQaAXnqYK3/yWf
+ FwRDcGV6nxanxZGKEkSHHOm8jHwvQWvPP73pvuPBEPtKGLzbgd7OOcGZWtq2hNC6cRtsRdDx
+ 4TAGMCz4j238m+2mdbdhRh3iBnWT5yPFfnv/2IjFAk+sdix1Mrr+LIDF++kiekeq0yUpDdc4
+ ExBy2xf6dd+tuFFBp3/VDN4U0UfG4QJ2fg19zE5Z8dS4jGIbLg==
+In-Reply-To: <7d31a484-e8cc-48ed-9b82-7a7896be0176@a1.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:n74gY/9l9l0fiqoSgElmnIavt43QAGQD/EQU04pbl7JhmnWpSso
+ 7LFTJo7L4nojTdXAbDVyoBpPpXYPSOt08pqgIcORrjuysQBNejYzSsxpbiz0Z9XYbMv6RqB
+ kyzKWgHY8M33IHYDkjdgCVezN6IpJ4tGKUv1Em8ZMuQGFxDUOwcJo6zbaREL3FjcY9dFuU2
+ lqRpUsfj/2+PZ5iaBn+7A==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:bmgyjEJzdqE=;08OCqmf1QKtNvit4pg/6ZclFW2P
+ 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
+ xUNTfQwllD2a8g1N8WENOchpYdchH7n3D
 
-From: Roberto Sassu <roberto.sassu@huawei.com>
+On 12/5/26 23:25, Johann Klammer wrote:
+> There were other, more subtle
+> inconsistencies in viafb.modes. wrote a perl
+> script to generate fb.modes from the table.
+> also X modelines.
 
-Introduce digest_cache_populate() to populate the digest cache from a
-digest list. Call it from digest_cache_init() if the inode is a regular
-file.
+I can see that it's useful, but looking at the fbdev code,
+there is a mode database already in drivers/video/fbdev/core/modedb.c
 
-It opens the file, adds a file/digest_cache pair to the digest_cache_files
-xarray, so that digest_cache_from_file() can retrieve the digest cache from
-the file, and schedules a work to read the content (with new file type
-READING_DIGEST_LIST, so that it can be mapped to a new hook in IMA; for now
-handle it in SELinux and IPE). Scheduling a work solves the problem of
-kernel_read_file() returning -EINTR.
+Can't this mode database be reused for viafb driver, instead of
+adding new (own) lines (as in patch #6)?
+Maybe you can use this script to check the modedb database too (at least o=
+nce)?
 
-Once the work is done, this function removes the file/digest cache pair
-from the xarray, calls digest_cache_strip_modsig() to strip a module-style
-appended signature, if present, and finally calls
-digest_cache_parse_digest_list() to parse the data.
-
-digest_cache_strip_modsig() does not verify the signature, it just prevents
-parsing from failing due to the unexpected data. Data verification already
-occurred during the kernel_read_file() call.
-
-The -ENOMEM, -ETXTBSY, -EBUSY, -EAGAIN, -EINTR and -ENOKEY errors are
-considered transient and cause the INVALID_CLEAR flag to be set in the
-digest cache, so that dig_owner is replaced at the next
-digest_cache_create() call. The remaining errors are considered permanent
-and cause INVALID_KEEP to be set, so that dig_owner is kept in the inode
-mark and the population is not retried.
-
-Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
----
- fs/digest_cache/Makefile         |   2 +-
- fs/digest_cache/internal.h       |  26 ++++++
- fs/digest_cache/main.c           |  37 +++++++++
- fs/digest_cache/modsig.c         |  67 ++++++++++++++++
- fs/digest_cache/populate.c       | 131 +++++++++++++++++++++++++++++++
- include/linux/kernel_read_file.h |   1 +
- security/ipe/hooks.c             |   4 +
- security/selinux/hooks.c         |   4 +-
- 8 files changed, 269 insertions(+), 3 deletions(-)
- create mode 100644 fs/digest_cache/modsig.c
- create mode 100644 fs/digest_cache/populate.c
-
-diff --git a/fs/digest_cache/Makefile b/fs/digest_cache/Makefile
-index 24a39e506685..a5b1d3085f55 100644
---- a/fs/digest_cache/Makefile
-+++ b/fs/digest_cache/Makefile
-@@ -5,4 +5,4 @@
- obj-$(CONFIG_INTEGRITY_DIGEST_CACHE) += digest_cache.o
- obj-$(CONFIG_DIGEST_CACHE_TLV_PARSER) += parsers/tlv.o
- 
--digest_cache-y := main.o new.o sysfs.o htable.o parsers.o
-+digest_cache-y := main.o new.o sysfs.o htable.o parsers.o populate.o modsig.o
-diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
-index dbbf05677e2c..d72d47bb88a7 100644
---- a/fs/digest_cache/internal.h
-+++ b/fs/digest_cache/internal.h
-@@ -12,12 +12,30 @@
- 
- #include <linux/fsnotify_backend.h>
- #include <linux/digest_cache.h>
-+#include <linux/workqueue.h>
- 
- /* Digest cache bits in flags. */
- #define INIT_IN_PROGRESS	0 /* Digest cache being initialized. */
- #define INVALID_KEEP		1 /* Digest cache invalid (keep dig_owner). */
- #define INVALID_CLEAR		2 /* Digest cache invalid (clear dig_owner). */
- 
-+/**
-+ * struct digest_cache_read_work - Structure to schedule reading a digest list
-+ * @work: Work structure
-+ * @file: File descriptor of the digest list to read
-+ * @data: Digest list data (updated)
-+ * @ret: Return value from kernel_read_file() (updated)
-+ *
-+ * This structure contains the necessary information to schedule reading a
-+ * digest list.
-+ */
-+struct digest_cache_read_work {
-+	struct work_struct work;
-+	struct file *file;
-+	void *data;
-+	int ret;
-+};
-+
- /**
-  * struct digest_cache_entry - Entry of a digest cache hash table
-  * @hnext: Pointer to the next element in the collision list
-@@ -204,4 +222,12 @@ void digest_cache_htable_free(struct digest_cache *digest_cache);
- int digest_cache_parse_digest_list(struct digest_cache *digest_cache,
- 				   const u8 *data, size_t data_len);
- 
-+/* populate.c */
-+struct digest_cache *digest_cache_from_file(struct file *file);
-+int digest_cache_populate(struct path *digest_list_path,
-+			  struct digest_cache *digest_cache);
-+
-+/* modsig.c */
-+size_t digest_cache_strip_modsig(const u8 *data, size_t data_len);
-+
- #endif /* _DIGEST_CACHE_INTERNAL_H */
-diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
-index f6251296b40c..917763d3ae36 100644
---- a/fs/digest_cache/main.c
-+++ b/fs/digest_cache/main.c
-@@ -117,6 +117,41 @@ static void digest_cache_free(struct digest_cache *digest_cache)
- 	kfree_rcu(digest_cache, rcu);
- }
- 
-+/**
-+ * digest_cache_init - Initialize the digest cache
-+ * @digest_list_path: Path structure of the digest list
-+ * @digest_cache: Digest cache being created
-+ *
-+ * Initialize the digest cache by calling digest_cache_populate() for regular
-+ * files. Set the INVALID_CLEAR digest cache flag on transient error, or
-+ * INVALID_KEEP on the remaining ones (considered permanent).
-+ */
-+static void digest_cache_init(struct path *digest_list_path,
-+			      struct digest_cache *digest_cache)
-+{
-+	struct inode *inode;
-+	bool retry = true;
-+	int ret = 0;
-+
-+	inode = d_backing_inode(digest_list_path->dentry);
-+	if (S_ISREG(inode->i_mode))
-+		ret = digest_cache_populate(digest_list_path, digest_cache);
-+
-+	if (ret < 0) {
-+		if (ret == -ENOMEM || ret == -ETXTBSY || ret == -EBUSY ||
-+		    ret == -EAGAIN || ret == -EINTR || ret == -ENOKEY) {
-+			set_bit(INVALID_CLEAR, &digest_cache->flags);
-+		} else {
-+			set_bit(INVALID_KEEP, &digest_cache->flags);
-+			retry = false;
-+		}
-+
-+		pr_debug("Failed to initialize digest cache %s:%llu ret: %d (%s)\n",
-+			 digest_cache->path_str, digest_cache->serial, ret,
-+			 (retry) ? "retry" : "keep");
-+	}
-+}
-+
- /**
-  * digest_cache_alloc_init - Allocate and initialize a new digest cache
-  * @path_str: Path string of the digest list
-@@ -204,6 +239,8 @@ digest_cache_init_wait_check(struct file *file_user,
- 		goto out;
- 	}
- 
-+	digest_cache_init(digest_list_path, digest_cache);
-+
- 	/* Notify initialization complete. */
- 	clear_and_wake_up_bit(INIT_IN_PROGRESS, &digest_cache->flags);
- 	pr_debug("Digest cache %s:%llu, initialization completed\n",
-diff --git a/fs/digest_cache/modsig.c b/fs/digest_cache/modsig.c
-new file mode 100644
-index 000000000000..d7cc2e284dbc
---- /dev/null
-+++ b/fs/digest_cache/modsig.c
-@@ -0,0 +1,67 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2012 Red Hat, Inc. All Rights Reserved.
-+ * Copyright (C) 2019  IBM Corporation
-+ * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
-+ *
-+ * Author: Roberto Sassu <roberto.sassu@huawei.com>
-+ *
-+ * Strip module-style appended signatures.
-+ */
-+
-+#define pr_fmt(fmt) "digest_cache: "fmt
-+#include <linux/module.h>
-+#include <linux/module_signature.h>
-+#include <linux/unaligned.h>
-+
-+#include "internal.h"
-+
-+/**
-+ * digest_cache_strip_modsig - Strip module-style appended sig from digest list
-+ * @data: Data to parse
-+ * @data_len: Length of @data
-+ *
-+ * This function strips the module-style appended signature from a digest list,
-+ * if present.
-+ *
-+ * Return: Size of stripped data on success, original size otherwise.
-+ */
-+size_t digest_cache_strip_modsig(const u8 *data, size_t data_len)
-+{
-+	const size_t marker_len = strlen(MODULE_SIGNATURE_MARKER);
-+	const struct module_signature *sig;
-+	size_t parsed_data_len = data_len;
-+	size_t sig_len;
-+	const void *p;
-+
-+	/* From ima_modsig.c */
-+	if (data_len <= marker_len + sizeof(*sig))
-+		return data_len;
-+
-+	p = data + parsed_data_len - marker_len;
-+	if (memcmp(p, MODULE_SIGNATURE_MARKER, marker_len))
-+		return data_len;
-+
-+	parsed_data_len -= marker_len;
-+	sig = (const struct module_signature *)(p - sizeof(*sig));
-+	sig_len = get_unaligned_be32(&sig->sig_len);
-+
-+	/* From module_signature.c */
-+	if (sig_len >= parsed_data_len - sizeof(*sig))
-+		return data_len;
-+
-+	/* Unlike for module signatures, accept all signature types. */
-+	if (sig->algo != 0 ||
-+	    sig->hash != 0 ||
-+	    sig->signer_len != 0 ||
-+	    sig->key_id_len != 0 ||
-+	    sig->__pad[0] != 0 ||
-+	    sig->__pad[1] != 0 ||
-+	    sig->__pad[2] != 0) {
-+		pr_debug("Signature info has unexpected non-zero params\n");
-+		return data_len;
-+	}
-+
-+	parsed_data_len -= sig_len + sizeof(*sig);
-+	return parsed_data_len;
-+}
-diff --git a/fs/digest_cache/populate.c b/fs/digest_cache/populate.c
-new file mode 100644
-index 000000000000..5046b9728a7a
---- /dev/null
-+++ b/fs/digest_cache/populate.c
-@@ -0,0 +1,131 @@
-+// SPDX-License-Identifier: GPL-2.0 OR MIT
-+/*
-+ * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
-+ *
-+ * Author: Roberto Sassu <roberto.sassu@huawei.com>
-+ *
-+ * Implement the code to populate a digest cache.
-+ */
-+
-+#define pr_fmt(fmt) "digest_cache: "fmt
-+#include <linux/vmalloc.h>
-+#include <linux/xarray.h>
-+#include <linux/kernel_read_file.h>
-+
-+#include "internal.h"
-+
-+static DEFINE_XARRAY(digest_cache_files);
-+
-+/**
-+ * digest_cache_from_file - Obtain the digest cache being created from file desc
-+ * @file: File descriptor of the digest list
-+ *
-+ * This function returns the digest cache keyed by the file descriptor pointer
-+ * value. There is no risk of pointer reuse because the xarray entry remains
-+ * in the xarray only while the file descriptor is still referenced. Also, no
-+ * digest cache reference is taken since the one from digest_cache_populate()
-+ * is valid while the entry is in the xarray.
-+ *
-+ * Return: The digest cache keyed by the file descriptor on success,
-+ *	   NULL otherwise.
-+ */
-+struct digest_cache *digest_cache_from_file(struct file *file)
-+{
-+	return xa_load(&digest_cache_files, (unsigned long)file);
-+}
-+
-+/**
-+ * digest_cache_read_digest_list - Read a digest list
-+ * @work: Work structure
-+ *
-+ * This function is invoked by schedule_work() to read a digest list.
-+ *
-+ * It does not return a value, but stores the result in the passed structure.
-+ */
-+static void digest_cache_read_digest_list(struct work_struct *work)
-+{
-+	struct digest_cache_read_work *w;
-+
-+	w = container_of(work, struct digest_cache_read_work, work);
-+
-+	w->ret = kernel_read_file(w->file, 0, &w->data, INT_MAX, NULL,
-+				  READING_DIGEST_LIST);
-+}
-+
-+/**
-+ * digest_cache_populate - Populate a digest cache from a digest list
-+ * @digest_list_path: Path structure of the digest list
-+ * @digest_cache: Digest cache
-+ *
-+ * This function opens the digest list for reading it, and adds the file
-+ * descriptor/digest cache pair to an xarray so that the latter can be
-+ * retrieved from the former (during the security hook kernel_post_read_file).
-+ *
-+ * There is no need to take a new digest cache reference because the passed
-+ * one does not go away while this function is executed, and the xarray entry
-+ * is added/deleted here.
-+ *
-+ * Then, this function schedules a work to read the digest list and, once the
-+ * work is done, it removes the xarray entry, calls digest_cache_strip_modsig()
-+ * to strip a module-style appended signature and
-+ * digest_cache_parse_digest_list() for extracting and adding digests to the
-+ * digest cache.
-+ *
-+ * Return: Zero on success, a negative value otherwise.
-+ */
-+int digest_cache_populate(struct path *digest_list_path,
-+			  struct digest_cache *digest_cache)
-+{
-+	struct digest_cache_read_work w;
-+	struct file *file;
-+	void *data;
-+	size_t data_len;
-+	int ret;
-+
-+	file = kernel_file_open(digest_list_path, O_RDONLY, digest_cache_cred);
-+	if (IS_ERR(file)) {
-+		pr_debug("Unable to open digest list %s, ret: %ld\n",
-+			 digest_cache->path_str, PTR_ERR(file));
-+		return PTR_ERR(file);
-+	}
-+
-+	ret = xa_err(xa_store(&digest_cache_files, (unsigned long)file,
-+			      digest_cache, GFP_KERNEL));
-+	if (ret < 0) {
-+		pr_debug("Cannot cache file descriptor of digest list %s, ret: %d\n",
-+			 digest_cache->path_str, ret);
-+		fput(file);
-+		return ret;
-+	}
-+
-+	w.data = NULL;
-+	w.file = file;
-+	INIT_WORK_ONSTACK(&w.work, digest_cache_read_digest_list);
-+
-+	queue_work(system_dfl_wq, &w.work);
-+	flush_work(&w.work);
-+	destroy_work_on_stack(&w.work);
-+
-+	xa_erase(&digest_cache_files, (unsigned long)file);
-+	fput(file);
-+
-+	ret = w.ret;
-+	data = w.data;
-+
-+	if (ret < 0) {
-+		pr_debug("Unable to read digest list %s, ret: %d\n",
-+			 digest_cache->path_str, ret);
-+		return ret;
-+	}
-+
-+	data_len = digest_cache_strip_modsig(data, ret);
-+
-+	/* Digest list parsers initialize the hash table and add the digests. */
-+	ret = digest_cache_parse_digest_list(digest_cache, data, data_len);
-+	if (ret < 0)
-+		pr_debug("Error parsing digest list %s, ret: %d\n",
-+			 digest_cache->path_str, ret);
-+
-+	vfree(data);
-+	return ret;
-+}
-diff --git a/include/linux/kernel_read_file.h b/include/linux/kernel_read_file.h
-index d613a7b4dd35..abfdb6b2c754 100644
---- a/include/linux/kernel_read_file.h
-+++ b/include/linux/kernel_read_file.h
-@@ -15,6 +15,7 @@
- 	id(POLICY, security-policy)		\
- 	id(X509_CERTIFICATE, x509-certificate)	\
- 	id(MODULE_COMPRESSED, kernel-module-compressed) \
-+	id(DIGEST_LIST, digest-list)	\
- 	id(MAX_ID, )
- 
- #define __fid_enumify(ENUM, dummy) READING_ ## ENUM,
-diff --git a/security/ipe/hooks.c b/security/ipe/hooks.c
-index d878b52ceec8..274d48476d07 100644
---- a/security/ipe/hooks.c
-+++ b/security/ipe/hooks.c
-@@ -161,6 +161,10 @@ int ipe_kernel_read_file(struct file *file, enum kernel_read_file_id id,
- 	case READING_X509_CERTIFICATE:
- 		op = IPE_OP_X509;
- 		break;
-+	case READING_DIGEST_LIST:
-+		/* No dedicated operation yet, use the global default action. */
-+		op = IPE_OP_INVALID;
-+		break;
- 	default:
- 		op = IPE_OP_INVALID;
- 		WARN(1, "no rule setup for kernel_read_file enum %d", id);
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 3f4a6ddee322..f294a47586e9 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -4528,7 +4528,7 @@ static int selinux_kernel_read_file(struct file *file,
- {
- 	int rc = 0;
- 
--	BUILD_BUG_ON_MSG(READING_MAX_ID > 8,
-+	BUILD_BUG_ON_MSG(READING_MAX_ID > 9,
- 			 "New kernel_read_file_id introduced; update SELinux!");
- 
- 	switch (id) {
-@@ -4565,7 +4565,7 @@ static int selinux_kernel_load_data(enum kernel_load_data_id id, bool contents)
- {
- 	int rc = 0;
- 
--	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 8,
-+	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 9,
- 			 "New kernel_load_data_id introduced; update SELinux!");
- 
- 	switch (id) {
--- 
-2.43.0
+Helge
+ =20
+> Signed-off-by: Johann Klammer <klammerj@a1.net>
+> ---
+> diff '--color=3Dauto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '=
+*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gen=
+too.orig/drivers/video/fbdev/via/genmodes.pl linux-7.3.0-gentoo.work/drive=
+rs/video/fbdev/via/genmodes.pl
+> --- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/genmodes.pl	1970-01-=
+01 01:00:00.000000000 +0100
+> +++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/genmodes.pl	2026-12-=
+05 20:39:02.136294302 +0100
+> @@ -0,0 +1,58 @@
+> +#!/usr/bin/perl
+> +use strict;
+> +use warnings;
+> +use open qw< :encoding(UTF-8) >;
+> +
+> +        open(my $in,  "<",  "input.txt")  or die "Can't open input.txt:=
+ $!";
+> +        open(my $mo, ">",  "modelines.txt") or die "Can't open modeline=
+s.txt: $!";
+> +        open(my $fb, ">",  "fbmodes.txt") or die "Can't open fbmodes.tx=
+t: $!";
+> +	$/=3Dundef;
+> +	my $file =3D readline($in);
+> +	$file =3D~ s{/\*.*?\*/} {}gs;
+> +	$/=3D"\n";
+> +	$\=3D"\n";
+> +	open(my $sf, '<',\$file) or die "Could not open string for reading";
+> +        while(<$sf>){
+> +        	if(
+> +        	my ($name, $refresh, $xres, $yres, $pixclock, $left_margin, $r=
+ight_margin,
+> +        	$upper_margin, $lower_margin, $hsync_len, $vsync_len, $sync, $=
+vmode, $flags)=3D
+> +        	($_ =3D~ /\{([^,]+),\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d=
++)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)=
+\s*,([^,]+),([^,]+),([^,]+)\}/))
+> +        	{
+> +
+> +        		my $modeline =3D "# ${xres}x${yres} $refresh Hz\n";
+> +        		my $dcf =3D 1/($pixclock * 1.0e-6);
+> +        		my $hr =3D $xres;
+> +        		my $sh1 =3D $hr + $right_margin;
+> +        		my $sh2 =3D $sh1 + $hsync_len;
+> +        		my $hfl =3D $sh2 + $left_margin;
+> +        		my $vr =3D $yres;
+> +        		my $sv1 =3D $vr + $lower_margin;
+> +        		my $sv2 =3D $sv1 + $vsync_len;
+> +        		my $vfl =3D $sv2 + $upper_margin;
+> +        		my $mhs =3D sprintf '%.2f', $dcf;
+> +        		my $hss =3D " -HSync";
+> +        		my $vss =3D " -VSync";
+> +        		my $dbs =3D "";
+> +        		my $hrf =3D 1000.0*$dcf/$hfl;
+> +        		my $hrfs =3D sprintf '%.2f', $hrf;
+> +        		if( $sync =3D~ /FB_SYNC_VERT_HIGH_ACT/){ $vss =3D " +VSync";}
+> +        		if( $sync =3D~ /FB_SYNC_HOR_HIGH_ACT/){ $hss =3D " +HSync";}
+> +        		if( $vmode =3D~ /FB_VMODE_DOUBLE/){ $dbs =3D " DoubleScan";}
+> +        		print $mo "${modeline}Modeline \"${xres}x${yres}-${refresh}\"=
+ $mhs $hr $sh1 $sh2 $hfl $vr $sv1 $sv2 ${vfl}${dbs}${vss}${hss}";
+> +        		print $fb "mode \"${xres}x${yres}-${refresh}\"";
+> +        		print $fb "#D: ${mhs}MHz, H: ${hrfs}kHz, V:${refresh}Hz";
+> +        		print $fb "geometry $xres $yres $xres $yres 32";
+> +        		$hss =3D "";
+> +        		$vss =3D "";
+> +        		$dbs =3D "";
+> +        		if( $sync =3D~ /FB_SYNC_VERT_HIGH_ACT/){ $vss =3D "vsync high=
+ ";}
+> +        		if( $sync =3D~ /FB_SYNC_HOR_HIGH_ACT/){ $hss =3D "hsync high =
+";}
+> +        		if( $vmode =3D~ /FB_VMODE_DOUBLE/){ $dbs =3D "double true ";}
+> +        		print $fb "timings $pixclock $left_margin $right_margin $uppe=
+r_margin $lower_margin $hsync_len $vsync_len ${hss}${vss}${dbs}endmode";
+> +        	}
+> +        }
+> +
+> +        close $in or die "$in: $!";
+> +        close $mo or die "$mo: $!";
+> +        close $fb or die "$fb: $!";
+> +
 
