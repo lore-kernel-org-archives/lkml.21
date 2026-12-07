@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638868;
-	b=mJt5mLvDwW1rKQmnaxZ1MzK7NFqqGSCxDGTmziAOiXVR/qIlFNOJG/3VvlO6FY97M8Z3
-	 ecdN5MwvnlfvFQaN5ebxBxOmJfQzDdhOqzf136p0adL4RDt2EVrxkaSUsrFfDu+zQJmNW
-	 0lVYMCvXMn+zVggitfE0K5/ktrw954wS2ccY8jqyV+60o1x9SBTZRcB/RNXNCfi1MFOMe
-	 1NN8sTyazyqWCkMV7yltkOwLn0E4cyglpJf+WUG3HGHfQAYnBhLIZqMJLu7z/YFtWCxh0
-	 Pd5OGeNYLEtNb2sG+8jbdHexbjjmdRtNwf7Cx9tdJeApEUmaNXePcyO2xJtY5xx9oFQ==
+	t=1796638870;
+	b=aOA/CiEqQDxNbnErIbkBTV2icespmG/18aDLjiHoSKM9BihzVt1XE8UpVCqARNeBIU0T
+	 2gQNFRo5zNmnM1mjtvtz/maDQ8vHw9IIhI+u2LYARI2NgwmyrLhusxrvca9Xi72Qmefzd
+	 qdkXuDBXktgC/sZnSnSrLbhSOYPIuZmA9TRKJKbjR1W9D7t7cmEKxXDiVwCfdBg8JM0hZ
+	 /77zMqfMzVlbhHU+0T1792EvnfOQd3d6eEmZp0jjCOk3wF6NGSh1CVvWT14s+12GCBc6P
+	 nSDrUFxLIJohj4D4eZtN5sNllTtg3/Blv/RbxfY50/wNslhpGK6RohjcPsrm1KfVfyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638868;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=1aJdyGybpvjLaXJktItEGsjS0X05EiMQW3XsjLDte5Q=;
-	b=AjB7J/EIPXfFlHEpWc4gJs9ThkvKO/ohmXfv1Z5jsatNsFro9fByXO+uqGavdxD22LVP
-	 xlT8ttifMNIM54XMX3qV4lX1qy9M9C84nUJv4s4dIg/uTpvI4pJPBn+wl1/ZeGuxwGW07
-	 3W7JIG7VbSv0/t2TvZCtlbCn5xRZ4mtwRjraPKBt/9km26wcK+UVp6haplsmxLKc0go9d
-	 S0CZxHRehbO0o80VmYyH55D+k2yWNCtZhvn5lf9meYMoQ1BIM0dh/0gMxrP82jm/3ik1b
-	 OtSnNCQJgB/EQGkCTMyc45eCUt26Ct3SbySXPiy7jdEDmJnpHbj7W/I0uOCTK1X+eVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638870;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Zpd610zv8Nko+N38gmEKyPCLhfGhkz6kVkBWhj50XBo=;
+	b=llSZRARfi1Mq6Olf3SUlUURkS2lud+W8iCBFDJN7Jp0XT6hkZDxFUFtlGsXZD809yfSZ
+	 m55Cv8z8V/kv2bqU3UOj8P90TCA//lCAD99GAz2G2E9C4y0F7MTSmsY64n1g1V7btmS2q
+	 DPFARmAkwNTJIlnRnuK3LhCGKDxXSLbMtUw2l/KrfuFEk03Y/XbFMiFaFGPGzhNq1BFcb
+	 SwemswJx6hBrXrAC29yJ27Fl5M4XN07jOl60+1mTSH4wISattTLG1D5Nu1I12Fn5v8z8S
+	 ryRJAvRwLmLB7JnjT2JgisyLOxMOJ18bs2YGKKxsdIEXxeVvsCWcROMIKJhQoqHwiqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z7om1JOM;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UL3oEOPY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B5D606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:21:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B5D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BC644606A32F;
+	Mon,  7 Dec 2026 10:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z7om1JOM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796638867;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1aJdyGybpvjLaXJktItEGsjS0X05EiMQW3XsjLDte5Q=;
-	b=Z7om1JOMV70r3lwZif+mN6nuFualsXdFixrY5zkc+CfjKH4zT5KEZoDSY+vyA4MJa8hsvW
-	88EZWyd//cRs4l1NE7qjQyxDuSDOjTaBDG0l2biy0re0d04FD87JxZcJH2vkMZdPjfWo4K
-	3FDriGNScuiOWB6UjS/Zu2wnxwlLk4o=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-338-xh6mTgwZNPycs8aGLVwRhg-1; Mon,
- 7 Dec 2026 10:21:02 +0000
-X-MC-Unique: xh6mTgwZNPycs8aGLVwRhg-1
-X-Mimecast-MFC-AGG-ID: xh6mTgwZNPycs8aGLVwRhg_1796638859
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E7164193FA86;
-	Mon,  7 Dec 2026 10:20:58 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C1AEC18004F7;
-	Mon,  7 Dec 2026 10:20:52 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev@vger.kernel.org
-Cc: Petr Oros <poros@redhat.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Henry Tieman <henry.w.tieman@intel.com>,
-	Anirudh Venkataramanan <anirudh.venkataramanan@intel.com>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Jesse Brandeburg <jbrandeb@kernel.org>,
-	Preethi Banala <preethi.banala@intel.com>,
-	Kiran Patil <kiran.patil@intel.com>,
-	Dan Nowlin <dan.nowlin@intel.com>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Alexander Nowlin <alexander.nowlin@intel.com>,
-	Ivan Vecera <ivecera@redhat.com>
-Subject: [PATCH net v2 03/10] ice: stop the LAN Tx queues when ice_vsi_open() fails
-Date: Mon,  7 Dec 2026 11:20:20 +0100
-Message-ID: <20261207102028.1027184-4-poros@redhat.com>
-In-Reply-To: <20261207102028.1027184-1-poros@redhat.com>
-References: <20261207102028.1027184-1-poros@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UL3oEOPY
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6E2191F00936;
+	Mon,  7 Dec 2026 10:21:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796638870;
+	bh=Zpd610zv8Nko+N38gmEKyPCLhfGhkz6kVkBWhj50XBo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UL3oEOPY+pz6IB5Yo9TgNyox1W0zns1ueUv4jNjUwEO06cYqlavobEUTpW4eJMJlb
+	 3YRPeVCWzr9Hu+7H+G9V+ymFHUUhR9M3nzhGuCtSfziLD6xfQnRgBuzjLiREScSjKv
+	 51Gg2CVPigQ5TaECJ9xytC6pS4KYCRacCRvW6IECIckgHm95sOKazy+7hbeHysmRgn
+	 F8ynM2kc5figSrR3tCDVvEWecp8O9+rgoksqt5d1t6JxX4OeRIPA9jU0CL3kpWXfyN
+	 WWehROF7mn6KQlAHl9EyEmBLbYhU4genNaHhdW8hNlBRleb6gLPIFtiSiyj5QmMTz3
+	 36vJwDTiqP4mg==
+Date: Mon, 7 Dec 2026 11:21:06 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: kernel test robot <lkp@intel.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: Re: drivers/nvmem/core.c:1061:15: sparse: sparse: incorrect type in
+ initializer (different base types)
+Message-ID: <zxdb7mamgqb5jx6zf23oz4sibtalcs4pj3pz4og6ndcs3qtuxl@xghbhymlpp6e>
+References: <20261205085222.ng09iXZK-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,79 +58,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205085222.ng09iXZK-lkp@intel.com>
 
-ice_vsi_cfg_lan() adds the LAN (and XDP) Tx queues to the scheduler and
-enables them in hardware. If anything after it fails in ice_vsi_open(),
-for example requesting the MSI-X vectors, the error path only frees the
-ring memory and leaves the queues configured. Every following open then
-fails to add the same queues again and the netdev can not be brought up
-until the driver is reloaded:
+On Sun, Dec 06, 2026 at 12:28:38PM +0100, kernel test robot wrote:
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+> head:   28a23309c8e40d651faf4cc3cc9b71458a11b987
+> commit: 6a7b4134fb7ad56c62dcce032607eda51f2ced24 nvmem: protect nvmem_device::ops with SRCU
+> date:   9 weeks ago
+> config: sparc-randconfig-r2300-20261203 (https://download.01.org/0day-ci/archive/20261205/20261205085222.ng09iXZK-lkp@intel.com/config)
+> compiler: sparc-linux-gcc (GCC) 14.4.0
+> sparse: v0.6.5-rc1-94-g0d159c10
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205085222.ng09iXZK-lkp@intel.com/reproduce)
+> 
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Fixes: 6a7b4134fb7a ("nvmem: protect nvmem_device::ops with SRCU")
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261205085222.ng09iXZK-lkp@intel.com/
+> 
+> sparse warnings: (new ones prefixed by >>)
+> >> drivers/nvmem/core.c:1061:15: sparse: sparse: incorrect type in initializer (different base types) @@     expected void *__tmp @@     got struct nvmem_operations * @@
+>    drivers/nvmem/core.c:1061:15: sparse:     expected void *__tmp
+>    drivers/nvmem/core.c:1061:15: sparse:     got struct nvmem_operations *
+>    drivers/nvmem/core.c:1084:15: sparse: sparse: incorrect type in initializer (different base types) @@     expected void *__tmp @@     got struct nvmem_operations * @@
+>    drivers/nvmem/core.c:1084:15: sparse:     expected void *__tmp
+>    drivers/nvmem/core.c:1084:15: sparse:     got struct nvmem_operations *
+> 
+> vim +1061 drivers/nvmem/core.c
+> 
+>   1047	
+>   1048		blocking_notifier_call_chain(&nvmem_notifier, NVMEM_ADD, nvmem);
+>   1049	
+>   1050		return nvmem;
+>   1051	
+>   1052	#ifdef CONFIG_NVMEM_SYSFS
+>   1053	err_destroy_layout:
+>   1054		nvmem_destroy_layout(nvmem);
+>   1055	#endif
+>   1056	err_remove_dev:
+>   1057		device_del(&nvmem->dev);
+>   1058	err_remove_compat:
+>   1059		nvmem_sysfs_remove_compat(nvmem);
+>   1060	err_put_device:
+> > 1061		ops = rcu_replace_pointer(nvmem->ops, NULL, true);
+>   1062		synchronize_srcu(&nvmem->srcu);
+>   1063		put_device(&nvmem->dev);
+>   1064		kfree(ops);
+>   1065	
+>   1066		return ERR_PTR(rval);
+>   1067	}
+>   1068	EXPORT_SYMBOL_GPL(nvmem_register);
+>   1069	
+> 
+> -- 
+> 0-DAY CI Kernel Test Service
+> https://github.com/intel/lkp-tests/wiki
 
-  ice 0000:04:00.2: Failed to set LAN Tx queue context, error: -5
-  ice 0000:04:00.2 enp4s0f2np2: Failed to open VSI 0x0010 on switch 0x0002
+This is a false-positive in sparse like all the other revent reports about
+rcu_replace_pointer().
 
-Stop the Tx queues on the error paths that run after ice_vsi_cfg_lan().
-The ice_up_complete() failure path already does it through ice_down(),
-so let it skip the new step.
-
-There is no i40e counterpart of this fix, i40e does not add its Tx
-queues through the admin queue. It was found while verifying the
-previous patch. With the IRQ unwind fixed the warnings were gone, but
-the netdev still could not be opened again after the forced
-request_irq failure.
-
-Fixes: cdedef59deb0 ("ice: Configure VSIs for Tx/Rx")
-Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
-Signed-off-by: Petr Oros <poros@redhat.com>
----
-v2:
-- repost directly to netdev, no functional change
-- dropped the Assisted-by tag, the process documentation no longer asks
-  for it
-
-v1: https://lore.kernel.org/all/20261002130752.2597259-4-poros@redhat.com/
----
- drivers/net/ethernet/intel/ice/ice_main.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 5533f5d2a38dc2..2857f83fc5ef71 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -7501,13 +7501,13 @@ int ice_vsi_open(struct ice_vsi *vsi)
- 
- 	err = ice_vsi_cfg_lan(vsi);
- 	if (err)
--		goto err_setup_rx;
-+		goto err_stop_tx;
- 
- 	snprintf(int_name, sizeof(int_name) - 1, "%s-%s",
- 		 dev_driver_string(ice_pf_to_dev(pf)), vsi->netdev->name);
- 	err = ice_vsi_req_irq_msix(vsi, int_name);
- 	if (err)
--		goto err_setup_rx;
-+		goto err_stop_tx;
- 
- 	if (bitmap_empty(pf->txtime_txqs, pf->max_pf_txqs))
- 		ice_vsi_cfg_netdev_tc(vsi, vsi->tc_cfg.ena_tc);
-@@ -7533,8 +7533,14 @@ int ice_vsi_open(struct ice_vsi *vsi)
- 
- err_up_complete:
- 	ice_down(vsi);
-+	ice_vsi_free_irq(vsi);
-+	goto err_setup_rx;
- err_set_qs:
- 	ice_vsi_free_irq(vsi);
-+err_stop_tx:
-+	ice_vsi_stop_lan_tx_rings(vsi, ICE_NO_RESET, 0);
-+	if (vsi->xdp_rings)
-+		ice_vsi_stop_xdp_tx_rings(vsi);
- err_setup_rx:
- 	ice_vsi_free_rx_rings(vsi);
- err_setup_tx:
--- 
-2.56.1
-
+Thanks,
+Bartosz
