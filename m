@@ -1,45 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617297;
-	b=lF5uHwL8wG2tPUehLs6Pgjy9B3Z47/W7L8sfFvRzNj+Wsrj4FvCxpO/CBwSO5xmwJGTr
-	 7F8NyEMcas67rDug6b4awzy+jXFvFKVzTM+7xsS2oCSALb+MXj1T0gPAWdtwuuBJvXFx3
-	 +kFLCcCSvCsma7xMcsdDOCQI8asiwq8d+auus4rZNS2SGWsUu2o08zmiQKps9w3ta+3Pm
-	 tAwirQu2uqTVcDo5kQPJ4sC/q2Y8YH1lSdVlC6wdED6E+l3uW2rmGi0YqA9uv5h88NqJ1
-	 UCcWa01PAicECKPpTE3kUh4c5tVPfFVyiM/bxvt9CewJiTPbMGDX85Uc2TzUbQ4uv8Q==
+	t=1796617309;
+	b=IuK95XKTofP6S9hQyY4krXrEQkfPA+2PbNicz9JQryK2y4WuXv1BCWX7AP9LVXicA/gL
+	 G9XkEUpHPrkBuRBs7qr0FVsD3UkUj9p3BM9XAtpC1ftmhTjdbZ3jIxe2cWsk+8G9S5KhE
+	 7dScSg4WO8V/CUcefZt+QV4tp6xwLwS2S+WTOX7/jUfdXseWJ37IQy5B6N+J7ihRiGkUV
+	 1e73AuouN3UWzHx8wtuOqQe1VxsRKiDpv6/cCqaPzq9QTc26BcIid/2KIKCAuILKeHBQ/
+	 Y6UwGf5anCvCEMBmkyqWqUMq42xN5qQAomS8dNwTyJKqRlX0p29ocot4jI8y+g1qpRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617297;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=aphSL5qMsyuBBob6p9RhG4I8q/OlaBFMWSmzEgFd4Jo=;
-	b=AX8+ZJ7qtbwwBw59TDYCnL8C0XLKWwDpWsZrzqrR4iSXwGcXn25af04bYdvuCg8kJurj
-	 uv186ixlUhd1yIb89y9zpqVILrYcBZISkEkaVpYkiF4aXrj8LkeREUfLiiroOUvCKB3Sa
-	 f3aL1ZV3IGQhW6RTYwTA70bAOI+5dg6/WKiUOYvYoT52cWymTa/3pudRlZuzILCIEokOe
-	 Ki/0Ew/mr5BzWTi0RGe6IycYsvke3tVtBc5G0tuiF1fK4pk4yPdwmtufcnE3p52Wk9kfx
-	 0WdvgMuDg2vSMokdD+ZHQtPiorBx+aR56UOxUgzj2oCMAHjwyP3COCVnZU5KBNLK0Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617309;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cP+ObODHSDJ//E5lkjJaWov+NB/g+GJUV41BhHFAHEo=;
+	b=IsrqLnrSesHPZ1u+ZPSE45GO9MgWWkI8/X1xt25WGVIlovMGa1iKI/ZOjMYB+QGNPqQ/
+	 fU6xuKL27LYPmLl8SGEz8pv4HERAfwe1rhL+R4pQ7YJGiZUHHQLoAYbItUEotFhlc3FL8
+	 +58bAoqJaQQdyz7sI/GQTNhV+SREw5ZGints/1xsGZwM9gSfNi6YhTiH/L813itPDnqer
+	 DpJ9tgy42LJeep00wBxI0l3h+z82XWZpjKowJU2Rmj0BM/iKoewqhvUhLz5kD2D8zHr7t
+	 9uA6K5bKVi/a4UrR6+ucnu+1HiO8nP50WA80gTGsTL+YJBtVJ2lx2wP0DkttPv+qNbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLpvfqLG;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="p/tr4iij";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D953E606A31F;
-	Mon,  7 Dec 2026 04:21:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B73606A31D;
+	Mon,  7 Dec 2026 04:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLpvfqLG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE881F00936;
-	Mon,  7 Dec 2026 04:21:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796617297;
-	bh=aphSL5qMsyuBBob6p9RhG4I8q/OlaBFMWSmzEgFd4Jo=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=hLpvfqLGAtUSFARhZVKUjx32skoIoD3rXa2jIoTPPbEzNJFdzMSIi7k0Z6q2nTgRC
-	 4V+TJp6llCCx/7QWeI3NxBUC7zoEl3CV+Qpz+F2dfQCLrvKljuhSsawM0OE8R4jv3c
-	 CyZWnpCul2iBOMgp6jKzK6ngyTMfFwlZeCrqMWXhCaRsGYBaJ61mnIIYfIMbJlqa7X
-	 ud8m/IP9fIns9uSP0rYXjUTVbAs66Pv8w8IIe/0noUDV+3IHMpFnjJV0A8877mOI2o
-	 gJVdrVKaY3eG9+pyPTZg8oeyWGKxrnMqcWP8hG3lWSab0ircquW8CocXUXA0W4dNcY
-	 ZXNjjekiRiBNQ==
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=p/tr4iij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D2A1F0093B;
+	Mon,  7 Dec 2026 04:21:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796617309;
+	bh=cP+ObODHSDJ//E5lkjJaWov+NB/g+GJUV41BhHFAHEo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=p/tr4iija68mMquFPzZZacRtesMeURhKa52a1tCIbU3ZuRL2GaYUbDvAvwXbri93/
+	 yFiR8+qA9T3/xAc7h59zpXw0rKksbQDNX1HgHocqboKNK7NymRa/OCMcSPycPNg1dM
+	 /9F+xneyWCdA8Tgj4G5tawsHCnmUYvqiGxIdLMrk=
+Date: Sun, 6 Dec 2026 20:21:47 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, Vlastimil
+ Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, Pedro
+ Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, Jann Horn
+ <jannh@google.com>, Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, Kefeng
+ Wang <wangkefeng.wang@huawei.com>, Usama Arif <usama.arif@linux.dev>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] mm/mincore: check each page's own swap slot in a large
+ shmem entry
+Message-Id: <20261206202147.45452ba4fe03ab0cd5464718@linux-foundation.org>
+In-Reply-To: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
+References: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,39 +62,52 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 2/3] dt-bindings: arm: rockchip: Add Mekotronics
- R58X-Pro
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ricardo Pardini <ricardo@pardini.net>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261205-rk3588-mekotronics-r58x-pro-v3-2-1cef1cdf1e13@pardini.net>
-References: <20261205-rk3588-mekotronics-r58x-pro-v3-0-1cef1cdf1e13@pardini.net>
- <20261205-rk3588-mekotronics-r58x-pro-v3-2-1cef1cdf1e13@pardini.net>
-Date: Mon, 07 Dec 2026 05:21:33 +0100
-Message-Id: <179661729368.531324.14457542426320875825.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-12-05 19:47 +0100, Ricardo Pardini wrote:
-> Add the compatible for the Mekotronics R58X-Pro, an industrial mini PC
-> based on the Rockchip RK3588 SoC.
+On Sun,  6 Dec 2026 04:21:54 +0000 Hang Zhengyang <hang.zhengyang1010@gmail.com> wrote:
+
+> When a large shmem folio is swapped out, the page cache holds one
+> multi-index swap entry with the swap slot of the first index.
+> mincore_page() gets this entry for every index the entry covers and
+> looks up that first slot in the swap cache, so every page of the entry
+> gets the answer for the first page.
 > 
-> Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
-> ---
->  Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
+> The swap cache can hold some slots of a large entry but not others.
+> MADV_WILLNEED on shmem reads in only the first slot of a large entry:
+> once a 2M tmpfs huge folio has been swapped out and has left the swap
+> cache, MADV_WILLNEED on its range makes mincore() report all 512 pages
+> resident, but touching page 255 or page 510 still takes a major fault.
+> 
+> Add the page's offset in the entry to the swap slot, as
+> shmem_swapin_folio() does, after checking that the entry is still
+> there.
+> 
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+So mincore has been busted for a couple of years and nobody noticed.
 
-Best regards,
-Krzysztof
+And our selftests never caught it.
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+And there's a somewhat similar issue in MADV_WILLNEED.  It's a
+performance thing rather than a correctness thing, but it's arguably
+more serious: MADV_WILLNEED only brings in first 4k page of a
+swapped-out large shmem folio so the remainder will still get major
+faults.  
+
+Your fix lgtm, thanks.  I prepared and tested a 4-patch series:
+
+1: add selftesting for 2
+2: add selftesting for 4
+3: your fix
+4: fix MADV_WILLNEED
+
+I like the selftest to precede the fix to make the fix more easily
+demonstrable.  This does create a tiny bisection hole but nobody will
+care.
+
+The MADV_WILLNEED fix is somewhat partial - it brings in the memory as
+order-0 folios, which is current behavior.  A later optimization could
+make MADV_WILLNEED use larger folios.
+
+I'll send those out now - please review.
