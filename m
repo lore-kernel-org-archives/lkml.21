@@ -1,87 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658395;
-	b=pknOZrAP4XRWlS8fb0qVTU3GZOLmWVpOEMvXXOITK6K1svFt6Zr8a/MDp4oO2YyDH69Q
-	 sf5+ZimZ+zqPD56pueoWHvVSwEQbi8f+agM5XWwaTDjAA/hrE+bhu48wDfzJEIUYQyaVU
-	 Oue/33m9Ou1qUDihkG1NHqNRfVzwMCHKn/V7+AiwLF2KbdG+TVkf5ijQmi6R5EHLFPmfi
-	 ObufxKQn2V0xyRSvLRUteX+8U/T37PuTJ+K7Vdhjph23z+ukrlQ8UBw+fhSIp98auic2H
-	 piszXMdoprF5soKRtmHG1M6FqB1HcZiK9Av92D1DLUWa7r0V0OOUiCJmK4pfA6aQGog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658395;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=mJJfYm8ISbZppAo1r/iyKGD8Rv7EAAdUZhPOxnctC+I=;
-	b=JwMYMS+aAoi4iQaucgr4hVYnRZHviJuWEOHsyXu/pUXQrSvh96zfF3w9fBftiPYqMzhP
-	 A2NP4o9tiJkAhUgz3yN8FKlLVBrRIYtyM9NLUTKm6JsUaGBW+9x+WZ2hBl0K58Sl6GxEr
-	 iWKNqg63rXlPDrxCMnZRBSi1XUlcHmiSs35KRdtQLkbZr+vlFG93mmUKn9svFNX7hwDGu
-	 er/mF6bhzQItcC6Pj8THjrmuTN7scNQH4pLinQzFb1rR+9x35nfOFBtayFop3mzymZqIC
-	 tnWnBoXVHzAfZMC2RTJlBZKhWQIaqMFRvN7pBbZCF1M3EiGx8lblZUt/fK5KMWW8Qng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dWswdACx;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796658415;
+	b=ryiS7mnPXVuerbnK+cg5XAjwsWTPE+nCM9/Vc6DzE5fgerl4i9Bn3a8Tj3gVEF0R+gXI
+	 3K6pPa9mDh8a9ReKvbdLuc4Q5LU7XOBOJN097xGj3v0bXCipQyXTT0Mf4RqAT/QYotMKO
+	 la0BvfeTBRT4mXUFV4wADbZWYXHOup8fJuUkHydq3PqRrilRQ0GpfSf1sjzWza+aNO6jM
+	 vTbseNSu/JHRWhM/bZ8jiaY+Ye0HCz5bDygMZ5GrcfX0Tfk1Kk9NtRhiB4JdJxF5xvi4p
+	 AeF/KpHfhHbR9zZpUK1+Bt3VQKBtGk5NdBV/m5gfYPXo/DAz9OZ0e4dZlUwfTY5kfyg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658415;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=R8sfGFedbL3MrDDFxAggq7bqs1q8RSg5uS+mdTUOhW0=;
+	b=ITcZ3gjNQ7/m3vI9xVMLOmbae4k++nGzLqyO8ptvajfP3+XYtCZe/7VvmdoTcxgqJlND
+	 pg5vrAi3j331AeiA7TLjNMU2J0UdOn7UH26uUVpVbn7KxyXBpwPCmXHK0vLpZ0Skstfpz
+	 y2GRO4uGSgPHQ7QRXgiKNog/et17t3ATmQTAuyUNddrF4/+qO/YTNfBw/vIWSnh0ODfMi
+	 o39uUrNdrNTzE/heug6QTpa9PjfjSex9NvIQ9oCEBASqVRjUo6kwwzQMjA/uTfpX3YvAE
+	 NcZU3z9OGLh9YBiDe0qGva+A5lTeNpXL19RAu5ZDaUjwAWE75uGs8F7sER/kL/b/z/g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3dD9jxs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEAA606A31D;
+	Mon,  7 Dec 2026 15:46:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3dD9jxs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796658415;
+	b=bXv5ySRg/LpSKhq5l3WJLgLcxFX39OlgoF3J05ZkDV1LdcL+TxeZFq0SaXXahIgzGGOS
+	 KWJoCvezAsxLm8Sm7wzx7EujydvwBCgq9D8rxQFcfdCfH87CZI6YAW4x2zeHW36hiFsTl
+	 osFC9VztiN1MxFNgHkymK7YAU1icpqZUOx7u5HJc+29/4XrFXieK0XShLO2g6jF0hHUKl
+	 DnDerGaq6Hw2D3zgNYFxNap10JH83pobGW9LETxMHKGSVXvD7fy4jep1JiKBMHNWTPNr6
+	 RRQFhLHfhfm/WxHbAZTzF1RDWTGw/3A2Ma2EILzZQr3KPOB1m+k5j3pfRN/ZxLMdqbA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796658415;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=R8sfGFedbL3MrDDFxAggq7bqs1q8RSg5uS+mdTUOhW0=;
+	b=iSMMmXFkLZO/ndhZM8d9eHWXzaG9rzUQpFCpLyG/1NuuoQifejFznZZ/UnnH6zlfNTJK
+	 LCRvlDNCeIlJ/OGQrVIXBVZGcH2Zv6V0boFcN/zyjM+TDSQU5UcQ/Im13pydazzWjLobd
+	 58R5X1VA0U4Q9ZhxLtyfavetBC50sBsZvf0F8KsvHRlpLhHKdQAHxL73OddUdelX1ePS7
+	 uq81z+Um8iI631p5h0L8RuQQuS1q10Jwg12XiYk5UETfvi1bd59jPRFwaWCVovtcI7m7Z
+	 7Gc4v1rYDghHxlsbXrZ8Bzy0l1GOkChFgmUqXhJY7ao5zYypLB9tzQBC3nYYRrmYibg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D89C7606A687
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D89C7606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dWswdACx
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so35344245e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:46:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796658393; x=1797263193; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mJJfYm8ISbZppAo1r/iyKGD8Rv7EAAdUZhPOxnctC+I=;
-        b=dWswdACxmp+oM93QdMgzBRZDn5xGggXglZlWDiPTZFdjauYYFLcqEpACsjZ7Mo08sx
-         a/oOGwOj7BW0FfOwp+b5X4kVxPIw/ZCfruwlR0m1eHIpxPOl8xeTzsaC22DuulSt4PjU
-         5/1Ayid3hMRy2cu0/Jw7Q42KG7O9ZhYaMHlNO7OLApVu14YWWO4PgU0nOs2tQF0WHXiY
-         Xz4jN6wQ4JHHxwmDcrr/Rwa1/Ve3F/Q/vAWJGJ4sa617bY8xWqqj0eT3/MIuHyfavDfW
-         BYIVzfFK3p7LP23bKM9AWtoMv7E8awiRJhy1oT8e2lehpE8SwwmyzglikjdHdCoY8G5z
-         sjKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658393; x=1797263193;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mJJfYm8ISbZppAo1r/iyKGD8Rv7EAAdUZhPOxnctC+I=;
-        b=SgJI48qTGEt3to6uD8uVa30/D26f1FCqzth2WS3y3iG0DHi7OSvClJu8J19DkNiowh
-         oLjzNV4c2joulgHsibZl8tMOygBPrEhgwceT1Wm3ZySXpw8gTSYlK+CpUtmnfaBvsmz8
-         aOlmKWSSiztOrw9vbFSpV7lrQTgXz+RlxH46AqgVZ9EUdNI9j6d34XfaxYbN+vw52EOv
-         FIbE6mtwmlAIgn04VZISg+jw92nS5LfjqtjRMtgbkEMX2SfvAQrm5EErgZm47bs3/ALO
-         +oe5GYre5sreJqF1JuzJ6ahClG1StLdJ5uLZGyYXzrxarDxVR50yLTfDQa0TmB74iJOi
-         0Lkg==
-X-Forwarded-Encrypted: i=1; AL+hErExww4sZPpOWg2IyiGRHBqZtu7zItFAiJGX241QLfOOMwhyDuzoUzAHdJci+xYvAtCgClz/s1uUVcaFF8U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Y2uVoE+2YuF7/njGV/CPllJaeumcakwFVL/CH+FuVQV06MJHy
-	lpl31i7X/p+/9I19IJmK6S7uH0nWE00NVhTFBLYIwss8gla9XtGsevCC2rOkKD6RHK4=
-X-Gm-Gg: AZFdTZcED+ub42G/L31/lLg1ib0L+aCTWPlhYTSFZ6U9Xs/5G06l9LzVr2QCPYeNYnJ
-	atgQWKD2fMx3rRzaH550C/dSYXimUSh1Yy6QYk1aPjl2yTpjgK4e2E3ky9BJU9kH2E23PCrAnJY
-	9rBmE6qdBWhOU2Qfr3UVoCif3aPbPeY2SLWFQ41+TSk84U3GSVb0wFrFOef3OHwIDoXJ5m43KWw
-	lQwz2PF4LA9W3N87IrV1Dq7bu2DEF8/pQaj1X7RbifI0F2X4NOoZb8lzMdMz9OnJDYfwSdNZtOB
-	1tMhRlr1skk0QPhu0RxeoqrWcZ/GN54Bumk0Ah1Zq7QhIvENiCMUJftaryqnfiKdMdcDXUnbjvb
-	Wz2D6tu/9AR7Cu+ehmTnAC6jDjWRy5kQaDPVcNJvUvxjdDd5p7cY32L78OVEPuYUa6FseLEdV05
-	RMk+ZIedIA5Y7eQ58GhDwvgMfNvxic8tzbl8R1yXBSNXFEHeEYMGMLg0s5j0SunsNxtYa0vqXsT
-	tmUVVdkn5Yv9ZQbG3sLomRtUMiDT74N+7gZk0dIK5G7oVqwQjSpuYEr+3ie9EVB8AnytwLGbOrX
-	PmGrUT19TNsqeP8FhXbAvj0cj5/7EEINk8rJW3OfbNtIOElDbEXW91U6
-X-Received: by 2002:a05:600c:a49:b0:4bb:e8b5:7c8e with SMTP id 5b1f17b1804b1-4bbeb8cf93cmr205208635e9.35.1796658393277;
-        Mon, 07 Dec 2026 07:46:33 -0800 (PST)
-Received: from [127.0.1.1] (82-230-44-19.subs.proxad.net. [82.230.44.19])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm306915845e9.11.2026.12.07.07.46.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:46:32 -0800 (PST)
-From: Alexandre Mergnat <amergnat@baylibre.com>
-Date: Mon, 07 Dec 2026 15:46:22 +0000
-Subject: [PATCH v2 3/3] thermal/drivers/mediatek: Add GPUEB thermal driver
+	by smtp.kernel.org (Postfix) with ESMTPS id 8780A1F00A07;
+	Mon,  7 Dec 2026 15:46:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796658415;
+	bh=R8sfGFedbL3MrDDFxAggq7bqs1q8RSg5uS+mdTUOhW0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=U3dD9jxsKLxC3aeg/ooDy2zZwPKucEKJv/K/fCvxTbwBZnGyB+8zRIXwq3d7UPLyY
+	 0xtuHmSIEwnWXX4EPp+AmJy3pi+oQmNyVoUnQV+pC62Ol3QmlqZuobapEcjem9mQh2
+	 UmK/BCmjtI3onAlEiJNLQLMRjt3J+bFNO4qde/neKxese1uMkKGfPHm6BxZnDVx2iP
+	 zt9fiDSmh8AjydiknrDzG95e2SbEKLZ8k1XWl0qh84sXL6q6kQxgBcEBkJOi5D73dE
+	 zAFGUNxEL5pB1Hig/+syZExoX/FhcltL8kGDHJ17qBXrvhViarkAGOCJhNbPRuh4wr
+	 f6FJJMxQXJBkg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DBDBF50DBA;
+	Mon,  7 Dec 2026 15:46:53 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 15:46:53 +0000
+Subject: [PATCH] i2c: sh_mobile: Disable runtime PM on probe failure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,121 +84,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-mtk-mfg-thermal-v2-3-794816882aa8@baylibre.com>
-References: <20261207-mtk-mfg-thermal-v2-0-794816882aa8@baylibre.com>
-In-Reply-To: <20261207-mtk-mfg-thermal-v2-0-794816882aa8@baylibre.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-pm@vger.kernel.org, Alexandre Mergnat <amergnat@baylibre.com>
-X-Mailer: b4 0.16.0
+Message-Id: <20261207-sh-mobile-i2c-v1-1-3095369181f3@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAOzUFmsC/yXMyw5AMBCF4VeRWWvSVqJ4FbHQGoy4pYNIxLsrl
+ l9Ozn8BoydkKKILPB7EtMwBKo7A9fXcoaAmGLTUqdLSCO7FtFgaw6CdUCZPGpNJxNxA+KweWzq
+ /Xln95t0O6LY3Avf9AE1RQ/RxAAAA
+X-Change-ID: 20261207-sh-mobile-i2c-1793d780ee97
+To: wsa+renesas@sang-engineering.com, andi.shyti@kernel.org
+Cc: linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796658412; l=1609;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=MM4L9/0TkmYf/Fy6a9LuhRbwyMxV6S/qwjsVgKzCrzQ=;
+ b=8lOv4K+ClsBq1/97b0QKyOoME59BgJsJYOlPBadUM2Hi5J5qjdX6e9JC7HgwEuL1h5OT7GGm5
+ Y6Bu+mMxdNdB7U8wdITwYbFNjAMxw83ZBzPRzieFt26Md+u45CTrLMY
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-Add a driver for the auxiliary device that the mtk-mfg power domain
-driver creates on MT8196. It registers the GPU temperature that the
-GPUEB reports as a thermal sensor, so that a thermal zone can monitor
-the GPU.
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-The auxiliary device shares the device tree node of the gpufreq device,
-so a thermal zone selects this sensor by referring to that node.
+sh_mobile_i2c_probe() calls pm_runtime_enable() before the hardware
+setup and before i2c_add_numbered_adapter(). Both can fail, for example
+the setup returns -EINVAL when the timing can't be met. These error paths
+return without pm_runtime_disable(). This leaves runtime PM enabled
+after the failed probe. If the device is probed again,
+pm_runtime_enable() warns that it is unbalanced.
 
-Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
+Call pm_runtime_disable() on both error paths, as remove() does.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: f1a3b994f9df ("i2c: Runtime PM for SuperH Mobile I2C")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
- drivers/thermal/mediatek/Kconfig         |  9 ++++++
- drivers/thermal/mediatek/Makefile        |  1 +
- drivers/thermal/mediatek/gpueb_thermal.c | 51 ++++++++++++++++++++++++++++++++
- 3 files changed, 61 insertions(+)
+Compile tested on arm64 (W=1). I don't have the hardware.
+---
+ drivers/i2c/busses/i2c-sh_mobile.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/thermal/mediatek/Kconfig b/drivers/thermal/mediatek/Kconfig
-index d82c86d9be56..a721b75d0790 100644
---- a/drivers/thermal/mediatek/Kconfig
-+++ b/drivers/thermal/mediatek/Kconfig
-@@ -34,4 +34,13 @@ config MTK_LVTS_THERMAL_DEBUGFS
-        help
-          Enable this option to debug the internals of the device driver.
+diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
+index 1aefa1bb54ce..c34c969c2fee 100644
+--- a/drivers/i2c/busses/i2c-sh_mobile.c
++++ b/drivers/i2c/busses/i2c-sh_mobile.c
+@@ -911,8 +911,10 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 	}
  
-+config MTK_GPUEB_THERMAL
-+	tristate "GPUEB GPU temperature driver for MediaTek SoCs"
-+	depends on MTK_MFG_PM_DOMAIN
-+	help
-+	  Enable this option if you want to get GPU temperature
-+	  information for MediaTek SoCs such as the MT8196.
-+	  The temperature is reported by the GPUEB, the microcontroller
-+	  that manages the GPU power and frequency.
-+
- endif
-diff --git a/drivers/thermal/mediatek/Makefile b/drivers/thermal/mediatek/Makefile
-index 1c6daa1e644b..3ec5295e8514 100644
---- a/drivers/thermal/mediatek/Makefile
-+++ b/drivers/thermal/mediatek/Makefile
-@@ -1,2 +1,3 @@
- obj-$(CONFIG_MTK_SOC_THERMAL)	+= auxadc_thermal.o
- obj-$(CONFIG_MTK_LVTS_THERMAL)	+= lvts_thermal.o
-+obj-$(CONFIG_MTK_GPUEB_THERMAL)	+= gpueb_thermal.o
-diff --git a/drivers/thermal/mediatek/gpueb_thermal.c b/drivers/thermal/mediatek/gpueb_thermal.c
-new file mode 100644
-index 000000000000..076520968d05
---- /dev/null
-+++ b/drivers/thermal/mediatek/gpueb_thermal.c
-@@ -0,0 +1,51 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 BayLibre, SAS
-+ */
-+
-+#include <linux/auxiliary_bus.h>
-+#include <linux/err.h>
-+#include <linux/module.h>
-+#include <linux/soc/mediatek/mtk-mfg.h>
-+#include <linux/thermal.h>
-+
-+static int gpueb_thermal_get_temp(struct thermal_zone_device *tz, int *temp)
-+{
-+	/* GPU off: -ENODATA would get the zone disabled by the thermal core */
-+	if (mtk_mfg_get_temp(thermal_zone_device_priv(tz), temp))
-+		*temp = THERMAL_TEMP_INVALID;
-+
-+	return 0;
-+}
-+
-+static const struct thermal_zone_device_ops gpueb_thermal_ops = {
-+	.get_temp = gpueb_thermal_get_temp,
-+};
-+
-+static int gpueb_thermal_probe(struct auxiliary_device *adev,
-+			       const struct auxiliary_device_id *id)
-+{
-+	struct thermal_zone_device *tz;
-+
-+	tz = devm_thermal_of_zone_register(&adev->dev, 0, adev,
-+					   &gpueb_thermal_ops);
-+
-+	return PTR_ERR_OR_ZERO(tz);
-+}
-+
-+static const struct auxiliary_device_id gpueb_thermal_id_table[] = {
-+	{ .name = "mtk_mfg_pmdomain.thermal" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(auxiliary, gpueb_thermal_id_table);
-+
-+static struct auxiliary_driver gpueb_thermal_driver = {
-+	.id_table = gpueb_thermal_id_table,
-+	.probe = gpueb_thermal_probe,
-+};
-+module_auxiliary_driver(gpueb_thermal_driver);
-+
-+MODULE_AUTHOR("Alexandre Mergnat <amergnat@baylibre.com>");
-+MODULE_DESCRIPTION("MediaTek GPUEB thermal sensor driver");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("MTK_MFG_PM_DOMAIN");
+ 	pm_runtime_put_sync(&dev->dev);
+-	if (ret)
++	if (ret) {
++		pm_runtime_disable(&dev->dev);
+ 		return ret;
++	}
+ 
+ 	/* Init DMA */
+ 	sg_init_table(&pd->sg, 1);
+@@ -939,6 +941,7 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 	ret = i2c_add_numbered_adapter(adap);
+ 	if (ret < 0) {
+ 		sh_mobile_i2c_release_dma(pd);
++		pm_runtime_disable(&dev->dev);
+ 		return ret;
+ 	}
+ 
 
--- 
-2.43.0
+
+
 
